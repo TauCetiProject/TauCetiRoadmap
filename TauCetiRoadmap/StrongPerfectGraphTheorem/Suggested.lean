@@ -13,19 +13,19 @@ Graphs are Mathlib's `SimpleGraph V`. Induced containment is `SimpleGraph.IsIndC
 `(Gᶜ.induce X).Preconnected`, so the empty set is both. Two disjoint sets are complete to each
 other when `G.IsCompleteBetween X Y` and anticomplete when `Gᶜ.IsCompleteBetween X Y`.
 
-`IsPerfect` is owned by the roadmap PerfectAndChordalGraphs (its §2.1) and is not implemented in
-Tau Ceti at the pins, so it is restated here with the body given there, for the statements of this
-file only. Every other declaration of this file is a target of this roadmap.
+`IsPerfect` is owned by the roadmap PerfectAndChordalGraphs (its §2.1). It is restated here with
+the body given there, for the statements of this file only, so that the file depends on Mathlib
+alone. Every other declaration of this file is a target of this roadmap.
 
 Stated here: Berge graphs and their two closure properties (Layer 1); minimal and minimum imperfect
 graphs (Layer 1); Chvátal's star cutset lemma (Layer 2); the basic classes and their perfection
 (Layer 2); the three decompositions and the theorems that a minimal or minimum imperfect graph
-admits none of them (Layer 3); the Roussel–Rubio lemma (Layer 4); the decomposition theorem and
-the strong perfect graph theorem (Layer 10).
+admits none of them (Layer 3); the Roussel–Rubio lemma (Layer 4); prototypes of subdivisions,
+appearances, strip systems, knots, strips, steps and staircases (Layers 5 to 7); the decomposition
+theorem and the strong perfect graph theorem (Layer 10).
 
-Not stated: the structural theorems of Layers 5 to 9, whose statements need appearances of
-`3`-connected graphs, strip systems, knots, striations, staircases, cubes, wheels and wheel
-systems. Each is a README target with its hypotheses.
+Not stated: the structural theorems of Layers 5 to 9. Each is a README target with its
+hypotheses.
 -/
 
 namespace TauCetiRoadmap.StrongPerfectGraphTheorem
@@ -261,6 +261,144 @@ theorem IsBerge.rousselRubio {G : SimpleGraph V} (hG : IsBerge G) {X : Set V}
     (p.length = 3 ∧ ∃ q : Gᶜ.Walk (p.getVert 1) (p.getVert 2),
       IsInducedPath q ∧ Odd q.length ∧ InteriorSubset q X) := by
   sorry
+
+/-! ## Layers 5 to 7: prototypes of the main structures -/
+
+/-- 5.1 `H` is a subdivision of `J`: an injection of the vertices of `J` and, for every dart of
+`J`, a path of `H` (a track) between the images of its ends. The track of the reversed dart is the
+reversed track; a vertex of a track that is the image of a vertex of `J` is one of its ends; two
+tracks of darts that are not equal or reverse to each other meet only in images of vertices of
+`J`; every vertex of `H` is on a track or is an image; every edge of `H` is an edge of a track. -/
+structure Subdivision {W U : Type*} (J : SimpleGraph W) (H : SimpleGraph U) where
+  toFun : W ↪ U
+  track : ∀ d : J.Dart, H.Walk (toFun d.fst) (toFun d.snd)
+  isPath_track : ∀ d, (track d).IsPath
+  support_track_symm : ∀ d, (track d.symm).support = (track d).support.reverse
+  eq_of_mem_support : ∀ d w, toFun w ∈ (track d).support → w = d.fst ∨ w = d.snd
+  mem_range_of_mem_support : ∀ d d', d' ≠ d → d' ≠ d.symm → ∀ x ∈ (track d).support,
+    x ∈ (track d').support → x ∈ Set.range toFun
+  exists_mem_support : ∀ x, x ∈ Set.range toFun ∨ ∃ d, x ∈ (track d).support
+  exists_mem_edges : ∀ e ∈ H.edgeSet, ∃ d, e ∈ (track d).edges
+
+/-- 5.1 An appearance of `J` in `G`: a bipartite subdivision `H` of `J` on some `Fin n` with an
+induced embedding of its line graph in `G`. -/
+structure Appearance {W : Type*} (J : SimpleGraph W) (G : SimpleGraph V) where
+  n : ℕ
+  H : SimpleGraph (Fin n)
+  isBipartite : H.IsBipartite
+  subdivision : Subdivision J H
+  embedding : H.lineGraph ↪g G
+
+/-- 5.5 A `uv`-rung of a family of strips `S` and sets `N`: an induced path with vertices in
+`S s(u, v)` whose first vertex is its only vertex in `N u` and whose last vertex is its only vertex
+in `N v`. -/
+def IsStripSystemRung {W : Type*} (S : Sym2 W → Set V) (N : W → Set V) (u v : W)
+    {G : SimpleGraph V} {s t : V} (p : G.Walk s t) : Prop :=
+  IsInducedPath p ∧ (∀ x ∈ p.support, x ∈ S s(u, v)) ∧
+    (∀ x ∈ p.support, x ∈ N u ↔ x = s) ∧ ∀ x ∈ p.support, x ∈ N v ↔ x = t
+
+/-- 5.5 A `J`-strip system `(S, N)` in `G`. The last field is the parity condition: there is a
+choice of lengths of rungs, one for each edge, whose sum around every cycle of `J` has the parity of
+the length of the cycle. -/
+structure IsStripSystem {W : Type*} (G : SimpleGraph V) (J : SimpleGraph W)
+    (S : Sym2 W → Set V) (N : W → Set V) : Prop where
+  disjoint : ∀ e ∈ J.edgeSet, ∀ e' ∈ J.edgeSet, e ≠ e' → Disjoint (S e) (S e')
+  subset_iUnion : ∀ u, N u ⊆ ⋃ v ∈ J.neighborSet u, S s(u, v)
+  exists_rung : ∀ u v, J.Adj u v → ∀ x ∈ S s(u, v), ∃ (s t : V) (p : G.Walk s t),
+    IsStripSystemRung S N u v p ∧ x ∈ p.support
+  not_adj : ∀ u v w x, J.Adj u v → J.Adj w x → u ≠ w → u ≠ x → v ≠ w → v ≠ x →
+    ∀ a ∈ S s(u, v), ∀ b ∈ S s(w, x), ¬G.Adj a b
+  adj_iff : ∀ u v w, J.Adj u v → J.Adj u w → v ≠ w →
+    ∀ a ∈ S s(u, v), ∀ b ∈ S s(u, w), G.Adj a b ↔ a ∈ N u ∧ b ∈ N u
+  exists_special : ∃ ℓ : Sym2 W → ℕ,
+    (∀ u v, J.Adj u v → ∃ (s t : V) (p : G.Walk s t),
+      IsStripSystemRung S N u v p ∧ p.length = ℓ s(u, v)) ∧
+    ∀ (w : W) (c : J.Walk w w), c.IsCycle → (c.edges.map ℓ).sum % 2 = c.length % 2
+
+/-- 6.1 The adjacencies between a path `P` from `a` to `b` and an antipath `Q` from `x` to `y` in
+a knot: the only edges between `V(P)` and `{x, y}` are `ax` and `by`, and the only nonedges between
+`V(Q)` and `{a, b}` are `ay` and `bx`. -/
+def IsKnotLink {G : SimpleGraph V} {a b x y : V} (P : G.Walk a b) (Q : Gᶜ.Walk x y) : Prop :=
+  (∀ p ∈ P.support, (G.Adj p x ↔ p = a) ∧ (G.Adj p y ↔ p = b)) ∧
+    ∀ q ∈ Q.support, (¬G.Adj q a ↔ q = y) ∧ (¬G.Adj q b ↔ q = x)
+
+/-- 6.1 A knot `(P₁, P₂, Q₁, Q₂)`: two paths and two antipaths, pairwise disjoint, of length at
+least one, with no edges between `P₁` and `P₂` and all edges between `Q₁` and `Q₂`, linked as in
+`IsKnotLink`, the antipath `Q₂` being linked to `P₂` in the reversed direction. -/
+def IsKnot {G : SimpleGraph V} {a₁ b₁ a₂ b₂ x₁ y₁ x₂ y₂ : V} (P₁ : G.Walk a₁ b₁)
+    (P₂ : G.Walk a₂ b₂) (Q₁ : Gᶜ.Walk x₁ y₁) (Q₂ : Gᶜ.Walk x₂ y₂) : Prop :=
+  IsInducedPath P₁ ∧ IsInducedPath P₂ ∧ IsInducedPath Q₁ ∧ IsInducedPath Q₂ ∧
+    1 ≤ P₁.length ∧ 1 ≤ P₂.length ∧ 1 ≤ Q₁.length ∧ 1 ≤ Q₂.length ∧
+    P₁.support.Disjoint P₂.support ∧ P₁.support.Disjoint Q₁.support ∧
+    P₁.support.Disjoint Q₂.support ∧ P₂.support.Disjoint Q₁.support ∧
+    P₂.support.Disjoint Q₂.support ∧ Q₁.support.Disjoint Q₂.support ∧
+    (∀ p ∈ P₁.support, ∀ p' ∈ P₂.support, ¬G.Adj p p') ∧
+    (∀ q ∈ Q₁.support, ∀ q' ∈ Q₂.support, G.Adj q q') ∧
+    IsKnotLink P₁ Q₁ ∧ IsKnotLink P₁ Q₂ ∧ IsKnotLink P₂ Q₁ ∧ IsKnotLink P₂ Q₂.reverse
+
+/-- 6.1 A rung of `(A, C, B)`: an induced path from a vertex of `A` to a vertex of `B` with no
+other vertex in `A ∪ B` and with interior in `C`. -/
+def IsRung (A C B : Set V) {G : SimpleGraph V} {a b : V} (p : G.Walk a b) : Prop :=
+  IsInducedPath p ∧ a ∈ A ∧ b ∈ B ∧
+    ∀ x ∈ p.support, (x ∈ A → x = a) ∧ (x ∈ B → x = b) ∧ (x ≠ a → x ≠ b → x ∈ C)
+
+/-- 6.1 A strip `(A, C, B)`: pairwise disjoint sets with `A`, `B` nonempty such that every vertex
+of `A ∪ B ∪ C` is on a rung. -/
+def IsStrip (G : SimpleGraph V) (A C B : Set V) : Prop :=
+  Disjoint A B ∧ Disjoint A C ∧ Disjoint B C ∧ A.Nonempty ∧ B.Nonempty ∧
+    ∀ x ∈ A ∪ B ∪ C, ∃ (a b : V) (p : G.Walk a b), IsRung A C B p ∧ x ∈ p.support
+
+/-- 7.1 A step: two vertex-disjoint rungs whose first vertices are adjacent, whose last vertices
+are adjacent, and with no other edges between them. -/
+def IsStep (A C B : Set V) {G : SimpleGraph V} {a₁ b₁ a₂ b₂ : V} (p₁ : G.Walk a₁ b₁)
+    (p₂ : G.Walk a₂ b₂) : Prop :=
+  IsRung A C B p₁ ∧ IsRung A C B p₂ ∧ p₁.support.Disjoint p₂.support ∧ G.Adj a₁ a₂ ∧ G.Adj b₁ b₂ ∧
+    ∀ x ∈ p₁.support, ∀ y ∈ p₂.support, G.Adj x y → (x = a₁ ∧ y = a₂) ∨ (x = b₁ ∧ y = b₂)
+
+/-- 7.1 A step-connected strip: every vertex is in a step, and every partition of `A`, or of `B`,
+into two nonempty sets is crossed by a step. -/
+def IsStepConnected (G : SimpleGraph V) (A C B : Set V) : Prop :=
+  IsStrip G A C B ∧
+    (∀ x ∈ A ∪ B ∪ C, ∃ (a₁ b₁ a₂ b₂ : V) (p₁ : G.Walk a₁ b₁) (p₂ : G.Walk a₂ b₂),
+      IsStep A C B p₁ p₂ ∧ x ∈ p₁.support) ∧
+    (∀ X ⊆ A, X.Nonempty → (A \ X).Nonempty →
+      ∃ (a₁ b₁ a₂ b₂ : V) (p₁ : G.Walk a₁ b₁) (p₂ : G.Walk a₂ b₂),
+        IsStep A C B p₁ p₂ ∧ a₁ ∈ X ∧ a₂ ∉ X) ∧
+    ∀ Y ⊆ B, Y.Nonempty → (B \ Y).Nonempty →
+      ∃ (a₁ b₁ a₂ b₂ : V) (p₁ : G.Walk a₁ b₁) (p₂ : G.Walk a₂ b₂),
+        IsStep A C B p₁ p₂ ∧ b₁ ∈ Y ∧ b₂ ∉ Y
+
+/-- 7.1 A left-star of `(A, C, B)`: a vertex outside the strip, complete to `A` and anticomplete
+to `B ∪ C`. A right-star is a left-star of `(B, C, A)`. -/
+def IsLeftStar (G : SimpleGraph V) (A C B : Set V) (v : V) : Prop :=
+  v ∉ A ∪ B ∪ C ∧ (∀ a ∈ A, G.Adj v a) ∧ ∀ x ∈ B ∪ C, ¬G.Adj v x
+
+/-- 7.1 A banister: an induced path outside the strip from a left-star to a right-star with no
+edges between its interior and the strip. -/
+def IsBanister (A C B : Set V) {G : SimpleGraph V} {a₀ b₀ : V} (p : G.Walk a₀ b₀) : Prop :=
+  IsInducedPath p ∧ (∀ x ∈ p.support, x ∉ A ∪ B ∪ C) ∧ IsLeftStar G A C B a₀ ∧
+    IsLeftStar G B C A b₀ ∧
+    ∀ x ∈ p.support, x ≠ a₀ → x ≠ b₀ → ∀ y ∈ A ∪ B ∪ C, ¬G.Adj x y
+
+/-- 7.2 A staircase: a step-connected strip with a banister of length at least three. -/
+def IsStaircase (A C B : Set V) {G : SimpleGraph V} {a₀ b₀ : V} (p : G.Walk a₀ b₀) : Prop :=
+  IsStepConnected G A C B ∧ IsBanister A C B p ∧ 3 ≤ p.length
+
+/-- 7.2 A maximal staircase: no staircase of the same graph has a strip containing `A`, `C`, `B`
+termwise and with a strictly larger vertex set. -/
+def IsMaximalStaircase (A C B : Set V) {G : SimpleGraph V} {a₀ b₀ : V} (p : G.Walk a₀ b₀) :
+    Prop :=
+  IsStaircase A C B p ∧
+    ∀ (A' C' B' : Set V) (a' b' : V) (p' : G.Walk a' b'), IsStaircase A' C' B' p' →
+      A ⊆ A' → B ⊆ B' → C ⊆ C' → A' ∪ B' ∪ C' ⊆ A ∪ B ∪ C
+
+/-- 7.2 A strongly maximal staircase: a maximal staircase such that `C` is nonempty or no
+staircase of the complement, with any banister, has a strip with a strictly larger vertex set. -/
+def IsStronglyMaximalStaircase (A C B : Set V) {G : SimpleGraph V} {a₀ b₀ : V}
+    (p : G.Walk a₀ b₀) : Prop :=
+  IsMaximalStaircase A C B p ∧
+    (C.Nonempty ∨ ∀ (A' C' B' : Set V) (a' b' : V) (p' : Gᶜ.Walk a' b'),
+      IsStaircase A' C' B' p' → A ∪ B ∪ C ⊆ A' ∪ B' ∪ C' → A' ∪ B' ∪ C' ⊆ A ∪ B ∪ C)
 
 /-! ## Layer 10: the decomposition theorem and the strong perfect graph theorem -/
 
