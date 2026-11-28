@@ -3,11 +3,11 @@ import Mathlib
 /-!
 # ExpanderGraphs: target signatures
 
-**This file is not the roadmap.** 
+**This file is not the roadmap.**
 
 This file provides compile-checked Lean interfaces for the mathematical
-targets specified in `README.md`. The README is the authoritative roadmap. 
-This file is a companion to it, not a replacement or a complete inventory 
+targets specified in `README.md`. The README is the authoritative roadmap.
+This file is a companion to it, not a replacement or a complete inventory
 of the required API.
 
 ## Conventions
@@ -27,7 +27,7 @@ and remaining implementation requirements.
 
 namespace TauCetiRoadmap.ExpanderGraphs
 
-open Multiset List
+open Multiset List Finset Vector Matrix
 
 
 /-! ## Layer 1: Finite multidigraphs -/
@@ -135,6 +135,7 @@ noncomputable def IsProbVector {α : Type*} (x : α → ℝ) (s : Finset α) : P
 noncomputable def L2normSQ {α : Type*} (x : α → ℝ) (s : Finset α) : ℝ :=
    ∑ i ∈ s, (x i)^2
 
+open Classical in
 /-- The uniform distribution over a specified set;
     note this is only meaningful for non-empty sets -/
 noncomputable def UniformDist {α : Type*} (s : Finset α) : α → ℝ :=
@@ -149,7 +150,7 @@ noncomputable def MultiDiGraph.SpectralGap [Fintype V]
 
 /-! ## Layer 2: Expansion Theory -/
 
-/-! # 2.1 Vertex Expansion -/ 
+/-! # 2.1 Vertex Expansion -/
 
 /-- Definition of vertex expansion. That `V` is Fintype not needed in the definition,
     but in practice `V` will be a Fintype for envisaged applications -/
@@ -285,7 +286,6 @@ def Ω (n r : ℕ) (M : Fin r → Fin n → Fin n) :
     edgeMap := edgeMap,
     edgesValid := by
       intros e he
-      simp only [mem_product]
       aesop
   }
 
@@ -392,4 +392,3 @@ theorem random_regular_graphs_expand (D : ℕ) (hD : 3 ≤ D) :
   sorry
 
 end TauCetiRoadmap.ExpanderGraphs
-
