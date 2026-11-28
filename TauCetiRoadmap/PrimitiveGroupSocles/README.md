@@ -123,7 +123,7 @@ For a regular action of `N` on `Ω` and a point `a`, define the **base-point bij
   nonempty `Ω`, a transitive action with `Nat.card N = Nat.card Ω` is regular (Tau Ceti
   `TauCeti.stabilizer_eq_bot_of_natCard_eq`), and so is a semiregular action with
   `Nat.card N = Nat.card Ω`.
-- If `N` is finite and semiregular on `Ω`, then `Nat.card N` divides `Nat.card Ω`: this is Tau
+- If `N` is semiregular on `Ω`, then `Nat.card N` divides `Nat.card Ω`: this is Tau
   Ceti's `TauCeti.MulAction.natCard_dvd_natCard_of_isCancelSMul`, consumed and not proved again.
 - Semiregularity passes to subgroups and, more generally, along any injective homomorphism into
   the acting group; transitivity passes to overgroups.
@@ -755,12 +755,10 @@ The following belong elsewhere.
   group, with their theory for abstract groups, belong to FiniteGroupInvariants §§0.3, 0.7, 1.5
   and 3.1. This roadmap proves statements about them only for groups acting on sets.
 - The alternatives for the socle of a finite primitive group are also stated in
-  ArithmeticDynamicsPartII §7.5a, which names itself their owner for its application. The
-  boundary is this: Layer 2 here states and proves the alternatives for every faithful primitive
-  action, including the centralizer in the symmetric group, and the statement of §7.5a is the
-  special case of a finite group. This roadmap does not change §7.5a; an implementation of
-  Layer 2 discharges the structural part of it, and the quantitative section bounds of §7.5a
-  are not part of this roadmap.
+  ArithmeticDynamicsPartII §7.5a. Layer 2 here is the general statement, for every faithful
+  primitive action and including the centralizer in the symmetric group; §7.5a states its
+  special case for a finite group, for the application made there. The quantitative section
+  bounds of §7.5a are not part of this roadmap.
 - The list of finite 2-transitive groups, the semilinear groups, and every statement about a
   particular family of groups belong to FiniteTwoTransitiveGroups.
 - Frobenius groups are used only through Tau Ceti's Frobenius kernel in §5.1. Their general
