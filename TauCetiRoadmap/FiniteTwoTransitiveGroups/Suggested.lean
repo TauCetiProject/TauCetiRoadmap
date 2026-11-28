@@ -24,10 +24,11 @@ the roadmap does not prove. Every other target, with its API and its Checks, is 
 Not statable at the pins, so not stated here: the point sets `AlmostSimpleRow.Point` and the
 propositions `AlmostSimpleStatement` and `TwoTransitiveStatement` of README 5.1, 5.2 and 5.4,
 which need the actions of README Layers 3 and 4 on the isotropic points of the unitary groups,
-on the cosets of the Ree groups, on quadratic forms, on 176 points for `HS`, and on the
-SporadicOrders models of `M22`, `M23` and `Co3`, none of which is a declaration of the pinned
-libraries; with them, the
-consequences of README 5.5 for 4-transitive groups. The combined theorem is stated in its form
+on quadratic forms, on 176 points for `HS`, and on the SporadicOrders models of `M22`, `M23` and
+`Co3`, none of which is a declaration of the pinned libraries; with them, the consequences of
+README 5.5 for 4-transitive groups. The Ree groups are stated here through their matrices: the
+group law, the norm, the order and simplicity; their action on the `q³ + 1` points of
+README 3.5 is a README target. The combined theorem is stated in its form
 with degrees, `affine_or_almostSimple_of_statements`.
 -/
 
