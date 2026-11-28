@@ -71,10 +71,10 @@ theorem IsConeOfRank.isComplementedOfRank_of_closure_interior_eq [FiniteDimensio
     {C : Set E} {k : ℕ} (hC : IsConeOfRank C k) (hcl : closure (interior C) = C)
     (hsolid : IsSolidOfRank (closure Cᶜ) (finrank ℝ E - k)) : IsComplementedOfRank C k := sorry
 
-/-- 1.2 A cone of rank `n - 1` whose complementary cone is `1`-solid is complemented. -/
+/-- 1.2 Every cone of rank `n - 1` in dimension `n` is complemented. -/
 theorem IsConeOfRank.isComplementedOfRank_of_finrank_eq_succ [FiniteDimensional ℝ E]
-    {C : Set E} {k : ℕ} (hC : IsConeOfRank C k) (hk : finrank ℝ E = k + 1)
-    (hsolid : IsSolidOfRank (closure Cᶜ) 1) : IsComplementedOfRank C k := sorry
+    {C : Set E} {k : ℕ} (hC : IsConeOfRank C k) (hk : finrank ℝ E = k + 1) :
+    IsComplementedOfRank C k := sorry
 
 /-- 1.2 In finite dimension, a continuous linear map that is injective on a cone of rank `k`
 is bounded below on it. This is applied to the projection onto `W` along `H`. -/
@@ -166,7 +166,7 @@ def IsStronglyMonotoneOn (F : E → E) (C S : Set E) : Prop :=
 `S` when, along any two solutions `u`, `v` in `S`, possibly equal, the linear equation
 `w' = A(t) w` with `A(t)` the average of the derivative of `F` over the segment from `v t` to
 `u t` carries nonzero vectors of `C` into the interior of `C` at all later times. -/
-def IsCooperativeOn (F : E → E) (C S : Set E) : Prop :=
+def IsCooperativeOn [FiniteDimensional ℝ E] (F : E → E) (C S : Set E) : Prop :=
   ∀ (u v w : ℝ → E) (T : ℝ), 0 < T →
     IsIntegralCurveOn u (fun _ ↦ F) (Icc 0 T) → IsIntegralCurveOn v (fun _ ↦ F) (Icc 0 T) →
     MapsTo u (Icc 0 T) S → MapsTo v (Icc 0 T) S →

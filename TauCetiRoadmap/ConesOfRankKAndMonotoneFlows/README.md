@@ -160,10 +160,10 @@ Prove:
   `C = closure (interior C)`, then every subspace `H` of dimension `n − k` with
   `H \ {0} ⊆ interior (closure Cᶜ)` has `H ∩ C = {0}`, so `C` is complemented. (A nonzero
   `v ∈ H ∩ C` would have a neighbourhood inside `closure Cᶜ`, which is disjoint from
-  `interior C`, while `v ∈ closure (interior C)`.) If instead `n − k = 1`, then `C` is
-  complemented, by a line that may differ from the given `H`: the nonempty open set
-  `interior (closure Cᶜ)` meets `Cᶜ`, and the line through a point of the intersection meets
-  `C` only at the origin. The hypothesis `C = closure (interior C)` holds whenever `C` is the
+  `interior C`, while `v ∈ closure (interior C)`.) Without any hypothesis on the
+  complementary cone, every cone of rank `n − 1` is complemented: `C ≠ E`, and the line through
+  any `v ∉ C` meets `C` only at the origin, because `C` is invariant under scalars. The
+  hypothesis `C = closure (interior C)` holds whenever `C` is the
   closure of an open set, in particular for the quadratic cones of 1.3 with `k ≥ 1`, for
   `K ∪ −K` with `K` of nonempty interior, and for the complementary cone of any closed set.
 
@@ -341,8 +341,9 @@ closure is ordered because `C` is closed.
 - For the rotation flow on `ℂ = ℝ²` with `C = ℝ²`, every orbit is ordered.
 - The hypothesis `x ≠ φ T x` matters. On `ℂ × ℂ` let `F (u, v) = (u, i v)`, with flow
   `φ t (u, v) = (e^t u, e^(it) v)`, and `C = {(u, v) | ‖v‖ ≤ ‖u‖}`, the quadratic cone of
-  `Q (u, v) = ‖v‖² − ‖u‖²`, of rank 2. The flow is strongly monotone by 4.2, with any `λ` in
-  `(−1, 0)`. The point `x = (0, 1)` is periodic of period `2π` and `x ∼ φ (2π) x` holds
+  `Q (u, v) = ‖v‖² − ‖u‖²`, of rank 2. The flow is strongly monotone: if
+  `‖dv‖ ≤ ‖du‖` and `(du, dv) ≠ 0` then `du ≠ 0`, so `‖e^(it) dv‖ = ‖dv‖ < e^t ‖du‖` for
+  `t > 0`. The point `x = (0, 1)` is periodic of period `2π` and `x ∼ φ (2π) x` holds
   trivially, but its orbit, the unit circle of the plane `u = 0`, is unordered: the difference
   of two of its points is `(0, d)` with `d ≠ 0`. (After Sánchez, p. 1989.)
 
@@ -401,7 +402,8 @@ ordered. The following statements are proved in this order.
    `b₁ ≠ b₂` then `b₁` and `b₂` are unrelated. If moreover `b₂ ∉ O(b₁)`, then no point of
    `O(b₁)` is related to `b₂` and no point of `O(b₂)` is related to `b₁`. (In the source the
    second assertion is stated without the hypothesis `b₂ ∉ O(b₁)`; it is used only when that
-   holds, and it is false without it, since `b₁ ∼ b₁`.) Route for the second assertion: let
+   holds, and it is false without it: if `b₂ ∈ O(b₁)`, then `b₂` is itself a point of `O(b₁)`
+   related to `b₂`.) Route for the second assertion: let
    `Γ(c₁, c₂)` be the supremum of the `r ≥ 0` such that `ψ s c₁` is unrelated to `c₂` for all
    `|s| ≤ r`. The function `t ↦ Γ(ψ (−t) a₁, ψ (−t) a₂)` is nondecreasing (2.1, backward
    inheritance), and its supremum is at least `Γ(b₁, b₂)` because being unrelated is an open
@@ -409,10 +411,16 @@ ordered. The following statements are proved in this order.
    distinct from it, and 2.1 at that pair would relate `ψ (−t ± (G − η)) a₁` to `ψ (−t) a₂` for
    small `η > 0` and arbitrarily large `t`, contrary to the previous sentence.
 3. (Lemma 4.3 (ii).) Let `a₁, a₂ ∈ Ω` be unrelated and `tₖ → ∞` with `ψ (−tₖ) a₁ → c` and
-   `ψ (−tₖ) a₂ → c`. Then `c` is an equilibrium. (Otherwise there would be `δ > 0` such that
-   any two distinct points among the `ψ s c`, `|s| ≤ δ`, are unrelated: two related distinct
-   ones would be strongly related a moment later, and then so would nearby points of the
-   backward orbits of `a₁` and `a₂`, which are unrelated by 2.1. This contradicts 3.2.)
+   `ψ (−tₖ) a₂ → c`. Then `c` is an equilibrium. Route: being unrelated is an open condition,
+   so there
+   is `δ > 0` such that `ψ σ₁ a₁` and `ψ σ₂ a₂` are unrelated for all `|σ₁|, |σ₂| ≤ δ`, and by
+   backward inheritance (2.1), applied to each such pair, `ψ (−tₖ + σ₁) a₁` and
+   `ψ (−tₖ + σ₂) a₂` are unrelated for all `k`. If `ψ s₁ c` and `ψ s₂ c` were distinct and
+   related for some `|s₁|, |s₂| ≤ δ/2`, then for small `ε > 0` the difference of
+   `ψ (s₁ + ε) c` and `ψ (s₂ + ε) c` would be interior to `C`, and so would that of
+   `ψ (−tₖ + s₁ + ε) a₁` and `ψ (−tₖ + s₂ + ε) a₂` for large `k`, which are unrelated. So any two
+   distinct points among the `ψ s c`, `|s| ≤ δ/2`, are unrelated; if `c` were not an
+   equilibrium there would be two distinct ones, and they are related by 3.2.
 4. (Lemma 4.7.) If `a, b ∈ Ω` are related and `Ō(a) ∩ Ō(b) = ∅`, then some orbit closure is
    of the first kind. Route: take `tₖ → ∞` with `φ tₖ a → z₁` and `φ tₖ b → z₂`; then
    `z₁ ∼ z₂` and `z₁ ≠ z₂`. Let `Γ*(c₁, c₂)` be the supremum of the `r ≥ 0` with
@@ -423,7 +431,9 @@ ordered. The following statements are proved in this order.
 5. (Proposition 4.5.) Suppose `B ≠ ∅` and `Ω` is not ordered. Then there are at least two
    distinct orbit closures of the second kind, and for each `Ō(a₁)` of the second kind there
    are another one, `Ō(a₂)`, and points on the two orbits that are unrelated; call them `a₁`
-   and `a₂` again. If `ψ (−tₖ) a₁ → c₁` and `ψ (−tₖ) a₂ → c₂`, then `c₁ = c₂`: otherwise step 2
+   and `a₂` again. (By step 1, `O(a₂) ⊄ Ō(a₁)`; a point `z ∈ O(a₂) \ Ō(a₁)` is not related to
+   all of `Ō(a₁)`, by the first bullet, so by openness it is unrelated to a point of `O(a₁)`.)
+   If `ψ (−tₖ) a₁ → c₁` and `ψ (−tₖ) a₂ → c₂`, then `c₁ = c₂`: otherwise step 2
    and the first bullet give `Ō(aᵢ) = α(aᵢ)`, and a point `b ≠ a₁` with `ψ (−τₖ) a₁ → a₁`,
    `ψ (−τₖ) a₂ → b`, to which step 2 applies (`b ∉ O(a₁)` because `a₁` and `a₂` are unrelated
    while `Ō(a₂)` is ordered); relating `a₁` to a point of `B ⊆ Ō(b)` by 2.1 then contradicts
