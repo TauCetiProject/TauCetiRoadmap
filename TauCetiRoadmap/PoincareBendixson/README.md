@@ -250,8 +250,10 @@ Prove:
   `Flow.ClosedOrbit.support` is `Flow.orbit φ y` (`Flow.ClosedOrbit.support_mk`); it is
   primitive (`Flow.ClosedOrbit.IsPrimitive`) exactly when `T = Flow.minimalPeriod φ y`.
   Conversely the support of every closed orbit of `φ` is a periodic orbit. So a set is a
-  periodic orbit if and only if it is the support of a primitive closed orbit, and that closed
-  orbit is unique.
+  periodic orbit if and only if it is the support of a primitive closed orbit. That closed
+  orbit is unique: a closed orbit is determined by its support and its period
+  (`Flow.ClosedOrbit.ext`), and the period of a primitive one is the common minimal period of
+  the points of its support.
 - *Half orbits as arcs.* If `y` is not an equilibrium and `φ t y → q` as `t → ∞`, then `q` is
   an equilibrium, `y` is not periodic, and `{φ t y | t ≥ 0} ∪ {q}` is the range of an injective
   path from `y` to `q`. The same holds as `t → −∞` for `{φ t y | t ≤ 0} ∪ {q}`.
@@ -269,7 +271,7 @@ Prove:
 Ceti `TauCeti.flowOfLipschitz`, `TauCeti.isIntegralCurve_flowOfLipschitz`, `Flow.periods`,
 `Flow.minimalPeriod`, `Flow.periods_eq_zmultiples_minimalPeriod`, `Flow.PeriodicTrajectory`,
 `Flow.ClosedOrbit`, `Flow.ClosedOrbit.support_mk`, `Flow.ClosedOrbit.IsPrimitive`,
-`TauCeti.isJordanCurve_range_of_eq_or_eq_endpoints`. (Proved here.)
+`Flow.ClosedOrbit.ext`, `TauCeti.isJordanCurve_range_of_eq_or_eq_endpoints`. (Proved here.)
 
 ### 2.2 Local sections and flow boxes
 
@@ -632,8 +634,9 @@ to `x₋` as `t → −∞` and to `x₊` as `t → ∞`.
    strictly monotonically to `yᵢ`; so every crossing of `Σᵢ` later than a crossing at `z` lies
    strictly between `z` and `yᵢ`.
 2. Choose times `s₁ < s₂` with `z₁ = φ s₁ x ∈ Σ₁`, `z₂ = φ s₂ x ∈ Σ₂` and no crossing of `Σ₁`
-   or `Σ₂` at a time in `(s₁, s₂)`: take a crossing of `Σ₂`, the last crossing of `Σ₁` before
-   it, and the first crossing of `Σ₂` after that. Let `Hᵢ = {φ t yᵢ | t ≥ 0} ∪ {x₊}`, an arc
+   or `Σ₂` at a time in `(s₁, s₂)`: take a crossing of `Σ₂` that is later than some
+   crossing of `Σ₁`, the last crossing of `Σ₁` before it, and the first crossing of `Σ₂` after
+   that. Let `Hᵢ = {φ t yᵢ | t ≥ 0} ∪ {x₊}`, an arc
    from `yᵢ` to
    `x₊` (2.1), and let
    `N = [y₁, z₁] ∪ (fun t ↦ φ t x) '' Set.Icc s₁ s₂ ∪ [z₂, y₂] ∪ H₂ ∪ H₁`,
