@@ -5,8 +5,9 @@ convex cone `K`; equivalently, when it preserves the relation `x − y ∈ K ∪
 `K ∪ (−K)` is closed, invariant under multiplication by every real number, and contains lines
 but no planes. A *cone of rank `k`* is a closed subset of a real normed space that is invariant
 under multiplication by every real number and contains a linear subspace of dimension `k` but
-none of larger dimension. Such a set is not convex when `k ≥ 2`, and it defines a relation
-`x ∼ y`, meaning `x − y ∈ C`, that is reflexive and symmetric but not an order. A flow is
+none of larger dimension. Such a set is convex only when it is a linear subspace, and it defines
+a relation `x ∼ y`, meaning `x − y ∈ C`, that is reflexive and symmetric but in general not
+transitive. A flow is
 *strongly monotone* with respect to `C` when it carries any two distinct related points, after
 any positive time, to points whose difference lies in the interior of `C`. This roadmap develops
 cones of rank `k`, the structure of the limit sets of strongly monotone flows and semiflows, and
@@ -28,13 +29,18 @@ forward orbit are related; a set is *ordered* when any two of its points are rel
   field, a compact ordered invariant set is carried by a linear projection of rank `k`
   injectively onto a compact invariant set of a Lipschitz vector field on a `k`-dimensional
   space, and the projection conjugates the two flows.
-- *The Poincaré–Bendixson theorem for cones of rank 2* (Sánchez for `C¹` fields; Feng–Wang–Wu).
-  Let `C` be a cone of rank 2 in a finite-dimensional real normed space that meets some subspace
-  of codimension 2 only at the origin, and let `F` be a locally Lipschitz vector field that is
+- *The Poincaré–Bendixson theorem for cones of rank 2* (Sánchez; Feng–Wang–Wu). Let `C` be a
+  cone of rank 2 in a finite-dimensional real normed space that meets some subspace of
+  codimension 2 only at the origin, and let `F` be a locally Lipschitz vector field that is
   strongly monotone with respect to `C`. If a solution on `[0, ∞)` stays in a compact set, is
   pseudo-ordered, and has no equilibrium in its ω-limit set, then that ω-limit set is a periodic
-  orbit.
-- *Quadratic cones* (R. A. Smith; Feng–Wang–Wu). If `Q` is a quadratic form that is negative
+  orbit. In Sánchez's form: if `C` is the closure of its interior, the closure of its
+  complement contains a subspace of codimension 2 that lies in its interior apart from the
+  origin, `F` is continuously differentiable and `C`-cooperative, and a solution with compact
+  ω-limit set free of equilibria has its velocity in `C` at some time, then that ω-limit set is
+  a periodic orbit.
+- *Quadratic cones* (R. A. Smith; Sánchez; Feng–Wang–Wu). If `Q` is a quadratic form that is
+  negative
   definite on a subspace of dimension `k` and positive definite on a complement, then
   `{x | Q x ≤ 0}` is a cone of rank `k`, and a field `F` with
   `B(x − y, F x − F y + λ (x − y)) < 0` for all `x ≠ y`, where `B` is the bilinear form of `Q`
@@ -50,8 +56,9 @@ orbits. From Tau Ceti it takes the flow of a globally Lipschitz field
 (`TauCeti.flowOfLipschitz`).
 
 Layer 1 is linear geometry: cones of rank `k`, solid and complemented cones, the two families
-of examples. Layer 2 defines monotone and strongly monotone semiflows and proves the local
-lemmas. Layer 3 proves the theorems on the order structure of ω-limit sets. Layer 4 passes to
+of examples, and the relation between complementedness and solidity of the complementary cone.
+Layer 2 defines monotone and strongly monotone semiflows and proves the local lemmas. Layer 3
+proves the theorems on the order structure of ω-limit sets. Layer 4 passes to
 vector fields: strong monotonicity of a field, criteria for it, and the reduction to dimension
 `k`. Layer 5 proves the Poincaré–Bendixson theorem for cones of rank 2 and its corollaries.
 
@@ -62,13 +69,17 @@ vector fields: strong monotonicity of a field, criteria for it, and the reductio
 - **Cones of rank `k`.** `IsConeOfRank C k`, for `C : Set E` and `k : ℕ`, means: `C` is closed;
   `c • v ∈ C` for every real `c` and every `v ∈ C`; some linear subspace of dimension `k` is
   contained in `C`; and every linear subspace contained in `C` has dimension at most `k`
-  (Feng–Wang–Wu, Definition 2.1). The word cone is kept from the literature; a cone of rank `k`
-  is not a `ConvexCone` unless it is a linear subspace.
+  (Sánchez, Definition 1, p. 1980, in `ℝⁿ`; Feng–Wang–Wu, Definition 2.1). The word cone is
+  kept from the literature; a cone of rank `k` is not a `ConvexCone` unless it is a linear
+  subspace. The *complementary cone* of `C` is `closure Cᶜ` (Sánchez's `Cᶜ`); it is written
+  out, with `ᶜ` meaning the set complement.
 - **The relation.** For `C : Set E`, write `x ∼ y` for `x − y ∈ C` and `x ≈ y` for
   `x − y ∈ interior C`. A set `S ⊆ E` is *ordered* when `x ∼ y` for all `x, y ∈ S`, *strongly
   ordered* when `x ≈ y` for all distinct `x, y ∈ S`, and *unordered* when `x ∼ y` fails for all
   distinct `x, y ∈ S`. For sets, `A ∼ B` means `a ∼ b` for all `a ∈ A`, `b ∈ B`. These are
-  written out with `C` in every formal statement; no notation is introduced in Lean.
+  written out with `C` in every formal statement; no notation is introduced in Lean. (Sánchez,
+  Definitions 3 and 4, pp. 1980–1981; his *strongly balanced* sets are the unordered sets
+  here, and his *balanced* sets, those without two strongly ordered points, are not used.)
 - **Standing hypotheses on `C` in Layers 2 and 3.** `C` is closed, `0 ∈ C`, and `−v ∈ C` for
   every `v ∈ C`. Every cone of rank `k` satisfies them; rank plays no role in those layers.
 - **Semiflows on a subset.** `D : Set E` carries the subspace topology, and a semiflow on `D` is
@@ -121,7 +132,8 @@ Define `IsConeOfRank C k` as in the Conventions. Prove:
 
 ### 1.2 Solid and complemented cones
 
-Define, for `C : Set E` and `k : ℕ` (Feng–Wang–Wu, §2, p. 5):
+Define, for `C : Set E` and `k : ℕ` (Sánchez, Definition 2, p. 1980, for solidity;
+Feng–Wang–Wu, §2, p. 5, for both):
 
 - `IsSolidOfRank C k`: there is a linear subspace `W` of dimension `k` with `W \ {0} ⊆ interior C`
   (the cone is *`k`-solid*);
@@ -143,12 +155,34 @@ Prove:
   `m ‖v‖ ≤ ‖Θ v‖` for all `v ∈ C` (the continuous function `‖Θ v‖` is positive on the compact
   set `C ∩ Metric.sphere 0 1`), so the inverse of `Θ` on the image of an ordered set is
   Lipschitz.
+- *Complementedness from the complementary cone.* Let `E` be finite-dimensional of dimension
+  `n`, `C` a cone of rank `k ≤ n`, and suppose `closure Cᶜ` is `(n − k)`-solid. If
+  `C = closure (interior C)`, then every subspace `H` of dimension `n − k` with
+  `H \ {0} ⊆ interior (closure Cᶜ)` has `H ∩ C = {0}`, so `C` is complemented. (A nonzero
+  `v ∈ H ∩ C` would have a neighbourhood inside `closure Cᶜ`, which is disjoint from
+  `interior C`, while `v ∈ closure (interior C)`.) If instead `n − k = 1`, then `C` is
+  complemented, by a line that may differ from the given `H`: the nonempty open set
+  `interior (closure Cᶜ)` meets `Cᶜ`, and the line through a point of the intersection meets
+  `C` only at the origin. The hypothesis `C = closure (interior C)` holds whenever `C` is the
+  closure of an open set, in particular for the quadratic cones of 1.3 with `k ≥ 1`, for
+  `K ∪ −K` with `K` of nonempty interior, and for the complementary cone of any closed set.
 
 **Checks.**
 - In `ℝ³`, `C = {x² + y² ≥ z²}` is 2-solid (`W` the plane `z = 0`) and complemented (`H` the
   `z`-axis); `Θ` is the vertical projection, and `m = 1/√2` for the Euclidean norm.
 - The union of the two coordinate axes of `ℝ²` is a complemented cone of rank 1 (`H` the
   diagonal) that is not 1-solid: its interior is empty.
+- A cone of rank 2 that is 2-solid, with 2-solid complementary cone, need not be complemented.
+  In `ℝ⁴` let `Q x = x₃² + x₄² − x₁² − x₂²`, `f x = x₁³ + x₂³ + x₃³ + x₄³` and
+  `C = {x | Q x ≤ 0} ∪ {x | f x = 0}`. Then `C` is closed and invariant under real scalars. It
+  contains the plane `x₃ = x₄ = 0` and no subspace `V` of dimension 3: if `V` met `{Q > 0}`,
+  the cubic `f` would vanish on an open subset of `V`, hence on `V`, and substituting the
+  equation of `V` shows that `f` vanishes on no hyperplane; otherwise `V ⊆ {Q ≤ 0}`, but `V`
+  meets the plane `x₁ = x₂ = 0`, where `Q > 0` off the origin. So `C` has rank 2, and it is
+  2-solid since `{Q < 0}` is open. Since `{f ≠ 0}` is dense, `closure Cᶜ = {Q ≥ 0}`, with
+  interior `{Q > 0}`, which is 2-solid by the plane `x₁ = x₂ = 0`. But the restriction of `f` to
+  any plane `H` is a binary cubic form, which has a nontrivial real zero; so `H ∩ C ≠ {0}`
+  for every plane `H`. Here `closure (interior C) = {Q ≤ 0} ≠ C`.
 - In `ℝ³`, the cone of rank 1 consisting of the `z`-axis alone is complemented by the plane
   `z = 0`. The cone `{x² + y² ≥ z²}` of rank 2 is not complemented by any line through a point
   of it, for instance the `x`-axis: complementedness depends on `H`, and the definition asks
@@ -209,7 +243,8 @@ In Layers 2 and 3, `C` satisfies the standing hypotheses, `D ⊆ E`, and `φ` is
 
 ### 2.1 Monotone and strongly monotone semiflows
 
-Define (Feng–Wang–Wu, Definition 2.2, stated there for `k`-solid cones on a Banach space):
+Define (Sánchez, Definition 5 and p. 1981, for semiflows of `C¹` fields on `ℝⁿ`;
+Feng–Wang–Wu, Definition 2.2, for `k`-solid cones on a Banach space):
 
 - `IsMonotoneWrt φ C`: for all `x, y : D` with `x ∼ y` and all `t`, `φ t x ∼ φ t y`;
 - `IsStronglyMonotoneWrt φ C`: for all `x, y : D` with `x ≠ y` and `x ∼ y` and all `t > 0`,
@@ -284,6 +319,10 @@ point is non-wandering. Prove (Feng–Wang–Wu, Proposition 3.1):
 
 - If `x` is non-wandering and `x ∼ φ T x`, `x ≠ φ T x` for some `T > 0`, then the closure of
   the forward orbit of `x` is ordered.
+- *Periodic orbits.* (Sánchez, Proposition 2, p. 1982, for cooperative fields.) If
+  `φ T x = x` for some `T > 0`, the forward orbit of `x` is either strongly ordered or
+  unordered. (A periodic point is non-wandering; if two distinct points of the orbit are
+  related the first bullet makes the orbit ordered, and 2.1 makes it strongly ordered.)
 
 Route: let `T₁` be the supremum of the `t ≥ T` such that `x ∼ φ s x` for all `s ∈ [T, t]`. If
 `T₁ < ∞` and `φ T₁ x ≠ x`, the neighbourhoods of 2.1 at the pair `(x, φ T₁ x)` and the returns
@@ -300,8 +339,12 @@ closure is ordered because `C` is closed.
 
 **Checks.**
 - For the rotation flow on `ℂ = ℝ²` with `C = ℝ²`, every orbit is ordered.
-- The hypothesis `x ≠ φ T x` matters: for a periodic point of a flow in `ℝ³` whose orbit is
-  unordered, `x ∼ φ T x` holds trivially at the period `T`.
+- The hypothesis `x ≠ φ T x` matters. On `ℂ × ℂ` let `F (u, v) = (u, i v)`, with flow
+  `φ t (u, v) = (e^t u, e^(it) v)`, and `C = {(u, v) | ‖v‖ ≤ ‖u‖}`, the quadratic cone of
+  `Q (u, v) = ‖v‖² − ‖u‖²`, of rank 2. The flow is strongly monotone by 4.2, with any `λ` in
+  `(−1, 0)`. The point `x = (0, 1)` is periodic of period `2π` and `x ∼ φ (2π) x` holds
+  trivially, but its orbit, the unit circle of the plane `u = 0`, is unordered: the difference
+  of two of its points is `(0, d)` with `d ≠ 0`. (After Sánchez, p. 1989.)
 
 *Needs:* 2.1.
 
@@ -312,11 +355,18 @@ Prove (Feng–Wang–Wu, Theorem A):
 - Let `x` be pseudo-ordered with precompact forward orbit and time maps injective on `ω(x)`.
   Then for every `p ∈ ω(x)` the closure of the `ψ`-orbit of `p` is ordered.
 
-Route, as in the source: the relation between two points of the orbit of `x` passes to the
-limit and gives, for every point `ψ s p` that is not an equilibrium, a time `T > 0` with
-`ψ s p ∼ φ T (ψ s p)` and `ψ s p ≠ φ T (ψ s p)`; 3.1 makes each forward orbit closure ordered,
-and two points of the closure of the full orbit are limits of pairs lying on a common forward
-orbit.
+Route, as in the source. Let `φ t₁ x ∼ φ t₂ x` be distinct, `t₁ < t₂`, and let `q = ψ s p`
+be a point of the orbit of `p` that is not an equilibrium. Choose `τₖ → ∞` with
+`φ (τₖ + t₁) x → q`; then `φ (τₖ + t₂) x → ψ (t₂ − t₁) q`, and `q ∼ ψ (t₂ − t₁) q` because `C`
+is closed. If these two points are distinct, take `T = t₂ − t₁`. If they are equal, use 2.1 at
+the pair `(φ (t₁ + 1) x, φ (t₂ + 1) x)`, whose difference is interior to `C`: for some `δ > 0`
+and all large `k`, `φ (τₖ + t₁ + a) x ∼ φ (τₖ + t₂ + b) x` for `|a|, |b| ≤ δ`, and in the
+limit `ψ a q ∼ ψ b q` for `|a|, |b| ≤ δ`; since `q` is not an equilibrium there is `T ∈ (0, δ]`
+with `ψ T q ≠ q`. (The limits at negative `a` exist because the forward orbit of `x` is
+precompact and the time maps are injective on `ω(x)`.) In both cases `q ∼ φ T q` and
+`q ≠ φ T q` for some `T > 0`, and `q` is non-wandering, so by 3.1 the closure of the forward
+orbit of every `ψ s p` is ordered. Two points of the closure of the full orbit are limits of
+pairs lying on a common forward orbit, so they are related.
 
 *Needs:* 2.1, 2.2, 3.1; PoincareBendixson 1.1.
 
@@ -337,9 +387,63 @@ Prove:
 - *Corollary.* If `ω(x)` contains no equilibrium, then `ω(x)` is ordered, and it is strongly
   ordered (2.1).
 
-Route: Feng–Wang–Wu, §4, Lemmas 4.1–4.3, 4.6, 4.7 and Propositions 4.4, 4.5, 4.8. The corollary
-follows because `ω(x)` is nonempty, which excludes the second alternative, and because in the
-third alternative the α-limit set of a point of `ω(x) \ B` is a nonempty set of equilibria.
+Route (Feng–Wang–Wu, §4). Write `Ω = ω(x)` and, for `a ∈ Ω`, `O(a)` for the `ψ`-orbit of `a`
+and `Ō(a)` for its closure, a compact invariant set that is ordered by 3.2. If `Ō(a) = Ω` for
+some `a`, the first alternative holds; assume from now on that `Ō(a) ≠ Ω` for every `a`. Call
+`Ō(a)` *of the first kind* when `Ō(a) ∼ Ω` and *of the second kind* otherwise, and let `B` be
+the union of the orbit closures of the first kind; `B` is invariant and `B ∼ Ω`, so `B` is
+ordered. The following statements are proved in this order.
+
+1. (Proposition 4.4.) If `Ō(a)` is of the second kind, then `B ⊆ Ō(a)` and `B ≠ Ō(a)`. Of two
+   distinct orbit closures of the second kind, neither contains the other. Both follow from
+   the first bullet above (Lemma 4.2) and 3.2.
+2. (Lemma 4.6.) Let `a₁, a₂ ∈ Ω` be unrelated and `tₖ → ∞` with `ψ (−tₖ) aᵢ → bᵢ`. If
+   `b₁ ≠ b₂` then `b₁` and `b₂` are unrelated. If moreover `b₂ ∉ O(b₁)`, then no point of
+   `O(b₁)` is related to `b₂` and no point of `O(b₂)` is related to `b₁`. (In the source the
+   second assertion is stated without the hypothesis `b₂ ∉ O(b₁)`; it is used only when that
+   holds, and it is false without it, since `b₁ ∼ b₁`.) Route for the second assertion: let
+   `Γ(c₁, c₂)` be the supremum of the `r ≥ 0` such that `ψ s c₁` is unrelated to `c₂` for all
+   `|s| ≤ r`. The function `t ↦ Γ(ψ (−t) a₁, ψ (−t) a₂)` is nondecreasing (2.1, backward
+   inheritance), and its supremum is at least `Γ(b₁, b₂)` because being unrelated is an open
+   condition. If `Γ(b₁, b₂) = G` were finite, one of `ψ (±G) b₁` would be related to `b₂` and
+   distinct from it, and 2.1 at that pair would relate `ψ (−t ± (G − η)) a₁` to `ψ (−t) a₂` for
+   small `η > 0` and arbitrarily large `t`, contrary to the previous sentence.
+3. (Lemma 4.3 (ii).) Let `a₁, a₂ ∈ Ω` be unrelated and `tₖ → ∞` with `ψ (−tₖ) a₁ → c` and
+   `ψ (−tₖ) a₂ → c`. Then `c` is an equilibrium. (Otherwise there would be `δ > 0` such that
+   any two distinct points among the `ψ s c`, `|s| ≤ δ`, are unrelated: two related distinct
+   ones would be strongly related a moment later, and then so would nearby points of the
+   backward orbits of `a₁` and `a₂`, which are unrelated by 2.1. This contradicts 3.2.)
+4. (Lemma 4.7.) If `a, b ∈ Ω` are related and `Ō(a) ∩ Ō(b) = ∅`, then some orbit closure is
+   of the first kind. Route: take `tₖ → ∞` with `φ tₖ a → z₁` and `φ tₖ b → z₂`; then
+   `z₁ ∼ z₂` and `z₁ ≠ z₂`. Let `Γ*(c₁, c₂)` be the supremum of the `r ≥ 0` with
+   `c₁ ∼ ψ s c₂` for all `|s| ≤ r`. Then `t ↦ Γ*(φ t a, φ t b)` is nondecreasing and bounded
+   by `Γ*(z₁, z₂)`, because `C` is closed; and if `Γ*(z₁, z₂)` were finite, 2.1 applied to
+   `z₁` and the compact orbit segment of `z₂` would push `Γ*(φ t a, φ t b)` beyond it. So
+   `z₁ ∼ O(z₂)`, and the first bullet gives `Ō(z₂) ∼ Ω`.
+5. (Proposition 4.5.) Suppose `B ≠ ∅` and `Ω` is not ordered. Then there are at least two
+   distinct orbit closures of the second kind, and for each `Ō(a₁)` of the second kind there
+   are another one, `Ō(a₂)`, and points on the two orbits that are unrelated; call them `a₁`
+   and `a₂` again. If `ψ (−tₖ) a₁ → c₁` and `ψ (−tₖ) a₂ → c₂`, then `c₁ = c₂`: otherwise step 2
+   and the first bullet give `Ō(aᵢ) = α(aᵢ)`, and a point `b ≠ a₁` with `ψ (−τₖ) a₁ → a₁`,
+   `ψ (−τₖ) a₂ → b`, to which step 2 applies (`b ∉ O(a₁)` because `a₁` and `a₂` are unrelated
+   while `Ō(a₂)` is ordered); relating `a₁` to a point of `B ⊆ Ō(b)` by 2.1 then contradicts
+   it. Hence `α(a₁) = α(a₂)`, this set consists of equilibria by step 3, it is a proper
+   subset of `Ō(a₁)` by step 1, and by the first bullet it is related to `Ω`, so it lies in
+   `B`. Then `a₁ ∼ α(a₂)` and 2.1 give `φ t a₁ ∼ a₂` for large `t`, so `ω(a₁) ∼ a₂`, and the
+   first bullet gives `ω(a₁) ∼ Ω`, that is `ω(a₁) ⊆ B`. This is the third alternative.
+6. (Proposition 4.8.) Suppose `B = ∅`. By step 1 two distinct orbit closures are disjoint, and
+   by step 4 points of distinct orbit closures are unrelated. Every orbit closure is a minimal
+   set. No orbit closure is open in `Ω`, since `Ω` is connected (PoincareBendixson 1.1) and
+   is not an orbit closure; by minimality this means that every neighbourhood of every
+   `a ∈ Ω` contains points of `Ω` outside `Ō(a)`. If `a ∈ Ω` were not an equilibrium, take
+   `T > 0` with `ψ T a ≠ a`; these two points are related by 3.2, so by 2.1 the points near
+   `ψ T a` are related to `a` after a common positive time, among them points of other orbit
+   closures. This is a contradiction, so `Ω` consists of equilibria, and it is unordered by
+   step 4. This is the second alternative.
+
+The corollary follows because `Ω` is nonempty, which excludes the second alternative, and
+because in the third alternative the α-limit set of a point of `Ω \ B` is a nonempty set of
+equilibria.
 
 **Checks.**
 - For the linear flow `(e^t x, e^t y, e^(−t) z)` no nonzero orbit is precompact, and the
@@ -383,7 +487,8 @@ integral curves of `F` on `Set.Icc 0 T` with values in `S` there, if `u 0 ≠ v 
   `γ s ∼ γ t` for some `s, t ≥ 0`; an equilibrium of `φ` is a zero of `F` in `K`.
 - If `C` is a cone of rank `k`, `F (γ τ) ∈ interior C` and `F (γ τ) ≠ 0` for some `τ ≥ 0`, then
   `γ` is pseudo-ordered in this sense: `(γ (τ + h) − γ τ) / h` lies in the open set
-  `interior C` for small `h > 0`.
+  `interior C` for small `h > 0`. (In Sánchez's terms, §3, p. 1982, a solution *of type I*,
+  one whose velocity is eventually interior to `C`, is pseudo-ordered.)
 
 **Checks.**
 - `F x = A x` linear: `IsStronglyMonotoneOn F C Set.univ` is the condition
@@ -412,14 +517,30 @@ Prove:
   hypothesis of the previous bullet holds, by integrating along the segment from `y` to `x`.
   In coordinates with `Q z = zᵀ P z` the condition is that `P DF(x) + DF(x)ᵀ P + 2λ P` is
   negative definite for every `x ∈ S`.
-- *Cooperativity.* (Niu–Xie, Definition 2.1 and Remark 2.2, restating Sánchez, Definition 6 and
-  Proposition 1.) Let `S` be open and convex and `F` continuously differentiable on `S`. For
-  two integral curves `u, v` of `F` in `S` on `[0, T]` put
-  `A(t) = ∫₀¹ fderiv ℝ F (v t + s • (u t − v t)) ds`. Call `F` *`C`-cooperative on `S`* when,
-  for all such `u`, `v`, `T`, every solution `w` on `[0, T]` of the linear equation
-  `w' = A(t) w` with `w 0 ∈ C \ {0}` has `w t ∈ interior C` for `0 < t ≤ T`. Then a
-  `C`-cooperative field is strongly monotone on `S`: the difference `u − v` solves that
-  equation.
+- *Cooperativity.* (Sánchez, Definition 6 and Proposition 1, p. 1982, for `S = ℝⁿ`.) Let `S`
+  be open and convex and `F` continuously differentiable on `S`. For two integral curves
+  `u, v` of `F` in `S` on `[0, T]`, which may be equal, put
+  `A(t) = ∫₀¹ fderiv ℝ F (v t + s • (u t − v t)) ds`; for `u = v` this is
+  `fderiv ℝ F (u t)`. Call `F` *`C`-cooperative on `S`* when, for all such `u`, `v`, `T`, every
+  solution `w` on `[0, T]` of the linear equation `w' = A(t) w` with `w 0 ∈ C \ {0}` has
+  `w t ∈ interior C` for `0 < t ≤ T`. Then a `C`-cooperative field is strongly monotone on
+  `S`: the difference `u − v` solves that equation.
+- *Velocities of a cooperative field.* (Sánchez, §3, p. 1982.) If `F` is `C`-cooperative on
+  `S` and `γ` is a forward solution with values in `S` and `F (γ τ) ∈ C \ {0}` for some
+  `τ ≥ 0`, then `F (γ t) ∈ interior C` and `F (γ t) ≠ 0` for all `t > τ`; in particular `γ` is
+  pseudo-ordered (4.1). Route: `w t = F (γ t)` is the derivative of `γ` and solves
+  `w' = fderiv ℝ F (γ t) w`, the linear equation of the pair `u = v = γ`.
+- *The pointwise criterion for quadratic cones.* (Sánchez, Proposition 7, p. 1988.) Let `Q`,
+  `W`, `H`, `B` be as in the first bullet, `S` open and convex and `F` continuously
+  differentiable on `S`. If `B(ξ, fderiv ℝ F x ξ) < 0` for every `x ∈ S` and every `ξ ≠ 0`
+  with `Q ξ = 0`, then `F` is `{x | Q x ≤ 0}`-cooperative on `S`. Route: for a solution `w` of
+  `w' = A(t) w` with `w 0 ≠ 0`, the function `a t = Q (w t)` has
+  `a' t = 2 ∫₀¹ B(w t, fderiv ℝ F (v t + s • (u t − v t)) (w t)) ds`, which is negative
+  whenever `a t = 0`; so `a 0 ≤ 0` gives `a t < 0` for `t > 0`. The hypothesis holds as soon
+  as for every `x ∈ S` there is a real `λ(x)` with `B(ξ, fderiv ℝ F x ξ) + λ(x) Q ξ < 0` for
+  all `ξ ≠ 0` (Sánchez's condition (8), p. 1989: `P DF(x) + DF(x)ᵀ P + 2λ(x) P` negative
+  definite); with `λ` independent of `x` this is the hypothesis of the second bullet, which is
+  R. A. Smith's condition when `λ > 0`.
 
 **Checks.**
 - `F (z, w) = (f z, −μ w)` on `ℂ × ℝ`, where `f` is a field on `ℂ` with Lipschitz constant `L`
@@ -429,6 +550,15 @@ Prove:
 - The constant `λ` may be negative: for `F = A` linear with `A = diag(1, 1, −1)` and
   `Q = z² − x² − y²`, `B(d, A d + λ d) = −(1 + λ)(dx² + dy²) − (1 − λ) dz²`, negative for
   `−1 < λ < 1`.
+- For a linear field `F = A` the pointwise criterion reads `B(ξ, A ξ) < 0` on the null cone
+  of `Q`. For `A = diag(1, 1, −1)` and `Q = z² − x² − y²` one has
+  `B(ξ, A ξ) = −(ξ₁² + ξ₂² + ξ₃²)`, negative for every `ξ ≠ 0`.
+- Sánchez's example (p. 1989). On `ℝ² × ℝᵐ` let `F (u, v) = (α u, G v)` with `G` Lipschitz
+  with constant `L` for the Euclidean norm and `α > L`, and `Q (u, v) = ‖v‖² − ‖u‖²`. For
+  `d = (du, dv)`, `B(d, ΔF + λ d) ≤ (L + λ) ‖dv‖² − (α + λ) ‖du‖²`, negative for `d ≠ 0` when
+  `−α < λ < −L`. So `F` is strongly monotone with respect to `{‖v‖ ≤ ‖u‖}`, a cone of rank 2,
+  whatever the dynamics of `G`. The subspace `u = 0` is invariant and unordered and carries
+  the flow of `G`; every other solution is unbounded.
 - For `k = 0`, `W = ⊥`, `H = E` and `Q x = ‖x‖²` on a Euclidean space, the hypothesis with
   `λ = 0` is `⟨x − y, F x − F y⟩ < 0`; the cone is `{0}`, and strong monotonicity holds
   vacuously.
@@ -481,7 +611,8 @@ Let `E` be finite-dimensional, `C` a cone of rank 2 with `IsComplementedOfRank C
 `F` locally Lipschitz on `S` with `IsStronglyMonotoneOn F C S`. Let `γ` be a forward solution
 with values in a compact set `K₀ ⊆ S`, pseudo-ordered (`γ s ≠ γ t` and `γ s ∼ γ t` for some
 `s, t ≥ 0`), and let `Ω = {y | MapClusterPt y atTop γ}`. Prove (Feng–Wang–Wu, Theorem C, for a
-semiflow on a Banach space; Sánchez, Theorem 1, for `C¹` fields on `ℝⁿ`):
+semiflow on a Banach space; Sánchez, Theorem 1, p. 1982, for cooperative `C¹` fields on `ℝⁿ`,
+whose form is the first corollary of 5.2):
 
 - If `F` has no zero in `Ω`, then there are `η : ℝ → E` and `T > 0` with
   `IsIntegralCurve η (fun _ ↦ F)`, `Function.Periodic η T` and `Set.range η = Ω`. Moreover `Ω`
@@ -531,6 +662,22 @@ strongly monotone with injective time maps, `x` is pseudo-ordered, and `ω(x)` c
 
 Prove:
 
+- *Sánchez's theorem.* (Sánchez, Theorem 1, p. 1982.) Let `E` have dimension `n`, let `C` be a
+  cone of rank 2 with `C = closure (interior C)` whose complementary cone `closure Cᶜ` is
+  `(n − 2)`-solid, and let `F` be continuously differentiable and `C`-cooperative on `E`
+  (4.2). Let `γ` be a forward solution whose ω-limit set `Ω` is nonempty and compact and
+  contains no zero of `F`, and suppose `F (γ τ) ∈ C` for some `τ ≥ 0`. Then `Ω` is the range
+  of a periodic complete solution of `F`. Route: `γ` is bounded (PoincareBendixson 1.1), so
+  it stays in a compact set; `C` is complemented (1.2); `F (γ τ) ≠ 0`, since otherwise `γ` is
+  constant from time `τ` on and `Ω` is a zero of `F`; so `γ` is pseudo-ordered and `F` is
+  strongly monotone (4.2), and 5.1 applies. Sánchez assumes `C` to be 2-solid where
+  `C = closure (interior C)` is assumed here. His reduction to the plane (Proposition 3,
+  p. 1984) uses that the projection along a subspace `H` with
+  `H \ {0} ⊆ interior (closure Cᶜ)` is injective on ordered sets, that is `H ∩ C = {0}`; by
+  the Check of 1.2 this does not follow from the solidity of `C` and of its complementary
+  cone, and by 1.2 it does follow when `C` is the closure of its interior, as it is for the
+  cones of his examples: quadratic cones, `K ∪ −K` for a convex cone `K` with nonempty
+  interior, and the complementary cone of the latter.
 - *Flows.* Let `φ : Flow ℝ E` be generated by `F` (so `F` is locally Lipschitz on `E`) and
   strongly monotone with respect to a complemented cone `C` of rank 2. If the forward orbit of
   `x` is bounded, `x` is pseudo-ordered and `ω(x)` contains no equilibrium, then `ω(x)` is a
@@ -546,17 +693,25 @@ Prove:
   `B(x − y, F x − F y + λ (x − y)) ≤ −ε ‖x − y‖²` with `λ, ε > 0` this is the setting of
   R. A. Smith's theorem.)
 - *Velocity in the cone.* In 5.1 the hypothesis that `γ` is pseudo-ordered may be replaced by:
-  `F (γ τ) ∈ interior C` and `F (γ τ) ≠ 0` for some `τ ≥ 0` (4.1).
+  `F (γ τ) ∈ interior C` and `F (γ τ) ≠ 0` for some `τ ≥ 0` (4.1); and, when `S` is open and
+  convex and `F` is continuously differentiable and `C`-cooperative on `S`, by:
+  `F (γ τ) ∈ C` and `F (γ τ) ≠ 0` for some `τ ≥ 0` (4.2).
 
 **Checks.**
 - The first Check of 5.1 is an instance of the quadratic-cone corollary with
   `Q (z, w) = w² − ‖z‖²` and of the flow corollary, the field being globally Lipschitz.
+- For Sánchez's example of 4.2, `F (u, v) = (α u, G v)`, every bounded solution lies in the
+  subspace `u = 0`, where no solution is pseudo-ordered and the velocity is never in `C`
+  unless it is zero; the theorems apply to nothing, and the dynamics of `G` is unconstrained.
+- In Sánchez's theorem with `n = 2` the cone is `C = E`, the complementary cone is empty and
+  vacuously `0`-solid, every `C¹` field is `C`-cooperative, and the statement is the planar
+  theorem for `C¹` fields.
 - For the linear flow of `A = diag(1, 1, −1)`, strongly monotone with respect to
   `{x² + y² ≥ z²}`, the bounded forward orbits are those on the `z`-axis, which consists of the
   equilibrium `0` and of points that are not pseudo-ordered: the corollaries apply to nothing,
   consistently with the absence of periodic orbits.
 
-*Needs:* 1.3, 4.1, 4.2, 5.1; PoincareBendixson 2.1.
+*Needs:* 1.2, 1.3, 4.1, 4.2, 5.1; PoincareBendixson 1.1, 2.1.
 
 ## Scope and ownership
 
@@ -564,7 +719,8 @@ This roadmap owns: cones of rank `k`, solid and complemented cones and the assoc
 projection; monotone and strongly monotone semiflows with respect to a closed symmetric set;
 pseudo-ordered and unordered orbits; the theorems of Feng–Wang–Wu on the order structure of
 ω-limit sets (their Theorems A, B, D); strong monotonicity of vector fields with the
-quadratic-cone and cooperativity criteria; the reduction of ordered invariant sets to dimension
+quadratic-cone criteria of R. A. Smith, Sánchez and Feng–Wang–Wu and Sánchez's cooperativity;
+the reduction of ordered invariant sets to dimension
 `k`; and the Poincaré–Bendixson theorem for cones of rank 2.
 
 It takes from PoincareBendixson everything planar and all general topological dynamics, and
@@ -573,8 +729,11 @@ repeats none of it.
 Generality. The theorems of Layer 3 are stated for continuous semiflows on subsets of normed
 spaces, the generality of Feng–Wang–Wu, since their proofs use only the topology of the phase
 space and the closedness and symmetry of `C`. The theorems of Layers 4 and 5 are stated for
-locally Lipschitz vector fields in finite dimension. This covers the `C¹` fields on `ℝⁿ` of
-Sánchez and the locally Lipschitz fields on subsets of `ℝⁿ` of Feng–Wang–Wu, §6. Theorem C of
+locally Lipschitz vector fields in finite dimension, and for complemented cones in the sense
+of Feng–Wang–Wu. This covers the locally Lipschitz fields on subsets of `ℝⁿ` of Feng–Wang–Wu,
+§6, and it covers Sánchez's theorem for cooperative `C¹` fields on `ℝⁿ` (5.2) for every cone
+that is the closure of its interior; for a cone of rank 2 that is only assumed 2-solid with
+`(n − 2)`-solid complementary cone, and is not complemented, no statement is made. Theorem C of
 Feng–Wang–Wu for continuous semiflows on Banach spaces that are not generated by a vector
 field is not a target: the reduction to the plane in 4.3 projects the vector field, and a
 semiflow without one has no planar field to which the planar theory applies.
@@ -616,7 +775,8 @@ equations.
 
 - 1.1: limit sets of points of flows and semiflows: compactness, connectedness and invariance
   of the ω-limit set of a point with precompact forward orbit; the flow on a compact invariant
-  set on which the time maps of a semiflow are injective.
+  set on which the time maps of a semiflow are injective; a curve in a finite-dimensional
+  space with nonempty compact ω-limit set is bounded.
 - 1.2: `IsInternallyChainTransitive`; ω-limit sets of precompact orbits are internally chain
   transitive; transport along a conjugacy.
 - 2.1: flows generated by locally Lipschitz fields; uniqueness; equilibria are the zeros of
@@ -636,7 +796,9 @@ equations.
 
 - L. A. Sánchez, *Cones of rank 2 and the Poincaré–Bendixson property for a new class of
   monotone systems*, J. Differential Equations 246 (2009), 1978–1990,
-  doi:10.1016/j.jde.2008.10.015. Definition 6 (cooperative systems), Proposition 1, Theorem 1.
+  doi:10.1016/j.jde.2008.10.015. Definitions 1–6 (pp. 1980–1982), Proposition 1 and Theorem 1
+  (p. 1982), §3 (types of solutions, Proposition 2, pp. 1982–1983), Proposition 3 (p. 1984),
+  Proposition 7 (p. 1988), conditions (8) and (9) and the final example (p. 1989).
 - L. Feng, Y. Wang, J. Wu, *Semiflows "monotone with respect to high-rank cones" on a Banach
   space*, SIAM J. Math. Anal. 49 (2017), doi:10.1137/16M1064295; arXiv:1603.05129, to whose
   numbering the citations refer. Definitions 2.1–2.3, Theorems A–D, Remark 3.2,
@@ -645,10 +807,11 @@ equations.
   high-rank cones*, arXiv:1905.06787. §2 (definitions for flows on `ℝⁿ`), §6 (cooperative
   systems and quadratic cones).
 - L. Niu, X. Xie, *Generic Poincaré–Bendixson theorem for singularly perturbed monotone
-  systems with respect to cones of rank 2*, arXiv:2110.11783. Definition 2.1, Remark 2.2.
+  systems with respect to cones of rank 2*, arXiv:2110.11783. Definition 2.1 (cooperativity on
+  an open convex set).
 - E. Weiss, M. Margaliot, *A generalization of linear positive systems with applications to
   nonlinear systems: invariant sets and the Poincaré–Bendixson property*, arXiv:1902.01630.
-  §5.1 and §6.2 (cones of sign variations, a restatement of Sánchez's theorem).
+  §5.1 and §6.2 (cones of sign variations and strongly 2-cooperative systems).
 - M. A. Krasnosel'skij, Je. A. Lifshits, A. V. Sobolev, *Positive Linear Systems: The Method
   of Positive Operators*, Heldermann, 1989.
 - G. Fusco, W. M. Oliva, *A Perron theorem for the existence of invariant subspaces*, Ann.

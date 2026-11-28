@@ -15,7 +15,8 @@ checklist.
 Not stated here: the trichotomy of README 3.3 and the theorem on orbit closures of 3.2, whose
 statements use the flow on an ω-limit set that PoincareBendixson 1.1 constructs; the corollary of
 the trichotomy that the headline uses is stated. The reduction to dimension `k` of README 4.3 is
-stated for an abstract globally Lipschitz field.
+stated for an abstract globally Lipschitz field. Sánchez's cooperativity (README 4.2) is defined
+with `intervalIntegral` for the averaged derivative.
 
 `E` is a real normed space. A semiflow on a subset `D` of `E` is
 `Flow (AddSubmonoid.nonneg ℝ) D`, and points of `D` are coerced to `E` to form differences. The
@@ -57,12 +58,23 @@ def IsComplementedOfRank (C : Set E) (k : ℕ) : Prop :=
 theorem IsConeOfRank.rank_unique {C : Set E} {k k' : ℕ} (h : IsConeOfRank C k)
     (h' : IsConeOfRank C k') : k = k' := sorry
 
-/-- 1.2 A subspace of dimension `k` inside a complemented cone of rank `k` is a complement of
-every subspace witnessing complementedness. -/
-theorem IsConeOfRank.isCompl {C : Set E} {k : ℕ} (hC : IsConeOfRank C k)
+/-- 1.2 A subspace of dimension `k` inside a set `C` is a complement of every subspace of
+codimension `k` that meets `C` only at the origin. -/
+theorem isCompl_of_subset_of_forall_mem_eq_zero {C : Set E} {k : ℕ}
     {W H : Submodule ℝ E} [FiniteDimensional ℝ W] (hW : finrank ℝ W = k) (hWC : (W : Set E) ⊆ C)
     [FiniteDimensional ℝ (E ⧸ H)] (hH : finrank ℝ (E ⧸ H) = k) (hHC : ∀ v ∈ H, v ∈ C → v = 0) :
     IsCompl W H := sorry
+
+/-- 1.2 A cone of rank `k` that is the closure of its interior and whose complementary cone
+`closure Cᶜ` is `(n - k)`-solid is complemented. -/
+theorem IsConeOfRank.isComplementedOfRank_of_closure_interior_eq [FiniteDimensional ℝ E]
+    {C : Set E} {k : ℕ} (hC : IsConeOfRank C k) (hcl : closure (interior C) = C)
+    (hsolid : IsSolidOfRank (closure Cᶜ) (finrank ℝ E - k)) : IsComplementedOfRank C k := sorry
+
+/-- 1.2 A cone of rank `n - 1` whose complementary cone is `1`-solid is complemented. -/
+theorem IsConeOfRank.isComplementedOfRank_of_finrank_eq_succ [FiniteDimensional ℝ E]
+    {C : Set E} {k : ℕ} (hC : IsConeOfRank C k) (hk : finrank ℝ E = k + 1)
+    (hsolid : IsSolidOfRank (closure Cᶜ) 1) : IsComplementedOfRank C k := sorry
 
 /-- 1.2 In finite dimension, a continuous linear map that is injective on a cone of rank `k`
 is bounded below on it. This is applied to the projection onto `W` along `H`. -/
@@ -150,6 +162,41 @@ def IsStronglyMonotoneOn (F : E → E) (C S : Set E) : Prop :=
     MapsTo u (Icc 0 T) S → MapsTo v (Icc 0 T) S → u 0 ≠ v 0 → u 0 - v 0 ∈ C →
     ∀ t ∈ Ioc 0 T, u t - v t ∈ interior C
 
+/-- 4.2 (Sánchez, Definition 6.) A continuously differentiable field `F` is `C`-cooperative on
+`S` when, along any two solutions `u`, `v` in `S`, possibly equal, the linear equation
+`w' = A(t) w` with `A(t)` the average of the derivative of `F` over the segment from `v t` to
+`u t` carries nonzero vectors of `C` into the interior of `C` at all later times. -/
+def IsCooperativeOn (F : E → E) (C S : Set E) : Prop :=
+  ∀ (u v w : ℝ → E) (T : ℝ), 0 < T →
+    IsIntegralCurveOn u (fun _ ↦ F) (Icc 0 T) → IsIntegralCurveOn v (fun _ ↦ F) (Icc 0 T) →
+    MapsTo u (Icc 0 T) S → MapsTo v (Icc 0 T) S →
+    (∀ t ∈ Icc 0 T, HasDerivWithinAt w
+      ((∫ s in (0 : ℝ)..1, fderiv ℝ F (v t + s • (u t - v t))) (w t)) (Icc 0 T) t) →
+    w 0 ∈ C → w 0 ≠ 0 → ∀ t ∈ Ioc 0 T, w t ∈ interior C
+
+/-- 4.2 (Sánchez, Proposition 1.) A cooperative field is strongly monotone. -/
+theorem IsCooperativeOn.isStronglyMonotoneOn [FiniteDimensional ℝ E] {F : E → E} {C S : Set E}
+    (hS : IsOpen S) (hconv : Convex ℝ S) (hF : ContDiffOn ℝ 1 F S)
+    (hcoop : IsCooperativeOn F C S) : IsStronglyMonotoneOn F C S := sorry
+
+/-- 4.2 (Sánchez, §3.) Along a solution of a cooperative field, a nonzero velocity in `C` is
+interior to `C` at all later times. -/
+theorem IsCooperativeOn.mem_interior_of_mem [FiniteDimensional ℝ E] {F : E → E} {C S : Set E}
+    (hS : IsOpen S) (hconv : Convex ℝ S) (hF : ContDiffOn ℝ 1 F S)
+    (hcoop : IsCooperativeOn F C S) {γ : ℝ → E} (hγ : IsIntegralCurveOn γ (fun _ ↦ F) (Ici 0))
+    (hγS : ∀ t, 0 ≤ t → γ t ∈ S) {τ : ℝ} (hτ : 0 ≤ τ) (hmem : F (γ τ) ∈ C)
+    (hne : F (γ τ) ≠ 0) {t : ℝ} (ht : τ < t) : F (γ t) ∈ interior C := sorry
+
+/-- 4.2 (Sánchez, Proposition 7.) The pointwise criterion for quadratic cones: if the derivative
+of `F` is negative for the bilinear form of `Q` on the null cone of `Q`, then `F` is cooperative
+with respect to `{x | Q x ≤ 0}`. -/
+theorem isCooperativeOn_of_polar_neg [FiniteDimensional ℝ E] (Q : QuadraticForm ℝ E)
+    {W H : Submodule ℝ E} (hWH : IsCompl W H) (hW : ∀ w ∈ W, w ≠ 0 → Q w < 0)
+    (hH : ∀ h ∈ H, h ≠ 0 → 0 < Q h) {S : Set E} (hS : IsOpen S) (hconv : Convex ℝ S)
+    {F : E → E} (hF : ContDiffOn ℝ 1 F S)
+    (hneg : ∀ x ∈ S, ∀ ξ : E, ξ ≠ 0 → Q ξ = 0 → QuadraticMap.polar Q ξ (fderiv ℝ F x ξ) < 0) :
+    IsCooperativeOn F {x | Q x ≤ 0} S := sorry
+
 /-- 4.2 (Feng–Wang–Wu, Proposition 6.1.) The quadratic-cone criterion. `QuadraticMap.polar Q` is
 twice the bilinear form of `Q`, which does not affect the sign condition. -/
 theorem isStronglyMonotoneOn_of_polar_neg [FiniteDimensional ℝ E] (Q : QuadraticForm ℝ E)
@@ -201,6 +248,21 @@ theorem sub_mem_interior_of_mapClusterPt [FiniteDimensional ℝ E] {C S K : Set 
     (hpo : ∃ s t, 0 ≤ s ∧ 0 ≤ t ∧ γ s ≠ γ t ∧ γ s - γ t ∈ C)
     (h0 : ∀ y, MapClusterPt y atTop γ → F y ≠ 0) {p q : E} (hp : MapClusterPt p atTop γ)
     (hq : MapClusterPt q atTop γ) (hpq : p ≠ q) : p - q ∈ interior C := sorry
+
+/-- 5.2 **Sánchez's theorem.** Let `C` be a cone of rank 2 that is the closure of its interior
+and whose complementary cone is `(n - 2)`-solid, and let `F` be a `C`-cooperative `C¹` field. If a
+solution on `[0, ∞)` has a nonempty compact ω-limit set without zeros of `F` and its velocity
+lies in `C` at some time, then that ω-limit set is the range of a periodic solution. -/
+theorem exists_periodic_of_isCooperativeOn [FiniteDimensional ℝ E] {C : Set E}
+    (hC : IsConeOfRank C 2) (hcl : closure (interior C) = C)
+    (hsolid : IsSolidOfRank (closure Cᶜ) (finrank ℝ E - 2)) {F : E → E} (hF : ContDiff ℝ 1 F)
+    (hcoop : IsCooperativeOn F C univ) {γ : ℝ → E}
+    (hγ : IsIntegralCurveOn γ (fun _ ↦ F) (Ici 0))
+    (hne : {y | MapClusterPt y atTop γ}.Nonempty)
+    (hcomp : IsCompact {y | MapClusterPt y atTop γ}) {τ : ℝ} (hτ : 0 ≤ τ)
+    (hvel : F (γ τ) ∈ C) (h0 : ∀ y, MapClusterPt y atTop γ → F y ≠ 0) :
+    ∃ (η : ℝ → E) (T : ℝ), 0 < T ∧ IsIntegralCurve η (fun _ ↦ F) ∧ Function.Periodic η T ∧
+      range η = {y | MapClusterPt y atTop γ} := sorry
 
 /-- 5.2 The flow form: for a flow generated by a locally Lipschitz field and strongly monotone
 with respect to a complemented cone of rank 2, the ω-limit set of a bounded pseudo-ordered orbit
