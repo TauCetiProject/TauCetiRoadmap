@@ -736,7 +736,9 @@ the last columns of the matrices `x(t, u, v)`. Prove:
   normal in it.
 - **The norm.** `N(t, u, v) = 0` only for `t = u = v = 0`, and `N` takes every nonzero value.
   Write `σ` for the automorphism `x ↦ x^(3θ)` of `K`; then `σ (σ x) = x³` and `σ (x^θ) = x`.
-  The route has four steps; every identity in it is a polynomial identity over `ZMod 3`.
+  The route has four steps. The scaling law of step 1 and the expression of `N(1, u, v)` in
+  step 3 are identities in `K`, which use `x^q = x`; the later identities of step 3 are
+  polynomial identities over `ZMod 3`.
   1. *Reduction.* `N(λ^(2−3θ) t, λ^(3θ−1) u, λ v) = λ^(2θ) N(t, u, v)` for `λ ≠ 0`, and `3θ − 2`
      is prime to `q − 1`, because `q − 1 = θ (3θ − 2) + (2θ − 1)`,
      `3θ − 2 = (2θ − 1) + (θ − 1)` and `2θ − 1 = 2 (θ − 1) + 1`. So `λ ↦ λ^(2−3θ)` is a
