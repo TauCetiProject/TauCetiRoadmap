@@ -997,10 +997,11 @@ For graphs `J` on `W` and `H` on `U`, `H` *is a subdivision of* `J` when there a
 W ↪ U` and, for every edge `uv` of `J`, a track `T_uv` of `H` between `f u` and `f v`, such that the
 interiors of these tracks are pairwise disjoint and disjoint from the range of `f`, every vertex of
 `H` is in the range of `f` or in the interior of some `T_uv`, and every edge of `H` is an edge of
-exactly one `T_uv`. Define `IsSubdivision J H` for this, with the data as a structure. The vertices
-of `J` are identified with their images. If `J` is `3`-connected, the images are exactly the
-branch-vertices of `H` and the tracks `T_uv` are exactly the branches of `H`. `H` is *cyclically
-3-connected* when it is a subdivision of some `3`-connected graph (CRST, p. 74).
+exactly one `T_uv`. Define the structure `Subdivision J H` of this data; `H` is a subdivision of `J`
+when `Nonempty (Subdivision J H)`. The vertices of `J` are identified with their images. If `J` is
+`3`-connected, the images are exactly the branch-vertices of `H` and the tracks `T_uv` are exactly
+the branches of `H`. `H` is *cyclically 3-connected* when it is a subdivision of some `3`-connected
+graph (CRST, p. 74).
 
 The line graph turns tracks into paths: the edge sets of the tracks of `H` with at least one edge
 are exactly the vertex sets of the paths of `H.lineGraph`, a track of length `k` giving a path of
@@ -1052,21 +1053,24 @@ Prove:
   odd length at least three. Otherwise suppose every track between them has length two. `H` is
   `2`-connected, so for a neighbour `u` of `c₁` the graph `H ∖ {c₁}` has a track from `u` to `c₂`;
   hence every neighbour of `c₁` is adjacent to `c₂`, and conversely. A common neighbour of degree
-  two would put `c₁`, `c₂` in a common branch, so the common neighbours are branch-vertices joined
-  to `c₁` and `c₂` by branches of length one. If there are exactly two of them, `w₁` and `w₂`, then
-  `c₁` and `c₂` have degree two and the branches through them are two branches between `w₁` and
-  `w₂`, which is impossible as `J` is a simple graph. If there are at least three, `c₁` and `c₂` are
-  vertices of `J`, and `J ∖ {c₁, c₂}` is connected, so `H` has a track from `w₁` to `w₂` avoiding
-  `c₁` and `c₂`; with the edges `c₁w₁` and `w₂c₂` it is a track of length at least four.
+  two would put `c₁`, `c₂` in a common branch, so every common neighbour is a branch-vertex. If
+  there are exactly two of them, `w₁` and `w₂`, then `c₁` and `c₂` have degree two and the branches
+  through them are two branches between `w₁` and `w₂`, which is impossible as `J` is a simple graph.
+  If there are at least three, `c₁` and `c₂` are vertices of `J`, and `J ∖ {c₁, c₂}` is connected,
+  so `H` has a track from `w₁` to `w₂` avoiding `c₁` and `c₂`; with the edges `c₁w₁` and `w₂c₂` it
+  is a track of length at least four.
 - Enlarging a `3`-connected graph: let `J` be `3`-connected, let `J⁺` be obtained from `J` by
   subdividing once each edge of a set of at most two edges, and let `c₁`, `c₂` be distinct
   nonadjacent vertices of `J⁺` such that every new vertex is one of them. Then `J⁺` with the edge
   `c₁c₂` added is `3`-connected. Route: delete two vertices. A new vertex `x` on the edge `uv` that
   is not deleted keeps a neighbour among `u`, `v` and the other end of the added edge, and the old
   vertices that remain are connected in `J` minus the deleted old vertices, through `u x v` in place
-  of `uv` where needed. If `x` is deleted together with an old vertex `z`, the graph `J ∖ {z}` is
-  `2`-connected and stays connected when the edge `uv` is removed. If both deleted vertices are new,
-  `J` minus two edges is connected.
+  of `uv` where needed. If the two deleted vertices are the ends `u`, `v` of a subdivided edge, its
+  new vertex `x` survives through the other end of the added edge: an old vertex other than `u`,
+  `v`, or the second new vertex, which keeps an old neighbour because the two subdivided edges are
+  different. If `x` is deleted together with an old vertex `z`, the graph `J ∖ {z}` is `2`-connected
+  and stays connected when the edge `uv` is removed. If both deleted vertices are new, `J` minus two
+  edges is connected.
 - An appearance of `J` in `G` is one in every graph in which `G` is an induced subgraph, and an
   isomorphism of graphs carries appearances to appearances, preserving degeneracy and being
   overshadowed.
@@ -1141,6 +1145,25 @@ Prove:
 
   The outcomes are not symmetric in `p₁`, `p₂`: in 2 (a) the two ends play different parts, and the
   statement asserts the outcome for some naming of the ends of `P` and of the edge.
+
+- The enlargement lemma, which CRST use without proof in the proofs of 7.5, 8.5 and 9.3 (§5.4, §5.5,
+  §6.1): let `L(H)` be an appearance in a Berge graph `G` of a `3`-connected graph `J`, and `P` a
+  path of `G` outside `L(H)` as in outcome 1 of 5.8, that is, with ends `p₁`, `p₂` and vertices
+  `c₁`, `c₂` of `H`, not in the same branch, such that `pᵢ` is complete to `δ(cᵢ)` and there are no
+  other edges between `V(P)` and `L(H)`. Let `H′` be `H` with a new track from `c₁` to `c₂` having
+  as many edges as `P` has vertices. Then `H′` is bipartite, it is a subdivision of a
+  `J`-enlargement `J′`, and the subgraph of `G` induced on `V(L(H)) ∪ V(P)` is an appearance `L(H′)`
+  of `J′` containing `L(H)` as an induced subgraph. Route: let `n` be the number of vertices of `P`.
+  By the lemma on long tracks of §5.1 there is a track `T` of `H` from `c₁` to `c₂` of length `k ≥
+  3`; its edges form a path of `L(H)` that meets `δ(c₁)` and `δ(c₂)` in its two ends only, and with
+  `P` it is a hole of length `k + n ≥ 4`. So `k + n` is even, the new track has the parity of the
+  tracks of `H` from `c₁` to `c₂`, and `H′` is bipartite. `H′` is a subdivision of the graph `J′`
+  obtained from `J` by making `c₁` and `c₂` vertices, subdividing the edges of `J` whose branches
+  contain them in their interiors, and joining them; `c₁`, `c₂` are nonadjacent there and on
+  different edges, since they are in no common branch, so `J′` is `3`-connected by the lemma on
+  enlarging of §5.1, and `J′` without the new edge is a subdivision of `J` and a proper subgraph.
+  The vertices of `P` are the edges of the new track in order, and the adjacencies of `p₁` and `p₂`
+  to `δ(c₁)` and `δ(c₂)` are those of its end-edges in `L(H′)`.
 
 Note on the printed proof of 5.8 (pp. 81–85). Its step (6) asserts three vertex-disjoint paths of
 `L(H)` from `N_{v₁}`, `N_{v₂}` and `N_u` to `N_w`. When every neighbour of `p₁` in `N_u` is an edge
@@ -1290,24 +1313,6 @@ Prove:
   nondegenerate and there is no overshadowed appearance of `J` in `G`. Let `F` be a connected set
   outside `V(S, N)` none of whose members is major. Then the set of attachments of `F` in `V(S, N)`
   is local.
-- The enlargement lemma, which CRST use without proof in the proofs of CRST 7.5, 8.5 and 9.3: let
-  `L(H)` be an appearance in a Berge graph `G` of a `3`-connected graph `J`, and `P` a path of `G`
-  outside `L(H)` as in outcome 1 of CRST 5.8, that is, with ends `p₁`, `p₂` and vertices `c₁`, `c₂`
-  of `H`, not in the same branch, such that `pᵢ` is complete to `δ(cᵢ)` and there are no other edges
-  between `V(P)` and `L(H)`. Let `H′` be `H` with a new track from `c₁` to `c₂` having as many edges
-  as `P` has vertices. Then `H′` is bipartite, it is a subdivision of a `J`-enlargement `J′`, and
-  the subgraph of `G` induced on `V(L(H)) ∪ V(P)` is an appearance `L(H′)` of `J′` containing `L(H)`
-  as an induced subgraph. Route: let `n` be the number of vertices of `P`. By the lemma on long
-  tracks of §5.1 there is a track `T` of `H` from `c₁` to `c₂` of length `k ≥ 3`, or of length `k =
-  2` when `n ≥ 2`; its edges form a path of `L(H)` that meets `δ(c₁)` and `δ(c₂)` in its two ends
-  only, and with `P` it is a hole of length `k + n ≥ 4`. So `k + n` is even, the new track has the
-  parity of the tracks of `H` from `c₁` to `c₂`, and `H′` is bipartite. `H′` is a subdivision of the
-  graph `J′` obtained from `J` by making `c₁` and `c₂` vertices, subdividing the edges of `J` whose
-  branches contain them in their interiors, and joining them; `c₁`, `c₂` are nonadjacent there and
-  on different edges, since they are in no common branch, so `J′` is `3`-connected by the lemma on
-  enlarging of §5.1, and `J′` without the new edge is a subdivision of `J` and a proper subgraph.
-  The vertices of `P` are the edges of the new track in order, and the adjacencies of `p₁` and `p₂`
-  to `δ(c₁)` and `δ(c₂)` are those of its end-edges in `L(H′)`.
 
 **Checks.**
 - An appearance `L(H)` of `J` is a `J`-strip system with `S_uv` the edge set of the branch between
@@ -1780,9 +1785,11 @@ Prove also the two statements with which the proof begins:
 
 Route (CRST, pp. 152–153). Assume there is no balanced skew partition and no proper 2-join in `G` or
 `Gᶜ`. By CRST 10.6 neither `G` nor `Gᶜ` contains an even prism, and by 11.5, 12.4 and 13.3 neither
-contains a 1-, 2- or 3-breaker. By the two statements above, and since the hypotheses and the
-conclusion are the same for `G` and `Gᶜ`, there is a strongly maximal staircase `((A, C, B), a₀ R₀
-b₀)` in `G`. Let `A₀`, `B₀` be the sets of left- and right-stars and `N` the set of `(A ∪
+contains a 1-, 2- or 3-breaker. By the two statements above there is a strongly maximal staircase in
+`G` or in `Gᶜ`. Everything used from here on, namely the absence of appearances of `K₄`, of even
+prisms, of breakers, of proper 2-joins and of balanced skew partitions in both graphs, and the
+conclusion, is the same for `G` and `Gᶜ`; so let `((A, C, B), a₀ R₀ b₀)` be a strongly maximal
+staircase in `G`. Let `A₀`, `B₀` be the sets of left- and right-stars and `N` the set of `(A ∪
 B)`-complete vertices; by 12.1 and the absence of 3-breakers these are all the `A`-complete and all
 the `B`-complete vertices. By 12.3 and 4.5, every component of the rest of the graph either has no
 attachment in `V(S)` or has all its attachments in `V(S)`, some of them in `A ∪ C` and some in `B ∪
@@ -2294,10 +2301,10 @@ Notes on the printed proofs. In 24.4 (pp. 224–226) the reduction "from the min
 are, up to symmetry, three cases" is stated without argument and is a lemma to be proved: for a
 minimal connected `F` containing an `Xᵢ`-complete vertex for each `i`, the three vertices are placed
 on `F` in one of three ways. In 24.7 (pp. 226–227) three steps are to be read as follows: the
-antipath `x₁ p₂ Q p₁ x₂` has five vertices and length four, and is excluded by the last sentence of
-24.6, not by 24.5; in the last sentence the hole is `x₂ f P f′ x₁ x₂` with the outside vertex `x₁′`;
-and the hole `x₂ x₁ f′ P f x₁′ x₂` is only known to have length at least five, which suffices when
-24.6 is applied with a vertex of `X₃`.
+antipath `x₁ p₂ Q p₁ x₂` has length at least four, hence contains an antipath of length four, which
+the last sentence of 24.6 excludes; 24.5 is not what applies; in the last sentence the hole is `x₂ f
+P f′ x₁ x₂` with the outside vertex `x₁′`; and the hole `x₂ x₁ f′ P f x₁′ x₂` is only known to have
+length at least five, which suffices when 24.6 is applied with a vertex of `X₃`.
 
 **Checks.**
 - CRST 24.2 is CRST 13.6 without its second outcome: an odd antipath between the internal vertices
@@ -2413,7 +2420,7 @@ either keeps its Apache-2.0 attribution and is coordinated with its authors.
   vertices. Internally it uses its own vocabulary: paths and holes are lists of vertices, and a
   separate module translates to Mathlib's notions. Its file `docs/NOTES_ON_THE_PAPER.md` lists the
   places where the printed text needed repair; the three corrected statements and the two readings
-  in the Conventions above, the enlargement lemma of §5.5, the use of Dirac's theorem in CRST 5.3,
+  in the Conventions above, the enlargement lemma of §5.2, the use of Dirac's theorem in CRST 5.3,
   the hypothesis of an edge in §6.2 and the points in the notes on printed proofs in §5.2, §5.4,
   §9.1, §9.4 and §10.1 are recorded there. It exhibits a Berge graph on eleven vertices in which the
   printed fourth outcome of CRST 9.3 fails.
@@ -2595,4 +2602,4 @@ theorem; infinite graphs beyond the statement of the strong perfect graph theore
   and Zambelli are named as the texts above and the customary attributions credit them; no locator
   into them is given. The routes for Olariu's lemma (§2.3), for double split graphs (§2.6), for
   Dirac's theorem, long tracks and the enlarging of `3`-connected graphs (§5.1) and for the
-  enlargement lemma (§5.5) are written out here because the texts above do not contain them.
+  enlargement lemma (§5.2) are written out here because the texts above do not contain them.
