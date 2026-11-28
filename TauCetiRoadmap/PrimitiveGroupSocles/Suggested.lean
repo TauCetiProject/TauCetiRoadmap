@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import TauCeti.GroupTheory.SpecificGroups.Affine.Primitive
+public import TauCeti.LinearAlgebra.AffineSpace.AffineEquiv
 
 /-!
 # Socles of primitive permutation groups: target signatures
@@ -55,7 +56,7 @@ theorem smul_regularEquiv_of_mem_stabilizer (N : Subgroup G) [N.Normal] [IsPretr
 theorem exists_prime_pow_eq_one_of_regular_normal [Finite Ω] [Nonempty Ω]
     [IsMultiplyPretransitive G Ω 2]
     (N : Subgroup G) [N.Normal] [IsPretransitive N Ω] [IsCancelSMul N Ω] :
-    ∃ p : ℕ, p.Prime ∧ (∀ n : N, n ^ p = 1) ∧ ∀ m n : N, m * n = n * m := sorry
+    IsMulCommutative N ∧ ∃ p : ℕ, p.Prime ∧ ∀ n : N, n ^ p = 1 := sorry
 
 /-- A regular normal subgroup of a 3-transitive group of degree at least four has exponent two
 (README 1.4). -/
@@ -74,10 +75,6 @@ exactly four (README 1.4). -/
 theorem natCard_eq_four_of_regular_normal_of_four_pretransitive [IsMultiplyPretransitive G Ω 4]
     (hΩ : 4 ≤ ENat.card Ω) (N : Subgroup G) [N.Normal] [IsPretransitive N Ω] [IsCancelSMul N Ω] :
     Nat.card Ω = 4 := sorry
-
-/-- The centralizer of a transitive permutation group is semiregular (README 1.2). -/
-theorem isCancelSMul_centralizer (H : Subgroup (Equiv.Perm Ω)) [IsPretransitive H Ω] :
-    IsCancelSMul (centralizer (H : Set (Equiv.Perm Ω))) Ω := sorry
 
 /-- The centralizer of a regular permutation group is regular (README 1.2). -/
 theorem isPretransitive_centralizer_of_regular (H : Subgroup (Equiv.Perm Ω)) [IsPretransitive H Ω]
@@ -110,7 +107,7 @@ theorem IsMinimalNormal.isPretransitive [FaithfulSMul G Ω] [IsPreprimitive G Ω
 /-- A commutative minimal normal subgroup of a faithful primitive group is regular, equal to
 its own centralizer, and the only minimal normal subgroup (README 2.2). -/
 theorem IsMinimalNormal.regular_of_commutative [FaithfulSMul G Ω] [IsPreprimitive G Ω]
-    {K : Subgroup G} (hK : IsMinimalNormal K) (hab : ∀ m n : K, m * n = n * m) :
+    {K : Subgroup G} (hK : IsMinimalNormal K) [IsMulCommutative K] :
     IsCancelSMul K Ω ∧ centralizer (K : Set G) = K ∧
       ∀ L : Subgroup G, IsMinimalNormal L → L = K := sorry
 
@@ -118,7 +115,7 @@ theorem IsMinimalNormal.regular_of_commutative [FaithfulSMul G Ω] [IsPreprimiti
 abelian, and the number of points is its order (README 2.2). -/
 theorem IsMinimalNormal.exists_prime_pow_eq_one_of_commutative [Finite G] [Nonempty Ω]
     [FaithfulSMul G Ω] [IsPreprimitive G Ω] {K : Subgroup G} (hK : IsMinimalNormal K)
-    (hab : ∀ m n : K, m * n = n * m) :
+    [IsMulCommutative K] :
     (∃ p : ℕ, p.Prime ∧ ∀ n : K, n ^ p = 1) ∧ Nat.card Ω = Nat.card K := sorry
 
 /-- A faithful primitive group with two distinct minimal normal subgroups `K` and `L`: each is
@@ -187,12 +184,34 @@ theorem exists_affineGroup_mulEquiv_affineEquiv (F : Type*) [Field F] :
 normal subgroup `N` that is abelian of prime exponent `p` is, in coordinates, a group of affine
 transformations of a vector space over `𝔽_p` in which `N` is the group of all translations. -/
 theorem exists_affine_of_regular_normal {G : Type*} [Group G] {Ω : Type*} [MulAction G Ω]
-    [Nonempty Ω] [FaithfulSMul G Ω] (N : Subgroup G) [N.Normal] [IsPretransitive N Ω] [IsCancelSMul N Ω]
-    (p : ℕ) [Fact p.Prime] (hab : ∀ m n : N, m * n = n * m) (hp : ∀ n : N, n ^ p = 1) :
+    [Nonempty Ω] [FaithfulSMul G Ω] (N : Subgroup G) [N.Normal] [IsPretransitive N Ω]
+    [IsCancelSMul N Ω] [IsMulCommutative N] (p : ℕ) [Fact p.Prime] (hp : ∀ n : N, n ^ p = 1) :
     ∃ (V : Type _) (_ : AddCommGroup V) (_ : Module (ZMod p) V) (f : Ω ≃ V)
       (φ : G →* (V ≃ᵃ[ZMod p] V)),
       Function.Injective φ ∧ (∀ (g : G) (x : Ω), f (g • x) = φ g (f x)) ∧
         N.map φ = (AffineEquiv.constVAddHom (ZMod p) V).range := sorry
+
+/-- **Recognition over `ℤ`** (README 3.3). A faithful permutation group with a commutative
+regular normal subgroup `N` is a group of affine transformations of an additive group in which
+`N` is the group of all translations; no prime is involved. -/
+theorem exists_affine_int_of_regular_normal {G : Type*} [Group G] {Ω : Type*} [MulAction G Ω]
+    [Nonempty Ω] [FaithfulSMul G Ω] (N : Subgroup G) [N.Normal] [IsPretransitive N Ω]
+    [IsCancelSMul N Ω] [IsMulCommutative N] :
+    ∃ (V : Type _) (_ : AddCommGroup V) (f : Ω ≃ V) (φ : G →* (V ≃ᵃ[ℤ] V)),
+      Function.Injective φ ∧ (∀ (g : G) (x : Ω), f (g • x) = φ g (f x)) ∧
+        N.map φ = (AffineEquiv.constVAddHom ℤ V).range := sorry
+
+/-- Additive automorphisms of a `ZMod p`-module are the same as its `ZMod p`-linear
+automorphisms (README 3.3). -/
+theorem exists_linearEquiv_zmod_mulEquiv_int (p : ℕ) [Fact p.Prime] (V : Type*) [AddCommGroup V]
+    [Module (ZMod p) V] :
+    ∃ e : (V ≃ₗ[ZMod p] V) ≃* (V ≃ₗ[ℤ] V), ∀ (g : V ≃ₗ[ZMod p] V) (v : V), e g v = g v := sorry
+
+/-- The group `V ⋊ H` is the case `L = ⊤` of Tau Ceti's `AffineEquiv.semidirectSubgroup`
+(README 3.2). -/
+theorem comap_linearHom_eq_semidirectSubgroup (H : Subgroup (V ≃ₗ[K] V)) :
+    H.comap (AffineEquiv.linearHom : (V ≃ᵃ[K] V) →* (V ≃ₗ[K] V)) =
+      AffineEquiv.semidirectSubgroup H ⊤ (fun _ _ _ _ => trivial) := sorry
 
 end Affine
 
@@ -209,7 +228,7 @@ nonabelian simple group with trivial centralizer that acts primitively and not r
 theorem exists_regular_or_almostSimple_of_two_pretransitive [Nontrivial Ω]
     [IsMultiplyPretransitive G Ω 2] :
     (∃ N : Subgroup G, N.Normal ∧ IsPretransitive N Ω ∧ IsCancelSMul N Ω ∧
-        (∃ p : ℕ, p.Prime ∧ ∀ n : N, n ^ p = 1) ∧ (∀ m n : N, m * n = n * m) ∧
+        (∃ p : ℕ, p.Prime ∧ ∀ n : N, n ^ p = 1) ∧ IsMulCommutative N ∧
         ∀ M : Subgroup G, M.Normal → M ≠ ⊥ → N ≤ M) ∨
       (∃ T : Subgroup G, T.Normal ∧ IsSimpleGroup T ∧ ¬ IsMulCommutative T ∧
         centralizer (T : Set G) = ⊥ ∧ IsPreprimitive T Ω ∧ ¬ IsCancelSMul T Ω ∧
@@ -219,7 +238,7 @@ theorem exists_regular_or_almostSimple_of_two_pretransitive [Nontrivial Ω]
 with a nontrivial abelian normal subgroup is a group of affine transformations of a vector space
 over a prime field that contains every translation; its degree is a prime power. -/
 theorem exists_affine_of_two_pretransitive_of_abelian_normal [IsMultiplyPretransitive G Ω 2]
-    (A : Subgroup G) [A.Normal] (hA : A ≠ ⊥) (hab : ∀ a b : A, a * b = b * a) :
+    (A : Subgroup G) [A.Normal] (hA : A ≠ ⊥) [IsMulCommutative A] :
     ∃ (p : ℕ) (_ : Fact p.Prime) (V : Type _) (_ : AddCommGroup V) (_ : Module (ZMod p) V)
       (f : Ω ≃ V) (φ : G →* (V ≃ᵃ[ZMod p] V)),
       Function.Injective φ ∧ (∀ (g : G) (x : Ω), f (g • x) = φ g (f x)) ∧

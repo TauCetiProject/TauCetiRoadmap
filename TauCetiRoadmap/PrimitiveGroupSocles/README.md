@@ -9,14 +9,14 @@ permutation group of its vectors, and almost simple groups as permutation groups
 
 The headline theorems are these.
 
-- **Regular normal subgroups.** Let a group `G` act on a set `Ω` and let `N` be a normal subgroup
-  that is regular on `Ω`. For each point `α`, the map `n ↦ nα` is a bijection from `N` to `Ω` which
-  carries the action of the stabilizer `G_α` on `N` by conjugation to its action on `Ω`, and `G` is
-  the semidirect product of `N` by `G_α`. So `G` is primitive exactly when no subgroup of `N` other
-  than `1` and `N` is invariant under `G_α`, and 2-transitive exactly when `G_α` is transitive on
-  the nonidentity elements of `N`. If `Ω` is finite and `G` is 2-transitive, `N` is elementary
-  abelian (here and below `Ω` is nonempty). If `G` is 3-transitive on at least four points, every element of `N` has square `1`, and
-  if `G` is 4-transitive on at least four points, there are exactly four points.
+- **Regular normal subgroups.** Let a group `G` act on a nonempty set `Ω` and let `N` be a normal
+  subgroup that is regular on `Ω`. For each point `α`, the map `n ↦ nα` is a bijection from `N` to
+  `Ω` which carries the action of the stabilizer `G_α` on `N` by conjugation to its action on `Ω`,
+  and `G` is the semidirect product of `N` by `G_α`. So `G` is primitive exactly when no subgroup of
+  `N` other than `1` and `N` is invariant under `G_α`, and 2-transitive exactly when `G_α` is
+  transitive on the nonidentity elements of `N`. If `Ω` is finite and `G` is 2-transitive, `N` is
+  elementary abelian. If `G` is 3-transitive on at least four points, every element of `N` has
+  square `1`, and if `G` is 4-transitive on at least four points, there are exactly four points.
 - **The socle of a primitive group.** Let `G` be a group acting faithfully and primitively on `Ω`.
   Every minimal normal subgroup of `G` is transitive. Two distinct minimal normal subgroups are
   each the centralizer of the other, both are regular and nonabelian, they are isomorphic, and
@@ -89,10 +89,9 @@ sets. Layer 5 proves Burnside's theorem and its consequences.
   subgroup that is simple, not commutative, and has trivial centralizer in `G`.
 - **Elementary abelian.** A group is *elementary abelian* when it is commutative and every element
   has order dividing one prime `p`. Mathlib has no predicate for this, and none is introduced: a
-  statement carries commutativity of `N`, as `IsMulCommutative N` or as `∀ m n : N, m * n = n * m`,
-  and `∀ n : N, n ^ p = 1` with `p` prime, the form consumed by Mathlib's
-  `AddCommGroup.zmodModule`. Under this convention the trivial group is elementary
-  abelian for every prime.
+  statement carries Mathlib's `IsMulCommutative N` and `∀ n : N, n ^ p = 1` with `p` prime, the form
+  consumed by Mathlib's `AddCommGroup.zmodModule`. Under this convention the trivial group is
+  elementary abelian for every prime.
 - **Affine groups.** The affine group of a module `V` over a ring `K` is Mathlib's group
   `V ≃ᵃ[K] V` of affine equivalences of `V` regarded as an affine space over itself, with
   `(g * h) v = g (h v)`. Its linear part is `AffineEquiv.linearHom`, valued in `V ≃ₗ[K] V`, and its
@@ -124,6 +123,8 @@ For a regular action of `N` on `Ω` and a point `a`, define the **base-point bij
   nonempty `Ω`, a transitive action with `Nat.card N = Nat.card Ω` is regular (Tau Ceti
   `TauCeti.stabilizer_eq_bot_of_natCard_eq`), and so is a semiregular action with
   `Nat.card N = Nat.card Ω`.
+- If `N` is finite and semiregular on `Ω`, then `Nat.card N` divides `Nat.card Ω`: this is Tau
+  Ceti's `TauCeti.MulAction.natCard_dvd_natCard_of_isCancelSMul`, consumed and not proved again.
 - Semiregularity passes to subgroups and, more generally, along any injective homomorphism into
   the acting group; transitivity passes to overgroups.
 - A commutative group acting faithfully and transitively is regular: the stabilizers of a
@@ -132,6 +133,7 @@ For a regular action of `N` on `Ω` and a point `a`, define the **base-point bij
 
 *Needs:* Mathlib `IsCancelSMul`, `isCancelSMul_iff_stabilizer_eq_bot`,
 `MulAction.IsPretransitive`, `MulAction.stabilizer`, `MulAction.Regular.isPretransitive`; Tau Ceti
+`TauCeti.MulAction.natCard_dvd_natCard_of_isCancelSMul`,
 `TauCeti.stabilizer_eq_bot_of_natCard_eq`.
 
 **Checks.**
@@ -151,7 +153,10 @@ For a regular action of `N` on `Ω` and a point `a`, define the **base-point bij
 Let `H` be a subgroup of `Equiv.Perm Ω` and `C` its centralizer in `Equiv.Perm Ω`. Prove
 (Dixon–Mortimer, §4.2, Lemma 4.2A and Theorem 4.2A, pp. 108–109):
 
-- If `H` is transitive then `C` is semiregular.
+- If `H` is transitive then `C` is semiregular, and for finite `Ω` its order divides the number
+  of points. These are Tau Ceti's `Subgroup.centralizer_stabilizer_eq_bot` and
+  `Subgroup.natCard_centralizer_dvd`, consumed and not proved again; the remaining items are
+  targets.
 - If `H` is transitive and `a : Ω`, the orbit of `a` under `C` is the set of points `b` with
   `stabilizer H b = stabilizer H a`; for finite `Ω` this is the set of fixed points of
   `stabilizer H a`. There is an isomorphism from the quotient of the normalizer of
@@ -172,6 +177,7 @@ Let `H` be a subgroup of `Equiv.Perm Ω` and `C` its centralizer in `Equiv.Perm 
 State the first item also inside a group: if `G` acts faithfully on `Ω` and `K ≤ G` is transitive,
 then `Subgroup.centralizer (K : Set G)` is semiregular. *Needs:* §1.1; Mathlib
 `Subgroup.centralizer`, `Subgroup.normalizer`, `MulAction.fixedPoints`; Tau Ceti
+`Subgroup.centralizer_stabilizer_eq_bot`, `Subgroup.natCard_centralizer_dvd`,
 `TauCeti.MulAction.fixedPoints_stabilizer_eq_singleton`.
 
 **Checks.**
@@ -417,7 +423,11 @@ Let `K` be a ring and `V` a `K`-module. Give `V ≃ᵃ[K] V` its action on `V` b
 
 ### 3.2 Subgroups containing the translations
 
-For a subgroup `H ≤ (V ≃ₗ[K] V)` write `V ⋊ H` for `H.comap AffineEquiv.linearHom`. Prove:
+For a subgroup `H ≤ (V ≃ₗ[K] V)` write `V ⋊ H` for `H.comap AffineEquiv.linearHom`. It is the
+case `L = ⊤` of Tau Ceti's `AffineEquiv.semidirectSubgroup H L`, the affine maps with linear part
+in `H` and value at `0` in an `H`-stable additive subgroup `L`; prove this equality, and use
+Tau Ceti's `AffineEquiv.apply_eq_linear_add`, `f x = f.linear x + f 0`, for the normal form of an
+affine map. Prove:
 
 - `V ⋊ H` contains every translation, and a subgroup `G` of the affine group containing every
   translation equals `V ⋊ (G.map AffineEquiv.linearHom)`. So `H ↦ V ⋊ H` is an order isomorphism
@@ -477,15 +487,30 @@ of `g` (§1.3) and whose value at `0` is `(regularEquiv N a).symm (g • a)`. Pr
 - `exists_affine_of_regular_normal`, the statement with the vector space, bijection and embedding
   existentially quantified.
 
+Prove the two comparisons with the ring `ℤ`, which let a group of additive automorphisms be
+handled without naming a prime.
+
+- For a `ZMod p`-module `V`, restriction of scalars is an isomorphism
+  `(V ≃ₗ[ZMod p] V) ≃* (V ≃ₗ[ℤ] V)`, and likewise `(V ≃ᵃ[ZMod p] V) ≃* (V ≃ᵃ[ℤ] V)`. Both are
+  the identity on underlying functions, and they commute with `AffineEquiv.linearHom` and with
+  `AffineEquiv.constVAddHom`. Route: an additive map between `ZMod p`-modules is `ZMod p`-linear
+  (Mathlib `ZMod.map_smul`), and an affine map is its linear part followed by a translation.
+- **Recognition over `ℤ`.** If `N` is a regular normal subgroup of `G` that is commutative, with
+  no hypothesis on its exponent, define in the same way
+  `toAffineInt N a : G →* (Additive N ≃ᵃ[ℤ] Additive N)`, with the same five properties:
+  equivariance, kernel, image of `N`, image of the group, change of base point. When `N` has
+  prime exponent `p`, `toAffineInt N a` is `toAffine N a` followed by the isomorphism above.
+
 Corollaries, for a finite group `G` acting faithfully on `Ω`:
 
 - If `G` is primitive and has a commutative minimal normal subgroup, then `Ω` has `p^d` points
   for a prime `p`, and `G` is isomorphic as a permutation group to `V ⋊ H` for `V` of dimension
   `d` over `ZMod p` and `H` irreducible on `V` (§§2.2, 3.2).
-- If `G` is 2-transitive on a nonempty `Ω` and has a regular normal subgroup, the same holds with `H` transitive on
-  the nonzero vectors (§§1.4, 3.2).
+- If `Ω` is nonempty and `G` is 2-transitive with a regular normal subgroup, the same holds
+  with `H` transitive on the nonzero vectors (§§1.4, 3.2).
 
-*Needs:* §§1.1, 1.3, 1.4, 2.2, 3.1, 3.2; Mathlib `AddCommGroup.zmodModule`; Tau Ceti
+*Needs:* §§1.1, 1.3, 1.4, 2.2, 3.1, 3.2; Mathlib `AddCommGroup.zmodModule`, `ZMod.map_smul`,
+`AddEquiv.toIntLinearEquiv`; Tau Ceti
 `TauCeti.mulAutEquivZModLinearEquiv`.
 
 **Checks.**
@@ -496,7 +521,9 @@ Corollaries, for a finite group `G` acting faithfully on `Ω`:
 - The symmetric group on three points with `p = 3`: the image is the whole affine group of
   `ZMod 3`, of order `6`.
 - The dihedral group of order `8` on four points with `N` its cyclic subgroup of order `4`: `N`
-  is commutative and regular, but no prime `p` has `n ^ p = 1` on `N`, and the hypothesis fails.
+  is commutative and regular, but no prime `p` has `n ^ p = 1` on `N`, and the hypothesis of
+  `toAffine` fails. `toAffineInt` applies: it embeds the group in the affine maps of `ZMod 4`
+  over `ℤ`, a group of order `4 · 2 = 8`, so it is an isomorphism.
   With `N` its regular subgroup `{1, (0 1)(2 3), (0 2)(1 3), (0 3)(1 2)}` the theorem applies with
   `p = 2`, and `H` has order `2` and fixes a nonzero vector.
 
@@ -595,21 +622,21 @@ is simple, not commutative, primitive and not regular. The proof has four steps,
 - **Equal suborbits.** For a normal subgroup `M` of `G` and a point `a`, the orbits of
   `stabilizer M a` on the points other than `a` are permuted transitively by `stabilizer G a`,
   hence have one size.
-- **Regular or primitive.** `N` is regular or primitive (Dixon–Mortimer, Theorem 7.2C and the
-  proof of Theorem 7.2E; Cameron, proof of Theorem 4.3). Suppose `N` is not primitive and let `B`
-  be a block of `N` that is minimal among the blocks with at least two points. The translates
-  `g • B`, `g ∈ G`, are blocks of `N`; two distinct translates meet in at most one point by
-  minimality, and by 2-transitivity any two distinct points lie in exactly one translate. The
-  stabilizer `stabilizer N a` fixes every translate through `a`, so the stabilizer in `N` of two
-  distinct points `a`, `b` fixes every point off the translate through `a` and `b`. Since
-  `B ≠ Ω` there is a point `c` off that translate, and the same argument for the pair `a`, `c`
-  shows that it fixes the remaining points too. So two-point stabilizers in `N` are trivial. If `stabilizer N a` is nontrivial, it
-  is a trivial-intersection subgroup of `N` in the sense of Tau Ceti's `TauCeti.IsTISubgroup`,
-  and Frobenius's theorem (`TauCeti.frobeniusKernelSubgroup_normal`,
+- **Regular or primitive.** `N` is regular or primitive (Dixon–Mortimer, Theorem 7.2C and the proof
+  of Theorem 7.2E; Cameron, proof of Theorem 4.3). Suppose `N` is not primitive and let `B` be a
+  block of `N` that is minimal among the blocks with at least two points. The translates `g • B`, `g
+  ∈ G`, are blocks of `N`; two distinct translates meet in at most one point by minimality, and by
+  2-transitivity any two distinct points lie in exactly one translate. The stabilizer `stabilizer N
+  a` fixes every translate through `a`, so the stabilizer in `N` of two distinct points `a`, `b`
+  fixes every point off the translate through `a` and `b`. Since `B ≠ Ω` there is a point `c` off
+  that translate, and the same argument for the pair `a`, `c` shows that it fixes the remaining
+  points too. So two-point stabilizers in `N` are trivial. If `stabilizer N a` is nontrivial, it is
+  a trivial-intersection subgroup of `N` in the sense of Tau Ceti's `TauCeti.IsTISubgroup`, and
+  Frobenius's theorem (`TauCeti.frobeniusKernelSubgroup_normal`,
   `TauCeti.card_frobeniusKernelSubgroup`) gives a normal subgroup of `N` of order `Nat.card Ω`,
   consisting of `1` and the elements of `N` with no fixed point. This set is invariant under
-  conjugation by `G`, so it is a normal subgroup of `G` properly contained in `N`, which
-  contradicts minimality.
+  conjugation by `G`, so it is a normal subgroup of `G` properly contained in `N`, which contradicts
+  minimality.
 - **One simple factor.** If `N` is primitive and not regular, then `N` is simple and not
   commutative (Dixon–Mortimer, proof of Theorem 7.2E). By FiniteGroupInvariants §0.3, `N` is a
   direct product of `k` copies of a simple group `T`, and `T` is not commutative because a
@@ -728,8 +755,12 @@ The following belong elsewhere.
   group, with their theory for abstract groups, belong to FiniteGroupInvariants §§0.3, 0.7, 1.5
   and 3.1. This roadmap proves statements about them only for groups acting on sets.
 - The alternatives for the socle of a finite primitive group are also stated in
-  ArithmeticDynamicsPartII §7.5a, for its application. §2.2 states the same alternatives in
-  general form, including the centralizer in the symmetric group that §7.5a asks for.
+  ArithmeticDynamicsPartII §7.5a, which names itself their owner for its application. The
+  boundary is this: Layer 2 here states and proves the alternatives for every faithful primitive
+  action, including the centralizer in the symmetric group, and the statement of §7.5a is the
+  special case of a finite group. This roadmap does not change §7.5a; an implementation of
+  Layer 2 discharges the structural part of it, and the quantitative section bounds of §7.5a
+  are not part of this roadmap.
 - The list of finite 2-transitive groups, the semilinear groups, and every statement about a
   particular family of groups belong to FiniteTwoTransitiveGroups.
 - Frobenius groups are used only through Tau Ceti's Frobenius kernel in §5.1. Their general
@@ -737,11 +768,11 @@ The following belong elsewhere.
 - Whether the socle of a finite almost simple primitive group can be regular is not part of this
   roadmap: the known proof that it cannot uses the solvability of the outer automorphism groups
   of the finite simple groups.
-- The O'Nan–Scott theorem is not part of this roadmap: beyond §2.2 it requires the diagonal
-  action, the product action of a wreath product and twisted wreath products, and it classifies
-  the primitive groups whose socle is neither commutative nor simple. Tau Ceti's
-  `TauCeti.WreathProduct.isPreprimitive_product` on the primitivity of the product action is not used
-  here.
+- The O'Nan–Scott theorem is not part of this roadmap: beyond §2.2 it requires the diagonal action,
+  the product action of a wreath product and twisted wreath products, and it classifies the
+  primitive groups whose socle is neither commutative nor simple. Tau Ceti's
+  `TauCeti.WreathProduct.isPreprimitive_product` on the primitivity of the product action is not
+  used here.
 - No statement here depends on the classification of finite simple groups or on the Schreier
   conjecture.
 - Infinite permutation groups are covered exactly as far as the stated hypotheses allow. The
@@ -787,6 +818,12 @@ The following belong elsewhere.
 All paths are relative to the Tau Ceti repository.
 
 - `TauCeti/GroupTheory/GroupAction/Transitive.lean`: `TauCeti.stabilizer_eq_bot_of_natCard_eq`.
+  `TauCeti/GroupTheory/GroupAction/Free.lean`:
+  `TauCeti.MulAction.natCard_dvd_natCard_of_isCancelSMul`.
+- `TauCeti/GroupTheory/Perm/Centralizer.lean`: `Subgroup.centralizer_stabilizer_eq_bot`,
+  `Subgroup.natCard_centralizer_dvd`, for a transitive subgroup of `Equiv.Perm α`.
+- `TauCeti/LinearAlgebra/AffineSpace/AffineEquiv.lean`: `AffineEquiv.semidirectSubgroup`,
+  `AffineEquiv.mem_semidirectSubgroup_iff`, `AffineEquiv.apply_eq_linear_add`.
 - `TauCeti/GroupTheory/GroupAction/Primitive.lean`: `MulAction.IsPreprimitive.of_le`,
   `TauCeti.MulAction.fixedPoints_stabilizer_eq_singleton`, for a faithful primitive action on a
   nontrivial type and a nontrivial stabilizer.
@@ -814,8 +851,8 @@ All paths are relative to the Tau Ceti repository.
 - W. Burnside, *Theory of Groups of Finite Order*, 2nd ed., Cambridge University Press, 1911,
   §154.
 - P. J. Cameron, *Permutation Groups*, London Mathematical Society Student Texts 45, Cambridge
-  University Press, 1999: §1.7 (regular normal subgroups), §1.8 (Theorem 1.6), §4.2, Theorems 4.3 and
-  4.4.
+  University Press, 1999: §1.7 (regular normal subgroups), §1.8 (Theorem 1.6), §4.2, Theorems 4.3
+  and 4.4.
 - P. J. Cameron, *Finite permutation groups and finite simple groups*, Bull. London Math. Soc.
   13 (1981), 1–22, [doi:10.1112/blms/13.1.1](https://doi.org/10.1112/blms/13.1.1): Theorem 4.1 and
   the remarks after it, Proposition 5.2.
