@@ -14,7 +14,8 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
 The roadmap is `README.md`; this file is not the roadmap. It states, against the pinned Mathlib
 and Tau Ceti, those headline targets of the roadmap that are statable at the pins, each with
 `sorry`, together with the definitions, all with real bodies, that those statements need: the
-semilinear group, the linear groups attached to a vector space structure, Hering's classes, the
+semilinear group, the linear groups attached to a vector space structure, the matrices of the
+Ree groups, Hering's classes, the
 table of almost simple rows with its socles and degrees, and the propositions
 `AffineStatement` and `AlmostSimpleDegreeStatement`. Those two definitions are propositions that
 the roadmap does not prove. Every other target, with its API and its Checks, is specified in
@@ -189,6 +190,73 @@ theorem not_isMultiplyPretransitive_three_projectiveSpecialLinearGroup {d : ℕ}
     ¬ IsMultiplyPretransitive (Matrix.ProjectiveSpecialLinearGroup (Fin d) K)
       (Projectivization K (Fin d → K)) 3 := sorry
 
+/-! ### The Ree groups (README 3.5) -/
+
+section Ree
+
+variable (m : ℕ)
+
+/-- The root element `x(t, u, v)` of the Ree group `²G₂(3 ^ (2m + 1))`, with `θ = 3 ^ m`
+(README 3.5). -/
+noncomputable def reeRoot (t u v : GaloisField 3 (2 * m + 1)) :
+    Matrix (Fin 7) (Fin 7) (GaloisField 3 (2 * m + 1)) :=
+  let θ := 3 ^ m
+  !![1, t ^ θ, -u ^ θ, (t * u) ^ θ - v ^ θ, -u - t ^ (3 * θ + 1) - (t * v) ^ θ,
+      -v - (u * v) ^ θ - t ^ (3 * θ + 2) - t ^ θ * u ^ (2 * θ),
+      t ^ θ * v - u ^ (θ + 1) + t ^ (4 * θ + 2) - v ^ (2 * θ) - t ^ (3 * θ + 1) * u ^ θ
+        - (t * u * v) ^ θ;
+    0, 1, t, u ^ θ + t ^ (θ + 1), -t ^ (2 * θ + 1) - v ^ θ,
+      -u ^ (2 * θ) + t ^ (θ + 1) * u ^ θ + t * v ^ θ,
+      v + t * u - t ^ (2 * θ + 1) * u ^ θ - (u * v) ^ θ - t ^ (3 * θ + 2) - t ^ (θ + 1) * v ^ θ;
+    0, 0, 1, t ^ θ, -t ^ (2 * θ), v ^ θ + (t * u) ^ θ,
+      u + t ^ (3 * θ + 1) - (t * v) ^ θ - t ^ (2 * θ) * u ^ θ;
+    0, 0, 0, 1, t ^ θ, u ^ θ, (t * u) ^ θ - v ^ θ;
+    0, 0, 0, 0, 1, -t, u ^ θ + t ^ (θ + 1);
+    0, 0, 0, 0, 0, 1, -t ^ θ;
+    0, 0, 0, 0, 0, 0, 1]
+
+/-- The torus element `h(l)` of the Ree group (README 3.5). -/
+noncomputable def reeTorus (l : (GaloisField 3 (2 * m + 1))ˣ) :
+    Matrix (Fin 7) (Fin 7) (GaloisField 3 (2 * m + 1)) :=
+  let θ := 3 ^ m
+  Matrix.diagonal ![((l ^ θ : (GaloisField 3 (2 * m + 1))ˣ) : GaloisField 3 (2 * m + 1)),
+    ((l * (l ^ θ)⁻¹ : (GaloisField 3 (2 * m + 1))ˣ) : GaloisField 3 (2 * m + 1)),
+    ((l ^ (2 * θ) * l⁻¹ : (GaloisField 3 (2 * m + 1))ˣ) : GaloisField 3 (2 * m + 1)), 1,
+    ((l * (l ^ (2 * θ))⁻¹ : (GaloisField 3 (2 * m + 1))ˣ) : GaloisField 3 (2 * m + 1)),
+    ((l ^ θ * l⁻¹ : (GaloisField 3 (2 * m + 1))ˣ) : GaloisField 3 (2 * m + 1)),
+    (((l ^ θ)⁻¹ : (GaloisField 3 (2 * m + 1))ˣ) : GaloisField 3 (2 * m + 1))]
+
+/-- The Weyl element `r` of the Ree group: `-1` on the antidiagonal (README 3.5). -/
+noncomputable def reeWeyl : Matrix (Fin 7) (Fin 7) (GaloisField 3 (2 * m + 1)) :=
+  Matrix.of fun i j => if (i : ℕ) + (j : ℕ) = 6 then -1 else 0
+
+/-- The Ree group `²G₂(3 ^ (2m + 1))` as a group of `7 × 7` matrices (README 3.5). -/
+noncomputable def reeGroup : Subgroup (GL (Fin 7) (GaloisField 3 (2 * m + 1))) :=
+  Subgroup.closure {g | (∃ t u v, (g : Matrix (Fin 7) (Fin 7) _) = reeRoot m t u v) ∨
+    (∃ l, (g : Matrix (Fin 7) (Fin 7) _) = reeTorus m l) ∨
+    (g : Matrix (Fin 7) (Fin 7) _) = reeWeyl m}
+
+/-- The multiplication law of the root elements (README 3.5). -/
+theorem reeRoot_mul (t u v t' u' v' : GaloisField 3 (2 * m + 1)) :
+    reeRoot m t u v * reeRoot m t' u' v' =
+      reeRoot m (t + t') (u + u' - t * t' ^ (3 * 3 ^ m))
+        (v + v' - t' * u + t * t' ^ (3 * 3 ^ m + 1) - t ^ 2 * t' ^ (3 * 3 ^ m)) := sorry
+
+/-- The norm `N(t, u, v)`, the top right entry of a root element, vanishes only at the identity
+(README 3.5). -/
+theorem reeRoot_zero_six_eq_zero_iff (t u v : GaloisField 3 (2 * m + 1)) :
+    reeRoot m t u v 0 6 = 0 ↔ t = 0 ∧ u = 0 ∧ v = 0 := sorry
+
+/-- The order of the Ree group (README 3.5). -/
+theorem natCard_reeGroup :
+    Nat.card (reeGroup m) =
+      (3 ^ (2 * m + 1)) ^ 3 * ((3 ^ (2 * m + 1)) ^ 3 + 1) * (3 ^ (2 * m + 1) - 1) := sorry
+
+/-- The Ree groups with `m ≥ 1` are simple (README 3.5). -/
+theorem isSimpleGroup_reeGroup (hm : m ≠ 0) : IsSimpleGroup (reeGroup m) := sorry
+
+end Ree
+
 /-- The Suzuki group is 2-transitive on the cosets of its Borel subgroup (README 3.4). -/
 theorem isMultiplyPretransitive_two_suzukiGroup {m : ℕ} (hm : m ≠ 0) :
     IsMultiplyPretransitive (TauCeti.suzukiGroup m)
@@ -256,7 +324,7 @@ inductive AlmostSimpleRow : Type
   /-- `Sz(2 ^ (2m + 1))`, `m ≥ 1`, on `q² + 1` points. -/
   | suzuki (m : ℕ) (hv : (LieTypeIndex.suzuki m).Valid)
   /-- `²G₂(3 ^ (2m + 1))`, `m ≥ 1`, on `q³ + 1` points. -/
-  | ree (m : ℕ) (hv : (LieTypeIndex.reeG2 m).Valid)
+  | ree (m : ℕ) (hm : 1 ≤ m)
   /-- `Sp_2m(2)`, `m ≥ 3`, on `2 ^ (m - 1) * (2 ^ m + 1)` points. -/
   | spPlus (m : ℕ) (hm : 3 ≤ m)
   /-- `Sp_2m(2)`, `m ≥ 3`, on `2 ^ (m - 1) * (2 ^ m - 1)` points. -/
@@ -292,7 +360,7 @@ abbrev Socle : AlmostSimpleRow → Type
   | psl d q _ _ => Matrix.ProjectiveSpecialLinearGroup (Fin d) (GaloisField q.p q.exponent)
   | psu q hv => CFSGIndex.Group (.lie ⟨.twistedA 2 q, hv⟩)
   | suzuki m hv => CFSGIndex.Group (.lie ⟨.suzuki m, hv⟩)
-  | ree m hv => CFSGIndex.Group (.lie ⟨.reeG2 m, hv⟩)
+  | ree m _ => reeGroup m
   | spPlus m _ => GLSymplecticFin m (ZMod 2)
   | spMinus m _ => GLSymplecticFin m (ZMod 2)
   | psl2_11 => Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod 11)
@@ -347,8 +415,8 @@ def AlmostSimpleDegreeStatement : Prop :=
       ∃ r : AlmostSimpleRow, Nonempty (T ≃* r.Socle) ∧ Nat.card Ω = r.degree
 
 /-- Hering's classes of linear groups (README 5.3), for a group `H` of additive automorphisms of
-a finite additive group `V`: the necessary conditions, in the nine classes A1 to A4, B1, B2 and C1 to C3,
-for `H` to be transitive on the nonzero elements of `V`. -/
+a finite additive group `V`: the necessary conditions, in the nine classes A1 to A4, B1, B2
+and C1 to C3, for `H` to be transitive on the nonzero elements of `V`. -/
 def IsHeringClass {V : Type*} [AddCommGroup V] (H : Subgroup (V ≃ₗ[ℤ] V)) : Prop :=
   -- A1: semilinear in dimension one
   (∃ (K : Type) (_ : Field K) (_ : Module K V),

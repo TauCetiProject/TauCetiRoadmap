@@ -47,8 +47,9 @@ transitive on the nonzero vectors. Such a group `H` satisfies one of the followi
 The headline results are these.
 
 - **The groups exist.** Every group named in the two lists is constructed, with its action, and
-  proved 2-transitive of the stated degree, with one exception: the six-dimensional module of
-  `G₂(q)` in characteristic two is not constructed. For each almost simple case the roadmap
+  proved 2-transitive of the stated degree, with one exception: for `q ≥ 4` the six-dimensional
+  module of `G₂(q)` in characteristic two is not constructed, and the affine list is not shown to
+  be attained there. For each almost simple case the roadmap
   proves the exact degree of transitivity of the socle, and the largest degree of transitivity of
   a group normalizing it. For example `M12` is 5-transitive and not 6-transitive, and no
   3-transitive group has socle `PSU_3(q)`.
@@ -60,20 +61,22 @@ The headline results are these.
   propositions is equivalent to a single proposition about all finite 2-transitive groups. None
   of these propositions is proved; a user of the classification assumes one of them, as a user of
   the classification of finite simple groups assumes its statement.
-- **Consequences.** Assuming the almost simple proposition: a finite 4-transitive group on at
-  least four points contains the alternating group of its set of points, or its socle is one of `M11`, `M12`, `M23`, `M24`
-  in its action on 11, 12, 23 or 24 points; in particular a finite 6-transitive group is
-  symmetric or alternating.
+- **Consequences.** Assuming the almost simple proposition: a finite 4-transitive group on at least
+  four points contains the alternating group of its set of points, or its socle is one of `M11`,
+  `M12`, `M23`, `M24` in its action on 11, 12, 23 or 24 points; in particular a finite 6-transitive
+  group on at least six points is symmetric or alternating.
 
 [PrimitiveGroupSocles](../PrimitiveGroupSocles/README.md) supplies Burnside's theorem, the
 description of affine groups by their linear parts, and the theorem that a regular normal subgroup
 of a 2-transitive group is elementary abelian. [SporadicOrders](../SporadicOrders/README.md)
 supplies the permutation models of the Mathieu, Higman–Sims and Conway groups, and
-[CFSGBasicProperties](../CFSGBasicProperties/README.md) the Suzuki and Ree groups with their
-Bruhat decompositions and the simplicity of the unitary, Suzuki, Ree and sporadic socles.
+[CFSGBasicProperties](../CFSGBasicProperties/README.md) the simplicity of the unitary, Suzuki
+and sporadic socles and the identification of the presented sporadic groups with their
+permutation models.
 [CFSGStatement](../CFSGStatement/README.md) supplies the index of finite simple groups in which
 the socles are named. The Tau Ceti library supplies the special linear, symplectic and unitary
-groups over finite fields.
+groups over finite fields and the Suzuki groups with their Bruhat decomposition. The Ree groups
+are built here from explicit matrices.
 
 Layer 1 collects the tools: double cosets, sharp transitivity, and three obstructions to higher
 transitivity. Layer 2 builds the semilinear groups and the transitive linear groups of the affine
@@ -112,11 +115,12 @@ consequences.
   `h v = w`. The group `V ⋊ H` is the group of PrimitiveGroupSocles §3.2 for the ring `ℤ`: the
   affine maps `v ↦ b + h v` of `V` with `h ∈ H`, a subgroup of `V ≃ᵃ[ℤ] V` acting on `V`.
 - **Socles named through the classification index.** In the table of §5.1 the socles of the
-  unitary, Suzuki, Ree and sporadic rows are the groups `TauCeti.CFSGIndex.Group` of
+  unitary, Suzuki and sporadic rows are the groups `TauCeti.CFSGIndex.Group` of
   CFSGStatement at the corresponding index, so that their finiteness and simplicity are the
   theorems of CFSGBasicProperties. The other socles are Mathlib's `alternatingGroup (Fin n)` and
   `Matrix.ProjectiveSpecialLinearGroup`, and Tau Ceti's symplectic group
-  `TauCeti.GLSymplecticFin m (ZMod 2)`. The actions of Layers 3 and 4 are built on concrete
+  `TauCeti.GLSymplecticFin m (ZMod 2)`, and the Ree row uses the matrix group `reeGroup m` of
+  §3.5. The actions of Layers 3 and 4 are built on concrete
   models: matrix groups, Tau Ceti's `TauCeti.suzukiGroup`, and the permutation models of
   SporadicOrders. They reach the socles of the table through the equivalences named in §5.1.
 - **Propositions that are not proved.** `AlmostSimpleStatement`, `AlmostSimpleDegreeStatement`,
@@ -200,11 +204,11 @@ points. Write `T_s` for `MulAction.fixingSubgroup T s` and `G_s` for
 - **Unequal orbits.** If `G` is `(k + 1)`-transitive, then the orbits of `T_s` on the points
   outside `s` all have the same cardinality. Route: `G_s` is transitive on the points outside `s`
   and normalizes `T_s`, so it permutes the orbits of `T_s` transitively.
-- **Regular subgroups of stabilizers.** If `Ω` is finite, `G` is faithful and
-  `(k + 2)`-transitive, and `Q` is a subgroup of `T_s` that is normal in `G_s` and regular on
-  the points outside `s`, then `Q` is elementary abelian. The normality holds when `Q` is characteristic in `T_s`, in particular
-  when `Q` is `T_s` itself or a normal Sylow subgroup of `T_s`. Route: `G_s` is 2-transitive on
-  the points outside `s` with regular normal subgroup `Q`; apply PrimitiveGroupSocles §1.4.
+- **Regular subgroups of stabilizers.** If `Ω` is finite, `G` is faithful and `(k + 2)`-transitive,
+  and `Q` is a subgroup of `T_s` that is normal in `G_s` and regular on the points outside `s`, then
+  `Q` is elementary abelian. The normality holds when `Q` is characteristic in `T_s`, in particular
+  when `Q` is `T_s` itself or a normal Sylow subgroup of `T_s`. Route: `G_s` is 2-transitive on the
+  points outside `s` with regular normal subgroup `Q`; apply PrimitiveGroupSocles §1.4.
 - **Transitive stabilizers.** If `G` is faithful and `(k + 2)`-transitive and `T_s` moves some
   point, then `T_s` is transitive on the points outside `s`. Route: `G_s` acts faithfully and
   primitively there; apply PrimitiveGroupSocles §2.1.
@@ -250,8 +254,12 @@ additive automorphisms `f` of `V` for which there is a ring automorphism `σ` of
   `Nat.card (semilinearGroup K V) = e * Nat.card (V ≃ₗ[K] V)`.
 - The scalar multiplications by nonzero elements of `K` form a normal subgroup of
   `semilinearGroup K V`.
-- For `V` of finite dimension at least two, the normalizer in `V ≃ₗ[ℤ] V` of the special linear
-  group `SL(V)`, the image of Mathlib's `SpecialLinearGroup K V`, is `semilinearGroup K V`. Route: the
+- Define `SL(V)`, as a subgroup of `V ≃ₗ[ℤ] V`, to be the image of the kernel of
+  `LinearEquiv.det : (V ≃ₗ[K] V) →* Kˣ`. It is the image of Mathlib's `SpecialLinearGroup K V`,
+  whose elements are the linear automorphisms of determinant one, and for `V = (Fin n → K)` it is
+  the image of `Matrix.SpecialLinearGroup (Fin n) K` acting by `Matrix.mulVec`; prove both.
+- For `V` of finite dimension at least two, the normalizer in `V ≃ₗ[ℤ] V` of `SL(V)` is
+  `semilinearGroup K V`. Route: the
   additive span of `SL(V)` in the endomorphisms of `V` is the ring of all `K`-linear
   endomorphisms, whose centre is `K`.
 - `semilinearGroup K V` acts on `ℙ K V` through Mathlib's `Projectivization.map`; define
@@ -308,13 +316,22 @@ Let `K` be a finite field with `q = p^e` elements, regarded as a vector space ov
 
 Prove, for a field `K`:
 
+- **Transport to coordinates.** For `V` of finite dimension `n` over `K` and a basis of `V`, the
+  induced isomorphism `V ≃ₗ[K] (Fin n → K)` carries `SL(V)` onto the image of
+  `Matrix.SpecialLinearGroup (Fin n) K`. For `V` of finite dimension with a nondegenerate
+  alternating `K`-bilinear form `B`, the dimension is even, say `2m`, and there is a basis in
+  which `B` has the matrix `TauCeti.JFin m K` (Tau Ceti
+  `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J`, after reindexing); the induced
+  isomorphism carries the isometry group of `B` onto the image of `TauCeti.GLSymplecticFin m K`.
+  Statements about `SL(V)` and about isometry groups below are proved in coordinates and moved
+  along these two isomorphisms.
 - For `n ≥ 2`, `Matrix.SpecialLinearGroup (Fin n) K` is transitive on the nonzero vectors of
-  `Fin n → K`. Hence every subgroup `H` of `V ≃ₗ[ℤ] V` with `SL(V) ≤ H`, for `V` of dimension at
-  least two over `K`, is transitive on the nonzero vectors.
+  `Fin n → K`. Hence every subgroup `H` of `V ≃ₗ[ℤ] V` with `SL(V) ≤ H`, for `V` of finite
+  dimension at least two over `K`, is transitive on the nonzero vectors.
 - For `m ≥ 1`, Tau Ceti's symplectic group `TauCeti.GLSymplecticFin m K` is transitive on the
-  nonzero vectors of `Fin (m + m) → K` (Tau Ceti `TauCeti.GLSymplecticFin.exists_mulVec_eq`). Hence
-  every subgroup `H` of `V ≃ₗ[ℤ] V` containing the isometry group of a nondegenerate alternating
-  bilinear form on `V` is transitive on the nonzero vectors.
+  nonzero vectors of `Fin (m + m) → K` (Tau Ceti `TauCeti.GLSymplecticFin.exists_mulVec_eq`).
+  Hence every subgroup `H` of `V ≃ₗ[ℤ] V` containing the isometry group of a nondegenerate
+  alternating bilinear form on a finite-dimensional `V` is transitive on the nonzero vectors.
 - For `V` of finite dimension at least two with a nondegenerate alternating `K`-bilinear form, the
   normalizer in `V ≃ₗ[ℤ] V` of the isometry group of the form is contained in
   `semilinearGroup K V`: its elements are the semilinear maps that multiply the form by a scalar
@@ -364,11 +381,19 @@ Each item concerns explicit groups of matrices over a prime field or over `𝔽�
   letters, and `N` is transitive on the `80` nonzero vectors. A subgroup `H` with `R ≤ H ≤ N` is
   transitive on the nonzero vectors if and only if `5` divides the order of `H ⧸ R`; up to
   conjugacy in `N` there are five such `H`, of orders `160`, `320`, `640`, `1920` and `3840`.
-- **`SL₂(5)` normalizers.** For `q ∈ {11, 19, 29, 59}`, exhibit a subgroup `S` of `SL₂(ZMod q)`
-  isomorphic to `SL₂(ZMod 5)`, by two explicit generating matrices; the product of `S` with the
-  scalar matrices has order `60 (q − 1)` and is transitive on the `q² − 1` nonzero vectors. For `K = 𝔽₉`, `SL₂(K)` has a subgroup
-  `S` isomorphic to `SL₂(ZMod 5)`; `S` is not transitive on the `80` nonzero vectors, and the
-  product of `S` with the scalar matrices, of order `480`, is.
+- **`SL₂(5)` normalizers.** For `q ∈ {11, 19, 29, 59}` let `A = !![0, −1; 1, 0]` and let `B` be
+  the matrix over `ZMod q` of the table of data below. Then `A² = B³ = (A * B)⁵ = −1`, the
+  subgroup `S` of `SL₂(ZMod q)` generated by `A` and `B` has order `120`, and the product of `S`
+  with the scalar matrices has order `60 (q − 1)` and is transitive on the `q² − 1` nonzero
+  vectors. `S` is isomorphic to `SL₂(ZMod 5)` by `A ↦ !![0, −1; 1, 0]`, `B ↦ !![0, −1; 1, 1]`.
+- **`SL₂(5)` over the field with nine elements.** Model `𝔽₉` inside the matrices over `ZMod 3` as
+  the centralizer of the matrix `J` of the data below, with `J² = −1`; a `4 × 4` matrix over
+  `ZMod 3` commuting with `J` is a `2 × 2` matrix over `𝔽₉ = (ZMod 3)[J]`. The matrices `A` and
+  `B` of the data commute with `J`, satisfy `A² = B³ = (A * B)⁵ = −1`, and generate a subgroup
+  `S` of `GL₄(ZMod 3)` of order `120`, isomorphic to `SL₂(ZMod 5)` by the same assignment as
+  above. `S` has two orbits of size `40` on the `80` nonzero vectors. With the matrix `Z` of the
+  data, which commutes with `J` and has order `8`, the group generated by `S` and `Z` has order
+  `480` and is transitive on the nonzero vectors.
 - **Regular examples.** For each of the seven pairs `(5², SL₂(3))`, `(7², 2·S₄)`,
   `(11², C₅ × SL₂(3))`, `(11², SL₂(5))`, `(23², C₁₁ × 2·S₄)`, `(29², C₇ × SL₂(5))` and
   `(59², C₂₉ × SL₂(5))` there is a subgroup of `GL₂(ZMod p)` of the stated isomorphism type that
@@ -397,9 +422,52 @@ Each item concerns explicit groups of matrices over a prime field or over `𝔽�
   `Matrix.SpecialLinearGroup (Fin 2) (ZMod 13)`, of order `2184`, transitive on the `728`
   nonzero vectors.
 
-In the last two items the transitivity is the same for the action on column vectors by
-`Matrix.mulVec` and on row vectors by `Matrix.vecMul`: a finite group of matrices has the same
-number of orbits on the two. *Needs:* Mathlib `QuaternionGroup`, `Matrix.GeneralLinearGroup`,
+- **`PSU₃(3)` in dimension six.** Over `ZMod 2`, the matrices
+
+  `!![0,1,0,1,1,1; 0,0,1,0,0,1; 1,1,0,0,1,1; 0,0,1,0,0,0; 0,1,0,0,0,0; 0,0,0,1,0,0]` and
+  `!![0,0,1,1,0,0; 1,0,0,0,0,0; 1,1,1,0,1,1; 0,0,0,1,1,1; 0,0,0,1,0,0; 0,0,0,0,1,0]`
+
+  have orders `8` and `4`, their product has order `8`, and they generate a subgroup of
+  `GL₆(ZMod 2)` of order `6048`, transitive on the `63` nonzero vectors and isomorphic to the
+  group `SU₃(3)` of §3.3, which has trivial centre.
+
+Each isomorphism above is given by its values on two generators, and is proved by the same
+route: the subgroup of the product of the two groups generated by the two pairs (generator,
+image) has the order of each factor, by the stabilizer chains of SporadicOrders Layer 0 on the
+disjoint union of the two sets acted on, so it is the graph of an isomorphism. The remaining
+isomorphisms are:
+
+- for `A₇`: the first matrix maps to `c[3, 2, 4, 5, 6, 1, 0]` and the second to `c[4, 3, 2]`
+  in `alternatingGroup (Fin 7)`;
+- for `A₆`: the first matrix maps to `c[3, 5, 1, 4, 0]` and the second to `c[3, 2, 0]` in
+  `alternatingGroup (Fin 6)`;
+- for `SL₂(13)`: the first matrix maps to `!![12, 3; 0, 12]` and the second to
+  `!![10, 9; 1, 1]` in `Matrix.SpecialLinearGroup (Fin 2) (ZMod 13)`, and the group has order
+  `2184`;
+- for `PSU₃(3)`: with `𝔽₉ = (ZMod 3)[i]`, `i² = −1`, and the Hermitian form of §3.3, the first
+  matrix maps to `!![2i, 1+i, 2+i; i, 1+2i, i; 2+2i, 1, 2]` and the second to
+  `!![1+i, 2, 2+2i; 2+2i, 1+2i, 2i; 2, 2, 2]` in `SU₃(3)`.
+
+**Data.** The matrices `B` for `SL₂(5) ≤ SL₂(ZMod q)`:
+
+| `q` | `B` |
+| --- | --- |
+| `11` | `!![0, 2; 5, 1]` |
+| `19` | `!![2, 16; 1, 18]` |
+| `29` | `!![2, 7; 12, 28]` |
+| `59` | `!![2, 28; 2, 58]` |
+
+The matrices over `ZMod 3` for the field with nine elements:
+
+- `J = !![0,2,0,0; 1,0,0,0; 0,0,0,2; 0,0,1,0]`
+- `A = !![0,0,2,0; 0,0,0,2; 1,0,0,0; 0,1,0,0]`
+- `B = !![0,2,0,2; 1,0,1,0; 1,0,1,1; 0,1,2,1]`
+- `Z = !![1,2,0,0; 1,1,0,0; 0,0,1,2; 0,0,1,1]`
+
+In every item of this section the orbit statements hold both for the action on column vectors
+by `Matrix.mulVec` and for the action on row vectors by `Matrix.vecMul`: a finite group of
+matrices has the same number of orbits on the two, and the orbit sizes stated here are the same
+for both. *Needs:* Mathlib `QuaternionGroup`, `Matrix.GeneralLinearGroup`,
 `Matrix.SpecialLinearGroup`, `Matrix.kroneckerMap`, `alternatingGroup`; Tau Ceti
 `TauCeti.nonzeroVectors`.
 
@@ -429,10 +497,10 @@ For each group `H` of §§2.2 to 2.4 that is transitive on the nonzero vectors, 
   `ZMod 2`, since it preserves the form; and for `H` the group `A₆` of §2.4.
 - `V ⋊ H` is 4-transitive on a set of at least four points only for four points
   (PrimitiveGroupSocles §1.4).
-- A finite sharply 2-transitive group on at least two points is of the form `V ⋊ H` with `H`
-  regular on the nonzero vectors. Route: by PrimitiveGroupSocles §5.1 its minimal normal subgroup is regular, because a
-  nonabelian simple minimal normal subgroup would be primitive and not regular with trivial
-  two-point stabilizers, which the Frobenius kernel excludes.
+- A finite sharply 2-transitive group on at least two points is of the form `V ⋊ H` with `H` regular
+  on the nonzero vectors. Route: by PrimitiveGroupSocles §5.1 its minimal normal subgroup is
+  regular, because a nonabelian simple minimal normal subgroup would be primitive and not regular
+  with trivial two-point stabilizers, which the Frobenius kernel excludes.
 - If `V` has `2⁶` elements and `H ≤ V ≃ₗ[ℤ] V` has a normal subgroup `N` isomorphic to the group
   of the index `²A₂(3)`, of order `6048`, then `H` is not 2-transitive on the nonzero vectors.
   Route: otherwise `31` divides the order of `H`; an element of order `31` induces the identity
@@ -540,8 +608,11 @@ form `φ(u, v) = u₁ v̄₃ + u₂ v̄₂ + u₃ v̄₁` on `Fin 3 → K`. Let 
 determinant one preserving `φ` and `PSU₃(q)` its quotient by its centre. Tau Ceti's finite
 special unitary group in rank two, the fixed subgroup of
 `TauCeti.ValidLieTypeIndex.galoisFieldTwistedFrobenius`, is the group of determinant-one
-isometries of the form with the signed reversal Gram matrix; prove that the two groups are
-conjugate in `GL₃(K)`, by an explicit matrix carrying one form to the other. Let `Ω` be the set
+isometries of the form with the signed reversal Gram matrix; the two groups are conjugate in
+`GL₃(K)` because any two nondegenerate Hermitian forms on a space over `K` are isometric
+(PotentialAutomorphyDworkMotivesPartII §0.7). Write `Q⁻` for the group of the transposes of
+the matrices `t_{α,β}` below, and `h(a) = diag(a, ā/a, ā⁻¹)` for `a ≠ 0`; the `h(a)` form the
+group `H` of diagonal matrices of `SU₃(q)`, of order `q² − 1`. Let `Ω` be the set
 of points `⟨u⟩` of `ℙ K (Fin 3 → K)` with `φ(u, u) = 0`. Prove (Dixon–Mortimer, §7.7,
 pp. 248–250):
 
@@ -550,18 +621,34 @@ pp. 248–250):
 - For `α + ᾱ + β β̄ = 0` the matrix `t_{α,β} = !![1, −β̄, α; 0, 1, β; 0, 0, 1]` lies in `SU₃(q)`.
   These matrices form a group `Q` of order `q³`, which fixes `⟨(1, 0, 0)⟩` and is regular on the
   other points of `Ω`. `Q` is not commutative.
-- For `q ≥ 3`, `SU₃(q)` is perfect and its centre is its group of scalar matrices, so the derived
-  central quotient of `SU₃(q)` is `PSU₃(q)`. Route: the matrices `t_{α,β}` and their transposes
-  generate `SU₃(q)`, and each is a commutator with a diagonal element.
-- `SU₃(q)` has an element not fixing `⟨(1, 0, 0)⟩`, so `SU₃(q)` and `PSU₃(q)` are 2-transitive on
-  `Ω`, and the action of `PSU₃(q)` is faithful.
-- `Nat.card SU₃(q) = q³ (q² − 1)(q³ + 1)`, and the centre of `SU₃(q)` has order `gcd(3, q + 1)`.
+- `Q⁻` is contained in `SU₃(q)`, fixes `⟨(0, 0, 1)⟩` and is regular on the other points of `Ω`.
+  Hence the subgroup `L` generated by `Q` and `Q⁻` is 2-transitive on `Ω`, and so are `SU₃(q)`
+  and `PSU₃(q)`; the action of `PSU₃(q)` is faithful.
+- The stabilizer in `SU₃(q)` of the two points `⟨(1, 0, 0)⟩` and `⟨(0, 0, 1)⟩` is `H`, so
+  `SU₃(q) = L · H` and `Nat.card SU₃(q) = q³ (q² − 1)(q³ + 1)`, in agreement with
+  PotentialAutomorphyDworkMotivesPartII §0.5. The centre of `SU₃(q)` is its group of scalar
+  matrices, of order `gcd(3, q + 1)`.
+- **Generation.** `SU₃(q)` is generated by `Q` and `Q⁻`. Route: it suffices that `H ≤ L`. For
+  `t = t_{α,β} ≠ 1`, one has `α ≠ 0`, and there are unique `s, s' ∈ Q⁻` with `s * t * s'`
+  exchanging `⟨(1, 0, 0)⟩` and `⟨(0, 0, 1)⟩`: `s` carries `t ⟨(0, 0, 1)⟩` to `⟨(1, 0, 0)⟩`, and
+  `s'` carries `⟨(1, 0, 0)⟩` to `t⁻¹ ⟨(0, 0, 1)⟩`. A matrix of `SU₃(q)` exchanging these two
+  points is antidiagonal, and the entry of `s * t * s'` in the first row and third column is
+  `α`, so `s * t * s' = n(α)`, the antidiagonal matrix with entries `α`, `−ᾱ/α`, `ᾱ⁻¹` from the
+  top right. Then `n(α) * n(α₀)⁻¹ = h(α/α₀)` lies in `L`, and every nonzero `α` occurs, because
+  `α + ᾱ = −β β̄` has a solution `β` for every `α`.
+- **Perfectness.** For `q ≥ 3`, `SU₃(q)` is perfect, so the derived central quotient of
+  `SU₃(q)` is `PSU₃(q)`. Route: `h(a) * t_{α,β} * h(a)⁻¹ = t_{a^(q+1) α, a^(2q−1) β}`. If
+  `a^(q+1) ≠ 1`, then `h(a)` fixes no element of `Q` other than `1`, so `t ↦ h(a) t h(a)⁻¹ t⁻¹`
+  is injective on the finite set `Q`, hence onto, and `Q` consists of commutators. A generator
+  `a` of `Kˣ`, of order `q² − 1`, has `a^(q+1) ≠ 1` exactly when `q ≥ 3`. The same holds for
+  `Q⁻`, and generation concludes.
 - `Q` is the normal Sylow `p`-subgroup of the stabilizer of `⟨(1, 0, 0)⟩` in `PSU₃(q)`. By the
   second obstruction of §1.3, no group normalizing `PSU₃(q)` on `Ω` is 3-transitive.
 
 For `q ≥ 3`, `PSU₃(q)` is simple: it is the group of the index `²A₂(q)` of CFSGStatement, through
 Tau Ceti's `TauCeti.TypeALieIndex.specialUnitaryEquivFixedPoints`, and its simplicity is
-CFSGBasicProperties T2. *Needs:* §§1.1, 1.3; Tau Ceti
+CFSGBasicProperties T2. *Needs:* §§1.1, 1.3;
+PotentialAutomorphyDworkMotivesPartII §§0.5, 0.7; Tau Ceti
 `TauCeti.ValidLieTypeIndex.galoisFieldTwistedFrobenius`,
 `TauCeti.ValidLieTypeIndex.mem_fixedSubgroup_galoisFieldTwistedFrobenius_iff`,
 `TauCeti.TypeALieIndex.specialUnitaryEquivFixedPoints`; CFSGBasicProperties T2.
@@ -611,31 +698,89 @@ Simplicity is Tau Ceti's `TauCeti.Suzuki.isSimpleGroup_suzukiGroup`. *Needs:* §
 
 ### 3.5 Ree groups
 
-For `m ≥ 1` and `q = 3^(2m+1)`, let `d` be the index `²G₂(q)` of CFSGStatement, `H` its group of
-Steinberg fixed points `d.FixedPoints`, and `d.Group` the derived subgroup of `H` modulo its
-centre. CFSGBasicProperties §5.1 constructs in `H` the twisted root group `U`, of order `q³`, its
-opposite, a Weyl representative `n` and the Bruhat cells, and proves `d.Group` simple. Let `B` be
-the normalizer of `U` in `H`. Prove:
+For `m ≥ 0` let `q = 3^(2m+1)`, `θ = 3^m` and `K = GaloisField 3 (2m+1)`, so that
+`x^(3θ²) = x` for every `x` in `K`. Define, for `t, u, v` in `K`, the upper unitriangular matrix
+`x(t, u, v)` with rows
 
-- `U` has order `q³`, and `B` is the product of `U` with a cyclic group of order `q − 1`, so it
-  has order `q³ (q − 1)`.
+1. `1`, `t^θ`, `−u^θ`, `(tu)^θ − v^θ`, `−u − t^(3θ+1) − (tv)^θ`,
+   `−v − (uv)^θ − t^(3θ+2) − t^θ u^(2θ)`, `N(t, u, v)`;
+2. `0`, `1`, `t`, `u^θ + t^(θ+1)`, `−t^(2θ+1) − v^θ`, `−u^(2θ) + t^(θ+1) u^θ + t v^θ`,
+   `v + tu − t^(2θ+1) u^θ − (uv)^θ − t^(3θ+2) − t^(θ+1) v^θ`;
+3. `0`, `0`, `1`, `t^θ`, `−t^(2θ)`, `v^θ + (tu)^θ`, `u + t^(3θ+1) − (tv)^θ − t^(2θ) u^θ`;
+4. `0`, `0`, `0`, `1`, `t^θ`, `u^θ`, `(tu)^θ − v^θ`;
+5. `0`, `0`, `0`, `0`, `1`, `−t`, `u^θ + t^(θ+1)`;
+6. `0`, `0`, `0`, `0`, `0`, `1`, `−t^θ`;
+7. `0`, `0`, `0`, `0`, `0`, `0`, `1`;
 
-- `H = B ∪ U n B`, and the factor `u` of an element `u * n * b` is unique. Hence `H` is
-  2-transitive on `H ⧸ B`, `U` is regular on the cosets other than `B` (§1.1), and there are
-  `q³ + 1` points. `B` has order `q³ (q − 1)`, so `Nat.card H = q³ (q³ + 1)(q − 1)`.
-- `H` is perfect with trivial centre, so the quotient map `H → d.Group` is an isomorphism, and
-  `d.Group` acts faithfully and 2-transitively on `q³ + 1` points.
-- `U` is the normal Sylow 3-subgroup of `B` and is not commutative, so by the second obstruction
-  of §1.3 no group normalizing `d.Group` on these points is 3-transitive.
+where `N(t, u, v) = t^θ v − u^(θ+1) + t^(4θ+2) − v^(2θ) − t^(3θ+1) u^θ − (tuv)^θ`. For `λ ≠ 0`
+let `h(λ)` be the diagonal matrix with entries `λ^θ`, `λ^(1−θ)`, `λ^(2θ−1)`, `1`, `λ^(1−2θ)`,
+`λ^(θ−1)`, `λ^(−θ)`, and let `r` be the matrix with `−1` on the antidiagonal and `0` elsewhere.
+These are the generators of the matrix group `Ree(q)` of the GAP library (file `grp/ree.gi`).
+Define `reeGroup m`, a subgroup of `GL₇(K)`, as the subgroup generated by all `x(t, u, v)`, all
+`h(λ)` and `r`. Write `U` for the set of the `x(t, u, v)`, `T` for the set of the `h(λ)`,
+`∞ = ⟨e₁⟩` and `0 = ⟨e₇⟩` for the points of `ℙ K (Fin 7 → K)` spanned by the first and last
+basis vectors, and `Ω` for the set consisting of `∞` and the points `x(t, u, v) • 0`, spanned by
+the last columns of the matrices `x(t, u, v)`. Prove:
 
-*Needs:* §§1.1, 1.3; CFSGBasicProperties §5.1; Tau Ceti `TauCeti.ValidLieTypeIndex.FixedPoints`,
-`TauCeti.ValidLieTypeIndex.Group`.
+- **The root group.** `x(t, u, v) * x(t', u', v') =
+  x(t + t', u + u' − t t'^(3θ), v + v' − t' u + t t'^(3θ+1) − t² t'^(3θ))`, and
+  `x(t, u, v)⁻¹ = x(−t, −u − t^(3θ+1), −v − tu + t^(3θ+2))`. Hence `U` is a subgroup of order
+  `q³`; its centre is the set of the `x(0, 0, v)`; the `x(0, u, v)` form a commutative normal
+  subgroup of order `q²`; and `U` is not commutative.
+- **The torus.** `h` is a homomorphism, injective on `Kˣ`, so `T` is cyclic of order `q − 1`;
+  `h(λ) * x(t, u, v) * h(λ)⁻¹ = x(λ^(2−3θ) t, λ^(3θ−1) u, λ v)`; `r² = 1`; and
+  `r * h(λ) * r = h(λ⁻¹)`. Hence `B = U · T` is a subgroup of order `q³ (q − 1)`, with `U`
+  normal in it.
+- **The norm.** `N(t, u, v) = 0` only for `t = u = v = 0`, and `N` takes every nonzero value.
+  Route for the second statement, given the first: `N(t, 0, 0) = t^(4θ+2)` takes every nonzero
+  square, because `2θ + 1` is prime to `q − 1`; `N(0, 0, v) = −v^(2θ)` takes every nonzero
+  non-square, because `−1` is not a square in `K`. Route for the first statement when `t = 0`:
+  `u^(θ+1) = −v^(2θ)` with `v ≠ 0` would make `−1` a square. The first statement for `t ≠ 0` is
+  the anisotropy of Ree's norm form (Tits, *Les groupes simples de Suzuki et de Ree*, §5).
+- **The rank-one relation.** For `(t, u, v) ≠ 0` let `c` be the last column of `x(t, u, v)` and
+  put `φ(t, u, v) = (t', u', v')` with `t' = (−c₂/c₁)^(3θ)`, `u' = (c₃/c₁ − t'^(θ+1))^(3θ)`,
+  `v' = ((t' u')^θ − c₄/c₁)^(3θ)`; here `c₁ = N(t, u, v)`. Then `r • (x(t, u, v) • 0) =
+  x(φ(t, u, v)) • 0`, and, writing `x = x(t, u, v)`, `x' = x(φ(x))` and
+  `x'' = x(φ(x⁻¹))⁻¹`, one has `r * x * r = x' * h((−N(t, u, v))^(−3θ)) * r * x''`.
+- **The action.** `Ω` has `q³ + 1` points and is invariant under `reeGroup m`. `U` fixes `∞`
+  and is regular on the other points, and `r` exchanges `∞` and `0`, so `reeGroup m` is
+  2-transitive on `Ω`. By the rank-one relation, `reeGroup m = B ∪ U r B`, the stabilizer of
+  `∞` is `B`, the stabilizer of `∞` and `0` is `T`, the action on `Ω` is faithful, and
+  `Nat.card (reeGroup m) = q³ (q³ + 1)(q − 1)`.
+- **No higher transitivity.** `U` is the normal Sylow 3-subgroup of `B` and is not commutative,
+  so by the second obstruction of §1.3 no group normalizing `reeGroup m` on `Ω` is 3-transitive.
+- **Simplicity.** For `m ≥ 1`, `reeGroup m` is simple. Route: Iwasawa's criterion for the
+  primitive action on `Ω` and the commutative normal subgroup `{x(0, u, v)}` of `B`. The group
+  is perfect: for a generator `λ` of `Kˣ` and `q > 3` none of `λ`, `λ^(3θ−1)`, `λ^(2−3θ)` is
+  `1`, so `h(λ)` fixes no element of `U` other than `1` and every element of `U` is a
+  commutator; the subgroup generated by `U` and `r U r` contains every `h(λ) * r` by the
+  rank-one relation and the surjectivity of `N`, hence `T` and `r`. The normal subgroup
+  generated by the conjugates of `{x(0, u, v)}` is transitive, so its quotient is a quotient of
+  the solvable group `B`, and is trivial.
+- **Comparison with the classification index.** For `m ≥ 1` let `d` be the index `²G₂(q)` of
+  CFSGStatement. Construct an isomorphism `d.Group ≃* reeGroup m`. Route: Tau Ceti's carrier of
+  `d` is a group of `7 × 7` matrices over the algebraic closure of `ZMod 3`; exhibit a matrix
+  `P` over `ZMod 3` such that conjugation by `P`, after extension of coefficients, carries the
+  generators `x(t, 0, 0)`, `x(0, u, 0)`, `x(0, 0, v)`, `h(λ)` and `r` into the fixed points
+  `d.FixedPoints` of the Steinberg endomorphism; the image contains the twisted root groups of
+  CFSGBasicProperties §5.1, which generate the fixed points by that section; and `reeGroup m`
+  is perfect with trivial centre, so it is its own derived central quotient. Nothing else in
+  this roadmap uses this comparison.
+
+*Needs:* §§1.1, 1.3; PrimitiveGroupSocles §1.4; Mathlib `GaloisField`,
+`MulAction.IwasawaStructure.isSimpleGroup`; for the comparison only, CFSGBasicProperties §5.1 and
+Tau Ceti `TauCeti.ValidLieTypeIndex.FixedPoints`, `TauCeti.ValidLieTypeIndex.Group`.
 
 **Checks.**
 
-- `m = 1`: `q = 27`, `19684` points, order `27³ · 19684 · 26 = 10073444472`.
-- `m = 0` is excluded from this family. The order formula would give `27 · 28 · 2 = 1512` on
-  `28` points, the order and degree of the group of §4.6, which is not simple.
+- `m = 0`: `q = 3`, `θ = 1`, and `reeGroup 0` has order `27 · 28 · 2 = 1512`. Its derived
+  subgroup has order `504`, so it is not simple: `h(−1)` fixes `x(0, 1, 0)`, since
+  `(−1)^(3θ−1) = 1`, and the perfectness step fails.
+- `m = 1`: `q = 27`, `θ = 3`, `19684` points, order `27³ · 19684 · 26 = 10073444472`.
+- `x(1, 0, 0)` and `x(0, 1, 0)` do not commute: by the multiplication law their two products are
+  `x(1, 1, −1)` and `x(1, 1, 0)`.
+- `N(0, 0, 1) = −1` and `N(1, 0, 0) = 1`. A torus law with `λ^(3θ−2)` in place of `λ^(2−3θ)`
+  agrees with the stated one for `q = 3` and fails for `q = 27`.
 
 ### 3.6 Symplectic groups over the field with two elements
 
@@ -657,11 +802,14 @@ with Exercises 7.7.7 and 7.7.8 for `m = 2`):
 - For `m ≥ 3` the stabilizer of two points of `Ω^ε` has exactly two orbits on the other points,
   of sizes `2^(2m−2)` and `2^(2m−2) + ε 2^(m−1) − 2`. Route: the stabilizer of `θ` is its
   isometry group, the other points of `Ω^ε` are the `θ + ω a ·` with `a ≠ 0` and `θ a = 0`, and
-  the isometry group of `θ` is transitive on the pairs `(a, b)` of such vectors with
-  `ω a b = 1`, and on the linearly independent pairs with `ω a b = 0`. This is Witt's theorem
-  for the quadratic form `θ` over `ZMod 2`, a target of this section; the transvections `t_c`
-  with `θ c = 1` and `ω a c = 0` fix `θ` and `a` and generate enough of the stabilizer. Hence `G` is exactly 2-transitive on each,
-  and by §1.3 no group normalizing `G` there is 3-transitive.
+  the following holds. **Target:** the isometry group of `θ` is transitive on the ordered pairs
+  `(a, b)` of nonzero vectors with `θ a = θ b = 0` and `ω a b = 1`, and on the ordered pairs of
+  linearly independent vectors with `θ a = θ b = 0` and `ω a b = 0`. Route: in both cases the
+  linear map between the spans carrying one pair to the other is an isometry for `θ`, and it
+  extends to an isometry of `V` by the extension theorem of QuadraticFormInvariantsPartII §0.3,
+  whose hypothesis holds because the polar form `ω` is nondegenerate. Hence `G` is exactly
+  2-transitive on each of `Ω⁺` and `Ω⁻`, and by §1.3 no group normalizing `G` there is
+  3-transitive.
 - For `m ≥ 3`, `G` is simple. Route: Iwasawa's criterion (Mathlib
   `MulAction.IwasawaStructure.isSimpleGroup`) with Tau Ceti's
   `TauCeti.GLSymplecticFin.iwasawaStructure` on the points of `ℙ (ZMod 2) V`, which are the
@@ -670,9 +818,9 @@ with Exercises 7.7.7 and 7.7.8 for `m = 2`):
   orbits of sizes `2^(2m−1)` and `2^(2m−1) − 2` on the other vectors and neither `2^(2m−1) + 1` nor
   `2^(2m−1) − 1` divides `2^(2m) − 1`.
 
-*Needs:* §§1.3, 2.3; Mathlib `QuadraticMap.polar`, `MulAction.IwasawaStructure.isSimpleGroup`; Tau Ceti
-`TauCeti.GLSymplecticFin`, `TauCeti.JFin`, `TauCeti.GLSymplecticFin.iwasawaStructure`,
-`TauCeti.GLSymplecticFin.commutator_eq_top_of_three_le`,
+*Needs:* §§1.3, 2.3; QuadraticFormInvariantsPartII §0.3; Mathlib `QuadraticMap.polar`,
+`MulAction.IwasawaStructure.isSimpleGroup`; Tau Ceti `TauCeti.GLSymplecticFin`, `TauCeti.JFin`,
+`TauCeti.GLSymplecticFin.iwasawaStructure`, `TauCeti.GLSymplecticFin.commutator_eq_top_of_three_le`,
 `TauCeti.GLSymplecticFin.exists_mulVec_eq`.
 
 **Checks.**
@@ -726,24 +874,33 @@ CFSGBasicProperties P1.
 
 Prove:
 
-- `PSL₂(ZMod 11)`, of order `660`, has a subgroup `L` of index `11`, exhibited by two explicit
-  generating matrices; it is isomorphic to `alternatingGroup (Fin 5)`. The action
+- Let `L` be the image in `PSL₂(ZMod 11)` of the subgroup of `SL₂(ZMod 11)` generated by
+  `!![0, −1; 1, 0]` and `!![0, 2; 5, 1]`, the group `S` of §2.4 for `q = 11`. It has order `60`
+  and index `11`. The action
   of `PSL₂(ZMod 11)` on the `11` cosets of `L` is faithful and exactly 2-transitive; the
   stabilizer of two points has order `6` and orbits of sizes `3` and `6` on the other nine, so
   no group normalizing it is 3-transitive.
 - The group of permutations of `ZMod 11` that permute the eleven translates of the set
   `{1, 3, 4, 5, 9}` of nonzero squares has order `660`, and the action above is isomorphic to its
   action on `ZMod 11`.
-- The SporadicOrders model `M11` has a subgroup of index `12`, exhibited by explicit words in the
-  generators of the model. The action of `M11` on its `12` cosets
-  is faithful and exactly 3-transitive; the stabilizer of three points has order `6` and orbits
-  of sizes `3` and `6` on the other nine, so no group normalizing it is 4-transitive.
+- Let `a'`, `b'` be the permutations of `Fin 12` given by the ATLAS files `M11G1-p12B0.m1` and
+  `M11G1-p12B0.m2`, read by the conventions of SporadicOrders, and `a`, `b` the generators of
+  the SporadicOrders model `M11` on `Fin 11`. The subgroup of
+  `Equiv.Perm (Fin 11) × Equiv.Perm (Fin 12)` generated by `(a, a')` and `(b, b')` has order
+  `7920`, by SporadicOrders Layer 0 on the `23` points; so `a ↦ a'`, `b ↦ b'` extends to an
+  isomorphism from `M11` onto the subgroup of `Equiv.Perm (Fin 12)` generated by `a'` and `b'`.
+  This action of `M11` on `Fin 12` is exactly 3-transitive; the stabilizer of a point has order
+  `660`; the stabilizer of three points has order `6` and orbits of sizes `3` and `6` on the
+  other nine, so no group normalizing it is 4-transitive.
 
-*Needs:* §§1.1, 1.3; SporadicOrders Layer 1; Mathlib `Matrix.ProjectiveSpecialLinearGroup`.
+*Needs:* §§1.1, 1.3, 2.4; SporadicOrders Layers 0 and 1; Mathlib
+`Matrix.ProjectiveSpecialLinearGroup`.
 
 **Checks.**
 
 - `660 / 11 = 60` and `7920 / 12 = 660`.
+- On `Fin 12`, `a'` has order `2` with four fixed points, `b'` has order `4` with no fixed point,
+  and `a' * b'` has order `11`; `a' 0 = 5`, `b' 0 = 5` and `b'⁻¹ 0 = 3`.
 - The eleven translates of `{1, 3, 4, 5, 9}` in `ZMod 11` have size `5` and any two meet in
   exactly two points.
 - `PSL₂(ZMod 11)` also acts on the `12` points of the projective line, by §3.2; that action is
@@ -762,17 +919,28 @@ twelve points, so by §1.3 no group normalizing it is 3-transitive.
 
 ### 4.4 The Higman–Sims group on 176 points
 
-For the SporadicOrders model `HS`, a subgroup of `Equiv.Perm (Fin 100)` of order `44352000`,
-prove: `HS` has a subgroup of index `176`, of order `252000`, exhibited by explicit words in the
-generators of the model; the action of `HS` on its cosets is faithful and exactly 2-transitive; the stabilizer of two points has order
-`1440` and orbits of sizes `12`, `72` and `90` on the other `174` points, so no group normalizing
-it is 3-transitive.
+Let `a`, `b` be the generators of the SporadicOrders model `HS` on `Fin 100`, of order
+`44352000`, and let `a'`, `b'` be the permutations of `Fin 176` given by the ATLAS files
+`HSG1-p176bB0.m1` and `HSG1-p176bB0.m2`, read by the conventions of SporadicOrders. Prove:
 
-Simplicity is CFSGBasicProperties P1. *Needs:* §§1.1, 1.3; SporadicOrders Layer 1.
+- The subgroup of `Equiv.Perm (Fin 100) × Equiv.Perm (Fin 176)` generated by `(a, a')` and
+  `(b, b')` has order `44352000`, by SporadicOrders Layer 0 on the `276` points. So `a ↦ a'`,
+  `b ↦ b'` extends to an isomorphism from `HS` onto the subgroup of `Equiv.Perm (Fin 176)`
+  generated by `a'` and `b'`.
+- This action of `HS` on `Fin 176` is faithful and exactly 2-transitive. The stabilizer of a
+  point has order `252000` and is transitive on the `100` points of the model. The stabilizer of
+  two points has order `1440` and orbits of sizes `12`, `72` and `90` on the other `174` points,
+  so no group normalizing it is 3-transitive.
 
-**Checks.** `44352000 = 176 · 252000` and `252000 = 175 · 1440`; `12 + 72 + 90 = 174`. The
-action of `HS` on the `100` points of its model has a point stabilizer with orbits of sizes
-`1, 22, 77` and is not 2-transitive.
+Simplicity is CFSGBasicProperties P1. *Needs:* §1.3; SporadicOrders Layers 0 and 1.
+
+**Checks.**
+
+- `44352000 = 176 · 252000` and `252000 = 175 · 1440`; `12 + 72 + 90 = 174`.
+- On `Fin 176`, `a'` has order `2` with `16` fixed points, `b'` has order `5` with one fixed
+  point, and `a' * b'` has order `11`; `a' 0 = 1`, `b' 0 = 2` and `b'⁻¹ 0 = 18`.
+- The action of `HS` on the `100` points of its model has a point stabilizer with orbits of sizes
+  `1, 22, 77` and is not 2-transitive.
 
 ### 4.5 The Conway group `Co3` on 276 points
 
@@ -827,17 +995,18 @@ section named in the last column. The socles are:
   `Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod 11)` for `psl2_11`, and
   `Matrix.ProjectiveSpecialLinearGroup (Fin 2) (GaloisField 2 3)` for `psl2_8`;
 - `TauCeti.GLSymplecticFin m (ZMod 2)` for `spPlus m` and `spMinus m`;
+- `reeGroup m` of §3.5 for `ree m`;
 - the group `TauCeti.CFSGIndex.Group` of the classification index for the other rows: the
-  indices `²A₂(q)`, `²B₂(2^(2m+1))`, `²G₂(3^(2m+1))` and the sporadic names `M11`, `M12`, `M22`,
-  `M23`, `M24`, `HS`, `Co3`.
+  indices `²A₂(q)`, `²B₂(2^(2m+1))` and the sporadic names `M11`, `M12`, `M22`, `M23`, `M24`,
+  `HS`, `Co3`.
 
-For a row whose socle is a group of the classification index, the action on `r.Point` is that of
-the concrete model, transported along an isomorphism which is part of the construction: Tau
-Ceti's `TauCeti.SuzukiLieIndex.groupEquivSuzukiGroup` for the Suzuki groups; the isomorphism of
-the derived central quotient of `SU₃(q)` with `PSU₃(q)` built on
-`TauCeti.TypeALieIndex.specialUnitaryEquivFixedPoints` for the unitary groups; the isomorphism of
-§3.5 for the Ree groups; and the isomorphisms of the presented sporadic groups with the
-SporadicOrders models, from CFSGBasicProperties P1, for the sporadic rows.
+For a row whose socle is a group of the classification index, the action on `r.Point` is that of the
+concrete model, transported along an isomorphism which is part of the construction: Tau Ceti's
+`TauCeti.SuzukiLieIndex.groupEquivSuzukiGroup` for the Suzuki groups; the isomorphism of the derived
+central quotient of `SU₃(q)` with `PSU₃(q)` built on
+`TauCeti.TypeALieIndex.specialUnitaryEquivFixedPoints` for the unitary groups; and the isomorphisms
+of the presented sporadic groups with the SporadicOrders models, from CFSGBasicProperties P1, for
+the sporadic rows.
 
 In the table, the fourth column is the exact degree of transitivity of the socle, and the fifth
 is the largest `k`, at most the degree, such that some group normalizing the socle on these
@@ -877,8 +1046,8 @@ as the summary of Layers 3 and 4:
   `k` equals the degree exactly for `alternating n` and for `psl 2 4`, where the symmetric group
   normalizes the socle.
 
-*Needs:* Layers 3 and 4; CFSGBasicProperties A0 for the simplicity of the socles named through
-the classification index.
+*Needs:* Layers 3 and 4; CFSGBasicProperties T2, T3 and P1 for the simplicity of the socles
+named through the classification index.
 
 **Checks.**
 
@@ -948,7 +1117,11 @@ elements of `V`, `IsHeringClass H` holds. Prove:
 - The converse statements: a group `H` in class A2 or A3 is transitive on the nonzero vectors
   (§2.3); a group in class A1 containing the multiplications by nonzero elements is (§2.2); each
   of the classes B1, B2, C1, C2, C3 contains a transitive group for each of its values of `p^d`,
-  and for B2 the transitive groups are those of §2.4.
+  and for B2 the transitive groups are those of §2.4; class A4 with `q = 2` contains a
+  transitive group, the group of order `6048` of §2.4, which is isomorphic to the group of the
+  index `²A₂(3)` through §3.3. Class A4 with
+  `q ≥ 4` has no converse target in this roadmap: no group in it is exhibited, and the
+  proposition `AffineStatement` does not depend on one.
 - `IsHeringClass` is invariant under an additive isomorphism `e : V ≃+ V'`: `IsHeringClass H`
   holds if and only if it holds for the conjugate of `H` by `e`.
 - `AffineStatement` for `V` in `Type` implies it in every universe.
@@ -964,8 +1137,9 @@ elements of `V`, `IsHeringClass H` holds. Prove:
 - `V` of order `16` and `H` of order `720`: `H` is the symplectic group of class A3 with
   `K = ZMod 2`. Its subgroup of index two is isomorphic to `A₆`, contains no symplectic group of
   a form, and is in class C1.
-- `V` of order `64` and `H` of order `6048`: class A4 with `q = 2`, where the normal subgroup is
-  the group `PSU₃(3)` of the index `²A₂(3)`.
+- `V` of order `64` and `H` transitive on the nonzero vectors and isomorphic to `PSU₃(3)`, of
+  order `6048`: class A4 with `q = 2`, where the normal subgroup is `H` itself, the group of the
+  index `²A₂(3)`.
 - The group `V = 0` has no nonzero element, every `H` is transitive on the empty set, and no
   class holds: the hypothesis that `V` has more than one element is needed.
 - `V` of order `25` and `H` of order `24` isomorphic to `SL₂(3)`: `H` is regular on the nonzero
@@ -980,20 +1154,26 @@ elements of `V`, `IsHeringClass H` holds. Prove:
 Define the proposition `TwoTransitiveStatement`: for every finite group `G` acting faithfully and
 2-transitively on a type `Ω` with at least two points, one of the following holds.
 
-- There are a finite commutative additive group `V`, a subgroup `H` of `V ≃ₗ[ℤ] V` with
-  `IsHeringClass H`, and a bijection `f : Ω ≃ V` under which the permutations of `Ω` induced by
-  `G` are exactly the maps `v ↦ b + h v` with `b ∈ V` and `h ∈ H`.
+- There are a finite commutative additive group `V`, in the universe of `Ω`, a subgroup `H` of `V
+  ≃ₗ[ℤ] V` with `IsHeringClass H`, and a bijection `f : Ω ≃ V` under which the permutations of `Ω`
+  induced by `G` are exactly the maps `v ↦ b + h v` with `b ∈ V` and `h ∈ H`.
 - `G` has a normal subgroup `T` that is simple, not commutative, and has trivial centralizer,
   and there is a row `r` of the table such that `(T, Ω)` and `(r.Socle, r.Point)` are isomorphic
   as permutation groups.
 
 Prove, without assuming any of these propositions:
 
-- `TwoTransitiveStatement ↔ AffineStatement ∧ AlmostSimpleStatement`. The forward direction
+- **Universes.** Each of the four propositions has the universes of its groups and sets as
+  parameters. Each of them, for groups and sets in `Type`, implies itself in all universes; for
+  `TwoTransitiveStatement` this holds because a finite group acting faithfully and transitively
+  on a set is isomorphic, with its action, to one in `Type`, and `IsHeringClass` is invariant
+  under additive isomorphisms.
+- For groups and sets in `Type`, `TwoTransitiveStatement ↔ AffineStatement ∧
+  AlmostSimpleStatement`; with the previous item this gives the equivalence of the three in all
+  universes. The forward direction
   applies the statement to the groups `V ⋊ H` and to the given almost simple group; the reverse
-  direction is Burnside's theorem with the recognition of affine groups (PrimitiveGroupSocles
-  §§3.3 and 5.2), the group `H` being the image of a point stabilizer, read in `V ≃ₗ[ℤ] V`
-  through the identification of `ZMod p`-linear and additive automorphisms. In the forward
+  direction is Burnside's theorem with the recognition over `ℤ` of PrimitiveGroupSocles §3.3,
+  the group `H` being the group of linear parts of the image of a point stabilizer. In the forward
   direction, a bijection as in the first alternative for a group `V ⋊ H` is the composite of an
   additive isomorphism and a translation, because the translations are the only regular normal
   subgroup, and the invariance of `IsHeringClass` of §5.3 applies; the second alternative fails
@@ -1007,7 +1187,7 @@ Prove, without assuming any of these propositions:
 The derivation of `AffineStatement` and `AlmostSimpleStatement` from
 `TauCeti.ClassificationStatement` is not a target of this roadmap; see Scope and ownership.
 
-*Needs:* §§5.2, 5.3; PrimitiveGroupSocles §§1.3, 3.3, 5.1, 5.2.
+*Needs:* §§5.2, 5.3; PrimitiveGroupSocles §§1.3, 3.2, 3.3, 5.1, 5.2.
 
 **Checks.**
 
@@ -1062,13 +1242,34 @@ Prove, assuming `AffineStatement`:
 
 ### Examples
 
-A consumer that needs only the possible degrees of a 2-transitive group that is not affine uses
-`AlmostSimpleDegreeStatement`; one that needs the action uses `AlmostSimpleStatement`; one that
-treats all 2-transitive groups uses `TwoTransitiveStatement`.
+The symmetric group on four points and the group `PΓL₂(8)` on 28 points are instances of the two
+alternatives of §5.4: the first with `V` of order `4`, the second with the row `psl2_8`.
 
 ### Dependencies
 
 Layers 1 to 4; PrimitiveGroupSocles Layers 1, 3 and 5; CFSGStatement for the index.
+
+## Downstream consumers
+
+A result that uses the classification of the finite 2-transitive groups takes one of the
+propositions of Layer 5 as an explicit hypothesis, in the way that a result using the
+classification of finite simple groups takes `TauCeti.ClassificationStatement`. These
+propositions are not derived from `TauCeti.ClassificationStatement` in this roadmap, so such a
+result is conditional on the proposition it names and on nothing else from here.
+
+- A consumer that needs only the isomorphism type of the socle and the number of points of a
+  2-transitive group with no commutative normal subgroup assumes `AlmostSimpleDegreeStatement`.
+- A consumer that needs the linear part of an affine 2-transitive group assumes
+  `AffineStatement`.
+- A consumer that treats all 2-transitive groups assumes both, and uses the combined theorem
+  with degrees of §5.4.
+- A consumer that needs the action of the socle up to isomorphism of permutation groups assumes
+  `AlmostSimpleStatement` or `TwoTransitiveStatement`.
+
+`AffineStatement`, `AlmostSimpleDegreeStatement` and the combined theorem with degrees are
+stated against the pinned libraries in `Suggested.lean`. `AlmostSimpleStatement` and
+`TwoTransitiveStatement` mention the point sets `r.Point`, which exist once Layers 3 and 4 are
+built.
 
 ## Scope and ownership
 
@@ -1100,8 +1301,12 @@ The following belong elsewhere or are not part of this roadmap.
   §§7 to 9). They are not targets here. §2.4 constructs the seven exceptional regular groups, and
   §2.5 proves that a sharply 2-transitive group is affine.
 - **The module of `G₂(q)` in characteristic two.** Class A4 names the group through the
-  classification index. The embedding of `G₂(q)` in the symplectic group of dimension six and
-  its transitivity on the nonzero vectors are not constructed here, and no supplier owns them.
+  classification index. For `q ≥ 4` the embedding of `G₂(q)` in the symplectic group of
+  dimension six and its transitivity on the nonzero vectors are not constructed here: Tau
+  Ceti's model of `G₂(q)` is the adjoint one, of dimension fourteen, and no supplier has the
+  six-dimensional module, the alternating form on it, or the root elements acting on it. So the
+  roadmap does not prove that class A4 is attained for `q ≥ 4`. For `q = 2` the group is
+  `PSU₃(3)`, and its transitivity on the `63` nonzero vectors is the converse target of §5.3.
 - **Full normalizers.** Except for the alternating groups, the roadmap does not determine the
   normalizer in the symmetric group of a socle of the table; it proves which degrees of
   transitivity a group normalizing the socle can have. This is why the consequences of §5.5 are
@@ -1110,8 +1315,11 @@ The following belong elsewhere or are not part of this roadmap.
   simple groups as permutation groups** belong to PrimitiveGroupSocles.
 - **The groups themselves.** The permutation models of the Mathieu, Higman–Sims and Conway
   groups, with their orders, belong to SporadicOrders Layer 1, and their simplicity to
-  CFSGBasicProperties P1. The Suzuki and Ree groups, their Bruhat decompositions and simplicity
-  belong to CFSGBasicProperties T3 (§5.1), and the unitary groups to CFSGBasicProperties T2. The
+  CFSGBasicProperties P1. The Suzuki groups, their Bruhat decomposition and simplicity belong to
+  CFSGBasicProperties T3 (§5.1) and are in the Tau Ceti library; the simplicity of the unitary
+  groups belongs to CFSGBasicProperties T2. The Ree groups as groups of the classification index
+  belong to CFSGBasicProperties T3; this roadmap owns the matrix groups `reeGroup m` and their
+  comparison with that index. The
   Golay code description of `M24` is CFSGBasicProperties §8.1. This roadmap proves only the
   transitivity properties of these groups.
 - **Designs and geometries.** The Steiner systems, unitals, ovoids and the Higman–Sims design on
@@ -1217,9 +1425,19 @@ and the basic orbits of its table.
 ### From TauCetiRoadmap.CFSGBasicProperties
 
 T2 (simplicity of the ordinary and graph-twisted groups, used for `²A₂(q)`); T3, §5.1 (the
-Suzuki and Ree groups: twisted root groups, Bruhat cells and simplicity); P1 (recognition and
-simplicity of the sporadic groups with permutation models); A0 (every group of the classification
-index is finite and simple).
+simplicity of the Suzuki groups, and, for the comparison of §3.5 only, the twisted root groups
+of the Ree groups and the generation of the fixed points by them); P1 (recognition and
+simplicity of the sporadic groups with permutation models).
+
+### From TauCetiRoadmap.PotentialAutomorphyDworkMotivesPartII
+
+§0.5 (finite unitary groups and the order of `SU_n`) and §0.7 (any two nondegenerate Hermitian
+forms over a finite field are isometric).
+
+### From TauCetiRoadmap.QuadraticFormInvariantsPartII
+
+§0.3: the extension theorem for quadratic forms in characteristic two, in the case of the field
+with two elements.
 
 ### From TauCetiRoadmap.CFSGStatement
 
@@ -1250,6 +1468,13 @@ The index `TauCeti.CFSGIndex`, its groups, and the proposition
 - M. W. Liebeck, *The affine permutation groups of rank three*, Proc. London Math. Soc. (3) 54
   (1987), 477–516, [doi:10.1112/plms/s3-54.3.477](https://doi.org/10.1112/plms/s3-54.3.477):
   Appendix 1, Hering's Theorem, with Tables 10 and 11.
+- J. Tits, *Les groupes simples de Suzuki et de Ree*, Séminaire Bourbaki 210 (1960/61), §5: the
+  norm form of the Ree groups.
+- The GAP Group, *GAP: Groups, Algorithms, and Programming*, version 4.15, library file
+  `grp/ree.gi`: the matrices `x(t, u, v)`, `h(λ)` and `r` of §3.5.
+- R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
+  version 3, <https://brauer.maths.qmul.ac.uk/Atlas/v3/>: the files `HSG1-p176bB0` and
+  `M11G1-p12B0`.
 - M. W. Liebeck, C. E. Praeger and J. Saxl, *Regular subgroups of primitive permutation groups*,
   Mem. Amer. Math. Soc. 203 (2010), no. 952: Lemma 3.1.
 
