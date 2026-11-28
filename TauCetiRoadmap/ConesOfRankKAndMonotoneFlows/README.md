@@ -1,0 +1,663 @@
+# Roadmap: cones of rank k and monotone flows
+
+**Summary.** A flow is monotone in the classical sense when it preserves the order defined by a
+convex cone `K`; equivalently, when it preserves the relation `x − y ∈ K ∪ (−K)`. The set
+`K ∪ (−K)` is closed, invariant under multiplication by every real number, and contains lines
+but no planes. A *cone of rank `k`* is a closed subset of a real normed space that is invariant
+under multiplication by every real number and contains a linear subspace of dimension `k` but
+none of larger dimension. Such a set is not convex when `k ≥ 2`, and it defines a relation
+`x ∼ y`, meaning `x − y ∈ C`, that is reflexive and symmetric but not an order. A flow is
+*strongly monotone* with respect to `C` when it carries any two distinct related points, after
+any positive time, to points whose difference lies in the interior of `C`. This roadmap develops
+cones of rank `k`, the structure of the limit sets of strongly monotone flows and semiflows, and
+its consequence in rank 2: a Poincaré–Bendixson theorem in arbitrary finite dimension.
+
+The headline theorems are these. A point `x` is *pseudo-ordered* when two distinct points of its
+forward orbit are related; a set is *ordered* when any two of its points are related.
+
+- *Limit sets of pseudo-ordered orbits* (Feng–Wang–Wu). Let a continuous semiflow on a subset of
+  a real normed space be strongly monotone with respect to a closed symmetric set `C`, and let
+  `x` be a pseudo-ordered point whose forward orbit lies in a compact set and on whose ω-limit
+  set the time maps are injective. Then the closure of every orbit inside the ω-limit set of `x`
+  is ordered. The ω-limit set itself is ordered, or consists of equilibria, or contains a proper
+  ordered invariant subset to which every other orbit of it is asymptotic in both time
+  directions, in backward time through equilibria. In particular an ω-limit set of a
+  pseudo-ordered orbit that contains no equilibrium is ordered.
+- *Reduction to dimension `k`.* Let `C` be a cone of rank `k` in a finite-dimensional space that
+  meets some subspace of codimension `k` only at the origin. For a locally Lipschitz vector
+  field, a compact ordered invariant set is carried by a linear projection of rank `k`
+  injectively onto a compact invariant set of a Lipschitz vector field on a `k`-dimensional
+  space, and the projection conjugates the two flows.
+- *The Poincaré–Bendixson theorem for cones of rank 2* (Sánchez for `C¹` fields; Feng–Wang–Wu).
+  Let `C` be a cone of rank 2 in a finite-dimensional real normed space that meets some subspace
+  of codimension 2 only at the origin, and let `F` be a locally Lipschitz vector field that is
+  strongly monotone with respect to `C`. If a solution on `[0, ∞)` stays in a compact set, is
+  pseudo-ordered, and has no equilibrium in its ω-limit set, then that ω-limit set is a periodic
+  orbit.
+- *Quadratic cones* (R. A. Smith; Feng–Wang–Wu). If `Q` is a quadratic form that is negative
+  definite on a subspace of dimension `k` and positive definite on a complement, then
+  `{x | Q x ≤ 0}` is a cone of rank `k`, and a field `F` with
+  `B(x − y, F x − F y + λ (x − y)) < 0` for all `x ≠ y`, where `B` is the bilinear form of `Q`
+  and `λ` a real constant, is strongly monotone with respect to it. For `k = 2` the
+  Poincaré–Bendixson theorem above applies.
+
+The roadmap builds on Mathlib's flows and ω-limit sets, integral curves, convex cones and
+quadratic forms. From [PoincareBendixson](../PoincareBendixson/README.md) it takes the theory of
+limit sets and of internal chain transitivity for semiflows, the reduction of a solution confined
+to a compact set to an orbit of a globally Lipschitz field, the planar Poincaré–Bendixson theorem,
+and the theorem that a planar chain transitive set without equilibria consists of periodic
+orbits. From Tau Ceti it takes the flow of a globally Lipschitz field
+(`TauCeti.flowOfLipschitz`).
+
+Layer 1 is linear geometry: cones of rank `k`, solid and complemented cones, the two families
+of examples. Layer 2 defines monotone and strongly monotone semiflows and proves the local
+lemmas. Layer 3 proves the theorems on the order structure of ω-limit sets. Layer 4 passes to
+vector fields: strong monotonicity of a field, criteria for it, and the reduction to dimension
+`k`. Layer 5 proves the Poincaré–Bendixson theorem for cones of rank 2 and its corollaries.
+
+## Conventions
+
+- **Spaces.** `E` is a real normed space. Layers 2 and 3 assume nothing more. Layers 4 and 5,
+  and the statements of Layer 1 that say so, assume `FiniteDimensional ℝ E`.
+- **Cones of rank `k`.** `IsConeOfRank C k`, for `C : Set E` and `k : ℕ`, means: `C` is closed;
+  `c • v ∈ C` for every real `c` and every `v ∈ C`; some linear subspace of dimension `k` is
+  contained in `C`; and every linear subspace contained in `C` has dimension at most `k`
+  (Feng–Wang–Wu, Definition 2.1). The word cone is kept from the literature; a cone of rank `k`
+  is not a `ConvexCone` unless it is a linear subspace.
+- **The relation.** For `C : Set E`, write `x ∼ y` for `x − y ∈ C` and `x ≈ y` for
+  `x − y ∈ interior C`. A set `S ⊆ E` is *ordered* when `x ∼ y` for all `x, y ∈ S`, *strongly
+  ordered* when `x ≈ y` for all distinct `x, y ∈ S`, and *unordered* when `x ∼ y` fails for all
+  distinct `x, y ∈ S`. For sets, `A ∼ B` means `a ∼ b` for all `a ∈ A`, `b ∈ B`. These are
+  written out with `C` in every formal statement; no notation is introduced in Lean.
+- **Standing hypotheses on `C` in Layers 2 and 3.** `C` is closed, `0 ∈ C`, and `−v ∈ C` for
+  every `v ∈ C`. Every cone of rank `k` satisfies them; rank plays no role in those layers.
+- **Semiflows on a subset.** `D : Set E` carries the subspace topology, and a semiflow on `D` is
+  `φ : Flow (AddSubmonoid.nonneg ℝ) D`, the convention of PoincareBendixson; the time monoid is
+  written `ℝ₊`. Points of `D` are coerced to `E` to form differences. A flow `Flow ℝ E` is used
+  through `Flow.restrictNonneg` and `D = Set.univ`. An *equilibrium* of a semiflow is a point
+  fixed by every time map. The ω-limit set of `x : D` is `omegaLimit atTop φ {x}`, a subset of
+  `D`, written `ω(x)`.
+- **Precompact orbits.** The forward orbit of `x : D` is *precompact* when it is contained in a
+  compact subset of `D`. A bounded orbit in a finite-dimensional space whose closure leaves `D`
+  is not precompact.
+- **Vector fields.** In Layers 4 and 5 a vector field is `F : E → E` with
+  `LocallyLipschitzOn S F` for a set `S ⊆ E`; `S` need not be open. A forward solution is a
+  curve `γ : ℝ → E` with `IsIntegralCurveOn γ (fun _ ↦ F) (Set.Ici 0)`, a complete solution one
+  with `IsIntegralCurve γ (fun _ ↦ F)`, and the ω-limit set of a curve is
+  `{y | MapClusterPt y atTop γ}`, as in PoincareBendixson.
+- **Junk values.** If `interior C` is empty, a strongly monotone semiflow has no two distinct
+  related points at any positive time, so no pseudo-ordered point; the theorems hold vacuously
+  and no solidity hypothesis is added to them. If `C = E`, a cone of rank `finrank ℝ E`, every
+  semiflow is strongly monotone and every set is ordered.
+
+## Layer 1: cones of rank k
+
+### 1.1 Definition and first properties
+
+Define `IsConeOfRank C k` as in the Conventions. Prove:
+
+- `0 ∈ C`, `−v ∈ C` for `v ∈ C`, and `C` is a union of lines through the origin together with
+  `{0}`. The rank is unique: `IsConeOfRank C k` and `IsConeOfRank C k'` imply `k = k'`.
+- `IsConeOfRank C 0 ↔ C = {0}`. A closed linear subspace of finite dimension `k` is a cone of
+  rank `k`. If `E` is finite-dimensional, then `k ≤ finrank ℝ E`, and
+  `IsConeOfRank C (finrank ℝ E) ↔ C = Set.univ`.
+- The image of a cone of rank `k` under a continuous linear equivalence is a cone of rank `k`.
+- `interior C` and `closure Cᶜ` are invariant under multiplication by nonzero reals, and
+  `0 ∈ interior C` if and only if `C = Set.univ`.
+- If `C` is a cone of rank `k`, the relation `x ∼ y` is reflexive and symmetric, and it is
+  invariant under translation and under multiplication by reals.
+
+**Checks.**
+- In `ℝ²`, the union of the two coordinate axes is a cone of rank 1, and so is the union of
+  the closed first and third quadrants. Neither is convex. The relation defined by the first
+  is not transitive: `(1, 0) ∼ (0, 0)` and `(0, 0) ∼ (0, 1)` but not `(1, 0) ∼ (0, 1)`.
+- The closed upper half plane is not a cone of rank `k` for any `k`: it is not invariant under
+  multiplication by `−1`. A definition asking only for invariance under positive scalars would
+  admit it.
+- In `ℝ³`, `{(x, y, z) | x² + y² ≥ z²}` is a cone of rank 2 and `{(x, y, z) | x² + y² ≤ z²}` is
+  a cone of rank 1; each is the closure of the complement of the other.
+
+*Needs:* Mathlib `Submodule`, `Module.rank`, `Module.finrank`, `ContinuousLinearEquiv`.
+
+### 1.2 Solid and complemented cones
+
+Define, for `C : Set E` and `k : ℕ` (Feng–Wang–Wu, §2, p. 5):
+
+- `IsSolidOfRank C k`: there is a linear subspace `W` of dimension `k` with `W \ {0} ⊆ interior C`
+  (the cone is *`k`-solid*);
+- `IsComplementedOfRank C k`: there is a linear subspace `H` with `E ⧸ H` of dimension `k` and
+  `H ∩ C ⊆ {0}` (the cone is *complemented*).
+
+Prove:
+
+- A `k`-solid cone of rank `k` with `k ≥ 1` has nonempty interior. In finite dimension, if `C`
+  is `k`-solid then every linear subspace contained in `closure Cᶜ` has dimension at most
+  `finrank ℝ E − k`: a larger one meets `W` in a nonzero vector, which lies in `interior C`,
+  disjoint from `closure Cᶜ`.
+- In finite dimension, if `C` is a `k`-solid complemented cone of rank `k` and
+  `k < finrank ℝ E`, then `closure Cᶜ` is a cone of rank `finrank ℝ E − k`.
+- *The projection.* Let `C` be a cone of rank `k`, `H` as in `IsComplementedOfRank C k`, and
+  `W ⊆ C` a linear subspace of dimension `k`. Then `W` and `H` are complementary (`IsCompl`).
+  Let `Θ` be the projection onto `W` along `H`. For `v ∈ C`, `Θ v = 0` implies `v = 0`; so `Θ`
+  is injective on every ordered set. If `E` is finite-dimensional there is `m > 0` with
+  `m ‖v‖ ≤ ‖Θ v‖` for all `v ∈ C` (the continuous function `‖Θ v‖` is positive on the compact
+  set `C ∩ Metric.sphere 0 1`), so the inverse of `Θ` on the image of an ordered set is
+  Lipschitz.
+
+**Checks.**
+- In `ℝ³`, `C = {x² + y² ≥ z²}` is 2-solid (`W` the plane `z = 0`) and complemented (`H` the
+  `z`-axis); `Θ` is the vertical projection, and `m = 1/√2` for the Euclidean norm.
+- The union of the two coordinate axes of `ℝ²` is a complemented cone of rank 1 (`H` the
+  diagonal) that is not 1-solid: its interior is empty.
+- In `ℝ³`, the cone of rank 1 consisting of the `z`-axis alone is complemented by the plane
+  `z = 0`. The cone `{x² + y² ≥ z²}` of rank 2 is not complemented by any line through a point
+  of it, for instance the `x`-axis: complementedness depends on `H`, and the definition asks
+  only that some `H` exist.
+
+*Needs:* 1.1; Mathlib `IsCompl`, `Submodule.projectionOnto`, `Module.finrank`,
+`Submodule.finrank_sup_add_finrank_inf_eq`, `IsCompact.exists_isMinOn`.
+
+### 1.3 Two families of examples
+
+**Cones of rank 1 from convex cones.** Let `K : ConvexCone ℝ E` be closed as a set, pointed
+(`K.Pointed`, that is `0 ∈ K`), salient (`K.Salient`, that is `K ∩ (−K) ⊆ {0}`) and not `{0}`.
+Prove:
+
+- `(K : Set E) ∪ −(K : Set E)` is a cone of rank 1. Route: it contains the line through any
+  nonzero `v ∈ K`. If it contained a plane `V`, then `V \ {0}` would be the disjoint union of
+  the nonempty relatively closed sets `V ∩ K \ {0}` and `V ∩ (−K) \ {0}`, contradicting the
+  connectedness of a punctured plane.
+- `interior (K ∪ −K) \ {0} = interior K ∪ −interior K`, and `K ∪ −K` is 1-solid if and only
+  if `K` has nonempty interior. (A small ball around a nonzero point of the interior misses `0`,
+  is connected, and is the disjoint union of its closed traces on `K` and `−K`. The point `0`
+  is removed because for `E = ℝ` and `K = [0, ∞)` the union is all of `ℝ`.)
+- If `E` is finite-dimensional it is complemented: there is a linear functional that is
+  positive on `K \ {0}`, and `H` is its kernel. Route: `K ∩ Metric.sphere 0 1` is compact, its
+  convex hull is compact (Carathéodory, `convexHull_eq_union`) and does not contain `0`
+  because `K` is salient, and `geometric_hahn_banach_point_closed` separates.
+- A semiflow that preserves the order of `K` (`y − x ∈ K` implies `φ t y − φ t x ∈ K`) is
+  monotone with respect to `K ∪ −K` in the sense of 2.1.
+
+**Quadratic cones.** Let `E` be finite-dimensional, `Q : QuadraticForm ℝ E`, and `W`, `H`
+complementary subspaces with `finrank ℝ W = k`, `Q w < 0` for nonzero `w ∈ W`, and `Q h > 0`
+for nonzero `h ∈ H`. Prove:
+
+- `{x | Q x ≤ 0}` is a `k`-solid complemented cone of rank `k`, with `W` and `H` as witnesses;
+  `Q` is nondegenerate; `{x | Q x < 0} ⊆ interior {x | Q x ≤ 0}`, with equality when `H ≠ ⊥`.
+  (Feng–Wang–Wu, §6, for `k = 2`.)
+- `{x | 0 ≤ Q x}` is a cone of rank `finrank ℝ E − k`, the closure of the complement of
+  `{x | Q x ≤ 0}` when `0 < k < finrank ℝ E`.
+
+**Checks.**
+- `K = ℝ²₊`, the closed first quadrant: `K ∪ −K` is the union of the first and third
+  quadrants, of rank 1, 1-solid, complemented by the antidiagonal.
+- `K` a closed half plane is pointed but not salient, and `K ∪ −K = ℝ²` has rank 2: salience
+  is needed.
+- `Q (x, y, z) = z² − x² − y²` on `ℝ³` with `W` the plane `z = 0` and `H` the `z`-axis gives
+  the cone of rank 2 of 1.1; `−Q` with the roles of `W` and `H` exchanged gives the cone of
+  rank 1.
+- `Q (x, y) = x y` on `ℝ²`: with `W` the antidiagonal and `H` the diagonal, `{x y ≤ 0}` is the
+  union of the second and fourth closed quadrants, of rank 1.
+
+*Needs:* 1.1, 1.2; Mathlib `ConvexCone`, `ConvexCone.Pointed`, `ConvexCone.Salient`,
+`convexHull_eq_union`, `geometric_hahn_banach_point_closed`, `QuadraticForm`,
+`QuadraticMap.polar`, `IsCompl`.
+
+## Layer 2: monotone semiflows
+
+In Layers 2 and 3, `C` satisfies the standing hypotheses, `D ⊆ E`, and `φ` is a semiflow on `D`.
+
+### 2.1 Monotone and strongly monotone semiflows
+
+Define (Feng–Wang–Wu, Definition 2.2, stated there for `k`-solid cones on a Banach space):
+
+- `IsMonotoneWrt φ C`: for all `x, y : D` with `x ∼ y` and all `t`, `φ t x ∼ φ t y`;
+- `IsStronglyMonotoneWrt φ C`: for all `x, y : D` with `x ≠ y` and `x ∼ y` and all `t > 0`,
+  `φ t x ≈ φ t y`.
+
+Prove:
+
+- A strongly monotone semiflow is monotone.
+- (Feng–Wang–Wu, Remark 3.2.) If `φ` is strongly monotone, `x ≠ y`, `x ∼ y` and `τ > 0`,
+  there are neighbourhoods `U` of `x` and `V` of `y` in `D` with `φ t u ∼ φ t v` for all
+  `u ∈ U`, `v ∈ V` and `t ≥ τ`.
+- (Feng–Wang–Wu, Lemma 4.1.) If `φ` is strongly monotone, `K₁, K₂ ⊆ D` are compact and
+  disjoint and `K₁ ∼ K₂`, then for every `T > 0` there are open sets `U ⊇ K₁`, `V ⊇ K₂` of `D`
+  with `φ t u ∼ φ t v` for all `u ∈ U`, `v ∈ V` and `t ≥ T`.
+- If `φ` is strongly monotone, `S ⊆ D` is ordered and `φ t '' S = S` for some `t > 0`, then
+  `S` is strongly ordered.
+- If `φ` is monotone and `x ∼ y` fails for `φ t x`, `φ t y` at some time `t`, it fails at all
+  earlier times: being unrelated is inherited backwards along pairs of orbits.
+
+**Checks.**
+- The flow `φ t x = e^(At) x` of a linear field `A` on `E` is strongly monotone with respect to
+  a cone `C` of rank `k` if and only if `e^(At) (C \ {0}) ⊆ interior C` for all `t > 0`. For
+  `A = diag(1, 1, −1)` on `ℝ³` and `C = {x² + y² ≥ z²}` this holds:
+  `e^(At) (x, y, z) = (e^t x, e^t y, e^(−t) z)`.
+- The identity flow on `E` is monotone with respect to every `C`, and strongly monotone exactly
+  when `C \ {0} ⊆ interior C`. For a closed set invariant under scalars in a space of dimension
+  at least 2 this forces `C = {0}` or `C = E`, because `C \ {0}` is then open and closed in the
+  connected set `E \ {0}`.
+- For `C = E` every semiflow is strongly monotone; for `C = {0}` also, vacuously.
+
+*Needs:* Mathlib `Flow`, `interior`, `IsCompact.elim_finite_subcover`.
+
+### 2.2 Pseudo-ordered and unordered orbits
+
+Define `IsPseudoOrdered φ C x`: there are times `s, t` with `φ s x ≠ φ t x` and
+`φ s x ∼ φ t x` (Feng–Wang–Wu, Definition 2.3). A pseudo-ordered point is not an equilibrium.
+A point that is not pseudo-ordered has an unordered forward orbit. Prove:
+
+- If `φ` is strongly monotone and `0 ∉ interior C`, the set of pseudo-ordered points is open
+  in `D`.
+- (Feng–Wang–Wu, Theorem D.) If `φ` is strongly monotone and `x` is not pseudo-ordered and
+  has a precompact forward orbit, then `ω(x)` is unordered: `p ∼ q` fails for all distinct
+  `p, q ∈ ω(x)`. Route: if `p ≠ q` in `ω(x)` were related, 2.1 gives disjoint neighbourhoods
+  `U`, `V` and `T` with `φ T '' U ∼ φ T '' V`; the orbit of `x` visits both, at times
+  `t₁ ≠ t₂`, so `φ (t₁ + T) x ∼ φ (t₂ + T) x`. If these two points are distinct, `x` is
+  pseudo-ordered. If they are equal, the orbit of `x` is eventually periodic, so `ω(x)` is
+  contained in the forward orbit, which is unordered.
+
+**Checks.**
+- For the linear flow `(e^t x, e^t y, e^(−t) z)` and `C = {x² + y² ≥ z²}`: a point with
+  `(x, y) ≠ 0` is pseudo-ordered; a point `(0, 0, z)`, `z ≠ 0`, is not, and its forward orbit,
+  on the `z`-axis, is unordered.
+- For a classical strongly monotone flow (`C = K ∪ −K`), a pseudo-ordered orbit is one that
+  contains two points comparable in the order of `K`.
+
+*Needs:* 2.1; PoincareBendixson 1.1.
+
+## Layer 3: the order structure of limit sets
+
+In this layer `φ` is strongly monotone with respect to `C`. For a point `x` with precompact
+forward orbit on whose ω-limit set the time maps are injective
+(`∀ t, Set.InjOn (φ t) (ω(x))`), PoincareBendixson 1.1 gives the flow `ψ : Flow ℝ ↥(ω(x))`
+extending `φ`; orbits, α-limit sets and invariance inside `ω(x)` refer to `ψ`. Injectivity is
+assumption (A2) of Feng–Wang–Wu; it holds for semiflows generated by locally Lipschitz vector
+fields (4.1).
+
+### 3.1 Non-wandering points
+
+A point `x : D` is *non-wandering* when for every neighbourhood `U` of `x` in `D` and every
+time `T` there are `y ∈ U` and `t ≥ T` with `φ t y ∈ U`. Every point of the ω-limit set of any
+point is non-wandering. Prove (Feng–Wang–Wu, Proposition 3.1):
+
+- If `x` is non-wandering and `x ∼ φ T x`, `x ≠ φ T x` for some `T > 0`, then the closure of
+  the forward orbit of `x` is ordered.
+
+Route: let `T₁` be the supremum of the `t ≥ T` such that `x ∼ φ s x` for all `s ∈ [T, t]`. If
+`T₁ < ∞` and `φ T₁ x ≠ x`, the neighbourhoods of 2.1 at the pair `(x, φ T₁ x)` and the returns
+of nearby points to `x` give `x ∼ φ (T₁ + s) x` for small `|s|`, contradicting the choice of
+`T₁`; this is the argument of the source. If `T₁ < ∞` and `φ T₁ x = x`, the orbit is periodic
+and one argues directly: the set `A` of `s ≥ 0` with `x ∼ φ s x` is closed and invariant under
+adding periods, and by monotonicity and periodicity `s ∈ A` gives `p ∼ φ s p` for every `p` on
+the orbit; if moreover `φ s x ≠ x`, strong monotonicity and periodicity give `p ≈ φ s p` for
+all `p` on the compact orbit, hence `s' ∈ A` for `s'` near `s`. So `A` is open and closed in
+the complement of the set of periods, it contains `T`, and therefore it contains everything
+between two consecutive periods; `A = [0, ∞)`. The same argument run downwards from `T` shows
+`x ∼ φ s x` for `0 < s ≤ T`. Then `φ a x ∼ φ b x` for all `a, b` by monotonicity, and the
+closure is ordered because `C` is closed.
+
+**Checks.**
+- For the rotation flow on `ℂ = ℝ²` with `C = ℝ²`, every orbit is ordered.
+- The hypothesis `x ≠ φ T x` matters: for a periodic point of a flow in `ℝ³` whose orbit is
+  unordered, `x ∼ φ T x` holds trivially at the period `T`.
+
+*Needs:* 2.1.
+
+### 3.2 Orbit closures in a limit set
+
+Prove (Feng–Wang–Wu, Theorem A):
+
+- Let `x` be pseudo-ordered with precompact forward orbit and time maps injective on `ω(x)`.
+  Then for every `p ∈ ω(x)` the closure of the `ψ`-orbit of `p` is ordered.
+
+Route, as in the source: the relation between two points of the orbit of `x` passes to the
+limit and gives, for every point `ψ s p` that is not an equilibrium, a time `T > 0` with
+`ψ s p ∼ φ T (ψ s p)` and `ψ s p ≠ φ T (ψ s p)`; 3.1 makes each forward orbit closure ordered,
+and two points of the closure of the full orbit are limits of pairs lying on a common forward
+orbit.
+
+*Needs:* 2.1, 2.2, 3.1; PoincareBendixson 1.1.
+
+### 3.3 The trichotomy
+
+Let `x` be pseudo-ordered with precompact forward orbit and time maps injective on `ω(x)`.
+Prove:
+
+- (Feng–Wang–Wu, Lemma 4.2.) If `A ⊆ ω(x)` is compact and invariant and some
+  `a ∈ ω(x) \ A` has `a ∼ A`, then `A ∼ ω(x)`, and moreover there is a time `s₀` with
+  `φ s x ∼ A` for all `s ≥ s₀`. This statement does not use that `x` is pseudo-ordered.
+- (Feng–Wang–Wu, Theorem B.) One of the following holds:
+  1. `ω(x)` is ordered;
+  2. `ω(x)` is unordered and consists of equilibria;
+  3. there is an ordered invariant set `B` with `B ⊆ ω(x)` and `B ≠ ω(x)` such that for every
+     `p ∈ ω(x) \ B` the α-limit set and the ω-limit set of `p` under `ψ` are contained in `B`
+     and the α-limit set of `p` consists of equilibria.
+- *Corollary.* If `ω(x)` contains no equilibrium, then `ω(x)` is ordered, and it is strongly
+  ordered (2.1).
+
+Route: Feng–Wang–Wu, §4, Lemmas 4.1–4.3, 4.6, 4.7 and Propositions 4.4, 4.5, 4.8. The corollary
+follows because `ω(x)` is nonempty, which excludes the second alternative, and because in the
+third alternative the α-limit set of a point of `ω(x) \ B` is a nonempty set of equilibria.
+
+**Checks.**
+- For the linear flow `(e^t x, e^t y, e^(−t) z)` no nonzero orbit is precompact, and the
+  theorem says nothing; for the field of the Check of 5.1, `ω(x)` is a periodic orbit in the
+  plane `z = 0`, which is ordered: the first alternative.
+- An ω-limit set consisting of one equilibrium satisfies the first two alternatives
+  simultaneously; the alternatives are not exclusive.
+- Without strong monotonicity the corollary fails: for `C = {x² + y² ≥ z²}` in `ℝ³` and the
+  flow that rotates about the `x`-axis, the orbit of `(0, 1, 0)` is the unit circle of the
+  plane `x = 0`; it is pseudo-ordered, since `(0, 1, 0) ∼ (0, −1, 0)`, it is its own ω-limit
+  set, it contains no equilibrium, and it is not ordered, since
+  `(0, 1, 0) − (0, 1/2, √3/2) = (0, 1/2, −√3/2) ∉ C`. This flow is not monotone with respect
+  to `C`.
+
+*Needs:* 2.1, 2.2, 3.1, 3.2; PoincareBendixson 1.1.
+
+## Layer 4: strongly monotone vector fields
+
+In this layer `E` is finite-dimensional, `S ⊆ E`, and `F : E → E` with
+`LocallyLipschitzOn S F`.
+
+### 4.1 Strong monotonicity of a field and the semiflow on an orbit closure
+
+Define `IsStronglyMonotoneOn F C S`: for every `T > 0` and all curves `u, v : ℝ → E` that are
+integral curves of `F` on `Set.Icc 0 T` with values in `S` there, if `u 0 ≠ v 0` and
+`u 0 ∼ v 0` then `u t ≈ v t` for all `t ∈ Set.Ioc 0 T`. Prove:
+
+- If `φ : Flow ℝ E` is generated by `F` in the sense of PoincareBendixson (so `S = Set.univ`),
+  then `IsStronglyMonotoneOn F C Set.univ` if and only if `φ t x ≈ φ t y` for all `x ≠ y` with
+  `x ∼ y` and all `t > 0`.
+- *The semiflow on an orbit closure.* Let `γ` be a forward solution with values in a compact
+  set `K₀ ⊆ S`, and `K = closure (γ '' Set.Ici 0)`. Let `G` be the globally Lipschitz field
+  equal to `F` on `K₀` given by PoincareBendixson 2.3. Then `K` is forward invariant under
+  `TauCeti.flowOfLipschitz G`, and the restriction is a semiflow `φ` on `K`
+  (`Flow.restrictNonneg`, `Flow.restrict`) such that: `φ t (γ s) = γ (s + t)` for `s, t ≥ 0`;
+  every forward orbit of `φ` is a forward solution of `F` with values in `K`; the time maps of
+  `φ` are injective; `φ` does not depend on the choice of `G`; and the image in `E` of
+  `omegaLimit atTop φ {γ 0}` is `{y | MapClusterPt y atTop γ}`.
+- If `IsStronglyMonotoneOn F C S`, the semiflow `φ` on `K` is strongly monotone with respect
+  to `C`; the point `γ 0` is pseudo-ordered for `φ` if and only if `γ s ≠ γ t` and
+  `γ s ∼ γ t` for some `s, t ≥ 0`; an equilibrium of `φ` is a zero of `F` in `K`.
+- If `C` is a cone of rank `k`, `F (γ τ) ∈ interior C` and `F (γ τ) ≠ 0` for some `τ ≥ 0`, then
+  `γ` is pseudo-ordered in this sense: `(γ (τ + h) − γ τ) / h` lies in the open set
+  `interior C` for small `h > 0`.
+
+**Checks.**
+- `F x = A x` linear: `IsStronglyMonotoneOn F C Set.univ` is the condition
+  `e^(At) (C \ {0}) ⊆ interior C` for `t > 0` of the Check of 2.1.
+- `S` a single point `{p}` with `F p = 0`: the only solutions in `S` are constant, and the
+  field is strongly monotone on `S` for every `C`.
+
+*Needs:* 2.1, 2.2; PoincareBendixson 1.1, 2.1, 2.3; Mathlib `IsIntegralCurveOn`,
+`Flow.restrict`, `Flow.restrictNonneg`; Tau Ceti `TauCeti.flowOfLipschitz`.
+
+### 4.2 Criteria for strong monotonicity
+
+Prove:
+
+- *Quadratic cones.* (Feng–Wang–Wu, Proposition 6.1; the hypothesis there is written for all
+  `x, y` and is meant for `x ≠ y`.) Let `Q`, `W`, `H` be as in 1.3, `C = {x | Q x ≤ 0}`, and
+  `B` the symmetric bilinear form with `B(x, x) = Q x` (half of `QuadraticMap.polar Q`).
+  Suppose there is a real `λ`, of either sign, with
+  `B(x − y, F x − F y + λ • (x − y)) < 0` for all `x ≠ y` in `S`. Then
+  `IsStronglyMonotoneOn F C S`. Route: for two solutions `u, v` in `S` with `u 0 ≠ v 0`,
+  uniqueness backwards in time gives `u t ≠ v t` throughout, and
+  `d/dt [e^(2λt) Q(u − v)] = 2 e^(2λt) B(u − v, F u − F v + λ (u − v)) < 0`; so `Q(u − v)` is
+  negative at positive times when it is nonpositive at time `0`.
+- *Differential form.* If moreover `S` is open and convex, `F` is continuously differentiable
+  on `S`, and `B(z, fderiv ℝ F x z) + λ Q z < 0` for all `x ∈ S` and all `z ≠ 0`, then the
+  hypothesis of the previous bullet holds, by integrating along the segment from `y` to `x`.
+  In coordinates with `Q z = zᵀ P z` the condition is that `P DF(x) + DF(x)ᵀ P + 2λ P` is
+  negative definite for every `x ∈ S`.
+- *Cooperativity.* (Niu–Xie, Definition 2.1 and Remark 2.2, restating Sánchez, Definition 6 and
+  Proposition 1.) Let `S` be open and convex and `F` continuously differentiable on `S`. For
+  two integral curves `u, v` of `F` in `S` on `[0, T]` put
+  `A(t) = ∫₀¹ fderiv ℝ F (v t + s • (u t − v t)) ds`. Call `F` *`C`-cooperative on `S`* when,
+  for all such `u`, `v`, `T`, every solution `w` on `[0, T]` of the linear equation
+  `w' = A(t) w` with `w 0 ∈ C \ {0}` has `w t ∈ interior C` for `0 < t ≤ T`. Then a
+  `C`-cooperative field is strongly monotone on `S`: the difference `u − v` solves that
+  equation.
+
+**Checks.**
+- `F (z, w) = (f z, −μ w)` on `ℂ × ℝ`, where `f` is a field on `ℂ` with Lipschitz constant `L`
+  for the Euclidean norm and `μ > L`, with `Q (z, w) = w² − ‖z‖²`: for `d = (dz, dw)`,
+  `B(d, ΔF + λ d) ≤ (L − λ) ‖dz‖² + (λ − μ) dw²`, negative for `d ≠ 0` when `L < λ < μ`. So
+  `F` is strongly monotone with respect to `{‖z‖² ≥ w²}`, a cone of rank 2.
+- The constant `λ` may be negative: for `F = A` linear with `A = diag(1, 1, −1)` and
+  `Q = z² − x² − y²`, `B(d, A d + λ d) = −(1 + λ)(dx² + dy²) − (1 − λ) dz²`, negative for
+  `−1 < λ < 1`.
+- For `k = 0`, `W = ⊥`, `H = E` and `Q x = ‖x‖²` on a Euclidean space, the hypothesis with
+  `λ = 0` is `⟨x − y, F x − F y⟩ < 0`; the cone is `{0}`, and strong monotonicity holds
+  vacuously.
+
+*Needs:* 1.3, 4.1; Mathlib `QuadraticMap.polar`, `ODE_solution_unique_of_mem_Icc_left`,
+`fderiv`, `intervalIntegral`.
+
+### 4.3 Reduction to dimension k
+
+Let `C` be a cone of rank `k` with `IsComplementedOfRank C k`, and let `H`, `W`, `Θ` be as in
+1.2. Let `K₀ ⊆ S` be compact, `G` the globally Lipschitz field equal to `F` on `K₀`
+(PoincareBendixson 2.3), and `L ⊆ K₀` a compact ordered set invariant under the flow `Φ` of
+`G`. Prove (the last assertion of Theorem B of Feng–Wang–Wu, whose proof refers to
+Theorem 3.17 of Hirsch–Smith; here for fields, where the projected field exists):
+
+- `Θ` is injective on `L` and `m ‖a − b‖ ≤ ‖Θ a − Θ b‖` for `a, b ∈ L`.
+- `F a ∈ C` for every `a ∈ L`, so `Θ (F a) = 0` if and only if `F a = 0`. (The difference
+  quotients of the solution through `a` lie in `C`, which is closed and invariant under
+  scalars.)
+- There is a globally Lipschitz `Ĝ : W → W` with `Ĝ (Θ a) = Θ (F a)` for all `a ∈ L`
+  (`a ↦ Θ (F a)` is Lipschitz on `L`, the inverse of `Θ` on `Θ '' L` is Lipschitz, and
+  `LipschitzOnWith.extend_finite_dimension` extends).
+- With `Ψ = TauCeti.flowOfLipschitz Ĝ` on `W`: `Θ (Φ t a) = Ψ t (Θ a)` for all `a ∈ L` and
+  `t : ℝ`; `Θ '' L` is compact and invariant under `Ψ`; `Θ` restricts to a homeomorphism
+  `L ≃ₜ Θ '' L` conjugating the two flows; the zeros of `Ĝ` in `Θ '' L` are the images of the
+  zeros of `F` in `L`; and `L` is internally chain transitive for `Φ` if and only if `Θ '' L`
+  is for `Ψ` (PoincareBendixson 1.2).
+
+**Checks.**
+- `k = finrank ℝ E`, `C = E`, `H = ⊥`, `W = ⊤`: `Θ` is the identity and the statement is
+  empty.
+- `k = 1`: a compact ordered invariant set is conjugate to a compact invariant set of a flow
+  on a line, so it consists of equilibria and of orbits joining them, and contains no periodic
+  orbit. With 3.1 it follows that a periodic orbit of a field strongly monotone with respect
+  to `K ∪ −K`, for `K` as in 1.3, is unordered: if two of its points were related, 3.1 would
+  make the whole orbit ordered. This is the classical fact that a strongly monotone flow has
+  no periodic orbit containing two comparable points.
+- For the field `F (z, w) = (f z, −μ w)` of 4.2 and `L` a periodic orbit of `f` in the plane
+  `w = 0`: `Θ` is the projection to the plane and `Ĝ` may be taken to be `f`.
+
+*Needs:* 1.2, 4.1; PoincareBendixson 1.2, 2.1, 2.3; Mathlib
+`LipschitzOnWith.extend_finite_dimension`; Tau Ceti `TauCeti.flowOfLipschitz`,
+`TauCeti.eq_flowOfLipschitz`.
+
+## Layer 5: the Poincaré–Bendixson theorem for cones of rank 2
+
+### 5.1 The theorem
+
+Let `E` be finite-dimensional, `C` a cone of rank 2 with `IsComplementedOfRank C 2`, `S ⊆ E`,
+`F` locally Lipschitz on `S` with `IsStronglyMonotoneOn F C S`. Let `γ` be a forward solution
+with values in a compact set `K₀ ⊆ S`, pseudo-ordered (`γ s ≠ γ t` and `γ s ∼ γ t` for some
+`s, t ≥ 0`), and let `Ω = {y | MapClusterPt y atTop γ}`. Prove (Feng–Wang–Wu, Theorem C, for a
+semiflow on a Banach space; Sánchez, Theorem 1, for `C¹` fields on `ℝⁿ`):
+
+- If `F` has no zero in `Ω`, then there are `η : ℝ → E` and `T > 0` with
+  `IsIntegralCurve η (fun _ ↦ F)`, `Function.Periodic η T` and `Set.range η = Ω`. Moreover `Ω`
+  is strongly ordered.
+
+Route. Let `φ` be the semiflow on `K = closure (γ '' Set.Ici 0)` of 4.1 and `x = γ 0`; it is
+strongly monotone with injective time maps, `x` is pseudo-ordered, and `ω(x)` corresponds to
+`Ω`.
+
+1. By 3.3, `Ω` is ordered and strongly ordered. It is compact, connected and invariant under
+   the flow `Φ` of `G`, and internally chain transitive (PoincareBendixson 1.1, 1.2).
+2. Apply 4.3 with `L = Ω` and `k = 2`: `Θ` carries `Ω` homeomorphically onto a compact
+   connected set `A = Θ '' Ω` in the plane `W`, invariant and internally chain transitive for
+   the flow `Ψ` of the Lipschitz field `Ĝ`, and `Ĝ` has no zero on `A`.
+3. By PoincareBendixson 5.3, every point of `A` is periodic for `Ψ`, and either `A` is a
+   single periodic orbit, in which case `Ω` is the orbit of a periodic complete solution of
+   `F` and the theorem is proved, or there are a periodic orbit `J ⊆ A` and points
+   `a, b ∈ A \ J` on different sides of `J`.
+4. Exclude the second case. Let `ζ ⊆ Ω` be the preimage of `J`, a periodic orbit of `Φ`, a
+   compact invariant proper subset of `Ω`. Every point of `Ω \ ζ` is related to `ζ`, so by the
+   first statement of 3.3 there is `s₀` with `γ s ∼ ζ` for all `s ≥ s₀`. If `γ s ∈ ζ` for some
+   `s`, then `Ω = ζ`, which is excluded. Otherwise, for `s ≥ s₀` and `w ∈ ζ` the difference
+   `γ s − w` is a nonzero element of `C`, so `Θ (γ s) ≠ Θ w`: the continuous curve
+   `s ↦ Θ (γ s)`, `s ≥ s₀`, avoids `J`, hence stays on one side of `J` (PoincareBendixson 3.1).
+   Every point of `A` is a limit of points of this curve, so `A \ J` lies in the closure of
+   one side, hence on one side, of `J`. This contradicts step 3.
+
+**Checks.**
+- `E = ℂ × ℝ`, `F (z, w) = ((i + (1 − ‖z‖) / (1 + ‖z‖²)) z, −μ w)` with `μ` larger than a
+  Lipschitz constant of the planar factor, `C = {‖z‖² ≥ w²}` (4.2). The solution from
+  `(z₀, w₀)` with `z₀ ≠ 0` is bounded and pseudo-ordered (at large times `w` is small and `z`
+  moves around the unit circle), `Ω` is the unit circle of the plane `w = 0`, which contains
+  no zero of `F`, and it is a periodic orbit. The solution from `(0, w₀)`, `w₀ ≠ 0`, stays on
+  the `w`-axis, is unordered and not pseudo-ordered, and converges to the equilibrium `0`.
+- `E` a plane and `C = E`, a cone of rank 2 complemented by `H = ⊥`: every field is strongly
+  monotone, a solution is pseudo-ordered exactly when it is not constant, and the statement
+  is the planar theorem PoincareBendixson 5.5.
+- Rank 2 cannot be replaced by rank 3: for `E = ℝ³` and `C = E`, a cone of rank 3 complemented
+  by `⊥`, every field is strongly monotone and every nonconstant solution pseudo-ordered, but
+  the Poincaré–Bendixson theorem fails in `ℝ³`.
+- The conclusion is about pseudo-ordered solutions only. For a solution that is not
+  pseudo-ordered, 2.2 says that `Ω` is unordered and nothing more.
+
+*Needs:* 1.2, 3.3, 4.1, 4.3; PoincareBendixson 1.1, 1.2, 2.3, 3.1, 5.3.
+
+### 5.2 Corollaries
+
+Prove:
+
+- *Flows.* Let `φ : Flow ℝ E` be generated by `F` (so `F` is locally Lipschitz on `E`) and
+  strongly monotone with respect to a complemented cone `C` of rank 2. If the forward orbit of
+  `x` is bounded, `x` is pseudo-ordered and `ω(x)` contains no equilibrium, then `ω(x)` is a
+  periodic orbit: `ω(x) = Flow.orbit φ y` for some `y` with `F y ≠ 0` and `φ T y = y`, `T > 0`.
+- *Existence of a closed orbit.* Under the same hypotheses on `φ`, a compact forward invariant
+  set that contains a pseudo-ordered point and no equilibrium contains a periodic orbit.
+- *Quadratic cones.* Let `Q`, `W`, `H` be as in 1.3 with `finrank ℝ W = 2`, and let `F` be
+  locally Lipschitz on `S` with `B(x − y, F x − F y + λ • (x − y)) < 0` for all `x ≠ y` in `S`
+  and some real `λ`. If a forward solution `γ` stays in a compact subset of `S`, has
+  `γ s ≠ γ t` and `Q (γ s − γ t) ≤ 0` for some `s, t ≥ 0`, and `F` has no zero in its ω-limit
+  set, then that ω-limit set is the range of a periodic complete solution. (Feng–Wang–Wu,
+  Proposition 6.1 with Theorem C; under the stronger hypothesis
+  `B(x − y, F x − F y + λ (x − y)) ≤ −ε ‖x − y‖²` with `λ, ε > 0` this is the setting of
+  R. A. Smith's theorem.)
+- *Velocity in the cone.* In 5.1 the hypothesis that `γ` is pseudo-ordered may be replaced by:
+  `F (γ τ) ∈ interior C` and `F (γ τ) ≠ 0` for some `τ ≥ 0` (4.1).
+
+**Checks.**
+- The first Check of 5.1 is an instance of the quadratic-cone corollary with
+  `Q (z, w) = w² − ‖z‖²` and of the flow corollary, the field being globally Lipschitz.
+- For the linear flow of `A = diag(1, 1, −1)`, strongly monotone with respect to
+  `{x² + y² ≥ z²}`, the bounded forward orbits are those on the `z`-axis, which consists of the
+  equilibrium `0` and of points that are not pseudo-ordered: the corollaries apply to nothing,
+  consistently with the absence of periodic orbits.
+
+*Needs:* 1.3, 4.1, 4.2, 5.1; PoincareBendixson 2.1.
+
+## Scope and ownership
+
+This roadmap owns: cones of rank `k`, solid and complemented cones and the associated
+projection; monotone and strongly monotone semiflows with respect to a closed symmetric set;
+pseudo-ordered and unordered orbits; the theorems of Feng–Wang–Wu on the order structure of
+ω-limit sets (their Theorems A, B, D); strong monotonicity of vector fields with the
+quadratic-cone and cooperativity criteria; the reduction of ordered invariant sets to dimension
+`k`; and the Poincaré–Bendixson theorem for cones of rank 2.
+
+It takes from PoincareBendixson everything planar and all general topological dynamics, and
+repeats none of it.
+
+Generality. The theorems of Layer 3 are stated for continuous semiflows on subsets of normed
+spaces, the generality of Feng–Wang–Wu, since their proofs use only the topology of the phase
+space and the closedness and symmetry of `C`. The theorems of Layers 4 and 5 are stated for
+locally Lipschitz vector fields in finite dimension. This covers the `C¹` fields on `ℝⁿ` of
+Sánchez and the locally Lipschitz fields on subsets of `ℝⁿ` of Feng–Wang–Wu, §6. Theorem C of
+Feng–Wang–Wu for continuous semiflows on Banach spaces that are not generated by a vector
+field is not a target: the reduction to the plane in 4.3 projects the vector field, and a
+semiflow without one has no planar field to which the planar theory applies.
+
+Not in this roadmap: the cones of sign variations (the sets of vectors with at most `k − 1`
+sign changes) and `k`-cooperative systems, with their theory of compound matrices and total
+positivity; monotone cyclic feedback systems and integer-valued Lyapunov functionals; the
+generalized Perron–Frobenius and Krein–Rutman theorems for operators preserving a cone of rank
+`k` (Krasnosel'skij–Lifshits–Sobolev, Fusco–Oliva), which the route taken here does not use;
+generic convergence and the generic Poincaré–Bendixson theorem for strongly monotone flows; the
+closing lemma and the invariant manifold theory used in Sánchez's original proof; classical
+monotone dynamical systems beyond the identification of 1.3 (monotone convergence criterion,
+limit set dichotomy, competitive and cooperative systems); and semiflows of delay and parabolic
+equations.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- `Flow`, `Flow.restrict`, `Flow.restrictNonneg`, `Flow.orbit`, `omegaLimit`
+  (`Mathlib.Dynamics.Flow`, `Mathlib.Dynamics.OmegaLimit`).
+- `IsIntegralCurve`, `IsIntegralCurveOn` (`Mathlib.Analysis.ODE.Basic`);
+  `ODE_solution_unique_of_mem_Icc_left` (`Mathlib.Analysis.ODE.ExistUnique`).
+- `LocallyLipschitzOn`, `LipschitzWith`, `LipschitzOnWith.extend_finite_dimension`.
+- `Submodule`, `IsCompl`, `Submodule.projectionOnto`, `Module.rank`, `Module.finrank`,
+  `Submodule.finrank_sup_add_finrank_inf_eq`, `ContinuousLinearEquiv`.
+- `ConvexCone`, `ConvexCone.Pointed`, `ConvexCone.Salient` (`Mathlib.Geometry.Convex.Cone.Basic`);
+  `convexHull_eq_union`; `geometric_hahn_banach_point_closed`.
+- `QuadraticForm`, `QuadraticMap.polar`.
+- `IsCompact.exists_isMinOn`, `IsCompact.elim_finite_subcover`, `MapClusterPt`,
+  `Function.Periodic`, `fderiv`, `intervalIntegral`.
+
+### From Tau Ceti
+
+- `TauCeti.flowOfLipschitz`, `TauCeti.eq_flowOfLipschitz`,
+  `TauCeti.hasDerivAt_flowOfLipschitz` (`TauCeti.Dynamics.Flow.OfLipschitz`).
+
+### From TauCetiRoadmap.PoincareBendixson
+
+- 1.1: limit sets of points of flows and semiflows: compactness, connectedness and invariance
+  of the ω-limit set of a point with precompact forward orbit; the flow on a compact invariant
+  set on which the time maps of a semiflow are injective.
+- 1.2: `IsInternallyChainTransitive`; ω-limit sets of precompact orbits are internally chain
+  transitive; transport along a conjugacy.
+- 2.1: flows generated by locally Lipschitz fields; uniqueness; equilibria are the zeros of
+  the field; periodic orbits.
+- 2.3: a field locally Lipschitz on `S` agrees on a compact `K ⊆ S` with a globally Lipschitz
+  field `G`; a forward solution in `K` is a forward orbit of the flow of `G`; its ω-limit set
+  is invariant under that flow and consists of complete solutions of `F`.
+- 3.1: a continuous curve avoiding a Jordan curve in a plane stays on one side of it; each side
+  is open.
+- 5.3: a nonempty compact invariant internally chain transitive set without equilibria of a
+  flow generated by a locally Lipschitz field on a plane consists of periodic points, and is a
+  single periodic orbit unless some periodic orbit in it has points of the set on both sides.
+- 5.5: the planar Poincaré–Bendixson theorem for a solution confined to a compact set, used
+  only in a Check.
+
+## References
+
+- L. A. Sánchez, *Cones of rank 2 and the Poincaré–Bendixson property for a new class of
+  monotone systems*, J. Differential Equations 246 (2009), 1978–1990,
+  doi:10.1016/j.jde.2008.10.015. Definition 6 (cooperative systems), Proposition 1, Theorem 1.
+- L. Feng, Y. Wang, J. Wu, *Semiflows "monotone with respect to high-rank cones" on a Banach
+  space*, SIAM J. Math. Anal. 49 (2017), doi:10.1137/16M1064295; arXiv:1603.05129, to whose
+  numbering the citations refer. Definitions 2.1–2.3, Theorems A–D, Remark 3.2,
+  Proposition 3.1, §4, Theorem 5.1, Proposition 6.1 and Remark 6.2.
+- L. Feng, Y. Wang, J. Wu, *Generic behavior of flows strongly monotone with respect to
+  high-rank cones*, arXiv:1905.06787. §2 (definitions for flows on `ℝⁿ`), §6 (cooperative
+  systems and quadratic cones).
+- L. Niu, X. Xie, *Generic Poincaré–Bendixson theorem for singularly perturbed monotone
+  systems with respect to cones of rank 2*, arXiv:2110.11783. Definition 2.1, Remark 2.2.
+- E. Weiss, M. Margaliot, *A generalization of linear positive systems with applications to
+  nonlinear systems: invariant sets and the Poincaré–Bendixson property*, arXiv:1902.01630.
+  §5.1 and §6.2 (cones of sign variations, a restatement of Sánchez's theorem).
+- M. A. Krasnosel'skij, Je. A. Lifshits, A. V. Sobolev, *Positive Linear Systems: The Method
+  of Positive Operators*, Heldermann, 1989.
+- G. Fusco, W. M. Oliva, *A Perron theorem for the existence of invariant subspaces*, Ann.
+  Mat. Pura Appl. 160 (1991), 63–76.
+- R. A. Smith, *Existence of periodic orbits of autonomous ordinary differential equations*,
+  Proc. Roy. Soc. Edinburgh Sect. A 85 (1980), 153–172; *Orbital stability for ordinary
+  differential equations*, J. Differential Equations 69 (1987), 265–287.
+- M. W. Hirsch, H. L. Smith, *Monotone dynamical systems*, Handbook of Differential Equations:
+  Ordinary Differential Equations, vol. 2, Elsevier, 2005, 239–358. Theorem 3.17.
+- H. L. Smith, *Monotone Dynamical Systems: An Introduction to the Theory of Competitive and
+  Cooperative Systems*, Mathematical Surveys and Monographs 41, American Mathematical Society,
+  1995.
