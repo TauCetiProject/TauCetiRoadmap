@@ -142,6 +142,7 @@ body:
         - CompactQuantumMetricSpaces
         - ComparisonSortingAndSelection
         - CompletedCohomologyAndLocalGlobalCompatibility
+        - CompletedCohomologyAndLocalGlobalCompatibilityPartII
         - CompletedCohomologyPartII
         - ComplexComparisonPartII
         - ComplexCurveModuli
@@ -457,6 +458,7 @@ body:
         - NewtonAndQuasiNewtonMethods
         - NewtonPolygons
         - NilpotentOrbits
+        - NonabelianLevelStructures
         - NoncommutativeAndEquivariantIwasawa
         - NoncommutativeFlatness
         - NoncommutativeGeometry
@@ -479,6 +481,7 @@ body:
         - OptimalTransport
         - Orbifolds
         - OrdinaryAutomorphicFormsAndModularityLifting
+        - OrdinaryAutomorphicFormsAndModularityLiftingPartII
         - OrthogonalTamagawaAndLatticeMass
         - OverconvergentAutomorphicForms
         - PACBayesBounds
@@ -670,6 +673,7 @@ body:
         - Subfactors
         - SubspaceTheorem
         - SuccessiveMinima
+        - SymmetricHyperbolicSystems
         - SymplecticFieldTheory
         - SymplecticGeometry
         - SymplecticReidemeisterTorsionModSquares
