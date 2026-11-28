@@ -280,6 +280,7 @@ body:
         - FunctionFieldArithmeticPartII
         - GL2AutomorphicRepresentationsAndTransfer
         - GL2ModularityLifting
+        - GL2ModularityLiftingPartII
         - GaloisActionOnEtaleCohomology
         - GaloisSectionsPadicPeriodMaps
         - GanGrossPrasadUnitaryGroups
@@ -301,6 +302,7 @@ body:
         - GeometryOfNumbersAndQuadraticArithmeticPartII
         - GibbsMeasuresAndTheIsingModel
         - GlobalGaloisDeformations
+        - GlobalGaloisDeformationsPartII
         - GlobalHolomorphicFunctions
         - GlobalQuadraticForms
         - GlobalShtukasAndFunctionFieldLanglands
@@ -438,6 +440,7 @@ body:
         - ModularCurvesPartII
         - ModularForms
         - ModularFormsPartII
+        - ModularIwasawaMainConjectures
         - ModularSymbolsPadicLFunctions
         - ModularityAndLanglandsExtensions
         - MordellLawrenceVenkatesh
