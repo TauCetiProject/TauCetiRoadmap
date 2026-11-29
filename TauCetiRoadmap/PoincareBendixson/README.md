@@ -20,8 +20,9 @@ returns to itself after a positive time and is not an equilibrium.
 - *The generalized Poincaré–Bendixson theorem.* Under the same hypotheses, but allowing the
   ω-limit set to contain finitely many equilibria, the ω-limit set is a single equilibrium, or a
   periodic orbit, or a union of equilibria and of orbits each of which converges to an
-  equilibrium in both time directions; and two distinct equilibria of the ω-limit set are joined
-  in a given direction by at most one of these orbits.
+  equilibrium in both time directions. Whether or not the equilibria are finitely many, two
+  distinct equilibria of the ω-limit set of a bounded forward orbit of the flow are joined, in a
+  given direction, by at most one orbit of that ω-limit set.
 - *Periodic orbits surround equilibria.* The bounded region enclosed by a periodic orbit
   contains an equilibrium. Consequently a nonempty compact forward invariant set contains an
   equilibrium or a periodic orbit, and it contains an equilibrium when it has no holes.
@@ -89,7 +90,7 @@ trap, and the monotonicity of successive crossings. Layer 5 proves the theorems 
   `IsIntegralCurveOn γ (fun _ ↦ F) (Set.Ici 0)`; its values at negative times play no role.
 - **Sides of a Jordan curve.** Jordan curves are Tau Ceti's `TauCeti.IsJordanCurve`. For
   `hJ : TauCeti.IsJordanCurve J` with `J` a subset of a real normed space, the *inside*
-  `hJ.inside` is `TauCeti.filledHull J \ J` and the *outside* `hJ.outside` is
+  `inside hJ` is `TauCeti.filledHull J \ J` and the *outside* `outside hJ` is
   `(TauCeti.filledHull J)ᶜ` (3.1). Layer 3 proves that in a plane these are the two connected
   components of `Jᶜ`. Two points are *on the same side* of `J` when they lie in the same one of
   the two.
@@ -115,20 +116,26 @@ Let `φ` be a flow or a semiflow on a metric space `X` and `x` a point. Prove:
   `omegaLimit atBot φ {x} = omegaLimit atTop φ.reverse {x}`, so every statement below about
   ω-limit sets of semiflows applies to both limit sets of a flow.
 - `ω(φ s x) = ω(x)` for every time `s`, and `ω(y) ⊆ ω(x)` for `y ∈ ω(x)`; for a flow also
-  `α(y) ⊆ ω(x)` for `y ∈ ω(x)`, when the forward orbit of `x` lies in a compact set.
+  `α(y) ⊆ ω(x)` for `y ∈ ω(x)`, when the forward orbit of `x` lies in a compact set. For a flow
+  the first two are Mathlib's `Flow.omegaLimit_image_eq` and `Flow.omegaLimit_omegaLimit` (with
+  `omegaLimit_mono_right`), which need a group of times; for a semiflow Mathlib's
+  `Flow.omegaLimit_image_subset` gives `ω(φ s x) ⊆ ω(x)`.
 - If the forward orbit of `x` lies in a compact set `K`, then `ω(x)` is nonempty, compact and
   connected, it is contained in `K`, it satisfies `φ t '' ω(x) = ω(x)` for every time `t` of the
-  flow or semiflow, and for every open `U ⊇ ω(x)` the point `φ t x` lies in `U` for all large
-  `t`. (Teschl, Lemmas 6.5, 6.6 and 6.7, pp. 193–194, for flows of vector fields; the last
-  clause is Lemma 6.7.) Mathlib's `Flow.isInvariant_omegaLimit` gives `φ t '' ω(x) ⊆ ω(x)`,
-  which for a real flow and cluster points is Tau Ceti's `Flow.mapClusterPt_atTop_flow`; the
-  reverse inclusion for a semiflow uses compactness: if `φ tₙ x → y`, a limit point `z` of
-  `φ (tₙ − t) x` has `φ t z = y`. Connectedness is Tau Ceti's
-  `TauCeti.isPreconnected_setOf_mapClusterPt_atTop` applied to the curve `t ↦ φ t x`.
-- If `φ t x` converges to `p` as `t → ∞` then `ω(x) = {p}` and `p` is fixed by every `φ t`.
-  If `φ T x = x` for some `T > 0` then `ω(x)` is the forward orbit of `x`. If the forward orbit
-  of `x` lies in a compact set and `ω(x)` is contained in a finite set, then `φ t x` converges
-  as `t → ∞` (Tau Ceti's `TauCeti.exists_tendsto_atTop_of_setOf_mapClusterPt_subset`).
+  flow or semiflow, and for every open `U ⊇ ω(x)` the point `φ t x` lies in `U` for all large `t`
+  (`omegaLimit_isCompact_isConnected`, for semiflows). (Teschl, Lemmas 6.5, 6.6 and 6.7,
+  pp. 193–194, for flows of vector fields; the last clause is Lemma 6.7.) For every time monoid,
+  nonemptiness is Mathlib's `nonempty_omegaLimit_of_isCompact_absorbing` and the last clause is
+  Mathlib's `eventually_mapsTo_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset`. Mathlib's
+  `Flow.isInvariant_omegaLimit` gives `φ t '' ω(x) ⊆ ω(x)`, which for a real flow and cluster
+  points is Tau Ceti's `Flow.mapClusterPt_atTop_flow`; the reverse inclusion for a semiflow uses
+  compactness: if `φ tₙ x → y`, a limit point `z` of `φ (tₙ − t) x` has `φ t z = y`. Connectedness
+  is Tau Ceti's `TauCeti.isPreconnected_setOf_mapClusterPt_atTop` applied to the curve `t ↦ φ t x`.
+- If `φ t x` converges to `p` as `t → ∞` then `ω(x) = {p}` and `p` is fixed by every `φ t` (for a
+  flow, Tau Ceti's `Flow.fixed_of_mem_stableSet`). If `φ T x = x` for some `T > 0` then `ω(x)` is
+  the forward orbit of `x`. If the forward orbit of `x` lies in a compact set and `ω(x)` is
+  contained in a finite set, then `φ t x` converges as `t → ∞` (Tau Ceti's
+  `TauCeti.exists_tendsto_atTop_of_setOf_mapClusterPt_subset`).
 - *A compact limit set forces a bounded curve.* Let `X` be a proper metric space (Mathlib's
   `ProperSpace`; every finite-dimensional normed space is one) and `γ : ℝ → X` continuous on
   `Set.Ici 0`. If `{y | MapClusterPt y atTop γ}` is nonempty and compact, then
@@ -155,12 +162,15 @@ Let `φ` be a flow or a semiflow on a metric space `X` and `x` a point. Prove:
   traversed with unit speed, is unbounded and has the single cluster point `0`.
 
 *Needs:* Mathlib `omegaLimit`, `Flow.isInvariant_omegaLimit`, `isClosed_omegaLimit`,
-`mem_omegaLimit_singleton_iff_mapClusterPt`, `Flow.restrictNonneg`, `Flow.reverse`,
-`IsCompact.exists_mapClusterPt`, `ProperSpace`; Tau Ceti
+`mem_omegaLimit_singleton_iff_mapClusterPt`, `omegaLimit_mono_right`,
+`Flow.omegaLimit_image_eq`, `Flow.omegaLimit_image_subset`, `Flow.omegaLimit_omegaLimit`,
+`nonempty_omegaLimit_of_isCompact_absorbing`,
+`eventually_mapsTo_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset`,
+`Flow.restrictNonneg`, `Flow.reverse`, `IsCompact.exists_mapClusterPt`, `ProperSpace`; Tau Ceti
 `TauCeti.setOf_mapClusterPt_atTop_eq_iInter`,
 `TauCeti.isPreconnected_setOf_mapClusterPt_atTop`,
 `TauCeti.exists_tendsto_atTop_of_setOf_mapClusterPt_subset`,
-`Flow.mapClusterPt_atTop_flow`. (Proved here.)
+`Flow.mapClusterPt_atTop_flow`, `Flow.fixed_of_mem_stableSet`. (Proved here.)
 
 ### 1.2 Internal chain transitivity
 
@@ -174,24 +184,24 @@ definition takes the bare map `φ : τ → X → X` for an ordered time type `τ
 
 Prove:
 
-- *Limit sets are chain transitive.* If the forward orbit of `x` lies in a compact set, then
-  `ω(x)` is internally chain transitive. (Feng–Wang–Wu, §2, p. 6, state the special case
-  `a = b`, that every point of `ω(x)` is chain recurrent in `ω(x)`, with reference to the
-  appendix on chain recurrence of Smith's monograph; the statement for two points is proved
-  here by the route that follows.) Route: let `K` be the closure of the forward orbit, a
-  compact forward
-  invariant set containing `ω(x)`. Given `ε` and `T`, uniform continuity of `(s, u) ↦ φ s u` on
-  `[T, 2T] × K` gives `δ < ε/3` such that `dist u v < δ` implies
+- *Limit sets are chain transitive.* If the forward orbit of `x` lies in a compact set, then `ω(x)`
+  is internally chain transitive (`isInternallyChainTransitive_omegaLimit`). (Feng–Wang–Wu, §2,
+  p. 6, state the special case `a = b`, that every point of `ω(x)` is chain recurrent in `ω(x)`,
+  with reference to the appendix on chain recurrence of Smith's monograph; the statement for two
+  points is proved here by the route that follows.) Route: let `K` be the closure of the forward
+  orbit, a compact forward invariant set containing `ω(x)`. Given `ε` and `T`, uniform continuity
+  of `(s, u) ↦ φ s u` on `[T, 2T] × K` gives `δ < ε/3` such that `dist u v < δ` implies
   `dist (φ s u) (φ s v) < ε/3` for `s ∈ [T, 2T]`. By 1.1, `φ t x` is within `δ` of `ω(x)` for
-  `t ≥ t₀`. Choose `u₀ ≥ t₀` with `φ u₀ x` within `δ` of `a` and `uₘ ≥ u₀ + T` with `φ uₘ x`
-  within `δ` of `b`, cut `[u₀, uₘ]` into steps `uᵢ₊₁ − uᵢ ∈ [T, 2T]`, and take `y₀ = a`,
-  `yₘ = b` and `yᵢ ∈ ω(x)` within `δ` of `φ uᵢ x` in between.
+  `t ≥ t₀`. Choose `u₀ ≥ t₀` with `φ u₀ x` within `δ` of `a` and `uₘ ≥ u₀ + T` with `φ uₘ x` within
+  `δ` of `b`, cut `[u₀, uₘ]` into steps `uᵢ₊₁ − uᵢ ∈ [T, 2T]`, and take `y₀ = a`, `yₘ = b` and
+  `yᵢ ∈ ω(x)` within `δ` of `φ uᵢ x` in between.
 - *No trapping region.* Let `A` be compact with `φ t '' A ⊆ A` for all `t ≥ 0`, and internally
   chain transitive. If `N ⊆ A` is nonempty and closed and there is `T₀ > 0` with
   `φ t '' N ⊆ interior_A N` for all `t ≥ T₀`, the interior being taken in the subspace `A`, then
-  `N = A`. Route: `M = ⋃ t ∈ [T₀, 2T₀], φ t '' N` is compact, contains `φ t '' N` for every
-  `t ≥ T₀`, and has positive distance `ε` from `A \ interior_A N` when the latter is nonempty;
-  an `(ε, T₀)`-chain starting in `N` never leaves `N`.
+  `N = A` (`eq_of_isInternallyChainTransitive_of_trapping`). Route: `M = ⋃ t ∈ [T₀, 2T₀], φ t '' N`
+  is compact, contains `φ t '' N` for every `t ≥ T₀`, and has positive distance `ε` from
+  `A \ interior_A N` when the latter is nonempty; an `(ε, T₀)`-chain starting in `N` never leaves
+  `N`.
 - *Transport.* If `A` and `A'` are compact sets invariant under flows or semiflows `φ` and `ψ`
   on metric spaces and `h : A ≃ₜ A'` satisfies `h (φ t a) = ψ t (h a)` for all `a ∈ A` and all
   times `t ≥ 0`, then `A` is internally chain transitive for `φ` if and only if `A'` is for
@@ -256,7 +266,13 @@ Prove:
   the points of its support.
 - *Half orbits as arcs.* If `y` is not an equilibrium and `φ t y → q` as `t → ∞`, then `q` is
   an equilibrium, `y` is not periodic, and `{φ t y | t ≥ 0} ∪ {q}` is the range of an injective
-  path from `y` to `q`. The same holds as `t → −∞` for `{φ t y | t ≤ 0} ∪ {q}`.
+  path from `y` to `q`. The same holds as `t → −∞` for `{φ t y | t ≤ 0} ∪ {q}`. Tau Ceti's
+  `Flow.fixed_of_mem_stableSet` (with the description of equilibria above) and
+  `Flow.eq_of_mem_stableSet_of_periodic` give the first two facts, and
+  `Flow.orbit_injective_of_mem_stableSet_of_ne` the injectivity of `t ↦ φ t y` on which the path
+  rests; as `t → −∞` their versions `Flow.fixed_of_mem_unstableSet`,
+  `Flow.eq_of_mem_unstableSet_of_periodic` and `Flow.orbit_injective_of_mem_unstableSet_of_ne` do
+  the same.
 
 **Checks.**
 - For the rotation flow on `ℂ`, generated by `F z = i z`, the origin is the only equilibrium
@@ -271,7 +287,11 @@ Prove:
 Ceti `TauCeti.flowOfLipschitz`, `TauCeti.isIntegralCurve_flowOfLipschitz`, `Flow.periods`,
 `Flow.minimalPeriod`, `Flow.periods_eq_zmultiples_minimalPeriod`, `Flow.PeriodicTrajectory`,
 `Flow.ClosedOrbit`, `Flow.ClosedOrbit.support_mk`, `Flow.ClosedOrbit.IsPrimitive`,
-`Flow.ClosedOrbit.ext`, `TauCeti.isJordanCurve_range_of_eq_or_eq_endpoints`. (Proved here.)
+`Flow.ClosedOrbit.ext`, `TauCeti.isJordanCurve_range_of_eq_or_eq_endpoints`,
+`Flow.fixed_of_mem_stableSet`, `Flow.fixed_of_mem_unstableSet`,
+`Flow.eq_of_mem_stableSet_of_periodic`, `Flow.eq_of_mem_unstableSet_of_periodic`,
+`Flow.orbit_injective_of_mem_stableSet_of_ne`, `Flow.orbit_injective_of_mem_unstableSet_of_ne`.
+(Proved here.)
 
 ### 2.2 Local sections and flow boxes
 
@@ -342,11 +362,11 @@ assumed in this subsection), and `K ⊆ S` compact. Prove:
 
 Define, for a subset `J` of a real normed space and `hJ : TauCeti.IsJordanCurve J`,
 
-- `TauCeti.IsJordanCurve.inside hJ = TauCeti.filledHull J \ J`, and
-- `TauCeti.IsJordanCurve.outside hJ = (TauCeti.filledHull J)ᶜ`.
+- `inside hJ = TauCeti.filledHull J \ J`, and
+- `outside hJ = (TauCeti.filledHull J)ᶜ`.
 
-The proof `hJ` is an argument only so that `hJ.inside` and `hJ.outside` can be written; the
-sets depend on `J` alone. The definitions are made for every real normed space, `ℂ` included,
+The proof `hJ` is an argument only so that the curve `J` can be left implicit; the sets depend
+on `J` alone. The definitions are made for every real normed space, `ℂ` included,
 so that no second pair is needed for `ℂ`.
 
 Tau Ceti proves the Jordan curve theorem, the homeomorphism of the closed disc with the filled
@@ -357,17 +377,20 @@ a plane. Prove, for a Jordan curve
 - `TauCeti.filledHull (e '' K) = e '' TauCeti.filledHull K` for every continuous linear
   equivalence `e` between real normed spaces and every set `K`; continuous linear equivalences
   preserve boundedness and connected components of complements.
-- `J` is compact, `TauCeti.filledHull J` is compact, `hJ.inside` is nonempty, open, connected
-  and bounded, `hJ.outside` is nonempty, open, connected and unbounded, `Jᶜ` is their disjoint
+- `J` is compact, `TauCeti.filledHull J` is compact, `inside hJ` is nonempty, open, connected
+  and bounded, `outside hJ` is nonempty, open, connected and unbounded, `Jᶜ` is their disjoint
   union, and `Nat.card (ConnectedComponents ↥Jᶜ) = 2`. Each of the two has frontier `J`, and
-  `closure hJ.inside = TauCeti.filledHull J`.
-- A preconnected set disjoint from `J` lies inside or lies outside. In particular a continuous
-  curve defined on an interval and avoiding `J` stays on one side.
+  `closure (inside hJ) = TauCeti.filledHull J` (`natCard_connectedComponents_compl_eq_two`,
+  `isConnected_inside_outside`).
+- A preconnected set disjoint from `J` lies inside or lies outside
+  (`subset_inside_or_subset_outside`). In particular a continuous curve defined on an interval
+  and avoiding `J` stays on one side.
 - *Straight pieces.* If `ℓ : P →L[ℝ] ℝ` is nonzero, `p ∈ P`, `r > 0`, and
   `J ∩ Metric.ball p r = {y ∈ Metric.ball p r | ℓ (y − p) = 0}`, then any two points
   `a, b ∈ Metric.ball p r` with `ℓ (a − p) > 0 > ℓ (b − p)` are on different sides of `J`.
 - *The closed disc.* There is a homeomorphism from `Metric.closedBall (0 : ℂ) 1` onto
-  `TauCeti.filledHull J` carrying `Metric.sphere 0 1` onto `J`.
+  `TauCeti.filledHull J` carrying `Metric.sphere 0 1` onto `J`
+  (`exists_homeomorph_closedBall_filledHull`).
 
 Route: choose `e : P ≃L[ℝ] ℂ` (`ContinuousLinearEquiv.ofFinrankEq`,
 `Complex.finrank_real_complex`) and transport
@@ -417,9 +440,10 @@ functional `ℓ : P →L[ℝ] ℝ` with `ℓ e = 0`, and a nonempty open interva
 `s ∈ I`; in particular `ℓ ≠ 0`. Its *carrier* is `Σ = {p + s • e | s ∈ I}`, an open segment,
 ray or line inside the line `{y | ℓ (y − p) = 0}`, and the *coordinate* of the point
 `p + s • e` is `s`. The coordinate is a homeomorphism from `Σ` onto `I`, and it orders `Σ`.
-Prove:
+These data form the structure `Transversal F`, with carrier `Transversal.carrier`. Prove:
 
-- Through every point `q` with `F q ≠ 0` there is a transversal whose carrier contains `q`:
+- Through every point `q` with `F q ≠ 0` there is a transversal whose carrier contains `q`, for
+  every continuous `F` (`exists_transversal_mem`):
   take `ℓ` with `ℓ (F q) > 0`, `e` spanning the kernel of `ℓ`, which is a line because `P` is a
   plane, and `I` a small interval around `0`, by continuity of `F`.
 - Every point of `Σ` has a flow box (2.2) for the functional `ℓ`, in which `Σ` is the local
@@ -535,7 +559,8 @@ Prove:
 
 - *Monotonicity.* (Teschl, Lemma 7.9, p. 221.) Let `Σ` be a transversal and `x` a point. If
   `t₁ < t₂ < t₃` are times at which the orbit of `x` lies on `Σ`, with coordinates
-  `s₁, s₂, s₃`, then either `s₁ = s₂ = s₃`, or `s₁ < s₂ < s₃`, or `s₁ > s₂ > s₃`. Route:
+  `s₁, s₂, s₃`, then either `s₁ = s₂ = s₃`, or `s₁ < s₂ < s₃`, or `s₁ > s₂ > s₃`
+  (`Transversal.crossing_monotone`). Route:
   replace `Σ` by a transversal `Σ'` on the same line whose parameter interval contains
   `s₁, s₂, s₃` and has compact closure in `I`; by 4.1 the orbit meets `Σ'` at only finitely
   many times in `[t₁, t₃]`, so it suffices to treat consecutive crossing times of `Σ'`. For
@@ -543,7 +568,8 @@ Prove:
   of `Σ'` beyond the second. If two consecutive crossing points coincide the point is periodic
   and all its crossing points coincide.
 - *A limit set meets a transversal at most once.* (Teschl, Corollary 7.10, p. 222.) For every
-  `x`, the sets `ω(x) ∩ Σ` and `α(x) ∩ Σ` have at most one point each.
+  `x`, the sets `ω(x) ∩ Σ` and `α(x) ∩ Σ` have at most one point each
+  (`Transversal.subsingleton_omegaLimit_inter` for `ω(x)`).
 - (Teschl, Corollary 7.11, p. 222.) If `ω(x)` meets the forward orbit of `x`, or `α(x)` meets
   the backward orbit, then `x` is an equilibrium or periodic, and `ω(x) = α(x)` is its orbit.
 - (Teschl, Corollary 7.12, p. 222.) A nonempty compact invariant set that is minimal among
@@ -580,15 +606,17 @@ by `F`, except in 5.5.
 Prove (Teschl, Lemmas 7.13 and 7.14, p. 222):
 
 - If the forward orbit of `x` is bounded and `ω(x)` contains no equilibrium, then `ω(x)` is a
-  periodic orbit: there is a periodic point `y` with `ω(x) = Flow.orbit φ y`. Route: take
+  periodic orbit: there is a periodic point `y` with `ω(x) = Flow.orbit φ y`
+  (`omegaLimit_eq_orbit_of_forall_ne_zero`); by 2.1, `ω(x)` is the support of a primitive closed
+  orbit (`exists_closedOrbit_support_eq_omegaLimit`). Route: take
   `y ∈ ω(x)` and `z ∈ ω(y) ⊆ ω(x)`; `z` is not an equilibrium, so there is a transversal `Σ`
   through `z` (4.1) and the orbit of `y` meets `Σ` at points converging to `z`; these points
   lie in `ω(x) ∩ Σ = {z}` (4.3), so the orbit of `y` passes through `z` twice and `y` is
   periodic. Then apply the next bullet.
-- If the forward orbit of `x` is bounded and `ω(x)` contains a periodic orbit `J`, then
-  `ω(x) = J`. Route: otherwise connectedness of `ω(x)` (1.1) gives points `zₙ ∈ ω(x) \ J`
-  converging to some `ỹ ∈ J`; with a transversal `Σ` at `ỹ` and the hitting time of 2.2,
-  `φ (τ zₙ) zₙ ∈ ω(x) ∩ Σ = {ỹ}`, so `zₙ ∈ J`.
+- If the forward orbit of `x` is bounded and `ω(x)` contains a periodic orbit `J`, then `ω(x) = J`
+  (`omegaLimit_eq_orbit_of_orbit_subset`). Route: otherwise connectedness of `ω(x)` (1.1) gives
+  points `zₙ ∈ ω(x) \ J` converging to some `ỹ ∈ J`; with a transversal `Σ` at `ỹ` and the hitting
+  time of 2.2, `φ (τ zₙ) zₙ ∈ ω(x) ∩ Σ = {ỹ}`, so `zₙ ∈ J`.
 - The same two statements for `α(x)` when the backward orbit is bounded, by applying them to
   `φ.reverse`, which is generated by `−F`.
 - *A limit periodic orbit is approached from one side.* In the first bullet, if `x ∉ ω(x)`
@@ -611,28 +639,33 @@ Prove (Teschl, Lemmas 7.13 and 7.14, p. 222):
 
 Prove (Teschl, Lemma 7.15 and Theorem 7.16, p. 223):
 
-- Suppose the forward orbit of `x` is bounded and `ω(x)` contains only finitely many
-  equilibria. Then exactly one of the following holds: (i) `ω(x)` is a single equilibrium;
-  (ii) `ω(x)` is a periodic orbit; (iii) `ω(x)` contains an equilibrium and a point that is not
-  one, and for every `y ∈ ω(x)` that is not an equilibrium the orbit of `y` is not periodic and
-  `φ t y` converges to an equilibrium of `ω(x)` as `t → ∞` and to an equilibrium of `ω(x)` as
-  `t → −∞`. Route: if `y ∈ ω(x)` is not an equilibrium and `ω(y)` contained a non-equilibrium
-  `z`, the argument of 5.1 would make `y` periodic and `ω(x)` its orbit; so `ω(y)` is
-  contained in the finite set of equilibria of `ω(x)`, and `φ t y` converges by 1.1
+- Suppose the forward orbit of `x` is bounded and `ω(x)` contains only finitely many equilibria.
+  Then exactly one of the following holds: (i) `ω(x)` is a single equilibrium; (ii) `ω(x)` is a
+  periodic orbit; (iii) `ω(x)` contains an equilibrium and a point that is not one, and for every
+  `y ∈ ω(x)` that is not an equilibrium the orbit of `y` is not periodic and `φ t y` converges to an
+  equilibrium of `ω(x)` as `t → ∞` and to an equilibrium of `ω(x)` as `t → −∞`
+  (`omegaLimit_trichotomy`). Route: if `y ∈ ω(x)` is not an equilibrium and `ω(y)` contained a
+  non-equilibrium `z`, the argument of 5.1 would make `y` periodic and `ω(x)` its orbit; so `ω(y)`
+  is contained in the finite set of equilibria of `ω(x)`, and `φ t y` converges by 1.1
   (`TauCeti.exists_tendsto_atTop_of_setOf_mapClusterPt_subset`); likewise for `α(y)`.
-- In case (iii), for two distinct equilibria `x₋, x₊ ∈ ω(x)` there is at most one orbit in
-  `ω(x)` whose points converge to `x₋` as `t → −∞` and to `x₊` as `t → ∞`.
+- Suppose only that the forward orbit of `x` is bounded, with no condition on the equilibria of
+  `ω(x)`. For two distinct equilibria `x₋, x₊ ∈ ω(x)` there is at most one orbit in `ω(x)` whose
+  points converge to `x₋` as `t → −∞` and to `x₊` as `t → ∞`
+  (`orbit_eq_of_mem_unstableSet_inter_stableSet`).
 
 Route for the second bullet. Suppose `y₁, y₂ ∈ ω(x)` lie on different orbits, both converging
 to `x₋` as `t → −∞` and to `x₊` as `t → ∞`.
 
-1. The point `x` is neither an equilibrium nor periodic. Choose transversals `Σ₁ ∋ y₁` and
-   `Σ₂ ∋ y₂` with disjoint carriers, each with parameter interval of compact closure inside
-   that of a larger transversal. By 4.3, `ω(x) ∩ Σᵢ = {yᵢ}`; so the orbits of `y₁` and `y₂`,
-   which lie in `ω(x)`, meet `Σᵢ` only at `yᵢ`. By 4.1 and 4.3 the orbit of `x` crosses `Σᵢ`
-   at a discrete set of times tending to infinity, at pairwise distinct points that converge
-   strictly monotonically to `yᵢ`; so every crossing of `Σᵢ` later than a crossing at `z` lies
-   strictly between `z` and `yᵢ`.
+1. The points `y₁`, `y₂` are not equilibria, since an equilibrium converges to itself in both time
+   directions and `x₋ ≠ x₊`. The point `x` is neither an equilibrium nor periodic: otherwise `ω(x)`
+   is the forward orbit of `x` (1.1), made of equilibria or of periodic points, and a periodic point
+   that converges as `t → ∞` equals its limit (Tau Ceti's `Flow.eq_of_mem_stableSet_of_periodic`),
+   so `y₁` would be an equilibrium. Choose transversals `Σ₁ ∋ y₁` and `Σ₂ ∋ y₂` with disjoint
+   carriers, each with parameter interval of compact closure inside that of a larger transversal. By
+   4.3, `ω(x) ∩ Σᵢ = {yᵢ}`; so the orbits of `y₁` and `y₂`, which lie in `ω(x)`, meet `Σᵢ` only at
+   `yᵢ`. By 4.1 and 4.3 the orbit of `x` crosses `Σᵢ` at a discrete set of times tending to
+   infinity, at pairwise distinct points that converge strictly monotonically to `yᵢ`; so every
+   crossing of `Σᵢ` later than a crossing at `z` lies strictly between `z` and `yᵢ`.
 2. Choose times `s₁ < s₂` with `z₁ = φ s₁ x ∈ Σ₁`, `z₂ = φ s₂ x ∈ Σ₂` and no crossing of `Σ₁`
    or `Σ₂` at a time in `(s₁, s₂)`: take a crossing of `Σ₂` that is later than some
    crossing of `Σ₁`, the last crossing of `Σ₁` before it, and the first crossing of `Σ₂` after
@@ -661,8 +694,8 @@ Both orbits running from `x₋` to `x₊` is what makes the two segments determi
 in step 3. For two orbits of `ω(x)` running in opposite directions between `x₋` and `x₊` the
 sides are exchanged and the orbit of `x` alternates between them, as it does when `ω(x)` is a
 cycle of two equilibria and two connecting orbits.
-- In case (iii) the limits are expressed with Tau Ceti's `Flow.stableSet` and
-  `Flow.unstableSet`: `y ∈ φ.stableSet x₊ ∩ φ.unstableSet x₋`.
+- In case (iii) and in the uniqueness statement the limits are expressed with Tau Ceti's
+  `Flow.stableSet` and `Flow.unstableSet`: `y ∈ φ.stableSet x₊ ∩ φ.unstableSet x₋`.
 
 **Checks.**
 - For `F z = −z` every `ω(z)` is `{0}`, case (i); for `ṙ = r (1 − r) / (1 + r²)`, `θ̇ = 1`
@@ -676,16 +709,19 @@ cycle of two equilibria and two connecting orbits.
   loop); the uniqueness bullet is only claimed for `x₋ ≠ x₊`.
 
 *Needs:* 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3, 5.1; Tau Ceti `Flow.stableSet`,
-`Flow.unstableSet`, `TauCeti.exists_tendsto_atTop_of_setOf_mapClusterPt_subset`. (Proved here;
-the statements are Teschl's, the route for the second bullet is written out above.)
+`Flow.unstableSet`, `Flow.eq_of_mem_stableSet_of_periodic`,
+`TauCeti.exists_tendsto_atTop_of_setOf_mapClusterPt_subset`. (Proved here; the trichotomy is
+Teschl's, and the route for the uniqueness, which uses no finiteness of the equilibria, is
+written out above.)
 
 ### 5.3 Chain transitive sets
 
 Let `A ⊆ P` be nonempty, compact, invariant (`φ t '' A = A` for all `t`) and internally chain
 transitive (1.2), and suppose `A` contains no equilibrium. Prove:
 
-- *Every point of `A` is periodic.* (This is the step that Feng–Wang–Wu, proof of
-  Theorem 5.1, take from the proof of Theorem 4.1 of Chapter 3 of Smith's monograph.) Route:
+- *Every point of `A` is periodic* (`exists_period_of_isInternallyChainTransitive`). (This is
+  the step that Feng–Wang–Wu, proof of Theorem 5.1, take from the proof of Theorem 4.1 of
+  Chapter 3 of Smith's monograph.) Route:
   let `r ∈ A`. By 5.1, `ω(r)` is a periodic orbit `J ⊆ A`. Suppose `r ∉ J`; then `r` is not
   periodic. Take a transversal `Σ` at a point of `J`, with parameter interval of compact
   closure inside that of a larger transversal; the orbit of `r` crosses `Σ` at a discrete set
@@ -694,15 +730,15 @@ transitive (1.2), and suppose `A` contains no equilibrium. Prove:
   `t₁ < t₂`. Then `N = A ∩ (Γ₊ ∪ Γ)` is closed in `A`, nonempty (it contains `φ t₃ r`), and
   `φ t '' N ⊆ A ∩ Γ₊`, which is open in `A`, for `t > t₂ − t₁`. By the no-trapping statement of
   1.2, `N = A`. But `φ t r ∈ Γ₋` for `t < t₁` (4.2, part 1), a contradiction.
-- *Dichotomy.* Either `A` is a single periodic orbit, or there are a periodic orbit `J ⊆ A`
-  and points `a, b ∈ A \ J` on different sides of `J`. Route: `A` is connected (1.2). If `A` is
-  not one orbit, take a periodic orbit `J₁ ⊆ A`; since `J₁` is closed and not open in `A`,
-  there are `qₙ ∈ A \ J₁` converging to some `p ∈ J₁`. With a transversal `Σ` at `p` and the
-  hitting time of 2.2, move the `qₙ` along their orbits onto `Σ`; they stay in `A \ J₁` and
-  converge to `p`. Infinitely many have coordinates on the same side of that of `p`; choose two
-  of them, `q` and `q'`, with `q'` strictly between `p` and `q`. Let `J` be the orbit of `q'`.
-  Then `p ∉ J`, and `q ∉ J` because a periodic orbit crosses `Σ` at most once (4.3), and `p`
-  and `q` are on different sides of `J` by the last statement of 4.3.
+- *Dichotomy.* Either `A` is a single periodic orbit, or there are a periodic orbit `J ⊆ A` and
+  points `a, b ∈ A \ J` on different sides of `J` (`eq_orbit_or_exists_two_sided`). Route: `A` is
+  connected (1.2). If `A` is not one orbit, take a periodic orbit `J₁ ⊆ A`; since `J₁` is closed and
+  not open in `A`, there are `qₙ ∈ A \ J₁` converging to some `p ∈ J₁`. With a transversal `Σ` at
+  `p` and the hitting time of 2.2, move the `qₙ` along their orbits onto `Σ`; they stay in `A \ J₁`
+  and converge to `p`. Infinitely many have coordinates on the same side of that of `p`; choose two
+  of them, `q` and `q'`, with `q'` strictly between `p` and `q`. Let `J` be the orbit of `q'`. Then
+  `p ∉ J`, and `q ∉ J` because a periodic orbit crosses `Σ` at most once (4.3), and `p` and `q` are
+  on different sides of `J` by the last statement of 4.3.
 
 **Checks.**
 - For the rotation flow, the closed annulus `1 ≤ ‖z‖ ≤ 2` satisfies the hypotheses; every
@@ -721,19 +757,19 @@ transitive (1.2), and suppose `A` contains no equilibrium. Prove:
 Prove (Teschl, Lemma 7.17, p. 226, by a different route):
 
 - If `J` is a periodic orbit, then `TauCeti.filledHull J` and the inside `filledHull J \ J` are
-  invariant, and the inside contains an equilibrium. Route: the inside is a connected component
-  of the complement of the invariant set `J`, so each `φ t` maps it into a component, and
-  `φ 0 = id` with continuity in `t` keeps it in the same one. By the closed-disc statement of
-  3.1, `filledHull J` is homeomorphic to a closed disc, a compact convex set, so by Tau Ceti's
-  `TauCeti.brouwerFixedPoint_compactConvex` each `φ (1/n)` has a fixed point `yₙ` in
-  `filledHull J`. A limit point `y` of the `yₙ` is an equilibrium by 2.1. It does not lie on
-  `J`, which contains no equilibrium.
+  invariant, and the inside contains an equilibrium (`exists_eq_zero_mem_inside`). Route: the inside
+  is a connected component of the complement of the invariant set `J`, so each `φ t` maps it into a
+  component, and `φ 0 = id` with continuity in `t` keeps it in the same one. By the closed-disc
+  statement of 3.1, `filledHull J` is homeomorphic to a closed disc, a compact convex set, so by Tau
+  Ceti's `TauCeti.brouwerFixedPoint_compactConvex` each `φ (1/n)` has a fixed point `yₙ` in
+  `filledHull J`. A limit point `y` of the `yₙ` is an equilibrium by 2.1. It does not lie on `J`,
+  which contains no equilibrium.
 - A nonempty compact forward invariant set `K` contains an equilibrium or a periodic orbit
   (5.1 applied to any of its points).
 - A nonempty compact forward invariant set `K` with `TauCeti.filledHull K = K` contains an
-  equilibrium: if it contains a periodic orbit `J` then `filledHull J ⊆ filledHull K = K` by
-  `TauCeti.filledHull_mono`. This applies to every nonempty compact convex forward invariant
-  set.
+  equilibrium (`exists_eq_zero_of_filledHull_eq`): if it contains a periodic orbit `J` then
+  `filledHull J ⊆ filledHull K = K` by `TauCeti.filledHull_mono`. This applies to every nonempty
+  compact convex forward invariant set.
 - *Annular regions.* If `K` is nonempty, compact, forward invariant and contains no
   equilibrium, then `K` contains a periodic orbit `J`, and the inside of `J` contains a point
   outside `K`.
@@ -755,11 +791,12 @@ Let `γ` be a forward solution of `F` and `K ⊆ S` a compact set with `γ t ∈
 and let `Ω = {y | MapClusterPt y atTop γ}`. Prove:
 
 - If `F` has no zero in `Ω`, there are `η : ℝ → P` and `T > 0` with
-  `IsIntegralCurve η (fun _ ↦ F)`, `Function.Periodic η T` and `Set.range η = Ω`.
+  `IsIntegralCurve η (fun _ ↦ F)`, `Function.Periodic η T` and `Set.range η = Ω`
+  (`exists_periodic_isIntegralCurve_range_eq`).
 - If `F` has only finitely many zeros in `Ω`, then `Ω` is a single zero of `F`, or the range of
   a periodic `η` as above, or every `y ∈ Ω` with `F y ≠ 0` lies on a complete solution
   `η : ℝ → P` of `F` with values in `Ω` that converges to a zero of `F` in `Ω` as `t → ∞` and
-  as `t → −∞`.
+  as `t → −∞` (`setOf_mapClusterPt_trichotomy`).
 
 Route: 2.3 gives a globally Lipschitz `G` equal to `F` on `K`, with `γ` a forward orbit of its
 flow and `Ω` the ω-limit set, contained in `K`. Apply 5.1 and 5.2 to the flow of `G`; the
@@ -792,13 +829,17 @@ Jordan curve theorem in an arbitrary plane; transversals, Jordan curves made of 
 transversal segments, and the monotonicity lemma; and the Poincaré–Bendixson theorems of
 Layer 5.
 
-In particular this roadmap owns the limit set of a solution confined to a compact set (1.1 and
-2.3): for a vector field that is locally Lipschitz on a set `S` of a finite-dimensional normed
-space and a forward solution that stays in a compact subset of `S`, the set
+In particular this roadmap owns the limit set of a solution confined to a compact set (1.1, 1.2
+and 2.3): for a vector field that is locally Lipschitz on a set `S` of a finite-dimensional
+normed space and a forward solution that stays in a compact subset of `S`, the set
 `{y | MapClusterPt y atTop γ}` is nonempty, compact and connected, attracts the solution, is
 internally chain transitive, and consists of complete solutions of the field that stay in it.
-Statements of this kind for narrower classes of fields, such as continuously differentiable
-fields on the whole space, are special cases of 1.1 and 2.3 and are taken from here.
+LyapunovStabilityOfODEs 2.2 states the case of a continuously differentiable field on a whole
+finite-dimensional space and a bounded forward solution (the ω-limit set is nonempty and
+compact, attracts the solution, and consists of complete solutions that stay in it); that is
+1.1 and 2.3 with `S` the whole space and `K` the closure of the solution's values. This
+roadmap is the owner of that statement, and statements of this kind for narrower classes of
+fields are taken from here.
 
 It does not own, and takes from the suppliers below: the Jordan curve theorem in `ℂ`, the
 homeomorphism of the closed disc with the filled hull of a Jordan curve in `ℂ`, and the filled
@@ -829,7 +870,12 @@ topological Jordan curve theorem.
 - `Flow`, `Flow.orbit`, `Flow.forwardOrbit`, `Flow.restrictNonneg`, `Flow.reverse`,
   `IsInvariant`, `IsForwardInvariant` (`Mathlib.Dynamics.Flow`).
 - `omegaLimit`, `isClosed_omegaLimit`, `Flow.isInvariant_omegaLimit`,
-  `mem_omegaLimit_singleton_iff_mapClusterPt` (`Mathlib.Dynamics.OmegaLimit`).
+  `mem_omegaLimit_singleton_iff_mapClusterPt`, `omegaLimit_mono_right`,
+  `Flow.omegaLimit_image_subset`, `nonempty_omegaLimit_of_isCompact_absorbing`,
+  `eventually_mapsTo_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset`, and, for a group of
+  times only, `Flow.omegaLimit_image_eq` and `Flow.omegaLimit_omegaLimit`
+  (`Mathlib.Dynamics.OmegaLimit`). The two lemmas on compact absorbing sets say that the ω-limit
+  set of a point whose orbit lies in a compact set is nonempty and attracts the orbit.
 - `IsIntegralCurve`, `IsIntegralCurveOn` (`Mathlib.Analysis.ODE.Basic`);
   `ODE_solution_unique_of_mem_Icc` (`Mathlib.Analysis.ODE.ExistUnique`);
   `dist_le_of_trajectories_ODE_of_mem` (`Mathlib.Analysis.ODE.Gronwall`).
@@ -850,8 +896,13 @@ topological Jordan curve theorem.
 - `Flow.periods`, `Flow.minimalPeriod`, `Flow.periods_eq_zmultiples_minimalPeriod`,
   `Flow.PeriodicTrajectory`, `Flow.ClosedOrbit`, `Flow.ClosedOrbit.support`,
   `Flow.ClosedOrbit.support_mk`, `Flow.ClosedOrbit.IsPrimitive`
-  (`TauCeti.Dynamics.Flow.ClosedOrbit`); `Flow.stableSet`, `Flow.unstableSet`
-  (`TauCeti.Dynamics.Flow.Stable`).
+  (`TauCeti.Dynamics.Flow.ClosedOrbit`); `Flow.stableSet`, `Flow.unstableSet`,
+  `Flow.fixed_of_mem_stableSet`, `Flow.fixed_of_mem_unstableSet`,
+  `Flow.eq_of_mem_stableSet_of_periodic`, `Flow.eq_of_mem_unstableSet_of_periodic`,
+  `Flow.orbit_injective_of_mem_stableSet_of_ne`, `Flow.orbit_injective_of_mem_unstableSet_of_ne`
+  (`TauCeti.Dynamics.Flow.Stable`): a forward or backward limit of an orbit of a real flow on a
+  Hausdorff space is fixed, a periodic point with such a limit equals it, and a point with such a
+  limit other than itself has an injective orbit.
 - `TauCeti.setOf_mapClusterPt_atTop_eq_iInter`,
   `TauCeti.isPreconnected_setOf_mapClusterPt_atTop`,
   `TauCeti.exists_tendsto_atTop_of_setOf_mapClusterPt_subset`, `Flow.mapClusterPt_atTop_flow`

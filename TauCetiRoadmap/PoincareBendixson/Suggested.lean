@@ -22,9 +22,8 @@ vector field `F` when `LocallyLipschitz F` and every orbit is an integral curve 
 hypotheses are carried separately. Limit sets are Mathlib's `omegaLimit`, Jordan curves and filled
 hulls are Tau Ceti's `TauCeti.IsJordanCurve` and `TauCeti.filledHull`, closed orbits are Tau
 Ceti's `Flow.ClosedOrbit`, stable and unstable sets are Tau Ceti's `Flow.stableSet` and
-`Flow.unstableSet`. The sides `inside` and `outside` of README 3.1 are declared here in this
-file's namespace; the README asks for them as `TauCeti.IsJordanCurve.inside` and
-`TauCeti.IsJordanCurve.outside`.
+`Flow.unstableSet`. The sides `inside` and `outside` of a Jordan curve (README 3.1) are declared
+here.
 -/
 
 @[expose] public section
@@ -260,5 +259,26 @@ theorem exists_periodic_isIntegralCurve_range_eq {P : Type*} [NormedAddCommGroup
     (h0 : ∀ y, MapClusterPt y atTop γ → F y ≠ 0) :
     ∃ (η : ℝ → P) (T : ℝ), 0 < T ∧ IsIntegralCurve η (fun _ ↦ F) ∧ Function.Periodic η T ∧
       range η = {y | MapClusterPt y atTop γ} := sorry
+
+/-- 5.5 **The generalized Poincaré–Bendixson theorem for a solution confined to a compact set.**
+Let `F` be locally Lipschitz on a subset `S` of a plane and `γ` a solution on `[0, ∞)` that stays
+in a compact subset `K` of `S`. If `F` has only finitely many zeros in the ω-limit set of `γ`,
+that set is a single zero of `F`, or the range of a periodic solution defined on all of `ℝ`, or
+each of its points where `F` does not vanish lies on a solution defined on all of `ℝ`, with values
+in the ω-limit set, that converges to a zero of `F` in the ω-limit set as `t → ∞` and to one as
+`t → −∞`. -/
+theorem setOf_mapClusterPt_trichotomy {P : Type*} [NormedAddCommGroup P]
+    [NormedSpace ℝ P] [FiniteDimensional ℝ P] (hP : finrank ℝ P = 2) {S K : Set P} {F : P → P}
+    (hF : LocallyLipschitzOn S F) (hK : IsCompact K) (hKS : K ⊆ S) {γ : ℝ → P}
+    (hγ : IsIntegralCurveOn γ (fun _ ↦ F) (Ici 0)) (hγK : ∀ t, 0 ≤ t → γ t ∈ K)
+    (hfin : {y | MapClusterPt y atTop γ ∧ F y = 0}.Finite) :
+    (∃ p, F p = 0 ∧ {y | MapClusterPt y atTop γ} = {p}) ∨
+    (∃ (η : ℝ → P) (T : ℝ), 0 < T ∧ IsIntegralCurve η (fun _ ↦ F) ∧ Function.Periodic η T ∧
+      range η = {y | MapClusterPt y atTop γ}) ∨
+    ∀ y, MapClusterPt y atTop γ → F y ≠ 0 →
+      ∃ η : ℝ → P, IsIntegralCurve η (fun _ ↦ F) ∧ y ∈ range η ∧
+        range η ⊆ {z | MapClusterPt z atTop γ} ∧
+        (∃ p, MapClusterPt p atTop γ ∧ F p = 0 ∧ Tendsto η atTop (𝓝 p)) ∧
+        ∃ q, MapClusterPt q atTop γ ∧ F q = 0 ∧ Tendsto η atBot (𝓝 q) := sorry
 
 end TauCetiRoadmap.PoincareBendixson
