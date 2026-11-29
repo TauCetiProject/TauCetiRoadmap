@@ -18,7 +18,7 @@ Stated here:
 
 * the Remmert–Narasimhan embedding (README §1.1),
   `exists_proper_holomorphic_embedding_of_isStein`;
-* Hadamard division and the Euclidean character lemma (README §§2.0–2.1),
+* Hadamard division and the Euclidean character lemma (README §2.1, Lemmas 2.0 and 2.1),
   `exists_hadamardDivision` and `character_eq_eval_of_euclidean`;
 * the Stein character theorem (README §2.2), `character_eq_eval_of_isStein`;
 * pullback of holomorphic functions (README §3.1), `pullbackAlgHom`;
@@ -32,16 +32,12 @@ Stated here:
 
 Not stated here:
 
-* Cousin II (README Layer 4): the pinned library has no sheaf of units `O^*`, no sheaf cohomology
-  group `H¹(X, O^*)`, no Picard group of holomorphic line bundles and no meromorphic function
-  sheaf; these are ComplexKahlerGeometry K4.P and ComplexManifolds §7.3 targets. The theorem is
-  stated in the roadmap against that API.
-* the countability and separation hypotheses of the embedding are explicit in the signatures below;
-  the prototype does not prove the Stein criterion or the Cartan theorems it consumes.
+* Cousin II (README Layer 4) is stated against the sheaf of units, exponential sequence and Picard
+  group API of ComplexKahlerGeometry K4.P and ComplexManifolds §7.3.
+* The automorphism group isomorphism (README Corollary 5.4) sends `f` to `(f⁻¹)^*`.
 
-The pinned Tau Ceti predates `TauCeti.IsSteinManifold`, so the file defines `IsStein` locally with
-the same three axioms as SF0. When the pin advances, the local definition is replaced by the
-library class and the theorem hypotheses are restated with that class.
+The local prototypes of `IsStein` and `holomorphicHull` use the definitions from
+RealAnalyticGeometry Convention 8 and §3.0.
 -/
 
 noncomputable section
@@ -53,23 +49,24 @@ namespace TauCetiRoadmap.SteinFunctionAlgebras
 
 /-! ## SF0: the Stein predicate and the holomorphic hull -/
 
-/-- The holomorphic hull of a set `K` in a complex manifold `X`: the points `x` at which every
-global holomorphic function satisfies every modulus bound it satisfies on `K`. This is
-`TauCeti.mholomorphicHull` when the library declaration is available. -/
-def holomorphicHull {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
-    [TopologicalSpace X] [ChartedSpace E X] (K : Set X) : Set X :=
-  {x | ∀ f : X → ℂ, MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ) f → ∀ B : ℝ,
-    (∀ y ∈ K, ‖f y‖ ≤ B) → ‖f x‖ ≤ B}
+/-- The holomorphic hull of a set `K` in a complex manifold `X` modelled on `E`: the points `x` such
+that every global holomorphic function `f` satisfies `‖f x‖ ≤ ‖f y‖` for some `y ∈ K`. For compact
+nonempty `K` this is the condition `|f(x)| ≤ sup_K |f|`. -/
+def holomorphicHull {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpace X]
+    [ChartedSpace E X] (K : Set X) : Set X :=
+  {x | ∀ f : X → ℂ, MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ) f → ∃ y ∈ K, ‖f x‖ ≤ ‖f y‖}
 
-/-- A complex manifold is Stein when it is holomorphically convex, global holomorphic functions
-separate points, and at every point some global holomorphic map to the model has injective
-differential. This is the three-axiom predicate of README Definition 0.3. -/
-def IsStein (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] (X : Type*)
-    [TopologicalSpace X] [ChartedSpace E X] : Prop :=
+/-- **Stein manifolds** (README Convention 8 and §3.0). A complex manifold `X` modelled on `E` is
+Stein when it is holomorphically convex (the holomorphic hull of every compact set is compact),
+global holomorphic functions separate its points, and at every point finitely many global
+holomorphic functions have jointly injective differential, so that their differentials span the
+cotangent space. -/
+def IsStein (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] (X : Type*) [TopologicalSpace X]
+    [ChartedSpace E X] : Prop :=
   (∀ K : Set X, IsCompact K → IsCompact (holomorphicHull (E := E) K)) ∧
     (∀ x y : X, x ≠ y → ∃ f : X → ℂ, MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ) f ∧ f x ≠ f y) ∧
-    ∀ x : X, ∃ F : X → E, MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, E) F ∧
-      Function.Injective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ, E) F x)
+    ∀ x : X, ∃ (r : ℕ) (f : Fin r → X → ℂ), (∀ i, MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ) (f i)) ∧
+      Function.Injective fun v : E ↦ fun i ↦ mfderiv 𝓘(ℂ, E) 𝓘(ℂ) (f i) x v
 
 /-! ## The function algebra and evaluation -/
 
@@ -158,8 +155,9 @@ noncomputable def pullbackAlgHom {E F X Y : Type} [NormedAddCommGroup E] [Normed
     [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace X] [ChartedSpace E X]
     [TopologicalSpace Y] [ChartedSpace F Y] (f : X → Y)
     (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ω f) :
-    HolFunctions F Y →ₐ[ℂ] HolFunctions E X := by
-  sorry
+    HolFunctions F Y →ₐ[ℂ] HolFunctions E X :=
+  { TauCeti.holomorphicStructureSheaf.precomp (I := 𝓘(ℂ, E)) (X := X) f hf (op ⊤) with
+    commutes' := fun _ ↦ rfl }
 
 /-- **Automatic holomorphy** (README Theorem 3.2). For a complex manifold `X` and a Stein manifold
 `Y`, every unital complex-algebra homomorphism `O(Y) → O(X)` is pullback along a unique

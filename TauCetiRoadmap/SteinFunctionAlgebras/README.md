@@ -15,13 +15,13 @@ Oka–Weil approximation, Cartan's theorems A and B for coherent analytic sheave
 splitting, and the proper holomorphic embedding of the Stein tube of a real-analytic manifold.
 ComplexKahlerGeometry supplies Oka coherence and Noetherian holomorphic germs, and the holomorphic
 exponential sequence, the Picard group `H¹(X, O^*)` and the integral first Chern class.
-ComplexManifolds supplies holomorphic line bundles, their cocycles, and the divisor dictionary.
+ComplexManifolds supplies holomorphic line bundles, their cocycles, and the triviality criterion.
 ComplexComparisonPartII supplies Remmert's proper-image theorem and the Remmert–Stein extension
 theorem; its subject is distinct from the Remmert–Narasimhan embedding proved here.
 
-The layers are numbered SF0–SF5. SF0 fixes the Stein predicate, the holomorphic hull and their basic
-API. SF1 proves the embedding. SF2 proves the character theorem, first for `ℂ^N` by Hadamard's
-lemma and then for a Stein `X` by embedding it and applying Cartan's theorems A and B to the ideal
+The layers are numbered SF0–SF5. SF0 develops the basic API for the Stein predicate and the
+holomorphic hull. SF1 proves the embedding. SF2 proves the character theorem, first for `ℂ^N`
+by Hadamard's lemma and then for a Stein `X` by embedding it and applying Cartan's theorems A and B to the ideal
 sheaf. SF3 proves automatic holomorphy and the full faithfulness of the global-section functor. SF4
 proves the Cousin II criterion through the exponential sequence. SF5 draws the reconstruction
 consequences: the character space of `O(X)` with its Gelfand topology, algebra isomorphisms versus
@@ -42,12 +42,11 @@ checklist.
    and model dimension agree. A holomorphic map is a `C^ω` map for these models; `MDifferentiable`
    and `mfderiv` are Mathlib's manifold-differentiable predicate and derivative.
 
-2. **Stein manifolds.** A complex manifold `X` is *Stein* when it is holomorphically convex, global
-   holomorphic functions separate its points, and at every point some global holomorphic map to
-   the model has injective differential. The holomorphic hull of a set `K ⊆ X` is the set of points
-   at which every global holomorphic function satisfies every modulus bound it satisfies on `K`.
-   On compact `K` this is the usual condition `|f(x)| ≤ sup_K |f|`. Layer SF0 fixes this predicate
-   and proves its basic API.
+2. **Stein manifolds.** This roadmap uses the Stein predicate and the holomorphic hull from
+   [RealAnalyticGeometry, Convention 8 and §3.0](../RealAnalyticGeometry/README.md#30-global-complexification-and-tubes-r30).
+   A Stein manifold is holomorphically convex, its global holomorphic functions separate points,
+   and finitely many of them have jointly injective differential at each point. SF0 develops the
+   hull and finiteness lemmas used below.
 
 3. **The function algebra.** `O(X)` is the complex algebra of global sections of the holomorphic
    structure sheaf of `X`; for an open `U ⊆ X`, `O(U)` is the algebra of holomorphic functions on
@@ -60,14 +59,9 @@ checklist.
    is compact). Equivalently, it is a closed holomorphic embedding. A *closed complex submanifold*
    of `ℂ^N` is the image of such a map; the map is a biholomorphism onto its image.
 
-5. **Cousin II data.** A Cousin II datum on an open cover `(U_i)` is a family of meromorphic
-   functions `f_i` on `U_i` whose ratios `f_i / f_j` are holomorphic and nowhere zero on
-   `U_i ∩ U_j`. It is solvable when there is a global meromorphic function `f` with `f / f_i`
-   holomorphic and nowhere zero on each `U_i`. The ratios `c_{ij} = f_i / f_j` are a multiplicative
-   cocycle in `O^*`; conversely every such cocycle comes from meromorphic data, so the
-   sheaf-theoretic cocycle formulation and the meromorphic formulation are equivalent. The roadmap
-   states the targets in the cocycle formulation and translates them when meromorphic language is
-   clearer.
+5. **Cousin II data.** A Cousin II datum on an open cover `(U_i)` is a multiplicative cocycle
+   `c_{ij} ∈ O^*(U_i ∩ U_j)`. It is solvable when there are units `h_i ∈ O^*(U_i)` with
+   `c_{ij} = h_i / h_j` on each overlap. This is the cocycle formulation of Cousin II.
 
 6. **The first Chern class.** On a complex manifold `X`, the exponential sequence
    `0 → ℤ → O → O^* → 1` has connecting map `H¹(X, O^*) → H²(X, ℤ)`. The image of the class of a
@@ -91,69 +85,54 @@ checklist.
 
 ### 0.1 The holomorphic hull
 
-**Definition 0.1** (holomorphic hull). Let `X` be a complex manifold modelled on `E`. The
-holomorphic hull of a set `K ⊆ X` is
+**Definition 0.1** (holomorphic hull, supplied by RealAnalyticGeometry). The holomorphic hull of
+`K ⊆ X` is the set of points `x` such that for every global holomorphic function `f` there is a
+point `y ∈ K` with `|f(x)| ≤ |f(y)|`. In particular the empty set has empty hull.
 
-`hull(K) = {x ∈ X : for every holomorphic f : X → ℂ and every B ∈ ℝ, if |f(y)| ≤ B for all y ∈ K,
-then |f(x)| ≤ B}`.
+**Lemma 0.2** (compact hulls). If `K` is nonempty and compact, then `x ∈ hull(K)` if and only if
+`|f(x)| ≤ sup_{y ∈ K} |f(y)|` for every global holomorphic `f`. The hull of a compact set is closed,
+and the hull operation is monotone and idempotent.
 
-The empty set has empty hull: the constant function `1` is bounded by `0` on the empty set.
-
-**Lemma 0.2** (compact hulls). If `K` is compact, then `x ∈ hull(K)` if and only if
-`|f(x)| ≤ sup_{y ∈ K} |f(y)|` for every global holomorphic `f`. In particular the hull of a
-compact set is closed, and the hull operation is monotone and idempotent.
-
-**Proof.** For the forward direction, apply the defining bound with `B = sup_K |f|`, which is
-attained because `K` is compact and `f` is continuous. For the reverse direction, a bound `B` on
-`K` is at least the supremum, so the supremum inequality implies the defining inequality. The hull
-is an intersection of closed sets `{x : |f(x)| ≤ B}`, hence closed. Monotonicity and idempotence
-are immediate from the definition. ∎
+**Proof.** Every continuous `|f|` attains its maximum on nonempty compact `K`, which gives the
+equivalence in both directions. For each `f` the supremum inequality defines a closed set. The
+intersection of these closed sets is the hull. Monotonicity follows from the definition, and
+idempotence follows by applying the defining bound first on the hull and then on `K`. ∎
 
 ### 0.2 The Stein predicate
 
-**Definition 0.3** (Stein manifold). A complex manifold `X` is *Stein* when
+**Definition 0.3** (Stein manifold, supplied by RealAnalyticGeometry §3.0). A complex manifold
+`X` is *Stein* when
 
-1. it is holomorphically convex: the holomorphic hull of every compact subset of `X` is compact;
-2. global holomorphic functions separate points: for distinct `x, y ∈ X` there is a global
-   holomorphic `f` with `f(x) ≠ f(y)`;
-3. global holomorphic maps separate tangent directions: at every `x ∈ X` there is a global
-   holomorphic map `F : X → E` to the model space whose derivative at `x` is injective.
+1. it is holomorphically convex, so the hull of every compact set is compact;
+2. global holomorphic functions separate its points;
+3. at every point finitely many global holomorphic functions have jointly injective differential.
 
-The three conditions are the standard definition (Hörmander, *An Introduction to Complex Analysis
-in Several Variables*, Definition 5.1.3; Demailly, *Complex Analytic and Differential Geometry*,
-Chapter I, §6). The third condition is stated with one map to the model; for a manifold of complex
-dimension `n`, its `n` components are global holomorphic functions whose differentials span the
-cotangent space at `x`.
+In finite dimension the third axiom also gives a holomorphic map to the model with injective
+differential at the point. Compose the map given by the finite family with a linear left inverse
+of its differential, identifying the tangent space with the model.
 
 **Proposition 0.4** (basic API). Let `X` be a Stein manifold.
 
 1. `X` is Hausdorff.
-2. `ℂ^n` is Stein; indeed every finite-dimensional complex normed space is isomorphic to `ℂ^n`
-   and is Stein.
+2. `ℂ^n` is Stein by RealAnalyticGeometry §3.0, which also supplies invariance under
+   biholomorphism. Thus every finite-dimensional complex normed space is Stein.
 3. A complex manifold of dimension zero is Stein.
 4. A compact Stein manifold without boundary is finite.
 5. For distinct points `x, y` there is a global holomorphic function separating them; for every
    `x` there is a global holomorphic map to the model with injective derivative at `x`.
 6. The holomorphic hull of a compact set is compact and contains the set.
 
-**Proof.** (1) Separation of points by continuous functions gives the Hausdorff property. (2) Hahn–
-Banach produces continuous linear functionals separating points and bounding the hull inside a
-closed ball; the identity is a global coordinate. (3) Every function is holomorphic, so the hull of
-a set is the set itself. (4) The maximum principle makes every global holomorphic function on a
+**Proof.** (1) Separation of points by continuous functions gives the Hausdorff property.
+(2) Choose complex coordinates and apply RealAnalyticGeometry §3.0.
+(3) Every function is holomorphic, so the hull of a set is the set itself. (4) The maximum principle makes every global holomorphic function on a
 compact complex manifold locally constant, so separation of points forces the manifold to be
 finite. (5) and (6) restate the definition and Lemma 0.2. ∎
-
-**Relation to Tau Ceti.** Tau Ceti's `TauCeti.IsSteinManifold` in
-`TauCeti/Geometry/Manifold/Complex/Stein.lean` is this predicate, with
-`TauCeti.mholomorphicHull` for Definition 0.1 and the basic API of Proposition 0.4, including
-`TauCeti.IsSteinManifold.t2Space`, `.self` for `ℂ^n`, `.of_subsingleton` and
-`.finite_of_compactSpace`. If the class is present, SF0 is discharged by importing it; the
-statements below use its API and do not restate the proofs.
 
 ### Checks
 
 - On `ℂ^n`, the hull of the closed unit ball is itself, and the hull of the unit sphere is the
-  closed unit ball. The function `z ↦ z_1` shows that the hull of a point is the point.
+  closed unit ball. The functions `z ↦ z_j − a_j` for `1 ≤ j ≤ n` show that the hull of the point
+  `a` is `{a}`.
 - `ℂ^* = ℂ ∖ {0}` is Stein: it is a domain in `ℂ`, and the function `z ↦ z` separates points while
   `z ↦ 1/z` is holomorphic on the whole space and unbounded near `0`. The hull of the unit circle
   is the unit circle itself: for a point `x` in the hull, the bound from the function `z` is
@@ -173,11 +152,10 @@ statements below use its API and do not restate the proofs.
 ### Dependencies
 
 Mathlib's `MDifferentiable`, `mfderiv`, `IsCompact`, `ProperSpace`, `sSup` and the maximum
-principle for compact complex manifolds. Tau Ceti's `TauCeti.IsSteinManifold`,
-`TauCeti.mholomorphicHull` and their API, if present; otherwise the definitions and proofs above
-are the targets of SF0. RealAnalyticGeometry R3.1 supplies the converse Stein criterion, that a
-strictly plurisubharmonic exhaustion makes a complex manifold Stein; SF1 uses it to know that the
-manifolds it embeds satisfy Definition 0.3.
+principle for compact complex manifolds. RealAnalyticGeometry §3.0 supplies the Stein predicate,
+the hull, the Stein property of `ℂ^n` and biholomorphism invariance. Its §3.1 supplies a smooth strictly
+plurisubharmonic exhaustion of every Stein manifold. SF1 uses that exhaustion for its approximation and embedding
+steps.
 
 ## Layer 1 (SF1): The Remmert–Narasimhan embedding
 
@@ -189,7 +167,7 @@ differential is injective at every point of `X`, and which is proper. For `n = 0
 countable discrete space and `N = 1`; a proper enumeration `X → ℂ` is the embedding. For `n ≥ 1`,
 the target dimension `2n + 1` is the one of Narasimhan's theorem.
 
-**Proof route.** The construction is the one of RealAnalyticGeometry R4.1, stated there for the
+**Proof route.** The construction is the one of RealAnalyticGeometry §4.1, stated there for the
 Stein tube of a real-analytic manifold. Its steps use only the Stein axioms of Definition 0.3 and
 the approximation theorems of R3.1, not the tube's ambient real-analytic geometry:
 
@@ -212,21 +190,12 @@ the approximation theorems of R3.1, not the tube's ambient real-analytic geometr
    `(h, g) : X → ℂ^{n + (n+1)} = ℂ^{2n+1}` is proper: on `closure(P_{j+1}) ∖ P_j` either
    `‖h‖_∞ > b_j` or `|g_1| > j`, so the preimage of a compact set stays in a fixed `P_j`.
 
-The special geometry of the tube enters R4.1 only through the existence of the strictly
+The special geometry of the tube enters that construction only through the existence of the strictly
 plurisubharmonic exhaustion and the polyhedral exhaustion. A general Stein manifold has both by
-R3.1's converse Stein criterion and Oka–Weil theory, so the same construction applies with `T`
+the exhaustion theorem in RealAnalyticGeometry §3.1 and Oka–Weil theory, so the same construction applies with `T`
 replaced by `X`. The general statement is also the one of Forstnerič's survey, §2.1, Theorem 2.1
-and Proposition 2.2; the roadmap's target is the general statement, and R4.1 owns the detailed
+and Proposition 2.2; the roadmap's target is the general statement, and RealAnalyticGeometry §4.1 owns the detailed
 construction for the tube.
-
-**Lemma 1.2** (inverse function theorem on complex manifolds). Let `f : X → Y` be a holomorphic map
-of complex manifolds and `x ∈ X`. If `mfderiv f x` is a continuous linear equivalence, then there
-are open neighbourhoods `U` of `x` and `V` of `f(x)` such that `f|_U : U → V` is a biholomorphism.
-
-**Proof.** In preferred charts the statement is the inverse function theorem for holomorphic maps
-between open subsets of `ℂ^n`: a `C^ω` map with invertible derivative has a `C^ω` local inverse.
-Mathlib proves the normed-space inverse function theorem and the analytic inverse; the manifold
-statement is the chart reduction. ∎
 
 **Lemma 1.3** (proper injective immersion). Let `f : X → Y` be a holomorphic map of complex
 manifolds that is injective, proper, and whose differential is injective at every point. Then `f`
@@ -236,11 +205,11 @@ biholomorphism onto its image.
 **Proof.** In local coordinates, an injective differential is a linear injection `ℂ^n → ℂ^N`.
 After a linear change of the target chart, `f` is the standard inclusion of an open subset of
 `ℂ^n` into `ℂ^n × ℂ^{N-n}`; this is the immersion theorem, proved from the inverse function theorem
-in the product chart, or from Lemma 1.2 applied to the projection onto the first `n` coordinates.
-Hence `f` is a local embedding and its image is locally a complex submanifold. Injectivity makes
-`f` a topological embedding onto its image, and properness makes the image closed. The inverse on
-the image is holomorphic because it is locally the inverse of the biholomorphisms supplied by
-Lemma 1.2. ∎
+in the product chart. The manifold inverse function theorem
+`TauCeti.isLocalDiffeomorphAt_of_mfderiv_eq` applies to the composition of `f` with projection onto
+the first `n` target coordinates. Thus `f` is a local embedding, with a holomorphic inverse on its
+local image. Injectivity makes `f` a topological embedding onto its image, and properness makes
+that image closed. ∎
 
 **Corollary 1.4** (closed embeddings). Let `f : X → ℂ^N` be as in Theorem 1.1. Then `f` is a closed
 embedding, its image is a closed complex submanifold of `ℂ^N`, and `f` is a biholomorphism onto
@@ -262,16 +231,19 @@ and `I_X` its ideal sheaf in `O_{ℂ^N}`. Then:
 4. for every `a ∈ ℂ^N ∖ X` there is a global holomorphic `f` with `f|_X = 0` and `f(a) ≠ 0`.
 
 **Proof.** (1) is Oka coherence for the ideal sheaf of a closed complex submanifold
-(ComplexKahlerGeometry K3.4). (2) is Cartan's theorem B on the Stein manifold `ℂ^N`
+(ComplexKahlerGeometry §3.4). (2) is Cartan's theorem B on the Stein manifold `ℂ^N`
 (RealAnalyticGeometry R3.2). (3) is the long exact sequence of
 `0 → I_X → O_{ℂ^N} → O_X → 0`, using (2) in degree one. (4) At `a ∉ X` the stalk of `I_X` is the
 whole local ring `O_{ℂ^N,a}`; Cartan's theorem A (R3.2) says the global sections generate this
-stalk, so some global section has nonzero germ at `a`. ∎
+stalk, so some global section has nonzero value at `a`. Otherwise all the germs of global
+sections would lie in its maximal ideal. ∎
 
 Part (4) is the only place where theorem A, rather than theorem B, is used in SF2. It is what
 forces the point produced by a character to lie on `X`, and it is false for a non-Stein ambient
-manifold: on `ℂ^n ∖ {0}` with `n ≥ 2`, the ideal of the missing point is not globally generated
-because every holomorphic function extends across it.
+manifold. In `M = ℂ^n ∖ {0}` with `n ≥ 2`, take the closed discrete submanifold
+`X = {(1/k, 0, …, 0) | k ≥ 1}` and `a = (2, 0, …, 0)`. Every holomorphic function on `M`
+extends across `0` by Hartogs' theorem. If it vanishes on `X`, the identity theorem along the
+first coordinate axis forces it to vanish at `a`.
 
 ### Checks
 
@@ -292,16 +264,14 @@ because every holomorphic function extends across it.
 ### Dependencies
 
 RealAnalyticGeometry R3.1 (the converse Stein criterion, Oka–Weil approximation, separation of
-points and tangents, finite-jet interpolation), R3.2 (Cartan's theorems A and B), R4.1 (the
-proper holomorphic embedding of the Stein tube and its construction); ComplexKahlerGeometry K3.4
+points and tangents, finite-jet interpolation), R3.2 (Cartan's theorems A and B), and §4.1 (the
+proper holomorphic embedding of the Stein tube and its construction); ComplexKahlerGeometry §3.4
 (Oka coherence and the coherence of ideal sheaves); Mathlib's Sard theorem, the compact-open
 topology on spaces of holomorphic maps, Baire's theorem, the inverse function theorem in normed
-spaces, the chart calculus, `IsImmersion`, `IsSmoothEmbedding` and `IsProperMap`; Tau Ceti's
-`TauCeti.IsSteinManifold`, `TauCeti.mholomorphicHull`, `MDifferentiable`, `mfderiv` and
-`ContMDiff`. Lemmas 1.2 and 1.3 are targets: Mathlib's `LocalDiffeomorph.lean` records the
-manifold inverse function theorem as a TODO and has no proper-immersion theorem, so the chart
-reductions are stated and proved here rather than cited. The embedding theorem itself is not in
-Tau Ceti and is the target of SF1.
+spaces, the chart calculus, `Manifold.IsImmersion`, `Manifold.IsSmoothEmbedding` and
+`IsProperMap`, `MDifferentiable`, `mfderiv` and `ContMDiff`; and Tau Ceti's
+`TauCeti.isLocalDiffeomorphAt_of_mfderiv_eq`. The proper-immersion theorem
+(Lemma 1.3) and the embedding theorem are targets of SF1.
 
 ## Layer 2 (SF2): Characters of the algebra of holomorphic functions
 
@@ -356,8 +326,8 @@ We show `a ∈ ι(X)`. Suppose not. By Lemma 1.5(4), there is `F ∈ O(ℂ^N)` w
 gives `x = y`. ∎
 
 The proof uses theorem A only in the form of Lemma 1.5(4). Without it, the point `a` could lie in
-the complement of `X`; the Hartogs phenomenon on `ℂ^n ∖ {0}` is exactly the failure of that lemma
-and of the theorem.
+the complement of `X`. A separate effect of Hartogs' theorem is that evaluation at the missing
+origin defines a character on `O(ℂ^n ∖ {0})` which no point of the punctured space represents.
 
 ### 2.3 The character space
 
@@ -393,10 +363,10 @@ maximal ideals is still zero, because a nonzero holomorphic function is nonzero 
 ### Dependencies
 
 SF1 (Theorem 1.1, Lemmas 1.2, 1.3 and 1.5), Lemma 2.0, RealAnalyticGeometry R3.2 (Cartan's
-theorems A and B), ComplexKahlerGeometry K3.4 (coherence of ideal sheaves), Mathlib's analytic
+theorems A and B), ComplexKahlerGeometry §3.4 (coherence of ideal sheaves), Mathlib's analytic
 calculus and differentiation under the integral; Tau Ceti's
-`TauCeti.holomorphicStructureSheaf`, `TauCeti.ofContMDiff`, `TauCeti.evalHom`, `TauCeti.eval`
-and `TauCeti.germ_evalHom` for the structure sheaf and its stalk evaluation. The character theorem
+`TauCeti.holomorphicStructureSheaf`, `TauCeti.holomorphicStructureSheaf.ofContMDiff`, `TauCeti.holomorphicStructureSheaf.evalHom`, `TauCeti.holomorphicStructureSheaf.eval`
+and `TauCeti.holomorphicStructureSheaf.germ_evalHom` for the structure sheaf and its stalk evaluation. The character theorem
 itself is the target of SF2.
 
 ## Layer 3 (SF3): Automatic holomorphy
@@ -461,7 +431,7 @@ Definition 3.1. ∎
 - `X = Y = ℂ`: every complex-algebra endomorphism of `O(ℂ)` is `f ↦ f ∘ g` for a unique entire
   function `g`. The automorphisms are exactly `f ↦ f ∘ (az + b)` with `a ≠ 0`, because the
   biholomorphisms of `ℂ` are the affine maps `z ↦ az + b`.
-- `X = ℂ`, `Y = ℂ^*`: the inclusion `ℂ^* → ℂ` induces the restriction `O(ℂ) → O(ℂ^*)`, which is
+- `X = ℂ^*`, `Y = ℂ`: the inclusion `ℂ^* → ℂ` induces the restriction `O(ℂ) → O(ℂ^*)`, which is
   injective and not surjective; it is one of the maps classified by Theorem 3.2. The algebra
   automorphism `h ↦ h ∘ (1/z)` of `O(ℂ^*)` is induced by the biholomorphism `z ↦ 1/z`.
 - `Y = ℙ^1` is not Stein and `O(ℙ^1) = ℂ`. The only unital algebra homomorphism
@@ -478,7 +448,7 @@ Definition 3.1. ∎
 
 SF1 (Theorem 1.1, Lemma 1.3), SF2 (Theorem 2.2); Mathlib's `AlgHom`, `AlgEquiv` and `ContMDiff`;
 Tau Ceti's `TauCeti.holomorphicStructureSheaf`, its precomposition morphism `homOfContMDiff` and
-the section-level `precomp`, and `TauCeti.evalHom`. The automatic holomorphy theorem and its
+the section-level `precomp`, and `TauCeti.holomorphicStructureSheaf.evalHom`. The automatic holomorphy theorem and its
 corollaries are the targets of SF3.
 
 ## Layer 4 (SF4): Cousin II and the first Chern class
@@ -497,16 +467,9 @@ satisfying the cocycle identity `c_{ij} c_{jk} = c_{ik}` on `U_i ∩ U_j ∩ U_k
 `h_i ∈ O^*(U_i)` with `c_{ij} = h_i / h_j` on `U_i ∩ U_j`. Equivalently, the class of `c` in the
 Čech cohomology group `H¹(X, O^*)` is the identity.
 
-**Lemma 4.3** (meromorphic translation). Cousin II data are exactly the ratios of meromorphic
-functions: given meromorphic `f_i` on `U_i` with `f_i / f_j ∈ O^*(U_i ∩ U_j)`, the ratios
-`c_{ij} = f_i / f_j` form a Cousin II datum; conversely, for a Cousin II datum and a fixed index
-`i_0`, the meromorphic functions `f_i = c_{i i_0}` on `U_i` have ratios `c_{ij}` and glue to a
-global meromorphic function exactly when the datum is solvable. The proof is the standard Cartier
-divisor dictionary: a meromorphic function is locally a quotient of holomorphic functions, and the
-ratios of two local representatives are holomorphic and nowhere zero.
-
-The sheaf-theoretic formulation is the one used in the targets, because Tau Ceti's meromorphic
-function theory on manifolds is not part of this roadmap.
+By ComplexManifolds §7.3, solvability is also equivalent to triviality of the line bundle
+`L_c`. A global nowhere-vanishing section gives the units `h_i` in the chosen local
+trivializations, and such a family of units gives a global nowhere-vanishing section.
 
 ### 4.2 The exponential sequence
 
@@ -561,18 +524,16 @@ first Chern class. This roadmap does not restate Cousin I.
 
 ### Checks
 
-- `X = ℂ^n` is contractible, so `H²(ℂ^n, ℤ) = 0`; every Cousin II datum on `ℂ^n` is solvable. In
-  particular the divisor `[0]` on `ℂ` is principal, solved by the global meromorphic function `z`.
-- `X = ℂ^*` has the homotopy type of the circle, so `H²(ℂ^*, ℤ) = 0`; every Cousin II datum on
-  `ℂ^*` is solvable. The divisor `[1]` is principal, solved by `z - 1`; the point `0` is not in the
-  manifold, so it defines no divisor there.
+- `X = ℂ^n` is contractible, so `H²(ℂ^n, ℤ) = 0` and every Cousin II datum on `ℂ^n` is solvable.
+- `X = ℂ^*` has the homotopy type of the circle, so `H²(ℂ^*, ℤ) = 0` and every Cousin II datum on
+  `ℂ^*` is solvable.
 - `X = ℙ^1` is not Stein. The Cousin II datum with two charts and ratio `z` is the line bundle
   `O(1)`, whose first Chern class is nonzero; it is not solvable. The criterion of Theorem 4.4 is
   an equivalence on Stein manifolds, not a claim that every Cousin II datum on every manifold is
   solvable.
 - The affine quadric `x^2 + y^2 + z^2 = 1` is a Stein surface with `H² = ℤ`. A generator of
-  `H²` gives a nontrivial holomorphic line bundle, hence a Cousin II datum with nonzero first Chern
-  class and no global meromorphic solution. This is the first example in the roadmap of a Stein
+  `H²` gives a nontrivial holomorphic line bundle, hence a nonsolvable Cousin II datum with
+  nonzero first Chern class. This is the first example in the roadmap of a Stein
   manifold on which Cousin II is not universally solvable.
 - On a general complex manifold, `c_1(L) = 0` is necessary but not sufficient for solvability: the
   image of `H¹(X, O_X)` in `H¹(X, O_X^*)` can be nonzero, and a line bundle with zero first Chern
@@ -585,7 +546,7 @@ ComplexKahlerGeometry K4.P (the holomorphic exponential sequence, `Pic(X) ≅ H�
 integral first Chern class and its identification with the connecting map); RealAnalyticGeometry
 R3.2 (Cartan's theorem B for `O_X`, and the Cousin I splitting, cited but not restated);
 ComplexManifolds §7.3 (holomorphic line bundles, cocycles, the triviality criterion through a
-nowhere-zero section, and the divisor dictionary); SF0 for the Stein predicate. Tau Ceti's
+nowhere-zero section); SF0 for the Stein predicate. Tau Ceti's
 `TauCeti.holomorphicStructureSheaf` supplies `O_X`; the unit sheaf, the Picard group and the
 exponential sequence are K4.P targets and are not restated here. The Lean interface for this layer
 is therefore stated against the K4.P API, and `Suggested.lean` does not duplicate it.
@@ -611,20 +572,17 @@ evaluation maps `φ ↦ φ(f)`, `f ∈ O(X)`: a subbasic open set is
 **Theorem 5.2** (reconstruction of the manifold). For a Stein manifold `X`, the evaluation map
 `X → Char(O(X))`, `x ↦ ev_x`, is a homeomorphism for the Gelfand topology.
 
-**Proof.** Theorem 2.2 gives bijectivity. Continuity is the continuity of the holomorphic functions
-`f : X → ℂ`. For openness, let `U ⊆ X` be open and `x ∈ U`. By Definition 0.3(3), choose a global
-holomorphic `F : X → ℂ^n` with `mfderiv F x` injective. By Lemma 1.2, `F` is a local biholomorphism
-at `x`; shrinking, `F` maps a neighbourhood `V ⊆ U` of `x` homeomorphically onto a polydisc around
-`F(x)`. A polydisc is an intersection of the sets `{y : |F_j(y) - c_j| < ε}`, and each is the
-preimage under evaluation of a Gelfand-open set. Hence the image of `V` is an intersection of
-Gelfand-open sets, and therefore open. Thus `V`, and therefore `U`, is a union of Gelfand-open
-sets, and the evaluation map is open. ∎
+**Proof.** Theorem 2.2 gives bijectivity. The topology transported to `X` by evaluation is the
+initial topology of all `f ∈ O(X)`. It is at most as fine as the manifold topology because every
+holomorphic function is continuous. Corollary 1.4 gives a closed holomorphic embedding
+`ι : X → ℂ^N`. The manifold topology is the initial topology of its coordinate functions
+`ι_j ∈ O(X)`, so it is at most as fine as the topology transported by evaluation. The two
+topologies coincide. ∎
 
 The Gelfand topology is not the Zariski topology. The Zariski topology on `Char(O(X))` has basic
-open sets `{φ : φ(f) ≠ 0}`; it is coarser than the Gelfand topology, and the evaluation map is
-continuous but not a homeomorphism for it. For `X = ℂ`, a bounded disc is open in the usual
-(Gelfand) topology but is not a union of complements of zero sets of entire functions, so the
-Zariski topology is strictly coarser. The roadmap reconstructs the manifold with the Gelfand
+open sets `{φ : φ(f) ≠ 0}`, which are Gelfand-open. For a finite Stein manifold the indicator
+functions make the Zariski topology discrete. For `X = ℂ`, every nonempty basic Zariski open set
+is dense, so a bounded disc is Gelfand-open and fails to be Zariski-open. The roadmap reconstructs the manifold with the Gelfand
 topology and does not identify the full maximal ideal spectrum with `X`.
 
 ### 5.3 Reconstruction consequences
@@ -636,10 +594,11 @@ isomorphism is `f^*` for a unique biholomorphism `f : X → Y`.
 **Proof.** Corollary 3.4. ∎
 
 **Corollary 5.4** (automorphisms). For a Stein manifold `X`, the group of biholomorphisms of `X`
-is isomorphic to the group of unital complex-algebra automorphisms of `O(X)`, by `f ↦ f^*`.
+is isomorphic to the group of unital complex-algebra automorphisms of `O(X)` via
+`f ↦ (f⁻¹)^*`.
 
-**Proof.** Corollary 3.3 applied to `X = Y`, together with the fact that `f ↦ f^*` preserves
-composition and identities. ∎
+**Proof.** Corollary 3.4 gives the bijection `f ↦ f^*` on automorphisms. Pullback and inversion
+each reverse composition, so their composite is a group homomorphism. ∎
 
 ### 5.4 What is not claimed
 
@@ -669,20 +628,14 @@ composition and identities. ∎
 ### Dependencies
 
 SF1–SF3; Mathlib's `AlgHom`, `AlgEquiv`, the initial topology and `TopologicalSpace`; Tau Ceti's
-`TauCeti.holomorphicStructureSheaf` and `TauCeti.evalHom`. Theorem 5.2, Corollaries 5.3 and 5.4 are
+`TauCeti.holomorphicStructureSheaf` and `TauCeti.holomorphicStructureSheaf.evalHom`. Theorem 5.2, Corollaries 5.3 and 5.4 are
 the targets of SF5.
 
 ## Downstream consumers
 
-**Toposify's holomorphic Dubuc topos.** Toposify's Milestone H7 uses complex manifolds as a site
-model for the holomorphic Dubuc topos. For an open stage `U`, the algebra
-`HolOn U / vanishingOnIdeal U` is isomorphic to the sections `Γ(U, O)` of the holomorphic
-structure sheaf; this is the local comparison proved in
-`Toposify/Holomorphic/Manifold/StructureSheaf.lean`. A general Stein stage is a zero locus `Z(I)`;
-when `Z(I)` is a Stein manifold, Theorem 2.2 is the model statement that the characters of its
-algebra of holomorphic functions are the points of `Z(I)`. The internal spectrum and the internal
-logic of the topos are not part of this roadmap; SF2 supplies the ordinary points that the
-internal theory refines.
+**Holomorphic models of a Dubuc topos.** When a stage is represented by a Stein manifold,
+Theorem 2.2 identifies its ordinary points with the characters of its global holomorphic
+functions.
 
 **Stein algebra theory.** The character theorem and automatic holomorphy are the affine model for
 Stein algebras: they say that the Stein manifold is recovered from its algebra of holomorphic
@@ -694,26 +647,27 @@ manifold) is outside this roadmap.
 
 **This roadmap owns:**
 
-- the Stein predicate, the holomorphic hull and their basic API (SF0), including the Hausdorff
-  property, the Stein property of `ℂ^n` and of zero-dimensional manifolds, and the finiteness of
-  compact Stein manifolds;
+- the compact-hull criterion, the Hausdorff and zero-dimensional cases, and the finiteness of
+  compact Stein manifolds (SF0);
 - the general Remmert–Narasimhan embedding theorem for an arbitrary Stein manifold (SF1, Theorem
-  1.1), the manifold inverse function theorem and the proper-injective-immersion theorem used to
-  turn it into a closed embedding (Lemmas 1.2 and 1.3), and the closed-submanifold consequences for
+  1.1), the proper-injective-immersion theorem used to turn it into a closed embedding (Lemma 1.3),
+  and the closed-submanifold consequences for
   the ideal sheaf (Lemma 1.5), which organize the Cartan input for SF2;
 - Hadamard division (Lemma 2.0), the Euclidean character lemma (Lemma 2.1), the character theorem
   for Stein manifolds (Theorem 2.2), and the character-space corollary (Corollary 2.3);
 - automatic holomorphy (Theorem 3.2), full faithfulness of the global-section functor (Corollary
   3.3), and the algebra-isomorphism/biholomorphism correspondence (Corollary 3.4);
-- the Cousin II dictionary (Lemma 4.3), the Cousin II criterion on Stein manifolds (Theorem 4.4)
-  and the exponential isomorphism corollary (Corollary 4.5), consuming the K4.P exponential
-  sequence and first Chern class;
+- the Cousin II criterion for multiplicative cocycles on Stein manifolds (Theorem 4.4) and the
+  exponential isomorphism corollary (Corollary 4.5), using the K4.P exponential sequence and
+  first Chern class;
 - the Gelfand reconstruction theorem (Theorem 5.2), the reconstruction consequences for algebra
   isomorphisms and automorphisms (Corollaries 5.3 and 5.4), and the distinction between the
   Gelfand and Zariski topologies on the character space.
 
 **Owned elsewhere and consumed here:**
 
+- RealAnalyticGeometry §3.0 owns the Stein predicate, the holomorphic hull, the Stein property
+  of `ℂ^n` and biholomorphism invariance.
 - RealAnalyticGeometry R3.1 (§3.1) owns the weighted `∂̄` theorem, the Stein criterion
   `isStein_of_strictlyPlurisubharmonic_exhaustion`, Oka–Weil approximation, finite-jet
   interpolation, and separation of points and tangents. SF1 uses these to know that a general
@@ -723,18 +677,18 @@ manifold) is outside this roadmap.
   (`nonempty_generatingSections_of_isStein`, `subsingleton_sheafH_of_isStein`), compact generation
   and the scalar Cousin I splitting. SF2 uses theorem A at a point outside the embedded manifold
   and theorem B for the ideal sheaf; SF4 uses theorem B for `O_X` in degrees one and two.
-- RealAnalyticGeometry R4.1 (§4.1) owns the proper holomorphic embedding of the Stein tube of a
+- RealAnalyticGeometry §4.1 owns the proper holomorphic embedding of the Stein tube of a
   real-analytic manifold and the detailed Forstnerič construction. SF1 owns the general Stein
-  statement and cites R4.1 for the construction; it does not reprove the tube case.
-- ComplexKahlerGeometry K3.4 (§3.4) owns Oka coherence, Noetherian holomorphic germs, local
+  statement and cites §4.1 for the construction; it does not reprove the tube case.
+- ComplexKahlerGeometry §3.4 owns Oka coherence, Noetherian holomorphic germs, local
   parametrization and the coherence of ideal sheaves. SF1 uses the coherence of the ideal sheaf of
   a closed complex submanifold of `ℂ^N`.
 - ComplexKahlerGeometry K4.P (§4.5) owns the holomorphic exponential sequence, the identification
   `Pic(X) ≅ H¹(X, O_X^*)`, the integral first Chern class and its identification with the
   connecting map. SF4 consumes these and does not restate them.
 - ComplexManifolds §7.3 owns holomorphic line bundles, their cocycles, the triviality criterion
-  through a nowhere-zero holomorphic section, and the divisor dictionary. SF4 uses this dictionary
-  for the meromorphic translation of Cousin II.
+  through a nowhere-zero holomorphic section. SF4 uses this criterion to express solvability
+  in terms of the associated bundle.
 - ComplexComparisonPartII C4.1 (§4.1) owns Remmert's proper-image theorem and the Remmert–Stein
   extension theorem. These are not used in the proofs of this roadmap; C4.1 is cited to keep the
   Remmert–Narasimhan embedding distinct from Remmert's proper-image theorem.
@@ -742,18 +696,18 @@ manifold) is outside this roadmap.
 **Explicitly not in scope:**
 
 - Cartan's theorems A and B, Oka coherence, the Stein criterion, Oka–Weil approximation and
-  Cousin I: owned by RealAnalyticGeometry R3.1–R3.2 and ComplexKahlerGeometry K3.4.
+  Cousin I: owned by RealAnalyticGeometry R3.1–R3.2 and ComplexKahlerGeometry §3.4.
 - Remmert's proper-image theorem and the Remmert–Stein extension theorem: owned by
   ComplexComparisonPartII C4.1.
 - The Oka principle for holomorphic bundles and Grauert's theorem on the classification of
   bundles: owned by ComplexKahlerGeometry K4.P and not restated here.
-- A general theory of meromorphic functions on complex manifolds, meromorphic sheaves and their
-  resolutions: the roadmap uses only the Cartier divisor dictionary needed to translate Cousin II.
+- Meromorphic function theory and the Cartier divisor formulation of Cousin II.
+  The target in SF4 is the criterion for multiplicative cocycles.
 - The full maximal ideal spectrum of `O(X)` and the characterization of Stein algebras: only the
   character space with the Gelfand topology is reconstructed.
 - Sharp embedding dimensions below `2n + 1`, the Eliashberg–Gromov h-principle, and embedding
   theorems for non-Stein manifolds: not claimed.
-- The internal logic and internal spectrum of the holomorphic Dubuc topos: owned by Toposify.
+- The internal logic and internal spectrum of a holomorphic Dubuc topos.
 
 ## Exact supplier contracts
 
@@ -761,43 +715,41 @@ manifold) is outside this roadmap.
 
 - `MDifferentiable`, `mfderiv`, `ContMDiff`, `ContMDiffAt`, `IsImmersion`, `IsSmoothEmbedding`,
   `IsProperMap`, `IsEmbedding`, `Topology.IsOpenEmbedding`.
-- `HasStrictFDerivAt.localInverse`, `HasStrictFDerivAt.to_localInverse` and the inverse function
-  theorem for `C^ω` maps between open subsets of normed spaces, for Lemma 1.2.
 - `AnalyticAt`, `HasFPowerSeriesAt`, differentiation under the integral and the convexity of
   polydiscs, for Lemma 2.0.
-- `TopCat.Sheaf`, `CommRingCat`, `AlgHom`, `AlgEquiv`, `Units`, `Module.Finrank`, `IsCompact`,
+- `TopCat.Sheaf`, `CommRingCat`, `AlgHom`, `AlgEquiv`, `Units`, `Module.finrank`, `IsCompact`,
   `ProperSpace`, `sSup`, `TopologicalSpace.Opens` and the initial topology, throughout.
 
 ### From Tau Ceti
 
-- `TauCeti.holomorphicStructureSheaf`, `TauCeti.ofContMDiff`, `TauCeti.evalHom`, `TauCeti.eval`,
-  `TauCeti.germ_evalHom`, `TauCeti.homOfContMDiff` and `TauCeti.precomp`: the structure sheaf, its
+- `TauCeti.isLocalDiffeomorphAt_of_mfderiv_eq`: the manifold inverse function theorem at an
+  interior point, used in Lemma 1.3 at regularity `ω`.
+- `TauCeti.holomorphicStructureSheaf`, `TauCeti.holomorphicStructureSheaf.ofContMDiff`, `TauCeti.holomorphicStructureSheaf.evalHom`, `TauCeti.holomorphicStructureSheaf.eval`,
+  `TauCeti.holomorphicStructureSheaf.germ_evalHom`, `TauCeti.holomorphicStructureSheaf.homOfContMDiff` and `TauCeti.holomorphicStructureSheaf.precomp`: the structure sheaf, its
   sections, its stalk evaluation and its precomposition morphism.
-- `TauCeti.IsSteinManifold`, `TauCeti.mholomorphicHull` and the API
-  `TauCeti.IsSteinManifold.t2Space`, `.self`, `.of_subsingleton`, `.finite_of_compactSpace`,
-  `.exists_mdifferentiable_apply_ne`, `.exists_mdifferentiable_injective_mfderiv`: the Stein
-  predicate of SF0, when the declaration is present. If it is not present, SF0 supplies it.
 - `TauCeti.contMDiffAt_modelSpace_omega_iff_analyticAt`: the bridge between `C^ω` maps and analytic
   maps in the model space, used to read sections of the structure sheaf as holomorphic functions.
 
 ### From TauCetiRoadmap.RealAnalyticGeometry
 
+- R3.0 (§3.0): `IsStein` and `holomorphicHull` in Convention 8, the Stein property of `ℂ^n`
+  and biholomorphism invariance.
 - R3.1 (§3.1): `isStein_of_strictlyPlurisubharmonic_exhaustion`; Oka–Weil approximation on
   `O(X)`-convex compact sets; finite-jet interpolation; separation of points and tangents; the
-  converse Stein criterion and the strictly plurisubharmonic exhaustion of the tube. SF1 uses these
-  to replace the tube `T` of R4.1 by an arbitrary Stein manifold `X`.
+  smooth strictly plurisubharmonic exhaustion of every Stein manifold. SF1 uses these to replace
+  the tube `T` of §4.1 by an arbitrary Stein manifold `X`.
 - R3.2 (§3.2): `nonempty_generatingSections_of_isStein` (Cartan's theorem A),
   `subsingleton_sheafH_of_isStein` (Cartan's theorem B), the coherent module calculus and the
   scalar Cousin I splitting. SF2 uses theorem A at a point outside the embedded manifold and
   theorem B for the ideal sheaf; SF4 uses theorem B for `O_X` in degrees one and two.
-- R4.1 (§4.1): the proper holomorphic embedding of the Stein tube of a real-analytic manifold, the
+- §4.1: the proper holomorphic embedding of the Stein tube of a real-analytic manifold, the
   Bishop almost-proper maps, the polyhedral exhaustion, the buffered compact-component
   approximation, the one-jet and two-point transversality, and the summable-error construction.
   SF1 exports the general Stein statement and cites this construction.
 
 ### From TauCetiRoadmap.ComplexKahlerGeometry
 
-- K3.4 (§3.4): Oka coherence, Noetherian holomorphic germs, local parametrization, and the
+- §3.4: Oka coherence, Noetherian holomorphic germs, local parametrization, and the
   coherence of the ideal sheaf of a closed complex submanifold. SF1 uses the last item in
   Lemma 1.5.
 - K4.P (§4.5): the holomorphic exponential sequence `0 → ℤ → O → O^* → 1`, the identification
@@ -807,8 +759,7 @@ manifold) is outside this roadmap.
 ### From TauCetiRoadmap.ComplexManifolds
 
 - §7.3: holomorphic line bundles, their cocycles and coboundaries, the triviality criterion through
-  a nowhere-zero holomorphic section, and the divisor dictionary. SF4 uses this dictionary for the
-  meromorphic translation of Cousin II.
+  a nowhere-zero holomorphic section, used to express solvability of a multiplicative cocycle.
 
 ### From TauCetiRoadmap.ComplexComparisonPartII
 
@@ -851,7 +802,7 @@ manifold) is outside this roadmap.
   Math. France* 78 (1950), 29–64, and “Faisceaux analytiques cohérents”, *Ann. Inst. Fourier* 6
   (1955), 39–64: Theorems A and B and coherent analytic sheaves.
 - K. Oka, “Sur les fonctions analytiques de plusieurs variables”, especially the coherence theorems
-  of the 1950s: Oka coherence, supplied by ComplexKahlerGeometry K3.4.
+  of the 1950s: Oka coherence, supplied by ComplexKahlerGeometry §3.4.
 - H. Grauert, “On Levi's problem and the imbedding of real-analytic manifolds”, *Annals of
   Mathematics* (2) 68 (1958), 460–472: the Stein criterion, the strictly plurisubharmonic tube and
-  the real-analytic embedding, supplied by R3.1 and R4.1.
+  the real-analytic embedding, supplied by RealAnalyticGeometry §§3.1 and 4.1.
