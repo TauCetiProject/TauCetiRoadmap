@@ -311,6 +311,7 @@ body:
         - GlobalHolomorphicFunctions
         - GlobalQuadraticForms
         - GlobalShtukasAndFunctionFieldLanglands
+        - GlobalShtukasAndFunctionFieldLanglandsPartII
         - GraphColouring
         - GraphConnectivityAndFlows
         - GraphSpectra
@@ -724,6 +725,7 @@ body:
         - TopologicalCombinatorics
         - TopologicalDataAnalysis
         - TopologicalKTheory
+        - TopologicalMirrorSymmetryForHitchinSystems
         - TopologicalSheafCohomology
         - TorsionCohomologyInfrastructure
         - TracesOnCStarAlgebras
