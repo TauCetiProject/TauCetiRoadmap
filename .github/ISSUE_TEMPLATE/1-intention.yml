@@ -522,7 +522,9 @@ body:
         - PadicDifferentialEquationsAndRigidCohomologyPartII
         - PadicExtensionFamilies
         - PadicFamilies
+        - PadicFamiliesPartII
         - PadicFunctionalAnalysis
+        - PadicHodgeParametersInLocallyAnalyticRepresentations
         - PadicHodgeRegulators
         - PadicHodgeTheory
         - PadicHodgeTheoryPartII
