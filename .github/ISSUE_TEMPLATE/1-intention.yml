@@ -330,6 +330,7 @@ body:
         - HamiltonianFloerOperations
         - HanfNumbers
         - HankelFormsAndRealMomentProblems
+        - HardSphereDynamicsAndKineticLimits
         - HeckeStacksAndLocalShtukas
         - HeckeStacksAndLocalShtukasPartII
         - HeegaardFloer
@@ -347,10 +348,12 @@ body:
         - HomologicalStabilityOfGeneralLinearGroups
         - HomotopySpheres
         - HopfologicalAlgebra
+        - HyperbolicDynamicsAndThermodynamicFormalism
         - HyperellipticCurves
         - Hyperfunctions
         - HypergeometricMotives
         - IgusaVarietiesAndTorsionConcentration
+        - IgusaVarietiesAndTorsionConcentrationPartII
         - IharaZetaFunction
         - ImaginaryQuadraticClassNumber
         - ImplicitAtlases
@@ -452,6 +455,7 @@ body:
         - ModularIwasawaMainConjecturesPartII
         - ModularSymbolsPadicLFunctions
         - ModularityAndLanglandsExtensions
+        - ModularityAndLanglandsExtensionsPartII
         - MordellLawrenceVenkatesh
         - MorseNovikov
         - MorseTheory
@@ -717,6 +721,7 @@ body:
         - VectorBundlesAndIsocrystals
         - VectorBundlesAndIsocrystalsPartII
         - VirtualFundamentalClass
+        - VirtualFundamentalClassPartII
         - VonNeumannAlgebras
         - WeightsInEtaleCohomology
         - WeilConjectures
