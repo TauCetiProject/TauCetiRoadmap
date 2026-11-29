@@ -49,6 +49,7 @@ body:
         - AnalyticNumberTheoryPartII
         - AnalyticNumberTheoryPartIII
         - AnalyticStableMaps
+        - AnalyticStacks
         - AnalyticToricGeometryPartII
         - AnticyclotomicLocalUnits
         - ApproximationGuarantees
@@ -161,6 +162,7 @@ body:
         - CountableModelCounting
         - CountableStructureSpaces
         - CountableStructureSpacesPartII
+        - CountingBundlesAndHallAlgebrasOfCurves
         - CrystallineCohomology
         - CrystallineCohomologyPartII
         - CrystallineLocalGlobalCompatibilityCM
