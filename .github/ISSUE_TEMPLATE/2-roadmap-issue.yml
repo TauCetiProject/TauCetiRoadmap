@@ -107,6 +107,7 @@ body:
         - BunGAndNewtonStrata
         - CFSGBasicProperties
         - CFSGStatement
+        - CMRankZeroConverse
         - CStarAlgebras
         - CStarClassification
         - CalibratedGeometry
@@ -302,6 +303,7 @@ body:
         - GeometryOfNumbersAndQuadraticArithmetic
         - GeometryOfNumbersAndQuadraticArithmeticPartII
         - GibbsMeasuresAndTheIsingModel
+        - GlaubermanZStar
         - GlobalGaloisDeformations
         - GlobalGaloisDeformationsPartII
         - GlobalHolomorphicFunctions
@@ -390,6 +392,7 @@ body:
         - KhovanovHomology
         - KleinianGroups
         - KloostermanMomentsAndPotentialAutomorphy
+        - KloostermanSheavesAndBesselIsocrystals
         - LFunctions
         - LaguerreJacobi
         - LangevinAndHamiltonianMonteCarlo
@@ -550,6 +553,7 @@ body:
         - PrismaticCohomologyPartIV
         - ProbabilisticAndMetricNumberTheory
         - ProbabilisticAndMetricNumberTheoryPartII
+        - ProetaleCohomologyOfPAdicCurvesAndTowers
         - ProfiniteCohomology
         - ProfiniteCohomologyPartII
         - PropositionalSatisfiability
@@ -714,6 +718,7 @@ body:
         - TopologicalSheafCohomology
         - TorsionCohomologyInfrastructure
         - TracesOnCStarAlgebras
+        - TriangulineVarietyAndItsLocalModel
         - TropicalAndBerkovichArithmetic
         - TuttePolynomialAndArrangements
         - TwistedAutomorphicDescents
