@@ -15,16 +15,15 @@ name: progress-merge
 # `opened` fires for drafts too, hence the explicit draft guard below as well as inside the called
 # workflow.
 #
+# This workflow lands a report on its own pull request's events, and only while the merge queue is
+# empty. A report held for the queue is landed by sync-main.yml, with every other open report.
+#
 # Anyone may open a pull request against this repository. A pull request that fails any check is
 # simply left alone for a human to review, which is the normal path for roadmap contributions.
 
 on:
   pull_request_target:
     types: [opened, reopened, synchronize, ready_for_review]
-  # Every twenty minutes: land the progress reports that were held while the merge queue was busy
-  # (see "Hold while the merge queue is busy" here and in progress-merge-report.yml).
-  schedule:
-    - cron: "*/20 * * * *"
   workflow_dispatch:
     inputs:
       pr:
@@ -37,14 +36,11 @@ on:
         default: false
         type: boolean
 
-# Scheduled runs take turns: a run that outlasts the twenty minutes is not joined by the next, so
-# the reports the schedule lets through go one at a time across runs as well as within one. Only
-# the schedule shares a group. Every other run is alone in its own, because a shared group keeps
-# one waiting run and drops the older one, which pull request events could be used to do to a
-# waiting report (see "DELIBERATELY NOT SERIALISED" in the gate). Nobody outside can cause a
-# scheduled run, and a dropped scheduled run loses nothing: the next one reads the same reports.
+# Every run is alone in its own group, because a shared group keeps one waiting run and drops the
+# older one, which pull request events could be used to do to a waiting report (see "DELIBERATELY
+# NOT SERIALISED" in the gate).
 concurrency:
-  group: ${{ github.event_name == 'schedule' && 'progress-merge-schedule' || format('progress-merge-{0}', github.run_id) }}
+  group: progress-merge-${{ github.run_id }}
   cancel-in-progress: false
 
 # The floor. `resolve` needs no more than this; the `gate` job raises its own, because a called
@@ -64,7 +60,6 @@ jobs:
     # direction.
     if: >-
       github.event_name == 'workflow_dispatch'
-      || github.event_name == 'schedule'
       || (github.event_name == 'pull_request_target'
           && !github.event.pull_request.draft
           && startsWith(github.event.pull_request.head.ref, 'progress/'))
@@ -103,61 +98,11 @@ jobs:
               echo "prs=$PR_NUMBER" >> "$GITHUB_OUTPUT" ;;
             workflow_dispatch)
               echo "prs=$DISPATCHED" >> "$GITHUB_OUTPUT" ;;
-            schedule)
-              # Every open, non-draft progress report, oldest first. `--paginate` applies the filter
-              # to each page of the listing separately, so the filter prints one report per line and
-              # the lines of all pages are sorted together here.
-              reports=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
-                --jq '.[] | select(.draft | not) | select(.head.ref | startswith("progress/")) | "\(.number) \(.head.sha)"' \
-                | sort -n)
-              # A report the gate refused stays open for a human, and the gate comments on every
-              # refusal. So a refused report is not offered again while its head is one that was
-              # refused less than a day ago. After a day it is offered once more: some refusals
-              # lapse with time or with `main` (the cadence, a roadmap that has since merged). A
-              # report that was only held for the queue has no refusal on its head and is always
-              # offered.
-              #
-              # Which head was refused is read from the last line of the refusal, which the gate
-              # writes itself. Only the last line is trusted: the refusal quotes text from the pull
-              # request, but always ends with the gate's closing sentence, so nothing quoted can
-              # stand last. If the latest refusal has no such line (it was written by a gate pinned
-              # before that line existed), dates decide: the report waits if its head was committed
-              # before that refusal. That date is the author's to choose; a false one can only earn
-              # the author's own report more or fewer retries.
-              now=$(date -u +%s); keep=""
-              while read -r number sha; do
-                [ -n "$number" ] || continue
-                # Every refusal under a day old: when it was written and the head noted on it, `-`
-                # for none.
-                refusals=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$number/comments?per_page=100" \
-                  --jq '.[] | select(.user.login == "github-actions[bot]") | select(.body | startswith("The automated progress gate did not merge this pull request.")) | "\(.created_at) \([.body | capture("\n<!-- progress-gate-refused-head: (?<head>[0-9a-f]{40}) -->\\s*$").head][0] // "-")"' \
-                  | sort | while read -r at noted; do
-                      if [ $(( now - $(date -u -d "$at" +%s) )) -lt 86400 ]; then echo "$at $noted"; fi
-                    done) || refusals=""
-                # Any of them on the present head holds the report, not only the latest: runs
-                # overlap, and a late refusal of an earlier head can follow the refusal of this one.
-                refused=$(awk -v sha="$sha" '$2 == sha { at = $1 } END { print at }' <<< "$refusals")
-                if [ -n "$refused" ]; then
-                  echo "#$number was refused at $refused on its present head; not offered again yet"
-                  continue
-                fi
-                # Otherwise the latest decides, and only if no head is noted on it.
-                latest=$(tail -n 1 <<< "$refusals"); refused=${latest%% *}
-                if [ -n "$refused" ] && [ "${latest#* }" = "-" ]; then
-                  changed=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha" --jq .commit.committer.date) || changed=""
-                  if [ -n "$changed" ] && [ "$(date -u -d "$changed" +%s)" -le "$(date -u -d "$refused" +%s)" ]; then
-                    echo "#$number was refused at $refused (head not noted) and its head was committed before that; not offered again yet"
-                    continue
-                  fi
-                fi
-                keep="$keep $number"
-              done <<< "$reports"
-              echo "prs=${keep# }" >> "$GITHUB_OUTPUT" ;;
           esac
       # A progress report landing on `main` resets every merge-queue group, and a group needs about
       # twenty minutes of quiet `main` to finish its build. Reports arriving every ten or fifteen
       # minutes starved the queue for hours (2026-11-09: #451 passed its group build four times and
-      # was reset each time). While the queue holds entries, reports wait for the next scheduled run;
+      # was reset each time). While the queue holds entries, reports wait for sync-main.yml, which lands the open reports together;
       # a queue that has merged nothing for six hours, with an oldest entry at least that old, is stuck
       # for other reasons and does not hold them back. The age of the oldest entry alone cannot tell
       # a stuck queue from a long one (2026-11-24: entries of a queue that was merging waited up to 17
@@ -190,7 +135,7 @@ jobs:
             if [[ "$merged" > "$since" ]]; then since=$merged; fi
           fi
           if [ "$total" != 0 ] && [ -n "$oldest" ] && [ $(( $(date -u +%s) - $(date -u -d "$since" +%s) )) -lt 21600 ]; then
-            echo "::notice::merge queue holds $total entr(y/ies) (oldest enqueued $oldest, last merge ${merged:-never}); progress reports $list wait for the next scheduled run"
+            echo "::notice::merge queue holds $total entr(y/ies) (oldest enqueued $oldest, last merge ${merged:-never}); progress reports $list wait for sync-main.yml"
             echo "prs=[]" >> "$GITHUB_OUTPUT"
           else
             echo "prs=$list" >> "$GITHUB_OUTPUT"

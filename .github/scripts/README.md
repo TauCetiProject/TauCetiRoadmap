@@ -16,15 +16,15 @@ templating, so the dropdown copies cannot be removed.
   and the list is renumbered, but existing entries are left exactly as they
   are, so a curated order or a hand-shortened title is preserved.
 
-The [`sync-roadmap-dropdowns`](../workflows/sync-roadmap-dropdowns.yml) workflow
+The [`sync-main`](../workflows/sync-main.yml) workflow
 runs `--fix` after every merge to `main` that changes the roadmap set and
-commits the result, so contributors never update the dropdowns or remember to
+lands the result, so contributors never update the dropdowns or remember to
 list a new roadmap themselves. If they did already write a README line (with a
 nicer title than the heading), the heal sees no gap and leaves it untouched.
 
 ### One-time setup for the auto-commit
 
-The sync workflow pushes to `main`, which is protected, so it authenticates as a
+The sync workflow moves `main`, which is protected, so that step authenticates as a
 dedicated GitHub App that sits in the bypass list of main's protection ruleset.
 A ruleset (not classic branch protection) is required here: classic protection
 has no way to let an app bypass a required status check, so its direct push is
@@ -49,8 +49,8 @@ list waives every rule for the listed actor. One-time setup by an org admin:
    (Bypass mode: *Always*). Those rules still apply to everyone else, so humans
    are protected exactly as before; only the app may push directly.
 
-If setup is incomplete the workflow still runs and computes the fix, but the
-final `git push` fails, which is a visible signal rather than a silent miss.
+If setup is incomplete the workflow still runs and computes the fix, but its
+`gate` job fails, which is a visible signal rather than a silent miss.
 
 ## `check_roadmap_topics.py`
 
@@ -144,17 +144,18 @@ recorded for it, and `--fix` and `--stats` name it.
   no README, dependencies stated and written, dependencies dropped to break
   cycles, the size of each file.
 
-The [`sync-umbrellas`](../workflows/sync-umbrellas.yml) workflow runs `--fix` on
-`main` once a day, and at once when `umbrellas/` or the generator changes there,
-and commits the result as the same app as the dropdown sync (the setup above
-applies). It does not run after every roadmap merge: a push to `main` outside the
-merge queue makes the queue rebuild every candidate, and roadmaps merge many times
-a day, so the umbrellas may lag the roadmaps by up to a day. The
+The [`sync-main`](../workflows/sync-main.yml) workflow runs `--fix` on `main`
+whenever the dropdown sync has a commit to land, and puts both in that commit.
+Otherwise it runs once a day, and at once when `umbrellas/` or the generator
+changes there. It does not land a commit of its own after every roadmap merge:
+a move of `main` outside the merge queue makes the queue rebuild every
+candidate, and roadmaps merge many times a day, so the umbrellas may lag the
+roadmaps by up to a day. The
 [`umbrellas`](../workflows/umbrellas.yml) workflow checks pull requests that touch
 `umbrellas/` or the generator, at the pull request's head commit: it runs
 `test_gen_umbrella.py`, which runs the generator on throwaway trees, and then the
 check, against the roadmaps of that same commit. A pull request that only changes
-roadmaps is not checked; the daily sync picks the change up. If the check fails,
+roadmaps is not checked; the sync picks the change up. If the check fails,
 run `--fix` on the branch and commit the result.
 
 To add an umbrella, write `umbrellas/NAME.toml` with a one-line `description`
