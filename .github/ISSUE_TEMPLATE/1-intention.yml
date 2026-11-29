@@ -102,6 +102,7 @@ body:
         - BernoulliPercolation
         - BestArmIdentification
         - BianchiModularForms
+        - BilinearComplexityAndBorderRank
         - BochnerSpaces
         - BooleanFunctionAnalysis
         - BordismFormalGroups
