@@ -575,6 +575,7 @@ body:
         - QuadraticCharactersAndReduction
         - QuadraticFormInvariants
         - QuadraticFormInvariantsPartII
+        - QuadratureRulesAndPeanoKernels
         - QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups
         - QuantumEnvelopingAlgebras
         - QuantumFoundations
