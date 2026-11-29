@@ -1025,9 +1025,9 @@ weight algebra (HeckeIdealsAndTaylorWilesRelations §3.13a(1)): `B` carries the 
 `G_L` lifting `det(⊕χ̄_i)` and characters `ψ_{v,i}` satisfying the ordinary relations (the `ψ_{v,i}` have prescribed restrictions to
 the `ℓ`-power torsion of `G_v^{ab}`, as in §3.13a(1)). `J ⊂ B` is an ideal with *automorphic
 patching data* in the sense of HeckeIdealsAndTaylorWilesRelations §4.2a (for every Taylor–Wiles datum, that is elements `σ_j`
-of `G_{L(μ_{ℓ^∞})}` and, for each `N`, places above pairwise distinct places of `L⁺` outside `S`, split in `L`, of norm
+of `G_{L(μ_{ℓ^∞})}` and, for each `N`, places above pairwise distinct places of `L⁺` outside `S ∪ {v₀}`, split in `L`, of norm
 `≡ 1 mod ℓ^N`, whose Frobenius elements agree with the `σ_j` on every `χ̄_i` and converge to them, as `N` grows, in a quotient of
-`G_{L⁺,S}`: a base module with support `V(J)`, finite free over `Λ`, lifts of the residual eigenvalues and an exponent `e`, given
+`G_{L⁺,S ∪ {v₀}}` (the set `S` of §4.2a contains `v₀`): a base module with support `V(J)`, finite free over `Λ`, lifts of the residual eigenvalues and an exponent `e`, given
 per datum; for each `N`, an algebra `R_N` carrying an ordinary determinant for the enlarged ramification set (not necessarily
 the universal ring), patching modules free of finite rank (which may depend on `N`) over the group rings of the diamond
 operators, comparison maps whose two
@@ -1072,7 +1072,10 @@ finite set `Σ ⊂ G′` *detects* at the point if every `z ∈ TwZ` over `K[[T]
 group `G` (`Γ_N` here, `Γ_N⁰` for a frame) with values in one module `𝔞` of matrices, stable under the action: `M_n(X)` for
 `SelZ`, its block-diagonal and block-off-diagonal parts for `SelP` and `SelM`, and the matrices over `DD(X, g)` with blocks in the
 named components for `Sel1`, `Sel2` and `TwZ`. Here `X` is `K[[T]]` or a quotient `K[[T]]/T^m`, `𝔞` has the `T`-adic topology,
-discrete in the second case, and the matrices `Y_v` of the condition at `v | ℓ` are taken in `𝔞`. Write `H¹(G, 𝔞)` for
+discrete in the second case, and the matrices `Y_v` of the condition at `v | ℓ` are taken in `𝔞`, as in [FormalProof], whose
+`SelP`, `SelM`, `Sel1` and `Sel2` are all `UpperTheory.V.Pa.SelZ` (`AV/PatchingModules/PairedDualFirstOrderDualMatrixSpace.lean`)
+for the coefficient module `V`, with the condition `∃ Y ∈ V` at each `v | ℓ`; `TwZ` carries no condition at `v | ℓ`
+(`UpperTheory.V.Pa.TwZ`, `AV/PatchingModules/ThetaCoefficientMapEq.lean`). Write `H¹(G, 𝔞)` for
 `continuousCohomology 1` of `𝔞` (ProfiniteCohomology Conventions, *Cohomology objects*), compared with cocycles modulo
 coboundaries as in ArithmeticGaloisDuality Conventions, *Cohomology*. The *class-level Selmer group* `Wᶜˡ ≤ H¹(G, 𝔞)` is the image
 of `W` under the class map; for the Selmer groups it is written `H¹_𝓛(G, 𝔞)`. By ProfiniteCohomology §2.1 (*Cocycle counts from
@@ -1221,7 +1224,7 @@ and proves them as `UpperTheory.V.Pa.b1Ar` (`AV/PatchingModules/AutomorphicDetec
 bundle `CohP` of published theorems of Galois cohomology (finiteness, local Tate duality, Euler characteristics, Poitou–Tate
 duality, the Greenberg–Wiles formula, tame local Galois groups), (K1′) also under `LocCFT`, the splitting of `G_v^{ab}` described in the Route of (c); (K2′) is stated
 without (N4) and without detection. Both are stated there for normalized points of the groups alone, with the hypothesis that `ρ`
-is trivial on `P_ℓ(H) ∩ G_{L,S}` (`UpperTheory.V.Pa.PL`, `AV/PatchingModules/PairedDualFirstOrderDualMatrixSpace.lean`), which its
+is trivial on `P_ℓ(H) ∩ G_{L,S ∪ {v₀}}` (`UpperTheory.V.Pa.PL`, `AV/PatchingModules/PairedDualFirstOrderDualMatrixSpace.lean`), which its
 proof of (a), (b) verifies by the argument in the Route of (c) (`UpperTheory.V.Pa.rhoPL`,
 `AV/PatchingModules/ChebotarevFamilies/UnipPow.lean`; `UpperTheory.V.Pa.chain_of`,
 `AV/PatchingModules/ChebotarevFamilies/PFromAutOf.lean`).
@@ -1241,16 +1244,24 @@ terms cancel the exponent is `m(nd + nq) + C`. (K2′) The off-diagonal Euler ch
 above `ℓ` against the same from the real places), Taylor–Wiles places add nothing off-diagonally, so the off-diagonal `H²`
 modulo `T^e` has at most `|K|^{ge + C}` elements, and among `g + 1` elements of such a module some combination with a unit
 coefficient is killed by `T^C`; a family comes from `Sel2` exactly when `Σ_j κ_j ∪ z_j` is a coboundary. (K1)–(K3) pass to the limit group by topological finite generation.
-*(K1′), (K2′) from (c₀), (c₀′).* Take `Γ₀ = G_{L⁺,S}` and `Γ_N = G_{L⁺,S_N}`, with `η` the character of `L/L⁺`, `ε = χ_ℓ`, `c` a
+*(K1′), (K2′) from (c₀), (c₀′).* Take `Γ₀ = G_{L⁺,S ∪ {v₀}}` and `Γ_N = G_{L⁺,S_N}`, where
+`S_N = S ∪ {v₀} ∪ {v_{N,1}, …, v_{N,q}}` is the ramification set of HeckeIdealsAndTaylorWilesRelations §4.2a and `v_{N,j}` the
+place of `L⁺` below `w_{N,j}`, with `η` the character of `L/L⁺`, `ε = χ_ℓ`, `c` a
 complex conjugation, the decomposition and inertia groups at the places above `ℓ`, the decomposition groups at the other places of
-`S` with `J_u` the inertia killed by the `χ̄_i`, and `H` the common kernel of the `χ̄_i` and of `ω` in `G_{L,S}`; a Taylor–Wiles
+`S` with `J_u` the inertia killed by the `χ̄_i`, and `H` the common kernel of the `χ̄_i` and of `ω` in `G_{L,S ∪ {v₀}}`; a Taylor–Wiles
 datum (HeckeIdealsAndTaylorWilesRelations §4.2a) gives a Taylor–Wiles system with `q_{N,j} = Nw_{N,j}`. For (c₀): `D_{N,0}` and the
 `D_{N,j}` are the decomposition groups at `v₀` and at the `w_{N,j}`, `Δ` is the decomposition group at `v₀`, the `c_{N,i}` are the
-`d = [L⁺:ℚ]` complex conjugations and `d_v = [L⁺_v:ℚ_ℓ]`. The hypotheses are supplied in the class form of (c₀ᶜˡ). (GWᶜˡ) is *The
-Greenberg–Wiles formula* (ArithmeticGaloisDuality R02.5.1) for the conditions `L_w`, with the finiteness of
-ArithmeticGaloisDuality R02.4.4: a real place contributes the factor `1/#M^{c_{N,i}}`, since `H¹` of a group of order two with
+`d = [L⁺:ℚ]` complex conjugations and `d_v = [L⁺_v:ℚ_ℓ]`. The hypotheses are supplied in the class form of (c₀ᶜˡ). The finite places of `S_N`
+are exactly the places indexed by `W`, so every `D_w`, `D_{N,0}` included, is the decomposition group at a place where `Γ_N` may
+ramify, and (GWᶜˡ) is *The Greenberg–Wiles formula* (ArithmeticGaloisDuality R02.5.1) for `Γ_N` and the conditions `L_w`, with
+the finiteness of ArithmeticGaloisDuality R02.4.4: a real place contributes the factor `1/#M^{c_{N,i}}`, since `H¹` of a group of order two with
 values in a module of odd order is zero; the dual Selmer group lies in `H¹_{L*}(Γ_N, M′)`, since `L_w^⊥ = 0` when
-`L_w = H¹(D_w, M)`; and `#H⁰(Γ_N, M′) ≥ 1`. (GW) is its form for cocycles, by the substitutions of ArithmeticGaloisDuality R02.5.1
+`L_w = H¹(D_w, M)`; and `#H⁰(Γ_N, M′) ≥ 1`. The place `v₀` has to be in the ramification set: for a group unramified at
+`v₀`, (GWᶜˡ) fails at `w = 0` as soon as `L_0` does not contain the unramified classes (for `ℓ = 3`, `Γ_N = G_{ℚ,{3,∞}}`,
+`D_0 = G_{ℚ_17}`, `M = 𝔽_3`, `L_3 = H¹(D_3, 𝔽_3)` and `L_0 = 0`, the two sides are `81` and `27`; for `G_{ℚ,{3,17,∞}}` both are
+`81`). [FormalProof] makes the same choice: its set `UpperTheory.V.W.HidaSetting.S` contains `v₀`, every level
+`UpperTheory.V.W.HidaSetting.Lev` has a ramification set containing it, and the group `D0` of its frame is the decomposition
+group at `v₀` (`AV/WeilGroupCharacters/ContinuousResP.lean`). (GW) is its form for cocycles, by the substitutions of ArithmeticGaloisDuality R02.5.1
 (*Cocycle form*). (LCᶜˡ) is local Tate duality with the local Euler characteristic (ClassFieldTheory Layer 5, ArithmeticGaloisDuality
 R02.4.2), and (UCᶜˡ) is the count of unramified classes (ArithmeticGaloisDuality R02.4.2), the inertia acting through a quotient
 of order prime to `ℓ`; (LC) and (UC) are their forms for cocycles (ProfiniteCohomology §2.1, *Cocycle counts from class counts*). (split) is local class field
@@ -1264,12 +1275,12 @@ For (c₀′): (1)–(3) are finiteness, `cd_ℓ ≤ 2` and Tate's global Euler 
 `Development/AutomorphicArithmetic/AutomorphicVarieties/PatchingModules/AutomorphicDetection/TaylorWilesObstructionBound.lean`
 (`UpperTheory.V.Pa.B2.cohAxAr`),
 `Development/AutomorphicArithmetic/AutomorphicVarieties/PatchingModules/ArchimedeanH0Cards/CohAxIso.lean`
-(`UpperTheory.V.Pa.B2.cohAxIso`)). The hypothesis of (c₀) and (c₀′) that `ρ` is trivial on `P_ℓ(H) ∩ G_{L,S}` holds at every
+(`UpperTheory.V.Pa.B2.cohAxIso`)). The hypothesis of (c₀) and (c₀′) that `ρ` is trivial on `P_ℓ(H) ∩ G_{L,S ∪ {v₀}}` holds at every
 normalized point: the determinant of `ρ` reduces modulo `T` to `det ⊕χ̄_i` (*Points*), so for `g ∈ H` the characteristic polynomial
 of `ρ(g)` modulo `T` is `∏_i (X − χ̄_i(g)) = (X − 1)^n`; hence `(ρ(g) − 1)^n ≡ 0` modulo `T` and, `K` having characteristic `ℓ`,
 `ρ(g)^{ℓ^{nm}} = 1 + (ρ(g) − 1)^{ℓ^{nm}} ≡ 1` modulo `T^m` for every `m ≥ 1`. The kernel of `ρ` modulo `T^m` is open and, `H`
-being normal in `G_{L⁺,S}`, the intersection of its conjugates is an open normal subgroup of `G_{L⁺,S}` modulo which every element
-of `H` has order dividing `ℓ^{nm}`; it contains `P_ℓ(H)`. So `ρ ≡ 1` modulo `T^m` on `P_ℓ(H) ∩ G_{L,S}` for every `m`.
+being normal in `G_{L⁺,S ∪ {v₀}}`, the intersection of its conjugates is an open normal subgroup of `G_{L⁺,S ∪ {v₀}}` modulo which every element
+of `H` has order dividing `ℓ^{nm}`; it contains `P_ℓ(H)`. So `ρ ≡ 1` modulo `T^m` on `P_ℓ(H) ∩ G_{L,S ∪ {v₀}}` for every `m`.
 (d) On `G′` the map `g ↦ (r, κ_kr, λ_kr, φr + Σ_kλ_kκ_kr)(g)`, `(φ, λ_k)` the components
 of `z`, is multiplicative for the algebra of such quadruples; the trace hypothesis, applied to products of two relations of `r`
 with matrix units, gives `Σ_k (κ_kr)(c)_{ij}(λ_kr)(c′)_{ji} + (λ_kr)(c)_{ij}(κ_kr)(c′)_{ji} = 0` for relations `c, c′` of `r` in the group
