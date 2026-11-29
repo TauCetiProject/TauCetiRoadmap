@@ -380,6 +380,7 @@ body:
         - KernelsAndSpectralMethods
         - KhovanovHomology
         - KleinianGroups
+        - KloostermanMomentsAndPotentialAutomorphy
         - LFunctions
         - LaguerreJacobi
         - LangevinAndHamiltonianMonteCarlo
@@ -406,6 +407,7 @@ body:
         - LocalVariationalFieldTheory
         - LocallyAnalyticDistributions
         - LocallyAnalyticDistributionsPartII
+        - LocallyAnalyticRepresentationsOfLocalGroups
         - LogicAndDefinabilityInNumberTheory
         - LovaszThetaFunction
         - LubinTateFormalModulesAndQuasiCanonicalLifts
@@ -434,6 +436,7 @@ body:
         - MetaplecticAutomorphicForms
         - MetaplecticAutomorphicFormsPartII
         - MixedHodgeModulesAndIrregularHodgeTheory
+        - ModpRepresentationsOfGL2OverLocalFields
         - ModularCharactersAndBlocksPartII
         - ModularCurves
         - ModularCurvesPartII
