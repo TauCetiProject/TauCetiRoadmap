@@ -346,6 +346,7 @@ body:
         - HilbertModules
         - HodgeClassesForJacquetLanglands
         - HodgeTateAndCanonicalSubgroups
+        - HolderMapsBetweenManifolds
         - HomologicalStabilityOfGeneralLinearGroups
         - HomotopySpheres
         - HopfologicalAlgebra
@@ -622,6 +623,7 @@ body:
         - ScoreBasedDiffusion
         - SeibergWittenTheory
         - SelmerIwasawaCohomology
+        - SemiRiemannianFoundations
         - SequentCalculusAndCutElimination
         - SeriesOfIndependentRandomVariables
         - SerreModularityByCompatibleSystems
