@@ -292,6 +292,7 @@ body:
         - GaloisSectionsPadicPeriodMaps
         - GanGrossPrasadUnitaryGroups
         - GaugeQuiltFieldTheory
+        - GaussianComparisonInequalities
         - GaussianIsoperimetryAndClusters
         - GaussianLinearModels
         - GeneralAlgebraicKTheory
