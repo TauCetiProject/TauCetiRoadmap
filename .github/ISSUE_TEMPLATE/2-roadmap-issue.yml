@@ -338,6 +338,7 @@ body:
         - HilbertModularSurfaces
         - HilbertModularVarietiesAndShimuraCurves
         - HilbertModules
+        - HodgeClassesForJacquetLanglands
         - HodgeTateAndCanonicalSubgroups
         - HomologicalStabilityOfGeneralLinearGroups
         - HomotopySpheres
@@ -498,6 +499,7 @@ body:
         - PadicFunctionalAnalysis
         - PadicHodgeRegulators
         - PadicHodgeTheory
+        - PadicHodgeTheoryPartII
         - PadicLocalLanglandsForGL2Qp
         - PadicMeasuresIwasawaAlgebras
         - PadicPeriodRings
@@ -599,9 +601,11 @@ body:
         - SamplingAndDiscreteFourierAnalysis
         - SatoTateGroups
         - ScatteringDiagrams
+        - SchattenClassesAndSchurMultipliers
         - SchemeAndStackFoundations
         - SchemeKTheoryOperations
         - SchemeKTheoryOperationsPartII
+        - SchrodingerOperatorsAndSpectralTypes
         - SchubertGeometry
         - ScoreBasedDiffusion
         - SeibergWittenTheory
@@ -677,6 +681,7 @@ body:
         - Subfactors
         - SubspaceTheorem
         - SuccessiveMinima
+        - SurfaceGroupCharacterVarieties
         - SymmetricHyperbolicSystems
         - SymplecticFieldTheory
         - SymplecticGeometry
