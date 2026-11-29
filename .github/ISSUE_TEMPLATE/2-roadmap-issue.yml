@@ -625,6 +625,7 @@ body:
         - ShimuraCompactifications
         - ShimuraData
         - ShimuraVarieties
+        - ShimuraVarietiesPartII
         - ShortGRH
         - SieveMethodsAndPrimePatterns
         - SmallRamificationAndAbelianVarietyBaseCases
