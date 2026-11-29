@@ -121,24 +121,30 @@ structure KLRParameters (D : SymmetrizedCartanMatrix ι) (k : Type*) [CommRing k
 
 variable {D : SymmetrizedCartanMatrix ι} {k : Type*} [CommRing k]
 
-/-- Homogeneous parameters: `sᵢⱼ^(pq) = 0` unless `p dᵢ + q dⱼ = −dᵢ aᵢⱼ`. The grading, and every
-statement of README Layers 3–6 that uses it, assumes this. -/
+/-- The coefficients `sᵢⱼ^(pq)` that enter `Qᵢⱼ`: `i ≠ j`, `p < −aᵢⱼ` and `q < −aⱼᵢ`. The other
+values of `s` are ignored by `KLRParameters.Q`, so the conditions below do not constrain them. -/
+def KLRParameters.Enters (D : SymmetrizedCartanMatrix ι) (i j : ι) (p q : ℕ) : Prop :=
+  i ≠ j ∧ (p : ℤ) < -D.cartan i j ∧ (q : ℤ) < -D.cartan j i
+
+/-- Homogeneous parameters: `sᵢⱼ^(pq) = 0` unless `p dᵢ + q dⱼ = −dᵢ aᵢⱼ`, for the coefficients that
+enter `Q`. The grading, and every statement of README Layers 3–6 that uses it, assumes this. -/
 def KLRParameters.IsHomogeneous (P : KLRParameters D k) : Prop :=
-  ∀ i j p q, P.s i j p q ≠ 0 →
+  ∀ i j p q, KLRParameters.Enters D i j p q → P.s i j p q ≠ 0 →
     (p * D.symmetrizer i + q * D.symmetrizer j : ℤ) = -(D.symmetrizer i * D.cartan i j)
 
 /-- Parameters whose Newton polygons lie in the triangle: `sᵢⱼ^(pq) = 0` unless
-`p dᵢ + q dⱼ ≤ −dᵢ aᵢⱼ`. Then the extra terms have at most the top degree, `R(ν)` is filtered by
-the degree of the homogeneous case, and its associated graded has the homogeneous parameters
-`tᵢⱼ`, `sᵢⱼ^(pq)` with `p dᵢ + q dⱼ = −dᵢ aᵢⱼ` (README Conventions). Every parameter is of this
-kind in finite type. -/
+`p dᵢ + q dⱼ ≤ −dᵢ aᵢⱼ`, for the coefficients that enter `Q`. Then the extra terms have at most the
+top degree, `R(ν)` is filtered by the degree of the homogeneous case, and its associated graded has
+the homogeneous parameters `tᵢⱼ`, `sᵢⱼ^(pq)` with `p dᵢ + q dⱼ = −dᵢ aᵢⱼ` (README §1.2 and
+Layer 2). Every parameter is of this kind in finite type. -/
 def KLRParameters.IsFiltered (P : KLRParameters D k) : Prop :=
-  ∀ i j p q, P.s i j p q ≠ 0 →
+  ∀ i j p q, KLRParameters.Enters D i j p q → P.s i j p q ≠ 0 →
     (p * D.symmetrizer i + q * D.symmetrizer j : ℤ) ≤ -(D.symmetrizer i * D.cartan i j)
 
+omit [DecidableEq ι] in
 theorem KLRParameters.IsHomogeneous.isFiltered {P : KLRParameters D k} (hP : P.IsHomogeneous) :
     P.IsFiltered :=
-  fun i j p q h => (hP i j p q h).le
+  fun i j p q he h => (hP i j p q he h).le
 
 /-- The polynomial `Qᵢⱼ(u, v)`, with `u = X 0` and `v = X 1`. -/
 def KLRParameters.Q (P : KLRParameters D k) (i j : ι) : MvPolynomial (Fin 2) k :=
