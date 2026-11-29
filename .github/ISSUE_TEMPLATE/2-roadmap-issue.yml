@@ -264,6 +264,7 @@ body:
         - FlagVarieties
         - FlowMatching
         - Foams
+        - Forcing
         - FormalConnectionsOpers
         - FormalLaurentPuiseux
         - FourManifolds
@@ -469,6 +470,7 @@ body:
         - NewtonPolygons
         - NilpotentOrbits
         - NonabelianLevelStructures
+        - NonabsoluteIntegration
         - NoncommutativeAndEquivariantIwasawa
         - NoncommutativeFlatness
         - NoncommutativeGeometry
