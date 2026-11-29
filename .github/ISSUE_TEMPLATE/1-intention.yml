@@ -320,6 +320,7 @@ body:
         - GroupSchemesOverABase
         - HabiroCohomologyFoundations
         - HabiroCyclotomicCompletions
+        - HabiroNahmSeries
         - HabiroNumberFields
         - HabiroRings
         - HalfIntegralWeightModularForms
@@ -331,6 +332,7 @@ body:
         - HeckeStacksAndLocalShtukas
         - HeckeStacksAndLocalShtukasPartII
         - HeegaardFloer
+        - HeegnerPointEulerSystems
         - HeightsRationalPointsAndObstructions
         - HeightsRationalPointsAndObstructionsPartII
         - HermitianKTheoryOfPoincareCategories
@@ -442,6 +444,7 @@ body:
         - ModularForms
         - ModularFormsPartII
         - ModularIwasawaMainConjectures
+        - ModularIwasawaMainConjecturesPartII
         - ModularSymbolsPadicLFunctions
         - ModularityAndLanglandsExtensions
         - MordellLawrenceVenkatesh
@@ -572,6 +575,7 @@ body:
         - ReductiveGroups
         - ReductiveGroupsPartII
         - ReductiveGroupsPartIII
+        - RefinedTraceMethods
         - ReflectionInvariantTheory
         - RegretMinimizationAndEquilibria
         - Regularity
