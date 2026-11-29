@@ -368,6 +368,7 @@ body:
         - IncompressibleFluids
         - IndexTheory
         - InductionRestrictionPartII
+        - InertAnticyclotomicCMMainConjecture
         - InfinitaryModelExistence
         - InfinitelyDivisibleLawsAndTriangularArrays
         - InstantonFloerTheory
@@ -598,6 +599,7 @@ body:
         - ReductiveGroupsPartII
         - ReductiveGroupsPartIII
         - RefinedTraceMethods
+        - RefinedTraceMethodsPartII
         - ReflectionInvariantTheory
         - RegretMinimizationAndEquilibria
         - Regularity
