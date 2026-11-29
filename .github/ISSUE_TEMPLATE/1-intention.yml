@@ -411,6 +411,7 @@ body:
         - LinearSystemsAndControl
         - LocalFieldsRamificationPartII
         - LocalGaloisDeformationRings
+        - LocalLanglandsCorrespondenceForG2
         - LocalLimitTheorems
         - LocalPurity
         - LocalVariationalFieldTheory
