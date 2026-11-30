@@ -10,16 +10,19 @@ the sync workflow invoke it, then reads the files it wrote.
 
 from __future__ import annotations
 
+import collections
 import concurrent.futures
 import itertools
 import os
 import pathlib
+import random
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import tomllib
+import types
 import unittest
 
 SCRIPT = pathlib.Path(__file__).resolve().with_name("gen_umbrella.py")
@@ -413,6 +416,265 @@ def form_cue_pairs() -> list[dict]:
 
 
 ERROR_LINE = re.compile(r"^error: umbrellas/GRH\.toml: \S+: (\S+) needs .*, in FamRoute Layer (\S+) \(", re.M)
+
+
+# --- statements composed from parts, read against what they mean ------------------------------------
+#
+# A statement of dependency is generated as a structure: one to three members, each a reference of a kind
+# (`COMPOSE_POOLS`), local, qualified in front (`Name §2.1`) or behind (`§2.1 of Name`), joined by one of
+# `JOINERS`, optionally under one plural sign (`§§2.1 and 3.1`), a member optionally followed by a gloss in
+# parentheses (`Layer 3 (the gloss)`, `Layer 3 (§3.1, the gloss)`, an aside, see `compose_meaning`), in
+# parentheses whole or from its second member on, under one of `CUE_KINDS`. What it means is computed from
+# the structure (`compose_meaning`), its text rendered from it (`compose_text`); the reader must read the
+# text as meant. It is written in a section of FamRoute, whose local members are FamRoute's, or of FamOther,
+# and names FamRoute (in the root family, its layers in `RANGE_ORDER`, those of `RANGE_EXCLUDED` excluded)
+# and Alpha (outside the family, the same layers, none excluded); each layer `k` has the one section `k.1`.
+COMPOSE_POOLS = {"section": ["2.1", "3.1", "A.1", "B.1"], "bare id": ["2.1", "3.1", "B.1"], "layer": ["2", "3"],
+                 "lettered layer": ["A", "B"], "section range": ["3.1–5.1", "3.1–4.1"], "layer range": ["3–5", "3–4"],
+                 "lettered range": ["B–D", "B–C"], "mixed range": ["E–2", "E–1"]}
+SECTION_LIKE = {"section", "section range"}
+LAYER_LIKE = {"layer", "lettered layer", "layer range", "lettered range", "mixed range"}
+JOINERS = [", ", " and ", " or ", ", and ", ", or "]
+COMPOSE_QUALIFIERS = {"FamRoute": [("local", None), ("front", "Alpha"), ("behind", "Alpha")],
+                      "FamOther": [("front", "FamRoute"), ("front", "Alpha"), ("behind", "FamRoute"),
+                                   ("behind", "Alpha")]}
+# What the reader does not read, or reads otherwise than the plain English, each kept out of the
+# generator by the rule of this name (the first is generated, and must name nothing):
+COMPOSE_UNREAD = {
+    "unread before `of Name`":
+        "only one reference with its sign right before `of Name` is read: `§§3.4 and 3.5 of Name`, "
+        "`Layers 3–5 of Name`, `3.4 of Name` name nothing, neither Name's ids nor the list's before them",
+    "unread form under a cue":
+        "a cue reaches only the references it reads: in `no Layers 3–5 of Alpha and FamRoute §2.1 input` the "
+        "negation does not reach past the unread range",
+    "local after front":
+        "an id of the citer's own right after another roadmap's citation reads as that roadmap's "
+        "(`Alpha §2.1 and §3.1`): the name governs the list",
+    "unqualified after behind":
+        "a reference with no name of its own after `§2.1 of Alpha` may be Alpha's or the citer's",
+    "behind after local": "`§2.1 and §3.1 of Alpha` may mean both of Alpha; the citer's id is not read",
+    "bare id of another prefix":
+        "an unsigned id continuing an unsigned list is read only with the prefix of the id before it "
+        "(`Name 2.1, 3.1`, not `Name 2.1, B.1`): other words in a list are prose",
+    "own id continuing a citation":
+        "a bare id continuing a citation after a singular sign, in a README that defines that id itself, may be "
+        "the citer's own (`drop_ambiguous`)",
+    "unnamed member in a parenthesis with a name":
+        "a parenthesis that holds a roadmap's name is an aside: an id in it with no name of its own (the "
+        "citer's, or carried from a name before the parenthesis) is not read",
+    "parenthesis in a parenthesis": "the parentheses the reader reads do not nest, nor follow one another",
+    "citation continued in a parenthesis":
+        "a parenthesis after another roadmap's cited id is an aside: it locates the id or picks parts of it "
+        "(`Name A7.RegularL2 (§7.3)`, `Name Layer 1 (§1.1, §1.22)`), so ids in it with no name of their own are "
+        "not read as that roadmap's",
+    "plural list continued in a parenthesis":
+        "`Layers B–C (E–2)`: a parenthesis is read as ids only with their own signs, the plural sign before it "
+        "does not reach in",
+    # never generated:
+    "Section after a name": "`Name Section 3.1`: a citation takes `§` and `Layer`, not `Section`",
+    "hyphen after a lettered id":
+        "`Layers A-C`: a lettered id is never followed by a hyphen and a word character (`C-1`, `B-modules`)",
+    "section range across prefixes": "`§§B.1–D.1`: sections have no order across letter prefixes",
+    "parenthesis opening with a joiner": "`§2.1 (or §3.1)` is a descriptive aside",
+}
+
+
+def compose_layers(kind: str, ident: str) -> list[tuple[str, bool]]:
+    """The layers a member names, in order, each with whether it names that layer's section (a unit) or
+    a lettered layer (no unit)."""
+    if kind in ("section", "bare id"):
+        return [(ident.split(".")[0], True)]
+    if kind in ("layer", "lettered layer"):
+        return [(ident, any(c.isdigit() for c in ident))]
+    a, b = (end.split(".")[0] for end in ident.split("–"))
+    ids = RANGE_ORDER[RANGE_ORDER.index(a):RANGE_ORDER.index(b) + 1]
+    return [(k, kind in ("section range", "layer range") or k.isdigit()) for k in ids]
+
+
+def compose_meaning(home: str, members: list, cue: str) -> tuple[set, set]:
+    """What the statement means: the sections it needs, as (roadmap, id), and the excluded layers of
+    FamRoute it names; under a cue, which governs the whole statement, nothing. A gloss names nothing,
+    except one that opens with an id right after a name (`Layer 3 of Alpha (§3.1, the gloss)`), the
+    citation `Name (§§1.9, 2.49)` of that roadmap."""
+    needs, excluded = set(), set()
+    if cue != "no cue":
+        return needs, excluded
+    for kind, ident, qual, name, _written, gloss in members:
+        roadmap = home if qual == "local" else name
+        named = compose_layers(kind, ident)
+        own = named[0][0]
+        if qual == "behind" and kind not in ("section", "layer", "lettered layer"):
+            named = []                                # unread before `of Name` (`COMPOSE_UNREAD`)
+        if qual == "behind" and gloss == "id":
+            named = named + [(own, True)]
+        for layer, unit in named:
+            if roadmap == "FamRoute" and layer in RANGE_EXCLUDED:
+                excluded.add(layer)
+            elif unit:
+                needs.add((roadmap, f"{layer}.1"))
+    return needs, excluded
+
+
+def compose_text(members: list, joiners: list, plural: bool, paren: str, cue: str) -> str:
+    def body(kind, ident, first, later):
+        if later:
+            return ident
+        if kind == "bare id":
+            return ident
+        if kind == "section":
+            return ("§§" if first else "§") + ident
+        if kind == "section range":
+            return "§§" + ident
+        return ("Layers " if first or kind in LAYER_LIKE - {"layer", "lettered layer"} else "Layer ") + ident
+
+    parts = []
+    for i, (kind, ident, qual, name, written, gloss) in enumerate(members):
+        text = body(kind, ident, plural and i == 0, plural and i > 0)
+        text = f"{name} {text}" if qual == "front" and written else f"{text} of {name}" if qual == "behind" else text
+        own = compose_layers(kind, ident)[0][0] + ".1"
+        parts.append(text + {None: "", "words": " (the gloss)", "id": f" (§{own}, the gloss)"}[gloss])
+
+    def join(ps, js):
+        return ps[0] + "".join(j + p for j, p in zip(js, ps[1:]))
+    if paren == "tail":
+        text = parts[0] + " (" + join(parts[1:], joiners[1:]) + ")"
+    else:
+        text = join(parts, joiners)
+        text = "(" + text + ")" if paren == "whole" else text
+    return CUE_KINDS[cue].format(text)
+
+
+def compose_exclusion(home: str, members: list, plural: bool, paren: str, cue: str = "no cue") -> str | None:
+    """The rule of `COMPOSE_UNREAD` that keeps the structure out, "invalid" when it is no structure
+    (a carried name with nothing to carry, a plural sign over members it cannot govern), or None."""
+    if cue != "no cue" and any(m[2] == "behind" and m[0] not in ("section", "layer", "lettered layer")
+                               for m in members):
+        return "unread form under a cue"
+    for i, (kind, _ident, qual, name, written, _gloss) in enumerate(members):
+        prev = members[i - 1] if i else None
+        if (qual, name) not in COMPOSE_QUALIFIERS[home] or (not written and not (
+                qual == "front" and prev and prev[2] == "front" and prev[3] == name)):
+            return "invalid"
+        if prev and qual == "local" and prev[2] == "front":
+            return "local after front"
+        if prev and prev[2] == "behind" and not (qual in ("front", "behind") and written):
+            return "unqualified after behind"
+        if prev and qual == "behind" and prev[2] == "local":
+            return "behind after local"
+        if home == "FamRoute" and qual == "front" and not written and kind == "bare id" and not plural:
+            return "own id continuing a citation"
+        if qual == "front" and not written and kind == "bare id" and prev[0] == "bare id" and \
+                _ident.split(".")[0].isdigit() != prev[1].split(".")[0].isdigit():
+            return "bare id of another prefix"
+    if plural:
+        kinds = {m[0] for m in members}
+        first = members[0]
+        if not (kinds <= SECTION_LIKE or kinds <= LAYER_LIKE) or any(m[2] == "behind" for m in members) or not all(
+                m[2] == first[2] and m[3] == first[3] and m[4] == (i == 0 or first[2] == "local")
+                for i, m in enumerate(members)):
+            return "invalid"
+    if paren == "tail" and members[1][2] == "front" and not members[1][4]:
+        return "citation continued in a parenthesis"
+    if paren == "tail" and plural:
+        return "plural list continued in a parenthesis"
+    if paren != "none":
+        inside = members if paren == "whole" else members[1:]
+        if any(m[5] for m in inside) or paren == "tail" and members[0][5]:
+            return "parenthesis in a parenthesis"
+        if any(m[2] == "local" or not m[4] for m in inside) and any(m[2] == "behind" or m[2] == "front" and m[4]
+                                                                    for m in inside):
+            return "unnamed member in a parenthesis with a name"
+    return None
+
+
+def compose_cases() -> tuple[list[dict], dict]:
+    """The statements of the compositional test, deterministic: every one-member statement; every pair
+    of members under each joiner, singular, without parentheses or cue; and a fixed sample of two- and
+    three-member statements over every dimension. Also the count kept out by each rule."""
+    rng = random.Random(3225)
+    choices = {home: [(kind, qual, name, written) for kind in COMPOSE_POOLS for qual, name in quals
+                      for written in ((True, False) if qual == "front" else (True,))]
+               for home, quals in COMPOSE_QUALIFIERS.items()}
+    cases, seen, kept_out = [], set(), collections.Counter()
+
+    def add(home, members, joiners, plural, paren, cue):
+        rule = compose_exclusion(home, members, plural, paren, cue)
+        if rule:
+            if rule != "invalid":
+                kept_out[rule] += 1
+            return
+        text = compose_text(members, joiners, plural, paren, cue)
+        if (home, text) in seen:
+            return
+        seen.add((home, text))
+        citer = f"{home}.{'Z' if home == 'FamRoute' else 'Q'}.{len(cases)}"
+        cases.append({"home": home, "text": text, "members": members, "plural": plural, "paren": paren,
+                      "cue": cue, "joiners": joiners, "meaning": compose_meaning(home, members, cue), "citer": citer})
+
+    def member(choice, ident=None, gloss=None):
+        kind, qual, name, written = choice
+        return (kind, ident or rng.choice(COMPOSE_POOLS[kind]), qual, name, written, gloss)
+
+    for home, opts in choices.items():
+        for kind, qual, name, written in opts:
+            for ident, plural, paren, cue in itertools.product(COMPOSE_POOLS[kind], (False, True), ("none", "whole"),
+                                                               CUE_KINDS):
+                add(home, [(kind, ident, qual, name, written, None)], [], plural, paren, cue)
+        for first, second in itertools.product(opts, repeat=2):
+            for joiner in JOINERS:
+                add(home, [member(first), member(second)], [joiner], False, "none", "no cue")
+        for n, count in ((2, 2000), (3, 2000)):
+            target = len(cases) + count
+            for _ in range(50 * count):
+                if len(cases) >= target:
+                    break
+                members = [member(rng.choice(opts), gloss=rng.choice((None, None, None, "words", "id")))
+                           for _ in range(n)]
+                add(home, members, [rng.choice(JOINERS) for _ in range(n - 1)], rng.random() < 0.3,
+                    rng.choice(("none", "whole", "tail")), rng.choice(list(CUE_KINDS)))
+    return cases, kept_out
+
+
+def compose_tree(root: pathlib.Path, cases: list[dict], script: pathlib.Path = SCRIPT) -> None:
+    """A tree holding every case in its citer's section: `Z.<n>` in FamRoute, `Q.<n>` in FamOther."""
+    layers = "".join(f"## Layer {k}: {COMPARISON if k in RANGE_EXCLUDED else 'the route, ' + k}\n\n### {k}.1 Under "
+                     f"layer {k}\n\n" for k in RANGE_ORDER)
+    alpha = "".join(f"## Layer {k}: alpha, {k}\n\n### {k}.1 Alpha's {k}\n\n" for k in RANGE_ORDER)
+    texts = {"FamRoute": "# Roadmap: route\n\n", "FamOther": "# Roadmap: other\n\n"}
+    for case in cases:
+        texts[case["home"]] += f"### {case['citer'].split('.', 1)[1]} Cites\n\n*Needs:* {case['text']}.\n\n"
+    readmes = {"TauCetiRoadmap/Fam": "# Roadmap: f\n\n- [Route](FamRoute/README.md)\n- [Other](FamOther/README.md)\n",
+               "TauCetiRoadmap/Fam/FamRoute": texts["FamRoute"] + layers,
+               "TauCetiRoadmap/Fam/FamOther": texts["FamOther"], "TauCetiRoadmap/Alpha": "# Roadmap: alpha\n\n" + alpha}
+    for rel, text in readmes.items():
+        (root / rel).mkdir(parents=True, exist_ok=True)
+        (root / rel / "README.md").write_text(text, encoding="utf-8")
+    (root / "umbrellas").mkdir(exist_ok=True)
+    (root / "umbrellas" / "GRH.toml").write_text(EXCLUDING, encoding="utf-8")
+    scripts = root / ".github" / "scripts"
+    scripts.mkdir(parents=True, exist_ok=True)
+    shutil.copy(script, scripts)
+
+
+def load_generator(script: pathlib.Path = SCRIPT) -> types.ModuleType:
+    """The generator as a module, compiled from its source (no bytecode is written)."""
+    module = types.ModuleType("gen_umbrella_under_test")
+    module.__file__ = str(script)
+    exec(compile(script.read_text(encoding="utf-8"), str(script), "exec"), module.__dict__)
+    return module
+
+
+def compose_read(root: pathlib.Path, cases: list[dict], generator: types.ModuleType) -> dict:
+    """What the generator, in process, reads for each case of the tree: citer -> (needs, excluded layers)."""
+    tree = generator.Tree(root)
+    path = root / "umbrellas" / "GRH.toml"
+    goal = generator.Goal(tree, path, generator.load_config(path))
+    unit = {slug: u for u, slug in goal.slug.items()}
+    excluded = collections.defaultdict(set)
+    for u, r in goal.excluded_needs:
+        excluded[u].add(goal.excluded_layer_of(*(r.heading or (r.target.roadmap, r.target.line)))[2])
+    return {c["citer"]: ({(v.roadmap.name, goal.name[v][1]) for v in goal.stated_edges[unit[c["citer"]]]},
+                         excluded[unit[c["citer"]]]) for c in cases}
 
 
 def excluded_error(citer: str, ref: str, layer: str) -> str:
@@ -1821,6 +2083,83 @@ Gamma §2.1.
                     assert form["code"] == 1 and form["errors"], (pair["name"], form["errors"])
                 elif ";" not in pair["form"][0] + pair["form"][1]:
                     assert form["code"] == 0 and not form["errors"], (pair["name"], form["errors"])
+
+    def test_composed_statements_read_as_they_mean(self) -> None:
+        # every statement of `compose_cases`, all in one tree, read in process: the citer's needs and the
+        # excluded layers it is reported for are what the statement means; a few dozen of them, one tree each,
+        # through the script as CI runs it: the exit status, the report and the needs alike
+        cases, kept_out = compose_cases()
+        assert len(cases) > 10000 and set(kept_out) <= set(COMPOSE_UNREAD), (len(cases), kept_out)
+        generator, read = load_generator(), {}
+        for n in range(0, len(cases), 500):                # trees of a few hundred sections read fast
+            compose_tree(self.root / f"composed{n}", cases[n:n + 500])
+            read.update(compose_read(self.root / f"composed{n}", cases[n:n + 500], generator))
+        wrong = [(c["home"], c["text"], c["meaning"], read[c["citer"]]) for c in cases
+                 if read[c["citer"]] != c["meaning"]]
+        assert not wrong, (len(wrong), wrong[:20])
+        picks = [lambda c: c["paren"] == "whole" and c["home"] == "FamRoute" and " or " in c["text"],
+                 lambda c: [m[2] for m in c["members"]] == ["front", "behind"],
+                 lambda c: c["paren"] == "tail" and c["home"] == "FamOther",
+                 lambda c: c["cue"] in ("negation after", "consumer after"),
+                 lambda c: any("range" in m[0] for m in c["members"]) and c["cue"] != "no cue"]
+        sample = [c for pick in picks for c in [c for c in cases if pick(c)][:4]] + cases[::len(cases) // 16][:16]
+
+        def run(n_case):
+            n, case = n_case
+            one = self.root / f"composed-{n}"
+            compose_tree(one, [case])
+            code, output = self.run_script("--fix", root=one)
+            needs = {tuple(slug.split(".", 1)) for slug in self.items_of(one)[case["citer"]]["needs"]}
+            return case, code, needs, {layer for _unit, layer in ERROR_LINE.findall(output)}
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=min(16, os.cpu_count() or 4)) as pool:
+            for case, code, needs, layers in pool.map(run, enumerate(sample)):
+                meant_needs, meant_excluded = case["meaning"]
+                assert (code, needs, layers) == (int(bool(meant_excluded)), meant_needs, meant_excluded), \
+                    (case["home"], case["text"], code, needs, layers)
+
+    def test_a_parenthesised_list_reads_as_the_list(self) -> None:
+        # a parenthesis of ids joined by `or`, `, or` or `, and` is read as the list it holds: `(Layers 8 or 9)` on
+        # B.2's line is the error on Layer 8 and the need of 9.1 that `Layers 8 or 9` is, and under a negation
+        # nothing
+        for i, refs in enumerate(("Layers 8 or 9", "§8.1 or §9.1", "Layer 8, or Layer 9", "§8.1, and §9.1")):
+            runs = []
+            for j, line in enumerate((refs, f"({refs})", f"no {refs} input", f"no ({refs}) input")):
+                root = self.root / f"paren-list{i}{j}"
+                self.tree(root, lettered_family(line, "Alpha §1.2"), EXCLUDING)
+                code, output = self.run_script("--fix", root=root)
+                runs.append((code, ERROR_LINE.findall(output), self.items_of(root)["FamRoute.B.2"]["needs"]))
+            assert runs[0] == runs[1] == (1, [("FamRoute.B.2", "8")], ["FamRoute.9.1"]), (refs, runs)
+            assert runs[2] == runs[3] == (0, [], []), (refs, runs)
+
+    def test_an_id_before_of_name_is_that_roadmaps(self) -> None:
+        # `FamRoute §9.1 or §8.1 of Alpha` names FamRoute's §9.1 and Alpha's §8.1, each once, as
+        # `FamRoute §9.1 or Alpha §8.1` does; so with `and`, `,`, layers, and after `§9.1 of FamRoute`
+        alpha = SUPPLIERS["Alpha"] + "\n## Layer 8: eight\n\n### 8.1 Alpha's eight\n"
+        lines = ("FamRoute §9.1 or Alpha §8.1", "FamRoute §9.1 or §8.1 of Alpha", "FamRoute §9.1 and §8.1 of Alpha",
+                 "FamRoute §9.1, §8.1 of Alpha", "FamRoute Layer 9 or Layer 8 of Alpha",
+                 "§9.1 of FamRoute, §8.1 of Alpha")
+        for i, line in enumerate(lines):
+            root = self.root / f"of-name{i}"
+            self.tree(root, {**lettered_family("B.1", line), "Alpha": alpha}, EXCLUDING)
+            code, output = self.run_script("--fix", root=root)
+            assert code == 0 and "error" not in output, (line, output)
+            needs = self.items_of(root)["FamOther.1.1"]["needs"]
+            assert needs == ["Alpha.8.1", "FamRoute.9.1"], (line, needs)
+        # `of Layer 8` names no roadmap: `§8.1 of Layer 8` goes on with FamRoute's list (an excluded layer)
+        root = self.root / "of-layer"
+        self.tree(root, {**lettered_family("B.1", "FamRoute §9.1 and §8.1 of Layer 8"), "Alpha": alpha}, EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 1 and excluded_error("other", "§8.1", "8") in output, output
+
+    def test_a_quoted_heading_wrapped_over_a_line_ends_at_its_quote(self) -> None:
+        # a cue after a quoted heading reaches it when the heading wraps onto the next line of its paragraph
+        for i, line in enumerate(('FamRoute, "Layer 8: the comparison" is not needed',
+                                  'FamRoute, "Layer 8: the\ncomparison" is not needed')):
+            root = self.root / f"quoted{i}"
+            self.tree(root, lettered_family("B.1", line), EXCLUDING)
+            code, output = self.run_script("--fix", root=root)
+            assert code == 0 and "error" not in output and self.items_of(root)["FamOther.1.1"]["needs"] == [], output
 
     def test_a_cue_governs_a_local_range_whole(self) -> None:
         # a cue on a range of the roadmap's own layers governs it whole, both ends and the layers between:

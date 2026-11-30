@@ -102,7 +102,14 @@ roadmaps' READMEs:
   `Name Layers 3 and 5`, `Name A5.3`; a name may also be written
   `` `Name` `` or `TauCetiRoadmap.Name`, or in words right before a sign,
   `L-functions Layer 3` for `LFunctions Layer 3`, case, spaces and hyphens
-  ignored). A layer id may be lettered (`Layer A`, `Layer PD`) wherever it may
+  ignored). A parenthesis that holds only ids is read as the list it holds
+  (`(Layers 3 or 5)`); one after another roadmap's id locates or details it
+  (`Name A7.RegularL2 (§7.3)`) and is not read. An id followed by `of Name` is
+  that roadmap's alone (`Name §2.1 or §3.4 of Other`). The test file lists, in
+  one place, the forms the reader does not read (`COMPOSE_UNREAD`); a
+  generated test reads some seventeen thousand composed statements against
+  what they mean.
+  A layer id may be lettered (`Layer A`, `Layer PD`) wherever it may
   be numeric, at any place of a list or a range (`Name Layers B and 8`,
   `Name Layers A–C`); a range with a lettered end is the layer headings of one
   level from one end to the other, in README order. No unit carries a lettered
