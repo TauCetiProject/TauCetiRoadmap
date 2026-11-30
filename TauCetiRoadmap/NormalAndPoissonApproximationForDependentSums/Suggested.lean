@@ -157,7 +157,8 @@ theorem wassersteinEDist_triangleCount_le (n : ℕ) (hn : 3 ≤ n) (p : I) (hp0 
 vertices of degree one,
 `V₁ = n e₁ (1 - e₁) + n (n - 1) (p r^(2n-4) + (n - 2)² p² r^(2n-5) - e₁²)`,
 the law of `(X - μ)/s`, with `X` the number of isolated vertices, is within
-`μ s⁻² √(2/π) (√2 / n) √(V₁ + s²) + μ s⁻³ (e₂ + 2 e₁ + 1)` of the standard normal law. -/
+`μ s⁻² √(2/π) (√2 / n) √(V₁ + s²) + μ s⁻³ (e₂ + 2 e₁ + 1 - r^(n-1))` of the standard normal
+law. -/
 theorem wassersteinEDist_isolatedCount_le (n : ℕ) (hn : 2 ≤ n) (p : I) (hp0 : 0 < (p : ℝ))
     (hp1 : (p : ℝ) < 1) :
     let r : ℝ := 1 - p
@@ -171,7 +172,7 @@ theorem wassersteinEDist_isolatedCount_le (n : ℕ) (hn : 2 ≤ n) (p : I) (hp0 
         ((SimpleGraph.binomialRandom (Fin n) p).map
           fun G => ((isolatedCount G : ℝ) - μ) / s) (gaussianReal 0 1) ≤
       ENNReal.ofReal (μ / s ^ 2 * √(2 / Real.pi) * (√2 / n) * √(V₁ + s ^ 2) +
-        μ / s ^ 3 * (e₂ + 2 * e₁ + 1)) := by
+        μ / s ^ 3 * (e₂ + 2 * e₁ + 1 - r ^ (n - 1))) := by
   sorry
 
 /-! ## Layer 4: Poisson approximation beyond exact local independence -/
@@ -238,7 +239,7 @@ theorem tvDist_le_of_sizeBias {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
       2 * (1 - Real.exp (-(lam : ℝ))) * ∫ ω, |(W ω : ℝ) + 1 - Ws ω| ∂P := by
   sorry
 
-/-! ## Layer 5: Poisson approximation of counts in random graphs and coin tossing -/
+/-! ## Layer 5: Poisson approximation of counts -/
 
 /-- 5.1 Triangles in `G(n, p)` in total variation. For every `n` and `p`, with `λ = C(n,3) p³`,
 the law of the triangle count is within `2 (1 - e^(-λ)) (p³ + 3 (n - 3) p² (1 - p))` of
