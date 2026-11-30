@@ -241,8 +241,12 @@ QuantumEnvelopingAlgebras 7.1 (stated there for odd nondivisible order; imposed 
 - Hence `Ext¹(M, N) = 0` for `M` Weyl-filtered and `N` dual-Weyl-filtered (Sawin, Lemma 6).
 - `(M : Δ(λ)) = dim Hom(M, ∇(λ))`, as stated in Andersen–Stroppel–Tubbenhauer.
 - `M` has a Weyl filtration if and only if `Ext¹(M, ∇(μ)) = 0` for all `μ`.
-- The last two are not in Sawin. Route: the standard highest-weight argument from the `Ext¹`
-  vanishing, by induction on the weights of `M`.
+- The kernel of a surjection between Weyl-filtered modules is Weyl-filtered, and dually the
+  cokernel of an injection between dual-Weyl-filtered modules is dual-Weyl-filtered
+  (Andersen–Stroppel–Tubbenhauer, Proposition 3.5).
+- The last three are not in Sawin. Route: the standard highest-weight argument from the `Ext¹`
+  vanishing, by induction on the weights of `M`; kernel closure also uses
+  `Ext²(M, ∇(μ)) = 0` for Weyl-filtered `M`, proved the same way.
 
 *Needs:* 1.4; Mathlib `CategoryTheory.Abelian.Ext`.
 
@@ -257,8 +261,11 @@ Layer 0 for weights; QuantumEnvelopingAlgebras 2.1, 2.3, 3.2, 4.1, 5.3, 7.1; Tau
 
 - Existence and uniqueness over `ℚ(v)` with `Θ₀ = 1 ⊗ 1`, characterized by `U`-linearity of
   `τ ∘ D ∘ Θ` on weight modules (Lusztig 1993, Theorem 4.1.2, for the inverse, see 5.1).
-- Integrality: `Θ_ν ∈ U_A^- ⊗_A U_A^+`. The integrality theorem is not in Lusztig 1993, Chapter 4;
-  its locator is to be pinned.
+- Integrality: `Θ_ν ∈ U_A^- ⊗_A U_A^+`. Route: the product formula of `Θ` over a convex order of
+  the positive roots, with the root vectors of QuantumEnvelopingAlgebras 2.2, whose rank-one
+  factors are `Σ_n c_n F_β^(n) ⊗ E_β^(n)` with each `c_n` a unit of `A` times
+  `(q_β − q_β⁻¹)^n [n]_(q_β)!`, hence in `A` (Jantzen 1996, Chapter 8). Lusztig 1993, Chapter 4
+  proves existence but not integrality.
 - The linearity and hexagon identities hold in `U̇_A^(⊗2)` and `U̇_A^(⊗3)`, so they specialize to
   every `k`.
 
@@ -606,10 +613,10 @@ Layers 1, 2, 4, 6 and 7; Tau Ceti `TauCeti.IsKrullSchmidt`.
 
 Then:
 
-- `negligibleIdeal C` is a `TauCeti.MonoidalIdeal`, characterized componentwise between
-  indecomposables;
-- `Semisimplification C := MonoidalQuotient (negligibleIdeal C)` is idempotent complete, abelian
-  and `IsFiniteSemisimpleCategory`;
+- the negligible morphisms form a `TauCeti.MonoidalIdeal`, characterized componentwise between
+  indecomposables (Lean: `exists_monoidalIdeal_negligible`);
+- the semisimplification, the `MonoidalQuotient` by that ideal, is idempotent complete, abelian
+  and `IsFiniteSemisimpleCategory` (Lean: `semisimplification`);
 - its simple classes are the indecomposables of nonzero dimension;
 - braided, spherical and ribbon structures descend.
 
@@ -636,8 +643,10 @@ objects are the `T(λ)` with `quantumDim T(λ) ≠ 0`, for every `ℓ`. *Needs:*
 
 ### 9.4 The fusion hypotheses
 
-(`char k = 0`, Sawin's bound.) `C(g, q)` satisfies every fusion-category hypothesis of
-PivotalSpherical Layer 4:
+(`char k = 0`, Sawin's bound.) `C(g, q)` satisfies the instance hypotheses carried by
+PivotalSpherical's fusion-level statements (PivotalSpherical has no bundled fusion-category
+class; `IsFiniteSemisimpleCategory` and `SimpleClasses` are its Layer 3, `fusionCoeff` its
+Layer 4):
 
 - `[Abelian]`, `[Linear k]`, `[MonoidalLinear k]`;
 - `IsFiniteSemisimpleCategory`, `Simple (𝟙_)`, Hom-finiteness;
@@ -661,7 +670,7 @@ PivotalSpherical Layer 4:
 
 ### Dependencies
 
-Layers 2, 3, 7 and 8; TemperleyLieb Layer 7; PivotalSpherical Layer 4.
+Layers 2, 3, 7 and 8; TemperleyLieb Layer 7; PivotalSpherical Layers 3 and 4.
 
 ## Layer 10: rank one and Temperley–Lieb
 
@@ -682,7 +691,13 @@ With `δ = −[2]_q`:
 - A `k`-linear monoidal functor `TL(k, δ) → Tilt_q(sl₂)` sends the generator to `Δ(1)` (basis
   `v₀`, `v₁ = Fv₀`). It sends the cup to `1 ↦ v₀ ⊗ v₁ − q v₁ ⊗ v₀`, and the cap to the functional
   with `v₀ ⊗ v₁ ↦ −q⁻¹`, `v₁ ⊗ v₀ ↦ 1` and `0` on the other basis vectors.
-- It induces a monoidal equivalence `Karoubi (Mat_ TL(k, δ)) ≌ Tilt_q(sl₂)`.
+- It induces a monoidal equivalence `Karoubi (Mat_ TL(k, δ)) ≌ Tilt_q(sl₂)`, for every field
+  `k` and every `q`. Route: the functor is full and faithful because
+  `TL_n(q + q⁻¹) ≅ End(Δ(1)^⊗n)` for every field and every `q ∈ kˣ` (stated as well known in
+  Andersen 2017, §1), together with the cup and cap isomorphisms
+  `Hom(Δ(1)^⊗m, Δ(1)^⊗n) ≅ End(Δ(1)^⊗((m+n)/2))` on both sides (`TL(k, δ)` and
+  `TL(k, −δ)` are isomorphic by `eᵢ ↦ −eᵢ`); it is essentially surjective on the Karoubi
+  envelope because every `T(m)` is a summand of `Δ(1)^⊗m` (Layer 8 and 4.2).
 - It sends the Kauffman braiding (TemperleyLieb 3.5) with `A = s` to `c`.
 - It matches TL's planar pivotal structure with `g` twisted by `λ ↦ (−1)^⟨λ,h⟩`.
 - After semisimplification it is an equivalence with TemperleyLieb Layer 7's root-of-unity
@@ -694,7 +709,9 @@ With `δ = −[2]_q`:
 **Checks.**
 
 - Both maps are `U_k`-linear, the zigzags hold, and the loop is `−[2]_q`.
-- TL's twist `−A³` against `θ_ω = s³`.
+- Twist: with the untwisted pivotal structure `θ_ω = s³` (2.3). Twisting the pivotal structure
+  by `λ ↦ (−1)^⟨λ,h⟩` multiplies the twist on `Δ(1)` by `−1`, giving `−s³`, which equals TL's
+  twist `−A³` at `A = s`.
 
 ### Dependencies
 
@@ -707,7 +724,8 @@ Layers 0–4 and 7–9; TemperleyLieb Layers 3 and 7.
   `(X, Y)` are excluded.
 - **The quantum group.** Only the big quantum group is used: Lusztig's divided-power form
   `U_k = k ⊗_A U_A` (QuantumEnvelopingAlgebras 3.2). Quantum Frobenius, the Steinberg theorem and
-  Frobenius contraction are QuantumEnvelopingAlgebras Layers 5–7 and are not used. The braiding is
+  Frobenius contraction (QuantumEnvelopingAlgebras Layers 5–7) are not used; of those layers only
+  5.1, 5.3 and the weight laws of 7.1 are consumed. The braiding is
   defined on weight modules, so no completed Hopf algebra is built.
 - **Parameters.**
   - `k` is a field and `q ∈ kˣ` with `q² ≠ 1`, an `A`-algebra by `v ↦ q`.
@@ -758,11 +776,16 @@ Layers 0–4 and 7–9; TemperleyLieb Layers 3 and 7.
 
 ### From Tau Ceti
 
+All of these are on Tau Ceti `main` (checked at `510426f4`, 2026-11-29), at the paths given. Some
+postdate this repository's current Tau Ceti pin, against which `Suggested.lean` is written; the
+Krull–Schmidt class is ArtinAlgebras §0.2's, now implemented.
+
 - Root systems (`TauCeti/LinearAlgebra/RootSystem/`): `RootPairing.affineWeylGroup`,
   `RootPairing.fundamentalAlcove`, `RootPairing.closedFundamentalAlcove`,
   `RootPairing.existsUnique_mem_affineWeylGroup_preimage_fundamentalAlcove_eq`,
   `RootPairing.Base.highestRoot`, `RootPairing.Base.dualCoxeterNumber`, `TauCeti.longestElement`,
-  `TauCeti.DynkinType.lacingNumber`, `TauCeti.CartanDatum`.
+  `TauCeti.DynkinType.lacingNumber` (`LinearAlgebra/RootSystem/LacingNumber.lean`),
+  `TauCeti.CartanDatum` (`LinearAlgebra/Matrix/Cartan/Datum/Basic.lean`).
 - Characters (`TauCeti/Algebra/Lie/HighestWeight/`):
   `TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator`,
   `TauCeti.finrank_eq_prod_coweightPairing_div`,
@@ -793,7 +816,8 @@ Layers 0–4 and 7–9; TemperleyLieb Layers 3 and 7.
 
 ### From TauCetiRoadmap.PivotalSpherical
 
-- Layer 4 (in the library): the fusion-category hypotheses verified in 9.4.
+- Layer 3 (in the library): `IsFiniteSemisimpleCategory` and `SimpleClasses`, verified in 9.4.
+- Layer 4 (in the library): `fusionCoeff`, used in 9.5.
 
 ### From TauCetiRoadmap.TemperleyLieb
 
@@ -824,6 +848,11 @@ Layers 0–4 and 7–9; TemperleyLieb Layers 3 and 7.
   (1991), 1–59.
 - H. H. Andersen, *Tensor products of quantized tilting modules*, Comm. Math. Phys. 149 (1992),
   149–159.
+- H. H. Andersen, *Simple modules for Temperley–Lieb algebras and related algebras*,
+  arXiv:1709.00248 (2017).
+- J. W. Barrett, B. W. Westbury, *Spherical categories*, Adv. Math. 143 (1999), 357–375.
+- C. M. Ringel, *The category of modules with good filtrations over a quasi-hereditary algebra has
+  almost split sequences*, Math. Z. 208 (1991), 209–223.
 - H. H. Andersen, J. Paradowski, *Fusion categories arising from semisimple Lie algebras*, Comm.
   Math. Phys. 169 (1995), 563–588.
 - J. Paradowski, *Filtrations of modules over the quantum algebra*, in *Algebraic groups and their
