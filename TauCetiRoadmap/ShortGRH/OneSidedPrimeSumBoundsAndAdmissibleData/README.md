@@ -674,10 +674,9 @@ For admissible data:
 *Needs:* 2.1, 2.3, 3.1, 3.2; DivisibilityOfThetaDerivatives §1.7 (a) (the generator `δ_E` of the different of `E`
 has `|δ_E|_v = A_v·T·√d` and `|log A_v| ≤ C_P` at every infinite place `v`), §1.1 (b), (c) (the generator `δ_E`;
 `∏_v |δ_E|_v = rd_E^f`);
-ExplicitNumberFields §5.3 (the third form, which uses no computational hypothesis: a number field of degree `n` and
-discriminant of absolute value `d_E` has `h_E ≤ (2^{n−1}/(n − 1)!)·√d_E·(log d_E)^{n−1}`; as `log d_E ≤ d_E`, this
-gives `h_E ≤ (2^n·d_E)^{n+1}`, the form used; [ShortProof] `Lib/General/NumberTheory/SUnitsAndClassNumber.lean`
-(`New.classNumber_le`)).
+Tau Ceti `NumberField.classNumber_le_bound` (a number field of degree `n` and discriminant of absolute value `d_E` has
+`h_E ≤ 4^n·d_E`; as `2n ≤ n(n + 1)` and `d_E ≥ 1`, this gives `h_E ≤ (2^n·d_E)^{n+1}`, the form used; [ShortProof]
+`Lib/General/NumberTheory/SUnitsAndClassNumber.lean` (`New.classNumber_le`)).
 
 [ShortProof], `New/Reduction/Data/Magnitudes` (`New.Data.HasLogBound`, `New.Data.le_constantBound`,
 `New.Data.scale_inequalities`, `New.Data.le_of_hasLogBound`, `New.Data.ten_thousand_le_m`, `New.Data.r_add_one`,

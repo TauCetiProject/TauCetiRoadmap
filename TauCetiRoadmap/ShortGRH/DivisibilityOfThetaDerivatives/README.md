@@ -890,8 +890,7 @@ the area of each conjugate lattice `σ(𝓔)` times `|σ(u_CS)|²` is `π·d^{�
 than the classical formula, which evaluates the class mean only. The scale `𝔱_E` and the number `Ω` are defined, and
 (a) is stated, through `(L′/L)(1, χ_K)`.
 
-*Needs:* 1.1, 1.4, 2.1, 4.1; ArithmeticVolumesAndIntegralFormsOnUnitaryShimuraVarieties §8.5 (the Chowla–Selberg
-formula in class-mean form, which the form with a unit refines); ThetaFunctionsAndUnitsOfCMLattices §§5.2, 5.5 (the Chowla–Selberg formula with a
+*Needs:* 1.1, 1.4, 2.1, 4.1; ThetaFunctionsAndUnitsOfCMLattices §§5.2, 5.5 (the Chowla–Selberg formula with a
 unit, for `d` a prime `≡ 7 (mod 8)`: for a CM lattice `C` there is `u ∈ ℂ` with `|ι_p(u)| = 1` at every prime and every
 `ι_p` such that, for every automorphism `σ` of `ℂ` over `K`, the area of the conjugate lattice times `|σ(u)|²` is
 `π·exp(γ − Re L′/L(1, χ_K))·2π/√d`; and the conjugate `σ(C)` of a CM lattice, a CM lattice with `a₁(σ(C)) = σ(a₁(C))`;
@@ -1713,7 +1712,8 @@ TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.1 (Legendre's bound
 - the standard bideterminant basis of dual Weyl modules: IntegralWeylModulesOfGeneralLinearGroups §0.1;
 - Legendre's bound for the valuation of a factorial, and the integrality of the exponential of a series whose
   coefficients have valuation at least `1/(p − 1)`: TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.1;
-- the Chowla–Selberg formula in class-mean form: ArithmeticVolumesAndIntegralFormsOnUnitaryShimuraVarieties §8.5;
+- the Chowla–Selberg formula, as a class mean and with a unit: ThetaFunctionsAndUnitsOfCMLattices §§5.4, 5.5 (its
+  class-mean form is the case `D = d` of ArithmeticVolumesAndIntegralFormsOnUnitaryShimuraVarieties §8.5 (a));
 - the comparison of the sigma function, the theta function of a CM lattice, the ring `𝒪[[y]]`, its group law and its
   formal parameter, complex multiplication and the Chowla–Selberg formula with a unit with the standard theory:
   ThetaFunctionsAndUnitsOfCMLattices Layer 6 (Comparison with the standard theory); the comparison of the model
@@ -1741,10 +1741,7 @@ IntegralWeylModulesOfGeneralLinearGroups §0.1 (the standard bideterminants are 
 integral domain; used in 3.4 over the residue field of `𝒪`); TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.1
 (`v_p(κ!) ≥ |κ|/(p − 1) − #ι·(⌊log_p max(|κ|, 1)⌋ + 1)`; used in 3.3; and (c) at radius `0` in its form up to `κ`:
 the coefficients of `exp(B)` up to `κ` are integral when `B(0) = 0` and those of `B` up to `κ` have valuation at least
-`1/(p − 1)`; used in 2.4);
-ArithmeticVolumesAndIntegralFormsOnUnitaryShimuraVarieties §8.5 (a) (the class mean of the logarithmic periods of the
-ideal classes of `K` is `γ + log(2π/√d) − (L′/L)(1, χ_K)`; 4.2 uses the form with a unit, which [ShortProof] deduces from
-Kronecker's limit formula summed over the class group).
+`1/(p − 1)`; used in 2.4).
 
 ## References
 

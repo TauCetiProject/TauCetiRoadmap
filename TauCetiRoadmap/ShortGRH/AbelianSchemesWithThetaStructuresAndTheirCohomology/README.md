@@ -1465,8 +1465,9 @@ kernel of the structure map of `x₀`, that `x₀` is rigid (6.1) and is the red
 subring of `ℂ` with a full level structure, and that for `l ≠ 0` in `M` the pull-back of `x` along
 `k ⊕ M^* → k[ε]`, `(a, φ) ↦ a + φ(l)ε`, is not the constant deformation of `x₀`. Then `dim_k M ≤ n − 1`.
 
-*Needs:* 4.3, 4.4, 6.1, 6.4, 7.1, 7.2; AbelianSchemesAndArithmeticModuli §A3.1 (factorisation through an isogeny).
 PELModuli §M2.12 gives the bound only at primes `p > 2` unramified in `E`, which the route does not restrict to.
+
+*Needs:* 4.3, 4.4, 6.1, 6.4, 7.1, 7.2; AbelianSchemesAndArithmeticModuli §A3.1 (factorisation through an isogeny).
 
 [ShortProof], `Lib/Shimura/Deformation/TangentBound` (`New.Variety.AgreeModEps`, `New.Variety.drinfeld_lift`,
 `New.Variety.isLinear_and_pairing_eq_of_reduction`, `New.Variety.finrank_tangent_le_card_index_sub_one`)
