@@ -637,13 +637,20 @@ structure the condition is Tau Ceti's
 [INP, Thm. 2.9 and Prop. 2.10, p. 12], specialized to exact categories, whose end terms with local
 endomorphism rings are the endo-local objects there.
 
-**Endpoint radicals and the almost-split class.** In an abelian category with enough projectives,
-let `δ` be the derived `Ext¹` class of an almost-split short exact sequence with left end `L`
-and right end `M`. Show that the classes in `Ext¹(M, L)` annihilated by the Jacobson radical
-of `End(L)` are exactly the pushforwards of `δ` by endomorphisms of `L`. Dually, show that the
-classes annihilated by the Jacobson radical of `End(M)` are exactly the pullbacks of `δ` by
-endomorphisms of `M`. Use the realization of derived `Ext¹` classes by short exact sequences
-and the naturality of their extension classes. No algebraic closure assumption is needed.
+**Endpoint radicals and the almost-split class.** Let `δ` be the class of an almost-split
+conflation `L ↪ E ↠ M` in an exact category. In the Yoneda `Ext¹(M, L)` of 3.1, show that the
+classes killed by pushout along every element of the Jacobson radical of `End(L)` are exactly
+the pushforwards of `δ` by endomorphisms of `L`. Dually, the classes killed by pullback along
+every element of the Jacobson radical of `End(M)` are exactly the pullbacks of `δ` by
+endomorphisms of `M`.
+Deduce both equalities from almost-split factorization and the local endomorphism rings of the
+end terms (see [INP, Prop. 2.14(2), p. 14]).
+
+**Abelian specialization.** For the abelian exact structure, the Yoneda comparison identifies
+these two actions with the actions on derived `Ext¹` whenever it is defined
+([Stacks, Lemma 13.27.5](https://stacks.math.columbia.edu/tag/06XU)). Prove both equalities
+for Mathlib's derived `Ext¹` in an abelian category with enough projectives by choosing a
+projective presentation of `M` and using naturality of the extension class.
 
 **Checks.**
 
@@ -657,7 +664,9 @@ and the naturality of their extension classes. No algebraic closure assumption i
 Ceti `TauCeti.jacobsonRadical`, `TauCeti.IsLeftAlmostSplit.isLocalRing_end`,
 `TauCeti.IsRightAlmostSplit.isLocalRing_end`, `TauCeti.mem_jacobsonRadical_iff_not_isSplitMono`,
 `TauCeti.mem_jacobsonRadical_iff_not_isSplitEpi`,
-`TauCeti.IsRightAlmostSplit.exists_iso_of_minimal`.
+`TauCeti.IsRightAlmostSplit.exists_iso_of_minimal`. For the abelian specialization, use Tau Ceti
+`CategoryTheory.ShortComplex.ShortExact.exists_extClass_eq` and Mathlib
+`CategoryTheory.ShortComplex.ShortExact.extClass_naturality`.
 
 ### 3.4 The functorial picture
 
