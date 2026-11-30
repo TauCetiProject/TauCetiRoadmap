@@ -35,7 +35,8 @@ frame, the groups `G(s)` with their measures and levels, or the objects built on
   §4.1 (d).
 * The comparison of traces for test functions cuspidal at a split place (7.13): it needs the
   spaces `𝒜(V, l, K)` of forms of a parameter `l` (5.1, with `e_l` as above), the action of the
-  group algebra of the finite adelic group on them, and cuspidality at a split place (7.1).
+  group algebra of the finite adelic group on the forms of all levels, with the universal level
+  algebra `𝔄(K)` acting on `𝒜(V, l, K)`, and cuspidality at a split place (7.1).
 
 Some steps are statable on Mathlib's carriers without these objects, for instance 7.12 (a), on
 operators of finite-dimensional complex inner product spaces; they are not headlines, and no
