@@ -36,10 +36,11 @@ Every headline theorem assumes `[IsTriangulated C]`, as the README's Convention 
 Headline theorems of the README that are not stated here, each for the reason given:
 
 * the equivalence of pre-stability conditions with pairs of a bounded heart and a stability
-  function with the HN property (Layer 2): it needs the abelian structure on a heart and abelian
-  `K₀` of the heart, which are on Tau Ceti's main branch but not at this repository's pin;
-* the equivalence of the norm and quadratic-form support properties, and local finiteness
-  (Layer 3): they need the finite-length interval categories, which this file does not prototype;
+  function with the HN property (Layer 2): it needs the abelian structure on a heart, which is on
+  Tau Ceti's main branch but not at this repository's pin (`TauCeti.AbelianK0` is at the pin);
+* local finiteness (Layer 3): it needs the finite-length interval categories, which this file does
+  not prototype; the equivalence of the norm and quadratic-form support properties needs only a
+  norm on `ℝ ⊗[ℤ] Λ`, and is a README target that is not among the headline theorems;
 * the comparison with Bridgeland's mass metric (Layer 4): it needs the masses and phases `φ±` of
   §0.2, which this file does not prototype;
 * the complex-manifold structure (Layer 5) and the action of the universal cover of `GL⁺(2, ℝ)`

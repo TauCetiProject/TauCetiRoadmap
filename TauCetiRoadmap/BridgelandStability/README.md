@@ -76,9 +76,9 @@ These choices are part of the specification.
    assumes `[IsTriangulated C]`: extension closure, interval subcategories and hearts use the
    octahedral axiom. Composition is Mathlib's: `f ≫ g` is `f` followed by `g`. Objects of `C` live
    in `Type u` and morphisms in `Type v`.
-2. **Subcategories are object properties.** Phase slices, interval subcategories, hearts and torsion
-   classes are `CategoryTheory.ObjectProperty C`, closed under isomorphisms and containing the zero
-   objects. Abelian structures on them are installed on `ObjectProperty.FullSubcategory`, as Tau
+2. **Subcategories are object properties.** Phase slices, interval subcategories, hearts, torsion
+   classes and torsion-free classes are `CategoryTheory.ObjectProperty C`, closed under isomorphisms
+   and containing the zero objects. Abelian structures on them are installed on `ObjectProperty.FullSubcategory`, as Tau
    Ceti does for the heart (`CategoryTheory.Triangulated.TStructure.instAbelianHeartFullSubcategory`).
    No second notion of full subcategory is introduced.
 3. **Phases.** Phases are real numbers. A slicing satisfies `P(φ + 1) = P(φ)[1]`, with `[1]` the
@@ -624,7 +624,7 @@ roadmap uses that tilt and adds:
 ### 7.2 Tilting stability conditions
 
 For a pre-stability condition with heart `P((0, 1])` and `b ∈ (0, 1)`, prove that
-`(P((b, 1]), P((0, b]))` is a torsion pair in `P((0, 1])`, and that its tilt is `P((b, b + 1])`,
+`(P((b, 1]), P((0, b]))` is a torsion pair in `P((0, 1])`, and that the heart `A♯` of its tilt is `P((b, b + 1])`,
 the heart of the rotated condition `b · σ` for the action of `ℂ`: since `(b · σ).slicing.P φ =
 σ.slicing.P (φ + b)`, `((b · σ).slicing.tStructure 0)` has heart `σ.slicing.interval (Set.Ioc b
 (b + 1))`. These statements are made for pre-stability conditions and hold for stability
@@ -843,6 +843,9 @@ the metric, the group actions, walls) and `DerivedAlgGeo/CategoryTheory/Triangul
   Lemma 2.14.
 - Dieter Happel, Idun Reiten and Sverre O. Smalø, *Tilting in abelian categories and quasitilted
   algebras*, Memoirs of the AMS 120 (1996), no. 575, Chapter I, Proposition 2.1.
+- Paul Seidel and Richard Thomas, [*Braid group actions on derived categories of coherent
+  sheaves*](https://arxiv.org/abs/math/0001043), Duke Mathematical Journal 108 (2001), 37–108:
+  Proposition 2.10, cited in "Downstream consumers".
 - Tom Bridgeland and Valerio Toledano Laredo, [*Stability conditions and Stokes
   factors*](https://arxiv.org/abs/0801.3974), Inventiones Mathematicae 187 (2012), 61–98: cited in
   "Beyond this roadmap" only.
