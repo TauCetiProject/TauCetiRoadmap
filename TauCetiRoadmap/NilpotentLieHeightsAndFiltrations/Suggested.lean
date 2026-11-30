@@ -18,22 +18,23 @@ neither a layer nor the roadmap. Each is statable against the pinned Mathlib and
 
 The headline statements are:
 
-* Layer 0: grids and the conversion from integral forms to heights;
+* Layer 0: grids and their description by coordinates;
 * Layer 1: Cramer bases of kernels, generalized inverses and the projection onto the kernel,
   flag-adapted bases drawn from spanning sets, and lattices cut out by integer matrices;
 * Layer 2: structure constants under a change of basis;
 * Layer 3: filtrations indexed by an ordering, adapted bases with the nesting property, and their
   height-bounded form;
 * Layer 4: degree–rank filtrations and the minimality of the canonical one;
-* Layer 5: Witt's dimension formula for free nilpotent Lie algebras;
+* Layer 5: the dimension of free nilpotent Lie algebras;
 * Layer 7: denominators and `ℓ¹` bounds of the universal BCH word coefficients, product
   polynomials in coordinates, grid closure and BCH-stable lattices;
 * Layer 8: coordinates of the second kind for a nesting basis: bijectivity, the triangular
   polynomial form of the coordinate map and its inverse, and the group law in these coordinates.
 
 The Lyndon basis of free Lie algebras with integer structure constants (README 5.1, 5.3, 5.4) is a
-headline theorem that is not stated here: neither pin has Lyndon words or their standard
-bracketing. `dynkinProduct_heisenberg` is a sanity check of the normalisation of
+headline theorem that is not stated here: Lyndon words and their standard factorisation belong to
+the roadmap CombinatoricsOfWords (2.1, 2.3), which neither pin implements. The inequalities for
+heights of rationals in README 0.1 are lemmas of the pins and are not restated. `dynkinProduct_heisenberg` is a sanity check of the normalisation of
 `dynkinProduct`, not a theorem of the roadmap.
 
 The BCH group itself belongs to the roadmap ScatteringDiagrams (§0.4), which neither pin
@@ -66,13 +67,6 @@ noncomputable def scaledLattice (e : Basis ι K V) (B : ℕ) : Submodule ℤ V :
 /-- Membership in a grid is a condition on coordinates (README 0.3). -/
 theorem mem_denomGrid_iff [CharZero K] [Finite ι] (e : Basis ι K V) {q : ℕ} (hq : 0 < q)
     (x : V) : x ∈ denomGrid e q ↔ ∀ i, ∃ z : ℤ, (q : K) * e.repr x i = z := by
-  sorry
-
-/-- Integral form to height (README 0.1): if `D q` is an integer of absolute value at most `M`,
-then `q` has height at most `max D M`. -/
-theorem mulHeight₁_le_of_mul_eq_int (q : ℚ) {D M : ℕ} (hD : 1 ≤ D) {z : ℤ}
-    (hz : (D : ℚ) * q = z) (hzM : |z| ≤ M) :
-    Height.mulHeight₁ q ≤ ((max D M : ℕ) : ℝ) := by
   sorry
 
 end Layer0
@@ -294,7 +288,10 @@ section Layer5
 def wittNumber (q n : ℕ) : ℕ :=
   ((∑ m ∈ n.divisors, ArithmeticFunction.moebius m * (q : ℤ) ^ (n / m)) / n).toNat
 
-/-- **Witt's formula** for the free nilpotent Lie algebra of class `s` (README 5.1, 5.3). -/
+/-- The dimension of the free nilpotent Lie algebra of class `s` (README 5.1, 5.3): the sum of
+Witt's numbers up to `s`. The dimension of each graded piece in characteristic zero is the case
+`τ = id` of the Witt character formula of AnabelianGeometryAndNonabelianChabauty §7.3; here the
+sum is proved through the Lyndon basis, whose count is CombinatoricsOfWords 4.1. -/
 theorem finrank_freeNilpotent (X : Type*) [Fintype X] (s : ℕ) :
     finrank ℚ (FreeLieAlgebra ℚ X ⧸
         LieModule.lowerCentralSeries ℚ (FreeLieAlgebra ℚ X) (FreeLieAlgebra ℚ X) s) =

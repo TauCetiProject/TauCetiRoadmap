@@ -17,8 +17,8 @@ The headline theorems are the following.
 - **Effective rational linear algebra.** If an integer matrix of rank `r` has entries of absolute
   value at most `M`, its kernel over `ℚ` has a basis of integer vectors with entries at most
   `r! Mʳ`, and the projections, generalized inverses, annihilators, intersections and quotients
-  built from it have entries of height at most `r! Mʳ` (or a stated power of it). Every flag
-  whose members are spanned by vectors from a set `S` has an adapted basis drawn from `S`.
+  built from it have entries of height at most `r! Mʳ` (or the bound stated in Layer 1). Every
+  flag whose members are spanned by vectors from a set `S` has an adapted basis drawn from `S`.
 - **Universal BCH denominators.** In `log(exp X₁ ⋯ exp X_k)`, computed in the free associative
   algebra over `ℚ`, the coefficient of every word of length `n ≥ 1` lies in
   `(n! · lcm(1, …, n))⁻¹ ℤ`, and the absolute values of the coefficients of the words of length
@@ -36,10 +36,10 @@ The headline theorems are the following.
   of degree at most `s` when the basis is adapted to a filtration, with coefficients of height
   polynomial in `D(M+1)` with exponents depending only on `d` and `s`.
 - **Filtrations and free models.** Every degree filtration generates a canonical degree–rank
-  filtration, the smallest one compatible with it. The free nilpotent Lie algebras of each kind
-  (weighted, multidegree, degree–rank) have bases of bracketed Lyndon words with integer structure
-  constants, and the free nilpotent Lie algebra of class `s` on `q` generators has dimension
-  `Σ_{n ≤ s} (1/n) Σ_{m ∣ n} μ(m) q^{n/m}` (Witt).
+  filtration, the smallest one compatible with it. Over every commutative ring, free Lie algebras
+  and the free nilpotent Lie algebras of each kind (weighted, multidegree, degree–rank) have bases
+  of bracketed Lyndon words with integer structure constants; hence the free nilpotent Lie algebra
+  of class `s` on `q` generators is free of rank `Σ_{n ≤ s} (1/n) Σ_{m ∣ n} μ(m) q^{n/m}`.
 
 The roadmap sits between these neighbours:
 
@@ -50,6 +50,8 @@ The roadmap sits between these neighbours:
   conventions, coordinate polynomials and grid theorems of this roadmap to define rational
   filtered nilmanifolds of bounded complexity, their Mal'cev coordinates, metrics and polynomial
   sequences.
+- **CombinatoricsOfWords** supplies Lyndon words, their standard factorisation and their number;
+  Layer 5 turns them into bases of free Lie algebras.
 - **ComplexKahlerGeometry** §8.2 owns Mal'cev rationality from a lattice and Γ-adapted Mal'cev
   bases; **RepresentationTheory/LieGroups** §§3.3 and 5.3 own the analytic BCH series and the
   global BCH group of a real nilpotent Lie group. This roadmap is purely algebraic and
@@ -66,7 +68,7 @@ The roadmap sits between these neighbours:
 | 2 | Structure constants: heights under brackets, changes of basis, subalgebras, quotients |
 | 3 | Filtrations of Lie algebras, adapted and nesting bases, the associated graded, Rees algebras |
 | 4 | Lie trees, degree–rank filtrations and multidegree filtrations |
-| 5 | Free nilpotent models: Lyndon bases, Witt's formula, weighted, multidegree and degree–rank models |
+| 5 | Free nilpotent models: Lyndon bases and ranks, weighted, multidegree and degree–rank models |
 | 6 | Squarefree models and polarisation |
 | 7 | Arithmetic of the BCH product in coordinates of the first kind |
 | 8 | Coordinates of the second kind |
@@ -151,15 +153,20 @@ BCH group of ScatteringDiagrams §0.4.
 
 ### 0.1 Heights and integral forms
 
+The basic inequalities for `H = Height.mulHeight₁` on `ℚ` are in the libraries and are used as
+they stand: `Height.one_le_mulHeight₁` (`H(q) ≥ 1`), `Height.mulHeight₁_neg`,
+`Height.mulHeight₁_inv`, `Height.mulHeight₁_mul_le` (`H(pq) ≤ H(p) H(q)`),
+`Height.mulHeight₁_sum_le` (a sum of `n ≥ 1` rationals of height at most `H` has height at most
+`n Hⁿ`) and `Height.mulHeight₁_add_le` (`H(p + q) ≤ 2 H(p) H(q)`), where the exponent
+`Height.totalWeight ℚ` is `1` by `NumberField.totalWeight_eq_finrank`; and Tau Ceti's
+`Rat.mulHeight₁_intCast_div_le` (`H(x/y) ≤ max(|x|, |y|)` for integers `x` and `y ≠ 0`), which
+with `q = z/D` converts an integral form into a height: if `D ≥ 1` and `D q = z` with `|z| ≤ M`,
+then `H(q) ≤ max D M`.
+
 Prove for rationals:
 
-- `Height.mulHeight₁ q ≥ 1`, `Height.mulHeight₁ (-q) = Height.mulHeight₁ q`,
-  `Height.mulHeight₁ q⁻¹ = Height.mulHeight₁ q`, and `Height.mulHeight₁ (n : ℚ) = max |n| 1` for
-  integers `n`.
-- `H(pq) ≤ H(p) H(q)` and `H(p + q) ≤ 2 H(p) H(q)`, with `H = Height.mulHeight₁`; more generally
-  a sum of `n ≥ 1` rationals of height at most `H` has height at most `n Hⁿ`.
-- **Integral form to height.** If `D ≥ 1` and `D q` is an integer of absolute value at most `M`,
-  then `Height.mulHeight₁ q ≤ max D M`.
+- `Height.mulHeight₁ (n : ℚ) = max |n| 1` for integers `n` (Mathlib's `Rat.mulHeight₁_natCast`
+  covers positive natural numbers).
 - **Height to integral form.** If `x : ι → ℚ` has height at most `H` and `ι` has `N` elements,
   then `D = ∏ᵢ (x i).den ≤ H^N` and every `D xᵢ` is an integer of absolute value at most `H^N`.
   The lcm of the denominators divides `D` and gives the same bounds.
@@ -168,9 +175,10 @@ Prove for rationals:
 
 - `Height.mulHeight₁ (-3/4) = 4`, while `-3/4` lies in `4⁻¹ℤ` with numerator `3`.
 - The integral form of `1/2` with `D = 4` has numerator `2`, and `max 4 2 = 4 ≥ 2 = H(1/2)`: the
-  bound of the third item is not an equality.
+  conversion from an integral form to a height is not an equality.
 
-*Needs:* Mathlib `Height.mulHeight₁`, `Rat.mulHeight₁_eq_max`.
+*Needs:* Mathlib `Height.mulHeight₁`, `Rat.mulHeight₁_eq_max`, `Rat.mulHeight₁_natCast` and the
+inequalities above; Tau Ceti `Rat.mulHeight₁_intCast_div_le`.
 
 ### 0.2 Coordinate heights and comparisons
 
@@ -568,14 +576,14 @@ with leaves of positive degree). Prove:
 ### 4.3 Multidegree filtrations
 
 A multidegree filtration is an `(σ → ℕ)`-filtration `F` with `F₀ = L`, of degree at most
-`β ∈ ℕ^σ` or in a finite downset `J`. Prove (GTZ, Example 6.11):
+`β ∈ ℕ^σ` or in a finite downset `J`. Prove:
 
 - the total-degree filtration `T_n = ⨆_{|a| ≥ n} F_a` is an `ℕ`-filtration of degree at most
-  `max_{a ∈ J} |a|`, with `T₁ = L` when `⨆_{a ≠ 0} F_a = L`;
+  `max_{a ∈ J} |a|`, with `T₁ = L` when `⨆_{a ≠ 0} F_a = L` (GTZ, Example 6.11);
 - more generally, for weights `c : σ → ℕ`, `T^c_n = ⨆_{Σ c_σ a_σ ≥ n} F_a` is an `ℕ`-filtration
   of degree at most `max_{a ∈ J} Σ c_σ a_σ`;
 - conversely an `ℕ`-filtration `F` of degree at most `s` gives the multidegree filtration
-  `a ↦ F_{|a|}` in the downset `{|a| ≤ s}`;
+  `a ↦ F_{|a|}` in the downset `{|a| ≤ s}` (GTZ, Example 6.11);
 - the strict upper layer `F_{>a} = ⨆_σ F_{a + e_σ}` lies in `F_a`, is stable under brackets
   with `F_0`, contains `⁅F_b, F_a⁆` for every `b ≠ 0`, and vanishes at the maximal elements of
   `J`;
@@ -594,28 +602,37 @@ A multidegree filtration is an `(σ → ℕ)`-filtration `F` with `F₀ = L`, of
 
 ## Layer 5: free nilpotent models
 
-### 5.1 Lyndon bases and Witt's formula
+### 5.1 Lyndon bases
 
-Fix a total order on `X`. A *Lyndon word* is a nonempty word strictly smaller, in the
-lexicographic order, than each of its proper suffixes; its *standard bracketing* is defined by
-splitting at its longest proper Lyndon suffix. Prove over every commutative ring `R`:
+Fix a total order on `X`. Lyndon words are those of CombinatoricsOfWords 2.1 (`IsLyndon`), read
+on `FreeMonoid X` through `FreeMonoid.toList`. The *standard bracketing* `b(w)` of a Lyndon word
+`w` is defined by recursion on its length: `b(x) = x` for a letter, and `b(w) = [b(u), b(v)]` for
+`|w| ≥ 2`, where `w = uv` is the standard factorisation of CombinatoricsOfWords 2.3 (`v` the
+smallest nonempty proper suffix, which is also the longest proper Lyndon suffix; `u` and `v` are
+Lyndon words). Prove over every commutative ring `R`:
 
 - `FreeLieAlgebra R X` is graded by `ℕ^{(X)}` (multidegree in the letters), hence by word length,
   and the degree-`≥ n+1` part is `lowerCentralSeries R _ _ n`;
 - the standard bracketings of Lyndon words form a basis of `FreeLieAlgebra R X` as an `R`-module;
   in particular it is free, and `FreeLieAlgebra R X ≅ R ⊗[ℤ] FreeLieAlgebra ℤ X`;
 - the structure constants in this basis are integers, independent of `R`;
-- for finite `X` with `q` letters, the number of Lyndon words of length `n` is
-  `w_q(n) = (1/n) Σ_{m ∣ n} μ(m) q^{n/m}` (Witt's formula), and for a field this is the dimension
-  of the degree-`n` piece.
+- for finite `X` with `q` letters, the degree-`n` piece is free of rank
+  `w_q(n) = (1/n) Σ_{m ∣ n} μ(m) q^{n/m}`, the number of Lyndon words of length `n`
+  (CombinatoricsOfWords 4.1 and Möbius inversion).
+
+Over a field of characteristic zero, the dimension of the degree-`n` piece is also the case
+`τ = id` of the Witt character formula of AnabelianGeometryAndNonabelianChabauty §7.3, which owns
+that statement. What is proved here is the rank over every commutative ring, through the Lyndon
+basis, and its sum over `n ≤ s` for the free nilpotent Lie algebra (5.3).
 
 *Route:* in the free associative algebra (Mathlib's
 `FreeLieAlgebra.universalEnvelopingEquivFreeAlgebra`), the word expansion of the standard
 bracketing of a Lyndon word `w` is `w` plus larger words, which gives independence over every
 ring; rewriting brackets of basis elements with integer coefficients gives spanning over `ℤ`, and
-base change gives every `R`. Over `ℚ`, PBW
-(`TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`) and the Lyndon factorisation of
-words compare Hilbert series and give Witt's formula.
+base change gives every `R`. This is the argument for Hall sets over a commutative ring in
+[Casselman], Theorem 9.2, with Lyndon words as the words of the lexicographic Hall set
+(Theorem 8.1), the triangular word expansion (Proposition 8.5) and the integer rewriting
+(Proposition 9.1).
 
 **Checks.**
 
@@ -623,8 +640,8 @@ words compare Hilbert series and give Witt's formula.
   length at most 3 are `x, y, xy, xxy, xyy`.
 
 *Needs:* Mathlib `FreeLieAlgebra`, `FreeLieAlgebra.universalEnvelopingEquivFreeAlgebra`,
-`FreeMonoid`, `ArithmeticFunction.moebius`; Tau Ceti
-`TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`.
+`FreeMonoid`, `ArithmeticFunction.moebius`; CombinatoricsOfWords 2.1, 2.3, 4.1 (`IsLyndon`,
+`IsLyndon.standard_factorization`, `sum_divisors_mul_card_lyndon`).
 
 ### 5.2 Word expansions
 
@@ -632,7 +649,8 @@ Through `FreeLieAlgebra.universalEnvelopingEquivFreeAlgebra` and
 `FreeAlgebra.equivMonoidAlgebraFreeMonoid`, every element of `FreeLieAlgebra R X` has word
 coefficients. Prove: the word expansion of a Lie tree with `n` leaves has integer coefficients
 whose absolute values sum to at most `2^{n−1}`; the Dynkin–Specht–Wever identity
-`[P] = n P` for homogeneous Lie elements of degree `n`, where `[·]` right-brackets words linearly
+`[P] = n P` for homogeneous Lie elements of degree `n` ([Casselman], Theorem 10.6, over a
+commutative ring), where `[·]` right-brackets words linearly
 (for `X = Fin 2` over `ℚ` this is the route of ScatteringDiagrams §0.4 and is consumed from
 there); an element lies in `lowerCentralSeries R _ _ s` if and only if its word coefficients of
 length at most `s` vanish; and lifting into a Lie algebra of class at most `s` factors through
@@ -837,7 +855,9 @@ property and rational structure constants in `D⁻¹ℤ` of absolute value at mo
 
 ### 8.1 The coordinate map
 
-Prove (GT, Lemma A.2 (i)):
+Prove the following. GT, Lemma A.2 (i), gives the triangular form of `ψ` and of its inverse, with
+degrees `O(1)` and coefficient heights polynomial in the rationality of the basis; the explicit
+degrees, the weighted degrees and the criterion for `ψ(t) ∈ F_j` are proved here.
 
 - the first-kind coordinates of `ψ(t)` are `t_l + p_l(t₀, …, t_{l−1})` with polynomials `p_l` of
   total degree at most `s` and no terms of degree below two;
@@ -884,7 +904,7 @@ Prove (GT, Lemma A.3, and Lemma A.2 (ii)):
 - **Heisenberg.** The running example: structure constants (2.1), adapted and nesting bases
   (3.2), the BCH product and its denominators (7.2–7.4), and coordinates of the second kind
   (8.1–8.2), all checked against unitriangular matrices.
-- **Free nilpotent algebras.** Class 3 on two generators: dimension 5 by Witt's formula (5.1).
+- **Free nilpotent algebras.** Class 3 on two generators: rank `2 + 1 + 2 = 5` (5.1, 5.3).
   On `x, x'` of weight 1 and `y` of weight 2: the canonical degree–rank filtration of the free
   weighted model (4.2) and its free degree–rank quotient (5.4).
 
@@ -917,8 +937,9 @@ This roadmap owns:
   refiltrations and Rees algebras;
 - Lie trees, degree–rank filtrations of Lie algebras, the canonical degree–rank filtration and its
   minimality, and multidegree filtrations with their total and weighted degree filtrations;
-- the multidegree grading and Lyndon basis of free Lie algebras over a commutative ring, Witt's
-  formula, word expansions of Lie trees, and the free nilpotent, weighted, multidegree and
+- the multidegree grading, standard bracketings of Lyndon words and the Lyndon basis of free Lie
+  algebras over a commutative ring, the ranks of their graded pieces and of free nilpotent Lie
+  algebras, word expansions of Lie trees, and the free nilpotent, weighted, multidegree and
   degree–rank models with their universal properties;
 - the squarefree algebra of a multidegree filtration, its block-permutation action and the
   polarisation map;
@@ -956,7 +977,13 @@ It does not own:
   lattice reduction. Layer 1 gives elementary Cramer bounds for whole bases, not shortest
   vectors.
 - **AnabelianGeometryAndNonabelianChabauty:** unipotent algebraic groups over a field of
-  characteristic zero as schemes.
+  characteristic zero as schemes, and (§7.3) the Witt character formula, whose case `τ = id` is
+  the dimension of the degree-`n` piece of a free Lie algebra over a field of characteristic
+  zero. 5.1 proves the rank over every commutative ring through the Lyndon basis instead, and
+  uses nothing from §7.3.
+- **CombinatoricsOfWords:** Lyndon words, their standard factorisation and the number of Lyndon
+  words of each length (2.1, 2.3, 4.1). 5.1 adds the standard bracketing and the basis theorem,
+  which that roadmap leaves outside its scope.
 - **YoungIntegrationAndRoughPaths:** free nilpotent groups as group-like elements of truncated
   tensor algebras.
 - **Mathlib:** free Lie algebras and their universal property, lower central series, bases,
@@ -972,9 +999,11 @@ structure constants of free nilpotent Lie algebras.
 
 At Mathlib `1b1ccf4b`:
 
-- **Heights.** `Height.mulHeight₁`, `Height.mulHeight`, `Rat.mulHeight₁_eq_max`,
-  `Rat.mulHeight_eq_max_abs_of_gcd_eq_one` (NumberTheory/Height/Basic.lean,
-  NumberTheory/Height/NumberField.lean).
+- **Heights.** `Height.mulHeight₁`, `Height.mulHeight`, `Height.one_le_mulHeight₁`,
+  `Height.mulHeight₁_neg`, `Height.mulHeight₁_inv`, `Height.mulHeight₁_mul_le`,
+  `Height.mulHeight₁_sum_le`, `Height.mulHeight₁_add_le` (NumberTheory/Height/Basic.lean);
+  `NumberField.totalWeight_eq_finrank`, `Rat.mulHeight₁_eq_max`, `Rat.mulHeight₁_natCast`,
+  `Rat.mulHeight_eq_max_abs_of_gcd_eq_one` (NumberTheory/Height/NumberField.lean).
 - **Linear algebra.** `Module.Basis`, `exists_linearIndependent`, `Matrix.det_le`
   (LinearAlgebra/Matrix/AbsoluteValue.lean), `Matrix.adjugate`, `Matrix.cramer`
   (LinearAlgebra/Matrix/Adjugate.lean), `Matrix.rank` (LinearAlgebra/Matrix/Rank.lean),
@@ -1000,9 +1029,17 @@ At Tau Ceti `2fd255d`:
 - `TauCeti.heisenberg`, `TauCeti.heisenbergX`, `TauCeti.heisenbergY`, `TauCeti.heisenbergZ`,
   `TauCeti.heisenbergBasis` (Algebra/Lie/Heisenberg.lean).
 - `TauCeti.expAd` (Algebra/Lie/InnerAutomorphism.lean).
-- `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`
-  (Algebra/Lie/UniversalEnveloping/PBW/Injective.lean).
+- `Rat.mulHeight₁_intCast_div_le` (NumberTheory/Height/Rat.lean), used in 0.1.
 - `Matrix.mulHeight` (NumberTheory/Height/Matrix.lean), compared in 0.2.
+
+### From TauCetiRoadmap.CombinatoricsOfWords
+
+2.1: `IsLyndon w` on a linearly ordered alphabet (nonempty, and strictly smaller than each
+nonempty proper suffix); 2.3: `IsLyndon.standard_factorization`, that for `w = uv` with `v` the
+smallest nonempty proper suffix, `u` and `v` are Lyndon words and `u < w < v`; 4.1:
+`sum_divisors_mul_card_lyndon`, `Σ_{d ∣ n} d · L(k, d) = kⁿ` for `n ≥ 1`, which Mathlib's
+`ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq` turns into
+`n · L(k, n) = Σ_{d ∣ n} μ(d) k^{n/d}`. Layer 5 uses no other item.
 
 ### From TauCetiRoadmap.ScatteringDiagrams
 
@@ -1030,7 +1067,7 @@ sums-and-products theorem, part of whose code is derived from openai/math (Apach
 
 The bounds here are sharper (explicit universal denominators `n! L_n`, kernel bounds `r! Mʳ`),
 the statements are over fields of characteristic zero or commutative rings wherever no height
-appears, and the Lyndon basis, Witt's formula, the multidegree and degree–rank free models with
+appears, and the Lyndon basis, the multidegree and degree–rank free models with
 integer structure constants and the coordinates of the second kind have no counterpart in that
 source.
 
@@ -1046,6 +1083,10 @@ source.
   applications, Part I*, Cambridge University Press 1990, Chapter 1 (Malcev bases, Layer 3.2).
 - C. Reutenauer, *Free Lie Algebras*, London Math. Soc. Monographs 7, Oxford University Press
   1993 (Lyndon bases, Witt's formula, Dynkin–Specht–Wever; Layer 5).
+- [Casselman] B. Casselman, *Free Lie algebras*, notes, University of British Columbia, revised
+  2020, https://personal.math.ubc.ca/~cass/research/pdf/Free.pdf: Theorems 8.1, 9.2, 10.6 and
+  Propositions 8.5, 9.1 (Lyndon words and Hall bases over a commutative ring, Dynkin–Specht–Wever;
+  Layer 5).
 - J.-P. Serre, *Lie Algebras and Lie Groups*, Lecture Notes in Math. 1500, Springer 1992,
   Part I, Chapter IV (free Lie algebras, Hall bases, the Hausdorff series).
 - J. Leng, A. Sah and M. Sawhney, *Quasipolynomial bounds for the inverse theorem for the Gowers
