@@ -79,7 +79,7 @@ Let `U` be order-raising and `i < j`. A *saturated chain from level `i` to level
 - If `U^{j−i}` restricted to `V_i → V_j` is injective, there are `Nᵢ` pairwise disjoint saturated chains from level `i` to level `j`.
 - If it is surjective, there are `N_j` pairwise disjoint saturated chains from level `i` to level `j`.
 
-The case `j = i + 1` is an order matching: an injection `f` from level `i` to level `i + 1` with `x ⋖ f(x)`, or an injection `g` from level `i + 1` to level `i` with `g(y) ⋖ y`.
+The case `j = i + 1` is an order matching [St13, Lemma 4.5]: an injection `f` from level `i` to level `i + 1` with `x ⋖ f(x)`, or an injection `g` from level `i + 1` to level `i` with `g(y) ⋖ y`.
 
 Proof outline: the matrix of `U^{j−i}` from level `i` to level `j` is the product of the matrices of `U` between consecutive levels. A nonzero maximal minor of it expands, by the Cauchy–Binet formula, into products of minors of these matrices, and those into products of entries; a nonzero term gives the chains, since the entry of `U` at `(x, y)` is nonzero only when `x ⋖ y`.
 
@@ -92,7 +92,11 @@ Proof outline: the matrix of `U^{j−i}` from level `i` to level `j` is the prod
 Let `U` be order-raising and `R` a total rank. Suppose that for every `i ≤ R/2`, `U^{R−2i}` maps `V_i` bijectively onto `V_{R−i}`. Then `α` is Peck of total rank `R`.
 
 - *Rank symmetry and unimodality:* from the bijections and the factorization of `U^{R−2i}` through consecutive levels.
-- *The strongly Sperner property:* Stanley [St80, Lemma 1.1]. For a family with no chain of `k + 1` elements, let `c, …, d` with `c + d = R` be the `k` central levels. By hypothesis `U^{d−c}` is injective on `V_c`, so 2.1 gives `N_c` pairwise disjoint saturated chains from level `c` to level `d`; attach the outer levels by the consecutive matchings of 2.1 (the case `j = i + 1`). Each chain then meets the family in at most as many elements as it has in the central levels.
+- *The strongly Sperner property:* Stanley [St80, Lemma 1.1]. Let `1 ≤ k ≤ R + 1` and `c = (R + 1 − k) / 2`. By rank symmetry, `N_c + ⋯ + N_{c+k−1}` is the right-hand side of the strongly Sperner clause of 1.1, and `c + k − 1` is `R − c` or `R − c − 1`.
+  - Since `U^{R−2c}` is injective on `V_c`, 2.1 gives `N_c` pairwise disjoint saturated chains from level `c` to level `R − c`; as `N_c = N_{R−c}`, they cover both levels.
+  - For `i < c`, `U` is injective on `V_i`, because `U^{R−2i}` factors through it; so 2.1 with `j = i + 1` gives an order matching from level `i` into level `i + 1`. Dually, for `j > R − c`, `U` maps `V_{j−1}` onto `V_j`, because `U^{2j−R}` from `V_{R−j}` factors through it; so 2.1 gives an order matching from level `j` into level `j − 1`.
+  - Following these matchings attaches every element below level `c` or above level `R − c` to one of the `N_c` chains. Every remaining element lies strictly between levels `c` and `R − c`, hence in levels `c, …, c + k − 1`, and forms a chain by itself.
+  - Each chain `C` of this partition meets levels `c, …, c + k − 1` in `min(k, #C)` elements. A family with no chain of `k + 1` elements meets `C` in at most `min(k, #C)` elements, so it has at most `N_c + ⋯ + N_{c+k−1}` elements.
 
 *Check:* for the two-element chain `Finset (Fin 1)` with `U e_∅ = e_{0}` and `U e_{0} = 0`, the hypothesis holds with `R = 1`.
 
@@ -151,7 +155,7 @@ The following API for `L(m, n)`:
 - the type, with its `Fintype` and `DecidableEq` instances;
 - `GradeOrder ℕ (L(m, n))` with `grade λ = ∑ r, λ_r`;
 - covers are exactly "add one box";
-- the total rank is `mn`.
+- the total rank is `mn` [St13, Proposition 6.2].
 
 *Check:* `L(1, n)` is order-isomorphic to `Fin (n + 1)`, and `L(m, 1)` to `Fin (m + 1)`.
 
@@ -159,7 +163,7 @@ The following API for `L(m, n)`:
 
 *Needs:* 4.1; *Arithmetic statistics, Part IV*, §3.2.
 
-For all `m, n, j`: `#{λ ∈ L(m, n) | |λ| = j} = ([m+n m]).coeff j`.
+For all `m, n, j`: `#{λ ∈ L(m, n) | |λ| = j} = ([m+n m]).coeff j` [St13, Theorem 6.6].
 
 Proof outline: induct on `m + n`. Split according to the last part `λ_m`. If `λ_m = 0`, the partition lies in `L(m − 1, n)`. If `λ_m > 0`, subtracting `1` from every part gives an element of `L(m, n − 1)` with size reduced by `m`. This is the successor recursion `[N K] = [N−1 K−1] + t^K [N−1 K]` of *Arithmetic statistics, Part IV*, with `N = m + n` and `K = m`.
 
@@ -187,7 +191,7 @@ follows by induction on `|λ|`.
 
 *Needs:* 3.3, 4.3.
 
-This follows from 4.3 and 3.3 (Stanley 1980; Proctor 1982). In particular, `L(m, n)` has the Sperner property.
+This follows from 4.3 and 3.3 (Stanley 1980; Proctor 1982). In particular, `L(m, n)` has the Sperner property; rank symmetry, rank unimodality and the Sperner property, without the strongly Sperner property, are [St13, Corollary 6.10].
 
 ### 4.5 Sylvester's theorem
 
@@ -199,7 +203,7 @@ For `k ≤ n`, write `c_j = ([n k]).coeff j`. Then:
 - `c_j = c_{k(n−k)−j}` for `j ≤ k(n − k)`;
 - `c_i ≤ c_j` for `i ≤ j ≤ k(n − k)/2`.
 
-Proof: `[n k]` is the rank-generating function of `L(k, n − k)` by 4.2, which is Peck by 4.4.
+Proof: `[n k]` is the rank-generating function of `L(k, n − k)` by 4.2, which is Peck by 4.4. This is the argument of [St13, Corollary 6.10 and the remark after it], which credits the unimodality to Sylvester (1878).
 
 *Check:* the coefficients of `[6 3]` are `1, 1, 2, 3, 3, 3, 3, 2, 1, 1`. Those of `[8 4]` are `1, 1, 2, 3, 5, 5, 7, 7, 8, 7, 7, 5, 5, 3, 2, 1, 1`.
 
@@ -237,6 +241,6 @@ Outside this roadmap:
 - [St80] R. P. Stanley, *Weyl groups, the hard Lefschetz theorem, and the Sperner property*, SIAM J. Algebraic Discrete Methods 1 (1980), 168–184.
 - [Pr82a] R. A. Proctor, *Representations of sl(2, ℂ) on posets and the Sperner property*, SIAM J. Algebraic Discrete Methods 3 (1982), 275–280.
 - [Pr82b] R. A. Proctor, *Solution of two difficult combinatorial problems with linear algebra*, Amer. Math. Monthly 89 (1982), 721–734.
-- R. P. Stanley, *Algebraic Combinatorics: Walks, Trees, Tableaux, and More*, 2nd ed., Springer, 2018, Chapters 4 and 6.
+- [St13] R. P. Stanley, *Algebraic Combinatorics: Walks, Trees, Tableaux, and More*, Springer, 2013 (2nd ed. 2018), Chapters 4 and 6. Locators refer to the author's version of 1 February 2013, https://math.mit.edu/~rstan/algcomb/algcomb.pdf.
 - J. J. Sylvester, *Proof of the hitherto undemonstrated fundamental theorem of invariants*, Philos. Mag. 5 (1878), 178–188.
-- K. Engel, *Sperner Theory*, Cambridge University Press, 1997.
+- K. Engel, *Sperner Theory*, Cambridge University Press, 1997 (general reference for Peck orders and the Sperner property).
