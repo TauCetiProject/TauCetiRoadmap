@@ -488,6 +488,11 @@ Gibbs updates and the visible chain with their reversibility, the geometric ergo
 visible chain with the explicit constant of 4.1, the bias bound of contrastive divergence, the
 strict improvement by an added hidden unit and the universal approximation theorems of 5.2–5.3.
 
+General Boltzmann machines, their single-site Gibbs samplers, the gradient of a one-pattern
+log-likelihood and the limit of contrastive divergence are already formalized, in a different
+setting, by Cipollina, Karatarakis and Wiedijk (*Prior formalization* below), and or4nge19/MCMC
+proves Doeblin's theorem; an implementer may reuse or adapt both.
+
 Stated by other roadmaps or in the libraries, and used here:
 
 - SimulatedAnnealing 3.1 owns the Gibbs measure `gibbs` of an energy on a finite set, copied
@@ -521,6 +526,60 @@ machines; concavity properties of the likelihood; convergence of
 contrastive divergence learning or of any training procedure; persistent and tempered sampling;
 lower bounds on the number of hidden units needed for universal approximation; Fischer–Igel's
 constant in their Theorem 2; and every algorithm, program and running time.
+
+**Prior formalization.** Boltzmann machines were formalized in Lean 4 before this roadmap, which
+should have said so from the start. Its drafting did not use that development, but one shape
+coincides: `Params ι κ`, a Euclidean space indexed by a sum type of weights and biases, is the
+shape of HNBM's Θ U = EuclideanSpace ℝ (U × U ⊕ U).
+
+- M. Cipollina, M. Karatarakis and F. Wiedijk, *Formalized Hopfield Networks and Boltzmann
+  Machines*, LPAR-26, EPiC Series in Computing 112 (2026), 250–270, doi:10.29007/25fj, and
+  arXiv:2512.07766. Its repository, [mkaratarakis/HNBM](https://github.com/mkaratarakis/HNBM)
+  (MIT licence file, Apache-2.0 file headers), was read at commit a9a7755, the commit the paper
+  links to. No file imported by its roots `HopfieldNet`, `HopfieldNet.BoltzmannLearningQuiver`
+  and `HopfieldNet.BMVisible` contains `sorry` or an axiom; the `sorry` statements of
+  `MCMC/Gibbs.lean` are imported by none of them.
+- [or4nge19/MCMC](https://github.com/or4nge19/MCMC) by M. Cipollina (Apache-2.0, commit
+  581afc0), whose `MCMC/ToMathlib/Probability/Kernel/Doeblin.lean` and the files it imports
+  contain no `sorry`.
+
+The setting differs from this roadmap's. HNBM's Boltzmann machine is fully connected, with
+symmetric weights, zero diagonal and `{0, 1}` units, at a temperature `T`. A restricted machine is
+the case of zero weights inside each layer, but no file states that restriction or uses the
+bipartite structure; the paper names restricted Boltzmann machines as future work. Its samplers
+update one unit at a time (random scan, or sweeps in a fixed order), not a whole layer. Its
+learning objective is the log-likelihood of one full configuration, with the hidden units of
+`BMVisible` set to `0`, not the marginal likelihood of the visible units.
+
+Proved there, by section of this roadmap:
+
+- 1.1, a variant: the Boltzmann law of the `{0, 1}` machine (`HopfieldNet/Quiver/BM/`,
+  through Physlib's canonical ensemble) and its visible–hidden form ZeroOneVisibleHidden in
+  `HopfieldNet/bmvisible/Network.lean`, of which `jointLaw` is the bipartite case.
+- 2.1, a variant: in `bmvisible/Learning.lean`, the gradient of the negative log-likelihood of
+  one full configuration is its statistic minus the model mean (hasGradientAt_negLogLik,
+  hasGradientAt_negLogLik_scaled), and that loss is convex (convexOn_negLogLik). The marginal
+  likelihood of 2.1, with the hidden units summed out, is not there.
+- 4.1, variants: for the single-site samplers, `Quiver/BM/Ergodicity.lean` proves reversibility,
+  irreducibility and a unique stationary law (randomScan_ergodicUniqueInvariant), and
+  `MCMC/Convergence.lean` convergence to it without a rate (distribution_converges_to_stationarity).
+  For a general Markov kernel `P` with `α • ν ≤ P x` for all `x`, or4nge19/MCMC proves
+  `|(Pⁿ ∘ₘ μ)(s) − π(s)| ≤ (1 − α)ⁿ` (abs_measureReal_comp_pow_sub_le_of_forall_smul_le) and the
+  same for integrals (abs_integral_comp_pow_sub_integral_le_of_forall_smul_le). With `ν` uniform
+  and `α = minorizationConst θ`, steps 1–2 of 4.1 put the visible chain under that hypothesis;
+  the bound of 4.1 adds the factor `tvDist μ (visibleLaw θ) / 2`. HNBM's `MCMC/TotalVariation.lean`
+  has Dobrushin's coefficient on stochastic matrices (tvDist_contract, tvDist_eq_one_sub_sum_min).
+- 4.2, a qualitative variant: in `bmvisible/CDConvergence.lean` and
+  `BoltzmannLearningQuiver/CDConvergence.lean`, the CD-`k` learning direction, with full sweeps
+  started from the data configuration, tends to the exact one as `k → ∞`
+  (cdLearningDirection_tendsto_learningDirection). There is no bound in `k`.
+
+Not there: the block conditionals of 1.2 (HNBM has the single-unit conditional probPos, a
+logistic function of the energy change, in `Quiver/NeuralNetwork/TwoState.lean`), the free
+energy of 1.3, the block updates of 3.1 (HNBM proves the single-site kernels reversible:
+singleSiteKernel_reversible, randomScanKernel_reversible), the visible chain of 3.2, and
+Layer 5. or4nge19/MCMC defines a block Gibbs kernel on a product `α × β` in
+`MCMC/Finite/Gibbs.lean`, with its theorems commented out.
 
 ## Exact supplier contracts
 
