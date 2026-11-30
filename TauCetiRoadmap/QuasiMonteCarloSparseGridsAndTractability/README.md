@@ -179,7 +179,10 @@ These are fixed for every target. A statement that departs from them is a differ
 
 - **Face derivatives and smooth variation** (`facePoint`, `faceDerivative`, `smoothVariation`):
   `∂^{|u|} f/∂x_u` at `(y_u; 1)`, and `V(f) = ∑_{u ≠ ∅} ∫_{[0,1]^u} |∂^{|u|} f(y_u; 1)| dy_u`
-  [DKS, p. 176]; [Caf, (5.8), p. 26].
+  [DKS, p. 176]; cf. [Caf, (5.8), p. 26]. Caflisch's variation is recursive (the full mixed
+  derivative plus the variations of the restrictions to each face `xᵢ = 1`); it agrees with
+  `V(f)` for `s ≤ 2` and is larger for `s ≥ 3`, since it counts a face of codimension `k` `k!`
+  times.
 - **Hlawka–Zaremba identity** (`hlawkaZaremba`): for `0 < n`, points in the cube and `f` of class
   `C^s` on the closed cube,
   `Qₙ(f) − I(f) = ∑_{u ≠ ∅} (−1)^{|u|} ∫_{[0,1]^u} ∂^{|u|} f(y_u; 1) Δ_P(y_u; 1) dy_u`
@@ -209,8 +212,8 @@ These are fixed for every target. A statement that departs from them is a differ
   variation of `g` on `[0,1]^k` is the supremum over grids `0 = p_{j,0} ≤ … ≤ p_{j,m_j} = 1` of
   `∑_cells |Δ_cell g|`, where `Δ_cell g` is the alternating sum of `g` over the `2^k` vertices of
   the cell; the Hardy–Krause variation of `f` anchored at `1` is the sum over `u ≠ ∅` of the
-  Vitali variations of `y ↦ f(y_u; 1)`, in `ℝ≥0∞`. This is the variation of [DKS, p. 176] and
-  [Caf, Theorem 5.1, p. 26].
+  Vitali variations of `y ↦ f(y_u; 1)`, in `ℝ≥0∞`. This is the variation of [DKS, p. 176]; cf.
+  [Caf, (5.8) and Theorem 5.1, p. 26], whose recursive form is larger for `s ≥ 3` (1.2).
 - **One variable** (`hardyKrauseVariation_fin_one`): for `s = 1` the Hardy–Krause variation is
   Mathlib's `eVariationOn` of `t ↦ f t` on `[0, 1]`. Route: a grid with endpoints `0` and `1` is a
   monotone sequence in `[0, 1]`, and adding the endpoints to a sequence does not decrease its sum.
@@ -219,9 +222,10 @@ These are fixed for every target. A statement that departs from them is a differ
   integral of the mixed derivative over the cell, so the grid sums are at most `V(f)`, and they
   converge to it along refining grids by uniform continuity of the mixed derivatives.
 - **Koksma–Hlawka inequality** (`koksmaHlawka`): for `0 < n`, points in the cube and every
-  `f : (Fin s → ℝ) → ℝ`, `|Qₙ(f) − I(f)| ≤ D*(P) V_HK(f)` [DKS, (3.15), p. 176]; [Caf,
-  Theorem 5.1, p. 26]. No measurability hypothesis is needed: if `V_HK(f) < ∞` then `f` is
-  bounded and differs from a Borel function only on a null set, so its integral is genuine;
+  `f : (Fin s → ℝ) → ℝ`, `|Qₙ(f) − I(f)| ≤ D*(P) V_HK(f)` [DKS, (3.15), p. 176]; cf. [Caf,
+  Theorem 5.1, p. 26], with the larger variation of 1.2. No measurability hypothesis is needed:
+  if `V_HK(f) < ∞` then `f` is bounded and differs from a Borel function only on a null set, so
+  its integral is genuine;
   if `V_HK(f) = ∞` the right side is `∞` for `s ≥ 1`, because `D*(P) ≥ 1/(2n) > 0` (the
   one-dimensional bound applied to the first coordinates, at `x = (x₁, 1, …, 1)`); for `s = 0`
   both sides are `0`. Route: for `V_HK(f) < ∞`, take a product grid whose coordinates contain
@@ -445,7 +449,7 @@ These are fixed for every target. A statement that departs from them is a differ
   source proves it by induction on the dimension, the chosen component being no worse than the
   average over `Uₙ`, with Jensen's inequality `(∑ aₖ)^λ ≤ ∑ aₖ^λ` and the Fourier series of `B₂`.
 - **Product weights and prime `n`** (`sqrt_latticeCriterion_le_of_prime`): for prime `n` and
-  `γ ≥ 0`, `e^sh(z) ≤ (n − 1)^{−1/(2λ)} exp(c_λ/(2λ) ∑_{j < s} γⱼ^λ)`, c_λ = 2ζ(2λ)/(2π²)^λ.
+  `γ ≥ 0`, `e^sh(z) ≤ (n − 1)^{−1/(2λ)} exp(c_λ/(2λ) ∑_{j < s} γⱼ^λ)`, `c_λ = 2ζ(2λ)/(2π²)^λ`.
   Route: `∑_{u ≠ ∅} ∏_{j ∈ u} γⱼ^λ c^{|u|} = ∏ⱼ (1 + c γⱼ^λ) − 1 ≤ exp(c ∑ γⱼ^λ)` and
   `φ(n) = n − 1`.
 - **Dimension-independent rate** (`exists_sqrt_latticeCriterion_le_rate`): for
@@ -591,9 +595,11 @@ These are fixed for every target. A statement that departs from them is a differ
 - **Curse of dimensionality** (`two_pow_le_tensorComplexity`): if `λ₁ = λ₂ = 1`, then
   `n(d, ε) ≥ 2^d` for all `d` and `ε ∈ (0, 1)`, and the problem is not weakly tractable [NW,
   Theorem 5.5, pp. 176–177]. Route: the `2^d` multi-indices in `{1, 2}^d` have product `1`.
-- **Tensor products with `λ₁ < 1`** (`tensorComplexity_tractable_iff`): if `λ₂ > 0` and
-  `λ₁ < 1`, polynomial tractability, strong polynomial tractability and `λₙ = O(n^{−r})` for some
-  `r > 0` are equivalent [NW, Theorem 5.5, p. 177].
+- **Tensor products with `λ₁ < 1`** (`tensorComplexity_tractable_iff`): if `λ₁ < 1`,
+  polynomial tractability, strong polynomial tractability and `λₙ = O(n^{−r})` for some `r > 0`
+  are equivalent [NW, Theorem 5.5, p. 177]. The source also assumes `λ₂ > 0`; it only excludes
+  the trivial case `λ₂ = 0`, where every multi-index other than `(1, …, 1)` has product `0`, the
+  count is at most `1` for `d ≥ 1`, and all three statements hold.
 
 **Checks.**
 
@@ -747,7 +753,7 @@ space with the anchored kernel, respectively the unanchored kernel with product 
   `‖u − u_n^{(1)}‖₂ ≤ 2 |u|_{2,2} 12^{−d} 2^{−2n} A(d, n)`, both `O(h_n² |log₂ h_n|^{d−1})` [BG,
   Theorem 3.8, (3.68), p. 176]. Route: `‖u − u_n^{(1)}‖ ≤ ∑_{|l|₁ > n+d−1} ‖u_l‖` [BG,
   (3.64), p. 174], the component bounds of 6.1, and
-  `∑_{|l|₁ > n+d−1} 2^{−2|l|₁} ≤ 2 · 2^{−2n} 2^{−2d} A(d, n)` [BG, Lemma 3.7, (3.66), p. 174].
+  `∑_{|l|₁ > n+d−1} 2^{−2|l|₁} ≤ 2 · 2^{−2n} 2^{−2d} A(d, n)` [BG, Lemma 3.7, (3.66), p. 175].
 - **Energy error** (`sparseGrid_energy_error_le`): for the same `u`, the error is differentiable
   almost everywhere on the cube and
   `‖u − u_n^{(1)}‖_E ≤ d |u|_{2,∞} (2 · 3^{(d−1)/2} 4^{d−1})⁻¹ 2^{−n} = O(h_n)` [BG,
@@ -820,9 +826,9 @@ The numbers are those of the layers above, and k.n names subsection `n` of Layer
   [FiniteSamplingDiscrepancy](../FiniteSamplingDiscrepancy/README.md), and the combinatorial
   discrepancy of set systems in the roadmap CombinatorialDiscrepancy, are different
   notions sharing the word.
-- One-dimensional quadrature rules, Peano kernels and composite rules belong to the roadmap
-  QuadratureRulesAndPeanoKernels, which excludes multidimensional and quasi-Monte Carlo
-  rules.
+- One-dimensional quadrature rules, Peano kernels and composite rules belong to
+  [QuadratureRulesAndPeanoKernels](../QuadratureRulesAndPeanoKernels/README.md), which excludes
+  multidimensional and quasi-Monte Carlo rules.
 - Crude and multilevel Monte Carlo estimators belong to the roadmap
   MonteCarloMultilevelAndSDESchemes, Layers 1–2, which in turn leaves quasi-Monte Carlo
   rules, discrepancy and sparse grids to this roadmap; importance sampling, control, antithetic

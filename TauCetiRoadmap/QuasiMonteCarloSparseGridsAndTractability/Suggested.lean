@@ -533,7 +533,7 @@ theorem two_pow_le_tensorComplexity {lam : ℕ → ℝ} (h₀ : lam 0 = 1) (h₁
 
 /-- **Tensor products with `λ₁ < 1`** (4.4). -/
 theorem tensorComplexity_tractable_iff {lam : ℕ → ℝ} (hanti : Antitone lam)
-    (hnonneg : ∀ j, 0 ≤ lam j) (h₁ : 0 < lam 1) (h₀ : lam 0 < 1) :
+    (hnonneg : ∀ j, 0 ≤ lam j) (h₀ : lam 0 < 1) :
     (IsPolynomiallyTractable (tensorComplexity lam) ↔
         IsStronglyPolynomiallyTractable (tensorComplexity lam)) ∧
       (IsStronglyPolynomiallyTractable (tensorComplexity lam) ↔
