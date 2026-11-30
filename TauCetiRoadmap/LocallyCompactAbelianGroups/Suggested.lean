@@ -1,26 +1,14 @@
 module
 
-public import Mathlib.Algebra.Module.ZLattice.Basic
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import Mathlib.GroupTheory.Torsion
-public import Mathlib.MeasureTheory.Group.Measure
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.Topology.Algebra.Group.Extension
-public import Mathlib.Topology.Algebra.Group.OpenMapping
-public import Mathlib.Topology.Algebra.OpenSubgroup
-public import Mathlib.Topology.Algebra.PontryaginDual
-public import Mathlib.Topology.Instances.AddCircle.Defs
-public import Mathlib.Topology.Maps.Proper.Basic
-public import Mathlib.Topology.Maps.Strict.Group
-public import Mathlib.Topology.Metrizable.Basic
+public import Mathlib
 
 /-!
-# Structure and duality of locally compact abelian groups: suggested statements
+# Structure and duality of locally compact abelian groups: target signatures
 
-This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
-checklist. It states, against the pinned Mathlib and each with `sorry`, the definitions the
-README introduces and its headline theorems. The README's other targets (equivalent forms,
-permanence properties, corollaries and Checks) are stated there in prose.
+This file is not the roadmap: the roadmap is `README.md`. This file states the roadmap's headline
+theorems against the pinned Mathlib, each with `sorry`, with the definitions they need. The
+README's other targets (equivalent forms, permanence properties, corollaries and Checks) are stated
+there in prose.
 
 Names are the README's, without the namespace prefixes (`PontryaginDual.`, `Subgroup.`,
 `MeasureTheory.Measure.`) that the README suggests for Tau Ceti.
@@ -34,22 +22,26 @@ statements `Nonempty (G ≃ₜ* …)` whose compact or discrete factor is a subg
 
 Points where this file differs in form from the README, with the same meaning:
 
-* `HasNoSmallSubgroups` is restated here. The README uses Tau Ceti's
-  `TauCeti.HasNoSmallSubgroups`, whose module is not in the Tau Ceti revision this repository
-  pins; the definition is the same.
 * The evaluation isomorphism `PontryaginDual.evalEquiv` of README §1.1 packages a theorem of
   VonNeumannAlgebras Layer 11 and is not declared here. Statements that the README phrases with
   it are phrased with `coannihilator`.
 * The isomorphisms `quotientEquivAnnihilator` and `quotientAnnihilatorEquiv` of README §§1.3 and
   1.4 are stated as the properties of `PontryaginDual.map` that produce them.
+* A free abelian group with the discrete topology (README §2.3) is a discrete group `F` with
+  `Module.Free ℤ (Additive F)`.
 * In Layer 4 the measure on the annihilator `H^⊥` is replaced by the corresponding measure on
-  `PontryaginDual (G ⧸ H)` (README §1.3), and `G ⧸ H` carries `borel (G ⧸ H)` explicitly.
+  `PontryaginDual (G ⧸ H)` (README §1.3), and `G ⧸ H` carries `borel (G ⧸ H)` explicitly. In
+  `IsWeilCompatible.dual` the measure on `H^⊥` is fixed by its image in the dual of `G`, which is
+  the image of the dual measure on `PontryaginDual (G ⧸ H)`, and the measure on the quotient of
+  the dual of `G` by `H^⊥` is fixed by its image in `PontryaginDual H` (README §1.4), which is the
+  dual measure there.
 
-Not stated here: README §1.7 (restricted products and projective limits), §2.7, §3.3, the Lie
-group clause of §2.5, the extended Weil formula of §4.1, and §§4.4 and 4.5.
+No headline theorem of the README is left out for want of a carrier at the pins. Left to the
+README, as targets that are not headline theorems: the duals of infinite products and direct sums
+in §1.7 (the cases of AnalyticNumberTheoryPartII §5.3h's duality of restricted products that the
+summary names), §3.3 (compact monothetic groups), the Lie group clause of §2.5, and the extended
+Weil formula of §4.1.
 -/
-
-set_option autoImplicit false
 
 @[expose] public noncomputable section
 
@@ -72,18 +64,9 @@ variable {G : Type*} [Group G] [TopologicalSpace G]
 def IsCompactlyGeneratedGroup (G : Type*) [Group G] [TopologicalSpace G] : Prop :=
   ∃ K : Set G, IsCompact K ∧ Subgroup.closure K = ⊤
 
-/-- Some neighbourhood of `1` contains no nontrivial subgroup (README §0.4). Stand-in for
-`TauCeti.HasNoSmallSubgroups`. -/
+/-- Some neighbourhood of `1` contains no nontrivial subgroup (README §0.4). -/
 def HasNoSmallSubgroups (G : Type*) [Group G] [TopologicalSpace G] : Prop :=
   ∃ U ∈ 𝓝 (1 : G), ∀ H : Subgroup G, (H : Set G) ⊆ U → H = ⊥
-
-/-- An element is compact when it lies in a compact subgroup (README §0.3). -/
-def IsCompactElement (x : G) : Prop :=
-  ∃ K : Subgroup G, IsCompact (K : Set G) ∧ x ∈ K
-
-/-- A group is monothetic when it has a dense cyclic subgroup (README §0.3). -/
-def IsMonothetic (G : Type*) [Group G] [TopologicalSpace G] : Prop :=
-  ∃ a : G, Dense (Subgroup.zpowers a : Set G)
 
 /-- A strict homomorphism from a locally compact group to a Hausdorff group has closed range
 (README §0.1). -/
@@ -119,12 +102,6 @@ theorem exists_isCompact_subset_image_mk [IsTopologicalGroup G] [LocallyCompactS
 theorem exists_openSubgroup_isCompactlyGeneratedGroup [IsTopologicalGroup G]
     [LocallyCompactSpace G] {C : Set G} (hC : IsCompact C) :
     ∃ U : OpenSubgroup G, C ⊆ (U : Set G) ∧ IsCompactlyGeneratedGroup (U : Subgroup G) := by
-  sorry
-
-/-- A discrete group is compactly generated exactly when it is finitely generated
-(README §0.2). -/
-theorem isCompactlyGeneratedGroup_iff_fg [DiscreteTopology G] :
-    IsCompactlyGeneratedGroup G ↔ Group.FG G := by
   sorry
 
 /-- **Weil's lemma** (README §0.3): the powers of an element of a locally compact Hausdorff group
@@ -169,12 +146,15 @@ section Commutative
 
 variable {G : Type u} [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- The subgroup of compact elements of a commutative Hausdorff group (README §0.3). -/
+/-- The subgroup of compact elements of a commutative Hausdorff group: the elements that lie in a
+compact subgroup (README §0.3). The product of two compact subgroups is a compact subgroup. -/
 def compactElements (G : Type*) [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G]
     [T2Space G] : Subgroup G where
-  carrier := {x | IsCompactElement x}
+  carrier := {x | ∃ K : Subgroup G, IsCompact (K : Set G) ∧ x ∈ K}
   one_mem' := ⟨⊥, by simp, Subgroup.mem_bot.2 rfl⟩
-  mul_mem' := by sorry
+  mul_mem' := fun ⟨K₁, h₁, hx⟩ ⟨K₂, h₂, hy⟩ => ⟨K₁ ⊔ K₂,
+    by rw [Subgroup.normal_mul]; exact h₁.mul h₂,
+    Subgroup.mul_mem _ (Subgroup.mem_sup_left hx) (Subgroup.mem_sup_right hy)⟩
   inv_mem' := fun ⟨K, hK, hx⟩ => ⟨K, hK, K.inv_mem hx⟩
 
 /-- An open divisible subgroup is a direct factor (README §0.6). -/
@@ -206,20 +186,17 @@ theorem exists_discrete_free_subgroup_compactSpace_quotient [LocallyCompactSpace
 def annihilator (S : Set G) : Subgroup (PontryaginDual G) where
   carrier := {χ | ∀ x ∈ S, χ x = 1}
   one_mem' := fun _ _ => rfl
-  mul_mem' := by sorry
-  inv_mem' := by sorry
+  mul_mem' := fun {a b} ha hb x hx => by
+    rw [show (a * b) x = a x * b x from rfl, ha x hx, hb x hx, one_mul]
+  inv_mem' := fun {a} ha x hx => by
+    rw [show a⁻¹ x = (a x)⁻¹ from rfl, ha x hx, inv_one]
 
 /-- The annihilator `T_⊥` in `G` of a set of characters (README §1.2). -/
 def coannihilator (T : Set (PontryaginDual G)) : Subgroup G where
   carrier := {x | ∀ χ ∈ T, χ x = 1}
   one_mem' := fun χ _ => map_one χ
-  mul_mem' := by sorry
-  inv_mem' := by sorry
-
-/-- The Galois connection between subsets of `G` and of its dual (README §1.2). -/
-theorem subset_coannihilator_iff (S : Set G) (T : Set (PontryaginDual G)) :
-    S ⊆ coannihilator T ↔ T ⊆ annihilator S := by
-  sorry
+  mul_mem' := fun ha hb χ hχ => by rw [map_mul, ha χ hχ, hb χ hχ, one_mul]
+  inv_mem' := fun ha χ hχ => by rw [map_inv, ha χ hχ, inv_one]
 
 /-- **The bi-annihilator theorem**, first half (README §1.2). -/
 theorem coannihilator_annihilator [LocallyCompactSpace G] [T2Space G] (H : Subgroup G) :
@@ -257,12 +234,6 @@ theorem isOpenQuotientMap_map_subtype [LocallyCompactSpace G] [T2Space G] (H : S
     (hH : IsClosed (H : Set G)) : IsOpenQuotientMap (PontryaginDual.map (inclusion H)) := by
   sorry
 
-/-- The kernel of restriction is the annihilator (README §1.4). -/
-theorem ker_map_subtype (H : Subgroup G) :
-    (PontryaginDual.map (inclusion H) : PontryaginDual G →* PontryaginDual H).ker =
-      annihilator (H : Set G) := by
-  sorry
-
 /-- A closed subgroup is compact exactly when its annihilator is open (README §1.5). -/
 theorem isCompact_iff_isOpen_annihilator [LocallyCompactSpace G] [T2Space G] (H : Subgroup G)
     (hH : IsClosed (H : Set G)) :
@@ -292,12 +263,6 @@ variable {A B C : Type*} [CommGroup A] [TopologicalSpace A] [IsTopologicalGroup 
   [LocallyCompactSpace A] [T2Space A] [CommGroup B] [TopologicalSpace B] [IsTopologicalGroup B]
   [LocallyCompactSpace B] [T2Space B] [CommGroup C] [TopologicalSpace C] [IsTopologicalGroup C]
   [LocallyCompactSpace C] [T2Space C]
-
-/-- The kernel of the dual homomorphism is the annihilator of the range (README §1.6). -/
-theorem ker_map_eq_annihilator_range (f : A →ₜ* B) :
-    (PontryaginDual.map f : PontryaginDual B →* PontryaginDual A).ker =
-      annihilator (Set.range f) := by
-  sorry
 
 /-- Duality preserves strictness (README §1.6). -/
 theorem isStrictMap_map_iff (f : A →ₜ* B) :
@@ -337,11 +302,13 @@ theorem isClosedEmbedding_restrict_of_directed {ι : Type*} (H : ι → Subgroup
       (fun (χ : PontryaginDual G) (i : ι) => PontryaginDual.map (inclusion (H i)) χ) := by
   sorry
 
-/-- A Hausdorff group is the projective limit of its quotients by a directed family of compact
-subgroups with trivial intersection (README §1.7). -/
-theorem isClosedEmbedding_pi_mk_of_directed [T2Space G] {ι : Type*} (K : ι → Subgroup G)
-    (hK : ∀ i, IsCompact (K i : Set G)) (hdir : Directed (· ≥ ·) K) (hinf : ⨅ i, K i = ⊥) :
-    IsClosedEmbedding (fun (x : G) (i : ι) => (x : G ⧸ K i)) := by
+/-- A Hausdorff topological group, not necessarily commutative or locally compact, is the
+projective limit of its quotients by a directed family of compact normal subgroups with trivial
+intersection (README §1.7). -/
+theorem isClosedEmbedding_pi_mk_of_directed {Γ : Type*} [Group Γ] [TopologicalSpace Γ]
+    [IsTopologicalGroup Γ] [T2Space Γ] {ι : Type*} (K : ι → Subgroup Γ) [∀ i, (K i).Normal]
+    (hK : ∀ i, IsCompact (K i : Set Γ)) (hdir : Directed (· ≥ ·) K) (hinf : ⨅ i, K i = ⊥) :
+    IsClosedEmbedding (fun (x : Γ) (i : ι) => (x : Γ ⧸ K i)) := by
   sorry
 
 /-- An LCA group is metrizable exactly when its dual is σ-compact (README §1.8). -/
@@ -400,24 +367,30 @@ theorem exists_extension_real_torus [LocallyCompactSpace G] [T2Space G] (H : Sub
     ∃ F : G →ₜ* Multiplicative (Fin n → ℝ) × (I → Circle), ∀ h : H, F h = f h := by
   sorry
 
-/-- **Projectivity of vector groups** (README §2.3). -/
-theorem exists_lift_real {A B : Type*} [CommGroup A] [TopologicalSpace A] [IsTopologicalGroup A]
-    [LocallyCompactSpace A] [T2Space A] [CommGroup B] [TopologicalSpace B] [IsTopologicalGroup B]
-    [LocallyCompactSpace B] [T2Space B] (p : A →ₜ* B) (hp : IsOpenQuotientMap p) (n : ℕ)
-    (φ : Multiplicative (Fin n → ℝ) →ₜ* B) :
-    ∃ ψ : Multiplicative (Fin n → ℝ) →ₜ* A, ∀ t, p (ψ t) = φ t := by
+/-- **Projectivity** (README §2.3): `ℝⁿ × F`, with `F` free abelian and discrete, lifts along
+open surjective homomorphisms of LCA groups. -/
+theorem exists_lift_real_free {A B F : Type*} [CommGroup A] [TopologicalSpace A]
+    [IsTopologicalGroup A] [LocallyCompactSpace A] [T2Space A] [CommGroup B] [TopologicalSpace B]
+    [IsTopologicalGroup B] [LocallyCompactSpace B] [T2Space B] [CommGroup F] [TopologicalSpace F]
+    [DiscreteTopology F] [Module.Free ℤ (Additive F)] (p : A →ₜ* B) (hp : IsOpenQuotientMap p)
+    (n : ℕ) (φ : Multiplicative (Fin n → ℝ) × F →ₜ* B) :
+    ∃ ψ : Multiplicative (Fin n → ℝ) × F →ₜ* A, ∀ t, p (ψ t) = φ t := by
   sorry
 
-/-- A closed vector subgroup is a direct factor (README §2.3). -/
-theorem exists_complement_of_real [LocallyCompactSpace G] [T2Space G] (V : Subgroup G)
-    (hV : IsClosed (V : Set G)) (n : ℕ) (e : V ≃ₜ* Multiplicative (Fin n → ℝ)) :
+/-- A closed subgroup isomorphic to `ℝⁿ × 𝕋^I` is a direct factor (README §2.3). -/
+theorem exists_complement_of_real_torus [LocallyCompactSpace G] [T2Space G] (V : Subgroup G)
+    (hV : IsClosed (V : Set G)) (n : ℕ) (I : Type*)
+    (e : V ≃ₜ* Multiplicative (Fin n → ℝ) × (I → Circle)) :
     ∃ G' : Subgroup G, IsClosed (G' : Set G) ∧
       ∃ m : V × G' ≃ₜ* G, ∀ (v : V) (g : G'), m (v, g) = v * g := by
   sorry
 
-/-- An open surjection onto `ℝ` has a continuous homomorphic section (README §2.3). -/
-theorem exists_section_real [LocallyCompactSpace G] [T2Space G] (ν : G →ₜ* Multiplicative ℝ)
-    (hν : IsOpenQuotientMap ν) : ∃ s : Multiplicative ℝ →ₜ* G, ∀ t, ν (s t) = t := by
+/-- An open surjection onto `ℝⁿ × F`, with `F` free abelian and discrete, has a continuous
+homomorphic section (README §2.3). -/
+theorem exists_section_real_free [LocallyCompactSpace G] [T2Space G] {F : Type*} [CommGroup F]
+    [TopologicalSpace F] [DiscreteTopology F] [Module.Free ℤ (Additive F)] (n : ℕ)
+    (q : G →ₜ* Multiplicative (Fin n → ℝ) × F) (hq : IsOpenQuotientMap q) :
+    ∃ s : Multiplicative (Fin n → ℝ) × F →ₜ* G, ∀ t, q (s t) = t := by
   sorry
 
 /-- The kernel of a proper homomorphism to `ℝ` is the group of compact elements
@@ -502,6 +475,13 @@ theorem isCompactlyGeneratedGroup_subgroup [LocallyCompactSpace G] [T2Space G]
 theorem isElementary_subgroup_and_quotient [LocallyCompactSpace G] [T2Space G]
     (hG : IsElementary G) (H : Subgroup G) (hH : IsClosed (H : Set G)) :
     IsElementary H ∧ IsElementary (G ⧸ H) := by
+  sorry
+
+/-- **Approximation by elementary groups** (README §2.7): every neighbourhood of `1` in a
+compactly generated LCA group contains a compact subgroup with elementary quotient. -/
+theorem exists_isElementary_quotient [LocallyCompactSpace G] [T2Space G]
+    (hG : IsCompactlyGeneratedGroup G) {U : Set G} (hU : U ∈ 𝓝 (1 : G)) :
+    ∃ N : Subgroup G, IsCompact (N : Set G) ∧ (N : Set G) ⊆ U ∧ IsElementary (G ⧸ N) := by
   sorry
 
 /-! ## Layer 3: connectedness, torsion and divisibility -/
@@ -650,6 +630,51 @@ theorem poisson_summation [LocallyCompactSpace G] [T2Space G] (H : Subgroup G)
       ∫ η : PontryaginDual (G ⧸ H),
         fourierTransform μG f (PontryaginDual.map (quotientMap H) η) *
           conj (η (x : G ⧸ H) : ℂ) ∂νQ := by
+  sorry
+
+/-- **Compatibility of the dual measures** (README §4.4): if `(μG, μH, μQ)` is compatible for
+`H ≤ G`, then the dual measure `νG` on `Ĝ`, the measure on `H^⊥` corresponding to the dual `νQ` of
+`μQ`, and the measure on `Ĝ ⧸ H^⊥` corresponding to the dual `νH` of `μH` are compatible for
+`H^⊥ ≤ Ĝ`. -/
+theorem IsWeilCompatible.dual [LocallyCompactSpace G] [T2Space G] {H : Subgroup G}
+    (hH : IsClosed (H : Set G)) {μG : Measure G} [μG.IsHaarMeasure] [μG.Regular]
+    {μH : Measure H} [μH.IsHaarMeasure] [μH.Regular]
+    {μQ : @Measure (G ⧸ H) (borel (G ⧸ H))} (hμ : IsWeilCompatible H μG μH μQ)
+    (hμQ : @Measure.IsHaarMeasure (G ⧸ H) _ _ (borel (G ⧸ H)) μQ)
+    (hμQ' : @Measure.Regular (G ⧸ H) (borel (G ⧸ H)) _ μQ)
+    [MeasurableSpace (PontryaginDual G)] [BorelSpace (PontryaginDual G)]
+    [MeasurableSpace (PontryaginDual H)] [BorelSpace (PontryaginDual H)]
+    (νG : Measure (PontryaginDual G)) (hνG : IsDualHaar μG νG)
+    (νH : Measure (PontryaginDual H)) (hνH : IsDualHaar μH νH)
+    (νQ : @Measure (PontryaginDual (G ⧸ H)) (borel _)) (hνQ : IsDualHaar μQ νQ)
+    (ν : Measure (annihilator (H : Set G)))
+    (hν : ν.map Subtype.val =
+      @Measure.map _ _ (borel _) _ (PontryaginDual.map (quotientMap H)) νQ)
+    (ρ : @Measure (PontryaginDual G ⧸ annihilator (H : Set G)) (borel _))
+    (hρ : @Measure.map _ _ (borel _) _
+      (QuotientGroup.lift (annihilator (H : Set G))
+        (PontryaginDual.map (inclusion H) : PontryaginDual G →* PontryaginDual H)
+        (fun χ hχ => PontryaginDual.ext fun y => hχ y y.2)) ρ = νH) :
+    IsWeilCompatible (annihilator (H : Set G)) νG ν ρ := by
+  sorry
+
+/-- **Poisson summation for a uniform lattice** (README §4.5): for a discrete subgroup `H` with
+compact quotient, counting measure on `H` and `c` the total mass of the compatible measure on
+`G ⧸ H`, `∑ h, f (x * h) = c⁻¹ * ∑ χ ∈ H^⊥, f̂ χ * conj (χ x)`. -/
+theorem poisson_summation_lattice [LocallyCompactSpace G] [T2Space G] (H : Subgroup G)
+    [DiscreteTopology H] [CompactSpace (G ⧸ H)] (μG : Measure G) [μG.IsHaarMeasure] [μG.Regular]
+    (μQ : @Measure (G ⧸ H) (borel (G ⧸ H))) (hμ : IsWeilCompatible H μG Measure.count μQ)
+    (hμQ : @Measure.IsHaarMeasure (G ⧸ H) _ _ (borel (G ⧸ H)) μQ)
+    (hμQ' : @Measure.Regular (G ⧸ H) (borel (G ⧸ H)) _ μQ)
+    (f : G → ℂ) (hf : Integrable f μG)
+    (hsum : Summable fun η : PontryaginDual (G ⧸ H) =>
+      ‖fourierTransform μG f (PontryaginDual.map (quotientMap H) η)‖)
+    (habs : ∀ x : G, Summable fun h : H => ‖f (x * h)‖)
+    (hcont : Continuous fun x : G => ∑' h : H, f (x * h)) (x : G) :
+    ∑' h : H, f (x * h) = ((μQ Set.univ).toReal : ℂ)⁻¹ *
+      ∑' η : PontryaginDual (G ⧸ H),
+        fourierTransform μG f (PontryaginDual.map (quotientMap H) η) *
+          conj (η (x : G ⧸ H) : ℂ) := by
   sorry
 
 end Fourier

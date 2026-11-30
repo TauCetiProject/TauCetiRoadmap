@@ -163,10 +163,10 @@ targets are §0.7, §1.4, §2.2, §2.3 and §4.1.
 - **Haar measures.** A Haar measure is a measure with `[μ.IsHaarMeasure] [μ.Regular]` for the
   Borel σ-algebra. Two such measures on the same group differ by a positive scalar (Mathlib
   `MeasureTheory.Measure.isMulLeftInvariant_eq_smul_of_regular`).
-- **Fourier transform.** For a Haar measure `μ` on `G` and `f ∈ L¹(μ)`,
-  `f̂(χ) = ∫ f(x) χ(x) dμ(x)` for `χ ∈ Ĝ`. The *dual measure* `μ̂` is the Haar measure on `Ĝ` for
-  which `f(x) = ∫ f̂(χ) conj(χ(x)) dμ̂(χ)` whenever `f ∈ L¹(μ)` is continuous and `f̂ ∈ L¹(μ̂)`;
-  it is VonNeumannAlgebras Layer 11's.
+- **Fourier transform.** For a Haar measure `μ` on `G` and `f ∈ L¹(μ)`, `f̂(χ) = ∫ f(x) χ(x) dμ(x)`
+  for `χ ∈ Ĝ` (`fourierTransform μ f χ`). The *dual measure* `μ̂` is the Haar measure on `Ĝ` for
+  which `f(x) = ∫ f̂(χ) conj(χ(x)) dμ̂(χ)` whenever `f ∈ L¹(μ)` is continuous and `f̂ ∈ L¹(μ̂)`; it
+  is VonNeumannAlgebras Layer 11's.
 - **Names.** Lean names for targets are suggestions for declarations in Tau Ceti under
   `TauCeti/Topology/Algebra/PontryaginDual/` (Layers 1 and 3),
   `TauCeti/Topology/Algebra/Group/` (Layers 0 and 2) and `TauCeti/Analysis/Fourier/Pontryagin/`
@@ -176,31 +176,37 @@ targets are §0.7, §1.4, §2.2, §2.3 and §4.1.
 
 ### 0.1 Strict homomorphisms and strict exact sequences
 
-Mathlib has `Topology.IsStrictMap`, the group criteria
-`MonoidHom.isStrictMap_iff_isEmbedding_kerLift` and
+Mathlib has `Topology.IsStrictMap` with its criteria: the embeddings are the injective strict
+maps (`Topology.isEmbedding_iff_isStrictMap_injective`), the quotient maps are the surjective
+strict maps (`Topology.isQuotientMap_iff_isStrictMap_surjective`), and a continuous closed map is
+strict (`IsClosedMap.isStrictMap`), so that a continuous homomorphism from a compact group to a
+Hausdorff group is strict (`Continuous.isClosedMap`). For groups it has
+`MonoidHom.isStrictMap_iff_isOpenQuotientMap_rangeRestrict` (`f` is strict if and only if it is
+an open map onto `Set.range f`), `MonoidHom.isOpenQuotientMap_of_isQuotientMap` (a surjective
+strict homomorphism is open), `MonoidHom.isStrictMap_iff_isEmbedding_kerLift` and
 `MonoidHom.isStrictMap_iff_isHomeomorph_quotientKerEquivRange` (`f` is strict if and only if
-`G ⧸ ker f → range f` is a homeomorphism), `MonoidHom.isStrictMap_prodMap`, and the structure
-`TopologicalGroup.IsSES φ ψ` (`φ` a closed embedding, `ψ` an open quotient map,
+`G ⧸ ker f → range f` is a homeomorphism), `MonoidHom.isStrictMap_prodMap`,
+`QuotientGroup.isClosedMap_coe` (for a compact subgroup `H`, `G → G ⧸ H` is a closed map), and
+the structure `TopologicalGroup.IsSES φ ψ` (`φ` a closed embedding, `ψ` an open quotient map,
 `Function.MulExact φ ψ`). Prove, for continuous homomorphisms of topological groups, not
 necessarily commutative:
 
-- `f` is strict if and only if `f` is an open map onto `Set.range f`; an injective `f` is strict
-  if and only if it is a topological embedding; a surjective `f` is strict if and only if it is
-  open.
 - If `G` is locally compact, `H` is Hausdorff and `f : G → H` is strict, then `Set.range f` is
-  closed, and `f` is the composite of the open surjection `G → G ⧸ ker f` and a closed embedding.
-  *Route:* the range is a locally compact subgroup of a Hausdorff group, hence closed.
-- If `G` is compact and `H` is Hausdorff, every continuous homomorphism `G → H` is strict.
-- The open mapping theorem: if `G` is locally compact and σ-compact, `H` is locally compact and
-  Hausdorff and `f : G → H` is a continuous homomorphism with closed range, then `f` is strict.
-  The surjective case is Mathlib's `MonoidHom.isOpenMap_of_sigmaCompact`; the general case
-  applies it to the closed subgroup `range f`.
-- Compact sets lift: if `G` is locally compact and `H ≤ G` is a subgroup, every compact subset of
-  `G ⧸ H` is contained in the image of a compact subset of `G`; if `H` is closed it is the image
-  of one.
-- If `H` is a compact subgroup, `G → G ⧸ H` is a closed map and a proper map.
+  closed (`isClosed_range_of_isStrictMap`), and `f` is the composite of the open surjection
+  `G → G ⧸ ker f` and a closed embedding. *Route:* the range is a locally compact subgroup of a
+  Hausdorff group, hence closed.
+- The open mapping theorem (`isStrictMap_of_sigmaCompact_of_isClosed_range`): if `G` is locally
+  compact and σ-compact, `H` is locally compact and Hausdorff and `f : G → H` is a continuous
+  homomorphism with closed range, then `f` is strict. The surjective case is Mathlib's
+  `MonoidHom.isOpenMap_of_sigmaCompact`; the general case applies it to the closed subgroup
+  `range f`.
+- Compact sets lift (`exists_isCompact_subset_image_mk`): if `G` is locally compact and `H ≤ G` is
+  a subgroup, every compact subset of `G ⧸ H` is contained in the image of a compact subset of
+  `G`; if `H` is closed it is the image of one.
+- If `H` is a compact subgroup, `G → G ⧸ H` is a proper map.
 - A continuous homomorphism `f` of Hausdorff locally compact groups is a proper map if and only if
-  it is strict and `ker f` is compact. *Route:* Mathlib's
+  it is strict and `ker f` is compact (`isProperMap_iff_isStrictMap_and_isCompact_ker`).
+  *Route:* Mathlib's
   `isProperMap_iff_isClosedMap_and_compact_fibers`, and a closed surjective homomorphism onto its
   range is open.
 - `TopologicalGroup.IsSES φ ψ` holds if and only if `φ` is injective and strict with closed
@@ -221,10 +227,14 @@ necessarily commutative:
   compact group, so it is not strict.
 - `t ↦ (e^(it), e^(i√2t))`, `ℝ → 𝕋²`, is injective, not strict, and its range is not closed.
 
-*Needs:* Mathlib `Topology.IsStrictMap`, `MonoidHom.isStrictMap_iff_isEmbedding_kerLift`,
+*Needs:* Mathlib `Topology.IsStrictMap`, `Topology.isEmbedding_iff_isStrictMap_injective`,
+`Topology.isQuotientMap_iff_isStrictMap_surjective`, `IsClosedMap.isStrictMap`,
+`MonoidHom.isStrictMap_iff_isOpenQuotientMap_rangeRestrict`,
+`MonoidHom.isOpenQuotientMap_of_isQuotientMap`, `MonoidHom.isStrictMap_iff_isEmbedding_kerLift`,
 `MonoidHom.isStrictMap_iff_isHomeomorph_quotientKerEquivRange`, `MonoidHom.isStrictMap_prodMap`,
-`TopologicalGroup.IsSES`, `Function.MulExact`, `MonoidHom.isOpenMap_of_sigmaCompact`,
-`QuotientGroup.isOpenQuotientMap_mk`, `isProperMap_iff_isClosedMap_and_compact_fibers`.
+`QuotientGroup.isClosedMap_coe`, `TopologicalGroup.IsSES`, `Function.MulExact`,
+`MonoidHom.isOpenMap_of_sigmaCompact`, `QuotientGroup.isOpenQuotientMap_mk`,
+`isProperMap_iff_isClosedMap_and_compact_fibers`.
 
 ### 0.2 Compactly generated groups
 
@@ -247,8 +257,9 @@ The name avoids Mathlib's `IsCompactlyGenerated`, a property of complete lattice
   compactly generated; so is a finite product of compactly generated groups.
 - If `G` is locally compact, `H` is a closed normal subgroup, and `H` and `G ⧸ H` are compactly
   generated, then `G` is compactly generated (§0.1, lifting of compact sets).
-- In a locally compact group every compact subset lies in an open compactly generated subgroup.
-  Hence the open compactly generated subgroups form a family directed for `≤` whose union is `G`.
+- In a locally compact group every compact subset lies in an open compactly generated subgroup
+  (`exists_openSubgroup_isCompactlyGeneratedGroup`). Hence the open compactly generated subgroups
+  form a family directed for `≤` whose union is `G`.
 
 (Hewitt–Ross I, §5 and §9; Morris, Ch. 2.)
 
@@ -301,34 +312,54 @@ topology. Deduce that a locally compact Hausdorff monothetic group is compact or
 
 ### 0.4 Groups with no small subgroups
 
-Tau Ceti has `TauCeti.HasNoSmallSubgroups G`: some neighbourhood of `1` contains no subgroup
-other than the trivial one (`TauCeti/Topology/Algebra/Group/NoSmallSubgroups.lean`), with
-`HasNoSmallSubgroups.subgroup`, `hasNoSmallSubgroups_prod_iff`,
-`hasNoSmallSubgroups_of_discreteTopology`, `hasNoSmallAddSubgroups_of_normedAddCommGroup`, and
-`TauCeti.Lie.hasNoSmallSubgroups_of_lieGroup` for finite-dimensional real Lie groups. Prove in
-addition, for topological groups not necessarily commutative:
+Define, for a topological group `G`, not necessarily commutative,
 
+```lean
+def HasNoSmallSubgroups (G : Type*) [Group G] [TopologicalSpace G] : Prop :=
+  ∃ U ∈ 𝓝 (1 : G), ∀ H : Subgroup G, (H : Set G) ⊆ U → H = ⊥
+```
+
+`G` *has no small subgroups* when some neighbourhood of `1` contains no subgroup other than the
+trivial one. Prove, for topological groups not necessarily commutative:
+
+- A subgroup of a group with no small subgroups, with the subspace topology, has none; `G × H`
+  has none if and only if `G` and `H` have none; a discrete group has none; and for a real normed
+  space `E`, `Multiplicative E` has none, because a nonzero vector of the ball of radius `r` has a
+  multiple outside it.
 - `Circle` and `Fin n → Circle` have no small subgroups: a subgroup of `Circle` inside
   `Circle.centeredArc (π/2)` is trivial (Mathlib
   `Circle.eq_one_of_forall_pow_mem_centeredArc_pi_div_two`).
 - If an open subgroup of `G` has no small subgroups, neither has `G`.
 - If `N` is a normal subgroup and both `N` and `G ⧸ N` have no small subgroups, neither has `G`.
 - If `D` is a discrete normal subgroup of a Hausdorff group `G`, then `G` has no small subgroups
-  if and only if `G ⧸ D` has none. *Route:* on a symmetric neighbourhood `V` of `1` with
-  `V³ ∩ D = {1}` the quotient map is injective, and a subgroup contained in the image of `V`
-  lifts to a subgroup contained in `V`.
+  if and only if `G ⧸ D` has none (`hasNoSmallSubgroups_quotient_iff_of_discrete`). *Route:* on a
+  symmetric neighbourhood `V` of `1` with `V³ ∩ D = {1}` the quotient map is injective, and a
+  subgroup contained in the image of `V` lifts to a subgroup contained in `V`.
+- A Hausdorff Lie group has no small subgroups: `G` with `[LieGroup I ∞ G]` and
+  `[BoundarylessManifold I G]` for a model with corners `I` on a finite-dimensional real normed
+  space. *Route:* Tau Ceti's exponential `lieExp` is a local diffeomorphism at `0`
+  (`isLocalDiffeomorphAt_lieExp_zero`), so for a norm on the Lie algebra there is `r > 0` such
+  that `lieExp` is injective on the ball of radius `2r` and maps the ball of radius `r` onto a
+  neighbourhood `U` of `1`. Let `K ⊆ U` be a subgroup and `lieExp X ∈ K` with `0 < ‖X‖ < r`, and
+  let `m = 2^k` with `k` least such that `r ≤ 2^k ‖X‖`, so that `‖m • X‖ < 2r`. Then
+  `lieExp (m • X) = (lieExp X)^m` (`lieExp_nsmul`) lies in `K ⊆ U`, so it is `lieExp Y` with
+  `‖Y‖ < r`, and injectivity gives `m • X = Y`, contradicting `r ≤ ‖m • X‖`.
+
+(Tao, *Hilbert's fifth problem and related topics*, author's draft, Definition 1.5.6 and
+Exercises 1.5.6 and 1.5.8.)
 
 **Checks.**
 
 - `ℤ_p` has small subgroups: every neighbourhood of `0` contains some `p^nℤ_p`.
+- Real scalars are needed for normed spaces: `ℚ_p` with its absolute value is a normed additive
+  group, and it has small subgroups.
 - `ℕ → Circle` has small subgroups: a basic neighbourhood of `1` restricts finitely many
   coordinates and contains the subgroup of elements trivial in those coordinates.
 - `ℝ → 𝕋` has discrete kernel, and both groups have no small subgroups.
 
-*Needs:* Tau Ceti `TauCeti.HasNoSmallSubgroups`, `HasNoSmallSubgroups.subgroup`,
-`hasNoSmallSubgroups_prod_iff`, `hasNoSmallSubgroups_of_discreteTopology`,
-`hasNoSmallAddSubgroups_of_normedAddCommGroup`; Mathlib `Circle.centeredArc`,
-`Circle.eq_one_of_forall_pow_mem_centeredArc_pi_div_two`.
+*Needs:* Mathlib `Circle.centeredArc`, `Circle.eq_one_of_forall_pow_mem_centeredArc_pi_div_two`,
+`DiscreteTopology`, `NormedSpace`, `LieGroup`, `BoundarylessManifold`; Tau Ceti `lieExp`,
+`lieExp_nsmul`, `isLocalDiffeomorphAt_lieExp_zero`.
 
 ### 0.5 Closed subgroups and quotients of ℝⁿ
 
@@ -336,7 +367,7 @@ This section is additive. Let `E` be a finite-dimensional real normed space of d
 Prove `AddSubgroup.exists_basis_of_isClosed`: for a closed additive subgroup `H` of `E` there are
 a basis `v` of `E` and disjoint sets `s`, `t` of indices such that `H` is the set of vectors whose
 coordinates are arbitrary on `s`, integers on `t`, and zero elsewhere. With `a = |s|` and
-`b = |t|`:
+`b = |t|` (the first two items are `exists_continuousAddEquiv_quotient_of_isClosed`):
 
 - `H ≃ₜ+ (Fin a → ℝ) × (Fin b → ℤ)`, and `a + b ≤ n`;
 - `E ⧸ H ≃ₜ+ (Fin (n − a − b) → ℝ) × (Fin b → UnitAddCircle)`;
@@ -378,12 +409,13 @@ Prove the description of continuous homomorphisms between the standard groups:
 
 Prove, for a commutative topological group `G`:
 
-- **Open divisible subgroups split.** If `D ≤ G` is an open subgroup and `D` is divisible (every
-  element of `D` is an `n`-th power in `D` for every `n ≥ 1`), there is an isomorphism of
-  topological groups `G ≃ₜ* D × (G ⧸ D)` that restricts to `d ↦ (d, 1)` on `D`, and `G ⧸ D` is
-  discrete. *Route:* the identity of `D` extends to a homomorphism `G → D` because a divisible
-  abelian group is injective (Mathlib `Module.Baer.of_divisible`), and a homomorphism that is
-  continuous on an open subgroup is continuous.
+- **Open divisible subgroups split** (`exists_continuousMulEquiv_prod_of_isOpen_of_divisible`). If
+  `D ≤ G` is an open subgroup and `D` is divisible (every element of `D` is an `n`-th power in `D`
+  for every `n ≥ 1`), there is an isomorphism of topological groups `G ≃ₜ* D × (G ⧸ D)` that
+  restricts to `d ↦ (d, 1)` on `D`, and `G ⧸ D` is discrete. *Route:* the identity of `D` extends to
+  a homomorphism `G → D` because a divisible abelian group is injective (Mathlib
+  `Module.Baer.of_divisible`), and a homomorphism that is continuous on an open subgroup is
+  continuous.
 - **Free discrete quotients split.** If `q : G →ₜ* F` is surjective with open kernel and `F` is
   free abelian with the discrete topology, then `q` has a continuous homomorphic section and
   `G ≃ₜ* ker q × F`.
@@ -391,7 +423,8 @@ Prove, for a commutative topological group `G`:
   convex symmetric neighbourhood of `0`, `L` a topological group, not necessarily commutative,
   and `φ₀ : B → L` continuous with `φ₀(x + y) = φ₀(x) φ₀(y)` whenever `x`, `y`, `x + y ∈ B`. Then
   there is exactly one continuous homomorphism `Multiplicative E →ₜ* L` extending `φ₀`.
-- **Groups locally isomorphic to a vector group.** Let `L` be a Hausdorff commutative
+- **Groups locally isomorphic to a vector group**
+  (`exists_continuousMulEquiv_of_discrete_of_quotient`). Let `L` be a Hausdorff commutative
   topological group and `D ≤ L` a discrete subgroup with `L ⧸ D` isomorphic to `ℝ^p × 𝕋^q`. Then
   there are `a`, `b` with `a + b = p + q` and a discrete subgroup `Δ ≤ L` with
   `L ≃ₜ* ℝ^a × 𝕋^b × Δ`. *Route:* `L → L ⧸ D` is a local homeomorphism; a local inverse composed
@@ -456,12 +489,12 @@ Mathlib has `PontryaginDual` with `PontryaginDual.map`, `map_one`, `map_comp`, `
   declarations; no proof of duality is given here.
 - `ContinuousMulEquiv.pontryaginDual : (G ≃ₜ* H) → (Ĥ ≃ₜ* Ĝ)`.
 - `PontryaginDual.prodEquiv : PontryaginDual (G × H) ≃ₜ* PontryaginDual G × PontryaginDual H`,
-  `χ ↦ (χ ∘ inl, χ ∘ inr)`, for arbitrary commutative topological groups, and its finite-product
+  `χ ↦ (χ ∘ inl, χ ∘ inr)`, for arbitrary commutative topological groups (`exists_prodEquiv`
+  states its existence with these components), and its finite-product
   form `PontryaginDual (∀ i, G i) ≃ₜ* ∀ i, PontryaginDual (G i)` for a finite index type.
   *Route:* a compact subset of a product lies in a product of compact sets.
 - The duals of the standard groups: `PontryaginDual ℝ^n ≃ₜ* ℝ^n`, `PontryaginDual ℤ^n ≃ₜ* 𝕋^n`
-  and `PontryaginDual 𝕋^n ≃ₜ* ℤ^n`, from BanachAlgebras A7.StandardDuals and `prodEquiv`; the last
-  agrees with Tau Ceti's `TauCeti.finiteProductCircleCharacters` as a group isomorphism. For a
+  and `PontryaginDual 𝕋^n ≃ₜ* ℤ^n`, from BanachAlgebras A7.StandardDuals and `prodEquiv`. For a
   finite commutative group `F` with the discrete topology, `F̂` is finite of the same order and
   isomorphic to `F` (Mathlib `CommGroup.monoidHom_mulEquiv_of_hasEnoughRootsOfUnity`).
   Hence the dual of `ℝ^m × 𝕋^n × ℤ^k × F` is isomorphic to `ℝ^m × ℤ^n × 𝕋^k × F`.
@@ -477,8 +510,7 @@ Mathlib has `PontryaginDual` with `PontryaginDual.map`, `map_one`, `map_comp`, `
 BanachAlgebras A7.StandardDuals; Mathlib `PontryaginDual`, `PontryaginDual.map`,
 `ContinuousMonoidHom.inl`, `ContinuousMonoidHom.inr`,
 `CommGroup.monoidHom_mulEquiv_of_hasEnoughRootsOfUnity`; Tau Ceti
-`TauCeti.circleEquivPontryaginDualInt`, `TauCeti.fourierPontryaginDualEquiv`,
-`TauCeti.finiteProductCircleCharacters`.
+`TauCeti.circleEquivPontryaginDualInt`, `TauCeti.fourierPontryaginDualEquiv`.
 
 ### 1.2 Annihilators
 
@@ -499,7 +531,8 @@ written `S^⊥` and `T_⊥`. Prove:
 - For a continuous homomorphism `f : G →ₜ* H`: `(f '' S)^⊥ = f̂⁻¹(S^⊥)` and
   `(f̂ '' T)_⊥ = f⁻¹(T_⊥)`.
 - For an LCA group, `evalEquiv` maps `T_⊥` onto the annihilator of `T` in the dual of `Ĝ`.
-- **The bi-annihilator theorem.** For an LCA group `G` and a subgroup `H ≤ G`,
+- **The bi-annihilator theorem** (`coannihilator_annihilator`, `annihilator_coannihilator`). For
+  an LCA group `G` and a subgroup `H ≤ G`,
   `(H^⊥)_⊥` is the closure of `H`; for a subgroup `Λ ≤ Ĝ`, `(Λ_⊥)^⊥` is the closure of `Λ`.
   *Route:* for `x` outside the closure of `H`, point separation in the LCA group `G ⧸ closure H`
   gives a character of `G` trivial on `H` and not at `x`. For the second statement apply the
@@ -528,9 +561,10 @@ written `S^⊥` and `T_⊥`. Prove:
 
 ### 1.3 The dual of a quotient
 
-For a locally compact commutative group `G` and a subgroup `H`, with `π : G →ₜ* G ⧸ H` the
-quotient homomorphism, prove `PontryaginDual.isClosedEmbedding_map_mk`: `π̂ = map π` is a closed
-embedding of the dual of `G ⧸ H` into `Ĝ` with range `H^⊥`. Define the resulting isomorphism
+For a locally compact commutative group `G` and a subgroup `H`, with `π = quotientMap H`, the
+quotient homomorphism `G →ₜ* G ⧸ H`, prove `PontryaginDual.isClosedEmbedding_map_mk`:
+`π̂ = map π` is a closed embedding of the dual of `G ⧸ H` into `Ĝ` with range `H^⊥`
+(`range_map_mk`). Define the resulting isomorphism
 
 ```lean
 def PontryaginDual.quotientEquivAnnihilator (H : Subgroup G) :
@@ -566,7 +600,7 @@ Hausdorff group `G ⧸ N` onto `Ĝ`.
 
 ### 1.4 Extension of characters and the dual of a subgroup
 
-For an LCA group `G` and a closed subgroup `H` with inclusion `ι : H →ₜ* G`, prove
+For an LCA group `G` and a closed subgroup `H` with inclusion `ι = inclusion H : H →ₜ* G`, prove
 `PontryaginDual.isOpenQuotientMap_map_subtype`: restriction `ι̂ = map ι : Ĝ → Ĥ` is a surjective
 open map with kernel `H^⊥`. In particular every continuous character of `H` extends to a
 continuous character of `G`. Define the resulting isomorphism
@@ -606,7 +640,8 @@ commutative topological group extends to the group, by divisibility of the circl
 
 For an LCA group `G` and a closed subgroup `H`, prove:
 
-- `H` is compact if and only if `H^⊥` is open; `H` is open if and only if `H^⊥` is compact.
+- `H` is compact if and only if `H^⊥` is open; `H` is open if and only if `H^⊥` is compact
+  (`isCompact_iff_isOpen_annihilator`, `isOpen_iff_isCompact_annihilator`).
   *Route:* if `H` is compact, `H^⊥` is the set of characters mapping `H` into
   `Circle.centeredArc (π/2)`, open in the compact-open topology; if `H` is open, `H^⊥` is the
   dual of the discrete group `G ⧸ H`. The converses follow by applying these to `H^⊥ ≤ Ĝ` and
@@ -614,7 +649,8 @@ For an LCA group `G` and a closed subgroup `H`, prove:
 - `H` is open of finite index if and only if `H^⊥` is finite, and then the order of `H^⊥` is the
   index of `H`. `G ⧸ H` is compact if and only if `H^⊥` is discrete.
 - `G` is compact if and only if `Ĝ` is discrete; `G` is discrete if and only if `Ĝ` is compact.
-  One direction of each is a Mathlib instance; the other follows from the duality theorem.
+  One direction of each is a Mathlib instance; the other follows from the duality theorem
+  (`compactSpace_of_discreteTopology_dual`, `discreteTopology_of_compactSpace_dual`).
 - `G` has a compact open subgroup if and only if `Ĝ` has one: the annihilator of a compact open
   subgroup is compact and open.
 
@@ -636,7 +672,8 @@ Let `f : G →ₜ* H` be a continuous homomorphism of LCA groups. Prove:
 - `ker f̂ = (range f)^⊥` and `ker f = (range f̂)_⊥`; hence the closure of `range f̂` is
   `(ker f)^⊥`. Consequently `f` has dense range if and only if `f̂` is injective, and `f` is
   injective if and only if `f̂` has dense range.
-- `f` is strict if and only if `f̂` is strict, and then `range f̂ = (ker f)^⊥`. *Route:* a strict
+- `f` is strict if and only if `f̂` is strict, and then `range f̂ = (ker f)^⊥`
+  (`isStrictMap_map_iff`, `range_map_eq_annihilator_ker`). *Route:* a strict
   `f` has closed range (§0.1) and factors as an open surjection followed by a closed embedding;
   §§1.3 and 1.4 dualize the two factors. The converse is the same statement for `f̂` with the
   duality theorem.
@@ -680,18 +717,18 @@ preimage of `Circle.centeredArc (π/2)` contains a subgroup `∏_(i ∉ S) G i` 
 
 Prove the duality between directed unions and projective limits.
 
-- **Projective limits by compact subgroups.** Let `G` be a Hausdorff topological group, not
-  necessarily commutative or locally compact, and `K : ι → Subgroup G` a family of compact normal
-  subgroups, directed for `≥`, with `⨅ i, K i = ⊥`. Then `x ↦ (x K i)_i` is a closed embedding
-  of `G` into `∀ i, G ⧸ K i` whose range is the set of families `(y i)` with `y j ↦ y i`
-  under `G ⧸ K j → G ⧸ K i` whenever `K j ≤ K i`. Every neighbourhood of `1` contains some
-  `K i`.
-- **Directed unions.** Let `G` be a commutative topological group and `H : ι → Subgroup G` a
-  family of open subgroups, directed for `≤`, with `⨆ i, H i = ⊤`. Then restriction
-  `χ ↦ (χ|_(H i))_i` is a closed embedding of `Ĝ` into `∀ i, PontryaginDual (H i)` whose range is
-  the set of families compatible under restriction. *Route:* a compatible family of continuous
-  characters on open subgroups glues to a continuous character; a compact subset of `G` lies in
-  one `H i`.
+- **Projective limits by compact subgroups** (`isClosedEmbedding_pi_mk_of_directed`). Let `G` be a
+  Hausdorff topological group, not necessarily commutative or locally compact, and
+  `K : ι → Subgroup G` a family of compact normal subgroups, directed for `≥`, with `⨅ i, K i = ⊥`.
+  Then `x ↦ (x K i)_i` is a closed embedding of `G` into `∀ i, G ⧸ K i` whose range is the set of
+  families `(y i)` with `y j ↦ y i` under `G ⧸ K j → G ⧸ K i` whenever `K j ≤ K i`. Every
+  neighbourhood of `1` contains some `K i`.
+- **Directed unions** (`isClosedEmbedding_restrict_of_directed`). Let `G` be a commutative
+  topological group and `H : ι → Subgroup G` a family of open subgroups, directed for `≤`, with
+  `⨆ i, H i = ⊤`. Then restriction `χ ↦ (χ|_(H i))_i` is a closed embedding of `Ĝ` into
+  `∀ i, PontryaginDual (H i)` whose range is the set of families compatible under restriction.
+  *Route:* a compatible family of continuous characters on open subgroups glues to a continuous
+  character; a compact subset of `G` lies in one `H i`.
 - **The two are dual.** For an LCA group `G` and a family `H i` as above, the subgroups
   `(H i)^⊥ ≤ Ĝ` are compact, directed for `≥`, with trivial intersection. Conversely for compact
   subgroups `K i ≤ G`, directed for `≥`, with trivial intersection, the `(K i)^⊥` are open,
@@ -720,12 +757,13 @@ Prove the duality between directed unions and projective limits.
 For an LCA group `G` prove:
 
 - `G` is metrizable if and only if `Ĝ` is σ-compact; `G` is σ-compact if and only if `Ĝ` is
-  metrizable. *Route:* if `(U n)` is a countable basis of neighbourhoods of `1`, the sets
-  `{χ | χ '' U n ⊆ closure (Circle.centeredArc (π/4))}` are compact and cover `Ĝ`. Conversely a
-  locally compact σ-compact space has a sequence of compact sets such that every compact set
-  lies in one of them, so the compact-open topology of the dual of `Ĝ` has a countable basis of
-  neighbourhoods of `1`, and `G` is isomorphic to that dual. A first countable topological group
-  is metrizable.
+  metrizable (`metrizableSpace_iff_sigmaCompactSpace_dual`,
+  `sigmaCompactSpace_iff_metrizableSpace_dual`). *Route:* if `(U n)` is a countable basis of
+  neighbourhoods of `1`, the sets `{χ | χ '' U n ⊆ closure (Circle.centeredArc (π/4))}` are compact
+  and cover `Ĝ`. Conversely a locally compact σ-compact space has a sequence of compact sets such
+  that every compact set lies in one of them, so the compact-open topology of the dual of `Ĝ` has a
+  countable basis of neighbourhoods of `1`, and `G` is isomorphic to that dual. A first countable
+  topological group is metrizable.
 - `G` is second countable if and only if `Ĝ` is second countable, and if and only if `G` is
   both metrizable and σ-compact.
 - A compact `G` is metrizable if and only if `Ĝ` is countable; a discrete `G` is countable if
@@ -750,7 +788,9 @@ For an LCA group `G` prove:
 
 ### 2.1 Compact groups with finitely generated dual
 
-Let `K` be a compact Hausdorff commutative group. Prove that the following are equivalent:
+Let `K` be a compact Hausdorff commutative group. Prove that the following are equivalent
+(`hasNoSmallSubgroups_iff_fg_dual` is (1) ⇔ (3), `hasNoSmallSubgroups_iff_torus_prod_finite` is
+(1) ⇔ (4)):
 
 1. `K` has no small subgroups;
 2. `K` is isomorphic to a closed subgroup of `𝕋^k` for some `k`;
@@ -763,9 +803,7 @@ characters `χ₁, …, χ_k` have `⋂ ker χ_j ⊆ U`, hence trivial, and `(χ
 continuous homomorphism of a compact group, a closed embedding. (2 ⇒ 3) by §1.4 the dual of a
 closed subgroup of `𝕋^k` is a quotient of `ℤ^k`. (3 ⇒ 4) a finitely generated abelian group is
 `ℤ^n × F` (Mathlib `AddCommGroup.equiv_free_prod_directSum_zmod`), its dual is `𝕋^n × F̂` by
-§1.1, and `K` is the dual of `K̂`. (4 ⇒ 1) is §0.4. Tau Ceti's
-`TauCeti.Lie.tfae_hasNoSmallSubgroups_compact` adds, for compact groups not necessarily
-commutative, that (1) is equivalent to carrying a Lie group structure.
+§1.1, and `K` is the dual of `K̂`. (4 ⇒ 1) is §0.4.
 
 Deduce:
 
@@ -789,8 +827,7 @@ Deduce:
 - For `K = 𝕋 × ℤ/2` the dual is `ℤ × ℤ/2`, generated by two elements.
 
 *Needs:* §§0.4, 1.1, 1.4, 1.7; VonNeumannAlgebras Layer 11 (point separation and the duality
-theorem); Mathlib `AddCommGroup.equiv_free_prod_directSum_zmod`; Tau Ceti
-`TauCeti.Lie.tfae_hasNoSmallSubgroups_compact`.
+theorem); Mathlib `AddCommGroup.equiv_free_prod_directSum_zmod`.
 
 ### 2.2 The principal structure theorem
 
@@ -805,14 +842,15 @@ that group, `ℝ^a × ℤ^b × Δ̂`, and `Δ̂` is compact.
 
 The route is not circular. The duality theorem is VonNeumannAlgebras Layer 11's, proved there
 from the Plancherel theorem for the commutative C*-algebra `C*_r(G)` with no structure theory.
-§§1.3 and 1.4 use that theorem and Layer 0. §§0.6 and 0.7 use no characters. This is the order
-of Rudin, Ch. 2 and of Deitmar–Echterhoff, Ch. 3–4. Hewitt–Ross (§9, then §24) and Morris prove
+§§1.3 and 1.4 use that theorem and Layer 0. §§0.6 and 0.7 use no characters. Rudin, Ch. 2, and
+Deitmar–Echterhoff, Ch. 3–4, take the same route. Hewitt–Ross (§9, then §24) and Morris prove
 the structure theorem first, by a longer argument inside the group, and deduce the duality
 theorem from it; that order is not followed.
 
 Prove the uniqueness statements: in any isomorphism `G ≃ₜ* ℝ^a × ℤ^b × K` with `K` compact, the
-image of `1 × 1 × K` is `compactElements G`, which is therefore compact and the largest compact
-subgroup of `G`; `a` and `b` are determined by `G`; and the number `n` of §0.7 is `a + b` for
+image of `1 × 1 × K` is `compactElements G`, which is therefore compact
+(`isCompact_compactElements`) and the largest compact subgroup of `G`; `a` and `b` are determined
+by `G` (`eq_of_continuousMulEquiv_real_int_compact`); and the number `n` of §0.7 is `a + b` for
 every choice of `N`. Deduce that a connected LCA group is isomorphic to `ℝ^a × K` with `K`
 compact and connected.
 
@@ -834,26 +872,27 @@ compact and connected.
 
 Prove, for LCA groups:
 
-- **Projectivity of `ℝ^n` and of free discrete groups.** Let `p : A →ₜ* B` be a surjective open
-  homomorphism of LCA groups and `φ : P →ₜ* B` a continuous homomorphism, where `P` is `ℝ^n`, or
-  a free abelian group with the discrete topology, or a product of the two. Then there is a
-  continuous homomorphism `ψ : P →ₜ* A` with `p ∘ ψ = φ`. *Route for `P = ℝ`:* the fibre product
-  `E = {(x, t) | p x = φ t}` is a closed subgroup of `A × ℝ` and its projection `q` to `ℝ` is
-  open and surjective. An open compactly generated subgroup `E'` of `E` maps onto an open
-  subgroup of `ℝ`, that is onto `ℝ`. Write `E' ≅ ℝ^a × ℤ^b × K` (§2.2). `q` is trivial on `K`,
-  takes countably many values on `ℤ^b`, and is linear on `ℝ^a` (§0.5); so it is nonzero on
-  `ℝ^a`, and a linear section of it composed with `E → A` is `ψ`.
-- **Injectivity of `ℝ^n` and of tori.** Let `H` be a closed subgroup of an LCA group `G` and
-  `f : H →ₜ* J` a continuous homomorphism, where `J` is `ℝ^n`, or `𝕋^I` for an arbitrary index
-  type `I`, or a product of the two. Then `f` extends to a continuous homomorphism `G →ₜ* J`.
-  *Route:* for `J = 𝕋` this is §1.4, and a product of injective groups is injective. For
-  `J = ℝ`, dualize: `f̂ : ℝ → Ĥ` lifts along the open surjection `Ĝ → Ĥ` of §1.4 by projectivity,
-  and the dual of the lift restricts to `f` on `H` by naturality of `eval`.
-- **Vector subgroups and tori are direct factors.** If `V` is a closed subgroup of an LCA group
-  `G` and `V` is isomorphic to `ℝ^n × 𝕋^I`, there is a closed subgroup `G' ≤ G` with
-  `V × G' ≃ₜ* G` by multiplication.
-- **Sections.** If `q : G →ₜ* P` is a surjective open homomorphism of LCA groups with `P` as in
-  the first item, then `q` has a continuous homomorphic section and `G ≃ₜ* ker q × P`.
+- **Projectivity of `ℝ^n` and of free discrete groups** (`exists_lift_real_free`). Let `p : A →ₜ* B`
+  be a surjective open homomorphism of LCA groups and `φ : P →ₜ* B` a continuous homomorphism, where
+  `P` is `ℝ^n`, or a free abelian group with the discrete topology, or a product of the two. Then
+  there is a continuous homomorphism `ψ : P →ₜ* A` with `p ∘ ψ = φ`. *Route for `P = ℝ`:* the fibre
+  product `E = {(x, t) | p x = φ t}` is a closed subgroup of `A × ℝ` and its projection `q` to `ℝ`
+  is open and surjective. An open compactly generated subgroup `E'` of `E` maps onto an open
+  subgroup of `ℝ`, that is onto `ℝ`. Write `E' ≅ ℝ^a × ℤ^b × K` (§2.2). `q` is trivial on `K`, takes
+  countably many values on `ℤ^b`, and is linear on `ℝ^a` (§0.5); so it is nonzero on `ℝ^a`, and a
+  linear section of it composed with `E → A` is `ψ`.
+- **Injectivity of `ℝ^n` and of tori** (`exists_extension_real_torus`). Let `H` be a closed subgroup
+  of an LCA group `G` and `f : H →ₜ* J` a continuous homomorphism, where `J` is `ℝ^n`, or `𝕋^I` for
+  an arbitrary index type `I`, or a product of the two. Then `f` extends to a continuous
+  homomorphism `G →ₜ* J`. *Route:* for `J = 𝕋` this is §1.4, and a product of injective groups is
+  injective. For `J = ℝ`, dualize: `f̂ : ℝ → Ĥ` lifts along the open surjection `Ĝ → Ĥ` of §1.4 by
+  projectivity, and the dual of the lift restricts to `f` on `H` by naturality of `eval`.
+- **Vector subgroups and tori are direct factors** (`exists_complement_of_real_torus`). If `V` is a
+  closed subgroup of an LCA group `G` and `V` is isomorphic to `ℝ^n × 𝕋^I`, there is a closed
+  subgroup `G' ≤ G` with `V × G' ≃ₜ* G` by multiplication.
+- **Sections** (`exists_section_real_free`). If `q : G →ₜ* P` is a surjective open homomorphism of
+  LCA groups with `P` as in the first item, then `q` has a continuous homomorphic section and
+  `G ≃ₜ* ker q × P`.
 
 Prove the consequences for a continuous homomorphism `ν : G →ₜ* Multiplicative ℝ` of an LCA
 group:
@@ -862,8 +901,8 @@ group:
   `G ≃ₜ* ker ν × range ν`;
 - if `G` is σ-compact and the range of `ν` is closed, `ν` is strict (§0.1);
 - `ν` is a proper map if and only if it is strict and `ker ν` is compact; in that case
-  `ker ν = compactElements G`, and `Ĝ` is isomorphic to the product of the discrete group
-  `PontryaginDual (ker ν)` and the dual of the range.
+  `ker ν = compactElements G` (`ker_eq_compactElements_of_isProperMap`), and `Ĝ` is isomorphic to
+  the product of the discrete group `PontryaginDual (ker ν)` and the dual of the range.
 
 State the last three also for a continuous map `N : G → ℝ` with `N (x * y) = N x * N y` and
 `0 < N x`, through `ν = Real.log ∘ N`; when `ν` is strict the range of `N` is trivial, or
@@ -904,8 +943,8 @@ Prove:
 - every LCA group has an open subgroup isomorphic to `ℝ^a × K` with `K` compact;
 - the identity component of `G` is `ℝ^a × C`, with `C` the identity component of `G₁`, which is
   compact and connected;
-- `a` is determined by `G`: the quotient of the identity component by its subgroup of compact
-  elements is isomorphic to `ℝ^a`;
+- `a` is determined by `G` (`eq_of_continuousMulEquiv_real_prod`): the quotient of the identity
+  component by its subgroup of compact elements is isomorphic to `ℝ^a`;
 - the following are equivalent: `a = 0`; `G` has a compact open subgroup; the identity component
   of `G` is compact; `Ĝ` has a compact open subgroup. A totally disconnected LCA group has a
   compact open subgroup.
@@ -924,7 +963,9 @@ Prove:
 
 ### 2.5 Groups with no small subgroups
 
-For an LCA group `G` prove that the following are equivalent:
+For an LCA group `G` prove that the following are equivalent
+(`hasNoSmallSubgroups_iff_real_torus_discrete` is (1) ⇔ (3),
+`hasNoSmallSubgroups_iff_isCompactlyGeneratedGroup_dual` is (1) ⇔ (4)):
 
 1. `G` has no small subgroups;
 2. `G` has an open subgroup isomorphic to `ℝ^m × 𝕋^n` for some `m`, `n`;
@@ -937,19 +978,19 @@ For an LCA group `G` prove that the following are equivalent:
 subgroups, so `K ≅ 𝕋^n × F` (§2.1), and `ℝ^a × 𝕋^n` is open in `G`. (2 ⇒ 3) is §0.6, the open
 subgroup being divisible. (3 ⇒ 1) is §0.4. (3 ⇒ 4) the dual is `ℝ^m × ℤ^n × D̂` with `D̂` compact.
 (4 ⇒ 3) apply §2.2 to `Ĝ` and dualize. (3 ⇒ 5) the open subgroup `ℝ^m × 𝕋^n` is a Lie group and
-its charts translate to `G`. (5 ⇒ 1) is Tau Ceti's `TauCeti.Lie.hasNoSmallSubgroups_of_lieGroup`.
+its charts translate to `G`. (5 ⇒ 1) is §0.4: a Lie group has no small subgroups.
 
 Prove:
 
 - by duality: an LCA group is compactly generated if and only if its dual has no small
-  subgroups;
+  subgroups (`isCompactlyGeneratedGroup_iff_hasNoSmallSubgroups_dual`);
 - `m`, `n` and the isomorphism class of `D` are determined by `G`: the identity component is
   `ℝ^m × 𝕋^n`, and `D ≅ G ⧸ G₀`;
-- a closed subgroup of an LCA group with no small subgroups has none, and so has the quotient by
-  a closed subgroup. *Route for quotients:* the composite of the covering `ℝ^(m+n) → ℝ^m × 𝕋^n`,
-  the open inclusion into `G` and the quotient map `G → G ⧸ C` is open, so its range is an open
-  subgroup isomorphic to a quotient of `ℝ^(m+n)` by a closed subgroup, which is `ℝ^p × 𝕋^q`
-  (§0.5).
+- a closed subgroup of an LCA group with no small subgroups has none, and so has the quotient by a
+  closed subgroup (`hasNoSmallSubgroups_quotient`). *Route for quotients:* the composite of the
+  covering `ℝ^(m+n) → ℝ^m × 𝕋^n`, the open inclusion into `G` and the quotient map `G → G ⧸ C` is
+  open, so its range is an open subgroup isomorphic to a quotient of `ℝ^(m+n)` by a closed subgroup,
+  which is `ℝ^p × 𝕋^q` (§0.5).
 
 (Morris, Ch. 6; Hewitt–Ross I, §§9 and 24; Deitmar–Echterhoff, Cor. 4.2.5–4.2.6.)
 
@@ -966,25 +1007,27 @@ Prove:
   `[−1, 1] × 𝕋`.
 
 *Needs:* §§0.4, 0.5, 0.6, 1.1, 2.1, 2.2, 2.4; VonNeumannAlgebras Layer 11 (the duality theorem);
-Tau Ceti `TauCeti.HasNoSmallSubgroups`, `TauCeti.Lie.hasNoSmallSubgroups_of_lieGroup`; Mathlib
-`LieGroup`, `ChartedSpace`.
+Mathlib `LieGroup`, `ChartedSpace`.
 
 ### 2.6 Elementary groups; closed subgroups and quotients
 
-An LCA group is *elementary* when it is compactly generated and has no small subgroups. Prove:
+An LCA group is *elementary* (`IsElementary`) when it is compactly generated and has no small
+subgroups. Prove:
 
 - `G` is elementary if and only if `G ≃ₜ* ℝ^m × 𝕋^n × ℤ^k × F` for some `m`, `n`, `k` and a
-  finite group `F`;
+  finite group `F` (`isElementary_iff`);
 - `G` is elementary if and only if `Ĝ` is, and the dual of `ℝ^m × 𝕋^n × ℤ^k × F` is isomorphic
   to `ℝ^m × 𝕋^k × ℤ^n × F`;
-- classification: if `ℝ^m × 𝕋^n × ℤ^k × F ≃ₜ* ℝ^m' × 𝕋^n' × ℤ^k' × F'` then `m = m'`, `n = n'`,
-  `k = k'` and `F ≃* F'`. *Route:* the identity component is `ℝ^m × 𝕋^n`, its compact elements
+- classification (`eq_of_continuousMulEquiv_elementary`): if
+  `ℝ^m × 𝕋^n × ℤ^k × F ≃ₜ* ℝ^m' × 𝕋^n' × ℤ^k' × F'` then `m = m'`, `n = n'`, `k = k'` and
+  `F ≃* F'`. *Route:* the identity component is `ℝ^m × 𝕋^n`, its compact elements
   are `𝕋^n`, the component group is `ℤ^k × F` with torsion subgroup `F`; `𝕋^n ≃ₜ* 𝕋^n'` gives
   `ℤ^n ≃* ℤ^n'` on duals, and a continuous isomorphism `ℝ^m ≃ₜ* ℝ^m'` is linear.
 
 Prove for a closed subgroup `H` of an LCA group `G`:
 
-- if `G` is compactly generated, so are `H` and `G ⧸ H`. *Route for `H`:* `Ĥ ≅ Ĝ ⧸ H^⊥` (§1.4)
+- if `G` is compactly generated, so are `H` (`isCompactlyGeneratedGroup_subgroup`) and `G ⧸ H`.
+  *Route for `H`:* `Ĥ ≅ Ĝ ⧸ H^⊥` (§1.4)
   is a Hausdorff quotient of a group with no small subgroups, so has none (§2.5).
 - if `G ≃ₜ* ℝ^a × ℤ^b × K` with `K` compact, then `H ≃ₜ* ℝ^a' × ℤ^b' × (H ⊓ K)` with `a' ≤ a`
   and `a' + b' ≤ a + b`, and `G ⧸ H ≃ₜ* ℝ^a'' × ℤ^b'' × K''` with `K''` compact, `a'' ≤ a` and
@@ -997,7 +1040,7 @@ Prove for a closed subgroup `H` of an LCA group `G`:
   trivial on `K`. Its component to `ℤ^b''` is trivial on the connected group `ℝ^a`, so `ℤ^b`
   maps onto `ℤ^b''`. Its component to `ℝ^a''` maps `ℝ^a` onto a linear subspace `W` (§0.5), and
   `ℝ^a'' ⧸ W` is the image of `ℤ^b`, a countable real vector space, so `W = ℝ^a''`.
-- if `G` is elementary, so are `H` and `G ⧸ H`.
+- if `G` is elementary, so are `H` and `G ⧸ H` (`isElementary_subgroup_and_quotient`).
 
 The groups `ℝ^k × ℤ^p × 𝕋^q × F` that HilbertModules/HeisenbergImprimitivity takes as standing
 hypothesis are the elementary groups.
@@ -1028,7 +1071,8 @@ that `Γ ⧸ N` is elementary. Prove:
 - `N ∈ 𝒩(Γ)` if and only if `N` is compact and `N^⊥` is compactly generated;
 - `𝒩(Γ)` is closed under finite intersections, and contains every compact subgroup that contains
   one of its members;
-- every neighbourhood of `1` in `Γ` contains a member of `𝒩(Γ)`, and `⨅ N ∈ 𝒩(Γ), N = ⊥`;
+- every neighbourhood of `1` in `Γ` contains a member of `𝒩(Γ)` (`exists_isElementary_quotient`),
+  and `⨅ N ∈ 𝒩(Γ), N = ⊥`;
 - `Γ → ∀ N : 𝒩(Γ), Γ ⧸ N` is a closed embedding whose range is the set of compatible families:
   `Γ` is the projective limit of its elementary quotients by compact subgroups (§1.7).
 
@@ -1042,7 +1086,7 @@ subgroups (§0.2), each of which is such a projective limit; and for every neigh
 `1` there are an open subgroup `Γ ≤ G` and a compact subgroup `N ≤ Γ` contained in `U` with
 `Γ ⧸ N` elementary.
 
-(Hewitt–Ross I, §9 and §24; Bruhat 1961, §§1–2; Deitmar–Echterhoff, §4.2.)
+(Hewitt–Ross I, §9 and §24; Bruhat 1961, §§1–2 and §9, pp. 60–61; Deitmar–Echterhoff, §4.2.)
 
 **Checks.**
 
@@ -1064,9 +1108,10 @@ subgroups (§0.2), each of which is such a projective limit; and for every neigh
 
 For an LCA group `G` prove:
 
-- `compactElements G` is a closed subgroup. *Route:* with `G ≃ₜ* ℝ^a × G₁` and `K ≤ G₁` compact
-  open (§2.4), the compact elements are `1 × B` where `B` is the preimage in `G₁` of the torsion
-  subgroup of the discrete group `G₁ ⧸ K` (§0.3), an open subgroup of `G₁`.
+- `compactElements G` is a closed subgroup (`isClosed_compactElements`). *Route:* with
+  `G ≃ₜ* ℝ^a × G₁` and `K ≤ G₁` compact open (§2.4), the compact elements are `1 × B` where `B` is
+  the preimage in `G₁` of the torsion subgroup of the discrete group `G₁ ⧸ K` (§0.3), an open
+  subgroup of `G₁`.
 - The identity component `Subgroup.connectedComponentOfOne G` is the intersection of the open
   subgroups of `G`. *Route:* an open subgroup is closed and so contains the identity component.
   With `G ≃ₜ* ℝ^a × G₁` and `K ≤ G₁` compact open (§2.4), the open subgroups of `G` contained in
@@ -1075,22 +1120,22 @@ For an LCA group `G` prove:
   clopen sets containing `1` (Mathlib `connectedComponent_eq_iInter_isClopen`), and each of them
   contains an open subgroup (Mathlib
   `IsTopologicalGroup.exist_openSubgroup_sub_clopen_nhds_of_one`).
-- `PontryaginDual.annihilator_connectedComponentOfOne`: the annihilator of the identity
-  component of `G` is `compactElements Ĝ`, and the annihilator of `compactElements G` is the
-  identity component of `Ĝ`. *Route:* for compact `G`, the annihilator of an open subgroup is
-  finite and the coannihilator of a finite subgroup is open (§1.5), so the annihilator of the
-  intersection of the open subgroups is the union of the finite subgroups of `Ĝ`, its torsion
-  subgroup. For general `G` reduce to the compact open subgroup `K` of `G₁` by §2.4, §1.3 and
-  §1.4: a character of `G₁` is a compact element if and only if its restriction to `K` has
-  finite order.
+- `PontryaginDual.annihilator_connectedComponentOfOne`: the annihilator of the identity component of
+  `G` is `compactElements Ĝ`, and the annihilator of `compactElements G` is the identity component
+  of `Ĝ` (`annihilator_compactElements`). *Route:* for compact `G`, the annihilator of an open
+  subgroup is finite and the coannihilator of a finite subgroup is open (§1.5), so the annihilator
+  of the intersection of the open subgroups is the union of the finite subgroups of `Ĝ`, its torsion
+  subgroup. For general `G` reduce to the compact open subgroup `K` of `G₁` by §2.4, §1.3 and §1.4:
+  a character of `G₁` is a compact element if and only if its restriction to `K` has finite order.
 
 Deduce:
 
 - `G` is connected if and only if `Ĝ` has no compact subgroup other than the trivial one; `G`
   is totally disconnected if and only if every element of `Ĝ` is compact.
 - For compact `G`: the annihilator of the identity component is `CommGroup.torsion Ĝ`; `G` is
-  connected if and only if `Ĝ` is torsion-free; `G` is totally disconnected if and only if `Ĝ`
-  is a torsion group.
+  connected if and only if `Ĝ` is torsion-free (`connectedSpace_iff_isMulTorsionFree_dual`); `G`
+  is totally disconnected if and only if `Ĝ` is a torsion group
+  (`totallyDisconnectedSpace_iff_torsion_dual`).
 - For discrete `G`: `Ĝ` is connected if and only if `G` is torsion-free; `Ĝ` is totally
   disconnected if and only if `G` is a torsion group.
 
@@ -1118,7 +1163,8 @@ Deduce:
 For an LCA group `G` and `n ≥ 1` write `G[n]` for the kernel and `G^(n)` for the range of
 `x ↦ xⁿ`, whose dual is `χ ↦ χⁿ`. Prove:
 
-- `(G^(n))^⊥ = Ĝ[n]`, and `(G[n])^⊥` is the closure of `Ĝ^(n)` (§1.6).
+- `(G^(n))^⊥ = Ĝ[n]` (`annihilator_range_pow`), and `(G[n])^⊥` is the closure of `Ĝ^(n)`
+  (`annihilator_torsion_pow`, §1.6).
 - `Ĝ` is torsion-free if and only if `G^(n)` is dense in `G` for every `n ≥ 1`. In particular
   the dual of a divisible group is torsion-free.
 - `xⁿ = 1` for all `x ∈ G` if and only if `χⁿ = 1` for all `χ ∈ Ĝ`.
@@ -1180,7 +1226,8 @@ and `G ⧸ H` carries `borel (G ⧸ H)`.
 ### 4.1 Weil's formula
 
 For Haar measures `μ_G` on `G` and `μ_H` on `H` and a function `f` on `G`, the *fibre integral*
-is `f^H (xH) = ∫ h : H, f (x * h) ∂μ_H`, when the integral exists; it depends only on the coset.
+is `f^H (xH) = ∫ h : H, f (x * h) ∂μ_H` (`fibreIntegral H μ_H f`), when the integral exists; it
+depends only on the coset.
 Prove:
 
 - for `f` continuous with compact support, `f^H` is defined everywhere, continuous with compact
@@ -1247,7 +1294,8 @@ measure on `Ĝ` for which Fourier inversion and the Plancherel theorem hold. Int
 predicate `IsDualHaar μ ν`, for Haar measures `μ` on `G` and `ν` on `Ĝ`:
 `∫ ‖f̂‖² ∂ν = ∫ ‖f‖² ∂μ` for every continuous compactly supported `f`. Prove:
 
-- for each `μ` exactly one `ν` satisfies `IsDualHaar μ ν`, and it is Layer 11's dual measure;
+- for each `μ` exactly one `ν` satisfies `IsDualHaar μ ν` (`existsUnique_isDualHaar`), and it is
+  Layer 11's dual measure;
 - `IsDualHaar (c • μ) (c⁻¹ • ν)` for `c > 0`;
 - `IsDualHaar ν μ'`, where `μ'` is the image of `μ` under `evalEquiv`: the dual of the dual
   measure is the original measure. *Route:* the dual `ν̂` of `ν` is `c • μ'` for some `c > 0`,
@@ -1261,6 +1309,9 @@ predicate `IsDualHaar μ ν`, for Haar measures `μ` on `G` and `ν` on `Ĝ`:
   and `μ` is `c` times counting measure, then `μ̂` has total mass `c⁻¹`;
 - for second countable `G` and `G'`, the dual of `μ.prod μ'` is `μ̂.prod μ̂'` under
   `PontryaginDual.prodEquiv`.
+
+(Jakobsen 2017, §3, p. 8, for the normalization of the dual measure by inversion and the
+Plancherel theorem for it.)
 
 **Checks.**
 
@@ -1283,9 +1334,9 @@ Let `(μ_G, μ_H, μ_(G/H))` be compatible, and let `ν` be the Haar measure on 
 corresponds to the dual of `μ_(G/H)` under `PontryaginDual.quotientEquivAnnihilator H` (§1.3).
 Prove:
 
-- **Transform of the fibre integral.** For `f ∈ L¹(μ_G)` and `χ ∈ H^⊥`, with `χ̄` the character
-  of `G ⧸ H` induced by `χ`: the Fourier transform of `f^H` at `χ̄`, for `μ_(G/H)`, is `f̂(χ)`.
-  This is §4.1 applied to `f · χ`.
+- **Transform of the fibre integral** (`fourierTransform_fibreIntegral`). For `f ∈ L¹(μ_G)` and
+  `χ ∈ H^⊥`, with `χ̄` the character of `G ⧸ H` induced by `χ`: the Fourier transform of `f^H` at
+  `χ̄`, for `μ_(G/H)`, is `f̂(χ)`. This is §4.1 applied to `f · χ`.
 - **Poisson summation, almost everywhere.** `poisson_summation_ae`: if `f ∈ L¹(μ_G)` and the
   restriction of `f̂` to `H^⊥` is `ν`-integrable, then for `μ_(G/H)`-almost every coset `xH`
 
@@ -1381,10 +1432,9 @@ measure on `H` the *covolume* is the total mass `c` of the compatible measure on
 ```
 
 Prove this form with its hypotheses: `f ∈ L¹(μ_G)`, `Σ_χ |f̂(χ)| < ∞` over `H^⊥`, absolute
-convergence of the left side for every `x`, and continuity of the left side in `x`. Prove
-that for countable `H` and second countable `G` the compatible measure on `G ⧸ H` satisfies
-Mathlib's `MeasureTheory.QuotientMeasureEqMeasurePreimage`, and that `H` is then a uniform
-lattice in the sense of Tau Ceti's `Subgroup.IsUniformLattice`.
+convergence of the left side for every `x`, and continuity of the left side in `x`
+(`poisson_summation_lattice`). Prove that for countable `H` and second countable `G` the
+compatible measure on `G ⧸ H` satisfies Mathlib's `MeasureTheory.QuotientMeasureEqMeasurePreimage`.
 
 The following existing statements are instances. Each is compared with §4.3 once, by proving
 that the measures and characters of the instance are those of §4.3; none is restated or
@@ -1400,18 +1450,20 @@ reproved.
 - **Adeles.** AnalyticNumberTheoryPartII §5.3h: `G = V_𝔸`, `H = V`, the self-duality
   `y ↦ ψ(B(·, y))`, the self-dual measure, for which `c = 1` and `H^⊥ = V`.
 
+(Jakobsen 2017, Remark 5.10, pp. 32–33, for the form with the factor `c⁻¹`.)
+
 **Checks.**
 
 - `G = ℝ`, `H = aℤ` with `a > 0`: `c = a`, `H^⊥ = (2π/a)ℤ`, and for `f(x) = e^(−πx²)` at
   `x = 0`: `Σ_n e^(−πa²n²) = a⁻¹ Σ_k e^(−πk²/a²)`, the theta functional equation.
-- `G = ℤ/2`, `H = G` with counting measures: `c = 1/2` for the measure on `G` of total mass `1`,
-  as in HilbertModules/HeisenbergImprimitivity §2.3's check, and `c = 1` for counting measure on
-  `G`.
+- `G = ℤ/2`, `H = G` with counting measure on `H`: `c = 1/2` when `G` carries the measure of
+  total mass `1` (each point of mass `1/2`, as for the phase measure in
+  HilbertModules/HeisenbergImprimitivity §2.3's check), and `c = 1` for counting measure on `G`.
 - `G = ℤ`, `H = nℤ`: `c = n`, `H^⊥` is the group of `n`-th roots of unity, and the formula is
   `Σ_k f(x + nk) = n⁻¹ Σ_(ζⁿ=1) f̂(ζ) ζ^(−x)`.
 
 *Needs:* §§4.1–4.4; HilbertModules/HeisenbergImprimitivity §2.3; AnalyticNumberTheoryPartII
-§5.3h; Tau Ceti `SchwartzMap.tsum_eq_tsum_dual_fourier`, `Subgroup.IsUniformLattice`; Mathlib
+§5.3h; Tau Ceti `SchwartzMap.tsum_eq_tsum_dual_fourier`; Mathlib
 `MeasureTheory.QuotientMeasureEqMeasurePreimage`, `ZLattice.covolume`.
 
 ## Downstream consumers
@@ -1425,23 +1477,23 @@ reproved.
 - OperatorKTheory compares annihilators in discrete abelian groups; §1.2 is the general
   statement.
 - Bruhat's definition of the Schwartz–Bruhat functions on an arbitrary LCA group is by the pairs
-  `(Γ, N)` of §2.7.
+  `(Γ, N)` of §2.7 (Bruhat 1961, §9, pp. 60–61).
 
 ## Scope and ownership
 
-**Owned here.** Compactly generated groups, compact elements, Weil's lemma and monothetic
-groups, the additions to the theory of groups with no small subgroups, closed subgroups of
+**Owned here.** Compactly generated groups, compact elements, Weil's lemma and monothetic groups,
+groups with no small subgroups and the absence of small subgroups in Lie groups, closed subgroups of
 `ℝ^n`, the splitting lemmas and the discrete free cocompact subgroup (Layer 0). Annihilators, the
 dual of a quotient and of a closed subgroup, extension of characters, the compact–open and
-compact–discrete correspondences, duality of strict homomorphisms and exact sequences, the duals
-of finite products, directed unions and projective limits, and the countability dictionary
-(Layer 1). The principal structure theorem, injectivity and projectivity, the decomposition
-`ℝ^a × G₁`, the classification of groups with no small subgroups and of elementary groups,
-closed subgroups and quotients of compactly generated groups, and approximation by elementary
-groups (Layer 2). The dictionary for connectedness, compact elements, torsion and divisibility,
-and compact monothetic groups (Layer 3). Weil's formula for closed subgroups of LCA groups
-without countability, the predicate for dual measures and its API, the Poisson summation
-formula for a closed subgroup and the compatibility of dual measures (Layer 4).
+compact–discrete correspondences, duality of strict homomorphisms and exact sequences, the duals of
+finite products, directed unions and projective limits, and the countability dictionary (Layer 1).
+The principal structure theorem, injectivity and projectivity, the decomposition `ℝ^a × G₁`, the
+classification of groups with no small subgroups and of elementary groups, closed subgroups and
+quotients of compactly generated groups, and approximation by elementary groups (Layer 2). The
+dictionary for connectedness, compact elements, torsion and divisibility, and compact monothetic
+groups (Layer 3). Weil's formula for closed subgroups of LCA groups without countability, the
+predicate for dual measures and its API, the Poisson summation formula for a closed subgroup and the
+compatibility of dual measures (Layer 4).
 
 **Owned elsewhere.** The duality theorem, point separation, Fourier inversion, the Plancherel
 theorem and the dual Haar measure are VonNeumannAlgebras Layer 11's. The correspondence between
@@ -1456,9 +1508,9 @@ Character duality for the groups of bounded exponent of arithmetic duality is
 ArithmeticGaloisDuality's. Schwartz–Bruhat functions on elementary groups and Poisson summation
 for lattices in them are HilbertModules/HeisenbergImprimitivity §§2.1–2.3's. The Peter–Weyl
 theorem is RepresentationTheory/CompactGroups Layer 5's; it is not used here, point separation
-for compact abelian groups being a case of Layer 11's. The definition of
-`TauCeti.HasNoSmallSubgroups` and the equivalence with Lie group structures for compact groups
-are in the Tau Ceti library.
+for compact abelian groups being a case of Layer 11's. The exponential of a Lie group and its
+local invertibility, used in §0.4, are Tau Ceti's. The elementary criteria for strict maps and
+the closedness of the quotient map by a compact subgroup are Mathlib's (§0.1).
 
 **Not in this roadmap.** Schwartz–Bruhat spaces and distributions on LCA groups. The Bohr
 compactification, almost periodic functions and the duality between the discrete and the Bohr
@@ -1487,11 +1539,14 @@ about one particular arithmetic group is not.
   `ContinuousMulEquiv`; `ContinuousMonoidHom.locallyCompactSpace_of_hasBasis`.
 - `Circle`, `Circle.exp`, `Circle.centeredArc`,
   `Circle.eq_one_of_forall_pow_mem_centeredArc_pi_div_two`, `UnitAddCircle`.
-- `Topology.IsStrictMap`, `MonoidHom.isStrictMap_iff_isEmbedding_kerLift`,
+- `Topology.IsStrictMap`, `Topology.isEmbedding_iff_isStrictMap_injective`,
+  `Topology.isQuotientMap_iff_isStrictMap_surjective`, `IsClosedMap.isStrictMap`,
+  `Continuous.isClosedMap`, `MonoidHom.isStrictMap_iff_isOpenQuotientMap_rangeRestrict`,
+  `MonoidHom.isOpenQuotientMap_of_isQuotientMap`, `MonoidHom.isStrictMap_iff_isEmbedding_kerLift`,
   `MonoidHom.isStrictMap_iff_isHomeomorph_quotientKerEquivRange`, `MonoidHom.isStrictMap_prodMap`,
-  `TopologicalGroup.IsSES`, `Function.MulExact`, `MonoidHom.isOpenMap_of_sigmaCompact`,
-  `IsOpenQuotientMap`, `QuotientGroup.isOpenQuotientMap_mk`, `IsProperMap`,
-  `isProperMap_iff_isClosedMap_and_compact_fibers`, `Topology.IsClosedEmbedding`.
+  `QuotientGroup.isClosedMap_coe`, `TopologicalGroup.IsSES`, `Function.MulExact`,
+  `MonoidHom.isOpenMap_of_sigmaCompact`, `IsOpenQuotientMap`, `QuotientGroup.isOpenQuotientMap_mk`,
+  `IsProperMap`, `isProperMap_iff_isClosedMap_and_compact_fibers`, `Topology.IsClosedEmbedding`.
 - `Subgroup.closure`, `Subgroup.zpowers`, `Subgroup.topologicalClosure`,
   `Subgroup.connectedComponentOfOne`, `OpenSubgroup`, `Group.FG`, `CommGroup.torsion`,
   `IsMulTorsionFree`, `connectedComponent_eq_iInter_isClopen`,
@@ -1506,21 +1561,21 @@ about one particular arithmetic group is not.
   `MeasureTheory.Measure.isMulLeftInvariant_eq_smul_of_regular`, `MeasureTheory.Measure.prod`,
   `MeasureTheory.QuotientMeasureEqMeasurePreimage`, `RealRMK.integral_rieszMeasure`,
   `QuotientGroup.measurableSpace`, `QuotientGroup.borelSpace`.
-- `LieGroup`, `ChartedSpace`, `Real.log`.
+- `LieGroup`, `ChartedSpace`, `BoundarylessManifold`, `NormedSpace`, `Real.log`.
 
 ### From Tau Ceti
 
-- `TauCeti.circleEquivPontryaginDualInt` (`TauCeti/Topology/Algebra/PontryaginDual.lean`),
-  `TauCeti.fourierPontryaginDualEquiv` (`TauCeti/Analysis/Fourier/AddCircle.lean`),
-  `TauCeti.finiteProductCircleCharacters` (`TauCeti/Analysis/Fourier/Pontryagin/Torus.lean`).
-- `TauCeti.HasNoSmallSubgroups`, `TauCeti.HasNoSmallSubgroups.subgroup`,
-  `TauCeti.hasNoSmallSubgroups_prod_iff`, `TauCeti.hasNoSmallSubgroups_of_discreteTopology`,
-  `TauCeti.hasNoSmallAddSubgroups_of_normedAddCommGroup`
-  (`TauCeti/Topology/Algebra/Group/NoSmallSubgroups.lean`);
-  `TauCeti.Lie.hasNoSmallSubgroups_of_lieGroup` (`TauCeti/Geometry/Lie/NoSmallSubgroups.lean`);
-  `TauCeti.Lie.tfae_hasNoSmallSubgroups_compact` (`TauCeti/Geometry/Lie/CompactUnitary.lean`).
-- `SchwartzMap.tsum_eq_tsum_dual_fourier` (`TauCeti/Analysis/Fourier/PoissonSummation.lean`);
-  `Subgroup.IsUniformLattice` (`TauCeti/MeasureTheory/Group/Lattice.lean`).
+- `TauCeti.circleEquivPontryaginDualInt` (`TauCeti/Topology/Algebra/PontryaginDual.lean`) and
+  `TauCeti.fourierPontryaginDualEquiv` (`TauCeti/Analysis/Fourier/AddCircle.lean`): the duals of
+  `ℤ` and of the circle, in the multiplicative convention used here.
+- `lieExp` and `lieExp_nsmul` (`TauCeti/Geometry/Lie/Exponential/Basic.lean`) and
+  `isLocalDiffeomorphAt_lieExp_zero` (`TauCeti/Geometry/Lie/Exponential/LocalInverse.lean`): the
+  exponential of a finite-dimensional Hausdorff real Lie group without boundary, the identity
+  `lieExp (m • X) = (lieExp X)^m`, and that it is a smooth local diffeomorphism at `0`; consumed
+  by §0.4.
+- `SchwartzMap.tsum_eq_tsum_dual_fourier` (`TauCeti/Analysis/Fourier/PoissonSummation.lean`):
+  Poisson summation over a full lattice of a finite-dimensional real inner product space,
+  compared in §4.5.
 
 ### From TauCetiRoadmap.VonNeumannAlgebras
 
@@ -1574,6 +1629,8 @@ on every LCA group; §2.4 identifies that roadmap's class of groups as the case 
 - G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC Press, 2016, Ch. 4.
 - E. Hewitt and K. A. Ross, *Abstract Harmonic Analysis I*, 2nd ed., Springer, 1979, §§5, 9,
   23–25; *Abstract Harmonic Analysis II*, Springer, 1970, §31.
+- M. S. Jakobsen, « On a (no longer) new Segal algebra: a review of the Feichtinger algebra »,
+  arXiv:1608.04566v2, 2017.
 - E. R. van Kampen, « Locally bicompact abelian groups and their character groups », *Ann. of
   Math.* (2) 36 (1935), 448–463.
 - S. A. Morris, *Pontryagin Duality and the Structure of Locally Compact Abelian Groups*, London
@@ -1584,6 +1641,8 @@ on every LCA group; §2.4 identifies that roadmap's class of groups as the case 
 - H. Reiter and J. D. Stegeman, *Classical Harmonic Analysis and Locally Compact Groups*, 2nd
   ed., Oxford University Press, 2000, Ch. 3 and 5.
 - W. Rudin, *Fourier Analysis on Groups*, Interscience, 1962, Ch. 2.
+- T. Tao, *Hilbert's fifth problem and related topics*, draft of 2012 on the author's page,
+  §1.5.
 - A. Weil, *L'intégration dans les groupes topologiques et ses applications*, 2e éd., Hermann,
   1953; « Sur certains groupes d'opérateurs unitaires », *Acta Math.* 111 (1964), 143–211;
   *Basic Number Theory*, 3rd ed., Springer, 1974, Ch. VII §3.
