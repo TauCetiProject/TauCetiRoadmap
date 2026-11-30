@@ -467,8 +467,8 @@ Fubini–Tonelli, `TendstoUniformly` and `IsOpenPosMeasure`.
   - the law of `y` has density `∫ ρ(y - G u) dμ₀(u)`;
   - `y ↦ μʸ(A)` is measurable, and the joint law of `(u, y)` gives `A × B` the mass
     `∫_B μʸ(A) d(law of y)`: the posterior kernel disintegrates the joint law, so it is a version
-    of the conditional law of `u` given `y`, equal almost everywhere to Mathlib's
-    `condDistrib` and `posterior`.
+    of the conditional law of `u` given `y`; when `X` is a nonempty standard Borel space it
+    equals Mathlib's `condDistrib` and `posterior` almost everywhere.
 
   [St, Theorem 6.31, p. 544]; [Su, Theorem 6.6 and Lemma 6.7, p. 100]. Stuart and Sullivan assume
   a continuous `G` on a separable Banach space and a noise density with support `ℝ^q`, and assert
@@ -477,9 +477,9 @@ Fubini–Tonelli, `TendstoUniformly` and `IsOpenPosMeasure`.
   everywhere, because `Z(y) / c(y)` is the density of the law of `y`: with prior density
   proportional to `|u|^{-1/2}` near `0` and `ρ(z) ∝ |z|^{-1/2} e^{-|z|}` for `z ≠ 0`, with any
   positive value at `0`, `Z(0) ∝ ∫ |u|⁻¹ du`, which is `∞`. Route: Tonelli and translation
-  invariance of Lebesgue measure, and on the null set where `Z = ∞` nothing needs to hold;
-  Mathlib's
-  `condDistrib_ae_eq_of_measure_eq_compProd` identifies the version.
+  invariance of Lebesgue measure, and on the null set where `Z = ∞` nothing needs to hold; for
+  a nonempty standard Borel `X` (the setting in which Mathlib declares `condDistrib` and
+  `posterior`), `condDistrib_ae_eq_of_measure_eq_compProd` identifies the version.
 - **Gaussian noise** (`bayes_gaussianNoise`). For `η ∼ N(0, Γ)` with `Γ` positive definite and
   `Φ(u; y) = ½ ⟪y - G u, Γ⁻¹ (y - G u)⟫` (`gaussianPotential`), `0 < Z(y) ≤ 1`, the posterior is a
   probability measure for every `y`, and it disintegrates the joint law [St, (2.26), p. 471, and
@@ -789,7 +789,9 @@ are not.
   with `V ∘L A = T`, the elementary direction of Douglas's lemma (1.2).
 - **Operator ideals:** `ContinuousLinearMap.singularValue`, `ContinuousLinearMap.nuclearENorm` with
   `nuclearENorm_ne_top_iff_summable` (TauCeti/Analysis/OperatorIdeal/Nuclear/Basic.lean);
-  `ContinuousLinearMap.hilbertSchmidtEnergy` and `isCompactOperator_of_hilbertSchmidtEnergy_ne_top`
+  `ContinuousLinearMap.hilbertSchmidtEnergy`
+  (TauCeti/Analysis/InnerProductSpace/HilbertSchmidt/Basic.lean) and
+  `isCompactOperator_of_hilbertSchmidtEnergy_ne_top`
   (TauCeti/Analysis/InnerProductSpace/HilbertSchmidt/Columns.lean).
 - **Spectral theorem:** `exists_hilbertBasis_forall_hasEigenvector`
   (TauCeti/Analysis/InnerProductSpace/Spectrum.lean): a compact self-adjoint operator has a

@@ -136,33 +136,33 @@ Stuart's Lemma 6.10. -/
 def sqrtRange (C : H →L[ℝ] H) : Submodule ℝ H :=
   LinearMap.range ((cfc Real.sqrt C : H →L[ℝ] H) : H →ₗ[ℝ] H)
 
-/-- Mathlib: the uncentred covariance operator is positive, with
+/-! Mathlib: the uncentred covariance operator is positive, with
 `⟪covarianceOperator μ x, y⟫ = ∫ ⟪x, z⟫ ⟪y, z⟫ dμ(z)` for `μ` with a finite second moment. -/
-example := @ProbabilityTheory.isPositive_covarianceOperator
-example := @ProbabilityTheory.covarianceOperator_inner
+#check @ProbabilityTheory.isPositive_covarianceOperator
+#check @ProbabilityTheory.covarianceOperator_inner
 
-/-- Mathlib: Fernique's theorem, `x ↦ exp (α ‖x‖²)` is integrable for some `α > 0` under a
+/-! Mathlib: Fernique's theorem, `x ↦ exp (α ‖x‖²)` is integrable for some `α > 0` under a
 Gaussian measure on a separable Banach space. -/
-example := @ProbabilityTheory.IsGaussian.exists_integrable_exp_sq
+#check @ProbabilityTheory.IsGaussian.exists_integrable_exp_sq
 
-/-- Mathlib: two Gaussian measures on a Hilbert space with the same mean and the same covariance
+/-! Mathlib: two Gaussian measures on a Hilbert space with the same mean and the same covariance
 form `covarianceBilin` are equal. -/
-example := @ProbabilityTheory.IsGaussian.ext
+#check @ProbabilityTheory.IsGaussian.ext
 
-/-- Tau Ceti: the nuclear norm is finite exactly for the trace-class operators; finite
+/-! Tau Ceti: the nuclear norm is finite exactly for the trace-class operators; finite
 Hilbert–Schmidt energy implies compactness; a compact self-adjoint operator has a Hilbert basis of
 eigenvectors. -/
-example := @ContinuousLinearMap.nuclearENorm_ne_top_iff_summable
-example := @ContinuousLinearMap.isCompactOperator_of_hilbertSchmidtEnergy_ne_top
-example := @ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector
+#check @ContinuousLinearMap.nuclearENorm_ne_top_iff_summable
+#check @ContinuousLinearMap.isCompactOperator_of_hilbertSchmidtEnergy_ne_top
+#check @ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector
 
-/-- Mathlib and Tau Ceti carriers: the continuous functional calculus of self-adjoint operators,
+/-! Mathlib and Tau Ceti carriers: the continuous functional calculus of self-adjoint operators,
 approximation numbers, Hilbert–Schmidt energy, and the measure constructions of Layers 1–3. -/
 example : ContinuousFunctionalCalculus ℝ (H →L[ℝ] H) IsSelfAdjoint := inferInstance
-example := @ContinuousLinearMap.singularValue
-example := @ContinuousLinearMap.hilbertSchmidtEnergy
-example := @MeasureTheory.Measure.prod
-example := @MeasureTheory.Measure.withDensity
+#check @ContinuousLinearMap.singularValue
+#check @ContinuousLinearMap.hilbertSchmidtEnergy
+#check @MeasureTheory.Measure.prod
+#check @MeasureTheory.Measure.withDensity
 
 /-- **The square root of a covariance is Hilbert–Schmidt** (1.1): for a positive trace-class
 `C`, the Hilbert–Schmidt energy of `C^{1/2}` in every Hilbert basis is the trace norm of `C`,
@@ -174,12 +174,12 @@ theorem sqrt_hilbertSchmidt (C : H →L[ℝ] H) (hC : (C : H →ₗ[ℝ] H).IsPo
       IsCompactOperator (cfc Real.sqrt C : H →L[ℝ] H) := by
   sorry
 
-/-- Tau Ceti: under `‖T x‖ ≤ C ‖A x‖`, the canonical factor `V = T.factorThru A` has
+/-! Tau Ceti: under `‖T x‖ ≤ C ‖A x‖`, the canonical factor `V = T.factorThru A` has
 `V ∘L A = T`, the elementary direction of Douglas's lemma. Mathlib: the closed graph theorem and
 the product of an arbitrary family of probability measures. -/
-example := @ContinuousLinearMap.factorThru_comp
-example := @LinearMap.continuous_of_isClosed_graph
-example := @MeasureTheory.Measure.infinitePi
+#check @ContinuousLinearMap.factorThru_comp
+#check @LinearMap.continuous_of_isClosed_graph
+#check @MeasureTheory.Measure.infinitePi
 
 /-- **Douglas's lemma** (1.2). For bounded operators `A : H₁ → H` and `B : H₂ → H` between
 Hilbert spaces, the inclusion of the range of `A` in that of `B` is equivalent to a bound
@@ -287,9 +287,9 @@ theorem karhunenLoeve_truncation (P : Measure Ω) [IsProbabilityMeasure P] (u : 
         ∑ j ∈ S, (if 0 < lam j then ⟪u ω - ∫ ω', u ω' ∂P, φ j⟫ • φ j else 0)‖ ^ 2 ∂P) := by
   sorry
 
-/-- Mathlib: uncorrelated jointly Gaussian real variables indexed by a finite type are
+/-! Mathlib: uncorrelated jointly Gaussian real variables indexed by a finite type are
 independent. -/
-example := @ProbabilityTheory.HasGaussianLaw.iIndepFun_of_covariance_eq_zero
+#check @ProbabilityTheory.HasGaussianLaw.iIndepFun_of_covariance_eq_zero
 
 /-- **Gaussian coefficients** (2.1): if the law of `u` is Gaussian, the normalized coefficients
 `ξⱼ = ⟪u - m, φⱼ⟫ / √λⱼ`, over the indices with `λⱼ > 0`, are independent standard normal. -/
@@ -398,15 +398,15 @@ def gaussianPotential {κ : Type*} [Fintype κ] [DecidableEq κ] (Γ : Matrix κ
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- Mathlib: the posterior kernel `κ†μ` of a kernel and a prior, its density with respect to the
+/-! Mathlib: the posterior kernel `κ†μ` of a kernel and a prior, its density with respect to the
 prior, and the characterization of a conditional law by disintegration. -/
-example := @ProbabilityTheory.posterior
-example := @ProbabilityTheory.posterior_eq_withDensity
-example := @ProbabilityTheory.condDistrib_ae_eq_of_measure_eq_compProd
+#check @ProbabilityTheory.posterior
+#check @ProbabilityTheory.posterior_eq_withDensity
+#check @ProbabilityTheory.condDistrib_ae_eq_of_measure_eq_compProd
 
-/-- Tau Ceti: a nondegenerate multivariate Gaussian law is Lebesgue measure with the Gaussian
+/-! Tau Ceti: a nondegenerate multivariate Gaussian law is Lebesgue measure with the Gaussian
 density `multivariateGaussianPDF`. -/
-example := @TauCeti.Probability.multivariateGaussian_eq_withDensity
+#check @TauCeti.Probability.multivariateGaussian_eq_withDensity
 
 /-- **Bayes' theorem for additive noise** (3.2). Let `y = G(u) + η` with `u ∼ μ₀` and `η`
 independent of `u` with Lebesgue probability density `ρ`, and let
