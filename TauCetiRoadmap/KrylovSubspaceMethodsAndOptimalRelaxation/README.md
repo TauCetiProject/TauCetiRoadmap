@@ -69,8 +69,9 @@ recurrence of KrylovMethodsAndOrthogonalPolynomials §3.2 by a change of variabl
 The dependencies inside the layers: §1.2 uses §1.1; §1.3 uses §§1.1–1.2; §1.4 uses §§1.1–1.2
 and DenseEigenvalueAlgorithms §§6.1–6.2; §1.5 uses §1.1 and KrylovMethodsAndOrthogonalPolynomials
 §§2.1, 5.1; §2.2 uses §2.1 and DenseEigenvalueAlgorithms §§5.2, 6.2–6.3; §3.2 uses
-RegularSplittingsAndMMatrices §§1.1, 1.3, 2.1, 2.3; §4.2 uses §4.1; §4.3 uses §4.2 and
-IterativeMethodsForLinearSystems §2.3; §4.4 uses §4.3; §5.1 uses §§1.1–1.2; §§5.2–5.4 use
+RegularSplittingsAndMMatrices §§1.1, 1.3, 2.1, 2.3; §4.2 uses §4.1 and
+IterativeMethodsForLinearSystems §2.1; §4.3 uses §4.2; §4.4 uses §4.3 and
+IterativeMethodsForLinearSystems §2.3; §5.1 uses §§1.1–1.2; §§5.2–5.4 use
 IterativeMethodsForLinearSystems §5.1; §6.2 uses §6.1 and KrylovMethodsAndOrthogonalPolynomials
 §3.2; §6.3 uses §6.1 and IterativeMethodsForLinearSystems §4.5.
 
@@ -86,7 +87,8 @@ Layer 1), and the Krylov carriers are those of IterativeMethodsForLinearSystems 
   enters, the index type is `Fin n`, and statements needing a first index are written for order
   `n + 1`. Over `ℝ`, `unitary` is the orthogonal group, so one statement over `𝕜` covers both
   cases. Layers 3 and 4 work with real matrices (Layer 3) and complex matrices (Layer 4), with
-  the index order of `ι` defining the strictly lower and upper parts.
+  the index order of `ι` defining the strictly lower and upper parts. §§5.2–5.4 are stated for
+  complex matrices; §5.1 and Layer 6 work over `𝕜`.
 - **Norms.** The Euclidean norm of a vector is `energyNorm 1 v`, and the energy norm of a
   Hermitian positive definite `A` is `energyNorm A v`, both copied from
   IterativeMethodsForLinearSystems §3.4; Mathlib's norm on `ι → 𝕜` is the sup norm and is not
@@ -152,13 +154,13 @@ block is `lanczosMatrix A b m = H_m`.
 
 - **Hessenberg form** (`lanczosMatrix_isUpperHessenberg`). For every `A`, `b` and `m`, `H_m` is
   upper Hessenberg with real nonnegative subdiagonal entries, positive when `dim K_m(A, b) = m`
-  [TB, (33.9), p. 254, and (33.12), p. 255; SaI, Proposition 6.5]. Route: `A q_j` lies in
+  [TB, (33.9), p. 254, and (33.12), p. 255; SaI, Proposition 6.5, p. 161]. Route: `A q_j` lies in
   `K_{j+2}(A, b)`, the span of `q₀, …, q_{j+1}`, and `⟨q_{j+1}, A q_j⟩` is the ratio of the
   diagonal entries `(j + 1, j + 1)` and `(j, j)` of `R` in §1.1.
 - **The Arnoldi relation** (`arnoldi_relation`). For every `A`, `b` and `m`,
   `A Q_m = Q_{m+1} H̲_m`; the entries of `H̲_m` more than one below the diagonal vanish; and if
   `K_{m+1}(A, b) = K_m(A, b)` then `A Q_m = Q_m H_m` [TB, (33.3), p. 252, = (33.13), p. 255;
-  SaI, (6.4)–(6.6)]. Route: `A q_j` lies in the span of `q₀, …, q_{j+1}`, and the
+  SaI, (6.6)–(6.7), p. 161]. Route: `A q_j` lies in the span of `q₀, …, q_{j+1}`, and the
   coefficients of its expansion are the inner products, with zero columns contributing nothing.
 - **Ritz values at an invariant space** (`spectrum_lanczosMatrix_subset`). If `dim K_m(A, b) = m`
   and `K_{m+1}(A, b) = K_m(A, b)`, every eigenvalue of `H_m` is an eigenvalue of `A`. Route:
@@ -184,9 +186,9 @@ block is `lanczosMatrix A b m = H_m`.
   polynomial `χ` of `H_m` satisfies the Galerkin condition `χ(A) b ⊥ K_m(A, b)`, and it is the
   unique monic polynomial of degree `m` minimising `‖p(A) b‖` [TB, Theorem 34.1, p. 259; SaE,
   Theorem 6.1, p. 127]. Route: the monic polynomials of degree `m` give `p(A) b ∈ A^m b + K_m`,
-  so the minimiser is the one with `p(A) b ⊥ K_m`; by the Arnoldi relation Q_mᴴ χ(A) b is the
-  first column of `χ(H_m)`, which vanishes by Cayley–Hamilton; uniqueness uses that
-  `b, …, A^{m−1} b` are independent.
+  so the minimiser is the one with `p(A) b ⊥ K_m`; by the Arnoldi relation
+  `Q_mᴴ p(A) b = ‖b‖ p(H_m) e₀` for `deg p ≤ m`, and `χ(H_m) = 0` by Cayley–Hamilton;
+  uniqueness uses that `b, …, A^{m−1} b` are independent.
 
 **Checks.**
 - The example `A = [[1, 2, 3], [0, 1, 4], [5, 6, 0]]`, `b = e₀` of §1.2: for `m = 1, 2, 3` the
@@ -348,7 +350,7 @@ entrywise; regular splittings (`N ≥ 0`) are weak regular.
   an M-matrix and let `M` agree with `A` on the diagonal and, off the diagonal, either agree with
   `A` or vanish. Then `M` is invertible with `M⁻¹ ≥ 0`, `N = M − A ≥ 0`, so `A = M − N` is a
   regular splitting, and `ρ(M⁻¹ N) < 1` [V, Theorem 3.25, p. 91, and Theorem 3.29, p. 96; SaI,
-  Theorem 1.18]. The block Jacobi and block Gauss–Seidel splittings, and the pointwise
+  Theorem 1.33, p. 31]. The block Jacobi and block Gauss–Seidel splittings, and the pointwise
   Jacobi and Gauss–Seidel splittings, are of this form. Route: with `C = A⁻¹`,
   `a_ii c_ii = 1 − Σ_{k ≠ i} a_ik c_ki ≥ 1`, so the diagonal `D` of `A` is positive. Write
   `A = D − B` and `M = D − B'` with `0 ≤ B' ≤ B`. RegularSplittingsAndMMatrices §2.3 gives
@@ -402,8 +404,9 @@ Laurent polynomials in `z`.
   nonzero diagonal and real `ω ≠ 0`, the spectrum of the Jacobi matrix B_J is symmetric about
   `0`, and a nonzero `λ` is an eigenvalue of the SOR matrix `L_ω` exactly when
   `(λ + ω − 1)² = λ ω² μ²` for an eigenvalue `μ` of B_J [Ha, (4.29b), p. 82, in the proof of
-  Theorem 4.27]. Route: `det(λ D + ω λ L + ω U − (1 − ω) λ D)`
-  factorizes by consistent ordering with `z = √λ`.
+  Theorem 4.27]. Route: `λ` is an eigenvalue of `L_ω` exactly when
+  `det(λ D + ω λ L + ω U − (1 − ω) D) = 0`, and this determinant factorizes by consistent
+  ordering with `z = √λ`.
 
 **Checks.**
 - The example of §4.1 with `ω = 1.3`: B_J has eigenvalues `±0.4045, ±0.1545` (`±cos(π/5)/2` and
@@ -412,7 +415,7 @@ Laurent polynomials in `z`.
 - Negative control: for `[[4, 1, 1], [1, 4, 1], [1, 1, 4]]`, `ρ(L₁) = 0.125`, while the relation
   at `ω = 1` would give `ρ(L₁) = β² = 0.25`.
 
-*Needs:* §4.1; IterativeMethodsForLinearSystems §2.3 (`jacobiMatrix`, `sorMatrix`).
+*Needs:* §4.1; IterativeMethodsForLinearSystems §2.1 (`jacobiMatrix`, `sorMatrix`).
 
 ### 4.3 Young's formula
 
@@ -433,7 +436,7 @@ Laurent polynomials in `z`.
 - `β = 0` (a diagonal `A`): `ω_opt = 1`, and the formula reads `|1 − ω|`.
 - Negative control for real spectrum: `A = [[1, 1/2], [−1/2, 1]]` has B_J eigenvalues `±i/2`;
   the formula's `ω_opt − 1 = 0.0718`, but `ρ(L_{ω_opt}) = 0.418`, and the true minimum over `ω` is
-  `0.0565` near `ω = 0.94`.
+  `9 − 4√5 = 0.0557`, at `ω = 4√5 − 8 = 0.9443`.
 
 *Needs:* §4.2.
 
@@ -477,12 +480,13 @@ Laurent polynomials in `z`.
 ### 5.2 The bound for diagonalizable matrices
 
 - **Condition number of an eigenvector matrix**
-  (`IsGMRESIterate.energyNorm_one_residual_le_conditionNumber`). If `A = V diag(d) V⁻¹` with `V`
-  invertible and `p` has degree at most `k`, `p(0) = 1` and `|p(d i)| ≤ M` for every `i`, every
-  `k`-th GMRES iterate has residual at most `κ₂(V) M ‖r₀‖` [TB, Theorem 35.2 and (35.15)–(35.16),
-  p. 271; SaI, Proposition 6.15; G, (3.16), p. 54]. Route: IterativeMethodsForLinearSystems
-  §5.1 and `‖p(A)‖₂ ≤ ‖V‖₂ ‖diag(p(d))‖₂ ‖V⁻¹‖₂`; this extends IterativeMethodsForLinearSystems
-  §5.2, where `V` is unitary.
+  (`IsGMRESIterate.energyNorm_one_residual_le_conditionNumber`). If a complex matrix `A` is
+  `V diag(d) V⁻¹` with `V` invertible and `p` has degree at most `k`, `p(0) = 1` and
+  `|p(d i)| ≤ M` for every `i`, every `k`-th GMRES iterate has residual at most `κ₂(V) M ‖r₀‖`
+  [TB, Theorem 35.2 and (35.15)–(35.16), p. 271; SaI, Proposition 6.32, p. 216; G, (3.16),
+  p. 54]. Route: IterativeMethodsForLinearSystems §5.1 and
+  `‖p(A)‖₂ ≤ ‖V‖₂ ‖diag(p(d))‖₂ ‖V⁻¹‖₂`; this extends IterativeMethodsForLinearSystems §5.2,
+  where `V` is unitary.
 
 **Checks.**
 - `A = diag(1, 2)`, `b = (1, 1)`, `x₀ = 0`, `p = 1 − 2z/3`: `κ₂ = 1`, `M = 1/3`, and the first
@@ -496,13 +500,13 @@ Laurent polynomials in `z`.
 
 ### 5.3 The field-of-values bound
 
-- **Elman's bound** (`IsGMRESIterate.energyNorm_one_residual_le_of_fieldOfValues`). If
-  `|v* A v| ≥ ν > 0` for every unit vector `v`, then `A` is invertible, `ν ≤ ‖A‖₂` when the order
-  is positive, and every `k`-th GMRES iterate has residual at most
+- **Elman's bound** (`IsGMRESIterate.energyNorm_one_residual_le_of_fieldOfValues`). If a
+  complex matrix `A` has `|v* A v| ≥ ν > 0` for every unit vector `v`, then `A` is invertible,
+  `ν ≤ ‖A‖₂` when the order is positive, and every `k`-th GMRES iterate has residual at most
   `(1 − ν²/‖A‖₂²)^{k/2} ‖r₀‖` [G, Theorem 2.2.2 and (2.9), p. 31, for the one-step iteration
   Orthomin(1), whose residuals bound those of GMRES; LS, (5.7.15), p. 296, with the sharper
   factor `(1 − ν(A) ν(A⁻¹))^{k/2}`, `ν` the distance from `0` to the field of values, and
-  `ν(A⁻¹) ≥ ν(A)/‖A‖₂²`; SaI, Theorem 5.3, for a real `A` with positive definite symmetric
+  `ν(A⁻¹) ≥ ν(A)/‖A‖₂²`; SaI, Theorem 5.10, p. 145, for a real `A` with positive definite symmetric
   part]. Route: for every `r`,
   min_α ‖r − α A r‖² = ‖r‖² − |rᴴ A r|²/‖A r‖² ≤ (1 − ν²/‖A‖²) ‖r‖²; since `(1 − α z) p(z)` has
   value `1` at `0`, the polynomial optimality of IterativeMethodsForLinearSystems §5.1 bounds
@@ -527,7 +531,7 @@ Laurent polynomials in `z`.
   solves `A x = b`
   [LS, (5.7.22), p. 298, (5.7.23)–(5.7.24), p. 299, and Theorem 5.7.7, p. 300; G, p. 55].
   Route: take an orthonormal basis `w₀, …, w_{n−1}`, `b = Σ g_j w_j` with
-  g_j = √(f_j² − f_{j+1}²) and f_n = 0, and define `A` by `A b = w₀`, `A w_j = w_{j+1}` for
+  `g_j = √(f_j² − f_{j+1}²)` and `f_n = 0`, and define `A` by `A b = w₀`, `A w_j = w_{j+1}` for
   `j < n − 2` and the companion relation of `∏ (z − λ_j)` at the last step; then
   `A K_k(A, b) = span(w₀, …, w_{k−1})`, and the residual is the component of `b` on the rest.
 
@@ -549,10 +553,10 @@ energy norm of the error `x − A⁻¹ b` there.
 
 - **The preconditioned operator** (`inv_mul_isSelfAdjoint_inner`). For Hermitian `A` and positive
   definite `M`, `M⁻¹ A` is self-adjoint for `⟨x, y⟩_M = y* M x`, and positive when `A` is
-  positive definite [SaI, §9.2.1; Ha, (10.23), p. 242]. Route: `y* M M⁻¹ A x = y* A x`.
+  positive definite [SaI, §9.2.1, p. 277; Ha, (10.23), p. 242]. Route: `y* M M⁻¹ A x = y* A x`.
 - **Transformed conjugate gradients** (`isPCGIterate_iff_isCGIterate`). If `M = C Cᴴ` with `C`
   invertible, `x` is a `k`-th preconditioned iterate exactly when `Cᴴ x` is a `k`-th conjugate
-  gradient iterate for `(C⁻¹ A C⁻ᴴ) u = C⁻¹ b` from `Cᴴ x₀` [SaI, §9.2.1]. Route:
+  gradient iterate for `(C⁻¹ A C⁻ᴴ) u = C⁻¹ b` from `Cᴴ x₀` [SaI, §9.2.1, p. 278]. Route:
   `Cᴴ (M⁻¹ A)ʲ M⁻¹ r₀ = (C⁻¹ A C⁻ᴴ)ʲ C⁻¹ r₀`, and `‖Cᴴ e‖` in the energy norm of `C⁻¹ A C⁻ᴴ` is
   `‖e‖_A`; both hold for singular `A` as well, where both inverses are `0`.
 
@@ -574,12 +578,12 @@ energy norm of the error `x − A⁻¹ b` there.
 
 - **Change of variables** (`pcgIterate_eq_hsIterate`). If `M = C Cᴴ` with `C` invertible, the
   states map to those of the Hestenes–Stiefel recurrence for `C⁻¹ A C⁻ᴴ` and `C⁻¹ b` from
-  `Cᴴ x₀` under `(x, r, p) ↦ (Cᴴ x, C⁻¹ r, Cᴴ p)` [SaI, Algorithms 9.1–9.2]. Route:
+  `Cᴴ x₀` under `(x, r, p) ↦ (Cᴴ x, C⁻¹ r, Cᴴ p)` [SaI, Algorithms 9.1–9.2, pp. 277–278]. Route:
   induction on `k`, using `M⁻¹ = C⁻ᴴ C⁻¹`; the junk values at a zero denominator agree on both
   sides.
 - **The recurrence computes the minimisers** (`pcgIterate_spec`). For positive definite `A` and
   `M` and every `k`, `x_k` is a `k`-th preconditioned iterate and r_k = b − A x_k [SaI,
-  §9.2.1; Ha, (10.23), p. 242]. Route: the change of variables with `C` a Cholesky
+  §9.2.1, pp. 276–278; Ha, (10.23), p. 242]. Route: the change of variables with `C` a Cholesky
   factor of `M`, KrylovMethodsAndOrthogonalPolynomials §3.2 for the positive definite matrix
   `C⁻¹ A C⁻ᴴ`, and §6.1.
 
@@ -797,9 +801,9 @@ cited source, not the specification.
 - [QSS] A. Quarteroni, R. Sacco, F. Saleri, *Numerical Mathematics*, 2nd ed., Springer, 2007.
 - [SaE] Y. Saad, *Numerical Methods for Large Eigenvalue Problems*, revised ed., SIAM Classics in
   Applied Mathematics, 2011.
-- [SaI] Y. Saad, *Iterative Methods for Sparse Linear Systems*, 2nd ed., author's manuscript,
-  January 2000, cited by its theorem, algorithm and section numbers; its pages differ from the
-  printed SIAM edition of 2003 and are not cited.
+- [SaI] Y. Saad, *Iterative Methods for Sparse Linear Systems*, 2nd ed., SIAM, 2003; the
+  author's web page carries this edition, whose numbering differs from that of his earlier
+  manuscripts.
 - [SB] J. Stoer, R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002.
 - [TB] L. N. Trefethen, D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Lectures 26, 31, 33–35.
 - [V] R. S. Varga, *Matrix Iterative Analysis*, 2nd ed., Springer Series in Computational

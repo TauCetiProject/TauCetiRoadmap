@@ -505,9 +505,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 open scoped Matrix.Norms.L2Operator
 
-/-- 5.2: **the bound for diagonalizable matrices.** If `A = V diag(d) V⁻¹` and `p` has degree at
-most `k`, `p(0) = 1` and `|p(d i)| ≤ M` for every `i`, then every `k`-th GMRES iterate has
-residual at most `κ₂(V) M ‖r₀‖`. -/
+/-- 5.2: **the bound for diagonalizable matrices.** If a complex matrix `A` is `V diag(d) V⁻¹` with
+`V` invertible and `p` has degree at most `k`, `p(0) = 1` and `|p(d i)| ≤ M` for every `i`, then
+every `k`-th GMRES iterate has residual at most `κ₂(V) M ‖r₀‖`. -/
 theorem IsGMRESIterate.energyNorm_one_residual_le_conditionNumber {A V : Matrix ι ι ℂ}
     (hV : IsUnit V) {d : ι → ℂ} (hA : A = V * diagonal d * V⁻¹) {b x₀ x : ι → ℂ} {k : ℕ}
     (hx : IsGMRESIterate A b x₀ k x) {p : ℂ[X]} (hp : p.natDegree ≤ k) (hp0 : p.eval 0 = 1)
@@ -515,9 +515,9 @@ theorem IsGMRESIterate.energyNorm_one_residual_le_conditionNumber {A V : Matrix 
     energyNorm 1 (b - A *ᵥ x) ≤ TauCeti.conditionNumber V * M * energyNorm 1 (b - A *ᵥ x₀) := by
   sorry
 
-/-- 5.3: **the field-of-values bound.** If `|v* A v| ≥ ν > 0` for every unit vector `v`, then `A`
-is invertible, `ν ≤ ‖A‖₂`, and every `k`-th GMRES iterate has residual at most
-`(1 − ν²/‖A‖₂²)^(k/2) ‖r₀‖`. -/
+/-- 5.3: **the field-of-values bound.** If a complex matrix `A` has `|v* A v| ≥ ν > 0` for every
+unit vector `v`, then `A` is invertible, `ν ≤ ‖A‖₂` when the order is positive, and every `k`-th
+GMRES iterate has residual at most `(1 − ν²/‖A‖₂²)^(k/2) ‖r₀‖`. -/
 theorem IsGMRESIterate.energyNorm_one_residual_le_of_fieldOfValues {A : Matrix ι ι ℂ} {ν : ℝ}
     (hν : 0 < ν) (hW : ∀ v : ι → ℂ, energyNorm 1 v = 1 → ν ≤ ‖star v ⬝ᵥ (A *ᵥ v)‖) :
     IsUnit A ∧ (Nonempty ι → ν ≤ ‖A‖) ∧
