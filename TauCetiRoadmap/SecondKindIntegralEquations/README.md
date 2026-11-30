@@ -109,7 +109,7 @@ assumption.
 **Checks.**
 - On ℓ²(ℕ) the diagonal operator with entries 1/(n + 1) is compact and injective; its spectrum is
   {1/(n + 1)} ∪ {0}, and 0 is a spectral value that is not an eigenvalue.
-- The hypothesis of infinite dimension is needed in both headlines: on 𝕜² the identity is
+- The hypothesis of infinite dimension is needed in both statements: on 𝕜² the identity is
   compact, is bounded below with C = 1, and has spectrum {1}.
 
 *Needs:* Mathlib `isCompactOperator_id_iff_finiteDimensional`,
@@ -179,12 +179,16 @@ adjoint for the pairing (Kress Definitions 4.1 and 4.2, p. 45, and 4.5, p. 46).
 Route: Kress's proofs. The range of I − A is closed of finite codimension and I − A has index zero
 (`TauCeti.isFredholm_one_sub`, `ContinuousLinearMap.index_one_sub_eq_zero`). Choose a basis
 φ₁, …, φₘ of N(I − A) and a basis ψ₁, …, ψₙ of N(I − B). By nondegeneracy there are a₁, …, aₘ in
-Y (not in N(I − B)) with P(φᵢ, aₖ) = δᵢₖ and b₁, …, bₙ in X with P(bᵢ, ψₖ) = δᵢₖ (Kress
-Lemma 4.14, p. 52); the two nullspaces themselves can be orthogonal to each other. If the
-dimensions differed, adding the finite-rank operator built from the aᵢ and bᵢ to A would give a
-compact operator for which I − A′ is injective but not surjective, contradicting index zero.
-The range characterization follows by the same finite-rank modification. The pairing need not
-be continuous. Kress states these theorems for normed spaces; Beyond records that generality.
+Y, not necessarily in N(I − B), with P(φᵢ, aₖ) = δᵢₖ and b₁, …, bₙ in X with P(bᵢ, ψₖ) = δᵢₖ
+(Kress Lemma 4.14, p. 52); the two nullspaces themselves can be orthogonal to each other. The
+pairing need not be continuous, so φ ↦ P(φ, aᵢ) need not be bounded; compose with a continuous
+projection Q of X onto the finite-dimensional N(I − A). If m < n, the operator
+TQφ = Σ_(i≤m) P(Qφ, aᵢ) bᵢ is bounded of finite rank, so A − TQ is compact, and I − A + TQ is
+injective: if φ − Aφ + TQφ = 0, pairing with ψₖ gives P(Qφ, aₖ) = 0 for k ≤ m, so TQφ = 0,
+φ ∈ N(I − A), Qφ = φ and φ = 0. By index zero it is surjective, but pairing
+φ − Aφ + TQφ = b_(m+1) with ψ_(m+1) gives 0 = 1; the case m > n is symmetric. The range
+characterization follows by the same finite-rank modification. Kress states these theorems for
+normed spaces; Beyond records that generality.
 
 **Checks.**
 - On 𝕜ⁿ with the dot-product pairing, B is the transpose of A, and the first theorem is the
@@ -277,8 +281,8 @@ ball under the operators of the family has compact closure (Kress Definition 10.
 **Checks.**
 - In ℝ with A = a, S = s, the bound is (|1 − a| + |s|)/(|1 − a| − |s − a||s|). When a < 1 and
   max(a, 0) ≤ s < 1 it equals (1 − a + s)/((1 − s)(1 + s − a)) = 1/(1 − s), the exact value; at
-  a = 1/2, s = 3/5 one gets q = 0.12 and the bound 2.5. Outside that range it is only an upper
-  bound: at a = 0, s = −1/2 one gets q = 1/4, the bound 2 and the exact value 2/3.
+  a = 1/2, s = 3/5 one gets q = 0.12 and the bound 2.5. Outside that range it can be strictly
+  larger: at a = 0, s = −1/2 one gets q = 1/4, the bound 2 and the exact value 2/3.
 - Pointwise convergence alone is not enough: the sequence of the Check in §3.1 with A = 0 gives
   invertible I − Aₙ for no n, since 1 is an eigenvalue of each Aₙ.
 
