@@ -38,13 +38,17 @@ The four layers are built in order; each uses the previous ones.
 - **Boolean lattice.** Subsets of a finite type `α` are `Finset α` ordered by inclusion, graded by cardinality through Mathlib's `GradeMinOrder ℕ (Finset α)` (`grade ℕ s = #s`). The total rank is `Fintype.card α`.
 - **Antichains and chains.** Mathlib's `IsAntichain (· ≤ ·)` and `IsChain (· ≤ ·)` on the coercion of a `Finset` to a `Set`. For subsets, the relation is `(· ⊆ ·)`, matching `IsAntichain.sperner`.
 - **Middle level.** The middle level is grade `R / 2`, with natural-number division.
-- **Dedekind numbers.** `D(n)` is the number of monotone maps `Finset (Fin n) → Bool`, with `false < true`, counted by `Nat.card`. This agrees with the definitions of `M n` in the formal-conjectures file `FormalConjectures/Wikipedia/DedekindNumber.lean`. That file is cited, not imported.
+- **Dedekind numbers.** `D(n)` is the number of monotone maps `Finset (Fin n) → Bool`, with `false < true`, counted by `Nat.card`. This agrees in value with the definitions of `M n` in the formal-conjectures file `FormalConjectures/Wikipedia/DedekindNumber.lean`. That file is cited, not imported.
 
 ## Layer 1: symmetric chain decompositions of graded orders
 
 Throughout, `α` is a finite partial order with decidable equality and `[GradeOrder ℕ α]`, and `R : ℕ`.
 
-**1.1 Definition.** A finite partition `P : Finpartition (Finset.univ : Finset α)` is a *symmetric chain decomposition of total rank `R`* if every part `c ∈ P.parts` satisfies three conditions:
+### 1.1 Definition
+
+*Needs:* nothing earlier in this roadmap.
+
+A finite partition `P : Finpartition (Finset.univ : Finset α)` is a *symmetric chain decomposition of total rank `R`* if every part `c ∈ P.parts` satisfies three conditions:
 
 - `c` is a chain;
 - `c` is saturated: if `x < y` are elements of `c` with no element of `c` strictly between them, then `x ⋖ y`;
@@ -59,13 +63,25 @@ Basic API:
 
 *Check:* in `Finset (Fin 2)`, with total rank `2`, the parts `{∅, {0}, {0, 1}}` and `{{1}}` form a symmetric chain decomposition. The parts `{∅, {0}}` and `{{1}, {0, 1}}` are saturated chains, but they do not form one, since `0 + 1 ≠ 2`.
 
-**1.2 Sperner property.** If `α` has a symmetric chain decomposition of total rank `R`, then every antichain `s : Finset α` satisfies `#s ≤ #{x | grade ℕ x = R / 2}`. Moreover, the number of parts equals `#{x | grade ℕ x = R / 2}`.
+### 1.2 Sperner property
 
-**1.3 Symmetry and unimodality.** Under the same hypothesis, for `k ≤ R`, the levels `k` and `R − k` have the same number of elements. For `k ≤ l ≤ R / 2`, level `k` has at most as many elements as level `l`.
+*Needs:* 1.1.
 
-**1.4 Strong Sperner property.** Under the same hypothesis, let `k ≤ R + 1`, and let `s : Finset α` contain no chain of `k + 1` elements. Then
-`#s ≤ ∑ j ∈ Finset.Icc 1 k, #{x | grade ℕ x = (R + 1 - j) / 2}`.
-By 1.3, the right-hand side is the total size of the `k` largest levels.
+If `α` has a symmetric chain decomposition of total rank `R`, then every antichain `s : Finset α` satisfies `#s ≤ #{x : α | grade ℕ x = R / 2}`. Moreover, the number of parts equals `#{x : α | grade ℕ x = R / 2}`.
+
+### 1.3 Symmetry and unimodality
+
+*Needs:* 1.1.
+
+Under the same hypothesis, for `k ≤ R`, the levels `k` and `R − k` have the same number of elements. For `k ≤ l ≤ R / 2`, level `k` has at most as many elements as level `l`.
+
+### 1.4 Strong Sperner property
+
+*Needs:* 1.1, 1.3.
+
+Under the same hypothesis, let `s : Finset α` contain no chain of `k + 1` elements. Then
+`#s ≤ ∑ j ∈ Finset.Icc 1 k, #{x : α | grade ℕ x = (R + 1 - j) / 2}`.
+For `k ≤ R + 1`, by 1.3 the right-hand side is the total size of the `k` largest levels. For larger `k` the inequality still holds, since the terms for `j ≤ R + 1` already sum to the number of elements of `α`.
 
 Proof outline: each part `c` meets `s` in at most `min k #c` elements. The number of parts with at least `j` elements equals the size of level `(R + 1 − j) / 2`, by 1.1.
 
@@ -73,55 +89,95 @@ Proof outline: each part `c` meets `s` in at most `min k #c` elements. The numbe
 
 ## Layer 2: products of chains
 
-**2.1 Grading.** An instance `GradeOrder ℕ ((i : ι) → Fin (t i + 1))` with `grade ℕ x = ∑ i, (x i : ℕ)`, together with the lemma that `x ⋖ y` holds exactly when `y` is obtained from `x` by increasing one coordinate by one. Every element has grade at most `∑ i, t i`.
+### 2.1 Grading
 
-**2.2 The hook decomposition of a chain times a chain.** Let `c₀ ⋖ c₁ ⋖ ⋯ ⋖ c_m` be a saturated chain and `{0, …, k}` a chain. For `0 ≤ j ≤ min m k`, the *hook* `H_j` is the chain
+*Needs:* nothing earlier in this roadmap.
+
+An instance `GradeOrder ℕ ((i : ι) → Fin (t i + 1))` with `grade ℕ x = ∑ i, (x i : ℕ)`, together with the lemma that `x ⋖ y` holds exactly when `y` is obtained from `x` by increasing one coordinate by one. Every element has grade at most `∑ i, t i`.
+
+### 2.2 The hook decomposition of a chain times a chain
+
+*Needs:* 1.1, 2.1.
+
+Let `c₀ ⋖ c₁ ⋖ ⋯ ⋖ c_m` be a saturated chain and `{0, …, k}` a chain. For `0 ≤ j ≤ min m k`, the *hook* `H_j` is the chain
 `(c₀, j), (c₁, j), …, (c_{m−j}, j), (c_{m−j}, j + 1), …, (c_{m−j}, k)`:
 it first runs along `c` at height `j`, then up the second factor.
 
 The hooks partition the grid `{c₀, …, c_m} × {0, …, k}` into saturated chains. If `c` is symmetric about `R` in its order, then each hook is symmetric about `R + k`.
 
-The orientation is fixed as stated: first along `c`, then up the second factor. Layer 4 depends on it, because the opposite orientation also gives a symmetric chain decomposition, but one without Hansel's complement property (4.2).
+The orientation is fixed as stated (first along `c`, then up the second factor), so that 2.3 defines one decomposition.
 
 *Check:* for `m = 2`, `k = 1`, the hooks are `{(c₀,0), (c₁,0), (c₂,0), (c₂,1)}` and `{(c₀,1), (c₁,1)}`.
 
-**2.3 The de Bruijn–Tengbergen–Kruyswijk decomposition.** For `ι = Fin n`, a definition `dbtkDecomposition t` of type `Finpartition (Finset.univ : Finset ((i : Fin n) → Fin (t i + 1)))`. It is built by induction on `n`, applying 2.2 to each part of the decomposition for the first `n − 1` coordinates, with the last coordinate as the second factor. The theorem is that it is a symmetric chain decomposition of total rank `∑ i, t i`. For a general finite `ι`, a symmetric chain decomposition of `(i : ι) → Fin (t i + 1)` exists, transported along an equivalence `ι ≃ Fin (Fintype.card ι)`.
+### 2.3 The de Bruijn–Tengbergen–Kruyswijk decomposition
 
-*Check:* for `t = (2, 2)`, there are three chains, meeting the middle level in `(0,2)`, `(1,1)` and `(2,0)`.
+*Needs:* 2.1, 2.2.
 
-**2.4 Sperner property of products of chains (de Bruijn–Tengbergen–Kruyswijk).** Every antichain `s` of `(i : ι) → Fin (t i + 1)` satisfies `#s ≤ #{x | ∑ i, (x i : ℕ) = (∑ i, t i) / 2}`. The rank numbers of the product are symmetric and unimodal, and the product has the strong Sperner property. These are Layer 1 applied to 2.3.
+For `ι = Fin n`, a definition of type `Finpartition (Finset.univ : Finset ((i : Fin n) → Fin (t i + 1)))`, the *de Bruijn–Tengbergen–Kruyswijk decomposition* of `(i : Fin n) → Fin (t i + 1)`. It is built by induction on `n`, applying 2.2 to each part of the decomposition for the first `n − 1` coordinates, with the last coordinate as the second factor. The theorem is that it is a symmetric chain decomposition of total rank `∑ i, t i`. For a general finite `ι`, a symmetric chain decomposition of `(i : ι) → Fin (t i + 1)` exists, transported along an equivalence `ι ≃ Fin (Fintype.card ι)`.
 
-**2.5 The Boolean lattice.** An order isomorphism `Finset α ≃o (α → Fin 2)`, sending `s` to its indicator. It matches `grade ℕ s = #s` with the coordinate sum. Transporting 2.3 along it gives a symmetric chain decomposition `booleanDecomposition` of `Finset (Fin n)` of total rank `n`.
+*Check:* for `t = (2, 2)`, the parts are `{(0,0), (1,0), (2,0), (2,1), (2,2)}`, `{(0,1), (1,1), (1,2)}` and `{(0,2)}`: the hooks of 2.2 applied to the chain `(0), (1), (2)` of the first coordinate.
+
+### 2.4 Sperner property of products of chains (de Bruijn–Tengbergen–Kruyswijk)
+
+*Needs:* 1.2, 1.3, 1.4, 2.3.
+
+Every antichain `s` of `(i : ι) → Fin (t i + 1)` satisfies `#s ≤ #{x | ∑ i, (x i : ℕ) = (∑ i, t i) / 2}`. The rank numbers of the product are symmetric and unimodal, and the product has the strong Sperner property. These are Layer 1 applied to 2.3.
+
+### 2.5 The Boolean lattice
+
+*Needs:* 2.3.
+
+An order isomorphism `Finset α ≃o (α → Fin 2)`, sending `s` to its indicator. It matches `grade ℕ s = #s` with the coordinate sum. Transporting 2.3 along it gives a symmetric chain decomposition of `Finset (Fin n)` of total rank `n`, the *Boolean decomposition*.
 
 *Check:* 2.4 applied to `Finset α` recovers Mathlib's `IsAntichain.sperner`, since the middle level of `Finset α` has `C(n, n/2)` elements.
 
 ## Layer 3: divisors
 
-**3.1 Divisors as a product of chains.** For `m ≠ 0`, an order isomorphism between `{d // d ∈ m.divisors}`, ordered by divisibility, and `(p : m.primeFactors) → Fin (m.factorization p + 1)`. It sends `d` to the exponents `p ↦ d.factorization p`. Under it, `Ω d` corresponds to the coordinate sum, and `Ω m` to the total rank.
+### 3.1 Divisors as a product of chains
 
-**3.2 Sperner's theorem for divisors.** For `m ≠ 0` and a finset `s ⊆ m.divisors` that is an antichain for `(· ∣ ·)`: `#s ≤ #{d ∈ m.divisors | Ω d = Ω m / 2}`.
+*Needs:* 2.1.
+
+For `m ≠ 0`, an order isomorphism between `{d // d ∈ m.divisors}`, ordered by divisibility, and `(p : m.primeFactors) → Fin (m.factorization p + 1)`. It sends `d` to the exponents `p ↦ d.factorization p`. Under it, `Ω d` corresponds to the coordinate sum, and `Ω m` to the total rank.
+
+### 3.2 Sperner's theorem for divisors
+
+*Needs:* 2.4, 3.1.
+
+For a finset `s ⊆ m.divisors` that is an antichain for `(· ∣ ·)`: `#s ≤ #{d ∈ m.divisors | Ω d = Ω m / 2}`. No hypothesis on `m` is needed: `Nat.divisors 0 = ∅`, so for `m = 0` both sides are `0`; for `m ≠ 0` it is 2.4 transported along 3.1.
 
 *Check:* for `m = 12` the bound is `2`, attained by `{2, 3}` and by `{4, 6}`. For `m = 30` the bound is `3`, which agrees with Sperner's theorem for a three-element set.
 
 ## Layer 4: Dedekind numbers and Hansel's theorem
 
-**4.1 Definition and basic API.** `dedekind n := Nat.card {f : Finset (Fin n) → Bool // Monotone f}`. Two bijections accompany it:
+### 4.1 Definition and basic API
+
+*Needs:* nothing earlier in this roadmap.
+
+`dedekind n := Nat.card {f : Finset (Fin n) → Bool // Monotone f}`. Two bijections accompany it:
 
 - *Antichains:* `f` corresponds to the antichain of minimal elements of `{s | f s = true}`, so `dedekind n` also counts finsets `𝒜 : Finset (Finset (Fin n))` with `IsAntichain (· ⊆ ·) 𝒜`.
 - *Up-sets:* the same count is the number of up-closed families of subsets.
 
 *Check:* `dedekind 0 = 2`, `dedekind 1 = 3`, `dedekind 2 = 6`, `dedekind 3 = 20`, `dedekind 4 = 168`.
 
-**4.2 Hansel's complement property.** In `booleanDecomposition` (2.5), let `A ⊂ B ⊂ C` be three consecutive elements of a part with `k` elements. Then `A ∪ (C \ B)` lies in a part with `k − 2` elements.
+### 4.2 Hansel's complement property
+
+*Needs:* 2.3, 2.5.
+
+In the Boolean decomposition (2.5), let `A ⊂ B ⊂ C` be three consecutive elements of a part with `k` elements. Then `A ∪ (C \ B)` lies in a part with `k − 2` elements.
 
 Proof outline: by induction along the construction 2.3. One step turns a part with `m + 1` elements into parts with `m + 2` and `m` elements. The triple ending at the new top element maps to the shorter new part, and the other triples are handled by the inductive hypothesis.
 
-*Check:* for `n = 4`, the property holds for every part. This is a finite computation; its failure for the opposite hook orientation is the reason 2.2 pins the orientation.
+*Check:* for `n = 4`, the property holds for every part. It is not a property of every symmetric chain decomposition: in `Finset (Fin 4)`, writing `a, b, c, d` for `0, 1, 2, 3`, the parts `∅ ⊂ a ⊂ ab ⊂ abc ⊂ abcd`, `b ⊂ bc ⊂ bcd`, `c ⊂ cd ⊂ acd`, `d ⊂ ad ⊂ abd`, `{ac}` and `{bd}` form a symmetric chain decomposition of total rank `4`, and the triple `a ⊂ ab ⊂ abc` gives `ac`, which lies in a part with one element, not three.
 
-**4.3 Hansel's theorem.** `2 ^ n.choose (n / 2) ≤ dedekind n ≤ 3 ^ n.choose (n / 2)`.
+### 4.3 Hansel's theorem
+
+*Needs:* 1.2, 4.1, 4.2.
+
+`2 ^ n.choose (n / 2) ≤ dedekind n ≤ 3 ^ n.choose (n / 2)`.
 
 - *Lower bound:* every subset of the middle level is an antichain.
-- *Upper bound:* process the parts of `booleanDecomposition` in order of increasing size. By 4.2, once a monotone function is fixed on all smaller parts, its restriction to the next part has at most three possible values. The number of parts is `C(n, n/2)` by 1.2.
+- *Upper bound:* process the parts of the Boolean decomposition in order of increasing size. By 4.2, once a monotone function is fixed on all smaller parts, its restriction to the next part has at most three possible values. The number of parts is `C(n, n/2)` by 1.2.
 
 ## Scope and ownership
 
@@ -136,16 +192,13 @@ Outside this roadmap:
 - Dilworth's theorem and the Greene–Kleitman theorem on `k`-families of general posets;
 - the Littlewood–Offord problem.
 
-### Provenance
-
-The construction of 2.2–2.3 has been prototyped as a closed-form recursion over coordinates. In that form, an element's chain is determined by a sequence of hook indices and a position, with an explicit inverse. The combinatorial core (the invariants of 1.1 for 2.3, and an injection of any antichain into the middle level) is proved in core Lean 4. That code is a cited source, not a specification. Layers 1–4 above are written to be implemented fresh against Mathlib's vocabulary.
-
 ## Exact supplier contracts
 
 ### From Mathlib
 
 - `GradeOrder`, `GradeMinOrder`, `grade`, and `Finset.grade_eq` (`grade ℕ s = #s`): grading.
 - `CovBy` (`⋖`), `IsChain`, `IsAntichain`, `Finpartition`: decompositions, chains and antichains.
+- `Pi.covBy_iff` (covers in a product: one coordinate is covered, the others agree), `Fin.covBy_iff` and `Nat.covBy_iff_add_one_eq`: the covering lemma of 2.1 is their specialisation.
 - `IsAntichain.sperner`: Sperner's theorem for `Finset α`, recovered in 2.5.
 - `Finset.card_le_card_of_injOn`: the counting step of 1.2.
 - `Nat.divisors`, `Nat.mem_divisors`, `Nat.factorization`, `Nat.factorization_le_iff_dvd`, `Nat.primeFactors`, `Nat.Coprime.divisors_mul`: Layer 3.

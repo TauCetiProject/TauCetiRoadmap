@@ -6,7 +6,8 @@ import Mathlib
 **This file is not the roadmap.** The roadmap is `README.md`. This file suggests forms for the
 roadmap's main definitions and headline theorems against the pinned Mathlib, with `sorry`; it is
 not exhaustive, and the README's remaining targets, API lists and Checks are not restated.
-Definitions have real bodies; instance and equivalence proofs are left as `sorry`.
+Definitions and instances are complete; `sorry` appears only as the proof of a theorem. The order
+isomorphism `Finset β ≃o (β → Fin 2)` of 2.5 is a README target and is not restated here.
 
 Orders are graded through `GradeOrder ℕ`. Products of chains are `(i : ι) → Fin (t i + 1)` with the
 pointwise order, graded by the coordinate sum. Subsets are `Finset α`, graded by cardinality
@@ -36,13 +37,13 @@ no antichain larger than its middle level. -/
 theorem card_le_card_middle_of_isAntichain {P : Finpartition (Finset.univ : Finset α)} {R : ℕ}
     (hP : IsSymmetricChainDecomposition P R) {s : Finset α}
     (hs : IsAntichain (· ≤ ·) (s : Set α)) :
-    #s ≤ #{x | grade ℕ x = R / 2} := by
+    #s ≤ #{x : α | grade ℕ x = R / 2} := by
   sorry
 
 /-- 1.2 The number of parts of a symmetric chain decomposition is the size of the middle level. -/
 theorem card_parts_eq_card_middle {P : Finpartition (Finset.univ : Finset α)} {R : ℕ}
     (hP : IsSymmetricChainDecomposition P R) :
-    #P.parts = #{x | grade ℕ x = R / 2} := by
+    #P.parts = #{x : α | grade ℕ x = R / 2} := by
   sorry
 
 /-- 1.3 Rank symmetry. -/
@@ -58,9 +59,10 @@ theorem card_level_le_card_level {P : Finpartition (Finset.univ : Finset α)} {R
   sorry
 
 /-- 1.4 The strong Sperner property: a finset containing no chain of `k + 1` elements is no larger
-than the `k` largest levels together. -/
+than the `k` largest levels together (for `k ≤ R + 1`, the right-hand side is the size of the `k`
+largest levels; for larger `k` it is at least `Fintype.card α`). -/
 theorem card_le_sum_levels_of_chain_le {P : Finpartition (Finset.univ : Finset α)} {R k : ℕ}
-    (hP : IsSymmetricChainDecomposition P R) (hk : k ≤ R + 1) {s : Finset α}
+    (hP : IsSymmetricChainDecomposition P R) {s : Finset α}
     (hs : ∀ c ⊆ s, IsChain (· ≤ ·) (c : Set α) → #c ≤ k) :
     #s ≤ ∑ j ∈ Icc 1 k, #{x : α | grade ℕ x = (R + 1 - j) / 2} := by
   sorry
@@ -76,9 +78,23 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 /-- 2.1 Finite products of chains are graded by the coordinate sum. -/
 instance instGradeOrderPiFin {t : ι → ℕ} : GradeOrder ℕ ((i : ι) → Fin (t i + 1)) where
   grade x := ∑ i, (x i : ℕ)
-  grade_strictMono := sorry
-  covBy_grade := sorry
+  grade_strictMono x y hxy := by
+    obtain ⟨hle, i, hi⟩ := Pi.lt_def.1 hxy
+    show ∑ j, (x j : ℕ) < ∑ j, (y j : ℕ)
+    exact sum_lt_sum (fun j _ ↦ Fin.le_def.1 (hle j)) ⟨i, mem_univ i, Fin.lt_def.1 hi⟩
+  covBy_grade x y hxy := by
+    obtain ⟨i, hi, hj⟩ := Pi.covBy_iff.1 hxy
+    rw [Fin.covBy_iff, Nat.covBy_iff_add_one_eq] at hi
+    have hs : ∑ j ∈ univ.erase i, (x j : ℕ) = ∑ j ∈ univ.erase i, (y j : ℕ) :=
+      sum_congr rfl fun j hj' ↦ by rw [hj j (ne_of_mem_erase hj')]
+    have hx := add_sum_erase univ (fun j ↦ (x j : ℕ)) (mem_univ i)
+    have hy := add_sum_erase univ (fun j ↦ (y j : ℕ)) (mem_univ i)
+    show ∑ j, (x j : ℕ) ⋖ ∑ j, (y j : ℕ)
+    rw [Nat.covBy_iff_add_one_eq]
+    omega
 
+/-- The grade of 2.1 unfolds to the coordinate sum. This holds by `rfl`; it is a sanity check on
+the instance above, not a target. -/
 theorem grade_pi_eq_sum {t : ι → ℕ} (x : (i : ι) → Fin (t i + 1)) :
     grade ℕ x = ∑ i, (x i : ℕ) :=
   rfl
@@ -98,20 +114,6 @@ theorem card_le_card_middle_pi (t : ι → ℕ) {s : Finset ((i : ι) → Fin (t
 
 end Layer2
 
-section Boolean
-
-variable {β : Type*} [Fintype β] [DecidableEq β]
-
-/-- 2.5 Subsets of a finite type as a product of two-element chains, via indicators. -/
-def finsetOrderIsoPiFinTwo : Finset β ≃o (β → Fin 2) where
-  toFun s a := if a ∈ s then 1 else 0
-  invFun f := {a | f a = 1}
-  left_inv := sorry
-  right_inv := sorry
-  map_rel_iff' := sorry
-
-end Boolean
-
 /-! ## Layer 3: divisors -/
 
 section Layer3
@@ -119,8 +121,9 @@ section Layer3
 open scoped ArithmeticFunction.Omega
 
 /-- 3.2 Sperner's theorem for divisors (de Bruijn–Tengbergen–Kruyswijk): an antichain of divisors
-of `m` under divisibility is no larger than the set of divisors with `Ω d = Ω m / 2`. -/
-theorem card_le_of_isAntichain_dvd {m : ℕ} (hm : m ≠ 0) {s : Finset ℕ} (hs : s ⊆ m.divisors)
+of `m` under divisibility is no larger than the set of divisors with `Ω d = Ω m / 2`. No hypothesis
+on `m` is needed: `Nat.divisors 0 = ∅`, so for `m = 0` both sides are `0`. -/
+theorem card_le_of_isAntichain_dvd {m : ℕ} {s : Finset ℕ} (hs : s ⊆ m.divisors)
     (h : IsAntichain (· ∣ ·) (s : Set ℕ)) :
     #s ≤ #{d ∈ m.divisors | Ω d = Ω m / 2} := by
   sorry
