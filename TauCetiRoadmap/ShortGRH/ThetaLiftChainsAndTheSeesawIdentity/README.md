@@ -589,9 +589,9 @@ diagram with the `n_j` rows `μ(X_j)_τ + κ_{j+1}(τ) − n_{j+1}/2`; by (a) be
 `h ≤ n_j`, and `μ(X_{j+1})` is this diagram, continued by `0`, shifted by `n_j/2 − κ_{j+1}`.
 
 *Lemma.* (a) `μ(X_j) + ρ` has the doubled Harish-Chandra parameter `2[k] + (2a_τ, 0, …, 0)` followed by the blocks
-`−2κ_i + 2[t + 1]`, `1 ≤ i ≤ j`, where `a_τ = a` on `Φ_a` and `0` elsewhere; `μ(X_{j+1})` is `(μ(X_j) + κ_{j+1} − n_{j+1}/2,
-0, …, 0) + n_j/2 − κ_{j+1}`, and `(c, e_j)` is a lift weight from `X_j` to `X_{j+1}` for the weight `n_{j+1}/2 − κ_{j+1}`
-(Conventions), that is: no column has height strictly between `n_j` and `n_{j+1}`, and
+`−2κ_i + 2[t + 1]`, `1 ≤ i ≤ j`, where `a_τ = a` on `Φ_a` and `0` elsewhere; `μ(X_{j+1})` is
+`(μ(X_j) + κ_{j+1} − n_{j+1}/2, 0, …, 0) + n_j/2 − κ_{j+1}`, and `(c, e_j)` is a lift weight from `X_j` to `X_{j+1}` for
+the weight `n_{j+1}/2 − κ_{j+1}` (Conventions), that is: no column has height strictly between `n_j` and `n_{j+1}`, and
 `e_j = n_{j+1}/2 − κ_{j+1} + c_τ(n_j)`. (b) The doubled parameter of `μ(Y_m) + ρ` is `2[k − 1]`
 followed, for `i = 1, …, m`, by `−2κ_i + Δ` and the block `−2κ_i + 2[t]`; the parameters of `X_m` and `Y_m` interlace.
 At each `τ` the entries of `l_Y(m)` (2.4) are distinct and are, in some order, those of `2(μ(Y_m) + ρ)`; this is what
@@ -650,7 +650,7 @@ for `γ = c̃ + ⌊n/2⌋`, `γ′ = c̃ + ⌊n′/2⌋`. (b) If `c` is up, `−
 inserts one block, so the parameters of consecutive nodes correspond.
 
 *Method of the formal proof:* each node is the parameter of a centre system (2.3) with the stem `2ς` and the blocks of
-the steps taken so far; the separation of the system comes from the gap `Δ` between the weights `κ_l`, and 2.3 gives the
+the steps that lead to it; the separation of the system comes from the gap `Δ` between the weights `κ_l`, and 2.3 gives the
 block rule for each step; the interlacing at `(m, m)` is a count of entries above each integer.
 
 *Definitions.* The *target parameter* `ς(τ) ∈ ℤ^r` is the row parameter of OneSidedPrimeSumBoundsAndAdmissibleData §3.4
@@ -948,8 +948,8 @@ takes `φ` to `∏_{i<p}(d_i·#prim_i·∏_{l<2i+2}γ_l)` times the composite of
   last row `−ȳ/N` at their conjugates. The *glued vacuum* of `x` is `⊗_{i ≤ ϱ} Glue_i(v_{2i}(x) ⊗ v_{2i+1}(x))`, and for
   `Ψ : 𝔗 → ℂ` finitely supported the *glued tensor* is `Glue(Ψ) := Σ_x Ψ(x)·(glued vacuum of x)`; the plain tensor is
   `Σ_x Ψ(x)·⊗_j v_j(x)`.
-- A tensor `w` of data for the double lifts is *jointly invariant for* `ϑ` if it is fixed by `⊗_i ω(b_{2i}, b_{2i+1}) ⊗
-  ω(b_{2i+1}, b_{2i+2})` for every `(b_j)` with `b_j ∈ K_j` and `b_m = 1`.
+- A tensor `w` of data for the double lifts is *jointly invariant for* `ϑ` if it is fixed by
+  `⊗_i ω(b_{2i}, b_{2i+1}) ⊗ ω(b_{2i+1}, b_{2i+2})` for every `(b_j)` with `b_j ∈ K_j` and `b_m = 1`.
 - `Ψ` is a *chain datum for* `ϑ` if its support consists of translations admissible for `q_ϑ` and supported at `Mq_ϑ`,
   its values are integral away from `q_ϑ`, `Σ_x |σ(Ψ(x))| ≤ M^{3fmn_m²}` for every automorphism `σ` of `ℂ` if
   `Q(ϑ) = ∅`, and `Glue(Ψ)` is jointly invariant for `ϑ`. `Ψ` is a *weak chain datum* if its support consists of
@@ -1041,17 +1041,17 @@ product over `τ` of a fixed joint harmonic polynomial at `τ` for `l_Y(j)`, `l_
 the level places, the indicator of the inclusion matrix `Y_j ↪ Y_{j+1}` modulo the product of the level places and, at the
 other finite places, the vacuum. The lift `ι_{j+1}^ϑ : 𝒜_Y(j) → 𝒜_Y(j + 1)` is `[K° : J_ϑ(Y_j)]` times the theta lift with
 datum `Φ_j^ϑ` for the characters `(ν_{j+1}^ϑ)_{Y_j}`, `(ν_{j+1}^ϑ)_{Y_{j+1}}`:
-`ι_{j+1}^ϑ(f)(h) = [K° : J_ϑ(Y_j)]·∫_{[U(Y_j)]} θ(ω(g, h)Φ_j^ϑ)f(g) dg`. The *lower chain* `Θ_ϑ : 𝒜(Y_0) → (algebraic forms
-on U(Y_m) of weight μ(Y_m))` is `ι_m^ϑ ∘ ⋯ ∘ ι_1^ϑ` read as algebraic forms (2.2 (b)).
+`ι_{j+1}^ϑ(f)(h) = [K° : J_ϑ(Y_j)]·∫_{[U(Y_j)]} θ(ω(g, h)Φ_j^ϑ)f(g) dg`. The *lower chain*
+`Θ_ϑ : 𝒜(Y_0) → (algebraic forms on U(Y_m) of weight μ(Y_m))` is `ι_m^ϑ ∘ ⋯ ∘ ι_1^ϑ` read as algebraic forms (2.2 (b)).
 
 *Lemma.* (a) For `j < m`, `Φ_j^ϑ` is an arrow (Conventions) both ways for the characters above: the forms of type
 `l_Y(j)` on `U(Y_j)` are rapidly decreasing and `ι_{j+1}^ϑ` maps them to forms of type `l_Y(j + 1)`, and the forms of the
 type conjugate to `l_Y(j + 1)` on `U(Y_{j+1})` are rapidly decreasing and the transposed lift with `Φ_j^ϑ` maps them to
 forms of the type conjugate to `l_Y(j)` on `U(Y_j)`. (b) If `k ∈ K°(U(Y_j))`, `k′ ∈ K°(U(Y_{j+1}))` have reductions
-`g`, `g′` at the level places with `g′ι = ιg` (`ι` the inclusion matrix), then `ω((1, k), (1, k′))Υ_{j+1} =
-∏_w ψ_{j+1}^ϑ(det g′_w)/ψ_{j+1}^ϑ(det g_w)·Υ_{j+1}`; in particular `J_ϑ(Y_j)` fixes the datum. (c) For `y ∈ 𝒜(Y_0)`,
-`Θ_ϑ(y)` has level `J_m^ϑ` with character `χ_m^ϑ`; more generally, for `k ∈ K°(Y_m)` with block upper triangular
-reductions at the level places whose first block at the chosen places is `s ∈ 𝖦`, `k·Θ_ϑ(y) = c·Θ_ϑ(s·y)` with `c` the
+`g`, `g′` at the level places with `g′ι = ιg` (`ι` the inclusion matrix), then
+`ω((1, k), (1, k′))Υ_{j+1} = ∏_w ψ_{j+1}^ϑ(det g′_w)/ψ_{j+1}^ϑ(det g_w)·Υ_{j+1}`; in particular `J_ϑ(Y_j)` fixes the
+datum. (c) For `y ∈ 𝒜(Y_0)`, `Θ_ϑ(y)` has level `J_m^ϑ` with character `χ_m^ϑ`; more generally, for `k ∈ K°(Y_m)`
+with block upper triangular reductions at the level places whose first block at the chosen places is `s ∈ 𝖦`, `k·Θ_ϑ(y) = c·Θ_ϑ(s·y)` with `c` the
 product over the level places and `l < m` of `ψ_{l+1}^ϑ` at the determinant of the diagonal block `l + 1`. (d) For
 `s ∈ 𝖦` there is an element of `K°(Y_m)`, with reduction `diag(s, 1)` at the chosen places and `1` at `Q(ϑ)`, whose right
 translation takes `Θ_ϑ(y)` to `Θ_ϑ(s·y)`.
@@ -1721,10 +1721,10 @@ by 3.1 (c), whose hypotheses on the support come from 3.15 and 3.16.
 
 Let `ϑ` be a tame character and `j < m`. (a) For a form `z` of the conjugate type on `U(Y_{j+1})` and a form `f` of type
 `l_Y(j)` on `U(Y_j)`,
-`∫_{[U(Y_{j+1})]} z·ι_{j+1}^ϑ(f) = ∫_{[U(Y_j)]} ι_{j+1}^{ϑ,*}(z)·f`, where the descent `ι_{j+1}^{ϑ,*}(z)(g) =
-[K° : J_ϑ(Y_j)]·∫_{[U(Y_{j+1})]} θ(ω(g, h)Φ_j^ϑ)z(h) dh` is right invariant under `J_ϑ(Y_j)`. (b) For `t`, an archimedean
-point `g` of `U(Y_0)`, `k ≤ m − 1`, a grading `Y′` of `Y_{k+1}` with a string of `m − 2 − k` vectors (none for
-`k = m − 1`) and a function `a` of the
+`∫_{[U(Y_{j+1})]} z·ι_{j+1}^ϑ(f) = ∫_{[U(Y_j)]} ι_{j+1}^{ϑ,*}(z)·f`, where the descent
+`ι_{j+1}^{ϑ,*}(z)(g) = [K° : J_ϑ(Y_j)]·∫_{[U(Y_{j+1})]} θ(ω(g, h)Φ_j^ϑ)z(h) dh` is right invariant under `J_ϑ(Y_j)`.
+(b) For `t`, an archimedean point `g` of `U(Y_0)`, `k ≤ m − 1`, a grading `Y′` of `Y_{k+1}` with a string of `m − 2 − k`
+vectors (none for `k = m − 1`) and a function `a` of the
 archimedean outer variables, there is `c ∈ ℂ` such that for every `ϑ`, every `φ ∈ 𝒮_X^{ram}`, every form `z` of the conjugate
 type on `Y_{k+1}` and every `S` on tuples of classes with
 `∫_{R′(F)\U(Y_{k+1})(𝔸)} 𝒲_{k+1}·z = a(ξ)·S(classes of y)` (`𝒲_{k+1}` of 3.14 formed with `Y′`, `R′` the Bessel subgroup
@@ -1746,9 +1746,9 @@ identity of chains it gives, and its expansion in glued vacua.
 double-lift chain; 3.18 (b) sums it over the cuts, which is linear in the tensor; invariance by the equivariance of the finite
 evaluation (3.8 (c)) and of the cut sum (3.16 (b)); admissibility by 3.12 and 3.16 (c).
 
-Let `ϑ` be a tame character. The *seesaw tensor* is `φ_ϑ := Σ_m(c ↦ ⊗_{i≤ϱ} evaluated datum of pair i at representatives of
-c)`, a tensor of data for the `ϱ + 1` double lifts `X_{2i} → X_{2i+1} → X_{2i+2}`. (a) `φ_ϑ` is jointly invariant for `ϑ`.
-(b) For `t` and an archimedean point `g` of `U(Y_0)` there is `c_{g,t} ∈ ℂ` with
+Let `ϑ` be a tame character. The *seesaw tensor* is
+`φ_ϑ := Σ_m(c ↦ ⊗_{i≤ϱ} evaluated datum of pair i at representatives of c)`, a tensor of data for the `ϱ + 1`
+double lifts `X_{2i} → X_{2i+1} → X_{2i+2}`. (a) `φ_ϑ` is jointly invariant for `ϑ`. (b) For `t` and an archimedean point `g` of `U(Y_0)` there is `c_{g,t} ∈ ℂ` with
 `ι_m^ϑ ∘ ⋯ ∘ ι_1^ϑ(𝒫_{g,t}φ) = c_{g,t}·res(C_m(φ_ϑ)φ)` for every tame character `ϑ` and every `φ ∈ 𝒮_X^{ram}`. (c) There is
 `C ∈ ℂ` such that for every `ϑ`, `φ_ϑ` is an admissible combination of the `C·(glued vacuum of x)`, `x` admissible for
 `q_ϑ`, with denominator `B_M^{2m}` away from `q_ϑ` and size `B_M^{2ϱ+2}` if `Q(ϑ) = ∅`.
