@@ -93,8 +93,9 @@ bundles over semirings, cohomology of semimodule sheaves, and arithmetic applica
 - *Semiring* means commutative unital semiring, Mathlib's `CommSemiring`. A semimodule over `A` is
   a Mathlib `Module A M` with `[AddCommMonoid M]`; the category is Mathlib's `SemimoduleCat A`.
   The symmetric monoidal category of ℕ-semimodules is equivalent to commutative
-  additive monoids with their tensor product; use `SemimoduleCat ℕ` as the Lean base. No additive inverses are assumed anywhere unless a
-  statement says `CommRing` or `AddCommGroup`.
+  additive monoids with their tensor product; the Lean base is `SemimoduleCat.{u} (ULift.{u} ℕ)`,
+  since the monoidal structure on `SemimoduleCat.{u} S` needs `S : Type u`. No additive inverses
+  are assumed anywhere unless a statement says `CommRing` or `AddCommGroup`.
 - *Universes.* Semirings live in `Type u`. The category of affine semiring schemes is
   `Aff := CommSemiRingCat.{u}ᵒᵖ`, a large category with `Type u` hom-sets. Presheaves and sheaves on
   `Aff` are valued in `Type u`. For a semiring `A`, write `Spec A := yoneda.obj (op (CommSemiRingCat.of A))`;
@@ -136,17 +137,15 @@ bundles over semirings, cohomology of semimodule sheaves, and arithmetic applica
   mapping by braided monoidal functors: `Mathlib/CategoryTheory/Monoidal/CommMon_.lean`.
   Internal module objects `CategoryTheory.Mod`, their morphisms, forgetful functor and
   scalar restriction `Mod.comap`: `Mathlib/CategoryTheory/Monoidal/Mod.lean`.
-  These are the carriers in Layer G; relative tensor products, scalar extension and the
-  required coherence are targets there.
+  These are the carriers in Layer G.
 - `MonoidalClosed`, monoidal adjunctions, `PreservesFiniteLimits`, `ReflectsIsomorphisms`,
   `JointlyReflectIsomorphisms`, `IsFinitelyPresentable`, and Mathlib's category-valued
   `Pseudofunctor.IsStack` and descent-data categories supply the generic language.
-- Mathlib's `ModuleCat.monModuleEquivalenceAlgebra` and Tau Ceti's commutative-carrier
-  construction in `TauCeti/CategoryTheory/Monoidal/Internal/Module.lean` supply the ring
-  case of the monoidal dictionary. The semiring dictionary is a target of §G.0.
+- Mathlib's `ModuleCat.monModuleEquivalenceAlgebra` supplies, with Tau Ceti's commutative
+  carrier below, the ring case of the monoidal dictionary. The semiring dictionary is a target
+  of §G.0.
 
 Paths name the supplier APIs; use the Mathlib revision pinned by this repository.
-The compiled `Suggested.lean` consumes these interfaces directly.
 
 - `CommSemiRingCat` in `Mathlib/Algebra/Category/Ring/Basic.lean`: the category, its concrete
   structure, `forget₂ CommRingCat CommSemiRingCat` (the instance named `hasForgetToAddCommMonCat`
@@ -228,7 +227,34 @@ The compiled `Suggested.lean` consumes these interfaces directly.
 - Group completion of commutative monoids: `Algebra.GrothendieckAddGroup`
   (`Mathlib/GroupTheory/MonoidLocalization/GrothendieckGroup.lean`), `AddUnits`.
 
-### From the FunctorOfPoints roadmap
+### From Tau Ceti
+
+Internal modules over a monoid object `A` of a monoidal category `C`, in
+`TauCeti/CategoryTheory/Monoidal/`, at the Tau Ceti revision pinned by this repository:
+
+- `Mod/Limits.lean`: `CategoryTheory.Mod.forgetCreatesLimits` and `Mod.hasLimitsOfSize`; the
+  forgetful functor `Mod C A ⥤ C` creates all limits, with no hypothesis on `C`.
+- `Mod/Colimits.lean`: `Mod.forgetCreatesColimits` and `Mod.hasColimitsOfSize`; the forgetful
+  functor creates the colimits preserved by the action `A ⊗ -`.
+- `Mod/Free.lean`: `TauCeti.freeMod A` (`X ↦ A ⊗ X`) and
+  `TauCeti.freeModAdjunction : freeMod A ⊣ Mod.forget A`.
+- `Mod/Tensor.lean`: for `A` commutative in a braided `C` with `HasCoequalizers C` and with
+  `tensorLeft X` and `tensorRight X` preserving small colimits for every `X`, the balanced tensor
+  product `M ⊗_A N`, the coequalizer of `M ⊗ A ⊗ N ⇉ M ⊗ N`, and `Mod.monoidalCategory`, with
+  quotient map `Mod.tensorπ` and universal property `Mod.tensorDesc`.
+- `Mod/Symmetric.lean`: `Mod.symmetricCategory`, under the same hypotheses with `C` symmetric.
+- `Mod/InternalHom.lean` and `Mod/Closed.lean`: for `C` braided, `MonoidalClosed C` and
+  `HasEqualizers C`, the internal object of `A`-linear maps `Mod.internalHom`; with the
+  hypotheses of `Mod/Tensor.lean` in addition, `Mod.monoidalClosed`.
+- `Mod/Comap.lean`: `Mod.comapEquivalence`, restriction of scalars along an isomorphism of
+  monoid objects. Restriction along a general morphism has no adjoint there.
+- `CommMon.lean`: for `C` symmetric, `CommMon.tensorObj`, `CommMon.inl`, `CommMon.inr`,
+  `CommMon.desc` and `CommMon.binaryCofanIsColimit`; the tensor product is the binary coproduct
+  in `CommMon C`.
+- `Internal/Module.lean`: `ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toCommRing`, the
+  commutative ring carried by a commutative monoid object of `ModuleCat R`.
+
+### From TauCetiRoadmap.FunctorOfPoints
 
 - `TauCeti.CommAlgCat.zariskiTopology`, its standard covers `generate_away_mem_zariskiTopology`
   (its §0.1), `TauCeti.FunctorOfPoints.IsOpenSubfunctor` (its §1.2), `CommAlgCat.intEquiv`,
@@ -244,7 +270,7 @@ site geometry applies to those sites but can itself be developed independently o
 monoidal construction. Section 5.0 uses both for change of monoidal context. The generic
 theorems are proved under their stated hypotheses first. For the semiring application,
 §0.2 establishes the concrete base category's limits, colimits and closed structure; only
-then are the full hypotheses instantiated at `SemimoduleCat ℕ`. The carrier dictionaries
+then are the full hypotheses instantiated at `SemimoduleCat.{u} (ULift.{u} ℕ)`. The carrier dictionaries
 of §G.0 do not assume these completeness results.
 
 Layers 0–1 establish the concrete semiring dictionaries and congruence theory. Layer 2
@@ -265,7 +291,8 @@ clause says otherwise. Difficulty is marked **[D1]** (routine transport of known
 This layer constructs the ordinary categorical foundation consumed by the semiring layers.
 No theorem here assumes addition or an underlying set of elements unless it is explicitly
 one of the specialization checks. The sources are Toën–Vaquié §§2.1–2.3; the carriers are
-Mathlib's internal monoid, internal module, adjunction and descent APIs.
+Mathlib's internal monoid, internal module, adjunction and descent APIs, with Tau Ceti's
+internal-module theory.
 
 ### G.0 Internal algebras and modules [D2]
 
@@ -274,54 +301,64 @@ including its equivariant morphisms and forgetful functor. For a symmetric monoi
 `C`, use `CommMon C` for commutative algebras and `(CommMon C)ᵒᵖ` for affines. An algebra over
 `A : CommMon C` is an object of `Under A`; there is no second algebra carrier.
 
-Build the following basic theory, keeping the stated assumptions separate.
+Limits and colimits of internal modules, free modules, and the symmetric monoidal closed
+structure on `Mod C A.X` for `A : CommMon C` are Tau Ceti's (see *From Tau Ceti* under the
+supplier contracts, with their hypotheses). Build the following, keeping the stated
+assumptions separate.
 
-- With limits in `C`, the internal-module forgetful functor creates the corresponding limits.
-  With colimits preserved by left tensoring by `A`, it creates the corresponding colimits.
-  Prove the descriptions of products, equalizers, coproducts and coequalizers and functoriality.
-- For commutative internal algebras, construct limits in `C` and the free commutative-monoid
-  adjunction under cocompleteness and separate cocontinuity of tensor. Construct colimits in
-  `CommMon C`, prove the universal properties, and identify the tensor unit as its initial object.
-  The forgetful functor creates limits and the colimits it actually preserves; it need not
-  create arbitrary coproducts.
-- Construct the symmetric monoidal closed structure on internal `A`-modules under the full
-  closed, complete and cocomplete hypotheses. Identify commutative monoid objects in that
-  category with `Under A`, compatibly with the forgetful functors.
-- Construct the symmetric monoidal equivalence from `SemimoduleCat ℕ` to additive commutative
-  monoids, the equivalence `CommMon (SemimoduleCat ℕ) ≌ CommSemiRingCat`, and, for an internal
+- For commutative internal algebras, construct limits in `CommMon C`, created by the forgetful
+  functor to `C`, and the free commutative-monoid adjunction under cocompleteness and separate
+  cocontinuity of tensor. Binary coproducts are Tau Ceti's `CommMon.binaryCofanIsColimit`.
+  Construct coequalizers, pushouts and all small colimits in `CommMon C`, prove their universal
+  properties, and identify the tensor unit as its initial object. The forgetful functor creates
+  limits and the colimits it preserves; it need not create arbitrary coproducts.
+- For `A : CommMon C`, with `Mod C A.X` symmetric monoidal by Tau Ceti's
+  `Mod.symmetricCategory`, construct the equivalence `CommMon (Mod C A.X) ≌ Under A`, compatible
+  with the forgetful functors to `C`.
+- Construct the symmetric monoidal equivalence from `SemimoduleCat.{u} (ULift.{u} ℕ)` to
+  additive commutative monoids in `Type u`, the equivalence
+  `CommMon (SemimoduleCat.{u} (ULift.{u} ℕ)) ≌ CommSemiRingCat.{u}`, and, for an internal
   commutative monoid corresponding to a semiring `A`, the equivalence of its internal modules
   with `SemimoduleCat A`. Specify the multiplication by the existing semimodule tensor product
   and the action by scalar multiplication; prove compatibility on morphisms and tensor units.
-  The analogous ring dictionary uses `ModuleCat (ULift ℤ)` in the chosen universe and
-  recovers `CommRingCat`; consume the existing ring/algebra monoid-object constructions.
+  The analogous ring dictionary uses `ModuleCat.{u} (ULift.{u} ℤ)` and recovers
+  `CommRingCat.{u}`; consume the existing ring/algebra monoid-object constructions.
 
-**Checks.** The tensor unit corresponds to `ℕ` in the semiring dictionary and to `ℤ` in the
-ring dictionary (with universe lifts as required). The zero semiring corresponds to an
-internal algebra whose module category has only zero objects. In `Type` with cartesian
-product, internal monoids and their modules give ordinary monoids and actions, confirming
-that the generic carrier has not silently required additivity; this check adds no monoid-scheme
-application to the roadmap.
+**Checks.** The tensor unit corresponds to `ULift ℕ` in the semiring dictionary and to
+`ULift ℤ` in the ring dictionary. The zero semiring corresponds to an internal algebra whose
+module category has only zero objects. In `Type` with cartesian product, internal monoids and
+their modules give ordinary monoids and actions, confirming that the generic carrier has not
+silently required additivity.
 
-*Needs:* Mathlib `CommMon`, `Mod`, `MonoidalClosed`, limits and colimits; semimodule tensor
-products; Mathlib's monoid/algebra equivalence and Tau Ceti's commutative ring-carrier construction.
+*Needs:* Mathlib `CommMon`, `Mod`, `MonoidalClosed`, limits and colimits; Tau Ceti's internal
+module theory; semimodule tensor products; Mathlib's monoid/algebra equivalence and Tau Ceti's
+commutative ring-carrier construction.
 
 ### G.1 Relative tensor products and scalar extension [D2]
 
-For a map of internal monoids `A → B`, retain Mathlib's restriction functor `Mod.comap`.
-When the required reflexive coequalizers exist and tensoring preserves them, construct its
-left adjoint by the coequalizer of
-`B ⊗ A ⊗ M ⇉ B ⊗ M`, whose arrows use the right `A`-action on `B` and the left action on `M`.
-Supply its left `B`-action, its balanced universal property, and its naturality in `M`.
-This construction does not need closedness or all colimits. With a closed base and equalizers,
-also construct the right adjoint to restriction, by the internal-Hom equalizer expressing
-`A`-linearity. Restriction reflects isomorphisms.
+For a morphism `f : A ⟶ B` of commutative internal monoids, retain Mathlib's restriction
+functor `Mod.comap` (`restrictScalars f` in `Suggested.lean`). Extension of scalars sends an
+`A`-module `M` to `B ⊗_A M`, the balanced tensor product of `B`, restricted along `f`, with `M`:
+the coequalizer of `B ⊗ A ⊗ M ⇉ B ⊗ M`, whose arrows use the right `A`-action on `B` and the
+left action on `M`. Under the hypotheses of Tau Ceti's `Mod/Tensor.lean` this is
+`Mod.tensorObj ((Mod.comap f).obj B) M`, with quotient map `Mod.tensorπ`. Construct its left
+`B`-action, induced through `Mod.tensorDesc` by the multiplication of `B`, its naturality in
+`M`, and the adjunction of extension with `Mod.comap f`. State the construction wherever the
+reflexive coequalizers exist and are preserved by tensoring in each variable, and prove that it
+agrees with `Mod.tensorObj` under the hypotheses of `Mod/Tensor.lean`; it needs neither
+closedness nor all colimits. The Lean statement `restriction_isRightAdjoint` assumes a closed
+base with all colimits; the form under reflexive coequalizers preserved by tensoring is the
+target. With a closed base and equalizers, also construct the right adjoint to restriction,
+`M ↦ (Mod.internalHom ((Mod.comap f).obj B)).obj M` with `B` acting through its action on
+itself. Restriction reflects isomorphisms.
 
 Prove the unit and composition isomorphisms for extension, their coherence, and the
 Beck–Chevalley isomorphism for a pushout of commutative internal algebras. Show that the
-pushout of `A → B` and `A → A'` in `CommMon C` has underlying `A'`-module `A' ⊗_A B`;
-identify coproducts over the tensor unit. These identifications include the cocone maps and
-universal property, not only an isomorphism of abstract objects. Package internal modules
-and extension of scalars into a category-valued pseudofunctor on the affine category.
+pushout of `A → B` and `A → A'` in `CommMon C` has underlying `A'`-module `A' ⊗_A B`; over the
+tensor unit this recovers Tau Ceti's binary coproduct `CommMon.binaryCofanIsColimit`. These
+identifications include the cocone maps and universal property, not only an isomorphism of
+abstract objects. Package internal modules and extension of scalars into a category-valued
+pseudofunctor on the affine category.
 
 Under the semiring and ring dictionaries of §G.0, identify restriction, extension,
 relative tensors, their adjunctions and coherence with the native scalar-extension functors.
@@ -332,7 +369,8 @@ along `A → B → D` agrees with extension along the composite, including the u
 on a pure tensor in the semiring instance. Over the tensor unit, the relative tensor
 recovers the ambient tensor; for `ℕ → ℤ` and `ℕ → 𝔹`, the algebra pushout is zero.
 
-*Needs:* §G.0; Mathlib `Mod.comap`, adjunctions, coequalizers, monoidal coherence and mates.
+*Needs:* §G.0; Mathlib `Mod.comap`, adjunctions, coequalizers, monoidal coherence and mates;
+Tau Ceti's `Mod.tensorObj`, `Mod.tensorπ`, `Mod.tensorDesc` and `Mod.internalHom`.
 
 ### G.2 Descent before choosing a monoidal base [D2]
 
@@ -408,13 +446,21 @@ conditions and check the empty-family convention.
 *Needs:* §§G.0–G.2; Mathlib finite presentability, categorical epimorphisms, precoverages
 and sheaves. Sections 0.4 and 2.1 supply the concrete comparison theorems.
 
+### Dependencies
+
+Mathlib's `CommMon`, `Mod`, `Mod.comap`, `MonoidalClosed`, category-valued pseudofunctors,
+descent data, `Pseudofunctor.IsStack`, `JointlyReflectIsomorphisms`, `IsFinitelyPresentable`,
+precoverages and sheaves; Tau Ceti's internal-module theory listed under *From Tau Ceti*. The
+semiring comparisons in §G.0, §G.1 and §G.3 use §0.2, §0.4 and §2.1.
+
 ---
 
 ## Layer 0: Categorical algebra of semirings and semimodules
 
 ### 0.1 Colimits in `CommSemiRingCat` [D2]
 
-Construct all small colimits in `CommSemiRingCat.{u}`.
+Construct all small colimits in `CommSemiRingCat.{u}` (Borger–Jun §2, p. 8: limits and
+filtered colimits are computed on underlying sets, coproducts of algebras are tensor products).
 
 - Coequalizers: the coequalizer of `f g : A ⟶ B` is `B ⧸ ringConGen (fun x y ↦ ∃ a, f a = x ∧ g a = y)`
   with `RingCon.mk'`.
@@ -440,7 +486,7 @@ For a diagram of `A`-semimodules, define matching families as the submodule of
 transformations and restriction of diagrams, and prove identity and composition.
 Use it for the concrete limit cone and for the multispan description of sheaf conditions.
 
-For a semiring `A`, construct `HasLimits (SemimoduleCat.{v} A)` with limit cone carried by
+For a semiring `A`, construct (Borger–Jun §2, p. 8) `HasLimits (SemimoduleCat.{v} A)` with limit cone carried by
 the matching-family submodule, and `HasColimits (SemimoduleCat.{v} A)`, with
 cokernel-type quotients by `ModuleCon`. Show the forgetful functor to `Type v` preserves limits and
 filtered colimits and that filtered colimits commute with finite limits in `SemimoduleCat A`
@@ -455,7 +501,7 @@ it assigns to `1`. Cokernels do not determine exactness: there is no "kernel equ
 formulation, and statements about exactness must be phrased with equalizers and coequalizers.
 
 *Needs:* Mathlib `ModuleCon`, semimodule tensor products, linear maps and matching families.
-These concrete constructions establish the hypotheses on `SemimoduleCat ℕ` used when
+These concrete constructions establish the hypotheses on `SemimoduleCat.{u} (ULift.{u} ℕ)` used when
 applying §G.0–§G.3; their construction does not depend on that application. The comparison
 with generic internal modules is then supplied by §§G.0–G.1.
 
@@ -467,8 +513,7 @@ with generic internal modules is then supplied by §§G.0–G.1.
   `Spec B → Spec A` is a monomorphism in `Aff`.
 - Localizations `A → A[S⁻¹]` and surjections are epimorphisms; epimorphisms are stable under
   pushout and composition.
-- `CommSemiRingCat.regularEpi_iff_surjective`: a morphism is a regular epimorphism if and only if it
-  is surjective; it is then the coequalizer of its kernel pair, and the kernel pair is
+- A morphism of `CommSemiRingCat` is a regular epimorphism if and only if it is surjective; it is then the coequalizer of its kernel pair, and the kernel pair is
   `RingCon.ker f` viewed as a subsemiring of `A × A`.
 
 **Checks.** `ℕ → ℤ`, `ℕ → ℚ≥0` and `ℕ → ℤ[1/2]` are epimorphisms that are not surjective. The
@@ -489,9 +534,9 @@ class Algebra.CongrFinitePresentation (R A : Type u) [CommSemiring R] [CommSemir
       ringConGen (fun a b ↦ (a, b) ∈ s) = RingCon.ker f.toRingHom
 ```
 
-and `RingHom.CongrFinitePresentation` through `RingHom.toAlgebra`. Prove:
+and its form for a semiring map `f`, through `RingHom.toAlgebra`. Prove:
 
-- `Algebra.congrFinitePresentation_iff_isFinitelyPresentable`: `A` is congruence-finitely
+- `Algebra.congrFinitePresentation_iff_isFinitelyPresentable` (`Suggested.lean`): `A` is congruence-finitely
   presented over `R` if and only if `Under.mk (CommSemiRingCat.ofHom (algebraMap R A))` is
   `IsFinitelyPresentable.{u}` in `Under (CommSemiRingCat.of R)`; this is Toën–Vaquié's
   Definition 2.9(3). Generalise `CommRingCat.isFinitelyPresentable_under`.
@@ -508,6 +553,11 @@ and `RingHom.CongrFinitePresentation` through `RingHom.toAlgebra`. Prove:
 is zero-sum-free and has no zero divisors, any surjection `ℕ[x₁,…,xₙ] → A` sending each variable
 to a nonzero element has zero class `⊥`, so Mathlib's predicate holds whatever the congruence
 kernel is. The same applies to `Module.FinitePresentation` over a semiring. Neither is used.
+
+**Checks.** `ℤ = ℕ[y] ⧸ (1 + y ~ 0)` is congruence-finitely presented over `ℕ`. The zero
+algebra is congruence-finitely presented over every `R`, with `n = 0` and the single pair
+`(1, 0)`. The polynomial semiring `ℕ[x₁, x₂, …]` in countably many variables is not, since it is
+not finitely generated.
 
 *Needs:* §0.1, §0.3; Mathlib `MvPolynomial`, `ringConGen`, `IsFinitelyPresentable`.
 
@@ -534,11 +584,13 @@ def Ideal.toRingCon (I : Ideal R) : RingCon R
 def RingCon.zeroIdeal (c : RingCon R) : Ideal R
 ```
 
-- `Ideal.toRingCon_eq_ringConGen : I.toRingCon = ringConGen (fun a b ↦ a ∈ I ∧ b = 0)`.
+- `I.toRingCon` is `ringConGen (fun a b ↦ a ∈ I ∧ b = 0)`, and is related by `a ~ b` exactly
+  when `a + i = b + j` for some `i, j ∈ I`.
 - `Ideal.gc_toRingCon : GaloisConnection Ideal.toRingCon RingCon.zeroIdeal`.
-- `RingHom.ker_eq_zeroIdeal : RingHom.ker f = (RingCon.ker f).zeroIdeal`.
-- `RingCon.zeroIdeal_mono`, `Ideal.toRingCon_sup`, `Ideal.toRingCon_iSup`, and compatibility with
-  `Ideal.map` along surjections and with `RingCon.comap`.
+- `RingHom.ker f` is the zero class of `RingCon.ker f`.
+- `RingCon.zeroIdeal` is monotone; `Ideal.toRingCon` sends binary and arbitrary suprema of
+  ideals to suprema of congruences; both are compatible with `Ideal.map` along surjections and
+  with `RingCon.comap`.
 
 ### 1.2 Subtractive ideals [D1]
 
@@ -549,9 +601,8 @@ def Ideal.IsSubtractive (I : Ideal R) : Prop := ∀ a i, i ∈ I → a + i ∈ I
 def Ideal.subtractiveClosure (I : Ideal R) : Ideal R
 ```
 
-- `RingCon.zeroIdeal_toRingCon : I.toRingCon.zeroIdeal = I.subtractiveClosure`.
-- `RingCon.isSubtractive_zeroIdeal`: zero classes are subtractive; in particular `RingHom.ker f` is
-  subtractive.
+- The zero class of `I.toRingCon` is `I.subtractiveClosure`.
+- Zero classes of congruences are subtractive; in particular `RingHom.ker f` is subtractive.
 - The Galois connection restricts to an order isomorphism between subtractive ideals and
   ideal-generated congruences, those `c` with `c = c.zeroIdeal.toRingCon`.
 - Every ideal of a ring is subtractive; prime ideals of semirings need not be.
@@ -568,9 +619,9 @@ not ideal-generated. Its kernel `RingCon.ker (ℕ → 𝔹)` differs from `⊥` 
   c.zeroIdeal.toRingCon = c`: if the quotient is a ring, the congruence is generated by its zero
   class. (If `[a] = [b]` and `[e] = -[a]`, then `a + e` and `b + e` lie in the zero class and
   `a + (b + e) = b + (a + e)`.)
-- For `[CommRing R]`: `Ideal.toRingCon_eq_quotient_ringCon : I.toRingCon = Ideal.Quotient.ringCon I`,
-  and `RingCon.orderIsoIdeal : RingCon R ≃o Ideal R` given by `zeroIdeal` with inverse
-  `toRingCon` (Giansiracusa–Giansiracusa, Proposition 2.4.6), with
+- For `[CommRing R]`: `I.toRingCon = Ideal.Quotient.ringCon I`, and an order isomorphism
+  `RingCon R ≃o Ideal R` given by `zeroIdeal` with inverse `toRingCon`
+  (Giansiracusa–Giansiracusa, Proposition 2.4.6), with
   `I.toRingCon.Quotient ≃+* R ⧸ I` commuting with the quotient maps. This is the statement that,
   for rings, the congruence-based theory of this roadmap recovers the ideal-based theory of
   Mathlib.
@@ -616,6 +667,10 @@ description: `x ~ y` if and only if there are `m ∈ M` and `(a, b)` related by 
   restricting to a bijection onto congruences on `R` that are `M`-saturated
   (`n a ~ n b` with `n ∈ M` implies `a ~ b`).
 
+**Check.** For `c = (1 ~ 2)` on `ℕ` and `M` the powers of `2`, the quotient of `ℕ[1/2]` by
+`c.localization M ℕ[1/2]` is `𝔹`: the image of `2 = 1 + 1` in `𝔹` is `1`, so localizing `𝔹`
+at it changes nothing.
+
 *Needs:* §1.1; §2.2 for the kernel statement.
 
 ### Examples
@@ -646,7 +701,8 @@ There are two notions of flatness for a semimodule `M` over a semiring `R`:
 Flat implies mono-flat, because `f` is injective if and only if the diagonal `N → N ×_P N` is an
 isomorphism, a finite-limit condition (Borger–Jun, Proposition 2.4). For rings the two agree,
 because an equalizer of `f, g` is the kernel of `f - g`. Over a semiring there is no subtraction,
-an equalizer is not a kernel, and injectivity carries no information about equalizers. Every
+an equalizer is not a kernel, and it is not known whether preservation of injections implies
+preservation of equalizers (Borger–Jun, after Proposition 2.4). Every
 place where scheme theory uses flatness uses equalizers or pullbacks:
 
 - faithfully flat descent and the sheaf property of representables are statements that
@@ -681,11 +737,15 @@ class Module.LimitFlat (R M : Type*) [CommSemiring R] [AddCommMonoid M] [Module 
   finitely presented module (finite presentation by module congruences) factors through a finite
   free module.
 
-The equational predicate is independent of the universe of test semimodules. The
-prototype states the preservation theorem when the semiring, coefficient semimodule
-and test semimodules use the same universe `u`. The full theorem transports this
-characterization to larger test universes by universe lifts and the finite-free
-criterion; its definitions and comparisons must record those transports.
+The equational predicate is independent of the universe of test semimodules. The Lean
+statement takes the semiring, the coefficient semimodule and the test semimodules in one
+universe `u`; the statement for test semimodules in a larger universe follows by universe lifts
+and the finite-free criterion.
+
+**Checks.** `ℤ` is not equationally flat over `ℕ`: the relation `1 · 1 + 1 · (−1) = 0` with
+`r = (1, 1)`, `s = (0, 0)` would need `a₁ⱼ + a₂ⱼ = 0` in `ℕ`, forcing `a = 0` and hence
+`x₁ = 0`. `M = 0` is flat, with `n = 0`. `M = R` is flat, with `n = 1`, `y = 1` and
+`a i 0 = x i`.
 
 ### 2.2 Basic theory [D2]
 
@@ -699,7 +759,7 @@ criterion; its definitions and comparisons must record those transports.
   filtered colimit (§0.2).
 - Flat modules over an additively cancellative (respectively zero-sum-free) semiring are additively
   cancellative (respectively zero-sum-free) (Borger–Jun, Proposition 2.5).
-- `RingHom.LimitFlat (f : A →+* B) : Prop`, defined through `RingHom.toAlgebra` like Mathlib's
+- Flatness of a semiring map `f : A →+* B`, defined through `RingHom.toAlgebra` like Mathlib's
   ring-only `RingHom.Flat`, with composition and base change.
 
 **Checks.** `ℕ → ℤ` is not flat, not even mono-flat: the injection `ℕ → ℕ ∪ {∞}` (with `∞`
@@ -717,19 +777,21 @@ universe transport of §2.1 (Toën–Vaquié's conservativity, Borger–Jun §4)
 
 - Purity: for `R → S` flat, faithfulness is equivalent to `M → S ⊗ M ⇉ S ⊗ S ⊗ M` being an
   equalizer for every `M` (Borger–Jun, Proposition 4.12).
-- `Module.limitFaithfullyFlat_iff_surjective_comap`: for an `R`-algebra `S`,
-  `LimitFaithfullyFlat R S ↔ LimitFlat R S ∧ Function.Surjective (PrimeSpectrum.comap (algebraMap R S))`
-  (Diklich-Zelich, Corollary 1.3.8, via Propositions 1.3.4 and 1.3.6).
+- An `R`-algebra `S` is faithfully flat if and only if it is flat and
+  `PrimeSpectrum.comap (algebraMap R S)` is surjective (Diklich-Zelich, Corollary 1.3.8, via Propositions 1.3.4 and 1.3.6).
 - Going-down for flat maps: the range of `PrimeSpectrum.comap` of a flat map is stable under
   generalization (Diklich-Zelich, Theorem 1.3.9).
-- `limitFaithfullyFlat_pi_away_iff (f : Fin n → R) :
-  Module.LimitFaithfullyFlat R (∀ i, Localization.Away (f i)) ↔ Ideal.span (Set.range f) = ⊤`
-  (Borger–Jun, Proposition 5.1). Its proof replaces the ring proof's `x - y` by equalities
+- For `f : Fin n → R`, the product `∀ i, Localization.Away (f i)` is faithfully flat over `R` if
+  and only if `Ideal.span (Set.range f) = ⊤` (Borger–Jun, Proposition 5.1). Its proof replaces the ring proof's `x - y` by equalities
   `aⁿ t = aⁿ u` and a partition of unity.
 - A flat epimorphism that is faithfully flat is an isomorphism.
 - For a finite family of flat `R`-algebras `Sᵢ`, the product of the base-change functors is
   conservative if and only if `∏ Sᵢ` is faithfully flat (finite products of semirings,
   Borger–Jun Proposition 2.1).
+
+**Checks.** `ℕ[1/2] × ℕ[1/3]` is not faithfully flat over `ℕ`, since the ideal of `ℕ` generated
+by `2` and `3` is `ℕ \ {1}`, although `ℤ[1/2] × ℤ[1/3]` is faithfully flat over `ℤ`. The family
+`ℤ → ℤ`, `ℤ → ℤ ⧸ 2` jointly detects bijectivity and is not flat (§G.2's Checks).
 
 ### 2.4 Faithfully flat descent [D2]
 
@@ -737,7 +799,7 @@ Apply §G.2 to the internal-module pseudofunctor of §G.1 and transport along §
 semiring dictionary. The following are the concrete forms of that theorem; their
 comparison with the generic descent functor is part of each statement.
 
-- `Module.LimitFaithfullyFlat.comonadic`: for faithfully flat `R → S`, base change
+- For faithfully flat `R → S`, base change
   `SemimoduleCat R ⥤ SemimoduleCat S` is comonadic (Borger–Jun, Theorem 4.1, via Beck's theorem;
   Toën–Vaquié Theorem 2.5).
 - The same for commutative algebras: base change on `Under (CommSemiRingCat.of R)` is comonadic
@@ -782,14 +844,20 @@ image in `PrimeSpectrum ℕ` is `{(0)} ∪ {pℕ}`, which omits for instance the
 ### 3.2 The two Zariski topologies [D2]
 
 - `zariskiPrecoverageTV : Precoverage Aff`: a family `{Spec Aᵢ → Spec A}` is a covering if every
-  `A → Aᵢ` is Zariski open and some finite subfamily has a faithfully flat product (Toën–Vaquié,
-  Definition 2.10(2)). Prove it is stable under base change and composition, contains
+  `A → Aᵢ` is Zariski open and some finite subfamily is `JointlyConservative`: it jointly
+  detects bijectivity of linear maps after extension of scalars, equivalently, by §2.3's last
+  bullet, its product is faithfully flat (Toën–Vaquié, Definition 2.10(2)). Prove it is stable under base change and composition, contains
   isomorphisms, and generates `zariskiTopologyTV : GrothendieckTopology Aff`. The fpqc
   precoverage (Definition 2.10(1)) is defined alongside; it is used only for subcanonicity.
 - `zariskiPrecoveragePrincipal`: families `{Spec A[1/fᵢ] → Spec A}` with `fᵢ` finite and
   `Ideal.span (Set.range f) = ⊤`, closed under isomorphism; `zariskiTopologyPrincipal`
   (Borger–Jun, Remark 5.2).
-- `zariskiTopologyPrincipal ≤ zariskiTopologyTV`, by §2.3 (`limitFaithfullyFlat_pi_away_iff`).
+- `zariskiTopologyPrincipal ≤ zariskiTopologyTV`, by §2.3's criterion for faithful flatness of
+  a product of principal localizations.
+
+**Checks.** For `A = 0` the empty family covers in both precoverages: `Ideal.span ∅ = ⊤`, and
+every linear map between zero modules is bijective. For `A ≠ 0` the empty family covers in
+neither, since `Ideal.span ∅ = ⊥` and the zero map `A → 0` is not bijective.
 
 ### 3.3 Zariski opens are locally principal [D3]
 
@@ -802,9 +870,8 @@ Proof route (Diklich-Zelich, Theorem 1.3.10): for `p` in the range, `A_p → B �
 epimorphism, faithfully flat by §2.3, hence an isomorphism; `A_p` is the filtered colimit of the
 `A[1/g]`, `g ∉ p`, in `Under A`, and finite presentation of `B` (§0.4) gives one `g` with
 `A[1/g] ≅ B[1/g]`; quasi-compactness of `PrimeSpectrum B` (Mathlib `compactSpace`) gives finitely
-many. Marty (Theorems 3.7 and 3.8) gives a second proof route in a strong relative context.
-If using that route, prove every context hypothesis for commutative monoids as part of
-this target; they are not supplier instances assumed here.
+many. Marty (Theorems 3.7 and 3.8) proves the same in a strong relative context; that route
+needs his context hypotheses for commutative monoids.
 
 **Corollary** (`zariskiTopologyTV_eq_principal`). `zariskiTopologyTV = zariskiTopologyPrincipal`.
 Every Toën–Vaquié covering family is refined by a principal one: the faithful flatness of a finite
@@ -879,15 +946,13 @@ property of `P`: for a monomorphism `g : Z → Y`, if there is a `J`-cover of `Z
 `P`-maps `Zᵢ → Z` whose composites to `Y` belong to `P`, then `P g`. This is the precise
 extra condition in `OpenImmersionSite.HasDescent`. The relative-monoid instance of §G.3
 must prove it using finite subcovers of affines, categorical finite presentation and
-descent for commutative algebras, as in Toën–Vaquié Lemma 2.14. The generic site theorem
-assumes the displayed source-locality property, not an undefined notion of finite
-presentation on an arbitrary site.
+descent for commutative algebras, as in Toën–Vaquié Lemma 2.14.
 
 ### 4.2 Definition and first properties [D1]
 
 First instantiate §4.1 at the relative affine site of §G.3 to obtain the scheme category
 for a suitable symmetric monoidal base. The semiring category below is its instance at
-`SemimoduleCat ℕ`, transported through §G.0's affine equivalence. Prove that this
+`SemimoduleCat.{u} (ULift.{u} ℕ)`, transported through §G.0's affine equivalence. Prove that this
 transport identifies actual Yoneda affines, open immersions, pullbacks and gluing maps.
 
 `TauCeti.SemiringScheme.{u}` is `(IsScheme zariskiOpen zariskiTopologyTV).FullSubcategory`.
@@ -1030,7 +1095,7 @@ with `P` the ring maps satisfying `RingHom.IsZariskiOpen` and `J` the topology t
 (Toën–Vaquié §3.1). First prove that it is the FunctorOfPoints roadmap's absolute category:
 
 - on `CommRingCat.{u}ᵒᵖ`, `J` equals the transport along `CommAlgCat.intEquiv` of
-  `TauCeti.CommAlgCat.zariskiTopology ℤ` (both are generated by principal covers: §3.3 for rings,
+  `TauCeti.CommAlgCat.zariskiTopology (ULift.{u} ℤ)` (both are generated by principal covers: §3.3 for rings,
   and `generate_away_mem_zariskiTopology`);
 - an open subfunctor in the sense of §4.1 is an open subfunctor in the sense of
   `TauCeti.FunctorOfPoints.IsOpenSubfunctor` and conversely (for `Spec A`, both are the
@@ -1091,10 +1156,13 @@ structure LocallySemiringedSpace extends SheafedSpace CommSemiRingCat.{u} where
 ```
 
 Morphisms are morphisms of `SheafedSpace` whose stalk maps are `IsLocalHom`. Prove that in a local
-semiring the non-units form the unique maximal ideal, so locality of a stalk map means that
-non-units go to non-units. Construct the fully faithful functor
+semiring the non-units form the unique maximal ideal (Borger–Jun §2, p. 8), so locality of a
+stalk map means that non-units go to non-units. Construct the fully faithful functor
 `LocallyRingedSpace.toLocallySemiringedSpace` along `forget₂ CommRingCat CommSemiRingCat`
 (which preserves the filtered colimits computing stalks).
+
+**Check.** `ℕ` is local, its only unit being `1`; `ℕ × ℕ` is not, since `(1, 0) + (0, 1)` is a
+unit and neither summand is.
 
 **Pitfall.** Local semirings behave differently: `ℝ≥0` is a semifield with the nontrivial quotient
 `𝔹`, so residue semifields are not simple objects.
@@ -1111,7 +1179,8 @@ Generalise `AlgebraicGeometry.StructureSheaf` from `[CommRing R]` to `[CommSemir
 - `Spec R` as a `LocallySemiringedSpace`; `Spec` is a functor
   `CommSemiRingCatᵒᵖ ⥤ LocallySemiringedSpace`.
 
-**Pitfall.** Mathlib's proofs of `toBasicOpen_injective` and `toBasicOpen_surjective` use
+**Pitfall.** Mathlib's proofs of `StructureSheaf.toBasicOpenₗ_injective` and
+`StructureSheaf.toBasicOpenₗ_surjective` use
 subtraction (`sub_eq_zero`). Every step must be restated as an equality `cⁿ a = cⁿ b` in a
 localization, and the gluing uses a partition of unity `fᴺ = ∑ bᵢ hᵢ` with
 `a := ∑ bᵢ aᵢ`; the same computation as Borger–Jun's proof of Proposition 5.1. §0.2's
@@ -1152,8 +1221,8 @@ and Mathlib's `Scheme.toLocallyRingedSpace`.
 
 Literature: Giansiracusa–Giansiracusa, Remark 3.1.1, asserts without proof that their category is
 equivalent to Toën–Vaquié's; Borger–Jun, Remark 5.3, assert that the locally semiringed approach
-(attributed to Jun) is equivalent to the principal-topology version. The construction and comparison in this layer are required proof targets;
-the comparison of topologies in §3.3 identifies the two sites.
+(attributed to Jun) is equivalent to the principal-topology version. The comparison of
+topologies in §3.3 identifies the two sites.
 
 ### 6.5 Quasi-coherent modules and congruence sheaves [D2]
 
@@ -1210,11 +1279,9 @@ semiring end goals.
   Remark 3.3.2). Only the general semiring material is used.
 - Y. Katsov, *On flat semimodules over semirings*, Algebra Universalis 51 (2004), 287–299,
   https://doi.org/10.1007/s00012-004-1865-1 (cited in Mathlib's `Mathlib/RingTheory/Flat/Basic.lean`).
-- Y. Katsov, T. G. Nam, J. Zumbrägel, *On simpleness of semirings and complete semirings*,
-  [arXiv:1105.5591](https://arxiv.org/abs/1105.5591), §5.
 - J. S. Golan, *Semirings and their Applications*, Kluwer, 1999: congruences, k-ideals (subtractive
   ideals), the Bourne congruence.
 - M. Demazure, P. Gabriel, *Groupes algébriques I*, 1970, Chapitre I, §1: the functor-of-points
-  comparison for rings followed in §6.4.
+  comparison for rings.
 
 ---
