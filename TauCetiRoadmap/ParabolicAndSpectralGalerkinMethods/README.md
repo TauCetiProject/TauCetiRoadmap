@@ -162,12 +162,14 @@ The layers are in build order: each layer needs only earlier layers and the supp
 - **Error bound** (`semidiscrete_error_le`): with `Ru t` and `Rdu t` the Ritz projections of
   `u t` and `u'(t)`, and `a` positive on `S`,
   `‖ι(uh t - u t)‖ ≤ ‖ι(uh 0 - Ru 0)‖ + ‖ι(Ru t - u t)‖ + ∫₀ᵗ ‖ι(Rdu - u')‖`. Thomée, proof of
-  Theorem 1.2, (1.23)–(1.29), pp. 8–9; Ern–Guermond III, Theorem 66.9, (66.15), p. 141, in the
-  `V'` norm. Proof route: `θ = uh - Ru` satisfies `⟪ι θ', ι χ⟫ + a(θ, χ) = -⟪ι ρ', ι χ⟫` on `S`,
-  and `d/dt ‖ι θ‖² ≤ 2 ‖ι ρ'‖ ‖ι θ‖`.
+  Theorem 1.2, (1.23)–(1.29), pp. 8–9; compare Ern–Guermond III, Theorem 66.9, (66.15), p. 141,
+  a variant with the defect in an `L²`-in-time `V'` norm with a decay weight. Proof route:
+  `θ = uh - Ru` satisfies `⟪ι θ', ι χ⟫ + a(θ, χ) = -⟪ι ρ', ι χ⟫` on `S`, and
+  `d/dt ‖ι θ‖² ≤ 2 ‖ι ρ'‖ ‖ι θ‖`.
 - **Decay** (`semidiscrete_error_le_exp`): if moreover `λ ‖ι χ‖² ≤ a(χ, χ)` on `S`, the initial
   term carries `e^{-λt}` and the integrand `e^{-λ(t-s)}`. Thomée (1.30), p. 9, and (1.31), p. 10;
-  Ern–Guermond III, Remark 66.10, p. 141, and (66.16), p. 141.
+  compare Ern–Guermond III, Remark 66.10 and (66.16), p. 141, where the decay weight sits inside
+  an `L²`-in-time norm.
 
 *Needs:* 1.1; Tau Ceti `TauCeti.PDE.existsUnique_galerkinSolution`.
 
@@ -194,8 +196,8 @@ The layers are in build order: each layer needs only earlier layers and the supp
 - **Backward Euler** (`backwardEuler_error_le`): with `u2` the second derivative of `ι ∘ u`,
   `‖ι(U^n - u(nk))‖` is at most `‖ι(U^0 - Ru 0)‖ + ‖ι(Ru(nk) - u(nk))‖`
   `+ ∫₀^{nk} ‖ι(Rdu - u')‖ + k ∫₀^{nk} ‖u2‖`.
-  Thomée, Theorem 1.5 and its proof, (1.49)–(1.52), p. 15; Ern–Guermond III, Theorem 67.9,
-  p. 153.
+  Thomée, Theorem 1.5 and its proof, (1.49)–(1.52), p. 15; compare Ern–Guermond III, Theorem 67.9,
+  (67.15), p. 153, an `L²`-in-time variant with decay, for `k ≤ ρ/2`.
 - **Crank–Nicolson** (`crankNicolson_error_le`): with `u3` the third derivative of `ι ∘ u` and
   `w` with `a(u, χ) = ⟪w, ι χ⟫` (`w = -Δu` for the heat equation) twice differentiable,
   the last term is replaced by `(k²/8) ∫ ‖u3‖ + (k²/4) ∫ ‖w2‖`. Thomée, Theorem 1.6 and its
@@ -222,8 +224,9 @@ The layers are in build order: each layer needs only earlier layers and the supp
 ### 2.1 The Dirichlet form, approximation order and the Ritz projection
 
 - `dirichletForm Ω`, with `dirichletForm_apply`: it is `TauCeti.PDE.energyFormH1` with matrix `1`
-  and no lower-order terms, the weak form of `-Δ` (Thomée (1.5), p. 2). Proved in
-  `Suggested.lean`.
+  and no lower-order terms, the weak form of `-Δ` (Thomée (1.5), p. 2). `dirichletForm_apply`
+  closes by unfolding and Tau Ceti's `TauCeti.PDE.energyFormH1L0_apply`: a proved sanity check
+  of the bundled form, not a target.
 - `HasApproximationOrder Ω r C S` (Conventions).
 - **Ritz projection error** (`exists_ritz_error_le`): for `r ≥ 2`, elliptic regularity and
   approximation order `r`, there is `C'` with
@@ -252,7 +255,8 @@ The layers are in build order: each layer needs only earlier layers and the supp
   lifts `ur t`, `urt t` of `u(t)`, `u'(t)` to `H^r`,
   `‖uh(t) - u(t)‖ ≤ ‖uh(0) - u(0)‖ + C' h^r (|u(0)|_r + |u(t)|_r + ∫₀ᵗ |u_t|_r)`. Thomée,
   Theorem 1.2, p. 8, with (1.25), p. 9, where `|u(t)|_r` is bounded by `|v|_r + ∫ |u_t|_r`;
-  Ern–Guermond III, Corollary 66.13, p. 142. Proof route: 1.2 with 2.1.
+  compare Ern–Guermond III, Corollary 66.13, (66.18), p. 142, an `L²`-in-time variant with
+  decay. Proof route: 1.2 with 2.1.
 - **Backward Euler** (`exists_backwardEuler_error_le`): the same with `u(nk)` and the extra term
   `k ∫₀^{nk} ‖u_tt‖`. Thomée, Theorem 1.5, p. 15; Bartels, Theorem 3.10, p. 72, for piecewise
   linears. Proof route: 1.3 with 2.1.
@@ -291,28 +295,50 @@ The layers are in build order: each layer needs only earlier layers and the supp
 - Scalar `T = τ > 0`, `e(0) = 0`, `ρ` a random sum of four cosines, 300 trials with
   `τ ∈ [10⁻³, 10²]`: the largest ratio of `‖e(t)‖²` to the bracket is `0.604 ≤ 8`.
 - Negative control: `H = ℝ`, `T = -1` (not positive semidefinite), `ρ = 1`: the solution of
-  `-e' + e = 1`, `e(0) = 0`, is `e = 1 - eᵗ`, and at `t = 3` the left side `(e³ - 1)² = 364.4`
+  `-e' + e = 1`, `e(0) = 0`, is `e = 1 - eᵗ`, and at `t = 3` the left side `(e³ - 1)² = 364.3`
   exceeds the right side `8 (1 + 1) = 16`.
 
 ### 3.2 The heat equation with data in `L²`
 
+- **The exact solution operator.** For bounded `Ω` and `v ∈ L²(Ω)`, `E(t)v` is the weak solution
+  of PDE §6.2 with `f = 0` and `u₀ = v`. With `(λ_j, φ_j)` the Dirichlet eigenpairs of PDE §4.4,
+  `E(t)v = ∑ e^{-λ_j t} ⟨v, φ_j⟩ φ_j` in `L²(Ω)` for `t ≥ 0`, and, with
+  `|w|_s² = ∑ λ_j^s ⟨w, φ_j⟩²`, the smoothing bounds
+  `|∂ₜˡ E(t)v|_q ≤ C t^{-(q-s)/2-l} |v|_s` hold for `t > 0`, `0 ≤ s ≤ q`, `l ≥ 0`, with `C`
+  depending on `q - s` and `l`; in particular `‖∇E(t)v‖ ≤ C t^{-1/2} ‖v‖`. Thomée, the
+  representation on p. 39 and Lemma 3.2, pp. 39–40. Proof route: the Galerkin approximants of
+  PDE §6.2 in the eigenbasis are the partial sums of the series, and the bounds are termwise.
+- **Smooth data.** Under the hypotheses of the next item and for `v ∈ H²(Ω) ∩ H¹₀(Ω)` with
+  `uh(0)` the `L²` projection of `v`, `‖uh(t) - u(t)‖ ≤ C h² |v|_{H²}` for `t ≥ 0`. Thomée,
+  Theorem 3.1, p. 41, with `r = 2` and Lemma 3.1, p. 38, for `Ḣ² = H² ∩ H¹₀`. Proof route: 3.1
+  (through Thomée's Lemma 3.4, p. 42) with `ρ = -(Tₕ - T) uₜ`, where `T` and `Tₕ` are the exact
+  and discrete solution operators of the Dirichlet problem, and `‖(Tₕ - T) g‖ ≤ C h² ‖g‖` from
+  2.1. This is not 2.2, which assumes a solution with `H^r` lifts up to `t = 0`.
 - **Nonsmooth data** (`exists_nonsmooth_error_le`): for bounded `Ω`, elliptic regularity,
   approximation order `2`, `u` a strong solution on `Ioi 0` with `u(t) → v` in `L²` and
   `uh(0)` the `L²` projection of `v`,
   `‖uh(t) - u(t)‖ ≤ C' h² / (t + h²) ‖v‖` for `t > 0`. Thomée, Theorem 3.2, p. 43, with `r = 2`
-  and the remark on p. 44 that `t` may be replaced by `t + h²`. Proof route: 3.1 with
-  `ρ = R u - u` and the spectral bounds of Thomée, Lemma 3.2, p. 39, for the first-order estimate
+  and the remark on p. 44 that `t` may be replaced by `t + h²`. Such a `u` is `E(t)v` of the
+  first item, by uniqueness of the weak solution of PDE §6.2. Proof route: 3.1 with
+  `ρ = R u - u` and the smoothing bounds of the first item for the first-order estimate
   `C h t^{-1/2} ‖v‖` (Thomée (3.12), p. 43), then the iteration
-  `F(t) = F(t/2) E(t/2) + E(t/2) F(t/2) + F(t/2)²` of p. 43 with the smooth-data estimate of
-  Thomée, Theorem 3.1, p. 41. The heat semigroup `E(t)` and the Dirichlet eigenbasis are those of
-  PDE §6.3 and §4.4.
-- **Higher order.** Under elliptic regularity of order `r - 2` and approximation order `r`, the
-  rate is `h^r t^{-r/2} ‖v‖`. Thomée, Theorem 3.2, p. 43, and Theorem 3.3, p. 44.
+  `F(t) = F(t/2) E(t/2) + E(t/2) F(t/2) + F(t/2)²` of p. 43 with the smooth-data estimate of the
+  second item.
+- **Higher order.** Let `r ≥ 2`, let the family have approximation order `r`, and assume elliptic
+  regularity of order `r`: for `2 ≤ s ≤ r` and `g ∈ H^{s-2}(Ω)` the solution `w ∈ H¹₀(Ω)` of
+  `-Δw = g` lies in `H^s(Ω)` with `|w|_{H^s} ≤ C ‖g‖_{H^{s-2}}` (for `s = 2` this is
+  `HasAdjointH2Regularity`). Then the error is at most `C h^r t^{-r/2} ‖v‖` for `t > 0`. Thomée,
+  Theorem 3.2, p. 43, under his hypothesis (ii), p. 40, which these two assumptions give, and
+  Theorem 3.3, p. 44.
 
-*Needs:* 1.2, 2.1, 3.1; PDE §4.4, §6.3.
+*Needs:* 1.2, 2.1, 3.1; PDE §4.4, §6.2.
 
 **Checks.**
 
+- `Ω = (0, π)`, `v = sin x`: `E(t)v = e^{-t} sin x`, the one-term series. For `v = 1` the
+  series `∑_{k odd} 4/(πk) e^{-k²t} sin kx` has `L²` norm `1.4603` at `t = 0.1` and `0.5871` at
+  `t = 1`, decreasing to `0`. Negative control: the Gaussian semigroup of PDE §6.3 keeps the
+  constant `1`, whose norm on `(0, π)` is `√π = 1.7725` at every `t`, so it is not `E(t)`.
 - `d = 1`, piecewise linears, `v = 1` on `(0, 1)` (not in `H¹₀`): `t h⁻² × error` is
   `0.0120, 0.0124, 0.0125` at `t = 0.01` and `0.0302, 0.0300, 0.0299` at `t = 0.1` for
   `n = 8, 16, 32`, the rate `h² / t`.
@@ -383,8 +409,9 @@ The layers are in build order: each layer needs only earlier layers and the supp
 ### 4.3 Error estimates
 
 - **Global error** (`exists_dg_error_sq_le`): for `q ≥ 1` there is `C` such that for every finite
-  dimensional `S`, symmetric positive semidefinite `A`, `k > 0` and `u` of class `C^q` solving
-  `u' + Au = f`, `‖U^N - u(Nk)‖² ≤ C k^{2q} ∫₀^{Nk} ⟪A u^{(q)}, u^{(q)}⟫`. Thomée, Theorem 12.1,
+  dimensional real inner product space `S` (in any one universe), symmetric positive
+  semidefinite `A`, `k > 0` and `u` of class `C^q` solving `u' + Au = f`,
+  `‖U^N - u(Nk)‖² ≤ C k^{2q} ∫₀^{Nk} ⟪A u^{(q)}, u^{(q)}⟫`. Thomée, Theorem 12.1,
   (12.8), p. 207, with `|v|₁² = ⟪Av, v⟫`.
 - **Nodal superconvergence** (`exists_dg_nodal_superconvergence`): for `q ≥ 2`,
   `‖U^N - u(Nk)‖² ≤ C k^{4q-2} ∫₀^{Nk} ⟪A^{2q-1} u^{(q)}, u^{(q)}⟫`. Thomée, Theorem 12.3,
@@ -423,13 +450,16 @@ The layers are in build order: each layer needs only earlier layers and the supp
 
 ### 5.2 Truncation of the Fourier series
 
-- **Sobolev norms.** The truncation error `‖∂^l (P_N u - u)‖ ≤ N^{l-m} |u|_m` (Shen–Tang–Wang,
-  Theorem 2.1, (2.48), pp. 34–35; Canuto et al., (5.1.9)–(5.1.10), p. 270) is
-  FastAndNonequispacedFourierTransforms §5.3; in Fourier coefficients it is the termwise bound
-  `|k|^{2l} ≤ N^{2(l-m)} |k|^{2m}` for `|k| > N`, and it is not restated here.
+- **Sobolev norms.** For the symmetric truncation of this layer, which keeps `|k| ≤ N`,
+  the bound `‖∂^l (P_N u - u)‖ ≤ N^{l-m} |u|_m` with constant `1` is, in Fourier coefficients,
+  the termwise inequality `|k|^{2l} ≤ N^{2(l-m)} |k|^{2m}` for `|k| > N`, which needs no
+  supplier and is not restated here (Shen–Tang–Wang, Theorem 2.1, (2.48), pp. 34–35; Canuto et
+  al., (5.1.9)–(5.1.10), p. 270). FastAndNonequispacedFourierTransforms §5.3 owns the estimate
+  with an unspecified constant, in the full norms, for its band `−N ≤ k < N`.
 - **Maximum norm** (`norm_sub_truncation_sq_le`): for `u` continuous and `m > 1/2`,
   `|u(x) - P_N u(x)|² ≤ 2/(2m - 1) N^{1-2m} ∑ |k|^{2m} |û_k|²`. Shen–Tang–Wang, Theorem 2.2,
-  (2.49), p. 35, which prints the constant `1/(2m - 1)` under the square root: the proof bounds
+  (2.49), p. 35, whose seminorm (2.46), p. 34, is the same coefficient sum with no factor `2π`,
+  and which prints the constant `1/(2m - 1)` under the square root: the proof bounds
   the sum over `|k| > N` of `|k|^{-2m}`, which counts both signs of `k`, by one integral
   `∫_N^∞ x^{-2m}`. Pointwise convergence of the Fourier series:
   `has_pointwise_sum_fourier_series_of_summable`.
@@ -555,9 +585,10 @@ The layers are in build order: each layer needs only earlier layers and the supp
 - `u = 1 - x²`, `N = 2`: `p = u` and both errors vanish, as the bound with `m = 3 ≤ N + 1`
   requires.
 - Theorem 3.38 states its constant independent of `m`. For `u = (1 - x²) L_N'` (degree `N + 1`,
-  vanishing at `±1`) and `m = N + 1`, the error `u' - p'` is the `L_N` component of `u'`, and
-  (3.283) with its factor `√((N - m + 1)!/N!) (N + m)^{(1-m)/2}` needs `c ≥ 1.225`, `1.443`,
-  `2.308`, `4.988`, `23.18` for `N = 1, 2, 5, 10, 20`.
+  vanishing at `±1`) and `m = N + 1`, the error `u' - p'` is the component of `u'` along the
+  Legendre polynomial of degree `N`, and (3.283) with its factor
+  `√((N - m + 1)!/N!) (N + m)^{(1-m)/2}` needs `c ≥ 1.225`, `1.443`, `2.308`, `4.988`, `23.18`
+  for `N = 1, 2, 5, 10, 20`.
 
 ## Layer 7: Legendre–Gauss–Lobatto interpolation and the Legendre–Galerkin method
 
@@ -642,10 +673,12 @@ consumed; 6.1 owns only the identification of SpecialFunctionsOrthogonalPolynomi
 Gram–Schmidt polynomials of the Jacobi measure with them and its monic corollaries.
 
 It does not build Sobolev spaces (`TauCeti.W1p0`, `TauCeti.Wkp` are Tau Ceti's), the weak
-parabolic solution (PDE §6.2), the heat semigroup (PDE §6.3) or the Dirichlet eigenbasis (PDE
-§4.4). Meshes, Lagrange finite elements, Céa's lemma and the abstract Aubin–Nitsche lemma are
-GalerkinMethodsAndLagrangeFiniteElements (§§1.3–1.4, 4–6); its elliptic regularity hypothesis is
-copied, not proved. Orthogonality measures, the monic orthogonal polynomials, their zeros and
+parabolic solution (PDE §6.2) or the Dirichlet eigenbasis (PDE §4.4); 3.2 owns the expansion
+of the Dirichlet solution operator in that eigenbasis and its smoothing bounds. PDE §6.3 builds
+the Gaussian semigroup on `ℝⁿ`, which is not used. Meshes, Lagrange finite elements, Céa's
+lemma and the abstract Aubin–Nitsche lemma are GalerkinMethodsAndLagrangeFiniteElements
+(§§1.3–1.4, 4–6); its elliptic regularity hypothesis is copied, not proved. Orthogonality
+measures, the monic orthogonal polynomials, their zeros and
 Gauss quadrature are SpecialFunctionsOrthogonalPolynomialsGeneral (§§2.1, 2.2, 5.1, 5.3);
 Bernstein's inequality in the maximum norm is PolynomialInterpolationAndBestApproximation §4.1.
 The trigonometric interpolant on the band −N ≤ k < N and the truncation and interpolation errors
@@ -665,7 +698,7 @@ Gauss–Radau and Gauss–Lobatto quadrature errors are outside both.
   `AddCircle.haarAddCircle`, `hasSum_sq_fourierCoeff`,
   `has_pointwise_sum_fourier_series_of_summable`.
 - **Polynomials and linear algebra:** `Lagrange.interpolate`, `Polynomial.derivative`,
-  `LinearMap.IsSymmetric`, `ContinuousLinearMap.gelfandDual` (Tau Ceti).
+  `LinearMap.IsSymmetric`.
 
 ### From Tau Ceti
 
@@ -682,10 +715,11 @@ Gauss–Radau and Gauss–Lobatto quadrature errors are outside both.
 ### From PDE
 
 - §4.1: the weak form of `-Δ` with homogeneous Dirichlet conditions (2.1).
-- §4.4: the Dirichlet eigenbasis, for the spectral bounds in the proof route of 3.2.
-- §6.2: the weak parabolic solution and its energy identity, of which the strong solution of
-  Layer 2 is the regular case.
-- §6.3: the heat semigroup, the exact solution operator `E(t)` of 3.2.
+- §4.4: the Dirichlet eigenbasis `(λ_j, φ_j)` of `L²(Ω)` with positive eigenvalues, in which
+  3.2 expands `E(t)`.
+- §6.2: existence and uniqueness of the weak parabolic solution and its energy identity, of
+  which the strong solution of Layer 2 is the regular case; with `f = 0` and `u₀ = v` it is the
+  exact solution operator `E(t)v` of 3.2.
 
 ### From GalerkinMethodsAndLagrangeFiniteElements
 
@@ -747,7 +781,8 @@ parabolic Galerkin approximations used in 1.2.
 - V. Thomée, *Galerkin Finite Element Methods for Parabolic Problems*, 2nd ed., Springer Series
   in Computational Mathematics 25, Springer, 2006.
 - A. Ern and J.-L. Guermond, *Finite Elements III: First-Order and Time-Dependent PDEs*, Texts in
-  Applied Mathematics 74, Springer, 2021. Cited as Ern–Guermond III.
+  Applied Mathematics 74, Springer, 2021. Cited as Ern–Guermond III, with the page numbers of
+  the Springer volume (the open version hal-03226051 has its own pagination).
 - S. Bartels, *Numerical Methods for Nonlinear Partial Differential Equations*, Springer Series
   in Computational Mathematics 47, Springer, 2015.
 - J. Shen, T. Tang and L.-L. Wang, *Spectral Methods: Algorithms, Analysis and Applications*,

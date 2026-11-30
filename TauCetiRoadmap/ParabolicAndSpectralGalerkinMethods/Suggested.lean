@@ -31,8 +31,9 @@ and §1.3, through GalerkinMethodsAndLagrangeFiniteElements) and `HasAdjointH2Re
 and `zeros` (SpecialFunctionsOrthogonalPolynomialsGeneral, §§2.1, 2.2 and 5.1); `jacobi` and
 `jacobiMeasure` (LaguerreJacobi, §§3.2 and 4.1).
 
-Proved declarations: `norm_le_of_isPivotProjection` and `dirichletForm_apply` are headlines that
-close by unfolding; `hasDerivAt_dgPoly` is a supporting step, not a target. The `#check` lines
+Proved declarations: `norm_le_of_isPivotProjection` is a headline with a three-line proof;
+`dirichletForm_apply` (the bundled form is the energy form of `-Δ`) and `hasDerivAt_dgPoly` are
+proved sanity checks and supporting steps, not targets. The `#check` lines
 at the end of the file pin the upstream declarations that the README names.
 -/
 
@@ -41,6 +42,8 @@ at the end of the file pin the upstream declarations that the README names.
 noncomputable section
 
 namespace TauCetiRoadmap.ParabolicAndSpectralGalerkinMethods
+
+universe u
 
 open TauCeti TauCeti.PDE MeasureTheory Set Metric Filter TopologicalSpace Polynomial
 open scoped ENNReal NNReal Topology InnerProductSpace Real
@@ -271,7 +274,7 @@ def dirichletForm (Ω : Opens (E d)) : W1p0 volume Ω 2 →L[ℝ] W1p0 volume Ω
       (energyIntegrand (1 : Matrix (Fin d) (Fin d) ℝ) (0 : E d) (0 : ℝ)))
 
 omit [NeZero d] in
-/-- The Dirichlet form is the energy form of `-Δ` (README 2.1). -/
+/-- Sanity check, not a target (README 2.1): the Dirichlet form is the energy form of `-Δ`. -/
 theorem dirichletForm_apply (u v : W1p0 volume Ω 2) :
     dirichletForm Ω u v = energyFormH1 (fun _ => (1 : Matrix (Fin d) (Fin d) ℝ)) 0 0
       (u : W1p volume Ω 2) (v : W1p volume Ω 2) := by
@@ -501,7 +504,7 @@ theorem isDGStep_of_isDGHeatStep (A : S →L[ℝ] S) {lam : ℝ} {x : S} (hx : A
 
 /-- **Global DG error** (README 4.3): `‖U^N - u(t_N)‖² ≤ C k^{2q} ∫₀^{t_N} |u^{(q)}|₁²`. -/
 theorem exists_dg_error_sq_le (q : ℕ) (hq : 1 ≤ q) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : Type) [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : Type u) [NormedAddCommGroup S] [InnerProductSpace ℝ S]
       [FiniteDimensional ℝ S] (A : S →L[ℝ] S), (A : S →ₗ[ℝ] S).IsSymmetric →
       (∀ x, 0 ≤ ⟪A x, x⟫_ℝ) → ∀ k : ℝ, 0 < k → ∀ f u : ℝ → S, ContDiff ℝ q u →
       (∀ t, 0 ≤ t → deriv u t + A (u t) = f t) → ∀ c : ℕ → Fin q → S,
@@ -513,7 +516,7 @@ theorem exists_dg_error_sq_le (q : ℕ) (hq : 1 ≤ q) :
 /-- **Nodal superconvergence** (README 4.3), `q ≥ 2`:
 `‖U^N - u(t_N)‖² ≤ C k^{4q-2} ∫₀^{t_N} |u^{(q)}|²_{2q-1}`. -/
 theorem exists_dg_nodal_superconvergence (q : ℕ) (hq : 2 ≤ q) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : Type) [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : Type u) [NormedAddCommGroup S] [InnerProductSpace ℝ S]
       [FiniteDimensional ℝ S] (A : S →L[ℝ] S), (A : S →ₗ[ℝ] S).IsSymmetric →
       (∀ x, 0 ≤ ⟪A x, x⟫_ℝ) → ∀ k : ℝ, 0 < k → ∀ f u : ℝ → S, ContDiff ℝ q u →
       (∀ t, 0 ≤ t → deriv u t + A (u t) = f t) → ∀ c : ℕ → Fin q → S,
@@ -744,7 +747,6 @@ end LegendreGalerkin
 #check @TauCeti.PDE.energyFormH1L0_apply
 #check @TauCeti.PDE.IsWeakSolutionDirichlet
 #check @TauCeti.PDE.existsUnique_galerkinSolution
-#check @ContinuousLinearMap.gelfandDual
 #check @MeasureTheory.memLp_top_const
 #check @fourierBasis
 #check @fourierBasis_repr
