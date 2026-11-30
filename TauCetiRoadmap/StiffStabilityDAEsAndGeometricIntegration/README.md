@@ -4,29 +4,33 @@
 methods for stiff problems, the first convergence theory for differential-algebraic equations, and
 the structure-preserving side of time integration. Its headline theorems are:
 
-- the Padé approximants to `e^z`: their explicit numerators and denominators, the leading error
-  constant, uniqueness, simple zeros and poles, the theorem of Wanner, Hairer and Nørsett that the
-  `(k, j)` approximant is A-acceptable exactly for `k ≤ j ≤ k + 2`, and the order-star bound
-  `p ≤ 2 k₁ + 2` for every A-acceptable rational approximation;
+- the Padé approximants to `e^z`, whose explicit form, order condition and normalized uniqueness
+  come from MatrixFunctionsAndMatrixEquations §4.1: their exact degrees, the leading error
+  constant, uniqueness up to the factor `Q(0)`, simple zeros and poles, the theorem of Wanner,
+  Hairer and Nørsett that the `(k, j)` approximant is A-acceptable exactly for `k ≤ j ≤ k + 2`,
+  and the order-star bound `p ≤ 2 k₁ + 2` for every A-acceptable rational approximation;
 - the six classical families of fully implicit methods (Gauss, Radau IA and IIA, Lobatto IIIA,
   IIIB and IIIC): their orders, their stability functions as Padé approximants, A-stability and,
   for Radau and Lobatto IIIC, L-stability;
-- nonlinear stability: algebraic stability implies B-stability, B-stability implies
-  AN-stability, AN-stability implies A-stability, and for distinct nodes the three nonlinear
-  notions coincide; Gauss, Radau IA, Radau IIA and Lobatto IIIC are algebraically stable while
-  Lobatto IIIA and IIIB are not even AN-stable;
+- nonlinear stability, on top of the algebraic and AN-stability theory of
+  NonlinearStabilityOfTimeSteppingSchemes §§1.1–1.3: B-stability implies AN-stability,
+  AN-stability implies A-stability when `1 − z A` is invertible on the closed left half-plane,
+  the Burrage–Butcher criterion for small arguments, and for distinct nodes algebraic, B- and
+  AN-stability coincide; Gauss, Radau IA, Radau IIA and Lobatto IIIC are algebraically stable
+  while Lobatto IIIA and IIIB are not even AN-stable;
 - linear constant-coefficient differential-algebraic equations: the Weierstrass form of a regular
   pencil, the invariance of its nilpotency index, the solution formula of the algebraic part, and
   the equality of the differentiation index (through derivative arrays) with the nilpotency index;
 - semi-explicit index-one problems: the order `p` of the differential variable and the reduced
   order of the algebraic variable for Runge–Kutta methods according to the value of the stability
-  function at infinity, divergence when that value exceeds one in modulus, and order `p` for
-  multistep methods stable at zero and at infinity;
+  function at infinity, divergence on a test problem when that value exceeds one in modulus and
+  the one-step defect has a nonzero leading term, and order `p` for multistep methods with
+  `α_k ≠ 0` that are stable at zero and at infinity;
 - the exponential Euler method for parabolic problems: order one in the fractional-power norm of
   an analytic semigroup, with a constant that does not depend on the stiffness;
 - symplectic Runge–Kutta methods: the Gauss methods satisfy the symplecticity condition,
-  irreducible symplectic methods must satisfy it, and no Runge–Kutta method conserves the
-  determinant in dimension three or more;
+  irreducible symplectic methods must satisfy it, and no consistent Runge–Kutta method
+  conserves the determinant in dimension three or more;
 - backward error analysis: the recursion of the modified equation, its form for a method of order
   `p`, the Cauchy estimates of the Taylor coefficients, the Benettin–Giorgilli bounds and the
   exponentially small local error of the optimally truncated modified equation, the modified
@@ -41,8 +45,11 @@ sibling roadmap RungeKuttaOrderTheoryAndBSeries, which supplies rooted trees, th
 the simplifying assumptions and the Gauss, Radau IIA and Lobatto IIIA collocation methods; on
 [LinearMultistepMethods](../LinearMultistepMethods/README.md), which supplies multistep methods
 and the root condition; and on [ExponentialIntegrators](../ExponentialIntegrators/README.md),
-which supplies the exponential Euler method and mild solutions in the non-parabolic setting. The
-leapfrog map of
+which supplies the exponential Euler method and mild solutions in the non-parabolic setting; on
+the sibling roadmap MatrixFunctionsAndMatrixEquations (pull request #3256), which supplies the Padé
+polynomials of `e^z`; and on NonlinearStabilityOfTimeSteppingSchemes (pull request #3304), which
+supplies algebraic stability, the AN-stability function and their equivalence for distinct nodes.
+The leapfrog map of
 [LangevinAndHamiltonianMonteCarlo](../LangevinAndHamiltonianMonteCarlo/README.md) is recovered as
 a Strang splitting. The material is a synthesis of Hairer–Wanner, Hairer–Lubich–Wanner,
 Kunkel–Mehrmann and Hochbruck–Ostermann (see [References](#references)). Headlines that restate a
@@ -59,10 +66,12 @@ for Layer 4, `TauCeti/Analysis/Semigroups/Analytic/` for Layer 6 and
 
 ## How to read the build
 
-Layer 1 is complex analysis of rational approximations to `e^z` and uses nothing else. Layer 2
+Layer 1 is complex analysis of rational approximations to `e^z` and uses only the Padé
+polynomials of MatrixFunctionsAndMatrixEquations §4.1. Layer 2
 attaches Padé approximants to the six implicit families; it uses Layer 1, the stability function
 of OneStepMethodsForODEs §5 and the order theory of RungeKuttaOrderTheoryAndBSeries §§4–6.
-Layer 3 is the nonlinear stability theory and uses Layer 2 only for its examples. Layer 4 is
+Layer 3 is the nonlinear stability theory; it uses NonlinearStabilityOfTimeSteppingSchemes
+§§1.1–1.3 and Layer 2 only for its examples. Layer 4 is
 linear algebra of matrix pencils and is independent of Layers 1–3. Layer 5 combines the order
 theory, the value of the stability function at infinity and the implicit function theorem for
 index-one problems; its multistep part uses LinearMultistepMethods §§1–3. Layer 6 is semigroup
@@ -95,7 +104,9 @@ These are fixed for every target. A statement that departs from them is a differ
   injective enumeration of `s` roots of `P`.
 - **Polynomial stability function.** `ButcherTableau.stabNum` and `ButcherTableau.stabDen` are
   `det (1 − X A + X 𝟙 bᵀ)` and `det (1 − X A)` in `ℂ[X]`; by OneStepMethodsForODEs §5.1 their
-  quotient is the stability function wherever `det (1 − z A) ≠ 0`. A rational function `P / Q`
+  quotient is the stability function wherever `det (1 − z A) ≠ 0`. `padeNum` and `padeDen` are
+  those of MatrixFunctionsAndMatrixEquations §4.1, carried as local copies. A rational function
+  `P / Q`
   is `IsAAcceptable` when `Q` has no zero and `‖P / Q‖ ≤ 1` on `Re z ≤ 0`. Padé approximants are
   normalized by `Q(0) = 1`, and the `(k, j)` approximant has numerator degree `k` (HW's
   convention, the transpose of some other texts).
@@ -103,8 +114,11 @@ These are fixed for every target. A statement that departs from them is a differ
   RungeKuttaOrderTheoryAndBSeries (Conventions).
 - **Nonlinear stability.** `ButcherTableau.IsBStable` quantifies over every real inner product
   space, every field with `⟪f t u − f t v, u − v⟫ ≤ 0` for all `t`, every `h ≥ 0` and every pair
-  of stage vectors. `ButcherTableau.IsANStable` asks `‖K(Z)‖ ≤ 1` only where `1 − A Z` is
-  invertible, so that the matrix inverse is never the junk value.
+  of stage vectors. `ButcherTableau.algStabMatrix`, `ButcherTableau.IsAlgebraicallyStable`,
+  `ButcherTableau.anStabilityFunction` and `ButcherTableau.IsANStable` are those of
+  NonlinearStabilityOfTimeSteppingSchemes §§1.1–1.2, carried as local copies; AN-stability asks
+  `‖K(Z)‖ ≤ 1` only where `1 − A Z` is invertible, so that the matrix inverse is never the junk
+  value.
 - **Linear DAEs.** Hairer–Wanner's notation `B u' + A u = d`; the pencil is regular when
   `det (λ B + A) ≠ 0` for some real `λ`. Kunkel–Mehrmann write `E x' = A x + f`; the
   translation is `E = B`, and their `A` is the `−A` of this roadmap. The block splitting is an
@@ -142,15 +156,23 @@ These are fixed for every target. A statement that departs from them is a differ
 
 ### 1.1 The Padé table of the exponential
 
-- `expPadeNum k j` is `∑_{m ≤ k} k! (j + k − m)! / ((j + k)! m! (k − m)!) z^m`, `expPadeDen k j`
-  is `expPadeNum j k` at `−z`, and `expPadeErrorConst k j` is
-  `(−1)^j k! j! / ((j + k)! (j + k + 1)!)` (HW, Theorem IV.3.11 and (3.30), pp. 48–49).
-- **Theorem** (`expPade_degrees_and_error`): the numerator has degree `k`, the denominator degree
-  `j` and value `1` at `0`, and `P(z) − e^z Q(z) + C z^{k+j+1} = O(z^{k+j+2})` with `C` the error
-  constant (HW, Theorem IV.3.11, pp. 48–49; this is (3.30) multiplied by `Q`).
+- `padeNum k j` is `∑_{m ≤ k} k! (j + k − m)! / ((j + k)! m! (k − m)!) z^m` and `padeDen k j` is
+  `padeNum j k` at `−z`: the polynomials of MatrixFunctionsAndMatrixEquations §4.1, which owns
+  them with the order condition (`Q e^z − P` vanishes to order `k + j + 1`) and uniqueness under
+  `Q(0) = 1`, in the same convention (HW, Theorem IV.3.11 and (3.30), pp. 48–49).
+  `expPadeErrorConst k j` is `(−1)^j k! j! / ((j + k)! (j + k + 1)!)` (HW, (3.30), p. 49).
+- **Theorem** (`expPade_degrees_and_error`): the numerator has degree exactly `k`, the
+  denominator degree exactly `j` and value `1` at `0`, and
+  `P(z) − e^z Q(z) + C z^{k+j+1} = O(z^{k+j+2})` with `C` the error constant (HW,
+  Theorem IV.3.11, pp. 48–49; this is (3.30) multiplied by `Q`). It adds to the order condition of
+  MatrixFunctionsAndMatrixEquations §4.1 the exact degrees and the leading term, which that
+  section records only in a Check.
 - **Theorem** (`eq_smul_expPade_of_isBigO`): if `deg P ≤ k`, `deg Q ≤ j` and
   `P − e^z Q = O(z^{k+j+1})`, then `P` and `Q` are the Padé pair multiplied by `Q(0)` (HW,
-  p. 49).
+  p. 49). It drops the normalization `Q(0) = 1` of the uniqueness theorem of
+  MatrixFunctionsAndMatrixEquations §4.1, by the same route: the cross product of `(P, Q)` with
+  the Padé pair has degree at most `k + j` and vanishes to order `k + j + 1`, so it is zero, and
+  the two Padé polynomials are coprime.
 
 **Checks.**
 
@@ -160,11 +182,11 @@ These are fixed for every target. A statement that departs from them is a differ
   `(−1)^k` in place of `(−1)^j` at `(k, j) = (0, 1)`.
 - Uniqueness needs the scaling by `Q(0)`: `(2 P, 2 Q)` satisfies the hypotheses.
 
-*Needs:* Mathlib `Complex.exp` and its power series; linear algebra over `ℂ` for the uniqueness.
+*Needs:* MatrixFunctionsAndMatrixEquations §4.1; Mathlib `Complex.exp` and its power series.
 
 ### 1.2 Zeros, poles and order stars
 
-- **Theorem** (`squarefree_expPade`): the zeros of `expPadeNum k j` and of `expPadeDen k j` are
+- **Theorem** (`squarefree_expPade`): the zeros of `padeNum k j` and of `padeDen k j` are
   simple (HW, Theorem IV.4.12, p. 58). Route: an approximation with `k₀` distinct zeros and `j₀`
   distinct poles has order at most `k₀ + j₀` (HW, Theorem IV.4.11, p. 57, by Euler's formula for
   the cell decomposition of the sphere given by the order star; part of this target), and the
@@ -186,7 +208,7 @@ These are fixed for every target. A statement that departs from them is a differ
 
 - The numerator and denominator are squarefree for all `k, j < 7` and coprime for all
   `k, j < 8`.
-- For `k ≤ 6` and `j ∈ {k, k + 1, k + 2}` all `k` zeros of `expPadeNum k j` lie in the open left
+- For `k ≤ 6` and `j ∈ {k, k + 1, k + 2}` all `k` zeros of `padeNum k j` lie in the open left
   half-plane, so the bound reads `k + j ≤ 2k + 2`, which is sharp at `j = k + 2`.
 - The bound fails without A-acceptability: `1 / (1 − z + z²/2 − z³/6)` has order `3` and no
   zeros.
@@ -201,7 +223,7 @@ integral formula for the argument principle.
   Route (HW, p. 58): for `j < k` the approximant is unbounded on the negative reals; for
   `j > k + 2`, 1.2 with `k₁ ≤ k` and `p = k + j`; for `k ≤ j ≤ k + 2`, the third bound of 1.2
   (HW, Theorem IV.4.9), since `p = k + j ≥ 2 j − 2`, `|R(∞)| ≤ 1` because `j ≥ k`, and
-  `expPadeDen k j` is `expPadeNum j k` at `−z`, whose coefficients are positive.
+  `padeDen k j` is `padeNum j k` at `−z`, whose coefficients are positive.
 
 **Checks.**
 
@@ -263,15 +285,22 @@ integral formula for the argument principle.
 - **Theorem** (`lobattoIIIC_stability`): for `s ≥ 2` the Lobatto IIIC methods have the
   `(s − 2, s)` approximant and are L-stable (HW, Theorem IV.5.5, p. 75, and Definition IV.3.7,
   p. 44).
-  Route for all six: the order and the degree bounds of 2.2 (with the vanishing first row of `A`
-  or last row of `A − 𝟙 bᵀ` lowering a degree, HW, Proposition IV.3.8, p. 45) make the quotient
-  an approximant of order `k + j`, hence the Padé pair by 1.1; A-acceptability by 1.3 gives
-  A-stability, the invertibility of `1 − z A` coming from `stabDen` having no zero on `Re z ≤ 0`.
+  Route for all six: the order and the degree bounds of 2.2 make the quotient an approximant of
+  order `k + j`, hence the Padé pair by 1.1. The degrees drop below `s` where a row or column
+  vanishes: the last row of `A − 𝟙 bᵀ` (Radau IIA, Lobatto IIIA and IIIC) or its first column
+  (Radau IA, Lobatto IIIB and IIIC) lowers the numerator by one each, the two together by two
+  (Lobatto IIIC), as in the conditions (3.13)–(3.14) of HW, Proposition IV.3.8, p. 45; the first
+  row of `A` (Lobatto IIIA) or its last column (Lobatto IIIB) lowers the denominator by one.
+  A-acceptability by 1.3 gives A-stability, the invertibility of `1 − z A` coming from `stabDen`
+  having no zero on `Re z ≤ 0`.
 
 **Checks.**
 
 - For every family and `s ≤ 4` the polynomials `stabNum` and `stabDen` equal the stated Padé
   pairs to 25 digits.
+- Radau IA with `s = 2` has `A = (1/4, −1/4; 1/4, 5/12)` and `A − 𝟙 bᵀ = (0, −1; 0, −1/3)`:
+  neither the first row of `A` nor the last row of `A − 𝟙 bᵀ` vanishes, and the numerator degree
+  `1` comes from the vanishing first column.
 - The Gauss methods are not L-stable: `|R(−x)| → 1`. Lobatto IIIA for `s = 2` (the trapezoidal
   rule) has `A` singular, yet `stabDen = 1 − z/2` has no zero on `Re z ≤ 0`, so A-stability in
   the sense of OneStepMethodsForODEs holds.
@@ -285,10 +314,14 @@ Mathlib `Polynomial.shiftedLegendre`.
 
 - `ButcherTableau.algStabMatrix` is `M = (b_i a_ij + b_j a_ji − b_i b_j)`, and
   `ButcherTableau.IsAlgebraicallyStable` is `b_i ≥ 0` with `M` positive semidefinite
-  (`Matrix.PosSemidef`) (HW, Theorem IV.12.4 and Definition IV.12.5, p. 182).
-  `ButcherTableau.IsBStable` is HW, Definition IV.12.2, p. 181.
-- **Theorem** (`ButcherTableau.isBStable_of_isAlgebraicallyStable`): algebraic stability implies
-  B-stability (HW, Theorem IV.12.4, p. 182, after Burrage–Butcher and Crouzeix).
+  (`Matrix.PosSemidef`) (HW, Theorem IV.12.4 and Definition IV.12.5, p. 182): the definitions of
+  NonlinearStabilityOfTimeSteppingSchemes §1.1, which owns them together with the contractivity
+  of an algebraically stable method on dissipative fields in a real inner product space (HW,
+  Theorem IV.12.4, p. 182, after Burrage–Butcher and Crouzeix).
+- `ButcherTableau.IsBStable` is HW, Definition IV.12.2, p. 181: contractivity on dissipative
+  fields in every real inner product space. Algebraic stability implies B-stability by
+  NonlinearStabilityOfTimeSteppingSchemes §1.1 applied in each space; this is a consequence, not
+  a separate target.
 
 **Checks.**
 
@@ -296,24 +329,34 @@ Mathlib `Polynomial.shiftedLegendre`.
   `μ = 0`) is the case `s = 1`, `M = (1)` and `M = (0)`.
 - The trapezoidal rule has `M = diag (−1/4, 1/4)`: it is not algebraically stable.
 
-*Needs:* OneStepMethodsForODEs §§2.1, 6.1; Mathlib `Matrix.PosSemidef`.
+*Needs:* NonlinearStabilityOfTimeSteppingSchemes §1.1; OneStepMethodsForODEs §§2.1, 6.1; Mathlib
+`Matrix.PosSemidef`.
 
 ### 3.2 AN-stability and the equivalence for distinct nodes
 
-- `ButcherTableau.anFunction` is `K(Z) = 1 + bᵀ Z (1 − A Z)⁻¹ 𝟙` for `Z = diag z`, and
+- `ButcherTableau.anStabilityFunction` is `K(Z) = 1 + bᵀ Z (1 − A Z)⁻¹ 𝟙` for `Z = diag z`, and
   `ButcherTableau.IsANStable` is HW, Definition IV.12.10, p. 185, with the invertibility of
-  `1 − A Z` made explicit.
-- **Theorem** (`ButcherTableau.isANStable_of_isBStable`): B-stability implies AN-stability (HW,
-  Theorem IV.12.11, p. 185). Route: the non-autonomous scalar equation `y' = λ(t) y` on `ℂ` as a
-  real inner product space, with `λ(t + c_j h) = z_j / h`.
+  `1 − A Z` made explicit: the definitions of NonlinearStabilityOfTimeSteppingSchemes §1.2, which
+  owns them together with "algebraic stability implies AN-stability" and its converse for
+  distinct nodes; its §1.3 owns the equivalence of algebraic stability with contractivity on `ℂ`
+  for distinct nodes.
+- **Theorem** (`ButcherTableau.isANStable_of_isBStable`): B-stability implies AN-stability, for
+  any nodes (HW, Theorem IV.12.11, p. 185). Route: the non-autonomous scalar equation
+  `y' = λ(t) y` on `ℂ` as a real inner product space, with `λ(t + c_j h) = z_j / h`, well
+  defined because `z_j = z_l` at equal nodes; this is the route of
+  NonlinearStabilityOfTimeSteppingSchemes §1.3, which states it for distinct nodes only.
 - **Theorem** (`ButcherTableau.isAStable_of_isANStable`): AN-stability implies A-stability when
   `1 − z A` is invertible on `Re z ≤ 0` (HW, Theorem IV.12.11 and (12.16), p. 185). The
   invertibility hypothesis is needed for OneStepMethodsForODEs' A-stability (Check).
-- **Theorem** (`ButcherTableau.isAlgebraicallyStable_of_anFunction_le`): if `‖K(Z)‖ ≤ 1` for all
-  `Z` with `Re z_j ≤ 0` and `|z_j| ≤ ε`, the method is algebraically stable (HW,
-  Theorem IV.12.13, p. 186, Burrage and Butcher).
+- **Theorem** (`ButcherTableau.isAlgebraicallyStable_of_anStabilityFunction_le`): if
+  `‖K(Z)‖ ≤ 1` for all `Z` with `Re z_j ≤ 0` and `|z_j| ≤ ε`, the method is algebraically stable
+  (HW, Theorem IV.12.13, p. 186, Burrage and Butcher). The hypothesis ranges over all small `Z`,
+  with no condition at equal nodes, so no condition on the nodes is needed.
 - **Theorem** (`ButcherTableau.isAlgebraicallyStable_tfae`): for distinct nodes, algebraic
   stability, B-stability and AN-stability are equivalent (HW, Corollary IV.12.14, p. 186).
+  Route: algebraic stability gives B-stability (3.1), B-stability gives AN-stability (above), and
+  AN-stability gives algebraic stability for distinct nodes
+  (NonlinearStabilityOfTimeSteppingSchemes §1.2).
 
 **Checks.**
 
@@ -323,9 +366,10 @@ Mathlib `Polynomial.shiftedLegendre`.
 - `A = (1, 0; 0, −1)`, `b = (1, 0)`, `c = (0, 1)`: B-stable and AN-stable (the second stage does
   not enter the step) but not A-stable in the sense of OneStepMethodsForODEs, because
   `det (1 − z A)` vanishes at `z = −1` (OneStepMethodsForODEs §5.2, Check); this is why
-  `ButcherTableau.isAStable_of_isANStable` carries the determinant hypothesis.
+  `ButcherTableau.isAStable_of_isANStable` carries the determinant hypothesis. The same method
+  is the last Check of NonlinearStabilityOfTimeSteppingSchemes §1.2.
 
-*Needs:* 3.1; OneStepMethodsForODEs §5.2.
+*Needs:* 3.1; NonlinearStabilityOfTimeSteppingSchemes §§1.2–1.3; OneStepMethodsForODEs §5.2.
 
 ### 3.3 Reducibility
 
@@ -401,9 +445,13 @@ Mathlib `Polynomial.shiftedLegendre`.
 - `inflatedMatrix B A ℓ` and `inflatedRhsMatrix A ℓ` are the derivative-array matrices `M_ℓ`
   (block diagonal `B`, block subdiagonal `A`) and `N_ℓ` (first block `−A`) of Kunkel–Mehrmann
   (3.2.1), p. 114, in Hairer–Wanner's sign; `IsOneFull` is Kunkel–Mehrmann, Definition 3.3.7,
-  p. 133, and `diffIndex` is the least `ℓ` in `diffIndexSet` (Kunkel–Mehrmann,
-  Definition 3.3.9, p. 135; the constant-rank condition is automatic for constant coefficients).
-  The rank uses `Matrix.fromCols` and `Matrix.rank`.
+  p. 133, and `diffIndex` is the least `ℓ` in `diffIndexSet`, the levels at which `M_ℓ` is
+  1-full and `(M_ℓ, N_ℓ)` has full row rank `(ℓ + 1) n` (Kunkel–Mehrmann, Definition 3.3.9,
+  p. 135; the constant-rank condition is automatic for constant coefficients). The rank uses
+  `Matrix.fromCols` and `Matrix.rank`. For a regular pencil the rank condition holds at every
+  level: in Weierstrass form the identity blocks of `B` on the diagonal, of `A` on the
+  subdiagonal and of `A` in `N_ℓ` give full row rank (checked on the pencils of the Check below
+  for `ℓ ≤ 4`).
 - **Theorem** (`diffIndex_eq_nilpotencyClass`): for a regular pencil the set of admissible levels
   is nonempty and the differentiation index equals the nilpotency index of every Weierstrass form
   (HW, Definition VII.1.2 and the remark after (1.12), p. 455). Route: invariance under
@@ -450,12 +498,13 @@ Mathlib `Polynomial.shiftedLegendre`.
 
 - `ButcherTableau.daeTestZ` is the `z`-recursion of the direct approach on `y' = 1`,
   `0 = z − e^y`.
-- **Theorem** (`tendsto_daeTestZ_of_one_lt`): for invertible `A` and `∑ b_i = 1`, on this
-  problem the exact stages make the method the recursion `daeTestZ`, and if `|R(∞)| > 1` and
+- **Theorem** (`tendsto_daeTestZ_of_one_lt`): for `∑ b_i = 1`, on this problem the exact stages
+  make the method the recursion `daeTestZ`, and if `|R(∞)| > 1` and
   the one-step defect `d(h) = ∑_i (bᵀ A⁻¹)_i e^{h (A 𝟙)_i} + R(∞) − e^h` has a nonzero
   leading term, the error at `t = 1` with `h = 1/N` tends to infinity (HW, Theorem VI.1.1 (d),
   p. 380, which gives no example; the leading-term hypothesis makes the divergence a statement
-  about one problem).
+  about one problem). `A` is invertible without a separate hypothesis: in `Suggested.lean` a
+  singular `A` has the inverse `0`, so `R(∞) = 1`.
 
 **Checks.**
 
@@ -691,7 +740,8 @@ Mathlib `Polynomial.shiftedLegendre`.
 **Checks.**
 
 - Pendulum `f₁ = (0, −sin q)`, `f₂ = (p, 0)` on `(q, p)` from `(1, 0.3)`: local errors
-  `4.3·10⁻³`, `1.1·10⁻³`, `2.7·10⁻⁴` (Lie–Trotter, ratio `4`) and `4.8·10⁻⁵`, `6.3·10⁻⁶`, `8.0·10⁻⁷`
+  `4.2·10⁻³`, `1.1·10⁻³`, `2.7·10⁻⁴` (Lie–Trotter `φ^{[2]}_t ∘ φ^{[1]}_t`, ratio `4`; the other
+  order gives `4.3·10⁻³` at `t = 0.1`) and `4.8·10⁻⁵`, `6.3·10⁻⁶`, `8.0·10⁻⁷`
   (Strang, ratio `8`) for `t = 0.1, 0.05, 0.025`.
 - With `f₁` the kick `(0, −g q)` and `f₂` the drift `(p, 0)`, the Strang step is the leapfrog map
   of LangevinAndHamiltonianMonteCarlo §2.1: at `g = sin`, `t = 0.3` and `(q, p) = (1, 0.3)`
@@ -734,12 +784,14 @@ mechanics, Hamiltonian Monte Carlo) uses Layers 7–9.
 
 This roadmap owns:
 
-- the Padé table of `e^z`, its error constant and uniqueness, simple zeros and poles, order
-  stars and the Ehle conjecture;
+- the exact degrees and the error constant of the Padé table of `e^z`, its uniqueness up to the
+  factor `Q(0)`, simple zeros and poles, order stars and the Ehle conjecture;
 - the Radau IA, Lobatto IIIB and IIIC tableaux and their orders, and the stability functions,
   A- and L-stability of all six classical implicit families;
-- algebraic stability, B-, AN- and DJ-reducibility, their implications and the stability of the
-  families;
+- B-stability and DJ-reducibility, the implications from B- to AN- and from AN- to A-stability,
+  the Burrage–Butcher criterion, the three-way equivalence for distinct nodes, positivity of the
+  weights of DJ-irreducible algebraically stable methods, and the algebraic and AN-stability of
+  the families;
 - the Weierstrass form, nilpotency index, solution formula and differentiation index of linear
   constant-coefficient DAEs;
 - convergence and divergence of Runge–Kutta methods and convergence of multistep methods for
@@ -754,14 +806,21 @@ This roadmap owns:
 
 Boundaries:
 
+- MatrixFunctionsAndMatrixEquations (pull request #3256) §4.1 owns the Padé polynomials of `e^z`,
+  their order condition and their uniqueness under `Q(0) = 1`; 1.1 consumes them and adds the
+  exact degrees, the leading term and uniqueness without the normalization.
+- NonlinearStabilityOfTimeSteppingSchemes (pull request #3304) §§1.1–1.3 owns the algebraic
+  stability matrix, algebraic stability, the AN-stability function, AN-stability, the
+  contractivity of algebraically stable methods, the equivalence of algebraic and AN-stability
+  for distinct nodes and BN-stability on `ℂ`; Layer 3 consumes them.
 - OneStepMethodsForODEs owns the stability function with its determinant quotient, the
   stability region, A- and L-stability, contractivity of the implicit Euler and midpoint rules,
   Cooper's theorem and the sufficiency of `M = 0` for symplecticity (§§5–6). This roadmap
   consumes them.
 - RungeKuttaOrderTheoryAndBSeries owns trees, B-series, the order theorem,
   simplifying assumptions, collocation and the orders of Gauss, Radau IIA and Lobatto IIIA. Its
-  exclusions (stability functions, Padé, algebraic stability, modified equations) are owned
-  here.
+  exclusions (stability functions, Padé, algebraic stability, modified equations) are taken up
+  here, with the Padé polynomials and algebraic stability from the two owners above.
 - [LinearMultistepMethods](../LinearMultistepMethods/README.md) owns multistep methods, the root
   condition, zero-stability, Dahlquist's barriers, the region of absolute stability and
   A-stability of BDF2. This roadmap owns only their use for DAEs and the convention at `0` and
@@ -813,6 +872,21 @@ additive methods; the S-irreducible equivalence theorem; composition methods of 
   (used in 2.1).
 - §§6.1, 6.5: `collocationTableau`, `gaussNodePoly`, `radauIIANodePoly`, `lobattoIIIANodePoly`,
   copied verbatim, and the orders of the Gauss, Radau IIA and Lobatto IIIA methods (used in 2.3).
+
+### From MatrixFunctionsAndMatrixEquations (pull request #3256)
+
+- §4.1: `padeNum`, `padeDen`, copied verbatim; the order condition and the uniqueness under
+  `Q(0) = 1` (used in the routes of 1.1).
+
+### From NonlinearStabilityOfTimeSteppingSchemes (pull request #3304)
+
+- §1.1: `ButcherTableau.algStabMatrix`, `ButcherTableau.IsAlgebraicallyStable`, copied verbatim;
+  the contractivity of algebraically stable methods on dissipative fields in a real inner
+  product space (3.1, and the route of the three-way equivalence in 3.2).
+- §1.2: `ButcherTableau.anStabilityFunction`, `ButcherTableau.IsANStable`, copied verbatim;
+  AN-stability implies algebraic stability for distinct nodes (used in 3.2).
+- §1.3: BN-stability on `ℂ` and its equivalence with algebraic stability for distinct nodes,
+  whose route 3.2 extends to B-stability implies AN-stability for any nodes.
 
 ### From LinearMultistepMethods
 
@@ -872,7 +946,8 @@ at commit 609a366, proves the following without `sorry`, in its own predicates, 
 `NASC/StiffAndGeometric.lean`:
 - §3.1: the contractivity of a step with nonnegative weights and positive semidefinite `M`, for
   any two stage vectors of a dissipative field on a real inner product space
-  (NASC.RungeKuttaTableau.norm_update_sub_le_of_algebraicStability).
+  (NASC.RungeKuttaTableau.norm_update_sub_le_of_algebraicStability), the theorem of
+  NonlinearStabilityOfTimeSteppingSchemes §1.1 that 3.1 consumes.
 - §4.1: the Weierstrass decomposition of a regular pencil over any field
   (NASC.exists_weierstrassDecomposition).
 - §9.2: the symmetric BCH formula to third order in a complete normed real algebra

@@ -33,8 +33,18 @@ RungeKuttaOrderTheoryAndBSeries §§2.1, 3.3, 4.1, 4.2, 5.1 and 6.1–6.5. `stab
 `stabilityRegion`, `IsAStable` and `IsLStable` are copies of OneStepMethodsForODEs §§5.1–5.2.
 `LinearMultistepMethod`, `rho`, `RootCondition` and `OrderConditions` are copies of
 LinearMultistepMethods §§1.1, 1.2 and 2.1. `expEulerStep`, `expEulerIncrement` and
-`IsMildSolutionOn` are copies of ExponentialIntegrators §§1.1 and 3.1. Each carries a docstring
-naming its owner and section.
+`IsMildSolutionOn` are copies of ExponentialIntegrators §§1.1 and 3.1. `padeNum` and `padeDen`
+are copies of MatrixFunctionsAndMatrixEquations §4.1. `algStabMatrix`, `IsAlgebraicallyStable`,
+`anStabilityFunction` and `IsANStable` are copies of NonlinearStabilityOfTimeSteppingSchemes
+§§1.1–1.2. Each carries a docstring naming its owner and section.
+
+Headlines in prose only. The README's targets without a Lean name are not stated here: the I-
+and A-stability criteria of 1.2 (HW, Theorems IV.4.7–IV.4.9), the existence of the numerical
+solution of 5.1, the defect estimate of 6.2, the span characterization of irreducibility of 7.1
+(HLW, Lemma VI.7.9) and long-time energy conservation for symplectic Runge–Kutta methods (8.5,
+HLW, Theorem IX.8.1). The hypothesis of the last is a holomorphic extension of a real Hamiltonian
+vector field to a complexification of the symplectic space, for which this file has no carrier;
+`norm_modifiedEnergy_sub_le` is its conditional estimate, with the modified energy as data.
 
 One declaration is a proved sanity check, not a target: `strangStep_neg_strangStep`. The
 `#check` lines at the end name the Mathlib and Tau Ceti declarations the README cites.
@@ -286,15 +296,18 @@ open ButcherTableau
 
 /-! ## Layer 1: Padé approximants to the exponential and order stars -/
 
-/-- 1.1: the numerator `P_{kj}(z) = ∑_{m ≤ k} k! (j + k - m)! / ((j + k)! m! (k - m)!) z^m` of
-the `(k, j)` Padé approximant to `e^z`. -/
-def expPadeNum (k j : ℕ) : ℂ[X] :=
-  ∑ m ∈ Finset.range (k + 1),
-    monomial m (((k.factorial : ℂ) * ((j + k - m).factorial : ℂ)) /
-      (((j + k).factorial : ℂ) * (m.factorial : ℂ) * ((k - m).factorial : ℂ)))
+/-- Local copy of MatrixFunctionsAndMatrixEquations §4.1: the numerator `p_{km}` of the `[k/m]`
+Padé approximant of the exponential,
+`∑_{j ≤ k} (k + m - j)! k! / ((k + m)! (k - j)! j!) z^j`, of degree `k`. -/
+def padeNum (k m : ℕ) : ℂ[X] :=
+  ∑ j ∈ Finset.range (k + 1), C (((k + m - j).factorial * k.factorial : ℂ) /
+    ((k + m).factorial * (k - j).factorial * j.factorial)) * X ^ j
 
-/-- 1.1: the denominator `Q_{kj}(z) = P_{jk}(-z)` of the `(k, j)` Padé approximant. -/
-def expPadeDen (k j : ℕ) : ℂ[X] := (expPadeNum j k).comp (-X)
+/-- Local copy of MatrixFunctionsAndMatrixEquations §4.1: the denominator `q_{km}(z) = p_{mk}(-z)`
+of the `[k/m]` Padé approximant of the exponential. -/
+def padeDen (k m : ℕ) : ℂ[X] :=
+  ∑ j ∈ Finset.range (m + 1), C (((k + m - j).factorial * m.factorial : ℂ) /
+    ((k + m).factorial * (m - j).factorial * j.factorial) * (-1) ^ j) * X ^ j
 
 /-- 1.1: the error constant `(-1)^j k! j! / ((j + k)! (j + k + 1)!)`. -/
 def expPadeErrorConst (k j : ℕ) : ℂ :=
@@ -306,33 +319,35 @@ the closed left half-plane. -/
 def IsAAcceptable (P Q : ℂ[X]) : Prop :=
   ∀ z : ℂ, z.re ≤ 0 → Q.eval z ≠ 0 ∧ ‖P.eval z / Q.eval z‖ ≤ 1
 
-/-- 1.1: the Padé approximant has numerator degree `k`, denominator degree `j`, `Q(0) = 1`, and
-`P(z) - e^z Q(z) = -C z^{k+j+1} + O(z^{k+j+2})` with the error constant `C`. -/
+/-- 1.1: the Padé approximant has numerator degree exactly `k`, denominator degree exactly `j`,
+`Q(0) = 1`, and `P(z) - e^z Q(z) = -C z^{k+j+1} + O(z^{k+j+2})` with the error constant `C`: the
+leading term of the order condition of MatrixFunctionsAndMatrixEquations §4.1. -/
 theorem expPade_degrees_and_error (k j : ℕ) :
-    (expPadeNum k j).natDegree = k ∧ (expPadeDen k j).natDegree = j ∧
-      (expPadeDen k j).eval 0 = 1 ∧
-      (fun z : ℂ ↦ (expPadeNum k j).eval z - Complex.exp z * (expPadeDen k j).eval z +
+    (padeNum k j).natDegree = k ∧ (padeDen k j).natDegree = j ∧
+      (padeDen k j).eval 0 = 1 ∧
+      (fun z : ℂ ↦ (padeNum k j).eval z - Complex.exp z * (padeDen k j).eval z +
           expPadeErrorConst k j * z ^ (k + j + 1)) =O[𝓝 0] fun z ↦ z ^ (k + j + 2) :=
   sorry
 
-/-- 1.1: uniqueness: a pair of degrees at most `(k, j)` with `P - e^z Q = O(z^{k+j+1})` is the
-Padé pair scaled by `Q(0)`. -/
+/-- 1.1: uniqueness without normalization: a pair of degrees at most `(k, j)` with
+`P - e^z Q = O(z^{k+j+1})` is the Padé pair scaled by `Q(0)` (MatrixFunctionsAndMatrixEquations
+§4.1 assumes `Q(0) = 1`). -/
 theorem eq_smul_expPade_of_isBigO {k j : ℕ} {P Q : ℂ[X]} (hP : P.natDegree ≤ k)
     (hQ : Q.natDegree ≤ j)
     (h : (fun z ↦ P.eval z - Complex.exp z * Q.eval z) =O[𝓝 0] fun z ↦ z ^ (k + j + 1)) :
-    P = C (Q.eval 0) * expPadeNum k j ∧ Q = C (Q.eval 0) * expPadeDen k j :=
+    P = C (Q.eval 0) * padeNum k j ∧ Q = C (Q.eval 0) * padeDen k j :=
   sorry
 
 /-- 1.2: the zeros of the numerator and of the denominator of every Padé approximant are
 simple. -/
 theorem squarefree_expPade (k j : ℕ) :
-    Squarefree (expPadeNum k j) ∧ Squarefree (expPadeDen k j) :=
+    Squarefree (padeNum k j) ∧ Squarefree (padeDen k j) :=
   sorry
 
 /-- 1.3: the theorem of Wanner, Hairer and Nørsett (Ehle's conjecture): the `(k, j)` Padé
 approximant is A-acceptable if and only if `k ≤ j ≤ k + 2`. -/
 theorem expPade_isAAcceptable_iff (k j : ℕ) :
-    IsAAcceptable (expPadeNum k j) (expPadeDen k j) ↔ k ≤ j ∧ j ≤ k + 2 :=
+    IsAAcceptable (padeNum k j) (padeDen k j) ↔ k ≤ j ∧ j ≤ k + 2 :=
   sorry
 
 /-- 1.2: the order-star bound: an A-acceptable rational approximation of order `p` satisfies
@@ -410,47 +425,47 @@ theorem lobattoIIIC_hasAutonomousOrder (hs : 2 ≤ s) {c : Fin s → ℝ} (hc : 
 method is A-stable. -/
 theorem gauss_stability {c : Fin s → ℝ} (hc : Function.Injective c)
     (hroot : ∀ i, (gaussNodePoly s).IsRoot (c i)) :
-    (collocationTableau c).stabNum = expPadeNum s s ∧
-      (collocationTableau c).stabDen = expPadeDen s s ∧ (collocationTableau c).IsAStable :=
+    (collocationTableau c).stabNum = padeNum s s ∧
+      (collocationTableau c).stabDen = padeDen s s ∧ (collocationTableau c).IsAStable :=
   sorry
 
 /-- 2.3: the Radau IA methods: the `(s - 1, s)` Padé approximant; L-stable. -/
 theorem radauIA_stability (hs : 1 ≤ s) {c : Fin s → ℝ} (hc : Function.Injective c)
     (hroot : ∀ i, (radauIANodePoly s).IsRoot (c i)) :
-    (dualCollocationTableau c).stabNum = expPadeNum (s - 1) s ∧
-      (dualCollocationTableau c).stabDen = expPadeDen (s - 1) s ∧
+    (dualCollocationTableau c).stabNum = padeNum (s - 1) s ∧
+      (dualCollocationTableau c).stabDen = padeDen (s - 1) s ∧
       (dualCollocationTableau c).IsLStable :=
   sorry
 
 /-- 2.3: the Radau IIA methods: the `(s - 1, s)` Padé approximant; L-stable. -/
 theorem radauIIA_stability (hs : 1 ≤ s) {c : Fin s → ℝ} (hc : Function.Injective c)
     (hroot : ∀ i, (radauIIANodePoly s).IsRoot (c i)) :
-    (collocationTableau c).stabNum = expPadeNum (s - 1) s ∧
-      (collocationTableau c).stabDen = expPadeDen (s - 1) s ∧
+    (collocationTableau c).stabNum = padeNum (s - 1) s ∧
+      (collocationTableau c).stabDen = padeDen (s - 1) s ∧
       (collocationTableau c).IsLStable :=
   sorry
 
 /-- 2.3: the Lobatto IIIA methods: the `(s - 1, s - 1)` Padé approximant; A-stable. -/
 theorem lobattoIIIA_stability (hs : 2 ≤ s) {c : Fin s → ℝ} (hc : Function.Injective c)
     (hroot : ∀ i, (lobattoIIIANodePoly s).IsRoot (c i)) :
-    (collocationTableau c).stabNum = expPadeNum (s - 1) (s - 1) ∧
-      (collocationTableau c).stabDen = expPadeDen (s - 1) (s - 1) ∧
+    (collocationTableau c).stabNum = padeNum (s - 1) (s - 1) ∧
+      (collocationTableau c).stabDen = padeDen (s - 1) (s - 1) ∧
       (collocationTableau c).IsAStable :=
   sorry
 
 /-- 2.3: the Lobatto IIIB methods: the `(s - 1, s - 1)` Padé approximant; A-stable. -/
 theorem lobattoIIIB_stability (hs : 2 ≤ s) {c : Fin s → ℝ} (hc : Function.Injective c)
     (hroot : ∀ i, (lobattoIIIANodePoly s).IsRoot (c i)) :
-    (dualCollocationTableau c).stabNum = expPadeNum (s - 1) (s - 1) ∧
-      (dualCollocationTableau c).stabDen = expPadeDen (s - 1) (s - 1) ∧
+    (dualCollocationTableau c).stabNum = padeNum (s - 1) (s - 1) ∧
+      (dualCollocationTableau c).stabDen = padeDen (s - 1) (s - 1) ∧
       (dualCollocationTableau c).IsAStable :=
   sorry
 
 /-- 2.3: the Lobatto IIIC methods: the `(s - 2, s)` Padé approximant; L-stable. -/
 theorem lobattoIIIC_stability (hs : 2 ≤ s) {c : Fin s → ℝ} (hc : Function.Injective c)
     (hroot : ∀ i, (lobattoIIIANodePoly s).IsRoot (c i)) :
-    (lobattoIIICTableau c).stabNum = expPadeNum (s - 2) s ∧
-      (lobattoIIICTableau c).stabDen = expPadeDen (s - 2) s ∧
+    (lobattoIIICTableau c).stabNum = padeNum (s - 2) s ∧
+      (lobattoIIICTableau c).stabDen = padeDen (s - 2) s ∧
       (lobattoIIICTableau c).IsLStable :=
   sorry
 
@@ -462,11 +477,13 @@ namespace ButcherTableau
 
 variable {s : ℕ} (T : ButcherTableau s)
 
-/-- 3.1: the matrix `M = (b_i a_ij + b_j a_ji - b_i b_j)`. -/
+/-- Local copy of NonlinearStabilityOfTimeSteppingSchemes §1.1: the algebraic stability matrix
+`M = B A + Aᵀ B - b bᵀ` with `B = diag b`, entries `b_i a_ij + b_j a_ji - b_i b_j`. -/
 def algStabMatrix : Matrix (Fin s) (Fin s) ℝ :=
-  fun i j ↦ T.b i * T.A i j + T.b j * T.A j i - T.b i * T.b j
+  Matrix.diagonal T.b * T.A + T.Aᵀ * Matrix.diagonal T.b - Matrix.vecMulVec T.b T.b
 
-/-- 3.1: algebraic stability: `b_i ≥ 0` and `M` positive semidefinite. -/
+/-- Local copy of NonlinearStabilityOfTimeSteppingSchemes §1.1: algebraic stability: `b_i ≥ 0`
+and `M` positive semidefinite. -/
 def IsAlgebraicallyStable : Prop := (∀ i, 0 ≤ T.b i) ∧ T.algStabMatrix.PosSemidef
 
 /-- 3.1: B-stability: on every real inner product space, for every field with
@@ -479,28 +496,22 @@ def IsBStable : Prop :=
       T.IsStage f t y' h k' →
       ‖(y + h • ∑ i, T.b i • k i) - (y' + h • ∑ i, T.b i • k' i)‖ ≤ ‖y - y'‖
 
-/-- 3.2: the function `K(Z) = 1 + bᵀ Z (1 - A Z)⁻¹ 𝟙` of the non-autonomous linear test
-equation, `Z = diag z`. -/
-def anFunction (z : Fin s → ℂ) : ℂ :=
+/-- Local copy of NonlinearStabilityOfTimeSteppingSchemes §1.2: the function
+`K(Z) = 1 + bᵀ Z (1 - A Z)⁻¹ 𝟙` of the non-autonomous linear test equation, `Z = diag z`. -/
+def anStabilityFunction (z : Fin s → ℂ) : ℂ :=
   1 + ∑ i, (T.b i : ℂ) * z i *
-    (((1 : Matrix (Fin s) (Fin s) ℂ) - T.A.map (algebraMap ℝ ℂ) * Matrix.diagonal z)⁻¹ *ᵥ
-      fun _ ↦ (1 : ℂ)) i
+    ((1 - T.A.map (algebraMap ℝ ℂ) * Matrix.diagonal z)⁻¹ *ᵥ fun _ ↦ (1 : ℂ)) i
 
-/-- 3.2: AN-stability: `‖K(Z)‖ ≤ 1` whenever `Re z_j ≤ 0`, `z_j = z_k` for equal nodes, and
-`1 - A Z` is invertible. -/
+/-- Local copy of NonlinearStabilityOfTimeSteppingSchemes §1.2: AN-stability: `‖K(Z)‖ ≤ 1`
+whenever `Re z_i ≤ 0`, `z_i = z_j` for equal nodes, and `1 - A Z` is invertible. -/
 def IsANStable : Prop :=
-  ∀ z : Fin s → ℂ, (∀ j, (z j).re ≤ 0) → (∀ j l, T.c j = T.c l → z j = z l) →
-    ((1 : Matrix (Fin s) (Fin s) ℂ) - T.A.map (algebraMap ℝ ℂ) * Matrix.diagonal z).det ≠ 0 →
-      ‖T.anFunction z‖ ≤ 1
+  ∀ z : Fin s → ℂ, (∀ i, (z i).re ≤ 0) → (∀ i j, T.c i = T.c j → z i = z j) →
+    (1 - T.A.map (algebraMap ℝ ℂ) * Matrix.diagonal z).det ≠ 0 → ‖T.anStabilityFunction z‖ ≤ 1
 
 /-- 3.3: DJ-reducibility: a nonempty set of stages with zero weights on which no other stage
 depends. -/
 def IsDJReducible : Prop :=
   ∃ S : Finset (Fin s), S.Nonempty ∧ (∀ j ∈ S, T.b j = 0) ∧ ∀ i ∉ S, ∀ j ∈ S, T.A i j = 0
-
-/-- 3.1: Burrage–Butcher and Crouzeix: algebraic stability implies B-stability. -/
-theorem isBStable_of_isAlgebraicallyStable (h : T.IsAlgebraicallyStable) : T.IsBStable :=
-  sorry
 
 /-- 3.2: B-stability implies AN-stability. -/
 theorem isANStable_of_isBStable (h : T.IsBStable) : T.IsANStable :=
@@ -516,13 +527,15 @@ theorem isAStable_of_isANStable (h : T.IsANStable)
 
 /-- 3.2: Burrage–Butcher: `‖K(Z)‖ ≤ 1` for all `Z` with `Re z_j ≤ 0` and `‖z_j‖ ≤ ε` implies
 algebraic stability. -/
-theorem isAlgebraicallyStable_of_anFunction_le {ε : ℝ} (hε : 0 < ε)
-    (h : ∀ z : Fin s → ℂ, (∀ j, (z j).re ≤ 0) → (∀ j, ‖z j‖ ≤ ε) → ‖T.anFunction z‖ ≤ 1) :
+theorem isAlgebraicallyStable_of_anStabilityFunction_le {ε : ℝ} (hε : 0 < ε)
+    (h : ∀ z : Fin s → ℂ, (∀ j, (z j).re ≤ 0) → (∀ j, ‖z j‖ ≤ ε) →
+      ‖T.anStabilityFunction z‖ ≤ 1) :
     T.IsAlgebraicallyStable :=
   sorry
 
 /-- 3.2: for methods with distinct nodes, algebraic stability, B-stability and AN-stability are
-equivalent. -/
+equivalent (with NonlinearStabilityOfTimeSteppingSchemes §§1.1–1.2 for algebraic stability implies
+B-stability and AN-stability implies algebraic stability). -/
 theorem isAlgebraicallyStable_tfae (hc : Function.Injective T.c) :
     [T.IsAlgebraicallyStable, T.IsBStable, T.IsANStable].TFAE :=
   sorry
@@ -724,9 +737,10 @@ theorem exists_norm_daeRK_error_le [FiniteDimensional ℝ E] [FiniteDimensional 
 /-- 5.2: divergence for `|R(∞)| > 1`, on `y' = 1`, `0 = z - e^y`: the exact stages of the direct
 approach give the recursion `daeTestZ`, and if the one-step defect
 `d(h) = ∑_i (bᵀ A⁻¹)_i e^{h (A 𝟙)_i} + R(∞) - e^h` has a nonzero leading term then the error at
-`t = 1` with `h = 1 / N` tends to infinity. -/
-theorem tendsto_daeTestZ_of_one_lt {s : ℕ} {T : ButcherTableau s} (hA : IsUnit T.A.det)
-    (hb : ∑ i, T.b i = 1) (hR : 1 < |T.stabilityAtInfinity|)
+`t = 1` with `h = 1 / N` tends to infinity. `A` is invertible here: for a singular `A` the matrix
+inverse is `0` and `R(∞) = 1`, so `hR` fails. -/
+theorem tendsto_daeTestZ_of_one_lt {s : ℕ} {T : ButcherTableau s} (hb : ∑ i, T.b i = 1)
+    (hR : 1 < |T.stabilityAtInfinity|)
     (hd : ∃ v : ℕ, ∃ C : ℝ, C ≠ 0 ∧
       (fun h : ℝ ↦ ∑ i, (T.b ᵥ* T.A⁻¹) i * Real.exp (h * ∑ j, T.A i j) +
           T.stabilityAtInfinity - Real.exp h - C * h ^ v) =O[𝓝 0] fun h ↦ h ^ (v + 1)) :
@@ -976,7 +990,8 @@ theorem exists_truncatedFlow_norm_sub_le {f : E → E} {d : ℕ → E → E} {y�
         h * bwdGamma κ μ * M * Real.exp (-(bwdH0 R M κ μ) / h) :=
   sorry
 
-/-- 8.5: long-time energy conservation. If the bounds of 8.3 hold around every point of `K`, a
+/-- 8.5: the conditional energy estimate, the analytic core of long-time energy conservation,
+with the modified energy `H̃` as data. If the bounds of 8.3 hold around every point of `K`, a
 function `H̃` holomorphic and `Λ`-Lipschitz on the `R / 2`-balls around `K` is a first integral of
 the truncated modified field there and is within `c h^p` of `H` on `K`, then along every
 numerical orbit in `K` the drift of `H̃` is at most `n h γ M Λ e^{-h₀/h}`; over `n h ≤ e^{h₀/(2h)}`
