@@ -393,8 +393,9 @@ comparisons of the same families, and the usual-order comparisons of
 - Mean residual life, negative control for the support clause: `δ_1` and the uniform law on
   `{0, 2}` have equal means, but at `t = 0` the residual means are `1 − 0 = 1` for `δ_1` and `2`
   for the uniform law, so the uniform law is not below `δ_1`; its clause is
-  `1 · 1 ≤ (1/2) · 1`, false. The first-moment clauses exclude the Cauchy law
-  (`not_meanResidualLifeLE_cauchy`), for which the survival clause alone holds reflexively.
+  `1 · 1 ≤ (1/2) · 1`, false. The first-moment clauses exclude the standard Cauchy law
+  `cauchyMeasure 0 1` (`not_meanResidualLifeLE_cauchy`), for which the survival clause alone
+  holds reflexively.
 - The exponential law of rate `r` has mean residual life `1/r` at every `t`, so rate `2` is below
   rate `1`.
 
@@ -786,7 +787,7 @@ Owned here:
 - `IsUpperSet`, `OrderClosedTopology`: upper sets and closed orders.
 - `ProbabilityTheory.poissonMeasure`, `ProbabilityTheory.binomial`,
   `ProbabilityTheory.gammaMeasure`, `ProbabilityTheory.gaussianReal`: the parameter families of
-  3.5.
+  3.5; `ProbabilityTheory.cauchyMeasure`: the Cauchy law of the negative control of 3.5.
 - `holley` (`Mathlib/Combinatorics/SetFamily/FourFunctions.lean`): Holley's inequality, named in
   the downstream consumers.
 

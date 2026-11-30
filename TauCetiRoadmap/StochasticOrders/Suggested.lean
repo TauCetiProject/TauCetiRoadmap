@@ -498,10 +498,10 @@ theorem not_likelihoodRatioLE_example :
   sorry
 
 /-- Sanity check of the definition: the mean residual life order needs first moments, so the
-Cauchy law is not below itself, while the survival clause alone would hold reflexively. -/
+standard Cauchy law (Mathlib's `cauchyMeasure 0 1`) is not below itself, while the survival clause
+alone would hold reflexively. -/
 theorem not_meanResidualLifeLE_cauchy :
-    ¬ MeanResidualLifeLE (volume.withDensity fun x : ℝ ↦ ENNReal.ofReal (π⁻¹ * (1 + x ^ 2)⁻¹))
-      (volume.withDensity fun x : ℝ ↦ ENNReal.ofReal (π⁻¹ * (1 + x ^ 2)⁻¹)) := by
+    ¬ MeanResidualLifeLE (cauchyMeasure 0 1) (cauchyMeasure 0 1) := by
   sorry
 
 end SanityChecks
@@ -557,6 +557,7 @@ Every Mathlib or Tau Ceti name that the README writes in code font is pinned her
 #check @ProbabilityTheory.binomial
 #check @ProbabilityTheory.gammaMeasure
 #check @ProbabilityTheory.gaussianReal
+#check @ProbabilityTheory.cauchyMeasure
 #check @ConvexOn.map_integral_le
 #check @StrictConvexOn
 #check @IsUpperSet
