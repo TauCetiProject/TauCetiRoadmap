@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import TauCeti.Analysis.InnerProductSpace.Projection.Gap
+public import TauCeti.Analysis.InnerProductSpace.Variational.Spectrum
 public import TauCeti.Analysis.PDE.DirichletProblem
 public import TauCeti.Analysis.PDE.Ellipticity.Basic
 public import TauCeti.Analysis.Sobolev.W1p.Restriction
@@ -38,10 +39,12 @@ copied there from SobolevPolynomialApproximation), `toOrderL`, `seminorm` (ditto
 `facet`, `facetNormal` (its Conventions), `fieldDot` (§4.2), `SimplicialMesh.neighbor` (Layer 5)
 and `rtFamilies` (§6.1).
 
-The supporting lemma `form_solutionMap_sub_eq_zero` (Galerkin orthogonality, README 1.1) closes
-by unfolding. Five headlines carry proofs, all short computations: `rayleigh_error_eq_quadratic`,
-`norm_error_le_of_weighted_residuals`, `norm_sub_sq_add_norm_add_sq_eq_of_equilibrated`,
-`exists_adaptive_error_contraction` and `falk_obstacle_error_le`.
+Three supporting lemmas, which are not targets, carry proofs: `form_solutionMap_sub_eq_zero`
+(Galerkin orthogonality, README 1.1, closes by unfolding), `norm_error_le_of_weighted_residuals`
+(README 4.1) and `exists_adaptive_error_contraction` (README 6.1), the last two statements about
+abstract normed spaces and real sequences. Three headlines carry proofs, all short computations:
+`rayleigh_error_eq_quadratic`, `norm_sub_sq_add_norm_add_sq_eq_of_equilibrated` and
+`falk_obstacle_error_le`.
 
 The Mathlib and Tau Ceti declarations the README names are pinned by the `#check` lines at the end
 of the file.
@@ -140,7 +143,8 @@ def IsSolutionMap (P : CompactFormPair ℝ V H) (L : Submodule ℝ V) (S : H →
   ∀ f, S f ∈ L ∧ ∀ v ∈ L, P.form (S f) v = ⟪f, P.inclusion v⟫_ℝ
 
 /-- **Solution maps exist and are unique** (README 1.1) on every closed subspace, for a coercive
-pair. -/
+pair. At `L = ⊤` this is Tau Ceti's `IsCoercive.formSolutionMap`; on a closed `L` apply it to the
+restricted form. -/
 theorem existsUnique_isSolutionMap (P : CompactFormPair ℝ V H) {α : ℝ} (hα : 0 < α)
     (hcoer : ∀ u, α * ‖u‖ ^ 2 ≤ P.energy u) (L : Submodule ℝ V) (hL : IsClosed (L : Set V)) :
     ∃! S : H →L[ℝ] V, IsSolutionMap P L S := sorry
@@ -258,6 +262,19 @@ theorem exists_norm_sub_le_rpow_ascent {T : X →L[ℂ] X} (hT : IsCompactOperat
       ‖μ - ν‖ ≤ c *
         ‖(T - Tn n).comp (Module.End.maxGenEigenspace (T : Module.End ℂ X) μ).subtypeL‖ ^
           ((α : ℝ)⁻¹) := sorry
+
+/-- **Arithmetic mean** (README 2.2): with `m = dim G_μ`, the mean of the eigenvalues of `T_n` in
+`B(μ, r)`, each weighted by the dimension of its algebraic eigenspace, satisfies
+`|μ - (1/m) ∑ dim(G_ν(T_n)) ν| ≤ c ‖(T - T_n)|_{G_μ}‖` for all large `n`. -/
+theorem exists_norm_sub_clusterMean_le {T : X →L[ℂ] X} (hT : IsCompactOperator T)
+    {Tn : ℕ → X →L[ℂ] X} (hconv : Tendsto Tn atTop (𝓝 T)) {μ : ℂ} {r : ℝ} (hr : 0 < r)
+    (hμ : μ ≠ 0) (hiso : spectrum ℂ T ∩ closedBall μ r = {μ}) :
+    ∃ c : ℝ, ∀ᶠ n in atTop,
+      ‖μ - (Module.finrank ℂ (Module.End.maxGenEigenspace (T : Module.End ℂ X) μ) : ℂ)⁻¹ *
+          ∑ᶠ ν ∈ spectrum ℂ (Tn n) ∩ ball μ r,
+            (Module.finrank ℂ (Module.End.maxGenEigenspace (Tn n : Module.End ℂ X) ν) : ℂ) * ν‖ ≤
+        c * ‖(T - Tn n).comp (Module.End.maxGenEigenspace (T : Module.End ℂ X) μ).subtypeL‖ :=
+  sorry
 
 end Banach
 
@@ -627,7 +644,9 @@ variable {d : ℕ} [NeZero d]
 
 open Classical in
 /-- The cell across the facet of cell `i` opposite its vertex `a`, if that facet is interior.
-Local copy of `SimplicialMesh.neighbor` of MixedAndNonconformingFiniteElements, Layer 5. -/
+In a conforming mesh that cell is unique (two further cells containing the facet would lie on the
+same side of its hyperplane and overlap), so the choice is harmless. Local copy of
+`SimplicialMesh.neighbor` of MixedAndNonconformingFiniteElements, Layer 5. -/
 def SimplicialMesh.neighbor (M : SimplicialMesh d) (i : Fin M.numCells) (a : Fin (d + 1)) :
     Option (Fin M.numCells) :=
   if h : ∃ j, j ≠ i ∧ facet (M.cell i) a ⊆ (M.cell j).closedInterior then some h.choose
@@ -707,7 +726,7 @@ open Classical in
 def vertexPatch (M : SimplicialMesh d) (i : Fin M.numCells) : Finset (Fin M.numCells) :=
   Finset.univ.filter fun j => ∃ a b, (M.cell i).points a = (M.cell j).points b
 
-/-- **Abstract reliability** (README 4.1): if `a(e, v) = ∑ᵢ ⟪rᵢ, zᵢ(v)⟫` with
+/-- **Abstract reliability** (supporting lemma, README 4.1): if `a(e, v) = ∑ᵢ ⟪rᵢ, zᵢ(v)⟫` with
 `∑ᵢ ‖zᵢ(v)‖² / wᵢ ≤ C² ‖v‖²`, then `‖e‖ ≤ (C/α) (∑ᵢ wᵢ ‖rᵢ‖²)^{1/2}`. -/
 theorem norm_error_le_of_weighted_residuals {V H : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -902,9 +921,9 @@ variable {d : ℕ} [NeZero d]
 def IsRefinement (M M' : SimplicialMesh d) : Prop :=
   M'.domain = M.domain ∧ ∀ j, ∃ i, (M'.cell j).closedInterior ⊆ (M.cell i).closedInterior
 
-/-- **Abstract contraction** (README 6.1): reliability `e_j ≤ R η_j`, quasi-orthogonality
-`e_{j+1} + s_j ≤ e_j` and estimator reduction `η_{j+1} ≤ q η_j + C s_j` with `q < 1` give
-`e_{j+1} + γ η_{j+1} ≤ ρ (e_j + γ η_j)` with `γ > 0`, `ρ ∈ (0, 1)`. -/
+/-- **Abstract contraction** (supporting lemma, README 6.1): reliability `e_j ≤ R η_j`,
+quasi-orthogonality `e_{j+1} + s_j ≤ e_j` and estimator reduction `η_{j+1} ≤ q η_j + C s_j` with
+`q < 1` give `e_{j+1} + γ η_{j+1} ≤ ρ (e_j + γ η_j)` with `γ > 0`, `ρ ∈ (0, 1)`. -/
 theorem exists_adaptive_error_contraction
     (energy estimator jump : ℕ → ℝ) {q C R : ℝ}
     (hpos : ∀ j, 0 ≤ energy j ∧ 0 ≤ estimator j ∧ 0 ≤ jump j)
@@ -945,7 +964,8 @@ theorem exists_adaptive_error_contraction
 
 /-- **Contraction of the adaptive loop** (README 6.1): with Dörfler marking of parameter `θ`
 and every marked cell refined so that its subcells have at most half its volume, the
-quasi-error `‖∇(u - u_n)‖² + γ ∑ η²` contracts by a factor `ρ < 1` at every step. -/
+quasi-error `a(u - u_n, u - u_n) + γ ∑ η²`, with the energy `a = energyFormH1 A 0 0` of the
+coefficient, contracts by a factor `ρ < 1` at every step. -/
 theorem exists_dorfler_contraction (σ lam Lam θ : ℝ) (k : ℕ) (hk : 1 ≤ k) (hθ : 0 < θ)
     (hθ1 : θ ≤ 1) :
     ∃ ρ ∈ Ioo (0 : ℝ) 1, ∃ γ > (0 : ℝ), ∀ (Ω : Opens (E d)) (T : ℕ → SimplicialMesh d)
@@ -967,9 +987,11 @@ theorem exists_dorfler_contraction (σ lam Lam θ : ℝ) (k : ℕ) (hk : 1 ≤ k
         W1p.value (uh n : W1p volume Ω 2) x = evalₗ d (q n i) x) →
       (∀ n, θ ^ 2 * ∑ i, residualIndicatorSq (T n) (D n) f (q n) i ≤
         ∑ i ∈ marked n, residualIndicatorSq (T n) (D n) f (q n) i) →
-      ∀ n, ‖W1p.gradient ((u : W1p volume Ω 2) - (uh (n + 1) : W1p volume Ω 2))‖ ^ 2 +
+      ∀ n, energyFormH1 A 0 0 ((u : W1p volume Ω 2) - (uh (n + 1) : W1p volume Ω 2))
+            ((u : W1p volume Ω 2) - (uh (n + 1) : W1p volume Ω 2)) +
           γ * ∑ i, residualIndicatorSq (T (n + 1)) (D (n + 1)) f (q (n + 1)) i ≤
-        ρ * (‖W1p.gradient ((u : W1p volume Ω 2) - (uh n : W1p volume Ω 2))‖ ^ 2 +
+        ρ * (energyFormH1 A 0 0 ((u : W1p volume Ω 2) - (uh n : W1p volume Ω 2))
+            ((u : W1p volume Ω 2) - (uh n : W1p volume Ω 2)) +
           γ * ∑ i, residualIndicatorSq (T n) (D n) f (q n) i) := sorry
 
 /-- The approximation-class quasi-norm
@@ -1114,10 +1136,10 @@ def IsObstacleSolution (K : Set (W1p0 volume Ω 2))
 /-- **Obstacle problem with piecewise linears** (README 7.1): for `d ≤ 3`, `u, χ ∈ H²(Ω)`, `χ`
 continuous and `≤ 0` on `∂Ω`, and the discrete constraint at the vertices,
 `‖∇(u - u_h)‖² ≤ C h² ((‖f‖ + |u|₂)(|χ|₂ + |u|₂) + |u|₂²)`. -/
-theorem exists_obstacle_P1_rate (hd : d ≤ 3) {σ : ℝ} (T : ℕ → SimplicialMesh d)
-    (hT : ∀ n, (T n).domainOpens = Ω) (hσ : IsShapeRegular T σ)
-    (hstar : ∀ n, (T n).HasConnectedStars) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (f : Lp ℝ 2 (volume.restrict (Ω : Set (E d)))) (χ : E d → ℝ)
+theorem exists_obstacle_P1_rate (hd : d ≤ 3) (σ : ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (Ω : Opens (E d)) (T : ℕ → SimplicialMesh d),
+      (∀ n, (T n).domainOpens = Ω) → IsShapeRegular T σ → (∀ n, (T n).HasConnectedStars) →
+      ∀ (f : Lp ℝ 2 (volume.restrict (Ω : Set (E d)))) (χ : E d → ℝ)
       (wχ : Wkp volume Ω 2 2) (u : W1p0 volume Ω 2) (w : Wkp volume Ω 2 2),
       ContinuousOn χ (closure (Ω : Set (E d))) →
       ⇑(Wkp.value 2 wχ) =ᵐ[volume.restrict (Ω : Set (E d))] χ →
@@ -1172,7 +1194,9 @@ end GammaConvergence
 #check @spectrum
 #check @resolventSet
 #check @WeakSpace
-#check @IsCoercive.continuousLinearEquivOfBilin
+#check @IsCoercive.formSolutionMap
+#check @IsCoercive.apply_formSolutionMap
+#check @IsCoercive.eq_formSolutionMap
 #check @MeasureTheory.Measure.hausdorffMeasure
 #check @HilbertBasis
 #check @MvPolynomial.pderiv

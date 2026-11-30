@@ -29,7 +29,8 @@ MixedAndNonconformingFiniteElements, a family roadmap whose Raviart–Thomas spa
 equilibrated fluxes. [EigenvalueIterations](../EigenvalueIterations/README.md) has the matrix
 analogue of the Rayleigh quotient bound. The roadmap is a multi-source synthesis of Boffi's
 survey in Acta Numerica, Ern–Guermond II, Verfürth's monograph on a posteriori estimates,
-Brenner–Scott and Bartels (see [References](#references)). Headlines that restate a source result
+Brenner–Scott, Bartels and the article of Cascón, Kreuzer, Nochetto and Siebert on adaptive
+finite elements (see [References](#references)). Headlines that restate a source result
 cite a theorem, definition, section or equation number with its printed page; corollaries and
 adaptations carry a proof route.
 
@@ -118,22 +119,26 @@ The layers are in build order: each layer needs only earlier layers and the supp
 
 - **Existence and uniqueness** (`existsUnique_isSolutionMap`): for a coercive pair and a closed
   subspace `L`, there is exactly one continuous linear `S : H → V` with `IsSolutionMap P L S`.
-  Boffi, (7.1)–(7.4), pp. 46–47, for `L = V` and `L = V_h`. Proof route: Mathlib's Lax–Milgram
-  theorem on the Hilbert space `L` applied to the functional `v ↦ ⟪f, j v⟫`, whose norm is at most
-  `‖j‖ ‖f‖`.
+  Boffi, (7.1)–(7.4), pp. 46–47, for `L = V` and `L = V_h`. At `L = ⊤` this is Tau Ceti's
+  `IsCoercive.formSolutionMap` with `IsCoercive.apply_formSolutionMap` and
+  `IsCoercive.eq_formSolutionMap`, which is the `H`-forcing map S_α of VariationalMethods §2.3
+  at `𝕜 = ℝ`; what 1.1 adds is a closed subspace `L` and the map as a predicate. Proof route:
+  `IsCoercive.formSolutionMap` for the form restricted to the Hilbert space `L` and the inclusion
+  `j` restricted to `L`, composed with the inclusion of `L` into `V`; uniqueness from
+  `IsCoercive.eq_formSolutionMap` on `L`.
 
 Galerkin orthogonality `a(S₀ f - S f, v) = 0` for `v ∈ L` (Boffi, p. 50) is the form-pair
 instance of GalerkinMethodsAndLagrangeFiniteElements §1.3; it says that `S` is the energy
 projection onto `L` of `S₀`, so `T_h = P_h T`. It closes by unfolding and is the proved supporting
 lemma `form_solutionMap_sub_eq_zero` of `Suggested.lean`, not a target.
 
-*Needs:* Mathlib `IsCoercive.continuousLinearEquivOfBilin`.
+*Needs:* Tau Ceti `IsCoercive.formSolutionMap`; VariationalMethods §2.3.
 
 **Checks.**
 
 - `V = H = ℝ`, `j = id`, `a(u, v) = 2 u v`: `S f = f / 2` on `L = ⊤`, and `S = 0` on `L = 0`.
-- Negative control: on `ℝ²` with `a(u, v) = u₁ v₁` (a valid pair with shift `1`, but not
-  coercive), no map satisfies the predicate for `f = e₂`: `a(S f, e₂) = 0 ≠ 1 = ⟪e₂, e₂⟫`.
+- Negative control: on `ℝ²` with `a(u, v) = u₀ v₀` (a valid pair with shift `1`, but not
+  coercive), no map satisfies the predicate for `f = e₁`: `a(S f, e₁) = 0 ≠ 1 = ⟪e₁, e₁⟫`.
 - On `ℝ²` with `a = diag(1, 4)` and `L = span e₀`, `S f = f₀ e₀` and `S₀ f - S f = (f₁ / 4) e₁`,
   which is `a`-orthogonal to `L`.
 
@@ -151,12 +156,12 @@ lemma `form_solutionMap_sub_eq_zero` of `Suggested.lean`, not a target.
 **Checks.**
 
 - `directedGap U W = 0` when `U ≤ W`; `directedGap U 0 = 1` for `U ≠ 0`; `directedGap 0 W = 0`.
-- Negative control (the gap is not symmetric): `U = span e₁`, `W = ℝ²` give `δ(U, W) = 0` and
+- Negative control (the gap is not symmetric): `U = span e₀`, `W = ℝ²` give `δ(U, W) = 0` and
   `δ(W, U) = 1`, so `gap U W = 1`.
 - Two lines in `ℝ²` at angle `θ`: both directed gaps are `sin θ`.
-- `U = span(e₁, e₂)` and `W = span(e₁, (e₂ + e₃)/√2, e₄)` in `ℝ⁴`: the unit vector of `U` farthest
-  from `W` is `e₂`, at distance `‖(e₂ - e₃)/2‖ = 1/√2`, and `‖P_{Wᗮ} P_U‖ = 1/√2` as well; in the
-  other direction `e₄ ∈ W` is orthogonal to `U`, so `δ(W, U) = 1`.
+- `U = span(e₀, e₁)` and `W = span(e₀, (e₁ + e₂)/√2, e₃)` in `ℝ⁴`: the unit vector of `U` farthest
+  from `W` is `e₁`, at distance `‖(e₁ - e₂)/2‖ = 1/√2`, and `‖P_{Wᗮ} P_U‖ = 1/√2` as well; in the
+  other direction `e₃ ∈ W` is orthogonal to `U`, so `δ(W, U) = 1`.
 
 ### 1.3 Convergence of a spectral approximation
 
@@ -186,7 +191,7 @@ and `spanFirst P (w n) N` tends to `0`.
 **Checks.**
 
 - Weighted pair `a(u, v) = Σ (k+1)² u_k v_k` on `ℓ²` (VariationalMethods §6.1) with
-  `V_m = span{e₀, …, e_{m-1}}`: `T_m` is `T` on the first `m` modes and `0` after,
+  V_m = span{e₀, …, e_{m-1}}: T_m is `T` on the first `m` modes and `0` after,
   `‖T - T_m‖ = 1/(m+1)² → 0`, and the discrete eigenvalues are exactly `1, 4, …, m²`.
 - Negative control (density): V_m = span{e₁, …, e_m} gives T_m e₀ = 0 and `‖T - T_m‖ ≥ 1`;
   the first discrete eigenvalue is `4`, not `1`, so `EigenConverges` fails as well.
@@ -237,21 +242,34 @@ rank for large `n` (proof route for both subsections).
   Ern–Guermond II, Theorem 48.2, (48.6), pp. 334–335. Proof route: both terms inside the bracket
   of the sources are bounded by a constant times `‖(T - T_n)|_{G_μ}‖`, because the dual basis and
   `‖T* - T_n*‖` are bounded.
-- **Arithmetic mean** (no Lean name): the mean of the `m` eigenvalues of `T_n` near `μ` converges
-  at the rate `‖(T - T_n)|_{G_μ}‖` without the exponent `1/α`, up to a product term. Boffi,
-  Theorem 9.5, p. 62; Ern–Guermond II, Theorem 48.2, (48.5), p. 334.
+- **Arithmetic mean** (`exists_norm_sub_clusterMean_le`): with `m = dim G_μ`, the mean of the
+  eigenvalues of `T_n` in the disc, each counted `dim` of its algebraic eigenspace times,
+  satisfies `|μ - (1/m) Σ_ν dim(G_ν(T_n)) ν| ≤ c ‖(T - T_n)|_{G_μ}‖` for all large `n`, without
+  the exponent `1/α`. Boffi, Theorem 9.5, p. 62; Ern–Guermond II, Theorem 48.2, (48.5), p. 334.
+  Proof route: as in the preceding bullet, both terms of the bound of the sources (the sum of
+  `|⟨(T - T_n) φ_i, φ_i*⟩|` and the product `‖(T - T_n)|_{G_μ}‖ ‖(T* - T_n*)|_{G_μ*}‖`) are at
+  most a constant times `‖(T - T_n)|_{G_μ}‖`; 2.1 makes the sum finite with total multiplicity `m`.
 
 *Needs:* 2.1, 1.2.
 
 **Checks.**
 
-- Jordan block: `T = [[2, 1], [0, 2]]`, `T_n = T + ε_n E₂₁`. Here `α = 2`,
+- Jordan block: `T = [[2, 1], [0, 2]]`, `T_n = T + ε_n E₁₀` (the matrix unit in row `1`, column
+  `0`). Here `α = 2`,
   `‖(T - T_n)|_{G_μ}‖ = ε_n` and the eigenvalues of `T_n` are `2 ± √ε_n`, so `|μ - ν| = √ε_n`:
   the exponent `1/2` is attained (`ε = 10⁻², 10⁻⁴, 10⁻⁶` give `0.1, 0.01, 0.001`).
 - Negative control (the ascent hypothesis): `α = 1` violates `hasc`, since
   `ker (T - 2) = span e₀ ≠ ℂ²`, and the conclusion with exponent `1` fails as well:
   `√ε_n ≤ c ε_n` is false for `ε_n < 1/c²`.
 - `T_n = T` gives both sides `0`; the hypothesis `hasc` holds for every `α` at least the ascent.
+- Arithmetic mean: for the Jordan block above the mean of `2 ± √ε_n` is `2`, error `0`; for
+  `T = diag(2, 2, 5)`, `T_n = diag(2, 2 + 1/n, 5)` and `μ = 2` the mean is `2 + 1/(2n)`, error
+  `1/(2n)` against `‖(T - T_n)|_{G_μ}‖ = 1/n`.
+- Negative control (the multiplicities): `T = 2 I + N` on `ℂ³` with `N` one nilpotent Jordan block
+  (`N e₀ = 0`, `N e₁ = e₀`, `N e₂ = e₁`), and `T_n = T + 3ε E₂₁ - 2ε^{3/2} E₂₀`, so that `T_n - 2`
+  has characteristic polynomial `(t - √ε)² (t + 2√ε)`. The weighted mean is `2` exactly, while the
+  plain mean of the two distinct eigenvalues misses `2` by `√ε/2` against `‖T - T_n‖ ≈ 3ε`:
+  `ε = 10⁻², 10⁻⁴, 10⁻⁶` give `0.05, 0.005, 0.0005` against `0.030, 0.00030, 0.0000030`.
 
 ## Layer 3: rates for symmetric problems
 
@@ -298,8 +316,10 @@ eigenspace is a hypothesis: every eigenfunction of `λ^{(l)}` lies in `H^{s+1}(�
 - **Eigenvalue rate** (`exists_dirichletEigenvalue_rate`): on a shape-regular family with
   connected vertex stars and mesh size `h → 0`, Lagrange elements of degree `k` give
   `λ_h^{(l)} ≤ λ^{(l)} + C h^{2s}` for all large `n`. Boffi, Theorem 10.4, p. 67;
-  Ern–Guermond II, Theorem 47.10, p. 326. Proof route: 3.1 with the Scott–Zhang estimate of
-  GalerkinMethodsAndLagrangeFiniteElements §5.2 for `δ(E, V_n) ≤ C h^s`.
+  Ern–Guermond II, Theorem 48.8, (48.21), p. 339, with ascent `1` and `τ_μ = τ_μ* = s` (its
+  Theorem 47.10, p. 326, needs the regularity of all lower eigenfunctions). Proof route: 3.1
+  with the Scott–Zhang estimate of GalerkinMethodsAndLagrangeFiniteElements §5.2 for
+  `δ(E, V_n) ≤ C h^s`.
 - **Eigenfunction rate in `H¹`** (`exists_dirichletEigenfunction_H1_rate`): with a cluster of
   multiplicity `m` as in 3.1, `‖∇(u - v)‖ ≤ C h^s ‖u‖_{L²}`. Boffi, Theorem 10.3, p. 67.
 - **Eigenfunction rate in `L²`** (`exists_dirichletEigenfunction_L2_rate`): adding `H²`
@@ -336,10 +356,11 @@ the facets of `K` and the jump zero on boundary facets
 
 *Needs:* nothing beyond Mathlib (Cauchy–Schwarz in `ℝⁿ`).
 
-- **Weighted residuals** (`norm_error_le_of_weighted_residuals`): if `a(e, v) = Σᵢ ⟪rᵢ, zᵢ(v)⟫`
-  with `Σᵢ ‖zᵢ(v)‖²/wᵢ ≤ C² ‖v‖²` and `a` is coercive with constant `α`, then
-  `‖e‖ ≤ (C/α) (Σᵢ wᵢ ‖rᵢ‖²)^{1/2}`. The abstract core of Ern–Guermond II, Theorem 34.12, p. 146,
-  and Verfürth, Theorem 1.5, pp. 15–16. Proved in `Suggested.lean`.
+The weighted-residual lemma: if `a(e, v) = Σᵢ ⟪rᵢ, zᵢ(v)⟫` with `Σᵢ ‖zᵢ(v)‖²/wᵢ ≤ C² ‖v‖²` and
+`a` is coercive with constant `α`, then `‖e‖ ≤ (C/α) (Σᵢ wᵢ ‖rᵢ‖²)^{1/2}`. It is the abstract
+core of Ern–Guermond II, Theorem 34.12, p. 146, and Verfürth, Theorem 1.5, pp. 15–16, a statement
+about abstract normed spaces, and the proved supporting lemma
+`norm_error_le_of_weighted_residuals` of `Suggested.lean`, not a target; 4.2 applies it.
 
 **Checks.**
 
@@ -445,31 +466,54 @@ p. 153; Brenner–Scott, (9.5.16)–(9.5.17), p. 258; Verfürth, §1.14, p. 58.
 
 *Needs:* 4.2; GalerkinMethodsAndLagrangeFiniteElements §§4.2, 5.3, 6.1.
 
-- **Abstract contraction** (`exists_adaptive_error_contraction`): reliability `e_j ≤ R η_j`,
-  quasi-orthogonality `e_{j+1} + s_j ≤ e_j` and estimator reduction `η_{j+1} ≤ q η_j + C s_j`
-  with `0 ≤ q < 1` give `γ > 0` and `ρ ∈ (0, 1)` with
-  `e_{j+1} + γ η_{j+1} ≤ ρ (e_j + γ η_j)`. The abstract core of the contraction (34.25) of
-  Ern–Guermond II, §34.4, p. 154; it holds for any nonnegative sequences and is applied below to
-  squared errors and squared estimators. Proved in `Suggested.lean`, with `γ = 1/(1 + C)`.
+The abstract contraction lemma: reliability `e_j ≤ R η_j`, quasi-orthogonality
+`e_{j+1} + s_j ≤ e_j` and estimator reduction `η_{j+1} ≤ q η_j + C s_j` with `0 ≤ q < 1` give
+`γ > 0` and `ρ ∈ (0, 1)` with `e_{j+1} + γ η_{j+1} ≤ ρ (e_j + γ η_j)`, with `γ = 1/(1 + C)`. It
+holds for any nonnegative real sequences, is the abstract core of Cascón–Kreuzer–Nochetto–Siebert,
+Theorem 5.1, p. 18, and is the proved supporting lemma `exists_adaptive_error_contraction` of
+`Suggested.lean`, not a target; below it is applied to squared energy errors and squared
+estimators.
+
+The energy of the error is `a(u - u_n, u - u_n) = ∫ A ∇(u - u_n) · ∇(u - u_n)`, which is
+`energyFormH1 A 0 0` of the difference.
+
 - **Contraction of the adaptive loop** (`exists_dorfler_contraction`): for a symmetric piecewise
   constant uniformly elliptic coefficient, shape-regular nested meshes with connected stars,
   Dörfler marking and halving of marked cells, the quasi-error
-  `‖∇(u - u_n)‖² + γ Σ_K η_K²` contracts by `ρ < 1` at every step, with `ρ` and `γ` depending only
-  on `d`, `k`, `σ`, the ellipticity constants and `θ`. Ern–Guermond II, (34.25), p. 154;
-  Brenner–Scott, Theorem 9.5.18, (9.5.19), p. 259, for the error plus oscillation. Proof route:
-  the abstract contraction with `e_j` the squared energy error, `s_j = ‖∇(u_{j+1} - u_j)‖²`
-  (Pythagoras for nested spaces), and estimator reduction from Dörfler marking, the volume
-  reduction on marked cells and an inverse estimate (Brenner–Scott, Lemma 9.5.14, p. 257, for the
-  oscillation analogue).
-- **Plain convergence** (no Lean name): for a general class of markings, among them the maximum
-  and the equilibration strategies, and refinements that subdivide every marked cell at least
-  once, `‖∇(u - u_n)‖ → 0` and `η_n → 0`, without rates, in a framework that covers the
-  conforming discretizations of this layer. Verfürth, Theorem 4.84, p. 269, and §4.13.3,
-  p. 268.
+  `a(u - u_n, u - u_n) + γ Σ_K η_K²` contracts by `ρ < 1` at every step, with `ρ` and `γ`
+  depending only on `d`, `k`, `σ`, the ellipticity constants and `θ`.
+  Cascón–Kreuzer–Nochetto–Siebert, Theorem 5.1, p. 18, in the energy norm and for newest-vertex
+  bisection; reported, without squares, in Ern–Guermond II, (34.25), p. 154; Brenner–Scott,
+  Theorem 9.5.18, (9.5.19), p. 259, for the error plus oscillation. Proof route: the abstract
+  contraction with `e_j = a(u - u_j, u - u_j)`, `s_j = a(u_{j+1} - u_j, u_{j+1} - u_j)`
+  (Pythagoras in the energy inner product for nested spaces, from Galerkin orthogonality), and
+  estimator reduction from Dörfler marking, the volume reduction on marked cells and an inverse
+  estimate (Cascón–Kreuzer–Nochetto–Siebert, Corollary 4.4, p. 16; Brenner–Scott,
+  Lemma 9.5.14, p. 257, for the oscillation analogue). For `A = 1` the energy is
+  `‖∇(u - u_n)‖²`; for a general `A` the contraction does not transfer to `‖∇(u - u_n)‖²`, which
+  is only equivalent to the energy (see the Checks).
+- **Plain convergence** (no Lean name): let `d ≥ 2`, let every refinement subdivide each cell `K`
+  it refines into at least two subcells, each of volume between `q₋ |K|` and `q₊ |K|` for fixed
+  `0 < q₋ ≤ q₊ < 1`, let every marked cell be subdivided at least once, and let the meshes stay
+  shape regular. Let the marked set Mₙ satisfy `η_K ≤ g((Σ_{K' ∈ Mₙ} η_{K'}²)^{1/2})` for
+  every unmarked `K`, with one continuous `g` and `g(0) = 0` (Dörfler marking gives
+  `g(x) = x/θ`, the maximum strategy `g(x) = θ x`). Then `‖∇(u - u_n)‖ → 0` and
+  `Σ_K η_K² → 0`, for every `θ` and without rates. Verfürth, Theorem 4.84, p. 269, under the
+  assumptions of §4.13.2, pp. 265–268; §4.13.3, p. 268, checks them for conforming
+  discretizations and residual estimators of the Poisson problem with Dirichlet data (the local
+  lower bound through refined nodal functions, the oscillation condition with
+  `m(x) = x^{1/d}`), and the weights `|K|^{1/d}` of 4.2 are comparable with `h_K` under shape
+  regularity.
 
 **Checks.**
 
 - Abstract lemma with `R = 1`, `q = 1/2`, `C = 1`: `γ = 1/2`, `δ = 1/12`, `ρ = 11/12`.
+- Negative control (energy, not gradient): with `lam = 1`, `Lam = 2`, `R = 1`, `q = 1/2`, `C = 2`,
+  one step with energies `1` and `1/2`, `s = 1/2` and squared estimators `1` and `3/2` satisfies
+  the three hypotheses of the abstract lemma, and the squared gradient norms `1/2` and `1/2`
+  (the error sees the eigenvalue `2` of `A` before the step and `1` after it) are compatible
+  with `lam ‖∇·‖² ≤ a ≤ Lam ‖∇·‖²`; the gradient quasi-error goes from `1/2 + γ` to
+  `1/2 + 3γ/2`, an increase for every `γ > 0`.
 - `(0, 1)`, `u = x^{1.6}(1 - x)`, P1, `θ = 1/2`, `γ = 0.05`, bisection of marked cells: the
   quasi-error ratios over 13 steps lie in `[0.647, 0.813]`.
 - Negative control (`θ > 0`): with `θ = 0` the empty set is a Dörfler set, nothing is refined and
@@ -487,10 +531,15 @@ Pietsch's quasi-norm with `q = ∞` for the scheme of adaptive finite element sp
   admissible class with finitely many meshes of each size, the overlay property
   `#(M ⊕ M') + #M₀ ≤ #M + #M'`, and the cumulative closure estimate
   `#T_{n+1} - #T_0 ≤ cRef Σ_{m ≤ n} #marked_m`, the error satisfies
-  `‖∇(u - u_n)‖ ≤ C |u|_{A_s} (#T_n - #T_0)^{-s}` for `n ≥ 1`. Ern–Guermond II, §34.4,
-  (34.26)–(34.28), pp. 154–155, which reports the theorem of Cascón, Kreuzer, Nochetto and
-  Siebert; the closure and overlay estimates for newest-vertex bisection are hypotheses here.
-  The exponent in (34.28) is printed as `-1/s`; the rate is `-s`.
+  `‖∇(u - u_n)‖ ≤ C |u|_{A_s} (#T_n - #T_0)^{-s}` for `n ≥ 1`. Cascón–Kreuzer–Nochetto–Siebert,
+  Theorem 6.9, p. 24, under its Assumption 6.6, p. 22 (`θ` below a threshold, marked sets of
+  minimal cardinality), for the total error; here the data are piecewise polynomial on `T_0`,
+  so the oscillation vanishes and the total error is the energy error. The overlay property and
+  the cumulative closure estimate are what that article proves for newest-vertex bisection
+  (its Lemma 4.7, p. 17, and Lemma 2.3, p. 7, the latter from Stevenson's closure theorem); they
+  are hypotheses here, and quasi-minimal marked sets (factor `cMark`) replace minimal ones.
+  Reported in Ern–Guermond II, §34.4, (34.26)–(34.28), pp. 154–155, where the exponent in (34.28)
+  is printed as `-1/s`; the rate is `-s`.
 
 *Needs:* 6.1, 4.2 (efficiency gives the discrete lower bound used for optimality of marking).
 
@@ -615,6 +664,8 @@ VariationalAnalysisAndMetricRegularity §2.1; Layer 7 works in the weak topology
 
 ### From VariationalMethods
 
+- §2.3: the `H`-forcing map S_α, which at `𝕜 = ℝ` is Tau Ceti `IsCoercive.formSolutionMap`
+  (1.1, the case `L = ⊤`).
 - §3.1: `CompactFormPair` and `CompactFormPair.energy`, copied verbatim (all layers).
 - §4.4: `CompactFormPair.rayleighMinMax`, copied verbatim; Courant–Fischer and monotonicity of the
   min–max values in the subspace, for the lower bounds `λ ≤ λ_h` (Layer 3).
@@ -650,13 +701,14 @@ VariationalAnalysisAndMetricRegularity §2.1; Layer 7 works in the weak topology
 ### From Mathlib
 
 - **Functional analysis:** `Metric.infDist`, `IsCompactOperator`, `spectrum`, `resolventSet`,
-  `Module.End.maxGenEigenspace`, `HilbertBasis`, `IsCoercive.continuousLinearEquivOfBilin`,
-  `ContinuousLinearMap.opNorm`, `WeakSpace`.
+  `Module.End.maxGenEigenspace`, `HilbertBasis`, `ContinuousLinearMap.opNorm`, `WeakSpace`.
 - **Polynomials, geometry, measure:** `MvPolynomial.restrictTotalDegree`, `MvPolynomial.pderiv`,
   `Affine.Simplex.closedInterior`, `MeasureTheory.Measure.hausdorffMeasure`.
 
 ### From Tau Ceti
 
+- **Solution maps:** `IsCoercive.formSolutionMap`, `IsCoercive.apply_formSolutionMap`,
+  `IsCoercive.eq_formSolutionMap` (1.1).
 - **Gaps:** `Submodule.directedProjectionGap`, `Submodule.projectionGap`,
   `Submodule.projectionGap_eq_max`, `Submodule.directedProjectionGap_le_iff`.
 - **Sobolev spaces and elliptic problems:** `TauCeti.W1p`, `TauCeti.W1p0`, `TauCeti.Wkp`,
@@ -684,8 +736,9 @@ under this roadmap.
 
 ## Prior formalization
 
-Five targets are proved without `sorry` in [lean-NASC](https://github.com/bjbraams/lean-NASC) at
-commit 92a6dba, in `NASC/VariationalEigenproblems.lean`, with forms close to those here (a
+Five statements of this roadmap (three headlines and two supporting lemmas) are proved without
+`sorry` in [lean-NASC](https://github.com/bjbraams/lean-NASC) (Apache License 2.0) at commit
+92a6dba, in `NASC/VariationalEigenproblems.lean`, with forms close to those here (a
 bilinear form there instead of a compact form pair in 3.1; a general Haar measure in 5.1):
 
 - 3.1: `rayleigh_error_eq_quadratic`;
@@ -716,5 +769,6 @@ finite elements.
 - I. Babuška and J. Osborn, Eigenvalue problems, in *Handbook of Numerical Analysis* II,
   North-Holland, 1991, 641–787 (through Boffi, §9).
 - J. M. Cascón, C. Kreuzer, R. H. Nochetto and K. G. Siebert, Quasi-optimal convergence rate for
-  an adaptive finite element method, *SIAM J. Numer. Anal.* 46 (2008), 2524–2550 (through
-  Ern–Guermond II, §34.4).
+  an adaptive finite element method, *SIAM J. Numer. Anal.* 46 (2008), 2524–2550; theorem numbers
+  and pages are cited from the open preprint, Preprint 009/2007, Institut für Mathematik,
+  Universität Augsburg. Cited as Cascón–Kreuzer–Nochetto–Siebert.
