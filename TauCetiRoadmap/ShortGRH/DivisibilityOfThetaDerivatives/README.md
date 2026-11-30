@@ -629,10 +629,12 @@ other columns, `l_τ` the number of boxes in these other columns, and `B := Σ_�
 A pair of heights `h` at `σ` and `h′` at `σ′` is *exempt* if `h = 1` and (`σ ∈ ev`, or `h′ = 1` and `σ′ ∈ ev`).
 
 *The predicted divisibility.* For a prime `p` that does not split in `K`, the places `Φ` of `E` and the partners
-`τ_e := −p^eτ`:
-`D_p(κ) := v(π_p)·Σ_{e∈I_p} Σ_τ ((a_τ/p^e − a_{τ_e} − a′_{τ_e})₊ + (l_τ/p^e − l_{τ_e})₊ − a′_τ/p^e)
- − [p = d]·½·Σ_τ (min(a_τ, a_{−τ} + a′_{−τ}) + a′_τ + min(l_τ, l_{−τ}))`
-(the series converges). It equals `γ_p·B − v(π_p)·Σ_{e∈I_p°} Σ_τ ded_∅(τ, τ_e, e)` (the term `e = 0` occurs for `p = d`
+`τ_e := −p^eτ`, define (the series converges)
+
+    D_p(κ) := v(π_p)·Σ_{e∈I_p} Σ_τ ((a_τ/p^e − a_{τ_e} − a′_{τ_e})₊ + (l_τ/p^e − l_{τ_e})₊ − a′_τ/p^e)
+              − [p = d]·½·Σ_τ (min(a_τ, a_{−τ} + a′_{−τ}) + a′_τ + min(l_τ, l_{−τ})).
+
+`D_p(κ)` equals `γ_p·B − v(π_p)·Σ_{e∈I_p°} Σ_τ ded_∅(τ, τ_e, e)` (the term `e = 0` occurs for `p = d`
 only). Removing the columns of height `1` at the places of `ev` (the diagram `κ^{ev}`) has the same effect on the
 deduction terms as marking these places.
 
