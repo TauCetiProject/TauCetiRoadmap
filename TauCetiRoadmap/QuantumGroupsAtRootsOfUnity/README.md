@@ -48,10 +48,11 @@ The work is sequenced in three milestones.
   This needs QuantumEnvelopingAlgebras Layers 0, 1, 3 and 4 in rank one only.
 - **Milestone B (type `A`, no canonical bases):** the same route in type `A`, with 4.1's
   reduction to fundamental weights.
-- **Milestone C (all types):** Layers 5 and 6, then Layers 7–9 in general. Within Layer 5 the
-  long poles are PBW bar-unitriangularity and lattice independence in all finite types (5.3), and
-  the compatibility of the canonical basis with Weyl lattices (5.5). Within Layer 6 the long pole is
-  the filtration theorem (6.2).
+- **Milestone C (all types):** Layers 5 and 6, then Layers 7–9 in general. Layer 5 takes the PBW lattices,
+  the canonical basis and its compatibility with Weyl lattices from KacMoody, Part II, so its own
+  work is the integral and modified forms of `ψ`, the relation of `Θ` with `ψ`, the comparison of
+  Lusztig's form with `p`, and the transport of `𝐁` to `U⁺`. Within Layer 6 the long pole is the
+  filtration theorem (6.2).
 
 Layers 5–6 depend only on QuantumEnvelopingAlgebras Layers 1–4, KacMoody, Part II 5.6 and 6.3–6.4,
 and Layers 2–3 here, so they can proceed in parallel with Layers 7–9. The general theorem 9.1 depends only on PivotalSpherical and
@@ -59,8 +60,7 @@ TemperleyLieb Layer 7.
 
 `Suggested.lean` suggests Lean forms for some targets. It gives real definitions for the data of
 Layer 0 (the alcove `C_ℓ`, Sawin's bound, the walls and translations of `W_ℓ`, and `d_λ`) and for
-the Kac–Walton numbers. It states the alcove and dimension facts of 0.3–0.4, the complete
-reducibility of 3.2, the general theorem 9.1 for an abstract category with the hypotheses named
+the Kac–Walton numbers. It states the alcove and dimension facts of 0.3–0.4, the general theorem 9.1 for an abstract category with the hypotheses named
 there, and the rank-one checks of 10.1. The headline of 9.3–9.5, with the twist of 2.3, appears as
 the existence of a fusion category with simple classes `C_ℓ`, dimensions `d_λ(q)`, twists
 `q^((λ, λ+2ρ))` and Kac–Walton fusion rules. Statements about `Rep_q(g)` and `Tilt_q(g)`
@@ -308,9 +308,15 @@ statements that need the braiding.
 
 ### 3.1 Simplicity
 
-`Δ(λ) = L(λ) = ∇(λ)` for every `λ ∈ X⁺`: KacMoody, Part II 1.2 (simplicity of `V(λ)`), with 6.4
-identifying `Δ(λ) = k ⊗_A V_A(λ)` with `V(λ)` at such `q`. *Needs:* 1.3, 1.4; KacMoody, Part II
-1.2, 6.4.
+`Δ(λ) = L(λ) = ∇(λ)` for every `λ ∈ X⁺`.
+
+- At `q` not a root of unity, the generic algebra over `(k, q)` maps onto `U_k`, and divided powers
+  are `Fᵢⁿ/[n]ᵢ!`. So `Δ(λ)` is a finite-dimensional integrable highest-weight module of highest
+  weight `λ`, hence the module `V(λ)` of KacMoody, Part II 1.2, which states that `V(λ)` is the
+  unique such module and is simple.
+- `∇(λ) = Δ(−w₀λ)*` is then simple too, so `L(λ) = Δ(λ) = ∇(λ)`.
+
+*Needs:* 1.3, 1.4; KacMoody, Part II 1.2; QuantumEnvelopingAlgebras 3.2.
 
 **Checks.**
 
@@ -409,32 +415,34 @@ Layer 1.
 
 ## Layer 5: canonical bases in finite type
 
-The route is Lusztig's algebraic construction from PBW bases. In finite type its definitions need
-only the PBW bases of QuantumEnvelopingAlgebras 3.2, the braid automorphisms and root vectors of
-QuantumEnvelopingAlgebras 2.1–2.2, and the pairing of QuantumEnvelopingAlgebras 1.4. Its output is
-exactly the input of Lusztig's based-module theorem, which is the route of Paradowski (1994,
+The canonical basis, its PBW characterization and its compatibility with Weyl lattices come from
+KacMoody, Part II, together with Lusztig's bar involution `ψ`, the involutions `ψ_λ` and Lusztig's
+form. This layer adds what Layer 6 needs on top: `ψ` on the integral and modified forms, the
+relation of `Θ` with `ψ`, the comparison of Lusztig's form with QuantumEnvelopingAlgebras' pairing
+`p`, and the transport of `𝐁` to `U⁺`. The output is exactly the input of Lusztig's based-module
+theorem, which is the route of Paradowski (1994,
 Theorem 3.3) and Kaneda (1998, Corollary 1.9) to good filtrations, as cited by
 Andersen–Stroppel–Tubbenhauer (supplementary notes, Claim 3.10.1). The involution on tensor
 products is built from Layer 2's `Θ`.
 
-Two inputs have no algebraic proof in the literature: Saito's PBW theorem for non-simply-laced
-types (5.3) uses Kashiwara's crystal lattice `L(∞)`, and the compatibility of the canonical basis
-with Weyl lattices (5.5) is proved geometrically in Lusztig 1993 (Part II; the alternative cited
-there is Lusztig 1991, Lemma 6.4 and Theorem 11.7). Both are supplied by KacMoody, Part II, which
-owns crystal and global bases: this layer consumes its contracts (P), (G1), (G2) and (W), listed
-under Exact supplier contracts.
+In the sources, Saito's PBW theorem for non-simply-laced types (5.3) uses Kashiwara's crystal
+lattice `L(∞)`, and Lusztig 1993 proves the compatibility of the canonical basis with Weyl
+lattices (5.5) geometrically (Part II; the alternative cited there is Lusztig 1991, Lemma 6.4 and
+Theorem 11.7). KacMoody, Part II supplies both through Kashiwara's global bases: this layer
+consumes its contracts (P), (G1), (G2) and (W), listed under Exact supplier contracts.
 
 ### 5.1 The bar involution and `Θ`
 
-`ψ` is the ring involution of `U` with `v ↦ v⁻¹`, `Eᵢ ↦ Eᵢ`, `Fᵢ ↦ Fᵢ`, `K_y ↦ K_(−y)`.
+`ψ` is Lusztig's ring involution of `U` with `v ↦ v⁻¹`, `Eᵢ ↦ Eᵢ`, `Fᵢ ↦ Fᵢ`, `K_y ↦ K_(−y)`
+(KacMoody, Part II 0.1), and `ψ_λ(u v_λ) = ψ(u) v_λ` its involution of `V(λ)` (KacMoody, Part II
+5.2). This roadmap's own targets:
 
-- It preserves `U_A`, `U_A^±` and `U̇_A` (with `1_λ ↦ 1_λ`).
-- `ψ_λ(u v_λ) := ψ(u) v_λ` is a well-defined involution of `V(λ)` preserving `V_A(λ)`.
+- `ψ` preserves `U_A`, `U_A^±` and `U̇_A` (with `1_λ ↦ 1_λ`), and `ψ_λ` preserves `V_A(λ)`.
 - `Θ` satisfies `Θ · (ψ ⊗ ψ)(Θ) = 1` and `Θ Δ(u) = Δ̄(u) Θ`, where `Δ̄ = (ψ ⊗ ψ) ∘ Δ ∘ ψ`. So
   `Θ⁻¹ = (ψ ⊗ ψ)(Θ)` is Lusztig's quasi-R-matrix, which satisfies `Δ(u) Θ⁻¹ = Θ⁻¹ Δ̄(u)` (Lusztig
   1993, Theorem 4.1.2 and Corollary 4.1.3; his `Θ_(αᵢ) = −(vᵢ − vᵢ⁻¹) Fᵢ ⊗ Eᵢ`).
 
-*Needs:* 2.1; QuantumEnvelopingAlgebras 3.1, 4.1, 5.3.
+*Needs:* 2.1; KacMoody, Part II 0.1, 5.2; QuantumEnvelopingAlgebras 3.1, 4.1, 5.3.
 
 **Checks.**
 
@@ -443,14 +451,15 @@ under Exact supplier contracts.
 
 ### 5.2 The form
 
-The symmetric form `(−,−)` on `U^-` is normalized by `(Fᵢ, Fᵢ) = (1 − vᵢ⁻²)⁻¹` (Lusztig 1993,
-Proposition 1.2.3). It is nondegenerate in each degree.
+Lusztig's symmetric form `(−,−)` on `U^-`, normalized by `(Fᵢ, Fᵢ) = (1 − vᵢ⁻²)⁻¹` (Lusztig 1993,
+Proposition 1.2.3), and its nondegeneracy are KacMoody, Part II's (its Conventions and 5.4). This
+roadmap's own target is the comparison:
 
 - Comparison with QuantumEnvelopingAlgebras 1.4's pairing `p` (`p(Eᵢ, Fⱼ) = δᵢⱼ (vᵢ − vᵢ⁻¹)⁻¹`):
   for the Chevalley anti-involution `τ` (`Fᵢ ↦ Eᵢ`, reversing products) and `y, y' ∈ U^-_(−ν)`,
   `p(τ(y), y') = v^(−(ν,ν)/2) · (y, y')`, where `(ν, ν)/2 ∈ ℤ`.
 
-*Needs:* QuantumEnvelopingAlgebras 1.4.
+*Needs:* KacMoody, Part II 5.4; QuantumEnvelopingAlgebras 1.4.
 
 **Checks.**
 
@@ -505,7 +514,7 @@ QuantumEnvelopingAlgebras 4.1.
 
 ### Dependencies
 
-Layer 2; KacMoody, Part II 5.6, 6.3, 6.4; QuantumEnvelopingAlgebras 1.4, 2.1–2.2, 3.1–3.2, 4.1,
+Layer 2; KacMoody, Part II 0.1, 5.2, 5.4, 5.6, 6.3, 6.4; QuantumEnvelopingAlgebras 1.4, 2.1–2.2, 3.1–3.2, 4.1,
 5.3.
 
 ## Layer 6: based modules and Weyl filtrations of tensor products (all types)
@@ -755,7 +764,10 @@ Layers 0–4 and 7–9; TemperleyLieb Layers 3 and 7.
     objects (9.2) but does not list them.
 - **Owned here:** the category `Rep_q(g)` of type-1 modules at every `q` with its braiding and
   twist, Weyl, dual Weyl and tilting modules, the translation of generic-`q` simplicity and
-  complete reducibility to `Rep_q(g)` (Layer 3), canonical bases in finite type and the based-module filtration of `V(λ) ⊗ V(μ)` (Layers 5–6), linkage, the general
+  complete reducibility to `Rep_q(g)` (Layer 3), the bar involution on the integral and
+  modified forms, the relation of `Θ` with `ψ`, the comparison of Lusztig's form with `p`, the
+  transport of `𝐁` to `U⁺`, the tensor-product involution and the based-module filtration of
+  `V(λ) ⊗ V(μ)` (Layers 5–6), linkage, the general
   semisimplification theorem, `C(g, q, s)`, the alcove description and the Kac–Walton formula, and
   the comparison of `Tilt_q(sl₂)` with Temperley–Lieb.
 - **Owned elsewhere:**
@@ -795,9 +807,8 @@ Layers 0–4 and 7–9; TemperleyLieb Layers 3 and 7.
 
 ### From Tau Ceti
 
-All of these are on Tau Ceti `main` (checked at `510426f4`, 2026-11-29), at the paths given. Some
-postdate this repository's current Tau Ceti pin, against which `Suggested.lean` is written; the
-Krull–Schmidt class is ArtinAlgebras §0.2's, now implemented.
+Some of these are newer than this repository's Tau Ceti pin, against which `Suggested.lean` is
+written. The Krull–Schmidt class is the one ArtinAlgebras §0.2 plans.
 
 - Root systems (`TauCeti/LinearAlgebra/RootSystem/`): `RootPairing.affineWeylGroup`,
   `RootPairing.fundamentalAlcove`, `RootPairing.closedFundamentalAlcove`,
@@ -837,8 +848,13 @@ Krull–Schmidt class is ArtinAlgebras §0.2's, now implemented.
 
 - (C), 1.2–1.3: simplicity of the irreducible integrable modules `V(λ)` and complete reducibility
   of `O_int` for the generic algebra, in particular of finite-dimensional type-1 modules in finite
-  type; with 6.4, `V(λ)` agrees with `k ⊗_A V_A(λ)` at `q` not a root of unity.
+  type; `V(λ)` is the unique finite-dimensional integrable highest-weight module of highest weight
+  `λ`.
 - (S), 1.5: the same for the signed modules in finite type.
+
+- 0.1: Lusztig's bar involution `ψ` of `U`; 5.2: the involution `ψ_λ(x v_λ) = ψ(x) v_λ` of
+  `V(λ)`; Conventions and 5.4: Lusztig's form on `U⁻` with `(Fᵢ, Fᵢ) = (1 − vᵢ⁻²)⁻¹`, nondegenerate
+  in each degree.
 
 In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
 

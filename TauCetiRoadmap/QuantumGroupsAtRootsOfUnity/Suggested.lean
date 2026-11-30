@@ -14,14 +14,13 @@ import TauCeti.CategoryTheory.Semisimple.Basic
 import TauCeti.CategoryTheory.Semisimple.GrothendieckRing
 import TauCeti.CategoryTheory.Simple.Classes
 import TauCeti.CategoryTheory.Monoidal.Envelope.Quotient
-import TauCetiRoadmap.QuantumEnvelopingAlgebras.Suggested
 
 /-!
 # Quantum groups at roots of unity and their fusion categories: target signatures
 
 **This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`.
 This file suggests Lean forms for some of the roadmap's targets, stated against the pinned Mathlib
-and Tau Ceti and against QuantumEnvelopingAlgebras' `Suggested.lean`, so that contributors and
+and Tau Ceti, so that contributors and
 reviewers converge on names and signatures; discharging all of them finishes neither a layer nor
 the roadmap. `sorry` is allowed in this human-owned roadmap library: these are goals, not proofs.
 
@@ -36,8 +35,8 @@ of the README require. The data of Layer 0 have real bodies:
 * `ℓ = ord(q²)`, the root levels `ℓ_β = ℓ / gcd(ℓ, d_β)`, Sawin's bound, the level-`ℓ` alcove
   `C_ℓ` in its explicit form (the first bullet of README 0.3), its walls, and the translation
   lattice `M_ℓ` of `W_ℓ = W ⋉ M_ℓ` (README 0.2);
-* the quantum Weyl dimension `d_λ(v) ∈ ℤ[v, v⁻¹]` (README 0.4) and its value `d_λ(q)`, through
-  QuantumEnvelopingAlgebras' `specialize`;
+* the quantum Weyl dimension `d_λ(v) ∈ ℤ[v, v⁻¹]` (README 0.4) and its value `d_λ(q)`, by
+  evaluation at `v = q`;
 * the normalized form `(−,−)`, its denominator `L` and the scalars `q^((x, y)) = s^(L(x, y))`;
 * the Kac–Walton number `Σ_(w ∈ W_ℓ) ε(w) dim Δ(λ)_(w·ν − μ)` (README 9.5), with weight
   multiplicities from Tau Ceti's `RootPairing.kostantMultiplicity`.
@@ -197,10 +196,10 @@ def qWeylDimension (x : M) : LaurentPolynomial ℤ :=
   open Classical in
   if h : qWeylNumerator b 0 ∣ qWeylNumerator b x then h.choose else 0
 
-/-- **`d_λ(q)`**: the value of the quantum Weyl dimension at `v = q`, by QuantumEnvelopingAlgebras'
-specialization `ℤ[v, v⁻¹] → k`. -/
+/-- **`d_λ(q)`**: the value of the quantum Weyl dimension at `v = q`, by the evaluation
+`ℤ[v, v⁻¹] → k`. -/
 def qWeylDim {k : Type*} [Field k] (q : kˣ) (x : M) : k :=
-  QuantumEnvelopingAlgebras.specialize q (qWeylDimension b x)
+  LaurentPolynomial.eval₂ (Int.castRingHom k) q (qWeylDimension b x)
 
 /-- `(2ρ, μ) = Σ_(β>0) d_β ⟨μ, β^∨⟩`, an integer for integral `μ`. -/
 def twoRhoPairing (x : M) : ℤ :=
