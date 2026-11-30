@@ -211,6 +211,70 @@ A layer without sections.
     return family
 
 
+def lettered_family(local: str, other: str) -> dict:
+    """A root family whose roadmap FamRoute has the lettered layers A, PD and ALS.F and the numeric
+    layer 8 titled `COMPARISON`, between them the lettered layers B and C of the route; `local` is
+    the *Needs:* line of the route section B.2 (line 19), `other` that of FamOther.1.1 (line 7).
+    Both roadmaps name Layer A in running text as well."""
+    route = f"""# Roadmap: route
+
+## Layer A: {COMPARISON}
+
+### A.1 The standard objects
+
+*Needs:* Zeta §1.1.
+
+## Layer B: the route
+
+### B.1 Base
+
+*Needs:* Alpha §1.2.
+
+In standard terms, B.1 is what Layer A and FamRoute Layer A compare with the standard theory.
+
+### B.2 Uses the base
+
+*Needs:* {local}.
+
+## Layer C: more of the route
+
+### C.1 After the base
+
+*Needs:* B.1.
+
+## Layer PD. {COMPARISON}
+
+### PD.1 Under a layer of two letters
+
+## Layer ALS.F — {COMPARISON}
+
+### ALS.F.1 Under a lettered layer with a dot
+
+## Layer 8: {COMPARISON}
+
+### 8.1 Under a numeric layer
+"""
+    other_text = f"""# Roadmap: other
+
+### 1.1 Cites the route
+
+The comparison is FamRoute Layer A; Layer A of the route is not this roadmap's.
+
+*Needs:* {other}.
+"""
+    return {"Fam": "# Roadmap: f\n\n- [Route](FamRoute/README.md)\n- [Other](FamOther/README.md)\n",
+            "Fam/FamRoute": route, "Fam/FamOther": other_text,
+            "Zeta": "# Roadmap: zeta\n\n### 1.1 Needed only by the comparison\n", **SUPPLIERS}
+
+
+def excluded_error(citer: str, ref: str, layer: str) -> str:
+    """The error for a need of `ref` on the *Needs:* line of the unit `citer` of `lettered_family`,
+    `ref` lying in FamRoute's layer `layer`."""
+    where = "FamRoute/README.md:19: FamRoute.B.2" if citer == "local" else "FamOther/README.md:7: FamOther.1.1"
+    return (f"{where} needs FamRoute {ref}{' (*Needs:*)' if citer == 'local' else ''}, in FamRoute Layer {layer} "
+            f"({COMPARISON}), which `exclude_layers` sets outside the goal")
+
+
 class GenUmbrellaTest(unittest.TestCase):
     def setUp(self) -> None:
         tmp = tempfile.TemporaryDirectory()
@@ -1445,6 +1509,103 @@ Gamma §2.1.
         code, output = self.run_script(root=needing)
         assert code == 1 and "FamOther.1.1 needs FamRoute §PD.1, in FamRoute Layer PD " \
                              f"({COMPARISON}), which `exclude_layers` sets outside the goal" in output, output
+
+    def files_of(self, root: pathlib.Path) -> list[bytes]:
+        return [(root / "umbrellas" / name).read_bytes() for name in ("GRH.toml", "GRH-targets.md")]
+
+    def test_a_reference_to_an_excluded_lettered_layer_is_reported(self) -> None:
+        # `Layer A` in the roadmap and `FamRoute Layer A` in another, each the whole *Needs:* line, fail as
+        # the control `§A.1` does: an error naming the layer at the dependency line, `--fix` and the check
+        # exit 1, and the files are written without the need; the running text that names Layer A in both
+        # roadmaps is no error
+        written = {}
+        for i, ref in enumerate(("§A.1", "Layer A")):
+            root = self.root / f"lettered-ref{i}"
+            self.tree(root, lettered_family(ref, f"FamRoute {ref}"), EXCLUDING)
+            expected = [excluded_error("local", ref, "A"), excluded_error("other", ref, "A")]
+            code, output = self.run_script("--fix", root=root)
+            assert code == 1 and "error: the files are written without 2 need(s)" in output, (ref, output)
+            assert all(line in output for line in expected), (ref, output)
+            items = self.items_of(root)
+            assert items["FamRoute.B.2"]["needs"] == [] and items["FamOther.1.1"]["needs"] == [], (ref, items)
+            code, output = self.run_script(root=root)
+            assert code == 1 and "out of sync" not in output, (ref, output)
+            assert all(line in output for line in expected), (ref, output)
+            code, output = self.run_script("--stats", root=root)
+            assert "needs of them from the goal, not followed (errors): 2" in output, (ref, output)
+            written[ref] = self.files_of(root)
+        assert written["Layer A"] == written["§A.1"]
+        # a reference to a lettered layer that is not excluded (Layer C), or that names no layer of its
+        # roadmap (FamOther and Alpha have no Layer A), names no unit: no need and no error, the files and
+        # the statistics those of the tree without it; so is Layer A itself under an umbrella without the key
+        cases = [(EXCLUDING, "B.1; Layer C", "Alpha §1.2; FamRoute Layer C; Layer A; Alpha Layer A"),
+                 (UMBRELLA, "B.1; Layer A", "Alpha §1.2; FamRoute Layer A")]
+        for i, (umbrella, local, other) in enumerate(cases):
+            runs = []
+            for j, needs in enumerate(((local, other), ("B.1", "Alpha §1.2"))):
+                root = self.root / f"lettered-kept{i}{j}"
+                self.tree(root, lettered_family(*needs), umbrella)
+                code, output = self.run_script("--fix", root=root)
+                assert code == 0 and "error" not in output, (needs, output)
+                items = self.items_of(root)
+                assert items["FamRoute.B.2"]["needs"] == ["FamRoute.B.1"], (needs, items["FamRoute.B.2"])
+                assert items["FamOther.1.1"]["needs"] == ["Alpha.1.2"], (needs, items["FamOther.1.1"])
+                runs.append((self.files_of(root), self.run_script("--stats", root=root)))
+            assert runs[0] == runs[1], (umbrella, runs)
+
+    def test_a_lettered_layer_reference_is_read_in_its_forms(self) -> None:
+        # (B.2's *Needs:* line, FamOther.1.1's, the layers named in errors for each): a parenthesised title,
+        # a full stop or a `;` after the id, ids of several letters and with a dot, lists, also past a
+        # parenthetical, and ranges (Layers B–ALS.F are B, C, PD and ALS.F, in the order of the headings),
+        # the roadmap's name in bold; a reference to the numeric Layer 8 is an error as well
+        cases = [
+            (f"Layer A ({COMPARISON})", f"FamRoute Layer A ({COMPARISON})", ["A"], ["A"]),
+            ("Layer A; B.1", "FamRoute Layer A; Alpha §1.2", ["A"], ["A"]),
+            ("B.1 and Layer PD", "Alpha §1.2, FamRoute Layer ALS.F", ["PD"], ["ALS.F"]),
+            ("Layers A and PD", "FamRoute Layers PD, ALS.F", ["A", "PD"], ["PD", "ALS.F"]),
+            ("Layers PD (two letters) and ALS.F", "**FamRoute**, Layers A (one letter) and PD", ["PD", "ALS.F"],
+             ["A", "PD"]),
+            ("Layers A–C", "FamRoute Layers B–ALS.F", ["A"], ["PD", "ALS.F"]),
+            ("Layer 8", "FamRoute Layer 8", ["8"], ["8"]),
+        ]
+        for i, (local, other, local_layers, other_layers) in enumerate(cases):
+            root = self.root / f"lettered-form{i}"
+            self.tree(root, lettered_family(local, other), EXCLUDING)
+            code, output = self.run_script("--fix", root=root)
+            n = len(local_layers) + len(other_layers)
+            assert code == 1 and f"error: the files are written without {n} need(s)" in output, (local, other, output)
+            for citer, layers in (("local", local_layers), ("other", other_layers)):
+                for layer in layers:
+                    line = excluded_error(citer, f"Layer {layer}", layer)
+                    assert line in output, (line, output)
+
+    def test_cues_set_a_lettered_layer_reference_aside_as_they_do_a_section_reference(self) -> None:
+        # a negation or a consumer cue sets `Layer A` aside where it sets `§A.1` aside: no error, the same
+        # files, and `--stats` lists the references set aside alike (a cue before a reference of the
+        # roadmap's own is quoted with its sign, `no §`, `no Layer`); so after the roadmap's name in bold
+        cases = [("no {} input", "negation", "FamRoute"), ("{} is not needed", "negation", "FamRoute"),
+                 ("used by {}", "consumer", "FamRoute"), ("{} consumes it", "consumer", "FamRoute"),
+                 ("no {} input", "negation", "**FamRoute**")]
+        for template, rule, name in cases:
+            runs = []
+            for i, ref in enumerate(("§A.1", "Layer A")):
+                root = self.root / f"lettered-cue{i}"
+                shutil.rmtree(root, ignore_errors=True)
+                self.tree(root, lettered_family("B.1; " + template.format(ref),
+                                                "Alpha §1.2; " + template.format(f"{name} {ref}")), EXCLUDING)
+                code, output = self.run_script("--fix", root=root)
+                assert code == 0 and "error" not in output, (template, ref, output)
+                code, output = self.run_script("--stats", root=root)
+                sign = ref.split()[0] if " " in ref else "§"
+                aside = output[output.index("references set aside"):].replace(f"FamRoute {ref}", "REF") \
+                    .replace(f"(cue: no {sign})", "(cue: no SIGN)")
+                runs.append((self.files_of(root), aside))
+            assert runs[0] == runs[1], (template, runs)
+            counts = {"negation": "2 by a negation, 0 by a consumer cue",
+                      "consumer": "0 by a negation, 2 by a consumer cue"}
+            assert f"references set aside, creating no need: {counts[rule]}" in runs[1][1], (template, runs[1][1])
+            for rel, line in (("FamRoute", 19), ("FamOther", 7)):
+                assert f"{rule}: TauCetiRoadmap/Fam/{rel}/README.md:{line}: REF (cue:" in runs[1][1], (template, runs)
 
     def test_a_layer_title_may_end_in_a_hash(self) -> None:
         # as in CommonMark, a closing run of `#` is one after a space: `C#` keeps its `#`, `C ##` is `C`

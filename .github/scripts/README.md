@@ -145,9 +145,14 @@ roadmaps' READMEs:
   the lines of its text outside those layers name. A unit of the goal whose
   statement of dependency names a unit of an excluded layer is an error: the
   check fails, and so does `--fix`, which writes the files without that need;
-  both, and `--stats`, name the unit and the reference. A mention of such a
-  section elsewhere in the text, as in a paragraph that relates a result to the
-  standard theory, is not a statement of dependency and is no error. The units
+  both, and `--stats`, name the unit and the reference. A lettered layer id
+  names no unit, so a statement of dependency that names a layer by one,
+  `Layer A` in its own roadmap or `Name Layer A` (also in a list or a range,
+  `Name Layers A–C`), creates no need; when that layer is excluded, it is the
+  same error, unless a negation or a consumer cue sets the reference aside as
+  it would a section in its place. A mention of an excluded layer or of a
+  section in one elsewhere in the text, as in a paragraph that relates a result
+  to the standard theory, is not a statement of dependency and is no error. The units
   of an excluded layer stay in the root's area
   of the umbrella file, which has no `sections`, so only `--roadmap-targets`
   keeps the worker out of them.
