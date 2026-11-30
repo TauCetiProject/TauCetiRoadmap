@@ -39,7 +39,7 @@ replaces two of their combinatorial steps by the packing lemma of its supplier.
 Each layer has numbered subsections. Each subsection lists its targets as bold headlines with
 their Lean names, a source locator for a headline that restates a source result and a proof route
 for a corollary or adaptation, a *Needs:* line, and **Checks**, sanity checks of the key
-definitions and theorems with the values computed for them (recomputed in Python). The Lean forms
+definitions and theorems with the values computed for them. The Lean forms
 are in `Suggested.lean`; every headline with a Lean name is stated there with every conclusion
 attached to it here. `Suggested.lean` is not an exhaustive acceptance test: the headlines without
 a Lean name are targets of the same standing, stated in prose.
@@ -101,8 +101,9 @@ uses Layers 2–4 for the upper bound and the supplier's packing lemma for the l
 
 **Checks.**
 
-- A = (1 2), m = 1, N = 2, s = 1: the kernel is spanned by (2, −1), whose entry on S = {1} is
-  smaller than the rest, so the property fails at S = {1} (zero-indexed), consistent with 2 > 1.
+- A = (1 2), m = 1, N = 2, s = 1: the kernel is spanned by (2, −1), whose entry on S = {0} is
+  larger than the rest, so the property fails at S = {0} (zero-indexed), consistent with 2 > 1; at
+  S = {1} it holds, since ‖v_(Sᶜ)‖₁ = 2|t| > |t| = ‖v_S‖₁ for v = t(2, −1) ≠ 0.
 - Negative control: without 2s ≤ N the conclusion fails at N = m = s = 1, A = (1): the kernel
   is 0, the property holds and 2s = 2 > 1.
 - m = 3, N = 5, s = 2, A with rows (1, 0, 0, 1, 1), (0, 1, 0, 1, 2), (0, 0, 1, 1, 3): the kernel
@@ -178,7 +179,11 @@ uses Layers 2–4 for the upper bound and the supplier's packing lemma for the l
 - A = (1 2), S = {1}: from v₁ = (w − v₀)/2 with w = Av, the property holds with ρ = τ = 1/2.
 - Negative control: same A and S with ρ = 1/2, τ = 0.4 fails at v = (−2 + e, 1) for small
   e > 0, where the right side is 1 − 0.1e.
-- τ = 0 is the stable null space property of 1.2.
+- On ker A the term τ‖Av‖ vanishes, so the robust property with any τ implies the stable property
+  of 1.2 with the same ρ.
+- Negative control: τ = 0 is not the stable property, since the robust one quantifies over every
+  v. For S nonempty it fails at v = e_j with j ∈ S, where it reads 1 ≤ 0; so for A = (1 2),
+  S = {1} and ρ = 1/2 the stable property holds and the robust one with τ = 0 fails.
 
 ### 1.6 Robustness of basis pursuit
 
@@ -192,7 +197,8 @@ uses Layers 2–4 for the upper bound and the supplier's packing lemma for the l
 
 **Checks.**
 
-- η = 0 gives 1.3.
+- η = 0 gives the bound of 1.3: the feasible minimizers are then the basis pursuit solutions, and
+  the robust property implies the stable one (1.5).
 - Negative control: τ ≥ 0 is needed. At N = 0 every A has the property with τ = −1, ρ = 0, and
   the right side at η = 1 is −4 < 0 = ‖x − x♯‖₁.
 
@@ -216,8 +222,13 @@ uses Layers 2–4 for the upper bound and the supplier's packing lemma for the l
 ### 2.2 Stechkin's bound
 
 - **Tail of the s largest entries** (`restrictedLpNorm_compl_le`). For 1 ≤ q, s ≥ 1 and S a set
-  of s largest entries of |x|, ‖x_(Sᶜ)‖_q ≤ s^(1/q − 1)‖x‖₁ [FR, Theorem 2.5 with p = 1, p. 43;
-  DeVore's weak-type form, D, §2, (2.18)–(2.19), p. 59].
+  of s largest entries of |x|, ‖x_(Sᶜ)‖_q ≤ s^(1/q − 1)‖x‖₁ [FR, Proposition 2.3 with p = 1,
+  p. 42, for q > 1, where σ_s(x)_q is attained off a set of s largest entries (p. 42); Theorem 2.5,
+  p. 43, sharpens the constant 1 to c_(1,q) ≤ 1; DeVore's weak-type form, D, §2, (2.18)–(2.19),
+  p. 59]. The case q = 1 is immediate. It is the finite case p = 1 of the inequality that
+  ParametricApproximationAndModelReduction 2.3 (#3325) states for 0 < p < q on ℓᵖ families with
+  the factor (n + 1)^(−(1/p − 1/q)); at n = s, extending x by zero, that factor is at most
+  s^(1/q − 1).
 
 *Needs:* 2.1.
 
@@ -360,10 +371,16 @@ form, rather than the two-sided bound with the factor 2 of [RM] §2.2, gives the
   norm by the Frobenius norm; the means come from [GCI] 5.1
   (E‖G‖ ≤ √m + √s) and 5.3 (E min over unit u of ‖Gu‖ ≥ √m − √s for s ≥ 1), and σ_min is that
   minimum by the variational characterization of singular values. FR assume m > s; the route does
-  not need it, since for m ≤ s the second event is empty.
+  not need it, since the supplier bounds hold for every m. For 1 ≤ m < s the second event is
+  empty, and at m = 0, or m = s with t = 0, the bound is checked directly (below). For m ≥ 1 and
+  t > 0 the first conclusion is also a corollary of LowRankRandomizedAndTensorApproximation §3.4,
+  the upper Gordon tail with K the unit sphere of ℝˢ, whose Gaussian width a(s) is at most √s;
+  the route through [GCI] 5.1 and 5.3 is kept so that both halves have the centring √(s/m), which
+  the lower Gordon tail of §3.4, with threshold 1 − (a(s) + 1)/√m − t, does not give.
 
-*Needs:* LowRankRandomizedAndTensorApproximation §3.2; [GCI] 5.1 and 5.3; Mathlib
-`LinearMap.singularValues`, `LinearMap.singularValues_antitone`.
+*Needs:* LowRankRandomizedAndTensorApproximation §3.2 (§3.4 for the alternative route of the
+first half); [GCI] 5.1 and 5.3; Mathlib `LinearMap.singularValues`,
+`LinearMap.singularValues_antitone`.
 
 **Checks.**
 
@@ -374,6 +391,8 @@ form, rather than the two-sided bound with the factor 2 of [RM] §2.2, gives the
   and m ≥ 1 the event has probability 1 > exp(−mt²/2).
 - m = 0: the normalized matrix is 0, the first event is empty and the second has probability at
   most 1 = exp(0).
+- m = s ≥ 1 and t = 0: the second event is σ_min ≤ 0, the set of singular matrices, which is a null
+  set but not empty; the bound is exp(0) = 1.
 
 ### 4.3 Gaussian matrices have the restricted isometry property
 
@@ -396,7 +415,9 @@ form, rather than the two-sided bound with the factor 2 of [RM] §2.2, gives the
   degrees of freedom exceeds it with probability 1.8 · 10⁻⁷ ≤ 1/2.
 - N = 12, s = 2, ε = 1/2, η = 0.2: γ ≈ 0.4232, the hypothesis reads m ≥ 348.5 and the bound is
   0.6503.
-- The hypothesis on m is unsatisfiable at m = 0 for s ≥ 1, since s log(eN/s) ≥ s > 0.
+- For ε < 2 the hypothesis on m is unsatisfiable at m = 0, since s log(eN/s) ≥ s > 0 and
+  log(2/ε) > 0. For ε ≥ 2(eN/s)^s it holds at m = 0 (at N = s = 1, η = 1, ε = 2e its left side is
+  2(1 − 1) = 0), and the claim, a probability at most ε ≥ 1, is trivial.
 - Negative control: s ≤ N is needed. At N = 1, s = 20, ε = 1/2, η = 0.1 the logarithm
   log(e/20) ≈ −1.996 is negative, the square root of a negative number is 0 in Lean, so γ = 0 and
   the bound is 0.21, and the hypothesis on m holds at m = 1 (its left side is about −7706); but
@@ -501,17 +522,22 @@ form, rather than the two-sided bound with the factor 2 of [RM] §2.2, gives the
 ### 5.3 The Welch bound
 
 - **Welch bound** (`welch_bound`). For unit columns and N ≥ 1, μ² ≥ (N − m)/(m(N − 1))
-  [FR, Theorem 5.7, p. 114].
+  [FR, Theorem 5.7, p. 114]. Route: the coherence form of the relative bound of
+  [EquiangularLinesAndTwoGraphs][ELTG] 4.3, applied to the N columns in ℝᵐ with α = μ. If
+  mμ² < 1 it gives N(1 − mμ²) ≤ m(1 − μ²), that is μ²m(N − 1) ≥ N − m. If mμ² ≥ 1, then m ≥ 1
+  and (N − m)/(m(N − 1)) ≤ 1/m ≤ μ² for N ≥ 2; at N = 1 the right side is the junk value 0.
 - **Equality** (`welch_bound_eq_iff`). For N ≥ 2, equality holds exactly when the columns are
   equiangular, |⟨a_j, a_k⟩| = μ for j ≠ k, and form a tight frame, AAᵀ = (N/m)I [FR, Theorem 5.7
   and Definition 5.6, p. 114].
 
-*Needs:* 5.1.
+*Needs:* 5.1; [ELTG] 4.3.
 
 **Checks.**
 
 - Mercedes frame (m = 2, N = 3): μ² = 1/4 = (3 − 2)/(2 · 2) and AAᵀ = (3/2)I, equality.
 - m = 1: all columns are ±1, μ = 1 and the bound is (N − 1)/(N − 1) = 1, equality.
+- Relative bound at the Mercedes frame: α = 1/2, d = 2, dα² = 1/2 < 1, and
+  d(1 − α²)/(1 − dα²) = 3 = N.
 - m > N: the bound is negative; for orthonormal columns with m = 5, N = 3, AAᵀ has eigenvalues
   (0, 0, 1, 1, 1) and is not (3/5)I, so both sides of the equivalence are false.
 - Negative control: N ≥ 2 is needed for the equivalence. At N = 1 and m ≥ 2, μ = 0 equals the
@@ -600,7 +626,16 @@ form, rather than the two-sided bound with the factor 2 of [RM] §2.2, gives the
 - **Gelfand width** (`gelfandWidth`). d^m(K) = inf over subspaces L of codimension at most m of
   sup over K ∩ L of ‖x‖ [FR, Definition 10.1, p. 311].
 - **Compressive width** (`compressiveWidth`). E^m(K) = inf over linear A : E → ℝᵐ and arbitrary
-  Δ : ℝᵐ → E of sup over K of ‖x − Δ(Ax)‖ [FR, Definition 10.2, p. 312].
+  Δ : ℝᵐ → E of sup over K of ‖x − Δ(Ax)‖ [FR, Definition 10.2, p. 312]. It is the minimal
+  worst-case error with m linear functionals of QuasiMonteCarloSparseGridsAndTractability 4.1
+  (#3238) for the identity map, the set K and all functionals, when E is finite-dimensional (every
+  linear functional is then continuous); that section owns the general notion.
+
+On the ℓ¹ ball the Gelfand width is a Gelfand number: d^m(B₁ᴺ, ℓᵖ) = c_m(id : ℓ¹_N → ℓᵖ_N) for
+the zero-based Gelfand numbers of [SNumbers][SN] SN-A08, since the norm of the restriction of id to
+L is the supremum of ‖x‖_p over B₁ᴺ ∩ L, and every subspace of a finite-dimensional space is
+closed. In an infinite-dimensional E the definitions here also admit non-closed subspaces L and
+discontinuous A; the theorems of 6.2 hold as stated for them.
 
 *Needs:* Mathlib `Module.rank`.
 
@@ -613,11 +648,16 @@ form, rather than the two-sided bound with the factor 2 of [RM] §2.2, gives the
   for every K.
 - Negative control: K = {x₀} with x₀ ≠ 0 has d⁰ = ‖x₀‖ but E⁰ = 0 (constant Δ = x₀), so the
   symmetry hypothesis of 6.2 cannot be dropped.
+- Agreement with the minimal error of QuasiMonteCarloSparseGridsAndTractability 4.1 at m = 0 on
+  the ℓ¹ ball of ℝ² in ℓ²: with no functionals Δ is a constant c, and
+  max(‖e₀ − c‖, ‖−e₀ − c‖) ≥ 1 with equality at c = 0, so E⁰ and that minimal error are both 1.
 
 ### 6.2 Widths and recovery
 
 - **d^m ≤ E^m** (`gelfandWidth_le_compressiveWidth`). For K = −K [FR, Theorem 10.4, p. 313; NW,
-  Lemma 4.3, p. 109].
+  Lemma 4.3, p. 109]. Route: the radius-of-information argument of
+  QuasiMonteCarloSparseGridsAndTractability 4.1: x and −x in K ∩ ker A have the same
+  measurements, so one of them has error at least ‖x‖.
 - **E^m ≤ a d^m** (`compressiveWidth_le_mul_gelfandWidth`). If further K + K ⊆ aK for some a ≥ 0
   [FR, Theorem 10.4, p. 313; NW, Theorem 4.4, p. 111]. The adaptive width is in Beyond.
 
@@ -640,6 +680,8 @@ form, rather than the two-sided bound with the factor 2 of [RM] §2.2, gives the
 - It contains 0 and is symmetric, and B + B ⊆ 2B.
 - The largest ℓᵖ norm on it is 1, at the unit vectors, for every p ≥ 1.
 - N = 0: it is {0} and every width vanishes.
+- Gelfand numbers: c₁(id : ℓ¹₂ → ℓ²₂) = 2^(−1/2) = d¹(B₁², ℓ²) of 6.1, attained at L spanned by
+  (1, 1); c₀ = 1 = ‖id‖ = d⁰.
 
 ### 6.4 Measurements needed for exact ℓ¹ recovery
 
@@ -737,6 +779,8 @@ Inputs:
 - [RandomProjectionsAndSketching][RPS]: 1.2 and 2.2, the distributional Johnson–Lindenstrauss
   bounds, and the entry laws.
 - LowRankRandomizedAndTensorApproximation §3.2: one-sided Gaussian concentration about the mean.
+- [EquiangularLinesAndTwoGraphs][ELTG] 4.3: the relative bound, of which the Welch bound of 5.3 is
+  the coherence form.
 - Mathlib: Gaussian measures, product measures, independence, the ℓ² operator norm of matrices,
   singular values, Gershgorin's theorem, quotient spaces and rank. Tau Ceti: covering numbers of
   balls and spheres, and the Lipschitz bound for singular values.
@@ -751,11 +795,13 @@ Owned here:
 - the extreme singular value tails, the explicit
   restricted isometry property of Gaussian matrices, restricted isometry from concentration, and
   its instance for the Johnson–Lindenstrauss laws;
-- coherence, the coherence function, the Welch bound and its equality case, restricted isometry
-  from coherence, orthogonal matching pursuit with its recovery condition, and recovery by
-  orthogonal matching pursuit and basis pursuit under the coherence condition;
-- Gelfand and compressive widths, their comparison, the measurement lower bound for exact ℓ¹
-  recovery and the two-sided bounds for the widths of the ℓ¹ ball.
+- coherence, the coherence function, the Welch bound as a corollary of [ELTG] 4.3 and its equality
+  case for real unit columns, restricted isometry from coherence, orthogonal matching pursuit with
+  its recovery condition, and recovery by orthogonal matching pursuit and basis pursuit under the
+  coherence condition;
+- Gelfand widths and the compressive width (the identity case of the minimal error of
+  QuasiMonteCarloSparseGridsAndTractability 4.1), their comparison, the measurement lower bound
+  for exact ℓ¹ recovery and the two-sided bounds for the widths of the ℓ¹ ball.
 
 Not owned:
 - basis pursuit, the null space property and its equivalence with exact recovery, the existential
@@ -772,8 +818,17 @@ Not owned:
 - the logarithmic Sobolev inequality, Herbst's argument and nets for sub-Gaussian matrices
   ([RM] §§2.2, 2.4);
 - n-term approximation from a Hilbert basis and Stechkin's characterization of its approximation
-  spaces ([ApproximationSpaces](../ApproximationSpaces/README.md), AS-A13); 2.2 is the
-  finite-dimensional inequality with its explicit constant.
+  spaces ([ApproximationSpaces](../ApproximationSpaces/README.md), AS-A13);
+- Stechkin's inequality for 0 < p < q on ℓᵖ families (ParametricApproximationAndModelReduction
+  2.3, #3325), which owns it; 2.2 is its finite case p = 1, a target here because this roadmap
+  precedes #3325 in the merge order;
+- the relative bound for families of unit vectors with bounded inner products and the
+  equiangular-line theory ([ELTG] Layers 4–5, the relative bound in 4.3);
+- Gelfand numbers of operators and their s-number theory ([SN] SN-A08); 6.1 gives their value for
+  the inclusion ℓ¹_N → ℓᵖ_N as a width, and 6.5 and 6.6 bound them;
+- the minimal worst-case error of algorithms with linear information for a general solution
+  operator, information complexity and tractability (QuasiMonteCarloSparseGridsAndTractability
+  4.1, #3238); E^m of 6.1 is its case of the identity map, and 6.2 is kept here.
 
 Boundary in one sentence: this roadmap owns the recovery guarantees of compressed sensing with
 explicit constants, their random and deterministic sufficient conditions, and the lower bounds
@@ -820,14 +875,19 @@ isometry properties and the Gaussian and Johnson–Lindenstrauss estimates stay 
   t ≥ 0, the standard Gaussian probability of f ≥ E f + t is at most exp(−t²/(2L²)); consumed in
   4.2 with L = 1 on `EuclideanSpace ℝ (Fin m × Fin s)`.
 
+### From [EquiangularLinesAndTwoGraphs][ELTG]
+
+- 4.3: over ℝ or ℂ, for n unit vectors in an inner product space of finite dimension d with
+  |⟨x_i, x_j⟩| ≤ α for i ≠ j and dα² < 1, n ≤ d(1 − α²)/(1 − dα²); consumed in 5.3 with d = m,
+  n = N and α = μ.
+
 ### From Mathlib and Tau Ceti
 
 - Mathlib: `Matrix.toEuclideanLin`, `Matrix.submatrix`, `Matrix.l2_opNorm_def`, `hammingNorm`,
   `WithLp.ofLp`, `WithLp.toLp`, `PiLp`, `LinearMap.singularValues`,
   `LinearMap.singularValues_antitone`, `stdGaussian`, `stdGaussian_eq_map_pi_orthonormalBasis`,
   `gaussianReal`, `Measure.pi`, `HasLaw`, `iIndepFun`, `Measure.real`,
-  `measure_biUnion_finset_le`, `ProbabilityTheory.measure_ge_le_exp_mul_mgf`, `LipschitzWith`,
-  `IsMinOn`, `eigenvalue_mem_ball`, `Module.rank`.
+  `measure_biUnion_finset_le`, `IsMinOn`, `eigenvalue_mem_ball`, `Module.rank`.
 - Tau Ceti: `rademacherMeasure`, `LinearMap.abs_singularValues_sub_singularValues_le`,
   `TauCeti.card_le_of_isSeparated_of_subset_closedBall`, `TauCeti.exists_finset_isCover_sphere`.
 
@@ -881,3 +941,5 @@ bound of 4.3 with the further hypotheses 0 < m, η < 1 and ε < 1
 [RPS]: ../RandomProjectionsAndSketching/README.md
 [RM]: ../RandomMatrices/README.md
 [GCI]: ../GaussianComparisonInequalities/README.md
+[ELTG]: ../EquiangularLinesAndTwoGraphs/README.md
+[SN]: ../SNumbers/README.md

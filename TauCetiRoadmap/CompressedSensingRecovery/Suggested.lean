@@ -219,7 +219,8 @@ def lpNorm (p : ℝ) (x : EuclideanSpace ℝ ι) : ℝ :=
   restrictedLpNorm p univ x
 
 /-- **2.2** Stechkin's bound: the tail of `x` off a set of `s` largest entries satisfies
-`‖x_{Sᶜ}‖_q ≤ s^{1/q - 1} ‖x‖₁` (Foucart–Rauhut, Theorem 2.5 with `p = 1`). -/
+`‖x_{Sᶜ}‖_q ≤ s^{1/q - 1} ‖x‖₁` (Foucart–Rauhut, Proposition 2.3 with `p = 1`; the finite case
+`p = 1` of ParametricApproximationAndModelReduction 2.3). -/
 theorem restrictedLpNorm_compl_le {q : ℝ} (hq : 1 ≤ q) {s : ℕ} (hs : 1 ≤ s)
     (x : EuclideanSpace ℝ ι) (S : Finset ι) (hS : S.card = s)
     (hmax : ∀ i ∈ S, ∀ j ∉ S, |x j| ≤ |x i|) :
@@ -399,7 +400,8 @@ theorem coherence_le_coherenceFunction (A : Matrix (Fin m) (Fin N) ℝ) {s : ℕ
     coherence A ≤ coherenceFunction A s ∧ coherenceFunction A s ≤ s * coherence A := by
   sorry
 
-/-- **5.3** The Welch bound `μ² ≥ (N - m)/(m(N - 1))` (Foucart–Rauhut, Theorem 5.7). -/
+/-- **5.3** The Welch bound `μ² ≥ (N - m)/(m(N - 1))` (Foucart–Rauhut, Theorem 5.7): the
+coherence form of the relative bound of EquiangularLinesAndTwoGraphs 4.3. -/
 theorem welch_bound {A : Matrix (Fin m) (Fin N) ℝ} (hN : 1 ≤ N)
     (hcol : ∀ j, ‖designCol A j‖ = 1) :
     ((N : ℝ) - m) / (m * ((N : ℝ) - 1)) ≤ coherence A ^ 2 := by
@@ -485,7 +487,8 @@ def gelfandWidth (K : Set E) (m : ℕ) : ℝ≥0∞ :=
   ⨅ (L : Submodule ℝ E) (_ : Module.rank ℝ (E ⧸ L) ≤ m), ⨆ x ∈ K ∩ (L : Set E), ‖x‖ₑ
 
 /-- **6.1** The compressive `m`-width `inf_{A, Δ} sup_{x ∈ K} ‖x - Δ(Ax)‖` over linear
-`A : E → ℝᵐ` and arbitrary `Δ : ℝᵐ → E` (Foucart–Rauhut, Definition 10.2). -/
+`A : E → ℝᵐ` and arbitrary `Δ : ℝᵐ → E` (Foucart–Rauhut, Definition 10.2); the minimal error of
+QuasiMonteCarloSparseGridsAndTractability 4.1 for the identity map. -/
 def compressiveWidth (K : Set E) (m : ℕ) : ℝ≥0∞ :=
   ⨅ (A : E →ₗ[ℝ] (Fin m → ℝ)) (Δ : (Fin m → ℝ) → E), ⨆ x ∈ K, ‖x - Δ (A x)‖ₑ
 
@@ -558,12 +561,9 @@ end Layer6
 #check @iIndepFun
 #check @Measure.real
 #check @measure_biUnion_finset_le
-#check @ProbabilityTheory.measure_ge_le_exp_mul_mgf
-#check @LipschitzWith
 #check @IsMinOn
 #check @eigenvalue_mem_ball
 #check @Module.rank
-#check @Submodule.Quotient.mk
 #check @rademacherMeasure
 #check @TauCeti.card_le_of_isSeparated_of_subset_closedBall
 #check @TauCeti.exists_finset_isCover_sphere
