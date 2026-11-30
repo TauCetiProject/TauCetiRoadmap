@@ -15,9 +15,12 @@ as suggested forms, never as an exhaustive checklist. It states some of the road
 against the pinned Mathlib and Tau Ceti, each with `sorry`, on carriers the README builds.
 
 Only the symmetrized generalized Cartan matrix enters, so the parameters are stated over a
-`SymmetrizedCartanMatrix` (row convention `aᵢⱼ = ⟨αⱼ, hᵢ⟩`). Tau Ceti's `TauCeti.CartanDatum`,
-which postdates the current pin, restricts to one by `cartan` and `symmetrizer`; the README's
-Cartan datum is that one. The type-A Coxeter system on `Equiv.Perm (Fin n)` is
+`SymmetrizedCartanMatrix` (row convention `aᵢⱼ = ⟨αⱼ, hᵢ⟩`), with no finiteness assumption on the
+index type; this is the README's Cartan datum. For a finite index type it is KacMoody's
+`SymmetrizableDatum` (fields `cartan`, `symmetrizer`) without `Fintype`, and
+QuantumEnvelopingAlgebras'
+`CartanDatum` restricts to one by `cartan` and `symmetrizer`. The type-A Coxeter system on
+`Equiv.Perm (Fin n)` is
 `TauCeti.permCoxeterSystem`.
 
 Stated here:
@@ -28,12 +31,12 @@ Stated here:
   `RingQuot` (README §1.1), over an arbitrary commutative ring;
 * the basis theorem for every choice of reduced words (README Layer 2);
 * the grading of `R(ν)` for homogeneous parameters, as spans of products of coloured generators
-  (README §1.2), and the filtration-compatible class of parameters (README Conventions);
+  (README §1.2), and the filtration-compatible class of parameters (README summary and §1.2);
 * the graded split Grothendieck group `K₀(R(ν))`, Tau Ceti's `TauCeti.LaurentK0` of
   `TauCeti.gradedFiniteProjectiveModulesExactStructure`, is free of finite rank over `ℤ[q, q⁻¹]`
   over a field (README §§4.2, 5.2);
-* finiteness and freeness of the cyclotomic quotients over an arbitrary commutative ring
-  (README §6.2).
+* finiteness and projectivity of the cyclotomic quotients over an arbitrary commutative ring, for
+  filtered parameters (README §6.2).
 
 Not statable at the pins, and so not stated:
 
@@ -41,7 +44,9 @@ Not statable at the pins, and so not stated:
   and `K₀(R^Λ) ≅ V_𝒜(Λ)` (README §6.2): the pin has no algebra `f` (QuantumEnvelopingAlgebras §1.0
   postdates it), no integral form `_𝒜f` (built by this roadmap, §4.1), and no algebra structure on
   `K₀(R)` from induction (built by this roadmap, Layer 3);
-* characters and the operators `εᵢ` (README §4.3), which need induction and restriction.
+* the shuffle formula for characters and the crystal operators `ẽᵢ` (README §4.3), which need
+  induction and restriction (the character itself needs only `klrGrading`, the idempotents and
+  `TauCeti.gradedDimension`, and is not stated here only for brevity).
 -/
 
 noncomputable section
@@ -55,6 +60,14 @@ open TauCeti MvPolynomial
 /-! ## Layer 0: Demazure operators and the nilHecke algebra -/
 
 section Layer0
+
+/-! Indexing: these statements are for `Pol_(n+1) = MvPolynomial (Fin (n + 1)) k`, and Lean
+indices are 0-based while the README's are 1-based: README `x_a` is `X (a − 1)`, and README `∂_r`
+is `demazure (r − 1)`; for the Lean index `r : Fin n`, `demazure r` divides by
+`X r.castSucc − X r.succ`. The rank is `(n + 1)!`. The same shift applies to `Gen.dot`, `Gen.cross`
+against README §1.1 (`CycRel`'s `y₁` is `Gen.dot 0`). The README builds `demazure` from
+`SymmetricAlgebra.dividedDifference` (§0.1); it is
+left as `sorry` here. -/
 
 variable (k : Type*) [CommRing k] (n : ℕ)
 
@@ -122,7 +135,9 @@ structure KLRParameters (D : SymmetrizedCartanMatrix ι) (k : Type*) [CommRing k
 variable {D : SymmetrizedCartanMatrix ι} {k : Type*} [CommRing k]
 
 /-- The coefficients `sᵢⱼ^(pq)` that enter `Qᵢⱼ`: `i ≠ j`, `p < −aᵢⱼ` and `q < −aⱼᵢ`. The other
-values of `s` are ignored by `KLRParameters.Q`, so the conditions below do not constrain them. -/
+values of `s`, and `t i i`, are ignored by `KLRParameters.Q`, so the conditions below do not
+constrain them. Hence base change from the universal datum and the symmetry condition of README
+§1.2 are to be stated as equalities of `KLRParameters.Q`, not of `t` and `s`. -/
 def KLRParameters.Enters (D : SymmetrizedCartanMatrix ι) (i j : ι) (p q : ℕ) : Prop :=
   i ≠ j ∧ (p : ℤ) < -D.cartan i j ∧ (q : ℤ) < -D.cartan j i
 
@@ -269,7 +284,8 @@ def dotMonomial (a : Fin (height ν) →₀ ℕ) : KLRAlgebra P ν :=
   ((List.finRange (height ν)).map fun r => gen P ν (Gen.dot r) ^ a r).prod
 
 /-- The basis theorem (Khovanov–Lauda; Rouquier, *Quiver Hecke algebras and 2-Lie algebras*,
-Prop. 3.7), for an arbitrary commutative ring, arbitrary parameters, and every choice of a
+Props. 3.7–3.8, for finite `I`; Rouquier, *2-Kac–Moody algebras*, Thm. 3.7 and Prop. 3.12, in
+general), for an arbitrary commutative ring, arbitrary parameters, and every choice of a
 reduced word for each permutation (README Layer 2). -/
 theorem basis_theorem (ŵ : Equiv.Perm (Fin (height ν)) → List (Fin (height ν - 1)))
     (hŵ : ∀ w, (permCoxeterSystem (height ν)).IsReduced (ŵ w) ∧
@@ -335,11 +351,13 @@ inductive CycRel (Λ : ι → ℕ) : KLRAlgebra P ν → KLRAlgebra P ν → Pro
 /-- The cyclotomic quotient `R^Λ(ν)` (README §6.2). -/
 abbrev CyclotomicKLRAlgebra (Λ : ι → ℕ) : Type _ := RingQuot (CycRel P ν Λ)
 
-/-- `R^Λ(ν)` is free of finite rank over every commutative ring, for parameters whose Newton
-polygons lie in the triangle (README §6.2; Webster, *Knot invariants and higher representation
-theory*, in the homogeneous case). -/
-theorem free_finite_cyclotomic (hP : P.IsFiltered) (Λ : ι → ℕ) :
-    Module.Free k (CyclotomicKLRAlgebra P ν Λ) ∧ Module.Finite k (CyclotomicKLRAlgebra P ν Λ) :=
+/-- `R^Λ(ν)` is finitely generated and projective over every commutative ring, for parameters
+whose Newton polygons lie in the triangle (README §6.2: Kang–Kashiwara, through the graded universal
+ring of filtered parameters). It is then free over fields, local rings and principal ideal domains;
+freeness over every commutative ring is an optional README item. -/
+theorem projective_finite_cyclotomic (hP : P.IsFiltered) (Λ : ι → ℕ) :
+    Module.Projective k (CyclotomicKLRAlgebra P ν Λ) ∧
+      Module.Finite k (CyclotomicKLRAlgebra P ν Λ) :=
   sorry
 
 end Layer6
