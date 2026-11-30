@@ -11,8 +11,8 @@ The roadmap is `README.md`; this file is not the roadmap. It states the roadmap'
 theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
 definitions, all with real bodies, that those statements need: the base-point bijection of a
 regular action and the action of the affine group `V ≃ᵃ[K] V` on `V`. Every other target, with
-its API and its Checks, is specified in `README.md` only; in particular the homomorphism
-`toAffine` of README 3.3 appears here only through `exists_affine_of_regular_normal`.
+its API and its Checks, is specified in `README.md` only; in particular the affine
+representation of README 3.3 appears here only through `exists_affine_of_regular_normal`.
 
 Minimal normal subgroups, the socle and almost simple groups belong to the FiniteGroupInvariants
 roadmap (§§0.3, 0.7, 1.5) and are not declarations of the pinned libraries. The statements below
@@ -23,6 +23,8 @@ the witness named.
 -/
 
 @[expose] public section
+
+universe u
 
 namespace TauCetiRoadmap.PrimitiveGroupSocles
 
@@ -41,15 +43,25 @@ noncomputable def regularEquiv (N : Type*) [Group N] [MulAction N Ω] [IsPretran
   Equiv.ofBijective (fun n => n • a)
     ⟨fun _ _ h => IsCancelSMul.right_cancel _ _ a h, fun b => exists_smul_eq N a b⟩
 
-/-- A regular normal subgroup is complemented by every point stabilizer (README 1.3). -/
-theorem isComplement'_stabilizer_of_regular (N : Subgroup G) [N.Normal] [IsPretransitive N Ω]
-    [IsCancelSMul N Ω] (a : Ω) : N.IsComplement' (stabilizer G a) := sorry
-
 /-- The base-point bijection of a regular normal subgroup `N` carries the conjugation action of
 the stabilizer of the base point on `N` to its action on `Ω` (README 1.3). -/
 theorem smul_regularEquiv_of_mem_stabilizer (N : Subgroup G) [N.Normal] [IsPretransitive N Ω]
     [IsCancelSMul N Ω] (a : Ω) {g : G} (hg : g ∈ stabilizer G a) (n : N) :
     g • regularEquiv N a n = regularEquiv N a (MulAut.conjNormal g n) := sorry
+
+/-- A group with a regular normal subgroup `N` is primitive exactly when no subgroup of `N` other
+than `⊥` and `⊤` is invariant under conjugation by the stabilizer of a point (README 1.3). -/
+theorem isPreprimitive_iff_of_regular_normal (N : Subgroup G) [N.Normal] [IsPretransitive N Ω]
+    [IsCancelSMul N Ω] (a : Ω) :
+    IsPreprimitive G Ω ↔ ∀ M : Subgroup N,
+      (∀ g ∈ stabilizer G a, ∀ m ∈ M, MulAut.conjNormal g m ∈ M) → M = ⊥ ∨ M = ⊤ := sorry
+
+/-- A group with a regular normal subgroup `N` is 2-transitive exactly when the stabilizer of a
+point is transitive by conjugation on the nonidentity elements of `N` (README 1.3). -/
+theorem isMultiplyPretransitive_two_iff_of_regular_normal (N : Subgroup G) [N.Normal]
+    [IsPretransitive N Ω] [IsCancelSMul N Ω] (a : Ω) :
+    IsMultiplyPretransitive G Ω 2 ↔ ∀ m n : N, m ≠ 1 → n ≠ 1 →
+      ∃ g ∈ stabilizer G a, MulAut.conjNormal g m = n := sorry
 
 /-- A regular normal subgroup of a finite 2-transitive group is elementary abelian
 (README 1.4). -/
@@ -76,7 +88,8 @@ theorem natCard_eq_four_of_regular_normal_of_four_pretransitive [IsMultiplyPretr
     (hΩ : 4 ≤ ENat.card Ω) (N : Subgroup G) [N.Normal] [IsPretransitive N Ω] [IsCancelSMul N Ω] :
     Nat.card Ω = 4 := sorry
 
-/-- The centralizer of a regular permutation group is regular (README 1.2). -/
+/-- The centralizer in the symmetric group of a regular permutation group is transitive
+(README 1.2). -/
 theorem isPretransitive_centralizer_of_regular (H : Subgroup (Equiv.Perm Ω)) [IsPretransitive H Ω]
     [IsCancelSMul H Ω] : IsPretransitive (centralizer (H : Set (Equiv.Perm Ω))) Ω := sorry
 
@@ -111,13 +124,6 @@ theorem IsMinimalNormal.regular_of_commutative [FaithfulSMul G Ω] [IsPreprimiti
     IsCancelSMul K Ω ∧ centralizer (K : Set G) = K ∧
       ∀ L : Subgroup G, IsMinimalNormal L → L = K := sorry
 
-/-- A commutative minimal normal subgroup of a finite faithful primitive group is elementary
-abelian, and the number of points is its order (README 2.2). -/
-theorem IsMinimalNormal.exists_prime_pow_eq_one_of_commutative [Finite G] [Nonempty Ω]
-    [FaithfulSMul G Ω] [IsPreprimitive G Ω] {K : Subgroup G} (hK : IsMinimalNormal K)
-    [IsMulCommutative K] :
-    (∃ p : ℕ, p.Prime ∧ ∀ n : K, n ^ p = 1) ∧ Nat.card Ω = Nat.card K := sorry
-
 /-- A faithful primitive group with two distinct minimal normal subgroups `K` and `L`: each is
 the centralizer of the other, both are regular and nonabelian, they are isomorphic, and there is
 no third (README 2.2; Dixon–Mortimer, Theorem 4.3B). -/
@@ -142,11 +148,8 @@ instance applyMulAction : MulAction (V ≃ᵃ[K] V) V where
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
-@[simp]
-theorem affineEquiv_smul_def (g : V ≃ᵃ[K] V) (v : V) : g • v = g v := rfl
-
-/-- The translations form a regular normal subgroup of the affine group, and the affine group
-is the semidirect product of the translations by the linear automorphisms (README 3.1). -/
+/-- In the affine group, the translations and the stabilizer of `0` are complements
+(README 3.1). -/
 theorem isComplement'_range_constVAddHom_stabilizer_zero :
     (AffineEquiv.constVAddHom K V).range.IsComplement' (stabilizer (V ≃ᵃ[K] V) (0 : V)) := sorry
 
@@ -183,10 +186,10 @@ theorem exists_affineGroup_mulEquiv_affineEquiv (F : Type*) [Field F] :
 /-- **Recognition of affine groups** (README 3.3). A faithful permutation group with a regular
 normal subgroup `N` that is abelian of prime exponent `p` is, in coordinates, a group of affine
 transformations of a vector space over `𝔽_p` in which `N` is the group of all translations. -/
-theorem exists_affine_of_regular_normal {G : Type*} [Group G] {Ω : Type*} [MulAction G Ω]
+theorem exists_affine_of_regular_normal {G : Type*} [Group G] {Ω : Type u} [MulAction G Ω]
     [Nonempty Ω] [FaithfulSMul G Ω] (N : Subgroup G) [N.Normal] [IsPretransitive N Ω]
     [IsCancelSMul N Ω] [IsMulCommutative N] (p : ℕ) [Fact p.Prime] (hp : ∀ n : N, n ^ p = 1) :
-    ∃ (V : Type _) (_ : AddCommGroup V) (_ : Module (ZMod p) V) (f : Ω ≃ V)
+    ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module (ZMod p) V) (f : Ω ≃ V)
       (φ : G →* (V ≃ᵃ[ZMod p] V)),
       Function.Injective φ ∧ (∀ (g : G) (x : Ω), f (g • x) = φ g (f x)) ∧
         N.map φ = (AffineEquiv.constVAddHom (ZMod p) V).range := sorry
@@ -194,10 +197,10 @@ theorem exists_affine_of_regular_normal {G : Type*} [Group G] {Ω : Type*} [MulA
 /-- **Recognition over `ℤ`** (README 3.3). A faithful permutation group with a commutative
 regular normal subgroup `N` is a group of affine transformations of an additive group in which
 `N` is the group of all translations; no prime is involved. -/
-theorem exists_affine_int_of_regular_normal {G : Type*} [Group G] {Ω : Type*} [MulAction G Ω]
+theorem exists_affine_int_of_regular_normal {G : Type*} [Group G] {Ω : Type u} [MulAction G Ω]
     [Nonempty Ω] [FaithfulSMul G Ω] (N : Subgroup G) [N.Normal] [IsPretransitive N Ω]
     [IsCancelSMul N Ω] [IsMulCommutative N] :
-    ∃ (V : Type _) (_ : AddCommGroup V) (f : Ω ≃ V) (φ : G →* (V ≃ᵃ[ℤ] V)),
+    ∃ (V : Type u) (_ : AddCommGroup V) (f : Ω ≃ V) (φ : G →* (V ≃ᵃ[ℤ] V)),
       Function.Injective φ ∧ (∀ (g : G) (x : Ω), f (g • x) = φ g (f x)) ∧
         N.map φ = (AffineEquiv.constVAddHom ℤ V).range := sorry
 
@@ -207,19 +210,13 @@ theorem exists_linearEquiv_zmod_mulEquiv_int (p : ℕ) [Fact p.Prime] (V : Type*
     [Module (ZMod p) V] :
     ∃ e : (V ≃ₗ[ZMod p] V) ≃* (V ≃ₗ[ℤ] V), ∀ (g : V ≃ₗ[ZMod p] V) (v : V), e g v = g v := sorry
 
-/-- The group `V ⋊ H` is the case `L = ⊤` of Tau Ceti's `AffineEquiv.semidirectSubgroup`
-(README 3.2). -/
-theorem comap_linearHom_eq_semidirectSubgroup (H : Subgroup (V ≃ₗ[K] V)) :
-    H.comap (AffineEquiv.linearHom : (V ≃ᵃ[K] V) →* (V ≃ₗ[K] V)) =
-      AffineEquiv.semidirectSubgroup H ⊤ (fun _ _ _ _ => trivial) := sorry
-
 end Affine
 
 /-! ## Layer 5: Burnside's theorem -/
 
 section Burnside
 
-variable {G : Type*} [Group G] [Finite G] {Ω : Type*} [MulAction G Ω] [FaithfulSMul G Ω]
+variable {G : Type*} [Group G] [Finite G] {Ω : Type u} [MulAction G Ω] [FaithfulSMul G Ω]
 
 /-- **Burnside's theorem** (README 5.1; Dixon–Mortimer, Theorem 4.1B; Cameron, Theorem 4.3). A
 finite faithful 2-transitive group on at least two points has a normal subgroup contained in
@@ -239,7 +236,7 @@ with a nontrivial abelian normal subgroup is a group of affine transformations o
 over a prime field that contains every translation; its degree is a prime power. -/
 theorem exists_affine_of_two_pretransitive_of_abelian_normal [IsMultiplyPretransitive G Ω 2]
     (A : Subgroup G) [A.Normal] (hA : A ≠ ⊥) [IsMulCommutative A] :
-    ∃ (p : ℕ) (_ : Fact p.Prime) (V : Type _) (_ : AddCommGroup V) (_ : Module (ZMod p) V)
+    ∃ (p : ℕ) (_ : Fact p.Prime) (V : Type u) (_ : AddCommGroup V) (_ : Module (ZMod p) V)
       (f : Ω ≃ V) (φ : G →* (V ≃ᵃ[ZMod p] V)),
       Function.Injective φ ∧ (∀ (g : G) (x : Ω), f (g • x) = φ g (f x)) ∧
         (AffineEquiv.constVAddHom (ZMod p) V).range ≤ φ.range := sorry

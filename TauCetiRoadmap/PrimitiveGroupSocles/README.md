@@ -20,8 +20,8 @@ The headline theorems are these.
 - **The socle of a primitive group.** Let `G` be a group acting faithfully and primitively on `Ω`.
   Every minimal normal subgroup of `G` is transitive. Two distinct minimal normal subgroups are
   each the centralizer of the other, both are regular and nonabelian, they are isomorphic, and
-  there is no third. If `G` is finite, an abelian minimal normal subgroup is regular and elementary
-  abelian, equals its own centralizer, and is the only minimal normal subgroup.
+  there is no third. An abelian minimal normal subgroup is regular, equals its own centralizer,
+  and is the only minimal normal subgroup.
 - **Affine groups.** For a vector space `V` over a field `K`, the group of affine transformations
   `v ↦ Av + b` acts 2-transitively on `V`, and its translations form a regular normal subgroup. A
   group of affine transformations containing every translation is determined by the group `H` of
@@ -43,16 +43,17 @@ The headline theorems are these.
 The classification of finite simple groups is not used anywhere in this roadmap.
 
 The [FiniteGroupInvariants](../FiniteGroupInvariants/README.md) roadmap supplies minimal normal
-subgroups, the socle and the predicate for almost simple groups, and this roadmap proves their
-properties for permutation groups. Mathlib supplies transitive, multiply transitive and primitive
-actions, blocks, and affine equivalences. The Tau Ceti library supplies Frobenius's theorem on the
-kernel of a Frobenius group, which enters the proof of Burnside's theorem once, and the
-one-dimensional affine group of a field.
+subgroups, the socle and the predicate for almost simple groups, with their theory for finite
+groups, and this roadmap proves their properties for permutation groups, together with the facts
+of abstract group theory it needs, without a finiteness hypothesis. Mathlib supplies transitive,
+multiply transitive and primitive actions, blocks, and affine equivalences. The Tau Ceti library
+supplies Frobenius's theorem on the kernel of a Frobenius group, which enters the proof of
+Burnside's theorem once, and the one-dimensional affine group of a field.
 The FiniteTwoTransitiveGroups roadmap takes the two cases of Burnside's theorem as the frame for
 the list of finite 2-transitive groups.
 [ArithmeticDynamicsPartII](../ArithmeticDynamicsPartII/README.md) states the alternatives for the
 socle of a finite primitive group for its application to the permutation groups of Markoff
-triples; Layer 2 here proves them in general form.
+triples; Layer 2 here proves the statements on minimal normal subgroups for arbitrary groups.
 
 Layer 1 treats regular actions, centralizers of transitive groups and regular normal subgroups.
 Layer 2 proves the theorem on the socle of a primitive group. Layer 3 builds the affine group as a
@@ -168,11 +169,13 @@ Let `H` be a subgroup of `Equiv.Perm Ω` and `C` its centralizer in `Equiv.Perm 
 - If `H` is transitive and `Ω` is nonempty, then `C = ⊥` if and only if `stabilizer H a` is its
   own normalizer in `H`.
 - If `H` is semiregular then `C` is transitive. If `H` is transitive, then `C` is transitive if
-  and only if `H` is regular.
+  and only if `H` is regular; `isPretransitive_centralizer_of_regular` is the direction from
+  regular to transitive.
 - If `H` is commutative and transitive then `C = H`.
-- If `H` is primitive and not semiregular then `C = ⊥`: a nontrivial stabilizer `stabilizer H a`
-  fixes only `a` (Tau Ceti `TauCeti.MulAction.fixedPoints_stabilizer_eq_singleton`), every element
-  of `C` permutes the fixed points of `stabilizer H a`, and `C` is semiregular.
+- `centralizer_eq_bot_of_isPreprimitive`: if `H` is primitive and not semiregular then `C = ⊥`.
+  Route: a nontrivial stabilizer `stabilizer H a` fixes only `a` (Tau Ceti
+  `TauCeti.MulAction.fixedPoints_stabilizer_eq_singleton`), every element of `C` permutes the
+  fixed points of `stabilizer H a`, and `C` is semiregular.
 
 State the first item also inside a group: if `G` acts faithfully on `Ω` and `K ≤ G` is transitive,
 then `Subgroup.centralizer (K : Set G)` is semiregular. *Needs:* §1.1; Mathlib
@@ -201,21 +204,23 @@ Let `G` act on `Ω`, let `N` be a normal subgroup of `G` that is regular on `Ω`
 Prove (Cameron, *Permutation Groups*, §1.7; Dixon–Mortimer, Exercise 1.6.16 and the opening of
 §7.2):
 
-- `isComplement'_stabilizer_of_regular`: `N` and `stabilizer G a` are complements
-  (`Subgroup.IsComplement'`), so `G ≃* N ⋊[φ] stabilizer G a` by Mathlib's
-  `SemidirectProduct.mulEquivSubgroup`, where `φ` is conjugation.
+- `N` and `stabilizer G a` are complements (`Subgroup.IsComplement'`), by Mathlib's
+  `Subgroup.isComplement'_stabilizer` applied to the base point `a`, so
+  `G ≃* N ⋊[φ] stabilizer G a` by Mathlib's `SemidirectProduct.mulEquivSubgroup`, where `φ` is
+  conjugation.
 - `smul_regularEquiv_of_mem_stabilizer`: for `g ∈ stabilizer G a` and `n : N`,
   `g • regularEquiv N a n = regularEquiv N a (MulAut.conjNormal g n)`. Hence `regularEquiv N a`
   restricts to an isomorphism of `stabilizer G a`-sets from the nonidentity elements of `N` under
   conjugation onto `SubMulAction.ofStabilizer G a`, the points other than `a`.
 - For every `k`, `G` is `(k + 1)`-transitive on `Ω` if and only if `stabilizer G a` is
   `k`-transitive by conjugation on the nonidentity elements of `N`, by Mathlib's
-  `SubMulAction.ofStabilizer.isMultiplyPretransitive`. In particular `G` is 2-transitive if and
-  only if any two nonidentity elements of `N` are conjugate under `stabilizer G a`.
+  `SubMulAction.ofStabilizer.isMultiplyPretransitive`. In particular
+  (`isMultiplyPretransitive_two_iff_of_regular_normal`) `G` is 2-transitive if and only if any two
+  nonidentity elements of `N` are conjugate under `stabilizer G a`.
 - The blocks of `G` containing `a` correspond to the subgroups of `N` invariant under conjugation
   by `stabilizer G a`: `M ↦ regularEquiv N a '' M` is an order isomorphism, with inverse
-  `B ↦ {n | n • a ∈ B}`. Hence `G` is primitive if and only if `⊥` and `⊤` are the only such
-  subgroups of `N`.
+  `B ↦ {n | n • a ∈ B}`. Hence (`isPreprimitive_iff_of_regular_normal`) `G` is primitive if and
+  only if `⊥` and `⊤` are the only such subgroups of `N`.
 - **The converse construction.** For a group `N`, a group `H` and `φ : H →* MulAut N`, the
   semidirect product `N ⋊[φ] H` acts on `N` by `⟨n, h⟩ • x = n * φ h x`. The image of `N` is a
   regular normal subgroup, the stabilizer of `1` is the image of `H`, and the action is faithful
@@ -223,9 +228,10 @@ Prove (Cameron, *Permutation Groups*, §1.7; Dixon–Mortimer, Exercise 1.6.16 a
   Tau Ceti's action of `TauCeti.AffineGroup F` on `F`, `x ↦ b + a * x`, is this action for the
   additive group of `F` and `φ = TauCeti.affineAction F`.
 
-*Needs:* §1.1; Mathlib `Subgroup.IsComplement'`, `SemidirectProduct`,
-`SemidirectProduct.mulEquivSubgroup`, `MulAut.conjNormal`, `MulAction.block_stabilizerOrderIso`,
-`SubMulAction.ofStabilizer`, `SubMulAction.ofStabilizer.isMultiplyPretransitive`,
+*Needs:* §1.1; Mathlib `Subgroup.IsComplement'`, `Subgroup.isComplement'_stabilizer`,
+`SemidirectProduct`, `SemidirectProduct.mulEquivSubgroup`, `MulAut.conjNormal`,
+`MulAction.block_stabilizerOrderIso`, `SubMulAction.ofStabilizer`,
+`SubMulAction.ofStabilizer.isMultiplyPretransitive`,
 `MulAction.isCoatom_stabilizer_iff_preprimitive`.
 
 **Checks.**
@@ -261,11 +267,11 @@ route.
 - `natCard_eq_four_of_regular_normal_of_four_pretransitive`: if `G` is 4-transitive and `Ω` has
   at least four points, then `Ω` has exactly four points. Route: for distinct nonidentity `x`,
   `y`, an automorphism fixing `x` and `y` fixes `x * y`.
-- If `G` is 2-primitive, in the sense of Mathlib's `MulAction.IsMultiplyPreprimitive G Ω 2`, and
-  `Ω` has at least four points, then every element of `N` has square `1` (Dixon–Mortimer,
-  Theorem 7.2A). Route: for `x ≠ 1` in `N` the set `{x, x⁻¹}` is a block for the conjugation
-  action of `stabilizer G a` on the nonidentity elements of `N`, which is primitive by §1.3, and
-  the block is not everything.
+- `sq_eq_one_of_regular_normal_of_two_preprimitive`: if `G` is 2-primitive, in the sense of
+  Mathlib's `MulAction.IsMultiplyPreprimitive G Ω 2`, and `Ω` has at least four points, then
+  every element of `N` has square `1` (Dixon–Mortimer, Theorem 7.2A). Route: for `x ≠ 1` in `N`
+  the set `{x, x⁻¹}` is a block for the conjugation action of `stabilizer G a` on the nonidentity
+  elements of `N`, which is primitive by §1.3, and the block is not everything.
 
 *Needs:* §§1.1, 1.3; Mathlib `IsPGroup.center_nontrivial`, `orderOf`, `Subgroup.center`,
 `MulAction.IsMultiplyPreprimitive`, `MulAction.isMultiplyPreprimitive_ofStabilizer`.
@@ -303,6 +309,11 @@ layer.
 
 ### 2.1 Normal subgroups of primitive groups
 
+For an arbitrary group `G`, with no action and no finiteness, prove that two distinct minimal
+normal subgroups `K` and `L` intersect trivially and commute elementwise: `K ⊓ L` is a normal
+subgroup contained in both, so it is trivial by minimality, and every commutator
+`k * l * k⁻¹ * l⁻¹` with `k ∈ K`, `l ∈ L` lies in `K ⊓ L`.
+
 Let `G` act faithfully and primitively on `Ω`. Prove:
 
 - A nontrivial normal subgroup of `G` is transitive. This is Mathlib's
@@ -333,25 +344,15 @@ Corollary 4.3B; Cameron, *Permutation Groups*, Theorem 4.4):
 - `IsMinimalNormal.regular_of_commutative`: if `K` is a commutative minimal normal subgroup,
   then `K` is regular, `Subgroup.centralizer (K : Set G) = K`, and `K` is the only minimal normal
   subgroup of `G`, so `socle G = K`. No finiteness is assumed.
-- `IsMinimalNormal.exists_prime_pow_eq_one_of_commutative`: if in addition `G` is finite, then
-  `K` is elementary abelian and `Nat.card Ω = Nat.card K` is a power of a prime. The exponent
-  comes from FiniteGroupInvariants §0.3, by which `K` is a direct power of a simple group, here
-  cyclic of prime order.
 - `IsMinimalNormal.eq_centralizer_of_ne`: if `K ≠ L` are minimal normal subgroups, then each is
   the centralizer of the other in `G`, both are regular, neither is commutative, `K ≃* L`, and
   every minimal normal subgroup is `K` or `L`. The centralizer in `Equiv.Perm Ω` of the image of
   `K` is the image of `L`. No finiteness is assumed. Route: `K` and `L` commute elementwise
-  (FiniteGroupInvariants §0.3), so the transitive group `L` lies in the semiregular centralizer of
-  `K`, and a transitive subgroup of a semiregular group is the whole group; the isomorphism is
-  §1.2 for the regular group `K`.
-- For finite `G` and nontrivial `Ω`: `socle G` is transitive; it is either a minimal normal
-  subgroup or the internal direct product of two; it is isomorphic to a direct power of one simple
-  group; and if it is not commutative then its centralizer in `G` is trivial, so conjugation
-  embeds `G` in `MulAut (socle G)`.
+  (§2.1), so the transitive group `L` lies in the semiregular centralizer of `K`, and a
+  transitive subgroup of a semiregular group is the whole group; the isomorphism is §1.2 for the
+  regular group `K`.
 
-*Needs:* §§1.1, 1.2, 2.1; FiniteGroupInvariants §0.3 (`IsMinimalNormal`,
-`exists_mulEquiv_pi_of_isMinimalNormal`, distinct minimal normal subgroups commute and intersect
-trivially) and §0.7 (`socle`).
+*Needs:* §§1.1, 1.2, 2.1; FiniteGroupInvariants §0.3 (`IsMinimalNormal`) and §0.7 (`socle`).
 
 **Checks.**
 
@@ -382,8 +383,8 @@ Layer 1; FiniteGroupInvariants §§0.3, 0.7.
 
 ### 3.1 The affine group and its action
 
-Let `K` be a ring and `V` a `K`-module. Give `V ≃ᵃ[K] V` its action on `V` by evaluation,
-`g • v = g v`, and prove:
+Let `K` be a ring and `V` a `K`-module. Give `V ≃ᵃ[K] V` its action `applyMulAction` on `V` by
+evaluation, `g • v = g v`, and prove:
 
 - The action is faithful.
 - The translations: `AffineEquiv.constVAddHom K V` is injective; its range is the kernel of
@@ -401,8 +402,8 @@ Let `K` be a ring and `V` a `K`-module. Give `V ≃ᵃ[K] V` its action on `V` b
   For a division ring `K` with at least three elements and `V` with at least four elements it is
   not 3-transitive: affine maps preserve collinearity when `V` has dimension at least two, and when
   `V` has dimension one the stabilizer of two points is trivial while two further points exist.
-- For a field `F`, an isomorphism `TauCeti.AffineGroup F ≃* (F ≃ᵃ[F] F)` compatible with the two
-  actions on `F`.
+- `exists_affineGroup_mulEquiv_affineEquiv`: for a field `F`, an isomorphism
+  `TauCeti.AffineGroup F ≃* (F ≃ᵃ[F] F)` compatible with the two actions on `F`.
 
 *Needs:* §§1.1, 1.3; Mathlib `AffineEquiv.group`, `AffineEquiv.linearHom`,
 `AffineEquiv.constVAddHom`, `AffineEquiv.constVAdd`, `LinearEquiv.toAffineEquiv`,
@@ -425,9 +426,9 @@ Let `K` be a ring and `V` a `K`-module. Give `V ≃ᵃ[K] V` its action on `V` b
 
 For a subgroup `H ≤ (V ≃ₗ[K] V)` write `V ⋊ H` for `H.comap AffineEquiv.linearHom`. It is the
 case `L = ⊤` of Tau Ceti's `AffineEquiv.semidirectSubgroup H L`, the affine maps with linear part
-in `H` and value at `0` in an `H`-stable additive subgroup `L`; prove this equality, and use
-Tau Ceti's `AffineEquiv.apply_eq_linear_add`, `f x = f.linear x + f 0`, for the normal form of an
-affine map. Prove:
+in `H` and value at `0` in an `H`-stable additive subgroup `L`, as unfolding membership shows.
+Use Tau Ceti's `AffineEquiv.apply_eq_linear_add`, `f x = f.linear x + f 0`, for the normal form of
+an affine map. Prove:
 
 - `V ⋊ H` contains every translation, and a subgroup `G` of the affine group containing every
   translation equals `V ⋊ (G.map AffineEquiv.linearHom)`. So `H ↦ V ⋊ H` is an order isomorphism
@@ -437,13 +438,15 @@ affine map. Prove:
   is transitive and faithful on `V`.
 - `V ⋊ H` and `V ⋊ H'` are conjugate in the affine group if and only if `H` and `H'` are conjugate
   in `V ≃ₗ[K] V`.
-- Primitivity: `V ⋊ H` is primitive on `V` if and only if `⊥` and `⊤` are the only additive
-  subgroups `W` of `V` with `h w ∈ W` for all `h ∈ H`, `w ∈ W` (§1.3). For `K = ZMod p` the
-  additive subgroups are the submodules (`AddSubgroup.toZModSubmodule`), so the condition says
-  that `V` is an irreducible `H`-module or `V = 0`.
+- Primitivity (`isPreprimitive_comap_linearHom_iff`): `V ⋊ H` is primitive on `V` if and only if
+  `⊥` and `⊤` are the only additive subgroups `W` of `V` with `h w ∈ W` for all `h ∈ H`, `w ∈ W`
+  (§1.3). For `K = ZMod p` the additive subgroups are the submodules
+  (`AddSubgroup.toZModSubmodule`), so the condition says that `V` is an irreducible `H`-module or
+  `V = 0`.
 - Multiple transitivity: `V ⋊ H` is `(k + 1)`-transitive on `V` if and only if `H` is
-  `k`-transitive on the nonzero vectors (§1.3); for `k = 1`, if and only if for all nonzero `v`,
-  `w` there is `h ∈ H` with `h v = w`.
+  `k`-transitive on the nonzero vectors (§1.3); for `k = 1`
+  (`isMultiplyPretransitive_two_comap_linearHom_iff`), if and only if for all nonzero `v`, `w`
+  there is `h ∈ H` with `h v = w`.
 
 *Needs:* §§1.3, 3.1; Mathlib `Subgroup.comap`, `Subgroup.map`, `AddSubgroup.toZModSubmodule`.
 
@@ -469,61 +472,61 @@ Let `G` act on `Ω` with a regular normal subgroup `N`, let `p` be a prime, and 
 commutative with `n ^ p = 1` for all `n : N`. Let `a : Ω`. Give `V = Additive N` its module
 structure over `ZMod p` (Mathlib `AddCommGroup.zmodModule`), under which every automorphism of
 `N` is linear (Tau Ceti `TauCeti.mulAutEquivZModLinearEquiv`). Define the homomorphism
+`ρ : G →* (V ≃ᵃ[ZMod p] V)`, which we call the affine representation of `G` at `a`, sending `g`
+to the affine map whose linear part is conjugation by the `stabilizer G a` component of `g`
+(§1.3) and whose value at `0` is `(regularEquiv N a).symm (g • a)`. Prove:
 
-`toAffine N a : G →* (V ≃ᵃ[ZMod p] V)`
-
-sending `g` to the affine map whose linear part is conjugation by the `stabilizer G a` component
-of `g` (§1.3) and whose value at `0` is `(regularEquiv N a).symm (g • a)`. Prove:
-
-- Equivariance: `(regularEquiv N a).symm (g • x) = toAffine N a g ((regularEquiv N a).symm x)`.
-- The kernel of `toAffine N a` is the kernel of the action, so it is injective for a faithful
-  action.
-- `N.map (toAffine N a)` is the group of all translations, and the image of `stabilizer G a` lies
-  in the stabilizer of `0`.
-- `(toAffine N a).range = V ⋊ H` with `H` the group of linear parts of the image of
-  `stabilizer G a`.
-- Changing the base point from `a` to `m • a` with `m : N` conjugates `toAffine N a` by a
-  translation.
+- Equivariance: `(regularEquiv N a).symm (g • x) = ρ g ((regularEquiv N a).symm x)`.
+- The kernel of `ρ` is the kernel of the action, so `ρ` is injective for a faithful action.
+- `N.map ρ` is the group of all translations, and the image of `stabilizer G a` lies in the
+  stabilizer of `0`.
+- `ρ.range = V ⋊ H` with `H` the group of linear parts of the image of `stabilizer G a`.
+- Changing the base point from `a` to `m • a` with `m : N` conjugates `ρ` by a translation.
 - `exists_affine_of_regular_normal`, the statement with the vector space, bijection and embedding
-  existentially quantified.
+  existentially quantified, for a faithful action on a nonempty `Ω`; the vector space is taken in
+  the universe of `Ω`, as `Ω` itself with the structure carried over from `Additive N`.
 
 Prove the two comparisons with the ring `ℤ`, which let a group of additive automorphisms be
 handled without naming a prime.
 
 - For a `ZMod p`-module `V`, restriction of scalars is an isomorphism
-  `(V ≃ₗ[ZMod p] V) ≃* (V ≃ₗ[ℤ] V)`, and likewise `(V ≃ᵃ[ZMod p] V) ≃* (V ≃ᵃ[ℤ] V)`. Both are
-  the identity on underlying functions, and they commute with `AffineEquiv.linearHom` and with
-  `AffineEquiv.constVAddHom`. Route: an additive map between `ZMod p`-modules is `ZMod p`-linear
-  (Mathlib `ZMod.map_smul`), and an affine map is its linear part followed by a translation.
+  `(V ≃ₗ[ZMod p] V) ≃* (V ≃ₗ[ℤ] V)` (`exists_linearEquiv_zmod_mulEquiv_int`), and likewise
+  `(V ≃ᵃ[ZMod p] V) ≃* (V ≃ᵃ[ℤ] V)`. Both are the identity on underlying functions, and they
+  commute with `AffineEquiv.linearHom` and with `AffineEquiv.constVAddHom`. Route: an additive
+  map between `ZMod p`-modules is `ZMod p`-linear (Mathlib `ZMod.map_smul`), and an affine map
+  is its linear part followed by a translation.
 - **Recognition over `ℤ`.** If `N` is a regular normal subgroup of `G` that is commutative, with
-  no hypothesis on its exponent, define in the same way
-  `toAffineInt N a : G →* (Additive N ≃ᵃ[ℤ] Additive N)`, with the same five properties:
-  equivariance, kernel, image of `N`, image of the group, change of base point. When `N` has
-  prime exponent `p`, `toAffineInt N a` is `toAffine N a` followed by the isomorphism above.
+  no hypothesis on its exponent, define in the same way the affine representation over `ℤ`,
+  `ρ' : G →* (Additive N ≃ᵃ[ℤ] Additive N)`, with the same five properties: equivariance, kernel,
+  image of `N`, image of the group, change of base point. When `N` has prime exponent `p`, `ρ'` is
+  `ρ` followed by the isomorphism above. `exists_affine_int_of_regular_normal` is the statement
+  with the additive group, bijection and embedding existentially quantified, as in the case of a
+  prime exponent.
 
 Corollaries, for a finite group `G` acting faithfully on `Ω`:
 
 - If `G` is primitive and has a commutative minimal normal subgroup, then `Ω` has `p^d` points
   for a prime `p`, and `G` is isomorphic as a permutation group to `V ⋊ H` for `V` of dimension
-  `d` over `ZMod p` and `H` irreducible on `V` (§§2.2, 3.2).
+  `d` over `ZMod p` and `H` irreducible on `V` (§§2.2, 3.2; the minimal normal subgroup is a
+  direct power of a simple group by FiniteGroupInvariants §0.3, hence elementary abelian).
 - If `Ω` is nonempty and `G` is 2-transitive with a regular normal subgroup, the same holds
   with `H` transitive on the nonzero vectors (§§1.4, 3.2).
 
-*Needs:* §§1.1, 1.3, 1.4, 2.2, 3.1, 3.2; Mathlib `AddCommGroup.zmodModule`, `ZMod.map_smul`,
-`AddEquiv.toIntLinearEquiv`; Tau Ceti
+*Needs:* §§1.1, 1.3, 1.4, 2.2, 3.1, 3.2; FiniteGroupInvariants §0.3 (first corollary);
+Mathlib `AddCommGroup.zmodModule`, `ZMod.map_smul`, `AddEquiv.toIntLinearEquiv`; Tau Ceti
 `TauCeti.mulAutEquivZModLinearEquiv`.
 
 **Checks.**
 
-- The symmetric group on four points with `N` of order `4` and `p = 2`: `toAffine` is an
-  isomorphism onto the affine group of `(ZMod 2)²`, since both have order `24`.
+- The symmetric group on four points with `N` of order `4` and `p = 2`: `ρ` is an isomorphism
+  onto the affine group of `(ZMod 2)²`, since both have order `24`.
 - The alternating group on four points: the image has index `2`, with `H` of order `3`.
 - The symmetric group on three points with `p = 3`: the image is the whole affine group of
   `ZMod 3`, of order `6`.
 - The dihedral group of order `8` on four points with `N` its cyclic subgroup of order `4`: `N`
-  is commutative and regular, but no prime `p` has `n ^ p = 1` on `N`, and the hypothesis of
-  `toAffine` fails. `toAffineInt` applies: it embeds the group in the affine maps of `ZMod 4`
-  over `ℤ`, a group of order `4 · 2 = 8`, so it is an isomorphism.
+  is commutative and regular, but no prime `p` has `n ^ p = 1` on `N`, so `ρ` is not defined.
+  `ρ'` applies: it embeds the group in the affine maps of `ZMod 4` over `ℤ`, a group of order
+  `4 · 2 = 8`, so it is an isomorphism.
   With `N` its regular subgroup `{1, (0 1)(2 3), (0 2)(1 3), (0 3)(1 2)}` the theorem applies with
   `p = 2`, and `H` has order `2` and fixes a nonzero vector.
 
@@ -544,7 +547,8 @@ Layers 1 and 2; Mathlib's affine equivalences; Tau Ceti's one-dimensional affine
 
 Let `G` be a group and `T` a normal subgroup that is simple and not commutative, with
 `Subgroup.centralizer (T : Set G) = ⊥`; this is the witness in `IsAlmostSimple G`. Prove, without
-any finiteness hypothesis:
+any finiteness hypothesis (for finite `G`, FiniteGroupInvariants §1.5 has the second item and,
+in `isAlmostSimple_iff`, a form of the fourth):
 
 - Every nontrivial normal subgroup of `G` contains `T`. Route: for `M` normal, `M ⊓ T` is normal
   in `T`; if it is trivial then `M` and `T` commute elementwise, so `M` lies in the centralizer
@@ -691,10 +695,11 @@ Prove:
 - **Affine case.** The following are equivalent: `socle G` is commutative; `G` has a nontrivial
   commutative normal subgroup; `G` has a nontrivial solvable normal subgroup; `G` has a regular
   normal subgroup. When they hold, `Nat.card Ω = p^d` for a prime `p`, and for every point `a`
-  the homomorphism `toAffine (socle G) a` of §3.3 is an isomorphism of permutation groups from
-  `G` onto `V ⋊ H`, where `V = Additive (socle G)` has dimension `d` over `ZMod p` and `H` is
-  transitive on the nonzero vectors. The implication from a nontrivial commutative normal
-  subgroup to the affine embedding is `exists_affine_of_two_pretransitive_of_abelian_normal`.
+  the affine representation of §3.3 for `N = socle G` at `a` is an isomorphism of permutation
+  groups from `G` onto `V ⋊ H`, where `V = Additive (socle G)` has dimension `d` over `ZMod p`
+  and `H` is transitive on the nonzero vectors. The implication from a nontrivial commutative
+  normal subgroup to the affine embedding is
+  `exists_affine_of_two_pretransitive_of_abelian_normal`.
 - **Almost simple case.** Otherwise `socle G` is simple, not commutative, primitive and not
   regular, `G` is almost simple (`IsAlmostSimple G`), and the image of `G` in `Equiv.Perm Ω` lies
   in the normalizer of the image of `socle G`, which embeds in `MulAut (socle G)` (§4.2).
@@ -732,8 +737,6 @@ Layers 1 to 4; FiniteGroupInvariants §§0.3, 0.7, 1.5; Tau Ceti's Frobenius ker
 The FiniteTwoTransitiveGroups roadmap states the list of finite 2-transitive groups in the two
 cases of §5.2: the affine case through the groups `H` of §3.2, and the almost simple case through
 the socle and the normalizer of §4.2.
-[ArithmeticDynamicsPartII](../ArithmeticDynamicsPartII/README.md) §7.5a uses the alternatives of
-§2.2 for the socle of a finite primitive group.
 
 ## Scope and ownership
 
@@ -742,7 +745,8 @@ This roadmap owns:
 - the base-point bijection of a regular action, the theory of centralizers of transitive
   permutation groups, and regular normal subgroups with their correspondence between blocks and
   invariant subgroups (Layer 1);
-- the theorem on the minimal normal subgroups and the socle of a primitive group (Layer 2);
+- the theorem on the minimal normal subgroups and the socle of a primitive group, with no
+  finiteness hypothesis (Layer 2);
 - the action of the affine group `V ≃ᵃ[K] V` on `V`, its subgroups containing the translations,
   and the recognition theorem (Layer 3);
 - almost simple groups as permutation groups, and the normalizer of a primitive group in the
@@ -752,13 +756,18 @@ This roadmap owns:
 The following belong elsewhere.
 
 - Minimal normal subgroups, the socle, the predicate `IsAlmostSimple` and the outer automorphism
-  group, with their theory for abstract groups, belong to FiniteGroupInvariants §§0.3, 0.7, 1.5
-  and 3.1. This roadmap proves statements about them only for groups acting on sets.
-- The alternatives for the socle of a finite primitive group are also stated in
-  ArithmeticDynamicsPartII §7.5a. Layer 2 here is the general statement, for every faithful
-  primitive action and including the centralizer in the symmetric group; §7.5a states its
-  special case for a finite group, for the application made there. The quantitative section
-  bounds of §7.5a are not part of this roadmap.
+  group, with their theory for finite abstract groups, belong to FiniteGroupInvariants §§0.3,
+  0.7, 1.5 and 3.1. This roadmap proves statements about them for groups acting on sets and,
+  without a finiteness hypothesis, the facts of abstract group theory those statements use: that
+  distinct minimal normal subgroups commute (§2.1; for finite groups FiniteGroupInvariants §0.3)
+  and the structure of an almost simple group around its simple normal subgroup (§4.1; in part
+  FiniteGroupInvariants §1.5 for finite groups).
+- The socle of a finite primitive group belongs to ArithmeticDynamicsPartII §7.5a: its
+  transitivity, the three alternatives for its structure, the elementary abelian regular socle of
+  the affine case, and the trivial centralizer of a unique nonabelian minimal normal subgroup.
+  Layer 2 here proves the statements on minimal normal subgroups for every faithful primitive
+  action, with no finiteness hypothesis and including the centralizer in the symmetric group.
+  The quantitative section bounds of §7.5a are not part of this roadmap.
 - The list of finite 2-transitive groups, the semilinear groups, and every statement about a
   particular family of groups belong to FiniteTwoTransitiveGroups.
 - Frobenius groups are used only through Tau Ceti's Frobenius kernel in §5.1. Their general
@@ -799,7 +808,8 @@ The following belong elsewhere.
 - `Mathlib/GroupTheory/GroupAction/MultiplePrimitivity.lean`: `MulAction.IsMultiplyPreprimitive`,
   `MulAction.isMultiplyPreprimitive_ofStabilizer`. `Mathlib/GroupTheory/PGroup.lean`:
   `IsPGroup.center_nontrivial`.
-- `Mathlib/GroupTheory/Complement.lean`: `Subgroup.IsComplement'`.
+- `Mathlib/GroupTheory/Complement.lean`: `Subgroup.IsComplement'`,
+  `Subgroup.isComplement'_stabilizer`.
   `Mathlib/GroupTheory/SemidirectProduct.lean`: `SemidirectProduct`,
   `SemidirectProduct.mulEquivSubgroup`.
 - `Mathlib/GroupTheory/GroupAction/ConjAct.lean`: `MulAut.conjNormal`.
@@ -837,12 +847,14 @@ All paths are relative to the Tau Ceti repository.
 
 ### From TauCetiRoadmap.FiniteGroupInvariants
 
+FiniteGroupInvariants states its theorems for finite groups; its definitions carry no finiteness
+hypothesis, and this roadmap uses them for arbitrary groups.
+
 - §0.3: `IsMinimalNormal`; `exists_mulEquiv_pi_of_isMinimalNormal`, a minimal normal subgroup of
-  a finite group is a direct power of a simple group; two distinct minimal normal subgroups
-  intersect trivially and commute elementwise.
+  a finite group is a direct power of a simple group.
 - §0.7: `socle`, the join of the minimal normal subgroups; it is characteristic, and for a finite
   group it is the internal direct product of a subfamily of the minimal normal subgroups.
-- §1.5: `IsAlmostSimple` and `isAlmostSimple_iff`.
+- §1.5: `IsAlmostSimple` and, for a finite group, `isAlmostSimple_iff`.
 
 ## References
 
@@ -852,8 +864,8 @@ All paths are relative to the Tau Ceti repository.
   University Press, 1999: §1.7 (regular normal subgroups), §1.8 (Theorem 1.6), §4.2, Theorems 4.3
   and 4.4.
 - P. J. Cameron, *Finite permutation groups and finite simple groups*, Bull. London Math. Soc.
-  13 (1981), 1–22, [doi:10.1112/blms/13.1.1](https://doi.org/10.1112/blms/13.1.1): Theorem 4.1 and
-  the remarks after it, Proposition 5.2.
+  13 (1981), 1–22, [doi:10.1112/blms/13.1.1](https://doi.org/10.1112/blms/13.1.1):
+  Proposition 5.2.
 - J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
   1996: Exercise 1.6.16; Theorem 4.1B (p. 107); §4.2, Lemma 4.2A and Theorem 4.2A (pp. 108–109);
   Theorem 4.3B and Corollary 4.3B (pp. 114–115); §7.2, Theorems 7.2A, 7.2C and 7.2E
