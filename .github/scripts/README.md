@@ -103,19 +103,25 @@ roadmaps' READMEs:
   `` `Name` `` or `TauCetiRoadmap.Name`, or in words right before a sign,
   `L-functions Layer 3` for `LFunctions Layer 3`, case, spaces and hyphens
   ignored). A parenthesis that holds only ids is read as the list it holds
-  (`(Layers 3 or 5)`); one after another roadmap's id locates or details it
-  (`Name A7.RegularL2 (§7.3)`) and is not read. An id followed by `of Name` is
+  (`(Layers 3 or 5)`), one whose first id has no sign only when its ids are
+  joined by `,`, `;`, `and`, `&` or a dash (`(1-T)`, `(2-D)`, `(1 or 8)` and
+  `(§9.1, GRH)` stay asides); one after another roadmap's id locates or details it
+  (`Name A7.RegularL2 (§7.3)`) and is not read. After `Layer k or` an id with a
+  dot opens a list of sections (`Layer 1 or 3.1–9.1`). An id followed by `of Name` is
   that roadmap's alone (`Name §2.1 or §3.4 of Other`) when Name is a roadmap's
   name; `of` and any other word leaves it as it is, the citing roadmap's own
   id (`§2.1 of Fermat's last theorem`) as a citation
   (`Name §2.1 of Fermat's last theorem`). The test file lists, in
   one place, the forms the reader does not read (`COMPOSE_UNREAD`); a
-  generated test reads some seventeen thousand composed statements against
-  what they mean.
+  generated test reads some twenty-six thousand composed statements against
+  what they mean, and some seventy-six thousand of the forms it does not read
+  against the net below.
   A layer id may be lettered (`Layer A`, `Layer PD`) wherever it may
   be numeric, at any place of a list or a range (`Name Layers B and 8`,
-  `Name Layers A–C`); a range with a lettered end is the layer headings of one
-  level from one end to the other, in README order. No unit carries a lettered
+  `Name Layers A–C`), except after a dash with spaces around it
+  (`Name Layer 9 – A priori bounds`) or, as a word of the sentence, after a
+  comma (`Name Layers 3 and 9, PD spaces`); a range with a lettered end is the
+  layer headings of one level from one end to the other, in README order. No unit carries a lettered
   id, so a reference to one needs nothing. A section without such a line needs
   what the `### Dependencies` subsection of its layer cites. Nothing else in a
   README (statements, checks, examples, remarks) creates a dependency. Within
@@ -170,6 +176,7 @@ roadmaps' READMEs:
   of an excluded layer stay in the root's area
   of the umbrella file, which has no `sections`, so only `--roadmap-targets`
   keeps the worker out of them.
+- What the exclusion check guarantees is set out below.
 - The worker rejects a target list with a cycle. A dependency stated on the
   first sentence of a unit's own `*Needs:*` line outranks the others: inside
   each cycle the generator first keeps, among those stated ones, the
@@ -178,6 +185,49 @@ roadmaps' READMEs:
   then each other dependency, keeping every one that closes no cycle. No
   dependency is dropped that could be put back on its own. Each dropped one is
   recorded in a line starting with `>`.
+
+### What the exclusion check guarantees
+
+Two checks stand behind `exclude_layers`. The reader's: a unit of the goal whose
+statement of dependency it reads as naming a unit of an excluded layer is an
+error. The net's, which does not rely on the reader understanding the sentence:
+in every statement of dependency of a roadmap of a member area, wherever it
+stands and whether or not a unit owns it (each `*Needs:*` or `*Prerequisites:*`
+paragraph, a list right after its label included, and each subsection whose
+heading starts with `Dependencies`; not the text of an excluded layer, nor a
+sentence that only names the label, `the *Needs:* lines here`), each id that
+names a unit of an excluded layer must be one the reader read there: as a need,
+as an error, or set aside by a cue. An id names such a unit when it follows
+`Layer`, `Layers`, `§`, `§§` or `Section(s)` (any case), directly or in the list
+or range after the word (`Layers 3, 8 and 9`, `§§3.1–9.1`, `Layers 3 to 9`,
+`Layers 9 (8, 10)`; the units inside a range count), or stands alone with a dot
+or a letter in it (`8.1`, `A.1`; never a bare integer), in link text, bold,
+italics and code font alike, not in a link's target or a fenced block. It is the
+unit of the roadmap of `of Name` right after it, or of a name that governs the
+list it stands in (`Alpha §1.2, §8.1`) when that roadmap has such an id; else of
+the README's own roadmap and of every roadmap its clause names, in any form
+(`FamRoute's`, `Fam Route`, `FamRoute.8.1`, `§8.1 in FamRoute`). An id the
+reader read as a unit of another roadmap is that roadmap's. A name the reader
+did not read is an error of its own kind: the check, and `--fix` after writing
+the files, exit non-zero and name the line; `--stats` counts these on a line of
+their own.
+
+What neither check sees:
+
+- a unit named by description (`the comparison layer`), and one the reader reads
+  as another roadmap's (`Alpha §1.2 and §8.1 in FamRoute` names Alpha's §8.1,
+  which Alpha has);
+- a cue the reader applies where a human would not (`cannot be stated without
+  Layer 8`): a reference set aside counts as read;
+- an id without a sign, a dot or a letter outside a list (`Layers 3 of the
+  proof, 8`), a lettered id with no sign of its own after a phrase, an id in a
+  parenthesis inside a parenthesis.
+
+The reader does not read `to` or `through` as a range: statements in the
+repository write ranges so, and reading them would change what those statements
+need. The net does read them, so such a range under a cue (`no Layers 3 to 9
+input`) is reported for an excluded layer inside it. An `exclude_layers` title that matches no layer
+heading excludes nothing and is no error; `--stats` names it on its own line.
 
 Only `description`, `goal`, `root` and `exclude_layers` in an umbrella file are
 written by hand; the generator keeps them and writes everything else. In a
@@ -188,14 +238,17 @@ check of that change passes. A slug that is no longer an item loses what was
 recorded for it, and `--fix` and `--stats` name it.
 
 - `python3 .github/scripts/gen_umbrella.py` checks that the committed files equal
-  the generator's output and exits non-zero on drift, or when a unit of a goal
-  needs a unit of a layer that `exclude_layers` sets outside it.
-- `--fix` writes them. When a unit of a goal needs a unit of an excluded layer
-  it writes them all the same, without that need, and exits non-zero: the files
-  do not state the goal in full and are not to be committed.
+  the generator's output and exits non-zero on drift, when a unit of a goal
+  needs a unit of a layer that `exclude_layers` sets outside it, or when a
+  statement of dependency names such a unit in a form that is not read.
+- `--fix` writes them. When a unit of a goal needs a unit of an excluded layer,
+  or a statement names one in a form that is not read, it writes them all the
+  same and exits non-zero: the files may not state the goal in full and are not
+  to be committed.
 - `--stats` writes nothing and prints counts and problems: ids that resolve in
   no README, dependencies stated and written, dependencies dropped to break
-  cycles, the size of each file.
+  cycles, names of excluded units that are not read, `exclude_layers` titles
+  that match no heading, the size of each file.
 
 The [`sync-umbrellas`](../workflows/sync-umbrellas.yml) workflow runs `--fix` on
 `main` once a day, and at once when `umbrellas/` or the generator changes there,

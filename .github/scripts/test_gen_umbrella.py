@@ -466,6 +466,9 @@ COMPOSE_UNREAD = {
         "a parenthesis that holds a roadmap's name is an aside: an id in it with no name of its own (the "
         "citer's, or carried from a name before the parenthesis) is not read",
     "parenthesis in a parenthesis": "the parentheses the reader reads do not nest, nor follow one another",
+    "unsigned parenthesis joined by or":
+        "a parenthesis whose first id has no sign is read only with `,`, `;`, `and`, `&` or a dash between its ids, "
+        "as `(1-T)`, `(1 or 8)` must stay asides: `(B.1, or §2.1)` is not read",
     "citation continued in a parenthesis":
         "a parenthesis after another roadmap's cited id is an aside: it locates the id or picks parts of it "
         "(`Name A7.RegularL2 (§7.3)`, `Name Layer 1 (§1.1, §1.22)`), so ids in it with no name of their own are "
@@ -525,6 +528,13 @@ def compose_meaning(home: str, members: list, cue: str) -> tuple[set, set]:
     return needs, excluded
 
 
+def compose_named(home: str, members: list) -> set:
+    """The excluded layers of FamRoute that the statement names as FamRoute's, by its structure, whether
+    the reader reads them or not: each layer a member of FamRoute names, the inside of a range included."""
+    return {layer for kind, ident, qual, name, *_rest in members if (home if qual == "local" else name) == "FamRoute"
+            for layer, _unit in compose_layers(kind, ident) if layer in RANGE_EXCLUDED}
+
+
 def compose_text(members: list, joiners: list, plural: bool, paren: str, cue: str) -> str:
     def body(kind, ident, first, later):
         if later:
@@ -555,9 +565,29 @@ def compose_text(members: list, joiners: list, plural: bool, paren: str, cue: st
     return CUE_KINDS[cue].format(text)
 
 
-def compose_exclusion(home: str, members: list, plural: bool, paren: str, cue: str = "no cue") -> str | None:
+def compose_valid(home: str, members: list, plural: bool) -> bool:
+    """Whether the members make a statement: each qualifier one its home writes, a name not written
+    only when carried from the member before (`Alpha §2.1 and §3.1`), a plural sign only over members of
+    one kind and one roadmap."""
+    for i, (_kind, _ident, qual, name, written, _gloss, _distractor) in enumerate(members):
+        prev = members[i - 1] if i else None
+        if (qual, name) not in COMPOSE_QUALIFIERS[home] or (not written and not (
+                qual == "front" and prev and prev[2] == "front" and prev[3] == name)):
+            return False
+    if plural:
+        kinds, first = {m[0] for m in members}, members[0]
+        return (kinds <= SECTION_LIKE or kinds <= LAYER_LIKE) and not any(m[2] == "behind" for m in members) and all(
+            m[2] == first[2] and m[3] == first[3] and m[4] == (i == 0 or first[2] == "local")
+            for i, m in enumerate(members))
+    return True
+
+
+def compose_exclusion(home: str, members: list, plural: bool, paren: str, cue: str = "no cue",
+                      joiners: list = ()) -> str | None:
     """The rule of `COMPOSE_UNREAD` that keeps the structure out, "invalid" when it is no structure
     (a carried name with nothing to carry, a plural sign over members it cannot govern), or None."""
+    if not compose_valid(home, members, plural):
+        return "invalid"
     if cue != "no cue" and any(m[2] == "behind" and m[0] not in ("section", "layer", "lettered layer")
                                for m in members):
         return "unread form under a cue"
@@ -594,6 +624,9 @@ def compose_exclusion(home: str, members: list, plural: bool, paren: str, cue: s
         return "plural list continued in a parenthesis"
     if paren != "none":
         inside = members if paren == "whole" else members[1:]
+        joins = joiners if paren == "whole" else joiners[1:]
+        if inside[0][0] == "bare id" and any(j in (" or ", ", and ", ", or ") for j in joins):
+            return "unsigned parenthesis joined by or"
         if any(m[5] for m in inside) or paren == "tail" and members[0][5]:
             return "parenthesis in a parenthesis"
         if any(m[2] == "local" or not m[4] for m in inside) and any(m[2] == "behind" or m[2] == "front" and m[4]
@@ -602,21 +635,27 @@ def compose_exclusion(home: str, members: list, plural: bool, paren: str, cue: s
     return None
 
 
-def compose_cases() -> tuple[list[dict], dict]:
+def compose_cases() -> tuple[list[dict], dict, list[dict]]:
     """The statements of the compositional test, deterministic: every one-member statement; every pair
     of members under each joiner, singular, without parentheses or cue; and a fixed sample of two- and
-    three-member statements over every dimension. Also the count kept out by each rule."""
+    three-member statements over every dimension. Also the count kept out by each rule, and the
+    statements kept out, each once, with the rule (`Y.<n>` in FamRoute, `P.<n>` in FamOther)."""
     rng = random.Random(3225)
     choices = {home: [(kind, qual, name, written) for kind in COMPOSE_POOLS for qual, name in quals
                       for written in ((True, False) if qual == "front" else (True,))]
                for home, quals in COMPOSE_QUALIFIERS.items()}
-    cases, seen, kept_out = [], set(), collections.Counter()
+    cases, seen, kept_out, unread, unread_seen = [], set(), collections.Counter(), [], set()
 
     def add(home, members, joiners, plural, paren, cue):
-        rule = compose_exclusion(home, members, plural, paren, cue)
+        rule = compose_exclusion(home, members, plural, paren, cue, joiners)
         if rule:
             if rule != "invalid":
                 kept_out[rule] += 1
+                text = compose_text(members, joiners, plural, paren, cue)
+                if (home, text) not in unread_seen:
+                    unread_seen.add((home, text))
+                    unread.append({"home": home, "text": text, "members": members, "cue": cue, "rule": rule,
+                                   "citer": f"{home}.{'Y' if home == 'FamRoute' else 'P'}.{len(unread)}"})
             return
         text = compose_text(members, joiners, plural, paren, cue)
         if (home, text) in seen:
@@ -664,7 +703,7 @@ def compose_cases() -> tuple[list[dict], dict]:
                                   source=drawn) for mark in marks]
                 add(home, members, [drawn.choice(JOINERS) for _ in range(n - 1)], drawn.random() < 0.3, "none",
                     drawn.choice(list(CUE_KINDS)))
-    return cases, kept_out
+    return cases, kept_out, [c for c in unread if (c["home"], c["text"]) not in seen]
 
 
 def compose_tree(root: pathlib.Path, cases: list[dict], script: pathlib.Path = SCRIPT) -> None:
@@ -696,17 +735,203 @@ def load_generator(script: pathlib.Path = SCRIPT) -> types.ModuleType:
     return module
 
 
+NET_REPORT = re.compile(r"Fam/(\w+)/README\.md:(\d+): names FamRoute (?:Layer ([^\s,]+)|§([^.\s,]+)[^\s,]*),")
+
+
 def compose_read(root: pathlib.Path, cases: list[dict], generator: types.ModuleType) -> dict:
-    """What the generator, in process, reads for each case of the tree: citer -> (needs, excluded layers)."""
+    """What the generator, in process, reads for each case of the tree: citer -> (needs, excluded layers it
+    reports, excluded layers the net reports, excluded layers set aside by a cue)."""
     tree = generator.Tree(root)
     path = root / "umbrellas" / "GRH.toml"
     goal = generator.Goal(tree, path, generator.load_config(path))
     unit = {slug: u for u, slug in goal.slug.items()}
-    excluded = collections.defaultdict(set)
+    excluded, net, aside = (collections.defaultdict(set) for _ in range(3))
     for u, r in goal.excluded_needs:
         excluded[u].add(goal.excluded_layer_of(*(r.heading or (r.target.roadmap, r.target.line)))[2])
+    at_line = {(u.roadmap.name, u.line + 2): u for u in unit.values()}      # each case's *Needs:* line
+    for line in goal.unread:
+        m = NET_REPORT.search(line)
+        net[at_line[(m.group(1), int(m.group(2)))]].add((m.group(3) or m.group(4)).split(".")[0])
+    for (_name, start), (_rule, _cue, rm, what) in goal.set_aside.items():
+        u = at_line.get((rm.name, bisect_line(rm.readme.text, start)))
+        for w in what:
+            m = re.match(r"FamRoute (?:Layer |§)([^.\s,]+)", w)
+            if u is not None and m and m.group(1) in RANGE_EXCLUDED:
+                aside[u].add(m.group(1))
     return {c["citer"]: ({(v.roadmap.name, goal.name[v][1]) for v in goal.stated_edges[unit[c["citer"]]]},
-                         excluded[unit[c["citer"]]]) for c in cases}
+                         excluded[unit[c["citer"]]], net[unit[c["citer"]]], aside[unit[c["citer"]]]) for c in cases}
+
+
+def bisect_line(text: str, offset: int) -> int:
+    return text.count("\n", 0, offset) + 1
+
+
+def adversarial_family(local: str = "B.1.", other: str = "Alpha §1.2.", **override) -> dict:
+    """A family of hard cases for the reader: FamRoute with the layers A, PD, ALS.F, 8 and 10
+    titled `COMPARISON` (outside the goal under `EXCLUDING`) among the layers B, C, 1, 3 and 9 of the route,
+    `local` the *Needs:* line of its section B.2; FamOther, whose section 1.1 has the *Needs:* line `other`;
+    Alpha (layers 1, 3, 8, 9), Zeta and LFunctions outside the family. `override` replaces a README."""
+    route = f"""# Roadmap: route
+
+## Layer A: {COMPARISON}
+
+### A.1 The standard objects
+
+*Needs:* Zeta §1.1.
+
+## Layer B: the route
+
+### B.1 Base
+
+*Needs:* Alpha §1.2.
+
+### B.2 Uses the base
+
+*Needs:* {local}
+
+## Layer C: more of the route
+
+### C.1 After the base
+
+*Needs:* B.1.
+
+## Layer PD. {COMPARISON}
+
+### PD.1 Under a layer of two letters
+
+## Layer ALS.F — {COMPARISON}
+
+### ALS.F.1 Under a lettered layer with a dot
+
+## Layer 1: numeric base
+
+### 1.1 One one
+
+### 1.10 One ten
+
+## Layer 3: three
+
+### 3.1 Three one
+
+### 3.2 Three two
+
+## Layer 8: {COMPARISON}
+
+### 8.1 Under a numeric layer
+
+### 8.2 Second under it
+
+## Layer 9: the route, numbered
+
+### 9.1 Under a numeric layer of the goal
+
+## Layer 10: {COMPARISON}
+
+### 10.1 Under ten
+"""
+    alpha = "".join(f"## Layer {k}: alpha {k}\n\n" + "".join(f"### {k}.{j} Alpha {k}.{j}\n\n" for j in sections)
+                    for k, sections in (("1", (1, 2)), ("3", (1,)), ("8", (1, 2)), ("9", (1,))))
+    out = {"Fam": "# Roadmap: f\n\n- [Route](FamRoute/README.md)\n- [Other](FamOther/README.md)\n",
+           "Fam/FamRoute": route, "Fam/FamOther": f"# Roadmap: other\n\n### 1.1 Cites the route\n\n*Needs:* {other}\n",
+           "Alpha": "# Roadmap: alpha\n\n" + alpha,
+           "Zeta": "# Roadmap: zeta\n\n### 1.1 Needed only by the comparison\n",
+           "LFunctions": "# Roadmap: l-functions\n\n## Layer 2: two\n\n### 2.1 An L-function\n"}
+    out.update(override)
+    return out
+
+
+def _route_with(body: str) -> str:
+    return "# Roadmap: route\n\n" + body + (f"## Layer 8: {COMPARISON}\n\n### 8.1 Under a numeric layer\n\n"
+                                            "## Layer 9: the route, numbered\n\n### 9.1 Under nine\n")
+
+
+# Sentences that name a unit outside the goal in a form the reader did not read, labelled by the class of
+# form they were found in (F1, F2, F5–F13, F16, F20), over `adversarial_family`:
+# (finding, where, the *Needs:* text or a family, the excluded layer of FamRoute it names). "local" is
+# FamRoute's B.2, "other" FamOther's 1.1. Each must exit 1 naming that layer, through the reader or the net.
+BYPASS_FINDINGS = [
+    *[("F1", "local", s, "8") for s in ("the resolvent (1-T) of Layer 8.", "the two-dimensional case (2-D), Layer 8.",
+                                        "the explicit formula (§9.1, GRH) and Layer 8.")],
+    ("F2", "local", "Layer 1 or 3.1–9.1.", "8"),
+    *[("F5", "local", s, "8") for s in (
+        "the L-functions of Layer 8.", "Dirichlet characters and Layer 8.", "Requires Layer 8.",
+        "Everything in Layer 8.", "Especially Layer 8.", "Definitions of §8.1.", "a G-torsor from §8.1.",
+        "Uses 8.1.", "Both 8.1 and 9.1.", "the bound [HB, Thm 2] and Layer 8.", "§A and Layer 8.")],
+    *[("F6", "other", s, "8") for s in (
+        "FamRoute §9.1 as well as §8.1.", "FamRoute §9.1 together with §8.1.", "FamRoute §9.1 and also §8.1.",
+        "FamRoute §9.1, then §8.1.", "FamRoute §9.1 / §8.1.", "FamRoute Layer 9 and all of Layer 8.",
+        "FamRoute Layer 9 (the route), and also Layer 8.")],
+    *[("F6", "local", s, "8") for s in ("Alpha §1.2 for the base, Layer 8 for the comparison.",
+                                        "Alpha §1.2 as well as Layer 8.")],
+    *[("F7", "local", s, "8") for s in ("FamRoute Layer 8.", "FamRoute §8.1.", "§8.1 of FamRoute.")],
+    *[("F8", "other", s, "8") for s in (
+        "FamRoute's Layer 8.", "FamRoute, in particular §8.1.", "the FamRoute roadmap, Layer 8.", "FamRoute: §8.1.",
+        "FamRoute (see §8.1).", "FamRoute section 8.1.", "FamRoute.8.1.", "[FamRoute](../FamRoute/README.md) §8.1.",
+        "*FamRoute* §8.1.", "Fam Route, Layer 8.", "Fam Route (§8.1).")],
+    *[("F9", "other", s, "8") for s in (
+        "§8.1 in FamRoute.", "§8.1 of the FamRoute roadmap.", "§8.1 (FamRoute).", "§8.1 of **FamRoute**.",
+        "§8.1 of\nFamRoute.", "layer 8 of FamRoute.", "Section 8.1 of FamRoute.", "§8.1 (the comparison) of FamRoute.",
+        "Alpha §1.2 and §8.1 of **FamRoute**.")],
+    *[("F10", w, s, "8") for w, s in (
+        ("local", "Layers 3—9."), ("local", "Layers 3 to 9."), ("local", "Layers 3 through 9."),
+        ("local", "Layers 3−9."), ("local", "Layer 3–Layer 9."), ("local", "§3.1–§9.1."),
+        ("other", "FamRoute Layer 3–Layer 9."), ("other", "FamRoute Layers 3--9."),
+        ("local", "Layers 9 as well as 8."), ("local", "Layers 9/8."), ("local", "Layers 9 and/or 8."))],
+    *[("F11", w, s, "8") for w, s in (
+        ("local", "B.1 (see Layer 8)."), ("local", "B.1 (layer 8)."), ("local", "B.1 ( Layer 8 )."),
+        ("local", "B.1 (Layer 8: the comparison)."), ("local", "B.1 (Layer 8, in full)."),
+        ("local", "B.1 (§8.1 and\n§9.1)."), ("local", "B.1 (Layers 8/9)."), ("other", "FamRoute (§9.1; §8.1)."),
+        ("other", "FamRoute (layer 8)."), ("other", "FamRoute (8.1)."))],
+    *[("F12", w, s, "8") for w, s in (
+        ("local", "[Layer 8](#layer-8-comparison-with-the-standard-theory)."),
+        ("local", "[§8.1](#81-under-a-numeric-layer)."), ("local", "`Layer 8`."), ("local", "*Layer 8*."),
+        ("other", "FamRoute **§8.1**."), ("other", "FamRoute Layers 9 and\u00a08."),
+        ("other", "Layer 8 of\u00a0FamRoute."), ("other", "FamRoute, “Layer 8: the comparison”."),
+        ("other", 'FamRoute, "Layer 9: the route" and "Layer 8: the comparison".'),
+        ("other", "FamRoute Layer 9 and Layer\n8."), ("other", "FamRoute\nlayer 8."), ("other", "FamRoute\n(§8.1)."),
+        ("other", "Alpha §1.2 and\n**FamRoute** §8.1."), ("local", "Layer 9 and\n**Layer 8** in full."),
+        ("local", "Layers 3, 9 and\n8. Also B.1."))],
+    ("F13", {"Fam/FamRoute": _route_with("## Layer 3: three\n\n*Needs:* Layer 8.\n\n### 3.1 Three one\n\n"
+                                         "### 3.2 Three two\n\n")},
+     "a *Needs:* line under the heading of a layer that has sections", "8"),
+    ("F13", {"Fam/FamOther": "# Roadmap: other\n\n### 1.1 Cites\n\n*Needs:*\n- FamRoute §8.1\n- Alpha §1.2\n"},
+     "a *Needs:* label followed by a bullet list", "8"),
+    ("F13", {"Fam/FamRoute": _route_with("## Layer 3: three\n\n### 3.1 Three one\n\n### Dependencies\n\n"
+                                         "Layer 8 and Alpha §1.2.\n\n")},
+     "a Dependencies subsection naming the roadmap's own Layer 8, for a section without a *Needs:* line", "8"),
+    ("F13", {"Fam/FamOther": "# Roadmap: other\n\n## Layer 1: citing\n\n### 1.1 Cites\n\nText.\n\n"
+                             "### Dependencies and conventions\n\nFamRoute §8.1.\n"},
+     "a subsection headed `Dependencies and conventions`", "8"),
+    *[("F16", w, s, k) for w, s, k in (
+        ("other", "Layers 8 and 9 of FamRoute.", "8"), ("other", "§§8.1 and 9.1 of FamRoute.", "8"),
+        ("other", "8.1 of FamRoute.", "8"), ("other", "§8.1 and §9.1 of FamRoute.", "8"),
+        ("other", "§9.1 of FamRoute and §8.1.", "8"), ("local", "Alpha §1.2, §10.1.", "10"),
+        ("local", "Alpha Layer 1 and Layer A.", "A"), ("local", "Alpha §1.2 and 8.1.", "8"),
+        ("other", "FamRoute §9.1 (§8.1).", "8"), ("other", "FamRoute Layer 9 (Layer 8).", "8"),
+        ("other", "FamRoute Layers 9 (8, 10).", "8"), ("local", "Layer 9 (and Layer 8).", "8"),
+        ("local", "Layer 9 (Alpha §1.2; Layer 8).", "8"), ("local", "B.1 ((Layer 8)).", "8"),
+        ("other", "FamRoute Section 8.1.", "8"), ("local", "Layers A-C.", "A"), ("other", "FamRoute Layers A-C.", "A"),
+        ("other", "FamRoute 9.1, A.1.", "A"))],
+    ("F16", "other", ("FamRoute §9.1, 8.1.", {"Fam/FamOther": "# Roadmap: other\n\n### 1.1 Cites the route\n\n*Needs:* "
+                                             "FamRoute §9.1, 8.1.\n\n### 8.1 Other's own\n"}), "8"),
+    *[("F20", w, s, "A") for w, s in (("local", "§A."), ("other", "FamRoute §C and §A."))],
+]
+# How often, at most, per rule of `COMPOSE_UNREAD`, an excluded layer of FamRoute a kept-out statement names
+# goes unreported (the reader reads it as another roadmap's unit, a name before the list governs it, or the
+# net sees no mention: a lettered id or an integer with no sign of its own, a parenthesis in a parenthesis),
+# and the net reports a layer the structure gives to another roadmap (the id after a name whose roadmap the
+# reader leaves open: `Alpha 3.1, 2.1`, `Alpha §2.1 in Lemma A and §3.1`): (missed, alarms)
+NET_UNREAD_BOUNDS = collections.defaultdict(lambda: (0, 0), {
+    "unread form under a cue": (628, 253), "cue across a distractor": (454, 1477), "local after front": (2047, 0),
+    "unqualified after behind": (182, 0), "behind after local": (34, 0), "own id continuing a citation": (30, 34),
+    "plural list continued in a parenthesis": (22, 0), "unnamed member after a distractor": (17, 313),
+    "citation continued in a parenthesis": (8, 0), "parenthesis in a parenthesis": (2, 0)})
+# The ones no reader or net reports, and why: the excluded unit is read as another roadmap's
+BYPASS_UNREPORTED = {
+    ("F9", "Alpha §1.2 and §8.1 in FamRoute."):
+        "the reader reads §8.1 as Alpha's, which has a §8.1; the net takes the reader's reading of another "
+        "roadmap's unit, and the name Alpha before the list governs it",
+}
 
 
 def excluded_error(citer: str, ref: str, layer: str) -> str:
@@ -2118,22 +2343,54 @@ Gamma §2.1.
 
     def test_composed_statements_read_as_they_mean(self) -> None:
         # every statement of `compose_cases`, all in one tree, read in process: the citer's needs and the
-        # excluded layers it is reported for are what the statement means; a few dozen of them, one tree each,
-        # through the script as CI runs it: the exit status, the report and the needs alike
-        cases, kept_out = compose_cases()
+        # excluded layers it is reported for are what the statement means, and the net reports no layer the
+        # statement does not name. With the statements `COMPOSE_UNREAD` keeps out: an excluded layer of FamRoute
+        # a statement names (`compose_named`) is reported, by the reader or by the net, or set aside by a cue
+        # the reader reads; where not (the reader reads it as another roadmap's unit, a name before the list
+        # governs it, or it is no mention: `NET_UNREAD_BOUNDS`), or where the net reports a layer the
+        # structure gives to another roadmap (an id whose roadmap the reader leaves open), no more often than
+        # counted there. A few dozen, one tree each, through the script as CI runs it: the exit status, the
+        # report and the needs alike
+        cases, kept_out, unread = compose_cases()
         assert len(cases) > 10000 and set(kept_out) <= set(COMPOSE_UNREAD), (len(cases), kept_out)
-        generator, read = load_generator(), {}
-        for n in range(0, len(cases), 500):                # trees of a few hundred sections read fast
-            compose_tree(self.root / f"composed{n}", cases[n:n + 500])
-            read.update(compose_read(self.root / f"composed{n}", cases[n:n + 500], generator))
-        wrong = [(c["home"], c["text"], c["meaning"], read[c["citer"]]) for c in cases
-                 if read[c["citer"]] != c["meaning"]]
+        generator, read, everything = load_generator(), {}, cases + unread
+        for n in range(0, len(everything), 500):          # trees of a few hundred sections read fast
+            compose_tree(self.root / f"composed{n}", everything[n:n + 500])
+            read.update(compose_read(self.root / f"composed{n}", everything[n:n + 500], generator))
+            shutil.rmtree(self.root / f"composed{n}")
+        wrong = [(c["home"], c["text"], c["meaning"], read[c["citer"]][:2]) for c in cases
+                 if read[c["citer"]][:2] != c["meaning"]]
         assert not wrong, (len(wrong), wrong[:20])
+        missed, alarms, counts = collections.Counter(), collections.Counter(), collections.Counter()
+        examples = collections.defaultdict(list)
+        for c in everything:
+            rule = c.get("rule", "read as meant")
+            _needs, excluded, net, aside = read[c["citer"]]
+            named = compose_named(c["home"], c["members"])
+            counts[rule, "statements"] += 1
+            counts[rule, "named"] += bool(named)
+            counts[rule, "by the net"] += bool(named & net)
+            if named - excluded - net - aside:
+                missed[rule] += 1
+                examples[rule, "missed"].append((c["home"], c["text"], named - excluded - net - aside))
+            if net - named:
+                alarms[rule] += 1
+                examples[rule, "alarm"].append((c["home"], c["text"], net - named))
+        print(f"\n{'statements':>10} {'named':>7} {'by net':>7} {'missed':>7} {'alarms':>7}  rule", file=sys.stderr)
+        for rule in sorted({r for r, _ in counts}, key=lambda r: -counts[r, "statements"]):
+            print(f"{counts[rule, 'statements']:>10} {counts[rule, 'named']:>7} {counts[rule, 'by the net']:>7} "
+                  f"{missed[rule]:>7} {alarms[rule]:>7}  {rule}", file=sys.stderr)
+        assert not missed["read as meant"] and not alarms["read as meant"], examples
+        over = {rule: (missed[rule], alarms[rule]) for rule in set(missed) | set(alarms)
+                if rule != "read as meant" and (missed[rule] > NET_UNREAD_BOUNDS[rule][0]
+                                                or alarms[rule] > NET_UNREAD_BOUNDS[rule][1])}
+        assert not over, (over, {k: v[:5] for k, v in examples.items() if k[0] in over})
         picks = [lambda c: c["paren"] == "whole" and c["home"] == "FamRoute" and " or " in c["text"],
                  lambda c: [m[2] for m in c["members"]] == ["front", "behind"],
                  lambda c: c["paren"] == "tail" and c["home"] == "FamOther",
                  lambda c: c["cue"] in ("negation after", "consumer after"),
-                 lambda c: any("range" in m[0] for m in c["members"]) and c["cue"] != "no cue"]
+                 lambda c: any("range" in m[0] for m in c["members"]) and c["cue"] != "no cue",
+                 lambda c: bool(read[c["citer"]][2])]
         sample = [c for pick in picks for c in [c for c in cases if pick(c)][:4]] + cases[::len(cases) // 16][:16]
 
         def run(n_case):
@@ -2142,13 +2399,133 @@ Gamma §2.1.
             compose_tree(one, [case])
             code, output = self.run_script("--fix", root=one)
             needs = {tuple(slug.split(".", 1)) for slug in self.items_of(one)[case["citer"]]["needs"]}
-            return case, code, needs, {layer for _unit, layer in ERROR_LINE.findall(output)}
+            net = {(m.group(3) or m.group(4)).split(".")[0] for m in NET_REPORT.finditer(output)}
+            return case, code, needs, {layer for _unit, layer in ERROR_LINE.findall(output)}, net
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=min(16, os.cpu_count() or 4)) as pool:
-            for case, code, needs, layers in pool.map(run, enumerate(sample)):
+            for case, code, needs, layers, net in pool.map(run, enumerate(sample)):
                 meant_needs, meant_excluded = case["meaning"]
-                assert (code, needs, layers) == (int(bool(meant_excluded)), meant_needs, meant_excluded), \
-                    (case["home"], case["text"], code, needs, layers)
+                assert (code, needs, layers, net) == (int(bool(meant_excluded or net)), meant_needs, meant_excluded,
+                                                      read[case["citer"]][2]), \
+                    (case["home"], case["text"], code, needs, layers, net)
+
+    def test_every_unread_form_of_the_review_is_reported(self) -> None:
+        # each sentence of `BYPASS_FINDINGS` names an excluded unit in a form the reader once read not at all:
+        # the reader reports it, or the net does; each in `BYPASS_UNREPORTED` neither, for the reason given
+        generator, unreported = load_generator(), []
+
+        def reported(n, finding, where, what, layer):
+            if isinstance(where, dict):
+                family = adversarial_family(**where)
+            elif isinstance(what, tuple):
+                family = adversarial_family(**what[1])
+            else:
+                family = adversarial_family(what) if where == "local" else adversarial_family(other=what)
+            root = self.root / f"bypass{n}"
+            self.tree(root, family, EXCLUDING)
+            goal = generator.Goal(generator.Tree(root), root / "umbrellas" / "GRH.toml",
+                                  generator.load_config(root / "umbrellas" / "GRH.toml"))
+            net = re.compile(rf"names FamRoute (?:Layer {re.escape(layer)},|§{re.escape(layer)}\.)")
+            return any(f", in FamRoute Layer {layer} (" in e for e in goal.excluded_problems()) or any(
+                net.search(u) for u in goal.unread)
+
+        for n, (finding, where, what, layer) in enumerate(BYPASS_FINDINGS):
+            if not reported(n, finding, where, what, layer):
+                unreported.append((finding, what))
+        assert not unreported, unreported
+        for n, (finding, sentence) in enumerate(BYPASS_UNREPORTED):
+            assert not reported(f"kept{n}", finding, "other", sentence, "8"), (finding, sentence)
+        # as CI runs it: `--fix` writes the files and exits 1, the check exits 1, `--stats` counts the error
+        for n, (where, sentence) in enumerate((("local", "the L-functions of Layer 8."),
+                                               ("other", "FamRoute's Layer 8."), ("local", "Layers 3 to 9."),
+                                               ("local", "Alpha §1.2, §10.1."))):
+            root = self.root / f"bypass-cli{n}"
+            self.tree(root, adversarial_family(sentence) if where == "local" else adversarial_family(other=sentence),
+                      EXCLUDING)
+            code, output = self.run_script("--fix", root=root)
+            assert code == 1 and "wrote umbrellas/GRH-targets.md" in output and \
+                "in a form that is not read" in output, (sentence, output)
+            code, check = self.run_script(root=root)
+            assert code == 1 and "in a form the generator does not read" in check and "out of sync" not in check, \
+                (sentence, check)
+            code, stats = self.run_script("--stats", root=root)
+            assert code == 0 and "in a form that is not read (errors): 1" in stats, (sentence, stats)
+
+    def test_the_review_regressions_read_as_main_does(self) -> None:
+        # forms once read worse than before (F1, F2, F4) and a crash (F18): a parenthesis of a number and a capital
+        # stays an aside (`(1-T)`); after `Layer k or` an id with a dot opens a list of sections, whose range
+        # lists its inside; a capitalised word after a spaced dash or a comma, or a parenthesis of numbers
+        # joined by `or`, is no lettered layer (`Layer 9 – A priori`), while a lettered layer closing a list
+        # with `and` is one (`Layers B and A supply`); a superscript in an id breaks nothing
+        three = adversarial_family()["Fam/FamRoute"].replace("### 3.2 Three two\n",
+                                                             "### 3.2 Three two\n\n### 3.3 Three three\n")
+        cases = [("local", "the factor det(1-T) from §3.1 and Layer 9.", ["FamRoute.3.1", "FamRoute.9.1"], []),
+                 ("local", "the projector (1-P) and §3.2.", ["FamRoute.3.2"], []),
+                 ("local", "Layer 9 or 3.1–3.3.", ["FamRoute.3.1", "FamRoute.3.2", "FamRoute.3.3", "FamRoute.9.1"], []),
+                 ("local", "Layer 1 or 3.1–9.1.", ["FamRoute.1.1", "FamRoute.1.10", "FamRoute.3.1", "FamRoute.3.2",
+                                                   "FamRoute.3.3", "FamRoute.9.1"], ["8"]),
+                 ("other", "FamRoute Layer 9 – A priori bounds.", ["FamRoute.9.1"], []),
+                 ("local", "Layer 9 PD duality.", ["FamRoute.9.1"], []),
+                 ("other", "FamRoute Layers 3 and 9, PD spaces.",
+                  ["FamRoute.3.1", "FamRoute.3.2", "FamRoute.3.3", "FamRoute.9.1"], []),
+                 ("local", "the base (Layer 9, A) and Layer 3.", ["FamRoute.3.1", "FamRoute.3.2", "FamRoute.3.3"], []),
+                 ("local", "§9.1 (1 or 8).", ["FamRoute.9.1"], []),
+                 ("other", "FamRoute Layers B and A supply the base.", [], ["A"])]
+        for n, (where, sentence, needs, layers) in enumerate(cases):
+            root = self.root / f"review{n}"
+            route = three.replace("*Needs:* B.1.\n", f"*Needs:* {sentence}\n", 1) if where == "local" else three
+            family = adversarial_family(**{"Fam/FamRoute": route}, **({} if where == "local" else {"other": sentence}))
+            self.tree(root, family, EXCLUDING)
+            code, output = self.run_script("--fix", root=root)
+            citer = "FamRoute.B.2" if where == "local" else "FamOther.1.1"
+            got = (code, sorted(self.items_of(root)[citer]["needs"]),
+                   sorted({k for _u, k in ERROR_LINE.findall(output)}))
+            assert got == (int(bool(layers)), needs, layers), (sentence, got, output)
+        root = self.root / "superscript"
+        self.tree(root, adversarial_family("§8.1²3."), EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert "Traceback" not in output and "names FamRoute §8.1, which" in output, output
+
+    def test_the_net_reports_nothing_the_reader_accounts_for(self) -> None:
+        # no report where no unit outside the goal is named, or where the reader reads the name: another
+        # roadmap's §8.1 in a statement that does not name FamRoute, or does but names Alpha's §8.1 too; a
+        # statement inside the excluded layer; running text, the label named in it included; a reference a
+        # cue the reader reads sets aside; integers in prose
+        inside = adversarial_family()["Fam/FamRoute"].replace(
+            "### 8.2 Second under it\n", "### 8.2 Second under it\n\n*Needs:* 8.1, Layer 10 and FamRoute §A.1.\n")
+        prose = ("B.1.\n\nIn standard terms, Layer 8 is the comparison, §8.1 its first step and 10.1 its last. The "
+                 "*Needs:* lines here name the route; Layer 8 is not part of it.")
+        cases = [("another roadmap's §8.1", adversarial_family(other="Alpha §8.1."), ["FamRoute.B.1"], ["Alpha.8.1"]),
+                 ("FamRoute and Alpha's §8.1", adversarial_family(other="FamRoute §9.1 and Alpha §8.1."),
+                  ["FamRoute.B.1"], ["Alpha.8.1", "FamRoute.9.1"]),
+                 ("inside the excluded layer", adversarial_family(**{"Fam/FamRoute": inside}), ["FamRoute.B.1"],
+                  ["Alpha.1.2"]),
+                 ("running text", adversarial_family(prose), ["FamRoute.B.1"], ["Alpha.1.2"]),
+                 ("a cue the reader reads", adversarial_family("B.1; no Layer 8 input; §9.1, not §8.1."),
+                  ["FamRoute.9.1", "FamRoute.B.1"], ["Alpha.1.2"]),
+                 ("integers in prose", adversarial_family("B.1 (in 8 steps) and Layer 9, for 8 of the 10 cases."),
+                  ["FamRoute.9.1", "FamRoute.B.1"], ["Alpha.1.2"])]
+        for n, (name, family, local, other) in enumerate(cases):
+            root = self.root / f"quiet{n}"
+            self.tree(root, family, EXCLUDING)
+            code, output = self.run_script("--fix", root=root)
+            assert code == 0 and "error" not in output, (name, output)
+            items = self.items_of(root)
+            assert (sorted(items["FamRoute.B.2"]["needs"]), sorted(items["FamOther.1.1"]["needs"])) == (local, other), \
+                (name, items["FamRoute.B.2"], items["FamOther.1.1"])
+            code, stats = self.run_script("--stats", root=root)
+            assert "in a form that is not read (errors): 0" in stats, (name, stats)
+
+    def test_a_title_that_matches_no_heading_is_named(self) -> None:
+        # an `exclude_layers` title that no layer heading has excludes nothing and is no error; `--stats` names it
+        root = self.root / "unmatched"
+        self.tree(root, adversarial_family(), UMBRELLA + 'exclude_layers = ["Comparison with the standard theory", '
+                                                         '"comparison with the standard theory"]\n')
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0 and "error" not in output, output
+        code, stats = self.run_script("--stats", root=root)
+        assert "exclude_layers titles that match no layer heading: 1; 'comparison with the standard theory'" in stats, \
+            stats
 
     def test_a_parenthesised_list_reads_as_the_list(self) -> None:
         # a parenthesis of ids joined by `or`, `, or` or `, and` is read as the list it holds: `(Layers 8 or 9)` on
