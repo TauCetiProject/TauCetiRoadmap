@@ -19,7 +19,7 @@ method of lines that is not tied to periodic grids, together with its tools from
 - the Courant–Friedrichs–Lewy condition as a necessary condition for convergence of any local
   scheme, linear or not;
 - positivity of backward Euler and of explicit and diagonally implicit Shu–Osher forms, and
-  strong stability preservation for convex functionals;
+  strong stability preservation for convex functionals with time-dependent fields;
 - the Barles–Souganidis theorem: monotone, stable and consistent schemes, Lipschitz in the value at
   the point, converge to the viscosity solution of a degenerate elliptic equation that satisfies
   comparison.
@@ -32,7 +32,7 @@ and adaptations carry a proof route.
 
 It rests on Mathlib's operator norms, spectra, singular values, Hermitian eigenvalues, the
 continuous functional calculus, the exponential of a Banach algebra, `ℓ^p` spaces and Taylor's
-theorem, and on Tau Ceti's condition number and the semigroup of a bounded generator.
+theorem, and on Tau Ceti's condition number.
 LaxEquivalenceAndFiniteDifferenceSchemes owns the Lax equivalence theorem, the symbol of a stencil
 and the von Neumann criterion on periodic grids, which this roadmap extends to `ℓ²(ℤ)`, normal
 matrices and Dirichlet problems; RegularSplittingsAndMMatrices supplies the Neumann series
@@ -42,6 +42,8 @@ theorem; [OneStepMethodsForODEs](../OneStepMethodsForODEs/README.md) supplies th
 function of a Runge–Kutta method, which the θ-method and the Shu–Osher forms instantiate; and
 [HamiltonJacobiAndConservationLaws](../HamiltonJacobiAndConservationLaws/README.md) owns the
 first-order viscosity theory, of which Layer 8 is the second-order, scheme-oriented counterpart.
+NonlinearStabilityOfTimeSteppingSchemes owns the Shu–Osher theorem for autonomous fields, which
+Layer 7 extends to fields that depend on time and to forward Euler hypotheses without a step bound.
 
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry
 a Lean name, each with every conclusion the README attaches to it, and the definitions those
@@ -57,9 +59,8 @@ home chosen by LaxEquivalenceAndFiniteDifferenceSchemes) for Layers 1 and 5–7,
 Layer 1 is matrix algebra and elementary analysis on grids and uses no other layer. Layers 2, 3
 and 4 are operator theory on a finite-dimensional complex normed space and are independent of each
 other, except that §3.1 uses the resolvent description of §2.1 for its Checks. Layer 5 uses the
-logarithmic norm of Layer 4 for its semi-discrete headline and the matrices of §1.1 for the
-θ-method. Layer 6 stands alone. Layer 7 is order theory on `ι → ℝ` and convexity, and uses no
-other layer. Layer 8 stands alone.
+matrices of §1.1 for the θ-method (§5.3) and no other layer. Layer 6 stands alone. Layer 7 is
+order theory on `ι → ℝ` and convexity, and uses no other layer. Layer 8 stands alone.
 
 The dependencies inside the layers: §1.2 uses §1.1; §1.3 uses §1.2 for the five-point matrix;
 §1.5 uses §1.4; §2.2 and §2.3 use §2.1; §3.3 uses §3.1 and §3.2; §3.4 uses §3.2; §4.2 and §4.3
@@ -110,8 +111,9 @@ The following conventions are owned here:
 - **Semigroups.** The semigroup of a bounded generator is Tau Ceti's
   `TauCeti.Semigroups.StronglyContinuousSemigroup.ofBounded`, whose operator at time `t` is
   `NormedSpace.exp (t • A)` (`TauCeti.Semigroups.StronglyContinuousSemigroup.ofBounded_apply`).
-  The statements here use `NormedSpace.exp` directly, since their operators are complex-linear;
-  the family's statements about semigroups of unbounded generators use
+  The statements here use `NormedSpace.exp` directly, since their operators are complex-linear,
+  and no target of this roadmap consumes the semigroup; the bullet fixes the carrier for the
+  family's statements about semigroups of unbounded generators, which use
   `TauCeti.Semigroups.StronglyContinuousSemigroup`.
 - **Smooth functions.** Smooth means `ContDiff ℝ ∞`. Mathlib's `ContDiff ℝ ⊤` means
   analytic and is not used for test functions.
@@ -165,8 +167,10 @@ points of the unit square with `h = 1/N` and zero boundary values,
 - `κ = 3, 5.828, 13.93` for `N = 3, 4, 6`, equal to `cot²(π/6)`, `cot²(π/8)`, `cot²(π/12)`
   (computed); the grid sines are orthonormal for `N = 3, 4, 7` (computed).
 - Negative control: without the factor `2h` the grid sines have squared norm `(N/2)²`, not `1`.
-- `N = 1`: there are no interior points, and the matrix is empty; its condition number is `0`,
-  which is why the headline assumes `N ≥ 2`.
+- `N = 1`: there are no interior points, and the matrix is empty. It is positive definite, and
+  its norm `0` and condition number `0` agree with `8 cos²(π/2) = 0` and `cot²(π/2) = 0`, but
+  the norm of its inverse is `0`, not `h²/(8 sin²(π/2)) = 1/8`; that clause is why the headline
+  assumes `N ≥ 2`.
 
 ### 1.3 M-matrices from irreducible diagonal dominance
 
@@ -258,9 +262,11 @@ value theorem; for the maximum principle only finite sums over the grid.
 - The barrier: `−Δ_h φ = 1` holds exactly at every interior point for `N = 3, 4, 7`, and
   `max φ = φ(1/2, 1/2) = 1/8` (computed).
 - Negative control: [Is, Theorem 8.2, p. 154] states an `O(h²)` bound for the error in the
-  unscaled Euclidean norm on `ℝ^((N−1)²)`. That statement is not correct as written: the error
-  vector has `(N − 1)²` entries of size about `h²`, so its unscaled norm is of order `h`. The
-  headline uses the norm scaled by `h`, for which the bound holds.
+  unscaled Euclidean norm on `ℝ^((N−1)²)` (the norm of its §A.1.3.3). That statement is not
+  correct as written: the error vector has `(N − 1)²` entries of size about `h²`, so its unscaled
+  norm is of order `h`; the proof (p. 155) bounds the norm of the defect vector by `O(h⁴)`,
+  which holds for each of its `(N − 1)²` entries but not for its norm. The headline uses the norm
+  scaled by `h`, for which the bound holds.
 
 ## Layer 2: pseudospectra
 
@@ -533,7 +539,7 @@ matrix `A + Aᴴ` are Mathlib's `Matrix.IsHermitian.eigenvalues₀` (the family'
   (`CFC.complex_exp_eq_normedSpace_exp`), and `norm_cfc_le` bounds its norm by
   `max |e^{tλ}| = e^{t max Re λ}` over the spectrum.
 
-*Needs:* 1.1; Mathlib `IsStarNormal.spectralRadius_eq_nnnorm`, `norm_cfc_le`,
+*Needs:* Mathlib `IsStarNormal.spectralRadius_eq_nnnorm`, `norm_cfc_le`,
 `CFC.complex_exp_eq_normedSpace_exp`, `spectrum.map_polynomial_aeval`.
 
 **Checks.**
@@ -633,8 +639,8 @@ within distance `r` of `i`; no linearity is assumed.
 
 ## Layer 7: positivity and strong stability preserving time stepping
 
-The forward Euler hypothesis throughout: `v + τF(t, v) ≥ 0` for `t ≥ 0`, `v ≥ 0` and
-`0 ≤ ατ ≤ 1` [HV, (7.14), p. 123]. The solvability hypothesis for implicit stages: for `v ≥ 0`,
+The forward Euler hypothesis throughout: `v + τF(t, v) ≥ 0` for `t ≥ 0`, `v ≥ 0`, `τ ≥ 0` and
+`ατ ≤ 1` [HV, (7.14), p. 123]. The solvability hypothesis for implicit stages: for `v ≥ 0`,
 `G t τ v` solves `u = v + τF(t, u)` and is continuous in `(τ, v)`; for the stages of 7.2 it is
 moreover the only solution [HV, (7.15), p. 123]. The source's `α > 0` is not needed anywhere: for
 `α ≤ 0` the hypothesis holds for every step `τ ≥ 0`, which forces `F(t, v) ≥ 0` for `v ≥ 0`.
@@ -665,17 +671,29 @@ with `∑_{j<i} p_ij = 1` and nonnegative coefficients [HV, (4.9), p. 189].
   explicit part is nonnegative as above, and by uniqueness the stage is the backward Euler step
   of 7.1 from it with step `τ q_i`.
 
+The coefficients correspond to those of the Shu–Osher forms of
+NonlinearStabilityOfTimeSteppingSchemes §3.1 as follows: its stage `i + 1` is the stage `i + 1`
+here, its `α i j` and `β i j` are `p_(i+1) j` and `q_(i+1) j`, its step `h` is `τ`, its forward
+Euler step is `1/α` (for `α > 0`), and its coefficient `r` may be taken to be `ατ`, so that its
+condition `r β i j ≤ α i j` with `h ≤ r/α` is `ατ q_ij ≤ p_ij`.
+
 *Needs:* 7.1; Mathlib `Finset.sum_nonneg`, induction on `Fin (s + 1)`.
 
 ### 7.3 Convex functionals
 
-- **Strong stability preservation** (`shuOsher_explicit_le`): if forward Euler steps do not
-  increase a convex `Φ` for `0 ≤ ατ ≤ 1`, the stages of an explicit Shu–Osher form with
-  `ατ q_ij ≤ p_ij` satisfy `Φ(vᵢ) ≤ Φ(v₀)` [GST; LV, (10.17)–(10.18), p. 195, for two stages and
-  total variation]. Route: as in 7.2 with Jensen's inequality in place of positivity, by strong
-  induction on `i`; here `∑_{j<i} p_ij = 1` is used. For `α ≤ 0` each `τ q_ij F(v_j)` with
-  `p_ij = 0` is a direction along which `Φ` does not increase from v_j, hence from every point
-  (`Φ` is convex and finite), and the convex combination of the other terms is treated as before.
+- **Strong stability preservation for time-dependent fields** (`shuOsher_explicit_le`): if
+  forward Euler steps do not increase a convex `Φ` for `t ≥ 0`, `τ ≥ 0` and `ατ ≤ 1`, the stages
+  of an explicit Shu–Osher form with `ατ q_ij ≤ p_ij`, the field evaluated at the stage times
+  `t + c_j τ`, satisfy `Φ(vᵢ) ≤ Φ(v₀)` [GST, §2.2, (2.9) and Lemma 2.1, p. 92, for a norm and an
+  autonomous field; LV, (10.17)–(10.18), p. 195, for two stages and total variation]. For an
+  autonomous field and `α > 0` this is the Shu–Osher theorem of
+  NonlinearStabilityOfTimeSteppingSchemes §3.1, which owns that case, under the correspondence of
+  7.2; the targets here are the dependence on time and the case `α ≤ 0`, in which a term with
+  `p_ij = 0 < q_ij` is admitted. Route: as in 7.2 with Jensen's inequality in place of
+  positivity, by strong induction on `i`; here `∑_{j<i} p_ij = 1` is used. For `α ≤ 0` each
+  `τ q_ij F(v_j)` with `p_ij = 0` is a direction along which `Φ` does not increase from v_j,
+  hence from every point (`Φ` is convex and finite), and the convex combination of the other
+  terms is treated as before.
 
 *Needs:* 7.2; Mathlib `ConvexOn.map_sum_le` (Jensen's inequality).
 
@@ -689,6 +707,9 @@ with `∑_{j<i} p_ij = 1` and nonnegative coefficients [HV, (4.9), p. 189].
 - Negative control (`p_ij = 0`): a stage `v₂ = v₁ + τF(v₀)` has `p₂₀ = 0 < ατ q₂₀` for every
   `τ > 0` and is excluded, as it must be: for `F(v) = −αv`, `v₀ = 1` and `ατ = 1` the first stage is
   `v₁ = 0` and then `v₂ = −1`.
+- `α = 0`, where `p₂₀ = 0 < q₂₀` is admitted: on `ℝ` with `F = −1` and `Φ(v) = v` every forward
+  Euler step decreases `Φ`, and the stages `v₁ = v₀ + τF(v₀)`, `v₂ = v₁ + τF(v₀)` have
+  `Φ(v₂) = v₀ − 2τ ≤ Φ(v₀)` for every `τ ≥ 0`.
 - The total variation `Φ(u) = ∑ |u_{j+1} − u_j|` is convex, and the two-stage scheme of LeVeque is
   SSPRK2.
 
@@ -803,14 +824,15 @@ targets of the layers above. It owns pseudospectra, Kreiss constants and the Kre
 theorem, logarithmic norms, the stability of normal step matrices, von Neumann's criterion on
 `ℓ²(ℤ)`, the θ-method with Dirichlet boundary conditions, the discrete Laplacian with its M-matrix
 property and the convergence of the five-point scheme, the CFL condition, positivity and strong
-stability preservation of Shu–Osher forms, and the Barles–Souganidis theorem.
+stability preservation of Shu–Osher forms for time-dependent fields and for `α ≤ 0`, and the
+Barles–Souganidis theorem.
 
 Inputs, not restated:
 - Mathlib: operator norms, `spectrum` and its compactness, `spectralRadius`,
   `LinearMap.singularValues`, Hermitian eigenvalues, the continuous functional calculus of normal
   matrices, `NormedSpace.exp`, `Memℓp`, the Fourier basis, Taylor's theorem, the maximum modulus
   principle, `Filter.limsup`, `IsLocalMaxOn`.
-- Tau Ceti: `TauCeti.conditionNumber` and the semigroup of a bounded generator.
+- Tau Ceti: `TauCeti.conditionNumber`.
 - LaxEquivalenceAndFiniteDifferenceSchemes: the Lax equivalence theorem (Layer 1), the
   stencil symbol (§2.1, copied verbatim), the norm of powers on periodic grids (§2.2), the periodic
   von Neumann criterion (§2.3), the periodic weighted heat scheme (§2.4) and the three transport
@@ -842,7 +864,11 @@ Left to other roadmaps or outside the family:
   Lax–Friedrichs scheme under the CFL condition (FiniteVolumeSchemesAndHyperbolicSystems,
   Layer 3); Layer 7 supplies the time stepping that keeps such semi-discrete properties;
 - first-order viscosity solutions, their stability and half-relaxed limits
-  ([HamiltonJacobiAndConservationLaws](../HamiltonJacobiAndConservationLaws/README.md) Layer 4).
+  ([HamiltonJacobiAndConservationLaws](../HamiltonJacobiAndConservationLaws/README.md) Layer 4);
+- Shu–Osher forms as a structure, their coefficient and the Shu–Osher theorem for autonomous
+  fields (NonlinearStabilityOfTimeSteppingSchemes §3.1), with the barrier on the coefficient
+  (§3.2); §7.3 here is the extension to time-dependent fields and to `α ≤ 0`, proved by the same
+  convex decomposition and not consuming §3.1.
 
 ## Exact supplier contracts
 
@@ -866,7 +892,8 @@ Left to other roadmaps or outside the family:
 
 - `TauCeti.conditionNumber` (`0` at non-units).
 - `TauCeti.Semigroups.StronglyContinuousSemigroup.ofBounded` and
-  `TauCeti.Semigroups.StronglyContinuousSemigroup.ofBounded_apply`.
+  `TauCeti.Semigroups.StronglyContinuousSemigroup.ofBounded_apply`, for the convention on
+  semigroups only; no target consumes them.
 
 ### From LaxEquivalenceAndFiniteDifferenceSchemes
 
@@ -911,7 +938,8 @@ under this roadmap.
   Kreiss's theorem for families of amplification matrices.
 - **Rates of convergence for monotone schemes**: the Krylov and Barles–Jakobsen error estimates for
   Hamilton–Jacobi–Bellman equations.
-- **SSP optimality**: optimal SSP coefficients and the order barriers of explicit SSP methods.
+- **SSP optimality**: optimal SSP coefficients and order barriers of explicit SSP methods beyond
+  the barrier of NonlinearStabilityOfTimeSteppingSchemes §3.2.
 
 ## Prior formalization
 
@@ -941,7 +969,8 @@ specification.
   Methods*, 2nd ed., Wiley, 2013.
 - [GST] S. Gottlieb, C.-W. Shu and E. Tadmor, *Strong stability-preserving high-order time
   discretization methods*, SIAM Review 43 (2001), 89–112,
-  [doi:10.1137/S003614450036757X](https://doi.org/10.1137/S003614450036757X).
+  [doi:10.1137/S003614450036757X](https://doi.org/10.1137/S003614450036757X); authors' copy
+  <https://www.cfm.brown.edu/people/sg/SSPsiamreview.pdf>.
 - [Ha] W. Hackbusch, *Iterative Solution of Large Sparse Systems of Equations*, 2nd ed., Springer,
   2016.
 - [HV] W. Hundsdorfer and J. Verwer, *Numerical Solution of Time-Dependent

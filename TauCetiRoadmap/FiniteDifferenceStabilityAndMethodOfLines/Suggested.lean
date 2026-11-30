@@ -610,9 +610,11 @@ theorem shuOsher_nonneg [Fintype ι] {s : ℕ} (F : ℝ → (ι → ℝ) → ι 
     ∀ i, 0 ≤ v i := by
   sorry
 
-/-- 7.3 Strong stability preservation for a convex functional: if forward Euler steps do not
-increase a convex `Φ` for `ατ ≤ 1`, the stages of an explicit Shu–Osher form with `ατ q_ij ≤ p_ij`
-do not exceed `Φ (v 0)`. -/
+/-- 7.3 Strong stability preservation for a convex functional and a time-dependent field: if
+forward Euler steps do not increase a convex `Φ` for `τ ≥ 0` and `ατ ≤ 1`, the stages of an
+explicit Shu–Osher form with `ατ q_ij ≤ p_ij` do not exceed `Φ (v 0)`. The autonomous case with
+`α > 0` is the Shu–Osher theorem of NonlinearStabilityOfTimeSteppingSchemes §3.1, which owns it;
+the targets here are the stage times `t + c j * τ` and the case `α ≤ 0`. -/
 theorem shuOsher_explicit_le {V : Type*} [AddCommGroup V] [Module ℝ V] {s : ℕ}
     (F : ℝ → V → V) (Φ : V → ℝ) (hΦ : ConvexOn ℝ univ Φ) {α : ℝ}
     (hF : ∀ t v τ, 0 ≤ t → 0 ≤ τ → α * τ ≤ 1 → Φ (v + τ • F t v) ≤ Φ v)
@@ -713,6 +715,8 @@ theorem tendstoUniformlyOn_of_monotone_stable_consistent (K : Set E) (hK : IsCom
 
 end Viscosity
 
+-- The semigroup of a bounded generator fixes the family's convention (README, Conventions);
+-- no target of this file consumes it.
 #check @TauCeti.Semigroups.StronglyContinuousSemigroup.ofBounded
 #check @TauCeti.Semigroups.StronglyContinuousSemigroup.ofBounded_apply
 #check @TauCeti.conditionNumber
