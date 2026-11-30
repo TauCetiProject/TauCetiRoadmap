@@ -83,8 +83,16 @@ An umbrella `umbrellas/NAME.toml` names the roadmap areas that one goal needs; t
 library worker reads it for `tauceti work --roadmap-only NAME`. Its target list
 `umbrellas/NAME-targets.md` breaks the goal into items, each naming the items it
 needs, for the worker's `--roadmap-targets`. The worker's documentation
-(`docs/umbrellas.md`, `docs/target-lists.md`) defines both formats. Both files
-are generated from the roadmaps' READMEs:
+(`docs/umbrellas.md`, `docs/target-lists.md`) defines both formats. With
+`--roadmap-only NAME` alone the worker draws from the members, and the root's
+area has no `sections`, so all of it is in scope; the work keeps to the items of
+the target list only with the list as well:
+
+    tauceti work --roadmap-only NAME --roadmap-targets umbrellas/NAME-targets.md
+
+This is the invocation that honours `exclude_layers` (below), and the generated
+umbrella file names it in its header. Both files are generated from the
+roadmaps' READMEs:
 
 - The goal is every section of the roadmaps under `TauCetiRoadmap/<root>/`,
   where `root` is set in the umbrella file, and, transitively, everything they
@@ -123,14 +131,21 @@ are generated from the roadmaps' READMEs:
 - An umbrella file may set `exclude_layers`, a list of layer titles, such as
   `exclude_layers = ["Comparison with the standard theory"]`. A layer of a
   roadmap under `TauCetiRoadmap/<root>/` whose heading's title, the text after
-  `Layer k` and the colon, full stop or dash that follows it, equals one of these
-  strings (case counts) is outside the goal: it and every unit in its text are
-  not items, and what they need is not followed, so a section of another roadmap
-  that only they need is not in the goal. A unit of the goal whose statement of
-  dependency names a unit of such a layer is an error: the check fails, and
-  `--fix` and `--stats` name the unit and the reference. A mention of such a
-  section elsewhere in the text, as in a paragraph that relates a result to the
-  standard theory, is not a statement of dependency and is no error.
+  `Layer k` and the colon, full stop or dash that follows it, up to the end of
+  the heading with its final punctuation, equals one of these strings (case
+  counts) is outside the goal: it and every unit in its text are not items, and
+  what they need is not followed, so a section of another roadmap that only they
+  need is not in the goal. Nothing written in the text of such a layer creates a
+  need of a unit of the goal: a section without a `*Needs:*` line does not take
+  the citations of a `### Dependencies` subsection of an excluded layer nested
+  in its own. A unit of the goal whose statement of dependency names a unit of
+  such a layer is an error: the check fails, and so does `--fix`, which writes
+  the files without that need; both, and `--stats`, name the unit and the
+  reference. A mention of such a section elsewhere in the text, as in a
+  paragraph that relates a result to the standard theory, is not a statement of
+  dependency and is no error. The units of such a layer stay in the root's area
+  of the umbrella file, which has no `sections`, so only `--roadmap-targets`
+  keeps the worker out of them.
 - The worker rejects a target list with a cycle. A dependency stated on the
   first sentence of a unit's own `*Needs:*` line outranks the others: inside
   each cycle the generator first keeps, among those stated ones, the
@@ -151,15 +166,19 @@ recorded for it, and `--fix` and `--stats` name it.
 - `python3 .github/scripts/gen_umbrella.py` checks that the committed files equal
   the generator's output and exits non-zero on drift, or when a unit of a goal
   needs a unit of a layer that `exclude_layers` sets outside it.
-- `--fix` writes them.
+- `--fix` writes them. When a unit of a goal needs a unit of an excluded layer
+  it writes them all the same, without that need, and exits non-zero: the files
+  do not state the goal in full and are not to be committed.
 - `--stats` writes nothing and prints counts and problems: ids that resolve in
   no README, dependencies stated and written, dependencies dropped to break
   cycles, the size of each file.
 
 The [`sync-umbrellas`](../workflows/sync-umbrellas.yml) workflow runs `--fix` on
 `main` once a day, and at once when `umbrellas/` or the generator changes there,
-and commits the result as the same app as the dropdown sync (the setup above
-applies). It does not run after every roadmap merge: a push to `main` outside the
+then the check on what it wrote, and commits the result as the same app as the
+dropdown sync (the setup above applies). If either fails, the run fails and
+pushes nothing, so a goal that needs an excluded layer never reaches `main` as
+a target list without that need. It does not run after every roadmap merge: a push to `main` outside the
 merge queue makes the queue rebuild every candidate, and roadmaps merge many times
 a day, so the umbrellas may lag the roadmaps by up to a day. The
 [`umbrellas`](../workflows/umbrellas.yml) workflow checks pull requests that touch

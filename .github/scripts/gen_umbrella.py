@@ -5,7 +5,11 @@ An umbrella `umbrellas/NAME.toml` names the roadmap areas (top-level directories
 `TauCetiRoadmap/`) that one goal needs; the library worker reads it for
 `--roadmap-only NAME`. Its target list `umbrellas/NAME-targets.md` breaks the goal into
 items, one per section or layer of a roadmap, each naming the items it needs; the worker
-reads it for `--roadmap-targets`. The worker's documentation defines both formats.
+reads it for `--roadmap-targets`. The worker's documentation defines both formats. With
+`--roadmap-only NAME` alone the worker draws from the members, and the root's area has no
+`sections`, so all of it is in scope; the work keeps to the items only with the target list,
+`tauceti work --roadmap-only NAME --roadmap-targets umbrellas/NAME-targets.md`, which is the
+invocation that honours `exclude_layers`.
 
 Every `umbrellas/*.toml` with a top-level key `root` is generated. `root` names a
 directory of `TauCetiRoadmap/`; the goal is what the roadmaps under it state, and
@@ -51,12 +55,17 @@ everything that this needs, read from the READMEs:
   and a citation of one needs nothing.
 - An optional key `exclude_layers`, a list of layer titles, sets layers of the root's roadmaps
   outside the goal: a layer under the root whose heading's title, what follows `Layer k` and the
-  colon, full stop or dash after it, equals one of the strings (case counts) is no part of the
-  goal, nor is any unit in its text, and what they need is not followed, so that a unit of another
-  roadmap that only they need is not in the goal either. A unit of the goal that needs one of them
-  is an error: the check fails, and `--fix` and `--stats` name it. Only a statement of dependency
-  creates a need, so a section of such a layer named elsewhere in the text (a paragraph that
-  relates a result to the standard theory) is no error.
+  colon, full stop or dash after it, up to the end of the heading (its final punctuation kept),
+  equals one of the strings (case counts) is no part of the goal, nor is any unit in its text, and
+  what they need is not followed, so that a unit of another roadmap that only they need is not in
+  the goal either. Nothing written in the text of such a layer creates a need of a unit of the
+  goal: a section without a `*Needs:*` line does not take the citations of a `Dependencies`
+  subsection of an excluded layer nested in its own. A unit of the goal that needs one of them is an error: the check fails, and so does `--fix`,
+  which writes the files without that need; both name it, as `--stats` does. Only a statement of
+  dependency creates a need, so a section of such a layer named elsewhere in the text (a paragraph
+  that relates a result to the standard theory) is no error. The units of such a layer are no
+  items of the target list, but they stay in the root's area of the umbrella file, which has no
+  `sections`: only `--roadmap-targets` keeps the worker out of them.
 - An item is named `<Roadmap>.<id>` (`<Roadmap>.Layer<k>` for a layer) from its README
   alone, so that a citation added or removed elsewhere never renames it: by the id its
   heading or label starts with (the other ids of the line, such as `(A1.1)`, are aliases
@@ -89,7 +98,9 @@ ticks items passes. A slug that is no longer an item loses its state, and `--fix
 
     python3 .github/scripts/gen_umbrella.py           # check: exit 1 if a file is stale, or if
                                                       # a goal needs a unit of an excluded layer
-    python3 .github/scripts/gen_umbrella.py --fix     # write the files
+    python3 .github/scripts/gen_umbrella.py --fix     # write the files; exit 1, the files written
+                                                      # all the same, if a goal needs a unit of an
+                                                      # excluded layer
     python3 .github/scripts/gen_umbrella.py --stats   # counts and problems; writes nothing
 
 It reads only this checkout and needs Python 3.11 or later, for `tomllib`.
@@ -1746,7 +1757,8 @@ ITEM_LINE = re.compile(r"^\s*-\s*\[([ xX~])\]\s*(.*?)\s*$")
 ITEM_SLUG = re.compile(r"`([^`]+)`")
 ITEM_CLAUSES = re.compile(r"\(([^()]*)\)\s*$")
 OWN_CLAUSES = ("serves", "needs")        # the clauses the generator writes
-LAYER_TITLE_STRIP = " \t:.—–-"           # what separates a layer's title from its id, and ends it
+# what separates a layer's title from its id: spaces around at most one colon, full stop or dash
+LAYER_TITLE_SEP = re.compile(r"[ \t]*(?:(?:--|[:.—–-])[ \t]*)?")
 
 
 def read_state(path: pathlib.Path) -> dict[str, tuple[str, list[str]]]:
@@ -1812,8 +1824,8 @@ class Goal:
     def find_excluded_layers(self) -> dict[Roadmap, list[tuple[int, int, str, str]]]:
         """For each roadmap of the family, (heading line, last line, id, title) of every layer whose
         heading's title is one of `exclude_layers`: the text after `Layer k` and the colon, full stop
-        or dash after it, compared as written. Its text runs to the next heading of the same or a
-        higher level."""
+        or dash after it, compared as written, its own punctuation at either end included. Its text
+        runs to the next heading of the same or a higher level."""
         titles = set(self.config.get("exclude_layers", ()))
         out: dict[Roadmap, list[tuple[int, int, str, str]]] = {}
         if not titles:
@@ -1827,16 +1839,22 @@ class Goal:
                 m = _id_at_start(label, own[1], True, False) if own and own[0] == "layer" else None
                 if m is None:
                     continue
-                title = label.lstrip()[m.end():].strip(LAYER_TITLE_STRIP)
+                rest = label.lstrip()[m.end():]
+                title = rest[LAYER_TITLE_SEP.match(rest).end():].rstrip()
                 if title not in titles:
                     continue
                 end = next((nxt - 1 for nxt, nl in heads[i + 1:] if nl <= lvl), len(rm.readme.lines))
                 out.setdefault(rm, []).append((no, end, own[1], title))
         return out
 
+    def excluded_line(self, rm: Roadmap, line: int) -> bool:
+        """Whether a line of the README of `rm` lies in the text of a layer that `exclude_layers` sets
+        outside the goal."""
+        return any(a <= line <= b for a, b, _i, _t in self.excluded_spans.get(rm, ()))
+
     def excluded(self, u: Unit) -> bool:
         """Whether the unit lies in the text of a layer that `exclude_layers` sets outside the goal."""
-        return any(a <= u.line <= b for a, b, _i, _t in self.excluded_spans.get(u.roadmap, ()))
+        return self.excluded_line(u.roadmap, u.line)
 
     def excluded_layer_of(self, u: Unit) -> tuple[int, int, str, str]:
         return next(s for s in self.excluded_spans[u.roadmap] if s[0] <= u.line <= s[1])
@@ -1868,12 +1886,16 @@ class Goal:
                         citations_only: bool = False) -> list[tuple[int, Ref]]:
             """(rank, ref) of the references of one statement whose clauses are not set aside:
             rank 1 for the first sentence of a `*Needs:*` or `*Prerequisites:*` line, which states
-            the needs (`first_ranked`), rank 2 for the rest."""
+            the needs (`first_ranked`), rank 2 for the rest. Only units of the goal are read, so a
+            reference written in the text of a layer outside it (a `Dependencies` subsection of an
+            excluded layer nested in the unit's layer) is theirs, and creates no need."""
             out = []
             for clause in rm.statements[(source, a)]:
                 rank = 1 if first_ranked and clause.sentence == 0 else 2
                 for r in refs_in(rm, clause.start, clause.end):
                     if citations_only and not r.citation:
+                        continue
+                    if self.excluded_line(rm, bisect.bisect_right(rm.readme.starts, r.pos)):
                         continue
                     if r.pos in clause.aside:
                         rule, cue = clause.aside[r.pos]
@@ -1886,10 +1908,12 @@ class Goal:
 
         def stated(u: Unit) -> list[tuple[int, Ref]]:
             """What a section needs: the references on its own `*Needs:*` and `*Prerequisites:*`
-            lines; without one, the citations in the `Dependencies` subsection of its layer."""
+            lines; without one, the citations in the `Dependencies` subsections of its layer, but
+            not in the text of a layer nested in it that is outside the goal."""
             rm = u.roadmap
             tree.refs(rm)
-            own = [a for no, a, b in rm.needs if (rm.owner[no] is u if u.structural else u.line <= no <= u.end)]
+            own = [a for no, a, b in rm.needs if (rm.owner[no] is u if u.structural else u.line <= no <= u.end)
+                   and not self.excluded_line(rm, no)]
             if own:
                 return [x for a in own for x in clause_refs(rm, "*Needs:*", a, True)]
             self.without_needs[rm.name] += 1
@@ -2181,7 +2205,9 @@ class Goal:
             "`description`, `goal` and `root`"
         header = [
             f"The umbrella {stem}, for `tauceti work --roadmap-only {stem}`: the roadmap areas that the "
-            f"roadmaps under {ROADMAP_DIR}/{root}/ need.",
+            f"roadmaps under {ROADMAP_DIR}/{root}/ need. To keep the work to the items of the target list, "
+            f"give the worker that list as well:",
+            [f"  tauceti work --roadmap-only {stem} --roadmap-targets {UMBRELLA_DIR}/{self.targets_name}"],
             f"Generated by {SCRIPT} from the roadmaps' READMEs; do not edit it by hand. Only {by_hand} are "
             f"written by hand: the generator reads them and keeps them as they are. "
             f"It is regenerated once a day, and at once when the umbrella's own files or the generator change.",
@@ -2197,12 +2223,16 @@ class Goal:
                f"needs one of them is an error of the check." if excluding else ""),
             "`sections` lists the units of a member that the goal needs, in README order, with "
             "the roadmap's name in front in an area of several roadmaps. The root's area has no `sections`: "
-            "all of it is in scope. `targets` is the target list that orders the work, item by item.",
+            + ("with `--roadmap-only` alone all of it is in scope, the layers that `exclude_layers` sets "
+               "outside the goal included, though their units are no items of the target list. "
+               if excluding else "all of it is in scope. ")
+            + "`targets` is the target list that orders the work, item by item.",
         ]
         out = []
         for i, p in enumerate(header):
-            out += (["#"] if i else []) + textwrap.wrap(p, WRAP - 2, initial_indent="# ", subsequent_indent="# ",
-                                                        break_long_words=False, break_on_hyphens=False)
+            out += (["#"] if i else []) + (["# " + line for line in p] if isinstance(p, list) else
+                                           textwrap.wrap(p, WRAP - 2, initial_indent="# ", subsequent_indent="# ",
+                                                         break_long_words=False, break_on_hyphens=False))
         out.append("")
         for key in ("description", "goal"):
             if key in self.config:
@@ -2392,6 +2422,12 @@ def main(argv: list[str]) -> int:
                 if not path.exists() or path.read_text(encoding="utf-8") != text:
                     path.write_text(text, encoding="utf-8")
                     print(f"wrote {path.relative_to(ROOT).as_posix()}")
+        # The files lack each need of an excluded layer, so they do not state the goal in full: they
+        # are written for the author to read, and the exit status keeps them from being committed.
+        if excluded:
+            print(f"error: the files are written without {len(excluded)} need(s) of a layer that "
+                  "`exclude_layers` sets outside the goal; they are not to be committed", file=sys.stderr)
+            return 1
         return 0
     drift = []
     for _g, fs in files:

@@ -141,6 +141,13 @@ Nothing needed.
 UMBRELLA = 'description = "A goal, \\"quoted\\" verbatim."\nroot = "Fam"\nweight = 3\n'
 COMPARISON = "Comparison with the standard theory"
 EXCLUDING = UMBRELLA + f'exclude_layers = ["{COMPARISON}"]\n'
+# the line of the umbrella file's header that names the worker's invocation for the target list
+INVOCATION = "#   tauceti work --roadmap-only GRH --roadmap-targets umbrellas/GRH-targets.md"
+
+
+def comment_text(toml: str) -> str:
+    """The comment lines of a TOML file joined into one line of prose."""
+    return " ".join(line[1:].strip() for line in toml.splitlines() if line.startswith("#"))
 
 
 def comparison_family(route_needs: str = "Mathlib groups", other: str | None = None) -> dict:
@@ -1171,8 +1178,15 @@ A table of the layer's internal needs.
         assert route == ["FamRoute.1.1", "FamRoute.1.2", "FamRoute.2.1", "FamRoute.6.1"], route
         code, output = self.run_script(root=root)
         assert code == 0 and "Umbrellas in sync" in output, output
-        umbrella = tomllib.loads((root / "umbrellas" / "GRH.toml").read_text(encoding="utf-8"))
+        text = (root / "umbrellas" / "GRH.toml").read_text(encoding="utf-8")
+        umbrella = tomllib.loads(text)
         assert umbrella["exclude_layers"] == [COMPARISON], umbrella       # written by hand, kept
+        # the header names the invocation that keeps to the items, and says that `--roadmap-only`
+        # alone still takes the excluded layers of the root
+        assert INVOCATION in text.splitlines(), text
+        assert "with `--roadmap-only` alone all of it is in scope, the layers that `exclude_layers` sets " \
+               "outside the goal included, though their units are no items of the target list." \
+               in comment_text(text), text
         code, output = self.run_script("--stats", root=root)
         assert "layers outside the goal (exclude_layers): 3 in 1 roadmaps, standing for 4 items; needs of them " \
                "from the goal, not followed (errors): 0" in output, output
@@ -1197,7 +1211,9 @@ A table of the layer's internal needs.
         root = self.excluding_tree("needs-excluded", route_needs="3.1",
                                    other="FamRoute §3.2; FamRoute Layer 4; Alpha §1.2")
         code, output = self.run_script("--fix", root=root)
-        assert code == 0, output                                # the files are written all the same
+        # the files are written all the same, without those needs, and `--fix` fails, so that the daily
+        # sync, which stops at a failing command, commits nothing
+        assert code == 1 and "error: the files are written without 3 need(s)" in output, output
         items = self.items_of(root)
         assert items["FamRoute.1.2"]["needs"] == ["FamRoute.1.1"], items["FamRoute.1.2"]
         assert items["FamOther.1.1"]["needs"] == ["Alpha.1.2"], items["FamOther.1.1"]
@@ -1227,6 +1243,8 @@ A table of the layer's internal needs.
             assert slug in items, (slug, sorted(items))
         text = (root / "umbrellas" / "GRH.toml").read_text(encoding="utf-8")
         assert "exclude_layers" not in text, text
+        assert INVOCATION in text.splitlines(), text
+        assert "The root's area has no `sections`: all of it is in scope." in comment_text(text), text
         code, output = self.run_script("--stats", root=root)
         assert "exclude_layers" not in output, output
         # a key that names no layer of the tree changes no item
@@ -1237,6 +1255,117 @@ A table of the layer's internal needs.
         assert code == 0, output
         name = "GRH-targets.md"
         assert (keyed / "umbrellas" / name).read_bytes() == (self.root / "umbrellas" / name).read_bytes()
+
+    def test_an_excluded_layer_nested_in_a_layer_creates_no_need(self) -> None:
+        # §1.1 has no *Needs:* line, so it takes the Dependencies subsections of Layer 1; a sibling
+        # heading under Layer 1 holds the excluded Layer 2, whose Dependencies subsection holds the
+        # roadmap's only citation of Zeta §1.1
+        route = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+The base, with no line of needs.
+
+### Dependencies
+
+Gamma §2.1.
+
+### The comparison
+
+#### Layer 2: {COMPARISON}
+
+##### 2.1 The standard objects
+
+*Needs:* 1.1.
+
+##### Dependencies
+
+Zeta §1.1.
+"""
+        root = self.root / "nested"
+        self.tree(root, {"Fam": "# Roadmap: f\n\n- [Route](FamRoute/README.md)\n", "Fam/FamRoute": route,
+                         "Zeta": "# Roadmap: zeta\n\n### 1.1 Cited only in the excluded layer\n", **SUPPLIERS},
+                  EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0 and "error" not in output, output
+        items = self.items_of(root)
+        assert items["FamRoute.1.1"]["needs"] == ["Gamma.2.1"], items["FamRoute.1.1"]
+        assert not [s for s in items if s.startswith(("Zeta.", "FamRoute.2"))], sorted(items)
+        umbrella = tomllib.loads((root / "umbrellas" / "GRH.toml").read_text(encoding="utf-8"))
+        assert "Zeta" not in [a["name"] for a in umbrella["area"]], umbrella["area"]
+        code, output = self.run_script(root=root)
+        assert code == 0 and "Umbrellas in sync" in output, output
+
+    def test_a_layer_title_keeps_its_punctuation(self) -> None:
+        # only the separator after the id is read off the heading: a final full stop is part of the
+        # title, and so is the punctuation a title begins with
+        route = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Gamma §1.1.
+
+## Layer 2: {COMPARISON}.
+
+### 2.1 Under the title with a final full stop
+
+*Needs:* Gamma §2.1.
+
+## Layer 3: {COMPARISON}
+
+### 3.1 Under the title without it
+
+*Needs:* Delta §1.1.
+
+## Layer 4 -- `L`-functions and the standard theory
+
+### 4.1 Under a title that begins with code font
+
+*Needs:* Alpha §1.2.
+
+## Layer 5: (k, c) models and the standard theory
+
+### 5.1 Under a title that begins with a parenthesis
+
+*Needs:* Alpha Layer 5.
+"""
+        family = {"Fam": "# Roadmap: f\n\n- [Route](FamRoute/README.md)\n", "Fam/FamRoute": route, **SUPPLIERS}
+        cases = [
+            ([COMPARISON], ["1.1", "2.1", "4.1", "5.1"]),
+            ([f"{COMPARISON}."], ["1.1", "3.1", "4.1", "5.1"]),
+            (["`L`-functions and the standard theory", "(k, c) models and the standard theory"], ["1.1", "2.1", "3.1"]),
+        ]
+        for i, (titles, kept) in enumerate(cases):
+            root = self.root / f"titles{i}"
+            listed = ", ".join('"' + t + '"' for t in titles)
+            self.tree(root, family, UMBRELLA + f"exclude_layers = [{listed}]\n")
+            code, output = self.run_script("--fix", root=root)
+            assert code == 0 and "error" not in output, output
+            route_items = sorted(s[len("FamRoute."):] for s in self.items_of(root) if s.startswith("FamRoute."))
+            assert route_items == kept, (titles, route_items)
+        code, output = self.run_script("--stats", root=self.root / "titles1")
+        assert f"Layer 2: {COMPARISON}.\n" in output, output
+
+    def test_the_daily_sync_checks_what_it_wrote_before_it_commits(self) -> None:
+        # the check runs on the files `--fix` wrote, outside any condition, before the comparison
+        # that ends a run with nothing to do and before the commit: a run whose check fails stops
+        # (`set -e`) and pushes nothing
+        workflow = SCRIPT.parents[2] / ".github" / "workflows" / "sync-umbrellas.yml"
+        lines = [line.strip() for line in workflow.read_text(encoding="utf-8").splitlines()]
+        assert "set -euo pipefail" in lines, lines
+
+        def first(test) -> int:
+            return next(i for i, line in enumerate(lines) if test(line))
+        fix = first(lambda line: line == "python3 .github/scripts/gen_umbrella.py --fix")
+        check = first(lambda line: line == "python3 .github/scripts/gen_umbrella.py")
+        unchanged = first(lambda line: "git diff --cached --quiet" in line)
+        commit = first(lambda line: line.startswith("git commit"))
+        push = first(lambda line: "git push" in line)
+        assert fix < check < unchanged < commit < push, (fix, check, unchanged, commit, push)
 
 
 if __name__ == "__main__":
