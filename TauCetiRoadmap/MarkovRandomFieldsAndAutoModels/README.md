@@ -926,15 +926,17 @@ revision, prove related material without `sorry`, in a different setting:
   eq_of_isGasPotential_of_sigmaFinitePremodifierNorm_eq) and the vanishing of that potential off
   the cliques of a Markov specification (Georgii (2.32); gasPotential_eq_zero_of_not_isClique).
   These are 2.1 and the direction "Markov ⇒ clique factorization" of 2.2, for specifications on
-  an infinite set of sites rather than for a finite density; Brook's lemma, the converse
-  direction, Layers 3–5 and the single-site Gibbs sampler are not there.
+  an arbitrary, possibly infinite, set of sites (countable for the uniqueness) rather than for a
+  finite density; Brook's lemma, the converse direction, Layers 3–5 and the single-site Gibbs
+  sampler are not there.
 - [MCMC](https://github.com/or4nge19/MCMC) (commit 581afc0) proves in
   `MCMC/ToMathlib/Probability/Kernel/Doeblin.lean` Doeblin's bound for Markov kernels on a
   measurable space under an `m`-step minorization `α ν ≤ P^m(x, ·)`, with existence and
   uniqueness of the invariant law (abs_measureReal_comp_pow_sub_le_of_forall_smul_le_pow,
   existsUnique_invariant_of_forall_smul_le_pow); Doeblin's bound of 6.4 is its case `ν = π` on
   a finite type, in total variation. Its two-block Gibbs sampler (`MCMC/Finite/Gibbs.lean`) is
-  not the single-site sampler of Layer 6 and is stated there with `sorry`.
+  not the single-site sampler of Layer 6; the file defines the kernel and proves nothing about
+  it.
 
 ## References
 
