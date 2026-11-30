@@ -58,7 +58,7 @@ and accumulates one-sided orthogonal steps. Layer 5 combines a residual bound wi
 solver and uses only §1.1 for its interpretation. Layer 6 is the two-sided version of Layer 4.
 
 The dependencies: §1.2 consumes the relative condition number; §2.2 and §2.3 use §2.1; the
-forward error of §2.3 uses §1.1; §3.1 uses §§2.1 and 2.3; §3.2 uses §§2.1 and 2.3; §4.1 uses
+forward error of §2.3 uses §1.1; §3.1 uses §§2.1 and 2.3; §3.2 uses §§2.1, 2.3 and 3.1; §4.1 uses
 §2.2; §4.2 uses §4.1; Layer 5 uses §2.2 for its residual model only through the hypothesis;
 §6.1 uses §4.1; §6.2 and §6.3 use §6.1.
 
@@ -116,12 +116,16 @@ Sources: [H, Theorem 7.4, (7.9)–(7.10), p. 135; (7.11)–(7.13), p. 136]; [HM,
   cond_(E,f)(A, x) is its limit superior as ε → 0⁺.
 - **Componentwise forward error bound** (`norm_sub_le_of_componentwise`). If A is invertible,
   Ax = b, (A + ΔA)y = b + Δb, |ΔA| ≤ εE, |Δb| ≤ εf and ε‖ |A⁻¹|E ‖∞ < 1, then
-  ‖x − y‖∞ ≤ ε/(1 − ε‖ |A⁻¹|E ‖∞) · ‖ |A⁻¹|E|x| + |A⁻¹|f ‖∞ [H, Theorem 7.4, (7.9), p. 135],
-  stated there for any absolute norm and here for the ∞-norm. This is the componentwise
-  analogue of ConditioningAndPerturbation §1.1.
+  ‖x − y‖∞ ≤ ε/(1 − ε‖ |A⁻¹|E ‖∞) · ‖ |A⁻¹|E|x| + |A⁻¹|f ‖∞ [H, Theorem 7.4, (7.9), p. 135].
+  This is the componentwise analogue of ConditioningAndPerturbation §1.1.
+- **The forward error bound in an absolute norm** (stated in prose, no Lean name). The same bound
+  holds for every absolute norm on ℝⁿ (one with ‖ |v| ‖ = ‖v‖) and the operator norm it induces,
+  as in the source; the Lean statement is the ∞-norm case. Route: y − x = A⁻¹(Δb − ΔAy) gives
+  |x − y| ≤ ε|A⁻¹|(E|x| + f) + ε|A⁻¹|E|x − y| entrywise, and an absolute norm is monotone on
+  nonnegative vectors.
 - **The componentwise condition number** (`componentwiseCond_eq`). For invertible A the
   sensitivity converges as ε → 0⁺ and cond_(E,f)(A, x) = ‖ |A⁻¹|E|x| + |A⁻¹|f ‖∞ / ‖x‖∞
-  [H, (7.10), p. 135]. Route: the upper bound is the previous headline; the lower bound is the
+  [H, (7.10), p. 135]. Route: the upper bound is the forward error bound; the lower bound is the
   first-order attainment in the proof of [H, Theorem 7.4], with ΔA = −εD₁ED₂ and Δb = εD₁f for
   sign matrices D₁ = diag(sign (A⁻¹)ₖⱼ), D₂ = diag(sign xⱼ) at a row k of maximal value.
 - **Skeel's condition number and the componentwise one** (`skeelCond_le_componentwiseCond`).
@@ -143,9 +147,17 @@ Sources: [H, Theorem 7.4, (7.9)–(7.10), p. 135; (7.11)–(7.13), p. 136]; [HM,
 - In 2000 random cases with n ≤ 5: cond(A, x) ≤ cond(A) ≤ κ∞(A), both Skeel numbers are
   unchanged by random row scalings, κ∞(D_R A) = cond(A) for D_R the inverse row sums of |A|, and
   κ∞(DA) − cond(A) ≥ −2 · 10⁻¹⁶ for the random D.
-- Negative control for the invertibility hypothesis: at the singular A = diag(1, 0) Mathlib's
-  inverse is 0, so cond(A) = 0 = κ∞(A) and every claim of this subsection holds with the junk
-  value 0 on both sides; the hypothesis keeps the statements about genuine inverses.
+- Explicit instance: A = [[2, 1], [1, 1]], A⁻¹ = [[1, −1], [−1, 2]], |A⁻¹||A| = [[3, 2], [4, 3]]
+  and x = (1, 0) give cond(A, x) = 4, cond(A) = 7 and κ∞(A) = 3 · 3 = 9; with b = Ax = (2, 1),
+  cond_(|A|,|b|)(A, x) = ‖(3, 4) + (3, 4)‖∞ = 8 = 2 cond(A, x), the upper bound attained; for
+  D = diag(1/3, 1/2), the inverse row sums of |A|, κ∞(DA) = 1 · 7 = cond(A).
+- Negative control for the invertibility hypothesis: at the singular A = diag(1, 0), with
+  Mathlib's inverse 0, the forward error bound fails: ΔA = 0, Δb = 0, E = 0, f = 0, x = (1, 0)
+  and y = (1, 1) satisfy every other hypothesis (Ax = Ay = (1, 0)), and the bound reads
+  1 ≤ 0. The componentwise condition number at x = (1, 0) is ⊤, since Δx = (0, t) is admissible
+  for every t, against the formula's 0, so `componentwiseCond_eq` and the upper bound of
+  `skeelCond_le_componentwiseCond` fail too. The comparison, row-scaling and optimal row-scaling
+  claims hold there with the junk value 0 on both sides, since DA is singular for every D.
 
 *Needs:* Mathlib `Matrix.diagonal`, the scoped norm `Matrix.Norms.Operator`, `limsup`,
 `ENNReal.ofReal`; Tau Ceti `TauCeti.conditionNumber`; for the normwise reading,
@@ -187,7 +199,8 @@ Sources: [H, Theorem 19.1, (19.1)–(19.2), p. 392].
 - The term κ₂² is necessary: for A with columns e₀ and ηe₁ in ℝ³, b = (1, 0, 1), Δb = 0 and
   ΔA = δe₂e₁ᵀ with 0 < δ < η, one has κ₂ = 1/η, ε = δ, x = (1, 0) and
   y = (1, δ/(η² + δ²)). At η = 0.1, δ = 0.01 the relative error is 0.9901, against
-  κ₂²ε/2 = 0.5 and the bound 1.4444; the residual change 0.0704 is below 0.21. Higham's
+  κ₂²ε/2 = 0.5 and the bound 1.4444; the residual change ‖r − s‖₂ = 0.0995 is below
+  (1 + 2κ₂)ε‖b‖₂ = 0.297 (relative to ‖b‖₂, 0.0704 against 0.21). Higham's
   printed example [H, p. 393] has a stray entry in ΔA and κ₂ε = 1, outside the hypothesis.
 - In 20000 random cases with m ≤ 6 columns of scales between e⁻² and e², κ₂ε < 1 and
   perturbations inside the hypotheses, the ratios of the two sides of the two bounds are at most
@@ -217,6 +230,10 @@ Sources: [SS, Theorem V.4.4, p. 262; (4.1) and Theorem V.4.1, p. 260].
 
 - In 4000 random complex cases of all shapes up to 5 × 5, a third of them with A rank deficient,
   the ratio of the two sides is at most 0.830.
+- Explicit instance, where the bound is attained: A = e₀e₀ᵀ and B = wwᵀ in ℝ^(2×2) with
+  w = (cos φ, sin φ), a = 0 and δ = 1. Then V_A = U_A = span e₀ and V_B = U_B = span w, both
+  sines are |sin φ|, and ‖B − A‖₂ = |sin φ| (the eigenvalues of wwᵀ − e₀e₀ᵀ are ±sin φ); at
+  φ = 0.3 both sides are 0.29552.
 - With the dimension-counting form of the source (top r singular vectors) and ties at σ_r the
   subspaces are not determined; the gap selection removes the choice.
 - Negative control: for a < 0 the statement fails (A = B with a singular value below 1, a = −1,
@@ -255,6 +272,10 @@ Sources: [H, Lemma 8.4, p. 154].
 
 - On 3000 random trees with up to 10 leaves, the number of rounding factors left on any term
   after cancelling against c is at most k.
+- Explicit instance, k = 2 with c added first: y = ((c − p̂₀)(1 + δ₃) − p̂₁)(1 + δ₄) with
+  p̂ᵢ = aᵢbᵢ(1 + δ₁₊ᵢ). Dividing by (1 + δ₃)(1 + δ₄) gives
+  y(1 + θ₀) = c − a₀b₀(1 + δ₁) − a₁b₁(1 + δ₂)/(1 + δ₃), with two factors on c and on a₁b₁ and
+  one on a₀b₀, all within γ₂.
 - k = 0: the only tree is the leaf c, y = c, and γ₀ = 0 (`roundingGamma_zero`).
 
 *Needs:* FloatingPointArithmetic Layer 3 (`HasRelativeError`), Layer 5 (`roundingGamma`) and §6.1
@@ -277,8 +298,10 @@ Sources: [H, (3.4)–(3.5), p. 69; (3.10)–(3.11), p. 76; (3.12) and the follow
   format of FloatingPointArithmetic §1.1, a round-to-nearest function, entries in the format,
   every product zero or in the normal range and no addition above Ω, any summation tree gives
   |ŝ − xᵀy| ≤ nu Σ|xᵢyᵢ| with u the unit roundoff, without a restriction on n [M, §5.1, p. 172],
-  where it is due to Jeannerod and Rump. It extends Rump's bound of FloatingPointArithmetic §6.1
-  from sums to inner products.
+  where it is due to Jeannerod and Rump. The source excludes overflow and underflow; here
+  underflow is excluded only in the products. With gradual underflow an addition whose result is
+  below the normal range is exact, and the summation bounds hold with underflow [M, p. 172]. It
+  extends Rump's bound of FloatingPointArithmetic §6.1 from sums to inner products.
 - **Matrix–vector products** (`IsComputedMulVec.exists_eq`). ŷ = (A + ΔA)x with
   |ΔA| ≤ γₙ|A|, and |ŷ − Ax| ≤ γₙ|A||x| [H, (3.10)–(3.11), p. 76].
 - **Matrix products, entrywise** (`IsComputedMul.abs_sub_le`). Each computed column is
@@ -294,6 +317,9 @@ Sources: [H, (3.4)–(3.5), p. 69; (3.10)–(3.11), p. 76; (3.12) and the follow
 - In toy binary formats with 3, 4 and 5 significand bits and rounding to nearest, 4000 random
   inner products each, of length up to 12 on random trees, have error at most
   0.970 · nu Σ|xᵢyᵢ|.
+- Explicit instance: binary, 3 significand bits (u = 1/8), ties to even, x = (3/2, 3/2),
+  y = (3/2, 7/4). The products 9/4 and 21/8 round to 2 and 5/2, their sum 9/2 rounds to 4, and
+  xᵀy = 39/8: the error 7/8 is below nu Σ|xᵢyᵢ| = 39/32 (ratio 0.718).
 - Negative control for the spectral norm: [H, p. 78] lists the norms 1, 2 and F. For
   A = B = [[1, 1], [1, −1]]/√2 the standard model admits the error matrix u · [[2, 1], [1, 2]],
   of spectral norm 3u > γ₂‖A‖₂‖B‖₂ ≈ 2u; the spectral norm is not covered.
@@ -368,20 +394,27 @@ Sources: [H, Theorem 9.3, (9.6), p. 175; Theorem 9.4 and its proof, pp. 175–17
   |l̂ᵢⱼ| ≤ 1 and |ûᵢⱼ| ≤ ρ max|aᵢⱼ|, then ‖ΔA‖∞ ≤ n²(3γₙ + γₙ²)ρ‖A‖∞ [TB, Theorem 22.2,
   p. 165, in O(ε) form]. Route: ‖ |L̂||Û| ‖∞ ≤ n · nρ max|aᵢⱼ|. The largest entry is the copy of
   `entryMax` of MatrixFactorizationsAndSparseElimination §4.1.
-- **Pivoting.** With partial pivoting the headlines apply to PA, the matrix that is eliminated
-  without interchanges (MatrixFactorizationsAndSparseElimination §3.1), and the bound of the
-  previous headline holds with |l̂ᵢⱼ| ≤ 1 and the growth factor of the computed reduced matrices.
-  Route: rounding does not change which row is chosen once the computed values are given.
+Pivoting is a remark, not a separate target. With partial pivoting the rows are interchanged
+before elimination, and a run is a rounded LU factorization of PA, the matrix that is eliminated
+without interchanges (MatrixFactorizationsAndSparseElimination §3.1), so the headlines above
+apply to PA as stated. In the normwise bound |l̂ᵢⱼ| ≤ 1 stays a hypothesis: the pivot choice
+makes every exact quotient by the pivot at most 1 in modulus, but the computed quotient of two
+entries of equal modulus may be 1 + u under the standard model.
 
 **Checks.**
 
 - Counterexample to the constant 2γₙ: n = 4, L = I + e₃e₀ᵀ, U = I + e₀e₃ᵀ − (1 − 10⁻³)e₃e₃ᵀ,
-  A = LU, b = Ae₃, u = 10⁻⁶. Inner sums are formed with the term of index 0 deepest and the
-  right-hand side last; choosing each rounding error ±u by hill climbing on the residual gives
-  an x̂ whose componentwise backward error relative to |L̂||Û|, which is
+  A = LU, b = 1.7 · Ae₃, u = 10⁻⁶. Inner sums are formed with the term of index 0 deepest and
+  the right-hand side last. The rounding errors are those of one rounding function, as the
+  predicates require: equal arguments of a product or a sum get equal errors ±u (divisions are
+  rounded independently). Choosing the errors by hill climbing on the residual gives an x̂
+  whose componentwise backward error relative to |L̂||Û|, which is
   max |b − Ax̂|ᵢ / (|L̂||Û||x̂|)ᵢ by the Oettli–Prager theorem (ConditioningAndPerturbation
-  §2.2), is 8.976u > 2γ₄ = 8.00003u. For n = 5, 6 it is 11.95u and 14.92u, against 10.0001u and
-  12.0001u, and below the corrected constants 15.0001u and 18.0001u. The excess grows like (n − 3)u.
+  §2.2), is 8.976u > 2γ₄ = 8.00003u. For n = 5, 6, with e_(n−1) in place of e₃, it is 11.95u
+  and 14.92u, against 10.0001u and 12.0001u, and below the corrected constants 15.0001u and
+  18.0001u. The excess grows like (n − 3)u. The factor 1.7 matters: with b = Ae₃ one has
+  ŷ₀ = b₀ = 1 = û₀₃ and b₃ = a₃₃, so ŷ₃ and û₃₃ are the same computed residual and one rounding
+  function gives ŷ₃ = û₃₃; the largest backward error is then 3.00u.
 - With random rather than adversarial signs, 20000 random systems of a similar shape at n = 4 and
   u = 0.002 give at most 4.11u, below 2γ₄; the failure needs the chosen rounding errors.
 
@@ -415,7 +448,18 @@ p. 176].
   with positive diagonal, (n + 1)u < 1/2 and λ_min(H) > nγ_(n+1)/(1 − γ_(n+1)), stated as a
   bound on the quadratic form of H. Then A is positive definite, and in every partial run the
   next square-root argument is positive, whatever the summation orders: the factorization runs
-  to completion [H, Theorem 10.7, p. 208].
+  to completion [H, Theorem 10.7, p. 208]. Route, by induction on the column k: suppose the
+  computed argument s of column k satisfies s ≤ 0, with s(1 + θ₀) = aₖₖ − Σ_(p<k) r̂ₚₖ²(1 + θₚ)
+  by §2.1. For t ∈ [0, 1] let A(t) be the leading block of order k + 1 with the off-diagonal part
+  of column k scaled by t; its scaled matrix H(t) = tHₖ + (1 − t)diag(Hₖ₋₁, 1) has
+  λ_min(H(t)) ≥ λ_min(H) by concavity of λ_min and interlacing. The column t·r̂ satisfies the
+  substitution relation of §2.3 for A(t) with the same errors, and
+  s(t) = (aₖₖ − t²Σ r̂ₚₖ²(1 + θₚ))/(1 + θ₀) is positive at 0 and at most 0 at 1, so it vanishes at
+  some t*. There the factor R̃ with column (t*r̂, 0) satisfies R̃ᵀR̃ = A(t*) + E with
+  |E| ≤ γ_(n+1)|R̃ᵀ||R̃| and, from s(t*) = 0, t*²Σ r̂ₚₖ² ≤ aₖₖ/(1 − γ_(n+1)); as in the source,
+  λ_min(D⁻¹(A(t*) + E)D⁻¹) ≥ λ_min(H) − nγ_(n+1)/(1 − γ_(n+1)) > 0, while R̃ is singular. The
+  source's induction takes the argument's square root to be imaginary and reuses (10.5); that
+  bound needs Σ|r̂ᵢₖ|² ≤ aₖₖ/(1 − γ_(n+1)), which fails when the argument is far below 0.
 - **Demmel's failure criterion** (`not_isRoundedCholesky_of_scaling`). Under the same
   hypotheses on A and u, if λ_min(H) ≤ −nγ_(n+1)/(1 − γ_(n+1)), no run completes
   [H, Theorem 10.7, p. 208]. The source assumes A positive definite, which makes this clause
@@ -431,10 +475,11 @@ Cholesky factorization of the identity fails.
 
 - A = [[1, 2], [2, 1]] has H = A, λ_min(H) = −1, and the second square-root argument is
   1 − 4 = −3 < 0.
-- Counterexample to 2γ_(n+1): n = 6, R = I + e₀e₅ᵀ − 0.97e₅e₅ᵀ, A = RᵀR, b = Ae₅, u = 10⁻⁹,
-  with adversarial rounding errors as in §3.1, gives the componentwise backward error 14.99u
-  relative to |R̂ᵀ||R̂|, above 2γ₇ = 14.0000u and below 3γ₇ + γ₇² = 21.0000u; n = 7 gives
-  17.99u against 16.0000u.
+- Counterexample to 2γ_(n+1): n = 6, R = I + e₀e₅ᵀ − 0.97e₅e₅ᵀ, A = RᵀR, b = 1.7 · Ae₅,
+  u = 10⁻⁹, with adversarial rounding errors of one rounding function as in §3.1, gives the
+  componentwise backward error 14.99u relative to |R̂ᵀ||R̂|, above 2γ₇ = 14.0000u and below
+  3γ₇ + γ₇² = 21.0000u; n = 7, with e₆ in place of e₅, gives 17.99u against 16.0000u. With
+  b = Ae₅ at n = 6 a single rounding function gives at most 7.00u.
 
 *Needs:* §§2.1, 2.3, 3.1 (composition); Mathlib `Matrix.IsSymm`, `Matrix.PosDef`, the scoped
 norm `Matrix.Norms.L2Operator`.
@@ -473,6 +518,9 @@ is the hypothesis on η, as in [H, (18.3)].
 - Random cases with m ≤ 7, u, η ∈ [10⁻⁶, 10⁻²] and rounding errors ±u: the ratios of the two
   sides of the three headlines are at most 0.769, 0.913 and 0.806 in 3000 trials each.
 - At η = 0 and u = 0 every constant vanishes and the computed results are exact.
+- Explicit instance of the rank-one bound: m = 1, a = b = x = 1, so y = 0. The computed
+  s = 1 + δ₁, the product a·s rounds to (1 + δ₁)(1 + δ₂), and ŷ = (1 − (1 + δ₁)(1 + δ₂))(1 + δ₃),
+  so |ŷ − y| ≤ (2u + u²)(1 + u), below γ₄(|x| + |a||b||x|) = 2γ₄.
 
 *Needs:* §2.2; MatrixFactorizationsAndSparseElimination §5.1 (`householder`); Mathlib
 `vecMulVec`.
@@ -506,6 +554,8 @@ Theorem 3.5, p. 124]; [TB, Theorem 16.1, pp. 116–117].
 - In 1000 random runs with m, n, r ≤ 6, steps with random orthogonal P_k and errors E_k of
   exactly the admitted column norms, the ratio of the two sides of the column bound is at most
   1.000; it is reached at r = 1.
+- Explicit instance of equality: r = 1, P₀ = I and E₀ = ηB₀ give B₁ = B₀ + ΔA with ΔA = ηB₀,
+  each column of 2-norm exactly ((1 + η)¹ − 1) times that of B₀.
 
 *Needs:* §4.1; the scoped norm `Matrix.Norms.Frobenius`; Mathlib `List.ofFn`.
 
@@ -533,16 +583,16 @@ Sources: [H, §11.1, (11.1)–(11.4), pp. 232–233]; [D, Theorem 2.7, p. 60; Th
 
 ### 5.2 Limiting accuracy
 
-- **Limit of a contracting error recursion** (`limsup_norm_le_of_refinement_bound`). In a normed
-  group, if ‖x_(i+1) − x*‖ ≤ q‖x_i − x*‖ + c with 0 ≤ q < 1, then
-  limsup ‖x_i − x*‖ ≤ c/(1 − q).
 - **Limiting accuracy of iterative refinement** (`limsup_norm_sub_le_of_isRefinementStep`). If
   every step satisfies §5.1 with ‖Gᵢ‖∞ ≤ q < 1 and ‖gᵢ‖∞ ≤ c, then
   limsup ‖xᵢ − x*‖∞ ≤ c/(1 − q) [H, p. 233]. With ū = u² the limit is of order u when
   cond(A, x)u is small, and with ū = u it is of order cond(A, x)u [D, Theorems 2.7–2.8,
   pp. 60–62; HM, Theorem 6.1, p. 369, which states the limiting accuracy
   u + 4p cond(A, x)ū approximately]. Route: G ≥ 0 entrywise gives
-  ‖G|e|‖∞ ≤ ‖G‖∞‖e‖∞, then the previous headline.
+  ‖G|e|‖∞ ≤ ‖G‖∞‖e‖∞, then an auxiliary step, not a headline
+  (`limsup_norm_le_of_refinement_bound`, stated in `Suggested.lean` for the route): in a normed
+  group, if ‖x_(i+1) − x*‖ ≤ q‖x_i − x*‖ + c with 0 ≤ q < 1, then
+  limsup ‖x_i − x*‖ ≤ c/(1 − q).
 
 **Checks.**
 
@@ -617,6 +667,8 @@ p. 198; §5.3.1, p. 212].
   ‖B̂′ − PBP‖_F to (2K + K²)‖B‖_F is at most 0.928 in 1500 trials.
 - N = 0: the matrix is already diagonal, ΔA = 0, and the claim is that the sorted diagonal of a
   diagonal matrix is its list of eigenvalues.
+- Explicit instance: A = diag(1, −1), N = 1, P₀ = I and E₀ = ζA give d = (1 + ζ)(1, −1); each
+  sorted entry differs from the eigenvalue by ζ, against the bound ((1 + ζ) − 1)‖A‖_F = √2 ζ.
 
 *Needs:* §6.1; DenseEigenvalueAlgorithms §§5.2–5.3; Tau Ceti
 `Matrix.IsHermitian.abs_eigenvalues₀_sub_le_norm`; Mathlib `Matrix.IsHermitian.eigenvalues₀`.
@@ -772,8 +824,8 @@ evaluation orders where noted:
 - §4.2: the accumulation of one-sided orthogonal steps in the Frobenius norm, also for exact
   Householder steps (NASC.exists_frobenius_norm_mul_sub_le_of_orthogonal_step and
   NASC.exists_orthogonal_mul_of_householder_step_bound, same module).
-- §5.2: the limit of a contracting recursion (NASC.limsup_norm_le_of_refinement_bound, same
-  module).
+- §5.2: the auxiliary limit of a contracting recursion
+  (NASC.limsup_norm_le_of_refinement_bound, same module).
 - §6.1: the composition of two unitary backward errors over ℝ or ℂ
   (NASC.norm_conjTranspose_mul_sub_le_of_reductions, module NASC/EigenvalueMethods.lean).
 

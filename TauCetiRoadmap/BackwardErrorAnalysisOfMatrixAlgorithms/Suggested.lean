@@ -30,9 +30,10 @@ Local copies of definitions owned by sibling roadmaps (FloatingPointArithmetic,
 MatrixFactorizationsAndSparseElimination, MatrixFunctionsAndMatrixEquations) are verbatim, in this
 namespace, with docstrings naming owner and section.
 
-Bold headlines of the README not stated here: the transfer of the LU bounds to pivoted
-elimination through `P A` (§3.1), the two-sided rotation step (§6.1), which follow by
-specialization of stated targets.
+Bold headlines of the README not stated here: the forward error bound of §1.1 in an absolute
+norm, of which `norm_sub_le_of_componentwise` is the ∞-norm case, and the two-sided rotation step
+(§6.1), which follows by specialization of stated targets. `limsup_norm_le_of_refinement_bound`
+(§5.2) is an auxiliary step of a route, not a headline.
 -/
 
 @[expose] public section
@@ -863,7 +864,8 @@ theorem IsRefinementStep.abs_sub_le {n : ℕ} {A ΔA : Matrix (Fin n) (Fin n) �
       ∀ i, |x' i - xs i| ≤ (refinementG A ΔA u ū *ᵥ |x - xs|) i + refinementg A ΔA xs u ū i := by
   sorry
 
-/-- 5.2 **Limit of a contracting error recursion.** -/
+/-- 5.2, auxiliary step of the route of `limsup_norm_sub_le_of_isRefinementStep` (not a
+headline): the limit of a contracting error recursion. -/
 theorem limsup_norm_le_of_refinement_bound {E : Type*} [NormedAddCommGroup E] (x : ℕ → E)
     (x₀ : E) {q c : ℝ} (hq : 0 ≤ q) (hq' : q < 1)
     (h : ∀ i, ‖x (i + 1) - x₀‖ ≤ q * ‖x i - x₀‖ + c) :
