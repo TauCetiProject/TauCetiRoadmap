@@ -30,8 +30,9 @@ Headline theorems stated here:
   `Q`-negative definite;
 * the action of `ℂ` on `Stab_Λ(C)`, characterized by its formulas (Layer 6).
 
-Every headline theorem assumes `[IsTriangulated C]`, as the README's Convention 1 requires from
-§0.3 on; the structures themselves need only a pretriangulated category.
+Every headline theorem but the action of `ℂ` assumes `[IsTriangulated C]`, as the README's
+Convention 1 requires from §0.3 on; the structures themselves, and the action of `ℂ`, need only a
+pretriangulated category.
 
 Headline theorems of the README that are not stated here, each for the reason given:
 
@@ -225,8 +226,11 @@ theorem isCoveringMap_Z_restrict [IsTriangulated C]
 /-! ## Layer 6: group actions -/
 
 /-- The action of `ℂ` on `Stab_Λ(C)` (README, §6.2): an additive action in which `λ` sends
-`(Z, P)` to `(exp (-iπλ) Z, P')` with `P' φ = P (φ + Re λ)`. These formulas determine it. -/
-theorem exists_complexAddAction [IsTriangulated C] :
+`(Z, P)` to `(exp (-iπλ) Z, P')` with `P' φ = P (φ + Re λ)`. These formulas determine it. It
+holds for every `Λ` and every pretriangulated `C`, so this theorem, unlike the other headlines,
+assumes neither `[IsTriangulated C]` nor that `Λ` is free of finite rank. -/
+omit [Module.Free ℤ Λ] [Module.Finite ℤ Λ] in
+theorem exists_complexAddAction :
     ∃ _ : AddAction ℂ (StabilityCondition v), ∀ (l : ℂ) (σ : StabilityCondition v),
       (l +ᵥ σ).Z = Complex.exp (-(Real.pi : ℂ) * l * Complex.I) • σ.Z ∧
         ∀ φ : ℝ, (l +ᵥ σ).slicing.P φ = σ.slicing.P (φ + l.re) := by

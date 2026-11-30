@@ -73,9 +73,10 @@ These choices are part of the specification.
 1. **Ambient category.** `C` is a pretriangulated category in Mathlib's sense:
    `[Category C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]`
    `[∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]`. From §0.3 on, every statement also
-   assumes `[IsTriangulated C]`: extension closure, interval subcategories and hearts use the
-   octahedral axiom. Composition is Mathlib's: `f ≫ g` is `f` followed by `g`. Objects of `C` live
-   in `Type u` and morphisms in `Type v`.
+   assumes `[IsTriangulated C]`, since extension closure, interval subcategories and hearts use the
+   octahedral axiom; a statement that does not need it says so (the action of `ℂ`, §6.2).
+   Composition is Mathlib's: `f ≫ g` is `f` followed by `g`. Objects of `C` live in `Type u` and
+   morphisms in `Type v`.
 2. **Subcategories are object properties.** Phase slices, interval subcategories, hearts, torsion
    classes and torsion-free classes are `CategoryTheory.ObjectProperty C`, closed under isomorphisms
    and containing the zero objects. Abelian structures on them are installed on `ObjectProperty.FullSubcategory`, as Tau
@@ -195,7 +196,7 @@ Define `Slicing.interval s I` as in Convention 5. "Interval" means a set `I ⊆ 
   `s.interval I ≤ s.interval J`.
 - For nonzero `E`, `E ∈ s.interval I` exactly when every HN phase of `E` lies in `I`; for an
   interval `I`, exactly when `phiMinus E ∈ I` and `phiPlus E ∈ I`.
-- **Extension closure** (Bridgeland, the paragraph after Definition 3.3): for a nonempty interval
+- **Extension closure** (Bridgeland, the paragraph before Lemma 3.4): for a nonempty interval
   `I`, `s.interval I` is the smallest isomorphism-closed object property containing every `P(φ)` with
   `φ ∈ I` and closed under extensions in distinguished triangles, in Mathlib's sense
   `ObjectProperty.IsTriangulatedClosed₂`, phrased with `ObjectProperty.extensionProduct`. (Mathlib's
@@ -570,7 +571,11 @@ Construct the left action of `GL2PlusCover` on `PreStabilityCondition v` of Conv
 Proposition 2.3), and prove that it preserves the support property with the same `Q`, so that it
 restricts to `StabilityCondition v`, that the restricted action is continuous, and that it preserves the semistable objects, relabelling their phases. Construct the
 induced actions of `ℂ` on both types (`exists_complexAddAction` in `Suggested.lean` for stability
-conditions) and prove their formulas for `Z` and `P`.
+conditions) and prove their formulas for `Z` and `P`. The action of `ℂ` needs neither
+`[IsTriangulated C]` nor that `Λ` be free of finite rank: `l` sends the slice `P(φ + Re l)`, whose
+central charges lie on `ℝ_{>0} · exp(iπ(φ + Re l))`, to phase `φ`, with the same
+Harder–Narasimhan filtrations, and `exp(−iπl) · Z` has the same kernel as `Z`, so the same `Q`
+works.
 
 **Autoequivalences.** For a triangulated autoequivalence `Φ : C ≌ C` (with `CommShift ℤ` and
 `IsTriangulated` functors) and an additive automorphism `g : Λ ≃+ Λ` with
