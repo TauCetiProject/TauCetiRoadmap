@@ -9,7 +9,12 @@ import TauCeti.MeasureTheory.Function.Lp.Translation
 This file states the headlines of `README.md` that carry a Lean name, each with every conclusion
 the README attaches to it, against the pinned Mathlib and Tau Ceti, with `sorry` proofs, together
 with the definitions those statements need; every definition has a real body. The README's other
-headlines are targets of the same standing, stated in prose.
+headlines are targets of the same standing, stated in prose. Three of them are prose by choice,
+as corollaries of stated theorems: the function form of the Curry–Schoenberg theorem (§3.2),
+Schoenberg–Whitney interpolation (§3.3) and uniform convergence of complete splines (§4.3). The
+interpolation description `A^γ_q = (E, ℓ_τ(E))_{γ/α,q}` of §7.4 is prose by necessity: the pinned
+Mathlib and Tau Ceti have no approximation schemes, approximation quasi-norms, K-functionals or
+real interpolation spaces to state it with.
 
 Conventions (README, Conventions). Divided differences are taken on nondecreasing nodes
 `x : Fin (n + 1) → ℝ`; a repeated block of nodes uses derivatives (`iteratedDeriv`), which the
@@ -72,7 +77,7 @@ def dividedDifference (f : ℝ → ℝ) : (n : ℕ) → (Fin (n + 1) → ℝ) �
         (x (Fin.last (n + 1)) - x 0)
 
 /-- Check (1.1): one node gives the value. -/
-theorem dividedDifference_zero (f : ℝ → ℝ) (x : Fin 1 → ℝ) :
+example (f : ℝ → ℝ) (x : Fin 1 → ℝ) :
     dividedDifference f 0 x = f (x 0) := rfl
 
 /-- Check (1.1): the first divided difference is Mathlib's `dslope`. -/
@@ -111,6 +116,13 @@ theorem exists_dividedDifference_eq_iteratedDeriv (f : ℝ → ℝ) (n : ℕ) {x
       dividedDifference f n x = iteratedDeriv n f ξ / n.factorial := by
   sorry
 
+/-- 1.3 Continuity in the nodes: for `f` of class `C^n` on an open set `U`, the divided
+difference is continuous on the nondecreasing tuples with entries in `U`. -/
+theorem continuousOn_dividedDifference (f : ℝ → ℝ) (n : ℕ) {U : Set ℝ} (hU : IsOpen U)
+    (hf : ContDiffOn ℝ n f U) :
+    ContinuousOn (dividedDifference f n) {x | Monotone x ∧ ∀ i, x i ∈ U} := by
+  sorry
+
 /-- 1.3 Leibniz's formula for divided differences. -/
 theorem dividedDifference_mul (f g : ℝ → ℝ) (n : ℕ) {x : Fin (n + 1) → ℝ} (hx : Monotone x)
     {U : Set ℝ} (hU : IsOpen U) (hxU : Icc (x 0) (x (Fin.last n)) ⊆ U)
@@ -133,7 +145,7 @@ def bSpline (t : ℕ → ℝ) : ℕ → ℕ → ℝ → ℝ
       (t (i + k + 2) - x) / (t (i + k + 2) - t (i + 1)) * bSpline t k (i + 1) x
 
 /-- Check (2.1): the hat function on the knots `0, 1, 2` takes the value `1/2` at `1/2`. -/
-theorem bSpline_natCast_one_half : bSpline (fun j : ℕ => (j : ℝ)) 1 0 (1 / 2) = 1 / 2 := by
+example : bSpline (fun j : ℕ => (j : ℝ)) 1 0 (1 / 2) = 1 / 2 := by
   norm_num [bSpline]
 
 /-- 2.1 The polynomial piece of `bSpline t k i` on the knot interval `[t l, t (l + 1))`, by the
@@ -214,7 +226,7 @@ def deBoorFix (t : ℕ → ℝ) (k i : ℕ) (ξ : ℝ) (f : ℝ → ℝ) : ℝ :
       iteratedDeriv ν f ξ / k.factorial
 
 /-- Check (2.4): in degree `0` the de Boor–Fix functional is evaluation. -/
-theorem deBoorFix_zero (t : ℕ → ℝ) (i : ℕ) (ξ : ℝ) (f : ℝ → ℝ) :
+example (t : ℕ → ℝ) (i : ℕ) (ξ : ℝ) (f : ℝ → ℝ) :
     deBoorFix t 0 i ξ f = f ξ := by
   simp [deBoorFix]
 

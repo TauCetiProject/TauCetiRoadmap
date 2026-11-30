@@ -94,7 +94,7 @@ targets of the same standing, stated in prose.
 
 **Checks.**
 
-- `dividedDifference_zero`: one node gives the value (proved).
+- One node gives the value (a proved `example` in `Suggested.lean`).
 - `dividedDifference_one_eq_dslope`: two nodes give Mathlib's first divided difference `dslope`,
   the slope `(f(x₁) − f(x₀))/(x₁ − x₀)` for distinct nodes and `f'(x₀)` for equal ones (proved).
 - Nodes `(0, 0, 1)` and `f(y) = y³`: the value is `1`, the sum of the nodes, the limit of the
@@ -132,7 +132,16 @@ targets of the same standing, stated in prose.
   [DL, Ch. 4, (e), (7.4), p. 120]; [S, Thm 2.51, (2.93), p. 47]. Route: for distinct nodes,
   Rolle's theorem with multiplicities (RungePhenomenonAndLebesgueConstants §1.1, all
   multiplicities `1`) applied to `f` minus its Lagrange interpolant, with §1.2; repeated nodes by
-  continuity of the divided difference in the nodes [DL, Ch. 4, (f), p. 120].
+  the continuity below, as limits of distinct nodes.
+- **Continuity in the nodes** (`continuousOn_dividedDifference`). If `f` is `C^n` on an open set
+  `U`, the map `x ↦ [x₀, …, xₙ] f` is continuous on the nondecreasing tuples with entries in `U`
+  [DL, Ch. 4, (f), p. 120]. Route: on nondecreasing tuples the definition equals the
+  Hermite–Genocchi integral `∫_{Δₙ} f⁽ⁿ⁾(∑ sᵢ xᵢ) ds` over the standard simplex (induction on `n`
+  with the recurrence; the derivative branch is the case of equal nodes), which is continuous in
+  the nodes and also gives the mean value theorem directly. The derivative branch of §1.1 is the
+  limit of the distinct-node values by this theorem, and Leibniz's rule and the Peano form of
+  §2.3 pass from distinct to repeated nodes through it. Off the nondecreasing tuples it fails
+  (Checks).
 - **Leibniz's rule** (`dividedDifference_mul`).
   `[x₀, …, xₙ](fg) = ∑_k [x₀, …, x_k] f · [x_k, …, xₙ] g` for `f, g` of class `C^n` near the
   nodes [DL, Ch. 4, (j), (7.10), p. 121]; [SB, (2.4.5.1), p. 117].
@@ -147,6 +156,12 @@ targets of the same standing, stated in prose.
 - Negative control: `f(y) = |y|` at the nodes `(−1, 0, 1)` has divided difference `1`, while
   Mathlib's second derivative of `|y|` is `0` everywhere (it is junk `0` at the origin); the
   smoothness hypothesis of the mean value theorem is needed.
+- Negative control (continuity): the nodes `(0, 1, 0)` are not nondecreasing, and the definition
+  takes the derivative branch there because the first and last nodes agree: for `f(y) = y³` it
+  gives `f''(0)/2! = 0`, while at the nearby nodes `(0, 1, ε)` the recurrence gives
+  `([1, ε] f − [0, 1] f)/ε = 1 + ε → 1`, the sum of the nodes.
+- Nodes `(0, ε, 1)`, `f(y) = y³`: the value `1 + ε` tends to `1`, the value at `(0, 0, 1)`
+  (§1.1), as continuity requires.
 
 ## Layer 2: B-splines
 
@@ -168,8 +183,8 @@ targets of the same standing, stated in prose.
 
 **Checks.**
 
-- `bSpline_natCast_one_half`: on the knots `0, 1, 2` the degree-`1` B-spline is the hat
-  function, with value `1/2` at `1/2` (proved).
+- On the knots `0, 1, 2` the degree-`1` B-spline is the hat function, with value `1/2` at `1/2`
+  (a proved `example` in `Suggested.lean`).
 - Uniform knots `0, 1, 2, …` at `x = 3.5`: the cubic B-splines with indices `0, …, 3` take the
   values `1/48, 23/48, 23/48, 1/48` [SB, p. 120].
 - Negative control: dropping the convention `x / 0 = 0` (reading a vanishing denominator as
@@ -197,9 +212,12 @@ targets of the same standing, stated in prose.
   `7x³/4 − 9x²/2 + 3x`, with right derivative `3` at `0` and left derivative `0`.
 - Negative control: on the knots `0, 1, 1` (degree `1`) the point `1` has multiplicity `2 > k`,
   and the B-spline jumps from `1` to `0` there; the hypothesis `μ ≤ k` is needed.
-- Exact check (rational arithmetic) on the knots `0, 0, 0, 1, 2, 2, 3, 4, 4, 4, 4, 5`, degrees
-  `0` to `3`: the order of contact at every knot is at least `k − μ`, support and positivity
-  hold at 85 sample points per B-spline.
+- On the knots `0, 0, 0, 1, 2, 2, 3, 4, 4, 4, 4, 5`, degree `3`, `i = 4` (knots `2, 2, 3, 4, 4`):
+  the point `2` has multiplicity `2`, the piece on `[2, 3)` is `(x − 2)²(7 − 2x)/2`, with value
+  and first derivative `0` at `2`, matching the zero piece on the left, and second derivative `3`:
+  `C¹` and not `C²`; the values at `5/2, 3, 7/2` are `1/4, 1/2, 1/4`. The same knots, all degrees
+  `0` to `3` and every B-spline, give contact of order at least `k − μ` at every knot (rational
+  arithmetic).
 
 ### 2.3 Divided differences, derivative and Peano kernel
 
@@ -224,8 +242,9 @@ targets of the same standing, stated in prose.
   the knot sequence of §2.2, all degrees `0` to `3`, at the points `p/7`, `−3 ≤ p < 40`, that
   are not knots: the difference is `0`.
 - Peano kernel on the knots `(0, 1, 3)`, `f(y) = y³`: the divided difference is `4` and
-  `∫ 6y N(y) dy / (1! · 3) = 6 · 2 / 3 = 4`. Numerically also on `(0, 1/2, 1/2, 2)` and
-  `(0, 1, 2, 3, 5)` with `f(y) = eʸ sin 3y`, agreement to `10⁻¹⁵`.
+  `∫ 6y N(y) dy / (1! · 3) = 6 · 2 / 3 = 4`. With `f(y) = eʸ sin 3y`, on the knots
+  `(0, 1/2, 1/2, 2)` both sides are `−0.194378024398`, and on `(0, 1, 2, 3, 5)` both are
+  `−0.277594441350`.
 - Negative control: the truncated power `max(y − x, 0)^k` in place of the indicator form gives
   `1` for every `y` at `k = 0`, so its divided difference is `0` and the degree-`0` B-spline
   would vanish identically.
@@ -249,10 +268,12 @@ targets of the same standing, stated in prose.
 
 **Checks.**
 
-- `deBoorFix_zero`: in degree `0` the functional is evaluation at `ξ` (proved).
-- Exact check (sympy) of Marsden's identity in degree `3` on every nondegenerate knot interval of
-  the knot sequence of §2.2, and of the duality `λᵢ N_j = δᵢⱼ` for degrees `0` to `3` at six points
-  per support: all hold.
+- In degree `0` the functional is evaluation at `ξ` (a proved `example` in `Suggested.lean`).
+- Marsden in degree `1` on the knots `0, 1, 2, …` at `x = 3/2`: `N_{0,1} = N_{1,1} = 1/2` there,
+  and `(y − 1)/2 + (y − 2)/2 = y − 3/2`.
+- de Boor–Fix in degree `1` on the knots `0, 1, 2, …` at `ξ = 1/2`: `ψ_{0,1}(y) = y − 1`, so
+  `λ₀ f = f(1/2) + f'(1/2)/2`, which is `1/2 + 1/2 = 1` on the hat `N_{0,1}` and `0` on
+  `N_{1,1}`. The same duality holds exactly for degrees `0` to `3` on the knots of §2.2.
 - Negative control: the partition of unity fails on `[t 0, t k)` for `k ≥ 1`: on the knots
   `0, 1, 2, …` the cubic B-splines sum to `x³/6` at `x ∈ [0, 1)`.
 
@@ -325,10 +346,11 @@ targets of the same standing, stated in prose.
 **Checks.**
 
 - `N = 0`: the empty determinant is `1`, and the condition is vacuous.
-- Exact check (rational determinants) on 1872 random nondegenerate configurations and 500 with
-  degenerate B-splines, degrees `0` to `3`, and on 4800 configurations with knots in
-  `{0, 1, 2, 3}` (multiplicities up to `k + 2`) and sites among the half-integers, degrees `0` to
-  `2`: the two sides agree in every case.
+- Knots `0, 1, 2, 3`, degree `1` (hats on `[0, 2]` and `[1, 3]`): the sites `(1/2, 5/2)` give
+  the diagonal matrix with entries `1/2` and determinant `1/4`; the sites `(5/2, 11/4)` give
+  `N_{0,1}(5/2) = 0`, and the rows `(0, 1/2)`, `(0, 1/4)` have determinant `0`. Rational
+  determinants on random configurations of degrees `0` to `3`, with and without vanishing
+  B-splines, agree with the criterion in every case.
 - Negative control: with two equal sites (`τ` not strictly increasing) the determinant vanishes
   while the diagonal condition can hold: knots `0, 1, 2, 3`, degree `1`, `τ = (3/2, 3/2)`, both
   B-splines equal `1/2` there and the matrix has two equal rows.
@@ -391,7 +413,7 @@ targets of the same standing, stated in prose.
   least every step and `h ≤ K (x_{i+1} − xᵢ)`, the complete interpolant satisfies
   `|f^{(k)} − s^{(k)}| ≤ 2 L h^{4−k}` for `k ≤ 2` on `[a, b]` and `|f''' − s'''| ≤ 2 K L h` inside
   each piece [SB, (2.4.3.3), p. 109, after (2.4.3.2), p. 107]. The mesh ratio `K` enters only the
-  third-derivative bound.
+  third-derivative bound, as in the source's statement.
 - **Constants of Hall and Meyer** (`hallMeyerConst`, `completeSpline_error_le_hallMeyer`). The
   same with `c₀ = 5/384`, `c₁ = 1/24`, `c₂ = 3/8` for `k ≤ 2` and `(K + K⁻¹)/2 · L h` for the
   third derivative [Hall–Meyer, as reported in SB, p. 109, footnote 6].
@@ -408,8 +430,9 @@ targets of the same standing, stated in prose.
 
 - `f(y) = y⁴` (`L = 24`) on uniform meshes with 4, 10 and 40 steps: the ratios of the errors to
   `L h^{4−k}` are `0.0026, 0.0080, 0.0833, 0.5`, below `5/384, 1/24, 3/8` and `(K + K⁻¹)/2 = 1`.
-- Random meshes with `K = 22.2, 50.8, 3210`: third-derivative ratios `0.52, 1.54, 34.5`, below
-  `11.1, 25.4, 1605`.
+- `f(y) = y⁴` on the mesh `0, 1/10, 1` (`h = 9/10`, `K = 9`): the ratios are `0.0029`,
+  `0.0087`, `85/972 = 0.0874` for `k ≤ 2` and `19/18` for the third derivative, below
+  `5/384, 1/24, 3/8` and `(K + K⁻¹)/2 = 41/9`.
 - Sharpness: with `f⁽⁴⁾ = ±1` alternating on 160 unit intervals, `384 · |f − s|` and
   `24 · |f' − s'|` at the middle reach `5.0000` and `1.0000`.
 - Negative control: `n = 0` with `h < 0` makes the right side negative for `k = 1`; the
@@ -536,7 +559,8 @@ factorization).
 
 - **Fourier decay** (`daubechiesScaling_fourier_decay`). Let `φ ∈ L²(ℝ)` be refinable for a
   Daubechies mask of order `N`, with `∫ φ = 1`. Then `|φ̂(ω)| ≤ C (1 + |ω|)^{−s}` for every
-  `s < N(1 − ½ log₂ 3)` [C, (2.10.27), p. 106, with Def. 2.7.1, (2.7.5), p. 84]. Route: `∫ φ = 1`
+  `s < N(1 − ½ log₂ 3)`, at each `N ≥ 1` [C, (2.10.27), p. 106, from Thm 2.10.1, (2.10.14),
+  p. 104, with Def. 2.7.1, (2.7.5), p. 84]. Route: `∫ φ = 1`
   makes `φ` integrable (the integral is `0` otherwise), so `φ̂` is continuous and refinability
   forces `φ̂(ω) = ∏ₖ m(2⁻ᵏω)` with `φ̂(0) = 1`; every Daubechies mask of order `N` has the same
   `|m|²` (§6.1, by Bezout's theorem [C, (2.10.2)–(2.10.3), p. 99]), so Cohen's estimate for his
@@ -654,7 +678,7 @@ factorization).
 
 **Checks.**
 
-- `ℓ³` sequences of §7.2: `∑_{j ≥ 0} (2^{jα} σ_{2^j})^τ` is `0.728, 0.760, 1.095` against
+- `ℓ³` sequences of §7.2: `∑_{j ≥ 0} (2^{jα} σ_{2^j})^τ` is `0.776, 0.760, 1.096` against
   `‖c‖_τ^τ = ∑_{k ≥ 1} 1/(k(1 + ln k)²) = 1.693` for `τ = 1/2, 1, 2`.
 - Negative control: at `τ = p = 2` in `ℓ²` the sequence `c_k = k^{−1/2}(1 + ln k)⁻¹` has
   `‖c‖₂² = 1.693`, while `σ_{2^j}² = ∑_{k > 2^j} c_k²` is about `1/(1 + j ln 2)`, so
@@ -712,6 +736,11 @@ Not owned:
   approximation in `L²` ([ClassicalApproximationSpaces][cas], Parts A–E, in particular
   CA-E02–CA-E08). Its Scope names B-splines among its objects; its only B-spline target is the
   dyadic basis of CA-E03, which is the instance of the B-splines on arbitrary knots built here.
+- The Peano kernel of a quadrature rule and the Peano kernel theorem
+  ([QuadratureRulesAndPeanoKernels](../QuadratureRulesAndPeanoKernels/README.md), Layer 1, §1.1,
+  with the same truncated power of degree `0`). The Peano form of §2.3 is a different statement:
+  its functional is a divided difference, with derivative terms at repeated knots, and its kernel
+  is the B-spline.
 - Unconditional bases, the `ℓᵖ` unit-vector bases and the Haar basis of `Lᵖ[0, 1]`
   (BanachSpaceTheory §§3.3–3.5; Mathlib's `UnconditionalSchauderBasis`).
 - The dilation and translation of `Lᵖ` (Tau Ceti).
