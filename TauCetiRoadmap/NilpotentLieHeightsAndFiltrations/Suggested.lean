@@ -19,8 +19,8 @@ neither a layer nor the roadmap. Each is statable against the pinned Mathlib and
 The headline statements are:
 
 * Layer 0: grids and the conversion from integral forms to heights;
-* Layer 1: Cramer bases of kernels, flag-adapted bases drawn from spanning sets, and lattices cut
-  out by integer matrices;
+* Layer 1: Cramer bases of kernels, generalized inverses and the projection onto the kernel,
+  flag-adapted bases drawn from spanning sets, and lattices cut out by integer matrices;
 * Layer 2: structure constants under a change of basis;
 * Layer 3: filtrations indexed by an ordering, adapted bases with the nesting property, and their
   height-bounded form;
@@ -28,7 +28,13 @@ The headline statements are:
 * Layer 5: Witt's dimension formula for free nilpotent Lie algebras;
 * Layer 7: denominators and `ℓ¹` bounds of the universal BCH word coefficients, product
   polynomials in coordinates, grid closure and BCH-stable lattices;
-* Layer 8: coordinates of the second kind for a nesting basis.
+* Layer 8: coordinates of the second kind for a nesting basis: bijectivity, the triangular
+  polynomial form of the coordinate map and its inverse, and the group law in these coordinates.
+
+The Lyndon basis of free Lie algebras with integer structure constants (README 5.1, 5.3, 5.4) is a
+headline theorem that is not stated here: neither pin has Lyndon words or their standard
+bracketing. `dynkinProduct_heisenberg` is a sanity check of the normalisation of
+`dynkinProduct`, not a theorem of the roadmap.
 
 The BCH group itself belongs to the roadmap ScatteringDiagrams (§0.4), which neither pin
 implements. Here the `k`-fold product is prototyped by its Dynkin expansion `dynkinProduct`, a
@@ -88,6 +94,24 @@ theorem exists_int_basis_ker {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℤ) (M : �
       Submodule.span ℚ (Set.range fun a j => (v a j : ℚ)) =
         LinearMap.ker (A.map (Int.cast : ℤ → ℚ)).mulVecLin ∧
       ∀ a j, |v a j| ≤ (((ratRank A).factorial * M ^ ratRank A : ℕ) : ℤ) := by
+  sorry
+
+/-- **Generalized inverses and projections** (README 1.3): an integer matrix `A` of rank `r` with
+entries at most `M` has a generalized inverse `δ⁻¹ S` (`A (δ⁻¹ S) A = A`), and the projection
+`1 − δ⁻¹ S A` onto `ker A` is `δ⁻¹ P`, with `δ ≠ 0` and `S`, `P` integer matrices, all with entries
+at most `r! Mʳ`. -/
+theorem exists_int_generalizedInverse {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℤ) (M : ℕ)
+    (hA : ∀ i j, |A i j| ≤ M) :
+    ∃ (δ : ℤ) (S : Matrix (Fin n) (Fin m) ℤ) (P : Matrix (Fin n) (Fin n) ℤ), δ ≠ 0 ∧
+      |δ| ≤ (((ratRank A).factorial * M ^ ratRank A : ℕ) : ℤ) ∧
+      (∀ i j, |S i j| ≤ (((ratRank A).factorial * M ^ ratRank A : ℕ) : ℤ)) ∧
+      (∀ i j, |P i j| ≤ (((ratRank A).factorial * M ^ ratRank A : ℕ) : ℤ)) ∧
+      A.map (Int.cast : ℤ → ℚ) * ((δ : ℚ)⁻¹ • S.map (Int.cast : ℤ → ℚ)) *
+          A.map (Int.cast : ℤ → ℚ) = A.map (Int.cast : ℤ → ℚ) ∧
+      (δ : ℚ)⁻¹ • P.map (Int.cast : ℤ → ℚ) =
+        1 - (δ : ℚ)⁻¹ • S.map (Int.cast : ℤ → ℚ) * A.map (Int.cast : ℤ → ℚ) ∧
+      LinearMap.range ((δ : ℚ)⁻¹ • P.map (Int.cast : ℤ → ℚ)).mulVecLin =
+        LinearMap.ker (A.map (Int.cast : ℤ → ℚ)).mulVecLin := by
   sorry
 
 /-- **Lattices cut out by integer matrices** (README 1.6): if `B y` is integral and `δ` is a
@@ -154,8 +178,15 @@ variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 def lowerCentralFiltration (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L] :
     LieFiltration ℕ R L where
   layer n := (LieModule.lowerCentralSeries R L L (n - 1)).toSubmodule
-  antitone := sorry
-  lie_mem := sorry
+  antitone _ _ h := LieModule.antitone_lowerCentralSeries R L L (Nat.sub_le_sub_right h 1)
+  lie_mem {i j x y} hx hy := by
+    rcases Nat.eq_zero_or_pos i with rfl | hi
+    · simpa using (LieModule.lowerCentralSeries R L L (j - 1)).lie_mem hy
+    rcases Nat.eq_zero_or_pos j with rfl | hj
+    · simpa using lie_mem_left R L (LieModule.lowerCentralSeries R L L (i - 1)) x y hx
+    have h := TauCeti.lie_lowerCentralSeries_le L (i - 1) (j - 1)
+      (LieSubmodule.lie_mem_lie (R := R) hx hy)
+    rwa [show i - 1 + (j - 1) + 1 = i + j - 1 by omega] at h
 
 /-- The lower central filtration is the smallest filtration with `F 1 = L` (README 3.1). -/
 theorem lowerCentralFiltration_le (F : LieFiltration ℕ R L) (h1 : F.layer 1 = ⊤) (n : ℕ) :
@@ -318,7 +349,8 @@ noncomputable def dynkinProduct (K : Type*) [Field K] [CharZero K] [LieAlgebra K
   ∑ n ∈ Finset.Icc 1 s, ∑ w : Fin n → Fin k,
     ((bchWordCoeff k s (List.ofFn w) / n : ℚ) : K) • rightNormed (List.ofFn (x ∘ w))
 
-/-- Check (README 7.2): in the Heisenberg algebra, `X ⋆ Y = X + Y + Z/2`. -/
+/-- Sanity check of the normalisation of `dynkinProduct` (the factor `1/n` and the right-normed
+bracket), from the Check of README 7.2: in the Heisenberg algebra, `X ⋆ Y = X + Y + Z/2`. -/
 theorem dynkinProduct_heisenberg :
     dynkinProduct ℚ 2 ![TauCeti.heisenbergX ℚ, TauCeti.heisenbergY ℚ] =
       TauCeti.heisenbergX ℚ + TauCeti.heisenbergY ℚ + (1 / 2 : ℚ) • TauCeti.heisenbergZ ℚ := by
@@ -366,13 +398,60 @@ end Layer7
 
 section Layer8
 
-variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
+universe u v
+
+/-- The coordinates of the second kind `ψ(t) = exp(t₀ e₀) ⋆ ⋯ ⋆ exp(t_{d−1} e_{d−1})` (README
+Layer 8; GT, Definition A.1), with the product computed by `dynkinProduct K s`. -/
+noncomputable def secondKind {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (e : Basis (Fin d) K L) (s : ℕ) (t : Fin d → K) : L :=
+  dynkinProduct K s fun a => t a • e a
 
 /-- **Coordinates of the second kind** (README 8.1; GT, Lemma A.2): for a nesting basis of a Lie
-algebra of class at most `s`, `t ↦ exp(t₀ e₀) ⋆ ⋯ ⋆ exp(t_{d−1} e_{d−1})` is a bijection. -/
-theorem bijective_secondKind {d : ℕ} (e : Basis (Fin d) K L) (he : IsNesting e) (s : ℕ)
+algebra of class at most `s`, `ψ` is a bijection. -/
+theorem bijective_secondKind {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (e : Basis (Fin d) K L) (he : IsNesting e) (s : ℕ)
     (hs : LieModule.lowerCentralSeries K L L s = ⊥) :
-    Function.Bijective fun t : Fin d → K => dynkinProduct K s fun a => t a • e a := by
+    Function.Bijective (secondKind e s) := by
+  sorry
+
+/-- **Triangular form of the second-kind coordinates** (README 8.1; GT, Lemma A.2 (i)): the
+`e`-coordinates of `ψ(t)` are `t_l + p_l(t_{<l})`, with `p_l` of degree at most `s` and without
+terms of degree below two, and `ψ⁻¹(u)` has coordinates `u_l + p̃_l(u_{<l})` with `p̃_l` of degree
+at most `sˡ`; every coefficient has height at most `C (D (M + 1))^E`, for constants `C`, `E`
+depending only on `d` and `s`. -/
+theorem exists_secondKind_polynomial (d s : ℕ) :
+    ∃ C E : ℕ, ∀ {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
+      (e : Basis (Fin d) K L), IsNesting e → LieModule.lowerCentralSeries K L L s = ⊥ →
+      ∀ (c : Fin d → Fin d → Fin d → ℚ), (∀ i j l, lieStructureConst e i j l = c i j l) →
+      ∀ D M : ℕ, 1 ≤ D → (∀ i j l, ∃ z : ℤ, (D : ℚ) * c i j l = z) →
+        (∀ i j l, |c i j l| ≤ M) →
+      ∃ p p' : Fin d → MvPolynomial (Fin d) ℚ,
+        (∀ l, (p l).vars ⊆ Finset.Iio l ∧ (p l).totalDegree ≤ s ∧
+          ∀ m ∈ (p l).support, 2 ≤ m.degree) ∧
+        (∀ l, (p' l).vars ⊆ Finset.Iio l ∧ (p' l).totalDegree ≤ s ^ (l : ℕ)) ∧
+        (∀ l m, Height.mulHeight₁ ((p l).coeff m) ≤ C * (((D * (M + 1)) ^ E : ℕ) : ℝ) ∧
+          Height.mulHeight₁ ((p' l).coeff m) ≤ C * (((D * (M + 1)) ^ E : ℕ) : ℝ)) ∧
+        (∀ t l, e.repr (secondKind e s t) l = t l + MvPolynomial.aeval t (p l)) ∧
+        ∀ x, secondKind e s (fun l => e.repr x l + MvPolynomial.aeval (fun i => e.repr x i) (p' l))
+          = x := by
+  sorry
+
+/-- **The group law in coordinates of the second kind** (README 8.2; GT, Lemma A.3):
+`ψ(t) ⋆ ψ(u) = ψ(v)` with `v_l = t_l + u_l + P_l(t_{<l}, u_{<l})`, the variable `(0, i)` standing
+for `t_i` and `(1, i)` for `u_i`, where `P_l` has degree at most `E` and coefficients of height at
+most `C (D (M + 1))^E`, for constants `C`, `E` depending only on `d` and `s`. -/
+theorem exists_secondKind_mul_polynomial (d s : ℕ) :
+    ∃ C E : ℕ, ∀ {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
+      (e : Basis (Fin d) K L), IsNesting e → LieModule.lowerCentralSeries K L L s = ⊥ →
+      ∀ (c : Fin d → Fin d → Fin d → ℚ), (∀ i j l, lieStructureConst e i j l = c i j l) →
+      ∀ D M : ℕ, 1 ≤ D → (∀ i j l, ∃ z : ℤ, (D : ℚ) * c i j l = z) →
+        (∀ i j l, |c i j l| ≤ M) →
+      ∃ P : Fin d → MvPolynomial (Fin 2 × Fin d) ℚ,
+        (∀ l, (P l).vars ⊆ Finset.univ ×ˢ Finset.Iio l ∧ (P l).totalDegree ≤ E) ∧
+        (∀ l m, Height.mulHeight₁ ((P l).coeff m) ≤ C * (((D * (M + 1)) ^ E : ℕ) : ℝ)) ∧
+        ∀ t u : Fin d → K, dynkinProduct K s ![secondKind e s t, secondKind e s u] =
+          secondKind e s fun l =>
+            t l + u l + MvPolynomial.aeval (fun p : Fin 2 × Fin d => ![t, u] p.1 p.2) (P l) := by
   sorry
 
 end Layer8

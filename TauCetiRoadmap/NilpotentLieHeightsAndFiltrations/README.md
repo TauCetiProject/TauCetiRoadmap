@@ -104,8 +104,10 @@ BCH group of ScatteringDiagrams §0.4.
    `lieStructureConst e i j l = e.repr ⁅e i, e j⁆ l`. The basis has *rational structure
    constants* when each of these is the image of a rational number; the rationals are then
    written `c i j l`.
-7. **Filtrations.** An *ordering* is a commutative monoid `I` with a partial order, as in GTZ,
-   Definition 6.7; the three used are `ℕ` (degree), `σ → ℕ` with the product order
+7. **Filtrations.** An *ordering* is a commutative monoid `I` with a partial order. This keeps
+   only the monoid and the order of GTZ, Definition 6.7, which also asks that `0` be the least
+   element, that `i ≤ j` imply `i + k ≤ j + k`, and that initial segments be finite; the three
+   orderings used satisfy all of these axioms. They are `ℕ` (degree), `σ → ℕ` with the product order
    (multidegree), and the sector `DR = {(d, r) : r ≤ d}` of `ℕ ×ₗ ℕ` with the lexicographic order
    (degree–rank). An `I`-filtration of a Lie algebra `L` over `R` is a family of `R`-submodules
    `F_i`, `i ∈ I`, antitone in `i`, with `⁅F_i, F_j⁆ ⊆ F_{i+j}` (`LieFiltration I R L`; GTZ,
@@ -140,8 +142,9 @@ BCH group of ScatteringDiagrams §0.4.
     parameter; theorems with such constants are stated `∃ C E, ∀ …`.
 13. **Names.** Names in code font are declarations of Mathlib or of the pinned Tau Ceti, or
     declarations of [`Suggested.lean`](Suggested.lean), which declares everything in its own
-    namespace and uses plain names for what is proposed here as Mathlib-style
-    (`LieFiltration`, `Module.Basis.IsNesting`, …). Names in italics are proposed names for
+    namespace and uses plain names for what is proposed here as Mathlib-style: for instance
+    `LieFiltration`, and `IsNesting`, proposed for the library as `Module.Basis.IsNesting`. Names
+    in italics are proposed names for
     targets not prototyped there. This README is the specification.
 
 ## Layer 0: heights of rationals, integral forms and grids
@@ -265,7 +268,7 @@ Prove:
 - `A = [1 1 1]` (`r = 1`, `M = 1`): the Cramer basis of `ker A` is `(−1, 1, 0)`, `(−1, 0, 1)`,
   with entries at most `1! · 1 = 1`.
 - `A = [2 3]`: `ker A` is spanned by `(−3, 2)`, and no integer kernel vector has entries at most
-  `1`, so the factor `Mʳ` cannot be replaced by `r!`.
+  `1`, so the bound `r! Mʳ` cannot be replaced by `r!` alone.
 
 *Needs:* 1.1.
 
@@ -369,8 +372,8 @@ in `D_x⁻¹ℤ`, has coordinates of absolute value at most `(d² M)^{n−1} A�
 **Checks.**
 
 - The Heisenberg algebra `TauCeti.heisenberg ℚ` with basis `X, Y, Z` (Tau Ceti's
-  `TauCeti.heisenbergBasis`, of the vectors `heisenbergX`, `heisenbergY`, `heisenbergZ`) has `c X Y Z = 1`, `c Y X Z = −1` and all other
-  constants zero, so `D = M = 1`.
+  `TauCeti.heisenbergBasis`, of the vectors `heisenbergX`, `heisenbergY`, `heisenbergZ`) has
+  `c X Y Z = 1`, `c Y X Z = −1` and all other constants zero, so `D = M = 1`.
 
 *Needs:* Mathlib `Module.Basis`, `LieAlgebra`; Tau Ceti `TauCeti.heisenberg`.
 
@@ -379,7 +382,8 @@ in `D_x⁻¹ℤ`, has coordinates of absolute value at most `(d² M)^{n−1} A�
 Let `b_i = Σ_a P_{ia} e_a` with `P` an invertible integer matrix with entries at most `M_P`.
 Prove that the structure constants of `b` lie in `(D · det P)⁻¹ℤ` and have absolute value at most
 `d³ (d−1)! M_P^{d+1} M`, through the transport formula
-`c'_{ij}{}^l = Σ_{a, a', m} P_{ia} P_{ja'} c_{aa'}{}^m (P⁻¹)_{ml}` and 1.1. Prove the rational
+`c' i j l = Σ_{a, a', m} P i a · P j a' · c a a' m · P⁻¹ m l`, where `c'` are the structure
+constants of `b`, and 1.1. Prove the rational
 version: if `b` has height at most `H` in `e` and `e` has structure constants of height at most
 `H`, the structure constants of `b` have height at most `C_d H^{E_d}` for constants depending only
 on `d`.
@@ -422,10 +426,10 @@ Define `LieFiltration I R L` (Convention 7) and, for `ℕ`, prove:
 - the lower central filtration `F_n = lowerCentralSeries R L L (n − 1)` (with `F₀ = L`) is a
   filtration with `F₁ = L`, and it is the smallest: every filtration with `F₁ = L` contains it
   termwise; hence `F₁ = L` and degree at most `s` give class at most `s`;
-- products, pullbacks along Lie homomorphisms, pushforwards along surjections, quotients by ideals
-  `(F_i + I)/I`, restrictions `F_i ∩ S` to subalgebras, base change, and the rescaling
-  `F^{(m)}_i = F_{⌈i/m⌉}` are filtrations (GTZ, Examples 6.13 and 6.14, for groups), with the
-  evident degrees (`m s` for the rescaling);
+- products, pullbacks along Lie homomorphisms, pushforwards along surjections and restrictions
+  `F_i ∩ S` to subalgebras (GTZ, Examples 6.13 and 6.14, for groups), as well as quotients by
+  ideals `(F_i + I)/I`, base change and the rescaling `F^{(m)}_i = F_{⌈i/m⌉}`, are filtrations,
+  with the evident degrees (`m s` for the rescaling);
 - for an ordering `I`, an `I`-filtration `F` and an additive monoid homomorphism `ν : I → ℕ`, the
   family `n ↦ ⨆_{ν i ≥ n} F_i` is an `ℕ`-filtration; 4.3 uses it for total and weighted
   degree.
@@ -529,8 +533,9 @@ the lexicographic order. Prove:
 - `d ↦ G_{(d,0)}` is an `ℕ`-filtration of degree at most `s` (GTZ, Example 6.11);
 - the layers listed in lexicographic order form a descending chain, and when `G_{(1,0)} = L`,
   `⁅L, G_p⁆ ⊆ G_{p⁺}` with `p⁺` the successor of `p` in `DR`, so the chain is a central series;
-- iterated brackets of `x_j ∈ G_{(i_j,0)}` with `Σ i_j > s`, or `Σ i_j = s` and more than `r`
-  terms, vanish (GTZ, Example 6.10).
+- iterated brackets of `x_j ∈ G_{(i_j,0)}` vanish when `Σ i_j > s`, and when every `i_j ≥ 1`,
+  `Σ i_j = s` and there are more than `r` terms (GTZ, Example 6.10, where the condition
+  `i_j ≥ 1` is missing).
 
 **The canonical degree–rank filtration.** For an `ℕ`-filtration `F` with `F₁ = L`, define for
 `(d, r) ∈ DR` the layer `F_{(d,r)} = F_{d+1} + span T(d, max(r, 1))`, where `T(d, r)` is the set
@@ -549,9 +554,14 @@ with leaves of positive degree). Prove:
 
 - `ℝ` with `G_{(d',r')} = ℝ` for `(d', r') ≤ (d, 1)` and `0` otherwise has degree–rank at most
   `(d, 1)` (GTZ, Example 6.12).
-- For the free nilpotent algebra of class 3 on two generators of degree 1 (5.3), `F_{(3,3)}` is
-  spanned by `[x, [x, y]]` and `[y, [y, x]]` and `F_{(3,2)} = F_{(3,1)} = F_3`, since a leaf may be
-  the degree-2 element `[x, y]`.
+- The condition `i_j ≥ 1` in the third bullet is needed: in the Heisenberg algebra
+  (`[X, Y] = Z`), the layers `G_{(0,0)} = L`, `G_{(1,0)} = G_{(1,1)} = span(Y, Z)` and `0`
+  otherwise form a degree–rank filtration of degree–rank at most `(1, 1)`, and `Y ∈ G_{(1,0)}`,
+  `X ∈ G_{(0,0)}` give two terms of total degree `1` with `[Y, X] = −Z ≠ 0`.
+- For the free weighted model of class 3 (5.3) on `x < x'` of weight 1 and `y` of weight 2, with
+  its weight filtration, `F_{(3,3)}` is spanned by `[x, [x, x']]` and `[x', [x', x]]`, while
+  `F_{(3,2)} = F_{(3,1)} = F_3` also contains `[x, y]` and `[x', y]`, since a leaf may be the
+  degree-2 element `y`.
 
 *Needs:* 3.1, 4.1.
 
@@ -781,8 +791,9 @@ Prove also:
 
 **Checks.**
 
-- Heisenberg (`d = 3`, `D = M = 1`, `s = 2`, `k = 2`): `P_Z = x_{0,Z} + x_{1,Z} +
-  (x_{0,X} x_{1,Y} − x_{0,Y} x_{1,X})/2`, with denominator `2`, which divides `D_2 = 8`.
+- Heisenberg (`d = 3`, `D = M = 1`, `s = 2`, `k = 2`): for `x₀ = aX + bY + cZ` and
+  `x₁ = a'X + b'Y + c'Z`, the `Z`-coordinate of `x₀ ⋆ x₁` is `c + c' + (a b' − b a')/2`, with
+  denominator `2`, which divides `D_2 = 8`.
 
 *Needs:* 7.1, 7.2, 2.1.
 
@@ -821,7 +832,8 @@ constant `s N_P T^{s−1}`.
 
 Let `L` over `K` have class at most `s` and a basis `e : Basis (Fin d) K L` with the nesting
 property and rational structure constants in `D⁻¹ℤ` of absolute value at most `M`. Write
-`ψ(t) = exp(t₀ e₀) ⋆ ⋯ ⋆ exp(t_{d−1} e_{d−1})` (GT, Definition A.1).
+`ψ(t) = exp(t₀ e₀) ⋆ ⋯ ⋆ exp(t_{d−1} e_{d−1})` (GT, Definition A.1; `secondKind e s` in
+`Suggested.lean`).
 
 ### 8.1 The coordinate map
 
@@ -853,7 +865,7 @@ Prove (GT, Lemma A.3, and Lemma A.2 (ii)):
   weighted degree at most `ω l` (hence of degree at most `s`) for an adapted basis with monotone
   weights, and with coefficients of height at most `C (D(M+1))^E`;
 - for a Lie subalgebra `S` with a nesting basis `e'` whose vectors have rational `e`-coordinates
-  of height at most `H`, the maps `ψ_e⁻¹ ∘ ψ_{e'}` and `ψ_{e'}⁻¹ ∘ ψ_e` (on `ψ_e(S)`) are
+  of height at most `H`, the maps `ψ_e⁻¹ ∘ ψ_{e'}` and `ψ_{e'}⁻¹ ∘ ψ_e` (on `ψ_e⁻¹(S)`) are
   polynomial, of degree bounded in terms of `d` and `s`, with coefficients of height at most
   `C (D (M + 1) H)^E`;
 - **grids.** If `t ∈ (q⁻¹ℤ)ᵈ` then the first-kind coordinates of `ψ(t)` lie in
@@ -872,8 +884,9 @@ Prove (GT, Lemma A.3, and Lemma A.2 (ii)):
 - **Heisenberg.** The running example: structure constants (2.1), adapted and nesting bases
   (3.2), the BCH product and its denominators (7.2–7.4), and coordinates of the second kind
   (8.1–8.2), all checked against unitriangular matrices.
-- **Free nilpotent algebras.** Class 3 on two generators: dimension 5 by Witt's formula (5.1),
-  its canonical degree–rank filtration (4.2) and its free degree–rank quotients (5.4).
+- **Free nilpotent algebras.** Class 3 on two generators: dimension 5 by Witt's formula (5.1).
+  On `x, x'` of weight 1 and `y` of weight 2: the canonical degree–rank filtration of the free
+  weighted model (4.2) and its free degree–rank quotient (5.4).
 
 ## Downstream consumers
 
@@ -1002,9 +1015,9 @@ Layers 7 and 8 use no other item.
 
 ## Provenance
 
-This roadmap was extracted from a Lean development of Hindman's finite sums-and-products
-theorem, part of whose code is derived from openai/math (Apache-2.0, commit `adc7f124`). That
-source contains quantitative versions over `ℚ` of the following:
+This section is secondary and prescribes nothing. A Lean development of Hindman's finite
+sums-and-products theorem, part of whose code is derived from openai/math (Apache-2.0, commit
+`adc7f124`), contains quantitative versions over `ℚ` of the following:
 - denominators of BCH coordinate polynomials, with non-explicit universal constants, and the
   closure of grids under products with quasi-polynomial bounds;
 - BCH-stable integral lattices `Bℤᵈ` with `B` bounded by a universal constant times `H^{d³} l`;
@@ -1015,18 +1028,18 @@ source contains quantitative versions over `ℚ` of the following:
 - degree–rank filtrations generated by filtered Lie trees, multidegree filtrations, weighted free
   nilpotent models with tree generators, and the squarefree polarisation algebra.
 
-This roadmap sharpens the bounds (explicit universal denominators `n! L_n`, kernel bounds
-`r! Mʳ`), generalises from `ℚ` to fields of characteristic zero and commutative rings where no
-height appears, and adds the Lyndon basis, Witt's formula, the multidegree and degree–rank free
-models with integer structure constants, and coordinates of the second kind. The source is not
-prescriptive.
+The bounds here are sharper (explicit universal denominators `n! L_n`, kernel bounds `r! Mʳ`),
+the statements are over fields of characteristic zero or commutative rings wherever no height
+appears, and the Lyndon basis, Witt's formula, the multidegree and degree–rank free models with
+integer structure constants and the coordinates of the second kind have no counterpart in that
+source.
 
 ## References
 
 - [GT] B. Green and T. Tao, *The quantitative behaviour of polynomial orbits on nilmanifolds*,
   Ann. of Math. 175 (2012) 465–540, arXiv:0709.3562: Definitions 2.1, 2.3, 2.4, A.1 and Lemmas
   A.2, A.3 (Layer 0 heights, Layer 8).
-- [GTZ] B. Green, T. Tao and T. Ziegler, *An inverse theorem for the Gowers U^{s+1}[N]-norm*,
+- [GTZ] B. Green, T. Tao and T. Ziegler, *An inverse theorem for the Gowers Uˢ⁺¹[N]-norm*,
   Ann. of Math. 176 (2012) 1231–1372, arXiv:1009.3998: Definitions 6.7–6.9, Examples 6.10–6.14
   (Layers 3–4).
 - L. J. Corwin and F. P. Greenleaf, *Representations of nilpotent Lie groups and their
@@ -1036,6 +1049,6 @@ prescriptive.
 - J.-P. Serre, *Lie Algebras and Lie Groups*, Lecture Notes in Math. 1500, Springer 1992,
   Part I, Chapter IV (free Lie algebras, Hall bases, the Hausdorff series).
 - J. Leng, A. Sah and M. Sawhney, *Quasipolynomial bounds for the inverse theorem for the Gowers
-  U^{s+1}[N]-norm*, arXiv:2402.17994 (the consumer of Layers 1, 5 and 6).
+  Uˢ⁺¹[N]-norm*, arXiv:2402.17994 (the consumer of Layers 1, 5 and 6).
 - OpenAI, openai/math at commit `adc7f124` (Apache-2.0): the formalization summarised under
   Provenance.
