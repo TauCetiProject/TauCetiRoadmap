@@ -603,12 +603,14 @@ and a family of meshes has `(T n).domainOpens = Ω` for all `n`.
   `-div(Aᵀ ∇z) = g` is the first-order part of some `w ∈ H²(Ω)` with `|w|_{2,2} ≤ Creg ‖g‖`. This
   is the elliptic regularity of convex or smooth domains; no roadmap on main proves it for convex
   polyhedra (PDE's regularity theory is for smooth domains), so it is a hypothesis.
-- **Aubin–Nitsche** (`exists_aubinNitsche`): under adjoint `H²` regularity, shape regularity and
-  connected stars, `‖u - u_h‖_{L²} ≤ C h ‖∇(u - u_h)‖`. Ern–Guermond II, Lemma 32.11 with the
-  smoothing property (32.18), p. 122; Brenner–Scott (5.4.8) with (5.4.7), p. 137.
+- **Aubin–Nitsche** (`exists_aubinNitsche`): for `1 ≤ k`, under adjoint `H²` regularity, shape
+  regularity and connected stars, `‖u - u_h‖_{L²} ≤ C h ‖∇(u - u_h)‖`. Ern–Guermond II,
+  Lemma 32.11 with the smoothing property (32.18), p. 122; Brenner–Scott (5.4.8) with (5.4.7),
+  p. 137.
   Proof route: the abstract lemma of 1.4 with `g = u - u_h` and the Scott–Zhang estimate for `z`.
-- **`L²` rate** (`exists_galerkin_L2_rate`): with the hypotheses of the rate in 6.2 and adjoint
-  `H²` regularity, `‖u - u_h‖_{L²} ≤ C h^{s+1} |w|_{s+1,2}`. Brenner–Scott (5.4.8), p. 137.
+- **`L²` rate** (`exists_galerkin_L2_rate`): for `1 ≤ k`, with the hypotheses of the rate in 6.2
+  and adjoint `H²` regularity, `‖u - u_h‖_{L²} ≤ C h^{s+1} |w|_{s+1,2}`. Brenner–Scott (5.4.8),
+  p. 137. Proof route: Aubin–Nitsche, then the rate of 6.2.
 
 *Needs:* 1.4, 5.2, 6.2.
 
@@ -620,6 +622,11 @@ and a family of meshes has `(T n).domainOpens = Ω` for all `n`.
 - Negative control: on the L-shaped domain `(-1, 1)² \ [0, 1)²` the solution `r^{2/3} sin(2θ/3)`
   of the Laplace equation is not in `H²`, adjoint `H²` regularity fails, and the `L²` rate of
   piecewise linears is `h^{4/3}`, not `h²`.
+- Negative control: `1 ≤ k` cannot be dropped from either statement. For `k = s = 0`, `d = 1`,
+  `Ω = (0, 1)`, `A = 1`, `f = 1` and uniform meshes with `n + 1` cells, a continuous piecewise
+  constant function vanishing at `0` is zero, so the Galerkin solution is zero. With
+  `u = x(1 - x)/2`, `‖u‖_{L²} = 0.09129` and `‖∇u‖ = 0.2887`, and `‖u‖ ≤ C h ‖∇u‖` with
+  `h = 1/(n + 1)` fails once `n + 1 > √10 C ≈ 3.162 C`.
 
 ## Downstream consumers
 

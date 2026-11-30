@@ -684,7 +684,7 @@ def HasAdjointH2Regularity (Ω : Opens (E d)) (A : E d → Matrix (Fin d) (Fin d
       ∃ w : Wkp volume Ω 2 2, Wkp.firstOrder 1 w = (z : W1p volume Ω 2) ∧
         seminorm 2 2 le_rfl w ≤ Creg * ‖g‖
 
-/-- **Aubin–Nitsche** (README 6.3) under adjoint `H²` regularity. -/
+/-- **Aubin–Nitsche** (README 6.3) for `1 ≤ k` under adjoint `H²` regularity. -/
 theorem exists_aubinNitsche {lam Lam σ Creg : ℝ} {k : ℕ} (hk : 1 ≤ k)
     (hA : UniformlyEllipticOn (Ω : Set (E d)) A lam Lam)
     (hAm : AEStronglyMeasurable A (volume.restrict (Ω : Set (E d))))
@@ -698,8 +698,8 @@ theorem exists_aubinNitsche {lam Lam σ Creg : ℝ} {k : ℕ} (hk : 1 ≤ k)
             C * (T n).meshSize *
               ‖W1p.gradient ((u : W1p volume Ω 2) - (uh : W1p volume Ω 2))‖ := sorry
 
-/-- **`L²` rate** `h^{s+1}` (README 6.3). -/
-theorem exists_galerkin_L2_rate {lam Lam σ Creg : ℝ} {k s : ℕ} (hsk : s ≤ k)
+/-- **`L²` rate** `h^{s+1}` for `1 ≤ k`, `s ≤ k` (README 6.3). -/
+theorem exists_galerkin_L2_rate {lam Lam σ Creg : ℝ} {k s : ℕ} (hk : 1 ≤ k) (hsk : s ≤ k)
     (hA : UniformlyEllipticOn (Ω : Set (E d)) A lam Lam)
     (hAm : AEStronglyMeasurable A (volume.restrict (Ω : Set (E d))))
     (hreg : HasAdjointH2Regularity Ω A Creg) :
