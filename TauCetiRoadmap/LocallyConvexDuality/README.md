@@ -189,11 +189,11 @@ topology on `E` of uniform convergence on the members of `𝔖`: the topology in
 `x ↦ UniformOnFun.ofFun 𝔖 (fun y ↦ B x y)` from Mathlib's `F →ᵤ[𝔖] 𝕜`. Prove:
 
 - `polarTopology B 𝔖` makes `E` a topological additive group. It makes `E` a topological vector
-  space if and only if every member of `𝔖` is `σ(F, E)`-bounded, that is
-  `∀ S ∈ 𝔖, ∀ x, BddAbove ((fun y ↦ ‖B x y‖) '' S)`. In that case it is locally convex, given by
-  the seminorms `p_S x = ⨆ y ∈ S, ‖B x y‖` for `S ∈ 𝔖` (`WithSeminorms`), and the sets
-  `B.flip.polar S'`, for `S'` a finite union of scalar multiples of members of `𝔖`, form a basis
-  of neighbourhoods of zero.
+  space if and only if every member of `𝔖` is `σ(F, E)`-bounded
+  (`continuousSMul_polarTopology_iff`), that is `∀ S ∈ 𝔖, ∀ x, BddAbove ((fun y ↦ ‖B x y‖) '' S)`.
+  In that case it is locally convex, given by the seminorms `p_S x = ⨆ y ∈ S, ‖B x y‖` for `S ∈ 𝔖`
+  (`WithSeminorms`), and the sets `B.flip.polar S'`, for `S'` a finite union of scalar multiples of
+  members of `𝔖`, form a basis of neighbourhoods of zero.
 - It is Hausdorff if and only if for every `x ≠ 0` there are `S ∈ 𝔖` and `y ∈ S` with `B x y ≠ 0`.
 - It is antitone in `𝔖` (a larger family gives a finer topology), and it does not change when
   `𝔖` is replaced by its saturation: the family of subsets of `σ(F, E)`-closed absolutely convex
@@ -278,8 +278,8 @@ the same bounded sets (Schaefer–Wolff, Ch. IV §3; Bourbaki, EVT IV §1; Macke
 ### 0.5 The Mackey topology and the Mackey–Arens theorem
 
 Define `LinearMap.mackeyTopology B`, the topology `τ(E, F)`: `polarTopology B 𝔎` for the family
-`𝔎` of absolutely convex subsets of `F` that are compact in `WeakBilin B.flip`. By §0.2 it is a
-locally convex vector topology, and `mackeyTopology B ≤ weakTopology B`.
+`𝔎 = mackeyFamily B` of absolutely convex subsets of `F` that are compact in `WeakBilin B.flip`. By
+§0.2 it is a locally convex vector topology, and `mackeyTopology B ≤ weakTopology B`.
 
 Prove `LinearMap.mackey_arens`: for a locally convex vector topology `t` on `E`, the
 `t`-continuous linear functionals are exactly the `x ↦ B x y`, `y : F`, if and only if
@@ -401,9 +401,11 @@ set is continuous. Prove for a locally convex space `E` the equivalence of:
    is continuous (the target ranges over the universe of `E`);
 4. the topology of `E` is the finest locally convex topology with the same bounded sets.
 
-Prove `BornologicalSpace.of_firstCountableTopology`: a first countable topological vector space is
-bornological. Mathlib's `LinearMap.continuousAt_zero_of_locally_bounded` is the argument; no
-convexity is used. Give the instance to `QuasiBarrelledSpace`.
+The equivalence of 1 and 2 is `bornologicalSpace_iff_absorbs`, that of 1 and 3
+`bornologicalSpace_iff_continuous`. Prove `BornologicalSpace.of_firstCountableTopology`: a first
+countable topological vector space is bornological. Mathlib's
+`LinearMap.continuousAt_zero_of_locally_bounded` is the argument; no convexity is used. Give the
+instance to `QuasiBarrelledSpace`.
 
 (Bourbaki, EVT III §2; Schaefer–Wolff, Ch. II §8; Köthe I, §28; Mackey 1946.)
 
@@ -435,19 +437,21 @@ space the gauge of a bounded absolutely convex set is a norm on its span. Prove:
   convex set;
 - the image of a Banach disk under a continuous linear map into a Hausdorff space is a Banach
   disk;
-- the Banach–Mackey theorem: every barrel absorbs every Banach disk. Consequently in the dual
-  of a sequentially complete Hausdorff locally convex space every weak-star bounded set is
-  strongly bounded.
+- the Banach–Mackey theorem, `IsBarrel.absorbs_of_isBanachDisk`: every barrel absorbs every Banach
+  disk. Consequently in the dual of a sequentially complete Hausdorff locally convex space every
+  weak-star bounded set is strongly bounded.
 
 Define the class `UltrabornologicalSpace 𝕜 E`: a seminorm `p` on `E` is continuous as soon as
 `p ∘ T` is continuous for every Banach space `X` in the universe of `E` and every continuous
 linear `T : X →L[𝕜] E`. Prove for a Hausdorff locally convex space `E` the equivalence with: every
-absolutely convex set that absorbs every Banach disk is a neighbourhood of zero. Prove:
+absolutely convex set that absorbs every Banach disk is a neighbourhood of zero
+(`ultrabornologicalSpace_iff_absorbs`). Prove:
 
-- `UltrabornologicalSpace 𝕜 E` implies `BornologicalSpace 𝕜 E` and `BarrelledSpace 𝕜 E`;
-- a sequentially complete Hausdorff bornological locally convex space is ultrabornological; in
-  particular every Fréchet space is, and every quasi-complete Hausdorff bornological space is
-  barrelled;
+- `UltrabornologicalSpace 𝕜 E` implies `BornologicalSpace 𝕜 E` and `BarrelledSpace 𝕜 E`
+  (`UltrabornologicalSpace.bornologicalSpace`, `UltrabornologicalSpace.barrelledSpace`);
+- `UltrabornologicalSpace.of_bornologicalSpace`: a sequentially complete Hausdorff bornological
+  locally convex space is ultrabornological; in particular every Fréchet space is, and every
+  quasi-complete Hausdorff bornological space is barrelled;
 - a linear map from an ultrabornological space into a locally convex space is continuous if and
   only if its composite with every continuous linear map from a Banach space is continuous.
 
@@ -466,11 +470,11 @@ absolutely convex set that absorbs every Banach disk is a neighbourhood of zero.
 
 ### 1.5 The Mackey topology of these spaces
 
-Prove: a quasi-barrelled locally convex space carries its Mackey topology, that is, its topology
-is `mackeyTopology (topDualPairing 𝕜 E).flip`. Hence barrelled, bornological and metrizable locally
-convex spaces carry their Mackey topology. *Route:* an absolutely convex weak-star compact subset
-of the dual is a Banach disk (§1.4), so it is strongly bounded by the Banach–Mackey theorem
-applied in `WeakDual 𝕜 E`, hence equicontinuous.
+Prove `mackeyTopology_eq_of_quasiBarrelledSpace`: a quasi-barrelled locally convex space carries its
+Mackey topology, that is, its topology is `mackeyTopology (topDualPairing 𝕜 E).flip`. Hence
+barrelled, bornological and metrizable locally convex spaces carry their Mackey topology. *Route:*
+an absolutely convex weak-star compact subset of the dual is a Banach disk (§1.4), so it is strongly
+bounded by the Banach–Mackey theorem applied in `WeakDual 𝕜 E`, hence equicontinuous.
 
 Prove the two characterizations for a Hausdorff locally convex space: `E` is barrelled if and
 only if it carries its Mackey topology and every bounded subset of `WeakDual 𝕜 E` is relatively
@@ -592,11 +596,12 @@ for a barrelled `E` and a locally convex `F`:
 
 - for every family `𝔖` of bounded sets covering `E`, the bounded subsets of `L_𝔖(E, F)` are the
   equicontinuous sets; in particular they do not depend on `𝔖`;
-- if `F` is Hausdorff and a proper filter (`Filter.NeBot`) on `E →L[𝕜] F` contains a pointwise
-  bounded set and converges pointwise to a map `u : E → F`, then `u` is linear and continuous and
-  the convergence is uniform on precompact sets. Mathlib's `continuousLinearMapOfTendsto` treats a
-  countably generated filter, without the bounded set, by passing to a sequence along the filter;
-  a pointwise convergent sequence is pointwise bounded.
+- if `F` is Hausdorff and a proper filter (`Filter.NeBot`) on `E →L[𝕜] F` converges pointwise to
+  a map `u : E → F` and either contains a pointwise bounded set or is countably generated, then
+  `u` is linear and continuous and the convergence is uniform on precompact sets. Mathlib's
+  `continuousLinearMapOfTendsto` gives the continuous linear limit of a countably generated
+  filter by passing to a sequence along the filter, a pointwise convergent sequence being
+  pointwise bounded; the same passage to sequences gives the uniform convergence.
 
 Prove also: if `E` is barrelled and first countable, `F` is first countable and `G` is locally
 convex, every separately continuous bilinear map `E × F → G` is continuous. *Route:* for
@@ -604,8 +609,9 @@ convex, every separately continuous bilinear map `E × F → G` is continuous. *
 `b xₙ yₙ → 0`; first countability of `E × F` makes sequential continuity at zero enough, and
 bilinearity moves it to every point.
 
-(Bourbaki, EVT III §4; Schaefer–Wolff, Ch. III §4; Trèves, Ch. 33; Rudin, *Functional Analysis*,
-Theorem 2.17, for an F-space `E`.)
+(Bourbaki, EVT III §4; Bourbaki 1950, §2, Théorème 1 and its Corollaires 1 and 2, p. 7;
+Schaefer–Wolff, Ch. III §4; Trèves, Ch. 33; Rudin, *Functional Analysis*, Theorem 2.17, for an
+F-space `E`.)
 
 **Checks.**
 
@@ -614,8 +620,9 @@ Theorem 2.17, for an F-space `E`.)
   precompact set `{eₙ/√n} ∪ {0}`, where `fₙ (eₙ/√n) = √n`: barrelledness is needed.
 - On the barrelled space `𝕜^(ℕ)` with its finest locally convex topology, the sets
   `Sₙ = {c • eⱼ* | j ≥ n, c : 𝕜}` generate a countably generated filter that converges pointwise
-  to `0` and contains no pointwise bounded set: for a countably generated filter the bounded set
-  is a hypothesis of the filter statement and not a consequence of convergence.
+  to `0` and contains no pointwise bounded set. It still converges to `0` uniformly on precompact
+  sets: a precompact set lies in some `𝕜ᴺ` (§3.2), on which every member of `Sₙ` with `n ≥ N`
+  vanishes. So the countably generated case is not an instance of the case with a bounded set.
 
 *Needs:* §§1.1, 2.2; Mathlib `PolynormableSpace.banach_steinhaus`, `continuousLinearMapOfTendsto`,
 `FirstCountableTopology`.
@@ -682,11 +689,11 @@ respectively `∀ φ : StrongDual 𝕜 (StrongDual 𝕜 E), ∃ x, ∀ f, φ f =
 space `E` prove:
 
 - `E` is semi-reflexive if and only if every bounded subset of `E` is relatively compact in
-  `WeakSpace 𝕜 E`, if and only if the strong topology of the dual is `mackeyTopology
-  (topDualPairing 𝕜 E)`;
+  `WeakSpace 𝕜 E` (`semireflexiveSpace_iff`), if and only if the strong topology of the dual is
+  `mackeyTopology (topDualPairing 𝕜 E)`;
 - a semi-reflexive space is quasi-complete, and its strong dual is barrelled;
 - `E` is reflexive if and only if it is semi-reflexive and quasi-barrelled, if and only if it is
-  semi-reflexive and barrelled;
+  semi-reflexive and barrelled (`reflexiveSpace_iff`);
 - the strong dual of a reflexive space is reflexive;
 - a closed subspace of a semi-reflexive space is semi-reflexive;
 - for a normed space, `ReflexiveSpace 𝕜 E` is equivalent to surjectivity of
@@ -716,9 +723,9 @@ Let `E` be a Hausdorff locally convex space with `[MontelSpace 𝕜 E]`. Prove:
 
 If moreover `[BarrelledSpace 𝕜 E]`, prove:
 
-- `E` is reflexive;
-- `StrongDual 𝕜 E` satisfies `MontelSpace` and `BarrelledSpace`: the strong dual of a Montel space
-  is a Montel space;
+- `ReflexiveSpace.of_montelSpace`: `E` is reflexive;
+- `StrongDual 𝕜 E` satisfies `MontelSpace` and `BarrelledSpace` (`montelSpace_strongDual`,
+  `barrelledSpace_strongDual_of_montelSpace`): the strong dual of a Montel space is a Montel space;
 - on each bounded subset of the dual, the weak-star and the strong topology coincide; in
   particular a weak-star convergent sequence of functionals converges strongly.
 
@@ -755,7 +762,9 @@ equicontinuous. Prove, for locally convex spaces:
   a (DF)-space, and it is complete by §2.4;
 - `DFSpace.continuous_of_continuousOn`: a linear map from a (DF)-space to a locally convex space
   is continuous if its restriction to every bounded set is continuous;
-- the strong dual of a Hausdorff (DF)-space is a Fréchet space; more generally `E →L[𝕜] G` is
+- the strong dual of a Hausdorff (DF)-space is a Fréchet space: it is complete
+  (`DFSpace.completeSpace_strongDual`), and first countable for every (DF)-space
+  (`DFSpace.firstCountableTopology_strongDual`); more generally `E →L[𝕜] G` is
   complete for a Hausdorff (DF)-space `E` and a complete Hausdorff locally convex `G`;
 - Hausdorff quotients and completions of (DF)-spaces are (DF)-spaces;
 - a (DF)-space that is separable, or whose bounded sets are metrizable, is quasi-barrelled;
@@ -801,8 +810,9 @@ they apply to spaces that already carry a topology. Prove:
 - for a locally convex space `F`, `IsFinalLocallyConvex f` holds if and only if every `f i` is
   continuous and an absolutely convex absorbent `U ⊆ F` is a neighbourhood of zero as soon as
   every `f i ⁻¹' U` is one (for the empty family `U = {0}` shows that absorbency is needed);
-- a set `H` of linear maps from `F` to a locally convex space is equicontinuous if and only if
-  each `{u ∘ f i | u ∈ H}` is;
+- a set `H` of linear maps from `F` to a locally convex space is equicontinuous if and only if it
+  is pointwise bounded and each `{u ∘ f i | u ∈ H}` is equicontinuous; when the ranges of the
+  `f i` span `F`, pointwise boundedness follows from the second condition;
 - transitivity: if each `E i` carries the final locally convex topology of maps `g i j`, then `F`
   carries that of the `f i ∘ g i j`;
 - for a subspace `M` of a locally convex space `E`, the quotient topology on `E ⧸ M` is the final
@@ -824,14 +834,21 @@ they apply to spaces that already carry a topology. Prove:
   topology pulled back by `x ↦ |x|` and take the empty family: every seminorm on `ℝ` is `x ↦ c |x|`
   and is continuous, so the seminorm criterion holds, but the identity map to `ℝ` with its usual
   topology is not continuous, since `(0, ∞)` is not open.
+- The equicontinuity criterion needs pointwise boundedness when the ranges do not span `F`. For
+  the empty family on `F = 𝕜` the final locally convex topology is the usual one, and
+  `H = {n • id | n ∈ ℕ}` meets the condition on composites vacuously; it is not equicontinuous,
+  since `⋂ₙ {x | ‖n x‖ ≤ 1} = {0}` is not a neighbourhood of zero, and it is not pointwise
+  bounded, since its values at `1` form the unbounded set `ℕ ⊆ 𝕜`.
 
 *Needs:* Mathlib `WithSeminorms`, `Seminorm`, `Submodule.mkQ`.
 
 ### 3.2 Locally convex direct sums
 
-For a family of locally convex spaces `E i`, define the locally convex direct sum topology on
-Mathlib's `Π₀ i, E i` (equivalently `⨁ i, E i`): the final locally convex topology of the maps
-`DFinsupp.lsingle i`. It is a definition and a scoped instance, not a global instance. Prove:
+For a family of locally convex spaces `E i`, define the locally convex direct sum topology
+`directSumTopology` on Mathlib's `Π₀ i, E i` (equivalently `⨁ i, E i`): the final locally convex
+topology of the maps `DFinsupp.lsingle i`, written in Lean as the finest locally convex vector
+topology making every `DFinsupp.lsingle i` continuous, which is the same topology by §3.1. It is a
+definition and a scoped instance, not a global instance. Prove:
 
 - the universal property: a linear map from the direct sum to a locally convex space is continuous
   if and only if its restriction to each summand is;
@@ -840,8 +857,9 @@ Mathlib's `Π₀ i, E i` (equivalently `⨁ i, E i`): the final locally convex t
 - each `DFinsupp.lsingle i` is a topological embedding, each coordinate projection is continuous,
   and the inclusion of the direct sum into the product `Π i, E i` is continuous;
 - the direct sum is Hausdorff if and only if every `E i` is; then each summand is closed;
-- for Hausdorff `E i`: a subset is bounded if and only if it is contained in the sum of finitely
-  many summands and each of its coordinate projections is bounded;
+- `isVonNBounded_directSum_iff`: for Hausdorff `E i`, a subset is bounded if and only if it is
+  contained in the sum of finitely many summands and each of its coordinate projections is
+  bounded;
 - for Hausdorff `E i`: the direct sum is complete if and only if every `E i` is; it is
   quasi-complete if and only if every `E i` is;
 - for a finite index set the direct sum is the product, as topological vector spaces;
@@ -890,8 +908,8 @@ and `ι m ∘ transition = ι n`. Prove:
 - the limit of an inductive sequence of (DF)-spaces, in particular of normed spaces, is a
   (DF)-space when it is Hausdorff.
 
-Define regularity: an inductive sequence is *regular* when every bounded subset of `E` is the
-image under some `ι n` of a bounded subset of `X n`.
+Define regularity, `IsRegular ι`: an inductive sequence is *regular* when every bounded subset of
+`E` is the image under some `ι n` of a bounded subset of `X n`.
 
 The limit of an inductive sequence of Hausdorff spaces need not be Hausdorff; Hausdorffness of
 `E` is a hypothesis wherever it is used.
@@ -918,7 +936,8 @@ topological embedding. Prove:
   extends step by step to convex neighbourhoods in `X (n + 1)`, `X (n + 2)`, …, whose union is a
   neighbourhood in the limit;
 - if every `X n` is Hausdorff, so is `E`;
-- if moreover the range of every `T n` is closed, then every `range (ι n)` is closed in `E`, and
+- if moreover the range of every `T n` is closed, then every `range (ι n)` is closed in `E`
+  (`IsInductiveSequence.isClosedEmbedding_of_strict`), and
   `IsInductiveSequence.isVonNBounded_iff_of_strict` (Dieudonné–Schwartz): a subset `B` of `E` is
   bounded if and only if `B = ι n '' A` for some `n` and some bounded `A ⊆ X n`. In particular the
   sequence is regular, a convergent sequence of `E` lies and converges in one step, and a compact
@@ -949,12 +968,14 @@ Köthe I, §19; Trèves, Ch. 13 and 14.)
 
 Define `IsLFSpace 𝕜 E` and `IsStrictLFSpace 𝕜 E` of the Conventions: `E` is Hausdorff and has an
 inductive sequence, respectively a strict inductive sequence, of Fréchet spaces in the universe of
-`E`. Prove:
+`E`. Both are cases of one predicate `IsLFSpaceWith 𝕜 strict E`, whose proposition `strict` says
+whether the sequence is required to be strict. Prove:
 
 - a Fréchet space is a strict LF-space; a strict LF-space is an LF-space; a strict inductive
   sequence of Fréchet spaces has closed ranges, so §3.4 applies in full: the limit is Hausdorff
   and complete, and bounded sets lie in a step;
-- an LF-space is barrelled, bornological and ultrabornological (§1.6);
+- an LF-space is ultrabornological (`IsLFSpace.ultrabornologicalSpace`, by §1.6), hence barrelled
+  and bornological (§1.4);
 - for a linear map `u` from an LF-space into a locally convex space, the following are
   equivalent: `u` is continuous; every `u ∘ ι n` is continuous; `u` is sequentially continuous;
   `u` maps bounded sets to bounded sets;
@@ -993,11 +1014,13 @@ Let `(X, T, ι)` be an inductive sequence with limit `E`. Prove:
 - `f ↦ (f ∘ ι n)ₙ` is a linear bijection of the dual of `E` onto the space of compatible
   families `{(fₙ) | ∀ n, f (n + 1) ∘ T n = f n}` in `Π n, StrongDual 𝕜 (X n)`, the projective
   limit of the duals;
-- it is a topological embedding `WeakDual 𝕜 E → Π n, WeakDual 𝕜 (X n)`;
-- it is continuous `StrongDual 𝕜 E → Π n, StrongDual 𝕜 (X n)`, and it is a topological embedding
-  for the strong topologies if and only if every bounded subset of `E` is contained in the closure
-  of `ι n '' A` for some `n` and some bounded `A ⊆ X n`. In particular it is one when the sequence
-  is regular, hence for strict sequences with closed ranges (§3.4);
+- it is a topological embedding `WeakDual 𝕜 E → Π n, WeakDual 𝕜 (X n)`; with the previous
+  statement this is `IsInductiveSequence.isEmbedding_weakDual`;
+- it is continuous `StrongDual 𝕜 E → Π n, StrongDual 𝕜 (X n)`, and it is a topological embedding for
+  the strong topologies if and only if every bounded subset of `E` is contained in the closure of
+  `ι n '' A` for some `n` and some bounded `A ⊆ X n`
+  (`IsInductiveSequence.isEmbedding_strongDual_iff`). In particular it is one when the sequence is
+  regular, hence for strict sequences with closed ranges (§3.4);
 - a subset `H` of the dual of `E` is equicontinuous if and only if each `{f ∘ ι n | f ∈ H}` is.
 
 For a strict inductive sequence of Fréchet spaces this identifies the strong dual of the strict
@@ -1046,10 +1069,11 @@ a neighbourhood of zero; `TauCeti.isOpenMap_of_closure_image_mem_nhds` concludes
 
 Prove `exists_range_subset_of_isSeqClosed_graph`: let `X` be an F-space, `F` a Hausdorff topological
 vector space, `(Y n)` a sequence of F-spaces with continuous linear maps `v n : Y n →L[𝕜] F`, and
-`u : X →ₗ[𝕜] F` a linear map whose graph is sequentially closed in `X × F` (Mathlib
-`IsSeqClosed`), such that `range u ⊆ ⋃ n, range (v n)`. Then there is `n` with
-`range u ⊆ range (v n)`. If moreover `v n` is injective, there is a unique continuous linear
-`w : X →L[𝕜] Y n` with `u = v n ∘ w`; in general there is a continuous linear
+`u : X →ₗ[𝕜] F` a linear map whose graph is sequentially closed in `X × F` (Mathlib `IsSeqClosed`),
+such that `range u ⊆ ⋃ n, range (v n)`. Then there is `n` with `range u ⊆ range (v n)`. If moreover
+`v n` is injective, there is a unique continuous linear `w : X →L[𝕜] Y n` with `u = v n ∘ w`
+(`existsUnique_factorization_of_isSeqClosed_graph`, stated for one F-space `Y` with an injective
+`v : Y →L[𝕜] F` and `range u ⊆ range v`); in general there is a continuous linear
 `w : X →L[𝕜] Y n ⧸ ker (v n)` through which `u` factors. In particular `u` is continuous.
 
 *Route.* The set `Gₙ = {(x, y) | u x = v n y}` is the preimage of the graph of `u` under the
@@ -1108,8 +1132,9 @@ bijection has closed graph, so §4.3 applies to it.
 
 Deduce for LF-spaces:
 
-- a continuous linear surjection between LF-spaces is open, and a continuous linear bijection
-  between LF-spaces is an isomorphism of topological vector spaces;
+- `isOpenMap_of_surjective_of_isLFSpace`: a continuous linear surjection between LF-spaces is
+  open, and a continuous linear bijection between LF-spaces is an isomorphism of topological
+  vector spaces;
 - a linear map between LF-spaces with sequentially closed graph is continuous;
 - if two LF-space topologies on the same vector space are comparable, they are equal;
 - a continuous linear map from a Fréchet space into an LF-space has its range in one step and is
@@ -1140,18 +1165,22 @@ Tau Ceti's Banach `TauCeti.InjectiveTensor`: the topology of the seminorms
 
 `ε_(p,q)(t) = sup {‖(f ⊗ g) t‖ : f ∈ {p ≤ 1}°, g ∈ {q ≤ 1}°}`
 
-for continuous seminorms `p` on `E` and `q` on `F`, where `(f ⊗ g)(x ⊗ y) = f x * g y`. It is the
-topology of uniform convergence on products of equicontinuous subsets of the two duals. Define the
-completed injective tensor product `E ⊗̂ε F` as its `UniformSpace.Completion`. Prove:
+for continuous seminorms `p` on `E` and `q` on `F`, where `(f ⊗ g)(x ⊗ y) = f x * g y`
+(`tensorFunctional f g`). It is the topology of uniform convergence on products of equicontinuous
+subsets of the two duals (`equicontinuousRectangles`), and in that form it is stated in Lean as
+`injectiveTensorTopology`, on `E ⊗[𝕜] F` itself. Define the completed injective tensor product
+`E ⊗̂ε F` as its `UniformSpace.Completion`. Prove:
 
-- the injective topology is a Hausdorff locally convex topology, and `ε_(p,q)(x ⊗ y) = p x * q y`;
+- the injective topology is a Hausdorff (`t2Space_injectiveTensorTopology`) locally convex
+  topology, and `ε_(p,q)(x ⊗ y) = p x * q y`;
 - `ε_(p,q) ≤ π_(p,q)` for the projective seminorms of NoncommutativeGeometry N1, so the identity of
   `E ⊗[𝕜] F` extends to a continuous linear map `E ⊗̂π F → E ⊗̂ε F` with dense range;
 - functoriality: for continuous linear `u : E → E₁` and `v : F → F₁`, the map `u ⊗ v` is
   continuous for the injective topologies and extends to the completions, with identity and
   composition laws; the flip `E ⊗̂ε F ≃L[𝕜] F ⊗̂ε E`;
 - subspaces: if `u` and `v` are topological embeddings, so is `u ⊗ v` for the injective
-  topologies, and so is its extension to the completions;
+  topologies (`isEmbedding_map_injectiveTensorTopology`), and so is its extension to the
+  completions;
 - for normed spaces the injective topology is that of the Banach injective norm of
   BanachSpaceTheory §4.3, and `E ⊗̂ε F` is isomorphic to `TauCeti.CompletedInjectiveTensor 𝕜 E F`
   by the identity on pure tensors;
@@ -1270,9 +1299,9 @@ Let `E` be an F-space, `L` a closed subspace and `q = L.mkQ : E → E ⧸ L`. Pr
 
 - `exists_isCompact_image_eq_of_quotient`: every compact subset of `E ⧸ L` is the image under `q`
   of a compact subset of `E`. No local convexity is used;
-- if `E` is a Fréchet–Schwartz space, every bounded subset `B` of `E ⧸ L` is contained in
-  `q '' A` for a bounded, indeed compact, `A ⊆ E`. *Route:* `E ⧸ L` is Fréchet–Schwartz, so the
-  closure of `B` is compact (§6.1).
+- `exists_isVonNBounded_image_of_quotient`: if `E` is a Fréchet–Schwartz space, every bounded subset
+  `B` of `E ⧸ L` is contained in `q '' A` for a bounded, indeed compact, `A ⊆ E`. *Route:* `E ⧸ L`
+  is Fréchet–Schwartz, so the closure of `B` is compact (§6.1).
 
 The second statement is false for Fréchet–Montel spaces in general: Köthe and Grothendieck
 constructed a Fréchet–Montel space with a quotient isomorphic to `ℓ¹`, whose unit ball is not the
@@ -1293,18 +1322,18 @@ image of a bounded set.
 ### 6.3 Regularity conditions and Retakh's condition (M)
 
 Let `(X, T, ι)` be an inductive sequence with Hausdorff limit `E`. For a subset `S` of
-`range (ι m)`, the *topology of step `m` on `S`* is the topology on `S` induced by
-`(ι m)⁻¹ : range (ι m) → X m`. Besides regularity (§3.3), define:
+`range (ι m)`, the *topology of step `m` on `S`* (`stepTopologyOn ι m S`) is the topology on `S`
+induced by `(ι m)⁻¹ : range (ι m) → X m`. Besides regularity (§3.3), define:
 
-- *compactly regular*: every compact subset of `E` is the image under some `ι n` of a compact
-  subset of `X n`;
-- *sequentially retractive*: every sequence of `E` converging to zero is the image under some
-  `ι n` of a sequence of `X n` converging to zero;
-- *boundedly retractive*: for every bounded `B ⊆ E` there is `n` with `B ⊆ range (ι n)` such that
-  the topology of step `n` on `B` is the topology induced by `E`;
-- *condition (M)* (Retakh): there are absolutely convex neighbourhoods of zero `U n ⊆ X n` with
-  `T n '' U n ⊆ U (n + 1)` such that for every `n` there is `m ≥ n` such that for all `k ≥ m` the
-  topologies of step `k` and of step `m` on `ι n '' U n` coincide.
+- *compactly regular* (`IsCompactlyRegular`): every compact subset of `E` is the image under some
+  `ι n` of a compact subset of `X n`;
+- *sequentially retractive* (`IsSequentiallyRetractive`): every sequence of `E` converging to zero
+  is the image under some `ι n` of a sequence of `X n` converging to zero;
+- *boundedly retractive* (`IsBoundedlyRetractive`): for every bounded `B ⊆ E` there is `n` with
+  `B ⊆ range (ι n)` such that the topology of step `n` on `B` is the topology induced by `E`;
+- *condition (M)* (Retakh, `RetakhCondition`): there are absolutely convex neighbourhoods of zero
+  `U n ⊆ X n` with `T n '' U n ⊆ U (n + 1)` such that for every `n` there is `m ≥ n` such that for
+  all `k ≥ m` the topologies of step `k` and of step `m` on `ι n '' U n` coincide.
 
 Prove:
 
@@ -1335,21 +1364,24 @@ Prove:
 
 ### 6.4 Acyclic inductive sequences
 
-Let `(X, T, ι)` be an inductive sequence. Let `σ : Π₀ n, X n →L[𝕜] Π₀ n, X n` be `x ↦ x − shift x`,
-where `shift` is `T n` from the `n`-th summand to the `(n + 1)`-st (§3.3), for the locally convex
-direct sum topology. It is injective and its range is the kernel of the sum map. Define: the
-sequence is *acyclic* (Palamodov) when `σ` is a topological embedding. Since `E` is the quotient
-of the direct sum by the range of `σ`, a sequence is acyclic if and only if
-`0 → Π₀ n, X n → Π₀ n, X n → E → 0` is an exact sequence of topological vector spaces with open
-maps onto their ranges. Prove, for an inductive sequence of Fréchet spaces with Hausdorff limit
-`E`:
+Let `(X, T, ι)` be an inductive sequence. Let `σ : Π₀ n, X n →L[𝕜] Π₀ n, X n` be `x ↦ x − shift x`
+(`directSumDifference`), where `shift` is `T n` from the `n`-th summand to the `(n + 1)`-st (§3.3),
+for the locally convex direct sum topology. It is injective and its range is the kernel of the sum
+map. Define: the sequence is *acyclic* (Palamodov, `IsAcyclic`) when `σ` is a topological embedding.
+Since `E` is the quotient of the direct sum by the range of `σ`, a sequence is acyclic if and only
+if `0 → Π₀ n, X n → Π₀ n, X n → E → 0` is an exact sequence of topological vector spaces with open
+maps onto their ranges. Prove, for an inductive sequence of Fréchet spaces with Hausdorff limit `E`:
 
-- the theorem of Palamodov and Retakh: the sequence is acyclic if and only if it satisfies (M);
-- Wengenroth's theorem: the following are equivalent: the sequence is acyclic; it is boundedly
-  retractive; it is compactly regular; it is sequentially retractive;
-- an acyclic sequence is regular, and its limit `E` is complete;
-- a strict inductive sequence of Fréchet spaces is acyclic; an inductive sequence of Banach
-  spaces with compact bonding maps and Hausdorff limit is acyclic;
+- `IsInductiveSequence.isAcyclic_iff_retakhCondition`, the theorem of Palamodov and Retakh: the
+  sequence is acyclic if and only if it satisfies (M);
+- `IsInductiveSequence.isAcyclic_tfae`, Wengenroth's theorem: the following are equivalent: the
+  sequence is acyclic; it is boundedly retractive; it is compactly regular; it is sequentially
+  retractive;
+- an acyclic sequence is regular (`IsInductiveSequence.isRegular_of_isAcyclic`), and its limit `E`
+  is complete (`IsInductiveSequence.completeSpace_of_isAcyclic`);
+- a strict inductive sequence of Fréchet spaces is acyclic
+  (`IsInductiveSequence.isAcyclic_of_strict`); an inductive sequence of Banach spaces with compact
+  bonding maps and Hausdorff limit is acyclic;
 - if the steps are Fréchet–Montel spaces, the sequence is acyclic if and only if it is regular
   (§6.3).
 
@@ -1379,9 +1411,9 @@ closed subspace of `E`. Put `L n = (ι n)⁻¹ L`, a closed subspace of `X n`, w
 with limit `E ⧸ L` for the quotient topology (§3.5), and that `(L n)` satisfies the compatibility,
 injectivity and covering conditions for `L`.
 
-Define: `L` is a *limit subspace* when `(L n)` is an inductive sequence with limit `L` for the
-subspace topology, that is, when the subspace topology of `L` is the final locally convex topology
-of the maps `L n → L`. The latter topology is always finer. Prove:
+Define: `L` is a *limit subspace* (`IsLimitSubspace ι L`) when `(L n)` is an inductive sequence
+with limit `L` for the subspace topology, that is, when the subspace topology of `L` is the final
+locally convex topology of the maps `L n → L`. The latter topology is always finer. Prove:
 
 - `isLimitSubspace_iff_acyclic_quotient` (Palamodov): if `(X n)` is acyclic, then `L` is a limit
   subspace if and only if the quotient sequence `(Q n)` is acyclic. *Route:* the direct sums form
@@ -1398,8 +1430,9 @@ of the maps `L n → L`. The latter topology is always finer. Prove:
      `A ⊆ E` with `B ⊆ L.mkQ '' A`.
 
   When they hold, `E ⧸ L` is complete and `L`, with the subspace topology, is an LF-space;
-- `L` is a limit subspace if and only if `L` with its subspace topology is ultrabornological,
-  if and only if it is an LF-space. *Route:* the identity from `L` with the inductive limit
+- `L` is a limit subspace if and only if `L` with its subspace topology is ultrabornological
+  (`IsInductiveSequence.isLimitSubspace_iff_ultrabornological`), if and only if it is an
+  LF-space. *Route:* the identity from `L` with the inductive limit
   topology of the `L n` to `L` with the subspace topology is a continuous linear bijection from a
   space covered by a sequence of Fréchet spaces, and §4.4 applies;
 - every step `range (ι n)` of a strict inductive sequence of Fréchet spaces is a limit subspace,

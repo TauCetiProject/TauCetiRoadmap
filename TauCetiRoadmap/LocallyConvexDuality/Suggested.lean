@@ -679,6 +679,11 @@ def IsBoundedlyRetractive (ι : ∀ n, X n →L[𝕜] E) : Prop :=
   ∀ B : Set E, IsVonNBounded 𝕜 B →
     ∃ n, B ⊆ range (ι n) ∧ stepTopologyOn ι n B = instTopologicalSpaceSubtype
 
+/-- Compact regularity (README §6.3): every compact subset of the limit is the image of a compact
+subset of some step. -/
+def IsCompactlyRegular (ι : ∀ n, X n →L[𝕜] E) : Prop :=
+  ∀ K : Set E, IsCompact K → ∃ n, ∃ K' : Set (X n), IsCompact K' ∧ K = ι n '' K'
+
 /-- Sequential retractivity (README §6.3). -/
 def IsSequentiallyRetractive (ι : ∀ n, X n →L[𝕜] E) : Prop :=
   ∀ u : ℕ → E, Tendsto u atTop (𝓝 0) →
@@ -726,10 +731,11 @@ theorem IsInductiveSequence.isAcyclic_iff_retakhCondition (h : IsInductiveSequen
   sorry
 
 /-- **Wengenroth** (README §6.4): an inductive sequence of Fréchet spaces with Hausdorff limit is
-acyclic if and only if it is boundedly retractive, if and only if it is sequentially
-retractive. -/
+acyclic if and only if it is boundedly retractive, if and only if it is compactly regular, if and
+only if it is sequentially retractive. -/
 theorem IsInductiveSequence.isAcyclic_tfae (h : IsInductiveSequence T ι) :
-    List.TFAE [IsAcyclic T, IsBoundedlyRetractive (𝕜 := 𝕜) ι, IsSequentiallyRetractive ι] := by
+    List.TFAE [IsAcyclic T, IsBoundedlyRetractive (𝕜 := 𝕜) ι, IsCompactlyRegular ι,
+      IsSequentiallyRetractive ι] := by
   sorry
 
 /-- An acyclic LF-space is regular (README §6.4). -/
