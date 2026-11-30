@@ -96,7 +96,7 @@ items and `S(L ∪ {i}) = S(L) ∪ S i = S(L)`, while `L ∪ {i} ≠ L`; this co
 ### Examples
 
 - On 3 tests, the three 2-subsets of `{1, 2, 3}` as columns form a `1`-disjunct design that is
-  not `2`-disjunct (each column is the union of the other two).
+  not `2`-disjunct (each column is contained in the union of the other two).
 
 ### Dependencies
 
@@ -411,7 +411,7 @@ tests and no pooling scheme; none proves a target of this roadmap, and nothing i
 - `Mathlib/Combinatorics/SetFamily/LYM.lean`: `IsAntichain.sperner` (`[Fintype α]`, an antichain
   `𝒜 : Finset (Finset α)` for `⊆` has `#𝒜 ≤ (card α).choose (card α / 2)`); used in 2.2.
 - `Mathlib/Data/Finset/Powerset.lean`: `Finset.powersetCard`; `Finset.card_powersetCard`;
-  `Mathlib/Combinatorics/Choose/Basic.lean`: `Nat.choose_symm` (`k ≤ n`); used in 2.2.
+  `Mathlib/Data/Nat/Choose/Basic.lean`: `Nat.choose_symm` (`k ≤ n`); used in 2.2.
 - `Mathlib/Data/Finset/Card.lean`: `Finset.card_image_of_injective`;
   `Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean`: `Finset.card_biUnion_le`; used in 3.1
   and 4.1.
