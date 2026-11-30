@@ -3,17 +3,15 @@
 **Summary.** A compact convex set `K` in a Euclidean space has constant width `w` when every two
 parallel supporting hyperplanes of `K` are `w` apart: its width `h_K(u) + h_K(−u)` is `w` for
 every unit vector `u`, where `h_K(u)` is the largest value of `⟪x, u⟫` on `K`. Discs and the
-Reuleaux triangle are the standard examples. This roadmap builds the basic theory of these bodies
-in a finite-dimensional real inner product space, and the extremal theory in the plane. The
-bodies are nonempty and compact throughout, and convex wherever the statement needs it.
-
-The headline theorems are these.
+Reuleaux triangle are the standard examples. This roadmap builds the theory of these bodies in a
+finite-dimensional real inner product space, and the extremal theory in the plane. The bodies
+are nonempty and compact throughout, and convex where needed. The headline theorems:
 
 - **Characterizations.** In a nontrivial finite-dimensional space, a nonempty compact convex `K`
   has constant width `w` if and only if `K − K` is the closed ball of radius `w` about `0`, if and
   only if `K` is the intersection of the closed balls of radius `w` centred at its points, if and
   only if `K` has diameter at most `w` and every point outside `K` is farther than `w` from some
-  point of `K` (no point can be added without raising the diameter above `w`).
+  point of `K`.
 - **Completion.** Every bounded set of diameter at most `w` lies in a nonempty compact convex set
   of constant width `w`.
 - **Concentric balls.** For a nonempty compact convex `K` of constant width `w` in a nontrivial
@@ -23,20 +21,23 @@ The headline theorems are these.
 - **Blaschke–Lebesgue.** A nonempty compact convex plane set of constant width `w` has area at
   least `(π − √3) w² / 2`, the area of the Reuleaux triangle of width `w`.
 
-Along the way: support points `x_u`, `x_{−u}` in opposite unit directions satisfy
-`x_u − x_{−u} = w u`, and support points in unit directions `u`, `v` satisfy
-`‖x_u − x_v‖ ≤ w ‖u − v‖`; for `w > 0` the body has interior points and is strictly convex;
-and for odd `n ≥ 3` the regular Reuleaux `n`-gon has constant width `w` and area
-`(w² / 2)(π − n tan(π / (2n)))`.
+Along the way: support points in opposite unit directions satisfy `x_u − x_{−u} = w u`, and
+`‖x_u − x_v‖ ≤ w ‖u − v‖`; for `w > 0` the body is strictly convex; the regular Reuleaux
+`n`-gon (`n ≥ 3` odd) has area `(w² / 2)(π − n tan(π / (2n)))`; the support function of a
+nonempty compact plane set of constant width `w` is `C¹` with Lipschitz derivative, and
+conversely a `C¹` function `h` with Lipschitz derivative, `h(θ + π) + h(θ) = w` and `h″ + h ≥ 0`
+almost everywhere is such a support function; and every nonempty compact convex plane set of
+constant width `w` is arbitrarily close to a Reuleaux polygon of width `w` (finitely many discs
+of radius `w`), among which the Reuleaux triangle has the least area.
 
 The support function and the width are those of MeanWidthAndCauchyFormulas, which proves Barbier's
-theorem (perimeter `π w` in the plane) and names the Blaschke–Lebesgue theorem as outside its
-scope; this roadmap takes it up. The upper bound `π w² / 4` for the area, with equality only for
-discs, is the isodiametric inequality of the pinned Tau Ceti and is not restated.
+theorem and leaves the Blaschke–Lebesgue theorem to this roadmap. The upper bound `π w² / 4`,
+attained only by discs, is Tau Ceti's isodiametric inequality.
 
 Layer 1 is the theory in any dimension: support points (1.1), strict convexity (1.2), the
 characterizations (1.3), completion (1.4) and the concentric balls (1.5). Layer 2 is the plane:
-Reuleaux polygons (2.1, 2.2) and the Blaschke–Lebesgue theorem (2.3).
+regular Reuleaux polygons (2.1, 2.2), the Blaschke–Lebesgue theorem (2.3), and its inputs
+(2.4–2.7).
 
 ## Conventions
 
@@ -60,6 +61,16 @@ Reuleaux polygons (2.1, 2.2) and the Blaschke–Lebesgue theorem (2.3).
   `ρ = w / (2 cos(π/(2n)))`, the vertices of the regular `n`-gon whose longest diagonals have
   length `w` when `n` is odd, and `reuleauxPolygon n w` is the intersection over `k < n` of the
   closed discs of radius `w` about these vertices.
+- **Angular support function.** `angularSupportFunction K θ = h_K(e^{iθ})`, written `h(θ)` when
+  `K` is fixed; `u(θ) = e^{iθ}` and `u′(θ) = i e^{iθ}`. Derivatives are Mathlib's `deriv` (`0`
+  where the function is not differentiable), so `h″ = deriv (deriv h)`.
+- **Reuleaux polygon.** `IsReuleauxPolygon P w` says that `P ⊆ ℂ` is nonempty, has constant
+  width `w`, and is `⋂ v ∈ V, closedBall v w` for a nonempty finite set `V`. Its boundary lies
+  in the finitely many circles of radius `w` about the points of `V`, so it consists of finitely
+  many arcs of radius `w`; for `w = 1` it is a Reuleaux polygon in the sense of Hynd, p. 2. A
+  point is the Reuleaux polygon of width `0`, and there is none of width `w < 0` (the discs are
+  empty). Without nonemptiness, `closedBall 0 0 ∩ closedBall 1 0 = ∅` would be one of width `0`.
+- **Hausdorff distance.** `hausdorffDist` is Mathlib's `Metric.hausdorffDist`.
 
 ## Layer 1: bodies of constant width in a Euclidean space
 
@@ -285,8 +296,14 @@ the first and third clauses. By MeanWidthAndCauchyFormulas 1.2, `diam K = w`, an
   `x − y = w u = x' − y`, so `x = x'`: each unit direction has exactly one support point `x_u`.
 - For `w ≥ 0` the ball `closedBall c (w/2)` has constant width `w`: in a unit direction `u` the
   greatest value of `⟪·, u⟫` on it is `⟪c, u⟫ + w/2`, at `c + (w/2) u`.
-- With Jung's theorem (`R ≤ w √(n / (2(n + 1)))` in dimension `n ≥ 1`; see Scope), 1.5 gives
-  `r ≥ w (1 − √(n / (2(n + 1))))` for a nonempty compact convex `K` of constant width `w`.
+- Let `E` have dimension `n ≥ 1`, `K` be nonempty, compact, convex, of constant width `w`, and
+  `ρ = w √(n / (2(n + 1)))`. Jung's theorem for finite sets (TopologicalDataAnalysis §6.1, route
+  of the Vietoris–Rips lemma) puts a finite set of diameter `δ` in a closed ball of radius
+  `δ √(n / (2(n + 1)))`. It extends to `K`: a finite `F ⊆ K` has diameter at most `diam K = w`,
+  so some point lies within `ρ` of every point of `F`, that is, the compact balls
+  `closedBall x ρ`, `x ∈ K`, have the finite intersection property; a point `c` common to all of
+  them gives `K ⊆ closedBall c ρ`. So `R ≤ ρ` in 1.5, and `closedBall c' (w − ρ) ⊆ K` for the
+  centre `c'` of 1.5: the inradius is at least `w (1 − √(n / (2(n + 1))))`.
 
 ### Dependencies
 
@@ -375,24 +392,17 @@ With `ρ² = w² / (4 cos²(π/(2n)))`, `sin(2π/n) = 2 sin(π/n) cos(π/n)` and
 Prove `volume_reuleauxPolygon_three_le`: if `K ⊆ ℂ` is nonempty, compact, convex, of constant
 width `w`, then `volume (reuleauxPolygon 3 w) ≤ volume K`.
 
-(Blaschke 1915, Lebesgue 1914; Hynd, §3, proof of the Blaschke–Lebesgue theorem, pp. 19–21, for
-width `1`.) *Route.* `w ≥ 0` because widths are nonnegative (MeanWidthAndCauchyFormulas 1.2). If
-`w = 0`, `K` is a point and the Reuleaux triangle is `{0}`, both of area `0`. For `w > 0`,
-replace `K` by `w⁻¹ K`, of constant width `1`; areas scale by `w²` (`Measure.addHaar_smul`) and
-`reuleauxPolygon 3 w = w • reuleauxPolygon 3 1`. For width `1`, Hynd's argument runs as follows.
-
-1. The support function `h(θ) = h_K(e^{iθ})` satisfies `h(θ) + h(θ + π) = 1`, is `C¹` with
-   Lipschitz derivative, and `0 ≤ h″ + h ≤ 1` almost everywhere (Proposition 2.5, p. 8); the area
-   is `(1/2) ∫₀^{2π} (h² − h′²) dθ` (Proposition 2.17 and Remark 2.18, pp. 12–13). Hynd derives
-   the area formula from Green's theorem for the Lipschitz parametrization of the boundary by
-   support points (proof of Proposition 2.17); an implementer has to supply that step for
-   `volume`.
-2. Every constant-width set is approximated by Reuleaux polygons of width `1` (finitely many arcs
-   of radius `1`) with support functions and their derivatives uniformly within `ε`
-   (Proposition 3.1, p. 13), so by step 1 their areas are within `O(ε)` of that of `K`.
-3. A Reuleaux polygon with `N > 3` arcs is replaced by one with `N − 2` arcs and no larger area
-   (Lemmas 3.2 and 3.3, pp. 17–18, and the proof, pp. 19–21), so the Reuleaux triangle has the
-   least area among Reuleaux polygons; letting `ε → 0` gives the theorem.
+(Blaschke 1915, Lebesgue 1914; the reduction to Reuleaux polygons is that of Hynd, §3, proof of
+the Blaschke–Lebesgue theorem, p. 19, where the area formula of Hynd, Proposition 2.17, is used
+instead of the limit below.) *Route.* Let `ε > 0`. By 2.6 there is a Reuleaux polygon `P` of
+width `w` with `hausdorffDist P K ≤ ε`. Both sets are nonempty and bounded, so their Hausdorff
+edistance is finite (`Metric.hausdorffEDist_ne_top_of_nonempty_of_bounded`), and every `x ∈ P`
+has `infDist x K ≤ ε` (`Metric.infDist_le_hausdorffDist_of_mem`); as `K` is compact, some
+`y ∈ K` has `dist x y ≤ ε` (`IsCompact.exists_infDist_eq_dist`), so
+`P ⊆ cthickening ε K` (`Metric.mem_cthickening_of_dist_le`). By 2.7,
+`volume (reuleauxPolygon 3 w) ≤ volume P ≤ volume (cthickening ε K)`. As `ε → 0`,
+`volume (cthickening ε K) → volume K` (`tendsto_measure_cthickening_of_isCompact`), and the
+inequality passes to the limit along `ε → 0⁺` (`ge_of_tendsto`).
 
 **Checks.**
 - Discs: `π w²/4 ≥ (π − √3) w²/2` because `π < 2√3 ≈ 3.464` (Mathlib `Real.pi_lt_d2`).
@@ -401,7 +411,205 @@ replace `K` by `w⁻¹ K`, of constant width `1`; areas scale by `w²` (`Measure
 - Convexity is needed: the boundary of the Reuleaux triangle (the frontier of a convex set with
   interior points) is compact, has the same widths, and has area `0`.
 
-*Needs:* MeanWidthAndCauchyFormulas 1.2; Mathlib `Measure.addHaar_smul`; Hynd, §§2–3 (as cited).
+*Needs:* 2.6, 2.7; Mathlib `Metric.hausdorffEDist_ne_top_of_nonempty_of_bounded`,
+`Metric.infDist_le_hausdorffDist_of_mem`, `IsCompact.exists_infDist_eq_dist`,
+`Metric.mem_cthickening_of_dist_le`, `tendsto_measure_cthickening_of_isCompact`, `ge_of_tendsto`.
+
+### 2.4 Regularity of the support function
+
+Prove `HasConstantWidth.angularSupportFunction_regular`: let `K ⊆ ℂ` be nonempty, compact, of
+constant width `w`, and `h = angularSupportFunction K`. Then
+
+- `h(θ + π) + h(θ) = w` for all `θ`;
+- `h` is `C¹`, and `h′(θ) = ⟪x, i e^{iθ}⟫` for every support point `x` of `K` in the direction
+  `e^{iθ}`;
+- `h′` is Lipschitz;
+- `0 ≤ h″(θ) + h(θ) ≤ w` for almost every `θ`.
+
+(Hynd, Lemma 2.4, p. 7, and Proposition 2.5, p. 8, for compact convex `K` and `w = 1`; the route
+below does not use convexity.) *Route.* By MeanWidthAndCauchyFormulas 1.2, `w ≥ 0`.
+
+1. `e^{i(θ + π)} = −e^{iθ}`, so the first clause is the constant width at the unit vector
+   `u(θ) = e^{iθ}`.
+2. Each direction has a support point (MeanWidthAndCauchyFormulas 1.1), and only one (Examples of
+   Layer 1); call it `γ(θ)`. By 1.1, `‖γ(θ) − γ(φ)‖ ≤ w ‖u(θ) − u(φ)‖ ≤ w |θ − φ|`.
+3. For `τ ≠ 0`, `h(θ + τ) ≥ ⟪γ(θ), u(θ + τ)⟫` and `h(θ) ≥ ⟪γ(θ + τ), u(θ)⟫`, with equality in
+   `h(θ) = ⟪γ(θ), u(θ)⟫` and `h(θ + τ) = ⟪γ(θ + τ), u(θ + τ)⟫`. So the difference quotient
+   `(h(θ + τ) − h(θ)) / τ` lies between `⟪γ(θ), (u(θ + τ) − u(θ)) / τ⟫` and
+   `⟪γ(θ + τ), (u(θ + τ) − u(θ)) / τ⟫`, and both tend to `⟪γ(θ), u′(θ)⟫` by step 2. Hence
+   `h′(θ) = ⟪γ(θ), u′(θ)⟫`, which is continuous, and `h` is `C¹` (`contDiff_one_iff_deriv`).
+4. `h′(θ) − h′(φ) = ⟪γ(θ) − γ(φ), u′(θ)⟫ + ⟪γ(φ), u′(θ) − u′(φ)⟫`, of absolute value at most
+   `(w + M) |θ − φ|` with `M` the largest norm of a point of `K`.
+5. Fix `θ` at which `h′` is differentiable; this holds almost everywhere
+   (`LipschitzWith.ae_differentiableAt_real`). Put `g(φ) = h(φ) − ⟪γ(θ), u(φ)⟫ ≥ 0`. Then
+   `g(θ) = g′(θ) = 0`, `g′` is differentiable at `θ`, and `g″(θ) = h″(θ) + h(θ)` since
+   `u″ = −u`. If `g″(θ) < 0`, then `g′(θ + τ) < 0 < g′(θ − τ)` for small `τ > 0`, and `g` would
+   decrease from `g(θ) = 0` on `[θ, θ + τ]`, contradicting `g ≥ 0`. So `h″(θ) + h(θ) ≥ 0`.
+   By the first clause, `h′(φ + π) = −h′(φ)` for all `φ`, so `h′` is differentiable at `θ + π`
+   with `h″(θ + π) = −h″(θ)`, and
+   `h″(θ) + h(θ) = w − (h″(θ + π) + h(θ + π)) ≤ w`.
+
+**Checks.**
+- Reuleaux triangle of width `1` (2.1, vertices `v_k = e^{2πik/3} / √3`): for
+  `θ ∈ [−π/6, π/6]` the support point is `v_0`, `h(θ) = cos(θ) / √3` and `h″ + h = 0`; for
+  `θ ∈ [π/6, π/2]` it is `v_2 + u(θ)`, `h(θ) = 1 + ⟪v_2, u(θ)⟫` and `h″ + h = 1`, so both bounds
+  are attained. At `θ = π/6` both formulas give `h = 1/2` and `h′ = −1/(2√3)`. Also
+  `h(0) + h(π) = 1/√3 + (1 − 1/√3) = 1`.
+- The constant width is needed: the square `[−1, 1]²` has `h(θ) = |cos θ| + |sin θ|`, whose
+  one-sided derivatives at `0` are `−1` and `1`.
+- A point `{p}` (`w = 0`) has `h(θ) = ⟪p, u(θ)⟫` and `h″ + h = 0`.
+
+*Needs:* 1.1 and its Examples; MeanWidthAndCauchyFormulas 1.1 (`realSupportFunction_spec`), 1.2
+(`widthFunction_spec`); Mathlib `contDiff_one_iff_deriv`, `LipschitzWith.ae_differentiableAt_real`.
+
+### 2.5 Support functions of constant width
+
+Prove `hasConstantWidth_of_angularSupport`: let `h : ℝ → ℝ` be `C¹` with Lipschitz derivative,
+`h(θ + π) + h(θ) = w` for all `θ`, and `h″(θ) + h(θ) ≥ 0` for almost every `θ`. Then
+`K = {z | ⟪z, e^{iθ}⟫ ≤ h(θ) for all θ}` is nonempty, compact, convex, of constant width `w`,
+and `angularSupportFunction K = h`.
+
+(Hynd, Proposition 2.7, p. 8, for `w = 1`, proved there through the characterization of
+Proposition 2.1 by mollification; the route below is direct.) *Route.* `h` is `2π`-periodic:
+`h(θ + 2π) = w − h(θ + π) = h(θ)`.
+
+1. Fix `θ`, put `p = h(θ) u(θ) + h′(θ) u′(θ)` and `f(φ) = h(φ) − ⟪p, u(φ)⟫`. Then `f` is `C¹`,
+   `2π`-periodic, with Lipschitz derivative, `f(θ) = f′(θ) = 0`, and `f″ + f = h″ + h ≥ 0`
+   almost everywhere, since `φ ↦ ⟪p, u(φ)⟫` is a combination of `cos` and `sin`.
+2. For every `φ`, `f(φ) = ∫_θ^φ sin(φ − s) (f″(s) + f(s)) ds`. Indeed `f′` and `s ↦ sin(φ − s)`
+   are Lipschitz, hence absolutely continuous on `[θ, φ]`
+   (`LipschitzOnWith.absolutelyContinuousOnInterval`), and integrating by parts twice
+   (`AbsolutelyContinuousOnInterval.integral_mul_deriv_eq_deriv_mul`), with `f(θ) = f′(θ) = 0`:
+   `∫_θ^φ sin(φ − s) f″(s) ds = ∫_θ^φ cos(φ − s) f′(s) ds = f(φ) − ∫_θ^φ sin(φ − s) f(s) ds`.
+3. For `φ ∈ [θ, θ + π]` the kernel `sin(φ − s)` is `≥ 0` on `[θ, φ]`, so `f(φ) ≥ 0`; for
+   `φ ∈ [θ − π, θ]`, `f(φ) = ∫_φ^θ sin(s − φ) (f″(s) + f(s)) ds ≥ 0`. By periodicity `f ≥ 0`,
+   that is `⟪p, u(φ)⟫ ≤ h(φ)` for all `φ`: `p ∈ K` and `⟪p, u(θ)⟫ = h(θ)`.
+4. `K` is an intersection of closed half-planes, hence closed and convex, and nonempty by step 3.
+   It is bounded: `z ≠ 0` is `‖z‖ u(φ)` with `φ = arg z`, and `‖z‖ = ⟪z, u(φ)⟫ ≤ max h`. So `K`
+   is compact, and by step 3 the greatest value of `⟪·, u(θ)⟫` on `K` is `h(θ)`
+   (MeanWidthAndCauchyFormulas 1.1). Every unit vector is some `u(θ)`, and `−u(θ) = u(θ + π)`,
+   so the width in that direction is `h(θ) + h(θ + π) = w`.
+
+**Checks.**
+- `h(θ) = w/2 + ⟪c, u(θ)⟫` with `w ≥ 0` has `h″ + h = w/2` and gives `K = closedBall c (w/2)`.
+- `h″ + h ≥ 0` is needed: `h(θ) = 1/2 + cos(3θ)/4` is smooth with `h(θ + π) + h(θ) = 1`, and
+  `h″ + h = 1/2 − 2 cos(3θ) < 0` near `0`. For `z ∈ K` the conditions at `θ = ±π/6`, where
+  `h = 1/2`, add up to `2 Re z cos(π/6) ≤ 1`, so `Re z ≤ 1/√3 ≈ 0.577 < 3/4 = h(0)`: the support
+  function of `K` is not `h`.
+- `w = 0`: `h(θ) = ⟪p, u(θ)⟫` gives `K = {p}`.
+
+*Needs:* MeanWidthAndCauchyFormulas 1.1 (`realSupportFunction_spec`); Mathlib
+`LipschitzOnWith.absolutelyContinuousOnInterval`,
+`AbsolutelyContinuousOnInterval.integral_mul_deriv_eq_deriv_mul`.
+
+### 2.6 Approximation by Reuleaux polygons
+
+Prove `HasConstantWidth.exists_isReuleauxPolygon_hausdorffDist_le`: if `K ⊆ ℂ` is nonempty,
+compact, convex, of constant width `w`, and `ε > 0`, then some Reuleaux polygon `P` of width `w`
+has `hausdorffDist P K ≤ ε`.
+
+(Hynd, Proposition 3.1, pp. 13–15, for `w = 1`, with support functions within `ε`; Hynd
+attributes it to Blaschke.) *Route.* By MeanWidthAndCauchyFormulas 1.2, `w ≥ 0` and
+`diam K = w`. If `w = 0`, `K = {p}` is itself a Reuleaux polygon (`V = {p}`). Let `w > 0`.
+
+1. *Support functions bound the Hausdorff distance.* Let `A`, `B ⊆ ℂ` be nonempty, compact,
+   convex, `η ≥ 0`, and `|h_A(u) − h_B(u)| ≤ η` for unit `u`. The set `cthickening η B` is closed
+   and convex (`isClosed_cthickening`, `Convex.cthickening`), and each of its points is within
+   `η` of a point of `B` (`IsCompact.exists_infDist_eq_dist`), so `⟪z, u⟫ ≤ h_B(u) + η` on it.
+   A point `a ∈ A` outside it would be separated from it as in 1.3 by a unit `u` with
+   `⟪a, u⟫ > h_B(u) + η ≥ h_A(u)`, impossible. With the symmetric statement,
+   `Metric.hausdorffDist_le_of_mem_dist` gives `hausdorffDist A B ≤ η`.
+2. *Regularization* (Hynd, step 1). Let `h = angularSupportFunction K`, `M = max |h|`, and for
+   `δ > 0`, `h_δ = (h + δ w) / (1 + 2δ)`. By 2.4, `h_δ` is `C¹` with Lipschitz derivative,
+   `h_δ(θ + π) + h_δ(θ) = w`, and `h_δ″ + h_δ ≥ δ w / (1 + 2δ) > 0` almost everywhere. By 2.5
+   it is the support function of a nonempty compact convex `K_δ` of constant width `w`, and
+   `|h − h_δ| = δ |2h − w| / (1 + 2δ) ≤ δ (2M + w)`; by step 1, `hausdorffDist K_δ K ≤ ε/2` for
+   `δ` small. Below `h` stands for `h_δ`; by 2.4 the support point of `K_δ` in the direction
+   `u(θ)` is `γ(θ) = h(θ) u(θ) + h′(θ) u′(θ)` (its coordinates in the basis `u(θ)`, `u′(θ)`).
+3. *Injectivity* (Hynd, Proposition 2.14 (iv), p. 11). Let `γ(φ₀) = γ(φ₁) = x` with
+   `u(φ₀) ≠ u(φ₁)`. If `u(φ₁) = −u(φ₀)`, the width in that direction is
+   `⟪x, u(φ₀)⟫ − ⟪x, u(φ₀)⟫ = 0 ≠ w`. Otherwise the shorter interval `J` of angles between them
+   has length `< π`, each `u(θ)`, `θ ∈ J`, is a nonnegative combination of `u(φ₀)` and `u(φ₁)`,
+   so `h(θ) = ⟪x, u(θ)⟫` on `J` and `h″ + h = 0` there, contradicting `h″ + h > 0` almost
+   everywhere. So `γ` is injective on `[0, 2π)`.
+4. *Construction* (Hynd, steps 2–3). Take `n ≥ 3` with `2πw/n ≤ ε/2`, `θ_i = iπ/n` and
+   `a_i = γ(θ_i)` for `0 ≤ i ≤ n`. For `1 ≤ i ≤ n`, `0 < ‖a_i − a_{i−1}‖ ≤ wπ/n < 2w` (step 3
+   and 1.1), and `z_i` is the one of the two points at distance `w` from `a_{i−1}` and `a_i` that
+   lies within `w` of `γ(θ_i + π)` and `γ(θ_{i−1} + π)`; then `a_{i−1} − z_i = w u(φ_i)` and
+   `a_i − z_i = w u(ψ_i)` with `θ_{i−1} ≤ φ_i ≤ ψ_i ≤ θ_i` (Hynd, (3.1), p. 14). Let `h_P` be
+   `⟪a_{i−1}, u(θ)⟫` on `[θ_{i−1}, φ_i]`, `w + ⟪z_i, u(θ)⟫` on `[φ_i, ψ_i]`, `⟪a_i, u(θ)⟫` on
+   `[ψ_i, θ_i]`, and `h_P(θ + π) = w − h_P(θ)` for `θ ∈ [0, π]`. Adjacent pieces agree with
+   their derivatives at `φ_i`, `ψ_i` (because `a_{i−1} − z_i = w u(φ_i)`, `a_i − z_i = w u(ψ_i)`
+   and `⟪u, u′⟫ = 0`) and at `π`, `2π` (because `a_n = a_0 − w u(0)` by 1.1). So `h_P` is `C¹`
+   with Lipschitz derivative, `h_P″ + h_P ∈ {0, w}` off the finitely many break points, and by
+   2.5 it is the support function of a nonempty compact convex `P` of constant width `w`.
+   As in Hynd, p. 15, with the bound `‖γ(θ) − γ(φ)‖ ≤ w |θ − φ|` of 1.1:
+   on `[θ_{i−1}, φ_i]`, `|h − h_P| ≤ ‖γ(θ) − a_{i−1}‖ ≤ wπ/n`, likewise on `[ψ_i, θ_i]`, and on
+   `[φ_i, ψ_i]`, `|h − h_P| ≤ ‖γ(θ) − a_i‖ + w ‖u(ψ_i) − u(θ)‖ ≤ 2wπ/n`; by symmetry the same
+   holds on `[π, 2π]`. By step 1, `hausdorffDist P K_δ ≤ ε/2`, so `hausdorffDist P K ≤ ε`
+   (`Metric.hausdorffDist_triangle`).
+5. *`P` is a Reuleaux polygon.* Let `V = {a_0, …, a_n, z_1, …, z_n}`. The break points cut the
+   angles into *arc intervals*, where `h_P(θ) = w + ⟪c, u(θ)⟫` with `c ∈ V` (about `z_i` on
+   `[φ_i, ψ_i]`, about `a_{i−1}` on `[θ_{i−1} + π, φ_i + π]`, about `a_i` on
+   `[ψ_i + π, θ_i + π]`), and *vertex intervals*, where `h_P(θ) = ⟪v, u(θ)⟫` with `v ∈ V`
+   (`a_i` on `[ψ_i, φ_{i+1}]`, `a_0` on `[0, φ_1]`, `a_n` on `[ψ_n, π]`, `z_i` on
+   `[φ_i + π, ψ_i + π]`), each of length at most `2π/n < π`; the two kinds alternate. Each
+   `v ∈ V` is a support point of `P`, so `v ∈ P` and `P ⊆ closedBall v w` (`diam P = w`,
+   MeanWidthAndCauchyFormulas 1.2). Conversely let `z` lie in every `closedBall v w`, `v ∈ V`. On
+   an arc interval about `c`, `⟪z, u(θ)⟫ ≤ w + ⟪c, u(θ)⟫ = h_P(θ)`. On a vertex interval
+   `[α, β]` of `v`, the ends belong to arc intervals, so `⟪z, u(α)⟫ ≤ ⟪v, u(α)⟫` and
+   `⟪z, u(β)⟫ ≤ ⟪v, u(β)⟫`; as `β − α < π`, each `u(θ)` with `θ ∈ [α, β]` is a nonnegative
+   combination of `u(α)` and `u(β)`, so `⟪z, u(θ)⟫ ≤ ⟪v, u(θ)⟫ = h_P(θ)`. By 2.5, `z ∈ P`. So
+   `P = ⋂ v ∈ V, closedBall v w`.
+
+**Checks.**
+- For the disc of radius `1/2` and `n = 4, 8, 16`, steps 4–5 (no regularization is needed, as
+  `h″ + h = 1/2`) give `V` with `9, 17, 33` points; the intersection of the discs of radius `1`
+  about them has width `1` in every direction and support function within `0.0196, 0.0048,
+  0.0012` of `1/2`, inside the bound `2π/n`.
+- Convexity is needed: the circle `S` of radius `w/2` about `0` is compact with constant width
+  `w`. A Reuleaux polygon `P` either contains `0`, at distance `w/2` from `S`, or misses it and
+  lies in a closed half-plane bounded by a line through `0`; then the point of `S` at distance
+  `w/2` from that line on the other side is at distance at least `w/2` from `P`. So
+  `hausdorffDist P S ≥ w/2`, and the statement fails for `w > 0`, `ε < w/2`.
+
+*Needs:* 1.1, 1.3 (its separation step), 2.4, 2.5; MeanWidthAndCauchyFormulas 1.2
+(`widthFunction_spec`); Mathlib `isClosed_cthickening`, `Convex.cthickening`,
+`IsCompact.exists_infDist_eq_dist`, `Metric.hausdorffDist_le_of_mem_dist`,
+`Metric.hausdorffDist_triangle`, `geometric_hahn_banach_point_closed`.
+
+### 2.7 The least area among Reuleaux polygons
+
+Prove `IsReuleauxPolygon.volume_reuleauxPolygon_three_le`: if `P` is a Reuleaux polygon of width
+`w`, then `volume (reuleauxPolygon 3 w) ≤ volume P`.
+
+(Hynd, Lemmas 3.2 and 3.3, pp. 17–18, and the proof of the Blaschke–Lebesgue theorem,
+pp. 19–21, for `w = 1`.) *Route.* `P` is nonempty, so `w ≥ 0`. If `w = 0`, `P` is a point and
+`reuleauxPolygon 3 0 = {0}`; both have area `0`. Let `w > 0`. Multiplication by `w⁻¹` maps `P` to
+a Reuleaux polygon of width `1` and `reuleauxPolygon 3 w` to `reuleauxPolygon 3 1` (the vertices
+are linear in `w`), and areas scale by `w²` (`Measure.addHaar_smul`). For `w = 1`, take `V`
+with no disc superfluous; its points are the vertices of `P`, the boundary consists of `N = |V|`
+arcs, each centred at a vertex and joining two vertices at distance `1` from it, and `N` is odd
+(Hynd, p. 2). If `N > 3`, choose neighbouring vertices `c`, `d` at the least distance and let
+`q` be the opposite vertex; Hynd's construction (pp. 19–21) replaces the arc from `c` to `d` by
+two arcs through a new vertex `p`, and the two arcs of the boundary that end at `q` by one arc
+about `p`. The result is a Reuleaux polygon `P′` in which `c`, `d`, `q` are no longer vertices,
+so it has `N − 2` vertices, and Lemmas 3.2 and 3.3 give the area comparison (3.2):
+`volume P′ ≤ volume P`. After finitely many steps `N = 3`: the three vertices are pairwise at
+distance `1`, so the polygon is the image of `reuleauxPolygon 3 1` under an isometry of `ℂ`,
+which preserves `volume` (`LinearIsometryEquiv.measurePreserving` and translation invariance).
+
+**Checks.**
+- By 2.2, the regular Reuleaux pentagon and heptagon of width `1` have areas
+  `(π − √(25 − 10√5))/2 ≈ 0.7585` and `(π − 7 tan(π/14))/2 ≈ 0.7719`, above
+  `(π − √3)/2 ≈ 0.7048`; the Reuleaux `9`-gon of the first Check of 2.6 (`n = 4`) has area
+  `≈ 0.7755`.
+- The constant width is needed: `closedBall 0 w ∩ closedBall (2w) w = {w}` is a nonempty finite
+  intersection of closed discs of radius `w`, of area `0 < (π − √3) w²/2` for `w > 0`, and of
+  width `0`.
+
+*Needs:* 2.1 (the triangle case); Mathlib `Measure.addHaar_smul`,
+`LinearIsometryEquiv.measurePreserving`; Hynd, Lemmas 3.2–3.3 and pp. 19–21 (the reduction step).
 
 ### Examples
 
@@ -415,14 +623,18 @@ replace `K` by `w⁻¹ K`, of constant width `1`; areas scale by `w²` (`Measure
 
 ### Dependencies
 
-2.1: Mathlib. 2.2: 2.1, Mathlib. 2.3: MeanWidthAndCauchyFormulas 1.2, Mathlib, Hynd. Examples:
+2.1: Mathlib. 2.2: 2.1, Mathlib. 2.3: 2.6, 2.7, Mathlib. 2.4: 1.1, MeanWidthAndCauchyFormulas
+1.1, 1.2, Mathlib. 2.5: MeanWidthAndCauchyFormulas 1.1, Mathlib. 2.6: 1.1, 1.3, 2.4, 2.5,
+MeanWidthAndCauchyFormulas 1.2, Mathlib. 2.7: 2.1, Mathlib, Hynd. Examples:
 MeanWidthAndCauchyFormulas 1.2 and 4.4, Tau Ceti.
 
 ## Scope and ownership
 
 Owned here: the predicate of constant width on top of the width function, its support-point
 calculus, strict convexity, the four characterizations, completion, the concentric balls, the
-regular Reuleaux polygons with their width and area, and the Blaschke–Lebesgue inequality.
+regular Reuleaux polygons with their width and area, the regularity of the support function of a
+plane set of constant width and its converse, Reuleaux polygons and the approximation by them,
+the least area among them, and the Blaschke–Lebesgue inequality.
 
 Left to other roadmaps and the libraries:
 - MeanWidthAndCauchyFormulas owns the support function and the width (§§1.1–1.2, copied verbatim
@@ -434,9 +646,12 @@ Left to other roadmaps and the libraries:
   here; no constant-width statement of that theory is used.
 
 Not treated: the equality case of the Blaschke–Lebesgue theorem (only Reuleaux triangles), the
-approximation of plane constant-width sets by Reuleaux polygons as a statement of its own, bodies
-of constant width in dimension `3` and the open minimal-volume problem there, sets of
-constant width in normed spaces, Jung's theorem, Borsuk's problem, and universal covers.
+area formula `(1/2) ∫₀^{2π} (h² − h′²) dθ` of Hynd, Proposition 2.17 and Remark 2.18, which the
+route of 2.3 replaces by a limit of parallel sets, bodies of constant width in dimension `3` and
+the open minimal-volume problem there, sets of constant width in normed spaces, Jung's theorem,
+Borsuk's problem, and universal covers. Jung's theorem for finite sets is part of
+TopologicalDataAnalysis §6.1, a target within the route of its Vietoris–Rips lemma; the Examples
+of Layer 1 use it and extend it to compact sets by the finite intersection property.
 
 **Prior formalization.** Two public Lean collections and one benchmark statement contain
 neighbouring material; none states a theorem of this roadmap.
@@ -467,9 +682,10 @@ neighbouring material; none states a theorem of this roadmap.
   machine-found Lean proof of it (Appendix D.3; the files are listed, not published).
   Bodies of constant width in dimension `3` are not treated here.
 
-An implementer may reuse Jung's theorem from atlas-lean for the corollary in the Examples of
-Layer 1; the definitions here are those of MeanWidthAndCauchyFormulas, not of any of these
-developments.
+For the corollary in the Examples of Layer 1, Jung's theorem for finite sets is part of
+TopologicalDataAnalysis §6.1, and the Examples write out its extension to compact sets; atlas-lean's
+`jung` covers bounded sets, under the licence notice above. The definitions here are those of
+MeanWidthAndCauchyFormulas, not of any of these developments.
 
 ## Exact supplier contracts
 
@@ -481,6 +697,15 @@ developments.
   (nonnegative bound), `Metric.diam_nonneg`, `Metric.isCompact_of_isClosed_isBounded` (proper
   space), `IsCompact.exists_isMinOn`, `Continuous.exists_forall_le` (tends to infinity along
   cocompact), `isClosed_biInter`.
+- Hausdorff distance and parallel sets: `Metric.hausdorffEDist_ne_top_of_nonempty_of_bounded`,
+  `Metric.infDist_le_hausdorffDist_of_mem` (finite Hausdorff edistance),
+  `Metric.hausdorffDist_le_of_mem_dist` (nonnegative bound), `Metric.hausdorffDist_triangle`
+  (finite Hausdorff edistance), `IsCompact.exists_infDist_eq_dist` (nonempty compact set),
+  `Metric.mem_cthickening_of_dist_le`, `isClosed_cthickening`, `Convex.cthickening`.
+- Calculus: `contDiff_one_iff_deriv`, `LipschitzWith.ae_differentiableAt_real`,
+  `LipschitzOnWith.absolutelyContinuousOnInterval`,
+  `AbsolutelyContinuousOnInterval.integral_mul_deriv_eq_deriv_mul` (both factors absolutely
+  continuous on the interval).
 - Convexity and separation: `geometric_hahn_banach_point_closed` (closed convex set, point
   outside), `geometric_hahn_banach_open_point` (open convex set, point outside),
   `Convex.interior_nonempty_iff_affineSpan_eq_top` (finite dimension),
@@ -489,7 +714,8 @@ developments.
 - Order: `zorn_subset_nonempty`.
 - Measure: `Measure.addHaar_smul`, `Measure.addHaar_affineSubspace` (proper affine subspace),
   `volume_regionBetween_eq_integral` (integrable bounds, measurable base),
-  `LinearIsometryEquiv.measurePreserving`, `Complex.volume_closedBall`.
+  `LinearIsometryEquiv.measurePreserving`, `Complex.volume_closedBall`,
+  `tendsto_measure_cthickening_of_isCompact` (measure finite on compacts), `ge_of_tendsto`.
 - Trigonometry: `Real.sin_two_mul`, `Real.tan_eq_sin_div_cos`, `Real.pi_lt_d2`.
 
 ### From Tau Ceti
@@ -514,10 +740,11 @@ developments.
 
 ## References
 
-- R. Hynd, *The Blaschke–Lebesgue theorem revisited*, arXiv:2303.04359v2 (2024): Proposition 2.5,
-  p. 8; Example 2.10, p. 9; Proposition 2.14, p. 11; Proposition 2.17 and Remark 2.18,
-  pp. 12–13; Example 2.19, p. 13; Proposition 3.1, p. 13; Lemmas 3.2–3.3, pp. 17–18; proof of
-  the Blaschke–Lebesgue theorem, pp. 19–21.
+- R. Hynd, *The Blaschke–Lebesgue theorem revisited*, arXiv:2303.04359v2 (2024): Lemma 2.4,
+  p. 7; Propositions 2.5 and 2.7, p. 8; Example 2.10, p. 9; Proposition 2.14, p. 11;
+  Proposition 2.17 and Remark 2.18, pp. 12–13; Example 2.19, p. 13; Proposition 3.1 and its
+  proof, pp. 13–15; Lemmas 3.2–3.3, pp. 17–18; proof of the Blaschke–Lebesgue theorem,
+  pp. 19–21.
 - E. M. Harrell II, *A direct proof of a theorem of Blaschke and Lebesgue*, arXiv:math/0009137v1
   (2000), Corollary 2, p. 6 (a variational proof).
 - W. Blaschke, *Konvexe Bereiche gegebener konstanter Breite und kleinsten Inhalts*, Math. Ann.

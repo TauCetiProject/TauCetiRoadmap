@@ -160,4 +160,54 @@ theorem volume_reuleauxPolygon_three_le {K : Set ℂ} (hK : IsCompact K) (hc : C
     volume (reuleauxPolygon 3 w) ≤ volume K := by
   sorry
 
+/-- 2.4. The support function of a plane set as a function of the angle:
+`θ ↦ h_K(e^{iθ})`. -/
+def angularSupportFunction (K : Set ℂ) (θ : ℝ) : ℝ :=
+  realSupportFunction K (Complex.exp (θ * Complex.I))
+
+/-- 2.4. Regularity of the support function of a plane set of constant width `w`: with
+`h(θ) = h_K(e^{iθ})`, `h(θ + π) + h(θ) = w`; `h` is `C¹` with `h'(θ) = ⟪x, i e^{iθ}⟫` at every
+support point `x` in the direction `e^{iθ}`; `h'` is Lipschitz; and `0 ≤ h'' + h ≤ w` almost
+everywhere. -/
+theorem HasConstantWidth.angularSupportFunction_regular {K : Set ℂ} (hK : IsCompact K)
+    (hne : K.Nonempty) {w : ℝ} (hw : HasConstantWidth K w) :
+    (∀ θ : ℝ, angularSupportFunction K (θ + Real.pi) + angularSupportFunction K θ = w) ∧
+      ContDiff ℝ 1 (angularSupportFunction K) ∧
+      (∀ θ : ℝ, ∀ x ∈ K, ⟪x, Complex.exp (θ * Complex.I)⟫ = angularSupportFunction K θ →
+        deriv (angularSupportFunction K) θ = ⟪x, Complex.I * Complex.exp (θ * Complex.I)⟫) ∧
+      (∃ L, LipschitzWith L (deriv (angularSupportFunction K))) ∧
+      ∀ᵐ θ : ℝ, 0 ≤ deriv (deriv (angularSupportFunction K)) θ + angularSupportFunction K θ ∧
+        deriv (deriv (angularSupportFunction K)) θ + angularSupportFunction K θ ≤ w := by
+  sorry
+
+/-- 2.5. The converse: if `h` is `C¹` with Lipschitz derivative, `h(θ + π) + h(θ) = w` and
+`h'' + h ≥ 0` almost everywhere, then `K = {z | ⟪z, e^{iθ}⟫ ≤ h(θ) for all θ}` is a nonempty
+compact convex set of constant width `w` with support function `h`. -/
+theorem hasConstantWidth_of_angularSupport {h : ℝ → ℝ} {w : ℝ} (hd : ContDiff ℝ 1 h)
+    (hL : ∃ L, LipschitzWith L (deriv h)) (hπ : ∀ θ : ℝ, h (θ + Real.pi) + h θ = w)
+    (hpos : ∀ᵐ θ : ℝ, 0 ≤ deriv (deriv h) θ + h θ) (K : Set ℂ)
+    (hK : K = {z | ∀ θ : ℝ, ⟪z, Complex.exp (θ * Complex.I)⟫ ≤ h θ}) :
+    IsCompact K ∧ Convex ℝ K ∧ K.Nonempty ∧ HasConstantWidth K w ∧
+      angularSupportFunction K = h := by
+  sorry
+
+/-- 2.6. A Reuleaux polygon of width `w`: a nonempty set of constant width `w` that is the
+intersection of the closed discs of radius `w` about the points of a nonempty finite set. -/
+def IsReuleauxPolygon (P : Set ℂ) (w : ℝ) : Prop :=
+  P.Nonempty ∧ HasConstantWidth P w ∧ ∃ V : Finset ℂ, V.Nonempty ∧ P = ⋂ v ∈ V, closedBall v w
+
+/-- 2.6. Approximation by Reuleaux polygons: a nonempty compact convex plane set of constant
+width `w` is within Hausdorff distance `ε` of a Reuleaux polygon of width `w`, for every
+`ε > 0`. -/
+theorem HasConstantWidth.exists_isReuleauxPolygon_hausdorffDist_le {K : Set ℂ}
+    (hK : IsCompact K) (hc : Convex ℝ K) (hne : K.Nonempty) {w : ℝ} (hw : HasConstantWidth K w)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ P : Set ℂ, IsReuleauxPolygon P w ∧ hausdorffDist P K ≤ ε := by
+  sorry
+
+/-- 2.7. Among Reuleaux polygons of width `w` the Reuleaux triangle has the least area. -/
+theorem IsReuleauxPolygon.volume_reuleauxPolygon_three_le {P : Set ℂ} {w : ℝ}
+    (hP : IsReuleauxPolygon P w) : volume (reuleauxPolygon 3 w) ≤ volume P := by
+  sorry
+
 end TauCetiRoadmap.BodiesOfConstantWidth
