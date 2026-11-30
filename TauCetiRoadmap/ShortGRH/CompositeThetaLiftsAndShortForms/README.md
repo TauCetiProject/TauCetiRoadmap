@@ -1653,8 +1653,8 @@ invertible matrix, a diagonal matrix and an invertible matrix; [ShortProof]
 - ThetaLiftsForDefiniteUnitaryGroups §2.2 states the Hecke equivariance of a theta lift at a split place in Satake
   form, in every residue characteristic and for every conductor, through the type-II models of the metaplectic
   theory. Section 3.5 uses only the case of the vacuum datum with unramified characters, in the form of an
-  identity of Hecke polynomial operators, which [ShortProof] proves directly; its *Needs:* line therefore names
-  that case as background and does not cite §2.2.
+  identity of Hecke polynomial operators, which [ShortProof] proves directly; its *Needs:* line takes that case
+  from WeilRepresentationsOnBanachSpacesOfData §9.3 and does not cite §2.2.
 - LocalGainOfThetaChains §§4.12–4.16c state the corresponding stage for the chain of
   ThetaChainsOnDefiniteUnitaryGroups: the Hecke operators at an inert prime and their commutation with the chain
   (§§4.12, 4.13), the colength of the Hecke image through elementary divisors at an edge (§§4.14–4.15f) and the
