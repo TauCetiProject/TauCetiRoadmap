@@ -480,9 +480,6 @@ COMPOSE_UNREAD = {
     "section range across prefixes": "`§§B.1–D.1`: sections have no order across letter prefixes",
     "parenthesis opening with a joiner": "`§2.1 (or §3.1)` is a descriptive aside",
     # with a distractor after a member (`DISTRACTORS`):
-    "own id before `of` and a word":
-        "the citer's own ids right before `of` and a capitalised word are left to the `of Name` form even when "
-        "the word names no roadmap (`§2.1 of Theorem 3`): the local reader tests for a capital, not `of_name`",
     "unnamed member after a distractor":
         "a list does not go on past a phrase (`Alpha §2.1 in Lemma A and §3.1`): a reference after one needs a "
         "name of its own",
@@ -566,8 +563,6 @@ def compose_exclusion(home: str, members: list, plural: bool, paren: str, cue: s
         return "unread form under a cue"
     for i, (kind, _ident, qual, name, written, _gloss, distractor) in enumerate(members):
         prev = members[i - 1] if i else None
-        if distractor and qual == "local" and distractor.startswith("of "):
-            return "own id before `of` and a word"
         if prev and prev[6] and (qual == "local" or not written):
             return "unnamed member after a distractor"
         if cue != "no cue" and distractor and (i < len(members) - 1 or cue in ("negation after", "consumer after")):
@@ -2214,6 +2209,25 @@ Gamma §2.1.
         with concurrent.futures.ThreadPoolExecutor(max_workers=min(16, os.cpu_count() or 4)) as pool:
             for line, got, expected in pool.map(run, enumerate(cases)):
                 assert got == expected, (line, got, expected)
+
+    def test_of_and_a_word_that_names_no_roadmap_keeps_an_own_id(self) -> None:
+        # on a section of the root family, `§8.1 of Fermat’s last theorem` is the roadmap's own §8.1, in an excluded
+        # layer: the error, exit 1; `§9.1 of …` is a need; so for `Layer 8 of …` and `Layer 9 of …`; `§8.1 of Alpha`
+        # is Alpha's (`of_name`), no error
+        alpha = SUPPLIERS["Alpha"] + "\n## Layer 8: eight\n\n### 8.1 Alpha's eight\n"
+        cases = [("the proof in §8.1 of Fermat’s last theorem", 1, [], "§8.1"),
+                 ("the proof in §9.1 of Fermat’s last theorem", 0, ["FamRoute.9.1"], None),
+                 ("the proof in Layer 8 of Fermat’s last theorem", 1, [], "Layer 8"),
+                 ("the proof in Layer 9 of Fermat’s last theorem", 0, ["FamRoute.9.1"], None),
+                 ("the proof in §8.1 of Alpha", 0, ["Alpha.8.1"], None)]
+        for i, (line, code, needs, error) in enumerate(cases):
+            root = self.root / f"own-of-word{i}"
+            self.tree(root, {**lettered_family(line, "Alpha §1.2"), "Alpha": alpha}, EXCLUDING)
+            got, output = self.run_script("--fix", root=root)
+            assert got == code and (error is None or excluded_error("local", error, "8") in output), (line, output)
+            assert self.items_of(root)["FamRoute.B.2"]["needs"] == needs, (line, self.items_of(root)["FamRoute.B.2"])
+            got, output = self.run_script(root=root)
+            assert got == code, (line, output)
 
     def test_a_quoted_heading_wrapped_over_a_line_ends_at_its_quote(self) -> None:
         # a cue after a quoted heading reaches it when the heading wraps onto the next line of its paragraph

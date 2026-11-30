@@ -28,8 +28,9 @@ everything that this needs, read from the READMEs:
   `Name Layers 3 and 5`, `Name §3.1 or §3.2`, `Name A5.3`, ...) another roadmap's. A parenthesis
   that holds only ids is read as the list it holds (`(Layers 3 or 5)`); one after another
   roadmap's id locates or details it (`Name A7.RegularL2 (§7.3)`) and is not read. An id followed
-  by `of Name` is that roadmap's alone (`Name §2.1 or §3.4 of Other`), Name a roadmap's name, not
-  any capitalised word (`Name §2.1 of Fermat's last theorem` is Name's §2.1). A layer id may be
+  by `of Name` is that roadmap's alone (`§3.4 of Other`, `Name §2.1 or §3.4 of Other`), Name a
+  roadmap's name (`of_name`), not any capitalised word: `§2.1 of Fermat's last theorem` is the
+  citing roadmap's own §2.1, `Name §2.1 of Fermat's last theorem` Name's. A layer id may be
   lettered (`Layer A`, `Layer PD`, `Layer ALS.F`) wherever it may be numeric, at any place of a
   list or a range (`Name Layers B and 8`, `Name Layers A–C`); a range with a lettered end is the
   layer headings of one level from one end to the other, in README order, and no unit carries a
@@ -380,11 +381,17 @@ def _bare_ok(tok: str) -> bool:
 QUOTE_END = re.compile(r'(?:[^"\n]|\n(?![ \t]*\n))*"')
 
 
+def present_names(text: str, names: set[str], citer: str) -> set[str]:
+    """The roadmaps among `names` whose name occurs in the README `text` of `citer`, `citer` excepted:
+    those its citations, and `of Name` (`of_name`), may name."""
+    return (set(WORDS.findall(text)) & names) - {citer}
+
+
 def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
     """Every id the README `text` of `citer` cites among the roadmaps `names`, one Cite per
     occurrence. Only names that occur in the text can match, so the patterns are built from
     those, and only lines holding one of them are scanned."""
-    present = (set(WORDS.findall(text)) & names) - {citer}
+    present = present_names(text, names, citer)
     if not present:
         return []
     lines = text.split("\n")
@@ -1396,7 +1403,6 @@ ABBREVIATION = re.compile(r"(?<![\w.])(?:e\.g|i\.e|[cC]f|resp|Thm|Prop|Sect|Lem|
 NEEDS_TOKEN = re.compile(r"(?P<sign>§§?|\bSections?\b)\s?|(?P<layer>\b[Ll]ayers?\b)"
                          r"|(?P<range>[ \t]*[–-][ \t]*)|(?P<sep>,|\band\b|\bor\b|&)"
                          r"|(?P<id>" + HYPH + "|" + SIGNED_TOK + r")|(?P<stop>\x00)|(?P<code>\x01)|(?P<other>\S)")
-REVERSE_OF = re.compile(r"\s+(?:the\s+roadmap\s+)?[A-Z\x00]")     # after `of`: `§3.4 of Name`
 
 
 def _masked(text: str) -> str:
@@ -1556,7 +1562,8 @@ def _cue_text(text: str) -> str:
     return ITALIC.sub(_blank, text)
 
 
-def clause_ids(part: str, names: set[str]) -> list[tuple[str, str, str | None, int]]:
+def clause_ids(part: str, names: set[str],
+               after_of: re.Pattern | None = None) -> list[tuple[str, str, str | None, int]]:
     """The ids of the README's own roadmap that one clause names, as (kind, id, start of a range or
     None, offset in the clause). An id counts when it follows `§`, `§§`, `Section`, `Layer` or
     `Layers` (directly or through a list) or reads as a section id on its own (`1.2`, `2.4a`,
@@ -1566,7 +1573,9 @@ def clause_ids(part: str, names: set[str]) -> list[tuple[str, str, str | None, i
     not an ordinary sentence opener (`SENTENCE_OPENERS`) nor a lettered layer id in a list of
     layers, and at a stop of `_prepared`. Past a sentence opener only an id after a sign (`§`,
     `Section`, `Layer`) is read, since a bare id there is as often the subject of the sentence as a
-    need. The ids right before `of Name` (`§3.4 of Name`, `§§3.4 and 3.5 of Name`) are not its own."""
+    need. The ids right before `of Name` (`§3.4 of Name`, `§§3.4 and 3.5 of Name`), Name a roadmap's name
+    by `of_name` (`after_of`), are not its own; before `of` and any other word (`§3.4 of Theorem 3`)
+    they are."""
     out = []
     kind, mode, prev_id, rng = "section", None, None, False
     run: list[tuple[str, str, str | None, int]] = []      # the ids of the list being read
@@ -1598,7 +1607,7 @@ def clause_ids(part: str, names: set[str]) -> list[tuple[str, str, str | None, i
                 run.append((kind, tok, prev_id if rng else None, t.start()))
                 prev_id = tok
             else:
-                if tok == "of" and REVERSE_OF.match(part, t.end()):
+                if tok == "of" and after_of and after_of.match(part, len(part[:t.start()].rstrip(" \t"))):
                     run = []                      # `§3.4 of Name`: the list is the other roadmap's
                 out += run
                 run = []
@@ -1614,7 +1623,7 @@ def clause_ids(part: str, names: set[str]) -> list[tuple[str, str, str | None, i
 
 
 def statement_clauses(text: str, a: int, b: int, names: set[str],
-                      cites: list[tuple[int, int]]) -> list[Clause]:
+                      cites: list[tuple[int, int]], after_of: re.Pattern | None = None) -> list[Clause]:
     """The clauses of the statement of dependency `text[a:b]` (a `*Needs:*` or `*Prerequisites:*`
     paragraph, or a `Dependencies` subsection), `cites` being the sorted (start, end) offsets of
     the citations of other roadmaps (from the name to the last id). References joined only by
@@ -1642,7 +1651,7 @@ def statement_clauses(text: str, a: int, b: int, names: set[str],
             sentence += brk.group(0) not in (";", "|")    # `;` divides a sentence, it does not end it
     out = []
     for start, end, sentence in pieces:
-        ids = [(k, i, r, a + start + off) for k, i, r, off in clause_ids(prepared[start:end], names)]
+        ids = [(k, i, r, a + start + off) for k, i, r, off in clause_ids(prepared[start:end], names, after_of)]
         lo = bisect.bisect_left(cites, (a + start, -1))
         hi = bisect.bisect_left(cites, (a + end, -1))
         # a range is one reference from its first end to its last; its last end (where the ids between
@@ -1744,6 +1753,8 @@ class Tree:
         own_ids = {i for _, i in rd.ordered_ids()}
         text = named_in_words(plain_names(rd.text, self.names), self.words, rm.name)
         cites = drop_ambiguous(read_citations(text, self.names, rm.name), own_ids)
+        present = present_names(text, self.names, rm.name)
+        after_of = re.compile(of_name(name_alternation(present))) if present else None    # as the citations
         expanded = []
         for c in cites:
             target = self.roadmaps[c.cited]
@@ -1784,7 +1795,7 @@ class Tree:
         spans += [("Dependencies", no, a, b) for no, _lvl, a, b in rm.dependency_subsections()]
         rm.statements = {}
         for source, no, a, b in spans:
-            clauses = statement_clauses(text, a, b, self.names, cite_pos)
+            clauses = statement_clauses(text, a, b, self.names, cite_pos, after_of)
             rm.statements[(source, a)] = clauses
             for clause in clauses:
                 for kind, ident, start, at in clause.ids:

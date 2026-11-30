@@ -106,7 +106,8 @@ roadmaps' READMEs:
   (`(Layers 3 or 5)`); one after another roadmap's id locates or details it
   (`Name A7.RegularL2 (§7.3)`) and is not read. An id followed by `of Name` is
   that roadmap's alone (`Name §2.1 or §3.4 of Other`) when Name is a roadmap's
-  name; `of` and any other word leaves it as it is
+  name; `of` and any other word leaves it as it is, the citing roadmap's own
+  id (`§2.1 of Fermat's last theorem`) as a citation
   (`Name §2.1 of Fermat's last theorem`). The test file lists, in
   one place, the forms the reader does not read (`COMPOSE_UNREAD`); a
   generated test reads some seventeen thousand composed statements against
