@@ -266,6 +266,12 @@ p. 13, write the whole action of `SL(2, ℝ)` on mass-critical solutions, in whi
 matrix with rows `(1, b)` and `(0, 1)`. Tao, (3.11), p. 114, writes the inversion `t ↦ 1/t`
 composed with complex conjugation.)
 
+For every `α > 0`, prove that the same `u_b` solves
+`i∂ₜu_b + Δu_b = μ(1 + bt)^{dα/2 − 2}|u_b|^α u_b` for those times: an equation with a
+time-dependent coefficient, which is constant exactly at `α = 4/d`. At `b = −1`, after the shift
+`t ↦ t − 1`, the coefficient is `|t|^{dα/2 − 2}` for `t < 0`, the form §10.3 uses. (Cazenave,
+(7.5.3) and (7.5.5), p. 224, at `b = −1`, where his `λ` is `−μ`.)
+
 **Checks.**
 
 - The power is forced. Applying `i∂ₜ + Δ` to `u_b` gives `(1 + bt)^{−d/2−2}` times `(i∂ₜ + Δ)u` at the
@@ -364,10 +370,11 @@ inequality; IncompressibleFluids §3.1 (N8).
 
 ### 3.3 The power nonlinearity in `H^s`
 
-Prove: for `0 < s ≤ 1` and `1 < p, p₁, p₂ < ∞` with `1/p = 1/p₁ + 1/p₂`,
-`‖D^s g(u)‖_p ≤ C(1 + α)|μ| ‖u‖^α_{αp₁} ‖D^s u‖_{p₂}`, the power-nonlinearity corollary of the
-fractional chain rule (DispersiveHarmonicAnalysis §4.3). Prove its form in the Besov scale of
-PDE §7.2: for `0 < s < 1`, `1 ≤ q ≤ ∞`, `1 ≤ p ≤ r ≤ ∞` and `σ = αpr/(r − p)`,
+By DispersiveHarmonicAnalysis §4.3, the power-nonlinearity corollary of the fractional chain
+rule, `‖D^s g(u)‖_p ≤ C(1 + α)|μ| ‖u‖^α_{αp₁} ‖D^s u‖_{p₂}` for `0 < s ≤ 1` and
+`1 < p, p₁, p₂ < ∞` with `1/p = 1/p₁ + 1/p₂`, since `g(u) = μ|u|^α u`. Prove its form in the Besov
+scale of PDE §7.2: for `0 < s < 1`, `1 ≤ q ≤ ∞`, `1 ≤ p ≤ r ≤ ∞` and `α/σ = 1/p − 1/r` (so
+`σ = αpr/(r − p)`, and `σ = ∞` when `p = r`),
 `‖g(u)‖_{Ḃ^s_{p,q}} ≤ C‖u‖^α_{σ}‖u‖_{Ḃ^s_{r,q}}`, and the same with `B^s_{p,q}`. (Cazenave,
 Proposition 4.9.4, pp. 126–127, proves this for every `g` with `g(0) = 0` and
 `|g(z) − g(w)| ≤ C(|z|^α + |w|^α)|z − w|`.)
@@ -528,7 +535,8 @@ Definition 3.1.5, with conservation of charge and energy. See also Cazenave, The
 Theorem 4.4.6, p. 98; Kato, *Ann. Inst. H. Poincaré Phys. Théor.* 46 (1987), Theorem I, p. 114,
 with the uniqueness class of Theorem 0, p. 114; Ginibre–Velo, *Ann. Inst. H. Poincaré Anal. Non
 Linéaire* 2 (1985), Proposition 3.2, p. 326, for `d ≥ 2`, global under the sign conditions of
-§8.1; Linares–Ponce, Theorem 5.4, p. 103; and Tao, Proposition 3.19, p. 138, for `d = 3`.
+§8.1; Linares–Ponce, Theorem 5.4, p. 103; and Tao, Proposition 3.19, p. 138, for `d = 3` and
+`α ≥ 1` (his `2 ≤ p < 5`, with `p = α + 1`).
 
 By §3.2, `H¹ ⊆ L^{α+2}`, so a solution continuous into `H¹` lies in `L^∞_loc L^{α+2}` and in the
 class of §1.2. Route (Kato's method): run a contraction for Duhamel's formula in
@@ -798,9 +806,15 @@ without a factor of `T`.
 
 **Checks.**
 
-- A lower bound on `α` cannot be dropped. A solution in `L^q(0, ∞; W^{1,r})` for every admissible
-  pair scatters in `H¹` by §1.3, while for `α ≤ 2/d` (for `α ≤ 1` when `d = 1`) no nonzero solution
-  with data in `Σ` scatters even in `L²` (Cazenave, Theorem 7.5.2, p. 226).
+- A lower bound on `α` cannot be dropped. In `d = 1` with `μ = −1` and `0 < α < 4 = 4/d`,
+  `φ₁(x) = ((α + 2)/2)^{1/α} sech^{2/α}(αx/2)` solves `−φ₁″ + φ₁ = |φ₁|^α φ₁`, and for `ω > 0` the
+  standing waves `u(t) = e^{iωt}φ_ω`, `φ_ω(x) = ω^{1/α}φ₁(√ω x)`, are global solutions with
+  `‖φ_ω‖₂² = ω^{2/α − 1/2}‖φ₁‖₂²` and `‖φ_ω′‖₂² = ω^{2/α + 1/2}‖φ₁′‖₂²`, both tending to `0` as
+  `ω → 0`. Their `L^r` norms do not depend on `t`, so they lie in no `L^q(0, ∞; L^r)` with `q < ∞`.
+- For `μ = 1` and data in `Σ` the lower bound is not sharp: §10.2 puts those solutions in every
+  `L^q(0, ∞; W^{1,r})` for `α > α₀(d)`, and `α₀(d) < 4/d`. At and below `2/d` nothing scatters: for
+  `α ≤ 2/d` (for `α ≤ 1` when `d = 1`) no nonzero solution with data in `Σ` scatters even in `L²`
+  (Cazenave, Theorem 7.5.2, p. 226).
 
 *Needs:* §3.1–§3.2, §5.1; PDE §8.2.
 
@@ -945,8 +959,8 @@ the decay.
 Prove (`exists_tendsto_sigma_of_defocusing`): for `μ = 1` and `α₀(d) < α < 4/(d − 2)`, every
 `u₀ ∈ Σ` gives a global solution continuous into `Σ` that scatters in `Σ`. Here
 `α₀(d) = (2 − d + √(d² + 12d + 4))/(2d)` is the Strauss exponent, the positive root of
-`dα² + (d − 2)α − 4 = 0`. Prove also that the wave operators are defined on all of `Σ` and are
-bijections, so that the scattering operator is a bijection of `Σ`.
+`dα² + (d − 2)α − 4 = 0` (Cazenave, (6.3.3), p. 167). Prove also that the wave operators are
+defined on all of `Σ` and are bijections, so that the scattering operator is a bijection of `Σ`.
 
 See Tsutsumi, *Ann. Inst. H. Poincaré Phys. Théor.* 43 (1985), Theorems 1.1 and 1.2 and
 Corollary 1.3, p. 323, in terms of `p = α + 1` with `γ(n) = α₀(n) + 1`; Ginibre–Velo 1979, II,
@@ -956,9 +970,9 @@ Theorem 7.4.4, p. 221, and Theorem 7.5.10, p. 231, with Theorem 7.5.11, p. 231, 
 for `d = 1` and `d ≥ 3`.
 
 Route: for `α ≥ 4/d`, §10.2's decay puts `g(u)` in dual Strichartz spaces at infinity. For
-`α₀(d) < α < 4/d`, Tsutsumi transforms the solution by the pseudo-conformal transformation of §2.3
-into a solution of `i∂ₜv + Δv = |t|^{dα/2 − 2}|v|^α v`, which is singular at `t = 0`, and solves it
-near `0` in `Σ`.
+`α₀(d) < α < 4/d`, Tsutsumi transforms the solution by the pseudo-conformal transformation of §2.3,
+in its form for general `α`, into a solution of `i∂ₜv + Δv = |t|^{dα/2 − 2}|v|^α v`, which is
+singular at `t = 0`, and solves it near `0` in `Σ`.
 
 **Checks.**
 
@@ -1074,49 +1088,49 @@ semigroups of OneParameterSemigroups Part A, and the Hardy–Littlewood–Sobole
 declarations below (file paths under `TauCeti/`). The layers above cite these declarations at
 `34bc930`.
 
-- `TauCeti.schrodingerPropagator` (`Analysis/PDE/Schrodinger/Basic.lean:56`): `S(t) = e^{itΔ}` on
+- `TauCeti.schrodingerPropagator` (`Analysis/PDE/Schrodinger/Basic.lean:58`): `S(t) = e^{itΔ}` on
   `L²(E, F)`, the Fourier multiplier `e^{−4π²it‖ξ‖²}`; its dispersive estimate
-  `TauCeti.eLpNorm_schrodingerPropagator_le` (`Analysis/PDE/Schrodinger/Dispersive.lean:281`); its
-  `H^s` form `BesselPotentialSpace.schrodingerPropagator` (`Analysis/PDE/Schrodinger/Sobolev.lean:82`);
+  `TauCeti.eLpNorm_schrodingerPropagator_le` (`Analysis/PDE/Schrodinger/Dispersive.lean:283`); its
+  `H^s` form `BesselPotentialSpace.schrodingerPropagator` (`Analysis/PDE/Schrodinger/Sobolev.lean:88`);
   and its action on `H^{s,2}` tempered distributions, `TemperedDistribution.MemSobolev.schrodingerPropagator`
-  (`Analysis/PDE/Schrodinger/TemperedDistribution.lean:170`). Used in §1.2, §1.3 and Layers 4–6.
-- `TauCeti.schrodingerDuhamel` (`Analysis/PDE/Schrodinger/Duhamel.lean:79`): Duhamel's formula
+  (`Analysis/PDE/Schrodinger/TemperedDistribution.lean:171`). Used in §1.2, §1.3 and Layers 4–6.
+- `TauCeti.schrodingerDuhamel` (`Analysis/PDE/Schrodinger/Duhamel.lean:82`): Duhamel's formula
   `u(t) = S(t)f − i∫_0^t S(t − s)G(s) ds` for `L²`-valued forcing `G`, which is a mild solution of the
-  inhomogeneous equation, `TauCeti.isForcedMildSolution_schrodingerDuhamel` (`:186`), and the only
-  one, `TauCeti.Semigroups.IsForcedMildSolution.eq_schrodingerDuhamel` (`:196`), for the predicate
-  `TauCeti.Semigroups.IsForcedMildSolution` (`Analysis/Semigroups/CauchyProblem/Inhomogeneous.lean:90`).
+  inhomogeneous equation, `TauCeti.isForcedMildSolution_schrodingerDuhamel` (`:188`), and the only
+  one, `TauCeti.Semigroups.IsForcedMildSolution.eq_schrodingerDuhamel` (`:199`), for the predicate
+  `TauCeti.Semigroups.IsForcedMildSolution` (`Analysis/Semigroups/CauchyProblem/Inhomogeneous.lean:95`).
   Used in §1.2.
-- `TauCeti.eqOn_schrodingerDuhamel_iff` (`Analysis/PDE/Schrodinger/WeakSolution.lean:160`): a
+- `TauCeti.eqOn_schrodingerDuhamel_iff` (`Analysis/PDE/Schrodinger/WeakSolution.lean:170`): a
   continuous `L²`-valued curve is Duhamel's formula exactly when it satisfies the weak formulation
   `⟪ψ, u(t)⟫ = ⟪ψ, f⟫ + i(∫_0^t ⟪Δψ, u(s)⟫ ds − ∫_0^t ⟪ψ, G(s)⟫ ds)`; and the uniqueness of weak
   solutions with values in tempered distributions,
   `TauCeti.eqOn_zero_of_forall_apply_eq_I_smul_setIntegral_apply_laplacian`
-  (`Analysis/PDE/Schrodinger/Uniqueness.lean:127`). Used in §1.2.
-- `TauCeti.schrodingerRetardedL` (`Analysis/PDE/Schrodinger/DualForcing.lean:242`): the retarded
+  (`Analysis/PDE/Schrodinger/Uniqueness.lean:136`). Used in §1.2.
+- `TauCeti.schrodingerRetardedL` (`Analysis/PDE/Schrodinger/DualForcing.lean:252`): the retarded
   Duhamel integral as a bounded operator from `L^p(I; L^{r'})` to bounded continuous `L²`-valued
   functions, for `p, r'` the Hölder conjugates of an admissible pair. It comes with:
   - its Strichartz estimate
     `TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_sub_smul_schrodingerRetardedL_le`
-    (`:487`);
+    (`:499`);
   - its agreement with Duhamel's formula for `L²`-valued forcing,
-    `TauCeti.schrodingerDuhamel_eq_sub_smul_schrodingerRetardedL` (`:463`);
+    `TauCeti.schrodingerDuhamel_eq_sub_smul_schrodingerRetardedL` (`:474`);
   - the weak-formulation characterization
     `TauCeti.eqOn_schrodingerPropagator_sub_smul_schrodingerRetardedL_of_forall_inner_toLp_eq`
-    (`:653`), against Schwartz test functions, with the forcing paired pointwise.
+    (`:664`), against Schwartz test functions, with the forcing paired pointwise.
 
   Used in §1.2, §3.4 and Layers 4–5.
 - `TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_le`
-  (`Analysis/PDE/Schrodinger/MixedNorm.lean:69`) and `TauCeti.exists_eLpNorm_eLpNorm_schrodingerDuhamel_le`
-  (`:155`): the homogeneous and inhomogeneous Strichartz estimates at every admissible pair with a
+  (`Analysis/PDE/Schrodinger/MixedNorm.lean:78`) and `TauCeti.exists_eLpNorm_eLpNorm_schrodingerDuhamel_le`
+  (`:166`): the homogeneous and inhomogeneous Strichartz estimates at every admissible pair with a
   finite time exponent. Their `H^s` forms are
   `BesselPotentialSpace.exists_eLpNorm_eLpNorm_toLp_schrodingerPropagator_le`
-  (`Analysis/PDE/Schrodinger/Sobolev.lean:191`) and
-  `BesselPotentialSpace.exists_eLpNorm_eLpNorm_toLp_schrodingerDuhamel_le` (`:208`), for the
-  Duhamel formula `BesselPotentialSpace.schrodingerDuhamel` (`:139`). Used in §3.4 and Layers 4–6,
+  (`Analysis/PDE/Schrodinger/Sobolev.lean:198`) and
+  `BesselPotentialSpace.exists_eLpNorm_eLpNorm_toLp_schrodingerDuhamel_le` (`:218`), for the
+  Duhamel formula `BesselPotentialSpace.schrodingerDuhamel` (`:142`). Used in §3.4 and Layers 4–6,
   8 and 10.
-- `TauCeti.schrodingerPropagator_dilateLp` (`Analysis/PDE/Schrodinger/Scaling.lean:64`): `S(t)`
+- `TauCeti.schrodingerPropagator_dilateLp` (`Analysis/PDE/Schrodinger/Scaling.lean:67`): `S(t)`
   conjugated by dilations. Used in §2.1.
-- `TauCeti.exists_eLpNorm_rieszPotential_le` (`MeasureTheory/Integral/RieszPotential/Basic.lean:818`):
+- `TauCeti.exists_eLpNorm_rieszPotential_le` (`MeasureTheory/Integral/RieszPotential/Basic.lean:829`):
   the Hardy–Littlewood–Sobolev inequality. Used in §3.2.
 
 ### From TauCetiRoadmap.PDE
@@ -1140,9 +1154,10 @@ declarations below (file paths under `TauCeti/`). The layers above cite these de
 - §1.1: the Riesz derivative `D^s` with symbol `(2π|ξ|)^s` and the Bessel derivative `J^s`,
   consumed in §3.2 and Layer 6.
 - §3.1: the Kato–Ponce inequality, consumed in §6.4.
-- §4.1 and §4.3: the fractional chain rule `‖D^s F(u)‖_p ≲ ‖F′(u)‖_{p₁}‖D^s u‖_{p₂}` for `C¹`
-  functions `F` with `F(0) = 0`, `0 < s ≤ 1`, and its power-nonlinearity corollary
-  `‖D^s(|u|^α u)‖_p ≤ C(1 + α)‖u‖^α_{αp₁}‖D^s u‖_{p₂}`, consumed in §3.3.
+- §4.3: the power-nonlinearity corollary `‖D^s(|u|^α u)‖_p ≤ C(1 + α)‖u‖^α_{αp₁}‖D^s u‖_{p₂}`,
+  `0 < s ≤ 1`, of the fractional chain rule of §4.1, which bounds `‖D^s F(u)‖_p` by
+  `C‖G(u)‖_{p₁}‖D^s u‖_{p₂}` for `C¹` functions `F` with `F(0) = 0` and any `G` with
+  `|F′(τv + (1 − τ)w)| ≤ G(v) + G(w)`; consumed in §3.3.
 
 ### From TauCetiRoadmap.IncompressibleFluids
 
@@ -1177,8 +1192,8 @@ for them directly.
   - Theorem 6.1.1 and Corollary 6.1.2 (pp. 163–164), Theorem 6.2.1 (pp. 165–166) and Remark 6.8.1
     (p. 208) (Layer 8);
   - Proposition 6.5.1 (p. 179), Theorem 6.5.4 (p. 185) and Remark 6.5.9 (p. 188) (Layer 9);
-  - Remark 6.4.7 (p. 177), and (6.7.5)–(6.7.6), Theorem 6.7.1 and Remark 6.7.2 (pp. 204–206)
-    (Layer 2);
+  - Remark 6.4.7 (p. 177), (6.7.5)–(6.7.6), Theorem 6.7.1 and Remark 6.7.2 (pp. 204–206), and
+    (7.5.3) and (7.5.5) (p. 224) (Layer 2);
   - (6.3.3) (p. 167), §7.1 (pp. 211–212), Theorem 7.2.1 (p. 213), (7.3.4), Theorem 7.3.1 and
     Corollary 7.3.4 (pp. 215–217), Theorems 7.4.1 (p. 220) and 7.4.4 (p. 221), Theorem 7.5.2 and
     Remark 7.5.3 (pp. 226–227), Theorems 7.5.10 and 7.5.11 (p. 231), and Remark 7.9.6 (p. 253)
