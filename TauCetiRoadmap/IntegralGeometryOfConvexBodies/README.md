@@ -669,7 +669,10 @@ Kiderlen p. 28; Adler–Taylor Theorem 13.1.1, p. 332, and (13.1.2), p. 333.
 - **Bound** (`abs_convexRingExtension_intrinsicVolume_le`): a union of `m` convex bodies inside a
   convex body `W` has `|V_j| ≤ (2^m - 1) V_j(W)`. Route: inclusion–exclusion has `2^m - 1` terms,
   each the `V_j` of a convex body inside `W`, which 5.2 bounds by `V_j(W)`. This is the bound
-  that makes the intrinsic volumes of Boolean models integrable.
+  that makes the intrinsic volumes of Boolean models integrable. For `j = 0`, a representation
+  attaining the convex ring index and `W` a ball containing the set (so `V_0(W) = 1`), it is the
+  bound of `eulerChar_spec` (2.3), by that theorem's first clause; 2.3 proves it directly by the
+  same count.
 
 **Checks.**
 - `m = 1`: the bound is the monotonicity of 5.2. For the frame of four rectangles inside
