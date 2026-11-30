@@ -123,7 +123,8 @@ noncomputable def edist (s t : Slicing C) : ℝ≥0∞ :=
 
 /-- The t-structure of a slicing at `a ∈ ℝ` (Bridgeland, proof of Proposition 5.3, there with
 `a = 0`): a bounded t-structure with `D^{≤ 0} = P((a, ∞))` and `D^{≥ 0} = P((-∞, a + 1])`, whose
-heart is `P((a, a + 1])`. These properties determine it; the README constructs it as `s.tStructure a`. -/
+heart is `P((a, a + 1])`. These properties determine it; the README constructs it as
+`s.tStructure a`. -/
 theorem exists_tStructure [IsTriangulated C] (s : Slicing C) (a : ℝ) :
     ∃ t : TStructure C, t.le 0 = s.interval (Set.Ioi a) ∧
       t.ge 0 = s.interval (Set.Iic (a + 1)) ∧ t.heart = s.interval (Set.Ioc a (a + 1)) ∧
@@ -177,7 +178,8 @@ structure StabilityCondition extends PreStabilityCondition v where
 
 /-- The topology of pointwise convergence on `Hom(Λ, ℂ)`. For `Λ` free of finite rank it is the
 topology of a finite-dimensional complex vector space (README, §4.1). -/
-@[reducible] noncomputable def chargeTopology (Λ : Type*) [AddCommGroup Λ] : TopologicalSpace (Λ →+ ℂ) :=
+@[reducible] noncomputable def chargeTopology (Λ : Type*) [AddCommGroup Λ] :
+    TopologicalSpace (Λ →+ ℂ) :=
   TopologicalSpace.induced (fun Z : Λ →+ ℂ => (Z : Λ → ℂ)) inferInstance
 
 attribute [local instance] chargeTopology
@@ -211,8 +213,8 @@ component of `σ.Z` in the set of central charges with `Q`-negative definite ker
 the connected component of `σ` in the preimage of `U`. Then every point of `𝒰` satisfies the
 support property with respect to the same `Q`, and the central charge map restricts to a covering
 map `𝒰 → U`. -/
-theorem isCoveringMap_Z_restrict [IsTriangulated C] (σ : StabilityCondition v) (Q : QuadraticForm ℝ (ℝ ⊗[ℤ] Λ))
-    (hσ : σ.SupportProperty Q) :
+theorem isCoveringMap_Z_restrict [IsTriangulated C]
+    (σ : StabilityCondition v) (Q : QuadraticForm ℝ (ℝ ⊗[ℤ] Λ)) (hσ : σ.SupportProperty Q) :
     let U := connectedComponentIn (negDefKernelCharges Q) σ.Z
     let 𝒰 := connectedComponentIn ((fun τ : StabilityCondition v => τ.Z) ⁻¹' U) σ
     (∀ τ ∈ 𝒰, τ.SupportProperty Q) ∧

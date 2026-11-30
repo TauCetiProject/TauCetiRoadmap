@@ -71,8 +71,8 @@ target constructs. An implementation may choose other names.
 These choices are part of the specification.
 
 1. **Ambient category.** `C` is a pretriangulated category in Mathlib's sense:
-   `[Category C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
-   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]`. From §0.3 on, every statement also
+   `[Category C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]`
+   `[∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]`. From §0.3 on, every statement also
    assumes `[IsTriangulated C]`: extension closure, interval subcategories and hearts use the
    octahedral axiom. Composition is Mathlib's: `f ≫ g` is `f` followed by `g`. Objects of `C` live
    in `Type u` and morphisms in `Type v`.
@@ -330,8 +330,8 @@ comparison between the two is part of this roadmap.
   `ℍ` excludes the positive real axis.
 - For finite-dimensional representations of the quiver `1 → 2` over a field, with simples `S₁`,
   `S₂` and the indecomposable projective `P₁` (an extension `0 → S₂ → P₁ → S₁ → 0`), the
-  stability function with `Z(S₁) = −1 + i` and `Z(S₂) = 1 + i` has `φ(S₂) = 1/4 < φ(P₁) = 1/2 <
-  φ(S₁) = 3/4`, so `S₂ ⊂ P₁` does not destabilize and `P₁` is semistable; with the values
+  stability function with `Z(S₁) = −1 + i` and `Z(S₂) = 1 + i` has
+  `φ(S₂) = 1/4 < φ(P₁) = 1/2 < φ(S₁) = 3/4`, so `S₂ ⊂ P₁` does not destabilize and `P₁` is semistable; with the values
   exchanged, `S₂` destabilizes `P₁`, whose HN filtration is then `0 ⊂ S₂ ⊂ P₁`.
 
 ### 2.2 Pre-stability conditions
@@ -624,10 +624,10 @@ roadmap uses that tilt and adds:
 ### 7.2 Tilting stability conditions
 
 For a pre-stability condition with heart `P((0, 1])` and `b ∈ (0, 1)`, prove that
-`(P((b, 1]), P((0, b]))` is a torsion pair in `P((0, 1])`, and that the heart `A♯` of its tilt is `P((b, b + 1])`,
-the heart of the rotated condition `b · σ` for the action of `ℂ`: since `(b · σ).slicing.P φ =
-σ.slicing.P (φ + b)`, `((b · σ).slicing.tStructure 0)` has heart `σ.slicing.interval (Set.Ioc b
-(b + 1))`. These statements are made for pre-stability conditions and hold for stability
+`(P((b, 1]), P((0, b]))` is a torsion pair in `P((0, 1])`, and that the heart `A♯` of its tilt is
+`P((b, b + 1])`, the heart of the rotated condition `b · σ` for the action of `ℂ`: since
+`(b · σ).slicing.P φ = σ.slicing.P (φ + b)`, `((b · σ).slicing.tStructure 0)` has heart
+`σ.slicing.interval (Set.Ioc b (b + 1))`. These statements are made for pre-stability conditions and hold for stability
 conditions by restriction.
 
 *Needs:* §§1.2, 6.2, 7.1.
