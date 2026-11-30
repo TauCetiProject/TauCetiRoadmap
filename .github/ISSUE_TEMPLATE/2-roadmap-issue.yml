@@ -190,6 +190,7 @@ body:
         - DiamondSixOperations
         - DiamondsAndVStacks
         - DiamondsAndVStacksPartII
+        - DifferentialEntropyAndEntropyPower
         - DifferentialGeometry
         - DiffusionReverseStepKLBound
         - DimerModelsAndLozengeTilings
@@ -356,6 +357,7 @@ body:
         - HilbertModularSurfaces
         - HilbertModularVarietiesAndShimuraCurves
         - HilbertModules
+        - HittingAndCoverTimes
         - HochschildHomologyAndHKR
         - HodgeClassesForJacquetLanglands
         - HodgeTateAndCanonicalSubgroups
@@ -418,6 +420,7 @@ body:
         - LargeDeviations
         - LatticePackingsAndPerfectForms
         - LawOfTheIteratedLogarithm
+        - LaxEquivalenceAndFiniteDifferenceSchemes
         - LefschetzPencilsAndVanishingCycles
         - LefschetzPencilsAndVanishingCyclesPartII
         - LieGroupoidsPoisson
@@ -441,6 +444,7 @@ body:
         - LorentzianGeometry
         - LovaszThetaFunction
         - LubinTateFormalModulesAndQuasiCanonicalLifts
+        - MCMCAsymptoticVariance
         - MaassForms
         - MalliavinSteinAndFourthMoment
         - MappingClassGroupsAndCanonicalRepresentations
@@ -621,6 +625,7 @@ body:
         - RefinedTraceMethodsPartII
         - ReflectionInvariantTheory
         - RegretMinimizationAndEquilibria
+        - RegularSplittingsAndMMatrices
         - Regularity
         - RelativeFarguesFontaine
         - RelativeFarguesFontainePartII
