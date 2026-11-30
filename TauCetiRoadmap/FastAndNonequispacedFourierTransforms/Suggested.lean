@@ -1,5 +1,6 @@
 import Mathlib
 import TauCeti.Analysis.Sobolev.Circle.Basic
+import TauCeti.Analysis.Fourier.FourierCoeffOn
 
 /-!
 # Fast and nonequispaced Fourier transforms: target signatures
@@ -410,7 +411,8 @@ theorem card_bsplineWindow_ne_zero_le (n' m : ℕ) (x : ℝ) :
   sorry
 
 /-- The adjoint window method: an approximation of `h(k) = ∑ⱼ fⱼ exp (i k xⱼ)` at the band
-frequencies from the data `fⱼ` at arbitrary nodes `xⱼ`. -/
+frequencies from the data `fⱼ` at arbitrary nodes `xⱼ`. With the sign convention of §6.2 these
+sums are the transposed transform `Aᵀ f`; the adjoint `A* f` is `conj (h (conj f))`. -/
 def nfftAdjointApprox (n' : ℕ) (w : ℝ → ℂ) {J : ℕ} (x : Fin J → ℝ) (f : Fin J → ℂ) (k : ℤ) : ℂ :=
   ((n' : ℂ)⁻¹ * ∑ l ∈ range n',
       (∑ j, f j * w (x j - 2 * π * l / n')) * cexp (2 * π * I * k * l / n')) /
@@ -519,7 +521,6 @@ end Layer7
 #check @ZMod.chineseRemainder
 #check @Nat.testBit
 #check @fourierCoeffOn
-#check @fourierCoeffOn_of_hasDerivAt
 #check @hasSum_sq_fourierCoeffOn
 #check @MeasureTheory.convolution
 #check @ContinuousLinearMap.lsmul
@@ -529,5 +530,6 @@ end Layer7
 #check @Matrix.rank
 #check @TauCeti.CircleSobolev
 #check @TauCeti.CircleSobolev.norm_sq_eq_tsum
+#check @TauCeti.fourierCoeffOn_iteratedDeriv
 
 end TauCetiRoadmap.FastAndNonequispacedFourierTransforms

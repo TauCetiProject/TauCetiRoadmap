@@ -18,13 +18,15 @@ the B-spline window, for the transform and its adjoint. It ends with exponential
 method, uniqueness of the parameters, the rank of the Hankel matrices of the samples and the
 matrix pencil whose eigenvalues are the nodes.
 
-The discrete Fourier transform itself, its inversion, Parseval's identity, the convolution
-theorem and the diagonalization of circulant matrices as a matrix identity come from
-[SamplingAndDiscreteFourierAnalysis][SDFA], which also owns the Poisson summation and sampling
-theorems on the line; this roadmap takes its Fourier matrix and returns the fast algorithms, the
-cost counts, the periodic error theory and the window method. QuadratureRulesAndPeanoKernels
-treats the trapezoidal rule for analytic periodic integrands, which is the zero frequency of the
-aliasing formula here; nothing passes between the two. The roadmap is a synthesis of Plonka,
+The discrete Fourier transform itself and its inversion are Mathlib's, as is Poisson summation on
+the line. Parseval's identity, the convolution theorem and the diagonalization of circulant
+matrices as a matrix identity come from [SamplingAndDiscreteFourierAnalysis][SDFA], which also
+owns the aliasing formula and the sampling theorems on the line; this roadmap takes its Fourier
+matrix and returns the fast algorithms, the cost counts, the periodic error theory and the window
+method. [QuadratureRulesAndPeanoKernels][QRPK] treats the trapezoidal rule for analytic periodic
+integrands, which is the zero frequency of the aliasing formula here, and
+[HankelFormsAndRealMomentProblems][HFRM] the rank of Hankel sections of real moment sequences;
+nothing passes between either of them and this roadmap. The roadmap is a synthesis of Plonka,
 Potts, Steidl and Tasche, Stoer and Bulirsch, Iserles, Canuto, Hussaini, Quarteroni and Zang,
 Shen, Tang and Wang, and Kress; it follows none of them section by section.
 
@@ -233,11 +235,11 @@ Sources: [PPST, §5.3.4, (5.44)–(5.45), Algorithm 5.21, pp. 274–275].
   2jk = j² + k² − (k − j)².
 - **Bluestein** (`dft_eq_chirp_mul_addRingConvolution`). For M with 2N ≤ M + 2, the sum is the
   value at k < N of the cyclic convolution of length M of b(t) = aₜ χ(t) (t < N, else 0) and
-  h(t) = conj χ(t) for t < N, conj χ(M − t) for t > M − N, and 0 otherwise. Route: for t < N the
-  wrapped index M + k − j lies in the second range, and the two ranges meet at most in
-  t = N − 1 = M − t. Plonka et al. take M a power of two with 2N − 2 ≤ M < 4N, with the same
-  overlap at N − 1 in their embedding (5.45) [PPST, pp. 274–275]; the identity needs only the
-  lower bound.
+  h(t) = conj χ(t) for t < N, conj χ(M − t) for t > M − N, and 0 otherwise. Route: for
+  k < j < N the wrapped index M + k − j lies in the second range, and the two ranges meet at
+  most in t = N − 1 = M − t, which happens when M = 2N − 2. Plonka et al. take M a power of two
+  with 2N − 2 ≤ M < 4N, with the same overlap at N − 1 in their embedding (5.45) [PPST,
+  pp. 274–275]; the identity needs only the lower bound.
 
 *Needs:* 1.1.
 
@@ -354,9 +356,9 @@ Sources: [PPST, §3.1, Theorem 3.3, (3.6), and Corollary 3.4, (3.7), pp. 111–1
   pp. 111–112]. Plonka et al. state the bound for −N/2 ≤ k < N/2; it holds for every k. No
   periodicity hypothesis is needed: a continuous function on [0, 2π] with summable coefficients
   agrees with its Fourier series there.
-- **Band-limited data** (`sampleDFT_eq_of_band`). If cₙ(f) = 0 for 2|n| ≥ N, then
-  `sampleDFT N f k` = cₖ(f) for 2|k| < N. Route: the aliasing formula, since 2|k + lN| > N for
-  l ≠ 0.
+- **Band-limited data** (`sampleDFT_eq_of_band`). If f is continuous and cₙ(f) = 0 for
+  2|n| ≥ N, then `sampleDFT N f k` = cₖ(f) for 2|k| < N. Route: the aliasing formula, since
+  2|k + lN| > N for l ≠ 0.
 
 *Needs:* `fourierCoeffOn`; the uniform convergence of an absolutely convergent Fourier series.
 
@@ -400,8 +402,8 @@ p. 272]; [STW, Theorems 2.1 and 2.3, pp. 34 and 36]; [K, Theorem 11.8, p. 209].
 
 - **The seminorm on the physical side** (`fourierSobolevSeminorm_sq_eq_integral`). For a
   2π-periodic u of class Cᵐ, |u|ₘ² is (2π)⁻¹ times the integral of |u⁽ᵐ⁾|² over [0, 2π]. Route:
-  cₖ(u⁽ᵐ⁾) = (ik)ᵐ cₖ(u) by `fourierCoeffOn_of_hasDerivAt` m times, then Parseval,
-  `hasSum_sq_fourierCoeffOn`.
+  cₖ(u⁽ᵐ⁾) = (ik)ᵐ cₖ(u) is Tau Ceti's `TauCeti.fourierCoeffOn_iteratedDeriv` at period 2π and
+  a = 0, then Parseval, `hasSum_sq_fourierCoeffOn`.
 - **Comparison with the Sobolev space on the circle**
   (`fourierSobolevNorm_comparable_circleSobolev`). ‖u‖ₗ is finite exactly when the coefficients
   of u form an element a of `TauCeti.CircleSobolev` of order l, and then ‖u‖ₗ ≤ √2 ‖a‖ and
@@ -531,7 +533,9 @@ Sources: [PPST, §7.1, Algorithm 7.3, p. 382, and (7.18)–(7.23), pp. 383–384
 
 For nodes xⱼ and data fⱼ, j < J, the adjoint approximates h(k) = Σⱼ fⱼ exp(ikxⱼ) on the band
 by h̃(k) = c̃ₖ / cₖ(w), where g̃ₗ = Σⱼ fⱼ w(xⱼ − 2πl/n') and c̃ₖ = n'⁻¹ Σₗ g̃ₗ exp(2πikl/n')
-(`nfftAdjointApprox`).
+(`nfftAdjointApprox`). With the matrix A = (exp(ikxⱼ)) of 6.2, rows j and columns k, the sums
+h = Aᵀf are the transposed transform, the transposed NFFT of [PPST, Algorithm 7.3, p. 382]; the
+adjoint A*f is the conjugate of h at the conjugated data. The bound below holds for both.
 
 - **Adjoint error bound** (`norm_sub_nfftAdjointApprox_bspline_le`). For 2n ≤ n', m ≥ 1 and k
   in the band, |h(k) − h̃(k)| ≤ 4 (n/(n' − n))²ᵐ Σⱼ |fⱼ|. Route: the same expansion as 6.2 gives
@@ -548,7 +552,7 @@ by h̃(k) = c̃ₖ / cₖ(w), where g̃ₗ = Σⱼ fⱼ w(xⱼ − 2πl/n') and 
   0.654 Σⱼ |fⱼ|, at k = −3, below 4.
 
 The operation count of the transform and its adjoint, O(n' log n' + mJ), stays in prose [PPST,
-Algorithm 7.1, pp. 380–381]. The adjoint sums h(k) carry the sign exp(+ikxⱼ) of [PPST, (7.15),
+Algorithm 7.1, pp. 380–381]. The sums h(k) carry the sign exp(+ikxⱼ) of [PPST, (7.15),
 p. 381].
 
 ## Layer 7: exponential sums
@@ -659,11 +663,15 @@ Owned here:
 - Prony's method, uniqueness of exponential sums, the Hankel ranks and the matrix pencil.
 
 Not owned:
-- the discrete Fourier transform, inversion, Parseval, the convolution theorem, the
-  characteristic polynomial and algebra of circulants, Poisson summation and the sampling
-  theorems (SamplingAndDiscreteFourierAnalysis);
-- the trapezoidal rule for analytic periodic integrands (QuadratureRulesAndPeanoKernels §5.2);
-  its zero-frequency case of §5.1 is proved here independently and nothing is consumed;
+- the discrete Fourier transform, its inversion and Poisson summation on the line (Mathlib);
+- Parseval's identity, the convolution theorem, the characteristic polynomial and algebra of
+  circulants, the aliasing formula and the sampling theorems on the line
+  (SamplingAndDiscreteFourierAnalysis);
+- the trapezoidal rule for analytic periodic integrands ([QuadratureRulesAndPeanoKernels][QRPK]
+  §5.2); its zero-frequency case of §5.1 is proved here independently and nothing is consumed;
+- the Hankel sections of real moment sequences and their rank for positive measures
+  ([HankelFormsAndRealMomentProblems][HFRM] §§1.1–1.2); §7.2 is the case of complex nodes, nonzero
+  complex weights and rectangular, shifted matrices, and consumes nothing from it;
 - B-splines on general knots defined by divided differences, which are a different object from
   the cardinal B-spline window here;
 - trigonometric polynomials as a space for best approximation and Bernstein's inequality
@@ -675,7 +683,7 @@ Not owned:
 Boundary in one sentence: this roadmap owns the computational theory of the discrete Fourier
 transform (fast factorizations, operation counts, periodic interpolation error, nonequispaced
 transforms and exponential-sum recovery), and the transform itself and its algebraic identities
-stay with their owner.
+stay with Mathlib and SamplingAndDiscreteFourierAnalysis.
 
 ## Exact supplier contracts
 
@@ -691,6 +699,8 @@ stay with their owner.
 - `TauCeti.CircleSobolev` (the Sobolev space of order s on the circle, by Fourier coefficients,
   with squared norm Σₙ (1 + |n|)²ˢ ‖aₙ‖²) and `TauCeti.CircleSobolev.norm_sq_eq_tsum` (that
   formula for the squared norm), consumed in §5.3.
+- `TauCeti.fourierCoeffOn_iteratedDeriv` (the coefficients of the j-th derivative of a periodic
+  `C^k` function, j ≤ k, are those of the function times (2πin/T)ʲ), consumed in §5.3.
 
 ### From Mathlib
 
@@ -699,7 +709,7 @@ stay with their owner.
   `Matrix.kroneckerMap`,
   `Matrix.submatrix`, `Matrix.unitaryGroup`, `Matrix.inv_eq_left_inv`,
   `Module.End.HasEigenvector`, `ZMod.chineseRemainder`, `Nat.testBit`, `fourierCoeffOn`,
-  `fourierCoeffOn_of_hasDerivAt`, `hasSum_sq_fourierCoeffOn`, `MeasureTheory.convolution`,
+  `hasSum_sq_fourierCoeffOn`, `MeasureTheory.convolution`,
   `ContinuousLinearMap.lsmul`, `Real.sinc`, `Matrix.vandermonde`,
   `Matrix.det_vandermonde_ne_zero_iff`, `Matrix.rank`.
 
@@ -748,3 +758,5 @@ factored form), aliasing (§5.1) and the Shannon sum owned by the supplier.
   Springer, 2014, §11.3.
 
 [SDFA]: ../SamplingAndDiscreteFourierAnalysis/README.md
+[QRPK]: ../QuadratureRulesAndPeanoKernels/README.md
+[HFRM]: ../HankelFormsAndRealMomentProblems/README.md
