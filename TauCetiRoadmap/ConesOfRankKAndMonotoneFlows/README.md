@@ -32,9 +32,12 @@ forward orbit are related; a set is *ordered* when any two of its points are rel
   subspace of codimension 2 only at the origin; such a set has rank at most 2. Let a continuous
   semiflow on a subset of the space be strongly monotone with respect to `C`, and let `x` be a
   pseudo-ordered point whose forward orbit lies in a compact set and on whose ω-limit set the
-  semiflow extends to a flow. If the orbits in the ω-limit set are differentiable, with a velocity
-  that depends continuously on the point and never vanishes there, then the ω-limit set is a
-  periodic orbit.
+  semiflow extends to a flow, without equilibria. If every point of the ω-limit set has a
+  transversal for the projection of the ω-limit set to the plane along that subspace, in the
+  sense of PoincareBendixson, then the ω-limit set is a periodic orbit. This is Theorem C of
+  Feng–Wang–Wu under the hypothesis on transversals; that hypothesis holds when the orbits in
+  the ω-limit set are differentiable with a velocity that depends continuously on the point and
+  never vanishes there.
 - *Vector fields.* In finite dimension, for a locally Lipschitz vector field that is strongly
   monotone with respect to such a `C`: if a solution on `[0, ∞)` stays in a compact set, is
   pseudo-ordered, and has no equilibrium in its ω-limit set, then that ω-limit set is a periodic
@@ -53,9 +56,11 @@ forward orbit are related; a set is *ordered* when any two of its points are rel
 The roadmap builds on Mathlib's flows and ω-limit sets, integral curves, convex cones, quadratic
 forms and dimension theory. From [PoincareBendixson](../PoincareBendixson/README.md) it takes the
 theory of limit sets and of internal chain transitivity for semiflows, the separation of a plane
-by a Jordan curve, the Poincaré–Bendixson theory of a flow that is mapped injectively into a
-plane with differentiable orbits, in particular the theorem that a compact chain transitive set
-of such a flow without fixed points consists of periodic orbits, and the reduction of a solution
+by a Jordan curve, transversals and the Poincaré–Bendixson theory of a flow that is mapped
+injectively into a plane, in particular the theorem that a compact chain transitive set
+of such a flow without fixed points, each of whose points has a transversal, consists of
+periodic orbits, the existence of transversals for differentiable orbits, and the reduction
+of a solution
 confined to a compact set to an orbit of a globally Lipschitz field. From Tau Ceti it takes the
 flow of a globally Lipschitz field (`TauCeti.flowOfLipschitz`).
 
@@ -74,10 +79,10 @@ Poincaré–Bendixson theorem for cones of rank 2 and its corollaries.
   dimensional where a statement says so. Layers 2 and 3 use of `E` only that it is a Hausdorff
   topological additive group: they form differences, closures and interiors and never multiply
   by a scalar. Layer 4 is about ordinary differential equations in a finite-dimensional real
-  normed space, except the topological form of 4.3. Section 5.1 is in a real normed space of
-  any dimension, which need not be complete: the norm is used to make the quotient by a closed
-  subspace of codimension 2 a plane and to differentiate curves. Sections 5.2 and 5.3 are in
-  finite dimension.
+  normed space, except the topological form of 4.3. Sections 5.1 and 5.2 are in a real normed
+  space of any dimension, which need not be complete: the norm is used to make the quotient by
+  a closed subspace of codimension 2 a plane and, in 5.2, to differentiate curves. Sections 5.3
+  and 5.4 are in finite dimension.
 - **Conic sets.** For a set `s` in a module over `𝕜`, `IsConic 𝕜 s` means
   `∀ c : 𝕜, 0 < c → ∀ x ∈ s, c • x ∈ s` (1.1). In the literature such a set is a cone, in
   general not convex; microlocal analysis calls it conic. A set is *symmetric* when
@@ -669,7 +674,7 @@ orbits of `ψ`, the set of pairs `(r₁, r₂) ∈ ℝ × ℝ` with `ψ r₁ p �
 **Checks.**
 - For the linear flow `(e^t x, e^t y, e^(−t) z)` and `C = {x² + y² ≥ z²}`, the precompact
   forward orbits are those on the `z`-axis, none of which is pseudo-ordered (2.2), so the
-  theorem says nothing; for the field of the Check of 5.2, `ω(x)` is a periodic orbit in the
+  theorem says nothing; for the field of the Check of 5.3, `ω(x)` is a periodic orbit in the
   plane `w = 0`, which is ordered: the first alternative.
 - An ω-limit set consisting of one equilibrium satisfies the first two alternatives
   simultaneously; the alternatives are not exclusive.
@@ -777,7 +782,7 @@ assumed in this subsection; they enter only through 1.4, when the rank of `C` is
   real `λ(x)` with `B(ξ, fderiv ℝ F x ξ) + λ(x) Q ξ < 0` for all `ξ ≠ 0` (Sánchez's
   condition (8), p. 1989: `P DF(x) + DF(x)ᵀ P + 2λ(x) P` negative definite); with `λ`
   independent of `x` this is the hypothesis of the second bullet. R. A. Smith's condition is
-  the stronger, uniform form recorded in 5.3.
+  the stronger, uniform form recorded in 5.4.
 
 **Checks.**
 - `F (z, w) = (f z, −μ w)` on `ℂ × ℝ`, where `f` is a field on `ℂ` with Lipschitz constant `L`
@@ -856,57 +861,49 @@ set of a `k`-dimensional field.
 
 ## Layer 5: the Poincaré–Bendixson theorem for cones of rank 2
 
-### 5.1 The theorem for semiflows with differentiable limit orbits
+### 5.1 The theorem for semiflows
 
-Let `E` be a real normed space and `C ⊆ E` closed, conic and symmetric with
-`IsComplementedOfRank C 2`; by 1.3 its rank is at most 2. Let `X` be a Hausdorff space,
-`e : X → E` continuous, and `φ` a semiflow on `X` that is strongly monotone with respect to `C`
-through `e`. Let `x` be pseudo-ordered with precompact forward orbit, and suppose `e` is
-injective on the closure `K'` of the forward orbit of `x`. Let `Ω = ω(x)` and `ψ : Flow ℝ ↥Ω` a
-flow extending `φ`. Assume
+Let `E` be a real normed space, `C ⊆ E` closed and symmetric, and `H` a closed subspace of
+codimension 2 with `H ∩ C ⊆ {0}`, so that `IsComplementedOfRank C 2` and, by 1.3, the rank of
+`C` is at most 2. Let `P = E ⧸ H`, a normed space of dimension 2, and `Θ = H.mkQL`. Let `X` be
+a Hausdorff space, `e : X → E` continuous, and `φ` a semiflow on `X` that is strongly monotone
+with respect to `C` through `e`. Let `x` be pseudo-ordered with precompact forward orbit, and
+suppose `e` is injective on the closure `K'` of the forward orbit of `x`. Let `Ω = ω(x)`,
+`ψ : Flow ℝ ↥Ω` a flow extending `φ` and without fixed points, and
+`j = Θ ∘ e ∘ Subtype.val : ↥Ω → P`. Assume
 
-**(D)** there is a continuous `v : ↥Ω → E` such that for every `p : ↥Ω` the curve
-`s ↦ e (ψ s p)` has derivative `v p` at `0`, and `v p ≠ 0` for every `p`. (By the group law the
-curve then has derivative `v (ψ t p)` at every `t`.)
+**(T)** every point of `↥Ω` has a transversal for `ψ` and `j`, in the sense of
+PoincareBendixson 5.1 (`HasTransversal ψ j p` for every `p`).
 
-Prove (Feng–Wang–Wu, Theorem C, where a hypothesis of this kind is implicit in the appeal to a
-Lipschitz vector field in the plane; Sánchez, Theorem 1, p. 1982, for cooperative `C¹` fields
-on `ℝⁿ`, whose form is the first corollary of 5.3):
+Prove (Feng–Wang–Wu, Theorem C, stated there without (T); see Scope):
 
 - There is `p : ↥Ω` with `0 < Flow.minimalPeriod ψ p` and `Flow.orbit ψ p = Set.univ`: the
-  ω-limit set of `x` is a single periodic orbit
-  (`IsStronglyMonotoneWrt.exists_minimalPeriod_pos_orbit_eq_univ`). Moreover `Ω` is strongly
-  ordered.
-- The same conclusions hold when only `closure (interior C)` is assumed complemented of
-  rank 2; in finite dimension `n` this is the hypothesis that the complementary cone
+  ω-limit set of `x` is a single periodic orbit. Moreover `Ω` is strongly ordered.
+- The same conclusions hold when `H` is only assumed to meet `closure (interior C)` at most at
+  `0`; in finite dimension `n` such an `H` exists exactly when the complementary cone
   `closure Cᶜ` is `(n − 2)`-solid (1.3). Route: by 2.1 and 2.2 the semiflow is strongly monotone
-  and `x` is pseudo-ordered with respect to `closure (interior C)`, which is closed, conic,
-  symmetric and nonempty (1.1; `interior C` is nonempty because `x` is pseudo-ordered); apply
-  the first bullet to it. Strong order with respect to it is strong order with respect to `C`.
+  and `x` is pseudo-ordered with respect to `closure (interior C)`, which is closed and
+  symmetric; apply the first bullet to it, with the same `j`. Strong order with respect to it
+  is strong order with respect to `C`.
 
-Hypothesis (D) implies that `Ω` contains no equilibrium, since the orbit of an equilibrium has
-velocity `0`. Route. Let `H` be a closed subspace of codimension 2 with `H ∩ C ⊆ {0}`,
-`P = E ⧸ H`, a normed space of dimension 2, and `Θ = H.mkQL`.
+Route.
 
 1. By 3.3, `Ω` is ordered and strongly ordered. It is compact, connected and invariant
    (PoincareBendixson 1.1, 1.2). The set `K'` is compact, Hausdorff and forward invariant, so
    it carries exactly one uniform structure, and `Ω` is internally chain transitive for the
    restriction of `φ` to `K'` (PoincareBendixson 2.2), hence, as the whole space `↥Ω` with its
-   unique uniform structure, for `ψ` (PoincareBendixson 2.3). No uniform structure on `X` is
-   assumed.
-2. For `p : ↥Ω` the difference quotients `(e (ψ h p) − e p) / h` lie in `C`, because `Ω` is
-   ordered and `C` is conic; `C` is closed, so `v p ∈ C`, and `v p ≠ 0` gives
-   `Θ (v p) ≠ 0`. The map `j = Θ ∘ e ∘ Subtype.val : ↥Ω → P` is continuous, and injective because
-   `e` is injective on `K' ⊇ Ω` and `Θ` vanishes on `C` only at `0`; as `↥Ω` is compact, `j` is
-   a topological embedding (`Continuous.isClosedEmbedding`). The curve `s ↦ j (ψ s p)` has
-   derivative `Θ (v (ψ t p))` at `t`, and
-   `Θ ∘ v` is continuous and has no zero.
-3. By PoincareBendixson 8.1, the flow `ψ` on `↥Ω` with the injection `j` into the plane `P` and
-   the velocity field `Θ ∘ v` has a transversal through the image of every point, so the
-   theorems of PoincareBendixson Layer 6 apply to it. By PoincareBendixson 6.3, applied to the
-   whole space `↥Ω`, every point of `Ω` is periodic for `ψ`, and either `Ω` is a single periodic
-   orbit, which is the claim, or there are a periodic orbit `ζ ⊆ Ω` and points `a, b ∈ Ω \ ζ`
-   such that `j a` and `j b` lie on different sides of the Jordan curve `j '' ζ` in `P`.
+   unique uniform structure, for `ψ.restrictNonneg` (PoincareBendixson 2.3). No uniform
+   structure on `X` is assumed.
+2. The map `j` is continuous, and injective because `e` is injective on `K' ⊇ Ω` and `Θ`
+   vanishes on `C` only at `0`; as `↥Ω` is compact, `j` is a topological embedding
+   (`Continuous.isClosedEmbedding`). The plane `P` has the Jordan separation property
+   (PoincareBendixson 4.1).
+3. By PoincareBendixson 6.3, applied to the whole space `A = Set.univ` of `↥Ω`, which is
+   nonempty, compact, invariant, internally chain transitive, without fixed points, and by (T)
+   has a transversal at each of its points: every point of `Ω` is periodic for `ψ`, and either
+   `Ω` is a single periodic orbit, which is the claim, or there are a periodic orbit `ζ ⊆ Ω`
+   and points `a, b ∈ Ω \ ζ` such that `j a` and `j b` lie on different sides of the Jordan
+   curve `j '' ζ` in `P`.
 4. Exclude the second case. The set `ζ` is a compact invariant proper subset of `Ω`, and every
    point of `Ω \ ζ` is related to `ζ`, so by the first statement of 3.3 there is `s₀` with
    `φ s x ∼ ζ` for all `s ≥ s₀`. If `φ s x ∈ ζ` for some `s`, then `Ω = ζ`, which is excluded.
@@ -916,31 +913,59 @@ velocity `0`. Route. Let `H` be a closed subspace of codimension 2 with `H ∩ C
    a limit of points of this curve, so `j '' (Ω \ ζ)` lies in the closure of one side, hence on
    one side, of `j '' ζ`. This contradicts step 3.
 
-The planar set `j '' Ω` is compact and carries a flow, but no flow on a neighbourhood of it in
-`P` is available, so the Poincaré–Bendixson theory of a flow on a surface does not apply to
-it; this is why step 3 uses PoincareBendixson 8.1, whose transversals are straight segments
-crossed by differentiable orbits, and why (D) is assumed.
+The planar set `j '' Ω` is compact and carries the flow conjugate to `ψ`, but it need not be a
+surface and no flow on a neighbourhood of it in `P` is given; (T) is exactly what
+PoincareBendixson 6.3 asks of such a flow, and 5.2 gives the case in which it is known.
 
 **Checks.**
-- The injectivity of `e` cannot be dropped, even when (D) holds. Let `X` be the torus
-  `ℝ²/ℤ²` with an irrational linear flow, `E = ℝ²`, `C = E`, `H = ⊥`, and
-  `e (θ₁, θ₂) = (cos 2πθ₁, sin 2πθ₁)`. The flow is strongly monotone, every point is
-  pseudo-ordered, `Ω` is the torus, and `s ↦ e (ψ s p)` has a continuous nowhere vanishing
-  velocity, so (D) holds, but `Ω` is not a periodic orbit.
-- `E` a plane and `C = E`, complemented of rank 2 by `H = ⊥`, `X ⊆ E` and `e` the inclusion:
-  every semiflow is strongly monotone, a point is pseudo-ordered exactly when it is not an
-  equilibrium, and the statement is the Poincaré–Bendixson theorem of PoincareBendixson 8.1
-  for a flow with a velocity field on a subset of a plane.
+- The injectivity of `e` cannot be dropped. Let `X` be the torus `ℝ²/ℤ²` with an irrational
+  linear flow, `E = ℝ²`, `C = E`, `H = ⊥`, and `e (θ₁, θ₂) = (cos 2πθ₁, sin 2πθ₁)`. The flow is
+  strongly monotone, every point is pseudo-ordered, `Ω` is the torus, and it is not a periodic
+  orbit. Here `j` is not injective, so PoincareBendixson 5.1 does not define transversals for
+  it, although the curves `s ↦ e (ψ s p)` cross every short segment through a point of the unit
+  circle that is not tangent to it in one direction.
 - Codimension 2 cannot be replaced by 3: for `E = ℝ³` and `C = E`, complemented of rank 3 by
   `⊥`, every flow is strongly monotone and every point that is not an equilibrium is
   pseudo-ordered, but the Poincaré–Bendixson theorem fails in `ℝ³`.
 - The conclusion is about pseudo-ordered points only. For a point that is not pseudo-ordered,
   2.2 says that `Ω` is unordered and nothing more.
 
-*Needs:* 1.1, 1.3, 2.1, 2.2, 3.3; PoincareBendixson 1.1, 1.2, 1.3, 2.2, 2.3, 4.1, 6.3, 8.1;
-Mathlib `Submodule.mkQL`, `Continuous.isClosedEmbedding`; Tau Ceti `Flow.minimalPeriod`.
+*Needs:* 1.3, 2.1, 2.2, 3.3; PoincareBendixson 1.1, 1.2, 1.3, 2.2, 2.3, 4.1, 5.1, 6.3; Mathlib
+`Submodule.mkQL`, `Continuous.isClosedEmbedding`; Tau Ceti `Flow.minimalPeriod`.
 
-### 5.2 The theorem for vector fields
+### 5.2 Differentiable limit orbits
+
+In the setting of 5.1, with `C` moreover conic and without assuming that `ψ` has no fixed
+points, replace (T) by
+
+**(D)** there is a continuous `v : ↥Ω → E` such that for every `p : ↥Ω` the curve
+`s ↦ e (ψ s p)` has derivative `v p` at `0`, and `v p ≠ 0` for every `p`. (By the group law the
+curve then has derivative `v (ψ t p)` at every `t`.)
+
+Prove:
+
+- (D) implies that `ψ` has no fixed point and that (T) holds; hence the conclusions of 5.1
+  hold, in both its forms (`IsStronglyMonotoneWrt.exists_minimalPeriod_pos_orbit_eq_univ`).
+  Route: the orbit of a fixed point has velocity `0`. For `p : ↥Ω` the difference quotients
+  `(e (ψ h p) − e p) / h` lie in `C`, because `Ω` is ordered (the corollary of 3.3, `ψ`
+  having no fixed point) and `C` is conic; `C` is closed, so `v p ∈ C`, and
+  `v p ≠ 0` gives `Θ (v p) ≠ 0`. The curve `s ↦ j (ψ s p)` has derivative `Θ (v p)` at `0`, and
+  `Θ ∘ v` is continuous and has no zero; `j` is a topological embedding. By
+  PoincareBendixson 8.1 every point of `↥Ω` has a transversal for `ψ` and `j`, a straight
+  segment of `P`. In the second form of 5.1 the same argument runs with
+  `closure (interior C)`, which is conic.
+
+**Checks.**
+- `E` a plane and `C = E`, complemented of rank 2 by `H = ⊥`, `X ⊆ E` and `e` the inclusion:
+  every semiflow is strongly monotone, a point is pseudo-ordered exactly when it is not an
+  equilibrium, and the statement is the Poincaré–Bendixson theorem of PoincareBendixson 8.1
+  for a flow with a velocity field on a subset of a plane.
+- In the torus Check of 5.1 the curves `s ↦ e (ψ s p)` have a continuous nowhere vanishing
+  velocity, so (D) holds there: the injectivity of `e` is used in 5.2 as well.
+
+*Needs:* 1.1, 3.3, 5.1; PoincareBendixson 8.1.
+
+### 5.3 The theorem for vector fields
 
 Let `E` be finite-dimensional of dimension `n`, `C` closed, conic and symmetric, with
 `IsComplementedOfRank C 2` or, more generally, with `closure Cᶜ` an `(n − 2)`-solid set (1.3),
@@ -959,8 +984,8 @@ Route. Let `φ` be the semiflow on `K = closure (γ '' Set.Ici 0)` of 4.1, with 
 `e = Subtype.val`, and `x = γ 0`; it is strongly monotone with injective time maps, `x` is
 pseudo-ordered, `ω(x)` corresponds to `Ω`, and the flow `ψ` on it is the restriction of the
 flow of the Lipschitz field `G`. Its orbits are complete solutions of `F`, so (D) holds with
-`v = F ∘ Subtype.val`, which is continuous on `Ω` and has no zero there. Apply 5.1, in its
-second form when only the complementary cone is assumed solid (4.1); a periodic
+`v = F ∘ Subtype.val`, which is continuous on `Ω` and has no zero there. Apply 5.2, in the
+second form of 5.1 when only the complementary cone is assumed solid (4.1); a periodic
 point `p` with orbit `Ω` gives `η t = ψ t p` and `T = Flow.minimalPeriod ψ p`.
 
 **Checks.**
@@ -974,9 +999,9 @@ point `p` with orbit `Ω` gives `η t = ψ t p` and `T = Flow.minimalPeriod ψ p
   exactly when it is not constant, and the statement is the planar theorem
   PoincareBendixson 8.3.
 
-*Needs:* 4.1, 5.1; PoincareBendixson 8.3.
+*Needs:* 4.1, 5.2; PoincareBendixson 8.3.
 
-### 5.3 Corollaries
+### 5.4 Corollaries
 
 Prove:
 
@@ -988,7 +1013,7 @@ Prove:
   is the range of a periodic complete solution of `F`. Route: `γ` is bounded (PoincareBendixson
   1.3), so it stays in a compact set; `F (γ τ) ≠ 0`, since otherwise `γ` is constant from time
   `τ` on and `Ω` is a zero of `F`; so `γ` is pseudo-ordered and `F` is strongly monotone (4.2),
-  and 5.2 applies in its form for a solid complementary cone. These are Sánchez's hypotheses
+  and 5.3 applies in its form for a solid complementary cone. These are Sánchez's hypotheses
   without two of them: he assumes also that `C` has rank 2 and is 2-solid, and neither is
   used. His reduction to the plane (Proposition 3, p. 1984) projects along a subspace `H` with
   `H \ {0} ⊆ interior (closure Cᶜ)` and uses that the projection is injective on the limit
@@ -1012,14 +1037,14 @@ Prove:
   ω-limit set is the range of a periodic complete solution. (Feng–Wang–Wu, Proposition 6.1 with
   Theorem C; under the stronger hypothesis `B(x − y, F x − F y + λ (x − y)) ≤ −ε ‖x − y‖²` with
   `λ, ε > 0` this is the setting of R. A. Smith's theorem.)
-- *Velocity in the cone.* In 5.2 the hypothesis that `γ` is pseudo-ordered may be replaced by:
+- *Velocity in the cone.* In 5.3 the hypothesis that `γ` is pseudo-ordered may be replaced by:
   `F (γ τ) ∈ interior C` for some `τ ≥ 0` (4.1; `F (γ τ) ≠ 0` follows, since a zero of `F` on
   the solution would make `Ω` a zero of `F`); and, when `S` is open and convex and `F` is
   continuously differentiable and `C`-cooperative on `S`, by: `F (γ τ) ∈ C` for some `τ ≥ 0`
   (4.2).
 
 **Checks.**
-- The first Check of 5.2 is an instance of the quadratic-cone corollary with
+- The first Check of 5.3 is an instance of the quadratic-cone corollary with
   `Q (z, w) = w² − ‖z‖²` and of the flow corollary, the field being globally Lipschitz.
 - For Sánchez's example of 4.2, `F (u, v) = (α u, G v)`, every bounded solution lies in the
   subspace `u = 0`, where no solution is pseudo-ordered and the velocity is never in `C`
@@ -1033,7 +1058,7 @@ Prove:
   equilibrium `0` and of points that are not pseudo-ordered: the corollaries apply to nothing,
   consistently with the absence of periodic orbits.
 
-*Needs:* 1.3, 1.4, 4.1, 4.2, 5.2; PoincareBendixson 1.3, 8.2; Tau Ceti `Flow.minimalPeriod`.
+*Needs:* 1.3, 1.4, 4.1, 4.2, 5.3; PoincareBendixson 1.3, 8.2; Tau Ceti `Flow.minimalPeriod`.
 
 ## Scope and ownership
 
@@ -1056,31 +1081,44 @@ Generality. The theorems of Layer 3 are stated for continuous semiflows on a Hau
 mapped continuously into a topological additive group, which contains the semiflows on subsets
 of Banach spaces of Feng–Wang–Wu, since their proofs use only the topology of the phase space
 and the closedness and symmetry of `C`. The theorem of 5.1 is stated for continuous semiflows on
-a subset of any real normed space under hypothesis (D), and 5.2 for locally Lipschitz vector
-fields in finite dimension, where (D) holds. This covers the locally Lipschitz fields on subsets
-of `ℝⁿ` of Feng–Wang–Wu, §6, and Sánchez's theorem for cooperative `C¹` fields on `ℝⁿ` (5.3)
-under his hypotheses.
+a space mapped into any real normed space, under hypothesis (T); 5.2 gives it under (D), and
+5.3 for locally Lipschitz vector fields in finite dimension, where (D) holds. This covers the
+locally Lipschitz fields on subsets of `ℝⁿ` of Feng–Wang–Wu, §6, and Sánchez's theorem for
+cooperative `C¹` fields on `ℝⁿ` (5.4) under his hypotheses.
 
-Theorem C of Feng–Wang–Wu, for a continuous semiflow on a Banach space with no differentiability
-of the orbits in the limit set, is not a target. Their proof takes the ordered limit set, by the
+Theorem C of Feng–Wang–Wu. They state the theorem of 5.1 for a continuous semiflow on a Banach
+space with no hypothesis such as (T) or (D). Their proof takes the ordered limit set, by the
 last assertion of their Theorem B, to be a compact invariant set of a Lipschitz vector field in
-the plane, and then applies the planar theory of ordinary differential equations; a continuous
-semiflow supplies the planar compact set and a flow on it (4.3), but no vector field and no flow
-on a neighbourhood. The Poincaré–Bendixson theory of continuous flows in PoincareBendixson
-needs the flow on a surface, where local sections are arcs, or differentiable orbits, where
-straight segments are transversals; neither is available for a flow on an arbitrary compact
-subset of a plane, and no theorem for such flows is asserted here. The difficulty is recorded
-by van den Berg, Munaò and Vandervorst (p. 10) for a flow on a closed invariant subset of `ℝ²`:
-"This set may well have empty interior which prevents us from finding a section ... that is
-also a curve". Hypothesis (D) is what the semiflows of the applications provide: for ordinary
-differential equations, and for delay and parabolic equations whose limit sets consist of
-classical solutions, the orbits in the limit set are differentiable in time with a velocity
-depending continuously on the point.
+`ℝᵏ`, and applies the planar theory of ordinary differential equations; for a continuous
+semiflow, 4.3 gives the compact planar set and the flow on it, and no vector field. The
+statement would follow from a Poincaré–Bendixson theorem for a continuous flow on a compact
+subset of the plane. Such a theorem is contained in Theorem 3.1 (p. 7) of van den Berg, Munaò
+and Vandervorst, for a continuous flow on a compact Hausdorff space with a continuous map to
+`ℝ²` subject to their axioms (A1) to (A5), which hold for an injective map. They write (p. 10):
+"Transversals do exist for continuous (but not necessarily smooth) flows in R² [7, section
+VII.2]. However, our flow is defined on the closed invariant subset π cl(γ(w)) ⊂ R². This set
+may well have empty interior which prevents us from finding a section as defined below, and
+that is also a curve (i.e. a so-called transversal). Roughly speaking, we overcome this
+difficulty by adapting the usual Jordan curve arguments to a slightly "less local" version."
+Their proof is not reproduced here: it builds Jordan curves from orbit arcs and straight
+segments joining local orbit arcs and is written with reference to figures, and the steps that
+a formal route needs are not written out there, namely that the orbit arc between two returns
+to a small piece of a section avoids the straight segments and the small quadrilateral they
+bound, the nesting of closed curves in their Proposition 3.4, and their Lemma 4.5, for which
+they refer to Hájek's book. In the terms of this roadmap what is missing is exactly (T): the
+existence of transversals, in the sense of PoincareBendixson 5.1, at the points of a compact
+invariant subset of a plane that has no surface structure and whose orbits have no velocity.
+With (T) established for such flows, 5.1 is Theorem C with no further change. No statement is
+made here without (T), and Theorem C without it is not a target.
 
-The parabolic and delay equations themselves, with the cones defined by a zero number or
-another integer-valued Lyapunov functional, the proof that their semiflows are strongly
-monotone with respect to those cones, and the verification of (D) on their limit sets, are not
-in this roadmap; 5.1 is stated so that it applies to them as it stands.
+Hypothesis (D) is what the semiflows of the applications provide: for ordinary differential
+equations, and for delay and parabolic equations whose limit sets consist of classical
+solutions, the orbits in the limit set are differentiable in time with a velocity depending
+continuously on the point. The parabolic and delay equations themselves, with the cones
+defined by a zero number or another integer-valued Lyapunov functional, the proof that their
+semiflows are strongly monotone with respect to those cones, and the verification of (D) on
+their limit sets, are not in this roadmap; they are the subject of a roadmap on semiflows with
+discrete Lyapunov functionals, to which 5.2 applies as it stands.
 
 Not in this roadmap: the cones of sign variations (the sets of vectors with at most `k − 1`
 sign changes) and `k`-cooperative systems, with their theory of compound matrices and total
@@ -1132,18 +1170,25 @@ duality theory of conic sets.
   a curve in a finite-dimensional space with nonempty compact ω-limit set is bounded.
 - 2.2: the ω-limit set of a precompact orbit of a semiflow on a uniform space is internally
   chain transitive.
-- 2.3: transport of internal chain transitivity along a conjugacy.
+- 2.3: transport of internal chain transitivity along a conjugacy into a Hausdorff space.
 - 3.1: the orbit of a periodic point of a continuous flow that is not a fixed point is a
   Jordan curve.
-- 4.1: a plane has the Jordan separation property; a connected set avoiding a Jordan curve
-  lies on one side of it; each side is open.
-- 6.3: for a flow in the setting of PoincareBendixson Layer 5, a nonempty compact invariant
-  internally chain transitive set without fixed points consists of periodic points, and is a
-  single periodic orbit unless some periodic orbit in it has points of the set on both sides.
-- 8.1: a flow on a space `Y` with a topological embedding `j` into a plane whose orbits are
-  differentiable through `j` with a continuous velocity field has a transversal through the
-  image of every point where the velocity is not zero, so Layers 5 and 6 apply to it; the
-  Poincaré–Bendixson theorem in that setting, used in a Check.
+- 4.1: a plane has the Jordan separation property, with the two sides of a Jordan curve `J`
+  being `TauCeti.filledHull J \ J` and `(TauCeti.filledHull J)ᶜ`; a connected set avoiding a
+  Jordan curve lies on one side of it; each side is open; two points are on different sides
+  when every pair of sides separates them.
+- 5.1: `Transversal ψ j` and `HasTransversal ψ j y`, for a flow `ψ` on a space `Y` and a
+  continuous injective `j` from `Y` into a space with the Jordan separation property.
+- 6.3: for such `ψ` and `j`, with a uniform structure on `Y` (the unique compatible one when
+  `Y` is compact Hausdorff): a nonempty compact set `A` with `IsInvariant ψ A`, internally
+  chain transitive for `ψ.restrictNonneg`, without fixed points, every point of which has a
+  transversal, consists of periodic points, and either it is a single periodic orbit or there
+  are a periodic orbit `J ⊆ A` and points `a, b ∈ A \ J` with `j a` and `j b` on different
+  sides of `j '' J`.
+- 8.1: for a flow on a space `Y` with a topological embedding `j` into a plane whose orbits are
+  differentiable through `j` with a continuous velocity field, every point where the velocity
+  is not zero has a transversal; the Poincaré–Bendixson theorem in that setting, used in a
+  Check.
 - 8.2: flows generated by locally Lipschitz fields; uniqueness; the fixed points are the zeros
   of the field.
 - 8.3: a field locally Lipschitz on `S` agrees on a compact `K ⊆ S` with a globally Lipschitz
@@ -1169,8 +1214,9 @@ duality theory of conic sets.
   systems with respect to cones of rank 2*, arXiv:2110.11783. Definition 2.1 (cooperativity on
   an open convex set).
 - J. B. van den Berg, S. Munaò, R. C. A. M. Vandervorst, *The Poincaré–Bendixson theorem and
-  the non-linear Cauchy–Riemann equations*, arXiv:1604.05241. Page 10 (sections of a flow on a
-  closed invariant subset of the plane).
+  the non-linear Cauchy–Riemann equations*, Physica D 334 (2016), 19–28,
+  doi:10.1016/j.physd.2016.04.009; arXiv:1604.05241, to whose pages the citations refer.
+  Theorem 3.1 (p. 7), the passage on transversals (p. 10), Lemma 4.5, Propositions 3.2 to 3.4.
 - E. Weiss, M. Margaliot, *A generalization of linear positive systems with applications to
   nonlinear systems: invariant sets and the Poincaré–Bendixson property*, arXiv:1902.01630.
   §5.1 and §6.2 (cones of sign variations and strongly 2-cooperative systems).
