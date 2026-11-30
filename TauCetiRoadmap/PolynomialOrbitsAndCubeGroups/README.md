@@ -494,14 +494,15 @@ nilmanifolds.
    frequency `0` descends to `(G/G_s) ⧸ (ΓG_s/G_s)`, of degree `s − 1` with the same horizontal
    characters.
 3. *Van der Corput.* For a component `F` of frequency `ξ ≠ 0`, `∫ F = 0`; a large average gives, by
-   the finite lag inequality with `H = N`, at least `cδ²N` lags `h ∈ [1, N)` (`c > 0` absolute)
-   for which `|N⁻¹ ∑_{0 ≤ n < N − h} F(g(n + h)Γ) conj F(g(n)Γ)| ≥ cδ²` (Green–Tao, polynomial
+   the finite lag inequality with `H = N`, at least `cδ²N` lags `h ∈ [1, N)`
+   (`c > 0` depending on `δ` and `K`) for which
+   `|N⁻¹ ∑_{0 ≤ n < N − h} F(g(n + h)Γ) conj F(g(n)Γ)| ≥ cδ²` (Green–Tao, polynomial
    orbits, Corollary 4.2 and (7.3)). Write `g(1)^h = c_h γ_h` with `γ_h ∈ Γ` and `c_h` in a fixed
    compact set of representatives; then `F(g(n + h)Γ) = F(c_h · c_h⁻¹ g(n + h) γ_h⁻¹ Γ)`, so this
    is an average, over `0 ≤ n < N − h` with `N − h ≥ cδ²N`, of `(x, y) ↦ F(c_h x) conj F(y)` along
    the normalised square of 0.4. These test functions form a compact family, as the `c_h` stay in
-   a compact set (the translates `F(g(1)^h ·)` themselves do not, left translation on `G ⧸ Γ` not
-   being equicontinuous). By 4.2 this is a discrepancy on the square nilmanifold `G^□/Δ(G_s)`, of
+   a compact set (the translates `F(g(1)^h ·)` themselves need not, left translation on `G ⧸ Γ` not
+   being equicontinuous in general). By 4.2 this is a discrepancy on the square nilmanifold `G^□/Δ(G_s)`, of
    degree `s − 1`.
 4. *Induction and pigeonhole.* The degree-`(s − 1)` statement at scale `N − h` gives, for each such
    `h`, a character from a finite set `U^□`; one `η^□ ∈ U^□` serves at least `cδ²N / |U^□|` lags
