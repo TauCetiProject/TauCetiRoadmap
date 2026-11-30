@@ -57,8 +57,9 @@ complex multiplication by `𝒪_K` (6.2). In (1), `a₁⁴ − 64` is the discri
 (6.3); so (1) says that the discriminant of `W_C` is a unit at every prime and that, for `r ∈ ℚ²` with
 `r, r + r° ∉ ℤ²`, the Siegel values `g_r(τ)`, `g_{r+r°}(τ)` at the CM point `τ` are integral and not both non-units.
 In (2) and (3), `𝒪[[y]]` is the ring of integral series in a parameter of the formal group of `W_C` over `𝒪`, `T` is
-another parameter of it, and `T(π_pz)` is the multiplication by `π_p` of that formal group written in the parameter
-`T`, whose reduction has order `q_p`; so the reduction of `W_C` is ordinary exactly when `p` splits in `K` (6.4). In
+another parameter of it, and the series `g_p` with `T(π_pz) = g_p(T)` is the multiplication by `π_p` of that formal
+group written in the parameter `T`, whose reduction has order `q_p`; so the reduction of `W_C` is ordinary exactly
+when `p` splits in `K` (6.4). In
 (4), by the main theorem of complex multiplication the adele is the inverse of a finite idele whose Artin symbol, in
 the arithmetic normalisation, is `σ` on the maximal abelian extension of `K` (6.5); and the right side is
 `π·d^{−1/2}·∏_{a=1}^{d−1}Γ(a/d)^{χ_K(a)/h}`, the period of the Chowla–Selberg formula (6.6).
@@ -123,7 +124,7 @@ compares the objects of Layers 1–5 with the standard theory and states the res
 | `η_ℝ, 𝔨(u; L), σ_L[u], j(L), g_r` | the `ℝ`-linear extension of `η`, the Klein form, the torsion value of `σ_L`, the `j`-invariant `1728g₂³/Δ`, the Siegel function | 6.3 |
 | `ξ, λ_C, Ê_C, 𝔶_C, Ê^y_C, ξ̂, h_a, [α]_C, 𝔱_p` | the parameter `−x/y` at `O`, the expansion of `−1/y`, the formal group law of `W_C` in `ξ`, the expansion of `y` translated by `P_C`, the formal group law in `y`, the Taylor series of `x/(y + a₁x)`, the formal homomorphism of an isogeny, that of `α ∈ 𝒪_K`, the change of parameter from `y` to `T` | 6.4 |
 | `art_K, κ, Ô, κ𝒪_K, Ω_κ` | the Artin map in the arithmetic normalisation, a finite idele, the integral finite adeles, the fractional ideal `K ∩ κÔ`, the scale of the conjugate lattice | 6.5 |
-| `𝒵(τ, s)` | Epstein's zeta function of `ℤτ + ℤ` | 6.6 |
+| `𝒵(τ, s), ζ(s, x)` | Epstein's zeta function of `ℤτ + ℤ`, the Hurwitz zeta function | 6.6 |
 
 ## Layer 1: Sigma functions, CM lattices and their sections
 
@@ -1394,13 +1395,9 @@ on `o(α)` is its definition in 4.2. (d) `|ι(a₁⁴ − 64)| = 1` (2.2 (d)), s
 (d), `[π_p]_C` is the series `g_p` in the parameter `T`, and the reduction of `g_p` has order `q_p` (`b₁` is a unit,
 the linear coefficient `π_p` lies in `𝔪`, and the other terms have degree at least `2q_p − 1`); a change of parameter
 `Z ↦ Z + O(Z²)` over `𝒪` does not change orders of reductions (Tau Ceti `PowerSeries.order_subst`), so `o(π_p) = q_p`.
-If `p ≠ d`, `π_p = p`; if `p = d`, `d = −π_d²` and `o(−1) = 1`, so `o(d) = d²` by 4.2 (a). An elliptic curve `E` over
-an algebraically closed field of characteristic `p` is supersingular, that is, has no point of order `p`
-(EllipticCurves Layer 3), exactly when its formal group has height two: `[p]` has degree `p²`, its separable degree is
-the number of points that it kills, and its inseparable degree is the order of its formal series (the statement on the
-formal series of an isogeny named in 4.2), which is the multiplication by `p` of the formal group law. With the
-heights just found this gives the last clause. `a₁` is an algebraic number, because its images under the automorphisms
-of `ℂ` over `K` are finite in number: each is `a₁` of a CM lattice (5.2 (c)), there are finitely many lattices of CM
+If `p ≠ d`, `π_p = p`; if `p = d`, `d = −π_d²` and `o(−1) = 1`, so `o(d) = d²` by 4.2 (a). For the last clause, `a₁`
+is an algebraic number, because its images under the automorphisms of `ℂ` over `K` are finite in number: each is `a₁`
+of a CM lattice (5.2 (c)), there are finitely many lattices of CM
 lattices (2.3 (b)), and a lattice determines `t` modulo itself (6.2 (d)), hence `a₁² = 12℘(t)`. So `W_C` is a curve
 over the number field `K(a₁)` with complex multiplication by `𝒪_K` and good reduction at the place that `ι` defines,
 and the last clause is the dichotomy between split and non-split primes of ComplexMultiplicationAndExplicitReciprocity
@@ -1450,8 +1447,8 @@ and lifting); ModularCurvesPartII §1.1 (The normalized lattice Weierstrass mode
 
 *Origin:* this roadmap's own formulation: the adele of 5.3 (b) identified, through the main theorem of complex
 multiplication for elliptic curves (Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Thm
-5.4; Milne, *Complex Multiplication*, 9.17), with the inverse of a finite idele whose Artin symbol is the given
-automorphism.
+5.4; Milne, *Complex Multiplication*, 9.17, where Milne's `art` is the reciprocal of `art_K` (p. 78), so that his `s`
+is `κ^{−1}`), with the inverse of a finite idele whose Artin symbol is the given automorphism.
 
 *Proof route:* (a) Through `φ_C`, `𝒪_K` acts on `W_C` by the multiplications of `ℂ` (6.2 (d)), so the type of `W_C` is
 the inclusion `K ⊂ ℂ`; its reflex field is `K` and its reflex norm is the identity. `W_{C^σ}` is the conjugate
@@ -1515,23 +1512,33 @@ ComplexMultiplicationAndExplicitReciprocity §2.2 (Reflex ideals, torsion and po
 
 *Origin:* this roadmap's own formulation: 5.1 compared with Kronecker's first limit formula for Epstein's zeta
 function (Siegel, *Lectures on Advanced Analytic Number Theory*, Chapter I, Theorem 1), and 5.4 (b) and the constant
-of 5.5 compared with the Chowla–Selberg formula (Selberg and Chowla, *On Epstein's zeta-function*).
+of 5.5 compared with the Chowla–Selberg formula (Selberg and Chowla, *On Epstein's zeta-function*); (d) is Lerch's
+formula (NIST DLMF (25.11.18)).
 
 *Proof route:* (a) For `l = c(mτ + n)`, `|l|²/A = |mτ + n|²/Im τ`, as `A = |c|²·Im τ`. `Δ(Λ) = c^{−12}Δ(ℤτ + ℤ)` and
 `Δ(ℤτ + ℤ) = (2π)¹²Δ(τ)` (the product formula, as in 5.1), so `A·|Δ(Λ)|^{1/6} = 4π²·Im τ·|Δ(τ)|^{1/6}`, and the
 constant `π·(2γ − log(A·|Δ|^{1/6}/π²))` of 5.1 becomes the displayed one. If `𝒵(τ, s) − π/(s − 1)` extends
 holomorphically to a neighbourhood of `1` with value `V` at `1`, then for `k > 0` the function
 `F(s) := (s − 1)·k^s·𝒵(τ, s)` of 5.1 is holomorphic at `1`, `F(1) = πk` and `F′(1) = k·(V + π·log k)`, which is the
-right derivative of 5.1 when `V` is the displayed constant. (b) Lerch's formula for the Hurwitz zeta function at `0`,
-`ζ(0, x) = 1/2 − x` and `(∂/∂s)ζ(s, x)|_{s=0} = log Γ(x) − (1/2)log(2π)`, with
-`L(s, χ_K) = d^{−s}·Σ_{a=1}^{d−1}χ_K(a)ζ(s, a/d)` and `Σ_aχ_K(a) = 0`, gives
-`L′(0, χ_K) = −L(0, χ_K)·log d + Σ_{a=1}^{d−1}χ_K(a)·log Γ(a/d)`. `χ_K` is odd and primitive of conductor `d`, with
-root number `1`, so `ℒ(s) := (d/π)^{(s+1)/2}·Γ((s + 1)/2)·L(s, χ_K)` satisfies `ℒ(1 − s) = ℒ(s)`. At `s = 0` this
-gives `L(0, χ_K) = √d·L(1, χ_K)/π`, which is `h` by the class number formula; and its logarithmic derivative, with
+right derivative of 5.1 when `V` is the displayed constant. (b) Lerch's formula (d) for the Hurwitz zeta function
+`ζ(s, x)`, with `L(s, χ_K) = d^{−s}·Σ_{a=1}^{d−1}χ_K(a)ζ(s, a/d)` (AnalyticNumberTheoryPartII §4.15) and
+`Σ_aχ_K(a) = 0`, gives `L′(0, χ_K) = −L(0, χ_K)·log d + Σ_{a=1}^{d−1}χ_K(a)·log Γ(a/d)`. `χ_K` is odd and
+primitive of conductor `d`, with root number `1`, so `ℒ(s) := (d/π)^{(s+1)/2}·Γ((s + 1)/2)·L(s, χ_K)` satisfies
+`ℒ(1 − s) = ℒ(s)`. At `s = 0` this gives `L(0, χ_K) = √d·L(1, χ_K)/π`, which is `h` by the class number formula;
+and its logarithmic derivative, with
 `(Γ′/Γ)(1) = −γ` and `(Γ′/Γ)(1/2) = −γ − 2 log 2`, gives `(L′/L)(1, χ_K) = −(L′/L)(0, χ_K) − log(d/π) + γ + log 2`.
 Inserting `L′(0, χ_K)` gives the identity. Then
 `γ + log(2π/√d) − (L′/L)(1, χ_K) = (1/h)·Σ_aχ_K(a)·log Γ(a/d) − (1/2)·log d`, and `h` times 5.4 (b), exponentiated, is
 the product formula; its second form is (a). (c) By (b), `exp(γ − (L′/L)(1, χ_K)) = (2π)^{−1}·∏_aΓ(a/d)^{χ_K(a)/h}`.
+(d) Put `f(x) := (∂/∂s)ζ(s, x)|_{s=0}` for `x > 0`, a real number because `ζ(s, x)` is real for real `s ≠ 1`. The
+identities `ζ(s, x) − ζ(s, x + 1) = x^{−s}` and `∂_xζ(s, x) = −s·ζ(s + 1, x)` (NIST DLMF (25.11.17)) hold termwise for
+`Re s > 1`, hence for `s ≠ 1`, resp. `s ≠ 0, 1`, by the joint holomorphy of AnalyticNumberTheoryPartII §4.12 and the
+uniqueness of continuation. The first gives `f(x + 1) = f(x) + log x`. The second, applied twice, gives
+`∂_x²ζ(s, x) = s(s + 1)·ζ(s + 2, x)` for `s` near `0`, whose derivative in `s` at `0` is
+`f″(x) = ζ(2, x) = Σ_{n≥0}(n + x)^{−2} > 0`. So `F := exp(f − f(1))` is positive and log-convex on `x > 0`, with
+`F(1) = 1` and `F(x + 1) = x·F(x)`, and the Bohr–Mollerup theorem (Mathlib `Real.eq_Gamma_of_log_convex`) gives
+`F = Γ`. Finally `ζ(s, 1)` is Riemann's zeta function, so `f(1) = ζ′(0) = −(1/2)·log(2π)` (Mathlib
+`deriv_riemannZeta_zero`).
 
 (a) Let `Λ = c(ℤτ + ℤ)` with `Im τ > 0` and `c ∈ ℂ^×`, of area `A`, let `Δ(τ) = q·∏_{n≥1}(1 − qⁿ)²⁴` as in 5.1, and
 for real `s > 1` let `𝒵(τ, s) := Σ_{(m,n)∈ℤ²∖{(0,0)}} (Im τ)^s·|mτ + n|^{−2s}`, Epstein's zeta function of `ℤτ + ℤ`.
@@ -1544,13 +1551,19 @@ Hence 5.4 (b) is equivalent to the Chowla–Selberg formula
 `∏_{𝒞∈Cl(K)} A_𝒞·|Δ(Λ_𝒞)|^{1/6}/π = d^{−h/2}·∏_{a=1}^{d−1}Γ(a/d)^{χ_K(a)}`, that is, for `Λ_𝒞` homothetic to
 `ℤτ_𝒞 + ℤ`, `∏_{𝒞} 4π·Im τ_𝒞·|Δ(τ_𝒞)|^{1/6} = d^{−h/2}·∏_{a=1}^{d−1}Γ(a/d)^{χ_K(a)}`.
 (c) The right side of 5.5 is `π·exp(γ − (L′/L)(1, χ_K))·2π/√d = π·d^{−1/2}·∏_{a=1}^{d−1}Γ(a/d)^{χ_K(a)/h}`.
+(d) (*Lerch's formula.*) For real `x > 0` let `ζ(s, x)` be the Hurwitz zeta function, the continuation to `s ≠ 1` of
+`Σ_{n≥0}(n + x)^{−s}` (AnalyticNumberTheoryPartII §4.12; for `0 < x ≤ 1` it is Mathlib's `HurwitzZeta.hurwitzZeta` at
+the class of `x`). Then `(∂/∂s)ζ(s, x)|_{s=0} = log Γ(x) − (1/2)·log(2π)`.
 
 For `d = 7` (`h = 1`; `χ_K(a) = 1` for `a = 1, 2, 4` and `−1` for `a = 3, 5, 6`) and `τ = (1 + √−7)/2`, both sides of
 (b) are `4.1641…`, and `(L′/L)(1, χ_K) = 0.0156…`.
 
-*Needs:* 5.1, 5.4, 5.5; ImaginaryQuadraticClassNumber §2.2 (Analytic specialization and the exact constants); Tau Ceti
-`UpperHalfPlane.weierstrassCurve_Δ_periodPair` (`Δ` through `Δ(τ)`); Mathlib
-`DirichletCharacter.IsPrimitive.completedLFunction_one_sub` (the functional equation).
+*Needs:* 5.1, 5.4, 5.5; ImaginaryQuadraticClassNumber §2.2 (Analytic specialization and the exact constants);
+AnalyticNumberTheoryPartII §4.12 (Complex Hurwitz continuation) and §4.15 (Dirichlet character Hurwitz
+specialization); Tau Ceti `UpperHalfPlane.weierstrassCurve_Δ_periodPair` (`Δ` through `Δ(τ)`); Mathlib
+`DirichletCharacter.IsPrimitive.completedLFunction_one_sub` (the functional equation); Mathlib
+`HurwitzZeta.hurwitzZeta`; Mathlib `Real.eq_Gamma_of_log_convex` (the Bohr–Mollerup theorem); Mathlib
+`deriv_riemannZeta_zero` (`ζ′(0)`).
 
 ## What the library already provides
 
@@ -1603,6 +1616,9 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - Siegel functions, Weber's cubic and the algebraic integrality of the values of Siegel functions at CM points; the
   class number formula and the functional equation of `L(s, χ_K)`. ImaginaryQuadraticClassNumber §3.2 (Siegel
   functions with exact phases) and §2.2 (Analytic specialization and the exact constants); used in 6.3 and 6.6.
+- The Hurwitz zeta function `ζ(s, x)`, `Re x > 0`, continued jointly in `(s, x)` to `s ≠ 1`, and a Dirichlet
+  L-function as a combination of its values. AnalyticNumberTheoryPartII §4.12 (Complex Hurwitz continuation) and §4.15
+  (Dirichlet character Hurwitz specialization); used in 6.6.
 - The main theorem of complex multiplication, in its elliptic case with the arithmetic Artin map. ShimuraVarieties
   §5.10 (Main theorem of complex multiplication) and ComplexMultiplicationAndExplicitReciprocity §2.2 (Reflex ideals,
   torsion and polarization); used in 6.5.
@@ -1624,11 +1640,11 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - F. Chamizo, *A simple evaluation of a theta value, the Kronecker limit formula and a formula of Ramanujan*, Ramanujan
   J. (2022), Prop. 3.1 (5.1).
 - Deuring, *Die Typen der Multiplikatorenringe elliptischer Funktionenkörper* (4.2).
-- NIST DLMF, Chapters 20 and 23 (1.6).
+- NIST DLMF, Chapters 20 and 23 (1.6); (25.11.17) and (25.11.18) (6.6).
 - B. Gross, *On the periods of abelian varieties*, arXiv 2005.04194 (5.4).
 - Kubert, Lang, *Modular Units* (2.2, 3.1, 6.3).
 - Lubin, Tate, *Formal complex multiplication in local fields* (4.3).
-- J. Milne, *Complex Multiplication* (2020), 9.17 (5.3, 6.5).
+- J. Milne, *Complex Multiplication* (2020), 9.17 (5.3, 6.5); p. 78 (6.5).
 - J. Neukirch, *Algebraic Number Theory* (1999), VII.5 and VII.10 (5.4).
 - A. Selberg, S. Chowla, *On Epstein's zeta-function*, J. reine angew. Math. 227 (1967), 86–110 (5.4, 6.6).
 - G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions* (1971), Thm 5.4 (5.3, 6.5).
