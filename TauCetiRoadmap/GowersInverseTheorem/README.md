@@ -9,7 +9,7 @@ Sawhney:
   `0 < δ ≤ 1/2` and every `f : [N] → ℂ` with `|f| ≤ 1` and `‖f‖_{U^{s+1}[N]} ≥ δ`, there is a
   nilsequence `ψ(n) = F(g(n)Γ)` of degree `s` on a nilmanifold of dimension at most `C L^C` and
   complexity at most `exp(C L^C)`, with `F` bounded and Lipschitz with constant `exp(C L^C)`, such
-  that `|𝔼_{n ∈ [N]} f(n) conj ψ(n)| ≥ exp(−C L^C)`, where `L = log(1/δ)`. The same holds for
+  that `|𝔼_{n ∈ [N]} f(n) conj ψ(n)| ≥ exp(−C L^C)`, where `L = log(e/δ)`. The same holds for
   `f : ℤ/N → ℂ`, with the nilsequence evaluated at the representatives `0, …, N − 1`.
 - **Converse.** If `f` is 1-bounded and `|𝔼_{n ∈ [N]} f(n) conj ψ(n)| ≥ ε` for a nilsequence `ψ`
   of degree `s`, dimension at most `d` and complexity at most `M`, then
@@ -64,12 +64,12 @@ Layer 0. Layers 4–8 form the induction step: each assumes the inverse theorem 
 ## Conventions
 
 1. **Degrees and domains.** `s ≥ 1` is the degree of the conclusion; the hypothesis is on
-   `U^{s+1}`. `[N] = Finset.Ico (0 : ℤ) N`, the image of `Finset.range N` in `ℤ`, for `N ≥ 1`.
-   A function on `[N]` is a function
-   `f : ℤ → ℂ` of which only the values on `[N]` matter; in derivatives and shifts it is replaced by
-   `f · 1_{[N]}`. `[±N] = (−N, N) ∩ ℤ`. On `ZMod N` functions are evaluated at representatives
-   through `ZMod.val` (NilmanifoldsAndNilsequences, Convention 9), and `f°(n) = f(n mod N)` is the
-   pullback of `f : ZMod N → ℂ` to `[N]`.
+   `U^{s+1}`. `[N] = Finset.Ico (0 : ℤ) N` (`interval N`), the image of `Finset.range N` in `ℤ`,
+   for `N ≥ 1`. A function on `[N]` is a function `f : ℤ → ℂ` of which only the values on `[N]`
+   matter; in derivatives and shifts it is replaced by `f · 1_{[N]}`. `[±N] = (−N, N) ∩ ℤ`. On
+   `ZMod N` functions are evaluated at representatives through `ZMod.val`
+   (NilmanifoldsAndNilsequences, Convention 9), and `f°(n) = f(n mod N)` is the pullback of
+   `f : ZMod N → ℂ` to `[N]`.
 2. **Gowers norms.** `Δ_h f(n) = f(n) conj f(n + h)` (GowersUniformityNorms' `mulDeriv`).
    `‖f‖_{U^k[N]}` is GowersUniformityNorms' relative norm `Finset.relGowersNorm k [N] f`;
    by its 6.2–6.3 it equals Leng–Sah–Sawhney's normalised norm (LSS, Definition 1.1) computed in
@@ -84,17 +84,23 @@ Layer 0. Layers 4–8 form the induction step: each assumes the inverse theorem 
    complexity `(M, d)` if moreover its output dimension and the height of its vertical frequency
    are at most `M`. For a finite downset `J ⊆ ℕ^k`, a nilsequence *of multidegree `J`* is one on a
    nilmanifold with a multidegree filtration of degree in `J`; *of degree `< J`* refers to the
-   downset `J ∖ {maximal elements}` as in LSS, Lemma C.3. `M ≥ 2` and `d ≥ 1` throughout.
+   downset `J ∖ {maximal elements}` as in LSS, Lemma C.3. `M ≥ 2` and `d ≥ 1` throughout. For the
+   degree filtration on `ℤ^σ` these are `IsNilseqLE` (nilsequences of complexity `(M, d)`, on a
+   `PresentedNilmanifold`), `IsNilseqSumLE` (sums of at most `M` of them), `IsNilcharLE`
+   (nilcharacters) and `IsCyclicNilseqLE` (nilsequences on `ZMod N`).
 4. **Correlation.** For `f : Ω → ℂ^D` on a finite set, `‖𝔼_{n ∈ Ω} f(n)‖_∞` is the largest modulus
    of a coordinate. `f` *correlates at level `η` with complexity `(M, d)` in multidegree `J`*, written
    `f ∈ Corr_J(Ω; η, M, d)`, if `‖𝔼_{n ∈ Ω} f(n) ⊗ conj ψ(n)‖_∞ ≥ η` for a nilsequence `ψ` of
    multidegree `J` and complexity `(M, d)` (LSS, Definition 3.14, with the conjugate on `ψ`).
    For degree `s` on `ℤ` this is `Corr_s`.
 5. **Bounds.** Constants `C ≥ 1` depend only on `s` (and on `k`, `J` where several variables
-   appear) and are uniform in everything else. For `0 < δ ≤ 1/2`, `L = log(1/δ)`, and a quantity is
-   *quasi-polynomial in `δ`* if it is at most `exp(C L^C)`; dimensions are *polylogarithmic* if at
-   most `C L^C`. Inside the induction, bounds in terms of a correlation structure's parameters
-   `(ρ, M, d, D)` take the forms `(M D/ρ)^{C d^C}` and `exp(C (d log(M D/ρ))^C)`, as in LSS.
+   appear) and are uniform in everything else. For `0 < δ ≤ 1/2`, `L = log(e/δ) = 1 + log(1/δ)`,
+   and a quantity is *quasi-polynomial in `δ`* if it is at most `exp(C L^C)`; dimensions are
+   *polylogarithmic* if at most `C L^C`. Inside the induction, bounds in terms of a correlation
+   structure's parameters `(ρ, M, d, D)` take the forms `(M D/ρ)^{C d^C}` and
+   `exp(C (d log(e M D/ρ))^C)`. Every logarithm inside a bound is at least `1`, so that each bound
+   is monotone in `C` and absorbs constants; LSS reach the same end by reading `log` as
+   `max(log, e^e)` (LSS, Remark after Theorem 1.2).
 6. **Phases.** `e(t) = exp(2πit)`, `‖t‖_{ℝ/ℤ}` is the distance to the nearest integer, and
    `{t} = t − ⌈t − 1/2⌉ ∈ (−1/2, 1/2]` is the signed fractional part of
    NilsequenceEquidistribution (`signedFract`; LSS, §2.5).
@@ -129,7 +135,7 @@ Prove, for `k ≥ 1`:
 
 ### 0.2 Small scales
 
-Prove `exists_isNilseqLE_eq_on_range`: every `f : ℤ → ℂ` with `|f| ≤ 1` agrees on `[N]` with a
+Prove `exists_isNilseqLE_eq_on_interval`: every `f : ℤ → ℂ` with `|f| ≤ 1` agrees on `[N]` with a
 nilsequence of degree `1` and complexity `(8N, 1)`: take the circle of degree `1`, `g(n) = n/(2N)`
 and `F` the piecewise linear interpolation on `ℝ/ℤ` of the values `f(n)` at the points `n/(2N)`,
 `n < N`, closed up linearly over `[(N − 1)/(2N), 1]`; consecutive values differ by at most `2` over
@@ -148,12 +154,14 @@ case of LSS (Remark after Theorem 6.4), done without Fourier analysis.
   `[0, 1]` such that `φ = 1_P` outside a set of at most `εN` points of `[N]` (torus `ℝ²/ℤ²`,
   `g(n) = (n/(2N), n/q)`, `F` a product of a trapezoid in the first coordinate and a bump at the
   residue of `P` in the second).
-- **Residue partitions.** For `q ≥ 1` and `0 < ε ≤ 1`, `[N]` is the disjoint union of at most
-  `q(⌈1/ε⌉ + 1)` progressions of common difference `q` and length at most `εN`; if
-  `|𝔼_{n ∈ [N]} f(n)| ≥ η` for 1-bounded `f`, then one of them, `P`, of length at least `εηN/(4q)`,
-  has `|𝔼_{n ∈ P} f(n)| ≥ η/2`.
+- **Residue partitions.** For `q ≥ 1`, `0 < ε ≤ 1` and `εN ≥ 1`, `[N]` is the disjoint union of
+  at most `q + 2/ε` progressions of common difference `q` and length at most `εN`: cut each residue
+  class modulo `q` into blocks of length `⌊εN⌋ ≥ εN/2` and one shorter remainder. If
+  `|𝔼_{n ∈ [N]} f(n)| ≥ η` for 1-bounded `f` and `0 < η ≤ 1`, then one of them, `P`, of length at
+  least `εηN/(4q)`, has `|𝔼_{n ∈ P} f(n)| ≥ η/2`: only the at most `q` remainders can be shorter,
+  and together they have fewer than `εηN/4 ≤ ηN/2` points.
 - **Progressions to major arcs** (LSS, Lemma 7.1, after Green–Tao–Ziegler's `U^4` paper as
-  cited there). If `g : [N] → ℂ` is 1-bounded and `|𝔼_{n ∈ P} g(n)| ≥ δ` for a progression `P ⊆ [N]`
+  cited there; the source prints the lower bound `δ^{O(1)} N` for an average, read `δ^{O(1)}`). If `g : [N] → ℂ` is 1-bounded and `|𝔼_{n ∈ P} g(n)| ≥ δ` for a progression `P ⊆ [N]`
   of length `δN` and common difference `q`, then some `Θ ∈ ℝ` has `‖qΘ‖_{ℝ/ℤ} ≤ C δ^{−C}/N` and
   `|𝔼_{n ∈ [N]} e(Θn) g(n)| ≥ c δ^{C}`. *Route:* convolve `1_P` with the normalised indicator of a
   shorter centred progression, Fourier-expand on the circle, and bound the Fourier transforms of
@@ -177,10 +185,11 @@ Let `k ≥ 2` and `f : ZMod N → ℂ` be 1-bounded.
   `I_j`; by the triangle inequality some `u = f · (1_{I_j} ∘ val)` has
   `‖u‖_{U^k(ℤ/N)} ≥ 2^{−k−2} δ`, hence `‖u°‖_{U^k[N]} ≥ c_k δ`.
 - **Cutting does not increase the norm much.** For an interval `I`,
-  `‖f · (1_I ∘ val)‖_{U^k(ℤ/N)} ≤ η^{−1/2} ‖f‖_{U^k(ℤ/N)} + (2η)^{1/2^k}` for `1/N ≤ η ≤ 1`:
-  replace `1_I` by its convolution `φ` with the normalised indicator of an interval of length `ηN`,
-  whose Fourier coefficients have `ℓ¹` norm at most `η^{−1/2}` (Cauchy–Schwarz and Parseval),
-  use phase invariance and the triangle inequality (GowersUniformityNorms 3.2, 4.1) for `fφ`, and
+  `‖f · (1_I ∘ val)‖_{U^k(ℤ/N)} ≤ η^{−1/2} ‖f‖_{U^k(ℤ/N)} + (4η)^{1/2^k}` for `1/N ≤ η ≤ 1`:
+  replace `1_I` by its convolution `φ` with the normalised indicator of an interval of length
+  `⌈ηN⌉ ≤ 2ηN`; the Fourier coefficients of `φ` have `ℓ¹` norm at most `η^{−1/2}`
+  (Cauchy–Schwarz and Parseval), and `φ` differs from `1_I` on at most `2⌈ηN⌉ ≤ 4ηN` points; use
+  phase invariance and the triangle inequality (GowersUniformityNorms 3.2, 4.1) for `fφ`, and
   `‖·‖_{U^k} ≤ ‖·‖_{L^{2^k}}` for the error.
 - **Cyclic nilsequences from interval nilsequences.** If `ψ` is a nilsequence on `ℤ` of degree `s`
   and complexity `(M, d)` and `φ` the cutoff of 0.3 for `I_j` at accuracy `η/(2M)`, then
@@ -192,10 +201,10 @@ Let `k ≥ 2` and `f : ZMod N → ℂ` be 1-bounded.
 
 ## Layer 1: nilcharacters in several variables
 
-This layer is the quantitative calculus of Green–Tao–Ziegler, Appendix E, in the form of LSS,
-Appendix C. Nilsequences and nilcharacters are on `ℤ^k` with the multidegree filtration, or with
-the degree filtration where stated; every bound is of the form `M' ≤ M^{C d^C}`, `d' ≤ C d^C` with
-`C` depending on `k` and the multidegrees.
+The results of this layer are located in Green–Tao–Ziegler, Appendix E (qualitatively) and LSS,
+Appendix C (quantitatively). Nilsequences and nilcharacters are on `ℤ^k` with the multidegree
+filtration, or with the degree filtration where stated; every bound is of the form
+`M' ≤ M^{C d^C}`, `d' ≤ C d^C` with `C` depending on `k` and the multidegrees.
 
 ### 1.1 Specialisation and pullback
 
@@ -203,18 +212,18 @@ Prove (LSS, Lemma C.2; GTZ, Lemma E.3 and Lemma E.8 (vi)):
 
 - **freezing a variable:** fixing `h₁ = h*` in a nilsequence of multidegree `(s₁, …, s_k)` and
   complexity `(M, d)` gives one of multidegree `(s₂, …, s_k)` and complexity `(M^{C d^C}, d)`;
-- **pullback:** for a `ℤ`-linear map `T : ℤ^ℓ → ℤ^k`, `ψ ∘ T` is a nilsequence of degree `s` and
-  complexity `(M, d)` when `ψ` is of degree `s`; for the multidegree filtration the same holds for
-  *block maps* `T`, which send the variables of each block to linear combinations of the variables
-  of one block of `ℤ^ℓ`, with multidegree transported along the blocks;
+- **pullback:** for the degree filtration, pullbacks along `ℤ`-linear maps `T : ℤ^ℓ → ℤ^k`,
+  translates and dilates are the reparametrisations of NilmanifoldsAndNilsequences 5.2 (the case
+  `k = 1`), which keep degree, dimension and complexity. For the multidegree filtration the same
+  holds, with the same proof, for translates and for *block maps* `T`, which send the variables of
+  each block to linear combinations of the variables of one block of `ℤ^ℓ` (dilates among them),
+  with multidegree transported along the blocks;
 - **total degree:** a nilsequence of multidegree `(s₁, …, s_k)` is one of degree `s₁ + ⋯ + s_k`
   with the same complexity, through the filtration `G_t = ∨_{|i| ≥ t} G_i`;
 - **additive-triple restriction:** for a multidegree `(1, …, 1)` nilcharacter `χ` with `g(0) = 1`,
   the sequence `(h₁, h₁', h₂, …) ↦ (g(h₁ + h₁', h₂, …), g(h₁, h₂, …), g(h₁', h₂, …))` is polynomial
   for the filtration `G'_t = ∨ (G_i × G_i × G_i) ∨ {(g₁g₂, g₁, g₂) : g_i ∈ G_i}` of LSS, proof of
-  Lemma C.4, on a nilmanifold of complexity `M^{C d^C}` and dimension `3d`;
-- **translates and dilates:** `ψ(· + h)` and `ψ(q ·)` keep the multidegree, with complexity
-  `M^{C(q) d^C}` (GTZ, remark after Corollary E.2).
+  Lemma C.4, on a nilmanifold of complexity `M^{C d^C}` and dimension `3d`.
 
 *Needs:* NilmanifoldsAndNilsequences 0.2–0.3, 2.5, 4.2, 5.2.
 
@@ -238,9 +247,10 @@ Stone–Weierstrass.
 
 Prove (quantitative GTZ, Lemma E.3; LSS, proof of Lemma 6.2):
 
-- tensor products, complex conjugates, pullbacks along the maps of 1.1, translates and dilates of
-  nilcharacters are nilcharacters, with output dimensions multiplying under tensor products and
-  vertical frequencies adding;
+- tensor products, complex conjugates and pullbacks of nilcharacters are nilcharacters, with
+  vertical frequencies adding (NilmanifoldsAndNilsequences 5.4, second bullet); the same holds for
+  the multidegree filtration and the block maps of 1.1, and output dimensions multiply under
+  tensor products;
 - `Σ_i |χ_i|² = 1` pointwise, so `tr(χ ⊗ conj χ) = 1`;
 - **embedding:** if `F` has vertical frequency `η` and `‖F‖_∞ ≤ K`, then `F/(2K)` is a coordinate
   of the nilcharacter `(F/(2K), F_η · (1 − |F/(2K)|²)^{1/2})` of frequency `η`, with `F_η` from
@@ -263,19 +273,21 @@ nilsequences of degree `< J` (respectively `< s`) and complexity `(M, d)` (`Nilc
 
 Prove:
 
-- **reflexivity:** a nilcharacter of complexity `(M, d)` is `(M^{C d^C}, M, d)`-equivalent to itself,
-  since `F ⊗ conj F` is invariant under the top layer and descends to a lower nilmanifold (GTZ,
-  proof of Lemma E.7); symmetry is conjugation;
-- **transitivity** (LSS, Lemma C.1; GTZ, Lemma E.7): equivalences with parameters `(M, D, d)`
-  compose to `((M D)^C, (M D)^C, C d)`, using `tr(χ₂ ⊗ conj χ₂) = 1`;
-- **transfer of correlation** (LSS, Lemma 7.4): if `‖𝔼_{n ∈ Ω} f(n) ⊗ χ(n)‖_∞ ≥ ρ` and `χ, χ'` are
-  `(M, D, d)`-equivalent, then `‖𝔼 f ⊗ χ' · ψ‖_∞ ≥ (ρ/(M D))^C` for one of the nilsequences `ψ`
-  of a witness of the equivalence;
+- **reflexivity** (`nilcharEquiv_refl`): a nilcharacter of complexity `(M, d)` is
+  `(M^{C d^C}, M, d)`-equivalent to itself, since `F ⊗ conj F` is invariant under the top layer and
+  descends to a lower nilmanifold (GTZ, proof of Lemma E.7); symmetry is conjugation;
+- **transitivity** (`nilcharEquiv_trans`; LSS, Lemma C.1; GTZ, Lemma E.7): equivalences with
+  parameters `(M, D, d)` compose to `((M D)^C, (M D)^C, C d)`, using `tr(χ₂ ⊗ conj χ₂) = 1`;
+- **transfer of correlation** (`exists_corr_of_nilcharEquiv`; LSS, Lemma 7.4): if
+  `‖𝔼_{n ∈ Ω} f(n) ⊗ χ(n)‖_∞ ≥ ρ` and `χ, χ'` are `(M, D, d)`-equivalent, then
+  `‖𝔼 f ⊗ χ' · ψ‖_∞ ≥ (ρ/(M D))^C` for one of the nilsequences `ψ` of a witness of the
+  equivalence;
 - **symbol calculus** (LSS, Lemma C.3; GTZ, Lemma E.8): `χ ⊗ χ'` and `conj χ` respect equivalence;
-  `χ(· + h* e_j)` is equivalent to `χ`; `χ(q ·)` is equivalent to `χ^{⊗ q^{|J|}}` for `q ∈ ℤ`
-  (integer expansion of the dilate); for `q ≥ 1` there is `χ̃` with `χ̃^{⊗ q}` equivalent to `χ`
-  (divisibility), each with explicit `(M, D, d)` depending on `q`; and `χ ∘ T` respects equivalence
-  for the pullbacks of 1.1;
+  `χ(· + h* e_j)` is equivalent to `χ`; when `J` is the downset of one multidegree
+  `(s₁, …, s_k)`, `χ(q ·)` is equivalent to `χ^{⊗ q^{|s|}}` for `q ∈ ℤ`, where
+  `|s| = s₁ + ⋯ + s_k` is the total degree of the top multidegree (integer expansion of the
+  dilate); for `q ≥ 1` there is `χ̃` with `χ̃^{⊗ q}` equivalent to `χ` (divisibility), each with
+  explicit `(M, D, d)` depending on `q`; and `χ ∘ T` respects equivalence for the pullbacks of 1.1;
 - **the symbol group.** On `ℤ^k`, call nilcharacters (of any complexity) *equivalent* if they are
   `(M, D, d)`-equivalent for some parameters. The quotient of the set of nilcharacters
   `ℤ^k → ℂ^D` (`D` ranging over `ℕ`) by this relation is an abelian group *Symb_J(ℤ^k)* under tensor
@@ -287,7 +299,7 @@ Prove:
 
 - On `ℤ`, `e(αn²)` and `e(αn² + βn)` are equivalent of degree `2`, since their quotient is the
   degree-1 nilsequence `e(−βn)`; `e(αn²)` and `e(2αn²)` are not equivalent for `α ∉ ℚ`.
-- `χ(2·)` for `χ(n) = e(αn²)` is `e(4αn²) = χ(n)^4`, matching `q^{|J|} = 2²`.
+- `χ(2·)` for `χ(n) = e(αn²)` is `e(4αn²) = χ(n)^4`, matching `q^{|s|} = 2²`.
 
 ### 1.5 Multilinearisation
 
@@ -351,17 +363,20 @@ On `ℤ/N`, split `[N]` into intervals and use 0.4 (cutting and Freiman transfer
 
 ## Layer 3: approximate homomorphisms are bracket-linear
 
-This layer is LSS, Appendix A, built on AlmostPeriodicityAndBohrSets. Write `N'` for a prime in
+The results of this layer are located in LSS, Appendix A; they are built on
+AlmostPeriodicityAndBohrSets. Write `N'` for a prime in
 `[100N, 200N]` (Bertrand's postulate, Mathlib `Nat.exists_prime_lt_and_le_two_mul`).
 
 ### 3.1 Freiman homomorphisms on Bohr sets
 
-For `S ⊆ ZMod N'` (identified with characters `x ↦ e(sx/N')`) and `0 < ρ < 1/4`, the Bohr set is
+For `S ⊆ ZMod N'` containing a nonzero element (identified with characters `x ↦ e(sx/N')`) and
+`0 < ρ < 1/4`, the Bohr set is
 `B(S, ρ) = {x | ‖sx/N'‖_{ℝ/ℤ} ≤ ρ for s ∈ S}` (LSS, Definition A.3), which is the chord set of an
 abelian Bohr set of AlmostPeriodicityAndBohrSets 5.4 with comparable widths. A Freiman homomorphism
 (LSS, Definition A.5; Mathlib `IsAddFreimanHom 2`) `φ : B(S, ρ) → ℝ/ℤ` satisfies
 `φ(n) = Σ_{α ∈ S} a_α {αn/N'} + γ` modulo `1` for all `n ∈ B(S, ρ |S|^{−2|S|})` and suitable
-`a_α, γ ∈ ℝ` (LSS, Lemma A.6, which cites Green–Tao's `U^3` paper, Propositions 10.5 and 10.8).
+`a_α, γ ∈ ℝ` (LSS, Lemma A.6, which cites Green–Tao's `U^3` paper, Propositions 10.5 and 10.8;
+LSS state it for every `S`, but for `S = {0}` the homomorphism `n ↦ n/N'` is not of this form).
 *Route:* prove the sandwich `B(S, ρ|S|^{−2|S|}) ⊆ P ⊆ B(S, ρ)` for a proper progression `P` of
 rank at most `|S|` (Green–Tao's `U^3` paper, Proposition 10.5, as cited by LSS), from the lattice
 `Λ ⊆ ℝ^S` of the phases and its successive minima, as in the proof of
@@ -385,18 +400,20 @@ least `δN³` additive quadruples `h₁ + h₂ = h₃ + h₄` such that
 large energy; Balog–Szemerédi–Gowers (AlmostPeriodicityAndBohrSets 3.4) gives a large subset of
 small doubling; its projection to `ZMod N'` is dense, and Bogolyubov–Ruzsa
 (AlmostPeriodicityAndBohrSets 5.5, for the discrete group `ZMod N'`) puts a Bohr set of rank
-`C L^C` and width `δ^C` in four-fold sums, on which the graph induces a Freiman homomorphism to
-`(ℝ/ℤ)^d`; 3.1 makes it bracket-linear, and a covering argument returns to `H₁`.
+`C L^C` and width `δ^C` in four-fold sums (adjoin one nonzero frequency to its frequency set if it
+has none), on which the graph induces a Freiman homomorphism to `(ℝ/ℤ)^d`; 3.1 makes it
+bracket-linear, and a covering argument returns to `H₁`.
 
 ### 3.3 Approximate version and error absorption
 
 **Theorem** (LSS, Lemma A.1). Under the hypotheses of 3.2 with
 `‖(f₁(h₁) + f₂(h₂) − f₃(h₃) − f₄(h₄))_j‖_{ℝ/ℤ} ≤ ε_j` for every coordinate `j`, in place of
-membership in `ℤ^d`, the same conclusion holds with `‖(f₁(h) − Σ a_i {α_i h} − b)_j‖_{ℝ/ℤ} ≤ C ε_j`
-and `#H' ≥ exp(−C (d + L)^C) N`. *Route* (LSS, proof of Lemma A.1, after Green–Tao–Ziegler's `U^4`
-paper, Appendix C): round each `f_i` to the lattice `Π ε_j ℤ`; the rounded differences take at most
-`11^d` values near `ℤ^d`, so one value `w` is attained by `11^{−d} δN³` quadruples; apply 3.2 to the
-rounded functions with `f₄` shifted by `w`.
+membership in `ℤ^d`, the same conclusion holds with `‖(f₁(h) − Σ a_i {α_i h} − b)_j‖_{ℝ/ℤ} ≤ C ε_j`,
+`#H' ≥ exp(−C (d + L)^C) N` and `d' ≤ C (d + L)^C`. *Route* (LSS, proof of Lemma A.1, after
+Green–Tao–Ziegler's `U^4` paper, Appendix C): round each `f_i` to the lattice `Π ε_j ℤ`; the
+rounded differences take at most `11^d` values near `ℤ^d`, so one value `w` is attained by
+`11^{−d} δN³` quadruples; apply 3.2 to the rounded functions with `f₄` shifted by `w`, at density
+`11^{−d} δ`, whose `L` is at most `C (d + L)`.
 
 *Needs:* 3.1, 3.2; AlmostPeriodicityAndBohrSets 3.4, 5.5.
 
@@ -440,7 +457,7 @@ NilpotentLieHeightsAndFiltrations 4.2.
 **Theorem** (LSS, Lemma 7.2, after Gowers and GTZ, Proposition 7.3). If `f₁, f₂, χ_h` are
 1-bounded and `𝔼_{h ∈ [N]} |𝔼_{n ∈ [N]} f₂(n) Δ_h f₁(n) χ_h(n)| ≥ δ`, then some `Θ` with
 `‖Θ‖_{ℝ/ℤ} ≤ C δ^{−C}/N` has
-`|𝔼_{h₁ + h₂ = h₃ + h₄, h_i ∈ [N]} 𝔼_{n ∈ [N]} Q_{h}(n) e(Θn)| ≥ c δ^C`, where `Q_h(n)` is the
+`𝔼_{h₁ + h₂ = h₃ + h₄, h_i ∈ [N]} |𝔼_{n ∈ [N]} Q_{h}(n) e(Θn)| ≥ c δ^C`, where `Q_h(n)` is the
 product of `χ_{h₁}(n)`, `χ_{h₂}(n + h₁ − h₄)`, `χ_{h₃}(n)` and `χ_{h₄}(n + h₁ − h₄)` with the two
 complex conjugations placed as in LSS, Lemma 7.2 (*four-fold product*).
 *Route:* extend by zero to `ZMod Ñ` for a prime `Ñ ∈ [4N, 8N]`, Cauchy–Schwarz twice, and remove
@@ -512,7 +529,7 @@ subspaces.
 ## Layer 6: the linearisation step
 
 **Theorem** (LSS, Lemma 9.1). Under the hypotheses of 5.3, with output of 5.3 as input, `f` has a
-correlation structure of degree–rank `(s − 1, r*)` with `ρ'^{−1} ≤ exp(C (d log(M D/ρ))^C)`,
+correlation structure of degree–rank `(s − 1, r*)` with `ρ'^{−1} ≤ exp(C (d log(e M D/ρ))^C)`,
 `M' ≤ C M`, `D' = D`, `d' ≤ C d`, `H' ⊆ H`, `G*' = G* × ℝ`, and linearly disjoint subspaces
 `W_{i,*}, W_{i,Lin}, W_{i,Pet} ≤ G_{(i,1)}/G_{(i,2)}` with `(M D/ρ)^{C d^C}`-rational bases, such
 that for `h, h₁, h₂ ∈ H'`:
@@ -521,7 +538,7 @@ that for `h, h₁, h₂ ∈ H'`:
   `Taylor_i(g'_{h₁}) − Taylor_i(g'_{h₂}) ∈ W_{i,Lin} + W_{i,Pet}`;
 - the projection to `W_{i,Lin}` is bracket-linear in `h`:
   `Proj(Taylor_i(g'_h)) = Σ_{Z ∈ X_{i,Lin}} (γ_{i,Z} + Σ_{k ≤ d*} α_{i,Z,k} {β_k h}) Z` with
-  `d* ≤ (d log(M D/ρ))^C` and `β_k ∈ (1/N')ℤ`;
+  `d* ≤ (d log(e M D/ρ))^C` and `β_k ∈ (1/N')ℤ`;
 - `η` kills every `(r* − 1)`-fold commutator with an entry in some `W_{i,Pet}` (a *petal*), or with
   two entries in the `W_{i,Lin}`.
 
@@ -569,14 +586,14 @@ Prove (LSS, §§10–11, following GTZ, §12):
   `h`-dependence remains;
 - (LSS, Lemma 11.3) the resulting function of `(h, n)` is a nilsequence on a multidegree
   `(1, s − 1)` nilmanifold `G_Multi/Γ_Multi` with a basis of complexity
-  `exp(C (d log(M D/ρ))^C)`, and its function is Lipschitz with the same bound.
+  `exp(C (d log(e M D/ρ))^C)`, and its function is Lipschitz with the same bound.
 
 ### 7.3 Lowering the rank
 
-**Theorem** (LSS, Lemma 6.3). For `1 ≤ r* ≤ s − 1` and `N ≥ exp(C (d log(M D/ρ))^C)`, a
+**Theorem** (LSS, Lemma 6.3). For `1 ≤ r* ≤ s − 1` and `N ≥ exp(C (d log(e M D/ρ))^C)`, a
 correlation structure of degree–rank `(s − 1, r*)` with parameters `(ρ, M, d, D)` yields one of
-degree–rank `(s − 1, r* − 1)` with `ρ'^{−1}, M', D' ≤ exp(C (d log(M D/ρ))^C)` and
-`d' ≤ C (d log(M D/ρ))^C`. *Route:* 5.3, Layer 6, 7.1–7.2, absorbing the extracted factor into
+degree–rank `(s − 1, r* − 1)` with `ρ'^{−1}, M', D' ≤ exp(C (d log(e M D/ρ))^C)` and
+`d' ≤ C (d log(e M D/ρ))^C`. *Route:* 5.3, Layer 6, 7.1–7.2, absorbing the extracted factor into
 `χ(h, n)` with 1.3 and the remainder of lower degree–rank with 1.2.
 
 **Theorem** (LSS, Theorem 6.4; GTZ, Theorem 7.1). If `‖f‖_{U^{s+1}[N]} ≥ δ`, there are
@@ -592,7 +609,8 @@ case `N ≤ exp(C L^C)` is 0.2.
 
 ### 8.1 Multilinear symmetric models
 
-**Theorem** (LSS, Lemma 12.1). If `𝔼_{h ∈ [N]} ‖𝔼_{n ∈ [N]} Δ_h f(n) ⊗ χ(h, n) ψ_h(n)‖_∞ ≥ 1/M`
+**Theorem** (LSS, Lemma 12.1, without the word "periodic" of its statement, which its proof does
+not use). If `𝔼_{h ∈ [N]} ‖𝔼_{n ∈ [N]} Δ_h f(n) ⊗ χ(h, n) ψ_h(n)‖_∞ ≥ 1/M`
 with `χ` a multidegree `(1, s − 1)` nilcharacter and `ψ_h` nilsequences of degree `s − 2`, all of
 complexity `(M, d)`, then the same holds, with `M` replaced by `M^{C d^C}` and `d` by `C d^C`, for
 `χ̃(h, n, …, n) ⊗ ψ̃(n) ⊗ ψ̃_h(n)` with `χ̃` a multidegree `(1, …, 1)` nilcharacter in `s` variables
@@ -801,13 +819,9 @@ progressions in Bohr sets).
 ## Provenance
 
 This roadmap was extracted from a Lean development of Hindman's finite sums-and-products
-theorem, part of whose code is derived from openai/math (Apache-2.0, commit `adc7f124`). That
-source works on `ZMod N` directly, with nilsequences evaluated at `ZMod.val` and complexity
-tracked through logarithmic height budgets. This roadmap instead follows Leng–Sah–Sawhney on
-`[N]`, derives the cyclic theorem by the transfer of Layer 0, isolates the nilcharacter calculus
-of Green–Tao–Ziegler's Appendix E as a reusable layer with a symbol group, adds the converse
-inverse theorem, and leaves equidistribution to NilsequenceEquidistribution. The source is not
-prescriptive.
+theorem, part of whose code is derived from openai/math (Apache-2.0, commit `adc7f124`). The
+source is not prescriptive; the statements and routes of this roadmap are located in the
+references below.
 
 ## References
 

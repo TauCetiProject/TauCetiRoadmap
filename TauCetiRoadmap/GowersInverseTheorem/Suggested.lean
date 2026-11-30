@@ -38,7 +38,7 @@ Conventions: `[N] = Finset.Ico 0 N` in `ℤ`; averages are written as sums divid
 `U^k[N]` norm is `relGowersNorm k (interval N)`, and the `U^k(ℤ/N)` norm is
 `relGowersNorm k Finset.univ`, which is the Gowers norm for the uniform measure; a nilsequence
 of complexity `(M, d)` has dimension at most `d`, Mal'cev complexity at most `⌊M⌋₊` and an
-`M`-bounded, `M`-Lipschitz function; `L = log (1/δ)`; constants depend only on `s`.
+`M`-bounded, `M`-Lipschitz function; `L = log (e/δ) ≥ 1`; constants depend only on `s`.
 -/
 
 open scoped ComplexConjugate
@@ -126,7 +126,13 @@ end Poly
 def weightedFiltration {σ : Type*} [DecidableEq σ] (w : σ → ℕ) :
     AddGroupFiltration ℕ (σ → ℤ) where
   layer i := if i = 0 then ⊤ else AddSubgroup.closure {x | ∃ a, i ≤ w a ∧ x = Pi.single a 1}
-  antitone := sorry
+  antitone := by
+    intro i j hij
+    by_cases hi : i = 0
+    · simp [hi]
+    · have hj : j ≠ 0 := by omega
+      simp only [hi, hj, ite_false]
+      exact AddSubgroup.closure_mono fun x ⟨a, ha, hx⟩ => ⟨a, hij.trans ha, hx⟩
 
 /-- A Mal'cev presentation of a filtered nilmanifold of dimension `d` and degree `s`
 (NilmanifoldsAndNilsequences 2.4). -/
@@ -327,8 +333,8 @@ theorem bracket_linear_of_energy :
           ∀ j, ∃ z : ℤ, f 0 q.1.1 j + f 1 q.1.2 j - f 2 q.2.1 j - f 3 q.2.2 j = z).card : ℝ) →
       ∀ N' : ℕ, N'.Prime → 100 * N ≤ N' → N' ≤ 200 * N →
         ∃ (H' : Finset ℤ) (d' : ℕ) (a : Fin d' → Fin d → ℝ) (b : Fin d → ℝ) (α : Fin d' → ℤ),
-          H' ⊆ H 0 ∧ Real.exp (-(C * Real.log (1 / δ) ^ C)) * N ≤ H'.card ∧
-          (d' : ℝ) ≤ C * Real.log (1 / δ) ^ C ∧
+          H' ⊆ H 0 ∧ Real.exp (-(C * Real.log (Real.exp 1 / δ) ^ C)) * N ≤ H'.card ∧
+          (d' : ℝ) ≤ C * Real.log (Real.exp 1 / δ) ^ C ∧
           ∀ h ∈ H', ∀ j, ∃ z : ℤ,
             f 0 h j - ∑ i, a i j * signedFract ((α i : ℝ) / N' * h) - b j = z := by
   sorry
@@ -340,9 +346,9 @@ theorem inverse_theorem_interval (s : ℕ) (hs : 1 ≤ s) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (N : ℕ) (δ : ℝ), 1 ≤ N → 0 < δ → δ ≤ 1 / 2 →
       ∀ f : ℤ → ℂ, (∀ n, ‖f n‖ ≤ 1) → δ ≤ relGowersNorm (s + 1) (interval N) f →
         ∃ ψ : ℤ → ℂ,
-          IsNilseqLE Unit s ⌊C * Real.log (1 / δ) ^ C⌋₊ (Real.exp (C * Real.log (1 / δ) ^ C))
-            (fun n => ψ (n ())) ∧
-          Real.exp (-(C * Real.log (1 / δ) ^ C)) ≤
+          IsNilseqLE Unit s ⌊C * Real.log (Real.exp 1 / δ) ^ C⌋₊
+            (Real.exp (C * Real.log (Real.exp 1 / δ) ^ C)) (fun n => ψ (n ())) ∧
+          Real.exp (-(C * Real.log (Real.exp 1 / δ) ^ C)) ≤
             ‖(∑ n ∈ interval N, f n * conj (ψ n)) / N‖ := by
   sorry
 
@@ -351,9 +357,9 @@ theorem inverse_theorem_cyclic (s : ℕ) (hs : 1 ≤ s) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (N : ℕ) [NeZero N] (δ : ℝ), 0 < δ → δ ≤ 1 / 2 →
       ∀ f : ZMod N → ℂ, (∀ x, ‖f x‖ ≤ 1) → δ ≤ relGowersNorm (s + 1) Finset.univ f →
         ∃ ψ : ZMod N → ℂ,
-          IsCyclicNilseqLE s ⌊C * Real.log (1 / δ) ^ C⌋₊ (Real.exp (C * Real.log (1 / δ) ^ C))
-            ψ ∧
-          Real.exp (-(C * Real.log (1 / δ) ^ C)) ≤ ‖(∑ x, f x * conj (ψ x)) / N‖ := by
+          IsCyclicNilseqLE s ⌊C * Real.log (Real.exp 1 / δ) ^ C⌋₊
+            (Real.exp (C * Real.log (Real.exp 1 / δ) ^ C)) ψ ∧
+          Real.exp (-(C * Real.log (Real.exp 1 / δ) ^ C)) ≤ ‖(∑ x, f x * conj (ψ x)) / N‖ := by
   sorry
 
 end TauCetiRoadmap.GowersInverseTheorem
