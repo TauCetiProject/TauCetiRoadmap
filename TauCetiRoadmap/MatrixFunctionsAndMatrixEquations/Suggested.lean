@@ -33,7 +33,10 @@ Three declarations are proved here, as sanity checks, not targets: `commute_prim
 
 Bold headlines of the README not stated here: the agreement of `matrixFunction` with the
 holomorphic calculus of BanachAlgebras §2.1 (§1.2), and the contour solution of the Sylvester
-equation over a general cycle (§5.2), both of which need that roadmap's cycles and calculus.
+equation over a general cycle (§5.2), both of which need that roadmap's cycles and calculus; and
+the matrix form of Keldysh's theorem (§7.2), a rearrangement of the principal parts of
+`keldysh_global` into `V(zI − J)⁻¹Wᴴ` that needs the chains assembled into block matrices indexed
+by chain and position, which the file does not define.
 
 The `#check` lines at the end of the file pin the Mathlib and Tau Ceti names that the README
 uses, including Tau Ceti's scalar `TauCeti.companionPencil` named in its Scope.
@@ -204,6 +207,26 @@ theorem summable_smul_sub_pow_iff (A : Matrix n n ℂ) (a : ℕ → ℂ) (α : �
 theorem hasSum_smul_sub_pow (A : Matrix n n ℂ) (a : ℕ → ℂ) (α : ℂ)
     (h : Summable fun k => a k • (A - α • 1) ^ k) :
     HasSum (fun k => a k • (A - α • 1) ^ k) (primaryFunction A (seriesJet a α)) := by
+  sorry
+
+/-- 2.1 The criterion for convergent partial sums, as printed: the partial sums of
+`∑ₖ a k (A - α)ᵏ` converge if and only if every eigenvalue lies inside the circle of convergence,
+or on it with the partial sums of the series differentiated `index - 1` times convergent there.
+When the derivative series up to order `index - 1` converge at every eigenvalue, the limit is the
+primary function of the jet `g` of their limits. -/
+theorem tendsto_sum_smul_sub_pow_iff (A : Matrix n n ℂ) (a : ℕ → ℂ) (α : ℂ) :
+    ((∃ L, Tendsto (fun K => ∑ k ∈ Finset.range K, a k • (A - α • 1) ^ k) atTop (𝓝 L)) ↔
+      ∀ μ ∈ spectrum ℂ A,
+        (‖μ - α‖₊ : ℝ≥0∞) < (FormalMultilinearSeries.ofScalars ℂ a).radius ∨
+          ((‖μ - α‖₊ : ℝ≥0∞) = (FormalMultilinearSeries.ofScalars ℂ a).radius ∧
+            ∃ c, Tendsto (fun K => ∑ k ∈ Finset.range K, a (k + (jordanIndex A μ - 1)) *
+              ((k + (jordanIndex A μ - 1)).descFactorial (jordanIndex A μ - 1) : ℂ) *
+                (μ - α) ^ k) atTop (𝓝 c))) ∧
+    ∀ g : ℂ → ℕ → ℂ, (∀ μ ∈ spectrum ℂ A, ∀ j < jordanIndex A μ,
+        Tendsto (fun K => ∑ k ∈ Finset.range K, a (k + j) * ((k + j).descFactorial j : ℂ) *
+          (μ - α) ^ k) atTop (𝓝 (g μ j))) →
+      Tendsto (fun K => ∑ k ∈ Finset.range K, a k • (A - α • 1) ^ k) atTop
+        (𝓝 (primaryFunction A g)) := by
   sorry
 
 /-! ### 2.2 The Cauchy integral on a circle -/

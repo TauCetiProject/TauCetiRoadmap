@@ -230,10 +230,11 @@ Sources: [H08, Thm. 4.7, p. 76]; [Hb, Lemma 14.5, p. 357].
   Route: reduce to Jordan blocks by `exists_jordanForm`; by `aeval_jordanBlock` the (i, j)
   entries of the partial sums are partial sums of the (j − i)-th derivative series. Absolute
   convergence of the highest derivative series on the circle gives that of the lower ones.
-- **The criterion for convergent partial sums.** The partial sums of Σ a_k (A − αI)ᵏ converge
-  exactly when every eigenvalue μ satisfies |μ − α| < r, or |μ − α| = r and the partial sums of
-  the series differentiated index − 1 times converge at μ, with r the radius above. The limit
-  is then the primary function of the jet formed by the limits of the derivative series
+- **The criterion for convergent partial sums** (`tendsto_sum_smul_sub_pow_iff`). The partial
+  sums of Σ a_k (A − αI)ᵏ converge exactly when every eigenvalue μ satisfies |μ − α| < r, or
+  |μ − α| = r and the partial sums of the series differentiated index − 1 times converge at μ,
+  with r the radius above. When the derivative series of orders below the index converge at
+  every eigenvalue, the limit is the primary function of the jet formed by their limits
   [H08, Thm. 4.7, p. 76]. Route: as above, entrywise on Jordan blocks. The (0, k − 1) entry of
   the partial sums at a block of order k is the partial sum of the (k − 1)-th derivative series
   divided by (k − 1)!, which gives necessity. For sufficiency, for i < j the k-th term of the
@@ -254,8 +255,8 @@ Sources: [H08, Thm. 4.7, p. 76]; [Hb, Lemma 14.5, p. 357].
   π²/6 = 1.6449. So the series diverges, while at J_1(1) it converges.
 - Negative control: for a_k = (−1)ᵏ/(k + 1) at J_1(1), the scalar series converges
   conditionally (to log 2) but is not summable. Ordinary convergence and Mathlib's summability
-  differ on the circle: the criterion for convergent partial sums holds there, the summability
-  criterion fails on both sides.
+  differ on the circle: the criterion for convergent partial sums holds there with both sides
+  true, and both sides of the summability criterion are false.
 - For the same a_k at J_2(1), the (0, 1) entry of the partial sums is Σ_(k<K) (−1)ᵏ k/(k + 1),
   whose terms do not tend to 0, so the partial sums diverge; the derivative series diverges at
   1, as the criterion for convergent partial sums requires.
@@ -689,10 +690,12 @@ Sources: [GT, Thm. 2.5 with (2.4), p. 10; (2.7)–(2.9), pp. 12–13; Thm. 2.8, 
   the principal parts at the other points, which are holomorphic near λ. The finiteness of the
   order of det F at each λ follows from det F ≠ 0 on Ω off Λ. `keldysh_simple` is the special
   case of chains of length 1.
-- **The matrix form.** The sum of the principal parts is V(zI − J)⁻¹Wᴴ, with V and W the
-  matrices of all right and left chains and J the Jordan matrix of the partial multiplicities
-  [GT, Thm. 2.8, p. 14]. Route: the inverse of zI − J on a Jordan block is the Toeplitz matrix
-  of the (z − λ)^(−k).
+- **The matrix form.** The sum of the principal parts is V(zI − J)⁻¹Wᴴ, with V the matrix of
+  all right chains, W that of all left chains, each left chain entered in reverse order
+  (w_(m−1), …, w₀), and J the Jordan matrix of the partial multiplicities [GT, Thm. 2.8, p. 14].
+  Route: on a Jordan block of order m the entry (a, b) of (zI − J)⁻¹ is (z − λ)^(−(b − a + 1))
+  for a ≤ b and 0 otherwise; matching the coefficient of (z − λ)^(−k) with the principal part
+  of `keldysh_local`, Σ_l v_l w_(m−k−l)ᴴ, forces column b of W to be w_(m−1−b).
 
 *Needs:* 7.1; Mathlib `AnalyticOnNhd`, `analyticOrderAt`, `Matrix.vecMulVec`, removable
 singularities.
@@ -706,6 +709,9 @@ singularities.
 - Negative control: replacing w by −w replaces the principal part by its negative
   I/z + e₁e₂ᵀ/z², a change of +2(I/z + e₁e₂ᵀ/z²), and F⁻¹ is no longer matched. The
   normalization fixes the sign of the left chains.
+- Matrix form on the same example: V = I and W = [w₁, w₀] = −I give
+  V(zI − J)⁻¹Wᴴ = −[[1/z, 1/z²], [0, 1/z]] = F⁻¹. Negative control (order of the left chain):
+  W = [w₀, w₁] gives −[[1/z², 1/z], [1/z, 0]], which is not F⁻¹.
 
 ### 7.3 The block companion linearization
 
