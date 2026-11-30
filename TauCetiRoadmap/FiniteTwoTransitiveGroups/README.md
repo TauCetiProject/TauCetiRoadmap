@@ -218,7 +218,10 @@ three obstructions.
   points outside `s` with regular normal subgroup `Q`; apply PrimitiveGroupSocles §1.4.
 - **Transitive stabilizers.** If `G` is faithful and `(k + 2)`-transitive and `T_s` moves some
   point, then `T_s` is transitive on the points outside `s`. Route: `G_s` acts faithfully and
-  primitively there; apply PrimitiveGroupSocles §2.1.
+  primitively there; apply PrimitiveGroupSocles §2.1. (That a 2-transitive group is primitive,
+  and that a nontrivial normal subgroup `N` of a faithful primitive group `G` satisfies
+  `N G_α = G` for the stabilizer `G_α` of a point, so is transitive, are in Cameron, *Notes on
+  classical groups*, §2.3, p. 20, the second in the proof of Theorem 2.7.)
 
 *Needs:* PrimitiveGroupSocles §§1.4, 2.1; Mathlib `fixingSubgroup`,
 `SubMulAction.ofFixingSubgroup`, `SubMulAction.ofFixingSubgroup.isMultiplyPretransitive`.
@@ -507,7 +510,9 @@ For each group `H` of §§2.2 to 2.4 that is transitive on the nonzero vectors, 
 
 - `V ⋊ H` is 3-transitive if and only if `H` is 2-transitive on the nonzero vectors
   (PrimitiveGroupSocles §1.3). This holds for `H = ⊤` with `V` an elementary abelian 2-group,
-  and for `H` the group `A₇` of §2.4 on `2⁴` points. It fails for `H ≤ semilinearGroup K V` with
+  and for `H` the group `A₇` of §2.4 on `2⁴` points (these two are the affine groups among the
+  3-transitive groups of the list in Kantor, *Homogeneous designs and geometric lattices*, §5,
+  proof of Theorem 3, p. 73). It fails for `H ≤ semilinearGroup K V` with
   `K` of more than two elements and `V` of dimension at least two over `K`, since `H` permutes
   the lines of `V`; for `H ≤ ΓL₁(K)` with `K` of more than four elements, since `(q − 1) e` is
   less than `(q − 1)(q − 2)`; for `H` the symplectic group of dimension at least four over
@@ -931,7 +936,11 @@ for `n = 11, 12, 22, 23, 24`, prove:
 
 - `M11` is sharply 4-transitive (`isMultiplyPretransitive_four_M11`), `M12` is sharply
   5-transitive (`isMultiplyPretransitive_five_M12`), `M22` is exactly 3-transitive, `M23` exactly
-  4-transitive and `M24` exactly 5-transitive (`isMultiplyPretransitive_five_M24`).
+  4-transitive and `M24` exactly 5-transitive (`isMultiplyPretransitive_five_M24`). Mathieu
+  constructs the 4-fold transitive groups of degrees 11 and 23 and the 5-fold transitive groups
+  of degrees 12 and 24 (*Sur la fonction cinq fois transitive de 24 quantités*, pp. 34–35, 41
+  and 45); all five groups are 3-transitive (Kantor, *Homogeneous designs and geometric
+  lattices*, §3, p. 69).
 - The stabilizer of three points in `M11`, and of four points in `M12`, is isomorphic to
   `QuaternionGroup 2` and regular on the other eight points. The stabilizer of three points in
   `M22`, of four in `M23` and of five in `M24` has order `48` and orbits of sizes `3` and `16`
@@ -957,7 +966,9 @@ Prove:
   and index `11`. The action
   of `PSL₂(ZMod 11)` on the `11` cosets of `L` is faithful and exactly 2-transitive
   (`isMultiplyPretransitive_two_psl_two_eleven`); the stabilizer of two points has order `6` and
-  orbits of sizes `3` and `6` on the other nine, so no group normalizing it is 3-transitive.
+  orbits of sizes `3` and `6` on the other nine, so no group normalizing it is 3-transitive
+  (Kantor, *Homogeneous designs and geometric lattices*, §2, list (A), item (7), p. 67, and §3,
+  p. 69, for these orbits).
 - The group of permutations of `ZMod 11` that permute the eleven translates of the set
   `{1, 3, 4, 5, 9}` of nonzero squares has order `660`, and the action above is isomorphic to its
   action on `ZMod 11`.
@@ -1012,7 +1023,8 @@ Let `a`, `b` be the generators of the SporadicOrders model `HS` on `Fin 100`, of
 - This action of `HS` on `Fin 176` is faithful and exactly 2-transitive. The stabilizer of a
   point has order `252000` and is transitive on the `100` points of the model. The stabilizer of
   two points has order `1440` and orbits of sizes `12`, `72` and `90` on the other `174` points,
-  so no group normalizing it is 3-transitive.
+  so no group normalizing it is 3-transitive (Kantor, *Homogeneous designs and geometric
+  lattices*, §2, list (A), item (11), p. 67, and §3, p. 69, for these orbits).
 
 Simplicity is CFSGBasicProperties P1. *Needs:* §1.3; SporadicOrders Layers 0 and 1.
 
@@ -1029,7 +1041,9 @@ Simplicity is CFSGBasicProperties P1. *Needs:* §1.3; SporadicOrders Layers 0 an
 For the SporadicOrders model `Co3`, a subgroup of `Equiv.Perm (Fin 276)`, prove that it is
 exactly 2-transitive: the stabilizer of a point has order `1796256000` and is transitive on the
 other `275` points, and the stabilizer of two points has order `6531840` and orbits of sizes
-`112` and `162` on the other `274`, so no group normalizing it is 3-transitive.
+`112` and `162` on the other `274`, so no group normalizing it is 3-transitive (Kantor,
+*Homogeneous designs and geometric lattices*, §2, list (A), item (12), p. 67, and §3, p. 69, for
+these orbits).
 
 Simplicity is CFSGBasicProperties P1. *Needs:* §1.3; SporadicOrders Layers 0 and 1.
 
@@ -1057,7 +1071,9 @@ induced by the Frobenius map of the field. Prove:
   through Mathlib's action of a group of automorphisms on Sylow subgroups, with the order `1512`
   and the `28` points).
 - `T` is primitive and not 2-transitive on `Sylow 3 T`: a point stabilizer in `T` has three
-  orbits of size `9` on the other `27` points.
+  orbits of size `9` on the other `27` points. (Kantor, *Homogeneous designs and geometric
+  lattices*, §2, list (A), item (5) with `q = 3`, p. 67; §3, p. 68, names `²G₂(3) = PΓL₂(8)` as
+  the one case of the list whose simple normal subgroup is not 2-transitive.)
 
 *Needs:* §§1.1, 2.2, 3.2; Mathlib `Sylow`, `Sylow.pointwiseMulAction`, `MulAut.conj`,
 `frobenius`; Tau Ceti `Matrix.ProjectiveSpecialLinearGroup.isSimpleGroup_of_four_le_natCard`.
@@ -1159,7 +1175,8 @@ named through the classification index; the identification of §3.5 for the Ree 
 Define the proposition we call the *almost simple statement*: for every finite group `G` acting
 faithfully and 2-transitively on a type `Ω`, and every normal subgroup `T` of `G` that is simple,
 not commutative, and has trivial centralizer in `G`, there is a row `r` such that `T` on `Ω` and
-`r.Socle` on the point set of `r` are isomorphic as permutation groups.
+`r.Socle` on the point set of `r` are isomorphic as permutation groups (for the socles and
+degrees, list (A) of Kantor, *Homogeneous designs and geometric lattices*, §2, p. 67).
 
 Define its numerical form `AlmostSimpleDegreeStatement`: under the same hypotheses there is a row
 `r` with `T ≃* r.Socle` and `Nat.card Ω = r.degree`. Prove:
@@ -1246,7 +1263,9 @@ elements of `V`, `IsHeringClass H` holds. Prove:
 ### 5.4 The combined statement
 
 Define the proposition we call the *combined statement*: for every finite group `G` acting
-faithfully and 2-transitively on a type `Ω` with at least two points, one of the following holds.
+faithfully and 2-transitively on a type `Ω` with at least two points, one of the following holds
+(the two parts (B) and (A) of the list in Kantor, *Homogeneous designs and geometric lattices*,
+§2, pp. 67–68).
 
 - There are a finite commutative additive group `V`, in the universe of `G`, a subgroup `H` of `V
   ≃ₗ[ℤ] V` with `IsHeringClass H`, and a bijection `f : Ω ≃ V` under which the permutations of `Ω`
@@ -1304,7 +1323,8 @@ Prove, assuming the almost simple statement:
   that `(T, Ω)` is isomorphic as a permutation group to `M11` on 11 points, `M12` on 12 points,
   `M23` on 23 points or `M24` on 24 points. Route: by PrimitiveGroupSocles §1.4 a 4-transitive
   group with a regular normal subgroup has degree four and is then the symmetric group; otherwise
-  read the fifth column of the table.
+  read the fifth column of the table. (Kantor, *Homogeneous designs and geometric lattices*, §5,
+  proof of Theorem 3, p. 73, reads the 3- and 4-transitive groups off the list in this way.)
 - **5- and 6-transitive groups.** With at least five points and 5-transitivity, the image of `G`
   contains the alternating group, or `(T, Ω)` is `M12` on 12 points or `M24` on 24 points. With
   at least six points and 6-transitivity, the image of `G` contains the alternating group.
@@ -1568,8 +1588,8 @@ The index `TauCeti.CFSGIndex`, its groups, and the proposition
 - P. J. Cameron, *Notes on classical groups*, lecture notes, Queen Mary and Westfield College,
   2000, <https://webspace.maths.qmul.ac.uk/p.j.cameron/class_gps/cg.pdf>: §1.2 (Theorem 1.5,
   finite fields), §1.3 (semilinear maps), §2.1 (Theorem 2.4, Corollary 2.5 and Exercise 2.4),
-  §2.5 (the proof of Theorem 2.11(d), `A₇` in `PSL₄(2)`), §3.6 (Theorem 3.15, Witt's lemma),
-  §6.2 (the 2-transitive actions of `Sp_2m(2)` on quadratic forms) and §7.2 (Theorem 7.4, the
+  §2.3 (primitivity of 2-transitive groups, and the proof of Theorem 2.7), §2.5 (the proof of
+  Theorem 2.11(d), `A₇` in `PSL₄(2)`), §3.6 (Theorem 3.15, Witt's lemma), §6.2 (the 2-transitive actions of `Sp_2m(2)` on quadratic forms) and §7.2 (Theorem 7.4, the
   Suzuki groups).
 - C. W. Curtis, W. M. Kantor and G. M. Seitz, *The 2-transitive permutation representations of
   the finite Chevalley groups*, Trans. Amer. Math. Soc. 218 (1976), 1–59,
@@ -1583,10 +1603,15 @@ The index `TauCeti.CFSGIndex`, its groups, and the proposition
 - B. Huppert and N. Blackburn, *Finite Groups III*, Springer, 1982: Chapter XII, §7
   (Theorem 7.3) and §9 (Theorems 9.1, 9.4, 9.8 and 9.10).
 - W. M. Kantor, *Homogeneous designs and geometric lattices*, J. Combin. Theory Ser. A 38 (1985),
-  66–74, §2: the list of 2-transitive groups.
+  66–74, [doi:10.1016/0097-3165(85)90022-6](https://doi.org/10.1016/0097-3165(85)90022-6): §2,
+  the list of 2-transitive groups (pp. 67–68); §3, the orbits of the stabilizer of two points
+  (pp. 68–69); §5, the proof of Theorem 3 (p. 73).
 - M. W. Liebeck, *The affine permutation groups of rank three*, Proc. London Math. Soc. (3) 54
   (1987), 477–516, [doi:10.1112/plms/s3-54.3.477](https://doi.org/10.1112/plms/s3-54.3.477):
   Appendix 1, Hering's Theorem, with Tables 10 and 11.
+- É. Mathieu, *Sur la fonction cinq fois transitive de 24 quantités*, J. Math. Pures Appl. (2) 18
+  (1873), 25–46, <https://www.numdam.org/item/JMPA_1873_2_18__25_0/>: pp. 34–35 (degrees 11
+  and 12), p. 41 (degree 24) and p. 45 (degree 23).
 - G. Kemper, F. Lübeck and K. Magaard, *Matrix generators for the Ree groups `²G₂(q)`*,
   preprint of 24 October 2000, published in Communications in Algebra: the matrices
   `x_S(t, u, v)`, `h(t)` and `n`, and the group law of the root group (pp. 3–5 of the preprint).
