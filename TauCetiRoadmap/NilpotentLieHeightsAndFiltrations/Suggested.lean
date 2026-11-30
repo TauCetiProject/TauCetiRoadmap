@@ -34,8 +34,9 @@ The headline statements are:
 The Lyndon basis of free Lie algebras with integer structure constants (README 5.1, 5.3, 5.4) is a
 headline theorem that is not stated here: Lyndon words and their standard factorisation belong to
 the roadmap CombinatoricsOfWords (2.1, 2.3), which neither pin implements. The inequalities for
-heights of rationals in README 0.1 are lemmas of the pins and are not restated. `dynkinProduct_heisenberg` is a sanity check of the normalisation of
-`dynkinProduct`, not a theorem of the roadmap.
+heights of rationals in README 0.1 are lemmas of the pins and are not restated.
+`dynkinProduct_heisenberg` is a sanity check of the normalisation of `dynkinProduct`, not a
+theorem of the roadmap.
 
 The BCH group itself belongs to the roadmap ScatteringDiagrams (§0.4), which neither pin
 implements. Here the `k`-fold product is prototyped by its Dynkin expansion `dynkinProduct`, a

@@ -632,7 +632,9 @@ ring; rewriting brackets of basis elements with integer coefficients gives spann
 base change gives every `R`. This is the argument for Hall sets over a commutative ring in
 [Casselman], Theorem 9.2, with Lyndon words as the words of the lexicographic Hall set
 (Theorem 8.1), the triangular word expansion (Proposition 8.5) and the integer rewriting
-(Proposition 9.1).
+(Proposition 9.1). The notes take a finite alphabet; the passage to an arbitrary `X` is made
+here: an element of `FreeLieAlgebra R X` involves finitely many letters, and for `X' ⊆ X` the map
+`FreeLieAlgebra R X' → FreeLieAlgebra R X` is split injective.
 
 **Checks.**
 
@@ -759,7 +761,8 @@ word of length `n` has denominator dividing `n!`, and `j ≤ n`. For the size, t
 degree-`n` part of `uʲ` is at most the coefficient of `tⁿ` in `(e^{kt} − 1)ʲ`, and for a power
 series `g` with nonnegative coefficients `[tⁿ] g ≤ g(ρ)/ρⁿ`; take
 `g = Σ_{j≥1} (e^{kt} − 1)ʲ = (e^{kt} − 1)/(2 − e^{kt})` and `ρ = 2/(3k)`, where
-`g(ρ) = (e^{2/3} − 1)/(2 − e^{2/3}) < 19`.
+`g(ρ) = (e^{2/3} − 1)/(2 − e^{2/3}) < 19`. Both bounds are computed here; no source states them
+in this form.
 
 **Checks.**
 
