@@ -667,9 +667,17 @@ from 2.2 (a), (b).
 `qd`, gives `ψ(t; a, r) = t/φ(r) + O_A(t(log t)^{−A})` for every `A` and every class `a` prime to `r`, and
 `Σ_{1≤b<d} (b/d) = 0`; hence `|𝓔_q(t)| ≤ C·t(log t)^{−A}` for all large `t`, and for every `t ≥ 2` once `C` is
 enlarged, `𝓔_q` being bounded on bounded intervals. For `A > 1` and `y > 1`,
-`∫_y^∞ t(log t)^{−A}·t^{−2} dt = (log y)^{1−A}/(A − 1)`. (b) Let `1 ≤ n ≤ W^A` and `W ≤ U ≤ W^A`. At `x = e^U` and at
-`x = e^{U+W}`, `n ≤ (log x)^A`, so the prime-count form of AnalyticNumberTheoryPartI §0.32 (its signature
-`siegel_walfisz_primeCount`), with range exponent `A` and error exponent `A + 2`, gives
+`∫_y^∞ t(log t)^{−A}·t^{−2} dt = (log y)^{1−A}/(A − 1)`. With `λ_q`, `G_q`, `c_q` and `R_q` as in
+OneSidedPrimeSumBoundsAndAdmissibleData §0.1, writing `1/n − 1/y = ∫_n^y t^{−2} dt` in the definition of `R_q` gives
+`R_q(y) = ∫₁^y 𝓔_q(t)t^{−2} dt − c_q` for `y ≥ 1`. By orthogonality modulo `q`, `d` being odd and prime to
+`q`, `G_q(s) = Σ λ_q(n)n^{−s} − s/(φ(q)(s − 1))` on `Re s > 1`, and partial summation turns this into
+`G_q(s) = s∫₁^∞ 𝓔_q(t)t^{−s−1} dt`; as `s → 1⁺` through real values this tends, by dominated convergence and the bound
+with `A > 1`, to `∫₁^∞ 𝓔_q(t)t^{−2} dt`, so the meromorphic function `G_q` has no pole at `1` and
+`c_q = Re G_q(1) = G_q(1)` is that integral. Hence `R_q(y) = −∫_y^∞ 𝓔_q(t)t^{−2} dt`, and with `A = B + 2`,
+`|R_q(y)| ≤ C(log y)^{−B−1}/(B + 1) ≤ (log y)^{−B}` for `y ≥ 2` with `log y ≥ C/(B + 1)`. (b) Let `1 ≤ n ≤ W^A`
+and `W ≤ U ≤ W^A`. At `x = e^U` and at `x = e^{U+W}`, `n ≤ (log x)^A`, so the prime-count form of
+AnalyticNumberTheoryPartI §0.32 (its signature `siegel_walfisz_primeCount`), with range exponent `A` and error
+exponent `A + 2`, gives
 `π(e^{U+W}; 1, n) − π(e^U; 1, n) = (Li(e^{U+W}) − Li(e^U))/φ(n) + O(e^{U+W}U^{−A−2})`. For `W ≥ 1` the main term is at
 least `e^{U+W}/(2(U + W)n) ≥ e^{U+W}/(4U^{A+1})`, which exceeds the error once `U` is large; so some prime
 `p ≡ 1 (mod n)` has `U < log p ≤ U + W`.
