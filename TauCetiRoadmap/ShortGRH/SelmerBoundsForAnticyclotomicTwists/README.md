@@ -1728,7 +1728,10 @@ Fontaine's recipe); ArithmeticGaloisRepresentations §2.3 (Characters of inertia
 - CongruencesOfTwistedThetaLifts §§1.1 and 1.3 use the Hodge–Tate jumps of 3.1, the crystalline relations and the
   main summand weights of 4.1; its §6.1 uses the defect bound `B_ℓ` (4.1); its §§6.2 and 6.4 use classes of local
   lattices and dual defects (3.1), the defect of the dual of a summand (4.6), the bound by the Tate dual (4.7) and the
-  class of a lattice read at a place above `ℓ` (4.8); its §7.3 uses the twisting theorem (5.4).
+  class of a lattice read at a place above `ℓ` (4.8); its §7.3 uses the twisting theorem (5.4). Its §1.1 also uses the
+  comparison of the crystalline relations with the Bloch–Kato condition (6.1 (a)); its §8.4 uses the comparison of the
+  modules `Sel(ρ, S, L; B)` of 1.1 with relaxed Bloch–Kato Selmer groups (6.1 (b)), the crystalline relations of 4.1
+  and the characters for a modulus of the Conventions.
 
 ## Scope and ownership
 
