@@ -548,7 +548,7 @@ theorem existsUnique_factorization_of_isSeqClosed_graph {X F Y : Type*}
     ∃! w : X →L[𝕜] Y, ∀ x, v (w x) = u x := by
   sorry
 
-variable {E F : Type u} {Y : ℕ → Type*}
+variable {E : Type u} {F : Type*} {Y : ℕ → Type*}
   [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [ContinuousSMul 𝕜 E] [PolynormableSpace 𝕜 E]
   [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] [IsTopologicalAddGroup F]

@@ -342,7 +342,8 @@ Define `IsBarrel 𝕜 T` for a subset `T` of a topological vector space: `T` is 
 convex (`AbsConvex 𝕜 T`) and absorbent (`Absorbent 𝕜 T`). Prove `barrelledSpace_iff_isBarrel`:
 `BarrelledSpace 𝕜 E` holds if and only if every barrel is a neighbourhood of zero. *Route:* the set
 `{x | p x ≤ 1}` of a lower semicontinuous seminorm is a barrel; the gauge of a barrel `T` is a
-seminorm with `{x | gauge T x ≤ r} = r • T` closed. No local convexity is used.
+seminorm whose sublevel sets are closed: `{x | gauge T x ≤ r} = r • T` for `r > 0`, and
+`{x | gauge T x ≤ 0} = ⋂_{r > 0} r • T`. No local convexity is used.
 
 Prove for a locally convex space `E`: `E` is barrelled if and only if every bounded subset of
 `WeakDual 𝕜 E` is equicontinuous. With Mathlib's `PolynormableSpace.banach_steinhaus` and §0.3 this
