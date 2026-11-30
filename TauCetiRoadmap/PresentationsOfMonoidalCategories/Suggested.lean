@@ -9,9 +9,10 @@ contributors and reviewers converge on names and signatures; discharging all of 
 finishes neither a layer nor the roadmap. `sorry` is allowed in this human-owned roadmap
 library — these are goals, not proofs.
 
-The data of Layer 0 (`FusionRules`, `FSymbols`, `RSymbols`) are given real bodies, with the
-equations pinned in the `Conventions` section of `README.md` written out index by index. The
-headlines that need only these are stated below. The hypothesis of Layer 2 is PivotalSpherical's
+The data of Layer 0 (`FusionRules`, `PreFSymbols`, `FSymbols`, `RSymbols`) are given real
+bodies, with the equations pinned in the `Conventions` section of `README.md` written out index by
+index. The headlines that need only these are stated below, including the fourth-slot generator
+reduction of the pentagon (README 1.4), which is a statement about the data. The hypothesis of Layer 2 is PivotalSpherical's
 `IsSplitSimpleFamily`, whose three conditions appear as explicit hypotheses below.
 
 Not stated here, because they are about the constructed category `FSymbols.Model P` with its
@@ -59,13 +60,21 @@ def unitRight (a : ι) : Fin (N.N a N.unit a) := ⟨0, by simp [N.N_unit_right]�
 /-- The unique basis vector of `Hom(u ⊗ a, a)`. -/
 def unitLeft (a : ι) : Fin (N.N N.unit a a) := ⟨0, by simp [N.N_unit_left]⟩
 
+/-- `Reach G d`: `S_d` occurs in some `v₁ ⊗ ⋯ ⊗ vₙ` with `n ≥ 1` and every `vᵢ ∈ G` (README 1.4,
+the set `S(G)`), expressed through right multiplication by generators. -/
+inductive Reach (G : Set ι) : ι → Prop
+  | gen {v : ι} : v ∈ G → Reach G v
+  | step {d v e : ι} : Reach G d → v ∈ G → N.N d v e ≠ 0 → Reach G e
+
 end FusionRules
 
-/-- **F-symbols** over a commutative ring `R` for fusion rules `N`: the matrices `F^{abc}_d` with
-two-sided inverses `F̄^{abc}_d`, satisfying the pentagon and the triangle exactly as pinned in
-`README.md`. The inverse is data because rows and columns are indexed by different types; it is
-unique, so two F-symbols with equal `F` are equal (README 0.1). -/
-structure FSymbols (R : Type v) [CommRing R] {ι : Type u} [Fintype ι] [DecidableEq ι]
+/-- **Pre-F-symbols** over a commutative ring `R` for fusion rules `N`: the matrices `F^{abc}_d`
+with two-sided inverses `F̄^{abc}_d`, satisfying the triangle as pinned in `README.md`, but not
+necessarily the pentagon. The model and its `MonoidalCategoryStruct` are built from these
+(README 1.2), which is what the generator reductions of README 1.4 need. The inverse is data
+because rows and columns are indexed by different types; it is unique, so two pre-F-symbols with
+equal `F` are equal (README 0.1). -/
+structure PreFSymbols (R : Type v) [CommRing R] {ι : Type u} [Fintype ι] [DecidableEq ι]
     (N : FusionRules ι) where
   /-- `F^{abc}_d`, rows `Left`, columns `Right`. -/
   F : ∀ a b c d : ι, Matrix (N.Left a b c d) (N.Right a b c d) R
@@ -73,17 +82,49 @@ structure FSymbols (R : Type v) [CommRing R] {ι : Type u} [Fintype ι] [Decidab
   Finv : ∀ a b c d : ι, Matrix (N.Right a b c d) (N.Left a b c d) R
   F_mul_Finv : ∀ a b c d, F a b c d * Finv a b c d = 1
   Finv_mul_F : ∀ a b c d, Finv a b c d * F a b c d = 1
-  /-- The pentagon: left side `α_{AB,C,D} ≫ α_{A,B,CD}`, right side
-  `(α_{A,B,C} ▷ D) ≫ α_{A,BC,D} ≫ (A ◁ α_{B,C,D})`. -/
-  pentagon : ∀ (A B C D E p q r s : ι) (i₁ : Fin (N.N A B p)) (i₂ : Fin (N.N p C q))
-    (i₃ : Fin (N.N q D E)) (k : Fin (N.N C D r)) (m : Fin (N.N B r s)) (n : Fin (N.N A s E)),
-    ∑ l : Fin (N.N p r E), F p C D E ⟨q, i₂, i₃⟩ ⟨r, k, l⟩ * F A B r E ⟨p, i₁, l⟩ ⟨s, m, n⟩ =
-      ∑ t : ι, ∑ x : Fin (N.N B C t), ∑ y : Fin (N.N A t q), ∑ z : Fin (N.N t D s),
-        F A B C q ⟨p, i₁, i₂⟩ ⟨t, x, y⟩ * F A t D E ⟨q, y, i₃⟩ ⟨s, z, n⟩ *
-          F B C D s ⟨t, x, z⟩ ⟨r, k, m⟩
   /-- The triangle: `F^{auc}_d[(a,0,j),(c,0,l)] = if j = l then 1 else 0`. -/
   triangle : ∀ (a c d : ι) (j l : Fin (N.N a c d)),
     F a N.unit c d ⟨a, N.unitRight a, j⟩ ⟨c, N.unitLeft c, l⟩ = if j = l then 1 else 0
+
+/-- The pentagon at the five outer indices `A B C D E`, for all values of the inner indices: left
+side `α_{AB,C,D} ≫ α_{A,B,CD}`, right side `(α_{A,B,C} ▷ D) ≫ α_{A,BC,D} ≫ (A ◁ α_{B,C,D})`. -/
+def PreFSymbols.PentagonAt {R : Type v} [CommRing R] {ι : Type u} [Fintype ι] [DecidableEq ι]
+    {N : FusionRules ι} (P : PreFSymbols R N) (A B C D E : ι) : Prop :=
+  ∀ (p q r s : ι) (i₁ : Fin (N.N A B p)) (i₂ : Fin (N.N p C q))
+    (i₃ : Fin (N.N q D E)) (k : Fin (N.N C D r)) (m : Fin (N.N B r s)) (n : Fin (N.N A s E)),
+    ∑ l : Fin (N.N p r E), P.F p C D E ⟨q, i₂, i₃⟩ ⟨r, k, l⟩ * P.F A B r E ⟨p, i₁, l⟩ ⟨s, m, n⟩ =
+      ∑ t : ι, ∑ x : Fin (N.N B C t), ∑ y : Fin (N.N A t q), ∑ z : Fin (N.N t D s),
+        P.F A B C q ⟨p, i₁, i₂⟩ ⟨t, x, y⟩ * P.F A t D E ⟨q, y, i₃⟩ ⟨s, z, n⟩ *
+          P.F B C D s ⟨t, x, z⟩ ⟨r, k, m⟩
+
+/-- **F-symbols** over a commutative ring `R` for fusion rules `N`: pre-F-symbols satisfying the
+pentagon exactly as pinned in `README.md`. -/
+structure FSymbols (R : Type v) [CommRing R] {ι : Type u} [Fintype ι] [DecidableEq ι]
+    (N : FusionRules ι) extends PreFSymbols R N where
+  /-- The pentagon at every choice of outer indices. -/
+  pentagon : ∀ A B C D E : ι, toPreFSymbols.PentagonAt A B C D E
+
+/-! ## Layer 1: generator reductions of the pentagon (README 1.4) -/
+
+section GeneratorReductions
+
+variable {R : Type v} [CommRing R] {ι : Type u} [Fintype ι] [DecidableEq ι] {N : FusionRules ι}
+
+/-- **Fourth-slot reduction.** If every simple object occurs in a word in `G`, the pentagons with
+a generator in the fourth slot imply all pentagons. (README 1.4 also covers the case where the unit
+does not occur in a word in `G`, under the extra hypothesis `F^{abu}_d = 1`, and the mirror
+first-slot version.) -/
+theorem PreFSymbols.pentagonAt_of_generators (P : PreFSymbols R N) (G : Set ι)
+    (hG : ∀ d, N.Reach G d) (h : ∀ a b c e, ∀ v ∈ G, P.PentagonAt a b c v e) :
+    ∀ A B C D E, P.PentagonAt A B C D E := sorry
+
+/-- `FSymbols.ofGenerators G`: F-symbols from pre-F-symbols and the fourth-slot pentagons. -/
+def FSymbols.ofGenerators (P : PreFSymbols R N) (G : Set ι) (hG : ∀ d, N.Reach G d)
+    (h : ∀ a b c e, ∀ v ∈ G, P.PentagonAt a b c v e) : FSymbols R N where
+  toPreFSymbols := P
+  pentagon := P.pentagonAt_of_generators G hG h
+
+end GeneratorReductions
 
 /-- **R-symbols** for F-symbols `P`: matrices `R^{ab}_c : Fin N_{ab}^c × Fin N_{ba}^c` with
 inverses, satisfying the two hexagons as pinned in `README.md`. -/

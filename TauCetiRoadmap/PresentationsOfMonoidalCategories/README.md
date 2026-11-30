@@ -52,9 +52,11 @@ and the category of matrices over a ring. Neither has a constructor from matrix 
 extract such data. The proposed Ocneanu rigidity roadmap is to use the F- and R-symbols, the model
 and the gauge action.
 
-Layer 0 defines the data. Layer 1 builds the model, and Layer 2 proves extraction and
-reconstruction. Layer 3 proves the classification. Layers 4 to 6 treat braidings, rigidity, and
-pivotal and spherical structures.
+Layer 0 defines the data. Layer 1 builds the model, and reduces the pentagon equation to the
+pentagons with a generating object in one slot, so that F-symbols computed for a large category
+can be verified from a small part of the equations. Layer 2 proves extraction and
+reconstruction. Layer 3 proves the classification. Layers 4 to 6 treat braidings, with the same
+reduction for the hexagons, rigidity, and pivotal and spherical structures.
 
 Suggested home: `TauCeti/CategoryTheory/Monoidal/FSymbols/`. Topic: `math.QA`.
 
@@ -139,10 +141,13 @@ Normalization: `φ^{ua→a}_0 = λ_a` and `φ^{au→a}_0 = ρ_a`, through a fixe
 ### 0.1 Fusion rules, F-symbols and R-symbols
 
 - `TauCeti.FusionRules ι`: `unit`, `N : ι → ι → ι → ℕ`, and the unit laws.
-- `TauCeti.FSymbols R N`: `F`, `Finv`, `F * Finv = 1`, `Finv * F = 1`, `pentagon`, `triangle`
+- `TauCeti.PreFSymbols R N`: `F`, `Finv`, `F * Finv = 1`, `Finv * F = 1`, `triangle`, and the
+  predicate `PreFSymbols.PentagonAt P A B C D E` stating the pentagon of the Conventions at the
+  five indices `A B C D E`, for all values of the other indices.
+- `TauCeti.FSymbols R N` extends `PreFSymbols R N` by `pentagon : ∀ A B C D E, PentagonAt ...`
   ([Kitaev] §E.1, eq. (177), p. 68, and Fig. 17a, p. 69, over `ℂ`; the ring version is the same
-  polynomial identities). API: `ext`, since inverses are unique, two `FSymbols` with equal `F` are
-  equal.
+  polynomial identities). API: `FSymbols.toPreFSymbols`, and `ext`: since inverses are unique, two
+  `FSymbols` (or `PreFSymbols`) with equal `F` are equal.
 - `TauCeti.RSymbols P`: `R`, `Rinv`, the inverse laws, and the two hexagons ([Kitaev] §E.3,
   eq. (207) and Fig. 20, pp. 80–81), again with `ext` on `R`.
 
@@ -227,9 +232,12 @@ grade-wise matrix construction is the same). *Needs:* 0.1; Mathlib `CategoryTheo
 
 ([Kitaev] §E.7.2, (259)–(261), p. 99, over `ℂ`.) Tensor product `(X ⊗ Y)_c = Σ a b, X_a × Y_b × Fin N_{ab}^c`. `(α_ X Y Z).inv` at grade `d` has
 entry `F^{abc}_d[(e,i,j),(f,k,l)]` from `(x, (y,z,k), l)` to `((x,y,i), z, j)`, and zero elsewhere;
-`.hom` is built from `Finv` in the same way. **Main theorem:** `MonoidalCategory (Model P)` via
+`.hom` is built from `Finv` in the same way. The model, its tensor product, associator and
+unitors, as a `MonoidalCategoryStruct`, together with functoriality of `⊗` and naturality of `α`,
+`λ` and `ρ`, are built for any `P : PreFSymbols R N`: none of them uses the pentagon. This is what
+1.4 needs. **Main theorem:** for `P : FSymbols R N`, `MonoidalCategory (Model P)` via
 `MonoidalCategory.ofTensorHom`, with `MonoidalPreadditive` and `MonoidalLinear R`. *Needs:* 1.1;
-Mathlib `MonoidalCategory.ofTensorHom`.
+Mathlib `MonoidalCategoryStruct`, `MonoidalCategory.ofTensorHom`.
 
 ### 1.3 Standard bases, base change and the Grothendieck ring
 
@@ -238,6 +246,61 @@ triangles, [EGNO] Prop. 2.2.4, p. 24). `FSymbols.map f` induces an additive mono
 `Model P ⥤ Model (P.map f)`. For nontrivial `R`, `SplitK0 (Model P)` is ring-isomorphic to
 `ι →₀ ℤ` with structure constants `N`; over the zero ring it is `0`. *Needs:* 1.2, 0.2; Tau Ceti
 `TauCeti.SplitK0`.
+
+### 1.4 Generator reductions of the pentagon
+
+The pentagons whose fourth (or first) object is a generator imply all the others. This is how a
+pentagon is discharged by computation for data such as the F-symbols of a quantum group category,
+where the full set of pentagon equations is too large to check. The statements and proofs are
+this roadmap's own. Mathlib derives no pentagon from other pentagons: its coherence results
+(`Monoidal/Free/Coherence.lean`, the `monoidal` tactic) assume a `MonoidalCategory`.
+
+- **Associahedron lemma.** Let `C` carry a `MonoidalCategoryStruct` with functorial `⊗` and
+  natural `α`: the hypotheses of `MonoidalCategory.ofTensorHom` other than `pentagon` and
+  `triangle`. No unit is involved. Write `Pent W X Y Z` for the equation of
+  `MonoidalCategory.pentagon` at `W X Y Z`.
+  - For objects `A B C D E`, the boundary of the associahedron `K₅` has nine faces. Six are
+    pentagon faces: `Pent A B C D ▷ E`, `A ◁ Pent B C D E`, `Pent (A ⊗ B) C D E`,
+    `Pent A (B ⊗ C) D E`, `Pent A B (C ⊗ D) E` and `Pent A B C (D ⊗ E)`.
+  - The other three faces commute by naturality of `α` and functoriality of `⊗`.
+  - Any one of the six follows from the other five, because every arrow in the diagram is an
+    isomorphism. For a whiskered face, the conclusion is the whiskered equation.
+- **The model.** For `P : PreFSymbols R N`, with the structure of 1.2:
+  - `Pent` at `simple a, simple b, simple c, simple d` is equivalent to
+    `PentagonAt P a b c d e` for every total `e`.
+  - `Pent X Y Z W` is equivalent to `Pent` at every quadruple of simples occurring in
+    `X, Y, Z, W`: both sides are additive in each argument. Multiplicities matter only through
+    being nonzero.
+- **Reduction.** For `G : Set ι`, let `S(G)` be the set of simples occurring in some
+  `v₁ ⊗ ⋯ ⊗ vₙ` with `n ≥ 1` and `vᵢ ∈ G`; equivalently, the least set containing `G` and
+  containing every `e` with `N_{dv}^e ≠ 0`, `d ∈ S(G)`, `v ∈ G`. Lean: `FusionRules.Reach G`.
+  - *Fourth slot:* if `PentagonAt P a b c v e` holds for all `a b c e` and `v ∈ G`, then
+    `PentagonAt P a b c d e` holds for all `d ∈ S(G)`. The proof is induction on the least such
+    `n`, through the face `Pent a b c (d ⊗ v)`.
+  - *First slot (mirror):* if `PentagonAt P v b c d e` holds for all `b c d e` and `v ∈ G`, then
+    it holds at `(a, b, c, d, e)` for all `a ∈ S(G)`, through the face `Pent (v ⊗ a) b c d`.
+  - Only the invertibility of `F` is used, not the triangle.
+- **Constructors.** `FSymbols.ofGenerators G` builds an `FSymbols` from a `PreFSymbols` and the
+  fourth-slot pentagons for `v ∈ G`, when `S(G) ∪ {u} = ι`. `FSymbols.ofGenerators'` does the
+  same from the first-slot pentagons.
+  - If `u ∉ S(G)`, they also take `F^{abu}_d = 1` (respectively `F^{ubc}_d = 1`), the identity
+    of the canonical identification of `Left a b u d` with `Right a b u d`, under which the
+    remaining pentagons hold identically.
+  - `u ∈ S(G)` whenever some `v ∈ G` has `N_{vv̄}^u ≠ 0` with `v̄ ∈ S(G)`, for instance when
+    `G` contains a self-dual object.
+
+*Needs:* 1.2; Mathlib `MonoidalCategoryStruct`, `MonoidalCategory.pentagon`.
+
+**Checks.**
+
+- Generators in slots 1 and 4 together do not suffice. The pentagons at `(v, b, c, w, e)` with
+  `v, w ∈ G` involve only blocks `F^{xyz}_t` with `x ∈ G` or `z ∈ G`. For `FDRep ℂ A₄` with
+  `G = {3}`, rescaling one block `F^{x 3 z}_3` with `x, z` one-dimensional keeps all of them and
+  breaks the pentagon.
+- For `FDRep ℂ A₄` with `G = {3}`, and for Yetter–Drinfeld modules over `S₃`, the fourth-slot and
+  first-slot sets each detect every corruption of `F` that breaks the pentagon. The corruptions
+  tried are a changed entry, a scaled or random block, and the gauge formula applied to the
+  blocks with one first leg only.
 
 ### Examples
 
@@ -249,8 +312,8 @@ triangles, [EGNO] Prop. 2.2.4, p. 24). `FSymbols.map f` induces an additive mono
 
 ### Dependencies
 
-Layer 0; Mathlib `CategoryTheory.Mat R`, `MonoidalCategory.ofTensorHom`, `HasFiniteBiproducts`;
-Tau Ceti `TauCeti.SplitK0`.
+Layer 0; Mathlib `CategoryTheory.Mat R`, `MonoidalCategoryStruct`, `MonoidalCategory.ofTensorHom`,
+`HasFiniteBiproducts`; Tau Ceti `TauCeti.SplitK0`.
 
 ## Layer 2: extraction and reconstruction
 
@@ -394,6 +457,36 @@ is braided, and `R^{au}_a = R^{ua}_a = 1` is derived. Lean: `existsUnique_rSymbo
 hold for braided `R`-linear equivalences with `(P, R)` in place of `P`; the kernel is again
 `{(id, ∂η)}`. *Needs:* 4.1, 3.3.
 
+### 4.4 Generator reductions of the hexagons
+
+The analogue of 1.4. The statements and proofs are this roadmap's own.
+
+- **Hexagon lemmas.** Take `C` a `MonoidalCategory` with a natural isomorphism `β`, carrying
+  the naturality fields of `BraidedCategory` but no hexagon. Write `HexF X A B` for
+  `hexagon_forward X A B` (braiding `X` past `A ⊗ B`) and `HexR A B Z` for
+  `hexagon_reverse A B Z` (braiding `A ⊗ B` past `Z`).
+  - Given `HexF X A B` and `HexF X B C`, `HexF X (A ⊗ B) C ↔ HexF X A (B ⊗ C)`.
+  - Given `HexR A B Z` and `HexR B C Z`, `HexR (A ⊗ B) C Z ↔ HexR A (B ⊗ C) Z`.
+- **The model.** For `P : FSymbols R N` and R-matrices with inverses (the data of `RSymbols P`
+  without the hexagons), the isomorphism `β` of 4.1 and its naturality are built without the
+  hexagons, and `HexF` and `HexR` on simples are the indexed hexagons of the Conventions.
+- **Consequence for data.** Take `S(G)` as in 1.4.
+  - If `hexagon_forward` holds at `(a, b, v)` for all `a b` and `v ∈ G`, then it holds at
+    `(a, b, c)` for `c ∈ S(G)`. The same holds with the generator in the second slot.
+  - If `hexagon_reverse` holds at `(v, b, c)` for all `b c` and `v ∈ G`, then it holds at
+    `(a, b, c)` for `a ∈ S(G)`. The same holds with the generator in the second slot.
+  - The indices `d` and `g` of the Conventions are always arbitrary.
+  - If `u ∉ S(G)`, the unit instances also need `R^{au}_a = R^{ua}_a = 1`.
+  - `RSymbols.ofGenerators G` packages this.
+
+*Needs:* 4.1, 1.4; Mathlib `BraidedCategory`.
+
+**Checks.**
+
+- For `FDRep ℂ A₄` (`G = {3}`) and Yetter–Drinfeld modules over `S₃`, each of the four reduced
+  hexagon sets detects every corruption of `R` that breaks a hexagon. The corruptions tried are a
+  changed entry, a scaled block and a random block.
+
 ### Examples
 
 - For `ι = ℤ/2` and `F = 1`, the two R-symbols `R^{11}_0 = ±1` give the symmetric categories of
@@ -404,7 +497,7 @@ hold for braided `R`-linear equivalences with `(P, R)` in place of `P`; the kern
 
 ### Dependencies
 
-Layers 1 and 3; 4.2 also needs Layer 2; Mathlib `BraidedCategory`.
+Layers 1 and 3; 4.2 also needs Layer 2; 4.4 needs 1.4; Mathlib `BraidedCategory`.
 
 ## Layer 5: rigidity
 
