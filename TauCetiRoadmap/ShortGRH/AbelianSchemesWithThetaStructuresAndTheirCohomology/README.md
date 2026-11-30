@@ -1657,7 +1657,7 @@ for an ideal `I` of `𝓞_E` with `N(I) > (2|n|)^{[E:ℚ]}`, then `y = 1`.
 **In standard terms.** Coset functions map `𝓗(𝔑)` onto the double-coset ring of the Hecke pair `(GU⁺, K(𝔑))`,
 compatibly with the actions on `K(𝔑)`-invariants (10.5); so (a) says that `τ_{w,j}` has an image in that ring, and (b)
 describes the action of that image on `K(𝔑)`-invariants. If `x·K(𝔑)·x^{−1}` is neat in the sense of PELModuli §M2.2
-for a signed frame `(x, ℓ)`, then `𝔑` is neat (10.6).
+for a signed frame `(x, ℓ)` with `ℓ` a reflection, then `𝔑` is neat (10.6).
 
 *Needs:* 3.1; AdelicUnitaryGroupsAndAlgebraicModularForms §3.1 (the Hecke operators `T_{w,j}`);
 WeilRepresentationsOnBanachSpacesOfData §9.1 (single cosets indexed by subspaces).
@@ -2406,23 +2406,24 @@ An element of `𝓗(𝔑)` records a representative in the group ring, which no 
 *Origin:* particular to this roadmap: the comparison of the neatness of 8.1 with neatness in the sense of PELModuli
 §M2.2, stated with its argument after 8.1.
 
-*Proof route:* let `y ∈ GL_n(E)` with `x^{−1}yx ∈ K(𝔑)` fix `ℓ`, for a signed frame `(x, ℓ)` for `β`. By 8.1 (c), with
-`c = 1`, `yᴴβy = β` and every conjugate of every eigenvalue of `y` has absolute value `1`; the eigenvalues are
-algebraic integers, as `x^{−1}yx ∈ GL_n(Ô)`, hence roots of unity (an algebraic integer all of whose conjugates have
-absolute value `1` is a root of unity). In `G_β`, the element `y = x·(x^{−1}yx)·x^{−1}` of `x·K(𝔑)·x^{−1}` has
-multiplier `1`, and the eigenvalues of its component at each prime `p` on `L_x ⊗ ℚ_p` are the images of these roots of
-unity, so they lie in the common torsion of §M2.2 and are `1`. Then `y` is unipotent and unitary for the definite form
-`Φ_w(β)`, `w ≠ v₀`, hence `y = 1`. The eigenvalues and multipliers of the elements of `x·K(𝔑)·x^{−1}` are those of the
-elements of `K(𝔑)`, whatever the signed frame.
+*Proof route:* let `y ∈ GL_n(E)` with `k = x′^{−1}yx′ ∈ K(𝔑)` fix `ℓ′`, for any signed frame `(x′, ℓ′)` for a matrix
+`β′`, with `ℓ′` not necessarily a reflection. By 8.1 (c), with `c = 1`, `yᴴβ′y = β′` and every conjugate of every
+eigenvalue of `y` has absolute value `1`; the eigenvalues are algebraic integers, as `k ∈ GL_n(Ô)`, hence roots of unity
+(an algebraic integer all of whose conjugates have absolute value `1` is a root of unity). In `G_β`, the element
+`xkx^{−1}` of `x·K(𝔑)·x^{−1}` has multiplier `1`, as `kᴴk = 1`, and the eigenvalues of its component at each prime `p`
+on `L_x ⊗ ℚ_p` are those of `k_p`, which is conjugate to `y` in `GL_n(E ⊗ ℚ_p)`: the images of these roots of unity, so
+they lie in the common torsion of §M2.2 and are `1`. Then `y` is unipotent and unitary for the definite form `Φ_w(β′)`,
+`w ≠ v₀`, hence `y = 1`. The eigenvalues and multipliers of the elements of `x·K(𝔑)·x^{−1}` are those of the elements
+of `K(𝔑)`, whatever the signed frame `(x, ℓ)` with `ℓ` a reflection.
 
-Let `𝔑 ≠ 0`, `(x, ℓ)` a signed frame for `β`, and `G_β`, `L_x` the similitude group and lattice of 10.1. Whether the
-open compact subgroup `x·K(𝔑)·x^{−1}` of `G_β(𝔸_f)` is neat in the sense of PELModuli §M2.2, with no excluded primes
-and for the faithful representation on `L_x ⊗ Ẑ` and the multiplier, does not depend on the signed frame; if it is,
-then `𝔑` is neat in the sense of 8.1.
+Let `𝔑 ≠ 0`, `(x, ℓ)` a signed frame for `β` with `ℓ` a reflection, and `G_β`, `L_x` the similitude group and lattice
+of 10.1. Whether the open compact subgroup `x·K(𝔑)·x^{−1}` of `G_β(𝔸_f)` is neat in the sense of PELModuli §M2.2, with
+no excluded primes and for the faithful representation on `L_x ⊗ Ẑ` and the multiplier, does not depend on the signed
+frame; if it is, then `𝔑` is neat in the sense of 8.1.
 
-Neatness in the sense of 8.1 constrains only the elements of `GL_n(E)` that fix a reflection and are conjugate into
-`K(𝔑)` by a frame, that is the automorphisms of moduli points (10.2), and not all elements of `K(𝔑)`; the converse
-implication is not asserted.
+Neatness in the sense of 8.1 constrains only the automorphisms of signed frames at level `K(𝔑)`, the `y ∈ GL_n(E)`
+with `x^{−1}yx ∈ K(𝔑)` that fix `ℓ` for a signed frame `(x, ℓ)`, among them the automorphisms of moduli points (10.2),
+and not all elements of `K(𝔑)`; the converse implication is not asserted.
 
 *Needs:* 8.1, 10.1; PELModuli §M2.2 (Neat open compact subgroups).
 
