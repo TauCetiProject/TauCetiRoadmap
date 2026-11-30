@@ -231,10 +231,15 @@ the range.
   `Part`, `p.` or `pp.` (`Theorem 2.1`, `Lemmas 3.12–3.13`); and a reference right
   after its source: a key in capitals (`AMFSW §§4.1–4.3`, `PAI Layer 2`,
   `CS:Layer 1`, `L 1.1`), an author (`Lee I §§2.2–2.3`, `Hiai, §4.1`,
-  `Kervaire–Milnor §4, p. 510, and §§5–6`, `Foundations 4.3`) or a source by name
-  (`the source paper §1.4`). A word that opens a sentence (`Uses 8.1`,
-  `For §2.1a`), a word with a colon (`Internal: 3.1`) and an id of a list
-  (`Layer B, §A.1`) are no source.
+  `Kervaire–Milnor §4, p. 510, and §§5–6`) or a source by name (`the source
+  paper §1.4`). An author is a name, never an ordinary English word: a verb, a
+  function word or an adverb, a noun that heads a dependency or names a kind of
+  unit, the last word of a title (`Requires §8.1`, `Uses 8.1`, `By §8.1`,
+  `Results of §8.1`, `Targets 2.1–2.2`; the list is data in the script, drawn
+  from the statements of the repository) is none, nor is a word that glosses
+  the id before it (`§1.4 Poisson, §1.6`), a word with a colon (`Internal: 3.1`)
+  or an id of a list (`Layer B, §A.1`). Where the word stands in its sentence
+  decides nothing (`Kato §12.10 gives …` is a source).
 
 A name the reader did not read is an error of its own kind: the check, and
 `--fix` after writing the files, exit non-zero and name the line; `--stats`
@@ -248,9 +253,9 @@ What neither check sees:
   is Alpha's 8.1 where Alpha has one, though the README may mean its own);
 - a cue the reader applies where a human would not (`cannot be stated without
   Layer 8`): a reference set aside counts as read;
-- a section of the README's own roadmap right after a capitalised word that
-  opens no sentence (`Requires §8.1`, `Especially 8.1`): the word is taken for
-  an author;
+- a section of the README's own roadmap right after a capitalised word that is
+  a name and no ordinary word, where no source is meant (`Kummer 8.1`): the
+  word is taken for an author;
 - an id without a sign, a dot or a letter outside a list (`Layers 3 of the
   proof, 8`), a lettered id with no sign of its own after a phrase, an id in a
   parenthesis inside a parenthesis.
@@ -258,9 +263,9 @@ What neither check sees:
 The net does report, as the README's own, an id that continues a citation past
 a phrase (`Name §2.1, decomposition groups, and §4.1`), a list of a roadmap that
 has no such unit (`Name §5.2, and §§4.3`), a reference after a paper's number
-and `and` (`HNR Theorem 2.1 and §5`), and one after a roadmap named in words
-with other letters (`Néron models §5.4`): write the name again, or a sign on
-every id. The reader does not read `to` or `through` as a range: statements in the repository write ranges so, and reading
+and `and` (`HNR Theorem 2.1 and §5`), one after a roadmap named in words with
+other letters (`Néron models §5.4`), and one after a roadmap abbreviated by an
+ordinary word (`Foundations 4.3`): write the name again, or a sign on every id. The reader does not read `to` or `through` as a range: statements in the repository write ranges so, and reading
 them would change what those statements need. The net does read them, so such
 a range under a cue (`no Layers 3 to 9 input`) is reported for an excluded layer
 inside it. An `exclude_layers` title that matches no layer heading excludes

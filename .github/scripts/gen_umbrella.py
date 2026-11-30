@@ -2204,7 +2204,8 @@ def net_owner_after(t: str, end: int, names: list[tuple[int, int, str]], plural:
 
 
 NET_LIST_WORDS = frozenset(("and", "or", "layer", "layers", "section", "sections", "s", "part", "parts", "step",
-                            "steps", "stage", "stages", "target", "targets"))
+                            "steps", "stage", "stages", "target", "targets", "lane", "lanes", "milestone",
+                            "milestones"))
 
 
 _LOWER = r"(?:(?![A-ZÀ-ÞĀ-Ž])[^\W\d_])"
@@ -2212,6 +2213,34 @@ _LOWER = r"(?:(?![A-ZÀ-ÞĀ-Ž])[^\W\d_])"
 NET_SOURCE_GAP = re.compile(r"(?:[ \t\n]*,?[ \t\n]*(?:pp?\.[ \t]*\d+(?:[–-]\d+)?|\([^()\n]*\)))*[ \t\n]*[,;]?[ \t\n]*"
                             r"(?:(?:and|or)[ \t\n]+)?")
 NET_IN_LIST = re.compile(r"(?:§§?|\b(?i:layers?|sections?))[ \t]*(?:[\w.]+[ \t]*(?:,|–|—|-|\band\b|\bor\b|&)[ \t]*)*$")
+# The capitalised words that stand right before a reference in the statements of the repository and are
+# ordinary English, not a name or a key: verbs, function words and adverbs, nouns that head a dependency or
+# name a kind of unit, words of a title. None makes a source of the reference after it (`net_attributed`).
+NET_ORDINARY_WORDS = frozenset((
+    # verbs
+    "Requires", "Require", "Uses", "Use", "Using", "Needs", "Need", "Assumes", "Assume", "Applies", "Apply",
+    "Follows", "Follow", "See", "Compare", "Recall", "Combine", "Take", "Build", "Construct", "Consume", "Prove",
+    "Put", "Depends", "Given", "Note", "Cf", "Implies", "Gives", "Yields",
+    # prepositions, conjunctions, determiners, adverbs
+    "By", "From", "Via", "With", "Within", "In", "On", "For", "As", "To", "And", "Or", "Nor", "The", "This",
+    "These", "Those", "Both", "Each", "Every", "All", "Any", "Only", "Also", "Then", "Thus", "Hence", "Here",
+    "Its", "After", "Before", "No", "Not", "Neither", "Especially", "Everything", "Earlier", "Later",
+    # nouns that head a dependency, or name a kind of unit
+    "Results", "Result", "Items", "Item", "Proof", "Statement", "Statements", "Input", "Inputs", "Output",
+    "Outputs", "Prerequisites", "Prerequisite", "Dependencies", "Dependency", "Definitions", "Internal",
+    "Route", "Conventions", "Notation", "Facts", "Application", "Construction", "Checks", "Caveat",
+    "Part", "Parts", "Step", "Steps", "Stage", "Stages", "Target", "Targets", "Section", "Sections", "Layer",
+    "Layers", "Lane", "Lanes", "Milestone", "Milestones",
+    # other common words met there (the last word of a title, an adjective, a letter, a symbol)
+    "Basic", "Bound", "Introduction", "Project", "Generic", "Pair", "Fragment", "Decomposition", "Formation",
+    "Forms", "Cyclic", "Directed", "Abelianization", "Submonoid", "Matrix", "Characters", "Curves", "Knots",
+    "Groups", "Fields", "Theory", "Topology", "Arithmetic", "Condensed", "Cotangent", "Completed", "Tableaux",
+    "Affiliation", "English", "Russian", "Gamma", "Beta", "Foundations", "Asymptotic", "Nonparametric",
+    "Lp", "Wkp", "Fin", "AΩ", "M₂", "H¹", "E₅", "Holor",
+))
+NET_ABBREVIATIONS = frozenset(("Ch", "Chs", "Lem", "Lems", "Prop", "Thm", "Cor", "Def", "Rem", "Ex", "Sect", "Fig",
+                               "Eq", "Vol", "Pt"))
+NET_AFTER_ID = re.compile(r"(?<![\w.])(?:§§?[ \t]?)?(?=[\w.]*\d)[0-9A-Z](?:[\w.]*\w)?[)\]]?[ \t]+$")
 # a source written right before a reference, which makes it that source's, not a roadmap's: a key in capitals
 # (`AMFSW §§4.1–4.3`, `PAI Layer 2`, `GS0 §0.32`), an author (`Lee I §§2.2–2.3`, `Banerjee 2018 §4`, `Hiai, §4.1`,
 # `Kervaire–Milnor §4`, `Rubin Chapter V §2`) or a source by name (`the source paper §1.4`)
@@ -2229,15 +2258,21 @@ def net_attributed(t: str, lead: int, kind: str, names) -> bool:
     before `Layer` a key of two capitals or more, with nothing between but a colon (`CS:Layer 1`); before a
     bare id a key or an author, with nothing between or an opening parenthesis (`L 1.1`, `Foundations 4.3`,
     `Kedlaya, (1.2.4.1)`). Not a roadmap's name, a word that opens a sentence (`Uses 8.1`, `For §2.1a`), a
-    word with a colon (`Internal: 3.1`), a keyword of a unit (`Targets 2.1–2.2`), a single letter after a
-    comma (`K, §6.5`), nor an id of a list (`Layer B, §A.1`)."""
+    word with a colon (`Internal: 3.1`), an ordinary English word (`NET_ORDINARY_WORDS`: `Requires §8.1`,
+    `Results of §8.1`, `Targets 2.1–2.2`), a word that glosses the id before it (`§1.4 Poisson, §1.6`), a
+    single letter after a comma (`K, §6.5`), nor an id of a list (`Layer B, §A.1`). A position at the start
+    of a sentence decides nothing (`Kato §12.10 gives …` is a source)."""
     m = NET_BY_WHOM.search(t, max(0, lead - 60), lead)
     if not m or m.end() != lead:
         return False
     word = m.group("key") or m.group("who") or m.group("src")
-    if word in names or word in SENTENCE_OPENERS or word.lower() in ("a", "i") or \
-            re.fullmatch(r"(?:part|step|stage|target|section|layer)s?", word, re.I):
-        return False                                  # `Targets 2.1–2.2`: the README's own units
+    if word.endswith(".") and word[:-1] not in NET_ABBREVIATIONS:
+        return False                                  # `… Arzelà–Ascoli. Layer 3`: the end of a sentence
+    if word in names or word.rstrip(".") in SENTENCE_OPENERS or word.rstrip(".") in NET_ORDINARY_WORDS or \
+            word.lower() in ("a", "i"):
+        return False                                  # `Requires §8.1`, `Targets 2.1–2.2`: no source
+    if NET_AFTER_ID.search(t, max(0, m.start() - 40), m.start()):
+        return False                                  # `§1.4 Poisson, §1.6 Gamma`: a gloss of the id before
     if not m.group("colon") and NET_IN_LIST.search(t, max(0, m.start() - 80), m.start()):
         return False                                  # an id of a list (`Layer B, §A.1`), no source
     sign = "§" if t.startswith("§", lead) else "bare" if kind == "bare" else "layer"

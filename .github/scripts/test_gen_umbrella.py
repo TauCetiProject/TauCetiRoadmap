@@ -949,10 +949,17 @@ NET_OCCURRENCES = [
     ("local", "B.1. (Deligne, Theorem 8.1, p. 61.)", None), ("local", "B.1 (Skinner §8.1, p. 15).", None),
     ("local", "B.1; Kato §8.1.", None), ("local", "B.1; Lee I §§8.1–8.2 and 9.", None),
     ("local", "B.1; AMFSW §§8.1–8.2.", None), ("local", "B.1; PAI Layer 8.", None),
-    ("local", "B.1; Foundations 8.1, 8.2.", None), ("local", "B.1 (Kedlaya, (8.1)).", None),
+    ("local", "B.1 (Kedlaya, (8.1)).", None),
     ("local", "B.1; Lemmas 8.1 and 8.2 of [HB].", None), ("local", "B.1; Banerjee 2018 §8.", None),
-    # ... but a word that opens a sentence, or a list member, is no source
-    ("local", "Uses 8.1.", "8"), ("local", "B.1; Layer B, §8.1.", "8"),
+    ("local", "B.1; Kato §8.1.", None), ("local", "B.1. Kato §8.1 gives the bound.", None),
+    ("local", "B.1 (Dasgupta–Gupta, Theorem 8.1, p. 61).", None),
+    # ... but an ordinary English word (a verb, a function word, a noun that heads a dependency), a word that
+    # glosses the id before it, or a list member, is no source
+    ("local", "Uses 8.1.", "8"), ("local", "Requires §8.1.", "8"), ("local", "See §8.1 and §9.1.", "8"),
+    ("local", "By §8.1, the bound holds.", "8"), ("local", "Requires Layer 8.", "8"),
+    ("local", "Everything in Layer 8.", "8"), ("local", "Results of §8.1.", "8"),
+    ("other", "FamRoute: Requires §8.1.", "8"), ("local", "B.1; §3.1 Poisson, §8.1 Gamma.", "8"),
+    ("local", "B.1; Layer B, §8.1.", "8"), ("local", "B.1; Foundations 8.1, 8.2.", "8"),
     # an explicit `of Name` keeps the id that roadmap's, which the reader reports as unresolved where it has none
     ("local", "§10.1 of Alpha.", None),
 ]
