@@ -586,7 +586,7 @@ sections of this layer; their routes rest on the sections they name.
 ### 4.1 The classical zero-free region and the region of 1.4
 
 *Origin:* this roadmap's own formulation: the implication from the classical zero-free region of Dirichlet L-functions
-(Montgomery and Vaughan, *Multiplicative Number Theory I* (2007), chapter 11), with the bound for the logarithmic
+(Montgomery and Vaughan, *Multiplicative Number Theory I* (2007), Theorem 11.3), with the bound for the logarithmic
 derivative that the local expansion of `L′/L` gives inside it, to 1.4.
 
 *Proof route:* (a) Let `ψ` modulo `q′ ∣ q` be the primitive character inducing `χ`. Off `Re s = 0`,
@@ -660,28 +660,28 @@ bounds right of the curve); Mathlib `DirichletCharacter.LFunction_changeLevel`.
 *Multiplicative Number Theory I* (2007), Corollary 11.19) that [ShortProof] obtains instead from 2.1 with 1.4 (c), and
 from 2.2 (a), (b).
 
-*Proof route:* (a) Put `𝓔_q(t) = Σ_{n≤t} λ_q(n) − t/φ(q)`, as in OneSidedPrimeSumBoundsAndAdmissibleData §0.1. For
-`n ≡ 1 (mod q)` prime to `d`, `χ_K(n) = (b/d)` with `b ≡ n (mod d)`; by the Chinese remainder theorem the conditions
-`n ≡ 1 (mod q)`, `n ≡ b (mod d)`, `1 ≤ b < d`, define classes `a_b` modulo `qd` prime to `qd`, so
-`Σ_{n≤t} λ_q(n) = ψ(t; 1, q) − Σ_{1≤b<d} (b/d)·ψ(t; a_b, qd)`. The `ψ` form of AnalyticNumberTheoryPartI §0.32 (its
-signature `siegel_walfisz`), at the fixed moduli `q` and `qd`, gives, for the Chebyshev function
-`ψ(t; a, r) = Σ_{n≤t, n≡a (mod r)} Λ(n)`, `ψ(t; a, r) = t/φ(r) + O_A(t(log t)^{−A})` for every `A`, and
-`Σ_{1≤b<d} (b/d) = 0`; hence `𝓔_q(t) = O_A(t(log t)^{−A})`. By the method of OneSidedPrimeSumBoundsAndAdmissibleData
-§0.1, `R_q(y) = ∫₁^y 𝓔_q(t)t^{−2} dt − c_q`. On `Re s > 1`, partial summation and the Dirichlet series of `λ_q` in
-§0.2 there give `G_q(s) = s∫₁^∞ 𝓔_q(t)t^{−s−1} dt`; for `A > 1` the integral converges absolutely at `s = 1`, `G_q` is
-continuous at `1`, and so `c_q = Re G_q(1) = ∫₁^∞ 𝓔_q(t)t^{−2} dt`. Hence
-`R_q(y) = −∫_y^∞ 𝓔_q(t)t^{−2} dt = O((log y)^{1−A})`. (b) Let `1 ≤ n ≤ W^A` and `W ≤ U ≤ W^A`. At `x = e^U` and at
+*Proof route:* (a) The classes `a_b` exist and are prime to `qd` by the Chinese remainder theorem, as `d ∤ q` and
+`d ∤ b`. The `ψ` form of AnalyticNumberTheoryPartI §0.32 (its signature `siegel_walfisz`), at the fixed moduli `q` and
+`qd`, gives `ψ(t; a, r) = t/φ(r) + O_A(t(log t)^{−A})` for every `A` and every class `a` prime to `r`, and
+`Σ_{1≤b<d} (b/d) = 0`; hence `|𝓔_q(t)| ≤ C·t(log t)^{−A}` for all large `t`, and for every `t ≥ 2` once `C` is
+enlarged, `𝓔_q` being bounded on bounded intervals. For `A > 1` and `y > 1`,
+`∫_y^∞ t(log t)^{−A}·t^{−2} dt = (log y)^{1−A}/(A − 1)`. (b) Let `1 ≤ n ≤ W^A` and `W ≤ U ≤ W^A`. At `x = e^U` and at
 `x = e^{U+W}`, `n ≤ (log x)^A`, so the prime-count form of AnalyticNumberTheoryPartI §0.32 (its signature
 `siegel_walfisz_primeCount`), with range exponent `A` and error exponent `A + 2`, gives
 `π(e^{U+W}; 1, n) − π(e^U; 1, n) = (Li(e^{U+W}) − Li(e^U))/φ(n) + O(e^{U+W}U^{−A−2})`. For `W ≥ 1` the main term is at
 least `e^{U+W}/(2(U + W)n) ≥ e^{U+W}/(4U^{A+1})`, which exceeds the error once `U` is large; so some prime
 `p ≡ 1 (mod n)` has `U < log p ≤ U + W`.
 
-(a) *The remainders `R_q`.* Let `q ≥ 1`, let `d` be an odd prime not dividing `q`, and let `λ_q`, `G_q`, `c_q` and
-`R_q = R_q^{(d)}` be as in OneSidedPrimeSumBoundsAndAdmissibleData §0.1. The Siegel–Walfisz theorem,
-AnalyticNumberTheoryPartI §0.32, at the moduli `q` and `qd`, implies: for every `B > 0`, `|R_q(y)| ≤ (log y)^{−B}` for
-all large `y`. This is the prime number theorem for `R_q` that [ShortProof] draws from 2.1 and 1.4 (c), and that
-OneSidedPrimeSumBoundsAndAdmissibleData §6.2 uses at `q = q₀` and `q = 1`.
+(a) *The twisted prime sum behind the remainders `R_q`.* Let `q ≥ 1` and let `d` be an odd prime not dividing `q`.
+For `1 ≤ b < d` let `a_b` be the class modulo `qd` with `a_b ≡ 1 (mod q)` and `a_b ≡ b (mod d)`. For real `t ≥ 2` let
+`ψ(t; a, r) = Σ_{n≤t, n≡a (mod r)} Λ(n)` and `𝓔_q(t) = ψ(t; 1, q) − Σ_{1≤b<d} (b/d)·ψ(t; a_b, qd) − t/φ(q)`. The
+Siegel–Walfisz theorem, AnalyticNumberTheoryPartI §0.32, at the moduli `q` and `qd`, implies: for every `A > 0` there
+is `C`, depending on `A`, `q` and `d`, with `|𝓔_q(t)| ≤ C·t(log t)^{−A}` for every `t ≥ 2`; hence, for `A > 1`,
+`∫_y^∞ |𝓔_q(t)|t^{−2} dt ≤ C(log y)^{1−A}/(A − 1)` for every `y ≥ 2`. For the sequence `λ_q` of
+OneSidedPrimeSumBoundsAndAdmissibleData §0.1, `𝓔_q(t) = Σ_{n≤t} λ_q(n) − t/φ(q)`; partial summation, with the
+constant `c_q` fixed by the Dirichlet series of `λ_q`, turns this bound into the prime number theorem
+`|R_q(y)| ≤ (log y)^{−B}`, for every `B > 0` and all large `y`, for the remainders `R_q = R_q^{(d)}` of that section,
+which [ShortProof] draws from 2.1 and 1.4 (c). That step is made in that roadmap's §6.2, at `q = q₀` and `q = 1`.
 
 (b) *Primes in windows.* AnalyticNumberTheoryPartI §0.32 implies: for every natural number `A` and all large real `W`,
 depending on `A` only, for every integer `n` with `1 ≤ n ≤ W^A` and every real `U` with `W ≤ U ≤ W^A`, there is a
@@ -704,10 +704,7 @@ prime number theorem in arithmetic progressions with an error term. AnalyticNumb
 for effective constants and thresholds, which it obtains from the exclusion of Landau–Siegel zeros
 (AnalyticNumberTheoryPartI §0.34); (a) and (b) do not use that effectivity and do not depend on that exclusion.
 
-*Needs:* 2.1, 2.2; AnalyticNumberTheoryPartI §0.32 (Siegel–Walfisz theorem), §0.18 (Effective character prime-number
-estimate); AnalyticNumberTheoryPartIII §12.1 (The Hardy–Landau Tauberian theorem);
-OneSidedPrimeSumBoundsAndAdmissibleData §0.1 (The remainders `R_q`), §0.2 (The one-sided criterion), for `λ_q`, `G_q`,
-`c_q` and the Dirichlet series of `λ_q`; Mathlib `legendreSym`.
+*Needs:* 2.1, 2.2; AnalyticNumberTheoryPartI §0.32 (Siegel–Walfisz theorem); Mathlib `legendreSym`.
 
 ### 4.3 Zero-density estimates and the count for quadratic twists
 
@@ -758,9 +755,7 @@ multiplicity and so bounds `ν`.
 
 *Needs:* 3.5; AnalyticNumberTheoryPartI §1.7 (Selberg zero-density input); ClassicalArithmeticCompletion §1.5 (The
 Legendre character modulo an odd prime is primitive), §1.6 (The product of primitive characters of coprime levels is
-primitive); ExplicitZetaBounds §8.4 (Log-free densities for Dirichlet L-functions); QuadraticTwistSelectionOverPrimes
-§2.7c (Twist selection); AnalyticNumberTheoryPartII §5.29 (Quadratic large sieve and primitive real-character moment);
-Mathlib `ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div`,
+primitive); Mathlib `ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div`,
 `DirichletCharacter.LFunction_ne_zero_of_one_le_re`, `DirichletCharacter.LFunction_changeLevel`.
 
 ### 4.4 Convexity, the functional equation and the theta transformation
@@ -768,8 +763,8 @@ Mathlib `ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div`,
 *Origin:* this roadmap's own formulation: 1.3 (b), (c) with other powers of `l`, 1.2 and 3.2 (a) as consequences of
 the convexity bound, of the functional equation of primitive Dirichlet L-functions (Montgomery and Vaughan,
 *Multiplicative Number Theory I* (2007), Corollaries 10.3 and 10.8) and of the transformation formula of the theta
-series of a primitive character (Davenport, *Multiplicative Number Theory*; Montgomery and Vaughan, chapter 10), read
-for imprimitive characters through the deleted Euler factors.
+series of a primitive character (Davenport, *Multiplicative Number Theory*, 2nd edition (1980), chapter 9; Montgomery
+and Vaughan, §10.1), read for imprimitive characters through the deleted Euler factors.
 
 *Proof route:* (a) Let `ψ` modulo `q′` be the primitive character inducing `χ`; then `ψ̄` induces `χ̄`, and the
 deleted Euler factors of both vanish only on `Re s = 0` (Mathlib `DirichletCharacter.LFunction_changeLevel`). For
@@ -904,7 +899,8 @@ On Tau Ceti's main branch, later than the revision pinned here:
   `72fead102f663d5c7a407964a13dc0cf9d977207`; this roadmap covers `src/Lib/Analytic` (whose files `Landau` and
   `PolyaVinogradov` prove results that it takes from other roadmaps) and the definitions `New.entireL` and
   `New.quadTwist` in `src/Lib/General/NumberTheory/ImaginaryQuadraticField`.
-- Davenport, *Multiplicative Number Theory*.
+- H. Davenport, *Multiplicative Number Theory*, 2nd edition, revised by H. L. Montgomery, Graduate Texts in
+  Mathematics 74, Springer (1980).
 - D. R. Heath-Brown, *A mean value estimate for real character sums*, Acta Arith. 72 (1995).
 - M. Jutila, *On mean values of Dirichlet polynomials with real characters*, Acta Arith. 27 (1975).
 - H. L. Montgomery, R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory* (2007).
