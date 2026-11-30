@@ -58,7 +58,8 @@ theorem image_omegaLimit_eq_of_eventually_mem [T2Space X] (φ : Flow τ X) (f : 
 
 /-- 1.2 Connectedness: if the filter has a basis of preconnected sets of times, the limit set of
 an eventually compact trajectory is connected. -/
-theorem _root_.Flow.isConnected_omegaLimit_of_hasBasis [T2Space X] (φ : Flow τ X) (f : Filter τ) [f.NeBot]
+theorem _root_.Flow.isConnected_omegaLimit_of_hasBasis [T2Space X] (φ : Flow τ X)
+    (f : Filter τ) [f.NeBot]
     (x : X) {K : Set X} (hK : IsCompact K) (hx : ∀ᶠ t in f, φ t x ∈ K) {ι : Type*}
     {p : ι → Prop} {s : ι → Set τ} (hf : f.HasBasis p s)
     (hs : ∀ i, p i → IsPreconnected (s i)) : IsConnected (omegaLimit f φ {x}) := sorry
@@ -79,7 +80,8 @@ theorem _root_.Flow.omegaLimit_isCompact_isConnected (φ : Flow (AddSubmonoid.no
       ∀ t, φ t '' omegaLimit atTop φ {x} = omegaLimit atTop φ {x} := sorry
 
 /-- 1.3 The flow on a compact set that a semiflow maps onto itself injectively. -/
-theorem _root_.Flow.existsUnique_flow_restrictNonneg_eq (φ : Flow (AddSubmonoid.nonneg ℝ) X) {A : Set X}
+theorem _root_.Flow.existsUnique_flow_restrictNonneg_eq (φ : Flow (AddSubmonoid.nonneg ℝ) X)
+    {A : Set X}
     (hA : IsCompact A) (honto : ∀ t, φ t '' A = A) (hinj : ∀ t, InjOn (φ t) A) :
     ∃! ψ : Flow ℝ A, ∀ (t : AddSubmonoid.nonneg ℝ) (a : A), (ψ t a : X) = φ t a := sorry
 
@@ -118,7 +120,8 @@ variable {X : Type*} [UniformSpace X]
 /-- 2.2 The ω-limit set of a point of a semiflow on a Hausdorff uniform space whose forward
 orbit lies in a compact set is internally chain transitive. -/
 theorem _root_.Flow.isInternallyChainTransitive_omegaLimit [T2Space X]
-    (φ : Flow (AddSubmonoid.nonneg ℝ) X) (x : X) {K : Set X} (hK : IsCompact K) (hx : ∀ t, φ t x ∈ K) :
+    (φ : Flow (AddSubmonoid.nonneg ℝ) X) (x : X) {K : Set X} (hK : IsCompact K)
+    (hx : ∀ t, φ t x ∈ K) :
     IsInternallyChainTransitive φ (omegaLimit atTop φ {x}) := sorry
 
 /-- 2.2 The same for the iterates of a continuous map. -/
