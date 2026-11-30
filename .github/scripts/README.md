@@ -102,7 +102,11 @@ roadmaps' READMEs:
   `Name Layers 3 and 5`, `Name A5.3`; a name may also be written
   `` `Name` `` or `TauCetiRoadmap.Name`, or in words right before a sign,
   `L-functions Layer 3` for `LFunctions Layer 3`, case, spaces and hyphens
-  ignored). A section without such a line needs
+  ignored). A layer id may be lettered (`Layer A`, `Layer PD`) wherever it may
+  be numeric, at any place of a list or a range (`Name Layers B and 8`,
+  `Name Layers A–C`); a range with a lettered end is the layer headings of one
+  level from one end to the other, in README order. No unit carries a lettered
+  id, so a reference to one needs nothing. A section without such a line needs
   what the `### Dependencies` subsection of its layer cites. Nothing else in a
   README (statements, checks, examples, remarks) creates a dependency. Within
   those statements a reference creates no need when a negation governs it
@@ -145,12 +149,10 @@ roadmaps' READMEs:
   the lines of its text outside those layers name. A unit of the goal whose
   statement of dependency names a unit of an excluded layer is an error: the
   check fails, and so does `--fix`, which writes the files without that need;
-  both, and `--stats`, name the unit and the reference. A lettered layer id
-  names no unit, so a statement of dependency that names a layer by one,
-  `Layer A` in its own roadmap or `Name Layer A` (also in a list or a range,
-  `Name Layers A–C`), creates no need; when that layer is excluded, it is the
-  same error, unless a negation or a consumer cue sets the reference aside as
-  it would a section in its place. A mention of an excluded layer or of a
+  both, and `--stats`, name the unit and the reference. So is a reference of a
+  unit of the goal to a lettered layer that is excluded (`Layer A`,
+  `Name Layers B and 8`), which a negation or a consumer cue sets aside as it
+  does any reference. A mention of an excluded layer or of a
   section in one elsewhere in the text, as in a paragraph that relates a result
   to the standard theory, is not a statement of dependency and is no error. The units
   of an excluded layer stay in the root's area

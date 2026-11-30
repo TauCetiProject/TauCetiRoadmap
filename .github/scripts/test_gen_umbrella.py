@@ -10,6 +10,8 @@ the sync workflow invoke it, then reads the files it wrote.
 
 from __future__ import annotations
 
+import concurrent.futures
+import itertools
 import os
 import pathlib
 import re
@@ -213,9 +215,9 @@ A layer without sections.
 
 def lettered_family(local: str, other: str) -> dict:
     """A root family whose roadmap FamRoute has the lettered layers A, PD and ALS.F and the numeric
-    layer 8 titled `COMPARISON`, between them the lettered layers B and C of the route; `local` is
-    the *Needs:* line of the route section B.2 (line 19), `other` that of FamOther.1.1 (line 7).
-    Both roadmaps name Layer A in running text as well."""
+    layer 8 titled `COMPARISON`, between them the lettered layers B and C of the route, and last the
+    numeric layer 9 of the route; `local` is the *Needs:* line of the route section B.2 (line 19),
+    `other` that of FamOther.1.1 (line 7). Both roadmaps name Layer A in running text as well."""
     route = f"""# Roadmap: route
 
 ## Layer A: {COMPARISON}
@@ -253,6 +255,10 @@ In standard terms, B.1 is what Layer A and FamRoute Layer A compare with the sta
 ## Layer 8: {COMPARISON}
 
 ### 8.1 Under a numeric layer
+
+## Layer 9: the route, numbered
+
+### 9.1 Under a numeric layer of the goal
 """
     other_text = f"""# Roadmap: other
 
@@ -265,6 +271,38 @@ The comparison is FamRoute Layer A; Layer A of the route is not this roadmap's.
     return {"Fam": "# Roadmap: f\n\n- [Route](FamRoute/README.md)\n- [Other](FamOther/README.md)\n",
             "Fam/FamRoute": route, "Fam/FamOther": other_text,
             "Zeta": "# Roadmap: zeta\n\n### 1.1 Needed only by the comparison\n", **SUPPLIERS}
+
+
+# The grid of two-layer lists on a statement of dependency, over `lettered_family`: the first and the
+# later id lettered (`L`) or numeric (`N`), written in FamRoute (local) or after `FamRoute` in FamOther
+# (qualified), as `Layer x and Layer y` or `Layers x and y`, the excluded layer first or later, under no
+# cue, a negation before or after the list, or a consumer cue. Each cell has a control: the same sentence
+# with each layer replaced by its section (`§A.1 and §9.1`, `§§A.1 and 9.1`).
+EXCLUDED, KEPT = {"L": "A", "N": "8"}, {"L": "C", "N": "9"}
+CUES = {"no cue": "{}", "negation before": "no {} input", "negation after": "{} are not needed",
+        "consumer": "used by {}"}
+
+
+def layer_list_grid() -> list[dict]:
+    """The cells of the grid: name, cue, the excluded layer, and the (B.2, FamOther.1.1) *Needs:*
+    lines of the sentence with layers and of its control with sections. Both lines also need C.1, so
+    that the lettered layer C of the goal, which needs nothing, and its control `§C.1` leave the same
+    files."""
+    cells = []
+    for first, later, citer, number, excluded, cue in itertools.product(
+            "LN", "LN", ("local", "qualified"), ("singular", "plural"), ("first", "later"), CUES):
+        x, y = (EXCLUDED[first], KEPT[later]) if excluded == "first" else (KEPT[first], EXCLUDED[later])
+        forms = {"layers": f"Layer {x} and Layer {y}" if number == "singular" else f"Layers {x} and {y}",
+                 "sections": f"§{x}.1 and §{y}.1" if number == "singular" else f"§§{x}.1 and {y}.1"}
+        cell = {"name": f"{first} then {later}, {citer}, {number}, excluded {excluded}, {cue}", "cue": cue,
+                "excluded": x if excluded == "first" else y}
+        for form, refs in forms.items():
+            if citer == "local":
+                cell[form] = ("C.1; " + CUES[cue].format(refs), "Alpha §1.2")
+            else:
+                cell[form] = ("C.1", "FamRoute §C.1; " + CUES[cue].format("FamRoute " + refs))
+        cells.append(cell)
+    return cells
 
 
 def excluded_error(citer: str, ref: str, layer: str) -> str:
@@ -1606,6 +1644,93 @@ Gamma §2.1.
             assert f"references set aside, creating no need: {counts[rule]}" in runs[1][1], (template, runs[1][1])
             for rel, line in (("FamRoute", 19), ("FamOther", 7)):
                 assert f"{rule}: TauCetiRoadmap/Fam/{rel}/README.md:{line}: REF (cue:" in runs[1][1], (template, runs)
+
+    def test_every_cell_of_a_layer_list_reads_as_its_section_control(self) -> None:
+        # each cell of `layer_list_grid` against its control: the same exit status, the same report with
+        # `§A.1` and `§8.1` written `Layer A` and `Layer 8`, the same files; with no cue the excluded layer
+        # is the one error, under a cue nothing is
+        cells = layer_list_grid()
+        jobs = [(n, form) for n in range(len(cells)) for form in ("layers", "sections")]
+
+        def run(job):
+            n, form = job
+            root = self.root / f"grid-{n}-{form}"
+            self.tree(root, lettered_family(*cells[n][form]), EXCLUDING)
+            code, output = self.run_script("--fix", root=root)
+            return code, output, self.files_of(root)
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=min(16, os.cpu_count() or 4)) as pool:
+            results = dict(zip(jobs, pool.map(run, jobs)))
+        assert len(cells) == 128
+        for n, cell in enumerate(cells):
+            with self.subTest(cell["name"]):
+                code, output, files = results[(n, "layers")]
+                control_code, control_output, control_files = results[(n, "sections")]
+                expected = control_output.replace("§A.1", "Layer A").replace("§8.1", "Layer 8")
+                assert (code, output) == (control_code, expected), (cell, output, control_output)
+                assert files == control_files, cell
+                errors = [line for line in output.splitlines() if line.startswith("error: umbrellas/")]
+                if cell["cue"] == "no cue":
+                    assert code == 1 and len(errors) == 1, (cell, output)
+                    assert f"needs FamRoute Layer {cell['excluded']}" in errors[0], (cell, output)
+                else:
+                    assert code == 0 and not errors, (cell, output)
+
+    def test_a_mixed_layer_list_keeps_its_qualifier(self) -> None:
+        # `FamRoute Layers B and 8` names FamRoute Layer B, of the goal, and FamRoute Layer 8, excluded: the
+        # failure, the report and the files of the two written apart
+        runs = []
+        for i, other in enumerate(("FamRoute Layers B and 8", "FamRoute Layer B; FamRoute Layer 8")):
+            root = self.root / f"mixed-list{i}"
+            self.tree(root, lettered_family("B.1", other), EXCLUDING)
+            code, output = self.run_script("--fix", root=root)
+            assert code == 1 and excluded_error("other", "Layer 8", "8") in output, (other, output)
+            assert self.items_of(root)["FamOther.1.1"]["needs"] == [], (other, self.items_of(root))
+            check_code, check_output = self.run_script(root=root)
+            assert check_code == 1 and excluded_error("other", "Layer 8", "8") in check_output, (other, check_output)
+            runs.append((code, output, self.files_of(root)))
+        assert runs[0] == runs[1], runs
+
+    def test_a_negation_governs_a_list_that_holds_a_lettered_layer(self) -> None:
+        # `no` governs the whole list `FamRoute Layer A and FamRoute §8.1`, as it does with `FamRoute §A.1`
+        # in place of the layer: no error, the same files, the same references set aside
+        runs = []
+        for i, ref in enumerate(("Layer A", "§A.1")):
+            root = self.root / f"negated-list{i}"
+            self.tree(root, lettered_family("B.1", f"no FamRoute {ref} and FamRoute §8.1 input"), EXCLUDING)
+            code, output = self.run_script("--fix", root=root)
+            assert code == 0 and "error" not in output, (ref, output)
+            code, output = self.run_script(root=root)
+            assert code == 0 and "Umbrellas in sync" in output, (ref, output)
+            code, output = self.run_script("--stats", root=root)
+            aside = output[output.index("references set aside"):].replace(f"FamRoute {ref}", "REF")
+            runs.append((self.files_of(root), aside))
+        assert runs[0] == runs[1], runs
+        assert "references set aside, creating no need: 2 by a negation, 0 by a consumer cue" in runs[0][1], runs
+        assert "negation: TauCetiRoadmap/Fam/FamOther/README.md:7: FamRoute §8.1 (cue: no)" in runs[0][1], runs
+
+    def test_a_layer_range_with_a_lettered_end_runs_in_readme_order(self) -> None:
+        # lettered ids have no order but the README's: `Layers C–9` is C, PD, ALS.F, 8 and 9, the layer
+        # headings of one level from one end to the other, so the excluded PD, ALS.F and 8 inside it are
+        # errors and 9 is a need; `Layers 9–C`, whose ends come the other way, is its two ends, reported as
+        # a numeric range that cannot be listed is
+        root = self.root / "range-mixed"
+        self.tree(root, lettered_family("Layers C–9", "FamRoute Layers C–9"), EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 1 and "error: the files are written without 6 need(s)" in output, output
+        for citer, layer in itertools.product(("local", "other"), ("PD", "ALS.F", "8")):
+            assert excluded_error(citer, f"Layer {layer}", layer) in output, (citer, layer, output)
+        items = self.items_of(root)
+        assert items["FamRoute.B.2"]["needs"] == items["FamOther.1.1"]["needs"] == ["FamRoute.9.1"], items
+        root = self.root / "range-reversed"
+        self.tree(root, lettered_family("Layers 9–C", "FamRoute Layers 9–C"), EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0 and "error" not in output, output
+        items = self.items_of(root)
+        assert items["FamRoute.B.2"]["needs"] == items["FamOther.1.1"]["needs"] == ["FamRoute.9.1"], items
+        code, output = self.run_script("--stats", root=root)
+        assert "ranges whose inner ids could not be listed (both ends kept): 2" in output, output
+        assert "    FamRoute:19: *Needs:* 9–C\n" in output and "    FamOther:7: FamRoute 9–C\n" in output, output
 
     def test_a_layer_title_may_end_in_a_hash(self) -> None:
         # as in CommonMark, a closing run of `#` is one after a space: `C#` keeps its `#`, `C ##` is `C`
