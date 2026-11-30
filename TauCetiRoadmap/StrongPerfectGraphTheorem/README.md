@@ -5,9 +5,9 @@ number equals the size of a largest clique. An odd cycle on at least five vertic
 and neither is its complement. A graph is Berge when no induced subgraph of it is such a cycle or
 such a complement. Berge conjectured in 1961 that these are the only obstructions, and Chudnovsky,
 Robertson, Seymour and Thomas proved it in 2002: a graph is perfect if and only if it is Berge. This
-roadmap proves that theorem, following their paper in the Annals of Mathematics from the first lemma
-to the last, together with the earlier theorems of König, Lovász, Chvátal, Olariu, Cornuéjols and
-Cunningham, Chvátal and Sbihi, and Roussel and Rubio that the paper uses without proof.
+roadmap proves that theorem through their decomposition theorem for Berge graphs, together with the
+earlier theorems of König, Lovász, Chvátal, Olariu, Cornuéjols and Cunningham, Chvátal and Sbihi,
+and Roussel and Rubio on which that proof rests.
 
 The headline theorems are these.
 
@@ -58,32 +58,34 @@ Layer 10 assembles the two headline theorems.
 
 ## How to read the build
 
-The source is the paper of Chudnovsky, Robertson, Seymour and Thomas in the Annals of Mathematics
-(see the References), cited below as CRST with its own statement numbers and the page of the
-journal: "CRST 2.1, p. 60". Its Sections 2 to 24 prove the decomposition theorem, CRST 1.3. The
-later shortening of the last part of the proof by even pairs (Chudnovsky and Seymour) proves the
-strong perfect graph theorem but not the decomposition theorem, and the removal of homogeneous pairs
-from the decomposition theorem (Chudnovsky) reworks the whole proof for trigraphs. Neither is
-followed here: the route is CRST throughout, because it is the route that yields the decomposition
-theorem for graphs.
+The main source is the paper of Chudnovsky, Robertson, Seymour and Thomas in the Annals of
+Mathematics (see the References), cited below as CRST with its own statement numbers and the page of
+the journal: "CRST 2.1, p. 60". The decomposition theorem is CRST 1.3 and the strong perfect graph
+theorem CRST 1.2. The later shortening of the last part of the proof by even pairs (Chudnovsky and
+Seymour) proves the strong perfect graph theorem but not the decomposition theorem, and the removal
+of homogeneous pairs from the decomposition theorem (Chudnovsky) reworks the whole proof for
+trigraphs. The decomposition theorem for graphs, in the form with homogeneous pairs, is a headline
+here, and the routes below prove it for graphs directly, without even pairs or trigraphs.
 
 Layer 1 defines induced paths, holes and Berge graphs, proves that perfect graphs are Berge, and
 defines minimal and minimum imperfect graphs. Layer 2 proves the tools on perfect graphs that are
 not in PerfectAndChordalGraphs (stable sets meeting all maximum cliques, clique blow-ups and
 weighted covers, the star cutset lemma and its consequences) and the perfection of the five basic
 classes. Layer 3 defines the three decompositions and proves that a minimal or minimum imperfect
-graph admits none. Layer 4 is CRST §§2–4. Layers 1 to 4 depend only on the suppliers and on earlier
-layers, and Layers 2 and 3 do not use Layer 4.
+graph admits none. Layer 4 proves the Roussel–Rubio lemma, its corollaries on anticonnected sets,
+paths, antipaths and holes, and the lemmas of §4.4 that produce balanced skew partitions. Layers 1
+to 4 depend only on the suppliers and on earlier layers, and Layers 2 and 3 do not use Layer 4.
 
-Layers 5 to 10 follow the twelve steps that CRST 1.8 (p. 59) lists. Classes `F₁ ⊇ F₂ ⊇ ⋯ ⊇ F₁₁` of
-Berge graphs are defined where their ingredients are (§7.5, §8.1, §9.1, §9.3, §9.5, §10.1). Each
-step is the theorem named in the table: it shows that a Berge graph of the classes reached so far
-that contains the configuration in the last column is basic or admits a decomposition. The targets
-are these theorems, with their hypotheses and outcomes as stated in the sections. The twelve
-sentences of CRST 1.8 are a summary of them and are not targets, and the assembly in §10.2 does not
-use them. The fourth is false as printed: the line graph of `K_{3,3}` minus an edge is a Berge graph
-in which every appearance of `K₄` is degenerate, it is not an even prism, it has no proper 2-join
-and no balanced skew partition, and it is not in `F₄`, since `K₄` appears in it.
+Layers 5 to 10 exclude, in twelve steps, the configurations of the table below; CRST 1.8 (p. 59)
+lists the same twelve steps. Classes `F₁ ⊇ F₂ ⊇ ⋯ ⊇ F₁₁` of Berge graphs are defined where their
+ingredients are (§7.5, §8.1, §9.1, §9.3, §9.5, §10.1). Each step is the theorem named in the table:
+it shows that a Berge graph of the class reached by the earlier steps that contains the
+configuration in the last column is basic or admits a decomposition. The targets are these
+theorems, with their hypotheses and outcomes as stated in the sections. The twelve sentences of CRST
+1.8 are a summary of them and are not targets, and the assembly in §10.2 does not use them. The
+fourth is false as printed: the line graph of `K_{3,3}` minus an edge is a Berge graph in which
+every appearance of `K₄` is degenerate, it is not an even prism, it has no proper 2-join and no
+balanced skew partition, and it is not in `F₄`, since `K₄` appears in it.
 
 | Step | Section | Theorem | Configuration |
 | --- | --- | --- | --- |
@@ -103,14 +105,14 @@ and no balanced skew partition, and it is not in `F₄`, since `K₄` appears in
 The homogeneous pair occurs only in step 5, the double split graphs only in step 3, and from step 7
 on the only decomposition is the balanced skew partition.
 
-Statements of CRST are targets in one of two forms. A statement written out below is the target as
-written here. A statement named only by its number and page, with a phrase saying what it is about,
-is the target as printed on that page, read with the Conventions below and with the corrections
-listed there; the phrase identifies it and is not a restatement. Sections of this roadmap are always
-written with the sign §, as in §4.1. In Layers 4 to 10 a number without that sign, as in "by 8.5",
-is a statement number of CRST. `README.md` is normative. `Suggested.lean` states the headline
-theorems of Layers 1 to 4 and 10 with the definitions they need, and prototypes the main structures
-of Layers 5 to 7.
+Every statement of CRST that is a target is written out below, and the target is the statement as
+written here, read with the Conventions below and with the corrections listed there. A route may
+name a further statement of CRST by its number and page, with a phrase saying what it is about: that
+statement is a lemma of CRST's proof and a step of the route, not a target, and the phrase
+identifies it without restating it. Sections of this roadmap are always written with the sign §, as
+in §4.1. In Layers 4 to 10 a number without that sign, as in "by 8.5", is a statement number of
+CRST. `README.md` is normative. `Suggested.lean` states the headline theorems of Layers 1 to 4 and
+10 with the definitions they need.
 
 Suggested homes: `TauCeti/Combinatorics/SimpleGraph/Perfect/Berge.lean` and
 `TauCeti/Combinatorics/SimpleGraph/Perfect/MinimalImperfect.lean` for Layers 1 and 2,
@@ -148,8 +150,8 @@ Suggested homes: `TauCeti/Combinatorics/SimpleGraph/Perfect/Berge.lean` and
   of length `0` is an induced path with empty interior. An *antipath* of `G` is an induced path of
   `Gᶜ`. From Layer 3 on, as in CRST, "path" means induced path and "track" means a Mathlib path of
   some auxiliary graph, not necessarily induced (CRST, pp. 53 and 74). A path "in `G ∖ X`" has no
-  vertex in `X`; a path "with interior in `A`" has `P* ⊆ A`. A path or antipath is odd or even
-  according to its length.
+  vertex in `X`; a path "with interior in `A`" has `P* ⊆ A`, written `InteriorSubset p A`. A path
+  or antipath is odd or even according to its length.
 - **Holes.** A *hole* of `G` is an induced cycle of length at least four: a closed walk `c` with
   `c.IsCycle`, `c.toSubgraph.IsInduced` and `4 ≤ c.length`. An *antihole* is a hole of `Gᶜ`. For `n
   ≥ 3`, a hole or triangle of length `n` exists exactly when `cycleGraph n ⊴ G` (§1.1), and
@@ -164,7 +166,8 @@ Suggested homes: `TauCeti/Combinatorics/SimpleGraph/Perfect/Berge.lean` and
 - **Line graphs.** `G.lineGraph` is Mathlib's, with vertex type `G.edgeSet`. "`G` is the line graph
   of a bipartite graph" means that `G ≃g B.lineGraph` for a graph `B` on some `Fin n` with
   `B.IsBipartite` (Mathlib: `B.Colorable 2`); a finite graph isomorphic to the line graph of any
-  bipartite graph is one of these, isolated vertices of `B` being irrelevant.
+  bipartite graph is one of these, isolated vertices of `B` being irrelevant. The predicate is
+  `IsLineGraphOfBipartite G`.
 - **Connectivity.** A graph is `k`-connected when Tau Ceti's `SimpleGraph.IsVertexConnected k`
   holds: it has more than `k` vertices and remains connected after deleting fewer than `k` of them.
   This is the convention of CRST, p. 74.
@@ -224,8 +227,8 @@ up to an odd hole" is run.
 
 Define `IsBerge G` as in the Conventions (CRST, p. 51: every hole and antihole has even length).
 
-- `isBerge_compl`: `Gᶜ` is Berge if and only if `G` is.
-- `IsBerge.of_isIndContained`: if `H ⊴ G` and `G` is Berge, then `H` is Berge
+- Complement: `Gᶜ` is Berge if and only if `G` is.
+- Induced containment: if `H ⊴ G` and `G` is Berge, then `H` is Berge
   (`SimpleGraph.IsIndContained.trans`, and `SimpleGraph.compl_isIndContained_compl` for the
   complements). In particular induced subgraphs of Berge graphs are Berge, and Berge is invariant
   under isomorphism.
@@ -283,7 +286,7 @@ section `V` is finite.
 - `IsMinimumImperfect.isMinimalImperfect`: a minimum imperfect graph is minimal imperfect, because
   its proper induced subgraphs are Berge (§1.2) and have fewer vertices.
 - `IsMinimumImperfect.compl`: the complement of a minimum imperfect graph is minimum imperfect
-  (`isBerge_compl`, PerfectAndChordalGraphs §4.2).
+  (§1.2 for the complement of a Berge graph, and PerfectAndChordalGraphs §4.2).
 - Existence: if some Berge graph is not perfect, then some graph on some `Fin n` is minimum
   imperfect. Take a finite set `s` with `χ(G[s]) ≠ ω(G[s])`, so that `G[s]` is a finite Berge graph
   that is not perfect, and then a Berge imperfect graph with the least number of vertices.
@@ -348,16 +351,16 @@ on `ω` colours the graph.
 
 ### 2.2 Clique blow-ups and weighted covers
 
-For `w : V → ℕ` define the *clique blow-up* `cliqueBlowUp G w` on `Σ v, Fin (w v)`: `(v, i)` and
+For `w : V → ℕ` define the *clique blow-up* `G_w` on `Σ v, Fin (w v)`: `(v, i)` and
 `(u, j)` are adjacent when `v = u` and `i ≠ j`, or `G.Adj v u`. A vertex of weight `0` is deleted
 and a vertex of weight `k` becomes a clique of `k` vertices with the same neighbours. No finiteness
 is needed for the first two statements.
 
-- `IsPerfect.cliqueBlowUp`: a clique blow-up of a perfect graph is perfect. Route: a finite induced
-  subgraph of the blow-up is isomorphic to a graph obtained from a finite induced subgraph of `G` by
-  repeated replication, and PerfectAndChordalGraphs §4.1 applies at each step.
-- A clique of `cliqueBlowUp G w` projects to a clique `K` of `G`, and the largest size of a clique
-  of the blow-up is the largest *weight* `∑ v ∈ K, w v` of a clique `K` of `G`.
+- A clique blow-up of a perfect graph is perfect. Route: a finite induced subgraph of the blow-up
+  is isomorphic to a graph obtained from a finite induced subgraph of `G` by repeated replication,
+  and PerfectAndChordalGraphs §4.1 applies at each step.
+- A clique of `G_w` projects to a clique `K` of `G`, and the largest size of a clique of the
+  blow-up is the largest *weight* `∑ v ∈ K, w v` of a clique `K` of `G`.
 - The weighted cover theorem (Lovász; in the form of Chvátal–Sbihi, "The Homogeneous Pair Lemma"):
   let `G` be finite and perfect, `w : V → ℕ`, and `k` a number such that every clique of `G` has
   weight at most `k`. Then there are stable sets `S₁, …, S_k` of `G`, not necessarily distinct or
@@ -366,7 +369,7 @@ is needed for the first two statements.
 
 **Checks.**
 - For `w = 1` the blow-up is isomorphic to `G`, and the cover is a colouring by `k` colours.
-- `cliqueBlowUp G w` with `w x = 2` and `w = 1` elsewhere is isomorphic to `replicate G x` of
+- `G_w` with `w x = 2` and `w = 1` elsewhere is isomorphic to `replicate G x` of
   PerfectAndChordalGraphs §4.1.
 - Perfection is needed: on `cycleGraph 5` with `w = 1`, every clique has weight at most `2` and the
   vertices cannot be covered once each by two stable sets.
@@ -566,9 +569,10 @@ A *2-join* of `G` is a partition `(X₁, X₂)` of the vertices together with se
 `A₂, B₂ ⊆ X₂`, all four nonempty, with `A₁ ∩ B₁ = ∅ = A₂ ∩ B₂`, such that the edges between `X₁` and
 `X₂` are exactly the pairs of `A₁ × A₂` and of `B₁ × B₂` (Cornuéjols and Cunningham, 1985;
 Cornuéjols, §3, where each side is also required to have at least three vertices; the theorem on
-blocks below does not use that requirement, and the corollary assumes it). Define `IsTwoJoin G X₁ X₂
-A₁ B₁ A₂ B₂` for this. The 2-join is *proper*, `IsProperTwoJoin G X₁ X₂` for some choice of the four
-sets, when in addition, for `i = 1, 2` (CRST, p. 53):
+blocks below does not use that requirement, and the corollary assumes it). Define this notion with
+the four sets as data. The 2-join is *proper*, `IsProperTwoJoin G X₁ X₂` for some choice of the
+four sets, when in addition, for `i = 1, 2` (CRST, p. 53), the side `Xᵢ` satisfies the two
+conditions that `IsProperTwoJoinSide G Xᵢ Aᵢ Bᵢ` records:
 
 - every component of `Xᵢ` meets both `Aᵢ` and `Bᵢ`, and
 - if `Aᵢ = {a}`, `Bᵢ = {b}` and `G[Xᵢ]` is a path from `a` to `b`, then this path has odd length at
@@ -595,11 +599,12 @@ Prove:
   `uv` be an edge of a graph `Γ` whose ends have no common neighbour, and let `H` be obtained from
   `replicate Γ v` (PerfectAndChordalGraphs §4.1) by deleting the edge between `u` and the new
   vertex. Then `H` is perfect if and only if `Γ` is.
-- The theorem of Cornuéjols and Cunningham (Cornuéjols, §3, the 2-join theorem): for a 2-join of a
+- The theorem of Cornuéjols and Cunningham (Cornuéjols, Theorem 3.2, p. 550): for a 2-join of a
   finite graph `G` with blocks `S₁`, `S₂`, the graph `G` is perfect if and only if `G[S₁]` and
   `G[S₂]` are perfect.
-- The corollary of that theorem (Cornuéjols, §3): a minimal imperfect graph with a 2-join whose two
-  sides have at least three vertices each is isomorphic to `cycleGraph n` for some odd `n ≥ 5`.
+- The corollary of that theorem (Cornuéjols, Corollary 3.3, p. 552): a minimal imperfect graph with
+  a 2-join whose two sides have at least three vertices each is isomorphic to `cycleGraph n` for
+  some odd `n ≥ 5`.
 - `IsMinimalImperfect.not_isProperTwoJoin`: no minimal imperfect graph admits a proper 2-join (CRST,
   p. 56, citing Cornuéjols and Cunningham, for minimum imperfect graphs).
 
@@ -646,10 +651,10 @@ of the odd cycle, from the one vertex of `A₁` to the one vertex of `B₁`, and
 ### 3.2 Homogeneous pairs
 
 For a set `Q`, a vertex outside `Q` is *`Q`-partial* when it has a neighbour and a nonneighbour in
-`Q`. A *homogeneous pair* in the sense of Chvátal and Sbihi, `IsHomogeneousPair G Q₁ Q₂`, is a pair
-of disjoint sets such that every `Q₁`-partial vertex lies in `Q₂`, every `Q₂`-partial vertex lies in
-`Q₁`, at least one of `Q₁`, `Q₂` has at least two elements, and at least two vertices lie outside
-`Q₁ ∪ Q₂` (Chvátal–Sbihi, "The Results").
+`Q`. A *homogeneous pair* in the sense of Chvátal and Sbihi is a pair `(Q₁, Q₂)` of disjoint sets
+such that every `Q₁`-partial vertex lies in `Q₂`, every `Q₂`-partial vertex lies in `Q₁`, at least
+one of `Q₁`, `Q₂` has at least two elements, and at least two vertices lie outside `Q₁ ∪ Q₂`
+(Chvátal–Sbihi, "The Results").
 
 A *proper homogeneous pair*, `IsProperHomogeneousPair G A B`, is a pair of disjoint nonempty sets
 `A`, `B` such that (CRST, p. 53, read as in the Conventions):
@@ -665,7 +670,7 @@ A *proper homogeneous pair*, `IsProperHomogeneousPair G A B`, is a pair of disjo
 Prove:
 
 - `isProperHomogeneousPair_compl`: `(A, B)` is a proper homogeneous pair of `Gᶜ` if and only if it
-  is one of `G`; the same for `IsHomogeneousPair`.
+  is one of `G`; the same holds for homogeneous pairs in the sense of Chvátal and Sbihi.
 - A proper homogeneous pair is a homogeneous pair: both sets have at least two elements, and four
   vertices lie outside.
 - The homogeneous pair lemma (Chvátal–Sbihi, "The Results" and "The Homogeneous Pair Lemma"): no
@@ -718,7 +723,7 @@ A *skew partition* of `G` is a partition `(A, B)` of the vertices such that `A` 
 `A`, `B`, the pair `(A, B)` is *balanced*, `IsBalanced G A B`, when there is no odd path between
 nonadjacent vertices of `B` with interior in `A`, and no odd antipath between adjacent vertices of
 `A` with interior in `B` (CRST, p. 54). A *balanced skew partition* is a skew partition `(A, B)`
-with `(A, B)` balanced.
+with `(A, B)` balanced: `IsBalancedSkewPartition G A B`.
 
 Prove:
 
@@ -728,7 +733,7 @@ Prove:
 - If `(A, B)` is a skew partition and some vertex of `B` is adjacent to all other vertices of `B`,
   then `B` is a star cutset (§2.3).
 - `IsMinimumImperfect.not_isBalancedSkewPartition`: no minimum imperfect graph admits a balanced
-  skew partition (CRST 1.5, p. 55).
+  skew partition (CRST 1.5, p. 55; Trotignon, Theorem 4.4, p. 13).
 
 Route for the last statement (CRST, proof of 1.5, pp. 55–56). Let `B₁` be an anticomponent of `B`
 and `G′` the graph obtained from `G` by adding a vertex `z` with neighbour set `B₁`. Balancedness
@@ -774,7 +779,7 @@ Layers 1 and 2. PerfectAndChordalGraphs §2.1, §4.1, §4.2. Mathlib `SimpleGrap
 `SimpleGraph.Preconnected`, `SimpleGraph.induce`, `SimpleGraph.cycleGraph`, `SimpleGraph.cliqueNum`,
 `IsCompl`.
 
-## Layer 4: the Roussel–Rubio lemma and skew partitions (CRST §§2–4)
+## Layer 4: the Roussel–Rubio lemma and skew partitions
 
 In this layer `G` is a Berge graph. The lemma of §4.1 needs no finiteness; in §4.2 to §4.4 the
 vertex type is finite, as throughout CRST.
@@ -829,7 +834,7 @@ vertices.
 
 *Needs:* §1.1, §1.2; Mathlib `SimpleGraph.Walk.getVert`, `SimpleGraph.Walk.edges`.
 
-### 4.2 Corollaries (CRST §2)
+### 4.2 Corollaries of the Roussel–Rubio lemma
 
 A *triangle* is a set of three pairwise adjacent vertices. A vertex `v` *can be linked onto* a
 triangle `{a₁, a₂, a₃}` via paths `P₁, P₂, P₃` when the three paths are pairwise vertex-disjoint,
@@ -899,7 +904,7 @@ Prove, for a Berge graph `G`:
 
 *Needs:* §4.1, §1.1, §1.2, §3.3 (balanced pairs).
 
-### 4.3 Paths and antipaths meeting (CRST §3)
+### 4.3 Paths and antipaths meeting
 
 Prove, for a Berge graph `G`:
 
@@ -925,7 +930,7 @@ Prove, for a Berge graph `G`:
 
 *Needs:* §4.1, §4.2.
 
-### 4.4 Balanced skew partitions (CRST §4)
+### 4.4 Balanced skew partitions
 
 A skew partition `(A, B)` is *loose* when some vertex of `B` has no neighbour in some component of
 `A`, or some vertex of `A` is complete to some anticomponent of `B`. For a component `A′` of `A` and
@@ -982,7 +987,7 @@ antipath pairs of the double split graphs on eight vertices.
 
 Layers 1 and 3 (definitions of §3.3). Mathlib `SimpleGraph.Walk.getVert`, `SimpleGraph.Walk.edges`.
 
-## Layer 5: line graphs of subdivisions (CRST §§5–8)
+## Layer 5: line graphs of subdivisions
 
 In Layers 5 to 10 the graph `G` is finite and Berge unless a statement says otherwise, and the
 auxiliary graphs `J`, `H` are finite.
@@ -997,10 +1002,10 @@ For graphs `J` on `W` and `H` on `U`, `H` *is a subdivision of* `J` when there a
 W ↪ U` and, for every edge `uv` of `J`, a track `T_uv` of `H` between `f u` and `f v`, such that the
 interiors of these tracks are pairwise disjoint and disjoint from the range of `f`, every vertex of
 `H` is in the range of `f` or in the interior of some `T_uv`, and every edge of `H` is an edge of
-exactly one `T_uv`. Define the structure `Subdivision J H` of this data; `H` is a subdivision of `J`
-when `Nonempty (Subdivision J H)`. The vertices of `J` are identified with their images. If `J` is
-`3`-connected, the images are exactly the branch-vertices of `H` and the tracks `T_uv` are exactly
-the branches of `H`. `H` is *cyclically 3-connected* when it is a subdivision of some `3`-connected
+exactly one `T_uv`. Define a structure carrying this data; `H` is a subdivision of `J` when such
+data exists. The vertices of `J` are identified with their images. If `J` is `3`-connected, the
+images are exactly the branch-vertices of `H` and the tracks `T_uv` are exactly the branches of
+`H`. `H` is *cyclically 3-connected* when it is a subdivision of some `3`-connected
 graph (CRST, p. 74).
 
 The line graph turns tracks into paths: the edge sets of the tracks of `H` with at least one edge
@@ -1097,7 +1102,7 @@ Prove:
 `SimpleGraph.lineGraph`, `SimpleGraph.IsBipartite`, `SimpleGraph.Walk.IsPath`,
 `SimpleGraph.completeBipartiteGraph`, `SimpleGraph.degree`.
 
-### 5.2 Small attachments (CRST §5)
+### 5.2 Small attachments
 
 Prove:
 
@@ -1193,7 +1198,7 @@ end-edges in `X` is a path of odd length at least three in `L(H)` that `y` close
 
 *Needs:* §5.1, §4.1, §4.2 (CRST 2.4).
 
-### 5.3 Major attachments (CRST §6)
+### 5.3 Major attachments
 
 Prove CRST 6.1 (p. 85): let `L(H)` be an appearance in `G` of a `3`-connected graph `J` and `Y` an
 anticonnected set of major vertices such that the set of `Y`-complete vertices of `L(H)` does not
@@ -1222,7 +1227,7 @@ anticonnected set of major vertices saturate `L(H)`.
 
 *Needs:* §5.1, §5.2, §4.1, §4.2.
 
-### 5.4 Prisms and rung replacement (CRST §7)
+### 5.4 Prisms and rung replacement
 
 A *prism* consists of two disjoint triangles `{a₁, a₂, a₃}`, `{b₁, b₂, b₃}` and three paths `P₁`,
 `P₂`, `P₃`, where `Pᵢ` has ends `aᵢ`, `bᵢ`, such that for `i ≠ j` the only edges between `V(Pᵢ)` and
@@ -1268,7 +1273,7 @@ applied to a hole through `R′` and a track of `H` returning from `b₂` to `b�
 
 *Needs:* §5.1, §5.2, §5.3, §4.1, §4.2, §4.4.
 
-### 5.5 Strip systems (CRST §8)
+### 5.5 Strip systems
 
 Let `J` be `3`-connected. A *`J`-strip system* `(S, N)` in `G` consists of a set `S_uv = S_vu` of
 vertices of `G` for each edge `uv` of `J` and a set `N_v` for each vertex `v` of `J`, such that,
@@ -1325,7 +1330,7 @@ Prove:
 
 *Needs:* §5.1 to §5.4, §4.1, §4.2.
 
-### 5.6 Berge graphs containing a line graph (CRST 5.1, 5.2, 5.4)
+### 5.6 Berge graphs containing a line graph
 
 Prove:
 
@@ -1379,7 +1384,7 @@ Layers 1 to 4. Tau Ceti `SimpleGraph.IsVertexConnected`, `SimpleGraph.IsVertexCo
 `SimpleGraph.IsBipartite`, `SimpleGraph.Walk.IsPath`, `SimpleGraph.completeBipartiteGraph`,
 `SimpleGraph.degree`.
 
-## Layer 6: degenerate appearances of `K₄` and even prisms (CRST §§9–10)
+## Layer 6: degenerate appearances of `K₄` and even prisms
 
 ### 6.1 Knots and striations
 
@@ -1473,13 +1478,25 @@ Prove:
   for `m = n = 2` this holds for `ε = ((false, false), (false, true))` and fails for constant `ε`.
 - The printed fourth outcome of CRST 9.3 asks that `f` be nonadjacent to the other end of `Q`. That
   is the form above when `Q` has length one, and it is not a target for longer `Q`.
+- The printed form fails when `Q` has length three, on the graph that the formalization
+  `mahdi-jfri/StrongPerfectGraphTheorem` exhibits (see the section on existing formalizations). On
+  `Fin 11` join each vertex to the larger vertices listed after it: `0: 1 4 5 6 8 10`, `1: 5 6 7 9`,
+  `2: 3 4 5 6 9 10`, `3: 5 6 7 8`, `4: 6 7 8 9 10`, `5: 7 8 9`, `6: 8 9 10`, `7: 8 9 10`, `8: 10`,
+  `9: 10`. The graph is Berge; `P₁ = 0 1`, `P₂ = 2 3`, `Q₁ = 4 5 6 7`, `Q₂ = 8 9` form a knot; no
+  `K₄`-enlargement appears in it or in its complement; `K₄` appears only in the complement, and no
+  appearance is overshadowed; and the attachments `{0, 2, 4, 6, 7, 8, 9}` of `F = {10}` are not
+  local. Outcome 1 fails, since neither end of the edge `1 5` is a neighbour of `10`; outcomes 2 and
+  3 fail; the corrected fourth outcome holds for `x = x₁ = 4`, with the nonneighbour `5` of `10` in
+  `Q₁`. The printed one fails: for `x = 4` because `10` is adjacent to the other end `7` of `Q₁`,
+  and for the other three choices of `x` because `10` and `x` have different neighbours in
+  `V(P₁) ∪ V(P₂) ∪ V(Q′)`. All of this is checked by enumeration.
 - In a knot the eight ends form a cycle `a₁ x₁ a₂ y₂ b₁ y₁ b₂ x₂` of adjacencies between the ends of
   the paths and the ends of the antipaths; exchanging the two paths and renaming, or the two
   antipaths, preserves the definition.
 
 *Needs:* §5.1 to §5.5, §4.1, §4.2.
 
-### 6.2 Double split graphs and step 3 (CRST 9.6, 9.7)
+### 6.2 Double split graphs and step 3
 
 Prove:
 
@@ -1531,7 +1548,7 @@ anticomponent `{z}`, and 4.1 applies. If every `Zⱼ` is empty, `M₁ ∪ V(S₁
 
 *Needs:* §6.1, §5.1 (CRST 5.3), §5.4 (CRST 7.5), §5.6, §4.4, §3.1, §3.3, §2.6.
 
-### 6.3 Attachments to a prism (CRST §10)
+### 6.3 Attachments to a prism
 
 For a prism `K` formed by paths `Rᵢ` from `aᵢ` to `bᵢ`: a set `X` *saturates* the prism when it
 contains at least two vertices of each triangle; a vertex is *major* with respect to the prism when
@@ -1581,7 +1598,7 @@ Prove:
 
 *Needs:* §5.1, §5.4, §4.1, §4.2, §4.4.
 
-### 6.4 The even prism and step 4 (CRST 10.6)
+### 6.4 The even prism and step 4
 
 Prove **CRST 10.6** (p. 124), step 4: if `G` is Berge, `K₄` has no nondegenerate appearance in `G`,
 and `G` contains an even prism, then `G` is an even prism with nine vertices, or `G` admits a proper
@@ -1617,9 +1634,9 @@ striations; the even prisms with path lengths `(2, 2, 2)` and `(2, 2, 4)`.
 
 Layers 1 to 5.
 
-## Layer 7: long odd prisms (CRST §§11–13)
+## Layer 7: long odd prisms
 
-### 7.1 Step-connected strips and 1-breakers (CRST §11)
+### 7.1 Step-connected strips and 1-breakers
 
 Let `S = (A, C, B)` be a strip (§6.1). A *step* is a pair of rungs `a₁ R₁ b₁`, `a₂ R₂ b₂` with no
 common vertex such that `a₁a₂` and `b₁b₂` are edges and there are no other edges between `V(R₁)` and
@@ -1648,15 +1665,19 @@ A triple `(S, F, Q)` is a *1-breaker* when (CRST, p. 130):
 
 Prove:
 
-- CRST 11.1 and 11.2 (pp. 128–129), which show that a vertex outside a step-connected strip with a
-  banister, joined to the ends of the banister by paths avoiding the strip, is a left-star or is
-  `B`-complete, under the hypotheses on appearances of `K₄` printed there.
 - **CRST 11.3** (p. 129). If `G` is Berge and contains no even prism, then every rung of a
   step-connected strip with a banister `a₀ R₀ b₀` has odd length, and so has `R₀`.
-- CRST 11.4 (p. 129), the nonexistence of an anticonnected set `Q` with the six properties listed
-  there.
 - **CRST 11.5** (p. 131). If `K₄` does not appear in `G`, `G` contains no even prism, and there is a
   1-breaker in `G`, then `G` admits a balanced skew partition.
+
+Route for CRST 11.5 (CRST, pp. 128–131). CRST first prove three lemmas on a step-connected strip
+`S` with a banister, from CRST 2.4 and the attachments to a prism of §6.3 applied to the prism that
+the banister forms with a step: 11.1 and 11.2 (pp. 128–129), by which a vertex outside `V(S)` with a
+neighbour in the strip, joined to the ends of the banister by paths avoiding the strip, is a
+left-star or is `B`-complete, under hypotheses on appearances of `K₄`; and 11.4 (p. 129), which
+excludes an anticonnected set `Q` whose vertices have neighbours both in the strip and in a
+connected set with no edges to the strip, under six conditions listed there. These lemmas are steps
+of this route, used again in CRST's proofs of 12.1 and 12.5 (§7.2), and not targets.
 
 **Checks.**
 - In the long odd prism with path lengths `(1, 1, 3)` and triangles `a₁ a₂ a₃`, `b₁ b₂ b₃`, the
@@ -1666,9 +1687,9 @@ Prove:
 - A strip with one rung is not step-connected: no vertex is in a step.
 - In the prism with lengths `(1, 1, 1)` the same strip has the banister `a₃b₃` of length one.
 
-*Needs:* §6.1, §5.1, §5.4, §4.1, §4.2, §4.4.
+*Needs:* §6.1, §6.3, §5.1, §5.4, §4.1, §4.2, §4.4.
 
-### 7.2 Staircases and 2-breakers (CRST §12)
+### 7.2 Staircases and 2-breakers
 
 A *staircase* is a pair `K = (S, R₀)` of a step-connected strip `S = (A, C, B)` and a banister `a₀
 R₀ b₀` of length at least three, with `V(K) = V(R₀) ∪ V(S)`. It is *maximal* when there is no
@@ -1729,12 +1750,12 @@ Prove, for a Berge graph `G` in which `K₄` does not appear and which has no ev
 
 *Needs:* §7.1, §6.1, §5.1, §5.4, §4.1, §4.2, §4.4.
 
-### 7.3 Right-sequences and 3-breakers (CRST §13)
+### 7.3 Right-sequences and 3-breakers
 
 For a staircase `K = ((A, C, B), a₀ R₀ b₀)`, a *right-sequence* is a sequence `x₁, …, x_t` of
 distinct `B`-complete vertices such that, for each `i`: if `xᵢ` is `A`-complete, then some `x_h`
-with `h < i` is nonadjacent to `xᵢ`; and if `xᵢ` is `A`-anticomplete, then there is a banister `r R
-xᵢ` such that `r` has a nonneighbour in `{x₁, …, x_{i−1}}`. The *predecessor* of an `xᵢ` with an
+with `h < i` is nonadjacent to `xᵢ`; and if `xᵢ` is `A`-anticomplete, then there is a banister
+`r R xᵢ` such that `r` has a nonneighbour in `{x₁, …, x_{i−1}}`. The *predecessor* of an `xᵢ` with an
 earlier nonneighbour is the earliest one. The *trajectory* of `xᵢ` is the antipath `w₁ ⋯ wₙ` with
 `w₁ = xᵢ`, each `wⱼ` with `j < n` being `A`-complete with predecessor `wⱼ₊₁`, and `wₙ` having a
 nonneighbour in `A`; the trajectory of an `A`-complete vertex `v` outside the sequence and not
@@ -1766,7 +1787,7 @@ and no 2-breaker, and a strongly maximal staircase `K`:
 
 *Needs:* §7.2, §7.1, §4.1, §4.2, §4.4.
 
-### 7.4 The long odd prism and step 5 (CRST 13.4)
+### 7.4 The long odd prism and step 5
 
 Prove **CRST 13.4** (p. 152), step 5: let `G` be Berge such that `K₄` appears in neither `G` nor
 `Gᶜ`, and suppose that `G` contains a long odd prism. Then one of `G`, `Gᶜ` admits a proper 2-join,
@@ -1868,9 +1889,9 @@ prisms and on the line graphs of §5.1.
 
 Layers 1 to 6.
 
-## Layer 8: the double diamond and its consequences (CRST §§14–15)
+## Layer 8: the double diamond and graphs in `F₆`
 
-### 8.1 Cubes and step 6 (CRST §14)
+### 8.1 Cubes and step 6
 
 The *double diamond* is the graph on `a₁, …, a₄, b₁, …, b₄` in which every two `aᵢ` are adjacent
 except `a₃a₄`, every two `bᵢ` are adjacent except `b₃b₄`, and `aᵢbᵢ` is an edge for each `i` (CRST,
@@ -1919,7 +1940,7 @@ Define `F₆`: the `G ∈ F₅` with no induced subgraph isomorphic to the doubl
 
 *Needs:* §7.5, §7.1, §4.1, §4.2, §4.4, §3.1, §3.3.
 
-### 8.2 Consequences for graphs in `F₆` (CRST §15)
+### 8.2 Skew partitions, holes and antiholes in `F₆`
 
 Prove, for `G ∈ F₆`:
 
@@ -1975,9 +1996,9 @@ The double diamond with its cube, its skew partition and its 2-join; `cycleGraph
 
 Layers 1 to 7.
 
-## Layer 9: wheels (CRST §§16–23)
+## Layer 9: wheels
 
-### 9.1 Wheels and odd wheels (CRST §16)
+### 9.1 Wheels and odd wheels
 
 A *wheel* in `G` is a pair `(C, Y)` such that `C` is a hole of length at least six, `Y` is a
 nonempty anticonnected set disjoint from `V(C)`, and two disjoint edges of `C` are `Y`-complete. `C`
@@ -2047,7 +2068,7 @@ the length of the arc, the arc of length two needing an argument of its own.
 
 *Needs:* §8.1, §8.2, §4.1 to §4.4.
 
-### 9.2 Triangles and anticonnected sets in `F₇` (CRST §17)
+### 9.2 Triangles and anticonnected sets in `F₇`
 
 A *reflection* of a triangle `{a₁, a₂, a₃}` is a triangle `{b₁, b₂, b₃}` disjoint from it such that
 `a₁b₁`, `a₂b₂`, `a₃b₃` are the only edges between the two; the six vertices induce the prism with
@@ -2058,8 +2079,6 @@ Prove, for `G ∈ F₇`:
 
 - **CRST 17.1** (p. 174). If `F` catches a triangle `A`, then `F` contains a reflection of `A` or
   some vertex of `F` has at least two neighbours in `A`.
-- CRST 17.2 and 17.3 (pp. 175, 177), strengthenings of CRST 2.10 for a connected set `F` and an
-  anticonnected set `Y` attached to a path `a a′ b′ b` of length three.
 - **CRST 17.4** (p. 177). Let `G ∈ F₇` and `P = p₁ ⋯ pₙ` a path of length greater than one. Let `X`,
   `Y` be anticonnected sets disjoint from `V(P)`, not necessarily disjoint from each other, such
   that `X ∪ Y` is anticonnected, `p₁` is `X`-complete, `pₙ` is the only `Y`-complete vertex of `P`,
@@ -2072,6 +2091,10 @@ Prove, for `G ∈ F₇`:
   be a vertex outside `X ∪ Y ∪ V(P)`, complete to `X ∪ Y` and with no neighbour in `P`. Then an odd
   number of edges of `P` are `X`-complete.
 
+CRST 17.2 and 17.3 (pp. 175, 177), strengthenings of CRST 2.10 for a connected set `F` and an
+anticonnected set `Y` attached to a path `a a′ b′ b` of length three, are lemmas of CRST's proofs
+and not targets: 17.2 is a step of the route of 17.5, and 17.3 a step of the route of 19.2 (§9.4).
+
 **Checks.**
 - In the prism with paths of length one, each triangle is a reflection of the other, and the set of
   the three vertices of one catches the other without any vertex having two neighbours in it.
@@ -2080,7 +2103,7 @@ Prove, for `G ∈ F₇`:
 
 *Needs:* §9.1, §8.2, §4.1, §4.2.
 
-### 9.3 Pseudowheels (CRST §18)
+### 9.3 Pseudowheels
 
 A *pseudowheel* is a triple `(X, Y, P)` such that `X`, `Y` are disjoint nonempty anticonnected sets,
 complete to each other; `P = p₁ ⋯ pₙ` is a path of `G ∖ (X ∪ Y)` with `n ≥ 5`; `p₁` and `pₙ` are the
@@ -2114,10 +2137,14 @@ for `G ∈ F₇`:
   edges of `P` has the parity of the number of elements of `{p₁, pₙ}` that are `Y`-complete.
 - **CRST 18.4** (p. 184). In a pseudowheel `(X, Y, P)`, the path `P` contains an odd number, at
   least three, of `Y`-complete edges, and has length at least six.
-- CRST 18.5 and 18.6 (pp. 185, 188), the attachments to `P` of a vertex, and of a connected set,
-  that is not `Y`-complete, for an optimal pseudowheel.
 - **CRST 18.7** (p. 190), step 8. If `G ∈ F₇` has a pseudowheel, then `G` admits a balanced skew
   partition. Hence every recalcitrant graph belongs to `F₈`.
+
+Route for CRST 18.7 (CRST, pp. 185–190). Take an optimal pseudowheel `(X, Y, P)`. CRST first prove
+18.5 and 18.6 (pp. 185, 188), on the attachments to `P` of a vertex, and of a connected set, that is
+not `Y`-complete; then CRST 15.2 (§8.2), applied to `Y` and the set of `Y`-complete vertices, gives
+a balanced skew partition or a connected set whose attachments to `P` contradict 18.6. The two
+lemmas are steps of this route, not targets.
 
 **Checks.**
 - The restriction to length at least two in CRST 18.3 is needed: a `Y`-complete edge of `P` is a
@@ -2131,7 +2158,7 @@ for `G ∈ F₇`:
 
 *Needs:* §9.1, §9.2, §8.2, §7.5, §4.1, §4.2, §4.4.
 
-### 9.4 Wheel systems (CRST §§19–21)
+### 9.4 Wheel systems
 
 A *frame* is a pair `(z, A₀)` of a vertex `z` and a nonempty connected set `A₀` not containing `z`
 or any neighbour of `z`. With respect to a frame, a *wheel system of height `t ≥ 1`* is a sequence
@@ -2150,22 +2177,22 @@ that `xᵢ` has a neighbour in `Aᵢ₋₁`. A nonempty anticonnected set `Y` di
 *hub* for the wheel system when `z, x₀, …, x_{t−1}` are `Y`-complete and `x_t` is not (CRST, pp.
 191–192).
 
-Let `x₀, …, x_t` be a wheel system and `Y` a nonempty anticonnected set disjoint from `{z, x₀, …,
-x_t}` such that `x₀, …, x_{t−1}` are `Y`-complete and `x_t` is not. The system is a *`Y`-diamond*
-when `t ≥ 3`, `x_t` is `X_{t−2}`-complete and `x_t` has a neighbour in `A_{t−2}`; a *`Y`-square*
-when `t ≥ 3`, `x_t` is adjacent to `x_{t−1}`, `x_t` has no neighbour in `A_{t−2}`, and some vertex
-of `A_{t−1}` adjacent to `x_t` has a neighbour in `A_{t−2}`. A `Y`-diamond is *polished* when `t ≥
-4`, `x_{t−1}` is not `X_{t−3}`-complete, `x_t` has no neighbour in `A_{t−3}`, `x_{t−1}` has a
-neighbour in `A_{t−3}`, and some vertex of `A_{t−2}` adjacent to both `x_t` and `x_{t−1}` has a
-neighbour in `A_{t−3}` (CRST, p. 200).
+Let `x₀, …, x_t` be a wheel system and `Y` a nonempty anticonnected set disjoint from
+`{z, x₀, …, x_t}` such that `x₀, …, x_{t−1}` are `Y`-complete and `x_t` is not. The system is a
+*`Y`-diamond* when `t ≥ 3`, `x_t` is `X_{t−2}`-complete and `x_t` has a neighbour in `A_{t−2}`; a
+*`Y`-square* when `t ≥ 3`, `x_t` is adjacent to `x_{t−1}`, `x_t` has no neighbour in `A_{t−2}`, and
+some vertex of `A_{t−1}` adjacent to `x_t` has a neighbour in `A_{t−2}`. A `Y`-diamond is *polished*
+when `t ≥ 4`, `x_{t−1}` is not `X_{t−3}`-complete, `x_t` has no neighbour in `A_{t−3}`, `x_{t−1}`
+has a neighbour in `A_{t−3}`, and some vertex of `A_{t−2}` adjacent to both `x_t` and `x_{t−1}` has
+a neighbour in `A_{t−3}` (CRST, p. 200).
 
 Prove:
 
-- **CRST 19.1**, restated as **CRST 21.3** (pp. 192, 214). Let `G ∈ F₈`, `(z, A₀)` a frame, and `x₀,
-  …, x_{t+1}` a wheel system with hub `Y` and `t ≥ 1`. Assume that at most one member of `Y` has no
-  neighbour in `A₁`, and that for every `r` with `1 ≤ r ≤ t` such that `x₀, x₁, …, x_r, x_{t+1}` is
-  a wheel system, every member of `Y` has a neighbour in `A_r ∪ {x_{t+1}}`. Then there is a wheel
-  with hub `Y`.
+- **CRST 19.1**, restated as **CRST 21.3** (pp. 192, 214). Let `G ∈ F₈`, `(z, A₀)` a frame, and
+  `x₀, …, x_{t+1}` a wheel system with hub `Y` and `t ≥ 1`. Assume that at most one member of `Y`
+  has no neighbour in `A₁`, and that for every `r` with `1 ≤ r ≤ t` such that
+  `x₀, x₁, …, x_r, x_{t+1}` is a wheel system, every member of `Y` has a neighbour in
+  `A_r ∪ {x_{t+1}}`. Then there is a wheel with hub `Y`.
 - **CRST 19.2** (p. 193). Let `G ∈ F₇`, `(z, A₀)` a frame and `x₀, x₁, x₂` a wheel system. Let `Y`
   be an anticonnected set not containing `z, x₀, x₁, x₂` such that `x₀`, `x₁` are `Y`-complete and
   `x₂` is not, and every vertex of `Y` nonadjacent to `x₂` has a neighbour in `A₁` and is adjacent
@@ -2174,17 +2201,18 @@ Prove:
 - **CRST 20.1** (p. 200). Let `G ∈ F₇` and `(z, A₀)` a frame. If `Y` is a nonempty anticonnected set
   disjoint from `A₀ ∪ {z}` and there is a `Y`-diamond or a `Y`-square, then `z` is `Y`-complete and
   `G` has a wheel with hub `Y`.
-- CRST 20.2 to 20.5 (pp. 201–206), the four lemmas from which 20.1 follows by induction on the
-  height: the cases of height three and four, and the reductions of a `Y`-diamond, a `Y`-square and
-  a polished `Y`-diamond to smaller ones.
-- CRST 21.1 (p. 208), three sufficient conditions on a path for a wheel with hub `Y`, and CRST 21.2
-  (p. 209), the case of 19.1 in which `x_{t+1}` has no neighbour in `A_{t−1}`, for `G ∈ F₇` and a
-  set `Y` that is the second member of no pseudowheel.
+
+Route for CRST 20.1 (CRST, pp. 200–206): induction on the height, through four lemmas, CRST 20.2 to
+20.5 (pp. 201–206): the cases of height three and four, and the reductions of a `Y`-diamond, a
+`Y`-square and a polished `Y`-diamond to smaller ones. They are steps of this route, not targets.
 
 Route for CRST 19.1 (CRST, pp. 192 and 214): choose `r` least such that `x_{t+1}` has a neighbour in
 `A_r` and a nonneighbour in `X_r`. If `r = 1` apply 19.2; if `r > 1` and `x_{t+1}` has a neighbour
 in `A_{r−1}` and is `X_{r−1}`-complete, the system `x₀, …, x_r, x_{t+1}` is a `Y`-diamond and 20.1
-applies; if `r > 1` and `x_{t+1}` has no neighbour in `A_{r−1}`, apply 21.2.
+applies; if `r > 1` and `x_{t+1}` has no neighbour in `A_{r−1}`, apply CRST 21.2 (p. 209), the case
+of 19.1 in which `x_{t+1}` has no neighbour in `A_{t−1}`, for `G ∈ F₇` and a set `Y` that is the
+second member of no pseudowheel. CRST prove 21.2 from CRST 21.1 (p. 208), three sufficient
+conditions on a path for a wheel with hub `Y`. 21.1 and 21.2 are steps of this route, not targets.
 
 Note on the printed proof of 19.2 (pp. 193–200). Its claim (1) appeals to the minimality of `Y` for
 a wheel whose rim lies in `{x₀, x₁, z} ∪ A₁`, not in the smaller set `A` chosen before it, and the
@@ -2204,7 +2232,7 @@ in which `x₂` is adjacent to `y` is treated separately.
 
 *Needs:* §9.1, §9.2, §9.3, §8.2, §4.1, §4.2.
 
-### 9.5 The end of wheels and steps 9 to 11 (CRST §§22–23)
+### 9.5 Optimal wheels and steps 9 to 11
 
 A wheel `(C, Y)` is *optimal* when no wheel `(C′, Y′)` has `Y ⊊ Y′`. A *kite* for a wheel `(C, Y)`
 is a vertex outside `Y ∪ V(C)`, not `Y`-complete, with at least four neighbours in `C`, three of
@@ -2219,15 +2247,10 @@ that for every hole `C` of length at least six no vertex has three consecutive n
 and the same holds in `Gᶜ` (CRST, pp. 58–59). Prove:
 
 - `F₉` and `F₁₀` are closed under induced subgraphs, isomorphism and complementation.
-- CRST 22.1 and 22.2 (pp. 214–215), the extension of a wheel system to one with hub `Y` in a graph
-  of `F₈` without balanced skew partition, and its combination with 19.1.
-- CRST 22.3, 22.4 and 22.5 (pp. 215–218): in a graph of `F₈` without balanced skew partition, an
+- **CRST 22.3 to 22.5** (pp. 215–218). In a graph of `F₈` without balanced skew partition, an
   optimal wheel has no kite, and no vertex of its rim has a tail.
-- CRST 23.1 (p. 219), the path through three consecutive `Y`-complete vertices of an optimal wheel.
 - **CRST 23.2** (p. 219), step 9. A graph of `F₈` that admits no balanced skew partition has no
   wheel. Hence every recalcitrant graph belongs to `F₉`.
-- CRST 23.3 (p. 221), the nonexistence of a vertex complete to a wheel system and its `z` with a
-  neighbour in `A_s`, in a graph of `F₉` without balanced skew partition.
 - **CRST 23.4** (p. 222), step 10. If `G ∈ F₉` admits no balanced skew partition and `C` is a hole
   of length at least six, then no vertex outside `C` has three consecutive neighbours in `C`. Hence
   every recalcitrant graph belongs to `F₁₀`.
@@ -2236,6 +2259,14 @@ and the same holds in `Gᶜ` (CRST, pp. 58–59). Prove:
 
 In CRST 23.2 and 23.4 the appeal to a general skew partition is through CRST 15.1: a graph of `F₆`
 without balanced skew partition has no skew partition.
+
+Route (CRST, pp. 214–222). On the way to 22.3 to 22.5, 23.2 and 23.4, CRST prove four lemmas that
+are steps of these routes and not targets: 22.1 and 22.2 (pp. 214–215), the extension of a wheel
+system to one with hub `Y` in a graph of `F₈` without balanced skew partition, and its combination
+with 19.1; 23.1 (p. 219), a path through three consecutive `Y`-complete vertices of an optimal
+wheel, used for 23.2; and 23.3 (p. 221), which excludes, in a graph of `F₉` without balanced skew
+partition, a vertex complete to a wheel system and to its `z` with a neighbour in `A_s`, used for
+23.4.
 
 **Checks.**
 - A vertex of a hole `C` of length at least six has exactly two neighbours in `C`, and they are not
@@ -2261,7 +2292,7 @@ Layers 1 to 8.
 
 ## Layer 10: the decomposition theorem and the strong perfect graph theorem
 
-### 10.1 Graphs without long antiholes and step 12 (CRST §24)
+### 10.1 Graphs without long antiholes and step 12
 
 Define `F₁₁`: the `G ∈ F₁₀` in which every antihole has length four (CRST, pp. 58–59); it is closed
 under induced subgraphs and isomorphism. Prove:
@@ -2323,7 +2354,8 @@ length at least five, which suffices when 24.6 is applied with a vertex of `X₃
 Prove:
 
 - **CRST 13.5** (p. 154). If `G` is recalcitrant, then `G` or `Gᶜ` is bipartite.
-- `IsBerge.isBasic_or_decomposition`, **CRST 1.3** (p. 54): for every finite Berge graph `G`, either
+- `IsBerge.isBasic_or_decomposition`, **CRST 1.3** (p. 54; see also Trotignon, Theorem 6.1, p. 17,
+  whose 2-joins may also have a path side of even length): for every finite Berge graph `G`, either
   `G` is basic, or one of `G`, `Gᶜ` admits a proper 2-join, or `G` admits a proper homogeneous pair,
   or `G` admits a balanced skew partition.
 
@@ -2356,8 +2388,8 @@ so it is basic after all.
 Prove:
 
 - `not_isMinimumImperfect`: no graph is minimum imperfect (CRST, proof of 1.2, p. 56).
-- `isPerfect_iff_isBerge`, **CRST 1.2** (p. 52): a graph is perfect if and only if it is Berge. No
-  finiteness is assumed.
+- `isPerfect_iff_isBerge`, **CRST 1.2** (p. 52; Trotignon, Theorem 1.1, p. 3): a graph is perfect if
+  and only if it is Berge. No finiteness is assumed.
 - `forall_chromaticNumber_induce_eq_cliqueNum_iff`: for a finite graph `G`, `χ(G[s]) = ω(G[s])` for
   every set `s` of vertices if and only if for no odd `n ≥ 5` is `cycleGraph n` an induced subgraph
   of `G` or of `Gᶜ`.
@@ -2457,10 +2489,11 @@ clique blow-ups and the weighted cover theorem; star cutsets, antitwins and the 
 minimal imperfect graphs of §2.3; the perfection of bipartite graphs, of line graphs of bipartite
 graphs and of double split graphs; 2-joins and their blocks, homogeneous pairs, skew partitions and
 balanced pairs, with the theorems that minimal or minimum imperfect graphs admit none; the
-Roussel–Rubio lemma and the statements of CRST §§2–4; subdivisions, appearances, strip systems,
+Roussel–Rubio lemma and the other statements of Layer 4; subdivisions, appearances, strip systems,
 knots, striations, prisms, staircases, cubes, wheels, pseudowheels and wheel systems with the
-statements of CRST §§5–24; the classes `F₁` to `F₁₁`; the decomposition theorem; and the strong
-perfect graph theorem with its two corollaries on minimal imperfect graphs.
+structural theorems stated about them in Layers 5 to 10; the classes `F₁` to `F₁₁`; the
+decomposition theorem; and the strong perfect graph theorem with its two corollaries on minimal
+imperfect graphs.
 
 Already in the libraries and therefore not targets:
 
@@ -2565,7 +2598,8 @@ theorem; infinite graphs beyond the statement of the strong perfect graph theore
 - §2.1: `IsPerfect G`, that is `χ(G[s]) = ω(G[s])` for every finite set `s`; an induced subgraph of
   a perfect graph is perfect, and a graph isomorphic to a perfect graph is perfect. Used throughout.
 - §4.1: `replicate G x` on `Option V` and `IsPerfect.replicate`. Used in §2.2 and §3.1.
-- §4.2: `isPerfect_compl_iff`. Used in §1.3, §1.4, §2.4, §2.5 and through them in Layers 3 and 10.
+- §4.2: `TauCetiRoadmap.PerfectAndChordalGraphs.isPerfect_compl_iff`. Used in §1.3, §1.4, §2.4,
+  §2.5 and through them in Layers 3 and 10.
 
 ### From TauCetiRoadmap.GraphConnectivityAndFlows
 
@@ -2584,12 +2618,15 @@ theorem; infinite graphs beyond the statement of the strong perfect graph theore
   M-joins and bicographs, and has other statements of 4.6, 5.7, 8.5, 11.3, 12.1, 13.6, 15.5, 21.2
   and 22.5; it is not the source here.
 - [Trotignon] Nicolas Trotignon, *Perfect graphs: a survey*, arXiv:1301.5149v7, 2015: Lemma 2.1 (p.
-  5) for §2.1, Lemma 4.1 (p. 11) for §2.3, Lemma 7.1 (pp. 20–23) for §4.1, §3 (pp. 7–9) on the basic
-  classes, §10 on trigraphs and §11 on even pairs for the Scope.
+  5) for §2.1, Lemma 4.1 (p. 11) for §2.3, Lemma 7.1 (pp. 20–23) for §4.1, Theorem 4.4 (p. 13) for
+  §3.3, Theorem 6.1 (p. 17, with a broader notion of 2-join) for §10.2, Theorem 1.1 (p. 3) for
+  §10.3, §3 (pp. 7–9) on the basic classes, §10 on trigraphs and §11 on even pairs for the Scope.
 - [Cornuéjols] Gérard Cornuéjols, *The strong perfect graph conjecture*, Proceedings of the
-  International Congress of Mathematicians, Beijing 2002, Vol. III, from p. 547: §3, "2-Join", with
-  the definition of the blocks, the theorem that a graph with a 2-join is perfect if and only if its
-  blocks are, the four claims of its proof and its corollary, for §3.1.
+  International Congress of Mathematicians, Beijing 2002, Vol. III, from p. 547 (also
+  arXiv:math/0304464, with the same page numbers): §3, "2-Join", with the definition of the blocks
+  (Definition 3.1), the theorem that a graph with a 2-join is perfect if and only if its blocks are
+  (Theorem 3.2, p. 550), the four claims of its proof and its corollary (Corollary 3.3, p. 552), for
+  §3.1.
 - [Chvátal–Sbihi] Vašek Chvátal and Najiba Sbihi, *Bull-free Berge graphs are perfect*, Graphs and
   Combinatorics 3 (1987), 127–139: the section "The Results" for the definitions of homogeneous
   pairs, homogeneous sets, antitwins and star cutsets and the graph `H₀`, and the section "The
