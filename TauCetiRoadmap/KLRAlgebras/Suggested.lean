@@ -163,9 +163,11 @@ theorem demazure_spec (r : Fin n) (f : MvPolynomial (Fin (n + 1)) k) :
     AlgEquiv.apply_symm_apply, e] at key
   exact key
 
+/-- The polynomial divided difference `∂_r` squares to zero (README §0.1). -/
 theorem demazure_comp_self (r : Fin n) : demazure k n r ∘ₗ demazure k n r = 0 :=
   sorry
 
+/-- Divided differences at adjacent indices satisfy the braid relation (README §0.1). -/
 theorem demazure_braid (r : Fin n) (s : Fin n) (hs : (s : ℕ) = r + 1) :
     demazure k n r ∘ₗ demazure k n s ∘ₗ demazure k n r =
       demazure k n s ∘ₗ demazure k n r ∘ₗ demazure k n s :=
@@ -246,6 +248,7 @@ def KLRParameters.IsFiltered (P : KLRParameters D k) : Prop :=
     (p * D.symmetrizer i + q * D.symmetrizer j : ℤ) ≤ -(D.symmetrizer i * D.cartan i j)
 
 omit [DecidableEq ι] in
+/-- Every homogeneous choice of KLR parameters is filtered (README §1.2). -/
 theorem KLRParameters.IsHomogeneous.isFiltered {P : KLRParameters D k} (hP : P.IsHomogeneous) :
     P.IsFiltered :=
   fun i j p q he h => (hP i j p q he h).le
@@ -424,6 +427,7 @@ def klrGrading (d : ℤ) : Submodule k (KLRAlgebra P ν) :=
     (l.map fun g => genDegree (D := D) ν g.1 g.2).sum = d ∧
       x = (l.map fun g => gen P ν g.1 * gen P ν (Gen.idem g.2)).prod}
 
+/-- For homogeneous parameters, `R(ν)` is the direct sum of its degree submodules (README §1.2). -/
 theorem directSumDecomposition_klrGrading (hP : P.IsHomogeneous) :
     Nonempty (DirectSum.Decomposition (klrGrading P ν)) :=
   sorry
