@@ -334,7 +334,9 @@ Tao, p. 130 and p. 141, states the heuristic `s ≥ max(s_c, s_l, 0)`.
 
 Route (Lindblad–Sogge): contraction in mixed norms with the Strichartz estimates at regularity `γ`.
 In the superconformal range the estimate carries a fractional derivative, and the nonlinear term is
-controlled by the fractional chain rule. Sharpness comes from scaling for `γ < s_c` and, for
+controlled by the fractional chain rule, DispersiveHarmonicAnalysis §4.1 with
+`G(z) = C²|z|^{p−1}`: the two conditions on `F` give `|F′(u)| ≤ C²|u|^{p−1}`, and
+`|τv + (1 − τ)w|^{p−1} ≤ |v|^{p−1} + |w|^{p−1}`. Sharpness comes from scaling for `γ < s_c` and, for
 `γ < s_l`, from Lorentz boosts of the ordinary-differential-equation blow-up solution, which
 concentrate along a light ray.
 
@@ -1242,8 +1244,9 @@ below (file paths under `TauCeti/Analysis/PDE/Wave/`).
 
 - §1.1: the Riesz derivative `D^s`, consumed in §2.3; §1.2: the Littlewood–Paley characterization,
   consumed in §2.1–§2.2 for `d ≥ 7`.
-- §4.1 and §4.3: the fractional chain rule for `C¹` functions and its power-nonlinearity
-  corollary, consumed in §2.3, and in §2.1–§2.2 for `d ≥ 7`.
+- §4.1 and §4.3: the fractional chain rule `‖D^s F(u)‖_p ≤ C‖G(u)‖_{p₁}‖D^s u‖_{p₂}` for `C¹`
+  functions `F` with `F(0) = 0` and any `G` with `|F′(τv + (1 − τ)w)| ≤ G(v) + G(w)`, and its
+  power-nonlinearity corollary, consumed in §2.3, and in §2.1–§2.2 for `d ≥ 7`.
 
 ## References
 
