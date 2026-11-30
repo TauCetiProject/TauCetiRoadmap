@@ -56,6 +56,15 @@ Layers 5–6 depend only on QuantumEnvelopingAlgebras Layers 1–4 and on Layers
 proceed in parallel with Layers 7–9. The general theorem 9.1 depends only on PivotalSpherical and
 TemperleyLieb Layer 7.
 
+`Suggested.lean` suggests Lean forms for some targets. It gives real definitions for the data of
+Layer 0 (the alcove `C_ℓ`, Sawin's bound, the walls and translations of `W_ℓ`, and `d_λ`) and for
+the Kac–Walton numbers. It states the alcove and dimension facts of 0.3–0.4, the complete
+reducibility of 3.2, the general theorem 9.1 for an abstract category with the hypotheses named
+there, and the rank-one checks of 10.1. The headline of 9.3–9.5, with the twist of 2.3, appears as
+the existence of a fusion category with simple classes `C_ℓ`, dimensions `d_λ(q)`, twists
+`q^((λ, λ+2ρ))` and Kac–Walton fusion rules. Statements about `Rep_q(g)` and `Tilt_q(g)`
+themselves wait for the integral form `U_A`.
+
 ## Conventions
 
 - **Datum.** Cartan matrix in QuantumEnvelopingAlgebras' row convention `aᵢⱼ = ⟨αⱼ, hᵢ⟩`.
