@@ -2,7 +2,7 @@
 
 **Summary.** This roadmap develops approximation theory for full subcategories, resolving and coresolving subcategories, bounds on homological dimensions, and classical tilting and cotilting for Artin algebras. Its main correspondence is the Auslander–Reiten bijection between tilting modules of bounded projective dimension and contravariantly finite resolving subcategories with the same bound. It also supplies the Auslander–Smalø restriction theorem, the derived equivalence induced by a tilting module, and the categorical foundations of rejective subcategories.
 
-**ArtinAlgebras** supplies the ambient module, duality and relative Auslander–Reiten infrastructure. **DerivedModuleAlgebra** and the native derived-category library supply resolutions and derived functors. 
+**ArtinAlgebras** supplies the ambient module, duality and relative Auslander–Reiten infrastructure. **DerivedModuleAlgebra** and the native derived-category library supply resolutions and derived functors.
 
 Layers 0–1 build subcategory operations, homological bounds and approximations. Layer 2 proves the tilting correspondence; Layer 3 constructs the shared bimodule functors and proves the tilting derived equivalence; Layer 4 develops rejective subcategories.
 
@@ -69,7 +69,6 @@ The general formula is \({}^\perp(T^\perp)\), not \({}^\perp T\).
 2. Lift these functors to complexes using native balanced tensor products and Hom complexes with their differentials and signs. Construct derived functors on the bounded-above/projective and bounded-below/injective domains and the comparison with native localization and Ext. Prove the derived adjunction and identify its unit and counit.
 3. If \(U_B\) has finite projective dimension, prove that derived tensor preserves bounded complexes with finitely generated cohomology. If \({}_AU\) has finite projective dimension, prove the corresponding assertion for derived Hom. When both hold, obtain an adjunction between the two bounded derived categories. Supply the cohomological bounds from the two projective dimensions and the Artin-finiteness proof for the cohomology modules.
 
-
 **T3.2 — Tilting bimodule.** For an Artin algebra \(A\) and classical tilting module \(T\), set \(B=\operatorname{End}_A(T)^{\mathrm{op}}\). Construct the \(A\)-\(B\)-bimodule structure on \(T\), prove that \(B\) is an Artin \(R\)-algebra and verify the finite-generation and finite-projective-dimension hypotheses on both sides required by T3.1. Specialize its adjunction to
 \[
 T\otimes_B^{\mathbf L}-\ \dashv\ \mathbf R\operatorname{Hom}_A(T,-).
@@ -82,13 +81,13 @@ D^b(A\text{-}\mathrm{mod})\simeq D^b(B\text{-}\mathrm{mod}).
 \]
 Use a bounded projective resolution of \(T\), its self-orthogonality, and the finite coresolution of \(A\) to establish the required generation and adjunction isomorphisms. Distinguish generation of the perfect category from equality of that category with all of \(D^b(A\text{-}\mathrm{mod})\); the latter requires finite global dimension and is not assumed here. Supply the restriction to bounded finitely generated complexes using Artin finiteness. [Ha88 for projective dimension at most one; CPS86 for finite projective dimension; Ri, Theorem 6.4 and Proposition 8.1; K21, §9.2.]
 
-For \(M\in T^\perp\), identify \(\mathbf R\operatorname{Hom}_A(T,M)\) with \(\operatorname{Hom}_A(T,M)\) in degree zero and prove exactness of this Hom functor on short exact sequences in \(T^\perp\). Prove transport under additive equivalence of tilting generators, with the resulting Morita comparison of endomorphism algebras. The essential image of a standard- or costandard-filtered subcategory, and the Ringel-dual order, belong to StratifiedAlgebras.
+For \(M\in T^\perp\), identify \(\mathbf R\operatorname{Hom}_A(T,M)\) with \(\operatorname{Hom}_A(T,M)\) in degree zero and prove exactness of this Hom functor on short exact sequences in \(T^\perp\). Prove transport under additive equivalence of tilting generators, with the resulting Morita comparison of endomorphism algebras. The essential images of standard- and costandard-filtered subcategories and the Ringel-dual order are outside this roadmap.
 
 ## Layer 4: Rejective subcategories
 
 **T4.1 — Adjoints and approximations.** In an additive category define a right rejective full additive subcategory by a right adjoint to inclusion with monic counit. Define left rejectivity using a left adjoint with epic unit. Prove equivalence with the existence, for every object, of a monic right approximation or an epic left approximation respectively. Construct the adjoints from the unique factorization and prove invariance under additive equivalence and duality. Monic and epic refer to the stated ambient category. [Tsu, Definition 3.11 and Proposition 3.12.]
 
-**T4.2 — Factorization ideals and total rejective chains.** Construct the ideal of maps factoring through an additive subcategory and its additive quotient category, using the native ideal and quotient interfaces. In a Krull–Schmidt category define cosemisimplicity by vanishing of the radical of this quotient. Define a total right rejective chain by requiring each term to be right rejective in the original ambient category and cosemisimple in the preceding term; give the dual definition and distinguish it from rejectivity only inside successive terms. Prove equivalence transport and the basic radical criterion. [Tsu, Definitions 3.17 and 3.19.] 
+**T4.2 — Factorization ideals and total rejective chains.** Construct the ideal of maps factoring through an additive subcategory and its additive quotient category, using the native ideal and quotient interfaces. In a Krull–Schmidt category define cosemisimplicity by vanishing of the radical of this quotient. Define a total right rejective chain by requiring each term to be right rejective in the original ambient category and cosemisimple in the preceding term; give the dual definition and distinguish it from rejectivity only inside successive terms. Prove equivalence transport and the basic radical criterion. [Tsu, Definitions 3.17 and 3.19.]
 
 ## Worked examples and nonexamples
 
@@ -99,7 +98,7 @@ For \(M\in T^\perp\), identify \(\mathbf R\operatorname{Hom}_A(T,M)\) with \(\op
 
 ## Scope and ownership
 
-This roadmap owns the general approximation, resolving/coresolving, classical tilting/cotilting and rejective-category results specified above. It depends on ArtinAlgebras and the general exact/derived infrastructure, not on a highest weight roadmap. The construction of characteristic tilting modules, standard and proper filtrations, Ringel duality, stratified finitistic-dimension bounds, and strong heredity-chain recognition remain in StratifiedAlgebras. The integral and semi-infinite tilting statements remain in their respective roadmaps.
+This roadmap owns the general approximation, resolving/coresolving, classical tilting/cotilting and rejective-category results specified above. It depends on ArtinAlgebras and the general exact/derived infrastructure, not on a highest weight roadmap. Characteristic tilting modules, standard and proper filtrations, Ringel duality, stratified finitistic-dimension bounds, strong heredity-chain recognition, and integral and semi-infinite tilting theory are outside this roadmap.
 
 Infinitely generated tilting modules, general tilting-object theory in arbitrary exact categories, classification of arbitrary tilting complexes, silting, \(\tau\)-tilting and cluster tilting are outside this scope. Cellularity, graded/Koszul highest weight theory, highest weight covers, double-centralizer theory and exact Borel subalgebras are also outside this roadmap.
 
@@ -121,9 +120,6 @@ The native `TauCeti/CategoryTheory/Preadditive/Radical/Approximation.lean` const
 
 [GrothendieckEulerForms](../../GrothendieckEulerForms/README.md) supplies induced exact structures and exact functors; its §§3.1–3.2 specify the finite resolutions and the resolving-subcategory package that T0.2 and T1.2 consume. [StablePeriodicCurved](../../StablePeriodicCurved/README.md), Layer 0, supplies relative projective/injective and factorization-ideal interfaces; its [§2.7](../../StablePeriodicCurved/README.md#27-the-kellervossieck-comparison) supplies the derived category of an exact category when that comparison is needed. [DerivedModuleAlgebra](../../DerivedModuleAlgebra/README.md), §0.I.1, supplies K-injective replacements over associative rings, alongside native derived-category and Ext interfaces. T3 owns the tilting-specific generation, boundedness and adjunction-isomorphism proofs.
 
-### Consumers
-
-
 ## References
 
 - **[AR]** M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*, Advances in Mathematics 86 (1991), 111–152. [DOI](https://doi.org/10.1016/0001-8708(91)90037-8). Sections 1 and 5, especially 1.3 and Theorem 5.5, supply the approximation and correspondence foundations.
@@ -134,4 +130,4 @@ The native `TauCeti/CategoryTheory/Preadditive/Radical/Approximation.lean` const
 - **[Miy86]** Y. Miyashita, *Tilting modules of finite projective dimension*, Mathematische Zeitschrift 193 (1986), 113–146. Source of the finite-projective-dimension tilting modules of T2.1.
 - **[CPS86]** E. Cline, B. Parshall and L. Scott, *Derived categories and Morita theory*, Journal of Algebra 104 (1986), 397–409. Derived equivalence for tilting modules of finite projective dimension.
 - **[Ha88]** D. Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional Algebras*, LMS Lecture Note Series 119 (1988). Derived equivalence for tilting modules of projective dimension at most one.
-- **[Tsu]** M. Tsukamoto, *Strongly quasi-hereditary algebras and rejective subcategories*, Nagoya Mathematical Journal 237 (2020), 10–38. [DOI](https://doi.org/10.1017/nmj.2018.9); [preprint v3](https://arxiv.org/pdf/1705.03279v3). Definitions 3.11, 3.17 and 3.19 and Proposition 3.12 supply the abstract rejective-category interface. Its strong quasiheredity results are used by StratifiedAlgebras, not duplicated here.
+- **[Tsu]** M. Tsukamoto, *Strongly quasi-hereditary algebras and rejective subcategories*, Nagoya Mathematical Journal 237 (2020), 10–38. [DOI](https://doi.org/10.1017/nmj.2018.9); [preprint v3](https://arxiv.org/pdf/1705.03279v3). Definitions 3.11, 3.17 and 3.19 and Proposition 3.12 supply the abstract rejective-category interface. Its strong quasiheredity results are outside this roadmap.
