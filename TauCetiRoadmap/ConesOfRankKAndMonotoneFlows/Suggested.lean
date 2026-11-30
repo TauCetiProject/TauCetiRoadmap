@@ -127,9 +127,9 @@ def IsPseudoOrdered (x : D) : Prop :=
 
 variable {φ C}
 
-/-- 2.1 A strongly monotone semiflow is monotone. -/
-theorem IsStronglyMonotoneWrt.isMonotoneWrt (h0 : (0 : E) ∈ C)
-    (hφ : IsStronglyMonotoneWrt φ C) : IsMonotoneWrt φ C := sorry
+/-- 2.1 A strongly monotone semiflow is monotone, for every set `C`. -/
+theorem IsStronglyMonotoneWrt.isMonotoneWrt (hφ : IsStronglyMonotoneWrt φ C) :
+    IsMonotoneWrt φ C := sorry
 
 /-- 2.2 (Feng–Wang–Wu, Theorem D.) The ω-limit set of a precompact orbit that is not
 pseudo-ordered is unordered. -/

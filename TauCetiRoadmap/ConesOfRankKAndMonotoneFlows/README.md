@@ -39,9 +39,9 @@ forward orbit are related; a set is *ordered* when any two of its points are rel
   origin, `F` is continuously differentiable and `C`-cooperative, and a solution with nonempty
   compact ω-limit set free of equilibria has its velocity in `C` at some time, then that ω-limit
   set is a periodic orbit.
-- *Quadratic cones* (R. A. Smith; Sánchez; Feng–Wang–Wu). If `Q` is a quadratic form that is
-  negative
-  definite on a subspace of dimension `k` and positive definite on a complement, then
+- *Quadratic cones* (R. A. Smith; Sánchez; Feng–Wang–Wu). If `Q` is a quadratic form on a
+  finite-dimensional real normed space that is negative definite on a subspace of dimension `k`
+  and positive definite on a complement, then
   `{x | Q x ≤ 0}` is a cone of rank `k`, and a field `F` with
   `B(x − y, F x − F y + λ (x − y)) < 0` for all `x ≠ y`, where `B` is the bilinear form of `Q`
   and `λ` a real constant, is strongly monotone with respect to it. For `k = 2` the
@@ -258,7 +258,8 @@ Feng–Wang–Wu, Definition 2.2, for `k`-solid cones on a Banach space):
 
 Prove:
 
-- A strongly monotone semiflow is monotone (`IsStronglyMonotoneWrt.isMonotoneWrt`).
+- A strongly monotone semiflow is monotone (`IsStronglyMonotoneWrt.isMonotoneWrt`), for every
+  set `C`: for `x = y` the hypothesis `x ∼ y` already says `0 ∈ C`.
 - (Feng–Wang–Wu, Remark 3.2.) If `φ` is strongly monotone, `x ≠ y`, `x ∼ y` and `τ > 0`,
   there are neighbourhoods `U` of `x` and `V` of `y` in `D` with `φ t u ∼ φ t v` for all
   `u ∈ U`, `v ∈ V` and `t ≥ τ`.
@@ -297,7 +298,9 @@ A point that is not pseudo-ordered has an unordered forward orbit. Prove:
   neighbourhoods `U`, `V` and `T` with `φ T '' U ∼ φ T '' V`; the orbit of `x` visits both, at times
   `t₁ ≠ t₂`, so `φ (t₁ + T) x ∼ φ (t₂ + T) x`. If these two points are distinct, `x` is
   pseudo-ordered. If they are equal, the orbit of `x` is eventually periodic, so `ω(x)` is contained
-  in the forward orbit, which is unordered.
+  in the forward orbit, which is unordered. Neither this route nor the proof of the statement of
+  2.1 that it uses (Remark 3.2) needs the precompactness of the orbit or the standing hypotheses
+  on `C`.
 
 **Checks.**
 - For the linear flow `(e^t x, e^t y, e^(−t) z)` and `C = {x² + y² ≥ z²}`: a point with
@@ -531,7 +534,9 @@ Prove:
   `IsStronglyMonotoneOn F C S` (`isStronglyMonotoneOn_of_polar_neg`). Route: for two solutions
   `u, v` in `S` with `u 0 ≠ v 0`, uniqueness backwards in time gives `u t ≠ v t` throughout, and
   `d/dt [e^(2λt) Q(u − v)] = 2 e^(2λt) B(u − v, F u − F v + λ (u − v)) < 0`; so `Q(u − v)` is
-  negative at positive times when it is nonpositive at time `0`.
+  negative at positive times when it is nonpositive at time `0`, and the open set
+  `{x | Q x < 0}` lies in `interior C`. The route does not use `W`, `H` or the definiteness of
+  `Q` on them.
 - *Differential form.* If moreover `S` is open and convex, `F` is continuously differentiable
   on `S`, and `B(z, fderiv ℝ F x z) + λ Q z < 0` for all `x ∈ S` and all `z ≠ 0`, then the
   hypothesis of the previous bullet holds, by integrating along the segment from `y` to `x`.
@@ -558,7 +563,9 @@ Prove:
   with `Q ξ = 0`, then `F` is `{x | Q x ≤ 0}`-cooperative on `S`
   (`isCooperativeOn_of_polar_neg`). Route: for a solution `w` of `w' = A(t) w` with `w 0 ≠ 0`, the
   function `a t = Q (w t)` has `a' t = 2 ∫₀¹ B(w t, fderiv ℝ F (v t + s • (u t − v t)) (w t)) ds`,
-  which is negative whenever `a t = 0`; so `a 0 ≤ 0` gives `a t < 0` for `t > 0`. The hypothesis
+  which is negative whenever `a t = 0`; so `a 0 ≤ 0` gives `a t < 0` for `t > 0`, and `w t`
+  lies in the open set `{x | Q x < 0} ⊆ interior C`. As in the first bullet, the route does not
+  use `W`, `H` or the definiteness of `Q` on them. The hypothesis
   holds as soon as for every `x ∈ S` there is a real `λ(x)` with
   `B(ξ, fderiv ℝ F x ξ) + λ(x) Q ξ < 0` for all `ξ ≠ 0` (Sánchez's condition (8), p. 1989:
   `P DF(x) + DF(x)ᵀ P + 2λ(x) P` negative definite); with `λ` independent of `x` this is the
