@@ -17,7 +17,10 @@ public import TauCeti.Topology.Semicontinuity.GammaConvergence
 This file states the headlines of `README.md` that carry a Lean name, each with every conclusion
 the README attaches to it, against the pinned Mathlib and Tau Ceti, with `sorry` proofs and the
 definitions they need. These are suggested forms; the README's other headlines are targets of the
-same standing, stated in prose.
+same standing, stated in prose. Two of them are not stated here: convergence of Ritz values (1.3)
+is consumed from VariationalMethods §6.1, and plain convergence of the adaptive loop (6.1) needs
+a fixed subdivision forest of the cells (Verfürth §4.13.2.1), which `IsRefinement`, a relation
+between two meshes, does not provide.
 
 Conventions (README, Conventions): a variational eigenproblem is a compact form pair
 `P : CompactFormPair ℝ V H` with an explicit coercivity constant; its `n`-th eigenvalue
@@ -995,11 +998,12 @@ theorem exists_dorfler_contraction (σ lam Lam θ : ℝ) (k : ℕ) (hk : 1 ≤ k
           γ * ∑ i, residualIndicatorSq (T n) (D n) f (q n) i) := sorry
 
 /-- The approximation-class quasi-norm
-`|y|_{A_s} = sup_N N^s inf { ‖∇(y - v)‖ : v ∈ V(M), M ∈ 𝒯, #M ≤ #M₀ + N }` in `ℝ≥0∞`, over an
-admissible class `𝒯` of meshes of `Ω`. -/
+`|y|_{A_s} = sup_N (N + 1)^s inf { ‖∇(y - v)‖ : v ∈ V(M), M ∈ 𝒯, #M ≤ #M₀ + N }` in `ℝ≥0∞`,
+over an admissible class `𝒯` of meshes of `Ω`, with Pietsch's weights; its `N = 0` term is the
+best error on `V(M₀)`. -/
 def approxClassNorm (s : ℝ) (𝒯 : Set (SimplicialMesh d)) (M₀ : SimplicialMesh d) (k : ℕ)
     {Ω : Opens (E d)} (y : W1p0 volume Ω 2) : ℝ≥0∞ :=
-  ⨆ N : ℕ, (N : ℝ≥0∞) ^ s * ⨅ (M ∈ 𝒯) (_ : M.numCells ≤ M₀.numCells + N),
+  ⨆ N : ℕ, ((N : ℝ≥0∞) + 1) ^ s * ⨅ (M ∈ 𝒯) (_ : M.numCells ≤ M₀.numCells + N),
     ⨅ v ∈ lagrangeSubmoduleW1p0 Ω 2 M k,
       ENNReal.ofReal ‖W1p.gradient ((y : W1p volume Ω 2) - (v : W1p volume Ω 2))‖
 

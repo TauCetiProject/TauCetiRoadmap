@@ -171,7 +171,7 @@ eigenvalues converge to the first `N` eigenvalues, and the gap in `H` between `s
 and `spanFirst P (w n) N` tends to `0`.
 
 - **Convergence is norm convergence** (`eigenConverges_iff_tendsto_norm`): for finite-dimensional
-  subspaces `V_n` with solution maps S_n and any discrete eigenbases, `EigenConverges` holds iff
+  subspaces `V_n` with solution maps `Sₙ` and any discrete eigenbases, `EigenConverges` holds iff
   `‖T - T_n‖ → 0`. Boffi, Proposition 7.4, p. 50, with no density hypothesis on the `V_n`. Proof
   route: `T` and `T_n` are `H`-self-adjoint with `T - T_n ≥ 0`
   (`⟪(T - T_n) f, f⟫ = a((S₀ - S_n) f, (S₀ - S_n) f)`); one direction splits `f` along the first
@@ -180,7 +180,7 @@ and `spanFirst P (w n) N` tends to `0`.
   for every `f`, then `‖T - T_n‖ → 0`. Boffi, Proposition 7.6, pp. 50–51, which assumes `T`
   compact from `H` to `V` and the energy projections strongly convergent to the identity from `V`
   to `H`; here the hypothesis is on `T_n`. Proof route: the compactness is automatic
-  (`S₀ = A⁻¹ j*` with `j*` compact); the identity above gives S_n f → S₀ f in `V`, the energy
+  (`S₀ = A⁻¹ j*` with `j*` compact); the identity above gives `Sₙ f → S₀ f` in `V`, the energy
   projections are uniformly bounded, and uniform convergence on the compact image of the unit
   ball follows.
 - **Ritz values converge** (no Lean name; VariationalMethods §6.1): for nested subspaces with
@@ -191,13 +191,13 @@ and `spanFirst P (w n) N` tends to `0`.
 **Checks.**
 
 - Weighted pair `a(u, v) = Σ (k+1)² u_k v_k` on `ℓ²` (VariationalMethods §6.1) with
-  V_m = span{e₀, …, e_{m-1}}: T_m is `T` on the first `m` modes and `0` after,
-  `‖T - T_m‖ = 1/(m+1)² → 0`, and the discrete eigenvalues are exactly `1, 4, …, m²`.
-- Negative control (density): V_m = span{e₁, …, e_m} gives T_m e₀ = 0 and `‖T - T_m‖ ≥ 1`;
+  `Vₘ = span{e₀, …, eₘ₋₁}`: `Tₘ` is `T` on the first `m` modes and `0` after,
+  `‖T - Tₘ‖ = 1/(m+1)² → 0`, and the discrete eigenvalues are exactly `1, 4, …, m²`.
+- Negative control (density): `Vₘ = span{e₁, …, eₘ}` gives `Tₘ e₀ = 0` and `‖T - Tₘ‖ ≥ 1`;
   the first discrete eigenvalue is `4`, not `1`, so `EigenConverges` fails as well.
-- `IsSolutionMap`, `IsDiscreteEigenbasis` and `spanFirst` on V_1 = span{e₀ + e₁} of the weighted
-  pair: the Ritz value is `5/2`, S_1 f = (f₀ + f₁)/5 · (e₀ + e₁), and `spanFirst` is the line of
-  `e₀ + e₁`.
+- `IsSolutionMap`, `IsDiscreteEigenbasis` and `spanFirst` on `V₁ = span{e₀ + e₁}` of the
+  weighted pair: the Ritz value is `5/2`, `S₁ f = (f₀ + f₁)/5 · (e₀ + e₁)`, and `spanFirst` is
+  the line of `e₀ + e₁`.
 
 ## Layer 2: norm-convergent approximation of a compact operator
 
@@ -344,8 +344,8 @@ eigenspace is a hypothesis: every eigenfunction of `λ^{(l)}` lies in `H^{s+1}(�
 
 ## Layer 4: residual a posteriori estimates
 
-On a mesh `M` with a piecewise constant symmetric coefficient `D i` on cell `i`, a finite element
-function given by polynomials `q i` has the residual indicator
+On a mesh `M` with a piecewise constant coefficient `D i` on cell `i` (symmetry enters only in
+Layer 6), a finite element function given by polynomials `q i` has the residual indicator
 `η_K² = |K|^{2/d} ‖f + div(D_K ∇q_K)‖²_{L²(K)} + |K|^{1/d} Σ_F ‖[D ∇q] · n‖²_{L²(F)}`
 (`residualIndicatorSq`, with the polynomial flux `D_K ∇q_K` written `polyFlux`), with the sum over
 the facets of `K` and the jump zero on boundary facets
@@ -492,11 +492,14 @@ The energy of the error is `a(u - u_n, u - u_n) = ∫ A ∇(u - u_n) · ∇(u - 
   Lemma 9.5.14, p. 257, for the oscillation analogue). For `A = 1` the energy is
   `‖∇(u - u_n)‖²`; for a general `A` the contraction does not transfer to `‖∇(u - u_n)‖²`, which
   is only equivalent to the energy (see the Checks).
-- **Plain convergence** (no Lean name): let `d ≥ 2`, let every refinement subdivide each cell `K`
-  it refines into at least two subcells, each of volume between `q₋ |K|` and `q₊ |K|` for fixed
-  `0 < q₋ ≤ q₊ < 1`, let every marked cell be subdivided at least once, and let the meshes stay
-  shape regular. Let the marked set Mₙ satisfy `η_K ≤ g((Σ_{K' ∈ Mₙ} η_{K'}²)^{1/2})` for
-  every unmarked `K`, with one continuous `g` and `g(0) = 0` (Dörfler marking gives
+- **Plain convergence** (no Lean name), for the Poisson problem (`A = 1`) with Dirichlet data:
+  let `d ≥ 2`, let refinement follow a fixed quasi-regular subdivision of cells (every cell `K`
+  has a prescribed subdivision into at least two subcells, each of volume between `q₋ |K|` and
+  `q₊ |K|` for fixed `0 < q₋ ≤ q₊ < 1`, and a refinement replaces cells by iterated subcells, as
+  newest-vertex bisection does), let every marked cell be subdivided at least once, and let the
+  meshes stay shape regular. Let the marked set `Mₙ` satisfy
+  `η_K ≤ g((Σ_{K' ∈ Mₙ} η_{K'}²)^{1/2})` for every unmarked `K`, with one continuous `g` and
+  `g(0) = 0` (Dörfler marking gives
   `g(x) = x/θ`, the maximum strategy `g(x) = θ x`). Then `‖∇(u - u_n)‖ → 0` and
   `Σ_K η_K² → 0`, for every `θ` and without rates. Verfürth, Theorem 4.84, p. 269, under the
   assumptions of §4.13.2, pp. 265–268; §4.13.3, p. 268, checks them for conforming
@@ -521,9 +524,15 @@ The energy of the error is `a(u - u_n, u - u_n) = ∫ A ∇(u - u_n) · ∇(u - 
 
 ### 6.2 Optimal rate
 
-`approxClassNorm s 𝒯 M₀ k y` is `sup_N N^s inf {‖∇(y − v)‖ : v ∈ V_k(M), M ∈ 𝒯, #M ≤ #M₀ + N}`
-in `ℝ≥0∞`, over an admissible class `𝒯` of refinements of the initial mesh; it is
-Pietsch's quasi-norm with `q = ∞` for the scheme of adaptive finite element spaces.
+`approxClassNorm s 𝒯 M₀ k y` is
+`sup_N (N + 1)^s inf {‖∇(y − v)‖ : v ∈ V_k(M), M ∈ 𝒯, #M ≤ #M₀ + N}` in `ℝ≥0∞`, over an admissible
+class `𝒯` of refinements of the initial mesh, with `N ≥ 0`; it is Pietsch's quasi-norm with
+`q = ∞` for the scheme of adaptive finite element spaces, the same weights `(N + 1)^s` as in
+[ApproximationSpaces](../ApproximationSpaces/README.md) AS-A05. Its `N = 0` term is the best error
+on `V_k(M₀)`, so `‖∇(u - u_0)‖ ≤ |u|_{A_s}` for the Poisson problem; the counting argument of the
+rate needs this bound, since every step whose error exceeds `|u|_{A_s}` marks at least one cell.
+Cascón–Kreuzer–Nochetto–Siebert take the supremum over `N > 0` with weights `N^s` (§6.1, p. 21);
+the step is implicit in their proof of Lemma 6.8, p. 24.
 
 - **Optimal rate** (`exists_adaptive_optimal_rate`): for the Poisson problem with `f` piecewise
   polynomial of degree `k - 1` on the initial mesh, Dörfler marking with `θ` below a threshold
@@ -545,7 +554,11 @@ Pietsch's quasi-norm with `q = ∞` for the scheme of adaptive finite element sp
 
 **Checks.**
 
-- `approxClassNorm` of a `y ∈ V_k(M₀)` is `0`; the `N = 0` term is `0^s · inf = 0` for `s > 0`.
+- `approxClassNorm` of a `y ∈ V_k(M₀)` is `0`: every term is `(N + 1)^s · 0`.
+- Negative control (weights `N^s`): `u = x(1 - x)/2` on `(0, 1)`, `M₀` one cell, P1, `s = 1/2`,
+  all refinements admitted. The best error with `N + 1` cells is `1/(√12 (N + 1))` (next Check),
+  so `approxClassNorm` is `sup_N (N + 1)^{-1/2}/√12 = 1/√12 = 0.28868`, the initial error, while
+  `sup_{N ≥ 1} N^{1/2}/(√12 (N + 1)) = 1/(2√12) = 0.14434` (at `N = 1`) would not bound it.
 - `#T_n = #T_0` makes the right side `C |u|_{A_s} · ⊤`, which is `⊤` unless `|u|_{A_s} = 0`, in
   which case `u` lies in `V_k(T_0)` and the error is `0` (`0 · ⊤ = 0` in `ℝ≥0∞`).
 - Negative control (the exponent of (34.28)): `u = x(1 - x)/2` on `(0, 1)` with P1. On a mesh
