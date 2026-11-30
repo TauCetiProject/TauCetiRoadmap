@@ -646,7 +646,7 @@ Layers 3 and 5; Tau Ceti `TauCeti.PivotalCategory`, `TauCeti.leftDim`, `TauCeti.
 
 - Layer 3.3, *Split simple families*: the hypothesis `IsSplitSimpleFamily R S`, and for it the
   freeness of the Hom modules into and out of each member, the perfect composition pairing, dual
-  bases `b.homDual`, and the completeness relation.
+  bases (`IsSplitSimpleFamily.exists_homDual`), and the completeness relation.
 - Layer 8.1, `Vec^ω_G`: `VecTwisted R G ω` for a normalized 3-cocycle `ω` with values in `Rˣ`.
 
 ## References
