@@ -377,9 +377,9 @@ group and of the sign group at the real places.
 Let `K` be a number field.
 
 (a) There is a homomorphism `d` from the finite ideles to the nonzero fractional ideals of `K` with: `x` integral at `w`
-if and only if the exponent of `w` in `d(x)` is `≥ 0`; kernel `U^∅` (the ideles that are units everywhere); `d(ι_w(ϖ_w)) =
-w`; `d(x) = (x)` for `x ∈ K^×`. The composite with the class group has kernel `K^×·U^∅`, and `a^{h_K} ∈ K^×·U^∅` for
-every finite idele `a`.
+if and only if the exponent of `w` in `d(x)` is `≥ 0`; kernel `U^∅` (the ideles that are units everywhere);
+`d(ι_w(ϖ_w)) = w`; `d(x) = (x)` for `x ∈ K^×`. The composite with the class group has kernel `K^×·U^∅`, and
+`a^{h_K} ∈ K^×·U^∅` for every finite idele `a`.
 
 (b) For finite sets `R`, `R′` of finite places there is a finite set `T ⊃ R` meeting `R′` only inside `R` with
 `K^×·U^T = 𝔸_{K,f}^×`.
@@ -503,8 +503,8 @@ every character `χ` of `G_K` (2.1 (d); the sum is finite). Prove:
 (a) `Art_K` is continuous, surjective, and `Art_K(ι_v(x)) = Art_v(x)`.
 
 (b) *Reciprocity.* `Art_K(x) = 1` for every totally positive `x ∈ K^×`; `χ(Art_K(x)) = 0` for every `x ∈ K^×` if the
-character `χ` vanishes on all complex conjugations; and if `χ` is nonzero on every complex conjugation, `χ(Art_K(x)) =
-0` if and only if `N_{K/ℚ}(x) > 0`.
+character `χ` vanishes on all complex conjugations; and if `χ` is nonzero on every complex conjugation,
+`χ(Art_K(x)) = 0` if and only if `N_{K/ℚ}(x) > 0`.
 
 (c) *Norms.* For a number field `L ⊃ K` in `Ω` and a finite idele `y` of `L`: if `Art_L(y)` is the class of `g′ ∈ G_L`,
 then `Art_K(N_{L/K}(y))` is the class of the image of `g′` in `G_K` (more generally along an endomorphism of `Ω`
@@ -2077,9 +2077,9 @@ if `p ≠ l`, as then `d = 0`. The two counts at the end of 5.2 (d) follow from 
 `H¹(K, V̄′)`, contained in `A′`. By (a) the classes of the elements of `S` and of `q(Z_f(L))` annihilate `H̄`; the
 annihilator of `H̄` contains `A = A′^⊥` with index `[A′ : H̄]`; as `q(Z_f(L))` is the preimage of `A`,
 `[S : S ∩ q(Z_f(L))]` is the index of `A` in the sum of `A` and the classes of `S`, hence at most `[A′ : H̄]`, which
-is at most `[Z_f(L′) : H_f]` because `Z_f(L′)` maps onto `A′` and `H_f` onto `H̄`. The left side is the order of a
-subquotient of the finite `ℓ`-group of cocycles `Γ → V̄`, and a subgroup of finite index of `Z_f(L′) ≅ ℤ_ℓ^r` has
-index a power of `ℓ`.
+is at most `[Z_f(L′) : H_f]` as cardinals, because `Z_f(L′)` maps onto `A′` and `H_f` onto `H̄`. The left side is the
+order of a subquotient of the finite `ℓ`-group of cocycles `Γ → V̄`, and a subgroup of finite index of
+`Z_f(L′) ≅ ℤ_ℓ^r` has index a power of `ℓ`.
 
 Let `ℓ`, `Γ`, `n`, `O`, `L`, `L′`, `b`, `m` and `q` be as in 5.2, `V̄ = L/ℓ^m L` (written `V` in 5.2 (b) and (c)), and
 `K ⊂ ℚ̄_ℓ` the fixed field of the image of `Γ`, so that `Γ = G_K` and `[K : ℚ_ℓ] = n`. Let `V = L ⊗_{ℤ_ℓ} ℚ_ℓ` and
@@ -2110,7 +2110,7 @@ elements of `Z_f(L′)` are the continuous cocycles `Γ → V̄′` whose class 
 (c) *Consequences for 5.2.* `rank_{ℤ_ℓ} Z_f(L) = d − dim H⁰(K, V) + dim H¹_f(K, V)`, and 5.2 (a) is the identity
 `rank Z_f(L) + rank Z_f(L′) = d(2 + n)`, a form of `dim H¹_f(K, V) + dim H¹_f(K, V^*(1)) = dim H¹(K, V)`. 5.2 (b) and
 5.2 (d) follow from local Tate duality and the local Euler characteristic, (d) without the hypothesis on `Q`. Under
-the hypotheses of 5.2 (c), `[S : S ∩ q(Z_f(L))] ≤ [A′ : H̄] ≤ [Z_f(L′) : H ∩ Z_f(L′)]`, `H̄` the image of
+the hypotheses of 5.2 (c), `[S : S ∩ q(Z_f(L))] ≤ [A′ : H̄] ≤ [Z_f(L′) : H ∩ Z_f(L′)]` as cardinals, `H̄` the image of
 `H ∩ Z_f(L′)` in `H¹(K, V̄′)`; when the last index is finite, each index divides the next (the first is the order of a
 subgroup of the quotient of the annihilator of `H̄` by `A`, a group of order `[A′ : H̄]`, and `A′/H̄` is a quotient of
 `Z_f(L′)/(H ∩ Z_f(L′))`), which is 5.2 (c); when `[Z_f(L′) : H ∩ Z_f(L′)]` is infinite, 5.2 (c) asserts nothing, an
