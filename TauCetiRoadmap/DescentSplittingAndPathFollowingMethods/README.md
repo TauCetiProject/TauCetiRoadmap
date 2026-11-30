@@ -460,7 +460,8 @@ is `prox h η`, and `pdhgSeq` is its iterates.
   the iterates converge weakly to a saddle point. Chambolle–Pock, Theorem 5.1, last sentence,
   p. 214. Route: PDHG is the proximal-point algorithm for the monotone operator (3.15) in the
   form (5.5), p. 212, with the metric M of (5.7), p. 213, which is positive definite for
-  τσ‖K‖² < 1; then 6.1.
+  τσ‖K‖² < 1; then 6.1. (The journal numbers Algorithm 7 as (5.6) and M as (5.7); the authors'
+  preprint on HAL numbers M as (5.6) and the three-term problem as (5.7).)
 
 *Needs:* 5.2, 6.1; FirstOrderOptimization §3.2; ConvexAnalysisAndDuality §4.4; Tau Ceti
 `fenchelConjugate`; Mathlib `ContinuousLinearMap.adjoint`.
