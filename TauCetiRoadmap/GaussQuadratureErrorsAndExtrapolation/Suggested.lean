@@ -164,11 +164,14 @@ theorem exists_radau_remainder {μ : Measure ℝ} (hμ : IsOrthogonalityMeasure 
   sorry
 
 /-- 1.4 The `(n + 2)`-point Lobatto rule is exact for every polynomial of degree at most
-`2n + 1` (Gautschi, *Orthogonal Polynomials*, (1.4.22) and p. 26). -/
+`2n + 1` (Gautschi, *Orthogonal Polynomials*, (1.4.22) and p. 26), and its weights are
+positive. -/
 theorem lobatto_exact {μ : Measure ℝ} (hμ : IsOrthogonalityMeasure μ) {a b : ℝ}
-    (hab : ∀ᵐ x ∂μ, x ∈ Icc a b) (n : ℕ) (q : ℝ[X]) (hq : q.natDegree ≤ 2 * n + 1) :
-    ∫ t, q.eval t ∂μ =
-      ∑ i, interpWeight μ (lobattoNode μ a b n) i * q.eval (lobattoNode μ a b n i) := by
+    (hab : ∀ᵐ x ∂μ, x ∈ Icc a b) (n : ℕ) :
+    (∀ q : ℝ[X], q.natDegree ≤ 2 * n + 1 →
+      ∫ t, q.eval t ∂μ =
+        ∑ i, interpWeight μ (lobattoNode μ a b n) i * q.eval (lobattoNode μ a b n i)) ∧
+      ∀ i, 0 < interpWeight μ (lobattoNode μ a b n) i := by
   sorry
 
 /-- 1.4 The Lobatto error (Gautschi, *Orthogonal Polynomials*, (1.4.24)): for `f` of class
@@ -239,17 +242,13 @@ theorem exists_compositeTrapezoid_eulerMaclaurin {a b : ℝ} (hab : a < b) {N : 
   sorry
 
 /-- 3.2 The periodic case: for a `(b − a)`-periodic `f` of class `C^{2m+2}` on `ℝ`, the
-trapezoidal error is `B_{2m+2}/(2m+2)! h^{2m+2} (b − a) f^{(2m+2)}(ξ)` for some `ξ ∈ (a, b)`, and
-`|T(h) − ∫ f| ≤ |B_{2m+2}| (b − a) M h^{2m+2}/(2m+2)!` whenever `|f^{(2m+2)}| ≤ M`. -/
+trapezoidal error is `B_{2m+2}/(2m+2)! h^{2m+2} (b − a) f^{(2m+2)}(ξ)` for some `ξ ∈ (a, b)`.
+The bound under `|f^{(2m+2)}| ≤ M` is one step from this and is a README remark. -/
 theorem trapezoidal_sub_integral_of_periodic {a b : ℝ} (hab : a < b) {N : ℕ} (hN : 0 < N)
     (m : ℕ) {f : ℝ → ℝ} (hf : ContDiff ℝ (2 * m + 2 : ℕ) f) (hper : Function.Periodic f (b - a)) :
-    (∃ ξ ∈ Ioo a b, trapezoidal_integral f N a b - ∫ x in a..b, f x =
-        (bernoulli (2 * m + 2) : ℝ) / (2 * m + 2)! * ((b - a) / N) ^ (2 * m + 2) * (b - a) *
-          iteratedDeriv (2 * m + 2) f ξ) ∧
-      ∀ M : ℝ, (∀ x, |iteratedDeriv (2 * m + 2) f x| ≤ M) →
-        |trapezoidal_integral f N a b - ∫ x in a..b, f x| ≤
-          |(bernoulli (2 * m + 2) : ℝ)| * (b - a) * M * ((b - a) / N) ^ (2 * m + 2) /
-            (2 * m + 2)! := by
+    ∃ ξ ∈ Ioo a b, trapezoidal_integral f N a b - ∫ x in a..b, f x =
+      (bernoulli (2 * m + 2) : ℝ) / (2 * m + 2)! * ((b - a) / N) ^ (2 * m + 2) * (b - a) *
+        iteratedDeriv (2 * m + 2) f ξ := by
   sorry
 
 /-! ## Layer 4: Richardson extrapolation and Romberg integration -/
@@ -330,20 +329,22 @@ theorem tendsto_clenshawCurtis {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1) 
 /-- 5.3 Analytic integrands (Trefethen, *ATAP*, Theorem 19.3): if `f` is analytic and bounded
 by `M` on the Bernstein ellipse `E_ρ`, the `(n + 1)`-point Clenshaw–Curtis error is at most
 `(64/15) M ρ^{1−n}/(ρ² − 1)` for `n ≥ 2`, and the `(n + 1)`-point Gauss–Legendre error at most
-`(64/15) M ρ^{−2n}/(ρ² − 1)` for `n ≥ 1`. -/
+`(64/15) M ρ^{−2n}/(ρ² − 1)` for every `n` (the source states `n ≥ 1`; `n = 0` follows by the
+same route). -/
 theorem norm_integral_sub_quadrature_le_of_analyticOnEllipse {f : ℂ → ℂ} {ρ M : ℝ} (hρ : 1 < ρ)
     (hf : AnalyticOnNhd ℂ f (bernsteinEllipse ρ)) (hM : ∀ z ∈ bernsteinEllipse ρ, ‖f z‖ ≤ M) :
     (∀ n, 2 ≤ n →
       ‖(∫ x in (-1 : ℝ)..1, f x) - ∑ j, (ccWeight n j : ℂ) * f (ccNode n j)‖ ≤
         64 / 15 * M * ρ ^ (1 - (n : ℤ)) / (ρ ^ 2 - 1)) ∧
-    ∀ n, 1 ≤ n →
+    ∀ n : ℕ,
       ‖(∫ x in (-1 : ℝ)..1, f x) - ∑ i, (christoffelNumber legendreMeasure (n + 1) i : ℂ) *
           f (zeros legendreMeasure (n + 1) i)‖ ≤
         64 / 15 * M * ρ ^ (-(2 * (n : ℤ))) / (ρ ^ 2 - 1) := by
   sorry
 
-/-- 5.4 Integrands with a derivative of bounded variation (Trefethen, *ATAP*, Theorem 19.4, with
-the Gauss exponent corrected): if `f, …, f^{(ν−1)}` are absolutely continuous on `[-1, 1]` and
+/-- 5.4 Integrands with a derivative of bounded variation (Trefethen, *ATAP*, Theorem 19.4, (19.9),
+for Clenshaw–Curtis; Trefethen 2008, Theorem 4.5, (4.13), for Gauss, with half its constant and
+the total variation): if `f, …, f^{(ν−1)}` are absolutely continuous on `[-1, 1]` and
 `f^{(ν)}` agrees almost everywhere with a function of finite variation `V`, `ν ≥ 1`, then the
 `(n + 1)`-point Clenshaw–Curtis error is at most `(32/15) V/(πν(n − ν)^ν)` for `n > ν`, and the
 `(n + 1)`-point Gauss–Legendre error at most `(32/15) V/(πν(2n + 1 − ν)^ν)` for `2n ≥ ν`. -/
