@@ -74,7 +74,7 @@ type: Saito's PBW theorem and the comparison with Lusztig's divided-power form.
   `v ↦ v⁻¹`.
 - **Tensor rule.** Kashiwara's: `ẽᵢ` acts on the first factor of `b₁ ⊗ b₂` iff
   `φᵢ(b₁) ≥ εᵢ(b₂)`, and `f̃ᵢ` iff `φᵢ(b₁) > εᵢ(b₂)` (Banff Theorem 4.1, §7.3). This is the
-  convention of KacMoody 6.3 and of Tau Ceti's `TauCeti.NormalCrystal.tensor`.
+  convention of KacMoody 6.3.
 - **Two bar involutions on `U`.** Kashiwara's `¯` (Kashiwara 1993 (1.2.1)): `eᵢ ↦ eᵢ`,
   `fᵢ ↦ fᵢ`, `K_y ↦ K_(−y)`, `v ↦ v⁻¹`. Lusztig's `ψ`: `Eᵢ ↦ Eᵢ`, `Fᵢ ↦ Fᵢ`, `K_y ↦ K_(−y)`,
   `v ↦ v⁻¹`. They differ on `U` (`¯(Fᵢ) = FᵢKᵢ²`) but both restrict on `f` to `θᵢ ↦ θᵢ`,
@@ -180,10 +180,10 @@ product with Kashiwara's rule and string functions
 (Banff Lemma 7.1), the reversed crystal `B^∨` with `(B₁ ⊗ B₂)^∨ ≅ B₂^∨ ⊗ B₁^∨` (Banff §7.4), the
 crystals `T_λ` with `T_λ ⊗ T_μ ≅ T_(λ+μ)` and `T₀` neutral (Banff Example 7.3), and the crystals
 `Bᵢ = {bᵢ(n) : n ∈ ℤ}` (Banff Example 7.4). Compare: a seminormal crystal over a finite-type datum
-is a `TauCeti.NormalCrystal` over the associated Mathlib root datum and conversely, with
-`TauCeti.NormalCrystal.tensor` corresponding to the tensor product above; and KacMoody 6.1's
-strict crystal isomorphisms of path crystals are strict isomorphisms in this sense. *Needs:*
-Mathlib `WithBot`; Tau Ceti `TauCeti.NormalCrystal`, `TauCeti.NormalCrystal.tensor`.
+is a `TauCeti.NormalCrystal` over the associated Mathlib root datum and conversely, with a tensor
+product of Tau Ceti's normal crystals in Kashiwara's tie convention corresponding to the tensor
+product above; and KacMoody 6.1's strict crystal isomorphisms of path crystals are strict
+isomorphisms in this sense. *Needs:* Mathlib `WithBot`; Tau Ceti `TauCeti.NormalCrystal`.
 
 - The tensor product is functorial for strict morphisms, and a strict morphism of seminormal
   crystals that is bijective is an isomorphism.
@@ -740,21 +740,30 @@ Throughout this layer the datum is of finite type, with finite Weyl group `W` an
 
 ### 6.1 Braid operators on integrable modules
 
-On `M ∈ O_int` construct Saito's operators `Sᵢ` (Saito §1.2, (1.2.13): on `Vᵢ(l)`,
-`Sᵢu_k = (−1)^(l−k)qᵢ^((l−k)(k+1))u_(l−k)`, Saito (1.2.14)), prove `Sᵢ(xu) = Tᵢ^S(x)Sᵢu` for an
-algebra automorphism `Tᵢ^S` of `U` with `Tᵢ^S(eᵢ) = −fᵢtᵢ`, `Tᵢ^S(fᵢ) = −tᵢ⁻¹eᵢ`,
-`Tᵢ^S(tⱼ) = tⱼtᵢ^(−aᵢⱼ)` and `Tᵢ^S(fⱼ) = Σ_(r=0)^n (−1)^r qᵢ^r fᵢ^(r)fⱼfᵢ^(n−r)` for `j ≠ i`,
-`n = −aᵢⱼ` (Saito Proposition 1.3.1, (1.3.2)–(1.3.6)). Prove the comparison with
-QuantumEnvelopingAlgebras 2.1: on `U⁻_(−β)`, `Tᵢ^S(x) = v^(−dᵢ⟨β,hᵢ⟩)Tᵢ(x)` (both sides are algebra
-maps on `U⁻` with this exponent additive in `β`, and they agree on the `Fⱼ`), and consequently,
-for `x ∈ f` with `Tᵢ(x⁻) ∈ U⁻`, `Tᵢ^S(κ(x)) = κ(y)` where `y⁻ = Tᵢ(x⁻)`: Saito's and
-QuantumEnvelopingAlgebras' braid operators give the same elements of `f`. Prove the braid relations
-for the `Sᵢ` (Saito Proposition 1.4.1) and, for a reduced word, the extremal vectors
-`S_w u_λ ∈ ±v^ℤ u_(wλ)`. *Needs:* 1.1, 5.5; QuantumEnvelopingAlgebras 2.1–2.2.
+On `M ∈ O_int` construct Saito's operators `Sᵢ` (Saito §1.2, (1.2.2) and (1.2.13): on `Vᵢ(l)` with
+`u_k = fᵢ^(k)u₀`, `Sᵢu_k = (−1)^(l−k)qᵢ^((l−k)(k+1))u_(l−k)`, Saito Proposition 1.2.1 (1.2.7) and
+(1.2.14)), prove `Sᵢ(xu) = Tᵢ^S(x)Sᵢu` for an algebra automorphism `Tᵢ^S` of `U` with
+`Tᵢ^S(eᵢ) = −fᵢtᵢ`, `Tᵢ^S(fᵢ) = −tᵢ⁻¹eᵢ`, `Tᵢ^S(tⱼ) = tⱼtᵢ^(−aᵢⱼ)` and
+`Tᵢ^S(fⱼ) = Σ_(r=0)^n (−1)^r qᵢ^r fᵢ^(r)fⱼfᵢ^(n−r)` for `j ≠ i`, `n = −aᵢⱼ` (Saito Proposition
+1.3.1, (1.3.2)–(1.3.6)). Prove the comparison with QuantumEnvelopingAlgebras 2.1: on `U⁻_(−β)`,
+`Tᵢ^S(x) = v^(−dᵢ⟨β,hᵢ⟩)Tᵢ(x)` (both sides are algebra maps on `U⁻` with this exponent additive in
+`β`, and they agree on the `Fⱼ`), and consequently, for `x ∈ f` with `Tᵢ(x⁻) ∈ U⁻`,
+`Tᵢ^S(κ(x)) = κ(y)` where `y⁻ = Tᵢ(x⁻)`: Saito's and QuantumEnvelopingAlgebras' braid operators give
+the same elements of `f`. Prove the braid relations for the `Sᵢ` (Saito Proposition 1.4.1) and, for
+a reduced word, the extremal vectors `S_w u_λ ∈ ±v^ℤ u_(wλ)`. *Needs:* 1.1, 1.3, 5.5;
+QuantumEnvelopingAlgebras 2.1–2.3.
+
+- `Tᵢ^S = Tᵢ ∘ Ad(Kᵢ)` on `U`, with `Ad(Kᵢ)(x) = KᵢxKᵢ⁻¹`. Hence, for an operator `T` of
+  QuantumEnvelopingAlgebras 2.3 on `V(λ)` (which lies in `O(U)`), `T ∘ Kᵢ` intertwines the action
+  with `Tᵢ^S`, and `Sᵢ` is a nonzero scalar multiple of `T ∘ Kᵢ` on `V(λ)`, since
+  `End_U V(λ) = ℚ(v)` (1.2). QuantumEnvelopingAlgebras 2.3 fixes no normalization and covers only
+  modules in `O(U)`; Saito's formula on `Vᵢ(l)` fixes the scalar, and complete reducibility (1.3)
+  carries `Sᵢ` to all of `O_int`.
 
 **Checks.**
 
 - `Tᵢ^S(Fᵢ) = Tᵢ^S(fᵢKᵢ⁻¹) = −Kᵢ⁻²EᵢKᵢ = qᵢ⁻²Tᵢ(Fᵢ)`, the exponent `−dᵢ⟨αᵢ,hᵢ⟩ = −2dᵢ`.
+- `Tᵢ(Ad(Kᵢ)(eᵢ)) = qᵢ²Tᵢ(Kᵢ⁻¹Eᵢ) = −qᵢ²KᵢFᵢKᵢ = −FᵢKᵢ² = −fᵢtᵢ = Tᵢ^S(eᵢ)`.
 - For `j ≠ i`, `Tᵢ^S(Fⱼ) = v^(ndᵢ)Tᵢ(Fⱼ)`, the exponent `−dᵢaᵢⱼ = ndᵢ`; the toral factors cancel
   because `sᵢ(dⱼhⱼ) = dⱼhⱼ + ndᵢhᵢ = κ(sᵢαⱼ)`.
 
@@ -868,6 +877,9 @@ following, all in Lusztig's normalization of the Conventions and with its `ψ`, 
 - **(W) Compatibility with Weyl lattices, 5.6 and 6.4.** For `λ ∈ X⁺`, `𝐁(λ) = {b ∈ 𝐁 : bv_λ ≠ 0}`
   gives an `A`-basis `{bv_λ}` of `V_A(λ)` of QuantumEnvelopingAlgebras 4.1, the kernel of
   `U⁻_A → V_A(λ)` is spanned by `𝐁 ∖ 𝐁(λ)`, and each `bv_λ` is `ψ_λ`-invariant.
+
+Its Layer 3 (generic complete reducibility of finite-dimensional modules in finite type) consumes:
+
 - **(C) Complete reducibility, 1.3,** of `O_int` for the generic algebra, and **(S) signed modules,
   1.5,** in finite type.
 
@@ -940,8 +952,7 @@ What this roadmap leaves to named roadmaps:
 ### From Tau Ceti
 
 - `TauCeti.NormalCrystal`, `TauCeti.NormalCrystal.StrictIso`
-  (`TauCeti/RepresentationTheory/Crystal/Basic.lean`) and `TauCeti.NormalCrystal.tensor`
-  (`Crystal/Tensor.lean`, Kashiwara's tie convention), consumed by 0.3 for the finite-type
+  (`TauCeti/RepresentationTheory/Crystal/Basic.lean`), consumed by 0.3 for the finite-type
   comparison.
 - `TauCeti.UqSl2` and its complete reducibility and simple classification
   (`TauCeti/QuantumGroups/UqSl2/CompleteReducibility.lean`, `SimpleClassification.lean`,
@@ -1002,9 +1013,9 @@ Read for this roadmap:
   Contemp. Math. 194, AMS, 1996, 177–186,
   https://www.kurims.kyoto-u.ac.jp/~kenkyubu/kashiwara/similarity.pdf: Theorems 3.1, 3.2 and 4.1.
 - Y. Saito, *PBW basis of quantized universal enveloping algebras*, Publ. Res. Inst. Math. Sci. 30
-  (1994), 209–232, https://ems.press/journals/prims/articles/3727: §0, §1.2 ((1.2.13)–(1.2.14)),
-  Proposition 1.3.1 ((1.3.2)–(1.3.6)), Definition 3.1.1, Lemma 3.3.1, Proposition 4.1.1,
-  (4.1.1)–(4.1.3), Theorem 4.1.2, Lemma 4.1.3, Examples 4.2.1–4.2.2.
+  (1994), 209–232, https://ems.press/journals/prims/articles/3727: §0, §1.2 ((1.2.2), Proposition
+  1.2.1 (1.2.7), (1.2.13)–(1.2.14)), Proposition 1.3.1 ((1.3.2)–(1.3.6)), Definition 3.1.1, Lemma
+  3.3.1, Proposition 4.1.1, (4.1.1)–(4.1.3), Theorem 4.1.2, Lemma 4.1.3, Examples 4.2.1–4.2.2.
 - C. Lenart and A. Postnikov, *A combinatorial model for crystals of Kac–Moody algebras*, arXiv
   math/0502147v4: §9, (9.2) and Corollary 9.7.
 - T. Tanisaki, *Characters of integrable highest weight modules over a quantum group*, arXiv
