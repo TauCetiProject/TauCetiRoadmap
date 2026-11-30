@@ -709,12 +709,13 @@ Layer 5.
 
 ## Downstream consumers
 
-- No roadmap on main consumes this one. A roadmap on nonabsolute integration (the Denjoy,
-  Perron and Henstock–Kurzweil integrals and their descriptive characterizations) is the
-  intended consumer: it needs the Dini derivatives and monotonicity criteria of Layers 1–2, the
-  image estimates and the Denjoy–Young–Saks theorem of Layer 3, property (N) and the
-  Banach–Zarecki theorem of Layer 4, and approximate continuity of Layer 7 for the approximate
-  derivative.
+- [NonabsoluteIntegration](../NonabsoluteIntegration/README.md) consumes the Dini derivatives of
+  1.1 (for the derivative of the primitive in its §2.1, the Perron major and minor functions of
+  its Layer 4, and its §3.2), and the image estimates of 3.1 and property (N) of 4.3 (for the
+  characterization of `ACG*` functions in its §3.2). It owns the monotonicity lemma of its §4.1
+  for two-sided lower Dini derivatives without continuity, which 2.2 here does not state. Its
+  *Beyond this roadmap* section names Layer 7 here as the source of approximate continuity for
+  approximate derivatives and the wide Denjoy integral.
 
 ## Scope and ownership
 
@@ -838,9 +839,11 @@ Completion means:
 - **Approximate derivatives and the approximate Denjoy–Young–Saks theorem**: the approximate
   Dini derivatives defined through density, Khintchine's theorem, and the approximate form of
   the four alternatives. It needs Layer 7 together with Layer 3.
-- **Nonabsolute integration**: the Denjoy, Perron and Henstock–Kurzweil integrals, generalized
-  absolute continuity (`ACG*`, `VBG*`), and the descriptive characterization of the Denjoy
-  integral. A separate roadmap; it consumes Layers 1–4 and 7.
+- **Approximate derivatives in integration**: the wide Denjoy and Khintchine integrals, which
+  integrate approximate derivatives. [NonabsoluteIntegration](../NonabsoluteIntegration/README.md)
+  owns the Denjoy, Perron and Henstock–Kurzweil integrals with `ACG*`, `VBG*` and the
+  descriptive characterization, and lists the wide integrals in its *Beyond this roadmap*
+  section; they need Layer 7 here.
 - **The Zahorski classes of derivatives** (Bruckner, Chapter VI, pp. 85–97): classes of
   functions defined by the density of their level sets; needs Layers 5 and 7.
 - **Darboux functions of the first Baire class and monotonicity theorems for generalized
