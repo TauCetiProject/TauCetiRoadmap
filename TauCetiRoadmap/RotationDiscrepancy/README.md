@@ -49,7 +49,8 @@ Layer 2 is one inequality and is independent of Layer 1. Layer 3 uses Layer 1 fo
 decomposition into blocks; it does not use Layer 2, which treats a single block and all
 functions of bounded variation, where 3.2 treats a single block and indicator functions with a
 sharper constant. Each target is a bullet `name : statement`. A *Needs:* line names the targets
-or supplier declarations a proof starts from. **Checks** are numerical instances; a check marked *false variant* is a statement that the computation refutes.
+or supplier declarations a proof starts from. **Checks** are numerical instances; a check marked
+*false variant* is a statement that the computation refutes.
 
 ## Conventions
 
@@ -131,9 +132,9 @@ not mention partial quotients, and because it is the form the proofs of 1.3 and 
   leading digit of `N ≥ 1` sits at the largest `l` with `q_l ≤ N`, the index `l(N)` of
   [Nie, Theorem 3.3].
 
-  *Needs:* the strict monotonicity of Equidistribution §3.1 and `Real.tendsto_den_convergent` for the greedy step:
-  divide `N` by the largest `q_l ≤ N`, and the remainder is less than `q_l`. Uniqueness: two
-  representations of `N` have the same leading index by `support_subset_range_iff`, and the
+  *Needs:* the strict monotonicity of Equidistribution §3.1 and `Real.tendsto_den_convergent` for
+  the greedy step: divide `N` by the largest `q_l ≤ N`, and the remainder is less than `q_l`.
+  Uniqueness: two representations of `N` have the same leading index by `support_subset_range_iff`, and the
   leading digit is `⌊N/q_l⌋` because the lower partial sum is less than `q_l`.
 
 **Checks.**
@@ -155,7 +156,8 @@ not mention partial quotients, and because it is the form the proofs of 1.3 and 
   [MS, §1].
 
   *Needs:* `ContFrac.convDen_goldenRatio` of Equidistribution §3.5 (`q_k = Nat.fib (k + 1)`),
-  `isOstrowskiRep_iff` with `partQuot_goldenRatio`, and the uniqueness in Mathlib's `Nat.zeckendorfEquiv`.
+  `isOstrowskiRep_iff` with `partQuot_goldenRatio`, and the uniqueness in Mathlib's
+  `Nat.zeckendorfEquiv`.
 
 **Checks.**
 - `100 = 89 + 8 + 3 = fib 11 + fib 6 + fib 4`: digits at `k = 10, 5, 3`, and
