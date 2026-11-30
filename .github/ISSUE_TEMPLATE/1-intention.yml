@@ -233,6 +233,7 @@ body:
         - EnhancedDerivedSheaves
         - EnriquesSurfaces
         - EnriquesSurfacesAndIntegralNonexistence
+        - EntropyMethodAndProductConcentration
         - EquiangularLinesAndTwoGraphs
         - Equidistribution
         - EquivariantIntersectionTheory
@@ -719,6 +720,7 @@ body:
         - SteinFunctionAlgebras
         - SteinsMethodForNormalApproximation
         - StochasticCalculus
+        - StochasticOrders
         - StokesReciprocity
         - StringOrientation
         - StronglyRegularAndMooreGraphs
