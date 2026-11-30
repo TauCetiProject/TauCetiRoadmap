@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import TauCeti.Analysis.InnerProductSpace.ContinuousFunctionalCalculus
+public import TauCeti.Analysis.InnerProductSpace.Gram.Factor
 public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Columns
 public import TauCeti.Analysis.InnerProductSpace.Spectrum
 public import TauCeti.Analysis.OperatorIdeal.Nuclear.Basic
@@ -36,7 +37,9 @@ never a junk real value. The squared Hellinger distance `sqHellinger` is
 Definitions owned by KalmanFiltering (the gain and the measurement update),
 MathematicalStatisticsNonparametric (the Hellinger affinity and distance, the centred covariance
 and eigen-expansions) and RegularizationOfLinearIllPosedProblems (the Tikhonov operator) appear
-here as local copies, each with a docstring naming its owner. The implementation namespace of
+here as local copies, each with a docstring naming its owner. Mercer's theorem is RandomMatrices
+§8.3's; `mercer` states the real-kernel, full-support form for an arbitrary eigenbasis that 2.2
+uses. The implementation namespace of
 the README is `TauCeti`; the prototypes live in this roadmap's namespace.
 -/
 
@@ -171,6 +174,43 @@ theorem sqrt_hilbertSchmidt (C : H →L[ℝ] H) (hC : (C : H →ₗ[ℝ] H).IsPo
       IsCompactOperator (cfc Real.sqrt C : H →L[ℝ] H) := by
   sorry
 
+/-- Tau Ceti: under `‖T x‖ ≤ C ‖A x‖`, the canonical factor `V = T.factorThru A` has
+`V ∘L A = T`, the elementary direction of Douglas's lemma. Mathlib: the closed graph theorem and
+the product of an arbitrary family of probability measures. -/
+example := @ContinuousLinearMap.factorThru_comp
+example := @LinearMap.continuous_of_isClosed_graph
+example := @MeasureTheory.Measure.infinitePi
+
+/-- **Douglas's lemma** (1.2). For bounded operators `A : H₁ → H` and `B : H₂ → H` between
+Hilbert spaces, the inclusion of the range of `A` in that of `B` is equivalent to a bound
+`‖A* x‖ ≤ K ‖B* x‖` and to a factorization `A = B S`; under it, exactly one bounded `S` with
+`A = B S` has range in `(ker B)ᗮ`. -/
+theorem douglas_factorization {𝕜 H₁ H₂ H₀ : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup H₁] [InnerProductSpace 𝕜 H₁] [CompleteSpace H₁]
+    [NormedAddCommGroup H₂] [InnerProductSpace 𝕜 H₂] [CompleteSpace H₂]
+    [NormedAddCommGroup H₀] [InnerProductSpace 𝕜 H₀] [CompleteSpace H₀]
+    (A : H₁ →L[𝕜] H₀) (B : H₂ →L[𝕜] H₀) :
+    (LinearMap.range (A : H₁ →ₗ[𝕜] H₀) ≤ LinearMap.range (B : H₂ →ₗ[𝕜] H₀) ↔
+        ∃ K, ∀ x, ‖adjoint A x‖ ≤ K * ‖adjoint B x‖) ∧
+      (LinearMap.range (A : H₁ →ₗ[𝕜] H₀) ≤ LinearMap.range (B : H₂ →ₗ[𝕜] H₀) ↔
+        ∃ S : H₁ →L[𝕜] H₂, A = B ∘L S) ∧
+      (LinearMap.range (A : H₁ →ₗ[𝕜] H₀) ≤ LinearMap.range (B : H₂ →ₗ[𝕜] H₀) →
+        ∃! S : H₁ →L[𝕜] H₂, A = B ∘L S ∧ ∀ x, S x ∈ (LinearMap.ker (B : H₂ →ₗ[𝕜] H₀))ᗮ) := by
+  sorry
+
+/-- **Kakutani's dichotomy** (1.2). For probability measures `μₙ`, `νₙ` on measurable spaces
+`Xₙ`, `n ∈ ℕ`: if `μₙ` and `νₙ` are equivalent for every `n` and `∑ sqHellinger(μₙ, νₙ) < ∞`,
+the products are equivalent; if the series diverges, the products are mutually singular. -/
+theorem infinitePi_kakutani {Xs : ℕ → Type*} [∀ n, MeasurableSpace (Xs n)]
+    (μ ν : ∀ n, Measure (Xs n)) [∀ n, IsProbabilityMeasure (μ n)]
+    [∀ n, IsProbabilityMeasure (ν n)] :
+    ((∀ n, μ n ≪ ν n ∧ ν n ≪ μ n) → Summable (fun n ↦ sqHellinger (μ n) (ν n)) →
+        Measure.infinitePi μ ≪ Measure.infinitePi ν ∧
+          Measure.infinitePi ν ≪ Measure.infinitePi μ) ∧
+      (¬ Summable (fun n ↦ sqHellinger (μ n) (ν n)) →
+        Measure.infinitePi μ ⟂ₘ Measure.infinitePi ν) := by
+  sorry
+
 /-- **The Feldman–Hájek dichotomy** (1.2): two Gaussian measures on a separable Hilbert space
 are either equivalent or mutually singular. -/
 theorem equivalent_or_mutuallySingular (μ ν : Measure H) [IsGaussian μ] [IsGaussian ν] :
@@ -180,7 +220,7 @@ theorem equivalent_or_mutuallySingular (μ ν : Measure H) [IsGaussian μ] [IsGa
 /-- **The Feldman–Hájek criterion** (1.2). Write `R₁ = C₁^{1/2}`, `R₂ = C₂^{1/2}` for the
 covariances of `μ` and `ν`. They are equivalent exactly when `R₁` and `R₂` have the same range,
 the difference of the means lies in it, and the operator `S` with `R₂ = R₁ S` and range in
-`(ker R₁)ᗮ` (Douglas factorization) has `S S* - P` Hilbert–Schmidt, `P` the orthogonal projection
+`(ker R₁)ᗮ` (Douglas's lemma) has `S S* - P` Hilbert–Schmidt, `P` the orthogonal projection
 onto `(ker R₁)ᗮ`. -/
 theorem equivalent_iff_feldmanHajek (μ ν : Measure H) [IsGaussian μ] [IsGaussian ν]
     {ι : Type*} (b : HilbertBasis ι ℝ H) :
@@ -282,11 +322,14 @@ theorem covarianceFunction_spec (P : Measure Ω) [IsProbabilityMeasure P] (μT :
         ∫ x, g x * ∫ y, covarianceFunction P U x y * f y ∂μT ∂μT := by
   sorry
 
-/-- **Mercer's theorem** (2.2). Let `K` be a compact metric space with a finite Borel measure of
-full support, and `c` a continuous symmetric positive semidefinite kernel. For an orthonormal
-basis of eigenfunctions of the integral operator of `c`, the eigenvalues are nonnegative with sum
-`∫ c(x, x)`, the eigenfunctions of positive eigenvalue have continuous representatives, and with
-these representatives `∑ νᵢ gᵢ(x) gᵢ(y)` converges to `c` uniformly on `K × K`, unconditionally. -/
+/-- **Mercer's theorem in the form used in 2.2**. Mercer's theorem is RandomMatrices §8.3's; this
+is its real-kernel, full-support form for an arbitrary orthonormal eigenbasis, with continuous
+representatives and convergence along finite sets of indices. Let `K` be a compact metric space
+with a finite Borel measure of full support, and `c` a continuous symmetric positive
+semidefinite kernel. For an orthonormal basis of eigenfunctions of the integral operator of `c`,
+the eigenvalues are nonnegative with sum `∫ c(x, x)`, the eigenfunctions of positive eigenvalue
+have continuous representatives, and with these representatives `∑ νᵢ gᵢ(x) gᵢ(y)` converges
+to `c` uniformly on `K × K`, unconditionally. -/
 theorem mercer {K : Type*} [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
     (μ : Measure K) [IsFiniteMeasure μ] [μ.IsOpenPosMeasure] (c : K → K → ℝ)
     (hc : Continuous (Function.uncurry c)) (hsymm : ∀ x y, c x y = c y x)
@@ -430,10 +473,12 @@ theorem norm_integral_sub_integral_le {W : Type*} [NormedAddCommGroup W] [Normed
       √(2 * (∫ x, ‖f x‖ ^ 2 ∂μ + ∫ x, ‖f x‖ ^ 2 ∂μ') * sqHellinger μ μ') := by
   sorry
 
-/-- **Local Lipschitz dependence on the data** (4.2). Under a Gaussian tail of the prior, the
+/-- **Local Lipschitz dependence on the data** (4.2). For a σ-algebra on `X` in which open sets
+are measurable, under a Gaussian tail of the prior, the
 lower bound (i) and the data-Lipschitz bound (iv), the squared Hellinger distance between the
 posteriors at data `y`, `y'` in a ball of radius `r` is at most `C(r) ‖y - y'‖²`. -/
-theorem sqHellinger_bayesPosterior_le (μ₀ : Measure X) [IsProbabilityMeasure μ₀]
+theorem sqHellinger_bayesPosterior_le [OpensMeasurableSpace X] (μ₀ : Measure X)
+    [IsProbabilityMeasure μ₀]
     (hμ₀ : ∃ α > 0, ∫⁻ u, ENNReal.ofReal (Real.exp (α * ‖u‖ ^ 2)) ∂μ₀ ≠ ∞)
     (Φ : X → Y → ℝ) (hm : ∀ y, Measurable fun u ↦ Φ u y)
     (hlow : ∀ ε > 0, ∀ r > 0, ∃ M, ∀ u y, ‖y‖ < r → M - ε * ‖u‖ ^ 2 ≤ Φ u y)

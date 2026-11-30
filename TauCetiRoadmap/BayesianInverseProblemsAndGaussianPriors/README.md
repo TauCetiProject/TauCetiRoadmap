@@ -12,13 +12,15 @@ regularization:
   mutually singular, and they are equivalent exactly when the ranges of the square roots of
   their covariances agree, the difference of their means lies in that range, and an explicit
   operator built from the two covariances differs from the identity by a Hilbert–Schmidt
-  operator; with its consequences for shifts (the Cameron–Martin theorem in Hilbert form),
-  for covariances diagonal in a common basis, and for dilations;
+  operator; with its two inputs, Douglas's range-inclusion lemma for bounded operators and
+  Kakutani's dichotomy for infinite product measures, and its consequences for shifts (the
+  Cameron–Martin theorem in Hilbert form), for covariances diagonal in a common basis, and for
+  dilations;
 - the Karhunen–Loève expansion of a square-integrable random variable in a Hilbert space and of
   a random field: the exact truncation error `∑_{j ∉ S} λⱼ` for every finite set `S` of indices,
   independent standard normal coefficients for a Gaussian law, and for a continuous covariance on
-  a compact domain the covariance as an integral operator, Mercer's theorem and uniform
-  convergence of the pointwise mean-square error;
+  a compact domain the covariance as an integral operator, the form of Mercer's theorem that the
+  expansion uses, and uniform convergence of the pointwise mean-square error;
 - Bayes' theorem in function space: for additive noise with a density, the posterior has density
   `Z(y)⁻¹ exp(-Φ(u; y))` with respect to the prior, with a normalizer that is positive for every
   `y` and finite for almost every `y` (for every `y` when the noise density is bounded);
@@ -48,7 +50,8 @@ squared Hellinger distance and, from its functional-data layer, the centred cova
 with its trace, eigen-expansions, the Karhunen–Loève expansion with its moments and convergence,
 and the Gaussian measures with a given trace-class covariance; it takes the Kalman gain and the
 measurement update, and the conditional law of a linearly observed Gaussian state, from
-[KalmanFiltering](../KalmanFiltering/README.md); and the
+[KalmanFiltering](../KalmanFiltering/README.md); Mercer's theorem from
+[RandomMatrices](../RandomMatrices/README.md); and the
 Tikhonov operator from the family roadmap RegularizationOfLinearIllPosedProblems, whose
 functional is the MAP functional of a linear Gaussian problem. The Cameron–Martin space of a
 Gaussian measure on a Banach space, with its translation theorem, belongs to
@@ -75,9 +78,10 @@ for a corollary or adaptation, and Checks, which are sanity checks of the key de
 theorems.
 
 Layer 1 is the theory of Gaussian measures on a separable Hilbert space: covariances, Gaussian
-measures and the square root of a covariance (1.1), the Feldman–Hájek theorem (1.2) and its
-corollaries (1.3). Layer 2 is the Karhunen–Loève expansion, first for an `H`-valued random
-variable (2.1), then for a random field with a covariance function, with Mercer's theorem (2.2).
+measures and the square root of a covariance (1.1), the Feldman–Hájek theorem with its two
+inputs (1.2) and its corollaries (1.3). Layer 2 is the Karhunen–Loève expansion, first for an
+`H`-valued random variable (2.1), then for a random field with a covariance function, with the
+form of Mercer's theorem that it uses (2.2).
 Layer 3 defines the posterior by its density with respect to the prior and proves Bayes'
 theorem for additive noise. Layer 4 proves that the posterior is well defined and depends
 continuously on the data. Layer 5 treats maximum a posteriori estimators and their relation to
@@ -131,8 +135,8 @@ These are fixed for every target. A statement that departs from them is a differ
   on a singular matrix, so every inverse is of a matrix assumed positive definite.
 - **Hellinger distance.** `sqHellinger μ μ' = ∫ (√p - √q)² = 2 (1 - hellingerAffinity μ μ')`, as
   in MathematicalStatisticsNonparametric. Stuart's and Law–Stuart–Zygalakis's distance has the
-  factor `½`, so their d_Hell² is `sqHellinger / 2`; Sullivan's has no factor, so his d_H² is
-  `sqHellinger`.
+  factor `½`, so their d_Hell² is `sqHellinger / 2`; Sullivan's has no factor [Su, Example 5.9(c),
+  p. 85], so his d_H² is `sqHellinger`.
 - **Locators** are `(Author, Theorem, printed page)` in the editions listed under
   [References](#references). Stuart writes `μ₀ = N(0, C)` for the prior and `E` for its
   Cameron–Martin space; Sullivan writes `H` for the observation map and `U` for the space of
@@ -181,41 +185,101 @@ approximation numbers, nuclear norm and Hilbert–Schmidt energy; Mathlib's Fern
 - `H = ℝ²`, `C = diag(2, ½)`: `C^{1/2} = diag(√2, 1/√2)` has Hilbert–Schmidt energy
   `2 + ½ = 5/2`, the trace of `C`.
 - Brownian motion on `[0, 1]` as a Gaussian measure on `L²(0, 1)`: the eigenvalues
-  `((j - ½)² π²)⁻¹`, `j ≥ 1`, sum to `½ = ∫₀¹ t dt`, which is the energy of `C^{1/2}`.
+  `((j + ½)² π²)⁻¹`, `j ≥ 0`, sum to `½ = ∫₀¹ t dt`, which is the energy of `C^{1/2}`.
 - Negative control: the energy of `C` itself is `∑ λⱼ²`, which for `C = diag(2, ½)` is
   `17/4 ≠ 5/2`; the identity is for the square root. On an infinite-dimensional `H` the identity
   operator is not of trace class, and its square root, the identity, has infinite energy.
 
 ### 1.2 The Feldman–Hájek theorem
 
+Two inputs come first: Douglas's lemma on range inclusion, which turns the first two conditions
+of the criterion into norm bounds, and Kakutani's dichotomy for infinite product measures, which
+decides equivalence once both measures are products of one-dimensional Gaussians.
+
+- **Douglas's lemma** (`douglas_factorization`). For bounded operators `A : H₁ → H` and
+  `B : H₂ → H` between Hilbert spaces over `𝕜`, the following are equivalent: the range of `A` is
+  contained in that of `B`; `‖A* x‖ ≤ K ‖B* x‖` for some `K` and every `x`; `A = B S` for some
+  bounded `S : H₁ → H₂`. When they hold, exactly one bounded `S` has `A = B S` and range in
+  `(ker B)ᗮ`. Route: a factorization gives the inclusion, and `A* = S* B*` gives the bound with
+  `K = ‖S‖`; the bound gives `V` with `V B* = A*` by Tau Ceti's `factorThru` (its elementary
+  direction of the lemma), and `S = V*`. From the inclusion, `S x` is the unique `z ∈ (ker B)ᗮ`
+  with `B z = A x`, which is linear with closed graph, hence bounded (Mathlib's
+  `LinearMap.continuous_of_isClosed_graph`). Two factors with range in `(ker B)ᗮ` differ by an
+  operator with range in `ker B ∩ (ker B)ᗮ = 0`. Since `‖C^{1/2} h‖² = ⟪C h, h⟫`, the case
+  `A = C₁^{1/2}`, `B = C₂^{1/2}` is Stuart's Lemma 6.15, p. 531, which characterizes the inclusion
+  of ranges by `⟪C₁ h, h⟫ ≤ K ⟪C₂ h, h⟫`.
+- **Kakutani's dichotomy** (`infinitePi_kakutani`). Let `μₙ` and `νₙ`, `n ∈ ℕ`, be probability
+  measures on measurable spaces `Xₙ`, and `μ`, `ν` their products (`Measure.infinitePi`). If
+  `μₙ` and `νₙ` are equivalent for every `n` and `∑ sqHellinger(μₙ, νₙ) < ∞`, then `μ` and `ν`
+  are equivalent; if the series diverges, `μ` and `ν` are mutually singular. Route, with
+  `aₙ = hellingerAffinity μₙ νₙ = 1 - sqHellinger(μₙ, νₙ)/2`: the affinity of `μ` and `ν` is at
+  most that of their images on the first `n` coordinates (data processing), which is
+  `∏_{k<n} aₖ` (products); a divergent series gives `∏_{k<n} aₖ → 0`, so `sqHellinger μ ν = 2`
+  and `μ ⟂ₘ ν` (range bullet), all of MathematicalStatisticsNonparametric §1.1. For a convergent
+  series, the likelihood ratios `Mₙ = ∏_{k<n} (dνₖ/dμₖ)(xₖ)` satisfy
+  `∫ (√Mₘ - √Mₙ)² dμ = 2 (1 - ∏_{m≤k<n} aₖ)` for `m < n`, by independence of the coordinates
+  under `μ`; the right side tends to `0` because every `aₖ > 0` and `∑ (1 - aₖ) < ∞`, so `Mₙ`
+  converges in `L¹(μ)` to a density of `ν` on every cylinder set, hence on the product
+  σ-algebra, and `ν ≪ μ`; symmetrically `μ ≪ ν`.
 - **The dichotomy** (`equivalent_or_mutuallySingular`). Two Gaussian measures on a separable
   Hilbert space are either equivalent or mutually singular [St, Theorem 6.13, p. 531]; [Su,
-  Theorem 2.51, p. 28]. Route: in infinite dimension the criterion below either holds, or one of
-  its conditions fails and Kakutani's dichotomy for the product of the laws of independent
-  coordinates gives singularity; finite dimension is a direct computation with
+  Theorem 2.51, p. 28]. Route: the criterion below either holds, or one of its conditions fails
+  and its proof gives singularity; finite dimension is a direct computation with
   `multivariateGaussian` densities on the common support.
 - **The criterion** (`equivalent_iff_feldmanHajek`). Write `R₁ = C₁^{1/2}`, `R₂ = C₂^{1/2}` for
   the square roots of the covariances of `μ` and `ν`, and `P` for the orthogonal projection onto
   `(ker R₁)ᗮ`, the closure of the range of `R₁`. Then `μ` and `ν` are equivalent exactly when
   - the ranges of `R₁` and `R₂` agree;
   - the difference of the means lies in that range;
-  - the operator `S` with `R₂ = R₁ S` and range in `(ker R₁)ᗮ` (it exists by the first condition,
-    Douglas's factorization, and is unique) has `S S* - P` Hilbert–Schmidt.
+  - the operator `S` with `R₂ = R₁ S` and range in `(ker R₁)ᗮ` (it exists by the first condition
+    and is unique, by Douglas's lemma) has `S S* - P` Hilbert–Schmidt.
 
-  [St, Theorem 6.13, p. 531]; [Su, Theorem 2.51, p. 28]. The sources write the third condition
+  [St, Theorem 6.13, p. 531]; [Su, Theorem 2.51, p. 28]. Both state the theorem without proof
+  and refer for one to [DPZ] ([St, §6.8, p. 547]; [Su, §2.9, p. 32], which names its
+  Theorem 2.23). The sources write the third condition
   as `(C₁^{-1/2} C₂^{1/2})(C₁^{-1/2} C₂^{1/2})* - I` Hilbert–Schmidt, Stuart on the Cameron–Martin
   space and Sullivan on the range of `C₁^{1/2}`, with `C₁^{-1/2}` the inverse of `R₁` on its
   range. That operator is `S S*` on `(ker R₁)ᗮ` minus the identity there; `S*` vanishes on
   `ker R₁`, which is orthogonal to the range of `S`, so `S S* - P` is the same operator extended by
-  `0`, and the condition is read on the closure of the range in the norm of `H`. Stuart's
-  Lemma 6.15, p. 531, characterizes the inclusion of ranges for positive definite covariances by
-  the bound `⟪C₁ h, h⟫ ≤ K ⟪C₂ h, h⟫`.
+  `0`, and the condition is read on the closure of the range in the norm of `H`. Route, by
+  finite-dimensional images and Hellinger affinities. The image of `N(m, C)` under
+  `x ↦ ⟪x, h⟫` is `N(⟪m, h⟫, ‖R h‖²)`, and `N(a, s²)`, `N(b, t²)` with `s, t > 0` have affinity
+  `√(2 s t / (s² + t²)) exp(-(a - b)² / (4 (s² + t²)))`. If `‖R₂ h‖ / ‖R₁ h‖`, its inverse or
+  `|⟪m₁ - m₂, h⟫| / ‖R₁ h‖` is unbounded in `h` (a zero denominator under a nonzero numerator
+  gives singular images at once), these affinities tend to `0` along a sequence of `h`, so the
+  affinity of `μ` and `ν` is `0` (data processing) and they are singular. Bounded ratios are the
+  first two conditions, by Douglas's lemma for `R₁`, `R₂` and for `A t = t (m₁ - m₂)`. Under
+  them, with `T = S S* - P`: for `h₁, …, h_N` with `R₁ hᵢ` orthonormal, the images under
+  `x ↦ (⟪x, hᵢ⟫)ᵢ` have covariances `I` and `I + M`, `M = (⟪T R₁ hᵢ, R₁ hⱼ⟫)ᵢⱼ`, and affinity at
+  most `∏ᵢ √(2 √(1 + mᵢ) / (2 + mᵢ)) ≤ exp(-c ∑ᵢ mᵢ²)` over the eigenvalues `mᵢ ≥ -1` of `M`,
+  with `c > 0` depending on `‖T‖`; if `T` is not Hilbert–Schmidt these sums are unbounded and
+  `μ ⟂ₘ ν`. If `T` is Hilbert–Schmidt, its eigenbasis (Tau Ceti's spectral theorem) makes both
+  measures images of products of one-dimensional Gaussians in the same coordinates, and
+  Kakutani's dichotomy with the affinity above gives equivalence, the eigenvalues of `T` and the
+  coordinates of the mean difference being square summable.
 
-*Needs:* 1.1; Mathlib's absolute continuity, mutual singularity, orthogonal projections and
-`multivariateGaussian`; Tau Ceti's Hilbert–Schmidt energy.
+*Needs:* 1.1; MathematicalStatisticsNonparametric §1.1 (data processing, products, and
+`sqHellinger P Q = 2 ↔ P ⟂ₘ Q`); Mathlib's absolute continuity, mutual singularity,
+`Measure.infinitePi`, orthogonal projections, the closed graph theorem and
+`multivariateGaussian`; Tau Ceti's `factorThru`, Hilbert–Schmidt energy and spectral theorem.
 
 **Checks.**
 
+- Douglas, `H = ℝ²`: `A = diag(1, 0)`, `B = I` give `S = A`, unique; `A = I`, `B = diag(1, 0)`
+  have no factorization, and the bound fails at `x = e₂`, where `‖A* e₂‖ = 1` and
+  `‖B* e₂‖ = 0`.
+- Negative control for Douglas: inclusion of the closures of the ranges is not enough. On `ℓ²`,
+  `A = diag(1/k)` and `B = diag(1/k²)`, `k ≥ 1`, both have dense range, but
+  `A (1/k)ₖ = (1/k²)ₖ = B z` only for `z = (1, 1, …) ∉ ℓ²`, and the would-be factor `diag(k)` is
+  unbounded. Without the range condition on `S` uniqueness fails: for `A = 0` and
+  `B = diag(1, 0)` every `S` with range in `span {e₂}` factors.
+- Kakutani: `μₙ = N(0, 1)`, `νₙ = N(hₙ, 1)` have `sqHellinger = 2 (1 - e^{-hₙ²/8})`, summable
+  exactly when `∑ hₙ² < ∞`: `hₙ = 1/(n + 1)` gives equivalent products and `hₙ = (n + 1)^{-1/2}`
+  singular ones, the shift criterion of 1.3 in coordinates.
+- Negative control for the equivalence of the factors: `μ₀ = δ₀` and `ν₀ = ½ (δ₀ + δ₁)` on
+  `{0, 1}`, with `μₙ = νₙ` for `n ≥ 1`. The series is the single term `2 - √2`, finite, but
+  `ν` gives the cylinder `{x₀ = 1}` mass `½` and `μ` gives it `0`, so the products are neither
+  equivalent nor mutually singular.
 - `H = ℝ²`, `C₁ = I`, `C₂ = diag(2, 3)`: both ranges are `ℝ²`, `S = diag(√2, √3)`, and in finite
   dimension every operator is Hilbert–Schmidt, so the measures are equivalent, as two
   nondegenerate Gaussians on `ℝ²` are.
@@ -254,9 +318,9 @@ approximation numbers, nuclear norm and Hilbert–Schmidt energy; Mathlib's Fern
 - [St, Example 6.17, p. 532]: `a₁ₖ = (k² π² + 1)⁻¹`, `a₂ₖ = (k² π²)⁻¹`, equal means:
   `∑ (a₂ₖ / a₁ₖ - 1)² = ∑ (kπ)⁻⁴ = 1/90`, so the two measures are equivalent; numerically the
   partial sum to `2·10⁵` is `0.0111111`.
-- Shifts of Brownian motion on `L²(0, 1)`, with eigenvalues `aⱼ = ((j - ½)² π²)⁻¹` and
-  eigenfunctions `bⱼ(t) = √2 sin((j - ½) π t)`: `h(t) = t` lies in the range of `C^{1/2}`, since
-  `⟪h, bⱼ⟫² / aⱼ = 2 ((j - ½) π)⁻²` is summable, while `h = 1` does not, since
+- Shifts of Brownian motion on `L²(0, 1)`, with eigenvalues `aⱼ = ((j + ½)² π²)⁻¹` and
+  eigenfunctions `bⱼ(t) = √2 sin((j + ½) π t)`, `j ≥ 0`: `h(t) = t` lies in the range of
+  `C^{1/2}`, since `⟪h, bⱼ⟫² / aⱼ = 2 ((j + ½) π)⁻²` is summable, while `h = 1` does not, since
   `⟪1, bⱼ⟫² / aⱼ = 2` for every `j`.
 - `c = 0`: the image is the point mass at `0`, which an infinite-dimensional centred Gaussian
   measure does not charge, so the two are singular.
@@ -283,9 +347,11 @@ Theorem 11.4, p. 225].
   projection of `u - m` onto the span of the `φⱼ` with `j ∈ S` and `λⱼ > 0`, so the error is
   `E ‖u - m‖² - ∑_{j ∈ S, λⱼ > 0} λⱼ` by Pythagoras and the variances of 8.3, and
   `E ‖u - m‖² = ∑ λⱼ` by the trace of 8.1 in a Hilbert basis extending the `φⱼ` with `λⱼ > 0`, on
-  whose other vectors `C` vanishes. Lord, Powell and Shardlow state the error identity integrated
-  over the domain only for stationary fields [LPS, Corollary 7.54, p. 294]; it holds for every
-  square-integrable `u`.
+  whose other vectors `C` vanishes. For `S = {0, …, k - 1}` with `λ_{k-1} > 0` the identity is
+  the equality case of the optimality of principal components in MathematicalStatisticsNonparametric
+  8.3; the statement here extends it to every finite set of indices and drops the positivity
+  condition. Lord, Powell and Shardlow state the error identity integrated over the domain only
+  for stationary fields [LPS, Corollary 7.54, p. 294]; it holds for every square-integrable `u`.
 - **Gaussian coefficients** (`karhunenLoeve_iIndepFun_of_isGaussian`). If the law of `u` is
   Gaussian, the `ξⱼ` with `λⱼ > 0` are independent with law `gaussianReal 0 1` [LPS,
   Theorem 7.52, p. 293]. Route: every finite subfamily of `(γⱼ)` is jointly Gaussian as the image
@@ -323,36 +389,50 @@ covariance function is `c(x, y) = E[(U(x) - m(x)) (U(y) - m(y))]` with `m(x) = E
   `L²(T × T)`, and the covariance of `u` is the integral operator with kernel `c`:
   `⟪C f, g⟫ = ∫∫ c(x, y) f(y) g(x)` [LPS, proof of Theorem 5.28, p. 202, and (7.40), p. 293].
   Route: Cauchy–Schwarz and Fubini, as in that proof.
-- **Mercer's theorem** (`mercer`). Let `K` be a compact metric space with a finite Borel measure
-  of full support (`IsOpenPosMeasure`), and `c` a continuous symmetric positive semidefinite
-  kernel. For an orthonormal basis `φ` of `L²(K)` of eigenfunctions of the integral operator of
-  `c` with eigenvalues `ν`:
+- **Mercer's theorem in the form used here** (`mercer`). Mercer's theorem is
+  [RandomMatrices](../RandomMatrices/README.md) §8.3's: for a continuous positive semidefinite
+  Hermitian kernel on a compact metric space with a finite Borel measure, the eigen-expansion
+  converges uniformly on the support of the measure, the integral operator is of trace class, and
+  its trace is `∫ K(x, x) dμ`. The uniform convergence of the field expansion below uses it in a
+  form that differs in three ways: the kernel is real; the measure has full support
+  (`IsOpenPosMeasure`), so that the support is all of `K`; and the expansion is for every
+  orthonormal basis of eigenfunctions, with continuous representatives and unconditional
+  convergence along finite sets of indices. Let `K` be a compact metric space with a finite
+  Borel measure of full support, and `c` a continuous symmetric positive semidefinite kernel. For
+  an orthonormal basis `φ` of `L²(K)` of eigenfunctions of the integral operator of `c` with
+  eigenvalues `ν`:
   - `νᵢ ≥ 0` and `∑ νᵢ = ∫ c(x, x) dμ`;
   - each `φᵢ` with `νᵢ > 0` has a continuous representative `gᵢ`;
   - `∑ νᵢ gᵢ(x) gᵢ(y)` converges to `c(x, y)` uniformly on `K × K`, unconditionally.
 
-  [Su, Theorem 11.3 (Mercer), p. 225]; [LPS, Theorem 7.53, p. 294, which uses Mercer's theorem in
-  the form of its Theorem 1.80]. Route: the integral of `c(x, ·) φᵢ` is continuous in `x`, which
-  gives `gᵢ`; the partial sums on the diagonal increase and are bounded by `c(x, x)` (positive
-  semidefiniteness of the remainder kernel), they converge to `c(x, x)` pointwise, and Dini's
-  theorem for the net of finite sets makes this uniform; Cauchy–Schwarz extends it off the
-  diagonal. The full-support hypothesis is not in the cited statements and is needed: Lebesgue
-  measure on `[0, 1] ∪ {2}` does not see the isolated point (Checks).
+  [Su, Theorem 11.3 (Mercer), p. 225]; [LPS, Theorem 1.80, pp. 21–22, used in Theorem 7.53,
+  p. 294]. Route: the trace is §8.3's; `gᵢ = νᵢ⁻¹ ∫ c(·, y) φᵢ(y) dμ(y)` is continuous; the
+  partial sums on the diagonal increase with the finite set and are bounded by `c(x, x)`
+  (positive semidefiniteness of the remainder kernel); the sum over the eigenvectors of one
+  positive eigenvalue, a finite-dimensional eigenspace, does not depend on the basis, so §8.3's
+  expansion gives the pointwise limit `c(x, x)` on the support, which is `K`; Dini's theorem for
+  the net of finite sets makes this uniform, and Cauchy–Schwarz extends it off the diagonal.
+  Sullivan's statement has no hypothesis on the support of the measure, and needs one: Lebesgue
+  measure on `[0, 1] ∪ {2}` does not see the isolated point (Checks). In Lord, Powell and
+  Shardlow the kernel is on the closure of a bounded domain with Lebesgue measure, which has full
+  support there.
 - **Uniform convergence for a field** (`karhunenLoeve_tendstoUniformly`). For a field on such a
   `K` with continuous covariance function, `E (U(x) - m(x) - ∑_{i ∈ S, νᵢ > 0} γᵢ gᵢ(x))²` equals
   `c(x, x) - ∑_{i ∈ S, νᵢ > 0} νᵢ gᵢ(x)²` and tends to `0` uniformly in `x` [LPS, Theorem 7.53,
   p. 294]. Route: `E[(U(x) - m(x)) γᵢ] = ∫ c(x, y) φᵢ(y) dy = νᵢ gᵢ(x)` for every `x`, by
   continuity and full support; then Mercer's theorem on the diagonal.
 
-*Needs:* 2.1 and the suppliers of 1.1; Mathlib's `Lp`, Fubini–Tonelli, `TendstoUniformly` and
-`IsOpenPosMeasure`.
+*Needs:* 2.1 and the suppliers of 1.1; RandomMatrices §8.3 (Mercer's theorem); Mathlib's `Lp`,
+Fubini–Tonelli, `TendstoUniformly` and `IsOpenPosMeasure`.
 
 **Checks.**
 
-- Brownian motion, `c(s, t) = min(s, t)` on `[0, 1]`: the sup of `|c - c_J|` over a grid of 401
-  points is `0.04040, 0.01013, 0.00253` at `J = 5, 20, 80`, equal to the supremum over `x` of
-  the error `∑_{j > J} νⱼ φⱼ(x)²` of 2.2's identity, attained at `x = 1`, where it is twice the
-  tail of 2.1.
+- Brownian motion, `c(s, t) = min(s, t)` on `[0, 1]`, indexed as in 2.1: `νⱼ = ((j + ½)² π²)⁻¹`
+  and `gⱼ(x) = √2 sin((j + ½) π x)`, `j ≥ 0`, and `c_J(x, y) = ∑_{j < J} νⱼ gⱼ(x) gⱼ(y)`, the
+  truncation to `S = {0, …, J - 1}`. The sup of `|c - c_J|` over a grid of 401 points is
+  `0.04040, 0.01013, 0.00253` at `J = 5, 20, 80`, equal to the supremum over `x` of the error
+  `∑_{j ≥ J} νⱼ gⱼ(x)²` of the uniform-convergence identity, attained at `x = 1`, where
+  `gⱼ(1)² = 2` and the error is twice the tail `∑_{j ≥ J} νⱼ` of 2.1.
 - Negative control for full support: `K = [0, 1] ∪ {2}` with Lebesgue measure and the continuous
   kernel `c(x, y) = 1` if `x = y = 2` and `0` otherwise. The integral operator is `0`, so every
   `νᵢ = 0` and the Mercer series is `0`, while `c(2, 2) = 1`.
@@ -395,9 +475,10 @@ covariance function is `c(x, y) = E[(U(x) - m(x)) (U(y) - m(y))]` with `m(x) = E
   the density formula for every `y`. A real-valued `Φ` with the stated relation forces `ρ > 0`
   everywhere; the proofs assert only `Z(y) > 0`. The finiteness of `Z(y)` holds only almost
   everywhere, because `Z(y) / c(y)` is the density of the law of `y`: with prior density
-  proportional to `|u|^{-1/2}` near `0` and `ρ(z) ∝ |z|^{-1/2} e^{-|z|}`, `Z(0) ∝ ∫ |u|⁻¹ du`,
-  which is `∞`. Route: Tonelli and translation invariance of Lebesgue measure, and on the null
-  set where `Z = ∞` nothing needs to hold; Mathlib's
+  proportional to `|u|^{-1/2}` near `0` and `ρ(z) ∝ |z|^{-1/2} e^{-|z|}` for `z ≠ 0`, with any
+  positive value at `0`, `Z(0) ∝ ∫ |u|⁻¹ du`, which is `∞`. Route: Tonelli and translation
+  invariance of Lebesgue measure, and on the null set where `Z = ∞` nothing needs to hold;
+  Mathlib's
   `condDistrib_ae_eq_of_measure_eq_compProd` identifies the version.
 - **Gaussian noise** (`bayes_gaussianNoise`). For `η ∼ N(0, Γ)` with `Γ` positive definite and
   `Φ(u; y) = ½ ⟪y - G u, Γ⁻¹ (y - G u)⟫` (`gaussianPotential`), `0 < Z(y) ≤ 1`, the posterior is a
@@ -431,7 +512,10 @@ p. 102], for a normed space `X` of unknowns and a seminormed space `Y` of data:
 
 They are hypotheses written out in each statement, not named predicates. The prior enters only
 through a Gaussian tail `∫⁻ exp(α ‖u‖²) dμ₀ < ∞` for some `α > 0`, which Fernique's theorem (1.1)
-supplies for a Gaussian prior on a separable Banach space.
+supplies for a Gaussian prior on a separable Banach space. The data-stability bound of 4.2 takes
+a σ-algebra on `X` in which open sets are measurable (`OpensMeasurableSpace`), so that the
+functions of the norm it integrates are measurable; normalizability (4.1) holds for every
+σ-algebra on `X`, since its bound is monotonicity of `∫⁻`.
 
 ### 4.1 The posterior is a probability measure
 
@@ -460,16 +544,17 @@ supplies for a Gaussian prior on a separable Banach space.
   `√sqHellinger`, `√2` times theirs, so his statement with the constant `2` is weaker than this
   one by the factor `√2`. Route: `f (p - q) = f (√p + √q)(√p - √q)` and Cauchy–Schwarz, with
   `(√p + √q)² ≤ 2 (p + q)`.
-- **Local Lipschitz dependence on the data** (`sqHellinger_bayesPosterior_le`). If the prior has a
-  Gaussian tail, each `Φ(·; y)` is measurable and (i) and (iv) hold, then for every `r > 0` there
-  is `C(r)` with `sqHellinger(μʸ, μʸ') ≤ C(r) ‖y - y'‖²` for `‖y‖, ‖y'‖ < r` [St, Theorem 4.2,
-  p. 501]; [Su, Theorem 6.9, p. 103]. Sullivan states one constant for all `y, y'`; his proof,
-  like Stuart's, gives the local constant `C(r)`, which is the statement here. The sources also
-  assume (ii), for a lower bound on `Z` uniform on the ball; (iv) gives that bound, because
-  `Φ(u; y) ≤ Φ(u; 0) + r exp(ε ‖u‖² + C)` for `‖y‖ < r`. Route, as in Stuart's proof: bound
-  `|Z(y) - Z(y')|` and `∫ (e^{-Φ(·; y)/2} - e^{-Φ(·; y')/2})²` by `‖y - y'‖` and `‖y - y'‖²` with
-  the tail, and compute `sqHellinger` with `μ₀` as dominating measure
-  (MathematicalStatisticsNonparametric §1.1, independence of the dominating measure).
+- **Local Lipschitz dependence on the data** (`sqHellinger_bayesPosterior_le`). If open sets of `X`
+  are measurable, the prior has a Gaussian tail, each `Φ(·; y)` is measurable and (i) and (iv)
+  hold, then for every `r > 0` there is `C(r)` with `sqHellinger(μʸ, μʸ') ≤ C(r) ‖y - y'‖²` for
+  `‖y‖, ‖y'‖ < r` [St, Theorem 4.2, p. 501]; [Su, Theorem 6.9, p. 103]. Sullivan states one
+  constant for all `y, y'`; his proof, like Stuart's, gives the local constant `C(r)`, which is
+  the statement here. The sources also assume (ii), for a lower bound on `Z` uniform on the
+  ball; (iv) gives that bound, because `Φ(u; y) ≤ Φ(u; 0) + r exp(ε ‖u‖² + C)` for `‖y‖ < r`.
+  Route, as in Stuart's proof: bound `|Z(y) - Z(y')|` and
+  `∫ (e^{-Φ(·; y)/2} - e^{-Φ(·; y')/2})²` by `‖y - y'‖` and `‖y - y'‖²` with the tail, and
+  compute `sqHellinger` with `μ₀` as dominating measure (MathematicalStatisticsNonparametric
+  §1.1, independence of the dominating measure).
 
 *Needs:* 3.1 and 4.1; MathematicalStatisticsNonparametric 1.1 (the squared Hellinger distance
 and its computation with any dominating measure).
@@ -570,8 +655,13 @@ in a Hilbert space.
   `K = kalmanGain A Γ C` and the measurement update `P⁺ = measurementUpdate A Γ C` of
   KalmanFiltering §1.1 [St, (2.16a)–(2.16b), p. 464, for invertible `C`]; [Su, Theorem 2.54,
   p. 29]. Route: 3.2 and KalmanFiltering §3.1 at time `0` identify the two sides for almost
-  every `y`, as the conditional law of the initial state given the first observation; both
-  sides are weakly continuous in `y`, which gives every `y`.
+  every `y` under the law of `y`, whose density (3.2) is positive everywhere, so the exceptional
+  set has dense complement, as the conditional law of the initial state given the first
+  observation. Both sides are weakly continuous in `y`: the left side because 4.3 makes it
+  locally Lipschitz in Hellinger distance (a linear `G` satisfies its growth and Lipschitz
+  conditions), and the expectation bound of 4.2 for bounded continuous `f` turns this into weak
+  continuity; the right side, a fixed Gaussian translated by the affine `y ↦ m₀ + K (y - A m₀)`,
+  by dominated convergence. Two weakly continuous families equal on a dense set are equal.
 - **The MAP estimator is the posterior mean** (`minimizer_generalizedTikhonov_iff`). For `C`
   and `Γ` positive definite, the generalized Tikhonov functional
   `½ ⟪y - A u, Γ⁻¹ (y - A u)⟫ + ½ ⟪u, C⁻¹ u⟫` has exactly one minimizer, `K y`, the mean of the
@@ -588,8 +678,8 @@ in a Hilbert space.
   `A C^{1/2}` with `α = 1`, by the variational characterization of
   RegularizationOfLinearIllPosedProblems §4.1; the MAP estimator is `C^{1/2}` of it.
 
-*Needs:* 3.2 and 5.1; KalmanFiltering §1.1, §1.5 and §3.1; RegularizationOfLinearIllPosedProblems
-§4.1.
+*Needs:* 3.2, 4.2, 4.3 and 5.1; KalmanFiltering §1.1, §1.5 and §3.1;
+RegularizationOfLinearIllPosedProblems §4.1.
 
 **Checks.**
 
@@ -623,10 +713,11 @@ The roadmap is complete when Tau Ceti proves every statement of `Suggested.lean`
 targets of the layers above.
 
 1. **Gaussian measures on a Hilbert space.** The range of the square root, the Hilbert–Schmidt
-   square root, the Feldman–Hájek dichotomy and criterion, shifts, diagonal covariances and
-   dilations.
+   square root, Douglas's lemma, Kakutani's dichotomy, the Feldman–Hájek dichotomy and
+   criterion, shifts, diagonal covariances and dilations.
 2. **Karhunen–Loève.** The exact truncation error, independence of the Gaussian coefficients, the
-   covariance function as an integral kernel, Mercer's theorem, uniform convergence for fields.
+   covariance function as an integral kernel, the eigenbasis form of Mercer's theorem, uniform
+   convergence for fields.
 3. **Bayes.** Likelihood, evidence and posterior, Bayes' theorem for additive and for Gaussian
    noise.
 4. **Well-posedness.** Normalizability, the Hellinger bound for expectations, local Lipschitz
@@ -653,9 +744,13 @@ The numbers are those of the layers, and k.n names subsection `n` of Layer `k`.
 - Equivalence and singularity of Gaussian measures on an arbitrary index set or on a Banach
   space, outside the Hilbert-space form of 1.2, belong to the theory of Gaussian random fields
   and are not owned here.
+- Mercer's theorem for continuous positive semidefinite kernels on a compact metric space, with
+  the trace-class property and the trace formula: RandomMatrices §8.3. 2.2 owns only the
+  real-kernel, full-support form for an arbitrary eigenbasis that its field expansion uses.
 - The Kalman gain, the measurement update, their information form and the Kalman filter:
   KalmanFiltering, whose §3.1 at time `0` is the conditional law used in 5.3.
-- The Hellinger affinity and distance, and the independence of the dominating measure:
+- The Hellinger affinity and distance, the independence of the dominating measure, products,
+  data processing and the characterization of singularity by `sqHellinger = 2`:
   MathematicalStatisticsNonparametric §1.1.
 - The Tikhonov operator and its variational characterization: the family roadmap
   RegularizationOfLinearIllPosedProblems §4.1.
@@ -679,14 +774,19 @@ are not.
   `isPositive_covarianceOperator`; `covarianceBilin`.
 - **Posterior kernels and conditional laws:** `posterior` with `posterior_eq_withDensity`,
   `condDistrib_ae_eq_of_measure_eq_compProd`.
-- **Measures and series:** `Measure.withDensity`, `Measure.prod`, `iIndepFun`, `MemLp`, `Lp`,
-  `HilbertBasis`, `HasSum`, `TendstoUniformly`, `IsOpenPosMeasure`, `IsCompactOperator`, `cfc`.
+- **Measures and series:** `Measure.withDensity`, `Measure.prod`, `Measure.infinitePi`,
+  `iIndepFun`, `MemLp`, `Lp`, `HilbertBasis`, `HasSum`, `TendstoUniformly`, `IsOpenPosMeasure`,
+  `IsCompactOperator`, `cfc`.
+- **Closed graph theorem:** `LinearMap.continuous_of_isClosed_graph`, for Douglas's lemma (1.2).
 
 ### From Tau Ceti
 
 - **Functional calculus:** the instance `ContinuousFunctionalCalculus ℝ (E →L[𝕜] E) IsSelfAdjoint`
   over `RCLike 𝕜` (TauCeti/Analysis/InnerProductSpace/ContinuousFunctionalCalculus.lean), for
   `cfc Real.sqrt C`.
+- **Factorization:** `ContinuousLinearMap.factorThru` with `factorThru_comp`
+  (TauCeti/Analysis/InnerProductSpace/Gram/Factor.lean): under `‖T x‖ ≤ C ‖A x‖`, the factor `V`
+  with `V ∘L A = T`, the elementary direction of Douglas's lemma (1.2).
 - **Operator ideals:** `ContinuousLinearMap.singularValue`, `ContinuousLinearMap.nuclearENorm` with
   `nuclearENorm_ne_top_iff_summable` (TauCeti/Analysis/OperatorIdeal/Nuclear/Basic.lean);
   `ContinuousLinearMap.hilbertSchmidtEnergy` and `isCompactOperator_of_hilbertSchmidtEnergy_ne_top`
@@ -708,8 +808,9 @@ used here.
 ### From MathematicalStatisticsNonparametric
 
 [MathematicalStatisticsNonparametric](../MathematicalStatisticsNonparametric/README.md) supplies:
-- §1.1: `hellingerAffinity` and `sqHellinger`, copied verbatim, and the computation of the
-  squared Hellinger distance with any dominating measure, used in 4.2;
+- §1.1: `hellingerAffinity` and `sqHellinger`, copied verbatim; the computation of the squared
+  Hellinger distance with any dominating measure, used in 4.2; the range bullet
+  (`sqHellinger P Q = 2 ↔ P ⟂ₘ Q`), the products bullet and data processing, used in 1.2;
 - §8.1: `centeredCovariance`, copied verbatim, with the covariance identity, positivity,
   compactness and trace, used throughout Layers 1 and 2;
 - §8.2: `IsEigenExpansion`, copied verbatim, with existence and the trace norm of a positive
@@ -718,6 +819,14 @@ used here.
   used in 2.1;
 - §8.4: the Gaussian measures with a given trace-class covariance, used in 1.1 and, through
   Gaussian priors, in Layers 4 and 5.
+
+### From RandomMatrices
+
+[RandomMatrices](../RandomMatrices/README.md) §8.3 owns Mercer's theorem for a continuous positive
+semidefinite Hermitian kernel on a compact metric space with a finite Borel measure: uniform
+convergence of the eigen-expansion on the support, trace class, and trace `∫ K(x, x) dμ`. 2.2
+consumes the trace formula and the pointwise convergence on the diagonal, for a real kernel and
+a measure of full support.
 
 ### From StochasticCalculus
 
@@ -743,7 +852,7 @@ No Tau Ceti roadmap owns these topics; each is material for a further roadmap bu
   infinite-dimensional Cameron–Martin space [St, Lemma 6.10, p. 530].
 - Function-space Markov chain Monte Carlo and its dimension-independent convergence [St, §5.2,
   p. 510].
-- Small-noise limits and posterior consistency [St, Theorems 2.4 and 2.5, pp. 464–465].
+- Small-noise limits and posterior consistency [St, Theorems 2.4 and 2.5, pp. 464–466].
 
 ## Prior formalization
 
@@ -764,5 +873,8 @@ the specification.
   Mathematics 63, Springer, 2015, Chapters 2, 5, 6 and 11.
 - [LSZ] K. Law, A. Stuart, K. Zygalakis, *Data Assimilation: A Mathematical Introduction*, Texts
   in Applied Mathematics 62, Springer, 2015, Chapters 1 and 3.
+- [DPZ] G. Da Prato, J. Zabczyk, *Stochastic Equations in Infinite Dimensions*, Encyclopedia of
+  Mathematics and its Applications 44, Cambridge University Press, 1992; the proof of the
+  Feldman–Hájek theorem to which [St, §6.8, p. 547] and [Su, §2.9, p. 32] refer.
 - [LPS] G. J. Lord, C. E. Powell, T. Shardlow, *An Introduction to Computational Stochastic PDEs*,
   Cambridge Texts in Applied Mathematics, Cambridge University Press, 2014, §§5.4 and 7.4.
