@@ -569,6 +569,61 @@ almost-sure frequencies of the Examples of Layer 2, binary hidden units, mean-fi
 approximations of general graphical models, infinite-volume Gibbs measures, and every algorithm,
 program and running time.
 
+The Hubbard–Stratonovich identity of 1.1 and some ingredients of the routes of Layer 2 are proved,
+in Talagrand's normalisation, in M. Cipollina's SpinGlass repository (*Prior formalization*
+below), which an implementer may reuse or adapt.
+
+**Prior formalization.**
+[SpinGlass](https://github.com/or4nge19/SpinGlass) by Matteo Cipollina (Apache-2.0; main branch
+read at commit dc1d382, Lean 4.34.0-rc2) formalizes Talagrand's *Mean Field Models for Spin
+Glasses*; its Hopfield files `SpinGlass/Hopfield.lean`, `HopfieldConvolution.lean`,
+`Hopfield/Psi.lean`, `HopfieldPsiDeriv.lean` and `HopfieldFixedPoint.lean` follow Talagrand
+Vol. I, §4.2–4.3. No Lean file of the repository contains `sorry` or an axiom, and its root
+module imports these files. The setting differs from this roadmap's: configurations are
+`Fin N → Bool`, there are `M` patterns, the energy `hopfieldEnergy` has Gibbs weight
+`exp((βN/2)‖m(σ)‖²)`, so that its partition function `Z` is `hopfieldPartition` here, the
+Gaussian has variance `1/(βN)` on `Fin M → ℝ` (Talagrand's scaling), and an external field `h`
+acts along one pattern `k₀`. Proved there, by section of this roadmap:
+
+- 1.1: for `β ≥ 0` and each configuration, `exp(−H(σ)) = ∫ exp(√(βN)⟪m(σ), z⟫) dγ(z)` with `γ`
+  the standard Gaussian (hubbardStratonovich_hopfield, from hubbardStratonovich_stdGaussian;
+  hubbardStratonovich_talagrandGaussian in Talagrand's scaling); summed over `σ` this is the
+  total weight of the first clause. Talagrand's Lemma 4.2.1: the overlap law of the Gibbs
+  measure convolved with that Gaussian has Lebesgue density proportional to `exp ψ(z)`,
+  `ψ(z) = −(Nβ/2)‖z‖² + Σ_i log cosh(β η_i·z + h)`
+  (hopfieldConvolution_overlapImage_talagrandGaussian_eq_withDensity_psi), assuming the pattern
+  `k₀` constant (IsConstantPattern). Up to the scaling `z ↦ √(βN) z`, that convolution is the
+  hidden marginal of the fourth clause, here with its density. The joint machine, the two
+  conditional kernels and the decompositions of the second and third clauses are not there.
+- 2.1, ingredients of the route only: the factorization `Σ_σ exp(Σ_i a_i σ_i) = Π_i 2 cosh a_i`
+  (sum_exp_sum_spin, sum_exp_hopfield_linear_eq_two_pow_mul_exp_sum_log_cosh). At `h = 0`,
+  `ψ(m)/N = Φ_{ν_N}(m) − log 2`, and for it: a global maximiser for `β > 0`
+  (exists_maximizer_hopfieldPsi, from tendsto_hopfieldPsi_cocompact_atBot), a maximiser on the
+  cube (exists_isMaxOn_hopfieldPsi_Icc), and the stationarity equation at a local maximum, which
+  puts it in the cube (hopfieldPsi_coord_eq_of_isLocalMax, abs_coord_le_one_of_isLocalMax). The
+  sandwich and the limit are not there.
+- 2.2, ingredients only: a critical point of `ψ` on the axis of `k₀` solves `m = tanh(βm + h)`
+  (fixedPoint_tanh_of_hopfieldPsi_critical_on_axis), and the largest solution in `[−1, 1]`
+  (hopfield_mStar). The Curie–Weiss bound and the characterisation of the maximisers are not
+  there.
+- 3.1, 3.2, 4.1 and 4.2 are not there. The index `SpinGlass/Talagrand/MainResults.lean` lists the
+  Hopfield localization theorems (Talagrand Vol. I, Theorem 4.3.2; Vol. II, Theorem 10.3.1),
+  whose first is a random-pattern analogue of the concentration in 3.2, as outstanding. Older
+  branches (e.g. `Refactor`, commit c001b46) record it, unproved, as the `Prop`
+  HopfieldLocalizationLumps in `SpinGlass/HopfieldLocalization.lean`, for the annealed overlap
+  law under a pattern prior. The author states that the Hopfield material is being formalized
+  there.
+
+Two neighbouring repositories touch Layer 4 qualitatively. HopfieldNet2 (a fork, with
+M. Cipollina's additions, of M. Karatarakis's HopfieldNet; commit 2be5b57) proves, for Hopfield
+and Boltzmann networks at positive temperature, detailed balance of the Gibbs sampler, and that
+the random-scan sampler has the Boltzmann law as its unique stationary law and converges to it
+(`NeuralNetwork/NeuralNetwork/Ergodicity.lean`, RSrow_stationary_unique_eq_πBoltzVec;
+`ErgodicityR.lean`, distribution_converges_to_stationary). M. Cipollina's
+[MCMC](https://github.com/or4nge19/MCMC) (commit 581afc0) proves convergence of finite chains
+through the Dobrushin coefficient. Neither has a mixing-time bound. Nothing in this roadmap's
+files was taken from these repositories.
+
 ## Exact supplier contracts
 
 ### From Mathlib
