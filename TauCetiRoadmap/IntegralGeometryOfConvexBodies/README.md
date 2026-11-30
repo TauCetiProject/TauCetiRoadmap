@@ -1,28 +1,29 @@
 # Roadmap: integral geometry of convex bodies
 
-**Summary.** This roadmap builds the deterministic integral geometry of convex bodies in
-Euclidean space `ℝ^d`. The intrinsic volumes `V_0, …, V_d` are defined from the Steiner formula,
-which says that the volume of the parallel body of a convex body at distance `ε` is a polynomial
-in `ε`; they are additive, continuous for the Hausdorff metric and invariant under rigid
-motions, and they extend by inclusion–exclusion to finite unions of convex bodies, where `V_0` is
-the Euler characteristic. Hadwiger's theorem shows that every continuous, motion-invariant,
-additive functional is a linear combination of the intrinsic volumes, with nonnegative
-coefficients when it is increasing. With the invariant probabilities on the rotation group and
-on the Grassmannians, and the invariant measures on affine flats and on rigid motions, the
-roadmap proves the integral formulas of the subject: Crofton's formula for sections by random
-flats, Kubota's formula for projections and Cauchy's formula for the mean width, the formula
-for the intrinsic volumes of zonoids, Hadwiger's general kinematic theorem with the principal
-and iterated kinematic formulas, the translative formulas for volume and surface area, and
-their extensions to finite unions of convex bodies. These are the deterministic tools of
-stochastic geometry: the mean values of Boolean models, of random flats and of tessellations,
-and the stereological formulas, are the integral formulas of this roadmap taken in expectation.
+**Summary.** This roadmap builds the deterministic integral geometry of convex bodies in Euclidean
+space `ℝ^d`. The intrinsic volumes `V_0, …, V_d` are defined from the Steiner formula, which says
+that the volume of the parallel body of a convex body at distance `ε` is a polynomial in `ε`; they
+are additive, continuous for the Hausdorff metric and invariant under rigid motions, and they extend
+by inclusion–exclusion to finite unions of convex bodies, where `V_0` is the Euler characteristic.
+Hadwiger's theorem shows that every continuous, motion-invariant, additive functional is a linear
+combination of the intrinsic volumes, with nonnegative coefficients when it is increasing and
+vanishes on the empty set. With the invariant probabilities on the rotation group and on the
+Grassmannians, and the invariant measures on affine flats and on rigid motions, the roadmap proves
+the integral formulas of the subject: Crofton's formula for sections by random flats, Kubota's
+formula for projections and Cauchy's formula for the mean width, the formula for the intrinsic
+volumes of zonoids, Hadwiger's general kinematic theorem with the principal and iterated kinematic
+formulas, the translative formulas for volume and surface area, and their extensions to finite
+unions of convex bodies. These are the deterministic tools of stochastic geometry: the mean values
+of Boolean models, of random flats and of tessellations, and the stereological formulas, are the
+integral formulas of this roadmap taken in expectation.
 
 [Isoperimetry](../Isoperimetry/README.md) supplies the identification of the derivative of the
 parallel volume with the boundary area, which gives the surface-area form of `V_{d-1}`;
 [GeometricMeasureTheory](../GeometricMeasureTheory/README.md) supplies the normalization of the
 Hausdorff measures; [ConvexAnalysisAndDuality](../ConvexAnalysisAndDuality/README.md) supplies
-the support function; MeanWidthAndCauchyFormulas supplies its real form, the width and the mean
-width, and this roadmap identifies the mean width with `V_1`; and SpecialFunctionsHigherSpheres
+the support function; [MeanWidthAndCauchyFormulas](../MeanWidthAndCauchyFormulas/README.md)
+supplies its real form, the width and the mean width, and this roadmap identifies the mean width
+with `V_1`; and [SpecialFunctionsHigherSpheres](../SpecialFunctionsHigherSpheres/README.md)
 supplies the Funk–Hecke formula used to represent smooth centrally symmetric bodies through
 zonoids in the proof of Hadwiger's theorem. The roadmap is a synthesis of Schneider and Weil's
 monograph, of Kiderlen's lectures, of the integral-geometric chapter of Adler and Taylor and of
@@ -258,14 +259,19 @@ Theorem 14.4.5, p. 625 (the Euler characteristic on polyhedra).
   that is `1` on nonempty sets and `0` on `∅`; and the least number of nonempty convex bodies
   whose union is a given set.
 - **Euler characteristic** (`eulerChar_spec`): `eulerChar` is the extension of `V_0` on polyconvex
-  sets, and a union of `m` pairwise disjoint nonempty convex bodies has Euler characteristic `m`.
+  sets, a union of `m` pairwise disjoint nonempty convex bodies has Euler characteristic `m`, and
+  a polyconvex set of convex ring index `m` has `|eulerChar| ≤ 2^m - 1`.
   Route: the two functionals agree on convex bodies (1.3), so the uniqueness clause of 2.2 applies;
-  for disjoint bodies only singleton intersections survive.
+  for disjoint bodies only singleton intersections survive. For the bound, the index is attained
+  by a representation by `m` nonempty convex bodies (the set of admissible numbers is nonempty for
+  a polyconvex set once empty pieces are dropped), and inclusion–exclusion over it (2.2) has
+  `2^m - 1` terms, each `0` or `±1`.
 
 **Checks.**
 - The square frame of 2.2 has Euler characteristic `0`, a disc `1`, two disjoint discs `2`.
 - The convex ring index is `0` for `∅`, `1` for a nonempty convex body and `2` for the L-shape
-  (two rectangles, and the L-shape is not convex).
+  (two rectangles, and the L-shape is not convex). The bound of `eulerChar_spec` reads `0 ≤ 0`,
+  `1 ≤ 1`, `1 ≤ 3` for these, and `2 ≤ 3` for two disjoint discs.
 
 ## Layer 3: Hadwiger's characterization theorem
 
@@ -671,8 +677,7 @@ Kiderlen p. 28; Adler–Taylor Theorem 13.1.1, p. 332, and (13.1.2), p. 333.
 
 ## Downstream consumers
 
-No roadmap on main or in an open pull request consumes this one. Its intended consumers, by
-subject:
+By subject, its intended consumers are:
 - the mean Euler characteristic of excursion sets of Gaussian fields, through the constants
   (1.1), the intrinsic volumes (1.2) and the product formula (1.4) for boxes;
 - Boolean models, random closed sets and stereology, through Layers 1–2, the unit cube (3.2), the

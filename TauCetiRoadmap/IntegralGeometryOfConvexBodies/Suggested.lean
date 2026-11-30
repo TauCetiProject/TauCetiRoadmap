@@ -286,14 +286,17 @@ theorem groemer_extension {φ : Set (Eucl d) → ℝ} (hval : IsConvexValuation 
         ∀ K, IsPolyconvex K → ψ K = convexRingExtension φ K := by
   sorry
 
-/-- 2.3: the Euler characteristic is the additive extension of `V_0`, and a union of `m` pairwise
-disjoint nonempty compact convex sets has Euler characteristic `m`. -/
+/-- 2.3: the Euler characteristic is the additive extension of `V_0`, a union of `m` pairwise
+disjoint nonempty compact convex sets has Euler characteristic `m`, and the Euler characteristic
+of a polyconvex set is bounded by `2 ^ m - 1` for `m` its convex ring index. -/
 theorem eulerChar_spec :
     (∀ K : Set (Eucl d), IsPolyconvex K →
         eulerChar K = convexRingExtension (intrinsicVolume 0) K) ∧
-      ∀ (m : ℕ) (C : Fin m → Set (Eucl d)),
+      (∀ (m : ℕ) (C : Fin m → Set (Eucl d)),
         (∀ i, IsCompact (C i) ∧ Convex ℝ (C i) ∧ (C i).Nonempty) →
-        Pairwise (Function.onFun Disjoint C) → eulerChar (⋃ i, C i) = m := by
+        Pairwise (Function.onFun Disjoint C) → eulerChar (⋃ i, C i) = m) ∧
+      ∀ K : Set (Eucl d), IsPolyconvex K →
+        |eulerChar K| ≤ (2 : ℝ) ^ convexRingIndex K - 1 := by
   sorry
 
 end Layer2
