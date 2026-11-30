@@ -694,7 +694,7 @@ Composition of finitely many quasi-polynomial bounds is quasi-polynomial, so the
 only on `s`.
 
 *Needs:* 0.1–0.3, 7.3, 8.1–8.2; GowersUniformityNorms 4.1, 6.3; AlmostPeriodicityAndBohrSets 3.4,
-5.4–5.5.
+5.4–5.5, 6.1.
 
 ### 8.4 The inverse theorem on `ℤ/N`
 
@@ -854,8 +854,8 @@ Names of its `Suggested.lean`: `DiscreteCube.conjPow`, `DiscreteCube.shift`, `mu
 
 Names of its `Suggested.lean`: `balog_szemeredi_gowers`, `BohrSet`, `BohrSet.chordSet`,
 `bogolyubov_ruzsa`, `CosetProgression`. Sections: 3.4 (Balog–Szemerédi–Gowers for finite sets),
-5.4 (abelian Bohr sets), 5.5 (quasi-polynomial Bogolyubov–Ruzsa), 7.1–7.2 (coset progressions,
-progressions in Bohr sets).
+5.4 (abelian Bohr sets), 5.5 (quasi-polynomial Bogolyubov–Ruzsa), 6.1 (regular Bohr sets, in the
+`s = 2` route of 8.3), 7.1–7.2 (coset progressions, progressions in Bohr sets).
 
 ### From TauCetiRoadmap.ProbabilisticAndMetricNumberTheory
 
