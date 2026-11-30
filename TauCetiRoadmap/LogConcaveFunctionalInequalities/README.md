@@ -586,6 +586,62 @@ modified logarithmic Sobolev inequalities and discrete spaces; the transport ine
 Marton's argument; existence, uniqueness and regularity theory for the Fokker–Planck equation and
 the identification of the law of the Langevin diffusion with its solution.
 
+Variants of 1.2, 1.3, 2.3, 2.4 and 4.1, in an abstract setting or for Gaussian laws, are proved in
+the markov-semigroups and SpinGlass repositories (*Prior formalization* below), which an
+implementer may reuse or adapt.
+
+**Prior formalization.** Two repositories, both Apache-2.0, cover some targets in other settings.
+
+- [markov-semigroups](https://github.com/mrdouglasny/markov-semigroups) by Michael R. Douglas,
+  read through M. Cipollina's fork `or4nge19/markov-semigroups`, identical to it at commit
+  0b5dd80 (Lean 4.30.0). It states Poincaré and logarithmic Sobolev inequalities for an abstract
+  Dirichlet form (`DirichletSpace`, an energy `E(f, f)` on a class of core functions, in place
+  of `∫ ‖∇f‖² dμ`), with constant `ρ > 0` where this roadmap has `C = 1/ρ`. The repository has
+  no `sorry` in its Lean files, and the files cited below contain no axiom; it does declare
+  thirteen textbook statements as axioms elsewhere (listed in its `AXIOM_AUDIT.md`), among them
+  a Euclidean form of 1.2 (poincare_of_lsi, `MarkovSemigroups/Abstract/Concentration.lean`).
+- [SpinGlass](https://github.com/or4nge19/SpinGlass) by Matteo Cipollina (main branch read at
+  commit dc1d382, Lean 4.34.0-rc2), whose Lean files contain no `sorry` or axiom.
+
+Proved there, by section of this roadmap:
+
+- 1.2: for a Dirichlet space, the logarithmic Sobolev inequality with constant `ρ > 0` gives the
+  Poincaré inequality with the same constant for every core `f` with `f − ∫ f dμ` bounded, by the
+  linearisation of the route here (logSobolev_implies_poincare_bounded, with
+  rothaus_entropy_expansion, `MarkovSemigroups/Abstract/DirichletForm.lean`). With the energy
+  `∫ ⟪∇f, ∇g⟫ dμ` on the test functions of the Conventions it gives 1.2 for `C > 0`.
+- 1.3: for the standard Gaussian law `γ` on `ℝ`, `fisherInfo g = ∫ g′²/g dγ`, the case `d = 1`,
+  `μ = γ` of the definition (`MarkovSemigroups/General/OUEntropyDecomposition.lean`).
+- 2.3, for the standard Gaussian law on `Fin n → ℝ` only (the potential `‖x‖²/2`, constant `1`):
+  the Bakry–Émery theorem for an abstract diffusion whose semigroup bounds are fields of the
+  class `BakryEmerySpace` (satisfiesLogSobolev, `MarkovSemigroups/Diffusion/CarreDuChamp.lean`),
+  and the Ornstein–Uhlenbeck instance stdGaussianFin.bakryEmerySpace, whose fields are proved
+  (`Instances/WorkInProgress/EuclideanFinBE.lean`, used in stdGaussianFin_satisfiesLogSobolev,
+  `EuclideanHypercontractive.lean`). Its core functions are smooth, bounded, and have bounded
+  first and second partial derivatives. A general strongly convex potential is not there.
+- 2.4, for Gaussian laws: in SpinGlass, for a centred Gaussian measure on a Hilbert space and a
+  `C¹` function with bounded derivative, `Var(f) ≤ ∫ ⟪C ∇f, ∇f⟫ dμ` with `C` the covariance
+  operator (variance_le_integral_inner_covarianceOperator_gradient,
+  `Common/Mathlib/Probability/Distributions/Gaussian_Poincare.lean`); for `N(0, κ⁻¹ I)` this is
+  2.4 for `V = κ‖x‖²/2`, without boundedness of `f`. In markov-semigroups, the Brascamp–Lieb
+  inequality and its Poincaré corollary with constant `1/ρ` when `∇²V ≥ ρ I`, for a `C²` potential
+  with positive definite Hessian (brascampLieb, brascampLieb_poincare,
+  `Instances/BrascampLieb.lean`). There the measure, the solution of the Poisson equation and
+  the integrated Bochner identity are fields of the structure LogConcaveMeasure, so the theorem
+  holds for every law that comes with them; that a strongly convex Gibbs law does is not proved.
+- 4.1, for `V = x²/2` on `ℝ` and the Ornstein–Uhlenbeck semigroup acting on a density `g` that is
+  `C¹`, bounded, bounded below by a positive constant and with bounded derivative:
+  `d/dt ∫ Pₜg log Pₜg dγ = −fisherInfo (Pₜg)` for `t > 0` (hasDerivAt_entropy_ouSemigroup), and
+  its integrated form (boltzmannEntropy_ouSemigroup_decay_le,
+  `Instances/WorkInProgress/EuclideanEntropyDecay.lean`).
+
+Not there: 1.1, Talagrand's inequality (2.1), the HWI inequality (2.2), the Otto–Villani theorem
+(3.1) and the exponential decay of 4.2; neither repository has the Wasserstein distance. SpinGlass
+also proves Gaussian concentration for Lipschitz functions
+(`Common/Mathlib/Probability/Distributions/Gaussian_Concentration.lean`), which this roadmap
+does not state, and markov-semigroups the Holley–Stroock perturbation and hypercontractivity,
+outside the scope. Nothing in this roadmap's files was taken from these repositories.
+
 ## Exact supplier contracts
 
 ### From Mathlib
