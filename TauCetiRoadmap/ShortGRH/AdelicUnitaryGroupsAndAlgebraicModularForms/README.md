@@ -53,18 +53,19 @@ with algebraic heights, level algebras with Hecke algebras, forms of a discrete-
 forms with their `p`-adic integral structure, cuspidality at a split place with supercusp forms, and the traces of
 Layer 7 with sums over cuspidal automorphic representations.
 
-The headline theorems are the comparison of traces for test functions cuspidal at a split place (7.13), which in
-standard terms equates, under the hypotheses of 7.13 (the 5040 condition, an even number of infinite places, `n ≥ 2`,
-every `l_w` of gap `500n³ + 10n⁵` for both sign vectors) and for a Hecke function `h` cuspidal at a split place in the
-sense of 7.1 (a supercusp form there, of a special kind, 8.7), the sums of `m_cusp(Π)·tr Π_f(h)` over the cuspidal
+The first headline theorem is the comparison of traces for test functions cuspidal at a split place (7.13), under the
+hypotheses of 7.13 (the 5040 condition, an even number of infinite places, `n ≥ 2`, every `l_w` of gap `500n³ + 10n⁵`
+for both sign vectors). In standard terms it equates, for a Hecke function `h` cuspidal at a split place in the sense
+of 7.1 (a supercusp form there, of a special kind, 8.7), the sums of `m_cusp(Π)·tr Π_f(h)` over the cuspidal
 automorphic representations `Π` of the unitary groups of two hermitian spaces with adelic frames that differ only in
-their signs at the real places, whose archimedean component is the discrete series of parameter `l` (8.8); the
-cuspidality, rapid decay and finite dimension of the forms of a cusp kernel (5.4), which for the discrete-series
-kernels `e_l` with every `l_w` of gap `500n³` are cusp forms with a discrete series at infinity (8.5); Landherr's
-theorem for spaces with adelic frames (3.3 (a)), the case of Landherr's theorem for hermitian spaces isometric to the
-standard form at every finite place (8.2); Mahler's criterion and the integral over a definite quotient as a class sum
-(4.4), the latter for the quotient measure (8.1); and the identification of algebraic modular forms with the forms of
-a discrete-series type on the standard definite space (6.4 (a)), which realises them as automorphic forms (8.5).
+their signs at the real places, whose archimedean component is the discrete series of parameter `l` (8.8). The second
+is the cuspidality, rapid decay and finite dimension of the forms of a cusp kernel (5.4); for the discrete-series
+kernels `e_l` with every `l_w` of gap `500n³` these forms are cusp forms with a discrete series at infinity (8.5). The
+third is Landherr's theorem for spaces with adelic frames (3.3 (a)), the case of Landherr's theorem for hermitian
+spaces isometric to the standard form at every finite place (8.2). The fourth is Mahler's criterion and the integral
+over a definite quotient as a class sum (4.4), the latter for the quotient measure (8.1). The fifth is the
+identification of algebraic modular forms with the forms of a discrete-series type on the standard definite space
+(6.4 (a)), which realises them as automorphic forms (8.5).
 
 ## Conventions and notation
 
@@ -1855,7 +1856,8 @@ groups being unimodular. 1.1 also treats actions that do not come from a subgrou
 asserted. The measure that the formal proof calls `New.Space.quotMeasure` (4.3) is the measure `βμ` on `G(s)` itself,
 not a measure on the quotient.
 
-*Needs:* 1.1, 4.3, 5.1; AnalyticNumberTheoryPartII §5.3k (Quotient measures and the two quotient conventions).
+*Needs:* 1.1, 4.3, 5.1; AnalyticNumberTheoryPartII §5.3k (Quotient measures and the two quotient conventions); Mathlib
+`MeasureTheory.AnalyticSet.measurableSet_of_compl` (Suslin's theorem).
 
 ### 8.2 Spaces with an adelic frame and unitary groups over `E⁺`
 
@@ -1880,15 +1882,18 @@ space, `x_v` is an isometry from the standard form onto `h_J` at each finite pla
 each infinite place. Conversely, choose `y ∈ GL_n(E)` with `y*Jy = diag(a_1, …, a_n)`, `a_i ∈ E⁺^×` (an orthogonal
 basis of `(E^n, h_J)`). At the finite places `v` of `E⁺` that are unramified in `E`, at which every `a_i` is a unit
 and `y` and `y⁻¹` are integral (all but finitely many), each `a_i` is `ū_iu_i` for a unit `u_i` of `E ⊗ 𝒪_{E⁺,v}`,
-because the norm of an unramified quadratic extension of local fields maps units onto units (at a split place take
-`u_i = (a_i, 1)`); then `x_v = y·diag(u_1, …, u_n)⁻¹` is integral with integral inverse and `x_v*Jx_v = 1_n`. At the
-other finite places take any isometry `x_v` from the standard form onto `h_J`, and at each real place, by Sylvester's
-law of inertia, `x_w` with `x_w*Φ_w(J)x_w = diag(s)`. Then `x = (x_v)` lies in `GL_n(𝔸)`.
+because the norm of an unramified quadratic extension of local fields maps units onto units (Tau Ceti
+`TauCeti.map_normUnits_unitFiltration` at depth `0`; at a split place take `u_i = (a_i, 1)`); then
+`x_v = y·diag(u_1, …, u_n)⁻¹` is integral with integral inverse and `x_v*Jx_v = 1_n`. At the other finite places take
+any isometry `x_v` from the standard form onto `h_J`, and at each real place, by Sylvester's law of inertia, `x_w`
+with `x_w*Φ_w(J)x_w = diag(s)`. Then `x = (x_v)` lies in `GL_n(𝔸)`.
 
 Let `E` be a CM field and `J ∈ M_n(E)` invertible and hermitian. The *unitary group* `U(J)` of `(E^n, h_J)` over `E⁺`
-is the affine algebraic group over `E⁺` whose points over an `E⁺`-algebra `R` are the `g ∈ GL_n(E ⊗_{E⁺} R)` with
+is the group scheme `U(V)` of HermitianFormsAndLattices §0.1 for `V = (E^n, h_J)`, with `F = E⁺` and the involution of
+`E` its complex conjugation; the forms of that section are conjugate-linear in the first variable, as `h_J` is. It is
+the closed subgroup of `Res_{E/E⁺}GL_n` whose points over an `E⁺`-algebra `R` are the `g ∈ GL_n(E ⊗_{E⁺} R)` with
 `g*Jg = J` (in the notation of the Conventions, which is for rings with involution, the group `U(J)(E ⊗_{E⁺} R)`; the
-groups `U(diag s)(ℂ)` and `U(1_n)(𝔸_f)` of 3.1 are written in that notation), a closed subgroup of `Res_{E/E⁺}GL_n`.
+groups `U(diag s)(ℂ)` and `U(1_n)(𝔸_f)` of 3.1 are written in that notation).
 Its adelic points `U(J)(𝔸_{E⁺})`, with the topology of AdelicAlgebraicGroups §1.1, are read through
 `E ⊗_{E⁺} 𝔸_{E⁺} = 𝔸_E` (AdelicAlgebraicGroups §1.4) and `𝔸_E = ℂ^Φ × 𝔸_f` (2.1) as `{h ∈ GL_n(𝔸) : h*Jh = J}`, with
 `U(J)(E⁺)` embedded diagonally; `U(J)(E⁺ ⊗_ℚ ℝ)` and `U(J)(𝔸_{E⁺,f})` are its archimedean and finite adelic points.
@@ -1914,10 +1919,11 @@ So the unitary groups of Layers 3–7 are those of the hermitian spaces over `E`
 all real places, each with a chosen frame; a hermitian space over `E` that is not isometric to the standard form at
 some finite place, or that has different signatures at two real places, has no adelic frame.
 
-*Needs:* 2.1, 3.1, 3.2, 3.6, 8.1; AdelicAlgebraicGroups §1.1 (Affine points and integral models);
+*Needs:* 2.1, 3.1, 3.2, 3.6, 8.1; HermitianFormsAndLattices §0.1 (The group schemes `U(V)`, `SU(V)` and `U(1)`);
+HermitianFormsAndLattices §2.2 (Archimedean places); AdelicAlgebraicGroups §1.1 (Affine points and integral models);
 AdelicAlgebraicGroups §1.4 (Restriction of scalars and concrete groups); Tau Ceti
 `TauCeti.PointTopology.isClosedEmbedding_comap_of_surjective`; Tau Ceti
-`IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap`.
+`IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap`; Tau Ceti `TauCeti.map_normUnits_unitFiltration`.
 
 ### 8.3 The height and algebraic heights
 
@@ -2236,7 +2242,7 @@ So the test functions cuspidal at `w` of 7.2, 7.5, 7.6, 7.10, 7.12 and 7.13 are 
 described in (a): right invariant under the principal congruence subgroup at `w` and given there by cuspidal functions
 on `GL_n(k_w)`; 7.5 states its vanishing for that kind.
 
-*Needs:* 3.1, 3.2, 7.1.
+*Needs:* 3.1, 3.2, 7.1; ReductiveGroupsPartII RG2.4.4 (Cartan and Iwasawa decompositions).
 
 ### 8.8 Traces on forms of parameter `l` and cuspidal automorphic representations
 
@@ -2295,8 +2301,10 @@ globalization and actual discrete occurrences).
   Casimir eigenvalue, the `L²` model of `c_λ` and the rigidity of the coefficient: its §§4.1, 4.2, 5.2–5.4, 6.1 (8.5);
   the comparison of `c_λ`, `d(λ)` and `e_λ` with the discrete series: its §9.3 (a), (b), (d), §9.4 (a), (b), §9.5 (a)
   (Conventions, 8.5).
-- The Witt decomposition of a hermitian space over a field: HermitianFormsAndLattices §1.2 (3.5, 8.3); Landherr's
-  theorem: its §3.1 (3.3).
+- The unitary group scheme `U(V)` of a hermitian space: HermitianFormsAndLattices §0.1 (The group schemes `U(V)`,
+  `SU(V)` and `U(1)`) (8.2); the Witt decomposition of a hermitian space over a field: its §1.2 (3.5, 8.3);
+  Sylvester's law of inertia at the real places: its §2.2 (Archimedean places) (8.2); Landherr's theorem: its §3.1
+  (3.3).
 - Quotient measures on homogeneous spaces and the unfolding identity: AnalyticNumberTheoryPartII §5.3k (Quotient
   measures and the two quotient conventions) (1.1, 8.1).
 - Adelic points of affine algebraic groups with their topology, restriction of scalars and the general linear group:
@@ -2314,6 +2322,8 @@ globalization and actual discrete occurrences).
   realization) (6.1, 6.4, 8.6).
 - The convolution Hecke algebra of a compact open subgroup and the double-coset ring:
   SmoothRepresentationsOfLocalGroups §SR.1.2 (Level algebras and the double-coset ring) (1.4, 7.1, 8.4).
+- The Iwasawa decomposition `GL_n(E_w) = P(E_w)GL_n(𝒪_w)` for a parabolic subgroup `P` of `GL_n`:
+  ReductiveGroupsPartII RG2.4.4 (Cartan and Iwasawa decompositions) (8.7).
 - The weight representations in the model of products of minors, with the integral Gram matrix, irreducibility, Schur
   orthogonality and the highest coefficient: IntegralRepresentationsOfGeneralLinearGroups §§1.1–1.3, 2.1, 2.3 (c), 2.4
   (Conventions, 6.1, 6.2, 6.6); integral branching with multiplicity one: its §3.4 (6.5); Green's cuspidal functions,
@@ -2341,6 +2351,8 @@ globalization and actual discrete occurrences).
 - A number field is discrete and cocompact in its adeles: `TauCeti.GlobalNumberFields.discreteTopology_principalSubgroup`,
   `TauCeti.GlobalNumberFields.compactSpace_quotient_principalSubgroup`.
 - Hasse's norm theorem for cyclic extensions of number fields: `TauCeti.ClassFieldTheory.cyclicHasseNorm`.
+- The norm of an unramified extension of nonarchimedean local fields maps units onto units, used for the frames at the
+  unramified places (8.2): `TauCeti.map_normUnits_unitFiltration`, at depth `0`.
 - Pulling back points along a surjective map of algebras is a closed embedding for the point topology, used for the
   adelic points of `U(J) ⊂ Res_{E/E⁺}GL_n` (8.2): `TauCeti.PointTopology.isClosedEmbedding_comap_of_surjective`.
 - An operator commuting with a group commutes with its group algebra, and the group-algebra map is compatible with

@@ -284,9 +284,10 @@ representation (`π′ = π`) and `β` a `G`-invariant hermitian form on it, con
 says that on `K`-fixed vectors the adjoint for `β` of the operator of the indicator of `KgK` is the operator of the
 indicator of `Kg⁻¹K`: the formula `β(π(f)v, v′) = β(v, π(f^*)v′)`, `f^*(g) = conj(f(g⁻¹))`, for the convolution
 operators of the unimodular group `G` (4.2 (e)). Over a valuation ring that is not the ring of integers of a local
-field, a double coset `KgK` need not be a finite union of cosets `hK`; when some double coset is not, (a)–(c) are
-statements about the algebra `𝓗(G, K; A)` of 4.2 (a), which the level algebras of SmoothRepresentationsOfLocalGroups
-§SR.1.2, defined for compact open subgroups of locally profinite groups, do not cover.
+field, a double coset `KgK` need not be a finite union of cosets `hK`; when some double coset is not, (b) and (c)
+are statements about the algebra `𝓗(G, K; A)` of 4.2 (a), which the level algebras of
+SmoothRepresentationsOfLocalGroups §SR.1.2, defined for compact open subgroups of locally profinite groups, do not
+cover.
 
 Over a non-archimedean local field of characteristic `0` and with `A = ℂ`, (c) also follows from the commutativity of
 the spherical Hecke
@@ -489,8 +490,12 @@ with `τ = |Δ|⁻¹·id`, and 1.2 needs no Cartan matrix.
 
 *Needs:* 1.2; RepresentationTheory/ModularCharactersAndBlocks §1.1 (A splitting modular system), §2.3 (Residue-field
 splitting), §3.1 (Projective characters and Brauer reciprocity); Tau Ceti `Rep.projective_of_id_mem_range_norm_linHom`
-(one direction of Higman's criterion), `TauCeti.exists_isProjectiveCover_of_finite` (projective covers); Mathlib
-`littleWedderburn`.
+(one direction of Higman's criterion), `TauCeti.exists_isProjectiveCover_of_finite` (projective covers),
+`FGModuleCat.isLocalRing_end_of_indecomposable` (local endomorphism rings of indecomposable modules of finite length),
+`RingHom.finiteProjectiveModulesK0Extend` (extension of scalars on the Grothendieck group of finitely generated
+projective modules), `RingHom.finiteModulesK0Restrict` (restriction of scalars on that of finitely generated modules),
+`TauCeti.exists_indecomposable_iso_biproduct` (decomposition into indecomposables); Mathlib `littleWedderburn`,
+`CompositionSeries.jordan_holder` (Jordan–Hölder).
 
 ### 4.2 Hecke functions and the spherical Hecke algebra
 
