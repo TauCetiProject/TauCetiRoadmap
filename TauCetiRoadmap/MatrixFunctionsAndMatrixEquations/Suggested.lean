@@ -28,14 +28,12 @@ of an eigenvalue `μ` of `A` is its multiplicity as a root of the minimal polyno
 Two definitions are verbatim local copies of those of LinearSystemsAndControl §1.1
 (`reachableSubspace`, `IsControllable`), over an arbitrary field.
 
-Two declarations are proved here, as sanity checks, not targets: `commute_primaryFunction` and
-`isHermitian_of_lyapunov`.
+Three declarations are proved here, as sanity checks, not targets: `commute_primaryFunction`,
+`isHermitian_of_lyapunov` and `reachabilityGramian_spec`.
 
 Bold headlines of the README not stated here: the agreement of `matrixFunction` with the
-holomorphic calculus of BanachAlgebras §2.1 (§2.2), and the contour solution of the Sylvester
-equation over a general cycle (§5.2), both of which need that roadmap's cycles and calculus; and
-the global form of Keldysh's theorem (§7.2), the sum of the local statements over the finitely
-many eigenvalues in a compact set.
+holomorphic calculus of BanachAlgebras §2.1 (§1.2), and the contour solution of the Sylvester
+equation over a general cycle (§5.2), both of which need that roadmap's cycles and calculus.
 
 The `#check` lines at the end of the file pin the Mathlib and Tau Ceti names that the README
 uses, including Tau Ceti's scalar `TauCeti.companionPencil` named in its Scope.
@@ -48,7 +46,7 @@ noncomputable section
 namespace TauCetiRoadmap.MatrixFunctionsAndMatrixEquations
 
 open Matrix Polynomial Filter Topology MeasureTheory Set Complex
-open scoped ENNReal NNReal ComplexOrder
+open scoped ENNReal NNReal ComplexOrder Real
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
@@ -289,11 +287,12 @@ def relativeCondition {E G : Type*} [NormedAddCommGroup E] [NormedAddCommGroup G
   limsup (fun ε : ℝ => ⨆ (h : E) (_ : ‖h‖ ≤ ε * ‖x‖),
     ENNReal.ofReal (‖F (x + h) - F x‖ / (ε * ‖F x‖))) (𝓝[>] 0)
 
-/-- 3.2 Rice's formula: if `F` is Fréchet differentiable at `x`, the largest relative change
-converges, and the relative condition number is `‖L‖ ‖x‖ / ‖F x‖`. At `F x = 0` both sides are
-the junk value `0` (division by zero), so no hypothesis `F x ≠ 0` is needed. -/
-theorem relativeCondition_eq {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
-    [NormedAddCommGroup G] [NormedSpace ℂ G] {F : E → G} {L : E →L[ℂ] G} {x : E}
+/-- 3.2 Rice's formula, over `ℝ` or `ℂ`: if `F` is Fréchet differentiable at `x`, the largest
+relative change converges, and the relative condition number is `‖L‖ ‖x‖ / ‖F x‖`. At `F x = 0`
+both sides are the junk value `0` (division by zero), so no hypothesis `F x ≠ 0` is needed. -/
+theorem relativeCondition_eq {𝕜 E G : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
+    [NormedSpace 𝕜 E] [NormedAddCommGroup G] [NormedSpace 𝕜 G] {F : E → G} {L : E →L[𝕜] G}
+    {x : E}
     (hF : HasFDerivAt F L x) :
     Tendsto (fun ε : ℝ => ⨆ (h : E) (_ : ‖h‖ ≤ ε * ‖x‖),
         ENNReal.ofReal (‖F (x + h) - F x‖ / (ε * ‖F x‖))) (𝓝[>] 0)
@@ -454,6 +453,7 @@ theorem bijective_sylvesterMap_neg_conjTranspose_iff (A : Matrix n n ℂ) :
       ∀ μ ∈ spectrum ℂ A, ∀ ν ∈ spectrum ℂ A, μ + star ν ≠ 0 := by
   sorry
 
+omit [DecidableEq n] in
 /-- 6.1 When the Lyapunov map is bijective, the solution for a Hermitian right side is
 Hermitian. Proved here: `Xᴴ` solves the same equation, and the map is injective. -/
 theorem isHermitian_of_lyapunov {A X C : Matrix n n ℂ}
@@ -498,13 +498,15 @@ def reachabilityGramian (A : Matrix n n ℂ) (B : Matrix n q ℂ) : Matrix n n �
   lyapunovIntegral A (B * Bᴴ)
 
 /-- 6.3 For stable `A` the reachability Gramian is positive semidefinite and is the unique
-solution of `A P + P Aᴴ + B Bᴴ = 0`. -/
+solution of `A P + P Aᴴ + B Bᴴ = 0`. Proved here from the two targets of §6.2 at `C = B Bᴴ`: a
+sanity check, not a target. -/
 theorem reachabilityGramian_spec {A : Matrix n n ℂ} (hA : ∀ μ ∈ spectrum ℂ A, μ.re < 0)
     (B : Matrix n q ℂ) :
     (reachabilityGramian A B).PosSemidef ∧
       A * reachabilityGramian A B + reachabilityGramian A B * Aᴴ + B * Bᴴ = 0 ∧
-      ∀ Y, A * Y + Y * Aᴴ + B * Bᴴ = 0 → Y = reachabilityGramian A B := by
-  sorry
+      ∀ Y, A * Y + Y * Aᴴ + B * Bᴴ = 0 → Y = reachabilityGramian A B :=
+  ⟨(posSemidef_lyapunovIntegral hA).1 (Matrix.posSemidef_self_mul_conjTranspose B),
+    (lyapunovIntegral_spec hA _).2⟩
 
 section ControlCopies
 
@@ -598,6 +600,25 @@ theorem keldysh_local {F : ℂ → Matrix n n ℂ} {lam : ℂ}
         ∀ᶠ z in 𝓝[≠] lam, (F z)⁻¹ =
           ∑ j, ∑ k ∈ Finset.Icc 1 (m j), ((z - lam) ^ k)⁻¹ •
             ∑ l ∈ Finset.range (m j - k + 1), vecMulVec (v j l) (star (w j (m j - k - l))) +
+          R z := by
+  sorry
+
+/-- 7.2 Keldysh's theorem, global form: on an open set `Ω` where `F` is holomorphic and singular
+exactly on a finite set `Λ`, for a complete system of Jordan chains at each `λ ∈ Λ` there are
+left Jordan chains such that `F(z)⁻¹` is the sum over `Λ` of the principal parts of
+`keldysh_local` plus a function holomorphic on `Ω`. -/
+theorem keldysh_global {F : ℂ → Matrix n n ℂ} {Ω : Set ℂ} (hΩ : IsOpen Ω)
+    (hF : ∀ a b, AnalyticOnNhd ℂ (fun z => F z a b) Ω) (Λ : Finset ℂ) (hΛΩ : ↑Λ ⊆ Ω)
+    (hΛ : ∀ z ∈ Ω, (F z).det = 0 ↔ z ∈ Λ) {d : ℂ → ℕ} {m : (lam : ℂ) → Fin (d lam) → ℕ}
+    {v : (lam : ℂ) → Fin (d lam) → ℕ → n → ℂ}
+    (hv : ∀ lam ∈ Λ, IsCompleteJordanSystem F lam (d lam) (m lam) (v lam)) :
+    ∃ w : (lam : ℂ) → Fin (d lam) → ℕ → n → ℂ,
+      (∀ lam ∈ Λ, ∀ j, IsLeftJordanChain F lam (m lam j) (w lam j)) ∧
+      ∃ R : ℂ → Matrix n n ℂ, (∀ a b, AnalyticOnNhd ℂ (fun z => R z a b) Ω) ∧
+        ∀ z ∈ Ω, z ∉ Λ → (F z)⁻¹ =
+          ∑ lam ∈ Λ, ∑ j, ∑ k ∈ Finset.Icc 1 (m lam j), ((z - lam) ^ k)⁻¹ •
+            ∑ l ∈ Finset.range (m lam j - k + 1),
+              vecMulVec (v lam j l) (star (w lam j (m lam j - k - l))) +
           R z := by
   sorry
 

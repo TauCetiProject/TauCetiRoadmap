@@ -224,12 +224,22 @@ Sources: [H08, Thm. 4.7, p. 76]; [Hb, Lemma 14.5, p. 357].
   exactly when every eigenvalue μ satisfies one of two conditions. Either |μ − α| is less than
   the radius of convergence. Or |μ − α| equals the radius and the series differentiated
   index − 1 times is summable at μ. The radius is that of
-  `FormalMultilinearSeries.ofScalars`, in ℝ≥0∞. This restates [H08, Thm. 4.7, p. 76],
-  with Mathlib's unconditional summability in place of Hensel's ordinary convergence.
-  Summability is absolute convergence in finite dimension, and both sides use it. Route:
-  reduce to Jordan blocks by `exists_jordanForm`; by `aeval_jordanBlock` the (i, j) entries of
-  the partial sums are partial sums of the (j − i)-th derivative series. Absolute convergence
-  of the highest derivative series on the circle gives that of the lower ones.
+  `FormalMultilinearSeries.ofScalars`, in ℝ≥0∞. This is the summability form of
+  [H08, Thm. 4.7, p. 76]; the next headline is the theorem as printed, for ordinary
+  convergence. Summability is absolute convergence in finite dimension, and both sides use it.
+  Route: reduce to Jordan blocks by `exists_jordanForm`; by `aeval_jordanBlock` the (i, j)
+  entries of the partial sums are partial sums of the (j − i)-th derivative series. Absolute
+  convergence of the highest derivative series on the circle gives that of the lower ones.
+- **The criterion for convergent partial sums.** The partial sums of Σ a_k (A − αI)ᵏ converge
+  exactly when every eigenvalue μ satisfies |μ − α| < r, or |μ − α| = r and the partial sums of
+  the series differentiated index − 1 times converge at μ, with r the radius above. The limit
+  is then the primary function of the jet formed by the limits of the derivative series
+  [H08, Thm. 4.7, p. 76]. Route: as above, entrywise on Jordan blocks. The (0, k − 1) entry of
+  the partial sums at a block of order k is the partial sum of the (k − 1)-th derivative series
+  divided by (k − 1)!, which gives necessity. For sufficiency, for i < j the k-th term of the
+  i-times differentiated series is that of the j-times differentiated one times
+  (μ − α)^(j − i)/((k − i)(k − i − 1) ⋯ (k − j + 1)), a constant times a factor that decreases
+  to 0, so Abel's test gives the convergence of the lower derivative series.
 - **The sum** (`hasSum_smul_sub_pow`). When the series is summable, its sum is the primary
   function of the series jet. Route: entrywise on Jordan blocks, as above.
 
@@ -238,12 +248,17 @@ Sources: [H08, Thm. 4.7, p. 76]; [Hb, Lemma 14.5, p. 357].
 
 **Checks.**
 
-- For a_k = 1/(k + 1)² (radius 1) and A = J_2(1), the (0, 1) entry of the partial sums is the
-  harmonic-type sum Σ 1/(k + 2), which grows: 5.84 after 10³ terms and 10.45 after 10⁵. The
-  (0, 0) entry tends to π²/6 = 1.6449. So the series diverges, while at J_1(1) it converges.
+- For a_k = 1/(k + 1)² (radius 1) and A = J_2(1), the (0, 1) entry of the partial sums is
+  Σ_(k<K) k a_k = Σ_(k<K) k/(k + 1)², which differs from the harmonic sum by a convergent
+  series and grows: 5.8415 at K = 10³ and 10.4452 at K = 10⁵. The (0, 0) entry tends to
+  π²/6 = 1.6449. So the series diverges, while at J_1(1) it converges.
 - Negative control: for a_k = (−1)ᵏ/(k + 1) at J_1(1), the scalar series converges
-  conditionally but is not summable. Ordinary convergence and Mathlib's summability differ on
-  the circle, and the criterion is stated for summability on both sides.
+  conditionally (to log 2) but is not summable. Ordinary convergence and Mathlib's summability
+  differ on the circle: the criterion for convergent partial sums holds there, the summability
+  criterion fails on both sides.
+- For the same a_k at J_2(1), the (0, 1) entry of the partial sums is Σ_(k<K) (−1)ᵏ k/(k + 1),
+  whose terms do not tend to 0, so the partial sums diverge; the derivative series diverges at
+  1, as the criterion for convergent partial sums requires.
 - Radius 0 and A = αI + N with N nilpotent: the series is a finite sum and is summable. The
   criterion holds through its equality branch, since 0ᵏ vanishes for k ≥ 1.
 - For a_k = 1/k!, α = 0 and the 4 × 4 matrix A of §1.2, the partial sum of 40 terms agrees with
@@ -346,11 +361,13 @@ Sources: [H08, (3.2), p. 55; (3.7) and Thm. 3.1, p. 56].
   change ‖F(x + h) − F(x)‖/(ε‖F(x)‖) over ‖h‖ ≤ ε‖x‖, in ℝ≥0∞ [H08, (3.2), p. 55]. When
   F(x) = 0 every quotient is the junk 0, so the condition number is 0; the source assumes
   F(x) ≠ 0.
-- **Rice's formula** (`relativeCondition_eq`). If F has Fréchet derivative L at x, the largest
-  relative change converges and the relative condition number is ‖L‖ ‖x‖/‖F(x)‖
+- **Rice's formula** (`relativeCondition_eq`). Let E and G be normed spaces over 𝕜 = ℝ or ℂ,
+  so that real maps, such as the third Check, are instances. If F has Fréchet derivative L at x,
+  the largest relative change converges and the relative condition number is ‖L‖ ‖x‖/‖F(x)‖
   [H08, Thm. 3.1, p. 56]. At F(x) = 0 both sides are the junk value 0, so the statement needs
   no hypothesis F(x) ≠ 0. Route: the sup of ‖L h‖ over the ball of radius r is r‖L‖ over ℝ or
-  ℂ, and the remainder is o(ε).
+  ℂ, and the remainder is o(ε). A complex Fréchet derivative restricts to a real one of the
+  same norm, so the real statement contains the complex one.
 
 *Needs:* Mathlib `HasFDerivAt`, `ContinuousLinearMap.opNorm`, `Filter.limsup`, `ENNReal.ofReal`.
 
@@ -471,7 +488,8 @@ Sources: [SS, Thm. V.1.3, p. 222; Cor. V.1.4, p. 223]; [H96, (15.1), p. 310; (15
   `ContinuousLinearMap.sylvester`.
 - **Its spectrum** (`spectrum_sylvesterMap`). The spectrum is the set of differences λ − μ for
   λ an eigenvalue of A and μ one of B [SS, Cor. V.1.4, p. 223]. Route: the vectorized
-  operator I ⊗ A − Bᵀ ⊗ I [H96, (15.3), p. 311]. Triangularize A and Bᵀ simultaneously.
+  operator I ⊗ A − Bᵀ ⊗ I [H96, (15.3), p. 311]. Triangularize A and Bᵀ; the Kronecker form
+  is then triangular.
 - **Unique solvability** (`bijective_sylvesterMap_iff`). The equation has a unique solution for
   every right side exactly when the spectra are disjoint [SS, Thm. V.1.3, p. 222];
   [Hb, Lemma 15.1, p. 370], with B replaced by −B. Route: the previous headline, since an
@@ -514,8 +532,10 @@ Sources: [Hb, Lemma 15.4 and (15.4), p. 372].
 - For the A and B of §5.1, C with rows (1, 0), (0, 1), (1, 1) and the circle of centre 2 and
   radius 3/2 (which encloses 1, 2, 3 and leaves −1, −2 outside the closed disc), a 4000-point
   trapezoidal rule gives a largest residual entry |AX − XB − C| of 2.2e−15.
-- For scalars a inside and b outside, the formula gives c/(a − b) by the residue at a. With
-  the roles reversed it gives 0, so the orientation of the separation matters.
+- For scalars a inside and b outside, the formula gives c/(a − b) by the residue at a.
+- Negative control: with the roles reversed (b inside, a outside) the residue at b gives
+  c/(b − a) = −c/(a − b), the solution for the right side −c; with both points outside it
+  gives 0. So the orientation of the separation matters.
 
 ### 5.3 The half-line solution
 
@@ -593,7 +613,8 @@ Sources: [BGW, (3.10), p. 500; (3.15), p. 501]; LinearSystemsAndControl §§1.1 
 - **The Gramian** (`reachabilityGramian`, `reachabilityGramian_spec`). For stable A and B of
   size n × q, P = ∫₀^∞ e^(tA) B Bᴴ e^(tAᴴ) dt is positive semidefinite. It is the unique
   solution of A P + P Aᴴ + B Bᴴ = 0 [BGW, (3.10), p. 500; (3.15) and the paragraph after it,
-  p. 501]. Route: §6.2 with C = B Bᴴ.
+  p. 501]. Proved in `Suggested.lean` from the two targets of §6.2 at C = B Bᴴ, a proved Check;
+  the target of this subsection is the controllability characterization.
 - **Controllability** (`reachableSubspace`, `IsControllable`,
   `posDef_reachabilityGramian_iff`). For stable A, P is positive definite exactly when (A, B)
   is controllable in the sense of LinearSystemsAndControl §1.1. Route: as for the finite-time
@@ -650,18 +671,28 @@ Sources: [GT, Thm. 2.5 with (2.4), p. 10; (2.7)–(2.9), pp. 12–13; Thm. 2.8, 
   eigenvalues in Ω form a finite set Λ, each a simple zero of det F. Then there are right and
   left eigenvectors v_λ, w_λ with w_λᴴ F′(λ) v_λ = 1, and a holomorphic R on Ω, such that
   F(z)⁻¹ = Σ_λ v_λ w_λᴴ/(z − λ) + R(z) off Λ [GT, Thm. 2.8, p. 14, simple case]. Route: the
-  local statement below with all lengths 1. The regularity of F that the source assumes
-  follows from the finiteness of Λ.
+  global form below with all lengths 1. The normalization follows on multiplying the
+  expansion by F(z) and wᴴ and letting z → λ, since F(λ)v = 0 and wᴴF(λ) = 0. The regularity
+  of F that the source assumes follows from the finiteness of Λ.
 - **One eigenvalue** (`keldysh_local`). For a complete system v at λ there are left chains w
   such that F(z)⁻¹ minus a principal part is holomorphic at λ. The principal part is the sum
   over chains j and 1 ≤ k ≤ m_j of (z − λ)^(−k) Σ_(l ≤ m_j − k) v j l (w j (m_j − k − l))ᴴ
   [GT, Thm. 2.5, p. 10; (2.7)–(2.9), pp. 12–13]. Route: the local Smith form of F at λ
   [GT, Thm. 2.1, p. 7] and the explicit inverse of its diagonal part. The normalization of the
   left chains is (2.4) of [GT].
-- **The global form.** On a compact set containing finitely many eigenvalues, F(z)⁻¹ =
-  V(zI − J)⁻¹Wᴴ + R(z) with V and W the matrices of all right and left chains and J the Jordan
-  matrix of the partial multiplicities [GT, Thm. 2.8, p. 14]. Route: the sum of the local
-  statements.
+- **The global form** (`keldysh_global`). Let F be holomorphic on an open set Ω and singular
+  exactly on a finite set Λ ⊆ Ω, and fix a complete system of Jordan chains at each λ ∈ Λ.
+  Then there are left Jordan chains at each λ and a holomorphic R on Ω such that, off Λ,
+  F(z)⁻¹ is the sum over λ ∈ Λ of the principal parts of the local statement plus R(z)
+  [GT, Thm. 2.8, p. 14]. Route: R is F⁻¹ minus the sum of the principal parts; it is
+  holomorphic off Λ, and at each λ it differs from the remainder of the local statement by
+  the principal parts at the other points, which are holomorphic near λ. The finiteness of the
+  order of det F at each λ follows from det F ≠ 0 on Ω off Λ. `keldysh_simple` is the special
+  case of chains of length 1.
+- **The matrix form.** The sum of the principal parts is V(zI − J)⁻¹Wᴴ, with V and W the
+  matrices of all right and left chains and J the Jordan matrix of the partial multiplicities
+  [GT, Thm. 2.8, p. 14]. Route: the inverse of zI − J on a Jordan block is the Toeplitz matrix
+  of the (z − λ)^(−k).
 
 *Needs:* 7.1; Mathlib `AnalyticOnNhd`, `analyticOrderAt`, `Matrix.vecMulVec`, removable
 singularities.
@@ -671,8 +702,9 @@ singularities.
 - For F(z) = [[z − 1, z], [1, z² − 4 + z]], det F = (z − 2)(z² + 2z − 2) has three simple zeros.
   The normalized vectors give w_λᴴ F′(λ) v_λ = 1, and F⁻¹ − Σ v_λ w_λᴴ/(z − λ) is exactly 0.
 - For F(z) = J_2(0) − zI and the chains of §7.1, the principal part −(I/z + e₁e₂ᵀ/z²) equals
-  F⁻¹.
-- Negative control: replacing w by −w changes the principal part by −2(I/z + e₁e₂ᵀ/z²). The
+  F⁻¹, so the global form holds on Ω = ℂ with Λ = {0} and R = 0.
+- Negative control: replacing w by −w replaces the principal part by its negative
+  I/z + e₁e₂ᵀ/z², a change of +2(I/z + e₁e₂ᵀ/z²), and F⁻¹ is no longer matched. The
   normalization fixes the sign of the left chains.
 
 ### 7.3 The block companion linearization
@@ -781,9 +813,15 @@ Not owned:
 - the real Lyapunov and Stein equations, the finite-time Gramian and the Kalman criteria
   (LinearSystemsAndControl §§1.1–5.5);
 - the condition number of a matrix (Tau Ceti's `TauCeti.conditionNumber`) and the conditioning
-  of linear systems and eigenvalues (the roadmap ConditioningAndPerturbation, Layers 1–4);
-- the φ-functions of exponential integrators on a complete normed algebra (the roadmap
-  ExponentialIntegrators, Layer 2);
+  of linear systems and eigenvalues
+  ([ConditioningAndPerturbation](../ConditioningAndPerturbation/README.md), Layers 1–4);
+- the φ-functions of exponential integrators on a complete normed algebra
+  ([ExponentialIntegrators](../ExponentialIntegrators/README.md), Layer 2);
+- the general Padé table: Padé pairs and the Padé approximant of a formal power series over any
+  field, with uniqueness by the cross-product argument (the roadmap
+  ChebyshevSeriesAndRationalApproximation, §§8.1–8.2). §4.1 owns only the explicit
+  approximants of the exponential, their order condition and their normalized uniqueness, and
+  does not consume that roadmap;
 - the scalar companion pencil of a polynomial of degree at most d in d + 1 rows, with its
   determinant (Tau Ceti's `TauCeti.companionPencil`, `TauCeti.det_companionPencil`); §7.3 is the
   block pencil of a matrix polynomial, of a different shape, and does not use it;
