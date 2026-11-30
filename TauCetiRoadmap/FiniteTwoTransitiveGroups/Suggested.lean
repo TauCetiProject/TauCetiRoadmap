@@ -2,10 +2,12 @@ module
 
 public import Mathlib
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Classification
+public import TauCeti.GroupTheory.SpecificGroups.CFSG.SpecialUnitaryFrobenius
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Suzuki.Simple
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Mathieu.Eleven
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Mathieu.Twelve
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Mathieu.TwentyFour.PermutationModel
+public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonzeroVectors
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
 
 /-!
@@ -21,15 +23,18 @@ table of almost simple rows with its socles and degrees, and the propositions
 the roadmap does not prove. Every other target, with its API and its Checks, is specified in
 `README.md` only.
 
-Not statable at the pins, so not stated here: the point sets `AlmostSimpleRow.Point` and the
-propositions `AlmostSimpleStatement` and `TwoTransitiveStatement` of README 5.1, 5.2 and 5.4,
-which need the actions of README Layers 3 and 4 on the isotropic points of the unitary groups,
-on quadratic forms, on 176 points for `HS`, and on the SporadicOrders models of `M22`, `M23` and
-`Co3`, none of which is a declaration of the pinned libraries; with them, the consequences of
-README 5.5 for 4-transitive groups. The Ree groups are stated here through their matrices: the
-group law, the norm, the order and simplicity; their action on the `q³ + 1` points of
-README 3.5 is a README target. The combined theorem is stated in its form
-with degrees, `affine_or_almostSimple_of_statements`.
+The 2-transitive actions of the rows of the table are stated here for the projective special
+linear, unitary, Suzuki, Ree and symplectic groups, for `A₇` on fifteen points, for `PSL₂(11)` on
+eleven points, and for the Mathieu groups `M11`, `M12` and `M24` in their natural actions. The
+following are not statable at the pins, so not stated here: the actions of `M22`, `M23` and
+`Co3`, whose SporadicOrders models are not declarations of the pinned libraries; the actions of
+`M11` on twelve points and of `HS` on 176 points, whose permutations (README 4.2 and 4.4) are not
+declarations of the pinned libraries; and the action of the group of order 1512 on 28 points
+(README 4.6), which needs the automorphism of `Matrix.ProjectiveSpecialLinearGroup` induced by a
+field automorphism, not a declaration of the pinned libraries. For the same reason the point sets
+of the rows of README 5.1, and the propositions of README 5.2 and 5.4 that mention them, are not
+stated, and neither are the consequences of README 5.5 for 4-transitive groups. The combined
+theorem is stated in its form with degrees, `affine_or_almostSimple_of_statements`.
 -/
 
 @[expose] public section
@@ -136,10 +141,6 @@ def isometryInt (B : LinearMap.BilinForm K V) : Subgroup (V ≃ₗ[ℤ] V) where
       rw [LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply] at h
       exact h.symm
 
-/-- `GL(V)` is contained in `ΓL(V)` (README 2.1). -/
-theorem range_linearToInt_le_semilinearGroup :
-    (linearToInt K V).range ≤ semilinearGroup K V := sorry
-
 /-- `SL(V)` is a normal subgroup of `ΓL(V)` (README 2.1). -/
 theorem specialLinearInt_le_semilinearGroup :
     specialLinearInt K V ≤ semilinearGroup K V ∧
@@ -174,9 +175,11 @@ theorem exists_mem_specialLinearInt_apply_eq (h : 2 ≤ Module.finrank K V) {v w
 
 end Semilinear
 
-/-! ## Layer 3: infinite families -/
+/-! ## Layer 3: the infinite families of almost simple 2-transitive groups -/
 
 section Families
+
+open Matrix
 
 /-- `PSL_d(K)` is 2-transitive on the points of the projective space (README 3.2). -/
 theorem isMultiplyPretransitive_two_projectiveSpecialLinearGroup (ι : Type*) [Fintype ι]
@@ -184,12 +187,45 @@ theorem isMultiplyPretransitive_two_projectiveSpecialLinearGroup (ι : Type*) [F
     IsMultiplyPretransitive (Matrix.ProjectiveSpecialLinearGroup ι K)
       (Projectivization K (ι → K)) 2 := sorry
 
-/-- In dimension at least three over a finite field, `PSL_d(K)` is not 3-transitive on the
-points of the projective space (README 3.2). -/
+/-- In dimension at least three, `PSL_d(K)` is not 3-transitive on the points of the projective
+space (README 3.2). -/
 theorem not_isMultiplyPretransitive_three_projectiveSpecialLinearGroup {d : ℕ} (hd : 3 ≤ d)
-    (K : Type*) [Field K] [Finite K] :
+    (K : Type*) [Field K] :
     ¬ IsMultiplyPretransitive (Matrix.ProjectiveSpecialLinearGroup (Fin d) K)
       (Projectivization K (Fin d → K)) 3 := sorry
+
+/-- The special unitary group `SU₃(q)` of Tau Ceti, the fixed subgroup of the graph-twisted
+Frobenius of `SL₃` over the field with `q²` elements, is 2-transitive on the `q³ + 1` points of
+the orbit of the line spanned by the first basis vector, the isotropic points of its Hermitian
+form, and is not 3-transitive there (README 3.3). -/
+theorem isMultiplyPretransitive_two_specialUnitaryGroup (q : TauCeti.PrimePower)
+    (hv : (TauCeti.LieTypeIndex.twistedA 2 q).Valid) :
+    let d : TauCeti.ValidLieTypeIndex := ⟨.twistedA 2 q, hv⟩
+    let K := GaloisField d.characteristic (d.fieldExponent * 2)
+    let SU := TauCeti.fixedSubgroup (d.galoisFieldTwistedFrobenius 2)
+    let pt : Projectivization K (Fin 3 → K) := Projectivization.mk K (Pi.single 0 1) (by simp)
+    IsMultiplyPretransitive SU (orbit SU pt) 2 ∧ Nat.card (orbit SU pt) = q.card ^ 3 + 1 ∧
+      ¬ IsMultiplyPretransitive SU (orbit SU pt) 3 := sorry
+
+/-- The Suzuki group is 2-transitive on the cosets of its Borel subgroup (README 3.4). -/
+theorem isMultiplyPretransitive_two_suzukiGroup {m : ℕ} (hm : m ≠ 0) :
+    IsMultiplyPretransitive (TauCeti.suzukiGroup m)
+      (TauCeti.suzukiGroup m ⧸ TauCeti.Suzuki.borelSubgroupOf m) 2 := sorry
+
+/-- The Suzuki group `Sz(q)`, `q = 2 ^ (2m + 1)`, acts on `q² + 1` points (README 3.4). -/
+theorem natCard_suzukiGroup_quotient_borelSubgroupOf {m : ℕ} (hm : m ≠ 0) :
+    Nat.card (TauCeti.suzukiGroup m ⧸ TauCeti.Suzuki.borelSubgroupOf m) =
+      (2 ^ (2 * m + 1)) ^ 2 + 1 := sorry
+
+/-- The order of the Suzuki group (README 3.4). -/
+theorem natCard_suzukiGroup {m : ℕ} (hm : m ≠ 0) :
+    Nat.card (TauCeti.suzukiGroup m) =
+      (2 ^ (2 * m + 1)) ^ 2 * ((2 ^ (2 * m + 1)) ^ 2 + 1) * (2 ^ (2 * m + 1) - 1) := sorry
+
+/-- The Suzuki group is not 3-transitive on the cosets of its Borel subgroup (README 3.4). -/
+theorem not_isMultiplyPretransitive_three_suzukiGroup {m : ℕ} (hm : m ≠ 0) :
+    ¬ IsMultiplyPretransitive (TauCeti.suzukiGroup m)
+      (TauCeti.suzukiGroup m ⧸ TauCeti.Suzuki.borelSubgroupOf m) 3 := sorry
 
 /-! ### The Ree groups (README 3.5) -/
 
@@ -253,34 +289,46 @@ theorem natCard_reeGroup :
     Nat.card (reeGroup m) =
       (3 ^ (2 * m + 1)) ^ 3 * ((3 ^ (2 * m + 1)) ^ 3 + 1) * (3 ^ (2 * m + 1) - 1) := sorry
 
-/-- The Ree groups with `m ≥ 1` are simple (README 3.5). -/
-theorem isSimpleGroup_reeGroup (hm : m ≠ 0) : IsSimpleGroup (reeGroup m) := sorry
+/-- The Ree group `reeGroup m` is 2-transitive on the `q³ + 1` points of the orbit of the line
+spanned by the first basis vector, and not 3-transitive there (README 3.5). -/
+theorem isMultiplyPretransitive_two_reeGroup :
+    let K := GaloisField 3 (2 * m + 1)
+    let pt : Projectivization K (Fin 7 → K) := Projectivization.mk K (Pi.single 0 1) (by simp)
+    IsMultiplyPretransitive (reeGroup m) (orbit (reeGroup m) pt) 2 ∧
+      Nat.card (orbit (reeGroup m) pt) = (3 ^ (2 * m + 1)) ^ 3 + 1 ∧
+      ¬ IsMultiplyPretransitive (reeGroup m) (orbit (reeGroup m) pt) 3 := sorry
+
+/-- For `m ≥ 1` the matrix group `reeGroup m` is isomorphic to the Ree group `²G₂(3 ^ (2m + 1))`
+of the classification index (README 3.5). -/
+theorem nonempty_mulEquiv_reeGroup (hv : (TauCeti.LieTypeIndex.reeG2 m).Valid) :
+    Nonempty (reeGroup m ≃* TauCeti.CFSGIndex.Group (.lie ⟨.reeG2 m, hv⟩)) := sorry
 
 end Ree
 
-/-- The Suzuki group is 2-transitive on the cosets of its Borel subgroup (README 3.4). -/
-theorem isMultiplyPretransitive_two_suzukiGroup {m : ℕ} (hm : m ≠ 0) :
-    IsMultiplyPretransitive (TauCeti.suzukiGroup m)
-      (TauCeti.suzukiGroup m ⧸ TauCeti.Suzuki.borelSubgroupOf m) 2 := sorry
+section Symplectic
 
-/-- The Suzuki group `Sz(q)`, `q = 2 ^ (2m + 1)`, acts on `q² + 1` points (README 3.4). -/
-theorem natCard_suzukiGroup_quotient_borelSubgroupOf {m : ℕ} (hm : m ≠ 0) :
-    Nat.card (TauCeti.suzukiGroup m ⧸ TauCeti.Suzuki.borelSubgroupOf m) =
-      (2 ^ (2 * m + 1)) ^ 2 + 1 := sorry
+attribute [local instance] arrowAction
 
-/-- The order of the Suzuki group (README 3.4). -/
-theorem natCard_suzukiGroup {m : ℕ} (hm : m ≠ 0) :
-    Nat.card (TauCeti.suzukiGroup m) =
-      (2 ^ (2 * m + 1)) ^ 2 * ((2 ^ (2 * m + 1)) ^ 2 + 1) * (2 ^ (2 * m + 1) - 1) := sorry
+/-- The symplectic group `Sp_2m(2)`, `m ≥ 3`, acts on the quadratic forms on
+`Fin (m + m) → ZMod 2` whose polar form is the form of `TauCeti.JFin m (ZMod 2)`, by
+`(g • θ) v = θ (g⁻¹ v)` (Mathlib's `arrowAction`). The orbit of such a form has
+`2 ^ (m - 1) * (2 ^ m + 1)` or `2 ^ (m - 1) * (2 ^ m - 1)` points, and the group is 2-transitive
+and not 3-transitive on it (README 3.6). -/
+theorem isMultiplyPretransitive_two_GLSymplecticFin_quadraticForm {m : ℕ} (hm : 3 ≤ m)
+    (θ : (Fin (m + m) → ZMod 2) → ZMod 2)
+    (hθ : ∀ u v, θ (u + v) = θ u + θ v + u ⬝ᵥ (TauCeti.JFin m (ZMod 2) *ᵥ v)) :
+    IsMultiplyPretransitive (TauCeti.GLSymplecticFin m (ZMod 2))
+        (orbit (TauCeti.GLSymplecticFin m (ZMod 2)) θ) 2 ∧
+      (Nat.card (orbit (TauCeti.GLSymplecticFin m (ZMod 2)) θ) = 2 ^ (m - 1) * (2 ^ m + 1) ∨
+        Nat.card (orbit (TauCeti.GLSymplecticFin m (ZMod 2)) θ) = 2 ^ (m - 1) * (2 ^ m - 1)) ∧
+      ¬ IsMultiplyPretransitive (TauCeti.GLSymplecticFin m (ZMod 2))
+        (orbit (TauCeti.GLSymplecticFin m (ZMod 2)) θ) 3 := sorry
 
-/-- The Suzuki group is not 3-transitive on the cosets of its Borel subgroup (README 3.4). -/
-theorem not_isMultiplyPretransitive_three_suzukiGroup {m : ℕ} (hm : m ≠ 0) :
-    ¬ IsMultiplyPretransitive (TauCeti.suzukiGroup m)
-      (TauCeti.suzukiGroup m ⧸ TauCeti.Suzuki.borelSubgroupOf m) 3 := sorry
+end Symplectic
 
 end Families
 
-/-! ## Layer 4: the Mathieu groups -/
+/-! ## Layer 4: the eleven further almost simple cases -/
 
 section Mathieu
 
@@ -306,6 +354,31 @@ theorem not_isMultiplyPretransitive_six_of_M24_normal (G : Subgroup (Equiv.Perm 
 
 end Mathieu
 
+/-- `PSL₂(11)` is 2-transitive and not 3-transitive on the eleven cosets of the image of the
+subgroup of `SL₂(ZMod 11)` generated by `!![0, -1; 1, 0]` and `!![0, 2; 5, 1]` (README 4.2). -/
+theorem isMultiplyPretransitive_two_psl_two_eleven :
+    let L : Subgroup (Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod 11)) :=
+      (Subgroup.closure {g : Matrix.SpecialLinearGroup (Fin 2) (ZMod 11) |
+        (g : Matrix (Fin 2) (Fin 2) (ZMod 11)) = !![0, -1; 1, 0] ∨
+          (g : Matrix (Fin 2) (Fin 2) (ZMod 11)) = !![0, 2; 5, 1]}).map (QuotientGroup.mk' _)
+    Nat.card (Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod 11) ⧸ L) = 11 ∧
+      IsMultiplyPretransitive (Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod 11))
+        (Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod 11) ⧸ L) 2 ∧
+      ¬ IsMultiplyPretransitive (Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod 11))
+        (Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod 11) ⧸ L) 3 := sorry
+
+/-- The subgroup of `GL₄(ZMod 2)` generated by the two matrices of README 2.4 is isomorphic to
+the alternating group on seven letters, and is 2-transitive and not 3-transitive on the fifteen
+nonzero vectors (README 4.3). -/
+theorem isMultiplyPretransitive_two_nonzeroVectors_A7 :
+    let H : Subgroup (GL (Fin 4) (ZMod 2)) := Subgroup.closure
+      {g | (g : Matrix (Fin 4) (Fin 4) (ZMod 2)) =
+          !![1, 1, 1, 1; 0, 0, 1, 1; 1, 0, 1, 0; 0, 1, 0, 0] ∨
+        (g : Matrix (Fin 4) (Fin 4) (ZMod 2)) = !![1, 1, 0, 0; 1, 0, 0, 0; 0, 0, 1, 1; 0, 0, 1, 0]}
+    Nonempty (H ≃* alternatingGroup (Fin 7)) ∧
+      IsMultiplyPretransitive H (TauCeti.nonzeroVectors (Fin 4) (ZMod 2)) 2 ∧
+      ¬ IsMultiplyPretransitive H (TauCeti.nonzeroVectors (Fin 4) (ZMod 2)) 3 := sorry
+
 /-! ## Layer 5: the classification statements -/
 
 section Statements
@@ -325,7 +398,7 @@ inductive AlmostSimpleRow : Type
   /-- `Sz(2 ^ (2m + 1))`, `m ≥ 1`, on `q² + 1` points. -/
   | suzuki (m : ℕ) (hv : (LieTypeIndex.suzuki m).Valid)
   /-- `²G₂(3 ^ (2m + 1))`, `m ≥ 1`, on `q³ + 1` points. -/
-  | ree (m : ℕ) (hm : 1 ≤ m)
+  | ree (m : ℕ) (hv : (LieTypeIndex.reeG2 m).Valid)
   /-- `Sp_2m(2)`, `m ≥ 3`, on `2 ^ (m - 1) * (2 ^ m + 1)` points. -/
   | spPlus (m : ℕ) (hm : 3 ≤ m)
   /-- `Sp_2m(2)`, `m ≥ 3`, on `2 ^ (m - 1) * (2 ^ m - 1)` points. -/
@@ -361,7 +434,7 @@ abbrev Socle : AlmostSimpleRow → Type
   | psl d q _ _ => Matrix.ProjectiveSpecialLinearGroup (Fin d) (GaloisField q.p q.exponent)
   | psu q hv => CFSGIndex.Group (.lie ⟨.twistedA 2 q, hv⟩)
   | suzuki m hv => CFSGIndex.Group (.lie ⟨.suzuki m, hv⟩)
-  | ree m _ => reeGroup m
+  | ree m hv => CFSGIndex.Group (.lie ⟨.reeG2 m, hv⟩)
   | spPlus m _ => GLSymplecticFin m (ZMod 2)
   | spMinus m _ => GLSymplecticFin m (ZMod 2)
   | psl2_11 => Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod 11)
