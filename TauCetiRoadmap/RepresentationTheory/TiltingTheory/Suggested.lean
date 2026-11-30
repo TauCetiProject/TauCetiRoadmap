@@ -1,33 +1,26 @@
 module
 
-public import Mathlib.CategoryTheory.ObjectProperty.Basic
-public import Mathlib.CategoryTheory.ObjectProperty.Retract
-public import Mathlib.CategoryTheory.ObjectProperty.Extensions
-public import Mathlib.CategoryTheory.ObjectProperty.HasFiniteResolution.Basic
-public import Mathlib.Algebra.Category.ModuleCat.ProjectiveDimension
-public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
-public import Mathlib.CategoryTheory.Preadditive.Biproducts
-public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-public import Mathlib.RingTheory.Finiteness.Defs
-public import Mathlib.RingTheory.Artinian.Defs
-public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib
+public import TauCeti.Algebra.Homology.DerivedCategory.Bounded.Basic
+public import TauCeti.CategoryTheory.AlmostSplit.Basic
 public import TauCeti.CategoryTheory.Exact.ExtOrthogonal
 
 /-!
-# Tilting theory: approximation interface prototypes
+# Tilting theory: target signatures
 
-`README.md` is definitive. These are the elementary factorization interfaces of T1.1.
-They use native object properties, objects, morphisms and isomorphisms.
-The resolving and tilting interfaces below use native Ext, projective dimension,
-retracts, biproducts and finite resolutions. They contain no opaque predicate fields.
+T1.3 tests Wakamatsu's lemma on a short exact complex. T1.4 tests both ends of
+an almost split conflation, with short exactness in the ambient category and
+factorizations in the full subcategory. T2.2–T2.3 test finite coresolutions and
+the bounded tilting correspondence, identifying tilting modules by additive closure.
+T4.1 tests the right rejective criterion on the native inclusion.
 
-Minimality uses the same endomorphism equations as
-`TauCeti.CategoryTheory.AlmostSplit.Minimal`.
+T3.3 tests the bounded triangle equivalence and the image of the regular module.
+Specifying its functors *as* derived bimodule tensor and Hom requires the
+left-module comparison, localization and restriction natural isomorphisms of T3.1.
+The Artin signatures take the base ring, algebra and module carriers in one universe.
 -/
 
 public section
-
-set_option autoImplicit false
 
 namespace TauCetiRoadmap.RepresentationTheory.TiltingTheory
 
@@ -65,12 +58,14 @@ def IsCovariantlyFinite (P : ObjectProperty C) : Prop :=
 def IsFunctoriallyFinite (P : ObjectProperty C) : Prop :=
   IsContravariantlyFinite P ∧ IsCovariantlyFinite P
 
+/-- T1.1 sanity check: an object of the subcategory approximates itself. -/
 theorem isRightApproximation_id (P : ObjectProperty C) (X : C) (hX : P X) :
     IsRightApproximation P (𝟙 X) := by
   refine ⟨hX, ?_⟩
   intro Y _ g
   exact ⟨g, Category.comp_id g⟩
 
+/-- The dual identity check for a left approximation. -/
 theorem isLeftApproximation_id (P : ObjectProperty C) (X : C) (hX : P X) :
     IsLeftApproximation P (𝟙 X) := by
   refine ⟨hX, ?_⟩
@@ -120,7 +115,39 @@ The roadmap owns its eventual common API; this prototype stays in the roadmap na
 def extRightOrthogonal (P : ObjectProperty C) (n : ℕ) : ObjectProperty C :=
   fun Y => ∀ ⦃X : C⦄, P X → ∀ x : Ext.{w} X Y n, x = 0
 
+/-- T1.3: the kernel of an epic minimal right approximation is Ext¹-orthogonal to `P`. -/
+theorem wakamatsu (P : ObjectProperty C) [P.IsClosedUnderExtensions]
+    (S : ShortComplex C) (hS : S.ShortExact)
+    (ha : IsRightApproximation P S.g) (hm : IsRightMinimal S.g) :
+    extRightOrthogonal.{w} P 1 S.X₁ := by
+  sorry
+
 end Perpendiculars
+
+section RelativeAlmostSplit
+
+variable {A R : Type u} [Ring A] [CommRing R] [IsArtinianRing R]
+  [Algebra R A] [Module.Finite R A]
+
+/-- The conflations of the induced exact structure are ambient short exact sequences.
+Both almost split properties quantify over morphisms in the full subcategory. -/
+def IsRelativeAlmostSplit {P : ObjectProperty (FGModuleCat.{u} A)}
+    (S : ShortComplex P.FullSubcategory) : Prop :=
+  (S.map P.ι).ShortExact ∧ TauCeti.IsLeftAlmostSplit S.f ∧ TauCeti.IsRightAlmostSplit S.g
+
+include R in
+/-- T1.4: non-Ext-projective indecomposables end relative almost split sequences,
+and non-Ext-injective indecomposables start them. Ext is computed in ambient modules. -/
+theorem exists_relativeAlmostSplit (P : ObjectProperty (FGModuleCat.{u} A))
+    [P.IsStableUnderRetracts] [P.IsClosedUnderExtensions] (hP : IsFunctoriallyFinite P)
+    (X : P.FullSubcategory) (hX : Indecomposable X.obj.obj) :
+    ((∃ Y : P.FullSubcategory, ¬ Subsingleton (Abelian.Ext X.obj.obj Y.obj.obj 1)) →
+      ∃ S : ShortComplex P.FullSubcategory, Nonempty (S.X₃ ≅ X) ∧ IsRelativeAlmostSplit S) ∧
+    ((∃ Y : P.FullSubcategory, ¬ Subsingleton (Abelian.Ext Y.obj.obj X.obj.obj 1)) →
+      ∃ S : ShortComplex P.FullSubcategory, Nonempty (S.X₁ ≅ X) ∧ IsRelativeAlmostSplit S) := by
+  sorry
+
+end RelativeAlmostSplit
 
 section ClassicalTilting
 
@@ -141,6 +168,7 @@ def rightPerpFG (P : ObjectProperty (ModuleCat.{u} A)) :
     ObjectProperty (ModuleCat.{u} A) := fun N =>
   Module.Finite A N ∧ ∀ n : ℕ, extRightOrthogonal P (n + 1) N
 
+/-- The left perpendicular in finitely generated modules, in every positive Ext degree. -/
 def leftPerpFG (P : ObjectProperty (ModuleCat.{u} A)) :
     ObjectProperty (ModuleCat.{u} A) := fun M =>
   Module.Finite A M ∧ ∀ n : ℕ, P.extLeftOrthogonal (n + 1) M
@@ -148,11 +176,46 @@ def leftPerpFG (P : ObjectProperty (ModuleCat.{u} A)) :
 /-- T2.2, stated as a target in the Artin setting using the full finiteness hypotheses. -/
 theorem finiteAddCoresolution_iff_leftPerp_rightPerp
     {R : Type u} [CommRing R] [IsArtinianRing R] [Algebra R A] [Module.Finite R A]
-    (T M : ModuleCat.{u} A) (hT : IsClassicalTilting T) (hM : Module.Finite A M) :
+    (T M : ModuleCat.{u} A) (hT : IsClassicalTilting T) :
     hasFiniteAddCoresolution T M ↔
       leftPerpFG (rightPerpFG (finiteAdd T)) M := by
   sorry
 
+/-- T2.3: the double perpendicular gives a bijection from additive tilting classes
+to contravariantly finite resolving subcategories of finitely generated modules.
+The same bound applies to the tilting module and every object of its image. -/
+theorem boundedTiltingCorrespondence
+    {R : Type u} [CommRing R] [IsArtinianRing R] [Algebra R A] [Module.Finite R A] (n : ℕ) :
+    letI := IsNoetherianRing.of_finite R A
+    Set.BijOn (fun Q => (leftPerpFG (rightPerpFG Q)).inverseImage (ModuleCat.isFG A).ι)
+      {Q | ∃ T : ModuleCat.{u} A, IsClassicalTilting T ∧ HasProjectiveDimensionLE T n ∧
+        Q = finiteAdd T}
+      {P : ObjectProperty (FGModuleCat.{u} A) | IsARResolving P ∧ IsContravariantlyFinite P ∧
+        ∀ X, P X → HasProjectiveDimensionLE X.obj n} := by
+  sorry
+
+/-- T3.3: the bounded triangle equivalence in the tensor direction carries the regular
+left module over the opposite endomorphism ring to the given tilting module. -/
+theorem boundedTiltingEquivalence
+    {R : Type u} [CommRing R] [IsArtinianRing R] [Algebra R A] [Module.Finite R A]
+    (T : FGModuleCat.{u} A) (hT : IsClassicalTilting T.obj) :
+    let B := (Module.End A T)ᵐᵒᵖ
+    letI := IsNoetherianRing.of_finite R A
+    ∃ _ : IsNoetherianRing B,
+    letI := HasDerivedCategory.standard (FGModuleCat.{u} A)
+    letI := HasDerivedCategory.standard (FGModuleCat.{u} B)
+    ∃ e : DerivedCategory.Bounded (FGModuleCat.{u} B) ≌ DerivedCategory.Bounded (FGModuleCat.{u} A),
+      ∃ _ : e.functor.CommShift ℤ, e.functor.IsTriangulated ∧
+        Nonempty (e.functor.obj ((TauCeti.DerivedCategory.Bounded.singleFunctor _ 0).obj
+          (FGModuleCat.of B B)) ≅ (TauCeti.DerivedCategory.Bounded.singleFunctor _ 0).obj T) := by
+  sorry
+
 end ClassicalTilting
+
+/-- T4.1: a monic approximation gives unique factorization and hence a right adjoint. -/
+theorem rightRejective_iff_monicRightApproximations (P : ObjectProperty C) :
+    (∃ (r : C ⥤ P.FullSubcategory) (adj : P.ι ⊣ r), ∀ M, Mono (adj.counit.app M)) ↔
+      ∀ M : C, ∃ (X : C) (f : X ⟶ M), IsRightApproximation P f ∧ Mono f := by
+  sorry
 
 end TauCetiRoadmap.RepresentationTheory.TiltingTheory
