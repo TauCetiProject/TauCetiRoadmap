@@ -28,7 +28,7 @@ the support property with respect to `Q`, then the component of `σ` over the co
 central charges with `Q`-negative definite kernel covers `U`, and every point of it satisfies the
 support property with respect to the same `Q`. The roadmap
 also builds the commuting actions of the universal cover of `GL⁺(2, ℝ)` and of autoequivalences,
-the Happel–Reiten–Smalø tilt of a heart at a torsion pair, and the wall-and-chamber structure for
+the tilting of stability conditions at a torsion pair of the heart, and the wall-and-chamber structure for
 a set of objects of bounded mass, with the support property in place of the K3 lattice of
 Bridgeland's original argument. The flagship calculation
 is the bounded derived category of finite-dimensional vector spaces with `Λ = ℤ`: its space of
@@ -38,8 +38,10 @@ base point with `Z(k) = i`, the central charge map is the universal covering `�
 
 The roadmap builds on Mathlib's pretriangulated categories, t-structures and hearts, and on Tau
 Ceti's triangulated and abelian Grothendieck groups and the abelian structure on the heart of a
-t-structure, from which it takes `K₀` and the abelian structure of every heart. ZigzagPreprojective §8.2 constructs Seidel–Thomas
-spherical twists, which act on `Stab_Λ` through Layer 6 once a compatible class map is fixed.
+t-structure, from which it takes `K₀` and the abelian structure of every heart.
+EtaleDualityAndPerverseSheaves supplies torsion theories and the tilt of a t-structure along a torsion
+theory of its heart. ZigzagPreprojective §8.2 constructs Seidel–Thomas twists; the twist along a
+spherical object acts on `Stab_Λ` through Layer 6 once a compatible class map is fixed.
 ScatteringDiagrams and CountingBundlesAndHallAlgebrasOfCurves cite stability conditions in their
 sources; neither depends on this roadmap and this roadmap does not depend on them.
 
@@ -196,8 +198,9 @@ Define `Slicing.interval s I` as in Convention 5. "Interval" means a set `I ⊆ 
 - **Extension closure** (Bridgeland, the paragraph after Definition 3.3): for a nonempty interval
   `I`, `s.interval I` is the smallest isomorphism-closed object property containing every `P(φ)` with
   `φ ∈ I` and closed under extensions in distinguished triangles, in Mathlib's sense
-  `ObjectProperty.IsClosedUnderExtensions` for the pretriangulated structure, phrased with
-  `ObjectProperty.extensionProduct`.
+  `ObjectProperty.IsTriangulatedClosed₂`, phrased with `ObjectProperty.extensionProduct`. (Mathlib's
+  `ObjectProperty.IsClosedUnderExtensions` is about short exact sequences of an abelian category and
+  is not the notion here.)
 - `(s.interval I)⟦n⟧ = s.interval (I + n)`.
 - **Bridgeland, Lemma 3.4**: if `I` is an interval of length at most one and `A → E → B → A[1]`
   is a distinguished triangle with all three vertices nonzero and in `s.interval I`, then
@@ -207,7 +210,7 @@ Define `Slicing.interval s I` as in Convention 5. "Interval" means a set `I ⊆ 
   with no nonzero maps from `s.interval (Set.Ioi a)` to `s.interval (Set.Iic a)`.
 
 *Needs:* §0.2; `[IsTriangulated C]` (octahedral axiom) for extension closure and truncation;
-Mathlib `ObjectProperty.extensionProduct`, `ObjectProperty.IsClosedUnderExtensions`.
+Mathlib `ObjectProperty.extensionProduct`, `ObjectProperty.IsTriangulatedClosed₂`.
 
 ### 0.4 The generalised metric on slicings
 
@@ -417,18 +420,19 @@ narrow sector, so it is finite.
 
 ### 3.3 Jordan–Hölder filtrations
 
-First, in any abelian category, construct the `JordanHolderLattice` instance on `Subobject X`
-(Mathlib has the Jordan–Hölder theorem for `JordanHolderLattice` and `CompositionSeries`, but no
-instance for subobjects in a category): `IsMaximal A B` when `A < B` and the quotient `B / A` is
-simple, with the second isomorphism theorem as the isomorphism of quotients. Deduce that an object
-that is Artinian and Noetherian has a composition series, any two of which have the same simple
-factors up to permutation and isomorphism, and define the multiplicity of each simple object.
+First, in any abelian category, prove that `Subobject X` is a modular lattice, so that Mathlib's
+`JordanHolderLattice` instance for weakly lower modular lattices applies to it, with `IsMaximal` the
+covering relation. Prove that `A ⋖ B` exactly when `A < B` and the quotient `B / A` is simple, and
+that `JordanHolderLattice.Iso` of two pairs gives isomorphic quotients. Deduce that an object that is
+Artinian and Noetherian has a composition series, any two of which have the same simple factors up
+to permutation and isomorphism, and define the multiplicity of each simple object.
 
 Then, for a stability condition, prove that each `P(φ)` is an abelian category of finite length, so
 every semistable object has a Jordan–Hölder filtration in `P(φ)` whose factors are stable, unique
 up to permutation and isomorphism. Stable objects are the simple objects of `P(φ)`.
 
-*Needs:* §§1.2, 3.2; Mathlib `JordanHolderLattice`, `CompositionSeries`, `Subobject`,
+*Needs:* §§1.2, 3.2; Mathlib `JordanHolderLattice` and its instance for weakly lower modular
+lattices, `CompositionSeries`, `Subobject`,
 `IsArtinianObject`, `IsNoetherianObject`, `CategoryTheory.Simple`.
 
 ### 3.4 Stable objects
@@ -468,7 +472,7 @@ continuous, the latter for the topology of `Slicing.edist` (Bayer, §2; the inst
   `edist P P' < 1/4` or `P((0, 1]) = P'((0, 1])`, then `edist P P' < ε`.
 - **Continuity of phases and masses** (Bridgeland, §8, after Proposition 8.1): for each nonzero
   `E`, the functions `σ ↦ phiPlus E`, `σ ↦ phiMinus E` and `σ ↦ σ.mass E` are continuous.
-- **Closed semistable locus**: for each `E`, the set of `σ` in which `E` is semistable is closed,
+- **Closed semistable locus**: for each nonzero `E`, the set of `σ` in which `E` is semistable is closed,
   being the locus `phiPlus E = phiMinus E`.
 
 *Needs:* §§0.4, 2.2, 3.1, 4.1.
@@ -511,8 +515,9 @@ Prove:
   `σ.Z` in the open set of central charges with `Q`-negative definite kernel, and `𝒰` is the
   connected component of `σ` in the preimage of `U`, then every point of `𝒰` has the support
   property for the same `Q`, and `Z` restricts to a covering map `𝒰 → U`.
-- **Path lifting**: a continuous path `Z_t`, `t ∈ [0, 1]`, starting at `σ.Z`, along which `Q` stays
-  negative definite on `ker Z_t`, lifts uniquely to a continuous path `σ_t` with `σ_0 = σ`.
+- **Path lifting**: let `σ` have the support property for `Q`. A continuous path `Z_t`, `t ∈ [0, 1]`,
+  starting at `σ.Z`, along which `Q` stays negative definite on `ker Z_t`, lifts uniquely to a
+  continuous path `σ_t` with `σ_0 = σ` (Bayer, Theorem 1.2).
 
 The route is Bayer's: build, for `W` near `Z`, the HN filtrations of `W` on the heart
 `P((0, 1])` through the HN polygon (Bayer, §3), prove that the resulting stability function has the
@@ -589,30 +594,32 @@ the action of `GL2PlusCover`.
 
 ### 7.1 Torsion pairs and the Happel–Reiten–Smalø tilt
 
-Torsion pairs are Mathlib's `CategoryTheory.Abelian.TorsionTheory T F` (`T` is the left orthogonal
-of `F` and `F` the right orthogonal of `T`). Tilting needs, in addition, that every object `E` sits
-in a short exact sequence `0 → T → E → F → 0` with `T ∈ T`, `F ∈ F`, which does not follow from the
-orthogonality conditions without further hypotheses on the category. Define the predicate
-`TorsionTheory.HasTorsionSequences` for this, and prove that a `TorsionTheory` with torsion
-sequences is the same as Huybrechts' torsion pair (Definition 1.10: `Hom(T, F) = 0` and torsion
-sequences for every object). Prove that the torsion sequence is unique up to unique isomorphism,
-that `T ↪ A` then has a right adjoint and `F ↪ A` a left adjoint, and that `T` is closed under
-quotients and extensions and `F` under subobjects and extensions. Every torsion pair below is a
-`TorsionTheory` with torsion sequences.
+Torsion theories with torsion sequences, and the tilt of a t-structure along a torsion theory of its
+heart, are EtaleDualityAndPerverseSheaves §2.3 (*Tilting a t-structure along a torsion theory*): for
+a t-structure `t` with heart `A` and a torsion theory `(T, F)` of `A` (`Hom(T, F) = 0` and a torsion
+sequence `0 → E_T → E → E_F → 0` for every `E`), the tilt `t⁺` has `t⁺.le 0 = {X ∈ t.le 1 : H¹X ∈ T}`,
+`t⁺.ge 0 = {X ∈ t.ge 0 : H⁰X ∈ F}`, and its heart carries the torsion theory `(F, T[−1])`. This
+roadmap uses that tilt and adds:
 
-For a bounded t-structure `t` on `C` with heart `A` and a torsion pair `(T, F)` in `A`, define the
-tilt `A♯` as the objects `E` in a distinguished triangle `F[1] → E → T → F[2]` with `F ∈ F` and
-`T ∈ T`. Prove (Happel–Reiten–Smalø, Chapter I, Proposition 2.1; Huybrechts, Proposition 1.17
-for `D^b(A)` and the remark following it for a general heart)
-that `A♯` is the heart of a bounded t-structure on `C`, that `E ∈ A♯` exactly when
-`H⁰(E) ∈ T`, `H⁻¹(E) ∈ F` and `Hⁱ(E) = 0` otherwise, and that `(F[1], T)` is a torsion pair in
-`A♯`.
+- **Mathlib's torsion theories.** Mathlib's `CategoryTheory.Abelian.TorsionTheory T F` asks only that
+  `T` and `F` be each other's orthogonals. Prove that a torsion theory of EtaleDualityAndPerverseSheaves
+  §2.3 is a `TorsionTheory` in Mathlib's sense, and that a `TorsionTheory` with torsion sequences for
+  every object is one of §2.3 (Huybrechts, Definition 1.10).
+- **Uniqueness and closure.** The torsion sequence of an object is unique up to unique isomorphism;
+  `T ↪ A` has a right adjoint and `F ↪ A` a left adjoint; `T` is closed under quotients and
+  extensions, and `F` under subobjects and extensions.
+- **The heart `A♯`.** Write `A♯` for the heart of `t⁺` shifted by `[1]`. Prove that `E ∈ A♯` exactly
+  when `E` sits in a distinguished triangle `F[1] → E → T → F[2]` with `F ∈ F` and `T ∈ T`, exactly
+  when `H⁰(E) ∈ T`, `H⁻¹(E) ∈ F` and `Hⁱ(E) = 0` otherwise (Happel–Reiten–Smalø, Chapter I,
+  Proposition 2.1; Huybrechts, Proposition 1.17 for `D^b(A)` and the remark following it for a
+  general heart), and that `(F[1], T)` is a torsion theory of `A♯`.
+- **Boundedness.** If `t` is bounded, so is `t⁺`, and so `A♯` is the heart of a bounded t-structure.
 
-*Needs:* §1.1; Mathlib `CategoryTheory.Abelian.TorsionTheory`, and its truncations of
-t-structures for the cohomological description (`CategoryTheory.Triangulated.TStructure`).
+*Needs:* §1.1; EtaleDualityAndPerverseSheaves §2.3; Mathlib `CategoryTheory.Abelian.TorsionTheory`.
 
 **Checks.**
-- `F = 0` gives `A♯ = A`, and `T = 0` gives `A♯ = A[1]`.
+- `F = 0` gives `A♯ = A`, and `T = 0` gives `A♯ = A[1]`, matching the Checks of
+  EtaleDualityAndPerverseSheaves §2.3 (`T = 0` gives `t⁺ = t`; `F = 0` gives `t` shifted by one).
 
 ### 7.2 Tilting stability conditions
 
@@ -696,9 +703,9 @@ finitely many `Z(Sᵢ)` generate a cone in `ℍ ∪ {0}` meeting zero only at ze
 
 ## Downstream consumers
 
-- ZigzagPreprojective §8.2 builds Seidel–Thomas spherical twists in a DG enhancement. A twist is a
-  triangulated autoequivalence of the enhanced category's homotopy category, so for any compatible
-  class map it acts on `Stab_Λ` through §6.2.
+- ZigzagPreprojective §8.2 builds Seidel–Thomas twists in a DG enhancement. The twist along a
+  spherical object is a triangulated autoequivalence (Seidel–Thomas, Proposition 2.10), so, once
+  that is proved, it acts on `Stab_Λ` through §6.2 for any compatible class map.
 - A roadmap on stability conditions on smooth projective varieties (curves, surfaces, K3
   surfaces) uses every layer here; see "Beyond this roadmap".
 
@@ -712,12 +719,15 @@ the support property, local finiteness, Jordan–Hölder filtrations and stable 
 the topology on `Hom(Λ, ℂ)` and on `Stab_Λ(C)`, local injectivity, continuity of phases and masses
 and Bridgeland's metric (Layer 4); the deformation theorem in Bridgeland's and in the effective
 form and the complex-manifold structure (Layer 5); the universal cover of `GL⁺(2, ℝ)` and the
-actions of it, of `ℂ` and of autoequivalences (Layer 6); torsion pairs in abelian categories, the
-Happel–Reiten–Smalø tilt, tilting stability conditions, and walls and chambers for sets of bounded
+actions of it, of `ℂ` and of autoequivalences (Layer 6); the comparison of torsion theories with
+Mathlib's `TorsionTheory`, their uniqueness and closure properties, the heart `A♯` of a tilt and the
+boundedness of the tilt, tilting stability conditions, and walls and chambers for sets of bounded
 mass (Layer 7); and the examples of Layer 8.
 
 Not owned here: t-structures, hearts and their abelian structure, and triangulated and abelian
-`K₀` (Mathlib and Tau Ceti, as listed below); spherical twists (ZigzagPreprojective); King
+`K₀` (Mathlib and Tau Ceti, as listed below); torsion theories with torsion sequences and the tilt
+of a t-structure along a torsion theory (EtaleDualityAndPerverseSheaves §2.3); spherical twists
+(ZigzagPreprojective); King
 stability of quiver representations and its scattering diagrams (ScatteringDiagrams); slope
 Harder–Narasimhan filtrations in lattices (Tau Ceti `Order/HarderNarasimhan/`); and every
 geometric construction of stability conditions (see "Beyond this roadmap").
@@ -736,8 +746,8 @@ Ceti" says which of them are absent at this repository's pin.
   triangulated categories and triangulated functors.
 - `CategoryTheory.ObjectProperty`, `ObjectProperty.FullSubcategory`,
   `ObjectProperty.IsClosedUnderIsomorphisms`, `ObjectProperty.ContainsZero`,
-  `ObjectProperty.IsClosedUnderExtensions`, `ObjectProperty.extensionProduct`: subcategories as
-  object properties and extension closure.
+  `ObjectProperty.IsTriangulatedClosed₂`, `ObjectProperty.extensionProduct`: subcategories as
+  object properties and closure under extensions in distinguished triangles.
 - `CategoryTheory.Triangulated.TStructure` with `le`, `ge`, `IsLE`, `IsGE`, `heart`, `bounded`,
   `TStructure.Heart`, `TStructure.ιHeart`: t-structures and hearts.
 - `DerivedCategory`, `DerivedCategory.Bounded` with the standard t-structure: derived categories.
@@ -753,6 +763,12 @@ Ceti" says which of them are absent at this repository's pin.
 - `EMetricSpace`, `IsLocalHomeomorph`, `IsCoveringMap`, `connectedComponentIn`,
   `SimplyConnectedSpace`, `ContinuousMap` with the compact-open topology, `ChartedSpace`,
   `IsManifold`, `modelWithCornersSelf`, `Matrix.GLPos`.
+
+### From EtaleDualityAndPerverseSheaves
+
+- §2.3 (*Tilting a t-structure along a torsion theory*): torsion theories on an abelian category with
+  torsion sequences; the tilt `t⁺` of a t-structure along a torsion theory of its heart, with
+  `t⁺.le 0` and `t⁺.ge 0` as above, the torsion theory `(F, T[−1])` of its heart, and its Checks.
 
 ### From Tau Ceti
 

@@ -33,13 +33,23 @@ Headline theorems stated here:
 Every headline theorem assumes `[IsTriangulated C]`, as the README's Convention 1 requires from
 §0.3 on; the structures themselves need only a pretriangulated category.
 
-Headline theorems of the README that are not stated here, because they need definitions this
-file does not prototype: the equivalence of pre-stability conditions with pairs of a bounded
-heart and a stability function with the HN property (Layer 2); the equivalence of the norm and
-quadratic-form support properties and local finiteness (Layer 3); the comparison with
-Bridgeland's mass metric (Layer 4); the complex-manifold structure (Layer 5); the action of the
-universal cover of `GL⁺(2, ℝ)` and of autoequivalences (Layer 6); the Happel–Reiten–Smalø tilt and
-the wall-and-chamber theorem (Layer 7); and the worked examples.
+Headline theorems of the README that are not stated here, each for the reason given:
+
+* the equivalence of pre-stability conditions with pairs of a bounded heart and a stability
+  function with the HN property (Layer 2): it needs the abelian structure on a heart and abelian
+  `K₀` of the heart, which are on Tau Ceti's main branch but not at this repository's pin;
+* the equivalence of the norm and quadratic-form support properties, and local finiteness
+  (Layer 3): they need the finite-length interval categories, which this file does not prototype;
+* the comparison with Bridgeland's mass metric (Layer 4): it needs the masses and phases `φ±` of
+  §0.2, which this file does not prototype;
+* the complex-manifold structure (Layer 5) and the action of the universal cover of `GL⁺(2, ℝ)`
+  and of autoequivalences (Layer 6): these are data (a charted space, a group and its actions),
+  which this file states only through `exists_` theorems where their characterizing properties
+  pin them, as for `exists_complexAddAction`;
+* the tilt and the wall-and-chamber theorem (Layer 7): the tilt is EtaleDualityAndPerverseSheaves
+  §2.3's, which is not yet in Tau Ceti, and the walls need the masses of §0.2;
+* the worked examples (Layer 8): they need `D^b` of vector spaces as an essentially small category
+  with its `K₀`, which this file does not set up.
 -/
 
 namespace TauCetiRoadmap.BridgelandStability
@@ -111,11 +121,12 @@ noncomputable def edist (s t : Slicing C) : ℝ≥0∞ :=
 /-! ## Layer 1: slicings and bounded t-structures -/
 
 /-- The t-structure of a slicing at `a ∈ ℝ` (Bridgeland, proof of Proposition 5.3, there with
-`a = 0`): a t-structure with `D^{≤ 0} = P((a, ∞))` and `D^{≥ 0} = P((-∞, a + 1])`, whose heart is
-`P((a, a + 1])`. These properties determine it; the README constructs it as `s.tStructure a`. -/
+`a = 0`): a bounded t-structure with `D^{≤ 0} = P((a, ∞))` and `D^{≥ 0} = P((-∞, a + 1])`, whose
+heart is `P((a, a + 1])`. These properties determine it; the README constructs it as `s.tStructure a`. -/
 theorem exists_tStructure [IsTriangulated C] (s : Slicing C) (a : ℝ) :
     ∃ t : TStructure C, t.le 0 = s.interval (Set.Ioi a) ∧
-      t.ge 0 = s.interval (Set.Iic (a + 1)) ∧ t.heart = s.interval (Set.Ioc a (a + 1)) := by
+      t.ge 0 = s.interval (Set.Iic (a + 1)) ∧ t.heart = s.interval (Set.Ioc a (a + 1)) ∧
+        ∀ X : C, t.bounded X := by
   sorry
 
 end Slicing
