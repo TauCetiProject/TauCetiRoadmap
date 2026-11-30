@@ -755,10 +755,9 @@ def quotientBonding (h : IsInductiveSequence T ι) (L : Submodule 𝕜 E) (n : �
   (L.comap (ι n : X n →ₗ[𝕜] E)).liftQL
     ((L.comap (ι (n + 1) : X (n + 1) →ₗ[𝕜] E)).mkQL.comp (T n)) (by
       intro x hx
-      simp only [Submodule.mem_comap, LinearMap.mem_ker, ContinuousLinearMap.coe_comp',
-        Function.comp_apply, Submodule.mkQL_apply, Submodule.Quotient.mk_eq_zero] at hx ⊢
+      simp only [Submodule.mem_comap, LinearMap.mem_ker] at hx ⊢
       have := congrArg (fun f : X n →L[𝕜] E => f x) (h.comp_eq n)
-      simp only [ContinuousLinearMap.coe_comp', Function.comp_apply] at this
+      simp only [ContinuousLinearMap.comp_apply] at this
       simpa [this] using hx)
 
 /-- **Palamodov's criterion** (README §6.5): for an acyclic inductive sequence of Fréchet spaces
