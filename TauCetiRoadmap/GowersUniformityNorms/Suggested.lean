@@ -26,6 +26,8 @@ The headline theorems are:
 * Layer 6: Freiman invariance of relative Gowers norms, and finite models;
 * Layer 7: one concatenation step and the iterated concatenation theorem.
 
+`boxNorm_tensor` is a sanity check of the definition of `boxNorm`, not a headline theorem.
+
 The compact Fourier identity is stated with the Fourier coefficient written out; the roadmap
 takes it from AlmostPeriodicityAndBohrSets §5.1 (`cft`).
 
@@ -65,25 +67,6 @@ end DiscreteCube
 
 open DiscreteCube
 
-/-! ### Layer 0: measured abelian groups -/
-
-section MeasuredGroup
-
-variable {G : Type*} [AddCommGroup G] [MeasurableSpace G] [MeasurableAdd₂ G] [MeasurableNeg G]
-
-/-- Layer 0.2: an invariant probability measure is unique. -/
-theorem eq_of_isAddLeftInvariant (μ μ' : Measure G) [IsProbabilityMeasure μ]
-    [IsProbabilityMeasure μ'] [μ.IsAddLeftInvariant] [μ'.IsAddLeftInvariant] : μ' = μ := by
-  sorry
-
-/-- Layer 0.2: on a finite group the uniform probability measure integrates as the average. -/
-theorem integral_uniformOn_univ {H : Type*} [Fintype H] [Nonempty H] [MeasurableSpace H]
-    [DiscreteMeasurableSpace H] (f : H → ℂ) :
-    ∫ x, f x ∂(ProbabilityTheory.uniformOn (Set.univ : Set H)) = Finset.univ.expect f := by
-  sorry
-
-end MeasuredGroup
-
 /-! ### Layer 1: box norms on a product of probability spaces -/
 
 section Box
@@ -121,7 +104,8 @@ theorem boxNorm_eq_zero_iff (hk : 2 ≤ k) (F : (∀ i, X i) → ℂ)
     boxNorm μ F = 0 ↔ F =ᵐ[Measure.pi μ] 0 := by
   sorry
 
-/-- Check of Layer 1.4: box norms of tensor products. -/
+/-- Check of Layer 1.4, kept as a sanity check of `boxNorm` rather than as a headline theorem:
+box norms of tensor products. A definition without the conjugations fails it. -/
 theorem boxNorm_tensor (hk : 2 ≤ k) (f : ∀ i, X i → ℂ)
     (hf : ∀ i, MemLp (f i) (2 ^ (k - 1) : ℝ≥0∞) (μ i)) :
     boxNorm μ (fun x ↦ ∏ i, f i (x i)) =
@@ -210,11 +194,6 @@ theorem norm_gowersInner_le {k : ℕ} (hk : 1 ≤ k) (f : (Fin k → Bool) → G
 theorem gowersNorm_add_le {k : ℕ} (hk : 1 ≤ k) (f g : G → ℂ)
     (hf : MemLp f (2 ^ k : ℝ≥0∞) μ) (hg : MemLp g (2 ^ k : ℝ≥0∞) μ) :
     gowersNorm μ k (f + g) ≤ gowersNorm μ k f + gowersNorm μ k g := by
-  sorry
-
-/-- Layer 3.2: the `U¹` norm is the modulus of the mean. -/
-theorem gowersNorm_one (f : G → ℂ) (hf : MemLp f 2 μ) :
-    gowersNorm μ 1 f = ‖∫ x, f x ∂μ‖ := by
   sorry
 
 /-- Layer 3.2: the inductive formula. -/

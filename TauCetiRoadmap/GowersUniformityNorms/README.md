@@ -43,11 +43,11 @@ The roadmap builds on Mathlib's measure theory (products, measure-preserving map
 inequality, convolution of measures), its characters of finite abelian groups with their
 orthogonality, and its Freiman isomorphisms. It consumes the compact Fourier transform and
 Parseval identity of **AlmostPeriodicityAndBohrSets** §5.1 for the Fourier identity on compact
-groups. It feeds the inverse theorems for the Gowers norms (**GowersInverseTheorem**,
-**NilsequenceEquidistribution**) and the Gowers norms of functions on integer boxes in
-**NilmanifoldsAndNilsequences**. **ClassicalErgodicTheory** is the ergodic neighbour: the
-Host–Kra seminorms of measure-preserving systems are the dynamical analogue of these norms, and
-neither roadmap builds them.
+groups. It feeds the quasi-polynomial inverse theorem for the Gowers norms
+(**GowersInverseTheorem**), which takes from it the Gowers norms on `ℤ/N`, the Gowers norms of
+functions on integer intervals and their Freiman transport. **ClassicalErgodicTheory** is the
+ergodic neighbour: the Host–Kra seminorms of measure-preserving systems are the dynamical analogue
+of these norms, and neither roadmap builds them.
 
 **How to read the build.**
 
@@ -84,8 +84,9 @@ of one another; Layer 7 also uses Layer 2's difference laws.
     `Measure.isAddHaarMeasure_eq_of_isProbabilityMeasure`; second countability gives
     `[MeasurableAdd₂ G]` through `ContinuousAdd.measurableMul₂`.
 
-  Layer 0 shows that `μ` is then also invariant under negation, and that it is the only
-  invariant probability measure. Topology is used only in Layer 4's compact statements.
+  Then `μ` is the only invariant probability measure (Mathlib's `measure_eq_sub_vadd`), and
+  Layer 0 shows that it is also invariant under negation. Topology is used only in Layer 4's
+  compact statements.
 - **Functions and integrability.** Functions are `f : G → ℂ`. Integrals are Bochner integrals,
   so a definition returns `0` on non-integrable input; theorems carry
   `MemLp f (2 ^ k) μ` for statements about `U^k` or `k`-dimensional boxes. This is the exponent
@@ -113,7 +114,9 @@ of one another; Layer 7 also uses Layer 2's difference laws.
   measured spaces live in `MeasureTheory` (`MeasureTheory.boxNorm`, `MeasureTheory.dirBoxNorm`,
   `MeasureTheory.gowersNorm`, `MeasureTheory.Measure.IsHaarDirection`). `mulDeriv` is in the root
   namespace. Finite-set notions live in `Finset` (`Finset.cubes`, `Finset.relGowersNorm`). The
-  prototype `Suggested.lean` declares everything in its own namespace.
+  prototype `Suggested.lean` declares everything in its own namespace, with the same final names
+  (`boxNorm`, `IsHaarDirection`, `gowersNorm`, `cubes`, `relGowersNorm`, …); each section names
+  in parentheses the theorems of `Suggested.lean` that state its results.
 
 ## Layer 0: cubes, measured abelian groups and integrability
 
@@ -139,9 +142,9 @@ Define `DiscreteCube.weight`, `DiscreteCube.conjPow`, `DiscreteCube.shift` and
 
 Fix `(G, μ)` as in Conventions.
 
-- **Uniqueness.** If `μ'` is another invariant probability measure on `G`, then `μ' = μ`. Prove
-  it by Fubini: `μ A = ∫ μ (A − y) dμ'(y) = ∫∫ 1_A(x + y) dμ(x) dμ'(y) = ∫ μ' (A − x) dμ(x) =
-  μ' A`. Consequences: `μ.neg = μ`; `ν ∗ μ = μ` for every probability measure `ν`; and every
+- **Consequences of uniqueness.** If `μ'` is another invariant probability measure on `G`, then
+  `μ' = μ`: this is Mathlib's `MeasureTheory.measure_eq_sub_vadd` with `s = Set.univ`. Prove:
+  `μ.neg = μ`; `ν ∗ μ = μ` for every probability measure `ν`; and every
   measurable surjective homomorphism `φ : G →+ H` onto another measured abelian group `(H, μ_H)`
   satisfies `MeasurePreserving φ μ μ_H`, since `Measure.map φ μ` is an invariant probability
   measure on `H`.
@@ -157,9 +160,9 @@ Fix `(G, μ)` as in Conventions.
   `uniformOn Set.univ` is an invariant probability measure, and
   `∫ x, f x ∂(uniformOn Set.univ) = 𝔼 x, f x` for every `f : G → ℂ`.
 
-*Needs:* Mathlib `MeasureTheory.integral_prod`, `MeasureTheory.Measure.pi`,
-`MeasurePreserving.prod`, `MeasureTheory.measurePreserving_pi`, `Measure.conv`, `Measure.neg`,
-`ProbabilityTheory.uniformOn`.
+*Needs:* Mathlib `MeasureTheory.measure_eq_sub_vadd`, `MeasureTheory.integral_prod`,
+`MeasureTheory.Measure.pi`, `MeasurePreserving.prod`, `MeasureTheory.measurePreserving_pi`,
+`Measure.conv`, `Measure.neg`, `ProbabilityTheory.uniformOn`.
 
 **Checks.**
 
@@ -178,7 +181,8 @@ the cube of dimension `k`) measure-preserving maps. If `F_ω ∈ L^{2^k}(Q)` for
 exponents equal to `2^{-k}`. Apply it to the three cube shapes of 0.2.
 
 *Needs:* 0.2; Mathlib `ENNReal.lintegral_prod_norm_pow_le` (generalised Hölder),
-`MeasureTheory.MemLp`, `MeasureTheory.eLpNorm`, `MeasurePreserving.integral_comp`.
+`MeasureTheory.MemLp`, `MeasureTheory.eLpNorm`, `MeasureTheory.integral_map` with
+`MeasurePreserving.map_eq` (the cube maps are not embeddings).
 
 ## Layer 1: box norms on a product of probability spaces
 
@@ -195,7 +199,8 @@ For a family `F : (Fin k → Bool) → (∀ i, X i) → ℂ`, define
 `MeasureTheory.boxInner μ F = ∫ (x⁰, x¹), ∏_ω conjPow ω (F ω (select ω x⁰ x¹)) ∂(P.prod P)`
 
 and `MeasureTheory.boxNorm μ F = (boxInner μ (fun _ ↦ F)).re ^ ((2 ^ k)⁻¹ : ℝ)`. The box inner
-product is linear in `F ω` for `weight ω` even and conjugate-linear for `weight ω` odd.
+product is linear in `F ω` for `weight ω` even and conjugate-linear for `weight ω` odd. For finite
+`X i` with uniform measures this is Green–Tao 2010, Definition B.1.
 
 ### 1.2 Inductive formula and positivity
 
@@ -203,7 +208,8 @@ For `F : (∀ i : Fin (k+1), X i) → ℂ` in `L^{2^{k+1}}`, writing `F a y = F 
 
 `boxNorm μ F ^ 2^(k+1) = ∫∫ boxNorm (Fin.tail μ) (fun y ↦ F a y * conj (F a' y)) ^ 2^k dμ₀(a) dμ₀(a')`.
 
-The same formula holds for the inner product of a family, with the two halves of the family
+This is Green–Tao 2010, (B.2), for finite sets. The same formula holds for the inner product of a
+family, with the two halves of the family
 `F (Fin.cons false ·)` and `F (Fin.cons true ·)`. Prove:
 
 - `boxInner μ (fun _ ↦ F)` is real and nonnegative for `k ≥ 1`;
@@ -218,7 +224,8 @@ The same formula holds for the inner product of a family, with the two halves of
 
 For `k ≥ 1` and `F ω ∈ L^{2^k}(P)`:
 
-`‖boxInner μ F‖ ≤ ∏_ω boxNorm μ (F ω)`.
+`‖boxInner μ F‖ ≤ ∏_ω boxNorm μ (F ω)` (`norm_boxInner_le`; Green–Tao 2010, Lemma B.2, for
+finite sets).
 
 Integrating out the first coordinate writes `boxInner μ F` as an integral, over the pair of
 points of the remaining coordinates, of `A · conj B`, where `A` and `B` are first-coordinate
@@ -228,8 +235,7 @@ families obtained by copying one half onto the other. Repeating this in every co
 the invariance under permuting coordinates of 1.4, whose proof does not use 1.3) leaves the
 inner products of constant families, which gives the bound.
 
-*Needs:* 1.2; Mathlib `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`,
-`inner_mul_le_norm_mul_norm`.
+*Needs:* 1.2; Mathlib `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`, `norm_inner_le_norm`.
 
 ### 1.4 Norm properties and control of the cut norm
 
@@ -240,9 +246,11 @@ For `k ≥ 1` and `F, F' ∈ L^{2^k}(P)`, prove:
 - `boxNorm μ (c • F) = ‖c‖ * boxNorm μ F`, and `boxNorm μ (conj ∘ F) = boxNorm μ F`;
 - `boxNorm μ F ≤ ‖F‖_{L^{2^k}(P)}` (from 0.3), so `boxNorm μ F ≤ C` when `‖F x‖ ≤ C` for all `x`;
 - **cut-norm control:** if `u_j` (`j : Fin k`) are measurable, 1-bounded, and `u_j x` does not
-  depend on `x j`, then `‖∫ F * ∏_j u_j dP‖ ≤ boxNorm μ F`. Apply 1.3 to the family with `F` at
-  the vertex `0`, `conj u_j` at the vertex with a single `1` in position `j`, and `1` elsewhere;
-- **definiteness:** for `k ≥ 2`, `boxNorm μ F = 0` if and only if `F =ᵐ[P] 0`. The indicator of a
+  depend on `x j`, then `‖∫ F * ∏_j u_j dP‖ ≤ boxNorm μ F` (`norm_integral_mul_prod_le_boxNorm`;
+  Green–Tao 2010, (B.7), for finite sets). Apply 1.3 to the family with `F` at the vertex `0`,
+  `conj u_j` at the vertex with a single `1` in position `j`, and `1` elsewhere;
+- **definiteness:** for `k ≥ 2`, `boxNorm μ F = 0` if and only if `F =ᵐ[P] 0`
+  (`boxNorm_eq_zero_iff`). The indicator of a
   measurable rectangle `∏ A_i` is a product `u₀ u₁` as in the previous bullet when `k ≥ 2`, so
   `∫ F 1_R = 0` for all rectangles, and rectangles generate the product σ-algebra;
 - invariance: `boxNorm μ' (F ∘ (fun x i ↦ T i (x i))) = boxNorm μ F` for measure-preserving
@@ -254,8 +262,8 @@ For `k ≥ 1` and `F, F' ∈ L^{2^k}(P)`, prove:
 **Checks.**
 
 - Tensor products: for `k ≥ 2` and `F x = ∏_i f_i (x i)`,
-  `boxNorm μ F = ∏_i ‖f_i‖_{L^{2^{k-1}}(μ i)}`. A definition without the conjugations would give
-  `∫ f_i ^ (2^{k-1})` in place of `∫ |f_i| ^ (2^{k-1})`.
+  `boxNorm μ F = ∏_i ‖f_i‖_{L^{2^{k-1}}(μ i)}` (`boxNorm_tensor`). A definition without the
+  conjugations would give `∫ f_i ^ (2^{k-1})` in place of `∫ |f_i| ^ (2^{k-1})`.
 - `k = 1` is not definite: on `X 0 = Fin 2` with the uniform measure, `F = (1, −1)` has
   `boxNorm μ F = 0`.
 - `k = 2`, `X 0 = X 1 = Fin 2` uniform, `F (x, y) = (−1)^{x + y}`: `boxNorm μ F = 1`, while
@@ -282,8 +290,8 @@ multisets replaced by arbitrary directions.
 
 For `k ≥ 1` and `f ω ∈ L^{2^k}(μ)`:
 
-- `‖dirBoxInner μ ν f‖ ≤ ∏_ω dirBoxNorm μ ν (f ω)`: apply 1.3 for each `x` and then Hölder's
-  inequality in `x` with `2^k` factors;
+- `‖dirBoxInner μ ν f‖ ≤ ∏_ω dirBoxNorm μ ν (f ω)` (`norm_dirBoxInner_le`): apply 1.3 for each
+  `x` and then Hölder's inequality in `x` with `2^k` factors;
 - the triangle inequality, homogeneity and invariance under conjugation, as in 1.4, and
   `dirBoxNorm μ ν f ≤ ‖f‖_{L^{2^k}(μ)}`;
 - **inductive formula:** with `Δ'_{(h,h')} f x = f (x + h) * conj (f (x + h'))`,
@@ -324,7 +332,7 @@ Define `MeasureTheory.Measure.IsHaarDirection ν : Prop := ν ∗ ν.neg = ν`. 
 
 For `k ≥ 1`, directions `ν_i`, probability measures `λ_i` and `f ∈ L^{2^k}(μ)`:
 
-`dirBoxNorm μ (fun i ↦ ν i ∗ λ i) f ≤ dirBoxNorm μ ν f`.
+`dirBoxNorm μ (fun i ↦ ν i ∗ λ i) f ≤ dirBoxNorm μ ν f` (`dirBoxNorm_conv_le`).
 
 For `k = 1` this is Jensen's inequality and the invariance of `μ`:
 `∫_x |∫∫ f(x + y + z) dν(y) dλ(z)|² ≤ ∫_z ∫_x |∫ f(x + z + y) dν(y)|²`. For general `k`, move the
@@ -359,15 +367,18 @@ For `f : (Fin k → Bool) → G → ℂ` define
 and `MeasureTheory.gowersNorm μ k f = (gowersInner μ k (fun _ ↦ f)).re ^ ((2 ^ k)⁻¹ : ℝ)`.
 Prove, for `k ≥ 1` and functions in `L^{2^k}(μ)`:
 
-- `gowersInner μ k f = dirBoxInner μ (fun _ ↦ μ) f`, by 2.3 and `μ ∗ μ.neg = μ`; hence the
-  **Gowers–Cauchy–Schwarz inequality** `‖gowersInner μ k f‖ ≤ ∏_ω gowersNorm μ k (f ω)`, the
-  triangle inequality, homogeneity, conjugation invariance and
+- `gowersInner μ k f = dirBoxInner μ (fun _ ↦ μ) f` (`gowersInner_eq_dirBoxInner`), by 2.3 and
+  `μ ∗ μ.neg = μ`; hence the **Gowers–Cauchy–Schwarz inequality**
+  `‖gowersInner μ k f‖ ≤ ∏_ω gowersNorm μ k (f ω)` (`norm_gowersInner_le`; Green–Tao 2010,
+  (B.12)), the triangle inequality (`gowersNorm_add_le`), homogeneity, conjugation invariance and
   `gowersNorm μ k f ≤ ‖f‖_{L^{2^k}(μ)}`;
 - `gowersNorm μ 1 f = ‖∫ f dμ‖`;
 - **inductive formula:** `gowersNorm μ (k+1) f ^ 2^(k+1) = ∫ h, gowersNorm μ k (mulDeriv f h) ^ 2^k ∂μ`
-  for `f ∈ L^{2^{k+1}}(μ)`, and the average-square form
+  for `f ∈ L^{2^{k+1}}(μ)` (`gowersNorm_succ_pow`; Green–Tao 2008, (1.1)), and the average-square
+  form
   `gowersNorm μ (k+1) f ^ 2^(k+1) = ∫_{h ∈ G^k} ‖∫_x Δ_{h₁} ⋯ Δ_{h_k} f(x)‖² dμ^k(h)`;
-- **nesting:** `gowersNorm μ k f ≤ gowersNorm μ (k+1) f`, so `‖∫ f‖ ≤ gowersNorm μ k f`. Apply
+- **nesting:** `gowersNorm μ k f ≤ gowersNorm μ (k+1) f` (`gowersNorm_le_succ`; Green–Tao 2008,
+  (1.2)), so `‖∫ f‖ ≤ gowersNorm μ k f`. Apply
   Gowers–Cauchy–Schwarz in dimension `k+1` to the family with `f` on the face `ω_k = false` and
   `1` on the opposite face;
 - for 1-bounded `f`: `gowersNorm μ k f ^ 2^k ≤ ∫ ‖f‖ dμ`, hence `gowersNorm μ k f ≤ 1`;
@@ -375,11 +386,12 @@ Prove, for `k ≥ 1` and functions in `L^{2^k}(μ)`:
   `gowersNorm μ k (fun x ↦ f (-x)) = gowersNorm μ k f`;
 - **phase invariance:** if `q` is measurable with `‖q x‖ = 1` and
   `∏_ω conjPow ω (q (x + ω·h)) = 1` for all `x, h`, then `gowersNorm μ k (q * f) =
-  gowersNorm μ k f`. Measurable characters `ψ : AddChar G Circle` satisfy the hypothesis for every
-  `k ≥ 2`, and `x ↦ e(a x² / N)` on `ZMod N` satisfies it for every `k ≥ 3`;
+  gowersNorm μ k f` (`gowersNorm_mul_phase`; Green–Tao 2010, (B.11)). Measurable characters
+  `ψ : AddChar G Circle` satisfy the hypothesis for every `k ≥ 2`, and `x ↦ e(a x² / N)` on
+  `ZMod N` satisfies it for every `k ≥ 3`;
 - **pullback:** if `φ : G →+ H` is measurable and `MeasurePreserving φ μ μ_H` for a measured
-  abelian group `(H, μ_H)`, then `gowersNorm μ k (g ∘ φ) = gowersNorm μ_H k g`. This covers
-  quotient maps, and isomorphisms such as `x ↦ c • x` on `ZMod N` for `c` a unit;
+  abelian group `(H, μ_H)`, then `gowersNorm μ k (g ∘ φ) = gowersNorm μ_H k g` (`gowersNorm_comp`).
+  This covers quotient maps, and isomorphisms such as `x ↦ c • x` on `ZMod N` for `c` a unit;
 - **finite groups:** with the uniform measure,
   `gowersNorm μ k f ^ 2^k = 𝔼 x, 𝔼 h : Fin k → G, ∏_ω conjPow ω (f (x + ω·h))`, and the inductive
   formula reads `gowersNorm μ (k+1) f ^ 2^(k+1) = 𝔼 h, gowersNorm μ k (mulDeriv f h) ^ 2^k`.
@@ -401,7 +413,8 @@ Define the dual function `MeasureTheory.gowersDual μ k f x = ∫ h, ∏_{ω ≠
 (x + ω·h))) d(Measure.pi fun _ ↦ μ)(h)`, the product running over the vertices other than
 `fun _ ↦ false`. Prove, for `k ≥ 1`:
 
-- `∫ f * conj (gowersDual μ k f) dμ = gowersNorm μ k f ^ 2^k` for `f ∈ L^{2^k}(μ)`;
+- `∫ f * conj (gowersDual μ k f) dμ = gowersNorm μ k f ^ 2^k` for `f ∈ L^{2^k}(μ)`
+  (`integral_mul_conj_gowersDual`);
 - `‖gowersDual μ k f x‖ ≤ 1` for 1-bounded `f`;
 - `‖∫ g * conj (gowersDual μ k f) dμ‖ ≤ gowersNorm μ k g * gowersNorm μ k f ^ (2^k − 1)`, from
   Gowers–Cauchy–Schwarz.
@@ -412,9 +425,9 @@ Define the dual function `MeasureTheory.gowersDual μ k f x = ∫ h, ∏_{ω ≠
 
 - **Popularity.** For `k ≥ 1`, 1-bounded `f` and `0 ≤ η ≤ gowersNorm μ (k+1) f`, the set
   `S = {h | η ^ 2^(k+1) / 2 ≤ gowersNorm μ k (mulDeriv f h) ^ 2^k}` satisfies
-  `ENNReal.ofReal (η ^ 2^(k+1) / 2) ≤ μ S`. The function `h ↦ gowersNorm μ k (mulDeriv f h)` is
-  measurable (a parametric integral), and the statement follows from the inductive formula since
-  the integrand lies in `[0, 1]`.
+  `ENNReal.ofReal (η ^ 2^(k+1) / 2) ≤ μ S` (`measure_large_mulDeriv`). The function
+  `h ↦ gowersNorm μ k (mulDeriv f h)` is measurable (a parametric integral), and the statement
+  follows from the inductive formula since the integrand lies in `[0, 1]`.
 - **Correlation identity.** For `f, u ∈ L²(μ)`,
   `‖∫ f * conj u dμ‖² = ∫_h ∫_x mulDeriv f h x * conj (mulDeriv u h x) dμ dμ(h)`, the case `k = 1`
   of the inductive formula applied to `f * conj u`.
@@ -424,8 +437,8 @@ Define the dual function `MeasureTheory.gowersDual μ k f x = ∫ h, ∏_{ω ≠
 
 ### 3.5 Gowers norms against directional box norms
 
-- For `k ≥ 1`, directions `ν_i` and `f ∈ L^{2^k}(μ)`: `gowersNorm μ k f ≤ dirBoxNorm μ ν f`, by
-  2.4 with `λ_i = μ` and `ν i ∗ μ = μ`.
+- For `k ≥ 1`, directions `ν_i` and `f ∈ L^{2^k}(μ)`: `gowersNorm μ k f ≤ dirBoxNorm μ ν f`
+  (`gowersNorm_le_dirBoxNorm`), by 2.4 with `λ_i = μ` and `ν i ∗ μ = μ`.
 - In particular, for a finite abelian group and a subgroup `K` with the uniform measure `ν_K`,
   2.3 gives `dirBoxNorm μ (fun _ ↦ ν_K) f ^ 2^k = 𝔼_x ‖y ↦ f (x + y)‖_{U^k(K)}^{2^k}`, the average
   of the Gowers norms of the restrictions of `f` to the cosets of `K`; hence
@@ -440,12 +453,13 @@ Define the dual function `MeasureTheory.gowersDual μ k f x = ∫ h, ∏_{ω ≠
 Let `G` be a finite abelian group with the uniform measure, and for `ψ : AddChar G ℂ` write
 `f̂ ψ = 𝔼 x, f x * conj (ψ x)`. Prove:
 
-- `gowersNorm μ 2 f ^ 4 = ∑ ψ : AddChar G ℂ, ‖f̂ ψ‖ ^ 4`. Expand
+- `gowersNorm μ 2 f ^ 4 = ∑ ψ : AddChar G ℂ, ‖f̂ ψ‖ ^ 4` (`gowersNorm_two_pow_four_finite`;
+  Green–Tao 2008, (2.4)). Expand
   `gowersNorm μ 2 f ^ 4 = 𝔼 h, ‖𝔼 x, mulDeriv f h x‖²`, recognise the autocorrelation
   `h ↦ 𝔼 x, f x * conj (f (x + h))` with Fourier coefficients `‖f̂ ψ‖²`, and apply Parseval;
 - `‖f̂ ψ‖ ≤ gowersNorm μ 2 f` for every `ψ`;
 - the `U^2` inverse statement: there is `ψ` with `gowersNorm μ 2 f ^ 2 ≤ ‖f̂ ψ‖ * ‖f‖_{L²}`; for
-  1-bounded `f`, `gowersNorm μ 2 f ^ 2 ≤ ‖f̂ ψ‖`;
+  1-bounded `f`, `gowersNorm μ 2 f ^ 2 ≤ ‖f̂ ψ‖` (Green–Tao 2008, Proposition 2.2);
 - **Fourier coefficients of derivatives.** For `k ≥ 2` and any family of characters
   `ψ : G → AddChar G ℂ`,
   `(𝔼 h, ‖𝔼 x, mulDeriv f h x * conj (ψ h x)‖) ^ 2^k ≤ gowersNorm μ (k+1) f ^ 2^(k+1)`: bound each
@@ -472,7 +486,8 @@ Let `G` be a second-countable compact Hausdorff abelian group with Haar probabil
 continuous characters `ψ : AddChar G Circle` and the compact Fourier transform
 `cft f ψ = ∫ f * conj ψ dμ` of AlmostPeriodicityAndBohrSets §5.1, prove for `f ∈ L⁴(μ)`:
 
-- `gowersNorm μ 2 f ^ 4 = ∑' ψ, ‖cft f ψ‖ ^ 4`, the sum running over continuous characters;
+- `gowersNorm μ 2 f ^ 4 = ∑' ψ, ‖cft f ψ‖ ^ 4`, the sum running over continuous characters
+  (`gowersNorm_two_pow_four`; the compact form of Green–Tao 2008, (2.4));
 - `‖cft f ψ‖ ≤ gowersNorm μ 2 f`, and the `U^2` inverse statement of 4.1.
 
 The proof is that of 4.1, with §5.1's Parseval identity and its convolution identity in place of
@@ -483,9 +498,10 @@ orthogonality on a finite group.
 ### 4.3 Definiteness
 
 On a compact group as in 4.2 (in particular on every finite abelian group), for `k ≥ 2` and
-`f ∈ L^{2^k}(μ)`: `gowersNorm μ k f = 0 ↔ f =ᵐ[μ] 0`. By nesting it suffices that
-`gowersNorm μ 2 f = 0` forces every Fourier coefficient to vanish, and Parseval then gives
-`f = 0` almost everywhere. Together with 3.2, `‖·‖_{U^k}` is a norm on `L^{2^k}(μ)` for `k ≥ 2`.
+`f ∈ L^{2^k}(μ)`: `gowersNorm μ k f = 0 ↔ f =ᵐ[μ] 0` (`gowersNorm_eq_zero_iff`). By nesting it
+suffices that `gowersNorm μ 2 f = 0` forces every Fourier coefficient to vanish, and Parseval then
+gives `f = 0` almost everywhere. Together with 3.2, `‖·‖_{U^k}` is a norm on `L^{2^k}(μ)` for
+`k ≥ 2`.
 
 *Needs:* 4.1, 4.2.
 
@@ -499,7 +515,8 @@ Fix `(G, μ)` as in Conventions and `k ≥ 2`.
   and phase invariance (3.2).
 - **Cosets of finite-index subgroups.** For a measurable homomorphism `φ : G →+ H` to a finite
   abelian group (with the discrete σ-algebra) and `a : H`,
-  `gowersNorm μ k (f * Set.indicator (φ ⁻¹' {a}) 1) ≤ gowersNorm μ k f`. Write
+  `gowersNorm μ k (f * Set.indicator (φ ⁻¹' {a}) 1) ≤ gowersNorm μ k f`
+  (`gowersNorm_mul_indicator_fiber_le`). Write
   `1_{a} = Σ_ψ |H|⁻¹ conj (ψ a) ψ` and apply the multiplier bound to the characters `ψ ∘ φ`.
 
 *Needs:* 3.2, 4.1.
@@ -518,7 +535,9 @@ progression count
 `MeasureTheory.progressionCount μ f = ∫ (x, d), ∏_i f i (x + (i : ℕ) • d) ∂(μ.prod μ)`.
 
 **Theorem.** If `x ↦ c • x` is measure-preserving for every natural number `1 ≤ c < k`, then for
-every `j`, `‖progressionCount μ f‖ ≤ gowersNorm μ (k − 1) (f j)`.
+every `j`, `‖progressionCount μ f‖ ≤ gowersNorm μ (k − 1) (f j)` (`norm_progressionCount_le`).
+On a finite abelian group this is Green–Tao 2008, Proposition 1.7, whose hypothesis
+`(|G|, (k − 1)!) = 1` is the one here (Checks).
 
 Prove the statement for counts `∫∫ f₀(x) ∏_{i=1}^{m} f_i(x + a_i d)` with distinct nonzero
 integers `a_i`, by induction on `m`, bounding the last function. The Cauchy–Schwarz inequality in
@@ -535,7 +554,7 @@ progression and a chosen `j`, substitute `x ↦ x − i₀ d` for some `i₀ ≠
 
 - On a finite abelian group the hypothesis holds if and only if `Nat.Coprime (Fintype.card G)
   (k − 1)!`. On `AddCircle 1` with Haar measure it holds for every `k`, since `x ↦ c • x` is a
-  continuous surjective homomorphism and 0.2's uniqueness applies.
+  continuous surjective homomorphism and 0.2 applies.
 - `k = 2`: `progressionCount μ f = (∫ f 0) * (∫ f 1)`, and for `j = 1` the theorem reads
   `‖∫ f 0‖ * ‖∫ f 1‖ ≤ ‖∫ f 1‖ = gowersNorm μ 1 (f 1)`.
 
@@ -567,7 +586,8 @@ are the Gowers norms of `f` on `Q`, normalised by the number of cubes of `Q`; th
 
 - `relGowersNorm 1 Q f = ‖𝔼 x ∈ Q, f x‖` and `relGowersNorm k Q 1 = 1` for nonempty `Q`;
 - translation invariance;
-- **ambient comparison:** if `A` is a finite abelian group with the uniform measure and `k ≥ 1`,
+- **ambient comparison** (`gowersNorm_indicator_pow`; Green–Tao 2010, (B.14)): if `A` is a finite
+  abelian group with the uniform measure and `k ≥ 1`,
   `gowersNorm μ k (Set.indicator Q f) ^ 2^k = #(Q.cubes k) / card A ^ (k+1) *
   relGowersNorm k Q f ^ 2^k`;
 - **derivative formula:** `#(Q.cubes (k+1)) * relGowersNorm (k+1) Q f ^ 2^(k+1) =
@@ -580,11 +600,12 @@ are the Gowers norms of `f` on `Q`, normalised by the number of cubes of `Q`; th
   `p_ω = x + ω·h` if and only if every two-dimensional face is a parallelogram
   (`p_ω + p_{ω + e_i + e_j} = p_{ω + e_i} + p_{ω + e_j}` whenever `ω_i = ω_j = 0`). Hence a Freiman
   isomorphism of order 2 (Mathlib's `IsAddFreimanIso 2 Q R φ`) induces a bijection
-  `Q.cubes k ≃ R.cubes k`, and `relGowersNorm k R g = relGowersNorm k Q (g ∘ φ)`.
+  `Q.cubes k ≃ R.cubes k`, and `relGowersNorm k R g = relGowersNorm k Q (g ∘ φ)`
+  (`relGowersNorm_freimanIso`; Green–Tao 2010, the paragraph after (B.14), and Lemma B.5).
 - **Finite models.** Every finite `Q` in an abelian group is Freiman-isomorphic of order 2 to a
-  subset of a finite abelian group in the same universe. The subgroup generated by `Q` is
-  `ℤ^r × T` with `T` finite; reduce the free coordinates modulo an `N` larger than twice their
-  spread on `Q`, which is injective on `Q + Q`.
+  subset of a finite abelian group in the same universe (`exists_freimanIso_finite`). The
+  subgroup generated by `Q` is `ℤ^r × T` with `T` finite; reduce the free coordinates modulo an
+  `N` larger than twice their spread on `Q`, which is injective on `Q + Q`.
 - **Consequences.** For `k ≥ 1`, Gowers–Cauchy–Schwarz
   `‖relGowersInner k Q F‖ ≤ ∏_ω relGowersNorm k Q (F ω)` and the triangle inequality hold for
   relative norms: transport to a finite model and apply 6.2's ambient comparison and 3.2.
@@ -614,6 +635,7 @@ Measure G` and `H`, write `‖f‖_{K, H}` for `dirBoxNorm μ (Fin.snoc K H) f`,
 
 **Theorem (Kravitz–Kuca–Leng, Lemma 6.1, with `B = G`).** Let `H : ι → Measure G` and
 `K : ι → Fin s → Measure G` be directions and `0 ≤ δ ≤ Σ_i w i * ‖f‖_{K i, H i} ^ 2^(s+1)`. Then
+(`concat_step`)
 
 `δ ^ 2^(2s+1) ≤ Σ_{i, j} w i * w j * ‖f‖_{K i ++ K j, H j ∗ (H i).neg} ^ 2^(2s+1)`.
 
@@ -656,7 +678,7 @@ measured abelian group `(G, μ)`, finite `ι`, probability weights `w`, directio
 `H : ι → Measure G` and 1-bounded `f`:
 
 `(Σ_i w i * dirBoxNorm μ (fun _ : Fin k ↦ H i) f ^ 2^k) ^ N − C * badPairMass μ w H ≤
-gowersNorm μ (2^k − 1) f ^ 2^(2^k − 1)`.
+gowersNorm μ (2^k − 1) f ^ 2^(2^k − 1)` (`concatenation`).
 
 Prove it by strong induction on `k`. For `k = 1`, apply 7.1 with `s = 0` and 7.2. For `k ≥ 2`,
 apply 7.1 with `s = k − 1` and `K i = fun _ ↦ H i`, then 7.2; this yields the directions
@@ -665,9 +687,11 @@ apply 7.1 with `s = k − 1` and `K i = fun _ ↦ H i`, then 7.2; this yields th
 `Σ_i w i ‖G‖_{(H i)^{k−1}} ^ 2^(k−1)` for 1-bounded functions `G`. Apply the statement for
 `k − 1` to it, with Jensen's inequality for `t ↦ t^{N_{k−1}}`; then do the same for the block
 `(H j)^{k−1}`. Every direction is now `μ`, and the dimension is
-`(2^{k−1} − 1) + (2^{k−1} − 1) + 1 = 2^k − 1`. The constants depend on `k` alone; this is the
-case `B = G` of Kravitz–Kuca–Leng's Proposition 6.2, in a form that replaces the concatenated
-directions `H j ∗ (H i).neg` by `μ` at the cost of the bad-pair mass.
+`(2^{k−1} − 1) + (2^{k−1} − 1) + 1 = 2^k − 1`. The constants depend on `k` alone. The theorem
+is derived from Lemma 6.1 by the iteration scheme of the proof of Kravitz–Kuca–Leng's
+Proposition 6.2, replacing the concatenated directions `H j ∗ (H i).neg` by `μ` after every step
+at the cost of the bad-pair mass. It is not a case of that proposition, whose conclusion is a box
+norm along differences of the given multisets.
 
 **Corollaries.**
 
@@ -695,10 +719,10 @@ directions `H j ∗ (H i).neg` by `μ` at the cost of the bad-pair mass.
 
 ## Worked examples
 
-- On `ZMod N` with the uniform measure, Layer 3 gives the Gowers norms used in the inverse
-  theorem: the inductive formula in the form `‖f‖_{U^{s+1}}^{2^{s+1}} = 𝔼_h ‖Δ_h f‖_{U^s}^{2^s}`,
-  Fourier control of `U^2` (4.1), invariance under multiplication by `x ↦ c x` for units `c`
-  (3.2), and the coset bound (4.4) for the reduction `ZMod N → ZMod q` with `q ∣ N`.
+- On `ZMod N` with the uniform measure, Layers 3 and 4 give the inductive formula in the form
+  `‖f‖_{U^{s+1}}^{2^{s+1}} = 𝔼_h ‖Δ_h f‖_{U^s}^{2^s}`, Fourier control of `U^2` (4.1), invariance
+  under multiplication by `x ↦ c x` for units `c` (3.2), and the coset bound (4.4) for the
+  reduction `ZMod N → ZMod q` with `q ∣ N`.
 - On `ℤ`, Layer 6 gives the Gowers norm of a function on `{0, …, N − 1}` without choosing a cyclic
   group, and its comparison with the norm in `ZMod M` for every `M ≥ 2N`.
 - On `ZMod N`, Layer 7 with subgroups generated by pairwise coprime divisors of `N` replaces an
@@ -706,21 +730,23 @@ directions `H j ∗ (H i).neg` by `μ` at the cost of the bad-pair mass.
 
 ## Downstream consumers
 
-GowersInverseTheorem and NilsequenceEquidistribution, the quasi-polynomial inverse theorem for
-the Gowers norms on `ZMod N` of Leng, Sah and Sawhney, consume Layer 3 (inductive formula,
-nesting, Gowers–Cauchy–Schwarz, phase invariance, pullback, many large derivatives, the
-correlation identity), Layer 4 (Fourier control of `U^2`, multipliers and cosets) and Layer 6
-(Gowers norms of functions on integer boxes).
-Szemerédi-type counting arguments consume Layer 5, and arithmetic-regularity and density-increment
-arguments with several subgroups consume Layer 7.
+GowersInverseTheorem, the quasi-polynomial inverse theorem for the Gowers norms of Leng, Sah and
+Sawhney, consumes 3.2 (inductive formula, nesting, triangle inequality, phase invariance), 4.1
+(the Fourier identity for `U^2` on finite groups) and 6.1–6.3 (Gowers norms of functions on
+integer intervals, the derivative formula and Freiman transport); the quantitative Szemerédi
+theorem it leads to also uses Layer 5. NilmanifoldsAndNilsequences and
+NilsequenceEquidistribution, the other roadmaps behind that theorem, state nothing about Gowers
+norms. Arithmetic-regularity and density-increment arguments with several subgroups consume
+Layer 7.
 
 ## Scope and ownership
 
 This roadmap owns:
 
 - discrete-cube combinatorics for Gowers norms (`weight`, `conjPow`, `shift`, `select`);
-- uniqueness and negation invariance of invariant probability measures on measured abelian
-  groups, and the measure-preserving cube maps;
+- negation invariance of invariant probability measures on measured abelian groups, the
+  measure-preservation of surjective homomorphisms between them, and the measure-preserving cube
+  maps;
 - box inner products and box norms on products of probability spaces, their Gowers–Cauchy–Schwarz
   inequality, norm properties and control of the cut norm;
 - directional box norms along arbitrary directions, difference laws, Haar directions and the
@@ -736,7 +762,8 @@ This roadmap owns:
 
 It does not own:
 
-- **Mathlib:** Haar measure and its uniqueness, products and `Measure.pi`, convolution of
+- **Mathlib:** Haar measure, the uniqueness of left-invariant σ-finite measures up to a scalar
+  (`measure_eq_sub_vadd`), products and `Measure.pi`, convolution of
   measures, Hölder's inequality, characters of finite abelian groups and their orthogonality,
   Freiman homomorphisms and isomorphisms, additive energy, the structure theorem for finitely
   generated abelian groups.
@@ -761,10 +788,6 @@ It does not own:
 - **Regularity:** regularity lemmas and the cut norm of graphs and hypergraphs. Layer 1.4 bounds
   integrals against products of functions of fewer variables by box norms of functions on
   products of probability spaces; it states nothing about graphs.
-- **Tau Ceti:** Tau Ceti's `Finset.sum_sum_pow_four_le` (in
-  `TauCeti/Algebra/BigOperators/Finset/BoxCauchySchwarz.lean`, not at the pinned commit) is the
-  rectangle bound for real functions on finite sets, a counting form of 1.4's cut-norm control
-  for `k = 2`; it is neither restated nor consumed.
 
 The following are outside this roadmap:
 
@@ -786,11 +809,13 @@ At Mathlib `1b1ccf4b`:
 - **Measure theory.** `MeasureTheory.Measure.pi`, `MeasureTheory.Measure.prod`,
   `MeasureTheory.integral_prod`, `MeasureTheory.MeasurePreserving`, `MeasurePreserving.prod`,
   `MeasureTheory.measurePreserving_pi`, `MeasureTheory.measurePreserving_piFinSuccAbove`,
-  `MeasurePreserving.integral_comp`, `MeasureTheory.MemLp`, `MeasureTheory.eLpNorm`,
-  `ENNReal.lintegral_prod_norm_pow_le` (MeasureTheory/Integral/MeanInequalities.lean),
-  `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`, `generateFrom_pi`,
+  `MeasureTheory.integral_map`, `MeasurePreserving.map_eq`, `MeasureTheory.MemLp`,
+  `MeasureTheory.eLpNorm`, `ENNReal.lintegral_prod_norm_pow_le`
+  (MeasureTheory/Integral/MeanInequalities.lean),
+  `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`, `norm_inner_le_norm`, `generateFrom_pi`,
   `MeasureTheory.StronglyMeasurable.integral_prod_right`.
 - **Groups with measures.** `MeasurableAdd₂`, `MeasurableNeg`, `Measure.IsAddLeftInvariant`,
+  `MeasureTheory.measure_eq_sub_vadd` (MeasureTheory/Group/Prod.lean),
   `ContinuousAdd.measurableMul₂`, `Measure.IsAddHaarMeasure`,
   `Measure.isAddHaarMeasure_eq_of_isProbabilityMeasure` (MeasureTheory/Measure/Haar/Unique.lean),
   `Measure.conv` and its notation `∗` (MeasureTheory/Group/Convolution.lean), `Measure.neg`,
@@ -841,8 +866,12 @@ source is prescriptive.
   (Gowers norms, Gowers–Cauchy–Schwarz, control of progression counts).
 - W. T. Gowers, *Hypergraph regularity and the multidimensional Szemerédi theorem*, Ann. of Math.
   166 (2007) (box norms on products).
-- B. Green and T. Tao, *Linear equations in primes*, Ann. of Math. 171 (2010) 1753–1850
-  (generalised von Neumann theorems).
+- B. Green and T. Tao, *An inverse theorem for the Gowers `U^3(G)` norm*, Proc. Edinb. Math. Soc.
+  51 (2008) 73–153, arXiv:math/0503014 ("Green–Tao 2008"; numbering of the arXiv version):
+  Definition 1.6, (1.1)–(1.2), Proposition 1.7, (2.4) and Proposition 2.2.
+- B. Green and T. Tao, *Linear equations in primes*, Ann. of Math. 171 (2010) 1753–1850,
+  arXiv:math/0606088 ("Green–Tao 2010"; numbering of the arXiv version): Appendix B, box norms,
+  Gowers norms and Gowers norms relative to a finite set.
 - T. Tao and V. Vu, *Additive Combinatorics*, Cambridge University Press 2006 (Gowers norms and
   Freiman isomorphisms).
 - T. Tao, *Higher Order Fourier Analysis*, Graduate Studies in Mathematics 142, Amer. Math. Soc.
