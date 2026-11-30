@@ -33,16 +33,7 @@ own realisation of the Weil representation, with edges (Fock vectors whose lifts
 another), with the Poincaré map defined as a Riesz representative, and with lifts between definite spaces written as
 class sums of jet matrices; its statements and proofs are made on these objects. Layer 4 states the Poincaré map and
 the lifts between definite spaces in standard terms and relates the seesaw identity of this roadmap to that of the
-literature; it rests on the comparisons of the other objects that other roadmaps state. For a parameter that has the
-gap `500n³` in rank `n`, the forms of its discrete-series type are the cusp forms that are images of the vector of the
-lowest `K_∞`-type of the discrete series of the parameter under intertwiners into the cusp forms
-(AdelicUnitaryGroupsAndAlgebraicModularForms §8.5). The space of data contains the image of the Schwartz–Bruhat space
-of a Lagrangian as a dense proper subspace (WeilRepresentationsOnBanachSpacesOfData §10.2), on which the Weil
-representation of a pair is the global Weil representation for explicit splitting characters and its theta kernels are
-multiples of modulus one of the standard theta kernels (§10.7), the lifts by edges being constant multiples of global
-theta lifts of the complex conjugate forms (§10.9). For parameters `l`, `l′` that satisfy the block rule, the discrete
-series of `l′` occurs in the completed Fock space of an oscillator pair of the two real groups with multiplicity space
-the contragredient of the discrete series of `l` (HolomorphicDiscreteSeriesOfUnitaryGroups §8.2 (a), §9.9).
+literature; it rests on the comparisons of the other objects that other roadmaps state, which the Conventions recall.
 
 **The seesaw identity (3.20).** For the data of OneSidedPrimeSumBoundsAndAdmissibleData §3.2, a linear form `t` on the
 values of the forms on `X_0` and an archimedean point `g` of `U(Y_0)` there is `c ∈ ℂ^×` such that every twist `ϑ` has
@@ -1073,10 +1064,11 @@ WeilRepresentationsOnBanachSpacesOfData §7.2, from HolomorphicDiscreteSeriesOfU
 theta lift of discrete series of Li (1990). By WeilRepresentationsOnBanachSpacesOfData §10.9 (a), `ι_{j+1}^ϑ(f)` is a
 nonzero constant times the global theta lift of `conj f` by a Schwartz–Bruhat function, for the Weil representation of
 the pair `(Y_j, Y_{j+1})` with the splitting characters of WeilRepresentationsOnBanachSpacesOfData §10.7 (b); an edge
-records neither that this lift is nonzero nor which automorphic representations occur in it (§10.9 (c)). For the
-corresponding parameters `l_Y(j)`, `l_Y(j + 1)`, at each `τ` the discrete series of `l_Y(j + 1)` occurs in the
-completed Fock space of every oscillator pair of the Fock datum of HolomorphicDiscreteSeriesOfUnitaryGroups §8.2 (a)
-with multiplicity space the contragredient of the discrete series of `l_Y(j)`
+records neither that this lift is nonzero nor, beyond their being cuspidal with archimedean component the discrete
+series of `l_Y(j + 1)`, which automorphic representations occur in it (§10.9 (c)). For the corresponding parameters
+`l_Y(j)`, `l_Y(j + 1)`, at each `τ` the discrete series of `l_Y(j + 1)` occurs in the completed Fock space of every
+oscillator pair of the Fock datum of HolomorphicDiscreteSeriesOfUnitaryGroups §8.2 (a) with multiplicity space the
+contragredient of the discrete series of `l_Y(j)`
 (HolomorphicDiscreteSeriesOfUnitaryGroups §9.9 (a), (b), and §8.2, In standard terms). As `l_Y(j)` and `l_Y(j + 1)`
 satisfy the block rule (2.4 (c)), `l_Y(j)` has the gap `500n³` for the signs of `Y_j`, `n` being the rank of `Y_j`,
 for every `j ≤ m`; so by AdelicUnitaryGroupsAndAlgebraicModularForms §8.5 (a), (b) the forms of type `l_Y(j)` and of a
@@ -1229,10 +1221,7 @@ For an archimedean point `g` of `U(Y_0)`, the *Poincaré map* `𝒫 = 𝒫_{g,t}
 
 **In standard terms.** By 4.2, for every archimedean point `g` and linear form `t`, `𝒫_{g,t}φ` is the orthogonal
 projection to `𝒜(Y_0)` of the Poincaré series along `R_0` of a function on `U(Y_0)(𝔸)` that transforms on the left by
-`ψ_U` under the unipotent radical of `R_0`. At a point and a linear form as in SecondMomentsOfPoincareSeries §5.3 (b),
-the Poincaré map is a combination of the Poincaré series of SecondMomentsOfPoincareSeries §5.1, which
-SecondMomentsOfPoincareSeries §6.4 (c) writes as series over the quotients of the rational points by unipotent groups
-of functions without cutoff.
+`ψ_U` under the unipotent radical of `R_0`.
 
 [ShortProof], `New/UpperBound/Objects/PoincareMap.lean` (`New.Data.besselPeriod`, `New.Data.poincareAt`,
 `New.Data.inner_poincareAt`, `New.Data.poincareAt_smul`, `New.Data.integral_mul_poincareAt`,
@@ -1815,8 +1804,7 @@ AdelicUnitaryGroupsAndAlgebraicModularForms §8.5; the space of data and the Sch
 Schwartz vectors, the Weil representation of a pair with its theta kernels and lifts, and edges and arrows, in
 WeilRepresentationsOnBanachSpacesOfData §§10.2, 10.4, 10.7, 10.9; the block rule and the decomposition of the
 completed Fock space of an oscillator pair into discrete series, in HolomorphicDiscreteSeriesOfUnitaryGroups §8.2 (a)
-and §9.9; the Poincaré series of filling data as series over quotients of the rational points, in
-SecondMomentsOfPoincareSeries §6.4. The route does not use this layer.
+and §9.9. The route does not use this layer.
 
 ### 4.1 The seesaw identity of 3.20 and the seesaw identity of the literature
 
@@ -1938,7 +1926,7 @@ integrals; compact quotients have finite volume), §4.4 (definite quotients are 
 *Origin:* adapted from Poincaré series of integrable functions (Petersson (1930); Godement (1958), §4, Théorèmes 5 and
 5 bis), as in 2.19: here, for every archimedean point and linear form, the Poincaré map as the orthogonal projection
 to `𝒜(Y_0)` of a Poincaré series along the Bessel subgroup `R_0`, whose Petersson products unfold to the Bessel
-period. [ShortProof] states the comparison at one point and linear form (SecondMomentsOfPoincareSeries §5.3 (b)).
+period.
 
 *Proof route:* (a) `𝒲_φ` is continuous and bounded: `|ψ_U| = 1`, and `h ↦ t(ρ_{μ(X_0)}(h_∞)^{−1}φ(h_f))` is continuous
 on the compact `[U(X_0)]` (AdelicUnitaryGroupsAndAlgebraicModularForms §4.4 (b)). For fixed `h` the integrand vanishes
@@ -1968,8 +1956,7 @@ functions `x ↦ 𝔣_φ(γ^{−1}x)·conj y(x)`, gives the first equality. For 
 AdelicUnitaryGroupsAndAlgebraicModularForms §5.1 and `(α ∗ β)(w) = ∫ α(z)·β(z^{−1}w) dz`, for which
 `R(α)R(β) = R(α ∗ β)` on bounded functions by Fubini's theorem (`𝔞` is integrable with compact support and `e` is
 integrable); so `∫_G 𝔟(x)·conj y(sx) dx = conj R(𝔞)y(sg) = conj y(sg)`. (c) By (b) and 2.19,
-`⟨y, Poin(𝔣_φ)⟩ = ⟨y, 𝒫_{g,t}φ⟩` for every `y ∈ 𝒜(Y_0)`, and `𝒫_{g,t}φ ∈ 𝒜(Y_0)`. (d) is SecondMomentsOfPoincareSeries
-§5.3 (b) with §5.1.
+`⟨y, Poin(𝔣_φ)⟩ = ⟨y, 𝒫_{g,t}φ⟩` for every `y ∈ 𝒜(Y_0)`, and `𝒫_{g,t}φ ∈ 𝒜(Y_0)`.
 
 Let `g` be an archimedean point of `U(Y_0)`, `t` a linear form on `V_{μ(X_0)}`, `R_0` the Bessel subgroup of the
 grading of `Y_0` (3.7) with the Haar measure `dr` of 2.19, and `e` the type kernel of `2ς` for the signs of `Y_0`, a
@@ -2000,19 +1987,11 @@ measurable function `y` on `G` left invariant under `Γ_{Y_0}`,
 along `R_0` of `𝔣_φ`. In particular `Poin(𝔣_φ) = 𝒫_{g,t}φ` whenever `Poin(𝔣_φ)` agrees almost everywhere with a form
 in `𝒜(Y_0)`.
 
-(d) At an archimedean point and a linear form as in SecondMomentsOfPoincareSeries §5.3 (b), the Poincaré map is a
-combination of the Poincaré series of SecondMomentsOfPoincareSeries §5.1, series over the rational points of cut-off
-Bessel functions, with no projection; its coefficients are the values at the class representatives of the translate of
-the source form by the central element of the lattice of `X_0`. SecondMomentsOfPoincareSeries §6.4 (c) writes these
-series as series over the quotients of the rational points by unipotent groups of the same functions without cutoff.
-
 *Needs:* 2.7, 2.19, 3.7; AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient integrals by cutoffs and moving
 the quotient), §1.3 (orbit unfolding), §3.2 (the rational points are discrete), §4.3 (finite volume), §4.4 (definite
 quotients are compact), §5.1 (right convolution, idempotent and cusp kernels, forms of a type);
 WeilRepresentationsOnBanachSpacesOfData §8.5 (cocompactness of the rational Bessel group, unimodularity of `R(𝔸)` and
-finite measure of `[R]`); SecondMomentsOfPoincareSeries §5.1 (Poincaré series of a fitting space and their Petersson
-products), §5.3 (the Poincaré map is a Poincaré series of the Bessel function), §6.4 (the Poincaré series of §5.1 as
-series over quotients by unipotent groups).
+finite measure of `[R]`).
 
 ### 4.3 The lifts between definite spaces as theta lifts
 
@@ -2119,7 +2098,9 @@ DivisibilityOfThetaDerivatives §4.2 (the jet scale, which is nonzero).
   vectors, its Weil representation, edges and arrows (WeilRepresentationsOnBanachSpacesOfData §§10.2, 10.4, 10.7,
   10.9), of the block rule and the decomposition of the completed Fock space of an oscillator pair into discrete
   series (HolomorphicDiscreteSeriesOfUnitaryGroups §8.2 (a), §9.9), and of the Poincaré series of filling data
-  (SecondMomentsOfPoincareSeries §6.4).
+  (SecondMomentsOfPoincareSeries §6.4). At a suitable archimedean point and linear form the Poincaré map is a
+  combination of these series, with no projection, as [ShortProof] proves (SecondMomentsOfPoincareSeries §5.3 (b));
+  4.2 above states the Poincaré map at every point and linear form as the projection of a Poincaré series along `R_0`.
 - SeesawForThetaChains §6.2 (the double step) and §6.14 (the seesaw identity) are the corresponding statements for the
   chain of ThetaChainsOnDefiniteUnitaryGroups. There the identity is between periods: the top period of the column
   chain against a row form is a root of unity, depending on the tuple of characters, times a pairing with a descended
