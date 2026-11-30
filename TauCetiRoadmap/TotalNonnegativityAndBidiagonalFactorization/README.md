@@ -659,7 +659,13 @@ The repositories `or4nge19/MCMC`, `or4nge19/SpinGlass`, `or4nge19/NeuralNetworks
 `bjbraams/lean-NASC`, `cslib-community/cslib-frontier`, `google-deepmind/formal-conjectures`,
 `math-proof/lemma` and `Arthur742Ramos/Math-Formalization` were also read; `lean-NASC` has the
 Golub–Kahan unitary bidiagonalization and `cslib-frontier` has totally regular matrices, neither
-about total nonnegativity. Nothing in this roadmap is taken from any of them; the definitions here
+about total nonnegativity. One of them proves a determinant identity used here: in
+`math-proof/lemma` (read at commit `eb705e1`), `Lemma/Matrix/DesnanotJacobi.lean` proves the
+Desnanot–Jacobi identity for two rows `p < q` and two columns `u < v` of a matrix over a
+commutative ring (desnanot_jacobi_general, from Jacobi's complementary minor theorem for `2 × 2`
+minors of the adjugate); this is the identity of 1.3, written there with its own submatrix
+functions. That file has three `sorry` in other declarations. 1.3 is stated here because 1.1,
+1.2 and 4.1 use it and neither pinned library has it. Nothing in this roadmap is taken from any of them; the definitions here
 follow Mathlib's `Matrix.IsTotallyNonneg`.
 
 ## Exact supplier contracts
