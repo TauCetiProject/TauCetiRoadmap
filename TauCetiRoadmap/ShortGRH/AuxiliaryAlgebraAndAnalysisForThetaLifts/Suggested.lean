@@ -5,8 +5,9 @@ import Mathlib
 
 This file is not the roadmap. The definitive document for this folder is `README.md`. This file
 states the roadmap's headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry` in
-place of its proof. The overview of the README singles out seven results, one for each section, and
-all of them can be stated on carriers that the pinned Mathlib already has:
+place of its proof. The overview of the README singles out seven results, one for each section of
+Layers 1–3 (the two sections of Layer 4 compare 1.2 and 2.2 with the standard theory and are not
+headline results), and all of them can be stated on carriers that the pinned Mathlib already has:
 
 * Amitsur's theorem (1.1), both parts: on `Matrix.charpoly` and `Submodule.span`.
 * Multiplicative functions of finite modules that are trivial on projective modules (1.2): on
