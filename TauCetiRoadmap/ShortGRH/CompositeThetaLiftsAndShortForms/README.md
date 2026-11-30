@@ -378,8 +378,8 @@ basis `g_t(b)` whose inverse represents `b`; such that two edges `e`, `e′` wit
 `g_o(e)ᵀ·(g_o(e′)ᵀ)⁻¹ ∈ P_{τ_r}(W)` are equal (equivalently, `e ↦ (origin(e), class of (g_o(e)ᵀ)⁻¹ in
 ParahoricCosets(k, r))` is injective).
 (f) *The edge Hecke operator.* For a bijection `J : I ≅ Exp(N, k, n) × H`, the operator `A` on functions
-`F : X → O^I` is `(AF)(x) := Σ_b ((ρ_n(g_o(x, b))·diag(p^{depth_r(β)})·ρ_n(g_t(b)))ᵀ ⊗ μ(x, b))
-F(origin(x, b))`, read through `J`.
+`F : X → O^I` is `(AF)(x) := Σ_b ((ρ_n(g_o(x, b))·diag(p^{depth_r(β)})·ρ_n(g_t(b)))ᵀ ⊗ μ(x, b)) F(origin(x, b))`,
+read through `J`.
 
 *Needs:* 1.1.
 
@@ -530,8 +530,8 @@ the count becomes a volume (1.11), whose share is the inverse of the number of f
 
 Let `T` be a Frobenius cycle over a field `K` of characteristic `p`, `a′ = a + 1 ≤ k − 1`, `t ≥ 2(k + 1)` an
 integer, and `S := DC(a, a′; 0; 3t)` over `K`.
-(a) There are degrees `D(s) ∈ [1, n + 4tP^{2a′}]` with `dim_K S ≤ [L_{τ_{a′}}(W) : L_{τ_{a′}}(W) ∩ B⁻(W)]·
-vol(C ∩ Slab(D))`, where `B⁻(W)` is the lower Iwahori subgroup (matrices lower triangular modulo the maximal
+(a) There are degrees `D(s) ∈ [1, n + 4tP^{2a′}]` with `dim_K S ≤ [L_{τ_{a′}}(W) : L_{τ_{a′}}(W) ∩ B⁻(W)]·vol(C ∩ Slab(D))`,
+where `B⁻(W)` is the lower Iwahori subgroup (matrices lower triangular modulo the maximal
 ideal) and `C` the set of real vectors of defect at most `0` along every simple root `(b, b + 1)` at every
 letter.
 (b) If `n > 0`, `θ ≤ 1` and `8·N·k·t·P^{2a′} ≤ θn`, then
