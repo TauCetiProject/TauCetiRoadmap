@@ -505,6 +505,10 @@ synchronous updates), the alignment margin and retrieval for Hebbian weights of 
 patterns, and the modern Hopfield network: derivative and descent of its energy, global
 convergence of the iterates, one-step retrieval and the stored-pattern theorem.
 
+Energy descent, convergence under fair schedules and the stability of orthogonal Hebbian patterns
+are already proved, in a different setting, in the published formalization of Cipollina,
+Karatarakis and Wiedijk (*Prior formalization* below), which an implementer may reuse or adapt.
+
 Stated by other roadmaps:
 
 - QuantumOptimization 1.1 owns configurations of spins and the Ising energy `ising`; this roadmap
@@ -543,6 +547,67 @@ for random patterns, the storage-capacity theorems of Ramsauer et al. (Theorem 3
 A3–A7 for placed and for random patterns), Boltzmann machines and their learning
 rule, the continuous-time continuous Hopfield network, the metastable states of the modern
 network, attention layers and every algorithm, program and running time.
+
+**Prior formalization.** Binary Hopfield networks were formalized in Lean 4 before this roadmap,
+which should have said so from the start. Its drafting did not use these developments: `spin` and
+`ising` come from QuantumOptimization. Some shapes coincide all the same: the update with
+the keep-on-tie rule and the predicate IsStableState match NeuralNetworks' updateState and
+isFixedPoint, and the trajectory asyncTraj and fairness match HNBM's seqStates and fair.
+
+- M. Cipollina, M. Karatarakis and F. Wiedijk, *Formalized Hopfield Networks and Boltzmann
+  Machines*, LPAR-26, EPiC Series in Computing 112 (2026), 250–270, doi:10.29007/25fj, and
+  arXiv:2512.07766. Its repository, [mkaratarakis/HNBM](https://github.com/mkaratarakis/HNBM)
+  (MIT licence file, Apache-2.0 file headers), was read at commit a9a7755, the commit the paper
+  links to. No file imported by its `HopfieldNet` root contains `sorry` or an axiom. Earlier
+  versions of the same development are mkaratarakis/HopfieldNet and its fork
+  or4nge19/HopfieldNet2.
+- [or4nge19/NeuralNetworks](https://github.com/or4nge19/NeuralNetworks) by M. Cipollina
+  (Apache-2.0, commit 15b2e42), whose `NeuralNetworks/Hopfield/Basic.lean`, `Energy.lean` and
+  `Convergence.lean` contain no `sorry`.
+
+The settings differ from this roadmap's. In HNBM a network has symmetric weights over an ordered
+field with no self-connections, so zero diagonal; spins are `±1`; a unit becomes `+1` when its
+field reaches its threshold, so a zero field sends it to `+1` instead of keeping its state; and
+the threshold enters with the opposite sign. In NeuralNetworks the weights are real, symmetric
+with zero diagonal, the tie rule is this roadmap's, and the descent and convergence theorems
+assume zero thresholds. The targets here allow a nonnegative diagonal and any thresholds.
+
+Proved there, by section of this roadmap:
+
+- 1.1: the energy change of a single-unit update, in HNBM `HopfieldNet/Quiver/HN/Core.lean`
+  (energy_diff_formula) and in NeuralNetworks `Energy.lean` (energy_diff_single_flip, at a
+  unit with zero threshold).
+- 1.2: stability as "no single-unit update changes the state" (HNBM isStable in
+  `Quiver/NeuralNetwork/Main.lean`; NeuralNetworks UpdateSeq.isFixedPoint, the same body as
+  IsStableState here).
+- 1.3: NeuralNetworks `Convergence.lean`, energy_strict_decrease: with zero thresholds an update
+  that changes the state strictly lowers the energy. HNBM energy_lt_zero_or_pluses_increase:
+  under its tie rule a changing update lowers the energy or keeps it and adds a `+1`.
+- 2.1: not stated. HNBM proves the step of its route that the trajectory decreases along every
+  schedule in an order on the `2ⁿ` states (seqStates_le', num_of_states_card), from which a
+  bound on the number of changes follows; for cyclic schedules it proves convergence within
+  `n · 2ⁿ` updates (HopfieldNet_convergence_cyclic).
+- 2.2: HNBM HopfieldNet_convergence_fair: under a fair schedule (fair in `HopfieldNet/aux.lean`,
+  the definition used here) some state of the trajectory is stable. The paper notes that
+  fairness is the hypothesis textbook statements omit. NeuralNetworks convergence gives some
+  finite schedule reaching a stable state, with zero thresholds.
+- 4.2, the case `d = 0`: HNBM `Quiver/HN/HNquivHebbian.lean`, hebbian_stable_orthogonal (each of
+  `m < n` pairwise orthogonal patterns is stable for the Hebbian weights of 4.1), through
+  patterns_pairwise_orthogonal (`W ξ^ν = (n − m) ξ^ν`).
+
+Not there: the bound `2ⁿ − 1` of 2.1, the period-two theorem of 3.1 (NeuralNetworks defines a
+synchronous update in `Hopfield/Biased.lean` but proves nothing about it), the alignment margin
+of 4.1 and retrieval within Hamming distance `d ≥ 1` of 4.2, and all of Layer 5. In
+[or4nge19/HopfieldNet](https://github.com/or4nge19/HopfieldNet) (commit b21acdc),
+`Papers/Hopfield82/ContentAddressableMemory.lean` states retrieval from a Hamming ball
+(error_correction_guarantee) but takes it from a field of the structure it is stated for. For
+Layer 5, or4nge19's [SpinGlass](https://github.com/or4nge19/SpinGlass) (Apache-2.0, commit
+dc1d382) proves the derivative of log-sum-exp and its convexity on `EuclideanSpace ℝ ι`
+(`Common/Mathlib/Analysis/SpecialFunctions/LogSumExp.lean`, hasFDerivAt_logSumExp;
+`LogSumExpConvex.lean`, convexOn_log_sum_exp), steps of 5.2 and 5.3; its `SpinGlass/Hopfield*`
+files treat the Hopfield model of Talagrand's book, which is outside this roadmap. M. Cipollina
+has stated on this pull request that Ramsauer et al. have been formalized, with computable reals,
+in work kept private until publication; that work could not be checked here.
 
 ## Exact supplier contracts
 
