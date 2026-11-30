@@ -35,14 +35,18 @@ It rests on Mathlib's pointwise variation, Lipschitz functions, the Bochner and 
 integrals, product measures and the implicit function theorem, and on Tau Ceti's distributional
 total variation with its translation estimate and compactness theorem.
 [GeometricMeasureTheory](../GeometricMeasureTheory/README.md) §3.3 identifies that variation on the
-line with the essential variation. HamiltonJacobiAndConservationLaws supplies the scalar theory:
+line with the essential variation.
+[HamiltonJacobiAndConservationLaws](../HamiltonJacobiAndConservationLaws/README.md) supplies the
+scalar theory:
 integral solutions (§5.1), the convex Riemann problem (§5.4), Kružkov entropy solutions (§6.1),
 the `L¹` contraction, uniqueness, the maximum principle and the decay of total variation (§6.2),
 the viscous approximation (§6.3), and existence, the time-continuous representative, qualitative
 stability in the flux and the Lipschitz bound in time for data of bounded variation (§6.4). This
 roadmap does not restate those results. Two neighbours share no statement with it:
-SymmetricHyperbolicSystems treats linear symmetric systems and Friedrichs' scheme for them by
-energy methods, and CompressibleEulerEquations treats classical solutions of the Euler equations;
+[SymmetricHyperbolicSystems](../SymmetricHyperbolicSystems/README.md) treats linear symmetric
+systems and Friedrichs' scheme for them by energy methods, and
+[CompressibleEulerEquations](../CompressibleEulerEquations/README.md) treats classical solutions of
+the Euler equations;
 the shocks and Riemann problems of Layer 8 are the weak-solution side of the same systems.
 
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry
@@ -195,7 +199,7 @@ sense of nonnegative `C¹` test functions of compact support on `[0, ∞) × ℝ
   limit is `u₀(x − t)`, and the identity of §5.1 of the supplier holds by a change of variables.
 - Negative control (consistency): the flux `F(a, b) = 2 · (f a + f b)/2 − (b − a)/(2μ)` gives
   limits of the law with flux `2f`; for Burgers' equation with Riemann data `1, 0` the limit
-  shock moves with speed `1`, not `1/2` (the Rankine–Hugoniot speed of `2f`).
+  shock moves with speed `1` (the Rankine–Hugoniot speed of `2f`), not `1/2`.
 - Negative control (conservation): the non-conservative upwind form
   `v j − μ v j (v j − v (j − 1))` of Burgers' equation converges for the same data to a jump with
   the wrong speed [LV, §12.9, p. 237], which is why the theorem is stated for conservative
@@ -457,7 +461,7 @@ with `k = v(s', x')` and `φ(s, x) = θ_{ε₀}(s − s') θ_ε(x − x')`. The 
   `u` bounded and measurable with integrable slices on `[0, T]`. Then
   `‖u(T) − v(T)‖₁ + Λ_{ε,ε₀}(u, v) ≤ ‖u(0) − v₀‖₁ + essVar v₀ · (2ε + ε₀L) + ν(u, ε₀)`
   [HR, (3.54)–(3.56), pp. 127–128, and Theorem 3.14, p. 128]. Route: the doubling of variables
-  of Kružkov's proof with `v` an exact solution, and the translation estimate
+  of Kružkov's uniqueness proof [Kr] with `v` an exact solution, and the translation estimate
   `TauCeti.lintegral_enorm_comp_add_sub_le_mul_totalVariationOn` for the error terms. The source
   states the left side with the left limit `u(T−)` and assumes `u` of bounded variation; its
   proof compares `u(T)` with `u(s)` for `s < T` only through `ν(u, ε₀)`, which contains the value
@@ -473,21 +477,45 @@ with `k = v(s', x')` and `φ(s, x) = θ_{ε₀}(s − s') θ_ε(x − x')`. The 
 
 ### 6.3 Rates
 
+- **Classical solutions are the viscous approximation.** For `f ∈ C²`, `δ > 0` and integrable
+  `u₀`, a bounded classical solution `uδ` of `∂ₜu + ∂ₓf(u) = δ∂ₓ²u` on `(0, ∞) × ℝ` (continuous,
+  with `C²` slices whose first and second derivatives are continuous in `(t, x)`) with `L¹`
+  initial trace `u₀` is the mild solution `u^δ` of HamiltonJacobiAndConservationLaws §6.3 with
+  datum `u₀` (which is bounded, as an `L¹` limit of uniformly bounded slices); in particular it
+  has that section's entropy identity and translation estimate, and
+  `essVar (uδ t) ≤ essVar u₀` for `t > 0`. Route: by the equation, `∂ₜuδ` is continuous too, so
+  `uδ` is a bounded distributional solution of `∂ₜu − δ∂ₓ²u = −∂ₓ f(u)` on `(τ, ∞) × ℝ` for
+  every `τ > 0`. Its difference from the Duhamel expression
+  `Γ_{δ(t−τ)} ⋆ uδ(τ) − ∫_τ^t ∂ₓΓ_{δ(t−s)} ⋆ f(uδ(s)) ds` (`Γ` the heat kernel) is a bounded
+  distributional solution of the heat equation with initial value `0` at `t = τ`, hence `0`
+  (test it against the backward solutions `Γ_{δ(t−s)} ⋆ χ` with `χ` a Schwartz function). Let
+  `τ → 0⁺`: `‖Γ_{δ(t−τ)} ⋆ (uδ(τ) − u₀)‖_∞ ≤ ‖Γ_{δ(t−τ)}‖_∞ ‖uδ(τ) − u₀‖₁ → 0` by the `L¹`
+  trace, and `∫ |∂ₓΓ_s| ≤ C s^{−1/2}` makes the integral over `(0, τ)` vanish. So `uδ` solves
+  the mild equation, and the supplier's uniqueness of the bounded mild solution concludes.
 - **Vanishing viscosity** (`lintegral_viscous_sub_le`): for `f ∈ C²` and `δ > 0`, a bounded
-  classical solution `uδ` of `∂ₜu + ∂ₓf(u) = δ∂ₓ²u`, continuous on `(0, ∞) × ℝ`, with `C²` slices
-  and `L¹` initial trace `u₀`, satisfies `‖uδ(T) − u(T)‖₁ ≤ 4 essVar u₀ · √(Tδ)` for `T > 0`, with
+  classical solution `uδ` of `∂ₜu + ∂ₓf(u) = δ∂ₓ²u` in the class of the previous bullet with
+  `L¹` initial trace `u₀`, satisfies `‖uδ(T) − u(T)‖₁ ≤ 4 essVar u₀ · √(Tδ)` for `T > 0`, with
   `u` the `L¹`-continuous entropy solution [HR, Example 3.16, p. 134, whose last display
-  evaluates the minimum of `(2ε + 2Tδ/ε)` as `2√(Tδ)`; the minimum is `4√(Tδ)`]. Route:
-  Kuznetsov's lemma with `u = uδ` (its value at `t = 0` replaced by `u₀`), the entropy dissipation
-  `−Λ ≤ δ ∫∫∫ |∂ₓθ_ε| |∂ₓuδ| ≤ 2Tδ essVar u₀/ε` for a profile `θ` nonincreasing on
-  `[0, ∞)`, so that `∫ |∂ₓθ_ε| ≤ 2/ε`, the decay of variation
+  evaluates the minimum of `(2ε + 2Tδ/ε)` as `2√(Tδ)`; the minimum is `4√(Tδ)`]. Route: the
+  previous bullet identifies `uδ` with the supplier's `u^δ`; then Kuznetsov's lemma with
+  `u = uδ` (its value at `t = 0` replaced by `u₀`) and `f` replaced outside `[−M, M]`,
+  `M = sup |uδ|`, by a globally Lipschitz flux (this changes neither `uδ` nor `u`, whose values lie
+  in `[−M, M]` by the maximum principles of HamiltonJacobiAndConservationLaws §§6.2–6.3), the
+  entropy dissipation `−Λ ≤ δ ∫∫∫ |∂ₓθ_ε| |∂ₓuδ| ≤ 2Tδ essVar u₀/ε` from the entropy identity,
+  for a profile `θ` nonincreasing on `[0, ∞)`, so that `∫ |∂ₓθ_ε| ≤ 2/ε`, the decay of variation
   `essVar (uδ t) ≤ essVar u₀`, `ε₀ → 0`, and `ε = √(Tδ)`.
-- **Monotone schemes** (`exists_lintegral_schemeApprox_sub_le_sqrt`): under the hypotheses of
-  4.4 with `F` `L`-Lipschitz on `[m, M]^{p+q+1}`, there is `C` with
-  `‖schemeApprox p q F μ Δx u₀ T − u(T)‖₁ ≤ C√Δx` for `0 < Δx ≤ 1` [HR, Example 3.17,
-  pp. 134–139, and (3.72), p. 139]. Route: Kuznetsov's lemma with `u` the approximation, the
-  cell entropy inequality of 3.4 to bound `−Λ` by `C(Δx/ε + Δx/ε₀)` times the variation, the
-  time modulus `ν ≤ C(ε₀ + Δx)` from 4.1, and `ε = ε₀ = √Δx`.
+- **Monotone schemes** (`exists_lintegral_schemeApprox_sub_le_sqrt`): under the hypotheses of 4.4
+  (in particular `F` locally Lipschitz) with `F` `L`-Lipschitz on `[m, M]^{p+q+1}`, there is `C`
+  with `‖schemeApprox p q F μ Δx u₀ T − u(T)‖₁ ≤ C√Δx` for `0 < Δx ≤ 1` [HR, Example 3.17,
+  pp. 134–139, and (3.72), p. 139]. Local Lipschitz continuity of `F` makes `f` locally Lipschitz,
+  so that `u` is determined by its datum (HamiltonJacobiAndConservationLaws §6.2); without it `f` is
+  arbitrary outside `[m, M]`, the entropy inequalities of a function with values outside `[m, M]`
+  can degenerate to non-measurable integrands, and the statement without it is false. Route:
+  Kuznetsov's lemma with `u` the approximation and `f` replaced outside `[m, M]` by a globally
+  Lipschitz flux (both functions take values in `[m, M]`, by 4.1 and the maximum principle of
+  HamiltonJacobiAndConservationLaws §6.2), the cell entropy inequality of 3.4 to bound `−Λ` by
+  `C(Δx/ε + Δx/ε₀)` times the variation, the time modulus `ν ≤ C(ε₀ + Δx)` from 4.1, and
+  `ε = ε₀ = √Δx`.
 
 **Checks.**
 - `f = 0` (heat equation, `u(T) = u₀`), `u₀` the indicator of `[0, 1]`, `T = 1`: the error is
@@ -509,7 +537,8 @@ with `k = v(s', x')` and `φ(s, x) = θ_{ε₀}(s − s') θ_ε(x − x')`. The 
   through the breakpoint value `0`, moving with speeds `−1` and `1`; the value `0` is not a value
   of the data, which is why the breakpoints enter the range.
 
-*Needs:* 3.4, 4.1, 4.4, 6.2; HamiltonJacobiAndConservationLaws §§6.2–6.4.
+*Needs:* 3.4, 4.1, 4.4, 6.2; HamiltonJacobiAndConservationLaws §§6.2–6.4 (§6.3 with its heat
+kernel for the first bullet).
 
 ## Layer 7: entropy-conservative and entropy-stable fluxes
 
@@ -639,12 +668,14 @@ of `f` with eigenvalue `λ_k`. The field `k` is genuinely nonlinear (`IsGenuinel
   degenerate, then for `uL ∈ U` and each `k` there are a neighbourhood `V` of `uL` and a map `Φ`,
   `C¹` in `(ε, a)` on `(−ε₀, ε₀) × V`, with `Φ(0, a) = a`, `∂_εΦ(0, a) = r_k(a)`, such that `a`
   and `Φ(ε, a)` are joined by an elementary `k`-wave with states in `U` [HR, Theorems 5.6
-  and 5.7, pp. 231–232, and Theorem 5.16, p. 253]. Route: integral curves of `r_k`
-  (`ODE_solution_unique` for uniqueness) for `ε > 0` in a genuinely nonlinear field, the Hugoniot
+  and 5.7, pp. 231–232, and Theorem 5.16, p. 253]. Route: integral curves of `r_k`, whose local
+  flow is `C¹` jointly in the initial point and the time (Tau Ceti's
+  `ODE.exists_contDiffAt_localFlow`; `ODE_solution_unique` for uniqueness), for `ε > 0` in a
+  genuinely nonlinear field, the Hugoniot
   curve of 8.3 for `ε < 0`, and both coincide in a linearly degenerate field, where every jump
   on them is a contact.
 
-*Needs:* 8.3; Mathlib `ODE_solution_unique`.
+*Needs:* 8.3; Mathlib `ODE_solution_unique`; Tau Ceti `ODE.exists_contDiffAt_localFlow`.
 
 ### 8.5 Lax's theorem
 
@@ -725,16 +756,19 @@ positive time some family `k` has `λ_k(b) ≤ σ ≤ λ_k(a)` [HR, condition (B
 ### 9.4 The standard Riemann semigroup
 
 - **Semigroup and uniqueness** (`exists_smallVariation_conservation_semigroup`): with the same
-  hypotheses there are `δ > 0`, `C`, `β > 0`, a set `D` of data containing all data of 9.3, and a
-  map `S` with `S t D ⊆ D`, `S 0 v = v` and `S(s + t) = S s ∘ S t` almost everywhere,
-  `∫⁻ |S t v − S t w| ≤ C ∫⁻ |v − w|` for `v, w ∈ D`, whose trajectories are weak solutions with
-  values in `U`, Lax's condition at jumps and bounded variation along `β`-Lipschitz curves, and
-  such that every weak solution with these two properties and values in `D` at positive times is
-  the trajectory of `S` for almost every `t` [HR, Theorem 7.8, p. 344, and Theorem 7.20, p. 365;
-  Br]. Route: the Bressan–Liu–Yang functional, equivalent to the `L¹`
-  distance and almost decreasing along front-tracking approximations, gives the Lipschitz bound
-  and the convergence of 9.2; uniqueness by comparing an arbitrary solution with the semigroup
-  along the error formula `‖u(t) − S t v‖ ≤ C ∫₀^t liminf_h ‖u(s + h) − S h u(s)‖/h ds`.
+  hypotheses there are `δ > 0`, `C`, `β > 0`, a set `D` of data of variation at most `C` containing
+  all data of 9.3, and a map `S` with `S t D ⊆ D`, `S 0 v = v` and `S(s + t) = S s ∘ S t` almost
+  everywhere, `∫⁻ |S t v − S t w| ≤ C ∫⁻ |v − w|` for `v, w ∈ D`, whose trajectories are weak
+  solutions with values in `U`, Lax's condition at jumps and bounded variation along `β`-Lipschitz
+  curves, and such that every weak solution with these two properties and values in `D` at positive
+  times is the trajectory of `S` for almost every `t` [HR, Theorem 7.8, p. 344, and Theorem 7.20,
+  p. 365; Br]. Route: the Bressan–Liu–Yang functional, equivalent to the `L¹` distance and almost
+  decreasing along front-tracking approximations, gives the Lipschitz bound and the convergence of
+  9.2; uniqueness by comparing an arbitrary solution with the semigroup along the error formula
+  `‖u(t) − S t v‖ ≤ C ∫₀^t liminf_h ‖u(s + h) − S h u(s)‖/h ds`. The error formula needs `t ↦ u(t)`
+  continuous in `L¹`; for a weak solution with values in `D` at positive times, the variation bound
+  on `D` and 9.1 make it Lipschitz in `L¹`, as in [HR, Theorem 7.10, p. 345], where `D` is the `L¹`
+  closure of piecewise constant data with small Glimm functional [HR, (7.94), p. 344].
 
 **Checks.**
 - For a linear system `f(u) = Au` with distinct eigenvalues and eigenvector matrix `R` the
@@ -746,7 +780,7 @@ positive time some family `k` has `λ_k(b) ≤ σ ≤ λ_k(a)` [HR, condition (B
   `1/2` is a weak solution of bounded variation that violates Lax's condition and differs from
   the rarefaction given by `S`; uniqueness fails without the condition.
 
-*Needs:* 9.2–9.3; HamiltonJacobiAndConservationLaws §6.4 (for the scalar Check).
+*Needs:* 9.1–9.3; HamiltonJacobiAndConservationLaws §6.4 (for the scalar Check).
 
 ## Downstream consumers
 
@@ -822,6 +856,9 @@ Left to other roadmaps or outside the family:
   `L¹_loc` of sequences bounded in `L¹_loc` with bounded variation.
 - `TauCeti.Real.ofReal_sum_abs_sub_le_totalVariationOn`: the variation along Lebesgue points is at
   most the total variation.
+- `ODE.exists_contDiffAt_localFlow` (`TauCeti/Analysis/ODE/InitialCondition.lean`): the local flow
+  of a `C^{n+1}` vector field, `C^{n+1}` jointly in the initial point and the time; for the wave
+  curves of 8.4.
 
 ### From GeometricMeasureTheory
 
@@ -837,8 +874,10 @@ Left to other roadmaps or outside the family:
 - §6.1: `IsEntropySolution`, copied verbatim.
 - §6.2: uniqueness and the `L¹` contraction of entropy solutions, for almost every `t`; the
   maximum principle; the decay of `totalVariationOn volume ⊤ (u t)`.
-- §6.3: the `L¹` contraction and entropy identity of the viscous approximation, in the route of
-  §6.3 here.
+- §6.3: existence and uniqueness of the bounded mild solution `u^ε` of the viscous equation, its
+  regularity, maximum principle, entropy identity and translation estimate, with the heat kernel
+  `Γ` and `∫ |∇Γ_s| ≤ C s^{−1/2}`; in the identification of classical solutions and the route of
+  the viscous rate in §6.3 here.
 - §6.4: existence of the entropy solution for locally Lipschitz flux and bounded data, the
   representative continuous into `L¹_loc`, qualitative stability in the flux, and
   `‖u(t) − u(s)‖₁ ≤ N · TV(u₀) · |t − s|`.

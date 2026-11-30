@@ -5,6 +5,7 @@ public import TauCeti.Analysis.BoundedVariation.TotalVariation
 public import TauCeti.Analysis.BoundedVariation.Translation
 public import TauCeti.Analysis.BoundedVariation.Compactness
 public import TauCeti.Analysis.BoundedVariation.Real
+public import TauCeti.Analysis.ODE.InitialCondition
 
 /-!
 # Finite volume schemes and hyperbolic systems: suggested target signatures
@@ -529,12 +530,14 @@ theorem kuznetsovForm_nonneg {f : ℝ → ℝ} (hf : Continuous f) {θ : ℝ →
   sorry
 
 /-- 6.3 **The viscous rate.** A bounded classical solution `uδ` of `∂ₜu + ∂ₓf(u) = δ ∂ₓ²u`, with
-`C²` space slices and `L¹` initial trace `u₀`, is within `4 TV(u₀) √(T δ)` of the entropy
-solution at time `T`. -/
+`C²` space slices whose first and second derivatives are continuous in `(t, x)` and with `L¹`
+initial trace `u₀`, is within `4 TV(u₀) √(T δ)` of the entropy solution at time `T`. -/
 theorem lintegral_viscous_sub_le {f : ℝ → ℝ} (hf : ContDiff ℝ 2 f) {δ : ℝ} (hδ : 0 < δ)
     {u₀ : ℝ → ℝ} (hu₀ : Integrable u₀ volume)
     {uδ u : ℝ → ℝ → ℝ} (hc : ContinuousOn (Function.uncurry uδ) (Ioi 0 ×ˢ univ))
     (hb : ∃ C, ∀ t > 0, ∀ x, |uδ t x| ≤ C) (hx : ∀ t > 0, ContDiff ℝ 2 (uδ t))
+    (hdx : ContinuousOn (fun p : ℝ × ℝ => deriv (uδ p.1) p.2) (Ioi 0 ×ˢ univ))
+    (hdxx : ContinuousOn (fun p : ℝ × ℝ => iteratedDeriv 2 (uδ p.1) p.2) (Ioi 0 ×ˢ univ))
     (heq : ∀ t > 0, ∀ x, HasDerivAt (fun s => uδ s x)
       (δ * iteratedDeriv 2 (uδ t) x - deriv f (uδ t x) * deriv (uδ t) x) t)
     (h0 : Tendsto (fun t => ∫⁻ x, ‖uδ t x - u₀ x‖ₑ) (𝓝[>] 0) (𝓝 0))
@@ -543,11 +546,11 @@ theorem lintegral_viscous_sub_le {f : ℝ → ℝ} (hf : ContDiff ℝ 2 f) {δ :
     ∫⁻ x, ‖uδ T x - u T x‖ₑ ≤ 4 * essVar u₀ * ENNReal.ofReal (Real.sqrt (T * δ)) := by
   sorry
 
-/-- 6.3 **The rate `√Δx` for monotone schemes.** Under the hypotheses of `tendsto_schemeApprox`,
-with an `L`-Lipschitz flux `F` on `[m, M]`, there is `C` with
+/-- 6.3 **The rate `√Δx` for monotone schemes.** Under the hypotheses of `tendsto_schemeApprox`
+(in particular `F` locally Lipschitz), with an `L`-Lipschitz flux `F` on `[m, M]`, there is `C` with
 `‖schemeApprox Δx T - u T‖₁ ≤ C √Δx` for `0 < Δx ≤ 1`. -/
 theorem exists_lintegral_schemeApprox_sub_le_sqrt {p q : ℕ} {F : (Fin (p + q + 1) → ℝ) → ℝ}
-    {f : ℝ → ℝ} {μ : ℝ} {m M : ℝ} {L : ℝ≥0}
+    {f : ℝ → ℝ} {μ : ℝ} {m M : ℝ} {L : ℝ≥0} (hFl : LocallyLipschitz F)
     (hF : LipschitzOnWith L F (Set.pi univ fun _ => Icc m M)) (hcons : IsConsistentFlux F f)
     (hμ : 0 < μ) (hmono : IsMonotoneOn (conservativeUpdate p q F μ) (Icc m M))
     {u₀ : ℝ → ℝ} (hu₀ : Integrable u₀ volume) (hu₀m : ∀ᵐ x, u₀ x ∈ Icc m M)
@@ -887,11 +890,12 @@ theorem exists_isWeakConservationLaw_smallTV (hhyp : IsStrictlyHyperbolicOn f U 
         SatisfiesLaxAtJumps lam u ∧ HasBVAlongCurves u β := by
   sorry
 
-/-- 9.4 **The standard Riemann semigroup.** Near `ū ∈ U` there are a domain `D` containing all
-data of small variation near `ū` and a semigroup `S` on `D` that is `L¹`-Lipschitz in the data
-with a constant independent of time, whose trajectories are weak solutions with Lax's condition
-at jumps and bounded variation along curves, and every weak solution with these properties and
-with values in `D` at positive times is the trajectory of `S`. -/
+/-- 9.4 **The standard Riemann semigroup.** Near `ū ∈ U` there are a domain `D` of data of
+variation at most `C` containing all data of small variation near `ū` and a semigroup `S` on `D`
+that is `L¹`-Lipschitz in the data with a constant independent of time, whose trajectories are
+weak solutions with Lax's condition at jumps and bounded variation along curves, and every weak
+solution with these properties and with values in `D` at positive times is the trajectory of
+`S`. -/
 theorem exists_smallVariation_conservation_semigroup (hhyp : IsStrictlyHyperbolicOn f U lam r)
     (hfield : ∀ k, IsGenuinelyNonlinearOn lam r k U ∨ IsLinearlyDegenerateOn lam r k U)
     {ū : Fin m → ℝ} (hū : ū ∈ U) :
@@ -899,6 +903,7 @@ theorem exists_smallVariation_conservation_semigroup (hhyp : IsStrictlyHyperboli
       (S : ℝ → (ℝ → Fin m → ℝ) → ℝ → Fin m → ℝ),
       (∀ u₀ : ℝ → Fin m → ℝ, Measurable u₀ → Integrable (fun x => u₀ x - ū) volume →
         (∀ x, ‖u₀ x - ū‖ < δ) → eVariationOn u₀ univ < ENNReal.ofReal δ → u₀ ∈ D) ∧
+      (∀ v ∈ D, eVariationOn v univ ≤ ENNReal.ofReal C) ∧
       (∀ v ∈ D, ∀ t ≥ 0, S t v ∈ D) ∧ (∀ v ∈ D, S 0 v =ᵐ[volume] v) ∧
       (∀ v ∈ D, ∀ s ≥ 0, ∀ t ≥ 0, S (s + t) v =ᵐ[volume] S s (S t v)) ∧
       (∀ v ∈ D, ∀ w ∈ D, ∀ t ≥ 0,
@@ -922,6 +927,7 @@ end Systems
 #check @HasStrictFDerivAt.implicitFunction
 #check @LipschitzOnWith.comp_eVariationOn_le
 #check @ODE_solution_unique
+#check @ODE.exists_contDiffAt_localFlow
 #check @TauCeti.lintegral_enorm_comp_add_sub_le_mul_totalVariationOn
 #check @TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_totalVariationOn_le
 #check @TauCeti.Real.ofReal_sum_abs_sub_le_totalVariationOn
