@@ -361,8 +361,8 @@ Fix a reference configuration `a`. For `B ⊆ S` write `x^B` for the configurati
   the other fourteen is not a Markov random field: relative to `a = 0`,
   `V_{{1,3}}(1, 0, 1, 0) = log 2 ≠ 0` for the non-adjacent pair `{1, 3}`.
 - Negative control: on two non-adjacent binary sites a positive law is a Markov random field iff
-  `V_{12} = 0`, iff it is a product law; the law of 2.1's Check, with `V_{12}(1,1) = −2.288`, is
-  not.
+  `V_{12} = 0`, iff it is a product law; the law of 2.1's Check, with
+  `V_{12}(1,1) = log (2/3)`, is not.
 - For the auto-logistic weight of 3.2 with `β_{ij} = 0` off the edges, the factors are
   `ψ_{{i}} = exp (α_i x_i)` and `ψ_{{i,j}} = exp (β_{ij} x_i x_j)`.
 
@@ -745,7 +745,7 @@ measure on the configurations.
 
 ## Downstream consumers
 
-No roadmap on main or among the open pull requests consumes this one. Its natural consumers are
+No other roadmap consumes this one. Its natural consumers are
 two bodies of mathematics outside it:
 - the theory of Gaussian Markov random fields (precision matrices, improper and intrinsic
   models, stationary autoregressions on `ℤ^d`), whose finite-dimensional starting point is the
@@ -915,6 +915,26 @@ mass functions. lean-MSSS defines the canonical potential of 2.1 but states none
 properties as a public theorem; the auto-Poisson results, Layer 4, the Gaussian
 pseudolikelihood of 5.2 and the Gibbs sampler of Layer 6 are not in lean-MSSS. The map is not
 prescriptive.
+
+Two further repositories, both Apache-2.0 and pinned to Lean 4.34.1 and their own Mathlib
+revision, prove related material without `sorry`, in a different setting:
+- [GibbsMeasure](https://github.com/or4nge19/GibbsMeasure) (commit 5700da9), a formalization of
+  Georgii's *Gibbs Measures and Phase Transitions*, proves in
+  `GibbsMeasure/Potential/GibbsRepresentation.lean` the Möbius representation of a positive
+  specification by a vacuum potential and its uniqueness (Georgii (2.30), (2.35)(a);
+  gasPotential_eq_neg_mobius, exists_unique_isGasPotential_sigmaFinitePremodifierNorm_eq,
+  eq_of_isGasPotential_of_sigmaFinitePremodifierNorm_eq) and the vanishing of that potential off
+  the cliques of a Markov specification (Georgii (2.32); gasPotential_eq_zero_of_not_isClique).
+  These are 2.1 and the direction "Markov ⇒ clique factorization" of 2.2, for specifications on
+  an infinite set of sites rather than for a finite density; Brook's lemma, the converse
+  direction, Layers 3–5 and the single-site Gibbs sampler are not there.
+- [MCMC](https://github.com/or4nge19/MCMC) (commit 581afc0) proves in
+  `MCMC/ToMathlib/Probability/Kernel/Doeblin.lean` Doeblin's bound for Markov kernels on a
+  measurable space under an `m`-step minorization `α ν ≤ P^m(x, ·)`, with existence and
+  uniqueness of the invariant law (abs_measureReal_comp_pow_sub_le_of_forall_smul_le_pow,
+  existsUnique_invariant_of_forall_smul_le_pow); Doeblin's bound of 6.4 is its case `ν = π` on
+  a finite type, in total variation. Its two-block Gibbs sampler (`MCMC/Finite/Gibbs.lean`) is
+  not the single-site sampler of Layer 6 and is stated there with `sorry`.
 
 ## References
 
