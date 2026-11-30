@@ -60,8 +60,8 @@ cost decomposition and the separation theorem; Layer 3 the stationary problem.
   `M(k) = Rc(k) + B(k)ᵀ P(k+1) B(k)`; the gain is `K(k) = lqrGain (A k) (B k) (Rc k) P(k+1)`, which
   is `−M(k)⁻¹ B(k)ᵀ P(k+1) A(k)`, so feedback `u = K x` gives the closed loop `A + B K`.
 - **Duality.** The control recursion is the filter recursion run backwards in time for the
-  transposed data: by the two definitions, `P(N − j)` is the predicted covariance at time `j` of
-  the model with transition `A(N−1−j)ᵀ`, observation matrix `B(N−1−j)ᵀ`, noise covariances
+  transposed data: by the two definitions, for `j ≤ N`, `P(N − j)` is the predicted covariance at
+  time `j` of the model with transition `A(N−1−j)ᵀ`, observation matrix `B(N−1−j)ᵀ`, noise covariances
   `Qc(N−1−j)` and `Rc(N−1−j)` and initial covariance `S`. With constant coefficients the control
   Riccati map of `(A, B, Qc, Rc)` is `riccatiMap Aᵀ Bᵀ Qc Rc`, as in LinearQuadraticControl.
 - **Policies.** A policy `π` gives, for each `k`, a map `π k` from windows
@@ -354,8 +354,8 @@ the law of the window).
   exactly and `u(0) = −y(0)/2` costs `1/2`.
 - Positive semidefiniteness of `Qc` cannot be dropped: with `B = 0`, `A = C = 1`, `Qc = −1`,
   `Rc = 1`, `S = 2`, `N = 1`, `m₀ = 0`, `P₀ = Q = R = 1`, the optimal value is `3`, the mean of the
-  pathwise cost `−x(0)² + 2 (x(0) + w(0))²` of every policy; since that cost is negative with
-  positive probability, its truncation by `ENNReal.ofReal` has a lower integral larger than `3`.
+  pathwise cost `−x(0)² + 2 (x(0) + w(0))²` of the zero policy `u(0) = 0`; since that cost is
+  negative with positive probability, its truncation by `ENNReal.ofReal` has a lower integral larger than `3`.
   The same holds for `S`, with `Qc = 1`, `S = −1/2`: the optimal value is `0` and the cost
   `x(0)² − (x(0) + w(0))²/2` is positive with positive probability.
 - Measurability of the policy is needed: take one-dimensional spaces, `N = 1`, `A = 0`,
@@ -694,12 +694,10 @@ Nothing from Tau Ceti is used.
 ## References
 
 - Jerome Le Ny, lecture notes for the course *Dynamic programming and stochastic control*,
-  Polytechnique Montréal, fall 2009, chapter 5, section 5.2, "Linear Quadratic Problems",
-  pp. 55–64; posted on the author's teaching page. It follows Bertsekas, *Dynamic Programming and
-  Optimal Control*, Vol. I, which is cited through these notes. Its input weights are
-  positive definite and its state weights positive semidefinite.
+  University of Pennsylvania, fall 2009, chapter 5, section 5.2, "Linear Quadratic Problems",
+  pp. 55–64; posted on the author's teaching page at Polytechnique Montréal. It follows
+  Bertsekas, *Dynamic Programming and Optimal Control*, Vol. I, which is cited through these
+  notes. Its input weights are positive definite and its state weights positive semidefinite.
 - Eduardo D. Sontag, *Mathematical Control Theory: Deterministic Finite Dimensional Systems*,
   second edition, Texts in Applied Mathematics 6, Springer, 1998; the PDF posted on the author's
   web site, with the printed page numbers. Section 7.2, Theorem 32 and its proof, pp. 324–325.
-- Brian D. O. Anderson and John B. Moore, *Optimal Filtering*, Prentice-Hall, 1979, as cited in
-  KalmanFiltering.
