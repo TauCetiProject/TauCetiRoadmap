@@ -30,21 +30,21 @@ forward orbit are related; a set is *ordered* when any two of its points are rel
 - *The Poincaré–Bendixson theorem for cones of rank 2* (Sánchez; Feng–Wang–Wu). Let `C` be a
   closed set, symmetric under negation, in a real normed space, that meets some closed
   subspace of codimension 2 only at the origin; such a set has rank at most 2. Let a continuous
-  semiflow on a phase space mapped into that space be strongly monotone with respect to `C`,
-  and let `x` be a
-  pseudo-ordered point whose forward orbit lies in a compact set and on whose ω-limit set the
+  semiflow on a phase space mapped continuously into that space be strongly monotone with
+  respect to `C`, and let `x` be a pseudo-ordered point whose forward orbit lies in a compact
+  set and has a closure on which the map is injective, and on whose ω-limit set the
   semiflow extends to a flow, without equilibria. If every point of the ω-limit set has a
   transversal for the projection of the ω-limit set to the plane along that subspace, in the
   sense of PoincareBendixson, then the ω-limit set is a periodic orbit. This is Theorem C of
-  Feng–Wang–Wu under the hypothesis on transversals; that hypothesis holds when the orbits in
-  the ω-limit set are differentiable with a velocity that depends continuously on the point and
-  never vanishes there.
+  Feng–Wang–Wu under the hypothesis on transversals; when `C` is moreover conic, that
+  hypothesis holds as soon as the orbits in the ω-limit set are differentiable with a velocity
+  that depends continuously on the point and never vanishes there.
 - *Vector fields.* In finite dimension, for a locally Lipschitz vector field that is strongly
-  monotone with respect to such a `C`: if a solution on `[0, ∞)` stays in a compact set, is
-  pseudo-ordered, and has no equilibrium in its ω-limit set, then that ω-limit set is a periodic
-  orbit. In Sánchez's form: if `C` is closed, conic and symmetric, the closure of its
-  complement contains a subspace of codimension 2 that lies in its interior apart from the
-  origin, `F` is continuously differentiable and `C`-cooperative, and a solution with nonempty
+  monotone with respect to such a `C`, moreover conic: if a solution on `[0, ∞)` stays in a
+  compact set, is pseudo-ordered, and has no equilibrium in its ω-limit set, then that ω-limit
+  set is a periodic orbit. In Sánchez's form: if `C` is closed, conic and symmetric, the
+  closure of its complement contains a subspace of codimension 2 that lies in its interior
+  apart from the origin, `F` is continuously differentiable and `C`-cooperative, and a solution with nonempty
   compact ω-limit set free of equilibria has its velocity in `C` at some time, then that ω-limit
   set is a periodic orbit.
 - *Quadratic cones* (R. A. Smith; Sánchez; Feng–Wang–Wu). If `Q` is a quadratic form on a
@@ -159,16 +159,15 @@ used as they are: the predicate `MulAction.IsInvariantBlock 𝕜 s`, from the th
 group action but defined for any type acting on `M`, and the bundled `SubMulAction 𝕜 M`, which
 has no closures, interiors or complements. Symmetry is the hypothesis `∀ x ∈ s, −x ∈ s`. Prove:
 
-- *Relations.* The carriers of a `ConvexCone`, a `PointedCone` and a `Submodule` are conic
-  (`ConvexCone.isConic` and its companions). Over a linearly ordered field, a convex conic set
-  is the carrier of a `ConvexCone` (`IsConic.toConvexCone`).
+- *Relations.* The carriers of a `ConvexCone`, a `PointedCone` and a `Submodule` are conic.
+  Over a linearly ordered field, a convex conic set is the carrier of a `ConvexCone`.
 - *All scalars.* Over a linearly ordered field,
   `MulAction.IsInvariantBlock 𝕜 s ↔ IsConic 𝕜 s ∧ (∀ x ∈ s, −x ∈ s) ∧ (s.Nonempty → 0 ∈ s)`
   (`isInvariantBlock_iff_isConic`), and `MulAction.IsInvariantBlock 𝕜 s` if and only if `s` is
   the carrier of a `SubMulAction 𝕜 M`, over any scalars. A nonempty convex set with
   `MulAction.IsInvariantBlock 𝕜 s` is the carrier of a `Submodule`.
-- *Membership.* Over a linearly ordered field: `IsConic.smul_mem_iff` (`c • x ∈ s ↔ x ∈ s` for
-  `0 < c`); for a symmetric conic set the same for `c ≠ 0`, and `−x ∈ s ↔ x ∈ s`.
+- *Membership.* Over a linearly ordered field: for a conic set, `c • x ∈ s ↔ x ∈ s` for
+  `0 < c`; for a symmetric conic set the same for `c ≠ 0`, and `−x ∈ s ↔ x ∈ s`.
 - *Set operations.* `Set.univ`, `∅` and `{0}` are conic and symmetric. Conicity is preserved by
   arbitrary unions and intersections, by pointwise negation and pointwise sums, by products
   `s ×ˢ t`, by `insert 0`, and by images and preimages under linear maps; so is symmetry. Over a
@@ -186,22 +185,16 @@ has no closures, interiors or complements. Symmetry is the hypothesis `∀ x ∈
   linearly ordered field, `{x | Q x ≤ 0}`, `{x | 0 ≤ Q x}` and `{x | Q x = 0}` are conic and
   symmetric and contain `0`, because `Q (c • x) = c * c * Q x`.
 - *The relation.* If `C` contains `0` and is symmetric, the relation `u ∼ v` is reflexive and
-  symmetric and invariant under translation; if `C` is conic and symmetric and contains `0` it
-  is invariant under multiplication by scalars. `IsOrderedWrt C S` is `S − S ⊆ C` for the
-  pointwise difference, and it is monotone in `C` and antitone in `S`.
+  symmetric and invariant under translation; over a linearly ordered field, if `C` is conic and
+  symmetric and contains `0` it is invariant under multiplication by scalars.
+  `IsOrderedWrt C S` is `S − S ⊆ C` for the pointwise difference, and it is monotone in `C`
+  and antitone in `S`.
 
-Tau Ceti's main branch states conicity by hand, as the hypothesis
-`∀ t : ℝ, 0 < t → ∀ ξ ∈ Γ, t • ξ ∈ Γ`, to which `IsConic ℝ Γ` unfolds. The following are
-restated with `IsConic ℝ`, as part of this subsection: the lemmas `TauCeti.forall_smul_mem_neg`,
-`TauCeti.forall_smul_mem_compl`, `TauCeti.forall_smul_mem_add`,
-`TauCeti.forall_smul_mem_insert_zero`, `TauCeti.forall_smul_mem_singleton_zero` and
-`IsClosed.zero_mem_of_smul_mem` of `TauCeti/Analysis/Normed/Module/Cone.lean`, which are the
-statements on negation, complements, sums, `insert 0`, `{0}` and `0 ∈ s` above and become the
-corresponding `IsConic` lemmas; the field `smul_mem` of `TauCeti.IsAdmissibleCone`
-(`TauCeti/Analysis/PDE/FullyNonlinear/AdmissiblePair.lean`); and the conicity hypotheses of
-`TauCeti/Analysis/Normed/Module/OppositeCones.lean` and of
-`TauCeti/Analysis/Distribution/WaveFrontSet/Basic.lean`. These declarations are in Tau Ceti
-but not at the revision this repository pins.
+Conicity written out by hand, as the hypothesis `∀ t : ℝ, 0 < t → ∀ ξ ∈ Γ, t • ξ ∈ Γ`, is what
+`IsConic ℝ Γ` unfolds to. Statements of the library that carry such a hypothesis, or such a
+field of a structure, are restated with `IsConic ℝ`, as part of this subsection; lemmas on
+negation, complements, sums, `insert 0`, `{0}` and `0 ∈ s` stated in that form become the
+corresponding `IsConic` lemmas above.
 
 **Checks.**
 - The closed upper half plane of `ℝ²` is conic and not symmetric. The union of the two
@@ -235,8 +228,8 @@ The family is bounded by `Module.rank 𝕜 M`, so the supremum is a least upper 
   rank at most `c`; `subspaceRank 𝕜 s ≤ Module.rank 𝕜 M`; monotonicity in `s`.
 - `subspaceRank 𝕜 (W : Set M) = Module.rank 𝕜 W` for a submodule `W`; in particular
   `subspaceRank 𝕜 Set.univ = Module.rank 𝕜 M` and `subspaceRank 𝕜 {0} = 0`. If `0 ∉ s` then
-  `subspaceRank 𝕜 s = 0`. If `s` is conic and symmetric and `0 ∈ s`, then
-  `subspaceRank 𝕜 s = 0 ↔ s ⊆ {0}`.
+  `subspaceRank 𝕜 s = 0`. Over a linearly ordered field, if `s` is conic and symmetric and
+  `0 ∈ s`, then `subspaceRank 𝕜 s = 0 ↔ s ⊆ {0}`.
 - *Attainment.* If `subspaceRank 𝕜 s = k` for a natural number `k` and `0 ∈ s`, there is a
   submodule `W ⊆ s` with `Module.finrank 𝕜 W = k` (a supremum of natural numbers bounded by
   `k` and equal to `k` is attained; for `k = 0` take `W = ⊥`).
@@ -331,9 +324,9 @@ Prove:
   complemented of rank `k`; this holds whenever `C` is the closure of an open set, for instance
   for the quadratic cones of 1.4 with `k ≥ 1`, for `K ∪ −K` with `K` of nonempty interior, and
   for the complementary cone of any closed set. Without any hypothesis on the complementary
-  cone, every conic symmetric set `C ≠ E` is complemented of rank `n − 1`
-  (`IsConic.isComplementedOfRank_of_ne_univ`): the line through any `v ∉ C` meets `C` at most at
-  the origin.
+  cone, every conic symmetric set `C ≠ E` that contains `0` is complemented of rank `n − 1`
+  (`IsConic.isComplementedOfRank_of_ne_univ`): a vector `v ∉ C` is not `0`, and the line through
+  it meets `C` only at the origin.
 
 **Checks.**
 - In `ℝ³`, `C = {x² + y² ≥ z²}` is 2-solid (`W` the plane `z = 0`) and complemented of rank 2
@@ -355,6 +348,10 @@ Prove:
   plane `x₁ = x₂ = 0`.
 - Complementedness of rank `k` does not determine the rank: `{0}` is complemented of rank `k`
   for every `k ≤ finrank ℝ E`, and has rank `0`.
+- The hypothesis `0 ∈ C` of the statement on rank `n − 1` is needed. In a space of dimension
+  `n ≥ 1` the set `E \ {0}` is conic and symmetric and is not `E`, but every subspace `H ≠ ⊥`
+  has nonzero points, all of which lie in it; so it is complemented of rank `k` only for
+  `k = n`.
 - In `ℝ³`, the `z`-axis is complemented of rank 1 by the plane `z = 0`. The set
   `{x² + y² ≥ z²}` is not complemented by any line through a nonzero point of it, for instance
   the `x`-axis: complementedness depends on `H`, and the definition asks only that some `H`
@@ -433,10 +430,9 @@ Prove:
 
 - A strongly monotone semiflow is monotone (`IsStronglyMonotoneWrt.isMonotoneWrt`), for every
   set `C`: for `x = y` the hypothesis `x ∼ y` already says `0 ∈ C`.
-- Strong monotonicity pulls back along an injective map that intertwines the time maps
-  (`IsStronglyMonotoneWrt.comp_semiconj`): if `f : Y → X` is injective and
-  `f (ψ t y) = φ t (f y)`, then `ψ` is strongly monotone through `e ∘ f`. Injectivity is
-  needed, as a constant map onto a fixed point shows.
+- Strong monotonicity pulls back along an injective map that intertwines the time maps: if
+  `f : Y → X` is injective and `f (ψ t y) = φ t (f y)`, then `ψ` is strongly monotone through
+  `e ∘ f`. Injectivity is needed, as a constant map onto a fixed point shows.
 - *Passing to the closure of the interior.* If `C` is closed and `φ` is strongly monotone with
   respect to `C`, then `φ` is strongly monotone with respect to `closure (interior C)`
   (`IsStronglyMonotoneWrt.closure_interior`): that set is contained in `C`, and its interior
@@ -488,8 +484,11 @@ A point that is not pseudo-ordered has an unordered forward orbit. Prove:
   neighbourhoods `U`, `V` and `T` with `φ T '' U ∼ φ T '' V`; the orbit of `x` visits both, at
   times `t₁ ≠ t₂`, so `φ (t₁ + T) x ∼ φ (t₂ + T) x`. If these two points are distinct, `x` is
   pseudo-ordered. If they are equal, the orbit of `x` is eventually periodic, so `ω(x)` is
-  contained in the forward orbit, which is unordered. The statement needs no precompactness,
-  `0 ∈ C` is not assumed, and the proof uses of `C` only that it is closed and symmetric.
+  contained in the forward orbit, which is unordered. The statement needs no precompactness and
+  no hypothesis on `C`, not even the standing ones: the neighbourhoods of 2.1 (Remark 3.2) exist
+  for every set `C`, since for distinct related `p`, `q` the difference `e (φ τ p) − e (φ τ q)`
+  lies in the open set `interior C` and monotonicity carries the relation to later times, and a
+  pseudo-ordered point asks for two related points in either order.
 
 **Checks.**
 - For the linear flow `(e^t x, e^t y, e^(−t) z)` and `C = {x² + y² ≥ z²}`: a point with
@@ -879,8 +878,7 @@ not fixed, so under (T) the flow `ψ` has no fixed point.
 Prove (Feng–Wang–Wu, Theorem C, stated there without (T); see Scope):
 
 - There is `p : ↥Ω` with `0 < Flow.minimalPeriod ψ p` and `Flow.orbit ψ p = Set.univ`: the
-  ω-limit set of `x` is a single periodic orbit. Moreover `Ω` is strongly ordered
-  (`IsStronglyMonotoneWrt.exists_minimalPeriod_pos_orbit_eq_univ_of_hasTransversal`).
+  ω-limit set of `x` is a single periodic orbit. Moreover `Ω` is strongly ordered.
 - The same conclusions hold when `H` is only assumed to meet `closure (interior C)` at most at
   `0`; in finite dimension `n` such an `H` exists exactly when the complementary cone
   `closure Cᶜ` is `(n − 2)`-solid (1.3). Route: by 2.1 and 2.2 the semiflow is strongly monotone
@@ -1078,17 +1076,17 @@ for cones of rank 2.
 It takes from PoincareBendixson everything planar and all general topological dynamics, and
 repeats none of it.
 
-The restatement with `IsConic ℝ` of the conicity hypotheses and lemmas that Tau Ceti states by
-hand is a target of 1.1, which lists them.
+The restatement with `IsConic ℝ` of conicity hypotheses and lemmas that the library writes out
+by hand is a target of 1.1.
 
 Generality. The theorems of Layer 3 are stated for continuous semiflows on a Hausdorff space
 mapped continuously into a topological additive group, which contains the semiflows on subsets
 of Banach spaces of Feng–Wang–Wu, since their proofs use only the topology of the phase space
 and the closedness and symmetry of `C`. The theorem of 5.1 is stated for continuous semiflows on
-a space mapped into any real normed space, under hypothesis (T); 5.2 gives it under (D), and
-5.3 for locally Lipschitz vector fields in finite dimension, where (D) holds. This covers the
-locally Lipschitz fields on subsets of `ℝⁿ` of Feng–Wang–Wu, §6, and Sánchez's theorem for
-cooperative `C¹` fields on `ℝⁿ` (5.4) under his hypotheses.
+a space mapped into any real normed space, under hypothesis (T); 5.2 gives it under (D) for
+conic `C`, and 5.3 for locally Lipschitz vector fields in finite dimension, where (D) holds.
+This covers the locally Lipschitz fields on subsets of `ℝⁿ` of Feng–Wang–Wu, §6, and Sánchez's
+theorem for cooperative `C¹` fields on `ℝⁿ` (5.4) under his hypotheses.
 
 Theorem C of Feng–Wang–Wu. They state the theorem of 5.1 for a continuous semiflow on a Banach
 space with no hypothesis such as (T) or (D). Their proof takes the ordered limit set, by the
@@ -1106,12 +1104,10 @@ applies here is `Ω` with the flow `ψ`, since the orbit closure of `x` carries 
 the ω-limit set of every point of `Ω` is a periodic orbit, which is the conclusion of
 PoincareBendixson 6.1 for the points of `Ω`. It does not give Theorem C: that `Ω` itself is
 one periodic orbit needs in addition the step for chain transitive sets
-(PoincareBendixson 6.3) followed by step 4 of 5.1. They write (p. 10):
-"Transversals do exist for continuous (but not necessarily smooth) flows in R² [7, section
-VII.2]. However, our flow is defined on the closed invariant subset π cl(γ(w)) ⊂ R². This set
-may well have empty interior which prevents us from finding a section as defined below, and
-that is also a curve (i.e. a so-called transversal). Roughly speaking, we overcome this
-difficulty by adapting the usual Jordan curve arguments to a slightly "less local" version."
+(PoincareBendixson 6.3) followed by step 4 of 5.1. On p. 10 they note that continuous flows on
+the whole plane have transversals, while their flow lives only on a closed invariant planar set
+that may have empty interior, so that a section which is also a curve need not exist there;
+their proof replaces the transversal by Jordan curve arguments that are less local.
 Their proof is not reproduced here: it builds Jordan curves from orbit arcs and straight
 segments joining local orbit arcs and is written with reference to figures, and two steps
 that a formal route needs are not written out there, namely that the orbit arc between two

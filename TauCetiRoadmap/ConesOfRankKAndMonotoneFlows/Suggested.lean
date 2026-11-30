@@ -20,17 +20,15 @@ each theorem assumes the ones it uses. Invariance under all scalars is Mathlib's
 the relation `x ∼ y` of the README is `e x - e y ∈ C` and `x ≈ y` is `e x - e y ∈ interior C`;
 no notation is introduced. A semiflow is `Flow (AddSubmonoid.nonneg ℝ) X`.
 
-Not stated here: the API lists of README 1.1 and 1.2 beyond a few representative lemmas; the
-topological form of the reduction to dimension `k` of README 4.3; and the theorem of README 5.1,
-whose hypothesis (T) is stated with `HasTransversal`, a target of PoincareBendixson 5.1 that
-does not exist at the pins; no stand-in for it is declared. That theorem is stated here, with
-`∀ p, HasTransversal ψ (H.mkQL ∘ e ∘ Subtype.val) p`, by importing
-`TauCetiRoadmap.PoincareBendixson.Suggested`, where `HasTransversal` is declared, as soon as
-that module is present alongside this one. Its consequence under hypothesis (D), README 5.2,
-is stated. The Tau Ceti declarations that README 1.1 asks to restate with `IsConic` are not
-at the pinned revision and are not imported.
-Sánchez's cooperativity
-(README 4.2) is defined with `intervalIntegral` for the averaged derivative.
+Of Layer 1 the file states the definitions and a selection of the lemmas of README 1.1 to 1.4;
+the rest of those API lists is not stated here, nor is the topological form of the reduction to
+dimension `k` of README 4.3.
+
+Not statable at the pins: the theorem of README 5.1. Its hypothesis (T) is that every point of
+the limit set has a transversal, `HasTransversal`, a target of PoincareBendixson 5.1 that
+neither Mathlib nor Tau Ceti has; no stand-in for it is declared. Its consequence under
+hypothesis (D), README 5.2, is stated. Sánchez's cooperativity (README 4.2) is defined with
+`intervalIntegral` for the averaged derivative.
 -/
 
 @[expose] public section
@@ -62,10 +60,6 @@ theorem isInvariantBlock_iff_isConic [Field 𝕜] [LinearOrder 𝕜] [IsStrictOr
 /-- 1.1 The sets invariant under all scalars are the carriers of `SubMulAction`s. -/
 theorem isInvariantBlock_iff_exists_subMulAction [SMul 𝕜 M] {s : Set M} :
     MulAction.IsInvariantBlock 𝕜 s ↔ ∃ p : SubMulAction 𝕜 M, (p : Set M) = s := sorry
-
-/-- 1.1 The carrier of a convex cone is conic. -/
-theorem _root_.ConvexCone.isConic [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid M] [Module 𝕜 M]
-    (K : ConvexCone 𝕜 M) : IsConic 𝕜 (K : Set M) := sorry
 
 /-- 1.1 The closure of a conic set in a real topological vector space is conic. -/
 theorem IsConic.closure [AddCommGroup M] [Module ℝ M] [TopologicalSpace M] [ContinuousSMul ℝ M]
@@ -153,15 +147,13 @@ theorem isCompl_of_subset_of_forall_mem_eq_zero {V : Type*} [AddCommGroup V] [Mo
     (hHC : ∀ v ∈ H, v ∈ C → v = 0) : IsCompl W H := sorry
 
 /-- 1.3 In finite dimension the complementary cone `closure Cᶜ` is `(n - k)`-solid exactly when
-the closure of the interior of `C` is complemented of rank `k`. -/
+the closure of the interior of `C` is complemented of rank `k`. The route rests on
+`interior (closure Cᶜ) = (closure (interior C))ᶜ`, from Mathlib's `interior_compl` and
+`closure_compl`. -/
 theorem isSolidOfRank_closure_compl_iff [FiniteDimensional ℝ E] {C : Set E} {k : ℕ}
     (hk : k ≤ finrank ℝ E) :
     IsSolidOfRank (closure Cᶜ) (finrank ℝ E - k) ↔
       IsComplementedOfRank (closure (interior C)) k := sorry
-
-/-- 1.3 Complementedness is antitone in the set. -/
-theorem IsComplementedOfRank.mono {C D : Set E} {k : ℕ} (h : IsComplementedOfRank D k)
-    (hCD : C ⊆ D) : IsComplementedOfRank C k := sorry
 
 /-- 1.3 A set is complemented of rank `k` exactly when some continuous linear surjection onto a
 space of dimension `k` vanishes on it only at the origin. -/
@@ -170,11 +162,11 @@ theorem isComplementedOfRank_iff_exists_continuousLinearMap {C : Set E} {k : ℕ
       ∃ Θ : E →L[ℝ] EuclideanSpace ℝ (Fin k),
         Function.Surjective Θ ∧ ∀ v ∈ C, Θ v = 0 → v = 0 := sorry
 
-/-- 1.3 A conic symmetric proper subset of a space of dimension `k + 1` is complemented of
-rank `k`. -/
+/-- 1.3 A conic symmetric proper subset of a space of dimension `k + 1` that contains the origin
+is complemented of rank `k`: the line through a point outside it meets it only at the origin. -/
 theorem IsConic.isComplementedOfRank_of_ne_univ [FiniteDimensional ℝ E]
-    {C : Set E} {k : ℕ} (hC : IsConic ℝ C) (hneg : ∀ v ∈ C, -v ∈ C) (hne : C ≠ univ)
-    (hk : finrank ℝ E = k + 1) : IsComplementedOfRank C k := sorry
+    {C : Set E} {k : ℕ} (hC : IsConic ℝ C) (hneg : ∀ v ∈ C, -v ∈ C) (h0 : (0 : E) ∈ C)
+    (hne : C ≠ univ) (hk : finrank ℝ E = k + 1) : IsComplementedOfRank C k := sorry
 
 /-- 1.3 In finite dimension, a continuous linear map that vanishes on a closed conic set only at
 the origin is bounded below on it. This is applied to the quotient map by `H`. -/
@@ -240,10 +232,10 @@ theorem IsPseudoOrdered.closure_interior [T2Space X] (hφ : IsStronglyMonotoneWr
 variable [T2Space X] [T2Space G] [IsTopologicalAddGroup G]
 
 /-- 2.2 (Feng–Wang–Wu, Theorem D.) The ω-limit set of a point that is not pseudo-ordered is
-unordered. -/
+unordered. No hypothesis on `C` is needed. -/
 theorem IsStronglyMonotoneWrt.sub_notMem_of_not_isPseudoOrdered
-    (hφ : IsStronglyMonotoneWrt φ e C) (he : Continuous e) (hC : IsClosed C)
-    (hneg : ∀ v ∈ C, -v ∈ C) (x : X) (hx : ¬ IsPseudoOrdered φ e C x) :
+    (hφ : IsStronglyMonotoneWrt φ e C) (he : Continuous e) (x : X)
+    (hx : ¬ IsPseudoOrdered φ e C x) :
     (omegaLimit atTop φ {x}).Pairwise fun p q ↦ e p - e q ∉ C := sorry
 
 /-! ## Layer 3: the order structure of limit sets -/
