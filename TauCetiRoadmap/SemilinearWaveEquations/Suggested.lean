@@ -164,12 +164,12 @@ theorem energy_eq_of_isNLWSolution (hd : 2 ≤ finrank ℝ E) (μ : ℝ) {m p T 
     energy μ m p (u t) (v t) = energy μ m p (u 0) (v 0) := by
   sorry
 
-/-- **Finite speed of propagation for energy solutions** (§3.2). For the defocusing equation, two
-energy solutions whose data agree on the ball `B(x₀, R)` agree on `B(x₀, R - t)` at time `t`. -/
-theorem ae_eq_of_isNLWSolution_of_ae_eq (hd : 2 ≤ finrank ℝ E) {m p T : ℝ} (hm : 0 ≤ m)
+/-- **Finite speed of propagation for energy solutions** (§3.2). For either sign of `μ`, two energy
+solutions whose data agree on the ball `B(x₀, R)` agree on `B(x₀, R - t)` at time `t`. -/
+theorem ae_eq_of_isNLWSolution_of_ae_eq (hd : 2 ≤ finrank ℝ E) (μ : ℝ) {m p T : ℝ} (hm : 0 ≤ m)
     (hp : 1 < p) (hpc : 3 ≤ finrank ℝ E → p ≤ criticalPower E)
-    {u v u' v' : ℝ → Lp ℂ 2 (volume : Measure E)} (hu : IsNLWSolution 1 m p T u v)
-    (hu' : IsNLWSolution 1 m p T u' v') {x₀ : E} {R : ℝ}
+    {u v u' v' : ℝ → Lp ℂ 2 (volume : Measure E)} (hu : IsNLWSolution μ m p T u v)
+    (hu' : IsNLWSolution μ m p T u' v') {x₀ : E} {R : ℝ}
     (h₀ : (u 0 : E → ℂ) =ᵐ[volume.restrict (Metric.ball x₀ R)] u' 0)
     (h₁ : (v 0 : E → ℂ) =ᵐ[volume.restrict (Metric.ball x₀ R)] v' 0) {t : ℝ}
     (ht : t ∈ Ico 0 T) :
@@ -189,35 +189,36 @@ theorem exists_global_isNLWSolution_of_lt_criticalPower (hd : 2 ≤ finrank ℝ 
 
 /-- **Small data at the critical power** (§3.4). For `d ≥ 3`, `p = p*`, `m = 0` and either sign,
 data with small `‖∇f‖₂² + ‖g‖₂²` have a global energy solution with finite space-time norm on
-`[0, ∞)`, which scatters: both profiles converge in `L²`. -/
+`[0, ∞)`, which scatters: both profiles converge in `L²`, to limits `φ ∈ L²`. -/
 theorem exists_tendsto_waveProfile_of_small (hd : 3 ≤ finrank ℝ E) (μ : ℝ) :
     ∃ ε > 0, ∀ f g : Lp ℂ 2 (volume : Measure E), gradientNormSq f ≠ ⊤ →
       (gradientNormSq f).toReal + ‖g‖ ^ 2 < ε ^ 2 →
       ∃ u v : ℝ → Lp ℂ 2 (volume : Measure E), u 0 = f ∧ v 0 = g ∧
         (∀ T, IsNLWSolution μ 0 (criticalPower E) T u v) ∧
         (∫⁻ t in Ici 0, ∫⁻ x, ‖(u t : E → ℂ) x‖ₑ ^ strichartzExponent E < ⊤) ∧
-        ∀ s : ℝ, (s = 1 ∨ s = -1) → ∃ φ : E → ℂ,
-          Tendsto (fun t ↦ ∫⁻ ξ, ‖waveProfile s t (u t) (v t) ξ - φ ξ‖ₑ ^ 2) atTop (𝓝 0) := by
+        ∀ s : ℝ, (s = 1 ∨ s = -1) → ∃ φ : Lp ℂ 2 (volume : Measure E),
+          Tendsto (fun t ↦ ∫⁻ ξ, ‖waveProfile s t (u t) (v t) ξ - (φ : E → ℂ) ξ‖ₑ ^ 2) atTop
+            (𝓝 0) := by
   sorry
 
 /-! ## Layer 4: the Morawetz estimate -/
 
 /-- **The Morawetz estimate** (§4.1). In three dimensions, energy solutions of the defocusing
-equation with `1 < p ≤ 5` satisfy `∫∫ |u|^{p+1}/|x| ≤ (4(p + 1)/(p - 1)) E`. -/
+equation with `1 < p ≤ 5` satisfy `∫∫ |u|^{p+1}/|x| ≤ (2(p + 1)/(p - 1)) E`. -/
 theorem lintegral_rpow_div_norm_le_of_isNLWSolution (hd : finrank ℝ E = 3) {m p T : ℝ}
     (hm : 0 ≤ m) (hp : 1 < p) (hp5 : p ≤ 5) {u v : ℝ → Lp ℂ 2 (volume : Measure E)}
     (hu : IsNLWSolution 1 m p T u v) :
     ∫⁻ t in Ico 0 T, ∫⁻ x, ‖(u t : E → ℂ) x‖ₑ ^ (p + 1) / ‖x‖ₑ ≤
-      ENNReal.ofReal (4 * (p + 1) / (p - 1) * energy 1 m p (u 0) (v 0)) := by
+      ENNReal.ofReal (2 * (p + 1) / (p - 1) * energy 1 m p (u 0) (v 0)) := by
   sorry
 
 /-! ## Layer 5: the defocusing energy-critical equation -/
 
 /-- **Non-concentration** (§5.1). For the defocusing energy-critical equation, an energy solution on
-`[0, t₀)` has `∫_{B(x₀, t₀ - t)} |u(t)|^{2*} → 0` as `t → t₀`, with `2* = p* + 1`. -/
+`[0, t₀)`, `t₀ > 0`, has `∫_{B(x₀, t₀ - t)} |u(t)|^{2*} → 0` as `t → t₀`, with `2* = p* + 1`. -/
 theorem tendsto_lintegral_ball_of_isNLWSolution (hd : 3 ≤ finrank ℝ E) {m t₀ : ℝ} (hm : 0 ≤ m)
-    {u v : ℝ → Lp ℂ 2 (volume : Measure E)} (hu : IsNLWSolution 1 m (criticalPower E) t₀ u v)
-    (x₀ : E) :
+    (ht₀ : 0 < t₀) {u v : ℝ → Lp ℂ 2 (volume : Measure E)}
+    (hu : IsNLWSolution 1 m (criticalPower E) t₀ u v) (x₀ : E) :
     Tendsto (fun t ↦ ∫⁻ x in Metric.ball x₀ (t₀ - t), ‖(u t : E → ℂ) x‖ₑ ^ (criticalPower E + 1))
       (𝓝[<] t₀) (𝓝 0) := by
   sorry
@@ -248,12 +249,12 @@ theorem existsUnique_global_isNLWSolution_of_critical (hd : 3 ≤ finrank ℝ E)
 
 /-- **Scattering in three dimensions** (§5.4). Every global energy solution of the defocusing
 quintic wave equation in three dimensions scatters in `Ḣ¹ × L²`: both profiles converge in
-`L²`. -/
+`L²`, to limits `φ ∈ L²`. -/
 theorem exists_tendsto_waveProfile_of_critical (hd : finrank ℝ E = 3)
     {u v : ℝ → Lp ℂ 2 (volume : Measure E)} (hu : ∀ T, IsNLWSolution 1 0 5 T u v) {s : ℝ}
     (hs : s = 1 ∨ s = -1) :
-    ∃ φ : E → ℂ, Tendsto (fun t ↦ ∫⁻ ξ, ‖waveProfile s t (u t) (v t) ξ - φ ξ‖ₑ ^ 2) atTop
-      (𝓝 0) := by
+    ∃ φ : Lp ℂ 2 (volume : Measure E),
+      Tendsto (fun t ↦ ∫⁻ ξ, ‖waveProfile s t (u t) (v t) ξ - (φ : E → ℂ) ξ‖ₑ ^ 2) atTop (𝓝 0) := by
   sorry
 
 /-! ## Layer 6: vector fields, small data and the null condition -/
@@ -343,7 +344,8 @@ def l1SobolevNorm (k : ℕ) (f : 𝓢(E, ℂ)) : ℝ :=
   ∑ j ∈ Finset.range (k + 1), ∫ x, ‖iteratedFDeriv ℝ j (f : E → ℂ) x‖
 
 /-- **Decay of free Klein–Gordon waves** (§8.1). For `|t| ≥ 1`,
-`|u(t, x)| ≤ C|t|^{-d/2}(‖f‖_{W^{(d+3)/2,1}} + ‖g‖_{W^{(d+1)/2,1}})`. -/
+`|u(t, x)| ≤ C|t|^{-d/2}(‖f‖_{W^{(d+3)/2,1}} + ‖g‖_{W^{(d+1)/2,1}})`, with the integer parts of
+the orders. -/
 theorem norm_kleinGordonSolution_le [Nontrivial E] :
     ∃ C : ℝ, ∀ (f g : 𝓢(E, ℂ)) (t : ℝ) (x : E), 1 ≤ |t| →
       ‖kleinGordonSolution f g t x‖ ≤ C * |t| ^ (-(finrank ℝ E : ℝ) / 2) *
