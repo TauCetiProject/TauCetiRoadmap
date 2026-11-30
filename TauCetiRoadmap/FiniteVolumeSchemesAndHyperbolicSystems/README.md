@@ -509,8 +509,9 @@ with `k = v(s', x')` and `φ(s, x) = θ_{ε₀}(s − s') θ_ε(x − x')`. The 
   with `‖schemeApprox p q F μ Δx u₀ T − u(T)‖₁ ≤ C√Δx` for `0 < Δx ≤ 1` [HR, Example 3.17,
   pp. 134–139, and (3.72), p. 139]. Local Lipschitz continuity of `F` makes `f` locally Lipschitz,
   so that `u` is determined by its datum (HamiltonJacobiAndConservationLaws §6.2); without it `f` is
-  arbitrary outside `[m, M]`, the entropy inequalities of a function with values outside `[m, M]`
-  can degenerate to non-measurable integrands, and the statement without it is false. Route:
+  arbitrary outside `[m, M]`, the entropy inequalities then need not be meaningful for a function
+  with values outside `[m, M]` and no longer determine `u` (in Lean an integral of a
+  non-measurable integrand is `0`), and the statement without the hypothesis is false. Route:
   Kuznetsov's lemma with `u` the approximation and `f` replaced outside `[m, M]` by a globally
   Lipschitz flux (both functions take values in `[m, M]`, by 4.1 and the maximum principle of
   HamiltonJacobiAndConservationLaws §6.2), the cell entropy inequality of 3.4 to bound `−Λ` by
