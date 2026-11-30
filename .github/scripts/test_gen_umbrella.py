@@ -906,7 +906,7 @@ BYPASS_FINDINGS = [
         ("other", "Layers 8 and 9 of FamRoute.", "8"), ("other", "§§8.1 and 9.1 of FamRoute.", "8"),
         ("other", "8.1 of FamRoute.", "8"), ("other", "§8.1 and §9.1 of FamRoute.", "8"),
         ("other", "§9.1 of FamRoute and §8.1.", "8"), ("local", "Alpha §1.2, §10.1.", "10"),
-        ("local", "Alpha Layer 1 and Layer A.", "A"), ("local", "Alpha §1.2 and 8.1.", "8"),
+        ("local", "Alpha Layer 1 and Layer A.", "A"),
         ("other", "FamRoute §9.1 (§8.1).", "8"), ("other", "FamRoute Layer 9 (Layer 8).", "8"),
         ("other", "FamRoute Layers 9 (8, 10).", "8"), ("local", "Layer 9 (and Layer 8).", "8"),
         ("local", "Layer 9 (Alpha §1.2; Layer 8).", "8"), ("local", "B.1 ((Layer 8)).", "8"),
@@ -922,15 +922,48 @@ BYPASS_FINDINGS = [
 # and the net reports a layer the structure gives to another roadmap (the id after a name whose roadmap the
 # reader leaves open: `Alpha 3.1, 2.1`, `Alpha §2.1 in Lemma A and §3.1`): (missed, alarms)
 NET_UNREAD_BOUNDS = collections.defaultdict(lambda: (0, 0), {
-    "unread form under a cue": (628, 253), "cue across a distractor": (454, 1477), "local after front": (2047, 0),
-    "unqualified after behind": (182, 0), "behind after local": (34, 0), "own id continuing a citation": (30, 34),
+    "unread form under a cue": (641, 248), "cue across a distractor": (461, 1471), "local after front": (2086, 0),
+    "unqualified after behind": (182, 0), "behind after local": (34, 0), "own id continuing a citation": (30, 3),
     "plural list continued in a parenthesis": (22, 0), "unnamed member after a distractor": (17, 313),
     "citation continued in a parenthesis": (8, 0), "parenthesis in a parenthesis": (2, 0)})
+# Sentences over `adversarial_family`, read in process: (where, the *Needs:* text, the excluded layer of FamRoute
+# the reader or the net must report, or None for none). Each occurrence counts on its own: one the reader reads
+# (or sets aside) does not stand for another it does not (`find_unread`); the net reads the text as it shows
+# (emphasis, code font and links left out, signs in any case); a label that opens its line opens a statement.
+NET_OCCURRENCES = [
+    ("other", "no FamRoute §8.1 input for existence; uniqueness uses FamRoute's §8.1.", "8"),
+    ("other", "uniqueness uses FamRoute's §8.1; no FamRoute §8.1 input for existence.", "8"),
+    ("other", "no FamRoute Layer 8 input for existence; uniqueness uses FamRoute's Layer 8.", "8"),
+    ("other", "uniqueness uses FamRoute's Layer 8; no FamRoute Layer 8 input for existence.", "8"),
+    ("local", "no Layers 7–9 input; the proof uses Layer 8.", "8"),
+    ("local", "no Layers 3–9 input; the proof uses the L-functions of Layer 8.", "8"),
+    ("local", "the L-functions of Layer 8; no Layers 3–9 input.", "8"),
+    ("other", "items from FamRoute's Layer 8.", "8"), ("other", "clauses of FamRoute's Layer 8.", "8"),
+    ("other", "FamRoute Layer **8**.", "8"), ("other", "FamRoute Layer [8](#layer-8).", "8"),
+    ("other", "FamRoute LAYER 8.", "8"), ("other", "FamRoute, **Layer 8**.", "8"),
+    ("other", "FamRoute, [Layer 8](#layer-8-comparison-with-the-standard-theory).", "8"),
+    ("other", "FamRoute: `§8.1`.", "8"), ("other", "FamRoute, *§8.1*.", "8"), ("other", "FamRoute, §**8.1**.", "8"),
+    ("local", "**Layer 8**.", "8"), ("local", "`§8.1`.", "8"), ("local", "*§8.1*.", "8"), ("local", "§**8.1**.", "8"),
+    ("local", "[Layer 8](#layer-8-comparison-with-the-standard-theory).", "8"),
+    # a number of a paper or a book, written with its source, is no roadmap's: no report
+    ("local", "B.1. (Deligne, Theorem 8.1, p. 61.)", None), ("local", "B.1 (Skinner §8.1, p. 15).", None),
+    ("local", "B.1; Kato §8.1.", None), ("local", "B.1; Lee I §§8.1–8.2 and 9.", None),
+    ("local", "B.1; AMFSW §§8.1–8.2.", None), ("local", "B.1; PAI Layer 8.", None),
+    ("local", "B.1; Foundations 8.1, 8.2.", None), ("local", "B.1 (Kedlaya, (8.1)).", None),
+    ("local", "B.1; Lemmas 8.1 and 8.2 of [HB].", None), ("local", "B.1; Banerjee 2018 §8.", None),
+    # ... but a word that opens a sentence, or a list member, is no source
+    ("local", "Uses 8.1.", "8"), ("local", "B.1; Layer B, §8.1.", "8"),
+    # an explicit `of Name` keeps the id that roadmap's, which the reader reports as unresolved where it has none
+    ("local", "§10.1 of Alpha.", None),
+]
 # The ones no reader or net reports, and why: the excluded unit is read as another roadmap's
 BYPASS_UNREPORTED = {
-    ("F9", "Alpha §1.2 and §8.1 in FamRoute."):
+    ("F9", "other", "Alpha §1.2 and §8.1 in FamRoute."):
         "the reader reads §8.1 as Alpha's, which has a §8.1; the net takes the reader's reading of another "
         "roadmap's unit, and the name Alpha before the list governs it",
+    ("F16", "local", "Alpha §1.2 and 8.1."):
+        "the name Alpha governs its list, and Alpha has an 8.1: the net takes it as Alpha's, as the reader's "
+        "documented reading of a list after a name does (`COMPOSE_UNREAD`, local after front)",
 }
 
 
@@ -2433,8 +2466,8 @@ Gamma §2.1.
             if not reported(n, finding, where, what, layer):
                 unreported.append((finding, what))
         assert not unreported, unreported
-        for n, (finding, sentence) in enumerate(BYPASS_UNREPORTED):
-            assert not reported(f"kept{n}", finding, "other", sentence, "8"), (finding, sentence)
+        for n, (finding, where, sentence) in enumerate(BYPASS_UNREPORTED):
+            assert not reported(f"kept{n}", finding, where, sentence, "8"), (finding, sentence)
         # as CI runs it: `--fix` writes the files and exits 1, the check exits 1, `--stats` counts the error
         for n, (where, sentence) in enumerate((("local", "the L-functions of Layer 8."),
                                                ("other", "FamRoute's Layer 8."), ("local", "Layers 3 to 9."),
@@ -2494,7 +2527,8 @@ Gamma §2.1.
         inside = adversarial_family()["Fam/FamRoute"].replace(
             "### 8.2 Second under it\n", "### 8.2 Second under it\n\n*Needs:* 8.1, Layer 10 and FamRoute §A.1.\n")
         prose = ("B.1.\n\nIn standard terms, Layer 8 is the comparison, §8.1 its first step and 10.1 its last. The "
-                 "*Needs:* lines here name the route; Layer 8 is not part of it.")
+                 "*Needs:* lines here name the route; Layer 8 is not part of it. Each section lists its inputs; "
+                 "*Needs:* at the end of a statement names them, and the L-functions of Layer 8 none.")
         cases = [("another roadmap's §8.1", adversarial_family(other="Alpha §8.1."), ["FamRoute.B.1"], ["Alpha.8.1"]),
                  ("FamRoute and Alpha's §8.1", adversarial_family(other="FamRoute §9.1 and Alpha §8.1."),
                   ["FamRoute.B.1"], ["Alpha.8.1", "FamRoute.9.1"]),
@@ -2515,6 +2549,49 @@ Gamma §2.1.
                 (name, items["FamRoute.B.2"], items["FamOther.1.1"])
             code, stats = self.run_script("--stats", root=root)
             assert "in a form that is not read (errors): 0" in stats, (name, stats)
+
+    def test_the_net_reads_each_occurrence_as_the_text_shows_it(self) -> None:
+        # each sentence of `NET_OCCURRENCES`: the excluded layer it names reported by the reader or the net, or
+        # no report at all; as CI runs it, for a few: the exit status and the report
+        generator, wrong = load_generator(), []
+        for n, (where, sentence, layer) in enumerate(NET_OCCURRENCES):
+            root = self.root / f"occurrence{n}"
+            self.tree(root, adversarial_family(sentence) if where == "local" else adversarial_family(other=sentence),
+                      EXCLUDING)
+            goal = generator.Goal(generator.Tree(root), root / "umbrellas" / "GRH.toml",
+                                  generator.load_config(root / "umbrellas" / "GRH.toml"))
+            reports = goal.excluded_problems() + goal.unread
+            named = {m.group(1) for m in re.finditer(r"(?:, in FamRoute Layer |names FamRoute (?:Layer |§))([^\s,.(]+)",
+                                                     "\n".join(reports))}
+            if (named != {layer}) if layer else bool(reports):
+                wrong.append((sentence, reports))
+        assert not wrong, wrong
+        for n, (sentence, code_meant) in enumerate((("no FamRoute §8.1 input; uniqueness uses FamRoute's §8.1.", 1),
+                                                    ("FamRoute Layer [8](#layer-8).", 1), ("FamRoute LAYER 8.", 1),
+                                                    ("B.1 (Skinner §8.1, p. 15).", 0))):
+            root = self.root / f"occurrence-cli{n}"
+            self.tree(root, adversarial_family(other=sentence), EXCLUDING)
+            code, output = self.run_script("--fix", root=root)
+            assert code == code_meant and ("in a form that is not read" in output) == bool(code_meant), \
+                (sentence, output)
+
+    def test_an_explicit_of_name_and_a_fenced_example_name_nothing_of_the_route(self) -> None:
+        # `§10.1 of Alpha`, Alpha having no §10.1, is Alpha's: no report on FamRoute's §10.1, and `--stats` lists it
+        # among the ids not resolved; `FamRoute §8.1` in a fenced example under `### Dependencies` is read by
+        # neither the reader nor the net
+        root = self.root / "of-alpha"
+        self.tree(root, adversarial_family("§10.1 of Alpha."), EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0 and "error" not in output, output
+        code, stats = self.run_script("--stats", root=root)
+        assert "Alpha §10.1" in stats and "in a form that is not read (errors): 0" in stats, stats
+        other = ("# Roadmap: other\n\n## Layer 1: citing\n\n### 1.1 Cites\n\nText.\n\n### Dependencies\n\n"
+                 "Alpha §1.2.\n\n```\nFamRoute §8.1, FamRoute Layer 8\n```\n")
+        root = self.root / "fenced"
+        self.tree(root, adversarial_family(**{"Fam/FamOther": other}), EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0 and "error" not in output, output
+        assert self.items_of(root)["FamOther.1.1"]["needs"] == ["Alpha.1.2"], self.items_of(root)["FamOther.1.1"]
 
     def test_a_title_that_matches_no_heading_is_named(self) -> None:
         # an `exclude_layers` title that no layer heading has excludes nothing and is no error; `--stats` names it

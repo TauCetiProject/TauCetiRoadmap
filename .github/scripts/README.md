@@ -124,7 +124,8 @@ roadmaps' READMEs:
   layer headings of one level from one end to the other, in README order. No unit carries a lettered
   id, so a reference to one needs nothing. A section without such a line needs
   what the `### Dependencies` subsection of its layer cites. Nothing else in a
-  README (statements, checks, examples, remarks) creates a dependency. Within
+  README (statements, checks, examples, remarks) creates a dependency, nor does
+  a fenced code block inside such a line or subsection. Within
   those statements a reference creates no need when a negation governs it
   (`no Layer 6 input`, `Layer 0 is not needed`) or a cue names it a consumer
   (`§4.5 consumes it`, `used by §4.4`); a cue acts only on the reference it
@@ -192,42 +193,78 @@ Two checks stand behind `exclude_layers`. The reader's: a unit of the goal whose
 statement of dependency it reads as naming a unit of an excluded layer is an
 error. The net's, which does not rely on the reader understanding the sentence:
 in every statement of dependency of a roadmap of a member area, wherever it
-stands and whether or not a unit owns it (each `*Needs:*` or `*Prerequisites:*`
-paragraph, a list right after its label included, and each subsection whose
-heading starts with `Dependencies`; not the text of an excluded layer, nor a
-sentence that only names the label, `the *Needs:* lines here`), each id that
-names a unit of an excluded layer must be one the reader read there: as a need,
-as an error, or set aside by a cue. An id names such a unit when it follows
-`Layer`, `Layers`, `§`, `§§` or `Section(s)` (any case), directly or in the list
-or range after the word (`Layers 3, 8 and 9`, `§§3.1–9.1`, `Layers 3 to 9`,
-`Layers 9 (8, 10)`; the units inside a range count), or stands alone with a dot
-or a letter in it (`8.1`, `A.1`; never a bare integer), in link text, bold,
-italics and code font alike, not in a link's target or a fenced block. It is the
-unit of the roadmap of `of Name` right after it, or of a name that governs the
-list it stands in (`Alpha §1.2, §8.1`) when that roadmap has such an id; else of
-the README's own roadmap and of every roadmap its clause names, in any form
-(`FamRoute's`, `Fam Route`, `FamRoute.8.1`, `§8.1 in FamRoute`). An id the
-reader read as a unit of another roadmap is that roadmap's. A name the reader
-did not read is an error of its own kind: the check, and `--fix` after writing
-the files, exit non-zero and name the line; `--stats` counts these on a line of
-their own.
+stands and whether or not a unit owns it, each place that names a unit of an
+excluded layer must be a place where the reader read that unit: as a need, as
+an error, or set aside by a cue. Each place counts on its own: a reference the
+reader sets aside (`no FamRoute §8.1 input`) does not stand for another it does
+not read (`uniqueness uses FamRoute's §8.1`); a unit inside a range counts at
+the range.
+
+- The statements: each `*Needs:*` or `*Prerequisites:*` paragraph, a list right
+  after its label included, and each subsection whose heading starts with
+  `Dependencies`; not the text of an excluded layer, nor a fenced block, which
+  the reader skips as well. A label that opens its line opens a statement; one
+  in running text does only after the end of a sentence (`(…, p. 25). *Needs:*
+  …`), not where it is a word of the sentence (`the *Needs:* lines here name`,
+  `; *Needs:* at the end of a statement names`).
+- The text as it shows: emphasis, code-font ticks and the syntax of a link left
+  out, a link's target dropped (`Layer **8**`, `` `§8.1` ``, `[Layer 8](#layer-8)`
+  name Layer 8 and §8.1), and the signs in any case (`LAYER 8`).
+- A unit is named by an id after `Layer`, `Layers`, `§`, `§§` or `Section(s)`,
+  directly or in the list or range after the word (`Layers 3, 8 and 9`,
+  `§§3.1–9.1`, `Layers 3 to 9`, `Layers 9 (8, 10)`; the units inside a range
+  count), or by an id with a dot or a letter standing alone (`8.1`, `A.1`; never
+  a bare integer).
+- Whose unit an id names: that of the roadmap of `of Name` right after it, even
+  where that roadmap has no such unit (the reader then reports an unresolved
+  reference); else of a name that governs the list it stands in (`Alpha §1.2,
+  §8.1`, `Alpha 3.1, 2.1`) when that roadmap has such a unit or the id follows
+  the name directly (`Name §3.3`), and the README's own otherwise; else of the
+  README's own roadmap and of every roadmap its clause names,
+  in any form (`FamRoute's`, `Fam Route`, `FamRoute.8.1`, `FamRoute:§8.1`,
+  `§8.1 in FamRoute`). An id the reader read as another roadmap's unit is that
+  roadmap's, and so is a citation's first id, or an id of its list under `§§` or
+  `Layers`, where that roadmap has no such unit.
+- A number of a paper or a book names no unit: an id right after a word such as
+  `Theorem`, `Lemma`, `Proposition`, `Corollary`, `Definition`, `Remark`,
+  `Example`, `Chapter`, `Appendix`, `Figure`, `Table`, `Equation`, `Step`,
+  `Part`, `p.` or `pp.` (`Theorem 2.1`, `Lemmas 3.12–3.13`); and a reference right
+  after its source: a key in capitals (`AMFSW §§4.1–4.3`, `PAI Layer 2`,
+  `CS:Layer 1`, `L 1.1`), an author (`Lee I §§2.2–2.3`, `Hiai, §4.1`,
+  `Kervaire–Milnor §4, p. 510, and §§5–6`, `Foundations 4.3`) or a source by name
+  (`the source paper §1.4`). A word that opens a sentence (`Uses 8.1`,
+  `For §2.1a`), a word with a colon (`Internal: 3.1`) and an id of a list
+  (`Layer B, §A.1`) are no source.
+
+A name the reader did not read is an error of its own kind: the check, and
+`--fix` after writing the files, exit non-zero and name the line; `--stats`
+counts these on a line of their own.
 
 What neither check sees:
 
 - a unit named by description (`the comparison layer`), and one the reader reads
   as another roadmap's (`Alpha §1.2 and §8.1 in FamRoute` names Alpha's §8.1,
-  which Alpha has);
+  which Alpha has), or that a name governs as its list does (`Alpha §1.2 and 8.1`
+  is Alpha's 8.1 where Alpha has one, though the README may mean its own);
 - a cue the reader applies where a human would not (`cannot be stated without
   Layer 8`): a reference set aside counts as read;
+- a section of the README's own roadmap right after a capitalised word that
+  opens no sentence (`Requires §8.1`, `Especially 8.1`): the word is taken for
+  an author;
 - an id without a sign, a dot or a letter outside a list (`Layers 3 of the
   proof, 8`), a lettered id with no sign of its own after a phrase, an id in a
   parenthesis inside a parenthesis.
 
-The reader does not read `to` or `through` as a range: statements in the
-repository write ranges so, and reading them would change what those statements
-need. The net does read them, so such a range under a cue (`no Layers 3 to 9
-input`) is reported for an excluded layer inside it. An `exclude_layers` title that matches no layer
-heading excludes nothing and is no error; `--stats` names it on its own line.
+The net does report, as the README's own, an id that continues a citation past
+a phrase (`Name §2.1, decomposition groups, and §4.1`), a list of a roadmap that
+has no such unit (`Name §5.2, and §§4.3`), a reference after a paper's number
+and `and` (`HNR Theorem 2.1 and §5`), and one after a roadmap named in words
+with other letters (`Néron models §5.4`): write the name again, or a sign on
+every id. The reader does not read `to` or `through` as a range: statements in the repository write ranges so, and reading
+them would change what those statements need. The net does read them, so such
+a range under a cue (`no Layers 3 to 9 input`) is reported for an excluded layer
+inside it. An `exclude_layers` title that matches no layer heading excludes
+nothing and is no error; `--stats` names it on its own line.
 
 Only `description`, `goal`, `root` and `exclude_layers` in an umbrella file are
 written by hand; the generator keeps them and writes everything else. In a

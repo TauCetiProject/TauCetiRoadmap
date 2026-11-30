@@ -89,8 +89,11 @@ everything that this needs, read from the READMEs:
   whose heading starts with `Dependencies`), an id that names a unit of an excluded layer (after
   `Layer`, `§` or `Section`, in the list or range after it, the inside of a range included, or
   alone with a dot or a letter) must be one the reader read there: as a need, as an error, or set
-  aside by a cue. One that is not is an error of its own kind, which the check, `--fix` and
-  `--stats` report. `.github/scripts/README.md` says what the two guarantee and what they miss.
+  aside by a cue, at that very place. One that is not is an error of its own kind, which the check,
+  `--fix` and `--stats` report. The net reads the text as it shows (emphasis, code font and links
+  left out, signs in any case) and takes no number of a paper for a roadmap's (`Theorem 2.1`,
+  `Lee I §2.2`). `.github/scripts/README.md` says what the two guarantee and what they miss. A
+  fenced code block in a statement is an example: neither reads it.
 - An item is named `<Roadmap>.<id>` (`<Roadmap>.Layer<k>` for a layer) from its README
   alone, so that a citation added or removed elsewhere never renames it: by the id its
   heading or label starts with (the other ids of the line, such as `(A1.1)`, are aliases
@@ -1069,12 +1072,13 @@ class Ref:
     lettered layer (`Layer A`), which no unit carries, has no target: `heading` holds the roadmap
     and the line that defines the layer."""
 
-    __slots__ = ("pos", "target", "key", "citation", "where", "what", "why", "heading")
+    __slots__ = ("pos", "target", "key", "citation", "where", "what", "why", "heading", "span")
 
     def __init__(self, pos, target, key, citation, where, what, why=None, heading=None):
         self.pos, self.target, self.key, self.citation = pos, target, key, citation
         self.where, self.what, self.why = where, what, why     # `Citer:line` and the id as cited
         self.heading = heading
+        self.span = (pos, pos)          # the text of the occurrence: its id, or the range it is inside
 
 
 class Roadmap:
@@ -1089,7 +1093,6 @@ class Roadmap:
                                                        # (or *Prerequisites:* text)
         self.statements: dict[tuple[str, int], list] = {}   # (source, start) -> its clauses
         self.cite_spans: list[tuple[int, int, str]] = []    # (start, end, roadmap) of each citation
-        self.ambiguous: set[int] = set()                    # where a citation's id is dropped as ambiguous
         self.plain = ""                                     # the text as `Tree.refs` reads it
         self._heads = self._kinds = self._deps = self._leading = None
 
@@ -1534,6 +1537,10 @@ def _blank(m: re.Match) -> str:
     return " " * len(m.group(0))
 
 
+def _blank_lines(m: re.Match) -> str:
+    return re.sub(r"[^\n]", " ", m.group(0))
+
+
 # a title in italics (`*Dagger spaces*`), whose capitalised words are not a stop; a star against a word
 # character (`MU_*MU`, `P_*`) opens or closes none
 TITLE = re.compile(r"(?<![\w*])\*(?=[^\s*])(?:[^*\n]|\n(?![ \t]*\n))+?(?<=[^\s*])\*(?![\w*])")
@@ -1794,14 +1801,17 @@ class Tree:
         out: list[Ref] = []
         own_ids = {i for _, i in rd.ordered_ids()}
         text = named_in_words(plain_names(rd.text, self.names), self.words, rm.name)
+        text = NET_FENCE.sub(_blank_lines, text)          # a fenced block is an example, not a statement
         rm.plain = text
-        found = read_citations(text, self.names, rm.name)
-        cites = drop_ambiguous(found, own_ids)
-        kept = set(map(id, cites))
-        # for the net: where an id may be the citer's own or the named roadmap's, and is read as neither
-        rm.ambiguous = {c.at for c in found if id(c) not in kept and c.at is not None}
+        cites = drop_ambiguous(read_citations(text, self.names, rm.name), own_ids)
         present = present_names(text, self.names, rm.name)
         after_of = re.compile(of_name(name_alternation(present))) if present else None    # as the citations
+        ends: dict[int, int] = {}
+        for c in cites:
+            ends[c.pos] = max(ends.get(c.pos, c.pos), (c.at + len(c.id)) if c.at is not None else c.pos,
+                              c.end or c.pos)
+        # where each citation stands: its id, a member of a range the range, else the whole citation
+        span = {id(c): (c.at, c.at + len(c.id)) if c.at is not None else (c.pos, ends[c.pos]) for c in cites}
         expanded = []
         for c in cites:
             target = self.roadmaps[c.cited]
@@ -1811,10 +1821,14 @@ class Tree:
             if ids is None:
                 self.ranges_kept.append(f"{rm.name}:{c.line}: {c.cited} {c.range_of}–{c.id}")
                 continue
-            expanded += [Cite(c.citer, c.line, c.pos, c.cited, c.kind, i, "range", c.range_of)
-                         for i in ids if i not in (c.range_of, c.id)]
+            inner = [Cite(c.citer, c.line, c.pos, c.cited, c.kind, i, "range", c.range_of)
+                     for i in ids if i not in (c.range_of, c.id)]
+            first = text.rfind(c.range_of, c.pos, c.at) if c.at is not None else -1
+            span.update((id(i), (first if first >= 0 else span[id(c)][0], span[id(c)][1])) for i in inner)
+            expanded += inner
         read_as: list[tuple[Cite, bool]] = []          # each citation, with whether it names a unit
         for c in cites + expanded:
+            made = len(out)
             target = self.roadmaps[c.cited]
             what = f"{c.cited} {label_of(c.kind, c.id)}"
             where = f"{rm.name}:{c.line}"
@@ -1822,6 +1836,8 @@ class Tree:
                 found = self.lettered_ref(target, c.id, c.pos, True, where, what)
                 out += found
                 read_as.append((c, bool(found)))
+                for r in out[made:]:
+                    r.span = span[id(c)]
                 continue
             r = None if target.completed else self.resolve(target, c.kind, c.id, bare=c.form.split("+")[0] == "bare")
             namesake = self.shadowed.get(c.cited)
@@ -1832,19 +1848,19 @@ class Tree:
                 out.append(Ref(c.pos, None, None, True, where, what, (target, c.id, c.kind == "layer")))
             else:
                 out.append(Ref(c.pos, r[0], (r[1], c.id), True, where, what))
+            out[-1].span = span[id(c)]
             read_as.append((c, out[-1].target is not None or out[-1].why == "completed"))
         rm.needs = needs_spans(rd)
         # each statement of dependency in clauses, and the ids of its own roadmap that a clause
         # names, at their offsets (from a `Dependencies` subsection these count only for a layer
         # item: a section takes other roadmaps' units from there)
-        ends: dict[int, int] = {}
-        for c in cites:
-            ends[c.pos] = max(ends.get(c.pos, c.pos), (c.at + len(c.id)) if c.at is not None else c.pos,
-                              c.end or c.pos)
         cite_pos = sorted(ends.items())
         # for the net (`Goal.find_unread`): where the reader read an id as a unit of another roadmap
+        # (a citation's first id, or a member of a list under `§§` or `Layers`, even where that roadmap has no
+        # such unit: it is that roadmap's, and the reader reports it as unresolved)
         rm.cite_spans = [(c.at, c.at + len(c.id), c.cited) if c.at is not None else (c.pos, ends[c.pos], c.cited)
-                         for c, unit in read_as if unit and (c.at is not None or c.range_of is None)]
+                         for c, unit in read_as if (unit or "list" not in c.form or c.form.rsplit("/", 1)[1] in (
+                             "§§", "Layers")) and (c.at is not None or c.range_of is None)]
         spans = [("*Needs:*", no, a, b) for no, a, b in rm.needs]
         spans += [("Dependencies", no, a, b) for no, _lvl, a, b in rm.dependency_subsections()]
         rm.statements = {}
@@ -1862,17 +1878,21 @@ class Tree:
                         else:
                             items += [(kind, i) for i in ids if i not in (start, ident)]
                     items.append((kind, ident))
+                    first = text.rfind(start, max(a, at - 200), at) if start is not None else -1
                     for kind2, ident2 in items:
                         what = f"{rm.name} {label_of(kind2, ident2)} ({source})"
+                        made = len(out)
                         if kind2 == "layer" and not has_digit(ident2):
                             out += self.lettered_ref(rm, ident2, at, False, f"{rm.name}:{no}", what)
-                            continue
-                        r = self.resolve(rm, kind2, ident2)
-                        if r is None:
-                            out.append(Ref(at, None, None, False, f"{rm.name}:{no}", what,
-                                           (rm, ident2, kind2 == "layer")))
                         else:
-                            out.append(Ref(at, r[0], (r[1], ident2), False, f"{rm.name}:{no}", what))
+                            r = self.resolve(rm, kind2, ident2)
+                            if r is None:
+                                out.append(Ref(at, None, None, False, f"{rm.name}:{no}", what,
+                                               (rm, ident2, kind2 == "layer")))
+                            else:
+                                out.append(Ref(at, r[0], (r[1], ident2), False, f"{rm.name}:{no}", what))
+                        for r in out[made:]:          # a member of a range stands for the range
+                            r.span = (first if ident2 != ident and first >= 0 else at, at + len(ident))
         out.sort(key=lambda r: r.pos)
         rm.refs = out
         return out
@@ -1972,18 +1992,27 @@ def read_state(path: pathlib.Path) -> dict[str, tuple[str, list[str]]]:
 # `exclude_layers` sets outside the goal named by its id must be one the reader reads there (`find_unread`).
 
 NET_GAP = re.compile(r"[^\S\n]+(?:\n[^\S\n]*)?|[^\S\n]*\n[^\S\n]*")      # white space, at most one line break
-NET_SIGN = re.compile(r"(?P<sec>§§?|\b[Ss]ections?\b)|(?P<lay>\b[Ll]ayers?\b)")
+NET_SIGN = re.compile(r"(?P<sec>§§?|\b(?i:sections?)\b)|(?P<lay>\b(?i:layers?)\b)")
 NET_TOKEN = re.compile(HYPH + r"|[0-9A-Za-z](?:[0-9A-Za-z.:]*[0-9A-Za-z])?")
 NET_SEP = re.compile(r"(?P<before>[^\S\n]*(?:\n[^\S\n]*)?)"
                      r"(?P<sep>,(?:\s*(?:and|or)\b)?|;|/|&|\band/or\b|\band\b|\bor\b|"
                      r"\bas\s+well\s+as\b|\bto\b|\bthrough\b|–|—|−|--?|\()(?P<after>[^\S\n]*(?:\n[^\S\n]*)?)"
-                     r"(?:(?P<sign>§§?|[Ss]ections?\b|[Ll]ayers?\b)[^\S\n]*(?:\n[^\S\n]*)?)?")
+                     r"(?:(?P<sign>§§?|(?i:sections?)\b|(?i:layers?)\b)[^\S\n]*(?:\n[^\S\n]*)?)?")
+# a word that a number of a paper or a book follows (`Theorem 2.1`, `Lemmas 3.12–3.13`, `p. 61`): an id
+# right after it, or in a list after it, is no roadmap's
+NET_LOCATOR = re.compile(r"\b(?:theorems?|thms?\.?|lemmas?|lemmata|propositions?|props?\.?|corollar(?:y|ies)|cors?\.?"
+                         r"|definitions?|defs?\.?|remarks?|examples?|exercises?|conjectures?|claims?|chapters?|chs?\."
+                         r"|appendi(?:x|ces)|figures?|figs?\.|tables?|equations?|eqs?\.?|steps?|cases?|items?|parts?"
+                         r"|problems?|pp?\.|pages?|vols?\.|nos?\.|lines?)(?![\w-])[ \t]*(?:\n[ \t]*)?", re.I)
+NET_LOCATOR_SEP = re.compile(r"[ \t]*(?:,|\band\b|\bor\b|&|–|—|-)[ \t]*")
+NET_LOCATOR_DASH = re.compile(r"[ \t]*(?:–|—|-)[ \t]*")
 NET_PAREN_LIST = re.compile(r"\([ \t]*[0-9A-Za-z.]+(?:[ \t]*(?:,|\band\b|\bor\b|&|–|-)[ \t]*[0-9A-Za-z.]+)*[ \t]*\)")
-NET_LINK_TARGET = re.compile(r"(?<=\])\([^)\n]*\)")                   # `[text](#anchor)`: the anchor
+NET_LINK = re.compile(r"\[([^\[\]\n]*)\](?:\([^)\n]*\)|\[[^\]\n]*\])?")    # `[text](#anchor)`, `[text][key]`
 NET_FENCE = re.compile(r"^[ \t]*(```|~~~)[^\n]*\n(?:.*?\n)?[ \t]*\1[^\n]*$", re.M | re.S)
 # the label named in a sentence, not opening a statement: before a noun (`the *Needs:* lines`) or after a
 # determiner (`each *Needs:* sentence`, `its *Prerequisites:* clause`)
 NET_LABEL_AS_WORD = re.compile(r"\s*(?:lines?|clauses?|lists?|sentences?|items?|entry|entries|paragraphs?|labels?)\b")
+NET_OPENS_LINE = re.compile(r"\s*(?:(?:[-*+]|\d+\.|>)\s+)*")
 NET_WORD_BEFORE_LABEL = re.compile(r"\b(?:the|a|an|each|every|its|their|this|these|those|whose)[ \t]*$", re.I)
 # what ends a paragraph for the net: a heading, a fence, a quote, a table, or a line opening with a label
 # (`**Checks.**`, `*Lean:*`); a list item and a line opening in bold (`**FamRoute** §8.1`) do not
@@ -1991,17 +2020,36 @@ NET_PARAGRAPH_END = re.compile(r"[ \t]*(?:#|```|~~~|>|\|)|\s*(?:[-*+]\s+|\d+\.\s
                                r"\*[A-Z][\w ’'-]{0,40}:\*)")
 
 
+def net_visible(t: str) -> tuple[str, list[int]]:
+    """`t` as it reads: emphasis markers, code-font ticks and the syntax of a link left out, a link's
+    text kept and its target dropped (`Layer **8**`, `` `§8.1` ``, `[Layer 8](#layer-8)`); with the
+    offset in `t` of each character kept."""
+    keep = bytearray(b"\x01") * len(t)
+    for m in NET_LINK.finditer(t):
+        keep[m.start()] = 0
+        for i in range(m.end(1), m.end()):
+            keep[i] = 0
+    for i, c in enumerate(t):
+        if c in "*`" or c == "_" and not (0 < i < len(t) - 1 and t[i - 1].isalnum() and t[i + 1].isalnum()):
+            keep[i] = 0
+    idx = [i for i in range(len(t)) if keep[i]]
+    return "".join(t[i] for i in idx), idx
+
+
 def net_mentions(t: str, names=frozenset()):
-    """(kind, id, offset, start of its range or None, whether a plural sign or a range holds it) of each
-    id in `t` that a sign names, through its list or range (`Layers 3, 8 and 9`, `§§8.1–8.2`, `Layers 3
-    to 9`: kind `layer` or `section`), and of each bare id with a digit and a dot or a letter (`8.1`, `A.1`, the id of `FamRoute.8.1` when FamRoute
-    is among `names`: kind `bare`); never a bare integer. An id after a dash, `to` or `through` closes a
-    range that opens at the id before it; a plural list of layers goes on in a parenthesis that holds a
-    list of ids alone (`Layers 9 (8, 10)`). A lettered id goes on a list of layers as the reader takes it
-    (`_continue`): not after a spaced dash, not after a comma as a word of the sentence
-    (`LETTERED_IN_PROSE`), and after `Layer` and a lone comma not at all (`(Layer 9, A)`)."""
+    """(kind, id, offset, start of its range or None, whether a plural sign or a range holds it, offset of
+    the sign that opens its list, or of a bare id itself) of each id in `t` that a sign names, through its
+    list or range (`Layers 3, 8 and 9`, `§§8.1–8.2`, `Layers 3 to 9`: kind `layer` or `section`), and of
+    each bare id with a digit and a dot or a letter (`8.1`, `A.1`, the id of `FamRoute.8.1` when FamRoute
+    is among `names`: kind `bare`), never a bare integer nor an id after a locator word (`Theorem 2.1`,
+    `NET_LOCATOR`). An id after a dash, `to` or `through` closes a range that opens at the id before it;
+    a plural list of layers goes on in a parenthesis that holds a list of ids alone (`Layers 9 (8, 10)`).
+    A lettered id goes on a list of layers as the reader takes it (`_continue`): not after a spaced
+    dash, not after a comma as a word of the sentence (`LETTERED_IN_PROSE`), and after `Layer` and a
+    lone comma not at all (`(Layer 9, A)`)."""
     seen = set()
     for m in NET_SIGN.finditer(t):
+        lead = m.start()                              # the sign that opens the list
         kind = "layer" if m.group("lay") else "section"
         plural = m.group(0)[-1] in "sS"
         gap = NET_GAP.match(t, m.end())
@@ -2020,7 +2068,7 @@ def net_mentions(t: str, names=frozenset()):
                 break
             seen.add(tok.start())
             ranged = how in ("dash", "spaced dash", "range word") and prev
-            yield kind, ident, tok.start(), prev if ranged else None, plural or bool(ranged)
+            yield kind, ident, tok.start(), prev if ranged else None, plural or bool(ranged), lead
             sep = NET_SEP.match(t, tok.end())
             if not sep:
                 break
@@ -2032,12 +2080,22 @@ def net_mentions(t: str, names=frozenset()):
                 "range word" if word in ("to", "through") else "join"
             prev = ident
             if sep.group("sign"):
-                kind = "layer" if sep.group("sign")[0] in "Ll" else "section"
+                lead = sep.start("sign")
+                kind = "layer" if sep.group("sign")[0] in "Ll" else "section"    # `LAYER`: L
                 plural, first = sep.group("sign")[-1] in "sS", True
                 how = how if how in ("dash", "range word") else None     # `Layer 3–Layer 9`, `§3.1 to §9.1`
             else:
                 first = False
             tok = NET_TOKEN.match(t, sep.end())
+    for m in NET_LOCATOR.finditer(t):                # `Theorem 2.1`, `Lemmas 3.12–3.13`: a paper's numbers
+        word = m.group(0).strip().lower().rstrip(".")
+        joins = NET_LOCATOR_SEP if word.endswith(("s", "ta", "pp")) else NET_LOCATOR_DASH
+        tok = NET_TOKEN.match(t, m.end())
+        while tok and has_digit(tok.group(0)):
+            seen.add(tok.start())
+            sep = joins.match(t, tok.end())             # a plural word goes on over a list, any over a range
+            tok = NET_TOKEN.match(t, sep.end()) if sep else None
+    last = (None, None)                               # where the bare id before ended, and its list's lead
     for tok in NET_TOKEN.finditer(t):
         ident, at = tok.group(0), tok.start()
         head = ident.split(".", 1)[0]
@@ -2047,7 +2105,9 @@ def net_mentions(t: str, names=frozenset()):
             continue
         if at == tok.start() and at and (t[at - 1].isalnum() or t[at - 1] in "_."):
             continue
-        yield "bare", ident, at, None, False
+        lead = last[1] if last[0] is not None and NET_LOCATOR_SEP.fullmatch(t, last[0], at) else at
+        last = (tok.end(), lead)                      # `Foundations 4.3, 8.2`: a list of bare ids, one lead
+        yield "bare", ident, at, None, False, lead
 
 
 NET_LIST_ITEM = re.compile(r"[ \t]*(?:[-*+]|\d+\.)[ \t]|[ \t]*(?:\n|$)")   # a list item, or a blank line
@@ -2143,8 +2203,54 @@ def net_owner_after(t: str, end: int, names: list[tuple[int, int, str]], plural:
     return None
 
 
-NET_LIST_WORDS = frozenset(("and", "or", "Layer", "Layers", "layer", "layers", "Section", "Sections", "section",
-                            "sections", "s"))
+NET_LIST_WORDS = frozenset(("and", "or", "layer", "layers", "section", "sections", "s", "part", "parts", "step",
+                            "steps", "stage", "stages", "target", "targets"))
+
+
+_LOWER = r"(?:(?![A-ZÀ-ÞĀ-Ž])[^\W\d_])"
+# what may stand between two references of one source (`Kervaire–Milnor §4, p.510, and §§5–6`)
+NET_SOURCE_GAP = re.compile(r"(?:[ \t\n]*,?[ \t\n]*(?:pp?\.[ \t]*\d+(?:[–-]\d+)?|\([^()\n]*\)))*[ \t\n]*[,;]?[ \t\n]*"
+                            r"(?:(?:and|or)[ \t\n]+)?")
+NET_IN_LIST = re.compile(r"(?:§§?|\b(?i:layers?|sections?))[ \t]*(?:[\w.]+[ \t]*(?:,|–|—|-|\band\b|\bor\b|&)[ \t]*)*$")
+# a source written right before a reference, which makes it that source's, not a roadmap's: a key in capitals
+# (`AMFSW §§4.1–4.3`, `PAI Layer 2`, `GS0 §0.32`), an author (`Lee I §§2.2–2.3`, `Banerjee 2018 §4`, `Hiai, §4.1`,
+# `Kervaire–Milnor §4`, `Rubin Chapter V §2`) or a source by name (`the source paper §1.4`)
+_NAME = r"[A-Z]" + _LOWER + r"+\.?(?:[’']" + _LOWER + r"+)?"
+NET_BY_WHOM = re.compile(r"(?:(?P<key>(?<![\w-])(?:[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*|[A-Z][a-z]?[A-Z][A-Za-z]?))|"
+                         r"(?P<who>(?<![\w-])" + _NAME + r"(?:[–-]" + _NAME + r")*(?:\d{4}[a-z]?)?)|"
+                         r"(?P<src>\b(?:papers?|book|article|notes|survey|thesis|monograph|preprint)))"
+                         r"(?P<colon>:)?(?P<comma>,)?(?:[ \t]+(?:[IVX]+|\d{4}[a-z]?|et[ \t]+al\.))?(?P<comma2>,)?"
+                         r"[ \t]*(?:\n[ \t]*)?(?P<paren>\()?$")
+
+
+def net_attributed(t: str, lead: int, kind: str, names) -> bool:
+    """Whether the reference whose list opens at offset `lead` of `t` (its sign, or a bare id) is a
+    source's by the word right before it (`NET_BY_WHOM`): before `§` a key, an author or a source by name;
+    before `Layer` a key of two capitals or more, with nothing between but a colon (`CS:Layer 1`); before a
+    bare id a key or an author, with nothing between or an opening parenthesis (`L 1.1`, `Foundations 4.3`,
+    `Kedlaya, (1.2.4.1)`). Not a roadmap's name, a word that opens a sentence (`Uses 8.1`, `For §2.1a`), a
+    word with a colon (`Internal: 3.1`), a keyword of a unit (`Targets 2.1–2.2`), a single letter after a
+    comma (`K, §6.5`), nor an id of a list (`Layer B, §A.1`)."""
+    m = NET_BY_WHOM.search(t, max(0, lead - 60), lead)
+    if not m or m.end() != lead:
+        return False
+    word = m.group("key") or m.group("who") or m.group("src")
+    if word in names or word in SENTENCE_OPENERS or word.lower() in ("a", "i") or \
+            re.fullmatch(r"(?:part|step|stage|target|section|layer)s?", word, re.I):
+        return False                                  # `Targets 2.1–2.2`: the README's own units
+    if not m.group("colon") and NET_IN_LIST.search(t, max(0, m.start() - 80), m.start()):
+        return False                                  # an id of a list (`Layer B, §A.1`), no source
+    sign = "§" if t.startswith("§", lead) else "bare" if kind == "bare" else "layer"
+    plain = not (m.group("comma") or m.group("comma2") or m.group("paren"))
+    if len(word) == 1 and not (plain and not m.group("colon")):
+        return False                                  # `K, §6.5`: a letter of the sentence, no key
+    if m.group("colon") and not m.group("key"):
+        return False                                  # `Statement: §2.1`, `Internal: 3.1`: a label
+    if sign == "layer":
+        return bool(m.group("key")) and len(word) >= 2 and plain and "\n" not in t[m.end("key"):lead]
+    if sign == "bare":
+        return bool(m.group("key") or m.group("who")) and (plain or bool(m.group("paren")))
+    return not m.group("paren")
 
 
 def net_list_only(t: str) -> bool:
@@ -2160,9 +2266,10 @@ def net_list_only(t: str) -> bool:
         depth -= c == ")" and depth > 0
     rest = "".join(kept)
     for m in NET_TOKEN.finditer(rest):
-        if not (has_digit(m.group(0)) or LETTERED_ID_RE.fullmatch(m.group(0)) or m.group(0) in NET_LIST_WORDS):
+        word = m.group(0)
+        if not (has_digit(word) or LETTERED_ID_RE.fullmatch(word) or word.lower() in NET_LIST_WORDS):
             return False
-    return not NET_TOKEN.sub("", rest).strip(" \t\n,&–—−-§'’*`")
+    return not NET_TOKEN.sub("", rest).strip(" \t\n,&–—−-§'’*`/:")
 
 
 class Goal:
@@ -2519,15 +2626,20 @@ class Goal:
         `rm` the net looks at: each `*Needs:*` or `*Prerequisites:*` paragraph, to the next label in it
         (`*Lean:*`, as the reader ends it) or else to a blank line, a heading, a fence, a quote, a table or
         a line that opens with a label (`NET_PARAGRAPH_END`), a list after the label included; and the text
-        of each subsection whose heading starts with `Dependencies`. The label named in a sentence (`the
-        *Needs:* lines here name ...`, `NET_LABEL_AS_WORD`) opens no statement."""
+        of each subsection whose heading starts with `Dependencies`. A label that opens its line opens a
+        statement; one in running text named as a word of it (`the *Needs:* lines here name ...`,
+        `NET_LABEL_AS_WORD`) does not."""
         rd = rm.readme
         lines, starts = rd.lines, rd.starts
         for no, a, b in rm.needs:
             before = rd.text[starts[no - 1]:a]
             before = before[:[m.start() for m in NEEDS_LABEL.finditer(before)][-1]]
-            if NET_LABEL_AS_WORD.match(rd.text, a) or NET_WORD_BEFORE_LABEL.search(before):
-                continue
+            if NET_OPENS_LINE.fullmatch(before):        # a label that opens its line opens a statement,
+                if no > 1 and lines[no - 2].strip() and NET_WORD_BEFORE_LABEL.search(lines[no - 2]):
+                    continue                            # unless a sentence goes on into it (`... on the⏎*Needs:*`)
+            elif NET_LABEL_AS_WORD.match(rd.text, a) or NET_WORD_BEFORE_LABEL.search(before) or \
+                    before.rstrip()[-1:] not in tuple(".):*]\"”"):
+                continue                                # the label named in running text (`; *Needs:* at the end`)
             end = b
             if b >= len(rd.text) or rd.text[b] == "\n":       # not cut at a label: the paragraph, and a list after it
                 j = bisect.bisect_right(starts, b)
@@ -2582,17 +2694,20 @@ class Goal:
         return rd.find_definition(ident, True) is not None or rd.find_definition(ident, False) is not None
 
     def find_unread(self) -> list[str]:
-        """The net under the exclusion check: each layer or section that `exclude_layers` sets outside the
-        goal that a statement of dependency of a member roadmap names (`net_statements`, `net_mentions`; the
-        ids inside a range included), where the reader's reading of the statement holds no reference to that
-        unit (`self.consumed`: a need, an error, or set aside by a cue). Whose unit an id is: that of the
-        roadmap of `of Name` right after it (`net_owner_after`), or of a name that governs the list it
-        stands in (`net_owner`, `net_list_only`), when that roadmap defines the id and the reader did not
-        drop it as ambiguous (`drop_ambiguous`); else of the README's own roadmap and of every roadmap
-        its clause names (`net_clause`: `§8.1 in FamRoute`, `FamRoute, in particular §8.1`). An id the
-        reader read as a unit of another roadmap (`Alpha §8.1`, `§8.1 of Alpha`, a unit of the README's
-        own roadmap) is that roadmap's; nothing in the text of a layer outside the goal counts. As an
-        error: the place, at the label of a `*Needs:*` paragraph, and what to do."""
+        """The net under the exclusion check: each place in a statement of dependency of a member roadmap
+        (`net_statements`) that names a layer or section `exclude_layers` sets outside the goal
+        (`net_mentions`, on the text as it shows, `net_visible`; the units inside a range included), where
+        the reader took no reference to that unit at that very place (a `Ref` of `self.consumed` whose span
+        covers it: a need, an error, or set aside by a cue). Whose unit an id is: that of the roadmap of
+        `of Name` right after it (`net_owner_after`), whether that roadmap has it or not; else of a name that
+        governs the list it stands in (`net_owner`, `net_list_only`), when that roadmap has the id or the id
+        follows the name with no joiner between (`Name §3.3`), and else the README's own; no roadmap's
+        when a source stands right before it (`net_attributed`: `Lee I §2.2`, `AMFSW §4.3`, and a locator
+        word, `Theorem 2.1`); else of the README's own roadmap and of every roadmap its clause names
+        (`net_clause`: `§8.1 in FamRoute`, `FamRoute, in particular §8.1`). An id the reader read as a unit
+        of another roadmap (`Alpha §8.1`, `§8.1 of Alpha`, a unit of the README's own roadmap) is that
+        roadmap's; nothing in the text of a layer outside the goal counts. As an error: the place, at the
+        label of a `*Needs:*` paragraph, and what to do."""
         if not self.excluded_spans:
             return []
         tree, out = self.tree, {}
@@ -2603,37 +2718,51 @@ class Goal:
         for rm in self.member_roadmaps:
             refs = tree.refs(rm)
             pos = [r.pos for r in refs]
-            text = NET_FENCE.sub(_blank, NET_LINK_TARGET.sub(_blank, rm.plain))
             own = {r.pos for r in refs if not r.citation and (r.target is not None or r.heading)}
             local = sorted((at, at + len(i), rm.name) for clauses in rm.statements.values() for c in clauses
                            for _k, i, _r, at in c.ids if at in own)
             cited = sorted(rm.cite_spans)
             both = sorted(cited + local)
             for no, a, b, end in self.net_statements(rm):
-                seg = text[a:end]
+                seg, src = net_visible(rm.plain[a:end])   # the text as it reads, and where each character is
+                seg = named_in_words(seg, tree.words, rm.name)   # `[class field theory](…) Layer 7`
                 names = self.net_names(seg)
                 if rm not in self.excluded_spans and not any(n in by_name for _s, _e, n in names):
                     continue
-                read = set()
-                for r in refs[bisect.bisect_left(pos, a):bisect.bisect_left(pos, end)]:
-                    if id(r) in self.consumed and (r.heading or r.target):
-                        read.add((r.heading[0].name, r.heading[1]) if r.heading
-                                 else (r.target.roadmap.name, r.target.line))
-                for kind, ident, off, frm, plural in net_mentions(seg, tree.names):
-                    at = a + off
+                read = [(r.span, (r.heading[0].name, r.heading[1]) if r.heading
+                         else (r.target.roadmap.name, r.target.line))
+                        for r in refs[bisect.bisect_left(pos, a):bisect.bisect_left(pos, end)]
+                        if id(r) in self.consumed and (r.heading or r.target)]
+                source_end, sourced_leads = None, set()   # the references that are a source's: their end, lists
+                for kind, ident, off, frm, plural, lead in net_mentions(seg, tree.names):
+                    at = a + src[off]                     # where the id stands in the README
                     line = bisect.bisect_right(rm.readme.starts, at)
                     if self.excluded_line(rm, line):
                         continue
                     if not rm.readme.lines[no - 1].lstrip().startswith("#"):
                         line = no                    # a *Needs:* paragraph: at its label, as the reader's errors
-                    owner = None if at in rm.ambiguous else net_owner_after(seg, off + len(ident), names, plural)
-                    found = None if at in rm.ambiguous or owner else net_owner(seg, off, names)
+                    explicit = net_owner_after(seg, off + len(ident), names, plural)
+                    owner = explicit                 # `§10.1 of Alpha` is Alpha's, whether Alpha has it or not
+                    found = None if owner else net_owner(seg, off, names)
                     if found and net_list_only(seg[found[1]:found[2]]):
-                        owner = found[0]                 # the name governs the list
-                    if owner is not None and owner != rm.name and not self.net_defines(owner, ident):
-                        owner = None                     # that roadmap has no such unit: whose is open
+                        owner = found[0]                 # the name governs the list (`Alpha 3.1, 2.1`)
+                        # right after the name (`Name §3.3`, `` `Name §3.3` ``) it is that roadmap's in any case
+                        explicit = None if NET_JOINER.search(seg, found[1], found[2]) else owner
+                    governed = owner is not None
+                    if owner is not None and not explicit and owner != rm.name and not self.net_defines(owner, ident):
+                        owner = None                     # that roadmap has no such unit: it may be the README's own
+                    sourced = owner is None and not governed and (lead in sourced_leads or net_attributed(
+                        seg, lead, kind, tree.names) or source_end is not None and source_end <= lead and
+                        NET_SOURCE_GAP.fullmatch(seg, source_end, lead) is not None)
+                    if sourced:
+                        source_end = max(source_end or 0, off + len(ident))
+                        sourced_leads.add(lead)
                     if owner is not None:
                         qs = [by_name[owner]] if owner in by_name else []
+                    elif sourced:
+                        qs = []                          # a source's (`Lee I §2.2`, `AMFSW §4.3`), no roadmap's
+                    elif governed:
+                        qs = [rm] if rm in self.excluded_spans else []
                     else:                                # the README's own roadmap, or one named in the clause
                         c0, c1 = net_clause(seg, off)
                         qs = ([rm] if rm in self.excluded_spans else []) + [by_name[n] for n in sorted(
@@ -2646,7 +2775,8 @@ class Goal:
                         inner = q.readme.expand_range(frm, ident, kind == "layer") if frm else None
                         for i in [ident] + [i for i in inner or () if i not in (frm, ident)]:
                             hit = self.excluded_unit(q, kind, i)
-                            if hit and (q.name, hit[0]) not in read:
+                            # read here: a reference the reader took at this very place, to this unit
+                            if hit and not any(s0 <= at < s1 and key == (q.name, hit[0]) for (s0, s1), key in read):
                                 named_as = hit[1] if q is rm else f"{q.name} {hit[1]}"
                                 out[(rm.rel, line, q.name, hit[1])] = (
                                     f"{UMBRELLA_DIR}/{self.path.name}: {rm.rel}/README.md:{line}: names {q.name} "
