@@ -1835,30 +1835,38 @@ cocycle `c` the image of its class in `H¹(K, B_cris ⊗_{ℚ_p} V)` is the clas
 image vanishes, `1 ⊗ c` is the coboundary of some `y ∈ B_cris ⊗_{ℚ_p} V`, and `(ι ⊗ 1)(y)` puts `c` in `Z_f(T)`. When
 `V` is potentially crystalline, every element of `Z_f(T)` is a cocycle (4.1 (a)), continuous because it is `0` modulo
 `p^mT` for `g` near `1` (4.1 (d)). In (b), `c ↦ [c]` maps `Z_f(T)` onto `H¹_f(K, T)` with kernel the coboundaries,
-which lie in `Z_f(T)` (4.1 (a)); `Z_f(T)` is finitely generated (4.2 (a)), and `Z_f(T) ⊗ ℚ_p` is the preimage of
-`H¹_f(K, V)` among the continuous cocycles with values in `V`, every such cocycle having bounded image, so its
-dimension is `dim V − dim H⁰(K, V) + dim H¹_f(K, V)`. In (c), `D_dR(V)/Fil⁰` is the sum of the `gr^u D_dR(V)` with
-`u < 0`, of dimensions `jump(T, u)` over `K` (7.3 (b), (d)).
+which lie in `Z_f(T)` (4.1 (a)). When `R` preserves `T`, every `r ∈ R` acts on `T`, on `V` and on
+`B_cris ⊗_{ℚ_p} V` commuting with `G_K`, so it preserves the cocycles and the coboundaries, `Z_f(T)` (if
+`1 ⊗ c(g) = g(y) − y` for all `g`, then `1 ⊗ rc(g) = g((1 ⊗ r)y) − (1 ⊗ r)y`) and `H¹_f(K, V)`, the kernel of an
+`R`-linear map, hence `H¹_f(K, T)`; and `c ↦ [c]` is `R`-linear. `Z_f(T)` is finitely generated (4.2 (a)), and
+`Z_f(T) ⊗ ℚ_p` is the preimage of `H¹_f(K, V)` among the continuous cocycles with values in `V`, every such cocycle
+having bounded image, so its dimension is `dim V − dim H⁰(K, V) + dim H¹_f(K, V)`. In (c), `D_dR(V)/Fil⁰` is the sum
+of the `gr^u D_dR(V)` with `u < 0`, of dimensions `jump(T, u)` over `K` (7.3 (b), (d)).
 
 Let `T` be a lattice in a representation `V` of `G_K`, with `R` as in 7.2, `Z¹(G_K, T)` the continuous `1`-cocycles,
 `B¹(G_K, T)` the coboundaries, `H¹_f(K, V) = ker(H¹(K, V) → H¹(K, B_cris ⊗_{ℚ_p} V))` the Bloch–Kato condition and
-`H¹_f(K, T)` its preimage in `H¹(K, T)` (SelmerIwasawaCohomology §4.9; PadicHodgeRegulators §1.1).
+`H¹_f(K, T)` its preimage in `H¹(K, T)` (SelmerIwasawaCohomology §4.9; PadicHodgeRegulators §1.1). These groups and
+`Z_f(T)` are `ℤ_p`-modules; `R` *preserves* `T` if `rT ⊆ T` for every `r ∈ R`, as for `R = ℤ_p` and, by the
+definition of a lattice, for `R` the ring of integers of `E`.
 
 (a) A continuous cocycle `c : G_K → T` lies in `Z_f(T)` exactly when its class in `H¹(K, V)` lies in `H¹_f(K, V)`. If
 `V` is potentially crystalline, `Z_f(T) ⊆ Z¹(G_K, T)`, so `Z_f(T)` is the preimage of `H¹_f(K, V)` in `Z¹(G_K, T)`.
 
-(b) If `V` is potentially crystalline, `c ↦ [c]` gives an exact sequence of `R`-modules
-`0 → B¹(G_K, T) → Z_f(T) → H¹_f(K, T) → 0`, and `rk_{ℤ_p} Z_f(T) = rk T − dim H⁰(K, V) + dim H¹_f(K, V)`.
+(b) If `V` is potentially crystalline, `c ↦ [c]` gives an exact sequence of `ℤ_p`-modules
+`0 → B¹(G_K, T) → Z_f(T) → H¹_f(K, T) → 0`, which is a sequence of `R`-modules when `R` preserves `T`, and
+`rk_{ℤ_p} Z_f(T) = rk_{ℤ_p} T − dim_{ℚ_p} H⁰(K, V) + dim_{ℚ_p} H¹_f(K, V)`.
 
 (c) If `V` is potentially crystalline, the number of negative jumps of `T` at the inclusion `ℤ_p ⊂ ℂ_p`, counted with
 multiplicity, is `dim_K D_dR(V)/Fil⁰`; so, given (b), the rank formula 4.2 (a) for `T` is equivalent to the formula
 `dim H¹_f(K, V) = [K : ℚ_p]·dim_K D_dR(V)/Fil⁰ + dim H⁰(K, V)` for this `V`; PadicHodgeRegulators §1.5 states that
 formula for every de Rham `V`, and 4.2 (a) is its case of potentially crystalline `V`.
 
-`Z_f(T)` records the cocycles and not only their classes: its quotient by the coboundaries is `H¹_f(K, T)`. By 7.2
-(e), every potentially crystalline action of a group over `G_p` on a finite free `ℤ_p`-module is of the kind treated
-in 7.2 (d), with a continuous `ρ'`; so (a)–(c) cover every potentially crystalline lattice, with `K = K_Γ` and the
-cocycles `c∘j`. For actions that do not factor through `j`, `Z_f(T)` has no counterpart in the general roadmaps.
+`Z_f(T)` records the cocycles and not only their classes: its quotient by the coboundaries is `H¹_f(K, T)`. The
+sequence of (b) is one of `ℤ_p`-modules: for `R = ℚ_p`, `V = ℚ_p(1)` and `T = ℤ_p(1)`, its first term
+`B¹(G_K, T) ≅ T/T^{G_K} = T` is not a `ℚ_p`-module. By 7.2 (e), every potentially crystalline action of a group over
+`G_p` on a finite free `ℤ_p`-module is of the kind treated in 7.2 (d), with a continuous `ρ'`; so (a)–(c) cover every
+potentially crystalline lattice, with `K = K_Γ` and the cocycles `c∘j`. For actions that do not factor through `j`,
+`Z_f(T)` has no counterpart in the general roadmaps.
 
 *Needs:* 4.1, 4.2, 7.1, 7.2, 7.3; SelmerIwasawaCohomology §4.9 (The Bloch–Kato local condition on `T` and `W`);
 PadicHodgeRegulators §1.1 (The Bloch–Kato local conditions H¹_e, H¹_f, H¹_g), §1.5 (Dimensions of the Bloch–Kato

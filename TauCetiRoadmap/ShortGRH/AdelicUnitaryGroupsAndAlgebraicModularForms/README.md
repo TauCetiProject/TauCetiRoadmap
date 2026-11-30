@@ -2089,12 +2089,24 @@ of `L²_cusp(U(J))^{K_V}` on which the centre acts by a character, which are cus
 for a `(𝔤, K_∞)`-homomorphism `S`, `S(ζ_l)` is a smooth vector of `L²_cusp(U(J))^{K_V}` that is, at every place,
 `K`-highest of the weight of the lowest `K`-type and a Casimir eigenvector with the eigenvalue of `c_{l_w}`, as `ζ_l`
 is (Step 1); so it is fixed by `R(e_l)` (Step 1), it is `T(ζ_l)` for some `T` by (b), and `S` agrees with the
-restriction of `T` on the generator `ζ_l`, hence everywhere. Step 5, (d). By AutomorphicFormsOnReductiveGroups §4.2,
-`𝒜_0(U(J))` (the split centre `A_∞` of `U(J)` is trivial) is a direct sum of copies of the cuspidal automorphic
-representations `Π ≅ Π_∞ ⊗ Π_f`, each with multiplicity `m_cusp(Π)`; homomorphisms from the cyclic module
-`π_l^{K_∞-fin}` commute with this direct sum, and `Hom_{(𝔤,K_∞)}(π_l^{K_∞-fin}, Π_∞ ⊗ Π_f^{K_V})` is `Π_f^{K_V}`, a
-finite-dimensional space, if `Π_∞ ≅ π_l^{K_∞-fin}`, and `0` otherwise, by Schur's lemma for irreducible admissible
-`(𝔤, K_∞)`-modules. Finiteness: 5.4 (e).
+restriction of `T` on the generator `ζ_l`, hence everywhere. As `ζ_l` generates `π_l^{K_∞-fin}` and right translation
+by `G_f` commutes with the action of `(𝔤, K_∞)`, a map `S` takes values in the cusp forms fixed by `θ_V(H)`, for an
+open subgroup `H` of `G_f`, exactly when `S(ζ_l)` is fixed by `θ_V(H)`; so the bijection at the level `gKg⁻¹ ∩ K₀`
+restricts to the bijection at `gKg⁻¹`. As `θ_V` is a homomorphism, `φ(·θ_V(g))∘θ_V = (φ∘θ_V)(·g)` for every function
+`φ` on `U(J)(𝔸_{E⁺})`; with `φ = S(ζ_l)` this is the commutation with translation by `g`. For `a = ∑_b c_b b`, the
+bijections at `K` and at the `bKb⁻¹` are restrictions of the bijection at the level `K′ = K ∩ ⋂_b bKb⁻¹`; summing the
+commutation over `b`, the bijection at `K′` sends `a∘S` to the right translate of `S(ζ_l)∘θ_V` by `a`, and when that
+translate lies in `𝒜(V, e_l, K)`, injectivity at `K′` puts `a∘S` among the maps into `𝒜_0(U(J))^{K_V}`. Elements of
+`𝔄(K)` preserve the `K`-fixed vectors of every complex representation of `G_f`, and the operators of `ℋ(G_f, K)` on
+`K`-fixed vectors are those of the elements of `𝔄(K)` (8.4 (a), (c)). Step 5, (d). By
+AutomorphicFormsOnReductiveGroups §4.2, `𝒜_0(U(J))` (the split centre `A_∞` of `U(J)` is trivial) is a direct sum of
+subspaces stable under `(𝔤, K_∞)` and `G_f` that are copies of the cuspidal automorphic representations
+`Π ≅ Π_∞ ⊗ Π_f`, each with multiplicity `m_cusp(Π)`; its `K_V`-fixed vectors are the sum of the copies of
+`Π_∞ ⊗ Π_f^{K_V}`, on which `ℋ(G_f, K)` acts through `Π_f^{K_V}`. Homomorphisms from the cyclic module `π_l^{K_∞-fin}`
+commute with this direct sum, and `Hom_{(𝔤,K_∞)}(π_l^{K_∞-fin}, Π_∞ ⊗ Π_f^{K_V})` is, as a module over `ℋ(G_f, K)`,
+`Π_f^{K_V}`, a finite-dimensional space, if `Π_∞ ≅ π_l^{K_∞-fin}`, and `0` otherwise, by Schur's lemma for irreducible
+admissible `(𝔤, K_∞)`-modules. The bijection at `K` of (c), an isomorphism of `ℋ(G_f, K)`-modules, carries this
+decomposition to `𝒜(V, e_l, K)`. Finiteness: 5.4 (e).
 
 Let `E` be a CM field, `V = (J, x)` a space with an adelic frame of signs `s`, `θ_V` as in 8.2, and `l = (l_w)` with
 each `l_w` of gap `500n³` for `s`, so that `e_l` is a cusp kernel (5.2 (a)). On `G_∞(s)` put
@@ -2120,9 +2132,14 @@ over `E⁺`. So `F∘θ_V⁻¹` is a cusp form of level `K_V` in the sense of Ar
 `R(e_l)` acts on `L²_cusp(U(J))^{K_V}` as the orthogonal projector onto the image of this bijection.
 
 (c) Restriction to `π_l^{K_∞-fin}` identifies these maps with `Hom_{(𝔤,K_∞)}(π_l^{K_∞-fin}, 𝒜_0(U(J))^{K_V})`. So
-`S ↦ S(ζ_l)∘θ_V` is a linear bijection from `Hom_{(𝔤,K_∞)}(π_l^{K_∞-fin}, 𝒜_0(U(J))^{K_V})` onto `𝒜(V, e_l, K)`, and
-it commutes with right translation by `G_f` (acting on `𝒜_0(U(J))` through `θ_V`), hence with the actions of `𝔄(K)`
-and of `ℋ(G_f, K)` (8.4).
+`S ↦ S(ζ_l)∘θ_V` is a linear bijection from `Hom_{(𝔤,K_∞)}(π_l^{K_∞-fin}, 𝒜_0(U(J))^{K_V})` onto `𝒜(V, e_l, K)`; the
+same holds with `gKg⁻¹`, `g ∈ G_f`, in place of `K`, `𝒜(V, e_l, gKg⁻¹)` being the forms of level `gKg⁻¹` (5.1). Let
+`G_f` act on `𝒜_0(U(J))` by right translation through `θ_V`, and on the maps `S` by composition. For `g ∈ G_f`, right
+translation by `g` maps `𝒜(V, e_l, K)` onto `𝒜(V, e_l, gKg⁻¹)` and `𝒜_0(U(J))^{K_V}` onto `𝒜_0(U(J))^{θ_V(gKg⁻¹)}`,
+and the bijections at `K` and at `gKg⁻¹` commute with translation by `g`: `(g∘S)(ζ_l)∘θ_V = (S(ζ_l)∘θ_V)(·g)`.
+Hence, for `a ∈ ℂ[G_f]` whose right translation preserves `𝒜(V, e_l, K)`, composition with `a` preserves the maps
+into `𝒜_0(U(J))^{K_V}`, and the bijection at `K` commutes with `a`; in particular it commutes with the actions of
+`𝔄(K)` and of `ℋ(G_f, K)` on `K`-fixed vectors (8.4), and it is an isomorphism of `ℋ(G_f, K)`-modules.
 
 (d) As a module over `ℋ(G_f, K)`, `𝒜(V, e_l, K) ≅ ⊕_Π (Π_f^{K_V})^{⊕m_cusp(Π)}`, the sum over the isomorphism classes
 of cuspidal automorphic representations `Π ≅ Π_∞ ⊗ Π_f` of `U(J)` with `Π_∞ ≅ π_l^{K_∞-fin}`, `m_cusp(Π)` their

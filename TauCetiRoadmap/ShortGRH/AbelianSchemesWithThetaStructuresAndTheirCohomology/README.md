@@ -30,8 +30,9 @@ groups, which are algebraic modular forms when the coefficients are algebraic, t
 given by characters are cuspidal types, the pointwise congruence relation gives an identity of correspondences of the
 form of the congruence relation, and the Galois representations of Layer 9 can be taken to be eigenquotients of ℓ-adic
 étale cohomology, crystalline in Fontaine's sense at the safe places over `ℓ`, with the weights in which the
-eigensystem occurs among their Hodge–Tate weights, the cyclotomic character having weight `−1`. The objects of the
-route are one way to prove these results; the route's proofs are stated on them.
+eigensystem occurs among their Hodge–Tate weights there at the base embedding `Φ_{v₀}` of `E`, the cyclotomic
+character having weight `−1`. The objects of the route are one way to prove these results; the route's proofs are
+stated on them.
 
 Along the way the roadmap states the
 classical theory of theta functions on complex tori that the route uses elsewhere: Frobenius' dimension formula with the
@@ -65,16 +66,17 @@ define and the `q`-power Frobenius `F` (10.7 (c)).
 (4) *The Galois representation of an eigensystem* (9.8). For a Hecke eigensystem `θ` at the safe places that occurs in
 a multiset of weights, there is a continuous ℓ-adic representation of `Gal(Ē/E)`, cut out of the total cohomology of
 the base of the model by `θ`, unramified or crystalline at each safe place, with those weights among its Hodge–Tate
-jumps, and with each geometric Frobenius killed by the Hecke polynomial of `θ`.
+jumps there at the base embedding `Φ_{v₀}` of `E`, and with each geometric Frobenius killed by the Hecke polynomial of
+`θ`.
 
 **In standard terms.** The representation can be taken to be the largest quotient of `ℚ̄_ℓ ⊗ ⊕_k H^k_ét(Z_Ω, ℚ_ℓ)`,
 the ℓ-adic étale cohomology of the base `Z` of the model, on which the Hecke operators act by `θ` (10.10, 10.12): it
 is unramified at the safe places prime to `ℓ`, with each geometric Frobenius killed by the Hecke polynomial,
 crystalline in Fontaine's sense at the safe places over `ℓ`, with the Hecke polynomial at `w` killing the power
 `φ^{f_w}` of the crystalline Frobenius on `D_cris`, where `q_w = ℓ^{f_w}`, and it has the given weights among its
-Hodge–Tate weights, the cyclotomic character having weight `−1` (10.11). A representation attached to `θ` in the usual
-sense, with the Hecke polynomials as characteristic polynomials and these weights, has these properties (10.12); the
-theorem gives neither the dimension `n` nor the characteristic polynomials.
+Hodge–Tate weights there at the base embedding `Φ_{v₀}` of `E`, the cyclotomic character having weight `−1` (10.11). A
+representation attached to `θ` in the usual sense, with the Hecke polynomials as characteristic polynomials and these
+weights, has these properties (10.12); the theorem gives neither the dimension `n` nor the characteristic polynomials.
 
 There are ten layers. Layer 1 is theta functions on complex tori; Layer 2 their sizes at torsion points and the analytic
 form of good reduction; Layer 3 PEL data, theta tori and their theta coordinates. Layer 4 treats abelian schemes, line
@@ -2145,14 +2147,19 @@ of GaloisRepresentationsOfUnitaryEigenforms §1.1). Then there is a continuous r
 is an arithmetic Frobenius for `q_w` at `A`;
 (b) if `A` lies over `ℓ`, the restriction of `ρ` to the decomposition group of `A` is crystalline, and `P_w` kills its
 linear Frobenius at every such `s`;
-(c) every `h ∈ J` is a Hodge–Tate jump of `ρ` at `A` for every local datum whose complex embedding of `E` is `Φ_{v₀}`.
+(c) for every local datum `(e, j)` at `A` and every `g ∈ Gal(ℚ̄_ℓ/ℚ_ℓ)` with `ι_ℓ^{−1}∘g^{−1}∘e|_E = Φ_{v₀}`, every
+`h ∈ J` is a Hodge–Tate jump, along `(e, j)` and at the embedding of `ℚ̄_ℓ` given by `g`, of the restriction of `ρ` to
+the decomposition group of `A` (GaloisRepresentationsOfUnitaryEigenforms §1.3).
 
 **In standard terms.** By 10.10 the cohomology `V^k(Z)` is the ℓ-adic étale cohomology `H^k_ét(Z_Ω, ℚ_ℓ)`, compatibly
 with the action of `Gal(Ω/E)` and with the Hecke operators, and the largest quotient `ρ_ét` of
 `ℚ̄_ℓ ⊗ ⊕_{k ≤ 2d} H^k_ét(Z_Ω, ℚ_ℓ)`, `d` the relative dimension of `Z`, on which the Hecke operators act by `ι_ℓθ`
 satisfies (a)–(c) (10.12 (a)). By 10.11, (b) and (c) say that `ρ` is crystalline in Fontaine's sense at the places
-over `ℓ` above safe places, with `P_w(φ^{f_w}) = 0` on `D_cris`, and has every `h ∈ J` among its Hodge–Tate weights,
-the cyclotomic character having weight `−1` (10.11 (c)). The standard theorem of this kind is
+over `ℓ` above safe places, with `P_w(φ^{f_w}) = 0` on `D_cris`, and has every `h ∈ J` among its Hodge–Tate weights at
+the embeddings of its coefficients that (c) attaches to `Φ_{v₀}`, the cyclotomic character having weight `−1`:
+`ℂ_ℓ(−h)` occurs in `ℂ_ℓ ⊗_{L,γ} ρ_L`, for a descent `ρ_L` of `ρ` to a finite extension `L` of `ℚ_ℓ` and such an
+embedding `γ` of `L`, as a semilinear representation of the open subgroup of the decomposition group that fixes `γ(L)`
+through the local datum (10.11 (c)). The standard theorem of this kind is
 PotentialAutomorphyInfrastructurePartII §3.6, which attaches to a constituent of algebraic modular forms on a definite
 unitary group, under its hypotheses, a semisimple representation of rank `a` whose Frobenius polynomials are Hecke
 polynomials of the same shape; a representation with the properties listed in 10.12 (b) for `θ` and the weights `J`
@@ -2189,8 +2196,13 @@ has a signed frame `(x, J)` with `J` a reflection, and the unitary PEL data of P
 
 *Proof route:* (a) `Φ_v(ξ)` is purely imaginary with positive imaginary part for every `v`, so `ξ̄ = −ξ`. For a
 reflection `J` with `Φ_{v₀}(β)J` positive definite, `J` is self-adjoint for `Φ_{v₀}(β)`, which is therefore positive
-on the line of `J` and negative on its complement; this gives the signature, shows that `h_J(√−1)` preserves `ψ_β`,
-and gives `ψ_β(y, h_J(√−1)y) = 2 Im Φ_{v₀}(ξ)·y_{v₀}ᴴΦ_{v₀}(β)Jy_{v₀} + Σ_{v ≠ v₀} 2 Im Φ_v(ξ)·y_vᴴΦ_v(β)y_v > 0`,
+on the line of `J` and negative on its complement, the two being orthogonal; this gives the signature and the diagonal
+form of `h_J(√−1)`. As `ψ_β` is the sum over `v` of the forms `2 Re(Φ_v(ξ)·u′ᴴΦ_v(β)u)` on the factors of `v`, an
+operator that is complex-linear on each factor has for `ψ_β` the adjoint that it has for the hermitian forms `Φ_v(β)`:
+for `z = a + b√−1`, that of `h_J(z)` is `a − b√−1·J` at `v₀`, as `J` is self-adjoint, and `z̄` at `v ≠ v₀`, that is,
+`h_J(z)^* = h_J(z̄)`. Hence `h_J(z)^*h_J(z) = h_J(|z|²) = |z|²`; `ψ_β(y, h_J(√−1)y′)` is symmetric in `(y, y′)`
+because `h_J(√−1)^* = −h_J(√−1)` and `ψ_β` is alternating; and its value at `y′ = y` is
+`ψ_β(y, h_J(√−1)y) = 2 Im Φ_{v₀}(ξ)·y_{v₀}ᴴΦ_{v₀}(β)Jy_{v₀} + Σ_{v ≠ v₀} 2 Im Φ_v(ξ)·y_vᴴΦ_v(β)y_v > 0`,
 `y_v` being the component of `y` at `v`. (b) For `y = xa`, `z = xb` with `a, b ∈ 𝔸_fⁿ` one has `zᴴβy = ε·bᴴa`. As `E`
 is dense in `𝔸_f`, `L_x` is dense in `xÔⁿ`, and by the continuity of `ψ_f` the condition `ψ_β(y, L_x) ⊂ ℤ` on
 `y = xa ∈ Eⁿ` becomes `ψ_f(ξ·bᴴ(εa)) = 1` for all `b ∈ Ôⁿ`, that is `[εa] ∈ T`, equivalently `[a] ∈ T`, since `T` is
@@ -2213,8 +2225,11 @@ occur. Let `x` be a frame for `β`, with `xᴴβx = ε·1`. Write
 acts by `√−1·J` on the factor of `v₀` and by `√−1` on the factor of each `v ≠ v₀`, the factors being identified with
 `ℂⁿ` through `Φ_v` as in 3.1.
 (a) `(E, a ↦ ā, Φ, (Eⁿ, H_β), ξ)` are data of PELModuli §M5.5, with `δ = ξ`, of signature `(1, n − 1)` at `Φ_{v₀}` and
-`(n, 0)` at `Φ_v` for `v ≠ v₀`; their scalar form is `ψ_β`, and `h_J` is an `h` of §M5.5 for them: it commutes with
-`E`, preserves `ψ_β`, and `ψ_β(y, h_J(√−1)y) > 0` for `y ≠ 0`.
+`(n, 0)` at `Φ_v` for `v ≠ v₀`; their scalar form is `ψ_β`, and `h_J` is an `h` of §M5.5 for them: a homomorphism of
+`ℝ`-algebras that commutes with `E`, has `h_J(z̄) = h_J(z)^*` for `z ∈ ℂ`, `*` being the adjoint for `ψ_β`, that is
+`ψ_β(h_J(z)y, y′) = ψ_β(y, h_J(z̄)y′)` (so `h_J(z)` multiplies `ψ_β` by `|z|²`, and `h_J(√−1)` preserves it), and
+makes `(y, y′) ↦ ψ_β(y, h_J(√−1)y′)` symmetric and positive definite; in suitable `H_β`-orthogonal bases, `h_J(√−1)`
+is `diag(√−1, −√−1·1_{n−1})` on the factor of `v₀` and `√−1` on the others.
 (b) `L_x` is an `𝓞_E`-lattice with `ψ_β(L_x, L_x) ⊂ ℤ`. Its dual `L_x^# = {y ∈ Eⁿ : ψ_β(y, L_x) ⊂ ℤ}` consists of the
 `y` with `[x^{−1}y] ∈ T`, and `y ↦ [x^{−1}y]` induces `L_x^#/L_x ≅ T`; so `[L_x^# : L_x] = #T` is odd, and
 `(𝓞_E, a ↦ ā, L_x, 2π√−1·ψ_β, h_J)` is an integral PEL datum (PELModuli §M0.5).
@@ -2589,26 +2604,43 @@ CrystallineRepresentationsAndKisinModules §§7.2–7.4 apply, through §7.2 (d)
 (c) for the jumps. §7.2 (a), (b) identify `D_max = (B_max ⊗ ρ_L)^{D_A}` with `D_cris` compatibly with `φ` and give
 (a); on `D_max` the linear Frobenius at a Weil pair `(s, f_w)` with `s ∈ D_A` is `φ^{f_w}`, because `s` fixes `D_max`
 (§7.4 (b)), and a polynomial kills the `B_max`-linear extension of an endomorphism of `D_max` exactly when it kills
-the endomorphism (§7.4 (c)), which gives (b); a crystalline `ρ_L|_{D_A}` is de Rham (§7.3 (d)), and by §7.3 (b) the
-jump at `h` is the multiplicity of `ℂ_ℓ(−h)`, which gives (c).
+the endomorphism (§7.4 (c)), which gives (b). In (c), `j(s)` fixes `γ(a)` for `s ∈ D_γ` and `a ∈ L`, so
+`j(s) ⊗ ρ_L(s)` sends `cγ(a) ⊗ v` and `c ⊗ av` to the same element, and the action on `W_γ` is well defined. `W_γ` is
+the summand of `ℂ_ℓ ⊗_{ℚ_ℓ} ρ_L` cut out by the idempotent of `ℂ_ℓ ⊗_{ℚ_ℓ} L` at `γ`, which `D_γ` fixes; as a
+crystalline `ρ_L|_{D_A}` is de Rham, hence Hodge–Tate (§7.3 (d)), so is `W_γ` for `D_γ`. A decomposition
+`W_γ ≅ ⊕_u ℂ_ℓ(−u)^{m_u}` restricts to every open subgroup `D′` of `D_γ`, and `m_u` is the dimension of `W_γ(u)^{D′}`
+over the field fixed by `j(D′)` (Tate's theorem and Ax–Sen–Tate, as in the proof route of §7.3), so it does not depend
+on `D′`. For `D′ = j^{−1}(G_{L₁})`, `L₁ ⊂ ℚ̄_ℓ` a finite Galois extension of the closure of `e(E)` containing `γ(L)`,
+§7.3 (b), (c) make `m_u` the multiplicity of `u` as a jump of `ρ` along `(e, j)` at `g`, which does not depend on
+`ρ_L`. These jumps do not change when `(e, j, g)` is replaced by `(g^{−1}∘e, s ↦ g^{−1}j(s)g, 1)`, the Hodge–Tate maps
+of §3.1 being composed with `g^{−1}`, nor when `(e, j)` is replaced by `(e∘d, s ↦ j(dsd^{−1}))` for `d ∈ D_A`, the
+maps being composed with `ρ(d)`, since `χ` takes the same value at conjugate elements; and two local data at `A` with
+the same restriction to `E` differ by such a `d`, so the jumps depend only on `ι_ℓ^{−1}∘g^{−1}∘e|_E`.
 
 Let `ρ` be a continuous representation of `Gal(Ω/E)` on `ℚ̄_ℓ^m` satisfying (b) and (c) of 9.8, for instance the
 representation of 9.8, and `A` a place of `Ω` over `ℓ` above a safe place `w`, with decomposition group `D_A`,
 identified through `A` with the absolute Galois group of the completion `E_w`; let `E_{w,0}` be the maximal unramified
 subfield of `E_w` and `f_w = [E_{w,0} : ℚ_ℓ]`, so that `q_w = ℓ^{f_w}`. Then `ρ` is the scalar extension of a
-representation `ρ_L` on `L^m` for a finite extension `L` of `ℚ_ℓ`, and:
+representation `ρ_L` on `L^m` for a finite extension `L ⊂ ℚ̄_ℓ` of `ℚ_ℓ`, and:
 (a) `ρ_L|_{D_A}` is crystalline in Fontaine's sense: `D_cris = (B_cris ⊗_{ℚ_ℓ} ρ_L)^{D_A}` has dimension
 `dim_{ℚ_ℓ} ρ_L` over `E_{w,0}`;
 (b) `P_w(φ^{f_w}) = 0` on `D_cris ⊗_L ℚ̄_ℓ`, `φ^{f_w}` being the `E_{w,0}`-linear power of the crystalline Frobenius;
-(c) for every `h ∈ J` and every local datum at `A` whose complex embedding of `E` is `Φ_{v₀}` (9.8 (c)), `ℂ_ℓ(−h)`
-occurs in `ℂ_ℓ ⊗_{ℚ̄_ℓ} ρ`, on which `D_A` acts semilinearly through the local datum: `h` is a Hodge–Tate weight of
-`ρ|_{D_A}` in the convention in which the cyclotomic character has Hodge–Tate weight `−1`, and `−h` is one in the
-convention of CrystallineRepresentationsAndKisinModules §7.3 (b), in which the cyclotomic character has weight `+1`.
+(c) for every local datum `(e, j)` at `A` and every `g ∈ Gal(ℚ̄_ℓ/ℚ_ℓ)`, with `γ = g|_L`, `D_γ` the open subgroup of
+the `s ∈ D_A` for which `j(s)` fixes `γ(L)` pointwise, and `W_γ = ℂ_ℓ ⊗_{L,γ} ρ_L`, on which `s ∈ D_γ` acts
+semilinearly by `j(s) ⊗ ρ_L(s)`: `W_γ` is a direct sum of twists `ℂ_ℓ(−u)`, the multiplicity of `ℂ_ℓ(−u)` being that
+of `u` as a Hodge–Tate jump of `ρ|_{D_A}` along `(e, j)` at the embedding of `ℚ̄_ℓ` given by `g`
+(GaloisRepresentationsOfUnitaryEigenforms §1.3). So if `ι_ℓ^{−1}∘g^{−1}∘e|_E = Φ_{v₀}`, as in 9.8 (c), then `ℂ_ℓ(−h)`
+occurs in `W_γ` for every `h ∈ J`: `h` is a Hodge–Tate weight of `W_γ`, that is of `ρ_L|_{D_A}` at the embedding `γ`
+of its coefficients, in the convention in which the cyclotomic character has Hodge–Tate weight `−1`, and `−h` is one
+in the convention of CrystallineRepresentationsAndKisinModules §7.3 (b), in which the cyclotomic character has weight
+`+1`. The multiplicities do not change when `D_γ` is replaced by an open subgroup or `ρ_L` by a descent of `ρ` to
+another finite extension of `ℚ_ℓ`, and they depend on `(e, j)` and `g` only through `ι_ℓ^{−1}∘g^{−1}∘e|_E`.
 Conversely, (a)–(c) give (b) and (c) of 9.8.
 
 *Needs:* 9.7, 9.8; CrystallineRepresentationsAndKisinModules §3.1 (crystallinity, linear Frobenius, Hodge–Tate jumps);
 CrystallineRepresentationsAndKisinModules §7.2 (Crystalline representations), §7.3 (Hodge–Tate jumps), §7.4 (The
-linear Frobenius and the Weil–Deligne representation); ArithmeticGaloisRepresentations §1.5 (Descent from `ℚ̄_ℓ`).
+linear Frobenius and the Weil–Deligne representation); ArithmeticGaloisRepresentations §1.5 (Descent from `ℚ̄_ℓ`);
+GaloisRepresentationsOfUnitaryEigenforms §1.3 (local data, jumps).
 
 ### 10.12 The eigenquotient of étale cohomology
 
@@ -2624,7 +2656,7 @@ repeated for it: 9.1 (b), and 9.1 (a) applied to the congruence relation of the 
 (b); 9.7 (d), the Hodge–Tate comparison (PadicComparisonForFunctorCohomology §6.5), the fixed point formula
 (CohomologyOfFunctorsOnTestRings §7.5) and 9.5 (c) give (c). 10.11 restates (b) and (c). (b) By the Cayley–Hamilton
 theorem, `P_w(r(s)) = 0` and `P_w(φ^{f_w}) = 0` on `D_cris`, and 10.11 turns the second into the statement on the
-linear Frobenius.
+linear Frobenius and the occurrence of the `ℂ_ℓ(−h)` into the jumps of 9.8 (c).
 
 Let `𝓜`, `Z`, `R`, `ℓ`, `ι_ℓ`, `θ` and `J` be as in 9.8, `d` the relative dimension of `Z`, and `ρ_ét` the
 eigenquotient (9.7) of the family `H^k_ét(Z_Ω, ℚ_ℓ)`, `0 ≤ k ≤ 2d`, of representations of `Gal(Ω/E)`, for the
@@ -2633,12 +2665,15 @@ operators `t(w, j)` of 10.10 (a) and the eigenvalues `ι_ℓθ(w, j)`: the large
 (a) `ρ_ét` is continuous and satisfies (a), (b) and (c) of 9.8: it is trivial on the inertia groups of the places over
 safe places prime to `ℓ`, with each geometric Frobenius of norm `q_w` killed by `P_w`, crystalline in Fontaine's sense
 at the places over `ℓ` above safe places, with `P_w(φ^{f_w}) = 0` on `D_cris`, and has every `h ∈ J` among its
-Hodge–Tate weights as in 10.11 (c).
+Hodge–Tate weights as in 10.11 (c): at each such place `A`, `ℂ_ℓ(−h)` occurs in the representation `W_γ` of the open
+subgroup `D_γ` of `D_A` that 10.11 (c) builds from a descent of `ρ_ét` to a finite extension of `ℚ_ℓ`, for every local
+datum `(e, j)` at `A` and every `g ∈ Gal(ℚ̄_ℓ/ℚ_ℓ)` with `ι_ℓ^{−1}∘g^{−1}∘e|_E = Φ_{v₀}`.
 (b) Let `r` be a continuous representation of `Gal(Ω/E)` on `ℚ̄_ℓ^m` such that at every place `A` of `Ω` over a safe
 place `w`: if `ℓ` is a unit at `A`, `r` is trivial on the inertia group of `A` and `P_w` is the characteristic
 polynomial of `r(s)` for each `s` as in 9.8 (a); if `A` lies over `ℓ`, `r|_{D_A}` is crystalline and `P_w` is the
-characteristic polynomial of `φ^{f_w}` on `D_cris`; and every `h ∈ J` is a Hodge–Tate weight of `r|_{D_A}` as in 10.11
-(c). Then `r` satisfies (a)–(c) of 9.8.
+characteristic polynomial of `φ^{f_w}` on `D_cris`; and, for every `h ∈ J`, every local datum `(e, j)` at `A` and
+every `g ∈ Gal(ℚ̄_ℓ/ℚ_ℓ)` with `ι_ℓ^{−1}∘g^{−1}∘e|_E = Φ_{v₀}`, `ℂ_ℓ(−h)` occurs in the representation `W_γ` that
+10.11 (c) builds from a descent of `r` to a finite extension of `ℚ_ℓ`. Then `r` satisfies (a)–(c) of 9.8.
 
 So the conclusion of 9.8 follows from the existence of a representation attached to `θ` in the usual sense with the
 weights `J`, while it records neither the dimension of `ρ`, nor its semisimplicity, nor its characteristic
@@ -2674,7 +2709,7 @@ finite type (in 5.4), `AlgebraicGeometry.Scheme.Hom.existsUnique_section_of_valu
   PadicComparisonForFunctorCohomology §§6.5, 7.6.
 - Crystalline representations through `B_max`, linear Frobenius and Hodge–Tate jumps (Conventions, 9.7, 9.8):
   CrystallineRepresentationsAndKisinModules §3.1.
-- Hecke polynomials, local data and weights with their jumps (9.6, 9.8):
+- Hecke polynomials, local data and weights with their jumps (9.6, 9.8, 10.11):
   GaloisRepresentationsOfUnitaryEigenforms §§1.1, 1.3.
 - Adeles, Hecke operators of `GL_n` at a place, and the change of signs of elliptic similitudes (3.1, 8.1, 9.4):
   AdelicUnitaryGroupsAndAlgebraicModularForms §§2.1, 3.1, 7.9.

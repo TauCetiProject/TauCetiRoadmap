@@ -199,6 +199,13 @@ derivative. Given `β < Re ρ`, the proof chooses a prime `d` of the class for w
 `s > β` (for `s ≥ 1` there is no zero). Landau's lemma for the transform of a function bounded above by `e^{(β−1)v}`
 then forbids a pole at `ρ`; so every `E_ψ`, hence every `L(·, ψ)`, is nonzero at `ρ ≠ 1`.
 
+*The transform of the remainder*, which the criterion and 6.2 use. Let `d` be an odd prime and `q ≥ 1` prime to `d`.
+Then `G_q(1)` is real, so that `c_q = G_q(1)`, and
+
+`∫₀^∞ R_q(e^v)e^{(1−s)v} dv = (G_q(s)/s − c_q)/(s − 1)`   for every `s` with `Re s > 2`
+
+(the integral converges absolutely, as `|R_q(e^v)| ≤ |R_q(1)| + 13e^v` for `v ≥ 0` by 0.1 (c)).
+
 Let `q₀ ≥ 1` with `8 | q₀`, let `d₀ ≡ 7 (mod 8)` be prime to `q₀`, and let `β > 1/2`. Suppose that for every prime
 `d ≡ d₀ (mod q₀)` one has `R_{q₀}^{(d)}(x) ≤ x^{β−1}` for all large real `x`. Then `L(ρ, ψ) ≠ 0` for every Dirichlet
 character `ψ` modulo `q₀` and every `ρ ≠ 1` with `Re ρ > β`.
@@ -220,7 +227,7 @@ the class has no zero of any `L(s, ξ·(·/d))`, `ξ` modulo `N`, in `β ≤ Re 
 
 [ShortProof], `New/Reduction/Zeros/Criterion` (`New.LFunction_ne_zero_of_primeRemainder_le`);
 `New/Reduction/Zeros/PrimeError` (`New.LSeries_lambdaKResidueClass_eq_add_logDerivMean`,
-`New.integral_primeRemainder`, `New.isPolar_primeRemainder`)
+`New.integral_primeRemainder`, `New.ofReal_re_logDerivMean_one`, `New.isPolar_primeRemainder`)
 
 ## Layer 1: colength, heights and twisted lattices
 
@@ -787,10 +794,13 @@ Let `P` be parameters and `s ≥ 0`, `l₀ = l₀(s)`.
 of `3` with `r ≥ x⁵`, `2^s = m^{22}`, `x₁ = ⌊e^W⌋` and `b` the least multiple of `q₁x₁` above `e^{W⁶}`. The `b`-places
 come from 3.6 (b) with `L = kt`, so that `T ≤ #Φ_b·W⁶ ≤ #Φ_b log b`. The primes come from windows: fix an integer
 `n₀ ≥ 1` with `99q₀d < n₀ε/6`; for large `W` every window `[U, U + W]` with `W ≤ U ≤ W^{n₀+7}` contains `log p` for a
-prime `p ≡ 1` modulo `(q₀d)^j`, for each `j > 1` with `(q₀d)^j ≤ W^{n₀+7}`. Taking `h_K + 1` primes
-`p ≡ 1 (mod q₂²)` in disjoint windows of `[10 log b, 11 log b]`, each splits in `K` as `𝔭𝔭′` with both factors of
-norm `p` (as `p ≡ 1 (mod d)`), and by the pigeonhole principle some product `𝔭_i𝔭′_j` with `i ≠ j` is principal, which
-gives `π̄_M` with norm `p_ip_j`. The level `N` is a prime `≡ 1 (mod q₂²)` with `log N` in the window of length
+prime `p ≡ 1` modulo `(q₀d)^j`, for each `j > 1` with `(q₀d)^j ≤ W^{n₀+7}`, by ZeroFreeRegionsAndPrimesInShortWindows
+§2.2 (c) with the fixed modulus `q₀d` (written `m` there; divisible by `4`, as `16 ∣ q₀`) and `A = n₀ + 7`. The
+windows used start in `[10 log b, 24m log b]` and the modulus is `q₂² = (q₀d)^{2s+12}`; for large `x`,
+`W ≤ 10 log b`, `24m log b ≤ W^{n₀+7}` and `q₂² ≤ W^{n₀}`, as `m ≤ 2^s ≤ W^{n₀}` and `s ≤ 32 log x`. Taking `h_K + 1`
+primes `p ≡ 1 (mod q₂²)` in disjoint windows of `[10 log b, 11 log b]`, each splits in `K` as `𝔭𝔭′` with both factors
+of norm `p` (as `p ≡ 1 (mod d)`), and by the pigeonhole principle some product `𝔭_i𝔭′_j` with `i ≠ j` is principal,
+which gives `π̄_M` with norm `p_ip_j`. The level `N` is a prime `≡ 1 (mod q₂²)` with `log N` in the window of length
 `W ≤ √(log b)` at `log N₋`, and `N ≡ 1 (mod 4)` is a sum of two squares `u² + v²`, so `π_N = u + vi` with `i ∈ E`. The
 inequalities between the scales hold for large `x` because `ε < 1/100`.
 
@@ -799,15 +809,16 @@ Let `P` be parameters and `0 < ε < 1/100`. For every large integer `x` there ar
 `m ≥ √x`, `r` the least power of `3` with `r ≥ x⁵`; and then `x^{ε/6} − 1 ≤ log x₁` and
 `x^ε ≤ log b ≤ x^ε + 1`.
 
-*Needs:* 2.1, 2.3, 3.1, 3.2, 3.6; AnalyticNumberTheoryPartI §0.32 (primes `≡ 1` modulo a modulus at most a power of
-`log p`, with `log p` in a window of length at least `1`); ImaginaryQuadraticClassNumber §2.1 (the splitting
-dictionary, for `d` a prime `≡ 7 (mod 8)` and `K = ℚ(√−d)`, of discriminant `D = −d`: `χ_D` is a Dirichlet character
-modulo `d`, so a rational prime `p ≡ 1 (mod d)` has `χ_D(p) = 1`, and `p𝒪_K` is then the product of two prime ideals,
-each of norm `p`; [ShortProof] `Lib/General/NumberTheory/ImaginaryQuadraticField.lean`
-(`New.QuadField.q_eq_iff_chiK_ne_neg_one`, `New.QuadField.prime_inert_or_eq_mul`)); Mathlib
-`Ideal.absNorm_span_singleton` (with the norm `ππ̄` of an element `π` of `K`: a principal ideal `(π)` of `𝒪_K` of norm
-`n` has `ππ̄ = n`; [ShortProof] the same file (`New.QuadField.absNorm_span_eq_mul_star`)),
-`NumberField.classNumber`, `Nat.Prime.sq_add_sq`.
+*Needs:* 2.1, 2.3, 3.1, 3.2, 3.6; ZeroFreeRegionsAndPrimesInShortWindows §2.2 (Primes `≡ 1` modulo powers of a fixed
+modulus in logarithmic windows), (c) (with `q₀d` for its modulus `m` and `A = n₀ + 7`: for all large `W`, every
+`k ≥ 2` with `(q₀d)^k ≤ W^A` and every `U` with `W ≤ U ≤ W^A`, some prime `p ≡ 1 (mod (q₀d)^k)` has
+`U ≤ log p ≤ U + W`); ImaginaryQuadraticClassNumber §2.1 (the splitting dictionary, for `d` a prime `≡ 7 (mod 8)` and
+`K = ℚ(√−d)`, of discriminant `D = −d`: `χ_D` is a Dirichlet character modulo `d`, so a rational prime `p ≡ 1 (mod d)`
+has `χ_D(p) = 1`, and `p𝒪_K` is then the product of two prime ideals, each of norm `p`; [ShortProof]
+`Lib/General/NumberTheory/ImaginaryQuadraticField.lean` (`New.QuadField.q_eq_iff_chiK_ne_neg_one`,
+`New.QuadField.prime_inert_or_eq_mul`)); Mathlib `Ideal.absNorm_span_singleton` (with the norm `ππ̄` of an element `π`
+of `K`: a principal ideal `(π)` of `𝒪_K` of norm `n` has `ππ̄ = n`; [ShortProof] the same file
+(`New.QuadField.absNorm_span_eq_mul_star`)), `NumberField.classNumber`, `Nat.Prime.sq_add_sq`.
 
 [ShortProof], `New/Reduction/Data/Existence` (`New.eventually_exists_data`, `New.Parameters.IsAdmissibleData`,
 `New.Parameters.IsLargeScale.exists_isAdmissibleData`, `New.eventually_exists_data_of_isAdmissibleData`,
@@ -1109,11 +1120,19 @@ from the main inequality at the data of that point and the prime number theorem 
 `rem ≤ f·a·(log b)⁵/m`, and `f = φ(q₀)#Φ_a`, `#Φ_a ≤ #Φ_b log b`. (b) takes the data of 3.7 at `x`, with
 `log b ≤ 2x^ε`, `m ≥ √x` and `log x₁ ≥ x^{ε/12}`; the prime number theorem for `R_q`, `|R_q(y)| ≤ (log y)^{−B}` for all
 large `y`, at `q = q₀` and `q = 1` with `B ≥ 24/ε`, gives `|R_{q₀}(x₁)|, |R₁(x₁)| ≤ x^{−2}`, and the three terms add up
-to at most `(64φ(q₀) + 3)x^{−1/2+6ε}`. [ShortProof] proves that prime number theorem by a Tauberian theorem for the
-transform of `v ↦ R_q(e^v)` with the zero-free regions of the finitely many L-functions; it follows from the
-Siegel–Walfisz theorem at the moduli `q` and `qd` by orthogonality and partial summation, the constant being `c_q` by the
-Dirichlet series of `λ_q` (0.2). (c) passes from integers to real `y` by 0.1 (c), `R(y) − R(⌊y⌋) ≤ 26/y` for `y ≥ 2`,
-and `⌊y⌋^u ≤ 2y^u` for `−1 ≤ u ≤ 0`, applying (b) with `min(1/200, ε/7)` in place of `ε`.
+to at most `(64φ(q₀) + 3)x^{−1/2+6ε}`. That prime number theorem holds for every natural number `B`, every odd prime
+`d` and every `q ≥ 1` prime to `d` (here `d > 64` by 2.1 (a), and `q₀`, which divides `q₁(s)`, is prime to `d` by
+2.1 (d)): it is the conclusion of the Tauberian theorem ZeroFreeRegionsAndPrimesInShortWindows §2.1 for the function
+`v ↦ R_q(e^v)` and `F(s) = G_q(s)/s`, whose hypotheses hold. The function is measurable, and
+`|R_q(e^v) − R_q(e^u)| ≤ 13(e^{v−u} − 1) ≤ 26(v − u)` for `0 ≤ u ≤ v ≤ u + 1` by 0.1 (c). The transform of 0.2,
+`∫₀^∞ R_q(e^v)e^{(1−s)v} dv = (G_q(s)/s − c_q)/(s − 1)` on `Re s > 2`, is the identity that the theorem asks, as
+`F(1) = G_q(1) = c_q`, `G_q(1)` being real. ZeroFreeRegionsAndPrimesInShortWindows §1.4 (c), for the finitely many
+characters `ψ` modulo `q` and their twists `ψχ_K` modulo `qd`, gives for all large `l` that no `E_ψ` and no
+`E_{ψχ_K}` vanishes on `Re s ≥ 1 − l^{−25}`, `|s| ≤ e^l`, and that their logarithmic derivatives are at most `2l^{25}`
+there; so `|G_q(s)| ≤ 4l^{25} + 1` there, and on `Re s ≥ 1 − l^{−26}`, `|s| ≤ e^l`, where `Re s ≥ 1/2`, `F` is
+holomorphic with `|F(s)| ≤ 8l^{25} + 2 ≤ l^{26}` for `l ≥ 10`: the hypothesis on `F`, with `A = 26`. (c) passes from
+integers to real `y` by 0.1 (c), `R(y) − R(⌊y⌋) ≤ 26/y` for `y ≥ 2`, and `⌊y⌋^u ≤ 2y^u` for `−1 ≤ u ≤ 0`, applying
+(b) with `min(1/200, ε/7)` in place of `ε`.
 
 Let `P = (q₀, d)` be parameters and `R_q = R_q^{(d)}`.
 
@@ -1124,11 +1143,16 @@ Let `P = (q₀, d)` be parameters and `R_q = R_q^{(d)}`.
 **In standard terms.** If no Dirichlet L-function modulo `q₀` or modulo `q₀d` has a zero in `Re s > 1/2`, 7.4 (d)
 gives the two-sided bound `|R_{q₀}(y)| ≤ C_{q₀}·y^{−1/2}` for every `y ≥ 2`, with `C_{q₀}` depending on `q₀` and `d`,
 which implies (b) and (c). So (b) and (c) are consequences of the end theorems; the route proves them with no
-hypothesis on zeros, and 6.3 derives the end theorems from (c).
+hypothesis on zeros, and 6.3 derives the end theorems from (c). The prime number theorem for `R_q` at the fixed moduli
+`q = q₀` and `q = 1` that the proof of (b) uses also follows from the Siegel–Walfisz theorem at the moduli `q` and
+`qd`, by orthogonality and partial summation (ZeroFreeRegionsAndPrimesInShortWindows §4.2 (a)); the route does not use
+that theorem.
 
-*Needs:* 0.1, 2.1, 3.3, 3.7, 4.2, 6.1; AnalyticNumberTheoryPartI §0.32 (the Siegel–Walfisz theorem);
-RieszSumsOverPrimesAndExceptionalZeros §1.4i (the prime number theorem for the Riesz remainder of a character);
-RiemannHypothesisStatementsAndConsequences §8.4a (the transform of a Riesz sum, for the value of the constant).
+*Needs:* 0.1, 0.2, 2.1, 3.3, 3.7, 4.2, 6.1; ZeroFreeRegionsAndPrimesInShortWindows §2.1 (A Tauberian theorem with a
+rate), for `v ↦ R_q(e^v)` and `F(s) = G_q(s)/s` at `q = q₀` and `q = 1`; ZeroFreeRegionsAndPrimesInShortWindows §1.4
+(A zero-free region with a bound for the logarithmic derivative), (c), for the characters `ψ` modulo `q` and the
+characters `ψχ_K` modulo `qd`; RiemannHypothesisStatementsAndConsequences §8.4a (the transform of a Riesz sum, for the
+value of the constant).
 
 [ShortProof], `New/Reduction/OneSidedBound` (`New.Data.primeRemainder_le`, `New.eventually_exists_data_scales`,
 `New.eventually_abs_primeRemainder_exp_le`, `New.eventually_primeRemainder_natCast_le`,
@@ -1444,14 +1468,21 @@ comparison.
 `E_ψ(1) ≠ 0` (Mathlib `DirichletCharacter.LFunction_apply_one_ne_zero`,
 `DirichletCharacter.LFunctionTrivChar_residue_one`), and by the definition of `G_q`,
 `φ(q)^{−1}Σ_ψ((E′_ψ/E_ψ)(1) − (E′_{ψχ_K}/E_{ψχ_K})(1)) = −G_q(1) − φ(q)^{−1}`; `G_q(1) = c_q` is real, the characters
-coming in conjugate pairs with `E_{ψ̄}(s̄)` the conjugate of `E_ψ(s)`. So the terms `y/φ(q)` cancel. (b)
-`ψ(m) = ψ°(m)` except at the powers of the primes `p | q′` that do not divide the conductor of `ψ°`, where `ψ(m) = 0`,
-and `E_ψ(s) = E_{ψ°}(s)∏_p(1 − ψ°(p)p^{−s})` over these primes (Mathlib `DirichletCharacter.LFunction_changeLevel`),
-so `(E′_ψ/E_ψ)(1) − (E′_{ψ°}/E_{ψ°})(1) = Σ_p log p·Σ_{k≥1} ψ°(p)^k p^{−k}`. Hence
-`𝒢_ψ(y) − 𝒢_{ψ°}(y) = Σ_p log p·(Σ_{k≥1, p^k≤y} ψ°(p)^k + y·Σ_{k: p^k>y} ψ°(p)^k p^{−k})`; each bracket is at most
-`log y/log p + 2` in absolute value, `Σ_p log p ≤ log q′`, and there are at most `log q′/log 2` primes `p`. (c) By
-(a), (b), and the explicit formula of RiemannHypothesisStatementsAndConsequences §8.4a (b) for each `ψ°` and
-`(ψχ_K)°`, whose term besides the zero sum is `O(log y)` for `y ≥ 2`. (d) The zeros of the completed L-function of a
+coming in conjugate pairs with `E_{ψ̄}(s̄)` the conjugate of `E_ψ(s)`. So the terms `y/φ(q)` cancel. (b) As `Λ` is
+supported on the prime powers, `Λ(m)ψ(m) = Λ(m)ψ°(m)` except at the powers `m = p^k` of the primes `p | q′` that do
+not divide the conductor of `ψ°`, where `Λ(m)ψ(m) = 0` and `Λ(m)ψ°(m) = log p·ψ°(p)^k`, with `|ψ°(p)| = 1`. So
+`rieszSum(Λψ, y) − rieszSum(Λψ°, y) = −Σ_p log p·Σ_{k≥1, p^k≤y} ψ°(p)^k (y/p^k − 1)`, a sum over these powers, and
+`ψ` and `ψ°` are principal together, so their terms `−y log y + y` cancel. Also
+`E_ψ(s) = E_{ψ°}(s)∏_p(1 − ψ°(p)p^{−s})` over these primes (Mathlib `DirichletCharacter.LFunction_changeLevel`), so
+`(E′_ψ/E_ψ)(1) − (E′_{ψ°}/E_{ψ°})(1) = Σ_p log p·Σ_{k≥1} ψ°(p)^k p^{−k}`, whose terms with `p^k ≤ y`, times `y`,
+cancel the terms `−log p·ψ°(p)^k y/p^k` of the difference of Riesz sums. Hence
+`𝒢_ψ(y) − 𝒢_{ψ°}(y) = Σ_p log p·(Σ_{k≥1, p^k≤y} ψ°(p)^k + y·Σ_{k: p^k>y} ψ°(p)^k p^{−k})`; in each bracket the
+first sum has `⌊log y/log p⌋` terms of absolute value `1`, and the second is at most `y·p^{−k₀}·p/(p − 1) ≤ 2` in
+absolute value, `p^{k₀}` the least power of `p` above `y`. As `Σ_p log p ≤ log q′` and there are at most
+`log q′/log 2` primes `p`, the powers `p^k ≤ y` contribute at most `(log q′/log 2)·log y ≤ 2 log y·log q′` and the
+tails `p^k > y` at most `2 log q′`, in all at most `2(1 + log y)·log q′`. (c) By (a), (b), and the explicit formula of
+RiemannHypothesisStatementsAndConsequences §8.4a (b) for each `ψ°` and `(ψχ_K)°`, whose term besides the zero sum is
+`O(log y)` for `y ≥ 2`. (d) The zeros of the completed L-function of a
 primitive `χ` lie in `0 ≤ Re s ≤ 1`, and those with `Re s > 0` are zeros of `L(s, χ)`, the gamma factor having neither
 zeros nor poles there; the factors `1 − ψ°(p)p^{−s}` vanish only on `Re s = 0`. So under the hypothesis every zero `ρ`
 in the sums of (c) has `|y^ρ| ≤ y^β` for `y ≥ 1`, and `|𝒵_χ(y)| ≤ y^β·Σ_ρ 1/|ρ(1 − ρ)|`, a convergent sum (§8.4a (b));
@@ -1565,9 +1596,12 @@ poles in `Re s > 0`, its size and its explicit formula; Mathlib `DirichletCharac
 - the statements of the end theorems in their value, predicate and strip forms, with Mathlib's `RiemannHypothesis`:
   GeneralizedRiemannHypothesisFromWindowBounds §§5.1–5.3 (6.3 and 6.4 prove them by this route);
 - the transform of a Riesz sum (RiemannHypothesisStatementsAndConsequences §8.4a), Landau's theorem
-  (PositivityOfDirichletSeriesWithKernels §6.4), the Siegel–Walfisz theorem (AnalyticNumberTheoryPartI §0.32), and the
-  equivalences between the forms of the hypothesis, which 6.4 uses (RiemannHypothesisStatementsAndConsequences
-  §§9.3, 9.4);
+  (PositivityOfDirichletSeriesWithKernels §6.4), and the equivalences between the forms of the hypothesis, which 6.4
+  uses (RiemannHypothesisStatementsAndConsequences §§9.3, 9.4);
+- the analytic number theory of the route: the choice of a prime `d` whose twists have no zero in a box, which 0.2
+  uses, primes `≡ 1` modulo powers of a fixed modulus in logarithmic windows, which 3.7 uses, and the zero-free region
+  with a bound for the logarithmic derivative and the Tauberian theorem with a rate, from which 6.2 draws the prime
+  number theorem for `R_q` (ZeroFreeRegionsAndPrimesInShortWindows §§3.5, 2.2, 1.4, 2.1);
 - the standard objects of Layer 7: hermitian vector bundles over rings of integers, their determinants and their
   Arakelov degree (ArakelovGeometryAndAbelianHeights §1.1 (Hermitian vector bundles over the ring of integers), §1.2
   (Sums, tensor products, duals, determinants, sub-bundles and base change), §1.3 (The Arakelov degree of a hermitian

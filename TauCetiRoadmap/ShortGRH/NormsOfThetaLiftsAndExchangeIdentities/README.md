@@ -313,10 +313,10 @@ exactly when the normalised length of `Den_ι(Z, e) = pr_Z(𝒴_ι(Z, e))/(𝒜(
 identifies with `𝒜(O)_ι/((𝒜(O)_ι ∩ Z) ⊕ (𝒜(O)_ι ∩ Z^⊥))` (8.1 (a)). A bound for the congruence module gives the whole
 condition: if `(len_ι(Cong_ι(Z)) + dim Z·v_ℓ(n_O))·log ℓ ≤ dim Z·r·β`, with `n_O` a common multiple of the orders
 `#Aut(h)` at the level of `O`, the projection to `Z` has denominator at most `β` at `ι` (8.1 (c)). When `Z` is the
-joint eigenspace of a character of a commutative algebra of endomorphisms of `𝒜(O)_ι` stable under adjoints,
-`Cong_ι(Z)` is the congruence module of that augmentation in the sense of PadicFamilies §1.7 (The congruence module of
-an augmentation) (8.1 (d)). The definition records only the projections of the forms of `𝒴_ι(Z, e)`: it bounds
-`Den_ι(Z, e)`, and the implication stated goes from the congruence module to the denominator.
+joint eigenspace of a character of a commutative algebra of endomorphisms of `𝒜(O)_ι` whose complex span is stable
+under adjoints, `Cong_ι(Z)` is the congruence module of that augmentation in the sense of PadicFamilies §1.7 (The
+congruence module of an augmentation) (8.1 (d)). The definition records only the projections of the forms of
+`𝒴_ι(Z, e)`: it bounds `Den_ι(Z, e)`, and the implication stated goes from the congruence module to the denominator.
 
 *Needs:* 1.3; OneSidedPrimeSumBoundsAndAdmissibleData §1.2.
 
@@ -1845,15 +1845,15 @@ OneSidedPrimeSumBoundsAndAdmissibleData §1.2, §3.3, §4.1, §4.2; SecondMoment
 The standard theory is the reference for the objects of the route that have a standard counterpart, and this layer
 states how they are related. The denominator of a projection (1.4) is compared in 8.1 with the congruence module of a
 subspace in the lattice of the forms integral at a prime, which, for the eigenspace of an augmentation of a
-commutative algebra of integral endomorphisms stable under adjoints, is the congruence module of that augmentation,
-PadicFamilies §1.7 (The congruence module of an augmentation). The algebraic part of a pair (2.5) is compared in 8.2
-with the partial Hecke L-value of the twisted character. Two further comparisons are stated in other places: the norm
-identity 2.3 (b) is a rank-one case of the Rallis inner product formula, and the formula for sharp data on which it
-rests is compared with that formula in SiegelWeilAndRallisFormulasOnUnitaryGroups §7.2 (d), (e) (paragraph *In
-standard terms* of 2.3); the class-sum inner product of algebraic forms is a positive multiple of the Petersson
-product (Conventions). The exchange identity of DeterminantsOfThetaLiftChains §3.10, which Layers 3 and 4 apply, is
-particular to the route: it is not the first term identity of the regularised Siegel–Weil formula, and no comparison
-with that identity is stated. Layers 1 to 7 do not use this layer.
+commutative algebra of integral endomorphisms whose complex span is stable under adjoints, is the congruence module of
+that augmentation, PadicFamilies §1.7 (The congruence module of an augmentation). The algebraic part of a pair (2.5)
+is compared in 8.2 with the partial Hecke L-value of the twisted character. Two further comparisons are stated in
+other places: the norm identity 2.3 (b) is a rank-one case of the Rallis inner product formula, and the formula for
+sharp data on which it rests is compared with that formula in SiegelWeilAndRallisFormulasOnUnitaryGroups §7.2 (d), (e)
+(paragraph *In standard terms* of 2.3); the class-sum inner product of algebraic forms is a positive multiple of the
+Petersson product (Conventions). The exchange identity of DeterminantsOfThetaLiftChains §3.10, which Layers 3 and 4
+apply, is particular to the route: it is not the first term identity of the regularised Siegel–Weil formula, and no
+comparison with that identity is stated. Layers 1 to 7 do not use this layer.
 
 ### 8.1 The denominator of a projection and the congruence module
 
@@ -1892,13 +1892,17 @@ to the level of a descent pair, defined by reductions at places no two of which 
 character of finite order (ThetaLiftChainsAndTheSeesawIdentity §2.16; AdelicUnitaryGroupsAndAlgebraicModularForms §3.9
 (c)). The bound for `Cong_ι(Z)` gives the one for `Den_ι(Z, e)` by (a). (d) As `𝒜(O)_ι` is torsion-free, its elements
 killed by an ideal of `ℋ` are those of its elements that lie in the subspace of `𝒜(O)` killed by that ideal. For
-`h ∈ ℋ`, `h − aug(h)` lies in `𝔭`, so the subspace killed by `𝔭` is `Z`. Being commutative and stable under adjoints,
-`ℋ` consists of commuting normal operators, so `𝒜(O)` is the orthogonal sum of the joint eigenspaces `Z_χ` of the
-characters `χ` of `ℋ` that occur; `aug`, extended to the complex span of `ℋ`, is one of them, and `Z = Z_aug`. The
-projection `pr_Z` lies in the complex span of `ℋ`, so some nonzero multiple of `pr_Z` by an element of `𝔬_ι` lies in
-`ℋ`, and it annihilates `𝔭`, which acts by `0` on `Z`; so the subspace killed by `Ann_ℋ(𝔭)` lies in `ker pr_Z = Z^⊥`.
-Conversely, for `χ ≠ aug` there is `h ∈ 𝔭` with `χ(h) ≠ 0`, and every `h′ ∈ Ann_ℋ(𝔭)` has `χ(h)·h′y = h′hy = 0` for
-`y ∈ Z_χ`; so `Z^⊥`, the sum of the `Z_χ` with `χ ≠ aug`, is killed by `Ann_ℋ(𝔭)`. Then (a) gives the identification.
+`h ∈ ℋ`, `h − aug(h)` lies in `𝔭`, so the subspace killed by `𝔭` is `Z`. As `ℋ` is commutative, so is its complex
+span, which contains the adjoint of every `h ∈ ℋ`: `ℋ` consists of commuting normal operators on `𝒜(O)`. Commuting
+normal operators on a finite-dimensional complex vector space with a positive definite hermitian form have a common
+orthonormal basis of eigenvectors, so `𝒜(O)` is the orthogonal sum of the joint eigenspaces `Z_χ` of the characters
+`χ` of `ℋ` that occur, and the complex span of `ℋ`, a unital algebra of operators scalar on every `Z_χ` that separates
+these characters, is the algebra of all such operators. As `ℂ` is flat over `𝔬_ι`, that span is `ℂ ⊗_{𝔬_ι} ℋ`, so
+`aug` extends to a character of it, which is one of the `χ`, and `Z = Z_aug`. The projection `pr_Z` lies in the
+complex span of `ℋ`, so some nonzero multiple of `pr_Z` by an element of `𝔬_ι` lies in `ℋ`, and it annihilates `𝔭`,
+which acts by `0` on `Z`; so the subspace killed by `Ann_ℋ(𝔭)` lies in `ker pr_Z = Z^⊥`. Conversely, for `χ ≠ aug`
+there is `h ∈ 𝔭` with `χ(h) ≠ 0`, and every `h′ ∈ Ann_ℋ(𝔭)` has `χ(h)·h′y = h′hy = 0` for `y ∈ Z_χ`; so `Z^⊥`, the sum
+of the `Z_χ` with `χ ≠ aug`, is killed by `Ann_ℋ(𝔭)`. Then (a) gives the identification.
 
 Let `O` be a descent pair with `W` of rank `r`, `ℓ` a prime, `ι : ℂ ≃ ℚ̄_ℓ` as in 1.4, and `𝔬_ι` the ring of the
 complex numbers whose image under `ι` has absolute value at most `1`, a valuation ring of `ℂ` with value group `ℓ^ℚ`,
@@ -1930,12 +1934,16 @@ particular, if the projection to `Z` has denominator at most `β` at `ι` (1.4),
 `ι`.
 
 (d) Let `ℋ` be a commutative `𝔬_ι`-subalgebra of the endomorphisms of `𝒜(O)_ι`, acting on `𝒜(O)` by extension of
-scalars and stable under adjoints for the inner product of `𝒜(O)`; let `aug : ℋ → 𝔬_ι` be a surjective homomorphism of
-`𝔬_ι`-algebras with kernel `𝔭`, and suppose that `Z` is the space of the `y ∈ 𝒜(O)` with `hy = aug(h)y` for every
-`h ∈ ℋ`. Then the elements of `𝒜(O)_ι` killed by `𝔭` are those of `𝒜(O)_ι ∩ Z`, those killed by `Ann_ℋ(𝔭)` are those
-of `𝒜(O)_ι ∩ Z^⊥`, and `Cong_ι(Z)` is the congruence module of PadicFamilies §1.7 (The congruence module of an
-augmentation) of the `ℋ`-module `𝒜(O)_ι` at `aug`, the quotient of `𝒜(O)_ι` by the sum of its submodules killed by `𝔭`
-and by `Ann_ℋ(𝔭)`.
+scalars, whose complex span in the endomorphisms of `𝒜(O)` is stable under adjoints for the inner product of `𝒜(O)`;
+let `aug : ℋ → 𝔬_ι` be a surjective homomorphism of `𝔬_ι`-algebras with kernel `𝔭`, and suppose that `Z` is the space
+of the `y ∈ 𝒜(O)` with `hy = aug(h)y` for every `h ∈ ℋ`. Then the elements of `𝒜(O)_ι` killed by `𝔭` are those of
+`𝒜(O)_ι ∩ Z`, those killed by `Ann_ℋ(𝔭)` are those of `𝒜(O)_ι ∩ Z^⊥`, and `Cong_ι(Z)` is the congruence module of
+PadicFamilies §1.7 (The congruence module of an augmentation) of the `ℋ`-module `𝒜(O)_ι` at `aug`, the quotient of
+`𝒜(O)_ι` by the sum of its submodules killed by `𝔭` and by `Ann_ℋ(𝔭)`.
+
+The hypothesis of (d) bears on the complex span of `ℋ`, and not on `ℋ`, which contains `𝔬_ι·1`: for `ℓ = 5` and `ι`
+with `|ι(2 + i)| < 1`, `a = (2 + i)/(2 − i)` lies in `𝔬_ι` and its complex conjugate `a⁻¹` does not, so the adjoint
+`a⁻¹·1` of `a·1 ∈ ℋ` does not preserve `𝒜(O)_ι`, which is free and nonzero when `aug` exists.
 
 For `Z` the range of `Θ_{j,ϑ}` on `𝒢(W_j)` and `e = e₀`, the condition of (b) is the first clause of
 DeterminantsOfThetaLiftChains §1.3 (b), the clause that 7.5 (b) uses. The denominator records only the projections of

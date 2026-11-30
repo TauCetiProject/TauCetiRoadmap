@@ -19,11 +19,10 @@ here enter that argument, as [ShortProof] proves it, at four places.
 - The one-sided bound at a point `x` is completed by the prime number theorem for the remainder at a second, much larger
   cut-off, with every power of the logarithm saved. [ShortProof] proves it by a Tauberian theorem with a rate (2.1),
   fed by a zero-free region with a bound for the logarithmic derivative (1.4), which rests on a growth bound near
-  `Re s = 1` (1.3); OneSidedPrimeSumBoundsAndAdmissibleData §6.2 cites the Siegel–Walfisz theorem for it
-  (AnalyticNumberTheoryPartI §0.32).
+  `Re s = 1` (1.3); OneSidedPrimeSumBoundsAndAdmissibleData §6.2 draws it from 2.1 and 1.4 in the same way.
 - The construction of the data needs primes `≡ 1` modulo the powers `m^k` of a fixed modulus `m`, with logarithm in a
-  prescribed window, uniformly in `k`. [ShortProof] takes them from 2.2; OneSidedPrimeSumBoundsAndAdmissibleData §3.7
-  cites AnalyticNumberTheoryPartI §0.32 for them.
+  prescribed window, uniformly in `k`. [ShortProof] takes them from 2.2, and so does
+  OneSidedPrimeSumBoundsAndAdmissibleData §3.7.
 - The passage from the half-plane to the critical line, and the trivial zeros of imprimitive characters, use the
   reflection of the zeros for every character (1.2).
 
@@ -74,8 +73,9 @@ is. `Γ_ℝ(s) = π^{−s/2}Γ(s/2)`; the gamma factor of `χ` is `Γ_ℝ(s + j)
 `τ(χ) = Σ_{b mod q} χ(b)e^{2πib/q}`.
 
 **Letters.** The letters `q`, `d`, `m` are general here. OneSidedPrimeSumBoundsAndAdmissibleData §0.2 applies 3.5 with
-the modulus `q₀` of its parameters, and [ShortProof] applies 2.2 with `m = q₀d` in its proof of
-OneSidedPrimeSumBoundsAndAdmissibleData §3.7.
+the modulus `q₀` of its parameters; its §3.7 applies 2.2 with `m = q₀d`, as [ShortProof] does; and its §6.2 applies
+2.1 with 1.4 (c) for the characters modulo `q` and their twists by `(·/d)`, where `q` is `q₀` or `1` and `d` is the
+prime of its parameters.
 
 ### Table of symbols
 
@@ -300,15 +300,17 @@ and all large `l`, `F` is complex differentiable at every `s` with `Re s ≥ 1 �
 
 **In standard terms.** The theorem is an abstract Tauberian statement, in which no L-function occurs, and it is not
 stated here as a case of a published theorem: the Tauberian theorem of AnalyticNumberTheoryPartIII §12.1 and the
-library's theorems of Newman and of Wiener–Ikehara give limits without a rate (4.2 (c)). What [ShortProof] draws from
-it with 1.4 (c), the prime number theorem `|R_q(y)| ≤ (log y)^{−B}` for every `B` and all large `y`, for the
-remainders `R_q` of OneSidedPrimeSumBoundsAndAdmissibleData §0.1 with `d` an odd prime not dividing `q`, is a
-consequence of the Siegel–Walfisz theorem at the fixed moduli `q` and `qd`, AnalyticNumberTheoryPartI §0.32 (4.2 (a)).
+library's theorems of Newman and of Wiener–Ikehara give limits without a rate (4.2 (c)). What
+OneSidedPrimeSumBoundsAndAdmissibleData §6.2 draws from it with 1.4 (c), as [ShortProof] does, the prime number
+theorem `|R_q(y)| ≤ (log y)^{−B}` for every `B` and all large `y`, for the remainders `R_q` of that roadmap's §0.1
+with `d` an odd prime not dividing `q`, is a consequence of the Siegel–Walfisz theorem at the fixed moduli `q` and
+`qd`, AnalyticNumberTheoryPartI §0.32 (4.2 (a)).
 
 The library's Tauberian theorems of Newman and of Wiener–Ikehara (`TauCeti.LSeries.newmanLaplace_tendsto_integral`,
 `TauCeti.LSeries.wienerIkehara_of_eventually_nonneg`) give limits without a rate and do not serve here; the prime
-number theorem for the remainders `R_q` of OneSidedPrimeSumBoundsAndAdmissibleData §0.1, which [ShortProof] draws from
-2.1 and 1.4 (c), also follows from AnalyticNumberTheoryPartI §0.32 by orthogonality and partial summation (4.2 (a)).
+number theorem for the remainders `R_q` of OneSidedPrimeSumBoundsAndAdmissibleData §0.1, which that roadmap's §6.2
+draws from 2.1 and 1.4 (c), also follows from AnalyticNumberTheoryPartI §0.32 by orthogonality and partial summation
+(4.2 (a)).
 
 *Needs:* Mathlib `Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le` (Cauchy's estimates for iterated
 derivatives), `hasDerivAt_integral_of_dominated_loc_of_deriv_le` (differentiation under the integral sign),
@@ -681,7 +683,7 @@ is `C`, depending on `A`, `q` and `d`, with `|𝓔_q(t)| ≤ C·t(log t)^{−A}`
 OneSidedPrimeSumBoundsAndAdmissibleData §0.1, `𝓔_q(t) = Σ_{n≤t} λ_q(n) − t/φ(q)`; partial summation, with the
 constant `c_q` fixed by the Dirichlet series of `λ_q`, turns this bound into the prime number theorem
 `|R_q(y)| ≤ (log y)^{−B}`, for every `B > 0` and all large `y`, for the remainders `R_q = R_q^{(d)}` of that section,
-which [ShortProof] draws from 2.1 and 1.4 (c). That step is made in that roadmap's §6.2, at `q = q₀` and `q = 1`.
+which that roadmap's §6.2 draws from 2.1 and 1.4 (c), at `q = q₀` and `q = 1`, as [ShortProof] does.
 
 (b) *Primes in windows.* AnalyticNumberTheoryPartI §0.32 implies: for every natural number `A` and all large real `W`,
 depending on `A` only, for every integer `n` with `1 ≤ n ≤ W^A` and every real `U` with `W ≤ U ≤ W^A`, there is a
@@ -824,6 +826,11 @@ These sections cite this roadmap:
 
 - OneSidedPrimeSumBoundsAndAdmissibleData §0.2 (the one-sided criterion for a zero-free half-plane): 3.5 (b), for the
   prime `d` of a class whose twists have no zero in the box below a given zero.
+- OneSidedPrimeSumBoundsAndAdmissibleData §3.7 (admissible data exist at every large integer): 2.2 (c) with
+  `m = q₀d`, for the primes `p₀`, `p₁` and the prime level `N` of the data, `≡ 1` modulo a power of `q₀d`, with
+  logarithm in a prescribed window.
+- OneSidedPrimeSumBoundsAndAdmissibleData §6.2 (the one-sided bound): 2.1 with 1.4 (c), for the prime number theorem
+  `|R_q(y)| ≤ (log y)^{−B}` for its remainders at `q = q₀` and `q = 1`, applied at the second cut-off.
 - IdelicReciprocityCountsAndCyclotomicClassGroups §10.2 (b) (the trivial zeros, for Voronoi-type congruences): 1.2 at
   the negative integers, for the trivial zeros of imprimitive characters.
 
