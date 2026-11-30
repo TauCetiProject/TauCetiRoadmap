@@ -23,7 +23,12 @@ no notation is introduced. A semiflow is `Flow (AddSubmonoid.nonneg ℝ) X`.
 Not stated here: the API lists of README 1.1 and 1.2 beyond a few representative lemmas; the
 topological form of the reduction to dimension `k` of README 4.3; and the theorem of README 5.1,
 whose hypothesis (T) is stated with `HasTransversal`, a target of PoincareBendixson 5.1 that
-does not exist at the pins. Its consequence under hypothesis (D), README 5.2, is stated.
+does not exist at the pins; no stand-in for it is declared. That theorem is stated here, with
+`∀ p, HasTransversal ψ (H.mkQL ∘ e ∘ Subtype.val) p`, by importing
+`TauCetiRoadmap.PoincareBendixson.Suggested`, where `HasTransversal` is declared, as soon as
+that module is present alongside this one. Its consequence under hypothesis (D), README 5.2,
+is stated. The Tau Ceti declarations that README 1.1 asks to restate with `IsConic` are not
+at the pinned revision and are not imported.
 Sánchez's cooperativity
 (README 4.2) is defined with `intervalIntegral` for the averaged derivative.
 -/
@@ -350,8 +355,9 @@ theorem exists_lipschitzWith_mkQL_conj [FiniteDimensional ℝ E] {C : Set E} (hC
 
 /-! ## Layer 5: the Poincaré–Bendixson theorem for cones of rank 2 -/
 
-/-- 5.2 **The Poincaré–Bendixson theorem for cones of rank 2**, for semiflows with differentiable
-limit orbits. Let `C` be closed,
+/-- 5.2 The Poincaré–Bendixson theorem for cones of rank 2 in the form under hypothesis (D), for
+semiflows with differentiable limit orbits; the primary form, README 5.1, assumes transversals
+instead. Let `C` be closed,
 conic and symmetric in a real normed space, with the closure of its interior complemented of
 rank 2 (as it is when `C` is), and let a semiflow on a Hausdorff space `X` be strongly monotone
 with respect to `C` through a continuous map `e : X → E` that is injective on the closure of the
@@ -359,7 +365,7 @@ forward orbit of `x`. Let `x` be pseudo-ordered with precompact forward orbit an
 `ω(x)` extending the semiflow. If the orbits of `ψ` are differentiable through `e` with a
 continuous velocity `v` that has no zero, then `ω(x)` is a single periodic orbit of `ψ`, and it is
 strongly ordered. -/
-theorem IsStronglyMonotoneWrt.exists_minimalPeriod_pos_orbit_eq_univ {X : Type*}
+theorem IsStronglyMonotoneWrt.exists_minimalPeriod_pos_orbit_eq_univ_of_hasDerivAt {X : Type*}
     [TopologicalSpace X] [T2Space X] {φ : Flow (AddSubmonoid.nonneg ℝ) X} {e : X → E}
     {C : Set E} (hφ : IsStronglyMonotoneWrt φ e C) (he : Continuous e) (hC : IsClosed C)
     (hcone : IsConic ℝ C) (hneg : ∀ v ∈ C, -v ∈ C)
@@ -421,8 +427,8 @@ with respect to a closed conic symmetric set complemented of rank 2, the ω-limi
 bounded pseudo-ordered orbit without zeros of the field is a periodic orbit. -/
 theorem IsStronglyMonotoneWrt.omegaLimit_eq_orbit [FiniteDimensional ℝ E] {C : Set E}
     (φ : Flow ℝ E) (hmono : IsStronglyMonotoneWrt φ.restrictNonneg id C) (hC : IsClosed C)
-    (hcone : IsConic ℝ C) (hneg : ∀ v ∈ C, -v ∈ C) (hcompl : IsComplementedOfRank C 2)
-    (F : E → E)
+    (hcone : IsConic ℝ C) (hneg : ∀ v ∈ C, -v ∈ C)
+    (hcompl : IsComplementedOfRank (closure (interior C)) 2) (F : E → E)
     (hF : LocallyLipschitz F) (hφ : ∀ x, IsIntegralCurve (fun t ↦ φ t x) (fun _ ↦ F)) (x : E)
     (hx : Bornology.IsBounded (φ.forwardOrbit x))
     (hpo : IsPseudoOrdered φ.restrictNonneg id C x)
