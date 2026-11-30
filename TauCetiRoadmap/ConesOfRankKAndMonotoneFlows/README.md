@@ -1,9 +1,10 @@
 # Roadmap: cones of rank k and monotone flows
 
 **Summary.** A flow is monotone in the classical sense when it preserves the order defined by a
-convex cone `K`; equivalently, when it preserves the relation `x − y ∈ K ∪ (−K)`. The set
-`K ∪ (−K)` is closed, invariant under multiplication by every real number, and contains lines
-but no planes. A *cone of rank `k`* is a closed subset of a real normed space that is invariant
+closed salient convex cone `K` not contained in `{0}`; equivalently, when it preserves the
+relation `x − y ∈ K ∪ (−K)`. The set `K ∪ (−K)` is closed, invariant under multiplication by
+every real number, and contains lines but no planes. A *cone of rank `k`* is a closed subset
+of a real normed space that is invariant
 under multiplication by every real number and contains a linear subspace of dimension `k` but
 none of larger dimension. Such a set is convex only when it is a linear subspace, and it defines
 a relation `x ∼ y`, meaning `x − y ∈ C`, that is reflexive and symmetric but in general not
@@ -223,9 +224,9 @@ Let `𝕜` be a division ring and `M`, `N` modules over it. Define
 
 The family is bounded by `Module.rank 𝕜 M`, so the supremum is a least upper bound. Prove:
 
-- `Module.rank 𝕜 W ≤ subspaceRank 𝕜 s` for every submodule `W ⊆ s`
-  (`le_subspaceRank`); `subspaceRank 𝕜 s ≤ c` if and only if every submodule inside `s` has
-  rank at most `c`; `subspaceRank 𝕜 s ≤ Module.rank 𝕜 M`; monotonicity in `s`.
+- `Module.rank 𝕜 W ≤ subspaceRank 𝕜 s` for every submodule `W ⊆ s`;
+  `subspaceRank 𝕜 s ≤ c` if and only if every submodule inside `s` has rank at most `c`;
+  `subspaceRank 𝕜 s ≤ Module.rank 𝕜 M`; monotonicity in `s`.
 - `subspaceRank 𝕜 (W : Set M) = Module.rank 𝕜 W` for a submodule `W`; in particular
   `subspaceRank 𝕜 Set.univ = Module.rank 𝕜 M` and `subspaceRank 𝕜 {0} = 0`. If `0 ∉ s` then
   `subspaceRank 𝕜 s = 0`. Over a linearly ordered field, if `s` is conic and symmetric and

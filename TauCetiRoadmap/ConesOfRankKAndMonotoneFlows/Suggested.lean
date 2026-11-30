@@ -91,10 +91,6 @@ noncomputable def subspaceRank (s : Set M) : Cardinal :=
 
 variable {𝕜}
 
-/-- 1.2 A subspace inside `s` has rank at most the rank of `s`. -/
-theorem le_subspaceRank {s : Set M} {W : Submodule 𝕜 M} (h : (W : Set M) ⊆ s) :
-    Module.rank 𝕜 W ≤ subspaceRank 𝕜 s := sorry
-
 /-- 1.2 The rank is monotone. -/
 theorem subspaceRank_mono {s t : Set M} (h : s ⊆ t) : subspaceRank 𝕜 s ≤ subspaceRank 𝕜 t :=
   sorry
