@@ -1600,33 +1600,35 @@ contain these statements, and each section gives a `*Proof route:*`.
 
 *Origin:* this roadmap's own formulation: the comparison of the algebra `𝓗^M` of 2.1, defined through spherical
 elements of the group algebra, with the double-coset ring of the Hecke pair `(G^M, J_M ∩ G^M)` acting on invariants as
-in AutomorphicFormsOnReductiveGroups §0.6.
+in AutomorphicFormsOnReductiveGroups §0.6. (a) and (b) are the case `G = G^M`, `K = J^M` of
+AdelicUnitaryGroupsAndAlgebraicModularForms §8.4 (a), (b), read on the spherical elements away from `M`.
 
-*Proof route:* (a) In the representation of `G_f` by left translation on the finitely supported functions on
-`G_f/J_M`, the indicator of the coset `J_M` is fixed by `J_M`, so a spherical `a` sends it to a `J_M`-fixed function,
-`gJ_M ↦ Σ_{g′ ∈ gJ_M} a(g′)`; on `G^M` this function is `𝔣_a`, as `gJ_M ∩ G^M = gJ^M` for `g ∈ G^M`. So `𝔣_a` is
-invariant under `J^M` on the left, by its definition on the right, and its support is a finite union of cosets.
-Conversely, for a double coset `J^MgJ^M = ⊔_j b_jJ^M` the element `Σ_j [b_j]` is spherical: on a `J_M`-fixed vector
-`v` the vector `Σ_j π(b_j)v` does not depend on the representatives, is fixed by `J^M`, which permutes the cosets, and
-is fixed by `J_ch`, which commutes with `G^M`; and its function `𝔣` is the indicator of `J^MgJ^M`. So `𝔥` is onto. (b)
-Grouping the terms of `π(a)v = Σ_g a(g)π(g)v` by the cosets `gJ^M` gives `Σ_{gJ^M} 𝔣_a(g)π(g)v = 𝔥(a)·v`; the
-operators of `𝕋` commute with `J_ch` and so preserve `π^{J_M}`. In the permutation representation above, `𝔱 ∈ 𝕋` sends
-the indicator of the coset `J_M` to a function on the cosets `gJ_M`, `g ∈ G^M`, whose value on the cosets in `J^MgJ^M`
-is the coefficient of `J^MgJ^M` in `𝔱`, so this function determines `𝔱`; by (b) and the composition law of §0.6,
-`𝔥(ab)` and `𝔥(a)𝔥(b)` send that indicator to the same function, so `𝔥` is multiplicative, and `𝔥([1])` is the unit
-`J^M`. (c) follows from (a), (b), the composition law of §0.6 and the definition of `𝓗^M`; the left cosets of `J^M` in
-`J^M d_{w,i} J^M` correspond to the left cosets of `GL_r(𝒪_w)` in the double coset of `diag(ϖ_w 1_i, 1)` in
-`GL_r(E_w)`, which define `T_{w,i}`. The last paragraph is SmoothRepresentationsOfLocalGroups §SR.1.2 for the locally
-profinite group `G^M` and its compact open subgroup `J^M`, with `∫_{J^MgJ^M} π(g′)v dg′ = Σ_j π(b_j)v` on a
-`J^M`-fixed vector `v`.
+*Proof route:* Two observations make (a) and (b) instances of AdelicUnitaryGroupsAndAlgebraicModularForms §8.4 (a),
+(b) for the locally profinite group `G^M` and its compact open subgroup `J^M`. First, the spherical elements away from
+`M` are the elements of the universal level algebra `𝔄(J^M)` of `G^M` (AdelicUnitaryGroupsAndAlgebraicModularForms
+§7.1): a representation of `G^M`, extended to `G_f = G^M × G_ch` with `G_ch` acting trivially, has the same vectors
+fixed by `J_M` as by `J^M`; and in a representation of `G_f` an element of `ℂ[G^M]` commutes with `J_ch`, so it maps
+`J_M`-fixed vectors to `J_M`-fixed vectors as soon as it maps the `J^M`-fixed vectors of the restriction to `G^M` to
+`J^M`-fixed vectors. Second, `𝔣_a = a ⋆ 1_{J^M}`: for `a = Σ_b a(b)·b`,
+`(a ⋆ 1_{J^M})(g) = Σ_{b ∈ gJ^M} a(b) = Σ_{j ∈ J^M} a(gj)`. (a) So `𝔥` is the surjective homomorphism of unital
+algebras `a ↦ a ⋆ 1_{J^M}` of §8.4 (b), onto the algebra of the compactly supported functions on `G^M` invariant on
+both sides under `J^M`, followed by the isomorphism `f ↦ Σ_D f(D)·D` of that algebra onto `𝕋`
+(SmoothRepresentationsOfLocalGroups §SR.1.2); such a function is supported on finitely many double cosets, these
+being open. (b) For `v ∈ π^{J_M}`, a `J^M`-fixed vector of the restriction of `π` to `G^M`, §8.4 (a) gives
+`π(a)v = Σ_{gJ^M} 𝔣_a(g)π(g)v`, which is `𝔥(a)·v` once the cosets `gJ^M` are grouped by double cosets; the operators
+of `𝕋` commute with `J_ch` and so preserve `π^{J_M}`. (c) follows from (a), (b), the composition law of §0.6 and the
+definition of `𝓗^M`; the left cosets of `J^M` in `J^M d_{w,i} J^M` correspond to the left cosets of `GL_r(𝒪_w)` in the
+double coset of `diag(ϖ_w 1_i, 1)` in `GL_r(E_w)`, which define `T_{w,i}`. The last paragraph is
+SmoothRepresentationsOfLocalGroups §SR.1.2 for the locally profinite group `G^M` and its compact open subgroup `J^M`,
+with `∫_{J^MgJ^M} π(g′)v dg′ = Σ_j π(b_j)v` on a `J^M`-fixed vector `v`.
 
 Write `G_f = G^M × G_ch`, with `G_ch` the product of the components of `G_f` at the chosen places, and
 `J_M = J^M × J_ch` accordingly: `J^M = J_M ∩ G^M` is a compact open subgroup of `G^M`, and `J_ch` is the kernel of the
 reduction of the integral points of `G_ch`, whose quotient is `Ḡ`. Let `𝕋` be the double-coset ring over `ℂ` of the
-Hecke pair `(G^M, J^M)` (Mathlib's `HeckeRing`, with basis the double cosets `J^MgJ^M`), acting on the `J^M`-fixed
-vectors of every representation `π` of `G^M` by `J^MgJ^M = ⊔_j b_jJ^M ↦ (v ↦ Σ_j π(b_j)v)`, as in
-AutomorphicFormsOnReductiveGroups §0.6; write `𝔱·v` for this action. For a spherical element `a` away from `M` (2.1)
-put `𝔣_a(g) = Σ_{j ∈ J^M} a(gj)` for `g ∈ G^M`.
+Hecke pair `(G^M, J^M)` (Mathlib's `HeckeRing` with Tau Ceti's product `HeckeCosetModule.mul`, with basis the double
+cosets `J^MgJ^M`), acting on the `J^M`-fixed vectors of every representation `π` of `G^M` by
+`J^MgJ^M = ⊔_j b_jJ^M ↦ (v ↦ Σ_j π(b_j)v)`, as in AutomorphicFormsOnReductiveGroups §0.6; write `𝔱·v` for this action.
+For a spherical element `a` away from `M` (2.1) put `𝔣_a(g) = Σ_{j ∈ J^M} a(gj)` for `g ∈ G^M`.
 
 (a) `𝔣_a` is invariant under `J^M` on both sides and supported on finitely many double cosets, and
 `𝔥(a) = Σ 𝔣_a(g)·J^MgJ^M`, the sum over the double cosets, defines a surjective homomorphism of algebras `𝔥` from the
@@ -1647,8 +1649,10 @@ with the algebra, under convolution, of the compactly supported functions on `G^
 under `J^M` (SmoothRepresentationsOfLocalGroups §SR.1.2); so `𝓗^M` is also the image of that algebra.
 
 *Needs:* 2.1; ThetaLiftChainsAndTheSeesawIdentity §2.7 (the principal level `J_M` and the forms of principal level);
-AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants); SmoothRepresentationsOfLocalGroups §SR.1.2
-(Level algebras and the double-coset ring).
+AdelicUnitaryGroupsAndAlgebraicModularForms §7.1 (the universal level algebra), §8.4 (a), (b) (elements of the group
+algebra that preserve the fixed vectors of a level act on them through its Hecke algebra, onto which `a ↦ a ⋆ 1_K`
+maps them); AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants); SmoothRepresentationsOfLocalGroups
+§SR.1.2 (Level algebras and the double-coset ring).
 
 ### 6.2 Equal traces on the good forms and multiplicities of representations
 
@@ -1867,8 +1871,9 @@ in (a); `New.Filling.Fits.exists_tsum_enorm_cutBessel_le`, (b))
   formal degrees on the compact groups, and the comparison of traces for a test function cuspidal at a split place:
   AdelicUnitaryGroupsAndAlgebraicModularForms.
 - The comparison of `c_λ` with the discrete series: HolomorphicDiscreteSeriesOfUnitaryGroups. The comparison of forms
-  of a type with automorphic forms: AdelicUnitaryGroupsAndAlgebraicModularForms. The comparison of the Poincaré map
-  with the literature: ThetaLiftChainsAndTheSeesawIdentity.
+  of a type with automorphic forms, and of the universal level algebra of a group with the Hecke algebra of a compact
+  open subgroup, of which 6.1 (a), (b) is a case: AdelicUnitaryGroupsAndAlgebraicModularForms. The comparison of the
+  Poincaré map with the literature: ThetaLiftChainsAndTheSeesawIdentity.
 - Hecke operators on invariants: AutomorphicFormsOnReductiveGroups. Hecke algebras of a level and smooth
   representations as Hecke modules: SmoothRepresentationsOfLocalGroups. Bessel data and Bessel models:
   GanGrossPrasadUnitaryGroups. Equal cuspidal multiplicities of inner forms:
@@ -1899,10 +1904,11 @@ in (a); `New.Filling.Fits.exists_tsum_enorm_cutBessel_le`, (b))
   6.2, 6.3 and the standard reading of 3.3.
 - AdelicUnitaryGroupsAndAlgebraicModularForms: §§5.2, 5.4 (finiteness of the forms of given parameters and level),
   for 2.1; §7.2, §7.13 (cuspidal test functions and the comparison of traces), for 2.2; §1.1 (e) (moving the
-  quotient), for 5.3; §6.2 (formal degrees), for 5.6. §8.4 (a) (elements of the group algebra that preserve the fixed
-  vectors of a level act on them through its Hecke algebra) and §8.5 (d) (the forms of a parameter and of a level as
-  the fixed vectors of the finite parts of cuspidal automorphic representations, with their cuspidal multiplicities),
-  for the hypothesis (H) of 6.2 and the standard reading of 2.2 and 2.3.
+  quotient), for 5.3; §6.2 (formal degrees), for 5.6. §7.1 (the universal level algebra) and §8.4 (a), (b) (elements
+  of the group algebra that preserve the fixed vectors of a level act on them through its Hecke algebra, onto which
+  `a ↦ a ⋆ 1_K` maps them), for 6.1. §8.4 (a) and §8.5 (d) (the forms of a parameter and of a level as the fixed
+  vectors of the finite parts of cuspidal automorphic representations, with their cuspidal multiplicities), for the
+  hypothesis (H) of 6.2 and the standard reading of 2.2 and 2.3.
 
 ### From other roadmaps
 
@@ -1921,6 +1927,11 @@ in (a); `New.Filling.Fits.exists_tsum_enorm_cutBessel_le`, (b))
 - GanGrossPrasadUnitaryGroups §1.2 (Bessel subgroups and their characters) and §2.1 (Local model spaces and pairing
   conventions), for 6.3.
 
+### From Mathlib
+
+- `HeckeRing` (`Mathlib/NumberTheory/HeckeRing/Defs.lean`): the finitely supported combinations of the double cosets
+  of a Hecke pair, the module underlying the double-coset ring `𝕋` of 6.1.
+
 ### From Tau Ceti
 
 - `ContinuousLinearMap.hilbertSchmidtNorm` (`TauCeti/Analysis/InnerProductSpace/HilbertSchmidt/Basic.lean`): the
@@ -1931,6 +1942,9 @@ in (a); `New.Filling.Fits.exists_tsum_enorm_cutBessel_le`, (b))
 - `ContinuousLinearMap.hilbertSchmidtNorm_isometry_comp_coisometry`
   (`TauCeti/Analysis/InnerProductSpace/HilbertSchmidt/Isometry.lean`): invariance of the norm under unitary maps on
   both sides, for 1.2 (c).
+- `HeckeCosetModule.mul` (`TauCeti/NumberTheory/HeckeRing/Multiplication.lean`) and the ring structure
+  `HeckeCosetModule.instRingHeckeRing` (`TauCeti/NumberTheory/HeckeRing/Associativity.lean`): Shimura's product of
+  double cosets, which makes `HeckeRing` the double-coset ring `𝕋` of 6.1.
 
 ## References
 
