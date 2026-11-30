@@ -608,9 +608,10 @@ These are fixed for every target. A statement that departs from them is a differ
 
 ## Downstream consumers
 
-- Bayesian inverse problems with Gaussian priors consume the Tikhonov operator and its variational
-  characterization (4.1), through which the maximum a posteriori estimator of a linear Gaussian
-  problem is a Tikhonov solution.
+- Bayesian inverse problems with Gaussian priors (the roadmap
+  BayesianInverseProblemsAndGaussianPriors, §5.3) consume the Tikhonov operator and its
+  variational characterization (4.1), through which the maximum a posteriori estimator of a
+  linear Gaussian problem is a Tikhonov solution.
 - Numerical methods for first-kind integral equations consume the Picard criterion (1.2), the
   spectral filters (3.2) and the discrepancy principle (4.3).
 - Parametric model reduction and Kolmogorov widths consume the singular systems of Layer 1 and
@@ -670,10 +671,11 @@ The numbers are those of the layers above, and k.n names subsection `n` of Layer
   solution exists only on the domain `R(K) + R(K)⊥` of `K†`; on finite-dimensional real spaces
   `IsLeastSquaresSolution` is the least-squares predicate of that section.
 - Condition numbers and perturbation of least-squares problems in finite dimension belong to the
-  roadmap ConditioningAndPerturbation; this roadmap has no finite-dimensional
-  conditioning statement.
-- Gaussian measures, the Bayesian posterior and the maximum a posteriori estimator: no Tau Ceti
-  roadmap owns them, and this roadmap states no result about them.
+  roadmap [ConditioningAndPerturbation](../ConditioningAndPerturbation/README.md); this roadmap
+  has no finite-dimensional conditioning statement.
+- Gaussian measures, the Bayesian posterior and the maximum a posteriori estimator belong to the
+  roadmap BayesianInverseProblemsAndGaussianPriors (Layers 1 and 3–5), which consumes 4.1; this
+  roadmap states no result about them.
 
 Boundary in one sentence: linear regularization of bounded operators between Hilbert spaces, and
 the convex variational estimate in Banach spaces, are here; nonlinear operators, statistical
@@ -701,7 +703,7 @@ noise models and finite-dimensional conditioning are not.
   (`TauCeti/Analysis/InnerProductSpace/Spectrum.lean`): a compact self-adjoint operator has a
   Hilbert basis of eigenvectors.
 - **Approximation numbers:** `ContinuousLinearMap.singularValue`
-  (`TauCeti/Analysis/OperatorIdeal/ApproximationNumber/Compact.lean`).
+  (`TauCeti/Analysis/OperatorIdeal/ApproximationNumber/Basic.lean`).
 - **Functional calculus over `RCLike 𝕜`:** the instance
   `ContinuousFunctionalCalculus ℝ (E →L[𝕜] E) IsSelfAdjoint`
   (`TauCeti/Analysis/InnerProductSpace/ContinuousFunctionalCalculus.lean`), PolarDecomposition's

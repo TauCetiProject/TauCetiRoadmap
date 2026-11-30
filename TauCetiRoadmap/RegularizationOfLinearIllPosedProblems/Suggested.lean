@@ -4,7 +4,7 @@ public import Mathlib
 public import TauCeti.Analysis.InnerProductSpace.MoorePenrose
 public import TauCeti.Analysis.InnerProductSpace.Spectrum
 public import TauCeti.Analysis.InnerProductSpace.ContinuousFunctionalCalculus
-public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Compact
+public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Basic
 public import TauCeti.Analysis.Convex.Subdifferential
 
 /-!
@@ -663,7 +663,6 @@ code. -/
 #check @Filter.cofinite
 #check @nhdsWithin
 #check @tsum
-#check @IsCompactOperator.tendsto_singularValue
 #check @LinearMap.isMoorePenroseInverse_iff_eq_moorePenroseInverse
 #check @TauCeti.apply_le_apply_of_mem_subdifferential
 
