@@ -33,9 +33,9 @@ The headline theorems are these.
 The roadmap builds on Mathlib's Markov kernels and total variation distance.
 MarkovChainMixing supplies the coefficient itself: `δ(P)` is its distance `d̄(1)` between
 starting points after one step, with its range and its characterization as a supremum over
-initial laws. MarkovChainsAndRenewal supplies total variation on a countable set as a sum over points, and
-MathematicalStatisticsFoundations the reversibility of the Metropolis–Hastings kernel, which
-makes each Gibbs measure stationary for the annealing kernel at its temperature.
+initial laws. MarkovChainsAndRenewal supplies total variation on a countable set as a sum over
+points, and MathematicalStatisticsFoundations the reversibility of the Metropolis–Hastings
+kernel, which makes each Gibbs measure stationary for the annealing kernel at its temperature.
 
 Layer 1 below proves Dobrushin's contraction and submultiplicativity. Layer 2 proves the block
 criterion and the Isaacson–Madsen theorem. Layer 3 studies the Gibbs measures as the inverse
@@ -408,9 +408,10 @@ proposals and the centre minimizing the eccentricity; proved here in this form.)
 
 **Checks.**
 
-- The three-state path `a – m – b` with `q a a = q b b = 1/2`, `q a m = q m a = q m b = q b m = 1/2`,
-  `q m m = 0` and `U = (0, 2, 1)` at `(a, m, b)`: the centre `m` is a local maximum and is not
-  admissible; `a` and `b` are, with eccentricity `2`, and `L = 2`, so `r L = 4`.
+- The three-state path `a – m – b` with `q a a = q b b = 1/2`,
+  `q a m = q m a = q m b = q b m = 1/2`, `q m m = 0` and `U = (0, 2, 1)` at `(a, m, b)`: the
+  centre `m` is a local maximum and is not admissible; `a` and `b` are, with eccentricity `2`,
+  and `L = 2`, so `r L = 4`.
 - On random symmetric proposals of up to five states and random temperatures in a window the
   bound holds for `r` equal to the eccentricity and one more.
 
@@ -487,13 +488,14 @@ range, its characterization as a supremum over initial laws and its submultiplic
 powers of one kernel. This roadmap depends on it and owns what it does not state: the formula of
 the coefficient through row overlaps and its bound by column minima (1.1), the contraction of the
 distance of two arbitrary initial laws by the factor `δ(κ)` (1.2), and the submultiplicativity for
-two different kernels (1.3). It also owns products of kernels of an inhomogeneous chain, weak and strong ergodicity with
-the block criterion and the Isaacson–Madsen theorem, Gibbs measures on a finite set with their
-concentration, monotonicity and summable variation, the Metropolis kernel of an energy, the block
-bound of 4.2 and the convergence of annealing under logarithmic cooling.
+two different kernels (1.3). It also owns products of kernels of an inhomogeneous chain, weak and
+strong ergodicity with the block criterion and the Isaacson–Madsen theorem, Gibbs measures on a
+finite set with their concentration, monotonicity and summable variation, the Metropolis kernel
+of an energy, the block bound of 4.2 and the convergence of annealing under logarithmic cooling.
 
-Dobrushin's contraction (1.2) and submultiplicativity (1.3) for stochastic matrices, and parts
-of 1.1, 3.1 and 4.1, are proved in other settings in M. Cipollina's MCMC and SpinGlass
+Dobrushin's contraction (1.2) and submultiplicativity (1.3) for stochastic matrices, the first
+item of 2.1 and the implication from strong to weak ergodicity of 2.3 for products of matrices,
+and parts of 1.1, 3.1 and 4.1, are proved in other settings in M. Cipollina's MCMC and SpinGlass
 repositories (*Prior formalization* below), which an implementer may reuse or adapt.
 
 Already in the libraries or on main, and therefore not targets:
@@ -523,10 +525,11 @@ and finite-time bounds; continuous state spaces and diffusions; annealing with t
 for Markov random fields; weighted proposals; mixing times of homogeneous chains; and every
 algorithm and implementation.
 
-**Prior formalization.** M. Cipollina's Lean repositories prove several statements of Layers 1,
-3 and 4 in other settings. None of them treats time-inhomogeneous chains: products of different
-kernels, weak or strong ergodicity, cooling schedules with a convergence theorem, or Hajek's
-theorem.
+**Prior formalization.** M. Cipollina's Lean repositories prove several statements of Layers 1
+to 4 in other settings. The MCMC repository defines inhomogeneous products of matrices and weak
+and strong ergodicity, and proves that the products of stochastic matrices are stochastic and that
+strong ergodicity implies weak ergodicity. None of the repositories has the block criterion, the
+Isaacson–Madsen theorem, a cooling schedule with a convergence theorem, or Hajek's theorem.
 
 - [MCMC](https://github.com/or4nge19/MCMC) (Apache-2.0, Lean 4.34.1; read at commit 581afc0 of
   `main` and 41fb7c3 of the branch `reversible-mh`). In `MCMC/Finite/TotalVariation.lean`, for
@@ -546,6 +549,26 @@ theorem.
   `|∫ φ ∂(P x) − ∫ φ ∂(P y)| ≤ (1 − α) c` when the oscillation of `φ` is at most `c`
   (ProbabilityTheory.Kernel.abs_integral_sub_integral_le_of_forall_smul_le). With `ν` a point
   mass it is the last item of 1.1.
+- In the same repository, `MCMC/PF/LinearAlgebra/Matrix/PerronFrobenius/Ergodicity.lean`, for
+  real square matrices on a finite type: the forward product `H (p + 1) ⋯ H (p + r)`
+  (Matrix.forwardProd), which in the row convention of the matrices is `P_(p+1,r)` of 2.1; the
+  proofs that products of stochastic matrices are stochastic (Matrix.forwardProd_isStochastic),
+  the first item of 2.1 in matrix form, and that products of nonnegative matrices are nonnegative
+  (Matrix.forwardProd_nonneg). Weak ergodicity is defined as the convergence to `0` of the
+  difference of any two rows of every product from every starting time (Matrix.IsWeaklyErgodic);
+  for stochastic matrices on a finite set this is the condition `δ(P_(m,n)) → 0` of 2.2. Strong
+  ergodicity is defined as the convergence of every row of every product to one vector
+  (Matrix.IsStronglyErgodic), which, unlike 2.3, does not ask the limit to be a probability
+  vector. Proved: strong ergodicity implies weak ergodicity
+  (Matrix.stronglyErgodic_implies_weaklyErgodic), the first half of the first item of 2.3. The
+  file also defines Seneta's ratio form of weak ergodicity (Matrix.IsWeaklyErgodicRatio), proves
+  that it holds when every row of every product tends to one positive vector
+  (Matrix.weaklyErgodicRatio_of_tendsto_rows_to_positive), and states with `sorry` its
+  characterization by the decay of Birkhoff's contraction coefficient of the products
+  (Matrix.weaklyErgodicRatio_iff_tendsto_birkhoffContraction_zero); the ratio form and Birkhoff's
+  coefficient are not used here. The names `IsWeaklyErgodic`, `IsStronglyErgodic` and
+  `dobrushinCoeff` of this roadmap coincide with names of the MCMC repository; the objects differ
+  (Markov kernels here, matrices there).
 - For 4.1: the Metropolis–Hastings matrix (MCMC.Finite.metropolisHastingsKernel, in
   `MCMC/Finite/MetropolisHastings.lean`) is stochastic and reversible
   (metropolisHastings_is_stochastic, metropolisHastings_is_reversible); and, on the branch
@@ -566,9 +589,11 @@ theorem.
   function (NN.State.simulatedAnnealing, with the exponential schedule temperatureSchedule). No
   theorem about it is stated.
 
-Not there: the products of 2.1, the block criterion of 2.2, the Isaacson–Madsen theorem of 2.3,
-the concentration of `π_β` on the global minimizers (3.2), its monotonicity and summable
-variation (3.3), the block bound of 4.2 and the convergence under logarithmic cooling of 4.3.
+Not there: Chapman–Kolmogorov for the products, their identification with powers for a
+constant sequence and the monotonicity of `n ↦ δ(P_(m,n))` (2.1), the block criterion of 2.2, the
+uniqueness of the limit and the Isaacson–Madsen theorem of 2.3, the concentration of `π_β` on
+the global minimizers (3.2), its monotonicity and summable variation (3.3), the block bound of 4.2
+and the convergence under logarithmic cooling of 4.3.
 The Dobrushin condition of or4nge19/GibbsMeasure is Dobrushin's uniqueness criterion for Gibbs
 specifications, not the ergodicity coefficient used here. Nothing in this roadmap was taken from
 these repositories.
