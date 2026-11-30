@@ -33,7 +33,7 @@ with `totalDegree`. The native space of a positive semidefinite real kernel `K`,
 Two definitions are verbatim local copies of `KernelsAndSpectralMethods` §8.2 (`gaussianKernel`,
 `imqKernel`). The Fourier transform of a radial function, `𝓕(φ ∘ ‖·‖)(ξ) = radialFourier d φ ‖ξ‖`
 for `ξ ≠ 0`, is consumed from SpecialFunctionsMotionGroupsBessel §5.3 and is not restated here.
-The semidefinite forms of Askey's and Schoenberg's theorems are consumed from the open roadmap
+The semidefinite forms of Askey's and Schoenberg's theorems are consumed from the roadmap
 SecondOrderRandomFields §§3.1, 3.3, 3.4, which owns them; 1.3 and 1.4 state the strict forms.
 `isCondPosSemidef_zero_iff` and `wendland_zero` are proved sanity checks.
 -/
@@ -474,8 +474,8 @@ theorem interiorConeCondition_closedBall (hd : 1 ≤ d) (c : EuclideanSpace ℝ 
     InteriorConeCondition (Metric.closedBall c δ) (Real.pi / 3) δ :=
   sorry
 
-/-- **5.2** (Wendland, Theorems 3.14 and 11.8) Local polynomial reproduction on a bounded domain
-with an interior cone condition, for derivatives of order `n` in directions `v` with
+/-- **5.2** (Wendland, Theorem 11.8, extending Theorem 3.14) Local polynomial reproduction on a
+bounded domain with an interior cone condition, for derivatives of order `n` in directions `v` with
 `‖vᵢ‖ ≤ 1`: there are `h₀, C₁, C₂ > 0` such that for all centres with fill distance at most
 `h₀` and every `z ∈ Ω` there are weights reproducing `D^n_v p(z)` for every polynomial of degree
 `≤ ℓ`, with `∑ |uⱼ| ≤ C₁ h^{-n}` and `uⱼ = 0` when `‖z - xⱼ‖ > C₂ h`. -/

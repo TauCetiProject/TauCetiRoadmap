@@ -8,17 +8,17 @@ standard kernels and controls the resulting interpolation quantitatively:
 - strictly positive definite functions: the strict half of Bochner's theorem (a function whose
   spectral measure has an interior point in its support is strictly positive definite), the
   characterization of continuous integrable ones by a nonnegative, nonzero Fourier transform,
-  Askey's theorem on truncated powers `(1 − ‖x‖)₊^ℓ`, Schoenberg's theorem that
-  `ψ(‖x‖²)` is strictly positive definite in every dimension iff `ψ` is completely monotone and not
-  constant, and the Gaussian and inverse multiquadric kernels;
+  Askey's theorem on truncated powers `(1 − ‖x‖)₊^ℓ`, Schoenberg's theorem that, for `ψ`
+  continuous on `[0, ∞)`, `ψ(‖x‖²)` is strictly positive definite in every dimension iff `ψ` is
+  completely monotone and not constant, and the Gaussian and inverse multiquadric kernels;
 - Wendland's compactly supported functions `φ_{d,k}`: piecewise polynomials of degree
   `⌊d/2⌋ + 3k + 1`, of class `C^{2k}`, strictly positive definite on `ℝᵈ`, of minimal degree and
   unique up to a factor, with Fourier transforms decaying exactly like `‖ξ‖^{−d−2k−1}` for
   `k ≥ 1`, or `k = 0` and `d ≥ 3`;
-- conditionally positive definite functions of order `m`, Micchelli's theorem
-  (`φ(‖x‖²)` is conditionally positive semidefinite of order `m` in every dimension iff
-  `(−1)^m φ^{(m)}` is completely monotone), the multiquadrics, powers and thin-plate splines, and
-  interpolation with polynomial augmentation;
+- conditionally positive definite functions of order `m`, Micchelli's theorem (for `φ`
+  continuous on `[0, ∞)` and smooth on `(0, ∞)`, `φ(‖x‖²)` is conditionally positive semidefinite
+  of order `m` in every dimension iff `(−1)^m φ^{(m)}` is completely monotone), the multiquadrics,
+  powers and thin-plate splines, and interpolation with polynomial augmentation;
 - the interpolant, its cardinal functions and the power function, which is the norm of the error
   functional in the native reproducing kernel Hilbert space and bounds the pointwise error by
   `P(x) ‖f‖`; local polynomial reproduction on domains with an interior cone condition and the
@@ -37,7 +37,7 @@ roadmap; it takes the recurrences, half-odd orders, bounds and large-argument be
 from [SpecialFunctionsBessel](../SpecialFunctionsBessel/README.md), and the Fourier transform of a
 radial function as a Bessel integral from the roadmap on Euclidean motion groups and Bessel
 functions, [SpecialFunctionsMotionGroupsBessel](../SpecialFunctionsMotionGroupsBessel/README.md)
-§5.3; the positive definiteness of Wendland's functions needs both. The open roadmap
+§5.3; the positive definiteness of Wendland's functions needs both. The roadmap
 SecondOrderRandomFields owns the semidefinite forms of Askey's and Schoenberg's theorems
 (truncated powers in the isotropic classes, completely monotone correlations valid in every
 dimension), and this roadmap derives the strict forms from them. The representer theorem of
@@ -315,7 +315,7 @@ approximation theory on cone domains (5.2). Layer 6 uses 1.2 and, for its last r
   `2k + 1` at `1` gives `C^{2k}`.
 - **Positive definiteness** (`posDef_wendland`; Wendland, Theorem 9.13, p. 128): `φ_{d,k}(‖x − y‖)`
   is strictly positive definite on `ℝᵈ`. Proof: by 2.1 applied `k` times, the radial transform of
-  `φ_{d,k}` in dimension `d` is `(2π)^k` times that of `(1 − r)₊^{⌊d/2⌋+k+1}` in dimension
+  `φ_{d,k}` in dimension `d` is `(2π)^{−k}` times that of `(1 − r)₊^{⌊d/2⌋+k+1}` in dimension
   `d + 2k`, which is nonnegative and not zero by 1.3 since `⌊(d + 2k)/2⌋ + 1 = ⌊d/2⌋ + k + 1`;
   conclude by 1.2 and 1.3. For `d ≤ 2` the walk starts from dimension `d + 2k ≥ 3` only when
   `k ≥ 1`; for `k = 0` the statement is Askey's theorem itself.
@@ -360,11 +360,11 @@ approximation theory on cone domains (5.2). Layer 6 uses 1.2 and, for its last r
   `k = 0` and `d ≥ 3`, there are `c₁, c₂ > 0` with
   `c₁ (1 + ‖ξ‖)^{−(d+2k+1)} ≤ 𝓕(φ_{d,k} ∘ ‖·‖)(ξ) ≤ c₂ (1 + ‖ξ‖)^{−(d+2k+1)}` for every `ξ`, the
   transform being real. Proof route of Wendland, pp. 157–160 (Lemmas 10.31–10.34): by 2.1 the
-  transform is that of a truncated power in dimension `d + 2k`, an integral of J_ν against a
-  polynomial weight whose asymptotics for large `‖ξ‖` follow from the large-argument expansion of
-  J_ν ([SpecialFunctionsBessel](../SpecialFunctionsBessel/README.md) §6.2); continuity and
-  positivity (2.2) give the bounds on compact sets. The constants depend on Mathlib's
-  normalization; the exponent does not.
+  transform is `(2π)^{−k}` times that of a truncated power in dimension `d + 2k`, an integral of
+  J_ν against a polynomial weight whose asymptotics for large `‖ξ‖` follow from the
+  large-argument expansion of J_ν ([SpecialFunctionsBessel](../SpecialFunctionsBessel/README.md)
+  §6.2); continuity and positivity (2.2) give the bounds on compact sets. The constants depend on
+  Mathlib's normalization; the exponent does not.
 
 **Checks.**
 - `d = 1`, `k = 0` is excluded: `𝓕` of `(1 − |x|)₊` is `(sin πξ/πξ)²`, which vanishes at every
@@ -404,12 +404,18 @@ approximation theory on cone domains (5.2). Layer 6 uses 1.2 and, for its last r
   `ℝᵈ` iff `(−1)^m φ^{(m)}` is completely monotone on `(0, ∞)`. Proof route of Wendland,
   pp. 113–115: for "if", Tau Ceti's `TauCeti.hausdorff_bernstein_widder_onIoi` represents
   `(−1)^m φ^{(m)}` as a Laplace transform of a measure on `[0, ∞)` that need not be finite;
-  integrating `m` times writes `φ` as a polynomial of degree `≤ m − 1` plus
-  `(−1)^m μ({0}) t^m / m!` plus `∫_{(0,∞)} (e^{−st} − T_{m−1}(e^{−st}))(−s)^{−m} dμ(s)` with
-  the Taylor polynomial `T_{m−1}` in `t`; the polynomial part and the Taylor terms are killed by
-  the side conditions (each `‖x − y‖^{2j}`, `j ≤ m − 1`, has degree `< m` in `x` or in `y`), the
-  Gaussians are positive semidefinite (1.2), and the atom of `μ` at `0` contributes a
-  nonnegative form, since `(−1)^m ∑ c(x) c(y) ‖x − y‖^{2m}` is `m!` times the limit as `s → 0⁺` of
+  integrating `m` times writes `φ` on `[0, ∞)` as a polynomial of degree `≤ m − 1` plus
+  `(−1)^m μ({0}) t^m / m!` plus `∫_{(0,1]} (e^{−st} − T_{m−1}(e^{−st})) s^{−m} dμ(s)` plus
+  `∫_{(1,∞)} e^{−st} s^{−m} dμ(s)`, with the Taylor polynomial `T_{m−1}` in `t` (each of the last
+  three terms has as `m`-th derivative `(−1)^m` times its part of the Laplace transform). The
+  first integrand is bounded by `t^m/m!`; the second integral is finite at `t = 0` by monotone
+  convergence, because `φ` is continuous at `0`. Subtracting the Taylor terms for large `s` as
+  well would diverge: for `φ(t) = −√t` and `m = 2`, `μ` has density `√s/(2√π)` and `φ'(0)` is
+  infinite. The polynomial part and the Taylor terms are killed by the side conditions (each
+  `‖x − y‖^{2j}`, `j ≤ m − 1`, has degree `< m` in `x` or in `y`), so the form is
+  `∫_{(0,∞)} s^{−m} ∑ c(x) c(y) e^{−s‖x − y‖²} dμ(s)`, nonnegative since the Gaussians are
+  positive semidefinite (1.2), plus the term of the atom of `μ` at `0`, also nonnegative, since
+  `(−1)^m ∑ c(x) c(y) ‖x − y‖^{2m}` is `m!` times the limit as `s → 0⁺` of
   `s^{−m} ∑ c(x) c(y) e^{−s‖x − y‖²} ≥ 0`. For "only if", induction on `m` with the case `m = 0`
   from 1.4.
 - **Strictness** (`isCondPosDef_of_completelyMonotone`; Wendland, Corollary 8.20, p. 115): if
@@ -556,7 +562,8 @@ approximation theory on cone domains (5.2). Layer 6 uses 1.2 and, for its last r
 ### 5.2 Local polynomial reproduction
 
 - **Local polynomial reproduction** (`exists_localPolynomialReproduction`; Wendland,
-  Theorem 3.14, p. 33, and Theorem 11.8, p. 179): for bounded `Ω` with an interior cone condition,
+  Theorem 11.8, p. 179, which extends Theorem 3.14, p. 33, from compact `Ω` and `n = 0` to bounded
+  `Ω` and derivatives): for bounded `Ω` with an interior cone condition,
   a degree `ℓ` and a derivative order `n`, there are `h₀, C₁, C₂ > 0` such that for all centres in
   `Ω` with fill distance `h ≤ h₀`, every `z ∈ Ω` and all directions `v₁, …, vₙ` of norm `≤ 1`
   there are weights `uⱼ` with `∑ⱼ uⱼ p(xⱼ) = Dⁿp(z)[v₁, …, vₙ]` for all polynomials of degree `≤ ℓ`,
@@ -721,7 +728,7 @@ The numbers are those of the layers below, and `k.n` names subsection `n` of Lay
   Hankel transform with its inversion:
   [SpecialFunctionsMotionGroupsBessel](../SpecialFunctionsMotionGroupsBessel/README.md)
   §§5.2–5.3;
-- isotropic correlation functions: the open roadmap SecondOrderRandomFields owns the semidefinite
+- isotropic correlation functions: the roadmap SecondOrderRandomFields owns the semidefinite
   theorems, Schoenberg's theorem on `ℝᵈ` and the strict positive definiteness of non-constant
   members of `Φ_d`, `d ≥ 2` (§3.1), the completely monotone criterion for `Φ_∞` with its
   Gaussian limit of spherical means (§3.3) and the truncated powers `(1 − t/a)₊^ν` with real
@@ -738,7 +745,7 @@ The numbers are those of the layers below, and `k.n` names subsection `n` of Lay
   [KernelsAndSpectralMethods](../KernelsAndSpectralMethods/README.md) §11.3. Interpolation here is
   the unregularized problem with a positive definite Gram matrix;
 - universality of the Gaussian kernel on compact sets and kernel support vector machines: the
-  open roadmap KernelSupportVectorMachines, not used here;
+  roadmap KernelSupportVectorMachines, not used here;
 - univariate polynomial interpolation and the Mairhuber–Curtis obstruction to interpolation from
   a fixed space in dimension `d ≥ 2`, which motivates centre-dependent kernels: approximation
   theory outside this roadmap;
@@ -814,11 +821,11 @@ Every result that is not listed in a layer belongs to the
   `radialFourier n φ ‖ξ‖`; consumed in 1.3, 2.2 (positive definiteness), 2.4 and 6.2
   (Lemma 12.2). Its order-`ν` Hankel transform of §5.2 is not used.
 
-### From SecondOrderRandomFields (open roadmap)
+### From SecondOrderRandomFields
 
-- Conventions there: `Φ_d` is the class of `φ` continuous on `[0, ∞)` with `φ(0) = 1` and
-  `x ↦ φ(‖x‖)` positive semidefinite on `ℝᵈ` (Tau Ceti's `TauCeti.IsPositiveDefiniteSub`), and
-  `Φ_∞ = ⋂_{d ≥ 1} Φ_d`.
+- Conventions and §3.1 there: `Φ_d` is the class of `φ` continuous on `[0, ∞)` with
+  `φ(0) = 1` and `x ↦ φ(‖x‖)` positive semidefinite on `ℝᵈ` (Tau Ceti's
+  `TauCeti.IsPositiveDefiniteSub`), and `Φ_∞ = ⋂_{d ≥ 1} Φ_d`.
 - §3.1, strict positive definiteness: for `d ≥ 2`, every `φ ∈ Φ_d` that is not constant on
   `[0, ∞)` gives a strictly positive definite function `φ(‖·‖)` on `ℝᵈ` (complex coefficients,
   distinct points); consumed in 1.3.
@@ -866,7 +873,7 @@ strict Bochner, the positive definiteness of Wendland's functions and Micchelli'
 `sorry`. The other targets have no counterpart there.
 
 Related work: Mathlib's `RKHS` (`Mathlib/Analysis/InnerProductSpace/Reproducing.lean`) and the
-open Mathlib pull requests extending it (mathlib4 PR 38584, a submodule constructor; mathlib4
+Mathlib pull requests extending it (mathlib4 PR 38584, a submodule constructor; mathlib4
 PRs 42003 and 43465, the integral operator and bilinear form for Mercer's theorem), which concern
 the native space but not interpolation; Mathlib's radial functions
 (`Mathlib/Analysis/Normed/Group/RadialFunction.lean`).
