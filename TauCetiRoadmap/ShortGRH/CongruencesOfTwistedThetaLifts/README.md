@@ -1122,9 +1122,10 @@ has `W` containing most Frobenii near `δ^{ℓ^ν}g`. Then there are a finite li
 data at places `w_j`, no two equal or conjugate, with `ℓ^ν | q_{w_j} − 1`), with data in `W`, forming a prime triangle
 `(ν, w, τ, φ, γ⁻¹, t′, ty, y′h, y′²²h)`, `τ_j` the tame generators and `φ_j` the Frobenius elements.
 
-**In standard terms.** Here *Taylor–Wiles places* record only the congruence `ℓ^ν | q_{w_j} − 1` and that no two of
-the places are equal or conjugate: the places of a Taylor–Wiles datum of the literature, when of prime norm, are such
-places, while the residual conditions of a datum are absent (8.8). The conditions of the prime triangle on even
+**In standard terms.** Here *Taylor–Wiles places* record only that the places have prime norm, the congruence
+`ℓ^ν | q_{w_j} − 1` and that no two of the places are equal or conjugate: the places of a Taylor–Wiles datum of
+the literature, when of prime norm, are such places, while the residual conditions of a datum are absent (8.8).
+The conditions of the prime triangle on even
 classes, through their values at the `τ_j`, at the `φ_j` and at elements with `cyc = 1`, depend only on their classes,
 as a coboundary of `(O/ℓ^ν)(−e)` vanishes on the inertia groups away from `ℓ`, on `ker cyc` and on `G_ν`; for `ℓ` odd
 these classes are those of the part, fixed by `[z] ↦ [z^c]`, of the group of the classes unramified outside `ℓ` and
@@ -2131,7 +2132,8 @@ PotentialAutomorphyInfrastructurePartII §4.1 for the CM field `E` with maximal 
 (a) If every place of `Q̃` has prime norm, then for every choice, at each `ṽ ∈ Q̃`, of a place `A_ṽ` of `Ω` above `ṽ`
 and a geometric Frobenius element `s_ṽ` at `A_ṽ`, the Frobenius data `(ṽ, A_ṽ, s_ṽ)`, indexed by `Q`, are Taylor–Wiles
 places of level `ℓ^ν` (4.3).
-(b) Taylor–Wiles places record only `ℓ^ν | q_{w_j} − 1` and that no two of the places are equal or conjugate. They
+(b) Taylor–Wiles places record only that the places have prime norm, `ℓ^ν | q_{w_j} − 1` and that no two of the places
+are equal or conjugate. They
 involve no residual representation: nothing in their definition asks a residual representation to be unramified at
 `w_j` and to have there a Frobenius eigenvalue on whose generalised eigenspace Frobenius acts semisimply, or the
 places to avoid a given finite set; nor are they chosen to kill a dual Selmer group, as the Taylor–Wiles primes of
