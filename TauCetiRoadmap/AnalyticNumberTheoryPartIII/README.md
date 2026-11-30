@@ -230,6 +230,16 @@ bounded variation on `[x₀ − δ, x₀ + δ]` with `0 < δ < x₀`. Then
 `c = σ`; bounded variation transfers along the monotone map `u ↦ e^{−u}`, and left and right
 exchange under `u = −log t`, which leaves the mean unchanged.
 
+*Fourier inversion at a Dini point.* Let `h : ℝ → E` be integrable, `E` a complete normed complex
+space, and suppose that for some `δ > 0` the quotient `v ↦ (h(u₀ − v) − h(u₀))/v` is integrable on
+`[−δ, δ]` (Dini's condition at `u₀`; its value at `v = 0` is immaterial). Then
+`∫_{−R}^{R} e^{2πitu₀} 𝓕h(t) dt → h(u₀)` as `R → ∞`. Route: Fubini on `[−R, R] × ℝ` writes the
+truncated integral as `∫ h(u₀ − v) sin(2πRv)/(πv) dv`. Off `[−δ, δ]` the function
+`v ↦ h(u₀ − v)/v` is integrable; on `[−δ, δ]` write `h(u₀ − v) = h(u₀) + (h(u₀ − v) − h(u₀))`. The
+Riemann–Lebesgue lemma sends the outer part and the Dini-quotient part to `0`, and
+`h(u₀) ∫_{−δ}^{δ} sin(2πRv)/(πv) dv = (2/π) I(2πRδ) h(u₀) → h(u₀)` by the limit `I(x) → π/2` of
+7.2.
+
 *Pointwise inversion at a Dini point.* With `g`, `c`, `h` and `G` as in the Laplace form, suppose
 instead that for some `δ > 0` the quotient `v ↦ (g(u₀ − v) − g(u₀))/v` is integrable on
 `[−δ, δ]` (Dini's condition at `u₀`; its value at `v = 0` is immaterial). Then
@@ -242,14 +252,13 @@ and with Dini's condition imposed on `h`). In the Mellin form, with `MellinConve
 transform on the line is assumed, and neither Dini's condition nor local bounded variation implies
 the other (see the Checks), so this is not a case of the bounded-variation forms. Route: the
 truncated Laplace integral at height `T` is `e^{cu₀}` times the truncated inverse Fourier integral
-of `h` at `u₀` at height `T/(2π)`, by the substitution behind `mellin_eq_fourier`; apply Tau Ceti's
-Dini Fourier inversion `MeasureTheory.Integrable.tendsto_intervalIntegral_fourierInv_fourier` to
+of `h` at `u₀` at height `T/(2π)`, since `G(c + iy) = 𝓕h(y/(2π))`; apply the Fourier form above to
 `h`, whose Dini quotient differs from `e^{−c(u₀−v)}` times that of `g` by the bounded function
-`g(u₀)(e^{−c(u₀−v)} − e^{−cu₀})/v`. For the Mellin form use
-`TauCeti.intervalIntegral_cpow_smul_mellin_eq` at `x₀`, with `g(u) = f(e^{−u})`,
-`u₀ = −log x₀` and `c = σ`, for which `MellinConvergent f σ` is the integrability of `h`; under
-`t = x₀e^{v}` the two Dini quotients, with their measures, differ by a factor that lies between
-positive constants near `x₀`.
+`g(u₀)(e^{−c(u₀−v)} − e^{−cu₀})/v`. For the Mellin form take `g(u) = f(e^{−u})`, `u₀ = −log x₀`
+and `c = σ`: `mellin_eq_fourier` gives `mellin f (σ + iy) = G(σ + iy)`, and
+`x₀^{−(σ+iy)} = e^{(σ+iy)u₀}`, so the two truncated integrals agree, and `MellinConvergent f σ` is
+the integrability of `h`; under `t = x₀e^{v}` the two Dini quotients, with their measures, differ
+by a factor that lies between positive constants near `x₀`.
 
 *Windowed error.* There is an absolute constant `C` such that for every integrable `h : ℝ → ℂ` of
 bounded variation on `ℝ`, of total variation `V`, and all `u₀ ∈ ℝ`, `δ > 0` and `T > 0`:
@@ -301,8 +310,7 @@ gives no rate in `T` (see the Checks).
 
 *Needs:* 7.1, 7.2; Mathlib `mellin_eq_fourier`, `MellinConvergent`, `Function.leftLim`,
 `Function.rightLim`, `Real.zero_at_infty_fourier`; Tau Ceti `TauCeti.truncatedPerronKernel_one`
-(for the instance), `MeasureTheory.Integrable.tendsto_intervalIntegral_fourierInv_fourier` and
-`TauCeti.intervalIntegral_cpow_smul_mellin_eq` (for the Dini forms).
+(for the instance).
 
 ### 7.4 The aliasing error of the sampling series
 
@@ -1359,10 +1367,11 @@ objects.
 
 - Layer 7: decay of `𝓕f` for integrable functions of bounded variation and for functions with a
   derivative of bounded variation; two uniform bounds on the truncated Dirichlet integral;
-  pointwise principal-value inversion of the two-sided Laplace and the Mellin transform on a
-  vertical line, at points of local bounded variation and at Dini points, and its windowed
-  error; the aliasing error of the sampling series `Σ f(n/2W) sinc(π(2Wt − n))` for `f` the
-  inverse Fourier transform of an integrable function, with its optimal constant.
+  pointwise inversion of the Fourier integral at a Dini point; pointwise principal-value
+  inversion of the two-sided Laplace and the Mellin transform on a vertical line, at points of
+  local bounded variation and at Dini points, and its windowed error; the aliasing error of the
+  sampling series `Σ f(n/2W) sinc(π(2Wt − n))` for `f` the inverse Fourier transform of an
+  integrable function, with its optimal constant.
 - Layer 8: the residue theorem on a rectangle in Mathlib's edge form and the U-shaped contour
   identity that follows; the same edge expression as a sum of circle integrals about finitely many
   arbitrary isolated singularities; the shift of a segment `[1, 1 + iT]` onto an L-shaped contour
@@ -1563,14 +1572,6 @@ objects.
 - `TauCeti.Contour.tendsto_integral_sin_div_atTop`
   (`TauCeti/Analysis/Contour/WorkedExamples/HalfDisc/SineIntegral.lean`):
   `∫_0^R sin x/x dx → π/2`.
-- `MeasureTheory.Integrable.tendsto_intervalIntegral_fourierInv_fourier`
-  (`TauCeti/Analysis/Fourier/Inversion.lean`): for integrable `f : ℝ → E`, `E` a complex Banach
-  space, `R ≠ 0` and `u ↦ u⁻¹ • (f(x − u) − f(x))` interval integrable on `[−R, R]`,
-  `∫_{−T}^{T} 𝐞(tx) • 𝓕f(t) dt → f(x)` as `T → ∞`.
-- `TauCeti.intervalIntegral_cpow_smul_mellin_eq`
-  (`TauCeti/Analysis/MellinTransform/TruncatedInversion.lean`): for every `f`, `σ`, `x > 0` and
-  `T`, `(2π)⁻¹ ∫_{−T}^{T} x^{−(σ+iy)} • mellin f (σ + iy) dy` is `x^{−σ}` times
-  `∫_{−T/2π}^{T/2π} 𝐞(−t log x) • 𝓕(u ↦ e^{−σu} f(e^{−u}))(t) dt`.
 - `TauCeti.Contour.residue` (`TauCeti/Analysis/Contour/Residue/Basic.lean`: the order-`(−1)`
   Laurent coefficient at a pole of a meromorphic function, `0` where `f` is analytic and junk `0`
   where `f` is not meromorphic) and `TauCeti.Contour.classicalResidueTheorem_nullHomologous`
