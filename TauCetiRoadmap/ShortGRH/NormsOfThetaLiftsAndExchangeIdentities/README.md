@@ -98,8 +98,8 @@ a polynomial `P` at the infinite places; class sums `Σ_h f(h)/#Aut(h)` over the
 level; algebraic forms with their class-sum inner product; `W_j`, `V_j`, `𝒢(W_j)`, `e₀`, `G₀ = ∏_{w∈𝒞} GL_r(k_w)`,
 `Θ_{j,ϑ}`, `Z_j(ϑ)`, `𝒯` and `d = dim 𝒯`. For a descent pair `O` (ThetaLiftChainsAndTheSeesawIdentity §2.16) this
 roadmap
-writes `𝒜(O)` for the forms on `V = I_n` of the pair, `𝒞_O` and `Q_O` for its chosen and twist places, `G_O = ∏_{w∈𝒞_O}
-GL_r(k_w)`, `K_O` and `χ_O` for its level and character, `ρ_O` for its weight representation with invariant hermitian
+writes `𝒜(O)` for the forms on `V = I_n` of the pair, `𝒞_O` and `Q_O` for its chosen and twist places,
+`G_O = ∏_{w∈𝒞_O} GL_r(k_w)`, `K_O` and `χ_O` for its level and character, `ρ_O` for its weight representation with invariant hermitian
 form `⟨·,·⟩_ρ`, `k⁺`, `k⁻` (also `μ⁺`, `μ⁻`) for its two diagrams, `ν_W`, `ν_V` for the characters of its spaces, and
 `t = n − r` for the difference of ranks. `λ₁(S g)` is the first minimum, cut at `1`, of the lattice of `S` moved by the
 adelic point `g`.
@@ -1172,8 +1172,8 @@ a peak of the carrier. (4) The isolation estimate 4.5 makes `𝖥⁰(1)` too sma
 
 Let `D` be the data and `1 ≤ j ≤ m`. For a function `ζ` from the classes of `U(V°)` at principal level `ϖ²` to the
 weight
-`μ⁻`, the pairing `⟨ζ, θ°(g, ·)⟩` is `Σ_c θ^{W_j,V°}[1_{incl}, polynomial of conj ζ(c) in the negative basis vectors](g,
-c)`,
+`μ⁻`, the pairing `⟨ζ, θ°(g, ·)⟩` is
+`Σ_c θ^{W_j,V°}[1_{incl}, polynomial of conj ζ(c) in the negative basis vectors](g, c)`,
 the sum over the classes, with the indicator of the inclusion matrix of `W_j` in `V°` modulo `ϖ²`; the kernels
 `θ^{W_j,V°}` are taken with the characters `(ν_W, υ₁^{m/2−j})`, `ν_W` the character of `W_j` in the untwisted pair
 `O_j`.
