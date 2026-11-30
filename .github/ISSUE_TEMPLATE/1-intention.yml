@@ -204,6 +204,7 @@ body:
         - DirectSummandsAndBigCohenMacaulay
         - DirectedMatrixTreeAndBEST
         - DirichletPadicLFunctions
+        - DiscriminantAnalysisAndLogisticRegression
         - DistanceRegularGraphsCodesAndPolygons
         - DrinfeldModulesAndTModulesPartII
         - DynamicalDegreesOfRationalMaps
