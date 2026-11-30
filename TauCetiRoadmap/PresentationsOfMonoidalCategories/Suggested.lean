@@ -9,11 +9,12 @@ contributors and reviewers converge on names and signatures; discharging all of 
 finishes neither a layer nor the roadmap. `sorry` is allowed in this human-owned roadmap
 library — these are goals, not proofs.
 
-The data of Layer 0 (`FusionRules`, `PreFSymbols`, `FSymbols`, `RSymbols`) are given real
-bodies, with the equations pinned in the `Conventions` section of `README.md` written out index by
-index. The headlines that need only these are stated below, including the fourth-slot generator
-reduction of the pentagon (README 1.4), which is a statement about the data. The hypothesis of Layer 2 is PivotalSpherical's
-`IsSplitSimpleFamily`, whose three conditions appear as explicit hypotheses below.
+The data of Layer 0 (`FusionRules`, `PreFSymbols`, `FSymbols`, `PreRSymbols`, `RSymbols`) are
+given real bodies, with the equations pinned in the `Conventions` section of `README.md` written
+out index by index. The headlines that need only these are stated below, including the generator
+reductions of the pentagon and hexagons (README 1.4, 4.4), which are statements about the data.
+The hypothesis of Layer 2 is PivotalSpherical's `IsSplitSimpleFamily`, whose three conditions
+appear as explicit hypotheses below.
 
 Not stated here, because they are about the constructed category `FSymbols.Model P` with its
 monoidal structure, which is a construction rather than a signature: the Layer 1 main theorem
@@ -110,25 +111,26 @@ section GeneratorReductions
 
 variable {R : Type v} [CommRing R] {ι : Type u} [Fintype ι] [DecidableEq ι] {N : FusionRules ι}
 
-/-- **Fourth-slot reduction.** If every simple object occurs in a word in `G`, the pentagons with
-a generator in the fourth slot imply all pentagons. (README 1.4 also covers the case where the unit
-does not occur in a word in `G`, under the extra hypothesis `F^{abu}_d = 1`, and the mirror
-first-slot version.) -/
+/-- **Fourth-slot reduction** (README 1.4): the pentagons with a generator in the fourth slot imply
+the pentagons whose fourth index occurs in a word in `G`, with the other indices arbitrary. -/
 theorem PreFSymbols.pentagonAt_of_generators (P : PreFSymbols R N) (G : Set ι)
-    (hG : ∀ d, N.Reach G d) (h : ∀ a b c e, ∀ v ∈ G, P.PentagonAt a b c v e) :
-    ∀ A B C D E, P.PentagonAt A B C D E := sorry
+    (h : ∀ a b c e, ∀ v ∈ G, P.PentagonAt a b c v e) {D : ι} (hD : N.Reach G D) :
+    ∀ A B C E, P.PentagonAt A B C D E := sorry
 
-/-- `FSymbols.ofGenerators G`: F-symbols from pre-F-symbols and the fourth-slot pentagons. -/
+/-- `FSymbols.ofGenerators G` in the case `S(G) = ι`. This only packages
+`PreFSymbols.pentagonAt_of_generators`; it is stated to pin that the conclusion is exactly the
+`pentagon` field. README 1.4 also covers `u ∉ S(G)`, under the extra hypothesis
+`F^{abu}_d = 1`, and the first-slot version. -/
 def FSymbols.ofGenerators (P : PreFSymbols R N) (G : Set ι) (hG : ∀ d, N.Reach G d)
     (h : ∀ a b c e, ∀ v ∈ G, P.PentagonAt a b c v e) : FSymbols R N where
   toPreFSymbols := P
-  pentagon := P.pentagonAt_of_generators G hG h
+  pentagon A B C D E := P.pentagonAt_of_generators G h (hG D) A B C E
 
 end GeneratorReductions
 
-/-- **R-symbols** for F-symbols `P`: matrices `R^{ab}_c : Fin N_{ab}^c × Fin N_{ba}^c` with
-inverses, satisfying the two hexagons as pinned in `README.md`. -/
-structure RSymbols {K : Type v} [CommRing K] {ι : Type u} [Fintype ι] [DecidableEq ι]
+/-- **Pre-R-symbols** for F-symbols `P`: matrices `R^{ab}_c : Fin N_{ab}^c × Fin N_{ba}^c` with
+inverses, not necessarily satisfying the hexagons (README 0.1, 4.4). -/
+structure PreRSymbols {K : Type v} [CommRing K] {ι : Type u} [Fintype ι] [DecidableEq ι]
     {N : FusionRules ι} (P : FSymbols K N) where
   /-- `R^{ab}_c`, in the same direction as `F`. -/
   R : ∀ a b c : ι, Matrix (Fin (N.N a b c)) (Fin (N.N b a c)) K
@@ -136,20 +138,52 @@ structure RSymbols {K : Type v} [CommRing K] {ι : Type u} [Fintype ι] [Decidab
   Rinv : ∀ a b c : ι, Matrix (Fin (N.N b a c)) (Fin (N.N a b c)) K
   R_mul_Rinv : ∀ a b c, R a b c * Rinv a b c = 1
   Rinv_mul_R : ∀ a b c, Rinv a b c * R a b c = 1
-  /-- `hexagon_forward`, for `(e,i,j) : Left a b c d`, `n : N_{ca}^g`, `o : N_{bg}^d`. -/
-  hexagon_forward : ∀ (a b c d e g : ι) (i : Fin (N.N a b e)) (j : Fin (N.N e c d))
+
+section Hexagons
+
+variable {K : Type v} [CommRing K] {ι : Type u} [Fintype ι] [DecidableEq ι] {N : FusionRules ι}
+  {P : FSymbols K N}
+
+/-- `hexagon_forward` at the outer indices `a b c`, for all `d e g` and `(e,i,j) : Left a b c d`,
+`n : N_{ca}^g`, `o : N_{bg}^d`. -/
+def PreRSymbols.HexagonForwardAt (X : PreRSymbols P) (a b c : ι) : Prop :=
+  ∀ (d e g : ι) (i : Fin (N.N a b e)) (j : Fin (N.N e c d))
     (n : Fin (N.N c a g)) (o : Fin (N.N b g d)),
     ∑ f : ι, ∑ k : Fin (N.N b c f), ∑ l : Fin (N.N a f d), ∑ m : Fin (N.N f a d),
-        P.F a b c d ⟨e, i, j⟩ ⟨f, k, l⟩ * R a f d l m * P.F b c a d ⟨f, k, m⟩ ⟨g, n, o⟩ =
+        P.F a b c d ⟨e, i, j⟩ ⟨f, k, l⟩ * X.R a f d l m * P.F b c a d ⟨f, k, m⟩ ⟨g, n, o⟩ =
       ∑ p : Fin (N.N b a e), ∑ q : Fin (N.N a c g),
-        R a b e i p * P.F b a c d ⟨e, p, j⟩ ⟨g, q, o⟩ * R a c g q n
-  /-- `hexagon_reverse`, for `(f,k,l) : Right a b c d`, `n : N_{ca}^g`, `o : N_{gb}^d`. -/
-  hexagon_reverse : ∀ (a b c d f g : ι) (k : Fin (N.N b c f)) (l : Fin (N.N a f d))
+        X.R a b e i p * P.F b a c d ⟨e, p, j⟩ ⟨g, q, o⟩ * X.R a c g q n
+
+/-- `hexagon_reverse` at the outer indices `a b c`, for all `d f g` and `(f,k,l) : Right a b c d`,
+`n : N_{ca}^g`, `o : N_{gb}^d`. -/
+def PreRSymbols.HexagonReverseAt (X : PreRSymbols P) (a b c : ι) : Prop :=
+  ∀ (d f g : ι) (k : Fin (N.N b c f)) (l : Fin (N.N a f d))
     (n : Fin (N.N c a g)) (o : Fin (N.N g b d)),
     ∑ e : ι, ∑ i : Fin (N.N a b e), ∑ j : Fin (N.N e c d), ∑ m : Fin (N.N c e d),
-        P.Finv a b c d ⟨f, k, l⟩ ⟨e, i, j⟩ * R e c d j m * P.Finv c a b d ⟨e, i, m⟩ ⟨g, n, o⟩ =
+        P.Finv a b c d ⟨f, k, l⟩ ⟨e, i, j⟩ * X.R e c d j m * P.Finv c a b d ⟨e, i, m⟩ ⟨g, n, o⟩ =
       ∑ p : Fin (N.N c b f), ∑ q : Fin (N.N a c g),
-        R b c f k p * P.Finv a c b d ⟨f, p, l⟩ ⟨g, q, o⟩ * R a c g q n
+        X.R b c f k p * P.Finv a c b d ⟨f, p, l⟩ ⟨g, q, o⟩ * X.R a c g q n
+
+/-- **Forward hexagon, third-slot reduction** (README 4.4). -/
+theorem PreRSymbols.hexagonForwardAt_of_generators (X : PreRSymbols P) (G : Set ι)
+    (h : ∀ a b, ∀ v ∈ G, X.HexagonForwardAt a b v) {c : ι} (hc : N.Reach G c) :
+    ∀ a b, X.HexagonForwardAt a b c := sorry
+
+/-- **Reverse hexagon, first-slot reduction** (README 4.4). -/
+theorem PreRSymbols.hexagonReverseAt_of_generators (X : PreRSymbols P) (G : Set ι)
+    (h : ∀ b c, ∀ v ∈ G, X.HexagonReverseAt v b c) {a : ι} (ha : N.Reach G a) :
+    ∀ b c, X.HexagonReverseAt a b c := sorry
+
+end Hexagons
+
+/-- **R-symbols** for F-symbols `P`: pre-R-symbols satisfying the two hexagons as pinned in
+`README.md`. -/
+structure RSymbols {K : Type v} [CommRing K] {ι : Type u} [Fintype ι] [DecidableEq ι]
+    {N : FusionRules ι} (P : FSymbols K N) extends PreRSymbols P where
+  /-- `hexagon_forward` at every choice of outer indices. -/
+  hexagon_forward : ∀ a b c : ι, toPreRSymbols.HexagonForwardAt a b c
+  /-- `hexagon_reverse` at every choice of outer indices. -/
+  hexagon_reverse : ∀ a b c : ι, toPreRSymbols.HexagonReverseAt a b c
 
 /-! ## Layer 2: extraction and reconstruction -/
 

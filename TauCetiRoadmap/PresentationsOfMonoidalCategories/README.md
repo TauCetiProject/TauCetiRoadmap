@@ -65,7 +65,8 @@ Suggested home: `TauCeti/CategoryTheory/Monoidal/FSymbols/`. Topic: `math.QA`.
 Each layer has numbered subsections `k.n`, one per target group, in dependency order, each with
 its *Needs:* clause, followed by worked Examples and the layer's Dependencies. `Suggested.lean`
 gives the data of Layer 0 real bodies, with the equations below written out index by index, and
-states extraction (2.2).
+states the generator reductions of the pentagon and hexagons (1.4, 4.4) and extraction of F- and
+R-symbols (2.2, 4.2).
 
 ## Conventions
 
@@ -148,8 +149,11 @@ Normalization: `φ^{ua→a}_0 = λ_a` and `φ^{au→a}_0 = ρ_a`, through a fixe
   ([Kitaev] §E.1, eq. (177), p. 68, and Fig. 17a, p. 69, over `ℂ`; the ring version is the same
   polynomial identities). API: `FSymbols.toPreFSymbols`, and `ext`: since inverses are unique, two
   `FSymbols` (or `PreFSymbols`) with equal `F` are equal.
-- `TauCeti.RSymbols P`: `R`, `Rinv`, the inverse laws, and the two hexagons ([Kitaev] §E.3,
-  eq. (207) and Fig. 20, pp. 80–81), again with `ext` on `R`.
+- `TauCeti.PreRSymbols P`: `R`, `Rinv` and the inverse laws, with the predicates
+  `PreRSymbols.HexagonForwardAt X a b c` and `PreRSymbols.HexagonReverseAt X a b c` stating the
+  two hexagons of the Conventions at the outer indices `a b c`, for all values of the others.
+- `TauCeti.RSymbols P` extends `PreRSymbols P` by the two hexagons at every `a b c` ([Kitaev]
+  §E.3, eq. (207) and Fig. 20, pp. 80–81), again with `ext` on `R`.
 
 *Needs:* Mathlib `Matrix`.
 
@@ -205,7 +209,10 @@ over `ℂ`: the two isomorphisms whose ranks are compared; over a ring the rank 
   F-symbols over `ℤ`. The hexagons at `a = b = c = 1` reduce to `(R^{11}_0)² = F^{111}_1`, so
   `F^{111}_1 = 1` has the two R-symbols `R^{11}_0 = ±1` over `ℤ`, and `F^{111}_1 = −1` has none
   over `ℤ` and two, `R^{11}_0 = ±i`, over `ℤ[i]`.
-- The triangle forces `F^{ubc}_d = F^{abu}_d = 1` on the unit-indexed blocks (derived in 1.3).
+- The triangle and the pentagon force `F^{ubc}_d = F^{abu}_d = 1` on the unit-indexed blocks
+  (derived in 1.3). The triangle alone does not: on `ι = ℤ/2` over `ℚ`, `F^{u11}_u = 2` with all
+  other entries `1` satisfies the inverse laws and the triangle, and the pentagon at
+  `(u, u, 1, 1)` reads `f = f²`.
 
 ### Dependencies
 
@@ -276,17 +283,20 @@ this roadmap's own. Mathlib derives no pentagon from other pentagons: its cohere
   containing every `e` with `N_{dv}^e ≠ 0`, `d ∈ S(G)`, `v ∈ G`. Lean: `FusionRules.Reach G`.
   - *Fourth slot:* if `PentagonAt P a b c v e` holds for all `a b c e` and `v ∈ G`, then
     `PentagonAt P a b c d e` holds for all `d ∈ S(G)`. The proof is induction on the least such
-    `n`, through the face `Pent a b c (d ⊗ v)`.
+    `n`, through the face `Pent a b c (d ⊗ v)`. Lean: `PreFSymbols.pentagonAt_of_generators`.
   - *First slot (mirror):* if `PentagonAt P v b c d e` holds for all `b c d e` and `v ∈ G`, then
-    it holds at `(a, b, c, d, e)` for all `a ∈ S(G)`, through the face `Pent (v ⊗ a) b c d`.
+    it holds at `(a, b, c, d, e)` for all `a ∈ S(G)`, through the face `Pent (a ⊗ v) b c d`: the
+    other five faces of `K₅` on `(a, v, b, c, d)` have first object `a` or `v`. Lean (proposed
+    name): `PreFSymbols.pentagonAt_of_generators'`.
   - Only the invertibility of `F` is used, not the triangle.
 - **Constructors.** `FSymbols.ofGenerators G` builds an `FSymbols` from a `PreFSymbols` and the
-  fourth-slot pentagons for `v ∈ G`, when `S(G) ∪ {u} = ι`. `FSymbols.ofGenerators'` does the
-  same from the first-slot pentagons.
+  fourth-slot pentagons for `v ∈ G`, when `S(G) ∪ {u} = ι`. `FSymbols.ofGenerators'` (proposed
+  name) does the same from the first-slot pentagons. `Suggested.lean` states the case
+  `S(G) = ι` only.
   - If `u ∉ S(G)`, they also take `F^{abu}_d = 1` (respectively `F^{ubc}_d = 1`), the identity
     of the canonical identification of `Left a b u d` with `Right a b u d`, under which the
     remaining pentagons hold identically.
-  - `u ∈ S(G)` whenever some `v ∈ G` has `N_{vv̄}^u ≠ 0` with `v̄ ∈ S(G)`, for instance when
+  - `u ∈ S(G)` whenever some `v ∈ G` has `N_{v̄v}^u ≠ 0` with `v̄ ∈ S(G)`, for instance when
     `G` contains a self-dual object.
 
 *Needs:* 1.2; Mathlib `MonoidalCategoryStruct`, `MonoidalCategory.pentagon`.
@@ -297,7 +307,8 @@ this roadmap's own. Mathlib derives no pentagon from other pentagons: its cohere
   `v, w ∈ G` involve only blocks `F^{xyz}_t` with `x ∈ G` or `z ∈ G`. For `FDRep ℂ A₄` with
   `G = {3}`, rescaling one block `F^{x 3 z}_3` with `x, z` one-dimensional keeps all of them and
   breaks the pentagon.
-- For `FDRep ℂ A₄` with `G = {3}`, and for Yetter–Drinfeld modules over `S₃`, the fourth-slot and
+- For `FDRep ℂ A₄` with `G = {3}`, and for Yetter–Drinfeld modules over `S₃` with `G` a single
+  three-dimensional simple object (either one generates), the fourth-slot and
   first-slot sets each detect every corruption of `F` that breaks the pentagon. The corruptions
   tried are a changed entry, a scaled or random block, and the gauge formula applied to the
   blocks with one first leg only.
@@ -467,23 +478,26 @@ The analogue of 1.4. The statements and proofs are this roadmap's own.
   `hexagon_reverse A B Z` (braiding `A ⊗ B` past `Z`).
   - Given `HexF X A B` and `HexF X B C`, `HexF X (A ⊗ B) C ↔ HexF X A (B ⊗ C)`.
   - Given `HexR A B Z` and `HexR B C Z`, `HexR (A ⊗ B) C Z ↔ HexR A (B ⊗ C) Z`.
-- **The model.** For `P : FSymbols R N` and R-matrices with inverses (the data of `RSymbols P`
-  without the hexagons), the isomorphism `β` of 4.1 and its naturality are built without the
+- **The model.** For `P : FSymbols R N` and `X : PreRSymbols P` (the R-matrices with their
+  inverse laws, without the hexagons; 0.1), the isomorphism `β` of 4.1 and its naturality are built without the
   hexagons, and `HexF` and `HexR` on simples are the indexed hexagons of the Conventions.
 - **Consequence for data.** Take `S(G)` as in 1.4.
   - If `hexagon_forward` holds at `(a, b, v)` for all `a b` and `v ∈ G`, then it holds at
-    `(a, b, c)` for `c ∈ S(G)`. The same holds with the generator in the second slot.
+    `(a, b, c)` for `c ∈ S(G)`, through `HexF a b (d ⊗ v)`. The same holds with the generator in
+    the second slot. Lean: `PreRSymbols.hexagonForwardAt_of_generators`.
   - If `hexagon_reverse` holds at `(v, b, c)` for all `b c` and `v ∈ G`, then it holds at
-    `(a, b, c)` for `a ∈ S(G)`. The same holds with the generator in the second slot.
+    `(a, b, c)` for `a ∈ S(G)`, through `HexR (d ⊗ v) b c`. The same holds with the generator in
+    the second slot. Lean: `PreRSymbols.hexagonReverseAt_of_generators`.
   - The indices `d` and `g` of the Conventions are always arbitrary.
   - If `u ∉ S(G)`, the unit instances also need `R^{au}_a = R^{ua}_a = 1`.
-  - `RSymbols.ofGenerators G` packages this.
+  - `RSymbols.ofGenerators G` (proposed name) packages this.
 
 *Needs:* 4.1, 1.4; Mathlib `BraidedCategory`.
 
 **Checks.**
 
-- For `FDRep ℂ A₄` (`G = {3}`) and Yetter–Drinfeld modules over `S₃`, each of the four reduced
+- For `FDRep ℂ A₄` (`G = {3}`) and Yetter–Drinfeld modules over `S₃` (`G` a single
+  three-dimensional simple object), each of the four reduced
   hexagon sets detects every corruption of `R` that breaks a hexagon. The corruptions tried are a
   changed entry, a scaled block and a random block.
 
