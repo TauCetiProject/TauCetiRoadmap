@@ -2,7 +2,7 @@
 
 **Summary.** This roadmap develops approximation theory for full subcategories, resolving and coresolving subcategories, bounds on homological dimensions, and classical tilting and cotilting for Artin algebras. Its main correspondence is the Auslander–Reiten bijection between tilting modules of bounded projective dimension and contravariantly finite resolving subcategories with the same bound. It also supplies the Auslander–Smalø restriction theorem, the derived equivalence induced by a tilting module, and the categorical foundations of rejective subcategories.
 
-These constructions do not require a highest weight structure. **ArtinAlgebras** supplies the ambient module, duality and relative Auslander–Reiten infrastructure. **DerivedModuleAlgebra** and the native derived-category library supply resolutions and derived functors. **StratifiedAlgebras** is a consumer: it constructs characteristic tilting modules, proves the filtration-specific identities, and develops Ringel duality and the stratified two-step construction. The infinite and integral highest weight roadmaps retain their own finiteness and coefficient hypotheses.
+**ArtinAlgebras** supplies the ambient module, duality and relative Auslander–Reiten infrastructure. **DerivedModuleAlgebra** and the native derived-category library supply resolutions and derived functors. 
 
 Layers 0–1 build subcategory operations, homological bounds and approximations. Layer 2 proves the tilting correspondence; Layer 3 constructs the shared bimodule functors and proves the tilting derived equivalence; Layer 4 develops rejective subcategories.
 
@@ -59,7 +59,7 @@ T\longmapsto{}^\perp(T^\perp),\qquad
 \]
 Construct the finite additive generator on the right from special approximations and prove inverse identities and uniqueness. Prove the correspondence with the finite \(\operatorname{add}T\)-coresolution description. Order additive tilting classes by inclusion of \(T^\perp\), and prove the corresponding reverse inclusion relation on resolving subcategories; record the opposite convention if a consumer reverses the tilting order. Include the dual cotilting/coresolving correspondence. [AR, Theorem 5.5; IZ, Theorem 2.1 for the finite-dimensional right-module restatement.]
 
-The general formula is \({}^\perp(T^\perp)\), not \({}^\perp T\). Highest weight consumers must prove any stronger filtered-category identities using their additional hypotheses.
+The general formula is \({}^\perp(T^\perp)\), not \({}^\perp T\).
 
 ## Layer 3: Derived equivalence from a tilting module
 
@@ -69,7 +69,6 @@ The general formula is \({}^\perp(T^\perp)\), not \({}^\perp T\). Highest weight
 2. Lift these functors to complexes using native balanced tensor products and Hom complexes with their differentials and signs. Construct derived functors on the bounded-above/projective and bounded-below/injective domains and the comparison with native localization and Ext. Prove the derived adjunction and identify its unit and counit.
 3. If \(U_B\) has finite projective dimension, prove that derived tensor preserves bounded complexes with finitely generated cohomology. If \({}_AU\) has finite projective dimension, prove the corresponding assertion for derived Hom. When both hold, obtain an adjunction between the two bounded derived categories. Supply the cohomological bounds from the two projective dimensions and the Artin-finiteness proof for the cohomology modules.
 
-StratifiedAlgebras S7.3 consumes this interface for heredity-step bimodules. It owns their homological bounds and recollement axioms. T3.2–T3.3 consume it for a tilting bimodule. No equivalence or full faithfulness is claimed for a general \(U\).
 
 **T3.2 — Tilting bimodule.** For an Artin algebra \(A\) and classical tilting module \(T\), set \(B=\operatorname{End}_A(T)^{\mathrm{op}}\). Construct the \(A\)-\(B\)-bimodule structure on \(T\), prove that \(B\) is an Artin \(R\)-algebra and verify the finite-generation and finite-projective-dimension hypotheses on both sides required by T3.1. Specialize its adjunction to
 \[
@@ -89,7 +88,7 @@ For \(M\in T^\perp\), identify \(\mathbf R\operatorname{Hom}_A(T,M)\) with \(\op
 
 **T4.1 — Adjoints and approximations.** In an additive category define a right rejective full additive subcategory by a right adjoint to inclusion with monic counit. Define left rejectivity using a left adjoint with epic unit. Prove equivalence with the existence, for every object, of a monic right approximation or an epic left approximation respectively. Construct the adjoints from the unique factorization and prove invariance under additive equivalence and duality. Monic and epic refer to the stated ambient category. [Tsu, Definition 3.11 and Proposition 3.12.]
 
-**T4.2 — Factorization ideals and total rejective chains.** Construct the ideal of maps factoring through an additive subcategory and its additive quotient category, using the native ideal and quotient interfaces. In a Krull–Schmidt category define cosemisimplicity by vanishing of the radical of this quotient. Define a total right rejective chain by requiring each term to be right rejective in the original ambient category and cosemisimple in the preceding term; give the dual definition and distinguish it from rejectivity only inside successive terms. Prove equivalence transport and the basic radical criterion. [Tsu, Definitions 3.17 and 3.19.] Projective ideals, heredity chains and strong quasiheredity are the algebra-specific applications owned by StratifiedAlgebras S6.4.
+**T4.2 — Factorization ideals and total rejective chains.** Construct the ideal of maps factoring through an additive subcategory and its additive quotient category, using the native ideal and quotient interfaces. In a Krull–Schmidt category define cosemisimplicity by vanishing of the radical of this quotient. Define a total right rejective chain by requiring each term to be right rejective in the original ambient category and cosemisimple in the preceding term; give the dual definition and distinguish it from rejectivity only inside successive terms. Prove equivalence transport and the basic radical criterion. [Tsu, Definitions 3.17 and 3.19.] 
 
 ## Worked examples and nonexamples
 
@@ -124,7 +123,6 @@ The native `TauCeti/CategoryTheory/Preadditive/Radical/Approximation.lean` const
 
 ### Consumers
 
-`StratifiedAlgebras` uses T1–T2 to construct and characterize characteristic tilting modules and to restrict almost split sequences to filtered categories. Its S6.2 uses T0.3's invariant, S6.3 uses the projective-dimension-one tilting identities, S6.4 uses T4, and S5.1–S5.3 use the general tilting definitions and T3's derived equivalence. It proves the additional filtration, order and heredity statements. `SemiInfiniteHighestWeightCategories` uses these results only through its stated finite comparisons. `IntegralHighestWeightCategories` likewise retains its independent Noetherian-base arguments. [QuiverRepresentations](../QuiverRepresentations/README.md) supplies the path-algebra example and its concrete projectives.
 
 ## References
 
