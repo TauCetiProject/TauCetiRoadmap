@@ -273,6 +273,7 @@ body:
         - FormalConnectionsOpers
         - FormalLaurentPuiseux
         - FourManifolds
+        - FourierAnalyticAdditiveCombinatorics
         - FourierDeligneTransform
         - FractalGeometry
         - FreeGroupsAndLimitGroups
@@ -337,6 +338,7 @@ body:
         - HanfNumbers
         - HankelFormsAndRealMomentProblems
         - HardSphereDynamicsAndKineticLimits
+        - HardyHilbertAndCarlemanInequalities
         - HeckeStacksAndLocalShtukas
         - HeckeStacksAndLocalShtukasPartII
         - HeegaardFloer
@@ -374,6 +376,7 @@ body:
         - InfinitaryModelExistence
         - InfinitelyDivisibleLawsAndTriangularArrays
         - InstantonFloerTheory
+        - IntegerPolyhedraAndTotalUnimodularity
         - IntegralHeckeAndGaloisDeterminants
         - IntegralIwasawaTheory
         - IntegralIwasawaTheoryPartII
@@ -630,6 +633,7 @@ body:
         - SNumbers
         - SamplingAndDiscreteFourierAnalysis
         - SatoTateGroups
+        - SaturationAndQuantifierElimination
         - ScatteringDiagrams
         - SchattenClassesAndSchurMultipliers
         - SchemeAndStackFoundations
@@ -757,6 +761,7 @@ body:
         - Yamabe
         - YangMillsConnectionsAndCaloricGauge
         - YoungIntegrationAndRoughPaths
+        - ZeroDimensionalIdeals
         - ZerosOfLFunctions
         - ZigzagPreprojective
     validations:
