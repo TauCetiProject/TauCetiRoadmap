@@ -49,7 +49,7 @@ The roadmap builds on the [pivotal and spherical categories roadmap](../PivotalS
 The models here instantiate its finite semisimple and pivotal categories, and its split simple
 families are the hypothesis of extraction. Mathlib provides monoidal, braided and rigid categories
 and the category of matrices over a ring. Neither has a constructor from matrix data or a way to
-extract such data. The proposed Ocneanu rigidity roadmap is to use the F- and R-symbols, the model
+extract such data. The [Ocneanu rigidity roadmap](../OcneanuRigidity/README.md) uses the F- and R-symbols, the model
 and the gauge action.
 
 Layer 0 defines the data. Layer 1 builds the model, and reduces the pentagon equation to the
@@ -589,7 +589,7 @@ Layers 3 and 5; Tau Ceti `TauCeti.PivotalCategory`, `TauCeti.leftDim`, `TauCeti.
 
 ## Downstream consumers
 
-- The proposed Ocneanu rigidity roadmap, Layers 5–8, consumes the F- and R-symbols, base change,
+- The [Ocneanu rigidity roadmap](../OcneanuRigidity/README.md), Layers 5–8, consumes the F- and R-symbols, base change,
   the model, the gauge action of 3.1 and the rigidity criterion of 5.1.
 
 ## Scope and ownership
