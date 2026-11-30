@@ -18,9 +18,10 @@ derivative `D^s` has symbol `(2π‖ξ‖)^s`, the Schrödinger group `e^{itΔ}`
 
 Stated here: the Coifman–Meyer theorem (§2.2); the Kato–Ponce inequality for `J^s` and for
 `D^s`, the Kato–Ponce commutator estimate and the Kenig–Ponce–Vega fractional Leibniz rule
-(§3.1–§3.3); the fractional chain rules for `C¹`
-and for Hölder continuous functions (§4.1–§4.2); the restriction theorem for finite measures
-with ball growth and Fourier decay, and the Stein–Tomas theorem for the sphere (§6.2–§6.3);
+(§3.1–§3.3); the fractional chain rules for `C¹` functions with a bound on the derivative along
+segments and for Hölder continuous functions (§4.1–§4.2); the restriction theorem for finite
+measures with ball growth and Fourier decay, and the Stein–Tomas theorem for the sphere
+(§6.2–§6.3);
 local smoothing for the Schrödinger group (§7.1); the sharp Kato smoothing identity and the
 Kenig–Ponce–Vega maximal estimate for the Airy group (§8.3–§8.4); and the bilinear refinement of
 the Strichartz estimate (§9.1). The fractional derivatives of non-Schwartz functions that the
@@ -133,15 +134,19 @@ theorem exists_eLpNorm_rieszDeriv_mul_sub_sub_le [Nontrivial E] {s s₁ s₂ : �
 /-! ## Layer 4: fractional chain rules -/
 
 /-- **The fractional chain rule** (§4.1): for `0 < s ≤ 1` and `1 < p, p₁, p₂ < ∞` with
-`1/p = 1/p₁ + 1/p₂`, every `C¹` map `F : ℂ → ℂ` with `F(0) = 0` and every Schwartz `u` satisfy
-`‖D^s F(u)‖_p ≤ C ‖F'(u)‖_{p₁} ‖D^s u‖_{p₂}`, where `D^s F(u) ∈ L²`. -/
+`1/p = 1/p₁ + 1/p₂`, every `C¹` map `F : ℂ → ℂ` with `F(0) = 0`, every `G : ℂ → ℝ` bounding the
+derivative of `F` along segments, `‖F'(τv + (1 - τ)w)‖ ≤ G(v) + G(w)` for `τ ∈ [0, 1]`, and every
+Schwartz `u` satisfy `‖D^s F(u)‖_p ≤ C ‖G(u)‖_{p₁} ‖D^s u‖_{p₂}`, where `D^s F(u) ∈ L²`. Without
+the bound along segments the estimate with `G = ‖F'‖` fails (the README's Checks). -/
 theorem exists_isRieszDerivOf_comp_and_eLpNorm_le [Nontrivial E] {s : ℝ} (hs₀ : 0 < s)
     (hs₁ : s ≤ 1) {p p₁ p₂ : ℝ≥0∞} (hp : 1 < p) (hp₁ : p₁ ≠ ⊤) (hp₂ : p₂ ≠ ⊤)
     (h : p⁻¹ = p₁⁻¹ + p₂⁻¹) :
-    ∃ C : ℝ≥0, ∀ {F : ℂ → ℂ}, ContDiff ℝ 1 F → F 0 = 0 → ∀ u : 𝓢(E, ℂ),
-      ∃ w : Lp ℂ 2 (volume : Measure E), IsRieszDerivOf s (F ∘ ⇑u) w ∧
+    ∃ C : ℝ≥0, ∀ {F : ℂ → ℂ} {G : ℂ → ℝ}, ContDiff ℝ 1 F → F 0 = 0 →
+      (∀ v w : ℂ, ∀ τ ∈ Set.Icc (0 : ℝ) 1,
+        ‖fderiv ℝ F (τ • v + (1 - τ) • w)‖ ≤ G v + G w) →
+      ∀ u : 𝓢(E, ℂ), ∃ w : Lp ℂ 2 (volume : Measure E), IsRieszDerivOf s (F ∘ ⇑u) w ∧
         eLpNorm w p volume ≤
-          C * eLpNorm (fun x ↦ fderiv ℝ F (u x)) p₁ volume * eLpNorm (rieszDeriv s u) p₂ volume := by
+          C * eLpNorm (fun x ↦ G (u x)) p₁ volume * eLpNorm (rieszDeriv s u) p₂ volume := by
   sorry
 
 /-- **The fractional chain rule for Hölder continuous functions** (§4.2): let `F : ℂ → ℂ` be

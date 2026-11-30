@@ -280,9 +280,13 @@ every `m` of the class of order `N` and constant `A` satisfies
 depending on `d, p, q` (`exists_eLpNorm_bilinearMultiplier_le`), and the weak-type bound into
 `L^{r,∞}` when `p = 1` or `q = 1` and the other exponent lies in `(1, ∞)`. Sources: Coifman–Meyer,
 *Au-delà des opérateurs pseudo-différentiels*, Astérisque 57 (1978), Chapter VI, §3, Proposition 2,
-p. 154 (`L^∞ × L² → L²`), and *Ann. Inst. Fourier* 28 (1978), Théorème 1, p. 179 (for `r ≥ 1`);
-Grafakos–Torres, Proposition 6 (`1 < p, q < ∞` and every `r > 1/2`, weak type at `p = 1` or
-`q = 1`); Muscalu–Schlag, Vol. II, Theorem 2.15, p. 67 (`1 < p, q ≤ ∞`, on the line), and
+p. 154 (`L^∞ × L² → L²`), and *Ann. Inst. Fourier* 28 (1978), Théorème 1, p. 179 (`r ≥ 1` and
+`1 < p, q < ∞`, for symbols smooth on all of `E × E`, possibly depending on `x`, with
+`|D^k m(ζ)| ≤ C_k(1 + |ζ|)^{−k}`; the class here reduces to these by dilation, since
+`m(δζ)(1 − χ(ζ))`, with `χ` smooth, compactly supported and `1` near `0`, satisfies those bounds
+uniformly in `δ > 0`); Grafakos–Torres, Proposition 6 (`1 < p, q < ∞` and every `r > 1/2`,
+weak type at `p = 1` or `q = 1`); Muscalu–Schlag, Vol. II, Theorem 2.15, p. 67 (`1 < p, q ≤ ∞`,
+on the line), and
 Muscalu–Pipher–Tao–Thiele, *Bi-parameter paraproducts*, the statement following
 display (4) of the introduction (the full range with `L^∞` inputs, in the plane). Route: the
 kernel of `T_m` is a bilinear Calderón–Zygmund kernel (derivative bounds of `m` integrated by
@@ -440,18 +444,26 @@ layer.
 ### 4.1 The chain rule for C¹ functions
 
 Prove: for `0 < s ≤ 1` and `1 < p, p₁, p₂ < ∞` with `1/p = 1/p₁ + 1/p₂`, every `F : ℂ → ℂ` that
-is continuously differentiable as a map of the real plane with `F(0) = 0`, and every Schwartz
-`u`, the derivative `D^s F(u)` exists in `L²` and `‖D^s F(u)‖_p ≤ C‖F′(u)‖_{p₁}‖D^s u‖_{p₂}`,
-where `|F′(u)|` is the operator norm of the real derivative of `F` at `u` and `C` depends on `d`,
-`s` and the exponents only (`exists_isRieszDerivOf_comp_and_eLpNorm_le`; Killip–Visan,
-*Nonlinear Schrödinger equations at critical regularity*, Lemma A.11, p. 107; Christ–Weinstein,
-*J. Funct. Anal.* 100 (1991), Proposition 3.1, p. 91, for `0 < s < 1` on the line; Tao, *Nonlinear
-Dispersive Equations*, Exercise A.13, pp. 343–344, for nonlinearities of power type). Route: for
-`s < 1`, write the
-dyadic blocks of `F(u)` as averages of the differences `F(u(x − y)) − F(u(x))` against the
-kernels of the blocks, bound the differences by the mean value theorem, and conclude with the
-Littlewood–Paley characterization (§1.2) and the Fefferman–Stein inequality (PDE §2.1); for
-`s = 1`, `∇F(u) = F′(u)∇u` and `‖D¹h‖_p ≈ ‖∇h‖_p` by the Riesz transforms (PDE §2.3).
+is continuously differentiable as a map of the real plane with `F(0) = 0`, every `G : ℂ → ℝ` that
+bounds the derivative of `F` along segments,
+`|F′(τv + (1 − τ)w)| ≤ G(v) + G(w)` for all `v, w ∈ ℂ` and `τ ∈ [0, 1]`,
+and every Schwartz `u`, the derivative `D^s F(u)` exists in `L²` and
+`‖D^s F(u)‖_p ≤ C‖G(u)‖_{p₁}‖D^s u‖_{p₂}`, where `|F′(z)|` is the operator norm of the real
+derivative of `F` at `z` and `C` depends on `d`, `s` and the exponents only
+(`exists_isRieszDerivOf_comp_and_eLpNorm_le`). A constant `L` with
+`|F′(τv + (1 − τ)w)| ≤ L(|F′(v)| + |F′(w)|)` gives `G = L|F′|` and the form
+`‖D^s F(u)‖_p ≤ CL‖F′(u)‖_{p₁}‖D^s u‖_{p₂}`; a nonlinearity of power type, `|F′(z)| ≤ K|z|^α`
+with `α ≥ 0`, gives `G(z) = K|z|^α`. Killip–Visan, *Nonlinear Schrödinger equations at critical
+regularity*, Lemma A.11, p. 107, and Christ–Weinstein, *J. Funct. Anal.* 100 (1991),
+Proposition 3.1, p. 91, for `0 < s < 1` on the line, state the estimate with `G = |F′|` for every
+`C¹` function and no bound along segments. That form fails for some `C¹` functions (Checks), so
+the bound along segments is added here. Tao, *Nonlinear Dispersive Equations*, Exercise A.13,
+pp. 343–344, treats nonlinearities of power type. Route: for `s < 1`, write the dyadic blocks of
+`F(u)` as averages of the differences `F(u(x − y)) − F(u(x))` against the kernels of the blocks,
+bound the differences by `(G(u(x − y)) + G(u(x)))|u(x − y) − u(x)|` (the mean value theorem along
+the segment), and conclude with the Littlewood–Paley characterization (§1.2) and the
+Fefferman–Stein inequality (PDE §2.1); for `s = 1`, `∇F(u) = F′(u)∇u` and `‖D¹h‖_p ≈ ‖∇h‖_p` by
+the Riesz transforms (PDE §2.3).
 
 - The product rule `‖D^s(fg)‖_r ≲ ‖f‖_{p₁}‖D^s g‖_{q₁} + ‖D^s f‖_{p₂}‖g‖_{q₂}` for `0 < s ≤ 1` and
   `1 < r, p_i, q_i < ∞` (Killip–Visan, Lemma A.10, p. 106) is contained in §3.1.
@@ -460,10 +472,20 @@ Littlewood–Paley characterization (§1.2) and the Fefferman–Stein inequality
 
 **Checks.**
 
-- `F(z) = z²`: `F′(u)` is multiplication by `2u`, and the estimate becomes
-  `‖D^s(u²)‖_p ≲ ‖u‖_{p₁}‖D^s u‖_{p₂}`, the symmetric case of §3.1 with `f = g = u`.
-- `s = 1` is attained: `|∇(F(u))| ≤ |F′(u)||∇u|` pointwise, and Hölder's inequality gives the
-  estimate with `‖∇u‖_{p₂} ≈ ‖D¹u‖_{p₂}`.
+- `F(z) = z²`: `F′(u)` is multiplication by `2u`, `G(z) = 2|z|` bounds it along segments, and the
+  estimate becomes `‖D^s(u²)‖_p ≲ ‖u‖_{p₁}‖D^s u‖_{p₂}`, the symmetric case of §3.1 with
+  `f = g = u`.
+- `s = 1` is attained: `|∇(F(u))| ≤ |F′(u)||∇u| ≤ 2G(u)|∇u|` pointwise (the bound with `v = w`),
+  and Hölder's inequality gives the estimate with `‖∇u‖_{p₂} ≈ ‖D¹u‖_{p₂}`.
+- The bound along segments cannot be dropped. In `d = 1` take `s = 1/8`, `p = 2`, `p₁ = p₂ = 4`,
+  `F(z) = h(Re z)` with `h` smooth, `h = 0` on `(−∞, 1/3]` and `h = 1` on `[2/3, ∞)`, and `u_ε`
+  the indicator of `[−ε/2, 1 + ε/2]` convolved with a nonnegative bump of integral `1` supported
+  in `[−ε/2, ε/2]`: a real Schwartz function, `1` on `[0, 1]` and `0` outside `[−ε, 1 + ε]`. Then
+  `‖F′(u_ε)‖₄ ≤ ‖h′‖_∞(2ε)^{1/4} → 0`, while `‖D^{1/8}u_ε‖₄ ≤ (1 + ε)^{1/8}‖D^{1/8}1_{[0,1]}‖₄`
+  stays bounded (finite because `s p₂ = 1/2 < 1`); and `F(u_ε) → 1_{[0,1]}` in `L²`, so
+  `liminf ‖D^{1/8}F(u_ε)‖₂ ≥ ‖D^{1/8}1_{[0,1]}‖₂ > 0` by Fatou's lemma on the Fourier side. So the
+  estimate with `G = |F′|` fails. A `G` that bounds `F′` along the segment from `0` to `1` has
+  `G(0) + G(1) ≥ sup|h′| > 0`, so `‖G(u_ε)‖₄` does not tend to `0`, and §4.1 is not contradicted.
 
 *Needs:* §1.1–§1.3; PDE §2.1 (Fefferman–Stein), PDE §2.3 (Riesz transforms); Mathlib's
 `fderiv` and `ContDiff`.
@@ -504,9 +526,11 @@ at the exponents `p` and `(σ/s)p₂`.
 ### 4.3 Power nonlinearities
 
 For `α > 0`, the map `F(z) = |z|^α z` is continuously differentiable with
-`|F′(z)| = (1 + α)|z|^α`, so §4.1 gives, for `0 < s ≤ 1` and `1 < p, p₁, p₂ < ∞` with
-`1/p = 1/p₁ + 1/p₂`, `‖D^s(|u|^α u)‖_p ≤ C(1 + α)‖u‖^α_{αp₁}‖D^s u‖_{p₂}`, with `C` the constant of
-§4.1. Prove it, with the identity `‖|u|^α‖_{p₁} = ‖u‖^α_{αp₁}`.
+`|F′(z)| = (1 + α)|z|^α`, and `G(z) = (1 + α)|z|^α` bounds `F′` along segments, since
+`|τv + (1 − τ)w|^α ≤ max(|v|, |w|)^α ≤ |v|^α + |w|^α`. So §4.1 gives, for `0 < s ≤ 1` and
+`1 < p, p₁, p₂ < ∞` with `1/p = 1/p₁ + 1/p₂`,
+`‖D^s(|u|^α u)‖_p ≤ C(1 + α)‖u‖^α_{αp₁}‖D^s u‖_{p₂}`, with `C` the constant of §4.1. Prove it, with
+the identity `‖|u|^α‖_{p₁} = ‖u‖^α_{αp₁}`.
 
 **Checks.**
 
@@ -835,11 +859,13 @@ Strichartz estimate `‖Φ_{θ/2} U_φ(t) f‖_{L^{4/θ}_t L^{2/(1−θ)}_x} ≤
 together with its inhomogeneous form
 `‖∫_ℝ Φ_θ U_φ(t − s) F(s) ds‖_{L^{4/θ}_t L^{2/(1−θ)}_x} ≤ C‖F‖_{L^{(4/θ)′}_t L^{(2/(1−θ))′}_x}` (the same theorem,
 displays (2.4)–(2.5)). For the Airy
-group these are `‖D^{θ/4} W(t)f‖_{L^{4/θ}_t L^{2/(1−θ)}_x} ≤ C‖f‖₂` and, combining with Sobolev's
-inequality in `x` and `t`, `‖W(t)f‖_{L⁸(ℝ²)} ≤ C‖f‖₂` (Theorem 2.4, p. 40). Route: the `θ = 1`
+group these are `‖D^{θ/4} W(t)f‖_{L^{4/θ}_t L^{2/(1−θ)}_x} ≤ C‖f‖₂` and, combining the case
+`θ = 2/3` with Sobolev's inequality of order `1/24` in `x` and in `t`,
+`‖W(t)f‖_{L⁸(ℝ²)} ≤ C‖f‖₂` (Theorem 2.4, p. 40, and its proof); the case `θ = 1/2` with Sobolev's
+inequality of order `1/8` in `x` alone (`1/4 − 1/8 = 1/8`) gives it as well. Route: the `θ = 1`
 dispersive bound is §5.3; Stein's analytic interpolation in the exponent of the weight
-(PseudodifferentialOperators §5.3) gives `0 < θ < 1`; the time-pairing argument of PDE §8.1 with
-the one-dimensional Hardy–Littlewood–Sobolev inequality of Tau Ceti (see the supplier contracts)
+(PseudodifferentialOperators §5.3) gives `0 < θ < 1`; the time-pairing argument of PDE §8.1, with
+its fractional integration in time (the one-dimensional Hardy–Littlewood–Sobolev inequality),
 gives the Strichartz bound.
 
 **Checks.**
@@ -849,8 +875,9 @@ gives the Strichartz bound.
   power as `‖f_λ‖₂ = λ^{−1/2}‖f‖₂`. The `L⁸` estimate balances the same way:
   `‖W(t)f_λ‖_{L⁸(ℝ²)} = λ^{−(1+3)/8}‖W(t)f‖_{L⁸}`.
 
-*Needs:* §5.1, §5.3; PDE §8.1 (time-pairing engine); PseudodifferentialOperators §5.3 (Stein's
-analytic-family interpolation); Tau Ceti's Hardy–Littlewood–Sobolev inequality.
+*Needs:* §5.1, §5.3; PDE §8.1 (time-pairing engine, with the one-dimensional
+Hardy–Littlewood–Sobolev inequality); PseudodifferentialOperators §5.3 (Stein's analytic-family
+interpolation).
 
 ### 8.3 The sharp Kato smoothing identity
 
@@ -908,8 +935,8 @@ and maximal bounds into the `L⁶` Strichartz estimate.
 
 ### Dependencies
 
-Layer 5; PDE §8.1; PseudodifferentialOperators §5.3; Tau Ceti's Hardy–Littlewood–Sobolev
-inequality. The Korteweg–de Vries theory downstream consumes this layer.
+Layer 5; PDE §8.1, with its one-dimensional Hardy–Littlewood–Sobolev inequality;
+PseudodifferentialOperators §5.3. The Korteweg–de Vries theory downstream consumes this layer.
 
 ## Layer 9: the bilinear refinement of the Strichartz estimate
 
@@ -1008,7 +1035,8 @@ decay of `D^s` of Schwartz functions; bilinear Marcinkiewicz interpolation and b
 Calderón–Zygmund operators; bilinear Fourier multipliers and the Coifman–Meyer theorem; the
 Kato–Ponce inequality in the full range of exponents, with its failure for small `s`; the
 Kato–Ponce commutator estimate in `Lᵖ`; the Kenig–Ponce–Vega Leibniz rule; the fractional chain
-rules for `C¹` and for Hölder continuous functions and their power-nonlinearity corollaries; van
+rules for `C¹` functions with a bound on the derivative along segments and for Hölder continuous
+functions, and their power-nonlinearity corollaries; van
 der Corput's lemma; the Fourier decay and ball growth of the surface measure of the sphere; the
 oscillatory bounds for admissible one-dimensional phases; restriction and extension for finite
 measures with the trace lemma; restriction for measures with ball growth and Fourier decay; the
@@ -1118,29 +1146,9 @@ At the revision `2fd255d` pinned by the content repository's `lake-manifest.json
   `TauCeti.eLpNorm_maximalFunction_le` (`:475`): the maximal function and its strong-type bound.
   Used in Layers 2 and 4 through PDE §2.1.
 
-Tau Ceti `main` at revision `34bc930` realizes PDE Layer 8 and the Hardy–Littlewood–Sobolev
-inequality by the declarations below. The content repository's pinned revision `2fd255d` precedes
-them, so `Suggested.lean` does not import them, and the layers above cite PDE's sections for
-them:
-
-- `TauCeti.schrodingerPropagator` (`Analysis/PDE/Schrodinger/Basic.lean:56`): `e^{itΔ}` on
-  `L²(E, F)` with the symbol `e^{−4π²it‖ξ‖²}` of the Conventions; its dispersive estimate
-  `TauCeti.eLpNorm_schrodingerPropagator_le` (`Analysis/PDE/Schrodinger/Dispersive.lean:281`).
-- `TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_le`
-  (`Analysis/PDE/Schrodinger/MixedNorm.lean:69`): the Strichartz estimate at every admissible pair
-  with a finite time exponent, used in §6.4 at `q = r = 2(d + 2)/d`; the retarded estimate
-  `TauCeti.exists_eLpNorm_eLpNorm_setIntegral_Iio_schrodingerPropagator_sub_le` (`:118`); the
-  estimate with forcing in a dual Strichartz space,
-  `TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_sub_smul_schrodingerRetardedL_le`
-  (`Analysis/PDE/Schrodinger/DualForcing.lean:487`), used in §9.2; and the `H^s` form
-  `BesselPotentialSpace.exists_eLpNorm_eLpNorm_toLp_schrodingerPropagator_le`
-  (`Analysis/PDE/Schrodinger/Sobolev.lean:191`).
-- `TauCeti.exists_enorm_integral_adjoint_le` (`Analysis/PDE/Strichartz/TTStar.lean:264`): the dual
-  homogeneous time-pairing estimate for bounded operators `U(t) : H → L²(X, μ)` whose pairings decay
-  like `|s − t|^{−γ}`, used in §8.2; and the endpoint form
-  `TauCeti.exists_enorm_integral_adjoint_le_of_endpoint` (`Analysis/PDE/Strichartz/Endpoint.lean:652`).
-- `TauCeti.exists_eLpNorm_rieszPotential_le` (`MeasureTheory/Integral/RieszPotential/Basic.lean:818`):
-  the Hardy–Littlewood–Sobolev inequality, used on the line in §8.2 and §8.4.
+The Schrödinger propagator, the time-pairing argument with its one-dimensional
+Hardy–Littlewood–Sobolev inequality, and the Strichartz estimates come from PDE Layer 8, and the
+layers above cite its sections for them (below).
 
 ### From TauCetiRoadmap.PDE
 
@@ -1158,7 +1166,9 @@ them:
   `P_N`, which are dilates of `ψ`.
 - §7.3 (X0.3): Bony's decomposition of a product into two paraproducts and a resonant term,
   consumed as a splitting in §3.1; its Hölder–Zygmund estimates are not used.
-- §8.1 (X1.1): the Schrödinger propagator with symbol `e^{−4π²it|ξ|²}` and the time-pairing engine,
+- §8.1 (X1.1): the Schrödinger propagator with symbol `e^{−4π²it|ξ|²}` and its dispersive
+  estimate, and the time-pairing engine for families whose pairings decay like `|s − t|^{−σ}`, with
+  its fractional integration in time (the one-dimensional Hardy–Littlewood–Sobolev inequality),
   consumed in the Conventions and §8.2.
 - §8.2 (X1.2): the Schrödinger Strichartz estimates, including the pairs `q = r = 2(d + 2)/d` and
   `(4, 2d/(d − 1))`, and the Duhamel solution with forcing in dual Strichartz spaces, consumed in
