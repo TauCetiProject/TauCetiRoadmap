@@ -391,6 +391,20 @@ Left to other roadmaps:
   treated here: the backward composition reverses the order in which noise is used, and no
   reversed chain appears.
 
+Related formal work. The repository `or4nge19/MCMC` of Matteo Cipollina (Lean 4, aimed at
+Mathlib) formalizes iterated random maps `ξ (k + 1) = F (ξ k) (w k)` driven by independent inputs
+and proves that the trajectory from one initial law has the law of Mathlib's trajectory measure
+(`map_eq_trajMeasure_of_iIndepFun` in `MCMC/ToMathlib/Probability/Kernel/RandomMap.lean`). That
+theorem contains the forward one-point law behind `map_backwardMap_apply` of 1.2; it treats one
+chain, and the maps are not composed as a random self-map of the state space, so the backward
+composition, coalescence and the exactness theorem are not there. The repository
+`hendrydong/FormalizeSampling` composes independent random maps backward in time on `Fin d → ℝ`
+(`bw` in `FormalizeSampling/Samplers/RGOCouplingChainPi.lean`), proves that the backward iterates
+keep an invariant law (`map_bw_prod`) and, for maps contracting uniformly in a Euclidean distance,
+that they converge almost surely (`hasLipRep_of_contraction`): coupling from the past by
+contraction, with no coalescence time and no finite-state exactness theorem. Nothing is taken
+from either; the definitions and statements here were written independently of them.
+
 Outside the scope: every procedure for finding the coalescence time and its running time or
 expected number of steps; Fill's algorithm, dominated and read-once coupling from the past, and
 bounding chains for non-monotone systems; the Ising and hard-core models and lozenge tilings as
