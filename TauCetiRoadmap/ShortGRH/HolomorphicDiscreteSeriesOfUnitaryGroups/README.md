@@ -2279,7 +2279,9 @@ of `ℋ` commuting with `π(G)`, it carries `1 ⊗ U` to `U`;
 For the forms of type `e_λ` of AdelicUnitaryGroupsAndAlgebraicModularForms §5.1, the bounded automorphic `F` with
 `R(e_λ)F = F`, the comparison with automorphic forms is AdelicUnitaryGroupsAndAlgebraicModularForms §8.5 (Forms of
 parameter `l` and cusp forms with a discrete series at infinity); (a)–(d) describe the vectors fixed by `π(e_λ)` in
-every unitary representation of `G` on a Hilbert space.
+every unitary representation of `G` on a Hilbert space. The first statement of (a), with the surjectivity in (b), is the
+case `σ = π_λ`, `w = υ_λ` of RowTowerAndRallisIdentities §5.2a (Projectors of integrable discrete series), proved here
+from 6.1 (a) and 9.3 without Godement's theorem.
 
 *Needs:* 5.4, 6.1, 9.3.
 
@@ -2478,18 +2480,20 @@ and `π_{λ′}`, `υ_{λ′}` be as in 9.3 for `(ε, l)` and for `(ε′, l′)
 into the line of `υ_λ ⊗ υ_{λ′}`; `π(e_λ)` is the orthogonal projection onto the subspace corresponding to
 `υ_λ ⊗ π_{λ′}`, and `π′(e_{λ′})π(e_λ)` the orthogonal projection onto that line.
 
-So `π_λ` occurs in the restriction of the oscillator pair to `G_ε`, with multiplicity space `π_{λ′}`. For the pair of
-WeilRepresentationsOnBanachSpacesOfData §2.4 (b), `ℋ` is identified with the Fock space of entire functions on
-`ℂ^{R×C}`, `v_P` going to the polynomial `P` (WeilRepresentationsOnBanachSpacesOfData §10.3 (a), (b)), and `π`, `π′`
-are the restrictions to `U(ε)` and `U(ε′)`, twisted by `det^γ` and `det^{γ′}`, of the representation `ω_η` of the
-unitary group `U(η)` of the signs `η(r, c) = ε_rε′_c`, which that roadmap extends to the Fock space and compares with
-the Fock model of the factor `U(η)` of a local Weil representation (§10.3 (d), §10.7 (d)). When the pair is the factor
-at an infinite place of the real pair action of two hermitian spaces and two automorphic characters of `U(1)` (§6.2
-(b) of that roadmap; `R` with `ε` and `C` with `ε′` are then the index sets and signs of the two spaces, and `γ`,
-`−γ′` the weights of the two characters at that place), §10.7 (d) of that roadmap identifies it, through the Bargmann
-transform, with the Fock model of the local Weil representation at that place of the dual pair of the two unitary
-groups, in the realisation and for the splitting characters stated there. This roadmap does not compare matching (8.1
-(c)), or the block rule (8.2), with the description of the theta correspondence of discrete series by Li (1990).
+So `π_λ` occurs in the restriction of the oscillator pair to `G_ε`, with multiplicity space `π_{λ′}`. When `σ = 1`, the
+pair of WeilRepresentationsOnBanachSpacesOfData §2.4 (b) with exponents `γ` and `γ′ − |R|` is an oscillator pair for
+`T` (on `E_aa` the column action of 8.1 (b) is `−Σ_r A_{ra}B_{ra} + γ′ − |R|`, as `B_{ra}A_{ra} = A_{ra}B_{ra} + 1`).
+For that pair, `ℋ` is identified with the Fock space of entire functions on `ℂ^{R×C}`, `v_P` going to the polynomial
+`P` (WeilRepresentationsOnBanachSpacesOfData §10.3 (a), (b)), and `π`, `π′` are the restrictions to `U(ε)` and
+`U(ε′)`, twisted by `det^γ` and `det^{γ′−|R|}`, of the representation `ω_η` of the unitary group `U(η)` of the signs
+`η(r, c) = ε_rε′_c`, which that roadmap extends to the Fock space and compares with the Fock model of the factor
+`U(η)` of a local Weil representation (§10.3 (d), §10.7 (d)). When the pair is the factor at an infinite place of the
+real pair action of two hermitian spaces and two automorphic characters of `U(1)` (§6.2 (b) of that roadmap; `R` with
+`ε` and `C` with `ε′` are then the index sets and signs of the two spaces, and `γ`, `|R| − γ′` the weights of the two
+characters at that place), §10.7 (d) of that roadmap identifies it, through the Bargmann transform, with the Fock
+model of the local Weil representation at that place of the dual pair of the two unitary groups, in the realisation
+and for the splitting characters stated there. This roadmap does not compare matching (8.1 (c)), or the block rule
+(8.2), with the description of the theta correspondence of discrete series by Li (1990).
 
 *Needs:* 5.4, 6.1, 8.1, 8.5, 8.6, 9.1, 9.3, 9.4; WeilRepresentationsOnBanachSpacesOfData §2.2 (d) (density of the
 polynomial vectors), §2.4 (b) (oscillator pairs on matrices), §6.2 (b) (the real pair action), §10.3 (The Fock space
