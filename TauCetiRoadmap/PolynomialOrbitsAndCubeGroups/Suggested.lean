@@ -192,16 +192,18 @@ theorem commutator_hkCubeLevel_le (F : GroupFiltration ℕ G) (j k : ℕ) :
     ⁅hkCubeLevel F ι j, hkCubeLevel F ι k⁆ ≤ hkCubeLevel F ι (j + k) := by
   sorry
 
-/-- Cube configurations of a polynomial sequence lie in the cube group (README 0.5). -/
-theorem cubeConfiguration_mem_hkCube (F : GroupFiltration ℕ G) {g : ℤ → G}
+/-- Cube configurations of a polynomial sequence lie in the cube group (README 0.5). Finiteness of
+`ι` is needed: for `ι = ℕ`, `G = ℤ` of degree `1` and `b = 1`, the configuration `ω ↦ |ω|` is not a
+product of finitely many face elements. -/
+theorem cubeConfiguration_mem_hkCube [Finite ι] (F : GroupFiltration ℕ G) {g : ℤ → G}
     (hg : IsPolySeq F g) (b₀ : ℤ) (b : ι → ℤ) :
     (fun v : Finset ι => g (b₀ + ∑ i ∈ v, b i)) ∈ hkCube F ι 0 := by
   sorry
 
 /-- Cube configurations of a polynomial sequence are polynomial maps `ℤ^{1+ι} → HK^ι(G_•)` for the
 filtration `hkCubeLevel` (README 0.5): their `j`-fold derivatives lie in level `j`. -/
-theorem iterDeriv_cubeConfiguration_mem_hkCubeLevel (F : GroupFiltration ℕ G) {g : ℤ → G}
-    (hg : IsPolySeq F g) (l : List (ℤ × (ι → ℤ))) (p : ℤ × (ι → ℤ)) :
+theorem iterDeriv_cubeConfiguration_mem_hkCubeLevel [Finite ι] (F : GroupFiltration ℕ G)
+    {g : ℤ → G} (hg : IsPolySeq F g) (l : List (ℤ × (ι → ℤ))) (p : ℤ × (ι → ℤ)) :
     iterDeriv (fun q : ℤ × (ι → ℤ) => fun v : Finset ι => g (q.1 + ∑ i ∈ v, q.2 i)) l p ∈
       hkCubeLevel F ι l.length := by
   sorry
