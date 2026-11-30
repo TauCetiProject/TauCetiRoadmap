@@ -384,11 +384,12 @@ Sources: [R, Theorem 1.1, pp. 299–300; Theorem 10.2, p. 339].
 
 ### 5.2 Interval products and interior inclusion
 
-Sources: [R, §9, p. 326; Lemma 10.5, p. 342].
+Sources: [R, §9, (9.3), p. 326; Lemma 10.5, p. 342].
 
 - **Definitions** (`intervalMatrix`, `intervalMulVec`, `pointMatrix`). As in the Conventions.
 - **Inclusion** (`mulVec_mem_box_intervalMulVec`). If `M ∈ C` and `x ∈ X`, then `Mx ∈ CX`
-  [R, p. 326]. Route: 1.1 entry by entry and `coe_add` for the sums.
+  [R, (9.3), p. 326; for a point matrix also p. 327]. Route: 1.1 entry by entry and `coe_add` for
+  the sums.
 - **Interior inclusion bounds the spectral radius** (`spectralRadius_lt_one_of_mapsTo_interior`).
   If the affine map `x ↦ z + Cx` sends a box into its interior, then `ρ(C) < 1`. This is
   [R, Lemma 10.5, p. 342] for a point matrix, with the image of the affine map in place of the
@@ -533,7 +534,11 @@ Sources: [R, Theorem 13.3, p. 375]; [NPW, (12.14), p. 433, and Theorem 12.6, p. 
 ### 7.1 Plum's existence and enclosure theorem
 
 Sources: [NPW, §6.1, pp. 181–188: (6.7)–(6.11), pp. 181–182; Theorem 6.2, p. 184; Remark 6.3,
-pp. 184–185; proof, pp. 185–187; Theorem 6.4, p. 188].
+pp. 184–185; proof, pp. 185–187; Theorem 6.4, p. 188]; for the two existence cases also
+[R, Theorem 16.1, p. 417, with (16.6)–(16.9), p. 415, the compact case (16.10) and the dual and
+symmetric case (16.11)–(16.13), p. 416, and proof, pp. 418–419]. Rump's dual and symmetric case
+(`Y = X′` and `L` symmetric) is a special case of the dense-range case: he derives dense range
+from the symmetry (p. 416).
 
 Throughout, `F` maps a Banach space `X` to a normed space `Y`, `ω ∈ X` is an approximate zero,
 `L = F'(ω)`, `α > 0` is the radius, and `δ`, `K > 0`, `g` satisfy `‖F(ω)‖ ≤ δ`, `‖v‖ ≤ K‖Lv‖` and
@@ -600,18 +605,17 @@ the proofs, and the targets omit both. Every integral `G(α)` is of a monotone f
 
 Sources: [NPW, (1.11), p. 5; (1.15), p. 6; Lemma 1.1, p. 7; Theorem 1.5, pp. 15–16].
 
-- **Constructive Aubin–Nitsche bounds.** Let `X`, `Y` be real inner product spaces, `J : X → Y`
-  continuous linear, `D ⊆ X` a subspace and `A : D → Y` linear and onto with
-  `⟪u, v⟫_X = ⟪Au, Jv⟫_Y` for `u ∈ D`, `v ∈ X`. Let `P` be the `X`-orthogonal projection onto a
-  finite-dimensional subspace (`Submodule.starProjection`) with `‖v − Pv‖_X ≤ C‖Av‖_Y` for
-  `v ∈ D` and `C ≥ 0`. Then `‖J(v − Pv)‖_Y ≤ C‖v − Pv‖_X` for `v ∈ X` and
-  `‖J(v − Pv)‖_Y ≤ C²‖Av‖_Y` for `v ∈ D` [NPW, Lemma 1.1, p. 7]. NPW take `A` bijective and `J` an
-  embedding; injectivity of `A` follows from the identity, and neither injectivity of `J` nor
-  completeness is used. Route: the abstract Aubin–Nitsche lemma of
-  GalerkinMethodsAndLagrangeFiniteElements §1.4 for the form `⟪·, ·⟫_X` (of norm at most `1`),
-  the Galerkin-orthogonal error `e = v − Pv` and `δ = C`: for `g ∈ Y` the dual problem
-  `⟪u, z⟫_X = ⟪Ju, g⟫_Y` is solved by the `z ∈ D` with `Az = g`, and `‖z − Pz‖_X ≤ C‖g‖_Y`. The
-  second bound is the first together with the hypothesis on `P`.
+- **Constructive Aubin–Nitsche bounds** (`norm_map_sub_starProjection_le`). Let `X`, `Y` be real
+  inner product spaces, `J : X → Y` continuous linear, `D ⊆ X` a subspace and `A : D → Y` linear and
+  onto with `⟪u, v⟫_X = ⟪Au, Jv⟫_Y` for `u ∈ D`, `v ∈ X`. Let `P` be the `X`-orthogonal projection
+  onto a finite-dimensional subspace (`Submodule.starProjection`) with `‖v − Pv‖_X ≤ C‖Av‖_Y` for
+  `v ∈ D` and `C ≥ 0`. Then `‖J(v − Pv)‖_Y ≤ C‖v − Pv‖_X` for `v ∈ X` and `‖J(v − Pv)‖_Y ≤ C²‖Av‖_Y`
+  for `v ∈ D` [NPW, Lemma 1.1, p. 7]. NPW take `A` bijective and `J` an embedding; injectivity of
+  `A` follows from the identity, and neither injectivity of `J` nor completeness is used. Route: the
+  abstract Aubin–Nitsche lemma of GalerkinMethodsAndLagrangeFiniteElements §1.4 for the form
+  `⟪·, ·⟫_X` (of norm at most `1`), the Galerkin-orthogonal error `e = v − Pv` and `δ = C`: for
+  `g ∈ Y` the dual problem `⟪u, z⟫_X = ⟪Ju, g⟫_Y` is solved by the `z ∈ D` with `Az = g`, and
+  `‖z − Pz‖_X ≤ C‖g‖_Y`. The second bound is the first together with the hypothesis on `P`.
 - **Wirtinger's inequality** (`integral_sq_le_of_eq_zero`). A function of class `C¹` on `[a, b]`
   vanishing at both ends satisfies `∫ e² ≤ ((b − a)/π)² ∫ e'²` [NPW, proof of Theorem 1.5, p. 16].
   Route: the odd extension of `e` to `[2a − b, b]` takes equal values at the ends and has mean
@@ -642,6 +646,9 @@ on an interval.
 - `u = x³` on `[0, 1]`, which does not vanish at `1`: `0.8 ≤ 1.2159` for `N = 1` and
   `0.1086 ≤ 0.1351` for `N = 3`; the cellwise bound needs no boundary condition.
 - Aubin–Nitsche for `sin(πx)` and `N = 2`: `‖u − P_h u‖_{L²} = 0.1509 ≤ (h/π)²‖u''‖_{L²} = 0.1768`.
+- Negative control (`C ≥ 0` in `norm_map_sub_starProjection_le`): for `X = ℝ`, `V = 0`, `D = 0`,
+  `Y = 0`, `J = 0` and `C = −1` every other hypothesis holds, and the first conclusion reads
+  `0 ≤ −|v|`, false for `v = 1`.
 
 ## Downstream consumers
 
@@ -693,8 +700,8 @@ Not owned (consumed or out of scope):
   [NewtonAndQuasiNewtonMethods](../NewtonAndQuasiNewtonMethods/README.md) §§1–2; bisection,
   the a priori Kantorovich bound and Newton-type methods in exact arithmetic: the
   NewtonTypeMethodsAndAlgorithmicDifferentiation roadmap, §§1.1 and 2.3;
-- perturbation theory and condition numbers of linear systems in exact arithmetic: the
-  ConditioningAndPerturbation roadmap, §§1.1–1.2;
+- perturbation theory and condition numbers of linear systems in exact arithmetic:
+  [ConditioningAndPerturbation](../ConditioningAndPerturbation/README.md) §§1.1–1.2;
 - the abstract Aubin–Nitsche lemma and its finite element form: the
   GalerkinMethodsAndLagrangeFiniteElements roadmap, §§1.4 and 6.3; 7.2 consumes §1.4 for an
   orthogonal projection with an explicit constant and states the one-dimensional instance

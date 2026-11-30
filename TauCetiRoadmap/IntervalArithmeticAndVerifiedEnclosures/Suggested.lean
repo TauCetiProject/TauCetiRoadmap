@@ -39,10 +39,8 @@ Two declarations are proved sanity checks, not targets: `coe_add` and `coe_sub`.
 Bold headlines of the README not stated here: the corollary of 3.1 for the excess width, which is
 `exists_enclosure_width_le` with the range inside the enclosure; the interval forms of Krawczyk's
 test and of the interval Newton test (6.2–6.3), which follow from the set forms stated here by
-`mulVec_mem_box_intervalMulVec`; the constructive Aubin–Nitsche bounds (7.2), which are the
-abstract Aubin–Nitsche lemma of GalerkinMethodsAndLagrangeFiniteElements §1.4 for the inner
-product of `X`; the identification of the interpolant with the `H¹₀`-projection (7.2), which
-needs the space `H¹₀(a, b)`.
+`mulVec_mem_box_intervalMulVec`; the identification of the interpolant with the
+`H¹₀`-projection (7.2), which needs the space `H¹₀(a, b)`.
 
 Suppliers. The `#check` lines at the end of the file pin the Mathlib and Tau Ceti declarations of
 the README's supplier contracts. Schauder's fixed-point theorem, also consumed (7.1), is not
@@ -632,6 +630,21 @@ end Plum
 /-! ## Layer 7 (continued): constructive projection error constants -/
 
 section Constants
+
+/-- **Constructive Aubin–Nitsche bounds** (7.2). Let `J : X → Y` be continuous linear between real
+inner product spaces, `A : D → Y` linear and onto with `⟪u, v⟫_X = ⟪A u, J v⟫_Y` for `u ∈ D`,
+`v ∈ X`, and let `P` be the orthogonal projection onto a finite-dimensional subspace `V` with
+`‖v - P v‖ ≤ C ‖A v‖` on `D` and `C ≥ 0`. Then `‖J (v - P v)‖ ≤ C ‖v - P v‖` on `X` and
+`‖J (v - P v)‖ ≤ C² ‖A v‖` on `D`. -/
+theorem norm_map_sub_starProjection_le {X Y : Type*} [NormedAddCommGroup X]
+    [InnerProductSpace ℝ X] [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] (J : X →L[ℝ] Y)
+    (D : Submodule ℝ X) (A : D →ₗ[ℝ] Y) (hA : Function.Surjective A)
+    (hAJ : ∀ (u : D) (v : X), inner ℝ (u : X) v = inner ℝ (A u) (J v))
+    (V : Submodule ℝ X) [FiniteDimensional ℝ V] {C : ℝ} (hC : 0 ≤ C)
+    (hP : ∀ v : D, ‖(v : X) - V.starProjection v‖ ≤ C * ‖A v‖) :
+    (∀ v : X, ‖J (v - V.starProjection v)‖ ≤ C * ‖v - V.starProjection v‖) ∧
+      ∀ v : D, ‖J ((v : X) - V.starProjection v)‖ ≤ C ^ 2 * ‖A v‖ := by
+  sorry
 
 /-- **Wirtinger's inequality with the sharp constant** (7.2). A `C¹` function vanishing at both
 ends of `[a, b]` has `∫ e² ≤ ((b - a)/π)² ∫ e'²`. -/
