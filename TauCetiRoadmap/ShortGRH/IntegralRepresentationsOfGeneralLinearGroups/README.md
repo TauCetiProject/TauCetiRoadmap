@@ -1334,10 +1334,10 @@ diagonal matrices with unit entries, which normalise `I₁`, so that the mean ca
 (c) An exponent `ℓ` for `ξ` satisfies `ℓ∘e_{I₁} = ℓ`, `ℓ∘ρ(k) = ℓ` for `k ∈ I₁`, and `ℓ(ρ(t)z) = ξ(t)·ℓ(z)` for every diagonal `t` with
 unit entries and every `z ∈ V`.
 
-**In standard terms.** Through 7.6 (a), which rests on it, (b) is equivalent to the injectivity on `V^{I₁}` of the
-projection `pr_𝒩` to the Jacquet module, and then every `U_t`, `t ∈ T⁺`, is injective on `V^{I₁}`; (c) says that an
-exponent, a form `ℓ_𝒩∘pr_𝒩∘e_{I₁}` (7.6 (b)), is invariant under `I₁` and transforms by `ξ` under the diagonal
-matrices with unit entries.
+**In standard terms.** Through 7.6 (a), (b) is equivalent to the injectivity on `V^{I₁}` of the projection `pr_𝒩` to the
+Jacquet module, and then every `U_t`, `t ∈ T⁺`, is injective on `V^{I₁}`; (c) says that an exponent, a form
+`ℓ_𝒩∘pr_𝒩∘e_{I₁}` (7.6 (b)), is invariant under `I₁` and transforms by `ξ` under the diagonal matrices with unit
+entries.
 
 *Needs:* 6.1, 6.2.
 
@@ -1548,8 +1548,8 @@ On Tau Ceti's main branch, later than the revision pinned here: `TauCeti.glnHeck
 polynomial as `P_x`.
 
 **In standard terms.** (a) and (b) are consequences of the classification of the irreducible unitarizable
-representations of `GL_N(F)` (Tadić (1986); AutomorphicSpectralTheory §7.0b): by 7.8, the span of `x` is such a
-representation, with a nonzero `GL_N(𝒪)`-fixed vector and Hecke polynomial `P`, and the classification groups the
+representations of `GL_N(F)` (Tadić (1986), Theorem D; AutomorphicSpectralTheory §7.0b): by 7.8, the span of `x` is such
+a representation, with a nonzero `GL_N(𝒪)`-fixed vector and Hecke polynomial `P`, and the classification groups the
 roots of `P` into strings `c, cq^{−1}, …, cq^{1−m}` with `|c|² = q^{N+m−2}`, or with `q^{N+m−3} < |c|² < q^{N+m−1}` in
 pairs, which gives (a), with strict inequality, and (b). (c) has no counterpart in 7.8.
 
@@ -1761,6 +1761,11 @@ dimension `d` over `k′ = k[z]`, a field with `Q` elements, and `n = d·[k′ :
 homomorphism `θ̃` on `K^×`, this reads `R_{T_{(m)}}(θ̃|_{𝔽_{q^m}^×})·St_m = (−1)^{m−1}·Ind_{L^×}^{GL_m(k)}(θ̃∘φ)`,
 where `𝔽_{q^m} = φ(L)`.
 
+**Checks.** The sign in (a) at `n = 2`. In dimension `1`, `μ ∗ 𝟙 = 1` reads `μ(g) + 1 = 0`, so `μ = −1` there. The
+subspaces of `k²` stable under the identity are `0`, the `q + 1` lines and `k²`, so `μ(1) − (q + 1) + 1 = 0`, that is
+`μ(1) = q = St_2(1)`; at an element with irreducible characteristic polynomial only `0` and `k²` are stable, so
+`μ = −1 = St_2` there. The sign `(−1)^{n−1}` would give `μ(1) = −q`.
+
 *Needs:* 4.2 (a), (e), 4.3 (a), (e), (f), 7.3 (a); SmoothRepresentationsOfLocalGroupsPartII §4.1 (The Steinberg
 representation of a finite reductive group).
 
@@ -1818,18 +1823,23 @@ representation of character `Ψ`: `Ξ_P|_{GL_m(k)}` is the cuspidal character at
 
 *Origin:* comparison of the exponents and Iwahori eigenvectors of 6.1 (c) with the Jacquet modules of
 SmoothRepresentationsOfLocalGroups §SR.2.2, through the comparison of Iwahori-fixed vectors with the Jacquet module
-(Casselman, The unramified principal series of p-adic groups I, Compositio 40 (1980);
-SmoothRepresentationsOfLocalGroups §SR.2.3, there for admissible representations), here for every smooth
-representation by 6.4 (b); not part of the formal proof.
+(Casselman, The unramified principal series of p-adic groups I, Compositio 40 (1980), Propositions 2.4 and 2.5,
+pp. 395–396, there for the Iwahori subgroup and admissible representations; SmoothRepresentationsOfLocalGroups §SR.2.3,
+there for admissible representations), which LocalFactorsOfTwistsAndTypes §2.1 (b), (d) states for every smooth
+representation; not part of the formal proof.
 
-*Proof route:* (a) By 6.2 (a), every element of `I₁` is the product of an upper unitriangular matrix in `I₁` and a
-lower triangular one in `I₁`, so `I₁ = 𝒩₀𝒯₁𝒩̄₁` with `𝒩₀ := 𝒩 ∩ I₁` and `𝒩̄₁` the lower unitriangular matrices with
-entries in `𝔭`, the Haar probability measure of `I₁` being the product of those of the factors; so
-`e_{I₁} = e_{𝒩₀}e_{𝒯₁}e_{𝒩̄₁} = e_{𝒩̄₁}e_{𝒯₁}e_{𝒩₀}`. For `t ∈ T⁺`, `t^{−1}𝒩̄₁t ⊆ 𝒩̄₁`, so `e_{𝒩̄₁}ρ(t)x = ρ(t)x` for
-`x ∈ V^{I₁}`; as `pr_𝒩∘e_{𝒩₀} = pr_𝒩` and `pr_𝒩(x)` is fixed by `𝒯₁`,
-`pr_𝒩(U_t x) = e_{𝒯₁}ρ_𝒩(t)pr_𝒩(x) = ρ_𝒩(t)pr_𝒩(x)`. Surjectivity onto `(V_𝒩)^{𝒯₁}` is Jacquet's lemma for every
-smooth representation (SmoothRepresentationsOfLocalGroups §SR.2a.1, *jacquet-lemma-smooth*; `I₁ = 𝒩̄₁𝒯₁𝒩₀` is in good
-position for `ℬ` and the lower triangular Borel subgroup). Injectivity: if `pr_𝒩(x) = 0`, then `e_C x = 0` for a
+*Proof route:* (a) The bijection is LocalFactorsOfTwistsAndTypes §2.1 (b), (d) for `G = GL_N`, the vertex fixed by
+`GL_N(𝒪)` and `P = ℬ`: there `G_{x,0} = GL_N(𝒪)` and `G_{x,0+} = 1 + ϖM_N(𝒪)`, so its group
+`J = G_{x,0+}(𝒩 ∩ G_{x,0})` is the group of integral matrices that are upper unitriangular modulo `𝔭`, which is `I₁`
+(6.1 (a)), and its `M_{x,0+} = 𝒯 ∩ G_{x,0+}` is `𝒯₁`. By 6.2 (a), every element of `I₁` is the product of an upper
+unitriangular matrix in `I₁` and a lower triangular one in `I₁`, so `I₁ = 𝒩₀𝒯₁𝒩̄₁` with `𝒩₀ := 𝒩 ∩ I₁` and `𝒩̄₁` the
+lower unitriangular matrices with entries in `𝔭`, the Haar probability measure of `I₁` being the product of those of
+the factors; so `e_{I₁} = e_{𝒩₀}e_{𝒯₁}e_{𝒩̄₁} = e_{𝒩̄₁}e_{𝒯₁}e_{𝒩₀}`. For `t ∈ T⁺`, `t^{−1}𝒩̄₁t ⊆ 𝒩̄₁`, so
+`e_{𝒩̄₁}ρ(t)x = ρ(t)x` for `x ∈ V^{I₁}`; as `pr_𝒩∘e_{𝒩₀} = pr_𝒩` and `pr_𝒩(x)` is fixed by `𝒯₁`,
+`pr_𝒩(U_t x) = e_{𝒯₁}ρ_𝒩(t)pr_𝒩(x) = ρ_𝒩(t)pr_𝒩(x)`. The bijection also has a direct proof, through 6.4 (b).
+Surjectivity onto `(V_𝒩)^{𝒯₁}` is Jacquet's lemma for every smooth representation (SmoothRepresentationsOfLocalGroups
+§SR.2a.1, *jacquet-lemma-smooth*; `I₁ = 𝒩̄₁𝒯₁𝒩₀` is in good position for `ℬ` and the lower triangular Borel
+subgroup). Injectivity: if `pr_𝒩(x) = 0`, then `e_C x = 0` for a
 compact open subgroup `C` of `𝒩` (§SR.2.2, *jacquet-lemma*). For the strictly dominant `t` of 6.4 (b) the groups
 `t^{−m}𝒩₀t^m` increase to `𝒩`, so `C ⊆ t^{−m}𝒩₀t^m` for some `m`, and
 `U_t^m x = U_{t^m}x = e_{𝒩̄₁}e_{𝒯₁}ρ(t^m)e_{t^{−m}𝒩₀t^m}x = 0` (6.2 (b)); as `U_t` is injective, `x = 0`. The Hecke
@@ -1854,8 +1864,9 @@ and `ρ_𝒩` the action of `𝒯` on `V_𝒩` (SmoothRepresentationsOfLocalGrou
 series, on the smooth functions `f` on `GL_N(F)` with `f(bg) = ξ(b)f(g)` for `b ∈ ℬ` (`ξ` extended trivially on `𝒩`),
 `GL_N(F)` acting by right translation.
 
-(a) *Iwahori-fixed vectors.* `pr_𝒩` maps `V^{I₁}` bijectively onto `(V_𝒩)^{𝒯₁}`, and `pr_𝒩(U_t x) = ρ_𝒩(t)·pr_𝒩(x)`
-for `x ∈ V^{I₁}` and `t ∈ T⁺`; so the Hecke operator of `I₁tI₁` corresponds to `δ_ℬ(t)^{−1}ρ_𝒩(t)`. A vector
+(a) *Iwahori-fixed vectors.* `pr_𝒩` maps `V^{I₁}` bijectively onto `(V_𝒩)^{𝒯₁}` (LocalFactorsOfTwistsAndTypes
+§2.1 (b), (d), for `GL_N`, the vertex fixed by `GL_N(𝒪)` and `ℬ`), and `pr_𝒩(U_t x) = ρ_𝒩(t)·pr_𝒩(x)` for
+`x ∈ V^{I₁}` and `t ∈ T⁺`; so the Hecke operator of `I₁tI₁` corresponds to `δ_ℬ(t)^{−1}ρ_𝒩(t)`. A vector
 `x ∈ V^{I₁}` is an Iwahori eigenvector for `ξ` exactly when `pr_𝒩(x)` is a nonzero vector with
 `ρ_𝒩(t)pr_𝒩(x) = ξ(t)pr_𝒩(x)` for every `t ∈ 𝒯`.
 
@@ -1869,8 +1880,9 @@ for `x ∈ V^{I₁}` and `t ∈ T⁺`; so the Hecke operator of `I₁tI₁` corr
 that character (SmoothRepresentationsOfLocalGroups §SR.2.2, *parabolic-induction*), and `V` has a nonzero exponent for
 `ξ_θ` exactly when the `θ_i` are trivial on `1 + 𝔭` and `V` has a nonzero map to that principal series.
 
-*Needs:* 6.1, 6.2 (a), (b), 6.4 (b), (c), 6.5 (a); SmoothRepresentationsOfLocalGroups §SR.2.1 (Smooth and compact
-induction), §SR.2.2 (Jacquet functors and parabolic induction), §SR.2a.1 (Stabilisation and the second adjunction).
+*Needs:* 6.1, 6.2 (a), (b), 6.4 (b), (c), 6.5 (a); LocalFactorsOfTwistsAndTypes §2.1 (b), (d) (Depth-zero
+representations and Jacquet modules); SmoothRepresentationsOfLocalGroups §SR.2.1 (Smooth and compact induction),
+§SR.2.2 (Jacquet functors and parabolic induction), §SR.2a.1 (Stabilisation and the second adjunction).
 
 ### 7.7 Satake's formula on exponents and the Hecke polynomial
 
@@ -1920,14 +1932,20 @@ every nonzero `GL_N(F)`-equivariant map `Υ : V → I_ℬ(ξ_θ)` is nonzero on 
 subrepresentation of `I_ℬ(ξ_θ)` contains its line of `GL_N(𝒪)`-fixed vectors. Through 7.6 (c), the first statement is
 6.7 (a) for `V`.
 
+**Checks.** The factor `q^{(N−1)/2}` in (b): for the trivial representation of `GL_2(F)` and `x = 1`, `t_0 = t_2 = 1`
+and `t_1 = q + 1`, the number of cosets in the double coset of `diag(ϖ, 1)`, so `P_x = X² − (q + 1)X + q`, with roots
+`1` and `q`. The Satake parameter is `(q^{1/2}, q^{−1/2}) = q^{−1/2}·(q, 1)`: `𝒮` sends the double cosets of `T_1` and
+`T_2` to `q^{1/2}(X_0 + X_1)` and `X_0X_1`, which take the values `q + 1` and `1` there. Taking the roots `1`, `q`
+themselves as the parameter would give `q^{1/2}(q + 1)` for `T_1`.
+
 *Needs:* 6.1, 6.2 (a), 6.4 (c), 6.5 (b), 6.7 (a), 7.6; SmoothRepresentationsOfLocalGroups §SR.4.1 (The Satake
 transform and isomorphism), §SR.4.2 (Spherical parameters), §SR.4.3 (The general linear group).
 
 ### 7.8 Chains of roots and the unramified unitary dual
 
 *Origin:* comparison of 6.8 (a), (b) with the classification of the unitary dual of `GL_N` over a `p`-adic field by
-segments (Tadić, Ann. ENS 19 (1986), resting on Bernstein, LNM 1041 (1984); AutomorphicSpectralTheory §7.0b); not part
-of the formal proof.
+segments (Tadić, Ann. ENS 19 (1986), Theorem D, pp. 338–339, resting on the results of Bernstein, LNM 1041 (1984), that
+it records as Theorem 2.5, p. 346; AutomorphicSpectralTheory §7.0b); not part of the formal proof.
 
 *Proof route:* (a) By 7.7 (b), `x` is an eigenvector of `𝔥`, and `e_{GL_N(𝒪)}ρ(g)x` is a multiple of the Hecke
 operator of `GL_N(𝒪)gGL_N(𝒪)` applied to `x`, so `V_x^{GL_N(𝒪)} = e_{GL_N(𝒪)}V_x = ℂx`. If `M ⊂ V_x` is a
@@ -2034,9 +2052,9 @@ Layer 7 takes results from these general roadmaps: RepresentationTheory/Classica
 SmoothRepresentationsOfLocalGroups §§SR.0.3, SR.2.1, SR.2.2, SR.2a.1, SR.3a.1, SR.3.3, SR.4.1, SR.4.2, SR.4.3 (in 7.6,
 7.7 and 7.8); AutomorphicSpectralTheory §7.0b (in 7.8). It also rests on these roadmaps of the family
 RiemannHypothesisForDirichletLFunctions: IntegralWeylModulesOfGeneralLinearGroups (Conventions), §§0.1, 3.1, 3.2 (in
-7.1) and FiniteReductiveGroups §§5.2, 5.4, 5.6 (b), 5.11 (a), (b), (d) (in 7.3 and 7.5). The paragraphs **In standard
-terms** also name RepresentationTheory/CompactGroups §4.1 (in 2.4) and SmoothRepresentationsOfLocalGroups §SR.2.3 (in
-6.5).
+7.1), FiniteReductiveGroups §§5.2, 5.4, 5.6 (b), 5.11 (a), (b), (d) (in 7.3 and 7.5) and LocalFactorsOfTwistsAndTypes
+§2.1 (b), (d) (in 7.6). The paragraphs **In standard terms** also name RepresentationTheory/CompactGroups §4.1 (in 2.4)
+and SmoothRepresentationsOfLocalGroups §SR.2.3 (in 6.5).
 
 ## What the library already provides
 
