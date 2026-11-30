@@ -444,8 +444,8 @@ Its *complexity* is the largest height of a coefficient of the `P_l`. Prove:
 - A presentation is more general than the Mal'cev coordinates of 2.3: on `G = ℝ²` with
   `G_2 = {x = 0}`, `G_3 = 0`, `Γ = ℤ²` and weights `(1, 2)`, both `ψ°(x, y) = (x, y)` and
   `ψ(x, y) = (x, y + x²)` are Mal'cev presentations of degree `2`; for `ψ` the product polynomials
-  are `t_{0,1} + t_{1,1}` and `t_{0,2} + t_{1,2} + 2 t_{0,1} t_{1,1}`. The coordinate axes of `ψ`
-  are not one-parameter subgroups.
+  are `t_{0,1} + t_{1,1}` and `t_{0,2} + t_{1,2} + 2 t_{0,1} t_{1,1}`. The first coordinate axis
+  of `ψ`, `{(t, −t²)}`, is not a one-parameter subgroup.
 
 *Needs:* 2.3; NilpotentLieHeightsAndFiltrations 8.1–8.2.
 
