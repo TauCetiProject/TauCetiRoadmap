@@ -1943,8 +1943,8 @@ function `φ` (10.4 (b)), and `L_{Φ⊗f}y` is `𝔠_𝒳` times the global thet
 (MetaplecticAutomorphicForms §5.6, where the lift is conjugate-linear in the form; with the quotient measure of 6.4)
 for the Weil representation of the pair attached to the splitting characters `a_{|n|}`, `b_{|n′|}` (10.9 (a)). (a)
 then says that the global theta lifts of the conjugates of the forms of type `e_l` are forms of type `e_{l′}`, and
-that the descent carries the conjugate types back; it does not say which automorphic representations occur in the lift
-or that the lift is not zero, and of the archimedean components it gives what the type `e_{l′}` gives: the cuspidal
+that the transposed lift carries the conjugate types back; it does not say which automorphic representations occur in
+the lift or that the lift is not zero, and of the archimedean components it gives what the type `e_{l′}` gives: the cuspidal
 automorphic representations in which the lift has a component have the discrete series of parameter `l′` at the
 infinite places (10.9 (c)).
 
@@ -3066,9 +3066,9 @@ joint harmonics as in 7.2 (a), a polynomial vector), `a`, `b` automorphic charac
 Schwartz–Bruhat function (10.4 (b)).
 
 - (a) For every form `y` of type `e` on `G_s`, `L_{Φ⊗f}y` is `𝔠_𝒳` times the global theta lift by `φ` of `conj y` for
-  the Weil representation `ω_{ψ⁺, a_{|n|}, b_{|n′|}}` (10.7 (e)). So 7.3 (a) states that these global theta lifts
-  carry the forms of type `e` to forms of type `e′`, and that the descents carry the forms of type `conj e′` to forms
-  of type `conj e`.
+  the Weil representation `ω_{ψ⁺, a_{|n|}, b_{|n′|}}` (10.7 (e)). So 7.3 (a) states that the global theta lifts by `φ`
+  of the conjugates of the forms of type `e` are forms of type `e′`, that the transposed lifts carry forms of type
+  `conj e′` to forms of type `conj e`, and that the descents (6.4 (c)) carry forms of type `e′` to forms of type `e`.
 - (b) If moreover `y` lies in an irreducible cuspidal automorphic representation `π` of `G_s`, then `L_{Φ⊗f}y` is a
   form of type `e′` in the global theta lift (MetaplecticAutomorphicForms §5.6) of `conj π`, the contragredient of
   `π`.
