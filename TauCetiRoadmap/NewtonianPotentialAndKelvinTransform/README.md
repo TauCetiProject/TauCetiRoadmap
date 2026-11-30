@@ -42,13 +42,15 @@ expansion.
 - `E = EuclideanSpace ℝ (Fin n)`. The Newtonian kernel is `TauCeti.newtonianKernel n`, written
   `Gₙ`, with `Gₙ(x) = (n(n − 2)ωₙ)⁻¹ ‖x‖^(2 − n)`, a real power (`Real.rpow`), and
   `ωₙ = volume (ball 0 1)`; in `ℝ³` it is `1/(4π‖x‖)` (`TauCeti.newtonianKernel_three`). At
-  `x = 0` its value is `0` (the real power `0^p` with `p ≠ 0`); no statement uses that value.
+  `x = 0` its value is `0` (the real power `0^p` with `p ≠ 0`); no statement depends on that
+  value except 4.1 at `x = 0`, `R = 0`, where both sides are `0`.
 - The inversion in the unit sphere is `x* = EuclideanGeometry.inversion 0 1 x = ‖x‖⁻² x` (and
   `0* = 0`). The Kelvin transform is `kelvinTransform n u x = ‖x‖^(2 − n) u(x*)` (1.1).
 - Harmonicity is Mathlib's `HarmonicAt` (`C²` at the point and `Δu = 0` near it) and
   `HarmonicOnNhd u s` (harmonic at every point of `s`); `Δ` is Mathlib's `Laplacian.laplacian`.
 - The surface measure on the unit sphere is Mathlib's `volume.toSphere`, of total mass `n ωₙ`
-  (`Measure.toSphere_real_apply_univ`); the sphere of radius `R` about `c` is parametrized as
+  (`MeasureTheory.Measure.toSphere_real_apply_univ`); the sphere of radius `R` about `c` is
+  parametrized as
   `c + Rθ`, so its area element is `R^(n − 1)` times this measure. "Outward flux" of a `C¹`
   function `u` through that sphere means `R^(n − 1) ∫ Du(c + Rθ) θ dσ(θ)`, as in Tau Ceti's
   `integral_fderiv_newtonianKernel_sub_sphere_normal`.
@@ -149,8 +151,9 @@ with `P` near `a` and with `u` near every other point of `Ω`.
 **Checks.**
 
 - The hypothesis cannot be weakened to `O(‖x − a‖^(2 − n))`: `u = ‖x‖^(2 − n)` has
-  `‖x‖^(n − 2) u = 1` and no harmonic extension across `0` (its ball averages about `0` are
-  infinite), as in the PDE roadmap's Check of 3.1.
+  `‖x‖^(n − 2) u = 1` and no harmonic extension across `0` (it is unbounded near `0`, while a
+  harmonic extension would be continuous there; also its average over `ball 0 r` is
+  `(n/2) r^(2 − n)`, which depends on `r`).
 - `u(x) = x₁‖x‖⁻ⁿ` (a derivative of `Gₙ`, harmonic on `E ∖ {0}`) has
   `‖x‖^(n − 2) |u| = |x₁|/‖x‖²` unbounded near `0`: the hypothesis fails, as it must.
 
@@ -173,7 +176,7 @@ function harmonic on `B ∖ {0}` is `α + β‖x‖^(2 − n)`; the source diffe
 radius and uses the divergence theorem on an annulus, which Mathlib lacks; instead pair `u`
 with radial test functions `ψ(‖x‖)`, `ψ ∈ C_c^∞((0, 1))`, using Tau Ceti's
 `InnerProductSpace.HarmonicOnNhd.integral_laplacian_smul_eq_zero` and Mathlib's polar
-decomposition `Measure.measurePreserving_homeomorphUnitSphereProd`: this gives
+decomposition `MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd`: this gives
 `∫₀¹ f(r)(r^(n − 1) ψ′(r))′ dr = 0` for `f(r) = ∫ u(rζ) dσ(ζ)`, which is smooth on `(0, 1)`, so
 `(r^(n − 1) f′)′ = 0` and `f = α′ + β′ r^(2 − n)`; (3.11) Harnack's inequality on the compact
 `sphere 0 ½` inside the connected `B ∖ {0}` (Tau Ceti's `IsCompact.harnack_inequality`), applied
@@ -182,7 +185,7 @@ harmonic `w` on `B ∖ {0}` tending to `0` at the unit sphere equals `b(‖x‖^
 iterating the minimum principle on `w − tA[w]`. Apply 3.12 to
 `w = u − P[u] + ‖x‖^(2 − n) − 1`, with `P[u]` the Poisson solution on `B` with data `u` on the
 sphere, which is positive by the minimum principle; positivity of `u` near `0` forces `b ≥ 0`.
-The passage from the dilated ball back to `Ω` is the remark after the proof of 3.9: `v` is
+The passage from the dilated ball back to `Ω` is the last step of the proof of 3.9 (p. 54): `v` is
 `u − b‖x − a‖^(2 − n)` on `Ω ∖ {a}` and the harmonic extension near `a`.
 
 **Checks.**
@@ -197,7 +200,7 @@ The passage from the dilated ball back to `Ω` is the remark after the proof of 
 `TauCeti.exists_harmonicOnNhd_ball_continuousOn_closedBall_eqOn_sphere`,
 `IsCompact.harnack_inequality`, `InnerProductSpace.HarmonicOnNhd.integral_laplacian_smul_eq_zero`,
 `InnerProductSpace.HarmonicOnNhd.subharmonicOn`, `TauCeti.SubharmonicOn.le_of_le_frontier`;
-Mathlib `Measure.measurePreserving_homeomorphUnitSphereProd`.
+Mathlib `MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd`.
 
 ### 2.3 Positive harmonic functions on the punctured space
 
@@ -224,7 +227,8 @@ taking the infimum over `y` and `r → ∞` gives `v(x) = inf v`. Put `α = v`.
 
 ### Examples
 
-- `u(x) = ‖x − a‖^(2 − n) + ‖x − a′‖^(2 − n)` with `a ≠ a′` near `a`: `b = 1`,
+- `u(x) = ‖x − a‖^(2 − n) + ‖x − a′‖^(2 − n)` with `a ≠ a′`, on a ball `Ω` about `a` not containing
+  `a′`: `b = 1`,
   `v = ‖x − a′‖^(2 − n)`.
 
 ### Dependencies
@@ -337,7 +341,7 @@ domination `Gₙ(tx − Rθ) ≤ 2^(n − 2) Gₙ(x − Rθ)`, so the integrals 
 
 *Needs:* Tau Ceti `TauCeti.harmonicOnNhd_newtonianKernel_sub`,
 `InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq`, `TauCeti.newtonianKernel_def`; Mathlib
-`Measure.toSphere_real_apply_univ`.
+`MeasureTheory.Measure.toSphere_real_apply_univ`.
 
 ### 4.2 Newton's theorem for radial densities
 
@@ -354,7 +358,8 @@ constant. (Kellogg, Ch. I, §4, pp. 7–8, the homogeneous solid sphere in `ℝ�
 
 Route (proved here). At `x = 0` the two integrands coincide. For `x ≠ 0` the right integrand is
 bounded by `(n(n − 2)ωₙ)⁻¹ ‖x‖^(2 − n) |g(‖y‖)|`, hence integrable. Mathlib's polar
-decomposition `Measure.measurePreserving_homeomorphUnitSphereProd` writes both integrals as
+decomposition `MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd` writes both
+integrals as
 iterated integrals over `r > 0` (with `r^(n − 1) dr`) and `θ ∈ S` (with `σ`); the inner
 integrals are equal by 4.1 at radius `r`, since `σ(S)(n(n − 2)ωₙ)⁻¹ = (n − 2)⁻¹`. The same
 computation with `|g|` (Tonelli) shows that the left integrand is integrable as well.
@@ -367,8 +372,8 @@ computation with `|g|` (Tonelli) shows that the left integrand is integrable as 
   (`n = 3`) and `17/120`, `1/120` (`n = 5`). In general the inside value is
   `1/(2(n − 2)) − ‖x‖²/(2n)`.
 
-*Needs:* 4.1; Mathlib `Measure.measurePreserving_homeomorphUnitSphereProd`,
-`MeasureTheory.integral_prod`, `Measure.toSphere_real_apply_univ`.
+*Needs:* 4.1; Mathlib `MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd`,
+`MeasureTheory.integral_prod`, `MeasureTheory.Measure.toSphere_real_apply_univ`.
 
 ### 4.3 Gauss's law on spheres
 
@@ -382,7 +387,9 @@ R^(n − 1) ∫ Du(c + Rθ) θ dσ(θ) = −∫_{ball c R} ρ    (flux_newtonian
 with the extension to surfaces through bounded densities discussed there; proved here for
 spheres, which may meet the support of `ρ`.)
 
-Route (proved here). `u` is `C¹` (Tau Ceti's `contDiff_newtonianKernel_convolution`), so
+Route (proved here). `u` is `C¹` (Tau Ceti's `contDiff_newtonianKernel_convolution`; the
+hypothesis that `ρ` is `C¹` is that of this pinned lemma, and the rest of the route uses only
+that `ρ` is integrable with compact support), so
 `m(R) = ∫ u(c + Rθ) dσ(θ)` has derivative `∫ Du(c + Rθ) θ dσ(θ)` by differentiation under the
 integral over the compact sphere. By Fubini, `m(R) = ∫ ρ(y) ∫ Gₙ(c + Rθ − y) dσ(θ) dy`; the
 double integral converges absolutely because 4.1 bounds the inner integral of `|ρ(y)|` times
@@ -437,8 +444,9 @@ SpecialFunctionsLegendre 2.3 (`hasSum_ferrersP_nat_mul_pow`) with 2.1
 (`ferrersP_nat_eq_shiftedLegendre`) gives `(1 − 2th + h²)^(−1/2) = Σₗ Pₗ(t) hˡ`; the points with
 `t = ±1` form a line through `0`, a null set. The terms are dominated by
 `|ρ(y)| (max(a, 0)/‖x‖)ˡ/(4π‖x‖)`, summable and integrable, because `|Pₗ(t)| ≤ 1` on `[−1, 1]`.
-That bound is a README item of SpecialFunctionsLegendre 2.2 without a Lean statement; its short
-proof: with `t = cos γ`, `1 − 2th + h² = (1 − he^{iγ})(1 − he^{−iγ})`, and expanding both
+That bound is SpecialFunctionsLegendre 2.2, a README item without a Lean statement there; a
+short proof, as an alternative route: with `t = cos γ`,
+`1 − 2th + h² = (1 − he^{iγ})(1 − he^{−iγ})`, and expanding both
 factors `(1 − z)^(−1/2) = Σ aⱼ zʲ`, `aⱼ = C(2j, j)/4ʲ ≥ 0`, gives
 `Pₗ(cos γ) = Σ_{j + k = l} aⱼ aₖ e^{i(j − k)γ}`, so `|Pₗ(cos γ)| ≤ Σ_{j + k = l} aⱼ aₖ = Pₗ(1) = 1`.
 Integrate termwise (`MeasureTheory.hasSum_integral_of_dominated_convergence`).
@@ -457,7 +465,8 @@ Integrate termwise (`MeasureTheory.hasSum_integral_of_dominated_convergence`).
 - A radial `ρ` has vanishing moments for `l ≥ 1` (integrate `Pₗ(⟪x̂, θ⟫)` over the sphere), and
   the series reduces to `M/(4π‖x‖)`, `M = ∫ ρ`, in agreement with 4.2.
 
-*Needs:* SpecialFunctionsLegendre 2.1 and 2.3; Tau Ceti `TauCeti.newtonianKernel_three`;
+*Needs:* SpecialFunctionsLegendre 2.1, 2.2 (the bound `|Pₗ| ≤ 1`) and 2.3; Tau Ceti
+`TauCeti.newtonianKernel_three`;
 Mathlib `Polynomial.shiftedLegendre`, `MeasureTheory.hasSum_integral_of_dominated_convergence`.
 
 ### Examples
@@ -467,7 +476,7 @@ Mathlib `Polynomial.shiftedLegendre`, `MeasureTheory.hasSum_integral_of_dominate
 
 ### Dependencies
 
-SpecialFunctionsLegendre (its 2.1 and 2.3); Tau Ceti's three-dimensional Newtonian kernel. No
+SpecialFunctionsLegendre (its 2.1, 2.2 and 2.3); Tau Ceti's three-dimensional Newtonian kernel. No
 dependence on Layers 1–4.
 
 ## Scope and ownership
@@ -564,8 +573,9 @@ PDEAtlas proves the three-dimensional case of 4.1 off the shell itself.
   (`Mathlib/Geometry/Euclidean/Inversion/Basic.lean`, `…/Inversion/Calculus.lean`).
 - `Laplacian.laplacian` (notation `Δ`), `InnerProductSpace.HarmonicAt`,
   `InnerProductSpace.HarmonicOnNhd` (`Mathlib/Analysis/InnerProductSpace/Harmonic/Basic.lean`).
-- `MeasureTheory.Measure.toSphere`, `Measure.toSphere_real_apply_univ` (total mass
-  `dim E · μ(ball 0 1)`) and `Measure.measurePreserving_homeomorphUnitSphereProd` (Lebesgue
+- `MeasureTheory.Measure.toSphere`, `MeasureTheory.Measure.toSphere_real_apply_univ` (total mass
+  `dim E · μ(ball 0 1)`) and `MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd`
+  (Lebesgue
   measure on `E ∖ {0}` is `σ ⊗ r^(dim E − 1) dr`), for an additive Haar measure on a
   finite-dimensional space (`Mathlib/MeasureTheory/Constructions/HaarToSphere.lean`).
 - `MeasureTheory.integral_prod`, `hasDerivAt_integral_of_dominated_loc_of_lip`,
@@ -605,6 +615,7 @@ PDEAtlas proves the three-dimensional case of 4.1 off the shell itself.
 - 2.1 `ferrersP_nat_eq_shiftedLegendre (n) (hz₁ : 1 − z ∈ slitPlane) (hz₂ : 1 + z ∈ slitPlane)`:
   `𝖯_n(z) = legP n z`, with `legP n z` Mathlib's `shiftedLegendre n` mapped to `ℂ` at
   `(1 − z)/2`.
+- 2.2, the bound `|Pₙ(t)| ≤ 1` for `−1 ≤ t ≤ 1` (stated in that README; no Lean statement).
 - 2.3 `hasSum_ferrersP_nat_mul_pow (hx₀ : −1 < x) (hx₁ : x < 1) (hh : ‖h‖ < 1)`:
   `Σ 𝖯_n(x) hⁿ = (1 − 2xh + h²)^(−1/2)`.
 
