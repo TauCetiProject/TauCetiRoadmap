@@ -412,6 +412,7 @@ body:
         - KleinianGroups
         - KloostermanMomentsAndPotentialAutomorphy
         - KloostermanSheavesAndBesselIsocrystals
+        - KrylovMethodsAndOrthogonalPolynomials
         - LFunctions
         - LaguerreJacobi
         - LangevinAndHamiltonianMonteCarlo
@@ -505,6 +506,7 @@ body:
         - NoncompactQuantumSymmetry
         - NoncongruenceModularForms
         - NonlinearProgrammingOptimality
+        - NonlinearStabilityOfTimeSteppingSchemes
         - NonordinaryCMSpecialValues
         - NumberFieldEnumeration
         - OcneanuRigidity
