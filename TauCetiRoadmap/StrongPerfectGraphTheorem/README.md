@@ -453,11 +453,11 @@ No finiteness is assumed. Its complement is then perfect by PerfectAndChordalGra
   largest degree `Δ(B_s)`, and `χ(B_s.lineGraph) ≤ Δ(B_s)` by the next statement.
 - König's theorem for line graphs: if `B` is a bipartite simple graph with finitely many edges, on
   any vertex type, and every vertex of `B` lies on at most `k` edges, then `B.lineGraph` is
-  `k`-colourable. Route: restrict `B` to the finite set of ends of its edges, which does not change
-  the line graph up to isomorphism; regard the restriction as a finite bipartite multigraph; apply
-  `exists_edgeColoring_iff` of GraphConnectivityAndFlows §6.9, whose edge-colourings are the
-  colourings of the line graph of the multigraph; and transport along the compatibility of that line
-  graph with `SimpleGraph.lineGraph` stated there.
+  `k`-colourable. On a finite vertex type this is the simple-graph corollary of
+  `exists_edgeColoring_iff` that GraphConnectivityAndFlows §6.9 lists among its targets, and it is
+  not restated here. Route on any vertex type: restrict `B` to the finite set of ends of its edges,
+  which keeps it bipartite, keeps the degree of each of these vertices and does not change the line
+  graph up to isomorphism, and apply that corollary.
 
 **Checks.**
 - The line graph of `K_{3,3}` has nine vertices, `χ = ω = 3`, is isomorphic to its complement, and
@@ -2604,19 +2604,24 @@ theorem; infinite graphs beyond the statement of the strong perfect graph theore
 ### From TauCetiRoadmap.GraphConnectivityAndFlows
 
 - §6.9, `exists_edgeColoring_iff`: for every `k : ℕ`, a finite bipartite multigraph has a proper
-  edge-colouring by `Fin k` if and only if every vertex has degree at most `k`; an edge-colouring is
-  a colouring of the line graph of the multigraph, and that line graph is compatible with Mathlib's
-  `SimpleGraph.lineGraph`. Used in §2.5, where the statement for the line graph of a bipartite
-  simple graph with finitely many edges is derived.
+  edge-colouring by `Fin k` if and only if every vertex has degree at most `k`; and its simple-graph
+  corollary: if `B` is a bipartite simple graph on a finite vertex type and every vertex of `B` lies
+  on at most `k` edges, then `B.lineGraph` is `k`-colourable. Used in §2.5, which derives from the
+  corollary the statement for a bipartite simple graph with finitely many edges on any vertex type.
 
 ## References
 
 - [CRST] Maria Chudnovsky, Neil Robertson, Paul Seymour and Robin Thomas, *The strong perfect graph
   theorem*, Annals of Mathematics 164 (2006), 51–229. Statement numbers and pages are those of the
   journal; the authors' manuscript of 4 June 2004 on P. Seymour's page has the same text and
-  numbering. The first arXiv version, `math/0212070`, differs in the definition of the 2-join, uses
-  M-joins and bicographs, and has other statements of 4.6, 5.7, 8.5, 11.3, 12.1, 13.6, 15.5, 21.2
-  and 22.5; it is not the source here.
+  numbering. The first arXiv version, `math/0212070`, is not the source here: it differs in the
+  definition of the 2-join, uses M-joins and bicographs, and has other statements of 5.7, 8.5, 11.3,
+  12.1, 13.6, 15.5 and 21.2. Its numbering differs in sections 1, 4, 6 and 19 to 22: 1.2, 1.3 and
+  1.8 here are 1.1, 1.2 and 1.3 there, 1.4 has no counterpart there, and 1.5 here is 4.9 there; 4.6
+  here is 4.7 there, with the interiors of its paths in `A₁` and of its antipaths in `W`; 6.1 here is
+  6.2 there; 19.2 here is 19.1 there, 19.1 here appears there only in the contrapositive form 21.3,
+  22.1 and 22.2 here are 21.4 and 21.5 there, and 22.3 and 22.5 here are 22.1 and 22.3 there; and
+  the polished `Y`-diamond of §9.4 is called a `Y`-square-diamond there.
 - [Trotignon] Nicolas Trotignon, *Perfect graphs: a survey*, arXiv:1301.5149v7, 2015: Lemma 2.1 (p.
   5) for §2.1, Lemma 4.1 (p. 11) for §2.3, Lemma 7.1 (pp. 20–23) for §4.1, Theorem 4.4 (p. 13) for
   §3.3, Theorem 6.1 (p. 17, with a broader notion of 2-join) for §10.2, Theorem 1.1 (p. 3) for
