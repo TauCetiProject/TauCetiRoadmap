@@ -475,9 +475,13 @@ continuous, the latter for the topology of `Slicing.edist` (Bayer, §2; the inst
 
 ### 4.3 Bridgeland's metric
 
-Define the generalised metric of Bridgeland's Proposition 8.1,
-`d(σ, τ) = sup_{E ≠ 0} max(|phiMinus_σ E − phiMinus_τ E|, |phiPlus_σ E − phiPlus_τ E|,
-|log (mass_τ E / mass_σ E)|)`, and prove:
+Define the generalised metric of Bridgeland's Proposition 8.1, the supremum over nonzero `E` of
+
+```text
+max (|phiMinus_σ E − phiMinus_τ E|, |phiPlus_σ E − phiPlus_τ E|, |log (mass_τ E / mass_σ E)|),
+```
+
+and prove:
 
 - it is an extended pseudometric on `StabilityCondition v`, and an extended metric when the image
   of `v` spans `Λ_ℝ`;
