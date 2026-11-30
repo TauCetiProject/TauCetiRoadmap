@@ -38,14 +38,15 @@ theorem, Herglotz's theorem and the Hausdorff–Bernstein–Widder theorem are s
 roadmap reads them for random fields. The modified Bessel function `K_ν` of the Matérn family
 comes from AnalyticNumberTheoryPartI and its asymptotics from SpecialFunctionsBessel; the zonal
 functions of the sphere, with the addition theorem and the Funk–Hecke formula behind Schoenberg's
-theorem on spheres, come from the roadmaps on higher spheres and on Euclidean motion groups;
+theorem on spheres, come from SpecialFunctionsHigherSpheres and SpecialFunctionsMotionGroupsBessel;
 isonormal Gaussian processes come from WienerChaosAndMalliavinCalculus. Three roadmaps treat
 one-dimensional neighbours of Layers 1, 2 and 5: MathematicalStatisticsFoundations (stationary
 sequences), PowerSpectraAndWienerKhinchin (spectral measures of stationary families in continuous
 time) and InfinitelyDivisibleLawsAndTriangularArrays (the Lévy–Khintchine formula on the line);
 [Scope and ownership](#scope-and-ownership) draws the boundaries. The roadmap on determinantal
-point processes takes the Matérn family from Layer 4 (see
-[Downstream consumers](#downstream-consumers)).
+point processes takes the Matérn family from Layer 4, and ScatteredDataKernelInterpolation takes
+strict positive definiteness, the completely monotone criterion and truncated powers from Layer 3
+(see [Downstream consumers](#downstream-consumers)).
 
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry
 a Lean name, each with every conclusion the README attaches to it, and the definitions those
@@ -126,7 +127,7 @@ These are fixed for every target. A statement that departs from them is a differ
   `∫₀^∞ e^{−x cosh u} cosh(νu) du`; it is never evaluated at `x ≤ 0`. `J_ν` is Mathlib's
   `Complex.besselJ`. `Ω_d(t) = Γ(d/2)(2/t)^{(d−2)/2} J_{(d−2)/2}(t)`, with `Ω_d(0) = 1`, is
   `sphereCharFun d t`, the real part of the entire zonal Bessel function `besselZonal d 1 t` of
-  the roadmap on Euclidean motion groups; the series form makes it entire and even, and gives
+  SpecialFunctionsMotionGroupsBessel; the series form makes it entire and even, and gives
   `Ω_1 = cos` without the singular factor of `J_{−1/2}` at `0`.
 - **Junk values.** Bochner integrals are used only of integrable functions, which every theorem
   ensures through its hypotheses; quantities that can be infinite (spectral moments, the
@@ -281,7 +282,8 @@ Stein, p. 19.) An isotropic field is a second-order stationary field on `ℝ^d` 
 
 Mathlib's `IsGaussianProcess`, `cov[·, ·; ·]` and `Var[·; ·]`, the product σ-algebra and
 `MeasureTheory.Measure.ext_of_charFun`; Tau Ceti's Kolmogorov feature map and
-`TauCeti.isPositiveDefiniteSub_iff_posSemidef`; WienerChaosAndMalliavinCalculus 1.1.
+`TauCeti.isPositiveDefiniteSub_iff_posSemidef`; WienerChaosAndMalliavinCalculus 1.1;
+MathematicalStatisticsFoundations §9.6, cited in 1.3–1.4 for a centred field on `ℤ`.
 
 ## Layer 2: spectral theory
 
@@ -364,7 +366,7 @@ vector measures. `expLp F t` is the plane wave `ω ↦ e^{i⟪ω, t⟫}` in `L²
   centred and mean-square continuous with `E Z(s) conj Z(t) = ∫ e^{i⟪s − t, ω⟫} dF(ω)`, and it
   is real when `W(−A) = conj W(A)` for every `A` (Stein, §2.5, p. 23; Adler–Taylor,
   Theorem 5.4.2, p. 110). Route: centredness passes from the indicators to their span, the
-  simple functions, which is dense in `L²(F)`, by continuity of `f ↦ E I(f)` on `L²(P)`.
+  simple functions, which is dense in `L²(F)`, by continuity of `f ↦ E I(f)` on `L²(F)`.
 
 **Checks.**
 
@@ -687,11 +689,12 @@ Layers 2–3; AnalyticNumberTheoryPartI §2.1a; SpecialFunctionsBessel §§2.1�
 
 - `γ(h) = |h|/2` of Brownian motion (1.3): `γ(nh) = n|h|/2 ≤ n²|h|/2`, with equality only at
   `n = 1`; `γ(h) = h²/2` of `tX` (1.3) attains `γ(nh) = n²γ(h)`.
-- For `γ = ‖h‖^α` on twelve standard normal points of `ℝ³`, the form `−∑ aᵢ aⱼ γ(sᵢ − sⱼ)` in an
-  orthonormal basis of the hyperplane `∑ aᵢ = 0` has smallest eigenvalue `0.61` for `α = 0.5` and
-  `0.34` for `α = 1`, positive as 5.2's integral form requires; `0` to rounding for `α = 2`, where
-  the form is `2‖∑ aᵢ sᵢ‖²`, of rank `3`; and `−5.08` for `α = 2.5`: negative control,
-  `‖h‖^{2.5}` is no semivariogram.
+- For `γ = ‖h‖^α` on twelve points of `ℝ³` drawn from the standard normal law, the form
+  `−∑ aᵢ aⱼ γ(sᵢ − sⱼ)` in an orthonormal basis of the hyperplane `∑ aᵢ = 0` has, in every draw,
+  a positive smallest eigenvalue for `α = 0.5` and `α = 1`, as 5.2's integral form requires;
+  smallest eigenvalue `0` to rounding for `α = 2`, where the form is `2‖∑ aᵢ sᵢ‖²`, of rank `3`;
+  and a negative one for `α = 2.5`: negative control, `‖h‖^{2.5}` is no semivariogram. For one
+  draw the three nonzero values are, for instance, `0.61`, `0.34` and `−5.08`.
 
 ### 5.2 The Schoenberg–von Neumann theorem
 
@@ -918,6 +921,9 @@ Tau Ceti `TauCeti.hausdorff_bernstein_widder`; Mathlib `Polynomial.Chebyshev.T`.
 
 - DeterminantalPointProcesses takes the Matérn spectral density and correlation (4.1) for its
   Whittle–Matérn model (7.3).
+- ScatteredDataKernelInterpolation takes strict positive definiteness (3.1), the completely
+  monotone criterion (3.3) and truncated powers (3.4) for its strictly positive definite radial
+  kernels (its 1.3 and 1.4).
 
 ## Scope and ownership
 
@@ -957,10 +963,11 @@ The numbers are those of the layers above, and `k.n` names subsection `n` of Lay
   feature map: Tau Ceti;
 - the K-Bessel kernel: AnalyticNumberTheoryPartI §2.1a; its half-odd orders, small-argument
   expansions and agreement with the DLMF `K_ν`: SpecialFunctionsBessel §§2.1–2.3, 5.1;
-- the zonal Bessel function and the Fourier transform of radial functions: the roadmap on
-  Euclidean motion groups and Bessel functions, §§5.3 and 6.1; the zonal polynomials, the
-  addition theorem, orthogonality and the Funk–Hecke formula: the roadmap on higher spheres,
-  §§3.1, 4.1–4.3; Gegenbauer polynomials: LaguerreJacobi §6.2;
+- the zonal Bessel function and the Fourier transform of radial functions:
+  [SpecialFunctionsMotionGroupsBessel](../SpecialFunctionsMotionGroupsBessel/README.md) §§5.3
+  and 6.1; the zonal polynomials, the addition theorem, orthogonality and the Funk–Hecke formula:
+  [SpecialFunctionsHigherSpheres](../SpecialFunctionsHigherSpheres/README.md) §§3.1, 4.1–4.3;
+  Gegenbauer polynomials: LaguerreJacobi §6.2;
 - Gaussian scale-mixture kernels: KernelsAndSpectralMethods 8.2;
 - isonormal Gaussian processes: WienerChaosAndMalliavinCalculus 1.1;
 - Schoenberg's theorem that `e^{−tψ}` is positive definite for conditionally negative definite
@@ -1061,6 +1068,14 @@ semidefiniteness of Gaussian scale-mixture kernels `∫ e^{−t‖x − y‖²} 
 isonormal Gaussian process on every real inner-product space, with its laws and linearity, used
 in 1.2.
 
+### From MathematicalStatisticsFoundations
+
+[MathematicalStatisticsFoundations](../MathematicalStatisticsFoundations/README.md) §9.6 owns
+second-order stationarity of families `ℤ → H` in an inner-product space and the positive
+semidefiniteness of the matrices `(γ (j − i))_{i, j ∈ s}`; for a centred field on `G = ℤ`, with
+`H = L²(P)`, it is cited for 1.3's second-order stationarity and the positive-definiteness
+conjunct of 1.4. No statement here is derived from it.
+
 ### From InfinitelyDivisibleLawsAndTriangularArrays
 
 InfinitelyDivisibleLawsAndTriangularArrays §3.2 supplies the Lévy–Khintchine representation of
@@ -1073,19 +1088,21 @@ an infinitely divisible law on `ℝ` by a triplet `(b, σ², ν)` with `ν{0} = 
 functions on groups and Schoenberg's theorem that `e^{−tψ}` is positive definite for `t > 0`,
 used in 5.2 on the additive group `ℝ^d`.
 
-### From the roadmap on higher spheres (SpecialFunctionsHigherSpheres)
+### From SpecialFunctionsHigherSpheres
 
-Its §3.1 owns the zonal polynomials `ω_{n,l}` with their value `1` at `t = 1`, their Chebyshev and
-Legendre cases and their relation to the Gegenbauer polynomials (local copy `zonalPolynomial`);
-7.1 uses the value at one for `∑ b_{n,d} = ψ(0) = 1`. Its §4.1 owns the addition theorem
-and reproducing kernel, §4.2 orthogonality, and §4.3 the Funk–Hecke formula; all are stated for
-`n ≥ 2` and used in 7.1 with `n = d + 1`.
+[SpecialFunctionsHigherSpheres](../SpecialFunctionsHigherSpheres/README.md) §3.1 owns the zonal
+polynomials `ω_{n,l}` with their value `1` at `t = 1`, their Chebyshev and Legendre cases and their
+relation to the Gegenbauer polynomials (local copy `zonalPolynomial`); 7.1 uses the value at one for
+`∑ b_{n,d} = ψ(0) = 1`. Its §4.1 owns the addition theorem and reproducing kernel, §4.2
+orthogonality, and §4.3 the Funk–Hecke formula; all are stated for `n ≥ 2` and used in 7.1 with
+`n = d + 1`.
 
-### From the roadmap on Euclidean motion groups (SpecialFunctionsMotionGroupsBessel)
+### From SpecialFunctionsMotionGroupsBessel
 
-Its §6.1 owns the zonal Bessel function `Ω_n(λ, r)` (local copy `besselZonal`), its Bessel form,
-and its identification with the mean of `e^{iλ⟨a, ξ⟩}` over `S^{n−1}` for `n ≥ 1`; its §5.3 owns
-the Fourier transform of radial functions on `ℝⁿ` for `n ≥ 1`. Both are used in 3.1.
+[SpecialFunctionsMotionGroupsBessel](../SpecialFunctionsMotionGroupsBessel/README.md) §6.1 owns the
+zonal Bessel function `Ω_n(λ, r)` (local copy `besselZonal`), its Bessel form, and its
+identification with the mean of `e^{iλ⟨a, ξ⟩}` over `S^{n−1}` for `n ≥ 1`; its §5.3 owns the Fourier
+transform of radial functions on `ℝⁿ` for `n ≥ 1`. Both are used in 3.1.
 
 ## Beyond this roadmap (a roadmap for a roadmap; do not implement)
 
