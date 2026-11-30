@@ -10,10 +10,10 @@ import Mathlib
 `README.md` is the roadmap; this file is not the roadmap and is not exhaustive. The statements
 here suggest Lean forms for the roadmap's key definitions and headline theorems, so that
 contributors and reviewers converge on names and signatures; discharging all of them finishes
-neither a layer nor the roadmap. Each is statable against the pinned Mathlib, with `sorry`, and
-every definition has its real body.
+neither a layer nor the roadmap. Each is statable against the pinned Mathlib, with `sorry` only
+in theorem proofs, and every definition has its real body.
 
-The headline statements are:
+Every headline theorem of the README (3.1, 3.2, 4.1 and 4.3) is stated. The statements are:
 
 * Layer 0: binomial coefficients and smoothness norms of polynomial phases on `ℤ^ℓ`, slow
   variation, the multiparameter Vinogradov lemma, and Weyl's theorem for Lipschitz functions on
@@ -24,14 +24,21 @@ The headline statements are:
 * Layer 3: Leng's efficient equidistribution theorem and the quantitative Leibman theorem;
 * Layer 4: the factorisation along a central frequency and the Green–Tao factorisation theorem.
 
-Not stated here: the progressions in lattice points of convex bodies (README 1.1), the
-normalisations, character factorisations and Leibman-square bounds of README 2.3–2.6, the
-Ratner-type decomposition (README 4.4) and the transfer statements of README 4.5.
+Not stated here, as supporting results and not headlines: the many-shifts lemma (README 0.2),
+the progressions in lattice points of convex bodies (README 1.1), and the rational subgroups,
+normalisations and character factorisations of README 2.3–2.5, which are statable with the
+declarations below and are left to the README; the Leibman-square bounds of README 2.6, which
+need the Leibman square with its Mal'cev basis (a carrier of PolynomialOrbitsAndCubeGroups, not
+prototyped here); the Ratner-type decomposition (README 4.4), which needs the Haar measures on
+sub-nilmanifolds `x G' y Γ/Γ` of PolynomialOrbitsAndCubeGroups 2.3; and the transfer statements
+of README 4.5, which need the degree–rank and multidegree nilmanifolds of
+NilmanifoldsAndNilsequences 2.1.
 
-The first section prototypes objects of the roadmaps NilmanifoldsAndNilsequences (filtrations,
-polynomial maps, Mal'cev presentations, metrics) and PolynomialOrbitsAndCubeGroups (horizontal
-characters), in the shapes of their `Suggested.lean` files. They are written out only so that the
-signatures below elaborate; those roadmaps' declarations replace them.
+All the declarations of the first section are prototypes of supplier objects of the roadmaps
+NilmanifoldsAndNilsequences (filtrations, polynomial maps, Mal'cev presentations, metrics) and
+PolynomialOrbitsAndCubeGroups (horizontal characters), in the shapes of their `Suggested.lean`
+files. They are kept only so that the headline signatures elaborate; those roadmaps' declarations
+replace them.
 
 Conventions: boxes are `[N⃗] = ∏ i, {0, …, N i - 1}`; `‖x‖` on `UnitAddCircle` is the distance
 to the nearest integer; a function on `G/Γ` is a function on `G ⧸ Γ`, its Lipschitz condition
@@ -82,7 +89,13 @@ def IsPolynomialMap (HF : AddGroupFiltration I H) (GF : GroupFiltration I G) (g 
 def weightedFiltration {σ : Type*} [DecidableEq σ] (w : σ → ℕ) :
     AddGroupFiltration ℕ (σ → ℤ) where
   layer i := if i = 0 then ⊤ else AddSubgroup.closure {x | ∃ a, i ≤ w a ∧ x = Pi.single a 1}
-  antitone := sorry
+  antitone := by
+    intro i j hij
+    by_cases hi : i = 0
+    · simp [hi]
+    · have hj : j ≠ 0 := by omega
+      simp only [hi, hj, ite_false]
+      exact AddSubgroup.closure_mono (fun x ⟨a, ha, hx⟩ => ⟨a, le_trans hij ha, hx⟩)
 
 /-- A Mal'cev presentation of degree `s` and dimension `d` (NilmanifoldsAndNilsequences 2.4). -/
 structure MalcevPresentation (G : Type*) [Group G] [TopologicalSpace G] (d s : ℕ) where
@@ -198,7 +211,7 @@ Propositions 3.1 and 4.3, multiparameter and torus-valued). -/
 theorem exists_frequency_of_not_equidistributed_torus (ℓ s : ℕ) :
     ∃ C E : ℕ, ∀ (m : ℕ) (N : Fin ℓ → ℕ) (α : Fin m → (Fin ℓ → Fin (s + 1)) → UnitAddCircle)
       (F : UnitAddTorus (Fin m) → ℂ) (A L δ : ℝ), 0 < δ → δ < 1 / 2 → (∀ i, 1 ≤ N i) →
-      (∀ x, ‖F x‖ ≤ A) → (∀ x y, ‖F x - F y‖ ≤ L * dist x y) →
+      0 ≤ L → (∀ x, ‖F x‖ ≤ A) → (∀ x y, ‖F x - F y‖ ≤ L * dist x y) →
       δ * (A + L) < ‖((box N).card : ℂ)⁻¹ *
           ∑ n ∈ box N, F (fun k => binomPhase s (α k) n) - ∫ x, F x‖ →
       (∃ i, (N i : ℝ) ≤ (1 / δ) ^ (C * m ^ E)) ∨
@@ -242,12 +255,12 @@ variable {G : Type*} [Group G] [TopologicalSpace G] {d s ℓ : ℕ}
   (P : MalcevPresentation G d s)
 
 /-- `(g(n)Γ)_{n ∈ S}` is `δ`-equidistributed for `μ` (README 2.1; GT, Definitions 1.2 (iii) and
-8.5): for every `F` with `‖F‖_∞ ≤ A` and Lipschitz constant `L`, the average misses the integral
-by at most `δ (A + L)`. -/
+8.5): for every `F` with `‖F‖_∞ ≤ A` and Lipschitz constant `L ≥ 0`, the average misses the
+integral by at most `δ (A + L)`. -/
 def IsEquidistributedOn [MeasurableSpace (G ⧸ P.lattice)] (μ : Measure (G ⧸ P.lattice))
     (g : (Fin ℓ → ℤ) → G)
     (S : Finset (Fin ℓ → ℤ)) (δ : ℝ) : Prop :=
-  ∀ (F : G ⧸ P.lattice → ℂ) (A L : ℝ), (∀ x, ‖F x‖ ≤ A) →
+  ∀ (F : G ⧸ P.lattice → ℂ) (A L : ℝ), 0 ≤ L → (∀ x, ‖F x‖ ≤ A) →
     (∀ x y : G, ‖F x - F y‖ ≤ L * P.nilDist x y) →
     ‖(S.card : ℂ)⁻¹ * ∑ n ∈ S, F (g n : G ⧸ P.lattice) - ∫ x, F x ∂μ‖ ≤ δ * (A + L)
 
@@ -280,11 +293,33 @@ theorem IsSmooth.mul (d s ℓ : ℕ) :
       IsSmooth P (((M : ℝ) * K) ^ (C * d ^ E)) N (ε₁ * ε₂) := by
   sorry
 
+/-- The real lift `x ↦ k · ψ(x)` of the horizontal character with integer vector `k` (README
+Convention 6). Its kernel is what the README means by `ker η`; the kernel of `η` itself contains
+the lattice. -/
+noncomputable def horizLift (k : Fin d → ℤ) (x : G) : ℝ :=
+  ∑ l, (k l : ℝ) * P.coord x l
+
+/-- `η` is the horizontal character with integer vector `k`: `η = k · ψ mod 1`. -/
+def IsHorizCharOf (η : G →* Multiplicative UnitAddCircle) (k : Fin d → ℤ) : Prop :=
+  ∀ x, (η x).toAdd = (horizLift P k x : UnitAddCircle)
+
 /-- The size bound `|η| ≤ B` of a horizontal character: `η = k · ψ mod 1` with `‖k‖ ≤ B`
 (README Convention 6; GT, Definition 2.6). -/
 def HorizSizeLE (η : G →* Multiplicative UnitAddCircle) (B : ℝ) : Prop :=
-  ∃ k : Fin d → ℤ, (‖k‖ : ℝ) ≤ B ∧
-    ∀ x, (η x).toAdd = ((∑ l, (k l : ℝ) * P.coord x l : ℝ) : UnitAddCircle)
+  ∃ k : Fin d → ℤ, (‖k‖ : ℝ) ≤ B ∧ IsHorizCharOf P η k
+
+/-- A closed subgroup `H` with a Mal'cev presentation `PH` sitting `Q`-rationally in `P`: the
+lattice of `PH` is `Γ ∩ H`, its filtration is `G_• ∩ H`, its complexity is at most `Q`, and its
+basis elements `PH.coord.symm (Pi.single l 1)`, which lie in `Γ`, have `P`-coordinates of size at
+most `Q`. This prototypes README Convention 7: a `Q`-rational subgroup carries such a
+presentation with `Q` replaced by `C (MQ)^E`, and conversely the basis elements bound the heights
+of a basis of the Lie algebra of `H`. The presentation makes `H` connected. -/
+def IsRationalSubgroup {H : Subgroup G} {d' : ℕ} (PH : MalcevPresentation H d' s) (Q : ℕ) :
+    Prop :=
+  IsClosed (H : Set G) ∧ PH.ComplexityLE Q ∧
+    (∀ x : H, x ∈ PH.lattice ↔ (x : G) ∈ P.lattice) ∧
+    (∀ i (x : H), x ∈ PH.filtration.layer i ↔ (x : G) ∈ P.filtration.layer i) ∧
+    ∀ l, ‖P.coord (PH.coord.symm (Pi.single l 1) : G)‖ ≤ Q
 
 /-- `η ∘ g` is a polynomial phase of smoothness norm at most `B` on the box `[N⃗]`. -/
 def SmoothNormLE (s : ℕ) (η : G →* Multiplicative UnitAddCircle) (g : (Fin ℓ → ℤ) → G)
@@ -305,7 +340,10 @@ def leftNormedComm {G : Type*} [Group G] : List G → G
 
 /-- **Leng's efficient equidistribution theorem** (Leng, Theorem 4 of arXiv:2312.10772v5;
 LSS, Theorem 5.2; README 3.1). `ξ` is a `G_(t)`-vertical frequency, given as a function on `G`
-that is additive on `G_(t) = (⊤ : Subgroup G).lowerCentralSeries (t - 1)`. -/
+that is additive on `G_(t) = (⊤ : Subgroup G).lowerCentralSeries (t - 1)`. The characters `η j`
+have integer vectors `k j`, and the kernels in the conclusion are those of the real lifts
+`horizLift P (k j)`. The `k j` are linearly independent; since every real lift vanishes on
+`[G, G]`, this gives the README's `r ≤ dim G/[G, G]`. -/
 theorem exists_horizontalCharacters_of_verticalFrequency (s ℓ : ℕ) :
     ∃ C E : ℕ, ∀ {G : Type*} [Group G] [TopologicalSpace G] {d : ℕ}
       (P : MalcevPresentation G d s) (M : ℕ) (δ : ℝ) (t : ℕ) (N : Fin ℓ → ℕ)
@@ -326,11 +364,13 @@ theorem exists_horizontalCharacters_of_verticalFrequency (s ℓ : ℕ) :
         F (u * x : G) = Complex.exp (2 * Real.pi * Complex.I * ξ u) * F x) →
       δ ≤ ‖((box N).card : ℂ)⁻¹ * ∑ n ∈ box N, F (g n : G ⧸ P.lattice)‖ →
       (∃ i, (N i : ℝ) ≤ ((M : ℝ) / δ) ^ (C * d ^ E)) ∨
-        ∃ (r : ℕ) (η : Fin r → G →* Multiplicative UnitAddCircle), 1 ≤ r ∧
-          (∀ j, IsHorizontalCharacter P.lattice (η j) ∧
-            HorizSizeLE P (η j) (((M : ℝ) / δ) ^ (C * d ^ E)) ∧
+        ∃ (r : ℕ) (k : Fin r → Fin d → ℤ) (η : Fin r → G →* Multiplicative UnitAddCircle),
+          1 ≤ r ∧ LinearIndependent ℤ k ∧
+          (∀ j, IsHorizontalCharacter P.lattice (η j) ∧ IsHorizCharOf P (η j) (k j) ∧
+            (‖k j‖ : ℝ) ≤ ((M : ℝ) / δ) ^ (C * d ^ E) ∧
             SmoothNormLE s (η j) g N (((M : ℝ) / δ) ^ (C * d ^ E))) ∧
-          ∀ w : Fin t → G, (∀ i j, η j (w i) = 1) → ξ (leftNormedComm (List.ofFn w)) = 0 := by
+          ∀ w : Fin t → G, (∀ i j, horizLift P (k j) (w i) = 0) →
+            ξ (leftNormedComm (List.ofFn w)) = 0 := by
   sorry
 
 /-- **The quantitative Leibman theorem** with efficient bounds (GT, Theorems 1.16, 2.9 and 8.6;
@@ -360,17 +400,17 @@ end Layer3
 section Layer4
 
 /-- **Factorisation along a central frequency** (LSS, Theorem 5.4 and Corollary 5.5; README 4.1),
-on cubes `[N]^ℓ`. `T` is a connected central subgroup, given by its coordinates; the frequency
-`ξ` is additive on `T`, integral on `T ∩ Γ`, nonzero, and of size at most `M/δ` in the sense of
-LSS, Definition 3.13. The output subgroup `H` is a closed
-subgroup on which `ξ` vanishes on `H ∩ T`. The rationality of `T` and `H` relative to the Mal'cev
-basis (README Convention 7) is part of the README statement and is not prototyped. -/
+on cubes `[N]^ℓ`. `T` is a central subgroup carrying a presentation `PT` that sits `M`-rationally
+in `P` (`IsRationalSubgroup`, so `T` is connected); the frequency `ξ` is additive on `T`, integral
+on `T ∩ Γ`, nonzero, and of size at most `M/δ` in the sense of LSS, Definition 3.13. The output
+subgroup `H` carries a presentation sitting rationally in `P` with efficient bound, `ξ` vanishes
+on `H ∩ T`, and `H ∩ T` is trivial when `T` is one-dimensional. -/
 theorem exists_factorization_of_verticalFrequency (s ℓ : ℕ) :
     ∃ C E : ℕ, ∀ {G : Type*} [Group G] [TopologicalSpace G] {d : ℕ}
-      (P : MalcevPresentation G d s) (M : ℕ) (δ : ℝ) (N : ℕ) (T : Subgroup G)
-      (g : (Fin ℓ → ℤ) → G) (F : G ⧸ P.lattice → ℂ) (ξ : G → ℝ),
+      (P : MalcevPresentation G d s) (M : ℕ) (δ : ℝ) (N : ℕ) (T : Subgroup G) {dT : ℕ}
+      (PT : MalcevPresentation T dT s) (g : (Fin ℓ → ℤ) → G) (F : G ⧸ P.lattice → ℂ) (ξ : G → ℝ),
       2 ≤ M → P.ComplexityLE M → 0 < δ → δ < 1 / 10 →
-      ((M : ℝ) / δ) ^ (C * d ^ E) ≤ N → T ≤ Subgroup.center G →
+      ((M : ℝ) / δ) ^ (C * d ^ E) ≤ N → T ≤ Subgroup.center G → IsRationalSubgroup P PT M →
       IsPolynomialMap (weightedFiltration fun _ : Fin ℓ => 1) P.filtration g →
       (∀ x, ‖F x‖ ≤ M) → (∀ x y : G, ‖F x - F y‖ ≤ M * P.nilDist x y) →
       (∀ u ∈ T, ∀ v ∈ T, ξ (u * v) = ξ u + ξ v) →
@@ -379,8 +419,9 @@ theorem exists_factorization_of_verticalFrequency (s ℓ : ℕ) :
       (∀ u ∈ T, ∀ x : G, F (u * x : G) = Complex.exp (2 * Real.pi * Complex.I * ξ u) * F x) →
       δ ≤ ‖((box fun _ : Fin ℓ => N).card : ℂ)⁻¹ *
         ∑ n ∈ box (fun _ : Fin ℓ => N), F (g n : G ⧸ P.lattice)‖ →
-      ∃ (ε g' γ : (Fin ℓ → ℤ) → G) (H : Subgroup G),
-        g = ε * g' * γ ∧ IsClosed (H : Set G) ∧ (∀ u ∈ T, u ∈ H → ξ u = 0) ∧ (∀ n, g' n ∈ H) ∧
+      ∃ (ε g' γ : (Fin ℓ → ℤ) → G) (H : Subgroup G) (dH : ℕ) (PH : MalcevPresentation H dH s),
+        g = ε * g' * γ ∧ IsRationalSubgroup P PH ⌈((M : ℝ) / δ) ^ (C * d ^ E)⌉₊ ∧
+        (∀ u ∈ T, u ∈ H → ξ u = 0) ∧ (dT = 1 → T ⊓ H = ⊥) ∧ (∀ n, g' n ∈ H) ∧
         IsPolynomialMap (weightedFiltration fun _ : Fin ℓ => 1) P.filtration ε ∧
         IsPolynomialMap (weightedFiltration fun _ : Fin ℓ => 1) P.filtration g' ∧
         IsPolynomialMap (weightedFiltration fun _ : Fin ℓ => 1) P.filtration γ ∧
@@ -389,12 +430,12 @@ theorem exists_factorization_of_verticalFrequency (s ℓ : ℕ) :
         (g 0 = 1 → ε 0 = 1 ∧ g' 0 = 1 ∧ γ 0 = 1) := by
   sorry
 
-/-- **The Green–Tao factorisation theorem** (GT, Theorems 1.19 and 10.2; README 4.3). The
-sub-nilmanifold is a closed subgroup `G'` carrying its own Mal'cev presentation `P'` with lattice
-`Γ ∩ G'` and filtration `G_• ∩ G'`; `g'` is totally `M^(-A)`-equidistributed in `G' ⧸ Γ'` for
-every invariant probability. For `ℓ ≥ 2` the side lengths are assumed at least `C M₀^E`. The
-`M`-rationality of `G'` relative to the Mal'cev basis (README Convention 7) is part of the README
-statement and is not prototyped. -/
+/-- **The Green–Tao factorisation theorem** (GT, Theorems 1.19 and 10.2, and the erratum
+arXiv:1311.6170 for `ℓ ≥ 2`; README 4.3). The sub-nilmanifold is a subgroup `G'` carrying a
+Mal'cev presentation `P'` that sits `M`-rationally in `P` (`IsRationalSubgroup`: lattice `Γ ∩ G'`,
+filtration `G_• ∩ G'`); `g'` is totally `M^(-A)`-equidistributed in `G' ⧸ Γ'` for every invariant
+probability, and `(γ(n)Γ)` is periodic with period at most `M` in each variable. For `ℓ ≥ 2` the
+side lengths are assumed at least `C M₀^E`. -/
 theorem exists_factorization (s ℓ d : ℕ) (A : ℝ) (hA : 0 < A) :
     ∃ C E : ℕ, ∀ {G : Type*} [Group G] [TopologicalSpace G] (P : MalcevPresentation G d s)
       (M₀ : ℕ) (N : Fin ℓ → ℕ) (g : (Fin ℓ → ℤ) → G),
@@ -402,14 +443,14 @@ theorem exists_factorization (s ℓ d : ℕ) (A : ℝ) (hA : 0 < A) :
       IsPolynomialMap (weightedFiltration fun _ : Fin ℓ => 1) P.filtration g →
       ∃ (M : ℕ) (G' : Subgroup G) (d' : ℕ) (P' : MalcevPresentation G' d' s)
         (ε γ : (Fin ℓ → ℤ) → G) (g' : (Fin ℓ → ℤ) → G'),
-        M₀ ≤ M ∧ M ≤ C * M₀ ^ E ∧ IsClosed (G' : Set G) ∧ P'.ComplexityLE M ∧
-        (∀ x : G', x ∈ P'.lattice ↔ (x : G) ∈ P.lattice) ∧
-        (∀ i (x : G'), x ∈ P'.filtration.layer i ↔ (x : G) ∈ P.filtration.layer i) ∧
+        M₀ ≤ M ∧ M ≤ C * M₀ ^ E ∧ IsRationalSubgroup P P' M ∧
         g = ε * (fun n => (g' n : G)) * γ ∧
         IsPolynomialMap (weightedFiltration fun _ : Fin ℓ => 1) P.filtration ε ∧
         IsPolynomialMap (weightedFiltration fun _ : Fin ℓ => 1) P'.filtration g' ∧
         IsPolynomialMap (weightedFiltration fun _ : Fin ℓ => 1) P.filtration γ ∧
         IsSmooth P M N ε ∧ IsRationalSeq P M γ ∧
+        (∃ p : Fin ℓ → ℕ, ∀ i, 1 ≤ p i ∧ p i ≤ M ∧
+          ∀ n, (γ (n + Pi.single i (p i : ℤ)) : G ⧸ P.lattice) = γ n) ∧
         ∀ [MeasurableSpace (G' ⧸ P'.lattice)] [BorelSpace (G' ⧸ P'.lattice)]
           (μ' : Measure (G' ⧸ P'.lattice)),
           IsProbabilityMeasure μ' → SMulInvariantMeasure G' (G' ⧸ P'.lattice) μ' →

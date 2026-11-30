@@ -15,8 +15,9 @@ The headline theorems are the following.
   lower central series. If `|E_{n ∈ [N⃗]} F(g(n)Γ)| ≥ δ`, then either some `N_i` is at most
   `(M/δ)^{C d^E}`, or there are horizontal characters `η₁, …, η_r` (`r ≥ 1`) of size at most
   `(M/δ)^{C d^E}`, each with `η_j ∘ g` of smoothness norm at most `(M/δ)^{C d^E}`, such that
-  `ξ` kills every `t`-fold commutator of elements of `⋂_j ker η_j`. The subgroup `⋂_j ker η_j`
-  is then of step `t − 1` modulo `ker ξ`, so the step drops in one move.
+  `ξ` kills every `t`-fold commutator of elements of `⋂_j ker η_j`, the intersection of the
+  kernels of the real lifts of the `η_j` (Convention 6). The subgroup `⋂_j ker η_j` is then of
+  step `t − 1` modulo `ker ξ`, so the step drops in one move.
 - **Quantitative Leibman theorem (Green–Tao, efficient form).** If `(g(n)Γ)_{n ∈ [N]}` is not
   `δ`-equidistributed, some nontrivial horizontal character `η` of size at most `(M/δ)^{C d^E}`
   has `‖η ∘ g‖_{C^∞[N]} ≤ (M/δ)^{C d^E}`. This makes the ineffective single-scale theorem of
@@ -65,14 +66,17 @@ factorisation theorems.
    It consists of coordinates of the second kind `ψ : G ≃ₜ ℝ^d`, a full `ℕ`-filtration `G_•` of
    degree at most `s` cut out by weights, the lattice `Γ = ψ⁻¹(ℤ^d)`, and the triangular product
    polynomials. Its *complexity* is at most `M` (`ComplexityLE M`, with `M ≥ 2` a natural
-   number). By NilmanifoldsAndNilsequences 2.3–2.6, every rational filtered nilmanifold, and so
-   every nilmanifold with a filtration by rational subgroups, has such a presentation. The metric
+   number). Leng (Definition 2.4) and LSS (Definition 3.5) measure complexity by the heights of
+   the structure constants instead; 2.3 compares the two with efficient bounds. By
+   NilmanifoldsAndNilsequences 2.3–2.6, every rational filtered nilmanifold, and so every
+   nilmanifold with a filtration by rational subgroups, has such a presentation. The metric
    `d_G = malcevDist`, the quotient metric `d_{G/Γ} = nilDist` and
    `‖F‖_Lip = ‖F‖_∞ + Lip(F)` are those of NilmanifoldsAndNilsequences 3.2, 3.3 and its
-   Convention 7. A function on `G/Γ` is a function `F : G ⧸ Γ → ℂ`, and the Lipschitz condition
-   is read through representatives. `μ_{G/Γ}` is the `G`-invariant probability of
-   PolynomialOrbitsAndCubeGroups 2.1. The *step* `t` of `G` is the least `t` with
-   `(⊤ : Subgroup G).lowerCentralSeries t = ⊥`, and
+   Convention 7. A function `F` is *`M`-Lipschitz* when `‖F‖_Lip ≤ M` (Leng, Definition 2.8), so
+   that `M` bounds the sup norm as well as the Lipschitz constant. A function on `G/Γ` is a
+   function `F : G ⧸ Γ → ℂ`, and the Lipschitz condition is read through representatives.
+   `μ_{G/Γ}` is the `G`-invariant probability of PolynomialOrbitsAndCubeGroups 2.1. The *step*
+   `t` of `G` is the least `t` with `(⊤ : Subgroup G).lowerCentralSeries t = ⊥`, and
    `G_(t) = (⊤ : Subgroup G).lowerCentralSeries (t − 1)` (Mathlib's indexing starts at `0`).
    `t ≤ s` because the filtration is full.
 2. **Boxes and averages.** `ℓ ≥ 1` is the number of parameters. A box is
@@ -100,7 +104,10 @@ factorisation theorems.
    trivial on `Γ` (NilmanifoldsAndNilsequences 4.4, PolynomialOrbitsAndCubeGroups Convention 6).
    It is `η(x) = k · ψ(x) mod 1` for a unique `k ∈ ℤ^d`, and its *size* is `|η| = |k|_∞` (GT,
    Definition 2.6; LSS, Definition 3.11). LSS and Leng use real-valued characters with
-   `η(Γ) ⊆ ℤ`. Since `G` is simply connected these lift uniquely, with the same `k`. A
+   `η(Γ) ⊆ ℤ`. Since `G` is simply connected these lift uniquely, with the same `k`: the *real
+   lift* of `η` is the continuous homomorphism `x ↦ k · ψ(x)` from `G` to `ℝ`. Throughout,
+   `ker η` means the kernel of the real lift, a closed connected subgroup. The kernel of `η`
+   itself contains `Γ` and is never meant. A
    `T`-vertical frequency, for a rational connected subgroup `T` of the centre, is a continuous
    homomorphism `ξ : T → ℝ` with `ξ(T ∩ Γ) ⊆ ℤ`, and `F` has it when `F(ux) = e(ξ(u)) F(x)` for
    `u ∈ T` (LSS, Definition 2.15). Its size `|ξ|` is LSS's height (Definition 3.13). For
@@ -182,12 +189,15 @@ multiparameter case fibres over the last variable and uses extrapolation (0.1).
 
 ### 0.3 Fourier approximation on tori with explicit dimension
 
-Prove (Leng, Lemma A.5): there is an absolute `C ≥ 1` such that for every `L`-Lipschitz
-`f : T^m → ℂ` and `0 < δ < 1/4` there are coefficients `a_k`, `k ∈ ℤ^m`,
-`|k| ≤ (Cδ)^{−2m−1}`, with `Σ_k |a_k| ≤ (δ/(CL))^{−3m²}` and
-`|f(x) − Σ_k a_k e(k · x)| ≤ 3 L m δ` for every `x` (*exists_trigPoly_approx*). *Route:*
-convolve with the self-convolution of a product bump of width `δ`; Lipschitz gives the
-approximation, and decay of the bump's Fourier coefficients gives the truncation.
+Prove (Leng, Lemma A.5, in the form its proof gives): there is an absolute `C ≥ 1` such that for
+every `L`-Lipschitz `f : T^m → ℂ` (`‖f‖_Lip ≤ L`, Convention 1) and `0 < δ < 1/4` there are
+coefficients `a_k`, `k ∈ ℤ^m`, `|k| ≤ (C/δ)^{3m}`, with `Σ_k |a_k| ≤ L (C/δ)^{3m²}` and
+`|f(x) − Σ_k a_k e(k · x)| ≤ 3 L m δ` for every `x` (*exists_trigPoly_approx*). Leng prints the
+bounds `(Cδ)^{−2m−1}` and `(δ/(CL))^{−3m²}`. The second is not homogeneous in `L` and fails for
+small `L`: for `f = c e(x)` the sum is about `|c|`. The proof normalises `‖f‖_Lip ≤ 1`, truncates
+at `(C/δ)^{3m}` and multiplies by `L` at the end, which gives the bounds above. *Route:* convolve
+with the self-convolution of a product bump of width `δ`; Lipschitz gives the approximation, and
+decay of the bump's Fourier coefficients gives the truncation.
 
 *Needs:* Mathlib `UnitAddTorus.mFourier`, `fourierCoeff`, `MeasureTheory.convolution`.
 
@@ -196,7 +206,7 @@ approximation, and decay of the bump's Fourier coefficients gives the truncation
 Let `p = (p₁, …, p_m) : ℤ^ℓ → T^m` be polynomial of degree at most `s` in each variable and
 `F : T^m → ℂ` Lipschitz. Prove (GT, Proposition 3.1 for linear `p` and Proposition 4.3 for
 `m = 1`, in multiparameter and torus-valued form): if
-`|E_{n ∈ [N⃗]} F(p(n)) − ∫ F| ≥ δ ‖F‖_Lip`, then either `min_i N_i ≤ (1/δ)^{C m^E}` or some
+`|E_{n ∈ [N⃗]} F(p(n)) − ∫ F| > δ ‖F‖_Lip`, then either `min_i N_i ≤ (1/δ)^{C m^E}` or some
 `k ∈ ℤ^m` with `0 < |k| ≤ (1/δ)^{C m^E}` has `‖k · p‖_{C^∞[N⃗]} ≤ (1/δ)^{C m^E}`
 (`exists_frequency_of_not_equidistributed_torus`). For `ℓ = 1` the first alternative is absorbed
 into the second, since `‖p_1‖_{C^∞[N]} ≤ N^s/2`.
@@ -230,12 +240,14 @@ a box of sides comparable to `δ² N_i`, then counting as in ProbabilisticAndMet
 
 ### 1.1 Progressions in lattice points of convex bodies
 
+Use **Ruzsa covering for bodies** (Leng, Lemma 3.3, which cites Tao–Vu for it): for bounded
+measurable `A, B ⊆ ℝ^m` of positive measure, `B` is covered by at most
+`min(vol(A + B), vol(A − B))/vol(A)` translates of `A − A`. This is the Ruzsa covering lemma for
+measures of AlmostPeriodicityAndBohrSets 3.1 on `ℝ^m` with Lebesgue measure: apply it to the pair
+`(B, A)` for the first bound and to `(−B, A)` for the second, using `−(A − A) = A − A`.
+
 Prove:
 
-- **Ruzsa covering for bodies** (Leng, Lemma 3.3, which cites Tao–Vu for it): for bounded
-  measurable `A, B ⊆ ℝ^m` of positive measure, `B` is covered by at most
-  `min(vol(A + B), vol(A − B))/vol(A)` translates of `A − A`. *Route:* a maximal family of
-  disjoint translates `b + A`, `b ∈ B`, as in Mathlib's finite `Finset.ruzsa_covering_add`.
 - **Progressions in `B ∩ Λ`** (Leng, Proposition 3.1, which cites Tao–Vu for it): for a
   symmetric convex body `B` and a lattice `Λ ⊆ ℝ^m`, there are linearly independent
   `v₁, …, v_{m′} ∈ Λ` and lengths `L_i` such that the proper progression
@@ -248,7 +260,8 @@ Prove:
 *Needs:* Tau Ceti `ZLattice.successiveMin`,
 `ZLattice.exists_linearIndependent_gauge_eq_successiveMin`,
 `ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume`; SuccessiveMinima Layer 2
-(the lower inequality); Mathlib `Finset.ruzsa_covering_add`, `ConvexBody`.
+(the lower inequality); AlmostPeriodicityAndBohrSets 3.1 (Ruzsa covering for measures); Mathlib
+`ConvexBody`.
 
 ### 1.2 The refined bracket polynomial lemma
 
@@ -351,6 +364,15 @@ Prove:
 
 Prove, with efficient bounds in the rationality:
 
+- **complexity comparison**: the structure constants `c_{ij}^l` of the Mal'cev basis of a
+  presentation of complexity at most `M` are, up to sign, the antisymmetrised bilinear
+  coefficients of the product polynomials, `[x_i y_j] P_l − [x_j y_i] P_l`, where `[x_i y_j] P_l`
+  is the coefficient of `x_i y_j` in `P_l(x, y)`. So they have height at most `2M²`. Conversely,
+  structure constants of height at most `Q` give product polynomials with coefficients of height
+  at most `Q^{C d^E}` (Leng, Lemma B.1, with the Baker–Campbell–Hausdorff formula). So every
+  efficient bound of Leng and LSS transfers to `ComplexityLE`, and NilmanifoldsAndNilsequences
+  2.4, which compares the two with constants depending on `d`, is needed here only in this
+  efficient form;
 - the kernel `⋂_j ker η_j` of horizontal characters of size at most `L`, and the kernel of a
   `T`-vertical frequency of size at most `L` on a `Q`-rational central `T`, are
   `(MLQ)^{C d^E}`-rational (NilpotentLieHeightsAndFiltrations 1.2, annihilators);
@@ -369,8 +391,11 @@ Prove:
 - **basepoint** (Leng, Lemma 2.1): every nilsequence `F(g(n)Γ)` equals `F̃(g̃(n)Γ)` with
   `g̃(0) = 1`, `|ψ(g̃(e_i))| ≤ 1/2`, `‖F̃‖_Lip ≤ M^{C d^E} ‖F‖_Lip`. Moreover `η ∘ g` and `η ∘ g̃`
   have equal smoothness norms for every horizontal character `η`, and vertical frequencies are
-  kept. *Route:* `g̃(n) = {g(0)}⁻¹ g(n) [g(0)]⁻¹ ∏_i [g(e_i)]^{−n_i}` with the fundamental domain
-  of NilmanifoldsAndNilsequences 2.4 (Lemma A.14 there) and 4.2.
+  kept. *Route:* with the fundamental domain of NilmanifoldsAndNilsequences 2.4 (Lemma A.14
+  there) and 4.2, put `g₁(n) = {g(0)}⁻¹ g(n) [g(0)]⁻¹` and
+  `g̃(n) = g₁(n) ∏_i [g₁(e_i)]^{−n_i}`, so that `g̃(e_i) = {g₁(e_i)}` (Leng's proof of Lemma 2.1).
+  The integer parts are those of the normalised `g₁`. With those of `g`, the circle sequence
+  `g(n) = 0.7 + 0.9n` would give `g̃(n) = −1.1n` and not `−0.1n`.
 - **one-dimensional vertical torus** (Leng, Lemma 2.2): for a nonzero `G_(t)`-frequency `ξ` of
   size at most `L`, the nilsequence descends to `G/ker ξ`. This quotient has one-dimensional
   `G_(t)`-image, complexity at most `(ML)^{C d^E}`, the same horizontal torus when `t ≥ 2`, and
@@ -453,9 +478,12 @@ Lemma 7.4):
 `exists_horizontalCharacters_of_verticalFrequency`). Let `G` have step `t ≥ 1`, and let
 `F : G/Γ → ℂ` be `M`-Lipschitz with a nonzero `G_(t)`-vertical frequency `ξ`, `|ξ| ≤ M/δ`
 (`0 < δ < 1/10`). Let `g ∈ poly(ℤ^ℓ, G_•)` satisfy `|E_{n ∈ [N⃗]} F(g(n)Γ)| ≥ δ`. Then either
-`min_i N_i ≤ (M/δ)^{C d^E}`, or there are `1 ≤ r ≤ dim G/[G, G]` and horizontal characters
-`η₁, …, η_r` of size at most `(M/δ)^{C d^E}` with `‖η_j ∘ g‖_{C^∞[N⃗]} ≤ (M/δ)^{C d^E}`, such that
-`ξ([[[w₁, w₂], w₃], …, w_t]) = 0` for all `w₁, …, w_t ∈ ⋂_j ker η_j`. LSS states the conclusion
+`min_i N_i ≤ (M/δ)^{C d^E}`, or there are `1 ≤ r ≤ dim G/[G, G]` and linearly independent
+horizontal characters `η₁, …, η_r` of size at most `(M/δ)^{C d^E}` with
+`‖η_j ∘ g‖_{C^∞[N⃗]} ≤ (M/δ)^{C d^E}`, such that `ξ([[[w₁, w₂], w₃], …, w_t]) = 0` for all
+`w₁, …, w_t ∈ ⋂_j ker η_j`, the common kernel of the real lifts `x ↦ k_j · ψ(x)` (Convention 6).
+Dependent characters can be discarded without changing that kernel, and independence gives
+`r ≤ dim G/[G, G]`, since every real lift vanishes on `[G, G]`. LSS states the conclusion
 with `0 ≤ r` and absorbs the case in which `G` has step less than its nominal step (LSS,
 Remark after Theorem 5.2).
 
@@ -491,16 +519,17 @@ Each induction step composes boundedly many efficient bounds (Convention 4).
 
 ### 3.2 The quantitative Leibman theorem
 
-**Theorem** (GT, Theorems 1.16, 2.9 and 8.6, with efficient bounds;
-`exists_horizontalCharacter_of_not_equidistributed`). If `(g(n)Γ)_{n ∈ [N⃗]}` is not
-`δ`-equidistributed, then either `min_i N_i ≤ (M/δ)^{C d^E}`, or some nontrivial horizontal
-character `η` with `|η| ≤ (M/δ)^{C d^E}` has `‖η ∘ g‖_{C^∞[N⃗]} ≤ (M/δ)^{C d^E}`. For `ℓ = 1` the
-first alternative is absorbed into the second.
+**Theorem** (GT, Theorems 1.16, 2.9 and 8.6, with efficient bounds, and the erratum [GT-E] for
+the multiparameter case; `exists_horizontalCharacter_of_not_equidistributed`). If
+`(g(n)Γ)_{n ∈ [N⃗]}` is not `δ`-equidistributed, then either `min_i N_i ≤ (M/δ)^{C d^E}`, or
+some nontrivial horizontal character `η` with `|η| ≤ (M/δ)^{C d^E}` has
+`‖η ∘ g‖_{C^∞[N⃗]} ≤ (M/δ)^{C d^E}`. For `ℓ = 1` the first alternative is absorbed into the
+second.
 
 *Route:* induction on the step. Expand along the central rational `G_(t)` (2.3, 2.4) and
 pigeonhole one frequency `ξ`. If `ξ = 0`, the piece descends to `G/G_(t)`, of step `t − 1` and
 the same horizontal torus when `t ≥ 2` (2.4), and the induction hypothesis applies. If `ξ ≠ 0`,
-its integral vanishes and 3.1 gives `r ≥ 1` characters, of which `η₁` is nontrivial. When
+its integral vanishes and 3.1 gives `r ≥ 1` characters, one of which is nontrivial. When
 `t = 1` the piece with `ξ = 0` is constant and has no discrepancy. For `ℓ = 1` and
 `N ≤ (M/δ)^{C d^E}`, the first Mal'cev coordinate gives a horizontal character of size `1`
 (NilmanifoldsAndNilsequences 4.4), whose smoothness norm is at most `N^s/2`. If `d = 0` every
@@ -558,26 +587,28 @@ is moved into `g′`.
 
 ### 4.2 Poorly distributed sequences factor
 
-**Theorem** (GT, Proposition 9.2, efficient form;
-*exists_factorization_of_not_totallyEquidistributed*).
-If `(g(n)Γ)_{n ∈ [N⃗]}` is not totally `δ`-equidistributed and `min_i N_i ≥ (M/δ)^{C d^E}`, then
+**Theorem** (GT, Proposition 9.2, efficient form, with [GT-E] for `ℓ ≥ 2`;
+*exists_factorization_of_not_totallyEquidistributed*). If `(g(n)Γ)_{n ∈ [N⃗]}` is not totally
+`δ`-equidistributed, and `min_i N_i ≥ (M/δ)^{C d^E}` when `ℓ ≥ 2`, then
 `g = ε g′ γ` with `ε` `((M/δ)^{C d^E}, N⃗)`-smooth, `γ` `(M/δ)^{C d^E}`-rational, and `g′`
 taking values in a proper connected `(M/δ)^{C d^E}`-rational subgroup.
 
 *Route:* a product of progressions `P_i ⊆ [N_i]` of length `≥ δN_i` on which equidistribution
 fails is the image of a box under `n ↦ a + b n`, and the reparametrised sequence is polynomial
-(NilmanifoldsAndNilsequences 0.3). 3.2 gives a character with small smoothness norm on the small
-box, extrapolation (0.1) brings it back to `[N⃗]`, and 2.5 (lemma I) gives the factorisation. The
+(NilmanifoldsAndNilsequences 0.3). Its sides are at least `δ min_i N_i`, so for `ℓ ≥ 2` the
+lower bound on the `N_i` excludes the first alternative of 3.2, and for `ℓ = 1` that alternative
+is absorbed (3.2). 3.2 gives a character with small smoothness norm on the small box,
+extrapolation (0.1) brings it back to `[N⃗]`, and 2.5 (lemma I) gives the factorisation. The
 basepoint reduction of 2.4 removes `g(0)`.
 
 *Needs:* 3.2, 2.4, 2.5, 0.1.
 
 ### 4.3 The factorisation theorem
 
-**Theorem** (GT, Theorems 1.19 and 10.2; `exists_factorization`). Let `A > 0`, let the
-presentation have complexity at most `M₀`, and let `C` and `E` be the constants below, which
-depend on `A`, `d`, `s` and `ℓ`. Assume `min_i N_i ≥ C M₀^E` when `ℓ ≥ 2`. Then there are `M`
-with `M₀ ≤ M ≤ C M₀^E`, an `M`-rational subgroup `G′ ≤ G` with a Mal'cev
+**Theorem** (GT, Theorems 1.19 and 10.2, with [GT-E] for `ℓ ≥ 2`; `exists_factorization`). Let
+`A > 0`, let the presentation have complexity at most `M₀`, and let `C` and `E` be the constants
+below, which depend on `A`, `d`, `s` and `ℓ`. Assume `min_i N_i ≥ C M₀^E` when `ℓ ≥ 2`. Then
+there are `M` with `M₀ ≤ M ≤ C M₀^E`, an `M`-rational subgroup `G′ ≤ G` with a Mal'cev
 presentation of complexity at most `M` whose lattice is `Γ ∩ G′`, and a factorisation
 `g = ε g′ γ` in `poly(ℤ^ℓ, G_•)` with:
 
@@ -592,8 +623,9 @@ replaces `G` by a proper rational subgroup (with the Mal'cev presentation of
 NilmanifoldsAndNilsequences 2.2), so there are at most `d` steps. Products of smooth sequences
 are smooth (2.2), and rational factors are moved across with rational conjugates (2.3). The
 dimension-dependent number of steps is why the bound here is polynomial and not efficient. The
-lower bound on the `N_i` for `ℓ ≥ 2` feeds the first alternative of 3.2 at every step. GT's
-Theorem 10.2 has no such hypothesis, and for `ℓ = 1` none is needed.
+lower bound on the `N_i` for `ℓ ≥ 2` gives the hypothesis of 4.2 at every step. GT's printed
+Theorem 10.2 has no such hypothesis. The note at GT's Theorem 8.6 and the erratum [GT-E] exclude
+small `N_i` in the multiparameter results of GT §§8–10. For `ℓ = 1` none is needed.
 
 *Needs:* 4.2, 2.2, 2.3; NilmanifoldsAndNilsequences 2.2, 4.3.
 
@@ -659,10 +691,11 @@ This roadmap owns:
   change, multiparameter Vinogradov-type lemmas, the many-shifts lemma, efficient Fourier
   approximation on tori, and the Weyl theorem for Lipschitz functions on tori at a single scale;
 - the counting form of van der Corput on boxes;
-- Ruzsa covering for bodies in `ℝ^m`, large progressions in lattice points of convex bodies, and
-  the refined bracket polynomial lemmas;
+- large progressions in lattice points of convex bodies, and the refined bracket polynomial
+  lemmas;
 - `δ`-equidistribution and total `δ`-equidistribution at a scale, smooth and rational sequences,
-  rational subgroups produced by characters and rational conjugates, the normalisations of 2.4
+  the efficient comparison of complexity with structure-constant heights, rational subgroups
+  produced by characters and rational conjugates, the normalisations of 2.4
   (including the efficient vertical expansion along rational central subgroups), factorisations
   from horizontal and level characters, and the complexity bounds of Leibman squares and their
   derivative sequences;
@@ -695,8 +728,9 @@ It does not own:
   nilcharacters (owned by NilmanifoldsAndNilsequences 5.4; LSS, Lemma B.4), and every
   construction used only in the inverse theorem. LSS, Lemma B.3 (partitions of unity) is
   NilmanifoldsAndNilsequences 3.4.
-- **AlmostPeriodicityAndBohrSets:** Bohr sets and coset progressions in abelian groups. 1.1 here
-  concerns lattice points of convex bodies in `ℝ^m` and is not stated for Bohr sets.
+- **AlmostPeriodicityAndBohrSets:** Bohr sets and coset progressions in abelian groups, and the
+  Ruzsa covering lemma for measures (its 3.1), which 1.1 here uses on `ℝ^m`. 1.1 concerns
+  lattice points of convex bodies in `ℝ^m` and is not stated for Bohr sets.
 
 Outside this roadmap: equidistribution on homogeneous spaces of non-nilpotent groups,
 quantitative Ratner theory beyond nilmanifolds, and Möbius orthogonality to nilsequences.
@@ -707,7 +741,7 @@ quantitative Ratner theory beyond nilmanifolds, and Möbius orthogonality to nil
 
 At the pinned Mathlib: `Ring.choose`, `UnitAddCircle` and its norm, `UnitAddTorus`,
 `UnitAddTorus.mFourier`, `fourierCoeff`, `MeasureTheory.convolution`, `ConvexBody`,
-`Finset.ruzsa_covering_add`, `Subgroup.lowerCentralSeries`, `commutatorElement`, `QuotientGroup`,
+`Subgroup.lowerCentralSeries`, `commutatorElement`, `QuotientGroup`,
 `MeasureTheory.integral`, `Fintype.piFinset`.
 
 ### From Tau Ceti
@@ -752,6 +786,10 @@ Names of its `Suggested.lean`, §2.5a: `circlePolynomial`, `weyl_sum_lag_count`,
 Sections 1.1–1.3 (Cramer bounds, kernels, annihilators, quotients), 2.3 (generated subalgebras,
 quotients), 4.2–4.3 (degree–rank and multidegree filtrations).
 
+### From TauCetiRoadmap.AlmostPeriodicityAndBohrSets
+
+Section 3.1: the Ruzsa covering lemma for measures, in 1.1.
+
 ### From TauCetiRoadmap.SuccessiveMinima
 
 Layer 2: the lower inequality of Minkowski's second theorem, in 1.1.
@@ -779,12 +817,15 @@ prescriptive.
   Ann. of Math. 175 (2012) 465–540, arXiv:0709.3562 (v6): Definitions 1.2, 1.17, 1.18, 2.5–2.7,
   3.6, 8.1, 8.2, 8.5, 9.1; Theorems 1.16, 1.19, 2.9, 8.6, 10.2; Corollary 1.20; Propositions 3.1,
   4.3, 5.1, 7.2, 9.2; Lemmas 2.8, 3.7, 4.5, 7.4, 7.5, 7.6, 8.3, 8.4, 10.1, A.13.
+- [GT-E] B. Green and T. Tao, *On the quantitative distribution of polynomial nilsequences —
+  erratum*, arXiv:1311.6170: the multiparameter corrections to GT §§8–10, used in 3.2, 4.2 and
+  4.3.
 - [Leng] J. Leng, *Efficient equidistribution of nilsequences*, arXiv:2312.10772 (v5):
   Theorem 4 (cited by LSS as Theorem 3 of an earlier version), Proposition 1.1, Definitions 2.2,
-  2.6, Lemmas 2.1, 2.2, 3.1, 3.2, 3.3, 4.1, 4.2, Corollary 3.1, Proposition 3.1, Lemmas A.1–A.6,
-  A.10–A.12, §§3–4.
+  2.4, 2.6, 2.8, Lemmas 2.1, 2.2, 3.1, 3.2, 3.3, 4.1, 4.2, Corollary 3.1, Proposition 3.1, Lemmas
+  A.1–A.6, A.10–A.12, B.1, §§3–4.
 - [LSS] J. Leng, A. Sah and M. Sawhney, *Quasipolynomial bounds on the inverse theorem for the
-  Gowers U^{s+1}[N]-norm*, arXiv:2402.17994: Definitions 2.11, 2.15, 3.5, 3.6, 3.8, 3.11–3.13,
+  Gowers `U^{s+1}[N]`-norm*, arXiv:2402.17994: Definitions 2.11, 2.15, 3.5, 3.6, 3.8, 3.11–3.13,
   3.15, 3.16; Fact 3.7, Fact 3.9, Lemma 3.10; Theorem 5.2, Remark 5.3, Theorem 5.4,
   Corollary 5.5; Lemmas B.1–B.5; §2.5.
 - T. Tao and V. Vu, *Additive combinatorics*, Cambridge Studies in Advanced Mathematics 105,
