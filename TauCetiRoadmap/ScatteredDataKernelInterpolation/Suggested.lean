@@ -32,9 +32,10 @@ with `totalDegree`. The native space of a positive semidefinite real kernel `K`,
 
 Two definitions are verbatim local copies of `KernelsAndSpectralMethods` §8.2 (`gaussianKernel`,
 `imqKernel`). The Fourier transform of a radial function, `𝓕(φ ∘ ‖·‖)(ξ) = radialFourier d φ ‖ξ‖`
-for `ξ ≠ 0`, is consumed from the open roadmap SpecialFunctionsMotionGroupsBessel (PR #2933) §5.3
-and is not restated here. `isCondPosSemidef_zero_iff` and `wendland_zero` are proved sanity
-checks.
+for `ξ ≠ 0`, is consumed from SpecialFunctionsMotionGroupsBessel §5.3 and is not restated here.
+The semidefinite forms of Askey's and Schoenberg's theorems are consumed from the open roadmap
+SecondOrderRandomFields §§3.1, 3.3, 3.4, which owns them; 1.3 and 1.4 state the strict forms.
+`isCondPosSemidef_zero_iff` and `wendland_zero` are proved sanity checks.
 -/
 
 @[expose] public section
@@ -168,7 +169,7 @@ end Examples
 /-- **1.3** The `d`-dimensional radial Fourier transform of a profile (Wendland's `F_d`), in
 Mathlib's `2π` normalization: `2π r^{-(d-2)/2} ∫₀^∞ φ(t) t^{d/2} J_{(d-2)/2}(2π r t) dt`. For
 `d ≥ 1`, `ξ ≠ 0` and `φ ∘ ‖·‖` integrable on `ℝᵈ` it is `𝓕(φ ∘ ‖·‖)(ξ)` at `r = ‖ξ‖`: that is
-the theorem fourier_radial of SpecialFunctionsMotionGroupsBessel (PR #2933) §5.3, consumed. -/
+the theorem fourier_radial of SpecialFunctionsMotionGroupsBessel §5.3, consumed. -/
 def radialFourier (d : ℕ) (φ : ℝ → ℝ) (r : ℝ) : ℂ :=
   2 * Real.pi * (r : ℂ) ^ (-(((d : ℂ) - 2) / 2)) *
     ∫ t in Ioi (0 : ℝ), (φ t : ℂ) * (t : ℂ) ^ ((d : ℂ) / 2) *
@@ -179,7 +180,8 @@ def truncatedPower (ℓ : ℕ) (r : ℝ) : ℝ :=
   max (1 - r) 0 ^ ℓ
 
 /-- **1.3** (Wendland, Theorem 6.20; Askey) The truncated power `(1 - ‖x‖)₊^ℓ` is strictly
-positive definite on `ℝᵈ` for `ℓ ≥ ⌊d/2⌋ + 1`. -/
+positive definite on `ℝᵈ` for `ℓ ≥ ⌊d/2⌋ + 1`; the semidefinite part is SecondOrderRandomFields
+§3.4, consumed. -/
 theorem posDef_truncatedPower {d ℓ : ℕ} (hℓ : d / 2 + 1 ≤ ℓ) :
     Matrix.PosDef (fun x y : EuclideanSpace ℝ (Fin d) ↦ truncatedPower ℓ ‖x - y‖) :=
   sorry
