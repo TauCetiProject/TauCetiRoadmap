@@ -8,8 +8,9 @@ and in a dual system the solvability condition is orthogonality to the solutions
 homogeneous equation (the Fredholm alternative). This roadmap builds that theory for integral
 operators and then the numerical methods that rest on it. Projection methods (collocation,
 Galerkin) converge when the projected operators approach the operator in norm. The Nyström method
-replaces the integral by a quadrature rule; its operators never converge in norm, and its analysis
-goes through collectively compact families, for which pointwise convergence suffices. Volterra
+replaces the integral by a quadrature rule; for a measure without atoms and a nonzero operator its
+operators do not converge in norm, and its analysis goes through collectively compact families,
+for which pointwise convergence suffices. Volterra
 equations, smooth or weakly singular, are uniquely solvable through the resolvent kernel, and
 their piecewise polynomial collocation solutions converge with order m, superconverge at the mesh
 points when the collocation parameters satisfy orthogonality conditions, and recover the full
@@ -84,22 +85,26 @@ the same standing, stated in prose. Each subsection ends with a *Needs:* line na
 Tau Ceti proves that I − K is Fredholm of index zero for compact K on a Banach space, with
 finite-dimensional nullspace and cokernel (the first and second Riesz theorems, Kress Theorems 3.1
 and 3.2, p. 34), the stabilisation of the chains N((I − K)ⁿ) and (I − K)ⁿX (the third Riesz
-theorem, Kress Theorem 3.3, p. 35), and, in its module on the spectrum of compact operators, that
-on a Banach space only finitely many spectral values have modulus at least ε > 0 and the spectrum
-is countable (Kress Theorem 3.9, p. 40). Mathlib proves that a nonzero scalar is either an
-eigenvalue of a compact operator or in its resolvent set, on any normed space, so that
-injectivity of μ − K implies a bounded inverse (Kress Theorem 3.4, p. 38). This subsection adds
-the two facts about the point 0.
+theorem, Kress Theorem 3.3, p. 35). Mathlib proves that a nonzero scalar is either an eigenvalue
+of a compact operator or in its resolvent set, on Banach spaces, so that injectivity of μ − K
+implies a bounded inverse (Kress Theorem 3.4, p. 38).
+[BanachAlgebras](../BanachAlgebras/README.md) §8.1 owns the rest of the spectral picture on a
+complete normed space over an RCLike field: finitely many eigenvalues of modulus at least ε > 0,
+a countable nonzero spectrum, and 0 in the spectrum in infinite dimension (Kress Theorem 3.9,
+p. 40). This subsection states the point 0 from the operator side: the target is that a compact
+operator is not bounded below, and the spectral form is a proved Check with no completeness
+assumption.
 
 - **No bounded inverse** (`not_exists_norm_le_mul_norm_of_isCompactOperator`). A compact operator
   from an infinite-dimensional normed space is not bounded below: there is no C with
   ‖x‖ ≤ C‖Ax‖ for all x (Kress Theorem 2.26, p. 28). Route: a lower bound makes A antilipschitz,
   so the unit ball is totally bounded, and a normed space with a totally bounded neighbourhood of
   0 is finite dimensional (`FiniteDimensional.of_totallyBounded_nhds_zero`).
-- **Zero is a spectral value** (`IsCompactOperator.zero_mem_spectrum`, proved in `Suggested.lean`)
-  of a compact operator on an infinite-dimensional normed space (Kress Theorem 3.9, p. 40). Route:
-  if A were a unit, the identity A⁻¹A would be compact, and
-  `isCompactOperator_id_iff_finiteDimensional` gives finite dimension.
+- **Zero is a spectral value** (`IsCompactOperator.zero_mem_spectrum`, a proved Check) of a
+  compact operator on an infinite-dimensional normed space, complete or not (Kress Theorem 3.9,
+  p. 40). It differs from the statement of BanachAlgebras §8.1 only in assuming no
+  completeness, and it is not owned here. Proof: if A were a unit, the identity A⁻¹A would be
+  compact, and `isCompactOperator_id_iff_finiteDimensional` gives finite dimension.
 
 **Checks.**
 - On ℓ²(ℕ) the diagonal operator with entries 1/(n + 1) is compact and injective; its spectrum is
@@ -172,18 +177,23 @@ adjoint for the pairing (Kress Definitions 4.1 and 4.2, p. 45, and 4.5, p. 46).
   a single operator).
 
 Route: Kress's proofs. The range of I − A is closed of finite codimension and I − A has index zero
-(`TauCeti.isFredholm_one_sub`, `ContinuousLinearMap.index_one_sub_eq_zero`). Choose bases of the
-two nullspaces biorthogonal for the pairing, which exists by nondegeneracy; if the dimensions
-differed, adding the finite-rank operator built from these bases to A would give a compact
-operator for which I − A′ is injective but not surjective, contradicting index zero. The range
-characterization follows by the same finite-rank modification. The pairing need not be
-continuous. Kress states these theorems for normed spaces; Beyond records that generality.
+(`TauCeti.isFredholm_one_sub`, `ContinuousLinearMap.index_one_sub_eq_zero`). Choose a basis
+φ₁, …, φₘ of N(I − A) and a basis ψ₁, …, ψₙ of N(I − B). By nondegeneracy there are a₁, …, aₘ in
+Y (not in N(I − B)) with P(φᵢ, aₖ) = δᵢₖ and b₁, …, bₙ in X with P(bᵢ, ψₖ) = δᵢₖ (Kress
+Lemma 4.14, p. 52); the two nullspaces themselves can be orthogonal to each other. If the
+dimensions differed, adding the finite-rank operator built from the aᵢ and bᵢ to A would give a
+compact operator for which I − A′ is injective but not surjective, contradicting index zero.
+The range characterization follows by the same finite-rank modification. The pairing need not
+be continuous. Kress states these theorems for normed spaces; Beyond records that generality.
 
 **Checks.**
 - On 𝕜ⁿ with the dot-product pairing, B is the transpose of A, and the first theorem is the
   equality of the ranks of I − A and its transpose.
 - Nondegeneracy is needed: with the zero pairing every operator is adjoint to every other, and A = 0
   on 𝕜 and B = 1 on 𝕜 have nullspaces of dimensions 0 and 1.
+- On 𝕜² with the dot product and I − A with rows (0, 1), (0, 0), the nullspaces N(I − A) = span e₁
+  and N(I − B) = span e₂ are orthogonal for the pairing, so the dual elements of the route lie
+  outside them: a₁ = e₁ and b₁ = e₂. Both nullspaces have dimension 1.
 
 *Needs:* Tau Ceti `TauCeti.isFredholm_one_sub`, `ContinuousLinearMap.index_one_sub_eq_zero`;
 Mathlib `LinearMap.Nondegenerate`.
@@ -265,8 +275,10 @@ ball under the operators of the family has compact closure (Kress Definition 10.
   S = Aₙ.
 
 **Checks.**
-- In 𝕜 with A = a, S = s, the bound equals (1 − a + s)/((1 − s)(1 + s − a)) = 1/(1 − s), the exact
-  value, whenever 1 + s − a > 0; at a = 1/2, s = 3/5 one gets q = 0.12 and the bound 2.5.
+- In ℝ with A = a, S = s, the bound is (|1 − a| + |s|)/(|1 − a| − |s − a||s|). When a < 1 and
+  max(a, 0) ≤ s < 1 it equals (1 − a + s)/((1 − s)(1 + s − a)) = 1/(1 − s), the exact value; at
+  a = 1/2, s = 3/5 one gets q = 0.12 and the bound 2.5. Outside that range it is only an upper
+  bound: at a = 0, s = −1/2 one gets q = 1/4, the bound 2 and the exact value 2/3.
 - Pointwise convergence alone is not enough: the sequence of the Check in §3.1 with A = 0 gives
   invertible I − Aₙ for no n, since 1 is an eigenvalue of each Aₙ.
 
@@ -281,8 +293,7 @@ ball under the operators of the family has compact closure (Kress Definition 10.
 - **Compact operators and pointwise projections.** On a Banach space, if Pₙx → x for every x and
   K is compact, then ‖K − PₙK‖ → 0 (Atkinson Lemma 3.1.2, p. 57; Atkinson–Han Lemma 12.1.4,
   p. 481). This is the uniformity headline of §3.1 for the one-element family {K}, with Lₙ = Pₙ
-  and L = I; Tau Ceti also proves it for bounded families of operators converging pointwise to 0
-  (its module on strong convergence and compact operators).
+  and L = I.
 
 *Needs:* §3.1.
 
@@ -313,6 +324,8 @@ ball under the operators of the family has compact closure (Kress Definition 10.
 *Needs:* §4.1; Tau Ceti `NormedRing.norm_inverse_add_le`; Mathlib `Units.add`.
 
 ### 4.3 Collocation with linear splines
+
+Throughout, a < b. With a = b and no cell the predicate below holds for every operator.
 
 **Piecewise linear interpolation** (`IsPiecewiseLinearInterpolation`): on a mesh of [a, b], Pφ
 agrees with φ at the nodes and is affine on every cell.
@@ -517,11 +530,11 @@ targets of the layers.
 Inputs:
 - Tau Ceti's compact-perturbation theory and Neumann bound, and Mathlib's eigenvalue alternative
   for compact operators.
-- The convergence criterion for quadrature rules of the QuadratureRulesAndPeanoKernels roadmap
-  (§4.1).
+- The convergence criterion for quadrature rules of
+  [QuadratureRulesAndPeanoKernels](../QuadratureRulesAndPeanoKernels/README.md) (§4.1).
 
 Owned here:
-- the point 0 in the spectrum of a compact operator on a normed space (§1.1);
+- that a compact operator on an infinite-dimensional normed space is not bounded below (§1.1);
 - integral operators on `C(G, 𝕜)` against a finite measure, their norm and compactness for
   continuous and weakly singular kernels;
 - the Fredholm theorems in dual systems of Banach spaces and their form for continuous kernels;
@@ -534,9 +547,12 @@ Owned here:
   graded meshes.
 
 Not owned:
-- the Fredholm property and index zero of I − K, the Riesz chains, the finiteness of the spectrum
-  away from 0 and its countability on Banach spaces, and the eigenvalue alternative (Tau Ceti and
-  Mathlib);
+- the Fredholm property and index zero of I − K, the Riesz chains, and the eigenvalue
+  alternative (Tau Ceti and Mathlib);
+- the finiteness of the spectrum away from 0, its countability and the point 0 in the spectrum
+  in infinite dimension, on complete normed spaces over RCLike fields
+  ([BanachAlgebras](../BanachAlgebras/README.md) §8.1); §1.1 proves the last of these without
+  completeness only as a Check;
 - integral operators on L² with square-integrable kernels and their Hilbert–Schmidt norm
   ([AutomorphicSpectralTheory](../AutomorphicSpectralTheory/README.md) §0.8), and the
   Hilbert–Schmidt class as an operator ideal with its compactness and the bound of the operator
@@ -551,12 +567,15 @@ Not owned:
 - the Fredholm alternative for elliptic boundary value problems ([PDE](../PDE/README.md) §4.3);
 - the Pólya–Steklov criterion and the error theory of the quadrature rules themselves
   (QuadratureRulesAndPeanoKernels);
-- perturbation bounds for linear systems and condition numbers (ConditioningAndPerturbation
-  §1.1);
+- perturbation bounds for linear systems and condition numbers
+  ([ConditioningAndPerturbation](../ConditioningAndPerturbation/README.md) §1.1);
 - equations of the first kind, the closed range of compact operators and their regularization
   (RegularizationOfLinearIllPosedProblems, §2.3);
-- the Volterra transform x ↦ x + ∫ₐᵗ K(s)x(s) ds of continuous paths, with a kernel depending on s
-  only, and its explicit inverse (Tau Ceti's module on Volterra transforms of continuous paths);
+- the existence, uniqueness and bound for the Volterra equation
+  h(x) = ∫ₓᵇ K(x, v)(J(v) + ψ(v)h(v)) dv under a separable kernel bound on a possibly infinite
+  interval, by Picard iteration ([AsymptoticExpansions](../AsymptoticExpansions/README.md)
+  §10.1); Layer 6 here treats a free continuous right-hand side on [0, T] through the resolvent
+  kernel, a different statement;
 - integral operators on surfaces, layer potentials and boundary element methods, which belong to
   the theory of boundary integral equations.
 
@@ -569,9 +588,9 @@ consumed or owned elsewhere, and surface potentials are downstream.
 
 ### From Tau Ceti
 
-- `TauCeti.isFredholm_one_sub`: for compact K on a Banach space over a complete nontrivially
-  normed field, I − K is Fredholm (`ContinuousLinearMap.IsFredholm`: closed range, finite
-  dimensional kernel and cokernel), and `ContinuousLinearMap.index_one_sub_eq_zero`: its index is
+- `TauCeti.isFredholm_one_sub`: for compact K on a Banach space over an RCLike field, I − K is
+  Fredholm (`ContinuousLinearMap.IsFredholm`: closed range, finite dimensional kernel and
+  cokernel), and `ContinuousLinearMap.index_one_sub_eq_zero`: its index is
   0. Used in §2.1.
 - `NormedRing.norm_inverse_add_le`: for a unit u with ‖u⁻¹‖ ‖t‖ < 1 in a complete normed ring with
   ‖1‖ = 1, ‖(u + t)⁻¹‖ ≤ ‖u⁻¹‖/(1 − ‖u⁻¹‖ ‖t‖). Used in §§3.2, 4.2.
@@ -579,14 +598,14 @@ consumed or owned elsewhere, and surface potentials are downstream.
 ### From Mathlib
 
 - `IsCompactOperator.hasEigenvalue_or_mem_resolventSet` and
-  `IsCompactOperator.hasEigenvalue_iff_mem_spectrum`, for μ ≠ 0, on normed spaces. Used in §3.2
+  `IsCompactOperator.hasEigenvalue_iff_mem_spectrum`, for μ ≠ 0, on Banach spaces. Used in §3.2
   (Kress Theorem 3.4) and §4.3.
 - `isCompactOperator_id_iff_finiteDimensional` and `FiniteDimensional.of_totallyBounded_nhds_zero`
   (§1.1), `Units.add` (§4.2), `banach_steinhaus` (§§3.1, 5.1),
   `BoundedContinuousFunction.arzela_ascoli` (§§1.2, 5.1), `ContinuousMap.evalCLM` (§5.1),
   `LinearMap.Nondegenerate` (§2.1) and `Set.IccExtend` (§4.3).
 
-### From the QuadratureRulesAndPeanoKernels roadmap
+### From [QuadratureRulesAndPeanoKernels](../QuadratureRulesAndPeanoKernels/README.md)
 
 - §4.1, the convergence criterion: rules with distinct nodes in [a, b] and real weights converge
   for every continuous integrand if and only if they converge for polynomials and ∑ |wₙᵢ| is

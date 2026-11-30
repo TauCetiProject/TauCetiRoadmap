@@ -56,7 +56,8 @@ theorem not_exists_norm_le_mul_norm_of_isCompactOperator {A : X →L[𝕜] Y}
   sorry
 
 /-- **`0` is a spectral value** (1.1) of a compact operator on an infinite-dimensional normed
-space; proved here as a sanity check (a unit `A` would make the identity `A⁻¹ A` compact). -/
+space, complete or not; proved here as a sanity check (a unit `A` would make the identity
+`A⁻¹ A` compact). BanachAlgebras §8.1 owns the statement on complete spaces. -/
 theorem IsCompactOperator.zero_mem_spectrum {A : X →L[𝕜] X} (hA : IsCompactOperator A)
     (hX : ¬ FiniteDimensional 𝕜 X) : (0 : 𝕜) ∈ spectrum 𝕜 A := by
   rw [spectrum.zero_mem_iff]
