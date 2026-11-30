@@ -143,7 +143,8 @@ Tau Ceti's `TauCeti.orbitRel_smul_iff_mem_doubleCoset_stabilizer` and
 `TauCeti.mem_doubleCoset_iff_mk_mem_orbit`, and a transitive action is 2-transitive exactly when
 the stabilizer of a point is transitive on the other points.
 
-Prove the rank-one criterion. Let `B` and `U` be subgroups of `G` with `U ≤ B`, and let `n ∈ G`
+Prove the rank-one criterion (the argument of Tits, *Les groupes simples de Suzuki et de Ree*,
+§2, after Théorème 3, p. 68). Let `B` and `U` be subgroups of `G` with `U ≤ B`, and let `n ∈ G`
 with `n ∉ B` and `G = B ∪ U n B`, that is, every element outside `B` is a product `u * n * b`.
 Then `G` is 2-transitive on the left cosets `G ⧸ B`, and `U` is transitive on the cosets other
 than `B`. If in addition `u * n * b = u' * n * b'` with `u, u' ∈ U`, `b, b' ∈ B` implies
@@ -187,7 +188,8 @@ For a finite group `G` acting on a finite set with `n` points, prove:
 
 **Checks.**
 
-- `PGL₂(K)` is sharply 3-transitive on the projective line: Tau Ceti's
+- `PGL₂(K)` is sharply 3-transitive on the projective line (Cameron, *Notes on classical
+  groups*, §2.1, Corollary 2.5, pp. 16–17): Tau Ceti's
   `OnePoint.existsUnique_pgl_smul_zero_one_infty_eq`. For `K` with `q` elements its order is
   `(q + 1) q (q − 1)`.
 - Tau Ceti's `TauCeti.AffineGroup F` for a field with `q` elements has order `q (q − 1)` and is
@@ -201,8 +203,8 @@ For a finite group `G` acting on a finite set with `n` points, prove:
 ### 1.3 Normal subgroups and stabilizers of several points
 
 Let `G` act on `Ω`, let `T` be a normal subgroup of `G`, and let `s` be a finite set of `k`
-points. Write `T_s` for `MulAction.fixingSubgroup T s` and `G_s` for
-`MulAction.fixingSubgroup G s`. Prove the three obstructions.
+points. Write `T_s` for `fixingSubgroup T s` and `G_s` for `fixingSubgroup G s`. Prove the
+three obstructions.
 
 - **Unequal orbits.** If `G` is `(k + 1)`-transitive, then the orbits of `T_s` on the points
   outside `s` all have the same cardinality (`ncard_orbit_fixingSubgroup_eq`). Route: `G_s` is
@@ -218,7 +220,7 @@ points. Write `T_s` for `MulAction.fixingSubgroup T s` and `G_s` for
   point, then `T_s` is transitive on the points outside `s`. Route: `G_s` acts faithfully and
   primitively there; apply PrimitiveGroupSocles §2.1.
 
-*Needs:* PrimitiveGroupSocles §§1.4, 2.1; Mathlib `MulAction.fixingSubgroup`,
+*Needs:* PrimitiveGroupSocles §§1.4, 2.1; Mathlib `fixingSubgroup`,
 `SubMulAction.ofFixingSubgroup`, `SubMulAction.ofFixingSubgroup.isMultiplyPretransitive`.
 
 **Checks.**
@@ -295,11 +297,13 @@ Let `K` be a finite field with `q = p^e` elements, regarded as a vector space ov
 
 - `semilinearGroup K K` is the group of maps `x ↦ a * σ x` with `a ≠ 0` and `σ ∈ RingAut K`
   (`mem_semilinearGroup_self_iff`, which holds for every field), of order `(q − 1) e`; write it
-  `ΓL₁(K)`.
+  `ΓL₁(K)`. The order is the product of the orders of `Kˣ`, cyclic of order `q − 1`, and of
+  `RingAut K`, cyclic of order `e` (Cameron, *Notes on classical groups*, §1.2, Theorem 1.5(b)
+  and (c), p. 5).
 - The multiplications by nonzero elements form a cyclic normal subgroup, regular on the nonzero
   elements of `K`. Every subgroup of `ΓL₁(K)` containing it is transitive on the nonzero elements.
 - **Normalizer of a Singer cycle.** The normalizer in `K ≃ₗ[ℤ] K` of the group of multiplications
-  by nonzero elements is `ΓL₁(K)` (`normalizer_range_toModuleAut`).
+  by nonzero elements is `ΓL₁(K)` (`normalizer_range_toModuleAut`, which holds for every field).
 - `K ⋊ ΓL₁(K)`, the group `AΓL₁(K)` of maps `x ↦ a * σ x + b`, is 2-transitive on `K` of order
   `q (q − 1) e`, and its subgroup of maps `x ↦ a * x + b` is sharply 2-transitive and is
   isomorphic, as a permutation group, to Tau Ceti's `TauCeti.AffineGroup K`.
@@ -309,7 +313,8 @@ Let `K` be a finite field with `q = p^e` elements, regarded as a vector space ov
   subgroup of `V` other than `0` and `V` invariant. Route: by Schur's lemma the subring generated
   by such a cyclic group is a field over which `V` has dimension one.
 
-*Needs:* §2.1; Mathlib `frobenius`, `isCyclic_of_subgroup_isDomain`; Tau Ceti
+*Needs:* §2.1; Mathlib `frobenius`, `isCyclic_of_injective_ringHom` (behind Mathlib's instance
+`IsCyclic Kˣ` for finite `Kˣ`); Tau Ceti
 `TauCeti.AffineGroup`, `TauCeti.card_affineGroup`.
 
 **Checks.**
@@ -647,7 +652,9 @@ pp. 248–250):
   `q³ + 1` points, and the group is 2-transitive and not 3-transitive on it
   (`isMultiplyPretransitive_two_specialUnitaryGroup`). Route: transport the previous items along
   the conjugation of the two forms; 3-transitivity would need `(q³ + 1) q³ (q³ − 1)` to divide
-  the order `q³ (q² − 1)(q³ + 1)` of the image of the group in the permutations of the orbit.
+  the order of the image of the group in the permutations of the orbit. That order divides the
+  order `q³ (q² − 1)(q³ + 1)` of the group, so `q³ − 1` would divide `q² − 1`, which is smaller
+  and positive.
 - The stabilizer in `SU₃(q)` of the two points `⟨(1, 0, 0)⟩` and `⟨(0, 0, 1)⟩` is `H`, so
   `SU₃(q) = L · H` and `Nat.card SU₃(q) = q³ (q² − 1)(q³ + 1)`, in agreement with
   PotentialAutomorphyDworkMotivesPartII §0.5. The centre of `SU₃(q)` is its group of scalar
@@ -980,8 +987,10 @@ Prove:
 ### 4.3 `A₇` on fifteen points
 
 The subgroup of `GL₄(ZMod 2)` isomorphic to `alternatingGroup (Fin 7)` of §2.4 acts on the `15`
-nonzero vectors of `Fin 4 → ZMod 2`. Prove that the action is faithful and exactly 2-transitive
-(`isMultiplyPretransitive_two_nonzeroVectors_A7`, with the isomorphism to
+nonzero vectors of `Fin 4 → ZMod 2`. (An embedding of `A₇` in `GL₄(𝔽₂)` that is transitive on
+the fifteen points of the projective space is constructed in Cameron, *Notes on classical
+groups*, §2.5, proof of Theorem 2.11(d), pp. 24–25.) Prove that the action is faithful and
+exactly 2-transitive (`isMultiplyPretransitive_two_nonzeroVectors_A7`, with the isomorphism to
 `alternatingGroup (Fin 7)` of §2.4); the stabilizer of two points has order `12`, fixes their
 sum and is transitive on the other twelve points, so by §1.3 no group normalizing it is
 3-transitive.
@@ -1034,13 +1043,24 @@ Let `T = Matrix.ProjectiveSpecialLinearGroup (Fin 2) (GaloisField 2 3)`, of orde
 induced by the Frobenius map of the field. Prove:
 
 - `G` has order `1512` and `T`, as inner automorphisms, is a normal subgroup of index `3`.
+- `G` is all of `MulAut T`. Route: `MulAut T` acts on the nine Sylow 2-subgroups of `T`, on which
+  `T` acts as on the projective line, sharply 3-transitively; the kernel meets the inner
+  automorphisms trivially, so commutes with them, and is trivial because `T` has trivial centre.
+  An automorphism fixing three Sylow 2-subgroups `P`, `P'`, `P''` is determined by its restriction
+  to `P`, an additive automorphism of a group of order `8` that normalizes the multiplications
+  induced by the cyclic subgroup of order `7` normalizing `P` and `P'`, and fixes the element of
+  `P` carrying `P'` to `P''`; by §2.2 there are at most three such restrictions, so
+  `Nat.card (MulAut T) ≤ 9 · 8 · 7 · 3 = 1512`.
 - `T` has `28` Sylow 3-subgroups, cyclic of order `9`, with normalizers dihedral of order `18`.
-- `G` acts on `Sylow 3 T` faithfully and 2-transitively, and not 3-transitively.
+- `G` acts on `Sylow 3 T` faithfully and 2-transitively, and not 3-transitively
+  (`isMultiplyPretransitive_two_mulAut_psl_two_eight`, which states this for `MulAut T` acting
+  through Mathlib's action of a group of automorphisms on Sylow subgroups, with the order `1512`
+  and the `28` points).
 - `T` is primitive and not 2-transitive on `Sylow 3 T`: a point stabilizer in `T` has three
   orbits of size `9` on the other `27` points.
 
-*Needs:* §§1.1, 3.2; Mathlib `Sylow`, `MulAut.conj`, `frobenius`; Tau Ceti
-`Matrix.ProjectiveSpecialLinearGroup.isSimpleGroup_of_four_le_natCard`.
+*Needs:* §§1.1, 2.2, 3.2; Mathlib `Sylow`, `Sylow.pointwiseMulAction`, `MulAut.conj`,
+`frobenius`; Tau Ceti `Matrix.ProjectiveSpecialLinearGroup.isSimpleGroup_of_four_le_natCard`.
 
 **Checks.** `504 / 18 = 28`, `1512 / 28 = 54` and `54 / 27 = 2`: the stabilizer of two points in
 `G` has order `2`, too small to be transitive on `26` points.
@@ -1546,10 +1566,11 @@ The index `TauCeti.CFSGIndex`, its groups, and the proposition
 - P. J. Cameron, *Permutation Groups*, London Mathematical Society Student Texts 45, Cambridge
   University Press, 1999: Theorem 4.11 and Tables 7.3 and 7.4.
 - P. J. Cameron, *Notes on classical groups*, lecture notes, Queen Mary and Westfield College,
-  2000, <https://webspace.maths.qmul.ac.uk/p.j.cameron/class_gps/cg.pdf>: §1.3 (semilinear maps),
-  §2.1 (Theorem 2.4 and Exercise 2.4), §3.6 (Theorem 3.15, Witt's lemma), §6.2 (the
-  2-transitive actions of `Sp_2m(2)` on quadratic forms) and §7.2 (Theorem 7.4, the Suzuki
-  groups).
+  2000, <https://webspace.maths.qmul.ac.uk/p.j.cameron/class_gps/cg.pdf>: §1.2 (Theorem 1.5,
+  finite fields), §1.3 (semilinear maps), §2.1 (Theorem 2.4, Corollary 2.5 and Exercise 2.4),
+  §2.5 (the proof of Theorem 2.11(d), `A₇` in `PSL₄(2)`), §3.6 (Theorem 3.15, Witt's lemma),
+  §6.2 (the 2-transitive actions of `Sp_2m(2)` on quadratic forms) and §7.2 (Theorem 7.4, the
+  Suzuki groups).
 - C. W. Curtis, W. M. Kantor and G. M. Seitz, *The 2-transitive permutation representations of
   the finite Chevalley groups*, Trans. Amer. Math. Soc. 218 (1976), 1–59,
   [doi:10.1090/S0002-9947-1976-0422440-8](https://doi.org/10.1090/S0002-9947-1976-0422440-8):
@@ -1570,7 +1591,8 @@ The index `TauCeti.CFSGIndex`, its groups, and the proposition
   preprint of 24 October 2000, published in Communications in Algebra: the matrices
   `x_S(t, u, v)`, `h(t)` and `n`, and the group law of the root group (pp. 3–5 of the preprint).
 - J. Tits, *Les groupes simples de Suzuki et de Ree*, Séminaire Bourbaki, tome 6 (1960–1961),
-  exposé 210, pp. 65–82: §5 and Théorème 6 (p. 76), the Ree groups as groups of a polarity and
+  exposé 210, pp. 65–82: §2, after Théorème 3 (p. 68), the 2-transitive action on the cosets of
+  the Borel subgroup; §5 and Théorème 6 (p. 76), the Ree groups as groups of a polarity and
   their 2-transitive action.
 - The GAP Group, *GAP: Groups, Algorithms, and Programming*, version 4.15, library file
   `grp/ree.gi`: the matrices `x(t, u, v)`, `h(λ)` and `r` of §3.5.

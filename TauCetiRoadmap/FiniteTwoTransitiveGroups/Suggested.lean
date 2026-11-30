@@ -25,16 +25,15 @@ the roadmap does not prove. Every other target, with its API and its Checks, is 
 
 The 2-transitive actions of the rows of the table are stated here for the projective special
 linear, unitary, Suzuki, Ree and symplectic groups, for `A₇` on fifteen points, for `PSL₂(11)` on
-eleven points, and for the Mathieu groups `M11`, `M12` and `M24` in their natural actions. The
-following are not statable at the pins, so not stated here: the actions of `M22`, `M23` and
-`Co3`, whose SporadicOrders models are not declarations of the pinned libraries; the actions of
-`M11` on twelve points and of `HS` on 176 points, whose permutations (README 4.2 and 4.4) are not
-declarations of the pinned libraries; and the action of the group of order 1512 on 28 points
-(README 4.6), which needs the automorphism of `Matrix.ProjectiveSpecialLinearGroup` induced by a
-field automorphism, not a declaration of the pinned libraries. For the same reason the point sets
-of the rows of README 5.1, and the propositions of README 5.2 and 5.4 that mention them, are not
-stated, and neither are the consequences of README 5.5 for 4-transitive groups. The combined
-theorem is stated in its form with degrees, `affine_or_almostSimple_of_statements`.
+eleven points, for the group of order 1512 on 28 points, as the automorphism group of `PSL₂(8)`,
+and for the Mathieu groups `M11`, `M12` and `M24` in their natural actions. The following are not
+statable at the pins, so not stated here: the actions of `M22`, `M23` and `Co3`, whose
+SporadicOrders models are not declarations of the pinned libraries; and the actions of `M11` on
+twelve points and of `HS` on 176 points, whose permutations (README 4.2 and 4.4) are not
+declarations of the pinned libraries. For the same reason the point sets of the rows of
+README 5.1, and the propositions of README 5.2 and 5.4 that mention them, are not stated, and
+neither are the consequences of README 5.5 for 4-transitive groups. The combined theorem is stated in its
+form with degrees, `affine_or_almostSimple_of_statements`.
 -/
 
 @[expose] public section
@@ -161,10 +160,9 @@ theorem natCard_semilinearGroup [Finite K] [Module.Finite K V] (hV : 0 < Module.
 theorem mem_semilinearGroup_self_iff (f : K ≃ₗ[ℤ] K) :
     f ∈ semilinearGroup K K ↔ ∃ a : Kˣ, ∃ σ : K ≃+* K, ∀ x : K, f x = a * σ x := sorry
 
-/-- The normalizer of a Singer cycle (README 2.2): for a finite field, the additive
-automorphisms normalizing the group of multiplications by nonzero elements are the elements of
-`ΓL₁(K)`. -/
-theorem normalizer_range_toModuleAut [Finite K] :
+/-- The normalizer of a Singer cycle (README 2.2): for every field, the additive automorphisms
+normalizing the group of multiplications by nonzero elements are the elements of `ΓL₁(K)`. -/
+theorem normalizer_range_toModuleAut :
     normalizer ((DistribMulAction.toModuleAut ℤ K : Kˣ →* (K ≃ₗ[ℤ] K)).range :
       Set (K ≃ₗ[ℤ] K)) = semilinearGroup K K := sorry
 
@@ -378,6 +376,14 @@ theorem isMultiplyPretransitive_two_nonzeroVectors_A7 :
     Nonempty (H ≃* alternatingGroup (Fin 7)) ∧
       IsMultiplyPretransitive H (TauCeti.nonzeroVectors (Fin 4) (ZMod 2)) 2 ∧
       ¬ IsMultiplyPretransitive H (TauCeti.nonzeroVectors (Fin 4) (ZMod 2)) 3 := sorry
+
+/-- The automorphism group of `PSL₂(8)` has order `1512`, and it is 2-transitive and not
+3-transitive on the `28` Sylow 3-subgroups of `PSL₂(8)` (README 4.6). -/
+theorem isMultiplyPretransitive_two_mulAut_psl_two_eight :
+    let T := Matrix.ProjectiveSpecialLinearGroup (Fin 2) (GaloisField 2 3)
+    Nat.card (MulAut T) = 1512 ∧ Nat.card (Sylow 3 T) = 28 ∧
+      IsMultiplyPretransitive (MulAut T) (Sylow 3 T) 2 ∧
+      ¬ IsMultiplyPretransitive (MulAut T) (Sylow 3 T) 3 := sorry
 
 /-! ## Layer 5: the classification statements -/
 
