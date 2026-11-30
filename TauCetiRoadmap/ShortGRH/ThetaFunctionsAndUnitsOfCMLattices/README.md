@@ -91,9 +91,9 @@ compares the objects of Layers 1–5 with the standard theory and states the res
   valuation ring and `𝔪` its maximal ideal. A complex number `c` is *integral at `ι`* if `|ι(c)| ≤ 1` and a *unit at
   `ι`* if `|ι(c)| = 1`. A series over `ℂ_p` is *integral* if its coefficients lie in `𝒪`; congruences of series modulo
   `π ∈ 𝒪` are coefficientwise.
-- *Taylor series.* For `f` analytic at `0`, its Taylor series at `0` read through `ι` is `Σ_n ι(f^{(n)}(0)/n!)·z^n ∈
-  ℂ_p[[z]]`; where no confusion arises, `θ`, `x`, `y` and the sections also denote these series. For a series `F` and
-  `a ∈ ℂ_p`, `F(az)` is the substitution `z ↦ az`; for `a ∈ ℂ` it means `z ↦ ι(a)z`.
+- *Taylor series.* For `f` analytic at `0`, its Taylor series at `0` read through `ι` is
+  `Σ_n ι(f^{(n)}(0)/n!)·z^n ∈ ℂ_p[[z]]`; where no confusion arises, `θ`, `x`, `y` and the sections also denote these
+  series. For a series `F` and `a ∈ ℂ_p`, `F(az)` is the substitution `z ↦ az`; for `a ∈ ℂ` it means `z ↦ ι(a)z`.
 - *Constants.* `γ` is Euler's constant; `L(s, χ_K)` the Dirichlet L-function of `χ_K`.
 
 ### Table of symbols
