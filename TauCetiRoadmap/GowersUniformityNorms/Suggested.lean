@@ -150,6 +150,15 @@ theorem dirBoxNorm_conv_le (hk : 1 ≤ k) (ν ρ : Fin k → Measure G)
     dirBoxNorm μ (fun i ↦ ν i ∗ ρ i) f ≤ dirBoxNorm μ ν f := by
   sorry
 
+/-- Layer 2.3: along Haar directions the directional box norm is an average over cubes
+`x + ω·h` with `h` drawn from `Measure.pi ν`. -/
+theorem dirBoxNorm_pow_of_isHaarDirection (ν : Fin k → Measure G)
+    (hν : ∀ i, IsProbabilityMeasure (ν i)) (hH : ∀ i, IsHaarDirection (ν i)) (f : G → ℂ)
+    (hf : MemLp f (2 ^ k : ℝ≥0∞) μ) :
+    ((dirBoxNorm μ ν f : ℂ) ^ 2 ^ k) =
+      ∫ x, ∫ h, ∏ ω, conjPow ω (f (x + shift ω h)) ∂Measure.pi ν ∂μ := by
+  sorry
+
 end Directional
 
 /-! ### Layer 3: Gowers norms -/

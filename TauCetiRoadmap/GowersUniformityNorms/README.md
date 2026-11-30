@@ -33,7 +33,8 @@ and a second-countable compact abelian group with its Haar probability measure. 
   whenever multiplication by each of `1, …, k − 1` preserves `μ`;
 - the **Freiman invariance** of Gowers norms of functions on a finite subset of an arbitrary
   abelian group, normalised by the number of cubes in that subset, so that Gowers norms on an
-  interval `{0, …, N − 1}` do not depend on the cyclic group it is placed in;
+  interval `{0, …, N − 1}` do not depend on the cyclic group `ZMod M`, `M ≥ 2N`, it is placed
+  in;
 - the **concatenation of box norms along subgroups**, after Kravitz, Kuca and Leng: if a
   weighted average over `i` of the box norms of `f` along `k` copies of subgroups `Q_i` is at
   least `δ`, and `Q_i + Q_j = G` for most pairs `(i, j)`, then `‖f‖_{U^{2^k − 1}}` is bounded
@@ -284,7 +285,8 @@ the average over `x` of the box inner product on the product of the probability 
 `MeasureTheory.dirBoxNorm μ ν f = (dirBoxInner μ ν (fun _ ↦ f)).re ^ ((2 ^ k)⁻¹ : ℝ)`. Unfolded,
 `‖f‖_{□(ν)}^{2^k} = ∫_x ∫_{h, h'} ∏_ω C^{|ω|} f(x + Σ_i (ω_i ? h'_i : h_i))`, which is
 Kravitz–Kuca–Leng's box norm along multisets (their (20), §3.3) with the uniform measures on the
-multisets replaced by arbitrary directions.
+multisets replaced by arbitrary directions and their sum over `x` replaced by the average
+against `μ`; for finite `G` the two agree after dividing by `card G`.
 
 ### 2.2 Gowers–Cauchy–Schwarz, seminorm and inductive formula
 
@@ -295,8 +297,8 @@ For `k ≥ 1` and `f ω ∈ L^{2^k}(μ)`:
 - the triangle inequality, homogeneity and invariance under conjugation, as in 1.4, and
   `dirBoxNorm μ ν f ≤ ‖f‖_{L^{2^k}(μ)}`;
 - **inductive formula:** with `Δ'_{(h,h')} f x = f (x + h) * conj (f (x + h'))`,
-  `dirBoxNorm μ ν f ^ 2^(k+1) = ∫∫ dirBoxNorm μ (Fin.init ν) (Δ'_{(h,h')} f) ^ 2^k
-  dν_k(h) dν_k(h')` for `ν : Fin (k+1) → Measure G` (Kravitz–Kuca–Leng, Lemma 3.5(i));
+  `dirBoxNorm μ ν f ^ 2^(k+1) = ∫∫ dirBoxNorm μ (Fin.init ν) (Δ'_{(h,h')} f) ^ 2^k dν_k(h) dν_k(h')`
+  for `ν : Fin (k+1) → Measure G` (Kravitz–Kuca–Leng, Lemma 3.5(i));
 - permutation invariance: `dirBoxNorm μ (ν ∘ σ) f = dirBoxNorm μ ν f` for `σ : Equiv.Perm (Fin k)`
   (Kravitz–Kuca–Leng, Lemma 3.5(ii)).
 
@@ -317,7 +319,8 @@ Define `MeasureTheory.Measure.IsHaarDirection ν : Prop := ν ∗ ν.neg = ν`. 
   Haar direction, and `ν_H ∗ ν_K = ν_{H + K}` for finite subgroups `H, K`; for a compact `G`, the
   Haar probability measure of a closed subgroup, pushed into `G`, is a Haar direction;
 - if every `ν_i` is a Haar direction, then
-  `dirBoxNorm μ ν f ^ 2^k = ∫_x ∫_h ∏_ω conjPow ω (f (x + ω·h)) d(Measure.pi ν)(h) dμ(x)`.
+  `dirBoxNorm μ ν f ^ 2^k = ∫_x ∫_h ∏_ω conjPow ω (f (x + ω·h)) d(Measure.pi ν)(h) dμ(x)`
+  (`dirBoxNorm_pow_of_isHaarDirection`).
 
 *Needs:* 2.1, 0.2; Mathlib `Measure.conv`, `Measure.neg`, `Measure.conv_comm`,
 `Measure.conv_assoc` (additive forms of `Measure.mconv_comm`, `Measure.mconv_assoc`).
@@ -409,9 +412,9 @@ Prove, for `k ≥ 1` and functions in `L^{2^k}(μ)`:
 
 ### 3.3 Dual functions
 
-Define the dual function `MeasureTheory.gowersDual μ k f x = ∫ h, ∏_{ω ≠ 0} conjPow ω (conj (f
-(x + ω·h))) d(Measure.pi fun _ ↦ μ)(h)`, the product running over the vertices other than
-`fun _ ↦ false`. Prove, for `k ≥ 1`:
+Define the dual function
+`MeasureTheory.gowersDual μ k f x = ∫ h, ∏_{ω ≠ 0} conjPow ω (conj (f (x + ω·h))) d(Measure.pi fun _ ↦ μ)(h)`,
+the product running over the vertices other than `fun _ ↦ false`. Prove, for `k ≥ 1`:
 
 - `∫ f * conj (gowersDual μ k f) dμ = gowersNorm μ k f ^ 2^k` for `f ∈ L^{2^k}(μ)`
   (`integral_mul_conj_gowersDual`);
@@ -590,9 +593,9 @@ are the Gowers norms of `f` on `Q`, normalised by the number of cubes of `Q`; th
   abelian group with the uniform measure and `k ≥ 1`,
   `gowersNorm μ k (Set.indicator Q f) ^ 2^k = #(Q.cubes k) / card A ^ (k+1) *
   relGowersNorm k Q f ^ 2^k`;
-- **derivative formula:** `#(Q.cubes (k+1)) * relGowersNorm (k+1) Q f ^ 2^(k+1) =
-  ∑_{h ∈ Q − Q} #(Q_h.cubes k) * relGowersNorm k Q_h (mulDeriv f h) ^ 2^k`, where
-  `Q_h = Q.filter (· + h ∈ Q)`.
+- **derivative formula:**
+  `#(Q.cubes (k+1)) * relGowersNorm (k+1) Q f ^ 2^(k+1) = ∑_{h ∈ Q − Q} #(Q_h.cubes k) * relGowersNorm k Q_h (mulDeriv f h) ^ 2^k`,
+  where `Q_h = Q.filter (· + h ∈ Q)`.
 
 ### 6.3 Freiman invariance
 
@@ -633,7 +636,7 @@ Measure G` and `H`, write `‖f‖_{K, H}` for `dirBoxNorm μ (Fin.snoc K H) f`,
 
 ### 7.1 One concatenation step
 
-**Theorem (Kravitz–Kuca–Leng, Lemma 6.1, with `B = G`).** Let `H : ι → Measure G` and
+**Theorem (after Kravitz–Kuca–Leng, Lemma 6.1).** Let `H : ι → Measure G` and
 `K : ι → Fin s → Measure G` be directions and `0 ≤ δ ≤ Σ_i w i * ‖f‖_{K i, H i} ^ 2^(s+1)`. Then
 (`concat_step`)
 
@@ -653,8 +656,9 @@ the shift `x ↦ x − t₀` the integrand depends on `t₁ − t₀`, whose law
 `‖f‖_{K i ++ K j, H j ∗ (H i).neg} ^ 2^(2s+1)`.
 
 Kravitz, Kuca and Leng state the lemma for finite multisets in a countable abelian group, for
-functions supported on a set `B`, with a loss depending on `|supp(B + B − B)| / |B|`; here
-`B = G`, the multisets are replaced by directions, and there is no loss.
+functions supported on a set `B`, with a loss depending on `|supp(B + B − B)| / |B|`. For finite
+`G`, the theorem is their lemma with `B = G` (no loss) and the multisets replaced by directions;
+for a general measured group such as the circle it is the analogue proved by the same argument.
 
 *Needs:* 2.2, 2.3.
 
@@ -663,8 +667,7 @@ functions supported on a set `B`, with a loss depending on `|supp(B + B − B)| 
 Define `badPairMass μ w H = Σ_{i, j} (if H j ∗ (H i).neg = μ then 0 else w i * w j)`. For every
 family of direction lists `L i j : Fin m → Measure G`:
 
-`Σ_{i,j} w i w j ‖f‖_{L i j, H j ∗ (H i).neg} ^ 2^(m+1) − badPairMass μ w H ≤
-Σ_{i,j} w i w j ‖f‖_{L i j, μ} ^ 2^(m+1)`,
+`Σ_{i,j} w i w j ‖f‖_{L i j, H j ∗ (H i).neg} ^ 2^(m+1) − badPairMass μ w H ≤ Σ_{i,j} w i w j ‖f‖_{L i j, μ} ^ 2^(m+1)`,
 
 since the norm powers lie in `[0, 1]`. For uniform measures on finite subgroups,
 `H j ∗ (H i).neg = μ` exactly when `H_i + H_j = G`.
@@ -696,8 +699,7 @@ norm along differences of the given multisets.
 **Corollaries.**
 
 - **Mixtures.** For a finite family of 1-bounded functions `h c` with probability weights `α`,
-  `(Σ_i w i Σ_c α c ‖h c‖_{(H i)^k} ^ 2^k) ^ N − C * badPairMass μ w H ≤
-  Σ_c α c ‖h c‖_{U^{2^k−1}} ^ 2^(2^k−1)`, by Jensen's inequality.
+  `(Σ_i w i Σ_c α c ‖h c‖_{(H i)^k} ^ 2^k) ^ N − C * badPairMass μ w H ≤ Σ_c α c ‖h c‖_{U^{2^k−1}} ^ 2^(2^k−1)`, by Jensen's inequality.
 - **Contrapositive form.** For every `k ≥ 1` and `β > 0` there are `δ₁, η₁ > 0` such that if
   `badPairMass μ w H ≤ η₁` and `Σ_c α c ‖h c‖_{U^{2^k−1}} ^ 2^(2^k−1) ≤ δ₁`, then
   `Σ_i w i Σ_c α c ‖h c‖_{(H i)^k} ^ 2^k ≤ β`; take `δ₁ = β^N / 3` and `η₁ = β^N / (3 (C + 1))`.
