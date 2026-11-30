@@ -1257,7 +1257,7 @@ ramify, and (GWᶜˡ) is *The Greenberg–Wiles formula* (ArithmeticGaloisDualit
 the finiteness of ArithmeticGaloisDuality R02.4.4: a real place contributes the factor `1/#M^{c_{N,i}}`, since `H¹` of a group of order two with
 values in a module of odd order is zero; the dual Selmer group lies in `H¹_{L*}(Γ_N, M′)`, since `L_w^⊥ = 0` when
 `L_w = H¹(D_w, M)`; and `#H⁰(Γ_N, M′) ≥ 1`. The place `v₀` has to be in the ramification set: for a group unramified at
-`v₀`, (GWᶜˡ) fails at `w = 0` as soon as `L_0` does not contain the unramified classes (for `ℓ = 3`, `Γ_N = G_{ℚ,{3,∞}}`,
+`v₀`, (GWᶜˡ) can fail at `w = 0` when `L_0` does not contain the unramified classes (for `ℓ = 3`, `Γ_N = G_{ℚ,{3,∞}}`,
 `D_0 = G_{ℚ_17}`, `M = 𝔽_3`, `L_3 = H¹(D_3, 𝔽_3)` and `L_0 = 0`, the two sides are `81` and `27`; for `G_{ℚ,{3,17,∞}}` both are
 `81`). [FormalProof] makes the same choice: its set `UpperTheory.V.W.HidaSetting.S` contains `v₀`, every level
 `UpperTheory.V.W.HidaSetting.Lev` has a ramification set containing it, and the group `D0` of its frame is the decomposition
