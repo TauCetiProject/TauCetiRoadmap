@@ -55,7 +55,8 @@ or supplier declarations a proof starts from. **Checks** are numerical instances
 
 - **Continued fractions.** The continued fraction of a real `ξ` is Mathlib's `GenContFract.of ξ`,
   and its `n`-th convergent is `ξ.convergent n : ℚ`. The convergent denominators are
-  `ContFrac.convDen ξ n = (ξ.convergent n).den` of Equidistribution §3.1, so `q₀ = 1`. Indices of convergents start at `0`.
+  `ContFrac.convDen ξ n = (ξ.convergent n).den` of Equidistribution §3.1, so `q₀ = 1`. Indices
+  of convergents start at `0`.
 - **Partial quotients.** `partQuot ξ k : ℕ` is the partial quotient `a_{k+1}`, the natural number
   whose cast is `(GenContFract.of ξ).partDens.get? k`. The shift by one is Mathlib's: `partDens`
   lists `a₁, a₂, …`. The integer part `a₀ = ⌊ξ⌋` plays no role. In prose `a_k` always carries
