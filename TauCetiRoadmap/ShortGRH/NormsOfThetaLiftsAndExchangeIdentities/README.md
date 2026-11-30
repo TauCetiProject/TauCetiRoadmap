@@ -432,10 +432,12 @@ In particular `φ_X` is orthogonal to the kernel of the normalised descent, and 
 lift that lies in a space `Z` and in the image of `e` is a false lift for `(e, Z)` at every split place off the level
 (1.3).
 
-*Needs:* 1.2, 1.3, 2.1; ThetaLiftChainsAndTheSeesawIdentity §2.16, §2.17; DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5a (the comparison of the class-set inner product of algebraic
-forms with the Petersson product of the attached automorphic functions: for forms of one level `J` and weight on a
-definite standard space the first is `[K° : J]·dim ρ` times the second, in the normalisation of [ShortProof]
-`New/OneLift/HeckeValues/CharacterLift.lean` (`New.LevelPlaces.LevelForm.inner_eq_petersson`)).
+*Needs:* 1.2, 1.3, 2.1; ThetaLiftChainsAndTheSeesawIdentity §2.16, §2.17; AdelicUnitaryGroupsAndAlgebraicModularForms
+§6.4 (c) (the comparison of the class-set inner product of algebraic forms with the Petersson product of the attached
+automorphic functions: for forms of weight `ρ` on a definite standard space on which one level `J` acts by the same
+unitary character of finite order, the first is `[K° : J]·dim ρ` times the second, in the normalisation of [ShortProof]
+`New/OneLift/HeckeValues/CharacterLift.lean` (`New.LevelPlaces.LevelForm.inner_eq_petersson`)), which
+DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5a gives for the trivial character.
 
 [ShortProof], `New/OneLift/HeckeValues/CharacterLift.lean` (`New.LValueData.toPoly_eq_rename_fockPoly`,
 `New.LValueData.fockPoly_eq_schurCoeffPoly`, `New.LValueData.normalizedDescent_eq_inner_kernelForm`,
