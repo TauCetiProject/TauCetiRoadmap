@@ -58,7 +58,7 @@ theorem image_omegaLimit_eq_of_eventually_mem [T2Space X] (φ : Flow τ X) (f : 
 
 /-- 1.2 Connectedness: if the filter has a basis of preconnected sets of times, the limit set of
 an eventually compact trajectory is connected. -/
-theorem isConnected_omegaLimit_of_hasBasis [T2Space X] (φ : Flow τ X) (f : Filter τ) [f.NeBot]
+theorem _root_.Flow.isConnected_omegaLimit_of_hasBasis [T2Space X] (φ : Flow τ X) (f : Filter τ) [f.NeBot]
     (x : X) {K : Set X} (hK : IsCompact K) (hx : ∀ᶠ t in f, φ t x ∈ K) {ι : Type*}
     {p : ι → Prop} {s : ι → Set τ} (hf : f.HasBasis p s)
     (hs : ∀ i, p i → IsPreconnected (s i)) : IsConnected (omegaLimit f φ {x}) := sorry
@@ -71,14 +71,15 @@ variable {X : Type*} [TopologicalSpace X] [T2Space X]
 
 /-- 1.3 The ω-limit set of a point of a semiflow whose forward orbit lies in a compact set is
 nonempty, compact and connected, and every time map carries it onto itself. -/
-theorem omegaLimit_isCompact_isConnected (φ : Flow (AddSubmonoid.nonneg ℝ) X) (x : X)
+theorem _root_.Flow.omegaLimit_isCompact_isConnected (φ : Flow (AddSubmonoid.nonneg ℝ) X)
+    (x : X)
     {K : Set X} (hK : IsCompact K) (hx : ∀ t, φ t x ∈ K) :
     IsCompact (omegaLimit atTop φ {x}) ∧ IsConnected (omegaLimit atTop φ {x}) ∧
       omegaLimit atTop φ {x} ⊆ K ∧
       ∀ t, φ t '' omegaLimit atTop φ {x} = omegaLimit atTop φ {x} := sorry
 
 /-- 1.3 The flow on a compact set that a semiflow maps onto itself injectively. -/
-theorem existsUnique_flow_restrictNonneg_eq (φ : Flow (AddSubmonoid.nonneg ℝ) X) {A : Set X}
+theorem _root_.Flow.existsUnique_flow_restrictNonneg_eq (φ : Flow (AddSubmonoid.nonneg ℝ) X) {A : Set X}
     (hA : IsCompact A) (honto : ∀ t, φ t '' A = A) (hinj : ∀ t, InjOn (φ t) A) :
     ∃! ψ : Flow ℝ A, ∀ (t : AddSubmonoid.nonneg ℝ) (a : A), (ψ t a : X) = φ t a := sorry
 
@@ -116,8 +117,8 @@ variable {X : Type*} [UniformSpace X]
 
 /-- 2.2 The ω-limit set of a point of a semiflow on a Hausdorff uniform space whose forward
 orbit lies in a compact set is internally chain transitive. -/
-theorem isInternallyChainTransitive_omegaLimit [T2Space X] (φ : Flow (AddSubmonoid.nonneg ℝ) X)
-    (x : X) {K : Set X} (hK : IsCompact K) (hx : ∀ t, φ t x ∈ K) :
+theorem _root_.Flow.isInternallyChainTransitive_omegaLimit [T2Space X]
+    (φ : Flow (AddSubmonoid.nonneg ℝ) X) (x : X) {K : Set X} (hK : IsCompact K) (hx : ∀ t, φ t x ∈ K) :
     IsInternallyChainTransitive φ (omegaLimit atTop φ {x}) := sorry
 
 /-- 2.2 The same for the iterates of a continuous map. -/
@@ -156,13 +157,18 @@ def _root_.Flow.IsSection (φ : Flow ℝ X) (S : Set X) (ε : ℝ) : Prop :=
 theorem exists_forall_apply_ne_of_not_fixed [T2Space X] (φ : Flow ℝ X) {p : X}
     (hp : ∃ t, φ t p ≠ p) : ∃ U ∈ 𝓝 p, ∃ τ > 0, ∀ y ∈ U, ∀ t ∈ Ioc 0 τ, φ t y ≠ y := sorry
 
-/-- 3.2 **The Whitney–Bebutov theorem.** Through every point of a completely regular Hausdorff
-space that is not fixed by a continuous flow there is a section. -/
-theorem _root_.Flow.exists_isSection [T2Space X] [CompletelyRegularSpace X] (φ : Flow ℝ X)
-    {p : X} (hp : ∃ t, φ t p ≠ p) : ∃ S ε, p ∈ S ∧ φ.IsSection S ε := sorry
+/-- 3.2 **The Whitney–Bebutov theorem.** Through every point that some continuous real function
+distinguishes from a later point of its orbit there is a section. -/
+theorem _root_.Flow.exists_isSection (φ : Flow ℝ X) {p : X}
+    (hp : ∃ (t : ℝ) (u : C(X, ℝ)), u (φ t p) ≠ u p) : ∃ S ε, p ∈ S ∧ φ.IsSection S ε := sorry
 
-/-- 3.2 A locally compact Hausdorff space is completely regular. -/
-theorem completelyRegularSpace_of_locallyCompact [T2Space X] [LocallyCompactSpace X] :
+/-- 3.2 In a completely regular Hausdorff space there is a section through every point that is
+not fixed. -/
+theorem _root_.Flow.exists_isSection_of_not_fixed [T2Space X] [CompletelyRegularSpace X]
+    (φ : Flow ℝ X) {p : X} (hp : ∃ t, φ t p ≠ p) : ∃ S ε, p ∈ S ∧ φ.IsSection S ε := sorry
+
+/-- 3.2 A locally compact `R₁` space is completely regular. -/
+theorem completelyRegularSpace_of_locallyCompact [R1Space X] [LocallyCompactSpace X] :
     CompletelyRegularSpace X := sorry
 
 end Sections
@@ -185,11 +191,6 @@ subsets and across homeomorphisms. -/
 theorem HasJordanSeparation.of_isOpenEmbedding [HasJordanSeparation X] {e : W → X}
     (he : IsOpenEmbedding e) : HasJordanSeparation W := sorry
 
-/-- 4.1 A preconnected set that avoids a Jordan curve lies on one side of it. -/
-theorem subset_or_subset_of_isPreconnected {J A B S : Set X} (hA : IsOpen A) (hB : IsOpen B)
-    (hAB : Disjoint A B) (hJ : A ∪ B = Jᶜ) (hS : IsPreconnected S) (hSJ : Disjoint S J) :
-    S ⊆ A ∨ S ⊆ B := sorry
-
 /-- 4.1 Every plane has Jordan separation. -/
 theorem hasJordanSeparation_of_finrank_eq_two {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] (hP : finrank ℝ P = 2) : HasJordanSeparation P := sorry
@@ -197,6 +198,17 @@ theorem hasJordanSeparation_of_finrank_eq_two {P : Type*} [NormedAddCommGroup P]
 /-- 4.1 The sphere has Jordan separation. -/
 theorem hasJordanSeparation_sphere :
     HasJordanSeparation (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := sorry
+
+/-- 4.2 **Sections are arcs.** A section through a point `p` of a Hausdorff, locally path
+connected space contains an arc through `p`, with `p` not an endpoint, whose interior is open in
+the section, provided some open neighbourhood of `p` has Jordan separation and `p` has
+arbitrarily small neighbourhoods with connected puncture. -/
+theorem _root_.Flow.IsSection.exists_arc [T2Space X] [LocallyPathConnectedSpace X]
+    (φ : Flow ℝ X) {S : Set X} {ε : ℝ} (hS : φ.IsSection S ε) {p : X} (hp : p ∈ S)
+    (hO : ∃ O : Set X, IsOpen O ∧ p ∈ O ∧ HasJordanSeparation O)
+    (hpunct : ∀ U ∈ 𝓝 p, ∃ V ∈ 𝓝 p, V ⊆ U ∧ IsConnected (V \ {p})) :
+    ∃ (x y : X) (κ : Path x y) (t₀ : unitInterval), Function.Injective κ ∧ range κ ⊆ S ∧
+      κ t₀ = p ∧ 0 < t₀ ∧ t₀ < 1 ∧ ∃ G, IsOpen G ∧ G ∩ S = κ '' Ioo 0 1 := sorry
 
 /-- 4.2 **Sections of flows on surfaces are arcs.** Through every point of a surface that is not
 fixed there is a section that is the image of an open interval under an embedding. -/
@@ -335,8 +347,10 @@ theorem eq_orbit_or_exists_two_sided (hj : Continuous j) (hinj : Function.Inject
     (hct : IsInternallyChainTransitive ψ.restrictNonneg A) (h0 : ∀ y ∈ A, ∃ t, ψ t y ≠ y)
     (hT : ∀ y ∈ A, HasTransversal ψ j y) :
     (∃ y, 0 < ψ.minimalPeriod y ∧ A = Flow.orbit ψ y) ∨
-    (∃ y ∈ A, 0 < ψ.minimalPeriod y ∧ ∀ U V : Set X, IsOpen U → IsOpen V → Disjoint U V →
-      U ∪ V = (j '' Flow.orbit ψ y)ᶜ → (∃ a ∈ A, j a ∈ U) ∧ ∃ b ∈ A, j b ∈ V) := sorry
+    (∃ y ∈ A, 0 < ψ.minimalPeriod y ∧ ∃ a ∈ A, ∃ b ∈ A,
+      ∀ U V : Set X, IsOpen U → IsOpen V → Disjoint U V →
+        U ∪ V = (j '' Flow.orbit ψ y)ᶜ → j '' Flow.orbit ψ y ⊆ closure U →
+        j '' Flow.orbit ψ y ⊆ closure V → (j a ∈ U ∧ j b ∈ V) ∨ (j a ∈ V ∧ j b ∈ U)) := sorry
 
 end ChainTransitiveSets
 
@@ -359,11 +373,13 @@ theorem _root_.Flow.omegaLimit_eq_orbit_of_forall_not_fixed (hE : finrank ℝ E 
 
 end Surfaces
 
-/-- 7.1 The theorem for an orbit with compact closure inside an open invariant subset that
-admits an open embedding into the sphere, in any ambient Hausdorff space. -/
-theorem _root_.Flow.omegaLimit_eq_orbit_of_isOpen_invariant {Z : Type*} [TopologicalSpace Z]
-    [T2Space Z] (φ : Flow ℝ Z) {W : Set Z} (hW : IsOpen W) (hinv : IsInvariant φ W)
-    {e : W → Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1} (he : IsOpenEmbedding e) (x : Z)
+/-- 7.1 The theorem for an orbit with compact closure inside an invariant subset that is, as a
+subspace, a surface with Jordan separation, in any ambient Hausdorff space. The subset need not
+be open. -/
+theorem _root_.Flow.omegaLimit_eq_orbit_of_invariant {Z E : Type*} [TopologicalSpace Z]
+    [T2Space Z] [NormedAddCommGroup E] [NormedSpace ℝ E] (hE : finrank ℝ E = 2)
+    (φ : Flow ℝ Z) {W : Set Z} (hinv : IsInvariant φ W) [ChartedSpace E W]
+    [HasJordanSeparation W] (x : Z)
     {K : Set Z} (hK : IsCompact K) (hKW : K ⊆ W) (hx : φ.forwardOrbit x ⊆ K)
     (h0 : ∀ y ∈ omegaLimit atTop φ {x}, ∃ t, φ t y ≠ y) :
     ∃ y, 0 < φ.minimalPeriod y ∧ omegaLimit atTop φ {x} = Flow.orbit φ y := sorry
