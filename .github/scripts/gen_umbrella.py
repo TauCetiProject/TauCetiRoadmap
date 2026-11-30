@@ -25,19 +25,21 @@ everything that this needs, read from the READMEs:
 - A dependency comes only from a statement of dependency. A section needs what the `*Needs:*` and
   `*Prerequisites:*` lines in its text name (a line runs to the end of its paragraph): bare ids
   and `Layer k` are its own roadmap's, and citations (`Name §1.2`, `Name §§1.1–1.3 and 2.4`,
-  `Name Layers 3 and 5`, `Name A5.3`, ...) another roadmap's. A layer id may be lettered
-  (`Layer A`, `Layer PD`, `Layer ALS.F`) wherever it may be numeric, at any place of a list or a
-  range (`Name Layers B and 8`, `Name Layers A–C`); a range with a lettered end is the layer
-  headings of one level from one end to the other, in README order, and no unit carries a lettered
-  id, so a reference to one needs nothing. `Mathlib ...` and `Tau Ceti ...` name nothing, and stop
-  the reading of local ids only to the next `;`, sentence, list item, table row or cell, or blank
-  line (an ordinary sentence opener such as `The` or `For` is not taken for a name). A reference
-  counts unless a cue governs it: a negation right before it (`no Layer 6 input`,
+  `Name Layers 3 and 5`, `Name §3.1 or §3.2`, `Name A5.3`, ...) another roadmap's. A layer id may
+  be lettered (`Layer A`, `Layer PD`, `Layer ALS.F`) wherever it may be numeric, at any place of a
+  list or a range (`Name Layers B and 8`, `Name Layers A–C`); a range with a lettered end is the
+  layer headings of one level from one end to the other, in README order, and no unit carries a
+  lettered id, so a reference to one needs nothing. `Mathlib ...` and `Tau Ceti ...` name nothing,
+  and stop the reading of local ids only to the next `;`, sentence, list item, table row or cell,
+  or blank line (an ordinary sentence opener such as `The` or `For` is not taken for a name). A
+  reference counts unless a cue governs it: a negation right before it (`no Layer 6 input`,
   `without using §0.16`) or a negated predicate right after it (`Layer 0 is not needed`), or a cue
   naming it a consumer (`§4.5 consumes it`, `used by §§4.4 and 4.5`). A cue acts on the reference
-  it governs, never on the rest of the sentence (`ASIDE_CUES`). A section without such a line
-  needs what the `Dependencies` subsection of its layer cites of other roadmaps. The rest of the
-  text (statements, routes, checks, examples, remarks) needs nothing.
+  it governs, never on the rest of the sentence (`ASIDE_CUES`); a list (references joined by `,`,
+  `and`, `or`) is governed whole, and so is a range, its ends and the ids between them
+  (`no Layers 3–6 input`, `§§2.1–2.4 consume it`, `used by Name Layers A–C`). A section without
+  such a line needs what the `Dependencies` subsection of its layer cites of other roadmaps. The
+  rest of the text (statements, routes, checks, examples, remarks) needs nothing.
 - A layer that has sections is not an item: no pull request completes it as such, it is
   done when its sections are. A need of it is a need of each of its sections (and of the
   sections of the layers nested in it); a unit's need of the layer it is in creates
@@ -142,7 +144,7 @@ UNRESOLVED_SHOWN = 20
 #
 # The base pattern reads a roadmap's name followed by its FIRST id: `Name §1.2`, `Name §§1.2`,
 # `Name Layer 3`, `Name Layer A`, `Name A1.2`. `read_citations` reads on from the end of each match:
-# lists (`, 2.3`, ` and 3.5`, `, and §3.5`, `, Layers 4, 5`, `Layers B and 8`), ranges (`§§2.1–2.9`,
+# lists (`, 2.3`, ` and 3.5`, ` or §3.5`, `, Layers 4, 5`, `Layers B and 8`), ranges (`§§2.1–2.9`,
 # `AL.3.2.1–AL.3.3.2`, `Layers A–C`), clause labels (`6.2a (a)`) and a list wrapped onto the next
 # line. A layer id may be lettered (`A`, `PD`, `ALS.F`) wherever it may be numeric. It also reads
 # starts the base pattern misses, each with its own form:
@@ -172,8 +174,8 @@ CLAUSE = re.compile(r"[ \t]?\((?:[a-z]|[ivx]{1,5}|\d{1,2}|[a-z]?\d?′{1,2}|[a-z
 # a descriptive parenthetical inside a list, attached or after a space, over a line break but not a
 # paragraph
 ASIDE = re.compile(r"[ \t]?\((?:[^()\n]|\n(?![ \t]*\n))*\)")
-LIST_SEP = re.compile(r"(?:," + GAP + r"(?:and" + GAP + r")?|(?:[ \t]+|[ \t]*\n[ \t]*)and" + GAP
-                      + r"|[ \t]*&[ \t]*)")   # `and` may open a wrapped line, not a quote
+LIST_SEP = re.compile(r"(?:," + GAP + r"(?:(?:and|or)" + GAP + r")?|(?:[ \t]+|[ \t]*\n[ \t]*)(?:and|or)" + GAP
+                      + r"|[ \t]*&[ \t]*)")   # `and`, `or` may open a wrapped line, not a quote
 RANGE_SEP = re.compile(r"(?:[ \t]*–" + GAP + r"|-)")
 SIGN = re.compile(r"§§?[ \t]?")
 LAYER_WORD = re.compile(r"[Ll]ayers?[ \t]+")
@@ -219,14 +221,16 @@ def cited_id(m: re.Match) -> tuple[str, bool]:
 class Cite:
     """One id a README cites: `line` is where the id is written, `pos` the offset in the README
     where the citation begins (the roadmap's name, or the sign of `§3.4 of Name`); `form` records
-    how it was read."""
+    how it was read; `end`, when the citation's text goes on past its ids, is where it ends (after
+    the name of `§3.4 of Name`, after the closing quote of `Name, "Layer 9: ..."`)."""
 
-    __slots__ = ("citer", "line", "pos", "cited", "kind", "id", "form", "range_of", "at")
+    __slots__ = ("citer", "line", "pos", "cited", "kind", "id", "form", "range_of", "at", "end")
 
-    def __init__(self, citer, line, pos, cited, kind, ident, form, range_of=None, at=None):
+    def __init__(self, citer, line, pos, cited, kind, ident, form, range_of=None, at=None, end=None):
         self.citer, self.line, self.pos, self.cited = citer, line, pos, cited
         self.kind, self.id, self.form, self.range_of = kind, ident, form, range_of
         self.at = at                     # the offset of the id itself, when it is written there
+        self.end = end
 
 
 def _line_of(starts: list[int], pos: int) -> int:
@@ -437,7 +441,9 @@ def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
                     kind, first, signed, end, group = "section", m.group("sec").rstrip("."), True, m.end("sec"), "sec"
                 taken.add(npos)
                 at = off + m.start()
-                out.append(Cite(citer, no, at, name, kind, first, form, None, off + m.start(group)))
+                close = line.find('"', end) if form == "quoted" else -1
+                stop = off + m.end() if form == "reverse" else off + close + 1 if close >= 0 else None
+                out.append(Cite(citer, no, at, name, kind, first, form, None, off + m.start(group), stop))
                 if form == "reverse":
                     continue
                 op = opener(m.group(0))
@@ -1356,7 +1362,7 @@ FULL_STOP = re.compile(r"\.(?=\s+[A-Z§*(`\x00\x01]|\s*$)")
 ABBREVIATION = re.compile(r"(?<![\w.])(?:e\.g|i\.e|[cC]f|resp|Thm|Prop|Sect|Lem|Cor|Def|Rem|Ex|Eq|Ch|Fig"
                           r"|[vV]ol|pp?|[nN]o)$")
 NEEDS_TOKEN = re.compile(r"(?P<sign>§§?|\bSections?\b)\s?|(?P<layer>\b[Ll]ayers?\b)"
-                         r"|(?P<range>[ \t]*[–-][ \t]*)|(?P<sep>,|\band\b|&)"
+                         r"|(?P<range>[ \t]*[–-][ \t]*)|(?P<sep>,|\band\b|\bor\b|&)"
                          r"|(?P<id>" + HYPH + "|" + SIGNED_TOK + r")|(?P<stop>\x00)|(?P<code>\x01)|(?P<other>\S)")
 REVERSE_OF = re.compile(r"\s+(?:the\s+roadmap\s+)?[A-Z\x00]")     # after `of`: `§3.4 of Name`
 
@@ -1584,7 +1590,9 @@ def statement_clauses(text: str, a: int, b: int, names: set[str],
     using §0.16`), when a negated predicate follows it (`Layer 0 is not needed`), or when it is
     the consumer: a verb with the present unit for object follows it (`§§4.4 and 4.5 consume it`),
     or it follows a consumer phrase (`used by §§4.4 and 4.5`, `D0.16 feeds D0.22`). `ASIDE_CUES`
-    lists the words; what they do not govern counts."""
+    lists the words; what they do not govern counts. A range of its own roadmap's ids (`Layers 3–6`,
+    `§§2.1–2.4`) is one reference, from its first end to its last: a cue governs it whole, both ends
+    and the ids between them, as it governs a citation's range."""
     seg = text[a:b]
     prepared, words = _prepared(seg, names), _cue_text(seg)
     pieces, sentence, pos = [], 0, 0
@@ -1604,8 +1612,18 @@ def statement_clauses(text: str, a: int, b: int, names: set[str],
         ids = [(k, i, r, a + start + off) for k, i, r, off in clause_ids(prepared[start:end], names)]
         lo = bisect.bisect_left(cites, (a + start, -1))
         hi = bisect.bisect_left(cites, (a + end, -1))
-        refs = sorted({(p - a - start, e - a - start) for p, e in cites[lo:hi]}
-                      | {(p - a - start, p - a - start + len(i)) for _k, i, _r, p in ids})
+        # a range is one reference from its first end to its last; its last end (where the ids between
+        # the ends are read too) takes the cue found for the range
+        spans: list[tuple[int, int]] = []
+        joined: dict[int, int] = {}              # the offset of a range's last end -> that of its first
+        for n, (_k, i, r, p) in enumerate(ids):
+            s, e = p - a - start, p - a - start + len(i)
+            if r is not None and n and ids[n - 1][1] == r:
+                joined[s] = spans[-1][0]
+                spans[-1] = (spans[-1][0], e)
+            else:
+                spans.append((s, e))
+        refs = sorted({(p - a - start, e - a - start) for p, e in cites[lo:hi]} | set(spans))
         said = words[start:end]
         aside: dict[int, tuple[str, str]] = {}
         # the lists: references joined only by `,`, `and`, `or`
@@ -1634,6 +1652,9 @@ def statement_clauses(text: str, a: int, b: int, names: set[str],
                           or OPENS_STATEMENT.match(said, ref[1])):
                     break
                 aside.setdefault(a + start + ref[0], ("consumer", " ".join(phrase.group(0).split())))
+        for last, first in joined.items():
+            if a + start + first in aside:
+                aside[a + start + last] = aside[a + start + first]
         out.append(Clause(a + start, a + end, sentence, ids, aside))
     return out
 
@@ -1723,7 +1744,8 @@ class Tree:
         # item: a section takes other roadmaps' units from there)
         ends: dict[int, int] = {}
         for c in cites:
-            ends[c.pos] = max(ends.get(c.pos, c.pos), (c.at + len(c.id)) if c.at is not None else c.pos)
+            ends[c.pos] = max(ends.get(c.pos, c.pos), (c.at + len(c.id)) if c.at is not None else c.pos,
+                              c.end or c.pos)
         cite_pos = sorted(ends.items())
         spans = [("*Needs:*", no, a, b) for no, a, b in rm.needs]
         spans += [("Dependencies", no, a, b) for no, _lvl, a, b in rm.dependency_subsections()]

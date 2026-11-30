@@ -273,36 +273,146 @@ The comparison is FamRoute Layer A; Layer A of the route is not this roadmap's.
             "Zeta": "# Roadmap: zeta\n\n### 1.1 Needed only by the comparison\n", **SUPPLIERS}
 
 
-# The grid of two-layer lists on a statement of dependency, over `lettered_family`: the first and the
-# later id lettered (`L`) or numeric (`N`), written in FamRoute (local) or after `FamRoute` in FamOther
-# (qualified), as `Layer x and Layer y` or `Layers x and y`, the excluded layer first or later, under no
-# cue, a negation before or after the list, or a consumer cue. Each cell has a control: the same sentence
-# with each layer replaced by its section (`§A.1 and §9.1`, `§§A.1 and 9.1`).
-EXCLUDED, KEPT = {"L": "A", "N": "8"}, {"L": "C", "N": "9"}
+def range_family(local: str, other: str) -> dict:
+    """A root family whose roadmap FamRoute has, after the layer 0 of its citing section 0.1, the
+    layers of `RANGE_ORDER` in that order, each with one section `<k>.1`, those of `RANGE_EXCLUDED`
+    titled `COMPARISON`; `local` is the *Needs:* line of 0.1, `other` that of FamOther.1.1."""
+    route = "# Roadmap: route\n\n## Layer 0: the citing section\n\n### 0.1 Cites\n\n" + f"*Needs:* {local}.\n\n"
+    route += "".join(f"## Layer {k}: {COMPARISON if k in RANGE_EXCLUDED else 'the route, ' + k}\n\n### {k}.1 Under "
+                     f"layer {k}\n\n" for k in RANGE_ORDER)
+    return {"Fam": "# Roadmap: f\n\n- [Route](FamRoute/README.md)\n- [Other](FamOther/README.md)\n",
+            "Fam/FamRoute": route,
+            "Fam/FamOther": f"# Roadmap: other\n\n### 1.1 Cites the route\n\n*Needs:* {other}.\n", **SUPPLIERS}
+
+
+RANGE_ORDER = ["A", "B", "C", "D", "E", "1", "2", "3", "4", "5", "F"]
+RANGE_EXCLUDED = {"A", "D", "2", "5"}
+# for each kind of ends, a range with an excluded end and one with an excluded layer inside only
+RANGES = {"L–L": {"end": ("B", "D"), "interior": ("C", "E")}, "L–N": {"end": ("E", "2"), "interior": ("E", "3")},
+          "N–N": {"end": ("3", "5"), "interior": ("1", "3")}, "N–L": {"end": ("5", "F"), "interior": ("4", "F")}}
+# The cues of the grid, before or after the references.
 CUES = {"no cue": "{}", "negation before": "no {} input", "negation after": "{} are not needed",
-        "consumer": "used by {}"}
+        "consumer before": "used by {}", "consumer after": "{} consume it"}
+# In `lettered_family` the lists take A and 8 (excluded) and C and 9 (of the goal).
+EXCLUDED, KEPT = {"L": "A", "N": "8"}, {"L": "C", "N": "9"}
 
 
-def layer_list_grid() -> list[dict]:
-    """The cells of the grid: name, cue, the excluded layer, and the (B.2, FamOther.1.1) *Needs:*
-    lines of the sentence with layers and of its control with sections. Both lines also need C.1, so
-    that the lettered layer C of the goal, which needs nothing, and its control `§C.1` leave the same
-    files."""
+def spelled(ids: list[str]) -> str:
+    return ", ".join(ids[:-1]) + " and " + ids[-1]
+
+
+def layer_grid() -> list[dict]:
+    """The cells of the grid of layer references on a statement of dependency, two shapes:
+    - list: a list of two layers over `lettered_family`, the first and the later id lettered (`L`) or
+      numeric (`N`), as `Layer x and Layer y` or `Layers x and y`, the excluded layer first or later;
+      its control writes each layer's section (`§A.1 and §9.1`, `§§A.1 and 9.1`), both sentences
+      needing C.1 besides, so that the lettered layer C of the goal, which needs nothing, and `§C.1`
+      leave the same files;
+    - range: `Layers x–y` over `range_family`, its ends lettered or numeric, an excluded layer at an
+      end or only inside; its controls spell the range out (`Layers B, C and D`) and, for numeric
+      ends, write its sections (`§§3.1, 4.1 and 5.1`);
+    each written in FamRoute (local) or after `FamRoute` in FamOther (qualified), under each of `CUES`.
+    A cell: name, family, citer, cue, the excluded layers, the (FamRoute citer, FamOther.1.1) *Needs:*
+    lines of the sentence (`form`) and of each control."""
     cells = []
+
+    def lines(family, citer, cue, refs):
+        local, neutral = ("C.1; ", "C.1") if family == "lettered" else ("", "Alpha §1.2")
+        sentence = CUES[cue].format(refs if citer == "local" else "FamRoute " + refs)
+        if citer == "local":
+            return (local + sentence, "Alpha §1.2")
+        return (neutral, ("FamRoute §C.1; " if family == "lettered" else "") + sentence)
+
     for first, later, citer, number, excluded, cue in itertools.product(
             "LN", "LN", ("local", "qualified"), ("singular", "plural"), ("first", "later"), CUES):
         x, y = (EXCLUDED[first], KEPT[later]) if excluded == "first" else (KEPT[first], EXCLUDED[later])
-        forms = {"layers": f"Layer {x} and Layer {y}" if number == "singular" else f"Layers {x} and {y}",
-                 "sections": f"§{x}.1 and §{y}.1" if number == "singular" else f"§§{x}.1 and {y}.1"}
-        cell = {"name": f"{first} then {later}, {citer}, {number}, excluded {excluded}, {cue}", "cue": cue,
-                "excluded": x if excluded == "first" else y}
-        for form, refs in forms.items():
-            if citer == "local":
-                cell[form] = ("C.1; " + CUES[cue].format(refs), "Alpha §1.2")
-            else:
-                cell[form] = ("C.1", "FamRoute §C.1; " + CUES[cue].format("FamRoute " + refs))
-        cells.append(cell)
+        layers = f"Layer {x} and Layer {y}" if number == "singular" else f"Layers {x} and {y}"
+        sections = f"§{x}.1 and §{y}.1" if number == "singular" else f"§§{x}.1 and {y}.1"
+        cells.append({"name": f"list, {first} then {later}, {citer}, {number}, excluded {excluded}, {cue}",
+                      "family": "lettered", "citer": citer, "cue": cue, "excluded": [x if excluded == "first" else y],
+                      "form": lines("lettered", citer, cue, layers),
+                      "controls": {"sections": lines("lettered", citer, cue, sections)}})
+    for (ends, ranges), citer, where, cue in itertools.product(RANGES.items(), ("local", "qualified"),
+                                                                ("end", "interior"), CUES):
+        x, y = ranges[where]
+        ids = RANGE_ORDER[RANGE_ORDER.index(x):RANGE_ORDER.index(y) + 1]
+        controls = {"spelled out": lines("range", citer, cue, "Layers " + spelled(ids))}
+        if ends == "N–N":
+            controls["sections"] = lines("range", citer, cue, "§§" + spelled([f"{k}.1" for k in ids]))
+        cells.append({"name": f"range, {ends}, {citer}, excluded at {where}, {cue}", "family": "range",
+                      "citer": citer, "cue": cue, "excluded": [k for k in ids if k in RANGE_EXCLUDED],
+                      "form": lines("range", citer, cue, f"Layers {x}–{y}"), "controls": controls})
     return cells
+
+
+# The cue kinds, each with the place it is read in: before the references, after them, or (with `;`)
+# in the clause it is written in.
+CUE_KINDS = {"no cue": "{}", "negation before": "no {} input", "negated verb before": "does not use {}",
+             "negation after": "{} are not needed", "consumer before": "used by {}",
+             "consumer after": "{} consume it"}
+CUE_BEFORE = ("negation before", "negated verb before", "consumer before")
+# The forms a reference takes on a statement of dependency, over `lettered_family` (8 excluded, 9 of the
+# goal): (name, local or qualified, the form, a plainer control naming the same units). FamRoute is the
+# local roadmap (in B.2), FamOther writes the qualified forms.
+REFERENCE_FORMS = [
+    ("singular", "local", "Layer 8", "§8.1"),
+    ("singular", "qualified", "FamRoute Layer 8", "FamRoute §8.1"),
+    ("plural list", "local", "Layers 8 and 9", "§§8.1 and 9.1"),
+    ("plural list", "qualified", "FamRoute Layers 8 and 9", "FamRoute §§8.1 and 9.1"),
+    ("list with or", "local", "Layer 8 or Layer 9", "Layers 8 and 9"),
+    ("list with or", "qualified", "FamRoute Layer 8 or Layer 9", "FamRoute Layers 8 and 9"),
+    ("list with or, one sign", "local", "Layers 8 or 9", "Layers 8 and 9"),
+    ("list with or, one sign", "qualified", "FamRoute Layers 8 or 9", "FamRoute Layers 8 and 9"),
+    ("layer range", "local", "Layers 8–9", "Layers 8 and 9"),
+    ("layer range", "qualified", "FamRoute Layers 8–9", "FamRoute Layers 8 and 9"),
+    ("section range", "local", "§§8.1–9.1", "§§8.1 and 9.1"),
+    ("section range", "qualified", "FamRoute §§8.1–9.1", "FamRoute §§8.1 and 9.1"),
+    ("lettered range", "local", "Layers C–9", "Layers C, PD, ALS.F, 8 and 9"),
+    ("lettered range", "qualified", "FamRoute Layers C–9", "FamRoute Layers C, PD, ALS.F, 8 and 9"),
+    ("parenthesis of ids", "local", "(Layers 8 and 9)", "Layers 8 and 9"),
+    ("parenthesis of ids", "qualified", "FamRoute (Layers 8 and 9)", "FamRoute Layers 8 and 9"),
+    ("of Name", "qualified", "Layer 8 of FamRoute", "FamRoute Layer 8"),
+    ("of Name, section", "qualified", "§8.1 of FamRoute", "FamRoute §8.1"),
+    ("name in bold", "qualified", "**FamRoute** Layers 8 and 9", "FamRoute Layers 8 and 9"),
+    ("name in code font", "qualified", "`FamRoute` Layers 8 and 9", "FamRoute Layers 8 and 9"),
+    ("parenthesised title", "local", "Layer 8 (the comparison)", "Layer 8"),
+    ("parenthesised title", "qualified", "FamRoute Layer 8 (the comparison)", "FamRoute Layer 8"),
+    ("list past a parenthesis", "local", "Layers 8 (the comparison) and 9", "Layers 8 and 9"),
+    ("list past a parenthesis", "qualified", "FamRoute Layers 8 (the comparison) and 9", "FamRoute Layers 8 and 9"),
+    ("two citations with and", "qualified", "FamRoute Layer 8 and FamRoute Layer 9", "FamRoute Layers 8 and 9"),
+    ("two clauses with ;", "local", "Layer 8; Layer 9", None),
+    ("two clauses with ;", "qualified", "FamRoute Layer 8; FamRoute Layer 9", None),
+    ("bare ids", "local", "8.1 and 9.1", "§§8.1 and 9.1"),
+    ("bare ids", "qualified", "FamRoute 8.1 and 9.1", "FamRoute §§8.1 and 9.1"),
+    ("Section sign", "local", "Sections 8.1 and 9.1", "§§8.1 and 9.1"),
+    ("lower-case layer", "qualified", "FamRoute layers 8 and 9", "FamRoute Layers 8 and 9"),
+    ("conventions", "qualified", "FamRoute (its Conventions and Layers 8 and 9)", "FamRoute Layers 8 and 9"),
+    ("quoted heading", "qualified", 'FamRoute, "Layer 8: the comparison"', "FamRoute Layer 8"),
+    ("wrapped over a line", "qualified", "FamRoute\nLayers 8 and 9", "FamRoute Layers 8 and 9"),
+    ("name in words", "qualified", "Fam Route Layers 8 and 9", "FamRoute Layers 8 and 9"),
+    ("package prefix", "qualified", "TauCetiRoadmap.FamRoute Layers 8 and 9", "FamRoute Layers 8 and 9"),
+]
+
+
+def form_cue_pairs() -> list[dict]:
+    """Each (form, cue kind) with the *Needs:* lines (B.2, FamOther.1.1) of the form under the cue and
+    of its control. Two clauses joined by `;` are read apart, a cue governing the clause it is in: the
+    control writes the cue on that clause alone."""
+    pairs = []
+    for (name, citer, form, control), (cue, template) in itertools.product(REFERENCE_FORMS, CUE_KINDS.items()):
+        sentence = template.format(form)
+        if control is None:                        # `x; y`: the cue stays in its own clause
+            x, y = form.split("; ")
+            control = template.format(x) + "; " + y if cue in CUE_BEFORE else x + "; " + template.format(y)
+        else:
+            control = template.format(control)
+        lines = {k: (s, "Alpha §1.2") if citer == "local" else ("B.1", s)
+                 for k, s in (("form", sentence), ("control", control))}
+        pairs.append({"name": f"{name}, {citer}, {cue}", "citer": citer, "cue": cue, **lines})
+    return pairs
+
+
+ERROR_LINE = re.compile(r"^error: umbrellas/GRH\.toml: \S+: (\S+) needs .*, in FamRoute Layer (\S+) \(", re.M)
 
 
 def excluded_error(citer: str, ref: str, layer: str) -> str:
@@ -1645,36 +1755,96 @@ Gamma §2.1.
             for rel, line in (("FamRoute", 19), ("FamOther", 7)):
                 assert f"{rule}: TauCetiRoadmap/Fam/{rel}/README.md:{line}: REF (cue:" in runs[1][1], (template, runs)
 
-    def test_every_cell_of_a_layer_list_reads_as_its_section_control(self) -> None:
-        # each cell of `layer_list_grid` against its control: the same exit status, the same report with
-        # `§A.1` and `§8.1` written `Layer A` and `Layer 8`, the same files; with no cue the excluded layer
-        # is the one error, under a cue nothing is
-        cells = layer_list_grid()
-        jobs = [(n, form) for n in range(len(cells)) for form in ("layers", "sections")]
+    def run_pairs(self, prefix: str, jobs: list[tuple[str, str, tuple[str, str]]]) -> dict:
+        """Run `--fix`, in parallel, for each (key, family, (FamRoute citer's line, FamOther.1.1's line))
+        on a tree of that family (`lettered`: `lettered_family`, citer B.2; `range`: `range_family`,
+        citer 0.1): key -> the exit status, the (unit, excluded layer) of each error, sorted, the needs
+        of the two citers, the written files and the output."""
+        families = {"lettered": (lettered_family, "FamRoute.B.2"), "range": (range_family, "FamRoute.0.1")}
 
         def run(job):
-            n, form = job
-            root = self.root / f"grid-{n}-{form}"
-            self.tree(root, lettered_family(*cells[n][form]), EXCLUDING)
+            key, family, lines = job
+            make, citer = families[family]
+            root = self.root / f"{prefix}-{key}"
+            self.tree(root, make(*lines), EXCLUDING)
             code, output = self.run_script("--fix", root=root)
-            return code, output, self.files_of(root)
+            items = self.items_of(root)
+            return {"code": code, "errors": sorted(ERROR_LINE.findall(output)), "output": output,
+                    "needs": (items[citer]["needs"], items["FamOther.1.1"]["needs"]), "files": self.files_of(root)}
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=min(16, os.cpu_count() or 4)) as pool:
-            results = dict(zip(jobs, pool.map(run, jobs)))
-        assert len(cells) == 128
+            return dict(zip((key for key, _f, _l in jobs), pool.map(run, jobs)))
+
+    def test_every_cell_of_a_layer_list_or_range_reads_as_its_controls(self) -> None:
+        # each cell of `layer_grid` against each of its controls: the same exit status, the same excluded
+        # layers reported for the same units, the same needs of the citing units, the same files (a list
+        # also the same output, `§A.1` and `§8.1` written `Layer A` and `Layer 8`); with no cue exactly the
+        # excluded layers of the cell are errors, under a cue nothing is and the citers need nothing
+        cells = layer_grid()
+        jobs = [(f"{n}-{k}", cell["family"], lines) for n, cell in enumerate(cells)
+                for k, lines in (("form", cell["form"]), *cell["controls"].items())]
+        results = self.run_pairs("grid", jobs)
+        assert len(cells) == 2 ** 5 * len(CUES) + len(RANGES) * 4 * len(CUES)
         for n, cell in enumerate(cells):
             with self.subTest(cell["name"]):
-                code, output, files = results[(n, "layers")]
-                control_code, control_output, control_files = results[(n, "sections")]
-                expected = control_output.replace("§A.1", "Layer A").replace("§8.1", "Layer 8")
-                assert (code, output) == (control_code, expected), (cell, output, control_output)
-                assert files == control_files, cell
-                errors = [line for line in output.splitlines() if line.startswith("error: umbrellas/")]
+                form = results[f"{n}-form"]
+                for k in cell["controls"]:
+                    control = results[f"{n}-{k}"]
+                    for part in ("code", "errors", "needs", "files"):
+                        assert form[part] == control[part], (cell["name"], k, part, form[part], control[part])
+                    if cell["family"] == "lettered":
+                        expected = control["output"].replace("§A.1", "Layer A").replace("§8.1", "Layer 8")
+                        assert form["output"] == expected, (cell["name"], form["output"], control["output"])
+                layers = sorted(layer for _unit, layer in form["errors"])
                 if cell["cue"] == "no cue":
-                    assert code == 1 and len(errors) == 1, (cell, output)
-                    assert f"needs FamRoute Layer {cell['excluded']}" in errors[0], (cell, output)
+                    assert form["code"] == 1 and layers == sorted(cell["excluded"]), (cell["name"], form["errors"])
                 else:
-                    assert code == 0 and not errors, (cell, output)
+                    assert form["code"] == 0 and not layers, (cell["name"], form["errors"])
+                    if cell["family"] == "range":
+                        citing = form["needs"][0 if cell["citer"] == "local" else 1]
+                        assert citing == [], (cell["name"], form["needs"])
+
+    def test_every_form_reads_as_its_control_under_every_cue(self) -> None:
+        # each pair of `form_cue_pairs` against its control: the same exit status, the same excluded
+        # layers reported for the same units, the same needs and files; with no cue every form names
+        # the excluded Layer 8 (or the layers of the lettered range), under a cue on all of it nothing
+        pairs = form_cue_pairs()
+        results = self.run_pairs("pair", [(f"{n}-{k}", "lettered", p[k]) for n, p in enumerate(pairs)
+                                          for k in ("form", "control")])
+        assert len(pairs) == len(REFERENCE_FORMS) * len(CUE_KINDS)
+        for n, pair in enumerate(pairs):
+            with self.subTest(pair["name"]):
+                form, control = results[f"{n}-form"], results[f"{n}-control"]
+                for part in ("code", "errors", "needs", "files"):
+                    assert form[part] == control[part], (pair["name"], part, form[part], control[part])
+                if pair["cue"] == "no cue":
+                    assert form["code"] == 1 and form["errors"], (pair["name"], form["errors"])
+                elif ";" not in pair["form"][0] + pair["form"][1]:
+                    assert form["code"] == 0 and not form["errors"], (pair["name"], form["errors"])
+
+    def test_a_cue_governs_a_local_range_whole(self) -> None:
+        # a cue on a range of the roadmap's own layers governs it whole, both ends and the layers between:
+        # `no Layers C–9 input` in B.2 is no error and no need, as the range spelled out in B.2 and the
+        # range after `FamRoute` in FamOther are; so `used by`, a negation after it, and a numeric range
+        bare = self.root / "range-uncued"
+        self.tree(bare, lettered_family("Layers C–9", "Alpha §1.2"), EXCLUDING)
+        code, output = self.run_script("--fix", root=bare)
+        assert code == 1 and self.items_of(bare)["FamRoute.B.2"]["needs"] == ["FamRoute.9.1"], output
+        sentences = ("no Layers C–9 input", "used by Layers C–9", "Layers C–9 are not needed", "no Layers 8–9 input")
+        for i, sentence in enumerate(sentences):
+            spelled_out = sentence.replace("C–9", "C, PD, ALS.F, 8 and 9").replace("8–9", "8 and 9")
+            for j, (local, other, citer) in enumerate(((sentence, "Alpha §1.2", "FamRoute.B.2"),
+                                                       (spelled_out, "Alpha §1.2", "FamRoute.B.2"),
+                                                       ("B.1", sentence.replace("Layers", "FamRoute Layers"),
+                                                        "FamOther.1.1"))):
+                root = self.root / f"range-cued{i}{j}"
+                self.tree(root, lettered_family(local, other), EXCLUDING)
+                code, output = self.run_script("--fix", root=root)
+                assert code == 0 and "error" not in output, (local, other, output)
+                needs = self.items_of(root)[citer]["needs"]
+                assert needs == [], (local, other, needs)
+                code, output = self.run_script(root=root)
+                assert code == 0 and "Umbrellas in sync" in output, (local, other, output)
 
     def test_a_mixed_layer_list_keeps_its_qualifier(self) -> None:
         # `FamRoute Layers B and 8` names FamRoute Layer B, of the goal, and FamRoute Layer 8, excluded: the

@@ -112,8 +112,10 @@ roadmaps' READMEs:
   those statements a reference creates no need when a negation governs it
   (`no Layer 6 input`, `Layer 0 is not needed`) or a cue names it a consumer
   (`§4.5 consumes it`, `used by §4.4`); a cue acts only on the reference it
-  governs. The cue words are one closed list in the script, and `--stats`
-  lists every reference they set aside.
+  governs, a list (references joined by `,`, `and`, `or`) and a range
+  (`no Layers 3–6 input`, `used by Name Layers A–C`) whole. The cue words are
+  one closed list in the script, and `--stats` lists every reference they set
+  aside.
 - A layer that has sections is not an item, since no pull request completes it
   as such: a need of it is a need of each of its sections. A layer without
   sections is an item, the unit of work; it needs what the `*Needs:*` and
