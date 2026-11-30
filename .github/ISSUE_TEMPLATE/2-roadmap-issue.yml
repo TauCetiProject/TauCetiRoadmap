@@ -442,6 +442,7 @@ body:
         - LocallyAnalyticRepresentationsOfLocalGroups
         - LogicAndDefinabilityInNumberTheory
         - LorentzianGeometry
+        - LovaszLocalLemma
         - LovaszThetaFunction
         - LubinTateFormalModulesAndQuasiCanonicalLifts
         - MCMCAsymptoticVariance
