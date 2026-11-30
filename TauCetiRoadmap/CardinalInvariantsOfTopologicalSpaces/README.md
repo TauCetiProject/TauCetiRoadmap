@@ -47,7 +47,8 @@ separation axioms are the only other inputs.
   for a finite `κ` is discrete. The same holds when every point is the intersection of finitely
   many open sets (`PseudoCharacterLE X κ` with `κ` finite): the intersection is open, and an
   empty family has intersection `X`, which then is the one point `x`.
-- Juhász's tract adds `ℵ₀` to every invariant, so its inequalities concern infinite bounds. The
+- Juhász's tract adds `ω` to the density, cellularity, Lindelöf degree and spread, so its
+  inequalities concern infinite bounds. The
   statements below allow finite `κ` where they remain true, and each route treats that case
   through Remark F.
 
@@ -69,7 +70,7 @@ For `X` and `κ`:
   members.
 
 Juhász, *Cardinal functions in topology — ten years later*, Definitions 1.6–1.9, 1.14, 1.15
-and 1.21 (with the convention of adding `ω`).
+and 1.21 (Definitions 1.6–1.9 with the convention of adding `ω`).
 
 ### 1.2 Hausdorff spaces and their dense sets
 
@@ -291,9 +292,10 @@ regular and normal.
   `U_e`. For `s : ℕ → Bool` the set `F_s = ⋂ₙ closure U_(s|n)` is nonempty by compactness, and
   `F_s ∩ F_t = ∅` for `s ≠ t`. A point chosen in each `F_s` gives an injection, so `𝔠 ≤ #X`.
 - `κ > ℵ₀`. For a closed `F` let `χ(F)` be the least size of a family `𝒱` of open sets
-  containing `F` such that every open `U ⊇ F` contains a member of `𝒱`. The open members of a
-  neighbourhood basis of `p` form such a family for `{p}` and conversely, so the hypothesis
-  gives `χ({p}) ≥ κ`; hence a nonempty closed `F` with `χ(F) < κ` has two points. Two facts
+  containing `F` such that every open `U ⊇ F` contains a member of `𝒱`. A family as above for `{p}`
+  is a neighbourhood basis of `p` (and the interiors of the members of any neighbourhood basis
+  of `p` form such a family), so the hypothesis gives `χ({p}) ≥ κ`; hence a nonempty closed `F` with
+  `χ(F) < κ` has two points. Two facts
   about closed sets of the compact Hausdorff, hence normal, space `X`:
   (a) If `F = ⋂_{i ∈ I} F_i` with `F_i` closed and families `𝒱_i` as above, the finite
   intersections of members of `⋃ 𝒱_i` form such a family for `F`, so `χ(F) ≤ ℵ₀ + Σ χ(F_i)`.
@@ -420,7 +422,7 @@ a theorem of this roadmap, and the definitions here are stated in this roadmap's
 - [formal-conjectures](https://github.com/google-deepmind/formal-conjectures) (Google DeepMind,
   Apache-2.0; read at commit 77fb06a). The file
   `FormalConjecturesForMathlib/Topology/CardinalInvariants.lean` defines networks
-  (`TopologicalSpace.IsNetwork`), the density and the network weight as cardinals with `ℵ₀`
+  (its `IsNetwork`), the density and the network weight as cardinals with `ℵ₀`
   added, with basic lemmas (attainment, discrete spaces, subspaces). Its `IsNetwork` is the
   hypothesis of 3.3, which is written out in the statement here. Files in
   `FormalConjectures/Paper/` state, with `sorry`, open problems of Arhangel'skii's 2013 list
@@ -491,7 +493,7 @@ Nothing is used. `TauCeti.mk_le_continuum_of_secondCountableTopology`
   Mathematisch Centrum, Amsterdam, second printing 1983; open at
   <https://ir.cwi.nl/pub/12982>. Definitions 1.6–1.9, 1.14, 1.15, 1.21; results 2.4, 2.5,
   2.7(b), 2.8(b), 2.9(b), 2.15, 2.16, the Corollary of 2.27 (p. 31), 3.11(b), 3.16; notes to
-  Chapters 2 and 3 (pp. 153–154).
+  Chapters 2 and 3 (p. 153).
 - A. V. Arhangel'skii, On the cardinality of bicompacta satisfying the first axiom of
   countability, Soviet Math. Dokl. 10 (1969) 951–955 (cited from Juhász).
 - E. Čech and B. Pospíšil, Sur les espaces compacts, Publ. Fac. Sci. Univ. Masaryk 258 (1938)
