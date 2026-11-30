@@ -638,9 +638,11 @@ Inputs, not restated:
   `Matrix.BlockTriangular.charpoly`, `Matrix.IsUpperHessenberg`, `Matrix.IsUpperTriangular`, the
   unitary and orthogonal groups, singular values and Hermitian eigenvalues, the scoped matrix
   norms.
-- Tau Ceti: the square singular value decomposition, the invariance of singular values under
-  unitary factors and the two-sided unitary orbit classification, the Frobenius seminorm through
-  singular values, the operator Hermitian dilation, and `LinearMap.singularValues_adjoint`.
+- Tau Ceti: the singular value factorization of linear maps, square or rectangular, the square
+  singular value decomposition, the invariance of singular values under unitary factors and the
+  two-sided unitary orbit classification, the rank through `toEuclideanLin`, the Frobenius
+  seminorm through singular values, the operator Hermitian dilation, and
+  `LinearMap.singularValues_adjoint`.
 - MatrixFactorizationsAndSparseElimination: the conventions (Layer 1), enumerations of spectra
   (§1.2), leading blocks (§2.1), Householder reflectors (§5.1) and the QR factorization with its
   uniqueness (§5.2); the definitions are copied verbatim.
