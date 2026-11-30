@@ -1973,8 +1973,11 @@ On Tau Ceti's main branch, later than the revision pinned here:
 
 ### Owned here
 
-- the period rings `A_inf`, `A_max`, `B⁺`, `B_max`, `B_dR⁺`, `B_dR` over `ℂ_p`, the period `t`, the fundamental exact sequence for
-  `B_max`, Tate's vanishing of `H⁰(U, ℂ_p(i))`, Hodge–Tate elimination and the invariants of `B_dR` (Layer 1);
+- the construction over `ℂ_p` of `A_max`, `B⁺`, `B_max`, `B_dR⁺` and `B_dR` from `A_inf`, the structure of `A_inf` and of
+  these rings, the period `t`, the fundamental exact sequence for `B_max`, Tate's vanishing of `H⁰(U, ℂ_p(i))`,
+  Hodge–Tate elimination and the invariants of `B_dR` (Layer 1); the rings themselves are the Witt vectors `W(O♭)` of
+  Mathlib's `PreTilt` (1.1), Mathlib's `BDeRhamPlus` and `BDeRham` of `O_C`, and the rings `A_max`, `B_max⁺`, `B_max`
+  of PadicHodgeTheory §0.5 (7.1);
 - charts and Kummer charts in `A_inf`, the ring `S_B`, and ratios of periods (Layer 2);
 - `B_max`-admissibility, crystalline and potentially crystalline representations, Hodge–Tate jumps, the linear Frobenius,
   and their properties (Layer 3);
