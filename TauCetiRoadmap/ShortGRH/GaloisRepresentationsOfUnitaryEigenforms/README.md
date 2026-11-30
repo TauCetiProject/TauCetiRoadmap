@@ -14,10 +14,11 @@ containing a primitive `5040`-th root of unity has a nonzero component in an aut
 Galois representation is the one attached, in the usual sense, to the base change of `Π` to `GL_n`: continuous and
 semisimple, unramified with the Satake polynomial as characteristic polynomial of Frobenius at the places away from
 `ℓ` where the form is spherical, crystalline at those above `ℓ` with the labelled Hodge–Tate weights given by the
-weight, and compatible with the local Langlands correspondence at the split places away from `ℓ`, and at those above
-`ℓ` for parameters without monodromy whose irreducible constituents are induced from characters of unramified
-extensions. Layer 10 states the results of the roadmap in these terms and says, for each object of the route, how it
-is related to the standard one.
+weight, and compatible with the local Langlands correspondence at the split places away from `ℓ`; at those above `ℓ`,
+for parameters without monodromy whose irreducible constituents are induced from characters of unramified extensions,
+the Frobenius semisimplification of its Weil–Deligne representation agrees with the parameter on the Weil group of an
+unramified extension, and is isomorphic to it when the parameter is a sum of characters. Layer 10 states the results
+of the roadmap in these terms and says, for each object of the route, how it is related to the standard one.
 
 The route works with notions of its own, on which its proofs are stated. "Attached" in the route is weak: a continuous
 semisimple representation whose characteristic polynomials are `ℓ`-adically close to the Hecke polynomials at most
