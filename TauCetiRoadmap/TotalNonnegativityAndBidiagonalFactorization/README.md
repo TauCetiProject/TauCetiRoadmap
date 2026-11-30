@@ -29,10 +29,13 @@ The headline theorems are these.
   Fallat–Vishwakarma for every row).
 
 Everything is stated for real square matrices indexed by `Fin n`, the setting of Mathlib's
-definition. Layer 1 holds Fekete's criterion and Cryer's lemma on leading principal minors;
-Layer 2 the parametrization of totally positive matrices, Whitney density, the Loewner–Whitney
-factorization and the two Gasca–Peña tests; Layer 3 sign changes; Layer 4 the Laplace
-inequalities. Layer 3 uses the density theorem of Layer 2.
+definition; the Desnanot–Jacobi identity is stated over any commutative ring. Layer 1 holds
+Fekete's criterion, Cryer's lemma on leading principal minors and the Desnanot–Jacobi identity
+they use; Layer 2 the parametrization of totally positive matrices, Whitney density, the
+Loewner–Whitney factorization, the two Gasca–Peña tests and a test for lower triangular matrices;
+Layer 3 sign changes; Layer 4 the Laplace inequalities. Layer 2 rests on the
+Lindström–Gessel–Viennot lemma of the roadmap NonintersectingPathsAndLGV (§1.2); Layer 3 uses the
+density theorem of Layer 2, and Layer 4 the identity of Layer 1.
 
 ## Conventions
 
@@ -68,9 +71,7 @@ order at most `k` is positive; every solid minor of order at most `k` is positiv
   all minors of order at most `2` positive and exactly `597` are totally positive; for each matrix
   and each `k ∈ {1, 2, 3}` the two conditions agree.
 
-*Needs:* the Desnanot–Jacobi identity (displayed in the proof of Fomin–Zelevinsky, Lemma 15),
-proved by the implementer from Mathlib's Laplace expansions `Matrix.det_succ_row`,
-`Matrix.det_succ_column`.
+*Needs:* 1.3 (the Desnanot–Jacobi identity), for the three-term identity of the route.
 
 Source: Choudhury, Theorem 2.3 (Fekete 1912, Schoenberg 1955), stated there for rectangular
 matrices. Route: (⇒) is immediate, solid minors being minors. (⇐) by induction on the order
@@ -78,7 +79,7 @@ matrices. Route: (⇒) is immediate, solid minors being minors. (⇐) by inducti
 solid. The tool is a three-term identity: for an `(m + 1) × m` matrix `N` with `m ≥ 2` and row
 positions `a < b < c`, write `N_X` for the `m × m` minor without the rows `X` and `N'_X` for the
 `(m − 1) × (m − 1)` minor without the rows `X` and the last column; then
-`N_b · N'_{ac} = N_a · N'_{bc} + N_c · N'_{ab}`. It is the Desnanot–Jacobi identity for the
+`N_b · N'_{ac} = N_a · N'_{bc} + N_c · N'_{ab}`. It is the Desnanot–Jacobi identity 1.3 for the
 `(m + 1) × (m + 1)` matrix obtained by appending to `N` the unit column at row `b`, with deleted
 rows `a, c` and deleted columns the last two.
 
@@ -102,7 +103,7 @@ If `A` is totally nonnegative and `det A ≠ 0`, every leading principal minor o
 - All `5945` invertible totally nonnegative matrices of order `3` with entries in `{0, 1, 2, 3}`
   have positive leading principal minors.
 
-*Needs:* the Desnanot–Jacobi identity (as in 1.1); Mathlib `Matrix.IsTotallyNonneg.submatrix`,
+*Needs:* 1.3 (rows `i < n`, columns `j < n`); Mathlib `Matrix.IsTotallyNonneg.submatrix`,
 `Matrix.det_succ_column`, `Matrix.det_succ_row`.
 
 Source: Fomin–Zelevinsky, Lemma 15 (Cryer 1973), with its proof. Route: by induction on `n` (the
@@ -110,8 +111,48 @@ leading `(n−1) × (n−1)` block is again totally nonnegative, and invertible 
 shown positive), it suffices that `Δ^{n,n} > 0`, where `Δ^{i,j}` is the minor without row `i` and
 column `j`; all these minors are `≥ 0` and `det A > 0`. Expanding `det A ≠ 0` along the last
 column and along the last row gives `i, j < n` with `Δ^{i,n} > 0` and `Δ^{n,j} > 0`. If
-`Δ^{n,n} = 0`, the Desnanot–Jacobi identity
+`Δ^{n,n} = 0`, the Desnanot–Jacobi identity 1.3
 `Δ^{n,n} Δ^{i,j} − Δ^{n,j} Δ^{i,n} = det A · Δ^{in,jn}` has left side `< 0` and right side `≥ 0`.
+
+### 1.3 The Desnanot–Jacobi identity
+
+Let `R` be a commutative ring, `A : Matrix (Fin (n+2)) (Fin (n+2)) R`, `i < i'` two rows and
+`j < j'` two columns. Write `Δ^{i,j}` for the minor of `A` without row `i` and column `j`, and
+`Δ^{ii',jj'}` for the minor without rows `i, i'` and columns `j, j'`. Then
+`det A · Δ^{ii',jj'} = Δ^{i,j} Δ^{i',j'} − Δ^{i,j'} Δ^{i',j}` (`desnanot_jacobi`). In Lean
+`Δ^{i,j}` is `det (A.submatrix i.succAbove j.succAbove)`, and the rows of `Δ^{ii',jj'}` are
+`i'.succAbove ∘ (i.castPred _).succAbove`: deleting `i'` first leaves `i` at position
+`i.castPred _`, since `i < i'`; likewise for the columns.
+
+**Checks.**
+- Order `2` (`n = 0`): `Δ^{01,01}` is the empty minor `1`, and the identity is
+  `det A = a₀₀ a₁₁ − a₀₁ a₁₀`.
+- `A = [[1, 1, 0], [1, 2, 1], [0, 1, 2]]`, rows `0 < 2`, columns `0 < 2`: `det A = 1`,
+  `Δ^{02,02} = a₁₁ = 2`, `Δ^{0,0} = 3`, `Δ^{2,2} = 1`, `Δ^{0,2} = 1`, `Δ^{2,0} = 1`, and
+  `1 · 2 = 3 · 1 − 1 · 1`.
+- For orders `2, 3, 4` the `1`, `9` and `36` instances (all choices of `i < i'`, `j < j'`) hold as
+  polynomial identities in the entries; for `1000` random integer matrices of orders `2` to `6`
+  with entries in `{−5, …, 5}` all `74200` instances hold.
+
+*Needs:* Tau Ceti `Matrix.det_mul_det_submatrix_adjugate` (Jacobi's complementary minor theorem);
+Mathlib `Matrix.adjugate_fin_succ_eq_det_submatrix`, `Matrix.mvPolynomialX`,
+`Matrix.det_mvPolynomialX_ne_zero`, `RingHom.map_det`.
+
+Source: the identity is displayed in the proof of Fomin–Zelevinsky, Lemma 15, for rows and columns
+`i, n` and `j, n`; the general form and the route are the roadmap's own. Route: apply Jacobi's
+complementary minor theorem with `I` the rows other than `i, i'` and `J` the columns other than
+`j, j'` (`k = n`). Its left side is `det A` times the `2 × 2` minor of `adjugate A` on rows `j, j'`
+and columns `i, i'`, whose entries are `(adjugate A)_{ji} = (−1)^(i+j) Δ^{i,j}` and so on
+(`Matrix.adjugate_fin_succ_eq_det_submatrix`); that minor is
+`(−1)^(i+i'+j+j') (Δ^{i,j} Δ^{i',j'} − Δ^{i,j'} Δ^{i',j})`. On the right the sign is
+`(−1)^((∑ I) + (∑ J))`, and `(∑ I) + (∑ J) = 2 (0 + 1 + ⋯ + (n+1)) − (i + i' + j + j')` has the
+parity of `i + i' + j + j'`; the minor `A[I, J]`, listed by `orderEmbOfFin`, is `Δ^{ii',jj'}`, both
+index maps being the increasing enumeration of the same set. Hence
+`det A · (Δ^{i,j} Δ^{i',j'} − Δ^{i,j'} Δ^{i',j} − det A · Δ^{ii',jj'}) = 0`. For the generic matrix
+`mvPolynomialX` over `MvPolynomial (Fin (n+2) × Fin (n+2)) ℤ`, an integral domain in which its
+determinant is nonzero (`Matrix.det_mvPolynomialX_ne_zero`), the factor `det A` cancels; evaluating
+at the entries of `A` with `MvPolynomial.eval₂Hom (Int.castRingHom R)`, which commutes with
+determinants (`RingHom.map_det`), gives the identity for `A`.
 
 ### Examples
 
@@ -121,8 +162,10 @@ column and along the last row gives `i, j < n` with `Δ^{i,n} > 0` and `Δ^{n,j}
 
 ### Dependencies
 
-1.1 and 1.2 use only Mathlib: `Matrix.IsTotallyNonneg` and its submatrix lemmas,
-`Matrix.det_succ_row`, `Matrix.det_succ_column`.
+1.1 and 1.2 use 1.3, and otherwise Mathlib: `Matrix.IsTotallyNonneg` and its submatrix lemmas,
+`Matrix.det_succ_row`, `Matrix.det_succ_column`. 1.3 uses Tau Ceti's
+`Matrix.det_mul_det_submatrix_adjugate` and Mathlib's `Matrix.mvPolynomialX`,
+`Matrix.det_mvPolynomialX_ne_zero`, `RingHom.map_det`.
 
 ## Layer 2: bidiagonal factorization, initial-minor tests and density
 
@@ -141,22 +184,40 @@ column and along the last row gives `i, j < n` with `Δ^{i,n} > 0` and `Δ^{n,j}
   `[[1, 1, 1], [1, 2, 3], [1, 3, 6]]`; its `19` minors take the values `1, 2, 3, 5, 6`, all
   positive.
 
-*Needs:* Lindström's lemma and Lemmas 6 and 7 of Fomin–Zelevinsky, whose proofs are recalled in
-the route; Mathlib `Matrix.transvection`, `Matrix.diagonal`.
+*Needs:* NonintersectingPathsAndLGV §1.2 (the Lindström–Gessel–Viennot lemma, `det_pathMatrix`);
+Lemmas 6 and 7 of Fomin–Zelevinsky, whose proofs are recalled in the route; Mathlib
+`Matrix.transvection`, `Matrix.diagonal`.
 
-Source: Fomin–Zelevinsky, Theorem 13 (a reformulation of their Theorem 5). Route: (⇐) the product
-is the weight matrix of their planar network `Γ₀` with positive weights (discussion before
-Theorem 13); by Lindström's lemma each minor is a sum, over the families of vertex-disjoint paths
-joining the chosen sources to the chosen sinks, of products of positive weights, and `Γ₀` is
-totally connected, so every such sum is nonempty (Corollaries 3 and 4). (⇒) The initial minors
-of `imaxProduct s d u` are monomials in the parameters, and the map from the `n²` parameters to
-the `n²` initial minors is an invertible monomial transformation (Lemma 6: each initial minor is
-the weight of the unique family of disjoint paths it counts). For totally positive `A` its
-initial minors are positive, so there are positive `s, d, u` with the same initial minors as `A`.
-A matrix whose initial minors are all nonzero is determined by them (Lemma 7: the initial minor
-whose last row and column are `i` and `j` equals `a_{ij}` times a smaller initial minor plus a
-polynomial in the entries `a_{i'j'}` with `i' ≤ i`, `j' ≤ j`, `(i', j') ≠ (i, j)`; induct on
-`i + j`). Hence `A = imaxProduct s d u`.
+Source: Fomin–Zelevinsky, Theorem 13 (a reformulation of their Theorem 5). Route. *The network,
+built here.* Write `imaxProduct s d u` as a product `F₁ ⋯ F_N` of its `N = n(n+1) + 1` factors and
+let `Γ` be the quiver on the vertices `(t, r)`, `0 ≤ t ≤ N`, `r ≤ n`, with an arrow
+`(t − 1, r) → (t, r')` of weight `(F_t)_{r r'}` for every position `(r, r')` where `F_t` can be
+nonzero: the diagonal, and for a bidiagonal factor its one off-diagonal position `(i + 1, i)` or
+`(i, i + 1)`. It is Fomin–Zelevinsky's planar network `Γ₀` (discussion before Theorem 13), drawn
+level by level. Every arrow raises the level by one, so there are finitely many paths between any
+two vertices, and the path matrix `pathMatrix w a b` from the sources `a r = (0, r)` to the sinks
+`b r = (N, r)` is the product `F₁ ⋯ F_N = imaxProduct s d u`, the `(r, r')` entry of a product of
+matrices being the sum over the paths through the levels. A minor on rows `α` and columns `β` is the
+path matrix for the sources `a ∘ α` and the sinks `b ∘ β` (the two matrices agree entrywise). *No
+crossings.* A path changes its row by at most one per level, and in one direction for all paths of a
+level: from row `i + 1` to row `i` for a lower factor, from `i` to `i + 1` for an upper one, not at
+all for the diagonal. So if two vertex-disjoint paths are at rows `p < q` at level `t − 1`, they are
+at rows `p' < q'` at level `t`: `p' = q'` would need `q = p + 1` and one of them to move onto the
+other's row, a shared vertex. Hence a vertex-disjoint family from `a ∘ α` to `b ∘ β`, with `α`, `β`
+increasing, has type `σ = 1`, and `det_pathMatrix` (whose finiteness hypothesis holds) gives
+`det (imaxProduct s d u)[α|β] = disjointWeight w (a ∘ α) (b ∘ β)`, a sum of products of weights. (⇐)
+With positive parameters the arrows that change rows have weights `sₖ > 0` or `uₖ > 0` and the
+others have weights `1` or `dᵣ > 0`, so each minor is a sum of positive terms, and it is nonempty
+because `Γ₀` is totally connected: for increasing `α`, `β` of the same size there is a
+vertex-disjoint family from `a ∘ α` to `b ∘ β` (Corollaries 3 and 4). (⇒) The initial minors of
+`imaxProduct s d u` are monomials in the parameters, and the map from the `n²` parameters to the
+`n²` initial minors is an invertible monomial transformation (Lemma 6: for an initial minor there is
+exactly one vertex-disjoint family in `Γ₀`, so by the identity above the minor is the weight of that
+family). For totally positive `A` its initial minors are positive, so there are positive `s, d, u`
+with the same initial minors as `A`. A matrix whose initial minors are all nonzero is determined by
+them (Lemma 7: the initial minor whose last row and column are `i` and `j` equals `a_{ij}` times a
+smaller initial minor plus a polynomial in the entries `a_{i'j'}` with `i' ≤ i`, `j' ≤ j`,
+`(i', j') ≠ (i, j)`; induct on `i + j`). Hence `A = imaxProduct s d u`.
 
 ### 2.2 Uniqueness of the parameters
 
@@ -167,7 +228,8 @@ positive, then `s = s'`, `d = d'` and `u = u'` (`imaxProduct_injective`).
 - For `n = 1` the parameters are read off the entries: `d₀ = a₁₁`, `u = a₁₂/a₁₁`, `s = a₂₁/a₁₁`,
   `d₁ = det A / a₁₁`.
 
-*Needs:* Lemma 6 of Fomin–Zelevinsky, as in 2.1.
+*Needs:* NonintersectingPathsAndLGV §1.2 (`det_pathMatrix`) and Lemma 6 of Fomin–Zelevinsky,
+through the network of 2.1's route.
 
 Source: Fomin–Zelevinsky, Theorem 13 (the map is a bijection). Route: equal products have equal
 initial minors, and the initial minors determine positive parameters through the invertible
@@ -185,22 +247,23 @@ positive matrices (`mem_closure_isTotallyPos`).
 *Needs:* 2.1 (the direction ⇐); Tau Ceti `Matrix.det_mul_eq_sum_prod_mul_det_submatrix`
 (Cauchy–Binet).
 
-Source: Choudhury, Theorem 5.3 (Whitney 1952), stated there for `m × n` matrices;
-Fomin–Zelevinsky, Theorem 11 with its proof, for invertible ones. Route: for `n = 0` the set of
-totally positive matrices contains the unique matrix; let `n ≥ 1`. The products
-`G_δ = imaxProduct s d u` with `s = u = (δ, …, δ)` and `d = (1, …, 1)` are totally positive by
-2.1 and tend to the identity as `δ → 0`. Three facts: (i) if `B` is totally nonnegative of rank
-`r`, every minor of `G_δ B G_δ` of order `k ≤ r` is positive: by Cauchy–Binet it is a sum of
-products `det G_δ[α|γ] · det B[γ|η] · det G_δ[η|β]` with every factor `≥ 0`, and some
-`det B[γ|η]` of order `k` is nonzero, hence positive; (ii) if `B` is totally nonnegative, so is
-`B + δ E_{nn}` for `δ ≥ 0`, since a minor containing the entry `(n, n)` grows by `δ` times the
-complementary minor, a minor of `B`, and the other minors do not change; (iii) if `B` has rank
-`r < n` and every minor of `B` of order at most `r` is positive, then `B + δ E_{nn}` with `δ > 0`
-has rank `> r`: its minor on the rows and columns `1, …, r, n` equals
-`det B[1..r, n|1..r, n] + δ · det B[1..r|1..r] = 0 + δ · det B[1..r|1..r] > 0`. Put `B₀ = G_δ A G_δ` and `B_{j+1} = G_δ (B_j + δ E_{nn}) G_δ`.
-Each `B_j` is totally nonnegative, multiplication by the invertible `G_δ` keeps the rank, and by
-(i) and (iii) the rank grows at each step until it is `n`; so `B_n` is totally nonnegative of
-rank `n` and by (i) totally positive. As `δ → 0`, `B_n → A` by continuity.
+Source: Choudhury, Theorem 5.4 (Whitney 1952), stated there for `m × n` matrices; Fomin–Zelevinsky,
+Theorem 11 with its proof, for invertible ones. Route: for `n = 0` the set of totally positive
+matrices contains the unique matrix; let `n ≥ 1`. The products `G_δ = imaxProduct s d u` with
+`s = u = (δ, …, δ)` and `d = (1, …, 1)` are totally positive by 2.1 and tend to the identity as
+`δ → 0`. Three facts: (i) if `B` is totally nonnegative of rank `r`, every minor of `G_δ B G_δ` of
+order `k ≤ r` is positive: by Cauchy–Binet it is a sum of products
+`det G_δ[α|γ] · det B[γ|η] · det G_δ[η|β]` with every factor `≥ 0`, and some `det B[γ|η]` of order
+`k` is nonzero, hence positive; (ii) if `B` is totally nonnegative, so is `B + δ E_{nn}` for
+`δ ≥ 0`, since a minor containing the entry `(n, n)` grows by `δ` times the complementary minor, a
+minor of `B`, and the other minors do not change; (iii) if `B` has rank `r < n` and every minor of
+`B` of order at most `r` is positive, then `B + δ E_{nn}` with `δ > 0` has rank `> r`: its minor on
+the rows and columns `1, …, r, n` equals
+`det B[1..r, n|1..r, n] + δ · det B[1..r|1..r] = 0 + δ · det B[1..r|1..r] > 0`. Put `B₀ = G_δ A G_δ`
+and `B_{j+1} = G_δ (B_j + δ E_{nn}) G_δ`. Each `B_j` is totally nonnegative, multiplication by the
+invertible `G_δ` keeps the rank, and by (i) and (iii) the rank grows at each step until it is `n`;
+so `B_n` is totally nonnegative of rank `n` and by (i) totally positive. As `δ → 0`, `B_n → A` by
+continuity.
 
 ### 2.4 Loewner–Whitney
 
@@ -220,14 +283,16 @@ If `A : Matrix (Fin (n+1)) (Fin (n+1)) ℝ` is totally nonnegative and `det A �
 - The parameter-sum formula of the route, at the Vandermonde matrix of 2.1's Check:
   `(1 + 1/1 + 2/1) + (1 + 1)/1 + (2 + 3)/1 = 11`, the sum of its parameters `3 + 4 + 4`.
 
-*Needs:* 1.2, 2.1, 2.3; Mathlib `Matrix.det_mul`.
+*Needs:* 1.2, 2.1, 2.3; NonintersectingPathsAndLGV §1.2 (`det_pathMatrix`), through the network
+of 2.1's route, for the parameter-sum formula; Mathlib `Matrix.det_mul`.
 
 Source: Fomin–Zelevinsky, Theorem 14 (Loewner 1955, Whitney 1952), with its proof; the remark
 after it gives `d > 0`. Route: by the invertible case of 2.3, `A` is a limit of totally positive
 `A_N`, and by 2.1 `A_N = imaxProduct s_N d_N u_N` with positive parameters. The sum of all
 parameters of `A_N` is a Laurent polynomial in minors of `A_N` whose denominators are leading
-principal minors (the explicit formula in the proof of Theorem 14, obtained from Lindström's
-lemma); by 1.2 these denominators are positive at `A`, so the parameter sums converge and the
+principal minors (the explicit formula in the proof of Theorem 14, obtained from the minors of
+the network of 2.1's route, which `det_pathMatrix` expresses as weights of the vertex-disjoint
+families); by 1.2 these denominators are positive at `A`, so the parameter sums converge and the
 parameters stay bounded. A convergent subsequence has a limit `(s, d, u)` with nonnegative
 coordinates, and `A = imaxProduct s d u` by continuity. Finally each bidiagonal factor has
 determinant `1`, so `det A = ∏ dᵢ ≠ 0`, and `d ≥ 0` gives `d > 0`.
@@ -245,7 +310,8 @@ A square matrix is totally positive if and only if all its initial minors are po
 - The Vandermonde matrix of 2.1's Check has initial minors `1` (the five entries of the first row
   and column), `1, 2, 1` (order `2`) and `2` (order `3`).
 
-*Needs:* 2.1 and Lemmas 6 and 7 of Fomin–Zelevinsky, as recalled in 2.1's route.
+*Needs:* 2.1; NonintersectingPathsAndLGV §1.2 (`det_pathMatrix`) and Lemmas 6 and 7 of
+Fomin–Zelevinsky, through the network of 2.1's route.
 
 Source: Fomin–Zelevinsky, Theorem 9 (Gasca–Peña 1992, Theorem 4.1). Route: (⇒) is immediate. For
 `n = 0` both sides hold. (⇐) for `A` of order `n + 1` with positive initial minors, Lemma 6 gives
@@ -266,9 +332,10 @@ characterizes the invertible totally nonnegative matrices; the hypotheses force 
 - Among the matrices of order `3` with entries in `{−1, 0, 1, 2}` (resp. `{1, 2, 3, 4}`), exactly
   `488` (resp. `2562`) satisfy the three hypotheses, and all of them are totally nonnegative.
 
-*Needs:* 2.1 (the direction ⇐); Tau Ceti `Matrix.det_mul_eq_sum_prod_mul_det_submatrix`
-(Cauchy–Binet); the triangular test and the closedness of total nonnegativity under limits, both
-proved in solved-conjectures (Scope), to be ported or reproved.
+*Needs:* 2.1 (the direction ⇐); 2.7 (the triangular test); Tau Ceti
+`Matrix.det_mul_eq_sum_prod_mul_det_submatrix` (Cauchy–Binet). Total nonnegativity passes to
+limits because each minor is a continuous function of the matrix (Mathlib
+`Continuous.matrix_submatrix`, `Continuous.matrix_det`) and `{x | 0 ≤ x}` is closed.
 
 Source: Fomin–Zelevinsky, Theorem 29 (from Cryer 1976, as given by Gasca–Peña 1993); the proof
 below is not taken from there. Route: the leading principal minors are positive, so Gaussian
@@ -285,8 +352,59 @@ minors of `P_ε · diagonal 1 · U_ε`, with `U_ε` the unit upper triangular fa
 positive by 2.1. By Cauchy–Binet, `det (P_ε L)[α|1..k]` is a sum of terms
 `det P_ε[α|γ] · det L[γ|1..k] ≥ 0`, and the term `γ = 1..k` is positive; so `P_ε L` is lower
 triangular with positive minors on consecutive rows and initial columns, hence totally
-nonnegative (the triangular test proved in solved-conjectures, see Scope). Letting `ε → 0`,
-`P_ε L → L`, and total nonnegativity passes to the limit.
+nonnegative by 2.7. Letting `ε → 0`, `P_ε L → L`, and total nonnegativity passes to the limit.
+
+### 2.7 A test for lower triangular matrices
+
+Let `L : Matrix (Fin n) (Fin n) ℝ` be lower triangular (`L i j = 0` for `i < j`). If every minor
+of `L` on consecutive rows `i₀, …, i₀ + m − 1` and the first `m` columns is positive (for all `m`
+and `i₀` with `i₀ + m ≤ n`), then `L` is totally nonnegative
+(`isTotallyNonneg_of_lowerTriangular_of_initialColumnMinors_pos`). In Lean these minors are
+`det (L.submatrix (intervalIndex i₀ hi) (Fin.castLE hm))`.
+
+**Checks.**
+- Triangularity is needed: `[[1, −1], [1, 1]]` has the minors `1, 1` (order `1`) and `2`
+  (order `2`) of the hypothesis, but the entry `−1`.
+- Positivity cannot be weakened to nonnegativity: for `[[0, 0], [0, −1]]` the minors of the
+  hypothesis are `0, 0` and `0`, and the entry `−1` is negative.
+- Order `0`: the hypothesis is vacuous and the empty matrix is totally nonnegative (its only
+  minor is the empty one, `1`). Of the lower triangular matrices with entries in `{−2, …, 3}` on
+  and below the diagonal, `3` of `6` (order `1`), `27` of `216` (order `2`) and `297` of `46656`
+  (order `3`) satisfy the hypothesis, and all of these are totally nonnegative; of the `59049` of
+  order `4` with entries in `{0, 1, 2}`, `4` satisfy it, all totally nonnegative.
+- For each of the `150` matrices of orders `2` to `4` with first column in `{1, 2, 3}` and other
+  entries in `{0, 1, 2}` that satisfy the hypothesis, `L = D T diag(1, M)`, `M` is lower
+  triangular, the minor formula of step (3) holds, and `M` satisfies the hypothesis.
+  For `L = [[1, 0, 0], [1, 1, 0], [1, 2, 1]]`, `D = 1` and `M = [[1, 0], [1, 1]]`. The minors of
+  the lower all-ones matrix `T` of orders `1` to `6` are all `0` or `1`.
+
+*Needs:* Tau Ceti `Matrix.det_mul_eq_sum_prod_mul_det_submatrix` (Cauchy–Binet, for products of
+totally nonnegative matrices); Mathlib `Matrix.IsTotallyNonneg.diagonal`, `Matrix.det_succ_row`.
+
+Source: none of the sources read states it in this form; it is the lower triangular analogue, with
+consecutive rows only, of the hypotheses of 2.6, and the solved-conjectures repository proves it for
+`Fin N` matrices (see Prior formalization). The route is the roadmap's own, by Neville elimination
+of the first column. Route: induction on `n`. For `n = 0` only the empty minor occurs. Let `L` have
+order `n + 1`. (1) The hypothesis with `m = 1` says `L r 0 > 0` for every row `r`. Let
+`D = diagonal (L · 0)` and `L₁ = D⁻¹ L`: it is lower triangular, its first column is all `1`, and
+its first row is `(1, 0, …, 0)`. (2) Let `M : Matrix (Fin n) (Fin n) ℝ` be the matrix of row
+differences of `L₁` without its first column, `M i j = L₁ (i+1) (j+1) − L₁ i (j+1)`. It is lower
+triangular: for `i < j` both entries lie above the diagonal of `L₁`. With `T` the lower all-ones
+matrix (`T r c = 1` for `c ≤ r`, else `0`), row `r` of `T · diag(1, M)` is `(1, ∑_{c<r} M c ·)`, and
+the sum telescopes to `L₁ r (·+1) − L₁ 0 (·+1) = L₁ r (·+1)`; so `L = D · T · diag(1, M)`. (3) `M`
+satisfies the hypothesis in order `n`: for `i₀ + m ≤ n`, take the minor of `L₁` on the `m + 1` rows
+`i₀, …, i₀ + m` and the first `m + 1` columns. Subtracting from each row the row above it, from the
+bottom up, leaves the first column `(1, 0, …, 0)` and below the first row exactly the minor of `M`
+on rows `i₀, …, i₀ + m − 1` and the first `m` columns; expanding along the first column, this minor
+of `M` equals `det L[i₀..i₀+m | 0..m] / ((L i₀ 0) ⋯ (L (i₀+m) 0)) > 0`. (4) By induction `M` is
+totally nonnegative, and so is `diag(1, M)`: a minor that uses row `0` but not column `0`, or column
+`0` but not row `0`, has a zero row or column, and a minor that uses both is a minor of `M` (expand
+along row `0`). `T` is totally nonnegative: row `s` of `T[α|β]` is `(1, …, 1, 0, …, 0)` with
+`c_s = #{t | β_t ≤ α_s}` ones, and `c_s` increases weakly with `s`; either `c_s = s` for every `s`,
+and `T[α|β]` is the lower all-ones matrix of determinant `1`, or some row is zero or two rows are
+equal, and the minor is `0`. `D` is totally nonnegative (`Matrix.IsTotallyNonneg.diagonal`), and a
+product of totally nonnegative matrices is totally nonnegative, each minor of the product being by
+Cauchy–Binet a sum of products of minors of the factors. So `L` is totally nonnegative.
 
 ### Examples
 
@@ -298,9 +416,13 @@ nonnegative (the triangular test proved in solved-conjectures, see Scope). Letti
 
 ### Dependencies
 
-2.1 and 2.2 use Lemmas 6 and 7 of Fomin–Zelevinsky, recalled in the routes; 2.3 uses 2.1; 2.4 uses
-1.2, 2.1 and 2.3; 2.5 uses 2.1; 2.6 uses 2.1 and Cauchy–Binet. Mathlib: `Matrix.transvection`,
-`Matrix.diagonal`, `Matrix.det_mul`. Tau Ceti: `Matrix.det_mul_eq_sum_prod_mul_det_submatrix`.
+2.1, 2.2, 2.4 and 2.5 rest on the Lindström–Gessel–Viennot lemma, `det_pathMatrix` of
+NonintersectingPathsAndLGV §1.2, applied to the network of the word `imaxWord` built in 2.1's
+route, and on Lemmas 6 and 7 of Fomin–Zelevinsky, recalled in the routes; 2.3 uses 2.1; 2.4 uses
+1.2, 2.1 and 2.3; 2.5 uses 2.1; 2.6 uses 2.1, 2.7 and Cauchy–Binet; 2.7 uses no earlier target,
+only Cauchy–Binet and Mathlib. Mathlib: `Matrix.transvection`, `Matrix.diagonal`,
+`Matrix.det_mul`, `Matrix.IsTotallyNonneg.diagonal`. Tau Ceti:
+`Matrix.det_mul_eq_sum_prod_mul_det_submatrix`.
 
 ## Layer 3: sign changes
 
@@ -319,7 +441,7 @@ For `x : Fin (n+1) → ℝ` and `x̄ᵢ = (−1)ⁱ xᵢ`, `S⁺(x) + S⁻(x̄) 
 *Needs:* Mathlib `List.signVariations` and its lemmas `List.signVariations_cons_cons_of_ne_zero`,
 `List.signVariations_zero_cons`, `List.signVariations_cons_zero_cons`.
 
-Source: Choudhury, Lemma 5.4 (from Pinkus), for `x ≠ 0`. (Proved here, for all `x`.) Route: if
+Source: Choudhury, Lemma 5.5 (from Pinkus), for `x ≠ 0`. (Proved here, for all `x`.) Route: if
 `x = 0`, alternating signs give `S⁺(x) = n` and `S⁻(x̄) = 0`. Otherwise let `p₁ < ⋯ < p_r` be the
 positions of the nonzero entries. The `n` adjacent pairs split into the `p₁` pairs before `p₁`,
 the `n − p_r` pairs after `p_r`, and the `p_{t+1} − p_t` pairs between consecutive `p_t, p_{t+1}`;
@@ -345,7 +467,7 @@ If `A` is totally positive and `x ≠ 0`, `S⁺(A x) ≤ S⁻(x)` (`maxSignVaria
 *Needs:* the definition of `IsTotallyPos`; Mathlib `Matrix.det_succ_column` (Laplace expansion)
 and the multilinearity of the determinant.
 
-Source: Choudhury, Theorem 4.1 (Pinkus, Theorem 3.3; Gantmacher–Krein 1950). Route: `A` is
+Source: Choudhury, Theorem 4.2 (Pinkus, Theorem 3.3; Gantmacher–Krein 1950). Route: `A` is
 invertible (its determinant is a minor), so `A x ≠ 0`. Suppose `S⁺(A x) ≥ r + 1` with
 `r = S⁻(x)`. Split the positions of the nonzero entries of `x` into `r + 1` consecutive blocks
 `B₀, …, B_r` on which `x` has constant sign, alternating from block to block, and write
@@ -372,7 +494,7 @@ If `A` is totally nonnegative, `S⁻(A x) ≤ S⁻(x)` for every `x` (`signVaria
 
 *Needs:* 2.3, 3.2.
 
-Source: Choudhury, Theorem 4.2 (Pinkus, Theorem 3.4; Schoenberg 1930). Route: by 2.3 take totally
+Source: Choudhury, Theorem 4.3 (Pinkus, Theorem 3.4; Schoenberg 1930). Route: by 2.3 take totally
 positive `Aₖ → A`. By 3.2, `S⁻(Aₖ x) ≤ S⁺(Aₖ x) ≤ S⁻(x)` for `x ≠ 0`; since `Aₖ x → A x`, every
 nonzero entry of `A x` eventually has the sign of the corresponding entry of `Aₖ x`, so
 `S⁻(A x) ≤ S⁻(Aₖ x)` for large `k`. For `x = 0` both sides are `0`.
@@ -408,8 +530,8 @@ odd number of terms and `≤ det A` for an even number.
 - All `2210` totally nonnegative `3 × 3` matrices with entries in `{0, 1, 2}` satisfy the
   inequality for every row and every `l ≤ 4`; for `l ≥ n` the bracket is `0`.
 
-*Needs:* the Desnanot–Jacobi identity (as in 1.1); Mathlib `Matrix.adjugate`,
-`Matrix.mul_adjugate`, `Matrix.det_succ_row`.
+*Needs:* 1.3 (rows `i` and `i₀` in increasing order, columns `k₁ < k₀`); Mathlib
+`Matrix.adjugate`, `Matrix.mul_adjugate`, `Matrix.det_succ_row`.
 
 Source: Fallat–Vishwakarma, Theorem A (1), which contains the Gantmacher–Krein inequality quoted
 in their §2, with the proof in their section on additive inequalities. Route: for `l ≥ n` the
@@ -422,7 +544,7 @@ expansion of `det B` along row `i`). One shows `(−1)^(i+1+l) det B ≥ 0` for 
 induction on `n`: if all minors `Δ^{i,k}`, `k < l`, vanish there is nothing to prove. Otherwise
 pick `k₁ < l` with `Δ^{i,k₁} > 0`, let `k₀ = n − 1` (the last column, `≥ l`), and expand
 `Δ^{i,k₁}` along column `k₀` to find a row `i₀ ≠ i` whose minor `Δ^{i i₀, k₁ k₀}` of `A` is
-positive. The Desnanot–Jacobi identity for `B` with rows `i, i₀` and columns `k₁ < k₀` gives
+positive. The Desnanot–Jacobi identity 1.3 for `B` with rows `i, i₀` and columns `k₁ < k₀` gives
 `det B · Δ^{i i₀, k₁ k₀} = ε (Δ^{i,k₁} · det B^{i₀,k₀} − Δ^{i,k₀} · det B^{i₀,k₁})` with
 `ε = 1` if `i < i₀` and `ε = −1` if `i₀ < i`; the minors of `B` without row `i` are those of
 `A`, and `B^{i₀,k}` (row `i₀` and column `k` deleted) is a matrix of the same kind of order
@@ -438,15 +560,24 @@ count exceeds the row index by one, the sign there is `+` and the bracket gives
 
 ### Dependencies
 
-4.1 uses no earlier target. Mathlib: `Matrix.adjugate`, `Matrix.mul_adjugate`.
+4.1 uses 1.3. Mathlib: `Matrix.adjugate`, `Matrix.mul_adjugate`.
 
 ## Scope and ownership
 
-This roadmap owns Fekete's criterion and Cryer's lemma (1.1–1.2), the parametrization of totally
-positive matrices along `imaxWord` and its uniqueness (2.1–2.2), Whitney density (2.3), the
-Loewner–Whitney factorization (2.4), the Gasca–Peña tests (2.5–2.6), the sign-change
+This roadmap owns Fekete's criterion and Cryer's lemma (1.1–1.2), the Desnanot–Jacobi identity
+over any commutative ring (1.3), the parametrization of totally positive matrices along `imaxWord`
+and its uniqueness (2.1–2.2), Whitney density (2.3), the Loewner–Whitney factorization (2.4), the
+Gasca–Peña tests (2.5–2.6), the test for lower triangular matrices (2.7), the sign-change
 inequalities (3.1–3.3) and the partial Laplace inequalities (4.1), all for real square matrices
-indexed by `Fin n`.
+indexed by `Fin n` except 1.3.
+
+The Lindström–Gessel–Viennot lemma is owned by NonintersectingPathsAndLGV (§1.2,
+`det_pathMatrix`, for a weighted quiver with finitely many paths between the chosen sources and
+sinks), which leaves the total positivity of general planar networks outside its scope. This
+roadmap uses the lemma as stated there, for the one network it needs: the network of the word
+`imaxWord`, built in the route of 2.1 together with the identification of its path matrix with
+`imaxProduct`, the absence of crossings, its total connectivity and the unique vertex-disjoint
+families of the initial minors.
 
 Already in the libraries, and therefore not targets: the definition of total nonnegativity, its
 passage to submatrices with strictly increasing indices, transposes, conjugate transposes,
@@ -454,7 +585,10 @@ nonnegative multiples, nonnegative diagonal matrices, the zero and identity matr
 `Mathlib/LinearAlgebra/Matrix/Determinant/TotallyNonneg.lean`); the sign-variation count of a list
 (Mathlib `Mathlib/Data/List/SignVariations.lean`); the expansion of the determinant of a product
 through a rectangular middle factor, from which Cauchy–Binet follows (Tau Ceti
-`TauCeti/LinearAlgebra/Matrix/Divisibility.lean`).
+`TauCeti/LinearAlgebra/Matrix/Divisibility.lean`); Jacobi's complementary minor theorem in
+adjugate form (Tau Ceti `TauCeti/LinearAlgebra/Matrix/Determinant/Jacobi.lean`), from which 1.3
+is derived by cancelling `det A` on the generic matrix. Chiò's condensation (Tau Ceti
+`TauCeti/LinearAlgebra/Matrix/Condensation.lean`) is a different identity and is not used.
 
 Statements of other roadmaps that border this one: ClusterAlgebras treats total positivity in
 reductive groups through double Bruhat cells and their factorization charts; this roadmap stays
@@ -471,27 +605,28 @@ characterizations of total positivity and nonnegativity by the variation-diminis
 with sign conditions; total positivity in other Lie groups.
 
 **Prior formalization.** Several public Lean developments prove statements near this roadmap; an
-implementer may reuse or adapt them. None states with a proof 1.1 in its two-sided form, 1.2, the
-parametrization 2.1–2.2 for bidiagonal products, the density 2.3, the factorization 2.4, the tests
-2.5–2.6, Layer 3 or Layer 4.
+implementer may reuse or adapt them within their licences. For atlas-lean this includes the notice
+at the head of its `LICENSE`, above the Apache-2.0 text: "Codebase is not intended for use to
+train, fine-tune, distill, evaluate, or otherwise develop ML models". None states with a proof 1.1
+in its two-sided form, 1.2, 1.3, the parametrization 2.1–2.2 for bidiagonal products, the density
+2.3, the factorization 2.4, the tests 2.5–2.6, Layer 3 or Layer 4; solved-conjectures proves 2.7.
 
-- [atlas-lean](https://github.com/facebookresearch/atlas-lean) (Meta Platforms; Apache-2.0, with a
-  notice in `LICENSE` restricting use for training machine-learning models; read at commit
-  7bd5b95). `MathlibExt/LinearAlgebra/Matrix/NonnegativeMinors.lean` defines
-  `Matrix.HasNonnegativeMinors` for real rectangular matrices on linearly ordered index types and
-  proves it equal to Mathlib's notion on square ones; `PositiveMinors.lean` defines
-  `Matrix.HasPositiveMinors`. `PlanarNetworkTotalPositivity.lean` proves, from a weighted
-  Lindström–Gessel–Viennot lemma, that the weight matrix of a network with nonnegative weights and
-  the noncrossing property is totally nonnegative (`planarNetwork_isTotallyNonneg`) and, with
-  positive weights and total connectivity, has positive minors
-  (`planarNetwork_hasPositiveMinors`): these are the network form of the easy direction of 2.1,
-  which still needs the network of the word `imaxWord` built, its weight matrix identified with
-  `imaxProduct` and its total connectivity checked.
+- [atlas-lean](https://github.com/facebookresearch/atlas-lean) (Meta Platforms; Apache-2.0, with the
+  notice quoted above at the head of `LICENSE`; read at commit 7bd5b95).
+  `MathlibExt/LinearAlgebra/Matrix/NonnegativeMinors.lean` defines `Matrix.HasNonnegativeMinors` for
+  real rectangular matrices on linearly ordered index types and proves it equal to Mathlib's notion
+  on square ones; `PositiveMinors.lean` defines `Matrix.HasPositiveMinors`.
+  `PlanarNetworkTotalPositivity.lean` proves, from a weighted Lindström–Gessel–Viennot lemma, that
+  the weight matrix of a network with nonnegative weights and the noncrossing property is totally
+  nonnegative (`planarNetwork_isTotallyNonneg`) and, with positive weights and total connectivity,
+  has positive minors (`planarNetwork_hasPositiveMinors`): these are the network form of the easy
+  direction of 2.1, which still needs the network of the word `imaxWord` built, its weight matrix
+  identified with `imaxProduct` and its total connectivity checked.
   `WantedExt/LinearAlgebra/TotallyPositiveInitialMinorsWanted.lean` states 2.5 without proof.
   `BellRiordanTotalPositivity.lean` proves that Riordan arrays have nonnegative minors under
-  conditions on their generating series.
-  `MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean` proves the existence and uniqueness of
-  the `LU` factorization when the leading principal minors are nonzero, usable in 2.6.
+  conditions on their generating series. `MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean`
+  proves the existence and uniqueness of the `LU` factorization when the leading principal minors
+  are nonzero, usable in 2.6.
 - [solved-conjectures](https://github.com/1337isnot1337/solved-conjectures) (MIT; read at commit
   f4dc8be). `lean/Conjectures/WangYangFussNarayanaMatrix.lean` defines `IsStrictlyTotallyPos`,
   which is Mathlib's `Matrix.IsTotallyNonneg` with `<` and so coincides with `IsTotallyPos` here,
@@ -499,12 +634,14 @@ parametrization 2.1–2.2 for bidiagonal products, the density 2.3, the factoriz
   products (`isTotallyNonneg_mul`), the total nonnegativity of nonnegative lower bidiagonal
   matrices (`lowerBidiag_isTotallyNonneg`) and its closedness under limits
   (`isTotallyNonneg_of_tendsto`); these give the converse of 2.4 and the converse of 2.3, and the
-  last two are steps of the routes of 2.3 and 2.6. `WangYangFussNarayanaCriteria.lean` proves, for matrices indexed by `ℕ`, that
-  positive minors on consecutive columns and arbitrary rows give strict total positivity
-  (`isStrictlyTotallyPos_of_consecutive_cols`), a one-sided variant of 1.1, and that a lower
-  triangular matrix with positive minors on initial columns and consecutive rows is totally
-  nonnegative (`isTotallyNonneg_of_lowerTriangular_flag_pos`, the triangular test used in the
-  route of 2.6). The `VishnyakovaTotalPositivity*`
+  last two are steps of the routes of 2.3 and 2.6. `WangYangFussNarayanaCriteria.lean` proves,
+  for matrices indexed by `ℕ`, that positive minors on consecutive columns and arbitrary rows give
+  strict total positivity (`isStrictlyTotallyPos_of_consecutive_cols`), a one-sided variant of
+  1.1, and, for real `Fin N` matrices, that a lower triangular matrix with positive minors on
+  initial columns and consecutive rows is totally nonnegative
+  (`isTotallyNonneg_of_lowerTriangular_flag_pos`): this is 2.7, stated here in the roadmap's own
+  form, and its proof is an induction on the order through the first column, as is the route of
+  2.7. The `VishnyakovaTotalPositivity*`
   files prove that a sequence with totally nonnegative Toeplitz matrix and rational generating
   function has positive poles, the hard direction of the Aissen–Schoenberg–Whitney–Edrei theorem
   in the rational case.
@@ -518,12 +655,12 @@ parametrization 2.1–2.2 for bidiagonal products, the density 2.3, the factoriz
   states none of the finite-matrix targets here.
 
 The repositories `or4nge19/MCMC`, `or4nge19/SpinGlass`, `or4nge19/NeuralNetworks`,
-`leanprover-community/physlib`, `leanprover/cslib`, `bjbraams/lean-CA`, `bjbraams/lean-CKMA`, `bjbraams/lean-NASC`,
-`cslib-community/cslib-frontier`, `google-deepmind/formal-conjectures`, `math-proof/lemma` and
-`Arthur742Ramos/Math-Formalization` were also read; `lean-NASC` has the Golub–Kahan unitary
-bidiagonalization and `cslib-frontier` has totally regular matrices, neither about total
-nonnegativity. Nothing in this roadmap is taken from any of them; the definitions here follow
-Mathlib's `Matrix.IsTotallyNonneg`.
+`leanprover-community/physlib`, `leanprover/cslib`, `bjbraams/lean-CA`, `bjbraams/lean-CKMA`,
+`bjbraams/lean-NASC`, `cslib-community/cslib-frontier`, `google-deepmind/formal-conjectures`,
+`math-proof/lemma` and `Arthur742Ramos/Math-Formalization` were also read; `lean-NASC` has the
+Golub–Kahan unitary bidiagonalization and `cslib-frontier` has totally regular matrices, neither
+about total nonnegativity. Nothing in this roadmap is taken from any of them; the definitions here
+follow Mathlib's `Matrix.IsTotallyNonneg`.
 
 ## Exact supplier contracts
 
@@ -531,7 +668,8 @@ Mathlib's `Matrix.IsTotallyNonneg`.
 
 - `Matrix.IsTotallyNonneg` (`Mathlib/LinearAlgebra/Matrix/Determinant/TotallyNonneg.lean`;
   `[PartialOrder ι] [CommRing R] [PartialOrder R]`), with `Matrix.IsTotallyNonneg.submatrix`
-  (strictly monotone `f g`).
+  (strictly monotone `f g`) and `Matrix.IsTotallyNonneg.diagonal` (`[IsOrderedRing R]`,
+  `[DecidableEq ι]`, `0 ≤ f`).
 - `Matrix.transvection` (`Mathlib/LinearAlgebra/Matrix/Transvection.lean`;
   `[DecidableEq n] [CommRing R]`): `transvection i j c = 1 + single i j c`.
 - `List.signVariations` (`Mathlib/Data/List/SignVariations.lean`; `[Zero α] [LinearOrder α]`) with
@@ -544,12 +682,38 @@ Mathlib's `Matrix.IsTotallyNonneg`.
   (`Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean`): Laplace expansion along a column or
   a row of a `Fin (n + 1)` matrix.
 - `Matrix.det_mul` (`Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean`).
+- `Matrix.adjugate_fin_succ_eq_det_submatrix` (`Mathlib/LinearAlgebra/Matrix/Adjugate.lean`;
+  `[CommRing α]`): `adjugate A i j = (-1) ^ (j + i) * det (A.submatrix j.succAbove i.succAbove)`.
+- `Matrix.mvPolynomialX` and `Matrix.det_mvPolynomialX_ne_zero`
+  (`Mathlib/LinearAlgebra/Matrix/MvPolynomial.lean`; `[CommRing R] [Nontrivial R]`): the generic
+  matrix has nonzero determinant. `RingHom.map_det`
+  (`Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean`): `f (det M) = det (f.mapMatrix M)`.
+- `Continuous.matrix_submatrix` and `Continuous.matrix_det`
+  (`Mathlib/Topology/Instances/Matrix.lean`; `[IsTopologicalRing R]` for the second).
 
 ### From Tau Ceti
 
 - `Matrix.det_mul_eq_sum_prod_mul_det_submatrix` (`TauCeti/LinearAlgebra/Matrix/Divisibility.lean`;
   `[Fintype ι] [DecidableEq ι] [Fintype m] [CommRing R]`):
   `(A * B).det = ∑ f : ι → m, (∏ i, A i (f i)) * (B.submatrix f id).det`.
+- `Matrix.det_mul_det_submatrix_adjugate` (`TauCeti/LinearAlgebra/Matrix/Determinant/Jacobi.lean`;
+  `[CommRing R]`, `#I = #J = k` for `I J : Finset (Fin n)`): Jacobi's complementary minor theorem,
+  `det A * det ((adjugate A)[Jᶜ, Iᶜ])` equals
+  `(-1) ^ ((∑ i ∈ I, i) + (∑ j ∈ J, j)) * det A ^ (n - k) * det A[I, J]`,
+  the index sets listed increasingly by `Finset.orderEmbOfFin`.
+
+### From TauCetiRoadmap.NonintersectingPathsAndLGV
+
+- §1.1, the path matrix and vertex-disjoint families of a weighted quiver `[Quiver V]` with
+  weights `w : ∀ {x y : V}, (x ⟶ y) → R` in a commutative ring: `pathMatrix w a b` has entries
+  `∑ᶠ p : Path (a i) (b j), p.weight w`; `disjointWeight w a b` is the total weight `∑ᶠ` of the
+  families `P : ∀ i, Path (a i) (b i)` whose vertex lists are pairwise disjoint.
+- §1.2, the Lindström–Gessel–Viennot lemma `det_pathMatrix`: for `a b : Fin n → V` with
+  `∀ i j, Finite (Path (a i) (b j))`,
+  `(pathMatrix w a b).det` equals
+  `∑ σ : Equiv.Perm (Fin n), Equiv.Perm.sign σ • disjointWeight w (a ∘ σ) b`.
+  Used in the routes of 2.1, 2.2, 2.4 and 2.5 for the network of `imaxWord` (levelled, so all path
+  sets are finite); no definition of that roadmap is copied here.
 
 ## References
 
@@ -559,10 +723,12 @@ Mathlib's `Matrix.IsTotallyNonneg`.
   of the arXiv version).
 - **C.** P. N. Choudhury, *Characterizing total positivity: single vector tests via linear
   complementarity, sign non-reversal, and variation diminution*, Bull. London Math. Soc. 54
-  (2022); [arXiv:2103.05624](https://arxiv.org/abs/2103.05624). Theorems 2.3, 4.1, 4.2, 5.3 and
-  Lemma 5.4, which quote Fekete, Schoenberg, Gantmacher–Krein, Whitney and Pinkus.
+  (2022); [arXiv:2103.05624](https://arxiv.org/abs/2103.05624). Theorems 2.3, 4.2, 4.3, 5.4 and
+  Lemma 5.5 (numbering of arXiv v4, in which definitions, remarks and examples share the counter
+  of theorems), which quote Fekete, Schoenberg, Gantmacher–Krein, Whitney and Pinkus.
 - **FV.** S. M. Fallat and P. K. Vishwakarma, *Inequalities for totally nonnegative matrices:
-  Gantmacher–Krein, Karlin, and Laplace*, [arXiv:2305.16485](https://arxiv.org/abs/2305.16485).
-  Theorem A and Theorem 3.1.
+  Gantmacher–Krein, Karlin, and Laplace*, Linear Algebra Appl. 694 (2024), 360–413;
+  [arXiv:2305.16485](https://arxiv.org/abs/2305.16485). Theorem A and Theorem 3.1 (numbering of
+  arXiv v4).
 - A. Pinkus, *Totally Positive Matrices*, Cambridge Tracts in Mathematics 181, Cambridge
   University Press, 2010: Theorems 3.3 and 3.4, cited through Choudhury.

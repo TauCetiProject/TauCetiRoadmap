@@ -51,6 +51,20 @@ theorem leadingMinor_pos_of_isTotallyNonneg {n : ℕ} {A : Matrix (Fin n) (Fin n
     0 < (A.submatrix (Fin.castLE hm) (Fin.castLE hm)).det := by
   sorry
 
+/-- 1.3 The Desnanot–Jacobi identity: for rows `i < i'` and columns `j < j'`,
+`det A · Δ^{ii',jj'} = Δ^{i,j} Δ^{i',j'} - Δ^{i,j'} Δ^{i',j}`, where `Δ^{i,j}` is the minor without
+row `i` and column `j` and `Δ^{ii',jj'}` the minor without rows `i, i'` and columns `j, j'`.
+Deleting `i'` first leaves `i` at the position `i.castPred _`. -/
+theorem desnanot_jacobi {R : Type*} [CommRing R] {n : ℕ}
+    (A : Matrix (Fin (n + 2)) (Fin (n + 2)) R) {i i' j j' : Fin (n + 2)}
+    (hi : i < i') (hj : j < j') :
+    A.det * (A.submatrix (i'.succAbove ∘ (i.castPred (Fin.ne_last_of_lt hi)).succAbove)
+        (j'.succAbove ∘ (j.castPred (Fin.ne_last_of_lt hj)).succAbove)).det =
+      (A.submatrix i.succAbove j.succAbove).det * (A.submatrix i'.succAbove j'.succAbove).det -
+        (A.submatrix i.succAbove j'.succAbove).det *
+          (A.submatrix i'.succAbove j.succAbove).det := by
+  sorry
+
 /-! ## Layer 2: bidiagonal factorization, initial-minor tests and density -/
 
 /-- 2.1 The word `i_max` of Fomin–Zelevinsky for `(n + 1) × (n + 1)` matrices: the blocks
@@ -125,6 +139,15 @@ theorem isTotallyNonneg_of_initialRowsCols {n : ℕ} (A : Matrix (Fin n) (Fin n)
       0 ≤ (A.submatrix rows (Fin.castLE hm)).det)
     (hlead : ∀ ⦃m : ℕ⦄ (hm : m ≤ n), 0 < (A.submatrix (Fin.castLE hm) (Fin.castLE hm)).det) :
     A.IsTotallyNonneg := by
+  sorry
+
+/-- 2.7 A triangular test: a lower triangular matrix whose minors on consecutive rows
+`i₀, …, i₀ + m - 1` and the first `m` columns are all positive is totally nonnegative. -/
+theorem isTotallyNonneg_of_lowerTriangular_of_initialColumnMinors_pos {n : ℕ}
+    (L : Matrix (Fin n) (Fin n) ℝ) (hL : ∀ i j : Fin n, i < j → L i j = 0)
+    (hpos : ∀ ⦃m : ℕ⦄ (i₀ : ℕ) (hi : i₀ + m ≤ n) (hm : m ≤ n),
+      0 < (L.submatrix (intervalIndex i₀ hi) (Fin.castLE hm)).det) :
+    L.IsTotallyNonneg := by
   sorry
 
 /-! ## Layer 3: sign changes -/
