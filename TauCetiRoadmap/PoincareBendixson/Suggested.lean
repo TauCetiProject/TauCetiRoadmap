@@ -194,13 +194,14 @@ theorem omegaLimit_eq_orbit_of_orbit_subset (x : P)
 
 /-- 5.2 **The generalized Poincaré–Bendixson theorem.** If the ω-limit set of a bounded forward
 orbit contains only finitely many equilibria, it is a single equilibrium, or a periodic orbit, or
-it contains an equilibrium and each of its other points is not periodic and converges to an
-equilibrium of the ω-limit set in both time directions. -/
+it contains an equilibrium and a point that is not one, and each of its points that is not an
+equilibrium is not periodic and converges to an equilibrium of the ω-limit set in both time
+directions. -/
 theorem omegaLimit_trichotomy (x : P) (hx : Bornology.IsBounded (φ.forwardOrbit x))
     (hfin : {y | y ∈ omegaLimit atTop φ {x} ∧ F y = 0}.Finite) :
     (∃ p, F p = 0 ∧ omegaLimit atTop φ {x} = {p}) ∨
     (∃ y T, F y ≠ 0 ∧ 0 < T ∧ φ T y = y ∧ omegaLimit atTop φ {x} = Flow.orbit φ y) ∨
-    ((∃ p ∈ omegaLimit atTop φ {x}, F p = 0) ∧
+    ((∃ p ∈ omegaLimit atTop φ {x}, F p = 0) ∧ (∃ y ∈ omegaLimit atTop φ {x}, F y ≠ 0) ∧
       ∀ y ∈ omegaLimit atTop φ {x}, F y ≠ 0 →
         (∀ T, 0 < T → φ T y ≠ y) ∧
         ∃ p ∈ omegaLimit atTop φ {x}, ∃ q ∈ omegaLimit atTop φ {x},
