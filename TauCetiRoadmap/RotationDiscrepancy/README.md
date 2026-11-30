@@ -25,38 +25,37 @@ The Ostrowski digits of `N` cut the first `N` points of the orbit into `b_k` blo
 `q_k`, for each `k`. A block of length `q_k` is a small displacement of `q_k` equally spaced
 points, and its discrepancy, multiplied by `q_k`, is less than `1 + q_k/q_{k+1}`. Adding the
 blocks gives `N D*_N < Σ (b_k + 1)`, the sum over the nonzero digits, and this is at most
-`a₁ + ⋯ + a_{l+1}` when `q_l ≤ N`. So if the averages of the partial quotients are bounded, then
+`a₁ + ⋯ + a_{l+1}` when `N < q_{l+1}`. So if the averages of the partial quotients are bounded, then
 `N D*_N = O(log N)`. If every `a_k` with `k ≥ 1` is at most `K`, then
 `N D*_N < G(K) log(N + 1)` for all `N ≥ 1`, where `G(K) = 2/log 2` for `K ≤ 3` and
 `G(K) = (K + 1)/log(K + 1)` for `K ≥ 4`. For the golden ratio `K = 1`, and
 `N D*_N < (2/log 2) log(N + 1)`: at `N = 100` the left side is `2.08` and the right side `13.32`.
-By a theorem of Schmidt no sequence in `[0, 1)` does better than a constant times `log N / N`
-infinitely often, so these rotations are low-discrepancy sequences.
+By a theorem of Schmidt every sequence in `[0, 1)` has `D_N` at least a constant times
+`log N / N` for infinitely many `N`, so these rotations are low-discrepancy sequences.
 
 The roadmap builds on Mathlib's continued fractions, functions of bounded variation and
-Zeckendorf representations. From Tau Ceti it takes the convergent denominators and the notion of
-a badly approximable number.
+Zeckendorf representations. From Tau Ceti it takes the notion of a badly approximable number.
 [ProbabilisticAndMetricNumberTheory](../ProbabilisticAndMetricNumberTheory/README.md) defines the
 star discrepancy and proves Koksma's inequality; with Layer 3 that inequality bounds the error of
 integrating a function of bounded variation by averaging it along the orbit.
-[Equidistribution](../Equidistribution/README.md) proves the properties of convergents used
-here. No roadmap builds on this one.
+[Equidistribution](../Equidistribution/README.md) defines the convergent denominators and proves
+the properties of convergents used here. No roadmap builds on this one.
 
 ## How to read the build
 
-Layer 1 is arithmetic in `ℕ` and uses only the recurrence of the convergent denominators.
+Layer 1 is arithmetic in `ℕ` and uses only the recurrence of the convergent denominators and,
+in 1.4, the continued fraction of the golden ratio.
 Layer 2 is one inequality and is independent of Layer 1. Layer 3 uses Layer 1 for the
 decomposition into blocks; it does not use Layer 2, which treats a single block and all
 functions of bounded variation, where 3.2 treats a single block and indicator functions with a
 sharper constant. Each target is a bullet `name : statement`. A *Needs:* line names the targets
-or supplier declarations a proof starts from. **Checks** are numerical instances, each computed
-for this roadmap; a check marked *false variant* is a statement that the computation refutes.
+or supplier declarations a proof starts from. **Checks** are numerical instances; a check marked *false variant* is a statement that the computation refutes.
 
 ## Conventions
 
 - **Continued fractions.** The continued fraction of a real `ξ` is Mathlib's `GenContFract.of ξ`,
   and its `n`-th convergent is `ξ.convergent n : ℚ`. The convergent denominators are
-  `Real.convDen ξ n = (ξ.convergent n).den`, so `q₀ = 1`. Indices of convergents start at `0`.
+  `ContFrac.convDen ξ n = (ξ.convergent n).den` of Equidistribution §3.1, so `q₀ = 1`. Indices of convergents start at `0`.
 - **Partial quotients.** `partQuot ξ k : ℕ` is the partial quotient `a_{k+1}`, the natural number
   whose cast is `(GenContFract.of ξ).partDens.get? k`. The shift by one is Mathlib's: `partDens`
   lists `a₁, a₂, …`. The integer part `a₀ = ⌊ξ⌋` plays no role. In prose `a_k` always carries
@@ -89,7 +88,7 @@ number has exactly one, and identifies the system for the golden ratio with Zeck
   `convDen ξ (k + 2) = partQuot ξ (k + 1) * convDen ξ (k + 1) + convDen ξ k`. Also
   `convDen ξ 1 = partQuot ξ 0` and `1 ≤ partQuot ξ k`.
 
-  *Needs:* `Real.convDen_one`, `Real.convDen_add_two`, `exists_nat_partDens_get?_eq`,
+  *Needs:* the recurrence of Equidistribution §3.1, with a natural partial quotient, and
   `Irrational.not_of_terminatedAt`.
 
 **Checks.**
@@ -131,7 +130,7 @@ not mention partial quotients, and because it is the form the proofs of 1.3 and 
   leading digit of `N ≥ 1` sits at the largest `l` with `q_l ≤ N`, the index `l(N)` of
   [Nie, Theorem 3.3].
 
-  *Needs:* `Real.strictMono_convDen_succ` and `Real.tendsto_den_convergent` for the greedy step:
+  *Needs:* the strict monotonicity of Equidistribution §3.1 and `Real.tendsto_den_convergent` for the greedy step:
   divide `N` by the largest `q_l ≤ N`, and the remainder is less than `q_l`. Uniqueness: two
   representations of `N` have the same leading index by `support_subset_range_iff`, and the
   leading digit is `⌊N/q_l⌋` because the lower partial sum is less than `q_l`.
@@ -146,13 +145,16 @@ not mention partial quotients, and because it is the form the proofs of 1.3 and 
 
 ### 1.4 The golden ratio and Zeckendorf
 
+- `partQuot_goldenRatio` : `partQuot φ k = 1` for all `k`.
+
+  *Needs:* `ContFrac.goldenRatio_partDens` of Equidistribution §3.5.
 - `IsOstrowskiRep.goldenRatio_apply` : if `IsOstrowskiRep φ b`, then
   `b k = if k + 1 ∈ Nat.zeckendorf (ostrowskiValue φ b) then 1 else 0`. The digit of
   `q_k = fib (k + 1)` is `1` exactly when `fib (k + 1)` occurs in the Zeckendorf representation
   [MS, §1].
 
-  *Needs:* `TauCeti.den_convergent_goldenRatio` (`q_k = Nat.fib (k + 1)`), `isOstrowskiRep_iff`
-  with `partQuot φ k = 1` (3.5), and the uniqueness in Mathlib's `Nat.zeckendorfEquiv`.
+  *Needs:* `ContFrac.convDen_goldenRatio` of Equidistribution §3.5 (`q_k = Nat.fib (k + 1)`),
+  `isOstrowskiRep_iff` with `partQuot_goldenRatio`, and the uniqueness in Mathlib's `Nat.zeckendorfEquiv`.
 
 **Checks.**
 - `100 = 89 + 8 + 3 = fib 11 + fib 6 + fib 4`: digits at `k = 10, 5, 3`, and
@@ -163,8 +165,9 @@ not mention partial quotients, and because it is the form the proofs of 1.3 and 
 ### Dependencies
 
 Mathlib: `GenContFract.of`, `Real.convergent`, `Nat.zeckendorf`, `Nat.zeckendorfEquiv`,
-`Finsupp`. Tau Ceti: `Real.convDen` and its recurrence, `TauCeti.den_convergent_goldenRatio`.
-No other roadmap.
+`Finsupp`. Tau Ceti: `Irrational.not_of_terminatedAt`, `Real.tendsto_den_convergent`.
+Equidistribution §3.1 and §3.5: `ContFrac.convDen`, its recurrence and strict monotonicity, and
+the golden ratio.
 
 ## Layer 2: the Denjoy–Koksma inequality
 
@@ -259,7 +262,8 @@ Throughout, `D*_N(α)` abbreviates
   `q_k * starDiscrepancy block < 1 + q_k/q_{k+1}` [Nie, proof of Theorem 3.3, p. 27, where the
   bound `D(P_i) < 1/q_i + 1/q_{i+1}` is derived for the extreme discrepancy].
 
-  *Needs:* `Real.abs_convErr_lt_inv_convDen_succ` and `Real.isCoprime_convNum_convDen`. The
+  *Needs:* `ContFrac.abs_convErr_lt_inv_convDen_succ` of Equidistribution §3.2 and the
+  coprimality of `p_k` and `q_k` of Equidistribution §3.1. The
   points `{nα + jp_k/q_k}` are `q_k` equally spaced points, and the block is obtained by moving
   each of them, modulo `1` and in one direction, by less than `1/q_{k+1}`. For points that do
   not pass `1`, `starDiscrepancy_perturb` of ProbabilisticAndMetricNumberTheory §2.7 bounds the
@@ -318,7 +322,7 @@ Throughout, `D*_N(α)` abbreviates
   *Needs:* 3.3. With `s(N) = Σ_{b_k ≠ 0} (b_k + 1)`, induction on the leading index: if
   `N = b q_l + r` with `r < q_l`, then `s(N) = b + 1 + s(r)`, `N + 1 ≥ (b + 1)(r + 1)`, and
   `m + 1 ≤ G(K) log(m + 1)` for `1 ≤ m ≤ K` [Nie, (3.2) and (3.3), p. 28].
-- `TauCeti.BadlyApproximable.exists_natCast_mul_starDiscrepancy_fract_le_log` : if `α` is badly
+- `exists_natCast_mul_starDiscrepancy_fract_le_log_of_badlyApproximable` : if `α` is badly
   approximable, there is `C` with `N D*_N(α) ≤ C log N` for all `N ≥ 2`.
 
   *Needs:* the previous target and `bounded_partial_denominators_iff_badlyApproximable` of
@@ -338,9 +342,6 @@ Throughout, `D*_N(α)` abbreviates
 
 ### 3.5 The golden rotation
 
-- `partQuot_goldenRatio` : `partQuot φ k = 1` for all `k`.
-
-  *Needs:* `TauCeti.partDens_of_goldenRatio`.
 - `natCast_mul_starDiscrepancy_fract_goldenRatio_lt` : for every `N ≥ 1`,
   `N D*_N(φ) < (2/log 2) log (N + 1)` [Nie, Corollary 3.5, p. 27, with `K = 1`].
 
@@ -364,7 +365,7 @@ ProbabilisticAndMetricNumberTheory §2.7 bounds the error of the rule
 `(1/N) Σ_{j<N} f({jα})` for `∫₀¹ f` by `Var(f) G(K) log(N + 1)/N`; this is one application of
 `koksma` and carries no Lean name here.
 
-## Beyond this roadmap (a roadmap for a roadmap; do not implement)
+## Beyond this roadmap (a roadmap for a roadmap)
 
 - **Lower bounds.** Schmidt proved that there is an absolute constant `c > 0` such that every
   sequence in `[0, 1)` has `N D_N > c log N` for infinitely many `N` [Nie, p. 24, citing Schmidt,
@@ -396,13 +397,13 @@ It does not own, and does not restate:
 - the discrepancy of a tuple of points of the circle, which is
   DiophantineApproximationAndTranscendencePartII Layer 3;
 - the multidimensional star discrepancy, the Koksma–Hlawka inequality, and the van der Corput,
-  Halton and Hammersley point sets, which the open roadmap
+  Halton and Hammersley point sets, which the roadmap
   QuasiMonteCarloSparseGridsAndTractability treats;
-- mechanical and Sturmian words, which the open roadmap SturmianWordsAndThreeDistances treats.
+- mechanical and Sturmian words, which the roadmap SturmianWordsAndThreeDistances treats.
   Its balance property is a statement about the same orbit, but it is not a discrepancy bound
   and no target here is stated there.
 
-The discrepancy of set systems in the open roadmap CombinatorialDiscrepancy and the sampling
+The discrepancy of set systems in the roadmap CombinatorialDiscrepancy and the sampling
 discrepancy of FiniteSamplingDiscrepancy are different notions.
 
 ## Exact supplier contracts
@@ -437,30 +438,21 @@ at the roadmap's pin:
 In `TauCeti/NumberTheory/DiophantineApproximation/BadlyApproximable.lean`, at the pin:
 `TauCeti.BadlyApproximable`.
 
-In `TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/`, which is in Tau Ceti's
-main branch and not yet at the roadmap's pin:
-
-- `Convergents.lean`: `Real.convDen`, `Real.convNum`, `Real.convErr`, `Real.convDen_zero`,
-  `Real.convDen_one`, `Real.convDen_add_two`, `Real.strictMono_convDen_succ`,
-  `Real.isCoprime_convNum_convDen`, `Real.abs_convErr_lt_inv_convDen_succ`,
-  `exists_nat_partDens_get?_eq`.
-- `GoldenRatio.lean`: `TauCeti.partDens_of_goldenRatio`, `TauCeti.den_convergent_goldenRatio`.
-
-`Suggested.lean` therefore carries a copy of `Real.convDen` under the name `convDen`.
-
 ### From TauCetiRoadmap.ProbabilisticAndMetricNumberTheory
 
 - §2.7: `starDiscrepancy` (definition above), `starDiscrepancy_bounds`, `starDiscrepancy_perm`,
   `starDiscrepancy_perturb`, `koksma`.
 - §4.10: `bounded_partial_denominators_iff_badlyApproximable`.
 
-These are roadmap targets, not yet in Tau Ceti; `Suggested.lean` carries a copy of
-`starDiscrepancy`.
+`Suggested.lean` carries a copy of `starDiscrepancy`.
 
 ### From TauCetiRoadmap.Equidistribution
 
-Layer 3 (convergent data and errors, the golden ratio), through its Tau Ceti implementation
-listed above.
+- §3.1: `ContFrac.convDen` (copied in `Suggested.lean` as `convDen`), the recurrence
+  `q_{n+2} = a_{n+2} q_{n+1} + q_n` with `a_{n+2} : ℕ`, coprimality of `p_n` and `q_n`, strict
+  monotonicity of `q_n` from index `1`.
+- §3.2: `ContFrac.abs_convErr_lt_inv_convDen_succ`.
+- §3.5: `ContFrac.goldenRatio_partDens`, `ContFrac.convDen_goldenRatio`.
 
 ## References
 

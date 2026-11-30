@@ -41,20 +41,21 @@ supported functions `b : ℕ →₀ ℕ`, with `b k` the coefficient of `q_k`; p
 `Int.fract (j * α)`, indexed from `j = 0`; `φ = Real.goldenRatio`.
 
 Two definitions are verbatim copies of definitions that are not at the pins: `convDen` is
-`Real.convDen` of Tau Ceti, and `starDiscrepancy` is `starDiscrepancy` of
+`ContFrac.convDen` of Equidistribution §3.1, and `starDiscrepancy` is `starDiscrepancy` of
 ProbabilisticAndMetricNumberTheory §2.7. An implementation uses the originals.
 -/
 
 namespace TauCetiRoadmap.RotationDiscrepancy
 
 open Finset
-open scoped Real
+open scoped Real goldenRatio
 
 noncomputable section
 
 /-! ## Supplier definitions, copied -/
 
-/-- The denominator `q_n` of the `n`-th convergent of `ξ`. Copy of Tau Ceti's `Real.convDen`. -/
+/-- The denominator `q_n` of the `n`-th convergent of `ξ`. Copy of `ContFrac.convDen` of
+Equidistribution §3.1. -/
 def convDen (ξ : ℝ) (n : ℕ) : ℕ :=
   (ξ.convergent n).den
 
@@ -104,6 +105,10 @@ the support of a representation of `N` lies below `k` exactly when `N < q_k`. -/
 theorem IsOstrowskiRep.support_subset_range_iff {ξ : ℝ} (hξ : Irrational ξ) {b : ℕ →₀ ℕ}
     (hb : IsOstrowskiRep ξ b) (k : ℕ) :
     b.support ⊆ range k ↔ ostrowskiValue ξ b < convDen ξ k := by
+  sorry
+
+/-- 1.4 Every partial quotient of the golden ratio is `1`. -/
+theorem partQuot_goldenRatio (k : ℕ) : partQuot φ k = 1 := by
   sorry
 
 /-- 1.4 For the golden ratio the Ostrowski representation is Zeckendorf's: the digit of
@@ -187,15 +192,11 @@ theorem natCast_mul_starDiscrepancy_fract_lt_of_partQuot_le {α : ℝ} (hα : Ir
   sorry
 
 /-- 3.4 The orbit of a badly approximable rotation has `N D*_N = O(log N)`. -/
-theorem _root_.TauCeti.BadlyApproximable.exists_natCast_mul_starDiscrepancy_fract_le_log
+theorem exists_natCast_mul_starDiscrepancy_fract_le_log_of_badlyApproximable
     {α : ℝ} (hα : TauCeti.BadlyApproximable α) :
     ∃ C : ℝ, ∀ N : ℕ, 2 ≤ N →
       (N : ℝ) * starDiscrepancy (fun j : Fin N => Int.fract ((j : ℕ) * α)) ≤
         C * Real.log N := by
-  sorry
-
-/-- 3.5 Every partial quotient of the golden ratio is `1`. -/
-theorem partQuot_goldenRatio (k : ℕ) : partQuot φ k = 1 := by
   sorry
 
 /-- 3.5 The golden rotation: `N D*_N < (2 / log 2) log (N + 1)` for every `N ≥ 1`. -/
