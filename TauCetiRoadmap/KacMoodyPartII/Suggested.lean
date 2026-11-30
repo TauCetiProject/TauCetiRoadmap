@@ -32,12 +32,14 @@ Not statable at the pins:
   existence is a theorem (3.1);
 * the strict isomorphism `B_path(λ) ≅ B(λ)` (Layer 4): KacMoody's path crystal (its Layers 5–6)
   is not at the pins;
-* the integrality of the global bases and the characterization of the canonical basis (5.5–5.6):
-  they need the crystal `B(∞)`, the `ℤ[v, v⁻¹]`-form `f_A`, the bar involution of `f` and
-  Lusztig's form on `f`, none of which is a definition at the pins;
-* Saito's PBW theorem and its consequences (6.2–6.3): the root vectors of QuantumEnvelopingAlgebras
-  2.2 need a reduced expression of the longest element of the Weyl group of the datum, which is not
-  at the pins;
+* the integrality of the global bases over `ℚ[v, v⁻¹]` and almost orthonormality (5.5–5.6): they
+  need the crystal `B(∞)`, the form `f_(A_ℚ)`, the bar involution of `f` and Lusztig's form on `f`,
+  none of which is a definition at the pins;
+* Saito's PBW theorem and its consequences (6.2–6.3), including the unitriangularity of the bar
+  involution on PBW bases, the integrality of the global basis over `ℤ[v, v⁻¹]` and the
+  characterization of the canonical basis: the root vectors of QuantumEnvelopingAlgebras 2.2 need
+  a reduced expression of the longest element of the Weyl group of the datum, which is not at the
+  pins;
 * the comparison with Lusztig's divided-power form (6.4): the integral form `U_A`, its
   specialization at `v = 1` and the map `Φ_λ` of QuantumEnvelopingAlgebras 4.2 are constructions
   not at the pins.

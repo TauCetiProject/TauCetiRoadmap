@@ -19,14 +19,18 @@ half `U⁻` gives `(L(∞), B(∞))`, which maps onto every `(L(λ), B(λ))`. Cr
 and the crystal basis of a tensor product is the tensor product of crystal bases, by an explicit
 signature rule. The crystal `B(λ)` is isomorphic to Littelmann's path crystal, built in KacMoody.
 
-The crystal basis lifts to a basis of the module. Let `A = ℤ[v, v⁻¹]`, and let the bar involution
+The crystal basis lifts to a basis of the module. Let `A_ℚ = ℚ[v, v⁻¹]`, and let the bar involution
 fix the generators and send `v` to `v⁻¹`. For each `b ∈ B(∞)` there is a unique bar-invariant
-element `G(b)` of the divided-power form `U⁻_A` lying in `L(∞)` and congruent to `b` modulo
-`vL(∞)`. The `G(b)` form an `A`-basis of `U⁻_A`, which is Lusztig's canonical basis; the nonzero
-vectors `G(b)u_λ` form an `A`-basis of the Weyl lattice `V_A(λ) = U⁻_A u_λ`, and the kernel of
-`U⁻_A → V_A(λ)` is spanned by the remaining `G(b)`. In finite type, for each reduced expression of
-the longest Weyl group element, the PBW monomials in the root vectors lie in `L(∞)` and reduce to
-`B(∞)` modulo `vL(∞)`; this is Saito's theorem, Lusztig's in simply laced types.
+element `G(b)` of the divided-power form `f_(A_ℚ)` lying in `L(∞)` and congruent to `b` modulo
+`vL(∞)`; the `G(b)` form an `A_ℚ`-basis of `f_(A_ℚ)`, the nonzero vectors `G(b)u_λ` form one of
+`V_(A_ℚ)(λ)`, and the kernel of `f_(A_ℚ) → V_(A_ℚ)(λ)` is spanned by the remaining `G(b)`. In
+finite type, for each reduced expression of the longest Weyl group element, the PBW monomials in
+the root vectors lie in `L(∞)` and reduce to `B(∞)` modulo `vL(∞)` (Saito's theorem, Lusztig's in
+simply laced types), and the bar involution is unitriangular on them; hence over `A = ℤ[v, v⁻¹]`
+the `G(b)` form an `A`-basis of the divided-power form `U⁻_A`, which is Lusztig's canonical
+basis, the nonzero `G(b)u_λ` form an `A`-basis of the Weyl lattice `V_A(λ) = U⁻_A u_λ`, and the
+kernel of `U⁻_A → V_A(λ)` is spanned by the remaining `G(b)`. Integrality over `ℤ[v, v⁻¹]` outside
+finite type is not a target of this roadmap.
 
 The roadmap builds on KacMoody, whose Layer 0 lattice it uses, whose classical characters give the
 weight multiplicities and whose path crystal (Layers 5–6) is identified here with `B(λ)`; on
@@ -43,8 +47,10 @@ proves simplicity of `V(λ)`, complete reducibility, and the classification of s
 finite-dimensional modules in finite type. Layer 2 defines crystal bases of modules and proves the
 tensor product theorem. Layer 3 is Kashiwara's grand loop: existence and uniqueness of
 `(L(λ), B(λ))` and `(L(∞), B(∞))`. Layer 4 identifies `B(λ)` with the path crystal. Layer 5
-constructs global bases and identifies them with Lusztig's canonical basis. Layer 6 treats finite
-type: Saito's PBW theorem and the comparison with Lusztig's divided-power form.
+constructs global bases over `ℚ[v, v⁻¹]` and compares Kashiwara's normalization with Lusztig's.
+Layer 6 treats finite type: Saito's PBW theorem, the unitriangularity of the bar involution on PBW
+bases, the integrality of the global basis over `ℤ[v, v⁻¹]` and its identification with Lusztig's
+canonical basis, and the comparison with Lusztig's divided-power form.
 
 ## Conventions
 
@@ -90,7 +96,8 @@ type: Saito's PBW theorem and the comparison with Lusztig's divided-power form.
   `T̄ᵢ(Fⱼ) = Σ_(r=0)^n (−1)^r qᵢ^(−r) Fᵢ^(r)FⱼFᵢ^(n−r)` for `j ≠ i`, `n = −aᵢⱼ`.
 - **Fields.** Layer 0.1, Layer 1, Kashiwara's operators of 2.1 and the derivations `e'ᵢ` of 3.1
   are over every `(k, q)` of the QuantumEnvelopingAlgebras conventions (`q ≠ 0`, no `qᵢ` a root of
-  unity). The rest of Layers 2–6 is over `ℚ(v)` with `q = v`, and its integral statements over `A`.
+  unity). The rest of Layers 2–6 is over `ℚ(v)` with `q = v`; its integral statements are over
+  `A_ℚ` in Layer 5 and over `A` in finite type in Layer 6.
 - **Categories.** `O_int` is Kashiwara's (Banff Definition 2.3; Kashiwara 1993, §1.3): integrable
   type-1 modules in which every vector is killed by all words of some length in the `Eᵢ`. Weight
   spaces may be infinite-dimensional. The integrable objects of QuantumEnvelopingAlgebras 2.3's
@@ -326,7 +333,7 @@ For a character `σ : Y → {±1}` define the one-dimensional module `k_σ` (`E�
 `M_(λ,σ) = {u : K_y u = σ(y)q^⟨λ,y⟩u}`. Prove: the pullback along `τ_σ` is an equivalence from
 type-1 weight modules to signed modules of sign `σ`, isomorphic to `k_σ ⊗ −`; in finite type every
 finite-dimensional module on which every `K_y` acts diagonalizably with eigenvalues in `±q^ℤ` is
-signed, is the direct sum of its sign components, and is semisimple, its simple summands being the
+the direct sum of its sign components, each signed, and is semisimple, its simple summands being the
 `k_σ ⊗ V(λ)`, `λ ∈ X⁺`, pairwise non-isomorphic (Banff Theorem 1.1 and Remark 2.2 in the rank-one
 and root-lattice cases); for `y` in the span of the `dᵢhᵢ` the eigenvalue condition is automatic.
 Transport the quantum Casimir: `Ω^σ = Ω ∘ τ_σ` acts on `k_σ ⊗ V(λ)` by `q^(f_C(λ))`. *Needs:* 1.3;
@@ -598,11 +605,23 @@ For a `ℚ(v)`-vector space `V`, an `A_ℚ`-form `V_ℚ`, an `A₀`-lattice `L�
 each spanning `V`, define balanced (Kashiwara 1993, Definition 2.1.2): with `E = V_ℚ ∩ L₀ ∩ L_∞`,
 the map `E → L₀/vL₀` is an isomorphism (`IsBalancedTriple`). Prove the equivalent conditions
 (Kashiwara 1993, Lemma 2.1.1; Banff Proposition 12.1): `E → L_∞/v⁻¹L_∞` is an isomorphism;
-`A_ℚ ⊗ E ≅ V_ℚ`, `A₀ ⊗ E ≅ L₀`, `A_∞ ⊗ E ≅ L_∞`; and the stability lemmas: two-out-of-three in short
-exact sequences (Kashiwara 1993, Lemma 2.2.2), duality (Lemma 2.2.3), and coincidence of nested
+`A_ℚ ⊗ E ≅ V_ℚ`, `A₀ ⊗ E ≅ L₀`, `A_∞ ⊗ E ≅ L_∞`; and that the triple is balanced iff the map
+`(V_ℚ ∩ L₀) ⊕ (V_ℚ ∩ v⁻¹L_∞) → V_ℚ`, `(a, b) ↦ a + b`, is an isomorphism (Banff (12.3)). Prove the
+stability lemmas for finite-dimensional `V` (they are applied weight by weight):
+two-out-of-three (Kashiwara 1993, Lemma 2.2.2): for an exact sequence `0 → V¹ → V² → V³ → 0` that
+induces exact sequences of the three `A_ℚ`-forms, of the three lattices at `0` and of the three
+lattices at `∞`, if two of the triples are balanced, so is the third; duality (Lemma 2.2.3): the
+dual triple of a balanced triple in a finite-dimensional `V` is balanced; and coincidence of nested
 balanced triples (Lemma 2.2.4). Define the global basis `G : L₀/vL₀ → E` as the inverse map.
-*Needs:* 0.2. The sheaf-theoretic proof of Lemma 2.2.1 is replaced by the elementary induction in
-the proof of Lemma 2.1.1.
+*Needs:* 0.2. Kashiwara proves Lemma 2.2.2 from the cohomological criterion of Lemma 2.2.1 for
+the sheaf on `ℙ¹` glued from `V_ℚ ∩ L₀` and `V_ℚ ∩ L_∞`; here the same argument is written without
+sheaves. The kernel and cokernel of the map of Banff (12.3) are the `H⁰` and `H¹` of that sheaf
+twisted by `𝒪(−1)` (Čech cohomology for the cover by the two affine lines), so the map being an
+isomorphism is Lemma 2.2.1. The three hypotheses make the sequences of the `V_ℚ ∩ L₀` and of the
+`V_ℚ ∩ v⁻¹L_∞` exact: left exactness is immediate, and right exactness follows from
+`V¹ = V¹_ℚ + vⁿL¹₀` for every `n`, which holds for finite-dimensional `V¹` by partial fractions in
+`ℚ(v) = ℚ[v, v⁻¹] + vⁿA₀`. The snake lemma for the resulting map of short exact sequences of
+two-term complexes then gives two-out-of-three.
 
 **Checks.**
 
@@ -613,12 +632,20 @@ the proof of Lemma 2.1.1.
 ### 5.2 Integral forms and bar involutions
 
 Define `f_A` (the `A`-subalgebra of `f` generated by the `θᵢ^(n)`), `f_(A_ℚ) = A_ℚ ⊗ f_A`, and for
-`λ ∈ X⁺` the lattices `V_ℚ(λ) = κ(f_(A_ℚ))u_λ` and `V_A(λ) = κ(f_A)u_λ`. Prove that `f_A` and
-`V_A(λ)` are free over `A` in each weight, that `V_A(λ)` equals `U⁻_A u_λ` with `U⁻_A` the
-`A`-subalgebra of `U` generated by the `Fᵢ^(n)` (the two differ on each `F`-word by a unit
-`q^N`, by 0.1), and that `V_A(λ)` is stable under all `eᵢ^(n)`, `fᵢ^(n)` (Kashiwara 1993,
-Propositions 4.1.1–4.1.2; (4.2.11)). Define the bar involution of `V(λ)`, `κ(P)u_λ ↦ κ(P̄)u_λ`
-(Banff §12.3; Kashiwara 1993 (4.2.2)), and Lusztig's `ψ_λ(x⁻u_λ) = ψ(x)⁻u_λ`. *Needs:* 0.1, 1.2.
+`λ ∈ X⁺` the lattices `V_ℚ(λ) = κ(f_(A_ℚ))u_λ` and `V_A(λ) = κ(f_A)u_λ`. Prove that `f_(A_ℚ)` and
+`V_ℚ(λ)` are free over `A_ℚ` in each weight (finitely generated and torsion-free over the principal
+ideal domain `A_ℚ`); freeness of `f_A` and `V_A(λ)` over `A` is proved only in finite type, by an
+`A`-basis (6.3). Prove that `V_A(λ)` equals `U⁻_A u_λ` with `U⁻_A` the `A`-subalgebra of `U`
+generated by the `Fᵢ^(n)` (the two differ on each `F`-word by a unit `q^N`, by 0.1). Prove that
+`V_ℚ(λ)` is stable under all `eᵢ^(n)`, `fᵢ^(n)` and `q^h`: it equals the lattice generated from
+`u_λ` by the whole `A_ℚ`-form of `U`, by the triangular decomposition of that form (Banff §12.3,
+before Theorem 12.1, over `k[q, q⁻¹]`). Prove the same for `V_A(λ)` over `A`, from the commutation
+formulas `eᵢ^(m)fⱼ^(n) = fⱼ^(n)eᵢ^(m)` for `i ≠ j` and, for `i = j`, the rank-one formula writing
+`Eᵢ^(m)Fᵢ^(n)` as `Σ_t Fᵢ^(n−t) c_t Eᵢ^(m−t)` with `c_t` a toral binomial
+`[Kᵢ; 2t − m − n choose t]` of QuantumEnvelopingAlgebras 3.1 (Lusztig 1993, Corollary 3.1.9),
+transported by 0.1. Define the bar involution of `V(λ)`, `κ(P)u_λ ↦ κ(P̄)u_λ` (Banff §12.3;
+Kashiwara 1993 (4.2.2)), and Lusztig's `ψ_λ(x⁻u_λ) = ψ(x)⁻u_λ`. *Needs:* 0.1, 1.2;
+QuantumEnvelopingAlgebras 3.1.
 
 **Checks.**
 
@@ -675,17 +702,18 @@ Prove:
 - `G(b)* = G(b*)` (Banff (12.9));
 - `κ(G(b))u_λ = G_λ(π_λ b)` if `π_λ(b) ≠ 0` and `0` otherwise (Banff (12.8); Kashiwara 1993
   (4.3.2)–(4.3.3)), hence `ker π_λ = ⊕_(π_λ(b)=0) ℚ(v)G(b)` (Kashiwara 1993, Proposition 4.3.1);
-- integrality: `{G(b)}` is an `A`-basis of `f_A` and `{G_λ(b)}` an `A`-basis of `V_A(λ)`; the
-  kernel of `f_A → V_A(λ)` is the `A`-span of `{G(b) : π_λ(b) = 0}`, and equals
-  `Σᵢ Σ_(n>⟨λ,hᵢ⟩) f_A θᵢ^(n)`. Route: Lusztig's construction (Lusztig 1993, Chapters 14 and 16–18;
-  the signed basis of Chapter 14 is constructed in Part II, geometrically) produces, inside `f_A`, an `A`-basis of bar-invariant elements lying in his
-  lattice at `v = ∞` and lifting its crystal; by 5.4 they lie in `f_(A_ℚ) ∩ L(∞) ∩ L(∞)‾`
-  and lift `B(∞)`, so by the uniqueness in the balanced triple of 5.3 they are the `G(b)`. The
-  statements for `V_A(λ)` follow from those for `f_A` and the third item;
+- integrality over `A_ℚ`: `{G(b)}` is an `A_ℚ`-basis of `f_(A_ℚ)` and `{G_λ(b)}` an `A_ℚ`-basis of
+  `V_ℚ(λ)` (the condition `A_ℚ ⊗ E ≅ V_ℚ` of 5.1); the kernel of `f_(A_ℚ) → V_ℚ(λ)` is the
+  `A_ℚ`-span of `{G(b) : π_λ(b) = 0}`, and equals `Σᵢ Σ_(n>⟨λ,hᵢ⟩) f_(A_ℚ) θᵢ^(n)` (Kashiwara 1993,
+  Proposition 4.3.1, over `ℚ[q, q⁻¹]`). Integrality over `A = ℤ[v, v⁻¹]` is not proved in this
+  layer: in finite type it is 6.3, through PBW bases; for a datum not of finite type it is not a
+  target of this roadmap (Scope and ownership);
 - the string property: `fᵢG(b) = [εᵢ(b) + 1]ᵢG(f̃ᵢb) + Σ F^i_(b,b')G(b')` over `b'` with
   `εᵢ(b') ≥ εᵢ(b) + 2`, and the dual formula for `eᵢ` on `G_λ` (Banff Lemma 12.1);
   `fᵢ^m V(λ) = ⊕_(εᵢ(b)≥m) ℚ(v)G_λ(b)` and `eᵢ^m V(λ) = ⊕_(φᵢ(b)≥m) ℚ(v)G_λ(b)` (Banff
-  Lemma 12.2);
+  Lemma 12.2); on `f`, `θᵢ^(a)G(b) ≡ [εᵢ(b) + a choose a]ᵢ G(f̃ᵢ^a b)` modulo `θᵢ^(a+1)f`, its image
+  under `*`, and `fθᵢ^m = ⊕_(εᵢ(b*)≥m) ℚ(v)G(b)` (Saito Lemma 3.3.1 and the proof of Lemma 3.4.1,
+  in the form used by 6.2);
 - extremal vectors: for `w = sᵢw'` with `ℓ(w) = ℓ(w') + 1`,
   `u_(wλ) = fᵢ^(⟨hᵢ,w'λ⟩)u_(w'λ)` is the global basis vector of weight `wλ` (Banff, after
   Lemma 12.2).
@@ -699,29 +727,32 @@ Prove:
 - `A₂`, `λ = ω₁`: of the two degree-`(α₁ + α₂)` elements, `κ(θ₁θ₂)u = 0` since `f₂u_(ω₁) = 0`, and
   `κ(θ₂θ₁)u ≠ 0` is `G_λ(f̃₂f̃₁u)`.
 
-### 5.6 The canonical basis
+### 5.6 Almost orthonormality and the transport to `U`
 
-Prove almost orthonormality, `(G(b), G(b'))_L ∈ δ_(b,b') + v⁻¹ℤ[[v⁻¹]]`, from the orthonormality of
-3.3, integrality (5.5), the dictionary (5.4) and the integrality of Lusztig's form on `f_A`: its
-values on `f_A × f_A`, expanded at `v = ∞`, lie in `ℤ((v⁻¹))`, by induction on the degree from
-`(xy, z)_L = (x ⊗ y, r(z))_L` for the coproduct `r` of QuantumEnvelopingAlgebras 1.0,
-`r(θᵢ^(n)) = Σ_(a+b=n) vᵢ^(ab) θᵢ^(a) ⊗ θᵢ^(b)` (so `r(f_A) ⊂ f_A ⊗_A f_A`) and
-`(θᵢ^(n), θᵢ^(n))_L ∈ ℤ[[v⁻¹]]`; and Lusztig's characterization in every symmetrizable type:
-`{±G(b)} = {x ∈ f_A : x̄ = x, (x, x)_L ∈ 1 + v⁻¹ℤ[[v⁻¹]]}`, the sign being fixed by `G(b) ≡ b`
-modulo `vL(∞)`. Hence `{G(b)}` is Lusztig's canonical basis of `f`, defined by this characterization
-(the theorem of Grojnowski and Lusztig 1993, in its algebraic form; Lusztig 1993, Chapter 14).
-Transport to `U`: `𝐁 = {G(b)⁻ : b ∈ B(∞)} ⊂ U⁻_A` is `ψ`-invariant, an `A`-basis of `U⁻_A`,
-weight-homogeneous, contains every `Fᵢ^(n)`, and
-`𝐁 ∪ −𝐁 = {x ∈ U⁻_A : ψx = x, (x, x)_L ∈ 1 + v⁻¹ℤ[[v⁻¹]]}`; for `λ ∈ X⁺`,
-`{G(b)⁻u_λ : G(b)⁻u_λ ≠ 0}` is an `A`-basis of `V_A(λ)`, `G(b)⁻u_λ ≠ 0` iff `π_λ(b) ≠ 0`, the kernel
-of `U⁻_A → V_A(λ)` is the `A`-span of the other `G(b)⁻`, and each `G(b)⁻u_λ` is `ψ_λ`-invariant.
-*Needs:* 5.4, 5.5, 3.3 (orthonormality), 0.1; QuantumEnvelopingAlgebras 1.0.
+Prove almost orthonormality in every symmetrizable type, `(G(b), G(b'))_L ∈ δ_(b,b') + v⁻¹A_∞`,
+from the orthonormality of 3.3 and the dictionary (5.4): `(G(b), G(b')) ∈ δ_(b,b') + vA₀`, both
+elements are bar-invariant, and `Πᵢ (1 − vᵢ⁻²)^(−nᵢ) ∈ 1 + v⁻¹A_∞`. Prove the integrality of
+Lusztig's form on `f_A`: its values on `f_A × f_A`, expanded at `v = ∞`, lie in `ℤ((v⁻¹))`, by
+induction on the degree from `(xy, z)_L = (x ⊗ y, r(z))_L` for the coproduct `r` of
+QuantumEnvelopingAlgebras 1.0, `r(θᵢ^(n)) = Σ_(a+b=n) vᵢ^(ab) θᵢ^(a) ⊗ θᵢ^(b)` (so
+`r(f_A) ⊂ f_A ⊗_A f_A`) and `(θᵢ^(n), θᵢ^(n))_L ∈ ℤ[[v⁻¹]]`. Transport to `U`: with `U⁻_(A_ℚ)` the
+`A_ℚ`-span of `U⁻_A`, `𝐁 = {G(b)⁻ : b ∈ B(∞)} ⊂ U⁻_(A_ℚ)` is `ψ`-invariant, an `A_ℚ`-basis of
+`U⁻_(A_ℚ)`, weight-homogeneous and contains every `Fᵢ^(n)`; for `λ ∈ X⁺`, `G(b)⁻u_λ ≠ 0` iff
+`π_λ(b) ≠ 0`, the nonzero `G(b)⁻u_λ` form an `A_ℚ`-basis of `U⁻_(A_ℚ)u_λ`, the kernel of
+`U⁻_(A_ℚ) → U⁻_(A_ℚ)u_λ` is the `A_ℚ`-span of the other `G(b)⁻`, and each `G(b)⁻u_λ` is
+`ψ_λ`-invariant. The integral statements, Lusztig's characterization of the canonical basis and
+its identification with `{G(b)}` are 6.3, in finite type. *Needs:* 5.4, 5.5, 3.3
+(orthonormality), 0.1; QuantumEnvelopingAlgebras 1.0.
 
 **Checks.**
 
 - Rank one: `(θ^(n), θ^(n))_L = Π_(s=1)^n (1 − vᵢ^(−2s))⁻¹ ∈ 1 + v⁻¹ℤ[[v⁻¹]]`, while
-  `(θⁿ, θⁿ)_L = ([n]ᵢ!)²(θ^(n), θ^(n))_L` has leading term `vᵢ^(n(n−1))` for `n ≥ 2`; the
-  characterization picks `θ^(n)`, not `θⁿ`.
+  `(θⁿ, θⁿ)_L = ([n]ᵢ!)²(θ^(n), θ^(n))_L` has leading term `vᵢ^(n(n−1))` for `n ≥ 2`; almost
+  orthonormality picks `θ^(n)`, not `θⁿ`.
+- Negative control: over `A_ℚ` the characterization of 6.3 fails. In `A₂`, degree `α₁ + α₂`, the
+  element `x = (3θ₁θ₂ + 4θ₂θ₁)/5` of `f_(A_ℚ)` is bar-invariant with
+  `(x, x)_L ∈ (9 + 16)/25 + v⁻¹ℚ[[v⁻¹]] = 1 + v⁻¹ℚ[[v⁻¹]]`, and is not `±G(b)`; integrality over
+  `ℤ` is what excludes it.
 - `G(b)⁻u_λ` and `κ(G(b))u_λ` differ by a power of `v`: for `U_q(sl₂)`, `V(2ω)`,
   `κ(θ)u₀ = v²Fu₀`; each is invariant under its own bar involution, and only `Fu₀` is
   `ψ_λ`-invariant.
@@ -732,7 +763,7 @@ The global bases of `f` and of `V(nω)` in rank one and of `f` for `A₂` (Banff
 
 ### Dependencies
 
-Layers 0–3; QuantumEnvelopingAlgebras 1.0; KacMoody §2.1.
+Layers 0–3; QuantumEnvelopingAlgebras 1.0, 3.1; KacMoody §2.1.
 
 ## Layer 6: finite type: braid operators, PBW bases and Lusztig's divided-power form (KMII6)
 
@@ -783,8 +814,13 @@ by 6.1; Lusztig 1990, simply laced):
 Route (Saito §§2–4): `ker e'ᵢ = Tᵢ(f) ∩ f` (Saito §2, in the transported form), the action of
 `Tᵢ` on `L(∞)` modulo `vL(∞)` through `Ψᵢ` and `*` (3.5; Saito §3), injectivity of `b_𝐢` (Saito
 Lemma 4.1.3) and the count of `B(∞)` in each degree against the Kostant partition function (Saito
-§4.1, using QuantumEnvelopingAlgebras 2.2). *Needs:* 6.1, 3.5, 5.5; QuantumEnvelopingAlgebras
-2.2, 3.2.
+§4.1, using QuantumEnvelopingAlgebras 2.2). Saito's §3 uses the global basis only over `ℚ(v)`:
+the `G(b)` of 5.3, the compatibility `G(b)u_λ = G_λ(π_λ b)` and the extremal vectors (Saito
+(3.3.3)–(3.3.4), Lemma 3.3.2), the string property on `f` and its image under `*` (Saito Lemma
+3.3.1) and `fθᵢ^m = ⊕_(εᵢ(b*)≥m) ℚ(v)G(b)` (proof of Saito Lemma 3.4.1), all from 5.5, in
+Proposition 3.4.7 and Corollary 3.4.8; it uses no integrality over `ℤ[v, v⁻¹]`, so 6.3, which
+derives that integrality from this theorem, has no cycle. *Needs:* 6.1, 3.5, 5.3, 5.5 (items over
+`ℚ(v)` and `A_ℚ` only); QuantumEnvelopingAlgebras 2.2, 3.2.
 
 **Checks.**
 
@@ -797,29 +833,77 @@ Lemma 4.1.3) and the count of `B(∞)` in each degree against the Kostant partit
 - `B₂` (`d = (1, 2)`), `𝐢 = 1212`: `β = α₁, 2α₁ + α₂, α₁ + α₂, α₂` (Saito Example 4.2.2), and the
   degree-`(2α₁ + α₂)` monomials number `3`, the Kostant partition function.
 
-### 6.3 Consequences, and the statements in Lusztig's normalization
+### 6.3 Bar-unitriangularity, integrality of the global basis, and Lusztig's normalization
 
-Prove, with `𝓛_ℤ = f_A ∩ L(∞)`:
+For a reduced expression `𝐢` of `w₀` order `ℕ^N` lexicographically from the left: `c' >_𝐢 c` when
+`c'_k > c_k` at the first `k` with `c'_k ≠ c_k`. Within one weight there are finitely many `c`, so
+every interval is finite. Put `𝓛_ℤ = f_A ∩ L(∞)`, and let `i ↦ i*` be the involution of `I` with
+`α_(i*) = −w₀αᵢ`. Prove:
 
-- the image of `f_A` under `θᵢ ↦ Fᵢ` is `U_A ∩ U⁻` of QuantumEnvelopingAlgebras 3.2, so the
-  `x_𝐢^(c)` form an `A`-basis of `f_A` (the root vectors and their divided powers lie in the
-  `A`-subalgebra generated by the `Fᵢ^(n)` because `U_A` is stable under the `Tᵢ`,
-  QuantumEnvelopingAlgebras 3.1);
-- `𝓛_ℤ` is the `ℤ[v]`-span of `{x_𝐢^(c)}` for every `𝐢` (by 6.2 and `A ∩ A₀ = ℤ[v]`), and the
-  classes of the `x_𝐢^(c)` in `𝓛_ℤ/v𝓛_ℤ` form a `ℤ`-basis, independent of `𝐢` as a set;
-- `f_A ∩ L(∞) ∩ L(∞)‾ → 𝓛_ℤ/v𝓛_ℤ` is an isomorphism of `ℤ`-modules with inverse `G` on
-  `B(∞)`; hence for every `𝐢`, `c`, `G(b_𝐢(c))` is the unique bar-invariant element of
-  `x_𝐢^(c) + v𝓛_ℤ`;
-- Lusztig's normalization: put `F̄_𝐢^(c) = ψ(F_𝐢^(c))`, the PBW monomials built from `T̄ᵢ`, and
+- **PBW bases of `f_A`.** The image of `f_A` under `θᵢ ↦ Fᵢ` is `U_A ∩ U⁻` of
+  QuantumEnvelopingAlgebras 3.2, so the `x_𝐢^(c)` form an `A`-basis of `f_A`, and `f_A` is free over
+  `A` in each weight (the root vectors and their divided powers lie in the `A`-subalgebra generated
+  by the `Fᵢ^(n)` because `U_A` is stable under the `Tᵢ`, QuantumEnvelopingAlgebras 3.1).
+- **Bar and braid operators.** For `i ∈ I` write `f = (Tᵢf ∩ f) ⊕ θᵢf = (Tᵢ⁻¹f ∩ f) ⊕ fθᵢ`
+  (Saito §2, `ker e'ᵢ = Tᵢf ∩ f`, and its image under `*`), with projections `pᵢ` onto `Tᵢf ∩ f`
+  along `θᵢf` and `pⁱ` onto `Tᵢ⁻¹f ∩ f` along `fθᵢ`. Then `Tᵢ(pⁱ(z̄)) = pᵢ((Tᵢz)‾)` for
+  `z ∈ Tᵢ⁻¹f ∩ f` (Lusztig 1996, Proposition 1.9, quoted as Beck–Nakajima (2.8); transported to
+  `f` and to QuantumEnvelopingAlgebras' `Tᵢ` by 6.1).
+- **Bar-unitriangularity.** For every `𝐢` and `c`, `(x_𝐢^(c))‾ ∈ x_𝐢^(c) + Σ_(c' >_𝐢 c) A x_𝐢^(c')`.
+  The coefficients lie in `A` because the bar involution preserves `f_A`; the content is the
+  triangularity. Route (the finite-type case of Beck–Nakajima, Proposition 3.36, step (a), whose
+  proof uses no global or canonical basis): induction on the last index `m(c)` with `c_m ≠ 0`, the
+  case `c = 0` being `x = 1`. If `c₁ > 0`, then `x_𝐢^(c) = θ_(i₁)^(c₁)x_𝐢^(c̃)` with `c̃₁ = 0`, and
+  `θ_(i₁)^(c₁)` is bar-invariant. If `c₁ = 0`, then `x_𝐢^(c) = T_(i₁)(x_(𝐢')^(c'))` for the reduced
+  expression `𝐢' = (i₂, …, i_N, i₁*)` and `c' = (c₂, …, c_N, 0)`, with `m(c') = m(c) − 1`. The last
+  root vector of `𝐢'` is `θ_(i₁)` (QuantumEnvelopingAlgebras 2.2), so the `x_(𝐢')^(d')` with
+  `d'_N > 0` lie in `fθ_(i₁)`. Applying `T_(i₁) ∘ p^(i₁)` to the induction hypothesis for
+  `(𝐢', c')`, the previous item gives the claim modulo `θ_(i₁)f`, which is spanned by the `x_𝐢^(d)`
+  with `d₁ > 0 = c₁`. In simply laced types this is also Lusztig 1990, §§2–3, and Tingley, Theorem
+  5.1 (triangular for both the left and the right lexicographic order).
+- **Integrality of the global basis.** For every `𝐢` and `c` there is a unique bar-invariant
+  element of `x_𝐢^(c) + Σ_(c' >_𝐢 c) vℤ[v] x_𝐢^(c')` (the standard lemma on unitriangular
+  involutions: Lusztig 1993, Lemma 24.2.1; proof of Tingley, Theorem 5.3). It lies in
+  `f_A ∩ L(∞)` by 6.2, in `L(∞)‾` since it is bar-invariant, and it is congruent to `b_𝐢(c)` modulo
+  `vL(∞)`; by the uniqueness in 5.3 it is `G(b_𝐢(c))`. Hence `{G(b)}` is an `A`-basis of `f_A`,
+  unitriangular against every PBW basis; `𝓛_ℤ` is the `ℤ[v]`-span of `{x_𝐢^(c)}` and of `{G(b)}`
+  for every `𝐢` (by 6.2 and `A ∩ A₀ = ℤ[v]`); the classes of the `x_𝐢^(c)` in `𝓛_ℤ/v𝓛_ℤ` form a
+  `ℤ`-basis, independent of `𝐢` as a set; and `f_A ∩ L(∞) ∩ L(∞)‾ → 𝓛_ℤ/v𝓛_ℤ` is an isomorphism of
+  `ℤ`-modules with inverse `G` on `B(∞)`, so `G(b_𝐢(c))` is the unique bar-invariant element of
+  `x_𝐢^(c) + v𝓛_ℤ`.
+- **Weyl lattices.** `{G_λ(b)}` is an `A`-basis of `V_A(λ)`, so `V_A(λ)` is free over `A` in each
+  weight; the kernel of `f_A → V_A(λ)` is the `A`-span of `{G(b) : π_λ(b) = 0}`, and equals
+  `Σᵢ Σ_(n>⟨λ,hᵢ⟩) f_A θᵢ^(n)`. Route: the first two statements from the `A_ℚ` statements of 5.5 and
+  the `A`-basis; for the third, if `π_λ(b) = 0` then `εᵢ(b*) > ⟨λ, hᵢ⟩` for some `i` (5.5; Saito Lemma 3.4.1); for `𝐢`
+  with `i₁ = i`, `εᵢ(b_𝐢(c)) = c₁` (6.2: `x_𝐢^(c) = θᵢ^(c₁)y` with `e'ᵢy = 0`), so `G(b*)` lies in
+  `Σ_(m>⟨λ,hᵢ⟩) θᵢ^(m)f_A` by unitriangularity, and `*` gives `G(b) ∈ Σ_m f_A θᵢ^(m)`.
+- **The canonical basis.** `(G(b), G(b'))_L ∈ δ_(b,b') + v⁻¹ℤ[[v⁻¹]]` (5.6 with the integrality of
+  Lusztig's form, since `G(b) ∈ f_A`), and Lusztig's characterization
+  `{±G(b)} = {x ∈ f_A : x̄ = x, (x, x)_L ∈ 1 + v⁻¹ℤ[[v⁻¹]]}`, the sign being fixed by `G(b) ≡ b`
+  modulo `vL(∞)`: writing `x = Σ a_b G(b)` with bar-invariant `a_b ∈ A`, the leading coefficients
+  are integers with sum of squares `1`. Hence `{G(b)}` is Lusztig's canonical basis of `f`, defined
+  by this characterization. Transport to `U`: `𝐁 = {G(b)⁻ : b ∈ B(∞)} ⊂ U⁻_A` is `ψ`-invariant,
+  an `A`-basis of `U⁻_A`, weight-homogeneous, contains every `Fᵢ^(n)`, and
+  `𝐁 ∪ −𝐁 = {x ∈ U⁻_A : ψx = x, (x, x)_L ∈ 1 + v⁻¹ℤ[[v⁻¹]]}`; for `λ ∈ X⁺`,
+  `{G(b)⁻u_λ : G(b)⁻u_λ ≠ 0}` is an `A`-basis of `V_A(λ)`, `G(b)⁻u_λ ≠ 0` iff `π_λ(b) ≠ 0`, the
+  kernel of `U⁻_A → V_A(λ)` is the `A`-span of the other `G(b)⁻`, and each `G(b)⁻u_λ` is
+  `ψ_λ`-invariant.
+- **Lusztig's normalization.** Put `F̄_𝐢^(c) = ψ(F_𝐢^(c))`, the PBW monomials built from `T̄ᵢ`, and
   `𝓛⁻ = ψ(𝓛_ℤ)⁻ = U⁻_A ∩ ψ(L(∞))⁻`. Then `𝓛⁻` is the `ℤ[v⁻¹]`-span of `{F̄_𝐢^(c)}` for every `𝐢`,
   the classes of the `F̄_𝐢^(c)` in `𝓛⁻/v⁻¹𝓛⁻` form a `ℤ`-basis independent of `𝐢` as a set, and
-  `G(b_𝐢(c))⁻` is the unique `ψ`-invariant element of `F̄_𝐢^(c) + v⁻¹𝓛⁻`.
+  `G(b_𝐢(c))⁻` is the unique `ψ`-invariant element of `F̄_𝐢^(c) + v⁻¹𝓛⁻`; it lies in
+  `F̄_𝐢^(c) + Σ_(c' >_𝐢 c) v⁻¹ℤ[v⁻¹]F̄_𝐢^(c')`.
 
-*Needs:* 6.2, 5.5, 5.6; QuantumEnvelopingAlgebras 3.2.
+*Needs:* 6.1, 6.2, 5.3, 5.5, 5.6; QuantumEnvelopingAlgebras 2.2, 3.1–3.2.
 
 **Checks.**
 
-- `A₂`: in degree `α₁ + α₂`, `𝓛_ℤ = ℤ[v]θ₁θ₂ ⊕ ℤ[v]θ₂θ₁`, and both `G(b)` are monomials.
+- `A₂`, `𝐢 = 121`, degree `α₁ + α₂`: `x_𝐢^(0,1,0) = θ₂θ₁ − vθ₁θ₂` has bar
+  `θ₂θ₁ − v⁻¹θ₁θ₂ = x_𝐢^(0,1,0) + (v − v⁻¹)x_𝐢^(1,0,1)`, with `(1, 0, 1) >_𝐢 (0, 1, 0)`; the
+  bar-invariant element of `x_𝐢^(0,1,0) + vℤ[v]x_𝐢^(1,0,1)` is `x_𝐢^(0,1,0) + vθ₁θ₂ = θ₂θ₁`. So
+  `𝓛_ℤ = ℤ[v]θ₁θ₂ ⊕ ℤ[v]θ₂θ₁` there, and both `G(b)` are monomials.
+- The identity of the second item for `i = 1`, `z = θ₂` in `A₂`: `T₁z = θ₂θ₁ − vθ₁θ₂`, its bar is
+  `T₁z + (v − v⁻¹)θ₁θ₂`, whose projection along `θ₁f` is `T₁z = T₁(p¹(z̄))`.
 - Negative control: with `Tᵢ` (not `T̄ᵢ`) and `ℤ[v⁻¹]`, the spans for `121` and `212` in degree
   `α₁ + α₂` differ: `F₂F₁ = (F₂F₁ − vF₁F₂) + vF₁F₂` is not in the `ℤ[v⁻¹]`-span of
   `{F₁F₂, F₂F₁ − vF₁F₂}`.
@@ -831,7 +915,7 @@ and QuantumEnvelopingAlgebras 4.1), and that the nonzero `G(b)⁻u_λ` form an `
 compatible with the weight grading. Specialize at `v = 1`: the classes of the `G(b)⁻u_λ` form a
 `ℤ`-basis of `V₁(λ)` carried by QuantumEnvelopingAlgebras 4.2's `Φ_λ` to a `ℤ`-basis of the
 classical lattice `V_ℤ(λ)`; and the classes of the `G(b)⁻` form a `ℤ`-basis of the classical `U_ℤ⁻`
-of QuantumEnvelopingAlgebras 3.3. *Needs:* 5.6, 6.3; QuantumEnvelopingAlgebras 3.2–3.3, 4.1–4.2.
+of QuantumEnvelopingAlgebras 3.3. *Needs:* 6.3; QuantumEnvelopingAlgebras 3.2–3.3, 4.1–4.2.
 
 **Checks.**
 
@@ -846,7 +930,7 @@ of QuantumEnvelopingAlgebras 3.3. *Needs:* 5.6, 6.3; QuantumEnvelopingAlgebras 3
 
 ### Dependencies
 
-Layers 1, 3 and 5; QuantumEnvelopingAlgebras 2.1–2.2, 3.2–3.3, 4.1–4.2; RootSystems §2.2.
+Layers 1, 3 and 5; QuantumEnvelopingAlgebras 2.1–2.2, 3.1–3.3, 4.1–4.2; RootSystems §2.2.
 
 ## Worked examples
 
@@ -861,27 +945,30 @@ Layers 1, 3 and 5; QuantumEnvelopingAlgebras 2.1–2.2, 3.2–3.3, 4.1–4.2; Ro
 ## Downstream consumers
 
 **QuantumGroupsAtRootsOfUnity.** Its Layer 5 (canonical bases in finite type) consumes the
-following, all in Lusztig's normalization of the Conventions and with its `ψ`, `U⁻_A`, `v_λ = u_λ`:
+following, all in Lusztig's normalization of the Conventions and with its `ψ`, `U⁻_A`, `v_λ = u_λ`.
+The integral contracts (P), (G1), (G2) and (W) are finite-type statements, proved in 6.3 by the
+algebraic route: Saito's theorem (6.2), the unitriangularity of the bar involution on PBW bases,
+and the uniqueness of the global basis (5.3).
 
 - **The bar involution and the form, 0.1, 5.2, 5.4.** Lusztig's ring involution `ψ` of `U`
   (0.1), the involution `ψ_λ(x⁻u_λ) = ψ(x)⁻u_λ` of `V(λ)` (5.2), and Lusztig's form on `f` with
   `(θᵢ, θᵢ)_L = (1 − vᵢ⁻²)⁻¹` (Conventions and 5.4).
 
-- **(P) PBW and crystal lattices, 6.3 fourth item.** For every reduced expression `𝐢` of `w₀`, the
-  `ℤ[v⁻¹]`-span `𝓛⁻` of the monomials `F̄_𝐢^(c)` built from `T̄ᵢ = ψTᵢψ` is independent of `𝐢`,
-  equals `U⁻_A ∩ ψ(L(∞))⁻`, and the classes of the `F̄_𝐢^(c)` in `𝓛⁻/v⁻¹𝓛⁻` form a `ℤ`-basis that is
-  independent of `𝐢` as a set (Saito's theorem in all finite types). Equivalently, 6.3's second
-  item: with QuantumEnvelopingAlgebras' own `Tᵢ`, the same holds for `ℤ[v]` and `v`. With `Tᵢ` and
-  `ℤ[v⁻¹]` it is false (6.3, Checks).
-- **(G1) The canonical basis, 5.6.** `𝐁 = {G(b)⁻ : b ∈ B(∞)}` is `ψ`-invariant, an `A`-basis of
-  `U⁻_A`, weight-homogeneous, contains every `Fᵢ^(n)`, and
+- **(P) PBW and crystal lattices, 6.3 (Lusztig's normalization).** For every reduced expression `𝐢`
+  of `w₀`, the `ℤ[v⁻¹]`-span `𝓛⁻` of the monomials `F̄_𝐢^(c)` built from `T̄ᵢ = ψTᵢψ` is independent
+  of `𝐢`, equals `U⁻_A ∩ ψ(L(∞))⁻`, and the classes of the `F̄_𝐢^(c)` in `𝓛⁻/v⁻¹𝓛⁻` form a `ℤ`-basis
+  that is independent of `𝐢` as a set (Saito's theorem in all finite types). Equivalently, 6.3's
+  integrality item: with QuantumEnvelopingAlgebras' own `Tᵢ`, the same holds for `ℤ[v]` and `v`.
+  With `Tᵢ` and `ℤ[v⁻¹]` it is false (6.3, Checks).
+- **(G1) The canonical basis, 6.3 (the canonical basis).** `𝐁 = {G(b)⁻ : b ∈ B(∞)}` is
+  `ψ`-invariant, an `A`-basis of `U⁻_A`, weight-homogeneous, contains every `Fᵢ^(n)`, and
   `𝐁 ∪ −𝐁 = {x ∈ U⁻_A : ψx = x, (x, x)_L ∈ 1 + v⁻¹ℤ[[v⁻¹]]}`.
-- **(G2) Identification with the PBW construction, 6.3 fourth item.** `G(b_𝐢(c))⁻` is the unique
-  `ψ`-invariant element of `F̄_𝐢^(c) + v⁻¹𝓛⁻`; so any `ψ`-invariant `b(c)` in
+- **(G2) Identification with the PBW construction, 6.3 (Lusztig's normalization).** `G(b_𝐢(c))⁻` is
+  the unique `ψ`-invariant element of `F̄_𝐢^(c) + v⁻¹𝓛⁻`; so any `ψ`-invariant `b(c)` in
   `F̄_𝐢^(c) + Σ_(c'≺c) v⁻¹ℤ[v⁻¹]F̄_𝐢^(c')` equals `G(b_𝐢(c))⁻`.
-- **(W) Compatibility with Weyl lattices, 5.6 and 6.4.** For `λ ∈ X⁺`, `𝐁(λ) = {b ∈ 𝐁 : bv_λ ≠ 0}`
-  gives an `A`-basis `{bv_λ}` of `V_A(λ)` of QuantumEnvelopingAlgebras 4.1, the kernel of
-  `U⁻_A → V_A(λ)` is spanned by `𝐁 ∖ 𝐁(λ)`, and each `bv_λ` is `ψ_λ`-invariant.
+- **(W) Compatibility with Weyl lattices, 6.3 (the canonical basis) and 6.4.** For `λ ∈ X⁺`,
+  `𝐁(λ) = {b ∈ 𝐁 : bv_λ ≠ 0}` gives an `A`-basis `{bv_λ}` of `V_A(λ)` of QuantumEnvelopingAlgebras
+  4.1, the kernel of `U⁻_A → V_A(λ)` is spanned by `𝐁 ∖ 𝐁(λ)`, and each `bv_λ` is `ψ_λ`-invariant.
 
 Its Layer 3 (generic complete reducibility of finite-dimensional modules in finite type) consumes:
 
@@ -908,11 +995,15 @@ This roadmap owns:
 - Layer 4: closed families of crystals, Joseph's uniqueness theorem, and the strict isomorphism
   `B_path(λ) ≅ B(λ)`.
 - Layer 5: balanced triples; the global bases of `V(λ)` and of `f`, their integrality over
-  `ℤ[v, v⁻¹]`, compatibility with `π_λ`, bar and `*` invariance, string properties; the dictionary
-  with Lusztig's normalization and the algebraic characterization of the canonical basis.
+  `ℚ[v, v⁻¹]`, compatibility with `π_λ`, bar and `*` invariance, string properties; the dictionary
+  with Lusztig's normalization, almost orthonormality and the integrality of Lusztig's form on
+  `f_A`.
 - Layer 6: in finite type, Saito's braid operators on integrable modules and their comparison with
-  QuantumEnvelopingAlgebras 2.1, Saito's PBW theorem, its consequences in both normalizations, and
-  the comparison with Lusztig's divided-power form and its specialization at `v = 1`.
+  QuantumEnvelopingAlgebras 2.1, Saito's PBW theorem, the compatibility of the bar involution with
+  the `Tᵢ` and its unitriangularity on PBW bases, the integrality of the global basis over
+  `ℤ[v, v⁻¹]` and the algebraic characterization of the canonical basis, the statements in both
+  normalizations, and the comparison with Lusztig's divided-power form and its specialization at
+  `v = 1`.
 
 What this roadmap leaves to named roadmaps:
 
@@ -934,10 +1025,13 @@ What this roadmap leaves to named roadmaps:
   characters; Layer 0 compares with it in finite type.
 - Not treated in this roadmap: upper crystal bases and dual canonical bases; crystal bases of the
   modified algebra `U̇` (Kashiwara 1994); Lusztig's geometric construction of the canonical basis by
-  perverse sheaves and the geometric half of Grojnowski–Lusztig; Kashiwara's Weyl group action on
-  normal crystals (Banff §11) beyond the string reflections in Tau Ceti; Demazure crystals
-  (Banff §12.4); affine crystals of level zero, perfect crystals and Kirillov–Reshetikhin crystals
-  (Banff §6); quantum groups at roots of unity.
+  perverse sheaves and the geometric half of Grojnowski–Lusztig; for a datum not of finite type, the
+  integrality of the global basis over `ℤ[v, v⁻¹]`, the freeness of `f_A` and `V_A(λ)` over `A` and
+  Lusztig's characterization of the canonical basis (the known proofs go through the geometric
+  construction, as far as the sources read here go; no Tau Ceti roadmap owns them, and nothing here
+  or downstream uses them); Kashiwara's Weyl group action on normal crystals (Banff §11) beyond the
+  string reflections in Tau Ceti; Demazure crystals (Banff §12.4); affine crystals of level zero,
+  perfect crystals and Kirillov–Reshetikhin crystals (Banff §6); quantum groups at roots of unity.
 
 ## Exact supplier contracts
 
@@ -987,8 +1081,8 @@ What this roadmap leaves to named roadmaps:
   Layer 1.
 - 2.1–2.2: the braid automorphisms `Tᵢ` with their generator formulas and the root vectors attached
   to reduced expressions of `w₀`. Consumed by Layer 6.
-- 3.1–3.3: `U_A`, its stability under the `Tᵢ`, its PBW basis, `U_A ∩ U⁻`, and the specialization at
-  `v = 1`. Consumed by 6.3–6.4.
+- 3.1–3.3: `U_A`, its toral binomials, its stability under the `Tᵢ`, its PBW basis, `U_A ∩ U⁻`, and
+  the specialization at `v = 1`. Consumed by 5.2 (3.1) and 6.3–6.4.
 - 4.1–4.2: `V_A(λ)` and `Φ_λ`. Consumed by 6.4.
 
 ### From TauCetiRoadmap.RootSystems
@@ -1019,9 +1113,16 @@ Read for this roadmap:
   Contemp. Math. 194, AMS, 1996, 177–186,
   https://www.kurims.kyoto-u.ac.jp/~kenkyubu/kashiwara/similarity.pdf: Theorems 3.1, 3.2 and 4.1.
 - Y. Saito, *PBW basis of quantized universal enveloping algebras*, Publ. Res. Inst. Math. Sci. 30
-  (1994), 209–232, https://ems.press/journals/prims/articles/3727: §0, §1.2 ((1.2.2), Proposition
-  1.2.1 (1.2.7), (1.2.13)–(1.2.14)), Proposition 1.3.1 ((1.3.2)–(1.3.6)), Definition 3.1.1, Lemma
-  3.3.1, Proposition 4.1.1, (4.1.1)–(4.1.3), Theorem 4.1.2, Lemma 4.1.3, Examples 4.2.1–4.2.2.
+  (1994), 209–232, https://ems.press/journals/prims/articles/3727 (open access): §0, §1.2 ((1.2.2),
+  Proposition 1.2.1 (1.2.7), (1.2.13)–(1.2.14)), Proposition 1.3.1 ((1.3.2)–(1.3.6)), Definition
+  3.1.1, §3.3 (Lemma 3.3.1, (3.3.3)–(3.3.4), Lemma 3.3.2, Proposition 3.3.4), §3.4 (Lemmas
+  3.4.1–3.4.6, Proposition 3.4.7, Corollary 3.4.8), Proposition 4.1.1, (4.1.1)–(4.1.3), Theorem
+  4.1.2, Lemma 4.1.3, Examples 4.2.1–4.2.2.
+- J. Beck and H. Nakajima, *Crystal bases and two-sided cells of quantum affine algebras*, Duke
+  Math. J. 123 (2004), 335–402, arXiv math/0212253 (numbering of the arXiv version): Introduction,
+  §2.6 ((2.8), Lusztig 1996, Proposition 1.9), §3.4 (Lemma 3.30, Proposition 3.36 and its proof).
+- P. Tingley, *Elementary construction of Lusztig's canonical basis*, arXiv 1602.04895: Lemmas
+  3.3, 3.7, 3.8, Theorems 3.6, 4.1, 5.1 and 5.3 (type ADE).
 - C. Lenart and A. Postnikov, *A combinatorial model for crystals of Kac–Moody algebras*, arXiv
   math/0502147v4: §9, (9.2) and Corollary 9.7.
 - T. Tanisaki, *Characters of integrable highest weight modules over a quantum group*, arXiv
@@ -1035,10 +1136,14 @@ Cited by locator:
 - M. Kashiwara, *Crystal bases of modified quantized enveloping algebra*, Duke Math. J. 73 (1994),
   383–413: crystal bases of the modified algebra `U̇` (Scope and ownership).
 - G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993:
-  §1.2 (the form and `ᵢr`), Chapter 14 (the canonical basis, 14.3.2, 14.4.11), Chapters 16–19
-  (Kashiwara's operators and the algebraic construction), Proposition 41.1.4.
+  §1.2 (the form and `ᵢr`), Corollary 3.1.9 (commutation of divided powers), Chapter 14 (the
+  canonical basis, constructed from Part II of the book), Chapters 16–19 (Kashiwara's operators),
+  Lemma 24.2.1 (unitriangular involutions), Proposition 41.1.4.
+- G. Lusztig, *Braid group action and canonical bases*, Adv. Math. 122 (1996), 237–261:
+  Proposition 1.9 (the compatibility of the bar involution with `Tᵢ` used in 6.3).
 - G. Lusztig, *Canonical bases arising from quantized enveloping algebras*, J. Amer. Math. Soc. 3
-  (1990), 447–498: PBW bases and canonical bases in simply laced types.
+  (1990), 447–498: §§2–3, PBW bases, the unitriangularity of the bar involution and canonical
+  bases in simply laced types.
 - I. Grojnowski and G. Lusztig, *A comparison of bases of quantized enveloping algebras*, in
   *Linear algebraic groups and their representations*, Contemp. Math. 153, AMS, 1993, 11–19.
 - A. Joseph, *Quantum Groups and Their Primitive Ideals*, Springer, 1995: §6.4 (closed families of
