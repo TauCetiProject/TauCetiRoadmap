@@ -1,5 +1,5 @@
 # Roadmap: Expander Graphs
-**Summary.** This roadmap develops the foundations of the theory of expander graphs. It builds on the existing Lean repo LeanExpanderGraph [1], which formalises results from the literature on expander graphs, most notably Ref [2]. The ultimate objective is to formalise the result that random regular graphs are good expanders with constant probability.
+**Summary.** This roadmap develops the foundations of the theory of expander graphs. It uses as a reference the existing Lean repo LeanExpanderGraph [1], which formalises results from the literature on expander graphs, most notably Ref [2]. The ultimate objective is to formalise the result that random regular graphs are good expanders with constant probability.
 
 The roadmap is divided into three layers: 
 - *Finite Multidigraph foundations* the definitions and results needed to represent finite directed graphs with parallel edges, and to develop their associated random walks and spectral theory.
