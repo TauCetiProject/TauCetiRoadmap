@@ -1158,7 +1158,9 @@ is contained in `W`. Prove:
 - If a periodic orbit `J` bounds a disc in `W`, with `D` a side whose closure lies in `W`,
   then `D` is invariant and contains a fixed point (the argument of 7.2;
   `Flow.exists_fixed_mem_of_closure_subset`, whose case `W = S²` is the statement of 7.2 that
-  each side of a periodic orbit on the sphere contains a fixed point).
+  each side of a periodic orbit on the sphere contains a fixed point). This bullet holds for a
+  flow on any subset `W` of `S²`, open or not: the route uses `W` only through the compact
+  invariant closed disc `D ∪ J` that it contains.
 - If `φ` has no fixed point, no periodic orbit bounds a disc in `W`, and for every `x` whose
   forward orbit lies in a compact subset of `W`, `ω(x)` is a periodic orbit that does not bound
   a disc in `W` (7.1).

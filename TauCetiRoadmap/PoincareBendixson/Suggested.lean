@@ -396,11 +396,11 @@ theorem _root_.Flow.exists_fixed_mem_inside {P : Type*} [NormedAddCommGroup P] [
 theorem _root_.Flow.exists_fixed_sphere
     (φ : Flow ℝ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : ∃ p, ∀ t, φ t p = p := sorry
 
-/-- 7.3 In an open subset `W` of the sphere, a periodic orbit one of whose sides in the sphere
-has its closure inside `W` (the orbit bounds a disc in `W`) encloses a fixed point on that side.
-For `W` the whole sphere: each side of a periodic orbit contains a fixed point. -/
+/-- 7.3 In a subset `W` of the sphere, open or not, a periodic orbit one of whose sides in the
+sphere has its closure inside `W` (the orbit bounds a disc in `W`) encloses a fixed point on that
+side. For `W` the whole sphere: each side of a periodic orbit contains a fixed point. -/
 theorem _root_.Flow.exists_fixed_mem_of_closure_subset
-    {W : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)} (hW : IsOpen W)
+    {W : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)}
     (φ : Flow ℝ W) {y : W} (hy : 0 < φ.minimalPeriod y)
     {A B : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)} (hA : IsOpen A) (hB : IsOpen B)
     (hAB : Disjoint A B) (hunion : A ∪ B = (Subtype.val '' Flow.orbit φ y)ᶜ)
