@@ -145,7 +145,7 @@ Sources: [W, Definition 2.1 and Theorem 2.2, p. 18]; [DL, Ch. 3, §§3–4, pp. 
 
 ### 1.4 Alternation in a Haar space
 
-Sources: [DL, Ch. 3, Theorems 5.1–5.2, pp. 74–75]; [T, Theorem 10.1, p. 93] for polynomials.
+Sources: [DL, Ch. 3, Theorems 5.1–5.2, pp. 74–75]; [T, Theorem 10.1] for polynomials.
 
 - **Equioscillation** (`Equioscillates`). g ∈ `C(Icc a b, ℝ)` equioscillates between k extreme
   points if it takes the values σ(−1)^i ‖g‖ at k increasing points, σ = ±1.
@@ -217,7 +217,7 @@ interval.
 - **Complex polynomials on [−1, 1]** (`complexPolyDegLE`) and **unique best complex
   approximation** (`existsUnique_bestApprox_complexPoly`). A continuous complex function on
   [−1, 1] has exactly one best uniform approximation by complex polynomials of degree at most n
-  [T, Theorem 10.1, p. 93]. Uniqueness is the complex Haar argument: the complex polynomials of
+  [T, Theorem 10.1]. Uniqueness is the complex Haar argument: the complex polynomials of
   degree ≤ n on [−1, 1] are a complex Haar space (§1.2 over ℂ), and the uniqueness part of [DL,
   Ch. 3, Theorem 4.2, p. 72] holds for complex Haar systems.
 
@@ -237,7 +237,7 @@ interval.
 - **Chebyshev coefficient** (`chebyshevCoeff`), **Chebyshev projection** (`chebyshevProj`), the
   truncation f_n = Σ_(k ≤ n) a_k T_k, and **Chebyshev interpolant** (`chebyshevInterp`), the
   interpolant p_n in the Chebyshev points cos(jπ/n) written with `Lagrange.basis` so that f may be
-  vector valued [T, (3.12), p. 20, for the coefficients].
+  vector valued [T, (3.12), for the coefficients].
 - **The weighted form** (`chebyshevCoeff_eq_integral_measureT`, proved). For real f the
   coefficient is (c_k/π) ∫ f T_k against Mathlib's Chebyshev measure
   `Polynomial.Chebyshev.measureT`. Proof: `Polynomial.Chebyshev.integral_measureT_eq_integral_cos`
@@ -257,9 +257,9 @@ interval.
 
 - **Lipschitz functions** (`hasSum_chebyshevCoeff_of_lipschitzOnWith`). If f is Lipschitz on
   [−1, 1], Σ|a_k| < ∞, the Chebyshev series converges to f at every point, and f_n → f uniformly
-  [T, Theorem 3.1, pp. 19–20].
+  [T, Theorem 3.1].
 - **Uniqueness of the expansion** (`eq_chebyshevCoeff_of_hasSum`). If Σ|c_k| < ∞ and
-  Σ c_k T_k(x) = f(x) on [−1, 1], then c_k = a_k [T, Theorem 3.1, pp. 19–20]. Route: uniform
+  Σ c_k T_k(x) = f(x) on [−1, 1], then c_k = a_k [T, Theorem 3.1]. Route: uniform
   convergence and the orthogonality of the T_k against `Polynomial.Chebyshev.measureT`, with the
   Hilbert basis `TauCeti.chebyshevTHilbertBasis` and its expansion
   `TauCeti.hasSum_chebyshevT_expansion` for the L² identification.
@@ -277,10 +277,10 @@ interval.
 
 - **Aliasing index** (`chebyshevAlias`) and **aliasing** (`eval_T_node_eq_chebyshevAlias`). For
   n ≥ 1, T_k agrees on the n + 1 Chebyshev points with T_m, m = |(k + n − 1) mod 2n − (n − 1)|,
-  and 0 ≤ m ≤ n [T, Theorem 4.1 and (4.4), p. 30].
+  and 0 ≤ m ≤ n [T, Theorem 4.1 and (4.4)].
 - **Error expansions** (`hasSum_sub_chebyshevProj_and_chebyshevInterp`). For Lipschitz f and
   n ≥ 1, f − f_n = Σ_(k > n) a_k T_k and f − p_n = Σ_(k > n) a_k (T_k − Tₘ₍ₖ₎) on [−1, 1]
-  [T, Theorem 4.2, p. 31; (4.8)–(4.9), p. 32].
+  [T, Theorem 4.2 and (4.8)–(4.9)].
 
 *Needs:* 3.2.
 
@@ -297,11 +297,10 @@ interval.
 - **Coefficient decay** (`abs_chebyshevCoeff_le_of_boundedVariation`). Let f, …, f^((ν−1)) be
   absolutely continuous on [−1, 1] and let f^((ν)) agree almost everywhere with a function g of
   finite total variation V (`AbsolutelyContinuousOnInterval`, `eVariationOn`). Then for
-  k ≥ ν + 1, |a_k| ≤ 2V/(π k(k − 1)⋯(k − ν)) ≤ 2V/(π (k − ν)^(ν+1)) [T, Theorem 7.1, (7.2),
-  pp. 62–63].
+  k ≥ ν + 1, |a_k| ≤ 2V/(π k(k − 1)⋯(k − ν)) ≤ 2V/(π (k − ν)^(ν+1)) [T, Theorem 7.1, (7.2)].
 - **Algebraic convergence** (`abs_sub_chebyshevProj_le_of_boundedVariation`). Under the same
   hypotheses with ν ≥ 1 and n > ν, |f − f_n| ≤ 2V/(πν(n − ν)^ν) and |f − p_n| ≤ 4V/(πν(n − ν)^ν)
-  on [−1, 1] [T, Theorem 7.2, (7.4)–(7.5), p. 64]. Route: sum the coefficient bound over k > n in
+  on [−1, 1] [T, Theorem 7.2, (7.4)–(7.5)]. Route: sum the coefficient bound over k > n in
   the expansions of §3.3; |T_k − T_m| ≤ 2 doubles the constant.
 
 *Needs:* 3.3; Mathlib `AbsolutelyContinuousOnInterval`, `eVariationOn`.
@@ -322,17 +321,17 @@ interval.
 
 - **Lebesgue constant of the projection** (`chebyshevProjLebesgue`). Λ_n is (1/2π) times the
   integral over [−π, π] of |1 + 2(cos t + ⋯ + cos nt)| dt, the L¹ norm of the Dirichlet kernel
-  sin((n + ½)t)/sin(t/2) [T, Theorem 15.3, (15.10), p. 145].
+  sin((n + ½)t)/sin(t/2) [T, Theorem 15.3, (15.10)].
 - **Norm and upper bound** (`abs_chebyshevProj_le_chebyshevProjLebesgue`). |f_n| ≤ Λ_n ‖f‖ on
   [−1, 1]; the bound is approached at x = 1 by continuous f with |f| ≤ 1; and
-  Λ_n ≤ (4/π²) log(n + 1) + 3 [T, Theorem 15.3, (15.10)–(15.11a), p. 145, which cites Rivlin;
+  Λ_n ≤ (4/π²) log(n + 1) + 3 [T, Theorem 15.3, (15.10)–(15.11a), which cites Rivlin;
   DL, Ch. 9, §5, p. 282 for the trigonometric form]. Route: f_n(cos φ) is the convolution of
   θ ↦ f(cos θ) with the Dirichlet kernel; at φ = 0, take f(cos θ) close to the even function
   sign D_n(θ). The source states n ≥ 1; n = 0 gives Λ₀ = 1.
 - **Lower bound** (`four_div_pi_sq_mul_log_le_chebyshevProjLebesgue`). Λ_n ≥ (4/π²) log(n + 1).
   Route: |sin(t/2)| ≤ |t|/2 and the integral of |sin((n + ½)t)| over each of the n intervals
   between consecutive zeros gives Λ_n ≥ (4/π²) Σ_(k ≤ n) 1/k ≥ (4/π²) log(n + 1); the asymptotics
-  Λ_n ∼ (4/π²) log n is [T, (15.11b), p. 145].
+  Λ_n ∼ (4/π²) log n is [T, (15.11b)].
 
 *Needs:* 3.1.
 
@@ -348,8 +347,8 @@ interval.
 ### 4.2 Near-best approximation
 
 - **The projection is near-best** (`abs_sub_chebyshevProj_le_bestApproxError`).
-  |f − f_n| ≤ (4 + (4/π²) log(n + 1)) E_n(f) on [−1, 1] [T, Theorem 16.1, (16.1), p. 154, from
-  Theorems 15.1 and 15.3, pp. 136, 145]. Route: f − f_n = (f − p*) − (f − p*)_n gives the factor
+  |f − f_n| ≤ (4 + (4/π²) log(n + 1)) E_n(f) on [−1, 1] [T, Theorem 16.1, (16.1), from
+  Theorems 15.1 and 15.3]. Route: f − f_n = (f − p*) − (f − p*)_n gives the factor
   1 + Λ_n. The source states n ≥ 1; the route covers n = 0, where the factor is 2.
 
 *Needs:* 4.1; PolynomialInterpolationAndBestApproximation 2.1 (`bestApproxError`, local copy).
@@ -364,10 +363,16 @@ interval.
 
 - **No projection beats half the Chebyshev constant** (`chebyshevProjLebesgue_div_two_le_opNorm`).
   Every bounded linear projection U of `C(Icc (-1) 1, ℝ)` onto the polynomials of degree at most n
-  has ‖U‖ ≥ Λ_n/2 [DL, Ch. 9, Theorem 5.1, p. 282, and Corollary 5.4, p. 284]. Route
-  (Berman–Marcinkiewicz, Faber): average the conjugates of the trigonometric lift of U by the
-  rotations of the circle; the average is the Fourier projection, whose norm Λ_n is at most
-  2‖U‖ (the factor 2 from the even/odd splitting under x = cos θ).
+  has ‖U‖ ≥ Λ_n/2 [DL, Ch. 9, Theorem 5.1, p. 282, (5.8)–(5.9) and Corollary 5.4, p. 284].
+  Route (Berman–Marcinkiewicz, Faber): lift U to C(𝕋) by Ũ g = (U f) ∘ cos, where f ∘ cos is
+  the even part of g, so ‖Ũ‖ ≤ ‖U‖; average the conjugates τ₋ₛ Ũ τₛ over the rotations s. On
+  cos kθ and sin kθ with 1 ≤ k ≤ n the average acts as 1/2, on constants as 1 and on higher
+  frequencies as 0, so it is (S_n + S_0)/2 (S_k the Fourier projection onto degree ≤ k), with
+  kernel (D_n + 1)/2 for the Dirichlet kernel D_n(t) = 1 + 2(cos t + ⋯ + cos nt), and
+  ‖U‖ ≥ (1/4π) ∫|D_n + 1|. Finally ∫|D_n + 1| ≥ ∫|D_n| = 2π Λ_n, since |D_n + 1| − |D_n| is 1
+  where D_n ≥ 0 and at least −1 elsewhere, and on (0, π) the set {D_n ≥ 0} exceeds {D_n < 0} in
+  measure by π/(2n + 1). (The source's (5.9) writes the last comparison as an equality; it is an
+  inequality, strict for n ≥ 1.)
 
 *Needs:* 4.1; Mathlib Haar integration on the circle.
 
@@ -375,6 +380,9 @@ interval.
 
 - n = 0: every projection onto the constants has norm ≥ 1 ≥ Λ₀/2 = 1/2.
 - Chebyshev-point interpolation at n = 8 has Lebesgue constant 2.2747 ≥ Λ₈/2 = 1.0689.
+- n = 1, 2, 3, 5: (1/2π) ∫|D_n + 1| = 2, 2.0552, 2.1385, 2.2703 against Λ_n = 1.4360, 1.6422,
+  1.7783, 1.9614; the average for n = 1 has norm 1, the norm of the chord projection of the next
+  Check.
 - Negative control: without the factor 1/2 the bound fails for n = 1. The interpolation
   projection at the nodes ±1 (the chord) has norm 1 < Λ₁ = 1.4360, so no factor larger than
   1/Λ₁ = 0.6964 can replace 1/2 at n = 1.
@@ -385,12 +393,12 @@ interval.
   any n + 1 distinct nodes in [−1, 1], `lebesgueConstant` ≥ (2/π²) log(n + 1). Route: the
   Lebesgue constant is the norm of the interpolation projection (RungePhenomenonAndLebesgueConstants
   2.1), and §4.3 with §4.1 bounds that norm below. The sharp form, (2/π) log(n + 1) + 0.52125…,
-  is [T, Theorem 15.2, (15.7), p. 137], listed under Beyond this roadmap.
+  is [T, Theorem 15.2, (15.7)], listed under Beyond this roadmap.
 - **Faber's theorem** (`exists_not_tendsto_uniform_lagrange`). For every triangular array of
   distinct nodes in [a, b] (which forces a < b), the Lebesgue constants are unbounded and some
   continuous f has interpolants that do not converge to it uniformly on [a, b] [DL, Ch. 9, Corollary
-  5.4, p. 284, and the Banach–Steinhaus argument; T, p. 55]. Route: transport the bound of the
-  previous headline affinely to [a, b], then `banach_steinhaus`.
+  5.4, p. 284, and the Banach–Steinhaus argument; T, end of Chapter 6]. Route: transport the bound
+  of the previous headline affinely to [a, b], then `banach_steinhaus`.
 
 *Needs:* 4.1, 4.3; RungePhenomenonAndLebesgueConstants 2.1;
 PolynomialInterpolationAndBestApproximation 3.1 (`lebesgueFunction`, `lebesgueConstant`, local
@@ -411,16 +419,15 @@ copies); Mathlib `banach_steinhaus`.
 ### 5.1 Bernstein ellipses
 
 - **The ellipse** (`bernsteinEllipse`). E_ρ = {z : |z − 1| + |z + 1| < ρ + ρ⁻¹}, the open
-  region bounded by the image of the circle |w| = ρ under w ↦ (w + w⁻¹)/2 [T, Chapter 8,
-  p. 68].
+  region bounded by the image of the circle |w| = ρ under w ↦ (w + w⁻¹)/2 [T, Chapter 8].
 - **Ellipse parameters** (`mem_bernsteinEllipse_iff`). For ρ > 1: a real point α > 1 lies in
   E_ρ iff α + √(α² − 1) < ρ; an imaginary point iβ, β > 0, lies in E_ρ iff β + √(β² + 1) < ρ
-  [T, (8.4)–(8.5), p. 71].
+  [T, (8.4)–(8.5)].
 - **Bernstein's lemma** (`norm_eval_le_of_mem_bernsteinEllipse`). A complex polynomial of degree
-  at most d bounded by M on [−1, 1] is bounded by ρ^d M on E_ρ [T, proof of Theorem 8.3,
-  p. 73]. Route: q(w) = p((w + w⁻¹)/2) w^d is a polynomial in w with |q| ≤ M on |w| = 1, so
-  |q| ≤ M on |w| ≤ 1 by the maximum principle, and the circle |w| = 1/s is mapped onto the
-  boundary of E_s, where therefore |p| ≤ s^d M.
+  at most d bounded by M on [−1, 1] is bounded by ρ^d M on E_ρ [T, proof of Theorem 8.3].
+  Route: q(w) = p((w + w⁻¹)/2) w^d is a polynomial in w with |q| ≤ M on |w| = 1, so |q| ≤ M
+  on |w| ≤ 1 by the maximum principle, and the circle |w| = 1/s is mapped onto the boundary of
+  E_s, where therefore |p| ≤ s^d M.
 
 *Needs:* Mathlib complex analysis (the maximum modulus principle).
 
@@ -436,11 +443,10 @@ copies); Mathlib `banach_steinhaus`.
 ### 5.2 Geometric convergence
 
 - **Coefficients** (`norm_chebyshevCoeff_le_of_analyticOnEllipse`). If f is analytic on E_ρ,
-  ρ > 1, and |f| ≤ M there, then |a₀| ≤ M and |a_k| ≤ 2Mρ⁻ᵏ for k ≥ 1 [T, Theorem 8.1, (8.1),
-  p. 69].
+  ρ > 1, and |f| ≤ M there, then |a₀| ≤ M and |a_k| ≤ 2Mρ⁻ᵏ for k ≥ 1 [T, Theorem 8.1, (8.1)].
 - **Projections and interpolants** (`norm_sub_chebyshevProj_le_of_analyticOnEllipse`). Under the
   same hypotheses, for every n, |f − f_n| ≤ 2Mρ⁻ⁿ/(ρ − 1) and |f − p_n| ≤ 4Mρ⁻ⁿ/(ρ − 1) on
-  [−1, 1] [T, Theorem 8.2, (8.2)–(8.3), p. 70]. Route: sum §5.2's coefficient bound in the
+  [−1, 1] [T, Theorem 8.2, (8.2)–(8.3)]. Route: sum §5.2's coefficient bound in the
   expansions of §3.3; for n = 0, p₀ = f(1) and |T_k − 1| ≤ 2 give the same bound.
 
 *Needs:* 3.3, 5.1.
@@ -457,12 +463,12 @@ copies); Mathlib `banach_steinhaus`.
 
 - **Geometric approximation gives analyticity** (`exists_analyticOnNhd_of_geometric_polyApprox`).
   If polynomials q_n of degree ≤ n satisfy |f − q_n| ≤ Cρ⁻ⁿ on [−1, 1], ρ > 1, then f extends
-  analytically to E_ρ [T, Theorem 8.3, p. 73]. Route: q_n − qₙ₋₁ is bounded by 2Cρ¹⁻ⁿ on
+  analytically to E_ρ [T, Theorem 8.3]. Route: q_n − qₙ₋₁ is bounded by 2Cρ¹⁻ⁿ on
   [−1, 1], so by Bernstein's lemma (§5.1) by 2C s^n ρ¹⁻ⁿ on E_s; the telescoping series
   converges locally uniformly on E_ρ.
 - **Characterization** (`exists_geometric_polyApprox_iff`). f has geometrically convergent
   polynomial approximations iff it extends analytically to an open neighbourhood of [−1, 1]
-  [T, Theorem 8.2 with Theorem 8.3, pp. 70–73]. Route: an open neighbourhood of [−1, 1] contains
+  [T, Theorem 8.2 with Theorem 8.3]. Route: an open neighbourhood of [−1, 1] contains
   some E_ρ (compactness), and Theorem 8.2 on a slightly smaller ellipse gives the bound.
 
 *Needs:* 5.1, 5.2.
@@ -504,7 +510,8 @@ theorem with an unspecified constant in ClassicalApproximationSpaces (its CA-C04
   against (1 + π²/2)/n = 5.9348, 2.9674, 1.4837, 0.74185.
 - g = sin θ, k = 1, α = 1, M = 1: E_n = 0 for n ≥ 1, below every bound.
 - Negative control: n = k is excluded rightly. For f = |x|, k = 0, α = 1, M = 1 and n = 0 the
-  denominator (n − k)^α is 0, Lean's junk value makes the right side 0, while E₀(|x|) = 1/2.
+  denominator (n − k)^α is 0; read with x/0 = 0, the bound would give E₀(|x|) ≤ 0, while
+  E₀(|x|) = 1/2.
 
 ### 6.2 Favard's estimate
 
@@ -554,7 +561,7 @@ CA-C07.
 ### 7.1 Rational functions and the defect
 
 - **The defect** (`rationalDefect`). For r ∈ Rₘₙ of exact type (μ, ν), d = min(m − μ, n − ν);
-  for r = 0, d = n [T, p. 260, before Theorem 24.1].
+  for r = 0, d = n [T, Chapter 24, before Theorem 24.1].
 - **Pole-free rational functions** (`IsRationalOn`, `rationalSet`). Rational functions of type
   (m, n) whose denominator in lowest terms (`RatFunc.num`, `RatFunc.denom`) does not vanish on
   [a, b], as elements of `C(Icc a b, ℝ)`.
@@ -571,13 +578,13 @@ CA-C07.
 
 ### 7.2 Existence, uniqueness and equioscillation
 
-- **Existence and uniqueness** (`exists_best_rational_uniform`). On [a, b] every
+- **Existence and uniqueness** (`existsUnique_best_rational_uniform`). On [a, b] every
   continuous f has exactly one best uniform approximation in `rationalSet a b m n`
-  [T, Theorem 24.1, p. 260, on [−1, 1], transported to [a, b] by the affine change of
+  [T, Theorem 24.1, on [−1, 1], transported to [a, b] by the affine change of
   variable; Achieser, as cited there].
 - **Equioscillation with defect** (`norm_sub_eq_infDist_rationalSet_iff`). A pole-free r of type
   (m, n) is the best approximation iff f − r equioscillates between m + n + 2 − d extreme points,
-  d its defect [T, Theorem 24.1, (24.1), p. 260].
+  d its defect [T, Theorem 24.1, (24.1)].
 
 *Needs:* 1.4 (`Equioscillates`), 7.1.
 
@@ -598,9 +605,8 @@ CA-C07.
 ### 8.1 Padé pairs, the Padé approximant and the Baker approximant
 
 - **Padé pair** (`IsPadePair`). p, q ∈ K[X] with deg p ≤ m, deg q ≤ n, q ≠ 0 and
-  p − fq = O(zᵐ⁺ⁿ⁺¹) [T, (27.5), p. 309].
-- **Padé approximant** (`pade`). The rational function p/q of any Padé pair [T, Theorem 27.3,
-  p. 311].
+  p − fq = O(zᵐ⁺ⁿ⁺¹) [T, (27.5)].
+- **Padé approximant** (`pade`). The rational function p/q of any Padé pair [T, Theorem 27.3].
 - **Baker approximant** (`IsBakerPade`). A/B with B(0) = 1 and A − fB = O(zᵐ⁺ⁿ⁺¹)
   [BGM, (4.6)–(4.7), p. 21].
 - **Hankel determinant** (`coeffZ`, `padeHankel`). C(m/n) is the determinant of the n × n
@@ -617,26 +623,30 @@ CA-C07.
 ### 8.2 Existence, uniqueness and lowest terms
 
 - **Existence and uniqueness** (`exists_padePair_and_eq_cross`). Padé pairs exist and any two
-  give the same rational function, p Q = P q [T, Theorems 27.1 and 27.3, pp. 307, 311]. Route:
+  give the same rational function, p Q = P q [T, Theorems 27.1 and 27.3]. Route:
   n homogeneous linear equations in n + 1 unknown coefficients of q; for two pairs,
   pQ − Pq = O(zᵐ⁺ⁿ⁺¹) has degree ≤ m + n.
 - **Lowest terms** (`pade_lowest_terms`). In lowest terms rₘₙ = p̂/q̂ with q̂(0) ≠ 0 and of type
   (m, n), and every Padé pair is (c p̂, c q̂) with deg c at most the defect [T, Theorem 27.4,
-  (27.12), pp. 312–313]. The source also shows c is divisible by z^λ, λ the deficiency; that
+  (27.12)]. The source also shows c is divisible by z^λ, λ the deficiency; that
   refinement is not stated.
 
 *Needs:* 7.1 (`rationalDefect`), 8.1.
 
 **Checks.**
 
-- f = cos z, (m, n) = (1, 1): the pairs are (1, 1) and (z, z) up to scaling, c ∈ {1, z} of degree
-  ≤ d = 1.
+- f = cos z, (m, n) = (1, 1): with p = a₀ + a₁z, q = b₀ + b₁z one has
+  p − q cos z = (a₀ − b₀) + (a₁ − b₁)z + (b₀/2)z² + O(z³), so the pairs are the multiples
+  t·(z, z), t ≠ 0, and c = t z has degree 1 = d.
+- Negative control: (1, 1) is not a Padé pair of cos z at (1, 1), since 1 − cos z has order 2 < 3.
 - Negative control: q(0) can vanish for a pair (q = z for cos z), but not for q̂.
 
 ### 8.3 Characterization by order of contact
 
-- **Characterization** (`eq_pade_iff`). r ∈ Rₘₙ with r regular at 0 is rₘₙ iff
-  f − r = O(zᵐ⁺ⁿ⁺¹⁻ᵈ), d the defect of r [T, Theorem 27.1, p. 307].
+- **Characterization** (`eq_pade_iff`). r ∈ Rₘₙ is rₘₙ iff f − r = O(zᵐ⁺ⁿ⁺¹⁻ᵈ), d the defect
+  of r [T, Theorem 27.1]. Either side forces r to be regular at 0: rₘₙ is by §8.2, and since
+  m + n + 1 − d ≥ 1 the order condition gives num r(0) = f(0) · denom r(0), which with coprimality
+  excludes denom r(0) = 0.
 
 *Needs:* 8.2.
 
@@ -669,12 +679,13 @@ CA-C07.
 - **Block structure** (`pade_eq_iff_mem_block`). If a nonzero entry r of exact type (λ, μ) has
   f − r of exact order λ + μ + k + 1, then rₘₙ = r exactly for λ ≤ m ≤ λ + k,
   μ ≤ n ≤ μ + k, and on that square the Baker approximant exists exactly when
-  m + n ≤ λ + μ + k [T, Theorem 27.2, p. 308; BGM, Theorem 1.4.3, p. 28].
-- **Rational functions** (`pade_eq_of_rational`). A rational f = p₀/q₀ in lowest terms with
-  q₀(0) ≠ 0 is its own approximant rₘₙ for m ≥ deg p₀, n ≥ deg q₀ [T, Theorem 27.2, p. 308,
-  the infinite block].
+  m + n ≤ λ + μ + k [T, Theorem 27.2; BGM, Theorem 1.4.3, p. 28].
+- **Rational functions** (`pade_eq_of_rational`). If f q₀ = p₀ for polynomials p₀, q₀ with
+  q₀ ≠ 0, then rₘₙ = p₀/q₀ for m ≥ deg p₀, n ≥ deg q₀ [T, Theorem 27.2, the infinite block,
+  for p₀/q₀ in lowest terms, where q₀(0) ≠ 0 and the degrees are the exact type]. Route:
+  (p₀, q₀) is a Padé pair, so §8.2 applies.
 
-*Needs:* 8.3, 8.4; Mathlib `PowerSeries.order`.
+*Needs:* 8.2, 8.3, 8.4; Mathlib `PowerSeries.order`.
 
 **Checks.**
 
@@ -682,6 +693,9 @@ CA-C07.
   r₀₀ = r₀₁ = r₁₀ = r₁₁ = 1 (all computed); Baker exists at (0,0), (0,1), (1,0) and
   not at (1,1), where m + n = 2 > 1.
 - (1 + 2z + z² + z³)/(1 + z + z³), the BGM example: its own approximant for m, n ≥ 3.
+- f = 1 with p₀ = q₀ = 1 + z (not in lowest terms): r₁₁ = 1 = p₀/q₀.
+- Negative control: q₀ ≠ 0 is needed; p₀ = q₀ = 0 satisfy f q₀ = p₀ for f = 1, but
+  r₀₀ = 1 ≠ 0 = p₀/q₀ in `RatFunc`.
 - Negative control: r₀₂ = 2/(2 + z²) ≠ 1 for cos z; the block is exactly 2 × 2.
 
 ## Layer 9: the theorem of de Montessus de Ballore
@@ -692,9 +706,10 @@ CA-C07.
   in the open disk and H nonzero at them. Then the Baker approximants [L/M] exist for all large L
   and converge to f uniformly on every compact subset of the closed disk on which Q does not
   vanish [BGM, Theorem 6.2.1, p. 282, for simple poles, with its proof, pp. 283–286, and
-  Theorem 6.2.2, pp. 286–287, for poles of higher multiplicity; T, p. 321]. Route: the
-  denominators of [L/M], normalized, converge to Q (BGM (2.23), p. 285, from the Hankel
-  determinants of the row), and the error formula (2.26), p. 286, gives the convergence.
+  Theorem 6.2.2, pp. 286–287, for poles of higher multiplicity; T, Chapter 27, on de Montessus
+  de Ballore]. Route: the denominators of [L/M], normalized, converge to Q (BGM (2.23), p. 285,
+  from the Hankel determinants of the row), and the error formula (2.26), p. 286, gives the
+  convergence.
 
 *Needs:* 8.4.
 
@@ -730,7 +745,7 @@ CA-C07.
 
 ### 10.2 Existence and poles
 
-- **Existence** (`exists_padePair_of_stieltjes`). Every Baker approximant [L/M] with M ≤ L + 1
+- **Existence** (`exists_isBakerPade_of_stieltjes`). Every Baker approximant [L/M] with M ≤ L + 1
   exists [BGM, Theorem 5.1.2, Corollary 1, p. 199]. Route: the Hankel determinants C(L/M) are,
   up to sign, the Hankel determinants of the moments of uᴸ⁻ᴹ⁺¹ dμ, positive by
   HankelFormsAndRealMomentProblems 3.1; then §8.4.
@@ -909,16 +924,15 @@ These topics are not targets here; each is material for a further roadmap built 
 
 - The sharp node-independent bound Λ_n ≥ (2/π) log(n + 1) + 0.52125… of Erdős and Brutman, and the
   bound Λ_n ≤ (2/π) log(n + 1) + 1 for the Chebyshev points with the near-best factor
-  2 + (2/π) log(n + 1) of the interpolant [T, Theorems 15.2 and 16.1, (15.7), (15.8a), (16.2),
-  pp. 137, 154]; Trefethen cites them without proof.
+  2 + (2/π) log(n + 1) of the interpolant [T, Theorems 15.2 and 16.1, (15.7), (15.8a), (16.2)];
+  Trefethen cites them without proof.
 - The Chebyshev barycentric formula and its stability [T, Chapter 5].
 - Newman's theorem on the rational approximation of |x| and the Stahl asymptotics [T,
   Chapter 25].
 - Rational interpolation, the Walsh and Gonchar–Rakhmanov theory, Nuttall–Pommerenke convergence
   in capacity [BGM, Chapter 6].
 - Multipoint Padé, Chebyshev–Padé and Carathéodory–Fejér approximation [T, Chapters 20, 27].
-- The full characterization of Padé pairs with the deficiency factor z^λ [T, Theorem 27.4,
-  pp. 312–313].
+- The full characterization of Padé pairs with the deficiency factor z^λ [T, Theorem 27.4].
 
 ## Prior formalization
 
@@ -931,13 +945,14 @@ proves one without `sorry`:
 The same module states, with `sorry`, the counterparts of §4.4 (Faber, without the unbounded
 Lebesgue constants), §6.1 (algebraic Jackson, for globally smooth f), §5.2 and §5.3 (analytic
 coefficients and Bernstein's converse), §7.2 (existence on [a, b]), §8.2 (Padé pairs for a
-coefficient sequence), Layer 9 and §10.2 (existence); the names here follow it.
+coefficient sequence), Layer 9 and §10.2 (existence); most names here follow it.
 
 ## References
 
 - [T] L. N. Trefethen, *Approximation Theory and Approximation Practice*, SIAM (1st ed. 2013,
-  extended ed. 2019), Chapters 3–4, 7–8, 10, 15–16, 24, 27. Theorem, equation and page numbers
-  are those of the author's manuscript dated January 30, 2018.
+  extended ed. 2019), Chapters 3–8, 10, 15–16, 20, 24–25, 27. Cited by chapter, theorem and
+  equation number, which the two editions share; their paginations differ, so no page numbers
+  are given.
 - [DL] R. A. DeVore, G. G. Lorentz, *Constructive Approximation*, Grundlehren 303, Springer,
   1993, Chapters 2–4, 7, 9.
 - [BGM] G. A. Baker, Jr., P. Graves-Morris, *Padé Approximants*, 2nd ed., Encyclopedia of

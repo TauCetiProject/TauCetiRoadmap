@@ -473,7 +473,7 @@ theorem exists_polynomial_uniform_error_le_jackson {f : ℝ → ℝ} {k : ℕ}
 /-- 6.2 Favard's estimate: if `u` is `2π`-periodic, `m ≥ 1`, and `u^(m-1)` is `B`-Lipschitz, then
 some trigonometric polynomial of degree at most `N - 1` is within `(π/2) B / N^m` of `u` on `ℝ`. -/
 theorem exists_trigPoly_sub_le_favard {u : ℝ → ℝ} (hper : Function.Periodic u (2 * π)) {m : ℕ}
-    (hm : 1 ≤ m) (hu : ContDiff ℝ (m - 1) u) {B : NNReal}
+    (hm : 1 ≤ m) (hu : ContDiff ℝ ((m - 1 : ℕ) : WithTop ℕ∞) u) {B : NNReal}
     (hlip : LipschitzWith B (iteratedDeriv (m - 1) u)) {N : ℕ} (hN : 1 ≤ N) :
     ∃ a b : ℕ → ℝ, ∀ θ, |u θ - trigPoly (N - 1) a b θ| ≤ π / 2 * B / (N : ℝ) ^ m := by
   sorry
@@ -521,7 +521,7 @@ def rationalSet (a b : ℝ) (m n : ℕ) : Set C(Icc a b, ℝ) :=
 
 /-- 7.2 Existence and uniqueness of the best real rational approximation of type `(m, n)` on
 `[a, b]`. -/
-theorem exists_best_rational_uniform {a b : ℝ} (m n : ℕ) (f : C(Icc a b, ℝ)) :
+theorem existsUnique_best_rational_uniform {a b : ℝ} (m n : ℕ) (f : C(Icc a b, ℝ)) :
     ∃! g, g ∈ rationalSet a b m n ∧ ‖f - g‖ = Metric.infDist f (rationalSet a b m n) := by
   sorry
 
@@ -585,10 +585,10 @@ theorem pade_lowest_terms (f : PowerSeries K) (m n : ℕ) :
           p = c * (pade f m n).num ∧ q = c * (pade f m n).denom := by
   sorry
 
-/-- 8.3 Characterization (Trefethen, Thm 27.1): `r ∈ R_{mn}` with `r` regular at `0` is `r_{mn}`
-iff `f - r = O(z^(m+n+1-d))`, `d` the defect of `r`. -/
+/-- 8.3 Characterization (Trefethen, Thm 27.1): `r ∈ R_{mn}` is `r_{mn}` iff
+`f - r = O(z^(m+n+1-d))`, `d` the defect of `r`; either side forces `r` to be regular at `0`. -/
 theorem eq_pade_iff (f : PowerSeries K) (m n : ℕ) {r : RatFunc K}
-    (hnum : r.num.natDegree ≤ m) (hden : r.denom.natDegree ≤ n) (h0 : r.denom.eval 0 ≠ 0) :
+    (hnum : r.num.natDegree ≤ m) (hden : r.denom.natDegree ≤ n) :
     r = pade f m n ↔
       PowerSeries.X ^ (m + n + 1 - rationalDefect m n r) ∣
         (r.num : PowerSeries K) - f * (r.denom : PowerSeries K) := by
@@ -621,10 +621,10 @@ theorem pade_eq_iff_mem_block (f : PowerSeries K) {m₀ n₀ k : ℕ} (hr : pade
         m + n ≤ (pade f m₀ n₀).num.natDegree + (pade f m₀ n₀).denom.natDegree + k)) := by
   sorry
 
-/-- 8.5 A rational `f = p₀/q₀` (lowest terms, exact type `(λ, μ)`, `q₀(0) ≠ 0`) is its own Padé
-approximant for all `m ≥ λ`, `n ≥ μ`. -/
-theorem pade_eq_of_rational (f : PowerSeries K) {p₀ q₀ : K[X]} (hcop : IsCoprime p₀ q₀)
-    (hq₀ : q₀.eval 0 ≠ 0) (hf : f * (q₀ : PowerSeries K) = (p₀ : PowerSeries K)) {m n : ℕ}
+/-- 8.5 A rational `f = p₀/q₀` (`q₀ ≠ 0`; in lowest terms `q₀(0) ≠ 0` and `(deg p₀, deg q₀)` is
+the exact type) is its own Padé approximant for all `m ≥ deg p₀`, `n ≥ deg q₀`. -/
+theorem pade_eq_of_rational (f : PowerSeries K) {p₀ q₀ : K[X]} (hq₀ : q₀ ≠ 0)
+    (hf : f * (q₀ : PowerSeries K) = (p₀ : PowerSeries K)) {m n : ℕ}
     (hm : p₀.natDegree ≤ m) (hn : q₀.natDegree ≤ n) :
     pade f m n = algebraMap K[X] (RatFunc K) p₀ / algebraMap K[X] (RatFunc K) q₀ := by
   sorry
@@ -679,7 +679,7 @@ theorem analyticOnNhd_stieltjesFun {μ : Measure ℝ} (hμ : IsOrthogonalityMeas
   sorry
 
 /-- 10.2 Every Baker approximant `[L/M]` of a Stieltjes series with `M ≤ L + 1` exists. -/
-theorem exists_padePair_of_stieltjes {μ : Measure ℝ} (hμ : IsOrthogonalityMeasure μ)
+theorem exists_isBakerPade_of_stieltjes {μ : Measure ℝ} (hμ : IsOrthogonalityMeasure μ)
     (hpos : ∀ᵐ u ∂μ, 0 ≤ u) {L M : ℕ} (hLM : M ≤ L + 1) :
     ∃ A B : ℝ[X], IsBakerPade (stieltjesSeries μ) L M A B := by
   sorry
