@@ -224,7 +224,7 @@ abstract operator form needs.
 - **Stechkin's inequality** (`tsum_rpow_compl_le`). For 0 < p < q and a nonnegative family in
   ℓ^p, the ℓ^q norm of the family off a set Λ of n largest terms is at most ‖c‖_{ℓ^p}
   (n + 1)^{−(1/p − 1/q)} [CD, Lemma 3.6, (3.11), p. 43, stated for positive terms; zero terms
-  change nothing].
+  change nothing]. Its finite case p = 1 is CompressedSensingRecovery 2.2 (#3315).
 - **Summable Taylor coefficients** (`exists_taylorCoeff`). Under the hypotheses of §2.2 with
   (‖Ψ_j‖) ∈ ℓ^p, 0 < p < 1, the coefficients t_ν defined by A₀ t_0 = f and
   A₀ t_ν + Σ_{j ∈ supp ν} Ψ_j t_{ν−e_j} = 0 have (‖t_ν‖) ∈ ℓ^p; their Taylor series converges
