@@ -15,7 +15,7 @@ highest root or by the highest short root, according to whether the lacing numbe
 Their quantum dimensions are the values of the quantum Weyl dimension formula, and the fusion rules
 are given by the Kac–Walton formula, an alternating sum of classical tensor multiplicities over
 the affine Weyl group. Along the way the roadmap builds the generic-`q` theory it needs (simplicity
-of Weyl modules and complete reducibility), proves that tensor products of Weyl modules have Weyl
+of Weyl modules and complete reducibility, from KacMoody, Part II), proves that tensor products of Weyl modules have Weyl
 filtrations in every type, by Lusztig's canonical bases and based modules, and compares the rank-one
 case with Temperley–Lieb.
 
@@ -302,21 +302,28 @@ categories (supplier contracts).
 
 ## Layer 3: generic `q` (any field, `q` not a root of unity)
 
-The chosen proof is twist separation plus the highest-weight structure of 1.5. It needs no Casimir
-element and no Shapovalov determinant.
+Simplicity and complete reducibility at generic `q` are owned by KacMoody, Part II (its 1.2, 1.3
+and, for the signed modules, 1.5). This layer translates them to `Rep_q(g)` and adds the
+statements that need the braiding.
 
 ### 3.1 Simplicity
 
-`Δ(λ) = L(λ) = ∇(λ)` for every `λ ∈ X⁺`. Route: extend `k` so that it contains `s`. If `L(μ)` is a
-factor of `Δ(λ)` with `μ < λ`, the twist forces `q^((μ, μ+2ρ)) = q^((λ, λ+2ρ))`. But
-`(λ+ρ, λ+ρ) − (μ+ρ, μ+ρ) = (λ+μ+2ρ, λ−μ) > 0` and `s` is not a root of unity, a contradiction.
-Simplicity descends from `k(s)` to `k`. *Needs:* 2.3, 1.5.
+`Δ(λ) = L(λ) = ∇(λ)` for every `λ ∈ X⁺`: KacMoody, Part II 1.2 (simplicity of `V(λ)`), with 6.4
+identifying `Δ(λ) = k ⊗_A V_A(λ)` with `V(λ)` at such `q`. *Needs:* 1.3, 1.4; KacMoody, Part II
+1.2, 6.4.
+
+**Checks.**
+
+- The twist gives an independent argument: if `L(μ)` were a factor of `Δ(λ)` with `μ < λ`, then
+  `q^((μ, μ+2ρ)) = q^((λ, λ+2ρ))` (2.3), but `(λ+ρ, λ+ρ) − (μ+ρ, μ+ρ) = (λ+μ+2ρ, λ−μ) > 0` and
+  `s` is not a root of unity.
 
 ### 3.2 Complete reducibility
 
-Every object of `Rep_q(g)` is a finite direct sum of `Δ(λ)`'s, by the `Ext¹` vanishing of 1.5.
-`Rep_q(g)` is `IsFiniteSemisimpleCategory` with `SimpleClasses ≃ X⁺` (Lusztig 1993, Chapter 6;
-Jantzen 1996, Chapter 5). *Needs:* 3.1; Tau Ceti `TauCeti.IsFiniteSemisimpleCategory`.
+Every object of `Rep_q(g)` is a finite direct sum of `Δ(λ)`'s, and `Rep_q(g)` is
+`IsFiniteSemisimpleCategory` with `SimpleClasses ≃ X⁺`: KacMoody, Part II 1.3 (and 1.5 for the
+signed modules), through 3.1. *Needs:* 3.1; KacMoody, Part II 1.3, 1.5; Tau Ceti
+`TauCeti.IsFiniteSemisimpleCategory`.
 
 ### 3.3 Tensor multiplicities
 
@@ -337,7 +344,8 @@ functor.
 
 ### Dependencies
 
-Layers 1 and 2; Tau Ceti `TauCeti.IsFiniteSemisimpleCategory`, the Racah–Speiser formula.
+Layers 1 and 2; KacMoody, Part II 1.2, 1.3, 1.5, 6.4; Tau Ceti `TauCeti.IsFiniteSemisimpleCategory`,
+the Racah–Speiser formula.
 
 ## Layer 4: Weyl filtrations of tensor products, elementary part (any field, any `q`)
 
@@ -746,17 +754,17 @@ Layers 0–4 and 7–9; TemperleyLieb Layers 3 and 7.
   - Below Sawin's bound, Layer 9 constructs the semisimplification and characterizes its simple
     objects (9.2) but does not list them.
 - **Owned here:** the category `Rep_q(g)` of type-1 modules at every `q` with its braiding and
-  twist, Weyl, dual Weyl and tilting modules, the generic-`q` complete reducibility of
-  finite-dimensional modules in finite type by twist separation (Layer 3), canonical bases in
-  finite type and the based-module filtration of `V(λ) ⊗ V(μ)` (Layers 5–6), linkage, the general
+  twist, Weyl, dual Weyl and tilting modules, the translation of generic-`q` simplicity and
+  complete reducibility to `Rep_q(g)` (Layer 3), canonical bases in finite type and the based-module filtration of `V(λ) ⊗ V(μ)` (Layers 5–6), linkage, the general
   semisimplification theorem, `C(g, q, s)`, the alcove description and the Kac–Walton formula, and
   the comparison of `Tilt_q(sl₂)` with Temperley–Lieb.
 - **Owned elsewhere:**
   - the generic algebra, `U_A`, PBW bases, braid automorphisms, Weyl lattices `V_A(λ)` and the
     root-of-unity modules `Δ_ζ(λ)`, `L_ζ(λ)` over subfields of `ℂ`: QuantumEnvelopingAlgebras;
-  - complete reducibility of quantum `O_int` for the generic algebra in general, Kashiwara
-    operators, crystal and global bases, and Saito's PBW theorem: KacMoody, Part II, whose
-    contracts (P), (G1), (G2) and (W) Layer 5 consumes;
+  - simplicity and complete reducibility of quantum `O_int` for the generic algebra, including
+    finite-dimensional modules in finite type and the signed modules, Kashiwara operators, crystal
+    and global bases, and Saito's PBW theorem: KacMoody, Part II, whose contracts (C) and (S)
+    Layer 3 consumes and (P), (G1), (G2) and (W) Layer 5 consumes;
   - pivotal, spherical and balanced categories, traces, dimensions and the fusion-category
     hypotheses: PivotalSpherical;
   - morphism ideals, monoidal ideals and monoidal quotients, and the Temperley–Lieb category:
@@ -826,6 +834,11 @@ Krull–Schmidt class is ArtinAlgebras §0.2's, now implemented.
 - 6.1: `Δ_ζ(λ)` and `L_ζ(λ)`; 7.1: the weight laws of a type-1 module.
 
 ### From TauCetiRoadmap.KacMoodyPartII
+
+- (C), 1.2–1.3: simplicity of the irreducible integrable modules `V(λ)` and complete reducibility
+  of `O_int` for the generic algebra, in particular of finite-dimensional type-1 modules in finite
+  type; with 6.4, `V(λ)` agrees with `k ⊗_A V_A(λ)` at `q` not a root of unity.
+- (S), 1.5: the same for the signed modules in finite type.
 
 In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
 

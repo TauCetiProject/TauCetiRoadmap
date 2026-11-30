@@ -45,8 +45,7 @@ of the README require. The data of Layer 0 have real bodies:
 Stated with `sorry`: the alcove facts of 0.3 (finiteness, stability under `−w₀`, `0 ∈ C_ℓ` iff
 Sawin's bound, the integer-level description, and the fundamental-domain property for the dot
 action of `W_ℓ`); the divisibility behind `d_λ`, its character formula, and its alternation and
-zeros under Sawin's bound (0.4); generic-`q` complete reducibility (3.2) for the algebra
-`QuantumEnvelopingAlgebras.U` over a field; the general semisimplification theorem (9.1) for an
+zeros under Sawin's bound (0.4); the general semisimplification theorem (9.1) for an
 abstract category satisfying the README's named hypotheses; the rank-one alcove, dimensions and
 fusion rules (10.1); and the alcove description, fusion hypotheses, twists and Kac–Walton formula
 (2.3, 9.3–9.5) in the existential form described next.
@@ -307,37 +306,6 @@ theorem kacWalton_rankOne {ℓ a b' c : ℕ} (ha : a + 2 ≤ ℓ) (hb : b' + 2 �
 end RankOne
 
 end RootDatum
-
-/-! ## Layer 3.2: generic `q` -/
-
-section Generic
-
-open QuantumEnvelopingAlgebras
-
-variable {ι X Y K : Type*} [Fintype ι] [DecidableEq ι] [AddCommGroup X] [AddCommGroup Y]
-  [Module.Free ℤ X] [Module.Free ℤ Y] [Module.Finite ℤ X] [Module.Finite ℤ Y] [Field K]
-
-/-- The weight space `V_μ = {v : K_y v = q^⟨μ, y⟩ v for all y ∈ Y}` of a `U`-module. -/
-def weightSpace (D : QuantumEnvelopingAlgebras.CartanDatum ι X Y) (q : Kˣ) (V : Type*)
-    [AddCommGroup V] [Module K V] [Module (U D (q : K)) V] (μ : X) : AddSubgroup V where
-  carrier := {v | ∀ y : Y, Ktorus D (q : K) y • v = ((q ^ D.pairing μ y : Kˣ) : K) • v}
-  add_mem' {v w} hv hw y := by rw [smul_add, smul_add, hv y, hw y]
-  zero_mem' y := by rw [smul_zero, smul_zero]
-  neg_mem' {v} hv y := by rw [smul_neg, smul_neg, hv y]
-
-/-- **Generic complete reducibility** (README 3.2; Lusztig 1993, Chapter 6; Jantzen 1996,
-Chapter 5): over any field, for a finite-type datum (the symmetrized Cartan matrix `dᵢ aᵢⱼ` is
-positive definite) and `q` not a root of unity, every finite-dimensional module of type 1 over
-QuantumEnvelopingAlgebras' `U`, meaning the sum of its weight spaces, is semisimple. At such `q`,
-`k ⊗_A U_A = U`, so these are the objects of `Rep_q(g)`. -/
-theorem isSemisimpleModule_of_not_isOfFinOrder (D : QuantumEnvelopingAlgebras.CartanDatum ι X Y)
-    (hD : (Matrix.of fun i j => (D.symmetrizer i : ℚ) * D.cartan i j).PosDef)
-    (q : Kˣ) (hq : ¬ IsOfFinOrder q) (V : Type*) [AddCommGroup V] [Module K V]
-    [Module (U D (q : K)) V] [IsScalarTower K (U D (q : K)) V] [FiniteDimensional K V]
-    (hV : ⨆ μ : X, weightSpace D q V μ = ⊤) :
-    IsSemisimpleModule (U D (q : K)) V := sorry
-
-end Generic
 
 /-! ## Layer 9.1: the general semisimplification theorem -/
 
