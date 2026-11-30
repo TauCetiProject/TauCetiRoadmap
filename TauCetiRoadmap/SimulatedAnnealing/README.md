@@ -492,6 +492,10 @@ the block criterion and the Isaacson–Madsen theorem, Gibbs measures on a finit
 concentration, monotonicity and summable variation, the Metropolis kernel of an energy, the block
 bound of 4.2 and the convergence of annealing under logarithmic cooling.
 
+Dobrushin's contraction (1.2) and submultiplicativity (1.3) for stochastic matrices, and parts
+of 1.1, 3.1 and 4.1, are proved in other settings in M. Cipollina's MCMC and SpinGlass
+repositories (*Prior formalization* below), which an implementer may reuse or adapt.
+
 Already in the libraries or on main, and therefore not targets:
 
 - the total variation distance, kernels, their composition, invariance, reversibility and the
@@ -518,6 +522,56 @@ Outside the scope: Hajek's necessary and sufficient condition for convergence, t
 and finite-time bounds; continuous state spaces and diffusions; annealing with the Gibbs sampler
 for Markov random fields; weighted proposals; mixing times of homogeneous chains; and every
 algorithm and implementation.
+
+**Prior formalization.** M. Cipollina's Lean repositories prove several statements of Layers 1,
+3 and 4 in other settings. None of them treats time-inhomogeneous chains: products of different
+kernels, weak or strong ergodicity, cooling schedules with a convergence theorem, or Hajek's
+theorem.
+
+- [MCMC](https://github.com/or4nge19/MCMC) (Apache-2.0, Lean 4.34.1; read at commit 581afc0 of
+  `main` and 41fb7c3 of the branch `reversible-mh`). In `MCMC/Finite/TotalVariation.lean`, for
+  real row-stochastic matrices on a finite type, with `Matrix.tvDist p q` half the `ℓ¹` distance
+  of two vectors and `Matrix.dobrushinCoeff P` the supremum of `tvDist` between rows: Dobrushin's
+  contraction for vectors of sum `1` (Matrix.tvDist_contract), which is 1.2 in matrix form; the
+  submultiplicativity `δ(PQ) ≤ δ(P) δ(Q)` for stochastic `P` and `Q`, where the matrix product
+  applies `P` first (Matrix.dobrushinCoeff_mul), which is 1.3, and its powers
+  (Matrix.dobrushinCoeff_pow); and the identity `tvDist u v = 1 − Σ_j min(u_j, v_j)` for two
+  probability vectors (Matrix.tvDist_eq_one_sub_sum_min), which gives the row-overlap formula of
+  1.1 once the maximum over pairs is taken; that formula is not stated. The files these import
+  contain no `sorry`. `MCMC/Finite/MarkovChain.lean` states, with `sorry`, that a scrambling
+  matrix has coefficient below `1`.
+- In the same repository, `MCMC/ToMathlib/Probability/Kernel/Doeblin.lean` gives the
+  column-minimum bound of 1.1 in oscillation form for a Markov kernel on a measurable space: if
+  `α • ν ≤ P x` and `α • ν ≤ P y` for a probability measure `ν`, then
+  `|∫ φ ∂(P x) − ∫ φ ∂(P y)| ≤ (1 − α) c` when the oscillation of `φ` is at most `c`
+  (ProbabilityTheory.Kernel.abs_integral_sub_integral_le_of_forall_smul_le). With `ν` a point
+  mass it is the last item of 1.1.
+- For 4.1: the Metropolis–Hastings matrix (MCMC.Finite.metropolisHastingsKernel, in
+  `MCMC/Finite/MetropolisHastings.lean`) is stochastic and reversible
+  (metropolisHastings_is_stochastic, metropolisHastings_is_reversible); and, on the branch
+  `reversible-mh` only, for a proposal reversible with respect to `μ` the accept–reject kernel with
+  acceptance `min 1 (f y / f x)` is reversible for `μ.withDensity f`
+  (ProbabilityTheory.Kernel.isReversible_acceptReject_min_one_div, in
+  `MCMC/ToMathlib/Probability/Kernel/AcceptReject.lean`). With `μ` the counting measure, a
+  symmetric proposal and `f = exp(−βU)`, this is the reversibility item of 4.1 for the
+  unnormalized Gibbs measure. Mathlib's `Kernel.IsReversible` and `Kernel.IsReversible.invariant`,
+  used in 4.1, were contributed to Mathlib by him.
+- [SpinGlass](https://github.com/or4nge19/SpinGlass) (Apache-2.0, commit dc1d382),
+  `SpinGlass/FiniteGibbs.lean`: the Gibbs weights `exp(−H σ)/Z(H)` of an energy on a finite type
+  and their derivative in the energy, `p_H(σ) (Σ_τ p_H(τ) h τ − h σ)` in the direction `h`
+  (SpinGlass.FiniteGibbs.fderiv_gibbs_pmf_apply); at `H = βU` in the direction `U` this is the
+  derivative formula of 3.1.
+- [HopfieldNet](https://github.com/or4nge19/HopfieldNet) and NeuralNetworks both define
+  simulated annealing for Hopfield networks as a procedure that returns a probability mass
+  function (NN.State.simulatedAnnealing, with the exponential schedule temperatureSchedule). No
+  theorem about it is stated.
+
+Not there: the products of 2.1, the block criterion of 2.2, the Isaacson–Madsen theorem of 2.3,
+the concentration of `π_β` on the global minimizers (3.2), its monotonicity and summable
+variation (3.3), the block bound of 4.2 and the convergence under logarithmic cooling of 4.3.
+The Dobrushin condition of or4nge19/GibbsMeasure is Dobrushin's uniqueness criterion for Gibbs
+specifications, not the ergodicity coefficient used here. Nothing in this roadmap was taken from
+these repositories.
 
 ## Exact supplier contracts
 
