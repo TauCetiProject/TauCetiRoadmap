@@ -55,7 +55,7 @@ The work is sequenced in three milestones.
   filtration theorem (6.2).
 
 Layers 5–6 depend only on QuantumEnvelopingAlgebras Layers 1–4 and 5.3, KacMoody, Part II 0.1,
-5.2, 5.4, 5.6 and 6.3–6.4, and Layers 1–3 here, so they can proceed in parallel with Layers 7–9. The general theorem 9.1 depends only on PivotalSpherical and
+5.2, 5.4 and 6.3–6.4, and Layers 1–3 here, so they can proceed in parallel with Layers 7–9. The general theorem 9.1 depends only on PivotalSpherical and
 TemperleyLieb Layer 7.
 
 `Suggested.lean` suggests Lean forms for some targets. It gives real definitions for the data of
@@ -428,7 +428,8 @@ products is built from Layer 2's `Θ`.
 In the sources, Saito's PBW theorem for non-simply-laced types (5.3) uses Kashiwara's crystal
 lattice `L(∞)`, and Lusztig 1993 proves the compatibility of the canonical basis with Weyl
 lattices (5.5) geometrically (Part II; the alternative cited there is Lusztig 1991, Lemma 6.4 and
-Theorem 11.7). KacMoody, Part II supplies both through Kashiwara's global bases: this layer
+Theorem 11.7). KacMoody, Part II supplies both in finite type, through Kashiwara's global bases
+together with the unitriangularity of the bar involution on PBW bases (its 6.3): this layer
 consumes its contracts (P), (G1), (G2) and (W), listed under Exact supplier contracts.
 
 ### 5.1 The bar involution and `Θ`
@@ -499,7 +500,7 @@ QuantumEnvelopingAlgebras 2.2, 3.2.
 - Characterization: `𝐁 ∪ −𝐁 = {x ∈ U_A^- : ψ x = x, (x, x) ∈ 1 + v⁻¹ℤ[[v⁻¹]]}` (contract (G1)).
 - The same holds for `U^+` through the Chevalley involution.
 
-*Needs:* 5.3; KacMoody, Part II 5.6, 6.3.
+*Needs:* 5.3; KacMoody, Part II 6.3.
 
 ### 5.5 Compatibility with Weyl lattices
 
@@ -509,14 +510,14 @@ For `λ ∈ X⁺` put `𝐁(λ) := {b ∈ 𝐁 : b v_λ ≠ 0}`. Then:
 - the kernel of `U_A^- → V_A(λ)`, `x ↦ x v_λ`, is spanned by `𝐁 ∖ 𝐁(λ)`;
 - each `b v_λ` is `ψ_λ`-invariant.
 
-This is KacMoody, Part II's contract (W) (its 5.6 and 6.4), through the global basis. The
+This is KacMoody, Part II's contract (W) (its 6.3 and 6.4), through the global basis. The
 geometric proof is Lusztig 1993, Theorem 14.3.2 and Proposition 14.4.11, with Chapters 16–19
-(in particular 19.3.3, 19.3.5 and 22.1.7). *Needs:* 5.4; KacMoody, Part II 5.6, 6.4;
+(in particular 19.3.3, 19.3.5 and 22.1.7). *Needs:* 5.4; KacMoody, Part II 6.3, 6.4;
 QuantumEnvelopingAlgebras 4.1.
 
 ### Dependencies
 
-Layer 2; KacMoody, Part II 0.1, 5.2, 5.4, 5.6, 6.3, 6.4; QuantumEnvelopingAlgebras 1.0, 1.3, 1.4,
+Layer 2; KacMoody, Part II 0.1, 5.2, 5.4, 6.3, 6.4; QuantumEnvelopingAlgebras 1.0, 1.3, 1.4,
 2.1–2.2, 3.1–3.2, 4.1, 5.3.
 
 ## Layer 6: based modules and Weyl filtrations of tensor products (all types)
@@ -864,10 +865,10 @@ In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
 - (P), 6.3: for every reduced expression `𝐢` of `w₀`, the `ℤ[v⁻¹]`-span `𝓛⁻` of the barred PBW
   monomials `F̄_𝐢^(c)` is independent of `𝐢` and equals `U⁻_A ∩ ψ(L(∞))⁻`; their classes in
   `𝓛⁻/v⁻¹𝓛⁻` form a `ℤ`-basis independent of `𝐢` as a set.
-- (G1), 5.6: `𝐁 = {G(b)⁻ : b ∈ B(∞)}` is `ψ`-invariant, an `A`-basis of `U⁻_A`, weight-homogeneous,
+- (G1), 6.3: `𝐁 = {G(b)⁻ : b ∈ B(∞)}` is `ψ`-invariant, an `A`-basis of `U⁻_A`, weight-homogeneous,
   contains every `Fᵢ^(n)`, and `𝐁 ∪ −𝐁 = {x ∈ U⁻_A : ψx = x, (x, x) ∈ 1 + v⁻¹ℤ[[v⁻¹]]}`.
 - (G2), 6.3: `G(b_𝐢(c))⁻` is the unique `ψ`-invariant element of `F̄_𝐢^(c) + v⁻¹𝓛⁻`.
-- (W), 5.6 and 6.4: `{bv_λ : b ∈ 𝐁, bv_λ ≠ 0}` is an `A`-basis of `V_A(λ)`, the kernel of
+- (W), 6.3 and 6.4: `{bv_λ : b ∈ 𝐁, bv_λ ≠ 0}` is an `A`-basis of `V_A(λ)`, the kernel of
   `U⁻_A → V_A(λ)` is spanned by the other elements of `𝐁`, and each `bv_λ` is `ψ_λ`-invariant.
 
 ### From TauCetiRoadmap.PivotalSpherical
