@@ -1145,7 +1145,7 @@ algebraically closed field that embeds in `ℂ_ℓ`, for locally constant `ℤ/�
 
 *Method of the formal proof:* (a) checks the two conditions of 5.4 (b) by expanding classes in the basis `θ`, read on
 the points of `ℙ¹` through 2.6 (c). By 2.1 (b), 5.2 (b) and the universal points of restriction of scalars
-(2.3 (d)), (b) has only to be checked over algebraically closed fields `k` over `A`, where 5.2 (c) supplies a family
+(2.3 (d)), it suffices to prove (b) over algebraically closed fields `k` over `A`, where 5.2 (c) supplies a family
 as in (a) once `η·1 ≠ 0` over `k`; that non-vanishing is the hypothesis on `M`, read at the fraction field of `A`
 through 2.7 (c) and carried to `k` by the detection of 5.2 (a). (c) checks the hypothesis of (b) with the tilted
 theory of 5.4 (c) for the module `𝔪/ℓ^♭𝔪`, acyclic by PadicComparisonForFunctorCohomology §2.1 (c), with
