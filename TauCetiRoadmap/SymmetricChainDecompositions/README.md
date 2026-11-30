@@ -67,7 +67,7 @@ Basic API:
 
 *Needs:* 1.1.
 
-If `α` has a symmetric chain decomposition of total rank `R`, then every antichain `s : Finset α` satisfies `#s ≤ #{x : α | grade ℕ x = R / 2}`. Moreover, the number of parts equals `#{x : α | grade ℕ x = R / 2}`.
+If `α` has a symmetric chain decomposition of total rank `R`, then every antichain `s : Finset α` satisfies `#s ≤ #{x : α | grade ℕ x = R / 2}`. Moreover, the number of parts equals `#{x : α | grade ℕ x = R / 2}`. The argument is the chain-partition argument of [St13, Proposition 4.4]: an antichain meets each part at most once, and each part meets the middle level exactly once.
 
 ### 1.3 Symmetry and unimodality
 
@@ -82,6 +82,8 @@ Under the same hypothesis, for `k ≤ R`, the levels `k` and `R − k` have the 
 Under the same hypothesis, let `s : Finset α` contain no chain of `k + 1` elements. Then
 `#s ≤ ∑ j ∈ Finset.Icc 1 k, #{x : α | grade ℕ x = (R + 1 - j) / 2}`.
 For `k ≤ R + 1`, by 1.3 the right-hand side is the total size of the `k` largest levels. For larger `k` the inequality still holds, since the terms for `j ≤ R + 1` already sum to the number of elements of `α`.
+
+This is [GK76] for symmetric chain decompositions; see also [St13, §4, Exercise 4.6], where a family with no chain of `k + 1` elements appears as a union of `k` antichains.
 
 Proof outline: each part `c` meets `s` in at most `min k #c` elements. The number of parts with at least `j` elements equals the size of level `(R + 1 − j) / 2`, by 1.1.
 
@@ -113,7 +115,7 @@ The orientation is fixed as stated (first along `c`, then up the second factor),
 
 *Needs:* 2.1, 2.2.
 
-For `ι = Fin n`, a definition of type `Finpartition (Finset.univ : Finset ((i : Fin n) → Fin (t i + 1)))`, the *de Bruijn–Tengbergen–Kruyswijk decomposition* of `(i : Fin n) → Fin (t i + 1)`. It is built by induction on `n`, applying 2.2 to each part of the decomposition for the first `n − 1` coordinates, with the last coordinate as the second factor. The theorem is that it is a symmetric chain decomposition of total rank `∑ i, t i`. For a general finite `ι`, a symmetric chain decomposition of `(i : ι) → Fin (t i + 1)` exists, transported along an equivalence `ι ≃ Fin (Fintype.card ι)`.
+For `ι = Fin n`, a definition of type `Finpartition (Finset.univ : Finset ((i : Fin n) → Fin (t i + 1)))`, the *de Bruijn–Tengbergen–Kruyswijk decomposition* of `(i : Fin n) → Fin (t i + 1)`. It is built by induction on `n`, applying 2.2 to each part of the decomposition for the first `n − 1` coordinates, with the last coordinate as the second factor. The theorem is that it is a symmetric chain decomposition of total rank `∑ i, t i` [dBTK51]. For a general finite `ι`, a symmetric chain decomposition of `(i : ι) → Fin (t i + 1)` exists, transported along an equivalence `ι ≃ Fin (Fintype.card ι)`.
 
 *Check:* for `t = (2, 2)`, the parts are `{(0,0), (1,0), (2,0), (2,1), (2,2)}`, `{(0,1), (1,1), (1,2)}` and `{(0,2)}`: the hooks of 2.2 applied to the chain `(0), (1), (2)` of the first coordinate.
 
@@ -121,7 +123,7 @@ For `ι = Fin n`, a definition of type `Finpartition (Finset.univ : Finset ((i :
 
 *Needs:* 1.2, 1.3, 1.4, 2.3.
 
-Every antichain `s` of `(i : ι) → Fin (t i + 1)` satisfies `#s ≤ #{x | ∑ i, (x i : ℕ) = (∑ i, t i) / 2}`. The rank numbers of the product are symmetric and unimodal, and the product has the strong Sperner property. These are Layer 1 applied to 2.3.
+Every antichain `s` of `(i : ι) → Fin (t i + 1)` satisfies `#s ≤ #{x | ∑ i, (x i : ℕ) = (∑ i, t i) / 2}`. The rank numbers of the product are symmetric and unimodal, and the product has the strong Sperner property. These are Layer 1 applied to 2.3; the Sperner statement is [dBTK51].
 
 ### 2.5 The Boolean lattice
 
@@ -143,7 +145,7 @@ For `m ≠ 0`, an order isomorphism between `{d // d ∈ m.divisors}`, ordered b
 
 *Needs:* 2.4, 3.1.
 
-For a finset `s ⊆ m.divisors` that is an antichain for `(· ∣ ·)`: `#s ≤ #{d ∈ m.divisors | Ω d = Ω m / 2}`. No hypothesis on `m` is needed: `Nat.divisors 0 = ∅`, so for `m = 0` both sides are `0`; for `m ≠ 0` it is 2.4 transported along 3.1.
+For a finset `s ⊆ m.divisors` that is an antichain for `(· ∣ ·)`: `#s ≤ #{d ∈ m.divisors | Ω d = Ω m / 2}` [dBTK51]. No hypothesis on `m` is needed: `Nat.divisors 0 = ∅`, so for `m = 0` both sides are `0`; for `m ≠ 0` it is 2.4 transported along 3.1.
 
 *Check:* for `m = 12` the bound is `2`, attained by `{2, 3}` and by `{4, 6}`. For `m = 30` the bound is `3`, which agrees with Sperner's theorem for a three-element set.
 
@@ -164,7 +166,7 @@ For a finset `s ⊆ m.divisors` that is an antichain for `(· ∣ ·)`: `#s ≤ 
 
 *Needs:* 2.3, 2.5.
 
-In the Boolean decomposition (2.5), let `A ⊂ B ⊂ C` be three consecutive elements of a part with `k` elements. Then `A ∪ (C \ B)` lies in a part with `k − 2` elements.
+In the Boolean decomposition (2.5), let `A ⊂ B ⊂ C` be three consecutive elements of a part with `k` elements. Then `A ∪ (C \ B)` lies in a part with `k − 2` elements [Han66].
 
 Proof outline: by induction along the construction 2.3. One step turns a part with `m + 1` elements into parts with `m + 2` and `m` elements. The triple ending at the new top element maps to the shorter new part, and the other triples are handled by the inductive hypothesis.
 
@@ -174,7 +176,7 @@ Proof outline: by induction along the construction 2.3. One step turns a part wi
 
 *Needs:* 1.2, 4.1, 4.2.
 
-`2 ^ n.choose (n / 2) ≤ dedekind n ≤ 3 ^ n.choose (n / 2)`.
+`2 ^ n.choose (n / 2) ≤ dedekind n ≤ 3 ^ n.choose (n / 2)` [Han66].
 
 - *Lower bound:* every subset of the middle level is an antichain.
 - *Upper bound:* process the parts of the Boolean decomposition in order of increasing size. By 4.2, once a monotone function is fixed on all smaller parts, its restriction to the next part has at most three possible values. The number of parts is `C(n, n/2)` by 1.2.
@@ -207,9 +209,10 @@ Outside this roadmap:
 
 ## References
 
-- N. G. de Bruijn, C. van Ebbenhorst Tengbergen, D. Kruyswijk, *On the set of divisors of a number*, Nieuw Arch. Wiskunde (2) 23 (1951), 191–193.
-- C. Greene, D. J. Kleitman, *Strong versions of Sperner's theorem*, J. Combin. Theory Ser. A 20 (1976), 80–88.
-- G. Hansel, *Sur le nombre des fonctions booléennes monotones de n variables*, C. R. Acad. Sci. Paris Sér. A–B 262 (1966), A1088–A1090.
-- I. Anderson, *Combinatorics of Finite Sets*, Oxford University Press, 1987, Chapter 3.
-- K. Engel, *Sperner Theory*, Cambridge University Press, 1997.
+- [dBTK51] N. G. de Bruijn, C. van Ebbenhorst Tengbergen, D. Kruyswijk, *On the set of divisors of a number*, Nieuw Arch. Wiskunde (2) 23 (1951), 191–193 (cited for 2.3, 2.4 and 3.2).
+- [GK76] C. Greene, D. J. Kleitman, *Strong versions of Sperner's theorem*, J. Combin. Theory Ser. A 20 (1976), 80–88 (cited for 1.4).
+- [Han66] G. Hansel, *Sur le nombre des fonctions booléennes monotones de n variables*, C. R. Acad. Sci. Paris Sér. A–B 262 (1966), A1088–A1090 (cited for 4.2 and 4.3).
+- [St13] R. P. Stanley, *Algebraic Combinatorics: Walks, Trees, Tableaux, and More*, Springer, 2013, Chapter 4. Locators refer to the author's version of 1 February 2013, https://math.mit.edu/~rstan/algcomb/algcomb.pdf.
+- I. Anderson, *Combinatorics of Finite Sets*, Oxford University Press, 1987, Chapter 3 (general reference for symmetric chain decompositions).
+- K. Engel, *Sperner Theory*, Cambridge University Press, 1997 (general reference for the Sperner property).
 - formal-conjectures, `FormalConjectures/Wikipedia/DedekindNumber.lean` (definitions of Dedekind numbers).
