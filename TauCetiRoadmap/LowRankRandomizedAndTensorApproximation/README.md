@@ -23,15 +23,17 @@ tensors and integral operators by low-rank objects:
 The nearest roadmaps are
 [RandomProjectionsAndSketching](../RandomProjectionsAndSketching/README.md), whose subspace
 embeddings and sketch-and-solve receive the Gaussian embeddings of Layer 3;
-GaussianComparisonInequalities, which supplies Gordon's inequality in expectation and the
-Sudakov–Fernique comparison used in Layers 2 and 3; BilinearComplexityAndBorderRank, which supplies
+[GaussianComparisonInequalities](../GaussianComparisonInequalities/README.md), which supplies
+Gordon's inequality in expectation and the Sudakov–Fernique comparison used in Layers 2 and 3;
+[BilinearComplexityAndBorderRank](../BilinearComplexityAndBorderRank/README.md), which supplies
 the algebraic border rank and the tensor of rank three compared with the topological notions of
 Layer 4; and [AsymptoticSpectra](../AsymptoticSpectra/README.md), which owns tensor rank. The
-roadmap is a synthesis of several sources: Martinsson–Tropp's survey of randomized linear algebra,
-Foucart–Rauhut on Gaussian comparison and concentration, Hackbusch's monographs on tensor spaces and
-hierarchical matrices, Lim's survey of tensors in computation, and Trefethen–Bau (see
-[References](#references)). Headlines that restate a source result cite a theorem, definition,
-section or equation number with its printed page; corollaries and adaptations carry a proof route.
+roadmap is a synthesis of several sources: Martinsson–Tropp's survey of randomized linear algebra
+and Halko–Martinsson–Tropp's paper on the range finder, Foucart–Rauhut on Gaussian comparison
+and concentration, Hackbusch's monographs on tensor spaces and hierarchical matrices, Lim's survey
+of tensors in computation, and Trefethen–Bau (see [References](#references)). Headlines that
+restate a source result cite a theorem, definition, section or equation number with its printed
+page; corollaries and adaptations carry a proof route.
 
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry
 a Lean name, each with every conclusion the README attaches to it, and the definitions those
@@ -126,11 +128,17 @@ The layers are in build order: each layer needs only earlier layers and the supp
   5.8 and 5.9, pp. 35–36; HM, Theorem 2.11 and (2.3c), p. 30]. Route: on the right singular
   basis, `A − truncSVD A k` maps `vᵢ` to `σᵢ uᵢ` for `i ≥ k` and to `0` for `i < k`; its
   singular values are `σ_k, σ_{k+1}, …`, and Tau Ceti's
-  `LinearMap.norm_toContinuousLinearMap_eq_singularValues_zero` gives the spectral norm.
+  `LinearMap.norm_toContinuousLinearMap_eq_singularValues_zero` gives the spectral norm. For the
+  spectral error alone, Tau Ceti's
+  `ContinuousLinearMap.nnnorm_sub_comp_rightSingularBasis_starProjection` states
+  `‖T − T ∘ P_V‖ = a_k(T)` for `V` the span of the first `k` right singular vectors, and
+  `truncSVD A k` is the matrix of `A ∘ P_V`, since `σᵢ uᵢ = A vᵢ` at every index; what remains
+  is the translation through `Matrix.toEuclideanLin`.
 
 *Needs:* Tau Ceti `LinearMap.rightSingularBasis`, `LinearMap.leftSingularVector`,
 `LinearMap.exists_orthonormal_eq_sum_singularValues_smul_rankOne`,
-`LinearMap.norm_toContinuousLinearMap_eq_singularValues_zero`; Mathlib `Matrix.rank`.
+`LinearMap.norm_toContinuousLinearMap_eq_singularValues_zero`,
+`ContinuousLinearMap.nnnorm_sub_comp_rightSingularBasis_starProjection`; Mathlib `Matrix.rank`.
 
 **Checks.**
 
@@ -151,10 +159,12 @@ The layers are in build order: each layer needs only earlier layers and the supp
 - **Eckart–Young in the spectral norm** (`isLeast_rankApproximation_l2`): `σ_k` is the least
   value of `‖A − B‖` over matrices `B` of rank at most `k` [TB, Theorem 5.8, p. 35; HM,
   Theorem 2.11, p. 30]. Route: the approximation numbers are infima over linear maps of rank
-  below `k + 1`; translate rank and norm through `Matrix.toEuclideanLin`; `truncSVD_spec`
-  attains the value.
+  below `k + 1`, and Tau Ceti's `ContinuousLinearMap.exists_rank_le_nnnorm_sub_eq_singularValue`
+  states that the infimum is attained; what remains is the translation of rank and norm through
+  `Matrix.toEuclideanLin`, and `truncSVD_spec` names a minimizer.
 
-*Needs:* 1.1; Tau Ceti `ContinuousLinearMap.singularValue_eq_linearMap_singularValues`.
+*Needs:* 1.1; Tau Ceti `ContinuousLinearMap.singularValue_eq_linearMap_singularValues`,
+`ContinuousLinearMap.exists_rank_le_nnnorm_sub_eq_singularValue`.
 
 **Checks.**
 
@@ -225,13 +235,17 @@ The layers are in build order: each layer needs only earlier layers and the supp
 ### 2.2 Chevet's inequality
 
 - **Chevet's inequality** (`integral_opNorm_mul_toMatrix_mul_le`): for a standard Gaussian
-  `m × n` matrix `G` and fixed real `S`, `T`, `E ‖S G T‖ ≤ ‖S‖ ‖T‖_F + ‖S‖_F ‖T‖` [MT, p. 474,
-  in the proof sketch of Theorem 11.5]. Route: `‖S G T‖` is the supremum of the Gaussian process
-  `X_{u,v} = ⟪Sᵀ u, G T v⟫` over unit vectors `u`, `v`; its increments are dominated by those of
-  `Y_{u,v} = ‖T‖ ⟪g, Sᵀ u⟫ + ‖S‖ ⟪h, T v⟫` with independent standard Gaussian `g`, `h`, so the
-  Sudakov–Fernique comparison of GaussianComparisonInequalities 2.2 on finite nets, and monotone
-  convergence to the unit spheres, give `E sup X ≤ E sup Y`, which is the right side by
-  Jensen's inequality.
+  `m × n` matrix `G` and fixed real `S`, `T`, `E ‖S G T‖ ≤ ‖S‖ ‖T‖_F + ‖S‖_F ‖T‖`
+  [HMT, Proposition 10.1, (10.2), and Proposition A.2; MT, p. 474, in the proof sketch of
+  Theorem 11.5]. Route: `‖S G T‖` is the supremum of the Gaussian process
+  `X_{u,v} = ⟪a, G b⟫`, `a = Sᵀ u`, `b = T v`, over unit vectors `u`, `v`. Its increments are
+  dominated by those of `Y_{u,v} = ‖b‖ ⟪g, a⟫ + ‖a‖ ⟪h, b⟫` with independent standard Gaussian
+  `g`, `h`: with `α = ⟪a, a′⟫` and `β = ⟪b, b′⟫`,
+  `E (Y − Y′)² − E (X − X′)² = (‖a‖ ‖b‖ − ‖a′‖ ‖b′‖)² + 2 (‖a‖ ‖a′‖ − α)(‖b‖ ‖b′‖ − β) ≥ 0`
+  by Cauchy–Schwarz. So the Sudakov–Fernique comparison of
+  [GaussianComparisonInequalities](../GaussianComparisonInequalities/README.md) 2.2 on finite
+  nets, and monotone convergence to the unit spheres, give `E sup X ≤ E sup Y`; pointwise
+  `sup Y ≤ ‖T‖ ‖S g‖ + ‖S‖ ‖Tᵀ h‖`, whose mean is at most the right side by Jensen's inequality.
 
 *Needs:* GaussianComparisonInequalities §2.2; Mathlib `stdGaussian`, monotone convergence.
 
@@ -241,6 +255,11 @@ The layers are in build order: each layer needs only earlier layers and the supp
   for `E ‖G‖`.
 - Monte Carlo with 4000 samples, 300 random `S`, `T` of sizes up to `4`: no violation.
 - `S = e₀ᵀ`, `T = e₀`: `S G T = G₀₀` and `E |G₀₀| = 0.798 ≤ 2`.
+- Negative control for the comparison process: the process `‖T‖ ⟪g, Sᵀ u⟫ + ‖S‖ ⟪h, T v⟫`, with
+  constant weights, does not dominate the increments. For `S = [[1], [0]]`, `T = [[1, 0]]` (so
+  `G` is one entry and `‖S‖ = ‖T‖ = 1`), `u = v = e₀` and `u′ = v′ = (0.9, √0.19)`, the
+  increment of `X` is `(1 − 0.81)² = 0.0361`, that of the constant-weight process is
+  `0.1² + 0.1² = 0.02`, and that of `Y` is `0.0722`.
 
 ### 2.3 Pseudoinverses of Gaussian matrices
 
@@ -248,15 +267,20 @@ The layers are in build order: each layer needs only earlier layers and the supp
   `n > p + 1`, the mean of the inverse Wishart law of parameter `n` and scale `S` is
   `(n − p − 1)⁻¹ S`.
 - **The second moment of `Γ†`** (`lintegral_frobNorm_sq_pinv_toMatrix`): for a standard Gaussian
-  `k × l` matrix `Γ` with `k + 2 ≤ l`, `E ‖Γ†‖_F² = k / (l − k − 1)`, in `ℝ≥0∞` [MT, p. 474, in
-  the proof sketch of Theorem 11.5]. Route: `Γ` has full row rank almost surely, `Γ† = Γᵀ (Γ Γᵀ)⁻¹`
+  `k × l` matrix `Γ` with `k + 2 ≤ l`, `E ‖Γ†‖_F² = k / (l − k − 1)`, in `ℝ≥0∞` [HMT, Proposition
+  10.2, (10.3), stated for `k ≥ 2` and `l − k ≥ 2`; MT, p. 474, in the proof sketch of
+  Theorem 11.5]. The cases `k = 0` (both sides `0`) and `k = 1` (`E 1/χ²_l = 1/(l − 2)`) are
+  included here. Route: `Γ` has full row rank almost surely, `Γ† = Γᵀ (Γ Γᵀ)⁻¹`
   and `‖Γ†‖_F² = tr((Γ Γᵀ)⁻¹)`; `Γ Γᵀ` is Wishart with `l` degrees of freedom and identity
   scale, so its inverse has mean `(l − k − 1)⁻¹ I`.
 - **The first moment of `‖Γ†‖`** (`integral_opNorm_pinv_toMatrix_le`): for `k + 2 ≤ l`,
   `‖Γ†‖` is integrable and `E ‖Γ†‖ ≤ √(k / (l − k − 1))`. Route: `‖Γ†‖ ≤ ‖Γ†‖_F` and Jensen.
 
 *Needs:* Tau Ceti `LinearMap.moorePenroseInverse`,
-`TauCeti.Probability.integral_id_inverseWishartMeasure`.
+`TauCeti.Probability.integral_id_inverseWishartMeasure`,
+`TauCeti.Probability.hasLaw_wishartGram_gaussian_nonsingularWishartMeasure` (the Gram matrix of a
+Gaussian sample is Wishart) and `TauCeti.Probability.ae_posDef_wishartGramMeasure` (it is
+almost surely positive definite, so `Γ` has full row rank).
 
 **Checks.**
 
@@ -421,7 +445,9 @@ MathematicalStatisticsAsymptotic §3.3; log-convexity of the Gamma function.
   `M = N(N − 1)/2`, `t > 0` and `(1 + √(2 log M))/√d + t ≤ ε`, the probability that `Γ` distorts
   some distance `‖aᵢ − aⱼ‖` by a factor outside `[1 − ε, 1 + ε]` is at most `2 e^{−d t²/2}`
   [MT, §8.6, pp. 450–451]. Route: the normalized differences of distinct points form a set of
-  at most `M` unit vectors, of width at most `√(2 log M)` by 3.1; apply 3.4 to it.
+  at most `M` unit vectors, of width at most `√(2 log M)` by 3.1; apply 3.4 to it. The width
+  bound printed in [MT, p. 451], `2 √(log(N/2))`, is below `√(2 log M)` for `N ≥ 3` and does not
+  follow from `#E ≤ M`; the condition here uses `√(2 log M)`.
 
 *Needs:* 3.1, 3.4; RandomProjectionsAndSketching §5.1 (`IsSubspaceEmbedding`) and §5.2.
 
@@ -476,12 +502,14 @@ MathematicalStatisticsAsymptotic §3.3; log-convexity of the Gamma function.
   topological border rank `2`, lies in the closure of the tensors of rank at most `2`, and is
   not of rank at most `2` [HT, (9.10), p. 254, and Lemma 9.11, p. 255; Lim, (3.43), p. 620].
   Route: `n (⊗_p (a_p + b_p/n)) − n (⊗_p a_p)` has rank at most `2` and differs from the tensor
-  by `O(1/n)`; rank at most one is excluded because that set is closed (4.4) and the tensor's
-  flattenings have rank `2`; rank two is excluded by `tensorRank_wTensorOf`.
+  by `O(1/n)`; the closure of the tensors of rank at most one is excluded because a limit of them
+  has flattenings of rank at most one (lower semicontinuity of `Matrix.rank`), while the
+  tensor's flattenings have rank `2`; rank two is excluded by `tensorRank_wTensorOf`.
 - Hence the tensor has no best approximation of rank at most `2`: the infimum of the distances
   is `0` and is not attained.
 
-*Needs:* 4.1, 4.4; BilinearComplexityAndBorderRank §2.3; AsymptoticSpectra §3.1 (restriction).
+*Needs:* 4.1; lower semicontinuity of `Matrix.rank`; BilinearComplexityAndBorderRank §2.3;
+AsymptoticSpectra §3.1 (restriction).
 
 **Checks.**
 
@@ -529,7 +557,8 @@ MathematicalStatisticsAsymptotic §3.3; log-convexity of the Gamma function.
   that space; but its rank-one elements have `β = 0` and lie in a subspace of dimension `r − 1`.
   Further parties carry the factor `e₀`.
 
-*Needs:* 4.1, 4.2; compactness of closed bounded sets in finite dimension.
+*Needs:* 4.1 and compactness of closed bounded sets in finite dimension (closedness of rank
+one); 4.2 (non-closedness).
 
 **Checks.**
 
@@ -848,7 +877,11 @@ result of it is consumed.
   `LinearMap.exists_orthonormal_eq_sum_singularValues_smul_rankOne` and
   `LinearMap.norm_toContinuousLinearMap_eq_singularValues_zero` (1.1).
 - `LinearMap.moorePenroseInverse` (2.3).
-- `TauCeti.Probability.integral_id_inverseWishartMeasure` (2.3).
+- `ContinuousLinearMap.nnnorm_sub_comp_rightSingularBasis_starProjection` (1.1) and
+  `ContinuousLinearMap.exists_rank_le_nnnorm_sub_eq_singularValue` (1.2).
+- `TauCeti.Probability.integral_id_inverseWishartMeasure`,
+  `TauCeti.Probability.hasLaw_wishartGram_gaussian_nonsingularWishartMeasure` and
+  `TauCeti.Probability.ae_posDef_wishartGramMeasure` (2.3).
 - `TauCeti.Probability.stdGaussian_map_norm`, `TauCeti.Probability.integral_id_chiMeasure`
   (3.1).
 
@@ -857,7 +890,7 @@ result of it is consumed.
 - §5.1 `IsSubspaceEmbedding`, copied verbatim (3.5); §5.2 sketch-and-solve, applied in prose
   (3.5); §1.3 compared in 3.5.
 
-### From GaussianComparisonInequalities
+### From [GaussianComparisonInequalities](../GaussianComparisonInequalities/README.md)
 
 - §2.2 the Sudakov–Fernique inequality for finite Gaussian vectors (2.2, 3.3).
 - §5.1 the convention `toMatrix`, copied verbatim (Layers 2 and 3), and the expected norm of a
@@ -865,7 +898,7 @@ result of it is consumed.
 - §5.2 Gordon's inequality in expectation for nonempty sets in the unit sphere (3.3, 3.4), whose
   inline Gaussian width is `gaussianWidth` (3.1).
 
-### From BilinearComplexityAndBorderRank
+### From [BilinearComplexityAndBorderRank](../BilinearComplexityAndBorderRank/README.md)
 
 - §2.1 `IsBorderDecomp` and `borderRank`, copied verbatim, with the attainment of the border
   rank by an approximate decomposition when there is a party (4.3).
@@ -890,8 +923,8 @@ result of it is consumed.
 
 ## Beyond this roadmap
 
-- **Sharper range-finder constants.** The bound `E ‖Γ†‖ ≤ e √l/(l − k)` of Halko, Martinsson and
-  Tropp needs the density of the smallest singular value of a rectangular Gaussian matrix; for
+- **Sharper range-finder constants.** The bound `E ‖Γ†‖ ≤ e √l/(l − k)` [HMT, Proposition 10.2,
+  (10.4)] needs the density of the smallest singular value of a rectangular Gaussian matrix; for
   large `l` it improves the bound of 2.3 (`0.860` against `1.026` at `(20, 40)`).
 - **Powered range finders and Nyström approximation**, with the spectral gap of `(A Aᴴ)^q`, and
   structured random test matrices.
@@ -933,6 +966,9 @@ The locators refer to these editions; page numbers are printed page numbers.
   Birkhäuser, 2013.
 - [HM] W. Hackbusch, *Hierarchical Matrices: Algorithms and Analysis*, Springer Series in
   Computational Mathematics 49, Springer, 2015.
+- [HMT] N. Halko, P.-G. Martinsson and J. A. Tropp, Finding structure with randomness:
+  probabilistic algorithms for constructing approximate matrix decompositions, *SIAM Review* 53
+  (2011), 217–288 (cited by proposition and equation number).
 - [HT] W. Hackbusch, *Tensor Spaces and Numerical Tensor Calculus*, Springer Series in
   Computational Mathematics 42, Springer, 2012.
 - [Lim] L.-H. Lim, Tensors in computations, *Acta Numerica* 30 (2021), 555–764.

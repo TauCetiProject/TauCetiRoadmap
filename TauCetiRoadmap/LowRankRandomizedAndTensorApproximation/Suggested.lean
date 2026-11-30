@@ -3,11 +3,13 @@ module
 public import Mathlib
 public import TauCeti.Analysis.Matrix.HoffmanWielandt
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
+public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Attainment
 public import TauCeti.Analysis.InnerProductSpace.SingularValues
 public import TauCeti.Analysis.InnerProductSpace.MoorePenrose
 public import TauCeti.Probability.Distributions.Chi.Moments
 public import TauCeti.Probability.Distributions.Chi.Gaussian
 public import TauCeti.Probability.Distributions.Wishart.Inverse.Moments
+public import TauCeti.Probability.Distributions.Wishart.Agreement
 
 /-!
 # Low-rank, randomized and tensor approximation: suggested target signatures
@@ -37,8 +39,9 @@ owners: `CoordTensor` and `tensorRank` (AsymptoticSpectra 3.1), `IsBorderDecomp`
 
 Proved declarations are Checks, not targets: `frobNorm_eq_norm` and `gaussianWidth_def`. The
 `#check` lines at the top of the namespace pin the Tau Ceti and Mathlib names the README consumes:
-Tau Ceti's Eckart–Young identification, Hoffman–Wielandt inequality, compact SVD and singular
-vectors, Moore–Penrose inverse, chi law and inverse Wishart mean.
+Tau Ceti's Eckart–Young identification, its operator forms of the truncation error and of the
+attainment, Hoffman–Wielandt inequality, compact SVD and singular vectors, Moore–Penrose inverse,
+chi law, Wishart law of a Gaussian Gram matrix and inverse Wishart mean.
 -/
 
 @[expose] public section
@@ -62,6 +65,10 @@ namespace TauCetiRoadmap.LowRankRandomizedAndTensorApproximation
 #check @TauCeti.Probability.integral_id_chiMeasure
 #check @TauCeti.Probability.stdGaussian_map_norm
 #check @TauCeti.Probability.integral_id_inverseWishartMeasure
+#check @ContinuousLinearMap.nnnorm_sub_comp_rightSingularBasis_starProjection
+#check @ContinuousLinearMap.exists_rank_le_nnnorm_sub_eq_singularValue
+#check @TauCeti.Probability.hasLaw_wishartGram_gaussian_nonsingularWishartMeasure
+#check @TauCeti.Probability.ae_posDef_wishartGramMeasure
 
 /-! ## Local copies of definitions owned elsewhere -/
 
