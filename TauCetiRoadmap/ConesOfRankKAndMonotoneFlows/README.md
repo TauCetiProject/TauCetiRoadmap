@@ -9,9 +9,10 @@ none of larger dimension. Such a set is convex only when it is a linear subspace
 a relation `x ∼ y`, meaning `x − y ∈ C`, that is reflexive and symmetric but in general not
 transitive. A flow is *strongly monotone* with respect to `C` when it carries any two distinct
 related points, after any positive time, to points whose difference lies in the interior of `C`.
-This roadmap develops the three notions that make up a cone of rank `k` separately (sets invariant
-under positive scalars or under all scalars, and the rank of a set, the largest dimension of a
-linear subspace it contains), then the structure of the limit sets of strongly monotone flows and
+This roadmap develops the notions that make up a cone of rank `k` separately (conic sets, which
+are the sets invariant under positive scalars, their symmetry under negation, and the rank of a
+set, the largest dimension of a linear subspace it contains), then the structure of the limit
+sets of strongly monotone flows and
 semiflows, and its consequence in rank 2: a Poincaré–Bendixson theorem in arbitrary dimension.
 
 The headline theorems are these. A point `x` is *pseudo-ordered* when two distinct points of its
@@ -27,7 +28,7 @@ forward orbit are related; a set is *ordered* when any two of its points are rel
   equilibria. In particular an ω-limit set of a pseudo-ordered orbit that contains no equilibrium
   is ordered.
 - *The Poincaré–Bendixson theorem for cones of rank 2* (Sánchez; Feng–Wang–Wu). Let `C` be a
-  closed set, invariant under all scalars, in a real normed space, that meets some closed
+  closed conic set, symmetric under negation, in a real normed space, that meets some closed
   subspace of codimension 2 only at the origin; such a set has rank at most 2. Let a continuous
   semiflow on a subset of the space be strongly monotone with respect to `C`, and let `x` be a
   pseudo-ordered point whose forward orbit lies in a compact set and on whose ω-limit set the
@@ -37,8 +38,8 @@ forward orbit are related; a set is *ordered* when any two of its points are rel
 - *Vector fields.* In finite dimension, for a locally Lipschitz vector field that is strongly
   monotone with respect to such a `C`: if a solution on `[0, ∞)` stays in a compact set, is
   pseudo-ordered, and has no equilibrium in its ω-limit set, then that ω-limit set is a periodic
-  orbit. In Sánchez's form: if `C` has rank 2 and is the closure of its interior, the closure of
-  its complement contains a subspace of codimension 2 that lies in its interior apart from the
+  orbit. In Sánchez's form: if `C` is closed, conic and symmetric, the closure of its
+  complement contains a subspace of codimension 2 that lies in its interior apart from the
   origin, `F` is continuously differentiable and `C`-cooperative, and a solution with nonempty
   compact ω-limit set free of equilibria has its velocity in `C` at some time, then that ω-limit
   set is a periodic orbit.
@@ -58,7 +59,7 @@ of such a flow without fixed points consists of periodic orbits, and the reducti
 confined to a compact set to an orbit of a globally Lipschitz field. From Tau Ceti it takes the
 flow of a globally Lipschitz field (`TauCeti.flowOfLipschitz`).
 
-Layer 1 is linear geometry: conic and scalar-invariant sets, the rank of a set, solid and
+Layer 1 is linear geometry: conic sets, the rank of a set, solid and
 complemented sets, and the two families of examples. Layer 2 defines monotone and strongly
 monotone semiflows and proves the local lemmas. Layer 3 proves the theorems on the order
 structure of ω-limit sets. Layer 4 passes to vector fields: strong monotonicity of a field,
@@ -77,18 +78,25 @@ Poincaré–Bendixson theorem for cones of rank 2 and its corollaries.
   any dimension, which need not be complete: the norm is used to make the quotient by a closed
   subspace of codimension 2 a plane and to differentiate curves. Sections 5.2 and 5.3 are in
   finite dimension.
-- **Conic and scalar-invariant sets.** For a set `s` in a module over `𝕜`, `IsConic 𝕜 s` means
-  `∀ c : 𝕜, 0 < c → ∀ x ∈ s, c • x ∈ s`, and `IsSMulInvariant 𝕜 s` means
-  `∀ c : 𝕜, ∀ x ∈ s, c • x ∈ s` (1.1). In the literature a set of the first kind is a cone, in
-  general not convex; microlocal analysis calls it conic.
+- **Conic sets.** For a set `s` in a module over `𝕜`, `IsConic 𝕜 s` means
+  `∀ c : 𝕜, 0 < c → ∀ x ∈ s, c • x ∈ s` (1.1). In the literature such a set is a cone, in
+  general not convex; microlocal analysis calls it conic. A set is *symmetric* when
+  `∀ x ∈ s, −x ∈ s`, written out as a hypothesis as Mathlib does. A *symmetric conic* set is one
+  with both properties; if it contains `0` it is invariant under multiplication by every
+  scalar, which is Mathlib's
+  [`MulAction.IsInvariantBlock 𝕜 s`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/GroupAction/Blocks.html#MulAction.IsInvariantBlock)
+  (it unfolds to `∀ c : 𝕜, c • s ⊆ s`), and conversely (1.1). No predicate for invariance under
+  all scalars is introduced.
 - **Rank.** `subspaceRank 𝕜 s` is the supremum, a `Cardinal`, of `Module.rank 𝕜 W` over the
   submodules `W` with `(W : Set M) ⊆ s` (1.2). It is `0` when `s` contains no submodule, that
   is when `0 ∉ s`.
 - **Cones of rank `k`.** A *cone of rank `k`*, for `C : Set E` and `k : ℕ`, is a set with
-  `IsClosed C`, `IsSMulInvariant ℝ C` and `subspaceRank ℝ C = k` (Sánchez, Definition 1,
-  p. 1980, in `ℝⁿ`; Feng–Wang–Wu, Definition 2.1). It is a phrase of the prose and not a
-  declaration: every statement carries those of the three hypotheses that it uses, and many use
-  fewer. A cone of rank `k` is not a `ConvexCone` unless it is a linear subspace. The
+  `IsClosed C`, `C.Nonempty`, `IsConic ℝ C`, `∀ v ∈ C, −v ∈ C` and `subspaceRank ℝ C = k`
+  (Sánchez, Definition 1, p. 1980, in `ℝⁿ`; Feng–Wang–Wu, Definition 2.1; by 1.1 the first four
+  say that `C` is closed, contains `0` and is invariant under all real scalars). It is a phrase
+  of the prose and not a declaration: every statement carries those of the hypotheses that it
+  uses, and many use fewer. A cone of rank `k` is not a `ConvexCone` unless it is a linear
+  subspace. The
   *complementary cone* of `C` is `closure Cᶜ` (Sánchez's `Cᶜ`); it is written out, with `ᶜ`
   meaning the set complement.
 - **The relation.** For `C : Set E`, write `u ∼ v` for `u − v ∈ C` and `u ≈ v` for
@@ -100,8 +108,8 @@ Poincaré–Bendixson theorem for cones of rank 2 and its corollaries.
   sets here, and his *balanced* sets, those without two strongly ordered points, are not used.)
 - **Standing hypotheses on `C` in Layers 2 and 3.** `C` is closed and `−v ∈ C` for every
   `v ∈ C`. Where `0 ∈ C` is used it is stated, or follows from the existence of two related
-  points. Every nonempty closed scalar-invariant set satisfies all three; rank plays no role in
-  those layers.
+  points. Every nonempty closed symmetric conic set satisfies all three; rank and conicity play
+  no role in those layers.
 - **Phase spaces.** The phase space is a Hausdorff topological space `X` with a continuous map
   `e : X → E`. A semiflow is `φ : Flow (AddSubmonoid.nonneg ℝ) X`, the convention of
   PoincareBendixson; the time monoid is written `ℝ₊`. For points of `X`, `x ∼ y` means
@@ -109,7 +117,8 @@ Poincaré–Bendixson theorem for cones of rank 2 and its corollaries.
   are so related, that is with `e x − e y` in place of `u − v` above; an injective `e` makes
   this the corresponding property of the image. A semiflow on a subset `D ⊆ E` is the case
   `X = ↥D`, `e = Subtype.val`; a flow `Φ : Flow ℝ E` is the case `Φ.restrictNonneg`, `e = id`.
-  The map `e` is not assumed injective in Layers 2 and 3; Layer 5 assumes it. An *equilibrium*
+  The map `e` is not assumed injective in Layers 2 and 3; Layer 5 assumes it injective on the
+  closure of the forward orbit considered. An *equilibrium*
   of a semiflow is a point fixed by every time map (a fixed point, in the vocabulary of
   PoincareBendixson). The ω-limit set of `x : X` is `omegaLimit atTop φ {x}`, a subset of `X`,
   written `ω(x)`.
@@ -130,67 +139,80 @@ Poincaré–Bendixson theorem for cones of rank 2 and its corollaries.
 
 ## Layer 1: conic sets, rank, and cones of rank k
 
-### 1.1 Conic and scalar-invariant sets
+### 1.1 Conic sets
 
 This subsection is general: `𝕜` is an ordered semiring, or a linearly ordered field where
 inverses are used, `M` and `N` are modules over it, and `s`, `t` are sets. Define
 
-- `IsConic 𝕜 s : Prop := ∀ c : 𝕜, 0 < c → ∀ x ∈ s, c • x ∈ s`, and
-- `IsSMulInvariant 𝕜 s : Prop := ∀ c : 𝕜, ∀ x ∈ s, c • x ∈ s`, for any type `𝕜` acting on `M`.
+- `IsConic 𝕜 s : Prop := ∀ c : 𝕜, 0 < c → ∀ x ∈ s, c • x ∈ s`.
 
-Both are predicates on sets, placed with the general theory of modules and not with dynamics,
-so that other areas find them. Mathlib has bundled relatives only: `ConvexCone 𝕜 M` and
-`PointedCone 𝕜 M` are convex, and `SubMulAction 𝕜 M` is a bundled set invariant under all
-scalars, without closures, interiors or complements. Mathlib's
-`MulAction.IsInvariantBlock 𝕜 s`, which unfolds to `∀ c : 𝕜, c • s ⊆ s`, says the same as
-`IsSMulInvariant 𝕜 s` in the vocabulary of blocks of a group action; the equivalence is the
-first target below, and the new name is the one analysis reads. Prove:
+It is a predicate on sets, placed with the general theory of modules and not with dynamics, so
+that other areas find it. Mathlib has no such predicate: `ConvexCone 𝕜 M` and `PointedCone 𝕜 M`
+are bundled and convex. For invariance under all scalars Mathlib has two notions, and they are
+used as they are: the predicate `MulAction.IsInvariantBlock 𝕜 s`, from the theory of blocks of a
+group action but defined for any type acting on `M`, and the bundled `SubMulAction 𝕜 M`, which
+has no closures, interiors or complements. Symmetry is the hypothesis `∀ x ∈ s, −x ∈ s`. Prove:
 
-- *Relations.* `IsSMulInvariant 𝕜 s ↔ MulAction.IsInvariantBlock 𝕜 s`;
-  `IsSMulInvariant 𝕜 s ↔ ∃ p : SubMulAction 𝕜 M, (p : Set M) = s`, with
-  `SubMulAction.isSMulInvariant` and the bundling `IsSMulInvariant.toSubMulAction`;
-  `IsSMulInvariant.isConic`; the carriers of a `ConvexCone`, a `PointedCone` and a `Submodule`
-  are conic, and that of a `Submodule` is scalar-invariant; over a field, a convex conic set is
-  the carrier of a `ConvexCone` (`IsConic.toConvexCone`), and a nonempty convex scalar-invariant
-  set is the carrier of a `Submodule`.
+- *Relations.* The carriers of a `ConvexCone`, a `PointedCone` and a `Submodule` are conic
+  (`ConvexCone.isConic` and its companions). Over a linearly ordered field, a convex conic set
+  is the carrier of a `ConvexCone` (`IsConic.toConvexCone`).
+- *All scalars.* Over a linearly ordered field,
+  `MulAction.IsInvariantBlock 𝕜 s ↔ IsConic 𝕜 s ∧ (∀ x ∈ s, −x ∈ s) ∧ (s.Nonempty → 0 ∈ s)`
+  (`isInvariantBlock_iff_isConic`), and `MulAction.IsInvariantBlock 𝕜 s` if and only if `s` is
+  the carrier of a `SubMulAction 𝕜 M`, over any scalars. A nonempty convex set with
+  `MulAction.IsInvariantBlock 𝕜 s` is the carrier of a `Submodule`.
 - *Membership.* Over a linearly ordered field: `IsConic.smul_mem_iff` (`c • x ∈ s ↔ x ∈ s` for
-  `0 < c`) and `IsSMulInvariant.smul_mem_iff` (the same for `c ≠ 0`);
-  `IsSMulInvariant.neg_mem_iff`; `IsSMulInvariant.zero_mem` for nonempty `s`; and the
-  characterization `IsSMulInvariant 𝕜 s ↔ IsConic 𝕜 s ∧ (∀ x ∈ s, −x ∈ s) ∧ (s.Nonempty → 0 ∈ s)`.
-- *Set operations.* `Set.univ`, `∅` and `{0}` are scalar-invariant. Both predicates are
-  preserved by arbitrary unions and intersections, by pointwise negation and pointwise sums, by
-  products `s ×ˢ t`, and by images and preimages under linear maps. Over a linearly ordered
-  field the complement of a conic set is conic, and the complement of a scalar-invariant set
-  `s` is conic and closed under negation, while `insert 0 sᶜ` is scalar-invariant.
-- *Topology.* In a topological vector space over `ℝ` (or a topological module over a
-  topological linearly ordered field): the closure and the interior of a conic set are conic;
-  the closure of a scalar-invariant set is scalar-invariant; the interior of a scalar-invariant
-  set is conic and closed under negation, and `0 ∈ interior s ↔ s = Set.univ` for
-  scalar-invariant `s`. A nonempty conic set has `0` in its closure, so a nonempty closed conic
-  set contains `0`. If `s` is scalar-invariant and `s ≠ Set.univ`, the complementary cone
-  `closure sᶜ` is scalar-invariant. The frontier of a conic set is conic.
-- *Homogeneous functions.* If `f : M → N` satisfies `f (c • x) = c ^ n • f x` for all `c` and
-  `x`, the preimage under `f` of a scalar-invariant set is scalar-invariant, and the preimage of
-  a conic set is conic. For a quadratic form `Q` over a linearly ordered field,
-  `{x | Q x ≤ 0}`, `{x | 0 ≤ Q x}` and `{x | Q x = 0}` are scalar-invariant, because
-  `Q (c • x) = c * c * Q x` and squares are nonnegative.
-- *The relation.* If `C` contains `0` and is closed under negation, the relation `u ∼ v` is
-  reflexive and symmetric and invariant under translation; if `C` is scalar-invariant it is
-  invariant under multiplication by scalars. `IsOrderedWrt C S` is `S − S ⊆ C` for the pointwise
-  difference, and it is monotone in `C` and antitone in `S`.
+  `0 < c`); for a symmetric conic set the same for `c ≠ 0`, and `−x ∈ s ↔ x ∈ s`.
+- *Set operations.* `Set.univ`, `∅` and `{0}` are conic and symmetric. Conicity is preserved by
+  arbitrary unions and intersections, by pointwise negation and pointwise sums, by products
+  `s ×ˢ t`, by `insert 0`, and by images and preimages under linear maps; so is symmetry. Over a
+  linearly ordered field the complement of a conic set is conic, and the complement of a
+  symmetric set is symmetric.
+- *Topology.* In a topological vector space over `ℝ`: the closure, the interior and the
+  frontier of a conic set are conic, and those of a symmetric set are symmetric;
+  `0 ∈ interior s ↔ s = Set.univ` for conic `s`; a nonempty conic set has `0` in its closure, so
+  a nonempty closed conic set contains `0` (`IsConic.zero_mem`). Consequently a nonempty closed
+  set is conic and symmetric if and only if `MulAction.IsInvariantBlock ℝ s`. If `s` is conic
+  and symmetric and `s ≠ Set.univ`, the complementary cone `closure sᶜ` is closed, nonempty,
+  conic and symmetric; and so is `closure (interior s)` when `interior s` is nonempty.
+- *Homogeneous functions.* If `f : M → N` satisfies `f (c • x) = c ^ n • f x` for all `c > 0`
+  and `x`, the preimage under `f` of a conic set is conic. For a quadratic form `Q` over a
+  linearly ordered field, `{x | Q x ≤ 0}`, `{x | 0 ≤ Q x}` and `{x | Q x = 0}` are conic and
+  symmetric and contain `0`, because `Q (c • x) = c * c * Q x`.
+- *The relation.* If `C` contains `0` and is symmetric, the relation `u ∼ v` is reflexive and
+  symmetric and invariant under translation; if `C` is conic and symmetric and contains `0` it
+  is invariant under multiplication by scalars. `IsOrderedWrt C S` is `S − S ⊆ C` for the
+  pointwise difference, and it is monotone in `C` and antitone in `S`.
+
+Tau Ceti's main branch states conicity by hand, as the hypothesis
+`∀ t : ℝ, 0 < t → ∀ ξ ∈ Γ, t • ξ ∈ Γ`, to which `IsConic ℝ Γ` unfolds. The following are
+restated with `IsConic ℝ`, as part of this subsection: the lemmas `TauCeti.forall_smul_mem_neg`,
+`TauCeti.forall_smul_mem_compl`, `TauCeti.forall_smul_mem_add`,
+`TauCeti.forall_smul_mem_insert_zero`, `TauCeti.forall_smul_mem_singleton_zero` and
+`IsClosed.zero_mem_of_smul_mem` of `TauCeti/Analysis/Normed/Module/Cone.lean`, which are the
+statements on negation, complements, sums, `insert 0`, `{0}` and `0 ∈ s` above and become the
+corresponding `IsConic` lemmas; the field `smul_mem` of `TauCeti.IsAdmissibleCone`
+(`TauCeti/Analysis/PDE/FullyNonlinear/AdmissiblePair.lean`); and the conicity hypotheses of
+`TauCeti/Analysis/Normed/Module/OppositeCones.lean` and of
+`TauCeti/Analysis/Distribution/WaveFrontSet/Basic.lean`. These declarations are newer than the
+Tau Ceti revision this repository pins, so `Suggested.lean` does not import them.
 
 **Checks.**
-- The closed upper half plane of `ℝ²` is conic and not scalar-invariant. The union of the two
-  coordinate axes is scalar-invariant and not convex, and the relation it defines is not
+- The closed upper half plane of `ℝ²` is conic and not symmetric. The union of the two
+  coordinate axes is conic and symmetric and not convex, and the relation it defines is not
   transitive: `(1, 0) ∼ (0, 0)` and `(0, 0) ∼ (0, 1)` but not `(1, 0) ∼ (0, 1)`.
 - The open first quadrant is conic and does not contain `0`: closedness is needed for
-  `0 ∈ s`. The empty set is closed and scalar-invariant and does not contain `0`: nonemptiness
+  `0 ∈ s`. The empty set is closed, conic and symmetric and does not contain `0`: nonemptiness
   is needed.
-- The complement of the scalar-invariant set `{0}` is not scalar-invariant, since `0 • x = 0`.
-- Over `𝕜 = ℤ` acting on `ℤ`, the set of even integers is scalar-invariant, and the set of
-  positive integers is conic and not scalar-invariant.
+- The complement of `{0}` is conic and symmetric and is not invariant under all scalars, since
+  `0 • x = 0`: the clause `s.Nonempty → 0 ∈ s` of the characterization is needed.
+- Over `𝕜 = ℤ` acting on `ℤ`, the set of positive integers is conic and not symmetric, and the
+  set of even integers satisfies `MulAction.IsInvariantBlock ℤ`.
+- "`0 ∈ closure s`" uses the topology of the scalars: for `ℝ` with the discrete topology acting
+  on `ℝ` with its usual one the action is not continuous, and the statement is made for
+  topological vector spaces over `ℝ` only.
 
-*Needs:* Mathlib `SubMulAction`, `MulAction.IsInvariantBlock`, `ConvexCone`, `PointedCone`,
+*Needs:* Mathlib `MulAction.IsInvariantBlock`, `SubMulAction`, `ConvexCone`, `PointedCone`,
 `Submodule`, `QuadraticMap.map_smul`. (Proved here.)
 
 ### 1.2 The rank of a set
@@ -206,36 +228,47 @@ The family is bounded by `Module.rank 𝕜 M`, so the supremum is a least upper 
   rank at most `c`; `subspaceRank 𝕜 s ≤ Module.rank 𝕜 M`; monotonicity in `s`.
 - `subspaceRank 𝕜 (W : Set M) = Module.rank 𝕜 W` for a submodule `W`; in particular
   `subspaceRank 𝕜 Set.univ = Module.rank 𝕜 M` and `subspaceRank 𝕜 {0} = 0`. If `0 ∉ s` then
-  `subspaceRank 𝕜 s = 0`. If `s` is scalar-invariant, `subspaceRank 𝕜 s = 0 ↔ s ⊆ {0}`.
+  `subspaceRank 𝕜 s = 0`. If `s` is conic and symmetric and `0 ∈ s`, then
+  `subspaceRank 𝕜 s = 0 ↔ s ⊆ {0}`.
 - *Attainment.* If `subspaceRank 𝕜 s = k` for a natural number `k` and `0 ∈ s`, there is a
   submodule `W ⊆ s` with `Module.finrank 𝕜 W = k` (a supremum of natural numbers bounded by
   `k` and equal to `k` is attained; for `k = 0` take `W = ⊥`).
 - *Top rank.* If `M` is finite-dimensional and `0 ∈ s`, then
   `subspaceRank 𝕜 s = Module.finrank 𝕜 M` if and only if `s = Set.univ`.
-- *Linear maps.* For an injective linear `f : M → N` between modules in one universe,
+- *Linear maps.* The modules `M` and `N` may lie in different universes, and the three
+  statements that follow are given, as Mathlib does for `Module.rank`
+  (`LinearEquiv.lift_rank_eq` and `LinearEquiv.rank_eq`), in a form with `Cardinal.lift` on both
+  sides and in the form without it for one universe. For an injective linear `f : M → N`,
   `subspaceRank 𝕜 (f '' s) = subspaceRank 𝕜 s` (a submodule inside `f '' s` is the image of its
   preimage, which lies in `s`); in particular the rank is invariant under linear equivalences.
-  For a surjective linear `f : M → N` and `t ⊆ N`, with `M` and `N` in one universe,
-  `subspaceRank 𝕜 (f ⁻¹' t) = subspaceRank 𝕜 t + Module.rank 𝕜 (LinearMap.ker f)` when
-  `0 ∈ t`. (A submodule `V ⊆ f ⁻¹' t` has `f V ⊆ t` and `V ∩ ker f ⊆ ker f`; conversely
-  `f ⁻¹' W` works for `W ⊆ t`.)
-- *Products.* `subspaceRank 𝕜 (s ×ˢ t) = subspaceRank 𝕜 s + subspaceRank 𝕜 t` when `0 ∈ s`
-  and `0 ∈ t`. (A submodule of the product lies in the product of its two projections.)
-- *Uniqueness of the rank of a cone.* This is now a triviality: a set has one rank.
+  For a surjective linear `f : M → N` and `t ⊆ N` with `0 ∈ t`,
+  `subspaceRank 𝕜 (f ⁻¹' t) = subspaceRank 𝕜 t + Module.rank 𝕜 (LinearMap.ker f)`. (A submodule
+  `V ⊆ f ⁻¹' t` has `f V ⊆ t` and `V ∩ ker f ⊆ ker f`; conversely `f ⁻¹' W` works for `W ⊆ t`;
+  the supremum of the sums is the sum with the supremum by `Cardinal.ciSup_add`, the family
+  being nonempty because `0 ∈ t`.)
+- *Products.* For `s ⊆ M` and `t ⊆ N` with `0 ∈ s` and `0 ∈ t`,
+  `subspaceRank 𝕜 (s ×ˢ t) = subspaceRank 𝕜 s + subspaceRank 𝕜 t`, with `Cardinal.lift` when
+  the universes differ. (A submodule of the product lies in the product of its two
+  projections.)
 
 **Checks.**
 - In `ℝ²`, the union of the two coordinate axes has rank 1, and so does the union of the closed
   first and third quadrants; the closed upper half plane has rank 1 as well, by the horizontal
-  axis, although it is not scalar-invariant: rank is defined for every set.
+  axis, although it is not symmetric: rank is defined for every set.
 - In `ℝ³`, `{(x, y, z) | x² + y² ≥ z²}` has rank 2 and `{(x, y, z) | x² + y² ≤ z²}` has rank 1;
   each is the closure of the complement of the other.
 - The unit sphere has rank `0`, and so has the unit ball: a submodule inside a bounded set is
   `⊥`. An affine line missing the origin has rank `0`.
 - In an infinite-dimensional space the rank is an infinite cardinal for `s = Set.univ`; the
   statements with a natural number `k` are about `subspaceRank 𝕜 s = (k : Cardinal)`.
+- An infinite rank need not be attained. In `ℓ²` with its standard basis `e₁, e₂, …`, the
+  union of the subspaces `span {e₁}`, `span {e₂, e₃}`, `span {e₄, e₅, e₆}`, … is conic and
+  symmetric and has rank `ℵ₀`, and every subspace inside it lies in one of them, because a sum
+  of nonzero vectors of two of them lies in none.
 
 *Needs:* 1.1; Mathlib `Module.rank`, `Module.finrank`, `Submodule.finrank_mono`,
-`LinearMap.ker`, `Cardinal`. (Proved here.)
+`LinearMap.ker`, `Cardinal.lift`, `Cardinal.ciSup_add`, `LinearEquiv.lift_rank_eq`. (Proved
+here.)
 
 ### 1.3 Solid and complemented sets
 
@@ -251,13 +284,24 @@ p. 1980, for solidity; Feng–Wang–Wu, §2, p. 5, for both):
 
 Prove:
 
+- *Variation.* `IsSolidOfRank C k` is monotone in `C` and antitone in `k`, and
+  `IsSolidOfRank C 0` always holds; if `C` is conic and symmetric, `IsSolidOfRank C k` with
+  `k ≥ 1` says in particular that `interior C` is nonempty. `IsComplementedOfRank C k` is
+  antitone in `C` and monotone in `k` for `k ≤ finrank ℝ E`, and for every `k` when `E` is
+  infinite-dimensional (replace `H` by a closed subspace of `H` of finite codimension in it);
+  `IsComplementedOfRank C 0 ↔ C ⊆ {0}`. Both are invariant under continuous linear equivalences.
+- *Complementedness by a map.* `IsComplementedOfRank C k` if and only if there is a continuous
+  linear surjection `Θ : E →L[ℝ] EuclideanSpace ℝ (Fin k)` with `Θ v = 0 → v = 0` for all
+  `v ∈ C` (`isComplementedOfRank_iff_exists_continuousLinearMap`). This is the form consumers
+  use: `H` is the kernel of `Θ`, and `Θ` is the quotient map `H.mkQL` followed by a linear
+  isomorphism.
 - *Bounds on the rank.* If `C` is `k`-solid and `0 ∈ C`, then `k ≤ subspaceRank ℝ C`, and
   `C` has nonempty interior when `k ≥ 1`. If `C` is complemented of rank `k`, then
   `subspaceRank ℝ C ≤ k`: a subspace inside `C` meets `H` only at `0`, so it embeds in
   `E ⧸ H`. In finite dimension, if `C` is `k`-solid then
   `subspaceRank ℝ (closure Cᶜ) ≤ finrank ℝ E − k`: a larger subspace meets `W` in a nonzero
   vector, which lies in `interior C`, disjoint from `closure Cᶜ`.
-- In finite dimension, if `C` is scalar-invariant, `k`-solid and complemented of rank `k`, with
+- In finite dimension, if `C` is conic and symmetric, `k`-solid and complemented of rank `k`, with
   `k < finrank ℝ E`, then `closure Cᶜ` is a cone of rank `finrank ℝ E − k`.
 - *The projection.* Let `H` be as in `IsComplementedOfRank C k` and `Θ = H.mkQL : E →L[ℝ] E ⧸ H`
   the quotient map. For `v ∈ C`, `Θ v = 0` implies `v = 0`; so `Θ` is injective on every ordered
@@ -271,26 +315,29 @@ Prove:
   set `C ∩ Metric.sphere 0 1`; `exists_pos_le_norm_map_of_isConic`, for every continuous linear
   map that vanishes on `C` only at `0`), so the inverse of `Θ` on the image of an ordered set is
   Lipschitz.
-- *Complementedness from the complementary cone.* Let `E` be finite-dimensional of dimension
-  `n`, and suppose `closure Cᶜ` is `(n − k)`-solid. If `C = closure (interior C)`, then every
-  subspace `H` of dimension `n − k` with `H \ {0} ⊆ interior (closure Cᶜ)` has `H ∩ C ⊆ {0}`, so
-  `C` is complemented of rank `k` (`isComplementedOfRank_of_closure_interior_eq`). (A nonzero
-  `v ∈ H ∩ C` would have a neighbourhood inside `closure Cᶜ`, which is disjoint from
-  `interior C`, while `v ∈ closure (interior C)`.) Without any hypothesis on the complementary
-  cone, every scalar-invariant set `C ≠ E` is complemented of rank `n − 1`
-  (`IsSMulInvariant.isComplementedOfRank_of_ne_univ`): the line through any `v ∉ C` meets `C`
-  at most at the origin. The hypothesis `C = closure (interior C)` holds whenever `C` is the
-  closure of an open set, in particular for the quadratic cones of 1.4 with `k ≥ 1`, for
-  `K ∪ −K` with `K` of nonempty interior, and for the complementary cone of any closed set.
+- *Complementedness from the complementary cone.* For every set `C` in a topological space,
+  `interior (closure Cᶜ) = (closure (interior C))ᶜ`. Hence, for `E` finite-dimensional of
+  dimension `n` and `k ≤ n`,
+  `IsSolidOfRank (closure Cᶜ) (n − k) ↔ IsComplementedOfRank (closure (interior C)) k`
+  (`isSolidOfRank_closure_compl_iff`): a subspace `H` of dimension `n − k` has
+  `H \ {0} ⊆ interior (closure Cᶜ)` exactly when `H ∩ closure (interior C) ⊆ {0}`. In
+  particular, if `C = closure (interior C)` and `closure Cᶜ` is `(n − k)`-solid, then `C` is
+  complemented of rank `k`; this holds whenever `C` is the closure of an open set, for instance
+  for the quadratic cones of 1.4 with `k ≥ 1`, for `K ∪ −K` with `K` of nonempty interior, and
+  for the complementary cone of any closed set. Without any hypothesis on the complementary
+  cone, every conic symmetric set `C ≠ E` is complemented of rank `n − 1`
+  (`IsConic.isComplementedOfRank_of_ne_univ`): the line through any `v ∉ C` meets `C` at most at
+  the origin.
 
 **Checks.**
 - In `ℝ³`, `C = {x² + y² ≥ z²}` is 2-solid (`W` the plane `z = 0`) and complemented of rank 2
   (`H` the `z`-axis); `Θ` is the vertical projection, and `m = 1/√2` for the Euclidean norm.
 - The union of the two coordinate axes of `ℝ²` is complemented of rank 1 (`H` the diagonal) and
   not 1-solid: its interior is empty.
-- A cone of rank 2 that is 2-solid, with 2-solid complementary cone, need not be complemented.
+- A cone of rank 2 that is 2-solid, with 2-solid complementary cone, need not be complemented,
+  although the closure of its interior is, by the equivalence above.
   In `ℝ⁴` let `Q x = x₃² + x₄² − x₁² − x₂²`, `f x = x₁³ + x₂³ + x₃³ + x₄³` and
-  `C = {x | Q x ≤ 0} ∪ {x | f x = 0}`. Then `C` is closed and scalar-invariant. It contains the
+  `C = {x | Q x ≤ 0} ∪ {x | f x = 0}`. Then `C` is closed, conic and symmetric. It contains the
   plane `x₃ = x₄ = 0` and no subspace `V` of dimension 3: if `V` met `{Q > 0}`, the cubic `f`
   would vanish on an open subset of `V`, hence on `V`, and substituting the equation of `V`
   shows that `f` vanishes on no hyperplane; otherwise `V ⊆ {Q ≤ 0}`, but `V` meets the plane
@@ -298,7 +345,8 @@ Prove:
   `{Q < 0}` is open. Since `{f ≠ 0}` is dense, `closure Cᶜ = {Q ≥ 0}`, with interior `{Q > 0}`,
   which is 2-solid by the plane `x₁ = x₂ = 0`. But the restriction of `f` to any plane `H` is a
   binary cubic form, which has a nontrivial real zero; so `H ∩ C ≠ {0}` for every plane `H`.
-  Here `closure (interior C) = {Q ≤ 0} ≠ C`.
+  Here `closure (interior C) = {Q ≤ 0} ≠ C`, and `{Q ≤ 0}` is complemented of rank 2 by the
+  plane `x₁ = x₂ = 0`.
 - Complementedness of rank `k` does not determine the rank: `{0}` is complemented of rank `k`
   for every `k ≤ finrank ℝ E`, and has rank `0`.
 - In `ℝ³`, the `z`-axis is complemented of rank 1 by the plane `z = 0`. The set
@@ -310,6 +358,7 @@ Prove:
   norm on the one-dimensional quotient.
 
 *Needs:* 1.1, 1.2; Mathlib `IsCompl`, `Submodule.mkQL`, `Submodule.Quotient.normedAddCommGroup`,
+`EuclideanSpace`, `interior_compl`, `closure_compl`,
 `Submodule.IsCompl.isTopCompl_of_finiteDimensional_quotient`, `Module.finrank`,
 `Submodule.finrank_sup_add_finrank_inf_eq`, `IsCompact.exists_isMinOn`. (Proved here.)
 
@@ -318,8 +367,8 @@ Prove:
 **Cones of rank 1 from convex cones.** Let `K : ConvexCone ℝ E` be closed as a set, salient
 (`K.Salient`, that is `K ∩ (−K) ⊆ {0}`) and not contained in `{0}`. Then `0 ∈ K` by 1.1. Prove:
 
-- `(K : Set E) ∪ −(K : Set E)` is closed, scalar-invariant and of rank 1
-  (`subspaceRank_union_neg`, with `IsSMulInvariant` and closedness from 1.1). Route: it contains
+- `(K : Set E) ∪ −(K : Set E)` is closed, conic and symmetric (1.1) and of rank 1
+  (`subspaceRank_union_neg`). Route: it contains
   the line through any nonzero `v ∈ K`. If it contained a plane `V`, then `V \ {0}` would be the
   disjoint union of the nonempty relatively closed sets `V ∩ K \ {0}` and `V ∩ (−K) \ {0}`,
   contradicting the connectedness of a punctured plane.
@@ -338,7 +387,7 @@ Prove:
 complementary subspaces with `finrank ℝ W = k`, `Q w < 0` for nonzero `w ∈ W`, and `Q h > 0`
 for nonzero `h ∈ H`. Prove:
 
-- `{x | Q x ≤ 0}` is closed and scalar-invariant (1.1), of rank `k`, `k`-solid and complemented
+- `{x | Q x ≤ 0}` is closed, conic and symmetric (1.1), of rank `k`, `k`-solid and complemented
   of rank `k`, with `W` and `H` as witnesses (`subspaceRank_setOf_quadraticForm_nonpos`); `Q` is
   nondegenerate; `{x | Q x < 0} ⊆ interior {x | Q x ≤ 0}`, with equality when `H ≠ ⊥`.
   (Feng–Wang–Wu, §6, for `k = 2`.)
@@ -382,6 +431,10 @@ Prove:
   (`IsStronglyMonotoneWrt.comp_semiconj`): if `f : Y → X` is injective and
   `f (ψ t y) = φ t (f y)`, then `ψ` is strongly monotone through `e ∘ f`. Injectivity is
   needed, as a constant map onto a fixed point shows.
+- *Passing to the closure of the interior.* If `C` is closed and `φ` is strongly monotone with
+  respect to `C`, then `φ` is strongly monotone with respect to `closure (interior C)`
+  (`IsStronglyMonotoneWrt.closure_interior`): that set is contained in `C`, and its interior
+  contains `interior C`.
 - (Feng–Wang–Wu, Remark 3.2.) If `φ` is strongly monotone, `x ≠ y`, `x ∼ y` and `τ > 0`,
   there are neighbourhoods `U` of `x` and `V` of `y` in `X` with `φ t u ∼ φ t v` for all
   `u ∈ U`, `v ∈ V` and `t ≥ τ`.
@@ -395,7 +448,7 @@ Prove:
 
 **Checks.**
 - The flow `φ t x = e^(At) x` of a linear field `A` on a finite-dimensional `E` (Tau Ceti's
-  `ContinuousLinearMap.flow`) is strongly monotone with respect to a scalar-invariant `C` if
+  `ContinuousLinearMap.flow`) is strongly monotone with respect to a set `C` if
   and only if `e^(At) (C \ {0}) ⊆ interior C` for all `t > 0`. For `A = diag(1, 1, −1)` on `ℝ³`
   and `C = {x² + y² ≥ z²}` this holds: `e^(At) (x, y, z) = (e^t x, e^t y, e^(−t) z)`.
 - The identity flow on `E` is monotone with respect to every `C`, and strongly monotone exactly
@@ -420,6 +473,9 @@ A point that is not pseudo-ordered has an unordered forward orbit. Prove:
   still distinct, by continuity, and the difference of their images is interior to `C`. Both
   properties are open conditions on `x`. The statement needs neither `0 ∉ interior C` nor the
   standing hypotheses on `C`.
+- If `φ` is strongly monotone with respect to `C` and `x` is pseudo-ordered for `C`, then `x`
+  is pseudo-ordered for `closure (interior C)` (`IsPseudoOrdered.closure_interior`), by the
+  same advance by a small time.
 - (Feng–Wang–Wu, Theorem D; `IsStronglyMonotoneWrt.sub_notMem_of_not_isPseudoOrdered`.) If `φ`
   is strongly monotone and `x` is not pseudo-ordered, then `ω(x)` is unordered: `p ∼ q` fails
   for all distinct `p, q ∈ ω(x)`. Route: if `p ≠ q` in `ω(x)` were related, 2.1 gives disjoint
@@ -637,6 +693,12 @@ Define `IsStronglyMonotoneOn F C S`: for every `T > 0` and all curves `u, v : �
 integral curves of `F` on `Set.Icc 0 T` with values in `S` there, if `u 0 ≠ v 0` and
 `u 0 ∼ v 0` then `u t ≈ v t` for all `t ∈ Set.Ioc 0 T`. It is antitone in `S`. Prove:
 
+- If `C` is closed and `IsStronglyMonotoneOn F C S`, then
+  `IsStronglyMonotoneOn F (closure (interior C)) S`, and a forward solution in `S` that is
+  pseudo-ordered for `C` is pseudo-ordered for `closure (interior C)`: the difference of two
+  distinct related points of it is interior to `C` a short time later, and the two points are
+  still distinct then.
+
 - If `φ : Flow ℝ E` is generated by `F` in the sense of PoincareBendixson 8.2 (so
   `S = Set.univ`), then `IsStronglyMonotoneOn F C Set.univ` if and only if
   `IsStronglyMonotoneWrt φ.restrictNonneg id C`.
@@ -796,14 +858,16 @@ set of a `k`-dimensional field.
 
 ### 5.1 The theorem for semiflows with differentiable limit orbits
 
-Let `E` be a real normed space and `C ⊆ E` closed and scalar-invariant with
-`IsComplementedOfRank C 2`; by 1.3 its rank is at most 2. Let `X` be a Hausdorff uniform space,
-`e : X → E` continuous and injective, and `φ` a semiflow on `X` that is strongly monotone with
-respect to `C` through `e`. Let `x` be pseudo-ordered with precompact forward orbit,
-`Ω = ω(x)`, and `ψ : Flow ℝ ↥Ω` a flow extending `φ`. Assume
+Let `E` be a real normed space and `C ⊆ E` closed, conic and symmetric with
+`IsComplementedOfRank C 2`; by 1.3 its rank is at most 2. Let `X` be a Hausdorff space,
+`e : X → E` continuous, and `φ` a semiflow on `X` that is strongly monotone with respect to `C`
+through `e`. Let `x` be pseudo-ordered with precompact forward orbit, and suppose `e` is
+injective on the closure `K'` of the forward orbit of `x`. Let `Ω = ω(x)` and `ψ : Flow ℝ ↥Ω` a
+flow extending `φ`. Assume
 
-**(D)** there is a continuous `v : ↥Ω → E` such that for every `p : ↥Ω` and every `t : ℝ` the
-curve `s ↦ e (ψ s p)` has derivative `v (ψ t p)` at `t`, and `v p ≠ 0` for every `p`.
+**(D)** there is a continuous `v : ↥Ω → E` such that for every `p : ↥Ω` the curve
+`s ↦ e (ψ s p)` has derivative `v p` at `0`, and `v p ≠ 0` for every `p`. (By the group law the
+curve then has derivative `v (ψ t p)` at every `t`.)
 
 Prove (Feng–Wang–Wu, Theorem C, where a hypothesis of this kind is implicit in the appeal to a
 Lipschitz vector field in the plane; Sánchez, Theorem 1, p. 1982, for cooperative `C¹` fields
@@ -813,19 +877,29 @@ on `ℝⁿ`, whose form is the first corollary of 5.3):
   ω-limit set of `x` is a single periodic orbit
   (`IsStronglyMonotoneWrt.exists_minimalPeriod_pos_orbit_eq_univ`). Moreover `Ω` is strongly
   ordered.
+- The same conclusions hold when only `closure (interior C)` is assumed complemented of
+  rank 2; in finite dimension `n` this is the hypothesis that the complementary cone
+  `closure Cᶜ` is `(n − 2)`-solid (1.3). Route: by 2.1 and 2.2 the semiflow is strongly monotone
+  and `x` is pseudo-ordered with respect to `closure (interior C)`, which is closed, conic,
+  symmetric and nonempty (1.1; `interior C` is nonempty because `x` is pseudo-ordered); apply
+  the first bullet to it. Strong order with respect to it is strong order with respect to `C`.
 
 Hypothesis (D) implies that `Ω` contains no equilibrium, since the orbit of an equilibrium has
 velocity `0`. Route. Let `H` be a closed subspace of codimension 2 with `H ∩ C ⊆ {0}`,
 `P = E ⧸ H`, a normed space of dimension 2, and `Θ = H.mkQL`.
 
 1. By 3.3, `Ω` is ordered and strongly ordered. It is compact, connected and invariant
-   (PoincareBendixson 1.1, 1.2), and internally chain transitive for `φ` (PoincareBendixson
-   2.2), hence, as the whole space `↥Ω`, for `ψ` (PoincareBendixson 2.3).
+   (PoincareBendixson 1.1, 1.2). The set `K'` is compact, Hausdorff and forward invariant, so
+   it carries exactly one uniform structure, and `Ω` is internally chain transitive for the
+   restriction of `φ` to `K'` (PoincareBendixson 2.2), hence, as the whole space `↥Ω` with its
+   unique uniform structure, for `ψ` (PoincareBendixson 2.3). No uniform structure on `X` is
+   assumed.
 2. For `p : ↥Ω` the difference quotients `(e (ψ h p) − e p) / h` lie in `C`, because `Ω` is
-   ordered and `C` is scalar-invariant; `C` is closed, so `v p ∈ C`, and `v p ≠ 0` gives
+   ordered and `C` is conic; `C` is closed, so `v p ∈ C`, and `v p ≠ 0` gives
    `Θ (v p) ≠ 0`. The map `j = Θ ∘ e ∘ Subtype.val : ↥Ω → P` is continuous, and injective because
-   `e` is injective and `Θ` vanishes on `C` only at `0`; as `↥Ω` is compact, `j` is a
-   topological embedding. The curve `s ↦ j (ψ s p)` has derivative `Θ (v (ψ t p))` at `t`, and
+   `e` is injective on `K' ⊇ Ω` and `Θ` vanishes on `C` only at `0`; as `↥Ω` is compact, `j` is
+   a topological embedding (`Continuous.isClosedEmbedding`). The curve `s ↦ j (ψ s p)` has
+   derivative `Θ (v (ψ t p))` at `t`, and
    `Θ ∘ v` is continuous and has no zero.
 3. By PoincareBendixson 8.1, the flow `ψ` on `↥Ω` with the injection `j` into the plane `P` and
    the velocity field `Θ ∘ v` has a transversal through the image of every point, so the
@@ -848,11 +922,11 @@ it; this is why step 3 uses PoincareBendixson 8.1, whose transversals are straig
 crossed by differentiable orbits, and why (D) is assumed.
 
 **Checks.**
-- (D) cannot be dropped together with the injectivity of `e`. Let `X` be the torus
+- The injectivity of `e` cannot be dropped, even when (D) holds. Let `X` be the torus
   `ℝ²/ℤ²` with an irrational linear flow, `E = ℝ²`, `C = E`, `H = ⊥`, and
   `e (θ₁, θ₂) = (cos 2πθ₁, sin 2πθ₁)`. The flow is strongly monotone, every point is
   pseudo-ordered, `Ω` is the torus, and `s ↦ e (ψ s p)` has a continuous nowhere vanishing
-  velocity, but `Ω` is not a periodic orbit. Here `e` is not injective.
+  velocity, so (D) holds, but `Ω` is not a periodic orbit.
 - `E` a plane and `C = E`, complemented of rank 2 by `H = ⊥`, `X ⊆ E` and `e` the inclusion:
   every semiflow is strongly monotone, a point is pseudo-ordered exactly when it is not an
   equilibrium, and the statement is the Poincaré–Bendixson theorem of PoincareBendixson 8.1
@@ -863,12 +937,13 @@ crossed by differentiable orbits, and why (D) is assumed.
 - The conclusion is about pseudo-ordered points only. For a point that is not pseudo-ordered,
   2.2 says that `Ω` is unordered and nothing more.
 
-*Needs:* 1.1, 1.3, 3.3; PoincareBendixson 1.1, 1.2, 1.3, 2.2, 2.3, 4.1, 6.3, 8.1; Mathlib
-`Submodule.mkQL`; Tau Ceti `Flow.minimalPeriod`.
+*Needs:* 1.1, 1.3, 2.1, 2.2, 3.3; PoincareBendixson 1.1, 1.2, 1.3, 2.2, 2.3, 4.1, 6.3, 8.1;
+Mathlib `Submodule.mkQL`, `Continuous.isClosedEmbedding`; Tau Ceti `Flow.minimalPeriod`.
 
 ### 5.2 The theorem for vector fields
 
-Let `E` be finite-dimensional, `C` closed and scalar-invariant with `IsComplementedOfRank C 2`,
+Let `E` be finite-dimensional of dimension `n`, `C` closed, conic and symmetric, with
+`IsComplementedOfRank C 2` or, more generally, with `closure Cᶜ` an `(n − 2)`-solid set (1.3),
 `S ⊆ E`, `F` locally Lipschitz on `S` with `IsStronglyMonotoneOn F C S`. Let `γ` be a forward
 solution with values in a compact set `K₀ ⊆ S`, pseudo-ordered (`γ s ≠ γ t` and `γ s ∼ γ t` for
 some `s, t ≥ 0`), and let `Ω = {y | MapClusterPt y atTop γ}`. Prove:
@@ -878,14 +953,14 @@ some `s, t ≥ 0`), and let `Ω = {y | MapClusterPt y atTop γ}`. Prove:
   (`IsStronglyMonotoneOn.exists_periodic_isIntegralCurve_range_eq`).
 - Moreover `Ω` is strongly ordered
   (`IsStronglyMonotoneOn.sub_mem_interior_of_mapClusterPt`). This statement uses of `C` only
-  that it is closed and closed under negation; it needs neither scalar invariance nor
-  complementedness.
+  that it is closed and symmetric; it needs neither conicity nor complementedness.
 
 Route. Let `φ` be the semiflow on `K = closure (γ '' Set.Ici 0)` of 4.1, with `X = ↥K` and
 `e = Subtype.val`, and `x = γ 0`; it is strongly monotone with injective time maps, `x` is
 pseudo-ordered, `ω(x)` corresponds to `Ω`, and the flow `ψ` on it is the restriction of the
 flow of the Lipschitz field `G`. Its orbits are complete solutions of `F`, so (D) holds with
-`v = F ∘ Subtype.val`, which is continuous on `Ω` and has no zero there. Apply 5.1; a periodic
+`v = F ∘ Subtype.val`, which is continuous on `Ω` and has no zero there. Apply 5.1, in its
+second form when only the complementary cone is assumed solid (4.1); a periodic
 point `p` with orbit `Ω` gives `η t = ψ t p` and `T = Flow.minimalPeriod ψ p`.
 
 **Checks.**
@@ -906,24 +981,22 @@ point `p` with orbit `Ω` gives `η t = ψ t p` and `T = Flow.minimalPeriod ψ p
 Prove:
 
 - *Sánchez's theorem.* (Sánchez, Theorem 1, p. 1982; `IsCooperativeOn.exists_periodic`.) Let `E`
-  have dimension `n ≥ 2`, let `C` be closed and scalar-invariant with `C = closure (interior C)`
-  whose complementary cone `closure Cᶜ` is `(n − 2)`-solid, and let `F` be continuously
-  differentiable and `C`-cooperative on `E` (4.2). Let `γ` be a forward solution whose ω-limit
-  set `Ω` is nonempty and compact and contains no zero of `F`, and suppose `F (γ τ) ∈ C` for
-  some `τ ≥ 0`. Then `Ω` is the range of a periodic complete solution of `F`. Route: `γ` is
-  bounded (PoincareBendixson 1.3), so it stays in a compact set; `C` is complemented of rank 2
-  (1.3); `F (γ τ) ≠ 0`, since otherwise `γ` is constant from time `τ` on and `Ω` is a zero of
-  `F`; so `γ` is pseudo-ordered and `F` is strongly monotone (4.2), and 5.2 applies. Sánchez
-  assumes `C` to be a cone of rank 2 that is 2-solid; neither is used, and
-  `C = closure (interior C)` is assumed here instead. His reduction to the plane
-  (Proposition 3, p. 1984) uses that the projection along a subspace `H` with
-  `H \ {0} ⊆ interior (closure Cᶜ)` is injective on ordered sets, that is `H ∩ C = {0}`; by the
-  Check of 1.3 this does not follow from the solidity of `C` and of its complementary cone, and
-  by 1.3 it does follow when `C` is the closure of its interior, as it is for the cones of his
-  examples: quadratic cones, `K ∪ −K` for a convex cone `K` with nonempty interior, and the
-  complementary cone of the latter.
+  have dimension `n ≥ 2`, let `C` be closed, conic and symmetric with complementary cone
+  `closure Cᶜ` an `(n − 2)`-solid set, and let `F` be continuously differentiable and
+  `C`-cooperative on `E` (4.2). Let `γ` be a forward solution whose ω-limit set `Ω` is nonempty
+  and compact and contains no zero of `F`, and suppose `F (γ τ) ∈ C` for some `τ ≥ 0`. Then `Ω`
+  is the range of a periodic complete solution of `F`. Route: `γ` is bounded (PoincareBendixson
+  1.3), so it stays in a compact set; `F (γ τ) ≠ 0`, since otherwise `γ` is constant from time
+  `τ` on and `Ω` is a zero of `F`; so `γ` is pseudo-ordered and `F` is strongly monotone (4.2),
+  and 5.2 applies in its form for a solid complementary cone. These are Sánchez's hypotheses
+  without two of them: he assumes also that `C` has rank 2 and is 2-solid, and neither is
+  used. His reduction to the plane (Proposition 3, p. 1984) projects along a subspace `H` with
+  `H \ {0} ⊆ interior (closure Cᶜ)` and uses that the projection is injective on the limit
+  set. Such an `H` meets `closure (interior C)` only at `0` (1.3), and need not meet `C` only
+  at `0` (the Check of 1.3); the limit set is ordered with respect to `closure (interior C)`,
+  which is why the projection is injective on it.
 - *Flows.* (`IsStronglyMonotoneWrt.omegaLimit_eq_orbit`.) Let `E` be finite-dimensional, `C`
-  closed and scalar-invariant with `IsComplementedOfRank C 2`, and `φ : Flow ℝ E` generated by
+  closed, conic and symmetric with `IsComplementedOfRank C 2`, and `φ : Flow ℝ E` generated by
   `F` (PoincareBendixson 8.2; so `F` is locally Lipschitz on `E`), with
   `IsStronglyMonotoneWrt φ.restrictNonneg id C`. If the forward orbit of `x` is bounded,
   `IsPseudoOrdered φ.restrictNonneg id C x`, and `ω(x)` contains no zero of `F`, then
@@ -964,8 +1037,8 @@ Prove:
 
 ## Scope and ownership
 
-This roadmap owns: conic and scalar-invariant sets (`IsConic`, `IsSMulInvariant`) and the rank
-of a set (`subspaceRank`), as general notions; solid and complemented sets and the associated
+This roadmap owns: conic sets (`IsConic`) and the rank of a set (`subspaceRank`), as general
+notions; solid and complemented sets and the associated
 quotient projection; monotone and strongly monotone semiflows with respect to a closed symmetric
 set; pseudo-ordered and unordered orbits; the theorems of Feng–Wang–Wu on the order structure
 of ω-limit sets (their Theorems A, B, D); strong monotonicity of vector fields with the
@@ -976,16 +1049,8 @@ for cones of rank 2.
 It takes from PoincareBendixson everything planar and all general topological dynamics, and
 repeats none of it.
 
-Adoptions. The predicate `IsConic ℝ s` unfolds to the hypothesis
-`∀ t : ℝ, 0 < t → ∀ ξ ∈ s, t • ξ ∈ s` that Tau Ceti states by hand in several places, which
-adopt the predicate and its API once it exists: the field `smul_mem` of
-`TauCeti.IsAdmissibleCone` (`TauCeti/Analysis/PDE/FullyNonlinear/AdmissiblePair.lean`); the
-hypotheses and conclusions on closed cones of frequencies in
-`TauCeti/Analysis/Normed/Module/OppositeCones.lean`, with its lemmas `forall_smul_mem_compl`
-and `forall_smul_mem_add`, which are the complement and sum statements of 1.1; and the conic
-neighbourhoods of the wave front set (`TauCeti/Analysis/Distribution/WaveFrontSet/Basic.lean`,
-`Distribution.smul_mem_waveFrontSet_iff`). Those files are owned by their roadmaps; the
-targets of 1.1 do not depend on them.
+The restatement with `IsConic ℝ` of the conicity hypotheses and lemmas that Tau Ceti states by
+hand is a target of 1.1, which lists them.
 
 Generality. The theorems of Layer 3 are stated for continuous semiflows on a Hausdorff space
 mapped continuously into a topological additive group, which contains the semiflows on subsets
@@ -993,10 +1058,8 @@ of Banach spaces of Feng–Wang–Wu, since their proofs use only the topology o
 and the closedness and symmetry of `C`. The theorem of 5.1 is stated for continuous semiflows on
 a subset of any real normed space under hypothesis (D), and 5.2 for locally Lipschitz vector
 fields in finite dimension, where (D) holds. This covers the locally Lipschitz fields on subsets
-of `ℝⁿ` of Feng–Wang–Wu, §6, and it covers Sánchez's theorem for cooperative `C¹` fields on `ℝⁿ`
-(5.3) for every `C` that is the closure of its interior; for a cone of rank 2 that is only
-assumed 2-solid with `(n − 2)`-solid complementary cone, and is not complemented, no statement
-is made.
+of `ℝⁿ` of Feng–Wang–Wu, §6, and Sánchez's theorem for cooperative `C¹` fields on `ℝⁿ` (5.3)
+under his hypotheses.
 
 Theorem C of Feng–Wang–Wu, for a continuous semiflow on a Banach space with no differentiability
 of the orbits in the limit set, is not a target. Their proof takes the ordered limit set, by the
@@ -1016,9 +1079,8 @@ depending continuously on the point.
 
 The parabolic and delay equations themselves, with the cones defined by a zero number or
 another integer-valued Lyapunov functional, the proof that their semiflows are strongly
-monotone with respect to those cones, and the verification of (D) on their limit sets, belong
-to a follow-on roadmap on semiflows with discrete Lyapunov functionals; none of them is
-constructed here, and 5.1 is stated so that that roadmap can apply it as it stands.
+monotone with respect to those cones, and the verification of (D) on their limit sets, are not
+in this roadmap; 5.1 is stated so that it applies to them as it stands.
 
 Not in this roadmap: the cones of sign variations (the sets of vectors with at most `k − 1`
 sign changes) and `k`-cooperative systems, with their theory of compound matrices and total
@@ -1039,8 +1101,8 @@ duality theory of conic sets.
   (`Mathlib.Dynamics.Flow`, `Mathlib.Dynamics.OmegaLimit`).
 - `IsIntegralCurve`, `IsIntegralCurveOn` (`Mathlib.Analysis.ODE.Basic`).
 - `LocallyLipschitzOn`, `LipschitzWith`, `LipschitzOnWith.extend_finite_dimension`.
-- `SubMulAction` (`Mathlib.GroupTheory.GroupAction.SubMulAction`),
-  `MulAction.IsInvariantBlock` (`Mathlib.GroupTheory.GroupAction.Blocks`), `ConvexCone`,
+- `MulAction.IsInvariantBlock` (`Mathlib.GroupTheory.GroupAction.Blocks`), `SubMulAction`
+  (`Mathlib.GroupTheory.GroupAction.SubMulAction`), `ConvexCone`,
   `ConvexCone.Salient` (`Mathlib.Geometry.Convex.Cone.Basic`), `PointedCone`, `Submodule`.
 - `Module.rank`, `Module.finrank`, `Submodule.finrank_mono`,
   `Submodule.finrank_sup_add_finrank_inf_eq`, `LinearMap.ker`, `IsCompl`, `Submodule.mkQL`,
@@ -1048,6 +1110,8 @@ duality theory of conic sets.
   `Submodule.IsCompl.isTopCompl_of_finiteDimensional_quotient`.
 - `convexHull_eq_union`; `geometric_hahn_banach_point_closed`.
 - `QuadraticForm`, `QuadraticMap.polar`, `QuadraticMap.map_smul`.
+- `Cardinal.lift`, `Cardinal.ciSup_add`, `LinearEquiv.lift_rank_eq`, `EuclideanSpace`,
+  `Continuous.isClosedEmbedding`.
 - `IsCompact.exists_isMinOn`, `IsCompact.elim_finite_subcover`, `MapClusterPt`,
   `Function.Periodic`, `fderiv`, `intervalIntegral`, `Set.Pairwise`, `Set.MapsTo`.
 
@@ -1076,7 +1140,7 @@ duality theory of conic sets.
 - 6.3: for a flow in the setting of PoincareBendixson Layer 5, a nonempty compact invariant
   internally chain transitive set without fixed points consists of periodic points, and is a
   single periodic orbit unless some periodic orbit in it has points of the set on both sides.
-- 8.1: a flow on a space `Y` with a continuous injection `j` into a plane whose orbits are
+- 8.1: a flow on a space `Y` with a topological embedding `j` into a plane whose orbits are
   differentiable through `j` with a continuous velocity field has a transversal through the
   image of every point where the velocity is not zero, so Layers 5 and 6 apply to it; the
   Poincaré–Bendixson theorem in that setting, used in a Check.

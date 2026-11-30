@@ -13,9 +13,10 @@ definitions they need; every definition has a real body. The README's remaining 
 lists, routes and Checks are not restated, and the forms below are suggestions, not an exhaustive
 checklist.
 
-There is no declaration "cone of rank `k`": the three notions it is made of are separate
-(`IsConic` and `IsSMulInvariant` of README 1.1, `subspaceRank` of README 1.2), and each theorem
-assumes the ones it uses. The phase space of a semiflow is a space `X` with a map `e : X → E`;
+There is no declaration "cone of rank `k`": the notions it is made of are separate (`IsConic`
+of README 1.1, symmetry as the hypothesis `∀ v ∈ C, -v ∈ C`, `subspaceRank` of README 1.2), and
+each theorem assumes the ones it uses. Invariance under all scalars is Mathlib's
+`MulAction.IsInvariantBlock`. The phase space of a semiflow is a space `X` with a map `e : X → E`;
 the relation `x ∼ y` of the README is `e x - e y ∈ C` and `x ≈ y` is `e x - e y ∈ interior C`;
 no notation is introduced. A semiflow is `Flow (AddSubmonoid.nonneg ℝ) X`.
 
@@ -40,31 +41,19 @@ variable (𝕜 : Type*) {M : Type*}
 def IsConic [Zero 𝕜] [LT 𝕜] [SMul 𝕜 M] (s : Set M) : Prop :=
   ∀ c : 𝕜, 0 < c → ∀ x ∈ s, c • x ∈ s
 
-/-- 1.1 A set invariant under multiplication by all scalars. -/
-def IsSMulInvariant [SMul 𝕜 M] (s : Set M) : Prop :=
-  ∀ c : 𝕜, ∀ x ∈ s, c • x ∈ s
-
 variable {𝕜}
 
-/-- 1.1 Scalar invariance is Mathlib's invariant-block predicate for the action of the
-scalars. -/
-theorem isSMulInvariant_iff_isInvariantBlock [SMul 𝕜 M] {s : Set M} :
-    IsSMulInvariant 𝕜 s ↔ MulAction.IsInvariantBlock 𝕜 s := sorry
-
-/-- 1.1 The scalar-invariant sets are the carriers of `SubMulAction`s. -/
-theorem isSMulInvariant_iff_exists_subMulAction [SMul 𝕜 M] {s : Set M} :
-    IsSMulInvariant 𝕜 s ↔ ∃ p : SubMulAction 𝕜 M, (p : Set M) = s := sorry
-
-/-- 1.1 A scalar-invariant set is conic. -/
-theorem IsSMulInvariant.isConic [Zero 𝕜] [LT 𝕜] [SMul 𝕜 M] {s : Set M}
-    (h : IsSMulInvariant 𝕜 s) : IsConic 𝕜 s := sorry
-
-/-- 1.1 Over a linearly ordered field, a set is scalar-invariant exactly when it is conic,
-closed under negation, and contains `0` if it is nonempty. -/
-theorem isSMulInvariant_iff_isConic [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+/-- 1.1 Over a linearly ordered field, a set is invariant under all scalars, in the sense of
+Mathlib's `MulAction.IsInvariantBlock`, exactly when it is conic, symmetric, and contains `0` if
+it is nonempty. -/
+theorem isInvariantBlock_iff_isConic [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     [AddCommGroup M] [Module 𝕜 M] {s : Set M} :
-    IsSMulInvariant 𝕜 s ↔
+    MulAction.IsInvariantBlock 𝕜 s ↔
       IsConic 𝕜 s ∧ (∀ x ∈ s, -x ∈ s) ∧ (s.Nonempty → (0 : M) ∈ s) := sorry
+
+/-- 1.1 The sets invariant under all scalars are the carriers of `SubMulAction`s. -/
+theorem isInvariantBlock_iff_exists_subMulAction [SMul 𝕜 M] {s : Set M} :
+    MulAction.IsInvariantBlock 𝕜 s ↔ ∃ p : SubMulAction 𝕜 M, (p : Set M) = s := sorry
 
 /-- 1.1 The carrier of a convex cone is conic. -/
 theorem _root_.ConvexCone.isConic [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid M] [Module 𝕜 M]
@@ -83,9 +72,10 @@ theorem IsConic.zero_mem [AddCommGroup M] [Module ℝ M] [TopologicalSpace M]
     [ContinuousSMul ℝ M] {s : Set M} (h : IsConic ℝ s) (hs : IsClosed s) (hne : s.Nonempty) :
     (0 : M) ∈ s := sorry
 
-/-- 1.1 The sublevel set `{x | Q x ≤ 0}` of a real quadratic form is scalar-invariant. -/
-theorem isSMulInvariant_setOf_quadraticForm_nonpos [AddCommGroup M] [Module ℝ M]
-    (Q : QuadraticForm ℝ M) : IsSMulInvariant ℝ {x | Q x ≤ 0} := sorry
+/-- 1.1 The sublevel set `{x | Q x ≤ 0}` of a real quadratic form is invariant under all
+scalars. -/
+theorem isInvariantBlock_setOf_quadraticForm_nonpos [AddCommGroup M] [Module ℝ M]
+    (Q : QuadraticForm ℝ M) : MulAction.IsInvariantBlock ℝ {x | Q x ≤ 0} := sorry
 
 end Conic
 
@@ -154,16 +144,28 @@ theorem isCompl_of_subset_of_forall_mem_eq_zero {V : Type*} [AddCommGroup V] [Mo
     (hdim : finrank ℝ W = finrank ℝ (V ⧸ H)) (hWC : (W : Set V) ⊆ C)
     (hHC : ∀ v ∈ H, v ∈ C → v = 0) : IsCompl W H := sorry
 
-/-- 1.3 A set that is the closure of its interior and whose complementary cone `closure Cᶜ` is
-`(n - k)`-solid is complemented of rank `k`. -/
-theorem isComplementedOfRank_of_closure_interior_eq [FiniteDimensional ℝ E]
-    {C : Set E} {k : ℕ} (hk : k ≤ finrank ℝ E) (hcl : closure (interior C) = C)
-    (hsolid : IsSolidOfRank (closure Cᶜ) (finrank ℝ E - k)) : IsComplementedOfRank C k := sorry
+/-- 1.3 In finite dimension the complementary cone `closure Cᶜ` is `(n - k)`-solid exactly when
+the closure of the interior of `C` is complemented of rank `k`. -/
+theorem isSolidOfRank_closure_compl_iff [FiniteDimensional ℝ E] {C : Set E} {k : ℕ}
+    (hk : k ≤ finrank ℝ E) :
+    IsSolidOfRank (closure Cᶜ) (finrank ℝ E - k) ↔
+      IsComplementedOfRank (closure (interior C)) k := sorry
 
-/-- 1.3 A scalar-invariant proper subset of a space of dimension `k + 1` is complemented of
+/-- 1.3 Complementedness is antitone in the set. -/
+theorem IsComplementedOfRank.mono {C D : Set E} {k : ℕ} (h : IsComplementedOfRank D k)
+    (hCD : C ⊆ D) : IsComplementedOfRank C k := sorry
+
+/-- 1.3 A set is complemented of rank `k` exactly when some continuous linear surjection onto a
+space of dimension `k` vanishes on it only at the origin. -/
+theorem isComplementedOfRank_iff_exists_continuousLinearMap {C : Set E} {k : ℕ} :
+    IsComplementedOfRank C k ↔
+      ∃ Θ : E →L[ℝ] EuclideanSpace ℝ (Fin k),
+        Function.Surjective Θ ∧ ∀ v ∈ C, Θ v = 0 → v = 0 := sorry
+
+/-- 1.3 A conic symmetric proper subset of a space of dimension `k + 1` is complemented of
 rank `k`. -/
-theorem IsSMulInvariant.isComplementedOfRank_of_ne_univ [FiniteDimensional ℝ E]
-    {C : Set E} {k : ℕ} (hC : IsSMulInvariant ℝ C) (hne : C ≠ univ)
+theorem IsConic.isComplementedOfRank_of_ne_univ [FiniteDimensional ℝ E]
+    {C : Set E} {k : ℕ} (hC : IsConic ℝ C) (hneg : ∀ v ∈ C, -v ∈ C) (hne : C ≠ univ)
     (hk : finrank ℝ E = k + 1) : IsComplementedOfRank C k := sorry
 
 /-- 1.3 In finite dimension, a continuous linear map that vanishes on a closed conic set only at
@@ -217,6 +219,16 @@ variable {φ : Flow (AddSubmonoid.nonneg ℝ) X} {e : X → G} {C : Set G}
 theorem IsStronglyMonotoneWrt.isMonotoneWrt (hφ : IsStronglyMonotoneWrt φ e C) :
     IsMonotoneWrt φ e C := sorry
 
+/-- 2.1 Strong monotonicity with respect to a closed set passes to the closure of its
+interior. -/
+theorem IsStronglyMonotoneWrt.closure_interior (hφ : IsStronglyMonotoneWrt φ e C)
+    (hC : IsClosed C) : IsStronglyMonotoneWrt φ e (closure (interior C)) := sorry
+
+/-- 2.2 A pseudo-ordered point of a strongly monotone semiflow is pseudo-ordered with respect to
+the closure of the interior. -/
+theorem IsPseudoOrdered.closure_interior [T2Space X] (hφ : IsStronglyMonotoneWrt φ e C) {x : X}
+    (hx : IsPseudoOrdered φ e C x) : IsPseudoOrdered φ e (closure (interior C)) x := sorry
+
 variable [T2Space X] [T2Space G] [IsTopologicalAddGroup G]
 
 /-- 2.2 (Feng–Wang–Wu, Theorem D.) The ω-limit set of a point that is not pseudo-ordered is
@@ -256,14 +268,14 @@ theorem IsStronglyMonotoneWrt.omegaLimit_trichotomy
       ∀ p ∉ B, omegaLimit atBot ψ {p} ⊆ B ∧ omegaLimit atTop ψ {p} ⊆ B ∧
         ∀ q ∈ omegaLimit atBot ψ {p}, ∀ t : ℝ, ψ t q = q := sorry
 
-/-- 3.3 (Feng–Wang–Wu, corollary of Theorem B.) The ω-limit set of a pseudo-ordered precompact
-orbit of a strongly monotone semiflow whose time maps are injective on it is ordered as soon as
-it contains no equilibrium. -/
+/-- 3.3 (Feng–Wang–Wu, corollary of Theorem B.) Under the hypotheses of Theorem B, the ω-limit
+set is ordered as soon as it contains no equilibrium. -/
 theorem IsStronglyMonotoneWrt.isOrderedWrt_omegaLimit
     (hφ : IsStronglyMonotoneWrt φ e C) (he : Continuous e) (hC : IsClosed C)
     (hneg : ∀ v ∈ C, -v ∈ C) (x : X) {K : Set X} (hK : IsCompact K) (hxK : ∀ t, φ t x ∈ K)
-    (hx : IsPseudoOrdered φ e C x) (hinj : ∀ t, InjOn (φ t) (omegaLimit atTop φ {x}))
-    (hne : ∀ p ∈ omegaLimit atTop φ {x}, ∃ t, φ t p ≠ p) :
+    (hx : IsPseudoOrdered φ e C x) (ψ : Flow ℝ (omegaLimit atTop φ {x}))
+    (hψ : ∀ (t : AddSubmonoid.nonneg ℝ) (p : omegaLimit atTop φ {x}), (ψ t p : X) = φ t p)
+    (hne : ∀ p, ∃ t, ψ t p ≠ p) :
     IsOrderedWrt C (e '' omegaLimit atTop φ {x}) := sorry
 
 end Semiflow
@@ -336,33 +348,39 @@ theorem exists_lipschitzWith_mkQL_conj [FiniteDimensional ℝ E] {C : Set E} (hC
 /-! ## Layer 5: the Poincaré–Bendixson theorem for cones of rank 2 -/
 
 /-- 5.1 **The Poincaré–Bendixson theorem for cones of rank 2**, for semiflows. Let `C` be closed,
-scalar-invariant and complemented of rank 2 in a real normed space, and let a semiflow on a
-uniform space `X` be strongly monotone with respect to `C` through a continuous injection
-`e : X → E`. Let `x` be pseudo-ordered with precompact forward orbit and `ψ` a flow on `ω(x)`
-extending the semiflow. If the orbits of `ψ` are differentiable through `e` with a continuous
-velocity `v` that has no zero, then `ω(x)` is a single periodic orbit of `ψ`. -/
+conic and symmetric in a real normed space, with the closure of its interior complemented of
+rank 2 (as it is when `C` is), and let a semiflow on a Hausdorff space `X` be strongly monotone
+with respect to `C` through a continuous map `e : X → E` that is injective on the closure of the
+forward orbit of `x`. Let `x` be pseudo-ordered with precompact forward orbit and `ψ` a flow on
+`ω(x)` extending the semiflow. If the orbits of `ψ` are differentiable through `e` with a
+continuous velocity `v` that has no zero, then `ω(x)` is a single periodic orbit of `ψ`, and it is
+strongly ordered. -/
 theorem IsStronglyMonotoneWrt.exists_minimalPeriod_pos_orbit_eq_univ {X : Type*}
-    [UniformSpace X] [T2Space X] {φ : Flow (AddSubmonoid.nonneg ℝ) X} {e : X → E} {C : Set E}
-    (hφ : IsStronglyMonotoneWrt φ e C) (he : Continuous e) (hinj : Function.Injective e)
-    (hC : IsClosed C) (hsmul : IsSMulInvariant ℝ C) (hcompl : IsComplementedOfRank C 2)
+    [TopologicalSpace X] [T2Space X] {φ : Flow (AddSubmonoid.nonneg ℝ) X} {e : X → E}
+    {C : Set E} (hφ : IsStronglyMonotoneWrt φ e C) (he : Continuous e) (hC : IsClosed C)
+    (hcone : IsConic ℝ C) (hneg : ∀ v ∈ C, -v ∈ C)
+    (hcompl : IsComplementedOfRank (closure (interior C)) 2)
     (x : X) {K : Set X} (hK : IsCompact K) (hxK : ∀ t, φ t x ∈ K)
+    (hinj : InjOn e (closure (range fun t ↦ φ t x)))
     (hx : IsPseudoOrdered φ e C x) (ψ : Flow ℝ (omegaLimit atTop φ {x}))
     (hψ : ∀ (t : AddSubmonoid.nonneg ℝ) (p : omegaLimit atTop φ {x}), (ψ t p : X) = φ t p)
     (v : omegaLimit atTop φ {x} → E) (hv : Continuous v)
-    (hderiv : ∀ (p : omegaLimit atTop φ {x}) (t : ℝ),
-      HasDerivAt (fun s ↦ e (ψ s p : X)) (v (ψ t p)) t)
+    (hderiv : ∀ p : omegaLimit atTop φ {x}, HasDerivAt (fun s ↦ e (ψ s p : X)) (v p) 0)
     (hv0 : ∀ p, v p ≠ 0) :
-    ∃ p : omegaLimit atTop φ {x}, 0 < ψ.minimalPeriod p ∧ ψ.orbit p = univ := sorry
+    (∃ p : omegaLimit atTop φ {x}, 0 < ψ.minimalPeriod p ∧ ψ.orbit p = univ) ∧
+      (omegaLimit atTop φ {x}).Pairwise fun p q ↦ e p - e q ∈ interior C := sorry
 
 /-- 5.2 **The Poincaré–Bendixson theorem for cones of rank 2**, for vector fields. Let `C` be
-closed, scalar-invariant and complemented of rank 2 in a finite-dimensional space and `F` a
+closed, conic and symmetric in a finite-dimensional space, with the closure of its interior
+complemented of rank 2 (as it is when `C` is, or when `closure Cᶜ` is `(n - 2)`-solid), and `F` a
 vector field, locally Lipschitz on `S`, that is strongly monotone on `S` with respect to `C`. If
 a solution on `[0, ∞)` stays in a compact subset of `S`, is pseudo-ordered, and has no zero of `F`
 in its ω-limit set, then that ω-limit set is the range of a periodic solution defined on all of
 `ℝ`. -/
 theorem IsStronglyMonotoneOn.exists_periodic_isIntegralCurve_range_eq [FiniteDimensional ℝ E]
     {C S K : Set E} {F : E → E} (hmono : IsStronglyMonotoneOn F C S) (hC : IsClosed C)
-    (hsmul : IsSMulInvariant ℝ C) (hcompl : IsComplementedOfRank C 2)
+    (hcone : IsConic ℝ C) (hneg : ∀ v ∈ C, -v ∈ C)
+    (hcompl : IsComplementedOfRank (closure (interior C)) 2)
     (hF : LocallyLipschitzOn S F) (hK : IsCompact K) (hKS : K ⊆ S) {γ : ℝ → E}
     (hγ : IsIntegralCurveOn γ (fun _ ↦ F) (Ici 0)) (hγK : MapsTo γ (Ici 0) K)
     (hpo : ∃ s t, 0 ≤ s ∧ 0 ≤ t ∧ γ s ≠ γ t ∧ γ s - γ t ∈ C)
@@ -379,13 +397,13 @@ theorem IsStronglyMonotoneOn.sub_mem_interior_of_mapClusterPt [FiniteDimensional
     (h0 : ∀ y, MapClusterPt y atTop γ → F y ≠ 0) :
     {y | MapClusterPt y atTop γ}.Pairwise fun p q ↦ p - q ∈ interior C := sorry
 
-/-- 5.3 **Sánchez's theorem.** Let `C` be closed and scalar-invariant, the closure of its
-interior, with `(n - 2)`-solid complementary cone, and let `F` be a `C`-cooperative `C¹` field.
+/-- 5.3 **Sánchez's theorem.** Let `C` be closed, conic and symmetric with `(n - 2)`-solid
+complementary cone, and let `F` be a `C`-cooperative `C¹` field.
 If a solution on `[0, ∞)` has a nonempty compact ω-limit set without zeros of `F` and its
 velocity lies in `C` at some time, then that ω-limit set is the range of a periodic solution. -/
 theorem IsCooperativeOn.exists_periodic [FiniteDimensional ℝ E] {C : Set E} {F : E → E}
-    (hcoop : IsCooperativeOn F C univ) (hC : IsClosed C) (hsmul : IsSMulInvariant ℝ C)
-    (hcl : closure (interior C) = C) (h2 : 2 ≤ finrank ℝ E)
+    (hcoop : IsCooperativeOn F C univ) (hC : IsClosed C) (hcone : IsConic ℝ C)
+    (hneg : ∀ v ∈ C, -v ∈ C) (h2 : 2 ≤ finrank ℝ E)
     (hsolid : IsSolidOfRank (closure Cᶜ) (finrank ℝ E - 2)) (hF : ContDiff ℝ 1 F) {γ : ℝ → E}
     (hγ : IsIntegralCurveOn γ (fun _ ↦ F) (Ici 0))
     (hne : {y | MapClusterPt y atTop γ}.Nonempty)
@@ -395,11 +413,12 @@ theorem IsCooperativeOn.exists_periodic [FiniteDimensional ℝ E] {C : Set E} {F
       range η = {y | MapClusterPt y atTop γ} := sorry
 
 /-- 5.3 The flow form: for a flow generated by a locally Lipschitz field and strongly monotone
-with respect to a closed scalar-invariant set complemented of rank 2, the ω-limit set of a
+with respect to a closed conic symmetric set complemented of rank 2, the ω-limit set of a
 bounded pseudo-ordered orbit without zeros of the field is a periodic orbit. -/
 theorem IsStronglyMonotoneWrt.omegaLimit_eq_orbit [FiniteDimensional ℝ E] {C : Set E}
     (φ : Flow ℝ E) (hmono : IsStronglyMonotoneWrt φ.restrictNonneg id C) (hC : IsClosed C)
-    (hsmul : IsSMulInvariant ℝ C) (hcompl : IsComplementedOfRank C 2) (F : E → E)
+    (hcone : IsConic ℝ C) (hneg : ∀ v ∈ C, -v ∈ C) (hcompl : IsComplementedOfRank C 2)
+    (F : E → E)
     (hF : LocallyLipschitz F) (hφ : ∀ x, IsIntegralCurve (fun t ↦ φ t x) (fun _ ↦ F)) (x : E)
     (hx : Bornology.IsBounded (φ.forwardOrbit x))
     (hpo : IsPseudoOrdered φ.restrictNonneg id C x)
