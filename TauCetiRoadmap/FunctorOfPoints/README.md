@@ -11,83 +11,30 @@ identifies it with the corresponding Mathlib or Tau Ceti notion. The front door 
 citable equivalence: schemes over `Spec R` are the locally representable Zariski sheaves on
 `(CommAlgCat R)ᵒᵖ`.
 
-## Scope and ownership
+**Place in Tau Ceti.** The roadmap builds on Mathlib's schemes and Tau Ceti's fppf affine site
+and points sheaf, which are the carriers it compares to; on Tau Ceti's quasi-coherent sheaves,
+which are compared with modules over a functor; and on SchemeAndStackFoundations, whose
+scheme-level formal smoothness and fpqc descent Layers 3 and 6 restate in points form. It feeds
+SemiringSchemes, which identifies its category of ring schemes with the absolute front door of
+Layer 2, and FlagVarieties and SchubertGeometry, which use the Grassmannian and projective-space
+functors of Layer 5.
 
-**This roadmap owns** the affine-test-object interface to scheme theory:
+**The layers.** Layer 0 builds the Zariski and fpqc topologies on affine test objects and the
+points functor; Layer 1 the open and closed subfunctors and their dictionary with immersions;
+Layer 2 the equivalence between schemes and locally representable Zariski sheaves; Layer 3
+tangent spaces and infinitesimal lifting; Layer 4 the valuative criteria in points form;
+Layer 5 affine space, Grassmannians, projective space and Weil restriction; Layer 6 modules over
+a functor, their comparison with quasi-coherent sheaves, fpqc descent and affine morphisms.
 
-- the Zariski and fpqc topologies on `(CommAlgCat R)ᵒᵖ`, induced along Mathlib's `algSpec`,
-  with their standard covering families (Layer 0); the fppf topology there is Tau Ceti's
-  `TauCeti.CommAlgCat.fppfTopology` and is consumed;
-- the type-valued points functor of a scheme over `Spec R` on `(CommAlgCat R)ᵒᵖ`, its
-  full faithfulness, and its comparison with Tau Ceti's fppf `pointsSheaf` (Layer 0);
-- open and closed subfunctors `D(I)`, `V(I)` and their dictionary with Mathlib's open
-  subschemes, open immersions, ideal sheaves and closed immersions (Layer 1);
-- the predicate *locally representable* and the equivalence of categories between schemes
-  over `Spec R` and locally representable Zariski sheaves, with its absolute case
-  `R = ULift.{u} ℤ` (Layer 2);
-- the tangent space `T_x F` of a functor via `A[ε]`, the tangent-bundle functor and its
-  representing scheme, and the points form of formal smoothness, unramifiedness and
-  étaleness (Layer 3);
-- the points form of Mathlib's valuative criteria, and the discrete-valuation-ring
-  refinement for morphisms of finite type over a locally Noetherian base (Layer 4);
-- affine space, projective space and Grassmannians as functors on `(CommAlgCat R)ᵒᵖ`, with
-  their Zariski-sheaf property, chart subfunctors and comparison with their representing
-  schemes; the Weil restriction functor of a presheaf along a finite locally free algebra and
-  its action on open and closed subfunctors (Layer 5);
-- modules over a functor (compatible families of `A`-modules indexed by points), their
-  comparison with quasi-coherent sheaves, their fpqc invariance in presheaf form, and the
-  equivalence between quasi-coherent algebras over a functor and affine morphisms to it
-  (Layer 6).
+## How to read the build
 
-**Owned elsewhere and consumed here.** Each object below has one owner; this roadmap states
-comparisons to it and never a second carrier.
-
-- *Schemes, morphism classes, open and closed immersions, ideal sheaves, the big Zariski,
-  étale, fppf and fpqc topologies on `Scheme`, `LocalRepresentability.isRepresentable`,
-  valuative criteria, sheaves of modules, `tildeEquiv`, `comonadicExtendScalars`, descent
-  data and `Pseudofunctor.IsStack`, the Grassmannian functor `Module.Grassmannian.functor`*:
-  Mathlib (supplier contracts below).
-- *Quasi-coherent sheaves `QuasicoherentSheaf X`, the pseudofunctor `Descent.qcohPseudofunctor`
-  and the module pseudofunctor, affine and
-  fpqc effective descent of affine morphisms, first-order thickenings, the Grassmannian scheme `Module.Grassmannian.scheme`,
-  the affine Weil restriction `TauCeti.Algebra.WeilRestriction`, the closed Weil restriction
-  `IdealSheafData.weilRestriction`, relative spectra and symmetric algebras, sheaves of
-  differentials, the fppf affine site and `pointsSheaf`, the Hopf-algebra points functors*:
-  Tau Ceti (supplier contracts below).
-- *fpqc descent of quasi-coherent modules on schemes as a stack (`qcoh_fpqc_descent`),
-  `smooth_iff_formallySmooth`, `etale_iff_formallyEtale`, the torsor of infinitesimal lifts,
-  algebraic spaces and stacks, the big-site sheaves `𝔾_a`, `𝔾_m`, `μ_n`, deformation
-  functors and Schlessinger's theorem, Hilbert and Quot schemes and the relative Grassmannian
-  over a Noetherian base*: [SchemeAndStackFoundations](../SchemeAndStackFoundations/README.md)
-  §§1.1, 1.3–1.22, 2.9, 4.1–4.6, 4.14.
-- *Projective bundles `P(E)` with the quotient convention, `rankOneGrassmannComparison`,
-  coherent Grassmannians and Plücker embeddings, relative Hom and Weil restriction over a
-  general base*:
-  [AlgebraicModuliForArithmeticGeometry](../AlgebraicModuliForArithmeticGeometry/README.md)
-  §§1.1, 1.3, 3.4.
-- *The relative Grassmannian of a finite locally free module and Weil restriction along finite
-  locally free sources*: [ModularCurves](../ModularCurves/README.md) §§0F–0G.
-- *Locally free sheaves, rank, determinant*:
-  [AlgebraicVectorBundles](../AlgebraicVectorBundles/README.md) Layers L0A–L1B.
-
-**Cross-references, not dependencies.**
-[ReductiveGroups](../ReductiveGroups/README.md) keeps three synchronized models of an affine
-group (Hopf algebras, group objects over `Spec k`, the functor of points) and owns the Lie
-algebra of an affine group scheme (its Layer 2) and the comodule description of
-representations (its Layer 1). This roadmap's Layer 3 supplies the tangent space of an
-arbitrary functor and arbitrary scheme; the identification of `T_e G` with the counit-derivation
-Lie algebra stays in ReductiveGroups Layer 2. Nothing here depends on ReductiveGroups, and
-ReductiveGroups needs nothing from here. Where both mention `𝔾_a`, `𝔾_m`, `μ_p` the checks
-must agree.
-
-**Outside this roadmap.** Algebraic spaces, stacks and their quasi-coherent modules
-(SchemeAndStackFoundations Layer 1); formal schemes and formal moduli; derived and spectral
-functors of points; representability theorems of Artin type; representability of Hilbert and
-Quot functors (SchemeAndStackFoundations §4.14). Derived quasi-coherent complexes on
-space-valued or animated prestacks are QuasicoherentSheavesOnPrestacks (Scope and ownership);
-the ordinary module families of Layer 6 are distinct from them. The generic theory of open
-subfunctors and schemes over a site with a class of basic open immersions (Toën–Vaquié) is
-owned by SemiringSchemes §4.1; this roadmap states the commutative-ring case only.
+Layer 0 (sites and points) precedes everything. Layer 1 (subfunctors) precedes Layer 2 (the
+front door). Layers 3 and 4 depend on Layers 0–2 and are independent of each other.
+Layer 5 depends on Layers 0–2 and, for §5.3's properness statement, on §4.1; its tangent-space
+check uses §3.1. Layer 6 depends on Layers 0–2, on §3.1b for §6.6, and on §5.3 for §6.5. Within
+each layer the numbered sections are in build order. Difficulty is marked
+**[easy]** (a few hundred lines, direct from the supplier API), **[medium]** (requires a
+gluing or descent argument), **[hard]** (a multi-file development).
 
 ## Conventions
 
@@ -136,81 +83,6 @@ Presheaf notation is on the affine site `Aff_R := (CommAlgCat R)ᵒᵖ`: a
 `TauCeti.FunctorOfPoints` for predicates on presheaves, and in the namespace of the compared
 Mathlib object for comparison theorems (for example `AlgebraicGeometry.IsOpenImmersion.…`).
 Files go under `TauCeti/AlgebraicGeometry/FunctorOfPoints/`.
-
-## Exact supplier contracts
-
-### From Mathlib
-
-- `algSpec`, `yoneda`, `GrothendieckTopology`, `Functor.inducedTopology`, `Sheaf`,
-  `Subfunctor`, `Functor.IsRepresentable`, `Functor.relativelyRepresentable` and
-  `MorphismProperty.presheaf`: the affine site, its induced topologies, subfunctors and
-  representability (Layers 0–2).
-- `Scheme.zariskiTopology`, `Scheme.fppfTopology`, `Scheme.fpqcTopology`,
-  `Functor.sheafPushforwardContinuous` and `Scheme.affineOpens`: the topologies on schemes and
-  restriction to affine test objects (Layer 0).
-- `IsOpenImmersion`, `IsOpenImmersion.presheaf`, `IsClosedImmersion`, `Scheme.IdealSheafData`
-  and `Scheme.LocalRepresentability.isRepresentable`: the immersion dictionary and the front
-  door (Layers 1–2).
-- `AffineSpace.homOverEquiv` and `specULiftZIsTerminal`: affine-space points and the absolute
-  base (§§0.2, 2.4, 5.1).
-- `DualNumber`, `TrivSqZeroExt`, `Derivation`, `KaehlerDifferential`, `Algebra.FormallySmooth`,
-  `Algebra.FormallyUnramified`, `Algebra.FormallyEtale` and the scheme-level
-  `FormallyUnramified`: Layer 3.
-- `ValuativeCriterion`, `ValuativeCommSq`, `universallyClosed_eq_universallySpecializing` and
-  `Scheme.Hom.isLocallyConstructible_image`: Layer 4.
-- `Module.Grassmannian.functor`, `Proj` and `MvPolynomial`: Layer 5.
-- `ModuleCat.extendScalars`, `CommRingCat.moduleCatExtendScalarsPseudofunctor`,
-  `comonadicExtendScalars`, `DescentDataAsCoalgebra.coalgebraEquivalence`,
-  `Pseudofunctor.IsStack`, `SheafOfModules.IsLocallyFree` and `tildeEquiv`: Layer 6.
-
-### From Tau Ceti
-
-- `TauCeti.CommAlgCat.fppfTopology`, `pointsSheaf` and `pointsSheaf_obj`
-  (`TauCeti/Algebra/Category/CommAlgCat/Fppf.lean`): the fppf affine site and the points sheaf
-  of a scheme, valued in `Type (u + 1)`; its underlying presheaf is the restriction of the
-  Yoneda presheaf of the scheme followed by `uliftFunctor` (§§0.1–0.2).
-- `algSpecHomEquivAlgHom` (`AlgebraicGeometry/Scheme/SpecOver.lean`) and
-  `HopfAlgebra.pointsPresheaf`: affine and Hopf-algebra points (§0.2).
-- `Module.Grassmannian.scheme`, `Module.Grassmannian.isProper_toSpec` and
-  `exists_map_eq_of_isLocalized_span`: the Grassmannian scheme, its properness and the gluing of
-  Grassmannian points (§§5.2–5.3).
-- `TauCeti.Algebra.WeilRestriction` and `Scheme.IdealSheafData.weilRestriction`: affine and
-  closed Weil restriction (§5.4).
-- `QuasicoherentSheaf`, `Descent.qcohPseudofunctor` and the affine identification
-  (`AlgebraicGeometry/Modules/Quasicoherent/{Basic,Affine}.lean`), module gluing
-  (`Modules/Gluing.lean`), `LineBundleClass`, relative spectra (`AlgebraicGeometry/RelativeSpec/`,
-  including `SymmetricAlgebra/`), sheaves of differentials (`Modules/Differentials/`), first-order
-  thickenings (`Morphisms/Thickening.lean`), `ValuativeCommSq.hasLift_of_specMap_comp`,
-  `SchemePresheaf` and affine descent (`AlgebraicGeometry/Descent/Affine.lean`): the later
-  comparisons of Layers 2–6.
-
-### From TauCetiRoadmap.SchemeAndStackFoundations
-
-- §4.1: the formal smoothness and formal étaleness of scheme morphisms, with
-  `smooth_iff_formallySmooth` and `etale_iff_formallyEtale` (§3.2). They are not prerequisites
-  to Layers 0–2.
-- §1.1: `qcoh_fpqc_descent`, the single proof of scheme-level fpqc descent of quasi-coherent
-  modules; §6.4 transports it rather than giving a second independent proof.
-- §2.9: the big-site module construction and `bigSheaf_fullyFaithful` (§6.3).
-
-### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
-
-- §1.1: projective bundles in the quotient convention, `projectiveBundle`,
-  `rankOneGrassmannComparison` and `𝒪(1)` (§§5.3, 6.5).
-
-### From TauCetiRoadmap.AlgebraicVectorBundles
-
-- Layers L0A–L1B: locally free sheaves and rank (§6.5).
-
-## How to read the build
-
-Layer 0 (sites and points) precedes everything. Layer 1 (subfunctors) precedes Layer 2 (the
-front door). Layers 3 and 4 depend on Layers 0–2 and are independent of each other.
-Layer 5 depends on Layers 0–2 and, for §5.3's properness statement, on §4.1; its tangent-space
-check uses §3.1. Layer 6 depends on Layers 0–2, on §3.1b for §6.6, and on §5.3 for §6.5. Within
-each layer the numbered sections are in build order. Difficulty is marked
-**[easy]** (a few hundred lines, direct from the supplier API), **[medium]** (requires a
-gluing or descent argument), **[hard]** (a multi-file development).
 
 ## Layer 0: affine test sites and the points functor
 
@@ -926,6 +798,149 @@ morphisms whose algebra is a quotient of `𝒪`; record this case.
 
 SemiringSchemes (the ring case of its §4.1 and §5.3), and FlagVarieties and
 SchubertGeometry (Grassmannian and flag functors).
+
+## Scope and ownership
+
+**This roadmap owns** the affine-test-object interface to scheme theory:
+
+- the Zariski and fpqc topologies on `(CommAlgCat R)ᵒᵖ`, induced along Mathlib's `algSpec`,
+  with their standard covering families (Layer 0); the fppf topology there is Tau Ceti's
+  `TauCeti.CommAlgCat.fppfTopology` and is consumed;
+- the type-valued points functor of a scheme over `Spec R` on `(CommAlgCat R)ᵒᵖ`, its
+  full faithfulness, and its comparison with Tau Ceti's fppf `pointsSheaf` (Layer 0);
+- open and closed subfunctors `D(I)`, `V(I)` and their dictionary with Mathlib's open
+  subschemes, open immersions, ideal sheaves and closed immersions (Layer 1);
+- the predicate *locally representable* and the equivalence of categories between schemes
+  over `Spec R` and locally representable Zariski sheaves, with its absolute case
+  `R = ULift.{u} ℤ` (Layer 2);
+- the tangent space `T_x F` of a functor via `A[ε]`, the tangent-bundle functor and its
+  representing scheme, and the points form of formal smoothness, unramifiedness and
+  étaleness (Layer 3);
+- the points form of Mathlib's valuative criteria, and the discrete-valuation-ring
+  refinement for morphisms of finite type over a locally Noetherian base (Layer 4);
+- affine space, projective space and Grassmannians as functors on `(CommAlgCat R)ᵒᵖ`, with
+  their Zariski-sheaf property, chart subfunctors and comparison with their representing
+  schemes; the Weil restriction functor of a presheaf along a finite locally free algebra and
+  its action on open and closed subfunctors (Layer 5);
+- modules over a functor (compatible families of `A`-modules indexed by points), their
+  comparison with quasi-coherent sheaves, their fpqc invariance in presheaf form, and the
+  equivalence between quasi-coherent algebras over a functor and affine morphisms to it
+  (Layer 6).
+
+**Owned elsewhere and consumed here.** Each object below has one owner; this roadmap states
+comparisons to it and never a second carrier.
+
+- *Schemes, morphism classes, open and closed immersions, ideal sheaves, the big Zariski,
+  étale, fppf and fpqc topologies on `Scheme`, `LocalRepresentability.isRepresentable`,
+  valuative criteria, sheaves of modules, `tildeEquiv`, `comonadicExtendScalars`, descent
+  data and `Pseudofunctor.IsStack`, the Grassmannian functor `Module.Grassmannian.functor`*:
+  Mathlib (supplier contracts below).
+- *Quasi-coherent sheaves `QuasicoherentSheaf X`, the pseudofunctor `Descent.qcohPseudofunctor`
+  and the module pseudofunctor, affine and
+  fpqc effective descent of affine morphisms, first-order thickenings, the Grassmannian scheme `Module.Grassmannian.scheme`,
+  the affine Weil restriction `TauCeti.Algebra.WeilRestriction`, the closed Weil restriction
+  `IdealSheafData.weilRestriction`, relative spectra and symmetric algebras, sheaves of
+  differentials, the fppf affine site and `pointsSheaf`, the Hopf-algebra points functors*:
+  Tau Ceti (supplier contracts below).
+- *fpqc descent of quasi-coherent modules on schemes as a stack (`qcoh_fpqc_descent`),
+  `smooth_iff_formallySmooth`, `etale_iff_formallyEtale`, the torsor of infinitesimal lifts,
+  algebraic spaces and stacks, the big-site sheaves `𝔾_a`, `𝔾_m`, `μ_n`, deformation
+  functors and Schlessinger's theorem, Hilbert and Quot schemes and the relative Grassmannian
+  over a Noetherian base*: [SchemeAndStackFoundations](../SchemeAndStackFoundations/README.md)
+  §§1.1, 1.3–1.22, 2.9, 4.1–4.6, 4.14.
+- *Projective bundles `P(E)` with the quotient convention, `rankOneGrassmannComparison`,
+  coherent Grassmannians and Plücker embeddings, relative Hom and Weil restriction over a
+  general base*:
+  [AlgebraicModuliForArithmeticGeometry](../AlgebraicModuliForArithmeticGeometry/README.md)
+  §§1.1, 1.3, 3.4.
+- *The relative Grassmannian of a finite locally free module and Weil restriction along finite
+  locally free sources*: [ModularCurves](../ModularCurves/README.md) §§0F–0G.
+- *Locally free sheaves, rank, determinant*:
+  [AlgebraicVectorBundles](../AlgebraicVectorBundles/README.md) Layers L0A–L1B.
+
+**Cross-references, not dependencies.**
+[ReductiveGroups](../ReductiveGroups/README.md) keeps three synchronized models of an affine
+group (Hopf algebras, group objects over `Spec k`, the functor of points) and owns the Lie
+algebra of an affine group scheme (its Layer 2) and the comodule description of
+representations (its Layer 1). This roadmap's Layer 3 supplies the tangent space of an
+arbitrary functor and arbitrary scheme; the identification of `T_e G` with the counit-derivation
+Lie algebra stays in ReductiveGroups Layer 2. Nothing here depends on ReductiveGroups, and
+ReductiveGroups needs nothing from here. Where both mention `𝔾_a`, `𝔾_m`, `μ_p` the checks
+must agree.
+
+**Outside this roadmap.** Algebraic spaces, stacks and their quasi-coherent modules
+(SchemeAndStackFoundations Layer 1); formal schemes and formal moduli; derived and spectral
+functors of points; representability theorems of Artin type; representability of Hilbert and
+Quot functors (SchemeAndStackFoundations §4.14). Derived quasi-coherent complexes on
+space-valued or animated prestacks are QuasicoherentSheavesOnPrestacks (Scope and ownership);
+the ordinary module families of Layer 6 are distinct from them. The generic theory of open
+subfunctors and schemes over a site with a class of basic open immersions (Toën–Vaquié) is
+owned by SemiringSchemes §4.1; this roadmap states the commutative-ring case only.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- `algSpec`, `yoneda`, `GrothendieckTopology`, `Functor.inducedTopology`, `Sheaf`,
+  `Subfunctor`, `Functor.IsRepresentable`, `Functor.relativelyRepresentable` and
+  `MorphismProperty.presheaf`: the affine site, its induced topologies, subfunctors and
+  representability (Layers 0–2).
+- `Scheme.zariskiTopology`, `Scheme.fppfTopology`, `Scheme.fpqcTopology`,
+  `Functor.sheafPushforwardContinuous` and `Scheme.affineOpens`: the topologies on schemes and
+  restriction to affine test objects (Layer 0).
+- `IsOpenImmersion`, `IsOpenImmersion.presheaf`, `IsClosedImmersion`, `Scheme.IdealSheafData`
+  and `Scheme.LocalRepresentability.isRepresentable`: the immersion dictionary and the front
+  door (Layers 1–2).
+- `AffineSpace.homOverEquiv` and `specULiftZIsTerminal`: affine-space points and the absolute
+  base (§§0.2, 2.4, 5.1).
+- `DualNumber`, `TrivSqZeroExt`, `Derivation`, `KaehlerDifferential`, `Algebra.FormallySmooth`,
+  `Algebra.FormallyUnramified`, `Algebra.FormallyEtale` and the scheme-level
+  `FormallyUnramified`: Layer 3.
+- `ValuativeCriterion`, `ValuativeCommSq`, `universallyClosed_eq_universallySpecializing` and
+  `Scheme.Hom.isLocallyConstructible_image`: Layer 4.
+- `Module.Grassmannian.functor`, `Proj` and `MvPolynomial`: Layer 5.
+- `ModuleCat.extendScalars`, `CommRingCat.moduleCatExtendScalarsPseudofunctor`,
+  `comonadicExtendScalars`, `DescentDataAsCoalgebra.coalgebraEquivalence`,
+  `Pseudofunctor.IsStack`, `SheafOfModules.IsLocallyFree` and `tildeEquiv`: Layer 6.
+
+### From Tau Ceti
+
+- `TauCeti.CommAlgCat.fppfTopology`, `pointsSheaf` and `pointsSheaf_obj`
+  (`TauCeti/Algebra/Category/CommAlgCat/Fppf.lean`): the fppf affine site and the points sheaf
+  of a scheme, valued in `Type (u + 1)`; its underlying presheaf is the restriction of the
+  Yoneda presheaf of the scheme followed by `uliftFunctor` (§§0.1–0.2).
+- `algSpecHomEquivAlgHom` (`AlgebraicGeometry/Scheme/SpecOver.lean`) and
+  `HopfAlgebra.pointsPresheaf`: affine and Hopf-algebra points (§0.2).
+- `Module.Grassmannian.scheme`, `Module.Grassmannian.isProper_toSpec` and
+  `exists_map_eq_of_isLocalized_span`: the Grassmannian scheme, its properness and the gluing of
+  Grassmannian points (§§5.2–5.3).
+- `TauCeti.Algebra.WeilRestriction` and `Scheme.IdealSheafData.weilRestriction`: affine and
+  closed Weil restriction (§5.4).
+- `QuasicoherentSheaf`, `Descent.qcohPseudofunctor` and the affine identification
+  (`AlgebraicGeometry/Modules/Quasicoherent/{Basic,Affine}.lean`), module gluing
+  (`Modules/Gluing.lean`), `LineBundleClass`, relative spectra (`AlgebraicGeometry/RelativeSpec/`,
+  including `SymmetricAlgebra/`), sheaves of differentials (`Modules/Differentials/`), first-order
+  thickenings (`Morphisms/Thickening.lean`), `ValuativeCommSq.hasLift_of_specMap_comp`,
+  `SchemePresheaf` and affine descent (`AlgebraicGeometry/Descent/Affine.lean`): the later
+  comparisons of Layers 2–6.
+
+### From TauCetiRoadmap.SchemeAndStackFoundations
+
+- §4.1: the formal smoothness and formal étaleness of scheme morphisms, with
+  `smooth_iff_formallySmooth` and `etale_iff_formallyEtale` (§3.2). They are not prerequisites
+  to Layers 0–2.
+- §1.1: `qcoh_fpqc_descent`, the single proof of scheme-level fpqc descent of quasi-coherent
+  modules; §6.4 transports it rather than giving a second independent proof.
+- §2.9: the big-site module construction and `bigSheaf_fullyFaithful` (§6.3).
+
+### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
+
+- §1.1: projective bundles in the quotient convention, `projectiveBundle`,
+  `rankOneGrassmannComparison` and `𝒪(1)` (§§5.3, 6.5).
+
+### From TauCetiRoadmap.AlgebraicVectorBundles
+
+- Layers L0A–L1B: locally free sheaves and rank (§6.5).
 
 ## References
 
