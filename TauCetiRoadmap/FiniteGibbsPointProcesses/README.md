@@ -257,7 +257,7 @@ of the PointProcesses roadmap (Scope and ownership).
   `f({x₁, …, xₙ}) = f(∅) ∏ᵢ papangelou f {x₁, …, x_{i−1}} xᵢ`. The case of interest is an
   enumeration of a configuration without repetition; a repeated entry contributes the factor `1`
   where `f ≠ 0`, and where `f({x₁, …, xₙ}) = 0` both sides are `0`: either `f(∅) = 0`, or the
-  factor after the first prefix with `f = 0` is `0`. Van Lieshout (2019), Theorem 4.3,
+  factor that reaches the first prefix with `f = 0` is `0`. Van Lieshout (2019), Theorem 4.3,
   p. 109; Møller and Waagepetersen, remark after (6.9). Pure algebra, by induction on `n`.
 - **Georgii–Nguyen–Zessin formula** (`gnz_of_hasConfigDensity`): for an atomless `μ`, a window
   `W`, a measurable hereditary density `f` of `X` and every measurable
