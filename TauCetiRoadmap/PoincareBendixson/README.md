@@ -23,6 +23,8 @@ that returns to itself and is not fixed.
 - *The Whitney–Bebutov theorem.* Through every point of a completely regular Hausdorff space
   that is not fixed by a continuous flow there is a local section: a set `S` such that
   `(t, s) ↦ φ t s` maps `(−ε, ε) × S` homeomorphically onto an open neighbourhood of the point.
+  More generally this holds on any space at every point that some continuous real function
+  distinguishes from another point of its orbit.
   On a surface the section can be taken to be an open arc.
 - *The Poincaré–Bendixson theorem.* Let `φ` be a continuous flow on a surface with Jordan
   separation and `x` a point whose forward orbit lies in a compact set. If the ω-limit set of
@@ -430,7 +432,8 @@ Prove:
   curves of the field `F x = 3 x^(2/3)`, which vanishes at `0`: fixed points are defined from
   the flow, and agree with zeros of a generating field only under the hypotheses of 8.2.
 
-*Needs:* Tau Ceti `Flow.periods`, `Flow.minimalPeriod`, `Flow.minimalPeriod_pos_iff`,
+*Needs:* ArcwiseConnectedness 4.1 (concatenation of a chain of injective paths); Tau Ceti
+`Path.injective_trans`, `Flow.periods`, `Flow.minimalPeriod`, `Flow.minimalPeriod_pos_iff`,
 `Flow.minimalPeriod_eq_of_mem_orbit`, `Flow.periods_eq_zmultiples_minimalPeriod`,
 `Flow.PeriodicTrajectory`, `Flow.ClosedOrbit`, `Flow.ClosedOrbit.support_mk`,
 `Flow.ClosedOrbit.IsPrimitive`, `Flow.ClosedOrbit.ext`,
@@ -1004,7 +1007,9 @@ transitive for `ψ.restrictNonneg` (2.1), and suppose that `A` contains no fixed
 every point of `A` has a transversal. By the bullet of 2.1 on independence of the uniformity,
 the hypothesis does not depend on which compatible uniform structure `Y` carries, since `A` is
 compact, Hausdorff and invariant; so on a space given without one, such as a surface, any
-compatible uniform structure may be used. Prove:
+compatible uniform structure may be used. One exists: a surface is locally compact and
+Hausdorff, hence completely regular (3.2), hence uniformizable (Mathlib's
+`CompletelyRegularSpace.exists_uniformSpace`). Prove:
 
 - *Every point of `A` is periodic* (`exists_period_of_isInternallyChainTransitive`). (This is
   the step that Feng–Wang–Wu, proof of Theorem 5.1, take from the proof of Theorem 4.1 of
@@ -1414,13 +1419,21 @@ Not in this roadmap, each for the reason given:
   adapting the usual Jordan curve arguments to a slightly "less local" version." Their
   argument (Lemma 4.5, Remarks 4.6 and 4.7 and the proofs of Propositions 3.2 to 3.4,
   pp. 10–21) replaces the transversal arc by straight segments joining nearby local orbit arcs
-  and is carried by figures at three points for which this roadmap has no complete route: that
-  the orbit arc between two successive returns to a small piece of a section meets neither the
-  straight segments nor the region they bound with the local orbit arcs, which is where the
-  classical argument uses the order of a transversal arc; that two disjoint periodic orbits
-  that are close in the Hausdorff distance have nested images; and the construction of
-  sections with the stated product neighbourhoods, which is referred to Hájek's book. This
-  statement is therefore not a target here. In the terms of this roadmap, what is missing is
+  and starts from sections with product neighbourhoods (their Lemma 4.5), which on `j '' Y`
+  are the sections of 3.2 here. It is carried by figures at two points for which this roadmap
+  has no complete route. First, returns of an orbit are counted relative to a small piece of
+  the section, while the straight segments lie in balls that the orbit can also enter through
+  the rest of the section; so it is not shown that the orbit arc between two successive returns
+  meets neither the segments nor the region they bound with the local orbit arcs. This is
+  where the classical argument uses the order of a transversal arc: without it there is no
+  order on the passes of an orbit through the box. Second, two disjoint periodic orbits that
+  are close in the Hausdorff distance are said to have nested images; closeness alone does not
+  give this (a thin closed curve that runs almost all the way round a circle on its outside
+  and doubles back is close to the circle, disjoint from it and not nested with it), so the
+  dynamics has to be used, for instance through winding numbers of continuous closed curves
+  and the characterization of the inside of a Jordan curve by winding number, neither of which
+  is developed here. This statement is therefore not a target here. In the terms of this
+  roadmap, what is missing is
   exactly the existence of a transversal (5.1) at every point of `Y` that is not fixed; given
   that, Layer 6 applies as it stands and yields the statement, including the form for chain
   transitive sets (6.3). A roadmap that supplies those transversals for compact subsets of a
@@ -1501,6 +1514,10 @@ Jordan curve theorem.
   `TauCeti.isJordanCurve_range_of_eq_or_eq_endpoints`,
   `TauCeti.isJordanCurve_range_union_range_of_inter_eq_pair`
   (`TauCeti.Topology.JordanCurve.Path`).
+- `Path.injective_trans`, `Path.injective_symm_iff` (`TauCeti.Topology.Path.Basic`): two
+  injective paths whose ranges meet only at the common endpoint concatenate to an injective
+  path, and reversal preserves injectivity. These two are in Tau Ceti but not at the revision
+  this repository pins. Used in 3.1 (gluing) and 4.2, step 5.
 - `TauCeti.filledHull`, `TauCeti.subset_filledHull`, `TauCeti.filledHull_mono`
   (`TauCeti.Topology.FilledHull`); `TauCeti.isBounded_filledHull`
   (`TauCeti.Analysis.Normed.Module.FilledHull`).
@@ -1545,8 +1562,8 @@ Jordan curve theorem.
 - 4.1 (`exists_injective_path_of_chain`): injective paths `γ₀, …, γₙ` with consecutive
   endpoints, consecutive ranges meeting exactly at the common endpoint and all other pairs of
   ranges disjoint, concatenate to an injective path whose range is the union. Used in the
-  gluing statement of 3.1, together with Tau Ceti's `Path.injective_trans` for two paths
-  (4.2, step 5), which ArcwiseConnectedness lists as a supplier.
+  gluing statement of 3.1; its case of two paths is Tau Ceti's `Path.injective_trans`, used in
+  4.2, step 5.
 
 ### From the completed ConformalMapping roadmap
 
