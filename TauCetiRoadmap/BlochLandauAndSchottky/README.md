@@ -51,15 +51,19 @@ normality theorem from Schottky's.
   whole neighbourhood of `z₀` in `ℂ`, also off `S`; this is harmless for the open sets used
   here. Ahlfors' word for such densities is "ultrahyperbolic".
 * Omitting two values is stated pointwise: `f z ≠ a ∧ f z ≠ b` for every `z` of the domain.
+* Tau Ceti's `TauCeti.hyperbolicLength`, in
+  `TauCeti/Analysis/Complex/Conformal/Hyperbolic/Length.lean`, integrates the density
+  `(1 - ‖z‖ ^ 2)⁻¹`, which is `poincareDensity z / 2` and has curvature −4. A length measured
+  with `poincareDensity` is twice `hyperbolicLength`.
 
 **Checks.**
 
 * `Δ log (2/(1 − x² − y²)) = 4/(1 − x² − y²)²`, which is the square of the density. For the
   disc of radius `r` the density `2r/(r² − |z|²)` also has `Δ log = density²`.
 * The density `1/(|w| log(C/|w|))` on `0 < |w| < C` has `Δ log = density²`: curvature −1.
-* Doubling the Poincaré density gives `4/(1 − |z|²)` with `Δ log = (density)²/4`: curvature
-  `−1/4`. It is not ultrahyperbolic, and it exceeds the Poincaré density everywhere, so the
-  curvature bound in 1.2 cannot be weakened to any `−k` with `k < 1`.
+* For `0 < k < 1` the density `(2/√k)/(1 − |z|²)` has `Δ log = 4/(1 − |z|²)² = k · density²`:
+  curvature exactly `−k`. It exceeds the Poincaré density everywhere by the factor `1/√k > 1`, so
+  it is not ultrahyperbolic, and the curvature bound in 1.2 cannot be weakened to `−k`.
 
 ## Layer 1: Ahlfors' lemma
 
@@ -114,7 +118,8 @@ and `i` are then nonpositive at `z₀` (each restriction `t ↦ v(z₀ + te)` ha
 * `σ = poincareDensity` is ultrahyperbolic (it supports itself) and the inequality is equality.
 * `σ ≡ 0` is ultrahyperbolic and the conclusion holds trivially.
 * For holomorphic `g : 𝔻 → 𝔻`, the density `2|g′(z)|/(1 − |g(z)|²)` is ultrahyperbolic (1.3),
-  and 1.2 is then the Schwarz–Pick inequality `|g′(z)| ≤ (1 − |g(z)|²)/(1 − |z|²)`.
+  and 1.2 is then the Schwarz–Pick inequality `|g′(z)| ≤ (1 − |g(z)|²)/(1 − |z|²)`, which Tau
+  Ceti proves as `TauCeti.norm_deriv_div_one_sub_norm_sq_le`.
 
 *Needs:* Mathlib `InnerProductSpace.laplacian_eq_iteratedFDeriv_complexPlane` (the Laplacian as
 the sum of the second derivatives along `1` and `i`).
@@ -145,7 +150,8 @@ the disc; Mathlib `AnalyticAt.harmonicAt_log_norm`.
 
 ### Examples
 
-* The Schwarz–Pick inequality as the case `Ω = 𝔻`, `σ = poincareDensity` of 1.3.
+* The Schwarz–Pick inequality as the case `Ω = 𝔻`, `σ = poincareDensity` of 1.3; Tau Ceti
+  proves it as `TauCeti.norm_deriv_div_one_sub_norm_sq_le`.
 * The punctured disc `0 < |w| < C` with the density `1/(|w| log(C/|w|))` of curvature −1: 1.3
   bounds `|f′(0)|` for maps of 𝔻 into it by `2|f(0)| log(C/|f(0)|)`.
 
@@ -170,18 +176,22 @@ closed disc with `|f′(0)| = 1`. For `z ∈ 𝔻` with `f′(z) ≠ 0` let `ρ(
 radii `t` such that the local inverse of `f` sending `f(z)` to `z` continues holomorphically to
 `D(f(z), t)` with values in `𝔻`; the continued inverse maps that disc onto an open set on which
 `f` is injective, so `D(f(z), ρ(z))` is a schlicht disc. Put `ρ(z) = 0` where `f′(z) = 0`, and
-let `b = sup ρ`, finite since `f(𝔻)` is bounded. Fix `A` with `A² > 3b` and put
-`λ(z) = A |f′(z)| / (√ρ(z) (A² − ρ(z)))` (and `0` where `f′(z) = 0`). Near a critical point `z₁`
-of order `n ≥ 2` write `f = f(z₁) + φⁿ` with `φ` biholomorphic; then `ρ = |φ|ⁿ` nearby and
-`λ = A n |φ|^(n/2 − 1) |φ′| / (A² − |φ|ⁿ)`, which is continuous and is its own supporting density
-when `n = 2`. At a noncritical `z₀`, the obstruction on the circle `|w − f(z₀)| = ρ(z₀)` is a
-value `w*` that is a critical value or a boundary value `f(s₀)` with `|s₀| = 1`; for `z` near
-`z₀`, `ρ(z) ≤ |f(z) − w*|`. Since `x ↦ x (A² − x)²` is increasing on `[0, A²/3]`, the density
-`A |f′(z)| / (√|f(z) − w*| (A² − |f(z) − w*|))` supports `λ` at `z₀`. It equals
-`μ_A(ψ(z)) |ψ′(z)|`, where `ψ` is a holomorphic branch of `√(f − w*)` near `z₀` and
-`μ_A(ζ) = 2A/(A² − |ζ|²)` has `Δ log μ_A = μ_A²`; by 1.1 and the harmonicity of `log |ψ′|`, its
-`Δ log` equals its square: curvature −1. The same holds for the critical case `n = 2` with
-`ψ = φ`. Thus `λ` is
+let `b = sup ρ`, finite since `f(𝔻)` is bounded. Fix `A` with `A² > 3b`, let
+`μ_A(ζ) = 2A/(A² − |ζ|²)` on `|ζ| < A` (so `Δ log μ_A = μ_A²`, by the first Check of the
+Conventions), and put `λ(z) = A |f′(z)| / (√ρ(z) (A² − ρ(z)))` where `f′(z) ≠ 0`. Near a critical
+point `z₁` of order `n ≥ 2` write `f = f(z₁) + φⁿ` with `φ` biholomorphic near `z₁` and
+`φ(z₁) = 0`; then `ρ = |φ|ⁿ` nearby, and off `z₁`
+`λ = A n |φ|^(n/2 − 1) |φ′| / (A² − |φ|ⁿ)`. At `z₁` put `λ(z₁)` equal to the limit of this
+expression: `2 |φ′(z₁)| / A` when `n = 2` and `0` when `n ≥ 3`. With this value `λ` is continuous
+at every critical point. When `n ≥ 3`, `λ(z₁) = 0` and no supporting density is needed at `z₁`.
+When `n = 2`, `λ = μ_A(φ) |φ′|` on a whole neighbourhood of `z₁`, `z₁` included; this density
+is C², positive, and by 1.1 and the harmonicity of `log |φ′|` its `Δ log` equals its square, so
+it is its own supporting density at `z₁`. At a noncritical `z₀`, the obstruction on the circle
+`|w − f(z₀)| = ρ(z₀)` is a value `w*` that is a critical value or a boundary value `f(s₀)` with
+`|s₀| = 1`; for `z` near `z₀`, `ρ(z) ≤ |f(z) − w*|`. Since `x ↦ x (A² − x)²` is increasing on
+`[0, A²/3]`, the density `A |f′(z)| / (√|f(z) − w*| (A² − |f(z) − w*|))` supports `λ` at `z₀`.
+It equals `μ_A(ψ(z)) |ψ′(z)|`, where `ψ` is a holomorphic branch of `√(f − w*)` near `z₀`; by
+1.1 and the harmonicity of `log |ψ′|`, its `Δ log` equals its square: curvature −1. Thus `λ` is
 ultrahyperbolic and 1.2 at `0` gives `A ≤ 2 √ρ(0) (A² − ρ(0)) ≤ 2 √b (A² − b)`. Letting
 `A² ↓ 3b` gives `3b ≤ 16 b³`, so `b ≥ √3/4`, and every `R < √3/4` is the radius of a schlicht
 disc. For `f` only holomorphic on `𝔻`, apply this to `f_s(z) = f(sz)/s` with `s < 1`: a schlicht
@@ -198,7 +208,11 @@ close to `1` and `√3/4`.
 
 *Needs:* Layer 1, the Laplacian of a composite with a holomorphic map; Layer 1, Ahlfors' lemma on
 the disc; Mathlib `AnalyticAt.harmonicAt_log_norm`; Tau Ceti
-`TauCeti.exists_differentiableOn_eqOn_exp_comp` (the square-root branch `ψ`).
+`TauCeti.exists_differentiableOn_eqOn_exp_comp` (the square-root branch `ψ`, and the `n`-th root
+that gives `φ`); Mathlib `AnalyticAt.exists_eventuallyEq_pow_smul_ne_zero_iff` (the local form
+`f − f(z₁) = (z − z₁)ⁿ g` with `g(z₁) ≠ 0` at a critical point), `HasStrictDerivAt.localInverse`
+and `HasStrictDerivAt.to_localInverse` (the local inverse at a noncritical point); its
+continuation along a disc is proved by the implementer.
 
 ### 2.2 Landau's theorem
 
@@ -222,7 +236,9 @@ Letting `C ↓ e ℓ` gives `ℓ ≥ 1/2`, so for `R < 1/2` some `w ∈ Ω` has 
 * The derivative of `x log(C/x)` is `log(C/x) − 1`, positive exactly for `x < C/e`.
 * `f(z) = z`: the image is the unit disc itself, of radius `1 ≥ 1/2`.
 
-*Needs:* Layer 1, the Ahlfors–Schwarz lemma for maps.
+*Needs:* Layer 1, the Ahlfors–Schwarz lemma for maps; Mathlib
+`AnalyticOnNhd.is_constant_or_isOpen` and `DifferentiableOn.analyticOnNhd` (the open mapping
+theorem).
 
 ### Examples
 
@@ -289,8 +305,9 @@ omitting `0` and `1` there, for every `n`. Then some subsequence `f (φ n)` eith
 locally uniformly on `U` or satisfies: for every compact `K ⊆ U` and every `M`, eventually
 `M ≤ ‖f (φ n) z‖` for all `z ∈ K`.
 
-Route (Proved here; Simonič, Theorem 13, gives a local version). If `U` is empty the first
-alternative holds. Otherwise fix `z* ∈ U`.
+Route (Proved here; Simonič, Theorem 13; its proof argues on a disc about each point, and the
+globalisation is written out here). If `U` is empty the first alternative holds. Otherwise fix
+`z* ∈ U`.
 
 *Boundedness spreads.* Suppose `|g_n(w)| ≤ C` for all `n` at some `w ∈ U`, where each `g_n` is
 holomorphic on `U` and omits `0` and `1`. If `D(w, 2δ) ⊆ U`, then 3.1 applied to
@@ -346,9 +363,11 @@ Landau's theorems with Ahlfors' constants `√3/4` and `1/2`, Schottky's theorem
 values.
 
 Already in the libraries, and used rather than restated: the Schwarz lemma (Mathlib
-`Complex.norm_deriv_le_one_of_mapsTo_ball`, which 1.2 generalises), Montel's theorem for locally
-bounded families (Tau Ceti `TauCeti.montel`), Hurwitz's theorem (`TauCeti.hurwitz`), holomorphic
-logarithms on simply connected sets, and the Laplacian of a composite along a holomorphic curve
+`Complex.norm_deriv_le_one_of_mapsTo_ball`, which 1.2 generalises), the infinitesimal
+Schwarz–Pick inequality (Tau Ceti `TauCeti.norm_deriv_div_one_sub_norm_sq_le`, which is the
+Schwarz–Pick case of 1.3), Montel's theorem for locally bounded families (Tau Ceti
+`TauCeti.montel`), Hurwitz's theorem (`TauCeti.hurwitz`), holomorphic logarithms on simply
+connected sets, and the Laplacian of a composite along a holomorphic curve
 (`TauCeti.JHolomorphic.laplacian_comp_eq_of_fderiv_comp_eq_neg`).
 
 Left to other roadmaps. ConformalMappingPartII, Layer 1, builds the holomorphic universal cover
@@ -417,6 +436,17 @@ of them; none proves Ahlfors' lemma, the constants `√3/4` and `1/2`, Schottky'
   eventually holomorphic functions is holomorphic (`Mathlib/Analysis/Complex/
   LocallyUniformLimit.lean`).
 * `Complex.norm_deriv_le_one_of_mapsTo_ball` (the Schwarz lemma; cited in Scope, not used).
+* `AnalyticOnNhd.is_constant_or_isOpen`: for `g` analytic on a neighbourhood of each point of a
+  preconnected `U`, either `g` is constant on `U` or `g '' s` is open for every open `s ⊆ U`
+  (`Mathlib/Analysis/Complex/OpenMapping.lean`).
+* `DifferentiableOn.analyticOnNhd`: holomorphic on an open set implies analytic there
+  (`Mathlib/Analysis/Complex/CauchyIntegral.lean`).
+* `AnalyticAt.exists_eventuallyEq_pow_smul_ne_zero_iff`: an analytic `f` not eventually zero at
+  `z₀` is `(z − z₀) ^ n • g z` near `z₀` with `g` analytic at `z₀` and `g z₀ ≠ 0`
+  (`Mathlib/Analysis/Analytic/IsolatedZeros.lean`).
+* `HasStrictDerivAt.localInverse`, `HasStrictDerivAt.to_localInverse`: for `HasStrictDerivAt f f' a`
+  with `f' ≠ 0`, a local inverse with strict derivative `f'⁻¹` at `f a`
+  (`Mathlib/Analysis/Calculus/InverseFunctionTheorem/Deriv.lean`).
 
 ### From Tau Ceti
 
@@ -426,6 +456,11 @@ of them; none proves Ahlfors' lemma, the constants `√3/4` and `1/2`, Schottky'
   at `u z`, `J x ∘ J x = −1` and `(fderiv ℝ ρ x).comp (J x) = −α x` near `u z`:
   `Δ (ρ ∘ u) z = fderiv ℝ α (u z) (Du 1) (Du I) − fderiv ℝ α (u z) (Du I) (Du 1)` with
   `Du = fderiv ℝ u z`.
+* `TauCeti.norm_deriv_div_one_sub_norm_sq_le`
+  (`TauCeti/Analysis/Complex/Conformal/SchwarzPick/Derivative.lean`): for `f` holomorphic on the
+  unit disc and mapping it into itself, `‖deriv f z‖ / (1 - ‖f z‖ ^ 2) ≤ 1 / (1 - ‖z‖ ^ 2)` on
+  the disc (cited in Scope, in the Checks of 1.2 and in the Examples of Layer 1; not used in a
+  route).
 * `TauCeti.exists_differentiableOn_eqOn_exp_comp` (`TauCeti/Analysis/Complex/BranchLogRoot.lean`):
   on a simply connected open `U`, a holomorphic `g` with `0 ∉ g '' U` has a holomorphic `f` with
   `EqOn (exp ∘ f) g U`.
