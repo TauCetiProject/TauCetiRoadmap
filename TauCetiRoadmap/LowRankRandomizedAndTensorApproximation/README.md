@@ -508,8 +508,10 @@ MathematicalStatisticsAsymptotic §3.3; log-convexity of the Gamma function.
 - Hence the tensor has no best approximation of rank at most `2`: the infimum of the distances
   is `0` and is not attained.
 
-*Needs:* 4.1; lower semicontinuity of `Matrix.rank`; BilinearComplexityAndBorderRank §2.3;
-AsymptoticSpectra §3.1 (restriction).
+*Needs:* 4.1; lower semicontinuity of `Matrix.rank`, a step proved here and not a library fact:
+a limit of matrices of rank at most `r` has every `(r + 1) × (r + 1)` minor zero, since minors
+are continuous, and a matrix of rank at least `r + 1` has a nonzero `(r + 1) × (r + 1)` minor;
+BilinearComplexityAndBorderRank §2.3; AsymptoticSpectra §3.1 (restriction).
 
 **Checks.**
 
@@ -603,7 +605,8 @@ one); 4.2 (non-closedness).
   contains `0`, and in finite dimension the distance to a nonempty closed set is attained.
 
 *Needs:* AsymptoticSpectra §3.2 (flattening ranks, compared); lower semicontinuity of
-`Matrix.rank`; attainment of the distance to a closed set in finite dimension.
+`Matrix.rank`, proved here through minors as in 4.2; attainment of the distance to a closed set
+in finite dimension.
 
 **Checks.**
 
@@ -672,8 +675,8 @@ one); 4.2 (non-closedness).
 - **Best approximation** (`exists_isMinOn_sqDist_hasTensorTrain`): for `d ≥ 1` and trivial end
   ranks every tensor has a best approximation in the format, which contains `0`.
 
-*Needs:* lower semicontinuity of `Matrix.rank`; rank factorization of matrices; attainment of
-the distance to a closed set in finite dimension.
+*Needs:* lower semicontinuity of `Matrix.rank`, proved here through minors as in 4.2; rank
+factorization of matrices; attainment of the distance to a closed set in finite dimension.
 
 **Checks.**
 
