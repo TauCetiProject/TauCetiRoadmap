@@ -713,15 +713,17 @@ Boundaries:
 - SpecialFunctionsOrthogonalPolynomialsGeneral owns Gauss quadrature and its error. The
   quadrature facts used for collocation (exactness of `(b, c)` from `B(p)`, orthogonality of the
   shifted Legendre polynomial) are proved here on the tableaux.
-- QuadratureRulesAndPeanoKernels owns Peano kernels, composite rules and one
-  Richardson step for quadrature; Layer 8 extrapolates one-step methods, not quadrature rules.
-- LinearMultistepMethods owns multistep methods; nothing here concerns them.
+- [QuadratureRulesAndPeanoKernels](../QuadratureRulesAndPeanoKernels/README.md) owns Peano
+  kernels, composite rules and one Richardson step for quadrature; Layer 8 extrapolates one-step
+  methods, not quadrature rules.
+- [LinearMultistepMethods](../LinearMultistepMethods/README.md) owns multistep methods; nothing
+  here concerns them.
 - [AdaptiveTimeSteppingForODEs](../AdaptiveTimeSteppingForODEs/README.md) owns embedded pairs,
   error indicators and step-size control on adaptive meshes. Layer 8 is about uniform meshes and
   does not consume it.
-- ExponentialIntegrators owns exponential Euler and exponential Runge–Kutta
-  methods for semilinear problems and their stiffness-independent error bounds; their order
-  conditions are not treated here.
+- [ExponentialIntegrators](../ExponentialIntegrators/README.md) owns exponential Euler and
+  exponential Runge–Kutta methods for semilinear problems and their stiffness-independent error
+  bounds; their order conditions are not treated here.
 - WellQuasiOrdersAndKruskal owns labelled plane trees with a list of
   children and their homeomorphic embeddings. The ordered trees of 2.1 are a separate carrier:
   unlabelled, with the children indexed by `Fin m`, because the elementary differential at a
