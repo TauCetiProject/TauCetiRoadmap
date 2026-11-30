@@ -35,6 +35,12 @@ cocycles, charts and Kisin modules.
 * The limit theorem (6.2 (c)) and the local conditions at limits of traces (6.4): they need
   crystalline representations defined through `B_max` and, for 6.4, the local conditions of
   GaloisRepresentationsOfUnitaryEigenforms §1.3.
+* The comparisons with Fontaine's theory: `B_max`-crystalline is crystalline in Fontaine's sense
+  (7.2 (b)), a polynomial kills a Weil pair exactly when it vanishes at Fontaine's Weil–Deligne
+  operator (7.4 (c)), and a continuous cocycle lies in `Z_f(T)` exactly when its class lies in the
+  Bloch–Kato group `H¹_f(K, V)` (7.5 (a)): besides `B_max` and the objects of Layer 3, they need
+  Fontaine's `A_cris` and `B_cris` with their Frobenius and Galois action, `D_cris`, `D_pst` with
+  Fontaine's operators, and `H¹_f`, none of which exists at the pins.
 -/
 
 namespace TauCetiRoadmap.ShortGRH.CrystallineRepresentationsAndKisinModules

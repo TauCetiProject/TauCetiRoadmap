@@ -1644,8 +1644,11 @@ the fundamental period identity)
 
 ### 7.2 Crystalline representations
 
-*Origin:* this roadmap's own formulation: admissibility for `B_max` in the sense of 3.1 compared with Fontaine's
-crystalline representations, defined with `B_cris` (PadicPeriodRings §4.3).
+*Origin:* adapted from Caruso, *An introduction to p-adic period rings* (2019; arXiv:1908.08424v1), Theorem 4.3.6 for
+`μ = 1`, where `B_1 = B_max`, and the paragraph following it, which give (b) and the bijection of (a) for crystalline
+`V`: here admissibility for `B_max` in the sense of 3.1 compared with Fontaine's crystalline representations, defined
+with `B_cris` (PadicPeriodRings §4.3), with the invariants compared for every `V`, filters, groups over `G_p`,
+automatic continuity and coefficients in `ℚ̄_p`.
 
 *Proof route:* Since `B_max` is a `ℚ_p`-algebra, `B_max ⊗ T = B_max ⊗_{ℚ_p} V`. As `V` is free over `ℚ_p`, `ι ⊗ 1` and
 `φ ⊗ 1` are injective (7.1 (d), (e)), and both commute with `G_K`; so `ι ⊗ 1` embeds `D_cris(V)` in `D_max(V)`, and
