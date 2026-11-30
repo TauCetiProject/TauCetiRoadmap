@@ -197,7 +197,8 @@ The layers are in build order: each layer needs only earlier layers and the supp
   `‖ι(U^n - u(nk))‖` is at most `‖ι(U^0 - Ru 0)‖ + ‖ι(Ru(nk) - u(nk))‖`
   `+ ∫₀^{nk} ‖ι(Rdu - u')‖ + k ∫₀^{nk} ‖u2‖`.
   Thomée, Theorem 1.5 and its proof, (1.49)–(1.52), p. 15; compare Ern–Guermond III, Theorem 67.9,
-  (67.15), p. 153, an `L²`-in-time variant with decay, for `k ≤ ρ/2`.
+  (67.15), p. 153, an `L²`-in-time variant with decay, for `k` at most half of their time scale
+  (twice the squared norm of `ι : V →L[ℝ] H` divided by the coercivity constant of `a`).
 - **Crank–Nicolson** (`crankNicolson_error_le`): with `u3` the third derivative of `ι ∘ u` and
   `w` with `a(u, χ) = ⟪w, ι χ⟫` (`w = -Δu` for the heat equation) twice differentiable,
   the last term is replaced by `(k²/8) ∫ ‖u3‖ + (k²/4) ∫ ‖w2‖`. Thomée, Theorem 1.6 and its
