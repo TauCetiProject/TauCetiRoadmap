@@ -69,8 +69,9 @@ the calculus of arcs and proves the arcwise connectedness theorems.
   `∀ a b, a < b → ∃ d ∈ D, a < d ∧ d < b`. It says that every interval `(a, b)` with `a < b`
   is met, so in particular that no such interval is empty: a linear order with an order-dense
   subset is densely ordered. It is not the topological `Dense D`, which presupposes a topology,
-  although the two agree for the order topology of a densely ordered set (Mathlib's
-  `Dense.exists_between` gives one direction). Mathlib has no predicate for it.
+  although the two agree for the order topology of a nontrivial densely ordered set (Mathlib's
+  `dense_iff_exists_between`); on a one-point order the empty set is order-dense and not dense.
+  Mathlib has no predicate for it.
 - **Suprema.** The primary statements of Layer 1 assume a `LinearOrder` together with the
   hypothesis `∀ s : Set α, ∃ a, IsLUB s a` (for the line: for nonempty sets that are bounded
   above), so that they apply to an order for which no lattice structure has been built. The
@@ -82,7 +83,7 @@ the calculus of arcs and proves the arcwise connectedness theorems.
   `f s = f t`. This is the only property of the target space that Layer 3 uses; it holds for
   every continuous map into a Hausdorff space, and into a space in which the range of every
   path is closed (3.1). It is a hypothesis of two theorems and not a notion the library needs
-  a definition for.
+  a definition for; `Suggested.lean` abbreviates it as `PermitsLoopDeletion`.
 - **Degenerate cases.** An injective path has distinct ends, because `γ 0 = γ 1` contradicts
   injectivity; so no arc joins a point to itself, and every statement producing an arc from `x`
   to `y` assumes `x ≠ y`.
@@ -97,8 +98,8 @@ and for a linear order a `CompleteLinearOrder`, with `DedekindCut.principalEmbed
 complete lattice, which sends a cut to the supremum of the image of its left side. Prove:
 
 - *Suprema give the structure.* A `LinearOrder α` with `∀ s : Set α, ∃ a, IsLUB s a` carries a
-  `CompleteLinearOrder` structure with the same order (`completeLinearOrderOfIsLUB`; Mathlib's
-  `completeLatticeOfSup` supplies the lattice, and the order is linear). It has a least and a
+  `CompleteLinearOrder` structure with the same order (Mathlib's `completeLatticeOfSup`
+  supplies the lattice, and the order is linear). It has a least and a
   greatest element, the suprema of the empty set and of the whole order.
 - *Functoriality.* An order isomorphism `e : α ≃o β` of preorders induces an order isomorphism
   `DedekindCut α ≃o DedekindCut β` that carries `DedekindCut.principal a` to
@@ -138,8 +139,9 @@ here.)
 
 ### 1.2 Cantor's characterisation
 
-Prove (Cantor, for the order types of the rationals and of the linear continuum; Hocking–Young,
-Chapter 2, for the arc as an ordered continuum):
+Prove (Cantor, §9, theorem on p. 504, for the order type of the rationals, and §11, theorem on
+p. 511, for that of the linear continuum `[0, 1]`; Hocking–Young, Chapter 2, for the arc as an
+ordered continuum):
 
 - *The interval* (`nonempty_orderIso_Icc_of_isLUB`). If `α` is a nontrivial `LinearOrder` with
   `∀ s : Set α, ∃ a, IsLUB s a` and `D ⊆ α` is countable and order-dense, there is an order
@@ -152,10 +154,9 @@ Chapter 2, for the arc as an ordered continuum):
 - *Topological forms.* If moreover `α` carries its order topology, the order isomorphisms are
   homeomorphisms (`OrderIso.toHomeomorph`): `nonempty_homeomorph_unitInterval`,
   `nonempty_homeomorph_real`. Under the additional hypothesis `[DenselyOrdered α]` the set `D`
-  may be replaced by the hypothesis `TopologicalSpace.SeparableSpace α`
-  (`nonempty_homeomorph_unitInterval_of_separableSpace`,
-  `nonempty_homeomorph_real_of_separableSpace`), since a countable dense set of a densely
-  ordered space with the order topology is order-dense (`Dense.exists_between`).
+  may be replaced by the hypothesis `TopologicalSpace.SeparableSpace α`, in both topological
+  forms, since a countable dense set of a densely ordered space with the order topology is
+  order-dense (`Dense.exists_between`).
 - *The arc among ordered spaces* (`nonempty_homeomorph_unitInterval_of_compactSpace`). A
   nontrivial linear order with its order topology that is compact, connected and separable is
   homeomorphic to `unitInterval`. Route: every set has a least upper bound, because a nonempty
@@ -259,7 +260,8 @@ by the hypothesis; this is what makes the classes of `∼` the intervals themsel
 
 ## Layer 3: cutting loops out of a path
 
-In this layer `X` is a topological space and `f : unitInterval → X` is continuous.
+In this layer `X` is a topological space and `f : unitInterval → X` is a map, continuous where a
+statement says so.
 
 ### 3.1 Maximal loop cancellations
 
@@ -280,8 +282,9 @@ open intervals `Set.Ioo s t` over its gaps. Prove:
   and `rₙ → s` gives `f s ∈ closure {f t} = {f t}`.
 - *Maximal loop cancellation* (`exists_isClosed_forall_eq_iff`; Brazas, Lemma 3 and
   Proposition 2, dualised from families of open intervals to their closed complements). If `f`
-  permits loop deletion, there is a closed `A ⊆ unitInterval` with `0 ∈ A` and `1 ∈ A` such
-  that for all `s < t` in `A`: `f s = f t` if and only if `Set.Ioo s t ∩ A = ∅`.
+  permits loop deletion, continuous or not, there is a closed `A ⊆ unitInterval` with `0 ∈ A`
+  and `1 ∈ A` such that for all `s < t` in `A`: `f s = f t` if and only if
+  `Set.Ioo s t ∩ A = ∅`.
 
 So `f` takes equal values at the two ends of every gap of `A`, and at no other pair of distinct
 points of `A`.
@@ -345,8 +348,7 @@ spaces by another route):
   between distinct points of a Hausdorff space.
 - *Spaces with closed path images* (`exists_injective_path_range_subset_of_isClosed_range`). The
   same conclusion in a space in which the range of every path is closed. In such a space an
-  injective path is a closed embedding (`Path.isClosedEmbedding_of_isClosed_range`; Brazas,
-  Lemma 6: a closed subset of `unitInterval` is a
+  injective path is a closed embedding (Brazas, Lemma 6: a closed subset of `unitInterval` is a
   countable intersection of finite unions of closed intervals, the image of each such interval
   is the range of a path, and an injective map commutes with intersections).
 
@@ -390,7 +392,8 @@ Brazas.)
 
 ### 4.1 Arcs
 
-Tau Ceti has, for a path in an arbitrary topological space: `Path.injective_symm_iff` (a path
+Tau Ceti has, in two modules later than the revision this repository pins (see the supplier
+contracts below), for a path in an arbitrary topological space: `Path.injective_symm_iff` (a path
 is injective if and only if its reverse is); `Path.injective_trans` (if `α : Path x y` and
 `β : Path y z` are injective and `Set.range α ∩ Set.range β = {y}`, then `α.trans β` is
 injective); `Path.injective_trans_trans` (the same for three paths);
@@ -413,7 +416,7 @@ live beside them. No separation hypothesis is assumed unless stated. Prove:
   range is the union of the ranges of the `γ i`. Route: induction on `n`, each step being
   `Path.injective_trans` with `Path.trans_range`. (Mathlib's `Path.concat` starts with a
   constant path and is not injective, so the statement is existential.)
-- *First hitting* (`Path.exists_first_mem_of_isClosed`). If `γ : Path x y`, `K ⊆ X` is closed
+- *First hitting* (`exists_first_mem_of_isClosed`). If `γ : Path x y`, `K ⊆ X` is closed
   and `Set.range γ` meets `K`, there is `t : unitInterval` with `γ t ∈ K` and `γ r ∉ K` for all
   `r < t`: this is `Path.exists_last_mem_of_isClosed` for `γ.symm`. Consequently
   (`exists_injective_subpath_inter_eq_singleton`), if moreover `γ` is injective and `x ∉ K`,
@@ -424,7 +427,8 @@ live beside them. No separation hypothesis is assumed unless stated. Prove:
   carrying `x` to `0` and `y` to `1`.
 - *Arcs are the copies of the interval* (`exists_injective_path_range_eq_iff`). For a
   homeomorphism `e : A ≃ₜ unitInterval` from a subset `A` of any topological space there is an
-  injective `γ : Path (e.symm 0 : X) (e.symm 1)` with `Set.range γ = A`. Conversely, in a
+  injective `γ : Path (e.symm 0 : X) (e.symm 1)` with `Set.range γ = A`
+  (`exists_injective_path_range_eq_of_homeomorph`). Conversely, in a
   Hausdorff space the range `A` of an injective path has `Nonempty (A ≃ₜ unitInterval)`. So in a
   Hausdorff space `A` is the range of an injective path if and only if
   `Nonempty (A ≃ₜ unitInterval)`.
@@ -483,7 +487,8 @@ range of that path.
   the graph are joined only by arcs that leave every small neighbourhood. The local form needs
   its hypothesis.
 - In `ℝⁿ` the theorems give nothing new for convex sets, where segments are arcs; they do for
-  images of paths, for instance in a Peano curve's image.
+  sets that contain no segment, for instance the unit circle of `ℝ²`, inside which the second
+  bullet joins any two distinct points by an arc.
 - The line with two origins is path-connected and locally path-connected, and its two origins
   are joined by no arc (3.2): a separation hypothesis is needed.
 
@@ -561,8 +566,9 @@ here.
 - `TauCeti.cantorFunction` with `TauCeti.monotone_cantorFunction` and
   `TauCeti.image_cantorFunction_cantorSet` (`TauCeti.Analysis.SpecialFunctions.CantorFunction`),
   used in a Check of 2.1 only.
-- These three modules are not at the Tau Ceti revision pinned by this repository, so
-  `Suggested.lean` does not import them and states no target that needs them.
+- The two `Path` modules are later than the Tau Ceti revision pinned by this repository, so
+  `Suggested.lean` does not import them and states no target that needs them. The
+  Cantor-function module is at the pin.
 - The vocabulary of arcs as ranges of injective paths is also that of
   `TauCeti.isJordanCurve_range_union_range_of_inter_eq_pair`
   (`TauCeti.Topology.JordanCurve.Path`) and
@@ -584,4 +590,5 @@ here.
   ordered continuum) and Chapter 3 (arcwise connectedness).
 - S. B. Nadler, *Continuum Theory: An Introduction*, Marcel Dekker, 1992. Theorem 8.23.
 - G. Cantor, *Beiträge zur Begründung der transfiniten Mengenlehre*, Math. Ann. 46 (1895),
-  481–512 (the order types of the rationals and of the linear continuum).
+  481–512: §9 (the order type of the rationals, theorem on p. 504) and §11 (the order type of
+  the linear continuum, theorem on p. 511).

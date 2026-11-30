@@ -131,11 +131,11 @@ theorem permitsLoopDeletion_of_isClosed_range
     (hX : ∀ (a b : X) (γ : Path a b), IsClosed (range γ)) {f : unitInterval → X}
     (hf : Continuous f) : PermitsLoopDeletion f := sorry
 
-/-- 3.1 **Maximal loop cancellation.** For a continuous map `f` of the unit interval that permits
-loop deletion there is a closed set `A` containing both ends such that `f` takes equal values at
-two distinct points of `A` exactly when no point of `A` lies strictly between them. -/
-theorem exists_isClosed_forall_eq_iff {f : unitInterval → X} (hf : Continuous f)
-    (hld : PermitsLoopDeletion f) :
+/-- 3.1 **Maximal loop cancellation.** For a map `f` of the unit interval that permits loop
+deletion, continuous or not, there is a closed set `A` containing both ends such that `f` takes
+equal values at two distinct points of `A` exactly when no point of `A` lies strictly between
+them. -/
+theorem exists_isClosed_forall_eq_iff {f : unitInterval → X} (hld : PermitsLoopDeletion f) :
     ∃ A : Set unitInterval, IsClosed A ∧ 0 ∈ A ∧ 1 ∈ A ∧
       ∀ s ∈ A, ∀ t ∈ A, s < t → (f s = f t ↔ Ioo s t ∩ A = ∅) := sorry
 
