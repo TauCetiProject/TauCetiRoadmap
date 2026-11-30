@@ -17,7 +17,8 @@ The headline theorems are:
 
 * Layer 1: Gowers–Cauchy–Schwarz and definiteness for box norms on products of probability
   spaces;
-* Layer 2: Gowers–Cauchy–Schwarz and the smoothing inequality for directional box norms;
+* Layer 2: Gowers–Cauchy–Schwarz, the Haar-direction formula and the smoothing inequality for
+  directional box norms;
 * Layer 3: Gowers–Cauchy–Schwarz, the triangle inequality, the inductive formula, nesting, phase
   invariance and pullback for Gowers norms, and the popularity of large derivatives;
 * Layer 4: the Fourier identity for `U²` on finite and compact abelian groups, definiteness for
@@ -152,7 +153,7 @@ theorem dirBoxNorm_conv_le (hk : 1 ≤ k) (ν ρ : Fin k → Measure G)
 
 /-- Layer 2.3: along Haar directions the directional box norm is an average over cubes
 `x + ω·h` with `h` drawn from `Measure.pi ν`. -/
-theorem dirBoxNorm_pow_of_isHaarDirection (ν : Fin k → Measure G)
+theorem dirBoxNorm_pow_of_isHaarDirection (hk : 1 ≤ k) (ν : Fin k → Measure G)
     (hν : ∀ i, IsProbabilityMeasure (ν i)) (hH : ∀ i, IsHaarDirection (ν i)) (f : G → ℂ)
     (hf : MemLp f (2 ^ k : ℝ≥0∞) μ) :
     ((dirBoxNorm μ ν f : ℂ) ^ 2 ^ k) =

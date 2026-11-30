@@ -71,8 +71,8 @@ of one another; Layer 7 also uses Layer 2's difference laws.
 
 - **Cubes.** The discrete cube of dimension `k` is `Fin k → Bool`; `true` is the digit `1`. For a
   vertex `ω`, `DiscreteCube.weight ω` is the number of `i` with `ω i = true`, and
-  `DiscreteCube.conjPow ω z` is `z` if that number is even and `conj z` if it is odd. For `h :
-  Fin k → G` in an additive commutative monoid, `DiscreteCube.shift ω h = Σ_{i, ω i} h i`, written
+  `DiscreteCube.conjPow ω z` is `z` if that number is even and `conj z` if it is odd. For
+  `h : Fin k → G` in an additive commutative monoid, `DiscreteCube.shift ω h = Σ_{i, ω i} h i`, written
   `ω·h`. For two points `x⁰ x¹ : ∀ i, X i` of a product, `DiscreteCube.select ω x⁰ x¹` is the point
   whose `i`-th coordinate is `x¹ i` if `ω i` and `x⁰ i` otherwise.
 - **Measured abelian groups.** Layers 2–5 and 7 fix
@@ -318,7 +318,7 @@ Define `MeasureTheory.Measure.IsHaarDirection ν : Prop := ν ∗ ν.neg = ν`. 
 - for a finite subgroup `H` (with measurable singletons), the uniform measure `ν_H` on `H` is a
   Haar direction, and `ν_H ∗ ν_K = ν_{H + K}` for finite subgroups `H, K`; for a compact `G`, the
   Haar probability measure of a closed subgroup, pushed into `G`, is a Haar direction;
-- if every `ν_i` is a Haar direction, then
+- for `k ≥ 1`, if every `ν_i` is a Haar direction, then
   `dirBoxNorm μ ν f ^ 2^k = ∫_x ∫_h ∏_ω conjPow ω (f (x + ω·h)) d(Measure.pi ν)(h) dμ(x)`
   (`dirBoxNorm_pow_of_isHaarDirection`).
 
@@ -629,8 +629,8 @@ are the Gowers norms of `f` on `Q`, normalised by the number of cubes of `Q`; th
 ## Layer 7: concatenation of box norms
 
 Fix `(G, μ)` as in Conventions, a finite type `ι` with probability weights `w`, and a 1-bounded
-`f`. Box norms of 1-bounded functions lie in `[0, 1]` (2.2). For directions `K : Fin s →
-Measure G` and `H`, write `‖f‖_{K, H}` for `dirBoxNorm μ (Fin.snoc K H) f`, and `K ++ K'` for
+`f`. Box norms of 1-bounded functions lie in `[0, 1]` (2.2). For directions
+`K : Fin s → Measure G` and `H`, write `‖f‖_{K, H}` for `dirBoxNorm μ (Fin.snoc K H) f`, and `K ++ K'` for
 `Fin.append K K'`. For the subgroup statements, recall from 2.3 that for finite subgroups
 `H_i, H_j` the direction `ν_{H_j} ∗ ν_{H_i}.neg` is `ν_{H_i + H_j}`.
 
