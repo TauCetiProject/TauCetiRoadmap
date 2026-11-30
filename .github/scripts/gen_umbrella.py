@@ -54,16 +54,20 @@ everything that this needs, read from the READMEs:
   so that their citations are read as citations, but they are never members or items,
   and a citation of one needs nothing.
 - An optional key `exclude_layers`, a list of layer titles, sets layers of the root's roadmaps
-  outside the goal: a layer under the root whose heading's title, what follows `Layer k` and the
-  colon, full stop or dash after it, up to the end of the heading (its final punctuation kept),
-  equals one of the strings (case counts) is no part of the goal, nor is any unit in its text, and
-  what they need is not followed, so that a unit of another roadmap that only they need is not in
-  the goal either. Nothing written in the text of such a layer creates a need of a unit of the
+  outside the goal: a layer under the root whose heading's title, what follows `Layer k` (`k` may
+  be lettered, `Layer A`, `Layer PD`) and the colon, full stop or dash after it, up to the end of
+  the heading (its final punctuation kept; a closing run of `#` is one after a space, as in
+  CommonMark, so `C#` keeps its `#`), equals one of the strings (case counts) is no part of the
+  goal, nor is any unit in its text, and what they need is not followed, so that a unit of another
+  roadmap that only they need is not in the goal either. A unit of the goal that needs one of them
+  is an error: the check fails, and so does `--fix`, which writes the files without that need;
+  both name it, as `--stats` does. Only a statement of dependency creates a need, so a section of
+  such a layer named elsewhere in the text (a paragraph that relates a result to the standard
+  theory) is no error. Nothing written in the text of such a layer creates a need of a unit of the
   goal: a section without a `*Needs:*` line does not take the citations of a `Dependencies`
-  subsection of an excluded layer nested in its own. A unit of the goal that needs one of them is an error: the check fails, and so does `--fix`,
-  which writes the files without that need; both name it, as `--stats` does. Only a statement of
-  dependency creates a need, so a section of such a layer named elsewhere in the text (a paragraph
-  that relates a result to the standard theory) is no error. The units of such a layer are no
+  subsection of an excluded layer nested in its own. A layer of the goal whose units all lie in
+  layers nested in it that are outside the goal is a layer without sections: an item, which needs
+  what the lines of its text outside those layers name. The units of an excluded layer are no
   items of the target list, but they stay in the root's area of the umbrella file, which has no
   `sections`: only `--roadmap-targets` keeps the worker out of them.
 - An item is named `<Roadmap>.<id>` (`<Roadmap>.Layer<k>` for a layer) from its README
@@ -523,7 +527,9 @@ def drop_ambiguous(cites: list[Cite], own_ids: set[str]) -> list[Cite]:
 
 # --- where a README defines an id --------------------------------------------------------------
 
-HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
+# an ATX heading; as in CommonMark, a closing run of `#` is one preceded by a space or a tab, or the
+# whole text: `## Layer 1: C#` is titled `Layer 1: C#`, `## Layer 1: C ##` is titled `Layer 1: C`
+HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*(?:(?<=[ \t])#+)?\s*$")
 BOLD = re.compile(r"^\s*(?:[-*+]\s+|\d+\.\s+)?\*\*(.+?)\*\*(.*)$")
 FENCE = re.compile(r"^\s*(```|~~~)")
 KEYWORD = r"(?:(?:Layer|Section|Part|Step|Stage|Target|Theorem|Appendix)\s+)"
@@ -1259,6 +1265,20 @@ def own_label(label: str) -> tuple[str, str] | None:
     return None
 
 
+# a layer id without a digit: capital letters, in dot-separated parts (`A`, `PD`, `ALS.F`)
+LETTERED_LAYER_ID = re.compile(r"[A-Z]+(?:\.[A-Z]+)*" + COLON)
+
+
+def layer_heading_id(label: str) -> str | None:
+    """The id of a heading that starts with `Layer` and an id, for `exclude_layers`: the id
+    `own_label` reads there, or an id of capital letters without a digit (`Layer A`, `Layer PD`,
+    `Layer ALS.F`), which `own_label` does not take; None for any other heading. Only the exclusion
+    reads it: how units and their ids are read does not change."""
+    ids = [c for c in _start_candidates(label, LAYER_LEAD, False)
+           if c[-1].isalnum() and (has_digit(c) or LETTERED_LAYER_ID.fullmatch(c))]
+    return max(ids, key=len) if ids else None
+
+
 def read_tree(root: pathlib.Path) -> tuple[dict[str, Roadmap], dict[str, Roadmap], list[str]]:
     """Every roadmap under TauCetiRoadmap/ (any depth) and under Completed/, by name; the
     completed roadmaps whose name an active roadmap also has; and the problems met. Two active
@@ -1823,9 +1843,10 @@ class Goal:
 
     def find_excluded_layers(self) -> dict[Roadmap, list[tuple[int, int, str, str]]]:
         """For each roadmap of the family, (heading line, last line, id, title) of every layer whose
-        heading's title is one of `exclude_layers`: the text after `Layer k` and the colon, full stop
-        or dash after it, compared as written, its own punctuation at either end included. Its text
-        runs to the next heading of the same or a higher level."""
+        heading's title is one of `exclude_layers`: the text after `Layer k` (a lettered id such as
+        `Layer A` included, `layer_heading_id`) and the colon, full stop or dash after it, compared as
+        written, its own punctuation at either end included. Its text runs to the next heading of the
+        same or a higher level."""
         titles = set(self.config.get("exclude_layers", ()))
         out: dict[Roadmap, list[tuple[int, int, str, str]]] = {}
         if not titles:
@@ -1835,8 +1856,8 @@ class Goal:
             heads = rm.heading_rows()
             for i, (no, lvl) in enumerate(heads):
                 label = HEADING.match(rm.readme.lines[no - 1]).group(2)
-                own = own_label(label)
-                m = _id_at_start(label, own[1], True, False) if own and own[0] == "layer" else None
+                ident = layer_heading_id(label)
+                m = _id_at_start(label, ident, True, False) if ident else None
                 if m is None:
                     continue
                 rest = label.lstrip()[m.end():]
@@ -1844,7 +1865,7 @@ class Goal:
                 if title not in titles:
                     continue
                 end = next((nxt - 1 for nxt, nl in heads[i + 1:] if nl <= lvl), len(rm.readme.lines))
-                out.setdefault(rm, []).append((no, end, own[1], title))
+                out.setdefault(rm, []).append((no, end, ident, title))
         return out
 
     def excluded_line(self, rm: Roadmap, line: int) -> bool:
@@ -1924,9 +1945,10 @@ class Goal:
                     for x in clause_refs(rm, "Dependencies", a, False, citations_only=True)]
 
         def layer_stated(u: Unit) -> list[tuple[int, Ref]]:
-            """What a layer item (a layer without sections) needs: the references on every
-            `*Needs:*` and `*Prerequisites:*` line in its text, and in its own `Dependencies`
-            subsection the citations and the ids of its own roadmap."""
+            """What a layer item (a layer without sections of the goal, `work`) needs: the
+            references on every `*Needs:*` and `*Prerequisites:*` line in its text, and in its own
+            `Dependencies` subsection the citations and the ids of its own roadmap, but none written
+            in the text of a layer nested in it that is outside the goal (`clause_refs`)."""
             rm = u.roadmap
             tree.refs(rm)
             rs = [x for no, a, b in rm.needs if u.line <= no <= u.end for x in clause_refs(rm, "*Needs:*", a, True)]
@@ -1949,16 +1971,15 @@ class Goal:
         def work(v: Unit) -> list[Unit]:
             """The items a need of `v` stands for: `v` itself, unless it is a layer with sections,
             which no pull request completes as such (it is done when its sections are): then every
-            section in it, and so on through the layers nested in it. A layer outside the goal
-            (`exclude_layers`) nested in a layer that is not stands for nothing."""
+            section in it, and so on through the layers nested in it. In a layer of the goal, what
+            lies in a nested layer outside the goal (`exclude_layers`) counts for nothing: a layer
+            of the goal whose units all lie in such layers is a layer without sections, an item
+            itself, which needs what its own lines name (`layer_stated`). Never empty."""
             if v not in expanded:
                 parts = v.roadmap.contents(v) if v.kind == "layer" else []
-                if parts:
-                    keep_excluded = self.excluded(v)
-                    expanded[v] = list(dict.fromkeys(w for p in parts for w in work(p)
-                                                     if keep_excluded or not self.excluded(w)))
-                else:
-                    expanded[v] = [v]
+                if not self.excluded(v):
+                    parts = [p for p in parts if not self.excluded(p)]
+                expanded[v] = list(dict.fromkeys(w for p in parts for w in work(p))) if parts else [v]
             return expanded[v]
 
         all_keys: dict[Unit, dict] = collections.defaultdict(lambda: collections.defaultdict(set))

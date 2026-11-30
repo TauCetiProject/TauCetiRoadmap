@@ -1350,6 +1350,128 @@ Zeta §1.1.
         code, output = self.run_script("--stats", root=self.root / "titles1")
         assert f"Layer 2: {COMPARISON}.\n" in output, output
 
+    def test_a_layer_whose_units_are_all_excluded_is_an_item(self) -> None:
+        # a layer stated in one piece, which another roadmap needs: FamClient.1.1 -> FamRoute.Layer1 ->
+        # Alpha.1.2; an excluded comparison layer appended as its child, with a *Needs:* line and a
+        # Dependencies subsection of its own, leaves the layer an item, the chain and both files as
+        # they were
+        route = """# Roadmap: route
+
+## Layer 1: the route
+
+A construction stated in one piece.
+
+*Needs:* Alpha §1.2.
+"""
+        child = f"""
+### Layer 2: {COMPARISON}
+
+#### 2.1 The standard objects
+
+*Needs:* Layer 1; Zeta §1.1.
+
+#### Dependencies
+
+Gamma §2.1.
+"""
+        family = {"Fam": "# Roadmap: f\n\n- [Client](FamClient/README.md)\n- [Route](FamRoute/README.md)\n",
+                  "Fam/FamClient": "# Roadmap: client\n\n### 1.1 Needs the route\n\n*Needs:* FamRoute Layer 1.\n",
+                  "Alpha": "# Roadmap: alpha\n\n### 1.2 Base\n",
+                  "Gamma": "# Roadmap: gamma\n\n### 2.1 Cited only in the excluded layer\n",
+                  "Zeta": "# Roadmap: zeta\n\n### 1.1 Needed only by the comparison\n"}
+        chain = {"FamClient.1.1": ["FamRoute.Layer1"], "FamRoute.Layer1": ["Alpha.1.2"], "Alpha.1.2": []}
+        files = {}
+        for name, text in (("alone", route), ("child", route + child)):
+            root = self.root / f"sole-{name}"
+            self.tree(root, {**family, "Fam/FamRoute": text}, EXCLUDING)
+            code, output = self.run_script("--fix", root=root)
+            assert code == 0 and "error" not in output, output
+            needs = {slug: item["needs"] for slug, item in self.items_of(root).items()}
+            assert needs == chain, (name, needs)
+            code, output = self.run_script(root=root)
+            assert code == 0 and "Umbrellas in sync" in output, output
+            files[name] = [(root / "umbrellas" / f).read_bytes() for f in ("GRH.toml", "GRH-targets.md")]
+        assert files["alone"] == files["child"]
+        code, output = self.run_script("--stats", root=self.root / "sole-child")
+        assert "items: 3 (2 sections, 1 layers without sections)" in output, output
+        assert "layers outside the goal (exclude_layers): 1 in 1 roadmaps, standing for 1 items" in output, output
+
+    def test_a_lettered_layer_is_excluded_by_its_title(self) -> None:
+        # `Layer A`, `Layer PD` and `Layer ALS.F` carry no digit; `Layer notes` carries no id
+        route = f"""# Roadmap: route
+
+## Layer A: {COMPARISON}
+
+### A.1 Under a layer of one letter
+
+*Needs:* Zeta §1.1.
+
+## Layer B: the route
+
+### B.1 Kept
+
+*Needs:* Alpha §1.2.
+
+## Layer PD. {COMPARISON}
+
+### PD.1 Under a layer of two letters
+
+## Layer ALS.F — {COMPARISON}
+
+### ALS.F.1 Under a lettered layer with a dot
+
+## Layer notes: {COMPARISON}
+
+### N.1 Under a heading without a layer id
+"""
+        family = {"Fam": "# Roadmap: f\n\n- [Route](FamRoute/README.md)\n- [Other](FamOther/README.md)\n",
+                  "Fam/FamRoute": route,
+                  "Zeta": "# Roadmap: zeta\n\n### 1.1 Needed only by the comparison\n", **SUPPLIERS}
+        root = self.root / "lettered"
+        self.tree(root, family, EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0 and "error" not in output, output
+        items = self.items_of(root)
+        route_items = sorted(s for s in items if s.startswith(("FamRoute.", "Zeta.")))
+        assert route_items == ["FamRoute.B.1", "FamRoute.N.1"], route_items
+        code, output = self.run_script("--stats", root=root)
+        assert "layers outside the goal (exclude_layers): 3 in 1 roadmaps, standing for 3 items" in output, output
+        for no, ident in ((3, "A"), (15, "PD"), (19, "ALS.F")):
+            assert f"FamRoute/README.md:{no}: Layer {ident}: {COMPARISON}\n" in output, (ident, output)
+        # a need of a unit of a lettered layer names that layer
+        needing = self.root / "lettered-needed"
+        other = "# Roadmap: other\n\n### 1.1 Cites\n\n*Needs:* FamRoute §PD.1.\n"
+        self.tree(needing, {**family, "Fam/FamOther": other}, EXCLUDING)
+        code, output = self.run_script(root=needing)
+        assert code == 1 and "FamOther.1.1 needs FamRoute §PD.1, in FamRoute Layer PD " \
+                             f"({COMPARISON}), which `exclude_layers` sets outside the goal" in output, output
+
+    def test_a_layer_title_may_end_in_a_hash(self) -> None:
+        # as in CommonMark, a closing run of `#` is one after a space: `C#` keeps its `#`, `C ##` is `C`
+        route = """# Roadmap: route
+
+## Layer 1: C#
+
+### 1.1 Under C sharp
+
+## Layer 2: C ##
+
+### 2.1 Under C, with a closing run
+
+### 2.2 Over F#
+"""
+        family = {"Fam": "# Roadmap: f\n\n- [Route](FamRoute/README.md)\n", "Fam/FamRoute": route, **SUPPLIERS}
+        for i, (title, kept) in enumerate([("C#", ["2.1", "2.2"]), ("C", ["1.1"])]):
+            root = self.root / f"hash{i}"
+            self.tree(root, family, UMBRELLA + f'exclude_layers = ["{title}"]\n')
+            code, output = self.run_script("--fix", root=root)
+            assert code == 0 and "error" not in output, output
+            items = self.items_of(root)
+            route_items = sorted(s[len("FamRoute."):] for s in items if s.startswith("FamRoute."))
+            assert route_items == kept, (title, route_items)
+            if title == "C#":                  # an item's title keeps its final `#` as well
+                assert items["FamRoute.2.2"]["desc"] == "§2.2 Over F#", items["FamRoute.2.2"]
+
     def test_the_daily_sync_checks_what_it_wrote_before_it_commits(self) -> None:
         # the check runs on the files `--fix` wrote, outside any condition, before the comparison
         # that ends a run with nothing to do and before the commit: a run whose check fails stops

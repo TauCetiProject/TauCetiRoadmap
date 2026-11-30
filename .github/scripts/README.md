@@ -131,19 +131,24 @@ roadmaps' READMEs:
 - An umbrella file may set `exclude_layers`, a list of layer titles, such as
   `exclude_layers = ["Comparison with the standard theory"]`. A layer of a
   roadmap under `TauCetiRoadmap/<root>/` whose heading's title, the text after
-  `Layer k` and the colon, full stop or dash that follows it, up to the end of
-  the heading with its final punctuation, equals one of these strings (case
-  counts) is outside the goal: it and every unit in its text are not items, and
-  what they need is not followed, so a section of another roadmap that only they
-  need is not in the goal. Nothing written in the text of such a layer creates a
-  need of a unit of the goal: a section without a `*Needs:*` line does not take
-  the citations of a `### Dependencies` subsection of an excluded layer nested
-  in its own. A unit of the goal whose statement of dependency names a unit of
-  such a layer is an error: the check fails, and so does `--fix`, which writes
-  the files without that need; both, and `--stats`, name the unit and the
-  reference. A mention of such a section elsewhere in the text, as in a
-  paragraph that relates a result to the standard theory, is not a statement of
-  dependency and is no error. The units of such a layer stay in the root's area
+  `Layer k` (`k` may be lettered, as in `Layer A` or `Layer PD`) and the colon,
+  full stop or dash that follows it, up to the end of the heading with its final
+  punctuation, equals one of these strings (case counts) is outside the goal:
+  it and every unit in its text are not items, and what they need is not
+  followed, so a section of another roadmap that only they need is not in the
+  goal. As in CommonMark, a closing run of `#` ends a heading only after a space:
+  `## Layer 1: C#` is titled `C#`. Nothing written in the text of such a layer
+  creates a need of a unit of the goal: a section without a `*Needs:*` line does
+  not take the citations of a `### Dependencies` subsection of an excluded layer
+  nested in its own. A layer of the goal whose units all lie in excluded layers
+  nested in it counts as a layer without sections: it is an item and needs what
+  the lines of its text outside those layers name. A unit of the goal whose
+  statement of dependency names a unit of an excluded layer is an error: the
+  check fails, and so does `--fix`, which writes the files without that need;
+  both, and `--stats`, name the unit and the reference. A mention of such a
+  section elsewhere in the text, as in a paragraph that relates a result to the
+  standard theory, is not a statement of dependency and is no error. The units
+  of an excluded layer stay in the root's area
   of the umbrella file, which has no `sections`, so only `--roadmap-targets`
   keeps the worker out of them.
 - The worker rejects a target list with a cycle. A dependency stated on the
