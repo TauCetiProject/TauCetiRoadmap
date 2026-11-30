@@ -27,8 +27,9 @@ everything that this needs, read from the READMEs:
   and `Layer k` are its own roadmap's, and citations (`Name §1.2`, `Name §§1.1–1.3 and 2.4`,
   `Name Layers 3 and 5`, `Name §3.1 or §3.2`, `Name A5.3`, ...) another roadmap's. A parenthesis
   that holds only ids is read as the list it holds (`(Layers 3 or 5)`); one after another
-  roadmap's id locates or details it (`Name A7.RegularL2 (§7.3)`) and is not read. An id
-  followed by `of Name` is that roadmap's alone (`Name §2.1 or §3.4 of Other`). A layer id may be
+  roadmap's id locates or details it (`Name A7.RegularL2 (§7.3)`) and is not read. An id followed
+  by `of Name` is that roadmap's alone (`Name §2.1 or §3.4 of Other`), Name a roadmap's name, not
+  any capitalised word (`Name §2.1 of Fermat's last theorem` is Name's §2.1). A layer id may be
   lettered (`Layer A`, `Layer PD`, `Layer ALS.F`) wherever it may be numeric, at any place of a
   list or a range (`Name Layers B and 8`, `Name Layers A–C`); a range with a lettered end is the
   layer headings of one level from one end to the other, in README order, and no unit carries a
@@ -251,19 +252,27 @@ def _accept(tok: str, prev: str, kind: str, signed: bool) -> bool:
     return prefix(tok) == prefix(prev) or (signed and "." in tok)
 
 
-# `of Name` after an id, or after a range the id opens: that roadmap's (`§3.4 of Name`, `R2–R3 of Name`);
-# not `of Layers 10 and 11`
-OF_NAME = re.compile(r"(?:(?:[ \t]*–[ \t]*|-)(?:§§?[ \t]?)?" + TOK + r")?"
-                     r"[ \t]+of[ \t]+(?:the[ \t]+roadmap[ \t]+)?(?!(?:Layers?|Sections?)\b)[A-Z]")
+def of_name(alt: str) -> str:
+    """`of Name` after a reference, Name one of the roadmaps of the alternation `alt`, plain, after
+    `the roadmap`, or in bold (`§3.4 of Name`, `of Name's`, `of **Name**`): the one test of whether `of`
+    and the word after it name a roadmap. The reverse form (`§3.4 of Name`) reads the reference before
+    it as that roadmap's, and a list leaves such a reference to it (`read_citations`); before `of` and
+    any other word (`§2.1 of Fermat's last theorem`, `of Alphabet`) the list goes on."""
+    return r"[ \t]+of[ \t]+(?:the[ \t]+roadmap[ \t]+)?(?:\*\*)?(" + alt + r")\b(?:\*\*)?"
 
 
-def _continue(text: str, pos: int, first: str, kind: str, signed: bool):
+# what may come between an id and `of Name`: the rest of a range the id opens (`R2–R3 of Name`)
+OF_NAME_LEAD = r"(?:(?:[ \t]*–[ \t]*|-)(?:§§?[ \t]?)?" + TOK + r")?"
+
+
+def _continue(text: str, pos: int, first: str, kind: str, signed: bool, before_of: re.Pattern | None = None):
     """The ids that continue a citation whose first id ends at `pos`:
     [(kind, id, start, range_of, how)]. In a list or a range of layers an id may be numeric or
     lettered (`Layers B and 8`, `Layers 3 and PD`, `Layers A–C`). A parenthesis after an id is an
     aside the list goes on after (`Name Layer 4 (§4.1, the refinement), Layer 6`): it locates the id
     or picks parts of it (`Name A7.RegularL2 (§7.3)`), and its ids are not read. An id followed by
-    `of Name` is left to that form (`Name §2.1 or §3.4 of Other` is Other's §3.4)."""
+    `of Name`, `before_of` (`of_name`), is left to that form (`Name §2.1 or §3.4 of Other` is Other's
+    §3.4)."""
     out, prev = [], first
     while True:
         p = pos
@@ -278,7 +287,7 @@ def _continue(text: str, pos: int, first: str, kind: str, signed: bool):
             lettered = LETTERED_ID_RE.match(text, q) if kind == "layer" and not s else None
             t = lettered or (SIGNED_TOK_RE if s else TOK_RE).match(text, s.end() if s else q)
             if t and (lettered or _accept(t.group(0), prev, kind, signed or bool(s))) \
-                    and not OWN_AFTER.match(text, t.end()) and not OF_NAME.match(text, t.end()):
+                    and not OWN_AFTER.match(text, t.end()) and not (before_of and before_of.match(text, t.end())):
                 out.append((kind, t.group(0).rstrip("."), t.start(), prev, "range"))
                 prev, pos = t.group(0), t.end()
                 continue
@@ -307,7 +316,7 @@ def _continue(text: str, pos: int, first: str, kind: str, signed: bool):
             else:
                 lettered = LETTERED_ID_RE.match(text, q) if kind == "layer" else None
                 t = lettered or HYPH_OR_TOK_RE.match(text, q)
-            if not t or OWN_AFTER.match(text, t.end()) or OF_NAME.match(text, t.end()):
+            if not t or OWN_AFTER.match(text, t.end()) or before_of and before_of.match(text, t.end()):
                 continue
             tok = t.group(0).rstrip(".")
             if s and has_digit(tok) or lw or lettered or _accept(tok, prev, kind, signed):
@@ -337,7 +346,7 @@ def extra_patterns(names) -> list[tuple[str, re.Pattern]]:
         ("quoted", re.compile(r"\b(" + alt + r")\b,?[ \t]+\"(?:§§?[ \t]?(?P<sec>" + SIGNED_TOK + r")|Layers?[ \t]+"
                               r"(?P<layer>" + LAYER_ANY + "))")),
         ("reverse", re.compile(r"(?:§[ \t]?(?P<sec>" + SIGNED_TOK + r")|\bLayer[ \t]+(?P<layer>" + LAYER_ANY
-                               + r"))[ \t]+of[ \t]+(?:the[ \t]+roadmap[ \t]+)?(" + alt + r")\b")),
+                               + r"))" + of_name(alt))),
     ]
 
 
@@ -391,6 +400,7 @@ def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
             i = text.find(n, i + 1)
     hit = sorted(hit)
     pattern = cite_pattern(present)
+    before_of = re.compile(OF_NAME_LEAD + of_name(name_alternation(present)))   # left to the reverse form
     out: list[Cite] = []
     taken: set[int] = set()                      # offsets of names already read
     for no in hit:
@@ -403,13 +413,13 @@ def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
             ext = LAYER_SUFFIX.match(line, m.end()) if layer else None
             if ext:                                      # `Layer 6A`: the base pattern read `6`
                 first, end, form = first + ext.group(0), m.end() + len(ext.group(0)), "base+suffix"
-            if OF_NAME.match(line, end):                 # `Name, §3.4 of Other`: Other's (the reverse form)
+            if before_of.match(line, end):               # `Name, §3.4 of Other`: Other's (the reverse form)
                 continue
             at = off + m.start()
             first_at = off + m.start("layer" if layer else "sec" if m.group("sec") else "pre")
             out.append(Cite(citer, no, at, m.group(1), kind, first, form, None, first_at))
             op = opener(m.group(0))
-            for k, ident, p, rng, how in _continue(text, off + end, first, kind, bool(m.group("sec"))):
+            for k, ident, p, rng, how in _continue(text, off + end, first, kind, bool(m.group("sec")), before_of):
                 out.append(Cite(citer, _line_of(starts, p), at, m.group(1), k, ident, f"list/{how}/{op}", rng, p))
     # a citation wrapped across one line break inside a paragraph (`... InductionRestriction` /
     # `Layer 2; ...`): the base pattern on the text with line breaks as spaces (same offsets)
@@ -429,12 +439,12 @@ def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
         ext = LAYER_SUFFIX.match(text, m.end()) if layer else None
         if ext:
             first, end = first + ext.group(0), m.end() + len(ext.group(0))
-        if OF_NAME.match(text, end):
+        if before_of.match(text, end):
             continue
         first_at = m.start("layer" if layer else "sec" if m.group("sec") else "pre")
         out.append(Cite(citer, ln, m.start(), m.group(1), kind, first, "wrapped", None, first_at))
         op = opener(m.group(0))
-        for k, ident, p, rng, how in _continue(text, end, first, kind, bool(m.group("sec"))):
+        for k, ident, p, rng, how in _continue(text, end, first, kind, bool(m.group("sec")), before_of):
             out.append(Cite(citer, _line_of(starts, p), m.start(), m.group(1), k, ident, f"wrapped+list/{how}/{op}",
                             rng, p))
     for form, pat in extra_patterns(present):
@@ -459,7 +469,7 @@ def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
                     kind, first, signed, end, group = "layer", m.group("layer"), False, m.end("layer"), "layer"
                 else:
                     kind, first, signed, end, group = "section", m.group("sec").rstrip("."), True, m.end("sec"), "sec"
-                if form != "reverse" and OF_NAME.match(line, end):
+                if form != "reverse" and before_of.match(line, end):
                     continue
                 taken.add(npos)
                 at = off + m.start()
@@ -469,7 +479,7 @@ def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
                 if form == "reverse":
                     continue
                 op = opener(m.group(0))
-                for k, ident, p, rng, how in _continue(text, off + end, first, kind, signed):
+                for k, ident, p, rng, how in _continue(text, off + end, first, kind, signed, before_of):
                     out.append(Cite(citer, _line_of(starts, p), at, name, k, ident, f"{form}+list/{how}/{op}", rng, p))
     return out
 

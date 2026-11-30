@@ -435,6 +435,9 @@ COMPOSE_POOLS = {"section": ["2.1", "3.1", "A.1", "B.1"], "bare id": ["2.1", "3.
 SECTION_LIKE = {"section", "section range"}
 LAYER_LIKE = {"layer", "lettered layer", "layer range", "lettered range", "mixed range"}
 JOINERS = [", ", " and ", " or ", ", and ", ", or "]
+# phrases after a member that name nothing: `of` and a capitalised word that is no roadmap, other prepositions
+DISTRACTORS = ["of Fermat’s last theorem", "of Theorem 3", "of Hecke operators", "of Layer-wise bounds",
+               "of Section-level data", "in Lemma A", "for Galois groups"]
 COMPOSE_QUALIFIERS = {"FamRoute": [("local", None), ("front", "Alpha"), ("behind", "Alpha")],
                       "FamOther": [("front", "FamRoute"), ("front", "Alpha"), ("behind", "FamRoute"),
                                    ("behind", "Alpha")]}
@@ -476,6 +479,16 @@ COMPOSE_UNREAD = {
         "`Layers A-C`: a lettered id is never followed by a hyphen and a word character (`C-1`, `B-modules`)",
     "section range across prefixes": "`§§B.1–D.1`: sections have no order across letter prefixes",
     "parenthesis opening with a joiner": "`§2.1 (or §3.1)` is a descriptive aside",
+    # with a distractor after a member (`DISTRACTORS`):
+    "own id before `of` and a word":
+        "the citer's own ids right before `of` and a capitalised word are left to the `of Name` form even when "
+        "the word names no roadmap (`§2.1 of Theorem 3`): the local reader tests for a capital, not `of_name`",
+    "unnamed member after a distractor":
+        "a list does not go on past a phrase (`Alpha §2.1 in Lemma A and §3.1`): a reference after one needs a "
+        "name of its own",
+    "cue across a distractor":
+        "a cue reaches a list, not past a phrase in it (`no Alpha §2.1 of Hecke operators and FamRoute §3.1 "
+        "input`) nor after it (`Alpha §2.1 of Hecke operators are not needed`)",
 }
 
 
@@ -499,7 +512,7 @@ def compose_meaning(home: str, members: list, cue: str) -> tuple[set, set]:
     needs, excluded = set(), set()
     if cue != "no cue":
         return needs, excluded
-    for kind, ident, qual, name, _written, gloss in members:
+    for kind, ident, qual, name, _written, gloss, _distractor in members:
         roadmap = home if qual == "local" else name
         named = compose_layers(kind, ident)
         own = named[0][0]
@@ -528,9 +541,10 @@ def compose_text(members: list, joiners: list, plural: bool, paren: str, cue: st
         return ("Layers " if first or kind in LAYER_LIKE - {"layer", "lettered layer"} else "Layer ") + ident
 
     parts = []
-    for i, (kind, ident, qual, name, written, gloss) in enumerate(members):
+    for i, (kind, ident, qual, name, written, gloss, distractor) in enumerate(members):
         text = body(kind, ident, plural and i == 0, plural and i > 0)
         text = f"{name} {text}" if qual == "front" and written else f"{text} of {name}" if qual == "behind" else text
+        text += f" {distractor}" if distractor else ""
         own = compose_layers(kind, ident)[0][0] + ".1"
         parts.append(text + {None: "", "words": " (the gloss)", "id": f" (§{own}, the gloss)"}[gloss])
 
@@ -550,8 +564,14 @@ def compose_exclusion(home: str, members: list, plural: bool, paren: str, cue: s
     if cue != "no cue" and any(m[2] == "behind" and m[0] not in ("section", "layer", "lettered layer")
                                for m in members):
         return "unread form under a cue"
-    for i, (kind, _ident, qual, name, written, _gloss) in enumerate(members):
+    for i, (kind, _ident, qual, name, written, _gloss, distractor) in enumerate(members):
         prev = members[i - 1] if i else None
+        if distractor and qual == "local" and distractor.startswith("of "):
+            return "own id before `of` and a word"
+        if prev and prev[6] and (qual == "local" or not written):
+            return "unnamed member after a distractor"
+        if cue != "no cue" and distractor and (i < len(members) - 1 or cue in ("negation after", "consumer after")):
+            return "cue across a distractor"
         if (qual, name) not in COMPOSE_QUALIFIERS[home] or (not written and not (
                 qual == "front" and prev and prev[2] == "front" and prev[3] == name)):
             return "invalid"
@@ -611,15 +631,15 @@ def compose_cases() -> tuple[list[dict], dict]:
         cases.append({"home": home, "text": text, "members": members, "plural": plural, "paren": paren,
                       "cue": cue, "joiners": joiners, "meaning": compose_meaning(home, members, cue), "citer": citer})
 
-    def member(choice, ident=None, gloss=None):
+    def member(choice, ident=None, gloss=None, distractor=None, source=rng):
         kind, qual, name, written = choice
-        return (kind, ident or rng.choice(COMPOSE_POOLS[kind]), qual, name, written, gloss)
+        return (kind, ident or source.choice(COMPOSE_POOLS[kind]), qual, name, written, gloss, distractor)
 
     for home, opts in choices.items():
         for kind, qual, name, written in opts:
             for ident, plural, paren, cue in itertools.product(COMPOSE_POOLS[kind], (False, True), ("none", "whole"),
                                                                CUE_KINDS):
-                add(home, [(kind, ident, qual, name, written, None)], [], plural, paren, cue)
+                add(home, [(kind, ident, qual, name, written, None, None)], [], plural, paren, cue)
         for first, second in itertools.product(opts, repeat=2):
             for joiner in JOINERS:
                 add(home, [member(first), member(second)], [joiner], False, "none", "no cue")
@@ -632,6 +652,23 @@ def compose_cases() -> tuple[list[dict], dict]:
                            for _ in range(n)]
                 add(home, members, [rng.choice(JOINERS) for _ in range(n - 1)], rng.random() < 0.3,
                     rng.choice(("none", "whole", "tail")), rng.choice(list(CUE_KINDS)))
+    # the same with a distractor after a member, drawn apart so that the statements above stay as they are
+    drawn = random.Random(32250)
+    for home, opts in choices.items():
+        for kind, qual, name, written in opts:
+            for ident, distractor, cue in itertools.product(COMPOSE_POOLS[kind], DISTRACTORS, CUE_KINDS):
+                add(home, [(kind, ident, qual, name, written, None, distractor)], [], False, "none", cue)
+        for n, count in ((2, 1500), (3, 1500)):
+            target = len(cases) + count
+            for _ in range(50 * count):
+                if len(cases) >= target:
+                    break
+                marks = [drawn.random() < 0.5 for _ in range(n)]
+                marks[drawn.randrange(n)] = True
+                members = [member(drawn.choice(opts), distractor=drawn.choice(DISTRACTORS) if mark else None,
+                                  source=drawn) for mark in marks]
+                add(home, members, [drawn.choice(JOINERS) for _ in range(n - 1)], drawn.random() < 0.3, "none",
+                    drawn.choice(list(CUE_KINDS)))
     return cases, kept_out
 
 
@@ -2151,6 +2188,32 @@ Gamma §2.1.
         self.tree(root, {**lettered_family("B.1", "FamRoute §9.1 and §8.1 of Layer 8"), "Alpha": alpha}, EXCLUDING)
         code, output = self.run_script("--fix", root=root)
         assert code == 1 and excluded_error("other", "§8.1", "8") in output, output
+
+    def test_of_and_a_word_that_names_no_roadmap_keeps_the_citation(self) -> None:
+        # `of` and a capitalised word that names no roadmap leave a citation whole: `FamRoute §8.1 of Fermat’s last
+        # theorem` names the excluded §8.1, `Alpha §1.2 of Fermat’s last theorem` needs Alpha.1.2. `of Alpha`, in
+        # every form the reverse reader takes (`of_name`: plain, possessive, before a comma or a full stop, in code
+        # font, with the package prefix, in bold, after `the roadmap`), gives §8.1 to Alpha once; `of Alphabet` and
+        # `of Alph` name no roadmap, and §8.1 stays FamRoute's
+        alpha = SUPPLIERS["Alpha"] + "\n## Layer 8: eight\n\n### 8.1 Alpha's eight\n"
+        cases = [("the proof in FamRoute §8.1 of Fermat’s last theorem", 1, []),
+                 ("the proof in Alpha §1.2 of Fermat’s last theorem", 0, ["Alpha.1.2"])]
+        cases += [(f"FamRoute §9.1 or §8.1 of {name}", 0, ["Alpha.8.1", "FamRoute.9.1"])
+                  for name in ("Alpha", "Alpha’s eight", "Alpha, as stated", "`Alpha`", "TauCetiRoadmap.Alpha",
+                               "**Alpha**", "the roadmap Alpha")]
+        cases += [(f"FamRoute §9.1 or §8.1 of {word}", 1, ["FamRoute.9.1"]) for word in ("Alphabet soup", "Alph")]
+
+        def run(n_case):
+            n, (line, code, needs) = n_case
+            root = self.root / f"of-word{n}"
+            self.tree(root, {**lettered_family("B.1", line), "Alpha": alpha}, EXCLUDING)
+            got, output = self.run_script("--fix", root=root)
+            return line, (got, ERROR_LINE.findall(output), self.items_of(root)["FamOther.1.1"]["needs"]), \
+                (code, [("FamOther.1.1", "8")] if code else [], needs)
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=min(16, os.cpu_count() or 4)) as pool:
+            for line, got, expected in pool.map(run, enumerate(cases)):
+                assert got == expected, (line, got, expected)
 
     def test_a_quoted_heading_wrapped_over_a_line_ends_at_its_quote(self) -> None:
         # a cue after a quoted heading reaches it when the heading wraps onto the next line of its paragraph
