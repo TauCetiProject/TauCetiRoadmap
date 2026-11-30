@@ -99,16 +99,17 @@ factorisation theorems.
    gives an efficient bound. This is the bookkeeping rule used throughout.
 5. **Circle.** `‖x‖_{ℝ/ℤ}` is Mathlib's norm on `UnitAddCircle`, the distance to the nearest
    integer. `e(x) = exp(2πix)`. `{x} = x − ⌈x − 1/2⌉ ∈ (−1/2, 1/2]` is the signed fractional
-   part, as in LSS §2.5.
+   part (`signedFract`), as in LSS §2.5.
 6. **Characters.** A horizontal character is a continuous homomorphism `η : G → ℝ/ℤ` that is
    trivial on `Γ` (NilmanifoldsAndNilsequences 4.4, PolynomialOrbitsAndCubeGroups Convention 6).
-   It is `η(x) = k · ψ(x) mod 1` for a unique `k ∈ ℤ^d`, and its *size* is `|η| = |k|_∞` (GT,
-   Definition 2.6; LSS, Definition 3.11). LSS and Leng use real-valued characters with
-   `η(Γ) ⊆ ℤ`. Since `G` is simply connected these lift uniquely, with the same `k`: the *real
-   lift* of `η` is the continuous homomorphism `x ↦ k · ψ(x)` from `G` to `ℝ`. Throughout,
-   `ker η` means the kernel of the real lift, a closed connected subgroup. The kernel of `η`
-   itself contains `Γ` and is never meant. A
-   `T`-vertical frequency, for a rational connected subgroup `T` of the centre, is a continuous
+   It is `η(x) = k · ψ(x) mod 1` for a unique `k ∈ ℤ^d` (`IsHorizCharOf`), and its *size* is
+   `|η| = |k|_∞` (`HorizSizeLE`; GT, Definition 2.6; LSS, Definition 3.11). LSS and Leng use
+   real-valued characters with `η(Γ) ⊆ ℤ`. Since `G` is simply connected these lift uniquely,
+   with the same `k`: the *real lift* of `η` is the continuous homomorphism `x ↦ k · ψ(x)` from
+   `G` to `ℝ` (`horizLift`). Throughout, `ker η` means the kernel of the real lift, a closed
+   connected subgroup. The kernel of `η` itself contains `Γ` and is never meant. That `η ∘ g` is
+   a polynomial phase (0.1) of smoothness norm at most `B` is `SmoothNormLE`. A `T`-vertical
+   frequency, for a rational connected subgroup `T` of the centre, is a continuous
    homomorphism `ξ : T → ℝ` with `ξ(T ∩ Γ) ⊆ ℤ`, and `F` has it when `F(ux) = e(ξ(u)) F(x)` for
    `u ∈ T` (LSS, Definition 2.15). Its size `|ξ|` is LSS's height (Definition 3.13). For
    `T = G_s` this is NilmanifoldsAndNilsequences' `HasVerticalFrequency`. Level-`i`
@@ -117,7 +118,8 @@ factorisation theorems.
 7. **Rational subgroups.** A closed connected subgroup `G′` is `Q`-rational when its Lie algebra
    has a basis of `Q`-height rational combinations of the Mal'cev basis (GT, Definition 2.5;
    LSS, Definition 3.6). By NilmanifoldsAndNilsequences 2.2, it then carries a Mal'cev
-   presentation of complexity at most `C (MQ)^E`, with `Γ ∩ G′` as lattice.
+   presentation of complexity at most `C (MQ)^E`, with `Γ ∩ G′` as lattice. `IsRationalSubgroup`
+   records such a presentation together with a bound on the coordinates of its basis elements.
 8. **Names.** Names in code font are declarations of Mathlib, of the pinned Tau Ceti, of
    [`Suggested.lean`](Suggested.lean) (namespace `TauCetiRoadmap.NilsequenceEquidistribution`),
    or of the Suggested files of cited roadmaps, named there. Italic names are proposed names of
@@ -172,12 +174,18 @@ Prove, with `C` and `E` depending only on `s` and `ℓ`:
   the `N_i` cannot be dropped. With `N = 1`, `ε = 0` and `p(n) = α₀ + α₁ n` with `α₀ = 0` and
   `α₁` irrational, the hypothesis holds and no `q` makes `q α₁` vanish.
 - **many shifts** (Leng, Lemma 4.2, the analogue of GT, Lemma 7.6): let `P`, `Q` be real
-  polynomials on `ℤ^ℓ` of degree at most `s`, with `P(0) = Q(0) = 0` and `Q(e_i) = 0`, and
-  `σ : ℤ^ℓ → ℝ^ℓ` arbitrary. Suppose that for at least `ρ|N⃗|` shifts `h ∈ [N⃗]`,
-  `‖P(n) + Q(n + h) − Q(n) + σ(h) · n‖_{C^∞[N⃗]} ≤ ρ^{−1}`. Then some nonzero `|q| ≤ C ρ^{−E}`
-  has `‖q(σ(h) · n + Σ_i P(e_i) n_i + Σ_{i,j} ∂_{e_i}∂_{e_j}Q(0) n_i h_j)‖_{C^∞[N⃗]} ≤ C ρ^{−E}`
-  for at least `ρ^E |N⃗| / C` of these shifts. When `σ = 0`, the same `q` controls
+  polynomials on `ℤ^ℓ` of degree at most `s`, with `P(0) = Q(0) = 0` and `Q(e_i) = 0`,
+  `σ : ℤ^ℓ → ℝ^ℓ` arbitrary, `0 < ρ < 1/2` and `min_i N_i ≥ C ρ^{−E}`. Suppose that for at least
+  `ρ|N⃗|` shifts `h ∈ [N⃗]`, `‖P(n) + Q(n + h) − Q(n) + σ(h) · n‖_{C^∞[N⃗]} ≤ ρ^{−1}`. Then some
+  nonzero `|q| ≤ C ρ^{−E}` has
+  `‖q(σ(h) · n + Σ_i P(e_i) n_i + Σ_{i,j} ∂_{e_i}∂_{e_j}Q(0) n_i h_j)‖_{C^∞[N⃗]} ≤ C ρ^{−E}` for at
+  least `ρ^E |N⃗| / C` of these shifts. When `σ = 0`, the same `q` controls
   `‖q P(e_i)‖_{ℝ/ℤ} ≤ C ρ^{−E}/N_i` and `‖q ∂_{e_i}∂_{e_j}Q(0)‖_{ℝ/ℤ} ≤ C ρ^{−E}/(N_i N_j)`.
+  Leng prints no lower bound on the `N_i`, but the proof uses the recurrence lemma above, which
+  needs it. Without it the statement fails: for `ℓ = 2`, `N⃗ = (1, N)`, `P = 0`, `σ = 0` and
+  `Q(n) = √2 n₁n₂`, every shift is `h = (0, h₂)` and `Q(n + h) − Q(n) = √2 h₂ n₁` has
+  `C^∞[N⃗]`-norm `‖√2 h₂‖_{ℝ/ℤ} ≤ 1/2`, while `‖q √2‖_{ℝ/ℤ} ≤ C ρ^{−E}/N` fails for large `N`,
+  since `‖q √2‖_{ℝ/ℤ} ≥ 1/(3|q|)`.
 
 *Route:* the one-variable recurrence lemma is ProbabilisticAndMetricNumberTheory
 `vinogradov_lemma` for the linear term, combined with `weyl_sum_coefficients_inverse` applied to
@@ -276,9 +284,11 @@ least `δN` integers `h ∈ [N]`, with `{·}` taken coordinatewise, then one of 
 
 Here `C` is absolute. Prove also the multiparameter form (Leng, Lemma 3.2). The hypothesis there
 is that `β · n + Σ_j n_j a_j · {Σ_i α_i h_i}` has `C^∞[N⃗]`-norm at most `K` for `δ|N⃗|` shifts
-`h ∈ [N⃗]`, with `a_j, α_i ∈ ℝ^d`, and the conclusion bounds `‖η_k · α_j‖_{ℝ/ℤ}` and
-`|w_i · a_j|` by `(δ/(dℓM))^{−C(d+ℓ)} K/N_j`. Prove further its corollary with an additional
-bilinear term `Σ_{i,j} γ_{ij} n_i h_j` (Leng, Corollary 3.1).
+`h ∈ [N⃗]`, with `a_j, α_i ∈ ℝ^d`. The conclusion is that either some `i` has
+`N_i ≤ C (δ/((dℓ)^{d+ℓ} M))^{−C}` or `K/N_i > 1/(100ℓ)`, or `w_i`, `η_k` as above bound
+`‖η_k · α_j‖_{ℝ/ℤ}` and `|w_i · a_j|` by `(δ/(dℓM))^{−C(d+ℓ)} K/N_j`. Prove further its corollary
+with an additional bilinear term `Σ_{i,j} γ_{ij} n_i h_j` (Leng, Corollary 3.1), which has the
+same two exceptional alternatives.
 
 *Route:* (Leng §3.2–3.4.) The set of `h` with `{α h}` in a small box near a recurrent value is
 a Bohr set in `ℤ`. Lifted to `ℤ × ℤ^d`, it is the set of lattice points of a convex body, and
@@ -380,7 +390,11 @@ Prove, with efficient bounds in the rationality:
 - the join of `Q`-rational normal subgroups is `(MQ)^{C d^E}`-rational (LSS, Fact 3.7, from
   NilpotentLieHeightsAndFiltrations 2.3, generated subalgebras);
 - **rational conjugates** (GT, Lemma A.13): for a `Q`-rational subgroup `H` and a `Q`-rational
-  element `τ`, `τ⁻¹ H τ` is `(MQ)^{C d^E}`-rational, and `τ⁻¹ H τ ∩ Γ` is cocompact in it.
+  element `τ` with `|ψ(τ)| ≤ Q`, `τ⁻¹ H τ` is `(MQ)^{C d^E}`-rational, and `τ⁻¹ H τ ∩ Γ` is
+  cocompact in it. The bound on `ψ(τ)` cannot be dropped. On the Heisenberg group with
+  `[X, Y] = Z`, `τ = exp(nY) ∈ Γ` conjugates `exp(ℝX)` to the subgroup with Lie algebra
+  `ℝ(X + nZ)`, and every spanning vector `(a/b)(X + nZ)` has a coefficient of height at least
+  `√n`.
 
 *Needs:* NilmanifoldsAndNilsequences 2.2, 4.3; NilpotentLieHeightsAndFiltrations 1.2, 2.3.
 
@@ -391,8 +405,10 @@ Prove:
 - **basepoint** (Leng, Lemma 2.1): every nilsequence `F(g(n)Γ)` equals `F̃(g̃(n)Γ)` with
   `g̃(0) = 1`, `|ψ(g̃(e_i))| ≤ 1/2`, `‖F̃‖_Lip ≤ M^{C d^E} ‖F‖_Lip`. Moreover `η ∘ g` and `η ∘ g̃`
   have equal smoothness norms for every horizontal character `η`, and vertical frequencies are
-  kept. *Route:* with the fundamental domain of NilmanifoldsAndNilsequences 2.4 (Lemma A.14
-  there) and 4.2, put `g₁(n) = {g(0)}⁻¹ g(n) [g(0)]⁻¹` and
+  kept. Here `x = {x}[x]` with `[x] ∈ Γ` and `ψ({x}) ∈ (−1/2, 1/2]^d`, the centred variant of
+  the fundamental domain of NilmanifoldsAndNilsequences 2.4 (GT, Lemma A.14), which is stated
+  there for `[0, 1)^d`. Prove the centred variant in the same way, coordinate by coordinate.
+  *Route:* with it and NilmanifoldsAndNilsequences 4.2, put `g₁(n) = {g(0)}⁻¹ g(n) [g(0)]⁻¹` and
   `g̃(n) = g₁(n) ∏_i [g₁(e_i)]^{−n_i}`, so that `g̃(e_i) = {g₁(e_i)}` (Leng's proof of Lemma 2.1).
   The integer parts are those of the normalised `g₁`. With those of `g`, the circle sequence
   `g(n) = 0.7 + 0.9n` would give `g̃(n) = −1.1n` and not `−0.1n`.
@@ -400,7 +416,8 @@ Prove:
   size at most `L`, the nilsequence descends to `G/ker ξ`. This quotient has one-dimensional
   `G_(t)`-image, complexity at most `(ML)^{C d^E}`, the same horizontal torus when `t ≥ 2`, and
   horizontal characters of size `Q` there have size at most `(LQM)^{C d^E}` on `G`. The descended
-  function is `(ML)^{C d^E}`-Lipschitz (LSS, Lemma 3.10; NilmanifoldsAndNilsequences 2.5).
+  function `F̃` has `‖F̃‖_Lip ≤ (ML)^{C d^E} ‖F‖_Lip` (LSS, Lemma 3.10; NilmanifoldsAndNilsequences
+  2.5).
 - **efficient vertical expansion** (Leng, Lemma A.6): for a `Q`-rational central subgroup `H`,
   an `L`-Lipschitz `F` and `0 < δ < 1/100`, `F` is within `δ` everywhere of
   `Σ_{|ξ| ≤ (δ/(QL))^{−C d^E}} F_ξ`, where each `F_ξ` has `H`-vertical frequency `ξ` and Lipschitz
@@ -451,9 +468,9 @@ modulo the diagonal. Prove the quantitative facts (Leng, Lemma A.3; GT, Proposit
 Lemma 7.4):
 
 - `G^□` and `G^□/Δ(G_s)` have complexity at most `M^{C d^E}`;
-- for `F` with `‖F‖_Lip ≤ L` and `|ψ(a)| ≤ 1/2`, `F^□(x, y) = F(a x) conj F(y)` has
-  `‖F^□‖_Lip ≤ (ML)^{C d^E}`. If `F` has `G_s`-frequency `ξ`, `F^□` is `Δ(G_s)`-invariant and
-  descends to `G^□/Δ(G_s)`;
+- for `F` with `‖F‖_Lip ≤ L` and `|ψ(a)| ≤ 1/2` (as for `a = {x}` in the centred fundamental
+  domain of 2.4), `F^□(x, y) = F(a x) conj F(y)` has `‖F^□‖_Lip ≤ (ML)^{C d^E}`. If `F` has
+  `G_s`-frequency `ξ`, `F^□` is `Δ(G_s)`-invariant and descends to `G^□/Δ(G_s)`;
 - **horizontal characters of the square** (GT, Lemma 7.5): every horizontal character of `G^□`
   is uniquely `η(g′, g) = η₁(g) + η₂(g′ g⁻¹)`, with `η₁` a horizontal character of `G` and `η₂`
   a character of `G₂` trivial on `[G, G₂]` and on `Γ ∩ G₂`. If `|η| ≤ Q` then
@@ -480,8 +497,9 @@ Lemma 7.4):
 (`0 < δ < 1/10`). Let `g ∈ poly(ℤ^ℓ, G_•)` satisfy `|E_{n ∈ [N⃗]} F(g(n)Γ)| ≥ δ`. Then either
 `min_i N_i ≤ (M/δ)^{C d^E}`, or there are `1 ≤ r ≤ dim G/[G, G]` and linearly independent
 horizontal characters `η₁, …, η_r` of size at most `(M/δ)^{C d^E}` with
-`‖η_j ∘ g‖_{C^∞[N⃗]} ≤ (M/δ)^{C d^E}`, such that `ξ([[[w₁, w₂], w₃], …, w_t]) = 0` for all
-`w₁, …, w_t ∈ ⋂_j ker η_j`, the common kernel of the real lifts `x ↦ k_j · ψ(x)` (Convention 6).
+`‖η_j ∘ g‖_{C^∞[N⃗]} ≤ (M/δ)^{C d^E}`, such that `ξ([[[w₁, w₂], w₃], …, w_t]) = 0` (the
+left-normed commutator `leftNormedComm`) for all `w₁, …, w_t ∈ ⋂_j ker η_j`, the common kernel
+of the real lifts `x ↦ k_j · ψ(x)` (Convention 6).
 Dependent characters can be discarded without changing that kernel, and independence gives
 `r ≤ dim G/[G, G]`, since every real lift vanishes on `[G, G]`. LSS states the conclusion
 with `0 ≤ r` and absorbs the case in which `G` has step less than its nominal step (LSS,
@@ -578,10 +596,11 @@ argument below is only carried out in LSS for cubes.
 *Route:* LSS §5. For one-dimensional `T`, iterate 3.1 at most `s` times. At stage `k` pass to
 `G^{k}/ker ξ_k`, whose step is smaller. 2.5 (lemma I) turns the characters into a factorisation
 on a sub-progression of `[N]^ℓ`. Lift the factors back along the quotient maps with Mal'cev lifts
-of efficient height, and conjugate the output subgroup by a rational element (2.3, rational
-conjugates). For general `T`, quotient by `ker ξ` (LSS, Lemma 3.10), apply the one-dimensional
-case, and lift as in LSS's proof of Corollary 5.5. The discrepancy `ker ξ ≤ H′` is central and
-is moved into `g′`.
+of efficient height, and conjugate the output subgroup by a rational element `τ` with
+`d_G(τ, 1) ≤ (M/δ)^{C d^E}` (LSS, Step 5 of the proof of Theorem 5.4). Its coordinates are then
+bounded, as the rational conjugates of 2.3 need. For general `T`, quotient by `ker ξ` (LSS,
+Lemma 3.10), apply the one-dimensional case, and lift as in LSS's proof of Corollary 5.5. The
+discrepancy `ker ξ ≤ H′` is central and is moved into `g′`.
 
 *Needs:* 3.1, 2.2–2.5.
 
@@ -620,8 +639,9 @@ presentation of complexity at most `M` whose lattice is `Γ ∩ G′`, and a fac
 
 *Route:* GT §10. Iterate 4.2 with a decreasing sequence of tolerances `δ₁ > δ₂ > ⋯`. Each step
 replaces `G` by a proper rational subgroup (with the Mal'cev presentation of
-NilmanifoldsAndNilsequences 2.2), so there are at most `d` steps. Products of smooth sequences
-are smooth (2.2), and rational factors are moved across with rational conjugates (2.3). The
+NilmanifoldsAndNilsequences 2.2), so there are at most `d` steps. No conjugation is needed:
+`g = ε₁ g₁ γ₁` and `g₁ = ε₂ g₂ γ₂` give `g = (ε₁ ε₂) g₂ (γ₂ γ₁)`, and products of smooth
+sequences are smooth and products of rational sequences are rational (2.2). The
 dimension-dependent number of steps is why the bound here is polynomial and not efficient. The
 lower bound on the `N_i` for `ℓ ≥ 2` gives the hypothesis of 4.2 at every step. GT's printed
 Theorem 10.2 has no such hypothesis. The note at GT's Theorem 8.6 and the erratum [GT-E] exclude
@@ -634,11 +654,12 @@ small `N_i` in the multiparameter results of GT §§8–10. For `ℓ = 1` none i
 **Theorem** (GT, Corollary 1.20). Let the presentation have complexity at most `1/δ` and
 `ℓ = 1`. Then `[N]` is a union of arithmetic progressions `P₁, …, P_k` of common difference
 `1 ≤ q ≤ δ^{−C}` and lengths at least `δ^C N`, with `C` depending on `d` and `s`. Each orbit
-`(g(n)Γ)_{n ∈ P_i}` is within `δ` of equidistributed on the sub-nilmanifold `x_i G′ y_i Γ/Γ`,
-for the Haar measure of PolynomialOrbitsAndCubeGroups 2.3. Here `x_i ∈ G`, `y_i` is
-`δ^{−C}`-rational, and `G′` is `δ^{−C}`-rational. *Route:* 4.3 with `A` large. On progressions
-of difference the period of `γ` and length `δ^C N`, `γ` is constant and `ε` moves by at most `δ`
-(2.2).
+`(g(n)Γ)_{n ∈ P_i}` is within `δ` of equidistributed on the sub-nilmanifold `x_i G′ y_i Γ/Γ`:
+`|E_{n ∈ P_i} F(g(n)Γ) − ∫ F dμ_i| ≤ δ ‖F‖_Lip` for every Lipschitz `F` on `G/Γ`, where `μ_i` is
+the Haar measure of the sub-nilmanifold (PolynomialOrbitsAndCubeGroups 2.3). Here `x_i ∈ G`,
+`y_i` is `δ^{−C}`-rational, and `G′` is `δ^{−C}`-rational. *Route:* 4.3 with `A` large. On
+progressions of difference the period of `γ` and length `δ^C N`, `γ` is constant and `ε` moves
+by at most `δ` (2.2).
 
 *Needs:* 4.3, 2.2; PolynomialOrbitsAndCubeGroups 2.3.
 

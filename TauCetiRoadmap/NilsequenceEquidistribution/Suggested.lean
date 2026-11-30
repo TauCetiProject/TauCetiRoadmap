@@ -228,9 +228,10 @@ section Layer1
 /-- The signed fractional part `{x} = x - ⌈x - 1/2⌉ ∈ (-1/2, 1/2]` (README Convention 5). -/
 noncomputable def signedFract (x : ℝ) : ℝ := x - ⌈x - 1 / 2⌉
 
-/-- **The refined bracket polynomial lemma** (Leng, Lemma 3.1; README 1.2). -/
-theorem refined_bracket_polynomial (d : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (δ M K β : ℝ) (α a : Fin d → ℝ),
+/-- **The refined bracket polynomial lemma** (Leng, Lemma 3.1; README 1.2). The constant `C` is
+absolute: it is chosen before the dimension `d`. -/
+theorem refined_bracket_polynomial :
+    ∃ C : ℝ, 0 < C ∧ ∀ (d N : ℕ) (δ M K β : ℝ) (α a : Fin d → ℝ),
       0 < δ → δ < 1 / 10 → 1 ≤ M → 2 ≤ K → 2 ≤ N → (∀ i, |a i| ≤ M) →
       δ * N ≤ ((Finset.range N).filter fun h : ℕ =>
         ‖((β + ∑ i, a i * signedFract (α i * h) : ℝ) : UnitAddCircle)‖ < K / N).card →
@@ -285,9 +286,10 @@ LSS, Definition 3.16). -/
 def IsRationalSeq (Q : ℕ) (γ : (Fin ℓ → ℤ) → G) : Prop :=
   ∃ q : ℕ, 1 ≤ q ∧ q ≤ Q ∧ ∀ n l, ∃ z : ℤ, (q : ℝ) * P.coord (γ n) l = z
 
-/-- **Products of smooth sequences are smooth** (GT, Lemma 10.1; README 2.2). -/
-theorem IsSmooth.mul (d s ℓ : ℕ) :
-    ∃ C E : ℕ, ∀ {G : Type*} [Group G] [TopologicalSpace G] (P : MalcevPresentation G d s)
+/-- **Products of smooth sequences are smooth** (GT, Lemma 10.1; README 2.2), with an efficient
+bound: `C` and `E` are chosen before the dimension `d`. -/
+theorem IsSmooth.mul (s ℓ : ℕ) :
+    ∃ C E : ℕ, ∀ {G : Type*} [Group G] [TopologicalSpace G] {d : ℕ} (P : MalcevPresentation G d s)
       (M : ℕ) (K : ℝ) (N : Fin ℓ → ℕ) (ε₁ ε₂ : (Fin ℓ → ℤ) → G), 2 ≤ M → 1 ≤ K →
       P.ComplexityLE M → IsSmooth P K N ε₁ → IsSmooth P K N ε₂ →
       IsSmooth P (((M : ℝ) * K) ^ (C * d ^ E)) N (ε₁ * ε₂) := by
