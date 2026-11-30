@@ -152,14 +152,16 @@ Write `L = omegaLimit f φ {x}`. Two conditions on `f` are used, each stated whe
   `Filter.Tendsto (· + s) f f` then `omegaLimit f φ {φ s x} ⊆ L` (Mathlib's
   `Flow.omegaLimit_image_subset`), with equality when `τ` is a commutative group and this
   holds for all `s` (`Flow.omegaLimit_image_eq`).
-- *Compactness.* Let `X` be Hausdorff and `K` compact with `φ t x ∈ K` for `f`-eventually all
-  `t`. Then `L ⊆ K` and `L` is compact; it is nonempty when `f` is nontrivial (Mathlib's
+- *Compactness* (`isCompact_omegaLimit_of_eventually_mem`). Let `X` be Hausdorff and `K`
+  compact with `φ t x ∈ K` for `f`-eventually all `t`. Then `L ⊆ K` and `L` is compact; it is
+  nonempty when `f` is nontrivial (Mathlib's
   `nonempty_omegaLimit_of_isCompact_absorbing`); and the trajectory converges to `L`: for every
   open `U ⊇ L`, `φ t x ∈ U` for `f`-eventually all `t` (Mathlib's
   `eventually_mapsTo_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset`; Teschl,
   Lemma 6.7, p. 194, for flows of vector fields).
-- *Surjectivity.* Under the hypotheses of the previous bullet, if `f` is translation invariant
-  and translation surjective, then `φ t '' L = L` for every `t`. Route: a point `y ∈ L` is a
+- *Surjectivity* (`image_omegaLimit_eq_of_eventually_mem`). Under the hypotheses of the
+  previous bullet, if `f` is translation invariant and translation surjective, then
+  `φ t '' L = L` for every `t`. Route: a point `y ∈ L` is a
   cluster point of `s ↦ φ (t + s) x = φ t (φ s x)` along `f`; since `φ s x` is eventually in
   `K`, an ultrafilter argument gives a cluster point `z` of `s ↦ φ s x` with `φ t z = y`.
 - *Convergent trajectories.* If `X` is Hausdorff, `f` is nontrivial and `φ t x` converges to
@@ -221,9 +223,9 @@ compact. Prove:
 
 Prove, for a real flow or a semiflow `φ` on a Hausdorff space `X`:
 
-- For a flow, `omegaLimit atTop φ {x} = omegaLimit atTop φ.restrictNonneg {x}`
-  (`Flow.omegaLimit_restrictNonneg`) and `omegaLimit atBot φ {x} = omegaLimit atTop φ.reverse {x}`,
-  so every statement about ω-limit sets of semiflows applies to both limit sets of a flow.
+- For a flow, `omegaLimit atTop φ {x} = omegaLimit atTop φ.restrictNonneg {x}` and
+  `omegaLimit atBot φ {x} = omegaLimit atTop φ.reverse {x}`, so every statement about ω-limit sets
+  of semiflows applies to both limit sets of a flow.
 - *The bundle.* If the forward orbit of `x` lies in a compact set `K`, then `ω(x)` is nonempty,
   compact, connected, contained in `K`, satisfies `φ t '' ω(x) = ω(x)` for every time `t`, and
   attracts the orbit (`Flow.omegaLimit_isCompact_isConnected` for semiflows; for real flows the
@@ -245,8 +247,9 @@ Prove, for a real flow or a semiflow `φ` on a Hausdorff space `X`:
   `γ`, which lies in `Ω`.
 - *The flow on an invariant set of a semiflow.* For a semiflow `φ` and a compact set `A` with
   `φ t '' A = A` for all `t` on which every `φ t` is injective, there is a unique flow
-  `ψ : Flow ℝ A` with `ψ t = φ t` on `A` for `t ≥ 0` (the definition `Flow.extendOnInvariant`,
-  characterized by `Flow.existsUnique_flow_restrictNonneg_eq`).
+  `ψ : Flow ℝ A` with `ψ t = φ t` on `A` for `t ≥ 0`
+  (`Flow.existsUnique_flow_restrictNonneg_eq`); define the extension of `φ` to `A` as this
+  flow.
   The inverse of a continuous bijection of a compact Hausdorff space is continuous, so each
   `ψ (−t)` is continuous; joint continuity at negative times follows from that of
   `(t, a) ↦ φ t a` on `[0, T] × A` and compactness.
@@ -280,12 +283,13 @@ and a time `T`, a *`(V, T)`-chain from `a` to `b` in a set `A`* is a finite sequ
 `A`. The definition takes the bare map `φ`, as Mathlib's `omegaLimit` does, so that it serves
 flows, semiflows and iterated maps. Prove:
 
-- *Metric form.* In a pseudometric space, `IsInternallyChainTransitive φ A` holds if and only
+- *Metric form* (`isInternallyChainTransitive_iff_dist`). In a pseudometric space,
+  `IsInternallyChainTransitive φ A` holds if and only
   if for all `a, b ∈ A`, `ε > 0` and `T` there is a chain as above with
   `dist (φ tᵢ yᵢ) yᵢ₊₁ < ε`.
 - For a real flow `φ`, `A` is internally chain transitive for `φ.restrictNonneg` if and only if
   for all `a, b ∈ A`, every entourage `V` and every `T : ℝ` there is a chain with times
-  `tᵢ ≥ max T 0` (`isInternallyChainTransitive_restrictNonneg_iff`).
+  `tᵢ ≥ max T 0`.
 - *Independence of the uniformity.* If `A` is compact and Hausdorff and
   `Set.MapsTo (φ t) A A` for every `t`, then whether `A` is internally chain transitive is the
   same for every uniform structure on `X` inducing the given topology of `A`: all points in the
@@ -316,7 +320,8 @@ Prove:
   lies in a compact set, then `ω(x)` is internally chain transitive
   (`Flow.isInternallyChainTransitive_omegaLimit`). The same holds for a real flow (through
   `φ.restrictNonneg`), and for a flow over `ℕ`, in particular for the iterates of a continuous
-  map, with the same route and integer times. (Feng–Wang–Wu, §2, p. 6, state the special case
+  map, with the same route and integer times (`isInternallyChainTransitive_omegaLimit_nat`).
+  (Feng–Wang–Wu, §2, p. 6, state the special case
   `a = b` in a metric space, that every point of `ω(x)` is chain recurrent in `ω(x)`, with
   reference to the appendix on chain recurrence of Smith's monograph.)
 
@@ -349,13 +354,12 @@ Let `X` be a uniform space and `φ` a semiflow on `X`. Prove:
   for every `t ≥ T₀`, because `φ T₀ '' N ⊆ N`; so some entourage `V` has every point of `A` that
   is `V`-close to `M` in `U`, hence in `N`; a `(V, T₀)`-chain starting in `N` never leaves `N`.
   The version for a real flow takes `IsForwardInvariant` and real times `t ≥ max T₀ 0`.
-- *Transport* (`isInternallyChainTransitive_image_iff`). Let `ψ` be a semiflow on a Hausdorff
-  uniform space `Y`, `A ⊆ X` compact and forward invariant, and `h : X → Y` continuous and
-  injective on
-  `A` with `h (φ t a) = ψ t (h a)` for `a ∈ A` and all `t`. Then `h '' A` is internally chain
+- *Transport.* Let `ψ` be a semiflow on a Hausdorff uniform space `Y`, `A ⊆ X` compact and
+  forward invariant, and `h : X → Y` continuous and injective on `A` with
+  `h (φ t a) = ψ t (h a)` for `a ∈ A` and all `t`. Then `h '' A` is internally chain
   transitive for `ψ` if and only if `A` is for `φ`. The direction from `A` to `h '' A` needs
-  only that `h` is uniformly continuous on `A` (`IsInternallyChainTransitive.image`), and no
-  separation; the converse uses that `h` is a uniform embedding of the compact set `A`, for
+  only that `h` is uniformly continuous on `A`, and no separation; the converse uses that `h` is a
+  uniform embedding of the compact set `A`, for
   which `Y` must be Hausdorff.
 - *Connectedness.* A compact internally chain transitive forward invariant set `A` is
   preconnected (`IsInternallyChainTransitive.isPreconnected`), hence connected when nonempty.
@@ -385,7 +389,8 @@ Prove:
 
 - *Fixed points.* The set of fixed points is closed. A point `x` is fixed if and only if
   `φ t x = x` for all `t` in a neighbourhood of `0`.
-- *No small returns.* If `p` is not fixed there are a neighbourhood `U` of `p` and `τ > 0`
+- *No small returns* (`exists_forall_apply_ne_of_not_fixed`). If `p` is not fixed there are a
+  neighbourhood `U` of `p` and `τ > 0`
   such that `φ t y ≠ y` for all `y ∈ U` and `0 < t ≤ τ`. Route: otherwise there are points `y`
   arbitrarily close to `p` with returns `φ s y = y` for arbitrarily small `s > 0`; for a fixed
   `t` write `t = k s + r` with `0 ≤ r < s`, so `φ t y = φ r y`, which tends to `p` by joint
@@ -433,7 +438,7 @@ Prove:
   the flow, and agree with zeros of a generating field only under the hypotheses of 8.2.
 
 *Needs:* ArcwiseConnectedness 4.1 (concatenation of a chain of injective paths); Tau Ceti
-`Path.injective_trans`, `Flow.periods`, `Flow.minimalPeriod`, `Flow.minimalPeriod_pos_iff`,
+`Flow.periods`, `Flow.minimalPeriod`, `Flow.minimalPeriod_pos_iff`,
 `Flow.minimalPeriod_eq_of_mem_orbit`, `Flow.periods_eq_zmultiples_minimalPeriod`,
 `Flow.PeriodicTrajectory`, `Flow.ClosedOrbit`, `Flow.ClosedOrbit.support_mk`,
 `Flow.ClosedOrbit.IsPrimitive`, `Flow.ClosedOrbit.ext`,
@@ -464,8 +469,9 @@ neighbourhood.) Prove:
 - *Restriction.* If `Flow.IsSection φ S ε`, `S' ⊆ S` is open in `S` and `0 < ε' ≤ ε`, then
   `Flow.IsSection φ S' ε'`. So sections have arbitrarily small flow boxes. A section of `φ` is a
   section of `φ.reverse`.
-- *Complete regularity of locally compact spaces.* A locally compact `R₁` space, in particular
-  a locally compact Hausdorff space, is completely regular: Mathlib has the instance
+- *Complete regularity of locally compact spaces* (`completelyRegularSpace_of_locallyCompact`).
+  A locally compact `R₁` space, in particular a locally compact Hausdorff space, is completely
+  regular: Mathlib has the instance
   `RegularSpace` for it and no instance of `CompletelyRegularSpace`; apply Mathlib's
   `exists_continuous_zero_one_of_isCompact` to the closure of a point, which is compact, and a
   closed set. So existence holds on every surface.
@@ -528,7 +534,8 @@ whole curve in its closure has Jordan separation.) Prove:
   preconnected set disjoint from `J` lies in `A` or in `B` (Mathlib's
   `IsPreconnected.subset_or_subset`). In particular a continuous curve defined on an interval
   and avoiding `J` lies on one side of `J`.
-- *Transfer.* If `e : W → X` is an open embedding and `X` has Jordan separation, so has `W`:
+- *Transfer* (`HasJordanSeparation.of_isOpenEmbedding`). If `e : W → X` is an open embedding and `X`
+  has Jordan separation, so has `W`:
   the preimages of the sides of `e '' J` are sides of `J`. In particular the property is
   invariant under homeomorphisms and passes to open subsets. Instances of the class are
   registered for `ℂ`, `EuclideanSpace ℝ (Fin 2)`, `S²` and `TopologicalSpace.Opens` of a space
@@ -536,8 +543,9 @@ whole curve in its closure has Jordan separation.) Prove:
   `IsOpen W` the statements are theorems, used with `haveI`.
 - *The plane.* `ℂ` has Jordan separation, with sides Tau Ceti's inside `filledHull J \ J` and
   outside `(filledHull J)ᶜ` (`TauCeti.IsJordanCurve.frontier_filledHull_sdiff`,
-  `TauCeti.IsJordanCurve.frontier_filledHull`). Hence so has every plane `P`, by a linear
-  homeomorphism `P ≃L[ℝ] ℂ` (`ContinuousLinearEquiv.ofFinrankEq`). In a plane, the *inside*
+  `TauCeti.IsJordanCurve.frontier_filledHull`). Hence so has every plane `P`
+  (`hasJordanSeparation_of_finrank_eq_two`), by a linear homeomorphism `P ≃L[ℝ] ℂ`
+  (`ContinuousLinearEquiv.ofFinrankEq`). In a plane, the *inside*
   `filledHull J \ J` and the *outside* `(filledHull J)ᶜ` of a Jordan curve `J`, written out in
   this way in every formal statement, are connected and open, the inside is bounded and the
   outside unbounded, they are the two connected components of `Jᶜ`
@@ -546,7 +554,8 @@ whole curve in its closure has Jordan separation.) Prove:
   is a homeomorphism from `Metric.closedBall (0 : ℂ) 1` onto `filledHull J` carrying the unit
   circle onto `J` (`exists_homeomorph_closedBall_filledHull`). These are transported from
   Tau Ceti's theorems for `ℂ` named under Exact supplier contracts.
-- *The sphere.* `S²` has Jordan separation. For a Jordan curve `J ⊆ S²` the complement has
+- *The sphere* (`hasJordanSeparation_sphere`). `S²` has Jordan separation. For a Jordan curve
+  `J ⊆ S²` the complement has
   exactly two connected components, they are the unique pair of sides, and the closure of each
   is homeomorphic to `Metric.closedBall (0 : ℂ) 1` by a homeomorphism carrying the unit circle
   onto `J`. Route: by Tau Ceti's `TauCeti.IsJordanCurve.exists_homeomorph_image_inner_eq_zero`
@@ -573,8 +582,10 @@ whole curve in its closure has Jordan separation.) Prove:
   itself, whose only Jordan curve has empty complement.
 - The closed half plane `{Im z ≥ 0}` does not: for the boundary of the square
   `[0, 1] × [0, 1]`, points of the open bottom edge have neighbourhoods in the half plane
-  that miss the outside. A definition asking only for two components would admit the closed
-  half plane, in which sections of flows can end at the boundary.
+  that miss the outside. A definition asking only for two disjoint nonempty open sets covering
+  the complement would admit the closed half plane, in which sections of flows can end at the
+  boundary: for a Jordan curve `J` in it, the open lower half plane lies outside `J`, so
+  `filledHull J \ J` and the half plane minus `filledHull J` are two such sets.
 - The real line has Jordan separation vacuously, having no Jordan curves; 4.2 excludes it by a
   separate hypothesis.
 
@@ -644,7 +655,9 @@ Route. Shrinking `S` and its length (3.2), assume the flow box `U` lies in `O`; 
    (ArcwiseConnectedness 4.1). If `r ≠ p`, then `r` is a point of `κ₁` other than
    its endpoints, so by step 2 a neighbourhood of `r` in `S` lies in `range κ₁`, while the
    points of `λ` before `r` are outside it and accumulate at `r`. So `r = p`, and `κ₁` followed
-   backwards and then `λ` backwards is an injective path `κ` from `q₁` to `q₂` through `p`. By
+   backwards and then `λ` backwards is an injective path `κ` from `q₁` to `q₂` through `p`
+   (ArcwiseConnectedness 4.1, chains, for two paths that meet only at `p`; a reversed injective
+   path is injective, `Path.symm` being composition with the bijection `unitInterval.symm`). By
    step 2 its range without the endpoints is open in `S`.
 
 **Checks.**
@@ -664,10 +677,11 @@ Route. Shrinking `S` and its length (3.2), assume the flow box `U` lies in `O`; 
 
 *Needs:* 3.1, 3.2, 4.1; Mathlib
 `LocallyPathConnectedSpace`, `Topology.IsQuotientMap.locallyPathConnectedSpace`,
-`ChartedSpace.locallyPathConnectedSpace`; Tau Ceti
+`ChartedSpace.locallyPathConnectedSpace`, `Path.symm`, `unitInterval.symm_bijective`; Tau Ceti
 `TauCeti.exists_mem_nhds_subset_isConnected_sdiff_singleton`; ArcwiseConnectedness 4.1 and
 4.2 (points joined in a set of a Hausdorff space are joined there by an injective path; the
-initial piece of an injective path up to a closed set). (Proved here.)
+initial piece of an injective path up to a closed set; the concatenation of injective paths).
+(Proved here.)
 
 ## Layer 5: transversals and the monotonicity of crossings
 
@@ -695,7 +709,7 @@ and a neighbourhood `V` of `y₀` such that for every `y ∈ V`: `j (ψ t y) ∈
 `|t| < ε`, and `t ↦ height (j (ψ t y))` is strictly increasing on `Set.Ioo (−ε) ε`. A
 *transversal* for `(ψ, j)` is a box that is transverse at every `y : Y` with `j y ∈ T`. These
 data form the structure `Transversal ψ j`, with arc `Transversal.arc`. A point `y₀` *has a
-transversal* when `j y₀` lies on the arc of some transversal.
+transversal*, `HasTransversal ψ j y₀`, when `j y₀` lies on the arc of some transversal.
 
 Prove:
 
@@ -1142,7 +1156,9 @@ Let `W ⊆ S²` be open and `φ : Flow ℝ W` a flow on the subspace `W`. A Jord
 is contained in `W`. Prove:
 
 - If a periodic orbit `J` bounds a disc in `W`, with `D` a side whose closure lies in `W`,
-  then `D` is invariant and contains a fixed point (the argument of 7.2).
+  then `D` is invariant and contains a fixed point (the argument of 7.2;
+  `Flow.exists_fixed_mem_of_closure_subset`, whose case `W = S²` is the statement of 7.2 that
+  each side of a periodic orbit on the sphere contains a fixed point).
 - If `φ` has no fixed point, no periodic orbit bounds a disc in `W`, and for every `x` whose
   forward orbit lies in a compact subset of `W`, `ω(x)` is a periodic orbit that does not bound
   a disc in `W` (7.1).
@@ -1195,8 +1211,8 @@ Let `π = TauCeti.RealProjectiveSpace.mk n` be the quotient map from the unit sp
   value.
 - A point `v` is fixed by `φ̃` if and only if `π v` is fixed by `φ`. For every `v`,
   `π '' ω(v) = ω(π v)`.
-- *Fixed points.* Every flow on `TauCeti.RealProjectiveSpace 2` has a fixed point (7.2 applied
-  to `φ̃`).
+- *Fixed points* (`Flow.exists_fixed_realProjectiveSpace`). Every flow on
+  `TauCeti.RealProjectiveSpace 2` has a fixed point (7.2 applied to `φ̃`).
 - *The Poincaré–Bendixson theorem on the projective plane.* For a flow on
   `TauCeti.RealProjectiveSpace 2` and any `x`: if `ω(x)` contains no fixed point it is a
   periodic orbit; if it contains finitely many fixed points, the trichotomy of 6.2 holds
@@ -1262,13 +1278,13 @@ Let `E` be a real normed space. A flow `φ : Flow ℝ E` is *generated by* `F : 
 hypotheses are carried separately in every statement. Prove:
 
 - `HasDerivAt (fun t ↦ φ t x) (F (φ t x)) t` for all `x` and `t`.
-- *Uniqueness* (`Flow.eqOn_apply_of_isIntegralCurveOn`). If `γ` is an integral curve of `F` on
+- *Uniqueness.* If `γ` is an integral curve of `F` on
   an interval `I` containing `0`, then `γ t = φ t (γ 0)` for all `t ∈ I`
   (`ODE_solution_unique_of_mem_Icc`, the field being Lipschitz on a neighbourhood of the
   compact pieces of the two curves). In particular two flows generated by `F` are equal.
 - `TauCeti.flowOfLipschitz v hv` is generated by `v`
   (`TauCeti.isIntegralCurve_flowOfLipschitz`); `φ.reverse` is generated by `−F`.
-- *Equilibria are the fixed points* (`Flow.field_eq_zero_iff_forall_apply_eq_self`):
+- *Equilibria are the fixed points* (`field_eq_zero_iff_forall_apply_eq_self`):
   `F x = 0` if and only if `φ t x = x` for all `t`. So a point `y` is periodic if and only if
   `F y ≠ 0` and `φ T y = y` for some `T > 0`.
 - *The theorems for vector fields.* Let `P` be a plane and `φ` generated by `F` on `P`. Then
@@ -1280,7 +1296,8 @@ hypotheses are carried separately in every statement. Prove:
   inside `filledHull J \ J` of a periodic orbit `J` contains an equilibrium
   (`exists_eq_zero_mem_inside`); a nonempty compact forward invariant set contains an
   equilibrium or a periodic orbit, and an equilibrium when it is convex or equal to its filled
-  hull (7.2). (Teschl, Lemmas 7.13 to 7.17 and Theorem 7.16, pp. 222–226.)
+  hull (7.2; `exists_eq_zero_of_filledHull_eq` for the second). (Teschl, Lemmas 7.13 to 7.17 and
+  Theorem 7.16, pp. 222–226.)
 
 **Checks.**
 - For `F z = (i + (1 − ‖z‖) / (1 + ‖z‖²)) z` on `ℂ`, globally Lipschitz, with flow given in
@@ -1323,7 +1340,7 @@ Let `E` be a finite-dimensional real normed space, `S ⊆ E`, `F : E → E` with
   then `Ω` is a single zero of `F`, or the range of a periodic `η` as above, or `Ω` contains a
   zero of `F` and a point that is not one, and every `y ∈ Ω` with `F y ≠ 0` lies on a complete
   solution of `F` with values in `Ω` that is not periodic and converges to a zero of `F` in `Ω`
-  as `t → ∞` and as `t → −∞` (`setOf_mapClusterPt_trichotomy`). Route: apply 8.2 to the flow of
+  as `t → ∞` and as `t → −∞`. Route: apply 8.2 to the flow of
   `G`; its orbits inside `Ω` are integral curves of `F` because `G = F` on `K`.
 
 **Checks.**
@@ -1411,14 +1428,12 @@ Not in this roadmap, each for the reason given:
   `Σ` containing the diagonal and an integer-valued function `W` subject to five axioms; for
   `π` injective, `Σ` the diagonal and `W = 0` the axioms hold, and the theorem then says that
   an ω-limit set of such a flow is a single periodic orbit or all of its points have α- and
-  ω-limit sets consisting of fixed points. They write (p. 10): "Transversals do exist for
-  continuous (but not necessarily smooth) flows in R² [7, section VII.2]. However, our flow
-  is defined on the closed invariant subset π cl(γ(w)) ⊂ R². This set may well have empty
-  interior which prevents us from finding a section as defined below, and that is also a
-  curve (i.e. a so-called transversal). Roughly speaking, we overcome this difficulty by
-  adapting the usual Jordan curve arguments to a slightly "less local" version." Their
-  argument (Lemma 4.5, Remarks 4.6 and 4.7 and the proofs of Propositions 3.2 to 3.4,
-  pp. 10–21) replaces the transversal arc by straight segments joining nearby local orbit arcs
+  ω-limit sets consisting of fixed points. They point out (p. 10) that a continuous flow on the
+  whole plane has transversal curves, whereas theirs lives only on the image under `π` of an
+  orbit closure, a compact invariant set that may have empty interior, where a section need
+  not be a curve. Their argument (Lemma 4.5, Remarks 4.6 and 4.7 and the proofs of
+  Propositions 3.2 to 3.4, pp. 10–21) replaces the transversal arc by straight segments joining
+  nearby local orbit arcs
   and starts from sections with product neighbourhoods (their Lemma 4.5), which on `j '' Y`
   are the sections of 3.2 here. It is carried by figures at two points for which this roadmap
   has no complete route. First, returns of an orbit are counted relative to a small piece of
@@ -1476,6 +1491,10 @@ Jordan curve theorem.
   `Topology.IsQuotientMap.locallyPathConnectedSpace`, `ChartedSpace`,
   `ChartedSpace.locallyPathConnectedSpace`, `ChartedSpace.locallyCompactSpace`,
   `connectedComponentIn`, `ConnectedComponents`.
+- `Path.symm` (`Mathlib.Topology.Path`) and `unitInterval.symm_bijective`
+  (`Mathlib.Topology.UnitInterval`): the reverse of a path is its composition with the
+  bijection `t ↦ 1 − t` of `unitInterval`, so the reverse of an injective path is injective.
+  Used in 4.2, step 5.
 - `ContinuousLinearEquiv.ofFinrankEq`, `Complex.finrank_real_complex`, `Module.finrank`,
   `onePointEquivSphereOfFinrankEq`.
 - `IsCoveringMap.liftHomotopy`, `IsCoveringMap.liftHomotopy_lifts`,
@@ -1514,10 +1533,6 @@ Jordan curve theorem.
   `TauCeti.isJordanCurve_range_of_eq_or_eq_endpoints`,
   `TauCeti.isJordanCurve_range_union_range_of_inter_eq_pair`
   (`TauCeti.Topology.JordanCurve.Path`).
-- `Path.injective_trans`, `Path.injective_symm_iff` (`TauCeti.Topology.Path.Basic`): two
-  injective paths whose ranges meet only at the common endpoint concatenate to an injective
-  path, and reversal preserves injectivity. These two are in Tau Ceti but not at the revision
-  this repository pins. Used in 3.1 (gluing) and 4.2, step 5.
 - `TauCeti.filledHull`, `TauCeti.subset_filledHull`, `TauCeti.filledHull_mono`
   (`TauCeti.Topology.FilledHull`); `TauCeti.isBounded_filledHull`
   (`TauCeti.Analysis.Normed.Module.FilledHull`).
@@ -1562,8 +1577,7 @@ Jordan curve theorem.
 - 4.1 (`exists_injective_path_of_chain`): injective paths `γ₀, …, γₙ` with consecutive
   endpoints, consecutive ranges meeting exactly at the common endpoint and all other pairs of
   ranges disjoint, concatenate to an injective path whose range is the union. Used in the
-  gluing statement of 3.1; its case of two paths is Tau Ceti's `Path.injective_trans`, used in
-  4.2, step 5.
+  gluing statement of 3.1 and, for two paths, in 4.2, step 5.
 
 ### From the completed ConformalMapping roadmap
 
@@ -1574,8 +1588,8 @@ Jordan curve theorem.
 
 - G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, Graduate Studies in
   Mathematics 140, American Mathematical Society, 2012. §6.3 (Lemmas 6.5, 6.6, 6.7), §6.4
-  (Lemma 6.9), §7.3 (Lemma 7.9, Corollaries 7.10–7.12, Lemmas 7.13–7.15, Theorem 7.16,
-  Lemma 7.17).
+  (Lemma 6.9), §7.3 (Lemma 7.9, Corollaries 7.10–7.12, Lemmas 7.13–7.15, Theorem 7.16 and the
+  example after it on p. 224, Lemma 7.17).
 - K. Ciesielski, *The Poincaré–Bendixson theorem: from Poincaré to the XXIst century*, Cent.
   Eur. J. Math. 10 (2012), 2110–2128, doi:10.2478/s11533-012-0110-y. Sections and transversals
   (p. 2116), Theorem 4.7 (p. 2114), Theorems 7.1 to 7.3 (p. 2120), Theorems 8.1 to 8.5
@@ -1599,7 +1613,7 @@ Jordan curve theorem.
   the non-linear Cauchy–Riemann equations*, Physica D 334 (2016), 19–28,
   doi:10.1016/j.physd.2016.04.009; arXiv:1604.05241, to whose pages the citations refer.
   Axioms (A1) to (A5) and Theorem 3.1 (pp. 6–7), Section 4 (pp. 8–14), Section 5
-  (pp. 15–22) (Scope).
+  (pp. 14–22) (Scope).
 - L. Feng, Y. Wang, J. Wu, *Semiflows "monotone with respect to high-rank cones" on a Banach
   space*, SIAM J. Math. Anal. 49 (2017), doi:10.1137/16M1064295; arXiv:1603.05129, to whose
   numbering the citations refer. §2 (chain recurrence of ω-limit sets) and the proof of

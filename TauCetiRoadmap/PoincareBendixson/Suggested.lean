@@ -161,7 +161,7 @@ theorem exists_forall_apply_ne_of_not_fixed [T2Space X] (φ : Flow ℝ X) {p : X
     (hp : ∃ t, φ t p ≠ p) : ∃ U ∈ 𝓝 p, ∃ τ > 0, ∀ y ∈ U, ∀ t ∈ Ioc 0 τ, φ t y ≠ y := sorry
 
 /-- 3.2 **The Whitney–Bebutov theorem.** Through every point that some continuous real function
-distinguishes from a later point of its orbit there is a section. -/
+distinguishes from another point of its orbit there is a section. -/
 theorem _root_.Flow.exists_isSection (φ : Flow ℝ X) {p : X}
     (hp : ∃ (t : ℝ) (u : C(X, ℝ)), u (φ t p) ≠ u p) : ∃ S ε, p ∈ S ∧ φ.IsSection S ε := sorry
 
@@ -395,6 +395,18 @@ theorem _root_.Flow.exists_fixed_mem_inside {P : Type*} [NormedAddCommGroup P] [
 /-- 7.2 Every continuous flow on the sphere has a fixed point. -/
 theorem _root_.Flow.exists_fixed_sphere
     (φ : Flow ℝ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : ∃ p, ∀ t, φ t p = p := sorry
+
+/-- 7.3 In an open subset `W` of the sphere, a periodic orbit one of whose sides in the sphere
+has its closure inside `W` (the orbit bounds a disc in `W`) encloses a fixed point on that side.
+For `W` the whole sphere: each side of a periodic orbit contains a fixed point. -/
+theorem _root_.Flow.exists_fixed_mem_of_closure_subset
+    {W : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)} (hW : IsOpen W)
+    (φ : Flow ℝ W) {y : W} (hy : 0 < φ.minimalPeriod y)
+    {A B : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)} (hA : IsOpen A) (hB : IsOpen B)
+    (hAB : Disjoint A B) (hunion : A ∪ B = (Subtype.val '' Flow.orbit φ y)ᶜ)
+    (hJA : Subtype.val '' Flow.orbit φ y ⊆ closure A)
+    (hJB : Subtype.val '' Flow.orbit φ y ⊆ closure B) (hsub : closure A ⊆ W) :
+    ∃ p : W, (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∈ A ∧ ∀ t, φ t p = p := sorry
 
 /-- 7.4 Every continuous flow on the projective plane has a fixed point. -/
 theorem _root_.Flow.exists_fixed_realProjectiveSpace
