@@ -54,8 +54,8 @@ The work is sequenced in three milestones.
   Lusztig's form with `p`, and the transport of `𝐁` to `U⁺`. Within Layer 6 the long pole is the
   filtration theorem (6.2).
 
-Layers 5–6 depend only on QuantumEnvelopingAlgebras Layers 1–4, KacMoody, Part II 5.6 and 6.3–6.4,
-and Layers 2–3 here, so they can proceed in parallel with Layers 7–9. The general theorem 9.1 depends only on PivotalSpherical and
+Layers 5–6 depend only on QuantumEnvelopingAlgebras Layers 1–4 and 5.3, KacMoody, Part II 0.1,
+5.2, 5.4, 5.6 and 6.3–6.4, and Layers 1–3 here, so they can proceed in parallel with Layers 7–9. The general theorem 9.1 depends only on PivotalSpherical and
 TemperleyLieb Layer 7.
 
 `Suggested.lean` suggests Lean forms for some targets. It gives real definitions for the data of
@@ -350,8 +350,8 @@ functor.
 
 ### Dependencies
 
-Layers 1 and 2; KacMoody, Part II 1.2, 1.3, 1.5, 6.4; Tau Ceti `TauCeti.IsFiniteSemisimpleCategory`,
-the Racah–Speiser formula.
+Layers 1 and 2; KacMoody, Part II 1.2, 1.3, 1.5; QuantumEnvelopingAlgebras 3.2; Tau Ceti
+`TauCeti.IsFiniteSemisimpleCategory`, the Racah–Speiser formula.
 
 ## Layer 4: Weyl filtrations of tensor products, elementary part (any field, any `q`)
 
@@ -416,9 +416,9 @@ Layer 1.
 ## Layer 5: canonical bases in finite type
 
 The canonical basis, its PBW characterization and its compatibility with Weyl lattices come from
-KacMoody, Part II, together with Lusztig's bar involution `ψ`, the involutions `ψ_λ` and Lusztig's
-form. This layer adds what Layer 6 needs on top: `ψ` on the integral and modified forms, the
-relation of `Θ` with `ψ`, the comparison of Lusztig's form with QuantumEnvelopingAlgebras' pairing
+KacMoody, Part II, together with Lusztig's bar involution `ψ` and the involutions `ψ_λ`; Lusztig's
+form comes from QuantumEnvelopingAlgebras 1.0. This layer adds what Layer 6 needs on top: `ψ` on
+the integral and modified forms, the relation of `Θ` with `ψ`, the comparison of Lusztig's form with QuantumEnvelopingAlgebras' pairing
 `p`, and the transport of `𝐁` to `U⁺`. The output is exactly the input of Lusztig's based-module
 theorem, which is the route of Paradowski (1994,
 Theorem 3.3) and Kaneda (1998, Corollary 1.9) to good filtrations, as cited by
@@ -452,14 +452,16 @@ consumes its contracts (P), (G1), (G2) and (W), listed under Exact supplier cont
 ### 5.2 The form
 
 Lusztig's symmetric form `(−,−)` on `U^-`, normalized by `(Fᵢ, Fᵢ) = (1 − vᵢ⁻²)⁻¹` (Lusztig 1993,
-Proposition 1.2.3), and its nondegeneracy are KacMoody, Part II's (its Conventions and 5.4). This
-roadmap's own target is the comparison:
+Proposition 1.2.3), and its nondegeneracy in each degree are QuantumEnvelopingAlgebras 1.0's, on
+`f`, identified with `U^-` by `θᵢ ↦ Fᵢ` (QuantumEnvelopingAlgebras 1.3). KacMoody, Part II writes
+it `(·,·)_L` (its Conventions) and relates it to Kashiwara's form (its 5.4). This roadmap's own
+target is the comparison:
 
 - Comparison with QuantumEnvelopingAlgebras 1.4's pairing `p` (`p(Eᵢ, Fⱼ) = δᵢⱼ (vᵢ − vᵢ⁻¹)⁻¹`):
   for the Chevalley anti-involution `τ` (`Fᵢ ↦ Eᵢ`, reversing products) and `y, y' ∈ U^-_(−ν)`,
   `p(τ(y), y') = v^(−(ν,ν)/2) · (y, y')`, where `(ν, ν)/2 ∈ ℤ`.
 
-*Needs:* KacMoody, Part II 5.4; QuantumEnvelopingAlgebras 1.4.
+*Needs:* KacMoody, Part II 5.4; QuantumEnvelopingAlgebras 1.0, 1.3, 1.4.
 
 **Checks.**
 
@@ -514,8 +516,8 @@ QuantumEnvelopingAlgebras 4.1.
 
 ### Dependencies
 
-Layer 2; KacMoody, Part II 0.1, 5.2, 5.4, 5.6, 6.3, 6.4; QuantumEnvelopingAlgebras 1.4, 2.1–2.2, 3.1–3.2, 4.1,
-5.3.
+Layer 2; KacMoody, Part II 0.1, 5.2, 5.4, 5.6, 6.3, 6.4; QuantumEnvelopingAlgebras 1.0, 1.3, 1.4,
+2.1–2.2, 3.1–3.2, 4.1, 5.3.
 
 ## Layer 6: based modules and Weyl filtrations of tensor products (all types)
 
@@ -837,9 +839,10 @@ written. The Krull–Schmidt class is the one ArtinAlgebras §0.2 plans.
 
 ### From TauCetiRoadmap.QuantumEnvelopingAlgebras
 
-- Layers 0, 1, 3 and 4: the datum, Gaussians, the generic algebra and its Hopf structure (1.2),
-  the pairing `p` (1.4), `U_A` with its PBW basis and base change (3.1–3.2), and `V_A(λ)` with its
-  comparison at `v = 1` (4.1–4.2).
+- Layers 0, 1, 3 and 4: the datum, Gaussians, Lusztig's form on `f` (generator norms
+  `(1 − vᵢ⁻²)⁻¹`), nondegenerate in each degree (1.0), the generic algebra and its Hopf structure
+  (1.2), the identification of `f` with `U^-` (1.3), the pairing `p` (1.4), `U_A` with its PBW
+  basis and base change (3.1–3.2), and `V_A(λ)` with its comparison at `v = 1` (4.1–4.2).
 - 2.1–2.3: the braid automorphisms `Tᵢ`, the root vectors, and the character formula.
 - 5.1: the normalized symmetrizer `d_norm`; 5.3: the modified form `U̇_A` and its presentation.
 - 6.1: `Δ_ζ(λ)` and `L_ζ(λ)`; 7.1: the weight laws of a type-1 module.
@@ -853,8 +856,8 @@ written. The Krull–Schmidt class is the one ArtinAlgebras §0.2 plans.
 - (S), 1.5: the same for the signed modules in finite type.
 
 - 0.1: Lusztig's bar involution `ψ` of `U`; 5.2: the involution `ψ_λ(x v_λ) = ψ(x) v_λ` of
-  `V(λ)`; Conventions and 5.4: Lusztig's form on `U⁻` with `(Fᵢ, Fᵢ) = (1 − vᵢ⁻²)⁻¹`, nondegenerate
-  in each degree.
+  `V(λ)`; Conventions and 5.4: the notation `(·,·)_L` for Lusztig's form of
+  QuantumEnvelopingAlgebras 1.0, and its relation to Kashiwara's form.
 
 In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
 
