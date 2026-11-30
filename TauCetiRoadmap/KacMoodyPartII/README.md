@@ -33,9 +33,10 @@ weight multiplicities and whose path crystal (Layers 5–6) is identified here w
 QuantumEnvelopingAlgebras, which supplies the algebra `U`, its Hopf structure, the algebra `f`
 with its skew derivatives and form, the category `O` and quantum Casimir, the braid automorphisms,
 `U_A` and the Weyl lattices `V_A(λ)`; and on Tau Ceti's normal crystals. It feeds
-QuantumGroupsAtRootsOfUnity, whose canonical bases in finite type consume the global basis, its
-compatibility with Weyl lattices, and the PBW and crystal-lattice statements, in the normalization
-of Lusztig.
+QuantumGroupsAtRootsOfUnity, whose generic theory consumes the complete reducibility of 1.3 and
+1.5, and whose canonical bases consume the bar involution, the form, the global basis, its
+compatibility with Weyl lattices, and the PBW and crystal-lattice statements, in the
+normalization of Lusztig.
 
 Layer 0 fixes Kashiwara's generators inside `U`, the scalar rings and abstract crystals. Layer 1
 proves simplicity of `V(λ)`, complete reducibility, and the classification of signed
@@ -676,8 +677,8 @@ Prove:
   (4.3.2)–(4.3.3)), hence `ker π_λ = ⊕_(π_λ(b)=0) ℚ(v)G(b)` (Kashiwara 1993, Proposition 4.3.1);
 - integrality: `{G(b)}` is an `A`-basis of `f_A` and `{G_λ(b)}` an `A`-basis of `V_A(λ)`; the
   kernel of `f_A → V_A(λ)` is the `A`-span of `{G(b) : π_λ(b) = 0}`, and equals
-  `Σᵢ Σ_(n>⟨λ,hᵢ⟩) f_A θᵢ^(n)`. Route: Lusztig's algebraic construction (Lusztig 1993, Chapters 14
-  and 16–18) produces, inside `f_A`, an `A`-basis of bar-invariant elements lying in his
+  `Σᵢ Σ_(n>⟨λ,hᵢ⟩) f_A θᵢ^(n)`. Route: Lusztig's construction (Lusztig 1993, Chapters 14 and 16–18;
+  the signed basis of Chapter 14 is constructed in Part II, geometrically) produces, inside `f_A`, an `A`-basis of bar-invariant elements lying in his
   lattice at `v = ∞` and lifting its crystal; by 5.4 they lie in `f_(A_ℚ) ∩ L(∞) ∩ L(∞)‾`
   and lift `B(∞)`, so by the uniqueness in the balanced triple of 5.3 they are the `G(b)`. The
   statements for `V_A(λ)` follow from those for `f_A` and the third item;
@@ -862,6 +863,10 @@ Layers 1, 3 and 5; QuantumEnvelopingAlgebras 2.1–2.2, 3.2–3.3, 4.1–4.2; Ro
 **QuantumGroupsAtRootsOfUnity.** Its Layer 5 (canonical bases in finite type) consumes the
 following, all in Lusztig's normalization of the Conventions and with its `ψ`, `U⁻_A`, `v_λ = u_λ`:
 
+- **The bar involution and the form, 0.1, 5.2, 5.4.** Lusztig's ring involution `ψ` of `U`
+  (0.1), the involution `ψ_λ(x⁻u_λ) = ψ(x)⁻u_λ` of `V(λ)` (5.2), and Lusztig's form on `f` with
+  `(θᵢ, θᵢ)_L = (1 − vᵢ⁻²)⁻¹` (Conventions and 5.4).
+
 - **(P) PBW and crystal lattices, 6.3 fourth item.** For every reduced expression `𝐢` of `w₀`, the
   `ℤ[v⁻¹]`-span `𝓛⁻` of the monomials `F̄_𝐢^(c)` built from `T̄ᵢ = ψTᵢψ` is independent of `𝐢`,
   equals `U⁻_A ∩ ψ(L(∞))⁻`, and the classes of the `F̄_𝐢^(c)` in `𝓛⁻/v⁻¹𝓛⁻` form a `ℤ`-basis that is
@@ -920,10 +925,11 @@ What this roadmap leaves to named roadmaps:
   modules, quantum Casimir and character formula (2.3), the braid automorphisms and root vectors
   (2.1–2.2), `U_A` with its PBW basis and its specialization at `v = 1` (Layer 3), and `V_A(λ)`
   with `Φ_λ` (Layer 4). This roadmap consumes them and adds no second construction.
-- QuantumGroupsAtRootsOfUnity owns Lusztig's PBW-based construction of the canonical basis in finite
-  type (bar-unitriangularity, the order `≺`, the elements `b(c)`), the modified algebra `U̇` and its
-  canonical basis, based modules and the filtration of `V(λ) ⊗ V(μ)`, and everything at roots of
-  unity; it consumes the items listed under Downstream consumers.
+- QuantumGroupsAtRootsOfUnity owns the bar involution on the integral and modified forms, the
+  relation of its quasi-R-matrix with `ψ`, the comparison of Lusztig's form with
+  QuantumEnvelopingAlgebras' pairing, the transport of the canonical basis to `U⁺`, based modules
+  and the filtration of `V(λ) ⊗ V(μ)`, and everything at roots of unity; it consumes the items
+  listed under Downstream consumers, including `ψ`, `ψ_λ`, the form and the canonical basis.
 - Tau Ceti owns `TauCeti.NormalCrystal` with its tensor product, string reflections, components and
   characters; Layer 0 compares with it in finite type.
 - Not treated in this roadmap: upper crystal bases and dual canonical bases; crystal bases of the
