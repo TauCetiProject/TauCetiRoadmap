@@ -168,9 +168,8 @@ Let `H` be a subgroup of `Equiv.Perm Ω` and `C` its centralizer in `Equiv.Perm 
   multiplication, `C` is the group of right multiplications `x ↦ x * g⁻¹`.
 - If `H` is transitive and `Ω` is nonempty, then `C = ⊥` if and only if `stabilizer H a` is its
   own normalizer in `H`.
-- If `H` is semiregular then `C` is transitive. If `H` is transitive, then `C` is transitive if
-  and only if `H` is regular; `isPretransitive_centralizer_of_regular` is the direction from
-  regular to transitive.
+- `isPretransitive_centralizer_of_isCancelSMul`: if `H` is semiregular then `C` is transitive.
+  If `H` is transitive, then `C` is transitive if and only if `H` is regular.
 - If `H` is commutative and transitive then `C = H`.
 - `centralizer_eq_bot_of_isPreprimitive`: if `H` is primitive and not semiregular then `C = ⊥`.
   Route: a nontrivial stabilizer `stabilizer H a` fixes only `a` (Tau Ceti
@@ -489,12 +488,11 @@ to the affine map whose linear part is conjugation by the `stabilizer G a` compo
 Prove the two comparisons with the ring `ℤ`, which let a group of additive automorphisms be
 handled without naming a prime.
 
-- For a `ZMod p`-module `V`, restriction of scalars is an isomorphism
-  `(V ≃ₗ[ZMod p] V) ≃* (V ≃ₗ[ℤ] V)` (`exists_linearEquiv_zmod_mulEquiv_int`), and likewise
-  `(V ≃ᵃ[ZMod p] V) ≃* (V ≃ᵃ[ℤ] V)`. Both are the identity on underlying functions, and they
-  commute with `AffineEquiv.linearHom` and with `AffineEquiv.constVAddHom`. Route: an additive
-  map between `ZMod p`-modules is `ZMod p`-linear (Mathlib `ZMod.map_smul`), and an affine map
-  is its linear part followed by a translation.
+- For every `n : ℕ` and every `ZMod n`-module `V`, restriction of scalars is an isomorphism
+  `(V ≃ₗ[ZMod n] V) ≃* (V ≃ₗ[ℤ] V)`, and likewise `(V ≃ᵃ[ZMod n] V) ≃* (V ≃ᵃ[ℤ] V)`. Both are
+  the identity on underlying functions, and they commute with `AffineEquiv.linearHom` and with
+  `AffineEquiv.constVAddHom`. Route: an additive map between `ZMod n`-modules is `ZMod n`-linear
+  (Mathlib `ZMod.map_smul`), and an affine map is its linear part followed by a translation.
 - **Recognition over `ℤ`.** If `N` is a regular normal subgroup of `G` that is commutative, with
   no hypothesis on its exponent, define in the same way the affine representation over `ℤ`,
   `ρ' : G →* (Additive N ≃ᵃ[ℤ] Additive N)`, with the same five properties: equivariance, kernel,

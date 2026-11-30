@@ -88,9 +88,9 @@ theorem natCard_eq_four_of_regular_normal_of_four_pretransitive [IsMultiplyPretr
     (hΩ : 4 ≤ ENat.card Ω) (N : Subgroup G) [N.Normal] [IsPretransitive N Ω] [IsCancelSMul N Ω] :
     Nat.card Ω = 4 := sorry
 
-/-- The centralizer in the symmetric group of a regular permutation group is transitive
+/-- The centralizer in the symmetric group of a semiregular permutation group is transitive
 (README 1.2). -/
-theorem isPretransitive_centralizer_of_regular (H : Subgroup (Equiv.Perm Ω)) [IsPretransitive H Ω]
+theorem isPretransitive_centralizer_of_isCancelSMul (H : Subgroup (Equiv.Perm Ω))
     [IsCancelSMul H Ω] : IsPretransitive (centralizer (H : Set (Equiv.Perm Ω))) Ω := sorry
 
 /-- A primitive permutation group with a nontrivial point stabilizer has trivial centralizer in
@@ -203,12 +203,6 @@ theorem exists_affine_int_of_regular_normal {G : Type*} [Group G] {Ω : Type u} 
     ∃ (V : Type u) (_ : AddCommGroup V) (f : Ω ≃ V) (φ : G →* (V ≃ᵃ[ℤ] V)),
       Function.Injective φ ∧ (∀ (g : G) (x : Ω), f (g • x) = φ g (f x)) ∧
         N.map φ = (AffineEquiv.constVAddHom ℤ V).range := sorry
-
-/-- Additive automorphisms of a `ZMod p`-module are the same as its `ZMod p`-linear
-automorphisms (README 3.3). -/
-theorem exists_linearEquiv_zmod_mulEquiv_int (p : ℕ) [Fact p.Prime] (V : Type*) [AddCommGroup V]
-    [Module (ZMod p) V] :
-    ∃ e : (V ≃ₗ[ZMod p] V) ≃* (V ≃ₗ[ℤ] V), ∀ (g : V ≃ₗ[ZMod p] V) (v : V), e g v = g v := sorry
 
 end Affine
 
