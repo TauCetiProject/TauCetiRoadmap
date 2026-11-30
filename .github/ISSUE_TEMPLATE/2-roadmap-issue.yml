@@ -722,6 +722,7 @@ body:
         - StringOrientation
         - StronglyRegularAndMooreGraphs
         - StronglyRegularGraphsAndDesigns
+        - SubadditiveAndMultiplicativeErgodicTheorems
         - Subfactors
         - SubspaceTheorem
         - SuccessiveMinima
