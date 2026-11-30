@@ -17,6 +17,13 @@ and structure sheaf. Congruences govern quotients; prime ideals govern the under
 The final comparisons recover Mathlib's schemes over rings and identify the functorial and
 locally semiringed models over semirings.
 
+The roadmap builds on Mathlib's semirings, semimodules, congruences, localizations and prime
+spectra, which are stated for commutative semirings but lack colimits, finite-limit flatness and
+the structure sheaf; on Tau Ceti's internal modules over a commutative monoid object, which
+supply the balanced tensor product and its closed symmetric monoidal structure for Layer G; and
+on the FunctorOfPoints roadmap, whose comparison of Mathlib's schemes with locally representable
+Zariski sheaves on rings is composed with Layer 5 to recover Mathlib's schemes.
+
 | Layer | Title | What it delivers |
 |---|---|---|
 | [G](#layer-g-relative-algebra-and-descent) | Relative algebra and descent | internal modules in monoidal categories, scalar extension, a categorical descent theorem, relative flat and Zariski sites, and their semiring specialization |
@@ -28,52 +35,28 @@ locally semiringed models over semirings.
 | [5](#layer-5-change-of-context-rings-and-semirings) | Change of context, rings and semirings | changes of symmetric monoidal context, group completion, base change to ℤ, the inclusion of ring schemes, comparison with Mathlib's `Scheme` |
 | [6](#layer-6-locally-semiringed-spaces) | Locally semiringed spaces | the semiring structure sheaf, `Spec` as a locally semiringed space, geometric semiring schemes, the comparison with Layer 4, quasi-coherent congruence sheaves |
 
-## Scope and ownership
+## How to read the build
 
-**This roadmap owns** the relative algebra and categorical descent of Layer G, change of
-monoidal context in §5.0, the generic open-immersion-site layer of §4.1, and the commutative algebra of semirings and semimodules that scheme theory over
-semirings needs and that Mathlib and Tau Ceti lack (colimits in `CommSemiRingCat`, limits and
-colimits in `SemimoduleCat`, congruence-based finite presentation, the ideal/congruence dictionary,
-finite-limit flatness and faithfully flat descent over semirings); the Toën–Vaquié Zariski site on
-`CommSemiRingCat.{u}ᵒᵖ` and its principal-localization description; semiring schemes, their fibre
-products, gluing, open and closed immersions and closed subschemes; the functors between semiring
-schemes and ring schemes; locally semiringed spaces, the semiring structure sheaf and the
-comparison of the two models; and quasi-coherent semimodules and congruence sheaves exactly to the
-extent that closed subschemes need them (§6.5).
+The dependency order distinguishes the reusable foundation from its semiring instance.
+§G.0–§G.1 build internal algebra; §G.2's abstract descent can be developed independently
+and is then applied to that algebra. §G.3 constructs the relative sites. Section 4.1's
+site geometry applies to those sites but can itself be developed independently of the
+monoidal construction. Section 5.0 uses both for change of monoidal context. The generic
+theorems are proved under their stated hypotheses first. For the semiring application,
+§0.2 establishes the concrete base category's limits, colimits and closed structure; only
+then are the full hypotheses instantiated at `SemimoduleCat.{u} (ULift.{u} ℕ)`. The carrier dictionaries
+of §G.0 do not assume these completeness results.
 
-**Relation to the FunctorOfPoints roadmap.** The [FunctorOfPoints roadmap](../FunctorOfPoints/README.md) builds a
-functor-of-points interface over Mathlib's ring-based schemes, on the site `(CommAlgCat R)ᵒᵖ`
-with the Zariski topology induced from `Scheme.zariskiTopology`, open subfunctors in the
-Demazure–Gabriel form `D(I)`, and the locally representable full subcategory
-`TauCeti.FunctorOfPoints.LocallyRepresentable R` (its §2.1). Its absolute form (its §2.4) is
-`TauCeti.FunctorOfPoints.schemeEquivAbsolute : Scheme.{u} ≌ LocallyRepresentableAbsolute` on
-`CommRingCat.{u}ᵒᵖ`. That roadmap states the ring case only. It does not consume this roadmap's generic
-theory. Layer G and §4.1 have this roadmap as their single owner; the only dependency
-between the two is this roadmap's use of the ring comparison in §§5.3–5.4. The division is:
-
-1. *The generic layer* (§4.1): for a category of affines `C`, a Grothendieck topology `J` and a
-   class `P` of basic open immersions, open subfunctors of representables, open immersions of
-   sheaves, and schemes as sheaves with a jointly locally surjective family of open immersions
-   from representables, with Toën–Vaquié's Lemmas 2.13–2.14 and Propositions 2.16–2.18. **This
-   roadmap owns it**, at that generality, because it needs two instances: `CommSemiRingCat.{u}ᵒᵖ`
-   (Layer 4) and `CommRingCat.{u}ᵒᵖ` (Layer 5).
-2. *The comparison with Mathlib's `Scheme`*: owned by the FunctorOfPoints roadmap
-   (`schemeEquivAbsolute`). This roadmap proves that its ring instance of the generic layer is the
-   same full subcategory of sheaves as `LocallyRepresentableAbsolute` (§5.3) and composes.
-
-**Generality boundary.** Internal modules and scalar extension belong to Layer G;
-flatness is finite-limit preservation of the actual extension functor. The descent theorem
-is first proved for a category-valued pseudofunctor satisfying the explicit hypotheses of
-§G.2, and then applied to internal modules. Affine-atlas geometry uses only §4.1's site
-hypotheses. Equational flatness, Lazard's finite-free description, congruence presentations,
-prime-ideal spectra and the locally semiringed comparison are semiring results; there is no
-claim that they hold in every symmetric monoidal category. The general layer is ordinary
-one-category theory, independent of derived enhancements and specialized Hopf-module theories.
-
-**Not in scope.** Deitmar and monoid schemes, schemes over 𝔽₁, blueprints, hyperrings, bands,
-tropical geometry and tropical schemes, bend relations, tropical ideals, matroids, the work of
-Connes–Consani, Durov, Flores–Weibel and Joó–Mincheva, prime congruences, vector bundles and line
-bundles over semirings, cohomology of semimodule sheaves, and arithmetic applications.
+Layers 0–1 establish the concrete semiring dictionaries and congruence theory. Layer 2
+compares semiring flatness and descent with Layer G. Layer 3 identifies the transported
+sites and proves the principal-localization comparison. Sections 4.2–4.5 specialize the
+generic geometry and add congruence-defined closed immersions. Sections 5.1–5.4 specialize
+change of context to group completion and use FunctorOfPoints for comparison with Mathlib.
+Layer 6 uses concrete colimits, congruences and the principal topology; §6.4 also uses Layer 4.
+The kernel-localization statement of §1.5 uses §2.2.
+Inside each layer the order is the subsection order unless a `*Needs:*`
+clause says otherwise. Difficulty is marked **[D1]** (routine transport of known arguments),
+**[D2]** (substantial but standard) or **[D3]** (new arguments or large API).
 
 ## Conventions
 
@@ -128,161 +111,6 @@ bundles over semirings, cohomology of semimodule sheaves, and arithmetic applica
   `CategoryTheory.Mod`, `CategoryTheory.CommMon`) and in
   `TauCeti.SemiringScheme` for scheme-level objects. Names given below are proposals; the
   statements are definitive.
-
-## Exact supplier contracts
-
-### From Mathlib
-
-- Internal commutative monoids `CategoryTheory.CommMon`, their forgetful functor and
-  mapping by braided monoidal functors: `Mathlib/CategoryTheory/Monoidal/CommMon_.lean`.
-  Internal module objects `CategoryTheory.Mod`, their morphisms, forgetful functor and
-  scalar restriction `Mod.comap`: `Mathlib/CategoryTheory/Monoidal/Mod.lean`.
-  These are the carriers in Layer G.
-- `MonoidalClosed`, monoidal adjunctions, `PreservesFiniteLimits`, `ReflectsIsomorphisms`,
-  `JointlyReflectIsomorphisms`, `IsFinitelyPresentable`, and Mathlib's category-valued
-  `Pseudofunctor.IsStack` and descent-data categories supply the generic language.
-- Mathlib's `ModuleCat.monModuleEquivalenceAlgebra` supplies, with Tau Ceti's commutative
-  carrier below, the ring case of the monoidal dictionary. The semiring dictionary is a target
-  of §G.0.
-
-Paths name the supplier APIs; use the Mathlib revision pinned by this repository.
-
-- `CommSemiRingCat` in `Mathlib/Algebra/Category/Ring/Basic.lean`: the category, its concrete
-  structure, `forget₂ CommRingCat CommSemiRingCat` (the instance named `hasForgetToAddCommMonCat`
-  at line 668 provides this `HasForget₂`), and `forget₂ CommSemiRingCat SemiRingCat` (fully
-  faithful). `Mathlib/Algebra/Category/Ring/Limits.lean`: `CommSemiRingCat.hasLimits` and limit
-  preservation by the forgetful functors, including `forget₂ CommRingCat CommSemiRingCat`.
-  `Mathlib/Algebra/Category/Ring/FilteredColimits.lean`: filtered colimits of commutative semirings
-  and `forget_preservesFilteredColimits`. There is **no** `HasColimits CommSemiRingCat` instance
-  and no pushout API for `CommSemiRingCat`; `CommRingCat.pushoutCocone` and
-  `CommRingCat.pushoutCoconeIsColimit` (`Mathlib/Algebra/Category/Ring/Constructions.lean`) and
-  `hasColimits_commRingCat` (`Mathlib/Algebra/Category/Ring/Colimits.lean`) are ring-only.
-- `SemimoduleCat` in `Mathlib/Algebra/Category/ModuleCat/Semi.lean` (monomorphisms are injective
-  maps; hom-sets carry `AddCommMonoid`, while Mathlib's `Preadditive` requires additive groups) and its monoidal
-  structure in `Mathlib/Algebra/Category/ModuleCat/Monoidal/Basic.lean` and `.../Symmetric.lean`.
-  There are no limit or colimit instances for `SemimoduleCat`.
-- Congruences: `RingCon`, `ringConGen`, `RingCon.Quotient` and its `CommSemiring` and `Algebra`
-  instances, `RingCon.mk'`, `RingCon.mkₐ` in `Mathlib/RingTheory/Congruence/Defs.lean` and
-  `.../Basic.lean` (complete lattice, `RingCon.gi`); `RingCon.ker`, `RingCon.lift`,
-  `RingCon.kerLift`, `RingCon.quotientKerEquivRangeS`, `RingCon.quotientKerEquivOfSurjective`,
-  `RingCon.correspondence`, `RingCon.quotientQuotientEquivQuotient` in
-  `Mathlib/RingTheory/Congruence/Hom.lean`. Module congruences: `ModuleCon`, `ModuleCon.ker` in
-  `Mathlib/Algebra/Module/Congruence/Defs.lean`. For rings, `Ideal.Quotient.ringCon` in
-  `Mathlib/RingTheory/Ideal/Quotient/Defs.lean`.
-- Ideals over semirings: `Ideal`, `Ideal.IsPrime` (`Mathlib/RingTheory/Ideal/Prime.lean`),
-  `Ideal.span`, `RingHom.ker` (`Mathlib/RingTheory/Ideal/Maps.lean`, line 750, an ideal of a
-  semiring), `IsLocalRing` for `Semiring` (`Mathlib/RingTheory/LocalRing/Defs.lean`) and
-  `IsLocalHom` (`Mathlib/Algebra/Group/Units/Hom.lean`).
-- Localization over semirings: `IsLocalization` and `Localization` for `CommSemiring`
-  (`Mathlib/RingTheory/Localization/Defs.lean`), `Localization.Away`
-  (`.../Localization/Away/Basic.lean`), `Localization.AtPrime` and
-  `IsLocalization.AtPrime.isLocalRing` (`.../Localization/AtPrime/Basic.lean`), `LocalizedModule`
-  for `AddCommMonoid` modules (`Mathlib/Algebra/Module/LocalizedModule/Basic.lean`).
-- Tensor products over semirings: `TensorProduct` for `[CommSemiring R]` and `AddCommMonoid`
-  modules; `Algebra.TensorProduct.instCommSemiring` and, when one factor is a ring,
-  `Algebra.TensorProduct.instRing` and `instCommRing`
-  (`Mathlib/RingTheory/TensorProduct/Basic.lean`); so `ℤ ⊗[ℕ] A` is a `CommRing` for a semiring `A`.
-- `Algebra.IsEpi` for `CommSemiring` and `Algebra.isEpi_iff_forall_one_tmul_eq`
-  (`Mathlib/Algebra/Algebra/Epi.lean`); `CommRingCat.epi_iff_epi` is ring-only
-  (`Mathlib/Algebra/Category/Ring/Epi.lean`).
-- Flatness: `Module.Flat` in `Mathlib/RingTheory/Flat/Basic.lean`. Over `[CommSemiring R]` with
-  `[AddCommMonoid M]` it is **mono-flatness**: the class field asks that `N.subtype.rTensor M` be
-  injective for finitely generated submodules `N` of finite modules `P : Type u`, and
-  `Module.Flat.rTensor_preserves_injective_linearMap` extends this to all injective maps. The module docstring identifies `Module.Flat` with mono-flatness over a semiring;
-  the finite-limit notion is a separate target here. The exactness characterisations (`Module.Flat.iff_lTensor_exact` and its relatives),
-  `RingHom.Flat` (`Mathlib/RingTheory/RingHom/Flat.lean`) and `Module.FaithfullyFlat`
-  (`Mathlib/RingTheory/Flat/FaithfullyFlat/Basic.lean`) are ring-only. `IsLocalization.flat`
-  (`Mathlib/RingTheory/Flat/Localization.lean`) holds over semirings, as mono-flatness.
-- Finite presentation: `Algebra.FinitePresentation` (`Mathlib/RingTheory/FinitePresentation.lean`)
-  is stated for `[CommSemiring R]`, but its relation module is the ideal
-  `RingHom.ker f.toRingHom`; `RingHom.FinitePresentation` is ring-only;
-  `Module.FinitePresentation` (`Mathlib/Algebra/Module/FinitePresentation.lean`) is stated for
-  semirings with a kernel submodule. `CategoryTheory.IsFinitelyPresentable`
-  (`Mathlib/CategoryTheory/Presentable/Finite.lean`) and the ring-only comparison
-  `CommRingCat.isFinitelyPresentable_under` (`Mathlib/Algebra/Category/Ring/FinitePresentation.lean`).
-- Spectrum: `PrimeSpectrum` for `CommSemiring` (`Mathlib/RingTheory/Spectrum/Prime/Defs.lean`),
-  `PrimeSpectrum.comap` (`.../RingHom.lean`), and in `.../Topology.lean` the semiring-general
-  `basicOpen`, `isTopologicalBasis_basic_opens`, `isCompact_basicOpen`,
-  `localization_away_comap_range`, `localization_away_isOpenEmbedding`, `iSup_basicOpen_eq_top_iff`,
-  `compactSpace`, `quasiSober`, `T0Space`. The section `SpecOfSurjective`
-  (`isClosedEmbedding_comap_of_surjective` and relatives) is ring-only, and its semiring analogue is
-  false (§1.4).
-- Structure sheaf and spaces: `AlgebraicGeometry.StructureSheaf` (`Mathlib/AlgebraicGeometry/StructureSheaf.lean`)
-  is `[CommRing R]` throughout. `TopCat.Presheaf.stalk` needs `HasColimits C`
-  (`Mathlib/Topology/Sheaves/Stalks.lean`); `AlgebraicGeometry.SheafedSpace`
-  (`Mathlib/Geometry/RingedSpace/SheafedSpace.lean`); `LocallyRingedSpace`
-  (`Mathlib/Geometry/RingedSpace/LocallyRingedSpace.lean`) is `SheafedSpace CommRingCat` only;
-  `Spec.fullyFaithfulToLocallyRingedSpace` (`Mathlib/AlgebraicGeometry/GammaSpecAdjunction.lean`).
-- Sites: `CategoryTheory.Precoverage` (`Mathlib/CategoryTheory/Sites/Precoverage.lean`),
-  `Pretopology`, `GrothendieckTopology`, `Sheaf`, `GrothendieckTopology.Subcanonical`,
-  `Subfunctor.sheafify` (`Mathlib/CategoryTheory/Sites/Subsheaf.lean`) and
-  `Subfunctor.range` (`Mathlib/CategoryTheory/Subfunctor/Image.lean`),
-  `Presheaf.IsLocallySurjective`, `Sheaf.IsLocallyInjective`, `Functor.relativelyRepresentable`
-  and `MorphismProperty.presheaf` (`Mathlib/CategoryTheory/MorphismProperty/Representable.lean`).
-- Ring schemes: `AlgebraicGeometry.Scheme`, `Scheme.Spec`, `Scheme.zariskiTopology` and
-  `Scheme.subcanonical_zariskiTopology` (`Mathlib/AlgebraicGeometry/Sites/BigZariski.lean`),
-  `Scheme.LocalRepresentability.isRepresentable` (`.../Sites/Representability.lean`),
-  `IsOpenImmersion.of_flat_of_mono` (`Mathlib/AlgebraicGeometry/Morphisms/FlatMono.lean`),
-  `IsClosedImmersion` (`.../Morphisms/ClosedImmersion.lean`).
-- Group completion of commutative monoids: `Algebra.GrothendieckAddGroup`
-  (`Mathlib/GroupTheory/MonoidLocalization/GrothendieckGroup.lean`), `AddUnits`.
-
-### From Tau Ceti
-
-Internal modules over a monoid object `A` of a monoidal category `C`, in
-`TauCeti/CategoryTheory/Monoidal/`, at the Tau Ceti revision pinned by this repository:
-
-- `Mod/Limits.lean`: `CategoryTheory.Mod.forgetCreatesLimits` and `Mod.hasLimitsOfSize`; the
-  forgetful functor `Mod C A ⥤ C` creates all limits, with no hypothesis on `C`.
-- `Mod/Colimits.lean`: `Mod.forgetCreatesColimits` and `Mod.hasColimitsOfSize`; the forgetful
-  functor creates the colimits preserved by the action `A ⊗ -`.
-- `Mod/Free.lean`: `TauCeti.freeMod A` (`X ↦ A ⊗ X`) and
-  `TauCeti.freeModAdjunction : freeMod A ⊣ Mod.forget A`.
-- `Mod/Tensor.lean`: for `A` commutative in a braided `C` with `HasCoequalizers C` and with
-  `tensorLeft X` and `tensorRight X` preserving small colimits for every `X`, the balanced tensor
-  product `M ⊗_A N`, the coequalizer of `M ⊗ A ⊗ N ⇉ M ⊗ N`, and `Mod.monoidalCategory`, with
-  quotient map `Mod.tensorπ` and universal property `Mod.tensorDesc`.
-- `Mod/Symmetric.lean`: `Mod.symmetricCategory`, under the same hypotheses with `C` symmetric.
-- `Mod/InternalHom.lean` and `Mod/Closed.lean`: for `C` braided, `MonoidalClosed C` and
-  `HasEqualizers C`, the internal object of `A`-linear maps `Mod.internalHom`; with the
-  hypotheses of `Mod/Tensor.lean` in addition, `Mod.monoidalClosed`.
-- `Mod/Comap.lean`: `Mod.comapEquivalence`, restriction of scalars along an isomorphism of
-  monoid objects. Restriction along a general morphism has no adjoint there.
-- `CommMon.lean`: for `C` symmetric, `CommMon.tensorObj`, `CommMon.inl`, `CommMon.inr`,
-  `CommMon.desc` and `CommMon.binaryCofanIsColimit`; the tensor product is the binary coproduct
-  in `CommMon C`.
-- `Internal/Module.lean`: `ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toCommRing`, the
-  commutative ring carried by a commutative monoid object of `ModuleCat R`.
-
-### From TauCetiRoadmap.FunctorOfPoints
-
-- `TauCeti.CommAlgCat.zariskiTopology`, its standard covers `generate_away_mem_zariskiTopology`
-  (its §0.1), `TauCeti.FunctorOfPoints.IsOpenSubfunctor` (its §1.2), `CommAlgCat.intEquiv`,
-  `LocallyRepresentableAbsolute` and `TauCeti.FunctorOfPoints.schemeEquivAbsolute` (its §2.4),
-  consumed in §5.3 and §5.4.
-
-## How to read the build
-
-The dependency order distinguishes the reusable foundation from its semiring instance.
-§G.0–§G.1 build internal algebra; §G.2's abstract descent can be developed independently
-and is then applied to that algebra. §G.3 constructs the relative sites. Section 4.1's
-site geometry applies to those sites but can itself be developed independently of the
-monoidal construction. Section 5.0 uses both for change of monoidal context. The generic
-theorems are proved under their stated hypotheses first. For the semiring application,
-§0.2 establishes the concrete base category's limits, colimits and closed structure; only
-then are the full hypotheses instantiated at `SemimoduleCat.{u} (ULift.{u} ℕ)`. The carrier dictionaries
-of §G.0 do not assume these completeness results.
-
-Layers 0–1 establish the concrete semiring dictionaries and congruence theory. Layer 2
-compares semiring flatness and descent with Layer G. Layer 3 identifies the transported
-sites and proves the principal-localization comparison. Sections 4.2–4.5 specialize the
-generic geometry and add congruence-defined closed immersions. Sections 5.1–5.4 specialize
-change of context to group completion and use FunctorOfPoints for comparison with Mathlib.
-Layer 6 uses concrete colimits, congruences and the principal topology; §6.4 also uses Layer 4.
-The kernel-localization statement of §1.5 uses §2.2.
-Inside each layer the order is the subsection order unless a `*Needs:*`
-clause says otherwise. Difficulty is marked **[D1]** (routine transport of known arguments),
-**[D2]** (substantial but standard) or **[D3]** (new arguments or large API).
 
 ---
 
@@ -1257,6 +1085,185 @@ line bundles over semirings, and a roadmap on cohomology of semiring schemes wou
 2–6. The general scalar-extension, descent and affine-atlas APIs also apply to other
 closed symmetric monoidal bases, with their concrete examples outside this roadmap's
 semiring end goals.
+
+## Scope and ownership
+
+**This roadmap owns** the relative algebra and categorical descent of Layer G, change of
+monoidal context in §5.0, the generic open-immersion-site layer of §4.1, and the commutative algebra of semirings and semimodules that scheme theory over
+semirings needs and that Mathlib and Tau Ceti lack (colimits in `CommSemiRingCat`, limits and
+colimits in `SemimoduleCat`, congruence-based finite presentation, the ideal/congruence dictionary,
+finite-limit flatness and faithfully flat descent over semirings); the Toën–Vaquié Zariski site on
+`CommSemiRingCat.{u}ᵒᵖ` and its principal-localization description; semiring schemes, their fibre
+products, gluing, open and closed immersions and closed subschemes; the functors between semiring
+schemes and ring schemes; locally semiringed spaces, the semiring structure sheaf and the
+comparison of the two models; and quasi-coherent semimodules and congruence sheaves exactly to the
+extent that closed subschemes need them (§6.5).
+
+**Relation to the FunctorOfPoints roadmap.** The [FunctorOfPoints roadmap](../FunctorOfPoints/README.md) builds a
+functor-of-points interface over Mathlib's ring-based schemes, on the site `(CommAlgCat R)ᵒᵖ`
+with the Zariski topology induced from `Scheme.zariskiTopology`, open subfunctors in the
+Demazure–Gabriel form `D(I)`, and the locally representable full subcategory
+`TauCeti.FunctorOfPoints.LocallyRepresentable R` (its §2.1). Its absolute form (its §2.4) is
+`TauCeti.FunctorOfPoints.schemeEquivAbsolute : Scheme.{u} ≌ LocallyRepresentableAbsolute` on
+`CommRingCat.{u}ᵒᵖ`. That roadmap states the ring case only. It does not consume this roadmap's generic
+theory. Layer G and §4.1 have this roadmap as their single owner; the only dependency
+between the two is this roadmap's use of the ring comparison in §§5.3–5.4. The division is:
+
+1. *The generic layer* (§4.1): for a category of affines `C`, a Grothendieck topology `J` and a
+   class `P` of basic open immersions, open subfunctors of representables, open immersions of
+   sheaves, and schemes as sheaves with a jointly locally surjective family of open immersions
+   from representables, with Toën–Vaquié's Lemmas 2.13–2.14 and Propositions 2.16–2.18. **This
+   roadmap owns it**, at that generality, because it needs two instances: `CommSemiRingCat.{u}ᵒᵖ`
+   (Layer 4) and `CommRingCat.{u}ᵒᵖ` (Layer 5).
+2. *The comparison with Mathlib's `Scheme`*: owned by the FunctorOfPoints roadmap
+   (`schemeEquivAbsolute`). This roadmap proves that its ring instance of the generic layer is the
+   same full subcategory of sheaves as `LocallyRepresentableAbsolute` (§5.3) and composes.
+
+**Generality boundary.** Internal modules and scalar extension belong to Layer G;
+flatness is finite-limit preservation of the actual extension functor. The descent theorem
+is first proved for a category-valued pseudofunctor satisfying the explicit hypotheses of
+§G.2, and then applied to internal modules. Affine-atlas geometry uses only §4.1's site
+hypotheses. Equational flatness, Lazard's finite-free description, congruence presentations,
+prime-ideal spectra and the locally semiringed comparison are semiring results; there is no
+claim that they hold in every symmetric monoidal category. The general layer is ordinary
+one-category theory, independent of derived enhancements and specialized Hopf-module theories.
+
+**Not in scope.** Deitmar and monoid schemes, schemes over 𝔽₁, blueprints, hyperrings, bands,
+tropical geometry and tropical schemes, bend relations, tropical ideals, matroids, the work of
+Connes–Consani, Durov, Flores–Weibel and Joó–Mincheva, prime congruences, vector bundles and line
+bundles over semirings, cohomology of semimodule sheaves, and arithmetic applications.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- Internal commutative monoids `CategoryTheory.CommMon`, their forgetful functor and
+  mapping by braided monoidal functors: `Mathlib/CategoryTheory/Monoidal/CommMon_.lean`.
+  Internal module objects `CategoryTheory.Mod`, their morphisms, forgetful functor and
+  scalar restriction `Mod.comap`: `Mathlib/CategoryTheory/Monoidal/Mod.lean`.
+  These are the carriers in Layer G.
+- `MonoidalClosed`, monoidal adjunctions, `PreservesFiniteLimits`, `ReflectsIsomorphisms`,
+  `JointlyReflectIsomorphisms`, `IsFinitelyPresentable`, and Mathlib's category-valued
+  `Pseudofunctor.IsStack` and descent-data categories supply the generic language.
+- Mathlib's `ModuleCat.monModuleEquivalenceAlgebra` supplies, with Tau Ceti's commutative
+  carrier below, the ring case of the monoidal dictionary. The semiring dictionary is a target
+  of §G.0.
+
+Paths name the supplier APIs; use the Mathlib revision pinned by this repository.
+
+- `CommSemiRingCat` in `Mathlib/Algebra/Category/Ring/Basic.lean`: the category, its concrete
+  structure, `forget₂ CommRingCat CommSemiRingCat` (the instance named `hasForgetToAddCommMonCat`
+  at line 668 provides this `HasForget₂`), and `forget₂ CommSemiRingCat SemiRingCat` (fully
+  faithful). `Mathlib/Algebra/Category/Ring/Limits.lean`: `CommSemiRingCat.hasLimits` and limit
+  preservation by the forgetful functors, including `forget₂ CommRingCat CommSemiRingCat`.
+  `Mathlib/Algebra/Category/Ring/FilteredColimits.lean`: filtered colimits of commutative semirings
+  and `forget_preservesFilteredColimits`. There is **no** `HasColimits CommSemiRingCat` instance
+  and no pushout API for `CommSemiRingCat`; `CommRingCat.pushoutCocone` and
+  `CommRingCat.pushoutCoconeIsColimit` (`Mathlib/Algebra/Category/Ring/Constructions.lean`) and
+  `hasColimits_commRingCat` (`Mathlib/Algebra/Category/Ring/Colimits.lean`) are ring-only.
+- `SemimoduleCat` in `Mathlib/Algebra/Category/ModuleCat/Semi.lean` (monomorphisms are injective
+  maps; hom-sets carry `AddCommMonoid`, while Mathlib's `Preadditive` requires additive groups) and its monoidal
+  structure in `Mathlib/Algebra/Category/ModuleCat/Monoidal/Basic.lean` and `.../Symmetric.lean`.
+  There are no limit or colimit instances for `SemimoduleCat`.
+- Congruences: `RingCon`, `ringConGen`, `RingCon.Quotient` and its `CommSemiring` and `Algebra`
+  instances, `RingCon.mk'`, `RingCon.mkₐ` in `Mathlib/RingTheory/Congruence/Defs.lean` and
+  `.../Basic.lean` (complete lattice, `RingCon.gi`); `RingCon.ker`, `RingCon.lift`,
+  `RingCon.kerLift`, `RingCon.quotientKerEquivRangeS`, `RingCon.quotientKerEquivOfSurjective`,
+  `RingCon.correspondence`, `RingCon.quotientQuotientEquivQuotient` in
+  `Mathlib/RingTheory/Congruence/Hom.lean`. Module congruences: `ModuleCon`, `ModuleCon.ker` in
+  `Mathlib/Algebra/Module/Congruence/Defs.lean`. For rings, `Ideal.Quotient.ringCon` in
+  `Mathlib/RingTheory/Ideal/Quotient/Defs.lean`.
+- Ideals over semirings: `Ideal`, `Ideal.IsPrime` (`Mathlib/RingTheory/Ideal/Prime.lean`),
+  `Ideal.span`, `RingHom.ker` (`Mathlib/RingTheory/Ideal/Maps.lean`, line 750, an ideal of a
+  semiring), `IsLocalRing` for `Semiring` (`Mathlib/RingTheory/LocalRing/Defs.lean`) and
+  `IsLocalHom` (`Mathlib/Algebra/Group/Units/Hom.lean`).
+- Localization over semirings: `IsLocalization` and `Localization` for `CommSemiring`
+  (`Mathlib/RingTheory/Localization/Defs.lean`), `Localization.Away`
+  (`.../Localization/Away/Basic.lean`), `Localization.AtPrime` and
+  `IsLocalization.AtPrime.isLocalRing` (`.../Localization/AtPrime/Basic.lean`), `LocalizedModule`
+  for `AddCommMonoid` modules (`Mathlib/Algebra/Module/LocalizedModule/Basic.lean`).
+- Tensor products over semirings: `TensorProduct` for `[CommSemiring R]` and `AddCommMonoid`
+  modules; `Algebra.TensorProduct.instCommSemiring` and, when one factor is a ring,
+  `Algebra.TensorProduct.instRing` and `instCommRing`
+  (`Mathlib/RingTheory/TensorProduct/Basic.lean`); so `ℤ ⊗[ℕ] A` is a `CommRing` for a semiring `A`.
+- `Algebra.IsEpi` for `CommSemiring` and `Algebra.isEpi_iff_forall_one_tmul_eq`
+  (`Mathlib/Algebra/Algebra/Epi.lean`); `CommRingCat.epi_iff_epi` is ring-only
+  (`Mathlib/Algebra/Category/Ring/Epi.lean`).
+- Flatness: `Module.Flat` in `Mathlib/RingTheory/Flat/Basic.lean`. Over `[CommSemiring R]` with
+  `[AddCommMonoid M]` it is **mono-flatness**: the class field asks that `N.subtype.rTensor M` be
+  injective for finitely generated submodules `N` of finite modules `P : Type u`, and
+  `Module.Flat.rTensor_preserves_injective_linearMap` extends this to all injective maps. The module docstring identifies `Module.Flat` with mono-flatness over a semiring;
+  the finite-limit notion is a separate target here. The exactness characterisations (`Module.Flat.iff_lTensor_exact` and its relatives),
+  `RingHom.Flat` (`Mathlib/RingTheory/RingHom/Flat.lean`) and `Module.FaithfullyFlat`
+  (`Mathlib/RingTheory/Flat/FaithfullyFlat/Basic.lean`) are ring-only. `IsLocalization.flat`
+  (`Mathlib/RingTheory/Flat/Localization.lean`) holds over semirings, as mono-flatness.
+- Finite presentation: `Algebra.FinitePresentation` (`Mathlib/RingTheory/FinitePresentation.lean`)
+  is stated for `[CommSemiring R]`, but its relation module is the ideal
+  `RingHom.ker f.toRingHom`; `RingHom.FinitePresentation` is ring-only;
+  `Module.FinitePresentation` (`Mathlib/Algebra/Module/FinitePresentation.lean`) is stated for
+  semirings with a kernel submodule. `CategoryTheory.IsFinitelyPresentable`
+  (`Mathlib/CategoryTheory/Presentable/Finite.lean`) and the ring-only comparison
+  `CommRingCat.isFinitelyPresentable_under` (`Mathlib/Algebra/Category/Ring/FinitePresentation.lean`).
+- Spectrum: `PrimeSpectrum` for `CommSemiring` (`Mathlib/RingTheory/Spectrum/Prime/Defs.lean`),
+  `PrimeSpectrum.comap` (`.../RingHom.lean`), and in `.../Topology.lean` the semiring-general
+  `basicOpen`, `isTopologicalBasis_basic_opens`, `isCompact_basicOpen`,
+  `localization_away_comap_range`, `localization_away_isOpenEmbedding`, `iSup_basicOpen_eq_top_iff`,
+  `compactSpace`, `quasiSober`, `T0Space`. The section `SpecOfSurjective`
+  (`isClosedEmbedding_comap_of_surjective` and relatives) is ring-only, and its semiring analogue is
+  false (§1.4).
+- Structure sheaf and spaces: `AlgebraicGeometry.StructureSheaf` (`Mathlib/AlgebraicGeometry/StructureSheaf.lean`)
+  is `[CommRing R]` throughout. `TopCat.Presheaf.stalk` needs `HasColimits C`
+  (`Mathlib/Topology/Sheaves/Stalks.lean`); `AlgebraicGeometry.SheafedSpace`
+  (`Mathlib/Geometry/RingedSpace/SheafedSpace.lean`); `LocallyRingedSpace`
+  (`Mathlib/Geometry/RingedSpace/LocallyRingedSpace.lean`) is `SheafedSpace CommRingCat` only;
+  `Spec.fullyFaithfulToLocallyRingedSpace` (`Mathlib/AlgebraicGeometry/GammaSpecAdjunction.lean`).
+- Sites: `CategoryTheory.Precoverage` (`Mathlib/CategoryTheory/Sites/Precoverage.lean`),
+  `Pretopology`, `GrothendieckTopology`, `Sheaf`, `GrothendieckTopology.Subcanonical`,
+  `Subfunctor.sheafify` (`Mathlib/CategoryTheory/Sites/Subsheaf.lean`) and
+  `Subfunctor.range` (`Mathlib/CategoryTheory/Subfunctor/Image.lean`),
+  `Presheaf.IsLocallySurjective`, `Sheaf.IsLocallyInjective`, `Functor.relativelyRepresentable`
+  and `MorphismProperty.presheaf` (`Mathlib/CategoryTheory/MorphismProperty/Representable.lean`).
+- Ring schemes: `AlgebraicGeometry.Scheme`, `Scheme.Spec`, `Scheme.zariskiTopology` and
+  `Scheme.subcanonical_zariskiTopology` (`Mathlib/AlgebraicGeometry/Sites/BigZariski.lean`),
+  `Scheme.LocalRepresentability.isRepresentable` (`.../Sites/Representability.lean`),
+  `IsOpenImmersion.of_flat_of_mono` (`Mathlib/AlgebraicGeometry/Morphisms/FlatMono.lean`),
+  `IsClosedImmersion` (`.../Morphisms/ClosedImmersion.lean`).
+- Group completion of commutative monoids: `Algebra.GrothendieckAddGroup`
+  (`Mathlib/GroupTheory/MonoidLocalization/GrothendieckGroup.lean`), `AddUnits`.
+
+### From Tau Ceti
+
+Internal modules over a monoid object `A` of a monoidal category `C`, in
+`TauCeti/CategoryTheory/Monoidal/`, at the Tau Ceti revision pinned by this repository:
+
+- `Mod/Limits.lean`: `CategoryTheory.Mod.forgetCreatesLimits` and `Mod.hasLimitsOfSize`; the
+  forgetful functor `Mod C A ⥤ C` creates all limits, with no hypothesis on `C`.
+- `Mod/Colimits.lean`: `Mod.forgetCreatesColimits` and `Mod.hasColimitsOfSize`; the forgetful
+  functor creates the colimits preserved by the action `A ⊗ -`.
+- `Mod/Free.lean`: `TauCeti.freeMod A` (`X ↦ A ⊗ X`) and
+  `TauCeti.freeModAdjunction : freeMod A ⊣ Mod.forget A`.
+- `Mod/Tensor.lean`: for `A` commutative in a braided `C` with `HasCoequalizers C` and with
+  `tensorLeft X` and `tensorRight X` preserving small colimits for every `X`, the balanced tensor
+  product `M ⊗_A N`, the coequalizer of `M ⊗ A ⊗ N ⇉ M ⊗ N`, and `Mod.monoidalCategory`, with
+  quotient map `Mod.tensorπ` and universal property `Mod.tensorDesc`.
+- `Mod/Symmetric.lean`: `Mod.symmetricCategory`, under the same hypotheses with `C` symmetric.
+- `Mod/InternalHom.lean` and `Mod/Closed.lean`: for `C` braided, `MonoidalClosed C` and
+  `HasEqualizers C`, the internal object of `A`-linear maps `Mod.internalHom`; with the
+  hypotheses of `Mod/Tensor.lean` in addition, `Mod.monoidalClosed`.
+- `Mod/Comap.lean`: `Mod.comapEquivalence`, restriction of scalars along an isomorphism of
+  monoid objects. Restriction along a general morphism has no adjoint there.
+- `CommMon.lean`: for `C` symmetric, `CommMon.tensorObj`, `CommMon.inl`, `CommMon.inr`,
+  `CommMon.desc` and `CommMon.binaryCofanIsColimit`; the tensor product is the binary coproduct
+  in `CommMon C`.
+- `Internal/Module.lean`: `ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toCommRing`, the
+  commutative ring carried by a commutative monoid object of `ModuleCat R`.
+
+### From TauCetiRoadmap.FunctorOfPoints
+
+- `TauCeti.CommAlgCat.zariskiTopology`, its standard covers `generate_away_mem_zariskiTopology`
+  (its §0.1), `TauCeti.FunctorOfPoints.IsOpenSubfunctor` (its §1.2), `CommAlgCat.intEquiv`,
+  `LocallyRepresentableAbsolute` and `TauCeti.FunctorOfPoints.schemeEquivAbsolute` (its §2.4),
+  consumed in §5.3 and §5.4.
 
 ## References
 
