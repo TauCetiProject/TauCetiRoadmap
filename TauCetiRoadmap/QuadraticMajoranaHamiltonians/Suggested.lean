@@ -2,14 +2,8 @@
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.LinearAlgebra.CliffordAlgebra.Even
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.LinearAlgebra.Matrix.Hermitian
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Basic.Sign.Basic
+import Mathlib
+import TauCeti.Combinatorics.Enumerative.PerfectMatching
 
 /-!
 # Quadratic Majorana Hamiltonians and the Kitaev chain: target signatures
@@ -17,20 +11,23 @@ import Mathlib.Basic.Sign.Basic
 `README.md` is the roadmap; this file is not the roadmap and is not exhaustive. The statements
 here suggest Lean forms for the roadmap's headline theorems, so that contributors and reviewers
 converge on names and signatures; discharging all of them finishes neither a layer nor the
-roadmap. Each is statable against the pinned Mathlib, with `sorry`, and every definition has its
+roadmap. Each is statable at the pins, with `sorry`, and every definition has its
 real body.
 
 The headline theorems are:
 
 * Layer 1: the Pfaffian, its congruence rule `pf (B A Bᵀ) = det B · pf A`, Cayley's identity
-  `det A = (pf A)²`, and the Pfaffian of a matrix that couples two sublattices;
+  `det A = (pf A)²` (these three are owned by RandomMatrices §8.5 and cited from it), and the
+  Pfaffian of a matrix that couples two sublattices;
 * Layer 2: the orthogonal normal form of a real skew-symmetric matrix, and the Pfaffian as
   `det W` times the product of the block moduli;
 * Layer 3: the two commutator formulas for `H_A`, the parity element, its behaviour under an
   orthogonal change of generators, and the Majorana form of a pairing Hamiltonian;
-* Layer 4: the Jordan–Wigner representation, the characteristic polynomial of `H_A` in it, and
-  the parity of the ground state as the sign of the Pfaffian;
-* Layer 5: the Kitaev chain at `μ = 0`, `Δ = w`, its end modes, the zeros of the dispersion of
+* Layer 4: the Jordan–Wigner representation, the characteristic polynomial of `H_A` in it, the
+  dimension `2^z` of its ground space, and the parity of the ground state as the sign of the
+  Pfaffian;
+* Layer 5: the Kitaev chain at `μ = 0`, `Δ = w` with its two-dimensional ground space containing
+  one state of each parity, its end modes, the zeros of the dispersion of
   the closed chain, and the Pfaffian of the closed chain with its sign rule.
 
 Conventions: generators are numbered from `0`, so the two generators of site `j : Fin N`, written
@@ -38,18 +35,18 @@ Conventions: generators are numbered from `0`, so the two generators of site `j 
 `majorana (2 * N) (siteB j)`. Commutators are written out as `x * y - y * x`.
 
 The following are verbatim copies of definitions that are not at the pins, so that the
-statements below elaborate against the pinned Mathlib alone. An implementation uses the
-originals.
+statements below elaborate at the pins. An implementation uses the originals.
 
 * `cliffordForm`, `majorana`: `TauCeti.TemperleyLieb.cliffordForm` and
-  `TauCeti.TemperleyLieb.majorana`, which are in Tau Ceti's main branch and not at the pin.
-* `spin`, `diagHam`, `pauliX`: QuantumOptimization §1.1 and §3.1, roadmap targets.
-* In `pfaffian`, the condition `Function.Involutive D ∧ ∀ a, D a ≠ a` is
-  `TauCeti.IsPerfectMatching D` and the product is `TauCeti.PerfectMatching.weight`; an
-  implementation sums over `TauCeti.PerfectMatching α`.
+  `TauCeti.TemperleyLieb.majorana`, which are not at the Tau Ceti pin.
+* `spin`, `diagHam`, `pauliX`: QuantumOptimization §1.1 and §3.1.
+* In `pfaffian`, the product is `TauCeti.PerfectMatching.weight`, which is not at the pin;
+  `TauCeti.PerfectMatching` is, and `pfaffian` sums over it.
 
-The README targets that mention `cliffordAdjoint`, `bivectorExterior` or `bivectorEquivSo` are
-not stated here, because those declarations are not at the pin.
+The README targets that mention `cliffordAdjoint` are not stated here, because `cliffordAdjoint`
+is not at the pin. `quadraticHamiltonian_eq_bivectorExterior` is not stated: `bivectorExterior`
+and `bivectorEquivSo` are at the pin, but against the copied `cliffordForm` the statement needs a
+Lie algebra structure on `⋀² (Fin m → ℂ)` that elaboration does not find.
 -/
 
 open Matrix Polynomial
@@ -68,24 +65,23 @@ def matchingCrossings (D : Equiv.Perm α) : ℕ :=
   (Finset.univ.filter fun p : α × α ↦ p.1 < p.2 ∧ p.2 < D p.1 ∧ D p.1 < D p.2).card
 
 open Classical in
-/-- 1.1: the Pfaffian, as the signed sum over perfect matchings. -/
+/-- 1.1: the Pfaffian, as the signed sum over perfect matchings (owner: RandomMatrices §8.5). -/
 noncomputable def pfaffian (A : Matrix α α R) : R :=
-  ∑ D : Equiv.Perm α,
-    if Function.Involutive D ∧ ∀ a, D a ≠ a then
-      (-1) ^ matchingCrossings D * ∏ x : α, if x < D x then A x (D x) else 1
-    else 0
+  ∑ D : TauCeti.PerfectMatching α,
+    (-1) ^ matchingCrossings D.1 * ∏ x : α, if x < D.1 x then A x (D.1 x) else 1
 
-/-- 1.1: the Pfaffian of a `4 × 4` matrix. -/
+/-- 1.1: the Pfaffian of a `4 × 4` matrix: a sanity check of the sign convention, in particular
+the sign of the crossing term, against Kitaev's example after (20). -/
 theorem pfaffian_fin_four (A : Matrix (Fin 4) (Fin 4) R) :
     pfaffian A = A 0 1 * A 2 3 - A 0 2 * A 1 3 + A 0 3 * A 1 2 := by
   sorry
 
-/-- 1.2: congruence multiplies the Pfaffian by the determinant. -/
+/-- 1.2: congruence multiplies the Pfaffian by the determinant (RandomMatrices §8.5). -/
 theorem pfaffian_mul_mul_transpose (A B : Matrix α α R) (hA : Aᵀ = -A) (hd : ∀ i, A i i = 0) :
     pfaffian (B * A * Bᵀ) = B.det * pfaffian A := by
   sorry
 
-/-- 1.2: Cayley's identity. -/
+/-- 1.2: Cayley's identity (RandomMatrices §8.5). -/
 theorem det_eq_pfaffian_sq (A : Matrix α α R) (hA : Aᵀ = -A) (hd : ∀ i, A i i = 0) :
     A.det = pfaffian A ^ 2 := by
   sorry
@@ -114,7 +110,8 @@ def IsNormalForm {N : ℕ} (A W : Matrix (Fin (2 * N)) (Fin (2 * N)) ℝ) (ε : 
   W ∈ Matrix.orthogonalGroup (Fin (2 * N)) ℝ ∧ (∀ k, 0 ≤ ε k) ∧
     W * A * Wᵀ = bipartiteSkew (Matrix.diagonal ε)
 
-/-- 2.1: every real skew-symmetric matrix of even size has a normal form. -/
+/-- 2.1: every real skew-symmetric matrix of even size has a normal form; the matrix form of
+the real skew normal form owned by CalibratedGeometry §4.2. -/
 theorem exists_isNormalForm {N : ℕ} (A : Matrix (Fin (2 * N)) (Fin (2 * N)) ℝ) (hA : Aᵀ = -A) :
     ∃ W ε, IsNormalForm A W ε := by
   sorry
@@ -198,9 +195,9 @@ theorem orthogonalMap_majorana {m : ℕ} (W : Matrix (Fin m) (Fin m) ℝ)
       ∀ l, α (majorana m l) = ∑ k, (W l k : ℂ) • majorana m k := by
   sorry
 
-/-- 3.3: an orthogonal change of generators sends `H_A` to `H_{Wᵀ A W}`. -/
+/-- 3.3: an orthogonal change of generators sends `H_A` to `H_{Wᵀ A W}`, for every real `A`. -/
 theorem orthogonalMap_quadraticHamiltonian {m : ℕ} (W A : Matrix (Fin m) (Fin m) ℝ)
-    (hW : W ∈ Matrix.orthogonalGroup (Fin m) ℝ) (hA : Aᵀ = -A)
+    (hW : W ∈ Matrix.orthogonalGroup (Fin m) ℝ)
     (α : CliffordAlgebra (cliffordForm m) →ₐ[ℂ] CliffordAlgebra (cliffordForm m))
     (hα : ∀ l, α (majorana m l) = ∑ k, (W l k : ℂ) • majorana m k) :
     α (quadraticHamiltonian A) = quadraticHamiltonian (Wᵀ * A * W) := by
@@ -302,18 +299,29 @@ theorem jordanWigner_quadraticHamiltonian_isHermitian (N : ℕ)
 theorem charpoly_jordanWigner_quadraticHamiltonian (N : ℕ)
     (ρ : CliffordAlgebra (cliffordForm (2 * N)) →ₐ[ℂ] Matrix (Fin N → Bool) (Fin N → Bool) ℂ)
     (hρ : ∀ l, ρ (majorana (2 * N) l) = jordanWignerGen N l)
-    {A W : Matrix (Fin (2 * N)) (Fin (2 * N)) ℝ} {ε : Fin N → ℝ} (hA : Aᵀ = -A)
+    {A W : Matrix (Fin (2 * N)) (Fin (2 * N)) ℝ} {ε : Fin N → ℝ}
     (h : IsNormalForm A W ε) :
     (ρ (quadraticHamiltonian A)).charpoly =
       ∏ σ : Fin N → Bool,
         (X - C ((1 / 2 : ℂ) * ∑ k, if σ k then (ε k : ℂ) else -(ε k : ℂ))) := by
   sorry
 
+/-- 4.2: the eigenspace of `−½ Σ_k ε_k` has dimension `2 ^ #{k | ε k = 0}`. -/
+theorem finrank_groundSpace_quadraticHamiltonian (N : ℕ)
+    (ρ : CliffordAlgebra (cliffordForm (2 * N)) →ₐ[ℂ] Matrix (Fin N → Bool) (Fin N → Bool) ℂ)
+    (hρ : ∀ l, ρ (majorana (2 * N) l) = jordanWignerGen N l)
+    {A W : Matrix (Fin (2 * N)) (Fin (2 * N)) ℝ} {ε : Fin N → ℝ}
+    (h : IsNormalForm A W ε) :
+    Module.finrank ℂ (Module.End.eigenspace (Matrix.toLin' (ρ (quadraticHamiltonian A)))
+        (-(1 / 2 : ℂ) * ∑ k, (ε k : ℂ))) =
+      2 ^ (Finset.univ.filter fun k ↦ ε k = 0).card := by
+  sorry
+
 /-- 4.3: for invertible `A`, the ground state has parity `sign (pfaffian A)`. -/
 theorem groundState_parity (N : ℕ)
     (ρ : CliffordAlgebra (cliffordForm (2 * N)) →ₐ[ℂ] Matrix (Fin N → Bool) (Fin N → Bool) ℂ)
     (hρ : ∀ l, ρ (majorana (2 * N) l) = jordanWignerGen N l)
-    {A W : Matrix (Fin (2 * N)) (Fin (2 * N)) ℝ} {ε : Fin N → ℝ} (hA : Aᵀ = -A)
+    {A W : Matrix (Fin (2 * N)) (Fin (2 * N)) ℝ} {ε : Fin N → ℝ}
     (h : IsNormalForm A W ε) (hpf : pfaffian A ≠ 0) (ψ : (Fin N → Bool) → ℂ)
     (hψ : ρ (quadraticHamiltonian A) *ᵥ ψ = (-(1 / 2 : ℂ) * ∑ k, (ε k : ℂ)) • ψ) :
     ρ (parityElement N) *ᵥ ψ = (SignType.sign (pfaffian A) : ℂ) • ψ := by
@@ -339,6 +347,19 @@ theorem kitaev_sweetSpot (N : ℕ) (w : ℝ) :
         if h : j.val + 1 < N then
           majorana (2 * N) (siteB j) * majorana (2 * N) (siteA ⟨j.val + 1, h⟩)
         else 0 := by
+  sorry
+
+/-- 5.2: for `N ≥ 1` and `w ≠ 0`, at `μ = 0`, `Δ = w` the least eigenvalue is `−(N − 1)|w|`, its
+eigenspace has dimension `2`, and it contains a state of each parity. -/
+theorem kitaev_sweetSpot_groundSpace (N : ℕ) (hN : 1 ≤ N) (w : ℝ) (hw : w ≠ 0)
+    (ρ : CliffordAlgebra (cliffordForm (2 * N)) →ₐ[ℂ] Matrix (Fin N → Bool) (Fin N → Bool) ℂ)
+    (hρ : ∀ l, ρ (majorana (2 * N) l) = jordanWignerGen N l) :
+    let H := Matrix.toLin' (ρ (quadraticHamiltonian (kitaevMatrix N w 0 w)))
+    let E₀ : ℂ := ((-((N - 1 : ℕ) : ℝ) * |w| : ℝ) : ℂ)
+    (∀ E : ℂ, Module.End.HasEigenvalue H E → E₀.re ≤ E.re) ∧
+      Module.finrank ℂ (Module.End.eigenspace H E₀) = 2 ∧
+      (∃ ψ ∈ Module.End.eigenspace H E₀, ψ ≠ 0 ∧ ρ (parityElement N) *ᵥ ψ = ψ) ∧
+      (∃ ψ ∈ Module.End.eigenspace H E₀, ψ ≠ 0 ∧ ρ (parityElement N) *ᵥ ψ = -ψ) := by
   sorry
 
 /-- 5.3: for `Δ = w ≠ 0` the combination `Σ x^(j−1) c_{2j−1}`, `x = −μ/(2w)`, commutes with the

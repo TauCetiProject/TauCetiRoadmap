@@ -18,16 +18,16 @@ in the `2^N`-dimensional Jordan–Wigner representation the eigenvalues of `H_A`
 numbers `½ Σ_k σ_k ε_k`, one for each choice of signs `σ_k = ±1`. The least is `−½ Σ_k ε_k`, and
 it is attained on a space of dimension `2^z`, where `z` is the number of `ε_k` equal to `0`.
 Third, the parity `P = Π_j (−i c_{2j−1} c_{2j})` commutes with `H_A`, and when `A` is invertible
-the ground state is unique and its parity is the sign of the Pfaffian of `A`. The Pfaffian is
-built here over any commutative ring, with `Pf(B A Bᵀ) = det B · Pf A` and Cayley's identity
-`det A = (Pf A)²`.
+the ground state is unique and its parity is the sign of the Pfaffian of `A`. The Pfaffian, with
+`Pf(B A Bᵀ) = det B · Pf A` and Cayley's identity `det A = (Pf A)²`, is planned by
+[RandomMatrices](../RandomMatrices/README.md) §8.5; Layer 1 states it in the form used here.
 
 The Kitaev chain is the Hamiltonian on `N` sites with hopping `w`, chemical potential `μ` and
 pairing `Δ`. The roadmap computes its matrix `A`, and then proves: at `μ = 0`, `Δ = w` the two end
-generators `c_1` and `c_2N` drop out of `H`, so the ground space has dimension `2` and contains
-one state of each parity; at `w = Δ = 0` the ground state is unique; a combination
-`Σ_j f_j c_{2j−1}` of generators on one sublattice commutes with `H` up to a single term at the
-far end, of size `(w + Δ) f_{N+1}`, when `f` solves a three-term recurrence; the closed chain has
+generators `c_1` and `c_2N` drop out of `H`, so for `w ≠ 0` the ground space has dimension `2`
+and contains one state of each parity; at `w = Δ = 0` the ground state is unique for `μ ≠ 0`;
+a combination `Σ_j f_j c_{2j−1}` of generators on one sublattice commutes with `H` up to a single
+term at the far end, of size `(w + Δ) f_{N+1}`, when `f` solves a three-term recurrence; the closed chain has
 single-particle energies `√((2w cos q + μ)² + 4Δ² sin² q)` at `q = 2πk/N`, and for `Δ ≠ 0` this
 function of `q` has a zero exactly when `|μ| = 2|w|`; and the Pfaffian of the closed chain has an
 explicit product formula, from which the sign of `μ² − 4w²` is the factor by which ground-state
@@ -42,8 +42,10 @@ the CAR algebra of a Hilbert space and its Bogoliubov automorphisms; this roadma
 finite Clifford algebra and consumes nothing from D8.
 [QuantumOptimization](../QuantumOptimization/README.md) §3.1 supplies the Pauli matrices on
 `(ι → Bool)`-indexed vectors, in which the Jordan–Wigner representation is written.
-[RandomMatrices](../RandomMatrices/README.md) §8.5 and
-[ReductiveGroups](../ReductiveGroups/README.md) use Pfaffians and can take them from Layer 1.
+RandomMatrices §8.5 plans the Pfaffian of a skew matrix with `Pf(BABᵀ) = det B · Pf A` and
+`Pf² = det`; Layer 1 cites it as the owner of these and adds the matching-sum definition over a
+commutative ring and a finite linear order, the row expansion, the block forms and
+`pfaffian_bipartiteSkew`.
 
 ## How to read the build
 
@@ -52,9 +54,10 @@ algebra in the Clifford algebra: no representation appears, and each statement i
 between elements. Layer 4 introduces the Jordan–Wigner representation and proves the statements
 about spectra and ground states. Layer 5 is the Kitaev chain. Each target is a bullet
 `name : statement`. A *Needs:* line names the targets or supplier declarations a proof starts
-from. **Checks** are numerical instances, each computed for this roadmap in the Jordan–Wigner
-representation for `N = 3, 4, 5`; a check marked *false variant* is a statement that the
-computation refutes.
+from. A bullet `name : statement` carries a proposed name; the name is declared only if
+`Suggested.lean` declares it. **Checks** are numerical instances, each computed for this
+roadmap in the Jordan–Wigner representation for `N = 3, 4, 5`; a check marked *false variant* is
+a statement that the computation refutes.
 
 ## Conventions
 
@@ -90,7 +93,12 @@ computation refutes.
 
 **Summary.** The Pfaffian of a matrix over a commutative ring, indexed by a finite linearly
 ordered type, with the rules needed to compute it: expansion along a row, congruence, Cayley's
-identity, and the two block forms.
+identity, and the two block forms. The Pfaffian of a skew matrix, its congruence rule and
+Cayley's identity are owned by RandomMatrices §8.5, whose Checks give the `2 × 2` and `4 × 4`
+values, `Pf² = det` and `Pf(BABᵀ) = det B · Pf A`; 1.1 and 1.2 are the statements of that
+plan in the generality used here. What Layer 1 adds is the matching-sum definition over a
+commutative ring and a finite linear order, the row expansion, the block forms of 1.3 and
+`pfaffian_bipartiteSkew`.
 
 ### 1.1 Definition
 
@@ -99,10 +107,11 @@ identity, and the two block forms.
 - `pfaffian (A : Matrix α α R) : R` :
   `∑ D : PerfectMatching α, (−1) ^ matchingCrossings D * D.weight A`, where
   `D.weight A = ∏ x, if x < D x then A x (D x) else 1` is `TauCeti.PerfectMatching.weight`
-  [Hab, (12)].
+  [Hab, (12)]. Owner: RandomMatrices §8.5.
 - `pfaffian_fin_two` : `pfaffian A = A 0 1` on `Fin 2`.
 - `pfaffian_fin_four` : `pfaffian A = A 0 1 * A 2 3 − A 0 2 * A 1 3 + A 0 3 * A 1 2` on `Fin 4`
-  [Kit, the example after (20)].
+  [Kit, the example after (20)]. A sanity check of the sign convention, in particular the sign
+  of the crossing term, against Kitaev's example.
 - `pfaffian_of_isEmpty` : `pfaffian A = 1` when `α` is empty.
   `pfaffian_eq_zero_of_odd_card` : `pfaffian A = 0` when `α` has an odd number of elements.
 - `pfaffian_map` : `pfaffian (A.map f) = f (pfaffian A)` for a ring homomorphism `f`.
@@ -129,10 +138,12 @@ which `2` is not a zero divisor the second condition follows from the first.
 ### 1.2 Congruence and Cayley's identity
 
 - `pfaffian_mul_mul_transpose` : for alternating `A` and any square `B`,
-  `pfaffian (B * A * Bᵀ) = B.det * pfaffian A` [Hab, Theorem 3; Kit, (21)].
+  `pfaffian (B * A * Bᵀ) = B.det * pfaffian A` [Hab, Theorem 3; Kit, (21)]. Owner:
+  RandomMatrices §8.5.
 - `pfaffian_submatrix_perm` : for alternating `A` and a permutation `σ` of the index type,
   `pfaffian (A.submatrix σ σ) = sign σ * pfaffian A`.
-- `det_eq_pfaffian_sq` : for alternating `A`, `A.det = pfaffian A ^ 2` [Hab, Theorem 4].
+- `det_eq_pfaffian_sq` : for alternating `A`, `A.det = pfaffian A ^ 2` [Hab, Theorem 4]. Owner:
+  RandomMatrices §8.5.
 
   *Needs:* Haber proves this over `ℂ` from the normal form. Over a commutative ring, prove it for
   the generic alternating matrix over `ℤ[x_ij]`, where it follows from the case of a field, and
@@ -148,9 +159,13 @@ which `2` is not a zero divisor the second condition follows from the first.
 ### 1.3 Block forms
 
 - `pfaffian_fromBlocks_diagonal` : for alternating `A₁` on `α` and `A₂` on `β`, the Pfaffian of
-  `Matrix.fromBlocks A₁ 0 0 A₂` on `α ⊕ₗ β` is `pfaffian A₁ * pfaffian A₂` [Hab, §2].
+  `Matrix.fromBlocks A₁ 0 0 A₂` is `pfaffian A₁ * pfaffian A₂` [Hab, §2].
 - `pfaffian_fromBlocks_offDiagonal` : for `M : Matrix (Fin n) (Fin n) R`, the Pfaffian of
-  `Matrix.fromBlocks 0 M (−Mᵀ) 0` on `Fin n ⊕ₗ Fin n` is `(−1)^(n(n−1)/2) * M.det` [Hab, (16)].
+  `Matrix.fromBlocks 0 M (−Mᵀ) 0` is `(−1)^(n(n−1)/2) * M.det` [Hab, (16)].
+
+  `Matrix.fromBlocks` is indexed by `α ⊕ β`; in both targets the block matrix is reindexed
+  along `toLex : α ⊕ β ≃ α ⊕ₗ β`, so that the order used by `pfaffian` is the lexicographic
+  one, all of `α` before all of `β`.
 - `bipartiteSkew (M : Matrix (Fin N) (Fin N) R) : Matrix (Fin (2 * N)) (Fin (2 * N)) R` : as in
   Conventions.
 - `pfaffian_bipartiteSkew` : `pfaffian (bipartiteSkew M) = M.det`.
@@ -183,7 +198,9 @@ the Pfaffian up to the sign `det W`.
 - `exists_isNormalForm` : every `A` with `Aᵀ = −A` has `W` and `ε` with `IsNormalForm A W ε`
   [Kit, (12); Hab, Theorem 1].
 
-  *Needs:* `TauCeti.exists_orthonormal_apply_eq_smul_of_skew` for the single operator
+  *Needs:* CalibratedGeometry §4.2, which owns the real skew normal form and its Pfaffian/volume
+  comparison; 2.1 and `IsNormalForm.pfaffian_eq` are its matrix form.
+  `TauCeti.exists_orthonormal_apply_eq_smul_of_skew` for the single operator
   `Matrix.toLin' A`, which gives an orthonormal family `q_k, p_k` with `A q_k = a_k p_k`,
   `A p_k = −a_k q_k`, `a_k ≠ 0`, spanning the orthogonal complement of the kernel. Complete it by
   an orthonormal basis of the kernel, whose dimension is even, and change the sign of `p_k` where
@@ -212,8 +229,8 @@ For `IsNormalForm A W ε`:
 
 ### Dependencies
 
-Layer 1. Mathlib: `Matrix.orthogonalGroup`, `Matrix.charpoly`. Tau Ceti: the simultaneous normal
-form of commuting skew-adjoint operators.
+Layer 1. Mathlib: `Matrix.orthogonalGroup`, `Matrix.charpoly`. CalibratedGeometry §4.2: the real
+skew normal form. Tau Ceti: the simultaneous normal form of commuting skew-adjoint operators.
 
 ## Layer 3: quadratic elements of the Clifford algebra
 
@@ -267,7 +284,7 @@ and `CliffordAlgebra.map` of it is an automorphism `α_W` of `Cl_m` with
 
 - `orthogonalMap_majorana` : there is exactly one algebra homomorphism `α` of `Cl_m` with
   `α (majorana m l) = ∑ k, (W l k : ℂ) • majorana m k` for all `l`, and it is this `α_W`.
-- `orthogonalMap_quadraticHamiltonian` : `α_W(H_A) = H_{Wᵀ A W}`.
+- `orthogonalMap_quadraticHamiltonian` : `α_W(H_A) = H_{Wᵀ A W}`, for every real `A`.
 - `orthogonalMap_parityElement` : for `m = 2N`, `α_W(P) = (det W) P` [Kit, the argument for (19)].
 - `orthogonalMap_cliffordAdjoint` : `α_W(x†) = α_W(x)†`.
 
@@ -415,17 +432,18 @@ into a ring. The targets are identities and exact formulas for a chain of any fi
 ### 5.2 The two exactly solved points
 
 - `kitaev_trivial` : for `w = Δ = 0`, `H = −μ Σ_j (a_j† a_j − ½)`; `ε_k = |μ|` for all `k`;
-  `pfaffian = (−μ)^N`. For `μ ≠ 0` the ground state is unique, with energy `−|μ| N/2`, and the
-  next eigenvalue is `|μ|` higher. Its parity is `1` for `μ < 0` and `(−1)^N` for `μ > 0`
-  [Kit, case (a)].
+  `pfaffian = (−μ)^N`. For `μ ≠ 0` the ground state is unique, with energy `−|μ| N/2`, and for
+  `N ≥ 1` the next eigenvalue is `|μ|` higher. Its parity is `1` for `μ < 0` and `(−1)^N` for
+  `μ > 0` [Kit, case (a)].
 - `kitaev_sweetSpot` : for `μ = 0` and `Δ = w`, `H = i w Σ_{j=1}^{N−1} c_{2j} c_{2j+1}`
   [Kit, (7)]. Hence `c_1` and `c_2N` commute with `H`.
 - `charpoly_kitaev_sweetSpot` : for `N ≥ 1`, `μ = 0`, `Δ = w`,
   `(ρ H).charpoly = ∏_{k=0}^{N−1} (X − C (w (2k − (N − 1)))) ^ (2 * (N − 1).choose k)`. The
   `ε_k` are `0` once and `2|w|` with multiplicity `N − 1`.
-- `kitaev_sweetSpot_groundSpace` : for `N ≥ 1`, `w ≠ 0`, the ground space has dimension `2`, is
-  preserved by `ρ P`, and `ρ P` has eigenvalues `1` and `−1` on it; the next eigenvalue is
-  `2|w|` higher [Kit, (8)].
+- `kitaev_sweetSpot_groundSpace` : for `N ≥ 1`, `w ≠ 0`, the ground energy is `−(N − 1)|w|`,
+  its eigenspace has dimension `2`, is preserved by `ρ P`, and `ρ P` has eigenvalues `1` and `−1`
+  on it; for `N ≥ 2` the next eigenvalue is `2|w|` higher [Kit, (8)]. For `N = 1` the
+  Hamiltonian is `0` and there is no next eigenvalue.
 
   *Needs:* with `ã_j = (c_{2j} + i c_{2j+1})/2`, `H = 2w Σ_{j=1}^{N−1} (ã_j† ã_j − ½)`; `c_1`
   commutes with `H` and anticommutes with `P`, so it exchanges the two parity sectors of every
@@ -544,28 +562,31 @@ Layers 1 to 4. Mathlib: `Real.cos`, `Real.sin`, `Real.sqrt`, `SignType.sign`, `Z
 
 ## Downstream consumers
 
-- RandomMatrices §8.5 (Pfaffian point processes) and ReductiveGroups (the Pfaffian of `X J Xᵀ`)
-  use Pfaffians and name no declaration for them; Layer 1 supplies `pfaffian`,
-  `pfaffian_mul_mul_transpose` and `det_eq_pfaffian_sq`.
-- OperatorAlgebraDynamics D8, once `CAR(ℂ^N) ≃ M_(2^N)(ℂ)` is in Tau Ceti, can identify that
-  isomorphism with `jordanWigner N`; the comparison belongs to D8.
+- ReductiveGroups (the Pfaffian of `X J Xᵀ`) uses Pfaffians of particular matrices; the block
+  forms of 1.3 apply to them.
+- OperatorAlgebraDynamics D8: an isomorphism `CAR(ℂ^N) ≃ M_(2^N)(ℂ)` supplied there can be
+  identified with `jordanWigner N`; the comparison belongs to D8.
 
 ## Scope and ownership
 
-This roadmap owns the Pfaffian of a matrix over a commutative ring (`pfaffian` and the theorems
-of Layer 1), the matrix normal form of Layer 2, `quadraticHamiltonian`, `parityElement`,
+This roadmap owns the matching-sum form of the Pfaffian over a commutative ring and a finite
+linear order, its row expansion, the block forms of 1.3 and `pfaffian_bipartiteSkew`, the use of
+the normal form in Layer 2, `quadraticHamiltonian`, `parityElement`,
 `pairingHamiltonian`, the Jordan–Wigner representation `jordanWigner` of `Cl_2N`, the spectral
 and parity theorems of Layer 4, and the Kitaev chain.
 
-On the Pfaffian. No merged roadmap owns it. RandomMatrices §8.5 lists Pfaffian point processes
-as a subject and names no Pfaffian declaration; ReductiveGroups, AbelianSchemesAndArithmeticModuli
-and CharacteristicClasses use the Pfaffian of particular matrices; MatchingTheory puts Pfaffian
-counting outside its scope. Tau Ceti has the determinant of an alternating matrix as a square
-without naming the root, the unsigned matching sum `PerfectMatching.weight`, and one signed term
-`BrauerDiagram.skewArcProd`; none of these is the Pfaffian. This roadmap needs the Pfaffian for
-4.3 and 5.5, so it defines it, in the generality (a commutative ring, a finite linearly ordered
-index type) that the other users need. The analytic theory of Pfaffian point processes stays
-with RandomMatrices.
+On the Pfaffian. RandomMatrices §8.5 plans the Pfaffian of a skew matrix with the two identities
+`Pf(BABᵀ) = det B · Pf A` and `Pf² = det` (its Checks give the `2 × 2` and `4 × 4` values and a
+worked instance of the congruence rule), and owns them; `pfaffian_fin_four`,
+`pfaffian_mul_mul_transpose` and `det_eq_pfaffian_sq` are those statements, cited from §8.5.
+Layer 1 adds the matching-sum definition over a commutative ring and a finite linear order, the
+row expansion, the block forms and `pfaffian_bipartiteSkew`, which 4.3 and 5.5 need.
+ReductiveGroups, AbelianSchemesAndArithmeticModuli and CharacteristicClasses use the Pfaffian of
+particular matrices; MatchingTheory puts Pfaffian counting outside its scope. Tau Ceti has the
+determinant of an alternating matrix as a square without naming the root, and the unsigned
+matching sum `PerfectMatching.weight`; neither is the Pfaffian. Whether the algebraic Pfaffian
+should instead be owned here, by a revision of RandomMatrices §8.5, is a decision for the
+maintainers; this roadmap does not assume it.
 
 It does not own, and does not restate:
 
@@ -578,11 +599,12 @@ It does not own, and does not restate:
   Mathlib's `CliffordAlgebra.map`, not a new automorphism;
 - the identification of Clifford bivectors with the orthogonal Lie algebra, which is in Tau
   Ceti (`CliffordAlgebra.bivectorEquivSo`); 3.1 states `H_A` in terms of it;
-- the normal form of commuting skew-adjoint operators on a real inner product space, which is
-  in Tau Ceti; 2.1 is its matrix form for one operator;
+- the real skew normal form and its Pfaffian/volume comparison, which CalibratedGeometry §4.2
+  owns, and the normal form of commuting skew-adjoint operators on a real inner product space
+  supplied by Tau Ceti; 2.1 and `IsNormalForm.pfaffian_eq` are the matrix form of these for one
+  operator;
 - `diagHam`, `pauliX`, `spin`, `bit`, which are QuantumOptimization §3.1;
-- Hartree–Fock theory. The open roadmap HartreeFockTheory excludes generalised (Bogoliubov)
-  Hartree–Fock theory and has no quadratic Hamiltonian with pairing;
+- Hartree–Fock theory, including generalised (Bogoliubov) Hartree–Fock theory;
 - Courant–Fischer and singular values, which are VariationalMethods and Mathlib.
 
 Not treated: Hamiltonians with complex coefficients beyond the form `H_A` with `A` real (a complex
@@ -610,19 +632,10 @@ Mathlib has no Pfaffian, no Majorana or fermion operators and no Jordan–Wigner
 
 ### From Tau Ceti
 
-All of the following are in Tau Ceti's main branch and none is at the roadmap's pin.
+At the roadmap's Tau Ceti pin (`2fd255d`):
 
-- `TauCeti/Algebra/TemperleyLieb/EvenClifford/Basic.lean`, namespace `TauCeti.TemperleyLieb`:
-  `cliffordForm`, `majorana`, `majorana_mul_self`, `majorana_mul_majorana_add_swap_of_ne`,
-  `majorana_mul_majorana_mem_even`, `ι_cliffordForm_eq_sum_majorana`,
-  `finrank_cliffordAlgebra_cliffordForm`, `basis_cliffordForm_eq_prod_majorana`,
-  `cliffordAdjoint`, `cliffordAdjoint_mul`, `cliffordAdjoint_majorana`,
-  `cliffordAdjoint_algebraMap`, `cliffordAdjoint_cliffordAdjoint`.
-- `TauCeti/Combinatorics/Enumerative/PerfectMatching.lean` and `PerfectMatching/Weight.lean`:
-  `TauCeti.IsPerfectMatching`, `TauCeti.PerfectMatching`, `PerfectMatching.weight`,
-  `PerfectMatching.sum_weight_eq_sum_mul_sum_weight`.
-- `TauCeti/Analysis/InnerProductSpace/SkewSymmetric/NormalForm.lean`:
-  `TauCeti.exists_orthonormal_apply_eq_smul_of_skew`.
+- `TauCeti/Combinatorics/Enumerative/PerfectMatching.lean`: `TauCeti.IsPerfectMatching`,
+  `TauCeti.PerfectMatching`.
 - `TauCeti/LinearAlgebra/Matrix/Determinant/Skew.lean`:
   `Matrix.isSquare_det_of_transpose_eq_neg_of_diag_eq_zero`.
 - `TauCeti/LinearAlgebra/CliffordAlgebra/Bivector/Basic.lean`: `CliffordAlgebra.bivector`,
@@ -632,9 +645,26 @@ All of the following are in Tau Ceti's main branch and none is at the roadmap's 
   `CliffordAlgebra.bivectorEquivSo`, `CliffordAlgebra.bivectorEquivSo_apply_ιMulti`,
   `CliffordAlgebra.ι_bivectorEquivSo_mulVec`.
 
-`Suggested.lean` therefore carries copies of `cliffordForm` and `majorana`, unfolds
-`PerfectMatching` and `PerfectMatching.weight` in the definition of `pfaffian`, and does not
-state the targets that mention `cliffordAdjoint`, `bivectorExterior` or `bivectorEquivSo`.
+Assumed of a later Tau Ceti, and not at the pin:
+
+- `TauCeti/Algebra/TemperleyLieb/EvenClifford/Basic.lean`, namespace `TauCeti.TemperleyLieb`:
+  `cliffordForm`, `majorana`, `majorana_mul_self`, `majorana_mul_majorana_add_swap_of_ne`,
+  `majorana_mul_majorana_mem_even`, `ι_cliffordForm_eq_sum_majorana`,
+  `finrank_cliffordAlgebra_cliffordForm`, `basis_cliffordForm_eq_prod_majorana`,
+  `cliffordAdjoint`, `cliffordAdjoint_mul`, `cliffordAdjoint_majorana`,
+  `cliffordAdjoint_algebraMap`, `cliffordAdjoint_cliffordAdjoint`.
+- `TauCeti/Combinatorics/Enumerative/PerfectMatching/Weight.lean`: `PerfectMatching.weight`,
+  `PerfectMatching.sum_weight_eq_sum_mul_sum_weight` (the row expansion).
+- `TauCeti/Analysis/InnerProductSpace/SkewSymmetric/NormalForm.lean`:
+  `TauCeti.exists_orthonormal_apply_eq_smul_of_skew`.
+
+`Suggested.lean` imports `TauCeti.Combinatorics.Enumerative.PerfectMatching` and sums over
+`TauCeti.PerfectMatching α` in `pfaffian`, unfolding only `PerfectMatching.weight`. It carries
+copies of `cliffordForm` and `majorana`, and so does not state the targets that mention
+`cliffordAdjoint`. It does not state `quadraticHamiltonian_eq_bivectorExterior`: against the
+copied `cliffordForm` the statement needs a Lie algebra structure on `⋀² (Fin m → ℂ)` that
+elaboration does not find, so its Lean form is to be fixed against Tau Ceti's `cliffordForm`
+rather than the copy.
 
 ### From TauCetiRoadmap.TemperleyLiebOperatorAlgebras
 
@@ -643,8 +673,8 @@ implementation listed above.
 
 ### From TauCetiRoadmap.QuantumOptimization
 
-§1.1 and §3.1: `spin`, `bit`, `diagHam`, `pauliX`. These are roadmap targets, not yet in Tau
-Ceti; `Suggested.lean` carries copies of them.
+§1.1 and §3.1: `spin`, `bit`, `diagHam`, `pauliX`, as defined there; `Suggested.lean` carries
+copies of them.
 
 ## References
 
