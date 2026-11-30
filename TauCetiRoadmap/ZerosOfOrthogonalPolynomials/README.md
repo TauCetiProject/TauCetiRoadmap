@@ -93,10 +93,10 @@ It is the algebraic content of "the force on the charge at `xᵢ` is `f''(xᵢ) 
 the only point where the sums `∑_{j≠i} 1/(xᵢ − xⱼ)` meet polynomials. It holds in every
 characteristic: both sides are `2 ∑_{j≠i} ∏_{k≠i,j} (v i − v k)`.
 
-Tau Ceti's `Lagrange.sum_eval_div_sub_mul_eval_derivative_nodal` is the residue sum at a point
-that is not a node; the statement here is the value at a node, where that sum is not defined.
-
 *Needs:* Mathlib `Lagrange.derivative_nodal`, `Lagrange.eval_nodal_derivative_eval_node_eq`.
+*Locator:* Szegő, *Orthogonal Polynomials*, §6.7, the proof of Theorem 6.7.1, where
+`f''(xᵢ)/f'(xᵢ) = 2 ∑_{j≠i} 1/(xᵢ − xⱼ)` turns the equilibrium conditions into the differential
+equation.
 
 **Checks.**
 
@@ -115,7 +115,7 @@ real roots, with multiplicity. It is `0` when `p` has no real root. API:
 
 - `Polynomial.integral_rootMeasure`: `∫ x, f x ∂rootMeasure p = (p.roots.map f).sum / p.roots.card`;
 - `Polynomial.isProbabilityMeasure_rootMeasure`: for `p.roots ≠ 0`;
-- `Polynomial.rootMeasure_charpoly`: for a Hermitian `A : Matrix n n ℝ` over a nonempty index
+- the proposed `Polynomial.rootMeasure_charpoly`: for a Hermitian `A : Matrix n n ℝ` over a nonempty index
   type, `rootMeasure A.charpoly` is the measure underlying Tau Ceti's
   `Matrix.spectralMeasure A hA`, which is the empirical measure of the eigenvalues
   (`Matrix.spectralMeasure_eq_empiricalMeasureOfFintype_eigenvalues₀`);
@@ -135,22 +135,32 @@ two normalizations agree.
 
 ### 1.3 The classical families inside the general theory
 
-- `Polynomial.isOrthogonalityMeasure_jacobiMeasure`: `IsOrthogonalityMeasure (jacobiMeasure α β)`
-  for `α, β > -1`;
-- `Polynomial.monic_jacobiMeasure`:
+The statements of this section are stated in prose because their carriers are not at the pins;
+the names below are proposed names, declared nowhere yet.
+
+- the proposed `Polynomial.isOrthogonalityMeasure_jacobiMeasure`:
+  `IsOrthogonalityMeasure (jacobiMeasure α β)` for `α, β > -1`;
+- the proposed `Polynomial.monic_jacobiMeasure`: for `α, β > -1`,
   `monic (jacobiMeasure α β) n = C (jacobi α β n).leadingCoeff⁻¹ * jacobi α β n`;
 - `Polynomial.roots_jacobi`: for `α, β > -1`, `(jacobi α β n).roots` has no repetition, has `n`
   elements, and lies in `Set.Ioo (-1) 1`;
-- `Polynomial.roots_laguerre`: for `α > -1`, `(laguerre α n).roots` has no repetition, has `n`
+- the proposed `Polynomial.roots_laguerre`: for `α > -1`, `(laguerre α n).roots` has no repetition, has `n`
   elements, and lies in `Set.Ioi 0`;
-- `Polynomial.roots_hermite`: `((hermite n).map (Int.castRingHom ℝ)).roots` has no repetition and
+- the proposed `Polynomial.roots_hermite`: `((hermite n).map (Int.castRingHom ℝ)).roots` has no repetition and
   has `n` elements.
 
 Each `roots_` statement is `zeros_spec` and `zeros_mem_Ioo` of
 SpecialFunctionsOrthogonalPolynomialsGeneral at the family's measure; interlacing of consecutive
 degrees is `zeros_interlace` there and gets no second name here.
 
-*Needs:* SpecialFunctionsOrthogonalPolynomialsGeneral 2.1, 2.2, 5.1; LaguerreJacobi 2.3, 4.3;
+The first two bullets are also stated in the open roadmap ParabolicAndSpectralGalerkinMethods
+(pull request #3259), §6.1, as `isOrthogonalityMeasure_jacobiMeasure` and
+`monic_jacobiMeasure_eq`, with the same hypotheses `α, β > -1`. This roadmap owns them (see
+"Scope and ownership"), because 1.3 states the Jacobi, Laguerre and Hermite instances together;
+ParabolicAndSpectralGalerkinMethods is expected to cite 1.3 here for the two Jacobi statements
+rather than restate them. Whichever of the two merges second must carry the cross-reference.
+
+*Needs:* SpecialFunctionsOrthogonalPolynomialsGeneral 2.1, 2.2, 5.1; LaguerreJacobi 2.1, 2.3, 4.1, 4.3;
 OrthogonalL2Bases Part A.
 
 **Checks.**
@@ -159,6 +169,11 @@ OrthogonalL2Bases Part A.
   root `1/3`.
 - Negative control: `jacobi (-3) 0 1 = −(X + 3)/2` has its root at `-3`, outside `(-1, 1)`; the
   hypothesis `-1 < α` is used.
+- Negative control at the boundary: `jacobi (-1) β 1 = (β + 1)(X − 1)/2` has its root at the
+  endpoint `1`, outside the open interval `(-1, 1)`; `-1 < α` cannot be weakened to `-1 ≤ α`.
+- Negative control for `monic_jacobiMeasure`: at `α = β = -1`, `n = 1`, `jacobi (-1) (-1) 1 = 0`,
+  so the right-hand side is `0` while `monic μ 1` is monic of degree `1` for every `μ`
+  (`monic_monic`); the hypothesis `α, β > -1` is needed.
 
 ### Dependencies
 
@@ -173,19 +188,29 @@ general theory of zeros enters, and Layer 4 does not use it.
 
 - `Polynomial.one_sub_X_sq_mul_derivative_derivative_jacobi`: over a commutative `ℚ`-algebra,
   `(1 - X ^ 2) * derivative (derivative (jacobi α β n)) + (C (β - α) - C (α + β + 2) * X) * derivative (jacobi α β n) + C (n * (n + α + β + 1)) * jacobi α β n = 0`;
-- `Polynomial.X_mul_derivative_derivative_laguerre`: over a commutative `ℚ`-algebra,
-  `X * derivative (derivative (laguerre α n)) + (C (α + 1) - X) * derivative (laguerre α n) + C n * laguerre α n = 0`.
+- the proposed `Polynomial.X_mul_derivative_derivative_laguerre`: over a commutative
+  `ℚ`-algebra,
+  `X * derivative (derivative (laguerre α n)) + (C (α + 1) - X) * derivative (laguerre α n) + C n * laguerre α n = 0`;
+- `Polynomial.X_sub_one_mul_X_add_one_mul_derivative_jacobi_add_one` (the Jacobi derivative
+  relation, DLMF 18.9.16 at index `n + 1`): over a commutative `ℚ`-algebra, with `m = n + 1`,
+  `C (2 * m + α + β) * ((X - 1) * (X + 1) * derivative (jacobi α β m)) = -(C m * (C (α - β) - C (2 * m + α + β) * X) * jacobi α β m + C (2 * (m + α) * (m + β)) * jacobi α β n)`;
+- the proposed `Polynomial.X_mul_derivative_laguerre_add_one` (DLMF 18.9.14 rearranged): over a
+  commutative `ℚ`-algebra, with `m = n + 1`,
+  `X * derivative (laguerre α m) = C m * laguerre α m - C (m + α) * laguerre α n`.
 
-They are identities of polynomials, with no hypothesis on the parameters. The Jacobi equation
-follows from `Polynomial.derivative_jacobi` and Tau Ceti's raising relation
-`Polynomial.X_sub_one_mul_X_add_one_mul_derivative_jacobi_add_one`; the Laguerre equation from
-`Polynomial.derivative_laguerre` and `Polynomial.X_mul_derivative_laguerre_add_one`. Both are
-proved at index `n + 1` and checked at index `0`, where the polynomial is `1`.
+All of them are identities of polynomials, with no hypothesis on the parameters; the two
+relations are stated here because neither the pinned Tau Ceti nor any roadmap has them
+(LaguerreJacobi 1.2 and 3.3 state the derivative identities and the three-term recurrences, not
+these relations). The Jacobi equation follows from `Polynomial.derivative_jacobi` and the Jacobi
+relation; the Laguerre equation from `Polynomial.derivative_laguerre` and the Laguerre relation.
+Both equations are proved at index `n + 1` and checked at index `0`, where the polynomial is `1`.
 
-The Hermite equation `He″ₙ − X He′ₙ + n Heₙ = 0` is not a target: Tau Ceti has it over every
-commutative ring as `TauCeti.hermiteHeat_ode` at `t = 1`, and `TauCeti.hermiteHeat_one_right`
-identifies `hermiteHeat n 1` with the image of `Polynomial.hermite n`. 2.2 consumes it in that
-form.
+The Hermite equation `He″ₙ − X He′ₙ + n Heₙ = 0` is not a named target. It follows from the
+pinned libraries: Mathlib's `Polynomial.hermite_succ`
+(`Mathlib/RingTheory/Polynomial/Hermite/Basic.lean`), `He_{n+1} = X Heₙ − He′ₙ`, and the pinned
+Tau Ceti's `Polynomial.derivative_hermite`
+(`TauCeti/RingTheory/Polynomial/Hermite/Derivative.lean`), `He′_{n+1} = (n + 1) Heₙ`; differentiating
+the first and substituting the second gives the equation. 2.2 proves it inline from these two.
 
 - `Polynomial.eq_C_mul_jacobi_of_ode`: for `-2 < α + β`, a real polynomial of degree at most `n`
   solving the Jacobi equation of index `n` is `C (p.coeff n / (jacobi α β n).coeff n) * jacobi α β n`.
@@ -194,9 +219,17 @@ The hypothesis is what separates the eigenvalues: `n(n+α+β+1) − k(k+α+β+1)
 which is nonzero for `k < n` when `α + β > -2`. The Hermite and Laguerre eigenvalues are `n`, so
 their uniqueness statements carry no hypothesis; they are proved inside 2.2 and get no name.
 
-*Needs:* LaguerreJacobi 1.2, 3.3, 3.4; Tau Ceti
-`X_sub_one_mul_X_add_one_mul_derivative_jacobi_add_one`, `derivative_laguerre`,
-`X_mul_derivative_laguerre_add_one`. *Locator:* DLMF Table 18.8.1.
+*Needs:* LaguerreJacobi 1.1, 1.2, 3.2, 3.3 (`jacobi`, `laguerre`, `derivative_jacobi`,
+`derivative_laguerre`). *Locator:* DLMF Table 18.8.1 for the equations; DLMF 18.9.14 and 18.9.16
+for the two relations.
+
+**Checks of the two relations.**
+
+- Jacobi, `n = 0` (`m = 1`), `α = β = 0`: `P₁ = X`, `2 (X² − 1) = −(1 · (0 − 2X) X + 2 · 1 · 1 · 1)`
+  `= 2X² − 2`.
+- Laguerre, `n = 0`: `laguerre α 1 = α + 1 − X`, `X · (−1) = (α + 1 − X) − (α + 1) · 1`.
+- Both relations were checked symbolically in `α`, `β` for `n ≤ 5` (sympy, classical `Pₙ^{(α,β)}`
+  and `Lₙ^{(α)}`).
 
 **Checks.**
 
@@ -216,7 +249,7 @@ their uniqueness statements carry no hypothesis; they are proved inside 2.2 and 
   `(∀ i, ∑ j ∈ univ.erase i, (x i - x j)⁻¹ + (α + 1) / 2 / (x i - 1) + (β + 1) / 2 / (x i + 1) = 0) ↔ ∏ i, (X - C (x i)) = C (jacobi α β n).leadingCoeff⁻¹ * jacobi α β n`;
 - `Polynomial.hermite_equilibrium_iff`: for an injective `x : Fin n → ℝ`,
   `(∀ i, ∑ j ∈ univ.erase i, (x i - x j)⁻¹ = x i / 2) ↔ ∏ i, (X - C (x i)) = (hermite n).map (Int.castRingHom ℝ)`;
-- `Polynomial.laguerre_equilibrium_iff`: for `α > -1` and an injective `x : Fin n → ℝ` with values
+- the proposed `Polynomial.laguerre_equilibrium_iff`: for `α > -1` and an injective `x : Fin n → ℝ` with values
   in `Set.Ioi 0`,
   `(∀ i, ∑ j ∈ univ.erase i, (x i - x j)⁻¹ + (α + 1) / 2 / x i = 1 / 2) ↔ ∏ i, (X - C (x i)) = C (laguerre α n).leadingCoeff⁻¹ * laguerre α n`.
 
@@ -226,7 +259,8 @@ has degree at most `n`, so it is `c f`, the leading coefficients give `c = −n(
 identifies `f`. The converse direction evaluates the differential equation at a root, where
 `f'` does not vanish by 1.3.
 
-*Needs:* 1.1, 1.3, 2.1; Tau Ceti `hermiteHeat_ode`, `hermiteHeat_one_right`.
+*Needs:* 1.1, 1.3, 2.1; Mathlib `Polynomial.hermite_succ`; Tau Ceti
+`Polynomial.derivative_hermite` (for the Hermite equation, see 2.1).
 *Locator:* Szegő, *Orthogonal Polynomials*, §6.7; Stieltjes, *Sur certains polynômes qui
 vérifient une équation différentielle linéaire du second ordre et sur la théorie des fonctions de
 Lamé*, Acta Math. 6 (1885).
@@ -272,13 +306,16 @@ the pair interaction in closed form.
 - `n = 0`: both sides hold; the empty product is `1 = jacobi α β 0`.
 - Discriminant, `n = 2`, `α = β = 0`: `(3X² − 1)/2` has discriminant `0 − 4 · (3/2) · (−1/2) = 3`,
   and the formula gives `2^{-2} · (1^{-1} · 3) · (2⁰ · 2 · 2 · 4⁰) = 3`.
-- Negative control: at `α = -1` the charge at `1` is `0` and the maximum for `n = 1` is at the
-  endpoint `y = 1`, not at a root of `jacobi (-1) β 1` in the open interval.
+- The hypothesis `-1 < α` is not tested by a small case here: at `α = -1`, `n = 1` the maximum
+  of `(1 + y)^q` is at `y = 1`, which is the root of `jacobi (-1) β 1`, so the equivalence still
+  holds; what fails at `α = -1` is the location of the zeros in the open interval, and that
+  negative control is in 1.3.
 
 ### Dependencies
 
 2.1 needs the derivative identities of LaguerreJacobi and nothing from Layer 1. 2.2 needs 1.1,
-1.3 and 2.1; its Hermite case needs 1.1 and Tau Ceti's Hermite equation, and no measure. 2.3 needs
+1.3 and 2.1; its Hermite case needs 1.1 and the Hermite equation derived in 2.1 from
+`hermite_succ` and `derivative_hermite`, and no measure. 2.3 needs
 2.2.
 
 ## Layer 3: the quadrature bridge
@@ -291,7 +328,7 @@ counting measure weights every zero by `1/n`, and the two coincide for one Jacob
 
 - `Polynomial.Chebyshev.integral_eval_rootMeasure_T`: for `n ≠ 0` and `P.degree < 2 * n`,
   `∫ x, P.eval x ∂rootMeasure (T ℝ n) = π⁻¹ * ∫ x, P.eval x ∂measureT`;
-- `Polynomial.Chebyshev.christoffelNumber_measureT`: `christoffelNumber measureT n i = π / n`.
+- the proposed `Polynomial.Chebyshev.christoffelNumber_measureT` (stated in prose): `christoffelNumber measureT n i = π / n`.
 
 The first is Mathlib's `integral_eq_sumZeroes` read through `roots_T_real`, and it is the whole
 input of 4.2. The second ties Mathlib's quadrature to the general definition.
@@ -344,7 +381,8 @@ bound `|∫ g ∂ν| ≤ sup_{[-1,1]} |g|` for both probability measures finish.
 proof in the layer, and the only one where the equality is exact at finite `n`.
 
 *Needs:* Layer 3; Mathlib `exists_polynomial_near_of_continuousOn`; Tau Ceti
-`ae_mem_Icc_measureT`.
+`ae_mem_Icc_measureT`. *Locator:* Szegő, Theorem 12.7.2, the case `α = β = -1/2`, where
+`Pₙ^{(-1/2,-1/2)}` is a multiple of `Tₙ`.
 
 **Checks.**
 
@@ -366,7 +404,8 @@ form that a polynomial sequence can be tested against, and the proof does not pa
 circle.
 
 *Needs:* Mathlib `integral_eval_T_real_measureT_of_ne_zero`,
-`exists_polynomial_near_of_continuousOn`.
+`exists_polynomial_near_of_continuousOn`. *Locator:* Kuipers–Niederreiter, *Uniform Distribution
+of Sequences*, Chapter 1, Theorem 2.1 (Weyl's criterion), transported by `θ ↦ cos θ`.
 
 **Checks.**
 
@@ -490,6 +529,11 @@ This roadmap owns:
 - the root-counting measure `Polynomial.rootMeasure` and its API;
 - the differential equations of `Polynomial.jacobi` and `Polynomial.laguerre` as identities in
   `R[X]`, and the uniqueness of the polynomial solutions of the Jacobi equation;
+- the identification of the classical families inside the general theory (1.3): orthogonality
+  of `jacobiMeasure α β` and `monic (jacobiMeasure α β) n` as the normalized `jacobi α β n`, for
+  `α, β > -1` (also planned in ParabolicAndSpectralGalerkinMethods 6.1, pull request #3259,
+  which should cite 1.3), and the root statements for Jacobi, Laguerre and Hermite;
+- the Jacobi and Laguerre derivative relations of 2.1;
 - Stieltjes' equilibrium theorems for the three families, the energy functional
   `Polynomial.stieltjesEnergy`, and the value of the Jacobi discriminant;
 - the arcsine limit of the root-counting measures: for `Chebyshev.T`, for
@@ -510,8 +554,10 @@ It consumes, and cites as the owner:
   `Polynomial.integral_jacobi_mul_jacobi_jacobiMeasure`, `Polynomial.jacobi_neg_half_neg_half_eq_T`
   and `Polynomial.jacobiMeasure_neg_half_neg_half_eq_measureT`. It does not state the differential
   equations of the polynomials; those are Layer 2 here.
-- **Tau Ceti's Hermite files**, which have the differential equation of the Hermite polynomials
-  (`TauCeti.hermiteHeat_ode`); it is consumed in 2.2 and is not a target.
+- **Tau Ceti's Hermite files**, which have `Polynomial.derivative_hermite`; with Mathlib's
+  `hermite_succ` it gives the Hermite equation consumed in 2.2, which is not a named target.
+- **ParabolicAndSpectralGalerkinMethods** (open, pull request #3259), whose 6.1 states the two
+  Jacobi statements of 1.3; see 1.3 for the ownership agreement.
 - **OrthogonalL2Bases**, which owns the Hermite orthogonality with respect to the Gaussian measure.
 - **StandardDistributions**, which owns the arcsine law on `[0, 1]` as the Beta law of parameters
   `(1/2, 1/2)`, its moments and its distribution function. Layer 4 identifies the normalized
@@ -558,8 +604,9 @@ It consumes, and cites as the owner:
   (`Mathlib/Analysis/Calculus/LocalExtr/Polynomial.lean`).
 - The discriminant: `Polynomial.discr` (`Mathlib/RingTheory/Polynomial/Resultant/Basic.lean`).
 - Symmetric matrices: `Matrix.IsHermitian.trace_eq_sum_eigenvalues`
-  (`Mathlib/Analysis/Matrix/Spectrum.lean`), `Matrix.trace_eq_sum_roots_charpoly`
-  (`Mathlib/LinearAlgebra/Matrix/Charpoly/Eigs.lean`).
+  (`Mathlib/Analysis/Matrix/Spectrum.lean`), `Matrix.trace_eq_sum_roots_charpoly_of_splits`
+  (`Mathlib/LinearAlgebra/Matrix/Charpoly/Eigs.lean`; the form without `IsAlgClosed`, usable
+  over `ℝ` since the characteristic polynomial of a symmetric real matrix splits).
 - Extrema: `IsCompact.exists_isMaxOn` (`Mathlib/Topology/Order/Compact.lean`),
   `IsLocalMax.deriv_eq_zero` (`Mathlib/Analysis/Calculus/LocalExtr/Basic.lean`).
 - Weak convergence and approximation:
@@ -575,30 +622,16 @@ zeros of a polynomial sequence.
 
 ### From Tau Ceti
 
-Paths are relative to `TauCeti/`.
+Paths are relative to `TauCeti/`. Only declarations present at the pin `2fd255d` are listed.
+The three-term recurrence `monicThreeTerm` and its lemmas are targets of
+SpecialFunctionsOrthogonalPolynomialsGeneral 1.1, and `jacobi`, `jacobiMeasure`, `laguerre`, their
+measures, recurrences and derivative identities are targets of LaguerreJacobi; they are listed
+under those roadmaps below, not here. The home of 1.1, `LinearAlgebra/Lagrange.lean`, is a new
+file.
 
-- Nodal polynomials (`LinearAlgebra/Lagrange`):
-  `Lagrange.sum_eval_div_sub_mul_eval_derivative_nodal` (nodes injective on `s`, `c` not a node,
-  `F.degree < #s`); the file is the home of 1.1.
-- Three-term recurrences (`RingTheory/Polynomial/ThreeTermRecurrence`):
-  `Polynomial.monicThreeTerm`, `Polynomial.monicThreeTerm_add_two`,
-  `Polynomial.monic_monicThreeTerm`, `Polynomial.natDegree_monicThreeTerm` (nontrivial ring).
-- Jacobi polynomials: `Polynomial.jacobi` (`RingTheory/Polynomial/Jacobi/Basic`);
-  `Polynomial.X_sub_one_mul_X_add_one_mul_derivative_jacobi_add_one`
-  (`RingTheory/Polynomial/Jacobi/Derivative`); `Polynomial.jacobiMeasure`,
-  `ae_mem_Ioo_jacobiMeasure`, `isFiniteMeasure_jacobiMeasure`, `integrable_eval_jacobiMeasure`
-  (`Analysis/SpecialFunctions/Jacobi/Measure`, for `α, β > -1`); `jacobi_rodrigues`
-  (`Analysis/SpecialFunctions/Jacobi/Rodrigues`).
-- Laguerre polynomials: `Polynomial.laguerre` (`RingTheory/Polynomial/Laguerre/Basic`);
-  `Polynomial.derivative_laguerre` (at index `n + 1`), `Polynomial.laguerre_succ_succ`,
-  `Polynomial.X_mul_derivative_laguerre_add_one` (`RingTheory/Polynomial/Laguerre/Recurrence`);
-  `integral_laguerre_mul_laguerre_laguerreMeasure`
-  (`Analysis/SpecialFunctions/Laguerre/Orthogonality`).
 - Hermite polynomials: `Polynomial.derivative_hermite`, `Polynomial.iterate_derivative_hermite`,
-  `Polynomial.hermite_add_two` (`RingTheory/Polynomial/Hermite/Derivative`);
-  `TauCeti.hermiteHeat_ode`, `TauCeti.hermiteHeat_one_right`
-  (`RingTheory/Polynomial/Hermite/Heat`, any commutative ring); the orthogonality relations of
-  `Analysis/SpecialFunctions/Hermite/Orthogonality`.
+  `Polynomial.hermite_add_two` (`RingTheory/Polynomial/Hermite/Derivative`); the orthogonality
+  relations of `Analysis/SpecialFunctions/Hermite/Orthogonality`.
 - The Chebyshev weight: `integrable_pow_measureT`, `integrable_eval_measureT`
   (`Analysis/SpecialFunctions/Trigonometric/Chebyshev/Moments`); `ae_mem_Icc_measureT`,
   `chebyshevMeasureT_univ`, `integral_eval_T_real_mul_eval_T_real_measureT_eq_ite`
@@ -608,7 +641,7 @@ Paths are relative to `TauCeti/`.
   (`Probability/Distributions/Arcsine/Basic`).
 - Spectral and empirical measures: `Matrix.spectralMeasure`,
   `Matrix.spectralMeasure_eq_empiricalMeasureOfFintype_eigenvalues₀`
-  (`Analysis/Matrix/SpectralMeasure/Basic`, Hermitian matrix, nonempty index type);
+  (`Analysis/Matrix/SpectralMeasure.lean`, Hermitian matrix, nonempty index type);
   `TauCeti.Probability.empiricalMeasureOfFintype` (`Probability/Process/EmpiricalMeasure`).
 
 Tau Ceti has no root-counting measure of a polynomial, no differential equation for
@@ -619,17 +652,20 @@ statement on the distribution of the zeros of a polynomial sequence.
 
 - 1.1 `monicThreeTerm` (definition, copied verbatim in `Suggested.lean`); 1.3 `jacobiMatrix`,
   `charpoly_jacobiMatrix`.
-- 2.1–2.2 `IsOrthogonalityMeasure`, `monic`; Layer 3 `alpha`, `beta`, `monic_eq_monicThreeTerm`,
-  `favard`.
+- 2.1–2.2 `IsOrthogonalityMeasure`, `monic`; Layer 3 `alpha`, `beta`, `monic_eq_monicThreeTerm`;
+  7.2 `favard`.
 - 5.1–5.6 `zeros`, `zeros_spec`, `zeros_mem_Ioo`, `zeros_interlace`, `exists_zero_between`,
   `christoffelNumber`, `gauss_quadrature`, `tendsto_gauss_quadrature`, `discr_eq_prod`.
 
 ### From TauCetiRoadmap.LaguerreJacobi
 
-- 1.2 and 3.3–3.4 `jacobi` (definition, copied verbatim in `Suggested.lean`), `laguerre`,
-  `jacobi_succ_succ`, `derivative_jacobi`, `laguerre_succ_succ`, `derivative_laguerre`.
-- 2.3 and 4.3 `jacobiMeasure`, `laguerreMeasure`, `integral_jacobi_mul_jacobi_jacobiMeasure`,
-  `jacobi_neg_half_neg_half_eq_T`, `jacobiMeasure_neg_half_neg_half_eq_measureT`.
+- 3.2 `jacobi` (definition, copied verbatim in `Suggested.lean`); 1.1 `laguerre`; 1.2 and 3.3
+  `laguerre_succ_succ`, `derivative_laguerre`, `jacobi_succ_succ`, `derivative_jacobi`.
+- 4.1 `jacobiMeasure`, 4.3 `integral_jacobi_mul_jacobi_jacobiMeasure`; 2.1 `laguerreMeasure`,
+  2.3 `integral_laguerre_mul_laguerre_laguerreMeasure`; 6.3 `jacobi_neg_half_neg_half_eq_T`,
+  `jacobiMeasure_neg_half_neg_half_eq_measureT`.
+- The Rodrigues formula `jacobi_rodrigues` (3.4) and the measure lemmas of `jacobiMeasure`, where the
+  routes need them.
 
 ### From TauCetiRoadmap.StandardDistributions
 
@@ -656,5 +692,6 @@ statement on the distribution of the zeros of a polynomial sequence.
   1987.
 - M. E. H. Ismail, *Classical and Quantum Orthogonal Polynomials in One Variable*, Cambridge,
   2005, §3.5 and §4.
+- L. Kuipers, H. Niederreiter, *Uniform Distribution of Sequences*, Wiley, 1974, Chapter 1, §2.
 - P. Erdős, P. Turán, *On interpolation III*, Ann. of Math. 41 (1940), 510–553.
 - *NIST Digital Library of Mathematical Functions*, §18.8, §18.9, §18.16.

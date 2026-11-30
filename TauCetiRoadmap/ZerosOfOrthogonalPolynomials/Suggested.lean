@@ -2,18 +2,7 @@
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.ChebyshevGauss
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogonality
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.Polynomial.Smeval
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.MeasureTheory.Measure.Dirac.Basic
-import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-import Mathlib.RingTheory.Polynomial.Hermite.Basic
-import Mathlib.RingTheory.Polynomial.Pochhammer
-import Mathlib.RingTheory.Polynomial.Resultant.Basic
-import Mathlib.Topology.Order.LocalExtr
+import Mathlib
 import TauCeti.Probability.Distributions.Arcsine.Basic
 
 /-!
