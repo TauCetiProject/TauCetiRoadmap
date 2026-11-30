@@ -589,8 +589,10 @@ Layers 3 and 5; Tau Ceti `TauCeti.PivotalCategory`, `TauCeti.leftDim`, `TauCeti.
 
 ## Downstream consumers
 
-- The [Ocneanu rigidity roadmap](../OcneanuRigidity/README.md), Layers 5–8, consumes the F- and R-symbols, base change,
-  the model, the gauge action of 3.1 and the rigidity criterion of 5.1.
+- The [Ocneanu rigidity roadmap](../OcneanuRigidity/README.md), Layers 5–8, consumes Layers 0–6,
+  in particular the F- and R-symbols, relabeling and base change, the model and its braidings of
+  4.1, the gauge action of 3.1, extraction, reconstruction and the classification of Layers 2–3,
+  the rigidity criterion of 5.1 and the equality `(simple a)ᘁᘁ = simple a` of Layer 6.
 
 ## Scope and ownership
 
