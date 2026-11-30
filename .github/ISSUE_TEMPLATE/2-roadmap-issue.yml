@@ -90,6 +90,7 @@ body:
         - AutomorphicPadicLFunctionsPartII
         - AutomorphicSpectralTheory
         - AutomorphicSpectralTheoryPartII
+        - AutomorphismsOfFreeGroups
         - AutomorphyLiftingBeyondTaylorWiles
         - BallQuotientsAndComplexHyperbolicLattices
         - BanachAlgebras
@@ -709,6 +710,7 @@ body:
         - StackPointsAndResidualGerbes
         - StandardDistributions
         - StatisticalLearningTheory
+        - SteinFunctionAlgebras
         - SteinsMethodForNormalApproximation
         - StochasticCalculus
         - StokesReciprocity
