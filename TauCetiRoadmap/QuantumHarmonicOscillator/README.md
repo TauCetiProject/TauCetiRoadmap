@@ -473,12 +473,24 @@ which is the first statement. (d) A continuous seminorm on `𝓢(ℝ, ℝ)` is a
 a finite sum of the `p_{k,m}` (`Seminorm.bound_of_continuous` with `schwartz_withSeminorms`),
 which gives the second. (e) For the third, let `cₙ = ∫ hₙ f`. The operator
 `N = (−d²/dx² + x² − 1)/2` maps Schwartz space into itself, is symmetric there, and `N hₙ = n hₙ`,
-so `(n + 1)ʲ cₙ = ∫ hₙ (N + 1)ʲ f` and `|cₙ| ≤ ‖(N + 1)ʲ f‖₂ (n + 1)^(−j)` for every `j`. With the
-first statement, `Σ |cₙ| p_{k,m}(hₙ) < ∞` for all `k`, `m`. Schwartz space is complete and its
-topology is given by the countable family `p_{k,m}`, so the series is unconditionally convergent
-there, to some `g`. As `‖u‖₂ ≤ (π/2)^(1/2) sup |(1 + x²) u(x)|`, it also converges to `g` in
-`L²(ℝ)`, where its sum is `f` (`TauCeti.hasSum_hermiteFunctionLp_expansion`); two continuous
-functions equal almost everywhere are equal, so `g = f`.
+so `(n + 1)ʲ cₙ = ∫ hₙ (N + 1)ʲ f` and `|cₙ| ≤ ‖(N + 1)ʲ f‖₂ (n + 1)^(−j)` for every `j`; hence
+`Σₙ (1 + n)ʲ cₙ² < ∞` for every `j`. No completeness of Schwartz space is used: the remainder is
+bounded directly. Fix `k`, `m`, a finite set `F` of indices, and let `u = f − Σ_{n ∈ F} cₙ hₙ`, a
+Schwartz function with `∫ hₙ u = cₙ` for `n ∉ F` and `0` for `n ∈ F`. Let `T` be a word of length
+`ℓ` in `x` and `d/dx`, and `T*` the reversed word with the sign `(−1)^(number of d/dx)`, so that
+`∫ hⱼ T u = ∫ (T* hⱼ) u` by integration by parts. By the two relations of step (b), `T* hⱼ` is a
+sum of at most `2^ℓ` terms `a hᵢ` with `|i − j| ≤ ℓ` and `|a| ≤ (1 + j + ℓ)^ℓ`, so
+`|∫ hⱼ T u|² ≤ 4^ℓ (1 + j + ℓ)^(2ℓ) Σ_{|i − j| ≤ ℓ, i ∉ F} cᵢ²`. Summing over `j`, by Parseval's
+identity for the Hermite basis of `L²(ℝ)` (`TauCeti.hasSum_hermiteFunctionLp_expansion`), each
+`i` occurring for at most `2ℓ + 1` values of `j`, all at most `i + ℓ`,
+`‖T u‖₂² ≤ (2ℓ + 1) 4^ℓ Σ_{i ∉ F} (1 + i + 2ℓ)^(2ℓ) cᵢ²`. Now `v = xᵏ u⁽ᵐ⁾` is a Schwartz function,
+and as in step (a) `sup v² ≤ ‖v‖₂² + ‖v′‖₂²`, where `v = T₁ u` and `v′ = T₂ u` for words of
+lengths `k + m` and `k + m + 1`. So `p_{k,m}(u)²` is at most a constant, depending on `k` and `m`
+only, times `Σ_{i ∉ F} (1 + i)^(2(k + m + 1)) cᵢ²`, the sum over the complement of `F` of a
+summable family, which tends to `0` along the finite sets `F` (`tendsto_tsum_compl_atTop_zero`).
+As the `p_{k,m}` give the topology of `𝓢(ℝ, ℝ)` (`schwartz_withSeminorms`,
+`WithSeminorms.tendsto_nhds`), the partial sums over finite sets converge to `f`, which is the
+third statement.
 
 **Checks.**
 
@@ -494,7 +506,8 @@ functions equal almost everywhere are equal, so `g = f`.
 *Needs:* Tau Ceti `TauCeti.hermiteSchwartzMap`, `TauCeti.mul_hermiteFunction`,
 `TauCeti.deriv_hermiteFunction`, `TauCeti.hermiteFunction_oscillator`,
 `TauCeti.hasSum_hermiteFunctionLp_expansion`; Mathlib `SchwartzMap.seminorm`,
-`Seminorm.bound_of_continuous`, `schwartz_withSeminorms`.
+`Seminorm.bound_of_continuous`, `schwartz_withSeminorms`, `WithSeminorms.tendsto_nhds`,
+`tendsto_tsum_compl_atTop_zero`.
 
 ### 4.1 Mehler's kernel for the unitary group
 
@@ -666,7 +679,8 @@ Already in the library or on main, and used rather than restated:
   and its `mehlerKernel` relates to `mehlerHeatKernel` by the last clause of 3.2.
 
 Not treated here: the Segal–Bargmann transform and coherent states, which
-SpecialFunctionsAffineHeisenbergGroups (§3.4) and ThetaKernelsForUnitaryDualPairs (§3.45) treat;
+SpecialFunctionsAffineHeisenbergGroups (§3.4) and ThetaKernelsForUnitaryDualPairs (§3.45) treat,
+and which the roadmap SegalBargmannSpaceAndCoherentStates develops from the ladder theorem here;
 Cramér's inequality `|hₙ(x)| ≤ π^{−1/4}` (DLMF 18.14.9); Plancherel–Rotach asymptotics and the classical (arcsine) limit of `|hₙ|²`;
 multidimensional and anisotropic oscillators; anharmonic perturbations; the metaplectic
 representation.
