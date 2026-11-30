@@ -55,10 +55,12 @@ theorems are these.
   integrable highest-weight module: for finite `I` a module over the quantum group, and for
   arbitrary `I` the colimit of §6.1.
 
-The roadmap rests on three suppliers. **KacMoody** supplies the generalized Cartan matrix and
+The roadmap rests on four suppliers. **KacMoody** supplies the generalized Cartan matrix and
 its symmetrization. **QuantumEnvelopingAlgebras** supplies Lusztig's algebra `f`, its bilinear form
 and the quantum Serre relations, which are the target of the categorification theorem, and the
-Verma modules and character formula used for `V(Λ)`. **GrothendieckEulerForms**, with the graded
+quantum group with its triangular decomposition. **KacMoodyPartII** supplies the integrable
+highest-weight modules `V(Λ)` and their integral forms, which this roadmap proves free over
+`ℤ[q, q⁻¹]` in every symmetrizable type. **GrothendieckEulerForms**, with the graded
 module categories and Laurent Grothendieck groups already in Tau Ceti, supplies `K₀` and `G₀` of
 graded modules. Mathlib supplies symmetric polynomials and the fundamental theorem of symmetric
 polynomials, and Tau Ceti the type-`A` Coxeter system and Matsumoto's theorem. **Foams** works
@@ -143,7 +145,9 @@ The layers, in build order:
   weight `n` (quantum integers and Gaussian binomials are invariant under `q ↦ q⁻¹`). The value
   `v = q⁻¹` is forced by the form: `(θᵢ, θᵢ) = (1 − vᵢ⁻²)⁻¹` must be `gdim k[y] = (1 − qᵢ²)⁻¹`.
   Kang–Kashiwara §6 write `U` at `v = q`; the isomorphism `U_(v=q) ≅ U_(v=q⁻¹)`, `Eᵢ ↦ Eᵢ`,
-  `Fᵢ ↦ Fᵢ`, `K_y ↦ K_(−y)`, translates, so their `K_y` is our `K_(−y)`.
+  `Fᵢ ↦ Fᵢ`, `K_y ↦ K_(−y)`, translates, so their `K_y` is our `K_(−y)`. KacMoodyPartII is
+  consumed at the same parameter: its field `ℚ(v)` with parameter `v` is `ℚ(q)` with `v = q⁻¹`,
+  and its `A = ℤ[v, v⁻¹]` is `𝒜`.
 - **Realization.** QEA §0.1 needs a weight lattice; for finite `J ⊆ I` this roadmap fixes `X`
   free on `ϖᵢ, δᵢ` (`i ∈ J`), `αⱼ = Σᵢ aᵢⱼϖᵢ + δⱼ`, and `hᵢ` the dual basis vector of `ϖᵢ` in
   `Y = Hom(X, ℤ)`, so that `⟨αⱼ, hᵢ⟩ = aᵢⱼ` and the `αⱼ` are independent. `f`, its form and its
@@ -171,11 +175,14 @@ by permuting variables. Define `∂_r : Polₙ → Polₙ` for `1 ≤ r < n` by
   `SymmetricAlgebra.equivMvPolynomial (Pi.basisFun k (Fin n))`, with `σ` the transposition of the
   `r`-th and `(r+1)`-st basis vectors `b_r`, `b_(r+1)` of `kⁿ` and the vector `b_r − b_(r+1)`
   (which maps to `x_r − x_(r+1)`). The hypothesis `hσ` holds since
-  `m − σm = (m_r − m_(r+1))(b_r − b_(r+1))`. The regularity hypothesis is not supplied by
-  `SymmetricAlgebra.isLeftRegular_ι` outside domains; prove it by viewing `x_r − x_(r+1)` as a
-  monic polynomial in `x_r` (`Polynomial.Monic.isRegular`, via `MvPolynomial.finSuccEquiv` or
-  `MvPolynomial.optionEquivLeft`). Its twisted Leibniz rule and `σ`-fixed linearity are the first
-  item below.
+  `m − σm = (m_r − m_(r+1))(b_r − b_(r+1))`. The regularity hypothesis, that `b_r − b_(r+1)` is a
+  nonzerodivisor of `Sym(kⁿ)`, is not supplied by `SymmetricAlgebra.isLeftRegular_ι` outside
+  domains; prove that `x_r − x_(r+1)` is a nonzerodivisor of `Polₙ` by viewing it as a monic
+  polynomial in `x_r` (`Polynomial.Monic.isRegular`, after `MvPolynomial.renameEquiv` and
+  `MvPolynomial.optionEquivLeft` or `MvPolynomial.finSuccEquiv` to single out `x_r`), and
+  transport it along `SymmetricAlgebra.equivMvPolynomial`. `Suggested.lean` carries this out
+  (`isRegular_X_sub_X`, `isLeftRegular_ι_sub`, `demazure`, `demazure_spec`). Its twisted Leibniz
+  rule and `σ`-fixed linearity are the first item below.
 
 - `∂_r` is `Polₙ^(s_r)`-linear, satisfies the twisted Leibniz rule
   `∂_r(fg) = ∂_r(f) g + (s_r f) ∂_r(g)`, kills `Polₙ^(s_r)`, and has image in it.
@@ -243,30 +250,50 @@ and the two dot relations alone admit `2 × 2` matrix solutions with `x₁x₂ �
   just before Lemma 2.1). Proof: `Λₙ⁺` acts by `0` on any graded simple (graded Nakayama, `NHₙ`
   being finite over `Λₙ` with `(Λₙ)₀ = k`), and `NHₙ/Λₙ⁺NHₙ ≅ End_k(Polₙ/Λₙ⁺Polₙ)` by the first
   item.
-- Kato's theorem, for `n ≥ 1` over a field: as a module over `NHₙ₋₁ ⊗ NH₁ ⊂ NHₙ` (`NH₁ = k[xₙ]`),
-  `L(n) ≅ L(n − 1) ⊠ (k[x]/(xⁿ))⟨1 − n⟩`, which is uniserial with simple socle
-  `(L(n − 1) ⊠ L(1))⟨n − 1⟩` and simple head `(L(n − 1) ⊠ L(1))⟨1 − n⟩`. Proof:
-  `Polₙ/Λₙ⁺Polₙ = Polₙ₋₁ ⊗_(Λₙ₋₁) k[xₙ]/(xₙⁿ)`, where `Λₙ₋₁` acts on `k[xₙ]/(xₙⁿ)` by
+- Kato's theorem, over a field. For `0 ≤ m ≤ n`, restrict `L(n)` to `NHₙ₋ₘ ⊗ NHₘ ⊂ NHₙ`, the
+  second factor on the last `m` variables. The graded simple modules of `NHₙ₋ₘ ⊗ NHₘ` are the
+  shifts of `L(n − m) ⊠ L(m)` (the proof of the previous item, with `Λₙ₋ₘ ⊗ Λₘ` in place of
+  `Λₙ`), so every composition factor of the restriction is one of these, with graded multiplicity
+  the Gaussian binomial `[n]!/([n − m]![m]!)`. Its socle is simple, equal to
+  `(L(n − m) ⊠ L(m))⟨m(n − m)⟩`, and its head is simple, equal to `(L(n − m) ⊠ L(m))⟨−m(n − m)⟩`.
+  Proof: the pairing of §0.2 induces a perfect pairing on `Polₙ/Λₙ⁺Polₙ` with
+  `(x_r f, g) = (f, x_r g)`, which pairs degree `d` with degree `n(n−1) − d`, so every nonzero
+  `Polₙ`-submodule of `L(n)` contains the top-degree line, spanned by `x₁^(n−1)x₂^(n−2) ⋯ xₙ₋₁`;
+  hence the socle over any subalgebra containing `Polₙ` is simple. The head is simple because
+  `L(n)` is generated by its lowest-degree piece, which is one-dimensional. The shifts compare
+  the top and bottom degrees: `±n(n−1)/2` for `L(n)` and `±((n−m)(n−m−1) + m(m−1))/2` for
+  `L(n − m) ⊠ L(m)`.
+- For `m = 1` (`NH₁ = k[xₙ]`) the restriction is uniserial, with composition factors
+  `(L(n − 1) ⊠ L(1))⟨n − 1 − 2t⟩`, `t = 0, …, n − 1`, from the socle to the head, and
+  `L(n) ≅ (Polₙ₋₁ ⊗_(Λₙ₋₁) k[xₙ]/(xₙⁿ))⟨−n(n−1)/2⟩`, where `Λₙ₋₁` acts on `k[xₙ]/(xₙⁿ)` by
   `e_r(x₁, …, xₙ₋₁) ↦ (−xₙ)^r` (from `e_r(x₁, …, xₙ) = e_r(x₁, …, xₙ₋₁) + xₙe_(r−1)(x₁, …, xₙ₋₁)`
-  and `e_n(x₁, …, xₙ₋₁) = 0`); since `NHₙ₋₁ = End_(Λₙ₋₁)(Polₙ₋₁)` is Morita equivalent to `Λₙ₋₁`
-  (the first item), submodules correspond to those of the uniserial `k[x]/(xⁿ)`.
+  and `e_n(x₁, …, xₙ₋₁) = 0`). Since `NHₙ₋₁ = End_(Λₙ₋₁)(Polₙ₋₁)` is Morita equivalent to `Λₙ₋₁`
+  (the first item), the submodules correspond to the ideals of `k[x]/(xⁿ)`, which form a chain.
+  For `n ≥ 2` the restriction is not an outer tensor product `L(n − 1) ⊠ M`:
+  `e₁(x₁, …, xₙ₋₁)` acts on it as `−xₙ ≠ 0`, and by `0` on `L(n − 1)`. For `n = 4`, `m = 2` the
+  restriction is not uniserial: its second socle layer has two composition factors.
 
 **Checks.** `NH₁ = k[x]`. `gdim NH₂ = (1 + q⁻²)/(1 − q²)²` and `gdim P₂ = q⁻¹/(1 − q²)²`, so that
 `gdim P₂⟨1⟩ + gdim P₂⟨−1⟩ = gdim NH₂`; for the idempotent `e₂ = x₁∂₁` used here, the opposite
 shift `P₂ = NH₂e₂⟨−1⟩` would give
 `gdim P₂ = q⁻³/(1 − q²)²` and fail this. `NH₂` has rank 4 over `Λ₂ = k[x₁ + x₂, x₁x₂]`. `e₂ = x₁∂₁` is an
-idempotent with complement `1 − x₁∂₁ = −∂₁x₂`; `x₂∂₁` is not an idempotent (`(x₂∂₁)² = −x₂∂₁`).
+idempotent with complement `1 − x₁∂₁ = −∂₁x₂`; `(x₂∂₁)² = −x₂∂₁`, so `−x₂∂₁` is an idempotent and
+`x₂∂₁` is one only when `2 = 0` in `k`.
 `L(2) = (k[x₁, x₂]/(x₁ + x₂, x₁x₂))⟨−1⟩` has basis `1, x₁` in degrees `−1`, `1`, so
 `gdim L(2) = q + q⁻¹ = [2]`; without the shift it would be `1 + q²`, not invariant under
 `q ↦ q⁻¹`. Restricted to `k[x₁] ⊗ k[x₂]`, `x₂ = −x₁` on `L(2)` and `x₁² = 0`, so `L(2)` is
-uniserial with socle `k x₁` in degree `1 = n − 1` and head spanned by `1` in degree `−1`.
+uniserial with socle `k x₁` in degree `1 = n − 1` and head spanned by `1` in degree `−1`; it is
+not `L(1) ⊠ M`, on which `x₁` would act by `0`. For `n = 4`, `m = 2`, the socle is
+`(L(2) ⊠ L(2))⟨4⟩` and the head `(L(2) ⊠ L(2))⟨−4⟩`, with six composition factors in all, of
+graded multiplicity `q⁴ + q² + 2 + q⁻² + q⁻⁴`.
 
 ### Dependencies
 
 Mathlib `MvPolynomial`, `MvPolynomial.symmetricSubalgebra`, the fundamental theorem of
 symmetric polynomials (`MvPolynomial.esymmAlgEquiv`), `SymmetricAlgebra.equivMvPolynomial`,
-`Pi.basisFun`, `Polynomial.Monic.isRegular`, `MvPolynomial.finSuccEquiv`, `CoxeterSystem`,
-`Module.Free`; Tau Ceti `SymmetricAlgebra.dividedDifference`,
+`Pi.basisFun`, `Polynomial.Monic.isRegular`, `MvPolynomial.renameEquiv`,
+`MvPolynomial.optionEquivLeft`, `MvPolynomial.finSuccEquiv`, `CoxeterSystem`, `Module.Free`;
+Tau Ceti `SymmetricAlgebra.dividedDifference`,
 `TauCeti.permCoxeterSystem`, `TauCeti.matsumoto`.
 
 ## Layer 1: the KLR algebra (KLR1)
@@ -353,7 +380,8 @@ infinite `I`.
 
   **Check.** The direction matters: with `Q′ = cQ`, `ψ ↦ κψ` sends the relation
   `ψ² = Q′ = cQ` of `R(Q′)` to `κᵢⱼκⱼᵢψ² = cQ`, which holds in `R(Q)`. The same formula read as
-  `R(Q) → R(Q′)` would send the relation `ψ² = Q` to `cψ² = Q`, but `cψ² = c²Q` in `R(Q′)`.
+  `R(Q) → R(Q′)` would send the relation `ψ² = Q` to `cψ² = Q`, but `cψ² = c²Q` in `R(Q′)`, so
+  that reading is a homomorphism only when `c² = 1`.
 - Khovanov–Lauda's algebras are instances with `sᵢⱼ^(pq) = 0`, up to the isomorphism
   `ψ_r e(𝐢) ↦ −ψ_r e(𝐢)` for `i_r = i_(r+1)` (their same-colour crossing is `−1` times the one
   here, cf. the Check of §1.1), which leaves `Q` unchanged. Khovanov–Lauda I (simply laced) has
@@ -391,10 +419,12 @@ infinite `I`.
   come first (any choice works, e.g. from a linear order on the support); for `i` first put
   `Pᵢⱼ = Qᵢⱼ` and `Pⱼᵢ = 1`, and let `ψ_r e(𝐢)` act by `P_(i_r i_(r+1))(y_(r+1), y_r) s_r` when
   `i_r ≠ i_(r+1)` (Rouquier, *Quiver Hecke algebras*, §3.2.3; Khovanov–Lauda I §2.3). With `+∂_r`
-  the dot–crossing relations fail. Prove the relations hold.
+  the dot–crossing relations fail unless `2 = 0` in `k`. Prove the relations hold.
 - Faithfulness, and the basis theorem of the summary, for every choice of reduced expressions
   (Rouquier, *Quiver Hecke algebras*, Props. 3.7–3.8, for finite `I`; for arbitrary `I` and `k`,
-  Rouquier, *2-Kac–Moody algebras*, Thm. 3.7 and Prop. 3.12). Independence over an arbitrary
+  Rouquier, *2-Kac–Moody algebras*, Thm. 3.7 and Prop. 3.12). The finite case gives the general
+  one: the generators and relations of `R(ν)` involve only the colours in the support of `ν`, so
+  `R(ν)` is the algebra of the datum restricted to that finite set. Independence over an arbitrary
   ring: localize only at the `y_a − y_b`, not at a fraction field; the `P`s have unit leading
   coefficients. Alternatively prove it over the domain `k_C` and base change.
 - Straightening: for every `m`, the elements of `R(ν)` that are sums of words with at most `m`
@@ -496,7 +526,8 @@ all modules, functors and isomorphisms are graded with the shifts given.
 
   **Check.** `m = 2`, `dᵢ = 1`: `[R(2αᵢ)] = (1 + q²)[R(2αᵢ)e(i^(2))] = [2][P(i^(2))]`, with
   `P(i^(2)) = R(2αᵢ)e(i^(2))⟨1⟩`; without the shift the multiplicity would be `1 + q²`, not `[2]`.
-  `e(i^(2)) = −y₁ψ₁`; `y₁ψ₁` is not idempotent, `(y₁ψ₁)² = −y₁ψ₁`. For `dᵢ = 2`,
+  `e(i^(2)) = −y₁ψ₁`; the sign is needed, since `(y₁ψ₁)² = −y₁ψ₁`, so that `y₁ψ₁` is an idempotent
+  only when `2 = 0` in `k`. For `dᵢ = 2`,
   `[R(2αᵢ)] = (q² + q⁻²)[P(i^(2))]`; with `[2]` in `q` instead of `qᵢ` this fails.
 - The Serre decomposition: for `i ≠ j`, `m = 1 − aᵢⱼ` and `ν = mαᵢ + αⱼ`, write `E_k = e(i^(k) j
   i^(m−k))` and `P^k = R(ν)E_k⟨c_k⟩ = P(i^(k) j i^(m−k))`, `c_k = dᵢ(k(k−1) + (m−k)(m−k−1))/2`, for
@@ -508,18 +539,24 @@ all modules, functors and isomorphisms are graded with the shifts given.
   e(i^(k+1) j i^(m−k−1)) = dᵢ(m − 1 − 2k) = c_k − c_(k+1)`. Hence `⊕_(k even) P^k ≅ ⊕_(k odd) P^k`,
   as graded modules for homogeneous parameters, with no shifts in this normalization. These are the
   images under `ω` of the maps of Rouquier, *2-Kac–Moody algebras*, Lemma 3.13 (modules) and Prop.
-  4.2 (in the 2-category), whose idempotent is the mirror of `e(i^(m))`; his maps transcribed
-  literally onto `e(i^(m))` are zero. Special cases: Khovanov–Lauda I Prop. 2.13 (simply laced),
+  4.2 (in the 2-category), whose idempotents correspond to the `ω(E_k)`. His words placed between
+  the `E_k` without applying `ω`, `E_kψ_m ⋯ ψ_(k+1)E_(k+1)` and `E_(k+1)ψ₁ ⋯ ψ_(k+1)E_k`, do not
+  give the decomposition: for `m ≥ 2` they vanish except `E_(m−1)ψ_mE_m` and `E₁ψ₁E₀`, and every
+  composite of two of them is `0`. Special cases: Khovanov–Lauda I Prop. 2.13 (simply laced),
   Khovanov–Lauda II Prop. 6 and Cor. 7.
 
-  **Check.** `A₂` with `tᵢⱼ = 1`, `tⱼᵢ = −1` (§1.1): `η d + d η = id` with `tᵢⱼ⁻¹`; with `tⱼᵢ⁻¹` it
-  is `−id`. The braid defect on `e(iji)` is `D_(Qᵢⱼ)`, in which the `tⱼᵢ` term cancels.
+  **Check.** `A₂` (`m = 2`), for all parameters: `E₀ = −y₂ψ₂e(jii)`, `E₁ = e(iji)`,
+  `E₂ = −y₁ψ₁e(iij)`, and `E₀ψ₁E₁ψ₁ψ₂E₀ = −tᵢⱼE₀`, `E₂ψ₂E₁ψ₂ψ₁E₂ = tᵢⱼE₂`,
+  `E₁ψ₂ψ₁E₂ψ₂E₁ − E₁ψ₁ψ₂E₀ψ₁E₁ = tᵢⱼe(iji)`, which are the three cases of `η d + d η = id`. With
+  `tᵢⱼ = 1`, `tⱼᵢ = −1` (§1.1), `tⱼᵢ⁻¹` in place of `tᵢⱼ⁻¹` gives `−id`. The braid defect on
+  `e(iji)` is `D_(Qᵢⱼ)`, in which the `tⱼᵢ` term cancels. The words without `ω`: `E₀ψ₂ψ₁E₁ = 0`
+  and `E₂ψ₁ψ₂E₁ = 0`, while `E₁ψ₂E₂` sends `y₁e(iij)` to `y₁Qⱼᵢ(y₂, y₃)e(iji)` in the polynomial
+  representation with `i` first.
 
 ## Layer 4: the form, simple modules and characters (KLR4)
 
-This layer builds everything the categorification theorem of Layer 5 consumes, in the order of
-Khovanov–Lauda I §§2.5 and 3.2. Homogeneous parameters throughout; §4.1 is combinatorial (values in `ℤ((q))`), the
-rest over a field `k`.
+This layer builds everything the categorification theorem of Layer 5 consumes. Homogeneous
+parameters throughout; §4.1 is combinatorial (values in `ℤ((q))`), the rest over a field `k`.
 
 ### 4.1 The form by counting diagrams
 
@@ -549,11 +586,14 @@ dimension. Its values lie in `𝒜[(1 − q^(2m))⁻¹ : m ≥ 1] ⊂ ℚ(q)`, v
   root datum) for finite `I`, and `f_I = ⋃_J f_J` for arbitrary `I` (Conventions). By the
   comparison lemma it is `ℚ(q) ⊗_𝒜 ′f` modulo the radical of the form of this section, and the
   form descends to a non-degenerate form on `f`.
-- Define `_𝒜f ⊂ f` as the `𝒜`-subalgebra generated by the divided powers `θᵢ^(m) = θᵢᵐ/[m]ᵢ!`.
-  Then `ℚ(q) ⊗_𝒜 _𝒜f = f` (localization: `_𝒜f` spans `f`), and the form on `_𝒜f` has values in
-  `ℤ((q))`, since each `[m]ᵢ!` is a unit there. `_𝒜f` is not the quotient of `′f` by the radical:
-  in rank one that quotient is `𝒜[θ] ⊊ ⊕_m 𝒜θ^(m)`. Freeness of `_𝒜f` over `𝒜` is a consequence of
-  5.2, not an input to it.
+- `_𝒜f ⊂ f` is the `𝒜`-subalgebra generated by the divided powers `θᵢ^(m) = θᵢᵐ/[m]ᵢ!`. For
+  finite `I` it is the integral form `f_A` of KacMoodyPartII §5.2 at `v = q⁻¹` (Conventions);
+  that roadmap takes `f` for the inverse bicharacter, which is the same quotient of
+  `ℚ(q) ⊗_𝒜 ′f`, the two forms having the same radical (QEA §1.0). For arbitrary `I` it is the
+  union over finite `J`. Then `ℚ(q) ⊗_𝒜 _𝒜f = f` (localization: `_𝒜f` spans `f`), and the form
+  on `_𝒜f` has values in `ℤ((q))`, since each `[m]ᵢ!` is a unit there. `_𝒜f` is not the quotient
+  of `′f` by the radical: in rank one that quotient is `𝒜[θ] ⊊ ⊕_m 𝒜θ^(m)`. Freeness of `_𝒜f` over
+  `𝒜` is a consequence of 5.2, not an input to it.
 
 **Checks.** `(θᵢ, θᵢ) = 1/(1 − qᵢ²)`; for `i ≠ j`,
 `(θᵢθⱼ, θⱼθᵢ) = q^(−(αᵢ, αⱼ))/((1 − qᵢ²)(1 − qⱼ²))`; `(θᵢ², θᵢ²) = (1 + qᵢ⁻²)/(1 − qᵢ²)²`, the
@@ -609,7 +649,9 @@ graded dimension of `R(2αᵢ)` (Layer 2 Checks). On three strands, for `i ≠ j
   Lemma 2.20). Example: `ch(L(i) ∘ L(j)) = ij + q^(−(αᵢ, αⱼ)) ji`. The product makes
   `Sh = ⊕_ν 𝒜·Seq(ν)` an associative unital `𝒜`-algebra (the quantum shuffle algebra), and `ch`
   is an algebra map from `⊕_ν G₀(R(ν))` with the product `[M][N] = [M ∘ N]`. *Needs:* Layer 3, the
-  freeness of `R(ν + ν′)e(ν, ν′)` with basis `ψ_û`.
+  freeness of `R(ν + ν′)e(ν, ν′)` with basis `ψ_û`; Tau Ceti
+  `TauCeti.GradedModuleCat.smulGradedDimension` (the graded dimension of `e • M`, additive on short
+  exact sequences) for `gdim(e(𝐢)M)`.
 - For a simple `L`, `εᵢ(L)` is the largest `m` with `e(ν − mαᵢ, mαᵢ)L ≠ 0`. With `m = εᵢ(L)`,
   `e(ν − mαᵢ, mαᵢ)L ≅ (L′ ⊠ L(iᵐ))⟨s⟩` for some `s`, as an `R(ν − mαᵢ) ⊗ R(mαᵢ)`-module, for a
   simple `L′` with `εᵢ(L′) = 0`; here `L(iᵐ)` is the module `L(m)` of §0.3, with degrees scaled
@@ -646,11 +688,16 @@ graded dimension of `R(2αᵢ)` (Layer 2 Checks). On three strands, for `i ≠ j
   above); (iv) cancel `[m]ᵢ!` in the torsion-free `𝒜`-module on `Seq`; (v) apply induction to
   `ν − mαᵢ`.
 - One-step operators (socle and head of §4.2). `eᵢ M = e(ν − αᵢ, αᵢ)M` restricted to `R(ν − αᵢ)`,
-  `ẽᵢL = soc eᵢL`, and `f̃ᵢL = hd Ind(L ⊠ L(i))`. Targets: `soc e(ν − nαᵢ, nαᵢ)L` is simple for `0 ≤
-  n ≤ εᵢ(L)` and is `ẽᵢⁿL ⊠ L(iⁿ)` up to shift, so `ẽᵢ^max L = ẽᵢ^(εᵢ(L)) L`; `hd Ind(L ⊠ L(iⁿ))` is
-  simple with `εᵢ = εᵢ(L) + n`; `f̃ᵢL ≅ N ⇔ ẽᵢN ≅ L`. *Needs:* Kato's theorem for the nilHecke
-  algebra (§0.3), Frobenius reciprocity (Khovanov–Lauda I §3.2). Their crystal-theoretic
+  `ẽᵢL = soc eᵢL`, and `f̃ᵢL = hd Ind(L ⊠ L(i))`. These are graded modules, in general not
+  self-dual, and every isomorphism among the targets of this item is up to grading shift:
+  `soc e(ν − nαᵢ, nαᵢ)L` is simple for `0 ≤ n ≤ εᵢ(L)` and is `ẽᵢⁿL ⊠ L(iⁿ)`, so
+  `ẽᵢ^max L ≅ ẽᵢ^(εᵢ(L)) L`; `hd Ind(L ⊠ L(iⁿ))` is simple with `εᵢ = εᵢ(L) + n`;
+  `f̃ᵢL ≅ N ⇔ ẽᵢN ≅ L`. *Needs:* Kato's theorem for the nilHecke algebra (§0.3, for
+  `NHₙ₋ₘ ⊗ NHₘ`), Frobenius reciprocity (Khovanov–Lauda I §3.2). Their crystal-theoretic
   identification is outside this roadmap (Scope).
+
+  **Check.** Rank one, `dᵢ = 1`: `ẽᵢL(2) = L(1)⟨1⟩` and `ẽᵢ²L(2) = k⟨1⟩`, while
+  `ẽᵢ^max L(2) = k`; and `f̃ᵢL(1) = L(2)⟨−1⟩`.
 
 **Checks.** `R(αᵢ) = k[y]` has one simple `L(i) = k`, `ch L(i) = i`. For `aᵢⱼ = −1`, `R(αᵢ + αⱼ)` has
 two simples, with characters `ij` and `ji`; for `aᵢⱼ = 0` it has one, with character `ij + ji`.
@@ -721,9 +768,12 @@ expounds the symmetric-type case.
   ([Res P], [M] ⊗ [N])` (since `P^ω ⊗_R R e(ν, ν′) = (e(ν, ν′)P)^ω`), `G₀(R) ≅ _𝒜f*`, `[M] ↦ (x ↦
   (γx, [M]))`, an algebra isomorphism (perfectness, §4.3). Under it `ch` becomes `φ ↦ Σ_𝐢 φ(θ_𝐢) 𝐢`,
   an embedding of algebras into the shuffle algebra of §4.3, the dual of `r` on words being the
-  shuffle product with twist `q^(−(·,·))`. The conjugate-linear pairing of §4.2 would instead give
-  the product dual to `r̄`, with the opposite twist: in `A₂`, `ch(L(i) ∘ L(j))` has coefficient
-  `q^(−(αᵢ, αⱼ))` on `ji`, the conjugate-linear identification `q^((αᵢ, αⱼ))`.
+  shuffle product with twist `q^(−(·,·))`. Conjugating the values of the pairing of §4.2 instead,
+  `[M] ↦ (x ↦ ⟨γx, [M]⟩‾)` with `‾` the involution `q ↦ q⁻¹` of `𝒜`, gives a semilinear
+  identification under which the induction product corresponds to the product dual to `r̄`, the
+  coproduct defined as `r` with the twist `q^((|x₂|,|x₁′|))`: in `A₂`, `ch(L(i) ∘ L(j))` has
+  coefficient `q^(−(αᵢ, αⱼ))` on `ji`, and this identification gives `q^((αᵢ, αⱼ))`. On a word the
+  two pairings agree before conjugation, `⟨γθ_𝐢, [M]⟩ = (γθ_𝐢, [M]) = gdim e(𝐢)M`.
 
 ## Layer 6: cyclotomic quotients (KLR6)
 
@@ -734,53 +784,52 @@ A dominant integral weight is, for this roadmap, a function `Λ : I → ℕ`, `i
 only these integers and holds for arbitrary `I`. The quantum group needs a Cartan datum of
 QuantumEnvelopingAlgebras §0.1, whose weight lattice has finite rank, so `U` and `V(Λ)` are
 formed for finite `I` first, with the realization of Conventions; then `Λ = Σᵢ Λᵢϖᵢ ∈ X` is
-dominant. Over `ℚ(q)`, with QEA's parameter `v = q⁻¹` (Conventions),
-let `V(Λ) = M(Λ)/Σᵢ U Fᵢ^(Λᵢ+1) v_Λ`, the quotient of the Verma module of
-QuantumEnvelopingAlgebras §2.3 (every symmetrizable type).
+dominant.
 
-- Prove in `U`, in every symmetrizable type, the rank-one commutation formula
-  `Eᵢ^(a)Fᵢ^(b) = Σ_t Fᵢ^(b−t) [Kᵢ; 2t − a − b choose t] Eᵢ^(a−t)` (Lusztig 1993, Cor. 3.1.9), with
-  `[Kᵢ; c choose t] = Π_(s=1)^t (Kᵢvᵢ^(c−s+1) − Kᵢ⁻¹vᵢ^(−c+s−1))/(vᵢ^s − vᵢ^(−s))`, which acts on
-  weight `λ` (where `Kᵢ = vᵢ^(⟨hᵢ, λ⟩)`) by the Laurent Gaussian binomial
-  `[⟨hᵢ, λ⟩ + c choose t]` in `vᵢ`, equal to the one in `qᵢ` (QEA §0.3), and
-  `Eᵢ^(a)Fⱼ^(b) = Fⱼ^(b)Eᵢ^(a)` for `i ≠ j`. This is not QEA §3.1's simple-coroot binomial
-  (`c = 0`) nor its full-lattice binomial in base `q`, which is wrong for `dᵢ > 1` (for `dᵢ = 2`,
-  `EF − FE` on weight `n` is `[n]` in `v²`). Only the scalar action on weight spaces is used below.
-- `V(Λ)` is integrable and lies in `O(U)`. Proof: `Fⱼ^(Λⱼ+1)v_Λ` is singular by the rank-one
-  formula (the coefficient `[Λⱼ − (Λⱼ + 1) + 1]` vanishes) and the `i ≠ j` commutation; the `Eᵢ`
-  are locally nilpotent since the weights lie in `Λ − Q⁺`; the `Fᵢ` are locally nilpotent since
-  they are on `v_Λ` and on the generators, by a separate target: for the twisted adjoint action
-  `ad Fᵢ(x) = FᵢxKᵢ − xFᵢKᵢ` (in the normalization of QEA's Hopf structure),
-  `(ad Fᵢ)^(1−aᵢⱼ)(Fⱼ) = 0` is the quantum Serre relation, `ad Fᵢ` satisfies a twisted Leibniz rule,
-  so it is locally nilpotent on `U⁻`; then `Fᵢ^N x v_Λ` is expanded through the
-  `(ad Fᵢ)^a(x) Fᵢ^b v_Λ`. QEA §1.3a supplies only the braided adjoint action on a subalgebra of
-  `f`, not this. Every integrable highest-weight module of highest weight `Λ` is
-  a quotient of `V(Λ)`. Since QEA §2.3 gives all of them the same character, each such quotient is
-  an isomorphism; in particular `V(Λ)` is simple.
-- Define `V_𝒜(Λ) = _𝒜f · v_Λ`, with `_𝒜f` from §4.1 acting through `θᵢ ↦ Fᵢ` (well defined: `f`
-  and `U⁻` have the same Serre presentation at the same parameter, §5.1). It is
-  stable under every `Fᵢ^(m)` and every toral generator of `U_𝒜` (QuantumEnvelopingAlgebras §3.1,
-  which holds in every symmetrizable type).
-- Since `Eᵢ v_Λ = 0`, moving `Eᵢ^(a)` to the right through a monomial in divided powers `Fⱼ^(b)`
-  by the commutation formulas shows `V_𝒜(Λ)` is stable under every `Eᵢ^(a)`, hence a
-  `U_𝒜`-submodule of `V(Λ)`. This does not use the integral triangular decomposition of `U_𝒜`,
-  which QEA proves only in finite type (§3.2).
-- In finite type, `V_𝒜(Λ)` is the lattice `V_A(λ) = U_A⁻ v_λ` of QuantumEnvelopingAlgebras §4.1:
-  by the previous item `U_𝒜 v_Λ ⊆ V_𝒜(Λ) ⊆ U_𝒜 v_Λ`, and `U_𝒜 v_Λ = U_A⁻ v_Λ` by the integral
-  triangular decomposition (QEA §3.2).
+For finite `I`, the module and its integral form are those of KacMoodyPartII, which owns them;
+this roadmap takes them over `ℚ(q)` at the parameter `v = q⁻¹` (Conventions).
+
+- `V(Λ)` is the module `V(λ)` of KacMoodyPartII §1.2 for `λ = Σᵢ Λᵢϖᵢ`: `U` modulo the left ideal
+  generated by the `K_y − v^(⟨Λ, y⟩)`, the `Eᵢ` and the `Fᵢ^(Λᵢ+1)`, with highest vector `v_Λ`.
+  It is integrable and simple, and every integrable highest-weight module of highest weight `Λ`
+  is isomorphic to it (KacMoodyPartII §1.2).
+- `V_𝒜(Λ) = _𝒜f · v_Λ`, with `_𝒜f` (§4.1) acting through the isomorphism `f ≅ U⁻`, `θᵢ ↦ Fᵢ`, of
+  QEA §1.3. It is the lattice `V_A(λ)` of KacMoodyPartII §5.2, which that roadmap defines through
+  Kashiwara's generators `eᵢ = Kᵢ⁻¹Eᵢ`, `fᵢ = FᵢKᵢ`, proves equal to the `𝒜`-span of the
+  `F_(i₁)^(m₁) ⋯ F_(i_s)^(m_s) v_Λ`, and proves stable under the `eᵢ^(a)`, the `fᵢ^(a)` and the
+  torus. On each weight space `eᵢ^(a)` and `fᵢ^(a)` are `Eᵢ^(a)` and `Fᵢ^(a)` times a power of `v`
+  (`fᵢ^(a) = vᵢ^(−a(a−1))Fᵢ^(a)Kᵢᵃ` by KacMoodyPartII §0.1, and likewise
+  `eᵢ^(a) = vᵢ^(a(a−1))Kᵢ⁻ᵃEᵢ^(a)`), so `V_𝒜(Λ)` is stable under every `Eᵢ^(a)` and `Fᵢ^(a)`. In
+  finite type it is the lattice of QuantumEnvelopingAlgebras §4.1 (KacMoodyPartII §6.4).
+
+This roadmap adds the following.
+
+- The kernel of `f → V(Λ)`, `x ↦ x v_Λ`, is the left ideal `Σᵢ f θᵢ^(Λᵢ+1)` (KacMoodyPartII §3.2
+  states the same kernel for `P ↦ κ(P)u_λ`, which differs from this map by a power of `v` on each
+  graded piece). Proof: by the triangular decomposition (QEA §1.3), `U` modulo the left
+  ideal generated by the `K_y − v^(⟨Λ, y⟩)` and the `Eᵢ` is the Verma module `M(Λ)` of QEA §2.3,
+  free of rank one over `U⁻ ≅ f`. In it each `Fⱼ^(Λⱼ+1)v_Λ` is killed by every `Eᵢ`, by the
+  commutator formula of QEA §1.1 (for `i = j` the coefficient is
+  `[Λⱼ + 1]ⱼ[Λⱼ − (Λⱼ + 1) + 1]ⱼ = 0`), so the submodule these vectors generate is
+  `Σⱼ U⁻Fⱼ^(Λⱼ+1)v_Λ`.
 - **Arbitrary `I`.** `V_I(Λ)` is the colimit of Conventions over finite `J ⊆ I`, with the data
   above for each `J`, and `V_𝒜,I(Λ)` the colimit of the `V_𝒜,J(Λ)`. It is graded by `β ∈ Q⁺`
   (weight `Λ − β`), and carries `Eᵢ^(a)`, `Fᵢ^(a)` for every `i ∈ I` and, on the `β` part, the
   scalar `vᵢ^(⟨hᵢ, Λ − β⟩) = qᵢ^(−⟨hᵢ, Λ − β⟩)` in place of `Kᵢ`. The transition map
-  `V_J(Λ) → V_(J′)(Λ)`, `v_Λ ↦ v_Λ`, `x v_Λ ↦ x v_Λ` for `x ∈ f_J`, is well defined: each `Fⱼ^(Λⱼ+1)v_Λ` is singular,
-  so by the triangular decomposition `U_J = U⁻U⁰U⁺` (QEA §1.3) the kernel of `M_J(Λ) → V_J(Λ)` is
-  `Σ_(j∈J) f_J θⱼ^(Λⱼ+1) · v_Λ`, which maps to `0` in `V_(J′)(Λ)`. It intertwines `Eᵢ`, `Fᵢ`
-  for `i ∈ J` and the gradings (move `Eᵢ` past the `Fⱼ` by the commutation formulas above), and
-  is injective because `V_J(Λ)` is simple and the torus of `U_J` acts on it through the grading.
-  `V_I(Λ)` is not a module over a single quantum group, and nothing below needs one. For finite `I` it is `V(Λ)`.
+  `V_J(Λ) → V_(J′)(Λ)`, `x v_Λ ↦ x v_Λ` for `x ∈ f_J`, is well defined by the previous item, since
+  `Σ_(j∈J) f_J θⱼ^(Λⱼ+1)` maps into `Σ_(j∈J′) f_(J′) θⱼ^(Λⱼ+1)`. It commutes with the `Fᵢ` and
+  preserves the gradings, and it commutes with the `Eᵢ` for `i ∈ J`: by the commutator formula of
+  QEA §1.1, `Eᵢ(x v_Λ)` is given in `V_J(Λ)` and in `V_(J′)(Λ)` by the same expression in the skew
+  derivatives of `x` and the integers `⟨hᵢ, Λ − β⟩`. It is injective because its kernel is a
+  graded subspace stable under the `Eᵢ`, `Fᵢ` (`i ∈ J`), hence a `U_J`-submodule of the simple
+  module `V_J(Λ)` (the torus of `U_J` acts on each graded piece by a scalar), and does not contain
+  `v_Λ`. `V_I(Λ)` is not a module over a single quantum group, and nothing below needs one. For
+  finite `I` it is `V(Λ)`.
 
 **Checks.** `A₁`, `Λ = 2ϖ`: `V_𝒜(Λ)` has basis `v, Fv, F^(2)v`, and `Fv` is not divisible by
-`[2]` in it. `Λ = 0`: `V_𝒜(0) = 𝒜`.
+`[2]` in it. `Λ = 0`: `V_𝒜(0) = 𝒜`. `A₂`, `Λ = ϖ₁`, `J = {1}`: `V_J(Λ)` has weights `Λ` and
+`Λ − α₁`, and its image is the part of the three-dimensional `V_(J′)(Λ)` with `β` supported in
+`J`.
 
 ### 6.2 Cyclotomic quotients
 
@@ -791,15 +840,20 @@ QuantumEnvelopingAlgebras §2.3 (every symmetrizable type).
   whose proof uses only that each `Qᵢⱼ` is monic in `v` up to the unit `tⱼᵢ`.
 - Projectivity (Kang–Kashiwara Thm. 4.5 and Cor. 4.6): `R^Λ(ν + αᵢ)e(ν, i)` is projective as a
   right `R^Λ(ν)`-module, and `e(ν, i)R^Λ(ν + αᵢ)` as a left one (apply `ω`), so `Fᵢ` and `Eᵢ`
-  below are exact and preserve finitely generated projectives. Kang–Kashiwara work over a
-  non-negatively graded base ring with `Q` as in their (3.1): coefficients homogeneous of the
-  degrees that make the relations homogeneous, the leading one a unit of degree `0`. This covers
-  homogeneous parameters over any commutative ring (in degree `0`). For filtered parameters, apply
-  it over the graded universal ring `B` of filtered parameters (defined in the last item of this
-  section) and base change, since
-  projectivity and finite generation survive `⊗_B k`. Non-filtered parameters (they exist only
-  when some `|aᵢⱼ|, |aⱼᵢ| ≥ 2`, e.g. `aᵢⱼ = aⱼᵢ = −3` with `sᵢⱼ^(22)`) are not covered by
-  Kang–Kashiwara's hypotheses, and this roadmap does not treat them in this section.
+  below are exact and preserve finitely generated projectives; by induction on the height of `ν`,
+  `R^Λ(ν)` is a finitely generated projective `k`-module (Kang–Kashiwara Rem. 4.20(ii)).
+  Kang–Kashiwara work over a non-negatively graded base ring with `Q` as in their (3.1):
+  coefficients homogeneous of the degrees that make the relations homogeneous, the leading one a
+  unit of degree `0`. This covers homogeneous parameters over any commutative ring (in degree
+  `0`). For filtered parameters, let `B = ℤ[tᵢⱼ^(±1), sᵢⱼ^(pq)]` be the universal ring of filtered
+  parameters on the finite support of `ν` (the variables `sᵢⱼ^(pq)` with
+  `pdᵢ + qdⱼ ≤ −dᵢaᵢⱼ`), graded with `tᵢⱼ` in degree `0` and `sᵢⱼ^(pq)` in degree
+  `2(−dᵢaᵢⱼ − pdᵢ − qdⱼ) ≥ 0`, its missing degree. Then every relation of §1.1 is homogeneous
+  (Kang–Kashiwara (3.1) allows coefficients of `Q` of this form), so their theorems apply over
+  `B`, and they pass to every `k` by base change, since projectivity and finite generation
+  survive `⊗_B k`. Non-filtered parameters (they exist only when some `|aᵢⱼ|, |aⱼᵢ| ≥ 2`, e.g.
+  `aᵢⱼ = aⱼᵢ = −3` with `sᵢⱼ^(22)`) are not covered by Kang–Kashiwara's hypotheses, and this
+  roadmap does not treat them in this section.
 - **Functors and their normalization.** `Fᵢ`, from `R^Λ(β)`-modules to `R^Λ(β + αᵢ)`-modules, is
   induction `R^Λ(β + αᵢ)e(β, i) ⊗_(R^Λ(β)) −`, with no shift. `Eᵢ`, in the other direction, is
   restriction `M ↦ e(β, i)M` followed by the shift `⟨dᵢ(1 − ⟨hᵢ, Λ − β⟩)⟩`, so that on classes it
@@ -831,22 +885,40 @@ QuantumEnvelopingAlgebras §2.3 (every symmetrizable type).
   dimension `[2]`. The idempotent `e(i^(2)) = x₁∂₁` kills `1` and fixes `x₁`, so
   `Eᵢ^(2)L(2) = (k x₁)⟨−1⟩` sits in degree `0`, as `Eᵢ² ≅ Eᵢ^(2)^(⊕[2])` requires; the shift
   `⟨1⟩` of `P(i^(2))` would put it in degree `2`.
+- Surjectivity. Over a field, `K₀(R(ν)) → K₀(R^Λ(ν))`, `[P] ↦ [R^Λ(ν) ⊗_(R(ν)) P]`, is
+  surjective: by §4.2, the graded indecomposable projectives of `R^Λ(ν)` are the `R^Λ(ν)e⟨d⟩` for
+  primitive idempotents `e` of `R^Λ(ν)₀`, and `R(ν)₀ → R^Λ(ν)₀` is a surjection of
+  finite-dimensional algebras, along which idempotents lift. Hence, by Layer 5,
+  `ℚ(q) ⊗ K₀(R^Λ)` is spanned by the classes `[R^Λ(ν)e(𝐢)] = [F_(iₙ)] ⋯ [F_(i₁)][R^Λ(0)]`, with the
+  functors of the previous items.
 - The module structure, for finite `I` over a field (Kang–Kashiwara §6). Let `K_y` act on the
   `β` part of `ℚ(q) ⊗ K₀(R^Λ)` by `v^(⟨Λ − β, y⟩) = q^(−⟨Λ − β, y⟩)` for every `y ∈ Y` (the torus
   of Conventions has rank `2|I|`, not only the `Kᵢ`; Kang–Kashiwara's `K_y` acts by
   `q^(⟨Λ − β, y⟩)`, see Conventions). From Thm. 5.2, on the `β` part,
   `[Eᵢ][Fᵢ] − [Fᵢ][Eᵢ] = [⟨hᵢ, Λ − β⟩]ᵢ = (Kᵢ − Kᵢ⁻¹)/(vᵢ − vᵢ⁻¹)` (Kang–Kashiwara Lemma 6.1), and
-  `[Eᵢ][Fⱼ] = [Fⱼ][Eᵢ]` for `i ≠ j` by Thm. 5.1. `R^Λ(β + mαᵢ) = 0` for `m ≫ 0`
-  (Kang–Kashiwara Lemma 4.3), so the `[Fᵢ]` are locally nilpotent, and
-  `Fᵢ^(Λᵢ+1)[R^Λ(0)] = 0`. The `[Fᵢ]` satisfy the Serre relations because
-  `K₀(R) → K₀(R^Λ)`, `[P] ↦ [R^Λ ⊗_R P]`, is surjective (next item) and intertwines right
-  multiplication by `[P(i)]` with `[Fᵢ]` (`R(β)` acts on `R^Λ(β + αᵢ)e(β, i)` through `R^Λ(β)`);
-  the `[Eᵢ]` satisfy them by Kashiwara–Miwa–Petersen–Yung Prop. B.1, as in Kang–Kashiwara §6.
-  Weight spaces are finite-dimensional. Hence `ℚ(q) ⊗ K₀(R^Λ)` is an integrable highest-weight
-  `U`-module of highest weight `Λ`, generated by `[R^Λ(0)]`.
-- Over a field, by 6.1 there is a unique isomorphism `V(Λ) ≅ ℚ(q) ⊗ K₀(R^Λ)` with
-  `v_Λ ↦ [R^Λ(0)]`, of `U`-modules for finite `I`. For arbitrary `I` it is the colimit of the
-  isomorphisms for finite `J`, an isomorphism `V_I(Λ) ≅ ℚ(q) ⊗ K₀(R^Λ)` intertwining the `Eᵢ`,
+  `[Eᵢ][Fⱼ] = [Fⱼ][Eᵢ]` for `i ≠ j` by Thm. 5.1, so `ℚ(q) ⊗ K₀(R^Λ)` is a module over the algebra
+  `Ũ` of QEA §1.1, which imposes the torus and mixed relations only. The `[Fᵢ]` satisfy the Serre
+  relations: for a finitely generated projective `R(ν)`-module `P`, let
+  `F_P = R^Λ(β + ν)e(β, ν) ⊗_(R^Λ(β) ⊗ R(ν)) (− ⊠ P)` (the right action of `R(β)` factors through
+  `R^Λ(β)`, the cyclotomic relation being on the first strand), additive in `P`, with
+  `F_(P(𝐢)) = F_(iₙ) ⋯ F_(i₁)` and `F_(P(i^(m))) = Fᵢ^(m)`; the Serre decomposition of Layer 3
+  gives `⊕_(k even) F_(P^k) ≅ ⊕_(k odd) F_(P^k)`, with `F_(P^k) = Fᵢ^(m−k)FⱼFᵢ^(k)`. The `[Eᵢ]`
+  satisfy them because the module is spanned by the `[F_(iₙ)] ⋯ [F_(i₁)][R^Λ(0)]` (previous item)
+  and `[Eᵢ][R^Λ(0)] = 0`: by QEA §1.3, the two-sided ideal of `Ũ` generated by the Serre elements
+  in the `Eᵢ` and in the `Fᵢ` is `I_S⁻ ⊗ ℚ(q)[Y] ⊗ T⁺ + T⁻ ⊗ ℚ(q)[Y] ⊗ I_S⁺`, where `T⁺`, `T⁻`
+  are the free algebras on the `Eᵢ` and on the `Fᵢ` and `I_S^± ⊂ T^±` their ideals generated by
+  the Serre elements; the first summand acts by `0` and the second kills `[R^Λ(0)]`, so a Serre
+  element `S` in the `Eᵢ` kills every `x[R^Λ(0)]`, `x ∈ T⁻`, as `S x` lies in that ideal.
+  (Kang–Kashiwara §6 obtain the Serre relations from Kashiwara–Miwa–Petersen–Yung Prop. B.1.)
+  Hence the action factors through `U`, which is `Ũ` modulo the Serre elements (QEA §1.3a).
+  `R^Λ(β + mαᵢ) = 0` for `m ≫ 0` (Kang–Kashiwara Lemma 4.3), so the `[Fᵢ]` are locally nilpotent;
+  the `[Eᵢ]` are because the weights lie in `Λ − Q⁺`; and weight spaces are finite-dimensional. So
+  `ℚ(q) ⊗ K₀(R^Λ)` is an integrable highest-weight `U`-module of highest weight `Λ`, generated by
+  `[R^Λ(0)]`.
+- Over a field, by the uniqueness of the integrable highest-weight module (KacMoodyPartII §1.2,
+  quoted in 6.1) there is a unique isomorphism `V(Λ) ≅ ℚ(q) ⊗ K₀(R^Λ)` with `v_Λ ↦ [R^Λ(0)]`, of
+  `U`-modules for finite `I`. For arbitrary `I` it is the colimit of the isomorphisms for finite
+  `J`, an isomorphism `V_I(Λ) ≅ ℚ(q) ⊗ K₀(R^Λ)` intertwining the `Eᵢ`,
   `Fᵢ` and the gradings, since `K₀(R^Λ)` is the direct sum of the `K₀(R^Λ(ν))`. It restricts to
   an isomorphism `V_𝒜(Λ) ≅ K₀(R^Λ)` matching `F_𝐢v_Λ = F_(iₙ) ⋯ F_(i₁)v_Λ` with `[R^Λ(ν)e(𝐢)]`.
   Order of words: `Fᵢ` adds a strand on the right, so under `γ` (Layer 5) the composite
@@ -854,62 +926,56 @@ QuantumEnvelopingAlgebras §2.3 (every symmetrizable type).
   fixing every `θᵢ`. It is well defined because strand reversal (§1.2) gives
   `gdim e(𝐣)R(ν)e(𝐢) = gdim e(𝐣^rev)R(ν)e(𝐢^rev)`, so word reversal preserves the form of §4.1 and
   its radical, and `σ(_𝒜f) = _𝒜f` since `σ` fixes the `θᵢ^(m)`. (In `A₂`, `[R e(12)] = γ(θ₁θ₂)`
-  but `R^Λ e(12) = F₂F₁[R^Λ(0)]`, and `F₂F₁v ≠ F₁F₂v` for `Λ = ϖ₁ + ϖ₂`.) Hence the image is
-  `σ(_𝒜f)v_Λ = _𝒜f · v_Λ`, because `K₀(R) → K₀(R^Λ)` is surjective. Surjectivity: by §4.2,
-  graded indecomposable projectives of `R^Λ(ν)` are `R^Λ(ν)e⟨d⟩` for primitive idempotents `e` of
-  `R^Λ(ν)₀`, and `R(ν)₀ → R^Λ(ν)₀` is a surjection of finite-dimensional algebras, along which
-  idempotents lift. Hence `V_𝒜(Λ)` is free over `𝒜`, and the isomorphism intertwines the
+  but `[R^Λ e(12)] = [F₂][F₁][R^Λ(0)]`, and `F₂F₁v ≠ F₁F₂v` for `Λ = ϖ₁ + ϖ₂`.) Hence the image
+  of `K₀(R^Λ)` is `σ(_𝒜f)v_Λ = _𝒜f · v_Λ`, because `K₀(R) → K₀(R^Λ)` is surjective (the
+  surjectivity item) and `K₀(R^Λ)`, being free over `𝒜`, embeds in `ℚ(q) ⊗ K₀(R^Λ)`. Hence
+  `V_𝒜(Λ)` is free over `𝒜`, for every symmetrizable datum (KacMoodyPartII §6.3 proves this in
+  finite type), and the isomorphism intertwines the
   divided-power functors with the action of 6.1, `Fᵢ^(m)` corresponding to right multiplication by
   `[P(i^(m))]` in `K₀(R)`.
 - **The form on `V(Λ)`.** Let `⟨−, −⟩_Λ` be the form on `V_I(Λ)`, conjugate-linear in the first
   argument and linear in the second, for which distinct weight spaces are orthogonal,
   `⟨v_Λ, v_Λ⟩_Λ = 1`, and `⟨Fᵢx, y⟩_Λ = qᵢ^(⟨hᵢ, Λ − β⟩ − 1)⟨x, Eᵢy⟩_Λ` for `x` of weight
   `Λ − β`. These conditions determine it, since `V_I(Λ)` is spanned by the `F_𝐢v_Λ`, `Eᵢv_Λ = 0`,
-  and the weight-`Λ` space is `ℚ(q) v_Λ`; for arbitrary `I` the transition maps preserve it, by
-  this uniqueness. Orthogonality is needed: in `V(ϖ)` for `A₁` the other conditions fix `⟨Fv, v⟩`
-  and `⟨Fv, Fv⟩` but leave `⟨v, Fv⟩` free. The categorical pairing satisfies it, as `Hom` between
+  and the weight-`Λ` space is `ℚ(q) v_Λ`; it exists, as the transport of the pairing of the
+  functors item along the isomorphism above, for any one field and choice of homogeneous
+  parameters; and for arbitrary `I` the transition maps preserve it, by this uniqueness.
+  Orthogonality is needed: in `V(ϖ)` for `A₁` the other conditions fix `⟨Fv, v⟩` and `⟨Fv, Fv⟩`
+  but leave `⟨v, Fv⟩` free. The categorical pairing satisfies it, as `Hom` between
   different blocks `R^Λ(ν)` vanishes. By the isomorphism above and the adjunction formula of the
   functors item, over every field `k` and for every choice of homogeneous parameters,
   `gdim e(𝐣)R^Λ_k(ν)e(𝐢) = gdim Hom(R^Λ(ν)e(𝐣), R^Λ(ν)e(𝐢)) = ⟨F_𝐣v_Λ, F_𝐢v_Λ⟩_Λ`, independent
   of `k` and of the parameters.
-- Ranks. For filtered parameters `R^Λ(ν)` is a finitely generated projective `k`-module
-  (previous items), and for homogeneous parameters its graded pieces have the ranks given by
+- Ranks. For filtered parameters `R^Λ(ν)` is a finitely generated projective `k`-module (the
+  projectivity item), and for homogeneous parameters its graded pieces have the ranks given by
   `Σ_(𝐢, 𝐣) ⟨F_𝐣v_Λ, F_𝐢v_Λ⟩_Λ`, independent of `k` and of the parameters: compare with the residue
   fields, where the previous item applies (presentations commute with base change, the parameter
   ring sitting in degree `0`). Hence `R^Λ(ν)` is free over every field, every local ring and every
   principal ideal domain (finitely generated projective modules over these are free). Over `ℤ`
   with fixed integer parameters this is the comparison of dimensions over `ℚ` and every `𝔽_p`.
-- Freeness over every commutative ring is equivalent to freeness over the universal ring
-  `B₀ = ℤ[tᵢⱼ^(±1), sᵢⱼ^(pq) : pdᵢ + qdⱼ = −dᵢaᵢⱼ]` of homogeneous parameters on the (finite)
-  support of `ν`. The parameters sit in degree `0`, so graded Nakayama does not reduce this to a
-  smaller ring, and the route through fibre dimensions ends in a finitely generated projective
-  `B₀`-module of constant rank; that it is free is Quillen–Suslin–Swan for
-  `ℤ[x₁, …, x_a, t₁^(±1), …, t_b^(±1)]`, which neither this roadmap nor any supplier builds. This
-  item is therefore optional, and nothing else depends on it. A route avoiding Swan: a set of
-  diagrams, independent of the parameters, that spans `R^Λ(ν)` over `B₀` and has as many elements
-  as its rank is a basis (a surjection `B₀^r → P` onto a projective of constant rank `r` is an
-  isomorphism). A careful reading of Kang–Kashiwara's proof should produce such a set, but this is
-  not established in the literature. The fibre-dimension argument through the `Eᵢ`/`Fᵢ`
-  adjunction is Webster, *Knot invariants and higher representation theory*, Cor. 3.26 (freeness
-  of the deformed cyclotomic quotient `Ř^λ` over `Ř^λ_λ`).
-- The filtered family is extended from the homogeneous one. Over the universal ring
-  `B = ℤ[tᵢⱼ^(±1), sᵢⱼ^(pq)]` of filtered parameters on the finite support of `ν`, give `tᵢⱼ`
-  degree `0` and `sᵢⱼ^(pq)` degree `2(−dᵢaᵢⱼ − pdᵢ − qdⱼ) ≥ 0`, its missing degree. Then every
-  relation of §1.1 is homogeneous, so the universal `R^Λ(ν)` is a graded algebra over the graded
-  ring `B` (Kang–Kashiwara (3.1) allows coefficients of `Q` of this form). It is finitely
-  generated over `B` (Kang–Kashiwara Cor. 4.4) and projective (Kang–Kashiwara Rem. 4.20(ii), over
-  their graded base; ungraded projectivity of a graded module implies graded projectivity). Here
-  `B₀` is the ring of the previous item and `B` is a polynomial ring over `B₀` in generators of
-  positive degree. For the universal `M = R^Λ(ν)`: (i) `M/B₊M = B₀ ⊗_B M` is the universal
-  homogeneous `R^Λ(ν)`, projective over `B₀`; (ii) choose a graded `B₀`-linear section of
-  `M → M/B₊M`; (iii) the induced `B ⊗_(B₀) (M/B₊M) → M` is surjective by graded Nakayama (`M` is
-  bounded below, `B₊` in positive degree); (iv) it splits, since `M` is projective, and its
+  The comparison of fibre dimensions with the generic rank through the `Eᵢ`/`Fᵢ` adjunction is the
+  argument of Webster, *Knot invariants and higher representation theory*, Cor. 3.26 (freeness of
+  the deformed cyclotomic quotient `Ř^λ` over `Ř^λ_λ`).
+- The filtered family is extended from the homogeneous one. Let `B` be the graded universal ring
+  of the projectivity item and `B₀ = ℤ[tᵢⱼ^(±1), sᵢⱼ^(pq) : pdᵢ + qdⱼ = −dᵢaᵢⱼ]` its degree-`0`
+  part, the universal ring of homogeneous parameters on the support of `ν`; `B` is a polynomial
+  ring over `B₀` in generators of positive degree. The universal `R^Λ(ν)` is a graded algebra over
+  the graded ring `B`, finitely generated over `B` (Kang–Kashiwara Cor. 4.4) and projective
+  (Kang–Kashiwara Rem. 4.20(ii), over their graded base; ungraded projectivity of a graded module
+  implies graded projectivity). For the universal `M = R^Λ(ν)`: (i) `M/B₊M = B₀ ⊗_B M` is the
+  universal homogeneous `R^Λ(ν)`, projective over `B₀`; (ii) choose a graded `B₀`-linear section
+  of `M → M/B₊M`; (iii) the induced `B ⊗_(B₀) (M/B₊M) → M` is surjective by graded Nakayama (`M`
+  is bounded below, `B₊` in positive degree); (iv) it splits, since `M` is projective, and its
   kernel `K` has `K/B₊K = 0` and is finitely generated and bounded below, so `K = 0`. Without
   projectivity this fails (`M = B/(s)`, `s` of positive degree). So
-  `R^Λ(ν) ≅ B ⊗_(B₀) R^Λ_hom(ν)` as graded `B`-modules: a homogeneous basis of the homogeneous
-  quotient (over any base where one exists) lifts to a basis of the whole filtered family, and
-  for filtered parameters over `k`, `R^Λ(ν)` is free whenever the homogeneous quotient with the
-  homogeneous parts of the same parameters is. The filtration of §1.2 alone gives only
+  `R^Λ(ν) ≅ B ⊗_(B₀) R^Λ_hom(ν)` as graded `B`-modules. Hence, for filtered parameters over `k`,
+  `R^Λ(ν)` is isomorphic as a `k`-module to the quotient for the homogeneous parts of the same
+  parameters, so its rank is constant, equal to the value at `q = 1` of
+  `Σ_(𝐢, 𝐣) ⟨F_𝐣v_Λ, F_𝐢v_Λ⟩_Λ`, independent of `k` and of the parameters; a homogeneous basis of
+  the homogeneous quotient (over any base where one exists) lifts to a basis of the whole
+  filtered family; and `R^Λ(ν)` is free whenever that homogeneous quotient is. In particular
+  `R^Λ(ν)` is free over every commutative ring and for all filtered parameters if and only if the
+  universal homogeneous quotient is free over `B₀`. The filtration of §1.2 alone gives only
   `dim R^Λ_P(ν) ≤ dim R^Λ_hom(ν)`, since `gr R^Λ_P(ν)` is a quotient of the homogeneous
   `R^Λ(ν)`.
 
@@ -919,8 +985,8 @@ QuantumEnvelopingAlgebras §2.3 (every symmetrizable type).
   cyclotomic Hecke algebras, consuming Layer 6 and TypeAHeckeAlgebras.
 - A roadmap on categorified quantum groups (the 2-category `𝒰` of Khovanov–Lauda and
   Rouquier's 2-Kac–Moody algebras), which uses Layers 0–3 as its one-sided part.
-- Prospectively, Foams and KhovanovHomology could use Layer 0 (the nilHecke algebra and
-  `Λₙ`-module calculus) for the complete-flag case; neither does at present.
+- Foams and KhovanovHomology could use Layer 0 (the nilHecke algebra and `Λₙ`-module calculus)
+  for the complete-flag case; neither depends on it.
 
 ## Provenance
 
@@ -928,12 +994,16 @@ This section is secondary: it maps the targets above to an existing formalizatio
 nothing. A. Ellis's
 [`apellis/categorification-lean`](https://github.com/apellis/categorification-lean) (Apache-2.0;
 Lean 4, Mathlib and Ellis's lie-lean, dg-lean and string-diagrams-lean, no `sorry`), at commit
-`d69b0cf` (29 November 2026, Lean `v4.34.1`), formalizes much of Layers 0–6. Its author has agreed
-to its integration into Tau Ceti. Its README tabulates, result by result, the declarations that
-prove each statement of the papers it follows; the table below names only the main ones. Paths are
-under `Categorification/`, and names are relative to the namespace `Categorification`. It takes the
-quantum Gabber–Kac theorem from Ellis's [`apellis/lie-lean`](https://github.com/apellis/lie-lean)
-(Apache-2.0), at the commit `47d1d28` it pins.
+[`d69b0cf`](https://github.com/apellis/categorification-lean/tree/d69b0cf50f2af257853e890dc5ed039d24fe5339),
+formalizes much of Layers 0–6. Every statement of this section is about that commit. Its README
+tabulates, result by result, the declarations that prove each statement of the papers it follows;
+the table below names only the main ones. Paths are under `Categorification/`, and names are
+relative to the namespace `Categorification`, except those marked as from lie-lean. It takes the
+quantum Gabber–Kac theorem, the quantum group, and the simple highest-weight modules with their
+integral forms from Ellis's [`apellis/lie-lean`](https://github.com/apellis/lie-lean)
+(Apache-2.0), at the commit
+[`47d1d28`](https://github.com/apellis/lie-lean/tree/47d1d28608a0df36b59fd012640cc6941e45643a)
+that its `lakefile.lean` pins.
 
 That development differs from this roadmap in the following ways.
 
@@ -942,13 +1012,22 @@ That development differs from this roadmap in the following ways.
     choice in §1.1 is an instance.
   - The basis theorem holds over every commutative ring when `Q_ji(u, v) = Q_ij(v, u)`
     (`KLR.KLRSymm`), which §1.1 always satisfies.
-  - Layer 5 is proved for `Qᵢⱼ = u^(−aᵢⱼ) + v^(−aⱼᵢ)` (`tᵢⱼ = tⱼᵢ = 1`, `s = 0`: KL I's `klQ`
-    for simply-laced graphs in `theorem_1_1`, KL II §3's `klQ2` for every Cartan datum in
-    `theorem_8`), over any field and any `I`. For general homogeneous Rouquier `Q` it has the
-    Serre relations in `K₀` and the integral map, without bijectivity.
-  - Faithfulness of the polynomial representation (`KLR.polyRep_injective`) and the centre
-    (`KLR.KLRAlgebra.center_eq`) are proved over a domain for factorized `Q`, or for regular `Q`
-    (`polyRep_injective_of_isRegular`), not over an arbitrary commutative ring.
+  - The isomorphism `γ` of Layer 5 is proved for `Qᵢⱼ = u^(−aᵢⱼ) + v^(−aⱼᵢ)` (`tᵢⱼ = tⱼᵢ = 1`,
+    `s = 0`: KL I's `KLR.klQ` for simply-laced graphs in `KLR.KLGamma.theorem_1_1_unconditional`,
+    KL II §3's `KLR.klQ2` for every Cartan datum in `KLR.KL2Gamma.theorem_8_unconditional`), over
+    any field and any `I`; `KLR.KLGamma.theorem_1_1` and `KLR.KL2Gamma.theorem_8` take the quantum
+    Gabber–Kac theorem as a hypothesis. The identification `G₀(R) ≅ _𝒜f*` of §5.2 is not stated
+    there. For general homogeneous Rouquier `Q` (`KLR.IsRouquierQ`) it has the Serre relations in
+    `K₀` over any commutative ring (`KLR.Rouquier.K0_serre_window`) and the descent from
+    divided-power classes satisfying them to a ring map out of `_𝒜f`
+    (`KLR.Rouquier.IntegralMapData.integralMap`), which it applies to weighted KLR algebras and
+    not to `K₀(R)`.
+  - Faithfulness of the polynomial representation is proved over a domain for factorized `Q` with
+    nonzero factors (`KLR.polyRep_injective`), and over any commutative ring when the factors are
+    non-zero-divisors (`KLR.polyRep_injective_of_isRegular`); the factorization of Layer 2
+    satisfies this for every choice in §1.1. The centre (`KLR.KLRAlgebra.center_eq`), freeness
+    over it and the Noetherian property are proved over a domain only, and so are the basis of the
+    nilHecke algebra (`KLR.NilHecke.basis`) and `R(nαᵢ) ≅ NHₙ` (`KLR.KLRAlgebra.nilHeckeEquiv`).
   - Not formalized there:
     - the identification of the associated graded of the crossing filtration (the filtration
       itself is `KLR.KLRAlgebra.filt`, `KLR/Filtration.lean`, for arbitrary `Q`), and the degree
@@ -959,31 +1038,40 @@ That development differs from this roadmap in the following ways.
   order; `ψ ↦ −ψ` identifies them with §1.1.
 - **Data.** Weights are `Multiset I`. The Cartan datum is Lusztig's symmetric form on `I`
   (`QuantumGroup.CartanDatum`).
-- **Carriers.** It builds its own graded `K₀` and `G₀`, divided differences, and `f` (with
-  Lusztig's normalization of the form), in place of the carriers in the supplier contracts below.
+- **Carriers.** It builds its own graded `K₀` and `G₀`, graded dimension (over a field), divided
+  differences, reduced words in type `A` with Matsumoto's theorem (`TypeA`), balanced tensor
+  products (`BalancedTensor`), and `f` (with Lusztig's normalization of the form), in place of the
+  carriers in the supplier contracts below. Its nilHecke algebra `NilHecke.nilHecke` is the
+  subalgebra of `End_k(Polₙ)` generated by the `x_r` and `∂_r`, not the presented algebra of §0.3.
 
 | § | Main declarations | Files |
 | --- | --- | --- |
-| 0.1 | `ddiff` | `Algebra/DividedDifference.lean`, `Algebra/NilHeckeDemazure.lean` |
+| 0.1 | `ddiff`, `NilHecke.ddw_eq_of_isReduced`, `NilHecke.ddw_eq_zero_of_not_isReduced` | `Algebra/DividedDifference.lean`, `Algebra/NilHecke.lean`, `Algebra/NilHeckeIdempotent.lean` |
 | 0.2 | freeness over symmetric and Young-subgroup invariants | `Algebra/SymmetricFree.lean`, `Algebra/ParabolicSymmetricFree.lean` |
-| 0.3 | `NilHecke.nilHecke`, `KLR.NilHecke.basis`, `NilHecke.isIdempotentElem_idemNH`, `NilHecke.isSimpleModule_coinv` | `Algebra/NilHecke*.lean`, `Algebra/Coinvariant*.lean`, `KLR/Examples/NilHecke.lean` |
-| 1.1 | `KLR.KLRAlgebra`, `KLR.Rel`, `KLR.KLRAlgebra.zeroEquiv`, `KLR.KLRAlgebra.singleEquiv`, `KLR.KLRAlgebra.nilHeckeEquiv` | `KLR/Basic.lean`, `KLR/Examples/Small.lean`, `KLR/Examples/NilHecke.lean` |
-| 1.2 | `KLR.GradingDatum` and its `GradedAlgebra` instance, `KLR.KLRAlgebra.flipH`, `KLR.KLRAlgebra.sigma`, `KLR.KLRAlgebra.mapRingHom` | `KLR/Grading.lean`, `KLR/Symmetries.lean`, `KLR/BaseChange.lean` |
-| 1.3 | `KLR.KLRAlgebra.crossScale` and the rescaling isomorphism | `KLR/CrossingRescale.lean` |
-| 2 | `KLR.PolyRep.polyRep`, `KLR.polyRep_injective`, `KLR.KLRAlgebra.basisOfSymm`, `KLR.KL1.center_eq`, `KLR.KL1.isNoetherianRing` | `KLR/PolyRep/*.lean`, `KLR/BasisTheorem.lean`, `KLR/BasisTheoremGeneral.lean`, `KLR/KL1Basis.lean`, `KLR/Center*.lean` |
-| 3 | `KLR.KLRAlgebra.concat`, `KLR.KLRAlgebra.freeBasis` (left-module form; right-module form `KLR.KLRAlgebra.rightFreeEquivOf`), `KLR.KLRAlgebra.mackeyBimodFilt`, `KLR.KLRAlgebra.mackeyShift`, `KLR.KLRAlgebra.resProjEquiv`, `KLR.KLRAlgebra.frobeniusEquiv` (over a field); divided-power idempotents; KL I Cor. 2.15 and KL II Prop. 6 | `KLR/Concat*.lean`, `KLR/InductionFree.lean`, `KLR/Crystal/IndDecomp.lean`, `KLR/Frobenius.lean`, `KLR/Mackey*.lean`, `KLR/DividedPower*.lean`, `KLR/Cor215.lean`, `KLR/KL2/Serre*.lean` |
-| 4.1 | `KLR.GradingDatum.degW_eq_sum_invSet`, `KLR.GradingDatum.gdim_cornerGrade` (the corner dimensions `gdim(e(𝐣)R(ν)e(𝐢))`); `QuantumGroup.PreF.form`, `QuantumGroup.PreF.existsUnique_form`, `QuantumGroup.PreF.form_wordFn`; `KLR.KLGamma.vToLS`, `KLR.KLGamma.pairP_gammaQ_word`; `QuantumGroup.PreF.Af` | `KLR/GradedBasis.lean`, `QuantumGroup/Form.lean`, `QuantumGroup/FormWords.lean`, `KLR/Prop34.lean`, `QuantumGroup/DividedPowers.lean` |
-| 4.2 | `Graded.K0`, `Graded.G0`, `KLR.KL1.prop_2_12` | `Algebra/Graded/K0.lean`, `Algebra/Graded/G0.lean`, `KLR/Simple.lean` |
-| 4.3 | `KLR.KLRAlgebra.thm_3_17`, `KLR.KLRAlgebra.thm_3_17_G0` (characters are injective on `G₀`), crystal operators; `KLR.GradingDatum.pairing_k0Basis_g0Basis_eq` (dual bases) | `KLR/Crystal/Thm317*.lean`, `KLR/Cor319.lean` |
-| 5 | `Graded.K0.pform` (the form of 5.1); `KLR.KLGamma.theorem_1_1`, `KLR.KLGamma.theorem_1_1_unconditional`, `KLR.KLGamma.gammaIntEquiv`; `KLR.KL2Gamma.theorem_8`; `QuantumGroup.CartanDatum.quantumGabberKac` | `Algebra/Graded/Duality.lean`, `KLR/Theorem11.lean`, `KLR/GabberKacConsumers.lean`, `KLR/KL2/Theorem8.lean`, `KLR/Bialgebra.lean`, `QuantumGroup/GabberKacBridge.lean` |
-| 6.1 | the integrable module and its integral form (from `lie-lean`) | `KLR/CyclotomicIntegralLattice.lean` |
-| 6.2 | `KLR.CycKLR`; KK Cor. 4.4 (finiteness); `KLR.KLRAlgebra.projective_FE` (KK Thm. 4.5); KK Thm. 5.2, ungraded (`KLR.KLRAlgebra.PresentColour.indResEquiv`, `KLR.KLRAlgebra.AbsentColour.resIndEquiv`, `KLR.CyclotomicAction.cyclotomicFamily_mixedInversion`; degrees in `KLR/CyclotomicCommutatorGrading.lean`); `KLR.CycKLR.projectiveIntegralEquiv` (KK Thm. 6.2: finite `I`, over a field, homogeneous Rouquier parameters `IsRouquierQ`, root datum with linearly independent simple roots `IsXRegular` from lie-lean; semilinear along `q ↦ q⁻¹`) | `KLR/Cyclotomic*.lean`, `KLR/CyclotomicAction/*.lean`, `KLR/CyclotomicMixedMate/*.lean` |
+| 0.3 | `NilHecke.nilHecke`, `KLR.NilHecke.basis` (over a domain), `NilHecke.isIdempotentElem_idemNH`, `NilHecke.isSimpleModule_coinv` | `Algebra/NilHecke*.lean`, `Algebra/Coinvariant*.lean`, `KLR/Examples/NilHecke.lean` |
+| 1.1 | `KLR.KLRAlgebra`, `KLR.Rel`, `KLR.KLRAlgebra.zeroEquiv`, `KLR.KLRAlgebra.singleEquiv`, `KLR.KLRAlgebra.nilHeckeEquiv` (over a domain) | `KLR/Basic.lean`, `KLR/Examples/Small.lean`, `KLR/Examples/NilHecke.lean` |
+| 1.2 | `KLR.GradingDatum` and its `GradedAlgebra` instance, `KLR.KLRAlgebra.flipH`, `KLR.KLRAlgebra.sigma` (with the sign on crossings of equal colours only), `KLR.KLRAlgebra.mapRingHom` and `KLR.KLRAlgebra.extendScalars` (the base-change map and its universal property; the isomorphism is not stated) | `KLR/Grading.lean`, `KLR/Symmetries.lean`, `KLR/BaseChange.lean`, `KLR/ExtendScalars.lean` |
+| 1.3 | `KLR.KLRAlgebra.rescale` (crossings only), with scalars `KLR.KLRAlgebra.crossScale` | `KLR/CrossingRescale.lean` |
+| 2 | `KLR.PolyRep.polyRep`, `KLR.polyRep_injective`, `KLR.polyRep_injective_of_isRegular`, `KLR.KLRAlgebra.basisOfSymm`, `KLR.KLRAlgebra.center_eq`, `KLR.KLRAlgebra.isNoetherianRing` | `KLR/PolyRep/*.lean`, `KLR/BasisTheorem.lean`, `KLR/BasisTheoremGeneral.lean`, `KLR/Center*.lean` |
+| 3 | `KLR.KLRAlgebra.concat`, `KLR.KLRAlgebra.freeBasis` (left-module form; right-module form `KLR.KLRAlgebra.rightFreeEquivOf`), `KLR.KLRAlgebra.mackeyBimodFilt`, `KLR.KLRAlgebra.mackeyShift`, `KLR.KLRAlgebra.resProjEquiv`, `KLR.KLRAlgebra.frobeniusEquiv` (over a field); divided-power idempotents; KL I Cor. 2.15, KL II Prop. 6 and, for homogeneous Rouquier parameters, `KLR.Rouquier.serre_rel` | `KLR/Concat*.lean`, `KLR/InductionFree.lean`, `KLR/Crystal/IndDecomp.lean`, `KLR/Frobenius.lean`, `KLR/Mackey*.lean`, `KLR/DividedPower*.lean`, `KLR/Cor215.lean`, `KLR/KL2/Serre*.lean`, `KLR/Rouquier/*.lean` |
+| 4.1 | `KLR.GradingDatum.degW_eq_sum_invSet`, `KLR.GradingDatum.gdim_cornerGrade` (the corner dimensions `gdim(e(𝐣)R(ν)e(𝐢))`, over a field); `QuantumGroup.PreF.form`, `QuantumGroup.PreF.existsUnique_form`, `QuantumGroup.PreF.form_wordFn`; `KLR.KLGamma.vToLS`, `KLR.KLGamma.pairP_gammaQ_word`; `QuantumGroup.PreF.Af` | `KLR/GradedBasis.lean`, `QuantumGroup/Form.lean`, `QuantumGroup/FormWords.lean`, `KLR/Prop34.lean`, `QuantumGroup/DividedPowers.lean` |
+| 4.2 | `Graded.K0`, `Graded.G0`, `KLR.KLRAlgebra.prop_2_12` | `Algebra/Graded/K0.lean`, `Algebra/Graded/G0.lean`, `KLR/Simple.lean` |
+| 4.3 | `KLR.KLRAlgebra.thm_3_17`, `KLR.KLRAlgebra.thm_3_17_G0` (characters are injective on `G₀`), crystal operators `KLR.KLRAlgebra.CrystalE`, `KLR.KLRAlgebra.CrystalF`; `KLR.GradingDatum.pairing_k0Basis_g0Basis_eq` (dual bases) | `KLR/Crystal/Thm317*.lean`, `KLR/Crystal/CrystalOps.lean`, `KLR/Cor319.lean` |
+| 5 | `Graded.K0.pform` (the form of 5.1); `KLR.KLGamma.theorem_1_1`, `KLR.KLGamma.theorem_1_1_unconditional`, `KLR.KLGamma.gammaIntEquiv`; `KLR.KL2Gamma.theorem_8`, `KLR.KL2Gamma.theorem_8_unconditional`; `QuantumGroup.CartanDatum.quantumGabberKac` | `Algebra/Graded/Duality.lean`, `KLR/Theorem11.lean`, `KLR/GabberKacConsumers.lean`, `KLR/KL2/Theorem8.lean`, `KLR/Bialgebra.lean`, `KLR/KL2/Bialgebra2.lean`, `QuantumGroup/GabberKacBridge.lean` |
+| 6.1 | from lie-lean, under `LieLean/Algebra/QuantumGroup/`: the simple highest-weight module `LieLean.QuantumGroup.IrreducibleModule` and its integral form `LieLean.QuantumGroup.hwIntegral`; `KLR.CycKLR.span_dividedLoweringWord` | `KLR/CyclotomicIntegralLattice.lean` |
+| 6.2 | `KLR.CycKLR`; KK Cor. 4.4 (`KLR.CycKLR.module_finite`); `KLR.KLRAlgebra.projective_FE` (KK Thm. 4.5); KK Thm. 5.1 (`KLR.CyclotomicAction.cyclotomicFamily_mixedInversion`, ungraded; `KLR.CycKLR.mixedIndResIso`, graded); KK Thm. 5.2 (`KLR.KLRAlgebra.PresentColour.positiveEquiv`, `KLR.KLRAlgebra.PresentColour.negativeEquiv`, `KLR.KLRAlgebra.AbsentColour.absentEFEquiv`, ungraded; `KLR.CycKLR.positiveCommutatorIso`, `KLR.CycKLR.negativeCommutatorIso`, on graded projectives over a field); `KLR.CycKLR.projectiveIntegralEquiv` (KK Thm. 6.2: finite `I`, over a field, homogeneous Rouquier parameters `KLR.IsRouquierQ`, root datum with linearly independent simple roots, `LusztigCartanDatum.RootDatum.IsXRegular` from lie-lean; semilinear along `q ↦ q⁻¹`) | `KLR/Cyclotomic*.lean`, `KLR/CyclotomicAction/*.lean`, `KLR/CyclotomicMixedMate/*.lean` |
 
 ## Scope and ownership
 
-In scope: everything above. This roadmap does not specify the following. They are natural
-subjects for their own roadmaps; work on them is welcome, and a roadmap specifying one of them
-cites this one for the material above.
+In scope: everything above, with one boundary. KacMoodyPartII owns the integrable modules `V(λ)`
+(its §1.2), the integral form `f_A` and the lattices `V_A(λ)` with their stability under divided
+powers (its §5.2); §4.1 and §6.1 consume them and build nothing in their place. This roadmap owns
+the passage to an arbitrary index set (§6.1) and the freeness of `_𝒜f` and of `V_𝒜(Λ)` over `𝒜`
+for every symmetrizable datum (§5.2, §6.2), which KacMoodyPartII proves in finite type.
+
+This roadmap does not specify the following. They are natural subjects for their own roadmaps;
+work on them is welcome, and a roadmap specifying one of them cites this one for the material
+above.
 
 - The 2-category `𝒰(𝔤)`, 2-representations, and Rouquier's universality theorem.
 - Geometric realizations (Varagnolo–Vasserot, Rouquier) via equivariant Borel–Moore homology of
@@ -999,10 +1087,24 @@ cites this one for the material above.
 - The categorification theorem over rings that are not fields: whether `γ` is defined on `_𝒜f`
   with values in `K₀(R_k)` for a general commutative ring `k` (Layer 5 uses that `K₀` is
   torsion-free over `𝒜`, which it proves only over a field).
+- Freeness of `R^Λ(ν)` over an arbitrary commutative ring. §6.2 proves that `R^Λ(ν)` is finitely
+  generated projective with ranks independent of the ring, hence free over fields, local rings
+  and principal ideal domains, and that freeness in general is equivalent to freeness of the
+  universal homogeneous quotient over `B₀`. There the parameters sit in degree `0`, so graded
+  Nakayama reduces no further, and freeness of a finitely generated projective `B₀`-module of
+  constant rank is the Quillen–Suslin–Swan theorem for `ℤ[x₁, …, x_a, t₁^(±1), …, t_b^(±1)]`,
+  which no roadmap builds. A set of diagrams, independent of the parameters, that spans `R^Λ(ν)`
+  over `B₀` and has as many elements as its rank would be a basis (a surjection `B₀^r → P` onto a
+  projective of constant rank `r` is an isomorphism); the sources read here do not establish one.
 
-Substantial parts of several of these (the 2-category `𝒰` and Rouquier's 2-representations;
-Webster's tensor product categorification, under an X-regularity hypothesis; weighted KLR
-algebras, in progress) are formalized in the repository described under Provenance.
+The formalization described under Provenance, at the commit named there, covers parts of several
+of these: Khovanov–Lauda's 2-category `𝒰`, its version with Cautis–Lauda's scalars, and Rouquier's
+2-representations in Brundan's form; Webster's tensor product algebras, with the identification of
+their graded `K₀` with the integral form of a tensor product of highest-weight modules (over a
+field, for homogeneous parameters, finite `I` and a root datum with linearly independent simple
+roots); the basis theorem, the induction product and the map from `_𝒜f` to the graded Grothendieck
+ring for weighted KLR algebras; and, over a field and for homogeneous parameters, a nondegenerate
+trace on `R^Λ(ν)`, symmetric when `tᵢⱼ = tⱼᵢ`.
 
 ## Exact supplier contracts
 
@@ -1011,7 +1113,7 @@ algebras, in progress) are formalized in the repository described under Provenan
 `MvPolynomial`, `MvPolynomial.symmetricSubalgebra`, `MvPolynomial.esymmAlgEquiv`, `Equiv.Perm`,
 `CoxeterSystem`, `GradedAlgebra`, `RingQuot`, `FreeAlgebra`, `Module.Free`,
 `SymmetricAlgebra.equivMvPolynomial`, `Pi.basisFun`, `Polynomial.Monic.isRegular`,
-`MvPolynomial.finSuccEquiv`.
+`MvPolynomial.renameEquiv`, `MvPolynomial.optionEquivLeft`, `MvPolynomial.finSuccEquiv`.
 
 ### From TauCetiRoadmap.KacMoody
 
@@ -1024,12 +1126,27 @@ All for finite index sets, over `ℚ(q)` with QEA's parameter `v = q⁻¹` throu
 §0.1 (the Cartan datum, with the realization of Conventions; for finite `J ⊆ I`
 its `cartan` and `symmetrizer` restrict to the `SymmetrizedCartanMatrix` here), §0.3 (Laurent
 quantum integers, Gaussian binomials; not the field-valued ones of §0.2), §1.0 (`f`, its form,
-twisted coproduct, Serre elements); §1.3 (the triangular decomposition, used in §6.1); §1.3a
-(`halfRadical_eq_serreKernel`: the radical of the form is the ideal of the Serre elements, used in
-Layer 5 and §6.1); §2.3 (category `O`, Verma modules, the integrable character formula, every
-symmetrizable type); §3.1 (`U_𝒜` and its toral generators); §3.2 and §4.1 (the integral triangular
-decomposition and `V_A(λ)`, finite type only, used for one comparison in §6.1). `_𝒜f` is built here
-(§4.1), as is the uniqueness of the form (§4.1).
+twisted coproduct, skew derivatives, Serre elements, and that the forms for a bicharacter and its
+inverse have the same radical); §1.1 (`U`, the algebra `Ũ` with the torus and mixed relations
+only, and the commutator formula for `[Eᵢ, x⁻]`, used in §6.1 and §6.2); §1.3 (the triangular
+decomposition, `f ≅ U⁻`, and the description of the ideal of `Ũ` generated by the Serre elements,
+used in §6.1 and §6.2); §1.3a (`halfRadical_eq_serreKernel`: the radical of the form is the ideal
+of the Serre elements, and `U` is presented by the Serre relations, used in Layer 5 and §6.2);
+§2.3 (the Verma modules `M(λ)`, used in §6.1). The uniqueness of the form is built here (§4.1).
+
+### From TauCetiRoadmap.KacMoodyPartII
+
+All over `ℚ(v)` with its parameter `v`, read with `v = q⁻¹`, so that its `A = ℤ[v, v⁻¹]` is `𝒜`
+(Conventions), for the finite restrictions `J ⊆ I` with the realization of Conventions.
+
+- §0.1: Kashiwara's generators `eᵢ = Kᵢ⁻¹Eᵢ`, `fᵢ = FᵢKᵢ` and the formula
+  `fᵢ^(n) = vᵢ^(−n(n−1))Fᵢ^(n)Kᵢⁿ`.
+- §1.2: the module `V(λ)`; it is integrable and simple, and it is the unique integrable
+  highest-weight module of highest weight `λ`. Consumed by §6.1 and §6.2.
+- §5.2: the integral form `f_A` and the lattice `V_A(λ)`, its description as the `A`-span of the
+  divided-power monomials in the `Fᵢ` applied to the highest vector, and its stability under
+  divided powers. Consumed by §4.1 and §6.1.
+- §6.4: in finite type, `V_A(λ)` is the lattice of QuantumEnvelopingAlgebras §4.1.
 
 ### From Tau Ceti
 
@@ -1054,7 +1171,9 @@ decomposition and `V_A(λ)`, finite type only, used for one comparison in §6.1)
   §5.1).
 - `TauCeti.laurentQuantumInteger` (`QuantumGroups/QuantumInteger/Laurent.lean`),
   `TauCeti.gradedDimension` and `LaurentPolynomial.toLaurentSeries`, for comparison with the
-  `ℤ((q))`-valued graded dimension built in Layer 2.
+  `ℤ((q))`-valued graded dimension built in §0.2; `TauCeti.GradedModuleCat.smulGradedDimension`
+  (`GradedModuleCat/Idempotent/GradedDimension.lean`), the graded dimension of `e • M`, for the
+  characters of §4.3.
 
 ### From TauCetiRoadmap.GrothendieckEulerForms
 
@@ -1085,10 +1204,11 @@ decomposition and `V_A(λ)`, finite type only, used for one comparison in §6.1)
   (2017), no. 1191, arXiv:1309.3796.
 - J. Lusztig, *Introduction to quantum groups*, Birkhäuser 1993.
 - R. G. Swan, *Projective modules over Laurent polynomial rings*, Trans. AMS 237 (1978)
-  (with Quillen and Suslin; only for the optional freeness item of §6.2).
+  (with Quillen and Suslin; the theorem named in Scope and ownership).
 - M. Kashiwara, T. Miwa, J.-U. H. Petersen and C. M. Yung, *Perfect crystals and q-deformed Fock
-  spaces*, Selecta Math. 2 (1996) (Prop. B.1, used by Kang–Kashiwara §6).
+  spaces*, Selecta Math. 2 (1996) (Prop. B.1, used by Kang–Kashiwara §6; §6.2 argues without it).
 - A. Kleshchev, *Linear and projective representations of symmetric groups*, Cambridge 2005
   (Ch. 5, the argument behind §4.3).
 - A. Ellis, *categorification-lean*, Lean 4 formalization,
-  https://github.com/apellis/categorification-lean (see Provenance).
+  https://github.com/apellis/categorification-lean, commit `d69b0cf`, and *lie-lean*,
+  https://github.com/apellis/lie-lean, commit `47d1d28` (see Provenance).
