@@ -126,7 +126,7 @@ Proof outline: use the commutation formula `f eʲ = eʲ f − j e^{j−1} (h + j
 
 *Needs:* 2.2, 3.1, 3.2.
 
-If `α` has a Proctor structure of total rank `R`, then `α` is Peck of total rank `R`. This is 3.1, then 3.2 with `V_i` the `(2i − R)`-eigenspace of `H_R`, then 2.2. The bound `grade ℕ x ≤ R` of a total rank is automatic here: if `x` had grade `g > R`, then `e_x` would lie in the `(2g − R)`-eigenspace of `H_R`, which 3.2 puts in bijection with the `(R − 2g)`-eigenspace, the span of the empty level `R − g < 0`, which is zero.
+If `α` has a Proctor structure of total rank `R`, then `α` is Peck of total rank `R` ([Pr82a, Theorem 1], which also proves the converse; the locator is as stated in [Len14, Theorem 3.3]). This is 3.1, then 3.2 with `V_i` the `(2i − R)`-eigenspace of `H_R`, then 2.2. The bound `grade ℕ x ≤ R` of a total rank is automatic here: if `x` had grade `g > R`, then `e_x` would lie in the `(2g − R)`-eigenspace of `H_R`, which 3.2 puts in bijection with the `(R − 2g)`-eigenspace, the span of the empty level `R − g < 0`, which is zero.
 
 ### 3.4 Products
 
@@ -177,7 +177,7 @@ Define order-raising `U` and order-lowering `D` on `L(m, n)` by
 - `U e_λ = ∑_{r addable} (n − c + r)(m − r + c) · e_{λ + box(r)}`, where `c = λ_r + 1`, and
 - `D e_λ = ∑_{r removable} e_{λ − box(r)}`.
 
-Then `(U, D)` is a Proctor structure of total rank `mn`.
+Then `(U, D)` is a Proctor structure of total rank `mn`. Explicit raising and lowering operators of this kind on `L(m, n)` are the linear-algebra proof of [Pr82b] (see the account in [Ek18, §3]); the normalisation of the coefficients above is this roadmap's.
 
 Proof outline: off-diagonal terms of `U * D − D * U` cancel, because adding box `A` and removing box `B ≠ A` commute and the coefficient depends only on the box added. On the diagonal, the box `(r, c)` has weight `(n − k)(m + k)` with content `k = c − r`. The identity
 `∑_{addable} (n − k)(m + k) − ∑_{removable} (n − k)(m + k) = mn − 2|λ|`
@@ -191,7 +191,7 @@ follows by induction on `|λ|`.
 
 *Needs:* 3.3, 4.3.
 
-This follows from 4.3 and 3.3 (Stanley 1980; Proctor 1982). In particular, `L(m, n)` has the Sperner property; rank symmetry, rank unimodality and the Sperner property, without the strongly Sperner property, are [St13, Corollary 6.10].
+This follows from 4.3 and 3.3 ([St80]; [Pr82b]). In particular, `L(m, n)` has the Sperner property; rank symmetry, rank unimodality and the Sperner property, without the strongly Sperner property, are [St13, Corollary 6.10].
 
 ### 4.5 Sylvester's theorem
 
@@ -241,6 +241,8 @@ Outside this roadmap:
 - [St80] R. P. Stanley, *Weyl groups, the hard Lefschetz theorem, and the Sperner property*, SIAM J. Algebraic Discrete Methods 1 (1980), 168–184.
 - [Pr82a] R. A. Proctor, *Representations of sl(2, ℂ) on posets and the Sperner property*, SIAM J. Algebraic Discrete Methods 3 (1982), 275–280.
 - [Pr82b] R. A. Proctor, *Solution of two difficult combinatorial problems with linear algebra*, Amer. Math. Monthly 89 (1982), 721–734.
+- [Len14] C. Lenart, *Combinatorial representation theory of Lie algebras. Richard Stanley's work and the way it was continued*, arXiv:1406.0352 (2014), §3 (secondary account of [Pr82a]).
+- [Ek18] B. Ek, *q-Binomials and related symmetric unimodal polynomials*, arXiv:1711.11252 (version of 20 November 2018), §3 (secondary account of [Pr82b]).
 - [St13] R. P. Stanley, *Algebraic Combinatorics: Walks, Trees, Tableaux, and More*, Springer, 2013 (2nd ed. 2018), Chapters 4 and 6. Locators refer to the author's version of 1 February 2013, https://math.mit.edu/~rstan/algcomb/algcomb.pdf.
 - J. J. Sylvester, *Proof of the hitherto undemonstrated fundamental theorem of invariants*, Philos. Mag. 5 (1878), 178–188.
 - K. Engel, *Sperner Theory*, Cambridge University Press, 1997 (general reference for Peck orders and the Sperner property).
