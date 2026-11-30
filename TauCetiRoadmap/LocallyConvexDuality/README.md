@@ -56,8 +56,8 @@ the quotient map lifts bounded sets.
 
 The roadmap rests on Mathlib's locally convex library (seminorm families, polars, the spaces of
 continuous linear maps with a topology of uniform convergence, barrelled spaces with the
-Banach–Steinhaus theorem) and on Tau Ceti's bipolar theorem, strong bidual and final locally
-convex topology. [Spectral manifolds](../SpectralManifolds/README.md) supplies the open mapping
+Banach–Steinhaus theorem) and on Tau Ceti's bipolar theorem for a locally convex space and its
+dual. [Spectral manifolds](../SpectralManifolds/README.md) supplies the open mapping
 and closed graph theorems for F-spaces, which Layer 4 extends.
 [Noncommutative geometry](../NoncommutativeGeometry/README.md) supplies the completed projective
 tensor product and [Banach space theory](../BanachSpaceTheory/README.md) the Banach injective
@@ -80,8 +80,9 @@ factorization theorem with the closed graph and open mapping theorems. Layer 5 i
 tensor product and its agreement with the projective one on nuclear spaces. Layer 6 is regularity:
 Schwartz spaces, lifting of bounded sets, acyclic sequences and limit subspaces.
 
-Layers 0 to 4 are built in order. Layer 5 needs Layers 0 and 2 only. Layer 6 needs Layers 0 to 4
-and not Layer 5. The hardest targets are §0.5, §2.5, §4.2, §6.4 and §6.5.
+Layers 0 to 4 are built in order, except that §3.1 needs no earlier layer and §1.6 uses it. Layer 5
+needs Layers 0 and 2 only. Layer 6 needs Layers 0 to 4 and not Layer 5. The hardest targets are
+§0.5, §2.5, §4.2, §6.4 and §6.5.
 
 ## Conventions
 
@@ -97,10 +98,9 @@ and not Layer 5. The hardest targets are §0.5, §2.5, §4.2, §6.4 and §6.5.
   by the family of all continuous seminorms. Over `RCLike 𝕜` this is equivalent to
   `LocallyConvexSpace 𝕜 E`; Mathlib has the instance from `LocallyConvexSpace 𝕜 E` to
   `PolynormableSpace 𝕜 E` (for a compatible real structure), and §0.1 proves the equivalence.
-  Tau Ceti declarations that ask for `[Module ℝ E] [IsScalarTower ℝ 𝕜 E]
-  [LocallyConvexSpace ℝ E]` are applied through `TauCeti.locallyConvexSpace_RCLike_iff`. A
-  locally convex space is not assumed Hausdorff: each statement carries `[T2Space E]` when it
-  needs it.
+  Library declarations that ask for `[Module ℝ E] [IsScalarTower ℝ 𝕜 E] [LocallyConvexSpace ℝ E]`
+  are applied through §0.1's comparison of real and `𝕜`-local convexity. A locally convex space
+  is not assumed Hausdorff: each statement carries `[T2Space E]` when it needs it.
 - **Bounded** means von Neumann bounded, `Bornology.IsVonNBounded 𝕜 s`. **Precompact** means
   `TotallyBounded s` for the uniformity of the additive group.
 - **Duals.** `StrongDual 𝕜 E` is `E →L[𝕜] 𝕜` with the topology of uniform convergence on bounded
@@ -131,15 +131,14 @@ and not Layer 5. The hardest targets are §0.5, §2.5, §4.2, §6.4 and §6.5.
 - **Inductive sequence, step, LF-space.** An inductive sequence consists of spaces `X n`, continuous
   linear bonding maps `T n : X n →L[𝕜] X (n + 1)` and continuous linear maps `ι n : X n →L[𝕜] E`
   with `ι (n + 1) ∘ T n = ι n`, each `ι n` injective, whose ranges cover `E`, such that `E` carries
-  the final locally convex topology of the `ι n`. This is the shape of Tau Ceti's inductive limits
-  of normed spaces (`TauCeti/Analysis/LocallyConvex/CompactInductiveLimit.lean`). The `X n` are the
-  *steps*. The sequence is *strict* when every `T n` is a topological embedding. An *LF-space* is
-  a Hausdorff locally convex space that has an inductive sequence of Fréchet spaces; a *strict
+  the final locally convex topology of the `ι n` (§3.1). The `X n` are the *steps*. The sequence
+  is *strict* when every `T n` is a topological embedding. An *LF-space* is a Hausdorff locally
+  convex space that has an inductive sequence of Fréchet spaces; a *strict
   LF-space* has a strict one. Schaefer, Trèves and Köthe say « (LF)-space » for the strict notion
   only; Meise–Vogt, Wengenroth and Pérez Carreras–Bonet use the convention adopted here.
 - **Names.** Lean names for targets of this roadmap are suggestions for declarations in Tau Ceti
   under `TauCeti/Analysis/LocallyConvex/`, beside Mathlib's `Mathlib/Analysis/LocallyConvex/`.
-  Declarations cited as Tau Ceti's exist in the Tau Ceti library.
+  Declarations cited as Tau Ceti's exist in the pinned Tau Ceti library.
 
 ## Layer 0: dual pairs and polar topologies
 
@@ -151,11 +150,14 @@ The weak topology `σ(E, F)` of a pairing `B : E →ₗ[𝕜] F →ₗ[𝕜] �
 (`LinearMap.weakBilin_withSeminorms`) and that its continuous linear functionals are exactly the
 `x ↦ B x y` (`LinearMap.dualEmbedding_surjective`).
 
-Prove the equivalence of the two Mathlib notions of local convexity over `RCLike 𝕜`:
-`polynormableSpace_iff_locallyConvexSpace`, `PolynormableSpace 𝕜 E ↔ LocallyConvexSpace 𝕜 E` for a
-topological vector space `E`. One direction is Mathlib's instance
-`LocallyConvexSpace.toPolynormableSpace`; the other is `WithSeminorms.toLocallyConvexSpace` with
-`TauCeti.locallyConvexSpace_RCLike_iff`.
+Prove the equivalence of the two Mathlib notions of local convexity over `RCLike 𝕜`,
+`PolynormableSpace 𝕜 E ↔ LocallyConvexSpace 𝕜 E` for a topological vector space `E`, and, for `E`
+with a compatible real structure (`[Module ℝ E] [IsScalarTower ℝ 𝕜 E]`), the comparison
+`LocallyConvexSpace ℝ E ↔ LocallyConvexSpace 𝕜 E`. The comparison holds because the nonnegative
+elements of `𝕜` for the order of `ComplexOrder` are the nonnegative reals, so a set is convex over
+`𝕜` exactly when it is convex over `ℝ`. One direction of the equivalence is Mathlib's instance
+`LocallyConvexSpace.toPolynormableSpace`; the other is `WithSeminorms.toLocallyConvexSpace`, which
+gives `LocallyConvexSpace ℝ E`, with the comparison.
 
 Prove the bipolar theorem for an arbitrary pairing, `LinearMap.flip_polar_polar`: for `s ⊆ E`,
 `B.flip.polar (B.polar s)` is the `σ(E, F)`-closed absolutely convex hull of `insert 0 s`. No
@@ -177,8 +179,8 @@ the case of a locally convex space and its dual; the general case follows from i
 *Needs:* Mathlib `WeakBilin`, `LinearMap.polar`, `LinearMap.polar_isClosed`,
 `LinearMap.subset_bipolar`, `LinearMap.weakBilin_withSeminorms`,
 `LinearMap.dualEmbedding_surjective`, `closedAbsConvexHull`, `LocallyConvexSpace.toPolynormableSpace`,
-`WithSeminorms.toLocallyConvexSpace`; Tau Ceti `StrongDual.bipolar_eq_closedAbsConvexHull`,
-`TauCeti.locallyConvexSpace_RCLike_iff`.
+`WithSeminorms.toLocallyConvexSpace`, `Convex.lift`; Tau Ceti
+`StrongDual.bipolar_eq_closedAbsConvexHull`.
 
 ### 0.2 Polar topologies
 
@@ -196,7 +198,8 @@ topology on `E` of uniform convergence on the members of `𝔖`: the topology in
 - It is antitone in `𝔖` (a larger family gives a finer topology), and it does not change when
   `𝔖` is replaced by its saturation: the family of subsets of `σ(F, E)`-closed absolutely convex
   hulls of finite unions of scalar multiples of members of `𝔖`. This is §0.1's bipolar theorem.
-- `polarTopology B {S | S.Finite} = weakTopology B`.
+- `polarTopology B {S | S.Finite} = weakTopology B`, from Mathlib's
+  `UniformOnFun.isEmbedding_toFun_finite`.
 - For a topological vector space `E`, the topology of `StrongDual 𝕜 E` is `polarTopology
   (topDualPairing 𝕜 E) {s | Bornology.IsVonNBounded 𝕜 s}`, and for a family `𝔖` of subsets of `E`
   the topology of Mathlib's `E →Lᵤ[𝕜, 𝔖] 𝕜` is `polarTopology (topDualPairing 𝕜 E) 𝔖`.
@@ -217,7 +220,7 @@ topology on `E` of uniform convergence on the members of `𝔖`: the topology in
   `{closed unit ball}` gives the norm topology, which is strictly finer.
 
 *Needs:* §0.1; Mathlib `UniformOnFun`, `UniformConvergenceCLM.topologicalSpace_eq`, `WithSeminorms`,
-`Equicontinuous`, `topDualPairing`; Tau Ceti `StrongDual.isVonNBounded_polar`.
+`UniformOnFun.isEmbedding_toFun_finite`, `Equicontinuous`, `topDualPairing`.
 
 ### 0.3 The Alaoglu–Bourbaki theorem
 
@@ -231,7 +234,7 @@ Prove its companions for a topological vector space `E` over `RCLike 𝕜`: a se
 linear functionals is equicontinuous if and only if `H ⊆ StrongDual.polar 𝕜 U` for some
 neighbourhood `U` of zero; every equicontinuous set is relatively compact in `WeakDual 𝕜 E`; its
 weak-star closed absolutely convex hull is equicontinuous; and an equicontinuous set is bounded in
-`StrongDual 𝕜 E` (Tau Ceti `StrongDual.isVonNBounded_polar`).
+`StrongDual 𝕜 E`.
 
 (Schaefer–Wolff, Ch. III §4; Bourbaki, EVT III §3; Köthe I, §20.)
 
@@ -245,7 +248,7 @@ weak-star closed absolutely convex hull is equicontinuous; and an equicontinuous
   its dual, which is not compact in `StrongDual 𝕜 ℓ²`.
 
 *Needs:* Mathlib `WeakDual`, `StrongDual.polar`, `WeakDual.isCompact_polar`, `ProperSpace`,
-`Equicontinuous`, `isCompact_univ_pi`; Tau Ceti `StrongDual.isVonNBounded_polar`.
+`Equicontinuous`, `isCompact_univ_pi`.
 
 ### 0.4 Mackey's theorem on bounded sets
 
@@ -359,7 +362,7 @@ bounded, the equicontinuous and the relatively weak-star compact sets are the sa
 
 *Needs:* §0.3; Mathlib `BarrelledSpace`, `BaireSpace.instBarrelledSpace`,
 `PolynormableSpace.banach_steinhaus`, `AbsConvex`, `Absorbent`, `gauge`, `gaugeSeminorm`,
-`LowerSemicontinuous`; Tau Ceti `Bornology.IsVonNBounded.equicontinuous`.
+`LowerSemicontinuous`.
 
 ### 1.2 Quasi-barrelled spaces
 
@@ -371,9 +374,10 @@ on every bounded set is continuous. Prove for a locally convex space `E` the equ
 3. every bounded subset of `StrongDual 𝕜 E` is equicontinuous;
 4. evaluation `E → StrongDual 𝕜 (StrongDual 𝕜 E)` is continuous.
 
-Under these conditions evaluation is a topological embedding when `E` is Hausdorff, by Tau Ceti's
-`TauCeti.isInducing_applyₗ_of_continuous`. Give the instance from `BarrelledSpace 𝕜 E`. The
-barrelled case of 4 is Tau Ceti's `TauCeti.strongEval`.
+Prove that under these conditions evaluation is a topological embedding when `E` is Hausdorff: by
+the bipolar theorem a closed absolutely convex neighbourhood of zero is the polar in `E` of its own
+polar, which is equicontinuous and hence strongly bounded (§0.3). Give the instance from
+`BarrelledSpace 𝕜 E`.
 
 (Schaefer–Wolff, Ch. IV §5; Köthe I, §23; Jarchow, Ch. 11.)
 
@@ -383,8 +387,8 @@ barrelled case of 4 is Tau Ceti's `TauCeti.strongEval`.
 - `ℓ²` with its weak topology is not quasi-barrelled: the closed unit ball is a barrel, it absorbs
   every bounded set by §0.4, and it is not a weak neighbourhood of zero.
 
-*Needs:* §§0.3, 1.1; Mathlib `BarrelledSpace`, `StrongDual`; Tau Ceti `TauCeti.strongEval`,
-`TauCeti.comap_applyₗ_le_nhds_zero`, `TauCeti.isInducing_applyₗ_of_continuous`.
+*Needs:* §§0.1, 0.3, 1.1; Mathlib `BarrelledSpace`, `StrongDual`,
+`PolynormableSpace.banach_steinhaus`.
 
 ### 1.3 Bornological spaces
 
@@ -489,8 +493,8 @@ functional that is bounded on bounded sets is continuous.
 ### 1.6 Permanence
 
 Let `F` carry the final locally convex topology of a family of linear maps `f i : E i → F`
-(Tau Ceti's `TauCeti.finalLocallyConvexTopology`). Prove: if every `E i` is barrelled, or
-quasi-barrelled, or bornological, or ultrabornological, then so is `F`. A quotient is the case of
+(§3.1). Prove: if every `E i` is barrelled, or quasi-barrelled, or bornological, or
+ultrabornological, then so is `F`. A quotient is the case of
 one surjective map; §§3.2 and 3.3 apply the statement to direct sums and inductive limits. Prove
 also:
 
@@ -512,9 +516,7 @@ have the property.
   statement has no converse and subspaces do not inherit barrelledness.
 - The quotient of `ℓ¹` by a closed subspace is a Banach space, consistently.
 
-*Needs:* §§1.1–1.4; Tau Ceti `TauCeti.finalLocallyConvexTopology`,
-`TauCeti.FinalLocallyConvexTopology.continuous_seminorm_iff`; Mathlib `Pi.topologicalSpace`,
-`UniformSpace.Completion`.
+*Needs:* §§1.1–1.4, 3.1; Mathlib `Pi.topologicalSpace`, `UniformSpace.Completion`.
 
 ## Layer 2: spaces of linear maps and the strong dual
 
@@ -523,8 +525,8 @@ have the property.
 For a family `𝔖` of subsets of `E`, the space `L_𝔖(E, F)` is Mathlib's `E →Lᵤ[𝕜, 𝔖] F`
 (`UniformConvergenceCLM`). Its cases are the strong topology `E →L[𝕜] F` (all bounded sets), the
 topology of compact convergence `E →L_c[𝕜] F` and the topology of pointwise convergence
-`E →Lₚₜ[𝕜] F`. Define the abbreviation `PrecompactConvergenceCLM`, the case
-`𝔖 = {s | TotallyBounded s}`, in the pattern of Mathlib's `CompactConvergenceCLM`. Mathlib proves
+`E →Lₚₜ[𝕜] F`. Define an abbreviation for the case `𝔖 = {s | TotallyBounded s}`, the topology of
+precompact convergence, in the pattern of Mathlib's `CompactConvergenceCLM`. Mathlib proves
 that `L_𝔖(E, F)` is a topological vector space when the members of `𝔖` are bounded, that it is
 locally convex when `F` is, that it is Hausdorff when `F` is and `𝔖` covers `E`, and characterizes
 its bounded sets (`UniformConvergenceCLM.isVonNBounded_iff`). Prove:
@@ -585,9 +587,8 @@ Let `E` and `F` be topological vector spaces and `H` an equicontinuous set of li
 ### 2.3 The Banach–Steinhaus theorem and its corollaries
 
 Mathlib's `PolynormableSpace.banach_steinhaus` states that a pointwise bounded family of
-continuous linear maps from a barrelled space to a locally convex space is equicontinuous; Tau
-Ceti's `Bornology.IsVonNBounded.equicontinuous` is the form for bounded subsets of `E →L[𝕜] F`.
-Prove for a barrelled `E` and a locally convex `F`:
+continuous linear maps from a barrelled space to a locally convex space is equicontinuous. Prove
+for a barrelled `E` and a locally convex `F`:
 
 - for every family `𝔖` of bounded sets covering `E`, the bounded subsets of `L_𝔖(E, F)` are the
   equicontinuous sets; in particular they do not depend on `𝔖`;
@@ -597,10 +598,14 @@ Prove for a barrelled `E` and a locally convex `F`:
   countably generated filter, without the bounded set, by passing to a sequence along the filter;
   a pointwise convergent sequence is pointwise bounded.
 
-The joint continuity of a separately continuous bilinear map on first countable barrelled spaces
-is Tau Ceti's `LinearMap.continuous_uncurry_of_barrelledSpace` and is not restated.
+Prove also: if `E` is barrelled and first countable, `F` is first countable and `G` is locally
+convex, every separately continuous bilinear map `E × F → G` is continuous. *Route:* for
+`(xₙ, yₙ) → (0, 0)` the maps `x ↦ b x yₙ` are pointwise bounded, hence equicontinuous, so
+`b xₙ yₙ → 0`; first countability of `E × F` makes sequential continuity at zero enough, and
+bilinearity moves it to every point.
 
-(Bourbaki, EVT III §4; Schaefer–Wolff, Ch. III §4; Trèves, Ch. 33.)
+(Bourbaki, EVT III §4; Schaefer–Wolff, Ch. III §4; Trèves, Ch. 33; Rudin, *Functional Analysis*,
+Theorem 2.17, for an F-space `E`.)
 
 **Checks.**
 
@@ -612,8 +617,8 @@ is Tau Ceti's `LinearMap.continuous_uncurry_of_barrelledSpace` and is not restat
   to `0` and contains no pointwise bounded set: for a countably generated filter the bounded set
   is a hypothesis of the filter statement and not a consequence of convergence.
 
-*Needs:* §§1.1, 2.2; Mathlib `PolynormableSpace.banach_steinhaus`, `continuousLinearMapOfTendsto`;
-Tau Ceti `Bornology.IsVonNBounded.equicontinuous`.
+*Needs:* §§1.1, 2.2; Mathlib `PolynormableSpace.banach_steinhaus`, `continuousLinearMapOfTendsto`,
+`FirstCountableTopology`.
 
 ### 2.4 Completeness and quasi-completeness
 
@@ -687,11 +692,8 @@ space `E` prove:
 - for a normed space, `ReflexiveSpace 𝕜 E` is equivalent to surjectivity of
   `NormedSpace.inclusionInDoubleDual 𝕜 E`, the convention of BanachSpaceTheory.
 
-Tau Ceti's `TauCeti.strongBidualEquivOfSurjective` is the implication from semi-reflexive and
-barrelled to reflexive.
-
 (Schaefer–Wolff, Ch. IV §5, in particular 5.5 and 5.6; Bourbaki, EVT IV §2; Köthe I, §23;
-Dieudonné–Schwartz 1949, §8.)
+Dieudonné–Schwartz 1949, §8, and §9, Prop. 11 for closed subspaces.)
 
 **Checks.**
 
@@ -701,8 +703,7 @@ Dieudonné–Schwartz 1949, §8.)
   evaluation is a bijection that is not a homeomorphism.
 
 *Needs:* §§0.3–0.5, 1.1, 1.2, 1.4, 1.5; Mathlib `StrongDual`, `WeakSpace`,
-`NormedSpace.inclusionInDoubleDual`; Tau Ceti `TauCeti.strongBidualEquivOfSurjective`,
-`TauCeti.isEmbedding_strongEval`.
+`NormedSpace.inclusionInDoubleDual`.
 
 ### 2.7 Montel spaces
 
@@ -721,8 +722,10 @@ If moreover `[BarrelledSpace 𝕜 E]`, prove:
 - on each bounded subset of the dual, the weak-star and the strong topology coincide; in
   particular a weak-star convergent sequence of functionals converges strongly.
 
-Closed subspaces and products are Tau Ceti's `MontelSpace.of_isClosedEmbedding` and
-`MontelSpace.pi`.
+Prove also that a closed subspace of a space with `MontelSpace 𝕜 E`, with the subspace topology,
+satisfies `MontelSpace`, and that an arbitrary product of spaces with `MontelSpace` does: a closed
+bounded subset of a product lies in the product of the closures of its projections, which is
+compact by Tychonoff's theorem.
 
 (Schaefer–Wolff, Ch. IV §5; Trèves, Ch. 34 and 36; Köthe I, §27.)
 
@@ -735,8 +738,7 @@ Closed subspaces and products are Tau Ceti's `MontelSpace.of_isClosedEmbedding` 
   reflexivity, and barrelledness cannot be dropped.
 
 *Needs:* §§2.1, 2.2, 2.6; Mathlib `MontelSpace`, `ContinuousLinearEquiv.toCompactConvergenceCLM`,
-`MontelSpace.finiteDimensional_of_normedSpace`; Tau Ceti `MontelSpace.of_isClosedEmbedding`,
-`MontelSpace.pi`.
+`MontelSpace.finiteDimensional_of_normedSpace`, `isCompact_univ_pi`, `Topology.IsClosedEmbedding`.
 
 ### 2.8 (DF)-spaces
 
@@ -780,21 +782,25 @@ equicontinuous. Prove, for locally convex spaces:
 
 ### 3.1 Final locally convex topologies
 
-Tau Ceti's `TauCeti.finalLocallyConvexTopology f` is the finest locally convex topology on `F`
-making the linear maps `f i : E i → F` continuous, with its universal property
-`TauCeti.FinalLocallyConvexTopology.continuous_iff_continuous_comp`, its seminorm criterion
-`continuous_seminorm_iff` and, for `𝕜`-linear maps, continuity of the `𝕜`-scalar multiplication
-(`TauCeti.FinalLocallyConvexTopology.continuousSMul`). Define the predicate
-`IsFinalLocallyConvex f` on a topological vector space `F` over `𝕜` with `𝕜`-linear maps
-`f i : E i →ₗ[𝕜] F` from topological vector spaces: the topology of `F` is
-`finalLocallyConvexTopology` of the `f i` restricted to real scalars. Theorems about inductive
-limits are stated with this predicate, so that they apply to spaces that already carry a topology.
-Prove:
+For a family of `𝕜`-linear maps `f i : E i →ₗ[𝕜] F` from topological vector spaces into a vector
+space `F`, define the *final locally convex topology* on `F` as a definition, not an instance: the
+topology given (`WithSeminorms`) by the seminorms `p` on `F` for which every `p ∘ f i` is
+continuous. Define the predicate `IsFinalLocallyConvex f` on a topological space `F`: every `f i`
+is continuous, and a seminorm `p` on `F` is continuous as soon as every `p ∘ f i` is. For a
+locally convex space `F` it says that the topology of `F` is the final locally convex topology of
+the `f i`, and theorems about inductive limits are stated with it on locally convex spaces, so that
+they apply to spaces that already carry a topology. Prove:
 
-- `IsFinalLocallyConvex f` holds if and only if `F` is locally convex and a `𝕜`-seminorm `p` on
-  `F` is continuous exactly when every `p ∘ f i` is; if and only if `F` is locally convex, every
-  `f i` is continuous, and an absolutely convex `U ⊆ F` is a neighbourhood of zero as soon as
-  every `f i ⁻¹' U` is one;
+- the final locally convex topology is a locally convex vector topology (`IsTopologicalAddGroup`,
+  `ContinuousSMul 𝕜`, `PolynormableSpace 𝕜`), and it is the finest one making every `f i`
+  continuous; a seminorm `p` on `F` is continuous for it if and only if every `p ∘ f i` is;
+- `IsFinalLocallyConvex.continuous_iff`, the universal property: if `F` is a topological additive
+  group with `IsFinalLocallyConvex f`, a linear map `g` from `F` into a locally convex space is
+  continuous if and only if every `g ∘ f i` is. Neither scalar continuity nor local convexity of
+  `F` is used;
+- for a locally convex space `F`, `IsFinalLocallyConvex f` holds if and only if every `f i` is
+  continuous and an absolutely convex absorbent `U ⊆ F` is a neighbourhood of zero as soon as
+  every `f i ⁻¹' U` is one (for the empty family `U = {0}` shows that absorbency is needed);
 - a set `H` of linear maps from `F` to a locally convex space is equicontinuous if and only if
   each `{u ∘ f i | u ∈ H}` is;
 - transitivity: if each `E i` carries the final locally convex topology of maps `g i j`, then `F`
@@ -814,12 +820,12 @@ Prove:
   every seminorm is continuous.
 - The final locally convex topology can be strictly coarser than the final topology of
   topological spaces; Mathlib's `TestFunction.originalTop_le` is the comparison for test functions.
+- The universal property needs `F` to be a topological additive group. Over `𝕜 = ℝ`, give `ℝ` the
+  topology pulled back by `x ↦ |x|` and take the empty family: every seminorm on `ℝ` is `x ↦ c |x|`
+  and is continuous, so the seminorm criterion holds, but the identity map to `ℝ` with its usual
+  topology is not continuous, since `(0, ∞)` is not open.
 
-*Needs:* Tau Ceti `TauCeti.finalLocallyConvexTopology`,
-`TauCeti.FinalLocallyConvexTopology.continuous_iff_continuous_comp`,
-`TauCeti.FinalLocallyConvexTopology.continuous_seminorm_iff`,
-`TauCeti.FinalLocallyConvexTopology.continuousSMul`,
-`TauCeti.FinalLocallyConvexTopology.eq_of_rightInverse`; Mathlib `Submodule.mkQ`, `Seminorm`.
+*Needs:* Mathlib `WithSeminorms`, `Seminorm`, `Submodule.mkQ`.
 
 ### 3.2 Locally convex direct sums
 
@@ -896,12 +902,11 @@ The limit of an inductive sequence of Hausdorff spaces need not be Hausdorff; Ha
 
 - The constant sequence `X n = E`, `T n = id` is an inductive sequence with limit `E`.
 - `𝕜^(ℕ)` is the limit of `X n = 𝕜ⁿ` with the coordinate inclusions.
-- The inductive sequences of normed spaces with compact bonding maps of Hyperfunctions §2.0e are
-  inductive sequences in this sense, and Tau Ceti's
-  `TauCeti.isVonNBounded_iff_exists_subset_image_closedBall` proves that they are regular.
+- The inductive sequences of complex Banach spaces with compact injective bonding maps of
+  Hyperfunctions §2.0e are inductive sequences in this sense, and that section proves that they
+  are regular.
 
-*Needs:* §§2.8, 3.1, 3.2; Hyperfunctions §2.0e; Tau Ceti
-`TauCeti.isVonNBounded_iff_exists_subset_image_closedBall`.
+*Needs:* §§2.8, 3.1, 3.2; Hyperfunctions §2.0e.
 
 ### 3.4 Strict inductive limits
 
@@ -998,8 +1003,8 @@ Let `(X, T, ι)` be an inductive sequence with limit `E`. Prove:
 For a strict inductive sequence of Fréchet spaces this identifies the strong dual of the strict
 LF-space `E` with the projective limit of the strong duals of the steps; the restriction maps
 `StrongDual 𝕜 E → StrongDual 𝕜 (X n)` are surjective by the Hahn–Banach theorem. The case of
-normed steps with weakly compact bonding maps is Tau Ceti's
-`TauCeti.dualProjectiveLimit.strongDualEquiv` (Hyperfunctions §2.0e) and is not restated.
+complex Banach steps with compact bonding maps is Hyperfunctions §2.0e's identification of the
+strong dual and is not restated.
 
 (Schaefer–Wolff, Ch. IV §4; Köthe I, §22; Dieudonné–Schwartz 1949.)
 
@@ -1011,7 +1016,7 @@ normed steps with weakly compact bonding maps is Tau Ceti's
   of `X₀`: the closure in the criterion cannot be omitted.
 
 *Needs:* §§0.1, 0.2, 3.3, 3.4; Mathlib `WeakDual`, `StrongDual`, `StrongDual.exists_extension`;
-Hyperfunctions §2.0e; Tau Ceti `TauCeti.dualProjectiveLimit`.
+Hyperfunctions §2.0e.
 
 ## Layer 4: factorization, closed graph and open mapping theorems
 
@@ -1130,15 +1135,14 @@ Deduce for LF-spaces:
 ### 5.1 The injective tensor product
 
 Let `E` and `F` be Hausdorff locally convex spaces. Define the injective topology on the algebraic
-tensor product `E ⊗[𝕜] F`, on a type synonym `InjectiveTensorProduct 𝕜 E F` in the pattern of Tau
-Ceti's Banach `TauCeti.InjectiveTensor`: the topology of the seminorms
+tensor product `E ⊗[𝕜] F`, on a type synonym for it, the injective tensor product, in the pattern of
+Tau Ceti's Banach `TauCeti.InjectiveTensor`: the topology of the seminorms
 
 `ε_(p,q)(t) = sup {‖(f ⊗ g) t‖ : f ∈ {p ≤ 1}°, g ∈ {q ≤ 1}°}`
 
 for continuous seminorms `p` on `E` and `q` on `F`, where `(f ⊗ g)(x ⊗ y) = f x * g y`. It is the
 topology of uniform convergence on products of equicontinuous subsets of the two duals. Define the
-completed injective tensor product `E ⊗̂ε F` as its `UniformSpace.Completion`,
-`CompletedInjectiveTensorProduct 𝕜 E F`. Prove:
+completed injective tensor product `E ⊗̂ε F` as its `UniformSpace.Completion`. Prove:
 
 - the injective topology is a Hausdorff locally convex topology, and `ε_(p,q)(x ⊗ y) = p x * q y`;
 - `ε_(p,q) ≤ π_(p,q)` for the projective seminorms of NoncommutativeGeometry N1, so the identity of
@@ -1186,7 +1190,7 @@ seminorm `p` there is a continuous seminorm `q ≥ p` for which the canonical ma
 between the Banach completions of the seminormed spaces `(E, q)` and `(E, p)` is a nuclear
 operator in the sense of BanachSpaceTheory §4.4. No second notion of nuclear space is defined.
 
-Prove Grothendieck's theorem, `IsNuclear.projectiveTensor_eq_injectiveTensor`: if `E` is nuclear
+Prove Grothendieck's theorem: if `E` is nuclear
 and `F` is a Hausdorff locally convex space, then the projective and the injective topology
 coincide on `E ⊗[𝕜] F`, and the canonical map `E ⊗̂π F → E ⊗̂ε F` of §5.1 is an isomorphism of
 topological vector spaces. Explicitly, if `Ê_q → Ê_p` is nuclear with nuclear norm `ν`, then
@@ -1232,10 +1236,15 @@ locally convex spaces:
 - subspaces, quotients, arbitrary products, countable locally convex direct sums and countable
   inductive limits of Schwartz spaces are Schwartz spaces;
 - every bounded subset of a Schwartz space is precompact; a quasi-complete Hausdorff Schwartz
-  space satisfies `MontelSpace 𝕜 E`; a Fréchet–Schwartz space is a Montel space, hence reflexive
-  (§2.7);
-- a closed subspace and a quotient by a closed subspace of a Fréchet–Schwartz space are
-  Fréchet–Schwartz spaces.
+  space satisfies `MontelSpace 𝕜 E`; so a Fréchet–Schwartz space, being barrelled, is a Montel
+  space.
+
+Hyperfunctions §2.0e proves, over `ℂ`, that Fréchet–Schwartz spaces are reflexive and that the
+closed subspaces and separated quotients it uses are again Fréchet–Schwartz; these are not
+restated as targets here. Over `ℝ` and `ℂ` alike they follow from the statements above:
+reflexivity from the Montel property and §2.7, and stability under closed subspaces and separated
+quotients from the third statement, since closed subspaces and Hausdorff quotients of Fréchet
+spaces are Fréchet spaces.
 
 That nuclear spaces are Schwartz spaces is not a target of this roadmap.
 
@@ -1253,7 +1262,7 @@ That nuclear spaces are Schwartz spaces is not a target of this roadmap.
   property only.
 
 *Needs:* §§2.7, 3.1–3.3; Mathlib `IsCompactOperator`, `TotallyBounded`, `MontelSpace`,
-`isCompact_closure_of_totallyBounded_quasiComplete`.
+`isCompact_closure_of_totallyBounded_quasiComplete`, `BaireSpace.instBarrelledSpace`.
 
 ### 6.2 Lifting of compact and bounded sets
 
@@ -1364,18 +1373,22 @@ by §§4.4 and 6.3.
 ### 6.5 Limit subspaces and quotients
 
 Let `(X, T, ι)` be an inductive sequence of Fréchet spaces with Hausdorff limit `E`, and `L` a
-closed subspace of `E`. Put `L n = (ι n)⁻¹ L`, a closed subspace of `X n`, with the restricted
-maps `L n → L (n + 1)` and `L n → L`, and `Q n = X n ⧸ L n`, with the induced maps
-`Q n → Q (n + 1)` and `Q n → E ⧸ L`. Prove that `(Q n)` is an inductive sequence of Fréchet
-spaces with limit `E ⧸ L` for the quotient topology (§3.5), and that `(L n)` satisfies the
-compatibility, injectivity and covering conditions for `L`.
+closed subspace of `E`. Put `L n = (ι n)⁻¹ L`, a closed subspace of `X n`, with the restricted maps
+`L n → L (n + 1)` and `L n → L`, and `Q n = X n ⧸ L n`, with the induced maps `Q n → Q (n + 1)`
+(`quotientBonding`) and `Q n → E ⧸ L`. Prove that `(Q n)` is an inductive sequence of Fréchet spaces
+with limit `E ⧸ L` for the quotient topology (§3.5), and that `(L n)` satisfies the compatibility,
+injectivity and covering conditions for `L`.
 
 Define: `L` is a *limit subspace* when `(L n)` is an inductive sequence with limit `L` for the
 subspace topology, that is, when the subspace topology of `L` is the final locally convex topology
 of the maps `L n → L`. The latter topology is always finer. Prove:
 
 - `isLimitSubspace_iff_acyclic_quotient` (Palamodov): if `(X n)` is acyclic, then `L` is a limit
-  subspace if and only if the quotient sequence `(Q n)` is acyclic;
+  subspace if and only if the quotient sequence `(Q n)` is acyclic. *Route:* the direct sums form
+  an exact sequence `0 → Π₀ n, L n → Π₀ n, X n → Π₀ n, Q n → 0` of topological vector spaces,
+  compatible with the difference maps of the three sequences, and a diagram chase through it
+  proves both directions; acyclicity of `(X n)` is used only for the direction from limit subspace
+  to acyclic quotient;
 - `isLimitSubspace_iff_lifts_bounded`: if `(X n)` is strict and every `X n` is a Fréchet–Schwartz
   space, the following are equivalent:
   1. `L` is a limit subspace;
@@ -1429,17 +1442,18 @@ A closed subspace of a strict LF-space need not be a limit subspace (Grothendiec
 **Owned here.** Polar topologies of a pairing, the bipolar theorem for a pairing, the
 Alaoglu–Bourbaki theorem outside normed spaces, Mackey's theorem on bounded sets, the Mackey
 topology and the Mackey–Arens theorem (Layer 0). Barrels, quasi-barrelled, bornological and
-ultrabornological spaces, Banach disks, and their permanence (Layer 1). The theory of
-equicontinuous sets, completeness and quasi-completeness of the spaces `L_𝔖(E, F)`, Grothendieck's
-completeness theorem, semi-reflexive and reflexive locally convex spaces, the theorems on Montel
-spaces, and (DF)-spaces (Layer 2). Locally convex direct sums, inductive sequences, strict
-inductive limits, LF-spaces and the duals of inductive limits (Layer 3). Banach's theorem for
-non-meagre ranges, Grothendieck's factorization theorem, and the closed graph and open mapping
-theorems for ultrabornological spaces and spaces covered by a sequence of Fréchet spaces (Layer
-4). The injective tensor product of locally convex spaces and Grothendieck's theorem that it
+ultrabornological spaces, Banach disks, and their permanence (Layer 1). The theory of equicontinuous
+sets, the joint continuity of separately continuous bilinear maps on first countable barrelled
+spaces, completeness and quasi-completeness of the spaces `L_𝔖(E, F)`, Grothendieck's completeness
+theorem, semi-reflexive and reflexive locally convex spaces, the theorems on Montel spaces, and
+(DF)-spaces (Layer 2). Final locally convex topologies, locally convex direct sums, inductive
+sequences, strict inductive limits, LF-spaces and the duals of inductive limits (Layer 3). Banach's
+theorem for non-meagre ranges, Grothendieck's factorization theorem, and the closed graph and open
+mapping theorems for ultrabornological spaces and spaces covered by a sequence of Fréchet spaces
+(Layer 4). The injective tensor product of locally convex spaces and Grothendieck's theorem that it
 agrees with the projective one when a factor is nuclear (Layer 5). Schwartz spaces, lifting of
-compact and bounded sets, the regularity conditions, acyclic inductive sequences and limit
-subspaces (Layer 6).
+compact and bounded sets, the regularity conditions, acyclic inductive sequences and limit subspaces
+(Layer 6).
 
 **Owned elsewhere.** Banach-space duality, weak compactness, reflexivity of Banach spaces and the
 Banach tensor norms are BanachSpaceTheory's. The open mapping and closed graph theorems for
@@ -1448,8 +1462,9 @@ nontrivially valued field is LocallyAnalyticDistributions §0.2's. The completed
 product of locally convex spaces is NoncommutativeGeometry N1's. The definition of nuclear maps
 and nuclear spaces is AutomorphicSpectralTheory §0.11's, with SpectralManifolds §3.6 for real
 scalars and independence of the seminorm family. Inductive limits of Banach spaces with compact
-bonding maps, the Fréchet–Schwartz and DFS duality and the DFS open mapping theorem are
-Hyperfunctions §2.0e's. Locally convex spaces over nonarchimedean fields are the p-adic roadmaps'.
+bonding maps, the Fréchet–Schwartz and DFS duality (with the reflexivity of Fréchet–Schwartz
+spaces over `ℂ`) and the DFS open mapping theorem are Hyperfunctions §2.0e's. Locally convex
+spaces over nonarchimedean fields are the p-adic roadmaps'.
 The one-sided polar of convex sets with its bipolar theorem is ConvexAnalysisAndDuality's; this
 roadmap uses Mathlib's absolute polar. Statements about particular
 function spaces stay with the roadmaps of those spaces.
@@ -1471,9 +1486,7 @@ the Primes*, one consumer of this material among others, contains an Appendix C 
 `RiemannMasullo/ForMathlib/Analysis/`, Apache-2.0) that proves versions of several statements of
 Layers 3, 4 and 6 over `ℂ`. It is written at the generality of that manuscript and is unlikely to
 be of library quality. It is a place to look when stuck; it is never the specification, and
-nothing in this roadmap is defined by reference to it. Mathlib pull request
-https://github.com/leanprover-community/mathlib4/pull/32470 « feat: the space of test functions is
-barrelled » is prior art for §1.6 applied to test functions.
+nothing in this roadmap is defined by reference to it.
 
 ## Exact supplier contracts
 
@@ -1483,7 +1496,7 @@ barrelled » is prior art for §1.6 applied to test functions.
   `Seminorm`, `LocallyConvexSpace`, `LocallyConvexSpace.toPolynormableSpace`,
   `WithSeminorms.toLocallyConvexSpace`, `WithSeminorms.isVonNBounded_iff_seminorm_bddAbove`.
 - `AbsConvex`, `absConvexHull`, `closedAbsConvexHull`, `Absorbent`, `Absorbs`, `Balanced`, `gauge`,
-  `gaugeSeminorm`.
+  `gaugeSeminorm`, `Convex.lift`.
 - `Bornology.IsVonNBounded` with `IsVonNBounded.image`, `TotallyBounded.isVonNBounded`,
   `Filter.Tendsto.isVonNBounded_range`, `NormedSpace.isVonNBounded_iff`; `QuasiCompleteSpace`,
   `isCompact_closure_of_totallyBounded_quasiComplete`;
@@ -1499,7 +1512,8 @@ barrelled » is prior art for §1.6 applied to test functions.
 - `UniformConvergenceCLM` with `topologicalSpace_eq`, `isVonNBounded_iff`, `completeSpace`,
   `locallyConvexSpace`, `t2Space`, `topologicalSpace_mono`; `CompactConvergenceCLM`,
   `PointwiseConvergenceCLM`, `ContinuousLinearMap.completeSpace`, `ContinuousLinearMap.precomp`;
-  `UniformOnFun`; `Equicontinuous`, `UniformEquicontinuous`, `Equicontinuous.closure'`,
+  `UniformOnFun`, `UniformOnFun.isEmbedding_toFun_finite`; `Equicontinuous`,
+  `UniformEquicontinuous`, `Equicontinuous.closure'`,
   `ArzelaAscoli.isCompact_closure_of_isClosedEmbedding`.
 - `DFinsupp`, `DFinsupp.lsingle`, `DFinsupp.lsum`, `DirectSum`, `TensorProduct`,
   `UniformSpace.Completion`, `Submodule.mkQ`, `LinearMap.graph`, `IsMeagre`, `BaireSpace`,
@@ -1507,22 +1521,11 @@ barrelled » is prior art for §1.6 applied to test functions.
 
 ### From Tau Ceti
 
-- `TauCeti.finalLocallyConvexTopology` with `FinalLocallyConvexTopology.continuous`, `le_iff`,
-  `continuous_seminorm_iff`, `continuous_iff_continuous_comp`, `lift`, `continuousSMul`,
-  `eq_of_rightInverse` (`TauCeti/Analysis/LocallyConvex/FinalTopology.lean`).
 - `AbsConvex.bipolar_eq_closure`, `StrongDual.bipolar_eq_closedAbsConvexHull`
-  (`Bipolar.lean`); `LinearMap.polar_absConvexHull`, `StrongDual.isVonNBounded_polar`
-  (`Polar.lean`); `TauCeti.locallyConvexSpace_RCLike_iff` (`Separation.lean`).
-- `TauCeti.comap_applyₗ_le_nhds_zero`, `TauCeti.isInducing_applyₗ_of_continuous`,
-  `TauCeti.strongEval`, `TauCeti.isEmbedding_strongEval`, `TauCeti.strongBidualEquivOfSurjective`
-  (`DoubleDual.lean`).
-- `Bornology.IsVonNBounded.equicontinuous`, `LinearMap.continuous_uncurry_of_barrelledSpace`
-  (`Barrelled.lean`); `MontelSpace.of_isClosedEmbedding`, `MontelSpace.pi` (`Montel.lean`).
+  (`TauCeti/Analysis/LocallyConvex/Bipolar.lean`); `LinearMap.polar_absConvexHull`
+  (`TauCeti/Analysis/LocallyConvex/Polar.lean`).
 - `TauCeti.NormedSpace.isBounded_iff_forall_dual_isBounded`
   (`TauCeti/Analysis/Normed/Module/WeakSpace/Bounded.lean`).
-- `TauCeti.dualProjectiveLimit`, `TauCeti.dualProjectiveLimit.strongDualEquiv`,
-  `TauCeti.isVonNBounded_iff_exists_subset_image_closedBall`
-  (`DualProjectiveLimit.lean`, `CompactInductiveLimit.lean`).
 - `TauCeti.closure_image_mem_nhds_zero_of_tendsto_zero`,
   `TauCeti.isOpenMap_of_closure_image_mem_nhds` (`TauCeti/Topology/Algebra/OpenMapping/`).
 - `TauCeti.CompletedProjectiveTensorProduct`, `TauCeti.InjectiveTensor`,
@@ -1564,9 +1567,12 @@ Consumed by §5.2.
 ### From TauCetiRoadmap.Hyperfunctions
 
 §2.0e, **FunctionalDuality: closed range, reflexivity and compact inductive limits**: the
-inductive limits of Banach spaces with compact bonding maps, their regularity and the
-identification of their strong duals. Cited by §§3.3, 3.6, 6.3 and 6.4, which place those limits
-among the regular and acyclic sequences and do not reprove the theorems of that section.
+inductive limits of complex Banach spaces with compact bonding maps, their regularity and the
+identification of their strong duals, and, over `ℂ`, the reflexivity of Fréchet–Schwartz spaces
+and the stability of the Fréchet–Schwartz spaces it uses under closed subspaces and separated
+quotients. Cited by §§3.3, 3.6, 6.3 and
+6.4, which place those limits among the regular and acyclic sequences, and by §6.1; none of them
+reproves the theorems of that section.
 
 ## References
 

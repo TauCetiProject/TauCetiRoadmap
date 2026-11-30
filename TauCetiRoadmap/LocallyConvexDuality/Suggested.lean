@@ -1,18 +1,4 @@
-module
-
-public import Mathlib.Algebra.Algebra.Bilinear
-public import Mathlib.Analysis.LocallyConvex.AbsConvex
-public import Mathlib.Analysis.LocallyConvex.Barrelled
-public import Mathlib.Analysis.LocallyConvex.Montel
-public import Mathlib.Analysis.LocallyConvex.Polar
-public import Mathlib.Analysis.LocallyConvex.WeakDual
-public import Mathlib.Analysis.LocallyConvex.WithSeminorms
-public import Mathlib.LinearAlgebra.DFinsupp
-public import Mathlib.LinearAlgebra.Prod
-public import Mathlib.LinearAlgebra.TensorProduct.Basic
-public import Mathlib.Topology.Algebra.Module.Spaces.UniformConvergenceCLM
-public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
-public import Mathlib.Topology.GDelta.Basic
+import Mathlib
 
 /-!
 # Locally convex spaces, duality and inductive limits: suggested statements
@@ -34,23 +20,19 @@ an explicit `[T2Space E]`. A Fréchet space is the bundle of hypotheses `[Unifor
 
 Two points where this file differs in form from the README, with the same meaning:
 
-* The README defines `IsFinalLocallyConvex` by equality with Tau Ceti's
-  `TauCeti.finalLocallyConvexTopology`. That module is not in the Tau Ceti revision this
-  repository pins, so the predicate is stated here by the equivalent seminorm criterion
-  (`TauCeti.FinalLocallyConvexTopology.continuous_seminorm_iff`), for a locally convex target.
-  For the same reason the locally convex direct sum topology is written out as an infimum.
+* The locally convex direct sum topology of README §3.2 is written as the infimum of the locally
+  convex vector topologies making every `DFinsupp.lsingle i` continuous; README §3.1 proves that
+  this infimum is the final locally convex topology of these maps.
 * The injective tensor product of README §5.1 is stated as a topology on `E ⊗[𝕜] F`; the README
   asks for a type synonym and its completion.
 
 Not stated here: README §5.2 (the nuclear spaces of AutomorphicSpectralTheory §0.11 and the
 locally convex projective seminorms of NoncommutativeGeometry N1 are not available at the pin in
-the form the statement needs), the acyclicity of the quotient sequence in README §6.5, and the
-sections of the README that consist of permanence properties.
+the form the statement needs), and the sections of the README that consist of permanence
+properties.
 -/
 
-set_option autoImplicit false
-
-@[expose] public noncomputable section
+noncomputable section
 
 namespace TauCetiRoadmap.LocallyConvexDuality
 
@@ -83,11 +65,6 @@ bounded (README §0.2). -/
 theorem continuousSMul_polarTopology_iff (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜) (𝔖 : Set (Set F)) :
     @ContinuousSMul 𝕜 E _ _ (polarTopology B 𝔖) ↔
       ∀ S ∈ 𝔖, ∀ x : E, BddAbove ((fun y => ‖B x y‖) '' S) := by
-  sorry
-
-/-- The polar topology of the finite sets is the weak topology (README §0.2). -/
-theorem polarTopology_finite (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜) :
-    polarTopology B {S : Set F | S.Finite} = weakTopology B := by
   sorry
 
 /-- **The bipolar theorem for a pairing** (README §0.1): the bipolar of `s` is the
@@ -382,15 +359,19 @@ variable {ι : Type*} {X : ι → Type*} [∀ i, AddCommGroup (X i)] [∀ i, Mod
   [∀ i, TopologicalSpace (X i)]
   {E : Type*} [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
 
-/-- The topology of `E` is the final locally convex topology of the linear maps `f i`
-(README §3.1), stated by the seminorm criterion; `E` is assumed locally convex where this is
-used. -/
+/-- The seminorm criterion for the final locally convex topology of the linear maps `f i`
+(README §3.1): every `f i` is continuous, and a seminorm on `E` is continuous as soon as all its
+composites with the `f i` are. For a locally convex `E` this says that the topology of `E` is the
+final locally convex topology of the `f i`. -/
 structure IsFinalLocallyConvex (f : ∀ i, X i →ₗ[𝕜] E) : Prop where
   continuous : ∀ i, Continuous (f i)
   continuous_seminorm : ∀ p : Seminorm 𝕜 E, (∀ i, Continuous (p ∘ f i)) → Continuous p
 
-/-- The universal property (README §3.1). -/
-theorem IsFinalLocallyConvex.continuous_iff {f : ∀ i, X i →ₗ[𝕜] E} (hf : IsFinalLocallyConvex f)
+/-- The universal property (README §3.1): on a topological additive group `E` satisfying the
+seminorm criterion, a linear map into a locally convex space is continuous if and only if its
+composites with the `f i` are. -/
+theorem IsFinalLocallyConvex.continuous_iff [IsTopologicalAddGroup E] {f : ∀ i, X i →ₗ[𝕜] E}
+    (hf : IsFinalLocallyConvex f)
     {G : Type*} [AddCommGroup G] [Module 𝕜 G] [TopologicalSpace G] [IsTopologicalAddGroup G]
     [ContinuousSMul 𝕜 G] [PolynormableSpace 𝕜 G] (g : E →ₗ[𝕜] G) :
     Continuous g ↔ ∀ i, Continuous (g ∘ f i) := by
@@ -764,6 +745,28 @@ theorem IsInductiveSequence.completeSpace_of_isAcyclic (h : IsInductiveSequence 
 /-- A strict inductive sequence of Fréchet spaces is acyclic (README §6.4). -/
 theorem IsInductiveSequence.isAcyclic_of_strict (h : IsInductiveSequence T ι)
     (hT : ∀ n, IsEmbedding (T n)) : IsAcyclic T := by
+  sorry
+
+/-- The bonding maps `X n ⧸ L n → X (n + 1) ⧸ L (n + 1)` of the quotient sequence, where
+`L n = (ι n)⁻¹ L` (README §6.5): the maps induced by `T n`. -/
+def quotientBonding (h : IsInductiveSequence T ι) (L : Submodule 𝕜 E) (n : ℕ) :
+    X n ⧸ L.comap (ι n : X n →ₗ[𝕜] E) →L[𝕜]
+      X (n + 1) ⧸ L.comap (ι (n + 1) : X (n + 1) →ₗ[𝕜] E) :=
+  (L.comap (ι n : X n →ₗ[𝕜] E)).liftQL
+    ((L.comap (ι (n + 1) : X (n + 1) →ₗ[𝕜] E)).mkQL.comp (T n)) (by
+      intro x hx
+      simp only [Submodule.mem_comap, LinearMap.mem_ker, ContinuousLinearMap.coe_comp',
+        Function.comp_apply, Submodule.mkQL_apply, Submodule.Quotient.mk_eq_zero] at hx ⊢
+      have := congrArg (fun f : X n →L[𝕜] E => f x) (h.comp_eq n)
+      simp only [ContinuousLinearMap.coe_comp', Function.comp_apply] at this
+      simpa [this] using hx)
+
+/-- **Palamodov's criterion** (README §6.5): for an acyclic inductive sequence of Fréchet spaces
+with Hausdorff limit, a closed subspace `L` is a limit subspace if and only if the quotient
+sequence `(X n ⧸ (ι n)⁻¹ L)` is acyclic. -/
+theorem IsInductiveSequence.isLimitSubspace_iff_acyclic_quotient (h : IsInductiveSequence T ι)
+    (hT : IsAcyclic T) (L : Submodule 𝕜 E) (hL : IsClosed (L : Set E)) :
+    IsLimitSubspace ι L ↔ IsAcyclic (quotientBonding h L) := by
   sorry
 
 /-- **Limit subspaces of strict LF-spaces with Fréchet–Schwartz steps** (README §6.5): a closed
