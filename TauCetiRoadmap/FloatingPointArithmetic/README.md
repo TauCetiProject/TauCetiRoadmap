@@ -19,7 +19,8 @@ roadmap builds:
 - the calculus of accumulated rounding factors `γ_n = nu/(1 - nu)` for `nu < 1`;
 - summation in any order on a binary tree, with the backward bound `γ_{n-1}`, the a posteriori
   bound, and Rump's bound `(n - 1)u` for rounding to nearest; Horner's rule; Kahan's compensated
-  summation (`2u + O(nu²)`), cascaded summation and Priest's doubly compensated summation.
+  summation (`2u + O(nu²)`), cascaded summation and, in radix 2, Priest's doubly compensated
+  summation.
 
 The roadmap is the foundation of floating-point analysis in Tau Ceti. It consumes only Mathlib's
 order theory, integer powers and integer logarithm. Its two-level model, a real-valued format for
@@ -36,9 +37,10 @@ The nearest roadmaps analyse algorithms in exact arithmetic and leave rounding o
 [IterativeMethodsForLinearSystems](../IterativeMethodsForLinearSystems/README.md),
 [EigenvalueIterations](../EigenvalueIterations/README.md) and
 [OneStepMethodsForODEs](../OneStepMethodsForODEs/README.md), whose bounds for perturbed steps
-accept the rounding errors bounded here. The roadmap ConditioningAndPerturbation supplies the
-perturbation theory of linear systems that backward error bounds are
-combined with; nothing passes between it and this roadmap directly.
+accept the rounding errors bounded here.
+[ConditioningAndPerturbation](../ConditioningAndPerturbation/README.md) owns the perturbation
+theory of linear systems that backward error bounds are combined with; nothing passes between it
+and this roadmap directly.
 
 Suggested home: `TauCeti/Numerics/FloatingPoint/`.
 
@@ -449,9 +451,10 @@ the fused multiply-add, p. 168].
 
 ### 6.3 Compensated summation
 
-Sources: [H, Algorithm 4.2 and (4.8), p. 93; p. 94]; [M, Algorithm 5.6, p. 179; (5.14),
-Algorithm 5.8 and Priest's example, p. 180; Theorem 5.6, p. 181; Algorithm 5.11 and
-Theorem 5.7, p. 182]; [R, Algorithm 3.5, p. 305; Theorem 3.6, p. 306].
+Sources: [H, Algorithm 4.2 and (4.8), p. 93; p. 94; Algorithm 4.3, pp. 96–97]; [M, Algorithm 5.6,
+p. 179; (5.14), Algorithm 5.8 and Priest's example, p. 180; Algorithm 5.9 and Theorem 5.6,
+p. 181; Algorithm 5.11 and Theorem 5.7, p. 182]; [R, Algorithm 3.5, p. 305; Theorem 3.6,
+p. 306].
 
 - **The algorithms** (`kahanStep`, `kahanStepArgs`, `kahanSum`, `cascadedStep`,
   `cascadedStepArgs`, `cascadedSum`, `priestStep`, `priestStepArgs`, `priestSum`). Kahan's
@@ -471,9 +474,12 @@ Theorem 5.7, p. 182]; [R, Algorithm 3.5, p. 305; Theorem 3.6, p. 306].
 - **Cascaded summation** (`abs_cascadedSum_sub_sum_le`). With correct rounding to nearest, terms
   in `numbers`, `n u < 1` and no overflow, even with underflow,
   `|σ - S| ≤ u |S| + γ_{n-1}² ∑ |xᵢ|` [M, Theorem 5.7, p. 182, after Ogita, Rump and Oishi].
-- **Priest's doubly compensated summation** (`abs_priestSum_sub_sum_le`). With correct rounding
-  to nearest, terms in `numbers` sorted by decreasing magnitude, `n ≤ β ^ (p - 3)` and no
-  overflow, `|sₙ - S| ≤ 2u |S|` [M, Theorem 5.6, p. 181].
+- **Priest's doubly compensated summation** (`abs_priestSum_sub_sum_le`). In radix 2, with
+  correct rounding to nearest, terms in `numbers` sorted by decreasing magnitude,
+  `n ≤ 2 ^ (p - 3)` and no overflow, `|sₙ - S| ≤ 2u |S|` [M, Theorem 5.6, p. 181; H, p. 97].
+  Both sources state the bound in radix `β` for arithmetic with further properties that they do
+  not list; with correct rounding it fails in every radix `β ≥ 4`, where the Fast2Sum steps of
+  the algorithm [M, Algorithm 5.9, p. 181] lose part of the error (negative control below).
 
 Route for underflow, common to the three theorems: Knuth's and Priest's analyses take no account
 of underflow, and Ogita, Rump and Oishi state theirs for binary arithmetic, which
@@ -481,13 +487,14 @@ of underflow, and Ogita, Rump and Oishi state theirs for binary arithmetic, whic
 adds and subtracts two numbers at a time. Such a result below `β ^ emin` is a number (Hauser's
 lemma), so it is not rounded at all, and on the normal range the rounding agrees with that of the
 same precision with an unbounded exponent range. The computation is therefore the one in that
-unbounded range, to which the analyses apply, as for 2Sum in 4.2; the 2Sum steps of cascaded
-summation are exact by `twoSum_add`.
+unbounded range, to which the analyses apply (Priest's in radix 2), as for 2Sum in 4.2; the 2Sum
+steps of cascaded summation are exact by `twoSum_add`.
 
 Tie rule: [M] states (5.14) and Theorems 5.6–5.7 for its round-to-nearest functions, which break
 ties to even or away from zero [M, p. 23], and Priest proves his theorem for faithful arithmetic
 with further properties [M, p. 181, footnote 9]. The three statements here take any tie rule, as
-2Sum does; the Checks test Kahan's and Priest's algorithms under six tie rules.
+2Sum does, Priest's in radix 2 only; the Checks test Kahan's algorithm under six tie rules in
+four radices and Priest's in radix 2.
 
 **Checks.**
 
@@ -495,7 +502,7 @@ with further properties [M, p. 181, footnote 9]. The three statements here take 
   `(β, p) = (2, 6), (3, 4), (10, 3), (16, 3)`: the error never exceeds `2u ∑ |xᵢ|` (largest
   ratios to `u ∑ |xᵢ|`: `1.27`, `1.38`, `1.09`, `0.96`). With the tie rules even, away, toward
   zero, down, up and an arbitrary one, in `(2, 6)`, `(3, 5)`, `(4, 4)` and `(10, 4)`, the
-  largest ratio to `u ∑ |xᵢ|` is `1.65`, and Priest's error stays below `0.51 · 2u |S|`.
+  largest ratio to `u ∑ |xᵢ|` is `1.65`; in `(2, 6)` Priest's error stays below `0.51 · 2u |S|`.
 - Negative control (correct rounding is needed for the constant `2`): under the standard model
   alone, with `x = (1, 1)` and the eight rounding factors `1 + u`, `1 - u`, `1 - u`, `1 + u`,
   `1 + u`, `1 + u`, `1 - u`, `1 - u` in order, Kahan's recursion returns `2 + 5u + O(u²)`, so
@@ -505,9 +512,17 @@ with further properties [M, p. 181, footnote 9]. The three statements here take 
 - Priest's example [M, p. 180]: in binary with `p` bits, the terms `2 ^ (p + 1)`,
   `2 ^ (p + 1) - 2` and four times `-(2 ^ p - 1)` have sum `2`; Kahan's algorithm returns `3`, and
   Priest's algorithm on the sorted terms returns `2` (computed for `p = 6, 10, 24`).
-- Cascaded summation and Priest's algorithm with underflow in range, for `(β, p)` equal to
-  `(2, 6)`, `(10, 4)` and `(3, 5)`, 5000 random sums with cancellation: largest ratios `0.969`,
-  `0.966`, `0.951` to the cascaded bound and `0.496`, `0.491`, `0.492` to `2u |S|`.
+- Cascaded summation with underflow in range, for `(β, p)` equal to `(2, 6)`, `(10, 4)` and
+  `(3, 5)`, 5000 random sums with cancellation: largest ratios `0.969`, `0.966`, `0.951` to the
+  cascaded bound; Priest's algorithm on the same sums in `(2, 6)`: largest ratio `0.496` to
+  `2u |S|`.
+- Negative control (Priest's bound needs a radix restriction), under every tie rule: in decimal
+  with `p = 4` (`u = 1/2000`, `n = 4 ≤ 10 ^ (p - 3)`), the sorted terms `9998`, `9998`, `-9939`,
+  `-8417` have `S = 1640`. The first step gives `t = RN(19996) = 20000` and recovers the error
+  `9998 - RN(10002) = -2` instead of `-4`, and no later step restores it: the algorithm returns
+  `1642`, with error `2 > 2u |S| = 1.64`; no rounded result is a tie. In radix 4 with `p = 4`
+  and ties to even, `-255`, `-255`, `255`, `196` give `-60` for `S = -59`, error
+  `1 > 2u |S| = 59/64`.
 
 ## Downstream consumers
 
@@ -547,8 +562,9 @@ Not owned (consumed or out of scope):
   of matrix algorithms, which builds on this roadmap.
 - Interval arithmetic, outward-rounded interval operations and enclosure theorems belong to
   interval arithmetic and verified enclosures, which builds on this roadmap.
-- Condition numbers and perturbation theory of linear systems belong to ConditioningAndPerturbation,
-  which excludes rounding.
+- Condition numbers and perturbation theory of linear systems belong to
+  [ConditioningAndPerturbation](../ConditioningAndPerturbation/README.md), which excludes
+  rounding.
 
 Boundary in one sentence: everything about a single format, its rounding functions and
 algorithms on scalars and lists of scalars is here; anything indexed by matrices is not.
@@ -585,6 +601,8 @@ under this roadmap.
   [M, p. 28], the bound `(n - 1)u/(1 + (n - 1)u)` for summation and `2nu` for Horner's rule
   [M, p. 173], bounds of Rump's type for directed roundings [M, p. 171], compensated Horner
   evaluation and K-fold summation.
+- **Priest's bound in radix 3**, where Fast2Sum is still exact but neither source gives a proof
+  that covers it.
 - **Probabilistic rounding error analysis and stochastic rounding.**
 
 ## Prior formalization

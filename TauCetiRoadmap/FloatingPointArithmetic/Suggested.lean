@@ -663,9 +663,10 @@ theorem abs_cascadedSum_sub_sum_le (F : FloatingPointFormat) {rnd : ℝ → ℝ}
         roundingGamma (F.unitRoundoff .nearest) xs.length ^ 2 * (|x₀| + (xs.map abs).sum) := by
   sorry
 
-/-- **Priest's doubly compensated summation** (§6.3): for terms sorted by decreasing magnitude,
-`n ≤ β ^ (p - 3)`, rounding to nearest and no overflow, `|sₙ - S| ≤ 2u |S|`. -/
-theorem abs_priestSum_sub_sum_le (F : FloatingPointFormat) {rnd : ℝ → ℝ}
+/-- **Priest's doubly compensated summation** (§6.3): in radix 2, for terms sorted by decreasing
+magnitude, `n ≤ 2 ^ (p - 3)`, rounding to nearest and no overflow, `|sₙ - S| ≤ 2u |S|`. The bound
+fails in every radix `β ≥ 4` (README, §6.3, negative control). -/
+theorem abs_priestSum_sub_sum_le (F : FloatingPointFormat) (hβ : F.radix = 2) {rnd : ℝ → ℝ}
     (h : F.IsRoundToNearest rnd) {x₀ : ℝ} {xs : List ℝ} (hx₀ : x₀ ∈ F.numbers)
     (hxs : ∀ x ∈ xs, x ∈ F.numbers) (hsorted : (x₀ :: xs).Pairwise (fun a b ↦ |b| ≤ |a|))
     (hn : ((xs.length + 1 : ℕ) : ℝ) ≤ (F.radix : ℝ) ^ ((F.precision : ℤ) - 3))
