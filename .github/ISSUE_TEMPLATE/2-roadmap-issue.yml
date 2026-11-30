@@ -609,6 +609,7 @@ body:
         - RationalHomotopyModels
         - ReLUNetworkExpressivity
         - RealAnalyticGeometry
+        - RealFunctionsDerivativesAndVariation
         - RealSemisimpleLieGroups
         - ReductiveGroups
         - ReductiveGroupsPartII
