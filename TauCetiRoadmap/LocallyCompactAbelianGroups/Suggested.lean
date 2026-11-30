@@ -295,20 +295,28 @@ theorem exists_prodEquiv (G H : Type*) [CommGroup G] [TopologicalSpace G] [IsTop
   sorry
 
 /-- A directed union of open subgroups has as dual the projective limit of the duals: the
-restriction map is a closed embedding (README §1.7). -/
+restriction map is a closed embedding whose range is the set of families compatible under
+restriction (README §1.7). -/
 theorem isClosedEmbedding_restrict_of_directed {ι : Type*} (H : ι → Subgroup G)
     (hopen : ∀ i, IsOpen (H i : Set G)) (hdir : Directed (· ≤ ·) H) (hsup : ⨆ i, H i = ⊤) :
     IsClosedEmbedding
-      (fun (χ : PontryaginDual G) (i : ι) => PontryaginDual.map (inclusion (H i)) χ) := by
+        (fun (χ : PontryaginDual G) (i : ι) => PontryaginDual.map (inclusion (H i)) χ) ∧
+      Set.range
+          (fun (χ : PontryaginDual G) (i : ι) => PontryaginDual.map (inclusion (H i)) χ) =
+        {ψ | ∀ i j (hij : H i ≤ H j) (x : H i), ψ j ⟨(x : G), hij x.2⟩ = ψ i x} := by
   sorry
 
 /-- A Hausdorff topological group, not necessarily commutative or locally compact, is the
 projective limit of its quotients by a directed family of compact normal subgroups with trivial
-intersection (README §1.7). -/
+intersection: the canonical map into the product is a closed embedding whose range is the set of
+compatible families (README §1.7). -/
 theorem isClosedEmbedding_pi_mk_of_directed {Γ : Type*} [Group Γ] [TopologicalSpace Γ]
     [IsTopologicalGroup Γ] [T2Space Γ] {ι : Type*} (K : ι → Subgroup Γ) [∀ i, (K i).Normal]
     (hK : ∀ i, IsCompact (K i : Set Γ)) (hdir : Directed (· ≥ ·) K) (hinf : ⨅ i, K i = ⊥) :
-    IsClosedEmbedding (fun (x : Γ) (i : ι) => (x : Γ ⧸ K i)) := by
+    IsClosedEmbedding (fun (x : Γ) (i : ι) => (x : Γ ⧸ K i)) ∧
+      Set.range (fun (x : Γ) (i : ι) => (x : Γ ⧸ K i)) =
+        {y | ∀ i j (hji : K j ≤ K i),
+          QuotientGroup.map (K j) (K i) (MonoidHom.id Γ) hji (y j) = y i} := by
   sorry
 
 /-- An LCA group is metrizable exactly when its dual is σ-compact (README §1.8). -/
@@ -514,12 +522,6 @@ theorem connectedSpace_iff_isMulTorsionFree_dual [CompactSpace G] [T2Space G] :
 (README §3.1). -/
 theorem totallyDisconnectedSpace_iff_torsion_dual [CompactSpace G] [T2Space G] :
     TotallyDisconnectedSpace G ↔ CommGroup.torsion (PontryaginDual G) = ⊤ := by
-  sorry
-
-/-- The annihilator of the `n`-th powers is the `n`-torsion of the dual (README §3.2). -/
-theorem annihilator_range_pow (n : ℕ) :
-    (annihilator (Set.range fun x : G => x ^ n) : Set (PontryaginDual G)) =
-      {χ | χ ^ n = 1} := by
   sorry
 
 /-- The annihilator of the `n`-torsion is the closure of the `n`-th powers of the dual
