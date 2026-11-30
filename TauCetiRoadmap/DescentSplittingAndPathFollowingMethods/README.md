@@ -23,7 +23,7 @@ continuous optimization that go beyond plain gradient steps and local Newton the
 It consumes the BFGS update and the Dennis–Moré characterization of
 NewtonAndQuasiNewtonMethods, the proximal map and accelerated rates of FirstOrderOptimization,
 the monotonicity notions of ConvexAnalysisAndDuality and the self-concordance theory and damped
-Newton method of InteriorPointMethods; NonlinearProgrammingOptimality supplies the optimality
+Newton method of InteriorPointMethods; NonlinearProgrammingOptimality owns the optimality
 conditions that the methods target. Its results are used by numerical methods for optimal
 control, inverse problems and imaging, statistical estimation and machine learning, and by the
 analysis of interior-point solvers. The material is a synthesis of Nocedal–Wright, Nesterov,
@@ -775,7 +775,7 @@ The locators refer to these editions; page numbers are printed page numbers.
 - N. Boumal, *An Introduction to Optimization on Smooth Manifolds*, Cambridge University Press,
   2023.
 - A. Chambolle and T. Pock, An introduction to continuous optimization for imaging, *Acta
-  Numerica* 25 (2016), 161–319.
+  Numerica* 25 (2016), 161–319; display numbers and pages are those of the journal version.
 - Yu. Nesterov, *Lectures on Convex Optimization*, 2nd ed., Springer Optimization and Its
   Applications 137, Springer, 2018.
 - J. Nocedal and S. J. Wright, *Numerical Optimization*, 2nd ed., Springer, 2006.
