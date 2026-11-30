@@ -45,9 +45,10 @@ definitions and theorems. Layers 1 and 2 are elementary probability and use no s
 calculus; §2.4 uses Layer 2's §2.3 and no SDE. Layer 3 uses the Itô integral and the Itô formula
 of StochasticCalculus (§§3.2, 5.1). Layer 4 uses Layer 3 (§4.1 is the Milstein truncation of
 §3.3, and §4.3 uses the Itô integral of StochasticCalculus §3.2 and the independence of the two
-Brownian motions). Layer 5 uses only independent Gaussian increments. The results of §2.4 apply
-to the Milstein and Euler–Maruyama schemes through their strong orders (§4.2 and
-StochasticCalculus §9.6), but no target states that combination.
+Brownian motions). Layer 5 uses independent Gaussian increments and, for the exact solution in
+§5.1, StochasticCalculus §9.4. The results of §2.4 apply to the Milstein and Euler–Maruyama
+schemes through their strong orders (§4.2 and StochasticCalculus §9.6), but no target states
+that combination.
 
 ## Conventions
 
@@ -224,9 +225,12 @@ Sources: [G, Theorem 2.1, pp. 264–265].
 
 **Checks.**
 
-- For (α, β, γ) = (1, 2, 1), (½, 1, 1) and (1, 1, 2), the allocation of [G, proof of Theorem 2.1]
-  with c₁ = c₂ = c₃ = 1, computed for ε = 10⁻², 10⁻³, 10⁻⁴, 10⁻⁵, keeps the mean square error
-  below ε², and the ratio of the cost to the regime rate stays between 19 and 61.
+- For (α, β, γ) = (1, 2, 1), (½, 1, 1) and (1, 1, 2), with c₁ = c₂ = c₃ = 1, V l = 2^(−βl),
+  C l = 2^(γl), L the least level with 2^(−2αL) ≤ ε²/2 and
+  N l = ⌈2 ε⁻² √(V l / C l) Σₖ √(V k C k)⌉ (the allocation that [G, p. 265] sketches: the
+  optimum of §2.2 rounded up, squared bias and variance each at most ε²/2), computed for
+  ε = 10⁻², 10⁻³, 10⁻⁴, 10⁻⁵: the mean square error stays below ε², and the ratio of the cost
+  to the regime rate stays between 19 and 61.
 - Negative control: for bias l = 2^(−l/4), V l = 2^(−l) and C l = 2^l (α = ¼ < ½ min(β, γ),
   β = γ = 1) every admissible L has 2^(−L/2) < ε², so the level-L cost alone is at least
   2^L > ε⁻⁴, and ε⁻⁴/(ε⁻² (log ε)²) is unbounded as ε → 0; hence the hypothesis
@@ -350,8 +354,9 @@ Sources: [KP, Theorem 5.5.1, pp. 181–182].
 - For a = 0, b = 1 (X = W) and f(t, x) = x², the set {v, (0), (1)} has remainder integrals that
   vanish except I₍₁,₁₎[2] = W² − t, and the expansion reads W² = t + 0 + (W² − t).
 - Negative control: {v, (1,1)} is not hierarchical (the tail (1) is missing), and for it the
-  remainder-set formula would not produce the terms (0) and (1) that carry the drift and the
-  diffusion.
+  remainder-set formula fails: its remainder set {(0), (1), (0,1,1), (1,1,1)} already carries
+  the whole increment f(t, X t) − f(0, X 0) in (0) and (1), so the (1,1) term is counted twice;
+  for X = W and f(t, x) = x² the right side is 2W² − t.
 
 ## Layer 4: the Milstein scheme
 
