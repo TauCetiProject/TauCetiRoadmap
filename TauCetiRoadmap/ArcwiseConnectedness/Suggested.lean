@@ -6,7 +6,8 @@ public import Mathlib
 # Arcwise connectedness: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-headline theorems against the pinned Mathlib, each with `sorry`; it introduces no definitions.
+headline theorems against the pinned Mathlib, each with `sorry`; it introduces no definitions
+other than an abbreviation for the hypothesis of Layer 3.
 The README's remaining targets, API lists, routes and Checks are not restated, and the forms
 below are suggestions, not an exhaustive checklist.
 

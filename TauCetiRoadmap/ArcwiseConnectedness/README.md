@@ -151,17 +151,20 @@ Chapter 2, for the arc as an ordered continuum):
   `α ≃o ℝ`. The form for a `ConditionallyCompleteLinearOrder` is `nonempty_orderIso_real`.
 - *Topological forms.* If moreover `α` carries its order topology, the order isomorphisms are
   homeomorphisms (`OrderIso.toHomeomorph`): `nonempty_homeomorph_unitInterval`,
-  `nonempty_homeomorph_real`. In these, when `α` is densely ordered the set `D` may be replaced
-  by the hypothesis `TopologicalSpace.SeparableSpace α`, since a countable dense set of a
-  densely ordered space with the order topology is order-dense (`Dense.exists_between`).
+  `nonempty_homeomorph_real`. Under the additional hypothesis `[DenselyOrdered α]` the set `D`
+  may be replaced by the hypothesis `TopologicalSpace.SeparableSpace α`
+  (`nonempty_homeomorph_unitInterval_of_separableSpace`,
+  `nonempty_homeomorph_real_of_separableSpace`), since a countable dense set of a densely
+  ordered space with the order topology is order-dense (`Dense.exists_between`).
 - *The arc among ordered spaces* (`nonempty_homeomorph_unitInterval_of_compactSpace`). A
   nontrivial linear order with its order topology that is compact, connected and separable is
   homeomorphic to `unitInterval`. Route: every set has a least upper bound, because a nonempty
   set has the same upper bounds as its closure, which is compact
   (`IsCompact.exists_isLUB`), and the empty set has the least element of the compact space as
   its least upper bound. The order is dense, because for `a < b` with nothing between them
-  `Set.Iic a = Set.Iio b` would be open, closed, nonempty and proper. Then the previous bullet
-  applies.
+  `Set.Iic a = Set.Iio b` would be open, closed, nonempty and proper. Then apply the order
+  form `nonempty_orderIso_Icc_of_isLUB` to a countable dense set, which is order-dense, and
+  `OrderIso.toHomeomorph`.
 
 Route for the interval. Give `α` the structure of 1.1. Let `D' = D \ {⊥, ⊤}`; it is countable
 and still order-dense in `α`, and as a linear order it is nonempty, densely ordered and has no
@@ -342,7 +345,8 @@ spaces by another route):
   between distinct points of a Hausdorff space.
 - *Spaces with closed path images* (`exists_injective_path_range_subset_of_isClosed_range`). The
   same conclusion in a space in which the range of every path is closed. In such a space an
-  injective path is a closed embedding (Brazas, Lemma 6: a closed subset of `unitInterval` is a
+  injective path is a closed embedding (`Path.isClosedEmbedding_of_isClosed_range`; Brazas,
+  Lemma 6: a closed subset of `unitInterval` is a
   countable intersection of finite unions of closed intervals, the image of each such interval
   is the range of a path, and an injective map commutes with intersections).
 
@@ -375,8 +379,9 @@ gives a collapsing map `q`. Define `f̃ : unitInterval → X` to be `γ` on `A` 
   with the folding map to `ℝ` would vanish only at the two ends, hence have constant sign in
   between and take some value twice, at two points where the folding map is injective.
 - The one-point compactification of `ℚ` is not Hausdorff, but the image in it of every compact
-  Hausdorff space is closed (Brazas, Example 4); so is the range of every path in a space
-  obtained from it by attaching arcs, where the third bullet applies and the second does not.
+  Hausdorff space is closed; so there are spaces to which the third bullet applies and the
+  second does not. (Brazas, Example 4, where a path connected example is obtained by attaching
+  arcs; that further assertion is cited from there.)
 
 *Needs:* 2.1, 3.1; Mathlib `Topology.IsQuotientMap.continuous_iff`. (Proved here, after
 Brazas.)
@@ -429,8 +434,9 @@ live beside them. No separation hypothesis is assumed unless stated. Prove:
 - The figure eight is not an arc: every point of it other than the double point can be removed
   without disconnecting it, whereas an arc has exactly two points with that property, its ends.
 - In `Path.injective_trans` the hypothesis on the intersection is needed: `γ.trans γ.symm` is a
-  loop. In the statement on chains the hypothesis on non-consecutive paths is needed: three
-  sides of a triangle followed by the first side again.
+  loop. In the statement on chains the hypothesis on non-consecutive paths is needed: the
+  three sides of a triangle, of which the first and third share a vertex, concatenate to a
+  loop.
 - In the first-hitting statement `x ∉ K` is needed for the injective piece: if `x ∈ K` then
   `t = 0` and `γ.subpath 0 0` is constant.
 - The embedding statement needs a separation hypothesis: for the set `unitInterval` with the
@@ -504,9 +510,7 @@ injective paths, no roadmap in this repository defines an arc predicate, and the
 
 Generality. Layer 3 is stated under the hypothesis it uses, loop deletion, and proved for
 Hausdorff spaces and for spaces with closed path images, which include the weakly Hausdorff
-spaces of homotopy theory. Layer 4.2 is stated for Hausdorff spaces only; its first three
-statements hold verbatim for spaces with closed path images by 3.2, and are not restated for
-them.
+spaces of homotopy theory. Layer 4.2 is stated for Hausdorff spaces only.
 
 Not in this roadmap: the Hahn–Mazurkiewicz theorem and Peano continua (a compact connected
 locally connected metric space is a continuous image of the interval, and is arcwise connected
