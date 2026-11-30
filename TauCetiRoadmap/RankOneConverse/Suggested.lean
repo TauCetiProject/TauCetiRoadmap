@@ -52,7 +52,7 @@ open HeckeRing.GL2 TauCeti.Multiquadratic
 the nebentypus is not assumed in advance. The primitive newform attached to `f ⊗ χ_D` satisfies
 it; when `f` has trivial nebentypus, so does `g`. -/
 def IsPrimitiveQuadraticTwist {N M : ℕ} [NeZero N] [NeZero M] {k : ℤ}
-    (f : Newform N k) (g : Newform M k) (D : ℤ) (hD : IsFundamentalDiscriminant D) : Prop :=
+    (f : Newform N k) (g : Newform M k) (D : ℤ) (hD : Int.IsFundamentalDiscr D) : Prop :=
   ∀ q : ℕ, q.Prime → ¬ q ∣ N * M * D.natAbs →
     (UpperHalfPlane.qExpansion 1 g.toCuspForm).coeff q =
       ((fundamentalDiscriminantChar D hD (q : ZMod D.natAbs) : ℤ) : ℂ) *
@@ -70,7 +70,7 @@ theorem infinite_twist_analyticRank_eq_zero {N : ℕ} [NeZero N] {k : ℤ}
     (f : Newform N k) (hχ : f.χ = 1) (hk : 0 < k) (ε : ℤ)
     (hε : Complex.I ^ k * f.frickeSign hχ = ε) (S₀ : Finset ℕ)
     (hS₀ : ∀ q ∈ S₀, q.Prime) (hN : ∀ q : ℕ, q.Prime → q ∣ N → q ∈ S₀) :
-    {D : ℤ | ∃ hD : IsFundamentalDiscriminant D, 0 < ε * D ∧
+    {D : ℤ | ∃ hD : Int.IsFundamentalDiscr D, 0 < ε * D ∧
       (∀ q ∈ S₀, fundamentalDiscriminantChar D hD (q : ZMod D.natAbs) = 1) ∧
       ∃ (M : ℕ) (_ : NeZero M) (g : Newform M k),
         IsPrimitiveQuadraticTwist f g D hD ∧ g.analyticRank hk = 0}.Infinite := by
@@ -85,7 +85,7 @@ theorem infinite_twist_analyticRank_eq_one {N : ℕ} [NeZero N] {k : ℤ}
     (f : Newform N k) (hχ : f.χ = 1) (hk : 0 < k) (ε : ℤ)
     (hε : Complex.I ^ k * f.frickeSign hχ = ε) (S₀ : Finset ℕ)
     (hS₀ : ∀ q ∈ S₀, q.Prime) (hN : ∀ q : ℕ, q.Prime → q ∣ N → q ∈ S₀) :
-    {D : ℤ | ∃ hD : IsFundamentalDiscriminant D, ε * D < 0 ∧
+    {D : ℤ | ∃ hD : Int.IsFundamentalDiscr D, ε * D < 0 ∧
       (∀ q ∈ S₀, fundamentalDiscriminantChar D hD (q : ZMod D.natAbs) = 1) ∧
       ∃ (M : ℕ) (_ : NeZero M) (g : Newform M k),
         IsPrimitiveQuadraticTwist f g D hD ∧ g.analyticRank hk = 1}.Infinite := by
