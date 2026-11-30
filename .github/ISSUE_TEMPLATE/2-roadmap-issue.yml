@@ -265,6 +265,7 @@ body:
         - FiniteGroupExtensionSplitting
         - FiniteGroupInvariants
         - FiniteSamplingDiscrepancy
+        - FiniteTwoTransitiveGroups
         - FinitenessAndDualityOfGroups
         - FirstOrderOptimization
         - FlagVarieties
