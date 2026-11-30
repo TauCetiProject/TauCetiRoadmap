@@ -83,9 +83,11 @@ must agree.
 **Outside this roadmap.** Algebraic spaces, stacks and their quasi-coherent modules
 (SchemeAndStackFoundations Layer 1); formal schemes and formal moduli; derived and spectral
 functors of points; representability theorems of Artin type; representability of Hilbert and
-Quot functors (SchemeAndStackFoundations §4.14). The generic theory of open subfunctors and
-schemes over a site with a class of basic open immersions (Toën–Vaquié) is owned by
-SemiringSchemes §4.1; this roadmap states the commutative-ring case only.
+Quot functors (SchemeAndStackFoundations §4.14). Derived quasi-coherent complexes on
+space-valued or animated prestacks are QuasicoherentSheavesOnPrestacks (Scope and ownership);
+the ordinary module families of Layer 6 are distinct from them. The generic theory of open
+subfunctors and schemes over a site with a class of basic open immersions (Toën–Vaquié) is
+owned by SemiringSchemes §4.1; this roadmap states the commutative-ring case only.
 
 ## Conventions
 
@@ -135,31 +137,70 @@ Presheaf notation is on the affine site `Aff_R := (CommAlgCat R)ᵒᵖ`: a
 Mathlib object for comparison theorems (for example `AlgebraicGeometry.IsOpenImmersion.…`).
 Files go under `TauCeti/AlgebraicGeometry/FunctorOfPoints/`.
 
-## Supplier interfaces and ownership
+## Exact supplier contracts
 
-The existing interfaces used by the Lean prototype are Mathlib's `algSpec`, `yoneda`,
-`GrothendieckTopology`, `Sheaf`, `Subfunctor`, `Functor.IsRepresentable`, scheme open
-immersions and affine-space points, together with Tau Ceti's
-`algSpecHomEquivAlgHom` (`AlgebraicGeometry/Scheme/SpecOver.lean`) for affine points and
-`TauCeti.CommAlgCat.fppfTopology` and `pointsSheaf`
-(`TauCeti/Algebra/Category/CommAlgCat/Fppf.lean`). The latter is a sheaf valued in
-`Type (u + 1)`; its underlying presheaf is the restriction of the Yoneda presheaf of a
-scheme, followed by `uliftFunctor`.
+### From Mathlib
 
-For the later comparisons consume Tau Ceti's quasi-coherent sheaves and their affine
-identification (`AlgebraicGeometry/Modules/Quasicoherent/{Basic,Affine}.lean`), module
-gluing, Grassmannian points, relative spectra, and sheaves of differentials. The formal
-smoothness and formal étaleness of scheme morphisms are supplied by
-[SchemeAndStackFoundations §4.1](../SchemeAndStackFoundations/README.md);
-use its predicates and comparison theorems wherever these are not already in Tau Ceti.
-They are not prerequisites to the affine-site foundation.
+- `algSpec`, `yoneda`, `GrothendieckTopology`, `Functor.inducedTopology`, `Sheaf`,
+  `Subfunctor`, `Functor.IsRepresentable`, `Functor.relativelyRepresentable` and
+  `MorphismProperty.presheaf`: the affine site, its induced topologies, subfunctors and
+  representability (Layers 0–2).
+- `Scheme.zariskiTopology`, `Scheme.fppfTopology`, `Scheme.fpqcTopology`,
+  `Functor.sheafPushforwardContinuous` and `Scheme.affineOpens`: the topologies on schemes and
+  restriction to affine test objects (Layer 0).
+- `IsOpenImmersion`, `IsOpenImmersion.presheaf`, `IsClosedImmersion`, `Scheme.IdealSheafData`
+  and `Scheme.LocalRepresentability.isRepresentable`: the immersion dictionary and the front
+  door (Layers 1–2).
+- `AffineSpace.homOverEquiv` and `specULiftZIsTerminal`: affine-space points and the absolute
+  base (§§0.2, 2.4, 5.1).
+- `DualNumber`, `TrivSqZeroExt`, `Derivation`, `KaehlerDifferential`, `Algebra.FormallySmooth`,
+  `Algebra.FormallyUnramified`, `Algebra.FormallyEtale` and the scheme-level
+  `FormallyUnramified`: Layer 3.
+- `ValuativeCriterion`, `ValuativeCommSq`, `universallyClosed_eq_universallySpecializing` and
+  `Scheme.Hom.isLocallyConstructible_image`: Layer 4.
+- `Module.Grassmannian.functor`, `Proj` and `MvPolynomial`: Layer 5.
+- `ModuleCat.extendScalars`, `CommRingCat.moduleCatExtendScalarsPseudofunctor`,
+  `comonadicExtendScalars`, `DescentDataAsCoalgebra.coalgebraEquivalence`,
+  `Pseudofunctor.IsStack`, `SheafOfModules.IsLocallyFree` and `tildeEquiv`: Layer 6.
 
-The ordinary module families of Layer 6 are distinct from derived quasi-coherent complexes
-on space-valued or animated prestacks. The latter are covered by
-[the QuasicoherentSheavesOnPrestacks proposal](https://github.com/TauCetiProject/TauCetiRoadmap/pull/2450),
-which is a scope reference, not a dependency of this roadmap. Scheme-level fpqc descent
-has the single owner SchemeAndStackFoundations §1.1; §6.4 transports that result rather
-than requesting a second independent proof.
+### From Tau Ceti
+
+- `TauCeti.CommAlgCat.fppfTopology`, `pointsSheaf` and `pointsSheaf_obj`
+  (`TauCeti/Algebra/Category/CommAlgCat/Fppf.lean`): the fppf affine site and the points sheaf
+  of a scheme, valued in `Type (u + 1)`; its underlying presheaf is the restriction of the
+  Yoneda presheaf of the scheme followed by `uliftFunctor` (§§0.1–0.2).
+- `algSpecHomEquivAlgHom` (`AlgebraicGeometry/Scheme/SpecOver.lean`) and
+  `HopfAlgebra.pointsPresheaf`: affine and Hopf-algebra points (§0.2).
+- `Module.Grassmannian.scheme`, `Module.Grassmannian.isProper_toSpec` and
+  `exists_map_eq_of_isLocalized_span`: the Grassmannian scheme, its properness and the gluing of
+  Grassmannian points (§§5.2–5.3).
+- `TauCeti.Algebra.WeilRestriction` and `Scheme.IdealSheafData.weilRestriction`: affine and
+  closed Weil restriction (§5.4).
+- `QuasicoherentSheaf`, `Descent.qcohPseudofunctor` and the affine identification
+  (`AlgebraicGeometry/Modules/Quasicoherent/{Basic,Affine}.lean`), module gluing
+  (`Modules/Gluing.lean`), `LineBundleClass`, relative spectra (`AlgebraicGeometry/RelativeSpec/`,
+  including `SymmetricAlgebra/`), sheaves of differentials (`Modules/Differentials/`), first-order
+  thickenings (`Morphisms/Thickening.lean`), `ValuativeCommSq.hasLift_of_specMap_comp`,
+  `SchemePresheaf` and affine descent (`AlgebraicGeometry/Descent/Affine.lean`): the later
+  comparisons of Layers 2–6.
+
+### From TauCetiRoadmap.SchemeAndStackFoundations
+
+- §4.1: the formal smoothness and formal étaleness of scheme morphisms, with
+  `smooth_iff_formallySmooth` and `etale_iff_formallyEtale` (§3.2). They are not prerequisites
+  to Layers 0–2.
+- §1.1: `qcoh_fpqc_descent`, the single proof of scheme-level fpqc descent of quasi-coherent
+  modules; §6.4 transports it rather than giving a second independent proof.
+- §2.9: the big-site module construction and `bigSheaf_fullyFaithful` (§6.3).
+
+### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
+
+- §1.1: projective bundles in the quotient convention, `projectiveBundle`,
+  `rankOneGrassmannComparison` and `𝒪(1)` (§§5.3, 6.5).
+
+### From TauCetiRoadmap.AlgebraicVectorBundles
+
+- Layers L0A–L1B: locally free sheaves and rank (§6.5).
 
 ## How to read the build
 
@@ -189,7 +230,7 @@ noncomputable def TauCeti.CommAlgCat.fpqcTopology (R : Type u) [CommRing R] :
     (Scheme.fpqcTopology.over (Spec (CommRingCat.of R)))
 ```
 
-with `zariskiTopology_def`, `fpqcTopology_def`, `Subcanonical` instances, `isContinuous_algSpec`
+with the unfolding lemma of each definition, `Subcanonical` instances, `isContinuous_algSpec`
 and `isCoverDense_algSpec` for both (the cover-density proof is the one in `Fppf.lean`, which
 only uses Zariski covers). Prove the comparison
 `zariskiTopology R ≤ fppfTopology R ≤ fpqcTopology R`.
@@ -229,12 +270,13 @@ noncomputable def TauCeti.CommAlgCat.pointsFunctor :
 ```
 
 `(pointsFunctor X).obj (op (op A))` is `algSpec A ⟶ X`, the morphisms `Spec A ⟶ X` over `Spec R`.
-Prove: `pointsFunctor_obj_isSheaf` for `zariskiTopology`, `fppfTopology`, `fpqcTopology`
-(from subcanonicity of Mathlib's topologies and `isContinuous_algSpec`);
-`pointsFunctorUliftIso : pointsFunctor X ⋙ uliftFunctor ≅ (pointsSheaf X).obj`;
+Prove: each `pointsFunctor X` is a sheaf for `zariskiTopology`, `fppfTopology` and
+`fpqcTopology` (from subcanonicity of Mathlib's topologies and `isContinuous_algSpec`);
+`pointsFunctorUliftIso : pointsFunctor X ⋙ uliftFunctor ≅ (pointsSheaf X).obj`, which is
+`Iso.refl` by Tau Ceti's `pointsSheaf_obj`;
 `pointsFunctor_full`, `pointsFunctor_faithful` (a morphism of schemes over `Spec R` is
 determined by, and can be glued from, its restrictions to affine opens; Mathlib
-`Scheme.Cover`, `Scheme.Hom.ext` on covers); `pointsFunctor_preservesLimits` (limits in
+`Scheme.Cover`, `Scheme.Hom.ext` on covers); `pointsFunctor` preserves limits (limits in
 `Over (Spec R)` go to pointwise limits). For `X = algSpec B`, `pointsFunctor (algSpec B) ≅
 yoneda.obj (op B)` naturally in `B`, so `(pointsFunctor (algSpec B)).obj (op (op A)) ≃ (B →ₐ[R] A)`
 (`pointsFunctorAlgSpecIso`); its pointwise equivalence is Tau Ceti's existing
@@ -250,7 +292,8 @@ the carrier of Tau Ceti's convolution points (`pointsFunctorHopfIso`).
   `AffineSpace.homOverEquiv`).
 - The empty scheme has no points over any nonzero `A`, and one point over the zero algebra.
 - For `X = Spec R ⊔ Spec R`, `X(A)` is the set of idempotents of `A`, not a two-element set:
-  if `R` has no nontrivial idempotents, `X(R × R)` has four elements.
+  if `R ≠ 0` has no nontrivial idempotents, `X(R × R)` has four elements, while `X(0)` has
+  one.
 
 ### 0.3 Restriction to affines is an equivalence of sheaf categories **[medium]**
 
@@ -272,7 +315,8 @@ Yoneda sheaf of `X` is `pointsFunctor X` (`zariskiSheafEquiv_yoneda`).
 *Needs:* §§0.1–0.2; Mathlib `Functor.sheafPushforwardContinuous`, `Scheme.affineOpens`.
 
 **Checks.**
-- The equivalence sends the terminal sheaf to the terminal sheaf.
+- The image of the Yoneda sheaf of `𝔸¹_R` has `A`-points `A`, and that of the open subscheme
+  `𝔾_m ⊆ 𝔸¹_R` has `A`-points `Aˣ`.
 - For `X` non-quasi-compact (an infinite disjoint union of `Spec R`), the limit formula is an
   infinite product and agrees with `X ⟶ X'` computed in `Scheme`.
 
@@ -330,13 +374,21 @@ def TauCeti.FunctorOfPoints.IsOpenSubfunctor {F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ
 def TauCeti.FunctorOfPoints.IsClosedSubfunctor … -- same with `∀ a ∈ I, φ a = 0`
 ```
 
-(Demazure–Gabriel I.1.3.6, I.2.4.1; Jantzen I.1.7, I.1.12). Prove
-`isOpenSubfunctor_iff`: `G` is open iff its inclusion satisfies the presheaf form of
-`IsOpenImmersion` after every pullback along `yoneda.obj (op A) ⟶ F` (the pullback is
-`D(I)`); the same for closed and `IsClosedImmersion`. Prove stability under pullback, finite
-intersection and composition, that an open subfunctor of an open subfunctor is open, and that
-for a Zariski sheaf `F` the Zariski-sheaf union of open subfunctors is open.
-*Needs:* §1.1; Mathlib `MorphismProperty.presheaf`, `Functor.relativelyRepresentable`.
+(Demazure–Gabriel I.1.3.6, I.2.4.1; Jantzen I.1.7, I.1.12). The pullback of an open
+subfunctor along a point `yoneda.obj (op A) ⟶ F` is `D(I)`, which is not representable in
+general (§1.1), so on the affine site open subfunctors are not relatively representable. Prove
+the comparison with Mathlib's relative open immersions on `Scheme` instead: for a Zariski sheaf
+`F`, an open subfunctor `G` is a Zariski sheaf, and `G` is open iff the inclusion of the
+presheaves on `Scheme` attached to `G` and `F` (transport along `zariskiSheafEquiv.inverse` of
+§0.3, then pushforward along `Over.forget`, as in §2.2) satisfies Mathlib's
+`IsOpenImmersion.presheaf`. The closed case holds on the affine site itself: `G` is closed iff
+its inclusion is relatively representable (`Functor.relativelyRepresentable`) and every pullback
+along `yoneda.obj (op A) ⟶ F` is represented by a surjection `A ⟶ A ⧸ I` (as `V(I)` is, §1.1).
+Prove stability under pullback, finite intersection and composition, that an open subfunctor of
+an open subfunctor is open, and that for a Zariski sheaf `F` the Zariski-sheaf union of open
+subfunctors is open.
+*Needs:* §§0.3, 1.1; Mathlib `IsOpenImmersion.presheaf`, `MorphismProperty.presheaf`,
+`Functor.relativelyRepresentable`, `Over.forget`.
 
 **Checks.**
 - The subfunctor `A ↦ Aˣ` of `A ↦ A` is open (`I = (t)` at the universal point); the subfunctor
@@ -355,7 +407,8 @@ For `X : Over (Spec R)`:
   `I ↦ (x ↦ x factors through I.subschemeι)`.
 - `IsOpenImmersion.iff_pointsFunctor`: for `f : Y ⟶ X` over `Spec R`, `f` is an open immersion
   iff `pointsFunctor.map f` is componentwise injective with image an open subfunctor; the same for
-  `IsClosedImmersion` and closed subfunctors. In an isomorphism formulation, the composite
+  `IsClosedImmersion` and closed subfunctors (`IsClosedImmersion.iff_pointsFunctor`). In an
+  isomorphism formulation, the composite
   of the isomorphism with the subfunctor inclusion must equal `pointsFunctor.map f`;
   an abstract isomorphism of its source with a subfunctor is insufficient.
 - **Open covers.** A family `U : ι → X.left.Opens` covers `X` iff the corresponding open
@@ -398,6 +451,8 @@ abbrev TauCeti.FunctorOfPoints.LocallyRepresentable (R : Type u) [CommRing R] :=
   ObjectProperty.FullSubcategory fun F : Sheaf (CommAlgCat.zariskiTopology R) (Type u) =>
     IsLocallyRepresentable F.obj
 ```
+*Needs:* §§0.1, 1.2–1.3; Mathlib `Presheaf.IsSheaf`, `Functor.IsRepresentable`,
+`ObjectProperty.FullSubcategory`.
 
 ### 2.2 Schemes are locally representable functors **[medium]**
 
@@ -412,7 +467,8 @@ representing scheme. Proof: full faithfulness is §0.2. Essential surjectivity: 
 along `zariskiSheafEquiv.inverse` (§0.3) to a Zariski sheaf on `Over (Spec R)`, push forward
 along `Over.forget` to `Scheme`, check that the open representable subfunctors give
 morphisms satisfying `IsOpenImmersion.presheaf` (§1.2) that are jointly locally surjective
-(§1.3), and apply `Scheme.LocalRepresentability.isRepresentable`. Record
+(§1.3), and apply `Scheme.LocalRepresentability.isRepresentable`
+([Stacks Lemma 26.15.4, 01JJ](https://stacks.math.columbia.edu/tag/01JJ)). Record
 `schemeEquiv_functor_obj`, `schemeEquiv_inverse_obj_iso`, and the characterization
 `isLocallyRepresentable_iff : IsLocallyRepresentable F ↔ ∃ X, Nonempty (pointsFunctor X ≅ F)`.
 *Needs:* §§0.2–0.3, 1.2–1.3; Mathlib `LocalRepresentability.isRepresentable`.
@@ -426,9 +482,11 @@ functors are locally representable and correspond to open and closed subschemes;
 gluing (a Zariski sheaf with an open cover by locally representable subfunctors is locally
 representable); disjoint unions; base change along `R → R'` (`IsLocallyRepresentable.baseChange`,
 restriction along `CommAlgCat R' ⥤ CommAlgCat R`, compared with Mathlib's pullback along
-`Spec R' → Spec R`). Prove `isLocallyRepresentable_of_isRepresentable` for affine schemes
-and `IsLocallyRepresentable.affine_iff`: `F` is representable iff its representing scheme is
-affine.
+`Spec R' → Spec R`). Prove that every representable presheaf (the points functor of an affine
+scheme) is locally representable, and that a locally representable `F` is representable iff
+its representing scheme is affine.
+*Needs:* §§1.2–1.3, 2.2; Mathlib pullbacks in `Over (Spec R)`, `Scheme.Opens`, `IsAffine`,
+`Over.pullback` along `Spec R' → Spec R`.
 
 **Checks.**
 - The Zariski sheaf `A ↦ {idempotents of A}` is representable by `Spec R ⊔ Spec R`.
@@ -456,6 +514,7 @@ noncomputable def TauCeti.FunctorOfPoints.schemeEquivAbsolute :
 with `LocallyRepresentableAbsolute` the full subcategory of Zariski sheaves on
 `CommRingCat.{u}ᵒᵖ` that are locally representable, defined by transport and not by a second
 copy of §2.1.
+*Needs:* §§0.1, 2.1–2.2; Mathlib `specULiftZIsTerminal`, `CommAlgCat`.
 
 ### 2.5 Comparison with presheaves on all schemes **[easy]**
 
@@ -464,6 +523,8 @@ restriction along `Scheme.Spec` composed with §2.4 sends `yoneda.obj X` to the 
 functor of `X`, and that a Zariski sheaf `F` on `Scheme.{u}` is representable iff its
 restriction to affine test objects is locally representable. This is the statement that
 lets results proved on `(CommRingCat)ᵒᵖ` be read on `SchemePresheaf`.
+*Needs:* §§0.3, 2.2, 2.4; Tau Ceti `SchemePresheaf` (`AlgebraicGeometry/AlgebraicSpace/Basic.lean`);
+Mathlib `Scheme.Spec`.
 
 ## Layer 3: the infinitesimal side
 
@@ -485,13 +546,15 @@ with functoriality. Prove:
   (`tangentSpaceCorepresentableEquiv`); hence ≃ `(Ω[B⁄R] →ₗ[B] A)` by Mathlib's
   `KaehlerDifferential` universal property. Use the equivalence to define the `A`-module
   structure in the affine case.
-- **Intrinsic module structure.** For a Zariski sheaf `F` that sends the square
-  `A[ε₁, ε₂] = A[ε] ×_A A[ε]` (with `ε₁ε₂ = 0`) to a pullback (`IsInfinitesimallyLinear F`),
-  define addition via `A[ε₁,ε₂] → A[ε], εᵢ ↦ ε` and scalar action via `ε ↦ aε`; prove these give
-  an `A`-module, functorial in `x`. Prove every locally representable `F` is infinitesimally
-  linear (via §2.2 and the affine case: `Spec (A[ε] ×_A A[ε])` is the pushout of
-  `Spec A[ε] ← Spec A → Spec A[ε]` in schemes, an instance of pushouts along thickenings).
-  Prove the two module structures agree on representables.
+- **Intrinsic module structure.** Call a Zariski sheaf `F` *infinitesimally linear*
+  (`IsInfinitesimallyLinear F`) if for every `A` and all finite free `A`-modules `M`, `N`, it
+  sends the square `A ⊕ (M × N) = (A ⊕ M) ×_A (A ⊕ N)` of trivial square-zero extensions
+  (Mathlib's `TrivSqZeroExt`) to a pullback. Writing `A[ε₁, ε₂] = A ⊕ A²`, define addition on
+  `tangentSpace F x` via `A[ε₁, ε₂] → A[ε], εᵢ ↦ ε` and scalar action via `ε ↦ aε`; prove these
+  give an `A`-module, functorial in `x`. Prove every locally representable `F` is
+  infinitesimally linear (via §2.2 and the affine case: `Spec (A ⊕ (M × N))` is the pushout of
+  `Spec (A ⊕ M) ← Spec A → Spec (A ⊕ N)` in schemes, an instance of pushouts along
+  thickenings). Prove the two module structures agree on representables.
 - **Scheme case.** For `X : Over (Spec R)` and `x : Spec A ⟶ X` over `R`,
   `tangentSpace (pointsFunctor X) x ≃ₗ[A] (x^* Ω_{X/R}) ⟶ 𝒪` on `Spec A`, i.e.
   `Hom_A(Γ(Spec A, x^* Ω_{X/R}), A)` (`tangentSpaceEquivDifferentials`), using Tau Ceti's
@@ -499,6 +562,8 @@ with functoriality. Prove:
 - **Zariski tangent space.** For `k` a field, `X` any `k`-scheme and `x` a `k`-rational
   point, `tangentSpace (pointsFunctor X) x ≃ₗ[k] Module.Dual k (CotangentSpace (X.presheaf.stalk x))`
   (`tangentSpaceEquivZariski`; [Stacks Lemma 33.16.5, 0B2E](https://stacks.math.columbia.edu/tag/0B2E)).
+*Needs:* §§0.2, 2.2; Mathlib `DualNumber`, `TrivSqZeroExt`, `Derivation`, `KaehlerDifferential`,
+`CotangentSpace`, `tildeEquiv`; Tau Ceti `Modules/Differentials/`.
 
 **Checks.**
 - `T_0 𝔸¹_k = k`, `T_1 𝔾_m = k`, and `T_1 μ_p = k` over `𝔽_p` while `μ_p(k) = {1}` for a
@@ -507,6 +572,10 @@ with functoriality. Prove:
 - For `x` an `A`-point of `𝔸ⁿ`, `T_x = Aⁿ` with the obvious module structure.
 - `T_x` of a closed subfunctor `V(I) ⊆ 𝔸ⁿ` at `x` is the kernel of the Jacobian of generators
   of `I` evaluated at `x`.
+- Associativity of the addition uses the case `M = A²`, `N = A` of infinitesimal linearity,
+  `A[ε₁, ε₂, ε₃] = A[ε₁, ε₂] ×_A A[ε₃]`; the two-fold square `A[ε] ×_A A[ε]` over a varying
+  base does not give it, since over `A' = A[ε₃]` the square `A'[ε] ×_{A'} A'[ε]` has
+  `ε₁ε₃ ≠ 0`.
 
 ### 3.1b The tangent-bundle functor **[medium]**
 
@@ -536,7 +605,9 @@ and the same with `Function.Injective` for Mathlib's `FormallyUnramified`, and
 SchemeAndStackFoundations §4.1's `smooth_iff_formallySmooth` and `etale_iff_formallyEtale`,
 state `smooth_iff_points` and `etale_iff_points` for `f` locally of finite presentation.
 Also state the definitions on presheaves (`FunctorOfPoints.IsFormallySmooth F`, etc.) and their
-comparison theorems. Proof: The classes of SchemeAndStackFoundations §4.1 quantify over first-order thickenings `T ⟶ T'`
+comparison theorems; the infinitesimal lifting form is the definition of formally smooth and
+formally étale morphisms in [Stacks Definition 37.11.1, 02H0](https://stacks.math.columbia.edu/tag/02H0)
+and [Definition 37.8.1, 02HG](https://stacks.math.columbia.edu/tag/02HG). Proof: The classes of SchemeAndStackFoundations §4.1 quantify over first-order thickenings `T ⟶ T'`
 with `T'` affine; by `IsFirstOrderThickening.SpecMap_iff` these are `Spec (A/I) ⟶ Spec A` with
 `I² = 0`. For Mathlib's `FormallyUnramified`, whose definition is affine-local, use the
 infinitesimal criterion `FormallyUnramified.hom_ext` / `of_hom_ext` named in its docstring.
@@ -576,15 +647,31 @@ versions. The `R`-algebra structure on `V` in a `ValuativeCommSq` is induced by 
 
 ### 4.2 Discrete valuation rings suffice over a Noetherian base **[hard]**
 
+First prove `universallyClosed_iff_isClosedMap_affineSpace`: a quasi-compact morphism
+`f : X ⟶ Y` of schemes is universally closed iff the base change `𝔸ⁿ_Y ×_Y X → 𝔸ⁿ_Y` is closed
+for every `n` ([Stacks Lemma 32.14.2, 05JX](https://stacks.math.columbia.edu/tag/05JX)).
+
 Let `Y` be locally Noetherian. For `f` of finite type, `f` is universally closed iff
 `valuativeMap f V K` is surjective for every discrete valuation ring `V`
-([Stacks Lemma 32.15.4, 05JY](https://stacks.math.columbia.edu/tag/05JY)); it is proper iff
-these maps are bijective ([Lemma 32.15.3, 0208](https://stacks.math.columbia.edu/tag/0208);
+(`universallyClosed_iff_dvr`; [Stacks Lemma 32.15.4, 05JY](https://stacks.math.columbia.edu/tag/05JY));
+it is proper iff these maps are bijective ([Lemma 32.15.3, 0208](https://stacks.math.columbia.edu/tag/0208);
 EGA II, Théorème 7.3.8). For `f` locally of finite type, it is separated iff these maps
-are injective ([Lemma 32.15.2, 0207](https://stacks.math.columbia.edu/tag/0207)). The proof reduces to
-Mathlib's criterion through the existence of a dominating discrete valuation ring for a
-specialization of points of a Noetherian scheme (Stacks 00PH for the algebra).
-*Needs:* §4.1; Mathlib `ValuationRing`, `IsDiscreteValuationRing`, Noetherian dimension theory.
+are injective ([Lemma 32.15.2, 0207](https://stacks.math.columbia.edu/tag/0207)).
+
+Proof of the existence statement, following 05JY: the forward direction is §4.1. Conversely, by
+05JX it suffices that each base change `f_n : 𝔸ⁿ_Y ×_Y X → 𝔸ⁿ_Y` is closed; `f_n` is of finite
+type over the locally Noetherian scheme `𝔸ⁿ_Y`, and it inherits surjectivity of the
+discrete-valuation-ring lifting maps from `f`. For a closed subset `Z` of the source, `f_n(Z)` is
+locally constructible (Chevalley, Mathlib `Scheme.Hom.isLocallyConstructible_image`), so it is
+closed once it is stable under specialization. Given `f_n(z') ⇝ y` with `z' ∈ Z`, a discrete
+valuation ring with fraction field `κ(z')` dominating the local ring of `y` on the closure of
+`f_n(z')` exists by [Stacks Lemma 10.119.13, 00PH](https://stacks.math.columbia.edu/tag/00PH),
+and a lift of the resulting square gives a point of `Z` over `y`. The separated statement
+applies the existence statement to the diagonal of `f`, a quasi-compact immersion into a
+locally Noetherian scheme; the proper statement combines the two.
+*Needs:* §4.1; Mathlib `universallyClosed_eq_universallySpecializing`,
+`Scheme.Hom.isLocallyConstructible_image`, `AffineSpace`, `ValuationRing`,
+`IsDiscreteValuationRing`, Noetherian local rings; Stacks 05JX and 00PH, built here.
 
 **Checks.**
 - `𝔸¹_ℤ → Spec ℤ` fails existence at `V = ℤ_(p)`, `K = ℚ`, the `ℚ`-point `1/p`.
@@ -603,6 +690,7 @@ with the one already in Mathlib or Tau Ceti.
 pointsFunctor (𝔸(n; Spec R)) ≅ affineSpaceFunctor n` from Mathlib's `AffineSpace.homOverEquiv`.
 The coordinate hyperplanes and their complements are the closed and open subfunctors
 `V(Tᵢ)`, `D(Tᵢ)`.
+*Needs:* §§0.2, 1.1, 2.2; Mathlib `AffineSpace.homOverEquiv`.
 
 ### 5.2 Grassmannians **[medium]**
 
@@ -617,10 +705,21 @@ Zariski-jointly surjective (`iSup_chartLocus_tmul_eq_top`); hence
 `Module.Grassmannian.isLocallyRepresentable`. Prove that `schemeEquiv.inverse` of it is
 isomorphic over `Spec R` to Tau Ceti's `Module.Grassmannian.scheme R M k`, compatibly with
 `schemeHomEquiv` (`grassmannianSchemeIso`). For a local ring `A` and `M = Rⁿ`, give the
-explicit description of `G(k, Aⁿ; A)` as `k × n` matrices of full rank modulo `GL_k(A)` acting
-on the left (`grassmannian_local_equiv`). Relative Grassmannians of locally free sheaves are
+explicit description of `G(k, Aⁿ; A)` as `k × n` matrices with a unit `k × k` minor
+(equivalently, defining a surjection `Aⁿ → Aᵏ`) modulo `GL_k(A)` acting on the left
+(`grassmannian_local_equiv`). For `M` free of rank `n` and `0 < k < n` the representability is
+[Stacks Lemma 27.22.1, 089T](https://stacks.math.columbia.edu/tag/089T), where Stacks'
+`G(n − k, n)` parametrizes quotients of rank `k`. Relative Grassmannians of locally free sheaves are
 ModularCurves §0G and SchemeAndStackFoundations §4.14; coherent Grassmannians and Plücker
 are AlgebraicModuliForArithmeticGeometry §1.3.
+*Needs:* §§1.2–1.3, 2.2; Mathlib `Module.Grassmannian.functor`; Tau Ceti
+`Module.Grassmannian.scheme` (`AlgebraicGeometry/Grassmannian/Basic.lean`),
+`exists_map_eq_of_isLocalized_span` (`RingTheory/Grassmannian/Localization.lean`).
+
+**Checks.**
+- Over `A = ℤ_(p)` with `k = n = 1`, `G(1, A; A)` is one point. The `1 × 1` matrix `(p)` has
+  rank one over the fraction field but no unit minor, and defines no point: full rank over a
+  local ring that is not a field does not give a surjection.
 
 ### 5.3 Projective space **[medium]**
 
@@ -628,12 +727,12 @@ Define `projectiveSpaceFunctor R n := Module.Grassmannian.functor R (Fin (n + 1)
 to the quotient convention. Prove:
 
 - the description of `A`-points as surjections `Aⁿ⁺¹ ↠ L` onto projective rank-one modules up
-  to isomorphism of `L`, and as `A`-submodules `N ⊆ Aⁿ⁺¹` that are direct summands with
+  to isomorphism of `L` ([Stacks Lemma 27.13.1, 01NE](https://stacks.math.columbia.edu/tag/01NE)), and as `A`-submodules `N ⊆ Aⁿ⁺¹` that are direct summands with
   rank-one quotient (`projectiveSpace_points_equiv_quotient`);
 - for `A` local, `ℙⁿ(A) ≃ {v : Fin (n+1) → A | v unimodular} / Aˣ`
   (`projectiveSpace_local_equiv`); for `A` a field, the usual lines;
 - the standard opens `Uᵢ = {e_i ↦ generator of L}` are open subfunctors represented by `𝔸ⁿ`
-  (`projectiveSpace_chart_iso`), Zariski-jointly surjective, so `ℙⁿ_R` is locally
+  (`projectiveSpace_chart_iso`; [Stacks Lemma 27.13.3, 01NG](https://stacks.math.columbia.edu/tag/01NG)), Zariski-jointly surjective, so `ℙⁿ_R` is locally
   representable, and its scheme is `Module.Grassmannian.scheme R (Fin (n+1) → R) 1`;
 - the comparison with Mathlib's `Proj` of `MvPolynomial (Fin (n+1)) R` with its standard
   grading is AlgebraicModuliForArithmeticGeometry §1.1 (`projectiveBundle` with `E = 𝒪ⁿ⁺¹`
@@ -644,6 +743,9 @@ to the quotient convention. Prove:
 - the valuative criterion in points form for `ℙⁿ_R → Spec R` (via Layer 4 and the local
   description), giving a points-level proof of properness to compare with
   `Module.Grassmannian.isProper_toSpec`.
+*Needs:* §§4.1, 5.2; Mathlib `Proj`, `MvPolynomial`; Tau Ceti
+`Module.Grassmannian.isProper_toSpec`; AlgebraicModuliForArithmeticGeometry §1.1 for
+`projectiveSpaceProjIso`.
 
 **Checks.**
 - `ℙ⁰ = Spec R`; `ℙⁿ(0) = {∗}`.
@@ -666,14 +768,13 @@ map `Spec (B ⊗_A T) → Spec T`). Representability of the Weil restriction of 
 general (quasi-projective or "every finite set of points in a fibre lies in an affine open",
 Bosch–Lütkebohmert–Raynaud 7.6/4) is AlgebraicModuliForArithmeticGeometry §3.4 and is not
 restated here.
+*Needs:* §§0.1, 1.2; Tau Ceti `TauCeti.Algebra.WeilRestriction`,
+`Scheme.IdealSheafData.weilRestriction`, `weilRestriction_le_ker_iff`.
 
-### 5.5 Hilbert and Quot functors **[not a target here]**
-
-The functors `Quot_{E/X/S}` and `Hilb_{X/S}` and their representability are
-SchemeAndStackFoundations §4.14 and AlgebraicModuliForArithmeticGeometry Layer 2. This
-roadmap's only obligation is that their restrictions to affine test objects are the
-presheaves on `(CommAlgCat R)ᵒᵖ` given by the same formulas, which follows from §0.3 and needs
-no separate statement.
+**Checks.**
+- The Weil restriction of `𝔾_m` along `ℝ → ℂ` has `ℝ`-points `ℂˣ`.
+- Along `A → A[ε]`, the Weil restriction of `𝔸¹` is `𝔸²` (write `t = t₀ + t₁ε`), and that of
+  the open subfunctor `D(t)` is `D(t₀)`, since `t₀ + t₁ε` is a unit iff `t₀` is.
 
 ## Layer 6: modules, quasi-coherent sheaves and descent
 
@@ -705,14 +806,20 @@ available. Supply: `Module.structureSheaf F` (`obj x = A`); pullback
 `pullbackComp`; the additive structure with pointwise cokernels (extension of scalars is
 right exact; kernels are not pointwise, and abelianness of `Module F` for locally
 representable `F` is a consequence of §6.3, not a pointwise construction); symmetric
-monoidal structure via pointwise tensor products; the presheaf of global sections
-`Γ(F, M) := lim_x M_x`.
+monoidal structure via pointwise tensor products; global sections `Γ(F, M)`, defined
+explicitly as the families `(s_x ∈ M_x)_x` indexed by all points `x` and compatible with
+`baseChange`, a module over `Γ(F, 𝒪)` in `Type (u + 1)` (no limit over the large category of
+points is taken); for locally representable `F`, its identification with the limit over the
+small poset of affine opens of the representing scheme, which lies in `Type u`.
+*Needs:* §0.2; Mathlib `ModuleCat.extendScalars`,
+`CommRingCat.moduleCatExtendScalarsPseudofunctor`.
 
 ### 6.2 The affine case **[easy]**
 
 `moduleCorepresentableEquiv (B : CommAlgCat R) : Module (yoneda.obj (op B)) ≌ ModuleCat B`,
 evaluation at the universal point `𝟙 B`, with inverse `N ↦ (x ↦ A ⊗_{B,x} N)`. Monoidal and
 compatible with pullback along `B → B'` (extension of scalars).
+*Needs:* §6.1; Mathlib `ModuleCat.extendScalars`, `TensorProduct`.
 
 ### 6.3 Comparison with quasi-coherent sheaves **[hard]**
 
@@ -745,6 +852,8 @@ Prove `Module.isEquivalence_pullback_of_isLocallyBijective`: if `α : F ⟶ G` i
 fpqc-local isomorphism (both fpqc-locally surjective and fpqc-locally injective in the
 sense of Mathlib's `Presheaf.IsLocallySurjective` and `IsLocallyInjective` for
 `fpqcTopology R`), then `Module.pullback α` is an equivalence.
+This is the presheaf form of fpqc descent for quasi-coherent modules
+([Stacks Proposition 35.5.2, 023T](https://stacks.math.columbia.edu/tag/023T)).
 The affine input is: for faithfully flat `A → B`, `ModuleCat A` is equivalent to descent data
 on `ModuleCat B` relative to `B ⇉ B ⊗_A B` (Mathlib's `comonadicExtendScalars` together with
 `DescentDataAsCoalgebra.coalgebraEquivalence`; transport along Tau Ceti's affine
@@ -752,12 +861,16 @@ quasi-coherent equivalence identifies this with descent on `Spec`). Consequences
 
 - `moduleCatExtendScalarsPseudofunctor_isStack`: Mathlib's
   `CommRingCat.moduleCatExtendScalarsPseudofunctor`, restricted to `CommAlgCat R`, is a stack
-  for `fpqcTopology R` (the TODO in Mathlib's `ModuleCat/Descent.lean` docstring, here in the
-  form needed on affine test objects);
+  for `fpqcTopology R` (Mathlib's `ModuleCat/Descent.lean` proves comonadicity of extension of
+  scalars along a faithfully flat map and does not state the stack property; it is stated here
+  on affine test objects);
 - Deduce `moduleCatExtendScalarsPseudofunctor_isStack` from SchemeAndStackFoundations §1.1's
   `qcoh_fpqc_descent` by restricting `Descent.qcohPseudofunctor` along `algSpec` and applying
   §6.2 on each affine, with the comparison of §6.3. This is the single proof of the stack
   property; fpqc-local bijectivity then gives the pullback equivalence above.
+*Needs:* §§0.1, 6.1–6.3; Mathlib `comonadicExtendScalars`,
+`DescentDataAsCoalgebra.coalgebraEquivalence`, `Presheaf.IsLocallySurjective`,
+`Presheaf.IsLocallyInjective`; SchemeAndStackFoundations §1.1 (`qcoh_fpqc_descent`).
 
 **Checks.**
 - For `ℝ → ℂ`, a `ℂ`-vector space with a semilinear involution descends to a real form; the
@@ -778,6 +891,8 @@ families; and that, for `X` a scheme, the group of isomorphism classes of invert
 Tau Ceti's `LineBundleClass` group (comparison only). The tautological quotient on `ℙⁿ`
 (§5.3) is the module `x ↦ L_x`; record it and its comparison with `𝒪(1)` from
 AlgebraicModuliForArithmeticGeometry §1.1.
+*Needs:* §§5.3, 6.1, 6.3; Mathlib `SheafOfModules.IsLocallyFree`; Tau Ceti `LineBundleClass`;
+AlgebraicVectorBundles Layers L0A–L1B; AlgebraicModuliForArithmeticGeometry §1.1.
 
 ### 6.6 Quasi-coherent algebras and affine morphisms **[hard]**
 
@@ -787,12 +902,15 @@ Prove `relativeSpecEquiv : (CommMon (Module F))ᵒᵖ ≌ {α : Over F // IsAffi
 spectrum of a functor, `x ↦ Spec (𝒜_x)` glued over points), its compatibility with pullback,
 and for `F = pointsFunctor X` its comparison with Tau Ceti's
 `CategoryTheory.CommMon.relativeSpec` and `TauCeti.AlgebraicGeometry.relativeSpec`.
-Corollary (fpqc descent of affine morphisms in presheaf form, from §6.4): affine morphisms to
-`F` depend only on the fpqc sheafification of `F`; compare with Tau Ceti's
+Corollary (fpqc descent of affine morphisms in presheaf form, from §6.4): for an
+fpqc-locally bijective `α : F ⟶ G` (§6.4), pullback along `α` is an equivalence between affine
+morphisms to `G` and affine morphisms to `F`; compare with Tau Ceti's
 `TauCeti.DescentDatum.exists_isAffine_baseChange_hom_isIso`
 (`AlgebraicGeometry/Descent/Affine.lean`, for flat morphisms of affine schemes) and
 `TauCeti.Algebra.DescentDatum.baseChangeEquiv`. Closed subfunctors (§1.2) are the affine
 morphisms whose algebra is a quotient of `𝒪`; record this case.
+*Needs:* §§1.2, 6.1, 6.4; Tau Ceti `CategoryTheory.CommMon.relativeSpec`,
+`TauCeti.AlgebraicGeometry.relativeSpec`, `AlgebraicGeometry/Descent/Affine.lean`.
 
 **Checks.**
 - For `F = ∗` (the terminal presheaf over `R`), `Module F ≌ ModuleCat R` and affine morphisms
