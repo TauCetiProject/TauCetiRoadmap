@@ -1447,7 +1447,7 @@ and lifting); ModularCurvesPartII §1.1 (The normalized lattice Weierstrass mode
 
 *Origin:* this roadmap's own formulation: the adele of 5.3 (b) identified, through the main theorem of complex
 multiplication for elliptic curves (Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Thm
-5.4; Milne, *Complex Multiplication*, 9.17, where Milne's `art` is the reciprocal of `art_K` (p. 78), so that his `s`
+5.4; Milne, *Complex Multiplication*, 9.17, where Milne's `art` is the reciprocal of `art_K` (p. 76), so that his `s`
 is `κ^{−1}`), with the inverse of a finite idele whose Artin symbol is the given automorphism.
 
 *Proof route:* (a) Through `φ_C`, `𝒪_K` acts on `W_C` by the multiplications of `ℂ` (6.2 (d)), so the type of `W_C` is
@@ -1644,7 +1644,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - B. Gross, *On the periods of abelian varieties*, arXiv 2005.04194 (5.4).
 - Kubert, Lang, *Modular Units* (2.2, 3.1, 6.3).
 - Lubin, Tate, *Formal complex multiplication in local fields* (4.3).
-- J. Milne, *Complex Multiplication* (2020), 9.17 (5.3, 6.5); p. 78 (6.5).
+- J. Milne, *Complex Multiplication* (2020), 9.17 (5.3, 6.5); p. 76 (6.5).
 - J. Neukirch, *Algebraic Number Theory* (1999), VII.5 and VII.10 (5.4).
 - A. Selberg, S. Chowla, *On Epstein's zeta-function*, J. reine angew. Math. 227 (1967), 86–110 (5.4, 6.6).
 - G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions* (1971), Thm 5.4 (5.3, 6.5).
