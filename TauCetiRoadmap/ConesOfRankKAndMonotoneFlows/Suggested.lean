@@ -12,10 +12,11 @@ definitions they need; every definition has a real body. The README's remaining 
 lists, routes and Checks are not restated, and the forms below are suggestions, not an exhaustive
 checklist.
 
-Not stated here: the trichotomy of README 3.3 and the theorem on orbit closures of 3.2, whose
-statements use the flow on an ω-limit set that PoincareBendixson 1.1 constructs; the corollary of
-the trichotomy that the headline uses is stated. The reduction to dimension `k` of README 4.3 is
-stated for an abstract globally Lipschitz field. Sánchez's cooperativity (README 4.2) is defined
+Every headline theorem of the README's summary is stated. The theorem on orbit closures of
+README 3.2 and the trichotomy of 3.3 take the flow on an ω-limit set that PoincareBendixson 1.1
+constructs as a hypothesis: a flow on `ω(x)` that agrees with the semiflow at nonnegative times
+(Feng–Wang–Wu's flow extension), unique when it exists. The reduction to dimension `k` of
+README 4.3 is stated for an abstract globally Lipschitz field. Sánchez's cooperativity (README 4.2) is defined
 with `intervalIntegral` for the averaged derivative.
 
 `E` is a real normed space. A semiflow on a subset `D` of `E` is
@@ -139,6 +140,36 @@ theorem sub_notMem_of_not_isPseudoOrdered (hC : IsClosed C) (h0 : (0 : E) ∈ C)
     (p : E) - q ∉ C := sorry
 
 /-! ## Layer 3: the order structure of limit sets -/
+
+/-- 3.2 (Feng–Wang–Wu, Theorem A.) Let `x` be a pseudo-ordered point with precompact forward
+orbit of a strongly monotone semiflow, and `ψ` a flow on `ω(x)` that agrees with the semiflow at
+nonnegative times. Then the closure of the `ψ`-orbit of every point of `ω(x)` is ordered. -/
+theorem isOrderedWrt_closure_orbit (hC : IsClosed C) (h0 : (0 : E) ∈ C)
+    (hneg : ∀ v ∈ C, -v ∈ C) (hφ : IsStronglyMonotoneWrt φ C) (x : D) {K : Set D}
+    (hK : IsCompact K) (hxK : ∀ t, φ t x ∈ K) (hx : IsPseudoOrdered φ C x)
+    (ψ : Flow ℝ (omegaLimit atTop φ {x}))
+    (hψ : ∀ (t : AddSubmonoid.nonneg ℝ) (p : omegaLimit atTop φ {x}), (ψ t p : D) = φ t p)
+    (p : omegaLimit atTop φ {x}) :
+    IsOrderedWrt C (closure ((fun q : omegaLimit atTop φ {x} ↦ ((q : D) : E)) '' ψ.orbit p)) :=
+  sorry
+
+/-- 3.3 (Feng–Wang–Wu, Theorem B.) Under the hypotheses of Theorem A, either `ω(x)` is ordered,
+or it is unordered and consists of equilibria, or it has a proper ordered invariant subset `B`
+containing the α-limit set and the ω-limit set under `ψ` of every point outside `B`, and those
+α-limit sets consist of equilibria. -/
+theorem omegaLimit_trichotomy (hC : IsClosed C) (h0 : (0 : E) ∈ C)
+    (hneg : ∀ v ∈ C, -v ∈ C) (hφ : IsStronglyMonotoneWrt φ C) (x : D) {K : Set D}
+    (hK : IsCompact K) (hxK : ∀ t, φ t x ∈ K) (hx : IsPseudoOrdered φ C x)
+    (ψ : Flow ℝ (omegaLimit atTop φ {x}))
+    (hψ : ∀ (t : AddSubmonoid.nonneg ℝ) (p : omegaLimit atTop φ {x}), (ψ t p : D) = φ t p) :
+    IsOrderedWrt C (Subtype.val '' omegaLimit atTop φ {x}) ∨
+    ((∀ p ∈ omegaLimit atTop φ {x}, ∀ q ∈ omegaLimit atTop φ {x}, p ≠ q → (p : E) - q ∉ C) ∧
+      ∀ p (t : ℝ), ψ t p = p) ∨
+    ∃ B : Set (omegaLimit atTop φ {x}),
+      IsOrderedWrt C ((fun q : omegaLimit atTop φ {x} ↦ ((q : D) : E)) '' B) ∧
+      (∀ t : ℝ, ψ t '' B = B) ∧ B ≠ univ ∧
+      ∀ p ∉ B, omegaLimit atBot ψ {p} ⊆ B ∧ omegaLimit atTop ψ {p} ⊆ B ∧
+        ∀ q ∈ omegaLimit atBot ψ {p}, ∀ t : ℝ, ψ t q = q := sorry
 
 /-- 3.3 (Feng–Wang–Wu, corollary of Theorem B.) The ω-limit set of a pseudo-ordered precompact
 orbit of a strongly monotone semiflow whose time maps are injective on it is ordered as soon as
