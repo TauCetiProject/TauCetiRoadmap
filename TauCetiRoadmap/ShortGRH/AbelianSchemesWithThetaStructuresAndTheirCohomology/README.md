@@ -73,10 +73,14 @@ jumps there at the base embedding `Φ_{v₀}` of `E`, and with each geometric Fr
 the ℓ-adic étale cohomology of the base `Z` of the model, on which the Hecke operators act by `θ` (10.10, 10.12): it
 is unramified at the safe places prime to `ℓ`, with each geometric Frobenius killed by the Hecke polynomial,
 crystalline in Fontaine's sense at the safe places over `ℓ`, with the Hecke polynomial at `w` killing the power
-`φ^{f_w}` of the crystalline Frobenius on `D_cris`, where `q_w = ℓ^{f_w}`, and it has the given weights among its
+`φ^{f_w}` of the crystalline Frobenius on `D_cris ⊗_L ℚ̄_ℓ`, where `q_w = ℓ^{f_w}` and `D_cris` is that of a
+descent of the representation to a finite extension `L ⊂ ℚ̄_ℓ` of `ℚ_ℓ`, and it has the given weights among its
 Hodge–Tate weights there at the base embedding `Φ_{v₀}` of `E`, the cyclotomic character having weight `−1` (10.11). A
-representation attached to `θ` in the usual sense, with the Hecke polynomials as characteristic polynomials and these
-weights, has these properties (10.12); the theorem gives neither the dimension `n` nor the characteristic polynomials.
+representation attached to `θ` in the usual sense, with the Hecke polynomials as characteristic polynomials of
+Frobenius (at a safe place `w` over `ℓ`, of `φ^{f_w}` on one component of `D_cris ⊗_L ℚ̄_ℓ`, for a finite extension
+`L` of `ℚ_ℓ` over which the representation is defined, the components being indexed by the embeddings in `ℚ̄_ℓ` of the
+maximal unramified subfield of the completion `E_w` of `E`) and these weights, has these properties (10.12); the
+theorem gives neither the dimension `n` nor the characteristic polynomials.
 
 There are ten layers. Layer 1 is theta functions on complex tori; Layer 2 their sizes at torsion points and the analytic
 form of good reduction; Layer 3 PEL data, theta tori and their theta coordinates. Layer 4 treats abelian schemes, line
@@ -2156,15 +2160,16 @@ the decomposition group of `A` (GaloisRepresentationsOfUnitaryEigenforms §1.3).
 with the action of `Gal(Ω/E)` and with the Hecke operators, and the largest quotient `ρ_ét` of
 `ℚ̄_ℓ ⊗ ⊕_{k ≤ 2d} H^k_ét(Z_Ω, ℚ_ℓ)`, `d` the relative dimension of `Z`, on which the Hecke operators act by `ι_ℓθ`
 satisfies (a)–(c) (10.12 (a)). By 10.11, (b) and (c) say that `ρ` is crystalline in Fontaine's sense at the places
-over `ℓ` above safe places, with `P_w(φ^{f_w}) = 0` on `D_cris`, and has every `h ∈ J` among its Hodge–Tate weights at
-the embeddings of its coefficients that (c) attaches to `Φ_{v₀}`, the cyclotomic character having weight `−1`:
-`ℂ_ℓ(−h)` occurs in `ℂ_ℓ ⊗_{L,γ} ρ_L`, for a descent `ρ_L` of `ρ` to a finite extension `L` of `ℚ_ℓ` and such an
-embedding `γ` of `L`, as a semilinear representation of the open subgroup of the decomposition group that fixes `γ(L)`
-through the local datum (10.11 (c)). The standard theorem of this kind is
-PotentialAutomorphyInfrastructurePartII §3.6, which attaches to a constituent of algebraic modular forms on a definite
-unitary group, under its hypotheses, a semisimple representation of rank `a` whose Frobenius polynomials are Hecke
-polynomials of the same shape; a representation with the properties listed in 10.12 (b) for `θ` and the weights `J`
-satisfies (a)–(c), but this section does not relate `θ` to such forms, and its `ρ` has no controlled dimension.
+over `ℓ` above safe places, with `P_w(φ^{f_w}) = 0` on `D_cris ⊗_L ℚ̄_ℓ`, where `D_cris` is formed, as in
+10.11 (a), from a descent `ρ_L` of `ρ` to a finite extension `L ⊂ ℚ̄_ℓ` of `ℚ_ℓ`, and has every `h ∈ J` among its
+Hodge–Tate weights at the embeddings of its coefficients that (c) attaches to `Φ_{v₀}`, the cyclotomic character
+having weight `−1`: `ℂ_ℓ(−h)` occurs in `ℂ_ℓ ⊗_{L,γ} ρ_L`, for such an embedding `γ` of `L`, as a semilinear
+representation of the open subgroup of the decomposition group that fixes `γ(L)` through the local datum
+(10.11 (c)). The standard theorem of this kind is PotentialAutomorphyInfrastructurePartII §3.6, which attaches to a
+constituent of algebraic modular forms on a definite unitary group, under its hypotheses, a semisimple
+representation of rank `a` whose Frobenius polynomials are Hecke polynomials of the same shape; a representation
+with the properties listed in 10.12 (b) for `θ` and the weights `J` satisfies (a)–(c), but this section does not
+relate `θ` to such forms, and its `ρ` has no controlled dimension.
 
 *Needs:* 8.2, 9.1, 9.5, 9.7; CohomologyOfFunctorsOnTestRings §§3.5, 7.5 (transfer, Woods Hole formula);
 PadicComparisonForFunctorCohomology §§6.5, 7.6 (Hodge–Tate weights, crystallinity, linear Frobenius);
@@ -2655,9 +2660,20 @@ it is an eigenquotient of the family `V^k(Z)`, `0 ≤ k ≤ 2d`, with these oper
 repeated for it: 9.1 (b), and 9.1 (a) applied to the congruence relation of the model, give (a); the crystallinity of
 `V^k(Z)` with its relation for the linear Frobenius (PadicComparisonForFunctorCohomology §7.6) and 9.7 (b), (c) give
 (b); 9.7 (d), the Hodge–Tate comparison (PadicComparisonForFunctorCohomology §6.5), the fixed point formula
-(CohomologyOfFunctorsOnTestRings §7.5) and 9.5 (c) give (c). 10.11 restates (b) and (c). (b) By the Cayley–Hamilton
-theorem, `P_w(r(s)) = 0` and `P_w(φ^{f_w}) = 0` on `D_cris`, and 10.11 turns the second into the statement on the
-linear Frobenius and the occurrence of the `ℂ_ℓ(−h)` into the jumps of 9.8 (c).
+(CohomologyOfFunctorsOnTestRings §7.5) and 9.5 (c) give (c). 10.11 restates (b) and (c). (b) As for `B_max` in the
+proof route of 10.11, the vectors of `B_cris ⊗_{ℚ_ℓ} r` fixed by `D_A` are those of `D_cris` tensored over `L` with
+`ℚ̄_ℓ`, compatibly with `φ` and with the actions of `E_{w,0}` and of `ℚ̄_ℓ`; so `D_cris ⊗_L ℚ̄_ℓ`, its components and
+`φ^{f_w}` on them do not depend on the descent `r_L`. On `D_cris ⊗_L ℚ̄_ℓ`, `φ` is `ℚ̄_ℓ`-linear, semilinear for the
+Frobenius automorphism of `E_{w,0}`, which generates `Gal(E_{w,0}/ℚ_ℓ)`, and bijective (it is injective on `B_cris`,
+and `D_cris` is finite-dimensional over `E_{w,0}`); so it maps the component at `τ` onto the component at `τ`
+composed with the inverse of that automorphism, the components are permuted transitively, and, as `φ` commutes with
+`φ^{f_w}`, they have the same dimension and `φ^{f_w}` has the same characteristic polynomial on each. As
+`r|_{D_A}` is crystalline, so is `r_L|_{D_A}` in Fontaine's sense: to obtain 10.11 (a), the proof route of 10.11 uses
+of (b) and (c) of 9.8 only the crystallinity of the restriction to `D_A`. So `D_cris` has dimension `m[L : ℚ_ℓ]`
+over `E_{w,0}`, the `f_w` dimensions add up to `dim_L D_cris = m·f_w`, each is `m`, and `D_cris ⊗_L ℚ̄_ℓ` is free of
+rank `m`. By the Cayley–Hamilton theorem, `P_w(r(s)) = 0`, and `P_w(φ^{f_w}) = 0` on each component, hence on
+`D_cris ⊗_L ℚ̄_ℓ`; 10.11 turns the second into the statement on the linear Frobenius and the occurrence of the
+`ℂ_ℓ(−h)` into the jumps of 9.8 (c).
 
 Let `𝓜`, `Z`, `R`, `ℓ`, `ι_ℓ`, `θ` and `J` be as in 9.8, `d` the relative dimension of `Z`, and `ρ_ét` the
 eigenquotient (9.7) of the family `H^k_ét(Z_Ω, ℚ_ℓ)`, `0 ≤ k ≤ 2d`, of representations of `Gal(Ω/E)`, for the
@@ -2665,16 +2681,25 @@ operators `t(w, j)` of 10.10 (a) and the eigenvalues `ι_ℓθ(w, j)`: the large
 `ℚ̄_ℓ ⊗ ⊕_k H^k_ét(Z_Ω, ℚ_ℓ)` on which each `t(w, j)` acts by `ι_ℓθ(w, j)`.
 (a) `ρ_ét` is continuous and satisfies (a), (b) and (c) of 9.8: it is trivial on the inertia groups of the places over
 safe places prime to `ℓ`, with each geometric Frobenius of norm `q_w` killed by `P_w`, crystalline in Fontaine's sense
-at the places over `ℓ` above safe places, with `P_w(φ^{f_w}) = 0` on `D_cris`, and has every `h ∈ J` among its
+at the places over `ℓ` above safe places, with `P_w(φ^{f_w}) = 0` on `D_cris ⊗_L ℚ̄_ℓ`, where `D_cris` is formed,
+as in 10.11 (a), from a descent of `ρ_ét` to a finite extension `L ⊂ ℚ̄_ℓ` of `ℚ_ℓ`, and has every `h ∈ J` among its
 Hodge–Tate weights as in 10.11 (c): at each such place `A`, `ℂ_ℓ(−h)` occurs in the representation `W_γ` of the open
 subgroup `D_γ` of `D_A` that 10.11 (c) builds from a descent of `ρ_ét` to a finite extension of `ℚ_ℓ`, for every local
 datum `(e, j)` at `A` and every `g ∈ Gal(ℚ̄_ℓ/ℚ_ℓ)` with `ι_ℓ^{−1}∘g^{−1}∘e|_E = Φ_{v₀}`.
 (b) Let `r` be a continuous representation of `Gal(Ω/E)` on `ℚ̄_ℓ^m` such that at every place `A` of `Ω` over a safe
 place `w`: if `ℓ` is a unit at `A`, `r` is trivial on the inertia group of `A` and `P_w` is the characteristic
 polynomial of `r(s)` for each `s` as in 9.8 (a); if `A` lies over `ℓ`, `r|_{D_A}` is crystalline and `P_w` is the
-characteristic polynomial of `φ^{f_w}` on `D_cris`; and, for every `h ∈ J`, every local datum `(e, j)` at `A` and
-every `g ∈ Gal(ℚ̄_ℓ/ℚ_ℓ)` with `ι_ℓ^{−1}∘g^{−1}∘e|_E = Φ_{v₀}`, `ℂ_ℓ(−h)` occurs in the representation `W_γ` that
-10.11 (c) builds from a descent of `r` to a finite extension of `ℚ_ℓ`. Then `r` satisfies (a)–(c) of 9.8.
+characteristic polynomial of `φ^{f_w}` on the component of `D_cris ⊗_L ℚ̄_ℓ` at one embedding `τ : E_{w,0} → ℚ̄_ℓ`,
+for a descent `r_L` of `r` to a finite extension `L ⊂ ℚ̄_ℓ` of `ℚ_ℓ` and `D_cris = (B_cris ⊗_{ℚ_ℓ} r_L)^{D_A}` as in
+10.11 (a); and, for every `h ∈ J`, every local datum `(e, j)` at `A` and every `g ∈ Gal(ℚ̄_ℓ/ℚ_ℓ)` with
+`ι_ℓ^{−1}∘g^{−1}∘e|_E = Φ_{v₀}`, `ℂ_ℓ(−h)` occurs in the representation `W_γ` that 10.11 (c) builds from a descent of
+`r` to a finite extension of `ℚ_ℓ`. Then `r` satisfies (a)–(c) of 9.8. Here `D_cris ⊗_L ℚ̄_ℓ` is free of rank `m`
+over `E_{w,0} ⊗_{ℚ_ℓ} ℚ̄_ℓ`, which is the product of copies of `ℚ̄_ℓ` indexed by the embeddings `τ : E_{w,0} → ℚ̄_ℓ`;
+its component at `τ`, the summand on which `E_{w,0}` acts through `τ`, is a `ℚ̄_ℓ`-space of dimension `m`, stable
+under the `ℚ̄_ℓ`-linear operator `φ^{f_w}`; and the characteristic polynomial of `φ^{f_w}` on it depends neither on
+`τ` nor on `r_L`. This is the convention of GaloisRepresentationsOfUnitaryEigenforms §10.3 (The local conditions of
+1.3 and the standard local conditions) for the characteristic polynomials of the operators of a Weil–Deligne
+representation.
 
 So the conclusion of 9.8 follows from the existence of a representation attached to `θ` in the usual sense with the
 weights `J`, while it records neither the dimension of `ρ`, nor its semisimplicity, nor its characteristic

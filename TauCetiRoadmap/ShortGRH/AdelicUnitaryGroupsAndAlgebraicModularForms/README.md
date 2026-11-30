@@ -1416,7 +1416,11 @@ Let `E` be a CM field, `n ≥ 1`.
   in `G(s)` through the frame and `χ_γ` its characteristic polynomial; `J^V(k, φ)` is the case of all polynomials.
 - For `γ ∈ U(J)(E⁺)` with centraliser `Z_γ` in `U(J)(E⁺)` (read in `G(s)` through the frame, a discrete subgroup) and
   a function `k` on `G_∞(s)`, the *orbital integral* is `I_γ(k ⊗ φ) = ∫_{Z_γ\G} (k ⊗ φ)(g⁻¹γg) dg` (1.1).
-- For a level `K`, `𝒜(V, l, K)` is `𝒜(V, e_l, K)` (5.1), on which `ℂ[G_f]` acts by right translation.
+- For a level `K`, `𝒜(V, l, K)` is `𝒜(V, e_l, K)` (5.1). `ℂ[G_f]` acts by right translation on `𝒜(V, e_l)`, the
+  forms of parameter `l` of all levels (5.1), and right translation by `g ∈ G_f` maps the forms of level `K` to forms
+  of level `gKg⁻¹`. As `𝒜(V, l, K)` is the space of `K`-fixed vectors of this representation of `G_f`, the elements
+  of its level algebra for `K`, the `a ∈ ℂ[G_f]` whose right translation preserves `𝒜(V, l, K)`, act on
+  `𝒜(V, l, K)`; among them are the elements of `𝔄(K)`, which is contained in every level algebra for `K`.
 
 **In standard terms.** For a level `K`, `a ↦ a ⋆ 1_K` maps `𝔄(K)` onto the Hecke algebra `ℋ(G_f, K)` of compactly
 supported `K`-bi-invariant functions, and `a` acts on `K`-fixed vectors as that Hecke function (8.4). A test function
