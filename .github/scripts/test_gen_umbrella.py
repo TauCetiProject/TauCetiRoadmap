@@ -960,6 +960,11 @@ NET_OCCURRENCES = [
     ("local", "Everything in Layer 8.", "8"), ("local", "Results of §8.1.", "8"),
     ("other", "FamRoute: Requires §8.1.", "8"), ("local", "B.1; §3.1 Poisson, §8.1 Gamma.", "8"),
     ("local", "B.1; Layer B, §8.1.", "8"), ("local", "B.1; Foundations 8.1, 8.2.", "8"),
+    # a source governs its own reference and list, not across `;`; a link to an anchor of this README, or
+    # `from this roadmap`, makes a reference the README's own whatever word stands before it (each with its control)
+    ("local", "B.1; Kato §9.1; [Layer 8](#layer-8-comparison-with-the-standard-theory).", "8"),
+    ("local", "B.1; [Layer 8](#layer-8-comparison-with-the-standard-theory).", "8"),
+    ("local", "Import §8.1 from this roadmap.", "8"), ("local", "Use §8.1 from this roadmap.", "8"),
     # an explicit `of Name` keeps the id that roadmap's, which the reader reports as unresolved where it has none
     ("local", "§10.1 of Alpha.", None),
 ]
@@ -2599,6 +2604,38 @@ Gamma §2.1.
         code, output = self.run_script("--fix", root=root)
         assert code == 0 and "error" not in output, output
         assert self.items_of(root)["FamOther.1.1"]["needs"] == ["Alpha.1.2"], self.items_of(root)["FamOther.1.1"]
+
+    def test_fenced_blocks_pair_as_in_commonmark(self) -> None:
+        # a fence closes at the first later fence line of its character, at least as long, with nothing after
+        # it: an empty block does not swallow the text after it, a longer fence holds a shorter one, a tilde
+        # fence is a fence, and an unclosed one runs to the end of the README; neither the reader nor the net
+        # reads a citation inside a block
+        def deps(text):
+            return adversarial_family(**{"Fam/FamOther": "# Roadmap: other\n\n## Layer 1: citing\n\n### 1.1 Cites\n\n"
+                                                         "Text.\n\n### Dependencies\n\n" + text})
+        cases = [("an empty block, then a citation, then a block",
+                  "Alpha §1.2.\n\n```\n```\n\nFamRoute §8.1.\n\n```\nexample\n```\n",
+                  ["Alpha.1.2", "FamRoute.8.1"]),
+                 ("an empty block alone", "Alpha §1.2.\n\n```\n```\n\nFamRoute §9.1.\n", ["Alpha.1.2", "FamRoute.9.1"]),
+                 ("a block of four backticks holding one of three",
+                  "Alpha §1.2.\n\n````markdown\n```\nFamRoute §8.1\n```\nFamRoute §3.1\n````\n\nFamRoute §9.1.\n",
+                  ["Alpha.1.2", "FamRoute.9.1"]),
+                 ("a tilde fence", "Alpha §1.2.\n\n~~~\nFamRoute §8.1\n~~~\n\nFamRoute §9.1.\n",
+                  ["Alpha.1.2", "FamRoute.9.1"]),
+                 ("an unclosed fence", "Alpha §1.2.\n\n```\nFamRoute §8.1\n", ["Alpha.1.2"])]
+        for n, (name, text, needs) in enumerate(cases):
+            root = self.root / f"fence{n}"
+            self.tree(root, deps(text), UMBRELLA)
+            code, output = self.run_script("--fix", root=root)
+            assert code == 0, (name, output)
+            got = self.items_of(root)["FamOther.1.1"]["needs"]
+            assert sorted(got) == needs, (name, got)
+        root = self.root / "fence-excluding"
+        self.tree(root, deps(cases[0][1]), EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 1 and "FamOther.1.1 needs FamRoute §8.1" in output, output
+        code, output = self.run_script(root=root)
+        assert code == 1 and "FamOther.1.1 needs FamRoute §8.1" in output, output
 
     def test_a_title_that_matches_no_heading_is_named(self) -> None:
         # an `exclude_layers` title that no layer heading has excludes nothing and is no error; `--stats` names it

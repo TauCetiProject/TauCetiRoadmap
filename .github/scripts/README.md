@@ -177,7 +177,8 @@ roadmaps' READMEs:
   of an excluded layer stay in the root's area
   of the umbrella file, which has no `sections`, so only `--roadmap-targets`
   keeps the worker out of them.
-- What the exclusion check guarantees is set out below.
+- What the exclusion check does, and what it is known to get wrong, is set out
+  below.
 - The worker rejects a target list with a cycle. A dependency stated on the
   first sentence of a unit's own `*Needs:*` line outranks the others: inside
   each cycle the generator first keeps, among those stated ones, the
@@ -187,7 +188,17 @@ roadmaps' READMEs:
   dependency is dropped that could be put back on its own. Each dropped one is
   recorded in a line starting with `>`.
 
-### What the exclusion check guarantees
+### What the exclusion check does and does not catch
+
+The check is a lint and not a proof. It reads English by rules of thumb and is
+known to err in both directions: some ways of writing a dependency on an
+excluded unit pass, and some statements that name no excluded unit fail. It is
+there to catch the ordinary ways such a dependency gets written. A statement it
+reports should be reworded, and a dependency that matters should be written in a
+plain form: a `*Needs:*` label that opens its line, each reference with its own
+sign and, for another roadmap, that roadmap's name (`§8.1`, `Layer 8`, `Name
+§8.1`, `Name Layer 8`), and a negation in lower case after the label (`no Layer
+8 input`, `Layer 8 is not needed`).
 
 Two checks stand behind `exclude_layers`. The reader's: a unit of the goal whose
 statement of dependency it reads as naming a unit of an excluded layer is an
@@ -239,13 +250,18 @@ the range.
   from the statements of the repository) is none, nor is a word that glosses
   the id before it (`§1.4 Poisson, §1.6`), a word with a colon (`Internal: 3.1`)
   or an id of a list (`Layer B, §A.1`). Where the word stands in its sentence
-  decides nothing (`Kato §12.10 gives …` is a source).
+  decides nothing (`Kato §12.10 gives …` is a source). A source governs the
+  reference right after it and that reference's list, never across `;`, a full
+  stop or a link. A link to an anchor (`[Layer 8](#layer-8-…)`) is no source's,
+  and a reference followed by `of this roadmap`, `from this roadmap`, `in this
+  roadmap`, `above` or `below` is the README's own, whatever name stands before
+  it.
 
 A name the reader did not read is an error of its own kind: the check, and
 `--fix` after writing the files, exit non-zero and name the line; `--stats`
 counts these on a line of their own.
 
-What neither check sees:
+Known gaps. What neither check sees:
 
 - a unit named by description (`the comparison layer`), and one the reader reads
   as another roadmap's (`Alpha §1.2 and §8.1 in FamRoute` names Alpha's §8.1,
@@ -258,18 +274,50 @@ What neither check sees:
   word is taken for an author;
 - an id without a sign, a dot or a letter outside a list (`Layers 3 of the
   proof, 8`), a lettered id with no sign of its own after a phrase, an id in a
-  parenthesis inside a parenthesis.
+  parenthesis inside a parenthesis;
+- a lettered layer named by its bare id, without the word `Layer`
+  (`[P0](#layer-p0-…)`);
+- a range with a sign on both ends, with other words or marks, or of lettered
+  sections (`Layer 3 – Layer 9`, `§3.1 – §9.1`, `3.1 to 9.1`,
+  `Layers 3 up to 9`, `Layers 3, …, 9`, `§§A.1–C.2`), and a range one of whose
+  ends is no heading of the roadmap;
+- a reference after a source in the same list (`Kato §9.1 and Layer 8`);
+- an id in a parenthesis after another roadmap's citation, which is given to
+  that roadmap (`Alpha §1.2 (in the model of 10.1)`);
+- a label that does not open its line (`Some statement. *Needs:* …`, a table
+  cell), a label of another form (`**Dependencies:** Layer 4.`), and a list
+  separated from its label by a blank line;
+- a sign joined to its id by an HTML entity, a tag or a hyphen (`Layer&nbsp;8`,
+  `Layer <b>8</b>`, `Layer-8`), the slug of an item (`FamRoute.Layer8`), and a
+  subsection id that is no heading (`§8.1.2`, `§8.1a`);
+- a roadmap referred to by a pronoun or named in an earlier sentence (`Its
+  Layer 8`).
+
+The check is also known to report where nothing excluded is meant:
+
+- a negation or a consumer's statement that begins with a capital or follows a
+  full stop (`No Layer 8 input.`, `B.1. Used by Layer 8.`), and any such
+  statement in a `Dependencies` subsection of a layer that has sections, whose
+  cues no unit reads;
+- another roadmap's units written with words between the name and the id
+  (`Alpha Layers 3 to 9`, `the Alpha roadmap, Layer 8`, `Alpha, in particular
+  §8.1`);
+- a list of a paper's numbers after one locator word (`Theorems 9.1, 9.2, and
+  8.1 of [HB]`), and a number in a bracketed key or after an author and a comma
+  (`[HB, 8.1]`, `Heath-Brown, 8.1`, `Hartshorne IV, 2.1`).
 
 The net does report, as the README's own, an id that continues a citation past
 a phrase (`Name §2.1, decomposition groups, and §4.1`), a list of a roadmap that
 has no such unit (`Name §5.2, and §§4.3`), a reference after a paper's number
 and `and` (`HNR Theorem 2.1 and §5`), one after a roadmap named in words with
 other letters (`Néron models §5.4`), and one after a roadmap abbreviated by an
-ordinary word (`Foundations 4.3`): write the name again, or a sign on every id. The reader does not read `to` or `through` as a range: statements in the repository write ranges so, and reading
-them would change what those statements need. The net does read them, so such
-a range under a cue (`no Layers 3 to 9 input`) is reported for an excluded layer
-inside it. An `exclude_layers` title that matches no layer heading excludes
-nothing and is no error; `--stats` names it on its own line.
+ordinary word (`Foundations 4.3`): write the name again, or a sign on every id.
+The reader does not read `to` or `through` as a range: statements in the
+repository write ranges so, and reading them would change what those statements
+need. The net does read them, so such a range under a cue (`no Layers 3 to 9
+input`) is reported for an excluded layer inside it. An `exclude_layers` title
+that matches no layer heading excludes nothing and is no error; `--stats` names
+it on its own line.
 
 Only `description`, `goal`, `root` and `exclude_layers` in an umbrella file are
 written by hand; the generator keeps them and writes everything else. In a

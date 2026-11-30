@@ -92,8 +92,10 @@ everything that this needs, read from the READMEs:
   aside by a cue, at that very place. One that is not is an error of its own kind, which the check,
   `--fix` and `--stats` report. The net reads the text as it shows (emphasis, code font and links
   left out, signs in any case) and takes no number of a paper for a roadmap's (`Theorem 2.1`,
-  `Lee I §2.2`). `.github/scripts/README.md` says what the two guarantee and what they miss. A
-  fenced code block in a statement is an example: neither reads it.
+  `Lee I §2.2`). Both are a lint, not a proof: they read English by rules of thumb, catch the
+  ordinary ways such a dependency gets written and are known to err both ways;
+  `.github/scripts/README.md` lists what they are known to miss and to report wrongly. A fenced
+  code block in a statement is an example: neither reads it.
 - An item is named `<Roadmap>.<id>` (`<Roadmap>.Layer<k>` for a layer) from its README
   alone, so that a citation added or removed elsewhere never renames it: by the id its
   heading or label starts with (the other ids of the line, such as `(A1.1)`, are aliases
@@ -1537,10 +1539,6 @@ def _blank(m: re.Match) -> str:
     return " " * len(m.group(0))
 
 
-def _blank_lines(m: re.Match) -> str:
-    return re.sub(r"[^\n]", " ", m.group(0))
-
-
 # a title in italics (`*Dagger spaces*`), whose capitalised words are not a stop; a star against a word
 # character (`MU_*MU`, `P_*`) opens or closes none
 TITLE = re.compile(r"(?<![\w*])\*(?=[^\s*])(?:[^*\n]|\n(?![ \t]*\n))+?(?<=[^\s*])\*(?![\w*])")
@@ -1801,7 +1799,7 @@ class Tree:
         out: list[Ref] = []
         own_ids = {i for _, i in rd.ordered_ids()}
         text = named_in_words(plain_names(rd.text, self.names), self.words, rm.name)
-        text = NET_FENCE.sub(_blank_lines, text)          # a fenced block is an example, not a statement
+        text = blank_fences(text)                         # a fenced block is an example, not a statement
         rm.plain = text
         cites = drop_ambiguous(read_citations(text, self.names, rm.name), own_ids)
         present = present_names(text, self.names, rm.name)
@@ -2007,8 +2005,36 @@ NET_LOCATOR = re.compile(r"\b(?:theorems?|thms?\.?|lemmas?|lemmata|propositions?
 NET_LOCATOR_SEP = re.compile(r"[ \t]*(?:,|\band\b|\bor\b|&|–|—|-)[ \t]*")
 NET_LOCATOR_DASH = re.compile(r"[ \t]*(?:–|—|-)[ \t]*")
 NET_PAREN_LIST = re.compile(r"\([ \t]*[0-9A-Za-z.]+(?:[ \t]*(?:,|\band\b|\bor\b|&|–|-)[ \t]*[0-9A-Za-z.]+)*[ \t]*\)")
+# words after a reference that say it is the README's own (`§8.1 from this roadmap`, `§8.1 above`)
+NET_THIS_ROADMAP = re.compile(r"[ \t\n]*(?:(?:of|from|in)[ \t\n]+this[ \t\n]+roadmap\b|above\b|below\b)", re.I)
 NET_LINK = re.compile(r"\[([^\[\]\n]*)\](?:\([^)\n]*\)|\[[^\]\n]*\])?")    # `[text](#anchor)`, `[text][key]`
-NET_FENCE = re.compile(r"^[ \t]*(```|~~~)[^\n]*\n(?:.*?\n)?[ \t]*\1[^\n]*$", re.M | re.S)
+FENCE_OPEN = re.compile(r" {0,3}(`{3,}|~{3,})(.*)$")
+FENCE_CLOSE = re.compile(r" {0,3}(`{3,}|~{3,})[ \t]*$")
+
+
+def blank_fences(text: str) -> str:
+    """`text` with each fenced code block blanked, line breaks kept, as CommonMark reads them line by line:
+    a block opens at a line of at most three spaces and three backticks or more (with no backtick after
+    them on the line) or three tildes or more, and closes at the first later line of at most three spaces
+    and a fence of the same character, at least as long, with nothing after it but spaces; a block that
+    no line closes runs to the end of the text, as in CommonMark."""
+    out, start, fence, pos = [], None, None, 0
+    for line in text.split("\n"):
+        if fence is None:
+            m = FENCE_OPEN.match(line)
+            if m and not (m.group(1)[0] == "`" and "`" in m.group(2)):
+                start, fence = pos, m.group(1)
+        else:
+            m = FENCE_CLOSE.match(line)
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
+                out.append((start, pos + len(line)))
+                fence = None
+        pos += len(line) + 1
+    if fence is not None:
+        out.append((start, len(text)))
+    for a, b in reversed(out):
+        text = text[:a] + re.sub(r"[^\n]", " ", text[a:b]) + text[b:]
+    return text
 # the label named in a sentence, not opening a statement: before a noun (`the *Needs:* lines`) or after a
 # determiner (`each *Needs:* sentence`, `its *Prerequisites:* clause`)
 NET_LABEL_AS_WORD = re.compile(r"\s*(?:lines?|clauses?|lists?|sentences?|items?|entry|entries|paragraphs?|labels?)\b")
@@ -2210,7 +2236,7 @@ NET_LIST_WORDS = frozenset(("and", "or", "layer", "layers", "section", "sections
 
 _LOWER = r"(?:(?![A-ZÀ-ÞĀ-Ž])[^\W\d_])"
 # what may stand between two references of one source (`Kervaire–Milnor §4, p.510, and §§5–6`)
-NET_SOURCE_GAP = re.compile(r"(?:[ \t\n]*,?[ \t\n]*(?:pp?\.[ \t]*\d+(?:[–-]\d+)?|\([^()\n]*\)))*[ \t\n]*[,;]?[ \t\n]*"
+NET_SOURCE_GAP = re.compile(r"(?:[ \t\n]*,?[ \t\n]*(?:pp?\.[ \t]*\d+(?:[–-]\d+)?|\([^()\n]*\)))*[ \t\n]*,?[ \t\n]*"
                             r"(?:(?:and|or)[ \t\n]+)?")
 NET_IN_LIST = re.compile(r"(?:§§?|\b(?i:layers?|sections?))[ \t]*(?:[\w.]+[ \t]*(?:,|–|—|-|\band\b|\bor\b|&)[ \t]*)*$")
 # The capitalised words that stand right before a reference in the statements of the repository and are
@@ -2769,15 +2795,23 @@ class Goal:
                         for r in refs[bisect.bisect_left(pos, a):bisect.bisect_left(pos, end)]
                         if id(r) in self.consumed and (r.heading or r.target)]
                 source_end, sourced_leads = None, set()   # the references that are a source's: their end, lists
+                links = [(m.start(1), m.end(1), m.group(0)[m.end(1) - m.start():].startswith("](#"))
+                         for m in NET_LINK.finditer(rm.plain, a, end)]    # link texts, and whether to an anchor here
                 for kind, ident, off, frm, plural, lead in net_mentions(seg, tree.names):
                     at = a + src[off]                     # where the id stands in the README
+                    link = next((here for p, e, here in links if p <= at < e), None)
+                    rest = NET_THIS_ROADMAP.search(seg, off + len(ident), net_clause(seg, off)[1])
+                    said = rest is not None and net_list_only(seg[off + len(ident):rest.start()])
+                    mine = said or link is True        # the README's own, said so in words or by a link to here
                     line = bisect.bisect_right(rm.readme.starts, at)
                     if self.excluded_line(rm, line):
                         continue
                     if not rm.readme.lines[no - 1].lstrip().startswith("#"):
                         line = no                    # a *Needs:* paragraph: at its label, as the reader's errors
-                    explicit = net_owner_after(seg, off + len(ident), names, plural)
-                    owner = explicit                 # `§10.1 of Alpha` is Alpha's, whether Alpha has it or not
+                    # `§8.1 from this roadmap` is the README's own whatever stands before it; `§10.1 of Alpha` is
+                    # Alpha's, whether Alpha has it or not
+                    explicit = rm.name if said else net_owner_after(seg, off + len(ident), names, plural)
+                    owner = explicit
                     found = None if owner else net_owner(seg, off, names)
                     if found and net_list_only(seg[found[1]:found[2]]):
                         owner = found[0]                 # the name governs the list (`Alpha 3.1, 2.1`)
@@ -2786,9 +2820,11 @@ class Goal:
                     governed = owner is not None
                     if owner is not None and not explicit and owner != rm.name and not self.net_defines(owner, ident):
                         owner = None                     # that roadmap has no such unit: it may be the README's own
-                    sourced = owner is None and not governed and (lead in sourced_leads or net_attributed(
-                        seg, lead, kind, tree.names) or source_end is not None and source_end <= lead and
-                        NET_SOURCE_GAP.fullmatch(seg, source_end, lead) is not None)
+                    # a link to an anchor here, or `from this roadmap`, says it is no source's (`Import §8.1 from
+                    # this roadmap`, `Kato §9.1; [Layer 8](#…)`)
+                    sourced = owner is None and not governed and not mine and (lead in sourced_leads or net_attributed(
+                        seg, lead, kind, tree.names) or link is None and source_end is not None and
+                        source_end <= lead and NET_SOURCE_GAP.fullmatch(seg, source_end, lead) is not None)
                     if sourced:
                         source_end = max(source_end or 0, off + len(ident))
                         sourced_leads.add(lead)
@@ -2797,6 +2833,8 @@ class Goal:
                     elif sourced:
                         qs = []                          # a source's (`Lee I §2.2`, `AMFSW §4.3`), no roadmap's
                     elif governed:
+                        qs = [rm] if rm in self.excluded_spans else []
+                    elif mine:                           # `§8.1 above`, `[§8.1](#81-…)`: the README's own
                         qs = [rm] if rm in self.excluded_spans else []
                     else:                                # the README's own roadmap, or one named in the clause
                         c0, c1 = net_clause(seg, off)
