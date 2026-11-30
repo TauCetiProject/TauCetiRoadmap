@@ -1,52 +1,38 @@
-<!--tauceti-status:v1 {"roadmap":"Hyperfunctions","to_sha":"93d1fe508e122e53ce5538a8a3994c290753f127","ts":"2026-10-26T01:30:01Z"}-->
+<!--tauceti-status:v1 {"roadmap":"Hyperfunctions","to_sha":"b2350004c40546f72a9ed4f47921b94b9517174e","ts":"2026-11-19T18:22:01+11:00"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"the relative Dolbeault complex, the orientation sheaf, the edge comparison over C in all degrees, derived composition of supports","state":"partial"},{"id":"Layer 1","remaining":"gluing of the one-dimensional quotient presheaf, the Sato sheaf B_M, bundle coefficients and hyperdensities","state":"partial"},{"id":"Layer 2","remaining":"Malgrange top vanishing, FS and duality theory, Stein-ness of polyhedra, compact duality, purity and flabbiness","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 3a","state":"untouched"},{"id":"Layer 4","remaining":"the Cauchy embedding on arbitrary opens and its uniqueness, the embedding in dimension n","state":"partial"},{"id":"Layer 5","state":"untouched"}],"readme_sha":"cee591efee0bdf0a714b3416f4d3cc65e2594026f71ca9bafceb88d3ac08d123","roadmap":"Hyperfunctions","to_sha":"b2350004c40546f72a9ed4f47921b94b9517174e"}-->
 # Status: Hyperfunctions
 
-This file documents the status of the Hyperfunctions roadmap up until `93d1fe5` (2026-10-26T01:30:01Z). There may have been subsequent updates.
+This file documents the status of the Hyperfunctions roadmap up until `b235000` (2026-11-19T18:22:01+11:00). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** HF0's closed-support cohomology works for sheaves of abelian groups. It has local cohomology sheaves, support truncation and FlasqueLocality, but no complex-module version, edge comparison, orientation sheaf or Dolbeault cone. HF1 has only the separated one-dimensional quotient presheaf. HF2's analytic preparation has its first geometric lemmas. Purity, flabbiness, duality and HF3 through HF5 have not begun.
+**At a glance.** Layer 0's supported and local cohomology works for module coefficients, but it has no relative Dolbeault complex and no orientation sheaf. In dimension one the jump formula and a local Cauchy embedding are proved, but the quotient presheaf is not yet a sheaf. Layer 2 has gathered analytic inputs, but none of compact duality, purity or flabbiness is proved. Layers 3, 3a and 5 have not begun.
 
 ### Named results
 
-- **Support truncation**: if the local cohomology sheaves 𝓗_S^q(F) vanish for every q < n, then H_S^q(W, F) = 0 for every q < n and every open W. Purity will feed into this step to give global vanishing ([`subsingleton_supportedH_of_isZero_supportedHSheaf`](https://taucetiproject.org/docs/TauCeti/Topology/Sheaves/LocalCohomology.html#CategoryTheory.Sheaf.subsingleton_supportedH_of_isZero_supportedHSheaf)).
-- **FlasqueLocality**: if each point has a neighbourhood inside which all restrictions are surjective, then every restriction map is surjective. This is proved by Zorn's lemma, for sheaves of sets and for sheaves of modules or abelian groups ([`map_surjective_of_locally_flasque`](https://taucetiproject.org/docs/TauCeti/Topology/Sheaves/Flasque/Locality.html#TopCat.Sheaf.map_surjective_of_locally_flasque)).
-- **Excision for cohomology with supports**: if W′ ⊆ W and S ∩ W ⊆ W′, then restriction gives H_Sⁿ(W, F) ≃ H_Sⁿ(W′, F) in every degree ([`supportedHExcisionEquiv`](https://taucetiproject.org/docs/TauCeti/Topology/Sheaves/SupportedCohomology.html#CategoryTheory.Sheaf.supportedHExcisionEquiv)).
-- **Real compacts are polynomially convex**: every compact K ⊆ ℝⁿ ⊆ ℂⁿ equals its polynomial hull ([`isPolynomiallyConvex_of_forall_im_eq_zero`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/PolynomialHull.html#IsCompact.isPolynomiallyConvex_of_forall_im_eq_zero)). Consequently K lies in the interior of a polynomial polyhedron inside any given neighbourhood ([`exists_subset_interior_polynomialPolyhedron`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/PolynomialHull.html#TauCeti.IsPolynomiallyConvex.exists_subset_interior_polynomialPolyhedron)).
-- **One-dimensional hyperfunctions form a separated presheaf**: a class in O(ℂ ∖ ℝ)/O(W(U)) that vanishes on each member of an open cover is zero ([`oneDimBoundaryPresheaf_isSeparated`](https://taucetiproject.org/docs/TauCeti/Analysis/Hyperfunction/OneDimensional.html#TauCeti.Hyperfunction.oneDimBoundaryPresheaf_isSeparated)).
+- **The Sokhotski–Plemelj formula**: for a compactly supported distribution u on ℝ, the jump C_u(x + iγ) − C_u(x − iγ) of its Cauchy transform tends to u as γ → 0. This is §4.2's jump formula, proved under the name [`tendsto_integral_smul_cauchyTransform_sub`](https://taucetiproject.org/docs/TauCeti/Analysis/Hyperfunction/Plemelj.html#Distribution.tendsto_integral_smul_cauchyTransform_sub).
+- **The Cauchy class determines the distribution**: on an open V with compact closure in Ω, the class of the Cauchy transform of u in O(ℂ ∖ ℝ)/O(W(V)) vanishes exactly when u vanishes on V ([`cauchyClass_eq_zero_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Hyperfunction/Localization.html#TauCeti.Hyperfunction.cauchyClass_eq_zero_iff)). This is the local form of injectivity of the one-dimensional embedding.
+- **The degenerate edge comparison**: if 𝓗_S^q(F) = 0 for q ≠ n, then H_Z^(n+j)(W, F) ≅ H_Z^j(W, 𝓗_Sⁿ(F)) for closed Z ⊆ S, in every degree j, for abelian sheaves ([`supportedHPresheafEdgeIso`](https://taucetiproject.org/docs/TauCeti/Topology/Sheaves/LocalCohomology/Basic.html#CategoryTheory.Sheaf.supportedHPresheafEdgeIso)). For module coefficients only j = 0 is proved ([`supportedModuleHEdgeEquiv`](https://taucetiproject.org/docs/TauCeti/Topology/Sheaves/LocalCohomology/Edge.html#CategoryTheory.Sheaf.supportedModuleHEdgeEquiv)).
+- **Top-degree ∂̄-exactness from the Poisson equation**: a solution of Δv = 4f on an open set of ℂⁿ gives an explicit (0, n−1)-form whose ∂̄ is f dz̄₁ ∧ ⋯ ∧ dz̄ₙ ([`exists_contDiffOn_delBarCoeff_univ_eq_of_sum_iteratedFDeriv_eq`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/Wirtinger/TopDegree.html#TauCeti.exists_contDiffOn_delBarCoeff_univ_eq_of_sum_iteratedFDeriv_eq)). This is the last step of §2.0a's route to Malgrange's top-degree vanishing.
+- **Schauder's theorem**: a bounded operator between real or complex Banach spaces is compact exactly when its adjoint is ([`isCompactOperator_precomp_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/Compact/Adjoint.html#ContinuousLinearMap.isCompactOperator_precomp_iff)).
 
 ### Notable definitions and infrastructure
 
-- **Cohomology with closed supports** [`supportedH`](https://taucetiproject.org/docs/TauCeti/Topology/Sheaves/SupportedCohomology.html#CategoryTheory.Sheaf.supportedH) is Ext out of the relative free sheaf, following the roadmap's Q_S recipe. It is functorial in the open set and in enlarging the support, and it has long exact sequences for pairs, triples and supports Z ⊆ S.
-- **Local cohomology sheaves** [`supportedHSheaf`](https://taucetiproject.org/docs/TauCeti/Topology/Sheaves/LocalCohomology.html#CategoryTheory.Sheaf.supportedHSheaf) sheafify W ↦ H_Sⁿ(W, F). They are supported in S, equal Γ_S(F) in degree zero and vanish for flasque F in positive degrees. These are the objects that purity and the orientation sheaf 𝓗_Mⁿ(ℤ_X) will be stated with.
-- **The one-dimensional boundary quotient** [`OneDimBoundaryQuotient`](https://taucetiproject.org/docs/TauCeti/Analysis/Hyperfunction/OneDimensional.html#TauCeti.Hyperfunction.OneDimBoundaryQuotient) is O(ℂ ∖ ℝ)/O(W(U)), the explicit dimension-one model the roadmap prescribes.
+- **Supported cohomology with module coefficients**, [`supportedModuleH`](https://taucetiproject.org/docs/TauCeti/Topology/Sheaves/SupportedCohomology/Module.html#CategoryTheory.Sheaf.supportedModuleH), is Ext out of the relative free sheaf Q_S(W). Flasque resolutions compute it, and it is the coefficient setting the roadmap works in.
+- **The Cauchy class** [`cauchyClass`](https://taucetiproject.org/docs/TauCeti/Analysis/Hyperfunction/Localization.html#TauCeti.Hyperfunction.cauchyClass) sends a distribution on Ω to a one-dimensional hyperfunction on each relatively compact V. It is independent of the cutoff and natural under both restrictions, so it is ready to be glued into the embedding of §4.2.
+- **The strong dual of a compact inductive limit**, [`strongDualEquiv`](https://taucetiproject.org/docs/TauCeti/Analysis/LocallyConvex/CompactInductiveLimit.html#TauCeti.dualProjectiveLimit.strongDualEquiv), identifies it with the projective limit of the stage duals. It is the tool for making A[K] DFS.
 
 ### Roadmap coverage
 
-**HF0 is partial.** Already proved:
-- the supported-section functor (left exact)
-- supported cohomology and its sequences for pairs, triples and supports
-- excision and flasque acyclicity
-- the sheaves 𝓗_S^q, with support truncation
-- FlasqueLocality
-
-All of this is for abelian-group coefficients. Still missing from HF0:
-- the `ModuleCat ℂ` theory and its coefficient comparisons
-- the derived-functor comparison
-- the degenerate edge comparison
-- the Dolbeault relative cone
-- the orientation sheaf
-- the finite-product and twist corollaries of FlasqueLocality
-
-**HF1 is partial only in dimension one.** The quotient presheaf is separated, but gluing and all higher-dimensional and bundle constructions are absent. **HF2's analytic preparation has begun only at its edges.** The filled compact exhaustion for Malgrange top vanishing ([`exists_isFilledIn_compact_exhaustion`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Module/Exhaustion.html#IsOpen.exists_isFilledIn_compact_exhaustion)) is there, and so are HF2.1a's polynomial convexity and polyhedron neighbourhoods. Still missing from that layer are the harmonic Runge lemma, Malgrange's theorem itself, the FS/DFS duality, current regularization and Stein duality. **HF2.1 through HF2.3, HF3, HF3a, HF4 and HF5 are untouched.**
+**Layer 0 is partial.** §0.1 has the module-coefficient theory, derived functors as Ext, the scalar and forgetful comparisons, underived composition of supports and support truncation; the edge comparison is complete only for abelian coefficients. Missing from §0.1 are the formulation on `DerivedCategory.Plus`, derived composition of supports and the twist by an orientation local system. All of §0.2 (the relative Dolbeault complex) and §0.3 (the orientation sheaf) is missing. **Layer 1 is partial only through §1.3**: the quotient presheaf is separated but not a sheaf, and §§1.1, 1.2 and 1.4 are untouched. **Layer 2 is partial.** §2.0a has the filled exhaustion, analyticity of harmonic functions, the multipole expansion and the Δ-to-∂̄ step, but not harmonic Runge or the exhaustion limit. §2.0e has Schauder and compact inductive-limit duality. §2.1a has polynomial polyhedra with their plurisubharmonic exhaustion but no Stein conclusion. **Layer 4 is partial in dimension one**: it has the jump formula and the local Cauchy class, but not the embedding on arbitrary opens or §§4.1 and 4.3–4.6. **Layers 3, 3a and 5 are untouched**; only the delta-series divergence that §5.2 contrasts with exists.
 
 ## The frontier
 
-- **Degenerate edge comparison**: prove H_Z^(n+j)(W, F) ≃ H_Z^j(S, 𝓗_Sⁿ(F)) when 𝓗_S^q(F) = 0 for q ≠ n. This is the companion to support truncation and needs the local hypercohomology filtration. Flabbiness and the identification of B(U) with relative cohomology both use it.
-- **Complex-module coefficients**: rebuild the supported theory and 𝓗_S^q for `TopCat.Sheaf (ModuleCat ℂ)`, then compare it with the underlying abelian groups, as the roadmap requires.
-- **Gluing for one-dimensional hyperfunctions**: prove the existence half of the sheaf condition for the quotient presheaf. This needs H¹(U, O) = 0 for open U ⊆ ℂ, which GlobalHolomorphicFunctions GH0 supplies.
-- **Stein interiors of polynomial polyhedra**: the exact description of int P and the plurisubharmonic exhaustion that makes it Stein are still missing. They need R3.1's strictly psh criterion, and HF2.1a's compact-acyclicity argument depends on them.
-- **Harmonic Runge and Malgrange top vanishing**: with the filled exhaustion in hand, the remaining steps are the Newton potential, the multipole expansion and the Runge density argument. That argument depends on K5a's compact-distribution dual.
+- **The Cauchy embedding in dimension one**: uniqueness of `IsCauchyEmbedding` needs only cutoffs, restriction and separatedness, all present. Existence and the full embedding need `oneDimBoundaryPresheaf_isSheaf`, which waits on Cousin I on open subsets of ℂ from GlobalHolomorphicFunctions §7.4.
+- **The edge comparison over ℂ**: transport the abelian all-degree edge comparison to complex coefficients through the coefficient comparisons, and prove 𝓗_S^q(F ⊗ L) ≃ 𝓗_S^q(F) ⊗ L for an orientation local system L.
+- **Malgrange top vanishing**: the Δ-to-∂̄ step is done. What remains is solving Δv = 4f on an arbitrary open set, which needs the Newton potential of a compact distribution, harmonic Runge by Hahn–Banach and the exhaustion limit, plus the (p, q) sign for p ≥ 1. The separation step needs ComplexKahlerGeometry §5.3's compact-distribution dual.
+- **The orientation sheaf**: define or_(M/X) = 𝓗ⁿ_M(ℤ_X), compute its stalks in normal coordinates and prove the square pairing. Every definition of Layer 1 depends on it.
+- **The relative Dolbeault complex**: build A^(p,•)(W, W ∖ S) in the relative coordinates and identify it with H^q_S(W, Ω^p). This needs ComplexKahlerGeometry §2.5's Dolbeault resolution.
