@@ -722,8 +722,9 @@ element `τ`, which lies in it).
 ### 5.5 The period map
 
 *Origin:* adapted from the published primitive comparison theorem and period isomorphism (Scholze (2013),
-Theorems 1.3 and 5.1): here, for the cohomology of functors, with the period coefficients of any period ring pair, as
-natural and Galois-equivariant maps that are bijective for proper charted schemes.
+Theorems 1.3 and 5.1 for the primitive comparison, Theorem 8.4 for the period isomorphism): here, for the cohomology
+of functors, with the period coefficients of any period ring pair, as natural and Galois-equivariant maps that are
+bijective for proper charted schemes.
 
 *Method of the formal proof:* `J_Y` extends scalars from `ℤ_p` to `K`, applies the map of the conventions
 (*Flat base change*) from `K ⊗_{ℤ_p} Hⁿ(Y_Ω, ℤ_p)` to the cohomology of `Y_Ω` with coefficients `K ⊗_{ℤ_p} W(LC)`,
