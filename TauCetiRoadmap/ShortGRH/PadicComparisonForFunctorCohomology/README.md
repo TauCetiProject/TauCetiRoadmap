@@ -61,8 +61,8 @@ CohomologyOfFunctorsOnTestRings Layer 8 (Comparison with the standard theory), s
 finiteness theorem for étale cohomology (5.2); the comparison with tilted coefficients plays the part of the primitive
 comparison theorem of the literature (PadicHodgeTheory §2.7), but its two sides are cohomologies of functors, and no
 section identifies them with the two sides of that theorem. In (2), for proper `Y` the source of the period map is
-`K ⊗ Hⁿ_ét(Y_Ω, ℚ_p)`, where `Hⁿ_ét(Y_Ω, ℚ_p)` is finite-dimensional with a continuous Galois action when `Y` is
-charted over `Ω`, and its target is cohomology on `p`-adic tests (8.1). In (3), `v` is a vector of
+`K ⊗ Hⁿ_ét(Y_Ω, ℚ_p)`, where `Hⁿ_ét(Y_Ω, ℚ_p)` is finite-dimensional with a continuous Galois action, and its
+target is cohomology on `p`-adic tests (8.1). In (3), `v` is a vector of
 `ℂ_p ⊗ H^{q+h}_ét(Y_Ω, ℚ_p)` of Hodge–Tate weight `h`, and so lies in the summand of index `h` of the Hodge–Tate
 decomposition (8.1, 8.2). In (4), `Hⁿ_ét(Y_Ω, ℚ_p)` is crystalline in Fontaine's sense for the decomposition group,
 and the relation reads `Σ m_i (φ^{a_i} ⊗ u_i^*) = 0` on `D_cris`, `φ` the Frobenius of `B_cris` (8.1, 8.3); for `Y`
@@ -336,9 +336,9 @@ cohomology on the v-site and gives this statement only through an identification
 
 The name *v-descent* in (b) records the part the statement plays in the route. In the literature, v-descent and the
 vanishing, exact or almost, of higher v-cohomology are statements about sheaves for the v-topology on perfectoid
-spaces (DiamondsAndVStacks §§D2.7, D2.8); (b) and (c) are statements about `Ext` groups of functors on perfect
-`O♭`-algebras and on `p`-adic tests, with the maximal ideal `𝔪` in the coefficients where the published statement for
-`O⁺` is an almost vanishing.
+spaces (DiamondsAndVStacks §§D2.7, D2.8) and on perfect schemes (Bhatt and Scholze (2017), Theorem 4.1); (b) and (c)
+are statements about `Ext` groups of functors on perfect `O♭`-algebras and on `p`-adic tests, with the maximal ideal
+`𝔪` in the coefficients where the published statement for `O⁺` is an almost vanishing.
 
 *Needs:* 1.1, 1.2, 1.3 (b); CohomologyOfFunctorsOnTestRings §§1.1, 2.3 (covers, Čech descent, relative functors);
 Tau Ceti `Algebra.TensorProduct.perfectRing` (tensor products of perfect algebras perfect).
@@ -1272,7 +1272,8 @@ automorphisms of `Ω` over `R`, which act on both sides as in the Conventions.
 
 (a) (Finiteness and continuity.) If `Y` is proper and charted over `Ω`, then `Hⁿ_ét(Y_Ω, ℚ_p)` is finite-dimensional
 over `ℚ_p`, and for every field `L` with `R → L → Ω` the action of `Gal(Ω/L)` on it is continuous in the sense of 5.3
-(b).
+(b). For étale cohomology both hold for every proper `Y`, charted or not (CohomologyOfFunctorsOnTestRings §8.3 (b);
+EtaleCohomologyFoundations §§F.4.4, F.4.6); (a) records what 5.3 gives through `ι_Y`.
 
 (b) (Period map.) In the situation of 5.5, for proper `Y` the maps
 `J_Y ∘ (1 ⊗ ι_Y)^{−1} : K ⊗_{ℚ_p} Hⁿ_ét(Y_Ω, ℚ_p) → Hⁿ(S ↦ Y(S), Ψ)` are natural for maps of proper `R`-schemes,
@@ -1482,7 +1483,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
   F.4.6 (Smooth base change in the rotated square; Finiteness, Artin vanishing and generic acyclicity; Classical
   realization and finite-level cohomology limits; Integral finiteness, perfectness and derived reduction; Rational
   realization and finite-dimensional cohomology; Continuous actions and finite-level operation comparison)
-  (Conventions; the paragraphs *In standard terms* of 5.2 and 5.3; 8.2, 8.3).
+  (Conventions; the paragraphs *In standard terms* of 5.2 and 5.3; 8.1 (a), 8.2, 8.3).
 - The Galois invariants of `ℂ_p(r)`, `A_cris` and `B_cris` with the map `A_cris → A_max`, and the Hodge–Tate
   decomposition and crystalline comparison for proper smooth varieties: PadicHodgeTheory §§0.1, 0.4, 0.5, 8.1 (The
   completed algebraic closure and Tate–Sen descent; Crystalline periods and divided Frobenius; Maximal periods,
