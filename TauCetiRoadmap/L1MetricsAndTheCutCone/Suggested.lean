@@ -1,18 +1,22 @@
 import Mathlib
 
 /-!
-# ℓ¹-embeddable finite metrics and the cut cone
+# ℓ¹-embeddable finite metrics and the cut cone: target signatures
 
-Statements of the roadmap `L1MetricsAndTheCutCone`; see `README.md` for routes and sources.
+**This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
+headline theorems against the pinned Mathlib, each with `sorry`, together with the definitions
+they need; every definition has a real body. Every headline theorem of the README is statable at
+the pins and is stated here. The README's routes and Checks are not restated.
+
 A distance function on a finite type `X` is a function `d : X → X → ℝ`. Layer 1 defines cut
-semimetrics, the cut cone, ℓ¹- and hypercube embeddings and proves the Assouad–Deza theorem with
-its dimension and integrality refinements. Layer 2 proves that ℓ¹ distances are hypermetric and
-hypermetric distances are of negative type. Layer 3 settles four and five points and gives the
-examples `K₂,₃` and `K₁,₁,₃`. Layer 4 embeds cycles in hypercubes and Euclidean configurations
-in ℓ¹.
+semimetrics, the cut cone, ℓ¹- and hypercube embeddings, proves the Assouad–Deza theorem with its
+dimension and integrality refinements, and proves that the cut cone is closed. Layer 2 proves that
+ℓ¹ distances are hypermetric and hypermetric distances are of negative type. Layer 3 settles four
+and five points and gives the examples `K₂,₃` and `K₁,₁,₃`. Layer 4 embeds cycles in hypercubes
+and Euclidean configurations in ℓ¹.
 -/
 
-namespace L1MetricsAndTheCutCone
+namespace TauCetiRoadmap.L1MetricsAndTheCutCone
 
 open Finset
 
@@ -56,6 +60,9 @@ is hypercube-embeddable. -/
 theorem exists_isHypercubeEmbeddable_nsmul {d : X → X → ℝ} (hq : ∀ x y, ∃ q : ℚ, d x y = q)
     (hd : IsL1Embeddable d) :
     ∃ N : ℕ, 0 < N ∧ IsHypercubeEmbeddable (fun x y ↦ (N : ℝ) * d x y) := sorry
+
+/-- **1.4** The cut cone of a finite type is closed in `X → X → ℝ`. -/
+theorem isClosed_cutCone : IsClosed (cutCone X : Set (X → X → ℝ)) := sorry
 
 /-! ## Layer 2: hypermetric and negative type inequalities -/
 
@@ -131,4 +138,4 @@ theorem not_isHypercubeEmbeddable_cycleGraph_of_odd {n : ℕ} (hn : Odd n) (h3 :
 theorem isL1Embeddable_euclidean_dist {p : ℕ} (x : X → EuclideanSpace ℝ (Fin p)) :
     IsL1Embeddable (fun i j ↦ dist (x i) (x j)) := sorry
 
-end L1MetricsAndTheCutCone
+end TauCetiRoadmap.L1MetricsAndTheCutCone
