@@ -1,11 +1,11 @@
 # Roadmap: oscillation matrices and small vibrations
 
 **Summary.** A real square matrix is totally nonnegative when all its minors are nonnegative,
-totally positive when all are positive, and oscillatory (Gantmacher and Krein) when it is
-totally nonnegative and some positive power of it is totally positive. Oscillatory matrices are
-the matrix form of the vibrating string: Green's matrices of strings with beads and the Jacobi
-matrices of their stiffness are oscillatory, and the spectral theory of an oscillatory matrix is
-a discrete Sturm theory. This roadmap states that theory.
+totally positive when all are positive, and oscillatory (Gantmacher and Krein) when it is totally
+nonnegative and some positive power of it is totally positive. Oscillatory matrices are the matrix
+form of the vibrating string: Green's matrices of strings with beads are oscillatory, and so are
+their inverses after the sign change `D K D`, which are Jacobi matrices, and the spectral theory of
+an oscillatory matrix is a discrete Sturm theory. This roadmap states that theory.
 
 Headline theorems, for real `n × n` matrices:
 
@@ -51,7 +51,8 @@ SpecialFunctionsOrthogonalPolynomialsGeneral.
   writes TP for our totally nonnegative and STP for our totally positive.
 - Indices start at `0`. Eigenvalues are listed in decreasing order `e 0 > e 1 > ⋯`, so the
   sources' statements "`u_k` has `k − 1` sign changes" and "`q − 1 ≤ S⁻ ≤ S⁺ ≤ p − 1`" become
-  "`u k` has `k` sign changes" and "`p ≤ S⁻ ≤ S⁺ ≤ q`" here.
+  "`u k` has `k` sign changes" and "`p ≤ S⁻ ≤ S⁺ ≤ q`" here; the letters are exchanged as well
+  as shifted (Pinkus sums from `q` to `p`, 2.2 here from `p` to `q`).
 - For `x : Fin n → ℝ`, `S⁻(x)` is `(List.ofFn x).signVariations` (Mathlib's
   `List.signVariations`): the sign changes after the zero entries are deleted; the zero vector has
   `0`. `S⁺(x)` is `maxSignVariations x`, the largest number of sign changes obtained by replacing
@@ -183,7 +184,8 @@ of `A ^ m` into that of `B ^ m`.
 
 ### Examples
 
-- Green's matrices of strings and their stiffness matrices (Layer 4) are oscillatory.
+- Green's matrices of strings (Layer 4) are oscillatory; their stiffness matrices `K` are not
+  (the entries next to the diagonal are negative), and `D K D` is, by 1.3.
 - The powers `M ^ 1, M ^ 2, M ^ 3` of 1.2's Check for sizes `3, 4, 5`.
 
 ### Dependencies
@@ -235,7 +237,8 @@ entries `λ_i ^ m`), all real, positive and distinct, so each `μ_i = μ_i ^ n /
 real and positive, and the `μ_i` are distinct (Pinkus 1996, proof of Theorem 5.2, first
 paragraph).
 
-*Needs:* 1.1 and its route, 1.2; Tau Ceti `Module.Basis.toMatrix_exteriorPower_map`,
+*Needs:* 1.1 and its route, 1.2; ClassicalErgodicTheory 8.6, item 1 (or the argument in the
+route); Tau Ceti `Module.Basis.toMatrix_exteriorPower_map`,
 `Matrix.exists_mulVec_eq_smul_of_pos`, `Matrix.IsIrreducible.rootMultiplicity_charpoly_eq_one`,
 `Matrix.norm_le_of_mulVec_le_smul`, `Matrix.IsIrreducible.mulVec_eq_smul_of_smul_le_mulVec`;
 Mathlib `exteriorPower.map_comp`, `Module.End.exists_eigenvalue`,
@@ -386,7 +389,8 @@ still strictly decreasing, and 2.2 applies to it.
 
 ### Examples
 
-- The stiffness matrix of the beaded string, conjugated by `D` (4.2's route).
+- The stiffness matrix of the beaded string, conjugated by `D`: oscillatory by 1.3 applied to
+  the Green's matrix of 4.2, since `K = G⁻¹`.
 
 ### Dependencies
 
@@ -498,7 +502,11 @@ of Perron's theorem (every other eigenvalue strictly smaller in modulus), Kronec
 the eigenvalues of compound matrices and the closure of total nonnegativity under products are
 not in the pinned libraries; the routes of 1.1 and 2.1 prove them.
 
-Stated by other roadmaps on main and not restated: the Jacobi matrix of a three-term recurrence,
+Stated by other roadmaps on main and not restated: the finite Perron–Frobenius theorem for
+primitive nonnegative matrices, with the spectral radius a simple eigenvalue strictly dominating
+the others (ClassicalErgodicTheory 8.6, item 1; a matrix with positive entries is primitive, and
+the short argument in the route of 2.1 is an alternative); the Jacobi matrix of a three-term
+recurrence,
 its characteristic polynomial and its symmetrization (SpecialFunctionsOrthogonalPolynomialsGeneral
 1.3), the reality and simplicity of the zeros of orthogonal polynomials and their strict
 interlacing (same roadmap, 5.1, 5.4, 7.1), which in matrix form is the interlacing of the
