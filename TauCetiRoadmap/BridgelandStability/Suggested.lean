@@ -21,14 +21,17 @@ Definition A.3).
 
 Headline theorems stated here:
 
-* the t-structure of a slicing at `a` has heart `P((a, a + 1])` (Layer 1; Bridgeland,
-  Proposition 5.3 and Lemma 3.2);
+* every slicing has, at each `a`, a t-structure with aisle `P((a, ∞))`, coaisle `P((-∞, a + 1])`
+  and heart `P((a, a + 1])` (Layer 1; Bridgeland, Proposition 5.3 and Lemma 3.2);
 * Bridgeland's deformation theorem in its support-property form (Layer 5; Bridgeland,
   Theorem 1.2; Bayer–Macrì–Stellari, Proposition A.5): the central charge map
   `Stab_Λ(C) → Hom(Λ, ℂ)` is a local homeomorphism, and, more effectively, restricted to the
   component of a preimage it is a covering of the component of central charges whose kernel is
   `Q`-negative definite;
-* the action of `ℂ` on `Stab_Λ(C)` (Layer 6).
+* the action of `ℂ` on `Stab_Λ(C)`, characterized by its formulas (Layer 6).
+
+Every headline theorem assumes `[IsTriangulated C]`, as the README's Convention 1 requires from
+§0.3 on; the structures themselves need only a pretriangulated category.
 
 Headline theorems of the README that are not stated here, because they need definitions this
 file does not prototype: the equivalence of pre-stability conditions with pairs of a bounded
@@ -107,13 +110,12 @@ noncomputable def edist (s t : Slicing C) : ℝ≥0∞ :=
 
 /-! ## Layer 1: slicings and bounded t-structures -/
 
-/-- The t-structure of a slicing at `a ∈ ℝ`: `D^{≤ 0} = P((a, ∞))` and `D^{≥ 0} = P((-∞, a + 1])`
-(Bridgeland, proof of Proposition 5.3, there with `a = 0`). It is bounded. -/
-noncomputable def tStructure (s : Slicing C) (a : ℝ) : TStructure C := sorry
-
-/-- The heart of the t-structure of a slicing at `a` is `P((a, a + 1])`. -/
-theorem heart_tStructure (s : Slicing C) (a : ℝ) :
-    (s.tStructure a).heart = s.interval (Set.Ioc a (a + 1)) := by
+/-- The t-structure of a slicing at `a ∈ ℝ` (Bridgeland, proof of Proposition 5.3, there with
+`a = 0`): a t-structure with `D^{≤ 0} = P((a, ∞))` and `D^{≥ 0} = P((-∞, a + 1])`, whose heart is
+`P((a, a + 1])`. These properties determine it; the README constructs it as `s.tStructure a`. -/
+theorem exists_tStructure [IsTriangulated C] (s : Slicing C) (a : ℝ) :
+    ∃ t : TStructure C, t.le 0 = s.interval (Set.Ioi a) ∧
+      t.ge 0 = s.interval (Set.Iic (a + 1)) ∧ t.heart = s.interval (Set.Ioc a (a + 1)) := by
   sorry
 
 end Slicing
@@ -183,7 +185,7 @@ variable [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
 /-- **Bridgeland's deformation theorem** (Bridgeland, Theorem 1.2, in the support-property form
 of Bayer–Macrì–Stellari, Proposition A.5): the central charge map `Stab_Λ(C) → Hom(Λ, ℂ)` is a
 local homeomorphism. -/
-theorem isLocalHomeomorph_Z :
+theorem isLocalHomeomorph_Z [IsTriangulated C] :
     IsLocalHomeomorph (fun σ : StabilityCondition v => σ.Z) := by
   sorry
 
@@ -197,7 +199,7 @@ component of `σ.Z` in the set of central charges with `Q`-negative definite ker
 the connected component of `σ` in the preimage of `U`. Then every point of `𝒰` satisfies the
 support property with respect to the same `Q`, and the central charge map restricts to a covering
 map `𝒰 → U`. -/
-theorem isCoveringMap_Z_restrict (σ : StabilityCondition v) (Q : QuadraticForm ℝ (ℝ ⊗[ℤ] Λ))
+theorem isCoveringMap_Z_restrict [IsTriangulated C] (σ : StabilityCondition v) (Q : QuadraticForm ℝ (ℝ ⊗[ℤ] Λ))
     (hσ : σ.SupportProperty Q) :
     let U := connectedComponentIn (negDefKernelCharges Q) σ.Z
     let 𝒰 := connectedComponentIn ((fun τ : StabilityCondition v => τ.Z) ⁻¹' U) σ
@@ -208,17 +210,12 @@ theorem isCoveringMap_Z_restrict (σ : StabilityCondition v) (Q : QuadraticForm 
 
 /-! ## Layer 6: group actions -/
 
-/-- The action of `ℂ` on `Stab_Λ(C)`: `λ` sends `(Z, P)` to `(exp (-iπλ) Z, P')` with
-`P' φ = P (φ + Re λ)` (README, §6.2). -/
-noncomputable instance complexAddAction : AddAction ℂ (StabilityCondition v) := sorry
-
-theorem complexAddAction_Z (l : ℂ) (σ : StabilityCondition v) :
-    (l +ᵥ σ : StabilityCondition v).Z =
-      Complex.exp (-(Real.pi : ℂ) * l * Complex.I) • σ.Z := by
-  sorry
-
-theorem complexAddAction_slicing (l : ℂ) (σ : StabilityCondition v) (φ : ℝ) :
-    (l +ᵥ σ : StabilityCondition v).slicing.P φ = σ.slicing.P (φ + l.re) := by
+/-- The action of `ℂ` on `Stab_Λ(C)` (README, §6.2): an additive action in which `λ` sends
+`(Z, P)` to `(exp (-iπλ) Z, P')` with `P' φ = P (φ + Re λ)`. These formulas determine it. -/
+theorem exists_complexAddAction [IsTriangulated C] :
+    ∃ _ : AddAction ℂ (StabilityCondition v), ∀ (l : ℂ) (σ : StabilityCondition v),
+      (l +ᵥ σ).Z = Complex.exp (-(Real.pi : ℂ) * l * Complex.I) • σ.Z ∧
+        ∀ φ : ℝ, (l +ᵥ σ).slicing.P φ = σ.slicing.P (φ + l.re) := by
   sorry
 
 end TauCetiRoadmap.BridgelandStability

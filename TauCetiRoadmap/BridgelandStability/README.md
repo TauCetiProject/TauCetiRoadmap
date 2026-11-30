@@ -6,7 +6,7 @@ indexed by real numbers `φ`, the semistable objects of phase `φ`. It satisfies
 `P(φ + 1) = P(φ)[1]` and has no nonzero maps from higher to lower phase. Every object has a
 Harder–Narasimhan filtration whose factors are semistable with strictly decreasing phases. The
 central charge is an additive map `Z` to `ℂ`, and it sends each nonzero semistable object of phase
-`φ` onto the open ray through `exp(iπφ)`. Following Kontsevich–Soibelman, the central charge
+`φ` to a point of the open ray through `exp(iπφ)`. Following Kontsevich–Soibelman, the central charge
 factors through a class map `v : K₀(D) → Λ` to a finitely generated free abelian group, and the
 stability condition must satisfy the *support property*: some quadratic form `Q` on `Λ ⊗ ℝ` is
 negative definite on the kernel of `Z` and nonnegative on the classes of semistable objects.
@@ -59,6 +59,10 @@ is not blocked behind an unrelated section. `Suggested.lean` prototypes the cent
 (`HNFiltration`, `Slicing`, `PreStabilityCondition`, `StabilityCondition`, the topology) and
 states the t-structure of a slicing (§1.2), the deformation theorem in both forms (§5.1) and the
 action of `ℂ` (§6.2). The prototypes are suggested forms; the README is the specification.
+
+Names in code font that are not declared in `Suggested.lean` or in a supplier, such as
+`s.phiPlus`, `σ.mass`, `StabilityFunction` or `GL2PlusCover`, are proposed names for the objects a
+target constructs. An implementation may choose other names.
 
 ## Conventions
 
@@ -258,18 +262,27 @@ For a slicing `s` and `a : ℝ`, construct `s.tStructure a : TStructure C` with
 `le 0 = s.interval (Set.Ioi a)` and `ge 0 = s.interval (Set.Iic (a + 1))`, and prove:
 
 - it is bounded;
-- `heart_tStructure`: its heart is `s.interval (Set.Ioc a (a + 1))`
-  (Bridgeland, proof of Proposition 5.3);
+- its heart is `s.interval (Set.Ioc a (a + 1))` (Bridgeland, proof of Proposition 5.3;
+  `exists_tStructure` in `Suggested.lean` states the existence of such a t-structure);
 - `(s.tStructure (a + 1)).le n = (s.tStructure a).le (n − 1)` and
   `(s.tStructure (a + 1)).ge n = (s.tStructure a).ge (n − 1)` for every integer `n`;
-- the abelian heart `s.interval (Set.Ioc a (a + 1))` contains every `P(φ)`, `a < φ ≤ a + 1`, as an
-  abelian full subcategory closed under extensions, kernels and cokernels of maps between its
-  objects (Bridgeland, Lemma 5.2). In particular each `P(φ)`, as a full subcategory of `C`, is
-  abelian, and the structure does not depend on `a`.
+- each `P(φ)` with `a < φ ≤ a + 1` lies in the heart `s.interval (Set.Ioc a (a + 1))` and is closed
+  under extensions there.
+
+A slice `P(φ)` of a bare slicing need not be abelian: that needs a central charge (§2.2).
 
 *Needs:* §§0.3, 1.1.
 
 **Checks.**
+- A slicing whose slices are not abelian. Let `A` be the finite-dimensional representations of the
+  quiver `1 → 2`, with `0 → S₂ → P₁ → S₁ → 0` as in the Checks of §2.1, and `C = D^b(A)`. Fix
+  `0 < ψ < φ ≤ 1` and put `P(φ + n) = add(P₁[n], S₁[n])`, `P(ψ + n) = add(S₂[n])` for `n ∈ ℤ`,
+  and `P` zero elsewhere. Since `Hom(P₁, S₂) = Hom(S₁, S₂) = 0` and negative Ext groups vanish,
+  there are no maps from higher to lower phase, and every object, a sum of shifts of `S₁`, `S₂` and
+  `P₁`, has an HN filtration; the heart `P((0, 1])` is `A`. The map `P₁ → S₁` between objects of
+  `P(φ)` has kernel `S₂ ∈ P(ψ)` in the heart, and inside `add(P₁, S₁)` it is a monomorphism and an
+  epimorphism that is not an isomorphism, so `P(φ)` is not abelian. No central charge is compatible
+  with this slicing: `Z(P₁) = Z(S₁) + Z(S₂)` cannot hold with phases `φ, φ, ψ`.
 - For the slicing of a bounded heart `A` (§1.1), `s.tStructure 0` and `s.tStructure (1/2)` both
   have heart `P(1) = A`, since `(0, 1]` and `(1/2, 3/2]` contain the same single integer, so
   `a ↦ s.tStructure a` is not injective; `s.tStructure 1` has heart `P(2) = A[1]`.
@@ -329,8 +342,13 @@ Fix `[EssentiallySmall.{w} C]`, `Λ` and `v : TriangulatedK0 C →+ Λ` as in Co
   zero.
 - `Z(v[E]) = Σᵢ Z(v[Aᵢ])` over the HN factors.
 - The classes `v[E]` of semistable objects generate the image of `v`.
+- **Bridgeland, Lemma 5.2.** For a pre-stability condition `σ` and every `φ`, the slice
+  `σ.slicing.P φ` is closed under kernels and cokernels in the abelian heart `P((φ − 1, φ])` of
+  §1.2, and so is an abelian full subcategory of `C`. The proof uses Bridgeland's Lemma 3.4
+  (§0.3) and the ray condition to place kernels and cokernels in `P(φ)`; the structure does not
+  depend on the heart chosen. The Check of §1.2 shows that the ray condition is needed.
 
-*Needs:* §§0.2, 1.2; Tau Ceti `TriangulatedK0.of`, `TriangulatedK0.of_distTriang`.
+*Needs:* §§0.2, 0.3, 1.2; Tau Ceti `TriangulatedK0.of`, `TriangulatedK0.of_distTriang`.
 
 ### 2.3 Hearts and stability functions
 
@@ -416,7 +434,8 @@ up to permutation and isomorphism. Stable objects are the simple objects of `P(�
 ### 3.4 Stable objects
 
 Define `σ.IsStable E` as: `E` is a simple object of `P(φ)` for some `φ`. Prove that a stable object
-has `End(E)` a division ring when `C` is `k`-linear, and that two stable objects of the same phase
+has `End(E)` a division ring (and a division algebra over `k` when `C` is `k`-linear), and that two
+stable objects of the same phase
 are isomorphic or have no nonzero maps between them (Schur's lemma, Mathlib `CategoryTheory.Simple`).
 
 *Needs:* §3.3; Mathlib `CategoryTheory.Simple`, `CategoryTheory.Linear`.
@@ -445,7 +464,7 @@ continuous, the latter for the topology of `Slicing.edist` (Bayer, §2; the inst
   central charge and `edist P P' < 1`, then `σ = τ`.
 - **Bayer's Lemma 2.9** (with Corollary 2.10): let `σ = (Z, P)` and `τ = (W, P')` be pre-stability
   conditions with `σ` satisfying the support property for the quadratic form `Q`, and let
-  `ε > 0`. If `|W(x) − Z(x)| < sin(πε) |Z(x)|` for all `x ∈ Λ` with `Q(x) ≥ 0`, and either
+  `ε > 0`. If `|W(x) − Z(x)| < sin(πε) |Z(x)|` for all nonzero `x ∈ Λ` with `Q(x) ≥ 0`, and either
   `edist P P' < 1/4` or `P((0, 1]) = P'((0, 1])`, then `edist P P' < ε`.
 - **Continuity of phases and masses** (Bridgeland, §8, after Proposition 8.1): for each nonzero
   `E`, the functions `σ ↦ phiPlus E`, `σ ↦ phiMinus E` and `σ ↦ σ.mass E` are continuous.
@@ -541,7 +560,7 @@ increasing with `f(φ + 1) = f(φ) + 1`, such that `T · exp(iπφ) ∈ ℝ_{>0}
 Construct the left action of `GL2PlusCover` on `PreStabilityCondition v` of Convention 11 (Bayer,
 Proposition 2.3), and prove that it preserves the support property with the same `Q`, so that it
 restricts to `StabilityCondition v`, that the restricted action is continuous, and that it preserves the semistable objects, relabelling their phases. Construct the
-induced actions of `ℂ` on both types (`complexAddAction` in `Suggested.lean` for stability
+induced actions of `ℂ` on both types (`exists_complexAddAction` in `Suggested.lean` for stability
 conditions) and prove their formulas for `Z` and `P`.
 
 **Autoequivalences.** For a triangulated autoequivalence `Φ : C ≌ C` (with `CommShift ℤ` and
@@ -699,8 +718,9 @@ stability of quiver representations and its scattering diagrams (ScatteringDiagr
 Harder–Narasimhan filtrations in lattices (Tau Ceti `Order/HarderNarasimhan/`); and every
 geometric construction of stability conditions (see "Beyond this roadmap").
 
-**Already in the library.** At the pinned Tau Ceti none of the targets above is implemented; the
-suppliers in "Exact supplier contracts" are.
+**Already in the library.** None of the targets above is implemented in Tau Ceti. The suppliers in
+"Exact supplier contracts" are implemented on Tau Ceti's main branch; the preamble of "From Tau
+Ceti" says which of them are absent at this repository's pin.
 
 ## Exact supplier contracts
 
@@ -732,8 +752,10 @@ suppliers in "Exact supplier contracts" are.
 
 ### From Tau Ceti
 
-Paths are under `TauCeti/` on `main`; at the roadmap repository's pin, triangulated `K₀` is the
-single module `CategoryTheory/GrothendieckGroup/Triangulated.lean`.
+Paths are under `TauCeti/` on `main`. At the roadmap repository's pin, triangulated `K₀` is the
+single module `CategoryTheory/GrothendieckGroup/Triangulated.lean`, and the abelian-heart file
+`CategoryTheory/Triangulated/TStructure/Heart.lean` and `TauCeti.RankDegree`
+(`Order/HarderNarasimhan/Basic.lean`) do not yet exist; they are on `main`.
 
 - *Triangulated `K₀`* (`CategoryTheory/GrothendieckGroup/Triangulated/Basic.lean`):
   `TauCeti.TriangulatedK0` for an essentially small pretriangulated category, with
