@@ -225,7 +225,8 @@ theorem exists_isOpen_forall_exists_injective_path [LocallyPathConnectedSpace X]
       ∃ γ : Path y z, Injective γ ∧ range γ ⊆ V := sorry
 
 /-- 4.2 A connected open subset of a locally path-connected Hausdorff space is arcwise
-connected. -/
+connected. Such a set is path-connected by Mathlib's `IsOpen.isConnected_iff_isPathConnected`, so
+`JoinedIn.exists_injective_path` applies. -/
 theorem IsOpen.exists_injective_path_of_isConnected [LocallyPathConnectedSpace X] {U : Set X}
     (hU : IsOpen U) (hc : IsConnected U) {y z : X} (hy : y ∈ U) (hz : z ∈ U) (hyz : y ≠ z) :
     ∃ γ : Path y z, Injective γ ∧ range γ ⊆ U := sorry
