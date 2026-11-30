@@ -285,14 +285,15 @@ These are fixed for every target. A statement that departs from them is a differ
 ### 2.3 Change of measure, gauge, indistinguishable kernels, restriction and thinning
 
 - **Change of reference measure** (`isDeterminantal_withDensity_iff`; HKPV §4.2, observation
-  (4), pp. 48–49, for f > 0). For measurable f : S → ℝ≥0 and measurable K, N is determinantal
-  with kernel K with respect to fμ iff it is determinantal with kernel √f(x) K(x, y) √f(y) with
-  respect to μ.
+  (4), pp. 48–49, for f > 0; BBK Remark 5.1.2, p. 228, the direction from μ to fμ, for f ≥ 0).
+  For measurable f : S → ℝ≥0 and measurable K, N is determinantal with kernel K with respect to
+  fμ iff it is determinantal with kernel √f(x) K(x, y) √f(y) with respect to μ.
   Route: 1.2 and the density of (fμ)ⁿ with respect to μⁿ.
-- **Gauge invariance** (`isDeterminantal_gauge_iff`). For a measurable nowhere-zero h, the
-  kernels h(x) K(x, y) h(y)⁻¹ and K define the same processes. Route: `det_kernelMatrix_gauge`
-  (1.2) under the integrals. For Hermitian K the gauged kernel is Hermitian exactly when
-  |h(x)| = |h(y)| at every pair with K(x, y) ≠ 0, for instance when |h| is constant.
+- **Gauge invariance** (`isDeterminantal_gauge_iff`; BBK Remark 5.1.7, p. 230, for real h).
+  For a measurable nowhere-zero h, the kernels h(x) K(x, y) h(y)⁻¹ and K define the same
+  processes. Route: `det_kernelMatrix_gauge` (1.2) under the integrals. For Hermitian K the
+  gauged kernel is Hermitian exactly when |h(x)| = |h(y)| at every pair with K(x, y) ≠ 0, for
+  instance when |h| is constant.
 - **Indistinguishable kernels define the same processes** (`isDeterminantal_congr`; BBK
   Definition 5.1.8, p. 230, and Proposition 5.1.11, p. 231). The kernels must be measurable, agree
   μ ⊗ μ-a.e., and agree on the diagonal μ-a.e. Route: for i ≠ j the pair (xᵢ, xⱼ) has law μ ⊗ μ
@@ -537,12 +538,19 @@ trace-class ideal); Mathlib's spectral theorem for compact self-adjoint operator
 - **Central limit theorem for counts** (`tendstoInDistribution_count`; HKPV Theorem 4.6.1,
   p. 72). Let N be a determinantal process with kernel K, and Wₙ bounded windows on each of which
   K has a spectral form. If Var N(Wₙ) → ∞, then (N(Wₙ) − E N(Wₙ))/√Var N(Wₙ) tends to N(0, 1)
-  in law (Mathlib's `MeasureTheory.TendstoInDistribution`). Route: by
-  `count_determinantal` this is the central limit theorem for sums of independent Bernoulli
-  variables, which RandomMatrices 8.3 proves (AGZ Theorem 4.2.25).
+  in law (Mathlib's `MeasureTheory.TendstoInDistribution`). Route: by `count_determinantal`,
+  N(Wₙ) is the sum of independent Bernoulli(λ_{n,k}) variables, countably many in each row, with
+  variance ∑ₖ λ_{n,k}(1 − λ_{n,k}) → ∞. The central limit theorem for this triangular array of
+  independent Bernoulli variables is a step proved here: each centred summand ξ has
+  E|ξ|³ ≤ λ(1 − λ), so Lyapunov's ratio is at most 1/√Var N(Wₙ) → 0; expanding the logarithm
+  of the characteristic function ∏ₖ (1 − λ_{n,k} + λ_{n,k} e^{it}) under that bound gives
+  e^{−t²/2} for the normalised count, and Lévy's continuity theorem concludes. It
+  is the step by which RandomMatrices 8.3 proves its central limit theorem for the counts of an
+  accepted kernel (AGZ Theorem 4.2.25), a statement made there only for continuous kernels.
 
-*Needs:* 1.4, 2.3–2.4, 3.2, 4.1; RandomMatrices 8.3; Mathlib
-`MeasureTheory.TendstoInDistribution`.
+*Needs:* 1.4, 2.3–2.4, 3.2, 4.1; RandomMatrices 8.3 (the one-set count law of an accepted
+kernel); Mathlib `MeasureTheory.TendstoInDistribution`; the central limit theorem for triangular
+arrays of independent Bernoulli variables, proved here.
 
 **Checks.**
 
@@ -829,8 +837,10 @@ The numbers are those of the layers above, and k.n names subsection n of Layer k
   independent thinning, the translation action and stationarity: SpatialPointProcessFoundations
   §§1.1–1.3, 2.1, 3.2, 4.1–4.3, 5.1, 5.3, 6.2–6.3 and 7.1;
 - Mercer's theorem for continuous kernels, the trace functional, Fredholm determinants, joint
-  count laws of accepted kernels and the central limit theorem for sums of independent Bernoulli
-  variables: [RandomMatrices](../RandomMatrices/README.md) 8.3;
+  count laws of accepted kernels and the central limit theorem for the counts of an accepted
+  kernel: [RandomMatrices](../RandomMatrices/README.md) 8.3 (4.2 proves the central limit theorem
+  for triangular arrays of independent Bernoulli variables that its proof uses, for counts of
+  measurable spectral kernels);
 - the nuclear gauge, the trace-class ideal and the Hilbert–Schmidt operators with their
   compactness: [OperatorIdeals](../OperatorTheory/OperatorIdeals/README.md) OI-B29, OI-B30,
   OI-B32 and OI-C14;
@@ -891,7 +901,10 @@ Consumed in prose, as stated there:
 
 - 8.3: Mercer's theorem for continuous positive semidefinite Hermitian kernels on compact metric
   spaces (AGZ Lemma 4.2.13), accepted kernels and their joint count laws, the one-set count law
-  ∏ (1 − λₖ + λₖ z), and the central limit theorem for counts (AGZ Theorem 4.2.25).
+  ∏ (1 − λₖ + λₖ z), and the central limit theorem for the counts of an accepted kernel (AGZ
+  Theorem 4.2.25). Its statement covers continuous kernels only; 4.2 does not apply it, and proves
+  the central limit theorem for triangular arrays of independent Bernoulli variables, the step of
+  its proof, for spectral kernels.
 
 ### From OperatorIdeals
 

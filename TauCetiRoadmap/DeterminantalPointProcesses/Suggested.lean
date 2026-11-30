@@ -40,7 +40,7 @@ definitions of SpatialPointProcessFoundations, each with a docstring naming its 
 `maternCorrelation`, `maternSpectralDensity` and `positiveAxisBesselK` are verbatim copies from
 SecondOrderRandomFields (§4.1 and its copy of AnalyticNumberTheoryPartI §2.1a).
 
-Bold headlines of the README not stated here, each for the reason given: the pair correlation
+Two statements of the README not stated here, each for the reason given: the pair correlation
 function (2.2), which is `pairCorrelation_determinantal` read through the case `n = 2` of the
 definition; and the bridge from continuous kernels to RandomMatrices 8.3 (3.3), whose accepted
 kernels and joint count laws are that roadmap's definitions, not copied here.
@@ -291,7 +291,7 @@ section KernelMatrices
 
 variable {S : Type*}
 
-/-! ### 1.1 Kernel matrices and positive semidefinite kernels -/
+/-! ### 1.1 Hadamard's inequality -/
 
 /-- The matrix `[K (x i) (x j)]` of a kernel at a tuple of points. -/
 def kernelMatrix {n : ℕ} (K : S → S → ℂ) (x : Fin n → S) : Matrix (Fin n) (Fin n) ℂ :=
@@ -428,7 +428,7 @@ theorem isDeterminantal_iff_isProductDensity (hK : IsAEPSDKernel K μ)
           fun x => ENNReal.ofReal (kernelMatrix K x).det.re := by
   sorry
 
-/-! ### 2.2 First properties -/
+/-! ### 2.2 Simplicity, intensity and pair correlation -/
 
 /-- **The intensity is `K x x μ(dx)`** (HKPV (1.2.2), p. 8; LMR (2.2), p. 857). -/
 theorem intensity_eq_withDensity (h : IsDeterminantal P N K μ) :
@@ -441,14 +441,18 @@ theorem ae_isSimple [IsProbabilityMeasure P] (h : IsDeterminantal P N K μ) (hK 
     (hloc : IsLocallyIntegrableDiagonal K μ) : ∀ᵐ ω ∂P, (N ω).IsSimple := by
   sorry
 
-/-- **Change of reference measure** (HKPV §4.2, observation (4), pp. 48–49, for `f > 0`). -/
+/-! ### 2.3 Change of measure, gauge, indistinguishable kernels, restriction and thinning -/
+
+/-- **Change of reference measure** (HKPV §4.2, observation (4), pp. 48–49, for `f > 0`; BBK
+Remark 5.1.2, p. 228, the direction from `μ` to `f μ`, for `f ≥ 0`). -/
 theorem isDeterminantal_withDensity_iff {f : S → ℝ≥0} (hf : Measurable f)
     (hK : Measurable (uncurry K)) [SigmaFinite (μ.withDensity fun x => (f x : ℝ≥0∞))] :
     IsDeterminantal P N K (μ.withDensity fun x => (f x : ℝ≥0∞)) ↔
       IsDeterminantal P N (fun x y => (NNReal.sqrt (f x) : ℂ) * K x y * NNReal.sqrt (f y)) μ := by
   sorry
 
-/-- **Gauge invariance**: `det_kernelMatrix_gauge` under the integrals. -/
+/-- **Gauge invariance** (BBK Remark 5.1.7, p. 230, for real `h`): `det_kernelMatrix_gauge`
+under the integrals. -/
 theorem isDeterminantal_gauge_iff {h : S → ℂ} (hm : Measurable h) (hh : ∀ x, h x ≠ 0) :
     IsDeterminantal P N (fun x y => h x * K x y * (h y)⁻¹) μ ↔ IsDeterminantal P N K μ := by
   sorry
@@ -480,14 +484,14 @@ theorem isProductDensity_thinning [IsProbabilityMeasure P] (h : IsDeterminantal 
         x).det.re := by
   sorry
 
+/-! ### 2.4 The Poisson process, moments and uniqueness -/
+
 /-- **The Poisson process is determinantal** (BBK Example 5.1.6, pp. 229–230): for diffuse
 locally finite `μ`, with kernel `1{x = y}`. -/
 theorem isDeterminantal_poisson_iff [IsProbabilityMeasure P] [NullSingletonClass μ]
     [IsFiniteMeasureOnCompacts μ] :
     IsDeterminantal P N (fun x y => if x = y then 1 else 0) μ ↔ IsPoissonPointProcess P N μ := by
   sorry
-
-/-! ### 2.4 Moments and uniqueness -/
 
 /-- **Domination by the Poisson moments** (BBK Proposition 5.1.20(ii), p. 235, and
 Corollary 5.1.21, p. 236). -/
@@ -551,7 +555,7 @@ theorem existsUnique_hasIntegralKernel {ν : Measure S} [SigmaFinite ν] {K : S 
     ∃! T : Lp ℂ 2 ν →L[ℂ] Lp ℂ 2 ν, HasIntegralKernel T K := by
   sorry
 
-/-! ### 3.2 The spectral form of a kernel on a window -/
+/-! ### 3.2 Spectral forms -/
 
 /-- A spectral form of `K` on the window `W`: nonnegative summable eigenvalues, measurable
 eigenfunctions in `L²(μ|W)`, orthonormal for the nonzero eigenvalues, and a carrier of full
@@ -660,7 +664,7 @@ theorem count_univ_projectionKernel {P : Measure Ω} [IsProbabilityMeasure P]
     ∀ᵐ ω ∂P, (N ω).count Set.univ = J.card := by
   sorry
 
-/-! ### 4.2 Bernoulli mixtures -/
+/-! ### 4.2 Bernoulli mixtures and counts -/
 
 /-- **The Bernoulli mixture of projection processes** (HKPV Theorem 4.5.3, p. 67; BBK
 Theorem 5.2.5, p. 239): eigenfunctions orthonormal where `λₖ ≠ 0`, the expansion on a set of
@@ -736,6 +740,8 @@ variable {S : Type*} [MetricSpace S] [PolishSpace S] [LocallyCompactSpace S] [Me
   [BorelSpace S]
 variable {μ : Measure S} [SigmaFinite μ]
 
+/-! ### 5.1 The Macchi–Soshnikov theorem -/
+
 /-- **The Macchi–Soshnikov theorem** (HKPV Theorem 4.5.5, p. 68; BBK Theorem 5.2.17, p. 248;
 LMR Theorem 1, p. 858): a spectral kernel is the kernel of a determinantal point process iff
 every eigenvalue on every bounded window is at most `1`. -/
@@ -776,6 +782,8 @@ variable {S : Type*} [MetricSpace S] [PolishSpace S] [LocallyCompactSpace S] [Me
   [BorelSpace S]
 variable {μ : Measure S} [SigmaFinite μ]
 
+/-! ### 6.1 The reduced Palm kernel -/
+
 /-- **The reduced Palm distributions are determinantal with the Schur-complement kernel**
 (BBK Theorem 5.5.2, p. 273): there is a Markov kernel `Q` into point measures whose image in
 measures is a reduced Palm kernel of SpatialPointProcessFoundations §3.2, and `Q u` is
@@ -801,7 +809,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {d : ℕ}
 /-- The stationary kernel `C₀ (x - y)` of a covariance function `C₀`. -/
 def stationaryKernel (C₀ : E d → ℂ) (x y : E d) : ℂ := C₀ (x - y)
 
-/-! ### 7.1 Intensity and pair correlation -/
+/-! ### 7.1 Stationary kernels -/
 
 /-- **The intensity of a stationary kernel** (LMR (3.1), p. 861): `ρ = C₀(0)`. This is the case
 of `intensity_eq_withDensity` (2.2) for the kernel `stationaryKernel C₀`, whose diagonal is the
