@@ -1730,8 +1730,10 @@ and its degree is `∏_{1≤i≤r}(q^i − 1)/∏_{1≤i≤s}(q^{d_i} − 1)`.
 ### 7.4 The inverse of the constant function and the Steinberg character
 
 *Origin:* comparison of `μ` (4.2 (a), 4.3) with the Steinberg character (SmoothRepresentationsOfLocalGroupsPartII
-§4.1), and of the torus identity 4.3 (f) with the product of the Steinberg character and a character of a torus
-(Carter (1985)); not part of the formal proof.
+§4.1), and of the torus identity 4.3 (f) with the product of the Steinberg character and a Deligne–Lusztig character,
+`R_T^G(θ)·St_G = ε_Gε_T·Ind_{T^F}^{G^F}θ` for a rational maximal torus `T` and a character `θ` of `T^F` (Carter (1985);
+the notation is that of FiniteReductiveGroups §4.6), here at the Coxeter torus of `GL_m`, where `ε_Gε_T = (−1)^{m−1}`;
+not part of the formal proof.
 
 *Proof route:* (a) `𝟙 − 1` vanishes in dimension `0`, so its `m`-th power under `∗` vanishes in the dimensions below
 `m`, and `μ = Σ_{m≥0}(−1)^m(𝟙 − 1)^m`, the sum being finite in each dimension. In dimension `n` the `m`-th power is
@@ -1754,7 +1756,9 @@ simple reflections, the composition with `m` parts corresponds to a set of `n �
 
 (b) On invertible matrices, 4.3 (a) is therefore the vanishing of `St_n` off the semisimple elements of `GL_n(k)`, and
 4.3 (e) gives `St_n(g) = (−1)^n·∏_{0≤i<d}(−Q^i)` for `g` as there, the multiplication by `z` on a vector space of
-dimension `d` over `k′ = k[z]`, a field with `Q` elements, and `n = d·[k′ : k]`.
+dimension `d` over `k′ = k[z]`, a field with `Q` elements, and `n = d·[k′ : k]`. These are the values of the Steinberg
+character in FiniteReductiveGroups §4.6 (b): the connected centraliser `C` of `g` has `C^F = GL_d(k′)` and
+`ε_{GL_n}ε_C = (−1)^{n+d}`, and `(−1)^n·∏_{0≤i<d}(−Q^i) = (−1)^{n+d}·Q^{d(d−1)/2} = ε_{GL_n}ε_C·|C^F|_p`.
 
 (c) For `L`, `φ` and `η` as in 4.3 (f), `L` of degree `m` over `k` and `L^×` acting on `L ≅ k^m` by multiplication:
 `(C_η·μ)|_{GL_m(k)} = Ind_{L^×}^{GL_m(k)}(η∘φ)`. With (a) and 7.3 (a), if `K` is algebraically closed and `η` is a
@@ -1766,13 +1770,14 @@ subspaces of `k²` stable under the identity are `0`, the `q + 1` lines and `k²
 `μ(1) = q = St_2(1)`; at an element with irreducible characteristic polynomial only `0` and `k²` are stable, so
 `μ = −1 = St_2` there. The sign `(−1)^{n−1}` would give `μ(1) = −q`.
 
-*Needs:* 4.2 (a), (e), 4.3 (a), (e), (f), 7.3 (a); SmoothRepresentationsOfLocalGroupsPartII §4.1 (The Steinberg
-representation of a finite reductive group).
+*Needs:* 4.2 (a), (e), 4.3 (a), (e), (f), 7.3 (a); FiniteReductiveGroups §4.6 (b) (The Steinberg character and the two
+averages); SmoothRepresentationsOfLocalGroupsPartII §4.1 (The Steinberg representation of a finite reductive group).
 
 ### 7.5 Descent and Shintani's lift
 
 *Origin:* comparison of descent and lifts (5.1, 5.4) with Shintani's norm map and lift (Shintani, J. Math. Soc. Japan
-28 (1976); FiniteReductiveGroups §5.11); not part of the formal proof.
+28 (1976), 396–414), as FiniteReductiveGroups §5.11 states them: the norm classes in (a), the lift in (b), and the lift
+of a cuspidal character in prime degree in (d); not part of the formal proof.
 
 *Proof route:* (a) By 5.1 (b), `δσ` is conjugate by a matrix `g` to some `r(γ)`, `γ ∈ GL_n(k₀)`, and then
 `g·Nm_σ(δ)·g^{−1} = r(γ)^{ord σ} = γ`. Two elements of `GL_n(k₀)` conjugate in `GL_n(k′)` are conjugate in `GL_n(k₀)`
@@ -2052,9 +2057,9 @@ Layer 7 takes results from these general roadmaps: RepresentationTheory/Classica
 SmoothRepresentationsOfLocalGroups §§SR.0.3, SR.2.1, SR.2.2, SR.2a.1, SR.3a.1, SR.3.3, SR.4.1, SR.4.2, SR.4.3 (in 7.6,
 7.7 and 7.8); AutomorphicSpectralTheory §7.0b (in 7.8). It also rests on these roadmaps of the family
 RiemannHypothesisForDirichletLFunctions: IntegralWeylModulesOfGeneralLinearGroups (Conventions), §§0.1, 3.1, 3.2 (in
-7.1), FiniteReductiveGroups §§5.2, 5.4, 5.6 (b), 5.11 (a), (b), (d) (in 7.3 and 7.5) and LocalFactorsOfTwistsAndTypes
-§2.1 (b), (d) (in 7.6). The paragraphs **In standard terms** also name RepresentationTheory/CompactGroups §4.1 (in 2.4)
-and SmoothRepresentationsOfLocalGroups §SR.2.3 (in 6.5).
+7.1), FiniteReductiveGroups §§4.6 (b), 5.2, 5.4, 5.6 (b), 5.11 (a), (b), (d) (in 7.3, 7.4 and 7.5) and
+LocalFactorsOfTwistsAndTypes §2.1 (b), (d) (in 7.6). The paragraphs **In standard terms** also name
+RepresentationTheory/CompactGroups §4.1 (in 2.4) and SmoothRepresentationsOfLocalGroups §SR.2.3 (in 6.5).
 
 ## What the library already provides
 
