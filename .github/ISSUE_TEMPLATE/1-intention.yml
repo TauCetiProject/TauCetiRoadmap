@@ -156,6 +156,7 @@ body:
         - ComplexMultiplicationAndExplicitReciprocity
         - ComplexMultiplicationAndExplicitReciprocityPartII
         - ComplexTori
+        - CompressibleEulerEquations
         - ComputabilityTheory
         - ComputationalNumberTheory
         - ConditioningAndPerturbation
@@ -288,6 +289,7 @@ body:
         - GL2AutomorphicRepresentationsAndTransfer
         - GL2ModularityLifting
         - GL2ModularityLiftingPartII
+        - GSp4NonregularModularityLifting
         - GaloisActionOnEtaleCohomology
         - GaloisSectionsPadicPeriodMaps
         - GanGrossPrasadUnitaryGroups
