@@ -78,7 +78,9 @@ section Haar
 variable {K : Type*} [TopologicalSpace K]
 
 /-- 1.1 A subspace `V` of `C(K, ℝ)` is a Haar space of dimension `N` if data at any `N` distinct
-points of `K` are interpolated by exactly one element of `V`. -/
+points of `K` are interpolated by exactly one element of `V`. When `K` has `N` distinct points,
+evaluation at them is then a linear bijection `V → ℝᴺ`, so `V` has dimension `N`; §§1.3 and 1.4
+therefore assume no dimension hypothesis. -/
 def IsHaarSpace (V : Submodule ℝ C(K, ℝ)) (N : ℕ) : Prop :=
   ∀ (x : Fin N → K) (y : Fin N → ℝ), Function.Injective x →
     ∃! v : V, ∀ i, (v : C(K, ℝ)) (x i) = y i
@@ -115,8 +117,7 @@ theorem isHaarSpace_polyRestrict {s : Set ℝ} {N : ℕ} (hs : N ≤ s.ncard ∨
 no Haar space of dimension `N ≥ 2`. -/
 theorem not_isHaarSpace_of_interior_nonempty {d : ℕ} (hd : 2 ≤ d)
     {S : Set (EuclideanSpace ℝ (Fin d))} (hS : (interior S).Nonempty)
-    (V : Submodule ℝ C(S, ℝ)) [FiniteDimensional ℝ V] {N : ℕ}
-    (hdim : Module.finrank ℝ V = N) (hN : 2 ≤ N) :
+    (V : Submodule ℝ C(S, ℝ)) {N : ℕ} (hN : 2 ≤ N) :
     ¬ IsHaarSpace V N := by
   sorry
 
@@ -130,8 +131,7 @@ def Equioscillates {a b : ℝ} (g : C(Icc a b, ℝ)) (k : ℕ) : Prop :=
 at `n + 2` increasing points, the least of the `|f - v|` there is at most the distance from `f`
 to `V`. -/
 theorem inf'_abs_le_infDist_of_isHaarSpace {a b : ℝ} {n : ℕ}
-    (V : Submodule ℝ C(Icc a b, ℝ)) [FiniteDimensional ℝ V]
-    (hdim : Module.finrank ℝ V = n + 1) (hV : IsHaarSpace V (n + 1))
+    (V : Submodule ℝ C(Icc a b, ℝ)) (hV : IsHaarSpace V (n + 1))
     (f : C(Icc a b, ℝ)) {v : C(Icc a b, ℝ)} (hv : v ∈ V)
     (x : Fin (n + 2) → Icc a b) (hx : StrictMono x)
     (hsign : ∀ i : Fin (n + 1),
@@ -144,8 +144,7 @@ theorem inf'_abs_le_infDist_of_isHaarSpace {a b : ℝ} {n : ℕ}
 best uniform approximation of `f` iff `f - v` equioscillates between `n + 2` extreme points; the
 best approximation is unique. -/
 theorem norm_sub_eq_infDist_iff_equioscillates {a b : ℝ} (hab : a < b) {n : ℕ}
-    (V : Submodule ℝ C(Icc a b, ℝ)) [FiniteDimensional ℝ V]
-    (hdim : Module.finrank ℝ V = n + 1) (hV : IsHaarSpace V (n + 1)) (f : C(Icc a b, ℝ)) :
+    (V : Submodule ℝ C(Icc a b, ℝ)) (hV : IsHaarSpace V (n + 1)) (f : C(Icc a b, ℝ)) :
     (∀ v ∈ V, ‖f - v‖ = Metric.infDist f (V : Set C(Icc a b, ℝ)) ↔
       Equioscillates (f - v) (n + 2)) ∧
     ∃! v : V, ‖f - (v : C(Icc a b, ℝ))‖ = Metric.infDist f (V : Set C(Icc a b, ℝ)) := by

@@ -94,7 +94,11 @@ Sources: [W, Definition 2.1 and Theorem 2.2, p. 18]; [DL, Ch. 3, §§3–4, pp. 
 
 - **Haar space** (`IsHaarSpace`). A subspace V of `C(K, ℝ)`, K a topological space, is a Haar
   space of dimension N if data at any N distinct points of K are interpolated by exactly one
-  element of V [W, Definition 2.1, p. 18], [DL, Ch. 3, p. 68].
+  element of V [W, Definition 2.1, p. 18], [DL, Ch. 3, p. 68]. When K has N distinct points,
+  evaluation at them is then a linear bijection from V onto ℝᴺ, so V has dimension N; the
+  statements of §§1.3 and 1.4, where K has N distinct points, therefore carry no dimension
+  hypothesis. §§1.1 and 1.5 keep it, since there the Haar condition is a conclusion (on a K with
+  fewer than N points every V satisfies it vacuously).
 - **Zero count** (`isHaarSpace_iff_forall_eq_zero`). If V has dimension N, it is a Haar space iff
   no nonzero element of V vanishes at N distinct points [W, Theorem 2.2, p. 18].
 - **Collocation determinant** (`isHaarSpace_iff_det_ne_zero`). For any basis b₁, …, b_N of V, V
@@ -490,8 +494,11 @@ copies); Mathlib `banach_steinhaus`.
   polynomial of degree at most n is within (1 + π²/2)ᵏ⁺¹ M/nᵏ⁺ᵅ of g on ℝ [HA, Theorem
   3.7.1, p. 159, stated without proof with a reference to Meinardus]. Route: the Jackson kernel
   gives E_n(g) ≤ (1 + π²/2) M n⁻ᵅ for k = 0, and for k ≥ 1 the reduction
-  E_n(g) ≤ (π/2)(n + 1)⁻¹ E_n(g′) (Favard's estimate of §6.2 for the error of g′) is applied
-  k times.
+  E_n(g) ≤ π (n + 1)⁻¹ E_n(g′) is applied k times; since π < 1 + π²/2 = 5.9348, the product
+  (π/(n + 1))ᵏ (1 + π²/2) M n⁻ᵅ is within the stated bound. The reduction is §6.2 with m = 1 and
+  N = n + 1 applied to u = g − T, where t is a best approximation of g′ of degree n, c its mean
+  and T a trigonometric polynomial with T′ = t − c; since g′ has mean 0, |c| ≤ E_n(g′) and u is
+  Lipschitz with constant ‖g′ − t‖ + |c| ≤ 2 E_n(g′).
 - **Algebraic Jackson** (`exists_polynomial_uniform_error_le_jackson`). If f is `ContDiffOn ℝ k`
   on [−1, 1] and its k-th derivative is α-Hölder with constant M, then for n > k,
   E_n(f) ≤ (1 + π²/2)ᵏ⁺¹ M/(n(n − 1)⋯(n − k + 1)(n − k)^α) [HA, Theorem 3.7.2, p. 159].
@@ -502,7 +509,8 @@ These sharpen PolynomialInterpolationAndBestApproximation 5.2 (E_n(f) ≤ 6ω(f,
 continuous f) by the smoothness order, and are the explicit-constant counterparts of the Jackson
 theorem with an unspecified constant in ClassicalApproximationSpaces (its CA-C04).
 
-*Needs:* PolynomialInterpolationAndBestApproximation 4.1 (`trigPoly`, local copy), 5.1–5.2.
+*Needs:* PolynomialInterpolationAndBestApproximation 4.1 (`trigPoly`, local copy), 5.1–5.2;
+§6.2.
 
 **Checks.**
 
