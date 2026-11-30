@@ -180,9 +180,10 @@ These are fixed for every target. A statement that departs from them is a differ
 - **Face derivatives and smooth variation** (`facePoint`, `faceDerivative`, `smoothVariation`):
   `∂^{|u|} f/∂x_u` at `(y_u; 1)`, and `V(f) = ∑_{u ≠ ∅} ∫_{[0,1]^u} |∂^{|u|} f(y_u; 1)| dy_u`
   [DKS, p. 176]; cf. [Caf, (5.8), p. 26]. Caflisch's variation is recursive (the full mixed
-  derivative plus the variations of the restrictions to each face `xᵢ = 1`); it agrees with
-  `V(f)` for `s ≤ 2` and is larger for `s ≥ 3`, since it counts a face of codimension `k` `k!`
-  times.
+  derivative plus the variations of the restrictions to each face `xᵢ = 1`); it counts a face of
+  codimension `k` `k!` times, so it agrees with `V(f)` for `s ≤ 2`, and for `s ≥ 3` it is no
+  smaller and strictly larger when a face of codimension at least `2` contributes (for `s = 3`
+  it exceeds `V(f)` by `3` at `f = xyz` and equals it at `f = (1 − x)(1 − y)(1 − z)`).
 - **Hlawka–Zaremba identity** (`hlawkaZaremba`): for `0 < n`, points in the cube and `f` of class
   `C^s` on the closed cube,
   `Qₙ(f) − I(f) = ∑_{u ≠ ∅} (−1)^{|u|} ∫_{[0,1]^u} ∂^{|u|} f(y_u; 1) Δ_P(y_u; 1) dy_u`
@@ -213,7 +214,8 @@ These are fixed for every target. A statement that departs from them is a differ
   `∑_cells |Δ_cell g|`, where `Δ_cell g` is the alternating sum of `g` over the `2^k` vertices of
   the cell; the Hardy–Krause variation of `f` anchored at `1` is the sum over `u ≠ ∅` of the
   Vitali variations of `y ↦ f(y_u; 1)`, in `ℝ≥0∞`. This is the variation of [DKS, p. 176]; cf.
-  [Caf, (5.8) and Theorem 5.1, p. 26], whose recursive form is larger for `s ≥ 3` (1.2).
+  [Caf, (5.8) and Theorem 5.1, p. 26], whose recursive form is no smaller and can be larger
+  for `s ≥ 3` (1.2).
 - **One variable** (`hardyKrauseVariation_fin_one`): for `s = 1` the Hardy–Krause variation is
   Mathlib's `eVariationOn` of `t ↦ f t` on `[0, 1]`. Route: a grid with endpoints `0` and `1` is a
   monotone sequence in `[0, 1]`, and adding the endpoints to a sequence does not decrease its sum.
@@ -223,9 +225,9 @@ These are fixed for every target. A statement that departs from them is a differ
   converge to it along refining grids by uniform continuity of the mixed derivatives.
 - **Koksma–Hlawka inequality** (`koksmaHlawka`): for `0 < n`, points in the cube and every
   `f : (Fin s → ℝ) → ℝ`, `|Qₙ(f) − I(f)| ≤ D*(P) V_HK(f)` [DKS, (3.15), p. 176]; cf. [Caf,
-  Theorem 5.1, p. 26], with the larger variation of 1.2. No measurability hypothesis is needed:
-  if `V_HK(f) < ∞` then `f` is bounded and differs from a Borel function only on a null set, so
-  its integral is genuine;
+  Theorem 5.1, p. 26], with the recursive variation of 1.2, which is no smaller. No
+  measurability hypothesis is needed: if `V_HK(f) < ∞` then `f` is bounded and differs from a
+  Borel function only on a null set, so its integral is genuine;
   if `V_HK(f) = ∞` the right side is `∞` for `s ≥ 1`, because `D*(P) ≥ 1/(2n) > 0` (the
   one-dimensional bound applied to the first coordinates, at `x = (x₁, 1, …, 1)`); for `s = 0`
   both sides are `0`. Route: for `V_HK(f) < ∞`, take a product grid whose coordinates contain
@@ -480,7 +482,9 @@ These are fixed for every target. A statement that departs from them is a differ
   the information complexity `n(ε)` is the least `n` for which some algorithm has error at most
   `ε`, or `⊤`; the normalized criterion replaces `ε` by `ε e₀` with
   `e₀ = sup_{f ∈ F} ‖S f‖` [NW, (4.3)–(4.5), p. 90; (4.49)–(4.50), p. 148]. `Λ^all` is
-  `Set.univ` and `Λ^std` is the set of point evaluations (5.1).
+  `Set.univ` and `Λ^std` is the set of point evaluations (5.1). The compressive width of
+  CompressedSensingRecovery 6.1 (#3315) is the minimal error with `Λ^all` for the identity map
+  of a finite-dimensional space, with its set K as `F`.
 - **Minimal error equals the approximation number** (`minimalError_closedBall_eq_singularValue`):
   for a bounded `S` from a Hilbert space to any normed space and `F` the unit ball,
   `e(n) = aₙ(S)` with `Λ^all` [NW, Corollary 4.12, p. 119, for compact `S` between Hilbert
