@@ -360,10 +360,13 @@ end Product
 section Transport
 
 /-- 5.1: `μ` satisfies the transportation inequality `T₁(C)`: `W₁(ν, μ)² ≤ 2 C D(ν ‖ μ)` for every
-probability measure `ν`. -/
+probability measure `ν` with `D(ν ‖ μ) < ∞`. The restriction to finite relative entropy is what
+the inequality says for `C > 0`, where the right side is otherwise `∞`, and it keeps `C = 0`
+meaningful: in `ℝ≥0∞`, `2 · 0 · ∞ = 0`, so without it `T₁(0)` would demand `W₁(ν, μ) = 0` for
+every `ν`, singular ones included. -/
 def SatisfiesT1 {X : Type*} [PseudoEMetricSpace X] [MeasurableSpace X] (μ : Measure X)
     (C : ℝ≥0) : Prop :=
-  ∀ ν : Measure X, IsProbabilityMeasure ν →
+  ∀ ν : Measure X, IsProbabilityMeasure ν → klDiv ν μ ≠ ∞ →
     TauCeti.wassersteinEDist 1 ν μ ^ 2 ≤ 2 * (C : ℝ≥0∞) * klDiv ν μ
 
 /-- 5.1: the Bobkov–Götze theorem: `T₁(C)` holds exactly when every `1`-Lipschitz function is
@@ -526,10 +529,13 @@ theorem freedman [IsProbabilityMeasure μ] {ℱ : Filtration ℕ mΩ} {Y : ℕ �
 variable {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
   [SecondCountableTopology E]
 
-/-- 7.2: Lévy's inequalities for independent symmetric summands:
-`P(max_{k ≤ N} ‖S_k‖ > t) ≤ 2 P(‖S_N‖ > t)` and `P(max_{i < N} ‖X_i‖ > t) ≤ 2 P(‖S_N‖ > t)`. -/
-theorem levy {X : ℕ → Ω → E} (hX : ∀ i, Measurable (X i)) (h_indep : iIndepFun X μ)
-    (hsymm : ∀ i, μ.map (fun ω ↦ -X i ω) = μ.map (X i)) (N : ℕ) (t : ℝ≥0) :
+/-- 7.2: Lévy's inequalities for independent symmetric summands in a real normed space:
+`P(max_{k ≤ N} ‖S_k‖ > t) ≤ 2 P(‖S_N‖ > t)` and `P(max_{i < N} ‖X_i‖ > t) ≤ 2 P(‖S_N‖ > t)`.
+The route uses `‖2 x‖ = 2 ‖x‖`; in the normed group `AddCircle 1` with `X i = 1/2`, `N = 2` and
+`t = 1/4` both inequalities fail. -/
+theorem levy [NormedSpace ℝ E] {X : ℕ → Ω → E} (hX : ∀ i, Measurable (X i))
+    (h_indep : iIndepFun X μ) (hsymm : ∀ i, μ.map (fun ω ↦ -X i ω) = μ.map (X i)) (N : ℕ)
+    (t : ℝ≥0) :
     μ {ω | t < (Finset.range (N + 1)).sup fun k ↦ ‖∑ i ∈ Finset.range k, X i ω‖₊} ≤
         2 * μ {ω | t < ‖∑ i ∈ Finset.range N, X i ω‖₊} ∧
       μ {ω | t < (Finset.range N).sup fun i ↦ ‖X i ω‖₊} ≤
@@ -544,8 +550,9 @@ theorem hoffmannJorgensen {X : ℕ → Ω → E} (hX : ∀ i, Measurable (X i))
         μ {ω | s < (Finset.range N).sup fun i ↦ ‖X i ω‖₊} := by
   sorry
 
-/-- 7.3: the Hoffmann-Jørgensen inequality for independent symmetric summands. -/
-theorem hoffmannJorgensen_symmetric {X : ℕ → Ω → E} (hX : ∀ i, Measurable (X i))
+/-- 7.3: the Hoffmann-Jørgensen inequality for independent symmetric summands in a real normed
+space (its route uses 7.2). -/
+theorem hoffmannJorgensen_symmetric [NormedSpace ℝ E] {X : ℕ → Ω → E} (hX : ∀ i, Measurable (X i))
     (h_indep : iIndepFun X μ) (hsymm : ∀ i, μ.map (fun ω ↦ -X i ω) = μ.map (X i)) (N : ℕ)
     (s t : ℝ≥0) :
     μ {ω | 2 * t + s < ‖∑ i ∈ Finset.range N, X i ω‖₊} ≤
@@ -613,5 +620,6 @@ end Sums
 #check @TauCeti.HasFiniteMoment.integrable_of_lipschitzWith
 #check @TauCeti.ofReal_integral_sub_integral_le_wassersteinEDist_one
 #check @TauCeti.wassersteinEDist_one_eq_iSup
+#check @AddCircle
 
 end TauCetiRoadmap.EntropyMethodAndProductConcentration

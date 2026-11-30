@@ -32,9 +32,10 @@ relative entropy with Pinsker's inequality and the Donsker–Varadhan formula, a
 distance with Kantorovich–Rubinstein duality.
 [NoncommutativeIntegration](../NoncommutativeIntegration/README.md)
 (§6.2) owns Lévy's and Hoffmann-Jørgensen's inequalities for Rademacher sums of fixed vectors;
-here they are proved for independent random summands. The roadmap
-SeriesOfIndependentRandomVariables (§2.2) owns Lévy's inequalities for symmetric real summands;
-7.2 here is the form for summands in a normed group.
+here they are proved for independent random summands.
+[SeriesOfIndependentRandomVariables](../SeriesOfIndependentRandomVariables/README.md) (§2.2) owns
+Lévy's inequalities for symmetric real summands; 7.2 here is the form for summands in a real
+normed space.
 
 The roadmap is a synthesis of several sources: Boucheron, Lugosi and Massart (*Concentration
 Inequalities*), Ledoux (*The Concentration of Measure Phenomenon*), Massart (*Concentration
@@ -579,8 +580,11 @@ Layers 2 and 3; RandomMatrices §2.1 for the Efron–Stein inequality.
 
 ### 5.1 The Bobkov–Götze theorem
 
-**Definition** (`SatisfiesT1 μ C`). `W₁(ν, μ)² ≤ 2 C D(ν ‖ μ)` for every probability measure `ν`,
-with `W₁` Tau Ceti's `wassersteinEDist 1` and everything in `ℝ≥0∞`.
+**Definition** (`SatisfiesT1 μ C`). `W₁(ν, μ)² ≤ 2 C D(ν ‖ μ)` for every probability measure `ν`
+with `D(ν ‖ μ) < ∞`, with `W₁` Tau Ceti's `wassersteinEDist 1` and everything in `ℝ≥0∞`. For
+`C > 0` the restriction changes nothing, since the right side is `∞` otherwise; for `C = 0` it
+gives the reading `√(2 · 0 · ∞) = ∞` of the sources, where the unrestricted inequality in `ℝ≥0∞`
+(with `2 · 0 · ∞ = 0`) would demand `W₁(ν, μ) = 0` for every `ν`.
 
 **Target** (`satisfiesT1_iff`). On a second-countable pseudometric space with a standard Borel
 measurable structure containing the open sets, for a probability measure `μ` with finite first
@@ -601,6 +605,10 @@ a `ν` of finite relative entropy has a finite first moment by Donsker–Varadha
 - The uniform law on `{-1, 1}` with `|x - y|` satisfies `T₁(1)`: `W₁(ν, μ) = |2q - 1|` and
   `(2q - 1)² ≤ 2 D` is Pinsker's inequality for two points.
 - Negative control: `C = 0.9` fails at `q = 0.51`: `4 · 10⁻⁴ > 3.6 · 10⁻⁴` (`D = 2.0 · 10⁻⁴`).
+- Negative control for the restriction to `D(ν ‖ μ) < ∞`: `μ = δ₀` on `ℝ` satisfies `T₁(0)`, since
+  only `ν = δ₀` has finite relative entropy, and every `f - f(0)` vanishes `δ₀`-almost surely, so
+  both sides of the theorem hold at `C = 0`. Quantified over every `ν`, `T₁(0)` would fail at
+  `ν = δ₁`: `W₁(δ₁, δ₀)² = 1 > 0 = 2 · 0 · ∞`, and the theorem would be false.
 
 ### 5.2 Couplings and Marton's inequality
 
@@ -836,13 +844,13 @@ surely on the event.
 
 ### 7.2 Lévy's inequalities
 
-**Target** (`levy`). Let `E` be a normed group with its Borel σ-algebra and second-countable
+**Target** (`levy`). Let `E` be a real normed space with its Borel σ-algebra and second-countable
 topology, `X i` measurable, independent and symmetric (`-X i` has the law of `X i`), and
 `S_k = ∑_{i<k} X i`. For `t ≥ 0`, `P(max_{k ≤ N} ‖S_k‖ > t) ≤ 2 P(‖S_N‖ > t)` and
 `P(max_{i<N} ‖X i‖ > t) ≤ 2 P(‖S_N‖ > t)` (Ledoux–Talagrand Proposition 2.3, (2.6) and (2.7),
 p. 47, for symmetric sequences). With `E = ℝ` the first inequality is the case `t ≥ 0` of Lévy's
 inequality in SeriesOfIndependentRandomVariables §2.2, which owns the real case and its signed
-form; the normed-group form and the bound for `maxᵢ ‖X i‖` are owned here.
+form; the normed-space form and the bound for `maxᵢ ‖X i‖` are owned here.
 
 **Proof route.** With `τ` the first `k` with `‖S_k‖ > t`, the sequence reflected after `τ` has the
 same law (independence and symmetry), and `2 S_k = S_N + (2 S_k - S_N)` gives
@@ -855,10 +863,16 @@ same law (independence and symmetry), and `2 S_k = S_N + (2 S_k - S_N)` gives
 - `X i = εᵢ` Rademacher, `N = 3`, `t = 1`: `P(max |S_k| > 1) = 1/2` and `P(|S_3| > 1) = 1/4`, so the
   first inequality is an equality; without the factor `2` it would fail.
 - Random symmetric four-point laws, `N ≤ 4`: both inequalities hold.
+- Negative control for the vector-space hypothesis: in the normed group `AddCircle 1`, take one
+  point `Ω`, `X i = 1/2` (symmetric, since `-1/2 = 1/2`), `N = 2` and `t = 1/4`. Then `S_2 = 0`
+  while `‖S_1‖ = ‖X 0‖ = 1/2`, so both left sides are `1` and both right sides are `0`.
 
 ### 7.3 The Hoffmann-Jørgensen inequalities
 
-**Targets.** Same setting without symmetry unless stated; `s, t ≥ 0`.
+**Targets.** Same setting without symmetry unless stated; `s, t ≥ 0`. The tail and moment forms
+use only the triangle inequality and are stated in every normed group with the measurability
+hypotheses of 7.2; the symmetric tail form, whose route uses 7.2, is stated in a real normed
+space.
 
 - **Tail form** (`hoffmannJorgensen`): 
   `P(max_k ‖S_k‖ > 3t + s) ≤ P(max_k ‖S_k‖ > t)² + P(maxᵢ ‖X i‖ > s)`
@@ -924,7 +938,8 @@ Owned here:
 - the Bernstein-type and Bousquet inequalities for suprema of empirical processes over finite
   index sets;
 - Freedman's inequality, Lévy's and Hoffmann-Jørgensen's inequalities for independent random
-  summands in a normed space.
+  summands in a real normed space (the tail and moment forms of Hoffmann-Jørgensen in every
+  normed group).
 
 **Not owned here.**
 
@@ -948,11 +963,12 @@ Owned here:
 - NoncommutativeIntegration §6.2 owns Kahane's inequality, Lévy's inequality and the
   Hoffmann-Jørgensen tail iteration for Rademacher sums of fixed vectors; Layer 7 treats
   independent random summands.
-- The roadmap SeriesOfIndependentRandomVariables (§2.2) owns Lévy's
-  inequalities for independent symmetric real summands, `P(max_k S_k > a) ≤ 2 P(S_n > a)` and
-  `P(max_k |S_k| > a) ≤ 2 P(|S_n| > a)`. The signed form is not stated here. The first conjunct of
-  `levy` (7.2) with `E = ℝ` and `t ≥ 0` is the second of these; 7.2 is the form for summands in a
-  normed group, together with the bound for `maxᵢ ‖X i‖`, which that roadmap does not state.
+- [SeriesOfIndependentRandomVariables](../SeriesOfIndependentRandomVariables/README.md) (§2.2)
+  owns Lévy's inequalities for independent symmetric real summands,
+  `P(max_k S_k > a) ≤ 2 P(S_n > a)` and `P(max_k |S_k| > a) ≤ 2 P(|S_n| > a)`. The signed form is
+  not stated here. The first conjunct of `levy` (7.2) with `E = ℝ` and `t ≥ 0` is the second of
+  these; 7.2 is the form for summands in a real normed space, together with the bound for
+  `maxᵢ ‖X i‖`, which that roadmap does not state.
 - The roadmap LogSobolevForMarkovChains states the subadditivity of entropy on finite state spaces
   for its own use and leaves modified logarithmic Sobolev inequalities out; the roadmap
   LogConcaveFunctionalInequalities owns Talagrand's quadratic transport inequality, the HWI
