@@ -30,10 +30,10 @@ that `z` is a nonnegative real number. Fourier transforms are Mathlib's `𝓕`, 
 Local copies. `IsIntegerValued`, `IsPoissonRandomMeasure` and `expNeg` are verbatim copies of the
 definitions of SpatialPointProcessFoundations §§1.1, 5.1 and 6.2, which copies them, with their
 bodies, from the Tau Ceti library at commit `d395922` (its reference [TC]); the pinned Tau Ceti
-does not contain them. `LocallyFiniteMeasure`, `PointMeasure`
-with its coercions, vague topology and Borel structure, `PointMeasure.count`,
-`PointMeasure.IsSimple`, `PointMeasure.restrict`, `intensity`, `IsReducedPalmKernel`,
-`factorialMeasure`, `factorialMomentMeasure`, `IsProductDensity`, `factorialCountMoment`,
+does not contain them. `LocallyFiniteMeasure`, `PointMeasure` with its coercions, vague
+topology and Borel structure, `PointMeasure.count`, `PointMeasure.IsSimple`,
+`PointMeasure.restrict`, `intensity`, `IsReducedPalmKernel`, `factorialMeasure`,
+`factorialMomentMeasure`, `IsProductDensity`, `janossyMeasure`, `factorialCountMoment`,
 `IsPoissonPointProcess`, `markExponent`, `IsMarking`, `E`, the translation action on
 `PointMeasure` with its supporting lemma and `IsStationary` are verbatim copies of the
 definitions of SpatialPointProcessFoundations, each with a docstring naming its section.
@@ -42,11 +42,8 @@ SecondOrderRandomFields (§4.1 and its copy of AnalyticNumberTheoryPartI §2.1a)
 
 Bold headlines of the README not stated here, each for the reason given: the pair correlation
 function (2.2), which is `pairCorrelation_determinantal` read through the case `n = 2` of the
-definition; the bridge from continuous kernels to RandomMatrices 8.3 (3.3), whose accepted
-kernels and joint count laws are that roadmap's definitions, not copied here; the central limit
-theorem for counts (4.2), which is RandomMatrices 8.3's theorem for Bernoulli sums; the Janossy
-densities (4.3), whose kernel `K (I - K)⁻¹` is defined through the window operator; and the
-global form of the Macchi–Soshnikov theorem (5.1), which concerns the operator on all of `L²(μ)`.
+definition; and the bridge from continuous kernels to RandomMatrices 8.3 (3.3), whose accepted
+kernels and joint count laws are that roadmap's definitions, not copied here.
 
 Four declarations are supporting steps proved here, not targets: `det_kernelMatrix_eq_zero`,
 `det_kernelMatrix_gauge`, `posSemidef_kernelMatrix` and the copied
@@ -200,6 +197,14 @@ def factorialMomentMeasure (P : Measure Ω) (N : Ω → Measure X) (n : ℕ) : M
 def IsProductDensity (P : Measure Ω) (N : Ω → Measure X) (μ : Measure X) (n : ℕ)
     (ρ : (Fin n → X) → ℝ≥0∞) : Prop :=
   Measurable ρ ∧ factorialMomentMeasure P N n = (Measure.pi fun _ : Fin n => μ).withDensity ρ
+
+/-- Local copy of SpatialPointProcessFoundations §4.3: the `n`th Janossy measure of `N` in the
+window `W`, normalized by `1/n!`, so that its total mass is the probability of exactly `n` points
+in `W`. -/
+def janossyMeasure (P : Measure Ω) (N : Ω → Measure X) (W : Set X) (n : ℕ) :
+    Measure (Fin n → X) :=
+  ((n.factorial : ℝ≥0∞))⁻¹ •
+    P.bind fun ω => if N ω W = n then factorialMeasure ((N ω).restrict W) n else 0
 
 variable {S : Type*} [MetricSpace S] [PolishSpace S] [LocallyCompactSpace S] [MeasurableSpace S]
   [BorelSpace S]
@@ -363,7 +368,7 @@ theorem posSemidef_reducedKernel {K : S → S → ℂ} (hK : Matrix.PosSemidef K
 
 /-! ### 1.4 Finite-rank kernels -/
 
-/-- **Cauchy–Binet for finite-rank kernels** (HKPV (4.5.2), p. 65): for
+/-- **Cauchy–Binet for finite-rank kernels** (HKPV (4.5.2), p. 66): for
 `K = ∑ₖ λₖ φₖ ⊗ conj φₖ`, `n! det [K (xᵢ, xⱼ)] = ∑_f ∏ᵢ λ_{f i} |det [φ_{f j} (xᵢ)]|²` over all
 maps `f : Fin n → Fin r`. -/
 theorem factorial_mul_det_kernelMatrix_finiteRank {r : ℕ} (lam : Fin r → ℝ)
@@ -569,8 +574,9 @@ structure SpectralForm (K : S → S → ℂ) (μ : Measure S) (W : Set S) where
   hasSum : ∀ x ∈ carrier, ∀ y ∈ carrier,
     HasSum (fun k => (eigenvalue k : ℂ) * eigenfunction k x * conj (eigenfunction k y)) (K x y)
 
-/-- `K` has a spectral form on every bounded window: Hermitian, locally trace class, and equal
-to its spectral version, diagonal included. -/
+/-- `K` has a spectral form on every bounded window: on the carrier of each window it is
+Hermitian and equal to its spectral version, diagonal included, and its window operators are
+positive and trace class. -/
 def IsSpectralKernel (K : S → S → ℂ) (μ : Measure S) : Prop :=
   ∀ W : Set S, MeasurableSet W → IsCompact (closure W) → Nonempty (SpectralForm K μ W)
 
@@ -687,6 +693,39 @@ theorem count_determinantal {P : Measure Ω} [IsProbabilityMeasure P] {N : Ω �
       (P {ω | (N ω).count W = 0}).toReal = ∏' k, (1 - F.eigenvalue k) := by
   sorry
 
+/-- **Central limit theorem for counts** (HKPV Theorem 4.6.1, p. 72): along bounded windows on
+which the kernel has a spectral form and the variance of the count tends to infinity, the
+normalized count tends in law to `N(0, 1)`. -/
+theorem tendstoInDistribution_count {P : Measure Ω} [IsProbabilityMeasure P]
+    {N : Ω → PointMeasure S} {K : S → S → ℂ} (h : IsDeterminantal P N K μ) {W : ℕ → Set S}
+    (hW : ∀ n, MeasurableSet (W n)) (hWc : ∀ n, IsCompact (closure (W n)))
+    (hF : ∀ n, Nonempty (SpectralForm K μ (W n)))
+    (hvar : Tendsto (fun n => variance (fun ω => (((N ω).count (W n)).toNat : ℝ)) P) atTop
+      atTop) :
+    TendstoInDistribution
+      (fun n ω => ((((N ω).count (W n)).toNat : ℝ) - ∫ ω', (((N ω').count (W n)).toNat : ℝ) ∂P) /
+        √(variance (fun ω' => (((N ω').count (W n)).toNat : ℝ)) P))
+      atTop id (fun _ => P) (gaussianReal 0 1) := by
+  sorry
+
+/-! ### 4.3 Janossy densities -/
+
+/-- **Janossy densities** (BBK Theorem 5.2.17(ii), p. 248, with (5.2.13) of
+Theorem 5.2.16(iii), p. 247; LMR Theorem 4, (2.14), p. 860): on a bounded window where the
+kernel has a spectral form with every eigenvalue below `1`, the `n`th Janossy measure has density
+`(1/n!) det(I - K_W) det [K̃ (xᵢ, xⱼ)]` with respect to `(μ|W)ⁿ`, where
+`K̃ = ∑ₖ λₖ/(1 - λₖ) φₖ ⊗ conj φₖ` and `det(I - K_W) = ∏ₖ (1 - λₖ)`. -/
+theorem janossyMeasure_determinantal {P : Measure Ω} [IsProbabilityMeasure P]
+    {N : Ω → PointMeasure S} {K : S → S → ℂ} (h : IsDeterminantal P N K μ) {W : Set S}
+    (hW : MeasurableSet W) (hWc : IsCompact (closure W)) (F : SpectralForm K μ W)
+    (hlt : ∀ k, F.eigenvalue k < 1) (n : ℕ) :
+    janossyMeasure P (fun ω => (N ω : Measure S)) W n =
+      (Measure.pi fun _ : Fin n => μ.restrict W).withDensity fun x =>
+        ENNReal.ofReal ((n.factorial : ℝ)⁻¹ * (∏' k, (1 - F.eigenvalue k)) *
+          (kernelMatrix (fun y z => ∑' k, ((F.eigenvalue k / (1 - F.eigenvalue k) : ℝ) : ℂ) *
+            F.eigenfunction k y * conj (F.eigenfunction k z)) x).det.re) := by
+  sorry
+
 end Mixtures
 
 /-! ## Layer 5: existence -/
@@ -715,6 +754,15 @@ theorem exists_isDeterminantal_iff_spectrum {K : S → S → ℂ} (hK : IsSpectr
       ∀ W : Set S, MeasurableSet W → IsCompact (closure W) →
         ∀ T : Lp ℂ 2 (μ.restrict W) →L[ℂ] Lp ℂ 2 (μ.restrict W), HasIntegralKernel T K →
           spectrum ℂ T ⊆ Icc 0 1 := by
+  sorry
+
+/-- **The Macchi–Soshnikov theorem, global form** (HKPV Theorem 4.5.5, p. 68): for a spectral
+kernel with a bounded integral operator `T` on `L²(μ)`, a determinantal point process exists iff
+`0 ≤ T ≤ 1`. -/
+theorem exists_isDeterminantal_iff_isPositive {K : S → S → ℂ} (hK : IsSpectralKernel K μ)
+    (hm : Measurable (uncurry K)) {T : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ} (hT : HasIntegralKernel T K) :
+    (∃ L : Measure (PointMeasure S), IsProbabilityMeasure L ∧ IsDeterminantal L id K μ) ↔
+      T.IsPositive ∧ (1 - T).IsPositive := by
   sorry
 
 end Existence
@@ -755,7 +803,9 @@ def stationaryKernel (C₀ : E d → ℂ) (x y : E d) : ℂ := C₀ (x - y)
 
 /-! ### 7.1 Intensity and pair correlation -/
 
-/-- **The intensity of a stationary kernel** (LMR (3.1), p. 861): `ρ = C₀(0)`. -/
+/-- **The intensity of a stationary kernel** (LMR (3.1), p. 861): `ρ = C₀(0)`. This is the case
+of `intensity_eq_withDensity` (2.2) for the kernel `stationaryKernel C₀`, whose diagonal is the
+constant `C₀ 0`; the proof is `simpa [stationaryKernel] using intensity_eq_withDensity h`. -/
 theorem intensity_stationary {P : Measure Ω} {N : Ω → PointMeasure (E d)} {C₀ : E d → ℂ}
     (h : IsDeterminantal P N (stationaryKernel C₀) volume) :
     intensity P (fun ω => (N ω : Measure (E d))) = ENNReal.ofReal (C₀ 0).re • volume := by
@@ -800,9 +850,9 @@ theorem exists_isDeterminantal_of_spectralDensity {φ : E d → ℝ} (hφi : Int
 /-- The Gaussian covariance `ρ exp (-(‖x‖/α)²)`. -/
 def gaussianCovariance (ρ α : ℝ) (x : E d) : ℂ := ρ * Real.exp (-(‖x‖ / α) ^ 2)
 
-/-- The generalized Cauchy covariance `ρ (1 + (‖x‖/α)²)^{-ν-d/2}`. -/
+/-- The generalized Cauchy covariance `ρ (1 + (‖x‖/α)²)^{-ν-d/2}`, a real power cast to `ℂ`. -/
 def cauchyCovariance (ρ α ν : ℝ) (x : E d) : ℂ :=
-  ρ * (1 + (‖x‖ / α) ^ 2) ^ (-(ν + d / 2))
+  ((ρ * (1 + (‖x‖ / α) ^ 2) ^ (-(ν + d / 2)) : ℝ) : ℂ)
 
 /-- Local copy of SecondOrderRandomFields' `positiveAxisBesselK` (its Local copies), itself a
 local copy of AnalyticNumberTheoryPartI's `besselK` (its §2.1a), the K-Bessel kernel
@@ -913,5 +963,7 @@ instead of leaving a stale name in the README. -/
 #check @MeasureTheory.Lp
 #check @Real.Gamma
 #check @spectrum
+#check @ContinuousLinearMap.IsPositive
+#check @MeasureTheory.TendstoInDistribution
 
 end TauCetiRoadmap.DeterminantalPointProcesses

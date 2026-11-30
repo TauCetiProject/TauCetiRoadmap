@@ -265,7 +265,9 @@ These are fixed for every target. A statement that departs from them is a differ
   a.e. positive semidefinite kernel with locally integrable diagonal. The kernel determinant
   vanishes when two points coincide (1.1). So the second factorial moment measure gives the
   diagonal of S × S no mass. This needs approximation of the diagonal by unions Bᵢ × Bᵢ over finer
-  partitions, with finiteness from 2.4. The argument holds at atoms of μ as well.
+  partitions of a bounded window W, with finiteness from Hadamard's inequality (1.1), which bounds
+  the second factorial moment on W × W by (∫_W K(x, x) dμ)². The argument holds at atoms of μ as
+  well.
 - **The pair correlation function** is g(x, y) = 1 − |K(x, y)|²/(K(x, x) K(y, y)) ≤ 1 where
   K(x, x) K(y, y) > 0 (LMR (2.3), p. 857): this is `pairCorrelation_determinantal` (1.2) read
   through the case n = 2 of the definition. Determinantal processes are therefore repulsive at
@@ -363,7 +365,7 @@ These are fixed for every target. A statement that departs from them is a differ
   convergence from domination. For continuous kernels the right side is the Fredholm
   determinant det(I − K_W) of RandomMatrices 8.3.
 
-*Needs:* 1.1, 2.1–2.3; SpatialPointProcessFoundations §§4.2, 5.1 and 5.3.
+*Needs:* 1.1, 2.1; SpatialPointProcessFoundations §§4.2, 5.1 and 5.3.
 
 **Checks.**
 
@@ -403,9 +405,10 @@ These are fixed for every target. A statement that departs from them is a differ
   λₖ ≥ 0 with ∑ λₖ < ∞, measurable eigenfunctions φₖ in L²(μ|W) that are orthonormal where
   λₖ ≠ 0, and a carrier D ⊆ W with μ(W \ D) = 0, such that K(x, y) = ∑ λₖ φₖ(x) conj φₖ(y) for
   all x, y ∈ D. `IsSpectralKernel K μ` asks for a spectral form on every bounded window. This is
-  HKPV Assumption 4.2.3 (p. 51) with the version (4.2.12) (p. 52) built in. On each window the
-  kernel is Hermitian, its operator is positive and trace class, and it equals its spectral
-  version including on the diagonal. It is BBK's local regularity in the trace-class case
+  HKPV Assumption 4.2.3 (p. 51) with the version (4.2.12) (p. 52) built in. On the carrier of
+  each window the kernel is Hermitian and equals its spectral version, including on the diagonal;
+  off the carrier, a null set, it is unconstrained. Its window operator is positive and trace
+  class. It is BBK's local regularity in the trace-class case
   (Definitions 5.2.10–5.2.11, pp. 244–245).
 - **The canonical version of a kernel** (`exists_ae_eq_spectralForm`; HKPV Lemma 4.2.2, p. 50; BBK
   Proposition 5.2.9, p. 243). Let μ be σ-finite, W measurable, and let K be a measurable kernel
@@ -444,7 +447,8 @@ trace-class ideal); Mathlib's spectral theorem for compact self-adjoint operator
   matrices are positive semidefinite. The trace identity detects the wrong diagonal.
 - On a finite set with counting measure, a positive semidefinite matrix K is a spectral kernel,
   with its eigen-decomposition as spectral form and all of S as carrier.
-- For K = 0.95 · uu*/|u|² on a finite set, the nuclear gauge is 0.95 and the spectrum is {0, 0.95}.
+- For K = 0.95 · uu*/|u|² on a finite set, the nuclear gauge is 0.95. The spectrum is
+  {0, 0.95} when the set has at least two points, and {0.95} on a one-point set.
 
 ### 3.3 Continuous kernels
 
@@ -530,12 +534,15 @@ trace-class ideal); Mathlib's spectral theorem for compact self-adjoint operator
   while the generating function of a law on ℕ is positive on (0, 1); so every λₖ ≤ 1. Mean,
   variance and void probability are read off at z = 1 and z = 0. For a continuous kernel the
   generating function is RandomMatrices 8.3's one-set count law.
-- **Central limit theorem for counts** (HKPV Theorem 4.6.1, p. 72). If Var N(Wₙ) → ∞ along
-  windows Wₙ, then (N(Wₙ) − E N(Wₙ))/√Var N(Wₙ) tends to N(0, 1) in law. Route: by
+- **Central limit theorem for counts** (`tendstoInDistribution_count`; HKPV Theorem 4.6.1,
+  p. 72). Let N be a determinantal process with kernel K, and Wₙ bounded windows on each of which
+  K has a spectral form. If Var N(Wₙ) → ∞, then (N(Wₙ) − E N(Wₙ))/√Var N(Wₙ) tends to N(0, 1)
+  in law (Mathlib's `MeasureTheory.TendstoInDistribution`). Route: by
   `count_determinantal` this is the central limit theorem for sums of independent Bernoulli
   variables, which RandomMatrices 8.3 proves (AGZ Theorem 4.2.25).
 
-*Needs:* 1.4, 2.3–2.4, 3.2, 4.1; RandomMatrices 8.3.
+*Needs:* 1.4, 2.3–2.4, 3.2, 4.1; RandomMatrices 8.3; Mathlib
+`MeasureTheory.TendstoInDistribution`.
 
 **Checks.**
 
@@ -559,16 +566,19 @@ trace-class ideal); Mathlib's spectral theorem for compact self-adjoint operator
 
 ### 4.3 Janossy densities
 
-- **Janossy densities** (BBK Theorem 5.2.17(ii), p. 248, with (5.2.13) of Theorem 5.2.16(iii),
-  p. 247; LMR Theorem 4, (2.14), p. 860). On a bounded window W where every eigenvalue is
-  below 1, the n-th Janossy measure of N in W has density (1/n!) det(I − K_W) det[K̃(xᵢ, xⱼ)]
-  with respect to μⁿ on Wⁿ. Here K̃ = K_W (I − K_W)⁻¹ has eigenvalues λₖ/(1 − λₖ), and
-  det(I − K_W) = ∏ (1 − λₖ). Janossy measures are those of SpatialPointProcessFoundations §4.3,
-  normalized by 1/n! so that the n-th has total mass P(N(W) = n); the factor 1/n! of the
-  density is that normalization. BBK gives the density, unnormalized, as the Bernoulli mixture
-  of squared determinants `∑_{|J|=n} ∏_J λₖ ∏_{J^c} (1 − λₖ) |det φ_J|²`. Route: the mixture
-  formula of 4.2 restricted to the event N(W) = n, which gives BBK's form, and the identity that
-  this sum equals ∏ (1 − λₖ) · det[K̃], from 1.4 applied to K̃.
+- **Janossy densities** (`janossyMeasure_determinantal`; BBK Theorem 5.2.17(ii), p. 248, with
+  (5.2.13) of Theorem 5.2.16(iii), p. 247; LMR Theorem 4, (2.14), p. 860). Let N be a
+  determinantal process with kernel K, and W a bounded window on which K has a spectral form with
+  every eigenvalue below 1. Then the n-th Janossy measure of N in W has density
+  (1/n!) det(I − K_W) det[K̃(xᵢ, xⱼ)] with respect to μⁿ on Wⁿ. Here
+  K̃(x, y) = ∑ λₖ/(1 − λₖ) φₖ(x) conj φₖ(y) is the kernel of K_W (I − K_W)⁻¹, and
+  det(I − K_W) = ∏ (1 − λₖ). Janossy measures are `janossyMeasure` of
+  SpatialPointProcessFoundations §4.3, normalized by 1/n! so that the n-th has total mass
+  P(N(W) = n); the factor 1/n! of the density is that normalization. BBK gives the density,
+  unnormalized, as the Bernoulli mixture of squared determinants
+  `∑_{|J|=n} ∏_J λₖ ∏_{J^c} (1 − λₖ) |det φ_J|²`. Route: the mixture formula of 4.2 restricted to
+  the event N(W) = n, which gives BBK's form, and the identity that this sum equals
+  ∏ (1 − λₖ) · det[K̃], from 1.4 applied to K̃.
 
 *Needs:* 4.2; SpatialPointProcessFoundations §4.3.
 
@@ -596,13 +606,17 @@ trace-class ideal); Mathlib's spectral theorem for compact self-adjoint operator
 - **Operator form** (`exists_isDeterminantal_iff_spectrum`). Under the same hypotheses, the
   eigenvalue condition is equivalent to spectrum(T_W) ⊆ [0, 1] for the integral operator T_W on
   each bounded window. Route: `SpectralForm.integralOperator`.
-- **Global form** (HKPV Theorem 4.5.5, p. 68). For a measurable spectral kernel whose integral
-  operator T on L²(μ) is bounded and self-adjoint, the window condition is equivalent to
-  0 ≤ T ≤ I on L²(μ). Route: each window operator is the compression 1_W T 1_W, and the
-  compressions on an exhausting sequence converge strongly to T. The local-to-global step for
-  0 ≤ T is BBK Lemma 5.2.12(ii), p. 245; the same limit of quadratic forms gives T ≤ I.
+- **Global form** (`exists_isDeterminantal_iff_isPositive`; HKPV Theorem 4.5.5, p. 68). Let K
+  be a measurable spectral kernel with a bounded integral operator T on L²(μ). Then K is the
+  kernel of a determinantal point process iff 0 ≤ T ≤ I, that is, T and I − T are positive
+  operators (`ContinuousLinearMap.IsPositive`, which includes self-adjointness). Route: each
+  window operator is the compression 1_W T 1_W, and the compressions on an exhausting sequence
+  converge strongly to T. So T is positive, and T ≤ I iff every window operator is at most I,
+  which is the eigenvalue condition. The local-to-global step for 0 ≤ T is BBK
+  Lemma 5.2.12(ii), p. 245; the same limit of quadratic forms gives T ≤ I.
 
-*Needs:* 2.3–2.4, 3.2, 4.1–4.2; SpatialPointProcessFoundations §1.2.
+*Needs:* 2.3–2.4, 3.2, 4.1–4.2; SpatialPointProcessFoundations §1.2; Mathlib
+`ContinuousLinearMap.IsPositive`.
 
 **Checks.**
 
@@ -656,7 +670,8 @@ trace-class ideal); Mathlib's spectral theorem for compact self-adjoint operator
 - `stationaryKernel C₀` is the kernel C₀(x − y) on `E d`, Euclidean d-space
   (SpatialPointProcessFoundations §7.1), with Lebesgue measure. C₀ is the covariance function.
 - **The intensity** (`intensity_stationary`; LMR (3.1), p. 861) is C₀(0) times Lebesgue
-  measure. Route: 2.2.
+  measure. This is the case of `intensity_eq_withDensity` (2.2) for a stationary kernel, whose
+  diagonal is the constant C₀(0); the proof unfolds `stationaryKernel`.
 - **Stationarity** (`isStationary_iff_det_kernelMatrix_add`; BBK Proposition 5.6.1, p. 275; LMR
   (3.1), p. 861). Assume an a.e. positive semidefinite kernel with locally integrable diagonal. A
   determinantal process on ℝ^d is stationary iff for every n and t its kernel determinants are
@@ -775,7 +790,7 @@ characteristic-function identity.
 
 ## Downstream consumers
 
-No roadmap on main or among the open pull requests consumes this one.
+No roadmap consumes this one.
 
 ## Scope and ownership
 
@@ -824,7 +839,8 @@ The numbers are those of the layers above, and k.n names subsection n of Layer k
   §2.1a, through SecondOrderRandomFields;
 - Hadamard's inequality for Gram matrices, the expansion of the determinant of a product and
   Bochner's theorem: Tau Ceti; positive semidefinite matrices, the spectral theorem for compact
-  self-adjoint operators, the Fourier transform on L² and the Gaussian Fourier transform: Mathlib.
+  self-adjoint operators, positive operators, convergence in distribution, the Fourier transform
+  on L² and the Gaussian Fourier transform: Mathlib.
 
 **Scope boundaries.**
 - Continuous-kernel determinantal processes on ℝ from random matrices, their scaling limits (sine,
@@ -849,8 +865,8 @@ Consumed by name, as verbatim local copies in `Suggested.lean`:
 - §1.3: `PointMeasure.restrict`;
 - §2.1: `intensity`;
 - §3.2: `IsReducedPalmKernel`;
-- §§4.1–4.2: `factorialMeasure`, `factorialCountMoment`, `factorialMomentMeasure` and
-  `IsProductDensity`;
+- §§4.1–4.3: `factorialMeasure`, `factorialCountMoment`, `factorialMomentMeasure`,
+  `IsProductDensity` and `janossyMeasure`;
 - §5.1: `IsPoissonRandomMeasure` (with the clause on sets of infinite intensity) and
   `IsPoissonPointProcess`;
 - §6.2: `IsMarking`, with `markExponent` and `expNeg`;
@@ -867,7 +883,6 @@ Consumed in prose, as stated there:
   kernels on bounded windows;
 - §4.2: the window form of product densities, and moment determinacy under exponential count
   moments;
-- §4.3: Janossy measures with the 1/n! normalization;
 - §5.1: existence of the Poisson law on point measures for a locally finite intensity;
 - §5.3: the factorial moment measures μⁿ of the Poisson random measure;
 - §6.3: the factorial moment measures of a thinning, ∏ᵢ p(xᵢ) times those of the process.
@@ -898,7 +913,7 @@ Consumed in prose, as stated there:
   `Matrix.det_mul_eq_sum_prod_mul_det_submatrix` (the expansion of the determinant of a product)
   and `TauCeti.bochner_posSemidef` (Bochner's theorem in kernel form, for 7.2).
 - Mathlib `Matrix.PosSemidef`, `Matrix.PosSemidef.submatrix` and `Matrix.PosSemidef.det_nonneg`;
-  `spectrum`;
+  `spectrum` and `ContinuousLinearMap.IsPositive`; `MeasureTheory.TendstoInDistribution`;
   `MeasureTheory.Lp.fourierTransformₗᵢ`; `fourier_gaussian_innerProductSpace`; `Real.Gamma`.
 
 ## Beyond this roadmap (a roadmap for a roadmap; do not implement)
@@ -939,8 +954,8 @@ lists the lean-MSSS files:
 | 1 | PointProcesses/Determinantal (the 2 × 2 determinant) |
 | 2 | PointProcesses/Determinantal (definition, intensity, thinning), PointProcesses/Basic |
 
-Related libraries: no Mathlib file or open Mathlib pull request concerns determinantal point
-processes, integral operators of measurable kernels or the Macchi–Soshnikov theorem.
+Related libraries: Mathlib has no file on determinantal point processes, integral operators of
+measurable kernels or the Macchi–Soshnikov theorem.
 
 ## References
 
