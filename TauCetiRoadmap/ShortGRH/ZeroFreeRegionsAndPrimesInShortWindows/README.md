@@ -683,7 +683,7 @@ least `e^{U+W}/(2(U + W)n) ≥ e^{U+W}/(4U^{A+1})`, which exceeds the error once
 `p ≡ 1 (mod n)` has `U < log p ≤ U + W`.
 
 (a) *The twisted prime sum behind the remainders `R_q`.* Let `q ≥ 1` and let `d` be an odd prime not dividing `q`.
-For `1 ≤ b < d` let `a_b` be the class modulo `qd` with `a_b ≡ 1 (mod q)` and `a_b ≡ b (mod d)`. For real `t ≥ 2` let
+For `1 ≤ b < d` let `a_b` be the class modulo `qd` with `a_b ≡ 1 (mod q)` and `a_b ≡ b (mod d)`. For real `t ≥ 1` let
 `ψ(t; a, r) = Σ_{n≤t, n≡a (mod r)} Λ(n)` and `𝓔_q(t) = ψ(t; 1, q) − Σ_{1≤b<d} (b/d)·ψ(t; a_b, qd) − t/φ(q)`. The
 Siegel–Walfisz theorem, AnalyticNumberTheoryPartI §0.32, at the moduli `q` and `qd`, implies: for every `A > 0` there
 is `C`, depending on `A`, `q` and `d`, with `|𝓔_q(t)| ≤ C·t(log t)^{−A}` for every `t ≥ 2`; hence, for `A > 1`,
