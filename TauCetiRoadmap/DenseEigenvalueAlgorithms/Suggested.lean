@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import TauCeti.Analysis.Matrix.SingularValues
+public import TauCeti.Analysis.Matrix.EuclideanLin
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius
 public import TauCeti.Analysis.InnerProductSpace.HermitianDilation.Basic
 public import TauCeti.Analysis.InnerProductSpace.Projection.Gap
@@ -31,16 +32,19 @@ determinant hypothesis or one from which it is proved.
 docstrings name their owner.
 
 Declarations proved here, as Checks (each closes in a few steps from Mathlib or from the
-definitions): `IsRealSchurForm.charpoly_eq_prod`, `shiftedQRStep_eq_conjTranspose_mul_mul` and
-`isQRIteration_iff_isShiftedQRIteration_zero`.
+definitions): `IsRealSchurForm.charpoly_eq_prod`, `rank_eq_card_support_singularValues`,
+`shiftedQRStep_eq_conjTranspose_mul_mul` and `isQRIteration_iff_isShiftedQRIteration_zero`.
 
 The `#check` lines at the end of the file pin the Mathlib and Tau Ceti declarations that the
 README names in its routes and supplier contracts.
 
-Bold headlines of the README not stated here: the upper Hessenberg shape of a real Schur form
-(§1.2), the block eigenvectors of the Hermitian dilation (§2.2), the convergence of the column
-flags of the QR algorithm through subspace iteration (§3.3), and the Schur form of the limit in
-§4.1.
+Headlines of the README not stated here: the convergence of the column flags of the QR
+algorithm through subspace iteration (§3.3), whose dominant and subdominant subspaces
+(EigenvalueIterations §1.1) have no carrier in the pinned libraries; and three corollaries kept
+in prose: the upper Hessenberg shape of a real Schur form (§1.2, from the block sizes one and
+two), the block eigenvectors of the Hermitian dilation (§2.2, from `A V = U Σ` and
+`Aᴴ U = V Σ`), and the Schur form of the limit in §4.1 (from `A = U T D T⁻¹ Uᴴ` and upper
+triangular products).
 -/
 
 @[expose] public section
@@ -173,10 +177,12 @@ theorem sq_singularValues_eq_eigenvalues₀ (A : Matrix (Fin m) (Fin n) 𝕜) :
       (isHermitian_mul_conjTranspose_self A).eigenvalues₀ (Fin.cast (Fintype.card_fin m).symm i) :=
   by sorry
 
-/-- 2.1: the rank of `A` is the number of its nonzero singular values. -/
+/-- 2.1, a proved Check: the rank of `A` is the number of its nonzero singular values, from
+Mathlib's `LinearMap.card_support_singularValues` and Tau Ceti's
+`Matrix.rank_eq_finrank_range_toEuclideanLin`. -/
 theorem rank_eq_card_support_singularValues (A : Matrix (Fin m) (Fin n) 𝕜) :
     A.rank = A.toEuclideanLin.singularValues.support.card := by
-  sorry
+  rw [LinearMap.card_support_singularValues, Matrix.rank_eq_finrank_range_toEuclideanLin]
 
 section Frobenius
 
@@ -539,6 +545,8 @@ end ImplicitQ
 #check @Matrix.exists_unitary_mul_diagonal_mul_unitary
 #check @Matrix.singularValues_toEuclideanLin_of_unitary_mul_diagonal_mul_unitary
 #check @Matrix.exists_unitary_mul_mul_unitary_iff_singularValues_eq
+#check @LinearMap.exists_linearIsometryEquiv_eq_comp_toLin_comp
+#check @Matrix.rank_eq_finrank_range_toEuclideanLin
 #check @TauCeti.UnitarilyInvariantSeminorm.frobenius_apply_eq_sqrt_sum_sq_singularValues
 #check @LinearMap.card_support_singularValues
 #check @LinearMap.sq_singularValues_fin
