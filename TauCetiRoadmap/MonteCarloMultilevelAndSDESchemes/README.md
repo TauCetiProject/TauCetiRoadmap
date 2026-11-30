@@ -609,7 +609,9 @@ of Beyond, all with `sorry`. It proves none of the targets.
   1–49.
 - [DKS] J. Dick, F. Y. Kuo, I. H. Sloan, High-dimensional integration: the quasi-Monte Carlo
   way, *Acta Numerica* 22 (2013), 133–288.
-- [G] M. B. Giles, Multilevel Monte Carlo methods, *Acta Numerica* 24 (2015), 259–328.
+- [G] M. B. Giles, Multilevel Monte Carlo methods, *Acta Numerica* 24 (2015), 259–328. Pages
+  and theorem numbers are those of the printed article; the author's preprint is paged from 1 and
+  labels Theorem 2.1 as Theorem 1.
 - [KP] P. E. Kloeden, E. Platen, *Numerical Solution of Stochastic Differential Equations*,
   Springer, 1992, Chapters 4–6 and 9–10.
 - [LPS] G. J. Lord, C. E. Powell, T. Shardlow, *An Introduction to Computational Stochastic
