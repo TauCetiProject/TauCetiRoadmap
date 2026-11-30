@@ -32,6 +32,13 @@ are not prototyped. Layers 3–6 are stated, as in the README, for a `MalcevPres
 group with Mal'cev coordinates of the second kind in which the product is a triangular polynomial
 map with rational coefficients. README 2.4 derives one from every rational filtered nilmanifold.
 
+Some headline statements of the README are not stated here. The nilsequence algebra (README 5.2)
+and the nilcharacter decomposition (README 5.4) need the product presentation and the quotient
+presentation of `G/G_s` (README 2.5), which are not prototyped; the approximation statements on
+`ZMod N` (README 6.3) are pulled back from them along `ZMod.val`, so no statement here uses
+`IsCyclicNilsequence`; and the Taylor expansion is stated in one variable, the form on `ℤ^σ`
+(README 0.4) needing a total order on the multi-indices.
+
 Conventions: `∂_h g n = g (n + h) * (g n)⁻¹`; iterated derivatives are applied right to left;
 filtrations are those of Green–Tao–Ziegler (no condition on the layer at `0`); norms on
 `Fin d → ℝ` are sup norms; a function on `G/Γ` is a right-`Γ`-invariant function on `G`;
@@ -64,12 +71,11 @@ structure AddGroupFiltration (I H : Type*) [AddCommMonoid I] [PartialOrder I]
 
 variable {I G H : Type*} [AddCommMonoid I] [PartialOrder I] [Group G] [AddCommGroup H]
 
-/-- The lower central filtration, 1-based: `G_n = lowerCentralSeries (n - 1)`, so `G_0 = G_1 = G`
-(README 0.1). -/
-def lowerCentralFiltration (G : Type*) [Group G] : GroupFiltration ℕ G where
-  layer n := (⊤ : Subgroup G).lowerCentralSeries (n - 1)
-  antitone := sorry
-  commutator_le := sorry
+/-- The lower central filtration, 1-based: `G_n = lowerCentralSeries (n - 1)`, so `G_0 = G_1 = G`,
+is a filtration (README 0.1). -/
+theorem exists_lowerCentralFiltration (G : Type*) [Group G] :
+    ∃ F : GroupFiltration ℕ G, ∀ n, F.layer n = (⊤ : Subgroup G).lowerCentralSeries (n - 1) := by
+  sorry
 
 /-- The derivative `∂_h g n = g (n + h) * (g n)⁻¹` (GT, Definition 1.8). -/
 def deriv (h : H) (g : H → G) : H → G := fun n => g (n + h) * (g n)⁻¹
@@ -88,26 +94,30 @@ def IsPolynomialMap (HF : AddGroupFiltration I H) (GF : GroupFiltration I G) (g 
 
 variable {HF : AddGroupFiltration I H} {GF : GroupFiltration I G}
 
+/-- The constant map `1` is polynomial. -/
 theorem isPolynomialMap_one : IsPolynomialMap HF GF 1 := by
   sorry
 
 /-- **Lazard–Leibman** (GT, Proposition 6.2; GTZ, Corollary B.4): products of polynomial maps
-are polynomial. -/
-theorem IsPolynomialMap.mul {g g' : H → G} (hg : IsPolynomialMap HF GF g)
-    (hg' : IsPolynomialMap HF GF g') : IsPolynomialMap HF GF (g * g') := by
+are polynomial. The index set is an ordering (README Convention 2): `0` is least and addition is
+monotone; without these axioms the statement fails. -/
+theorem IsPolynomialMap.mul [IsOrderedAddMonoid I] (hI : ∀ i : I, 0 ≤ i) {g g' : H → G}
+    (hg : IsPolynomialMap HF GF g) (hg' : IsPolynomialMap HF GF g') :
+    IsPolynomialMap HF GF (g * g') := by
   sorry
 
 /-- **Lazard–Leibman**, inverses. -/
-theorem IsPolynomialMap.inv {g : H → G} (hg : IsPolynomialMap HF GF g) :
-    IsPolynomialMap HF GF g⁻¹ := by
+theorem IsPolynomialMap.inv [IsOrderedAddMonoid I] (hI : ∀ i : I, 0 ≤ i) {g : H → G}
+    (hg : IsPolynomialMap HF GF g) : IsPolynomialMap HF GF g⁻¹ := by
   sorry
 
 /-- The Lazard–Leibman group `poly(H → G)` (README 0.3). -/
-def polyMap (HF : AddGroupFiltration I H) (GF : GroupFiltration I G) : Subgroup (H → G) where
+def polyMap [IsOrderedAddMonoid I] (hI : ∀ i : I, 0 ≤ i) (HF : AddGroupFiltration I H)
+    (GF : GroupFiltration I G) : Subgroup (H → G) where
   carrier := {g | IsPolynomialMap HF GF g}
-  mul_mem' ha hb := ha.mul hb
+  mul_mem' ha hb := ha.mul hI hb
   one_mem' := isPolynomialMap_one
-  inv_mem' ha := ha.inv
+  inv_mem' ha := ha.inv hI
 
 /-- Composition with a filtered homomorphism (GTZ, example after Corollary B.5). -/
 theorem IsPolynomialMap.comp_addMonoidHom {H' : Type*} [AddCommGroup H']
@@ -120,7 +130,12 @@ theorem IsPolynomialMap.comp_addMonoidHom {H' : Type*} [AddCommGroup H']
 def weightedFiltration {σ : Type*} [DecidableEq σ] (w : σ → ℕ) :
     AddGroupFiltration ℕ (σ → ℤ) where
   layer i := if i = 0 then ⊤ else AddSubgroup.closure {x | ∃ a, i ≤ w a ∧ x = Pi.single a 1}
-  antitone := sorry
+  antitone i j hij := by
+    by_cases hi : i = 0
+    · simp [hi]
+    · have hj : j ≠ 0 := by omega
+      simp only [hi, hj, ↓reduceIte]
+      exact AddSubgroup.closure_mono fun x ⟨a, ha, hx⟩ => ⟨a, hij.trans ha, hx⟩
 
 /-- GTZ's multidegree filtration of `ℤ^σ` (Definition 6.17): `ℤ^σ` at `0`, `ℤ e_a` at `e_a`,
 and `0` elsewhere. -/
@@ -128,7 +143,30 @@ noncomputable def multidegreeFiltration (σ : Type*) [DecidableEq σ] :
     AddGroupFiltration (σ → ℕ) (σ → ℤ) where
   layer a := haveI := Classical.propDecidable (a = 0)
     if a = 0 then ⊤ else AddSubgroup.closure {x | ∃ i, a = Pi.single i 1 ∧ x = Pi.single i 1}
-  antitone := sorry
+  antitone a b hab := by
+    by_cases ha : a = 0
+    · simp [ha]
+    · have hb : b ≠ 0 := by rintro rfl; exact ha (le_antisymm hab fun _ => Nat.zero_le _)
+      simp only [ha, hb, ↓reduceIte]
+      refine AddSubgroup.closure_mono fun x ⟨i, hbi, hx⟩ => ⟨i, ?_, hx⟩
+      subst hbi
+      obtain ⟨k, hk⟩ := Function.ne_iff.mp ha
+      have hki : k = i := by
+        by_contra h
+        have := hab k
+        simp [h] at this
+        exact hk this
+      subst hki
+      funext m
+      by_cases hm : m = k
+      · subst hm
+        have := hab m
+        simp only [Pi.single_eq_same] at this ⊢
+        simp only [Pi.zero_apply] at hk
+        omega
+      · have := hab m
+        simp only [Pi.single_apply, hm, ↓reduceIte] at this ⊢
+        omega
 
 /-- **Taylor expansion** in one variable (GTZ, Lemma B.9; README 0.4): for a full filtration of
 degree at most `s`, polynomial sequences are exactly the products `∏_{i ≤ s} c_i ^ binom(n, i)`
@@ -202,9 +240,11 @@ variable {G : Type*} [Group G] [TopologicalSpace G] {d s : ℕ} (P : MalcevPrese
 def ComplexityLE (M : ℕ) : Prop :=
   ∀ l m, Height.mulHeight₁ ((P.mulPoly l).coeff m) ≤ M
 
-theorem isTopologicalGroup : IsTopologicalGroup G := by
+/-- In a Mal'cev presentation the group is a topological group (README 2.4). -/
+theorem isTopologicalGroup (P : MalcevPresentation G d s) : IsTopologicalGroup G := by
   sorry
 
+/-- The lattice `Γ` is discrete (README 2.4). -/
 theorem discreteTopology_lattice : DiscreteTopology P.lattice := by
   sorry
 
@@ -284,7 +324,8 @@ theorem malcevDist_comparison (d s : ℕ) :
         ‖P.coord x - P.coord y‖ ≤ C * ((M * T : ℕ) : ℝ) ^ E * P.malcevDist x y := by
   sorry
 
-/-- **Approximate left invariance** (GT, Lemma A.5; README 3.2), for all `x` and `y`. -/
+/-- **Approximate left invariance** for all `x` and `y` (README 3.2, extending GT, Lemma A.5,
+which assumes `x`, `y`, `g` bounded). -/
 theorem malcevDist_mul_left_le (d s : ℕ) :
     ∃ C E : ℕ, ∀ {G : Type*} [Group G] [TopologicalSpace G] (P : MalcevPresentation G d s)
       (M : ℕ), 2 ≤ M → P.ComplexityLE M → ∀ g x y : G,

@@ -129,7 +129,8 @@ Define `GroupFiltration I G` (Convention 2) and `AddGroupFiltration I H` for an 
 commutative group, where the commutator condition is automatic. Prove:
 
 - the *lower central filtration* `G_n = lowerCentralSeries (n − 1)` (with `G_0 = G`; Mathlib's
-  `(⊤ : Subgroup G).lowerCentralSeries` is 0-based) is a full `ℕ`-filtration, and every full
+  `(⊤ : Subgroup G).lowerCentralSeries` is 0-based) is a full `ℕ`-filtration
+  (`exists_lowerCentralFiltration`), and every full
   `ℕ`-filtration contains it termwise; a full filtration of degree at most `s` makes `G`
   nilpotent of class at most `s`, and its top layer `G_s` is central;
 - products, pullbacks along homomorphisms, pushforwards along surjections, quotients by normal
@@ -197,7 +198,9 @@ elsewhere (GTZ, Definition B.2; GT, Definition 6.3). Prove:
   `ℕ`-filtration has a unique factorisation along the upper faces in reverse lexicographic order
   (GT, Lemma 6.4);
 - **Lazard–Leibman** (GTZ, Corollary B.4; GT, Proposition 6.2): polynomial maps form a group
-  `poly(H → G)` (`polyMap`) under pointwise multiplication;
+  `poly(H → G)` (`polyMap`) under pointwise multiplication; the proof uses that `I` is an
+  ordering (`0` least, addition monotone), and for an index monoid whose distinct elements are
+  incomparable the product of two polynomial maps `ℤ² → S₃` can fail to be polynomial;
 - **filtered Lazard–Leibman** (GTZ, Proposition B.6): `i ↦ poly(H → G^{+i})` is an
   `I`-filtration of `poly(H → G)` by normal subgroups;
 - **composition** (GTZ, Corollary B.5): a composite of polynomial maps between filtered groups is
@@ -306,8 +309,9 @@ Prove:
   being read in the carrier `𝔤`;
 - **the Lazard–Leibman group in coordinates.** Evaluation at the points of `ℤ^σ` is a group
   isomorphism from *BCHGroup* of the adapted polynomials onto `poly(ℤ^σ → G)`;
-- **multidegree form.** For an `(σ → ℕ)`-filtration `F` with `F_0 = 𝔤`, polynomial maps for the
-  multidegree filtration are the `P(n) = Σ_a n^a v_a` with `v_a ∈ F_a`;
+- **multidegree form.** For an `(σ → ℕ)`-filtration `F` with `F_0 = 𝔤` of degree in a finite
+  downset `J`, polynomial maps for the multidegree filtration are the `P(n) = Σ_{a ∈ J} n^a v_a`
+  with `v_a ∈ F_a` (without finite degree, `F_a = ℝ` for all `a` makes `n ↦ 2^n` polynomial);
 - the shift `P(t) ↦ P(t + h)` and the dilations `t_σ ↦ λ_σ t_σ` (`λ ∈ ℤ^σ`) act on adapted
   polynomials by Lie algebra automorphisms, matching the translates and dilates of 0.3.
 
@@ -435,6 +439,14 @@ Its *complexity* is the largest height of a coefficient of the `P_l`. Prove:
 - **fundamental domain** (GT, Lemma A.14): every `x ∈ G` is uniquely `x = {x}[x]` with
   `ψ({x}) ∈ [0, 1)^d` and `[x] ∈ Γ`.
 
+**Checks.**
+
+- A presentation is more general than the Mal'cev coordinates of 2.3: on `G = ℝ²` with
+  `G_2 = {x = 0}`, `G_3 = 0`, `Γ = ℤ²` and weights `(1, 2)`, both `ψ°(x, y) = (x, y)` and
+  `ψ(x, y) = (x, y + x²)` are Mal'cev presentations of degree `2`; for `ψ` the product polynomials
+  are `t_{0,1} + t_{1,1}` and `t_{0,2} + t_{1,2} + 2 t_{0,1} t_{1,1}`. The coordinate axes of `ψ`
+  are not one-parameter subgroups.
+
 *Needs:* 2.3; NilpotentLieHeightsAndFiltrations 8.1–8.2.
 
 ### 2.5 Constructions
@@ -484,12 +496,17 @@ Definition 3.4). Prove, for complexity at most `M`:
 - it is a metric inducing the topology of `G`;
 - **coordinates** (GT, Lemma A.4): for `|ψ x|, |ψ y| ≤ T` (`T ≥ 1`),
   `malcevDist x y ≤ C (M T)^E |ψ x − ψ y|` and `|ψ x − ψ y| ≤ C (M T)^E malcevDist x y`;
-- **left translation** (GT, Lemma A.5): `malcevDist (g x) (g y) ≤ C (M (1 + |ψ g|))^E
-  malcevDist x y` for all `x, y`;
+- **left translation** (extending GT, Lemma A.5, which assumes `x`, `y`, `g` bounded):
+  `malcevDist (g x) (g y) ≤ C (M (1 + |ψ g|))^E malcevDist x y` for all `x, y`. *Route:* by
+  right invariance `malcevDist (g x) (g y) ≤ malcevDist x y + 2 |ψ g|`, which settles
+  `malcevDist x y ≥ 1`; a chain of cost below `1` has only steps `u` with `|ψ u| < 1`, and
+  `|ψ(g u g⁻¹)| ≤ C (M (1 + |ψ g|))^E |ψ u|` for those by the product polynomials;
 - **change of presentation:** for two presentations of one group whose coordinate changes are
   polynomial with coefficient heights at most `M` (GT, Lemma A.2 (ii)), the two metrics are
-  comparable with constant `C M^E` on all of `G`, by subdividing chains along one-parameter
-  subgroups;
+  comparable with constant `C (M T)^E` at points `x, y` with `|ψ x|, |ψ y| ≤ T`, by the
+  coordinate comparison above. The comparison is not global: for the two presentations of the
+  Check in 2.4 and `z = (R, −R²)` with `R ≥ 1`, the metric of `ψ°` gives `d°(z, 1) = R²` and that
+  of `ψ` gives `d(z, 1) ≤ |ψ z| = R`;
 - for a rational filtered nilmanifold, the first-kind coordinates in `X` are comparable to `ψ` in
   the same sense, so that every statement here can be read in first-kind coordinates.
 
@@ -519,13 +536,15 @@ Define `nilDist (xΓ) (yΓ) = inf_{γ ∈ Γ} malcevDist x (y γ)` (GT, Definiti
 
 Prove for functions on a metric space (stated on `G/Γ`, used throughout):
 
-- `‖F G‖_Lip ≤ ‖F‖_Lip ‖G‖_Lip`, `‖F̄‖_Lip = ‖F‖_Lip`, and for Lipschitz `Φ : ℂ^k → ℂ` the
-  composite `Φ ∘ (F_1, …, F_k)` is Lipschitz with the evident constant (compare GTZ, Lemma E.1);
+- `‖F G‖_Lip ≤ ‖F‖_Lip ‖G‖_Lip` (proved directly from the sup norms), `‖F̄‖_Lip = ‖F‖_Lip`, and
+  for Lipschitz `Φ : ℂ^k → ℂ` the composite `Φ ∘ (F_1, …, F_k)` is Lipschitz with the evident
+  constant (compare GTZ, Lemma E.1);
 - a bounded Lipschitz function on a subset extends with the same bounds up to a factor `2`
   (Mathlib's `LipschitzOnWith.extend_real` on real and imaginary parts, then truncation);
 - **partitions of unity:** for `0 < ρ ≤ 1` there are `n ≤ (C M^E / ρ)^d` functions
   `φ_i : G/Γ → [0, 1]` with `Σ_i φ_i = 1`, each Lipschitz with constant `C M^E / ρ` and supported
-  in a set of diameter at most `ρ`; and likewise with `Σ_i φ_i² = 1`;
+  in a set of diameter at most `ρ`; and likewise with `Σ_i φ_i² = 1` (compare LSS, Lemma B.3,
+  with a count and Lipschitz constant polynomial in `M/ρ` and an exponent depending on `d`);
 - **locally constant approximation:** for `F` with Lipschitz constant `K`, with points `z_i` in
   the supports, `|F − Σ_i F(z_i) φ_i| ≤ K ρ`.
 
@@ -651,9 +670,9 @@ respective filtration. Prove:
 
 - **existence:** for every vertical character `ξ` with `|ξ| ≤ K` there is `F : G/Γ → ℂ^D` with
   `‖F‖₂ = 1`, vertical frequency `ξ`, `D ≤ (C M)^E` and `‖F‖_Lip ≤ (C M (1 + K))^E`
-  (the construction at the start of GTZ, §6, used in the proof of Lemma E.5: a partition of unity
-  of 3.4 with `Σ φ_i² = 1` on `G/G_sΓ`, local sections of `G/Γ → G/G_sΓ`, and the phase
-  `e(ξ(·))` along the fibres);
+  (LSS, Lemma B.4, for `|ξ| ≤ M`; the construction is that of GTZ's proof of Lemma E.5: a
+  partition of unity of 3.4 with `Σ φ_i² = 1` on `G/G_sΓ`, local sections of `G/Γ → G/G_sΓ`, and
+  the phase `e(ξ(·))` along the fibres);
 - products and conjugates of nilcharacters are nilcharacters (tensor product; frequency adds,
   respectively changes sign), and pullbacks along reparametrisations keep the nilcharacter
   property;
@@ -791,9 +810,9 @@ At Mathlib `1b1ccf4b`:
   (Mathlib/GroupTheory/Nilpotent/LowerCentralSeries.lean), `Group.IsNilpotent`, `QuotientGroup`
   and `G ⧸ Γ`, `QuotientGroup.instTopologicalSpace` (Mathlib/Topology/Algebra/Group/Quotient.lean),
   `IsTopologicalGroup`, `Homeomorph`.
-- **Analysis.** `LipschitzWith`, `LipschitzWith.mul` (Mathlib/Analysis/Normed/Group/Uniform.lean),
-  `LipschitzOnWith.extend_real` (Mathlib/Topology/MetricSpace/Lipschitz.lean), `PseudoMetricSpace`,
-  `UnitAddTorus`, `UnitAddTorus.mFourier`, `Complex.exp`.
+- **Analysis.** `LipschitzWith`, `LipschitzOnWith.extend_real`
+  (Mathlib/Topology/MetricSpace/Lipschitz.lean), `PseudoMetricSpace`, `UnitAddTorus`,
+  `UnitAddTorus.mFourier`, `Complex.exp`.
 - **Algebra.** `Ring.choose`, `MvPolynomial`, `Height.mulHeight₁`, `ZMod.val`, `Module.Basis`,
   `ZLattice`.
 
@@ -867,12 +886,13 @@ not prescriptive.
   2.1–2.6, 3.3–3.5, 6.1, 6.3; Lemma 3.7; Propositions 6.2, 6.5; Lemmas 6.4, 6.7; Corollary 6.8;
   Appendix A (Definition A.7, Lemma A.8, Propositions A.9, A.10, Lemmas A.2–A.5, A.11, A.12,
   A.14–A.17).
-- [GTZ] B. Green, T. Tao and T. Ziegler, *An inverse theorem for the Gowers U^{s+1}[N]-norm*,
+- [GTZ] B. Green, T. Tao and T. Ziegler, *An inverse theorem for the Gowers `U^(s+1)[N]`-norm*,
   Ann. of Math. 176 (2012) 1231–1372, arXiv:1009.3998: Definitions 6.1, 6.7, 6.8, 6.17–6.19, 9.6;
   Examples 6.3, 6.11, 6.13, 6.14; Appendix B (Definitions B.1, B.2, Theorem B.3, Corollaries B.4,
   B.5, B.7, Proposition B.6, Lemma B.9); Appendix E (Lemmas E.1, E.5).
 - [LSS] J. Leng, A. Sah and M. Sawhney, *Quasipolynomial bounds on the inverse theorem for the
-  Gowers U^{s+1}[N]-norm*, arXiv:2402.17994: Theorem 1.2, Definitions 2.15, 2.16, 3.4, 3.5, 3.8.
+  Gowers `U^(s+1)[N]`-norm*, arXiv:2402.17994: Theorem 1.2, Definitions 2.15, 2.16, 3.4, 3.5, 3.8;
+  Lemmas B.3, B.4.
 - M. Lazard, *Sur les groupes nilpotents et les anneaux de Lie*, Ann. Sci. École Norm. Sup. (3) 71
   (1954) 101–190.
 - A. Leibman, *Polynomial mappings of groups*, Israel J. Math. 129 (2002) 29–60.
