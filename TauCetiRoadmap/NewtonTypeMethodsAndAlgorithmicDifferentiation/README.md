@@ -23,10 +23,10 @@ It consumes the Newton map, the quadratic remainder estimate, the Newton–Kanto
 Dennis–Moré characterization of the roadmap NewtonAndQuasiNewtonMethods, Mathlib's calculus (Fréchet
 derivatives, the mean value inequality, the implicit function theorem, graph colourings) and Tau
 Ceti's Moore–Penrose inverse. Its results are used by optimization methods built on Newton steps and
-gradients, by implicit time-stepping and continuation codes, by adjoint methods for parameter
-estimation, and by verified enclosures of zeros. The material is a synthesis of Gautschi,
-Quarteroni–Sacco–Saleri, Stoer–Bulirsch, Ciarlet, Deuflhard, Deuflhard–Hohmann, Kelley,
-Nocedal–Wright and Griewank–Walther (see [References](#references)). Headlines that restate a source
+gradients, by implicit time-stepping and continuation codes, and by adjoint methods for
+parameter estimation. The material is a synthesis of Gautschi, Quarteroni–Sacco–Saleri,
+Stoer–Bulirsch, Ciarlet, Deuflhard, Deuflhard–Hohmann, Kelley, Nocedal–Wright and Griewank–Walther
+(see [References](#references)). Headlines that restate a source
 result cite a theorem, definition or equation number with its printed page; corollaries and
 adaptations carry a proof route.
 
@@ -544,8 +544,9 @@ each at the register state before its step.
 
 **Checks.**
 - For the five-step program of the Checks of 7.1 at `v = (0.7, 1.3, 0, 0)` with
-  `ẋ = ȳ = (1, 1, 1, 1)`, the forward sweep agrees with central differences to relative accuracy
-  `1.0e-7`, and `⟨x̄, ẋ⟩ = ⟨ȳ, ẏ⟩ = 11470.6747`.
+  `ẋ = ȳ = (1, 1, 1, 1)`, the forward sweep agrees with central differences of step `1e-6` to
+  relative accuracy `1.02e-7` (`1.02e-5` and `1.02e-3` for steps `1e-5` and `1e-4`: the
+  truncation error of the differences), and `⟨x̄, ẋ⟩ = ⟨ȳ, ẏ⟩ = 11470.6747`.
 - (negative control) Omitting the reset `v̄_out ← 0` gives `23823.1528` instead: with overwriting
   the reset is what makes the sweep the transpose.
 - (negative control) For the single aliasing step `v₀ ← v₀ · v₀` at `v₀ = 3`, the tangent step
@@ -671,9 +672,10 @@ Ownership boundaries.
   of 6.1, and the algebraic Newton map of polynomials.
 - HypergradientsAndBilevelOptimization, §1.1, differentiates parametrized fixed points; it owns
   no result of this roadmap, and Layer 7 does not differentiate through solvers.
-- Newton's method for minimization, line searches and trust regions belong to optimization;
-  Newton methods with interval data and verified enclosures belong to interval analysis. Both
-  consume this roadmap.
+- Newton's method for minimization, line searches and trust regions belong to optimization,
+  which consumes this roadmap. Newton methods with interval data and verified enclosures belong
+  to interval analysis; they rest on fixed-point theorems and interval inclusions and consume no
+  result of this roadmap.
 
 ## Exact supplier contracts
 
