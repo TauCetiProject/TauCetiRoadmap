@@ -23,7 +23,8 @@ The algebra comes from QuantumEnvelopingAlgebras: the generic quantum group, its
 its integral form `U_A`, PBW bases, braid automorphisms and Weyl lattices. The categorical
 vocabulary, pivotal and spherical structures, traces and the fusion-category hypotheses, comes from
 PivotalSpherical, and the quotient machinery, tensor ideals and monoidal quotients, from
-TemperleyLieb Layer 7. Tau Ceti's root-system library supplies the affine Weyl group and its
+TemperleyLieb Layer 7. The crystal and global bases behind the canonical bases of Layer 5, with
+Saito's PBW theorem, come from KacMoody, Part II. Tau Ceti's root-system library supplies the affine Weyl group and its
 alcoves, and its Lie-theory library the Weyl character and dimension formulas. Specific examples
 of the fusion categories are not computed here.
 
@@ -52,8 +53,8 @@ The work is sequenced in three milestones.
   the compatibility of the canonical basis with Weyl lattices (5.5). Within Layer 6 the long pole is
   the filtration theorem (6.2).
 
-Layers 5–6 depend only on QuantumEnvelopingAlgebras Layers 1–4 and on Layers 2–3 here, so they can
-proceed in parallel with Layers 7–9. The general theorem 9.1 depends only on PivotalSpherical and
+Layers 5–6 depend only on QuantumEnvelopingAlgebras Layers 1–4, KacMoody, Part II 5.6 and 6.3–6.4,
+and Layers 2–3 here, so they can proceed in parallel with Layers 7–9. The general theorem 9.1 depends only on PivotalSpherical and
 TemperleyLieb Layer 7.
 
 `Suggested.lean` suggests Lean forms for some targets. It gives real definitions for the data of
@@ -408,11 +409,12 @@ Theorem 3.3) and Kaneda (1998, Corollary 1.9) to good filtrations, as cited by
 Andersen–Stroppel–Tubbenhauer (supplementary notes, Claim 3.10.1). The involution on tensor
 products is built from Layer 2's `Θ`.
 
-Two of the published proofs used here are not algebraic: Saito's PBW theorem for
-non-simply-laced types (5.3) uses Kashiwara's crystal lattice `L(∞)`, and the compatibility of the
-canonical basis with Weyl lattices (5.5) is proved geometrically in Lusztig 1993 (Part II; the
-alternative cited there is Lusztig 1991, Lemma 6.4 and Theorem 11.7). A proof here either is
-algebraic or consumes Kashiwara's crystal bases from their owner (Scope and ownership).
+Two inputs have no algebraic proof in the literature: Saito's PBW theorem for non-simply-laced
+types (5.3) uses Kashiwara's crystal lattice `L(∞)`, and the compatibility of the canonical basis
+with Weyl lattices (5.5) is proved geometrically in Lusztig 1993 (Part II; the alternative cited
+there is Lusztig 1991, Lemma 6.4 and Theorem 11.7). Both are supplied by KacMoody, Part II, which
+owns crystal and global bases: this layer consumes its contracts (P), (G1), (G2) and (W), listed
+under Exact supplier contracts.
 
 ### 5.1 The bar involution and `Θ`
 
@@ -448,29 +450,37 @@ Proposition 1.2.3). It is nondegenerate in each degree.
 
 ### 5.3 PBW bases
 
-For each reduced expression `𝐢` of `w₀`, QuantumEnvelopingAlgebras 3.2's monomials
-`F_𝐢^(c) = F_(β₁)^(c₁) ⋯ F_(β_N)^(c_N)`:
+For each reduced expression `𝐢` of `w₀`, let `F̄_𝐢^(c) = F̄_(β₁)^(c₁) ⋯ F̄_(β_N)^(c_N)` be the
+PBW monomials built from the barred braid automorphisms `T̄ᵢ = ψTᵢψ`, where `Tᵢ` and the root
+vectors are those of QuantumEnvelopingAlgebras 2.1–2.2 and the monomials are those of 3.2 after
+applying `ψ`.
 
-- The `ℤ[v⁻¹]`-span `𝓛` of `{F_𝐢^(c)}` does not depend on `𝐢`.
-- The images of the `F_𝐢^(c)` in `𝓛/v⁻¹𝓛` do not depend on `𝐢`.
-- Bar-unitriangularity: `ψ(F_𝐢^(c)) ∈ F_𝐢^(c) + Σ_(c' ≺ c) A·F_𝐢^(c')`, for the order `≺` on
-  exponent vectors from the Levendorskii–Soibelman convexity relations.
-- Almost orthonormality: `(F_𝐢^(c), F_𝐢^(c')) ∈ δ_(c,c') + v⁻¹ℤ[[v⁻¹]]`.
+- The `ℤ[v⁻¹]`-span `𝓛⁻` of `{F̄_𝐢^(c)}` does not depend on `𝐢`, and equals
+  `U⁻_A ∩ ψ(L(∞))⁻`.
+- The classes of the `F̄_𝐢^(c)` in `𝓛⁻/v⁻¹𝓛⁻` form a `ℤ`-basis that does not depend on `𝐢` as a set.
 
-Sources: Lusztig 1990 (JAMS 3), §§2–3, simply laced; Saito 1994, Main Theorem 4.1.2, for the
-lattice statements in all finite types (it proves neither bar-unitriangularity nor almost
-orthonormality); Lusztig 1993, Part VI (Proposition 41.1.4 for lattice independence; 42.1.5,
-simply laced). *Needs:* 5.1, 5.2; QuantumEnvelopingAlgebras 2.2, 3.2.
+Both are KacMoody, Part II's contract (P) (its 6.3), Saito's theorem in all finite types. With
+the unbarred `Tᵢ` of QuantumEnvelopingAlgebras the same holds for `ℤ[v]` and `v → 0`, but not for
+`ℤ[v⁻¹]`. In simply-laced types there is also the algebraic route of Lusztig 1990 (JAMS 3),
+§§2–3, and Lusztig 1993, 42.1.5. *Needs:* 5.1, 5.2; KacMoody, Part II 6.3;
+QuantumEnvelopingAlgebras 2.2, 3.2.
+
+**Checks.**
+
+- In type `A₂` the lattices built from the unbarred `Tᵢ` over `ℤ[v⁻¹]` differ for the words `121`
+  and `212`: `T₁(F₂) = F₂F₁ − vF₁F₂`, and `F₂F₁ = (F₂F₁ − vF₁F₂) + v·F₁F₂` needs the coefficient
+  `v`.
 
 ### 5.4 The canonical basis `𝐁`
 
-- For each `c` there is a unique `ψ`-invariant `b(c) ∈ F_𝐢^(c) + Σ_(c' ≺ c) v⁻¹ℤ[v⁻¹]·F_𝐢^(c')`.
+- For each `c` there is a unique `ψ`-invariant `b(c) ∈ F̄_𝐢^(c) + v⁻¹𝓛⁻`, and it is Kashiwara's
+  lower global basis element `G(b_𝐢(c))⁻` (KacMoody, Part II's contract (G2)).
 - `𝐁 = {b(c)}` does not depend on `𝐢`. It is an `A`-basis of `U_A^-`, weight-homogeneous, and
-  contains every `Fᵢ^(n)`.
-- Characterization: `𝐁 ∪ −𝐁 = {x ∈ U_A^- : ψ x = x, (x, x) ∈ 1 + v⁻¹ℤ[[v⁻¹]]}`.
+  contains every `Fᵢ^(n)` (contract (G1)).
+- Characterization: `𝐁 ∪ −𝐁 = {x ∈ U_A^- : ψ x = x, (x, x) ∈ 1 + v⁻¹ℤ[[v⁻¹]]}` (contract (G1)).
 - The same holds for `U^+` through the Chevalley involution.
 
-*Needs:* 5.3.
+*Needs:* 5.3; KacMoody, Part II 5.6, 6.3.
 
 ### 5.5 Compatibility with Weyl lattices
 
@@ -480,14 +490,15 @@ For `λ ∈ X⁺` put `𝐁(λ) := {b ∈ 𝐁 : b v_λ ≠ 0}`. Then:
 - the kernel of `U_A^- → V_A(λ)`, `x ↦ x v_λ`, is spanned by `𝐁 ∖ 𝐁(λ)`;
 - each `b v_λ` is `ψ_λ`-invariant.
 
-Route: Lusztig 1993, Theorem 14.3.2 and Proposition 14.4.11, via the compatibility of `𝐁` with
-Kashiwara's operators and the inner product on `Λ_λ` (Lusztig 1993, Chapters 16–19, in particular
-19.3.3, 19.3.5 and 22.1.7). This is the deepest step of the layer. *Needs:* 5.4;
+This is KacMoody, Part II's contract (W) (its 5.6 and 6.4), through the global basis. The
+geometric proof is Lusztig 1993, Theorem 14.3.2 and Proposition 14.4.11, with Chapters 16–19
+(in particular 19.3.3, 19.3.5 and 22.1.7). *Needs:* 5.4; KacMoody, Part II 5.6, 6.4;
 QuantumEnvelopingAlgebras 4.1.
 
 ### Dependencies
 
-Layer 2; QuantumEnvelopingAlgebras 1.4, 2.1–2.2, 3.1–3.2, 4.1, 5.3.
+Layer 2; KacMoody, Part II 5.6, 6.3, 6.4; QuantumEnvelopingAlgebras 1.4, 2.1–2.2, 3.1–3.2, 4.1,
+5.3.
 
 ## Layer 6: based modules and Weyl filtrations of tensor products (all types)
 
@@ -744,7 +755,8 @@ Layers 0–4 and 7–9; TemperleyLieb Layers 3 and 7.
   - the generic algebra, `U_A`, PBW bases, braid automorphisms, Weyl lattices `V_A(λ)` and the
     root-of-unity modules `Δ_ζ(λ)`, `L_ζ(λ)` over subfields of `ℂ`: QuantumEnvelopingAlgebras;
   - complete reducibility of quantum `O_int` for the generic algebra in general, Kashiwara
-    operators and crystal bases: KacMoody, Part II;
+    operators, crystal and global bases, and Saito's PBW theorem: KacMoody, Part II, whose
+    contracts (P), (G1), (G2) and (W) Layer 5 consumes;
   - pivotal, spherical and balanced categories, traces, dimensions and the fusion-category
     hypotheses: PivotalSpherical;
   - morphism ideals, monoidal ideals and monoidal quotients, and the Temperley–Lieb category:
@@ -760,8 +772,7 @@ Layers 0–4 and 7–9; TemperleyLieb Layers 3 and 7.
     `q = e^(πi/ℓ)`, Finkelberg's theorem identifies `C(g, q)` with the fusion category of level-`k`
     integrable representations of the affine Lie algebra;
   - unitarity;
-  - canonical bases beyond finite type, Kashiwara's crystal bases as a theory in their own right,
-    and category `O_int`;
+  - category `O_int` and canonical bases beyond finite type (KacMoody, Part II);
   - computations of specific examples.
 
 ## Exact supplier contracts
@@ -813,6 +824,19 @@ Krull–Schmidt class is ArtinAlgebras §0.2's, now implemented.
 - 2.1–2.3: the braid automorphisms `Tᵢ`, the root vectors, and the character formula.
 - 5.1: the normalized symmetrizer `d_norm`; 5.3: the modified form `U̇_A` and its presentation.
 - 6.1: `Δ_ζ(λ)` and `L_ζ(λ)`; 7.1: the weight laws of a type-1 module.
+
+### From TauCetiRoadmap.KacMoodyPartII
+
+In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
+
+- (P), 6.3: for every reduced expression `𝐢` of `w₀`, the `ℤ[v⁻¹]`-span `𝓛⁻` of the barred PBW
+  monomials `F̄_𝐢^(c)` is independent of `𝐢` and equals `U⁻_A ∩ ψ(L(∞))⁻`; their classes in
+  `𝓛⁻/v⁻¹𝓛⁻` form a `ℤ`-basis independent of `𝐢` as a set.
+- (G1), 5.6: `𝐁 = {G(b)⁻ : b ∈ B(∞)}` is `ψ`-invariant, an `A`-basis of `U⁻_A`, weight-homogeneous,
+  contains every `Fᵢ^(n)`, and `𝐁 ∪ −𝐁 = {x ∈ U⁻_A : ψx = x, (x, x) ∈ 1 + v⁻¹ℤ[[v⁻¹]]}`.
+- (G2), 6.3: `G(b_𝐢(c))⁻` is the unique `ψ`-invariant element of `F̄_𝐢^(c) + v⁻¹𝓛⁻`.
+- (W), 5.6 and 6.4: `{bv_λ : b ∈ 𝐁, bv_λ ≠ 0}` is an `A`-basis of `V_A(λ)`, the kernel of
+  `U⁻_A → V_A(λ)` is spanned by the other elements of `𝐁`, and each `bv_λ` is `ψ_λ`-invariant.
 
 ### From TauCetiRoadmap.PivotalSpherical
 
