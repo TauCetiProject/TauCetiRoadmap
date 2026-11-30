@@ -1268,8 +1268,9 @@ A map `T : K → K` is affine when it preserves two-point convex combinations (C
   `T : K → K` satisfies `Convexity.IsAffineMap ℝ T` exactly when it is affine in the sense of
   Convention 9. Mathlib proves the binary consequences of `IsConvexSet` and `IsAffineMap`
   (`Convexity.IsConvexSet.convexCombPair_mem`, `Convexity.IsAffineMap.map_convexCombPair`, with
-  `Convexity.convexCombPair_eq_sum`); the converses, from two points to all finite convex
-  combinations, are the targets.
+  `Convexity.convexCombPair_eq_sum`) and, for sets, the converse
+  (`Convexity.IsConvexSet.of_convexCombPair_mem`), which gives the first equivalence. The converse
+  for maps, from two points to all finite convex combinations, is the target.
 - An affine `T` preserves every finite convex combination of points of `K`. The restriction to `K`
   of a continuous affine map `E →ᴬ[ℝ] E`, in particular of a continuous linear map `E →L[ℝ] E`,
   that maps `K` into `K` is a continuous affine self-map of `K`, and continuous affine self-maps
@@ -1345,7 +1346,8 @@ convex real space `E`, every nonempty compact convex `K ⊆ E` and every action 
 affine maps whose action map `G × K → K` is jointly continuous (`[ContinuousSMul G K]`), some point
 of `K` is fixed by all of `G` (`amenable_iff_forall_exists_smul_eq`). The forward implication holds
 for `E` in every universe (`exists_forall_smul_eq_of_amenable`); the reverse implication uses one
-space in the universe of `G`, the weak-* dual of `UCB(G)` (Day 1961; BDHV, §G.1).
+space in the universe of `G`, the weak-* dual of `UCB(G)` (Day 1961 for discrete groups; BDHV,
+§G.1, for topological groups).
 *Needs:* §§1.2–1.4, §9.1; Mathlib `geometric_hahn_banach_compact_closed`,
 `geometric_hahn_banach_point_point`, `IsCompact.eventually_forall_of_forall_eventually`,
 `WeakBilin.locallyConvexSpace`.
@@ -1381,14 +1383,14 @@ space in the universe of `G`, the weak-* dual of `UCB(G)` (Day 1961; BDHV, §G.1
 
 ### 9.5 Solvable groups are amenable
 
-Every solvable group is amenable with every group topology (the instance
-`TauCeti.Amenable.of_isSolvable`, for `[Group.IsSolvable G]`; `Amenable.of_isSolvable` in
-`Suggested.lean`): apply §9.3 to the action of `G` on
-its means from §9.4, whose maps are continuous, so that a fixed point is a left-invariant mean.
-For a commutative group the same argument with §9.2 in place of §9.3 is a proof of
-`TauCeti.Amenable.of_commGroup` (§6.3) that bypasses Følner sets; it is a proof route, not a
-separate target. The discrete case also follows from §4.3 and §6.3 by induction on the derived
-length, and the general case from it by `TauCeti.Amenable.of_discrete`. *Needs:* §§9.3–9.4.
+Every solvable group is amenable with every group topology (for `[Group.IsSolvable G]`; an
+instance, proposed under the name of the `Suggested.lean` statement `Amenable.of_isSolvable`):
+apply §9.3 to the action of `G` on its means from §9.4, whose maps are continuous, so that a fixed
+point is a left-invariant mean. For a commutative group the same argument with §9.2 in place of
+§9.3 is a proof of `TauCeti.Amenable.of_commGroup` (§6.3) that bypasses Følner sets; it is a proof
+route, not a separate target. The discrete case also follows from §4.3 and §6.3 by induction on
+the derived length, and the general case from it by `TauCeti.Amenable.of_discrete`. *Needs:*
+§§9.3–9.4.
 
 **Checks.**
 - `S₃`, the affine group of §1.1 and the group of invertible upper-triangular real `2 × 2`
@@ -1412,9 +1414,9 @@ Let `X` be a nonempty compact Hausdorff space with its Borel σ-algebra and `G` 
 
 Route. The positive linear functionals `Λ` on `C(X, ℝ)` with `Λ 1 = 1` form a nonempty (evaluation
 at a point) weak-* closed subset of the closed unit ball of `WeakDual ℝ C(X, ℝ)`, hence a compact
-convex set (`WeakDual.isCompact_closedBall`), on which `g` acts by `Λ ↦ (f ↦ Λ(f ∘ (g⁻¹ • ·)))`, the
+convex set (`WeakDual.isCompact_closedBall`), on which `g` acts by `Λ ↦ (f ↦ Λ(f ∘ (g • ·)))`, the
 restriction of a weak-* continuous linear map. The action map is jointly continuous when the action
-on `X` is, because `g ↦ f ∘ (g⁻¹ • ·)` is then norm-continuous by compactness of `X`. §9.4, or §9.3
+on `X` is, because `g ↦ f ∘ (g • ·)` is then norm-continuous by compactness of `X`. §9.4, or §9.3
 for solvable `G`, gives an invariant `Λ`. On the compact space `X` every continuous function has
 compact support, so `Λ` is a positive functional on `C_c(X, ℝ)`. Its Riesz measure
 `RealRMK.rieszMeasure` is a regular probability measure representing `Λ`
@@ -1447,8 +1449,8 @@ Layers 3 and 4. Mathlib `Convex`,
 `WeakDual` and the Riesz–Markov–Kakutani theorem. Tau Ceti `TauCeti/GroupTheory/Amenable/Mean.lean`,
 `Basic.lean`, `WeakStar.lean` and `TauCeti/Topology/Algebra/Group/UCB/Translation.lean`.
 
-References: Markov (1936) and Kakutani (1938) for §9.2; Day (1961) and
-[BDHV](https://perso.univ-rennes1.fr/bachir.bekka/KazhdanTotal.pdf), §G.1, for §9.4.
+References: Markov (1936) and Kakutani (1938) for §9.2; Day (1961), for discrete
+groups, and [BDHV](https://perso.univ-rennes1.fr/bachir.bekka/KazhdanTotal.pdf), §G.1, for §9.4.
 
 ## Downstream consumers
 
@@ -1571,7 +1573,8 @@ are related subjects, not inputs of this roadmap.
   `derivedSeries_succ`; the convex spaces `Convexity.ConvexSpace`, `Convexity.ConvexSpace.ofModule`,
   `Convexity.ConvexSpace.subtype`, `Convexity.IsModuleConvexSpace`, `Convexity.IsConvexSet`,
   `Convexity.IsAffineMap`, with `Convexity.IsConvexSet.convexCombPair_mem`,
-  `Convexity.IsAffineMap.map_convexCombPair` and `Convexity.convexCombPair_eq_sum` (§9.1).
+  `Convexity.IsConvexSet.of_convexCombPair_mem`, `Convexity.IsAffineMap.map_convexCombPair` and
+  `Convexity.convexCombPair_eq_sum` (§9.1).
 - `IsCompact.exists_mapClusterPt`, `IsCompact.isVonNBounded`,
   `Bornology.IsVonNBounded.smul_tendsto_zero`, `IsCompact.inter_iInter_nonempty` (§9.2).
 - `LocallyConvexSpace`, `WeakBilin.locallyConvexSpace`, `geometric_hahn_banach_compact_closed`,
