@@ -106,11 +106,15 @@ The layers are in build order: each layer needs only earlier layers and the supp
 ### 1.1 Well-posedness
 
 `IsMixedSolution A B f g u p` is `a(u, v) + b(v, p) = f(v)` for all `v` and `b(u, q) = g(q)` for
-all `q`. Throughout, `V` and `Q` are real Banach spaces, both reflexive.
+all `q`. Throughout, `V` and `Q` are real Banach spaces, both reflexive; the lifting uses only
+the reflexivity of `V`, and the Babuška–Brezzi theorem uses both, as the source does.
 
 - **Lifting** (`exists_lift_of_infSup`): if `β ‖q‖ ≤ ‖B.flip q‖` for all `q`, every
   `g ∈ StrongDual ℝ Q` is `B u` for some `u` with `β ‖u‖ ≤ ‖g‖`. Ern–Guermond II, Lemma C.42,
-  p. 462 (with Lemma C.40, p. 461, for surjectivity).
+  p. 462 (with Lemma C.40, p. 461, for surjectivity). Proof route: the functional
+  `B.flip q ↦ g q` on the range of `B.flip` is well defined and has norm at most `‖g‖ / β`; extend
+  it to `V'` by Hahn–Banach with the same norm and represent the extension by some `u ∈ V`
+  through reflexivity of `V`.
 - **The Babuška–Brezzi theorem** (`existsUnique_mixedSolution_iff`): the problem has a unique
   solution for all data iff `a` restricted to `ker B` satisfies both conditions of the
   Banach–Nečas–Babuška theorem (an inf-sup constant `α > 0` and injectivity of the transpose on
@@ -121,7 +125,8 @@ all `q`. Throughout, `V` and `Q` are real Banach spaces, both reflexive.
   both kernel conditions with constant `α` (GalerkinMethodsAndLagrangeFiniteElements §1.1 on the
   closed subspace `ker B`), then the theorem above.
 
-*Needs:* GalerkinMethodsAndLagrangeFiniteElements §1.1; Mathlib's closed range theorem.
+*Needs:* GalerkinMethodsAndLagrangeFiniteElements §1.1; Mathlib's Hahn–Banach theorem
+`exists_extension_norm_eq` and `NormedSpace.inclusionInDoubleDual` for the lifting.
 
 **Checks.**
 
@@ -249,8 +254,10 @@ p. 52.
   when `α = 0`, `Y_ad` is convex and closed, and the feasible set is nonempty, an optimal pair
   exists; it is unique when `α > 0`. Hinze et al., Assumption 1.42 and Theorem 1.43, p. 53.
 
-*Needs:* Mathlib's weak lower semicontinuity of convex continuous functions and weak compactness
-of bounded closed convex sets in Hilbert spaces.
+*Needs:* from Mathlib, `Convex.toWeakSpace_closure` (a closed convex set is weakly closed, which
+applied to epigraphs gives weak lower semicontinuity of the convex continuous cost) and
+`NormedSpace.isCompact_closure_of_isBounded` (bounded sets of a reflexive space are relatively
+weakly compact, with reflexivity of `U` from `InnerProductSpace.toDual`).
 
 **Checks.**
 
@@ -312,7 +319,7 @@ p. 163, for `d ≥ 2`; the definition and the statements below hold for `d ≥ 1
 - **Dimension** (`finrank_raviartThomas`):
   `dim RT_k = d·C(k + d, d) + C(k + d - 1, d - 1)`. Ern–Guermond I, Lemma 14.6, p. 163, which
   writes it as `(k + d + 1) C(k + d - 1, k)`.
-- **Divergence** (`map_polyDiv_raviartThomas`): `div` maps `RT_k` onto `P_k`, and a
+- **Divergence** (`map_polyDiv_raviartThomas`): for `d ≥ 1`, `div` maps `RT_k` onto `P_k`, and a
   divergence-free field of `RT_k` lies in `P_k^d`. Ern–Guermond I, Lemma 14.9, p. 164.
 - **Normal traces** (`exists_normalComp_eq_of_mem_raviartThomas`): on every affine hyperplane
   `⟪n, x⟫ = c`, the normal component `normalComp v n` of `v ∈ RT_k` agrees with a polynomial of
@@ -324,7 +331,7 @@ p. 163, for `d ≥ 2`; the definition and the statements below hold for `d ≥ 1
 **Checks.**
 
 - `dim RT_k` for `d = 2`, `k = 0, 1, 2` is `3, 8, 15`, and for `d = 3` it is `4, 15, 36`; the
-  rank of the spanning set computed with numpy agrees.
+  rank of the spanning set agrees.
 - `d = 1`: `RT_k = P_{k+1}` (dimensions `2, 3, 4, 5` for `k = 0, …, 3`).
 - `q = 1`, `d = 2`: `div x = 2`. Negative control: `q = 1 + x₁` is not homogeneous, and
   `div (x q) = 2 + 3 x₁` is not a multiple of `q`.
@@ -338,6 +345,14 @@ The degrees of freedom of `RT_k` on a cell `K` are the normal moments
 `w ∈ P_{k-1}^d` (none for `k = 0`), with the pointwise product `v·w` written `fieldDot v w`.
 Ern–Guermond I, Definition 14.10, p. 164.
 
+- **Divergence theorem on a simplex** (`integral_div_eq_sum_facet`): for `d ≥ 1` and a `C¹`
+  field `u` on `E d`, `∫_K div u` is the sum over the vertices `a` of the flux
+  `∫ u·n dμHE[d-1]` over the facet `facet K a` with `n = facetNormal K a`. Proof route: multiply
+  `u` by a smooth cutoff equal to `1` near `K`; the interior of `K` is a bounded convex open set,
+  hence a bounded Lipschitz domain; apply the divergence theorem for compactly supported `C¹`
+  fields on bounded Lipschitz domains of GeometricMeasureTheory §6.2; on the relative interior of
+  the facet opposite `a` the outer normal is `facetNormal K a`, and the faces of codimension two,
+  where facets meet, are `μHE[d-1]`-null.
 - **Unisolvence** (`eq_zero_of_raviartThomas_moments`): a field of `RT_k` whose degrees of
   freedom vanish is zero. Ern–Guermond I, Proposition 14.15, p. 166.
 - **Canonical interpolant** (`exists_raviartThomas_interpolant`): for a `C¹` field `u` there is
@@ -347,10 +362,16 @@ Ern–Guermond I, Definition 14.10, p. 164.
   property is integration by parts on `K`, since `∇q ∈ P_{k-1}^d` and `q|_F ∈ P_k(F)`. With
   unisolvence the interpolant is unique.
 
-*Needs:* 4.1; Mathlib's divergence theorem on a simplex for the commuting property.
+*Needs:* 4.1; GeometricMeasureTheory §6.2 (the divergence theorem on a bounded Lipschitz
+domain, for the divergence theorem on a simplex, which gives the commuting property).
 
 **Checks.**
 
+- Divergence theorem, reference triangle, `u(x) = x`: `∫_K div u = 2 · 1/2 = 1`; the flux is
+  `(1/√2) · √2 = 1` through the hypotenuse, with normal `(1, 1)/√2`, and `0` through the legs.
+- Divergence theorem, `d = 1`, `K = [0, 1]`, `u = x²`: `∫_0^1 2x = 1 = u(1) · 1 + u(0) · (-1)`,
+  with `μHE[0]` the counting measure. Negative control: with inward normals both sides differ by
+  the sign, `1` against `-1`.
 - The count `(d + 1) C(k + d - 1, d - 1) + d C(k + d - 1, d)` (with the second term `0` for
   `k = 0`) equals `dim RT_k` for `d = 1, 2, 3`, `k = 0, 1, 2`.
 - `k = 0`, `d = 2`: three normal fluxes determine `v = a + c x`; on the reference triangle, unit
@@ -377,7 +398,7 @@ Definition 15.5, p. 176.
 
 **Checks.**
 
-- `dim N_0 = 6` and `dim N_1 = 20` (rank of the spanning set computed with sympy), and
+- `dim N_0 = 6` and `dim N_1 = 20` (rank of the spanning set), and
   `dim N_2 = 45`.
 - `k = 0`: dimensions `4, 6, 4, 1`, ranks of gradient, curl and divergence `3, 3, 1`; `k = 1`:
   dimensions `10, 20, 15, 4`, ranks `9, 11, 4`. Both sequences are exact, with alternating sum
@@ -419,7 +440,7 @@ boundary values. Statements assume `2 ≤ d`, since in one dimension a facet is 
 
 - The scalar step: for `β² = (d + 1) c² < η₀` and `X, Y ≥ 0`,
   `X² - 2βXY + η₀Y² - α(X² + Y²) ≥ 0` with `α = (η₀ - β²)/(1 + η₀)`, because
-  `(1 + β²)(η₀² + β²) - β²(1 + η₀)² = (η₀ - β²)²` (sympy): the quadratic form has diagonal
+  `(1 + β²)(η₀² + β²) - β²(1 + η₀)² = (η₀ - β²)²`: the quadratic form has diagonal
   `(1 + β²)/(1 + η₀)` and `(η₀² + β²)/(1 + η₀)` and determinant `(η₀ - β²)²/(1 + η₀)² ≥ 0`.
 - A constant `v = c` on a single cell: the gradient terms vanish and
   `sipgForm M η₀ v v = η₀ · sipgNormSq M v`.
@@ -474,9 +495,9 @@ normal components on the two sides of every interior facet.
   normal continuity, and test functions vanish near the boundary. Ern–Guermond II uses this
   conformity for the discrete problem (51.21), p. 387.
 
-*Needs:* 4.1; for smooth fields Tau Ceti's
-`TauCeti.HasWeakFDerivOn.integral_inner_gradient_eq_neg_integral_smul_trace`; the divergence
-theorem on a simplex.
+*Needs:* 4.1, 4.2 (the divergence theorem on a simplex, applied on each cell to `φ v_K`); for
+smooth fields Tau Ceti's
+`TauCeti.HasWeakFDerivOn.integral_inner_gradient_eq_neg_integral_smul_trace`.
 
 **Checks.**
 
@@ -490,18 +511,20 @@ theorem on a simplex.
 
 ### 6.2 A commuting projection and the discrete inf-sup condition
 
-- **Bounded commuting projection** (`exists_boundedCommutingProjection_div`): on a bounded
-  Lipschitz polyhedral domain and a shape-regular family there are `C` and, for each mesh, a
-  linear map `J_h` on `L²(Ω)^d` with `‖J_h‖ ≤ C`, values in the global `RT_k`, `J_h τ = τ` on
-  the global `RT_k`, and `div J_h τ` the broken `L²` projection of `div τ` onto `P_k` whenever
-  `τ ∈ H(div)`, that is, whenever `τ` has a weak divergence in `L²(Ω)`. Ern–Guermond I,
-  Theorem 23.12, p. 296, for the case `p = 2` and the space `H(div)`.
+- **Bounded commuting projections** (`exists_boundedCommutingProjection_div`): on a bounded
+  Lipschitz polyhedral domain and a shape-regular family there are `C` and, for each mesh, linear
+  maps `J_h` on `L²(Ω)^d` and `J_h^b` on `L²(Ω)`, both of norm at most `C`, with values in the
+  global `RT_k` and in the broken `P_k`, each the identity on its range, such that
+  `div J_h τ = J_h^b (div τ)` on every cell whenever `τ ∈ H(div)`, that is, whenever `τ` has a
+  weak divergence in `L²(Ω)`. Ern–Guermond I, Theorem 23.12, p. 296, for `p = 2`, `κ = k` and
+  the divergence square of its diagram; `J_h^b` is the operator of the same construction onto
+  the broken `P_k`, not the broken `L²` projection.
 - **Uniform discrete inf-sup** (`exists_raviartThomas_infSup`): there is `β > 0` such that every
   broken polynomial `q` of degree `k` admits `v ∈ rtFamilies (T n) k` with
   `‖v‖²_{L²} + ‖div v‖²_{L²} ≤ ‖q‖²` and `β ‖q‖² ≤ ∫ (div v) q`. Ern–Guermond II, Lemma 51.10,
   p. 387, and Remark 51.12, p. 388. Proof route: take `τ ∈ H(div)` with `div τ = q` and
-  `‖τ‖_{H(div)} ≤ c ‖q‖` (Ern–Guermond II, Lemma 51.2, p. 381), then `v = J_h τ / C'` with the
-  commuting property.
+  `‖τ‖_{H(div)} ≤ c ‖q‖` (Ern–Guermond II, Lemma 51.2, p. 381), then `v = J_h τ / C'`, whose
+  divergence is `J_h^b q / C' = q / C'` because `J_h^b` fixes the broken `P_k`.
 
 *Needs:* 6.1, 4.2; GalerkinMethodsAndLagrangeFiniteElements §2.2.
 
@@ -509,8 +532,13 @@ theorem on a simplex.
 
 - `d = 1`, `k = 0`: `q` piecewise constant, `v(x) = ∫_0^x q` is continuous and piecewise linear,
   with `div v = q`.
-- `J_h` applied to a member of the global `RT_k` returns it, and its divergence is unchanged,
-  consistent with the projection of `div τ ∈ P_k`.
+- `J_h` applied to a member `τ` of the global `RT_k` returns it, and its divergence is unchanged,
+  consistent with `J_h^b (div τ) = div τ` for `div τ` in the broken `P_k`.
+- Negative control: `J_h^b` cannot be the broken `L²` projection `Π_k`. For a cell `K` with
+  barycentre `x_K` and `τ_m = ψ_m (x - x_K)`, with `ψ_m` smooth, equal to `1` on `∂K` and
+  supported within `1/m` of `∂K`, `‖τ_m‖_{L²} → 0` while `∫_K div τ_m = d |K|`; since
+  `v ↦ ∫_K div v` is bounded on the finite-dimensional `RT_k(K)`, no `L²`-bounded `J_h` has
+  `∫_K div J_h τ = ∫_K div τ` for all `τ`.
 - Negative control: the pair `RT_k × P_{k+1}` violates the inf-sup condition, since `div` maps
   `RT_k` into `P_k` and a broken polynomial of degree `k + 1` orthogonal to `P_k` on every cell
   is orthogonal to every `div v`.
@@ -582,7 +610,8 @@ functions.
   internal edges with linearly independent directions, which is the hypothesis here.
 - The error estimates of the two pairs, of order `h` for MINI and `h²` for Taylor–Hood on smooth
   solutions, follow from Layer 2 and the Scott–Zhang estimates of
-  GalerkinMethodsAndLagrangeFiniteElements §5.2. Ern–Guermond II, Remark 54.10, p. 429.
+  GalerkinMethodsAndLagrangeFiniteElements §5.2. Ern–Guermond II, Remark 54.6, p. 426 (MINI),
+  and Remark 54.10, p. 429 (Taylor–Hood).
 
 *Needs:* 7.1, 2.1; GalerkinMethodsAndLagrangeFiniteElements §§1.2, 4.2, 5.2.
 
@@ -670,8 +699,8 @@ Ceti's. Elliptic `H²` regularity is a hypothesis (5.2).
 - §1.2: discrete inf-sup, coercivity on subspaces and Fortin's criterion (2.1, 7.2).
 - §1.4: the second Strang lemma (5.2).
 - §2.1: `cellDiam`, `cellInball`, `cellOpen`, copied verbatim.
-- §2.2: `SimplicialMesh` with `domain`, `domainOpens`, `meshSize`, `cellOpen_le_domainOpens`, and
-  `IsShapeRegular`, copied verbatim.
+- §2.2: `SimplicialMesh` with `domain`, `domainOpens`, `meshSize`, and `IsShapeRegular`, copied
+  verbatim.
 - §§4.1–4.2: `lagrangeSpace`, `lagrangeSubmoduleW1p`, `lagrangeSubmoduleW1p0`, copied verbatim
   (Layer 7).
 - §5.2: Scott–Zhang estimates (7.2); §5.3: the discrete trace inequality (5.2).
@@ -687,13 +716,20 @@ Ceti's. Elliptic `H²` regularity is a hypothesis (5.2).
 
 - §1.1: `HasWeakDivergenceOn`, copied verbatim (Layer 6).
 
+### From GeometricMeasureTheory
+
+- §6.2: the divergence theorem for compactly supported `C¹` fields on a bounded Lipschitz domain,
+  with the outer normal, against the `(d - 1)`-dimensional Hausdorff measure (4.2).
+
 ### From SobolevPolynomialApproximation
 
 - §4.1: polynomial approximation on a convex cell (5.2, 6.3).
 
 ### From Mathlib
 
-- **Functional analysis:** `NormedSpace.inclusionInDoubleDual`, `ContinuousLinearMap.flip`,
+- **Functional analysis:** `NormedSpace.inclusionInDoubleDual`, `exists_extension_norm_eq`,
+  `Convex.toWeakSpace_closure`, `NormedSpace.isCompact_closure_of_isBounded`,
+  `InnerProductSpace.toDual`, `ContinuousLinearMap.flip`,
   `Metric.infDist`, `IsMinOn`, the lattice structure of `Lp`.
 - **Polynomials:** `MvPolynomial.restrictTotalDegree`, `MvPolynomial.homogeneousSubmodule`,
   `MvPolynomial.pderiv`, `MvPolynomial.IsHomogeneous`,

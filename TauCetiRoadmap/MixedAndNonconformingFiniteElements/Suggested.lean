@@ -29,8 +29,8 @@ surface measure on a facet.
 Local copies, verbatim, each with a docstring naming its owner: from
 GalerkinMethodsAndLagrangeFiniteElements, `E`, `evalₗ`, `polynomialsDegLE`, `toOrderL` and
 `seminorm` (its Conventions, which copy them from SobolevPolynomialApproximation), `cellDiam`,
-`cellInball`, `cellOpen` (its §2.1), `SimplicialMesh` with `domain`, `domainOpens`, `meshSize`
-and `cellOpen_le_domainOpens`, and `IsShapeRegular` (its §2.2), `lagrangeSpace`,
+`cellInball`, `cellOpen` (its §2.1), `SimplicialMesh` with `domain`, `domainOpens` and
+`meshSize`, and `IsShapeRegular` (its §2.2), `lagrangeSpace`,
 `lagrangeSubmoduleW1p` and `lagrangeSubmoduleW1p0` (its §§4.1–4.2) and `HasAdjointH2Regularity`
 (its §6.3); from IncompressibleFluids §1.1, `HasWeakDivergenceOn`.
 
@@ -140,12 +140,6 @@ def domainOpens (M : SimplicialMesh d) : Opens (E d) := ⟨interior M.domain, is
 `SimplicialMesh.meshSize` of GalerkinMethodsAndLagrangeFiniteElements, §2.2. -/
 def meshSize (M : SimplicialMesh d) : ℝ := ⨆ i, cellDiam (M.cell i)
 
-/-- A cell's interior lies in the interior of the mesh domain. Local copy of
-`SimplicialMesh.cellOpen_le_domainOpens` of GalerkinMethodsAndLagrangeFiniteElements, §2.2. -/
-theorem cellOpen_le_domainOpens (M : SimplicialMesh d) (i : Fin M.numCells) :
-    cellOpen (M.cell i) ≤ M.domainOpens :=
-  interior_mono (subset_iUnion (fun j => (M.cell j).closedInterior) i)
-
 end SimplicialMesh
 
 /-- A family of meshes is shape regular with constant `σ`: `h_K ≤ σ ρ_K` for every cell. Local
@@ -245,10 +239,9 @@ def IsMixedSolution (A : V →L[ℝ] StrongDual ℝ V) (B : V →L[ℝ] StrongDu
   (∀ v, A u v + B v p = f v) ∧ ∀ q, B u q = g q
 
 /-- **Lifting** (README 1.1): under the inf-sup condition with constant `β`, every `g ∈ Q'` is
-`B u` for some `u` with `β ‖u‖ ≤ ‖g‖`. -/
+`B u` for some `u` with `β ‖u‖ ≤ ‖g‖`. Only `V` need be reflexive. -/
 theorem exists_lift_of_infSup [CompleteSpace V] [CompleteSpace Q]
     (hV : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ V))
-    (hQ : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ Q))
     (B : V →L[ℝ] StrongDual ℝ Q) {β : ℝ} (hβ : 0 < β) (hB : ∀ q, β * ‖q‖ ≤ ‖B.flip q‖)
     (g : StrongDual ℝ Q) : ∃ u, B u = g ∧ β * ‖u‖ ≤ ‖g‖ := sorry
 
@@ -476,9 +469,9 @@ theorem finrank_raviartThomas [NeZero d] (k : ℕ) :
     Module.finrank ℝ (raviartThomas d k) =
       d * (k + d).choose d + (k + d - 1).choose (d - 1) := sorry
 
-/-- **Divergence on `RT_k`** (README 4.1): the divergence maps `RT_k` onto `P_k`, and a
-divergence-free field of `RT_k` lies in `P_k^d`. -/
-theorem map_polyDiv_raviartThomas (k : ℕ) :
+/-- **Divergence on `RT_k`** (README 4.1): for `d ≥ 1`, the divergence maps `RT_k` onto `P_k`,
+and a divergence-free field of `RT_k` lies in `P_k^d`. -/
+theorem map_polyDiv_raviartThomas [NeZero d] (k : ℕ) :
     (raviartThomas d k).map (polyDiv d) = MvPolynomial.restrictTotalDegree (Fin d) ℝ k ∧
       ∀ v ∈ raviartThomas d k, polyDiv d v = 0 → v ∈ polyFieldsDegLE d k := sorry
 
@@ -502,6 +495,14 @@ def facetNormal [NeZero d] (K : Affine.Simplex ℝ (E d) d) (a : Fin (d + 1)) : 
 
 /-- The diameter `h_F` of the facet opposite vertex `a`. -/
 def facetDiam (K : Affine.Simplex ℝ (E d) d) (a : Fin (d + 1)) : ℝ := diam (facet K a)
+
+/-- **The divergence theorem on a simplex** (README 4.2): for a `C¹` field `u`, the integral of
+`div u` over the closed cell is the sum over the facets of the flux through the outward unit
+normal, against `μHE[d - 1]`. -/
+theorem integral_div_eq_sum_facet [NeZero d] (K : Affine.Simplex ℝ (E d) d) {u : E d → E d}
+    (hu : ContDiff ℝ 1 u) :
+    ∫ x in K.closedInterior, LinearMap.trace ℝ (E d) (fderiv ℝ u x) =
+      ∑ a, ∫ x in facet K a, ⟪u x, facetNormal K a⟫_ℝ ∂μHE[d - 1] := sorry
 
 /-- The pointwise product `v · w` of two polynomial fields at `x`. -/
 def fieldDot (v w : PolyField d) (x : E d) : ℝ := ∑ l, evalₗ d (v l) x * evalₗ d (w l) x
@@ -570,7 +571,9 @@ section SIPG
 variable {d : ℕ} [NeZero d]
 
 open Classical in
-/-- The cell across the facet of cell `i` opposite its vertex `a`, if that facet is interior. -/
+/-- The cell across the facet of cell `i` opposite its vertex `a`, if that facet is interior.
+In a conforming mesh that cell is unique (two further cells containing the facet would lie on the
+same side of its hyperplane and overlap), so the choice is harmless. -/
 def SimplicialMesh.neighbor (M : SimplicialMesh d) (i : Fin M.numCells) (a : Fin (d + 1)) :
     Option (Fin M.numCells) :=
   if h : ∃ j, j ≠ i ∧ facet (M.cell i) a ⊆ (M.cell j).closedInterior then some h.choose
@@ -712,21 +715,27 @@ theorem hasWeakDivergenceOn_of_mem_rtFamilies (M : SimplicialMesh d) {k : ℕ}
     (hh : ∀ i, ∀ x ∈ cellOpen (M.cell i), h x = evalₗ d (polyDiv d (v i)) x) :
     HasWeakDivergenceOn M.domainOpens g h := sorry
 
-/-- **A bounded commuting projection onto the Raviart–Thomas space** (README 6.2): uniformly
-`L²`-bounded projections `J_h` onto the global `RT_k` with `div J_h σ` the broken `L²`
-projection of `div σ` onto `P_k`. -/
+/-- **A bounded commuting pair of projections** (README 6.2): uniformly `L²`-bounded projections
+`J_h` onto the global `RT_k` and `Jb_h` onto the broken `P_k` with `div J_h τ = Jb_h (div τ)`
+for every `τ ∈ H(div)`. -/
 theorem exists_boundedCommutingProjection_div {Ω : Opens (E d)} {σ : ℝ} (k : ℕ)
     (hΩ : (Ω : Set (E d)).IsLipschitzDomain (E (d - 1)))
     (hb : Bornology.IsBounded (Ω : Set (E d))) (T : ℕ → SimplicialMesh d)
     (hT : ∀ n, (T n).domainOpens = Ω) (hσ : IsShapeRegular T σ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ n, ∃ J : Lp (E d) 2 (volume.restrict (Ω : Set (E d))) →L[ℝ]
-        Lp (E d) 2 (volume.restrict (Ω : Set (E d))), ‖J‖ ≤ C ∧
+        Lp (E d) 2 (volume.restrict (Ω : Set (E d))),
+      ∃ Jb : Lp ℝ 2 (volume.restrict (Ω : Set (E d))) →L[ℝ]
+        Lp ℝ 2 (volume.restrict (Ω : Set (E d))), ‖J‖ ≤ C ∧ ‖Jb‖ ≤ C ∧
+      (∀ f, ∃ q ∈ brokenPoly (T n) k, ∀ i, ∀ᵐ x ∂volume.restrict (cellOpen ((T n).cell i)),
+          Jb f x = evalₗ d (q i) x) ∧
+      (∀ f, ∀ q ∈ brokenPoly (T n) k, (∀ i, ∀ᵐ x ∂volume.restrict (cellOpen ((T n).cell i)),
+          f x = evalₗ d (q i) x) → Jb f = f) ∧
       (∀ τ, ∃ v ∈ rtFamilies (T n) k, (∀ i, ∀ᵐ x ∂volume.restrict (cellOpen ((T n).cell i)),
           ∀ l, J τ x l = evalₗ d (v i l) x) ∧
-        ∀ h : E d → ℝ, HasWeakDivergenceOn Ω τ h → MemLp h 2 (volume.restrict (Ω : Set (E d))) →
-          ∀ i, ∀ q ∈ MvPolynomial.restrictTotalDegree (Fin d) ℝ k,
-          ∫ x in ((T n).cell i).closedInterior, evalₗ d (polyDiv d (v i)) x * evalₗ d q x =
-            ∫ x in ((T n).cell i).closedInterior, h x * evalₗ d q x) ∧
+        ∀ (h : E d → ℝ) (hh : MemLp h 2 (volume.restrict (Ω : Set (E d)))),
+          HasWeakDivergenceOn Ω τ h →
+          ∀ i, ∀ᵐ x ∂volume.restrict (cellOpen ((T n).cell i)),
+            evalₗ d (polyDiv d (v i)) x = Jb (hh.toLp h) x) ∧
       ∀ τ, ∀ v ∈ rtFamilies (T n) k, (∀ i, ∀ᵐ x ∂volume.restrict (cellOpen ((T n).cell i)),
           ∀ l, τ x l = evalₗ d (v i l) x) → J τ = τ := sorry
 
@@ -897,6 +906,10 @@ theorem norm_le_of_cochainProjection {V₀ V₁ : Type*} [NormedAddCommGroup V�
 end FEEC
 
 #check @NormedSpace.inclusionInDoubleDual
+#check @exists_extension_norm_eq
+#check @Convex.toWeakSpace_closure
+#check @NormedSpace.isCompact_closure_of_isBounded
+#check @InnerProductSpace.toDual
 #check @ContinuousLinearMap.flip
 #check @Metric.infDist
 #check @MeasureTheory.Measure.euclideanHausdorffMeasure
