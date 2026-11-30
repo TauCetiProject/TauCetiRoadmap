@@ -66,8 +66,9 @@ real half-line in 6.9. Besides `WeilRepresentationsOnBanachSpacesOfData`, the st
 `IdelicReciprocityCountsAndCyclotomicClassGroups` (characters of `U(1)` and their L-functions),
 `HolomorphicDiscreteSeriesOfUnitaryGroups` (measures at a place, holomorphic coefficients) and, for Witt's theorem
 over a field, `HermitianFormsAndLattices`; Layer 7 cites in addition the general roadmaps of the standard objects,
-`MetaplecticAutomorphicForms`, `AutomorphicLFunctionsAndLocalFactorsPartII`, `AnalyticNumberTheoryPartI`,
-`AdelicAlgebraicGroups` and `GeometryOfNumbersAndQuadraticArithmetic`.
+`MetaplecticAutomorphicForms`, `AutomorphicLFunctionsAndLocalFactorsPartII`, `ThetaKernelsForUnitaryDualPairs`,
+`AnalyticNumberTheoryPartI` and `GeometryOfNumbersAndQuadraticArithmetic`, and, for strong approximation and the ratio
+of masses (7.3, 7.5), `HermitianFormsAndLattices`.
 
 Layer 1 treats neighbours, the vacuum coefficients and the series of translates. Layer 2 treats Siegel sets,
 the zero terms along Lagrangians and the Siegel–Weil formula in Weil's range, and the constancy theorem.
@@ -1550,20 +1551,23 @@ for `χ_𝔠`.
 `|γ| = C·L♯(z + 1)` and `CT(v, y)(u, g) = γ·I_𝔠(cone(z + 1, v), Φ_y)(g)` for all `v`, `y`, `(u, g)` as in (b).
 (d) If `rk V − n/2 = −(z + 1) < 0`, the same holds with `dualCone(z + 1, v)` in place of `cone(z + 1, v)`.
 
-**In standard terms.** (b)–(d) have the form of the tower property of theta integrals for the constant term along an
-isotropic line (Rallis (1984), *On the Howe duality conjecture*, Theorem I.1.1; for unitary groups Wu (2013),
-*Irreducibility of theta lifting for unitary groups*, Proposition 3.1): the constant term along the line of `A` in
+**In standard terms.** (b)–(d) have the form of the constant-term formula for theta integrals along an isotropic line
+(`ThetaKernelsForUnitaryDualPairs §5.7c`): the constant term along the line of `A` in
 `W′` of the theta integral over `[U(V′)]` is the sum of a theta integral of the pair `(W, V′)` at the zero term of the
 datum along that line and of a theta integral of the pair `(W, V)` at a Tate integral of the datum along the line of
-`X`. `ThetaKernelsForUnitaryDualPairs §5.7c` states this, on the images of Schwartz–Bruhat functions
+`X`. For the theta lift of a cusp form on `[U(V′)]` only the first term remains, the second vanishing by cuspidality:
+this is the tower property of Rallis (1984), *On the Howe duality conjecture*, Theorem I.1.1, and, for unitary groups,
+of Wu (2013), *Irreducibility of theta lifting for unitary groups*, Proposition 3.1.
+`ThetaKernelsForUnitaryDualPairs §5.7c` states the two-term formula, on the images of Schwartz–Bruhat functions
 (`WeilRepresentationsOnBanachSpacesOfData §§10.2 (a), 10.4 (b)`), in two ranges of `z₀ = rk V − n/2 + 1`: in (i), with
 its cone at `z₀`, for `z₀ ≥ 1 + r_∞`, where `r_∞ ≥ 1` is the largest Witt index of `V′` at a real place, and for data
 finite under a maximal compact subgroup at the real places; in (ii), with its dual cone at `1 − z₀`, for `1 − z₀ ≥ 2`
 and data regular at a finite split place where the character is nontrivial, as the plane data are at the places of
 `S`. For the plane datum the first of the two terms vanishes, because the slice at `0` of the plane datum along `A` is
 `0`, so that the constant term is the second term, and (c) and (d) evaluate it, with the size of the constant. They do
-so for every `rk V ≤ n`, that is also for `z₀ ∈ {0, 1}` and for `2 ≤ z₀ ≤ r_∞`, and for every Schwartz vector at the
-real places, where §5.7c does not apply.
+so for every `rk V ≤ n`, that is also for `z₀ ∈ {0, 1}` and for `2 ≤ z₀ ≤ r_∞`, where §5.7c does not apply, and, for
+`z₀ ≥ 1 + r_∞`, for every Schwartz vector at the real places (§5.7c (i) asks for data finite under a maximal compact
+subgroup there).
 
 `ThetaKernelsForUnitaryDualPairs §5.7c` gives the constant term as a sum of two theta integrals for general data in
 ranges that exclude `rk V − n/2 + 1 = 1` and `rk V − n/2 + 1 = 0`; it does not give the size of the constant for
@@ -1699,8 +1703,9 @@ parabolic subgroup of `Λ₀`, and `𝒫(E) = 𝒫 ∩ Γ_S`. For `f ∈ 𝒮(Ho
 `G(S)` left invariant under `𝒫(E)` whose sum converges absolutely.
 (a) `sw_f` is continuous, and if `g ∈ 𝒫` acts on the frame of `P_{Λ₀}` by `a`, then
 `sw_f(gg′) = υ^m(det a)·|det a|^{m/2}·sw_f(g′)` for every `g′`: `sw_f` has the equivariance of the sections, at
-`s = s₀`, of the degenerate principal series of `G(S)` induced from the character `g ↦ υ^m(det a)·|det a|^{s + p/2}`
-of `𝒫` (normalised induction, the modulus of `𝒫` being `|det a|^p`); it is such a section when `f` is the image of a
+`s = s₀`, of the degenerate principal series of `G(S)` obtained by normalised induction from the character
+`g ↦ υ^m(det a)·|det a|^s` of `𝒫`, whose sections transform by `υ^m(det a)·|det a|^{s + p/2}`, the modulus of `𝒫` being
+`|det a|^p`; it is such a section when `f` is the image of a
 Schwartz–Bruhat function (d), and for a general datum it is only continuous.
 (b) For `γ ∈ Γ_S` and `g ∈ G(S)`, `ev_{γ⁻¹Λ₀}(ω(g, 1)f) = sw_f(γg)`, and `𝒫(E)γ ↦ γ⁻¹Λ₀` is a bijection from
 `𝒫(E)\Γ_S` onto the set of rational Lagrangians of `S`. Hence the Siegel Eisenstein series `Eis(g, sw_f)` converges
