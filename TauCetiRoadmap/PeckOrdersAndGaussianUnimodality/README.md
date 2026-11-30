@@ -42,10 +42,15 @@ The layers are built in order.
   - Boxes are indexed `(r, c)`, 1-based, with `1 ≤ r ≤ m` and `1 ≤ c ≤ n`.
   - *Adding a box in row `r`* means `λ_r ↦ λ_r + 1`; the added box is `(r, λ_r + 1)`.
   - Row `r` is *addable* if `λ_r < n` and either `r = 1` or `λ_{r−1} > λ_r`. Row `r` is *removable* if `λ_r > 0` and either `r = m` or `λ_{r+1} < λ_r`.
+  - Mathlib's `YoungDiagram` is ungraded and unbounded. `L(m, n)` is taken as antitone maps rather than as a subtype of `YoungDiagram` so that it is a finite type with the pointwise order directly, its grade is a plain sum, and its rows are indexed by `Fin m`.
 
 ## Layer 1: Peck orders
 
-**1.1 Definition.** `α` is *Peck of total rank `R`* if three conditions hold:
+### 1.1 Definition
+
+*Needs:* nothing earlier in this roadmap.
+
+`α` is *Peck of total rank `R`* if three conditions hold:
 
 - for `i ≤ R`, `Nᵢ = N_{R−i}` (rank-symmetric);
 - for `i ≤ j ≤ R/2`, `Nᵢ ≤ N_j` (rank-unimodal);
@@ -53,7 +58,11 @@ The layers are built in order.
 
 By the first two conditions, the right-hand side of the third is the total size of the `k` largest levels.
 
-**1.2 Sperner property.** If `α` is Peck of total rank `R`, then every antichain has at most `N_{R/2}` elements, and `Nᵢ ≤ N_{R/2}` for all `i`.
+### 1.2 Sperner property
+
+*Needs:* 1.1.
+
+If `α` is Peck of total rank `R`, then every antichain has at most `N_{R/2}` elements, and `Nᵢ ≤ N_{R/2}` for all `i`.
 
 *Check:* `Finset (Fin 1)`, the chain `∅ < {0}`, is Peck of total rank `1`.
 
@@ -61,23 +70,39 @@ By the first two conditions, the right-hand side of the third is the total size 
 
 ## Layer 2: Stanley's criterion
 
-**2.1 Order matchings.** Let `U` be order-raising and `i < j`.
+### 2.1 Disjoint chains from full rank
 
-- If `U` restricted to `V_i → V_{i+1}` is injective, there is an injection `f` from level `i` to level `i + 1` with `x ⋖ f(x)` for all `x`.
-- If it is surjective, there is an injection `g` from level `i + 1` to level `i` with `g(y) ⋖ y` for all `y`.
+*Needs:* nothing earlier in this roadmap.
 
-Proof outline: a nonzero maximal minor of the matrix of `U`, with rows and columns indexed by elements, has a nonzero term in its expansion. Its nonzero entries give the matching.
+Let `U` be order-raising and `i < j`. A *saturated chain from level `i` to level `j`* is a sequence `x_i ⋖ x_{i+1} ⋖ ⋯ ⋖ x_j` with `x_l` in level `l`.
 
-**2.2 Stanley's criterion.** Let `U` be order-raising and `R` a total rank. Suppose that for every `i ≤ R/2`, `U^{R−2i}` maps `V_i` bijectively onto `V_{R−i}`. Then `α` is Peck of total rank `R`.
+- If `U^{j−i}` restricted to `V_i → V_j` is injective, there are `Nᵢ` pairwise disjoint saturated chains from level `i` to level `j`.
+- If it is surjective, there are `N_j` pairwise disjoint saturated chains from level `i` to level `j`.
+
+The case `j = i + 1` is an order matching: an injection `f` from level `i` to level `i + 1` with `x ⋖ f(x)`, or an injection `g` from level `i + 1` to level `i` with `g(y) ⋖ y`.
+
+Proof outline: the matrix of `U^{j−i}` from level `i` to level `j` is the product of the matrices of `U` between consecutive levels. A nonzero maximal minor of it expands, by the Cauchy–Binet formula, into products of minors of these matrices, and those into products of entries; a nonzero term gives the chains, since the entry of `U` at `(x, y)` is nonzero only when `x ⋖ y`.
+
+*Check:* consecutive matchings alone do not suffice for 2.2. Take levels `{a₁, a₂}`, `{b₁, b₂, b₃}`, `{c₁, c₂}` with covers `a₁ ⋖ b₁`, `a₂ ⋖ b₂`, `b₂ ⋖ c₂`, `b₃ ⋖ c₁`, and `R = 2`. The rank numbers `2, 3, 2` are symmetric and unimodal, and `U` with `e_{a₁} ↦ e_{b₁}`, `e_{a₂} ↦ e_{b₂}`, `e_{b₂} ↦ e_{c₂}`, `e_{b₃} ↦ e_{c₁}`, `e_{b₁} ↦ 0` is injective `V₀ → V₁` and surjective `V₁ → V₂`. But `U²` kills `e_{a₁}`, so the several-level case of 2.1 does not apply from level `0` to level `2`; and indeed `{a₁, a₂, b₁, b₃, c₁, c₂}` has `6` elements and no chain of `3`, while the two largest levels hold `5`. The order is not Peck.
+
+### 2.2 Stanley's criterion
+
+*Needs:* 1.1, 2.1.
+
+Let `U` be order-raising and `R` a total rank. Suppose that for every `i ≤ R/2`, `U^{R−2i}` maps `V_i` bijectively onto `V_{R−i}`. Then `α` is Peck of total rank `R`.
 
 - *Rank symmetry and unimodality:* from the bijections and the factorization of `U^{R−2i}` through consecutive levels.
-- *The strongly Sperner property:* Stanley [St80, Lemma 1.1]. Use the full rank of `U^{j−i}` from `V_i` to `V_j` for `i < j ≤ R − i`, together with 2.1 applied to these maps.
+- *The strongly Sperner property:* Stanley [St80, Lemma 1.1]. For a family with no chain of `k + 1` elements, let `c, …, d` with `c + d = R` be the `k` central levels. By hypothesis `U^{d−c}` is injective on `V_c`, so 2.1 gives `N_c` pairwise disjoint saturated chains from level `c` to level `d`; attach the outer levels by the consecutive matchings of 2.1 (the case `j = i + 1`). Each chain then meets the family in at most as many elements as it has in the central levels.
 
 *Check:* for the two-element chain `Finset (Fin 1)` with `U e_∅ = e_{0}` and `U e_{0} = 0`, the hypothesis holds with `R = 1`.
 
 ## Layer 3: Proctor's sl₂ criterion
 
-**3.1 Proctor structures are sl₂-triples.** If `(U, D)` is a Proctor structure of total rank `R`, then:
+### 3.1 Proctor structures are sl₂-triples
+
+*Needs:* nothing earlier in this roadmap.
+
+If `(U, D)` is a Proctor structure of total rank `R`, then:
 
 - `H_R * U − U * H_R = 2 • U`, because `U` raises grade by one;
 - `H_R * D − D * H_R = −(2 • D)`, because `D` lowers grade by one;
@@ -85,23 +110,43 @@ Proof outline: a nonzero maximal minor of the matrix of `U`, with rows and colum
 
 When `H_R ≠ 0`, these say that `IsSl2Triple H_R U D` holds for the Lie ring structure `LieRing.ofAssociativeRing` on `Module.End ℚ (α → ℚ)`.
 
-**3.2 The bijectivity theorem for sl₂.** Let `M` be a finite-dimensional `ℚ`-vector space and `h, e, f ∈ Module.End ℚ M` with `h e − e h = 2e`, `h f − f h = −2f` and `e f − f e = h`. For each `k : ℕ`, `e^k` maps the `(−k)`-eigenspace of `h` bijectively onto its `k`-eigenspace.
+### 3.2 The bijectivity theorem for sl₂
 
-Proof outline: use the commutation formula `f eʲ = eʲ f − j e^{j−1} (h + j − 1)`, which follows from `⁅e, f⁆ = h` and `⁅h, e⁆ = 2e` by induction on `j`. Induct on `j` to show that `e` is injective on eigenspaces with negative eigenvalue. Apply the same argument to `(−h, f, e)`, and compare dimensions. Complete reducibility is not needed.
+*Needs:* nothing earlier in this roadmap.
 
-**3.3 Proctor's criterion.** If `α` has a Proctor structure of total rank `R`, then `α` is Peck of total rank `R`. This is 3.1, then 3.2 with `V_i` the `(2i − R)`-eigenspace of `H_R`, then 2.2.
+Let `M` be a finite-dimensional `ℚ`-vector space and `h, e, f ∈ Module.End ℚ M` with `h e − e h = 2e`, `h f − f h = −2f` and `e f − f e = h`. For each `k : ℕ`, `e^k` maps the `(−k)`-eigenspace of `h` bijectively onto its `k`-eigenspace.
 
-**3.4 Products.** `GradeOrder ℕ (α × β)`, with `grade (a, b) = grade a + grade b`, together with the description of covers in `α × β` (one coordinate covers, the other is equal).
+Proof outline: use the commutation formula `f eʲ = eʲ f − j e^{j−1} (h + j − 1)`, which follows from `⁅e, f⁆ = h` and `⁅h, e⁆ = 2e` by induction on `j` (`j = 1` gives `ef − h`, `j = 2` gives `e²f − 2e(h + 1)`). Show that `eʲ` is injective on `M_{−k}` for all `j ≤ k`, by downward induction on the weight (the eigenspaces vanish for `k` large, since `M` is finite-dimensional). If `v ∈ M_{−k}` is nonzero and `j ≤ k` is least with `eʲ v = 0`, then `0 = f eʲ v = eʲ f v − j (j − 1 − k) e^{j−1} v`. Applying `e` gives `e^{j+1} f v = 0` with `f v ∈ M_{−k−2}`, so `f v = 0` by induction; since `j (j − 1 − k) ≠ 0`, this forces `e^{j−1} v = 0`, a contradiction. So `e^k` is injective from `M_{−k}` to `M_k`. The triple `(−h, f, e)` satisfies the same relations, so `f^k` is injective from `M_k` to `M_{−k}`; the two eigenspaces have equal dimension, and `e^k` is a bijection. Complete reducibility is not needed.
+
+### 3.3 Proctor's criterion
+
+*Needs:* 2.2, 3.1, 3.2.
+
+If `α` has a Proctor structure of total rank `R`, then `α` is Peck of total rank `R`. This is 3.1, then 3.2 with `V_i` the `(2i − R)`-eigenspace of `H_R`, then 2.2. The bound `grade ℕ x ≤ R` of a total rank is automatic here: if `x` had grade `g > R`, then `e_x` would lie in the `(2g − R)`-eigenspace of `H_R`, which 3.2 puts in bijection with the `(R − 2g)`-eigenspace, the span of the empty level `R − g < 0`, which is zero.
+
+### 3.4 Products
+
+*Needs:* 3.3.
+
+`GradeOrder ℕ (α × β)`, with `grade (a, b) = grade a + grade b`. Its covering law follows from Mathlib's description of covers in `α × β` (`Prod.mk_covBy_mk_iff`: one coordinate covers, the other is equal).
 
 If `(U, D)` is a Proctor structure on `α` of total rank `R` and `(U', D')` one on `β` of total rank `S`, then `(U ⊗ 1 + 1 ⊗ U', D ⊗ 1 + 1 ⊗ D')` is a Proctor structure of total rank `R + S`. Here `(U ⊗ 1) e_{(a,b)} = ∑_{a'} (U e_a)(a') · e_{(a',b)}`, and similarly for the other terms. Hence `α × β` is Peck.
 
-**3.5 Chains.** `GradeOrder ℕ (Fin (t + 1))` with `grade v = v`. On `Fin (t + 1)`, the operators `U e_v = (v + 1)(t − v) e_{v+1}` (with `U e_t = 0`) and `D e_{v+1} = e_v` (with `D e_0 = 0`) form a Proctor structure of total rank `t`.
+### 3.5 Chains
+
+*Needs:* 3.3.
+
+`GradeOrder ℕ (Fin (t + 1))` with `grade v = v`. On `Fin (t + 1)`, the operators `U e_v = (v + 1)(t − v) e_{v+1}` (with `U e_t = 0`) and `D e_{v+1} = e_v` (with `D e_0 = 0`) form a Proctor structure of total rank `t`.
 
 *Check:* on `Fin 3` (`t = 2`), `U` has weights `2, 2`, and `U * D − D * U` acts on levels `0, 1, 2` by `−2, 0, 2`.
 
 ## Layer 4: Young's lattice and Sylvester's theorem
 
-**4.1 Young's lattice.** The following API for `L(m, n)`:
+### 4.1 Young's lattice
+
+*Needs:* nothing earlier in this roadmap.
+
+The following API for `L(m, n)`:
 
 - the type, with its `Fintype` and `DecidableEq` instances;
 - `GradeOrder ℕ (L(m, n))` with `grade λ = ∑ r, λ_r`;
@@ -110,13 +155,21 @@ If `(U, D)` is a Proctor structure on `α` of total rank `R` and `(U', D')` one 
 
 *Check:* `L(1, n)` is order-isomorphic to `Fin (n + 1)`, and `L(m, 1)` to `Fin (m + 1)`.
 
-**4.2 Rank-generating function.** For all `m, n, j`: `#{λ ∈ L(m, n) | |λ| = j} = ([m+n m]).coeff j`.
+### 4.2 Rank-generating function
+
+*Needs:* 4.1; *Arithmetic statistics, Part IV*, §3.2.
+
+For all `m, n, j`: `#{λ ∈ L(m, n) | |λ| = j} = ([m+n m]).coeff j`.
 
 Proof outline: induct on `m + n`. Split according to the last part `λ_m`. If `λ_m = 0`, the partition lies in `L(m − 1, n)`. If `λ_m > 0`, subtracting `1` from every part gives an element of `L(m, n − 1)` with size reduced by `m`. This is the successor recursion `[N K] = [N−1 K−1] + t^K [N−1 K]` of *Arithmetic statistics, Part IV*, with `N = m + n` and `K = m`.
 
 *Check:* the rank numbers of `L(2, 2)` are `1, 1, 2, 1, 1`, the coefficients of `[4 2] = 1 + t + 2t² + t³ + t⁴`. Those of `L(3, 4)` are `1, 1, 2, 3, 4, 4, 5, 4, 4, 3, 2, 1, 1`.
 
-**4.3 The explicit sl₂ structure.** Define order-raising `U` and order-lowering `D` on `L(m, n)` by
+### 4.3 The explicit sl₂ structure
+
+*Needs:* 3.5, 4.1.
+
+Define order-raising `U` and order-lowering `D` on `L(m, n)` by
 - `U e_λ = ∑_{r addable} (n − c + r)(m − r + c) · e_{λ + box(r)}`, where `c = λ_r + 1`, and
 - `D e_λ = ∑_{r removable} e_{λ − box(r)}`.
 
@@ -130,9 +183,17 @@ follows by induction on `|λ|`.
 
 *Check:* for `L(2, 2)` and `λ = ∅`, `U e_∅ = 4 e_{(1)}`, and `(U * D − D * U) e_∅ = −4 e_∅ = (2 · 0 − 4) e_∅`.
 
-**4.4 `L(m, n)` is Peck.** This follows from 4.3 and 3.3 (Stanley 1980; Proctor 1982). In particular, `L(m, n)` has the Sperner property.
+### 4.4 `L(m, n)` is Peck
 
-**4.5 Sylvester's theorem.** For `k ≤ n`, write `c_j = ([n k]).coeff j`. Then:
+*Needs:* 3.3, 4.3.
+
+This follows from 4.3 and 3.3 (Stanley 1980; Proctor 1982). In particular, `L(m, n)` has the Sperner property.
+
+### 4.5 Sylvester's theorem
+
+*Needs:* 4.2, 4.4.
+
+For `k ≤ n`, write `c_j = ([n k]).coeff j`. Then:
 
 - the degree of `[n k]` is `k(n − k)`;
 - `c_j = c_{k(n−k)−j}` for `j ≤ k(n − k)`;
@@ -161,6 +222,7 @@ Outside this roadmap:
 ### From Mathlib
 
 - `GradeOrder`, `grade`, `CovBy` (`⋖`), `IsChain`, `IsAntichain`, `Antitone`, `Fintype`, `Finset.card`: graded orders, chains and antichains.
+- `Prod.mk_covBy_mk_iff` (`Mathlib/Order/Cover.lean`): covers in `α × β`, for the grading of 3.4. Mathlib has no `GradeOrder ℕ (α × β)` instance; that instance is a target of 3.4.
 - `Module.End`, `Pi.single`, `Submodule.span`, `Set.BijOn`: operators and level spaces.
 - `LieRing.ofAssociativeRing` and `LieRing.of_associative_ring_bracket`: the commutator Lie ring structure, used to phrase 3.1 through `IsSl2Triple`.
 - `IsSl2Triple` (`Mathlib/Algebra/Lie/Sl2.lean`; conditions `h ≠ 0`, `⁅e, f⁆ = h`, `⁅h, e⁆ = 2 • e`, `⁅h, f⁆ = −(2 • f)`) and `IsSl2Triple.HasPrimitiveVectorWith`: 3.1 and 3.2.

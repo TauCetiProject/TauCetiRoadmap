@@ -6,7 +6,13 @@ import Mathlib
 **This file is not the roadmap.** The roadmap is `README.md`. This file suggests forms for the
 roadmap's main definitions and headline theorems against the pinned Mathlib, with `sorry`; it is
 not exhaustive, and the README's remaining targets, API lists and Checks are not restated.
-Definitions have real bodies; linearity and instance proofs are left as `sorry`.
+Definitions and instances are complete; `sorry` appears only as the proof of a theorem.
+
+Not stated here: the instances `GradeOrder ℕ (α × β)` (additive grade, 3.4) and
+`GradeOrder ℕ (Fin (t + 1))` (3.5), which Mathlib does not have, and hence the product theorem
+(3.4) and the chain structure (3.5). Likewise the instance `GradeOrder ℕ (YoungBox m n)` is
+target 4.1 (its covering law needs the cover description of 4.1); the statements of 4.3–4.4 below
+carry a grading by `|λ|` as a hypothesis instead.
 
 Graded orders use `GradeOrder ℕ`. Operators are elements of `Module.End ℚ (α → ℚ)`, and
 commutators are written as ring expressions `U * D - D * U`.
@@ -34,7 +40,9 @@ def IsPeck (R : ℕ) : Prop :=
   (∀ k ≤ R + 1, ∀ s : Finset α, (∀ c ⊆ s, IsChain (· ≤ ·) (c : Set α) → #c ≤ k) →
     #s ≤ ∑ j ∈ Icc 1 k, #{x : α | grade ℕ x = (R + 1 - j) / 2})
 
-/-- 1.2 The Sperner property of Peck orders. -/
+/-- 1.2 The Sperner property of Peck orders. This is the case `k = 1` of the strongly Sperner
+clause of `IsPeck` (an antichain has no chain of two elements); it is kept as a sanity check that
+the index `(R + 1 - j) / 2` picks out the middle level. -/
 theorem IsPeck.card_le_of_isAntichain {R : ℕ} (h : IsPeck α R) {s : Finset α}
     (hs : IsAntichain (· ≤ ·) (s : Set α)) :
     #s ≤ #{x : α | grade ℕ x = R / 2} := by
@@ -67,8 +75,8 @@ theorem isPeck_of_bijOn {U : Module.End ℚ (α → ℚ)} (hU : IsOrderRaising �
 /-- The diagonal operator `e_x ↦ (2 · grade x − R) e_x`. -/
 def gradeOp (R : ℕ) : Module.End ℚ (α → ℚ) where
   toFun v x := (2 * (grade ℕ x : ℚ) - R) * v x
-  map_add' := sorry
-  map_smul' := sorry
+  map_add' := by intros; ext; simp [mul_add]
+  map_smul' := by intros; ext; simp [mul_left_comm]
 
 /-- A Proctor structure of total rank `R`. -/
 def IsProctorStructure (U D : Module.End ℚ (α → ℚ)) (R : ℕ) : Prop :=
@@ -81,9 +89,10 @@ theorem sl2_relations_of_isProctorStructure {U D : Module.End ℚ (α → ℚ)} 
     gradeOp α R * D - D * gradeOp α R = -(2 • D) := by
   sorry
 
-/-- 3.3 Proctor's criterion. -/
+/-- 3.3 Proctor's criterion. No bound `grade ℕ x ≤ R` is assumed: a Proctor structure of total
+rank `R` forces it (see 3.3 of the README). -/
 theorem isPeck_of_isProctorStructure {U D : Module.End ℚ (α → ℚ)} {R : ℕ}
-    (hR : ∀ x : α, grade ℕ x ≤ R) (h : IsProctorStructure α U D R) :
+    (h : IsProctorStructure α U D R) :
     IsPeck α R := by
   sorry
 
@@ -118,25 +127,21 @@ variable {m n : ℕ}
 
 noncomputable instance : Fintype (YoungBox m n) := Fintype.ofFinite _
 
-/-- 4.1 The grade of a partition is its size. -/
-instance : GradeOrder ℕ (YoungBox m n) where
-  grade l := ∑ r, (l.1 r : ℕ)
-  grade_strictMono := sorry
-  covBy_grade := sorry
-
 /-- 4.2 The rank numbers of `L(m, n)` are the coefficients of `[m+n m]`. -/
 theorem card_level_eq_coeff (j : ℕ) :
-    #{l : YoungBox m n | grade ℕ l = j} = (gaussianPolynomial (m + n) m).coeff j := by
+    #{l : YoungBox m n | ∑ r, (l.1 r : ℕ) = j} = (gaussianPolynomial (m + n) m).coeff j := by
   sorry
 
 /-- 4.3 `L(m, n)` carries a Proctor structure of total rank `mn` (explicit operators in the
-README). -/
-theorem exists_isProctorStructure :
+README). The grading of 4.1 is carried as a hypothesis. -/
+theorem exists_isProctorStructure [GradeOrder ℕ (YoungBox m n)]
+    (hg : ∀ l : YoungBox m n, grade ℕ l = ∑ r, (l.1 r : ℕ)) :
     ∃ U D : Module.End ℚ (YoungBox m n → ℚ), IsProctorStructure (YoungBox m n) U D (m * n) := by
   sorry
 
-/-- 4.4 `L(m, n)` is Peck. -/
-theorem isPeck : IsPeck (YoungBox m n) (m * n) := by
+/-- 4.4 `L(m, n)` is Peck. The grading of 4.1 is carried as a hypothesis. -/
+theorem isPeck [GradeOrder ℕ (YoungBox m n)]
+    (hg : ∀ l : YoungBox m n, grade ℕ l = ∑ r, (l.1 r : ℕ)) : IsPeck (YoungBox m n) (m * n) := by
   sorry
 
 end YoungBox
