@@ -17,12 +17,13 @@ modules must use scheme-independent imports, with LRS comparison modules importi
 
 Targets requiring new roadmap carriers and APIs remain specified in the README:
 * Layer 1's coherent fibred-category/pseudofunctor comparison;
-* Layer 2's coherent module families, ordinary-descent/coalgebra comparison and stack theorem;
+* Layer 2's point-indexed module category and its pullback equivalence;
 * §§3.5–3.7's native spaces, local rings, geometric predicates, nonaffine LFP/colimit criterion
   and module consequences, and §4.5's absolute comparison;
 * §4.7's quasi-coherent-sheaf equivalence and §5.1's tangent module structure;
-* §§5.3–5.4's comparisons with scheme-level formal predicates supplied by
+* §§5.3–5.4's formal smoothness and formal étaleness comparisons supplied by
   SchemeAndStackFoundations §4.1, and the native smooth/étale/unramified classes;
+  the formally unramified comparison is already statable and is included below;
 * Layer 6's native geometric criteria, using the lifting maps below. The LRS criteria at the
   end are comparison targets, not definitions or proofs of the native criteria.
 -/
@@ -31,7 +32,7 @@ public section
 
 namespace TauCetiRoadmap.FunctorOfPoints
 
-open CategoryTheory Opposite AlgebraicGeometry Limits
+open CategoryTheory Opposite AlgebraicGeometry Limits CategoryTheory.Bicategory
 
 universe u
 
@@ -91,6 +92,59 @@ theorem affineTopology_le :
   sorry
 
 variable {R}
+
+/-! ## Layer 1: descent data and coalgebras -/
+
+section GeneralDescent
+
+universe v w u' v'
+variable {C : Type u} [Category.{v} C]
+/-- The canonical right Beck–Chevalley mate for a commutative square (§1.4). -/
+noncomputable def descentBaseChangeMap
+    (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) (Adj Cat.{v',u'}))
+    {P X Y S : C} (p : P ⟶ X) (q : P ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S)
+    (hw : p ≫ f = q ≫ g) :
+    (F.map g.op.toLoc).r ≫ (F.map f.op.toLoc).l ⟶
+      (F.map q.op.toLoc).l ≫ (F.map p.op.toLoc).r := by
+  let G := F.comp Adj.forget₁
+  have hw' : f.op.toLoc ≫ p.op.toLoc = g.op.toLoc ≫ q.op.toLoc := by
+    change (p ≫ f).op.toLoc = (q ≫ g).op.toLoc
+    exact congrArg (fun h : P ⟶ S ↦ h.op.toLoc) hw
+  let e := (G.mapComp f.op.toLoc p.op.toLoc).symm ≪≫
+    eqToIso (congrArg G.map hw') ≪≫ G.mapComp g.op.toLoc q.op.toLoc
+  exact Bicategory.mateEquiv (F.map g.op.toLoc).adj (F.map p.op.toLoc).adj e.hom
+
+/-- The general comparison's base-change hypothesis: the canonical mate is invertible
+for every pullback square (§1.4). -/
+def HasPullbackBaseChange (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) (Adj Cat.{v',u'})) : Prop :=
+  ∀ {P X Y S : C} (p : P ⟶ X) (q : P ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S)
+    (h : IsPullback p q f g), IsIso (descentBaseChangeMap F p q f g h.w)
+
+/-- Ordinary descent data and coalgebra-style data agree for any adjunction-valued
+pseudofunctor satisfying canonical pullback base change (§1.4). -/
+theorem descentData_equiv_coalgebra
+    (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) (Adj Cat.{v',u'}))
+    [HasPullbacks C] (hBC : HasPullbackBaseChange F)
+    {ι : Type w} {S : C} {X : ι → C} (f : ∀ i, X i ⟶ S) :
+    Nonempty ((F.comp Adj.forget₁).DescentData f ≌ F.DescentDataAsCoalgebra f) := by
+  sorry
+
+end GeneralDescent
+
+/-! ## Layer 2: modules, quasi-coherent sheaves and descent -/
+
+/-- The module pseudofunctor on the algebraic affine site (§1.5), obtained from Mathlib's
+existing module categories and extension-of-scalars pseudofunctor. -/
+noncomputable def moduleFamily (R : Type u) [CommRing R] :
+    Pseudofunctor (LocallyDiscrete ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ) Cat :=
+  ((unopUnop (CommAlgCat.{u} R) ⋙
+      forget₂ (CommAlgCat.{u} R) CommRingCat.{u}).toPseudofunctor).comp
+    CommRingCat.moduleCatExtendScalarsPseudofunctor
+
+/-- Faithfully flat descent of modules on the algebraic fpqc site (§2.3, step 4). -/
+theorem moduleCatExtendScalarsPseudofunctor_isStack :
+    (moduleFamily R).IsStack (fpqcTopology R) := by
+  sorry
 
 /-! ## Layer 3: open and closed subfunctors and FOP schemes -/
 
@@ -235,7 +289,8 @@ def FormallyUnramified {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} (α : F
 def FormallyEtale {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} (α : F ⟶ G) : Prop :=
   ∀ (A : CommAlgCat.{u} R) (I : Ideal A), I ^ 2 = ⊥ → Function.Bijective (liftingMap α A I)
 
-/-- Formal étaleness is formal smoothness together with formal unramifiedness (§5.3). -/
+/-- Sanity check: the three native lifting definitions recover formal étaleness as formal
+smoothness together with formal unramifiedness by unfolding bijectivity (§5.3). -/
 theorem formallyEtale_iff {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} (α : F ⟶ G) :
     FormallyEtale α ↔ FormallySmooth α ∧ FormallyUnramified α := by
   constructor
@@ -243,6 +298,13 @@ theorem formallyEtale_iff {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} (α 
     exact ⟨fun A I hI ↦ (h A I hI).2, fun A I hI ↦ (h A I hI).1⟩
   · rintro ⟨hs, hu⟩ A I hI
     exact ⟨hu A I hI, hs A I hI⟩
+
+/-- The native infinitesimal uniqueness predicate agrees with Mathlib's LRS formally
+unramified class (§5.3). This comparison needs no new scheme-level formal class. -/
+theorem formallyUnramified_iff_points {X Y : Over (Spec (CommRingCat.of R))} (f : X ⟶ Y) :
+    AlgebraicGeometry.FormallyUnramified f.left ↔
+      FormallyUnramified ((pointsFunctor R).map f) := by
+  sorry
 
 /-! ## Layer 6: valuative criteria in points form -/
 
@@ -260,15 +322,23 @@ noncomputable def valuativeMap {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u}
   fun x ↦ ⟨(F.map (fractionMap V).op.op x, α.app _ x),
     ConcreteCategory.congr_hom (α.naturality (fractionMap V).op.op) x⟩
 
+/-- The native valuative existence predicate agrees with the LRS predicate (§6.1),
+using the canonical fraction field and transport to any other chosen fraction field. -/
+theorem valuativeExistence_iff_points {X Y : Over (Spec (CommRingCat.of R))} (f : X ⟶ Y) :
+    ValuativeCriterion.Existence f.left ↔
+      ∀ (V : CommAlgCat.{u} R) [IsDomain V] [ValuationRing V],
+        Function.Surjective (valuativeMap ((pointsFunctor R).map f) V) := by
+  sorry
+
 /-- The LRS comparison target for §6.2's native affine-space criterion (Stacks 05JX). -/
-theorem universallyClosed_iff_isClosedMap_affineSpace {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem lrs_universallyClosed_iff_isClosedMap_affineSpace {X Y : Scheme.{u}} (f : X ⟶ Y)
     [QuasiCompact f] :
     UniversallyClosed f ↔
       ∀ n : ℕ, IsClosedMap (pullback.snd f (𝔸(ULift.{u} (Fin n); Y) ↘ Y)) := by
   sorry
 
 /-- The LRS comparison target for §6.2's native DVR criterion (Stacks 05JY). -/
-theorem universallyClosed_iff_dvr {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem lrs_universallyClosed_iff_dvr {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsLocallyNoetherian Y] [LocallyOfFiniteType f] [QuasiCompact f] :
     UniversallyClosed f ↔
       ∀ (S : ValuativeCommSq f) [IsDiscreteValuationRing S.R], S.commSq.HasLift := by

@@ -53,7 +53,7 @@ prose; Lean identifiers such as `Scheme`, `Scheme.Spec` and `IsOpenImmersion` ar
 A **FOP scheme over `R`** is a Zariski sheaf on the algebraic affine site `Aff_R` admitting
 a Zariski-jointly surjective family of open subfunctors, each represented by an `R`-algebra
 (§3.3). An affine FOP scheme is a functor isomorphic to some `h_A`. Morphisms of FOP schemes
-are natural transformations of their underlying functors. The existing proposed Lean carrier
+are natural transformations of their underlying functors. The Lean carrier
 is `TauCeti.FunctorOfPoints.LocallyRepresentable R`; “FOP scheme” names this independently
 defined object, not an LRS-scheme together with a points functor. Use “FOP scheme” for the
 functorial notion and “LRS-scheme” for the locally ringed space notion throughout the prose.
@@ -152,7 +152,8 @@ LRS-schemes.
 **fpqc and fppf definitions.** Define `fpqcTopology R` algebraically from finite families of
 flat maps `A → B_i` with `A → ∏ B_i` faithfully flat (`fpqcPrecoverage`). Define
 `fppfTopologyAlgebraic R` from such families with each `B_i` finitely presented over `A`
-(`fppfPrecoverageAlgebraic`). Use this native name until the comparison with Tau Ceti's existing `fppfTopology` is proved; the bare phrase fppf topology
+(`fppfPrecoverageAlgebraic`). This name distinguishes the algebraic definition from
+Tau Ceti's existing `fppfTopology`; the bare phrase fppf topology
 in a core statement always means the algebraic definition. Prove that these are covering bases,
 that `zariskiTopology R ≤ fppfTopologyAlgebraic R ≤ fpqcTopology R` (`affineTopology_le`),
 and that a finite family can be replaced for descent by its product together with the
@@ -161,7 +162,7 @@ the algebraic affine form of the fpqc covers of
 [Stacks 022A](https://stacks.math.columbia.edu/tag/022A).
 
 Prove subcanonicity directly from localization and faithfully flat descent of algebra maps.
-Keep `generate_away_mem_zariskiTopology`, `exists_away_of_mem_zariskiTopology` and
+State `generate_away_mem_zariskiTopology`, `exists_away_of_mem_zariskiTopology` and
 `generate_faithfullyFlat_mem_fpqcTopology` as the corresponding covering lemmas. State the
 Zariski sheaf condition as the equalizer condition for every generating localization cover,
 including the empty one. State the fpqc sheaf condition using preservation of finite products
@@ -237,7 +238,44 @@ that property together with effective descent of objects. Identify these conditi
 full faithfulness and equivalence, respectively, of the functor from a fibre to its descent
 category. Establish compatibility with equivalences of pseudofunctors and the fibred-category
 comparison ([Stacks, Definition of a stack, 026F](https://stacks.math.columbia.edu/tag/026F)).
-*Needs:* §§1.1–1.2; Mathlib `CategoryTheory/Sites/Descent/{DescentData,IsPrestack,IsStack}.lean`.
+**General comparison with coalgebras.** Let `C` be any category with pullbacks and let
+`F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) (Bicategory.Adj Cat)` be a pseudofunctor to
+adjunctions. Write `f^* ⊣ f_*` for its adjunction at `f`, and `F_left` for the underlying
+category-valued pseudofunctor. For every pullback square
+
+```text
+P  --q--> Y
+|        |
+p        g
+|        |
+v        v
+X  --f--> S
+```
+
+construct `descentBaseChangeMap`, the canonical mate `f^* g_* → p_* q^*` of the
+pseudofunctorial identification `p^* f^* ≅ q^* g^*`. Define `HasPullbackBaseChange F`
+by invertibility of these canonical maps for all pullback squares; an arbitrary chosen
+isomorphism between these functors is not a substitute for the canonical mate.
+
+Under this hypothesis, for every indexed family `f_i : X_i → S`, construct an equivalence
+`F_left.DescentData f ≌ F.DescentDataAsCoalgebra f` (`descentData_equiv_coalgebra`).
+Construct both directions on objects and morphisms by adjoint transposition through the
+base-change isomorphisms. Prove agreement of normalization/cocycle and counit/coassociativity,
+compatibility with the forgetful functors to families of fibre objects, and with pullback
+and refinement of families. For a singleton family, compose with Mathlib's
+`DescentDataAsCoalgebra.coalgebraEquivalence` to identify ordinary descent data with
+coalgebras for `f^* f_*`, compatibly with the canonical comparison functor from `F(S)`.
+This categorical comparison needs neither faithful flatness nor conservativity; those
+enter the effectiveness argument using Beck in §2.3.
+
+This is a general categorical target, with modules as an application in §2.3. Its supplier
+interfaces are Mathlib's
+[`DescentDataAsCoalgebra`](https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/CategoryTheory/Sites/Descent/DescentDataAsCoalgebra.lean)
+and [`mateEquiv`](https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/CategoryTheory/Adjunction/Mates.lean).
+The ordinary-descent comparison itself is a target of this section.
+*Needs:* §§1.1–1.2; Mathlib `CategoryTheory/Sites/Descent/{DescentData,IsPrestack,IsStack}.lean`,
+`DescentDataAsCoalgebra`, `Bicategory.Adj`, `Bicategory.Adj.forget₁`, `mateEquiv`,
+pullbacks and pseudofunctor coherence.
 
 ### 1.5 The affine test sites and the module pseudofunctor **[medium]**
 
@@ -245,7 +283,8 @@ Specialize the preceding comparisons to the Zariski, fppf and fpqc sites of §0.
 explicit descent data on localization covers and faithfully flat covers using the standard
 families there. For an algebra map `A → B`, the map of test objects is `Spec B → Spec A`,
 so pseudofunctorial pullback goes from the fibre at `A` to the fibre at `B`.
-Use Mathlib's module pseudofunctor as the running category-valued example: the fibre is
+Define `moduleFamily` by restricting Mathlib's module pseudofunctor to the affine test
+category; it is the running category-valued example. Its fibre is
 `ModuleCat A` and pullback is extension of scalars. Its coherent composition isomorphism is
 `D ⊗_B (B ⊗_A M) ≅ D ⊗_A M`. The fpqc stack theorem for this example is proved in §2.3
 by algebraic faithfully flat descent; it is not an input to this layer.
@@ -318,25 +357,22 @@ Use the following algebraic and categorical proof route.
    `Mathlib/Algebra/Category/ModuleCat/Descent.lean`. It invokes
    `Comonad.comonadicOfHasPreservesFSplitEqualizersOfReflectsIsomorphisms` from
    `Mathlib/CategoryTheory/Monad/Comonadicity.lean`. Reuse it to obtain
-   `ModuleCat A ≌ Coalgebra (L U)`; do not reprove effective module descent by an elementwise
-   construction or through LRS-schemes.
+   `ModuleCat A ≌ Coalgebra (L U)`. This supplies the affine effectiveness theorem directly
+   from algebra and category theory.
 2. **Identify the comonad explicitly.** On a `B`-module `N`, its value is `B ⊗_A N`, the
    counit is `b ⊗ n ↦ b n`, and the comultiplication is `b ⊗ n ↦ b ⊗ 1 ⊗ n`. Thus a coalgebra
    is a `B`-linear coaction `ρ : N → B ⊗_A N` satisfying the counit and coassociativity laws.
    Record the inverse descent construction as the equalizer in `A`-modules
    `M = {n ∈ N | ρ(n) = 1 ⊗ n}`, with its canonical isomorphism `B ⊗_A M ≅ N` supplied by
    the comonadic equivalence.
-3. **Prove the comparison with ordinary descent data.** Identify these coalgebras with
-   `B`-modules equipped with an isomorphism between their two pullbacks to `B ⊗_A B`,
-   satisfying the cocycle condition over `B ⊗_A B ⊗_A B`. Construct the equivalence on objects
-   and morphisms, verify the normalization and cocycle/coaction laws, and identify the
-   canonical base-change functor with the comonad comparison functor. Use the canonical
-   tensor-product base-change isomorphisms. Mathlib's
-   `DescentDataAsCoalgebra.coalgebraEquivalence` identifies coalgebra-style descent data
-   with comonad coalgebras for a singleton family; it does not itself identify them with
-   the ordinary `Pseudofunctor.DescentData`. The latter comparison is an explicit target
-   here, using the module instance and, for chosen tensor-product overlaps, the
-   `DescentData'` interface. It must not be assumed already supplied by Mathlib.
+3. **Apply the general comparison of §1.4.** Lift `moduleFamily` to a pseudofunctor to
+   adjunctions using extension and restriction of scalars and their coherent adjunctions.
+   Prove its canonical Beck–Chevalley maps invertible by the tensor-product base-change
+   isomorphisms. Apply §1.4's general equivalence and its singleton compatibility to
+   identify ordinary module descent data with coalgebras for `B ⊗_A -`. In particular,
+   identify the isomorphism between the two pullbacks over `B ⊗_A B` and its cocycle over
+   the triple tensor product with the coaction and its laws. This is the module instance
+   of the general theorem, not a second proof of that comparison.
 4. **Deduce the stack and presheaf statements.** With the ordinary descent category now
    identified, use the algebraic covering bases of §0.1 and finite-product decomposition
    to prove `moduleCatExtendScalarsPseudofunctor_isStack` for the algebraic fpqc topology.
@@ -348,7 +384,12 @@ Use the following algebraic and categorical proof route.
 `DescentDataAsCoalgebra.coalgebraEquivalence`, `Pseudofunctor.DescentData`,
 `CategoryTheory/Sites/Descent/DescentDataPrime.lean`, tensor-product base-change isomorphisms,
 `Presheaf.IsLocallySurjective` and `Presheaf.IsLocallyInjective`. The coalgebra/ordinary-descent
-comparison in step 3 is work to be supplied, not an additional assumed library result.
+comparison is supplied by the general target of §1.4 and its module instance in step 3.
+The theorem `moduleCatExtendScalarsPseudofunctor_isStack` states
+`(moduleFamily R).IsStack (fpqcTopology R)` using Mathlib's existing pseudofunctor and stack
+carriers; it is independent of the new point-indexed category `Module F`. The generic
+comparison and algebraic module descent are shared scheme-independent APIs for other
+applications, including LRS module descent.
 
 **Checks.**
 - For `ℝ → ℂ`, a `ℂ`-vector space with a semilinear involution descends to a real form; the
@@ -405,6 +446,8 @@ Prove tensor-invertible modules are exactly the pointwise finite projective fami
 Relate finite locally free modules to finitely presented, pointwise flat modules. These
 conditions and proofs use modules, localization and descent directly. Local constancy on
 the underlying space of a FOP scheme is treated natively in §3.7.
+The algebraic finite-projective/finitely-presented-flat equivalence is
+[Stacks Lemma 10.78.2, 00NX](https://stacks.math.columbia.edu/tag/00NX).
 *Needs:* §§2.1–2.2, 2.3–2.4; Mathlib finite projective modules and tensor products.
 
 ### 2.6 Quasi-coherent algebras and affine morphisms **[hard]**
@@ -420,6 +463,9 @@ compatibly with pullback, by the universal points of these representing algebras
 Deduce fpqc descent for affine morphisms from §2.3, also for arbitrary presheaf bases.
 The relation to closed subfunctors and geometric finiteness is developed after those notions
 are defined; LRS relative spectra are compared in §4.7.
+The relative-spectrum functor and base-change universal property in the LRS comparison
+are [Stacks §27.4, 01LQ](https://stacks.math.columbia.edu/tag/01LQ); the native construction
+here uses the explicit pointwise formula above for arbitrary functor bases.
 *Needs:* §§0.1, 2.1–2.2, 2.3; commutative algebra objects, algebra homomorphisms, Yoneda,
 `Functor.relativelyRepresentable` and general presheaf limits. No open-subfunctor or
 LRS-scheme input.
@@ -500,6 +546,8 @@ stated on `(CommAlgCat R)ᵒᵖ` through `yoneda.obj (op A)`. Prove:
 - Base change: for `ψ : A ⟶ A'`, the pullback of `V(I)` (resp. `D(I)`) along
   `yoneda.map ψ.op` is `V(ψ_* I)` (resp. `D(ψ_* I)`).
 
+For the affine functorial open and closed constructions, see
+[Strickland §2.3](https://arxiv.org/pdf/math/0011121).
 *Needs:* §0.1; Mathlib `Ideal.map`, radicals, quotients and localization.
 **Checks.**
 - On `k[x, y]`, the quotient point `k[x,y] → k[x,y]/(xy)` lies in `V(xy)` but in neither
@@ -598,6 +646,8 @@ the affine morphisms whose algebra is a quotient of `𝒪`. Prove their algebras
 modules. The quotient algebra is of finite presentation iff the defining ideal is locally
 finitely generated, using §2.4 and the algebraic quotient criterion. The identification
 with geometric finite-presentation morphisms follows in §3.7.
+For affine closed subfunctors and their quotient algebras, see
+[Strickland §2.3](https://arxiv.org/pdf/math/0011121); the geometric comparison is §4.3.
 *Needs:* §§2.4, 2.6–2.7, 3.1–3.2; quotient algebras and ideals. No LRS-scheme input.
 
 ### 3.5 Native closure properties and topological realization **[hard]**
@@ -607,7 +657,7 @@ Prove directly, using affine charts, localization covers and sheaf gluing, that 
 are closed under fibre products, open and closed subfunctors,
 disjoint unions and Zariski gluing. Prove every `h_A` locally representable. Construct base
 change along `R → R'` on test algebras. Use the algebraic construction of affine fibre products
-by tensor products; do not prove these closure results by transporting through §4.4. Name
+by tensor products. These closure proofs use affine algebra and sheaf gluing. Name
 the affine case `isLocallyRepresentable_of_isRepresentable` and the fibre-product case
 `isLocallyRepresentable_pullback`.
 
@@ -641,6 +691,9 @@ Define universal closedness by closedness of the underlying map after every base
 of FOP schemes. The finiteness conditions on general morphisms and properness are defined
 in §3.6. All these are native definitions. Comparison of the associated spaces, local rings,
 residue fields and geometric properties with their LRS counterparts belongs to §4.4.
+For prime spectra and the functorial/nonaffine descriptions, see
+[Strickland §§2.4, 3](https://arxiv.org/pdf/math/0011121). The LRS gluing comparison is
+[Stacks §26.14, 01JA](https://stacks.math.columbia.edu/tag/01JA).
 *Needs:* §§0.1, 3.1–3.2, 3.3; Mathlib commutative algebra, tensor products, prime spectra,
 topological gluing and general sheaf APIs. No LRS-scheme input.
 
@@ -685,10 +738,10 @@ bijection `colim_i F(A_i) ≅ F(colim_i A_i)`. The affine starting point is that
 `B` is finitely presented iff `Hom_(A-alg)(B, -)` preserves filtered colimits. Extend this
 algebraic characterization to FOP schemes by principal-localization refinements, finite
 algebraic data and sheaf gluing. Prove both existence at some stage and equality at a later
-stage. The standard comparison statements are
+stage. The standard LRS comparison statements are
 [Stacks Proposition 32.6.1, 01ZC](https://stacks.math.columbia.edu/tag/01ZC) and the relative formulation
-[049I](https://stacks.math.columbia.edu/tag/049I); the native proof must not use their LRS
-versions or the LRS equivalence.
+[049I](https://stacks.math.columbia.edu/tag/049I). The native argument uses the affine
+algebraic criterion and gluing as its proof inputs.
 *Needs:* §§0.1, 2.7, 3.2–3.3, 3.5; algebraic finite type and finite presentation,
 filtered colimits of algebras and sets, their universal properties, localization and
 finite gluing. No LRS-scheme input.
@@ -727,6 +780,9 @@ and algebra theory, using the affine charts and underlying spaces of §§3.3, 3.
   defining ideal is locally finitely generated.
 
 These native statements use no LRS-scheme theory.
+The corresponding quasi-coherent-sheaf statements are described in
+[Stacks §26.24, 01LA](https://stacks.math.columbia.edu/tag/01LA); the native statements
+here follow from module theory on affine charts and descent.
 *Needs:* §§2.1–2.7, 3.3–3.6; algebraic localization, descent and Noetherian algebra.
 
 ## Layer 4: the bridge to the ringed space definition
@@ -764,6 +820,8 @@ yoneda.obj (op B)` naturally in `B`, so `(pointsFunctor (algSpec B)).obj (op (op
 compose with `HopfAlgebra.pointsPresheaf` to identify the type-valued points of `Spec H` with
 the carrier of Tau Ceti's convolution points (`pointsFunctorHopfIso`).
 
+The comparison between LRS-schemes and their functors on rings is described in
+[Strickland §3](https://arxiv.org/pdf/math/0011121).
 *Needs:* §0.1; Mathlib `algSpec`, `Over`, `yoneda`; Tau Ceti `pointsSheaf`,
 `HopfAlgebra.pointsPresheaf`.
 
@@ -794,6 +852,9 @@ small poset of affine opens of `X`. State the same for `fpqcTopology` and `fppfT
 limits use the small affine-open index category, rather than all structured arrows of the
 large affine site. Prove that `zariskiSheafEquiv.functor` applied to the
 Yoneda sheaf of `X` is `pointsFunctor X` (`zariskiSheafEquiv_yoneda`).
+The dense-subsite comparison framework is
+[Mathlib `CategoryTheory/Sites/DenseSubsite/SheafEquiv.lean`](https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/CategoryTheory/Sites/DenseSubsite/SheafEquiv.lean).
+Here the small affine-open inverse supplies the required construction at the stated universes.
 *Needs:* §§0.1, 4.1; Mathlib `Functor.sheafPushforwardContinuous`, `Scheme.affineOpens`.
 
 **Checks.**
@@ -829,6 +890,8 @@ For `X : Over (Spec R)`:
   (`iSup_eq_top_iff_jointlySurjective`). Over a field-valued point this is pointwise
   surjectivity; over a general `A` it is not (check below).
 
+For the functorial open/closed descriptions and their scheme comparison, see
+[Strickland §§2.3, 3](https://arxiv.org/pdf/math/0011121).
 *Needs:* §§3.1–3.2, 4.1–4.2; Mathlib `Scheme.Opens`, `IdealSheafData`, `IsOpenImmersion`,
 `IsClosedImmersion`; Tau Ceti `Immersion` (`Morphisms/`).
 
@@ -890,6 +953,8 @@ noncomputable def TauCeti.FunctorOfPoints.schemeEquivAbsolute :
 
 The absolute FOP category and its topology already exist independently; the terminal-object
 argument is needed only for this LRS comparison.
+The terminal-spectrum supplier is
+[Mathlib `AlgebraicGeometry/Limits.lean`, `specULiftZIsTerminal`](https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/AlgebraicGeometry/Limits.lean).
 *Needs:* §§3.3, 4.4; Mathlib `specULiftZIsTerminal` and LRS slice-category equivalences.
 
 ### 4.6 Comparison with presheaves on all LRS-schemes **[easy]**
@@ -901,6 +966,9 @@ restriction along `Scheme.Spec` composed with §4.5 sends `yoneda.obj X` to the 
 functor of `X`, and that a Zariski sheaf `F` on `Scheme.{u}` is representable iff its
 restriction to affine test objects is locally representable. This is the statement that
 lets results proved on `(CommRingCat)ᵒᵖ` be read on `SchemePresheaf`.
+The representability input is
+[Stacks Lemma 26.15.4, 01JJ](https://stacks.math.columbia.edu/tag/01JJ), through the
+equivalences of §§4.2, 4.4–4.5.
 *Needs:* §§4.2, 4.4, 4.5; Tau Ceti `SchemePresheaf` (`AlgebraicGeometry/AlgebraicSpace/Basic.lean`);
 Mathlib `Scheme.Spec`.
 
@@ -982,13 +1050,13 @@ with functoriality. Prove:
   give an `A`-module, functorial in `x`. Prove every locally representable `F` is
   infinitesimally linear directly: reduce along an affine open atlas to the affine
   calculation using square-zero extensions. Principal opens lift across nilpotent quotients,
-  so the required local computations glue. Do not use the LRS equivalence or LRS pushouts.
+  so the local computations glue using only affine algebra and the native open-subfunctor API.
   Prove the two module structures agree on representables.
 - **LRS comparison: sheaf of differentials.** For `X : Over (Spec R)` and `x : Spec A ⟶ X` over `R`,
   `tangentSpace (pointsFunctor X) x ≃ₗ[A] (x^* Ω_{X/R}) ⟶ 𝒪` on `Spec A`, i.e.
   `Hom_A(Γ(Spec A, x^* Ω_{X/R}), A)` (`tangentSpaceEquivDifferentials`), using Tau Ceti's
   sheaf of differentials and `tildeEquiv`.
-- **LRS comparison: Zariski tangent space.** For `k` a field, `X` any LRS-scheme over `k` and `x` a `k`-rational
+- **LRS comparison: Zariski tangent space.** For `R = k` a field, `X` any LRS-scheme over `k` and `x` a `k`-rational
   point, `tangentSpace (pointsFunctor X) x ≃ₗ[k] Module.Dual k (CotangentSpace (X.presheaf.stalk x))`
   (`tangentSpaceEquivZariski`; [Stacks Lemma 33.16.5, 0B2E](https://stacks.math.columbia.edu/tag/0B2E)).
 *Needs:* §§0.1, 3.2, 3.3, 3.5; Mathlib `DualNumber`, `TrivSqZeroExt`, `Derivation`,
@@ -1018,6 +1086,8 @@ algebraic tangent construction on affine charts and localization, independently 
 `tangentFunctor (pointsFunctor X) ≅ pointsFunctor (T X)` over `pointsFunctor X`, where
 `T X = Spec_X Sym(Ω_{X/R})` is Tau Ceti's relative spectrum of the symmetric algebra of the
 sheaf of differentials (`tangentBundleIso`). For `X = 𝔸ⁿ_R`, `T X ≅ 𝔸²ⁿ_R`.
+The LRS relative-spectrum construction for a symmetric algebra is described in
+[Stacks §27.6, 01M1](https://stacks.math.columbia.edu/tag/01M1).
 *Needs:* §§3.3, 3.5, 5.1 and the algebraic dual-number functor.
 *Comparison needs:* §§4.1, 4.7; Tau Ceti `RelativeSpec/SymmetricAlgebra/`, `Modules/Differentials/`.
 
@@ -1122,14 +1192,15 @@ of FOP schemes defined in §§3.5–3.6, with the following hypotheses:
   this lifting property without a separately imposed quasi-separatedness assumption.
 
 The citations specify the comparison statements and hypotheses. Prove the native criteria
-using affine charts, prime spectra, localization, valuation rings and sheaf gluing; do not
-use LRS valuative criteria as proof inputs. The locally Noetherian DVR criteria in §6.2
+using affine charts, prime spectra, localization, valuation rings and sheaf gluing as the
+native proof inputs. The locally Noetherian DVR criteria in §6.2
 have their own stated hypotheses.
 *Needs:* §§0.1, 3.2, 3.3, 3.5–3.6; Mathlib valuation rings, fraction fields, prime spectra and
 commutative algebra.
 
 **LRS comparison.** For `α = pointsFunctor.map f`, identify these predicates with Mathlib's
-`ValuativeCriterion.Existence`, `ValuativeCriterion.Uniqueness` and `ValuativeCriterion`, and
+`ValuativeCriterion.Existence`, `ValuativeCriterion.Uniqueness` and `ValuativeCriterion`
+(`valuativeExistence_iff_points` for existence), and
 compare the native criteria with Mathlib's universal-closedness, separatedness and properness
 criteria (Stacks 01KF, 01KZ, 01L0, 0BX5).
 *Comparison needs:* §4.1; Mathlib LRS `ValuativeCriterion.lean` and Tau Ceti
@@ -1164,6 +1235,9 @@ locally Noetherian functor; the proper statement combines the two.
 results for ring maps, `ValuationRing`, `IsDiscreteValuationRing` and Noetherian local rings.
 The native affine-space criterion and Chevalley theorem are targets here; the proofs follow
 the cited arguments on affine charts without using LRS-scheme theorems.
+State the LRS versions separately as `lrs_universallyClosed_iff_isClosedMap_affineSpace`
+and `lrs_universallyClosed_iff_dvr`; the names without `lrs_` above denote the native FOP
+criteria. These LRS targets are compared with the native statements under §4.4.
 *Comparison needs:* §§4.1, 4.4; Mathlib `universallyClosed_eq_universallySpecializing` and
 `Scheme.Hom.isLocallyConstructible_image` for comparisons with the LRS statements.
 
@@ -1177,7 +1251,7 @@ the cited arguments on affine charts without using LRS-scheme theorems.
 Each section defines the functor on `(CommAlgCat R)ᵒᵖ`, proves it is a Zariski sheaf, exhibits
 an open cover by affine algebra functors (so §3.3 applies), independently of §4.4.
 Then compare with the corresponding LRS-scheme in Mathlib or Tau Ceti. Native examples and
-computations must not be deduced from an existing LRS representability theorem.
+computations use the algebraic chart constructions and sheaf gluing as their proof inputs.
 
 ### 7.1 Affine space **[easy]**
 
@@ -1185,6 +1259,8 @@ computations must not be deduced from an existing LRS representability theorem.
 pointsFunctor (𝔸(n; Spec R)) ≅ affineSpaceFunctor n` from Mathlib's `AffineSpace.homOverEquiv`.
 The coordinate hyperplanes and their complements are the closed and open subfunctors
 `V(Tᵢ)`, `D(Tᵢ)`.
+The LRS affine-space construction is
+[Stacks §27.5, 01LZ](https://stacks.math.columbia.edu/tag/01LZ).
 *Needs:* §§0.1, 3.1, 3.3; polynomial rings and their universal property.
 *Comparison needs:* §4.1; Mathlib `AffineSpace.homOverEquiv`.
 
@@ -1280,6 +1356,8 @@ algebra, independently of LRS-schemes. Representability of the Weil restriction 
 general (quasi-projective or "every finite set of points in a fibre lies in an affine open",
 Bosch–Lütkebohmert–Raynaud 7.6/4) is AlgebraicModuliForArithmeticGeometry §3.4 and is not
 restated here.
+For the restriction-of-scalars functor and base change, see
+[Stacks §97.11, 05Y8](https://stacks.math.columbia.edu/tag/05Y8).
 *Needs:* §§0.1, 3.2; tensor products, finite projective algebras, prime spectra, and Tau Ceti's
 algebraic `TauCeti.Algebra.WeilRestriction` and its `homEquiv`.
 *Comparison needs:* §4.1; `Scheme.IdealSheafData.weilRestriction` and `weilRestriction_le_ker_iff`.
@@ -1303,8 +1381,8 @@ together with comparison theorems to LRS-scheme theory:
 - the algebraically generated Zariski, fppf and fpqc topologies on `(CommAlgCat R)ᵒᵖ`, their
   covering families, subcanonicity and sheaf criteria, without LRS-scheme input (Layer 0);
 - the fibred-category and pseudofunctor comparisons, groupoid and discrete special cases,
-  and the descent and stack interfaces over those affine sites (Layer 1), using Mathlib's
-  general categorical foundations;
+  the general ordinary-descent/coalgebra comparison under Beck–Chevalley, and the descent
+  and stack interfaces over those affine sites (Layer 1), using Mathlib's categorical foundations;
 - modules over a functor (compatible families of `A`-modules indexed by points), their
   fpqc invariance in presheaf form, finite generation and finite presentation for modules and algebras with base change and descent,
   and the equivalence between quasi-coherent algebras over a functor and affine morphisms to it
@@ -1318,12 +1396,9 @@ together with comparison theorems to LRS-scheme theory:
   categories, the immersion dictionary, the relative and absolute equivalences between FOP
   schemes and LRS-schemes, and comparisons for quasi-coherent sheaves, module and algebra
   finiteness, relative spectra and geometric morphism properties (Layer 4);
-- the tangent space `T_x F` of a functor via `A[ε]`, the tangent-bundle functor and its
-  representing LRS-scheme, and the points form of formal smoothness, unramifiedness and
-  étaleness (Layer 5);
-- formal smoothness, formal étaleness and formal unramifiedness, and the intrinsic smooth,
-  étale and unramified morphisms obtained with the respective local finiteness conditions,
-  with affine-chart criteria and LRS comparisons (Layer 5);
+- tangent spaces via `A[ε]`, the tangent FOP scheme, formal smoothness, formal étaleness
+  and formal unramifiedness, and smooth, étale and unramified morphisms with the respective
+  local finiteness conditions, affine-chart criteria and LRS comparisons (Layer 5);
 - the points form of Mathlib's valuative criteria, and the discrete-valuation-ring
   refinement for morphisms of finite type over a locally Noetherian base (Layer 6);
 - affine space, projective space and Grassmannians as functors on `(CommAlgCat R)ᵒᵖ`, with
@@ -1412,8 +1487,8 @@ owned by SemiringSchemes §4.1; this roadmap states the commutative-ring case on
 - `CategoryTheory/Sites/Descent/DescentDataAsCoalgebra.lean` supplies
   `DescentDataAsCoalgebra.coalgebraEquivalence` for singleton coalgebra-style descent data;
   `DescentDataPrime.lean` supplies the ordinary chosen-pullback presentation. The required
-  module-specific equivalence between coalgebras and ordinary descent data, compatible
-  with the comparison functors, is an explicit §2.3 target, not an assumed supplier.
+  equivalence between coalgebras and ordinary descent data, compatible with the comparison
+  functors, is the general §1.4 target, instantiated for modules in §2.3.
 - `Module.Finite`, `Module.FinitePresentation`, `Algebra.FiniteType` and
   `Algebra.FinitePresentation`, with algebraic base-change, locality and descent results:
   §§2.4, 2.7. The finite-presentation definition uses the existing Mathlib module and algebra
@@ -1428,7 +1503,7 @@ owned by SemiringSchemes §4.1; this roadmap states the commutative-ring case on
 **LRS comparisons.**
 
 - `algSpec`, `Scheme.Spec`, `Scheme.zariskiTopology`, `Scheme.fppfTopology`,
-  `Scheme.fpqcTopology`, `Scheme.affineOpens` and `algSpecHomEquivAlgHom`: §§4.1–4.2.
+  `Scheme.fpqcTopology` and `Scheme.affineOpens`: §§4.1–4.2.
   Equality with the native algebraic topologies is a comparison theorem.
 - `IsOpenImmersion`, `IsClosedImmersion`, `Scheme.IdealSheafData` and
   `Scheme.LocalRepresentability.isRepresentable`: §§4.3–4.4.
@@ -1448,7 +1523,8 @@ owned by SemiringSchemes §4.1; this roadmap states the commutative-ring case on
 
 **LRS comparisons.**
 
-- The existing affine `fppfTopology`, `pointsSheaf` and `pointsSheaf_obj`: §§4.1–4.2.
+- The existing affine `fppfTopology`, `pointsSheaf`, `pointsSheaf_obj` and
+  `algSpecHomEquivAlgHom` (`AlgebraicGeometry/Scheme/SpecOver.lean`): §§4.1–4.2.
 - Quasi-coherent sheaves, `LineBundleClass`, relative spectra and symmetric algebras,
   affine descent and sheaves of differentials: §4.7 and the Layer 5 comparisons.
 - Grassmannian LRS-schemes, `schemeHomEquiv` and `Module.Grassmannian.isProper_toSpec`:
@@ -1530,3 +1606,11 @@ All the following are LRS comparison suppliers.
   [089T](https://stacks.math.columbia.edu/tag/089T) (Grassmannian representability), and
   [01NE](https://stacks.math.columbia.edu/tag/01NE), [01NG](https://stacks.math.columbia.edu/tag/01NG)
   (projective-space points and affine charts).
+
+- The Stacks Project, [00NX](https://stacks.math.columbia.edu/tag/00NX) (finite projective
+  modules), [01LQ](https://stacks.math.columbia.edu/tag/01LQ) (relative spectrum as a functor),
+  [01JA](https://stacks.math.columbia.edu/tag/01JA) (the LRS gluing comparison),
+  [01LA](https://stacks.math.columbia.edu/tag/01LA) (quasi-coherent module operations),
+  [01M1](https://stacks.math.columbia.edu/tag/01M1) (symmetric-algebra spectra),
+  [01LZ](https://stacks.math.columbia.edu/tag/01LZ) (affine space), and
+  [05Y8](https://stacks.math.columbia.edu/tag/05Y8) (restriction of scalars).
