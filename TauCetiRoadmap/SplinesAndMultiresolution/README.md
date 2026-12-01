@@ -135,13 +135,17 @@ targets of the same standing, stated in prose.
   the continuity below, as limits of distinct nodes.
 - **Continuity in the nodes** (`continuousOn_dividedDifference`). If `f` is `C^n` on an open set
   `U`, the map `x ↦ [x₀, …, xₙ] f` is continuous on the nondecreasing tuples with entries in `U`
-  [DL, Ch. 4, (f), p. 120]. Route: on nondecreasing tuples the definition equals the
-  Hermite–Genocchi integral `∫_{Δₙ} f⁽ⁿ⁾(∑ sᵢ xᵢ) ds` over the standard simplex (induction on `n`
-  with the recurrence; the derivative branch is the case of equal nodes), which is continuous in
-  the nodes and also gives the mean value theorem directly. The derivative branch of §1.1 is the
-  limit of the distinct-node values by this theorem, and Leibniz's rule and the Peano form of
-  §2.3 pass from distinct to repeated nodes through it. Off the nondecreasing tuples it fails
-  (Checks).
+  [DL, Ch. 4, (f), p. 120]. Route: induction on `n`. At a tuple with `x₀ < xₙ` the denominator
+  of the recurrence does not vanish nearby, and its two terms are continuous by induction; this
+  covers `x₀` and `xₙ` in different components of `U`. A constant tuple `(c, …, c)` has a
+  neighbourhood of tuples with entries in an open interval `J ⊆ U` around `c`; on nondecreasing
+  tuples with `[x₀, xₙ] ⊆ U` the definition equals the Hermite–Genocchi integral
+  `∫_{Δₙ} f⁽ⁿ⁾(∑ sᵢ xᵢ) ds` over the standard simplex (induction on `n` with the recurrence; the
+  derivative branch is the case of equal nodes), which is continuous in the nodes and also gives
+  the mean value theorem directly. Without `[x₀, xₙ] ⊆ U` the integral formula fails (Checks).
+  The derivative branch of §1.1 is the limit of the distinct-node values by this theorem, and
+  Leibniz's rule and the Peano form of §2.3 pass from distinct to repeated nodes through it. Off
+  the nondecreasing tuples it fails (Checks).
 - **Leibniz's rule** (`dividedDifference_mul`).
   `[x₀, …, xₙ](fg) = ∑_k [x₀, …, x_k] f · [x_k, …, xₙ] g` for `f, g` of class `C^n` near the
   nodes [DL, Ch. 4, (j), (7.10), p. 121]; [SB, (2.4.5.1), p. 117].
@@ -162,6 +166,10 @@ targets of the same standing, stated in prose.
   `([1, ε] f − [0, 1] f)/ε = 1 + ε → 1`, the sum of the nodes.
 - Nodes `(0, ε, 1)`, `f(y) = y³`: the value `1 + ε` tends to `1`, the value at `(0, 0, 1)`
   (§1.1), as continuity requires.
+- Negative control (route): `U = (−1, 1) ∪ (2, 4)`, `f` the indicator of `[3/2, ∞)`, smooth on
+  `U`, and the nodes `(0, 3)`: the divided difference is `1/3`, while Mathlib's derivative of `f`
+  is `0` everywhere (junk `0` at `3/2`), so the Hermite–Genocchi integral is `0`; continuity at
+  `(0, 3)` comes from the recurrence, since `[0, 3] ⊄ U`.
 
 ## Layer 2: B-splines
 
