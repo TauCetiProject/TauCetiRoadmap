@@ -23,7 +23,9 @@ The nearest roadmaps are [PDE](../PDE/README.md), whose trace on Lipschitz domai
 fundamental solution (§3.4) are the starting point; the family roadmap on second-kind integral
 equations, whose Fredholm theorems in dual systems are applied to the boundary operators; and the
 family roadmap on Galerkin methods and Lagrange finite elements, whose Céa lemma gives the
-single-layer Galerkin bound. The roadmap is a multi-source synthesis of Sauter–Schwab, Kress and
+single-layer Galerkin bound; and [GeometricMeasureTheory](../GeometricMeasureTheory/README.md),
+whose outer normal and divergence theorem on Lipschitz domains give Green's formula for the
+conormal derivative. The roadmap is a multi-source synthesis of Sauter–Schwab, Kress and
 Ern–Guermond (see [References](#references)). Headlines that restate a source
 result cite a theorem, definition, section or equation number with its printed page; corollaries
 and adaptations carry a proof route.
@@ -42,7 +44,10 @@ Layer 1 is analysis on the boundary of a bounded Lipschitz domain. It takes the 
 kernel from Tau Ceti and identifies the trace space with the Slobodeckij space of order one half.
 The trace space is realised as the orthogonal complement of the kernel of the trace in the first
 Sobolev space, so it is a Hilbert space with the quotient norm and needs no fractional Sobolev
-theory to be defined. Its dual is the space of order minus one half.
+theory to be defined. Its dual is the space of order minus one half. The outer normal of the
+boundary is defined pointwise and compared with the measure-theoretic normal of
+GeometricMeasureTheory, whose divergence theorem gives Green's formula for the conormal
+derivative.
 
 Layers 2 and 3 are classical potential theory on twice continuously differentiable boundaries in
 the plane and in space, with continuous densities. Layer 2 proves the jump relations; Layer 3
@@ -76,9 +81,12 @@ do not use Layer 1, and Layers 4–5 use Layers 1 and 2.
   the dual space. `boundarySobolev` is the set of square-integrable classes of finite energy.
 - **Normals.** `IsOuterUnitNormalAt` describes an outer unit normal at a boundary point by its
   length, its direction (points inside on one side, outside the closure on the other) and its
-  orthogonality to the boundary. `outerNormal` chooses one, and is zero where none exists; on
+  orthogonality to the boundary. `outerUnitNormal` chooses one, and is zero where none exists; on
   twice continuously differentiable boundaries it exists everywhere, and on Lipschitz boundaries
-  almost everywhere.
+  almost everywhere. It is a pointwise object, needed because Layer 2 uses the normal at every
+  boundary point. The measure-theoretic outer normal `TauCeti.outerNormal` of
+  GeometricMeasureTheory (§6.2), defined through the perimeter measure, is a different
+  declaration; the two agree almost everywhere on a Lipschitz boundary (1.4).
 - **Normalisation of the operators.** The fundamental solution is −(2π)⁻¹ log |z| in the plane and
   (4π |z|)⁻¹ in space (`laplaceKernel`), and the double-layer kernel is the derivative of the
   fundamental solution in the normal direction at the source point (`doubleLayerKernel`). The
@@ -118,6 +126,13 @@ Definition 3.9), defines the same space through charts. The dual of order −s i
 - Negative control: the indicator of a half circle has infinite energy at s = 1/2 (the quadrature
   grows by log 2 per doubling: 26.59, 29.36, 32.13, 34.91) and finite energy at s = 1/4 (15.76,
   15.96, 16.09, 16.19), so a jump is in the spaces of order below one half only.
+- Comparison with the library's circle energy: `TauCeti.CircleSobolev.slobodeckijEnergy` on the
+  circle of length 2π uses the arc distance, Lebesgue measure in one variable and the normalized
+  measure in the other. For cos(mθ) at s = 1/2 it is ∫ (1 − cos mh)/h² dh over (−π, π), which is
+  2.4306, 5.6726, 8.7753 for m = 1, 2, 3, against 2π²|m| here, so the two energies are not
+  proportional. They are equivalent: chord ≤ arc ≤ (π/2)·chord puts the energy here between 2π
+  and π³/2 times the library's at s = 1/2. A statement on the circle says which of the two it
+  means.
 
 ### 1.2 The trace space and its dual
 
@@ -170,19 +185,39 @@ Definition 3.9), defines the same space through charts. The dual of order −s i
 
 - **The normal almost everywhere** (`ae_isOuterUnitNormalAt`): on a bounded Lipschitz domain an
   outer unit normal exists at almost every boundary point. Sauter–Schwab, Theorem 2.7.1, p. 67.
-  Proof route: Rademacher's theorem for the chart functions and the Lipschitz-graph surface
-  measure of PDE §1.6.
+  Proof route: at a boundary point (γ(y), y) of a chart of PDE §1.6 in which the domain lies above
+  the graph of the Lipschitz function γ and γ is differentiable at y, the vector
+  (−1, ∇γ(y))/√(1 + |∇γ(y)|²), transported by the chart's isometry, is an outer unit normal, and
+  the only one: near the point the boundary is a graph with a tangent hyperplane there, so the
+  orthogonality condition fixes the line and the direction condition the sign. By Rademacher's
+  theorem and the Lipschitz-graph surface measure of PDE §1.6 these points have full measure.
+- **Agreement with the measure-theoretic normal** (`ae_outerUnitNormal_eq_outerNormal`): on a
+  bounded Lipschitz domain, `outerUnitNormal` equals Tau Ceti's `TauCeti.outerNormal` of the
+  domain (in the whole space, for Lebesgue measure) at almost every boundary point. Proof route:
+  GeometricMeasureTheory §6.2 gives the same chart formula for the measure-theoretic normal at
+  almost every boundary point; compare with the route above. With it, the divergence theorem of
+  §6.2 holds with `outerUnitNormal` and the surface measure of this roadmap.
 
-- **Definition** (`conormalDerivative`): for u in the first Sobolev space, the functional
-  v ↦ ∫_Ω ∇u · ∇(lifting of v). For weakly harmonic u it is the functional ∫ ∇u · ∇w for any w with
-  trace v, since two such w differ by an element of the zero-trace space.
+- **Definition** (`conormalDerivative`): for u in the first Sobolev space, the functional that
+  sends v to the integral over Ω of ∇u · ∇(lifting of v). For weakly harmonic u it is the
+  functional ∫ ∇u · ∇w for any w with trace v, since two such w differ by an element of the
+  zero-trace space.
 - **Green's formula** (`conormalDerivative_eq_integral`): if U is twice continuously
   differentiable, harmonic on Ω, and u is its restriction, then the conormal derivative is
-  v ↦ ∫ ⟨∇U, ν⟩ · traceL v dσ. Sauter–Schwab, Definition 2.7.6 and Theorem 2.7.7, p. 69.
+  v ↦ ∫ ⟨∇U, ν⟩ · traceL v dσ. Sauter–Schwab, Definition 2.7.6 and Theorem 2.7.7, p. 69. Proof
+  route: for w smooth with compact support, the divergence theorem of GeometricMeasureTheory §6.2
+  applied to the field χ w ∇U, with χ a cut-off equal to 1 near the closed domain, together with
+  ΔU = 0 on Ω, gives ∫ ∇U · ∇w = ∫ ⟨∇U, ν⟩ w dσ with the measure-theoretic normal, which the
+  agreement above replaces by `outerUnitNormal`; the restrictions of such w are dense in the first
+  Sobolev space of Ω (extension of PDE §1.6, density of PDE §1.2), and both sides are continuous
+  in w, the right side through the trace.
+
+*Needs:* 1.2; PDE §§1.2, 1.6; GeometricMeasureTheory §6.2.
 
 **Checks.**
 
-- The unit cube: the normal exists except on the edges, a set of surface measure zero.
+- The unit cube: the normal exists except on the edges, a set of surface measure zero, and on
+  the faces it is ±eᵢ, the measure-theoretic normal of the cube in GeometricMeasureTheory §6.2.
 
 - On the unit disk, U = x₁ has normal derivative cos θ on the circle, and the formula gives
   ∫ ∇U · ∇w = ∫ cos θ · w dθ for every w: for w = U both sides equal π.
@@ -200,11 +235,12 @@ Definition 3.9), defines the same space through charts. The dual of order −s i
   domain with every positive constant, by Tau Ceti's
   `TauCeti.isLipschitzDomainWith_of_contDiffAt_fderiv_eq_zero`. A proved Check in `Suggested.lean`,
   not a target.
-- **The normal** (`IsC2Domain.isOuterUnitNormalAt`): at every boundary point `outerNormal` is an
+- **The normal** (`IsC2Domain.isOuterUnitNormalAt`): at every boundary point `outerUnitNormal` is an
   outer unit normal, it is the only one, and it is continuous on the boundary. Proof route: in the
   chart the normal is (−1, ∇φ)/√(1 + |∇φ|²) transported by the rigid motion; uniqueness from the
-  orthogonality condition and the direction condition.
-- **Kress's normal estimates** (`exists_abs_inner_outerNormal_le`): on a bounded boundary,
+  orthogonality condition and the direction condition. It is the continuous classical normal of a
+  C¹ domain in GeometricMeasureTheory §6.2.
+- **Kress's normal estimates** (`exists_abs_inner_outerUnitNormal_le`): on a bounded boundary,
   |⟨ν(x), x − y⟩| ≤ L |x − y|² and |ν(x) − ν(y)| ≤ L |x − y|. Kress, Lemma 6.16, p. 88, which
   proves the plane and refers to the literature for space; the same chart argument applies.
 
@@ -214,7 +250,7 @@ Definition 3.9), defines the same space through charts. The dual of order −s i
   first estimate and L = 1 for the second.
 - Negative control: the square is Lipschitz but not twice continuously differentiable at a
   corner; there the orthogonality condition fails for every unit vector, so the square has no
-  normal at its corners and `outerNormal` is zero there.
+  normal at its corners and `outerUnitNormal` is zero there.
 
 ### 2.2 The fundamental solution and the potentials
 
@@ -245,7 +281,8 @@ Definition 3.9), defines the same space through charts. The dual of order −s i
   dimension of the boundary and 0 < α ≤ d, defines a compact integral operator on the continuous
   functions of the boundary. Kress, (2.9) and Theorem 2.30, p. 31. Proof route: as for the
   Lebesgue case of SecondKindIntegralEquations (§1.3), with the cut-off kernels and the surface
-  estimate ∫_{|y − x| < r} |x − y|^(α − d) dσ(y) ≤ C r^α from the charts.
+  estimate from the charts: the integral of |x − y|^(α − d) over the boundary points y within
+  distance r of x is at most C r^α.
 
 **Checks.**
 
@@ -264,8 +301,8 @@ Definition 3.9), defines the same space through charts. The dual of order −s i
 - **No jump of the normal derivative of the double layer**
   (`tendsto_normalDerivative_doubleLayerPotential_sub`). Kress, Theorem 6.20, p. 91.
 - **Gauss's integral** (`integral_doubleLayerKernel`): the integral of the double-layer kernel is
-  −1 inside, −1/2 on the boundary and 0 outside the closure. Kress, Example 6.17, p. 88, with his
-  factor 2.
+  −1 inside, −1/2 on the boundary and 0 outside the closure. Kress, Example 6.17, (6.27), p. 88,
+  which gives −2, −1, 0 for twice the integral, the normalisation of his K.
 - **K and K′ are compact and adjoint** (`exists_boundaryOperators`): both are compact integral
   operators on the continuous functions of the boundary, adjoint for ⟨φ, ψ⟩ = ∫ φ ψ dσ. Kress,
   (6.35)–(6.36), p. 91, with Lemma 6.16 for the weak singularity and Theorem 2.30.
@@ -292,24 +329,39 @@ The boundary is connected throughout this layer, as in Kress, §6.2, p. 83.
 
 ### 3.1 Uniqueness
 
-- **Interior Dirichlet problem**: a harmonic function on a bounded open set, continuous on its
-  closure and zero on the boundary, is zero. Kress, Theorem 6.12, p. 85, and the remark on p. 86
-  that no regularity of the boundary is needed; this is the weak maximum principle of PDE §3.2.
+- **Interior Dirichlet problem**, consumed from Tau Ceti:
+  `TauCeti.eqOn_of_harmonicOnNhd_of_eqOn_frontier` says that two functions harmonic on the
+  interior of a compact set, continuous on it and equal on its frontier are equal on it, in every
+  dimension (the weak maximum principle of PDE §3.2; Kress, Theorem 6.12, p. 85, and the remark on
+  p. 86 that no regularity of the boundary is needed). For a twice continuously differentiable
+  domain it applies to the closure, whose interior is the domain and whose frontier is the
+  boundary.
+- **Exterior Dirichlet problem**: a function harmonic outside the closed domain, continuous up to
+  the boundary and zero on it, that tends to 0 at infinity in space or is bounded in the plane, is
+  zero. Kress, Theorem 6.12, pp. 85–86. Proof route: the maximum principle on the region between
+  the boundary and large spheres; in the plane, Kress's argument with the mean value property.
 - **Interior Neumann problem**: a harmonic function on a bounded domain with a twice continuously
   differentiable boundary, continuous on the closure, whose normal derivative exists in the sense
   of uniform limits along the normal and vanishes, is constant. Kress, Theorem 6.13, p. 86.
+- **Exterior Neumann problem**: a function harmonic outside the closed domain, continuous up to
+  the boundary, whose normal derivative vanishes in the same sense and which tends to 0 at
+  infinity, is zero. Kress, Theorem 6.13, p. 86.
 
 ### 3.2 The spectrum of the boundary operators at ±1/2
 
 - **Bijectivity** (`bijective_half_sub_boundaryOperators`): `halfIdentity` minus K and minus K′
   are bijective on the continuous functions of the boundary. Kress, Theorem 6.21, p. 92. Proof
-  route: injectivity of the first from the uniqueness of 3.1 applied to the double layer inside and
-  the no-jump relation outside; bijectivity of both by the Fredholm alternative in the dual system
-  of SecondKindIntegralEquations (§2.1) with the adjointness of 2.4.
+  route: for φ with (1/2 − K) φ = 0 the double layer vanishes in the domain by the interior
+  Dirichlet uniqueness of 3.1, its outer normal derivative vanishes by the no-jump relation of
+  2.4, so it vanishes outside by the exterior Neumann uniqueness, and φ, its jump, is zero;
+  bijectivity of both by the Fredholm alternative in the dual system of
+  SecondKindIntegralEquations (§2.1) with the adjointness of 2.4.
 - **The nullspaces at −1/2** (`ker_half_add_boundaryOperators`): the nullspace of one half plus K
   is spanned by the constant 1, that of one half plus K′ by the natural charge ψ₀, whose integral
   is 1 and whose single-layer potential is constant on the closed domain. Kress, Theorem 6.21,
-  p. 92, (6.37).
+  p. 92, (6.37). Proof route: for φ with (1/2 + K) φ = 0 the double layer vanishes outside by the
+  exterior Dirichlet uniqueness, so it is constant in the domain by the no-jump relation and the
+  interior Neumann uniqueness, and φ is constant; Gauss's integral of 2.4 puts 1 in the nullspace.
 
 *Needs:* 2.4, 3.1.
 
@@ -321,22 +373,37 @@ The boundary is connected throughout this layer, as in Kress, §6.2, p. 83.
   K is 1/3; the two smallest of one half plus K are 3·10⁻¹⁷ and 1/3; ψ₀ ranges over
   [0.0796, 0.1592] with integral 1, and its single layer is −0.0645318 at (0, 0), (1, 0.3) and
   (−0.5, −0.4).
-- Negative control: the shell between two concentric spheres has a disconnected boundary; the
-  indicator of the inner sphere is in the nullspace of one half plus K (its double layer is −1
-  inside the inner ball and 0 elsewhere), so the nullspace is two-dimensional and the
-  connectedness hypothesis cannot be dropped.
+- Negative control for the bijectivity: the shell between two concentric spheres has a
+  disconnected boundary. On the inner sphere its outer normal points to the centre, so the double
+  layer of the indicator φ of the inner sphere is +1 in the hole and 0 in the shell and outside;
+  the jump relation from the shell gives K φ = 1/2 on the inner sphere and K φ = 0 on the outer
+  one, so (1/2 − K) φ = 0 and one half minus K is not injective. The nullspace of one half plus K
+  stays spanned by 1 there. Annulus 1 < r < 2 in the plane (Nyström, 200 nodes per circle): the
+  smallest singular values of one half minus K are 1·10⁻¹⁶ and 1/4, those of one half plus K
+  9·10⁻¹⁷ and 1/4.
+- Negative control for the nullspace: for two disjoint balls the double layer of the indicator ψ
+  of the first sphere is −1 in the first ball and 0 elsewhere, so K ψ = −ψ/2 and the nullspace of
+  one half plus K is two-dimensional. Two unit disks with centres 3 apart (same Nyström): the two
+  smallest singular values of one half plus K are 5·10⁻¹⁷ and 7·10⁻¹⁷, the third 0.425. The
+  connectedness hypothesis cannot be dropped from either statement.
 
 ### 3.3 The Dirichlet and Neumann problems
 
 - **Interior Dirichlet problem** (`exists_unique_interior_dirichlet`): for continuous boundary data
   f there is a function harmonic on the domain and continuous on its closure with boundary values
   f, unique on the closure, and it is the double layer of the solution of (1/2 − K) φ = −f. Kress,
-  Theorems 6.22 and 6.23, p. 93.
+  Theorems 6.22 and 6.23, p. 93. Existence and uniqueness are in Tau Ceti: uniqueness is 3.1, and
+  existence is Perron's solution under the exterior sphere condition,
+  `TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_of_exterior_sphere` (PDE §3.4),
+  transported by a linear isometry onto the ambient space, since a bounded twice continuously
+  differentiable domain has an exterior ball at each boundary point (from the chart). The content
+  of this headline is the solvability of the integral equation by 3.2 and the representation of
+  the solution by the double layer, through the jump relation of 2.4.
 - **Interior Neumann problem** (`exists_half_add_adjoint_eq_iff`): (1/2 + K′) ψ = g is solvable
   exactly when ∫ g dσ = 0, and the single layer of a solution has interior normal derivative g.
   Kress, Theorems 6.26 and 6.27, p. 94.
 
-*Needs:* 3.2; SecondKindIntegralEquations §2.1, for the solvability condition.
+*Needs:* 3.2; PDE §3.4; SecondKindIntegralEquations §2.1, for the solvability condition.
 
 **Checks.**
 
@@ -483,6 +550,7 @@ targets of the layers above.
 Owned here:
 - the boundary Sobolev spaces of order one half and their dual, as the trace space and through
   the Slobodeckij energy, the Gelfand triple and the weak conormal derivative;
+- the pointwise outer unit normal and its agreement with the measure-theoretic normal;
 - the fundamental solution of the Laplace operator in the plane and in space as a function on
   Tau Ceti's ambient space, the layer potentials and the boundary operators, weakly singular
   integral operators on surfaces, and the jump relations;
@@ -496,8 +564,13 @@ Owned here:
 Not owned:
 - the trace on Lipschitz domains, its kernel and the Lipschitz-graph surface measure (PDE §1.6,
   realised in Tau Ceti);
-- the fundamental solution on Euclidean space and on the plane as functions, and the weak maximum
-  principle (PDE §§3.2, 3.4, realised in Tau Ceti);
+- the fundamental solution on Euclidean space and on the plane as functions, the weak maximum
+  principle with the uniqueness of the Dirichlet problem, and Perron's solution of the Dirichlet
+  problem under the exterior sphere condition (PDE §§3.2, 3.4, realised in Tau Ceti);
+- the measure-theoretic outer normal of a Lipschitz domain, its chart formula and the divergence
+  theorem on Lipschitz domains
+  ([GeometricMeasureTheory](../GeometricMeasureTheory/README.md) §6.2, the normal realised in Tau
+  Ceti);
 - Sobolev–Slobodeckij spaces on the whole space
   ([ClassicalApproximationSpaces](../ClassicalApproximationSpaces/README.md), CA-D07); the
   energies here live on the boundary;
@@ -531,15 +604,32 @@ and abstract Galerkin bounds are consumed.
   `TauCeti.isLipschitzDomainWith_of_contDiffAt_fderiv_eq_zero`.
 - **Fundamental solutions** (`TauCeti/Analysis/PDE/FundamentalSolution/`):
   `TauCeti.newtonianKernel_three`, `TauCeti.planarNewtonianKernel`.
+- **The Dirichlet problem** (`TauCeti/Analysis/InnerProductSpace/Laplacian/Comparison.lean`,
+  `TauCeti/Analysis/PDE/Perron/Barrier.lean`): `TauCeti.eqOn_of_harmonicOnNhd_of_eqOn_frontier`
+  (3.1), `TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_of_exterior_sphere`
+  (3.3).
+- **The measure-theoretic normal**
+  (`TauCeti/Analysis/BoundedVariation/ReducedBoundary.lean`): `TauCeti.outerNormal` (1.4).
+- **The circle energy** (`TauCeti/Analysis/Sobolev/Circle/Slobodeckij.lean`):
+  `TauCeti.CircleSobolev.slobodeckijEnergy`, compared in a Check of 1.1.
 - **Fredholm theory** (`TauCeti/Analysis/Fredholm/CompactPerturbation.lean`):
   `TauCeti.isFredholm_one_sub`, `ContinuousLinearMap.index_one_sub_eq_zero` (5.3).
 
 ### From [PDE](../PDE/README.md)
 
-- §1.6: the trace on bounded Lipschitz domains, its kernel and the graph surface measure (Layers
-  1 and 4).
+- §1.6: the trace on bounded Lipschitz domains, its kernel, the extension operator and the graph
+  surface measure (Layers 1 and 4).
+- §1.2: the density of smooth functions in the first Sobolev space (1.4).
 - §3.2: the weak maximum principle (3.1).
-- §3.4: the fundamental solution and its distributional Laplacian (2.2, 4.1).
+- §3.4: the fundamental solution and its distributional Laplacian (2.2, 4.1), and Perron's
+  solution of the Dirichlet problem under the exterior sphere condition (3.3).
+
+### From [GeometricMeasureTheory](../GeometricMeasureTheory/README.md)
+
+- §6.2: on a bounded Lipschitz domain almost every boundary point is in the reduced boundary, the
+  outer normal in a chart is (−1, ∇γ)/√(1 + |∇γ|²) almost everywhere, and the divergence theorem
+  holds for compactly supported continuously differentiable fields against the surface measure;
+  on a C¹ domain the normal is the continuous classical normal (1.4, 2.1).
 
 ### From SecondKindIntegralEquations
 
@@ -561,8 +651,9 @@ and abstract Galerkin bounds are consumed.
 - The endpoint orders s = ±1/2, which need regularity of the domain beyond Lipschitz
   (Sauter–Schwab, Remark 3.1.18, p. 113), and the spaces on open surfaces with their extension by
   zero.
-- Exterior problems: the Dirichlet problem with the modified double layer (Kress, Theorems
-  6.24–6.25, pp. 93–94) and the Neumann problem by the single layer (Theorems 6.28–6.29, p. 95).
+- Existence for the exterior problems, whose uniqueness is in 3.1: the Dirichlet problem with the
+  modified double layer (Kress, Theorems 6.24–6.25, pp. 93–94) and the Neumann problem by the
+  single layer (Theorems 6.28–6.29, p. 95).
 - The single-layer form in the plane, which is coercive only after a scaling of the domain or on
   densities of mean zero.
 - Boundary element spaces on surface meshes, their approximation and inverse estimates, the
@@ -577,8 +668,12 @@ trial spaces, the Galerkin equations are eventually uniquely solvable with a uni
 quasi-optimal bound (without the bijectivity and inf-sup conclusions). It states with `sorry` a
 trace bound and an ellipticity bound for the single layer in space, the normal-derivative jump on
 a circle (NASC/BoundaryElements.lean), and the range of the trace (NASC/FiniteElements.lean).
-Tau Ceti (commit 2fd255d) proves the trace on bounded Lipschitz domains with its kernel, and the
-Newtonian kernels with their harmonicity off the singularity. Mathlib (commit 1b1ccf4) has
+Tau Ceti (commit 2fd255d) proves the trace on bounded Lipschitz domains with its kernel, the
+Newtonian kernels with their harmonicity off the singularity, the uniqueness of the Dirichlet
+problem on compact sets and its solvability by Perron's method under the exterior sphere
+condition (so the existence and uniqueness conclusions of 3.3), the measure-theoretic outer normal
+with the Gauss–Green formula against the perimeter measure, and the Slobodeckij energy on the
+circle. Mathlib (commit 1b1ccf4) has
 harmonic functions, and no fractional Sobolev spaces on surfaces or layer potentials.
 
 ## References

@@ -6,6 +6,10 @@ public import TauCeti.Analysis.Sobolev.LipschitzDomain.ContDiff
 public import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Basic
 public import TauCeti.Analysis.PDE.FundamentalSolution.Planar.Basic
 public import TauCeti.Analysis.Fredholm.CompactPerturbation
+public import TauCeti.Analysis.BoundedVariation.ReducedBoundary
+public import TauCeti.Analysis.InnerProductSpace.Laplacian.Comparison
+public import TauCeti.Analysis.PDE.Perron.Barrier
+public import TauCeti.Analysis.Sobolev.Circle.Slobodeckij
 
 /-!
 # Boundary integral equations and boundary elements: suggested target signatures
@@ -23,9 +27,12 @@ and boundary trace live; `ℝ³` is the case `finrank ℝ E = 2`. The surface me
 `frontier Ω`, and `surfaceMeasure Ω` is the same measure on the subtype `frontier Ω`, used for
 `C(frontier Ω, ℝ)`; Layers 2–3 take `CompactSpace (frontier Ω)` as an instance for that carrier,
 although it follows from boundedness. Fractional energies are `ℝ≥0∞`-valued. The outer normal
-`outerNormal Ω x` is the unique vector with `IsOuterUnitNormalAt Ω x`, and `0` where there is
-none. The boundary integral operators carry the item's normalisation: `doubleLayerPotential` on
-the boundary is the operator `K`, half of Kress's `K`, so the jump relations read `K φ ∓ φ / 2`.
+`outerUnitNormal Ω x` is the unique vector with `IsOuterUnitNormalAt Ω x`, and `0` where there is
+none; it is a pointwise object, distinct from Tau Ceti's measure-theoretic `TauCeti.outerNormal`
+(GeometricMeasureTheory §6.2), with which it agrees almost everywhere on a Lipschitz boundary
+(`ae_outerUnitNormal_eq_outerNormal`). The boundary integral operators carry the item's
+normalisation: `doubleLayerPotential` on the boundary is the operator `K`, half of Kress's `K`, so
+the jump relations read `K φ ∓ φ / 2`.
 
 `IsKernelOperator` is a verbatim copy of SecondKindIntegralEquations, §1.2.
 
@@ -90,7 +97,7 @@ def IsOuterUnitNormalAt (Ω : Set (Ambient E)) (x n : Ambient E) : Prop :=
 
 open Classical in
 /-- The outer unit normal, `0` where none exists. -/
-def outerNormal (Ω : Set (Ambient E)) (x : Ambient E) : Ambient E :=
+def outerUnitNormal (Ω : Set (Ambient E)) (x : Ambient E) : Ambient E :=
   if h : ∃ n, IsOuterUnitNormalAt Ω x n then h.choose else 0
 
 /-! ## Layer 1: the spaces `H^{±1/2}(Γ)` and the trace onto `H^{1/2}` -/
@@ -214,7 +221,16 @@ include hΩ hb in
 Sauter–Schwab Thm 2.7.1). -/
 theorem ae_isOuterUnitNormalAt :
     ∀ᵐ x ∂boundaryMeasure (Ω : Set (Ambient E)),
-      IsOuterUnitNormalAt (Ω : Set (Ambient E)) x (outerNormal Ω x) := by
+      IsOuterUnitNormalAt (Ω : Set (Ambient E)) x (outerUnitNormal Ω x) := by
+  sorry
+
+include hΩ hb in
+/-- **Agreement with the measure-theoretic normal** (README 1.4; GeometricMeasureTheory §6.2): on a
+bounded Lipschitz domain the pointwise outer unit normal equals Tau Ceti's measure-theoretic outer
+normal of the domain, taken in the whole space, at almost every boundary point. -/
+theorem ae_outerUnitNormal_eq_outerNormal :
+    ∀ᵐ x ∂boundaryMeasure (Ω : Set (Ambient E)),
+      outerUnitNormal Ω x = TauCeti.outerNormal volume ⊤ (Ω : Set (Ambient E)) x := by
   sorry
 
 /-- **Green's formula for the conormal derivative** (README 1.4; Sauter–Schwab Def 2.7.6 and
@@ -224,7 +240,7 @@ theorem conormalDerivative_eq_integral {U : Ambient E → ℝ} (hU : ContDiff �
     (hUh : InnerProductSpace.HarmonicOnNhd U Ω) (u : W1p volume Ω 2)
     (hu : (W1p.value u : Ambient E → ℝ) =ᵐ[volume.restrict (Ω : Set (Ambient E))] U)
     (v : HHalf hΩ hb) :
-    conormalDerivative hΩ hb u v = ∫ x, ⟪gradient U x, outerNormal Ω x⟫ *
+    conormalDerivative hΩ hb u v = ∫ x, ⟪gradient U x, outerUnitNormal Ω x⟫ *
       HHalf.traceL hΩ hb v x ∂boundaryMeasure (Ω : Set (Ambient E)) := by
   sorry
 
@@ -285,17 +301,17 @@ variable {Ω : Set (Ambient E)}
 /-- **The outer normal** of a `C²` domain (README 2.1; Kress §2.5): at every boundary point it is
 the unique outer unit normal, and it is continuous on the boundary. -/
 theorem IsC2Domain.isOuterUnitNormalAt (hΩ : IsC2Domain Ω) :
-    (∀ x ∈ frontier Ω, IsOuterUnitNormalAt Ω x (outerNormal Ω x) ∧
-      ∀ n, IsOuterUnitNormalAt Ω x n → n = outerNormal Ω x) ∧
-      ContinuousOn (outerNormal Ω) (frontier Ω) := by
+    (∀ x ∈ frontier Ω, IsOuterUnitNormalAt Ω x (outerUnitNormal Ω x) ∧
+      ∀ n, IsOuterUnitNormalAt Ω x n → n = outerUnitNormal Ω x) ∧
+      ContinuousOn (outerUnitNormal Ω) (frontier Ω) := by
   sorry
 
 /-- **Kress Lemma 6.16** (README 2.1): on a bounded `C²` boundary
 `|⟪ν x, x - y⟫| ≤ L ‖x - y‖²` and `‖ν x - ν y‖ ≤ L ‖x - y‖`. -/
-theorem exists_abs_inner_outerNormal_le (hΩ : IsC2Domain Ω) (hb : Bornology.IsBounded Ω) :
+theorem exists_abs_inner_outerUnitNormal_le (hΩ : IsC2Domain Ω) (hb : Bornology.IsBounded Ω) :
     ∃ L : ℝ, ∀ x ∈ frontier Ω, ∀ y ∈ frontier Ω,
-      |⟪outerNormal Ω x, x - y⟫| ≤ L * ‖x - y‖ ^ 2 ∧
-        ‖outerNormal Ω x - outerNormal Ω y‖ ≤ L * ‖x - y‖ := by
+      |⟪outerUnitNormal Ω x, x - y⟫| ≤ L * ‖x - y‖ ^ 2 ∧
+        ‖outerUnitNormal Ω x - outerUnitNormal Ω y‖ ≤ L * ‖x - y‖ := by
   sorry
 
 /-- **Weakly singular surface kernels are compact** (README 2.3; Kress Thm 2.30): a kernel
@@ -324,7 +340,7 @@ theorem harmonicOnNhd_layerPotentials (hΩ : IsC2Domain Ω) (hb : Bornology.IsBo
     InnerProductSpace.HarmonicOnNhd (singleLayerPotential (boundaryMeasure Ω) (extendBoundary φ))
         (frontier Ω)ᶜ ∧
       InnerProductSpace.HarmonicOnNhd
-        (doubleLayerPotential (boundaryMeasure Ω) (outerNormal Ω) (extendBoundary φ))
+        (doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ))
         (frontier Ω)ᶜ ∧
       Continuous (singleLayerPotential (boundaryMeasure Ω) (extendBoundary φ)) := by
   sorry
@@ -334,13 +350,13 @@ inside and outside at a boundary point are `K φ x - φ x / 2` and `K φ x + φ 
 theorem tendsto_doubleLayerPotential (hΩ : IsC2Domain Ω) (hb : Bornology.IsBounded Ω)
     (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2) [CompactSpace (frontier Ω)]
     (φ : C(frontier Ω, ℝ)) (x : frontier Ω) :
-    Tendsto (doubleLayerPotential (boundaryMeasure Ω) (outerNormal Ω) (extendBoundary φ))
+    Tendsto (doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ))
         (𝓝[Ω] (x : Ambient E))
-        (𝓝 (doubleLayerPotential (boundaryMeasure Ω) (outerNormal Ω) (extendBoundary φ) x -
+        (𝓝 (doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ) x -
           φ x / 2)) ∧
-      Tendsto (doubleLayerPotential (boundaryMeasure Ω) (outerNormal Ω) (extendBoundary φ))
+      Tendsto (doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ))
         (𝓝[(closure Ω)ᶜ] (x : Ambient E))
-        (𝓝 (doubleLayerPotential (boundaryMeasure Ω) (outerNormal Ω) (extendBoundary φ) x +
+        (𝓝 (doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ) x +
           φ x / 2)) := by
   sorry
 
@@ -350,15 +366,15 @@ Thm 6.19): the normal derivatives from inside and outside tend to `K' φ x + φ 
 theorem tendsto_normalDerivative_singleLayerPotential (hΩ : IsC2Domain Ω)
     (hb : Bornology.IsBounded Ω) (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2)
     [CompactSpace (frontier Ω)] (φ : C(frontier Ω, ℝ)) (x : frontier Ω) :
-    Tendsto (fun h : ℝ ↦ ⟪outerNormal Ω x, gradient
+    Tendsto (fun h : ℝ ↦ ⟪outerUnitNormal Ω x, gradient
           (singleLayerPotential (boundaryMeasure Ω) (extendBoundary φ))
-          (x - h • outerNormal Ω x)⟫) (𝓝[>] 0)
-        (𝓝 (adjointDoubleLayer (boundaryMeasure Ω) (outerNormal Ω) (extendBoundary φ) x +
+          (x - h • outerUnitNormal Ω x)⟫) (𝓝[>] 0)
+        (𝓝 (adjointDoubleLayer (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ) x +
           φ x / 2)) ∧
-      Tendsto (fun h : ℝ ↦ ⟪outerNormal Ω x, gradient
+      Tendsto (fun h : ℝ ↦ ⟪outerUnitNormal Ω x, gradient
           (singleLayerPotential (boundaryMeasure Ω) (extendBoundary φ))
-          (x + h • outerNormal Ω x)⟫) (𝓝[>] 0)
-        (𝓝 (adjointDoubleLayer (boundaryMeasure Ω) (outerNormal Ω) (extendBoundary φ) x -
+          (x + h • outerUnitNormal Ω x)⟫) (𝓝[>] 0)
+        (𝓝 (adjointDoubleLayer (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ) x -
           φ x / 2)) := by
   sorry
 
@@ -367,20 +383,21 @@ Thm 6.20). -/
 theorem tendsto_normalDerivative_doubleLayerPotential_sub (hΩ : IsC2Domain Ω)
     (hb : Bornology.IsBounded Ω) (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2)
     [CompactSpace (frontier Ω)] (φ : C(frontier Ω, ℝ)) (x : frontier Ω) :
-    Tendsto (fun h : ℝ ↦ ⟪outerNormal Ω x,
-        gradient (doubleLayerPotential (boundaryMeasure Ω) (outerNormal Ω) (extendBoundary φ))
-            (x + h • outerNormal Ω x) -
-          gradient (doubleLayerPotential (boundaryMeasure Ω) (outerNormal Ω) (extendBoundary φ))
-            (x - h • outerNormal Ω x)⟫) (𝓝[>] 0) (𝓝 0) := by
+    Tendsto (fun h : ℝ ↦ ⟪outerUnitNormal Ω x,
+        gradient (doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ))
+            (x + h • outerUnitNormal Ω x) -
+          gradient (doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ))
+            (x - h • outerUnitNormal Ω x)⟫) (𝓝[>] 0) (𝓝 0) := by
   sorry
 
 /-- **Gauss's integral** (README 2.4; Kress Example 6.17): `∫ ∂Φ(x, y)/∂ν(y) dσ(y)` is `-1`
 inside, `-1/2` on the boundary and `0` outside. -/
 theorem integral_doubleLayerKernel (hΩ : IsC2Domain Ω) (hb : Bornology.IsBounded Ω)
     (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2) :
-    (∀ x ∈ Ω, ∫ y, doubleLayerKernel (outerNormal Ω) x y ∂boundaryMeasure Ω = -1) ∧
-      (∀ x ∈ frontier Ω, ∫ y, doubleLayerKernel (outerNormal Ω) x y ∂boundaryMeasure Ω = -1 / 2) ∧
-      ∀ x ∉ closure Ω, ∫ y, doubleLayerKernel (outerNormal Ω) x y ∂boundaryMeasure Ω = 0 := by
+    (∀ x ∈ Ω, ∫ y, doubleLayerKernel (outerUnitNormal Ω) x y ∂boundaryMeasure Ω = -1) ∧
+      (∀ x ∈ frontier Ω,
+        ∫ y, doubleLayerKernel (outerUnitNormal Ω) x y ∂boundaryMeasure Ω = -1 / 2) ∧
+      ∀ x ∉ closure Ω, ∫ y, doubleLayerKernel (outerUnitNormal Ω) x y ∂boundaryMeasure Ω = 0 := by
   sorry
 
 /-- **`K` and `K'` are compact and adjoint** (README 2.4; Kress Thm 2.30, Lemma 6.16 and
@@ -389,8 +406,10 @@ theorem integral_doubleLayerKernel (hΩ : IsC2Domain Ω) (hb : Bornology.IsBound
 theorem exists_boundaryOperators (hΩ : IsC2Domain Ω) (hb : Bornology.IsBounded Ω)
     (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2) [CompactSpace (frontier Ω)] :
     ∃ A B : C(frontier Ω, ℝ) →L[ℝ] C(frontier Ω, ℝ),
-      IsKernelOperator (surfaceMeasure Ω) (fun x y ↦ doubleLayerKernel (outerNormal Ω) x y) A ∧
-        IsKernelOperator (surfaceMeasure Ω) (fun x y ↦ doubleLayerKernel (outerNormal Ω) y x) B ∧
+      IsKernelOperator (surfaceMeasure Ω)
+          (fun x y ↦ doubleLayerKernel (outerUnitNormal Ω) x y) A ∧
+        IsKernelOperator (surfaceMeasure Ω)
+          (fun x y ↦ doubleLayerKernel (outerUnitNormal Ω) y x) B ∧
         IsCompactOperator A ∧ IsCompactOperator B ∧
         ∀ φ ψ, ∫ x, A φ x * ψ x ∂surfaceMeasure Ω = ∫ x, φ x * B ψ x ∂surfaceMeasure Ω := by
   sorry
@@ -408,8 +427,9 @@ def halfIdentity : C(frontier Ω, ℝ) →L[ℝ] C(frontier Ω, ℝ) :=
 Kress Thm 6.21). -/
 theorem bijective_half_sub_boundaryOperators (hΩ : IsC2Domain Ω) (hb : Bornology.IsBounded Ω)
     (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2) (hconn : IsConnected (frontier Ω))
-    (hA : IsKernelOperator (surfaceMeasure Ω) (fun x y ↦ doubleLayerKernel (outerNormal Ω) x y) A)
-    (hB : IsKernelOperator (surfaceMeasure Ω) (fun x y ↦ doubleLayerKernel (outerNormal Ω) y x)
+    (hA : IsKernelOperator (surfaceMeasure Ω)
+      (fun x y ↦ doubleLayerKernel (outerUnitNormal Ω) x y) A)
+    (hB : IsKernelOperator (surfaceMeasure Ω) (fun x y ↦ doubleLayerKernel (outerUnitNormal Ω) y x)
       B) :
     Function.Bijective (halfIdentity Ω - A) ∧ Function.Bijective (halfIdentity Ω - B) := by
   sorry
@@ -419,8 +439,9 @@ by the constant `1` and by the natural charge `ψ₀`, which has total charge `1
 single-layer potential is constant on the closed domain. -/
 theorem ker_half_add_boundaryOperators (hΩ : IsC2Domain Ω) (hb : Bornology.IsBounded Ω)
     (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2) (hconn : IsConnected (frontier Ω))
-    (hA : IsKernelOperator (surfaceMeasure Ω) (fun x y ↦ doubleLayerKernel (outerNormal Ω) x y) A)
-    (hB : IsKernelOperator (surfaceMeasure Ω) (fun x y ↦ doubleLayerKernel (outerNormal Ω) y x)
+    (hA : IsKernelOperator (surfaceMeasure Ω)
+      (fun x y ↦ doubleLayerKernel (outerUnitNormal Ω) x y) A)
+    (hB : IsKernelOperator (surfaceMeasure Ω) (fun x y ↦ doubleLayerKernel (outerUnitNormal Ω) y x)
       B) :
     LinearMap.ker (halfIdentity Ω + A).toLinearMap = Submodule.span ℝ {1} ∧
       ∃ ψ₀ : C(frontier Ω, ℝ),
@@ -433,17 +454,21 @@ theorem ker_half_add_boundaryOperators (hΩ : IsC2Domain Ω) (hb : Bornology.IsB
 /-- **The interior Dirichlet problem** (README 3.3; Kress Thms 6.12, 6.22, 6.23): for continuous
 boundary data there is a harmonic function continuous on the closure with these boundary values,
 unique on the closure, and it is the double-layer potential of the solution of
-`(½ I - K) φ = -f`. -/
+`(½ I - K) φ = -f`. Existence and uniqueness are Tau Ceti's
+(`TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_of_exterior_sphere`,
+`TauCeti.eqOn_of_harmonicOnNhd_of_eqOn_frontier`); the representation is the new content. -/
 theorem exists_unique_interior_dirichlet (hΩ : IsC2Domain Ω) (hb : Bornology.IsBounded Ω)
     (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2) (hconn : IsConnected (frontier Ω))
-    (hA : IsKernelOperator (surfaceMeasure Ω) (fun x y ↦ doubleLayerKernel (outerNormal Ω) x y) A)
+    (hA : IsKernelOperator (surfaceMeasure Ω)
+      (fun x y ↦ doubleLayerKernel (outerUnitNormal Ω) x y) A)
     (f : C(frontier Ω, ℝ)) :
     ∃ u : Ambient E → ℝ, InnerProductSpace.HarmonicOnNhd u Ω ∧ ContinuousOn u (closure Ω) ∧
       (∀ x : frontier Ω, u x = f x) ∧
       (∀ w : Ambient E → ℝ, InnerProductSpace.HarmonicOnNhd w Ω → ContinuousOn w (closure Ω) →
         (∀ x : frontier Ω, w x = f x) → EqOn w u (closure Ω)) ∧
       ∃ φ : C(frontier Ω, ℝ), (halfIdentity Ω - A) φ = -f ∧
-        EqOn u (doubleLayerPotential (boundaryMeasure Ω) (outerNormal Ω) (extendBoundary φ)) Ω := by
+        EqOn u
+          (doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ)) Ω := by
   sorry
 
 /-- **The interior Neumann problem** (README 3.3; Kress Thms 6.26, 6.27): `(½ I + K') ψ = g` is
@@ -451,13 +476,13 @@ solvable exactly when `∫ g dσ = 0`, and the single-layer potential of a solut
 normal derivative `g`. -/
 theorem exists_half_add_adjoint_eq_iff (hΩ : IsC2Domain Ω) (hb : Bornology.IsBounded Ω)
     (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2) (hconn : IsConnected (frontier Ω))
-    (hB : IsKernelOperator (surfaceMeasure Ω) (fun x y ↦ doubleLayerKernel (outerNormal Ω) y x)
+    (hB : IsKernelOperator (surfaceMeasure Ω) (fun x y ↦ doubleLayerKernel (outerUnitNormal Ω) y x)
       B) (g : C(frontier Ω, ℝ)) :
     ((∃ ψ : C(frontier Ω, ℝ), (halfIdentity Ω + B) ψ = g) ↔ ∫ x, g x ∂surfaceMeasure Ω = 0) ∧
       ∀ ψ : C(frontier Ω, ℝ), (halfIdentity Ω + B) ψ = g → ∀ x : frontier Ω,
-        Tendsto (fun h : ℝ ↦ ⟪outerNormal Ω x, gradient
+        Tendsto (fun h : ℝ ↦ ⟪outerUnitNormal Ω x, gradient
             (singleLayerPotential (boundaryMeasure Ω) (extendBoundary ψ))
-            (x - h • outerNormal Ω x)⟫) (𝓝[>] 0) (𝓝 (g x)) := by
+            (x - h • outerUnitNormal Ω x)⟫) (𝓝[>] 0) (𝓝 (g x)) := by
   sorry
 
 end Potentials
@@ -513,9 +538,9 @@ theorem exists_doubleLayerPotential_mem_W1p (hE : finrank ℝ E = 2) {R : ℝ} {
         (1 / 2), ∃ (ui : W1p volume Ω 2)
           (ue : W1p volume (exteriorOpens (Ω : Set (Ambient E)) R) 2),
       (W1p.value ui : Ambient E → ℝ) =ᵐ[volume.restrict (Ω : Set (Ambient E))]
-          doubleLayerPotential (boundaryMeasure (Ω : Set (Ambient E))) (outerNormal Ω) ψ ∧
+          doubleLayerPotential (boundaryMeasure (Ω : Set (Ambient E))) (outerUnitNormal Ω) ψ ∧
         (W1p.value ue : Ambient E → ℝ) =ᵐ[volume.restrict (exteriorOpens (Ω : Set (Ambient E)) R)]
-          doubleLayerPotential (boundaryMeasure (Ω : Set (Ambient E))) (outerNormal Ω) ψ ∧
+          doubleLayerPotential (boundaryMeasure (Ω : Set (Ambient E))) (outerUnitNormal Ω) ψ ∧
         (∀ᵐ x ∂boundaryMeasure (Ω : Set (Ambient E)),
           (W1p.frontierTrace (p := 2) (by norm_num) hΩe (isBounded_exteriorOpens _ R) ue :
               Ambient E → ℝ) x -
@@ -583,8 +608,8 @@ theorem doubleLayerPotential_coercive (hE : finrank ℝ E = 2)
       c * ⨅ a : ℝ, slobodeckijNormSq (boundaryMeasure (Ω : Set (Ambient E))) (finrank ℝ E)
           (1 / 2) (fun x ↦ ψ x - a) ≤
         ∫⁻ x in (frontier (Ω : Set (Ambient E)))ᶜ,
-          ‖gradient (doubleLayerPotential (boundaryMeasure (Ω : Set (Ambient E))) (outerNormal Ω)
-            ψ) x‖ₑ ^ 2 := by
+          ‖gradient (doubleLayerPotential (boundaryMeasure (Ω : Set (Ambient E)))
+            (outerUnitNormal Ω) ψ) x‖ₑ ^ 2 := by
   sorry
 
 end Lipschitz
@@ -623,5 +648,9 @@ end Garding
 #check @ContinuousLinearMap.index_one_sub_eq_zero
 #check @Submodule.starProjection
 #check @Metric.infDist
+#check @TauCeti.outerNormal
+#check @TauCeti.eqOn_of_harmonicOnNhd_of_eqOn_frontier
+#check @TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_of_exterior_sphere
+#check @TauCeti.CircleSobolev.slobodeckijEnergy
 
 end TauCetiRoadmap.BoundaryIntegralEquationsAndBoundaryElements
