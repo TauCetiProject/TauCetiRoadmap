@@ -142,10 +142,10 @@ targets of the same standing, stated in prose.
   tuples with `[x₀, xₙ] ⊆ U` the definition equals the Hermite–Genocchi integral
   `∫_{Δₙ} f⁽ⁿ⁾(∑ sᵢ xᵢ) ds` over the standard simplex (induction on `n` with the recurrence; the
   derivative branch is the case of equal nodes), which is continuous in the nodes and also gives
-  the mean value theorem directly. Without `[x₀, xₙ] ⊆ U` the integral formula fails (Checks).
-  The derivative branch of §1.1 is the limit of the distinct-node values by this theorem, and
-  Leibniz's rule and the Peano form of §2.3 pass from distinct to repeated nodes through it. Off
-  the nondecreasing tuples it fails (Checks).
+  the mean value theorem directly. Without `[x₀, xₙ] ⊆ U` the integral formula can fail
+  (Checks). The derivative branch of §1.1 is the limit of the distinct-node values by this
+  theorem, and Leibniz's rule and the Peano form of §2.3 pass from distinct to repeated nodes
+  through it. Off the nondecreasing tuples continuity can fail (Checks).
 - **Leibniz's rule** (`dividedDifference_mul`).
   `[x₀, …, xₙ](fg) = ∑_k [x₀, …, x_k] f · [x_k, …, xₙ] g` for `f, g` of class `C^n` near the
   nodes [DL, Ch. 4, (j), (7.10), p. 121]; [SB, (2.4.5.1), p. 117].
@@ -421,7 +421,8 @@ targets of the same standing, stated in prose.
   least every step and `h ≤ K (x_{i+1} − xᵢ)`, the complete interpolant satisfies
   `|f^{(k)} − s^{(k)}| ≤ 2 L h^{4−k}` for `k ≤ 2` on `[a, b]` and `|f''' − s'''| ≤ 2 K L h` inside
   each piece [SB, (2.4.3.3), p. 109, after (2.4.3.2), p. 107]. The mesh ratio `K` enters only the
-  third-derivative bound, as in the source's statement.
+  third-derivative bound, as in SB's theorem, which bounds the cases `k ≤ 2` by constants
+  `c_k ≤ 2` independent of the partition and puts the factor `K` only in the case `k = 3`.
 - **Constants of Hall and Meyer** (`hallMeyerConst`, `completeSpline_error_le_hallMeyer`). The
   same with `c₀ = 5/384`, `c₁ = 1/24`, `c₂ = 3/8` for `k ≤ 2` and `(K + K⁻¹)/2 · L h` for the
   third derivative [Hall–Meyer, as reported in SB, p. 109, footnote 6].
@@ -568,7 +569,8 @@ factorization).
 - **Fourier decay** (`daubechiesScaling_fourier_decay`). Let `φ ∈ L²(ℝ)` be refinable for a
   Daubechies mask of order `N`, with `∫ φ = 1`. Then `|φ̂(ω)| ≤ C (1 + |ω|)^{−s}` for every
   `s < N(1 − ½ log₂ 3)`, at each `N ≥ 1` [C, (2.10.27), p. 106, from Thm 2.10.1, (2.10.14),
-  p. 104, with Def. 2.7.1, (2.7.5), p. 84]. Route: `∫ φ = 1`
+  p. 104, which is stated for the whole family with no restriction on `N`, with Def. 2.7.1,
+  (2.7.5), p. 84]. Route: `∫ φ = 1`
   makes `φ` integrable (the integral is `0` otherwise), so `φ̂` is continuous and refinability
   forces `φ̂(ω) = ∏ₖ m(2⁻ᵏω)` with `φ̂(0) = 1`; every Daubechies mask of order `N` has the same
   `|m|²` (§6.1, by Bezout's theorem [C, (2.10.2)–(2.10.3), p. 99]), so Cohen's estimate for his
