@@ -25,9 +25,15 @@ from IterativeMethodsForLinearSystems `energyNorm` and `krylov`; from
 KrylovSubspaceMethodsAndOptimalRelaxation `IsPCGIterate`.
 
 Declarations proved here, as Checks: `LevelHierarchy.twoGridMatrix_zero_eq`,
-`LevelHierarchy.multigridMatrix_zero`, `LevelHierarchy.multigridIterate_zero`,
-`richardsonEta_zero`, `richardsonEta_one`, `sweep_zero`, `one_sub_symmetrized` and
-`isSelfAdjoint_symmetrized`.
+`one_sub_symmetrized` and `isSelfAdjoint_symmetrized`.
+
+The finite element headlines of README Layer 4 (the spectral bound of the stiffness matrices, the
+approximation property, the two-grid, W-cycle and V-cycle bounds, full multigrid convergence) and
+the condition number bounds of Layer 8 are stated in prose only: their carriers, simplicial meshes,
+Lagrange spaces and quasi-uniformity (GalerkinMethodsAndLagrangeFiniteElements §§2.2, 4.1), are
+not in the pinned Mathlib or Tau Ceti. `fullMultigrid_dyadic_error_le`, `fullMultigrid_work_le`,
+`energyOpNorm_multigridMatrix_le_of_twoGrid` and `bddc_averaging_spectral_bounds` are the scalar,
+matrix or operator statements to which those theorems reduce; they mention no mesh.
 
 The `#check` lines at the end of the file pin the Mathlib declarations that the README names in
 its `*Needs:*` lines and supplier contracts.
@@ -157,14 +163,6 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 def richardsonEta (ν : ℕ) : ℝ :=
   (ν : ℝ) ^ ν / ((ν : ℝ) + 1) ^ (ν + 1)
 
-/-- Check (1.3): `η₀(0) = 1`. -/
-theorem richardsonEta_zero : richardsonEta 0 = 1 := by
-  simp [richardsonEta]
-
-/-- Check (1.3): `η₀(1) = 1/4`. -/
-theorem richardsonEta_one : richardsonEta 1 = 1 / 4 := by
-  norm_num [richardsonEta]
-
 /-- 1.3: **the matrix polynomial bound** (Hackbusch, Lemma 11.23(a)). For `0 ≤ X ≤ I`,
 `‖X (I − X)^ν‖ ≤ η₀(ν)`. -/
 theorem norm_mul_one_sub_pow_le {n : ℕ} {X : Matrix (Fin n) (Fin n) 𝕜} (h0 : X.PosSemidef)
@@ -194,10 +192,10 @@ theorem norm_mul_smoother_pow_le_reusken {n : ℕ} {A W : Matrix (Fin n) (Fin n)
   sorry
 
 /-- 1.4: **smoothing for symmetric iterations** (Hackbusch, Lemma 11.48). If `W` is positive
-definite and `γ W ≤ A ≤ Γ W` with `0 ≤ γ ≤ Γ < 2`, then
-`‖A (I − W⁻¹ A)^ν‖ ≤ ‖W‖ max(η₀(ν), Γ |1 − Γ|^ν)`. -/
+definite and `γ W ≤ A ≤ Γ W` with `0 ≤ γ`, then `‖A (I − W⁻¹ A)^ν‖ ≤ ‖W‖ max(η₀(ν), Γ |1 − Γ|^ν)`;
+the bound tends to `0` when `Γ < 2`, the source's case. -/
 theorem norm_mul_smoother_pow_le_of_loewner {n : ℕ} {A W : Matrix (Fin n) (Fin n) 𝕜}
-    (hW : W.PosDef) {γ Γ : ℝ} (hγ : 0 ≤ γ) (hγΓ : γ ≤ Γ) (hΓ : Γ < 2)
+    (hW : W.PosDef) {γ Γ : ℝ} (hγ : 0 ≤ γ)
     (hlo : (A - γ • W).PosSemidef) (hhi : (Γ • W - A).PosSemidef) (ν : ℕ) :
     ‖A * (1 - W⁻¹ * A) ^ ν‖ ≤ ‖W‖ * max (richardsonEta ν) (Γ * |1 - Γ| ^ ν) := by
   sorry
@@ -218,9 +216,6 @@ def multigridMatrix (ν₁ ν₂ γ : ℕ) : (ℓ : ℕ) → Matrix (Fin (H.size
       (1 - H.prol ℓ * (1 - multigridMatrix ν₁ ν₂ γ ℓ ^ γ) * (H.A ℓ)⁻¹ * H.restr ℓ *
         H.A (ℓ + 1)) * H.smoother (ℓ + 1) ^ ν₁
 
-/-- Check (2.1): the coarsest level is solved exactly. -/
-theorem multigridMatrix_zero (ν₁ ν₂ γ : ℕ) : H.multigridMatrix ν₁ ν₂ γ 0 = 0 := rfl
-
 /-- 2.1: `ν` smoothing steps `x ↦ x + N_ℓ (b − A_ℓ x)` at level `ℓ`. -/
 def smooth (ℓ ν : ℕ) (b : Fin (H.size ℓ) → 𝕜) : (Fin (H.size ℓ) → 𝕜) → Fin (H.size ℓ) → 𝕜 :=
   (fun x => x + H.N ℓ *ᵥ (b - H.A ℓ *ᵥ x))^[ν]
@@ -236,10 +231,6 @@ def multigridIterate (ν₁ ν₂ γ : ℕ) :
     let d := H.restr ℓ *ᵥ (b - H.A (ℓ + 1) *ᵥ x₁)
     let e := (fun y => multigridIterate ν₁ ν₂ γ ℓ d y)^[γ] 0
     H.smooth (ℓ + 1) ν₂ b (x₁ + H.prol ℓ *ᵥ e)
-
-/-- Check (2.1): at the coarsest level the cycle is the exact solve. -/
-theorem multigridIterate_zero (ν₁ ν₂ γ : ℕ) (b x : Fin (H.size 0) → 𝕜) :
-    H.multigridIterate ν₁ ν₂ γ 0 b x = (H.A 0)⁻¹ *ᵥ b := rfl
 
 /-- 2.1: **the error recursion** (Hackbusch, Theorem 11.19 with (11.42a,b)). If every level
 matrix is invertible, one cycle maps the error `x − A_ℓ⁻¹ b` to `M_ℓ (x − A_ℓ⁻¹ b)`, and the
@@ -269,19 +260,19 @@ variable {𝕜 : Type*} [RCLike 𝕜] (H : LevelHierarchy 𝕜)
 
 open scoped Matrix.Norms.L2Operator
 
-/-- 2.2: **the coarse-grid bound** (Hackbusch, Lemma 11.39). If `‖S^ν‖ ≤ C_S` and
+/-- 2.2: **the coarse-grid bound** (Hackbusch, Lemma 11.39). If `‖S^ν‖ ≤ C_S`, `0 ≤ C_p` and
 `‖x‖ ≤ C_p ‖p x‖`, then `‖A_ℓ⁻¹ r A_{ℓ+1} S^ν‖ ≤ C_p (C_S + ‖M^TG(ν, 0)‖)`. -/
-theorem norm_coarseSolve_le {ℓ ν : ℕ} {C_S C_p : ℝ}
+theorem norm_coarseSolve_le {ℓ ν : ℕ} {C_S C_p : ℝ} (hCp : 0 ≤ C_p)
     (hS : ‖H.smoother (ℓ + 1) ^ ν‖ ≤ C_S)
     (hp : ∀ x, energyNorm 1 x ≤ C_p * energyNorm 1 (H.prol ℓ *ᵥ x)) :
     ‖(H.A ℓ)⁻¹ * H.restr ℓ * H.A (ℓ + 1) * H.smoother (ℓ + 1) ^ ν‖ ≤
       C_p * (C_S + ‖H.twoGridMatrix ν 0 ℓ‖) := by
   sorry
 
-/-- 2.2: **W-cycle convergence** (Hackbusch, Theorem 11.42, case `ν̄ = ∞`). Under the smoothing
-and approximation properties, `‖S^ν‖ ≤ C_S` for `ν ≥ 1`, `C_p⁻¹ ‖x‖ ≤ ‖p x‖ ≤ Cbar_p ‖x‖` and
-`γ ≥ 2`, for every `ζ > 0` there is `ν₀` with `‖M_ℓ(ν, 0)‖ ≤ ζ` for all `ν ≥ ν₀` and all
-levels. -/
+/-- 2.2: **W-cycle convergence** (Hackbusch, Theorem 11.42, case `ν̄ = ∞`). If every level
+matrix is invertible, then under the smoothing and approximation properties, `‖S^ν‖ ≤ C_S` for
+`ν ≥ 1`, `C_p⁻¹ ‖x‖ ≤ ‖p x‖ ≤ Cbar_p ‖x‖` and `γ ≥ 2`, for every `ζ > 0` there is `ν₀` with
+`‖M_ℓ(ν, 0)‖ ≤ ζ` for all `ν ≥ ν₀` and all levels. -/
 theorem norm_multigridMatrix_le_of_wCycle {η : ℕ → ℝ} {C_A C_S C_p Cbar_p : ℝ} {γ : ℕ}
     (hγ : 2 ≤ γ) (hunit : ∀ ℓ, IsUnit (H.A ℓ)) (hsm : H.HasSmoothingProperty η)
     (happ : H.HasApproximationProperty C_A)
@@ -400,11 +391,11 @@ open scoped Matrix.Norms.L2Operator
 
 /-- 4.1: **W-cycle convergence from the two-grid bound** (Brenner–Scott, proof of
 Theorem 6.5.9). In the Galerkin setting at every level, with Richardson smoothing
-`N_ℓ = Λ_ℓ⁻¹ I`, `Λ_ℓ ≥ ‖A_ℓ‖`, `γ ≥ 2` and `0 < ζ < 1`, if the two-grid energy norm with `m`
+`N_ℓ = Λ_ℓ⁻¹ I`, `Λ_ℓ ≥ ‖A_ℓ‖`, `γ ≥ 1` and `ζ ≥ 0`, if the two-grid energy norm with `m`
 pre-smoothing steps is at most `ζ − ζ^γ` at every level, the multigrid energy norm is at most `ζ`
 at every level. -/
 theorem energyOpNorm_multigridMatrix_le_of_twoGrid {Λ : ℕ → ℝ} {m γ : ℕ} {ζ : ℝ}
-    (hγ : 2 ≤ γ) (hζ0 : 0 < ζ) (hζ1 : ζ < 1) (hG : ∀ ℓ, H.IsGalerkinLevel ℓ)
+    (hγ : 1 ≤ γ) (hζ : 0 ≤ ζ) (hG : ∀ ℓ, H.IsGalerkinLevel ℓ)
     (hΛ : ∀ ℓ, ‖H.A (ℓ + 1)‖ ≤ Λ (ℓ + 1)) (hN : ∀ ℓ, H.N (ℓ + 1) = (Λ (ℓ + 1))⁻¹ • 1)
     (hTG : ∀ ℓ, energyOpNorm (H.A (ℓ + 1)) (H.twoGridMatrix m 0 ℓ) ≤ ζ - ζ ^ γ) :
     ∀ ℓ, energyOpNorm (H.A ℓ) (H.multigridMatrix m 0 γ ℓ) ≤ ζ := by
@@ -423,6 +414,19 @@ theorem fullMultigrid_dyadic_error_le {e h : ℕ → ℝ} {c ζ : ℝ} {r : ℕ}
     (he0 : e 0 = 0)
     (he : ∀ k, e (k + 1) ≤ ζ ^ r * (c * h (k + 1) + e k)) :
     ∀ k, e k ≤ c * ζ ^ r / (1 - 2 * ζ ^ r) * h k := by
+  sorry
+
+/-- 4.2: **the work recursion** (Brenner–Scott, proof of Proposition 6.7.4 with (6.7.3),
+(6.7.5)–(6.7.6)). Let `n_k ≥ 0` with `4^k n_j ≤ c_n 4^j n_k` for `j ≤ k`. If `W₀ ≤ C n₀`,
+`W_{k+1} ≤ C n_{k+1} + p W_k`, `Ŵ₀ ≤ r W₀` and `Ŵ_{k+1} ≤ Ŵ_k + r W_{k+1}`, with `C, c_n, r ≥ 0`
+and `0 ≤ p < 4`, then `W_k ≤ 4 C c_n/(4 − p) n_k` and `Ŵ_k ≤ 16 r C c_n²/(3 (4 − p)) n_k`. -/
+theorem fullMultigrid_work_le {n W Wh : ℕ → ℝ} {C c_n p r : ℝ} (hC : 0 ≤ C) (hcn : 0 ≤ c_n)
+    (hr : 0 ≤ r) (hp0 : 0 ≤ p) (hp : p < 4) (hn0 : ∀ k, 0 ≤ n k)
+    (hn : ∀ j k, j ≤ k → (4 : ℝ) ^ k * n j ≤ c_n * 4 ^ j * n k)
+    (hW0 : W 0 ≤ C * n 0) (hW : ∀ k, W (k + 1) ≤ C * n (k + 1) + p * W k)
+    (hWh0 : Wh 0 ≤ r * W 0) (hWh : ∀ k, Wh (k + 1) ≤ Wh k + r * W (k + 1)) :
+    ∀ k, W k ≤ 4 * C * c_n / (4 - p) * n k ∧
+      Wh k ≤ 16 * r * C * c_n ^ 2 / (3 * (4 - p)) * n k := by
   sorry
 
 /-! ## Layer 5: additive Schwarz preconditioners -/
@@ -516,10 +520,6 @@ taken in increasing index order. -/
 def sweep {n : ℕ} (P : Fin n → V →L[ℝ] V) : V →L[ℝ] V :=
   (List.finRange n).foldl (fun E i ↦ (1 - P i) * E) 1
 
-omit [FiniteDimensional ℝ V] in
-/-- Check (6.1): the empty sweep is the identity. -/
-theorem sweep_zero (P : Fin 0 → V →L[ℝ] V) : sweep P = 1 := rfl
-
 /-- 6.1: the Xu–Zikatanov constant (Xu–Zikatanov (4.26) with Theorem 4.5):
 `c₀ = sup_{‖v‖=1} inf_{v = ∑ vᵢ} ∑ᵢ ‖Pᵢ ∑_{j>i} vⱼ‖²`, where `Pᵢ` is the orthogonal projection
 on `Wᵢ` and the infimum runs over decompositions with `vᵢ ∈ Wᵢ`. -/
@@ -574,12 +574,12 @@ theorem isSelfAdjoint_symmetrized (T : V →L[ℝ] V) : IsSelfAdjoint (symmetriz
     ContinuousLinearMap.mul_def, ContinuousLinearMap.adjoint_comp]
   abel
 
-/-- 6.3: **the optimal coarse space** (Xu–Zikatanov, Theorem 5.6). Let `‖I − T‖ < 1`,
+/-- 6.3: **the optimal coarse space** (Xu–Zikatanov, Theorem 5.6). For every `T`, let
 `dim V = n` and `n_c < n`, and let `μ_{n−1} ≤ ⋯ ≤ μ₀` be the eigenvalues of `T̄` in Mathlib's
 decreasing order. Among coarse spaces of dimension `n_c`, the least value of
 `‖(I − T)(I − Π_c)‖²` is `1 − μ_{n−1−n_c}` (the `(n_c+1)`-st smallest eigenvalue), attained by the
 span of the eigenvectors of the `n_c` smallest eigenvalues. -/
-theorem isLeast_twoLevel_coarseSpace {T : V →L[ℝ] V} (hT : ‖1 - T‖ < 1) {n nc : ℕ}
+theorem isLeast_twoLevel_coarseSpace {T : V →L[ℝ] V} {n nc : ℕ}
     (hn : Module.finrank ℝ V = n) (hnc : nc < n) :
     IsLeast ((fun Vc : Submodule ℝ V => ‖(1 - T) * (1 - Vc.starProjection)‖ ^ 2) ''
         {Vc | Module.finrank ℝ Vc = nc})
@@ -704,6 +704,5 @@ end BDDC
 #check @LinearMap.IsSymmetric.eigenvectorBasis
 #check @Matrix.instL2OpNormedRing
 #check @Matrix.IsHermitian.eigenvalues
-#check @Asymptotics.IsBigO
 
 end TauCetiRoadmap.MultilevelAndDomainDecompositionMethods

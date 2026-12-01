@@ -10,7 +10,7 @@ methods, subspace correction and Schwarz preconditioners:
 - symmetric multigrid in the energy norm: the coarse-grid correction as an energy projection,
   the sharp two-grid bound and the V-cycle bound of Braess and Hackbusch;
 - multigrid for finite element discretizations of the Poisson problem, and full multigrid with an
-  error of the order of the discretization error;
+  error of the order of the discretization error at a cost proportional to the number of unknowns;
 - additive Schwarz preconditioners: the minimum-energy characterisation and the spectral bounds
   through stable decompositions, with the preconditioned conjugate gradient bound;
 - successive subspace correction: the identity of Xu and Zikatanov, the two-level identity and
@@ -27,8 +27,8 @@ source result cite a theorem, equation or section with its printed page; corolla
 adaptations carry a proof route.
 
 It continues [IterativeMethodsForLinearSystems](../IterativeMethodsForLinearSystems/README.md),
-which supplies the energy norm, Krylov spaces and the conjugate gradient bound, and whose scope
-leaves multigrid and preconditioning to this roadmap. KrylovSubspaceMethodsAndOptimalRelaxation
+which supplies the energy norm and Krylov spaces, and whose scope leaves multigrid and
+preconditioning to this roadmap. KrylovSubspaceMethodsAndOptimalRelaxation
 supplies preconditioned conjugate gradients, and GalerkinMethodsAndLagrangeFiniteElements
 supplies the meshes, finite element spaces, inverse estimates and the Aubin–Nitsche bound that
 the finite element applications use.
@@ -63,10 +63,11 @@ decompositions of the model problem.
 The dependencies inside the layers: §1.2 uses §1.1; §1.3 uses §1.2; §1.4 uses §1.3; §2.1 uses
 §1.1; §2.2 uses §§1.2, 2.1; §3.1 uses §1.1; §3.2 uses §§1.3, 2.1, 3.1; §3.3 uses §§1.3, 3.1;
 §4.1 uses §§2.1, 3.1–3.3 and GalerkinMethodsAndLagrangeFiniteElements §§2.2, 4.1–4.2, 5.3, 6.3;
-§4.2 uses §4.1; §5.2 uses §5.1; §5.3 uses §5.2 and KrylovSubspaceMethodsAndOptimalRelaxation
-§6.3; §6.2 uses §6.1; §6.3 uses §6.2; §7.2 uses §7.1 and §5.1; §7.3 uses §§6.1, 7.2; §7.4 uses
-§7.1; §8.1 uses §§5.2, 7.2–7.4 and GalerkinMethodsAndLagrangeFiniteElements §§2.2, 4.1, 5.1;
-§8.2 uses §§5.2, 8.1; §8.3 uses §§7.2, 8.2.
+§4.2 uses §4.1 and GalerkinMethodsAndLagrangeFiniteElements §6.2; §5.2 uses §5.1; §5.3 uses §5.2
+and KrylovSubspaceMethodsAndOptimalRelaxation §§6.1, 6.3; §6.2 uses §6.1; §6.3 uses §6.2; §7.2
+uses §7.1 and §5.1; §7.3 uses §§6.1, 7.2; §7.4 uses §7.1; §8.1 uses §§5.2, 7.2–7.4 and
+GalerkinMethodsAndLagrangeFiniteElements §§2.2, 4.1, 5.1; §8.2 uses §§5.2, 8.1; §8.3 uses §§7.2,
+8.2.
 
 ## Conventions
 
@@ -156,8 +157,7 @@ level [Ha, (11.63), p. 298].
   p. 293, and Theorem 11.27, p. 294].
 
 **Checks.**
-- `richardsonEta_zero` and `richardsonEta_one`, proved Checks: `η₀(0) = 1` and `η₀(1) = 1/4`;
-  `η₀(2) = 4/27` and `η₀(3) = 27/256`.
+- `η₀(0) = 1`, `η₀(1) = 1/4`, `η₀(2) = 4/27` and `η₀(3) = 27/256`.
 - The bound is attained at `X = 1/(ν + 1)` in dimension one.
 - Negative control: without `X ≤ I`, `X = 3` gives `|3 (−2)^ν|`, which grows.
 - `ν² (η₀(ν) − 1/(e ν))` is `−0.1179`, `−0.1739` and `−0.1829` at `ν = 1, 10, 100`, tending to
@@ -165,7 +165,7 @@ level [Ha, (11.63), p. 298].
 - Richardson smoothing for `A = diag(1, 3)`, `N = I/3`: `‖A (I − A/3)‖ = 2/3` against
   `η₀(1) ‖A‖ = 3/4`, and `‖A (I − A/3)²‖ = 4/9 = η₀(2) ‖A‖`, attained at the eigenvalue `1`.
 
-*Needs:* §1.2; Mathlib `Matrix.IsHermitian.eigenvalues`, `Asymptotics.IsBigO`.
+*Needs:* §1.2; Mathlib `Matrix.IsHermitian.eigenvalues`.
 
 ### 1.4 Other smoothers
 
@@ -174,8 +174,10 @@ level [Ha, (11.63), p. 298].
   `ν ≥ 1` [Ha, Theorem 11.30, (11.61a–c), p. 297, for the spectral norm; the source allows any
   operator norm].
 - **Symmetric iterations** (`norm_mul_smoother_pow_le_of_loewner`). If `W` is positive definite
-  and `γ W ≤ A ≤ Γ W` with `0 ≤ γ ≤ Γ < 2`, then
-  `‖A (I − W⁻¹ A)^ν‖ ≤ ‖W‖ max(η₀(ν), Γ |1 − Γ|^ν)` [Ha, Lemma 11.48, p. 307].
+  and `γ W ≤ A ≤ Γ W` with `0 ≤ γ`, then `‖A (I − W⁻¹ A)^ν‖ ≤ ‖W‖ max(η₀(ν), Γ |1 − Γ|^ν)` [Ha,
+  Lemma 11.48, p. 307]. The source assumes `Γ < 2`, the case in which the bound tends to `0`; the
+  inequality holds for every `Γ`, since `|x (1 − x)^ν|` is at most `η₀(ν)` on `[0, 1]` and
+  increasing on `[1, ∞)`.
 
 **Checks.**
 - Reusken for `A = diag(1, 3)`, `W = 3I`, `C = 1`: `‖I − 2 W⁻¹ A‖ = 1`, and
@@ -184,6 +186,10 @@ level [Ha, (11.63), p. 298].
   `‖A‖ ≥ ‖W‖/C`, while the conclusion fails for large `ν`.
 - Lemma 11.48 for `W = I`, `A = diag(1/2, 3/2)`, `γ = 1/2`, `Γ = 3/2`: `‖A (I − A)^ν‖ = 3/4, 3/8`
   for `ν = 1, 2`, equal to `max(η₀(ν), Γ |1 − Γ|^ν)`, attained by the term `Γ |1 − Γ|^ν`.
+- Lemma 11.48 with `Γ ≥ 2`: `W = 1`, `A = 3`, `γ = Γ = 3` give `‖A (I − A)^ν‖ = 3 · 2^ν`, equal to
+  the bound, which grows.
+- Negative control for `0 ≤ γ`: `W = 1`, `A = −1`, `γ = −1`, `Γ = 0` give `‖A (I − A)^ν‖ = 2^ν`
+  against the bound `η₀(ν)`.
 
 *Needs:* §1.3.
 
@@ -206,8 +212,7 @@ the W-cycle].
   `(I − M_ℓ^γ) A_ℓ⁻¹ d`.
 
 **Checks.**
-- `multigridMatrix_zero` and `multigridIterate_zero`, proved Checks: the coarsest level is solved
-  exactly.
+- `M₀ = 0`, and one cycle at level `0` returns `A₀⁻¹ b`: the coarsest level is solved exactly.
 - The one-dimensional Poisson matrix of order `7` with the Galerkin hierarchy of orders `3, 1`
   under linear interpolation, `N = I/4`, `ν₁ = ν₂ = 1`, `γ = 2`, `b = (1, …, 1)`, `x = 0`: the
   solution is `(3.5, 6, 7.5, 8, 7.5, 6, 3.5)`, one cycle returns
@@ -218,18 +223,19 @@ the W-cycle].
 
 ### 2.2 W-cycle convergence
 
-- **The coarse-grid bound** (`norm_coarseSolve_le`). If `‖S^ν‖ ≤ C_S` and `‖x‖ ≤ C_p ‖p x‖`, then
+- **The coarse-grid bound** (`norm_coarseSolve_le`). If `‖S^ν‖ ≤ C_S`, `C_p ≥ 0` and
+  `‖x‖ ≤ C_p ‖p x‖`, then
   `‖A_ℓ⁻¹ r A_{ℓ+1} S^ν‖ ≤ C_p (C_S + ‖M^TG(ν, 0)‖)` [Ha, Lemma 11.39 and (11.67a–c), p. 302].
   Route: `p A_ℓ⁻¹ r A_{ℓ+1} S^ν = S^ν − M^TG(ν, 0)`.
 - **The W-cycle recursion** (`le_of_wCycle_recursion`). If `γ ≥ 2`, `C γ > 1` and
   `0 ≤ ζ ≤ ((γ − 1)/γ)(C γ)^(−1/(γ−1))`, every nonnegative sequence with `z₀ = 0` and
   `z_{ℓ+1} ≤ ζ + C z_ℓ^γ` satisfies `z_ℓ ≤ γ ζ/(γ − 1) < 1` [Ha, Lemma 11.40 with (11.68c),
   p. 302].
-- **W-cycle convergence** (`norm_multigridMatrix_le_of_wCycle`). Under the smoothing and
-  approximation properties, `‖S^ν‖ ≤ C_S` for `ν ≥ 1`, `C_p⁻¹ ‖x‖ ≤ ‖p x‖ ≤ C̄_p ‖x‖` and
-  `γ ≥ 2`, for every `ζ > 0` there is `ν₀` such that `‖M_ℓ(ν, 0)‖ ≤ ζ` for all `ν ≥ ν₀` and all
-  levels [Ha, Theorem 11.42, p. 303, case `ν̄ = ∞`]. Route: (11.68a) with
-  `C* = C_p C̄_p (C_S + 1)`, §1.2 and the recursion.
+- **W-cycle convergence** (`norm_multigridMatrix_le_of_wCycle`). If every level matrix is
+  invertible, then under the smoothing and approximation properties, `‖S^ν‖ ≤ C_S` for `ν ≥ 1`,
+  `C_p⁻¹ ‖x‖ ≤ ‖p x‖ ≤ C̄_p ‖x‖` and `γ ≥ 2`, for every `ζ > 0` there is `ν₀` such that
+  `‖M_ℓ(ν, 0)‖ ≤ ζ` for all `ν ≥ ν₀` and all levels [Ha, Theorem 11.42, p. 303, case `ν̄ = ∞`].
+  Route: (11.68a) with `C* = C_p C̄_p (C_S + 1)`, §1.2 and the recursion.
 
 **Checks.**
 - `γ = 2`, `C = 1`, `ζ = 1/4` (the threshold): `z = 0, 0.25, 0.3125, 0.3477, …` increases to
@@ -238,6 +244,11 @@ the W-cycle].
   `200` steps.
 - Negative control: without `z ≥ 0` the statement fails, since `z₁ = −100` is allowed and then
   `z₂` may be `ζ + 10⁴`.
+- Negative control for invertibility: every level of size `1` with `A_ℓ = 0`, `p = r = 1` and
+  `N = 0` satisfies the other hypotheses with `η = 0`, `C_A = 0`, `C_S = C_p = C̄_p = 1`, while
+  `0⁻¹ = 0` makes the cycle matrix at level `1` the identity for every `ν`.
+- Negative control for `C_p ≥ 0`: on an empty coarse level `‖x‖ ≤ C_p ‖p x‖` holds with
+  `C_p = −1`, and the coarse-grid bound would make a norm negative.
 
 *Needs:* §§1.2, 2.1.
 
@@ -335,8 +346,8 @@ iteration with a bound `Λ_k ≥ λ_max(A_k)` [BS, (6.3.2), p. 160].
 - **Two-grid convergence.** With `m` Richardson steps, `‖M^TG‖_A ≤ C* m^(−1/2)` with `C*`
   independent of `k` [BS, Theorem 6.5.8, p. 164]. Route: §3.3 with the two previous headlines.
 - **W-cycle convergence from the two-grid bound** (`energyOpNorm_multigridMatrix_le_of_twoGrid`).
-  In the Galerkin setting at every level, with `N_ℓ = Λ_ℓ⁻¹ I` and `Λ_ℓ ≥ ‖A_ℓ‖`, `γ ≥ 2` and
-  `0 < ζ < 1`, if the two-grid energy norm with `m` pre-smoothing steps is at most `ζ − ζ^γ` at
+  In the Galerkin setting at every level, with `N_ℓ = Λ_ℓ⁻¹ I` and `Λ_ℓ ≥ ‖A_ℓ‖`, `γ ≥ 1` and
+  `ζ ≥ 0`, if the two-grid energy norm with `m` pre-smoothing steps is at most `ζ − ζ^γ` at
   every level, the multigrid energy norm is at most `ζ` at every level [BS, proof of
   Theorem 6.5.9, p. 165, for `γ = 2`]. Route: §2.1; the energy norm of
   `p M^γ A_c⁻¹ r A S^m` is at most `‖M‖_{A_c}^γ`, since `p` is an energy isometry, `S` is
@@ -370,13 +381,24 @@ iteration with a bound `Λ_k ≥ λ_max(A_k)` [BS, (6.3.2), p. 160].
   [BS, Theorem 6.7.1, p. 170]. Route: the recursion with `c = 3 C₀ |u|_{H²}`, from the energy
   error bound `‖u − u_k‖_A ≤ C₀ h_k |u|_{H²}` of GalerkinMethodsAndLagrangeFiniteElements §6.2 at
   levels `k` and `k − 1`.
-- **Work.** The full multigrid algorithm costs `O(n_k)` operations [BS, Proposition 6.7.4,
-  p. 171].
+- **The work recursion** (`fullMultigrid_work_le`). Let `n_k ≥ 0` grow geometrically,
+  `4^k n_j ≤ c_n 4^j n_k` for `j ≤ k`, and let `C, c_n, r ≥ 0` and `0 ≤ p < 4`. If `W₀ ≤ C n₀`,
+  `W_{k+1} ≤ C n_{k+1} + p W_k`, `Ŵ₀ ≤ r W₀` and `Ŵ_{k+1} ≤ Ŵ_k + r W_{k+1}`, then
+  `W_k ≤ 4 C c_n/(4 − p) n_k` and `Ŵ_k ≤ 16 r C c_n²/(3 (4 − p)) n_k` [BS, proof of
+  Proposition 6.7.4 with (6.7.3) and (6.7.5)–(6.7.6), p. 171]. With `n_k` the number of unknowns
+  at level `k`, `W_k` the work of the level iteration with `p` coarse cycles and `Ŵ_k` that of full
+  multigrid with `r` iterations per level, this is the bound `O(n_k)` of the source; the operation
+  counts that give the two recursions are not a target (see
+  [Beyond this roadmap](#beyond-this-roadmap)). Route: unroll both recursions and sum the
+  geometric series in `p/4` and `1/4`.
 
 **Checks.**
 - `ζ^r = 1/4`, `c = 1`, equality in the recursion: `e_k/h_k` tends to `0.5 = c ζ^r/(1 − 2 ζ^r)`.
 - Negative control: `ζ^r = 1/2` violates `2 ζ^r < 1`, and `e_k/h_k = 15` after `30` levels,
   growing linearly.
+- The work recursion with equality, `n_k = 4^k`, `C = c_n = r = 1`, `p = 2` (the W-cycle):
+  `W_k/n_k` and `Ŵ_k/n_k` tend to the bounds `2` and `8/3`.
+- Negative control: `p = 4` gives `W_k = (k + 1) 4^k`, not `O(n_k)`.
 
 *Needs:* §4.1; GalerkinMethodsAndLagrangeFiniteElements §6.2.
 
@@ -409,7 +431,8 @@ definite `Bⱼ` [BS, (7.1.7)–(7.1.8), p. 176, in the matrix form of Remark 7.1
 
 - **Positivity** (`spectrum_additiveSchwarz_mul_pos`). For positive definite `A` and `Bⱼ` and
   spanning `Iⱼ`, every eigenvalue of `B A` is positive [BS, Theorem 7.1.20, p. 178].
-- **The spectral bounds** (`additiveSchwarz_spectral_bounds`). If every `v` has a decomposition
+- **The spectral bounds** (`additiveSchwarz_spectral_bounds`). For positive definite `A` and
+  `Bⱼ`, if every `v` has a decomposition
   with `∑ⱼ vⱼᵀ Bⱼ vⱼ ≤ K₀ vᵀ A v` and every decomposition satisfies `vᵀ A v ≤ K₁ ∑ⱼ vⱼᵀ Bⱼ vⱼ`,
   then `K₀⁻¹ B⁻¹ ≤ A ≤ K₁ B⁻¹`, and the spectrum of `B A` lies in `[K₀⁻¹, K₁]` [BS,
   Theorem 7.1.20, (7.1.21)–(7.1.22), p. 178]. Route: §5.1 and the Rayleigh quotient of `B A` in
@@ -456,7 +479,7 @@ projections `Pᵢ` onto subspaces `Wᵢ`, the infimum over decompositions with `
   (4.22), p. 613, with the exact-solver form (4.26) of `c₀`, p. 614].
 
 **Checks.**
-- `sweep_zero`, a proved Check: with no subspaces the error operator is the identity.
+- With no subspaces the error operator is the identity.
 - Two lines in the plane at angle `π/3`: `‖E‖² = 1/4` and `c₀ = cot²(π/3) = 1/3`.
 - Two orthogonal lines: `(I − P₁)(I − P₀) = 0` and `c₀ = 0`.
 - Negative control: without spanning, `I − P₀` with a proper `W₀` has norm `1`.
@@ -487,12 +510,14 @@ projections `Pᵢ` onto subspaces `Wᵢ`, the infimum over decompositions with `
 
 ### 6.3 The optimal coarse space
 
-- **The optimal coarse space** (`isLeast_twoLevel_coarseSpace`). Let `‖I − T‖ < 1`, `dim V = n`
-  and `n_c < n`. Among coarse spaces of dimension `n_c`, the least value of
+- **The optimal coarse space** (`isLeast_twoLevel_coarseSpace`). Let `T` be any operator,
+  `dim V = n` and `n_c < n`. Among coarse spaces of dimension `n_c`, the least value of
   `‖(I − T)(I − Π_c)‖²` is `1 − μ_{n_c+1}`, where `μ_1 ≤ ⋯ ≤ μ_n` are the eigenvalues of `T̄`,
   and it is attained by the span of the eigenvectors of `μ_1, …, μ_{n_c}` [XZ, Theorem 5.6,
-  (5.19)–(5.20), pp. 622–623]. In Mathlib's decreasing order `μ_{n_c+1}` has index
-  `n − 1 − n_c`.
+  (5.19)–(5.20), pp. 622–623, where `‖I − T‖ < 1` is assumed]. In Mathlib's decreasing order
+  `μ_{n_c+1}` has index `n − 1 − n_c`. Route: `‖(I − T)(I − Π_c)‖²` is the largest value of
+  `1 − ⟨T̄ v, v⟩` over unit `v ⟂ V_c`, and the Courant–Fischer principle for `T̄` applies to every
+  `T`.
 
 **Checks.**
 - `isSelfAdjoint_symmetrized`, a proved Check: `T̄` is self-adjoint.
@@ -500,6 +525,7 @@ projections `Pᵢ` onto subspaces `Wᵢ`, the infimum over decompositions with `
   `n_c = 0, 1, 2` are `0.64, 0.25, 0.01`.
 - Negative control: for the same `T` and `n_c = 1`, the coarse space `span e₀` gives `0.64`, above
   the optimum `0.25` of `span e₁`.
+- `T = 2I`, where `‖I − T‖ = 1`: `T̄ = 0`, and every coarse space `V_c ≠ V` gives `1 = 1 − 0`.
 
 *Needs:* §6.2; Mathlib `LinearMap.IsSymmetric.eigenvalues`,
 `LinearMap.IsSymmetric.eigenvectorBasis`.
@@ -564,7 +590,10 @@ inner products `ãᵢ`, and `Rt i : Vᵢ → V` are the extension maps; index `0
 ### 7.4 Colouring
 
 - **Colouring** (`norm_le_of_card_row_support_le`). A symmetric matrix with entries in `[0, 1]`
-  and at most `N_c` nonzero entries in each row has `‖ε‖ ≤ N_c` [TW, Lemma 2.10, p. 47].
+  and at most `N_c` nonzero entries in each row has `‖ε‖ ≤ N_c` [TW, Lemma 2.10, p. 47]. The
+  hypothesis is the row count of the lemma, not the colouring of the subspaces that precedes it:
+  a colouring with `N_c` colours in which equal colours are orthogonal does not bound the number
+  of nonzero entries in a row.
 
 **Checks.**
 - The all-ones matrix of order `3` has `N_c = 3` and norm `3`, so the bound is attained.
@@ -591,10 +620,13 @@ point [BS, (7.4.1)–(7.4.10), pp. 186–187; TW, §§3.1–3.3, pp. 55–59, As
   stable decomposition from the partition of unity, the nodal interpolant of
   GalerkinMethodsAndLagrangeFiniteElements §5.1 and the colouring of §7.4.
 - **The linear bound.** For subdomains of diameter `Hᵢ` with overlap `δᵢ` and a colouring with
-  `N_c` colours, `κ(P_ad) ≤ C (1 + H/δ)` with `H/δ = maxᵢ Hᵢ/δᵢ`, in two and three dimensions,
-  and the linear dependence is sharp [TW, Theorem 3.13, p. 69, sharpness on p. 70; BS,
-  Remark 7.4.29, p. 191]. The multiplicative and hybrid variants converge at rates given by §7.3
-  [TW, p. 55].
+  `N_c` colours, `κ(P_ad) ≤ C (1 + H/δ)` with `H/δ = maxᵢ Hᵢ/δᵢ`, in two and three dimensions
+  [TW, Theorem 3.13, p. 69; BS, Remark 7.4.29, p. 191].
+- **Sharpness of the linear bound.** On the unit square, with nested uniform triangulations of
+  sizes `h = 2^(−k) < H = 2^(−K)`, the nonoverlapping partition equal to the coarse triangulation,
+  and `δ/h` at most a given `M`, there is `c > 0` depending only on `M` such that
+  `κ(P_ad) ≥ c H/δ` for all `K < k` [TW, p. 70, which prints `K > k`].
+- **Multiplicative and hybrid variants.** They converge at rates given by §7.3 [TW, p. 55].
 
 *Needs:* §§5.2, 7.2–7.4; GalerkinMethodsAndLagrangeFiniteElements §§2.2, 4.1, 5.1.
 
@@ -605,9 +637,8 @@ quasi-uniform mesh aligned with them, and the Schur complement S_h on the interf
 (7.5.1)–(7.5.4), pp. 191–192, and (7.5.18), p. 193].
 
 - **BPS.** `κ(B_BPS S_h) ≤ C (1 + ln(H/h))²` with `C` independent of `h`, `H` and the number of
-  subdomains, and the bound is sharp [BS, Theorem 7.6.20 and Remark 7.6.21, p. 201].
-- **Neumann–Neumann with a coarse space.** The same bound, sharp [BS, Theorem 7.7.16 and
-  Remark 7.7.17, p. 205].
+  subdomains [BS, Theorem 7.6.20, p. 201].
+- **Neumann–Neumann with a coarse space.** The same bound [BS, Theorem 7.7.16, p. 205].
 - **The averaging bounds** (`bddc_averaging_spectral_bounds`). If `J : H → W` is an isometric
   embedding, `E : W → H` satisfies `E ∘ J = id` and `‖E w‖ ≤ c ‖w‖`, then
   `‖u‖² ≤ ⟨E E* u, u⟩ ≤ c² ‖u‖²` [BS, (7.8.9)–(7.8.11), p. 207, and the proof of Lemma 7.8.13,
@@ -615,8 +646,8 @@ quasi-uniform mesh aligned with them, and the Schur complement S_h on the interf
   space of piecewise discrete harmonic functions continuous at the cross points in the inner
   product of S_c, `J` the inclusion and `E` the averaging operator P_Γ, `E E*` is
   B_BDDC S_h.
-- **BDDC.** `1 ≤ λ_min(B_BDDC S_h)` and `κ(B_BDDC S_h) ≤ C (1 + ln(H/h))²`, and the bound is sharp
-  [BS, Lemma 7.8.11, p. 207, Lemma 7.8.13, p. 208, Theorem 7.8.19 and Remark 7.8.20, p. 210].
+- **BDDC.** `1 ≤ λ_min(B_BDDC S_h)` and `κ(B_BDDC S_h) ≤ C (1 + ln(H/h))²` [BS, Lemma 7.8.11,
+  p. 207, Lemma 7.8.13, p. 208, Theorem 7.8.19, p. 210].
   Route: the averaging bounds with `c ≤ C (1 + ln(H/h))`.
 
 **Checks.**
@@ -741,6 +772,11 @@ under this roadmap.
 - **The fictitious space lemma and auxiliary space preconditioning** [XZ, Lemma 6.1, p. 633, and
   Theorem 6.3, p. 634].
 - **Inexact local and coarse solvers** for the domain decomposition methods of Layer 8.
+- **Lower bounds for the logarithmic bounds of §8.2**, which Brenner and Scott call sharp with
+  references to Brenner and Sung and to Brenner [BS, Remarks 7.6.21, 7.7.17 and 7.8.20,
+  pp. 201, 205, 210].
+- **Operation counts** of the multigrid and domain decomposition algorithms, which need a cost
+  model; §4.2 bounds the work only through its recursion.
 - **Rounding errors** and parallel complexity.
 
 ## Prior formalization
@@ -767,4 +803,6 @@ Its modules are a cited source, not the specification.
   Mathematical Sciences 95, Springer, 2016, chapter 11.
 - [TW] A. Toselli, O. Widlund, *Domain Decomposition Methods — Algorithms and Theory*, Springer
   Series in Computational Mathematics 34, Springer, 2005, chapters 2, 3 and 6.
-- [XZ] J. Xu, L. Zikatanov, Algebraic multigrid methods, *Acta Numerica* 26 (2017), 591–721.
+- [XZ] J. Xu, L. Zikatanov, Algebraic multigrid methods, *Acta Numerica* 26 (2017), 591–721;
+  numbers and pages are those of the journal version, whose numbering in Section 5 differs from
+  that of the arXiv preprint.
