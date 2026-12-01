@@ -7,22 +7,24 @@ public import TauCeti.Algebra.Category.CommAlgCat.Fppf
 # The functor of points: target signatures
 
 **This file is not the roadmap and is not exhaustive.** The definitive specification is
-`README.md`. This file states headline targets of the roadmap against the pinned Mathlib and
-Tau Ceti, each admitted with `sorry`, together with the definitions with real bodies that they
-need. An equivalence of categories is stated through the property that characterizes its
-essential image, rather than by admitting a data-valued definition.
+`README.md`. This file states headline targets against the pinned Mathlib and Tau Ceti,
+each admitted with `sorry`, together with the definitions with real bodies that they need.
+Native definitions use algebras and functors. LRS objects occur only in comparison targets.
 
-The affine site is `(CommAlgCat R)ᵒᵖ`; its presheaves have domain `(CommAlgCat R)ᵒᵖᵒᵖ`, so they
-are covariant in the test algebra.
+The affine site is `(CommAlgCat R)ᵒᵖ`; its presheaves have domain `(CommAlgCat R)ᵒᵖᵒᵖ`.
+The broad `Mathlib` import is for this signature-checking file. The implementation's native
+modules must use scheme-independent imports, with LRS comparison modules importing them.
 
-Headline targets of the roadmap that are not statable at the pins:
-
-* §3.1: `tangentSpaceEquivDifferentials` and `tangentSpaceEquivZariski` require the `A`-module
-  structure on `tangentSpace`, which is itself a target of §3.1;
-* §3.2: `formallySmooth_iff_points` requires the scheme-level `FormallySmooth` predicate supplied
-  by SchemeAndStackFoundations §4.1;
-* §6.3: `moduleEquivQuasicoherent`, and §6.4: `Module.isEquivalence_pullback_of_isLocallyBijective`,
-  require the carrier `Module F` of §6.1 and its pullback functor.
+Targets requiring new roadmap carriers and APIs remain specified in the README:
+* Layer 1's coherent fibred-category/pseudofunctor comparison;
+* Layer 2's coherent module families, ordinary-descent/coalgebra comparison and stack theorem;
+* §§3.5–3.7's native spaces, local rings, geometric predicates, nonaffine LFP/colimit criterion
+  and module consequences, and §4.5's absolute comparison;
+* §4.7's quasi-coherent-sheaf equivalence and §5.1's tangent module structure;
+* §§5.3–5.4's comparisons with scheme-level formal predicates supplied by
+  SchemeAndStackFoundations §4.1, and the native smooth/étale/unramified classes;
+* Layer 6's native geometric criteria, using the lifting maps below. The LRS criteria at the
+  end are comparison targets, not definitions or proofs of the native criteria.
 -/
 
 public section
@@ -33,62 +35,150 @@ open CategoryTheory Opposite AlgebraicGeometry Limits
 
 universe u
 
-/-! ## Layer 0: affine test sites and the points functor -/
-
 variable (R : Type u) [CommRing R]
 
-/-- The Zariski topology on the affine site `(CommAlgCat R)ᵒᵖ`, induced along `algSpec` from
-the big Zariski topology on schemes over `Spec R` (§0.1). -/
-noncomputable def zariskiTopology : GrothendieckTopology (CommAlgCat.{u} R)ᵒᵖ :=
-  (algSpec (CommRingCat.of R)).inducedTopology
-    (Scheme.zariskiTopology.over (Spec (CommRingCat.of R)))
+/-! ## Layer 0: algebraic affine sites -/
 
-/-- The points functor (§0.2): a scheme `X` over `Spec R` goes to the presheaf
-`A ↦ (Spec A ⟶ X over Spec R)` on the affine site. -/
-noncomputable def pointsFunctor :
-    Over (Spec (CommRingCat.of R)) ⥤ ((CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u) :=
-  yoneda ⋙ (Functor.whiskeringLeft _ _ _).obj (algSpec (CommRingCat.of R)).op
+/-- The algebra map to the principal localization used in §0.1's covering families. -/
+noncomputable def principalLocalizationMap (A : CommAlgCat.{u} R) (f : A) :
+    A ⟶ CommAlgCat.of R (Localization.Away f) :=
+  CommAlgCat.ofHom (IsScalarTower.toAlgHom R A (Localization.Away f))
+
+/-- The finite principal-localization covers whose denominators generate the unit ideal
+(§0.1). The empty family is allowed, so the zero algebra has its required empty cover. -/
+def zariskiPrecoverage : Precoverage (CommAlgCat.{u} R)ᵒᵖ where
+  coverings X := {S | ∃ (n : ℕ) (f : Fin n → X.unop),
+    Ideal.span (Set.range f) = ⊤ ∧
+    S = Presieve.ofArrows (fun i ↦ op (CommAlgCat.of R (Localization.Away (f i))))
+      (fun i ↦ (principalLocalizationMap R X.unop (f i)).op)}
+
+/-- The Zariski topology generated algebraically by finite principal-localization covers
+(§0.1), without reference to `Scheme` or `algSpec`. -/
+def zariskiTopology : GrothendieckTopology (CommAlgCat.{u} R)ᵒᵖ :=
+  (zariskiPrecoverage R).toGrothendieck
+
+/-- The algebraic fpqc covering families: finitely many flat maps whose product is
+faithfully flat (§0.1). The algebra structures are those of the specified maps. -/
+def fpqcPrecoverage : Precoverage (CommAlgCat.{u} R)ᵒᵖ where
+  coverings X := {S | ∃ (n : ℕ) (B : Fin n → CommAlgCat.{u} R) (f : ∀ i, X.unop ⟶ B i),
+    (∀ i, letI : Algebra X.unop (B i) := (f i).hom.toRingHom.toAlgebra
+          Module.Flat X.unop (B i)) ∧
+    (letI : Algebra X.unop (Π i, B i) := (RingHom.pi fun i ↦ (f i).hom.toRingHom).toAlgebra
+     Module.FaithfullyFlat X.unop (Π i, B i)) ∧
+    S = Presieve.ofArrows (fun i ↦ op (B i)) (fun i ↦ (f i).op)}
+
+/-- The fpqc topology generated by the algebraic covering families of §0.1. -/
+def fpqcTopology : GrothendieckTopology (CommAlgCat.{u} R)ᵒᵖ :=
+  (fpqcPrecoverage R).toGrothendieck
+
+/-- The algebraic fppf families are fpqc families whose constituent maps are finitely
+presented (§0.1). This condition concerns arrows in the presieve, before sieve generation. -/
+def fppfPrecoverageAlgebraic : Precoverage (CommAlgCat.{u} R)ᵒᵖ where
+  coverings X := {S | S ∈ fpqcPrecoverage R X ∧
+    ∀ (Y : (CommAlgCat.{u} R)ᵒᵖ) (f : Y ⟶ X), S f →
+      letI : Algebra X.unop Y.unop := f.unop.hom.toRingHom.toAlgebra
+      Algebra.FinitePresentation X.unop Y.unop}
+
+/-- The fppf topology defined algebraically in §0.1; equality with the existing LRS-induced
+site is a separate §4.1 comparison theorem. -/
+def fppfTopologyAlgebraic : GrothendieckTopology (CommAlgCat.{u} R)ᵒᵖ :=
+  (fppfPrecoverageAlgebraic R).toGrothendieck
+
+/-- The native affine topologies have the expected refinement order (§0.1). -/
+theorem affineTopology_le :
+    zariskiTopology R ≤ fppfTopologyAlgebraic R ∧
+      fppfTopologyAlgebraic R ≤ fpqcTopology R := by
+  sorry
 
 variable {R}
 
-/-- A morphism of schemes over `Spec R` is determined by its action on `A`-points (§0.2). -/
-theorem pointsFunctor_faithful : (pointsFunctor R).Faithful := by
-  sorry
+/-! ## Layer 3: open and closed subfunctors and FOP schemes -/
 
-/-- Every natural transformation of points functors comes from a morphism of schemes over
-`Spec R` (§0.2). -/
-theorem pointsFunctor_full : (pointsFunctor R).Full := by
-  sorry
-
-/-! ## Layer 1: open and closed subfunctors -/
-
-/-- A subfunctor `G ⊆ F` is open (§1.2) if at every point `x ∈ F(A)` there is an ideal
-`I ⊆ A` such that `F(φ) x ∈ G(B)` exactly when `φ(I)` generates the unit ideal of `B`; that is,
-the pullback of `G` along `x` is `D(I)`. -/
+/-- A subfunctor is open if its pullback at every algebra-valued point is an algebraic
+open `D(I)` (§3.2). That open need not itself be affine. -/
 def IsOpenSubfunctor {F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} (G : Subfunctor F) : Prop :=
   ∀ (A : CommAlgCat.{u} R) (x : F.obj (op (op A))), ∃ I : Ideal A,
     ∀ (B : CommAlgCat.{u} R) (φ : A ⟶ B),
       F.map φ.op.op x ∈ G.obj (op (op B)) ↔ Ideal.map φ.hom.toRingHom I = ⊤
 
-/-- A subfunctor `G ⊆ F` is closed (§1.2) if at every point `x ∈ F(A)` there is an ideal
-`I ⊆ A` such that `F(φ) x ∈ G(B)` exactly when `φ` kills `I`; that is, the pullback of `G`
-along `x` is `V(I)`. -/
+/-- A subfunctor is closed if its pullback at every algebra-valued point is the quotient
+subfunctor `V(I)` (§3.2). -/
 def IsClosedSubfunctor {F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} (G : Subfunctor F) : Prop :=
   ∀ (A : CommAlgCat.{u} R) (x : F.obj (op (op A))), ∃ I : Ideal A,
     ∀ (B : CommAlgCat.{u} R) (φ : A ⟶ B),
       F.map φ.op.op x ∈ G.obj (op (op B)) ↔ ∀ a ∈ I, φ.hom a = 0
 
-/-- A family of subfunctors is Zariski-jointly surjective (§1.3) if every point `x ∈ F(A)`
-lies, after restriction to the members of some Zariski cover of `A`, in one of the `U i`. -/
+/-- Every point belongs locally for the algebraic Zariski topology to a member of the
+family (§3.2), including the empty covering condition at the zero algebra. -/
 def JointlySurjectiveZariski {F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} {ι : Type u}
     (U : ι → Subfunctor F) : Prop :=
   ∀ (A : CommAlgCat.{u} R) (x : F.obj (op (op A))),
     Sieve.generate (fun B (φ : B ⟶ op A) => ∃ i, F.map φ.op x ∈ (U i).obj (op B)) ∈
       zariskiTopology R (op A)
 
-/-- A morphism `f : Y ⟶ X` over `Spec R` is an open immersion iff `pointsFunctor f` is, up to
-an isomorphism of its source, the inclusion of an open subfunctor (§1.3). The isomorphism must
-identify `pointsFunctor f` with the inclusion itself. -/
+/-- A FOP scheme is intrinsically a Zariski sheaf with an open affine cover (§3.3). -/
+structure IsLocallyRepresentable (F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u) : Prop where
+  isSheaf : Presheaf.IsSheaf (zariskiTopology R) F
+  exists_cover : ∃ (ι : Type u) (U : ι → Subfunctor F),
+    (∀ i, IsOpenSubfunctor (U i)) ∧ (∀ i, (U i).toFunctor.IsRepresentable) ∧
+      JointlySurjectiveZariski U
+
+variable (R) in
+/-- The category of FOP schemes over `R` (§3.3), with its carrier supplied entirely by
+algebraic sheaves rather than LRS-schemes. -/
+abbrev LocallyRepresentable :=
+  ObjectProperty.FullSubcategory fun F : Sheaf (zariskiTopology R) (Type u) =>
+    IsLocallyRepresentable F.obj
+
+/-- Affine functors are FOP schemes by native algebraic subcanonicity (§3.5). -/
+theorem isLocallyRepresentable_of_isRepresentable
+    (F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u) [F.IsRepresentable] :
+    IsLocallyRepresentable F := by
+  sorry
+
+/-- FOP schemes are closed under functor-category fibre products (§3.5). -/
+theorem isLocallyRepresentable_pullback
+    {F G H : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} (α : F ⟶ H) (β : G ⟶ H)
+    (hF : IsLocallyRepresentable F) (hG : IsLocallyRepresentable G)
+    (hH : IsLocallyRepresentable H) : IsLocallyRepresentable (pullback α β) := by
+  sorry
+
+/-! ## Layer 4: the bridge to the ringed space definition -/
+
+variable (R) in
+/-- The LRS comparison functor (§4.1): an LRS-scheme over `Spec R` gives its algebra-valued
+points. It is not an input to any native definition above. -/
+noncomputable def pointsFunctor :
+    Over (Spec (CommRingCat.of R)) ⥤ ((CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u) :=
+  yoneda ⋙ (Functor.whiskeringLeft _ _ _).obj (algSpec (CommRingCat.of R)).op
+
+/-- The algebraic Zariski topology agrees with the LRS-induced topology (§4.1). -/
+theorem zariskiTopology_eq_induced :
+    zariskiTopology R = (algSpec (CommRingCat.of R)).inducedTopology
+      (Scheme.zariskiTopology.over (Spec (CommRingCat.of R))) := by
+  sorry
+
+/-- The native fppf topology agrees with Tau Ceti's existing affine fppf site (§4.1). -/
+theorem fppfTopologyAlgebraic_eq :
+    fppfTopologyAlgebraic R = TauCeti.CommAlgCat.fppfTopology R := by
+  sorry
+
+/-- The algebraic fpqc topology agrees with the LRS-induced topology (§4.1). -/
+theorem fpqcTopology_eq_induced :
+    fpqcTopology R = (algSpec (CommRingCat.of R)).inducedTopology
+      (Scheme.fpqcTopology.over (Spec (CommRingCat.of R))) := by
+  sorry
+
+/-- LRS morphisms are determined by their action on algebra-valued points (§4.1). -/
+theorem pointsFunctor_faithful : (pointsFunctor R).Faithful := by
+  sorry
+
+/-- Natural transformations between LRS points functors come from LRS morphisms (§4.1). -/
+theorem pointsFunctor_full : (pointsFunctor R).Full := by
+  sorry
+
+/-- The LRS immersion dictionary identifies the actual morphism with an open-subfunctor
+inclusion (§4.3), not just its source with an abstract isomorphic subfunctor. -/
 theorem IsOpenImmersion.iff_pointsFunctor {X Y : Over (Spec (CommRingCat.of R))} (f : Y ⟶ X) :
     IsOpenImmersion f.left ↔
       ∃ G : Subfunctor ((pointsFunctor R).obj X), IsOpenSubfunctor G ∧
@@ -96,8 +186,8 @@ theorem IsOpenImmersion.iff_pointsFunctor {X Y : Over (Spec (CommRingCat.of R))}
           (pointsFunctor R).map f = e.hom ≫ G.ι := by
   sorry
 
-/-- A morphism `f : Y ⟶ X` over `Spec R` is a closed immersion iff `pointsFunctor f` is, up to
-an isomorphism of its source, the inclusion of a closed subfunctor (§1.3). -/
+/-- The LRS closed-immersion dictionary identifies the actual morphism with a closed
+subfunctor inclusion (§4.3). -/
 theorem IsClosedImmersion.iff_pointsFunctor {X Y : Over (Spec (CommRingCat.of R))}
     (f : Y ⟶ X) :
     IsClosedImmersion f.left ↔
@@ -106,61 +196,90 @@ theorem IsClosedImmersion.iff_pointsFunctor {X Y : Over (Spec (CommRingCat.of R)
           (pointsFunctor R).map f = e.hom ≫ G.ι := by
   sorry
 
-/-! ## Layer 2: the front door -/
-
-/-- A presheaf on the affine site is locally representable (§2.1) if it is a Zariski sheaf
-with a Zariski-jointly surjective family of open subfunctors, each representable. -/
-structure IsLocallyRepresentable (F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u) : Prop where
-  isSheaf : Presheaf.IsSheaf (zariskiTopology R) F
-  exists_cover : ∃ (ι : Type u) (U : ι → Subfunctor F),
-    (∀ i, IsOpenSubfunctor (U i)) ∧ (∀ i, (U i).toFunctor.IsRepresentable) ∧
-      JointlySurjectiveZariski U
-
-variable (R) in
-/-- The full subcategory of Zariski sheaves on the affine site whose underlying presheaves are
-locally representable (§2.1); the target of the front-door equivalence `schemeEquiv`. -/
-abbrev LocallyRepresentable :=
-  ObjectProperty.FullSubcategory fun F : Sheaf (zariskiTopology R) (Type u) =>
-    IsLocallyRepresentable F.obj
-
-/-- The points functor of a scheme over `Spec R` is locally representable (§2.2). -/
+/-- The points functor of an LRS-scheme is a FOP scheme (§4.4). -/
 theorem pointsFunctor_isLocallyRepresentable (X : Over (Spec (CommRingCat.of R))) :
     IsLocallyRepresentable ((pointsFunctor R).obj X) := by
   sorry
 
-/-- The locally representable presheaves are exactly those isomorphic to the points functor of
-a scheme over `Spec R` (§2.2). With `pointsFunctor_full` and `pointsFunctor_faithful` this is
-the equivalence `schemeEquiv`. -/
+/-- The essential image of the actual LRS points functor is exactly the native FOP schemes
+(§4.4). Together with full faithfulness, this specifies the comparison equivalence. -/
 theorem isLocallyRepresentable_iff (F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u) :
     IsLocallyRepresentable F ↔
       ∃ X : Over (Spec (CommRingCat.of R)), Nonempty ((pointsFunctor R).obj X ≅ F) := by
   sorry
 
-/-! ## Layer 4: valuative criteria in points form -/
+/-! ## Layer 5: The infinitesimal theory -/
 
-/-- A quasi-compact morphism is universally closed iff its base changes to the affine spaces
-`𝔸ⁿ_Y` are closed (§4.2; Stacks Lemma 32.14.2, 05JX). -/
+/-- The quotient-algebra arrow used by the native infinitesimal lifting map (§5.3). -/
+def quotientMap (A : CommAlgCat.{u} R) (I : Ideal A) : A ⟶ CommAlgCat.of R (A ⧸ I) :=
+  CommAlgCat.ofHom (Ideal.Quotient.mkₐ R I)
+
+/-- The native square-zero lifting map (§5.3), defined on functors of algebras without
+requiring LRS-schemes or the FOP/LRS equivalence. -/
+def liftingMap {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} (α : F ⟶ G)
+    (A : CommAlgCat.{u} R) (I : Ideal A) : F.obj (op (op A)) →
+      {p : F.obj (op (op (CommAlgCat.of R (A ⧸ I)))) × G.obj (op (op A)) //
+        α.app _ p.1 = G.map (quotientMap A I).op.op p.2} :=
+  fun x ↦ ⟨(F.map (quotientMap A I).op.op x, α.app _ x),
+    ConcreteCategory.congr_hom (α.naturality (quotientMap A I).op.op) x⟩
+
+/-- Formal smoothness is surjectivity of the native square-zero lifting maps (§5.3). -/
+def FormallySmooth {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} (α : F ⟶ G) : Prop :=
+  ∀ (A : CommAlgCat.{u} R) (I : Ideal A), I ^ 2 = ⊥ → Function.Surjective (liftingMap α A I)
+
+/-- Formal unramifiedness is injectivity of the native square-zero lifting maps (§5.3). -/
+def FormallyUnramified {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} (α : F ⟶ G) : Prop :=
+  ∀ (A : CommAlgCat.{u} R) (I : Ideal A), I ^ 2 = ⊥ → Function.Injective (liftingMap α A I)
+
+/-- Formal étaleness is bijectivity of the native square-zero lifting maps (§5.3). -/
+def FormallyEtale {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} (α : F ⟶ G) : Prop :=
+  ∀ (A : CommAlgCat.{u} R) (I : Ideal A), I ^ 2 = ⊥ → Function.Bijective (liftingMap α A I)
+
+/-- Formal étaleness is formal smoothness together with formal unramifiedness (§5.3). -/
+theorem formallyEtale_iff {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} (α : F ⟶ G) :
+    FormallyEtale α ↔ FormallySmooth α ∧ FormallyUnramified α := by
+  constructor
+  · intro h
+    exact ⟨fun A I hI ↦ (h A I hI).2, fun A I hI ↦ (h A I hI).1⟩
+  · rintro ⟨hs, hu⟩ A I hI
+    exact ⟨hu A I hI, hs A I hI⟩
+
+/-! ## Layer 6: valuative criteria in points form -/
+
+/-- The canonical map from a domain algebra to its fraction field (§6.1). -/
+noncomputable def fractionMap (V : CommAlgCat.{u} R) [IsDomain V] :
+    V ⟶ CommAlgCat.of R (FractionRing V) :=
+  CommAlgCat.ofHom (IsScalarTower.toAlgHom R V (FractionRing V))
+
+/-- The native valuative lifting map (§6.1). Restrict `V` to valuation rings when imposing
+existence, uniqueness or bijectivity. -/
+noncomputable def valuativeMap {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} (α : F ⟶ G)
+    (V : CommAlgCat.{u} R) [IsDomain V] : F.obj (op (op V)) →
+      {p : F.obj (op (op (CommAlgCat.of R (FractionRing V)))) × G.obj (op (op V)) //
+        α.app _ p.1 = G.map (fractionMap V).op.op p.2} :=
+  fun x ↦ ⟨(F.map (fractionMap V).op.op x, α.app _ x),
+    ConcreteCategory.congr_hom (α.naturality (fractionMap V).op.op) x⟩
+
+/-- The LRS comparison target for §6.2's native affine-space criterion (Stacks 05JX). -/
 theorem universallyClosed_iff_isClosedMap_affineSpace {X Y : Scheme.{u}} (f : X ⟶ Y)
     [QuasiCompact f] :
     UniversallyClosed f ↔
       ∀ n : ℕ, IsClosedMap (pullback.snd f (𝔸(ULift.{u} (Fin n); Y) ↘ Y)) := by
   sorry
 
-/-- Over a locally Noetherian base, a morphism of finite type is universally closed iff every
-valuative square with a discrete valuation ring has a lift (§4.2; Stacks Lemma 32.15.4,
-05JY). -/
+/-- The LRS comparison target for §6.2's native DVR criterion (Stacks 05JY). -/
 theorem universallyClosed_iff_dvr {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsLocallyNoetherian Y] [LocallyOfFiniteType f] [QuasiCompact f] :
     UniversallyClosed f ↔
       ∀ (S : ValuativeCommSq f) [IsDiscreteValuationRing S.R], S.commSq.HasLift := by
   sorry
 
-/-! ## Layer 5: moduli-flavoured representability -/
+/-! ## Layer 7: moduli-flavoured representability -/
 
-/-- The Grassmannian functor of rank-`k` projective quotients of a finite module is locally
-representable (§5.2). -/
+/-- The Grassmannian functor is a FOP scheme for every module, by native algebraic chart
+constructions (§7.2); finite generation is not a representability hypothesis. -/
 theorem Module.Grassmannian.isLocallyRepresentable (M : Type u) [AddCommGroup M] [Module R M]
-    [Module.Finite R M] (k : ℕ) :
+    (k : ℕ) :
     IsLocallyRepresentable
       (unopUnop (CommAlgCat.{u} R) ⋙ Module.Grassmannian.functor (R := R) (M := M) k) := by
   sorry
