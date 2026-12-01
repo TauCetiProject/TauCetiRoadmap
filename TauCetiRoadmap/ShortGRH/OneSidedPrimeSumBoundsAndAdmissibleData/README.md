@@ -46,7 +46,7 @@ theorems, and the route's proofs are stated on them.
 The roadmaps of the family that prove the inputs are:
 `DivisibilityOfThetaDerivatives` (divisibility of jets of theta functions of CM lattices, the field and its characters,
 the integral vacuum vector), `ThetaLiftChainsAndTheSeesawIdentity` (source forms, target forms, chains of lifts, the
-Poincaré map and the seesaw identity), `CompositeThetaLiftsAndShortForms` (the divisibility and the size of the
+Poincaré map and the chain identity), `CompositeThetaLiftsAndShortForms` (the divisibility and the size of the
 composite lift and the short source forms, the inputs of Theorem A), `SecondMomentsOfPoincareSeries` and
 `RemainingAndMainTermsOfSecondMoments` (the second moment of the Poincaré map, the input of Theorem B),
 `DeterminantsOfThetaLiftChains` (norms of chains, their determinants, auxiliary forms and Theorem C),
@@ -125,7 +125,7 @@ For a Dirichlet character `ψ`, `L(s, ψ)` is Mathlib's `DirichletCharacter.LFun
 | `Ḡ, ρ, e₀, 𝒫` | the finite group `∏ GL_r(𝔽_w)` over the chosen places (there `𝖦`), its action on forms of principal level on `Y₀`, the central idempotent of the good forms, the Poincaré map | ThetaLiftChainsAndTheSeesawIdentity §2.5 (`Ḡ`, `e₀`), §2.7 (`ρ`), §2.19 (`𝒫`); 5.2 |
 | `Θ_ξ, Z(ξ)` | the chain of `m` lifts with twist `ξ` on the target forms, `Z(ξ) = det(Θ_ξ^*Θ_ξ)` | ThetaLiftChainsAndTheSeesawIdentity §2.15; 5.1 |
 | `J_m(ξ), ι_ξ, B_ξ(Ψ)` | the level of the forms on `Y_m` for the twist `ξ`; the chain of lifts from `Y₀` to `Y_m` (`ι_ξ = Θ_ξ`); the composite lift with chain datum `Ψ` | ThetaLiftChainsAndTheSeesawIdentity §§2.6, 2.12, 2.15; 5.1, 5.2 |
-| `gain_ℓ, err_ℓ, g_ℓ, c_B, c_ss, s𝔭, 𝒮_int` | the divisibility asked at `ℓ`, the allowed error, `⌊gain_ℓ − err_ℓ⌋`, `∏ ℓ^{−g_ℓ}`, the seesaw constant, the normalised Poincaré map translated by `s ∈ Ḡ`, the ramified source forms integral at every pair | 5.2 |
+| `gain_ℓ, err_ℓ, g_ℓ, c_B, c_ss, s𝔭, 𝒮_int` | the divisibility asked at `ℓ`, the allowed error, `⌊gain_ℓ − err_ℓ⌋`, `∏ ℓ^{−g_ℓ}`, the constant of the chain identity, the normalised Poincaré map translated by `s ∈ Ḡ`, the ramified source forms integral at every pair | 5.2 |
 | `‖·‖²_σ` | the squared norm of the conjugate by `σ ∈ Aut(ℂ)` | 1.3, 5.1 |
 | `disc(B), 𝒪_F·y` | the discriminant of a lattice `B ⊂ ℚ^C` (the Gram determinant of a basis for `G`); the `𝒪_F`-module spanned by a family `y` | 7.1 |
 | `habs(z)` | the absolute logarithmic Weil height of an algebraic number `z` | 7.2 |
@@ -1002,7 +1002,7 @@ Let `D` be admissible data. Let `S` be the set of primes `ℓ < x₁` with `χ_K
 - The Poincaré map of the data is `𝒫 = 𝒫_{g,t}` (ThetaLiftChainsAndTheSeesawIdentity §2.19) for the archimedean point
   `g` of `U(Y₀)` and the linear form `t` fixed in SecondMomentsOfPoincareSeries §5.3 (b), for which `𝒫` is a Poincaré
   series of the Bessel function.
-- Fix `c_ss ∈ ℂ^×` as given by the seesaw identity (ThetaLiftChainsAndTheSeesawIdentity §3.20) for this `t` and this
+- Fix `c_ss ∈ ℂ^×` as given by the chain identity (ThetaLiftChainsAndTheSeesawIdentity §3.20) for this `t` and this
   `g`: for every twist `ξ` there is a chain datum `Ψ` of `ξ` with `ι_ξ(𝒫φ) = c_ss·B_ξ(Ψ)φ` for every `φ ∈ 𝒮_ram`, where
   `ι_ξ = Θ_ξ` is the chain of lifts from `Y₀` to `Y_m` and `B_ξ(Ψ)` the composite lift (§2.12 there). The constant of
   §3.20 depends on `(g, t)`; `c_ss` is the one for the pair just fixed.
@@ -1014,7 +1014,7 @@ Facts: (a) `|c_B|_ℓ = ℓ^{g_ℓ}` for every prime `ℓ`, and `g_ℓ = 0` for 
 at the identity of `Ḡ`, and the image of `s𝔭` is `#Ḡ·e₀ρ(s)𝒫(𝒮_ram)`.
 
 *Needs:* 3.2, 3.3, 4.1; ThetaLiftChainsAndTheSeesawIdentity §2.8 (the source forms and the ramified ones), §2.7 (the
-target forms and the action `ρ`), §2.5 (`Ḡ` and `e₀`), §2.19 (the Poincaré map `𝒫_{g,t}`), §3.20 (the seesaw identity
+target forms and the action `ρ`), §2.5 (`Ḡ` and `e₀`), §2.19 (the Poincaré map `𝒫_{g,t}`), §3.20 (the chain identity
 with its constant); SecondMomentsOfPoincareSeries §5.3 (the point `g` and the form `t` of the data);
 CompositeThetaLiftsAndShortForms §2.1 (the gains `gain_ℓ`), §2.4 (integral source forms), §4.9 (the divisibility of the
 composite lift with its numbers `err_ℓ`).
@@ -1030,7 +1030,7 @@ composite lift with its numbers `err_ℓ`).
 normalised Poincaré map have chains of lifts bounded at every conjugate by the main amount less `m·rem`, and an index
 bound for families of such images.
 
-*Method of the formal proof:* (a) the short source forms span `𝒮_ram`; for such `φ` the seesaw identity writes
+*Method of the formal proof:* (a) the short source forms span `𝒮_ram`; for such `φ` the chain identity writes
 `ι_1(c_ss^{−1}𝒫φ)` as a composite lift, whose values have squared norm at most
 `exp(u_E + h_main − m·rem + 2Σ_{ℓ∈S} gain_ℓ log ℓ + u_E)` at every conjugate; passing to `#Ḡ·e₀ρ(s)` adds `x^{99}`;
 the factor `c_B` adds `2 log c_B`, and 5.2 (c) cancels the gains; `x^{99} + 4u_E + 2b ≤ f·a·(log b)⁴`. (b) At a pair
@@ -1049,7 +1049,7 @@ Let `D` be admissible data.
 *Needs:* 1.1, 1.3, 3.3, 4.1, 4.2, 5.1, 5.2; CompositeThetaLiftsAndShortForms §§2.11, 4.9, 5.4, 5.5, 5.7 (from §5.7
 the short source forms span `𝒮_ram`; from §5.4 the size of the composite lift on short forms; from §5.5 the size and
 integrality of `#Ḡ·e₀ρ(s)` applied to a form; from §4.9 the local divisibility of the composite lift; from §2.11
-`dim 𝒮_ram ≥ (1 − f/(N − 1)) dim 𝒮`); ThetaLiftChainsAndTheSeesawIdentity §3.20 (the seesaw identity).
+`dim 𝒮_ram ≥ (1 − f/(N − 1)) dim 𝒮`); ThetaLiftChainsAndTheSeesawIdentity §3.20 (the chain identity).
 
 [ShortProof], `New/Reduction/ShortAndEnough` (`New.Data.span_short_integralRamified_eq_top`,
 `New.Data.indexLe_normalizedPoincare`, `New.Data.normalizedPoincare_mem_integralVectors`,
@@ -1584,7 +1584,7 @@ poles in `Re s > 0`, its size and its explicit formula; Mathlib `DirichletCharac
 
 ### Not owned here
 
-- the objects of Layer 5 (spaces, source and target forms, chains of lifts, the Poincaré map, the seesaw identity):
+- the objects of Layer 5 (spaces, source and target forms, chains of lifts, the Poincaré map, the chain identity):
   ThetaLiftChainsAndTheSeesawIdentity;
 - the proofs of the inputs of Theorems A and B: CompositeThetaLiftsAndShortForms; SecondMomentsOfPoincareSeries with
   RemainingAndMainTermsOfSecondMoments and PairsOfFramesAtOnePlace;

@@ -1376,11 +1376,12 @@ diagonal, a path datum on the new path.
 *Origin:* particular to this proof: the period of a path datum is carried from the first path to the last by `m²` turns,
 each with a constant whose modulus is a ratio of Hecke values.
 
-*Method of the formal proof:* a diagonal turn takes three steps. The seesaw of periods first rewrites the period as an
-integral over the group of `Ỹ^{j+1}_j = Y^{j+1}_j`, the one space that the old and the new path share; the added line
-enters there through its own theta kernel. The flip of the pair of the line and the square law of 3.12 then interchange
-the lift and the transposed lift, and the seesaw, applied again, returns a period on the new path. For (b), compose
-along the turns of 5.1, starting from the last path; the constants multiply.
+*Method of the formal proof:* a diagonal turn takes three steps. By the proportionality of periods, the period is
+first rewritten as an integral over the group of `Ỹ^{j+1}_j = Y^{j+1}_j`, the one space that the old and the new
+path share; the added line enters there through its own theta kernel. The flip of the pair of the line and the
+square law of 3.12 then interchange the lift and the transposed lift, and the proportionality of periods, applied
+again, returns a period on the new path. For (b), compose along the turns of 5.1, starting from the last path; the
+constants multiply.
 
 (a) For `i, j < m` there are `c(ϑ) ≠ 0` of modulus `R^turn_{ij}` up to a norm power such that every turn at `(i, j)`
 transfers periods with factor `#(O_E/𝔪(ϑ))^{2n_m}` and constants `c`.
@@ -1388,7 +1389,8 @@ transfers periods with factor `#(O_E/𝔪(ϑ))^{2n_m}` and constants `c`.
 (b) There are `c(ϑ) ≠ 0` of modulus `∏_{0≤i,j<m} R^turn_{ij}` up to a norm power such that the pair (first path, last
 path) transfers periods with factor `#(O_E/𝔪(ϑ))^{2n_m·m²}` and constants `c`.
 
-*Needs:* 5.1, 5.3, 5.8; 3.12; WeilRepresentationsOnBanachSpacesOfData §§6.8, 7.4 (the seesaw of periods. Take two families of characters over real
+*Needs:* 5.1, 5.3, 5.8; 3.12; WeilRepresentationsOnBanachSpacesOfData §§6.8, 7.4 (the proportionality of periods.
+Take two families of characters over real
 edges, in the sense of the background entry of 3.12: one with polynomial `Φ` for a pair `S → T`, one with polynomial
 `Φ′` for a pair `T′ → S′`. Let the index `o` run over a set and `i` over finite sets `W_o`, with moduli `𝔪_o`,
 coefficients `u_{o,i}`, numbers `c_o`, forms `y_{o,i}` on `S` and `f_{o,i}` on `S′` of the types of the edges, moderate

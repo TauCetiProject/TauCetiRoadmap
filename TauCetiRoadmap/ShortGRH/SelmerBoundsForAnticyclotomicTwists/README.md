@@ -26,7 +26,7 @@ whose reductions modulo each power of `ℓ` have zero local Tate cup product wit
 the class, under every pairing that is equivariant modulo that power; pairings that are equivariant integrally
 contribute nothing, by the orthogonality of the Bloch–Kato conditions. The bound is explicit, linear in the rank of
 the lattice and uniform in `ℓ`; the power of `ℓ` that makes the cup products vanish does not depend on the rank in the
-essential cases. The proof uses Kisin modules over Kummer charts.
+essential cases. The proof uses value-field modules over Kummer charts.
 
 The standard theory is the reference, and Layer 6 states the results on its objects. A module of cocycles that is cut
 out by the crystalline relations of a lattice potentially crystalline above `ℓ`, and normalised at an element acting
@@ -748,9 +748,9 @@ Prove that for all `c ∈ C`, `c′ ∈ C′` the pairing gives a scaled cup cob
 ### 3.3a The walk: cuts, standard points, stops and safe moves
 
 *Origin:* particular to this proof: the cup product of the cocycles of two paired sides becomes a coboundary, after an
-explicit power of `p`, once points of the Kisin modules of the two extensions are chosen at a set of letters (the cuts)
-and joined along Frobenius orbits by moves whose pairings are small. This section states the objects and the lemmas of
-that method which 3.3, 3.4, 3.5, 3.6 and 3.7 use.
+explicit power of `p`, once points of the value-field modules of the two extensions are chosen at a set of letters
+(the cuts) and joined along Frobenius orbits by moves whose pairings are small. This section states the objects and
+the lemmas of that method which 3.3, 3.4, 3.5, 3.6 and 3.7 use.
 
 *Method of the formal proof:* (a) solves `(φ − 1)y = B(w, φx′ − w′) + B(x, w′ − x′)` in `𝕎 ⊗ ℤ/p^m(1)` and corrects
 the natural cochain by `y`; the safe moves make the corrected cochain fixed by `φ` up to small terms, hence constant.
@@ -764,11 +764,13 @@ shows that a power of `z` lifts constants modulo a power of `p` and removes the 
 Let `k` be a Kummer chart of `Γ` with ring `Λ[[z]]`, and `(O, ζ)`, `e`, `f`, `d` as in 3.2. Write `𝕎 = W(ℂ_p^♭)`, `φ`
 for its Frobenius, `τ = [ε^{1/p}] − 1`, `Fil^n = Fil^n B_dR` for `n ∈ ℤ`, and `[P] = 1` if `P` holds, `0` otherwise.
 
-**Kisin modules, orders and depth.** The name *Kisin module* is the route's, as in
-CrystallineRepresentationsAndKisinModules §5.6, where it is set against the Breuil–Kisin modules of the literature; no
-section identifies the modules below with those. Let `L` be a lattice over `O` that is crystalline over `Γ′`, with a
-finite set
-`U_L(i) ⊂ ℤ` for each letter `i` that contains the jumps of `L` at the embeddings over `i`.
+**Value-field modules, orders and depth.** The localised value-field module `𝒩(L)` below consists, like the
+value-field module of CrystallineRepresentationsAndKisinModules §5.6, of elements on which every form takes values in
+the value field `𝒦₀`; [ShortProof] calls both of them Kisin modules, `𝒩(L)` being
+`New.Lift.KummerChart.JumpLattice.kisinLoc`. That section sets the value-field module against the Breuil–Kisin
+modules of the literature; no section identifies the modules below with those. Let `L` be a lattice over `O` that is
+crystalline over `Γ′`, with a finite set `U_L(i) ⊂ ℤ` for each letter `i` that contains the jumps of `L` at the
+embeddings over `i`.
 
 - `M(L) = 𝕎 ⊗_{ℤ_p} L`, on which `φ` acts through `𝕎` and `Γ` diagonally. `M(L)_i`, the *part at the letter* `i`, is
   the submodule on which `1 ⊗ ζ` acts as the Teichmüller lift `[i]`; `M(L)` is the direct sum of the `M(L)_i`, and
@@ -777,10 +779,10 @@ finite set
   *type* `u` at `i` if `μ((1 ⊗ x)_i) ∈ Fil^{−u}` for all `x ∈ L`.
 - `𝒩_A(L)` is the `A_inf`-module of the `x ∈ M(L)` such that, for some product `r` of elements `φ^a(E)`, `a ≥ 0`, some
   power of `τ` multiplies `rx` into `A_inf ⊗ L`, and `μ(φ^n(rx)) ∈ B_dR^+` for all `n ≥ 1` and all forms `μ`. The
-  *localised Kisin module* `𝒩(L)` is the `Λ[[z]]`-module of the `x ∈ 𝒩_A(L)` with `μ(x) ∈ 𝒦₀` for all forms `μ`. Here
-  `𝒦₀` is the subfield of `B_dR` generated, over the subfield of `ℚ̄_p` fixed by `j(Γ′)`, by `Λ[[z]]` and by the ring of
-  the elements of `B^+ = A_max[1/p]` whose multiplication commutes with every `Λ[[z]]`-linear endomorphism of `B^+` that
-  preserves the image of `A_max`.
+  *localised value-field module* `𝒩(L)` is the `Λ[[z]]`-module of the `x ∈ 𝒩_A(L)` with `μ(x) ∈ 𝒦₀` for all forms
+  `μ`. Here `𝒦₀` is the subfield of `B_dR` generated, over the subfield of `ℚ̄_p` fixed by `j(Γ′)`, by `Λ[[z]]` and
+  by the ring of the elements of `B^+ = A_max[1/p]` whose multiplication commutes with every `Λ[[z]]`-linear
+  endomorphism of `B^+` that preserves the image of `A_max`.
 - *Orders* are a function `o(a, u) ∈ ℤ` of a *level* `a ≥ 0` (it stands for the prime `φ^a(E)`) and of `u ∈ ℤ`. An
   `x ∈ M(L)` *has orders* `o` at `i` if `x ∈ 𝒩_A(L) ∩ M(L)_i` and `μ(φ^{−a}x) ∈ Fil^{o(a,u)}` for all `a`, all
   `u ∈ U_L(i^{(−a)})` and all forms `μ` of type `u` at `i^{(−a)}`. It *has depth* `o` at `i` if `gx − x` has
@@ -895,7 +897,8 @@ Let `S`, `S′` be sides of `k` over `(O, ζ)` with a pairing `P`, and `c ∈ C`
    unramified and every `U_{S′}(i)` lies in `[−η, 0]`. Then the pairing gives a scaled cup coboundary of exponent `H` at
    `(c, c′)` for every `H ≥ 3(κ + (48(a + η + W) + 4)d)`.
 
-*Needs:* 3.1, 3.2; CrystallineRepresentationsAndKisinModules §§2.3, 5.6, 5.7, 5.8, 5.9 (Kisin modules of a lattice `L` that is crystalline over `Γ′`, over a Kummer
+*Needs:* 3.1, 3.2; CrystallineRepresentationsAndKisinModules §§2.3, 5.6, 5.7, 5.8, 5.9 (value-field modules of a
+lattice `L` that is crystalline over `Γ′`, over a Kummer
 chart with ring `Λ[[z]]`, in the notation of 3.3a. Let `a ≥ 0` be least such that the jumps of `L` over `Γ′` lie in
 `[−a, a]`; let `N_A(L)` be the `A_inf`-module of the `x ∈ M(L)` that a power of `τ` multiplies into `A_inf ⊗ L` and with
 `μ(φ^n x) ∈ B_dR^+` for all `n ≥ 1` and all forms `μ`, and `N(L)` the `Λ[[z]]`-module of the `x ∈ N_A(L)` with
@@ -1054,7 +1057,8 @@ such that `K(s, ·)` is a tame type for `(p, r, N)` for every `s` with `j(s)` in
 `K′(s, Q) = K(s^{−1}, Q)`, and let every `U(g)` fit `(η, −ε, b, W)` and every `U′(g)` fit `(η, ε, b, W)` for one sign `ε`. If
 `p > b + 6(W + η) + r²(N + 1)² + 2`, prove that `L` has cup exponent `3r²(N + 1)² + 150(η + W + 1)` for `𝒞(F, K, U)`.
 
-*Needs:* 3.1, 3.2, 3.3a (i); CrystallineRepresentationsAndKisinModules §§2.3, 5.9 (the membership criterion for the Kisin module of a lattice `L`
+*Needs:* 3.1, 3.2, 3.3a (i); CrystallineRepresentationsAndKisinModules §§2.3, 5.9 (the membership criterion for the
+value-field module of a lattice `L`
 crystalline over `Γ′`, over a Kummer chart, in the notation of 3.3a: with `N(L)` the `Λ[[z]]`-module of the
 `x ∈ M(L)` that a power of `τ` multiplies into `A_inf ⊗ L`, with `μ(φ^n x) ∈ B_dR^+` for `n ≥ 1` and `μ(x) ∈ 𝒦₀` for
 all forms `μ`, an `x ∈ M(L)` lies in `N(L)` exactly when a power of `τ` multiplies it into `A_inf ⊗ L` and, for some
@@ -1763,8 +1767,8 @@ Fontaine's recipe); ArithmeticGaloisRepresentations §2.3 (Characters of inertia
   map and the existence theorem, global duality with relations at split primes, local Tate duality for crystalline
   cocycles and avatars (IdelicReciprocityCountsAndCyclotomicClassGroups); Selmer modules and Hilbert's Theorem 90 for
   finite ideles (GaloisRepresentationsOfUnitaryEigenforms); the period ring `B_max` and crystalline cocycles, Kummer
-  charts and Kisin modules, and the rank formula (CrystallineRepresentationsAndKisinModules); Chebotarev's theorem
-  (ArithmeticGaloisRepresentations §5.1, with the density of the places of prime norm from Tau Ceti).
+  charts and value-field modules, and the rank formula (CrystallineRepresentationsAndKisinModules); Chebotarev's
+  theorem (ArithmeticGaloisRepresentations §5.1, with the density of the places of prime norm from Tau Ceti).
 - The comparisons on which Layer 6 rests: crystalline and potentially crystalline lattices, crystalline cocycles,
   Hodge–Tate jumps and the linear Frobenius against Fontaine's theory (CrystallineRepresentationsAndKisinModules Layer
   7 (Comparison with the standard theory)), and Selmer modules of cocycles against Selmer groups of classes
@@ -1827,7 +1831,8 @@ theorem), §4.5 (global duality with relations at split primes), §5.2 (local Ta
 (the period rings), §§2.3, 2.4 (the ring `S_B` as a commutant, Kummer charts, the Witt vectors of a finite field in
 `ℚ̄_ℓ`), §§3.1, 3.4, 3.7 (admissibility, jumps, the linear Frobenius), §3.6 (admissibility of twisted duals), §4.1
 (crystalline cocycles: coboundaries, saturation, reduction modulo `p^m`), §4.2 (the rank of crystalline cocycles),
-§§5.6, 5.7, 5.8, 5.9 (Kisin modules), Layer 7 (Comparison with the standard theory); ArithmeticGaloisRepresentations
+§§5.6, 5.7, 5.8, 5.9 (value-field modules), Layer 7 (Comparison with the standard theory);
+ArithmeticGaloisRepresentations
 §5.1 (Chebotarev's density theorem), §2.3 (characters of inertia: arithmetic Frobenius acts on the tame inertia group
 by `u ↦ u^q`); SelmerIwasawaCohomology §2.1 (Selmer data), §2.5 (propagating local conditions), §2.9 (Galois Selmer
 groups), §2.15 (finite against unramified classes), §4.9 (the Bloch–Kato local condition on `T` and `W`);

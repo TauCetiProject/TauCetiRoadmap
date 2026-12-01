@@ -16,7 +16,7 @@ Tau Ceti has, at the pins, the action of `Gal(ℚ̄_p/ℚ_p)` on `ℂ_p` by cont
 of the laws of an action) or on the tilt of its integers, Colmez's rings `A_max`, `B⁺` and
 `B_max` with their Frobenius and Galois actions, the period `t`, or anything built on them:
 admissible and crystalline representations, Hodge–Tate jumps, the linear Frobenius, crystalline
-cocycles, charts and Kisin modules.
+cocycles, charts and value-field modules.
 
 * Tate's vanishing theorem (1.6 (a)). It can be stated at the pins, on Mathlib's
   `PadicComplex`, `PadicAlgCl` and `cyclotomicCharacter`, with the Galois action written through
@@ -30,8 +30,8 @@ cocycles, charts and Kisin modules.
 * The rank of the crystalline cocycles (4.2 (a)): it needs `B_max`, the group `Z_f(T)` and the
   Hodge–Tate jumps of 3.1.
 * The frame theorem for a period matrix (5.4), the radius lemma (5.5) and the frame theorem for
-  Kisin modules (5.8): they need `B⁺`, `A_max`, the ring `S_B` of a chart (2.1) and the modules
-  `M(L)` and `N(L)` of 5.6.
+  value-field modules (5.8): they need `B⁺`, `A_max`, the ring `S_B` of a chart (2.1) and the
+  modules `M(L)` and `N(L)` of 5.6.
 * The limit theorem (6.2 (c)) and the local conditions at limits of traces (6.4): they need
   crystalline representations defined through `B_max` and, for 6.4, the local conditions of
   GaloisRepresentationsOfUnitaryEigenforms §1.3.

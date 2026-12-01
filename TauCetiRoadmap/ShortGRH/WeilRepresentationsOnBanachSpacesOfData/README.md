@@ -57,7 +57,7 @@ gaps, the product of joint harmonics is an *edge*: with any finite datum it defi
 functions of the discrete-series type of one parameter to those of the type of the other, whose Petersson adjoint maps
 the second type back to the first; neither multiplicity one nor Howe duality is used.
 
-(5) *Seesaw, unfolding and periods* (7.4, 8.8, 8.9, 8.10). Proportionality of weighted sums of periods passes from
+(5) *Periods and unfolding* (7.4, 8.8, 8.9, 8.10). Proportionality of weighted sums of periods passes from
 lifts to transposed lifts; one step of the unfolding of a Bessel or Fourier–Jacobi period of a theta lift; Fourier
 coefficients of theta lifts along the centre of a unipotent radical as integrals over stabilisers; vanishing of all
 descents of a form forces the vanishing of its periods over complementary unitary groups.
@@ -82,7 +82,7 @@ uses one moment of the real datum only, and a datum with one finite moment need 
 function. (4) The lift by the product of joint harmonics with a datum of the finite part is a multiple of modulus one
 of a global theta lift of the conjugate form, and (4) states that it carries forms of the discrete-series type of one
 parameter to forms of the type of the other (10.9); it does not identify the automorphic representations in the lift,
-nor show that the lift is not zero. (5) The seesaw of 7.4 is a proportionality, with an undetermined constant, between
+nor show that the lift is not zero. (5) The proportionality of periods holds, with an undetermined constant, between
 periods for two families of kernels related by the matching condition of 7.4 (c); it is not the seesaw identity
 (MetaplecticAutomorphicForms §6.15), which is an equality for one kernel restricted to the two dual pairs of a seesaw,
 and neither statement is derived from the other here. (6) Read through Satake parameters (9.3, *In standard terms*),
@@ -94,8 +94,8 @@ its Weil operators. Layer 2 is the Fock model at the real places. Layer 3 builds
 CM field with Weil data, its theta functionals, its vacuum projections and the tame local Gauss sum. Layer 4 reads
 vectors as theta functions. Layer 5 is the mixed model along Witt decompositions and the invariance of the theta
 functional under rational points. Layer 6 is the Weil representation of a unitary dual pair and the laws of its theta
-kernels. Layer 7 is theta lifts between forms: joint harmonics, edges, arrows, the seesaw for periods and the lift
-between definite groups by jets. Layer 8 is graded spaces, Bessel groups, constant terms, unfolding and periods.
+kernels. Layer 7 is theta lifts between forms: joint harmonics, edges, arrows, the proportionality of periods and the
+lift between definite groups by jets. Layer 8 is graded spaces, Bessel groups, constant terms, unfolding and periods.
 Layer 9 is Hecke operators at split places and their transfer through theta lifts. Layer 10 compares the objects of the
 route with the standard theory: the Schrödinger and Fock models, Schwartz vectors, the theta distribution, the Weil
 representation of a unitary pair for its splitting characters, the mixed model and global theta lifts.
@@ -1866,8 +1866,8 @@ A *form of type `e`* on `G_s` is a bounded automorphic function `y` with `y ∗ 
 §§4.1 (d), 6.1 (a)).
 This layer proves that a product of joint harmonics is an *edge*: with every finite datum it lifts forms of one type
 to forms of the other, in both directions; the Petersson products of lifts by other polynomial vectors are multiples
-of those by the edge; lifts and descents are adjoint; proportionality of periods passes through a seesaw; and between
-definite groups the lift is a class sum whose kernel is the matrix of jets of a theta function.
+of those by the edge; lifts and descents are adjoint; proportionality of periods passes from lifts to transposed
+lifts; and between definite groups the lift is a class sum whose kernel is the matrix of jets of a theta function.
 
 ### 7.1 Products of minors are jointly highest vectors
 
@@ -1997,7 +1997,7 @@ theta kernel.
 `New.IsArrow.coe_formLift`, `New.IsArrow.formRep_formLift`, `New.IsArrow.formRep_formLift_of_eq_smul`,
 `New.IsArrow.integral_mul_formLift_swap`, `New.IsArrow.inner_formLift_adjoint`)
 
-### 7.4 Edge families and the seesaw for periods
+### 7.4 Edge families and the proportionality of periods
 
 *Origin:* adapted from Kudla (1984), the seesaw identity of global theta lifts (SeesawForThetaChains §6.3): here in a
 weak form made for the families of the route, in which the two kernels need not be equal and are compared only through
@@ -2021,7 +2021,8 @@ edge from `k(d)` to `k′(d)` for the weights `γ`, `γ′`. Write `L_{i,Ψ}` fo
 - (b) For every polynomial `Q` there is `α`, independent of `i`, `S`, `T`, `𝔪`, `Ψ` and `y`, with
   `L(v_Q ⊗ Ψ̃·vac)y = (L_{i,Ψ}y) ∗ α`; and there is `κ` with
   `⟨z, conj L(v_Q ⊗ Ψ̃·vac)(conj y)⟩ = κ·⟨L^t_{i,Ψ}z, y⟩` for forms `y`, `z` of types `k(¬d)`, `k′(¬d)`.
-- (c) *Seesaw.* Let `S`, `T`, `S′`, `T′` be hermitian spaces, edge families for `S → T` (polynomial `Φ`) and for
+- (c) *Proportionality of periods.* Let `S`, `T`, `S′`, `T′` be hermitian spaces, edge families for `S → T`
+  (polynomial `Φ`) and for
   `T′ → S′` (polynomial `Φ′`), and for `o` in a set `J` and `i` in finite sets `W_o`: forms `y_{o,i}` of type `k(d)` on
   `S`, forms `f_{o,i}` of type `k′(¬d′)` on `S′`, moderate weights `N_{o,i}` from `S` to `T′`, functions `Ψ′_{o,i}` modulo
   `𝔪_o`, numbers `u_{o,i}`, `c_o`, and a real point `r` of `T′`. Suppose that the polynomials `p` that are *matched*
@@ -2032,7 +2033,7 @@ edge from `k(d)` to `k′(d)` for the weights `γ`, `γ′`. Write `L_{i,Ψ}` fo
   `Σ_{i∈W_o} u_{o,i}·⟨y_{o,i}, L^t_{T′→S′}(Ψ′_{o,i})f_{o,i}⟩_{N_{o,i}, r} = β·c_o` for every `o`.
 
 **In standard terms.** Through 10.4 (b) and 10.7 (e), the kernels `θ^{S,T}[Ψ, Q]` of (c) are multiples of modulus one
-of standard theta kernels and the lifts are global theta lifts. Here *seesaw* names the proportionality (c). In the
+of standard theta kernels and the lifts are global theta lifts. [ShortProof] calls (c) the seesaw of periods. In the
 literature the seesaw identity (Kudla (1984); MetaplecticAutomorphicForms §6.15) is an equality: for one theta kernel
 of a seesaw pair, restricted to its two dual pairs, the pairing of the lift of a form with a second form equals the
 pairing of the first form with the lift of the second. (c) compares two families of kernels that need not be
@@ -2120,7 +2121,7 @@ integrals); HolomorphicDiscreteSeriesOfUnitaryGroups §8.2 (the block rule).
 
 ## Layer 8: Graded spaces, periods and constant terms
 
-The seesaw of the upper bound unfolds periods over Bessel and Fourier–Jacobi groups. A *graded space* is a hermitian
+The upper bound unfolds periods over Bessel and Fourier–Jacobi groups. A *graded space* is a hermitian
 space `X ⊕ (string)` with `X` orthonormal and a string of `s` vectors with antidiagonal Gram matrix; its Bessel group is
 the semidirect product of the unipotent group of the flag of grades with `U(X)`. This layer gives the lattices of
 finite points of graded spaces, the integrals over the Bessel group, the constant terms of data along maps of positive
@@ -2377,7 +2378,7 @@ matrix agrees with an explicit matrix on the columns of positive weight.
 `New.Grading.constTerm_mul`, `New.Grading.IsEquivariant.unipotent_mul_constTerm`, `New.Grading.constTermAtStringMap_rat_mul`,
 `New.Grading.continuous_unfoldStep`, `New.Grading.unfoldStep_rat_mul`, `New.Grading.isEquivariant_unfoldStep`)
 
-### 8.8 One step of the seesaw unfolding
+### 8.8 One step of the unfolding over a Bessel group
 
 *Origin:* adapted from Wang (2025), Theorem 4.5, and Furusawa and Morimoto (2025), §3, the unfolding of a unipotent
 period of a global theta lift (SeesawForThetaChains §6.2a): here one step of it, as the identities (a) and (b) below,
