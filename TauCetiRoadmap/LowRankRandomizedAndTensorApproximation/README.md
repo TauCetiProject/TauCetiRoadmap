@@ -88,8 +88,9 @@ The layers are in build order: each layer needs only earlier layers and the supp
   instance `Matrix.Norms.L2Operator`, opened where it is used. The Frobenius norm is the explicit
   `frobNorm`, equal to Mathlib's scoped Frobenius norm (`frobNorm_eq_norm`), so that statements
   mixing the two norms, as Chevet's inequality does, open one instance only. These are the
-  conventions of MatrixFactorizationsAndSparseElimination (Conventions), with the Frobenius norm
-  written out for that reason.
+  conventions of
+  [MatrixFactorizationsAndSparseElimination](../MatrixFactorizationsAndSparseElimination/README.md)
+  (Conventions), with the Frobenius norm written out for that reason.
 - **Chi means.** a(k) is the mean of `‖g‖` for `g` standard Gaussian in `ℝᵏ`, the mean of the
   chi law with `k` degrees of freedom; so a(1) = √(2/π).
 - **Projectors and pseudoinverses.** The orthogonal projector onto the range of `Y` is
@@ -863,8 +864,9 @@ Owned elsewhere and consumed:
 - MathematicalStatisticsHighDimensional leaves Gaussian comparison and Gaussian widths to other
   roadmaps; the widths are defined and bounded here.
 
-The matrix conventions are those of MatrixFactorizationsAndSparseElimination (Conventions); no
-result of it is consumed.
+The matrix conventions are those of
+[MatrixFactorizationsAndSparseElimination](../MatrixFactorizationsAndSparseElimination/README.md)
+(Conventions); no result of it is consumed.
 
 ## Exact supplier contracts
 
@@ -978,7 +980,8 @@ The locators refer to these editions; page numbers are printed page numbers.
   (2011), 217–288 (cited by proposition and equation number).
 - [HT] W. Hackbusch, *Tensor Spaces and Numerical Tensor Calculus*, Springer Series in
   Computational Mathematics 42, Springer, 2012.
-- [Lim] L.-H. Lim, Tensors in computations, *Acta Numerica* 30 (2021), 555–764.
+- [Lim] L.-H. Lim, Tensors in computations, *Acta Numerica* 30 (2021), 555–764 (cited by the
+  journal's printed pages; the arXiv version is paginated differently).
 - [MT] P.-G. Martinsson and J. A. Tropp, Randomized numerical linear algebra: foundations and
   algorithms, *Acta Numerica* 29 (2020), 403–572.
 - [TB] L. N. Trefethen and D. Bau III, *Numerical Linear Algebra*, SIAM, 1997.
