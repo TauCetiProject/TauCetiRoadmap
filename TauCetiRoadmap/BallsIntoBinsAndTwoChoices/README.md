@@ -57,7 +57,8 @@ Layer 1 and no other layer.
 - **Heights and counts.** In routes, the height of a ball is the load of its bin just after it is
   placed; the largest load is the largest height. For a time `t` (the number of balls placed),
   `ν_i(t)` is the number of bins with load at least `i` and `μ_i(t)` the number of balls of height
-  at least `i`; `ν_i(t) ≤ μ_i(t)`, and both are nondecreasing in `t`.
+  at least `i`; for `i ≥ 1`, `ν_i(t) ≤ μ_i(t)` (a bin of load at least `i` holds a ball of height
+  `i`), and both are nondecreasing in `t`.
 - **Logarithms** are natural. Statements about large `n` contain `log log n`, which Lean evaluates
   for every `n` (with `log 0 = 0`); only its values for large `n` matter. In 4.4, for `d = 1` the
   quotient by `log 1 = 0` is `0` in Lean and the statement holds with any `C ≥ 0`; it has content
@@ -486,6 +487,10 @@ Already in the libraries or on main, and therefore not targets:
 - MeansMajorizationAndDiscreteInequalities, Layer 4.1: largest subset sums and weak majorization,
   copied here verbatim; its sorted form and order properties are general facts about majorization,
   while 4.1 here is the step lemma for adding one ball.
+- EntropyMethodAndProductConcentration 1.2 (Bennett's inequality) contains the upper tail of 1.1
+  for a sum of `N` independent indicators of mean `p` (take `b = 1` and `v = N p`). 1.1 is kept
+  because it is stated on Mathlib's binomial law and for both tails; the lower tail is not a case
+  of Bennett's inequality.
 - PoissonApproximation, Layer 4: the number of pairs sharing a birthday and the number of empty
   boxes are close to Poisson laws in total variation. 3.1 for `r = 1` concerns the event that no
   box is empty; this roadmap does not use those bounds.

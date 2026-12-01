@@ -112,7 +112,8 @@ variable {ι : Type*} [Fintype ι]
 
 variable {M : Type*} [AddCommMonoid M] [LinearOrder M]
 
-/-- Local copy of the shape of Mathlib PR #41898: the largest sum of `i` coordinates of `a`. -/
+/-- 4.1 Copy of `maxSubsetSum` of MeansMajorizationAndDiscreteInequalities, Layer 4.1: the largest
+sum of `i` coordinates of `a`. -/
 def maxSubsetSum (i : Fin (Fintype.card ι)) (a : ι → M) : M :=
   (Finset.univ.powersetCard i).sup'
     (Finset.powersetCard_nonempty.mpr (by rw [Finset.card_univ]; exact i.isLt.le))
