@@ -1,32 +1,25 @@
-module
-
-public import Mathlib.Algebra.Category.ModuleCat.Basic
-public import Mathlib.LinearAlgebra.Quotient.Basic
-public import Mathlib.Logic.Relation
-public import Mathlib.CategoryTheory.Filtration.Basic
-public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-public import Mathlib.CategoryTheory.Simple
-public import TauCeti.Algebra.Module.ProjectiveCover.Basic
-public import Mathlib.CategoryTheory.Abelian.SerreClass.Localization
-public import Mathlib.CategoryTheory.Abelian.SerreClass.Bousfield
+import Mathlib.CategoryTheory.Abelian.SerreClass.Bousfield
+import Mathlib.CategoryTheory.Abelian.SerreClass.Localization
+import Mathlib.CategoryTheory.Filtration.Basic
+import Mathlib.CategoryTheory.Simple
+import TauCeti.Algebra.Module.ProjectiveCover.Basic
+import TauCeti.RingTheory.GlobalDimension
 
 /-!
-# Stratified algebras: selected interface prototypes
+# Stratified algebras and finite highest weight categories
 
-**This file is not the roadmap and is not exhaustive.** `README.md` is definitive.
-These are selected target signatures, not an implementation; `sorry` is allowed for proofs.
-The trace and relation closure are definitions. The two kernel criteria and closure bound are admitted.
-Finite flags and labeled prestandard/quasihereditary structures below have concrete
-definitions on native filtrations, covers and trace quotients.
+**This file is not the roadmap and is not exhaustive.** The README gives the specification.
+The admitted targets are the Artin-algebra global dimension bound (S2.3), the hereditary
+characterization by all total orders (S8.3), and existence of an order in dimension at most
+two (S8.4). The traces, finite flags and labeled projective covers give their module-theoretic
+interfaces. The trace and relation lemmas are elementary checks of those definitions.
 
-The two support relations in `essentialLE` are filled by composition-factor supports of
-standards and proper costandards at S4.1. They are explicit mathematical inputs to the
-order-theoretic lemma, not a replacement for the definition of a stratified algebra.
+BGG reciprocity (S2.3) also needs costandards and their composition and flag multiplicities.
+The algebraic essential order (S4) uses actual standard and proper-costandard composition
+supports on the fixed strata. Ringel duality (S5.1) uses the characteristic tilting module
+and its filtered Hom equivalence. The bounded recollement (S7.3) needs the six functors of
+a heredity step.
 -/
-
-public section
-
-set_option autoImplicit false
 
 namespace TauCetiRoadmap.RepresentationTheory.StratifiedAlgebras
 
@@ -34,20 +27,8 @@ open CategoryTheory
 
 universe u v
 
-section SerreSupport
-
-open CategoryTheory.Limits
-
-variable {C D : Type u} [Category.{v} C] [Category.{v} D] [Abelian C] [Abelian D]
-
-/-- S0.4 consumes the native localization theorem after constructing a concrete
-adjoint and proving it fully faithful. The theorem does not supply that adjoint. -/
-example (G : D ⥤ C) [PreservesFiniteLimits G] [PreservesFiniteColimits G]
-    {F : C ⥤ D} (adj : G ⊣ F) [F.Full] [F.Faithful] :
-    G.IsLocalization G.kernel.isoModSerre :=
-  Abelian.isLocalization_isoModSerre_kernel_of_leftAdjoint adj
-
-end SerreSupport
+/- S0.4 applies this localization theorem to the fully faithful adjoint of a Serre quotient. -/
+#check Abelian.isLocalization_isoModSerre_kernel_of_leftAdjoint
 
 section FiniteFlags
 
@@ -67,6 +48,7 @@ structure FiniteFlag (Q : ObjectProperty C) (M : C) where
   top : IsIso (filtration.ι.app (Fin.last length))
   factor (i : Fin length) : Q (cokernel (flagStep filtration i))
 
+/-- The object property of admitting a finite flag with factors satisfying `Q`. -/
 def hasFiniteFlag (Q : ObjectProperty C) : ObjectProperty C :=
   fun M => Nonempty (FiniteFlag Q M)
 
@@ -80,10 +62,10 @@ variable {A : Type u} [Ring A]
 noncomputable def moduleTrace (U M : ModuleCat.{v} A) : Submodule A M :=
   ⨆ f : U →ₗ[A] M, LinearMap.range f
 
-/-- A map kills the trace exactly when it kills every map from the source family. -/
+/-- Trace check: a map kills the trace exactly when it kills every map from the source family. -/
 theorem moduleTrace_le_ker_iff (U M N : ModuleCat.{v} A) (g : M →ₗ[A] N) :
     moduleTrace U M ≤ LinearMap.ker g ↔ ∀ f : U →ₗ[A] M, g.comp f = 0 := by
-  sorry
+  simp [moduleTrace, iSup_le_iff, LinearMap.range_le_ker_iff]
 
 variable {I : Type v} [Preorder I]
 
@@ -95,12 +77,12 @@ noncomputable def standardKernel (P : I → ModuleCat.{v} A) (i : I) : Submodule
 noncomputable def standardQuotient (P : I → ModuleCat.{v} A) (i : I) : ModuleCat.{v} A :=
   ModuleCat.of A ((P i) ⧸ standardKernel P i)
 
-/-- The factorization criterion before applying the quotient's native universal property. -/
+/-- Standard-kernel check: the factorization criterion before applying the quotient's native universal property. -/
 theorem standardKernel_le_ker_iff (P : I → ModuleCat.{v} A) (i : I)
     (N : ModuleCat.{v} A) (g : P i →ₗ[A] N) :
     standardKernel P i ≤ LinearMap.ker g ↔
       ∀ j, ¬j ≤ i → ∀ f : P j →ₗ[A] P i, g.comp f = 0 := by
-  sorry
+  simp [standardKernel, iSup_le_iff, moduleTrace_le_ker_iff]
 
 end Traces
 
@@ -135,11 +117,42 @@ section Quasiheredity
 
 variable {A : Type u} [Ring A] {I : Type u} [Fintype I] [PartialOrder I]
 
+/-- A partial order presents a quasihereditary structure if the standard kernels have
+strictly higher standard flags and every standard has division endomorphism ring. -/
 def IsQuasihereditary
     (D : LabelledCovers (A := A) (I := I)) : Prop :=
   IsPrestandardlyStratified D ∧ HasDivisionStandardEnds D
 
 end Quasiheredity
+
+section ArtinAlgebras
+
+variable (K : Type u) [CommRing K] [art : IsArtinianRing K]
+variable {A : Type u} [Ring A] [alg : Algebra K A] [fin : Module.Finite K A]
+
+include art alg fin
+
+/-- S2.3: the global dimension bound in terms of the number of simple classes. -/
+theorem globalDimension_le_of_isQuasihereditary [Nontrivial A]
+    {I : Type u} [Fintype I] [PartialOrder I] (D : LabelledCovers (A := A) I)
+    (h : IsQuasihereditary D) :
+    TauCeti.globalDimension.{u} A ≤ ((2 * Fintype.card I - 2 : ℕ) : WithBot ℕ∞) := by
+  sorry
+
+/-- S8.3: heredity is equivalent to quasiheredity for every total order on fixed simple labels. -/
+theorem globalDimension_le_one_iff_forall_linearOrder
+    {I : Type u} [Fintype I] (D : LabelledCovers (A := A) I) :
+    TauCeti.globalDimension.{u} A ≤ 1 ↔ ∀ (_ : LinearOrder I), IsQuasihereditary D := by
+  sorry
+
+/-- S8.4: an Artin algebra of global dimension at most two admits a quasihereditary order. -/
+theorem exists_isQuasihereditary_of_globalDimension_le_two
+    (h : TauCeti.globalDimension.{u} A ≤ 2) :
+    ∃ (I : Type u) (_ : Fintype I) (_ : LinearOrder I) (D : LabelledCovers (A := A) I),
+      IsQuasihereditary D := by
+  sorry
+
+end ArtinAlgebras
 
 section EssentialOrder
 
@@ -149,15 +162,17 @@ variable {I : Type u}
 def essentialLE (standardSupport properCostandardSupport : I → I → Prop) : I → I → Prop :=
   Relation.ReflTransGen (fun i j => standardSupport i j ∨ properCostandardSupport i j)
 
-/-- S4.1: support relations bounded by a presenting order remain bounded after closure. -/
+/-- Closure check for S4.1: support relations bounded by a presenting order remain bounded after closure. -/
 theorem essentialLE_le [PartialOrder I]
     (standardSupport properCostandardSupport : I → I → Prop)
     (hΔ : ∀ i j, standardSupport i j → i ≤ j)
     (hNabla : ∀ i j, properCostandardSupport i j → i ≤ j)
     {i j : I} (h : essentialLE standardSupport properCostandardSupport i j) : i ≤ j := by
-  sorry
+  induction h with
+  | refl => exact le_rfl
+  | tail _ step ih => exact ih.trans (step.elim (hΔ _ _) (hNabla _ _))
 
-/-- S4.1: antisymmetry comes from the presenting order, not from an extra axiom. -/
+/-- Closure check for S4.1: antisymmetry comes from the presenting order, not from an extra axiom. -/
 theorem essentialLE_antisymm [PartialOrder I]
     (standardSupport properCostandardSupport : I → I → Prop)
     (hΔ : ∀ i j, standardSupport i j → i ≤ j)
