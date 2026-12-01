@@ -30,10 +30,11 @@ adaptations carry a proof route.
 The floating-point model comes from the numerical-analysis roadmap
 [FloatingPointArithmetic](../FloatingPointArithmetic/README.md): the format-free standard model, the
 factors γₙ and summation trees. The exact algorithms come from
-MatrixFactorizationsAndSparseElimination (LU, pivoting, growth factors, reflectors, least squares)
-and DenseEigenvalueAlgorithms (Hessenberg reduction and the shifted QR iteration), and the relative
-condition number of a map with Rice's formula from MatrixFunctionsAndMatrixEquations; in return this
-roadmap states what happens to those algorithms under rounding.
+[MatrixFactorizationsAndSparseElimination](../MatrixFactorizationsAndSparseElimination/README.md)
+(LU, pivoting, growth factors, reflectors, least squares) and DenseEigenvalueAlgorithms (Hessenberg
+reduction and the shifted QR iteration), and the relative condition number of a map with Rice's
+formula from MatrixFunctionsAndMatrixEquations; in return this roadmap states what happens to those
+algorithms under rounding.
 [ConditioningAndPerturbation](../ConditioningAndPerturbation/README.md)
 supplies the normwise perturbation bound for linear systems and the Oettli–Prager theorem,
 which this roadmap uses to measure and to refute backward errors;
@@ -208,8 +209,10 @@ Sources: [H, Theorem 19.1, (19.1)–(19.2), p. 392].
   perturbations inside the hypotheses, the ratios of the two sides of the two bounds are at most
   0.973 and 0.579.
 
-*Needs:* MatrixFactorizationsAndSparseElimination §6.1 (`IsLeastSquaresSolution`); Mathlib
-`LinearMap.singularValues`, `Matrix.rank`, `Matrix.toEuclideanLin`.
+*Needs:*
+[MatrixFactorizationsAndSparseElimination](../MatrixFactorizationsAndSparseElimination/README.md)
+§6.1 (`IsLeastSquaresSolution`); Mathlib `LinearMap.singularValues`, `Matrix.rank`,
+`Matrix.toEuclideanLin`.
 
 ### 1.4 Wedin's singular subspace theorem
 
@@ -420,9 +423,10 @@ entries of equal modulus may be 1 + u under the standard model.
 - With random rather than adversarial signs, 20000 random systems of a similar shape at n = 4 and
   u = 0.002 give at most 4.11u, below 2γ₄; the failure needs the chosen rounding errors.
 
-*Needs:* §§2.1, 2.3; MatrixFactorizationsAndSparseElimination §3.1 (pivoting) and §4.1
-(`entryMax`); [ConditioningAndPerturbation](../ConditioningAndPerturbation/README.md)
-§2.2 for the Checks.
+*Needs:* §§2.1, 2.3;
+[MatrixFactorizationsAndSparseElimination](../MatrixFactorizationsAndSparseElimination/README.md)
+§3.1 (pivoting) and §4.1 (`entryMax`);
+[ConditioningAndPerturbation](../ConditioningAndPerturbation/README.md) §2.2 for the Checks.
 
 ### 3.2 Cholesky factorization
 
@@ -528,8 +532,9 @@ is the hypothesis on η, as in [H, (18.3)].
   s = 1 + δ₁, the product a·s rounds to (1 + δ₁)(1 + δ₂), and ŷ = (1 − (1 + δ₁)(1 + δ₂))(1 + δ₃),
   so |ŷ − y| ≤ (2u + u²)(1 + u), below γ₄(|x| + |a||b||x|) = 2γ₄.
 
-*Needs:* §2.2; MatrixFactorizationsAndSparseElimination §5.1 (`householder`); Mathlib
-`vecMulVec`.
+*Needs:* §2.2;
+[MatrixFactorizationsAndSparseElimination](../MatrixFactorizationsAndSparseElimination/README.md)
+§5.1 (`householder`); Mathlib `vecMulVec`.
 
 ### 4.2 Accumulation and Householder QR
 
@@ -714,7 +719,9 @@ Not owned (consumed or out of scope):
   and Rump bounds for sums, belong to
   [FloatingPointArithmetic](../FloatingPointArithmetic/README.md) (§§1.1, 2.1, 3.2, Layer 5, §6.1).
 - Exact LU factorization, pivoting, growth factors in exact arithmetic, reflectors, QR and least
-  squares belong to MatrixFactorizationsAndSparseElimination (§§2.1–2.2, 3.1, 4.1, 5.1–5.2, 6.1).
+  squares belong to
+  [MatrixFactorizationsAndSparseElimination](../MatrixFactorizationsAndSparseElimination/README.md)
+  (§§2.1–2.2, 3.1, 4.1, 5.1–5.2, 6.1).
 - Exact Hessenberg reduction, the shifted QR iteration and its convergence belong to
   DenseEigenvalueAlgorithms (§§5.1–5.4).
 - The relative condition number of a map and Rice's formula, over ℝ or ℂ, belong to
