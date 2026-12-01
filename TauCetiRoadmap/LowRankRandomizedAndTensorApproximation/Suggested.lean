@@ -10,6 +10,7 @@ public import TauCeti.Probability.Distributions.Chi.Moments
 public import TauCeti.Probability.Distributions.Chi.Gaussian
 public import TauCeti.Probability.Distributions.Wishart.Inverse.Moments
 public import TauCeti.Probability.Distributions.Wishart.Agreement
+public import TauCeti.LinearAlgebra.Matrix.Rank.Closed
 
 /-!
 # Low-rank, randomized and tensor approximation: suggested target signatures
@@ -41,7 +42,8 @@ Proved declarations are Checks, not targets: `frobNorm_eq_norm` and `gaussianWid
 `#check` lines at the top of the namespace pin the Tau Ceti and Mathlib names the README consumes:
 Tau Ceti's Eckart–Young identification, its operator forms of the truncation error and of the
 attainment, Hoffman–Wielandt inequality, compact SVD and singular vectors, Moore–Penrose inverse,
-chi law, Wishart law of a Gaussian Gram matrix and inverse Wishart mean.
+chi law, Wishart law of a Gaussian Gram matrix and inverse Wishart mean, and the closedness of
+the matrices of rank at most `r` with its characterization by minors.
 -/
 
 @[expose] public section
@@ -69,6 +71,8 @@ namespace TauCetiRoadmap.LowRankRandomizedAndTensorApproximation
 #check @ContinuousLinearMap.exists_rank_le_nnnorm_sub_eq_singularValue
 #check @TauCeti.Probability.hasLaw_wishartGram_gaussian_nonsingularWishartMeasure
 #check @TauCeti.Probability.ae_posDef_wishartGramMeasure
+#check @Matrix.isClosed_setOfPred_rank_le
+#check @Matrix.rank_le_iff_forall_det_submatrix_eq_zero
 
 /-! ## Local copies of definitions owned elsewhere -/
 
