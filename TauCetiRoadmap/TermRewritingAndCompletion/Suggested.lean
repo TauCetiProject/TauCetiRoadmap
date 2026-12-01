@@ -12,10 +12,10 @@ the interpretation of the signature in a group are Tau Ceti's (`FirstOrder.Langu
 `TauCeti.Group.structureOfGroup`). Every headline theorem of the README is statable at the pins
 and is stated here.
 
-The rewrite relation `Rewrites`, the lexicographic path order `LpoLT` and the properties
-`IsMonotoneTermRel` and `IsStableTermRel` of relations on terms are copied verbatim from
+The rewrite relation `Rewrites` and the lexicographic path order `LpoLT` are copied verbatim from
 WellQuasiOrdersAndKruskal (§3.1 and §4.1), each in a small section with that roadmap's `variable`
-line; a roadmap's Lean file does not import another roadmap.
+line; a roadmap's Lean file does not import another roadmap. Monotonicity and stability of both
+relations are that roadmap's API (README, 1.1 and 3.3) and are not stated here.
 
 Conventions, as in the README. A rule set is a relation `R` on terms, `R l r` standing for the
 rule `l → r`. A relation `r` on terms used as an order is read "`r s t`: `s` lies below `t`", and
@@ -115,17 +115,6 @@ section CopiedOrders
 
 variable {L : Language} {α : Type*}
 
-/-- 3.1 A relation on terms is monotone if replacing one argument of a term by a term below it
-gives a term below the original. Copied verbatim from WellQuasiOrdersAndKruskal §3.1. -/
-def IsMonotoneTermRel (r : L.Term α → L.Term α → Prop) : Prop :=
-  ∀ {n : ℕ} (f : L.Functions n) (ts : Fin n → L.Term α) (i : Fin n) (s : L.Term α),
-    r s (ts i) → r (Term.func f (Function.update ts i s)) (Term.func f ts)
-
-/-- 3.1 A relation on terms is stable if it is preserved by every substitution. Copied verbatim
-from WellQuasiOrdersAndKruskal §3.1. -/
-def IsStableTermRel (r : L.Term α → L.Term α → Prop) : Prop :=
-  ∀ (s t : L.Term α) (σ : α → L.Term α), r s t → r (s.subst σ) (t.subst σ)
-
 /-- 3.1 The lexicographic path order of a precedence `prec` (`prec g f`: `g` below `f`);
 `LpoLT prec s t` says that `s` lies below `t`. Below `f(t₁, …, tₙ)` lie each `tᵢ` and everything
 below it; every `g(s₁, …, sₘ)` with `g` below `f` whose arguments all lie below `f(t₁, …, tₙ)`;
@@ -156,13 +145,6 @@ order on terms: irreflexive and transitive. -/
 theorem lpoLT_isStrictOrder (prec : (Σ n, L.Functions n) → (Σ n, L.Functions n) → Prop)
     [IsStrictOrder (Σ n, L.Functions n) prec] :
     IsStrictOrder (L.Term α) (LpoLT prec) := by
-  sorry
-
-/-- 3.3 For any relation on the function symbols, the lexicographic path order is monotone
-(closed under contexts) and stable (closed under substitutions). -/
-theorem lpoLT_isMonotoneTermRel_and_isStableTermRel
-    (prec : (Σ n, L.Functions n) → (Σ n, L.Functions n) → Prop) :
-    IsMonotoneTermRel (LpoLT (α := α) prec) ∧ IsStableTermRel (LpoLT (α := α) prec) := by
   sorry
 
 end Layer3

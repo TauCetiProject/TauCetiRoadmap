@@ -20,8 +20,8 @@ The headline theorems:
   confluent exactly when all its critical pairs are joinable; if it terminates, it is confluent
   exactly when all its critical pairs are joinable.
 - *The lexicographic path order.* For a strict order on the function symbols the lexicographic
-  path order is a strict order on terms, and for any precedence it is monotone (closed under
-  contexts) and stable (closed under substitutions).
+  path order is a strict order on terms; its monotonicity and stability are taken from
+  WellQuasiOrdersAndKruskal.
 - *The word problem for groups.* The ten rules of Knuth and Bendix terminate and are confluent, and
   two group terms are equal in every group exactly when they rewrite to a common term.
 
@@ -33,8 +33,7 @@ lexicographic path order, its well-foundedness and termination by it.
 Layer 1 takes the rewrite relation and proves Birkhoff's theorem in rewriting form and Newman's
 lemma. Layer 2 defines critical pairs and proves the critical pair lemma and the Knuth–Bendix
 criterion. Layer 3 takes the lexicographic path order and proves that it is a strict order for a
-strict precedence and monotone and stable for any precedence. Layer 4 applies Layers 1–3 to the
-ten group rules.
+strict precedence. Layer 4 applies Layers 1–3 to the ten group rules.
 
 ## Conventions
 
@@ -72,19 +71,22 @@ a rule `R l r` to `rσ`, at the root (`lσ → rσ`) or inside one argument
 (`f(…, tᵢ, …) → f(…, tᵢ', …)` when `tᵢ → tᵢ'`, the other arguments unchanged) (Klop 1990, §1;
 Klop 1987, §2.1).
 
-API, proved by induction on the step, on the context or on terms as indicated:
+API. WellQuasiOrdersAndKruskal §3.1 states in its API that `Rewrites R` is monotone and stable,
+which gives the first two facts:
 
-- Closure under substitution: if `a → b` then `aθ → bθ` for every substitution `θ`. At the root,
-  `(lσ)θ = l(σθ)` by `Term.subst_subst`; inside an argument, substitution commutes with replacing
-  one argument. Hence, by induction on the closures, `→*` and joinability are closed under
-  substitution as well.
+- Closure under substitution: if `a → b` then `aθ → bθ` for every substitution `θ` (stability).
 - Closure under contexts: if `a → b` then `C[a] → C[b]` for every term `C[·]` with one occurrence
-  of a hole (by induction on `C`); the same holds for `→*` and `↔*` by induction on the closure.
+  of a hole (monotonicity, once for each function symbol above the hole).
+
+The rest is proved here:
+
+- By induction on the closures, `→*` and joinability are closed under substitution, and `→*` and
+  `↔*` under contexts.
 - Variable rewriting: if `σ x → u` and `σ'` agrees with `σ` except that `σ' x = u`, then
   `tσ →* tσ'` for every term `t` (one step for each occurrence of `x` in `t`, by induction on `t`).
 
-*Needs:* WellQuasiOrdersAndKruskal §3.1 (`Rewrites`); Mathlib `FirstOrder.Language.Term.subst`;
-Tau Ceti `FirstOrder.Language.Term.subst_subst`.
+*Needs:* WellQuasiOrdersAndKruskal §3.1 (`Rewrites`, and its API: monotone and stable); Mathlib
+`FirstOrder.Language.Term.subst`; Tau Ceti `FirstOrder.Language.Term.subst_subst`.
 
 ### 1.2 Birkhoff's completeness theorem, rewriting form
 
@@ -139,7 +141,7 @@ at `c₁` joins `c` and `e` (a reduct of `c₁` through `d`) at some `f`; then `
 
 - The statement does not follow from Mathlib's `Relation.church_rosser`, whose hypothesis is that
   every one-step divergence `a → b`, `a → c` closes by at most one step from `b` and any number
-  from `c`: the relation `a → b → b' → d`, `a → c → c' → d` on five points terminates and is
+  from `c`: the relation `a → b → b' → d`, `a → c → c' → d` on six points terminates and is
   locally confluent, but `b` and `c` meet only after two steps from each side.
 - Termination cannot be dropped: the `A, B, C, D` system of the Checks of 2.1 is locally
   confluent and not confluent.
@@ -174,13 +176,14 @@ included here, and it gives a pair `(rτ, rσ)` with `lσ = lτ`, which is trivi
 the variables of `r` occur in `l`. Klop requires left sides that are not variables; a variable
 left side has no non-variable subterm and contributes no overlap from above.
 
-With all unifiers admitted, the critical pairs of even one rule form an infinite set. For a finite
-rule set whose right-side variables occur on the left, a finite check suffices: every critical pair
-is a substitution instance `(s₀θ, t₀θ)` of one of finitely many pairs `(s₀, t₀)` read off from most
-general solutions of the overlap equations, and joinability is closed under substitution (1.1),
-so all critical pairs are joinable exactly when these finitely many are. The general fact rests on
-the unification theorem, which is not treated here; for the ten group rules, 4.2 obtains the most
-general solutions overlap by overlap.
+With all unifiers admitted, the critical pairs of a single rule can form an infinite set (for
+instance `f(x) → x`, whose root self-overlap with `σ x = τ x = u` gives the pair `(u, u)` for each
+of the infinitely many terms `u`). For a finite rule set whose right-side variables occur on the
+left, a finite check suffices: every critical pair is a substitution instance `(s₀θ, t₀θ)` of one of
+finitely many pairs `(s₀, t₀)` read off from most general solutions of the overlap equations, and
+joinability is closed under substitution (1.1), so all critical pairs are joinable exactly when
+these finitely many are. The general fact rests on the unification theorem, which is not treated
+here; for the ten group rules, 4.2 obtains the most general solutions overlap by overlap.
 
 API:
 
@@ -261,21 +264,18 @@ gives confluence.
 
 ### 3.1 The order
 
-The lexicographic path order is `LpoLT prec`, copied verbatim from WellQuasiOrdersAndKruskal §4.1,
-and the properties `IsMonotoneTermRel` and `IsStableTermRel` of relations on terms are copied
-verbatim from its §3.1. For a precedence `prec`, `s <lpo t` holds when `t = f(t₁, …, tₙ)` and
+The lexicographic path order is `LpoLT prec`, copied verbatim from WellQuasiOrdersAndKruskal §4.1.
+For a precedence `prec`, `s <lpo t` holds when `t = f(t₁, …, tₙ)` and
 
 - `s = tᵢ` or `s <lpo tᵢ` for some `i`; or
 - `s = g(s₁, …, sₘ)`, `sⱼ <lpo t` for every `j`, and either `g ≺ f`, or `g = f` and for some `i`,
   `sₖ = tₖ` for `k < i` and `sᵢ <lpo tᵢ`
 
-(ISR 2026 basic track, Part 6, slide 7, after Kamin and Lévy 1980). Nothing lies below a variable,
+(ISR 2026 basic track, Part 6, slide 7, after Kamin and Lévy 1980; the definition is the
+supplier's, which cites Gallier (1991), Definition 11.26). Nothing lies below a variable,
 and `x <lpo t` for a variable `x` exactly when `x` occurs in `t` and `t ≠ x`. In the Lean definition
 the first clause is two constructors (`tᵢ` itself, and anything below `tᵢ`), and `g = f` compares
-the symbols with their arities, so the two argument lists have the same length. A relation `r` on
-terms is monotone (`IsMonotoneTermRel r`) when `r s tᵢ` implies
-`r f(t₁, …, s, …, tₙ) f(t₁, …, tᵢ, …, tₙ)`, and stable (`IsStableTermRel r`) when `r s t` implies
-`r sσ tσ` for every substitution `σ`.
+the symbols with their arities, so the two argument lists have the same length.
 
 WellQuasiOrdersAndKruskal states and proves that `LpoLT prec` is well-founded for a well-founded
 precedence (`wellFounded_lpoLT`) and that a rule set each of whose right sides lies below its left
@@ -293,8 +293,7 @@ API:
   it (that would need `y⁻¹ <lpo x·y`, false since `⁻¹` is not below `·` and `y⁻¹` is neither `x`
   nor `y` nor below them). With `1 ≺ · ≺ ⁻¹` it holds; so the precedence matters (4.2).
 
-*Needs:* WellQuasiOrdersAndKruskal §3.1 and §4.1 (`IsMonotoneTermRel`, `IsStableTermRel`,
-`LpoLT`); Mathlib `FirstOrder.Language.Term`.
+*Needs:* WellQuasiOrdersAndKruskal §4.1 (`LpoLT`); Mathlib `FirstOrder.Language.Term`.
 
 ### 3.2 A strict order
 
@@ -332,22 +331,11 @@ and the lexicographic case needs `sᵢ <lpo sᵢ` for some `i`, against the indu
 
 ### 3.3 Monotone and stable
 
-Prove `lpoLT_isMonotoneTermRel_and_isStableTermRel`: for every precedence, `<lpo` is monotone,
-`s <lpo tᵢ` implying `f(t₁, …, s, …, tₙ) <lpo f(t₁, …, tᵢ, …, tₙ)`, and stable, `s <lpo t`
-implying `sσ <lpo tσ` for every substitution `σ` (the definition is ISR 2026, Part 6, slide 7;
-slides 17 and 84 assert the closure for the iterative path order and its equivalence with the
-lexicographic path order, for a strict order as precedence; the statement for every precedence and
-its route are proved here).
-
-Route. *Stability*, by induction on the derivation of `s <lpo t`: each clause compares head
-symbols, which substitution does not change, and arguments, to which the induction hypothesis
-applies; equalities of arguments are preserved; a variable `s` occurs only in the first clause,
-whose premise `s = tᵢ` or `s <lpo tᵢ` becomes `sσ = tᵢσ` or `sσ <lpo tᵢσ`. *Monotonicity*: the
-lexicographic clause at the index `i`: the arguments before `i` agree, `s <lpo tᵢ`,
-and every argument of the left side lies below the right side: `tⱼ` for `j ≠ i` by the subterm
-property, and `s` by the first clause through `s <lpo tᵢ`.
-
-*Needs:* 3.1; Mathlib `FirstOrder.Language.Term.subst`.
+WellQuasiOrdersAndKruskal §4.1 states in the API of `LpoLT prec` that it is monotone
+(`IsMonotoneTermRel`: `s <lpo tᵢ` implies `f(t₁, …, s, …, tₙ) <lpo f(t₁, …, tᵢ, …, tₙ)`) and stable
+(`IsStableTermRel`: `s <lpo t` implies `sσ <lpo tσ` for every substitution `σ`), and that it has
+the subterm property. The route of its 4.5 (`wellFounded_rewrites_of_lpoLT`, used in 4.2) uses
+both facts.
 
 ### Examples
 
@@ -356,7 +344,7 @@ property, and `s` by the first clause through `s <lpo tᵢ`.
 
 ### Dependencies
 
-3.1 takes its definitions from WellQuasiOrdersAndKruskal; 3.2 and 3.3 use 3.1; none uses
+3.1 takes its definition from WellQuasiOrdersAndKruskal and 3.3 its API; 3.2 uses 3.1; none uses
 Layers 1–2.
 
 ## Layer 4: The completed system of group theory
@@ -401,8 +389,10 @@ joinability is preserved by substitution (1.1).
 - Under the ten rules `(y·y⁻¹)⁻¹ → 1⁻¹ → 1` and `(y·y⁻¹)⁻¹ → (y⁻¹)⁻¹·y⁻¹ → y·y⁻¹ → 1` (Klop 1987,
   §4, the diagram after Theorem 4.1).
 - Of the six linear orders of the three symbols, exactly `1 ≺ · ≺ ⁻¹` and `· ≺ 1 ≺ ⁻¹` make every
-  rule decrease: the three with `⁻¹` below `·` fail on `(x·y)⁻¹ → y⁻¹·x⁻¹` (Check of 3.1), and the
-  two with `1` on top fail on `x⁻¹·x → 1` and `y·y⁻¹ → 1`.
+  rule decrease: the three with `⁻¹` below `·` fail on `(x·y)⁻¹ → y⁻¹·x⁻¹`, since `·` is not below
+  `⁻¹`, so `y⁻¹·x⁻¹` would have to lie below the argument `x·y`, which needs the lexicographic
+  clause with `y⁻¹ <lpo x`, or with `y⁻¹ = x` and `x⁻¹ <lpo y`, and neither holds; the two with `1`
+  on top fail on `x⁻¹·x → 1` and `y·y⁻¹ → 1`.
 
 *Needs:* 1.1, 2.1, 2.3, 3.1, 4.1; WellQuasiOrdersAndKruskal `wellFounded_rewrites_of_lpoLT`
 (§4.5).
@@ -465,19 +455,18 @@ WellQuasiOrdersAndKruskal §4.5; 4.3 uses 1.2,
 
 This roadmap owns critical pairs, the critical pair lemma and the Knuth–Bendix criterion on
 Mathlib's first-order terms, Birkhoff's theorem in rewriting form, Newman's lemma, the strictness
-of the lexicographic path order (3.2), its monotonicity and stability (3.3), and the ten group
-rules with the theorems of Layer 4.
+of the lexicographic path order (3.2), and the ten group rules with the theorems of Layer 4.
 
-The roadmap WellQuasiOrdersAndKruskal owns the rewrite relation `Rewrites`, the lexicographic and
-recursive path orders and the properties `IsMonotoneTermRel` and `IsStableTermRel`, whose
-definitions are copied verbatim here (1.1, 3.1); the well-foundedness of both path orders
+The roadmap WellQuasiOrdersAndKruskal owns the rewrite relation `Rewrites` and the lexicographic
+path order, whose definitions are copied verbatim here (1.1, 3.1); the recursive path order; the
+properties `IsMonotoneTermRel` and `IsStableTermRel`, and the API facts that `Rewrites R` and the
+path orders have them (used in 1.1, cited in 3.3); the well-foundedness of both path orders
 (`wellFounded_lpoLT`, `wellFounded_rpoLT`) and termination by them
 (`wellFounded_rewrites_of_lpoLT`, `wellFounded_rewrites_of_rpoLT`), used in 4.2; Kruskal's tree
 theorem; Dershowitz's theorems on simplification orderings; and the characterisation of
-termination by reduction orders. Its §4.1 lists monotonicity and stability of the path orders in
-the API of the definitions, without a Lean statement, and declares transitivity not a target;
-3.3 and 3.2 state them for the lexicographic path order. Its Examples record that the ten group
-rules decrease in the lexicographic path order; 4.2 adds confluence.
+termination by reduction orders. Its §4.1 declares transitivity of the path orders not a target;
+3.2 states it, with irreflexivity, for the lexicographic path order. Its Examples record that the
+ten group rules decrease in the lexicographic path order; 4.2 adds confluence.
 
 Already in the libraries, and therefore not targets: Mathlib has first-order terms, substitution
 and evaluation, `Relation.Join` and the strong-confluence criterion `Relation.church_rosser`, the
@@ -567,10 +556,13 @@ Definitions copied verbatim into `Suggested.lean`, each in a small section with 
 - `Rewrites R` (§3.1), for `R : L.Term α → L.Term α → Prop`: the one-step rewrite relation, with
   constructors `root` (`R l r → Rewrites R (l.subst σ) (r.subst σ)`) and `arg` (a step inside
   argument `i` of `Term.func f ts`, via `Function.update ts i t`).
-- `IsMonotoneTermRel r` and `IsStableTermRel r` (§3.1): monotonicity and stability of a relation on
-  terms, as in 3.1.
 - `LpoLT prec` (§4.1), for `prec : (Σ n, L.Functions n) → (Σ n, L.Functions n) → Prop`: the
   lexicographic path order, with constructors `arg`, `subterm`, `prec` and `lex` as in 3.1.
+
+Named notions and API facts used without a Lean statement here: `IsMonotoneTermRel r` and
+`IsStableTermRel r` (§3.1), monotonicity and stability of a relation on terms; `Rewrites R` is
+monotone and stable (§3.1, API; used in 1.1); `LpoLT prec` is monotone and stable and has the
+subterm property (§4.1, API; cited in 3.3).
 
 Theorems used in the route of 4.2, with their statements at that roadmap's head:
 
