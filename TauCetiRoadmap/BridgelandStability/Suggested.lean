@@ -18,7 +18,7 @@ triangulated `K₀` to an abelian group `Λ` (finitely generated free in the REA
 here assumes only what it uses); a central charge is an additive
 map `Λ →+ ℂ`, and a nonzero semistable object of phase `φ` has central charge on the open ray
 `ℝ_{>0} · exp (iπφ)`; the support property is the quadratic-form version (Bayer–Macrì–Stellari,
-Definition A.3).
+Definition A.3; Bayer, Definition 1.1).
 
 Headline theorems stated here:
 
