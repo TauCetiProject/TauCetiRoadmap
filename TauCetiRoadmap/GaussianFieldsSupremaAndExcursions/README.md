@@ -11,8 +11,9 @@ statistics uses for maxima, thresholds and excursion sets:
   Gaussian field is integrable and concentrates around its mean with the Gaussian tail of the
   largest variance, with the Landau–Shepp–Fernique integrability of `exp(α sup²)`;
 - lower bounds: Sudakov's minoration in covering-number form, Talagrand's growth lemma, and
-  Fernique's theorem that a stationary Gaussian field on a compact abelian group is continuous
-  exactly when it is bounded and exactly when its entropy integral is finite;
+  Fernique's theorem that a centred, mean-square continuous, stationary Gaussian field on a
+  compact abelian group is continuous exactly when it is bounded and exactly when its entropy
+  integral is finite;
 - level crossings: Bulinskaya's lemma, Rice's formula for the mean number of upcrossings, Kac's
   counting formula and the Kac–Rice formula for the mean number of solutions of `f(t) = u` in
   a compact set of `ℝⁿ`, in a general and in a Gaussian form;
@@ -142,13 +143,16 @@ These are fixed for every target. A statement that departs from them is a differ
   `H(ε)^{1/2}`, `⊤` where `N(ε) = ⊤`. `canonicalDiam f P`: the diameter `sup d(s, t)` in `ℝ≥0∞`
   (Adler–Taylor, (1.3.4), p. 14). `entropyIntegral f P δ`: `∫_0^δ H(ε)^{1/2} dε` in `ℝ≥0∞`.
 - **Covering numbers and the entropy integral** (`canonicalCoveringNumber_properties`): `N` is
-  antitone; `N(ε) = 1` for nonempty `T` and `ε ≥ diam T`; a finite entropy integral up to
-  `diam T / 2` forces a finite diameter and `N(ε) < ∞` for every `ε > 0`; and the entropy
-  integral does not grow beyond the diameter (Adler–Taylor, p. 14, for the second statement).
-  Route: if `N(ε₀) = ⊤` then `H = ∞` on `(0, ε₀)`; if `diam T = ∞` then `N(ε) ≥ 2` for every
-  `ε`, so `H ≥ (ln 2)^{1/2}` on an infinite interval.
-- For `ε ≥ 0`, `canonicalCoveringNumber f P ε` is Mathlib's `Metric.coveringNumber` of the whole
-  space for the pseudometric `d`, so `Metric.coveringNumber_le_packingNumber`,
+  antitone; `N(ε) = 1` for nonempty `T` and `ε ≥ diam T`; for a second-order field, a finite
+  entropy integral up to `diam T / 2` forces a finite diameter and `N(ε) < ∞` for every `ε > 0`;
+  and the entropy integral does not grow beyond the diameter (Adler–Taylor, p. 14, for the
+  second statement). Route: if `N(ε₀) = ⊤` then `H = ∞` on `(0, ε₀)`; if `diam T = ∞` then,
+  by the triangle inequality of 1.1, no single ball of radius `ε` covers `T`, so `N(ε) ≥ 2`
+  for every `ε` and `H ≥ (ln 2)^{1/2}` on an infinite interval. The other three statements hold
+  for every field.
+- For a second-order field and `ε ≥ 0`, `canonicalCoveringNumber f P ε` is Mathlib's
+  `Metric.coveringNumber` of the whole space for the pseudometric `d`, so
+  `Metric.coveringNumber_le_packingNumber`,
   `Metric.packingNumber_two_mul_le_externalCoveringNumber` and
   `Metric.externalCoveringNumber_le_coveringNumber` give `D(2ε) ≤ N(ε) ≤ D(ε)` with `D`
   Mathlib's `Metric.packingNumber`; packing numbers are monotone in the set, covering numbers
@@ -164,6 +168,11 @@ These are fixed for every target. A statement that departs from them is a differ
 - Negative control: independent standard normal variables indexed by `ℕ` have `d(s, t) = √2`
   for `s ≠ t`, so `N(ε) = ⊤` for `ε < √2`, `sqrtEntropy = ⊤` there, and the entropy integral is
   `⊤`; a convention with `toNat ⊤ = 0` would give `0` instead.
+- Negative control: the third statement needs a second-order field. On `Ω = (0, 1)` with
+  Lebesgue measure, `T = Option ℝ`, `f none ω = ω^{−1/2}` and `f (some x) ω = x`, the square
+  `(f none − f (some x))²` is not integrable, so its Bochner integral is `0` and
+  `d(none, some x) = 0`, while `d(some x, some y) = |x − y|`. The centre `none` gives
+  `N(ε) = 1` for every `ε ≥ 0` and entropy integral `0`, but `diam T = ∞`.
 
 ### Dependencies
 
@@ -202,14 +211,18 @@ SecondOrderRandomFields §§1.1, 1.3, 1.5.
 ### 2.2 Continuity from finite entropy
 
 - **Continuity from finite entropy** (`exists_continuous_modification_of_entropyIntegral`): a
-  centred Gaussian field with finite entropy integral has a modification whose paths are bounded
-  and uniformly continuous for `d` (Adler–Taylor, Theorem 1.3.5, (1.3.9), p. 15, for a
-  `d`-compact `T` and a separable version). Route: `T` is totally bounded for `d` (1.2), so it
-  has a countable `d`-dense subset `S`; on `S`, 2.1 and monotone convergence give
-  `E sup_{d(s,t) ≤ δ, s,t ∈ S} |f t − f s| ≤ K J(δ) → 0`, so almost every path is uniformly
-  continuous on `S`, and bounded since `S` is covered by finitely many `δ`-balls; extend each
-  such path uniformly continuously to `T` and set the others to `0`. The extension equals `f t`
-  almost surely because `f` is continuous in `L²` for `d`.
+  Gaussian field with finite entropy integral has a modification whose paths are bounded
+  and uniformly continuous for `d` (Adler–Taylor, Theorem 1.3.5, (1.3.9), p. 15, for a centred
+  field, a `d`-compact `T` and a separable version). Adaptation: the mean is split off. Write
+  `f = m + g` with `m t = E f t` and `g` centred Gaussian; then `d_f² = d_g² + (m s − m t)²`, so
+  `g` has smaller covering numbers and diameter, the diameter of `d_f` is finite (1.2), and `m`
+  is `1`-Lipschitz for `d_f`, hence bounded; the modification is `m` plus that of `g`, which is
+  uniformly continuous for `d_g` and so for `d_f ≥ d_g`. Route for a centred field: `T` is
+  totally bounded for `d` (1.2), so it has a countable `d`-dense subset `S`; on `S`, 2.1 and
+  monotone convergence give `E sup_{d(s,t) ≤ δ, s,t ∈ S} |f t − f s| ≤ K J(δ) → 0`, so almost
+  every path is uniformly continuous on `S`, and bounded since `S` is covered by finitely many
+  `δ`-balls; extend each such path uniformly continuously to `T` and set the others to `0`. The
+  extension equals `f t` almost surely because `f` is continuous in `L²` for `d`.
 
 **Checks.**
 
@@ -217,8 +230,10 @@ SecondOrderRandomFields §§1.1, 1.3, 1.5.
   continuous version.
 - Negative control: the independent family of 1.2 has infinite entropy integral, and its paths
   on `ℕ` are almost surely unbounded, so it has no bounded modification.
-- Negative control: centring is needed: the deterministic field `f t = t` on `ℕ` has `d = 0` and
-  entropy integral `0`, and its only modification is itself, which is unbounded.
+- Negative control: the deterministic field `f t = t` on `ℕ`, whose only modification is itself
+  and unbounded, has `d(s, t) = |s − t|`, so `N(ε) = ⊤` for `ε < 1` and the entropy integral is
+  `⊤`: the theorem does not apply. A distance built from the covariance alone would give `d = 0`
+  and entropy integral `0` for this field, and the conclusion would fail.
 
 ### 2.3 Hölder, logarithmic and spectral criteria
 
@@ -493,7 +508,7 @@ Mathlib's `Metric.coveringNumber_le_packingNumber`.
   interior point with mark off `∂B` and nonsingular `DF(t)`, the solutions are finitely many
   and, for all small `ε > 0`, their number with mark in `B` equals
   `∫_T δ_ε(F t − u) 1_B(g t) |det DF(t)| dt`, `δ_ε` the normalized indicator of the ball
-  `B(u, ε)` (Adler–Taylor, Theorem 11.2.3, (11.2.9), p. 269, with the limit `ε → 0`; the source
+  `B(0, ε)` (Adler–Taylor, Theorem 11.2.3, (11.2.9), p. 269, with the limit `ε → 0`; the source
   assumes `T` closed, and compactness is needed for finiteness). Route: the inverse function
   theorem around each solution and the change of variables formula.
 - **The Kac–Rice upper bound** (`lintegral_encard_levelSet_le`): for a random `C¹` map `F` with a
@@ -716,7 +731,10 @@ formula with multiplicity
   symmetric matrix), the mark `f` (`K = 1`) and
   `B = {(a, y) : y > u, Φ(a) nonsingular with index k}`. Nondegeneracy of `(∇f, Y, f)` is the
   hypothesis; the modulus of `Y` is that of 6.3, and that of `f` follows from
-  `E(f s − f t)² = 2(C(0) − C(s − t)) = O(‖s − t‖²)` (SecondOrderRandomFields §2.3). `B` is open
+  `E(f s − f t)² ≤ (s − t)ᵀ Λ (s − t) ≤ ‖Λ‖ ‖s − t‖²`: pathwise
+  `f s − f t = ∫_0^1 ⟨∇f(t + r(s − t)), s − t⟩ dr`, and Cauchy–Schwarz in `r`, Fubini and
+  stationarity, under which `∇f` has covariance `Λ` at every point, give the bound; the left side
+  is `2(C(0) − C(s − t))` by SecondOrderRandomFields §1.5. `B` is open
   because the index of a nonsingular symmetric matrix is locally constant, and
   `∂B ⊆ {y = u} ∪ {det Φ(a) = 0}` has dimension at most `D`: `det ∘ Φ` is a nonzero polynomial (it
   is `1` at the identity), and the zero set of a nonzero polynomial on `ℝ^m` lies in the union of
@@ -781,8 +799,8 @@ formula with multiplicity
 
 ### Dependencies
 
-Layers 2 and 5; SecondOrderRandomFields §§1.3, 2.3; StandardDistributions §5.3 (Wick–Isserlis);
-IntegralGeometryOfConvexBodies §§1.2, 1.3, 1.4;
+Layers 2 and 5; SecondOrderRandomFields §§1.3, 1.5, 2.3; StandardDistributions §5.3
+(Wick–Isserlis); IntegralGeometryOfConvexBodies §§1.2, 1.3, 1.4;
 Mathlib's `Polynomial.hermite`, `Matrix.charpoly`,
 `connectedComponentIn`, `Set.encard`.
 

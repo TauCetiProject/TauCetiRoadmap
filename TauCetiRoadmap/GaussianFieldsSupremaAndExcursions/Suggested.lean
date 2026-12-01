@@ -96,38 +96,17 @@ def intrinsicVolume (j : ℕ) (K : Set (Eucl d)) : ℝ :=
 
 end LocalCopies
 
-/-! ## Supplied by Mathlib and Tau Ceti (consumed, not targets) -/
+/-! ## Layer 1: the canonical metric and metric entropy -/
 
+-- Consumed in this layer (supplied by Mathlib and Tau Ceti).
 #check @ProbabilityTheory.IsGaussianProcess
-#check @ProbabilityTheory.multivariateGaussian
-#check @ProbabilityTheory.mgf_gaussianReal
-#check @ProbabilityTheory.HasSubgaussianMGF
-#check @ProbabilityTheory.IsGaussian.exists_integrable_exp_sq
-#check @Metric.packingNumber
-#check @Polynomial.hermite
-#check @LipschitzWith.lintegral_normDet_fderiv_eq_lintegral_encard
-#check @LipschitzWith.lintegral_normDet_fderiv_mul_eq_lintegral_tsum
-#check @ProbabilityTheory.gaussianReal
-#check @ProbabilityTheory.HasLaw
-#check @ProbabilityTheory.IndepFun
-#check @MeasureTheory.charFun
+#check @MeasureTheory.eLpNorm_add_le
 #check @Metric.coveringNumber
+#check @Metric.packingNumber
 #check @Metric.coveringNumber_le_packingNumber
 #check @Metric.packingNumber_two_mul_le_externalCoveringNumber
 #check @Metric.externalCoveringNumber_le_coveringNumber
-#check @MeasureTheory.eLpNorm_add_le
-#check @MeasureTheory.Measure.hausdorffMeasure
-#check @dimH
-#check @HolderOnWith
-#check @Matrix.charpoly
-#check @Matrix.PosDef
-#check @connectedComponentIn
-#check @Set.encard
-#check @Finset.sup'
-#check @Real.rpow
 #check @Real.log
-
-/-! ## Layer 1: the canonical metric and metric entropy -/
 
 section Layer1
 
@@ -168,14 +147,14 @@ def entropyIntegral (f : T → Ω → ℝ) (P : Measure Ω) (δ : ℝ≥0∞) : 
   ∫⁻ ε in {ε : ℝ | 0 < ε ∧ ENNReal.ofReal ε ≤ δ}, sqrtEntropy f P ε
 
 /-- 1.2. **Covering numbers and the entropy integral**: `N` is antitone; `N(ε) = 1` once
-`ε ≥ diam T` for nonempty `T`; a finite entropy integral forces a finite diameter and finite
-covering numbers at every positive radius; and the entropy integral does not grow beyond the
-diameter. -/
+`ε ≥ diam T` for nonempty `T`; for a second-order field, a finite entropy integral forces a
+finite diameter and finite covering numbers at every positive radius; and the entropy integral
+does not grow beyond the diameter. -/
 theorem canonicalCoveringNumber_properties (f : T → Ω → ℝ) (P : Measure Ω) :
     Antitone (canonicalCoveringNumber f P) ∧
       (∀ ε : ℝ, Nonempty T → 0 ≤ ε → canonicalDiam f P ≤ ENNReal.ofReal ε →
         canonicalCoveringNumber f P ε = 1) ∧
-      (entropyIntegral f P (canonicalDiam f P / 2) < ⊤ →
+      (IsSecondOrderField f P → entropyIntegral f P (canonicalDiam f P / 2) < ⊤ →
         canonicalDiam f P < ⊤ ∧ ∀ ε : ℝ, 0 < ε → canonicalCoveringNumber f P ε < ⊤) ∧
       ∀ δ, canonicalDiam f P ≤ δ →
         entropyIntegral f P δ = entropyIntegral f P (canonicalDiam f P) := by
@@ -184,6 +163,14 @@ theorem canonicalCoveringNumber_properties (f : T → Ω → ℝ) (P : Measure �
 end Layer1
 
 /-! ## Layer 2: Dudley's bound and sample continuity -/
+
+-- Consumed in this layer (supplied by Mathlib and Tau Ceti).
+#check @ProbabilityTheory.mgf_gaussianReal
+#check @ProbabilityTheory.HasSubgaussianMGF
+#check @Finset.sup'
+#check @HolderOnWith
+#check @Real.rpow
+#check @MeasureTheory.charFun
 
 section Layer2
 
@@ -205,11 +192,11 @@ theorem dudley_entropy_bound :
           ENNReal.ofReal K * entropyIntegral f P (ENNReal.ofReal δ) := by
   sorry
 
-/-- 2.2. **Continuity from finite entropy**: if the entropy integral is finite, the centred
-Gaussian field has a modification whose paths are bounded and uniformly continuous for `d`. -/
+/-- 2.2. **Continuity from finite entropy**: if the entropy integral is finite, the Gaussian
+field has a modification whose paths are bounded and uniformly continuous for `d`. -/
 theorem exists_continuous_modification_of_entropyIntegral {P : Measure Ω}
     [IsProbabilityMeasure P] {f : T → Ω → ℝ} (hf : IsGaussianProcess f P)
-    (hc : ∀ t, P[f t] = 0) (hH : entropyIntegral f P (canonicalDiam f P / 2) < ⊤) :
+    (hH : entropyIntegral f P (canonicalDiam f P / 2) < ⊤) :
     ∃ f' : T → Ω → ℝ, (∀ t, Measurable (f' t)) ∧ (∀ t, f' t =ᵐ[P] f t) ∧
       ∀ ω, (∃ M, ∀ t, |f' t ω| ≤ M) ∧
         ∀ η > 0, ∃ δ > 0, ∀ s t, canonicalDist f P s t < δ → |f' s ω - f' t ω| < η := by
@@ -255,6 +242,11 @@ theorem exists_holder_modification_of_spectralMoment {d : ℕ} {P : Measure Ω}
 end Layer2
 
 /-! ## Layer 3: the Borell–TIS inequality -/
+
+-- Consumed in this layer (supplied by Mathlib and Tau Ceti).
+#check @ProbabilityTheory.multivariateGaussian
+#check @ProbabilityTheory.gaussianReal
+#check @ProbabilityTheory.IsGaussian.exists_integrable_exp_sq
 
 section Layer3
 
@@ -362,6 +354,16 @@ theorem fernique_stationary_tfae {G : Type*} [AddCommGroup G] [TopologicalSpace 
 end Layer4
 
 /-! ## Layer 5: level crossings and the Kac–Rice formula -/
+
+-- Consumed in this layer (supplied by Mathlib and Tau Ceti).
+#check @LipschitzWith.lintegral_normDet_fderiv_eq_lintegral_encard
+#check @LipschitzWith.lintegral_normDet_fderiv_mul_eq_lintegral_tsum
+#check @ProbabilityTheory.HasLaw
+#check @ProbabilityTheory.IndepFun
+#check @MeasureTheory.Measure.hausdorffMeasure
+#check @dimH
+#check @Matrix.PosDef
+#check @Set.encard
 
 section Layer5
 
@@ -504,6 +506,11 @@ theorem lintegral_encard_levelSet_gaussian {P : Measure Ω} [IsProbabilityMeasur
 end Layer5
 
 /-! ## Layer 6: excursion sets and their Morse count -/
+
+-- Consumed in this layer (supplied by Mathlib and Tau Ceti).
+#check @Polynomial.hermite
+#check @Matrix.charpoly
+#check @connectedComponentIn
 
 section Layer6
 
