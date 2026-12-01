@@ -111,6 +111,7 @@ theorem averaging_bound [FiniteDimensional ℝ E] {P : ℝ} (hP : 0 < P)
         ε * (2 * P * M + 4 * P * (L : ℝ) * M * H * Real.exp ((L : ℝ) * H)) := by
   sorry
 
+omit [CompleteSpace E] in
 /-- Sanity check: chain-rule removal of additive fast forcing, for every real frequency. -/
 theorem remove_fast_forcing {F : ℝ → E → E} {g G theta : ℝ → E}
     {ω α : ℝ} (hG : ∀ t, HasDerivAt G (g t) t)
