@@ -999,8 +999,8 @@ theorem exists_dorfler_contraction (σ lam Lam θ : ℝ) (k : ℕ) (hk : 1 ≤ k
 
 /-- The approximation-class quasi-norm
 `|y|_{A_s} = sup_N (N + 1)^s inf { ‖∇(y - v)‖ : v ∈ V(M), M ∈ 𝒯, #M ≤ #M₀ + N }` in `ℝ≥0∞`,
-over an admissible class `𝒯` of meshes of `Ω`, with Pietsch's weights; its `N = 0` term is the
-best error on `V(M₀)`. -/
+over an admissible class `𝒯` of meshes of `Ω`, with Pietsch's weights; for `M₀ ∈ 𝒯` its `N = 0`
+term is the best error on `V(M₀)`. -/
 def approxClassNorm (s : ℝ) (𝒯 : Set (SimplicialMesh d)) (M₀ : SimplicialMesh d) (k : ℕ)
     {Ω : Opens (E d)} (y : W1p0 volume Ω 2) : ℝ≥0∞ :=
   ⨆ N : ℕ, ((N : ℝ≥0∞) + 1) ^ s * ⨅ (M ∈ 𝒯) (_ : M.numCells ≤ M₀.numCells + N),

@@ -526,13 +526,17 @@ The energy of the error is `a(u - u_n, u - u_n) = ∫ A ∇(u - u_n) · ∇(u - 
 
 `approxClassNorm s 𝒯 M₀ k y` is
 `sup_N (N + 1)^s inf {‖∇(y − v)‖ : v ∈ V_k(M), M ∈ 𝒯, #M ≤ #M₀ + N}` in `ℝ≥0∞`, over an admissible
-class `𝒯` of refinements of the initial mesh, with `N ≥ 0`; it is Pietsch's quasi-norm with
-`q = ∞` for the scheme of adaptive finite element spaces, the same weights `(N + 1)^s` as in
-[ApproximationSpaces](../ApproximationSpaces/README.md) AS-A05. Its `N = 0` term is the best error
-on `V_k(M₀)`, so `‖∇(u - u_0)‖ ≤ |u|_{A_s}` for the Poisson problem; the counting argument of the
-rate needs this bound, since every step whose error exceeds `|u|_{A_s}` marks at least one cell.
-Cascón–Kreuzer–Nochetto–Siebert take the supremum over `N > 0` with weights `N^s` (§6.1, p. 21);
-the step is implicit in their proof of Lemma 6.8, p. 24.
+class `𝒯` of refinements of the initial mesh, with `N ≥ 0`. It has the weights `(N + 1)^s` of
+Pietsch's quasi-norm with `q = ∞` ([ApproximationSpaces](../ApproximationSpaces/README.md)
+AS-A05) for the family `𝒜_N = ⋃ {V_k(M) : M ∈ 𝒯, #M ≤ #M₀ + N}`, which begins at `V_k(M₀)`
+instead of `{0}` and so is not an approximation scheme in the sense of AS-A03; AS-A05 applied
+to a scheme would make the `N = 0` term `‖∇y‖`. Here, for `M₀ ∈ 𝒯`, the `N = 0` term is the best
+error on `V_k(M₀)`, so `‖∇(u - u_0)‖ ≤ |u|_{A_s}` for the Poisson problem; the counting argument
+of the rate needs this bound, since every step whose error exceeds `|u|_{A_s}` marks at least one
+cell. Cascón–Kreuzer–Nochetto–Siebert take the supremum over `N > 0` with weights `N^s` (§6.1,
+p. 21); their proof of Lemma 6.8, p. 24, leaves this step out: its (6.6) takes, for the current
+error level `ε`, a mesh with `#T_ε - #T_0 ≲ |u|_s^{1/s} ε^{-1/s}`, which the supremum over
+`N > 0` gives only when `ε ≲ |u|_s`.
 
 - **Optimal rate** (`exists_adaptive_optimal_rate`): for the Poisson problem with `f` piecewise
   polynomial of degree `k - 1` on the initial mesh, Dörfler marking with `θ` below a threshold
@@ -554,9 +558,10 @@ the step is implicit in their proof of Lemma 6.8, p. 24.
 
 **Checks.**
 
-- `approxClassNorm` of a `y ∈ V_k(M₀)` is `0`: every term is `(N + 1)^s · 0`.
+- `approxClassNorm` of a `y ∈ V_k(M₀)` is `0` for `M₀ ∈ 𝒯`: every term is `(N + 1)^s · 0`. For
+  `𝒯 = ∅` every infimum is `⊤` and the value is `⊤`.
 - Negative control (weights `N^s`): `u = x(1 - x)/2` on `(0, 1)`, `M₀` one cell, P1, `s = 1/2`,
-  all refinements admitted. The best error with `N + 1` cells is `1/(√12 (N + 1))` (next Check),
+  all refinements admitted. The best error with `N + 1` cells is `1/(√12 (N + 1))` (last Check),
   so `approxClassNorm` is `sup_N (N + 1)^{-1/2}/√12 = 1/√12 = 0.28868`, the initial error, while
   `sup_{N ≥ 1} N^{1/2}/(√12 (N + 1)) = 1/(2√12) = 0.14434` (at `N = 1`) would not bound it.
 - `#T_n = #T_0` makes the right side `C |u|_{A_s} · ⊤`, which is `⊤` unless `|u|_{A_s} = 0`, in
