@@ -185,6 +185,7 @@ body:
         - DeligneWeightsAndPurityPartII
         - DelsarteTheoryOfCodesAndDesigns
         - DenoisingDiffusion
+        - DenseEigenvalueAlgorithms
         - DerivedDeRhamCohomology
         - DerivedModuleAlgebra
         - DiagrammaticCoherence
@@ -295,6 +296,7 @@ body:
         - GL2ModularityLifting
         - GL2ModularityLiftingPartII
         - GSp4NonregularModularityLifting
+        - GalerkinMethodsAndLagrangeFiniteElements
         - GaloisActionOnEtaleCohomology
         - GaloisSectionsPadicPeriodMaps
         - GanGrossPrasadUnitaryGroups
@@ -469,6 +471,7 @@ body:
         - MathematicalStatisticsNonparametric
         - MathematicalStatisticsSemiparametric
         - MatrixFactorizationsAndSparseElimination
+        - MatrixFunctionsAndMatrixEquations
         - MatroidOptimization
         - McKaySkewGroup
         - MeanWidthAndCauchyFormulas
