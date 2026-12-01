@@ -36,8 +36,10 @@ Layer 4 consists entirely of LRS comparisons: the points functor, equivalence of
 categories, immersions, equivalence of schemes, absolute comparison, presheaves on all
 LRS-schemes and quasi-coherent sheaves. Neither Layer 3 nor any other native definition or
 foundational proof depends on Layer 4. Within other layers, any explicitly labelled LRS
-comparisons may be scheduled separately once their inputs exist. Core files must not import
-comparison files, including through another roadmap. `*Needs:*` lists native inputs;
+comparisons are separate developments with their own inputs. Native core modules import
+only scheme-independent algebraic, categorical, topological and sheaf APIs; comparison
+modules import the native core and LRS APIs. This dependency direction also applies to
+suppliers from other roadmaps. `*Needs:*` lists native inputs;
 `*Comparison needs:*` lists additional inputs for comparison statements.
 
 Difficulty is marked **[easy]** (a few hundred lines, direct from the supplier API),
@@ -60,10 +62,10 @@ functorial notion and “LRS-scheme” for the locally ringed space notion throu
 
 **Design principles.**
 
-1. **Independent definitions and proofs.** Define the native objects using algebras,
-   categories, presheaves and sheaves. Do not define a topology, geometric predicate or
-   construction by transport from `Scheme`, `algSpec`, LRS-scheme morphism classes or the
-   equivalence of §4.4. Reuse scheme-independent Mathlib and Tau Ceti objects. The carrier of
+1. **Independent definitions and proofs.** Native objects, topologies, geometric predicates
+   and constructions use algebras, categories, presheaves and sheaves directly, with
+   scheme-independent Mathlib and Tau Ceti objects as suppliers. `Scheme`, `algSpec`,
+   LRS-scheme morphism classes and the equivalence of §4.4 belong to comparisons. The carrier of
    a FOP scheme is the locally representable sheaf itself; Mathlib's `Scheme` remains
    the carrier of the LRS-scheme side of a comparison.
 2. **Comparison is a separate theorem.** Preserve the comparisons with LRS-schemes, including
@@ -120,8 +122,8 @@ Files go under `TauCeti/AlgebraicGeometry/FunctorOfPoints/`, with LRS-dependent 
 comparison modules whose imports point toward the native theory. For native objects write
 `h_A := yoneda.obj (op A)`; here `h_A(B) = (A →ₐ[R] B)`. An unqualified affine functor in a core
 statement means `h_A`; `Spec A` in an LRS comparison means Mathlib's prime spectrum LRS-scheme.
-In native valuative and moduli examples, `Spec A` may abbreviate `h_A`; this notation must not
-introduce an import of the LRS construction.
+In native valuative and moduli examples, `Spec A` abbreviates the algebraic functor `h_A`,
+with the same scheme-independent carrier and imports.
 
 ## Layer 0: algebraic affine sites
 
@@ -145,9 +147,8 @@ such a principal-localization family; the empty family covers the zero algebra.
 finite families `A → B_i` of flat ring epimorphisms of finite presentation such that
 `A → ∏ B_i` is faithfully flat. Prove by algebraic localization and refinement that these
 generate exactly the same topology. Epimorphism means categorical epimorphism of commutative
-rings, not surjectivity. Finite presentation is part of this description: arbitrary flat
-epimorphisms must not be silently substituted. The equality is proved by algebraic refinement, without using open immersions of
-LRS-schemes.
+rings, not surjectivity. Finite presentation is part of this description. The equality is
+proved by algebraic localization and refinement; LRS open immersions are compared in §4.1.
 
 **fpqc and fppf definitions.** Define `fpqcTopology R` algebraically from finite families of
 flat maps `A → B_i` with `A → ∏ B_i` faithfully flat (`fpqcPrecoverage`). Define
@@ -257,14 +258,31 @@ pseudofunctorial identification `p^* f^* ≅ q^* g^*`. Define `HasPullbackBaseCh
 by invertibility of these canonical maps for all pullback squares; an arbitrary chosen
 isomorphism between these functors is not a substitute for the canonical mate.
 
-Under this hypothesis, for every indexed family `f_i : X_i → S`, construct an equivalence
-`F_left.DescentData f ≌ F.DescentDataAsCoalgebra f` (`descentData_equiv_coalgebra`).
-Construct both directions on objects and morphisms by adjoint transposition through the
-base-change isomorphisms. Prove agreement of normalization/cocycle and counit/coassociativity,
-compatibility with the forgetful functors to families of fibre objects, and with pullback
-and refinement of families. For a singleton family, compose with Mathlib's
-`DescentDataAsCoalgebra.coalgebraEquivalence` to identify ordinary descent data with
-coalgebras for `f^* f_*`, compatibly with the canonical comparison functor from `F(S)`.
+Under this hypothesis, for every indexed family `f_i : X_i → S`, define the particular
+comparison functor
+
+`descentToCoalgebra F hBC f : F_left.DescentData f ⥤ F.DescentDataAsCoalgebra f`.
+
+It retains every local object `D_i` and every component map of a morphism. For a pair
+`i, j`, take the chosen pullback `P = X_i ×_S X_j` with projections `p, q`. Transpose the
+overlap map `p^* D_i → q^* D_j` under `p^* ⊣ p_*`, obtaining
+`D_i → p_* q^* D_j`, and compose with the inverse canonical base-change map to obtain
+`D_i → f_i^* (f_j)_* D_j` (`descentCoalgebraHom`). Prove the normalization, coassociativity
+and morphism-compatibility laws for these explicitly prescribed maps, and use them to
+define the comparison functor. The supporting laws are `descentCoalgebraHom_counit`,
+`descentCoalgebraHom_coassoc` and `descentCoalgebraHom_naturality`. Its compatibility with
+forgetting to families is identity on both objects and morphisms, recorded by
+`descentToCoalgebra_obj_obj` and `descentToCoalgebra_map_hom`.
+
+Prove `descentToCoalgebra_isEquivalence` for this defined functor. Construct its inverse
+by the reverse adjoint transposition and prove the unit and counit identities, compatibility
+with pullback, and compatibility with refinement of families. Also prove
+`toDescentData_comp_descentToCoalgebra`: composing the canonical functor from `F(S)` to
+ordinary descent data with this comparison gives `F.toDescentDataAsCoalgebra f`.
+For a singleton family, Mathlib's `DescentDataAsCoalgebra.coalgebraEquivalence` and
+`toDescentDataAsCoalgebraCompCoalgebraEquivalenceFunctorIso` then identify this composite
+with Beck's particular comonad comparison functor. Thus effectivity is deduced from Beck
+for the canonical descent functor, rather than from an abstract equivalence of categories.
 This categorical comparison needs neither faithful flatness nor conservativity; those
 enter the effectiveness argument using Beck in §2.3.
 
@@ -368,7 +386,8 @@ Use the following algebraic and categorical proof route.
 3. **Apply the general comparison of §1.4.** Lift `moduleFamily` to a pseudofunctor to
    adjunctions using extension and restriction of scalars and their coherent adjunctions.
    Prove its canonical Beck–Chevalley maps invertible by the tensor-product base-change
-   isomorphisms. Apply §1.4's general equivalence and its singleton compatibility to
+   isomorphisms. Apply §1.4's defined comparison functor, its equivalence theorem and
+   its compatibility with the canonical descent and singleton Beck functors to
    identify ordinary module descent data with coalgebras for `B ⊗_A -`. In particular,
    identify the isomorphism between the two pullbacks over `B ⊗_A B` and its cocycle over
    the triple tensor product with the coaction and its laws. This is the module instance
@@ -580,8 +599,8 @@ The definition uses only the algebraic Zariski topology,
 including its empty cover at the zero algebra.
 
 The pullback of an open subfunctor to `h_A` is `D(I)`, which need not be representable by an
-algebra. Do not define it using relative representability in the affine site. The closed case
-is relatively representable there: its pullbacks are the functors `h_(A/I)` with their
+algebra. Its definition is the algebraic `D(I)` pullback condition. Relative representability
+in the affine site describes the closed case: its pullbacks are the functors `h_(A/I)` with their
 quotient maps. The comparison of the open case with Mathlib's `IsOpenImmersion.presheaf` on
 all LRS-schemes belongs to §4.3.
 *Needs:* §§0.1, 3.1; Mathlib `Subfunctor`, general sheaf APIs and

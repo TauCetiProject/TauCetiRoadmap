@@ -120,13 +120,84 @@ def HasPullbackBaseChange (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) (Adj Cat.
   ∀ {P X Y S : C} (p : P ⟶ X) (q : P ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S)
     (h : IsPullback p q f g), IsIso (descentBaseChangeMap F p q f g h.w)
 
-/-- Ordinary descent data and coalgebra-style data agree for any adjunction-valued
-pseudofunctor satisfying canonical pullback base change (§1.4). -/
-theorem descentData_equiv_coalgebra
-    (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) (Adj Cat.{v',u'}))
-    [HasPullbacks C] (hBC : HasPullbackBaseChange F)
-    {ι : Type w} {S : C} {X : ι → C} (f : ∀ i, X i ⟶ S) :
-    Nonempty ((F.comp Adj.forget₁).DescentData f ≌ F.DescentDataAsCoalgebra f) := by
+variable (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) (Adj Cat.{v', u'}))
+  [HasPullbacks C] (hBC : HasPullbackBaseChange F)
+  {ι : Type w} {S : C} {X : ι → C} (f : ∀ i, X i ⟶ S)
+
+/-- The coaction obtained by transposing an overlap map and applying inverse base change. -/
+noncomputable def descentCoalgebraHom
+    (D : (F.comp Adj.forget₁).DescentData f) (i j : ι) :
+    D.obj i ⟶ (F.map (f i).op.toLoc).l.toFunctor.obj
+      ((F.map (f j).op.toLoc).r.toFunctor.obj (D.obj j)) := by
+  let p := pullback.fst (f i) (f j)
+  let q := pullback.snd (f i) (f j)
+  let bc := descentBaseChangeMap F p q (f i) (f j) pullback.condition
+  haveI : IsIso bc := hBC p q (f i) (f j) (IsPullback.of_hasPullback _ _)
+  exact (Adjunction.ofCat (F.map p.op.toLoc).adj).homEquiv _ _
+      (D.hom (p ≫ f i) p q rfl pullback.condition.symm) ≫
+    (asIso bc).inv.toNatTrans.app (D.obj j)
+
+/-- Normalization of the canonical coaction (§1.4). -/
+theorem descentCoalgebraHom_counit
+    (D : (F.comp Adj.forget₁).DescentData f) (i : ι) :
+    descentCoalgebraHom F hBC f D i i ≫
+      (F.map (f i).op.toLoc).adj.counit.toNatTrans.app _ = 𝟙 _ := by
+  sorry
+
+/-- The cocycle law becomes coassociativity under the canonical transposition (§1.4). -/
+theorem descentCoalgebraHom_coassoc
+    (D : (F.comp Adj.forget₁).DescentData f) (i j k : ι) :
+    descentCoalgebraHom F hBC f D i j ≫
+      (F.map (f i).op.toLoc).l.toFunctor.map
+        ((F.map (f j).op.toLoc).r.toFunctor.map (descentCoalgebraHom F hBC f D j k)) =
+    descentCoalgebraHom F hBC f D i k ≫
+      (F.map (f i).op.toLoc).l.toFunctor.map
+        ((F.map (f j).op.toLoc).adj.unit.toNatTrans.app _) := by
+  sorry
+
+/-- A morphism of ordinary descent data preserves the canonical coaction (§1.4). -/
+theorem descentCoalgebraHom_naturality
+    {D E : (F.comp Adj.forget₁).DescentData f} (φ : D ⟶ E) (i j : ι) :
+    descentCoalgebraHom F hBC f D i j ≫
+      (F.map (f i).op.toLoc).l.toFunctor.map
+        ((F.map (f j).op.toLoc).r.toFunctor.map (φ.hom j)) =
+      φ.hom i ≫ descentCoalgebraHom F hBC f E i j := by
+  sorry
+
+/-- The specified descent comparison: local objects and morphisms are retained, and
+transition maps become coactions by canonical adjoint transposition (§1.4). -/
+@[expose] noncomputable def descentToCoalgebra :
+    (F.comp Adj.forget₁).DescentData f ⥤ F.DescentDataAsCoalgebra f where
+  obj D :=
+    { obj := D.obj
+      hom := descentCoalgebraHom F hBC f D
+      counit := descentCoalgebraHom_counit F hBC f D
+      coassoc := descentCoalgebraHom_coassoc F hBC f D }
+  map φ :=
+    { hom := φ.hom
+      comm := descentCoalgebraHom_naturality F hBC f φ }
+
+/-- The comparison retains every underlying local object (§1.4). -/
+@[simp] theorem descentToCoalgebra_obj_obj
+    (D : (F.comp Adj.forget₁).DescentData f) (i : ι) :
+    ((descentToCoalgebra F hBC f).obj D).obj i = D.obj i := rfl
+
+/-- The comparison retains the underlying component maps, hence is compatible with the
+forgetful functors to families on morphisms as well as objects (§1.4). -/
+@[simp] theorem descentToCoalgebra_map_hom
+    {D E : (F.comp Adj.forget₁).DescentData f} (φ : D ⟶ E) (i : ι) :
+    ((descentToCoalgebra F hBC f).map φ).hom i = φ.hom i := rfl
+
+/-- It is this particular comparison functor that is an equivalence (§1.4). -/
+theorem descentToCoalgebra_isEquivalence :
+    (descentToCoalgebra F hBC f).IsEquivalence := by
+  sorry
+
+/-- The defined comparison carries the canonical descent functor to the canonical
+coalgebra comparison, which in the singleton case is Beck's comparison (§1.4). -/
+theorem toDescentData_comp_descentToCoalgebra :
+    (F.comp Adj.forget₁).toDescentData f ⋙ descentToCoalgebra F hBC f =
+      F.toDescentDataAsCoalgebra f := by
   sorry
 
 end GeneralDescent
@@ -179,7 +250,9 @@ structure IsLocallyRepresentable (F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u)
 
 variable (R) in
 /-- The category of FOP schemes over `R` (§3.3), with its carrier supplied entirely by
-algebraic sheaves rather than LRS-schemes. -/
+algebraic sheaves rather than LRS-schemes. This is the bundled target of §4.4's equivalence;
+the signatures below specify that equivalence through full faithfulness and the essential-image
+criterion `isLocallyRepresentable_iff`, rather than by an admitted equivalence-valued definition. -/
 abbrev LocallyRepresentable :=
   ObjectProperty.FullSubcategory fun F : Sheaf (zariskiTopology R) (Type u) =>
     IsLocallyRepresentable F.obj
