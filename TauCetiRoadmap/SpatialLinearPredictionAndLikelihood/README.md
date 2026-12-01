@@ -57,8 +57,9 @@ asymptotics.
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry
 a Lean name, each with every conclusion the README attaches to it, and the definitions those
 statements need. It is not an exhaustive acceptance test: the bullets without a Lean name are
-definitions, results supplied by Mathlib, Tau Ceti or other roadmaps, or facts about a single
-definition, and they are targets of the same standing, stated in prose.
+definitions, results supplied by Mathlib, Tau Ceti or other roadmaps, facts about a single
+definition, or corollaries that follow in one step from a headline or a supplied result, and
+they are targets of the same standing, stated in prose.
 
 Suggested home: `TauCeti/Statistics/Spatial/Kriging/` for Layers 1–4 and
 `TauCeti/Statistics/Spatial/Likelihood/` for Layers 5–7.
@@ -96,7 +97,8 @@ These are fixed for every target. A statement that departs from them is a differ
 - **Fields and observations.** As in SecondOrderRandomFields (§1.1): a random
   field on an index set `T` is `Z : T → Ω → ℝ` on one probability space `(Ω, P)`; it is second
   order (`IsSecondOrderField`) when every `Z t` is in `L²(P)`. Observations are `Z (x i)` for
-  sites `x : ι → T` with `ι` a finite type, and the predictand is `Z x₀`. Sites may repeat.
+  sites `x : ι → T` with `ι` a finite type, and the predictand is `Z x₀`. Sites may repeat
+  unless a statement says otherwise.
   Means are `P[Z t]`, covariances Mathlib's `cov[·, ·; P]`, variances `Var[·; P]`.
 - **Kriging notation.** `𝐊 = obsCov P Z x` is the covariance matrix of the observations,
   `𝐤 = crossCov P Z x x₀` the covariance vector with the predictand, `k₀ = Var Z(x₀)`, and
@@ -191,8 +193,8 @@ These are fixed for every target. A statement that departs from them is a differ
   `0.00039 m²` in the first Check; best affine prediction needs the intercept.
 - Two observations at one site (`x₁ = x₂`) with `Var Z(x₁) = 1` and `Cov(Z(x₁), Z(x₀)) = ρ`: `𝐊`
   is the all-ones `2 × 2` matrix, singular, and the best weights are all `w` with `w₁ + w₂ = ρ`.
-- In that case, at `ρ = 0.6`, the weights `(0.6, 0)`, `(0.3, 0.3)` and `(1.6, −1)` all have mean
-  squared error `1 − ρ² = 0.64` and give the same predictor.
+- In that case, with `Var Z(x₀) = 1` and `ρ = 0.6`, the weights `(0.6, 0)`, `(0.3, 0.3)` and
+  `(1.6, −1)` all have mean squared error `k₀ − ρ² = 1 − ρ² = 0.64` and give the same predictor.
 - `affineMSE` with no observations (`ι` empty) is `E(ψ − c)² = Var ψ + (Eψ − c)²`, least exactly
   at `c = Eψ`; so `IsBestAffinePredictor` with `ι` empty says `c = Eψ`.
 - `affineMSE` vanishes at `c = 0` and `w = eᵢ` when `ψ = Yᵢ`: an observation predicts itself
@@ -236,7 +238,10 @@ These are fixed for every target. A statement that departs from them is a differ
 - **Projection in `L²`** (`starProjection_span_eq_of_isBestAffinePredictor`): the orthogonal
   projection, Mathlib's `Submodule.starProjection`, of the centred predictand onto the span of the
   centred observations in `L²(P)` is the centred best affine predictor `∑ wᵢ (Z(xᵢ) − m(xᵢ))`
-  (Stein, §1.3, pp. 4–5).
+  (Stein, §1.3, pp. 4–5). The span is written as the range of Mathlib's
+  `Fintype.linearCombination`, which `Fintype.range_linearCombination` identifies with
+  `Submodule.span`; that range is finite-dimensional by instance, so the projection exists
+  without a local instance.
 - For an arbitrary, possibly infinite, set of observed sites `S ⊆ T`, the best linear predictor
   is defined as the mean plus the projection of the centred predictand onto the closed linear
   span of the centred `Z(s)`, `s ∈ S`; its existence, minimality and orthogonality
@@ -300,8 +305,8 @@ inclusion.
   least mean squared error among unbiased affine predictors for every `β`.
 - **Unbiasedness** (`isUnbiasedPredictor_iff`): `c + wᵀ𝐙` is unbiased if and only if `c = 0` and
   `𝐅ᵀw = f₀` (Stein, §1.5, (8), p. 7; Gaetan–Guyon, Proposition 1.10, p. 44).
-- **Existence** (`exists_isUnbiasedPredictor_iff`): an unbiased affine predictor exists if and
-  only if `f₀` lies in the column space of `𝐅ᵀ` (Stein, §1.5, p. 7).
+- Hence an unbiased affine predictor exists if and only if `f₀` lies in the column space of `𝐅ᵀ`
+  (Stein, §1.5, p. 7): the previous bullet with `c = 0`.
 
 **Checks.**
 
@@ -367,8 +372,8 @@ inclusion.
   bordered matrix `[[𝐊, 𝐅], [𝐅ᵀ, 0]]` (Mathlib's `Matrix.fromBlocks`) is nonsingular if and only
   if `𝐅` has full column rank and `ker 𝐊 ∩ ker 𝐅ᵀ = 0`. Route: elementary linear algebra on a
   kernel vector `(v, μ)`: `vᵀ𝐊v = −vᵀ𝐅μ = 0` forces `𝐊v = 0`.
-- **Sufficient condition** (`det_borderedMatrix_ne_zero_of_posDef`): positive definite `𝐊` and
-  `𝐅` of full column rank (Chilès–Delfiner, p. 170, for the system (3.22)).
+- In particular the bordered matrix is nonsingular for positive definite `𝐊` and `𝐅` of full
+  column rank (Chilès–Delfiner, p. 170, for the system (3.22)): then `ker 𝐊 = 0`.
 
 **Checks.**
 
@@ -471,10 +476,12 @@ determinants.
   gives `variogramMSE γ x x₀ λ ≥ γ(0)`; on the directions `d` with `∑ dᵢ = 0` the quadratic part
   is `−∑ dᵢdⱼ γ(xᵢ − xⱼ) ≥ 0`, so the function is convex there. A convex quadratic bounded below
   on an affine set attains its minimum, and the system is its Lagrange condition.
-- **Closed form** (`variogramMSE_closedForm`): if `Γ = (γ(xᵢ − xⱼ))` is nonsingular and
-  `𝟏ᵀΓ⁻¹𝟏 ≠ 0`, the minimum is `𝛄ᵀΓ⁻¹𝛄 − (𝟏ᵀΓ⁻¹𝛄 − 1)²/(𝟏ᵀΓ⁻¹𝟏)`, `𝛄 = (γ(x₀ − xᵢ))ᵢ`, attained
-  at `Γ⁻¹(𝛄 − μ𝟏)` with `μ = (𝟏ᵀΓ⁻¹𝛄 − 1)/(𝟏ᵀΓ⁻¹𝟏)` (Cressie, §3.2, p. 122, who states neither
-  hypothesis).
+- **Closed form** (`variogramMSE_closedForm`): for `γ` even and conditionally negative definite,
+  as in the previous bullet, if `Γ = (γ(xᵢ − xⱼ))` is nonsingular and `𝟏ᵀΓ⁻¹𝟏 ≠ 0`, the minimum
+  is `𝛄ᵀΓ⁻¹𝛄 − (𝟏ᵀΓ⁻¹𝛄 − 1)²/(𝟏ᵀΓ⁻¹𝟏)`, `𝛄 = (γ(x₀ − xᵢ))ᵢ`, attained at `Γ⁻¹(𝛄 − μ𝟏)` with
+  `μ = (𝟏ᵀΓ⁻¹𝛄 − 1)/(𝟏ᵀΓ⁻¹𝟏)` (Cressie, §3.2, p. 122, who states neither the nonsingularity of
+  `Γ` nor `𝟏ᵀΓ⁻¹𝟏 ≠ 0`). Without conditional negative definiteness the formula gives a
+  stationary point that need not be a minimum.
 - The system and its solutions are unchanged when `γ` is replaced by `γ + c`, and the minimum
   value shifts by `c`: under `∑ λⱼ = 1` the added terms are `c𝟏` on both sides.
 - **Agreement with ordinary kriging** (`isMinOn_variogramMSE_iff_isBLUP`): for a second-order
@@ -497,6 +504,10 @@ determinants.
   `0, 1, 3`: `Γ` is nonsingular (`det Γ = 9`) but `𝟏ᵀΓ⁻¹𝟏 = 0`, so the closed form divides by
   zero, while the minimum exists (it is `0`, attained on a line of weights, since `Z(x₀)` is a
   multiple of `Z(1)`); the hypothesis `𝟏ᵀΓ⁻¹𝟏 ≠ 0` cannot be dropped from Cressie's formula.
+- Negative control: `γ(h) = −|h|/2`, which is even but not conditionally negative definite, at
+  sites `0, 1` and `x₀ = 1/2`: `Γ` is nonsingular and `𝟏ᵀΓ⁻¹𝟏 = −4`, but on `λ = (t, 1 − t)`
+  the function is `−1/2 + t(1 − t)`, unbounded below; the closed form gives the stationary value
+  `−1/4` at `t = 1/2`, which is no minimum.
 - `variogramMSE` at a data site, `x₀ = xᵢ` with `λ = eᵢ`, is `2γ(0) − γ(0) = γ(0)`, which is `0`
   for a semivariogram.
 - Negative control for `variogramMSE`: it is a mean squared error only for weights summing to `1`.
@@ -545,7 +556,8 @@ determinants.
 - For a stationary isotropic `K(s, t) = φ(‖s − t‖)` and polynomial `f`, `z*` is a radial basis
   function interpolant with polynomial side conditions `𝐅ᵀb = 0` (Chilès–Delfiner, p. 187).
 - **The cubic spline** (`dualKriging_cube_isNaturalCubicSpline`): on `ℝ`, the kernel `|s − t|³`
-  with `f(t) = (1, t)` and at least two distinct sites has a nonsingular bordered matrix, and the
+  with `f(t) = (1, t)` and at least two sites, pairwise distinct, has a nonsingular bordered
+  matrix, and the
   interpolant `z*` is `C²`, cubic between consecutive sites and affine outside the hull of the
   sites: it is the natural cubic spline interpolating the data, in the sense of
   MathematicalStatisticsNonparametric, §5.8 (cf. Gaetan–Guyon, p. 45, where simple kriging with
@@ -592,14 +604,17 @@ Mathlib's `RKHS`.
 ### 4.1 Simple cokriging
 
 - **More observations predict better** (`IsBestAffinePredictor.affineMSE_le_comp`): a best
-  affine predictor from a family of observations has mean squared error at most that of a best
-  affine predictor from any subfamily. Route: extend the subfamily's weights by `0`.
-- **Simple cokriging** (`isBestAffinePredictor_cokriging_iff`): for a centred second-order vector
-  field `(Z₁, …, Z_q)` with `Z_k` observed at finitely many sites, the weights give the best
-  linear predictor of `Z_{k₀}(x₀)` if and only if the intercept is `0` and they solve the block
-  system `∑ⱼ 𝐂ᵢⱼ λⱼ = 𝐜ᵢ₀`, with `𝐂ᵢⱼ` the cross-covariance matrices of the observation vectors
-  and `𝐜ᵢ₀` their covariances with the target (Chilès–Delfiner, §5.3.1, (5.1)–(5.2), p. 303).
-  Route: 1.1 for the field `(k, t) ↦ Z_k(t)` on `Fin q × T`.
+  affine predictor from a family of observations `Y` has mean squared error at most that of
+  every affine predictor from `Y ∘ e`, for any map `e` of finite types; for injective `e` that
+  is any subfamily. Route: an affine predictor from `Y ∘ e` is one from `Y`, with weight
+  `∑_{e(j) = i} w'ⱼ` at `i` (the subfamily's weights extended by `0` when `e` is injective), and
+  the optimality of the best predictor applies to it.
+- Simple cokriging is simple kriging (1.1) of the field `(k, t) ↦ Z_k(t)` on `Fin q × T`: for a
+  centred second-order vector field `(Z₁, …, Z_q)` with `Zₖ` observed at finitely many sites,
+  the weights give the best linear predictor of `Z_{k₀}(x₀)` if and only if the intercept is
+  `0` and they solve the block system `∑ⱼ 𝐂ᵢⱼ λⱼ = 𝐜ᵢ₀`, with `𝐂ᵢⱼ` the cross-covariance
+  matrices of the observation vectors and `𝐜ᵢ₀` their covariances with the target
+  (Chilès–Delfiner, §5.3.1, (5.1)–(5.2), p. 303).
 - By 1.2 the cokriging predictor is the orthogonal projection of the target on the span of all
   observations (Chilès–Delfiner, §5.3.2, (5.3), p. 304), and by the first bullet its mean squared
   error is at most that of simple kriging from `Z_{k₀}` alone.
@@ -625,7 +640,8 @@ Mathlib's `RKHS`.
 - **The flat-prior limit** (`tendsto_bayesKriging`): as `a → ∞`, for `𝐅` of full column rank, the
   predictive mean converges at every data vector to the universal kriging predictor of 2.4 and
   the predictive variance to its mean squared error (Stein, §1.5, p. 9; Diggle–Ribeiro,
-  pp. 137–138). Route: the Woodbury identity for `𝐊ₐ⁻¹`.
+  pp. 137–138). Route: the Woodbury identity for `𝐊ₐ⁻¹ = (𝐊 + 𝐅(a²V)𝐅ᵀ)⁻¹`, `a ≠ 0` (Mathlib's
+  `Matrix.add_mul_mul_inv_eq_sub`).
 
 **Checks.**
 
@@ -643,7 +659,8 @@ Mathlib's `RKHS`.
 
 ### Dependencies
 
-Layers 1 and 2; Tau Ceti's Gaussian conditioning and affine images of Gaussian laws.
+Layers 1 and 2; Tau Ceti's Gaussian conditioning and affine images of Gaussian laws; Mathlib's
+Woodbury identity.
 
 ## Layer 5: Gaussian likelihood with a spatial covariance
 
@@ -671,9 +688,10 @@ Layers 1 and 2; Tau Ceti's Gaussian conditioning and affine images of Gaussian l
 
 - `remlLogLik S X y = −½{log det S + log det(𝐗ᵀS⁻¹𝐗) + (y − 𝐗β̃)ᵀS⁻¹(y − 𝐗β̃)}`, `β̃` the
   generalized least-squares estimate for `S`.
-- **Contrasts** (`map_contrast_multivariateGaussian`): if `Aᵀ𝐗 = 0`, the law of `Aᵀ𝐘` under
-  `N(𝐗β, S)` is `N(0, AᵀSA)` for every `β`. Route: Tau Ceti's
-  `TauCeti.Probability.map_affine_multivariateGaussian`.
+- The law of the contrasts is supplied: if `Aᵀ𝐗 = 0` and `S` is positive semidefinite, the law
+  of `Aᵀ𝐘` under `N(𝐗β, S)` is `N(0, AᵀSA)` for every `β`, by Tau Ceti's
+  `TauCeti.Probability.map_affine_multivariateGaussian` with linear part `Aᵀ` and translation
+  `0`.
 - **The restricted likelihood** (`log_pdf_contrast_eq_remlLogLik`): for `𝐗` of full column rank
   `q < n` and `n − q` independent contrasts (`Aᵀ𝐗 = 0`, `A` injective), the log-density of `Aᵀy`
   under `N(0, AᵀSA)` is `remlLogLik S 𝐗 y − ((n − q)/2) log 2π − ½ log det(AᵀA) + ½ log det(𝐗ᵀ𝐗)`
@@ -745,9 +763,9 @@ Layers 1 and 2; Tau Ceti's Gaussian conditioning and affine images of Gaussian l
   `TauCeti.integral_inner_toEuclideanLin_sub_integral_eq_trace_mul_covMatrix` for the mean; for
   the variance, the law of the previous bullet, the moment generating function of `∑ λᵢuᵢ²`
   (Tau Ceti's `TauCeti.Probability.mgf_sum_mul_sq_pi_gaussianReal`), and `∑ λᵢ² = tr((A(h)S)²)`.
-- **Not conditionally negative definite** (`exists_matheronEstimator_not_condNegDef`): the
-  function `h ↦ γ̂(h)` on observed lags need not be conditionally negative definite (Cressie,
-  p. 70), which is why a valid model is fitted to it.
+- The function `h ↦ γ̂(h)` on observed lags need not be conditionally negative definite
+  (Cressie, p. 70; the second Check below is an instance), which is why a valid model is fitted
+  to it.
 
 **Checks.**
 
@@ -830,9 +848,10 @@ Gaetan–Guyon, Theorem 5.2, p. 183).
   large `n` and `‖Vₙ^{1/2}AₙVₙ^{1/2}‖²/tr((AₙVₙ)²) → 0` in operator norm,
   `(𝐘ₙᵀAₙ𝐘ₙ − tr(AₙVₙ))/(2 tr((AₙVₙ)²))^{1/2}` converges in law to `N(0, 1)`. Route: write
   `𝐘ₙ = Vₙ^{1/2}U` with `U` standard and `Vₙ^{1/2}AₙVₙ^{1/2} = QΛQᵀ` with `Q` orthogonal; by the
-  rotation invariance of `stdGaussian`, the form has the law of `∑ λⱼ Zⱼ²`, with `λⱼ` the
-  eigenvalues, of either sign (MathematicalStatisticsAsymptotic, §1.3, states the case `Aₙ ≥ 0`
-  by this diagonalization, which is a lemma here). Then `∑ λⱼ² = tr((AₙVₙ)²)` and `maxⱼ λⱼ²` is
+  rotation invariance of `stdGaussian` (Mathlib's `ProbabilityTheory.stdGaussian_map`), the form
+  has the law of `∑ λⱼ Zⱼ²`, with `λⱼ` the eigenvalues, of either sign
+  (MathematicalStatisticsAsymptotic, §1.3, states the case `Aₙ ≥ 0` by this diagonalization,
+  which is a lemma here). Then `∑ λⱼ² = tr((AₙVₙ)²)` and `maxⱼ λⱼ²` is
   the square of the operator norm. The independent summands `Yⱼ = λⱼ(Zⱼ² − 1)/(2 ∑ λₖ²)^{1/2}` have
   variances summing to `1`, and their Lindeberg sum at level `ε` is at most
   `ε⁻² ∑ E Yⱼ⁴ ≤ C maxⱼ λⱼ²/∑ₖ λₖ²`, which tends to `0`; MathematicalStatisticsAsymptotic, §1.2,
@@ -870,11 +889,17 @@ Gaetan–Guyon, Theorem 5.2, p. 183).
   its `θ`-part a vector of Gaussian quadratic forms, whose linear combinations satisfy the
   previous bullet's condition by (i) and (ii) (the eigenvalues are bounded by (i), and their
   squares sum to at least a constant times `n` by (ii) and (iii)), so the Cramér–Wold device
-  applies. The normalized observed information at `(β, θ)` converges in probability to the
-  identity by (i)–(iv) and Chebyshev's inequality for the variances `2 tr((AV)²)` of the
-  quadratic forms (Mardia–Marshall, p. 139), and uniformly on the shrinking neighbourhoods by
+  applies (Mathlib's `tendstoInDistribution_iff_tendstoInDistribution_inner`, stated for random
+  vectors on one probability space: the scores of the different `n` are carried to the product
+  space `Measure.infinitePi` of the data laws, which changes none of their laws). The
+  normalized observed information at `(β, θ)` converges in probability to the identity by
+  (i)–(iv) and Chebyshev's inequality (Mathlib's
+  `ProbabilityTheory.meas_ge_le_variance_div_sq`) for the variances `2 tr((AV)²)` of the quadratic
+  forms (Mardia–Marshall, p. 139), and uniformly on the shrinking neighbourhoods by
   the continuity estimate above. A Brouwer fixed-point argument for the score on the
-  neighbourhood then gives a root there with probability tending to one (Sweeting's argument).
+  neighbourhood (Tau Ceti's `TauCeti.brouwerFixedPoint_compactConvex_continuousOn`, applied to a
+  Newton-type map on a closed ball) then gives a root there with probability tending to one
+  (Sweeting's argument).
   A measurable choice is a maximizer of the log-likelihood over the closed neighbourhood, which
   is compact; the log-likelihood is jointly continuous in the parameter and the data, so a
   measurable maximizer exists (measurable selection, for instance through a countable dense
@@ -937,7 +962,9 @@ Gaetan–Guyon, Theorem 5.2, p. 183).
 ### Dependencies
 
 Layer 5 (the Gaussian likelihood); MathematicalStatisticsAsymptotic §§1.1–1.3; Mathlib's
-`TendstoInDistribution`, `fderiv`, `iteratedFDeriv` and the operator norm on matrices.
+`TendstoInDistribution`, the Cramér–Wold theorem, Chebyshev's inequality, infinite product
+measures, the rotation invariance of `stdGaussian`, `fderiv`, `iteratedFDeriv` and the operator
+norm on matrices; Tau Ceti's Brouwer fixed-point theorem.
 
 ## Downstream consumers
 
@@ -966,8 +993,8 @@ The roadmap is complete when Tau Ceti proves all of the following.
    interpolation; dual kriging, the cubic spline and minimum-norm interpolation.
 4. **Cokriging and the Bayesian reading.** Monotonicity in the observations, simple cokriging;
    Bayesian kriging and its flat-prior limit.
-5. **Likelihood.** The profile likelihood; the law of contrasts, the restricted likelihood with
-   its constant, and the independent case.
+5. **Likelihood.** The profile likelihood; the restricted likelihood with its constant, and the
+   independent case.
 6. **Variogram estimation.** Matheron's estimator: unbiasedness, trend bias, quadratic form,
    Gaussian law and moments, failure of conditional negative definiteness; the variogram of
    conditionally specified and generalized linear geostatistical models.
@@ -1046,15 +1073,22 @@ Every result that is not listed in a layer belongs to the
 - **Probability:** `IsGaussianProcess`, `multivariateGaussian`, `stdGaussian`, `gaussianReal`,
   `HasLaw`, `IndepFun`, `condDistrib`, `cov[·, ·; ·]`, `Var[·; ·]`, conditional expectation
   `P[X | m]` and conditional variance `Var[X; P | m]` with
-  `integral_condVar_add_variance_condExp`, `TendstoInDistribution`.
-- **Analysis:** `Lp` with `MemLp.toLp`, `Submodule.starProjection`,
+  `integral_condVar_add_variance_condExp`, `TendstoInDistribution`;
+  `tendstoInDistribution_iff_tendstoInDistribution_inner` (the Cramér–Wold theorem, for random
+  vectors on one probability space), `ProbabilityTheory.meas_ge_le_variance_div_sq` (Chebyshev's
+  inequality), `Measure.infinitePi` (products of probability measures) and
+  `ProbabilityTheory.stdGaussian_map` (invariance of `stdGaussian` under linear isometries), for
+  7.1.
+- **Analysis:** `Lp` with `MemLp.toLp`, `Fintype.linearCombination` with
+  `Fintype.range_linearCombination`, `Submodule.starProjection`,
   `Submodule.starProjection_minimal`, `Submodule.norm_eq_iInf_iff_real_inner_eq_zero`; `RKHS`
   and `RKHS.kerFun`; `fderiv`, `iteratedFDeriv`, `HasFDerivAt`, `ContDiffOn`, `Metric.ball`,
   `Asymptotics.IsBigO`.
 - **Logic:** `Classical.epsilon` and `Classical.epsilon_spec`, for the chosen predictors.
 - **Matrices:** `Matrix.fromBlocks`, `Matrix.inv`, `Matrix.PosDef`, `Matrix.PosSemidef`,
   `Matrix.IsHermitian.eigenvalues`, `Matrix.charpoly`, `Matrix.toEuclideanLin`, `CFC.sqrt`, the
-  operator norm in the scope `Matrix.Norms.L2Operator`.
+  operator norm in the scope `Matrix.Norms.L2Operator`; `Matrix.add_mul_mul_inv_eq_sub` (the
+  Woodbury identity), for 4.2.
 
 ### From Tau Ceti
 
@@ -1076,6 +1110,10 @@ Every result that is not listed in a layer belongs to the
 - `Matrix.PosSemidef.range_toEuclideanLin_toBlocks₂₁_le`
   (`TauCeti/Analysis/Matrix/PosSemidef/Block.lean`): range inclusion in positive semidefinite
   block matrices.
+- `TauCeti.brouwerFixedPoint_compactConvex_continuousOn`
+  (`TauCeti/AlgebraicTopology/Singular/BrouwerFixedPoint.lean`): a function continuous on a
+  nonempty compact convex subset of a finite-dimensional real normed space and mapping it into
+  itself has a fixed point there; for the root-finding step of 7.1.
 - `TauCeti.Probability.mgf_sum_mul_sq_pi_gaussianReal`
   (`TauCeti/Probability/Distributions/Gaussian/ChiSquared.lean`): the moment generating function
   of a weighted sum of squared independent standard Gaussians.

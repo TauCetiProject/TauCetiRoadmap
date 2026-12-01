@@ -7,6 +7,7 @@ public import TauCeti.Probability.Distributions.Gaussian.Affine
 public import TauCeti.Probability.Distributions.Gaussian.ChiSquared
 public import TauCeti.Probability.Moments.Covariance
 public import TauCeti.Analysis.Matrix.PosSemidef.Block
+public import TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint
 
 /-!
 # Spatial linear prediction and likelihood: target signatures
@@ -16,8 +17,9 @@ checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sor
 headlines of the README that carry a Lean name, each with every conclusion the README attaches
 to it, together with the definitions their statements need. The bullets of the README without a
 Lean name are definitions given in prose, results supplied by Mathlib, Tau Ceti or other
-roadmaps, or facts about a single definition that follow in one step from it; these are API
-lemmas, not headlines.
+roadmaps, facts about a single definition that follow in one step from it, or corollaries that
+follow in one step from a headline or a pinned declaration; these are API lemmas, not
+headlines.
 
 Conventions, as in the README. A random field is `Z : T → Ω → ℝ` on one probability space, its
 observations are `Z (x i)` for sites `x : ι → T` with `ι` finite, and the predictand is `Z x₀`.
@@ -132,6 +134,14 @@ end LocalCopies
 #check @ProbabilityTheory.HasLaw
 #check @ProbabilityTheory.IndepFun
 #check @ProbabilityTheory.gaussianReal
+#check @Fintype.linearCombination
+#check @Fintype.range_linearCombination
+#check @Matrix.add_mul_mul_inv_eq_sub
+#check @tendstoInDistribution_iff_tendstoInDistribution_inner
+#check @ProbabilityTheory.meas_ge_le_variance_div_sq
+#check @MeasureTheory.Measure.infinitePi
+#check @ProbabilityTheory.stdGaussian_map
+#check @TauCeti.brouwerFixedPoint_compactConvex_continuousOn
 
 /-! ## Layer 1: best linear prediction -/
 
@@ -244,14 +254,13 @@ theorem IsBestAffinePredictor.add_smul {Y : ι → Ω → ℝ} (hY : ∀ i, MemL
   sorry
 
 /-- 1.2. **The best affine predictor is an orthogonal projection**: in `L²(P)`, the projection
-of the centred predictand onto the span of the centred observations is the centred best affine
-predictor. -/
+of the centred predictand onto the span of the centred observations (the range of
+`Fintype.linearCombination`, which `Fintype.range_linearCombination` identifies with the span) is
+the centred best affine predictor. -/
 theorem starProjection_span_eq_of_isBestAffinePredictor (hZ : IsSecondOrderField Z P) {c : ℝ}
     {w : ι → ℝ} (h : IsBestAffinePredictor P (fun i ↦ Z (x i)) (Z x₀) c w) :
     let e : T → Lp ℝ 2 P := fun t ↦ ((hZ t).sub (memLp_const P[Z t])).toLp
-    letI : FiniteDimensional ℝ (Submodule.span ℝ (Set.range fun i ↦ e (x i))) :=
-      FiniteDimensional.span_of_finite ℝ (Set.finite_range _)
-    (Submodule.span ℝ (Set.range fun i ↦ e (x i))).starProjection (e x₀) =
+    (LinearMap.range (Fintype.linearCombination ℝ fun i ↦ e (x i))).starProjection (e x₀) =
       ∑ i, w i • e (x i) := by
   sorry
 
@@ -331,12 +340,6 @@ theorem isUnbiasedPredictor_iff (hε : IsSecondOrderField ε P) (hc : ∀ t, P[�
     IsUnbiasedPredictor P ε f x x₀ c w ↔ c = 0 ∧ (designMatrix f x)ᵀ *ᵥ w = f x₀ := by
   sorry
 
-/-- 2.1. **Existence of an unbiased predictor**: if and only if `f(x₀)` lies in the column space
-of `𝐅ᵀ`. -/
-theorem exists_isUnbiasedPredictor_iff (hε : IsSecondOrderField ε P) (hc : ∀ t, P[ε t] = 0) :
-    (∃ c w, IsUnbiasedPredictor P ε f x x₀ c w) ↔ ∃ w, (designMatrix f x)ᵀ *ᵥ w = f x₀ := by
-  sorry
-
 /-- 2.2. **The kriging system**: `w` gives a best linear unbiased predictor if and only if the
 bordered system `𝐊w + 𝐅μ = 𝐤`, `𝐅ᵀw = f(x₀)` has a solution `μ`. -/
 theorem isBLUP_iff (hε : IsSecondOrderField ε P) (hc : ∀ t, P[ε t] = 0) (w : ι → ℝ) :
@@ -375,13 +378,6 @@ theorem det_borderedMatrix_ne_zero_iff [DecidableEq ι] {K : Matrix ι ι ℝ} (
     (F : Matrix ι (Fin p) ℝ) :
     (Matrix.fromBlocks K F Fᵀ 0).det ≠ 0 ↔
       Function.Injective F.mulVec ∧ ∀ v, K *ᵥ v = 0 → Fᵀ *ᵥ v = 0 → v = 0 := by
-  sorry
-
-/-- 2.3. For positive definite `K` and `F` of full column rank the bordered matrix is
-nonsingular. -/
-theorem det_borderedMatrix_ne_zero_of_posDef [DecidableEq ι] {K : Matrix ι ι ℝ}
-    (hK : K.PosDef) {F : Matrix ι (Fin p) ℝ} (hF : Function.Injective F.mulVec) :
-    (Matrix.fromBlocks K F Fᵀ 0).det ≠ 0 := by
   sorry
 
 /-- 2.4. **Universal kriging**: for nonsingular `𝐊` and `𝐅` of full column rank, the weights
@@ -609,25 +605,12 @@ section Layer4
 variable {Ω T : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 
 /-- 4.1. **More observations predict better**: a best affine predictor from `Y` has mean squared
-error at most that of a best affine predictor from a subfamily `Y ∘ e`. -/
+error at most that of every affine predictor from `Y ∘ e`, for any map `e` (a subfamily when `e`
+is injective). -/
 theorem IsBestAffinePredictor.affineMSE_le_comp {ι ι' : Type*} [Fintype ι] [Fintype ι']
-    {Y : ι → Ω → ℝ} {ψ : Ω → ℝ} (e : ι' → ι) (he : Function.Injective e) {c c' : ℝ}
-    {w : ι → ℝ} {w' : ι' → ℝ} (h : IsBestAffinePredictor P Y ψ c w)
-    (h' : IsBestAffinePredictor P (Y ∘ e) ψ c' w') :
+    {Y : ι → Ω → ℝ} {ψ : Ω → ℝ} {c : ℝ} {w : ι → ℝ} (h : IsBestAffinePredictor P Y ψ c w)
+    (e : ι' → ι) (c' : ℝ) (w' : ι' → ℝ) :
     affineMSE P Y ψ c w ≤ affineMSE P (Y ∘ e) ψ c' w' := by
-  sorry
-
-/-- 4.1. **Simple cokriging**: for a centred second-order vector field `(Z_k)` observed at
-finitely many sites `xs k` for each component, the weights `w` give the best linear predictor of
-`Z_{k₀}(x₀)` if and only if they solve the block system `∑_b C_{ab} w_b = c_{a0}`. -/
-theorem isBestAffinePredictor_cokriging_iff {q : ℕ} {ιk : Fin q → Type*}
-    [∀ k, Fintype (ιk k)] (Z : Fin q → T → Ω → ℝ) (hZ : ∀ k, IsSecondOrderField (Z k) P)
-    (hc : ∀ k t, P[Z k t] = 0) (xs : ∀ k, ιk k → T) (k₀ : Fin q) (x₀ : T)
-    (c : ℝ) (w : (Σ k, ιk k) → ℝ) :
-    IsBestAffinePredictor P (fun a ↦ Z a.1 (xs a.1 a.2)) (Z k₀ x₀) c w ↔
-      c = 0 ∧ ∀ a : Σ k, ιk k,
-        ∑ b, cov[Z a.1 (xs a.1 a.2), Z b.1 (xs b.1 b.2); P] * w b =
-          cov[Z a.1 (xs a.1 a.2), Z k₀ x₀; P] := by
   sorry
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {p : ℕ}
@@ -704,14 +687,6 @@ estimate for `S`. -/
 def remlLogLik (S : Matrix ι ι ℝ) (X : Matrix ι (Fin q) ℝ) (y : ι → ℝ) : ℝ :=
   -(1 / 2) * (Real.log S.det + Real.log (Xᵀ * S⁻¹ * X).det +
     (y - X *ᵥ (glsMatrix S X *ᵥ y)) ⬝ᵥ (S⁻¹ *ᵥ (y - X *ᵥ (glsMatrix S X *ᵥ y))))
-
-/-- 5.2. **The law of the contrasts is free of `β`**: if `Aᵀ𝐗 = 0`, then under `N(𝐗β, S)` the
-contrasts `Aᵀ𝐘` have law `N(0, AᵀSA)` for every `β`. -/
-theorem map_contrast_multivariateGaussian (X : Matrix ι (Fin q) ℝ) (A : Matrix ι κ ℝ)
-    (hA : Aᵀ * X = 0) {S : Matrix ι ι ℝ} (hS : S.PosSemidef) (β : Fin q → ℝ) :
-    (multivariateGaussian (WithLp.toLp 2 (X *ᵥ β)) S).map (Matrix.toEuclideanLin Aᵀ) =
-      multivariateGaussian 0 (Aᵀ * S * A) := by
-  sorry
 
 /-- 5.2. **The restricted likelihood**: for `𝐗` of full column rank and `n − q` independent
 contrasts `A` (`Aᵀ𝐗 = 0`, `A` injective, `card κ + q = card ι`), the log-density of `Aᵀy` under
@@ -812,15 +787,6 @@ theorem moments_matheronEstimator_multivariateGaussian (s : ι → E) (h : E) (�
       Var[fun z ↦ matheronEstimator s h (WithLp.ofLp z);
           multivariateGaussian (WithLp.toLp 2 fun _ ↦ μ) S] =
         2 * ((matheronMatrix s h * S) ^ 2).trace := by
-  sorry
-
-/-- 6.1. **The estimate need not be conditionally negative definite**: there are sites, data,
-points `xₖ` all of whose differences are observed lags, and coefficients summing to `0` with
-`∑ cₖ cₗ γ̂(xₖ − xₗ) > 0`. -/
-theorem exists_matheronEstimator_not_condNegDef :
-    ∃ (n : ℕ) (s z : Fin n → ℝ) (m : ℕ) (x c : Fin m → ℝ), ∑ k, c k = 0 ∧
-      (∀ k l, (lagPairs s (x k - x l)).Nonempty) ∧
-      0 < ∑ k, ∑ l, c k * c l * matheronEstimator s (x k - x l) z := by
   sorry
 
 /-- 6.2. **Variogram of a conditionally specified model**: if, given a sub-σ-algebra `m`, the
