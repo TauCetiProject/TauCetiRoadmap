@@ -1668,8 +1668,8 @@ The ramification API distinguishes inertia from the display's excluded places
 
 *Needs:* [arithmetic Galois representations](../ArithmeticGaloisRepresentations/README.md)
 §§3.3, 3.6; the sibling `PadicExtensionFamilies` 2.7; Tau Ceti `upperRamificationGroup`, `UpperJump`,
-`herbrand`, `HasseArf.lean`; [local fields and ramification](../../Completed/LocalFieldsRamification/README.md)
-Layer 3; Layers 3.1, 9.1.
+`herbrand`, `hasseArf`; [local fields and ramification](../../Completed/LocalFieldsRamification/README.md)
+Layer 2; Layers 3.1, 9.1.
 
 
 **Checks.**
@@ -1793,7 +1793,8 @@ Layers 1 and 3; ArithmeticGaloisRepresentations Layers 3–5; Chebotarev and loc
 - **No label semantics**: no `nTj` numbers, no ordering of stem fields, no orbit or conjugate
   letter of a label, no stored `HardPrimes` set, no canonical generating sequence, no minimal sibling, no `image_label` of a
   subgroup of `GL₂(𝔽_ℓ)`, and no classification of transitive
-  groups ([polynomial Galois groups](../../Completed/PolynomialGaloisGroups/README.md)).
+  groups ([polynomial Galois groups](../../Completed/PolynomialGaloisGroups/README.md) for `n ≤ 5`,
+  its [Part III](../PolynomialGaloisGroupsPartIII/README.md) for `6 ≤ n ≤ 11`).
 - **No Sato–Tate statistics** (the Sato–Tate group of an Artin representation is its image, 7.4),
   no `ℓ`-adic image of an elliptic curve or modular form, no
   `p`-adic field family, no Hilbert weight-one dictionary, no abstract-group invariant of an image
@@ -2139,8 +2140,8 @@ The layer numbering is a dependency order. The useful extra information:
   and Brauer induction, elementary subgroups) and Layer 7 (projective representations and the
   lifting of a homomorphism to `PGL`).
 - From the [local fields and ramification roadmap](../../Completed/LocalFieldsRamification/README.md): Layer 2
-  (Frobenius of unramified extensions), Layer 3 (the lower and upper filtrations, Herbrand
-  functions, Hasse–Arf) and Layer 4 (the tame quotient); from the
+  (Hasse–Arf) and, among the results its *From Tau Ceti* contract lists, Frobenius of unramified
+  extensions, the lower and upper filtrations with the Herbrand functions, and the tame quotient; from the
   [local Galois groups roadmap](../../Completed/LocalGaloisGroups/README.md): the conventions on `G_K` for a
   `p`-adic field and nothing else.
 - From the [completed number-field arithmetic roadmap](../../Completed/NumberFieldArithmetic/README.md):
@@ -2213,7 +2214,9 @@ The layer numbering is a dependency order. The useful extra information:
   is built from, and the permutation group of the container up to conjugacy, never a letter or an
   index.
 - **Transitive-group classification.** The classification of transitive subgroups of `Sₙ` and
-  the data of `nTj` belong to the [polynomial Galois groups roadmap](../../Completed/PolynomialGaloisGroups/README.md).
+  the data of `nTj` belong to the [polynomial Galois groups roadmap](../../Completed/PolynomialGaloisGroups/README.md)
+  for `n ≤ 5` (its Layer 6) and to its [Part III](../PolynomialGaloisGroupsPartIII/README.md) for
+  `6 ≤ n ≤ 11` (its Layer 1); neither states it above degree 11.
 - **Sato–Tate groups as objects** — the ambient groups, the axioms, the statistics, and the
   weight-`0` degree-`1` groups `μ(n)` — belong to `SatoTateGroups`; the Sato–Tate group of an
   Artin representation of dimension `d` is its image group (7.4) read inside `U(d)` through a
