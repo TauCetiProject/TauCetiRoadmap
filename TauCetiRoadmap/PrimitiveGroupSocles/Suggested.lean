@@ -11,9 +11,8 @@ The roadmap is `README.md`; this file is not the roadmap. It states the roadmap'
 against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few definitions that
 those statements need. Three have real bodies: the base-point bijection of a regular action, the
 subaction on the points other than a point fixed by the whole group, and the action of the affine
-group `P ≃ᵃ[K] P` on an affine space `P`. The isomorphism `IsMinimalNormal.mulEquivOfNe` is a
-target, stated with `sorry` and characterised by the theorem that follows it. Every other target,
-with its API and its Checks, is specified in `README.md` only; in particular the affine
+group `P ≃ᵃ[K] P` on an affine space `P`. Every other target, with its API and its Checks, is
+specified in `README.md` only; in particular the affine
 representation of README 3.3 appears here only through `exists_affine_of_regular_normal`.
 
 Minimal normal subgroups, the socle and almost simple groups belong to the FiniteGroupInvariants
@@ -195,17 +194,11 @@ theorem IsMinimalNormal.eq_or_eq_of_ne [FaithfulSMul G Ω] [IsQuasiPreprimitive 
     {M : Subgroup G} (hM : IsMinimalNormal M) : M = K ∨ M = L := sorry
 
 /-- Two distinct minimal normal subgroups `K` and `L` of a faithful quasi-primitive group are
-isomorphic: for each base point `a`, the isomorphism sending `k` to the element of `L` that
-moves `a` to `k⁻¹ • a` (README 2.2). -/
-noncomputable def IsMinimalNormal.mulEquivOfNe [FaithfulSMul G Ω] [IsQuasiPreprimitive G Ω]
-    {K L : Subgroup G} (hK : IsMinimalNormal K) (hL : IsMinimalNormal L) (hKL : K ≠ L)
-    (a : Ω) : K ≃* L := sorry
-
-/-- The property that characterises `IsMinimalNormal.mulEquivOfNe`, since `L` is regular
-(README 2.2). -/
-theorem IsMinimalNormal.mulEquivOfNe_apply_smul [FaithfulSMul G Ω] [IsQuasiPreprimitive G Ω]
-    {K L : Subgroup G} (hK : IsMinimalNormal K) (hL : IsMinimalNormal L) (hKL : K ≠ L) (a : Ω)
-    (k : K) : (hK.mulEquivOfNe hL hKL a k : G) • a = (k : G)⁻¹ • a := sorry
+isomorphic: for each base point `a` there is an isomorphism sending `k` to the element of `L`
+that moves `a` to `k⁻¹ • a` (README 2.2). -/
+theorem IsMinimalNormal.exists_mulEquiv_of_ne [FaithfulSMul G Ω] [IsQuasiPreprimitive G Ω]
+    {K L : Subgroup G} (hK : IsMinimalNormal K) (hL : IsMinimalNormal L) (hKL : K ≠ L) (a : Ω) :
+    ∃ e : K ≃* L, ∀ k : K, (e k : G) • a = (k : G)⁻¹ • a := sorry
 
 end Socle
 

@@ -221,8 +221,9 @@ Prove (Cameron, *Permutation Groups*, §1.7; Dixon–Mortimer, Exercise 1.6.16 a
   introduced. The group that acts is the image `(stabilizer G a).map MulAut.conjNormal`, a
   subgroup of `MulAut N`, through Mathlib's action `MulAut.applyMulDistribMulAction` of
   `MulAut N` on `N`. For any group acting on any type and any point fixed by every element of
-  the group, the other points form a `SubMulAction`; the elements of `N` other than `1` are the
-  case of the point `1`, which is fixed because the action is by automorphisms, and the nonzero
+  the group, the other points form a `SubMulAction` (`complFixedPoint`); the elements of `N` other
+  than `1` are the case of the point `1`, which is fixed because the action is by automorphisms
+  (`nonidentity H` for a subgroup `H` of `MulAut N`), and the nonzero
   vectors of §3.2 are the case of the point `0`. The bijection of the previous item is
   equivariant along the surjection from `stabilizer G a` onto this image. "By conjugation on the
   nonidentity elements of `N`" always refers to this action.
@@ -298,7 +299,9 @@ route.
 
 The four items are instances of statements about a group `N` and its automorphisms, which are
 targets in their own right; in the last three, `H` is a subgroup of `MulAut N` acting on the
-nonidentity elements of `N` (§1.3) and `N` has at least four elements.
+nonidentity elements of `N` (§1.3) and `N` has at least four elements. The cited sources state
+the case in which the automorphisms are the conjugations by a point stabilizer; the proofs use
+only that they are automorphisms.
 
 - `exists_prime_pow_eq_one_of_forall_exists_mulAut`: a finite group `N` in which, for all
   nonidentity `m` and `n`, some automorphism of `N` sends `m` to `n`, is elementary abelian.
@@ -396,10 +399,10 @@ only to make nontrivial normal subgroups transitive.
   `K` and `L` exchanged), both are regular (`IsMinimalNormal.isCancelSMul_of_ne`), neither is
   commutative (`IsMinimalNormal.not_isMulCommutative_of_ne`), and every minimal normal subgroup is
   `K` or `L` (`IsMinimalNormal.eq_or_eq_of_ne`). The centralizer in `Equiv.Perm Ω` of the image of
-  `K` is the image of `L`. For each point `a` there is an isomorphism
-  `IsMinimalNormal.mulEquivOfNe : K ≃* L`, sending `k` to the unique `l : L` with
-  `l • a = k⁻¹ • a` (`IsMinimalNormal.mulEquivOfNe_apply_smul`);
-  it depends on `a`. No finiteness is assumed. Route: `K` and `L` commute elementwise (§2.1), so the
+  `K` is the image of `L`. For each point `a` there is an isomorphism `K ≃* L`, the base-point
+  isomorphism at `a`, sending `k` to the unique `l : L` with `l • a = k⁻¹ • a`
+  (`IsMinimalNormal.exists_mulEquiv_of_ne`); it depends on `a`. No finiteness is assumed. Route:
+  `K` and `L` commute elementwise (§2.1), so the
   transitive group `L` lies in the semiregular centralizer of `K`, and a transitive subgroup of a
   semiregular group is the whole group; the isomorphism is §1.2 for the regular group `K`.
 
