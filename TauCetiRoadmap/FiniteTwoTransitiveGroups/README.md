@@ -182,13 +182,14 @@ finite. The last three hold for sets of every cardinality: "`Ω` has at least `j
 - For `k ≤ n`, a `k`-transitive group `G` is sharply `k`-transitive if and only if
   `Nat.card G = n.descFactorial k` (`isCancelSMul_embedding_iff_natCard`).
 - If `Ω` has at least `k` points and `G` acts freely on the injections `Fin k ↪ Ω`, then `G` acts
-  faithfully on `Ω`; in particular a sharply `k`-transitive group on at least `k` points does.
+  faithfully on `Ω` (`faithfulSMul_of_isCancelSMul_embedding`); in particular a sharply
+  `k`-transitive group on at least `k` points does.
 - If `Ω` has at least `k + 1` points, then for every point `a`, `G` is sharply
   `(k + 1)`-transitive if and only if it is transitive and the stabilizer of `a` is sharply
-  `k`-transitive on the other points.
+  `k`-transitive on the other points (`isMultiplyPretransitive_succ_and_isCancelSMul_iff`).
 - If `Ω` has at least `k + 2` points and `G` acts freely on the injections `Fin k ↪ Ω`, then `G`
-  is not `(k + 1)`-transitive; in particular a sharply `k`-transitive group on at least `k + 2`
-  points is not.
+  is not `(k + 1)`-transitive (`not_isMultiplyPretransitive_succ_of_isCancelSMul_embedding`);
+  in particular a sharply `k`-transitive group on at least `k + 2` points is not.
 
 *Needs:* Mathlib `MulAction.IsMultiplyPretransitive.index_of_fixingSubgroup_mul`,
 `Nat.descFactorial`, `SubMulAction.ofStabilizer.isMultiplyPretransitive`,
@@ -553,8 +554,8 @@ For each group `H` of §§2.2 to 2.4 that is transitive on the nonzero vectors, 
   them, `P`; the orbits of `h` on `P` have size `1` or `31`, so `h` centralizes `P` when `P` has
   order `27` or `7`, and also when `P` has order `32`: `N` has an element of order `8`, so `P`
   has one, the Sylow 2-subgroups being conjugate, and the `31` elements of `P` other than `1` do
-  not all have the same order. (The group of the index `²A₂(3)` is isomorphic to `PSU₃(3)` by
-  the isomorphism of §5.1, `PSU₃(3)` is `SU₃(3)` because the centre has order `gcd(3, 4) = 1`,
+  not all have the same order. (The group of the index `²A₂(3)` is `PSU₃(3)` by the
+  identification of §3.3, `PSU₃(3)` is `SU₃(3)` because the centre has order `gcd(3, 4) = 1`,
   and `SU₃(3)` contains `h(a)` of §3.3, of order `8` for `a` a generator of the units of `𝔽₉`.)
   The three Sylow subgroups generate `N`, so `h` centralizes `N`. The vectors fixed by `h`
   form a subgroup of `V`, of order a power of `2`, and the number of nonzero ones is congruent
@@ -563,7 +564,7 @@ For each group `H` of §§2.2 to 2.4 that is transitive on the nonzero vectors, 
   Since `N` commutes with `h`, it fixes `v`, and a normal subgroup of a transitive group that
   fixes one nonzero vector fixes all, so `N` is trivial.
 
-*Needs:* §§1.2, 2.2 to 2.4, 3.3, 5.1; PrimitiveGroupSocles §§1.3, 1.4, 3.2, 5.1; Mathlib `Sylow`,
+*Needs:* §§1.2, 2.2 to 2.4, 3.3; PrimitiveGroupSocles §§1.3, 1.4, 3.2, 5.1; Mathlib `Sylow`,
 `exists_prime_orderOf_dvd_card`; Tau Ceti `TauCeti.IsTISubgroup`,
 `TauCeti.frobeniusKernelSubgroup_normal`.
 
@@ -586,7 +587,7 @@ extraspecial group `R` and its normalizer, and with `H` normalizing `SL₂(5)`.
 
 ### Dependencies
 
-Layer 1; §§3.3 and 5.1 for the last item of §2.5; PrimitiveGroupSocles Layers 1, 3 and 5; Tau
+Layer 1; §3.3 for the last items of §§2.4 and 2.5; PrimitiveGroupSocles Layers 1, 3 and 5; Tau
 Ceti's linear and symplectic groups.
 
 ## Layer 3: the infinite families of almost simple 2-transitive groups
@@ -858,7 +859,8 @@ the last columns of the matrices `x(t, u, v)`. Prove:
   (`natCard_reeGroup`).
 - **No higher transitivity.** `U` is the normal Sylow 3-subgroup of `B` and is not commutative,
   so by the second obstruction of §1.3 no group normalizing `reeGroup m` on `Ω` is 3-transitive.
-- **Perfectness.** For `m ≥ 1`, `reeGroup m` is perfect. Route: let `λ` generate `Kˣ`. Since
+- **Perfectness.** For `m ≥ 1`, `reeGroup m` is perfect; this is a statement about the matrix
+  group, proved from its own relations. Route: let `λ` generate `Kˣ`. Since
   `3θ − 2` is prime to `q − 1`, and `gcd(3θ − 1, q − 1) = 2` (`q − 1 = θ (3θ − 1) + (θ − 1)`,
   `3θ − 1 = 3 (θ − 1) + 2`, and `θ − 1` is even), which is less than `q − 1` because `m ≥ 1`,
   none of `λ^(2−3θ)`, `λ^(3θ−1)`, `λ` is `1`, so by the torus law `h(λ)` commutes with no
@@ -868,7 +870,7 @@ the last columns of the matrices `x(t, u, v)`. Prove:
   `h((−N(t, u, v))^(−3θ)) * r` lies in `L` for every `(t, u, v) ≠ 0`, and `N` takes every
   nonzero value, so `h(μ) * r ∈ L` for every `μ ≠ 0`; hence `T ≤ L`, `r ∈ L` and
   `L = reeGroup m`.
-- **The fixed points of the carrier.** Let `F̄` be the algebraic closure of `ZMod 3`, fix an
+- **The generators in the carrier.** Let `F̄` be the algebraic closure of `ZMod 3`, fix an
   embedding of `K` in `F̄`, and read the matrices of `reeGroup m` over `F̄`. Let `C` be the group
   `TauCeti.G2ShortRoot.PrimeField.points F̄` of points of Tau Ceti's short-root carrier of type
   `G₂`, a subgroup of `GL₇(F̄)`, and `τ` its special isogeny, which on matrices is the map
@@ -877,18 +879,11 @@ the last columns of the matrices `x(t, u, v)`. Prove:
   `C`, and let `H` be its group of fixed points; for `m ≥ 1` these are the Steinberg
   endomorphism `TauCeti.ReeG2LieIndex.steinberg` of the index `reeG2 m` and
   `TauCeti.ReeG2LieIndex.FixedPoints` (`TauCeti.ReeG2LieIndex.steinberg_def`,
-  `TauCeti.ReeG2LieIndex.halfFrobenius_def`). Since `τ ∘ τ` raises every entry to the power `3`
-  (`TauCeti.G2ShortRoot.PrimeField.specialIsogeny_specialIsogeny`), `Φ ∘ Φ` raises every entry
-  to the power `q`. Let `D = diag(1, 1, 1, −1, −1, 1, −1)`, so that `D⁻¹ = D`. Write `B_C` and
-  `U_C` for the groups of upper triangular and of upper unitriangular matrices in `C`, `T_C` for
-  the group of points of the weight torus `TauCeti.G2ShortRoot.PrimeField.weightTorusPoints`,
-  and `B_H`, `U_H`, `T_H` for their intersections with `H`. The elements of `U_C` are the
-  matrices `TauCeti.G2ShortRoot.crossUnipotentMatrix a b c d e f`, called *normal forms* below:
-  an upper unitriangular element of `C` is a normal form by
-  `TauCeti.G2ShortRoot.PrimeField.preservesG2Cross_of_mem_points` and
-  `TauCeti.G2ShortRoot.eq_crossUnipotentMatrix_of_preservesG2Cross`, and every normal form over
-  `F̄` is a product of the points `crossUnipotentMatrix s 0 0 0 0 0` and
-  `crossUnipotentMatrix 0 s 0 0 0 0` of the two positive simple root subgroups
+  `TauCeti.ReeG2LieIndex.halfFrobenius_def`). Let `D = diag(1, 1, 1, −1, −1, 1, −1)`, so that
+  `D⁻¹ = D`. Call the matrices `TauCeti.G2ShortRoot.crossUnipotentMatrix a b c d e f` *normal
+  forms*. Every normal form over `F̄` lies in `C`: it is a product of the points
+  `crossUnipotentMatrix s 0 0 0 0 0` and `crossUnipotentMatrix 0 s 0 0 0 0` of the two positive
+  simple root subgroups
   (`TauCeti.G2ShortRoot.PrimeField.coe_rootSubgroupPoints_inl_zero_eq_crossUnipotentMatrix`,
   `TauCeti.G2ShortRoot.PrimeField.coe_rootSubgroupPoints_inl_one_eq_crossUnipotentMatrix`), by
   the product formula `TauCeti.G2ShortRoot.crossUnipotentMatrix_mul_crossUnipotentMatrix` and
@@ -898,46 +893,72 @@ the last columns of the matrices `x(t, u, v)`. Prove:
   1. `D * x(t, u, v) * D` is the normal form with `a = t^θ`, `b = t`, `c = −u^θ`,
      `d = (tu)^θ − v^θ`, `e = u + t^(3θ+1) + (tv)^θ` and
      `f = −v − (uv)^θ − t^(3θ+2) − t^θ u^(2θ)`. It is fixed by `Φ`, by the formula for `τ`.
-  2. `h(λ)` commutes with `D` and is the point `(λ^θ, λ)` of the weight torus, the diagonal
-     matrix with entries `s₀`, `s₁/s₀`, `s₀²/s₁`, `1`, `s₁/s₀²`, `s₀/s₁`, `1/s₀` at
-     `(s₀, s₁) = (λ^θ, λ)`. Since `τ` carries the point `(s₀, s₁)` to `(s₁, s₀³)` (Tau Ceti
+  2. `h(λ)` commutes with `D` and is the point `(λ^θ, λ)` of the weight torus
+     `TauCeti.G2ShortRoot.PrimeField.weightTorusPoints`, the diagonal matrix with entries `s₀`,
+     `s₁/s₀`, `s₀²/s₁`, `1`, `s₁/s₀²`, `s₀/s₁`, `1/s₀` at `(s₀, s₁) = (λ^θ, λ)`. Since `τ`
+     carries the point `(s₀, s₁)` to `(s₁, s₀³)` (Tau Ceti
      `TauCeti.G2ShortRoot.PrimeField.specialIsogeny_weightTorusPoints`), `Φ` carries it to
-     `(s₁^θ, s₀^(3θ))`, and `T_H = T`.
+     `(s₁^θ, s₀^(3θ))`, and `h(λ)` is fixed by `Φ`.
   3. With `x_i` and `y_i` the root subgroups `TauCeti.G2ShortRoot.PrimeField.rootSubgroupPoints`
      at `.inl i` and `.inr i`, and `n_i = x_i(1) * y_i(−1) * x_i(1)`, one has
      `D * r * D = (n₀ * n₁)³ = (n₁ * n₀)³`, and `τ` exchanges `n₀` and `n₁`
      (`TauCeti.G2ShortRoot.PrimeField.specialIsogeny_rootSubgroupPoints`). So `D * r * D` lies in
      `C` and is fixed by `Φ`.
-  4. `U_H = D U D`, of order `q³`. Route: let `U′` be the normal forms with `a = b = 0` and `U″`
-     those with `a = b = c = e = 0`. By the product formula, `U_C ⊇ U′ ⊇ U″` is a central series
-     of `U_C`, and `(a, b)` on `U_C`, `(c, e)` on `U′`, `(d, f)` on `U″` are homomorphisms to
-     `F̄ × F̄` with kernels `U′`, `U″`, `1`. The map `τ` carries normal forms to normal forms and
+
+  Hence `g ↦ D * g * D` is an injective homomorphism from `reeGroup m` into `H`.
+- **The Ree group of the index.** For `m ≥ 1`, with `hv` the validity of the index `reeG2 m`,
+  `reeGroup m` is isomorphic to the group `TauCeti.CFSGIndex.Group (.lie ⟨.reeG2 m, hv⟩)` of the
+  classification index (`nonempty_mulEquiv_reeGroup`), which is the derived subgroup of `H`
+  modulo the centre of that derived subgroup. Route: it suffices that the homomorphism
+  `g ↦ D * g * D` of the previous item is onto `H`; then `H` is perfect, because `reeGroup m`
+  is, and its centre is trivial, because a nontrivial central subgroup of the 2-transitive
+  group `reeGroup m` would be regular on `Ω`, hence elementary abelian of order `q³ + 1` by
+  PrimitiveGroupSocles §1.4, while `q³ + 1` is not a prime power; so the derived subgroup of
+  `H` modulo its centre is `H`. That the homomorphism is onto follows from three statements
+  about `H`, in which `B_H` and `U_H` are the groups of upper triangular and of upper
+  unitriangular matrices in `H`, `T_H` is the group of points of the weight torus in `H`, and
+  `w₀ = (n₀ * n₁)³`:
+
+  - (S1) `U_H` has order `q³`;
+  - (S2) `B_H = U_H T_H`, and `T_H` is the set of the points `(λ^θ, λ)` with `λ ∈ Kˣ`;
+  - (S3) `H = B_H ∪ U_H * w₀ * B_H`.
+
+  Indeed `D U D ≤ U_H` has `q³` elements, so `U_H = D U D`; `T_H = T`; and `w₀ = D * r * D`.
+  The twisted root group, the Borel subgroup and the Bruhat cells of the fixed points of this
+  carrier, and the statements on `C` they rest on, belong to CFSGBasicProperties §5.1; (S1) to
+  (S3) are the form in which this route uses them, for the Borel subgroup of upper triangular
+  points, and no target of this roadmap is a statement about the structure of `C` or of `H`.
+  They are reached on this carrier as follows. Write `B_C`, `U_C` for the upper triangular and
+  upper unitriangular elements of `C` and `T_C` for the points of the weight torus;
+  `t(s₀, s₁)` for the point `(s₀, s₁)` of the weight torus; `e₁, …, e₇` for the basis vectors;
+  `Q(v) = v₁ v₇ − v₂ v₆ + v₃ v₅ − v₄²`; `W` for the set of twelve matrices consisting of the
+  alternating products of `n₀` and `n₁` with at most five factors (the empty product `1`, and
+  five beginning with each of `n₀` and `n₁`) and of `w₀`; and `E` for the subgroup of `C`
+  generated by `T_C` and the four root subgroups. The elements of `U_C` are the normal forms
+  (`TauCeti.G2ShortRoot.PrimeField.preservesG2Cross_of_mem_points`,
+  `TauCeti.G2ShortRoot.eq_crossUnipotentMatrix_of_preservesG2Cross`); `B_C` is generated by
+  `T_C`, `x₀` and `x₁` (`TauCeti.G2ShortRoot.PrimeField.comap_upperTriangularGroup_eq_closure`);
+  and every element of `C` preserves the cross product of `TauCeti.G2ShortRoot.crossOperator`
+  and the form `Q` (`TauCeti.G2ShortRoot.PrimeField.preservesDualForm_of_mem_points`: with `M`
+  the matrix of `TauCeti.G2ShortRoot.invariantDualForm` it gives `g * M * gᵀ = M`, hence
+  `gᵀ * M⁻¹ * g = M⁻¹`, and over `F̄` the matrix `M⁻¹` is the negative of the matrix of the
+  polar form `Q(v + w) − Q(v) − Q(w)`, which determines `Q` because `2` is invertible).
+  1. *(S1).* Let `U′` be the normal forms with `a = b = 0` and `U″` those with
+     `a = b = c = e = 0`. By the product formula, `U_C ⊇ U′ ⊇ U″` is a central series of `U_C`,
+     and `(a, b)` on `U_C`, `(c, e)` on `U′`, `(d, f)` on `U″` are homomorphisms to `F̄ × F̄`
+     with kernels `U′`, `U″`, `1`. The map `τ` carries normal forms to normal forms and
      preserves `U′` and `U″`, acting on the three quotients by `(a, b) ↦ (b, a³)`,
      `(c, e) ↦ (−e, −c³)` and `(d, f) ↦ (f, d³)`; so `Φ` acts by `(a, b) ↦ (b^θ, a^(3θ))`,
      `(c, e) ↦ (−e^θ, −c^(3θ))` and `(d, f) ↦ (f^θ, d^(3θ))`. A fixed pair has second coordinate
      `y` with `y^q = y` and first coordinate determined by it, so each quotient has at most `q`
-     fixed points, there are at most `q³` fixed normal forms, and item 1 exhibits `q³` of them.
-  5. `B_H = U_H T_H`. Route: an upper triangular element of `C` is uniquely the product of an
-     upper unitriangular element of `C` and a point of the weight torus (Tau Ceti
+     fixed points and there are at most `q³` fixed normal forms.
+  2. *(S2).* An upper triangular element of `C` is uniquely the product of an upper
+     unitriangular element of `C` and a point of the weight torus (Tau Ceti
      `TauCeti.G2ShortRoot.PrimeField.existsUnique_weightTorusPoints_isUpperUnitriangular`); `Φ`
-     preserves both kinds of factor (item 4 for the first, item 2 for the second), so both
-     factors of a fixed element are fixed.
-- **The cells of the carrier.** With the notation of the previous item, write `e₁, …, e₇` for
-  the basis vectors, `Q(v) = v₁ v₇ − v₂ v₆ + v₃ v₅ − v₄²`, and `W` for the set of twelve
-  matrices consisting of the alternating products of `n₀` and `n₁` with at most five factors
-  (the empty product `1`, and five beginning with each of `n₀` and `n₁`) and of
-  `w₀ = (n₀ * n₁)³`. Let `E` be the subgroup of `C` generated by `T_C` and the four root
-  subgroups `x₀`, `x₁`, `y₀`, `y₁`. Every element of `C` preserves `Q` and the cross
-  product of `TauCeti.G2ShortRoot.crossOperator`
-  (`TauCeti.G2ShortRoot.PrimeField.preservesDualForm_of_mem_points`: with `M` the matrix of
-  `TauCeti.G2ShortRoot.invariantDualForm` it gives `g * M * gᵀ = M`, hence
-  `gᵀ * M⁻¹ * g = M⁻¹`, and over `F̄` the matrix `M⁻¹` is the negative of the matrix of the
-  polar form `Q(v + w) − Q(v) − Q(w)`, which determines `Q` because `2` is invertible; and
-  `TauCeti.G2ShortRoot.PrimeField.preservesG2Cross_of_mem_points`), and `B_C` is generated by
-  `T_C`, `x₀` and `x₁` (`TauCeti.G2ShortRoot.PrimeField.comap_upperTriangularGroup_eq_closure`).
-  Write `t(s₀, s₁)` for the point `(s₀, s₁)` of the weight torus. Prove (items 1 to 5 do not
-  involve `m`; item 6 is for every `m ≥ 0`):
-  1. *Rank one.* `n₀ * t(s₀, s₁) * n₀⁻¹ = t(s₁/s₀, s₁)` and
+     preserves both kinds of factor, so both factors of a fixed element are fixed. A point
+     `(s₀, s₁)` is fixed exactly when `s₀ = s₁^θ` and `s₁ = s₀^(3θ)`, that is, `s₁^q = s₁` and
+     `s₀ = s₁^θ`.
+  3. *Rank one.* `n₀ * t(s₀, s₁) * n₀⁻¹ = t(s₁/s₀, s₁)` and
      `n₁ * t(s₀, s₁) * n₁⁻¹ = t(s₀, s₀³/s₁)`; `n₀² = t(−1, 1)` and `n₁² = t(1, −1)`;
      `n_i * x_i(s) * n_i⁻¹ = y_i(−s)`; for `s ≠ 0`,
      `y₀(s) = x₀(s⁻¹) * t(−s⁻¹, 1) * n₀ * x₀(s⁻¹)` and
@@ -947,7 +968,7 @@ the last columns of the matrices `x(t, u, v)`. Prove:
      `n₀ * crossUnipotentMatrix 0 b c d e f * n₀⁻¹ =
      crossUnipotentMatrix 0 (−e) (−d) c b (f − c d − b e)` and
      `n₁ * crossUnipotentMatrix a 0 c d e f * n₁⁻¹ = crossUnipotentMatrix c 0 (−a) d f (−e)`.
-  2. *The twelve monomial matrices.* Each element of `W` has one nonzero entry in each row and
+  4. *The twelve monomial matrices.* Each element of `W` has one nonzero entry in each row and
      column, and the twelve permutations of the coordinates so obtained are pairwise distinct.
      Each `w ∈ W` normalizes `T_C`, and `n_i * w ∈ W * T_C`: if the word `w` begins with `n_i`
      this is because `n_i² ∈ T_C` and the remaining word normalizes `T_C`, and `w₀` has a word
@@ -955,26 +976,25 @@ the last columns of the matrices `x(t, u, v)`. Prove:
      `i ∈ {0, 1}`: if `w ≠ w₀` and the word `w` does not begin with `n_i`, then
      `w⁻¹ * x_i(s) * w ∈ U_C` for all `s`; otherwise `w = n_i * w′`, where `w′ ∈ W` is the word
      left after deleting the first factor `n_i`, and `w′⁻¹ * x_i(s) * w′ ∈ U_C` for all `s`.
-  3. *The union of the cells.* `E` is the union of the twelve double cosets `B_C * w * B_C`,
-     `w ∈ W`. Route: the union `S` lies in `E`, contains `E`'s generators by item 1, and is
-     closed under left multiplication by `B_C`; it suffices that `n_i * S ⊆ S`. By item 1,
-     `n_i * B_C * w ⊆ B_C * n_i * x_i(F̄) * w * B_C`. In the first case of item 2,
+  5. *The union of the cells.* `E` is the union `S` of the twelve double cosets
+     `B_C * w * B_C`, `w ∈ W`: `S` lies in `E`, contains the generators of `E` by step 3, and
+     is closed under left multiplication by `B_C`, so it suffices that `n_i * S ⊆ S`. By step
+     3, `n_i * B_C * w ⊆ B_C * n_i * x_i(F̄) * w * B_C`. In the first case of step 4,
      `n_i * x_i(s) * w = n_i * w * (w⁻¹ * x_i(s) * w)` lies in `B_C * (n_i * w) * B_C`. In the
      second, `n_i * x_i(s) * w = (n_i * x_i(s) * n_i) * w′`, and
-     `n_i * x_i(s) * n_i = y_i(−s) * n_i²` lies in `B_C ∪ B_C * n_i * x_i(F̄) * T_C` by item 1,
+     `n_i * x_i(s) * n_i = y_i(−s) * n_i²` lies in `B_C ∪ B_C * n_i * x_i(F̄) * T_C` by step 3,
      so `n_i * x_i(s) * w` lies in `B_C * w′ * B_C ∪ B_C * n_i * x_i(F̄) * w′ * B_C`, and the
      first case applies to `w′`.
-  4. *The carrier is generated by its root subgroups.* `C = E`. Route: (a) `E` is transitive on
-     the lines `⟨v⟩` with `Q(v) = 0`. The last column of the normal form with parameters
-     `a, b, c, d, e, f` is `(af − ce + d², abd − cd − be + f, ad − e, d, ab − c, a, 1)`, and for
-     `v` with `Q(v) = 0` and `v₇ = 1` the parameters `a = v₆`, `b = 0`, `c = −v₅`, `d = v₄`,
-     `e = v₄ v₆ − v₃`, `f = v₂ − v₄ v₅` give the column `v`; so `⟨v⟩` is in `U_C • ⟨e₇⟩`. If
-     `v₇ = 0` and `j < 7` is the last index with `v_j ≠ 0`, then `j ≠ 4`, because
-     `Q(v) = −v₄²` when `v₅ = v₆ = v₇ = 0`; for `i = 0` when `j ∈ {1, 3, 6}` and `i = 1` when
-     `j ∈ {2, 5}` the coordinate `j + 1` of `y_i(1) • v` is `v_j`; repeating, `⟨v⟩` is in
-     `E • ⟨e₇⟩`.
-     Since `w₀` exchanges `⟨e₁⟩` and `⟨e₇⟩` and `Q(e₁) = 0`, the orbit `C • ⟨e₁⟩` is `E • ⟨e₁⟩`.
-     (b) The stabilizer of `⟨e₁⟩` in `C` lies in `E`. An element `g` of it preserves the kernel
+  6. *`C = E`.* (a) `E` is transitive on the lines `⟨v⟩` with `Q(v) = 0`. The last column of
+     the normal form with parameters `a, b, c, d, e, f` is
+     `(af − ce + d², abd − cd − be + f, ad − e, d, ab − c, a, 1)`, and for `v` with `Q(v) = 0`
+     and `v₇ = 1` the parameters `a = v₆`, `b = 0`, `c = −v₅`, `d = v₄`, `e = v₄ v₆ − v₃`,
+     `f = v₂ − v₄ v₅` give the column `v`; so `⟨v⟩` is in `U_C • ⟨e₇⟩`. If `v₇ = 0` and `j < 7`
+     is the last index with `v_j ≠ 0`, then `j ≠ 4`, because `Q(v) = −v₄²` when
+     `v₅ = v₆ = v₇ = 0`; for `i = 0` when `j ∈ {1, 3, 6}` and `i = 1` when `j ∈ {2, 5}` the
+     coordinate `j + 1` of `y_i(1) • v` is `v_j`; repeating, `⟨v⟩` is in `E • ⟨e₇⟩`. Since `w₀`
+     exchanges `⟨e₁⟩` and `⟨e₇⟩` and `Q(e₁) = 0`, the orbit `C • ⟨e₁⟩` is `E • ⟨e₁⟩`. (b) The
+     stabilizer of `⟨e₁⟩` in `C` lies in `E`. An element `g` of it preserves the kernel
      `Z = ⟨e₁, e₂, e₃⟩` of `v ↦ e₁ × v`. The elements `x₁(s)` and `y₁(s)` fix `e₁`, preserve `Z`
      and act on `Z ⧸ ⟨e₁⟩`, in the basis `e₂, e₃`, by `!![1, s; 0, 1]` and `!![1, 0; s, 1]`, so
      for some `p` in the group they generate `p * g` preserves `⟨e₁, e₂⟩`: if the entry of `g`
@@ -985,30 +1005,26 @@ the last columns of the matrices `x(t, u, v)`. Prove:
      which are `⟨e₁, …, e₆⟩`, `⟨e₁, …, e₅⟩` and `⟨e₁, …, e₄⟩`; so it is upper triangular, and
      lies in `B_C ≤ E`. (c) For `g ∈ C` choose `h ∈ E` with `h • ⟨e₁⟩ = g • ⟨e₁⟩`; then
      `h⁻¹ * g` is in the stabilizer, so `g ∈ E`.
-  5. *The cells are disjoint.* `B_C * w * B_C` and `B_C * w′ * B_C` are disjoint for `w ≠ w′` in
-     `W`. Route: for a `7 × 7` matrix and `1 ≤ i, j ≤ 7`, the rank of the block of rows `i` to
-     `7` and columns `1` to `j` is unchanged by left and right multiplication by invertible
-     upper triangular matrices, and for a matrix with one nonzero entry in each row and column
-     these ranks determine the permutation.
-  6. *The fixed points.* `H = B_H ∪ U_H * (D * r * D) * B_H`. Route: by items 2 to 4 of the
-     previous item `Φ` preserves `B_C` and `U_C`, exchanges `n₀` and `n₁`, and fixes
-     `w₀ = D * r * D`. So `Φ` maps `B_C * w * B_C` into `B_C * w̃ * B_C`, with `w̃ ∈ W`
-     obtained from `w` by exchanging `n₀` and `n₁`, and by items 2 and 5 these two cells are
-     equal only for `w = 1` and `w = w₀`. By items 3 and 4 an element `g` of `H` therefore lies
-     in `B_C`, hence in `B_H`, or in `B_C * w₀ * B_C = U_C * w₀ * B_C`. There the factorization
-     `g = u * w₀ * b` with `u ∈ U_C`, `b ∈ B_C` is unique, because `w₀⁻¹ * U_C * w₀` consists
-     of lower unitriangular matrices; `Φ g = Φ u * w₀ * Φ b` is another such factorization, so
-     `u` and `b` are fixed by `Φ`.
-- **The Ree group of the index.** For `m ≥ 1`, with `hv` the validity of the index `reeG2 m`,
-  `reeGroup m` is isomorphic to the group `TauCeti.CFSGIndex.Group (.lie ⟨.reeG2 m, hv⟩)` of the
-  classification index (`nonempty_mulEquiv_reeGroup`), which is the derived subgroup of `H`
-  modulo the centre of that derived subgroup. Route: by the two previous items `g ↦ D * g * D`
-  maps `reeGroup m` into `H`, with `U`, `T`, `B` onto `U_H`, `T_H`, `B_H`, and
-  `H = B_H ∪ U_H * (D * r * D) * B_H`; so the map is an isomorphism `reeGroup m ≃* H`. So `H`
-  is perfect, and its centre is trivial because a nontrivial central subgroup of the
-  2-transitive group `reeGroup m` would be regular on `Ω`, hence elementary abelian of order
-  `q³ + 1` by PrimitiveGroupSocles §1.4, while `q³ + 1` is not a prime power; so the derived
-  subgroup of `H` modulo its centre is `H`.
+  7. *The cells are disjoint.* `B_C * w * B_C` and `B_C * w′ * B_C` are disjoint for `w ≠ w′` in
+     `W`: for a `7 × 7` matrix and `1 ≤ i, j ≤ 7`, the rank of the block of rows `i` to `7`
+     and columns `1` to `j` is unchanged by left and right multiplication by invertible upper
+     triangular matrices, and for a matrix with one nonzero entry in each row and column these
+     ranks determine the permutation.
+  8. *(S3).* `Φ` preserves `B_C` and `U_C`, exchanges `n₀` and `n₁`, and fixes `w₀`. So `Φ`
+     maps `B_C * w * B_C` into `B_C * w̃ * B_C`, with `w̃ ∈ W` obtained from `w` by exchanging
+     `n₀` and `n₁`, and by steps 4 and 7 these two cells are equal only for `w = 1` and
+     `w = w₀`. By steps 5 and 6 an element `g` of `H` therefore lies in `B_C`, hence in `B_H`,
+     or in `B_C * w₀ * B_C = U_C * w₀ * B_C`. There the factorization `g = u * w₀ * b` with
+     `u ∈ U_C`, `b ∈ B_C` is unique, because `w₀⁻¹ * U_C * w₀` consists of lower unitriangular
+     matrices; `Φ g = Φ u * w₀ * Φ b` is another such factorization, so `u` and `b` are fixed
+     by `Φ`.
+
+  Steps 5 to 7 are the Bruhat decomposition of `C`. The Bruhat decomposition of a connected
+  reductive group with a split maximal torus is ReductiveGroups Layer 7, and Tau Ceti proves
+  this carrier reductive
+  (`TauCeti.G2ShortRoot.PrimeField.reductiveCommHopfAlgProperty_finiteTypeCarrierAlgebra`);
+  steps 5 to 7 may be replaced by that decomposition for the Borel subgroup `B_C` and the
+  representatives `W`.
 - **Simplicity.** For `m ≥ 1`, `reeGroup m` is simple, through the previous item, by the
   simplicity of the group of the index `reeG2 m` (CFSGBasicProperties §5.1).
 
@@ -1022,12 +1038,12 @@ the last columns of the matrices `x(t, u, v)`. Prove:
 `TauCeti.G2ShortRoot.crossOperator`, `TauCeti.G2ShortRoot.invariantDualForm`, and, in the
 namespace `TauCeti.G2ShortRoot.PrimeField`: `points`, `rootSubgroupPoints`, `weightTorusPoints`,
 `specialIsogeny`, `coe_specialIsogeny`, `specialIsogeny_rootSubgroupPoints`,
-`specialIsogeny_weightTorusPoints`, `specialIsogeny_specialIsogeny`,
-`preservesG2Cross_of_mem_points`, `preservesDualForm_of_mem_points`,
-`coe_rootSubgroupPoints_inl_zero_eq_crossUnipotentMatrix`,
+`specialIsogeny_weightTorusPoints`, `preservesG2Cross_of_mem_points`,
+`preservesDualForm_of_mem_points`, `coe_rootSubgroupPoints_inl_zero_eq_crossUnipotentMatrix`,
 `coe_rootSubgroupPoints_inl_one_eq_crossUnipotentMatrix`,
 `comap_upperUnitriangularGroup_eq_closure`, `comap_upperTriangularGroup_eq_closure`,
-`existsUnique_weightTorusPoints_isUpperUnitriangular`.
+`existsUnique_weightTorusPoints_isUpperUnitriangular`,
+`reductiveCommHopfAlgProperty_finiteTypeCarrierAlgebra`; ReductiveGroups Layer 7.
 
 **Checks.**
 
@@ -1039,25 +1055,16 @@ namespace `TauCeti.G2ShortRoot.PrimeField`: `points`, `rootSubgroupPoints`, `wei
 - `x(1, 0, 0)` and `x(0, 1, 0)` do not commute: by the multiplication law
   `x(1, 0, 0) * x(0, 1, 0) = x(1, 1, 0)` and `x(0, 1, 0) * x(1, 0, 0) = x(1, 1, −1)`, the term
   `−t' u` being `0` in the first product and `−1` in the second.
-- For `m = 0` the map `Φ` is `τ`, the normal forms over `ZMod 3` number `3⁶ = 729`, and exactly
-  `27` of them are fixed by `τ`: the matrices `D * x(t, u, v) * D`.
 - `D * x(1, 0, 0) * D = crossUnipotentMatrix 1 1 0 0 1 (−1)`, and `D * x(0, 0, 1) * D =
   crossUnipotentMatrix 0 0 0 (−1) 0 (−1)`. Without the conjugation by `D` the matrix `x(1, 0, 0)`
   has entries `1` and `1` in the first row, second column and in the third row, fourth column,
   while every normal form has `a` and `2a` there, so `x(1, 0, 0)` is not in `C`.
-- `τ (crossUnipotentMatrix 0 0 1 0 0 0) = crossUnipotentMatrix 0 0 0 0 (−1) 0`.
-- For `m = 0`: the group generated by `x_i(s)` and `y_i(s)` with `s` in `ZMod 3` has order
-  `4245696 = 3⁶ (3⁶ − 1)(3² − 1)`; exactly `1512` of its elements are fixed by `τ`, of which `54`
-  are upper triangular and `27` upper unitriangular; and `1512 = 54 + 27 · 54`, the count of
-  `B_H ∪ U_H * (D * r * D) * B_H`.
-- Over `ZMod 3` there are `364 = (3⁶ − 1)/2` lines `⟨v⟩` with `Q(v) = 0`, and they form one
-  orbit of the group of the previous Check.
+- For `m = 0` the map `Φ` is `τ`, and `g ↦ D * g * D` carries `reeGroup 0`, of order `1512`,
+  into the fixed points of `τ`; among the `3⁶ = 729` normal forms over `ZMod 3` the fixed ones
+  are the `27` matrices `D * x(t, u, v) * D`.
 - Writing the permutation `π` of a monomial matrix, `e_j ↦ ±e_{π(j)}`, as the list
-  `π(1) … π(7)`: `n₀` gives `2154376`, `n₁` gives `1324657`, `n₀ * n₁` gives `2514736`, and
-  `w₀` gives `7654321`.
-- The products `n₀ * n₁ * n₀` and `n₁ * n₀ * n₁` induce different permutations of the
-  coordinates, so their cells are exchanged by `Φ` and contain no fixed point; the two products
-  of six factors are equal.
+  `π(1) … π(7)`: `n₀` gives `2154376`, `n₁` gives `1324657`, and `D * r * D = (n₀ * n₁)³` gives
+  `7654321`.
 - For `m = 0` the group `reeGroup 0` is not perfect and `h(−1)` commutes with `x(0, 1, 0)`: the
   bound `m ≥ 1` in the perfectness item is needed.
 - `N(0, 0, 1) = −1` and `N(1, 0, 0) = 1`. A torus law with `λ^(3θ−2)` in place of `λ^(2−3θ)`
@@ -1130,8 +1137,9 @@ and `36` points are the smallest members of their families. Degree `28` is share
 
 ### Dependencies
 
-Layers 1 and 2; Mathlib's alternating and projective groups; Tau Ceti's symplectic, unitary and
-Suzuki groups and its short-root carrier of type `G₂`; CFSGBasicProperties T2 and §5.1.
+Layer 1 and §§2.1 to 2.3; Mathlib's alternating and projective groups; Tau Ceti's symplectic,
+unitary and Suzuki groups and its short-root carrier of type `G₂`; CFSGBasicProperties T2 and
+§5.1; ReductiveGroups Layer 7.
 
 ## Layer 4: the eleven further almost simple cases
 
@@ -1604,8 +1612,8 @@ This roadmap owns:
 - the index `AlmostSimpleRow`, the predicate `IsHeringClass`, the almost simple statement,
   `AlmostSimpleDegreeStatement`, `AffineStatement` and the combined statement, their equivalence
   and their consequences;
-- the Ree groups `reeGroup m` of §3.5 as matrix groups, with their order, their action and their
-  identification with the Ree groups of the classification index.
+- the Ree groups `reeGroup m` of §3.5 as matrix groups, with their order, their action, their
+  perfectness and their identification with the Ree groups of the classification index.
 
 The following belong elsewhere or are not part of this roadmap.
 
@@ -1644,19 +1652,18 @@ The following belong elsewhere or are not part of this roadmap.
   groups, with their orders, belong to SporadicOrders Layer 1, and their simplicity to
   CFSGBasicProperties P1. The Suzuki groups, their Bruhat decomposition and simplicity belong to
   CFSGBasicProperties T3 (§5.1) and are in the Tau Ceti library; the simplicity of the unitary
-  groups belongs to CFSGBasicProperties T2. The simplicity of the Ree groups of the
-  classification index belongs to CFSGBasicProperties T3 (§5.1), which identifies the Suzuki
-  groups with a matrix model and makes no such identification for the Ree groups. The
-  decomposition of Tau Ceti's short-root carrier of type `G₂` over the algebraic closure of
-  `ZMod 3` into twelve cells, the structure of the fixed points of its Steinberg endomorphism
-  (root group, torus, the two cells, perfectness), and the identification of `reeGroup m` with
-  those fixed points and with the group of the index are §3.5 above; CFSGBasicProperties §5.1
-  calls for the ambient root and Bruhat statements it needs on this carrier without fixing
-  their form; the statements of §3.5, for the Borel subgroup of upper triangular points and
-  the representatives `n₀`, `n₁`, are owned here and are available to it. The simplicity of
-  `reeGroup m` is taken through the identification. The Golay code
-  description of `M24` is CFSGBasicProperties §8.1. This roadmap proves only the transitivity
-  properties of these groups, with, for the Ree groups, their order and that identification.
+  groups belongs to CFSGBasicProperties T2. The Ree groups of the classification index
+  belong to CFSGBasicProperties T3 (§5.1): the twisted root groups, the Weyl representatives
+  and the Bruhat cells of the fixed points of their carrier, the statements on the carrier
+  these rest on, and their simplicity. That roadmap identifies the Suzuki groups with a matrix
+  model and makes no such identification for the Ree groups. Owned here are the matrix groups
+  `reeGroup m`, with their order, action and perfectness, the membership of their generators
+  in the carrier, and their identification with the group of the index; the route of that
+  identification in §3.5 uses the structure of the fixed points in a stated form and claims
+  no statement about it. The simplicity of `reeGroup m` is taken through the identification.
+  The Golay code description of `M24` is CFSGBasicProperties §8.1. This roadmap proves only
+  the transitivity properties of these groups, with, for the Ree groups, their order, their
+  perfectness and that identification.
 - **Designs and geometries.** The Steiner systems, unitals, ovoids and the Higman–Sims design on
   which these groups act are not constructed, beyond the point sets needed for the actions.
 - **Small degrees.** The transitive groups of degrees six to eleven are classified in
@@ -1744,6 +1751,7 @@ All paths are relative to the Tau Ceti repository.
   endomorphism `TauCeti.ReeG2LieIndex.steinberg`, an odd power of the special isogeny
   (`TauCeti.ReeG2LieIndex.steinberg_def`, `TauCeti.ReeG2LieIndex.halfFrobenius_def`), and its
   fixed points `TauCeti.ReeG2LieIndex.FixedPoints` (`Basic.lean`).
+  `TauCeti/GroupTheory/FixedSubgroup.lean`: `TauCeti.fixedSubgroup`.
 - `TauCeti/Algebra/Lie/G2/ShortRoot/`: `Matrix.g2SpecialIsogeny` (`SpecialIsogeny.lean`);
   `TauCeti.G2ShortRoot.crossOperator` and `TauCeti.G2ShortRoot.invariantDualForm`
   (`CrossProduct/Basic.lean`); `TauCeti.G2ShortRoot.crossUnipotentMatrix`,
@@ -1752,13 +1760,14 @@ All paths are relative to the Tau Ceti repository.
   (`CrossProduct/Unitriangular.lean`). In the namespace `TauCeti.G2ShortRoot.PrimeField`, under
   `PrimeField/`: `points`, `rootSubgroupPoints`, `weightTorusPoints` (`PointsFunctor.lean`);
   `specialIsogeny`, `coe_specialIsogeny`, `specialIsogeny_rootSubgroupPoints`,
-  `specialIsogeny_weightTorusPoints`, `specialIsogeny_specialIsogeny` (`SpecialIsogeny.lean`);
+  `specialIsogeny_weightTorusPoints` (`SpecialIsogeny.lean`);
   `preservesG2Cross_of_mem_points`, `preservesDualForm_of_mem_points`
   (`PreservesTensors.lean`); `coe_rootSubgroupPoints_inl_zero_eq_crossUnipotentMatrix`,
   `coe_rootSubgroupPoints_inl_one_eq_crossUnipotentMatrix`,
   `comap_upperUnitriangularGroup_eq_closure`, `comap_upperTriangularGroup_eq_closure`
   (`UpperTriangular.lean`); `existsUnique_weightTorusPoints_isUpperUnitriangular`
-  (`DiagonalFactor.lean`).
+  (`DiagonalFactor.lean`); `reductiveCommHopfAlgProperty_finiteTypeCarrierAlgebra`
+  (`Reductive.lean`).
 - `TauCeti/GroupTheory/SpecificGroups/Sporadic/` and `CFSG/Sporadic/Mathieu/TwentyFour/`: the
   models `TauCeti.Sporadic.M11`, `TauCeti.Sporadic.M12`, `TauCeti.Sporadic.M24` and
   `TauCeti.Sporadic.HS` of SporadicOrders that are in the library.
@@ -1791,9 +1800,18 @@ and the basic orbits of its table.
 ### From TauCetiRoadmap.CFSGBasicProperties
 
 T2 (simplicity of the ordinary and graph-twisted groups, used for `²A₂(q)`); T3, §5.1 (the
-simplicity of the Suzuki groups, and `IsSimpleGroup` of the group of the index `reeG2 m` for the
-Ree groups `²G₂(3^(2m+1))` with `m ≥ 1`); P1 (recognition and simplicity of the sporadic groups
-with permutation models).
+simplicity of the Suzuki groups; and, for the Ree groups `²G₂(3^(2m+1))` with `m ≥ 1`,
+`IsSimpleGroup` of the group of the index `reeG2 m`, together with the twisted root group, the
+Borel subgroup and the Bruhat cells of the fixed points `H` of the Steinberg endomorphism on the
+designated carrier, used in §3.5 in the form (S1) to (S3) stated there: the upper unitriangular
+elements of `H` number `q³`; the upper triangular elements of `H` are the products of these
+with the points `(λ^θ, λ)` of the weight torus; and `H = B_H ∪ U_H * (n₀ * n₁)³ * B_H`);
+P1 (recognition and simplicity of the sporadic groups with permutation models).
+
+### From TauCetiRoadmap.ReductiveGroups
+
+Layer 7: the Bruhat decomposition of a connected reductive group with a split maximal torus,
+named in the route of §3.5 for the carrier of type `G₂`.
 
 ### From TauCetiRoadmap.PotentialAutomorphyDworkMotivesPartII
 
