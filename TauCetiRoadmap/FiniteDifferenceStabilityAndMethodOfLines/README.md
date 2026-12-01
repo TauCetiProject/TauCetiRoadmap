@@ -33,17 +33,19 @@ and adaptations carry a proof route.
 It rests on Mathlib's operator norms, spectra, singular values, Hermitian eigenvalues, the
 continuous functional calculus, the exponential of a Banach algebra, `ℓ^p` spaces and Taylor's
 theorem, and on Tau Ceti's condition number.
-LaxEquivalenceAndFiniteDifferenceSchemes owns the Lax equivalence theorem, the symbol of a stencil
-and the von Neumann criterion on periodic grids, which this roadmap extends to `ℓ²(ℤ)`, normal
-matrices and Dirichlet problems; RegularSplittingsAndMMatrices supplies the Neumann series
-criterion and irreducible diagonal dominance;
+[LaxEquivalenceAndFiniteDifferenceSchemes](../LaxEquivalenceAndFiniteDifferenceSchemes/README.md)
+owns the Lax equivalence theorem, the symbol of a stencil and the von Neumann criterion on
+periodic grids, which this roadmap extends to `ℓ²(ℤ)`, normal matrices and Dirichlet problems;
+[RegularSplittingsAndMMatrices](../RegularSplittingsAndMMatrices/README.md) supplies the Neumann
+series criterion and irreducible diagonal dominance;
 [ConditioningAndPerturbation](../ConditioningAndPerturbation/README.md) supplies the Bauer–Fike
 theorem; [OneStepMethodsForODEs](../OneStepMethodsForODEs/README.md) supplies the stability
 function of a Runge–Kutta method, which the θ-method and the Shu–Osher forms instantiate; and
 [HamiltonJacobiAndConservationLaws](../HamiltonJacobiAndConservationLaws/README.md) owns the
 first-order viscosity theory, of which Layer 8 is the second-order, scheme-oriented counterpart.
-NonlinearStabilityOfTimeSteppingSchemes owns the Shu–Osher theorem for autonomous fields, which
-Layer 7 extends to fields that depend on time and to forward Euler hypotheses without a step bound.
+[NonlinearStabilityOfTimeSteppingSchemes](../NonlinearStabilityOfTimeSteppingSchemes/README.md)
+owns the Shu–Osher theorem for autonomous fields, which Layer 7 extends to fields that depend on
+time and to forward Euler hypotheses without a step bound.
 
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry
 a Lean name, each with every conclusion the README attaches to it, and the definitions those
@@ -106,8 +108,8 @@ The following conventions are owned here:
   belonging to the point `(i/N, j/N)` with `h = 1/N`; only the values with `i, j ≤ N` enter, and
   the boundary points are those with `i ∈ {0, N}` or `j ∈ {0, N}`. Grid functions on the line
   are `ℤ → ℂ` (Layer 5, with `Memℓp` hypotheses) or `ℤ → ℝ` (Layer 6). Periodic grid functions
-  `ZMod N → ℂ` belong to LaxEquivalenceAndFiniteDifferenceSchemes (Conventions) and are not
-  redefined.
+  `ZMod N → ℂ` belong to [LaxEquivalenceAndFiniteDifferenceSchemes][lax] (Conventions)
+  and are not redefined.
 - **Semigroups.** The semigroup of a bounded generator is Tau Ceti's
   `TauCeti.Semigroups.StronglyContinuousSemigroup.ofBounded`, whose operator at time `t` is
   `NormedSpace.exp (t • A)` (`TauCeti.Semigroups.StronglyContinuousSemigroup.ofBounded_apply`).
@@ -174,8 +176,9 @@ points of the unit square with `h = 1/N` and zero boundary values,
 
 ### 1.3 M-matrices from irreducible diagonal dominance
 
-`IsIrreduciblyDiagDominant` is copied verbatim from RegularSplittingsAndMMatrices §3.1, which owns
-it. That roadmap states nonsingular M-matrices inline, as a matrix with nonpositive off-diagonal
+`IsIrreduciblyDiagDominant` is copied verbatim from
+[RegularSplittingsAndMMatrices](../RegularSplittingsAndMMatrices/README.md) §3.1, which owns it.
+That roadmap states nonsingular M-matrices inline, as a matrix with nonpositive off-diagonal
 entries that is invertible with entrywise nonnegative inverse (§2.3), and so does this one.
 
 - **Diagonal dominance gives an M-matrix with positive inverse**
@@ -551,8 +554,9 @@ matrix `A + Aᴴ` are Mathlib's `Matrix.IsHermitian.eigenvalues₀` (the family'
 
 ### 5.2 Von Neumann's criterion on `ℓ²(ℤ)`
 
-`stencilSymbol` is copied verbatim from LaxEquivalenceAndFiniteDifferenceSchemes §2.1, which
-owns it: `ρ_a(θ) = ∑_m a_m e^{imθ}`. `stencilApply a u` is `j ↦ ∑_m a_m u(j + m)`.
+`stencilSymbol` is copied verbatim from
+[LaxEquivalenceAndFiniteDifferenceSchemes](../LaxEquivalenceAndFiniteDifferenceSchemes/README.md)
+§2.1, which owns it: `ρ_a(θ) = ∑_m a_m e^{imθ}`. `stencilApply a u` is `j ↦ ∑_m a_m u(j + m)`.
 
 - **The criterion** (`exists_forall_tsum_le_iff`): if `ρ_b` has no zero on the circle, then for
   every square-summable `v` there is exactly one square-summable `w` with `b w = a v`, and the
@@ -624,7 +628,7 @@ within distance `r` of `i`; no linearity is assumed.
   `f(−aT) = 1` gives the same computed values as `f = 0`, and the two limits `1` and `0` differ.
 - **Not sufficient** (stated in prose, no Lean name): the centred explicit scheme has radius `1`,
   so it satisfies the CFL condition for every `|ν| ≤ 1`, but it is stable only for `ν = 0`
-  (LaxEquivalenceAndFiniteDifferenceSchemes §2.5) [LV, §4.4, p. 69].
+  ([LaxEquivalenceAndFiniteDifferenceSchemes][lax] §2.5) [LV, §4.4, p. 69].
 
 *Needs:* 6.1; Mathlib `ContDiffBump`, `tendsto_nhds_unique`.
 
@@ -672,10 +676,11 @@ with `∑_{j<i} p_ij = 1` and nonnegative coefficients [HV, (4.9), p. 189].
   of 7.1 from it with step `τ q_i`.
 
 The coefficients correspond to those of the Shu–Osher forms of
-NonlinearStabilityOfTimeSteppingSchemes §3.1 as follows: its stage `i + 1` is the stage `i + 1`
-here, its `α i j` and `β i j` are `p_(i+1) j` and `q_(i+1) j`, its step `h` is `τ`, its forward
-Euler step is `1/α` (for `α > 0`), and its coefficient `r` may be taken to be `ατ`, so that its
-condition `r β i j ≤ α i j` with `h ≤ r/α` is `ατ q_ij ≤ p_ij`.
+[NonlinearStabilityOfTimeSteppingSchemes](../NonlinearStabilityOfTimeSteppingSchemes/README.md)
+§3.1 as follows: its stage `i + 1` is the stage `i + 1` here, its `α i j` and `β i j` are
+`p_(i+1) j` and `q_(i+1) j`, its step `h` is `τ`, its forward Euler step is `1/α` (for `α > 0`),
+and its coefficient `r` may be taken to be `ατ`, so that its condition `r β i j ≤ α i j` with
+`h ≤ r/α` is `ατ q_ij ≤ p_ij`.
 
 *Needs:* 7.1; Mathlib `Finset.sum_nonneg`, induction on `Fin (s + 1)`.
 
@@ -833,12 +838,13 @@ Inputs, not restated:
   matrices, `NormedSpace.exp`, `Memℓp`, the Fourier basis, Taylor's theorem, the maximum modulus
   principle, `Filter.limsup`, `IsLocalMaxOn`.
 - Tau Ceti: `TauCeti.conditionNumber`.
-- LaxEquivalenceAndFiniteDifferenceSchemes: the Lax equivalence theorem (Layer 1), the
+- [LaxEquivalenceAndFiniteDifferenceSchemes][lax]: the Lax equivalence theorem (Layer 1), the
   stencil symbol (§2.1, copied verbatim), the norm of powers on periodic grids (§2.2), the periodic
   von Neumann criterion (§2.3), the periodic weighted heat scheme (§2.4) and the three transport
   schemes (§2.5).
-- RegularSplittingsAndMMatrices: the Neumann series criterion (§1.3), irreducible diagonal
-  dominance (§3.1, copied verbatim) and the Jacobi spectral radius under it (§3.2).
+- [RegularSplittingsAndMMatrices](../RegularSplittingsAndMMatrices/README.md): the Neumann
+  series criterion (§1.3), irreducible diagonal dominance (§3.1, copied verbatim) and the Jacobi
+  spectral radius under it (§3.2).
 - [ConditioningAndPerturbation](../ConditioningAndPerturbation/README.md): the Bauer–Fike theorem
   and its residual form (§3.1).
 - [OneStepMethodsForODEs](../OneStepMethodsForODEs/README.md) §5: the stability function of a
@@ -848,7 +854,7 @@ Inputs, not restated:
 
 Left to other roadmaps or outside the family:
 - the Lax–Richtmyer equivalence theorem and periodic Fourier stability
-  (LaxEquivalenceAndFiniteDifferenceSchemes);
+  ([LaxEquivalenceAndFiniteDifferenceSchemes][lax]);
 - two-point boundary value problems in one dimension, and the classical advection schemes with
   their `ℓ^p` contractivity;
 - von Neumann's inequality for rational functions of operators with nonpositive numerical range
@@ -866,9 +872,9 @@ Left to other roadmaps or outside the family:
 - first-order viscosity solutions, their stability and half-relaxed limits
   ([HamiltonJacobiAndConservationLaws](../HamiltonJacobiAndConservationLaws/README.md) Layer 4);
 - Shu–Osher forms as a structure, their coefficient and the Shu–Osher theorem for autonomous
-  fields (NonlinearStabilityOfTimeSteppingSchemes §3.1), with the barrier on the coefficient
-  (§3.2); §7.3 here is the extension to time-dependent fields and to `α ≤ 0`, proved by the same
-  convex decomposition and not consuming §3.1.
+  fields ([NonlinearStabilityOfTimeSteppingSchemes][nss] §3.1), with the barrier on the
+  coefficient (§3.2); §7.3 here is the extension to time-dependent fields and to `α ≤ 0`, proved by
+  the same convex decomposition and not consuming §3.1.
 
 ## Exact supplier contracts
 
@@ -895,13 +901,13 @@ Left to other roadmaps or outside the family:
   `TauCeti.Semigroups.StronglyContinuousSemigroup.ofBounded_apply`, for the convention on
   semigroups only; no target consumes them.
 
-### From LaxEquivalenceAndFiniteDifferenceSchemes
+### From [LaxEquivalenceAndFiniteDifferenceSchemes][lax]
 
 - §2.1: the stencil symbol, copied verbatim as `stencilSymbol`.
 - §2.3 and §2.5: the periodic von Neumann criterion and the stability ranges of the upwind,
   Lax–Wendroff and centred schemes, used in the Checks of §§5.2 and 6.2.
 
-### From RegularSplittingsAndMMatrices
+### From [RegularSplittingsAndMMatrices](../RegularSplittingsAndMMatrices/README.md)
 
 - §1.3: for nonnegative `B`, `ρ(B) < 1` exactly when `1 − B` is invertible with nonnegative
   inverse.
@@ -939,7 +945,7 @@ under this roadmap.
 - **Rates of convergence for monotone schemes**: the Krylov and Barles–Jakobsen error estimates for
   Hamilton–Jacobi–Bellman equations.
 - **SSP optimality**: optimal SSP coefficients and order barriers of explicit SSP methods beyond
-  the barrier of NonlinearStabilityOfTimeSteppingSchemes §3.2.
+  the barrier of [NonlinearStabilityOfTimeSteppingSchemes][nss] §3.2.
 
 ## Prior formalization
 
@@ -985,3 +991,6 @@ specification.
 - [SB] J. Stoer and R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002.
 - [TE] L. N. Trefethen and M. Embree, *Spectra and Pseudospectra*, Princeton University Press,
   2005.
+
+[lax]: ../LaxEquivalenceAndFiniteDifferenceSchemes/README.md
+[nss]: ../NonlinearStabilityOfTimeSteppingSchemes/README.md
