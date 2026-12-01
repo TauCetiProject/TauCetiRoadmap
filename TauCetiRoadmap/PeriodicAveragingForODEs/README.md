@@ -79,17 +79,16 @@ principal hypotheses prove joint continuity of the state derivative under the
 integral, `D f̄(x)=mean P (fun τ => Dₓf τ x)`, `‖f̄ x‖ ≤ M` and global
 L-Lipschitz continuity of f̄. Derive the latter both from the derivative bound
 and, in a separate version, directly from a uniform Lipschitz bound on f.
-Use `ODE.globalSolution` for the averaged trajectory and its flow laws. Package
-the autonomous result as the native `Flow ℝ E`, following the proposed
-`LipschitzWith.flow` API cited below. Where that API is not imported, construct
-its compatibility layer from the existing Tau Ceti solution, derivative,
-uniqueness and flow laws; do not repeat its global-existence proof. Prove joint
-continuity from the trajectory continuity and Grönwall dependence on initial
-data. The generic compatibility layer is owned here and consumed by PO1.
+Use the existing `TauCeti.flowOfLipschitz` of the averaged field as its native
+`Flow ℝ E`. Reuse its joint continuity, derivative, uniqueness, flow laws and
+initial-data estimates. PA2.1 owns the averaged field and its bounds and
+derivative formula, not a second generic flow or compatibility construction.
 
 **PA2.2 — Time-dependent solutions.** For a jointly continuous time-dependent
 field bounded by M and globally L-Lipschitz in its state uniformly in time,
 construct unique solutions on all real time through every initial value.
+This solution-and-displacement theorem also holds on a real Banach space;
+finite dimensionality is not required for this target.
 Prove the integral equation, derivative, uniqueness and displacement bound
 `‖x(t)-x(s)‖ ≤ M |t-s|`. Supply this result for f(α+t/ε,x), ε>0, and for
 bounded continuous Lipschitz perturbations. Build this from the nonautonomous
@@ -97,12 +96,21 @@ Picard–Lindelöf theorem: the uniform bounds give a uniform local time step;
 uniqueness glues the steps to all time. Prove the gluing and endpoint extension
 lemmas here. Do not assume autonomous global existence also covers a merely
 continuous time coordinate after augmentation.
+The existing `TauCeti.timeDependentFlow` covers globally Lipschitz suspended
+fields `(t,x)↦(1,f(t,x))`; the theorem here needs only continuity in time.
 State the resulting trajectory theorem using Mathlib's `IsIntegralCurve`
 and give the pointwise `HasDerivAt` form by its definition. Use
 `IsIntegralCurveOn` for interval restrictions, retaining one-sided endpoint
 derivatives where needed. No new private solution predicate is introduced.
 
 ## Layer 3: Corrector and quantitative averaging
+
+Source: Sanders–Verhulst–Murdock §2.8, Theorem 2.8.1 (pp.31–32) for
+first-order averaging and Lemma 2.8.4, equations (2.8.10)–(2.8.11)
+(pp.34–35), for the zero-mean periodic primitive. Their weak-field time
+variable is rescaled as in PA4.2. PA3 uses a corrected approximate trajectory
+without inverting the near-identity map; the explicit constants below are
+derived from the stated global M,L bounds, not quoted from the textbook.
 
 **PA3.1 — State-dependent periodic primitive.** Define
 `U(τ,x)=∫ s in 0..τ, f(s,x)-f̄(x)`. Prove its time derivative is f-f̄,
@@ -148,7 +156,9 @@ satisfies the PA3.3 bound with comparison term
 `gronwallBound δ₀ L (4 ε P L M+r) t`. This theorem does not require a derivative
 or a Lipschitz bound on the residual. To assert existence of a perturbed equation,
 separately use PA2.2 with its continuity and Lipschitz hypotheses. Derive an
-`O(ε)+o(1)` conclusion for r(ε)→0 and an `O(ε)` conclusion for r(ε)=O(ε).
+`O(ε)+o(1)` conclusion when both r(ε)→0 and δ₀(ε)→0, and an `O(ε)`
+conclusion when both r(ε)=O(ε) and δ₀(ε)=O(ε). These include the special
+case of identical initial values. A fixed nonzero mismatch need not vanish.
 
 **PA4.2 — Time scaling.** Derive averaging for x'=a f(ωt,x), ω>0 and real a.
 For a≠0 use s=|a|t, ε=|a|/ω and the field sign(a)f. Give the O(|a|/ω) bound
@@ -165,9 +175,12 @@ theta' = F(α+ωt,theta) + ω • g(α+ωt)
 ```
 
 into `phi'=F(α+ωt,phi+G(α+ωt))`, with
-`phi(0)=theta(0)-G(α)`. Under the principal hypotheses on F the transformed field
-has the same M,L bounds and is periodic, so PA3.3 applies with ε=1/ω.
-Prove the reconstruction bound for theta against z+G(α+ωt). Include addition
+`phi(0)=theta(0)-G(α)`. The substitution holds for every real ω. For averaging
+assume ω>0 and set `F̃(τ,x)=F(τ,x+G(τ))`. Under the principal hypotheses on F,
+F̃ has the same M,L bounds and is periodic, so PA3.3 applies with ε=1/ω.
+Let z solve `z'=mean P (fun τ => F̃(τ,z))`, with
+`z(0)=theta(0)-G(α)`. Prove the reconstruction bound for theta against
+z+G(α+ωt), with exactly PA3.3's constant divided by ω. Include addition
 of a constant drift d to F, replacing the field bound M by M+‖d‖ while
 retaining the derivative bound L. Bounds uniform over a drift family require
 a uniform bound on ‖d‖. In particular, the family gω=g+d/ω yields this
@@ -187,6 +200,9 @@ constant drift exactly. No division by another physical parameter is needed.
    constant. Under PA4.3, derive the transformed pair
    `(a cos(2G)+b sin(2G), b cos(2G)-a sin(2G))` and its means. Include c≡0,
    a=b=0, and constant drift as tests of a division-free interface.
+5. For f≡0, z≡0 and xε≡1, the residual is zero but the error is constantly
+   one. This checks that PA4.1's asymptotic conclusions retain their initial-
+   mismatch hypotheses.
 
 ## Scope and ownership
 
@@ -201,6 +217,11 @@ accuracy or higher-order averaging. All hypotheses and time horizons above
 remain part of downstream contracts.
 
 ## Exact supplier contracts
+
+The illustrative Lean names are `PeriodicAveraging.primitive` for the
+zero-at-origin primitive Q, `centeredPrimitive` for its centered version,
+`corrector` for Uα, and `averagedField` for f̄. `averagedTrajectory` is the
+existing flow applied to that field; `transformedField` names F̃ in PA4.3.
 
 ### From Mathlib interval integration and calculus
 
@@ -231,37 +252,36 @@ joint derivative. They must not merely assume the resulting derivative formula.
 one-sided derivative and residual hypotheses are discharged by PA3.2; they
 do not themselves average the field. The same module defines `gronwallBound`.
 
-Follow the Mathlib [globally Lipschitz flow proposal](https://github.com/leanprover-community/mathlib4/pull/44680):
-`LipschitzWith.flow : Flow ℝ E`, `hasDerivAt_flow`, `flow_eq_of_hasDerivAt`
-and `dist_flow_le`. Its flow applies time before initial state. PA2.1 supplies
-the compatibility layer from Tau Ceti's implementation when required, adopting
-Mathlib's implementation when available without changing downstream statements.
+`Mathlib/Analysis/ODE/Basic.lean` already supplies `IsIntegralCurve` and
+`IsIntegralCurveOn`. PA2.2 uses these native predicates. Related proposed
+Mathlib developments are [globally Lipschitz flows](https://github.com/leanprover-community/mathlib4/pull/44680),
+the [integral-curve API refactor](https://github.com/leanprover-community/mathlib4/pull/40062)
+and [maximal solutions](https://github.com/leanprover-community/mathlib4/pull/26413).
+These are design references, not declarations supplied by the pin. Adopt the
+Mathlib interfaces when available; build PA2.2's continuity-in-time continuation
+bridge using the existing local theorem without waiting for a proposal.
 
-The [integral-curve API refactor](https://github.com/leanprover-community/mathlib4/pull/40062)
-uses `IsPicardLindelof.exists_eq_isIntegralCurveOn` and
-`IsIntegralCurveOn.eqOn_Icc_right`/`eqOn_Icc_left`/`eqOn_Icc`; their predicate
-carriers already exist in `Analysis/ODE/Basic.lean`. Preserve these native
-predicate shapes while using the available existence/uniqueness declarations.
-The [maximal-solution proposal](https://github.com/leanprover-community/mathlib4/pull/26413)
-supplies `exists_maximal_integralCurveOn` and `IsMaximalIntegralCurveOn` under
-local Picard–Lindelöf hypotheses. It does not by itself assert that the maximal
-domain is all ℝ. PA2.2 owns the uniform-bound continuation argument, so no
-unproved global conclusion is inferred from maximality and no implementation
-waits for a proposal to merge.
-
-### From Tau Ceti autonomous ODEs
+### From Tau Ceti ODEs and flows
 
 `TauCeti/Analysis/ODE/GlobalSolution.lean` supplies `ODE.globalSolution`,
 `ODE.globalSolution_zero`, `ODE.hasDerivAt_globalSolution` and
-`ODE.eq_globalSolution` for globally Lipschitz fields. Import that implementation
-when constructing the averaged flow. The time-dependent solution bridge PA2.2
-has different hypotheses and is owned here.
+`ODE.eq_globalSolution` for globally Lipschitz fields.
+`TauCeti/Dynamics/Flow/OfLipschitz.lean` supplies `TauCeti.flowOfLipschitz`,
+`hasDerivAt_flowOfLipschitz`, `eq_flowOfLipschitz`, `flowOfLipschitz_congr` and
+`lipschitzWith_flowOfLipschitz`. Joint continuity is already part of that Flow,
+provided by `ODE.continuous_globalSolution`. Use these implementations directly.
+`TauCeti/Dynamics/Flow/TimeDependent.lean` supplies `TauCeti.timeDependentFlow`
+and `eq_timeDependentFlow` when `timeDependentSuspension f` is globally Lipschitz.
+That demands time regularity not assumed by PA2.2, which owns the extension to
+joint continuity and a uniform state Lipschitz bound, with bounded-field
+displacement estimates.
 
 ## References
 
 - J. A. Sanders, F. Verhulst and J. Murdock, *Averaging Methods in Nonlinear
-  Dynamical Systems*, second edition, Springer, 2007. Background reference for
-  periodic averaging; the explicit statements and constants above are the specification.
+  Dynamical Systems*, second edition, Springer, 2007, §2.8, pp.30–37;
+  Theorem 2.8.1 and Lemma 2.8.4. [Author-hosted text](https://www.cs.vu.nl/~jansa/ftp/BK0/bookfullindex.pdf).
+  The explicit statements and constants above are the specification.
 - E. A. Gaffney, M. P. Dalwadi, C. Moreau, K. Ishimoto and B. J. Walker,
   *Canonical orbits for rapidly deforming planar microswimmers in shear flow*,
   Physical Review Fluids 7, L022101 (2022), including Supplemental Material.
