@@ -282,6 +282,7 @@ body:
         - FloatingPointArithmetic
         - FlowMatching
         - Foams
+        - FoliationCStarAlgebras
         - Forcing
         - FormalConnectionsOpers
         - FormalLaurentPuiseux
@@ -558,6 +559,7 @@ body:
         - PadicMeasuresIwasawaAlgebras
         - PadicPeriodRings
         - PainleveEquations
+        - PeckOrdersAndGaussianUnimodality
         - PerfectAndChordalGraphs
         - PerfectoidQuotients
         - PerfectoidQuotientsPartII
@@ -755,6 +757,7 @@ body:
         - SubspaceTheorem
         - SuccessiveMinima
         - SurfaceGroupCharacterVarieties
+        - SymmetricChainDecompositions
         - SymmetricHyperbolicSystems
         - SymplecticFieldTheory
         - SymplecticGeometry
