@@ -777,7 +777,8 @@ finite elements.
 - D. Boffi, Finite element approximation of eigenvalue problems, *Acta Numerica* 19 (2010),
   1–120. Cited as Boffi.
 - A. Ern and J.-L. Guermond, *Finite Elements II: Galerkin Approximation, Elliptic and Mixed
-  PDEs*, Texts in Applied Mathematics 73, Springer, 2021. Cited as Ern–Guermond II.
+  PDEs*, Texts in Applied Mathematics 73, Springer, 2021; pages are the printed pages of this
+  Springer edition, not of the authors' open-archive copy. Cited as Ern–Guermond II.
 - R. Verfürth, *A Posteriori Error Estimation Techniques for Finite Element Methods*, Oxford
   University Press, 2013. Cited as Verfürth.
 - S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
@@ -789,4 +790,5 @@ finite elements.
 - J. M. Cascón, C. Kreuzer, R. H. Nochetto and K. G. Siebert, Quasi-optimal convergence rate for
   an adaptive finite element method, *SIAM J. Numer. Anal.* 46 (2008), 2524–2550; theorem numbers
   and pages are cited from the open preprint, Preprint 009/2007, Institut für Mathematik,
-  Universität Augsburg. Cited as Cascón–Kreuzer–Nochetto–Siebert.
+  Universität Augsburg (22 May 2007, 29 pp., in the university's open-access repository OPUS
+  Augsburg). Cited as Cascón–Kreuzer–Nochetto–Siebert.
