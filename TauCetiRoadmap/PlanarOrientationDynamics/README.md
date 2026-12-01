@@ -49,9 +49,9 @@ Give parameter-continuity estimates, including a uniform field difference
 bound `|Δc|+|Δa|+|Δb|` and the resulting finite-time trajectory estimate from
 Mathlib's Grönwall theorem. These bounds remain valid at every degenerate parameter.
 
-**PO1.2 — Global trajectories.** Define the real flow with `ODE.globalSolution`
-using PO1.1's Lipschitz witness; prove it is independent of that witness.
-Reuse its initial value, derivative, uniqueness and flow laws. Prove translation
+**PO1.2 — Global trajectories.** Use `TauCeti.flowOfLipschitz` with PO1.1's
+Lipschitz witness. Reuse its witness independence, initial value, derivative,
+uniqueness, joint continuity and flow laws. Prove translation
 equivariance under integer multiples of π, hence well-defined continuous flows
 on both `Real.Angle` and `AddCircle π`. Prove the quotient distance comparison
 with real lifts and preserve time and parameter continuity.
@@ -234,11 +234,12 @@ needed to replace the explicit scalar classification.
 
 `TauCeti/Analysis/ODE/GlobalSolution.lean`: `ODE.globalSolution`,
 `hasDerivAt_globalSolution`, `eq_globalSolution`, `globalSolution_congr` and
-`globalSolution_add`. Import this API for the autonomous harmonic flow.
-Package the flow using PA2.1's compatibility with the Mathlib
-[`LipschitzWith.flow` proposal](https://github.com/leanprover-community/mathlib4/pull/44680)
-and native `Flow ℝ ℝ`. PO owns the harmonic specialization and circle descent,
-not a second generic globally Lipschitz existence construction.
+`globalSolution_add`. The prototype's real orbit uses this API.
+`TauCeti/Dynamics/Flow/OfLipschitz.lean` supplies the native `Flow ℝ ℝ` as
+`TauCeti.flowOfLipschitz`, with `flowOfLipschitz_congr`,
+`hasDerivAt_flowOfLipschitz`, `eq_flowOfLipschitz` and
+`lipschitzWith_flowOfLipschitz`. PO owns the harmonic specialization and circle
+descent, not a second generic flow or a compatibility layer owned by PA.
 
 ### From PeriodicAveragingForODEs
 
