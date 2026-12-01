@@ -225,10 +225,10 @@ uses Layers 2–4 for the upper bound and the supplier's packing lemma for the l
   of s largest entries of |x|, ‖x_(Sᶜ)‖_q ≤ s^(1/q − 1)‖x‖₁ [FR, Proposition 2.3 with p = 1,
   p. 42, for q > 1, where σ_s(x)_q is attained off a set of s largest entries (p. 42); Theorem 2.5,
   p. 43, sharpens the constant 1 to c_(1,q) ≤ 1; DeVore's weak-type form, D, §2, (2.18)–(2.19),
-  p. 59]. The case q = 1 is immediate. It is the finite case p = 1 of the inequality that
-  ParametricApproximationAndModelReduction 2.3 states for 0 < p < q on ℓᵖ families with the
-  factor (n + 1)^(−(1/p − 1/q)); at n = s, extending x by zero, that factor is at most
-  s^(1/q − 1).
+  p. 59]. The case q = 1 is immediate. For q > 1 it follows from the finite case p = 1 of the
+  inequality that ParametricApproximationAndModelReduction 2.3 states for 0 < p < q on ℓᵖ
+  families with the factor (n + 1)^(−(1/p − 1/q)); at n = s, extending x by zero, that factor is
+  at most s^(1/q − 1).
 
 *Needs:* 2.1.
 
@@ -820,8 +820,9 @@ Not owned:
 - n-term approximation from a Hilbert basis and Stechkin's characterization of its approximation
   spaces ([ApproximationSpaces](../ApproximationSpaces/README.md), AS-A13);
 - Stechkin's inequality for 0 < p < q on ℓᵖ families (ParametricApproximationAndModelReduction
-  2.3), which owns it; 2.2 is its finite case p = 1, stated here for vectors on a finite index set
-  with a set of s largest entries, the form that 2.3 consumes;
+  2.3), which owns it; for q > 1, 2.2 follows from its finite case p = 1, and 2.2 is stated here
+  for vectors on a finite index set with a set of s largest entries, the form that 2.3 above
+  consumes;
 - the relative bound for families of unit vectors with bounded inner products and the
   equiangular-line theory ([ELTG] Layers 4–5, the relative bound in 4.3);
 - Gelfand numbers of operators and their s-number theory ([SN] SN-A08); 6.1 gives their value for

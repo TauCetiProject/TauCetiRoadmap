@@ -219,8 +219,8 @@ def lpNorm (p : ℝ) (x : EuclideanSpace ℝ ι) : ℝ :=
   restrictedLpNorm p univ x
 
 /-- **2.2** Stechkin's bound: the tail of `x` off a set of `s` largest entries satisfies
-`‖x_{Sᶜ}‖_q ≤ s^{1/q - 1} ‖x‖₁` (Foucart–Rauhut, Proposition 2.3 with `p = 1`; the finite case
-`p = 1` of ParametricApproximationAndModelReduction 2.3). -/
+`‖x_{Sᶜ}‖_q ≤ s^{1/q - 1} ‖x‖₁` (Foucart–Rauhut, Proposition 2.3 with `p = 1`; for `q > 1` a
+consequence of the finite case `p = 1` of ParametricApproximationAndModelReduction 2.3). -/
 theorem restrictedLpNorm_compl_le {q : ℝ} (hq : 1 ≤ q) {s : ℕ} (hs : 1 ≤ s)
     (x : EuclideanSpace ℝ ι) (S : Finset ι) (hS : S.card = s)
     (hmax : ∀ i ∈ S, ∀ j ∉ S, |x j| ≤ |x i|) :
