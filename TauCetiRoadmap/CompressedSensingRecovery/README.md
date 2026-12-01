@@ -226,8 +226,8 @@ uses Layers 2–4 for the upper bound and the supplier's packing lemma for the l
   p. 42, for q > 1, where σ_s(x)_q is attained off a set of s largest entries (p. 42); Theorem 2.5,
   p. 43, sharpens the constant 1 to c_(1,q) ≤ 1; DeVore's weak-type form, D, §2, (2.18)–(2.19),
   p. 59]. The case q = 1 is immediate. It is the finite case p = 1 of the inequality that
-  ParametricApproximationAndModelReduction 2.3 (#3325) states for 0 < p < q on ℓᵖ families with
-  the factor (n + 1)^(−(1/p − 1/q)); at n = s, extending x by zero, that factor is at most
+  ParametricApproximationAndModelReduction 2.3 states for 0 < p < q on ℓᵖ families with the
+  factor (n + 1)^(−(1/p − 1/q)); at n = s, extending x by zero, that factor is at most
   s^(1/q − 1).
 
 *Needs:* 2.1.
@@ -627,9 +627,9 @@ first half); [GCI] 5.1 and 5.3; Mathlib `LinearMap.singularValues`,
   sup over K ∩ L of ‖x‖ [FR, Definition 10.1, p. 311].
 - **Compressive width** (`compressiveWidth`). E^m(K) = inf over linear A : E → ℝᵐ and arbitrary
   Δ : ℝᵐ → E of sup over K of ‖x − Δ(Ax)‖ [FR, Definition 10.2, p. 312]. It is the minimal
-  worst-case error with m linear functionals of QuasiMonteCarloSparseGridsAndTractability 4.1
-  (#3238) for the identity map, the set K and all functionals, when E is finite-dimensional (every
-  linear functional is then continuous); that section owns the general notion.
+  worst-case error with m linear functionals of QuasiMonteCarloSparseGridsAndTractability 4.1 for
+  the identity map, the set K and all functionals, when E is finite-dimensional (every linear
+  functional is then continuous); that section owns the general notion.
 
 On the ℓ¹ ball the Gelfand width is a Gelfand number: d^m(B₁ᴺ, ℓᵖ) = c_m(id : ℓ¹_N → ℓᵖ_N) for
 the zero-based Gelfand numbers of [SNumbers][SN] SN-A08, since the norm of the restriction of id to
@@ -820,15 +820,15 @@ Not owned:
 - n-term approximation from a Hilbert basis and Stechkin's characterization of its approximation
   spaces ([ApproximationSpaces](../ApproximationSpaces/README.md), AS-A13);
 - Stechkin's inequality for 0 < p < q on ℓᵖ families (ParametricApproximationAndModelReduction
-  2.3, #3325), which owns it; 2.2 is its finite case p = 1, a target here because this roadmap
-  precedes #3325 in the merge order;
+  2.3), which owns it; 2.2 is its finite case p = 1, stated here for vectors on a finite index set
+  with a set of s largest entries, the form that 2.3 consumes;
 - the relative bound for families of unit vectors with bounded inner products and the
   equiangular-line theory ([ELTG] Layers 4–5, the relative bound in 4.3);
 - Gelfand numbers of operators and their s-number theory ([SN] SN-A08); 6.1 gives their value for
   the inclusion ℓ¹_N → ℓᵖ_N as a width, and 6.5 and 6.6 bound them;
 - the minimal worst-case error of algorithms with linear information for a general solution
   operator, information complexity and tractability (QuasiMonteCarloSparseGridsAndTractability
-  4.1, #3238); E^m of 6.1 is its case of the identity map, and 6.2 is kept here.
+  4.1); E^m of 6.1 is its case of the identity map, and 6.2 is kept here.
 
 Boundary in one sentence: this roadmap owns the recovery guarantees of compressed sensing with
 explicit constants, their random and deterministic sufficient conditions, and the lower bounds
