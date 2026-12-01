@@ -5,7 +5,8 @@ import Mathlib
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
 theorems against the pinned Mathlib, each with `sorry`, together with the definitions they need;
-every definition has a real body.
+every definition has a real body. Every headline theorem of the README is statable at the pins
+and is stated here. The README's routes and Checks are not restated.
 
 A Markov sequence is a sequence `M : ℕ → Matrix p m K` over a field `K`. A triple `(A, B, C)`
 with `A : Matrix n n K`, `B : Matrix n m K`, `C : Matrix p n K` realizes it when
@@ -128,6 +129,26 @@ theorem existsUnique_mul_mul_eq_blockHankel_succ {M : ℕ → Matrix p m K} {n :
             (Matrix.of fun i j => O (⟨0, hN₀⟩, i) j) ∧
           IsControllable A (Matrix.of fun i j => R i (⟨0, hN₀⟩, j)) ∧
           IsObservable A (Matrix.of fun i j => O (⟨0, hN₀⟩, i) j) := by
+  sorry
+
+/-- 2.3 Minimality is controllability and observability: a realization of `M` on `Fin r` has
+the least dimension exactly when it is controllable and observable. -/
+theorem isLeast_realizationDims_iff {M : ℕ → Matrix p m K} {r : ℕ}
+    {A : Matrix (Fin r) (Fin r) K} {B : Matrix (Fin r) m K} {C : Matrix p (Fin r) K}
+    (h : IsRealization M A B C) :
+    IsLeast (realizationDims M) r ↔ IsControllable A B ∧ IsObservable A C := by
+  sorry
+
+/-- 2.3 Uniqueness of minimal realizations: for two controllable and observable realizations of
+`M` on `Fin r`, exactly one invertible `T` satisfies `T * A₁ = A₂ * T`, `T * B₁ = B₂` and
+`C₁ = C₂ * T`. -/
+theorem existsUnique_similarity {M : ℕ → Matrix p m K} {r : ℕ}
+    {A₁ A₂ : Matrix (Fin r) (Fin r) K} {B₁ B₂ : Matrix (Fin r) m K} {C₁ C₂ : Matrix p (Fin r) K}
+    (h₁ : IsRealization M A₁ B₁ C₁) (h₂ : IsRealization M A₂ B₂ C₂)
+    (hc₁ : IsControllable A₁ B₁) (ho₁ : IsObservable A₁ C₁)
+    (hc₂ : IsControllable A₂ B₂) (ho₂ : IsObservable A₂ C₂) :
+    ∃! T : Matrix (Fin r) (Fin r) K,
+      IsUnit T.det ∧ T * A₁ = A₂ * T ∧ T * B₁ = B₂ ∧ C₁ = C₂ * T := by
   sorry
 
 /-! ## Layer 3: finite data, minimal recursions and Kronecker's theorem -/
