@@ -71,6 +71,7 @@ body:
         - ArithmeticKTheory
         - ArithmeticLocallySymmetricSpaces
         - ArithmeticLocallySymmetricSpacesPartII
+        - ArithmeticRamseyTheory
         - ArithmeticStatisticsPartI
         - ArithmeticStatisticsPartII
         - ArithmeticStatisticsPartIII
