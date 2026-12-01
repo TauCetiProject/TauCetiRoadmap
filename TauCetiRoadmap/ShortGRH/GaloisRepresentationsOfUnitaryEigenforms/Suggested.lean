@@ -34,6 +34,13 @@ most Frobenius data of 1.2.
 * Taylor–Wiles operators (9.1): it needs the forms of principal level at auxiliary places with their
   `ℓ`-integral structure and the action of the residual general linear groups on them.
 
+The readings of the first three headlines in standard terms (10.4 for 7.3, 10.5 for 8.2 and 8.4,
+10.6 for 5.9) are not statable at the pins either: they are statements about automorphic
+representations of unitary groups and their base change to `GL_n`, 10.4 and 10.5 also about
+crystalline representations in Fontaine's sense and the Weil–Deligne representation of an `ℓ`-adic
+representation of a local Galois group, and 10.5 also about the local Langlands correspondence for
+`GL_n`; neither library has any of these.
+
 Some intermediate statements are statable on Mathlib's carriers: the reconstruction of a
 representation from a function obeying every trace identity (2.3), the ultrametric
 Stone–Weierstrass theorem for modules (3.1) and Hilbert 90 under tame actions (5.2). They are not
