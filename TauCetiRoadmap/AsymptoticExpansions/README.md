@@ -1590,9 +1590,9 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
 - **Mathlib pull request [#40582](https://github.com/leanprover-community/mathlib4/pull/40582)
   (Laplace transform)** defines
   `laplace f s = ∫ t, Complex.exp ((−s) * t) • f t ∂(volume.restrict (Ioi 0))` with
-  `LaplaceConvergent` and `HasLaplace`. The layers write Laplace integrals out in exactly this
-  shape, `∫ t in Ioi 0, cexp (−(z * t)) • q t`, so that adopting that API when it lands is a
-  rewrite by definition.
+  `LaplaceConvergent` and `HasLaplace`. The layers write Laplace integrals out as
+  `∫ t in Ioi 0, cexp (−(z * t)) • q t`, or with `*` for `•`, which is this shape up to `neg_mul`
+  and `smul_eq_mul`, so that adopting that API when it lands is a rewrite by those two lemmas.
 - Mathlib's `Mathlib/Tactic/ComputeAsymptotics/Multiseries/` (with pull request
   [#28291](https://github.com/leanprover-community/mathlib4/pull/28291)) implements real
   multiseries at `+∞` for the `compute_asymptotics` tactic. It is a decision procedure for
