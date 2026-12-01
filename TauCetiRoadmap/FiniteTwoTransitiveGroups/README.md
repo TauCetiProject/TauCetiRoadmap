@@ -1023,8 +1023,10 @@ the last columns of the matrices `x(t, u, v)`. Prove:
   reductive group with a split maximal torus is ReductiveGroups Layer 7, and Tau Ceti proves
   this carrier reductive
   (`TauCeti.G2ShortRoot.PrimeField.reductiveCommHopfAlgProperty_finiteTypeCarrierAlgebra`);
-  steps 5 to 7 may be replaced by that decomposition for the Borel subgroup `B_C` and the
-  representatives `W`.
+  steps 5 to 7 may be replaced by that decomposition over `F̄`, for `B_C` and `W`. Beyond
+  reductivity, the replacement needs that the weight torus is a maximal torus, that `B_C` is the
+  group of points of a Borel subgroup containing it, and that the elements of `W` represent the
+  Weyl group of that torus.
 - **Simplicity.** For `m ≥ 1`, `reeGroup m` is simple, through the previous item, by the
   simplicity of the group of the index `reeG2 m` (CFSGBasicProperties §5.1).
 
@@ -1042,8 +1044,9 @@ namespace `TauCeti.G2ShortRoot.PrimeField`: `points`, `rootSubgroupPoints`, `wei
 `preservesDualForm_of_mem_points`, `coe_rootSubgroupPoints_inl_zero_eq_crossUnipotentMatrix`,
 `coe_rootSubgroupPoints_inl_one_eq_crossUnipotentMatrix`,
 `comap_upperUnitriangularGroup_eq_closure`, `comap_upperTriangularGroup_eq_closure`,
-`existsUnique_weightTorusPoints_isUpperUnitriangular`,
-`reductiveCommHopfAlgProperty_finiteTypeCarrierAlgebra`; ReductiveGroups Layer 7.
+`existsUnique_weightTorusPoints_isUpperUnitriangular`; as an alternative to steps 5 to 7 of the
+route identifying `reeGroup m` with the group of the index, ReductiveGroups Layer 7 and
+`TauCeti.G2ShortRoot.PrimeField.reductiveCommHopfAlgProperty_finiteTypeCarrierAlgebra`.
 
 **Checks.**
 
@@ -1139,7 +1142,8 @@ and `36` points are the smallest members of their families. Degree `28` is share
 
 Layer 1 and §§2.1 to 2.3; Mathlib's alternating and projective groups; Tau Ceti's symplectic,
 unitary and Suzuki groups and its short-root carrier of type `G₂`; CFSGBasicProperties T2 and
-§5.1; ReductiveGroups Layer 7.
+§5.1; and, as an alternative to steps 5 to 7 of the route of §3.5 identifying `reeGroup m` with
+the group of the index, ReductiveGroups Layer 7.
 
 ## Layer 4: the eleven further almost simple cases
 
@@ -1811,7 +1815,7 @@ P1 (recognition and simplicity of the sporadic groups with permutation models).
 ### From TauCetiRoadmap.ReductiveGroups
 
 Layer 7: the Bruhat decomposition of a connected reductive group with a split maximal torus,
-named in the route of §3.5 for the carrier of type `G₂`.
+named in the route of §3.5 for the carrier of type `G₂` as an alternative to its steps 5 to 7.
 
 ### From TauCetiRoadmap.PotentialAutomorphyDworkMotivesPartII
 
