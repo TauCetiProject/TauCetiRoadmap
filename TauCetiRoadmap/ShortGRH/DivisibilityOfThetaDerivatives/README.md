@@ -49,9 +49,9 @@ ThetaFunctionsAndUnitsOfCMLattices (Layer 6) and WeilRepresentationsOnBanachSpac
 statements about the derivatives at the origin of classical theta functions of Schwartz–Bruhat functions, made entire
 by the factor `exp(|z|²/2)` and multiplied by one constant of complex absolute value `1` that the comparison does not
 determine, and the rate `γ_p` is the rate of divisibility of the invariant derivatives of functions on the formal
-group of the curve. The objects of the route (the sigma function normalised by its transformation law, the ring
-`𝒪[[y]]` of integral series, the model `𝒮(V)` with its theta functional) are one way to prove these results, and the
-proofs are stated on them.
+group of the curve. The objects of the route (the reduced theta function normalised by its transformation law, the
+ring `𝒪[[y]]` of integral series, the model `𝒮(V)` with its theta functional) are one way to prove these results, and
+the proofs are stated on them.
 
 There are six layers. Layer 1 is the field `E` and its characters. Layer 2 is the CM curve at a prime that does not
 split in `K`, through the ring `𝒪[[y]]` of functions of the formal group law of its coordinate `y` (6.1): the
@@ -104,7 +104,7 @@ ThetaFunctionsAndUnitsOfCMLattices constructs.
 | `ω, χ₀, χ_M, w₀` | the residue characters at the chosen places, two characters of `U(1)`, the weight `w₀ = κ + Δ/2` | 1.5, 1.6 |
 | `π_p, v(π_p), q_p, ρ_p, γ_p` | `√−d` if `p = d` and `p` otherwise; `1/2` or `1`; `p²` if `p` is inert and `p` otherwise; `v(π_p)/(q_p − 1)`; `1/(p − 1) − ρ_p` | 2.1 |
 | `I_p°, I_p` | the odd `e ≥ 0` if `p` is inert, all `e ≥ 0` if `p = d`, none if `p` splits; the positive elements | 2.1 |
-| `C, Λ, t, a₁, σ, θ, x, y, g, T` | a CM lattice, its point of order two, the sigma function normalised as a theta function for `H`, `θ = ` normalised translate of `σ`, `x = ℘(z+t) − ℘(t)`, `y`, `g = −log θ`, the formal parameter | 2.1 |
+| `C, Λ, t, a₁, σ, θ, x, y, g, T` | a CM lattice, its point of order two, the reduced theta function normalised as a theta function for `H`, `θ = ` normalised translate of `σ`, `x = ℘(z+t) − ℘(t)`, `y`, `g = −log θ`, the formal parameter | 2.1 |
 | `𝒪[[y]], 𝒪[[y(μz)]], θ^m(μz)` | integral series in `y`; integral series in the `y(μ_i z)`; `∏_jθ(μ_jz)^{m_j}` | 2.1, 2.5 |
 | `c_ϖ, Γ_e, Ξ_λ` | `ϖ^{p+1}/p`, the couplings, the coupling series | 2.4 |
 | `u†z`, resolution | `Σ conj(τ(u_c))·z_{τ,c}`; families with `z = Σ m_j(u_j†z)u_j` | 2.5 |
@@ -366,14 +366,14 @@ geometric series.
 *CM lattices.* A *CM lattice* `C` (for the prime `d`) is a lattice `Λ ⊂ ℂ` stable under `𝒪_K`, with a point `t` with
 `2t ∈ Λ`, `t ∉ Λ`, such that `β_Kt, β̄_Kt ∉ Λ` for `β_K = (1 + √−d)/2`, scaled so that `g₂(Λ) = 12℘(t)² − 4` (that is,
 `℘″(t) = 2`), together with `a₁ ∈ ℂ` with `a₁² = 12℘(t)`. With `A` the area of `ℂ/Λ`, the hermitian form
-`H(l, z) = (π/A)·l̄z` and its translations `T^m_l g(z) := exp(−mπ(z·l̄ + |l|²/2)/A)·g(z + l)` (degree `m`), the *sigma
-function* `σ` of `Λ` is defined by its transformation law, not by the Weierstrass product
+`H(l, z) = (π/A)·l̄z` and its translations `T^m_l g(z) := exp(−mπ(z·l̄ + |l|²/2)/A)·g(z + l)` (degree `m`), the
+*reduced theta function* `σ` of `Λ` is defined by its transformation law, not by the Weierstrass product
 (ThetaFunctionsAndUnitsOfCMLattices §1.2): it is the odd theta function for `H` with derivative `1` at `0`, that is
 the odd entire function with `σ′(0) = 1` and
 `σ(z + l) = ε(l)·exp(H(l, z) + H(l, l)/2)·σ(z)` for `l ∈ Λ`, where `ε(l) = 1` if `l ∈ 2Λ` and `ε(l) = −1` otherwise. It is
 the classical Weierstrass sigma function `σ_W` of `Λ` times a Gaussian: `σ(z) = σ_W(z)·exp(−s₂z²/2)`, where `s₂` is the
-constant with `η(l) = s₂l + (π/A)l̄` for the quasi-periods `η` of `σ_W`. In the literature "the sigma function" is
-`σ_W`; here it is `σ`. The route does not use the classical `σ_W`: its second
+constant with `η(l) = s₂l + (π/A)l̄` for the quasi-periods `η` of `σ_W`. [ShortProof] calls `σ` the sigma function,
+the name that the literature gives to `σ_W`. The route does not use the classical `σ_W`: its second
 logarithmic derivative is `−℘`, not `−℘ − s₂`. Put:
 `θ(z) := T^1_tσ(z)/T^1_tσ(0)`, `x(z) := ℘(z + t) − ℘(t)`,
 `y(z) := (℘′(z + t) − a₁x(z))/2`, and `g := −log θ`. Then `θ` is even, `θ(0) = 1`, `θ′(0) = 0`, `σ² = xθ²`, and
@@ -1589,10 +1589,11 @@ relations), §4.1 (the total local prime sum `S_p`).
 
 The objects that this roadmap takes from ThetaFunctionsAndUnitsOfCMLattices and
 WeilRepresentationsOnBanachSpacesOfData are compared with the standard theory in those roadmaps. In
-ThetaFunctionsAndUnitsOfCMLattices: the sigma function with Weierstrass's (§6.1), the theta function of a CM lattice
-with Weierstrass's function at a half-period and the curve `y² + a₁xy = x³ + x` with the Weierstrass model (§6.2), the
-ring `𝒪[[y]]`, its group law and the formal parameter `T` with the formal group of the curve (§6.4), complex
-multiplication with the main theorem and the Artin map (§6.5), and the Chowla–Selberg formula with a unit with the
+ThetaFunctionsAndUnitsOfCMLattices: the reduced theta function `σ` with Weierstrass's sigma function (§6.1),
+the theta function `θ` of a CM lattice with Weierstrass's function at a half-period and the curve
+`y² + a₁xy = x³ + x` with the Weierstrass model (§6.2), the ring `𝒪[[y]]`, its group law and the formal parameter
+`T` with the formal group of the curve (§6.4), complex multiplication with the main theorem and the Artin map (§6.5),
+and the Chowla–Selberg formula with a unit with the
 classical formula (§6.6). In WeilRepresentationsOnBanachSpacesOfData: the model `𝒮(V)`, its vacuum and its Heisenberg
 operators with the Schrödinger model, its Schwartz–Bruhat functions and its vacuum vector (§10.1, §10.2), the theta
 functional with the theta distribution, of which it is a multiple by a constant of absolute value `1` that is not
@@ -1714,10 +1715,10 @@ TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.1 (Legendre's bound
   coefficients have valuation at least `1/(p − 1)`: TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.1;
 - the Chowla–Selberg formula, as a class mean and with a unit: ThetaFunctionsAndUnitsOfCMLattices §§5.4, 5.5 (its
   class-mean form is the case `D = d` of ArithmeticVolumesAndIntegralFormsOnUnitaryShimuraVarieties §8.5 (a));
-- the comparison of the sigma function, the theta function of a CM lattice, the ring `𝒪[[y]]`, its group law and its
-  formal parameter, complex multiplication and the Chowla–Selberg formula with a unit with the standard theory:
-  ThetaFunctionsAndUnitsOfCMLattices Layer 6 (Comparison with the standard theory); the comparison of the model
-  `𝒮(V)`, its vacuum and its theta functional with the Schrödinger model and the theta distribution:
+- the comparison of the reduced theta function `σ`, the theta function `θ` of a CM lattice, the ring `𝒪[[y]]`, its
+  group law and its formal parameter, complex multiplication and the Chowla–Selberg formula with a unit with the
+  standard theory: ThetaFunctionsAndUnitsOfCMLattices Layer 6 (Comparison with the standard theory); the comparison of
+  the model `𝒮(V)`, its vacuum and its theta functional with the Schrödinger model and the theta distribution:
   WeilRepresentationsOnBanachSpacesOfData Layer 10 (Comparison with the standard theory);
 - the results named `ShortGRH background (…)` on the *Needs:* lines, which [ShortProof] proves in its folder `src/Lib`
   (the exponential of a power series over `ℂ_p` with its additivity and its divisibility and root criteria, and the

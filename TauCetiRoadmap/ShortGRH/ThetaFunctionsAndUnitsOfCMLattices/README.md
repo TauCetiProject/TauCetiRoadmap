@@ -3,16 +3,16 @@
 **Summary.** This roadmap is the complex multiplication that the family `ShortGRH` uses, in one variable. Its objects
 are lattices `Λ ⊂ ℂ` with complex multiplication by the integers of `K = ℚ(√−d)`, `d` a prime `≡ 7 (mod 8)`, each with
 the point `t` of order two that neither prime of `K` above `2` kills and scaled so that `℘″(t) = 2` (the *CM lattices*);
-the sigma function of a lattice, normalised as the odd theta function of the form `(π/A)·l̄z`; the theta function `θ`
-of a CM lattice, the translate of `σ` by `t`; the coordinates `x`, `y` of the model `y² + a₁xy = x³ + x` with origin at
-the image of `t`; and the spaces of theta functions (*sections*) of every degree.
+the reduced theta function `σ` of a lattice, normalised as the odd theta function of the form `(π/A)·l̄z`; the theta
+function `θ` of a CM lattice, the translate of `σ` by `t`; the coordinates `x`, `y` of the model `y² + a₁xy = x³ + x`
+with origin at the image of `t`; and the spaces of theta functions (*sections*) of every degree.
 
 The reference is the standard theory of elliptic curves with complex multiplication by `𝒪_K`, and the roadmap states
 its results on the standard objects through Layer 6 (Comparison with the standard theory). There a CM lattice
 describes an elliptic curve over `ℂ` with complex multiplication by `𝒪_K` and a point of order two on it, given by the
-Weierstrass model `y² + a₁xy = x³ + x` with its origin moved to that point (6.2). The sigma function `σ_Λ` of this
-roadmap is not the function that the name denotes in the literature, Weierstrass's sigma function `σ_W`, but
-`σ_W·exp(−s₂z²/2)` for a constant `s₂ = s₂(Λ)` (6.1), and `θ` is Weierstrass's function at the half-period `t` times
+Weierstrass model `y² + a₁xy = x³ + x` with its origin moved to that point (6.2). The reduced theta function `σ_Λ`
+of a lattice is not Weierstrass's sigma function `σ_W` but `σ_W·exp(−s₂z²/2)` for a constant `s₂ = s₂(Λ)` (6.1),
+and `θ` is Weierstrass's function at the half-period `t` times
 the same factor (6.2). Torsion values of `σ` are Klein forms, and a value of a Siegel function is a Klein form times a
 twelfth root of the discriminant of the lattice (6.3); the ring of integral series in `y` is that of the formal group
 of the Weierstrass model (6.4); by the main theorem of complex multiplication, the adele of 5.3 is the inverse of a
@@ -64,8 +64,8 @@ when `p` splits in `K` (6.4). In
 the arithmetic normalisation, is `σ` on the maximal abelian extension of `K` (6.5); and the right side is
 `π·d^{−1/2}·∏_{a=1}^{d−1}Γ(a/d)^{χ_K(a)/h}`, the period of the Chowla–Selberg formula (6.6).
 
-There are six layers. Layer 1 is the sigma function of a lattice, the CM lattices and their sections, with the
-addition and duplication formulas. Layer 2 is the arithmetic of the lattices: their ideal classes, the unit
+There are six layers. Layer 1 is the reduced theta function of a lattice, the CM lattices and their sections, with
+the addition and duplication formulas. Layer 2 is the arithmetic of the lattices: their ideal classes, the unit
 discriminant, and their finiteness. Layer 3 is integrality at torsion points and of Taylor series. Layer 4 is the formal
 group at a prime. Layer 5 is Kronecker's limit formula, complex multiplication and the Chowla–Selberg formula. Layer 6
 compares the objects of Layers 1–5 with the standard theory and states the results on the standard objects.
@@ -106,7 +106,7 @@ compares the objects of Layers 1–5 with the standard theory and states the res
 | `H, E, ε` | the form `(π/A)·l̄z`, the Riemann form `Im(ūv)/A`, the sign `ε(l) = ±1` (`+1` exactly on `2Λ`) | 1.1 |
 | `Th_m(Λ, χ), T^m_y` | theta functions of degree `m` with multiplier `χ`, twisted translation | 1.1 |
 | isogeny of degree `N` | `aΛ ⊂ Λ′` and `|a|²·area(Λ) = N·area(Λ′)` | 1.1 |
-| `σ = σ_Λ` | the sigma function of `Λ` (an odd theta function, not the Weierstrass product) | 1.2 |
+| `σ = σ_Λ` | the reduced theta function of `Λ` (an odd theta function, not the Weierstrass product) | 1.2 |
 | `C = (Λ, t, a₁)` | a normalised pointed lattice; a CM lattice | 1.3 |
 | `θ, x, y, G, χ_C, Sect_m(C), M_e` | the theta function, the coordinates, the section `yθ³`, the multiplier, the sections of degree `m`, the monomials | 1.3 |
 | `F_c` | the quartic forms of doubling | 1.6 |
@@ -126,10 +126,10 @@ compares the objects of Layers 1–5 with the standard theory and states the res
 | `art_K, κ, Ô, κ𝒪_K, Ω_κ` | the Artin map in the arithmetic normalisation, a finite idele, the integral finite adeles, the fractional ideal `K ∩ κÔ`, the scale of the conjugate lattice | 6.5 |
 | `𝒵(τ, s), ζ(s, x)` | Epstein's zeta function of `ℤτ + ℤ`, the Hurwitz zeta function | 6.6 |
 
-## Layer 1: Sigma functions, CM lattices and their sections
+## Layer 1: Reduced theta functions, CM lattices and their sections
 
-This layer works over `ℂ`. The sigma function of a lattice is defined as the odd theta function of the form
-`(π/A)·l̄z` with derivative `1` at `0`; its addition and duplication formulas (1.2) give, for a lattice with a
+This layer works over `ℂ`. The reduced theta function `σ` of a lattice is defined as the odd theta function of the
+form `(π/A)·l̄z` with derivative `1` at `0`; its addition and duplication formulas (1.2) give, for a lattice with a
 normalised point `t` of order two, the theta function `θ`, the model `y² + a₁xy = x³ + x` and the addition formula for `θ`
 (1.4). Sections of each degree pull back along isogenies, can be divided by translates of `θ` along their zeros, and
 are spanned by the monomials `θ^aσ^{2b}G^c` (1.5). The duplication formulas for `θ` and `σ` (1.6) drive the integrality
@@ -161,7 +161,7 @@ Mathlib `PeriodPair`, Mathlib `PeriodPair.weierstrassP`.
 translations are defined in `Lib/Shimura/ComplexTheta/AppellHumbertData` (`New.RealComplexForm.thetaSpace`,
 `New.RealComplexForm.thetaShift`, `New.IsAppellHumbert`)
 
-### 1.2 The sigma function of a lattice: addition and duplication
+### 1.2 The reduced theta function of a lattice: addition and duplication
 
 *Origin:* adapted from the theory of the Weierstrass sigma function (Silverman, *The Arithmetic of Elliptic Curves*,
 VI, and *Advanced Topics in the Arithmetic of Elliptic Curves*, I.5; Weil, *Elliptic Functions according to Eisenstein
@@ -180,37 +180,39 @@ one in `℘(u)`, whose two coefficients are found by evaluation; (e) is the deri
 
 Let `Λ` be a lattice, with `H`, `E`, `ε` of 1.1.
 (a) For every Appell–Humbert multiplier `χ` for `H` and every `m ≥ 1`, `dim_ℂ Th_m(Λ, χ) = m`.
-(b) There is an odd `σ_Λ ∈ Th_1(Λ, ε)` with `σ_Λ′(0) = 1`, and by (a) with `m = 1` it is the only one: the *sigma
-function* of `Λ`. So `σ(z + l) = ε(l)·exp((π/A)·l̄·(z + l/2))·σ(z)` for `l ∈ Λ`.
+(b) There is an odd `σ_Λ ∈ Th_1(Λ, ε)` with `σ_Λ′(0) = 1`, and by (a) with `m = 1` it is the only one: the *reduced
+theta function* of `Λ`. So `σ(z + l) = ε(l)·exp((π/A)·l̄·(z + l/2))·σ(z)` for `l ∈ Λ`.
 (c) Let `χ` be an Appell–Humbert multiplier and `f ∈ Th_1(Λ, χ)`, `f ≠ 0`, `f(0) = 0`. Then the zeros of `f` are exactly
 the points of `Λ`, all simple, and `Th_2(Λ, χ)` is spanned by `f²` and `℘f²` (extended to `Λ` by the value `f′(l)²`).
 In particular `σ(z) = 0` exactly for `z ∈ Λ`.
 (d) *Addition.* `σ(u + v)σ(u − v) = (℘(v) − ℘(u))·σ(u)²σ(v)²` for `u, v ∉ Λ`.
 (e) *Duplication.* `σ(2z) = −℘′(z)·σ(z)⁴` for `z ∉ Λ`.
 
-**In standard terms.** In this roadmap *the sigma function* of `Λ` is `σ_Λ`, the normalised odd theta function of (b);
-in the literature the sigma function of a lattice is Weierstrass's canonical product `σ_W` (`latticeSigma` of
-ModularCurvesPartII §1.4a), a different function. By 6.1, `σ_Λ = σ_W·exp(−s₂z²/2)` for the constant `s₂ = s₂(Λ)` with
+**In standard terms.** The reduced theta function `σ_Λ` is the normalised odd theta function of (b), which
+[ShortProof] calls the sigma function of `Λ`; the sigma function of a lattice in the literature is
+Weierstrass's canonical product `σ_W` (`latticeSigma` of ModularCurvesPartII §1.4a), a different function. By 6.1,
+`σ_Λ = σ_W·exp(−s₂z²/2)` for the constant `s₂ = s₂(Λ)` with
 `η(l) = s₂l + (π/A)l̄`, `η` the quasi-period map of `σ_W`. Through this identity the law in (b) is the
 quasi-periodicity of `σ_W`, the last clause of (c) is the description of the zeros of `σ_W`, and (d), (e) are
 equivalent to the classical addition and duplication formulas `σ_W(u + v)σ_W(u − v) = (℘(v) − ℘(u))·σ_W(u)²σ_W(v)²`
 and `σ_W(2z) = −℘′(z)·σ_W(z)⁴` (6.1 (c)).
 
-The libraries at the pins have no sigma function. On Tau Ceti's main branch, later than the revision pinned here:
-`PeriodPair.weierstrassSigma`, the classical product, a different function; passing from it to `σ` needs Legendre's
-relation between the periods and the quasi-periods (`η(ω₁)ω₂ − η(ω₂)ω₁ = 2πi`), which neither library has.
+The libraries at the pins have neither the reduced theta function nor Weierstrass's sigma function. On Tau Ceti's
+main branch, later than the revision pinned here: `PeriodPair.weierstrassSigma`, the classical product `σ_W`, a
+different function from `σ`; passing from it to `σ` needs Legendre's relation between the periods and the
+quasi-periods (`η(ω₁)ω₂ − η(ω₂)ω₁ = 2πi`), which neither library has.
 
-*Relation to the sigma functions of other roadmaps.* `σ_Λ(z) = σ_W(z)·exp(−s₂z²/2)`, with `σ_W` the Weierstrass
-product of `Λ` (`latticeSigma` of ModularCurvesPartII §1.4a) and `s₂ = s₂(Λ)` the constant with
+*Relation to the sigma and reduced theta functions of other roadmaps.* `σ_Λ(z) = σ_W(z)·exp(−s₂z²/2)`, with `σ_W`
+the Weierstrass product of `Λ` (`latticeSigma` of ModularCurvesPartII §1.4a) and `s₂ = s₂(Λ)` the constant with
 `η(l) − s₂·l = (π/A)·l̄` for all `l ∈ Λ`, `η` the quasi-period of that section. Such an `s₂` exists by the oriented
 Legendre relation of that section (`η(ω₁)ω₂ − η(ω₂)ω₁ = 2πi = (π/A)(ω̄₁ω₂ − ω̄₂ω₁)` for a positive basis), and then
 `latticeSigma_quasiPeriod` says that `σ_W(z)·exp(−s₂z²/2)` is an odd element of `Th_1(Λ, ε)` with derivative `1` at
-`0` (the sign `(−1)^{a+b+ab}` is `ε`), so it is `σ_Λ` by (b). Hence `σ_Λ` is the *reduced theta function* `θ` of
-ThetaChainsOnDefiniteUnitaryGroups §3.1c, which that section takes for the lattice `Λ_K` of its §3.1a, with the same
-`s₂`; and for every lattice the twisted translation `T¹_y` of 1.1 is the *Fock translation* `U_y` of
-ThetaChainsOnDefiniteUnitaryGroups §3.1a on `ℂ`, `(U_yf)(z) = f(z + y)·exp(−(π/A)zȳ − (π/(2A))|y|²)`. [ShortProof]
-does not prove this comparison (it needs Legendre's relation), and Layers 1–5 do not use it; 6.1 states it, with its
-proof.
+`0` (the sign `(−1)^{a+b+ab}` is `ε`), so it is `σ_Λ` by (b). Hence the two reduced theta functions agree:
+`σ_Λ` is the reduced theta function `θ` of ThetaChainsOnDefiniteUnitaryGroups §3.1c, which that section takes for
+the lattice `Λ_K` of its §3.1a, with the same `s₂`; and for every lattice the twisted translation `T¹_y` of 1.1 is
+the *Fock translation* `U_y` of ThetaChainsOnDefiniteUnitaryGroups §3.1a on `ℂ`,
+`(U_yf)(z) = f(z + y)·exp(−(π/A)zȳ − (π/(2A))|y|²)`. [ShortProof] does not prove this comparison (it needs Legendre's
+relation), and Layers 1–5 do not use it; 6.1 states it, with its proof.
 
 *Needs:* 1.1; AbelianSchemesWithThetaStructuresAndTheirCohomology §§1.2, 1.3 (Frobenius's formula, base-point-free
 multiples); Mathlib `PeriodPair.weierstrassP_add_coe`, Mathlib `PeriodPair.analyticOnNhd_weierstrassP`, Mathlib
@@ -1195,10 +1197,10 @@ main theorem of complex multiplication and the Artin map (6.5); Kronecker's firs
 formula (6.6). [ShortProof] proves none of these statements; each section gives a `*Proof route:*` in place of the
 method of the formal proof.
 
-### 6.1 The sigma function and Weierstrass's sigma function
+### 6.1 The reduced theta function and Weierstrass's sigma function
 
-*Origin:* this roadmap's own formulation: the function `σ_Λ` of 1.2 compared with Weierstrass's sigma function
-`latticeSigma` of ModularCurvesPartII §1.4a, through the oriented Legendre relation of that section.
+*Origin:* this roadmap's own formulation: the reduced theta function `σ_Λ` of 1.2 compared with Weierstrass's sigma
+function `latticeSigma` of ModularCurvesPartII §1.4a, through the oriented Legendre relation of that section.
 
 *Proof route:* (a) `η` is additive and `Λ` spans `ℂ` over `ℝ`, so `η` is the restriction of an `ℝ`-linear map `ℂ → ℂ`,
 which has the form `u ↦ s₂·u + s′·ū` for unique `s₂, s′ ∈ ℂ`. For a positive basis,

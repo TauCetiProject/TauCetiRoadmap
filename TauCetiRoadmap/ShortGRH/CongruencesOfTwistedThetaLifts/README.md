@@ -19,14 +19,14 @@ small ramification and a space `Z` spanned by lifts, each with a twisted main su
 operator `Λ` on `Z`, whose determinant has `ℓ`-adic norm at least `ℓ^(−dim Z·r_O·β_ℓ)` (`r_O` the rank of the smaller
 space of the descent pair), makes every `Λ(pr_Z y)` integral. The exponent `β_ℓ` is made up of explicit local losses,
 the twist allowance, an error term (class number and odd classes) and `v_ℓ` of the order of the chosen general linear
-groups; no order of a group of even classes occurs in it. (3) *Ribet's
+groups; no order of a group of even cocycles occurs in it. (3) *Ribet's
 element* (6.5): for finitely many conjugate self-dual `ℓ`-adic representations, some of which have the trace of a
 twisted main summand plus `t′` powers of the inverse cyclotomic character, there is one Hecke-side element, a
 polynomial in tie variables at auxiliary places, that multiplies every `det(1 − u(g))` into the ideal of tied traces,
 has no monomial properly dividing the product of the variables, and whose top coefficient has valuation at most
 `sel + 2t′·ram + r′·loc + e_ℓ − 2v_ℓ(n_GL)`. (4) *Taylor–Wiles places in a triangle* (4.3): at every level `ℓ^ν` there
 are auxiliary places, indexed by one finite ordered set, whose tame generators and Frobenius elements cut down the even
-classes of the Tate twists one after another, up to a bounded power of `ℓ`. (5) *Main summands* (2.8): every Hecke
+cocycles of the Tate twists one after another, up to a bounded power of `ℓ`. (5) *Main summands* (2.8): every Hecke
 eigensystem of a good form on `W_m` has, for each lift index `j`, a rank-`r` representation that gives, for every
 twist, the traces of the normalised representations of the lifted eigenforms up to `t` powers of the inverse
 cyclotomic character.
@@ -42,7 +42,7 @@ Layer 1 fixes the Galois-theoretic notions: conjugate self-dual representations,
 summands, lift settings and Selmer lengths with divisible coefficients. Layer 2 attaches these to the forms of the
 argument and produces main summands for the good eigensystems. Layer 3 is Ribet's method to first order as pure
 algebra, over any group and any discrete valuation ring. Layer 4 builds the triangles of Taylor–Wiles places that
-remove the even classes. Layer 5 builds the operators at the auxiliary places on the Hecke side. Layer 6 assembles
+remove the even cocycles. Layer 5 builds the operators at the auxiliary places on the Hecke side. Layer 6 assembles
 Ribet's element and the bound for denominators. Layer 7 chooses the twists and sums the bounds over the primes. Layer
 8 compares the objects of the route with the standard ones.
 
@@ -219,7 +219,7 @@ Tau Ceti. Sections cite the sibling roadmaps of this family by section number, `
 | `c̃_i, e_c` | scaled label, type projection | 1.4 |
 | `e′_ℓ` | the twist allowance `(4f + 3)·r·v_ℓ(n_GL) + 2^(−ℓ)` | 1.5 |
 | `sel(ρ, Q, γ)` | crystalline Selmer length with divisible coefficients | 1.5 |
-| `Ev_e(O, S, ν), Sha_e(O, ν)` | even and odd classes in `(O/ℓ^ν)(−e)` | 4.1 |
+| `Ev_e(O, S, ν), Sha_e(O, ν)` | even cocycles and odd classes in `(O/ℓ^ν)(−e)` | 4.1 |
 | `β_ℓ, loc_ℓ, e_ℓ, o_D` | clearing bound, local defect bound, error term, odd class bound | 6.1 |
 
 ## Layer 1: Conjugate self-dual representations, main summands and lift settings
@@ -965,26 +965,27 @@ comes from some `c ∈ O` with
 
 [ShortProof], `New/Congruences/FirstOrder/RibetLemma` (`New.Selmer.exists_traceIdeal_multiplier_eq_sum_det`, `New.Selmer.exists_isCommonRibetElement_addVal_le`)
 
-## Layer 4: Even classes and triangles of Taylor–Wiles places
+## Layer 4: Even cocycles and triangles of Taylor–Wiles places
 
 Ribet's method leaves, beside the Selmer group of the main summand, the extensions of the characters among
 themselves: classes of `G_E` in the Tate twists `(O/ℓ^ν)(−e)`, `0 < e < t`. Their odd parts are bounded by the odd
 class bound (6.1); the even parts, whose orders are not controlled, are removed by auxiliary places. Over the totally
-real field `F`, Kummer maps satisfy a reciprocity law with the even classes; Taylor–Wiles places chosen one after
-another, each with a new Kummer map that the earlier places do not see, cut the even classes down in a triangle.
+real field `F`, Kummer maps satisfy a reciprocity law with the even cocycles; Taylor–Wiles places chosen one after
+another, each with a new Kummer map that the earlier places do not see, cut the even cocycles down in a triangle.
 Throughout, `E` is a CM field in `Ω` containing a primitive `5040`-th root of unity.
 
-### 4.1 Even classes, triangles and auxiliary twists
+### 4.1 Even cocycles, triangles and auxiliary twists
 
 *Origin:* definitions and conventions.
 
 *Method of the formal proof:* the definitions use cocycles rather than classes, with explicit vanishing conditions;
 for `ℓ` odd and `e > 0` the odd classes contain exactly one cocycle of each class of their image, while the even
-classes contain every coboundary (8.6).
+cocycles contain every coboundary (8.6).
 
-1. For a coefficient ring `O`, a set `S` of places, `ν ≥ 0` and `e ≥ 0`, the *even classes* `Ev_e(O, S, ν)` are the
+1. For a coefficient ring `O`, a set `S` of places, `ν ≥ 0` and `e ≥ 0`, the *even cocycles* `Ev_e(O, S, ν)` are the
    locally constant cocycles `c : G_E → (O/ℓ^ν)(−e)` unramified outside the places above `ℓ` and `S ∪ S̄`, with
-   `c(g^c) = c(g)`, that vanish on the elements of the decomposition groups above `ℓ` with `cyc = 1`. The *odd classes*
+   `c(g^c) = c(g)`, that vanish on the elements of the decomposition groups above `ℓ` with `cyc = 1`. [ShortProof]
+   calls this module `New.Selmer.evenClasses`. The *odd classes*
    `Sha_e(O, ν)` are the cocycles in `(O/ℓ^ν)(−e)` unramified outside `ℓ`, vanishing on the local set above `ℓ` (the
    inertia groups above `ℓ` if `e = 0`, the elements of the decomposition groups above `ℓ` with `cyc = 1` otherwise),
    and with `c(g^c) = −c(g)` if `e ≠ 0`. These are modules of cocycles, not of classes, and `Sha` is the route's
@@ -1033,15 +1034,16 @@ a module, unramified outside a set of places and obeying given linear relations;
 
 [ShortProof], `New/Congruences/FirstOrder/EvenClasses` (`New.Selmer.evenClasses`, `New.Selmer.IsTameGeneratorFamily`, `New.Selmer.IsPrimeTriangle`, `New.Selmer.IsAuxTwist`, `New.Selmer.IsTameGeneratorFamily.mem_selmerModule_of_tame_eq_zero`, `New.Selmer.eq_zero_of_forall_mem_Z1_of_mem_evenClasses`)
 
-### 4.2 Kummer maps and their reciprocity law with even classes
+### 4.2 Kummer maps and their reciprocity law with even cocycles
 
 *Origin:* adapted from Kummer duality for Tate twists of `ℤ/ℓ^ν` over a totally real field and global reciprocity
-(Darmon, Diamond and Taylor (1995), Theorem 2.19, for the count; Gras and Munnier (1998)): here as a linear relation between the values of an even class at tame generators, with the values
+(Darmon, Diamond and Taylor (1995), Theorem 2.19, for the count; Gras and Munnier (1998)): here as a linear relation
+between the values of an even cocycle at tame generators, with the values
 of a Kummer map at the Frobenius elements as coefficients, and a count of Kummer maps modulo `ℓ`.
 
 *Method of the formal proof:* a Kummer map is the restriction to `G_E` of a relation over `F` in a setting of local
 conditions; the extension `cyc⁺` of `cyc` to `G_F`, trivial at `c`, gives the equivariance; the reciprocity law is the
-defining property of a relation applied to the even class read over `F`; the count comes from the dimension of the
+defining property of a relation applied to the even cocycle read over `F`; the count comes from the dimension of the
 relations modulo `ℓ`, with at least four infinite places.
 
 A Frobenius datum is *`ν`-split* if its place is not above `ℓ` and its Frobenius lies in `G_ν`. Let `x` be a finite
@@ -1095,7 +1097,7 @@ with coefficients in `K_O/O` bounds the length at every finite level).
 
 *Origin:* particular to this proof: Taylor–Wiles places, the same number at every `ℓ`-power level and with Frobenius
 data in a prescribed set, chosen in triangular order so that each new place sees a new Kummer map and the reciprocity
-laws remove the even classes up to a bounded power of `ℓ`.
+laws remove the even cocycles up to a bounded power of `ℓ`.
 
 *Method of the formal proof:* `J` is the set of pairs `(e, g)` with `0 < e < t′` and `g ∈ s`, ordered lexicographically
 with `e` first, and `ty(e, g) = e`. Here `s ⊂ ker cyc` is the set of IdelicReciprocityCountsAndCyclotomicClassGroups
@@ -1125,8 +1127,8 @@ data at places `w_j`, no two equal or conjugate, with `ℓ^ν | q_{w_j} − 1`),
 **In standard terms.** Here *Taylor–Wiles places* record only that the places have prime norm, the congruence
 `ℓ^ν | q_{w_j} − 1` and that no two of the places are equal or conjugate: the places of a Taylor–Wiles datum of
 the literature, when of prime norm, are such places, while the residual conditions of a datum are absent (8.8).
-The conditions of the prime triangle on even
-classes, through their values at the `τ_j`, at the `φ_j` and at elements with `cyc = 1`, depend only on their classes,
+The conditions of the prime triangle on even cocycles,
+through their values at the `τ_j`, at the `φ_j` and at elements with `cyc = 1`, depend only on their classes,
 as a coboundary of `(O/ℓ^ν)(−e)` vanishes on the inertia groups away from `ℓ`, on `ker cyc` and on `G_ν`; for `ℓ` odd
 these classes are those of the part, fixed by `[z] ↦ [z^c]`, of the group of the classes unramified outside `ℓ` and
 the `w_j, w̄_j` whose restriction to `D_A ∩ ker cyc` vanishes at the places `A` above `ℓ` (8.6). The triangle of 4.3
@@ -1149,7 +1151,7 @@ no two equal or conjugate; [ShortProof] `Lib/GaloisRep/TaylorWiles.lean` (`New.P
 *Origin:* particular to this proof: a prime triangle gives the triangle cost (3.1 (6)) of every module of cocycles in
 a Tate twist, with the bound made of a crystalline colength and the length of the odd classes.
 
-*Method of the formal proof:* the even part `c + c∘(g ↦ g^c)` of a cocycle is an even class, and the odd part is
+*Method of the formal proof:* the even part `c + c∘(g ↦ g^c)` of a cocycle is an even cocycle, and the odd part is
 counted by the odd classes; the triangle condition on the even part is the defining property of the prime triangle.
 
 (a) Let `e ≠ 0` and `c` a continuous cocycle in `(O/ℓ^ν)(−e)`, unramified outside `ℓ` and `S ∪ S̄`, vanishing on the
@@ -1505,7 +1507,7 @@ normalised dual defects (6.2 (b)) of the summands adding up to at most `r′·lo
 through lattices in a family; here as an element of a polynomial algebra in tie variables at the places of a prime
 triangle, for a twisted main summand plus `t′` Tate twists, whose top coefficient is bounded by the Selmer length with
 divisible coefficients, the ramification of the twist, the local defects and an error term made of the class number,
-the odd classes and the order of the chosen groups, without the orders of the even classes.
+the odd classes and the order of the chosen groups, without the orders of the groups of even cocycles.
 
 *Method of the formal proof:* the coefficient ring is enlarged until the representations, the twist and the triangle
 are defined over it; block-diagonal lattices (6.2 (a)) put the family in the form of 3.7; the cocycles of the block are
@@ -1526,7 +1528,7 @@ main summand and `ψ` is anticyclotomic of modulus `Q`, so by 8.4 (c), (d) the h
 for all large `O` some twisted lattice `(u, ψ′)` for `(ψ, R_π, γ_π, ζ_π)` has a Bloch–Kato Selmer group with
 coefficients `K_O/O`, relaxed at the places above `M` and of `Q ∪ Q̄` not above `ℓ`, of normalised length at most
 `sel`. In the proof, the Ribet cocycles of the block are, modulo coboundaries, classes of extensions over the algebra
-spanned by the family (8.5), and those of the characters are controlled through the even classes, which for `ℓ` odd
+spanned by the family (8.5), and those of the characters are controlled through the even cocycles, which for `ℓ` odd
 map onto the part fixed by `[z] ↦ [z^c]` of a group of classes, with kernel the coboundaries (8.6), and through the
 odd classes (IdelicReciprocityCountsAndCyclotomicClassGroups §11.3). 6.5 is an analogue, for the coefficient of a
 common Ribet element, of the bound of a congruence ideal by the length of a Selmer group (Bellaïche and Chenevier
@@ -1758,7 +1760,7 @@ the range of the idempotent of a good tuple); NormsOfThetaLiftsAndExchangeIdenti
 *Origin:* particular to this proof: the twists of the lower bound, one for each prime `ℓ` and each `ι : ℂ ≃ ℚ̄_ℓ`, whose
 first `m` powers have few congruences; for them the denominators of the projections to the lifts and the inverse
 ratios of `L`-values of the ramified pairs sum over all primes to totals that the heights afford, without any
-hypothesis on the groups of even classes.
+hypothesis on the groups of even cocycles.
 
 *Method of the formal proof:* the eigensystems of the good forms on `W_m` are finitely many, so finitely many main
 summands occur (2.8 (d), 7.2 (a)); the twisting theorem gives one `m`-fold twist for all of them; 7.2 (c) bounds the
@@ -1788,7 +1790,8 @@ scale `x₁`), §3.4 (`m`-fold twists).
 
 The route states its Galois-theoretic notions in forms suited to its proofs: conjugate self-duality imposed on traces,
 tame exponents read through a Kummer character, main summands defined through the traces of lifts, Selmer lengths of
-modules of cocycles cut out by crystalline relations, Ribet cocycles, even and odd classes as cocycles with vanishing
+modules of cocycles cut out by crystalline relations, Ribet cocycles,
+even cocycles and odd classes as cocycles with vanishing
 conditions, Kummer maps defined by relations, Taylor–Wiles places without a residual condition, and a Hecke algebra of
 functions on eigensystems. The standard theory is the reference. This layer states, for each of these notions, its
 identification with the standard one or the implication that holds (8.1–8.9). This layer, with the comparisons made in
@@ -2027,9 +2030,9 @@ congruence ideal or a reducibility ideal.
 
 *Needs:* 3.1.
 
-### 8.6 Even classes and Selmer groups of classes
+### 8.6 Even cocycles and Selmer groups of classes
 
-*Origin:* comparison of the even classes of 4.1 (1) with groups of classes in Galois cohomology and their parts under
+*Origin:* comparison of the even cocycles of 4.1 (1) with groups of classes in Galois cohomology and their parts under
 complex conjugation; for the odd classes the comparison is IdelicReciprocityCountsAndCyclotomicClassGroups §11.3; not
 part of the formal proof.
 
@@ -2061,11 +2064,11 @@ plus that of the coboundaries, and `H¹_{(ℓ),S}(E, (O/ℓ^ν)(−e))` is the d
 (c) The fixed complex conjugation `c`, acting on `G_E` by conjugation and on `(O/ℓ^ν)(−e)` by `χ(c)^e = (−1)^e`, acts
 on `H¹(G_E, (O/ℓ^ν)(−e))` by `[z] ↦ (−1)^e[z^c]`, so the `+` part is the part on which `c` acts by `(−1)^e`. For
 `e > 0` and `ℓ` odd the odd classes `Sha_e(O, ν)` map isomorphically onto `H¹_{(ℓ)}(E, (O/ℓ^ν)(−e))^−` (§11.3 (b)):
-for `S = ∅`, the even classes modulo coboundaries and the odd classes are the two parts of one group of classes.
+for `S = ∅`, the even cocycles modulo coboundaries and the odd classes are the two parts of one group of classes.
 
 Check: for `e ≠ 0` and all large `ν`, `χ^e` is not `≡ 1` modulo `ℓ^ν` on `G_E`, so `G_E` does not fix every element of
-`(O/ℓ^ν)(−e)` and `Ev_e(O, S, ν)` contains nonzero coboundaries: `z ↦ [z]` is not injective on the even classes, while
-for `ℓ` odd it is injective on the odd classes (§11.3 (b)).
+`(O/ℓ^ν)(−e)` and `Ev_e(O, S, ν)` contains nonzero coboundaries: `z ↦ [z]` is not injective on the even cocycles,
+while for `ℓ` odd it is injective on the odd classes (§11.3 (b)).
 
 Above `ℓ` the condition is the vanishing on `D_A ∩ ker cyc`, which for classes means being inflated from
 `Gal(E_v(μ_{ℓ^∞})/E_v)` at the place `v` below `A` (§11.3 (b)), not the vanishing of the local class.
@@ -2236,13 +2239,13 @@ Hecke operators `T_{w,j}` at a split place, acting through `ι_w`), §6.3 (Finit
 - The representations of the forms of the descent pairs: self-duality, twisting, inertia at the places above `M` and
   at the twist places, base data of a type, and main summands of the good eigensystems (Layer 2).
 - Ribet's method to first order in tie variables, as algebra over a discrete valuation ring (Layer 3).
-- Even classes, Kummer maps and their reciprocity law, and Taylor–Wiles places in a triangle (Layer 4).
+- Even cocycles, Kummer maps and their reciprocity law, and Taylor–Wiles places in a triangle (Layer 4).
 - The operators at the auxiliary places and the clearing of denominators by a top coefficient (Layer 5).
 - Ribet's element, the constants of the denominator bound and the bound for denominators (Layer 6).
 - The existence of regular families of `m`-fold twists (Layer 7).
 - The comparison of the notions of the route with the standard ones: conjugate self-duality, tame exponents, main
-  summands, Selmer lengths with divisible coefficients, Ribet cocycles, even classes, Kummer maps, Taylor–Wiles places
-  and the Hecke algebra of base data (Layer 8).
+  summands, Selmer lengths with divisible coefficients, Ribet cocycles, even cocycles, Kummer maps, Taylor–Wiles
+  places and the Hecke algebra of base data (Layer 8).
 
 ### Not owned here
 
