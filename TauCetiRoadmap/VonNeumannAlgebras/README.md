@@ -1582,9 +1582,9 @@ unitary) and `IsTypeIIOne M`: a finite factor without minimal projections, that 
 nonzero projection of M has a nonzero proper subprojection in M. Define `IsTracialState M τ` for
 a linear functional τ on M by `τ(1)=1`, `τ(x*x)≥0` and `τ(xy)=τ(yx)`. For a positive continuous
 functional on a unital C*-algebra this is the tracial-state predicate of
-AmenableTracesOnCStarAlgebras §1.1, already in Tau Ceti as
-`PositiveContinuousLinearMap.IsTracialState` (`TauCeti/Analysis/CStarAlgebra/State/Tracial.lean`,
-with `isTracialState_iff_map_one` for the form `τ(1)=1`).
+AmenableTracesOnCStarAlgebras §1.1, the `0`-KMS condition of the trivial action, which Tau Ceti's
+`TauCeti.CStarAction.isKMSState_zero_iff` turns into `‖τ‖=1` and `τ(xy)=τ(yx)`; here `‖τ‖=τ(1)`
+by Mathlib's `PositiveContinuousLinearMap.ofReal_opNorm_eq_map_one`.
 First prove **V5.Dixmier**, Dixmier's property: for every von Neumann algebra M and x∈M, the
 norm-closed convex hull K(x) of the unitary conjugates `uxu*`, u∈U(M), meets the center of M
 (Peterson, Theorem 4.8.2, p. 75; for factors, where the center is ℂ1, Anantharaman–Popa,
