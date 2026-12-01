@@ -248,7 +248,7 @@ The defining construction has the following API.
 
 ### 2.3 Global variational cohomology and density twisting
 
-Globalize on the locally finite-order sheaf on E using these total-space patches. For `q≥1`, prove exactness of the contact row through its image `F_q=im I_q`, including `ker I_q=im d_H` at top degree. For `q=0`, the Euler–Lagrange complex is `ℝ→Ω^{0,0}→⋯→Ω^{n,0}→F₁→F₂→⋯`, where the next map `F₁→F₂` is the Helmholtz operator. Prove exactness through `Ω^{n,0}` (`ker E=im d_H` locally); do not assert `E:Ω^{n,0}→F₁` is onto, since Helmholtz conditions make its image proper. Prove the relevant sheaves fine and the asserted rows exact before using fine-sheaf acyclicity; fineness alone does not make an unaugmented complex exact. Use a global Lepage construction and [SmoothBundlesConnections B6.0–B6.1](../SmoothBundlesConnections/README.md#b6-circle-bundles-integral-classes-and-flat-ambiguity)'s locally finite good covers and Čech–de Rham double complex `D=δ+(-1)^p d`. Keep two global complexes separate. For the untwisted complex on a fiber bundle `π:E→M`, horizontal cohomology below top degree is `H^p_dR(E)` and the Euler–Lagrange complex has top variational cohomology `ker(E:Ω^{n,0}→F₁)/im(d_H:Ω^{n−1,0}→Ω^{n,0})≅H^n_{dR}(E)`; the raw quotient `Ω^{n,0}/im d_H` is not this cohomology (Anderson, §5A, Theorem 5.9, printed pp.203–204, interpreted using its Euler-augmented complex (5.25)). For density-valued Lagrangians and currents on an unoriented base, use the orientation-local-system complex twisted by `π^*o_M`; its horizontal cohomology below top degree is `H^p(E;π^*o_M)` and its top variational cohomology is `H^n(E;π^*o_M)`, which for a vector bundle is `H^n(M;o_M)`. On an oriented base the selected orientation trivializes the twist and recovers the untwisted statement. The density-twisted Čech–de Rham comparison is an LVF-owned local-system construction; B6.1 only supplies the constant-coefficient good-cover complex. In both carriers the top obstruction need not vanish. For positive-contact augmented rows, prove exactness at every term including `ker I_q` in top degree, then use the specified locally finite sheaf hypotheses to globalize. Give the mapping-cone/open-pair formulation when relative boundary data are used; do not identify relative forms with a kernel for arbitrary open pairs.
+Globalize on the locally finite-order sheaf on E using these total-space patches. For `q≥1`, prove exactness of the contact row through its image `F_q=im I_q`, including `ker I_q=im d_H` at top degree. For `q=0`, the Euler–Lagrange complex is `ℝ→Ω^{0,0}→⋯→Ω^{n,0}→F₁→F₂→⋯`, where the next map `F₁→F₂` is the Helmholtz operator. Prove exactness through `Ω^{n,0}` (`ker E=im d_H` locally); do not assert `E:Ω^{n,0}→F₁` is onto, since Helmholtz conditions make its image proper. Prove the relevant sheaves fine and the asserted rows exact before using fine-sheaf acyclicity; fineness alone does not make an unaugmented complex exact. Use a global Lepage construction and [SmoothBundlesConnections B6.0–B6.1](../SmoothBundlesConnections/README.md#layer-6-circle-bundles-integral-classes-and-flat-ambiguity)'s locally finite good covers and Čech–de Rham double complex `D=δ+(-1)^p d`. Keep two global complexes separate. For the untwisted complex on a fiber bundle `π:E→M`, horizontal cohomology below top degree is `H^p_dR(E)` and the Euler–Lagrange complex has top variational cohomology `ker(E:Ω^{n,0}→F₁)/im(d_H:Ω^{n−1,0}→Ω^{n,0})≅H^n_{dR}(E)`; the raw quotient `Ω^{n,0}/im d_H` is not this cohomology (Anderson, §5A, Theorem 5.9, printed pp.203–204, interpreted using its Euler-augmented complex (5.25)). For density-valued Lagrangians and currents on an unoriented base, use the orientation-local-system complex twisted by `π^*o_M`; its horizontal cohomology below top degree is `H^p(E;π^*o_M)` and its top variational cohomology is `H^n(E;π^*o_M)`, which for a vector bundle is `H^n(M;o_M)`. On an oriented base the selected orientation trivializes the twist and recovers the untwisted statement. The density-twisted Čech–de Rham comparison is an LVF-owned local-system construction; B6.1 only supplies the constant-coefficient good-cover complex. In both carriers the top obstruction need not vanish. For positive-contact augmented rows, prove exactness at every term including `ker I_q` in top degree, then use the specified locally finite sheaf hypotheses to globalize. Give the mapping-cone/open-pair formulation when relative boundary data are used; do not identify relative forms with a kernel for arbitrary open pairs.
 
 
 Use Anderson, §5A, Theorem 5.1, p.191 and Theorem 5.9, pp.203–204; orientation twisting and the locally finite-order comparison are the stated LVF extensions.
@@ -526,7 +526,7 @@ For a dynamical Maxwell field retain its primary constraint `Π_(A₀)=0`; do no
 **LVF3.UNSW41GaugeComparison** consumes the earlier CauchyPhase/CauchyFunctionals/CauchyBracket/CauchyConstraints constructors and LVF5’s joint-parameter theorem; it is not a prerequisite of the generic Noether theorem. Its unsmeared bracket formulas below mean the proved smeared distribution-kernel comparisons on the actual phase domain. Pin the real canonical convention `{q,p}=1` and `δf={f,G}`. Its complex-linear extension gives `{φ(x),π(y)}={φ̄(x),π̄(y)}=δ_Σ(x,y)`, the cross brackets zero, and `{A_i(x),Π_A^j(y)}=δ_i^jδ_Σ(x,y)`; on the torus use its periodic delta. For smooth real α periodic in space, or compactly supported away from a spatial boundary so integration by parts has no charge term, prove that `G_α=−∫_Σ α C` gives `δφ=ieαφ`, `δφ̄=−ieαφ̄`, `δA_i=−∂_iα`, with `δπ=−ieαπ`, `δπ̄=ieαπ̄` and `δΠ_A^i=0`. This is the `D=∂+ieA`, `A↦A−dα`, `φ↦exp(ieα)φ` convention. The same transformation is LVF5's converted `A↦A+dε`, `φ↦exp(−ieε)φ` convention with ε=−α; equivalently its positive generator `+∫_Σ ε C` uses ε as its own parameter. For time-dependent α include the canonical pair `(A₀,Π_(A₀))`: derive `G_α^full=−∫_Σ(α C+(∂_tα)Π_(A₀))`, hence `δA₀=−∂_tα`, and `δΠ_(A₀)=0`. For `H_total=H_inv+∫_Σ(A₀ C+u Π_(A₀))`, prove the Abelian consistency identities and `δu=−∂_t²α`; this states the full time-dependent canonical flow convention. Prove the Abelian constraint brackets, preservation and differentiability of these generators on the declared domain. Gauge parameters nonzero at a spatial boundary require their own boundary charge; the bare bulk generator is not asserted there. This comparison applies to dynamical Maxwell; an external fixed A is not subjected to its Gauss constraint.
 Keep any A₀=0 gauge choice and its constraint-preservation proof separate from the general singular Legendre map. RQFT9 consumes this classical comparison and owns the matched regulated action/Hamiltonian/CCR construction, quantum operator domains/order, dynamical photon/Coulomb constraints, projected contact terms and coefficientwise continuum comparison with the covariant action-derived one-photon/seagull rules; those quantum statements do not follow from this Legendre identity.
 
-The Lorentzian Klein–Gordon model uses `η=diag(+1,−1,−1,−1)`, `□=∂₀²−Σᵢ∂ᵢ²`, and `L=( (∂₀φ)²−Σᵢ(∂ᵢφ)²−m²φ² )/2`. Under this README's convention `E(L)=∂L/∂φ−D_μ(∂L/∂(∂_μφ))`, derive `E(L)=−∂₀²φ+Σᵢ∂ᵢ²φ−m²φ`; its zero set is exactly `(□+m²)φ=0`. Borcherds p.44 uses twice this density but omits φ after m² in its final variation parentheses; derive the correct `−2δφ(□φ+m²φ)` coefficient and keep that literal omission separate. This agrees with [RelativisticQuantumFieldTheory RQFT0–RQFT1](../RelativisticQuantumFieldTheory/README.md#milestone-rqft0--conventions-test-functions-and-exact-solution-carriers), which fixes signature `(+---)` and owns the Lorentzian equation/causal Green-operator bridge. Check the pinned stress convention against this model by deriving the nonnegative energy density stated in LVF6.
+The Lorentzian Klein–Gordon model uses `η=diag(+1,−1,−1,−1)`, `□=∂₀²−Σᵢ∂ᵢ²`, and `L=( (∂₀φ)²−Σᵢ(∂ᵢφ)²−m²φ² )/2`. Under this README's convention `E(L)=∂L/∂φ−D_μ(∂L/∂(∂_μφ))`, derive `E(L)=−∂₀²φ+Σᵢ∂ᵢ²φ−m²φ`; its zero set is exactly `(□+m²)φ=0`. Borcherds p.44 uses twice this density but omits φ after m² in its final variation parentheses; derive the correct `−2δφ(□φ+m²φ)` coefficient and keep that literal omission separate. This agrees with [RelativisticQuantumFieldTheory RQFT0–RQFT1](../RelativisticQuantumFieldTheory/README.md#layer-0-conventions-test-functions-and-exact-solution-carriers), which fixes signature `(+---)` and owns the Lorentzian equation/causal Green-operator bridge. Check the pinned stress convention against this model by deriving the nonnegative energy density stated in LVF6.
 
 The scalar comparison is UNSW p.41; its gauge-identity comparison uses Barnich–Brandt–Henneaux, §6.6, equation (6.27), p.48.
 
@@ -718,7 +718,7 @@ The construction has the following API.
 
 - Construct finite-order evolutionary prolongation and the current Θ−K; prove divergence equals minus the Euler pairing and derive the improvement law.
 - Construct gauge superpotentials with density-dual versus metric-identified Euler comparison, including affine reference independence.
-- Compare the all-signature action with SmoothBundlesConnections B8.1–B8.2 on a positive Riemannian metric: −F²/4 is −one-half of its norm-square density, and its +2 first variation becomes −D_A†F.
+- On a positive Riemannian metric, compare the all-signature action with the curvature-norm density `|F_A|²`: −F²/4 is −one-half of `|F_A|²`, whose first variation `2⟨F_A,d_A a⟩` has Euler one-form `2D_A†F_A` through the Green identity, so the action's Euler one-form is −D_A†F_A.
 
 **Checks.**
 
@@ -734,7 +734,7 @@ The oscillator and gauge superpotentials fix the current sign; the positive two-
 
 ### Dependencies
 
-Layers 1–2 and §3.1; SmoothBundlesConnections B3–B4 and B8.1–B8.2 for positive comparison; DifferentialGeometry Stokes. No Cauchy constraint or KT exactness is a premise.
+Layers 1–2 and §3.1; SmoothBundlesConnections B3–B4; DifferentialGeometry Stokes. No Cauchy constraint or KT exactness is a premise.
 
 ## Layer 5: Noether II, reducibility, and identities
 
@@ -1017,7 +1017,7 @@ For positive-definite metrics consume Mathlib's `CovariantDerivative.leviCivitaC
 
 Consume **[Hopf–Rinow L1](../../Completed/HopfRinow/README.md#layer-1-the-geodesic-equation-the-flow-and-the-exponential-map)'s nondegenerate Levi–Civita supplier** for smooth symmetric nondegenerate sections of `Hom(TM,Hom(TM,ℝ))`. This general contract owns smooth musical isomorphisms and inverses, the Koszul construction, torsion-free/metric-compatible uniqueness on differentiable local fields, chart overlap/restriction/naturality and along-curve comparisons, and positive-definite native agreement. It also owns jointly smooth metric families, fixed signature on each component, joint parameter/base smoothness of Christoffel coefficients and the tensorial identity `2g((∂_t∇)_X Y,Z)=(∇_Xh)(Y,Z)+(∇_Yh)(X,Z)−(∇_Zh)(X,Y)` for `h=∂_t g_t` and parameter-independent X,Y,Z. Use that contract on its native covariant-derivative/bilinear-form carriers without a Riemannian distance, completeness or positive-definiteness premise.
 
-Consume [SmoothBundlesConnections B3–B4](../SmoothBundlesConnections/README.md#b3-connections-and-covariant-differentiation)'s principal/associated-bundle connections, `CovariantDerivative.curvatureOperator`, structure equation and Bianchi identities when curvature enters. LVF6 owns the metric/family adapter to index operations, `|det g|^(1/2)|dx¹…dxⁿ|`, divergence and integration by parts, including `δg⁻¹=−g⁻¹hg⁻¹` and `δ(dvol_g)=(1/2)tr_g(h)dvol_g`. Prove chart compatibility and consume DifferentialGeometry Stokes. This applies to every finite-dimensional base and nondegenerate signature in the standing setting; the four-dimensional GlobalDirac example is a specialization. Prove agreement with DifferentialGeometry 12.3/12.4 on positive-definite metrics. No positive-definite Hodge or Laplacian theorem supplies a Lorentzian claim.
+Consume [SmoothBundlesConnections B3–B4](../SmoothBundlesConnections/README.md#layer-3-connections-and-covariant-differentiation)'s principal/associated-bundle connections, `CovariantDerivative.curvatureOperator`, structure equation and Bianchi identities when curvature enters. LVF6 owns the metric/family adapter to index operations, `|det g|^(1/2)|dx¹…dxⁿ|`, divergence and integration by parts, including `δg⁻¹=−g⁻¹hg⁻¹` and `δ(dvol_g)=(1/2)tr_g(h)dvol_g`. Prove chart compatibility and consume DifferentialGeometry Stokes. This applies to every finite-dimensional base and nondegenerate signature in the standing setting; the four-dimensional GlobalDirac example is a specialization. Prove agreement with DifferentialGeometry 12.3/12.4 on positive-definite metrics. No positive-definite Hodge or Laplacian theorem supplies a Lorentzian claim.
 
 Use Bär–Gauduchon–Moroianu, §5, Theorem 5.1, p.14, for the fixed-transport variation route and §6 for stress; general connection variation is the named HopfRinow input.
 
@@ -1089,10 +1089,13 @@ LVF owns general nonlinear field-bundle jets, joint field/parameter jets, jet-de
 variational transposes, orientation-twisted variational cohomology, admissible classical
 Cauchy functionals and their graded bracket, model equation resolutions, and the
 Lorentzian Dirac/stress adapters. These extend the linear vector-bundle jets and
-smooth-base transposes of PseudodifferentialOperators P1.0. The all-signature local
-Yang–Mills equation and identity theory extends SmoothBundlesConnections B8.1–B8.2:
-for a positive metric its density is −one-half of that supplier's curvature-norm
-energy density, so its first variation has Euler one-form −D_A†F_A.
+smooth-base transposes of PseudodifferentialOperators P1.0. LVF also owns the
+all-signature local Yang–Mills equation and identity theory with its positive-metric
+comparison (§4.1 above): for a positive metric its density is −one-half of the
+curvature-norm density `|F_A|²`, so its Euler one-form is −D_A†F_A. The Yang–Mills
+energy on a closed Riemannian manifold and its global variational calculus are not
+LVF's: the Scope and ownership of SmoothBundlesConnections leaves them to
+SmoothBundlesConnections, Part II.
 
 DifferentialGeometry Layers 0–2, 5–6 and 12 own ordinary forms, orientation, Stokes,
 de Rham cohomology and the positive metric/density comparison. SmoothBundlesConnections
@@ -1132,8 +1135,8 @@ its Riemannian bundle hypotheses.
 
 **From Tau Ceti.** Use `TauCeti.realPoints`, `TauCeti.realPointsEquiv`,
 `TauCeti.realPointsEquiv_tmul`, `TauCeti.realPointsEquiv_symm_apply`,
-`TauCeti.finrank_realPoints`, `TauCeti.tmulConj` and `TauCeti.tmulConj_baseChange`
-from `TauCeti/LinearAlgebra/Complex/Conjugation.lean`. The fixed-point carrier
+`TauCeti.finrank_realPoints`, `TauCeti.finrank_selfAdjoint_submodule`, `TauCeti.tmulConj`
+and `TauCeti.tmulConj_baseChange` from `TauCeti/LinearAlgebra/Complex/Conjugation.lean`. The fixed-point carrier
 requires a conjugate-linear map; descent requires its involutivity. For a native
 star module take `(starLinearEquiv ℂ).toLinearMap` with `star_star`; fixed points
 are `selfAdjoint`. The rank identity is valid even without finite dimensionality,
@@ -1161,8 +1164,7 @@ supplier's support, orientation and boundary hypotheses.
 associated bundles, density measures and frames; B3.1–B3.3 and B4.1–B4.2 supply
 principal/associated connections, curvature and gauge transformations. B6.0–B6.1
 supplies locally finite good covers and constant-coefficient Čech–de Rham
-comparison. B8.1–B8.2 supplies positive Riemannian Yang–Mills first variation for
-the normalization comparison in Layer 4.
+comparison.
 
 **From TauCetiRoadmap.PseudodifferentialOperators.** P1.0 supplies linear
 vector-bundle jets, differential-operator factorization, density-dual transpose
