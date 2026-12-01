@@ -70,30 +70,32 @@ jobs:
           ref: main
           persist-credentials: false
 
-      # No token here: the generators are the repository's own code and need none.
-      - name: Regenerate the dropdowns, the README list and the umbrellas
-        id: regenerate
+      # No token in the two generator steps: they are the repository's own code and need none.
+      # Each stages what it wrote only once it has finished, and the commit is made from what is
+      # staged: a generator that fails turns the run red and leaves the other's files to land.
+      - name: Regenerate the dropdowns and the README list
+        id: lists
         run: |
           set -euo pipefail
           python3 .github/scripts/check_roadmap_areas.py --fix
           lists=(.github/ISSUE_TEMPLATE/1-intention.yml .github/ISSUE_TEMPLATE/2-roadmap-issue.yml README.md)
           git add "${lists[@]}"
-          subject=""
-          if ! git diff --cached --quiet -- "${lists[@]}"; then
-            subject="sync roadmap dropdowns and README list"
-          fi
+          git diff --cached --quiet -- "${lists[@]}" || echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Regenerate the umbrellas
+        id: umbrellas
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
           python3 .github/scripts/gen_umbrella.py --fix
           # Staged before the comparison, so that the target list of a new umbrella, a file git does
           # not track yet, counts as a change.
           git add umbrellas
-          if ! git diff --cached --quiet -- umbrellas; then
-            if [ -n "$subject" ]; then subject="$subject, and umbrellas"; else subject="sync umbrellas"; fi
-          fi
-          echo "subject=$subject" >> "$GITHUB_OUTPUT"
+          git diff --cached --quiet -- umbrellas || echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      # Writes `go`, whether anything lands in this run; `hold`, whether the gate is to look at the
-      # queue itself before it moves `main`; and `prs`, a JSON list of at most fifty reports for the
-      # gate, oldest first.
+      # Writes `subject`, what the generators changed, empty if nothing; `go`, whether anything lands
+      # in this run; `hold`, whether the gate is to look at the queue itself before it moves `main`;
+      # and `prs`, a JSON list of at most fifty reports for the gate, oldest first.
       #
       # Every move of `main` outside the queue resets every merge-queue group, and a group needs
       # about half an hour of quiet `main` to finish its build. Moves every ten or fifteen minutes
@@ -107,11 +109,14 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
-          SUBJECT: ${{ steps.regenerate.outputs.subject }}
+          LISTS: ${{ steps.lists.outputs.changed }}
+          UMBRELLAS: ${{ steps.umbrellas.outputs.changed }}
           EVENT: ${{ github.event_name }}
           LISTS_WAIT_SECONDS: 7200
           UMBRELLAS_WAIT_SECONDS: 86400
           REPORT_WAIT_SECONDS: 21600
+          REFUSED_RETRY_SECONDS: 86400
+          FAILED_RETRY_SECONDS: 21600
           # Keep the same as `queue_stale_seconds` in `gate` below.
           QUEUE_STALE_SECONDS: 21600
         run: |
@@ -119,8 +124,13 @@ jobs:
           out() {
             echo "$3"
             if [ "$1" = true ]; then echo "reports for the gate: $keep"; else keep='[]'; fi
-            { echo "go=$1"; echo "hold=$2"; echo "prs=$keep"; } >> "$GITHUB_OUTPUT"; exit 0
+            { echo "subject=$SUBJECT"; echo "go=$1"; echo "hold=$2"; echo "prs=$keep"; } >> "$GITHUB_OUTPUT"; exit 0
           }
+          SUBJECT=""
+          if [ "$LISTS" = true ]; then SUBJECT="sync roadmap dropdowns and README list"; fi
+          if [ "$UMBRELLAS" = true ]; then
+            if [ -n "$SUBJECT" ]; then SUBJECT="$SUBJECT, and umbrellas"; else SUBJECT="sync umbrellas"; fi
+          fi
           age() { echo $(( now - $(date -u -d "$1" +%s) )); }
           now=$(date -u +%s)
           # Every open, non-draft progress report, oldest first. `--paginate` applies the filter to
@@ -129,18 +139,18 @@ jobs:
           reports=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
             --jq '.[] | select(.draft | not) | select(.head.ref | startswith("progress/")) | "\(.number) \(.head.sha) \(.created_at)"' \
             | sort -n)
-          # A report the gate refused stays open for a human, and the gate comments on every
-          # refusal. So a refused report is not offered again while its head is one that was
-          # refused less than a day ago. After a day it is offered once more: some refusals
-          # lapse with time or with `main` (the cadence, a roadmap that has since merged). A
-          # report that was only held for the queue has no refusal on its head and is always
-          # offered.
+          # A report the gate refused, or crashed on, stays open for a human, and the gate comments
+          # each time. So such a report is not offered again while its head is one that was refused
+          # less than a day ago, or crashed the gate less than six hours ago. After that it is
+          # offered once more: some refusals lapse with time or with `main` (the cadence, a roadmap
+          # that has since merged), and a crash may have been GitHub's. A report that was only held
+          # for the queue has neither on its head and is always offered.
           #
-          # Which head was refused is read from the last line of the refusal, which the gate
-          # writes itself. Only the last line is trusted: the refusal quotes text from the pull
-          # request, but always ends with the gate's closing sentence, so nothing quoted can
-          # stand last. Any refusal of the present head holds the report, not only the latest:
-          # runs overlap, and a late refusal of an earlier head can follow the refusal of this one.
+          # Which head it was is read from the last line of the comment, which the gate writes
+          # itself. Only the last line is trusted: a refusal quotes text from the pull request, but
+          # always ends with the gate's closing sentence, so nothing quoted can stand last. Any
+          # comment on the present head holds the report, not only the latest: runs overlap, and a
+          # late refusal of an earlier head can follow the refusal of this one.
           #
           # This comes before anything is decided: a report that is not offered must not count as
           # the oldest one waiting, or it would let everything else past a busy queue.
@@ -148,13 +158,18 @@ jobs:
           while read -r number sha created; do
             [ -n "$number" ] || continue
             [ "$(jq length <<< "$keep")" -lt 50 ] || break
-            refused=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$number/comments?per_page=100" \
-              --jq '.[] | select(.user.login == "github-actions[bot]") | select(.body | startswith("The automated progress gate did not merge this pull request.")) | "\(.created_at) \([.body | capture("\n<!-- progress-gate-refused-head: (?<head>[0-9a-f]{40}) -->\\s*$").head][0] // "-")"' \
-              | while read -r at noted; do
-                  if [ "$noted" = "$sha" ] && [ $(( now - $(date -u -d "$at" +%s) )) -lt 86400 ]; then echo "$at"; fi
-                done | tail -n 1) || refused=""
-            if [ -n "$refused" ]; then
-              echo "#$number was refused at $refused on its present head; not offered again yet"
+            held=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$number/comments?per_page=100" \
+              --jq '.[] | select(.user.login == "github-actions[bot]")
+                    | (if (.body | startswith("The automated progress gate did not merge this pull request.")) then "refused"
+                       elif (.body | startswith("The automated progress gate could not judge this pull request")) then "failed"
+                       else empty end) as $kind
+                    | "\(.created_at) \($kind) \([.body | capture("\n<!-- progress-gate-\($kind)-head: (?<head>[0-9a-f]{40}) -->\\s*$").head][0] // "-")"' \
+              | while read -r at kind noted; do
+                  if [ "$kind" = refused ]; then retry=$REFUSED_RETRY_SECONDS; else retry=$FAILED_RETRY_SECONDS; fi
+                  if [ "$noted" = "$sha" ] && [ "$(age "$at")" -lt "$retry" ]; then echo "$kind at $at"; fi
+                done | tail -n 1) || held=""
+            if [ -n "$held" ]; then
+              echo "#$number: the gate $held on its present head; not offered again yet"
               continue
             fi
             keep=$(jq -c --argjson n "$number" '. + [$n]' <<< "$keep")
@@ -210,10 +225,11 @@ jobs:
       # and a command-line argument holds 128 kB.
       - name: Make the commit, without moving main
         id: commit
-        if: steps.regenerate.outputs.subject != '' && steps.decide.outputs.go == 'true'
+        # `!cancelled()`: a generator that failed does not keep back what the other staged.
+        if: ${{ !cancelled() && steps.decide.outputs.subject != '' && steps.decide.outputs.go == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
-          SUBJECT: ${{ steps.regenerate.outputs.subject }}
+          SUBJECT: ${{ steps.decide.outputs.subject }}
         run: |
           set -euo pipefail
           base="$(git rev-parse HEAD)"
