@@ -50,7 +50,8 @@ coefficients that appear in the principal specializations of Layer 3.
 Layer 1 builds the monomial, multiplicative and forgotten bases, the transition matrices, the
 completion of Λ and the Cauchy kernels. Layer 2 builds the adjoints of multiplication, skew Schur
 functions and the determinantal formulas. Layer 3 builds the specializations. Layer 4 builds the
-Adams operations, plethysm, the internal product and the cycle index. Layer 5 builds the
+Adams operations, plethysm with its standard substitutions and the series `Ω = Σ h_n`, the
+internal product and the cycle index. Layer 5 builds the
 quasisymmetric functions with Gessel's expansion, the noncommutative symmetric functions and the
 duality between the two.
 
@@ -100,10 +101,12 @@ duality between the two.
   the major index. A permutation w of `Fin n` has a descent at `i < n − 1` when `w i > w (i + 1)`.
 - **q-integers.** `[m]_q = 1 + q + ⋯ + q^(m−1)` for a natural number m, so `[0]_q = 0`, and
   `[m]_q! = [1]_q ⋯ [m]_q`. Gaussian binomial coefficients are `TauCeti.gaussianBinomial`.
-- **Plethystic brackets.** `f[g]` is the plethysm of Layer 4. The coefficients of the outer
-  function f are scalars and pass through the bracket unchanged; integers inside the bracket are
-  fixed by the Adams operations, so `p_n[2 p_1] = 2 p_n`. The sign in `f[−g]` is the λ-ring
-  negative: `p_n[−g] = −p_n[g]`. It is not the substitution `x_i ↦ −x_i`.
+- **Plethystic brackets.** `f[g]` is the plethysm of Layer 4, and `X = p_1` inside a bracket.
+  The coefficients of the outer function f pass through the bracket unchanged. Inside the
+  bracket an integer counts letters and a parameter is a letter: `p_n[2 X] = 2 p_n`, while
+  `p_n[q X] = qⁿ p_n` for a parameter q, an element of the monoid M of §4.3. The sign in
+  `f[−g]` is the negative of an alphabet, `p_n[−g] = −p_n[g]`. It is not the substitution
+  `x_i ↦ −x_i`. `Ω = Σ_n h_n` is the element of the completion defined in §1.4.
 
 ## Layer 1: bases and Cauchy kernels
 
@@ -208,10 +211,15 @@ permutation of the variables, and that an element is a unit exactly when its deg
 is. Extend ω and the change of coefficients `TauCeti.SymmetricFunction.map` to `Λ̂`, degree by
 degree.
 
-In `Λ̂` put `H = Σ_n h_n` and `E = Σ_n e_n`; prove `H · Σ_n (−1)ⁿ e_n = 1`. In the power series
-ring `Λ⟦t⟧` put `H(t) = Σ h_n tⁿ`, `E(t) = Σ e_n tⁿ` and `P(t) = Σ_(n ≥ 1) p_n t^(n−1)`. Prove
-`H(t) E(−t) = 1`, `H′(t) = P(t) H(t)` and `E′(t) = P(−t) E(t)`, where `′` is
-`PowerSeries.derivative`. (Macdonald I.2, (2.6), (2.10), (2.10′).)
+In `Λ̂` put `Ω = Σ_n h_n`, so that `ω Ω = Σ_n e_n`. Prove `Ω · Σ_n (−1)ⁿ e_n = 1`, and that in d
+variables the image of Ω in `MvPowerSeries (Fin d) R` is the inverse of `∏_i (1 − x_i)` and the
+image of `ω Ω` is `∏_i (1 + x_i)`. In the power series ring `Λ⟦t⟧` put `H(t) = Σ h_n tⁿ`,
+`E(t) = Σ e_n tⁿ` and `P(t) = Σ_(n ≥ 1) p_n t^(n−1)`. Prove `H(t) E(−t) = 1`,
+`H′(t) = P(t) H(t)` and `E′(t) = P(−t) E(t)`, where `′` is `PowerSeries.derivative`. For R a
+ℚ-algebra prove `H(t) = exp(Σ_(k ≥ 1) p_k tᵏ/k)` and `E(t) = exp(Σ_(k ≥ 1) (−1)^(k−1) p_k tᵏ/k)`
+in `Λ⟦t⟧`, the closed forms `h_n = Σ_(λ ⊢ n) z_λ⁻¹ p_λ` and `e_n = Σ_(λ ⊢ n) ε_λ z_λ⁻¹ p_λ`, and
+`Ω = exp(Σ_(k ≥ 1) p_k/k)` in `Λ̂`, the exponential series being computed degree by degree.
+(Macdonald I.2, (2.6), (2.10), (2.10′), (2.14), (2.14′).)
 
 *Needs:* §1.1; Tau Ceti
 `TauCeti.SymmetricFunction.sum_antidiagonal_of_stableHsymm_mul_neg_one_pow_mul_of_stableEsymm`,
@@ -221,6 +229,8 @@ ring `Λ⟦t⟧` put `H(t) = Σ h_n tⁿ`, `E(t) = Σ e_n tⁿ` and `P(t) = Σ_(
 
 - The coefficient of `t²` in `H′(t) = P(t) H(t)` reads `3 h_3 = p_1 h_2 + p_2 h_1 + p_3`.
 - `Σ_n p_n` for `n ≥ 1` is in `Λ̂` and not in Λ. There is no `p_0` in either.
+- `h_2 = p_1²/2 + p_2/2` and `e_2 = p_1²/2 − p_2/2`, with `z_((1,1)) = z_((2)) = 2`. In one
+  variable Ω is `1/(1 − x)` and `ω Ω` is `1 + x`.
 
 ### 1.5 Cauchy kernels and dual bases
 
@@ -584,96 +594,172 @@ and 0 otherwise, and that `V_n` is an algebra homomorphism. (Macdonald I.8 and I
 - `ψ_2(h_1) − h_1² = −2 e_2`, in `2Λ`.
 - `V_2(h_2) = h_1` and `⟨ψ_2 h_1, h_2⟩ = ⟨p_2, h_2⟩ = 1 = ⟨h_1, h_1⟩`.
 
-### 4.2 The λ-ring structure and the universal property
+### 4.2 Plethystic evaluation at an alphabet
 
-Construct on Λ over ℤ the special λ-ring structure in which each `x_i` is a line element in every
-finite alphabet: the restriction to symmetric polynomials of the line-monomial structure
-`TauCeti.PreLambdaStructure.lineMonomial`, transported to `MvPolynomial (Fin d) ℤ` from the
-monoid algebra of `Multiplicative (Fin d →₀ ℕ)`, compatible with setting the last variable to
-zero. Prove `λⁿ(e_1) = e_n`, that its Adams operations are the
-`ψ_n` of §4.1, and that it is special in the sense of SchemeKTheoryOperations §6.2.2.
+Let N be a commutative monoid, written multiplicatively, and let `ℤ[N]` be `MonoidAlgebra ℤ N`.
+An element `P = Σ_u c_u u` of `ℤ[N]` is read as an alphabet in which the letter u occurs `c_u`
+times; the multiplicities `c_u` are integers and may be negative. For such P define the
+plethystic evaluation `f ↦ f[P]`, from Λ over ℤ to `ℤ[N]`, as the specialization of §3.1 with
 
-For a special λ-ring A, construct the special λ-ring structure on Λ over A for which the
-coefficient map from A and the base change from Λ over ℤ are morphisms of λ-rings; its total
-operation on a term `a m` with a in A and m a monomial is `Σ_k λᵏ(a) mᵏ tᵏ`. Prove that it is
-the unique such structure and that its Adams operations are
-`a f ↦ ψ_n^A(a) ψ_n(f)`.
+```text
+Σ_n h_n[P] tⁿ = ∏_u (1 − u t)^(−c_u)    in ℤ[N]⟦t⟧,
+```
 
-Prove the universal property: for a special λ-ring A and a in A there is exactly one morphism of
-λ-rings `ev_a` from Λ over ℤ to A with `ev_a(e_1) = a`, and `ev_a(e_n) = λⁿ(a)`,
-`ev_a(p_n) = ψ_n(a)`, `ev_a(h_n) = (−1)ⁿ λⁿ(−a)`. (Macdonald I.2, Remarks, and I.8; Knutson,
-*λ-rings and the representation theory of the symmetric group*, Chapter I; Hazewinkel,
-*Witt vectors, Part 1*.)
+the product over the support of P. Prove `Σ_n e_n[P] tⁿ = ∏_u (1 + u t)^(c_u)` and
+`p_n[P] = Σ_u c_u uⁿ`, so that `P ↦ p_n[P]` is the ring endomorphism of `ℤ[N]` induced by
+`u ↦ uⁿ`. Prove that when every `c_u` is nonnegative, `f[P]` is the value `eval` of f at the
+family in which each letter u is repeated `c_u` times. Prove `f[P + Q] = Σ f₁[P] f₂[Q]` for
+`Δ f = Σ f₁ ⊗ f₂`, `f[−P] = (S f)[P]`, `f[0] = ε(f)`, `h_n[1] = 1` for every n, and
+`p_n[P Q] = p_n[P] p_n[Q]`. Prove naturality under monoid homomorphisms `N → N′`. For a
+commutative ring B and a monoid homomorphism from N to the multiplicative monoid of B, the
+evaluation in B is the composite with the induced ring map `ℤ[N] → B`. (Macdonald I.8 and I.2,
+Remarks; Loehr and Remmel, *A computational and combinatorial
+exposé of plethystic calculus*.)
 
-*Needs:* §4.1; SchemeKTheoryOperations §§6.2.1–6.2.2; Tau Ceti
-`TauCeti.PreLambdaStructure`, `TauCeti.PreLambdaStructure.lineMonomial`,
-`TauCeti.PreLambdaStructure.adams`, `TauCeti.SymmetricFunction.esymmAlgEquiv`.
+*Needs:* §§2.1, 3.1, 4.1; Mathlib `MonoidAlgebra`, `PowerSeries`.
 
 **Checks.**
 
-- `A = ℤ` with the binomial structure and `a = d ≥ 0`: `ev_d(e_n) = C(d, n)`, the value of
-  `e_n` at d variables equal to 1, and `ev_d(p_n) = d`.
-- `a = −1` in ℤ: `ev(e_n) = (−1)ⁿ`, `ev(h_1) = −1`, `ev(h_n) = 0` for `n ≥ 2`, and
-  `ev(p_n) = −1`. This is not the evaluation at one variable equal to −1, which has
-  `p_2 ↦ 1`.
-- A line element u of A: `ev_u(e_n) = 0` for `n ≥ 2` and `ev_u(p_n) = uⁿ`.
+- N free on one generator q: `h_2[1 + q] = 1 + q + q²`, `e_2[1 + q] = q`, `p_2[1 + q] = 1 + q²`,
+  the values at the two letters 1 and q.
+- Integers count letters and elements of N are letters: `p_2[2] = 2` and `h_2[2] = 3`, while
+  `p_2[q] = q²` and `h_2[q] = q²`.
+- `h_1[−1] = −1` and `h_n[−1] = 0` for `n ≥ 2`, from the series `1 − t`; and `p_2[−1] = −1`.
+  The value of `p_2` at one variable equal to −1 is 1: the alphabet `−1` is not the letter −1.
+- `h_n[1 − q] = 1 − q` for every `n ≥ 1`, from `(1 − q t)/(1 − t)`.
 
-### 4.3 Plethysm
+### 4.3 Plethysm of symmetric functions and the standard substitutions
 
-For a commutative ring A, an A-algebra B with a special λ-ring structure, f in Λ over A and g in
-B, define the plethysm `f[g]` as the image of f under the A-linear extension of `ev_g`. Prove
-that `f ↦ f[g]` is an A-algebra homomorphism, that `p_n[g] = ψ_n(g)`, `e_n[g] = λⁿ(g)`, and
-`f[p_1] = f` for B the ring Λ over A with A a special λ-ring.
+Fix a commutative monoid M of parameters and put `K = ℤ[M]`; M trivial gives `K = ℤ`. The
+polynomial ring `MvPolynomial (Fin d) K` is the monoid algebra over ℤ of the monoid of monomials
+`m x^α` with m in M, so §4.2 applies to it. For f in Λ over ℤ and g in Λ over K define the
+plethysm `f[g]` as the family whose component in d variables is `f[g_d]`, where `g_d` is the
+specialization of g to d variables. Prove that this family is symmetric, compatible with setting
+the last variable to zero, and of bounded degree, so that `f[g]` is an element of Λ over K, of
+degree `ab` when f and g are homogeneous of degrees a and b. For f in Λ over K define `f[g]` by
+K-linearity in f: the coefficients of the outer function pass through the bracket.
 
-For f and g in Λ over ℤ and h in a special λ-ring prove `(f[g])[h] = f[g[h]]`, and prove
-`p_n[f] = f[p_n] = ψ_n(f)` and `p_n[p_m] = p_(nm)`. Prove uniqueness: a function `P : Λ × Λ → Λ` over ℤ such
-that `f ↦ P(f, g)` is a ring homomorphism for each g, `g ↦ P(p_n, g)` is a ring homomorphism
-for each `n ≥ 1`, and `P(p_n, p_m) = p_(nm)`, is the plethysm. For `Δ f = Σ f₁ ⊗ f₂` prove `f[g + h] = Σ f₁[g] f₂[h]` and `f[−g] = (S f)[g]`; deduce
-`h_n[−g] = (−1)ⁿ e_n[g]` and `ω f = (−1)ⁿ f[−p_1]` for f of degree n. Prove, for g in Λ over
-ℤ with nonnegative monomial coordinates and every d, that if the specialization of g to d
-variables is the sum `u_1 + ⋯ + u_N` of monomials, repeated according to their coefficients,
-then the specialization of `f[g]` to d variables is the value of f at the family
-`(u_1, …, u_N)`. Deduce that if f also has nonnegative monomial coordinates then so has
-`f[g]`.
-(Macdonald I.8, (8.1)–(8.7); Stanley, Appendix A2.)
+Prove that `f ↦ f[g]` is a K-algebra homomorphism and that `f[p_1] = f`. Prove that
+`g ↦ p_n[g]` is the ring endomorphism of Λ over K that is `ψ_n` of §4.1 on Λ over ℤ and sends
+each m in M to `mⁿ`; in particular `p_n[m g] = mⁿ p_n[g]` for m in M and `p_n[c g] = c p_n[g]`
+for an integer c. Prove `(f[g])[h] = f[g[h]]` for g and h in Λ over K, and
+`p_n[f] = f[p_n] = ψ_n(f)` and `p_n[p_m] = p_(nm)` for f in Λ over ℤ. Prove uniqueness: a
+function `P : Λ × Λ → Λ` over ℤ such that `f ↦ P(f, g)` is a ring homomorphism for each g,
+`g ↦ P(p_n, g)` is a ring homomorphism for each `n ≥ 1`, and `P(p_n, p_m) = p_(nm)`, is the
+plethysm. For `Δ f = Σ f₁ ⊗ f₂` prove `f[g + h] = Σ f₁[g] f₂[h]` and `f[−g] = (S f)[g]`. Prove
+that if f and g, both over ℤ, have nonnegative monomial coordinates, then so has `f[g]`.
 
-*Needs:* §4.2, §2.1.
+Write `X = p_1`. Prove the following standard substitutions, for f in `Λⁿ`.
+
+- **Sum of alphabets.** Under the identification of `Λ ⊗ Λ` with functions symmetric separately
+  in two alphabets, `TauCeti.SymmetricFunction.splitSpecialization`, the coproduct `Δ f` is
+  `f[X + Y]`: its image in `MvPolynomial (Fin d ⊕ Fin e) ℤ` is `f[P]` for
+  `P = Σ_i x_i + Σ_j y_j`.
+- **Negative alphabet.** `f[−X] = S f = (−1)ⁿ ω f`, so `ω f = (−1)ⁿ f[−X]`,
+  `h_n[−X] = (−1)ⁿ e_n` and `p_n[−X] = −p_n`.
+- **Scaling.** For t in M, `f[t X] = tⁿ f`.
+- **The alphabet `X(1 − t)`.** For t in M, `f ↦ f[X(1 − t)]` is the algebra homomorphism with
+  `p_k ↦ (1 − tᵏ) p_k`, and `h_n[X(1 − t)] = Σ_(i+j=n) (−t)^j h_i e_j`.
+- **Finite geometric alphabets.** For q in M and `k ≥ 0`, `f[1 + q + ⋯ + q^(k−1)]` is the
+  principal specialization `ps_(k,q)(f)` of §3.2, and `f[k]` is the value of f at k variables
+  equal to 1.
+- **The alphabets `1/(1 − q)` and `X/(1 − q)`.** For M free on q, the coefficient of each power
+  of q in `f[1 + q + ⋯ + q^(k−1)]` is constant for large k, and the limit in `ℤ⟦q⟧` is the stable
+  principal specialization `ps_q(f)` of §3.3; it is written `f[1/(1 − q)]`. Likewise
+  `f[X(1 + q + ⋯ + q^(k−1))]` converges coefficientwise in Λ over `ℤ⟦q⟧`; the limit is written
+  `f[X/(1 − q)]`, it is the algebra homomorphism sending `p_k` to `p_k (1 − qᵏ)⁻¹`, and it is
+  inverse to `f ↦ f[X(1 − q)]` extended to coefficients in `ℤ⟦q⟧`.
+
+(Macdonald I.8, (8.1)–(8.7); Stanley, Appendix A2; Loehr and Remmel.)
+
+*Needs:* §§2.1, 3.1–3.3, 4.1–4.2; Tau Ceti `TauCeti.SymmetricFunction.splitSpecialization`,
+`splitSpecialization_comul`.
 
 **Checks.**
 
 - `h_2[h_2] = s_((4)) + s_((2,2))`, `e_2[h_2] = s_((3,1))`, `h_2[e_2] = s_((2,2)) + s_((1,1,1,1))`
   and `e_2[e_2] = s_((2,1,1))`. The first two satisfy
   `h_2[h_2] − e_2[h_2] = p_2[h_2] = m_((4)) + m_((2,2))` and `h_2[h_2] + e_2[h_2] = h_2²`.
-- `h_2[2 p_1] = 2 h_2 + h_1²`, not `4 h_2`; and `p_2[2 p_1] = 2 p_2`, not `4 p_2`.
-- `p_2[−p_1] = −p_2`, while the substitution `x_i ↦ −x_i` fixes `p_2`.
+- `h_2[2 X] = 2 h_2 + h_1²`, not `4 h_2`; `p_2[2 X] = 2 p_2`, not `4 p_2`; and for q in M,
+  `p_2[q X] = q² p_2` and `h_2[q X] = q² h_2`.
+- `p_2[−X] = −p_2`, while the substitution `x_i ↦ −x_i` fixes `p_2`.
+- `h_2[X(1 − t)] = h_2 − t h_1 e_1 + t² e_2`; setting `t = 1` in the result gives
+  `h_2 − h_1² + e_2 = 0`, the value `ε(h_2)` at the empty alphabet.
+- `h_2[1 + q] = 1 + q + q² = ps_(2,q)(h_2)`, and `h_1[1/(1 − q)] = 1 + q + q² + ⋯`.
 - Plethysm is not commutative: `h_2[e_2] ≠ e_2[h_2]`.
 
-### 4.4 The plethystic exponential
+### 4.4 The λ-ring structure and the universal property
 
-For a special λ-ring A prove that the λ-ring structure of Λ over A extends uniquely to a
-special λ-ring structure on the completion `Λ̂` of §1.4 in which, for every k and d, the
-degree-d component of `λᵏ(f)` depends only on the components of f of degree at most d. With it
-the plethysm `h[f]` of §4.3 is defined for h in Λ over A and f in `Λ̂`. Let `Λ̂⁺` be the ideal of the families with degree-0 component
-zero, and prove that for f in `Λ̂⁺` the degree-k component of `h_n[f]` vanishes for `k < n`. Define
-`Exp[f] = Σ_n h_n[f]` for f in `Λ̂⁺`. Prove `Exp[f + g] = Exp[f] Exp[g]`, `Exp[p_1] = Σ h_n`,
-`Exp[−p_1] = Σ (−1)ⁿ e_n`, that Exp is a bijection from `Λ̂⁺` onto the elements of `Λ̂` with
-degree-0 component 1, and, when A is a ℚ-algebra, `Exp[f] = exp(Σ_(k ≥ 1) ψ_k(f)/k)`. Define Log
-as its inverse. (Macdonald I.2, (2.10), and I.8.)
+Prove that Λ over K, with `λⁿ(g) = e_n[g]`, is a special λ-ring in the sense of
+SchemeKTheoryOperations §6.2.2, that its Adams operations are `g ↦ p_n[g]`, that every `x_i` and
+every m in M is a line element in each finite alphabet, and that the inclusion of K is a
+morphism of λ-rings for `TauCeti.PreLambdaStructure.lineMonomial M`. Prove that for a
+commutative monoid N the evaluation `f ↦ f[P]` of §4.2 is the image of P under the λ-operation
+of `lineMonomial N` named by f: `e_n[P] = λⁿ(P)` and `p_n[P] = ψⁿ(P)`.
+
+Prove the universal property: for a special λ-ring A and a in A there is exactly one morphism of
+λ-rings `ev_a` from Λ over ℤ to A with `ev_a(e_1) = a`, and `ev_a(e_n) = λⁿ(a)`,
+`ev_a(p_n) = ψⁿ(a)`, `ev_a(h_n) = (−1)ⁿ λⁿ(−a)`. Prove that for g in Λ over K, `ev_g(f) = f[g]`.
+(Macdonald I.2, Remarks, and I.8; Knutson,
+*λ-rings and the representation theory of the symmetric group*, Chapter I; Hazewinkel,
+*Witt vectors, Part 1*.)
+
+*Needs:* §§4.1–4.3; SchemeKTheoryOperations §§6.2.1–6.2.2; Tau Ceti
+`TauCeti.PreLambdaStructure`, `TauCeti.PreLambdaStructure.lineMonomial`,
+`TauCeti.PreLambdaStructure.adams`, `TauCeti.SymmetricFunction.esymmAlgEquiv`.
+
+**Checks.**
+
+- `A = ℤ` with the binomial structure and `a = d ≥ 0`: `ev_d(e_n) = C(d, n)`, the value of
+  `e_n` at d variables equal to 1, and `ev_d(p_n) = d`; this is `f[d]` of §4.3.
+- `a = −1` in ℤ: `ev(e_n) = (−1)ⁿ`, `ev(h_1) = −1`, `ev(h_n) = 0` for `n ≥ 2`, and
+  `ev(p_n) = −1`, as in the third Check of §4.2.
+- A line element u of A: `ev_u(e_n) = 0` for `n ≥ 2` and `ev_u(p_n) = uⁿ`.
+- `λ²(h_1) = e_2` and `λ²(h_2) = e_2[h_2] = s_((3,1))`.
+
+### 4.5 The series Ω and the plethystic exponential
+
+Work in the completion `Λ̂` of §1.4 over K. Prove that the plethysm `f[g]` of §4.3 extends
+uniquely to g in `Λ̂` so that, for every d, the degree-d component of `f[g]` depends only on the
+components of g of degree at most d. Let `Λ̂⁺` be the ideal of the families with degree-0
+component zero, and prove that for g in `Λ̂⁺` the degree-k component of `h_n[g]` vanishes for
+`k < n`. With `Ω = Σ_n h_n` as in §1.4, define `Ω[g] = Σ_n h_n[g]` for g in `Λ̂⁺`; it is the
+plethystic exponential.
+
+Prove `Ω[X] = Ω`, `Ω[f + g] = Ω[f] Ω[g]`, `Ω[−X] = Σ_n (−1)ⁿ e_n = Ω⁻¹`, and that `Ω[·]` is a
+bijection from `Λ̂⁺` onto the elements of `Λ̂` with degree-0 component 1; define the plethystic
+logarithm as its inverse. Prove, for t in M, `Ω[t X] = Σ_n h_n tⁿ`,
+`(ω Ω)[t X] = Σ_n e_n tⁿ` and `Ω[X(1 − t)] = Σ_n Σ_(i+j=n) (−t)^j h_i e_j`, so that the series
+`H(t)` and `E(t)` of §1.4 are `Ω[tX]` and `(ωΩ)[tX]`. Prove that after extending scalars to a
+ℚ-algebra, `Ω[g] = exp(Σ_(k ≥ 1) p_k[g]/k)`.
+
+Prove Littlewood's identities in `Λ̂` over ℤ: `Σ_λ s_λ = Ω[h_1 + e_2]`, the sum over all
+partitions; `Σ_λ s_λ = Ω[h_2]`, the sum over the partitions with all parts even; and
+`Σ_λ s_λ = Ω[e_2]`, the sum over the partitions whose conjugate has all parts even. In d
+variables the three right sides are `∏_i (1 − x_i)⁻¹ ∏_(i<j) (1 − x_i x_j)⁻¹`,
+`∏_(i ≤ j) (1 − x_i x_j)⁻¹` and `∏_(i<j) (1 − x_i x_j)⁻¹`. (Macdonald I.2, (2.10), I.5,
+Examples 4 and 5, and I.8, Example 6.)
 
 *Needs:* §§1.4, 4.2–4.3.
 
 **Checks.**
 
-- The degree-2 component of `Exp[p_1 + p_1]` is `2 h_2 + h_1²`, as in §4.3.
-- `Exp[p_2]` has components `h_n[p_2] = ψ_2(h_n)` in degree `2n` and 0 in odd degrees.
+- The degree-2 component of `Ω[X + X]` is `2 h_2 + h_1²`, as in §4.3.
+- `Ω[p_2]` has components `h_n[p_2] = ψ_2(h_n)` in degree `2n` and 0 in odd degrees.
+- Degree 2 of the Littlewood identities: `h_2 + e_2 = s_((2)) + s_((1,1))`, `h_2 = s_((2))` and
+  `e_2 = s_((1,1))`. Degree 4 of the second: `h_2[h_2] = s_((4)) + s_((2,2))`.
+- `Ω[X(1 − t)]` at `t = 1` is 1, and its degree-1 component is `(1 − t) h_1`.
 
-### 4.5 The internal coproduct, the internal product and Kronecker coefficients
+### 4.6 The internal coproduct, the internal product and Kronecker coefficients
 
 Define the internal coproduct `δ : Λ →ₐ[R] Λ ⊗[R] Λ` as the algebra homomorphism with
 `δ(h_n) = C_n`, the Cauchy element of §1.5, using `hsymmAlgEquiv`. Prove `δ(e_n) = C′_n` and
 `δ(p_n) = p_n ⊗ p_n`; that δ is coassociative and cocommutative with counit the specialization
 `h_n ↦ 1`, the evaluation at the single variable 1; and that under `splitSpecialization R d e`
-the image of `δ(f)` is the value of f at the family of products `x_i y_j`. Prove the
+the image of `δ(f)` is the value of f at the family of products `x_i y_j`, which is `f[P]` of
+§4.2 for `P = Σ_(i,j) x_i y_j` and is written `f[XY]`. In this notation the Cauchy identity of
+§1.5 reads `h_n[XY] = Σ_(λ ⊢ n) s_λ[X] s_λ[Y]` for every n, that is,
+`Ω[XY] = Σ_λ s_λ[X] s_λ[Y]`, and `p_n[XY] = p_n[X] p_n[Y]`. Prove the
 distributivity `(Δ ⊗ id) ∘ δ = (id ⊗ id ⊗ m) ∘ (id ⊗ τ ⊗ id) ∘ (δ ⊗ δ) ∘ Δ`, with m the
 multiplication and τ the swap of the middle factors.
 
@@ -695,7 +781,7 @@ internal product: for class functions φ, φ′ on `Equiv.Perm (Fin n)` over ℂ
 
 *Needs:* §§1.5, 2.1; Tau Ceti `TauCeti.SymmetricFunction.hsymmAlgEquiv`,
 `splitSpecialization`, `TauCeti.stableFrobeniusCharacteristic`,
-`TauCeti.stableFrobeniusCharacteristic_spechtCharacter`; SchurWeyl §§7.5–7.6, and §4.4, whose
+`TauCeti.stableFrobeniusCharacteristic_spechtCharacter`; SchurWeyl §§7.5–7.6, and SchurWeyl §4.4, whose
 Kronecker transpose comparisons of Specht modules give the two transpose identities for
 `g(λ, μ, ν)` on taking characters.
 
@@ -709,7 +795,7 @@ Kronecker transpose comparisons of Specht modules give the two transpose identit
 - Over 𝔽₂ the formula for `p_λ ∗ p_μ` gives `p_((2)) ∗ p_((2)) = 0`, consistent
   with `p_((2)) = p_((1,1))` there and `p_((1,1)) ∗ p_((1,1)) = 2 p_((1,1)) = 0`.
 
-### 4.6 Permutation characters and the cycle index
+### 4.7 Permutation characters and the cycle index
 
 Let `Equiv.Perm (Fin n)` act on a finite set Ω. Prove that the Frobenius characteristic of the
 permutation character `σ ↦ #{x ∈ Ω : σ x = x}` is `Σ_(μ ⊢ n) o_μ m_μ`, where `o_μ` is the number of
@@ -749,7 +835,7 @@ Appendix A to Chapter I; Stanley 7.24.)
 
 ### Dependencies
 
-Layers 1–2 and §3.1; SchemeKTheoryOperations §§6.2.1–6.2.2; SchurWeyl §§4.4 and 7.5–7.6.
+Layers 1–3; SchemeKTheoryOperations §§6.2.1–6.2.2, for §4.4 only; SchurWeyl §§4.4 and 7.5–7.6.
 
 ## Layer 5: quasisymmetric and noncommutative symmetric functions
 
@@ -940,8 +1026,8 @@ Layers 1–3; Mathlib's compositions and Hopf algebra classes.
 - **Degree 2 in every basis.** `s_((2)) = h_2 = m_((2)) + m_((1,1)) = (p_1² + p_2)/2 = F_((2))`
   and `s_((1,1)) = e_2 = m_((1,1)) = (p_1² − p_2)/2 = F_((1,1))`.
 - **One plethysm four ways.** `h_2[h_2]` is `s_((4)) + s_((2,2))` (§4.3), the cycle index of the
-  dihedral group of order 8 acting on four points (§4.6), the generating function of multisets
-  of two unordered pairs (§4.6), and has value 3 under `sf` (§3.4).
+  dihedral group of order 8 acting on four points (§4.7), the generating function of multisets
+  of two unordered pairs (§4.7), and has value 3 under `sf` (§3.4).
 - **The shape (2,1).** Hook lengths 3, 1, 1; two standard tableaux; `q + q²` at the principal
   specialization in two variables (§3.2); `F_((2,1)) + F_((1,2))` (§5.3); ribbon function of both
   `(2,1)` and `(1,2)` (§2.3).
@@ -957,8 +1043,9 @@ identities, Frobenius coordinates and Giambelli's
 formula, ribbon Schur functions and the skew Cauchy identity (Layer 2); specializations and
 their convolution, the principal specializations with the hook-content formula in q, the
 exponential specialization and MacMahon's box formula in q (Layer 3); the Adams operations and
-their adjoints, the special λ-ring structure on Λ and its universal property, plethysm, the
-plethystic exponential on the completion, the internal coproduct and product, Kronecker
+their adjoints, plethystic evaluation at an alphabet, plethysm with its standard substitutions, the special
+λ-ring structure on Λ and its universal property, the series Ω and the plethystic exponential
+on the completion with Littlewood's identities, the internal coproduct and product, Kronecker
 coefficients, the cycle index and Pólya's theorem (Layer 4); quasisymmetric functions with their
 two bases and Hopf structure, P-partitions, Gessel's expansion and the major-index formula,
 noncommutative symmetric functions, their duality with QSym and the universal property of QSym
@@ -976,7 +1063,7 @@ puzzles belong to TensorProductCombinatorics. The Hall–Littlewood polynomials 
 variables belong to SmoothRepresentationsOfLocalGroups §SR.4.3. Lozenge tilings belong to
 DimerModelsAndLozengeTilings; §3.5 treats plane partitions only through tableaux. The plethystic
 calculus on power series in a deformation variable belongs to HabiroNahmSeries §5.1 and
-HabiroCyclotomicCompletions §1.1; §4.4 is the plethystic exponential on the completion of Λ.
+HabiroCyclotomicCompletions §1.1; §4.5 is the plethystic exponential on the completion of Λ.
 
 Outside this roadmap: Hall–Littlewood, Jack and Macdonald symmetric functions; LLT polynomials;
 Schur P- and Q-functions and shifted tableaux; Schubert and Grothendieck polynomials; the
@@ -1092,6 +1179,8 @@ an element of a commutative semiring, with the two Pascal recurrences and the pr
   Functions*, Springer, 2013. Chapter 3.
 - A. V. Zelevinsky, *Representations of Finite Classical Groups: A Hopf Algebra Approach*,
   Lecture Notes in Mathematics 869, Springer, 1981.
+- N. A. Loehr, J. B. Remmel, *A computational and combinatorial exposé of plethystic calculus*,
+  J. Algebraic Combin. 33 (2011), 163–198.
 - D. Knutson, *λ-Rings and the Representation Theory of the Symmetric Group*, Lecture Notes in
   Mathematics 308, Springer, 1973.
 - M. Hazewinkel, *Witt vectors. Part 1*, Handbook of Algebra, vol. 6, Elsevier, 2009, 319–472.
