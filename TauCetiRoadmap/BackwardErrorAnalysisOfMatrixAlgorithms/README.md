@@ -27,12 +27,13 @@ Higham and Mary and the *Handbook of Floating-Point Arithmetic* (see
 source result cite a theorem, equation or section with its printed page; corollaries and
 adaptations carry a proof route.
 
-The floating-point model comes from the numerical-analysis roadmap FloatingPointArithmetic: the
-format-free standard model, the factors γₙ and summation trees. The exact algorithms come from
+The floating-point model comes from the numerical-analysis roadmap
+[FloatingPointArithmetic](../FloatingPointArithmetic/README.md): the format-free standard model, the
+factors γₙ and summation trees. The exact algorithms come from
 MatrixFactorizationsAndSparseElimination (LU, pivoting, growth factors, reflectors, least squares)
-and DenseEigenvalueAlgorithms (Hessenberg reduction and the shifted QR iteration), and the
-relative condition number of a map with Rice's formula from MatrixFunctionsAndMatrixEquations; in
-return this roadmap states what happens to those algorithms under rounding.
+and DenseEigenvalueAlgorithms (Hessenberg reduction and the shifted QR iteration), and the relative
+condition number of a map with Rice's formula from MatrixFunctionsAndMatrixEquations; in return this
+roadmap states what happens to those algorithms under rounding.
 [ConditioningAndPerturbation](../ConditioningAndPerturbation/README.md)
 supplies the normwise perturbation bound for linear systems and the Oettli–Prager theorem,
 which this roadmap uses to measure and to refute backward errors;
@@ -68,14 +69,15 @@ These are fixed for every target. A statement that departs from them is a differ
 
 - **Namespace.** The implementation is in the namespace `TauCeti`. `Suggested.lean` states the
   prototypes in the namespace `TauCetiRoadmap.BackwardErrorAnalysisOfMatrixAlgorithms`.
-- **Arithmetic model.** The standard model is the one of FloatingPointArithmetic §3.2 and Layer
-  5: an arbitrary `rnd`, and `HasRelativeError` u (exact) (computed) at each operation an
-  algorithm performs. An algorithm is a predicate on its computed quantities that records the
-  operations and their model hypotheses (`IsComputedDot`, `IsComputedResidual`, `IsRoundedLU`,
-  …), never a function: the statements hold for every rounding function and every evaluation
-  order that satisfy the predicate. `roundingGamma` u k = ku/(1 − ku) is used only under
-  ku < 1, the hypothesis being stated for each index that occurs. Rounding-error statements are
-  about real matrices, as in the sources; complex arithmetic is in Beyond.
+- **Arithmetic model.** The standard model is the one of
+  [FloatingPointArithmetic](../FloatingPointArithmetic/README.md) §3.2 and Layer 5: an arbitrary
+  `rnd`, and `HasRelativeError` u (exact) (computed) at each operation an algorithm performs. An
+  algorithm is a predicate on its computed quantities that records the operations and their model
+  hypotheses (`IsComputedDot`, `IsComputedResidual`, `IsRoundedLU`, …), never a function: the
+  statements hold for every rounding function and every evaluation order that satisfy the predicate.
+  `roundingGamma` u k = ku/(1 − ku) is used only under ku < 1, the hypothesis being stated for each
+  index that occurs. Rounding-error statements are about real matrices, as in the sources; complex
+  arithmetic is in Beyond.
 - **Evaluation orders.** An inner sum is evaluated on a `SumTree` whose `leaves` are a
   permutation of all terms; the residual c − Σ aᵢbᵢ is the tree evaluation of the terms
   `residualTerms`, c and the negated rounded products, so that the right-hand side may be added
@@ -278,8 +280,8 @@ Sources: [H, Lemma 8.4, p. 154].
   one on a₀b₀, all within γ₂.
 - k = 0: the only tree is the leaf c, y = c, and γ₀ = 0 (`roundingGamma_zero`).
 
-*Needs:* FloatingPointArithmetic Layer 3 (`HasRelativeError`), Layer 5 (`roundingGamma`) and §6.1
-(`SumTree`).
+*Needs:* [FloatingPointArithmetic](../FloatingPointArithmetic/README.md) Layer 3
+(`HasRelativeError`), Layer 5 (`roundingGamma`) and §6.1 (`SumTree`).
 
 ### 2.2 Inner products and matrix products
 
@@ -294,14 +296,14 @@ Sources: [H, (3.4)–(3.5), p. 69; (3.10)–(3.11), p. 76; (3.12) and the follow
   |Δy| ≤ γₙ|y| [H, (3.4), p. 69], for every order of the additions [H, p. 69].
 - **Forward error of an inner product** (`IsComputedDot.abs_sub_le`).
   |s − xᵀy| ≤ γₙ |x|ᵀ|y| [H, (3.5), p. 69].
-- **The bound nu with rounding to nearest** (`abs_eval_sub_dotProduct_le_nearest`). For a
-  format of FloatingPointArithmetic §1.1, a round-to-nearest function, entries in the format,
-  every product zero or in the normal range and no addition above Ω, any summation tree gives
-  |ŝ − xᵀy| ≤ nu Σ|xᵢyᵢ| with u the unit roundoff, without a restriction on n [M, §5.1, p. 172],
-  where it is due to Jeannerod and Rump. The source excludes overflow and underflow; here
-  underflow is excluded only in the products. With gradual underflow an addition whose result is
-  below the normal range is exact, and the summation bounds hold with underflow [M, p. 172]. It
-  extends Rump's bound of FloatingPointArithmetic §6.1 from sums to inner products.
+- **The bound nu with rounding to nearest** (`abs_eval_sub_dotProduct_le_nearest`). For a format of
+  [FloatingPointArithmetic](../FloatingPointArithmetic/README.md) §1.1, a round-to-nearest function,
+  entries in the format, every product zero or in the normal range and no addition above Ω, any
+  summation tree gives |ŝ − xᵀy| ≤ nu Σ|xᵢyᵢ| with u the unit roundoff, without a restriction on n
+  [M, §5.1, p. 172], where it is due to Jeannerod and Rump. The source excludes overflow and
+  underflow; here underflow is excluded only in the products. With gradual underflow an addition
+  whose result is below the normal range is exact, and the summation bounds hold with underflow
+  [M, p. 172]. It extends Rump's bound of FloatingPointArithmetic §6.1 from sums to inner products.
 - **Matrix–vector products** (`IsComputedMulVec.exists_eq`). ŷ = (A + ΔA)x with
   |ΔA| ≤ γₙ|A|, and |ŷ − Ax| ≤ γₙ|A||x| [H, (3.10)–(3.11), p. 76].
 - **Matrix products, entrywise** (`IsComputedMul.abs_sub_le`). Each computed column is
@@ -478,8 +480,12 @@ Cholesky factorization of the identity fails.
 - Counterexample to 2γ_(n+1): n = 6, R = I + e₀e₅ᵀ − 0.97e₅e₅ᵀ, A = RᵀR, b = 1.7 · Ae₅,
   u = 10⁻⁹, with adversarial rounding errors of one rounding function as in §3.1, gives the
   componentwise backward error 14.99u relative to |R̂ᵀ||R̂|, above 2γ₇ = 14.0000u and below
-  3γ₇ + γ₇² = 21.0000u; n = 7, with e₆ in place of e₅, gives 17.99u against 16.0000u. With
-  b = Ae₅ at n = 6 a single rounding function gives at most 7.00u.
+  3γ₇ + γ₇² = 21.0000u; n = 7, with e₆ in place of e₅, gives 17.99u against 16.0000u. Unlike
+  LU, the factor 1.7 is not needed: with b = Ae₅ at n = 6 the quotients r̂₀₅ = ∘(a₀₅/r̂₀₀) and
+  ŷ₀ = ∘(b₀/r̂₀₀) are divisions, rounded independently, so they may differ, the five roundings
+  leading to r̂₅₅ and to ŷ₅ are independent, and the backward error is again 14.99u. Only if
+  divisions are also a function of their arguments does b = Ae₅ stay at 5.00u; with b = 1.7 · Ae₅
+  the 14.99u holds under either model.
 
 *Needs:* §§2.1, 2.3, 3.1 (composition); Mathlib `Matrix.IsSymm`, `Matrix.PosDef`, the scoped
 norm `Matrix.Norms.L2Operator`.
@@ -578,8 +584,8 @@ Sources: [H, §11.1, (11.1)–(11.4), pp. 232–233]; [D, Theorem 2.7, p. 60; Th
   g = 2(1 + u)²γ̄_(n+1)(I + |F|)|A⁻¹||A||x*| + u|x*| [H, (11.2)–(11.4), pp. 232–233]. The solver
   enters only through ΔA [H, (11.1), p. 232].
 
-*Needs:* FloatingPointArithmetic Layer 5 (`roundingGamma` for γ̄); the scoped norm
-`Matrix.Norms.Operator`. The Checks of this step are those of §5.2.
+*Needs:* [FloatingPointArithmetic](../FloatingPointArithmetic/README.md) Layer 5 (`roundingGamma`
+for γ̄); the scoped norm `Matrix.Norms.Operator`. The Checks of this step are those of §5.2.
 
 ### 5.2 Limiting accuracy
 
@@ -705,7 +711,8 @@ Owned here:
 
 Not owned (consumed or out of scope):
 - The format, rounding functions, the standard model, γₙ and summation trees, with the backward
-  and Rump bounds for sums, belong to FloatingPointArithmetic (§§1.1, 2.1, 3.2, Layer 5, §6.1).
+  and Rump bounds for sums, belong to
+  [FloatingPointArithmetic](../FloatingPointArithmetic/README.md) (§§1.1, 2.1, 3.2, Layer 5, §6.1).
 - Exact LU factorization, pivoting, growth factors in exact arithmetic, reflectors, QR and least
   squares belong to MatrixFactorizationsAndSparseElimination (§§2.1–2.2, 3.1, 4.1, 5.1–5.2, 6.1).
 - Exact Hessenberg reduction, the shifted QR iteration and its convergence belong to
@@ -760,7 +767,7 @@ perturbation theory needed to read it, is here; exact algorithms and the scalar 
 - §2.2, the Oettli–Prager theorem, which identifies the componentwise backward error with
   max |b − Ax̂|ᵢ/(E|x̂| + f)ᵢ; it measures the counterexamples of §§3.1–3.2.
 
-### From FloatingPointArithmetic
+### From [FloatingPointArithmetic](../FloatingPointArithmetic/README.md)
 
 - §1.1 `FloatingPointFormat`, `value`, `Valid`, `numbers`, `minNormal`, `maxFinite`,
   `normalRange`; §2.1 `RoundingMode`, `IsRoundToNearest`, `unitRoundoff`; Layer 3
@@ -799,7 +806,7 @@ under this roadmap.
   [H, Theorem 19.3, p. 395], the seminormal equations, and refinement for least squares.
 - **Block, parallel and mixed precision kernels:** block fused multiply-adds and block
   summation [HM, Theorems 4.1–4.2, pp. 361–363], probabilistic error bounds, GMRES-based
-  refinement [HM, §7, p. 371].
+  refinement [HM, §7.2, Algorithm 7.2 and Theorem 7.2, pp. 373–375].
 - **Sharper componentwise results:** one step of fixed precision refinement gives componentwise
   backward stability [D, Theorem 2.8, p. 62; H, §11.2, p. 235], Skeel's optimal scaling of Gaussian
   elimination, and the equality cases of §1.1 for general absolute norms.
@@ -838,7 +845,8 @@ modules are a cited source, not the specification.
 - [H] N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, SIAM, 1996 (first
   edition).
 - [HM] N. J. Higham and T. Mary, Mixed precision algorithms in numerical linear algebra,
-  *Acta Numerica* 31 (2022), 347–414.
+  *Acta Numerica* 31 (2022), 347–414. Theorem, algorithm and equation numbers are those of the
+  journal version, which numbers theorems and algorithms in separate sequences.
 - [M] J.-M. Muller, N. Brunie, F. de Dinechin, C.-P. Jeannerod, M. Joldes, V. Lefèvre,
   G. Melquiond, N. Revol and S. Torres, *Handbook of Floating-Point Arithmetic*, 2nd ed.,
   Birkhäuser, 2018.
