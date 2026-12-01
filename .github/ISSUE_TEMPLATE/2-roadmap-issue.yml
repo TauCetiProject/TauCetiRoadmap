@@ -92,6 +92,7 @@ body:
         - AutomorphicSpectralTheoryPartII
         - AutomorphismsOfFreeGroups
         - AutomorphyLiftingBeyondTaylorWiles
+        - AxKochenErshov
         - BallQuotientsAndComplexHyperbolicLattices
         - BanachAlgebras
         - BanachSpaceTheory
@@ -589,6 +590,7 @@ body:
         - PseudodifferentialOperators
         - PseudoholomorphicCurveAnalysis
         - PurityOfBranchLocus
+        - QDifferenceIsomonodromy
         - QSeriesPartitionsAndMockModularForms
         - QWittVectors
         - QuadraticCharactersAndReduction
