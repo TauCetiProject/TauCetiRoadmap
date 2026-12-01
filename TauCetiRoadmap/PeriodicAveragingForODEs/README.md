@@ -9,9 +9,10 @@ interval. The constant is independent of positive ε and the initial fast phase.
 The development constructs the corrector and proves the estimate; it also treats
 bounded perturbations and removes large, additive, mean-zero periodic forcing exactly.
 
-Mathlib's interval integrals supply the mean and primitive, and its Picard–Lindelöf
-and Grönwall results supply local solutions and trajectory comparison. Tau Ceti's
-global autonomous ODE API supplies the averaged flow. The resulting theorems support
+Mathlib's interval integrals supply the mean and primitive, and its Grönwall
+results supply trajectory comparison. DiracScatteringAndNonlinearFourierTransform
+supplies nonlinear Carathéodory existence and uniqueness; Tau Ceti's global
+autonomous ODE API supplies the averaged flow. The resulting theorems support
 periodically forced mechanics, rapid orientation dynamics and multiscale models.
 AsymptoticExpansions shares the order-symbol vocabulary; no asymptotic-series
 machinery is required for this first-order nonlinear averaging theorem.
@@ -86,16 +87,16 @@ derivative formula, not a second generic flow or compatibility construction.
 
 **PA2.2 — Time-dependent solutions.** For a jointly continuous time-dependent
 field bounded by M and globally L-Lipschitz in its state uniformly in time,
-construct unique solutions on all real time through every initial value.
-This solution-and-displacement theorem also holds on a real Banach space;
-finite dimensionality is not required for this target.
-Prove the integral equation, derivative, uniqueness and displacement bound
+specialize DiracScatteringAndNonlinearFourierTransform §1.7 with `I=ℝ`,
+constant modulus L and majorant M to obtain the unique continuous solution of
+the integral equation through every initial value. This holds on a real Banach
+space; finite dimensionality is not required. Joint continuity makes
+`s↦f(s,x(s))` continuous, so the fundamental theorem of calculus gives the
+pointwise derivative. Derive the bounded-field displacement estimate
 `‖x(t)-x(s)‖ ≤ M |t-s|`. Supply this result for f(α+t/ε,x), ε>0, and for
-bounded continuous Lipschitz perturbations. Build this from the nonautonomous
-Picard–Lindelöf theorem: the uniform bounds give a uniform local time step;
-uniqueness glues the steps to all time. Prove the gluing and endpoint extension
-lemmas here. Do not assume autonomous global existence also covers a merely
-continuous time coordinate after augmentation.
+bounded continuous Lipschitz perturbations. PA2.2 owns this specialization,
+the displacement estimate and the derivative-predicate packaging, not the
+general existence, uniqueness, step-gluing or endpoint-extension construction.
 The existing `TauCeti.timeDependentFlow` covers globally Lipschitz suspended
 fields `(t,x)↦(1,f(t,x))`; the theorem here needs only continuity in time.
 State the resulting trajectory theorem using Mathlib's `IsIntegralCurve`
@@ -107,7 +108,10 @@ derivatives where needed. No new private solution predicate is introduced.
 
 Source: Sanders–Verhulst–Murdock §2.8, Theorem 2.8.1 (pp.31–32) for
 first-order averaging and Lemma 2.8.4, equations (2.8.10)–(2.8.11)
-(pp.34–35), for the zero-mean periodic primitive. Their weak-field time
+(pp.34–35), for the periodic primitive of the zero-mean oscillatory field.
+For PA3's zero-at-origin corrector choose κ¹=0, the choice used for the lemma's
+2LT Lipschitz bound. The centered primitive in PA1 is the different gauge
+discussed after the lemma on p.35. Their weak-field time
 variable is rescaled as in PA4.2. PA3 uses a corrected approximate trajectory
 without inverting the near-identity map; the explicit constants below are
 derived from the stated global M,L bounds, not quoted from the textbook.
@@ -207,7 +211,7 @@ constant drift exactly. No division by another physical parameter is needed.
 ## Scope and ownership
 
 This roadmap owns the periodic-mean convenience API, centered primitives,
-nonautonomous bounded globally Lipschitz solution bridge, first-order corrector
+bounded-field specialization of the supplied nonautonomous solution theorem, first-order corrector
 and quantitative averaging and perturbation theorems stated above. Existing
 integral, ODE and asymptotic notions retain their library definitions.
 It supplies general averaging to orientation and swimmer models, but does not
@@ -222,6 +226,29 @@ The illustrative Lean names are `PeriodicAveraging.primitive` for the
 zero-at-origin primitive Q, `centeredPrimitive` for its centered version,
 `corrector` for Uα, and `averagedField` for f̄. `averagedTrajectory` is the
 existing flow applied to that field; `transformedField` names F̃ in PA4.3.
+The main theorem interfaces are `primitive_periodic` and
+`centeredPrimitive_antiperiodic` for PA1.2–PA1.3, `averagedField_lipschitz`
+and `exists_global_timeDependent` for PA2.1–PA2.2, `averaging_bound` for PA3.3,
+and `reconstruction_bound` for PA4.3. The derivative and substitution sanity
+checks are `hasDerivAt_centeredPrimitive` and `remove_fast_forcing`.
+
+### From DiracScatteringAndNonlinearFourierTransform
+
+[§1.7](../DiracScatteringAndNonlinearFourierTransform/README.md#17-the-nonlinear-carathéodory-theorem)
+owns nonlinear Carathéodory existence and uniqueness on an arbitrary interval I
+in a Banach space, with a measurable time dependence, a globally Lipschitz state
+dependence with locally integrable modulus L(t), and a locally integrable bound
+m(t) at the initial state. Apply it on ℝ with constants L and M; continuity
+supplies time measurability and the uniform field bound supplies the required
+majorant. PA2.2 derives the everywhere derivative and sharp bounded-field
+displacement estimate from its continuous integral-equation solution. This is
+an explicitly cited roadmap supplier, not a claim that the general theorem is
+already implemented at the pin.
+
+[FlowMatching §1.1](../FlowMatching/README.md#11-flows) owns the corresponding
+continuous-time, uniformly state-Lipschitz finite-interval flow construction.
+Restrictions of PA2.2's solution agree with those flows by uniqueness; no
+second finite-interval gluing construction is assigned here.
 
 ### From Mathlib interval integration and calculus
 
@@ -258,8 +285,8 @@ Mathlib developments are [globally Lipschitz flows](https://github.com/leanprove
 the [integral-curve API refactor](https://github.com/leanprover-community/mathlib4/pull/40062)
 and [maximal solutions](https://github.com/leanprover-community/mathlib4/pull/26413).
 These are design references, not declarations supplied by the pin. Adopt the
-Mathlib interfaces when available; build PA2.2's continuity-in-time continuation
-bridge using the existing local theorem without waiting for a proposal.
+Mathlib interfaces when available. The nonlinear Carathéodory supplier above
+owns global continuation; PA2.2's specialization does not wait for a proposal.
 
 ### From Tau Ceti ODEs and flows
 
@@ -272,9 +299,9 @@ bridge using the existing local theorem without waiting for a proposal.
 provided by `ODE.continuous_globalSolution`. Use these implementations directly.
 `TauCeti/Dynamics/Flow/TimeDependent.lean` supplies `TauCeti.timeDependentFlow`
 and `eq_timeDependentFlow` when `timeDependentSuspension f` is globally Lipschitz.
-That demands time regularity not assumed by PA2.2, which owns the extension to
-joint continuity and a uniform state Lipschitz bound, with bounded-field
-displacement estimates.
+That demands time regularity not assumed by PA2.2. The nonlinear Carathéodory
+supplier covers the weaker setting; PA2.2 specializes it to joint continuity,
+a uniform state Lipschitz bound and bounded-field displacement estimates.
 
 ## References
 

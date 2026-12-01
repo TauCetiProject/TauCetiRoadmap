@@ -14,7 +14,7 @@ public import TauCeti.Dynamics.Flow.OfLipschitz
 **This file is not the roadmap.** `README.md` is the definitive specification.
 These definitions and admitted signatures illustrate selected interfaces; they are
 not an exhaustive checklist. The `sorry` declarations are targets, not proved results.
-The averaged trajectory uses the existing Tau Ceti global solution API.
+The averaged trajectory uses the existing Tau Ceti `flowOfLipschitz` API.
 -/
 
 public section
@@ -83,7 +83,8 @@ noncomputable def averagedTrajectory (P : ℝ) (f : ℝ → E → E) {L : ℝ≥
 noncomputable def corrector (P : ℝ) (f : ℝ → E → E) (α t : ℝ) (x : E) : E :=
   ∫ s in (0 : ℝ)..t, f (α + s) x - averagedField P f x
 
-/-- PA2.2: global existence, bounded displacement and uniqueness, with continuous time. -/
+/-- PA2.2: the bounded continuous-time specialization of
+DiracScatteringAndNonlinearFourierTransform §1.7, with displacement and uniqueness. -/
 theorem exists_global_timeDependent {f : ℝ → E → E}
     (hc : Continuous (Function.uncurry f)) {L : ℝ≥0}
     (hL : ∀ t, LipschitzWith L (f t)) {M : ℝ}
