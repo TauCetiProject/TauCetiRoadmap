@@ -21,19 +21,19 @@ version (Bayer–Macrì–Stellari, Definition A.3; Bayer, Definition 1.1).
 
 Headline theorems stated here:
 
-* every slicing has, at each `a`, a t-structure with aisle `P((a, ∞))`, coaisle `P((-∞, a + 1])`
-  and heart `P((a, a + 1])` (Layer 1; Bridgeland, the paragraph after Lemma 3.4, with the
-  proof of Proposition 5.3 for boundedness);
+* every slicing has, at each `a`, a t-structure with aisle `P((a, ∞))`, coaisle `P((-∞, a + 1])` and
+  heart `P((a, a + 1])` (Layer 1; Bridgeland, the paragraph after Lemma 3.4, with the proof of
+  Proposition 5.3 for boundedness);
 * the action of `ℂ` on `Stab_Λ(C)`, characterized by its formulas (Layer 5);
-* Bridgeland's deformation theorem (Layer 6; Bridgeland, Theorem 1.2; in the support-property
-  form, Bayer, Theorem 1.2): the central charge map `Stab_Λ(C) → Hom(Λ, ℂ)` is a local
-  homeomorphism; and its effective form (Bayer–Macrì–Stellari, Proposition A.5; Bayer,
-  Theorem 1.2): restricted to the component of a preimage, it is a covering of the component of
-  central charges whose kernel is `Q`-negative definite.
+* Bridgeland's deformation theorem (Layer 6; Bridgeland, Theorem 1.2; in the support-property form,
+  Bayer, Theorem 1.2): the central charge map `Stab_Λ(C) → Hom(Λ, ℂ)` is a local homeomorphism; and
+  its effective form (Bayer–Macrì–Stellari, Proposition A.5; Bayer, Theorem 1.2): restricted to the
+  component of a preimage, it is a covering of the component of central charges whose kernel is
+  `Q`-negative definite.
 
 Every headline theorem but the action of `ℂ` assumes `[IsTriangulated C]`, as the README's
-Convention 1 requires from §0.3 on; the structures themselves, and the action of `ℂ`, need only a
-pretriangulated category.
+Convention 1 requires of every statement that uses truncation by phase; the structures themselves,
+and the action of `ℂ`, need only a pretriangulated category.
 
 Headline theorems of the README that are not stated here, each for the reason given:
 
