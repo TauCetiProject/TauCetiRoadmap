@@ -523,8 +523,8 @@ central; the polynomial-identity theory of rings; Jordan and Lie structure of ri
 
 - `littleWedderburn` (`Mathlib/RingTheory/LittleWedderburn.lean`): an instance `Field D` for a
   finite division ring `D`.
-- `Finite.isDomain_to_isField` (`Mathlib/RingTheory/LittleWedderburn.lean`): a finite ring with
-  identity and no zero divisors is a field.
+- `Finite.isDomain_to_isField` (`Mathlib/RingTheory/LittleWedderburn.lean`): a finite domain (a
+  nontrivial ring with identity and no zero divisors) is a field.
 - `JacobsonNoether.exists_separable_and_not_isCentral` (`Mathlib/FieldTheory/JacobsonNoether.lean`):
   for a division ring `D` with `Algebra.IsAlgebraic (Subring.center D) D` and
   `Subring.center D ≠ ⊤`, some `x ∉ Subring.center D` is separable over the center.
