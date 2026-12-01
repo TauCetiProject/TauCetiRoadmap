@@ -383,9 +383,10 @@ FiniteGroupInvariants §0.3.
 
 ### 2.2 The socle theorem
 
-Let `G` act faithfully and quasi-primitively on `Ω`. Prove the following, which the cited sources
-state for primitive groups (Dixon–Mortimer, Theorem 4.3B and Corollary 4.3B; Cameron,
-*Permutation Groups*, Theorem 4.4):
+Let `G` act faithfully and quasi-primitively on `Ω`. Prove the following. The cited sources state
+the primitive case (Dixon–Mortimer, Theorem 4.3B and Corollary 4.3B; Cameron, *Permutation Groups*,
+Theorem 4.4); the quasi-primitive form is proved by the same argument, which uses primitivity
+only to make nontrivial normal subgroups transitive.
 
 - `IsMinimalNormal.regular_of_commutative`: if `K` is a commutative minimal normal subgroup,
   then `K` is regular, `Subgroup.centralizer (K : Set G) = K`, and `K` is the only minimal normal
@@ -396,7 +397,8 @@ state for primitive groups (Dixon–Mortimer, Theorem 4.3B and Corollary 4.3B; C
   commutative (`IsMinimalNormal.not_isMulCommutative_of_ne`), and every minimal normal subgroup is
   `K` or `L` (`IsMinimalNormal.eq_or_eq_of_ne`). The centralizer in `Equiv.Perm Ω` of the image of
   `K` is the image of `L`. For each point `a` there is an isomorphism
-  `IsMinimalNormal.mulEquivOfNe : K ≃* L`, sending `k` to the unique `l : L` with `l • a = k⁻¹ • a`;
+  `IsMinimalNormal.mulEquivOfNe : K ≃* L`, sending `k` to the unique `l : L` with
+  `l • a = k⁻¹ • a` (`IsMinimalNormal.mulEquivOfNe_apply_smul`);
   it depends on `a`. No finiteness is assumed. Route: `K` and `L` commute elementwise (§2.1), so the
   transitive group `L` lies in the semiregular centralizer of `K`, and a transitive subgroup of a
   semiregular group is the whole group; the isomorphism is §1.2 for the regular group `K`.
@@ -439,7 +441,7 @@ such `P`:
 - The action is faithful.
 - The translations: `AffineEquiv.constVAddHom K P` is injective; its range is the kernel of
   `AffineEquiv.linearHom`, hence a normal subgroup; it is regular on `P`
-  (`isPretransitive_range_constVAddHom`, `isCancelSMul_range_constVAddHom`); and conjugation acts on
+  (`regular_range_constVAddHom`: transitive and free); and conjugation acts on
   it through the linear part, `g * constVAdd K P v * g⁻¹ = constVAdd K P (linearHom g v)`.
 
 The remaining items are for `P = V`, the module as an affine space over itself, where `0` is a
