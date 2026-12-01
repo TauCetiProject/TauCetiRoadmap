@@ -467,6 +467,7 @@ body:
         - MathematicalStatisticsHigherOrderAndResampling
         - MathematicalStatisticsNonparametric
         - MathematicalStatisticsSemiparametric
+        - MatrixFactorizationsAndSparseElimination
         - MatroidOptimization
         - McKaySkewGroup
         - MeanWidthAndCauchyFormulas
