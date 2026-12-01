@@ -38,9 +38,10 @@ from [SpecialFunctionsBessel](../SpecialFunctionsBessel/README.md), and the Four
 radial function as a Bessel integral from the roadmap on Euclidean motion groups and Bessel
 functions, [SpecialFunctionsMotionGroupsBessel](../SpecialFunctionsMotionGroupsBessel/README.md)
 §5.3; the positive definiteness of Wendland's functions needs both. The roadmap
-SecondOrderRandomFields owns the semidefinite forms of Askey's and Schoenberg's theorems
-(truncated powers in the isotropic classes, completely monotone correlations valid in every
-dimension), and this roadmap derives the strict forms from them. The representer theorem of
+[SecondOrderRandomFields](../SecondOrderRandomFields/README.md) owns the semidefinite
+forms of Askey's and Schoenberg's theorems (truncated powers in the isotropic classes,
+completely monotone correlations valid in every dimension), and this roadmap derives the strict
+forms from them. The representer theorem of
 [MathematicalStatisticsNonparametric](../MathematicalStatisticsNonparametric/README.md) is
 the regularized relative of the projection property of Layer 4. The roadmap is a synthesis of
 Wendland's monograph *Scattered Data Approximation*, the Acta Numerica survey of Fornberg and
@@ -211,7 +212,8 @@ approximation theory on cone domains (5.2). Layer 6 uses 1.2 and, for its last r
 - **Askey's theorem, strict form** (`posDef_truncatedPower`; Wendland, Theorem 6.20, p. 80):
   `(1 − ‖x‖)₊^ℓ` is strictly positive definite on `ℝᵈ` for every integer `ℓ ≥ ⌊d/2⌋ + 1`. Proof:
   `ℓ ≥ ⌊d/2⌋ + 1 ≥ (d + 1)/2`, so for `d ≥ 1` the semidefinite truncated-power theorem of
-  SecondOrderRandomFields §3.4 (with `a = 1`, `ν = ℓ`) puts the profile in its class `Φ_d`. For
+  [SecondOrderRandomFields](../SecondOrderRandomFields/README.md) §3.4 (with `a = 1`, `ν = ℓ`) puts
+  the profile in its class `Φ_d`. For
   `d ≥ 2` the profile is not constant (it vanishes at `1`), and the strict positive definiteness
   of non-constant members of `Φ_d` (SecondOrderRandomFields §3.1) with 1.1 gives the claim. For
   `d = 1` the function is continuous, bounded and integrable, its transform is nonnegative (Tau
@@ -252,8 +254,9 @@ approximation theory on cone domains (5.2). Layer 6 uses 1.2 and, for its last r
   Conversely (Schoenberg's Theorem 7.13, p. 93), strict positive definiteness at a single point
   (`d = 0`) gives `ψ(0) > 0`; then `φ(t) = ψ(t²)/ψ(0)` is continuous on `[0, ∞)` with `φ(0) = 1`
   and positive semidefinite on every `ℝᵈ`, so it lies in the class `Φ_∞` of
-  SecondOrderRandomFields §3.3, whose completely monotone criterion makes `φ(√t) = ψ(t)/ψ(0)`
-  completely monotone; a constant `ψ` gives the form `0` at `(1, −1)`.
+  [SecondOrderRandomFields](../SecondOrderRandomFields/README.md) §3.3, whose completely monotone
+  criterion makes `φ(√t) = ψ(t)/ψ(0)` completely monotone; a constant `ψ` gives the form `0`
+  at `(1, −1)`.
 - **Inverse multiquadrics** (`posDef_imqKernel`; Wendland, Theorem 7.15, p. 95; Fornberg–Flyer,
   §2.2.2, p. 222): `(c² + ‖x − y‖²)^{−β}` is strictly positive definite on every `ℝᵈ` for `c > 0`,
   `β > 0`. Proof: `ψ(t) = (c² + t)^{−β} = Γ(β)⁻¹ ∫₀^∞ s^{β−1} e^{−c²s} e^{−ts} ds` is completely
@@ -728,9 +731,10 @@ The numbers are those of the layers below, and `k.n` names subsection `n` of Lay
   Hankel transform with its inversion:
   [SpecialFunctionsMotionGroupsBessel](../SpecialFunctionsMotionGroupsBessel/README.md)
   §§5.2–5.3;
-- isotropic correlation functions: the roadmap SecondOrderRandomFields owns the semidefinite
-  theorems, Schoenberg's theorem on `ℝᵈ` and the strict positive definiteness of non-constant
-  members of `Φ_d`, `d ≥ 2` (§3.1), the completely monotone criterion for `Φ_∞` with its
+- isotropic correlation functions: the roadmap
+  [SecondOrderRandomFields](../SecondOrderRandomFields/README.md) owns the semidefinite theorems,
+  Schoenberg's theorem on `ℝᵈ` and the strict positive definiteness of non-constant members of
+  `Φ_d`, `d ≥ 2` (§3.1), the completely monotone criterion for `Φ_∞` with its
   Gaussian limit of spherical means (§3.3) and the truncated powers `(1 − t/a)₊^ν` with real
   exponent in `Φ_n` (§3.4). This roadmap owns the strict statements 1.3 (integer exponent, all
   `d` including `d = 1`) and 1.4 (strictness, the unnormalized `ψ` and the profile in `‖x‖²`), and
