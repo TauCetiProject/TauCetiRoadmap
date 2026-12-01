@@ -51,12 +51,11 @@ The nearest roadmaps are these:
   pseudolikelihood in finite volume. Layer 5 here is its infinite-volume and asymptotic
   continuation.
 
-The roadmap is a synthesis of several texts. Layers 1–4 follow Georgii, *Gibbs Measures and
-Phase Transitions* (2nd ed., 2011), Chapters 2–4 and 8. Layer 5 follows Gaetan–Guyon, *Spatial
-Statistics and Modeling* (2010), §5.4 and Appendix C, with Besag (1974), §6.1, for the coding
-method and van Lieshout, *Theory of Spatial Statistics* (2019), p. 64, for the
-pseudolikelihood.
-The layers follow proof dependency, not the order of any one text.
+The roadmap is a synthesis of several texts. The results of Layers 1–4 are in Georgii, *Gibbs
+Measures and Phase Transitions* (2nd ed., 2011), Chapters 2–4 and 8; those of Layer 5 in
+Gaetan–Guyon, *Spatial Statistics and Modeling* (2010), §5.4 and Appendix C, in Besag (1974),
+§6.1, for the coding method, and in van Lieshout, *Theory of Spatial Statistics* (2019), p. 64,
+for the pseudolikelihood. The layers follow proof dependency, not the order of any one text.
 
 [Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
 `sorry`, the headlines below that carry a Lean name, each with every conclusion this README
@@ -141,8 +140,8 @@ depends on `ω` only off `Λ`; Tonelli gives measurability of the integral, and 
 `ρ ≠ 0` and the weight is positive. Properness: the kernel is carried by the configurations equal
 to `ω` off `Λ`. Consistency is `H_Δ = H_Λ + (terms not involving the spins in Λ)` for `Λ ⊆ Δ`
 (Georgii, (2.6), p. 27), with Fubini over `ρ^Δ = ρ^Λ ⊗ ρ^{Δ∖Λ}`. Agreement with finite spins:
-`Measure.pi` of counting measures on a finite type is counting measure, so the integral is the
-finite sum of the finite-spin kernel, and the two partition functions agree through
+`MeasureTheory.Measure.pi` of counting measures on a finite type is counting measure, so the
+integral is the finite sum of the finite-spin kernel, and the two partition functions agree through
 `ENNReal.ofReal_sum_of_nonneg`. The quasilocal-Hamiltonian clause is the tail estimate
 `∑_{B ∩ Λ ≠ ∅, B ⊄ Δ} ‖Φ_B‖ → 0`.
 
@@ -400,9 +399,10 @@ finite when it is unbounded.
 - Negative control for the factor `|B| − 1`: with `|B|` in its place the self-energy of the
   previous Check contributes `1 · ∞`, and the criterion fails for every `J`.
 - Negative control for `oscENNReal`: with the real `Potential.osc` the unbounded self-energy
-  `x²/4` would have oscillation `0`, the junk value of an unbounded real supremum, and a
-  criterion summing `|B| · osc` would accept the potential of the previous Checks for every
-  `|J| < ½`.
+  `x²/4` would have oscillation `0`, the junk value of an unbounded real supremum. A criterion
+  summing `|B| · osc` would then read `1 · 0 + 2 · 2 · 2|J| = 8|J| < 2` and accept the potential
+  of the previous Checks for every `|J| < ¼`, although with `oscENNReal` the same sum is
+  `1 · ∞ = ∞` for every `J`.
 - Zero potential with a finite nonzero `ρ`: all coefficients vanish, and the unique Gibbs measure
   is `(ρ / ρ(E))^{⊗I}`.
 - Negative control for quasilocality in 3.1: Georgii's Example (2.27), p. 34, cited for this
@@ -717,12 +717,11 @@ Ceti
 
 ## Downstream consumers
 
-No roadmap on main and no sibling of the spatial-statistics family consumes this one; the Gibbs
-point processes of the family (FiniteGibbsPointProcesses, InfiniteVolumeGibbsPointProcesses)
-are built without it. MarkovRandomFieldsAndAutoModels lists the infinite-graph asymptotics of
-its coding and pseudolikelihood estimators under its *Beyond* section; Layer 5 supplies them,
-with its auto-models (MarkovRandomFieldsAndAutoModels Layer 3) as examples of nearest-neighbour
-families.
+No roadmap on main and no open roadmap consumes this one. Gibbs point processes, finite
+(FiniteGibbsPointProcesses) or in infinite volume, are built without it.
+MarkovRandomFieldsAndAutoModels lists the infinite-graph asymptotics of its coding and
+pseudolikelihood estimators under its *Beyond* section; Layer 5 supplies them, with its
+auto-models (MarkovRandomFieldsAndAutoModels Layer 3) as examples of nearest-neighbour families.
 
 ## Scope and ownership
 

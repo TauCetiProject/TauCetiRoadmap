@@ -16,8 +16,9 @@ to it, together with the definitions their statements need. The README's other h
 targets of the same standing, stated there in prose with their locators or proof routes: the
 finiteness of the a priori measure forced by absolute summability (1.1), the Hausdorff property
 of the topology of local convergence and the continuity of integrals of bounded local functions
-(2.1), the convexity of the Gibbs set (2.2), the uniform Lindeberg–Feller estimate behind the
-coding central limit theorem (5.2), and the composition of consistency and normality (5.4).
+(2.1), the uniform Lindeberg–Feller estimate behind the coding central limit theorem (5.2), and
+the composition of consistency and normality (5.4). The convexity of the Gibbs set, recalled in
+2.2, is DimerModelsAndLozengeTilings 4.5.
 
 Specifications, Gibbs measures, potentials, the finite-spin Gibbs kernel and Dobrushin's
 coefficient are those of `GibbsMeasuresAndTheIsingModel` (2.2, 3.1), which takes its
@@ -27,7 +28,8 @@ the full shift `FullShift Γ I E`; the group `Γ` and the topology of `E` play n
 topology may be used, for instance the discrete one), so the spin space `E` is an arbitrary
 measurable space, standard Borel where a statement says so. The a priori measure is `ρ`.
 
-The Ising spin convention is that of `GibbsMeasuresAndTheIsingModel`: `true` is the spin `−1`.
+The Ising spin convention is that of `GibbsMeasuresAndTheIsingModel`: spins are `Bool`, and
+`true` is the spin `−1`.
 Quantities that can be infinite (partition functions, oscillations, Dobrushin's coefficient,
 conditional Kullback–Leibler divergences) are in `ℝ≥0∞`. The implementation namespace of the
 README is `TauCeti`; the prototypes live in this roadmap's namespace.
@@ -342,10 +344,9 @@ section Layer2
 variable {Γ I E : Type*} [Group Γ] [MulAction Γ I] [TopologicalSpace E] [MeasurableSpace E]
 
 variable (Γ I E) in
-set_option warn.classDefReducibility false in
 /-- 2.1: the topology of local convergence (Georgii, Definition (4.2)): the coarsest topology on
 the probability measures for which the mass of every cylinder event is continuous. -/
-def localConvergence : TopologicalSpace (ProbabilityMeasure (FullShift Γ I E)) :=
+abbrev localConvergence : TopologicalSpace (ProbabilityMeasure (FullShift Γ I E)) :=
   ⨅ C ∈ measurableCylinders (fun _ : I ↦ E),
     TopologicalSpace.induced
       (fun μ : ProbabilityMeasure (FullShift Γ I E) ↦ μ (Subtype.val ⁻¹' C)) inferInstance
@@ -565,13 +566,15 @@ theorem transitionOfDetermining_eq (P : Matrix E E ℝ) (hP : ∀ x y, 0 < P x y
 bond energy `φ₂` (Georgii, before Corollary (3.9)). -/
 def homogeneousPotential (φ₁ : E → ℝ) (φ₂ : E → E → ℝ) : Potential ℤ E where
   toFun B ω :=
-    if h : ∃ i, B = {i} then φ₁ (ω h.choose)
-    else if h' : ∃ i, B = {i, i + 1} then φ₂ (ω h'.choose) (ω (h'.choose + 1)) else 0
+    if h : B.Nonempty then
+      if B = {B.min' h} then φ₁ (ω (B.min' h))
+      else if B = {B.min' h, B.min' h + 1} then φ₂ (ω (B.min' h)) (ω (B.min' h + 1)) else 0
+    else 0
   local' B ω η hωη := by
-    split_ifs with h h'
-    · rw [hωη _ ((Finset.ext_iff.mp h.choose_spec _).mpr (Finset.mem_singleton_self _))]
-    · rw [hωη _ ((Finset.ext_iff.mp h'.choose_spec _).mpr (by simp)),
-        hωη (h'.choose + 1) ((Finset.ext_iff.mp h'.choose_spec _).mpr (by simp))]
+    split_ifs with h h₁ h₂
+    · rw [hωη _ (B.min'_mem h)]
+    · rw [hωη _ (B.min'_mem h), hωη (B.min' h + 1) ((Finset.ext_iff.mp h₂ _).mpr (by simp))]
+    · rfl
     · rfl
 
 /-- 4.3: Georgii, Corollary (3.9): a specification on `ℤ` is positive homogeneous Markov if and
@@ -870,7 +873,6 @@ end Layer5
 #check @Matrix.PosSemidef
 #check @Matrix.mulVec
 #check @Matrix.vecMul
-#check @Measure.pi
 #check @MeasureTheory.IsProjectiveMeasureFamily
 #check @MeasureTheory.Measure.bind
 #check @MeasureTheory.Measure.count
@@ -896,7 +898,6 @@ end Layer5
 #check @SimpleGraph.IsIndepSet
 #check @SimpleGraph.neighborSet
 #check @TopologicalSpace.induced
-#check Bool
 #check @Matrix.exists_mulVec_eq_smul_of_pos
 #check @Matrix.exists_eq_smul_of_mulVec_eq_smul
 #check @TauCeti.Measure.exists_isProjectiveLimit_of_countable
