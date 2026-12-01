@@ -447,6 +447,7 @@ body:
         - LocallyAnalyticDistributions
         - LocallyAnalyticDistributionsPartII
         - LocallyAnalyticRepresentationsOfLocalGroups
+        - LocallyCompactAbelianGroups
         - LogicAndDefinabilityInNumberTheory
         - LorentzianGeometry
         - LovaszLocalLemma
