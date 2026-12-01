@@ -1,0 +1,271 @@
+# Roadmap: Periodic averaging for ordinary differential equations
+
+**Summary.** This roadmap develops periodic means, periodic primitives, and quantitative
+first-order averaging for ordinary differential equations on finite-dimensional real
+normed spaces. For a continuous periodic vector field that is continuously differentiable
+in the state, with globally bounded field and state derivative, solutions of
+`x' = f(t/ε,x)` stay within `C ε` of the averaged equation on each fixed finite time
+interval. The constant is independent of positive ε and the initial fast phase.
+The development constructs the corrector and proves the estimate; it also treats
+bounded perturbations and removes large, additive, mean-zero periodic forcing exactly.
+
+Mathlib's interval integrals supply the mean and primitive, and its Picard–Lindelöf
+and Grönwall results supply local solutions and trajectory comparison. Tau Ceti's
+global autonomous ODE API supplies the averaged flow. The resulting theorems support
+periodically forced mechanics, rapid orientation dynamics and multiscale models.
+AsymptoticExpansions shares the order-symbol vocabulary; no asymptotic-series
+machinery is required for this first-order nonlinear averaging theorem.
+
+Layer 1 develops means and primitives. Layer 2 establishes the solution and
+parameter-integral interfaces. Layer 3 constructs the corrector and proves an
+explicit averaging bound. Layer 4 handles perturbations, time rescaling and large
+additive forcing. Layer 5 supplies symmetry and harmonic examples.
+
+## Conventions
+
+Use real time, a period `P > 0`, and a finite-dimensional real normed space `E`.
+The mean and primitives in Layer 1 work more generally in real Banach spaces.
+Integrals are Bochner interval integrals with Lebesgue measure. Use Mathlib's
+`MeasureTheory.average` on `volume.restrict (Set.Ioc 0 P)`, written `mean P h`
+here; prove the bridge `mean P h = P⁻¹ • ∫ τ in 0..P, h τ`. Require integrability wherever a theorem
+uses linearity; the totalized integral's value on a nonintegrable function is
+never interpreted as a meaningful average.
+
+For a field `f : ℝ → E → E`, periodicity means `f (τ+P) x = f τ x` for every
+τ,x. Its state derivative is `Dₓf τ x : E →L[ℝ] E`. The principal regularity
+hypotheses are joint continuity of f and Dₓf, existence of this state derivative
+everywhere, and constants `M,L ≥ 0` with `‖f τ x‖ ≤ M` and `‖Dₓf τ x‖ ≤ L`
+for all τ,x. No time derivative of f is required. These global hypotheses are
+part of the theorem, not tacit conclusions from periodicity in time.
+
+Use `HasDerivAt`, `HasFDerivAt`, `Function.Periodic`, `LipschitzWith`, and
+`ContinuousLinearMap`. Use ordinary inequalities for explicit bounds and
+`Asymptotics.IsBigO` for the derived order statements. Solutions are curves in
+the existing ODE API, with initial value at time zero. Translated starting
+times follow by time translation. The fast phase α is arbitrary and real.
+
+## Layer 1: Means and periodic primitives
+
+**PA1.1 — Mean API.** Specialize the existing normalized average. Reuse its
+additivity, scalar and constant lemmas and prove the periodic-interval interface
+and continuous-linear-map compatibility on interval-integrable functions, the mean
+of a constant, invariance under a shift of the integration interval for periodic
+functions, and invariance under positive rescaling of the time variable and
+period together. Prove `‖mean P h‖ ≤ P⁻¹ * ∫₀ᴾ ‖h τ‖` and hence the bound M
+when `‖h τ‖ ≤ M`. Prove continuity of the mean under uniform convergence on
+one period and its Lipschitz dependence on a parameter whenever the integrand
+has a uniform parameter Lipschitz bound.
+
+**PA1.2 — Primitive and solvability.** For continuous P-periodic h, define
+`Q h τ = ∫ s in 0..τ, h s - mean P h`. Prove differentiability, Q(0)=0,
+P-periodicity and `‖Q h τ‖ ≤ 2 P M` for all real τ when `‖h‖ ≤ M`.
+For mean-zero h the sharper `P M` bound also holds. Prove that a continuous
+periodic h admits a differentiable P-periodic primitive if and only if its
+mean is zero. Prove uniqueness of primitives up to a constant. Subtracting the
+mean of Q gives the unique zero-mean periodic primitive; prove all of these
+claims for vector-valued h as well as real h.
+
+**PA1.3 — Symmetry.** If `h(τ+P/2)=-h(τ)`, prove mean h=0 and that its centered
+primitive has the same antiperiodicity. Show that the arbitrary primitive need
+not be antiperiodic. Establish mean-zero consequences for continuous functions
+odd about a phase, and the half-period integration rules needed to use these
+symmetries. These statements concern functions, not hydrodynamic assertions
+about which swimmer geometry realizes them.
+
+## Layer 2: Parameter integrals and complete trajectories
+
+**PA2.1 — Averaged field.** Set `f̄(x)=mean P (fun τ => f τ x)`. Under the
+principal hypotheses prove joint continuity of the state derivative under the
+integral, `D f̄(x)=mean P (fun τ => Dₓf τ x)`, `‖f̄ x‖ ≤ M` and global
+L-Lipschitz continuity of f̄. Derive the latter both from the derivative bound
+and, in a separate version, directly from a uniform Lipschitz bound on f.
+Use `ODE.globalSolution` for the averaged trajectory and its flow laws. Package
+the autonomous result as the native `Flow ℝ E`, following the proposed
+`LipschitzWith.flow` API cited below. Where that API is not imported, construct
+its compatibility layer from the existing Tau Ceti solution, derivative,
+uniqueness and flow laws; do not repeat its global-existence proof. Prove joint
+continuity from the trajectory continuity and Grönwall dependence on initial
+data. The generic compatibility layer is owned here and consumed by PO1.
+
+**PA2.2 — Time-dependent solutions.** For a jointly continuous time-dependent
+field bounded by M and globally L-Lipschitz in its state uniformly in time,
+construct unique solutions on all real time through every initial value.
+Prove the integral equation, derivative, uniqueness and displacement bound
+`‖x(t)-x(s)‖ ≤ M |t-s|`. Supply this result for f(α+t/ε,x), ε>0, and for
+bounded continuous Lipschitz perturbations. Build this from the nonautonomous
+Picard–Lindelöf theorem: the uniform bounds give a uniform local time step;
+uniqueness glues the steps to all time. Prove the gluing and endpoint extension
+lemmas here. Do not assume autonomous global existence also covers a merely
+continuous time coordinate after augmentation.
+State the resulting trajectory theorem using Mathlib's `IsIntegralCurve`
+and give the pointwise `HasDerivAt` form by its definition. Use
+`IsIntegralCurveOn` for interval restrictions, retaining one-sided endpoint
+derivatives where needed. No new private solution predicate is introduced.
+
+## Layer 3: Corrector and quantitative averaging
+
+**PA3.1 — State-dependent periodic primitive.** Define
+`U(τ,x)=∫ s in 0..τ, f(s,x)-f̄(x)`. Prove its time derivative is f-f̄,
+its state derivative is the corresponding integral of Dₓf-Df̄, and both
+derivatives are jointly continuous. Establish P-periodicity, U(0,x)=0 and
+uniform bounds `‖U‖ ≤ 2PM`, `‖DₓU‖ ≤ 2PL`. Prove the joint differentiability
+needed for the chain rule from the two continuous partial derivatives.
+
+For a fast phase α use
+`Uα(τ,x)=∫ s in 0..τ, f(α+s,x)-f̄(x)` with the same bounds. This is preferable
+to losing a factor of two by subtracting two primitives with different origins.
+
+**PA3.2 — Corrected trajectory.** Let z solve z'=f̄(z), z(0)=x₀, and let
+`yε(t)=z(t)+ε • Uα(t/ε,z(t))`. Prove yε(0)=x₀ and
+
+```
+yε'(t) = f(α+t/ε,z(t)) + ε • DₓUα(t/ε,z(t))(f̄(z(t))).
+‖yε'(t)-f(α+t/ε,yε(t))‖ ≤ 4 ε P L M.
+```
+
+This is an approximate trajectory of the original field. It does not require
+the near-identity map x↦x+εUα to be invertible.
+
+**PA3.3 — Uniform comparison.** For every ε>0, H≥0 and t∈[0,H], the solution
+of x'=f(α+t/ε,x), x(0)=x₀, satisfies
+
+```
+‖x(t)-z(t)‖ ≤ 2 ε P M + gronwallBound 0 L (4 ε P L M) t
+             ≤ ε * (2 P M + 4 P L M H * exp(L*H)).
+```
+
+State the first bound with the coercion of the nonnegative Lipschitz constant
+required by the library. Prove the second bound also at L=0. Derive a uniform
+`O(ε)` statement as ε tends to zero from above, with H,P,M,L fixed, and a
+version with initial mismatch δ₀ adding `δ₀ exp(LH)`. Constants are uniform
+in α and x₀. Negative-time intervals follow by time reversal.
+
+## Layer 4: Perturbations and fast additive forcing
+
+**PA4.1 — Residual perturbations.** A continuously differentiable curve obeying
+`‖x'(t)-f(α+t/ε,x(t))‖ ≤ r` on [0,H], with initial mismatch at most δ₀,
+satisfies the PA3.3 bound with comparison term
+`gronwallBound δ₀ L (4 ε P L M+r) t`. This theorem does not require a derivative
+or a Lipschitz bound on the residual. To assert existence of a perturbed equation,
+separately use PA2.2 with its continuity and Lipschitz hypotheses. Derive an
+`O(ε)+o(1)` conclusion for r(ε)→0 and an `O(ε)` conclusion for r(ε)=O(ε).
+
+**PA4.2 — Time scaling.** Derive averaging for x'=a f(ωt,x), ω>0 and real a.
+For a≠0 use s=|a|t, ε=|a|/ω and the field sign(a)f. Give the O(|a|/ω) bound
+on `0 ≤ t ≤ H/|a|`, with constants independent of ω and a for fixed f,H.
+For a=0 the solution is constant. Also state the equivalent weak-field form
+`x'=ε f(t,x)` through times H/ε with its initial condition and rescaling map.
+
+**PA4.3 — Large periodic additive forcing.** For continuous P-periodic mean-zero
+g : ℝ→E with centered primitive G, prove the exact substitution
+`theta(t)=phi(t)+G(α+ωt)` transforms
+
+```
+theta' = F(α+ωt,theta) + ω • g(α+ωt)
+```
+
+into `phi'=F(α+ωt,phi+G(α+ωt))`, with
+`phi(0)=theta(0)-G(α)`. Under the principal hypotheses on F the transformed field
+has the same M,L bounds and is periodic, so PA3.3 applies with ε=1/ω.
+Prove the reconstruction bound for theta against z+G(α+ωt). Include addition
+of a constant drift d to F, replacing the field bound M by M+‖d‖ while
+retaining the derivative bound L. Bounds uniform over a drift family require
+a uniform bound on ‖d‖. In particular, the family gω=g+d/ω yields this
+constant drift exactly. No division by another physical parameter is needed.
+
+## Layer 5: Worked examples and symmetry checks
+
+1. For h(τ)=sin τ and P=2π, the primitive vanishing at zero is 1-cos τ and
+   its centered version is -cos τ. Check the signs and half-period symmetry.
+2. For f independent of τ, U is zero and the oscillatory and averaged flows
+   coincide exactly; prove this stronger conclusion separately from the estimate.
+3. For f(τ,x)=sin τ on ℝ, the solution is x₀+ε(cos α-cos(α+t/ε)) and the
+   average is x₀. This demonstrates uniform error and why uncorrected pointwise
+   derivatives need not be close.
+4. For real F(τ,theta)=c(τ)-a(τ)cos(2theta)-b(τ)sin(2theta), continuous periodic
+   coefficients are bounded, and a bound on |a|+|b| gives a state Lipschitz
+   constant. Under PA4.3, derive the transformed pair
+   `(a cos(2G)+b sin(2G), b cos(2G)-a sin(2G))` and its means. Include c≡0,
+   a=b=0, and constant drift as tests of a division-free interface.
+
+## Scope and ownership
+
+This roadmap owns the periodic-mean convenience API, centered primitives,
+nonautonomous bounded globally Lipschitz solution bridge, first-order corrector
+and quantitative averaging and perturbation theorems stated above. Existing
+integral, ODE and asymptotic notions retain their library definitions.
+It supplies general averaging to orientation and swimmer models, but does not
+own hydrodynamic operators, gait-to-force reduction, orbit classification,
+spheroidal resistance or numerical schemes. It does not assert infinite-time
+accuracy or higher-order averaging. All hypotheses and time horizons above
+remain part of downstream contracts.
+
+## Exact supplier contracts
+
+### From Mathlib interval integration and calculus
+
+`Mathlib/MeasureTheory/Integral/Average.lean` supplies `MeasureTheory.average`,
+`setAverage_eq`, `setAverage_add`, `average_const_smul`, `setAverage_const` and
+`integral_sub_average`. PA1 specializes this API rather than creating an
+independent averaging notion.
+
+`Mathlib/MeasureTheory/Integral/IntervalIntegral/Periodic.lean` supplies
+`Function.Periodic.intervalIntegral_add_eq`, `intervalIntegral_add_eq_add` and
+`intervalIntegral_add_zsmul_eq`. They identify translated-period integrals and
+primitive increments. `Continuous.integral_hasStrictDerivAt` in
+`IntervalIntegral/FundThmCalculus.lean` gives the primitive derivative.
+`hasFDerivAt_integral_of_continuousOn_fderiv` and its variants in
+`Mathlib/Analysis/Calculus/ParametricIntegral.lean` supply parameter differentiation
+once the compact-interval integrability and domination hypotheses are proved.
+PA2.1 and PA3.1 own the specialization, including continuous dependence of the
+state derivative and the bridge from continuous partial derivatives to the
+joint derivative. They must not merely assume the resulting derivative formula.
+
+### From Mathlib ODEs
+
+`IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt` in
+`Mathlib/Analysis/ODE/ExistUnique.lean` supplies local nonautonomous solutions;
+`ODE_solution_unique_univ` and interval variants supply uniqueness.
+`dist_le_of_approx_trajectories_ODE` and its `_of_mem` variant in
+`Mathlib/Analysis/ODE/Gronwall.lean` compare approximate curves. Their continuity,
+one-sided derivative and residual hypotheses are discharged by PA3.2; they
+do not themselves average the field. The same module defines `gronwallBound`.
+
+Follow the Mathlib [globally Lipschitz flow proposal](https://github.com/leanprover-community/mathlib4/pull/44680):
+`LipschitzWith.flow : Flow ℝ E`, `hasDerivAt_flow`, `flow_eq_of_hasDerivAt`
+and `dist_flow_le`. Its flow applies time before initial state. PA2.1 supplies
+the compatibility layer from Tau Ceti's implementation when required, adopting
+Mathlib's implementation when available without changing downstream statements.
+
+The [integral-curve API refactor](https://github.com/leanprover-community/mathlib4/pull/40062)
+uses `IsPicardLindelof.exists_eq_isIntegralCurveOn` and
+`IsIntegralCurveOn.eqOn_Icc_right`/`eqOn_Icc_left`/`eqOn_Icc`; their predicate
+carriers already exist in `Analysis/ODE/Basic.lean`. Preserve these native
+predicate shapes while using the available existence/uniqueness declarations.
+The [maximal-solution proposal](https://github.com/leanprover-community/mathlib4/pull/26413)
+supplies `exists_maximal_integralCurveOn` and `IsMaximalIntegralCurveOn` under
+local Picard–Lindelöf hypotheses. It does not by itself assert that the maximal
+domain is all ℝ. PA2.2 owns the uniform-bound continuation argument, so no
+unproved global conclusion is inferred from maximality and no implementation
+waits for a proposal to merge.
+
+### From Tau Ceti autonomous ODEs
+
+`TauCeti/Analysis/ODE/GlobalSolution.lean` supplies `ODE.globalSolution`,
+`ODE.globalSolution_zero`, `ODE.hasDerivAt_globalSolution` and
+`ODE.eq_globalSolution` for globally Lipschitz fields. Import that implementation
+when constructing the averaged flow. The time-dependent solution bridge PA2.2
+has different hypotheses and is owned here.
+
+## References
+
+- J. A. Sanders, F. Verhulst and J. Murdock, *Averaging Methods in Nonlinear
+  Dynamical Systems*, second edition, Springer, 2007. Background reference for
+  periodic averaging; the explicit statements and constants above are the specification.
+- E. A. Gaffney, M. P. Dalwadi, C. Moreau, K. Ishimoto and B. J. Walker,
+  *Canonical orbits for rapidly deforming planar microswimmers in shear flow*,
+  Physical Review Fluids 7, L022101 (2022), including Supplemental Material.
+  DOI: https://doi.org/10.1103/PhysRevFluids.7.L022101.
+- B. J. Walker, K. Ishimoto, E. A. Gaffney, C. Moreau and M. P. Dalwadi,
+  *Effects of rapid yawing on simple swimmer models and planar Jeffery's orbits*,
+  Physical Review Fluids 7, 023101 (2022). DOI: https://doi.org/10.1103/PhysRevFluids.7.023101.
