@@ -877,10 +877,9 @@ strict Bochner, the positive definiteness of Wendland's functions and Micchelli'
 `sorry`. The other targets have no counterpart there.
 
 Related work: Mathlib's `RKHS` (`Mathlib/Analysis/InnerProductSpace/Reproducing.lean`) and the
-Mathlib pull requests extending it (mathlib4 PR 38584, a submodule constructor; mathlib4
-PRs 42003 and 43465, the integral operator and bilinear form for Mercer's theorem), which concern
-the native space but not interpolation; Mathlib's radial functions
-(`Mathlib/Analysis/Normed/Group/RadialFunction.lean`).
+Mathlib work extending that file (a submodule constructor, and the integral operator and
+bilinear form of Mercer's theorem), which concerns the native space but not
+interpolation; Mathlib's radial functions (`Mathlib/Analysis/Normed/Group/RadialFunction.lean`).
 
 ## References
 
