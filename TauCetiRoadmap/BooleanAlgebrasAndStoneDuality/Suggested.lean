@@ -105,6 +105,15 @@ theorem complete_iff_forall_extension (B : Type u) [BooleanAlgebra B] :
         ∃ g : BoundedLatticeHom C B, ∀ a : A, g a = f a := by
   sorry
 
+/-- 3.2. Sikorski's extension theorem for a test algebra in any universe: a homomorphism from a
+Boolean subalgebra `A` of a Boolean algebra `C` into a complete Boolean algebra `B` extends to a
+homomorphism `C → B`. -/
+theorem exists_extension_of_complete {B : Type u} [BooleanAlgebra B]
+    (hB : ∀ s : Set B, ∃ a, IsLUB s a) {C : Type v} [BooleanAlgebra C] (A : BooleanSubalgebra C)
+    (f : BoundedLatticeHom A B) :
+    ∃ g : BoundedLatticeHom C B, ∀ a : A, g a = f a := by
+  sorry
+
 /-! ## Layer 4: Free algebras and the countable atomless algebra -/
 
 /-- 4.1. The clopen algebra of the generalized Cantor space `S → Bool` is free on the coordinate
@@ -116,7 +125,7 @@ theorem existsUnique_hom_coordClopen (S : Type u) (B : Type v) [BooleanAlgebra B
 
 /-- 4.2. The Stone space of a Boolean algebra is homeomorphic to Cantor space if and only if the
 algebra is countable, nontrivial and atomless. -/
-theorem nonempty_homeomorph_cantor_iff (B : Type u) [BooleanAlgebra B] :
+theorem nonempty_homeomorph_primeSpectrum_cantor_iff (B : Type u) [BooleanAlgebra B] :
     Nonempty (PrimeSpectrum (AsBoolRing B) ≃ₜ (ℕ → Bool)) ↔
       Countable B ∧ Nontrivial B ∧ ∀ a : B, ¬ IsAtom a := by
   sorry

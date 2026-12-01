@@ -150,8 +150,9 @@ a compact space onto a Hausdorff space (1.1) is a homeomorphism
 
 Prove `existsUnique_comap_eq`: for Boolean rings `R` and `S`, every continuous map
 `f : PrimeSpectrum S → PrimeSpectrum R` equals `PrimeSpectrum.comap h` for exactly one ring
-homomorphism `h : R →+* S` ([GvG] Cor. 3.43, p. 73, for homomorphisms of Boolean algebras and
-continuous maps of ultrafilter spaces). The two rings may lie in different universes.
+homomorphism `h : R →+* S` ([GvG] Cor. 3.43 with the construction of `h_f` preceding it, p. 73,
+for homomorphisms of Boolean algebras and continuous maps of ultrafilter spaces). The two rings
+may lie in different universes.
 
 Route (proved here). For `r : R`, the set `f⁻¹(D(r))` is clopen, so by Mathlib's
 `PrimeSpectrum.isClopen_iff` it is `D(s)` for some `s : S`, unique because
@@ -282,6 +283,10 @@ space of `B`, and Mathlib's projectivity quantifies over a single universe. Rina
 Wessel state this characterization of the injective Boolean algebras and attribute it to Sikorski
 ([RW] §1, p. 1).
 
+Prove also `exists_extension_of_complete`, the extension half for a test algebra in any universe:
+if `B` is complete, `C` is a Boolean algebra in an arbitrary universe, `A` is a Boolean subalgebra
+of `C` and `f : A → B` is a homomorphism, some homomorphism `g : C → B` restricts to `f` on `A`.
+
 Route (proved here). Write `Spec` for the Stone space. (⇒) Let `ι : A → C` be the inclusion,
 `π = PrimeSpectrum.comap ι.asBoolRing : Spec C → Spec A` and
 `φ = PrimeSpectrum.comap f.asBoolRing : Spec B → Spec A`; both are continuous, and `π` is
@@ -296,8 +301,17 @@ complete algebra in the same universe. Let `A` be its image and `f` the inverse 
 and let `g` extend `f`, so `g (j a) = a`. For `S ⊆ B` put `c = g (⋃_{a ∈ S} j a)`. Each `a ∈ S`
 satisfies `a = g (j a) ≤ c`; if `u` bounds `S`, the union lies in `j u`, so `c ≤ g (j u) = u`.
 
+Route of `exists_extension_of_complete` (proved here). Let `B : Type u` and `C : Type v`. Give
+`ULift.{v} B` and `ULift.{u} C`, both in `Type (max u v)`, the Boolean algebra structures pulled
+back along `ULift.down` (`Function.Injective.booleanAlgebra`), so that `ULift.up` and `ULift.down`
+are isomorphisms of Boolean algebras. `ULift B` is complete, the image `A'` of `A` under `ULift.up`
+is a Boolean subalgebra of `ULift C`, and `f' = ULift.up ∘ f ∘ ULift.down : A' → ULift B` is a
+homomorphism. The forward direction of `complete_iff_forall_extension` for `ULift B` extends `f'`
+to `g' : ULift C → ULift B`, and `g = ULift.down ∘ g' ∘ ULift.up` extends `f`.
+
 *Needs:* 1.1; 2.1; 2.2; 3.1; the representation (Conventions); Mathlib
-`CompactT2.ExtremallyDisconnected.projective`, `PrimeSpectrum.continuous_comap`,
+`Function.Injective.booleanAlgebra`, `CompactT2.ExtremallyDisconnected.projective`,
+`PrimeSpectrum.continuous_comap`,
 `BoundedLatticeHom.asBoolRing`, `RingHom.asBoolAlg`, `BooleanSubalgebra.map`.
 
 **Checks.**
@@ -317,7 +331,8 @@ satisfies `a = g (j a) ≤ c`; if `u` bounds `S`, the union lies in `j u`, so `c
 
 ### Dependencies
 
-3.1 uses the representation and Mathlib. 3.2 uses 1.1, 2.1, 2.2, 3.1 and Mathlib.
+3.1 uses the representation and Mathlib. 3.2 uses 1.1, 2.1, 2.2, 3.1 and Mathlib, and its
+second statement uses the first.
 
 ## Layer 4: Free algebras and the countable atomless algebra
 
@@ -352,7 +367,8 @@ algebras. Then `D(g (coordClopen s))` is the preimage of `coordClopen s`, which 
 
 ### 4.2 The Stone space of a countable atomless algebra
 
-Prove `nonempty_homeomorph_cantor_iff`: the Stone space of a Boolean algebra `B` is homeomorphic
+Prove `nonempty_homeomorph_primeSpectrum_cantor_iff`: the Stone space of a Boolean algebra `B` is
+homeomorphic
 to Cantor space if and only if `B` is countable, nontrivial and atomless. Gehrke and van Gool note
 that the dual of the countable atomless algebra is Cantor space ([GvG] remark after Cor. 4.12,
 p. 86); the form with countability on the right is the one proved here.
@@ -393,7 +409,7 @@ isomorphism of Boolean algebras preserves all the operations).
 
 Route (proved here, two ways). By 4.2 and the representation:
 `A ≃o Clopens (Spec A)`, `Spec A ≃ₜ (ℕ → Bool) ≃ₜ Spec B`, a homeomorphism carries clopen sets to
-clopen sets, and `Clopens (Spec B) ≃o B`. Independently of 4.2, by back and forth as in [MW] §4:
+clopen sets, and `Clopens (Spec B) ≃o B`. Independently of 4.2, by the Rasiowa–Sikorski argument of [MW] §4:
 order the isomorphisms between finite subalgebras of `A` and of `B` by extension. If `h : C → D`
 is such an isomorphism and `u ∈ A`, choose `w ∈ B` atom by atom: for an atom `c` of `C` put
 `h c` below `w` if `c ≤ u`, outside `w` if `c ≤ uᶜ`, and otherwise put a part `⊥ < w_c < h c`
@@ -452,6 +468,25 @@ Already in the libraries or on main, and therefore not targets:
   spaces is spectral. The route of 2.3 here is direct.
 - CantorSetAndCompactMetricSpaces 2.1 states Brouwer's characterization of Cantor space, used in
   4.2.
+
+Related open roadmap. HypercompletenessAndCoherence (in InfinityCategoryTheory), Layer 7, plans
+Stone duality for bounded distributive lattices on its own carrier `LatticeSpectrum Λ`, the prime
+order ideals of `Λ` with the topology generated by the sets of primes not containing a given
+element. Its §7.3.3 states that this spectrum is Hausdorff exactly when `Λ` is complemented, and
+its §7.4.1 (level 3) that every Stone space is homeomorphic to the spectrum of a Boolean algebra
+and that the continuous maps between spectra of Boolean algebras are those induced by a unique
+homomorphism in the other direction. For a Boolean algebra `B` the two carriers agree: by the
+Conventions the prime ideals of `AsBoolRing B` are the prime order ideals of `B`, and the basic
+open sets `D(a)` are the same sets of primes on both sides, so `p ↦ p` is a homeomorphism from
+`PrimeSpectrum (AsBoolRing B)` onto `LatticeSpectrum B`, and it carries `PrimeSpectrum.comap` of a
+homomorphism to the inverse image of prime ideals. Along it, 1.1 for `AsBoolRing B` is the Boolean
+case of §7.3.3, and 1.2 and 2.1 for Boolean algebras in one universe have the content of the two
+parts of §7.4.1 (level 3), so a proof on either carrier transfers to the other. The statements
+here differ as follows: they are on Mathlib's prime spectrum, where the representation
+`PrimeSpectrum.isIdempotentElemEquivClopens`, lying over and Gleason's theorem are available to
+the routes of 2.2 and of Layers 3 and 4; 1.1 and 2.1 are stated for Boolean rings, and 2.1 and 2.2
+for two rings in different universes; 1.2 names the homeomorphism; and 2.3 states the equivalence
+for a functor between Mathlib's `Profinite` and `BoolAlg`, which that roadmap does not state.
 
 Not treated: Priestley and Esakia duality, the Loomis–Sikorski theorem, measure algebras,
 Boolean completions, and the Stone–Čech compactification beyond the example above.
