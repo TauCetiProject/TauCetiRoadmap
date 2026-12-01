@@ -2,9 +2,10 @@ name: Sync umbrellas
 
 # The umbrellas in umbrellas/ and their target lists are generated from the
 # roadmaps' READMEs by .github/scripts/gen_umbrella.py. A merge that changes a
-# roadmap can change what an umbrella's goal needs, so this regenerates them and
-# commits the result straight to main, as sync-roadmap-dropdowns does for the
-# issue-template dropdowns.
+# roadmap can change what an umbrella's goal needs, so this regenerates them and,
+# when the check passes on the result, commits it straight to main, as
+# sync-roadmap-dropdowns does for the issue-template dropdowns. A failed check
+# fails the run and pushes nothing.
 #
 # It runs once a day, not after every roadmap merge: a push to main outside the
 # merge queue makes the queue rebuild every candidate, and roadmaps merge many
@@ -65,6 +66,12 @@ jobs:
             git fetch --quiet origin main
             git reset --hard --quiet origin/main
             python3 .github/scripts/gen_umbrella.py --fix
+            # The check, on what --fix wrote, before anything is compared or
+            # committed. When a unit of a goal needs a layer that the umbrella's
+            # exclude_layers sets outside it, --fix writes the files without
+            # that need and fails, and the check fails on them too: either
+            # failure ends the job here, and nothing is pushed.
+            python3 .github/scripts/gen_umbrella.py
             # Staged before the comparison, so that the target list of a new
             # umbrella, a file git does not track yet, counts as a change.
             git add umbrellas
