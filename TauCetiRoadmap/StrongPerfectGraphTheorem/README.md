@@ -1850,8 +1850,7 @@ proper homogeneous pair. Because the staircase may be one of `Gᶜ`, this step n
 proper homogeneous pairs under complementation (§3.2).
 
 **Checks.**
-- The long odd prism with lengths `(1, 1, 3)` has a proper 2-join; it has no skew partition that is
-  balanced.
+- The long odd prism with lengths `(1, 1, 3)` has a proper 2-join; it has no skew partition.
 - This is the only step in which a homogeneous pair is produced (CRST, p. 153).
 
 *Needs:* §7.1, §7.2, §7.3, §6.4, §4.1, §4.4, §3.1, §3.2, §3.3.

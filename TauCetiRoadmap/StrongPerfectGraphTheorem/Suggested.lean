@@ -207,8 +207,8 @@ theorem isProperHomogeneousPair_compl {G : SimpleGraph V} {A B : Set V} :
     IsProperHomogeneousPair Gᶜ A B ↔ IsProperHomogeneousPair G A B := by
   sorry
 
-/-- 3.2 The theorem of Chvátal and Sbihi: no minimal imperfect graph admits a proper homogeneous
-pair. -/
+/-- 3.2 The consequence for proper homogeneous pairs of the homogeneous pair lemma of Chvátal and
+Sbihi: no minimal imperfect graph admits a proper homogeneous pair. -/
 theorem IsMinimalImperfect.not_isProperHomogeneousPair [Finite V] {G : SimpleGraph V}
     (hG : IsMinimalImperfect G) (A B : Set V) : ¬IsProperHomogeneousPair G A B := by
   sorry
