@@ -867,6 +867,16 @@ MAP minimizer with a compact embedding (5.1) and a one-step Gaussian update in i
 (5.3). All of them are stated with `sorry`; none is proved. Its modules are a cited source, not
 the specification.
 
+Related library: [Statlib](https://github.com/stat-lib/statlib) (Apache-2.0) proves, at commit
+8c95743, that for probability measures the Rényi divergence of order `a > 0` of two countable
+products is the sum of the divergences of the factors
+(`Statlib/Divergence/Renyi/ProdCountable.lean`), and that the order `1/2` is `-2 log` of the
+Hellinger affinity, infinite exactly for mutually singular measures
+(`Statlib/Divergence/Hellinger/Renyi.lean`). Together they give the divergent-series half of
+Kakutani's dichotomy in 1.2: a divergent series of squared Hellinger distances makes the sum
+infinite, so the products are mutually singular. Statlib's squared Hellinger distance is half the
+`sqHellinger` of this roadmap. No Statlib code is copied.
+
 ## References
 
 - [St] A. M. Stuart, Inverse problems: a Bayesian perspective, *Acta Numerica* 19 (2010),
