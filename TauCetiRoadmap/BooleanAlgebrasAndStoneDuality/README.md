@@ -409,7 +409,8 @@ isomorphism of Boolean algebras preserves all the operations).
 
 Route (proved here, two ways). By 4.2 and the representation:
 `A ≃o Clopens (Spec A)`, `Spec A ≃ₜ (ℕ → Bool) ≃ₜ Spec B`, a homeomorphism carries clopen sets to
-clopen sets, and `Clopens (Spec B) ≃o B`. Independently of 4.2, by the Rasiowa–Sikorski argument of [MW] §4:
+clopen sets, and `Clopens (Spec B) ≃o B`. Independently of 4.2, by the Rasiowa–Sikorski argument of
+[MW] §4:
 order the isomorphisms between finite subalgebras of `A` and of `B` by extension. If `h : C → D`
 is such an isomorphism and `u ∈ A`, choose `w ∈ B` atom by atom: for an atom `c` of `C` put
 `h c` below `w` if `c ≤ u`, outside `w` if `c ≤ uᶜ`, and otherwise put a part `⊥ < w_c < h c`
