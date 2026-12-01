@@ -98,9 +98,8 @@ needs 8.1, then 8.6, 8.7, 8.8 and 8.9, and 8.10 last.
   1.4, and 1.6), with the one-variable Schwarz lemma of 1.3, the homogeneous-term half of 1.4 and
   1.5, which hold on any complex normed space, in `TauCeti/Analysis/Complex/`;
 - `TauCeti/Analysis/Complex/ExpPolynomial/`: exponential polynomials (Layer 2);
-- `TauCeti/NumberTheory/NumberField/House/`: Liouville's inequality, sizes of algebraic numbers
-  and Siegel's lemma with a constant (3.1, 3.2, 3.3, 3.5), and the ultrametric Liouville
-  inequality of 8.2;
+- `TauCeti/NumberTheory/NumberField/House/`: sizes of algebraic numbers and Siegel's lemma with a
+  constant (3.2, 3.3, 3.5), and the ultrametric Liouville inequality of 8.2;
 - `TauCeti/NumberTheory/GeometryOfNumbers/`: the Thue–Siegel lemma (3.4), next to the packing
   bound it resembles;
 - `TauCeti/NumberTheory/Transcendental/`: the auxiliary function, the criterion, its consequences
@@ -497,11 +496,12 @@ Over a number field `K`.
 
 A nonzero algebraic integer `α` satisfies `1 ≤ ‖σ α‖ · house α ^ ([K : ℚ] - 1)` at every embedding
 `σ`, since its field norm is a nonzero integer, by `NumberField.norm_norm_le_norm_mul_house_pow`.
-This is already in Tau Ceti as `NumberField.one_le_norm_mul_house_pow`
-(`TauCeti/NumberTheory/Height/House.lean`) and is not proved again under another name.
 (`one_le_house_of_isIntegral` is the weaker `1 ≤ house α`.) ⚠ Integrality is needed: `α = 1 / 2`
 in `ℚ` has `‖α‖ = 1 / 2`.
 *Needs:* Mathlib only.
+
+*In Tau Ceti:* `NumberField.one_le_norm_mul_house_pow`, in
+`TauCeti/NumberTheory/Height/House.lean`.
 
 ### 3.2 Sizes
 
@@ -547,9 +547,9 @@ Both over arbitrary finite index types. See *Exact supplier contracts* for the p
 ### 3.5 Siegel's lemma with a constant
 
 *Source:* Mathlib's `NumberField.house.exists_ne_zero_int_vec_house_le`. *Lean:*
-`NumberField.exists_siegelConstant_linear`, already in Tau Ceti
-(`TauCeti/NumberTheory/NumberField/SiegelsLemma.lean`); it is the linear form that
-IntegralIwasawaTheory §4.1b specifies, and it also allows a system with no equation.
+`NumberField.house.exists_const_ne_zero_int_vec_house_le`. IntegralIwasawaTheory §4.1b states the
+same bound for at least one unknown instead of at least one equation, so also for a system with no
+equation.
 
 There is `C ≥ 1`, depending only on `K`, such that every system `a` of linear equations over `𝓞 K`
 with at least one equation, at least twice as many unknowns as equations and entries of house at
