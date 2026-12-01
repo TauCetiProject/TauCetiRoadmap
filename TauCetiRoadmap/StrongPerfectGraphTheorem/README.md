@@ -184,6 +184,10 @@ Suggested homes: `TauCeti/Combinatorics/SimpleGraph/Perfect/Berge.lean` and
   `A` (§3.2). In the definition of a recalcitrant graph (p. 154), "`G` and `Gᶜ` are not line graphs"
   means that neither is the line graph of a bipartite graph (§7.5).
 
+  Two statements of CRST are read as follows. In CRST 7.1 (p. 92) the edges `e`, `f` are distinct
+  (§5.1). In CRST 18.3 (p. 184) both conclusions that follow the assumption that at least two
+  vertices of `P` are `Y`-complete are under that assumption (§9.3).
+
 ## Layer 1: Berge graphs
 
 ### 1.1 Induced paths and holes
@@ -351,16 +355,19 @@ on `ω` colours the graph.
 
 ### 2.2 Clique blow-ups and weighted covers
 
-For `w : V → ℕ` define the *clique blow-up* `G_w` on `Σ v, Fin (w v)`: `(v, i)` and
-`(u, j)` are adjacent when `v = u` and `i ≠ j`, or `G.Adj v u`. A vertex of weight `0` is deleted
+For `w : V → ℕ` define the *clique blow-up* `G_w` on `Σ v, Fin (w v)`: two distinct vertices
+`(v, i)` and `(u, j)` are adjacent when `v = u` or `G.Adj v u`. A vertex of weight `0` is deleted
 and a vertex of weight `k` becomes a clique of `k` vertices with the same neighbours. No finiteness
 is needed for the first two statements.
 
 - A clique blow-up of a perfect graph is perfect. Route: a finite induced subgraph of the blow-up
   is isomorphic to a graph obtained from a finite induced subgraph of `G` by repeated replication,
   and PerfectAndChordalGraphs §4.1 applies at each step.
-- A clique of `G_w` projects to a clique `K` of `G`, and the largest size of a clique of the
-  blow-up is the largest *weight* `∑ v ∈ K, w v` of a clique `K` of `G`.
+- A clique of `G_w` projects to a clique of `G`, and the preimage of a finite clique `K` of `G` is
+  a clique of `G_w` with `∑ v ∈ K, w v` elements, the *weight* of `K`. So, for every `k`, every
+  finite clique of `G_w` has at most `k` elements if and only if every finite clique of `G` has
+  weight at most `k`. When the weights of the finite cliques of `G` are bounded, in particular when
+  `V` is finite, `ω(G_w)` is the largest of them.
 - The weighted cover theorem (Lovász; in the form of Chvátal–Sbihi, "The Homogeneous Pair Lemma"):
   let `G` be finite and perfect, `w : V → ℕ`, and `k` a number such that every clique of `G` has
   weight at most `k`. Then there are stable sets `S₁, …, S_k` of `G`, not necessarily distinct or
@@ -375,6 +382,10 @@ is needed for the first two statements.
   vertices cannot be covered once each by two stable sets.
 - On the path `0 1 2` with `w = (1, 2, 1)` the largest weight of a clique is `3`, and `{0, 2}, {1},
   {1}` is a cover.
+- The weights need not be bounded on an infinite type: in the complete graph on `ℕ` with `w = 1`
+  the finite cliques have every weight, and Mathlib's `cliqueNum` of the blow-up, the supremum in
+  `ℕ` of an unbounded set, is `0`. The statement with a bound `k` holds there, and the one about
+  `ω(G_w)` does not apply.
 
 *Needs:* PerfectAndChordalGraphs §2.1, §4.1; Mathlib `SimpleGraph.Coloring`,
 `SimpleGraph.Coloring.isIndepSet_colorClass`, `SimpleGraph.cliqueNum`.
@@ -446,8 +457,9 @@ deletion disconnects the graph is a star cutset. Prove, for a finite minimal imp
 Prove `isPerfect_lineGraph`: if `B` is bipartite then `B.lineGraph` is perfect (König; CRST, p. 53).
 No finiteness is assumed. Its complement is then perfect by PerfectAndChordalGraphs §4.2.
 
-- Stars and triangles: in a graph without triangles, a set of pairwise meeting edges has a common
-  end. So a clique of the line graph of a triangle-free graph `B` is a set of edges at one vertex.
+- Stars and triangles: in a graph without triangles, a nonempty set of pairwise meeting edges has a
+  common end. So a nonempty clique of the line graph of a triangle-free graph `B` is a set of edges
+  at one vertex; the empty clique is excluded because the vertex type of `B` may be empty.
 - For a finite set `s` of edges of `B`, let `B_s` be the graph with edge set `s`. Then
   `B.lineGraph[s]` is isomorphic to `B_s.lineGraph`, `B_s` is bipartite, `ω(B_s.lineGraph)` is the
   largest degree `Δ(B_s)`, and `χ(B_s.lineGraph) ≤ Δ(B_s)` by the next statement.
@@ -1009,9 +1021,10 @@ images are exactly the branch-vertices of `H` and the tracks `T_uv` are exactly 
 graph (CRST, p. 74).
 
 The line graph turns tracks into paths: the edge sets of the tracks of `H` with at least one edge
-are exactly the vertex sets of the paths of `H.lineGraph`, a track of length `k` giving a path of
-length `k − 1`; two tracks are vertex-disjoint if and only if the two paths are vertex-disjoint with
-no edge between them (CRST, p. 74).
+are exactly the vertex sets of the paths of `H.lineGraph`, which are induced paths as everywhere
+from Layer 3 on, a track of length `k ≥ 1` giving a path of length `k − 1`; two tracks with at least
+one edge each are vertex-disjoint if and only if the two paths are vertex-disjoint with no edge
+between them (CRST, p. 74).
 
 `J` *appears in* `G` when there is a bipartite subdivision `H` of `J` with `H.lineGraph ⊴ G`; the
 pair of `H` and the induced embedding is an *appearance* of `J` in `G`, written `L(H)`, and the
@@ -1040,8 +1053,8 @@ Prove:
   Route: a cycle in the graph with one vertex deleted, and a fan of three paths from that vertex to
   the cycle (Tau Ceti `SimpleGraph.IsVertexConnected.exists_fan`).
 - CRST 7.1 (p. 92): if `c₁`, `c₂` are adjacent vertices of a `3`-connected graph `J` and `e`, `f`
-  are edges at `c₁` other than `c₁c₂`, then there are three tracks from `c₁` to `c₂`, pairwise
-  disjoint except for their ends, with first edges `c₁c₂`, `e`, `f`. Route: `J ∖ {c₁}` is
+  are two distinct edges at `c₁` other than `c₁c₂`, then there are three tracks from `c₁` to `c₂`,
+  pairwise disjoint except for their ends, with first edges `c₁c₂`, `e`, `f`. Route: `J ∖ {c₁}` is
   `2`-connected (Tau Ceti `SimpleGraph.IsVertexConnected.induce_compl`), so the fan lemma in it
   joins `c₂` to the ends other than `c₁` of `e` and `f` by two paths meeting only in `c₂`; with `e`,
   `f` and the edge `c₁c₂` these are the three tracks.
@@ -1094,6 +1107,12 @@ Prove:
   `K_{3,3}` in itself.
 - The line graph of a track on `k + 1` vertices is a path on `k` vertices; the line graph of a cycle
   of length `k` is a cycle of length `k`, so even cycles of a bipartite `H` give even holes.
+- The paths in the correspondence between tracks and paths are induced. The line graph of the star
+  `K_{1,3}` is a triangle; its three vertices are the vertices of a Mathlib path of length two,
+  which is not induced, and no track of the star uses all three edges. A track of length `0` gives
+  no path, and it meets every track through its vertex.
+- In CRST 7.1 the edges `e`, `f` are distinct: three tracks from `c₁` to `c₂` that are pairwise
+  disjoint except for their ends have three different first edges.
 - A graph with two vertices of degree three joined by three internally disjoint tracks has no
   `3`-connected graph of which it is a subdivision; it is not cyclically `3`-connected.
 
@@ -1112,7 +1131,8 @@ Prove:
   for every edge `uv ∈ A₁ ∪ A₂` and that no vertex is incident with all edges of `A₁ ∪ A₂`. Then
   there is a track with first edge in `A₁`, second edge in `B₁`, last vertex `c₂` and last edge in
   `A₂`, or a track with first edge in `A₂`, second edge in `B₂`, last vertex `c₁` and last edge in
-  `A₁`.
+  `A₁`. In the first case `c₁` is the second vertex of the track, being the common end of its first
+  two edges, and in the second case `c₂` is.
 - CRST 5.7 (p. 77), about a graph `H` only: let `H` be bipartite and cyclically `3`-connected and `X
   ⊆ E(H)` such that no track of even length at least four has its two end-edges in `X` and no other
   edge in `X`. Then one of the following holds:
@@ -1271,7 +1291,7 @@ applied to a hole through `R′` and a track of `H` returning from `b₂` to `b�
   cyclically `3`-connected (§5.1), so a prism is not an appearance of a `3`-connected graph by
   virtue of this description.
 
-*Needs:* §5.1, §5.2, §5.3, §4.1, §4.2, §4.4.
+*Needs:* §5.1, §5.2, §5.3, §4.1, §4.2, §4.3, §4.4.
 
 ### 5.5 Strip systems
 
@@ -1436,9 +1456,14 @@ every edge between the strips and the antistrips. `L` is *maximal* when no stria
 
 Prove:
 
-- A degenerate appearance of `K₄` is a knot, with `Q₁`, `Q₂` of length one (CRST, p. 108), and the
-  two notions of "local" agree on it; a set resolves the knot if and only if it saturates the
-  appearance and meets both `V(P₁)` and `V(P₂)` (**CRST 9.2**, p. 109).
+- A degenerate appearance of `K₄` is a knot, with `Q₁`, `Q₂` of length one (CRST, p. 108): the four
+  branches of length one are the edges of a cycle of length four of `H`, `Q₁` and `Q₂` are its two
+  pairs of opposite edges, and `P₁`, `P₂` are the paths of `L(H)` on the other two branches. The two
+  notions of "local" agree on it; a set resolves the knot if and only if it saturates the appearance
+  and meets both `V(P₁)` and `V(P₂)` (**CRST 9.2**, p. 109). Conversely, in any graph, Berge or not,
+  a knot in which `Q₁`, `Q₂` have length one and `P₁`, `P₂` have odd length induces a degenerate
+  appearance of `K₄` of which it is the knot in this way; in a Berge graph every knot with `Q₁`,
+  `Q₂` of length one is of this kind, by CRST 9.1.
 - **CRST 9.1** (p. 108). In a knot in a Berge graph all four of `P₁, P₂, Q₁, Q₂` have odd length,
   and both `P₁`, `P₂` have length one or both `Q₁`, `Q₂` have length one.
 - **CRST 9.3** (p. 109), in corrected form. Let `(P₁, P₂, Q₁, Q₂)` be a knot inducing `K`, and
@@ -1493,6 +1518,10 @@ Prove:
 - In a knot the eight ends form a cycle `a₁ x₁ a₂ y₂ b₁ y₁ b₂ x₂` of adjacencies between the ends of
   the paths and the ends of the antipaths; exchanging the two paths and renaming, or the two
   antipaths, preserves the definition.
+- The converse of CRST 9.2 needs the paths to be odd: with `Q₁ = x₁ y₁`, `Q₂ = x₂ y₂` of length one,
+  `P₂ = a₂ b₂` and `P₁ = a₁ m b₁` of length two, the conditions of a knot determine a graph on nine
+  vertices, not Berge, in which `x₁ a₁ m b₁ y₂` is an induced 5-cycle, so it is not the line graph
+  of a bipartite graph.
 
 *Needs:* §5.1 to §5.5, §4.1, §4.2.
 
@@ -1504,8 +1533,8 @@ Prove:
   Pᵢ*, {bᵢ})` and the antistrips `({xⱼ}, Qⱼ*, {yⱼ})` form a striation with `m = n = 2`. The rungs
   and antirungs are the four paths and antipaths, odd by CRST 9.1; each strip is parallel to each
   antistrip except that `P₂` and `Q₂` are co-parallel, so the two strips agree on `Q₁` and disagree
-  on `Q₂`. With the first statement of §6.1, a graph with a degenerate appearance of `K₄` has a
-  striation.
+  on `Q₂`. With the first statement of §6.1, a Berge graph with a degenerate appearance of `K₄` has
+  a striation, whose vertex set is that of the appearance.
 - Disconnected graphs: a Berge graph on at least five vertices that is not connected and has an edge
   admits a balanced skew partition. Route: choose an edge `uv` such that `V ∖ {u, v}` is not
   connected, any edge when there are at least three components and an edge of a component with at
@@ -1687,7 +1716,7 @@ of this route, used again in CRST's proofs of 12.1 and 12.5 (§7.2), and not tar
 - A strip with one rung is not step-connected: no vertex is in a step.
 - In the prism with lengths `(1, 1, 1)` the same strip has the banister `a₃b₃` of length one.
 
-*Needs:* §6.1, §6.3, §5.1, §5.4, §4.1, §4.2, §4.4.
+*Needs:* §6.1, §6.3, §5.1, §5.4, §4.1, §4.2, §4.3, §4.4.
 
 ### 7.2 Staircases and 2-breakers
 
@@ -1748,7 +1777,7 @@ Prove, for a Berge graph `G` in which `K₄` does not appear and which has no ev
   the four sets of the definition of "local", since `V(S)` and `V(R₀)` are disjoint and `A ∪ {a₀}`
   does not meet `B`.
 
-*Needs:* §7.1, §6.1, §5.1, §5.4, §4.1, §4.2, §4.4.
+*Needs:* §7.1, §6.1, §5.1, §5.4, §4.1, §4.2, §4.3, §4.4.
 
 ### 7.3 Right-sequences and 3-breakers
 
@@ -1785,7 +1814,7 @@ and no 2-breaker, and a strongly maximal staircase `K`:
 - In the staircase of the prism with lengths `(1, 1, 3)` there is no vertex outside, so there is no
   3-breaker.
 
-*Needs:* §7.2, §7.1, §4.1, §4.2, §4.4.
+*Needs:* §7.2, §7.1, §4.1, §4.2, §4.3, §4.4.
 
 ### 7.4 The long odd prism and step 5
 
@@ -2003,10 +2032,14 @@ Layers 1 to 7.
 A *wheel* in `G` is a pair `(C, Y)` such that `C` is a hole of length at least six, `Y` is a
 nonempty anticonnected set disjoint from `V(C)`, and two disjoint edges of `C` are `Y`-complete. `C`
 is the *rim* and `Y` the *hub*. A *segment*, or `Y`-segment, of a path or hole `H` is a maximal path
-of `H` all of whose vertices are `Y`-complete. The wheel is *odd* when some segment of `C` has odd
+of `H` all of whose vertices are `Y`-complete. Here, as everywhere from Layer 3 on, a path is an
+induced path of `G`: a path of a hole `C` is a path of `G` all of whose vertices and edges are
+vertices and edges of `C`, so it has at most `#V(C) − 1` vertices, and two adjacent vertices of `C`
+are joined by exactly one path of `C`, the edge between them. Maximality is among the paths of `H`
+all of whose vertices are `Y`-complete. The wheel is *odd* when some segment of `C` has odd
 length. Two distinct vertices of the rim have the *same wheel-parity* when some path of the rim
 joining them contains an even number of `Y`-complete edges, and *opposite wheel-parity* otherwise
-(CRST, p. 166).
+(CRST, pp. 53 and 166).
 
 Define `F₇`: the `G ∈ F₆` such that neither `G` nor `Gᶜ` has an odd wheel (CRST, pp. 58–59). Prove:
 
@@ -2033,16 +2066,27 @@ Define `F₇`: the `G ∈ F₆` such that neither `G` nor `Gᶜ` has an odd whee
   3. the vertices of `C` can be numbered `p₁, …, pₙ` in order so that `p₁, p₂, p₃` are `Y`-complete
      and there is a path `p₁ f₁ ⋯ f_k p₃` with `f₁, …, f_k ∈ F` such that there are no edges between
      `{f₁, …, f_k}` and `{p₄, …, pₙ}`.
+- Noncomplete vertices of an odd wheel (CRST, pp. 166 and 173–174). In a Berge graph the rim of an
+  odd wheel `(C, Y)` has two nonadjacent vertices of opposite wheel-parity that are not
+  `Y`-complete. Route: if every vertex of `C` were `Y`-complete, the segments would be the paths `C
+  ∖ x`, of even length `#V(C) − 2`; so some vertex of `C` is not `Y`-complete. The segments are
+  then the maximal runs of consecutive `Y`-complete vertices of the rim, and every `Y`-complete
+  edge lies in one of them; the number of these edges is even by CRST 2.3, so at least two
+  segments are odd. Take two odd segments with only even segments between them in one direction of
+  the rim: the vertices that follow them in that direction are not `Y`-complete, are nonadjacent,
+  and have opposite wheel-parity.
 - **CRST 16.3** (p. 173), step 7. If `G ∈ F₆` has an odd wheel, then `G` admits a balanced skew
   partition. Hence every recalcitrant graph belongs to `F₇`.
 
 Route for CRST 16.3 (CRST, pp. 173–174): choose an odd wheel `(C, Y)` with `Y` maximal and, subject
-to that, with the fewest `Y`-complete edges on `C`. By 16.1 and CRST 2.10, no vertex that is not
-`Y`-complete has nonadjacent neighbours in `C` of opposite wheel-parity. Let `X` be the set of
-`Y`-complete vertices. By CRST 15.2 either `G` admits a balanced skew partition, or the set of
-vertices outside `X ∪ Y` is connected; in the second case a minimal connected subset of it joining
-two vertices of `C` of opposite wheel-parity is a path, and 16.2 turns it into an odd wheel with hub
-`Y` and fewer `Y`-complete edges.
+to that, with the fewest `Y`-complete edges on `C`. By 16.1 and CRST 2.10, no vertex outside `V(C) ∪
+Y` that is not `Y`-complete has nonadjacent neighbours in `C` of opposite wheel-parity. The rim has
+two vertices of opposite wheel-parity that are not `Y`-complete, by the statement before 16.3. Let
+`X` be the set of `Y`-complete vertices. By CRST 15.2 either `G` admits a balanced skew partition,
+or the set of vertices outside `X ∪ Y` is connected; in the second case a minimal connected subset
+`F` of it such that two vertices of the rim of opposite wheel-parity, not `Y`-complete, have
+neighbours in `F`, is a path and contains no vertex of `C`, and 16.2 turns it into an odd wheel
+with hub `Y` and fewer `Y`-complete edges.
 
 Note on the printed proof of 16.1 (pp. 166–169). In its claim (1), a set `Y′ ⊆ Y` is chosen minimal
 among the anticonnected sets with an odd number of `Y′`-complete edges on a path `P`; the next step
@@ -2058,13 +2102,22 @@ the length of the arc, the arc of length two needing an argument of its own.
   5}, {0, 1, 3, 4, y})`.
 - With `y` adjacent to `0, 1, 2` only, the complete edges `01`, `12` are not disjoint and `(C, {y})`
   is not a wheel.
-- If every vertex of `C` is `Y`-complete, the segments are the paths of `C` on all its vertices, of
-  odd length, so the wheel is odd; a path has no closing edge, and the hole is not a segment of
-  itself.
+- If every vertex of `C` is `Y`-complete, the segments are the paths `C ∖ x` for `x ∈ V(C)`, of
+  length `#V(C) − 2`: a walk along `C` through all its vertices is a Mathlib path and is not
+  induced, its ends being adjacent, and the hole is not a path. In a Berge graph this length is
+  even, so the wheel is not odd: `cycleGraph 6` with a vertex `y` adjacent to all six is a wheel
+  `(C, {y})` whose segments have length four. It has the balanced skew partition `({0, 3}, {1, 2,
+  4, 5, y})`.
+- In the odd wheel on `cycleGraph 6` with `y` adjacent to `0, 1, 3, 4`, the odd segments are `01`
+  and `34`, and the vertices `2` and `5` that follow them are not `Y`-complete, are nonadjacent,
+  and have opposite wheel-parity: each of the two paths of the rim between them has one
+  `Y`-complete edge.
 - By CRST 2.3 a hole has an even number of `Y`-complete edges or exactly two adjacent `Y`-complete
   vertices; a wheel has at least four `Y`-complete vertices, so the two paths of the rim between
   nonadjacent vertices have numbers of complete edges of the same parity, and wheel-parity is well
-  defined for them.
+  defined for them. Two adjacent vertices of the rim are joined by one path of the rim only, the
+  edge between them, so they have opposite wheel-parity exactly when both are `Y`-complete (CRST,
+  proof of 16.2, p. 169).
 
 *Needs:* §8.1, §8.2, §4.1 to §4.4.
 
@@ -2130,11 +2183,12 @@ for `G ∈ F₇`:
   form for paths of `G ∖ (X ∪ Y)` in which the statement is used.
 - **CRST 18.3** (p. 184), in corrected form. Let `X`, `Y` be disjoint nonempty anticonnected sets,
   complete to each other, and `P = p₁ ⋯ pₙ` a path of `G ∖ (X ∪ Y)` with `n ≥ 5` such that `p₁`,
-  `pₙ` are the only `X`-complete vertices of `P`. Then `P` has even length. If at least two vertices
-  of `P` are `Y`-complete and `P′` is a maximal subpath of `P` none of whose internal vertices is
-  `Y`-complete, of length at least two, then the length of `P′` has the parity of the number of ends
-  of `P′` that belong to `{p₁, pₙ}` and are not `Y`-complete. Moreover the number of `Y`-complete
-  edges of `P` has the parity of the number of elements of `{p₁, pₙ}` that are `Y`-complete.
+  `pₙ` are the only `X`-complete vertices of `P`. Then `P` has even length. Assume in addition that
+  at least two vertices of `P` are `Y`-complete; both of the following conclusions are under this
+  assumption. If `P′` is a maximal subpath of `P` none of whose internal vertices is `Y`-complete,
+  and `P′` has length at least two, then the length of `P′` has the parity of the number of ends of
+  `P′` that belong to `{p₁, pₙ}` and are not `Y`-complete. And the number of `Y`-complete edges of
+  `P` has the parity of the number of elements of `{p₁, pₙ}` that are `Y`-complete.
 - **CRST 18.4** (p. 184). In a pseudowheel `(X, Y, P)`, the path `P` contains an odd number, at
   least three, of `Y`-complete edges, and has length at least six.
 - **CRST 18.7** (p. 190), step 8. If `G ∈ F₇` has a pseudowheel, then `G` admits a balanced skew
@@ -2151,6 +2205,11 @@ lemmas are steps of this route, not targets.
   maximal subpath without `Y`-complete internal vertices, of length one, with no end that is not
   `Y`-complete; the statement without the restriction would say that `1` is even, while the last
   sentence of 18.3 and 18.4 require `Y`-complete edges.
+- The assumption of two `Y`-complete vertices in CRST 18.3 is needed for the count of `Y`-complete
+  edges: on the path `0 1 2 3 4` with a vertex `5` adjacent to `0`, `4` and a vertex `6` adjacent
+  to `0`, `5`, take `X = {5}` and `Y = {6}`. The graph is in `F₇`, the hypotheses on `X` and `P`
+  hold, `0` is the only `Y`-complete vertex of `P`, and `P` has no `Y`-complete edge, while one
+  element of `{p₁, pₙ}` is `Y`-complete.
 - A wheel `(C, Y)` with a segment `uv` of length one gives the pseudowheel `({u}, Y, C ∖ u)` read
   from `v`: the two neighbours of `u` on `C` are the ends of the path (CRST, p. 182).
 - In a pseudowheel `p₁` and `pₙ` are nonadjacent, being ends of an induced path with at least five
@@ -2225,8 +2284,9 @@ in which `x₂` is adjacent to `y` is treated separately.
 - The definition of a wheel system is symmetric in `x₀` and `x₁`.
 - From a wheel `(C, Y)` with three consecutive `Y`-complete vertices `x₀, z, x₁`, the pair `(z, V(C)
   ∖ {x₀, z, x₁})` is a frame and `x₀, x₁` is a wheel system of height one with respect to it: the
-  rest of the rim is a path, `x₀` and `x₁` have a neighbour at each end of it, and no vertex of it
-  is adjacent to both, the hole having length at least six (CRST, p. 192).
+  rest of the rim is a path on at least three vertices, `x₀` is adjacent to one end of it and to no
+  other vertex of it, `x₁` is adjacent to the other end and to no other vertex of it, and so no
+  vertex of it is adjacent to both, the hole having length at least six (CRST, p. 192).
 - In CRST 19.2 the hypothesis that `x₂` is not `Y`-complete forces `Y` to be nonempty, every vertex
   being complete to the empty set.
 
@@ -2247,8 +2307,8 @@ that for every hole `C` of length at least six no vertex has three consecutive n
 and the same holds in `Gᶜ` (CRST, pp. 58–59). Prove:
 
 - `F₉` and `F₁₀` are closed under induced subgraphs, isomorphism and complementation.
-- **CRST 22.3 to 22.5** (pp. 215–218). In a graph of `F₈` without balanced skew partition, an
-  optimal wheel has no kite, and no vertex of its rim has a tail.
+- **CRST 22.3** (p. 215) and **CRST 22.5** (p. 218). In a graph of `F₈` without balanced skew
+  partition, an optimal wheel has no kite (22.3), and no vertex of its rim has a tail (22.5).
 - **CRST 23.2** (p. 219), step 9. A graph of `F₈` that admits no balanced skew partition has no
   wheel. Hence every recalcitrant graph belongs to `F₉`.
 - **CRST 23.4** (p. 222), step 10. If `G ∈ F₉` admits no balanced skew partition and `C` is a hole
@@ -2260,13 +2320,15 @@ and the same holds in `Gᶜ` (CRST, pp. 58–59). Prove:
 In CRST 23.2 and 23.4 the appeal to a general skew partition is through CRST 15.1: a graph of `F₆`
 without balanced skew partition has no skew partition.
 
-Route (CRST, pp. 214–222). On the way to 22.3 to 22.5, 23.2 and 23.4, CRST prove four lemmas that
-are steps of these routes and not targets: 22.1 and 22.2 (pp. 214–215), the extension of a wheel
-system to one with hub `Y` in a graph of `F₈` without balanced skew partition, and its combination
-with 19.1; 23.1 (p. 219), a path through three consecutive `Y`-complete vertices of an optimal
-wheel, used for 23.2; and 23.3 (p. 221), which excludes, in a graph of `F₉` without balanced skew
-partition, a vertex complete to a wheel system and to its `z` with a neighbour in `A_s`, used for
-23.4.
+Route (CRST, pp. 214–222). On the way to 22.3, 22.5, 23.2 and 23.4, CRST prove five lemmas that are
+steps of these routes and not targets: 22.1 and 22.2 (pp. 214–215), the extension of a wheel system
+to one with hub `Y` in a graph of `F₈` without balanced skew partition, and its combination with
+19.1; 22.4 (p. 216), by which the neighbour `y` of `z` in a tail for `z`, for an optimal wheel
+without kite, has a neighbour in `A_t ∪ {x_{t+1}}` for every wheel system `x₀, …, x_{t+1}` with hub
+`Y ∪ {y}` over the frame `(z, V(C) ∖ {z, x₀, x₁})`, used for 22.5; 23.1 (p. 219), a path through
+three consecutive `Y`-complete vertices of an optimal wheel, used for 23.2; and 23.3 (p. 221), which
+excludes, in a graph of `F₉` without balanced skew partition, a vertex complete to a wheel system
+and to its `z` with a neighbour in `A_s`, used for 23.4.
 
 **Checks.**
 - A vertex of a hole `C` of length at least six has exactly two neighbours in `C`, and they are not
@@ -2329,12 +2391,22 @@ union with `v` gives a larger family. So the union is `V`, the complement of `G`
 components, and `G` is complete by CRST 15.2.
 
 Notes on the printed proofs. In 24.4 (pp. 224–226) the reduction "from the minimality of `F` there
-are, up to symmetry, three cases" is stated without argument and is a lemma to be proved: for a
-minimal connected `F` containing an `Xᵢ`-complete vertex for each `i`, the three vertices are placed
-on `F` in one of three ways. In 24.7 (pp. 226–227) three steps are to be read as follows: the
-antipath `x₁ p₂ Q p₁ x₂` has length at least four, hence contains an antipath of length four, which
-the last sentence of 24.6 excludes; 24.5 is not what applies; in the last sentence the hole is `x₂ f
-P f′ x₁ x₂` with the outside vertex `x₁′`; and the hole `x₂ x₁ f′ P f x₁′ x₂` is only known to have
+are, up to symmetry, three cases" is stated without argument and is a lemma to be proved, about a
+minimal connected set `F` containing an `Xᵢ`-complete vertex for each `i`, no vertex of which is
+complete to two of the sets. After a permutation of the indices, either `F` has exactly one
+`Xᵢ`-complete vertex `vᵢ` for each `i` and is the union of three paths from the `vᵢ` to a common end
+`u ≠ v₁, v₂, v₃`, of length at least one, which pairwise meet only in `u` and have no edges between
+them except at `u`; or `F` has exactly one `Xᵢ`-complete vertex `vᵢ` for each `i` and is the union
+of three pairwise disjoint paths from `vᵢ` to `uᵢ`, possibly of length zero, with `uᵢuⱼ` the only
+edge between the `i`-th and the `j`-th; or `F` is the vertex set of a path between its only
+`X₁`-complete vertex and its only `X₂`-complete vertex. In the second case the antipath `Q₁` has
+length two, not one as printed, and in the third case claim (1) gives that `n` is even, not odd. In
+24.3 (p. 224) the hole through `x` has length at least five by the choice of `i`, hence at least six
+because `G` is Berge. In 24.7 (pp. 226–227) three steps are to be read as follows: the antipath `x₁
+p₂ Q p₁ x₂` has length at least four, hence contains an antipath of length four, which the last
+sentence of 24.6 excludes; 24.5 is not what applies; in the last sentence the hole is `x₂ f P f′ x₁
+x₂` with the outside vertex `x₁′`, it may have length four, and the contradiction with 24.6 is then
+that `x₁′` has no third neighbour in it; and the hole `x₂ x₁ f′ P f x₁′ x₂` is only known to have
 length at least five, which suffices when 24.6 is applied with a vertex of `X₃`.
 
 **Checks.**
@@ -2387,7 +2459,9 @@ so it is basic after all.
 
 Prove:
 
-- `not_isMinimumImperfect`: no graph is minimum imperfect (CRST, proof of 1.2, p. 56).
+- `not_isMinimumImperfect`: no graph is minimum imperfect (CRST, proof of 1.2, p. 56). The
+  statement has no finiteness hypothesis of its own: finiteness of the vertex type is part of the
+  definition of a minimum imperfect graph (§1.4).
 - `isPerfect_iff_isBerge`, **CRST 1.2** (p. 52; Trotignon, Theorem 1.1, p. 3): a graph is perfect if
   and only if it is Berge. No finiteness is assumed.
 - `forall_chromaticNumber_induce_eq_cliqueNum_iff`: for a finite graph `G`, `χ(G[s]) = ω(G[s])` for
@@ -2452,7 +2526,7 @@ either keeps its Apache-2.0 attribution and is coordinated with its authors.
   vertices. Internally it uses its own vocabulary: paths and holes are lists of vertices, and a
   separate module translates to Mathlib's notions. Its file `docs/NOTES_ON_THE_PAPER.md` lists the
   places where the printed text needed repair; the three corrected statements and the two readings
-  in the Conventions above, the enlargement lemma of §5.2, the use of Dirac's theorem in CRST 5.3,
+  of definitions in the Conventions above, the enlargement lemma of §5.2, the use of Dirac's theorem in CRST 5.3,
   the hypothesis of an edge in §6.2 and the points in the notes on printed proofs in §5.2, §5.4,
   §9.1, §9.4 and §10.1 are recorded there. It exhibits a Berge graph on eleven vertices in which the
   printed fourth outcome of CRST 9.3 fails.

@@ -272,7 +272,8 @@ theorem IsBerge.isBasic_or_decomposition [Finite V] {G : SimpleGraph V} (hG : Is
       (∃ A B, IsProperHomogeneousPair G A B) ∨ ∃ A B, IsBalancedSkewPartition G A B := by
   sorry
 
-/-- 10.3 There is no minimum imperfect graph. -/
+/-- 10.3 There is no minimum imperfect graph. No `Finite V` instance is assumed: finiteness is a
+conjunct of `IsMinimumImperfect`. -/
 theorem not_isMinimumImperfect (G : SimpleGraph V) : ¬IsMinimumImperfect G := by
   sorry
 
