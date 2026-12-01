@@ -8,12 +8,15 @@ name: Sync main
 # rebuild every candidate. So they are prepared here together and land together: the regenerated
 # files as one commit, the waiting reports as a second on top of it, `main` moved once to both.
 #
-# The dropdowns and the README list are regenerated after every merge that changes the set of
-# roadmaps, since issue forms have no templating and the copy would otherwise drift. That move pays
-# for the rest: the umbrellas and every waiting report go with it. Without it,
-#   * the umbrellas go once a day, at once when their own files or the generator change, and on
-#     demand;
-#   * reports go while the queue is empty or stuck, and once the oldest has waited six hours.
+# Whatever is waiting lands
+#   * while the queue is empty or stuck;
+#   * once a change to the dropdowns or the README list has waited two hours, or a report six;
+#   * at once for the umbrellas alone, which are regenerated once a day, when their own files or
+#     the generator change, and on demand;
+#   * on a dispatch by hand.
+# A new roadmap is therefore missing from the issue forms for up to two hours and one turn of the
+# schedule. Nothing reads those lists but people filing an issue: in the fortnight to 2026-11-29
+# the soonest anyone filed against a new roadmap was 2.8 hours after it was listed.
 #
 # `prepare` only makes the commit, as an object no branch points to. The move of `main` is the
 # TauCetiProgress gate's compare-and-swap, with the App that main's ruleset lists as a bypass actor
@@ -34,7 +37,7 @@ on:
       - ".github/scripts/gen_umbrella.py"
       - ".github/workflows/sync-main.yml"
   schedule:
-    # The reports held for the queue.
+    # Whatever a busy queue held back.
     - cron: "*/20 * * * *"
     # The umbrellas.
     - cron: "17 4 * * *"
@@ -62,7 +65,7 @@ jobs:
     outputs:
       onto: ${{ steps.commit.outputs.onto }}
       prs: ${{ steps.reports.outputs.prs }}
-      hold: ${{ steps.reports.outputs.hold }}
+      hold: ${{ steps.decide.outputs.hold }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -86,7 +89,7 @@ jobs:
           if ! git diff --cached --quiet -- "${lists[@]}"; then
             subject="sync roadmap dropdowns and README list"
           fi
-          # The umbrellas go with the dropdowns, and otherwise only when they are due.
+          # The umbrellas are regenerated with the dropdowns, and otherwise only when they are due.
           due=false
           case "$EVENT" in
             workflow_dispatch) due=true ;;
@@ -109,11 +112,84 @@ jobs:
           fi
           echo "subject=$subject" >> "$GITHUB_OUTPUT"
 
+      # Writes `go`, whether anything lands in this run, and `hold`, whether the gate is to look at
+      # the queue itself before it moves `main`.
+      #
+      # Every move of `main` outside the queue resets every merge-queue group, and a group needs
+      # about half an hour of quiet `main` to finish its build. Moves every ten or fifteen minutes
+      # starved the queue for hours (2026-11-09: #451 passed its group build four times and was reset
+      # each time). A queue counts as stuck when it has merged nothing for six hours and its oldest
+      # entry is at least that old; the age of the oldest entry alone cannot tell a stuck queue from
+      # a long one (on 2026-11-24 entries of a queue that was merging waited up to 17 hours).
+      - name: Decide whether anything lands now
+        id: decide
+        # Also when a generator failed: the run is red, and the reports are not held up by it.
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUBJECT: ${{ steps.regenerate.outputs.subject }}
+          EVENT: ${{ github.event_name }}
+          LISTS_WAIT_SECONDS: 7200
+          REPORT_WAIT_SECONDS: 21600
+          # Keep the same as `queue_stale_seconds` in `gate` below.
+          QUEUE_STALE_SECONDS: 21600
+        run: |
+          set -euo pipefail
+          out() { echo "$3"; { echo "go=$1"; echo "hold=$2"; } >> "$GITHUB_OUTPUT"; exit 0; }
+          age() { echo $(( now - $(date -u -d "$1" +%s) )); }
+          now=$(date -u +%s)
+          # Every open, non-draft progress report, oldest first. `--paginate` applies the filter to
+          # each page of the listing separately, so the filter prints one report per line and the
+          # lines of all pages are sorted together here.
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '.[] | select(.draft | not) | select(.head.ref | startswith("progress/")) | "\(.number) \(.head.sha) \(.created_at)"' \
+            | sort -n > "$RUNNER_TEMP/reports"
+          read -r _ _ first < "$RUNNER_TEMP/reports" || first=""
+          [ -n "$SUBJECT" ] || [ -n "$first" ] || out false false "nothing is waiting"
+          [ "$EVENT" != workflow_dispatch ] || out true false "run by hand: it lands whatever the queue holds"
+          q=$(gh api graphql -f query='query($o:String!,$n:String!){ repository(owner:$o,name:$n){ mergeQueue(branch:"main"){ entries(first:1){ totalCount nodes{ enqueuedAt } } } } }' \
+               -f o="${GITHUB_REPOSITORY%/*}" -f n="${GITHUB_REPOSITORY#*/}" --jq '.data.repository.mergeQueue.entries | "\(.totalCount) \(.nodes[0].enqueuedAt // "")"')
+          total=${q%% *}; oldest=${q#* }
+          # The later of the oldest entry's arrival and the queue's last merge. Both are UTC in the
+          # same format, so they compare as strings; `merged` is empty if the queue never merged.
+          since=$oldest; merged=""
+          if [ "$total" != 0 ]; then
+            merged=$(gh api "repos/$GITHUB_REPOSITORY/activity?ref=refs/heads/main&activity_type=merge_queue_merge&per_page=1" --jq '.[0].timestamp // ""')
+            if [[ "$merged" > "$since" ]]; then since=$merged; fi
+          fi
+          if [ "$total" = 0 ] || [ -z "$oldest" ] || [ "$(age "$since")" -ge "$QUEUE_STALE_SECONDS" ]; then
+            out true true "the queue is empty or stuck; the gate looks again at the moment it moves main"
+          fi
+          waiting="merge queue holds $total entr(y/ies) (oldest enqueued $oldest, last merge ${merged:-never})"
+          case "$SUBJECT" in
+            "") ;;
+            "sync umbrellas") out true false "$waiting; the umbrellas are due and go at once" ;;
+            *)
+              # How long the lists have been out of date: since the first move of `main` after they
+              # were last written. A merge commit's own date is when it joined the queue, so the
+              # moves are read from the activity log. A hundred entries are over two days of them.
+              synced=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=main&path=.github/ISSUE_TEMPLATE/1-intention.yml&per_page=1" --jq '.[0].commit.committer.date')
+              stale=$(gh api "repos/$GITHUB_REPOSITORY/activity?ref=refs/heads/main&per_page=100" \
+                        --jq '.[] | select(.actor.login != "tau-ceti-roadmap-sync[bot]") | .timestamp' \
+                      | while read -r at; do
+                          if [ "$(age "$at")" -lt "$(age "$synced")" ]; then echo "$at"; fi
+                        done | sort | sed -n 1p)
+              stale=${stale:-$synced}
+              if [ "$(age "$stale")" -ge "$LISTS_WAIT_SECONDS" ]; then
+                out true false "$waiting; the lists have been out of date since $stale and go now"
+              fi
+              waiting="$waiting; the lists wait since $stale" ;;
+          esac
+          if [ -n "$first" ] && [ "$(age "$first")" -ge "$REPORT_WAIT_SECONDS" ]; then
+            out true false "$waiting; the oldest report has waited since $first and goes now"
+          fi
+          out false false "$waiting${first:+; the oldest report waits since $first}"
+
       # Written through the API because a commit no branch points to cannot be pushed. Every file is
       # generated text, so each goes into the tree by its content.
       - name: Make the commit, without moving main
         id: commit
-        if: steps.regenerate.outputs.subject != ''
+        if: steps.regenerate.outputs.subject != '' && steps.decide.outputs.go == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           SUBJECT: ${{ steps.regenerate.outputs.subject }}
@@ -139,62 +215,15 @@ jobs:
           echo "made ${onto:0:7} on main ${base:0:7}: $SUBJECT"
           echo "onto=$onto" >> "$GITHUB_OUTPUT"
 
-      # Writes `prs`, a JSON list of at most fifty reports for the gate, oldest first, and `hold`,
-      # whether the gate is to look at the queue itself before it moves `main`.
-      #
-      # A report landing on `main` resets every merge-queue group, and a group needs about half an
-      # hour of quiet `main` to finish its build. Reports arriving every ten or fifteen minutes
-      # starved the queue for hours (2026-11-09: #451 passed its group build four times and was reset
-      # each time). So reports go only
-      #   * with the commit above, which moves `main` anyway;
-      #   * while the queue is empty, or has merged nothing for six hours with an oldest entry at
-      #     least that old (it is stuck for other reasons; the age of the oldest entry alone cannot
-      #     tell a stuck queue from a long one: on 2026-11-24 entries of a queue that was merging
-      #     waited up to 17 hours);
-      #   * once the oldest report has waited six hours, so that a queue which is never empty and a
-      #     set of roadmaps which does not change cannot hold reports back for good;
-      #   * on a dispatch by hand.
-      - name: Decide which reports go with it
+      # Writes `prs`, a JSON list of at most fifty reports for the gate, oldest first.
+      - name: Pick the reports that go
         id: reports
-        # Also when a generator failed: the run is red, and the reports are not held up by it.
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.decide.outputs.go == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
-          ONTO: ${{ steps.commit.outputs.onto }}
-          EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          none() { echo "$1"; { echo "prs=[]"; echo "hold=false"; } >> "$GITHUB_OUTPUT"; exit 0; }
-          # Every open, non-draft progress report, oldest first. `--paginate` applies the filter to
-          # each page of the listing separately, so the filter prints one report per line and the
-          # lines of all pages are sorted together here.
-          reports=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
-            --jq '.[] | select(.draft | not) | select(.head.ref | startswith("progress/")) | "\(.number) \(.head.sha) \(.created_at)"' \
-            | sort -n)
-          [ -n "$reports" ] || none "no open progress reports"
-          now=$(date -u +%s); hold=false
-          if [ -z "$ONTO" ] && [ "$EVENT" != workflow_dispatch ]; then
-            read -r _ _ first <<< "$reports"
-            q=$(gh api graphql -f query='query($o:String!,$n:String!){ repository(owner:$o,name:$n){ mergeQueue(branch:"main"){ entries(first:1){ totalCount nodes{ enqueuedAt } } } } }' \
-                 -f o="${GITHUB_REPOSITORY%/*}" -f n="${GITHUB_REPOSITORY#*/}" --jq '.data.repository.mergeQueue.entries | "\(.totalCount) \(.nodes[0].enqueuedAt // "")"')
-            total=${q%% *}; oldest=${q#* }
-            # The later of the oldest entry's arrival and the queue's last merge. Both are UTC in the
-            # same format, so they compare as strings; `merged` is empty if the queue never merged.
-            since=$oldest; merged=""
-            if [ "$total" != 0 ]; then
-              merged=$(gh api "repos/$GITHUB_REPOSITORY/activity?ref=refs/heads/main&activity_type=merge_queue_merge&per_page=1" --jq '.[0].timestamp // ""')
-              if [[ "$merged" > "$since" ]]; then since=$merged; fi
-            fi
-            if [ "$total" = 0 ] || [ -z "$oldest" ] || [ $(( now - $(date -u -d "$since" +%s) )) -ge 21600 ]; then
-              # The gate looks again at the moment it moves `main`. Keep its number of seconds, in
-              # `gate` below, the same as the one here.
-              hold=true
-            elif [ $(( now - $(date -u -d "$first" +%s) )) -lt 21600 ]; then
-              none "merge queue holds $total entr(y/ies) (oldest enqueued $oldest, last merge ${merged:-never}); the reports wait"
-            else
-              echo "the oldest report has waited since $first; the reports go whatever the queue holds"
-            fi
-          fi
+          now=$(date -u +%s)
           # A report the gate refused stays open for a human, and the gate comments on every
           # refusal. So a refused report is not offered again while its head is one that was
           # refused less than a day ago. After a day it is offered once more: some refusals
@@ -220,9 +249,9 @@ jobs:
               continue
             fi
             keep=$(jq -c --argjson n "$number" '. + [$n]' <<< "$keep")
-          done <<< "$reports"
-          echo "reports for the gate: $keep (hold: $hold)"
-          { echo "prs=$keep"; echo "hold=$hold"; } >> "$GITHUB_OUTPUT"
+          done < "$RUNNER_TEMP/reports"
+          echo "reports for the gate: $keep"
+          echo "prs=$keep" >> "$GITHUB_OUTPUT"
 
   gate:
     needs: prepare

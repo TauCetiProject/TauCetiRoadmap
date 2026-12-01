@@ -19,7 +19,10 @@ templating, so the dropdown copies cannot be removed.
 The [`sync-main`](../workflows/sync-main.yml) workflow
 runs `--fix` after every merge to `main` that changes the roadmap set and
 lands the result, so contributors never update the dropdowns or remember to
-list a new roadmap themselves. If they did already write a README line (with a
+list a new roadmap themselves. The result lands at once while the merge queue
+is empty, and otherwise within about two hours, together with the waiting
+progress reports: each move of `main` outside the queue makes it rebuild every
+candidate. If they did already write a README line (with a
 nicer title than the heading), the heal sees no gap and leaves it untouched.
 
 ### One-time setup for the auto-commit
