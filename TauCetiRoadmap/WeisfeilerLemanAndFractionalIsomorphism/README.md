@@ -2,23 +2,23 @@
 
 **Summary.** Colour refinement (the one-dimensional Weisfeiler–Leman method) colours the
 vertices of a finite simple graph round by round, a vertex's new colour recording the multiset
-of its neighbours' colours. Two graphs on the same finite vertex set are *fractionally
-isomorphic* when a doubly stochastic real matrix `X` satisfies `A_G X = X A_H`, a linear
-relaxation of a permutation matrix conjugating one adjacency matrix to the other. This roadmap
-proves that the combinatorial, linear-algebraic and homomorphism-counting descriptions of the
-graphs colour refinement cannot tell apart are the same, and which graphs it identifies:
+of its neighbours' colours. Finite graphs `G` on `V` and `H` on `W` are *fractionally
+isomorphic* when a nonnegative real `V × W` matrix `X` with all row and column sums `1`
+satisfies `A_G X = X A_H`, a linear relaxation of a bijection `V ≃ W` carrying one graph onto
+the other. This roadmap proves that the combinatorial, linear-algebraic and homomorphism-counting
+descriptions of the graphs colour refinement cannot tell apart are the same, and which graphs it
+identifies:
 
-- **Tinhofer, Ramana–Scheinerman–Ullman.** For graphs `G` and `H` on the same finite vertex set,
-  fractional isomorphism, the existence of a common equitable colouring (equal class sizes and
-  equal neighbour counts between colour classes), and colour refinement not distinguishing `G`
-  from `H` are equivalent. Fractionally isomorphic graphs have the same main eigenvalues and,
-  on a nonempty vertex set, the same largest adjacency eigenvalue.
-- **Homomorphism counts.** On the same finite vertex set, `G` and `H` are fractionally
-  isomorphic exactly when every finite tree has as many homomorphisms into `G` as into `H`
-  (Dell–Grohe–Rattan), and equal homomorphism counts from all paths mean exactly that
-  `A_G X = X A_H` has a real solution with unit row and column sums. Two finite graphs are
-  isomorphic exactly when they receive equally many homomorphisms from every graph with at
-  most as many vertices as the larger of the two (Lovász).
+- **Tinhofer, Ramana–Scheinerman–Ullman.** For finite graphs `G` and `H`, fractional isomorphism,
+  the existence of a common equitable colouring (equal class sizes and equal neighbour counts
+  between colour classes), and colour refinement not distinguishing `G` from `H` are equivalent.
+  Fractionally isomorphic graphs have the same main eigenvalues and, on nonempty vertex sets, the
+  same largest adjacency eigenvalue.
+- **Homomorphism counts.** Finite graphs `G` and `H` are fractionally isomorphic exactly when every
+  finite tree has as many homomorphisms into `G` as into `H` (Dell–Grohe–Rattan), and equal
+  homomorphism counts from all paths mean exactly that `A_G X = X A_H` has a real solution with unit
+  row and column sums. Two finite graphs are isomorphic exactly when they receive equally many
+  homomorphisms from every graph with at most as many vertices as the larger of the two (Lovász).
 - **Identification.** A graph whose vertices colour refinement eventually separates, and every
   forest, is isomorphic to each graph fractionally isomorphic to it (Arvind–Köbler–Rattan–
   Verbitsky).
@@ -33,19 +33,20 @@ Cai–Fürer–Immerman construction) is not treated here; Scope says where it i
 
 ## Conventions
 
-- **Graphs.** `G`, `H` are Mathlib `SimpleGraph`s on finite types with decidable adjacency;
-  `A_G = G.adjMatrix ℝ`. Fractional isomorphism, common equitable colourings, 1.1–1.4, 2.1, 2.2,
-  3.1 and 3.2 concern two graphs on one vertex type `V`; 2.3 and 2.4 allow two vertex types
-  `V`, `W`.
-- **Fractional isomorphism** (`FractionallyIsomorphic G H`): some `X` in Mathlib's
-  `doublyStochastic ℝ V` (nonnegative, all row and column sums `1`) satisfies
-  `A_G * X = X * A_H`. The relation is symmetric: transposing gives `A_H Xᵀ = Xᵀ A_G` with `Xᵀ`
-  doubly stochastic (Mathlib `transpose_mem_doublyStochastic_iff`).
-- **Common equitable colouring** (`IsCommonEquitableColouring G H χ ψ`, colourings
-  `χ ψ : V → ℕ`): every colour `c` has as many vertices under `χ` as under `ψ`, and whenever
+- **Graphs.** `G : SimpleGraph V` and `H : SimpleGraph W` are Mathlib simple graphs on finite
+  types `V`, `W` with decidable adjacency; `A_G = G.adjMatrix ℝ`. Every target allows two
+  vertex types; 1.3 and 1.4 also take `DecidableEq` on both, which their spectral definitions
+  need.
+- **Fractional isomorphism** (`FractionallyIsomorphic G H`): some `X : Matrix V W ℝ` has
+  nonnegative entries, `X *ᵥ 1 = 1` and `1 ᵥ* X = 1` (all row and column sums `1`, Mathlib's
+  `Matrix.mulVec` and `Matrix.vecMul`), and `A_G * X = X * A_H`. The relation is symmetric:
+  `Xᵀ : Matrix W V ℝ` satisfies the same conditions with `A_H Xᵀ = Xᵀ A_G` (Mathlib
+  `Matrix.transpose_mul`, `Matrix.mulVec_transpose`, `Matrix.vecMul_transpose`).
+- **Common equitable colouring** (`IsCommonEquitableColouring G H χ ψ`, colourings `χ : V → ℕ`,
+  `ψ : W → ℕ`): every colour `c` has as many vertices under `χ` as under `ψ`, and whenever
   `χ v = ψ w`, for every colour `c` the vertex `v` has as many `G`-neighbours of `χ`-colour `c` as
-  `w` has `H`-neighbours of `ψ`-colour `c`. With `H = G` and `ψ = χ` this says that `χ` is an
-  equitable colouring of `G` in the usual sense.
+  `w` has `H`-neighbours of `ψ`-colour `c`. With `W = V`, `H = G` and `ψ = χ` this says that `χ`
+  is an equitable colouring of `G` in the usual sense.
 - **Colour refinement** is expressed without naming colours. `RefinementIndist G H k v w`, for
   `v` a vertex of `G` and `w` a vertex of `H`, holds for `k = 0`, and for `k + 1` when some
   bijection `e` from the neighbours of `v` to the neighbours of `w` has
@@ -76,50 +77,60 @@ Cai–Fürer–Immerman construction) is not treated here; Scope says where it i
 `RefinementIndistinguishable`, as in the Conventions.
 
 **Checks.**
+- On one vertex type the definition is Mathlib's: for `W = V`, `FractionallyIsomorphic G H`
+  holds exactly when some `X ∈ doublyStochastic ℝ V` has `A_G X = X A_H`, because
+  `mem_doublyStochastic` states membership as nonnegative entries, `X *ᵥ 1 = 1` and
+  `1 ᵥ* X = 1` (it is `Iff.rfl`); rewriting with it and reassociating the conjunctions proves
+  the equivalence.
+- A solution forces `|V| = |W|`: the sum of all entries of `X` is `|V|` by rows and `|W|` by
+  columns. So a graph on an empty type and one on a one-point type are not fractionally
+  isomorphic. Two graphs on empty types are, through the empty matrix: `X *ᵥ 1` and `1` are
+  functions on an empty type, hence equal.
 - The class sizes in a common equitable colouring are needed. On two vertices, let `G` be one
   edge and `H` the graph without edges, `χ = 0` and `ψ = 1`. No `v`, `w` have `χ v = ψ w`, so
   the neighbour condition holds vacuously, but colour `0` has `2` vertices under `χ` and none
   under `ψ`. The graphs are not fractionally isomorphic: `A_G X` has row sums `1` and `X A_H = 0`.
+  Summing the class sizes over all colours that occur shows that a common equitable colouring
+  also forces `|V| = |W|`.
 - `RefinementIndist G H 1 v w` holds exactly when `v` and `w` have equal degree.
 
 ### 1.1 Common equitable colourings
 
-**Theorem** (`fractionallyIsomorphic_iff_exists_isCommonEquitableColouring`). Two graphs on the
-same finite vertex set are fractionally isomorphic if and only if they have a common equitable
+**Theorem** (`fractionallyIsomorphic_iff_exists_isCommonEquitableColouring`). Two finite graphs
+`G` on `V` and `H` on `W` are fractionally isomorphic if and only if they have a common equitable
 colouring with colours in `ℕ`.
 
 Source: [GKMS, Theorems 4.1 and 5.2] for matrices; [GKMS, abstract] and [AKRV, §1] attribute
 the graph case to Tinhofer, Ramana–Scheinerman–Ullman and Godsil. (Proved here.)
 
 Route. (⇐) Write `n_c` for the number of `χ`-vertices of colour `c` (equal to the number of
-`ψ`-vertices) and set `X v w = 1/n_{χ v}` if `χ v = ψ w` and `0` otherwise. The row of `v` has
-`n_{χ v} ≥ 1` nonzero entries, so it sums to `1`; columns likewise. For colours `c`, `d` that
-occur, let `b(c, d)` be the number of neighbours of colour `d` of a vertex of colour `c`; by the
-neighbour condition it is the same for every such vertex of `G` and of `H`. Then
+`ψ`-vertices) and set `X v w = 1/n_{χ v}` for `v ∈ V`, `w ∈ W` if `χ v = ψ w` and `0`
+otherwise. The row of `v` has `n_{χ v} ≥ 1` nonzero entries (the `ψ`-vertices of colour `χ v`),
+so it sums to `1`; columns likewise. For colours `c`, `d` that occur, let `b(c, d)` be the
+number of neighbours of colour `d` of a vertex of colour `c`; by the neighbour condition it is
+the same for every such vertex of `G` and of `H`. Then
 `(A_G X) v w = b(χ v, ψ w)/n_{ψ w}` and `(X A_H) v w = b(ψ w, χ v)/n_{χ v}`, and these agree
 because counting the edges of `G` between the classes `c` and `d` from both ends gives
 `n_c b(c, d) = n_d b(d, c)`.
-(⇒) Let `X` be doubly stochastic with `A_G X = X A_H`; transposing, `Xᵀ A_G = A_H Xᵀ`. On two
-disjoint copies `V₁`, `V₂` of `V`, let `M = A_G ⊕ A_H` and let `Z` have blocks `X` from `V₁` to
-`V₂` and `Xᵀ` from `V₂` to `V₁`; then `Z` is symmetric, doubly stochastic and `M Z = Z M`.
+(⇒) Let `X : Matrix V W ℝ` be a fractional isomorphism; transposing, `Xᵀ A_G = A_H Xᵀ`. On the
+disjoint union `V ⊕ W`, let `M = A_G ⊕ A_H` and let `Z` have blocks `X` from `V` to `W` and `Xᵀ`
+from `W` to `V`; then `Z` is symmetric, nonnegative with all row sums `1`, and `M Z = Z M`.
 Colour each vertex by the connected component of the graph `z ~ z'` iff `Z z z' > 0` that
 contains it (enumerated by `ℕ`). Every row of `Z` has a positive entry, so every component
-meets both copies. For a component `Q` let `f(z)` be the number of `M`-neighbours of `z` in
+meets both `V` and `W`. For a component `Q` let `f(z)` be the number of `M`-neighbours of `z` in
 `Q`; summing `M Z = Z M` over the columns in `Q`, and using that the support of row `z` of `Z`
 lies in the component of `z`, gives `f(z) = Σ_{z'} Z z z' f(z')`. So `f` is a weighted average
 of its values on the support of row `z`; at a vertex where `f` is largest on a component, all
 support neighbours share that value, and connectedness makes `f` constant on each component.
 This is the neighbour condition. For the class sizes, the entries of `X` in the block
-`(Q ∩ V₁) × (Q ∩ V₂)` sum to `|Q ∩ V₁|` by rows and to `|Q ∩ V₂|` by columns.
+`(Q ∩ V) × (Q ∩ W)` sum to `|Q ∩ V|` by rows and to `|Q ∩ W|` by columns.
 
-*Needs:* 1.0; Mathlib `doublyStochastic`, `mem_doublyStochastic_iff_sum`,
-`transpose_mem_doublyStochastic_iff`.
+*Needs:* 1.0; Mathlib `Matrix.mulVec`, `Matrix.vecMul`, `Matrix.transpose_mul`.
 
 ### 1.2 Tinhofer's theorem
 
-**Theorem** (`fractionallyIsomorphic_iff_refinementIndistinguishable`). Two graphs on the same
-finite vertex set are fractionally isomorphic if and only if colour refinement does not
-distinguish them.
+**Theorem** (`fractionallyIsomorphic_iff_refinementIndistinguishable`). Two finite graphs are
+fractionally isomorphic if and only if colour refinement does not distinguish them.
 
 Source: [DGR, Theorem 1, (ii) ⇔ (iii)], due to Tinhofer; [AKRV, §1]. (Proved here, from 1.1.)
 
@@ -128,13 +139,14 @@ colourings. (Colourings ⇒ refinement.) If `χ ψ` is a common equitable colour
 `χ v = ψ w`, then `RefinementIndist G H k v w` for every `k`, by induction: for each colour `c`
 the neighbours of `v` of colour `c` and those of `w` of colour `c` are equinumerous, and
 bijections between them assemble into the required `e`. Bijections between the colour classes
-of equal size assemble into `σ : V ≃ V` with `χ v = ψ (σ v)`.
+of equal size assemble into `σ : V ≃ W` with `χ v = ψ (σ v)`.
 (Refinement ⇒ colourings.) Define `RefinementIndist` for each of the four pairs of graphs
 `(G, G)`, `(G, H)`, `(H, G)`, `(H, H)`; together they form a relation `≈ₖ` on the disjoint union
-of two copies of `V`. By induction on `k` it is an equivalence relation (identity, inverse and
-composite bijections), and `≈ₖ₊₁` refines `≈ₖ`. It has at most `2|V|` classes, so for some
-`k ≤ 2|V|` the relations `≈ₖ` and `≈ₖ₊₁` coincide; then `≈ₖ₊₁` and `≈ₖ₊₂` coincide too, since
-each is obtained from the previous one by the same rule. Let `K = 2|V|` and colour each vertex
+`V ⊕ W`. By induction on `k` it is an equivalence relation (identity, inverse and composite
+bijections), and `≈ₖ₊₁` refines `≈ₖ`. It has at most `|V| + |W|` classes, so for some
+`k ≤ |V| + |W|` the relations `≈ₖ` and `≈ₖ₊₁` coincide; then `≈ₖ₊₁` and `≈ₖ₊₂` coincide too,
+since each is obtained from the previous one by the same rule. Let `K = |V| + |W|` and colour
+each vertex
 by its `≈_K` class (enumerated by `ℕ`). Two vertices in one class are `≈_{K+1}`-related, so a
 bijection of their neighbourhoods preserves `≈_K` classes: this is the neighbour condition. The
 bijection `σ` given for `k = K` maps the vertices of each class in `G` onto those of the same
@@ -147,26 +159,29 @@ class in `H`: these are the class sizes.
 **Theorem** (`FractionallyIsomorphic.isMainEigenvalue_iff`). If `G` and `H` are fractionally
 isomorphic, then a real `θ` is a main eigenvalue of `G` if and only if it is one of `H`.
 
-(Proved here.) Route. Let `X` be doubly stochastic with `A_G X = X A_H`, and let `x` be an
-eigenvector of `A_H` for `θ` with `𝟙 · x ≠ 0`. Then `A_G (X x) = X A_H x = θ X x`, and
-`𝟙 · (X x) = 𝟙 · x ≠ 0` because the column sums of `X` are `1`; so `X x` is an eigenvector of
-`A_G` for `θ` not orthogonal to `𝟙`. The converse is the same argument with `Xᵀ`, using
+(Proved here.) Route. Let `X : Matrix V W ℝ` be a fractional isomorphism, and let `x : W → ℝ`
+be an eigenvector of `A_H` for `θ` with `𝟙 · x ≠ 0`. Then `X x : V → ℝ` has
+`A_G (X x) = X A_H x = θ X x`, and `𝟙 · (X x) = (𝟙ᵀ X) · x = 𝟙 · x ≠ 0` because the column sums
+of `X` are `1` (Mathlib `Matrix.dotProduct_mulVec`); so `X x` is an eigenvector of `A_G` for `θ`
+not orthogonal to `𝟙`. The converse is the same argument with `Xᵀ : Matrix W V ℝ`, using
 `Xᵀ A_G = A_H Xᵀ`.
 
 **Checks.**
 - Non-main eigenvalues may differ. `C₆` and two disjoint triangles `2C₃` are both `2`-regular
-  on six vertices, so `X = J/6` (all entries `1/6`) is a fractional isomorphism. Their spectra
+  with six vertices, so `X = J/6` (all entries `1/6`) is a fractional isomorphism. Their spectra
   are `2, 1, 1, -1, -1, -2` and `2, 2, -1, -1, -1, -1`; the only main eigenvalue of each is `2`
   (for a regular graph `𝟙` is an eigenvector, and eigenvectors for other eigenvalues are
   orthogonal to it), while `1` is an eigenvalue of `C₆` only.
 
 *Needs:* 1.0; GraphSpectra 3.9 (`IsMainEigenvalue`, copied); Mathlib
-`transpose_mem_doublyStochastic_iff`, `sum_col_of_mem_doublyStochastic`.
+`Matrix.dotProduct_mulVec`, `Matrix.transpose_mul`, `Matrix.vecMul_transpose`.
 
 ### 1.4 The largest eigenvalue
 
-**Theorem** (`FractionallyIsomorphic.largestEigenvalue_eq`). Fractionally isomorphic graphs on a
-nonempty finite vertex set have the same largest adjacency eigenvalue.
+**Theorem** (`FractionallyIsomorphic.largestEigenvalue_eq`). Fractionally isomorphic graphs on
+nonempty finite vertex sets `V` and `W` have the same largest adjacency eigenvalue. (Both types
+are assumed nonempty because `largestEigenvalue` needs it on each side; by the Checks of 1.0 a
+fractional isomorphism forces `|V| = |W|`, so either assumption gives the other.)
 
 (Proved here.) Route. First, for every graph `G` on a nonempty `V` the largest eigenvalue `λ₁`
 has an eigenvector with nonnegative entries, not all zero. Tau Ceti's
@@ -177,10 +192,10 @@ so `r ≤ λ₁` (`eigenvalues₀_antitone`). Conversely, for an eigenvector `u`
 `|u|` of absolute values satisfies `λ₁ |u| ≤ |λ₁| |u| = |A_G u| ≤ A_G |u|` entrywise, so Tau
 Ceti's `Matrix.ofReal_le_spectralRadius_of_smul_le_mulVec` bounds `ENNReal.ofReal λ₁` by the
 spectral radius `ENNReal.ofReal r`, whence `λ₁ ≤ r` (trivially if `λ₁ < 0`, since `r ≥ 0`).
-So `r = λ₁`. Now let `X` be a fractional isomorphism and `v` such an eigenvector of `A_H` for
-`λ₁(H)`. Then `y = X v` has nonnegative entries, `𝟙 · y = 𝟙 · v > 0`, and
-`A_G y = λ₁(H) y`, so `λ₁(H)` is an eigenvalue of `A_G` and `λ₁(H) ≤ λ₁(G)`. With `Xᵀ` the
-reverse inequality follows.
+So `r = λ₁`. Now let `X : Matrix V W ℝ` be a fractional isomorphism and `v : W → ℝ` such an
+eigenvector of `A_H` for `λ₁(H)`. Then `y = X v : V → ℝ` has nonnegative entries,
+`𝟙 · y = 𝟙 · v > 0` (column sums `1`), and `A_G y = λ₁(H) y`, so `λ₁(H)` is an eigenvalue of
+`A_G` and `λ₁(H) ≤ λ₁(G)`. With `Xᵀ : Matrix W V ℝ` the reverse inequality follows.
 
 **Checks.**
 - The smallest eigenvalue is not preserved: `C₆` and `2C₃` (Checks of 1.3) have smallest
@@ -189,15 +204,18 @@ reverse inequality follows.
 *Needs:* 1.0; SpectralGraphBounds 1.1 (`largestEigenvalue`, copied); Tau Ceti
 `Matrix.exists_mulVec_eq_smul_of_nonneg`, `Matrix.ofReal_le_spectralRadius_of_smul_le_mulVec`;
 Mathlib `Matrix.IsHermitian.spectrum_real_eq_range_eigenvalues`,
-`Matrix.IsHermitian.eigenvalues₀_antitone`, `transpose_mem_doublyStochastic_iff`.
+`Matrix.IsHermitian.eigenvalues₀_antitone`, `Matrix.dotProduct_mulVec`, `Matrix.transpose_mul`.
 
 ### Examples
 
-- On a vertex set with `n ≥ 1` elements, two `d`-regular graphs are fractionally isomorphic
-  through `X = J/n`, since `A_G J = d J = J A_H`. So `C₆` and `2C₃` are, and so are `C₇` and
-  the disjoint union `C₃ ⊔ C₄`.
-- On the empty vertex type the unique `0 × 0` matrix is doubly stochastic, and any two graphs
-  are fractionally isomorphic; both sides of 1.1 and 1.2 hold trivially.
+- Two `d`-regular graphs with the same number `n ≥ 1` of vertices are fractionally isomorphic
+  through the `V × W` matrix `X = J/n`, since `A_G J = d J = J A_H`. So `C₆` and `2C₃` are, and
+  so are `cycleGraph 7` on `Fin 7` and the disjoint union `cycleGraph 3 ⊕g cycleGraph 4` on
+  `Fin 3 ⊕ Fin 4` (Mathlib `SimpleGraph.sum`), written `C₇` and `C₃ ⊔ C₄` below.
+- Any two graphs on empty vertex types are fractionally isomorphic (Checks of 1.0), and both
+  sides of 1.1 and 1.2 hold: the empty colourings and the empty bijection. When `|V| ≠ |W|`
+  both sides of 1.1 and 1.2 fail (Checks of 1.0; `RefinementIndistinguishable` asks for
+  `σ : V ≃ W`).
 - On graphs with at most six vertices, colour refinement merges two isomorphism classes into
   one in exactly four cases, all on six vertices (`152` refinement classes against `156`
   isomorphism classes); by 1.2 these four pairs are exactly the fractionally isomorphic
@@ -205,7 +223,8 @@ Mathlib `Matrix.IsHermitian.spectrum_real_eq_range_eigenvalues`,
 
 ### Dependencies
 
-Mathlib `doublyStochastic` and its lemmas; Mathlib spectral theory of Hermitian matrices; Tau
+Mathlib `Matrix.mulVec`, `Matrix.vecMul` and their transpose lemmas (and `doublyStochastic` in
+a Check of 1.0); Mathlib spectral theory of Hermitian matrices; Tau
 Ceti `LinearAlgebra/Matrix/PerronFrobenius/Nonnegative`; SpectralGraphBounds 1.1 and GraphSpectra
 3.9 (definitions copied).
 
@@ -213,17 +232,18 @@ Ceti `LinearAlgebra/Matrix/PerronFrobenius/Nonnegative`; SpectralGraphBounds 1.1
 
 ### 2.1 Trees
 
-**Theorem** (`forall_isTree_card_hom_eq_iff`). Two graphs on the same finite vertex set are
-fractionally isomorphic if and only if `hom(T, G) = hom(T, H)` for every finite tree `T`.
+**Theorem** (`forall_isTree_card_hom_eq_iff`). Two finite graphs are fractionally isomorphic if
+and only if `hom(T, G) = hom(T, H)` for every finite tree `T`. (The one-vertex tree gives
+`|V| = |W|`.)
 
 Source: [DGR, Theorem 1, (i) ⇔ (iii)], proved in [DGR, §3]; [DJR, introduction] notes that it is
 also the case `k = 1` of a theorem of Dvořák (2010) relating homomorphism counts from graphs of
 tree width at most `k` to the `k`-dimensional Weisfeiler–Leman algorithm.
 
 Route. By 1.2 it suffices to compare tree counts with `RefinementIndistinguishable G H`. Write
-`≈ₖ` for the relation of the route of 1.2 on two disjoint copies of `V` (an equivalence
-relation), and, for a rooted tree `(T, r)` and a vertex `x` of `G` or of `H`, `hom_r(T, x)` for
-the number of homomorphisms sending `r` to `x`. If `r` has children `c₁, …, c_m` with subtrees
+`≈ₖ` for the relation of the route of 1.2 on `V ⊕ W` (an equivalence relation), and, for a
+rooted tree `(T, r)` and a vertex `x` of `G` or of `H`, `hom_r(T, x)` for the number of
+homomorphisms sending `r` to `x`. If `r` has children `c₁, …, c_m` with subtrees
 `T₁, …, T_m`, then `hom_r(T, x) = Π_i Σ_{y ~ x} hom_{c_i}(T_i, y)`; gluing two rooted trees at
 their roots multiplies these functions; and `hom(T, G) = Σ_v hom_r(T, v)`. Homomorphism counts
 are invariant under isomorphism of the test graph, so every tree may be relabelled by `Fin n`.
@@ -231,7 +251,7 @@ are invariant under isomorphism of the test graph, so every tree may be relabell
 `r`), `x ≈_d y` implies `hom_r(T, x) = hom_r(T, y)`: the bijection of neighbourhoods that
 `x ≈_d y` provides pairs the terms of each inner sum, and the subtrees `T_i` have depth below
 `d`. Summing over `v` and using a bijection `σ` with `v ≈_d σ v` gives `hom(T, G) = hom(T, H)`.
-(Trees ⇒ refinement.) Call a function on the `2|V|` vertices *expressible at depth `k`* when it
+(Trees ⇒ refinement.) Call a function on `V ⊕ W` *expressible at depth `k`* when it
 is a real linear combination of functions `hom_r(T, ·)` with `(T, r)` of depth at most `k`;
 these functions are closed under products (gluing) and include the constant `1` (the
 one-vertex tree), and by the first half they are constant on the classes of `≈ₖ`. By induction
@@ -245,7 +265,7 @@ expressible at depth `k + 1` separates `x` from `y`. For a class `D` with repres
 the product over representatives `y` of the other classes of
 `(g_{x,y} − g_{x,y}(y)) / (g_{x,y}(x) − g_{x,y}(y))` is expressible at depth `k + 1` and equals
 `1_D`. Summing `1_D` over the vertices of `G`, and over those of `H`, expresses the sizes of `D`
-in the two copies as one linear combination of the numbers `hom(T, G)`, respectively
+in `V` and in `W` as one linear combination of the numbers `hom(T, G)`, respectively
 `hom(T, H)`; equal tree counts make the sizes equal, and bijections class by class give `σ` with
 `v ≈ₖ σ v` for every `v`.
 
@@ -260,9 +280,10 @@ in the two copies as one linear combination of the numbers `hom(T, G)`, respecti
 
 ### 2.2 Paths
 
-**Theorem** (`forall_card_hom_pathGraph_eq_iff`). For two graphs on the same finite vertex set,
-`hom(P, G) = hom(P, H)` for every path `P` if and only if some real matrix `X` (not necessarily
-nonnegative) satisfies `A_G X = X A_H`, `X 𝟙 = 𝟙` and `𝟙ᵀ X = 𝟙ᵀ`.
+**Theorem** (`forall_card_hom_pathGraph_eq_iff`). For two finite graphs `G` on `V` and `H` on
+`W`, `hom(P, G) = hom(P, H)` for every path `P` if and only if some real `X : Matrix V W ℝ` (not
+necessarily nonnegative) satisfies `A_G X = X A_H`, `X 𝟙 = 𝟙` and `𝟙ᵀ X = 𝟙ᵀ`. (The path with
+no edge gives `|V| = |W|` on the left; on the right the sum of all entries of `X` does.)
 
 Source: [DGR, Theorem 2], with its proof in [DGR, §4].
 
@@ -273,12 +294,13 @@ is a walk of length `k`, so the count is GraphSpectra's `walkCount k` (Mathlib
 `A_Gᵏ X = X A_Hᵏ` and `𝟙ᵀ A_Gᵏ 𝟙 = 𝟙ᵀ A_Gᵏ X 𝟙 = 𝟙ᵀ X A_Hᵏ 𝟙 = 𝟙ᵀ A_Hᵏ 𝟙`. Conversely, expanding
 `𝟙` in eigenvectors gives `𝟙ᵀ Aᵏ 𝟙 = Σ_θ ‖u_θ‖² θᵏ` over the main eigenvalues, where
 `u_θ = P_θ 𝟙` is the component of `𝟙` in the `θ`-eigenspace (GraphSpectra 3.9, with
-`‖u_θ‖² = n β_θ²`). Equal sums for `k = 0, …, 2|V| − 1` force the same main eigenvalues and the
-same `‖u_θ‖`: the difference of the two sums is `Σ_μ c_μ μᵏ` over the at most `2|V|` distinct
-main eigenvalues `μ` of `G` and `H`, and the Vandermonde matrix `(μᵏ)` is invertible (Mathlib
-`Matrix.det_vandermonde_ne_zero_iff`), so every `c_μ` vanishes. With `v_θ` the components of `𝟙`
-for `A_H`, the matrix `X = Σ_θ u_θ v_θᵀ / ‖u_θ‖²` is a solution: `A_G X = Σ θ u_θ v_θᵀ/‖u_θ‖²
-= X A_H` (using that `A_H` is symmetric), `X 𝟙 = Σ u_θ (v_θ · 𝟙)/‖u_θ‖² = Σ u_θ = 𝟙` since
+`‖u_θ‖² = n β_θ²`). Equal sums for `k = 0, …, |V| + |W| − 1` force the same main eigenvalues
+and the same `‖u_θ‖`: the difference of the two sums is `Σ_μ c_μ μᵏ` over the at most
+`|V| + |W|` distinct main eigenvalues `μ` of `G` and `H`, and the Vandermonde matrix `(μᵏ)` is
+invertible (Mathlib `Matrix.det_vandermonde_ne_zero_iff`), so every `c_μ` vanishes. With
+`v_θ : W → ℝ` the components of `𝟙` for `A_H`, the `V × W` matrix
+`X = Σ_θ u_θ v_θᵀ / ‖u_θ‖²` is a solution: `A_G X = Σ θ u_θ v_θᵀ/‖u_θ‖² = X A_H` (using that
+`A_H` is symmetric), `X 𝟙 = Σ u_θ (v_θ · 𝟙)/‖u_θ‖² = Σ u_θ = 𝟙` since
 `v_θ · 𝟙 = ‖v_θ‖² = ‖u_θ‖²` (the eigenspaces are orthogonal), and `𝟙ᵀ X = Σ v_θᵀ = 𝟙ᵀ` likewise.
 
 **Checks.**
@@ -360,8 +382,8 @@ Vandermonde determinants; Tau Ceti `Combinatorics/SimpleGraph/Counting`; GraphSp
 ### 3.1 Separated vertices
 
 **Theorem** (`nonempty_iso_of_refinementIndist_injective`). If colour refinement separates the
-vertices of `G`, then every graph on the same vertex set that is fractionally isomorphic to `G`
-is isomorphic to `G`.
+vertices of `G`, then every finite graph `H` that is fractionally isomorphic to `G` is
+isomorphic to `G`.
 
 Source: [AKRV, §1, item 3 of the list of amenable classes, and §5, first paragraph]. (Proved
 here.)
@@ -371,7 +393,7 @@ colouring of `G` with itself: if `χ v = χ v'`, pick `w` with `ψ w = χ v` (it
 sizes); both `v` and `v'` have, in every colour, as many neighbours as `w`. With `H = G` and
 `ψ = χ` the first half of the route of 1.2 then shows that `χ v = χ v'` implies
 `RefinementIndist G G k v v'` for all `k`, so `χ` is injective; by the class sizes `ψ` is
-injective with the same image. Let `σ = ψ⁻¹ ∘ χ`, a bijection of `V`. For vertices `u`, `v` of
+injective with the same image. Let `σ = ψ⁻¹ ∘ χ`, a bijection `V ≃ W`. For vertices `u`, `v` of
 `G` take the colour `c = χ u` in the neighbour condition at `v` and `σ v`: the number of
 neighbours of `v` of colour `c` is `1` if `G.Adj v u` and `0` otherwise, and the corresponding
 count at `σ v` is `1` exactly when `H.Adj (σ v) (σ u)`, since `σ u` is the only vertex of
@@ -395,7 +417,8 @@ the criterion [AKRV, §4, Theorem 9]; [AKRV, §1] credits trees to Edmonds.
 
 Route. The source derives it from a characterisation of all graphs that colour refinement
 identifies; the route below is direct. By 1.2, `RefinementIndistinguishable G H`; write `≈ₖ` for
-the equivalence relation of the route of 1.2 on two disjoint copies of `V`, and `n = |V|`.
+the equivalence relation of the route of 1.2 on `V ⊕ W`, and `n = |V|`, which equals `|W|`
+(Checks of 1.0).
 
 1. *Removing a parent.* If `x ≈ₖ₊₁ y`, `p ~ x`, `q ~ y` and `p ≈ₖ q`, then some bijection from
    the neighbours of `x` other than `p` to the neighbours of `y` other than `q` preserves `≈ₖ`.
@@ -424,8 +447,9 @@ the equivalence relation of the route of 1.2 on two disjoint copies of `V`, and 
    isomorphism is assembled component by component.
 
 **Checks.**
-- Acyclicity is needed: `C₇` and `C₃ ⊔ C₄` are `2`-regular on seven vertices, hence fractionally
-  isomorphic (Layer 1, Examples), and not isomorphic ([AKRV, §5] gives the same pair).
+- Acyclicity is needed: `C₇` on `Fin 7` and `C₃ ⊔ C₄` on `Fin 3 ⊕ Fin 4` are `2`-regular with seven
+  vertices, hence fractionally isomorphic (Layer 1, Examples), and not isomorphic ([AKRV, §5] gives
+  the same pair).
 - On graphs with at most seven vertices, every forest is alone in its colour-refinement class.
 
 *Needs:* 1.2, and the equivalence relation `≈ₖ` of its route; Mathlib `SimpleGraph.IsAcyclic`,
@@ -462,7 +486,8 @@ Already in the libraries or on main, and therefore not targets:
   counts homomorphisms exactly.
 
 Not treated here: equitable partitions of a single matrix, quotient matrices and normalized
-compressions (1.1 builds its matrix directly and uses no quotient); the logical and game
+compressions, which belong to the open roadmap EquitableOperatorReduction (1.1 builds its matrix
+directly and uses no quotient); the logical and game
 characterisations and the higher-dimensional algorithm; homomorphism counts from graphs of
 bounded tree width; compact graphs and Birkhoff-type integrality of fractional automorphism
 polytopes; the theorem of Babai, Erdős and Selkow that colour refinement separates the vertices
@@ -476,15 +501,15 @@ characterisation, Lovász's theorem, or the identification of forests.
 - [cslib-frontier](https://github.com/cslib-community/cslib-frontier) (Apache-2.0; read at commit
   2fa0fb67). `CslibFrontier/Foundations/Combinatorics/SimpleGraph/ColorRefinement.lean` (Samuel
   Schlesinger) defines colour refinement from an arbitrary initial colouring
-  (`SimpleGraph.refinementColoring`, colours in a type of nested multisets), equitable
-  colourings and partitions of one graph (`IsEquitable`, `IsEquitablePartition`), the stable
-  colouring and colour histograms, and proves that the stable partition is the coarsest
-  equitable partition refining the initial one (`isGreatest_ker_stableColoring`), stabilization
-  after `|V| - k₀` rounds (`ker_refinementColoring_eq`), isomorphism invariance
-  (`Iso.colorHistogram_eq`), agreement of two graphs' histograms in every round once they agree
-  at round `|V| + |W|` (`forall_colorHistogram_eq_iff`) and equal histograms of `d`-regular
-  graphs of equal order (`IsRegularOfDegree.colorHistogram_eq`).
-  `…/SimpleGraph/WeisfeilerLeman.lean` and `CslibFrontier/Logics/FirstOrder/FiniteVariable/` treat the `k`-dimensional algorithm, counting
+  (`SimpleGraph.refinementColoring`, colours in a type of nested multisets), equitable colourings
+  and partitions of one graph (`IsEquitable`, `IsEquitablePartition`), the stable colouring and
+  colour histograms, and proves that the stable partition is the coarsest equitable partition
+  refining the initial one (`isGreatest_ker_stableColoring`), stabilization after `|V| - k₀` rounds
+  (`ker_refinementColoring_eq`), isomorphism invariance (`Iso.colorHistogram_eq`), agreement of two
+  graphs' histograms in every round once they agree at round `|V| + |W|`
+  (`forall_colorHistogram_eq_iff`) and equal histograms of `d`-regular graphs of equal order
+  (`IsRegularOfDegree.colorHistogram_eq`). `…/SimpleGraph/WeisfeilerLeman.lean` and
+  `CslibFrontier/Logics/FirstOrder/FiniteVariable/` treat the `k`-dimensional algorithm, counting
   logics, bijective pebble games and the Cai–Fürer–Immerman construction. The relation
   `RefinementIndist` here compares neighbourhoods by bijections instead of naming colours, and
   common equitable colourings compare two graphs; an implementer may adapt the stabilization
@@ -503,10 +528,15 @@ characterisation, Lovász's theorem, or the identification of forests.
 
 ### From Mathlib
 
+- `Matrix.mulVec` (`M *ᵥ v`) and `Matrix.vecMul` (`v ᵥ* M`) for `M : Matrix m n α`, with
+  `Matrix.dotProduct_mulVec : v ⬝ᵥ (A *ᵥ w) = (v ᵥ* A) ⬝ᵥ w`,
+  `Matrix.mulVec_transpose : Aᵀ *ᵥ x = x ᵥ* A`, `Matrix.vecMul_transpose : x ᵥ* Aᵀ = A *ᵥ x`
+  and `Matrix.transpose_mul : (M * N)ᵀ = Nᵀ * Mᵀ`.
 - `doublyStochastic (R n : Type*) [Fintype n] [DecidableEq n] [Semiring R] [PartialOrder R]
-  [IsOrderedRing R] : Submonoid (Matrix n n R)`; `mem_doublyStochastic_iff_sum`: membership is
-  nonnegativity with all row and column sums `1`; `transpose_mem_doublyStochastic_iff`;
-  `sum_col_of_mem_doublyStochastic`.
+  [IsOrderedRing R] : Submonoid (Matrix n n R)` and
+  `mem_doublyStochastic : M ∈ doublyStochastic R n ↔ (∀ i j, 0 ≤ M i j) ∧ M *ᵥ 1 = 1 ∧ 1 ᵥ* M = 1`
+  (by `Iff.rfl`), used in a Check of 1.0.
+- `SimpleGraph.sum` (`G ⊕g H : SimpleGraph (V ⊕ W)`), used in the Examples of Layer 1.
 - `SimpleGraph.adjMatrix`, `SimpleGraph.isHermitian_adjMatrix`,
   `SimpleGraph.adjMatrix_pow_apply_eq_card_walk` (`(Aⁿ) u v` counts walks of length `n`).
 - `Matrix.IsHermitian.eigenvalues₀`, `Matrix.IsHermitian.eigenvalues₀_antitone`,
@@ -541,8 +571,8 @@ characterisation, Lovász's theorem, or the identification of forests.
 - [AKRV] V. Arvind, J. Köbler, G. Rattan, O. Verbitsky, *Graph isomorphism, color refinement,
   and compactness*, arXiv:1502.01255v3 (2015).
 - [DGR] H. Dell, M. Grohe, G. Rattan, *Lovász meets Weisfeiler and Leman*, ICALP 2018,
-  arXiv:1802.08876.
+  arXiv:1802.08876v2.
 - [DJR] A. Dawar, T. Jakl, L. Reggio, *Lovász-type theorems and game comonads*,
-  arXiv:2105.03274.
+  arXiv:2105.03274v1.
 - [GKMS] M. Grohe, K. Kersting, M. Mladenov, E. Selman, *Dimension reduction via colour
-  refinement*, arXiv:1307.5697.
+  refinement*, arXiv:1307.5697v2.

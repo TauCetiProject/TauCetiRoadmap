@@ -7,8 +7,9 @@ This file is not the roadmap: the roadmap is `README.md`. It states, against the
 and each with `sorry`, every numbered target of the README, together with the definitions the
 statements need.
 
-Conventions (README, Conventions): graphs are finite simple graphs; a fractional isomorphism is a
-real doubly stochastic matrix `X` (Mathlib's `doublyStochastic`) with `A_G X = X A_H`; colour
+Conventions (README, Conventions): graphs are finite simple graphs, `G` on `V` and `H` on `W`; a
+fractional isomorphism is a real matrix `X : Matrix V W ℝ` with nonnegative entries and all row
+and column sums `1` such that `A_G X = X A_H`; colour
 refinement is expressed by the relation `RefinementIndist G H k v w` (the depth-`k` refinement
 colours of `v` in `G` and of `w` in `H` agree); homomorphisms are counted with `Nat.card`.
 
@@ -73,19 +74,20 @@ end GraphSpectra
 
 section Layer1
 
-variable {V W : Type*} [Fintype V] [DecidableEq V]
+variable {V W : Type*} [Fintype V] [Fintype W]
 
-/-- 1.0 `G` and `H` on the same vertex type are **fractionally isomorphic** when some real doubly
-stochastic matrix `X` satisfies `A_G X = X A_H`. -/
-def FractionallyIsomorphic (G H : SimpleGraph V) [DecidableRel G.Adj] [DecidableRel H.Adj] :
-    Prop :=
-  ∃ X ∈ doublyStochastic ℝ V, G.adjMatrix ℝ * X = X * H.adjMatrix ℝ
+/-- 1.0 `G` on `V` and `H` on `W` are **fractionally isomorphic** when some real `V × W` matrix
+`X` with nonnegative entries and all row and column sums `1` satisfies `A_G X = X A_H`. -/
+def FractionallyIsomorphic (G : SimpleGraph V) (H : SimpleGraph W) [DecidableRel G.Adj]
+    [DecidableRel H.Adj] : Prop :=
+  ∃ X : Matrix V W ℝ, (∀ i j, 0 ≤ X i j) ∧ X *ᵥ 1 = 1 ∧ 1 ᵥ* X = 1 ∧
+    G.adjMatrix ℝ * X = X * H.adjMatrix ℝ
 
 /-- 1.0 Colourings `χ` of `G` and `ψ` of `H` form a **common equitable colouring** when every
 colour has as many vertices under `χ` as under `ψ`, and a vertex `v` of `G` and a vertex `w` of
 `H` of the same colour have, for every colour `c`, equally many neighbours of colour `c`. -/
-def IsCommonEquitableColouring (G H : SimpleGraph V) [DecidableRel G.Adj] [DecidableRel H.Adj]
-    (χ ψ : V → ℕ) : Prop :=
+def IsCommonEquitableColouring (G : SimpleGraph V) (H : SimpleGraph W) [DecidableRel G.Adj]
+    [DecidableRel H.Adj] (χ : V → ℕ) (ψ : W → ℕ) : Prop :=
   (∀ c, #{v | χ v = c} = #{v | ψ v = c}) ∧
     ∀ v w, χ v = ψ w → ∀ c, #{u | G.Adj v u ∧ χ u = c} = #{u | H.Adj w u ∧ ψ u = c}
 
@@ -106,19 +108,22 @@ every round agree). -/
 def RefinementIndistinguishable {V W : Type*} (G : SimpleGraph V) (H : SimpleGraph W) : Prop :=
   ∀ k, ∃ σ : V ≃ W, ∀ v, RefinementIndist G H k v (σ v)
 
-variable (G H : SimpleGraph V) [DecidableRel G.Adj] [DecidableRel H.Adj]
+variable (G : SimpleGraph V) (H : SimpleGraph W) [DecidableRel G.Adj] [DecidableRel H.Adj]
 
-/-- 1.1 **Ramana–Scheinerman–Ullman.** Two graphs on the same vertex set are fractionally
-isomorphic if and only if they have a common equitable colouring. -/
+/-- 1.1 **Ramana–Scheinerman–Ullman.** Two finite graphs are fractionally isomorphic if and only
+if they have a common equitable colouring. -/
 theorem fractionallyIsomorphic_iff_exists_isCommonEquitableColouring :
-    FractionallyIsomorphic G H ↔ ∃ χ ψ : V → ℕ, IsCommonEquitableColouring G H χ ψ := by
+    FractionallyIsomorphic G H ↔
+      ∃ (χ : V → ℕ) (ψ : W → ℕ), IsCommonEquitableColouring G H χ ψ := by
   sorry
 
-/-- 1.2 **Tinhofer.** Two graphs on the same vertex set are fractionally isomorphic if and only
-if colour refinement does not distinguish them. -/
+/-- 1.2 **Tinhofer.** Two finite graphs are fractionally isomorphic if and only if colour
+refinement does not distinguish them. -/
 theorem fractionallyIsomorphic_iff_refinementIndistinguishable :
     FractionallyIsomorphic G H ↔ RefinementIndistinguishable G H := by
   sorry
+
+variable [DecidableEq V] [DecidableEq W]
 
 /-- 1.3 **Main eigenvalues.** Fractionally isomorphic graphs have the same main eigenvalues. -/
 theorem FractionallyIsomorphic.isMainEigenvalue_iff (h : FractionallyIsomorphic G H) (θ : ℝ) :
@@ -126,9 +131,9 @@ theorem FractionallyIsomorphic.isMainEigenvalue_iff (h : FractionallyIsomorphic 
       GraphSpectra.SimpleGraph.IsMainEigenvalue H θ := by
   sorry
 
-/-- 1.4 **The largest eigenvalue.** Fractionally isomorphic graphs on a nonempty vertex set have
+/-- 1.4 **The largest eigenvalue.** Fractionally isomorphic graphs on nonempty vertex sets have
 the same largest adjacency eigenvalue. -/
-theorem FractionallyIsomorphic.largestEigenvalue_eq [Nonempty V]
+theorem FractionallyIsomorphic.largestEigenvalue_eq [Nonempty V] [Nonempty W]
     (h : FractionallyIsomorphic G H) :
     SpectralGraphBounds.largestEigenvalue G = SpectralGraphBounds.largestEigenvalue H := by
   sorry
@@ -139,24 +144,24 @@ end Layer1
 
 section Layer2
 
-variable {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W]
+variable {V W : Type*} [Fintype V] [Fintype W]
 
-/-- 2.1 **Trees (Dell–Grohe–Rattan).** Two graphs on the same vertex set receive equally
-many homomorphisms from every finite tree if and only if they are fractionally isomorphic. -/
-theorem forall_isTree_card_hom_eq_iff (G H : SimpleGraph V) [DecidableRel G.Adj]
+/-- 2.1 **Trees (Dell–Grohe–Rattan).** Two finite graphs receive equally many homomorphisms from
+every finite tree if and only if they are fractionally isomorphic. -/
+theorem forall_isTree_card_hom_eq_iff (G : SimpleGraph V) (H : SimpleGraph W) [DecidableRel G.Adj]
     [DecidableRel H.Adj] :
     (∀ (n : ℕ) (T : SimpleGraph (Fin n)), T.IsTree → Nat.card (T →g G) = Nat.card (T →g H)) ↔
       FractionallyIsomorphic G H := by
   sorry
 
-/-- 2.2 **Paths (Dell–Grohe–Rattan).** Two graphs on the same vertex set receive equally many
-homomorphisms from every path if and only if `A_G X = X A_H` has a real solution `X` with all
-row and column sums `1` (not necessarily nonnegative). -/
-theorem forall_card_hom_pathGraph_eq_iff (G H : SimpleGraph V) [DecidableRel G.Adj]
-    [DecidableRel H.Adj] :
+/-- 2.2 **Paths (Dell–Grohe–Rattan).** Two finite graphs receive equally many homomorphisms from
+every path if and only if `A_G X = X A_H` has a real `V × W` solution `X` with all row and column
+sums `1` (not necessarily nonnegative). -/
+theorem forall_card_hom_pathGraph_eq_iff (G : SimpleGraph V) (H : SimpleGraph W)
+    [DecidableRel G.Adj] [DecidableRel H.Adj] :
     (∀ k : ℕ, Nat.card (SimpleGraph.pathGraph (k + 1) →g G) =
         Nat.card (SimpleGraph.pathGraph (k + 1) →g H)) ↔
-      ∃ X : Matrix V V ℝ, G.adjMatrix ℝ * X = X * H.adjMatrix ℝ ∧ X *ᵥ 1 = 1 ∧ 1 ᵥ* X = 1 := by
+      ∃ X : Matrix V W ℝ, G.adjMatrix ℝ * X = X * H.adjMatrix ℝ ∧ X *ᵥ 1 = 1 ∧ 1 ᵥ* X = 1 := by
   sorry
 
 /-- 2.3 **Homomorphisms and injective homomorphisms (Lovász).** For every `k`, two graphs receive
@@ -184,19 +189,20 @@ end Layer2
 
 section Layer3
 
-variable {V : Type*} [Fintype V] [DecidableEq V]
+variable {V W : Type*} [Fintype V] [Fintype W]
 
 /-- 3.1 **Discrete refinement identifies.** If colour refinement eventually separates every two
 distinct vertices of `G`, then every graph fractionally isomorphic to `G` is isomorphic to `G`. -/
-theorem nonempty_iso_of_refinementIndist_injective (G H : SimpleGraph V) [DecidableRel G.Adj]
-    [DecidableRel H.Adj] (hG : ∀ v w, (∀ k, RefinementIndist G G k v w) → v = w)
+theorem nonempty_iso_of_refinementIndist_injective (G : SimpleGraph V) (H : SimpleGraph W)
+    [DecidableRel G.Adj] [DecidableRel H.Adj]
+    (hG : ∀ v w, (∀ k, RefinementIndist G G k v w) → v = w)
     (h : FractionallyIsomorphic G H) : Nonempty (G ≃g H) := by
   sorry
 
 /-- 3.2 **Forests are identified (Arvind–Köbler–Rattan–Verbitsky).** Every graph fractionally
 isomorphic to a forest is isomorphic to it. -/
-theorem IsAcyclic.nonempty_iso_of_fractionallyIsomorphic {G H : SimpleGraph V}
-    [DecidableRel G.Adj] [DecidableRel H.Adj] (hG : G.IsAcyclic)
+theorem IsAcyclic.nonempty_iso_of_fractionallyIsomorphic {G : SimpleGraph V}
+    {H : SimpleGraph W} [DecidableRel G.Adj] [DecidableRel H.Adj] (hG : G.IsAcyclic)
     (h : FractionallyIsomorphic G H) : Nonempty (G ≃g H) := by
   sorry
 
