@@ -1036,8 +1036,15 @@ isothermal chart `φ` for `j`.
   near `0` for large `m`. The form `dv_m ∘ j_m` is closed and `Ω` is simply connected, so it
   has a primitive `w_m` with `w_m(0) = 0`, and `w_m → s`. The map `φ_m = w_m + i v_m`
   satisfies `dφ_m ∘ j_m = i dφ_m`, sends `[−r, r]` into `ℝ` and converges to the identity in
-  `C^∞`; by the inverse function theorem with uniform constants it is a bordered isothermal
-  chart for `j_m` on a fixed smaller half-disc for all large `m`.
+  `C^∞(Ω̄)`. To apply the inverse function theorem at the boundary point `0`, fix `ρ ≤ r` with
+  `D⁺_ρ ⊆ Ω̄` and let `ψ_m` be the identity plus the extension of `φ_m − id` from `D⁺_ρ` to
+  `D_ρ` by PH1.1's reflection of order `2`. Then `ψ_m` is `C¹` and tends to the identity in
+  `C¹(D_ρ)`, and it sends points with `t > 0`, `t = 0` and `t < 0` to points whose imaginary
+  part has the same sign, since `v_m = 0` on `[−r, r]` and `∂_t v_m → 1`. By the inverse
+  function theorem with uniform constants on the open disc `D_ρ`, for all large `m` the map
+  `ψ_m` is a homeomorphism onto an open set containing a fixed smaller disc, so its restriction
+  `φ_m` to `D⁺_ρ` is a bordered isothermal chart for `j_m` onto a relatively open subset of
+  `ℍ̄` containing a fixed smaller half-disc.
 - *Pulling back.* `u_m ∘ φ_m⁻¹` satisfies the weak equation for `i`, `J_m(φ_m⁻¹(z), ·)` and
   the pushforward of `ν_m`, which converge in `C^ℓ` on compact subsets. The `Lᵖ` bounds on
   `du_m` and the conclusions transfer through `φ_m` with constants uniform in `m`, so the
@@ -1063,8 +1070,9 @@ isothermal chart `φ` for `j`.
   but not in `C^{ℓ+1}`, and the conclusion asserts `C^ℓ` convergence of the solutions, not
   `C^{ℓ+1}`; the `W^{ℓ+1,p}` bound depends on the `C^ℓ` norms of the data only.
 
-*Needs:* PH1.3; PH2.4; PH3.3's uniformity clause and PH3.4; PH5.1; PDE §1.4, §4.2 and §5.1
-and Mathlib's inverse function theorem for the boundary charts; Mathlib's Arzelà–Ascoli.
+*Needs:* PH1.3; PH2.4; PH3.3's uniformity clause and PH3.4; PH5.1; PH1.1's reflection, PDE
+§1.4, §4.2 and §5.1 and Mathlib's inverse function theorem for the boundary charts; Mathlib's
+Arzelà–Ascoli.
 
 ### Examples
 
@@ -1076,7 +1084,7 @@ and Mathlib's inverse function theorem for the boundary charts; Mathlib's Arzel�
 
 ### Dependencies
 
-PH1.2 and PH1.3; PH2.3 and PH2.4; PH3.3 and PH3.4; PH4.1 and PH4.2; PDE §1.4, §4.2 and
+PH1.1–PH1.3; PH2.3 and PH2.4; PH3.3 and PH3.4; PH4.1 and PH4.2; PDE §1.4, §4.2 and
 §5.1; Mathlib's inverse function theorem and Arzelà–Ascoli. Nothing from PH6 or PH7.
 
 ## Layer 6: real Cauchy–Riemann operators on bundles over compact surfaces (PH6)
