@@ -672,8 +672,8 @@ Ownership boundaries.
 - ManifoldOptimization, O4.2–O4.5, states Armijo descent, the Cauchy point and trust-region
   complexity on Riemannian manifolds; this roadmap proves the Euclidean statements directly and
   consumes nothing from it.
-- VariationalAnalysisAndMetricRegularity, §2.4, owns Moreau envelopes and proximal maps under
-  epi-convergence; there is no overlap.
+- [VariationalAnalysisAndMetricRegularity](../VariationalAnalysisAndMetricRegularity/README.md),
+  §2.4, owns Moreau envelopes and proximal maps under epi-convergence; there is no overlap.
 
 ## Exact supplier contracts
 
