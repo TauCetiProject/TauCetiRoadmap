@@ -681,10 +681,10 @@ theorem isDeterminantal_mixture {φ : ℕ → S → ℂ} {lam : ℕ → ℝ}
         μ := by
   sorry
 
-/-- **The count on a window is a sum of independent Bernoulli variables** (HKPV Theorem 4.5.3,
-p. 67; LMR Theorem 2 and (2.10), p. 859): every eigenvalue on the window is at most `1`, and the
-count has generating function `∏ (1 - λₖ + λₖ z)`, mean `∑ λₖ`, variance `∑ λₖ (1 - λₖ)` and void
-probability `∏ (1 - λₖ)`. -/
+/-- **The count on a window has the law of a sum of independent Bernoulli variables** (HKPV
+Theorem 4.5.3, p. 67; LMR Theorem 2 and (2.10), p. 859): every eigenvalue on the window is at
+most `1`, and the count has generating function `∏ (1 - λₖ + λₖ z)`, mean `∑ λₖ`, variance
+`∑ λₖ (1 - λₖ)` and void probability `∏ (1 - λₖ)`. -/
 theorem count_determinantal {P : Measure Ω} [IsProbabilityMeasure P] {N : Ω → PointMeasure S}
     {K : S → S → ℂ} (h : IsDeterminantal P N K μ) {W : Set S} (hW : MeasurableSet W)
     (hWc : IsCompact (closure W)) (F : SpectralForm K μ W) :

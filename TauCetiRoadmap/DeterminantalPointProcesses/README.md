@@ -22,21 +22,21 @@ Błaszczyszyn and Karray; and Lavancier, Møller and Rubak. The Macchi–Soshnik
 kernel go back to Soshnikov and to Shirai and Takahashi (see [References](#references)).
 
 Four other roadmaps are nearest.
-- SpatialPointProcessFoundations, of the same spatial-statistics family, supplies the
+- [SpatialPointProcessFoundations](../SpatialPointProcessFoundations/README.md) supplies the
   configuration space, counts, intensities, the Poisson property, Palm kernels, factorial moment
-  and Janossy measures, thinning and stationarity. This roadmap's processes are point processes in
-  its sense.
+  and Janossy measures, thinning and stationarity. This roadmap's processes are point processes
+  in its sense.
 - [RandomMatrices](../RandomMatrices/README.md) treats determinantal processes from continuous
   kernels: Mercer's theorem, trace-class integral operators, Fredholm determinants and joint
   count laws. It proves existence for finite ensembles and their limits. This roadmap supplies
   the general existence theorem and the measurable-kernel theory that it leaves out, and uses its
   continuous-kernel results.
 - [OperatorIdeals](../OperatorTheory/OperatorIdeals/README.md) supplies the trace-class gauge.
-- SecondOrderRandomFields, of the same family, owns the Matérn family. Its Matérn spectral
-  density (§4.1) is the spectral density of the Whittle–Matérn model of 7.3, after the change of
-  Fourier convention, and its Matérn correlation, built on the K-Bessel kernel of
-  [AnalyticNumberTheoryPartI](../AnalyticNumberTheoryPartI/README.md) §2.1a, is the classical
-  form of that model's covariance.
+- [SecondOrderRandomFields](../SecondOrderRandomFields/README.md) owns the Matérn family. Its
+  Matérn spectral density (§4.1) is the spectral density of the Whittle–Matérn model of 7.3,
+  after the change of Fourier convention, and its Matérn correlation, built on the K-Bessel
+  kernel of [AnalyticNumberTheoryPartI](../AnalyticNumberTheoryPartI/README.md) §2.1a, is the
+  classical form of that model's covariance.
 
 Headlines that restate a source result cite a theorem, definition, section or equation number
 with its printed page; corollaries and adaptations carry a proof route.
@@ -517,9 +517,10 @@ trace-class ideal); Mathlib's spectral theorem for compact self-adjoint operator
   then draw the projection process of the chosen ones. Route: the weights sum to 1 since
   ∑ λₖ < ∞; on Dⁿ the expectation of the projection determinant over the coins is det K, by 1.4
   and independence, and Dⁿ has full μⁿ-measure.
-- **The count on a window is a sum of independent Bernoulli variables** (`count_determinantal`;
-  HKPV Theorem 4.5.3, p. 67; LMR Theorem 2 and (2.10), p. 859). Let K have a spectral form on a
-  bounded window W with eigenvalues λₖ, for a determinantal process N with kernel K. Then:
+- **The count on a window has the law of a sum of independent Bernoulli variables**
+  (`count_determinantal`; HKPV Theorem 4.5.3, p. 67; LMR Theorem 2 and (2.10), p. 859). Let K
+  have a spectral form on a bounded window W with eigenvalues λₖ, for a determinantal process N
+  with kernel K. Then:
   - every λₖ is at most 1;
   - N(W) has generating function `E z^N(W) = ∏ (1 − λₖ + λₖ z)` on [0, 1];
   - its mean is ∑ λₖ;
@@ -539,14 +540,15 @@ trace-class ideal); Mathlib's spectral theorem for compact self-adjoint operator
   p. 72). Let N be a determinantal process with kernel K, and Wₙ bounded windows on each of which
   K has a spectral form. If Var N(Wₙ) → ∞, then (N(Wₙ) − E N(Wₙ))/√Var N(Wₙ) tends to N(0, 1)
   in law (Mathlib's `MeasureTheory.TendstoInDistribution`). Route: by `count_determinantal`,
-  N(Wₙ) is the sum of independent Bernoulli(λ_{n,k}) variables, countably many in each row, with
-  variance ∑ₖ λ_{n,k}(1 − λ_{n,k}) → ∞. The central limit theorem for this triangular array of
-  independent Bernoulli variables is a step proved here: each centred summand ξ has
-  E|ξ|³ ≤ λ(1 − λ), so Lyapunov's ratio is at most 1/√Var N(Wₙ) → 0; expanding the logarithm
-  of the characteristic function ∏ₖ (1 − λ_{n,k} + λ_{n,k} e^{it}) under that bound gives
-  e^{−t²/2} for the normalised count, and Lévy's continuity theorem concludes. It
-  is the step by which RandomMatrices 8.3 proves its central limit theorem for the counts of an
-  accepted kernel (AGZ Theorem 4.2.25), a statement made there only for continuous kernels.
+  N(Wₙ) has the law of the sum of independent Bernoulli variables with means `λ_{n,k}`,
+  countably many in each row, with variance `∑ₖ λ_{n,k} (1 − λ_{n,k})` → ∞. The central limit
+  theorem for this triangular array of independent Bernoulli variables is a step proved here:
+  each centred summand ξ has E|ξ|³ ≤ λ(1 − λ), so Lyapunov's ratio is at most 1/√Var N(Wₙ) → 0;
+  expanding the logarithm of the characteristic function `∏ₖ (1 − λ_{n,k} + λ_{n,k} e^{it})`
+  under that bound gives `e^{−t²/2}` for the normalised count, and Lévy's continuity theorem
+  concludes. It is the step by which RandomMatrices 8.3 proves its central limit theorem for the
+  counts of an accepted kernel (AGZ Theorem 4.2.25), a statement made there only for continuous
+  kernels.
 
 *Needs:* 1.4, 2.3–2.4, 3.2, 4.1; RandomMatrices 8.3 (the one-set count law of an accepted
 kernel); Mathlib `MeasureTheory.TendstoInDistribution`; the central limit theorem for triangular
@@ -834,8 +836,9 @@ The numbers are those of the layers above, and k.n names subsection n of Layer k
   restriction, the intensity, reduced Palm kernels and their window form, factorial powers,
   factorial count moments, factorial moment measures, product densities and their window form,
   Janossy measures, moment determinacy, the Poisson property and Poisson law, markings and
-  independent thinning, the translation action and stationarity: SpatialPointProcessFoundations
-  §§1.1–1.3, 2.1, 3.2, 4.1–4.3, 5.1, 5.3, 6.2–6.3 and 7.1;
+  independent thinning, the translation action and stationarity:
+  [SpatialPointProcessFoundations](../SpatialPointProcessFoundations/README.md) §§1.1–1.3, 2.1, 3.2,
+  4.1–4.3, 5.1, 5.3, 6.2–6.3 and 7.1;
 - Mercer's theorem for continuous kernels, the trace functional, Fredholm determinants, joint
   count laws of accepted kernels and the central limit theorem for the counts of an accepted
   kernel: [RandomMatrices](../RandomMatrices/README.md) 8.3 (4.2 proves the central limit theorem
@@ -844,7 +847,8 @@ The numbers are those of the layers above, and k.n names subsection n of Layer k
 - the nuclear gauge, the trace-class ideal and the Hilbert–Schmidt operators with their
   compactness: [OperatorIdeals](../OperatorTheory/OperatorIdeals/README.md) OI-B29, OI-B30,
   OI-B32 and OI-C14;
-- the Matérn spectral density and correlation: SecondOrderRandomFields §4.1;
+- the Matérn spectral density and correlation:
+  [SecondOrderRandomFields](../SecondOrderRandomFields/README.md) §4.1;
 - the K-Bessel kernel K_ν: [AnalyticNumberTheoryPartI](../AnalyticNumberTheoryPartI/README.md)
   §2.1a, through SecondOrderRandomFields;
 - Hadamard's inequality for Gram matrices, the expansion of the determinant of a product and
@@ -865,7 +869,7 @@ The numbers are those of the layers above, and k.n names subsection n of Layer k
 
 ## Exact supplier contracts
 
-### From SpatialPointProcessFoundations (spatial statistics family)
+### From [SpatialPointProcessFoundations](../SpatialPointProcessFoundations/README.md)
 
 Consumed by name, as verbatim local copies in `Suggested.lean`:
 - §1.1: `IsIntegerValued`, `LocallyFiniteMeasure`,
@@ -913,7 +917,7 @@ Consumed in prose, as stated there:
 - OI-B30: the trace-class ideal, whose members are the operators of finite nuclear gauge.
 - OI-B32 and OI-C14: Hilbert–Schmidt operators and their compactness.
 
-### From SecondOrderRandomFields (spatial statistics family)
+### From [SecondOrderRandomFields](../SecondOrderRandomFields/README.md)
 
 - §4.1: `maternSpectralDensity` and `maternCorrelation`, as verbatim local copies, with its copy
   `positiveAxisBesselK` of the K-Bessel kernel of AnalyticNumberTheoryPartI §2.1a; and in prose
