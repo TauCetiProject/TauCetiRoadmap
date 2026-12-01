@@ -980,4 +980,5 @@ The locators refer to these editions; page numbers are printed page numbers.
 - M. Hochbruck and A. Ostermann, Exponential integrators, *Acta Numerica* 19 (2010), 209–286
   (cited as Hochbruck–Ostermann).
 - P. Kunkel and V. Mehrmann, *Differential-Algebraic Equations: Analysis and Numerical
-  Solution*, 2nd ed., EMS Textbooks in Mathematics, EMS Press, 2024 (cited as Kunkel–Mehrmann).
+  Solution*, 2nd ed., EMS Textbooks in Mathematics, EMS Press, 2024 (cited as Kunkel–Mehrmann;
+  numbers and pages are those of this edition, which numbers by chapter, section and item).
