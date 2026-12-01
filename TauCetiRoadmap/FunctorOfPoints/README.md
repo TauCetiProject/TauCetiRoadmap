@@ -276,9 +276,13 @@ forgetting to families is identity on both objects and morphisms, recorded by
 
 Prove `descentToCoalgebra_isEquivalence` for this defined functor. Construct its inverse
 by the reverse adjoint transposition and prove the unit and counit identities, compatibility
-with pullback, and compatibility with refinement of families. Also prove
-`toDescentData_comp_descentToCoalgebra`: composing the canonical functor from `F(S)` to
-ordinary descent data with this comparison gives `F.toDescentDataAsCoalgebra f`.
+with pullback, and compatibility with refinement of families. Define the particular
+natural transformation `descentComparison` from the canonical functor `F(S) → DescentData f`
+followed by `descentToCoalgebra` to `F.toDescentDataAsCoalgebra f`. Its components are the
+identity on the local objects `f_i^* M` (`descentComparisonAppIso`); their compatibility
+with the coactions is the unit identity `descentCoalgebraHom_ofObj`. Prove naturality and
+`descentComparison_isIso` for this specified transformation, giving a natural isomorphism
+between the two functors rather than requiring equality of functors.
 For a singleton family, Mathlib's `DescentDataAsCoalgebra.coalgebraEquivalence` and
 `toDescentDataAsCoalgebraCompCoalgebraEquivalenceFunctorIso` then identify this composite
 with Beck's particular comonad comparison functor. Thus effectivity is deduced from Beck
@@ -289,11 +293,12 @@ enter the effectiveness argument using Beck in §2.3.
 This is a general categorical target, with modules as an application in §2.3. Its supplier
 interfaces are Mathlib's
 [`DescentDataAsCoalgebra`](https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/CategoryTheory/Sites/Descent/DescentDataAsCoalgebra.lean)
-and [`mateEquiv`](https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/CategoryTheory/Adjunction/Mates.lean).
+and [`Bicategory.mateEquiv`](https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/CategoryTheory/Bicategory/Adjunction/Mate.lean).
 The ordinary-descent comparison itself is a target of this section.
 *Needs:* §§1.1–1.2; Mathlib `CategoryTheory/Sites/Descent/{DescentData,IsPrestack,IsStack}.lean`,
-`DescentDataAsCoalgebra`, `Bicategory.Adj`, `Bicategory.Adj.forget₁`, `mateEquiv`,
-pullbacks and pseudofunctor coherence.
+`DescentDataAsCoalgebra`, `Bicategory.Adj`, `Bicategory.Adj.forget₁`,
+`Bicategory.mateEquiv` (`CategoryTheory/Bicategory/Adjunction/Mate.lean`), pullbacks and
+pseudofunctor coherence.
 
 ### 1.5 The affine test sites and the module pseudofunctor **[medium]**
 

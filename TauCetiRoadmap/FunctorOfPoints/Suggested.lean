@@ -177,13 +177,13 @@ transition maps become coactions by canonical adjoint transposition (§1.4). -/
     { hom := φ.hom
       comm := descentCoalgebraHom_naturality F hBC f φ }
 
-/-- The comparison retains every underlying local object (§1.4). -/
+/-- Sanity check, by definition: the comparison retains every underlying local object (§1.4). -/
 @[simp] theorem descentToCoalgebra_obj_obj
     (D : (F.comp Adj.forget₁).DescentData f) (i : ι) :
     ((descentToCoalgebra F hBC f).obj D).obj i = D.obj i := rfl
 
-/-- The comparison retains the underlying component maps, hence is compatible with the
-forgetful functors to families on morphisms as well as objects (§1.4). -/
+/-- Sanity check, by definition: the comparison retains the underlying component maps,
+hence is compatible with forgetting to families on morphisms as well as objects (§1.4). -/
 @[simp] theorem descentToCoalgebra_map_hom
     {D E : (F.comp Adj.forget₁).DescentData f} (φ : D ⟶ E) (i : ι) :
     ((descentToCoalgebra F hBC f).map φ).hom i = φ.hom i := rfl
@@ -193,12 +193,49 @@ theorem descentToCoalgebra_isEquivalence :
     (descentToCoalgebra F hBC f).IsEquivalence := by
   sorry
 
-/-- The defined comparison carries the canonical descent functor to the canonical
-coalgebra comparison, which in the singleton case is Beck's comparison (§1.4). -/
-theorem toDescentData_comp_descentToCoalgebra :
-    (F.comp Adj.forget₁).toDescentData f ⋙ descentToCoalgebra F hBC f =
-      F.toDescentDataAsCoalgebra f := by
+/-- The canonical overlap-to-coaction construction on a descended object is the adjunction
+unit; this is the component identity needed for the Beck comparison (§1.4). -/
+theorem descentCoalgebraHom_ofObj (M : (F.obj (.mk (op S))).obj) (i j : ι) :
+    descentCoalgebraHom F hBC f ((F.comp Adj.forget₁).toDescentData f |>.obj M) i j =
+      (F.map (f i).op.toLoc).l.toFunctor.map
+        ((F.map (f j).op.toLoc).adj.unit.toNatTrans.app M) := by
   sorry
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The comparison component is the identity on each underlying local object (§1.4). -/
+@[expose] noncomputable def descentComparisonAppIso (M : (F.obj (.mk (op S))).obj) :
+    ((F.comp Adj.forget₁).toDescentData f ⋙ descentToCoalgebra F hBC f).obj M ≅
+      (F.toDescentDataAsCoalgebra f).obj M :=
+  Pseudofunctor.DescentDataAsCoalgebra.isoMk (fun _ ↦ Iso.refl _) (by
+    intro i j
+    change descentCoalgebraHom F hBC f ((F.comp Adj.forget₁).toDescentData f |>.obj M) i j ≫
+      (F.map (f i).op.toLoc).l.toFunctor.map
+        ((F.map (f j).op.toLoc).r.toFunctor.map (𝟙 _)) =
+      𝟙 _ ≫ (F.map (f i).op.toLoc).l.toFunctor.map
+        ((F.map (f j).op.toLoc).adj.unit.toNatTrans.app M)
+    rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id, Category.comp_id, Category.id_comp]
+    exact descentCoalgebraHom_ofObj F hBC f M i j)
+
+/-- The particular natural transformation from ordinary descent followed by the defined
+comparison to Mathlib's canonical coalgebra comparison (§1.4). -/
+@[expose] noncomputable def descentComparison :
+    (F.comp Adj.forget₁).toDescentData f ⋙ descentToCoalgebra F hBC f ⟶
+      F.toDescentDataAsCoalgebra f where
+  app M := (descentComparisonAppIso F hBC f M).hom
+  naturality {M N} φ := by
+    apply Pseudofunctor.DescentDataAsCoalgebra.hom_ext
+    intro i
+    change (F.map (f i).op.toLoc).l.toFunctor.map φ ≫ 𝟙 _ =
+      𝟙 _ ≫ (F.map (f i).op.toLoc).l.toFunctor.map φ
+    simp
+
+/-- This defined natural transformation is invertible, with the specified identity
+components (§1.4). -/
+theorem descentComparison_isIso : IsIso (descentComparison F hBC f) := by
+  let : ∀ M, IsIso ((descentComparison F hBC f).app M) := fun M ↦ by
+    change IsIso (descentComparisonAppIso F hBC f M).hom
+    infer_instance
+  exact NatIso.isIso_of_isIso_app _
 
 end GeneralDescent
 
