@@ -7,7 +7,7 @@ import TauCeti.GroupTheory.Amenable.Foelner
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 theorems against the pinned Mathlib and Tau Ceti: the Curtis–Hedlund–Lyndon theorem over an
 arbitrary group, the pattern entropy of sets of configurations along a right Følner sequence and
-its three properties, the theorems of Moore and Myhill over countable amenable groups with two
+its three properties, the theorems of Moore and Myhill over amenable groups with two
 strengthenings (injectivity on one asymptotic class, and the balance property), and the failure
 of both implications over groups containing a free subgroup of rank two.
 
@@ -106,24 +106,24 @@ section Layer3
 
 variable {G : Type*} [Group G]
 
-/-- 3.1 (Moore): over a countable group with Følner sets, a surjective cellular automaton
+/-- 3.1 (Moore): over a group with Følner sets, a surjective cellular automaton
 `A^G → A^G` with finite alphabet is pre-injective. -/
-theorem isPreInjective_of_surjective [Countable G] (hG : TauCeti.HasFoelnerSets G)
+theorem isPreInjective_of_surjective (hG : TauCeti.HasFoelnerSets G)
     {A : Type*} [Finite A] {τ : (G → A) → (G → A)} (hτ : IsCellularAutomaton τ)
     (hs : Function.Surjective τ) : IsPreInjective τ := by
   sorry
 
-/-- 3.2 (Myhill): over a countable group with Følner sets, a pre-injective cellular automaton
+/-- 3.2 (Myhill): over a group with Følner sets, a pre-injective cellular automaton
 `A^G → A^G` with finite alphabet is surjective. -/
-theorem surjective_of_isPreInjective [Countable G] (hG : TauCeti.HasFoelnerSets G)
+theorem surjective_of_isPreInjective (hG : TauCeti.HasFoelnerSets G)
     {A : Type*} [Finite A] {τ : (G → A) → (G → A)} (hτ : IsCellularAutomaton τ)
     (hp : IsPreInjective τ) : Function.Surjective τ := by
   sorry
 
-/-- 3.3: over a countable group with Følner sets, a cellular automaton `A^G → A^G` with finite
+/-- 3.3: over a group with Følner sets, a cellular automaton `A^G → A^G` with finite
 alphabet is pre-injective exactly when it is injective on the configurations that differ from a
 given configuration `c` at finitely many places, for any one `c`. -/
-theorem isPreInjective_iff_injOn [Countable G] (hG : TauCeti.HasFoelnerSets G) {A : Type*}
+theorem isPreInjective_iff_injOn (hG : TauCeti.HasFoelnerSets G) {A : Type*}
     [Finite A] {τ : (G → A) → (G → A)} (hτ : IsCellularAutomaton τ) (c : G → A) :
     IsPreInjective τ ↔ Set.InjOn τ {x | {g | x g ≠ c g}.Finite} := by
   sorry
@@ -134,11 +134,11 @@ def patternMap [DecidableEq G] {A : Type*} (S : Finset G) (μ : (S → A) → A)
     (q : (Ω * S : Finset G) → A) : Ω → A :=
   fun ω => μ fun s => q ⟨ω * s, Finset.mul_mem_mul ω.2 s.2⟩
 
-/-- 3.4 (balance property): over a countable group with Følner sets, the cellular automaton with
+/-- 3.4 (balance property): over a group with Følner sets, the cellular automaton with
 memory set `S` and local rule `μ` is surjective exactly when, for every finite `Ω` and every
 pattern `p` on `Ω`, the number of patterns on `Ω * S` that it maps to `p`, times `|A| ^ |Ω|`,
 is `|A| ^ |Ω * S|`. -/
-theorem surjective_iff_balanced [Countable G] [DecidableEq G] (hG : TauCeti.HasFoelnerSets G)
+theorem surjective_iff_balanced [DecidableEq G] (hG : TauCeti.HasFoelnerSets G)
     {A : Type*} [Finite A] (S : Finset G) (μ : (S → A) → A) (τ : (G → A) → (G → A))
     (hτ : ∀ (x : G → A) (g : G), τ x g = μ fun s => x (g * s)) :
     Function.Surjective τ ↔ ∀ (Ω : Finset G) (p : Ω → A),
