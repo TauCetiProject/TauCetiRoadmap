@@ -44,9 +44,9 @@ variable along a diagonal.
 The roadmap depends on no other roadmap: it builds on Mathlib, and its `p`-adic part also uses
 Weierstrass division of power series from Tau Ceti. The
 [Diophantine approximation and transcendence](../DiophantineApproximationAndTranscendence/README.md)
-roadmap builds on all our layers and holds the effective lower bounds for linear forms in
-logarithms; Baker's theorem here is qualitative. The integral Iwasawa theory roadmap uses the
-theorem over `ℂ_p` for the algebraic-number form of Baker–Brumer and for abelian Leopoldt.
+roadmap holds the effective lower bounds for linear forms in logarithms; Baker's theorem here is
+qualitative. The integral Iwasawa theory roadmap proves the theorem over `ℂ_p` itself, by the same
+argument of Baker on the diagonal, and deduces Leopoldt's conjecture for abelian fields from it.
 
 Layers 0 to 2 build the analysis in several variables: Taylor coefficients indexed by multi-indices,
 which Mathlib does not have, estimates on polydiscs, and exponential polynomials. Layer 3 is
@@ -1194,30 +1194,6 @@ from the complex part, so this layer can proceed in parallel with Layers 0–7. 
 8.2, 8.3 and 8.5 are independent of one another, 8.4 needs 8.1, then come 8.6, 8.7, 8.8 and 8.9, and
 8.10 last.
 
-## Downstream consumers
-
-These roadmaps consume this one by section and by declaration name. The names and signatures
-below are interfaces: they change only together with the consumers.
-
-- [Diophantine approximation and transcendence](../DiophantineApproximationAndTranscendence/README.md),
-  through its supplier table, whose names are frozen: Layers 0–4 (`mvTaylorCoeff`,
-  `analyticAt_dslope_update`, `HasFPowerSeriesOnBall.norm_sub_partialSum_le`,
-  `norm_le_of_mvTaylorCoeff_eq_zero`, `mvTaylorCoeff_prod_pow_mul_cexp`,
-  `eq_zero_of_sum_eval_mul_cexp`, `NumberField.one_le_norm_mul_house_pow`,
-  `NumberField.one_le_pow_mul_norm_embedding_mul_pow`,
-  `ThueSiegel.exists_ne_zero_int_vec_abs_le_of_pow_lt`,
-  `ThueSiegel.exists_ne_zero_int_vec_norm_le_of_pow_le`, `exists_ne_zero_int_norm_sum_le`); 5.7
-  (`SchneiderLang.exists_transcendental_of_linearIndependent`), 6.1, 6.2
-  (`SchneiderLang.exists_transcendental_exp_of_isAlgebraic_coord`), 6.3
-  (`transcendental_of_isAlgebraic_exp`, `transcendental_exp`, `transcendental_log`), 6.4
-  (`transcendental_exp_mul`, `GelfondSchneider.transcendental_cpow_of_isAlgebraic_of_irrational`),
-  7.1 (`Baker.eq_zero_of_isAlgebraic_sum_mul`), 7.2 (`Baker.eq_zero_of_add_sum_mul_eq_zero`) and
-  7.3 (`Baker.transcendental_sum_mul`); the worked examples `transcendental_e`, `transcendental_pi`
-  and `transcendental_exp_pi`; and 8.1–8.5 and 8.10.
-- The integral Iwasawa theory roadmap, for the algebraic-number form of Baker–Brumer (its §4.2) and
-  abelian Leopoldt (its §4.4): 8.10. The GL₂ modularity lifting roadmap and the Euler systems and
-  cyclotomic main conjecture roadmap take those two forms from that roadmap, not from 8.10.
-
 ## Scope and ownership
 
 This roadmap owns:
@@ -1251,7 +1227,7 @@ one.
 
 The
 [Diophantine approximation and transcendence](../DiophantineApproximationAndTranscendence/README.md)
-roadmap uses Layers 0–8. It owns generalisations of three statements here: `exp (π α)` is
+roadmap owns generalisations of three statements here: `exp (π α)` is
 transcendental for every algebraic `α ∉ ℚ · I`, of which the worked example `transcendental_exp_pi`
 is the case `α = 1`; the homogeneous Schneider–Lang corollary under a rank hypothesis on the
 `ℚ`-span of the `xᵢ`, where 6.1 takes them linearly independent; and the auxiliary family with
@@ -1292,8 +1268,7 @@ and the analytic half of Hermite's method for Lindemann–Weierstrass. It does n
 part of this: Yuyang Zhao's proves Lindemann–Weierstrass, and `e` and `π` with it, and another
 proves Gelfond–Schneider by the one-variable method. This subsection says how the roadmap treats
 them. The roadmap depends on no other roadmap; it consumes Mathlib and the Tau Ceti
-declarations of *Exact supplier contracts*. Other roadmaps consume it by name; see *Downstream
-consumers*.
+declarations of *Exact supplier contracts*.
 
 The Mathlib formalisation of Gelfond–Schneider proves it directly, by Gelfond's
 one-variable method (Hua, *Introduction to Number Theory*, §17.9), as
