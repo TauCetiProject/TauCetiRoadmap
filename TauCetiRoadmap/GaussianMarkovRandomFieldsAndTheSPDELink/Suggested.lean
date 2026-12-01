@@ -174,7 +174,8 @@ structure IsIsonormal (W : H → Ω → ℝ) (P : Measure Ω) : Prop where
 
 end WienerChaosCopies
 
-/-! ## Upstream vocabulary consumed by the README -/
+-- Each library declaration that the README names in code font is pinned here by `#check`, so
+-- that a rename at a later pin fails in this file rather than leaving a stale name in the README.
 
 -- Mathlib: Gaussian laws, conditional laws and conditional independence.
 #check @multivariateGaussian
@@ -618,7 +619,7 @@ coefficients. The conditional autoregression exists when `2d|c| < 1`; for `d ≥
 `2d|c| = 1`. -/
 theorem not_exists_sar_nearestNeighbourCar (hd : 2 ≤ d) {c : ℝ} (hc : c ≠ 0) {σ2 : ℝ}
     (hσ : 0 < σ2) :
-    ¬∃ (b : (Fin d → ℤ) →₀ ℝ) (τ2 : ℝ), b 0 = 0 ∧
+    ¬∃ (b : (Fin d → ℤ) →₀ ℝ) (τ2 : ℝ),
       ∀ u, σ2 / carSymbol (nearestNeighbourCar d c) u = τ2 / ‖sarSymbol b u‖ ^ 2 := by
   sorry
 

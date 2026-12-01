@@ -72,15 +72,15 @@ Suggested home: `TauCeti/Probability/GaussianMarkov/` for Layers 1–5 and
 
 ## How to read the build
 
-Layer 1 is finite-dimensional Gaussian algebra in the precision parametrization, built on Tau
-Ceti's Gaussian conditioning. Layer 2 defines the Markov properties of laws on a product and
-uses Layer 1 for the Gaussian case. Layer 3 uses Layers 1–2 and Tau Ceti's Cholesky factor.
-Layer 4 uses the full conditionals of MarkovRandomFieldsAndAutoModels and is independent of
-Layers 2–3. Layer 5 treats stationary fields on `ℤ^d` through their spectral densities and uses
-the Gaussian fields and lattice spectral measures of SecondOrderRandomFields and the Fejér–Riesz
-theorem. Layer 6 is Whittle's equation on `ℝ^d` in spectral form and uses the spectral and
-Matérn theory of SecondOrderRandomFields. Layer 7 uses Layer 1 (Gaussian laws), Layer 6 (the
-Matérn covariance) and Layer 5 (the frequency cube).
+Layer 1 is finite-dimensional Gaussian algebra in the precision parametrization, built on Tau Ceti's
+Gaussian conditioning. Layer 2 defines the Markov properties of laws on a product and uses Layer 1
+for the Gaussian case. Layer 3 uses Layers 1–2 and Tau Ceti's Cholesky factor. Layer 4 uses the full
+conditionals of MarkovRandomFieldsAndAutoModels and is independent of Layers 2–3; the last bullet of
+2.1 also uses that roadmap's Markov property. Layer 5 treats stationary fields on `ℤ^d` through
+their spectral densities and uses the Gaussian fields and lattice spectral measures of
+SecondOrderRandomFields and the Fejér–Riesz theorem. Layer 6 is Whittle's equation on `ℝ^d` in
+spectral form and uses the spectral and Matérn theory of SecondOrderRandomFields. Layer 7 uses Layer
+1 (Gaussian laws), Layer 6 (the Matérn covariance) and Layer 5 (the frequency cube).
 
 The layers are in build order: each layer needs only earlier layers and the suppliers.
 
@@ -168,8 +168,9 @@ Throughout, `Q` is positive definite and `P = gaussianLaw μ Q⁻¹`.
   computed both from the density and from the matrix.
 - Negative control (canonical against moment parameters): for `n = 1`, `Q = 2`, `b = 1`, the mean
   of `N_C(b, Q)` is `b/Q = 0.5`, not `b = 1`.
-- Negative control (the normalizing constant): with `Q` and `b` as in the second Check and the
-  factor `exp(−bᵀQ⁻¹b/2)` left out, the density integrates to `e^{8/7} = 3.135715`.
+- Negative control (the normalizing constant): with `Q = [[2, 0.5], [0.5, 1]]` and `b = (1, −1)`
+  as in the third Check and the factor `exp(−bᵀQ⁻¹b/2)` left out, the density integrates to
+  `e^{8/7} = 3.135715`.
 - Negative control (positive definiteness): `gaussianLaw μ 0` is the point mass at `μ`
   (`TauCeti.Probability.multivariateGaussian_zero_right`), so `gaussianCanonical b 0` is the point
   mass at `0`, which has no density; the density formula at `Q = 0` vanishes identically.
@@ -335,7 +336,8 @@ Here `α` is a standard Borel space, `P` a finite measure on `ι → α`, and `G
 `SimpleGraph.neighborFinset`; Tau Ceti
 `TauCeti.Probability.condIndep_of_condIndep_of_le_of_le`,
 `TauCeti.Probability.condIndepFun_domRestrict_of_subset`;
-GraphicalModelsAndConditionalIndependence 1.2, 2.1–2.2.
+GraphicalModelsAndConditionalIndependence 1.2, 2.1–2.2; MarkovRandomFieldsAndAutoModels 1.2–1.3
+(for the last bullet of 2.1 only).
 
 ## Layer 3: the Cholesky factor of a precision matrix
 
@@ -566,7 +568,8 @@ Here `c` and `b` are finitely supported coefficients on `ℤ^d`; `c_0 = 0` and `
   injective additive degree `D : ℤ^d → ℝ` that refines `⟨w, ·⟩` on the supports involved (add a
   small generic linear form); Mathlib's `AddMonoidAlgebra.supDegree_mul` gives that the top
   `D`-degree of the product is the sum of the top degrees of the factors, so the `w`-width of the
-  support of `P_b(z)` (which contains `0`) equals the largest value of `⟨w, ·⟩` on `{0, ±e_k}`,
+  support of `P_b(z)` (nonempty, since `P_b(z)` is not identically `0`; the width is unchanged by
+  translation, so `b_{0}` may be any value) equals the largest value of `⟨w, ·⟩` on `{0, ±e_k}`,
   namely `1`. The projection of that support to the first two coordinates is then a set of lattice
   points of width `1` in the directions `x`, `y`, `x + y` and `x − y`, and no such set exists: it
   lies in a unit square, needs both columns and both rows, and may contain neither diagonal pair.
@@ -841,8 +844,8 @@ The roadmap is complete when Tau Ceti proves all of the following.
 The numbers are those of the layers above, and `k.n` names subsection `n` of Layer `k`.
 
 **Not owned here.** The following are used, not built:
-- full conditionals: MarkovRandomFieldsAndAutoModels 1.1 (local copies `siteNormalizer`,
-  `fullConditional`);
+- full conditionals and the Markov property of a density: MarkovRandomFieldsAndAutoModels 1.1
+  (local copies `siteNormalizer`, `fullConditional`) and 1.2–1.3;
 - finite conditional independence and its Markov properties:
   [GraphicalModelsAndConditionalIndependence][gm]
   1.1–1.2 and 2.1–2.2 (local copies `margin`, `CondIndep`, `Separates`, `IsPairwiseMarkov`,
@@ -932,13 +935,15 @@ Every result that is not listed in a layer belongs to the
 
 MarkovRandomFieldsAndAutoModels, a roadmap of the spatial-statistics family, supplies:
 - 1.1, the normalizer `siteNormalizer` and the full conditional `fullConditional` of a density
-  with respect to a product reference measure (local copies), used in 4.1.
+  with respect to a product reference measure (local copies), used in 4.1;
+- 1.2–1.3, the Markov property of a density with respect to a graph and its local Markov
+  property in Mathlib's sense, for a probability law `(Measure.pi ρ).withDensity π` with `π`
+  measurable, `ρ i` σ-finite and each factor a nonempty standard Borel space, used in the last
+  bullet of 2.1.
 
 Its 4.1 (Gaussian conditional specifications) and 4.3 (the finite simultaneous autoregression)
 are overlaps, not suppliers: 4.1 here repeats the completing-the-square route of the former for
-singular `Q`, and 5.2 is the stationary analogue of the latter. Its 1.3 states the local Markov
-property in Mathlib's sense; the remark in 2.1 relating it to `IsLocalMarkovLaw` is not used
-elsewhere.
+singular `Q`, and 5.2 is the stationary analogue of the latter.
 
 ### From SecondOrderRandomFields
 
