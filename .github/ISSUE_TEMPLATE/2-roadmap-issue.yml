@@ -653,6 +653,7 @@ body:
         - RigidAnalyticGeometry
         - RobustnessCertificates
         - RootSystemsPartII
+        - RotationDiscrepancy
         - RungePhenomenonAndLebesgueConstants
         - SNumbers
         - SamplingAndDiscreteFourierAnalysis
