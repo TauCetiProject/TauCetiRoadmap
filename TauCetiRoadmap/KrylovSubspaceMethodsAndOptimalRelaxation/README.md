@@ -32,11 +32,13 @@ It continues [IterativeMethodsForLinearSystems](../IterativeMethodsForLinearSyst
 which supplies Krylov spaces, the conjugate gradient and minimal residual iterates as minimisers,
 the Jacobi and SOR iteration matrices, Kahan's bound and the conjugate gradient bound. The
 Hermitian Lanczos process, the Hestenes–Stiefel recurrence and the Kaniel–Paige–Saad bound for the
-largest Ritz value come from KrylovMethodsAndOrthogonalPolynomials; regular splittings, the
-M-matrix criteria and the comparison of spectral radii come from RegularSplittingsAndMMatrices.
-MatrixFactorizationsAndSparseElimination and DenseEigenvalueAlgorithms supply the matrix
-conventions, Householder reflectors, Hessenberg and tridiagonal matrices, the shifted QR step and
-the implicit Q theorem.
+largest Ritz value come from
+[KrylovMethodsAndOrthogonalPolynomials](../KrylovMethodsAndOrthogonalPolynomials/README.md); regular
+splittings, the M-matrix criteria and the comparison of spectral radii come from
+[RegularSplittingsAndMMatrices](../RegularSplittingsAndMMatrices/README.md).
+[MatrixFactorizationsAndSparseElimination](../MatrixFactorizationsAndSparseElimination/README.md)
+and DenseEigenvalueAlgorithms supply the matrix conventions, Householder reflectors, Hessenberg
+and tridiagonal matrices, the shifted QR step and the implicit Q theorem.
 
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry
 a Lean name, each with every conclusion the README attaches to it, and the definitions those
@@ -66,14 +68,16 @@ matrices through the Arnoldi relation of Layer 1. Layer 6 treats preconditioned 
 gradients, reduced to the conjugate gradients of IterativeMethodsForLinearSystems §4.2 and the
 recurrence of KrylovMethodsAndOrthogonalPolynomials §3.2 by a change of variables.
 
-The dependencies inside the layers: §1.2 uses §1.1; §1.3 uses §§1.1–1.2; §1.4 uses §§1.1–1.2
-and DenseEigenvalueAlgorithms §§6.1–6.2; §1.5 uses §1.1 and KrylovMethodsAndOrthogonalPolynomials
-§§2.1, 5.1; §2.2 uses §2.1 and DenseEigenvalueAlgorithms §§5.2, 6.2–6.3; §3.2 uses
-RegularSplittingsAndMMatrices §§1.1, 1.3, 2.1, 2.3; §4.2 uses §4.1 and
+The dependencies inside the layers: §1.2 uses §1.1; §1.3 uses §§1.1–1.2; §1.4 uses §§1.1–1.2 and
+DenseEigenvalueAlgorithms §§6.1–6.2; §1.5 uses §1.1 and KrylovMethodsAndOrthogonalPolynomials §§2.1,
+5.1; §2.1 uses MatrixFactorizationsAndSparseElimination §5.1 and DenseEigenvalueAlgorithms §5.1;
+§2.2 uses §2.1 and DenseEigenvalueAlgorithms §§5.2, 6.2–6.3; §3.2 uses RegularSplittingsAndMMatrices
+§§1.1, 1.3, 2.1, 2.3; §4.1 uses MatrixFactorizationsAndSparseElimination Layer 1; §4.2 uses §4.1 and
 IterativeMethodsForLinearSystems §2.1; §4.3 uses §4.2; §4.4 uses §4.3 and
 IterativeMethodsForLinearSystems §2.3; §5.1 uses §§1.1–1.2; §§5.2–5.4 use
-IterativeMethodsForLinearSystems §5.1; §6.2 uses §6.1 and KrylovMethodsAndOrthogonalPolynomials
-§3.2; §6.3 uses §6.1 and IterativeMethodsForLinearSystems §4.5.
+IterativeMethodsForLinearSystems §5.1, and §5.4 also MatrixFactorizationsAndSparseElimination §1.2;
+§6.2 uses §6.1 and KrylovMethodsAndOrthogonalPolynomials §3.2; §6.3 uses §6.1 and
+IterativeMethodsForLinearSystems §4.5.
 
 ## Conventions
 
@@ -542,7 +546,8 @@ Laurent polynomials in `z`.
 - Nonzero eigenvalues are needed: for `n = 1` and the eigenvalue `0`, `A = 0` and every residual
   equals `b`, so `r₁ = 0` fails.
 
-*Needs:* IterativeMethodsForLinearSystems §5.1; Mathlib `Matrix.charpoly`, `Orthonormal`.
+*Needs:* IterativeMethodsForLinearSystems §5.1; MatrixFactorizationsAndSparseElimination §1.2
+(`IsEigenvalueEnumeration`); Mathlib `Matrix.charpoly`, `Orthonormal`.
 
 ## Layer 6: preconditioned conjugate gradients
 
@@ -655,12 +660,13 @@ Inputs, not restated:
   norm (§3.4), Krylov spaces (§4.1), conjugate gradient iterates and their bound (§§4.2, 4.5),
   minimal residual iterates and their polynomial form (§5.1), the Jacobi and SOR iteration
   matrices (§2.1), and Kahan's bound (§2.3).
-- KrylovMethodsAndOrthogonalPolynomials: the Lanczos vectors and matrix (§2.1), the
-  Hestenes–Stiefel recurrence and its equality with the conjugate gradient iterates (§3.2), and
-  the Kaniel–Paige–Saad bound for the largest Ritz value (§5.1).
-- RegularSplittingsAndMMatrices: the comparison of spectral radii (§1.1), the Neumann series
-  criterion (§1.3), the regular splitting criterion (§2.1) and the Jacobi criterion for M-matrices
-  (§2.3).
+- [KrylovMethodsAndOrthogonalPolynomials](../KrylovMethodsAndOrthogonalPolynomials/README.md):
+  the Lanczos vectors and matrix (§2.1), the Hestenes–Stiefel recurrence and its equality with
+  the conjugate gradient iterates (§3.2), and the Kaniel–Paige–Saad bound for the largest Ritz
+  value (§5.1).
+- [RegularSplittingsAndMMatrices](../RegularSplittingsAndMMatrices/README.md): the comparison of
+  spectral radii (§1.1), the Neumann series criterion (§1.3), the regular splitting criterion
+  (§2.1) and the Jacobi criterion for M-matrices (§2.3).
 - MatrixFactorizationsAndSparseElimination: the conventions, `IsEigenvalueEnumeration`
   (§1.2) and `householder` (§5.1).
 - DenseEigenvalueAlgorithms: `IsTridiagonal` and `IsUnreducedHessenberg` (§§5.1–5.2),
@@ -717,7 +723,7 @@ Every result that is not listed in a layer belongs to the
   `0 < α ≤ β`.
 - §5.1: `IsGMRESIterate`, copied verbatim, and the polynomial optimality of its iterates.
 
-### From KrylovMethodsAndOrthogonalPolynomials
+### From [KrylovMethodsAndOrthogonalPolynomials](../KrylovMethodsAndOrthogonalPolynomials/README.md)
 
 - §2.1: `lanczosVec` and `lanczosMatrix`, copied verbatim, and for Hermitian `A` the identity of
   the characteristic polynomial of `lanczosMatrix A b k` with the monic orthogonal polynomial of
@@ -729,7 +735,7 @@ Every result that is not listed in a layer belongs to the
   `k + 1`, for eigenvalues equal to `λ` or in `[a, c]`, `c < λ`, positive weight at `λ`, and
   `k + 1` at most the grade.
 
-### From RegularSplittingsAndMMatrices
+### From [RegularSplittingsAndMMatrices](../RegularSplittingsAndMMatrices/README.md)
 
 - §1.1: for complex `A` and real `B` with `‖A i j‖ ≤ B i j`, `ρ(A) ≤ ρ(B)`; for §3.2.
 - §1.3: for `B ≥ 0`, `ρ(B) < 1` if and only if `I − B` is invertible with `(I − B)⁻¹ ≥ 0`; for
