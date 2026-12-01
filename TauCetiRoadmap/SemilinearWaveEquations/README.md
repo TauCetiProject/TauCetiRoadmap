@@ -127,7 +127,8 @@ p. 110.
 Prove the API of the definitions:
 - `‖∇f‖₂² < ∞` exactly when `f ∈ H¹`, and then `‖∇f‖₂² = Σ_j ‖∂_j f‖₂²`;
 - for `p ≤ p*`, the potential term and the energy are finite and continuous on `H¹ × L²` (§3.1);
-- solutions restrict to subintervals, translate in time, and glue on overlapping intervals.
+- for `p ≤ p*`, solutions restrict to subintervals, translate in time, and glue on overlapping
+  intervals.
 
 *Needs:* PDE §1.3–§1.4, §8.3; IncompressibleFluids §3.1, applied to real and imaginary parts.
 
@@ -378,10 +379,12 @@ for the data `(εf, εg)` for every small `ε > 0` (`HasSmallDataSolutions`). Pr
 - **Local existence in every dimension**: smooth compactly supported data give smooth local
   solutions of `Pu = F(u, ∂u)` with `F` smooth and `F(0) = 0`, which continue as long as finitely
   many derivatives stay bounded.
-- **Classical and energy solutions**: a `C²` solution of `(NLW)` on `[0, T) × E` whose values `u(t)`
-  are supported in a fixed ball gives the solution `t ↦ (u(t), ∂_t u(t))` of §1.1; conversely, a
-  solution of §1.1 with smooth data and a smooth power is smooth on its interval (persistence of
-  regularity).
+- **Classical and energy solutions**: a `C²` solution of `(NLW)` on `[0, T) × E` with compactly
+  supported data gives the solution `t ↦ (u(t), ∂_t u(t))` of §1.1.
+- **Persistence of regularity**: let `p ≤ p*` (any `p > 1` when `d = 2`), and let `u` be a solution
+  of §1.1 with real data. If the data are smooth with compact support and the power is smooth, `u`
+  is smooth on its interval. In `d = 3`, for `2 < p ≤ 5` and data `f ∈ C_c³`, `g ∈ C_c²`, `u` is
+  `C²` on its interval.
 
 See Sogge, Chapter I, (1.5), p. 4, for Kirchhoff's formula and the uniqueness of `C²` solutions,
 (1.8)–(1.9), p. 7, for Duhamel's principle, and (1.10), p. 8, for the fundamental solution and the
@@ -389,7 +392,10 @@ comparison theorem; Sogge, Chapter I, Theorem 5.1, p. 33, for the local theory i
 also has `k = 1`, where the solution is only `C¹`), and Theorems 4.1, p. 26, and 4.3, p. 31, for
 quasilinear equations in every dimension; Shatah–Struwe, *Geometric Wave Equations*, Theorem 6.4,
 p. 69 (after Jörgens), and Remark 6.1 (ii), p. 69, for persistence of regularity when `p ≤ p*` and
-`d ≤ 9`; Tao, Exercise 3.21, p. 142, the algebraic `H^s`
+`d ≤ 9`; Sogge, Chapter V, Proposition 1.2, pp. 168–170, for `d = 3` and `C²` nonlinearities of
+either sign with `p ≤ 5`: a `C²` solution continues while its norm in `L⁴_tL¹²_x` stays finite;
+Shatah–Struwe, *Ann. of Math.* 138 (1993), pp. 511–512, for the differentiated equation at the
+critical power; Tao, Exercise 3.21, p. 142, the algebraic `H^s`
 theory for `s > d/2`; and Jörgens 1961, Satz 1, p. 297. Sogge's Theorem 5.1 states that
 `sup_x |u(t, x)| → ∞` as `t → T*`, where its proof gives unboundedness; Shatah–Struwe's Theorem 6.4
 states the supremum form, which is the one used here.
@@ -398,16 +404,39 @@ Route: in `d = 3`, successive approximations with Kirchhoff's formula and Arzel�
 general, Picard iteration in `H^s` for an integer `s > d/2 + 1`: energy estimates for the
 derivatives `∂^α u`, `|α| ≤ s`, the product and composition estimates of CompressibleEulerEquations
 §4.3, applied to `(u, ∂u)`, and Sobolev's embedding. The bridge to §1.1 is the weak formulation of
-the pointwise equation, obtained by integrating by parts against Schwartz functions.
+the pointwise equation, obtained by integrating by parts against Schwartz functions; §1.2 keeps the
+support bounded on bounded time intervals.
+
+Route for persistence: let `w` be the local solution with the same data. In `d = 3` it comes from
+the second bullet, with `k = 2`, or with every `k` when the data and the power are smooth. In
+`d = 2` and `d = 4`, the other dimensions with smooth powers `p ≤ p*`, it comes from the third. By
+the fourth bullet `w` is a solution of §1.1, so it equals `u` while both exist (§2.1–§2.2). Suppose
+that `w` stops first, at time `S`. The contractions of §2.1–§2.2 give `|u|^{p−1}u ∈ L¹(0, S; L²)`,
+that is `u ∈ L^p(0, S; L^{2p})`. So on short intervals `I ⊆ [0, S)` the first factor on the right of
+
+    ‖|w|^{p−1}∂_j w‖_{L¹(I; L²)} ≤ ‖w‖^{p−1}_{L^p(I; L^{2p})} ‖∂_j w‖_{L^p(I; L^{2p})}
+
+is small. The linear estimate behind those contractions, applied to `∂_j w`, then bounds `∂_j w` in
+the energy space on `[0, S)`. In `d = 4`, where `p = 3`, the second derivatives are bounded in the
+same way: their equation has the new terms `w ∂_i w ∂_j w`, which are in `L¹L²` because `w` and its
+first derivatives are in `L³L⁶`. So `w` is bounded on `[0, S) × E`, by `H² ⊆ L^∞` for `d ≤ 3` and
+`H³ ⊆ L^∞` for `d = 4`. In `d = 3` this contradicts the second bullet. In `d = 2` and `d = 4` the
+composition estimate and Grönwall's inequality bound every `H^s` norm, which contradicts the third.
 
 **Checks.**
 
 - The power `|u|^{p−1}u` is `C^k` at `0` only for `k < p` unless `p` is an odd integer, which caps
-  the smoothness of solutions with a non-polynomial power.
+  the smoothness of solutions with a non-polynomial power. The odd integers `p ≥ 3` with `p ≤ p*`
+  are all of them in `d = 2`, `3` and `5` in `d = 3`, and `3` in `d = 4`. There are none in `d ≥ 5`,
+  where `p* ≤ 7/3`, so the condition `d ≤ 9` of Shatah and Struwe excludes no smooth power.
+- Beyond `p*` the uniqueness that persistence rests on is missing. In `d = 3` with `p = 7`, §1.1
+  gives `u ∈ L⁸_{t,x}`, but the argument of §3.2 needs `|u|⁶ ∈ L²_{t,x}` on cones, that is
+  `u ∈ L¹²_{t,x}`.
 - Kirchhoff's formula at `f = 0`, `g = 1`: `tM_t 1 = t`, so `u = t`, the solution of `Pu = 0` with
   data `(0, 1)`.
 
-*Needs:* §1.1–§1.2; PDE §1.4, §8.3; CompressibleEulerEquations §4.3 (products, composition).
+*Needs:* §1.1–§1.2, §2.1–§2.2; PDE §1.4, §8.3; IncompressibleFluids §3.1 (`H¹ ⊆ L^{2p}`);
+CompressibleEulerEquations §4.3 (products, composition); Mathlib's Grönwall inequality.
 
 ### Examples
 
@@ -497,7 +526,7 @@ Let `μ = 1`, `d ≥ 2`, `m ≥ 0` and `1 < p < p*`. Prove that the maximal solu
 (`exists_global_isNLWSolution_of_lt_criticalPower`), with `‖∇u(t)‖₂² + ‖v(t)‖₂² ≤ 2E(f, g)` and
 `‖u(t)‖₂ ≤ ‖f‖₂ + t(2E(f, g))^{1/2}`. In `d = 3`, prove that for `2 < p < 5` data `f ∈ C_c³`,
 `g ∈ C_c²` give global `C²` solutions, and that for `p = 3` smooth compactly supported data give
-global smooth solutions.
+global smooth solutions, in both cases for real data.
 
 See Ginibre–Velo 1985, Proposition 3.2, p. 498, and Ginibre–Velo 1989, Proposition 3.2, p. 32, for
 `d ≥ 2`; Kapitanski, Theorem 1 (1), p. 212, for `d ≥ 3` and nonnegative potentials, quoted from
@@ -521,9 +550,9 @@ occur in finite time. For classical data, persistence of regularity (§2.4) keep
 
 - The focusing equation is not covered: for `μ = −1`, `u(t) = c(T − t)^{−2/(p−1)}` with
   `c^{p−1} = 2(p + 1)/(p − 1)²` solves `∂_t²u = u^p`. Truncated in space and continued by finite
-  speed of propagation (§1.2), it gives smooth compactly supported data whose solutions blow up at
-  time `T` (Tao, Exercise 3.9, p. 128, titled for the focusing equation; its text says "defocusing",
-  in the sign convention of p. 113).
+  speed of propagation (§1.2), it gives smooth compactly supported data whose solutions blow up by
+  time `T` (Tao, Exercise 3.9, p. 128, titled for the focusing equation; the text of the printed
+  book says "defocusing", in the sign convention of p. 113).
 - Jörgens's translation: `F(s) = 2s^{(q+1)/2}/(q + 1)` gives `F′(|u|²)u = |u|^{q−1}u`, and
   `|F′(s)| ≤ a(A + F(s))^α` holds with some `α < 2/3` exactly when `(q − 1)/(q + 1) < 2/3`, that is
   `q < 5`; this `F` lies in `C³[0, ∞)` only for `q = 1`, `q = 3` and `q ≥ 5`.
@@ -602,8 +631,14 @@ Route (Morawetz): for a classical solution with compactly supported data, multip
 the cylinder produces `4π∫_0^T |u(t, 0)|² dt ≥ 0`. Each of the two time-boundary terms
 `2∫_E |x|⁻¹(x·∇u + u)∂_t u dx` is at most `‖∂_r u‖₂² + ‖∂_t u‖₂² ≤ 2E(u)` in absolute value, because
 `∫_E |x|⁻²(x·∇u + u)² dx = ∫_E |∂_r u|² dx` in three dimensions. So twice the left side of the
-estimate is at most `4E(u)`. Finite speed of propagation (§1.2) removes the compact support, and the
-approximation of §2.4 with §3.1–§3.2 extends the estimate to the class of §1.1.
+estimate is at most `4E(u)`; here §1.2 gives the conservation of energy. For a solution of §1.1 in
+`d = 3`, mollify `u` in `x` as in §3.2, apply the multiplier to the mollified equation with a
+cut-off at infinity, and remove the cut-off and the mollifier. By the last identity the multiplier
+is bounded from `H¹` to `L²`, and `|u|^p ∈ L¹(0, T′; L²)` for every `T′ < T` (§2.1–§2.2). So the
+nonlinear term converges to `∫_0^{T′}∫_E 2|x|⁻¹Re((x·∇ū + ū)|u|^{p−1}u) dx dt`. For almost every `t`
+the function `h = |u(t)|^{p+1}` is in `W^{1,1}`, so `∫_E ∂_r h dx = −2∫_E h/|x| dx`, and the inner
+integral is `2((p − 1)/(p + 1))∫_E h/|x| dx`. The angular term passes to the limit by Fatou's lemma
+and the energy is conserved by §3.1. Then let `T′ ↑ T`.
 
 **Checks.**
 
@@ -627,7 +662,7 @@ approximation of §2.4 with §3.1–§3.2 extends the estimate to the class of �
 - The three-dimensional identity behind the boundary terms: for `u ∈ C_c^∞(ℝ³)`,
   `∫(∂_r u + u/|x|)² dx − ∫(∂_r u)² dx = ∫_{S²}∫_0^∞ ∂_r(r u²) dr dω = 0`.
 
-*Needs:* §1.1–§1.2, §2.4, §3.1–§3.2; Mathlib's integration by parts on `E`
+*Needs:* §1.1–§1.2, §2.1–§2.2, §2.4, §3.1–§3.2; Mathlib's integration by parts on `E`
 (`integral_bilinear_hasFDerivAt_right_eq_neg_left_of_integrable`) and polar coordinates
 (`MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd`).
 
@@ -693,8 +728,8 @@ Prove: for `d = 3`, every `m ≥ 0` and smooth compactly supported data `(f, g)`
 `∂_t²u − Δu + m²u + u⁵ = 0` with real `u` has a global smooth solution. Prove also the following;
 the first bullet and this statement are `exists_isClassicalSolution_of_critical`.
 - `d = 4`: the same for `∂_t²u − Δu + u³ = 0`;
-- `3 ≤ d ≤ 7`: the same for `∂_t²u − Δu + g(u) = 0` with `g` smooth and `g(u) = |u|^{4/(d−2)}u`
-  for large `|u|`.
+- `3 ≤ d ≤ 7`: the same for `∂_t²u − Δu + g(u) = 0` with `g` smooth, `g(0) = 0` and
+  `g(u) = |u|^{4/(d−2)}u` for large `|u|`.
 
 For `5 ≤ d ≤ 7` the pure power `|u|^{4/(d−2)}u` is not smooth at `u = 0`, which is why the statement
 there is for a smoothed `g`.
@@ -712,7 +747,8 @@ Route: suppose the maximal solution of §2.4 stops at `t₀ < ∞`. By §2.2 and
 propagation the energy concentrates in a backward cone with vertex at a point `(t₀, x₀)` (Tao,
 Propositions 5.3 and 5.5–5.7, pp. 236–239). Non-concentration (§5.1) makes the critical Strichartz
 norm of `u` on the cone small near its vertex, and the local theory of §2.2 then continues `u`
-past `t₀`. Higher regularity follows from persistence of regularity (§2.4).
+past `t₀`. Higher regularity follows from persistence of regularity (§2.4) for `u⁵` and `u³`, and
+from Shatah–Struwe 1993, pp. 511–512, for `g`.
 
 **Checks.**
 
@@ -1003,13 +1039,13 @@ generalized solution in Kato's sense (Remark (a), p. 502), that vanishes outside
 has `T < ∞`. For classical solutions with data supported in the ball of radius `R`, finite speed of
 propagation (§1.2) gives the support condition (`not_exists_isClassicalSolution_of_integral_pos`).
 
-See Kato, *Comm. Pure Appl. Math.* 33 (1980), the Theorem, p. 502. It treats
-`u_tt + Au = f(t, x, u)` with `A` elliptic and `A*1 = 0` (p. 501), and
+See Kato, *Comm. Pure Appl. Math.* 33 (1980), the Theorem, p. 502, with the condition above as (3).
+It treats `u_tt + Au = f(t, x, u)` with `A` elliptic (p. 501) and `A*1 = 0` (p. 502), and
 `f(t, x, s) ≥ b|s|^{p₀}` for `|s| ≤ 1`, `f ≥ b|s|^p` for `|s| ≥ 1`, `1 < p ≤ p₀ = (n + 1)/(n − 1)`
 ((1)–(2), p. 502). Its solutions are generalized: `u` and `f(u)` continuous in time with values in
 `L¹_loc`, satisfying the equation against test functions (Remark (a), p. 502). The endpoint
-`q = (d + 1)/(d − 1)` is included. John, p. 241, describes the same result as the analogue of
-Corollary II in `m` dimensions.
+`q = (d + 1)/(d − 1)` is included. John, p. 241, describes the result as the analogue of
+Corollary II in `m` dimensions, for data whose two integrals are nonnegative and not both zero.
 
 Route (Kato): for `w(t) = ∫u(t, x) dx`, testing the equation with `1` on the support gives
 `w″ ≥ ∫|u|^q`. Jensen's inequality on the ball `|x| ≤ t + R` gives `w″ ≥ c t^{−d(q−1)}|w|^q` for
@@ -1184,7 +1220,7 @@ This roadmap owns:
   5). The Klein–Gordon decay of §8.1 needs an oscillatory-integral bound in `d` variables, which no
   roadmap supplies; the kernel bound of §8.1 is that target.
 - **IncompressibleFluids** owns the Gagliardo–Nirenberg inequality on `H¹` (§3.1, N8), consumed in
-  §1.1, §2.1 and §3.1–§3.2.
+  §1.1, §2.1, §2.4 and §3.1–§3.2.
 - **CompressibleEulerEquations** owns the product and composition (Moser) estimates in the Sobolev
   spaces of integer order (§4.3), consumed in §2.4; none is restated here.
 - **RelativisticQuantumFieldTheory** owns the causal Green operators of the linear Klein–Gordon
@@ -1231,7 +1267,7 @@ At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json
   (`Mathlib/Analysis/InnerProductSpace/Laplacian.lean:138`), with
   `InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis` (`:171`). Used in Layers 6–8.
 - Grönwall's inequality `norm_le_gronwallBound_of_norm_deriv_right_le`
-  (`Mathlib/Analysis/ODE/Gronwall.lean:134`). Used in §1.2. Mathlib's divergence theorem,
+  (`Mathlib/Analysis/ODE/Gronwall.lean:134`). Used in §1.2 and §2.4. Mathlib's divergence theorem,
   `MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`
   (`Mathlib/MeasureTheory/Integral/DivergenceTheorem.lean:267`), is for boxes; §1.2 uses smooth
   cut-offs of the cone with integration by parts instead.
@@ -1250,38 +1286,39 @@ At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json
 At the revision `2fd255d` pinned by the content repository's `lake-manifest.json`, Tau Ceti has no
 wave equation and `Suggested.lean` imports no Tau Ceti module; the layers consume PDE §8.3 as a
 roadmap target. On Tau Ceti `main` (revision `34bc930`) PDE §8.3 is realized by the declarations
-below (file paths under `TauCeti/Analysis/PDE/Wave/`).
+below. The files are under `TauCeti/Analysis/PDE/Wave/`, and a name without a file is in the same
+file as the name before it.
 
-- `TauCeti.waveCosPropagator` (`Propagator.lean:289`) and `TauCeti.waveSinPropagator` (`:297`):
+- `TauCeti.waveCosPropagator` (`Propagator.lean`) and `TauCeti.waveSinPropagator`:
   `cos(tD)` and `D⁻¹sin(tD)` on `L²(E, F)`, the Fourier multipliers `cos(2πt‖ξ‖)` and
   `sin(2πt‖ξ‖)/(2π‖ξ‖)`. Used in the Conventions, §1.3 and Layers 2–3.
-- `TauCeti.waveDuhamelSolution` (`WeakSolution.lean:184`): Duhamel's formula on `L²`. It comes with
-  the weak formulation for continuous forcing, `TauCeti.inner_waveDuhamelSolution` (`:514`); the
+- `TauCeti.waveDuhamelSolution` (`WeakSolution.lean`): Duhamel's formula on `L²`. It comes with
+  the weak formulation for continuous forcing, `TauCeti.inner_waveDuhamelSolution`; the
   weak formulation for integrable forcing against `C²` cut-offs in time,
-  `TauCeti.integral_deriv_deriv_mul_inner_waveDuhamelSolution_of_integrableOn` (`:746`); and the
+  `TauCeti.integral_deriv_deriv_mul_inner_waveDuhamelSolution_of_integrableOn`; and the
   characterization of Duhamel's formula by the weak formulation for continuous forcing,
-  `TauCeti.eqOn_waveDuhamelSolution_iff` (`Uniqueness.lean:190`). Used in §1.1.
-- `TauCeti.IsWaveSolutionOn` (`Energy.lean:86`), strong `L²` solutions of `Pu = G`, with energy
-  conservation `TauCeti.IsWaveSolutionOn.norm_sq_sub_re_inner_eq` (`:260`), energy uniqueness
-  `TauCeti.IsWaveSolutionOn.eq_zero` (`:279`) and Duhamel's formula
-  `TauCeti.IsWaveSolutionOn.eq_waveCosPropagator_add_waveSinPropagator_add_integral` (`:339`). Used
+  `TauCeti.eqOn_waveDuhamelSolution_iff` (`Uniqueness.lean`). Used in §1.1.
+- `TauCeti.IsWaveSolutionOn` (`Energy.lean`), strong `L²` solutions of `Pu = G`, with energy
+  conservation `TauCeti.IsWaveSolutionOn.norm_sq_sub_re_inner_eq`, energy uniqueness
+  `TauCeti.IsWaveSolutionOn.eq_zero` and Duhamel's formula
+  `TauCeti.IsWaveSolutionOn.eq_waveCosPropagator_add_waveSinPropagator_add_integral`. Used
   in §1.1 and §3.1.
 - `ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow`
-  (`DuhamelStrichartz.lean:316`): the forced Strichartz estimate on `[0, T]` at every
+  (`DuhamelStrichartz.lean`): the forced Strichartz estimate on `[0, T]` at every
   wave-admissible pair with `2 < q < ∞`, `r < ∞`, in square-sum form, with forcing in a dual
   admissible space; and the homogeneous estimate
   `ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum_sq_rpow`
-  (`SobolevStrichartz.lean:220`). Used in §2.1–§2.2, §3.4 and Layer 5.
-- `TauCeti.waveCosPropagator_add_waveSinPropagator_dilateLp` (`Scaling.lean:150`): free waves
+  (`SobolevStrichartz.lean`). Used in §2.1–§2.2, §2.4, §3.4 and Layer 5.
+- `TauCeti.waveCosPropagator_add_waveSinPropagator_dilateLp` (`Scaling.lean`): free waves
   conjugated by dilations. Used in §1.3.
 
 ### From TauCetiRoadmap.PDE
 
 - §1.3 (A3): `W^{k,2} = H^{k,2}`, consumed in the Conventions and applied to real and imaginary
   parts.
-- §1.4 (A4): the Sobolev embeddings. `W^{1,2} ⊆ L^{2*}` for `d ≥ 3` is consumed in §1.1, §2.4, §3.1
-  and §3.4; the iterated embeddings and Morrey's inequality on balls, with the extension of §1.6,
-  in §6.2.
+- §1.4 (A4): the Sobolev embeddings. `W^{1,2} ⊆ L^{2*}` for `d ≥ 3` is consumed in §1.1, §3.1 and
+  §3.4; the iterated embeddings and Morrey's inequality in §2.4 and, on balls with the extension of
+  §1.6, in §6.2.
 - §7.2 (X0.2): Besov spaces, consumed in §2.1–§2.3, §3.2, §3.4 and §5.4.
 - §8.3 (X1.3): the wave Strichartz estimates. They comprise the homogeneous `Ḣ^s` bounds at every
   admissible pair with `r < ∞` and the retarded bound with Littlewood–Paley summed forcing, with
@@ -1297,7 +1334,7 @@ below (file paths under `TauCeti/Analysis/PDE/Wave/`).
 
 - §3.1 (N8): the Gagliardo–Nirenberg inequality `‖u‖_q ≤ C(d, q)‖u‖₂^{1−θ}‖∇u‖₂^θ` on `H¹`, with
   `θ = d(1/2 − 1/q)`, for `2 ≤ q ≤ 2d/(d − 2)` when `d ≥ 3` and `2 ≤ q < ∞` when `d = 2`, consumed
-  in §1.1, §2.1 and §3.1–§3.2, applied to real and imaginary parts.
+  in §1.1, §2.1, §2.4 and §3.1–§3.2, applied to real and imaginary parts.
 
 ### From TauCetiRoadmap.CompressibleEulerEquations
 
@@ -1339,8 +1376,9 @@ below (file paths under `TauCeti/Analysis/PDE/Wave/`).
   - Chapter III: (2.3) and Theorem 2.1 (p. 108), Theorem 2.2, (2.4) (p. 109), (2.3′) (p. 110) and §3
     (pp. 114–119) (§7.1);
   - Chapter IV: Theorem 3.1 (p. 142) and Theorem 3.2 (pp. 143–144) (§2.3, §3.4);
-  - Chapter V: (1.2)–(1.5) (p. 166) and Theorem 1.1 (p. 167) (§3.3, §5.2); Proposition 2.1 (p. 171)
-    (§3.1); (3.4)–(3.5) (pp. 174–175) (§1.2); (3.10) (p. 178) (§5.1).
+  - Chapter V: (1.2)–(1.5) (p. 166) and Theorem 1.1 (p. 167) (§3.3, §5.2); Proposition 1.2 (pp.
+    168–170) (§2.4); Proposition 2.1 (p. 171) (§3.1); (3.4)–(3.5) (pp. 174–175) (§1.2); (3.10)
+    (p. 178) (§5.1).
 - J. Shatah and M. Struwe, *Geometric Wave Equations*, Courant Lecture Notes in Mathematics 2,
   Courant Institute and American Mathematical Society, 1998:
   - (2.8) (p. 14) (§1.2); §5.2–§5.3 (pp. 58–59) (§1.3);
@@ -1385,8 +1423,8 @@ below (file paths under `TauCeti/Analysis/PDE/Wave/`).
   critical growth, *Int. Math. Res. Not.* 1994, no. 7, 303–309: Theorem (p. 303), (4)–(5) (p. 304),
   §2–§4 and (11) (pp. 304–307), (24) (p. 308) (§2.2, §3.1–§3.2, §5.1, §5.3).
 - J. Shatah and M. Struwe, Regularity results for nonlinear wave equations, *Ann. of Math.* 138
-  (1993), 503–518: p. 505, Lemma 1.1 (p. 505), Lemma 1.2 (pp. 506–507), Theorem 1.6 (p. 511) (§3.2,
-  §5.1–§5.2).
+  (1993), 503–518: p. 505, Lemma 1.1 (p. 505), Lemma 1.2 (pp. 506–507), Theorem 1.6 (pp. 511–512)
+  (§2.4, §3.2, §5.1–§5.2).
 - M. Struwe, Globally regular solutions to the u⁵ Klein-Gordon equation, *Ann. Sc. Norm. Super.
   Pisa Cl. Sci.* (4) 15 (1988), 495–513: Theorem 1.1 (p. 496), Lemmas 2.1–2.2 (p. 498) (§1.2,
   §5.1–§5.2).
@@ -1414,6 +1452,7 @@ below (file paths under `TauCeti/Analysis/PDE/Wave/`).
   *Manuscripta Math.* 28 (1979), 235–268: Theorem I (pp. 236–237), Corollary II (p. 238), Theorem II
   (p. 239), Corollary III (p. 240), pp. 241 and 249 (§7.1–§7.2).
 - T. Kato, Blow-up of solutions of some nonlinear hyperbolic equations, *Comm. Pure Appl. Math.* 33
-  (1980), 501–505: p. 501, the Theorem and Remark (a) (p. 502), Lemma 2 (pp. 504–505) (§7.2).
+  (1980), 501–505: p. 501, (1)–(3), the Theorem and Remark (a) (p. 502), Lemma 2 (pp. 504–505)
+  (§7.2).
 - J. Shatah, Normal forms and quadratic nonlinear Klein-Gordon equations, *Comm. Pure Appl. Math.*
   38 (1985), 685–696: p. 692 and Theorem 1 (p. 693) (§8.1–§8.2).
