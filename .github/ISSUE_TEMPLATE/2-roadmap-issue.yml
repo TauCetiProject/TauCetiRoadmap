@@ -204,6 +204,7 @@ body:
         - DirectedMatrixTreeAndBEST
         - DirichletPadicLFunctions
         - DiscriminantAnalysisAndLogisticRegression
+        - DispersiveHarmonicAnalysis
         - DistanceRegularGraphsCodesAndPolygons
         - DrinfeldModulesAndTModulesPartII
         - DynamicalDegreesOfRationalMaps
