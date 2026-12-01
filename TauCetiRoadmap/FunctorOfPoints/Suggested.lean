@@ -201,7 +201,6 @@ theorem descentCoalgebraHom_ofObj (M : (F.obj (.mk (op S))).obj) (i j : ι) :
         ((F.map (f j).op.toLoc).adj.unit.toNatTrans.app M) := by
   sorry
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The comparison component is the identity on each underlying local object (§1.4). -/
 @[expose] noncomputable def descentComparisonAppIso (M : (F.obj (.mk (op S))).obj) :
     ((F.comp Adj.forget₁).toDescentData f ⋙ descentToCoalgebra F hBC f).obj M ≅
@@ -213,7 +212,8 @@ set_option backward.isDefEq.respectTransparency false in
         ((F.map (f j).op.toLoc).r.toFunctor.map (𝟙 _)) =
       𝟙 _ ≫ (F.map (f i).op.toLoc).l.toFunctor.map
         ((F.map (f j).op.toLoc).adj.unit.toNatTrans.app M)
-    rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id, Category.comp_id, Category.id_comp]
+    erw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id,
+      Category.comp_id, Category.id_comp]
     exact descentCoalgebraHom_ofObj F hBC f M i j)
 
 /-- The particular natural transformation from ordinary descent followed by the defined
@@ -229,8 +229,8 @@ comparison to Mathlib's canonical coalgebra comparison (§1.4). -/
       𝟙 _ ≫ (F.map (f i).op.toLoc).l.toFunctor.map φ
     simp
 
-/-- This defined natural transformation is invertible, with the specified identity
-components (§1.4). -/
+/-- Sanity check, by construction: the specified identity components make this defined
+natural transformation invertible (§1.4). -/
 theorem descentComparison_isIso : IsIso (descentComparison F hBC f) := by
   let : ∀ M, IsIso ((descentComparison F hBC f).app M) := fun M ↦ by
     change IsIso (descentComparisonAppIso F hBC f M).hom

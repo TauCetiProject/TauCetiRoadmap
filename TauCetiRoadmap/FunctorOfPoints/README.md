@@ -280,9 +280,10 @@ with pullback, and compatibility with refinement of families. Define the particu
 natural transformation `descentComparison` from the canonical functor `F(S) → DescentData f`
 followed by `descentToCoalgebra` to `F.toDescentDataAsCoalgebra f`. Its components are the
 identity on the local objects `f_i^* M` (`descentComparisonAppIso`); their compatibility
-with the coactions is the unit identity `descentCoalgebraHom_ofObj`. Prove naturality and
-`descentComparison_isIso` for this specified transformation, giving a natural isomorphism
-between the two functors rather than requiring equality of functors.
+with the coactions is the unit identity `descentCoalgebraHom_ofObj`. Naturality and
+invertibility (`descentComparison_isIso`) then hold by construction, giving a natural
+isomorphism between the two functors rather than requiring equality of functors. The
+substantive compatibility proof target is the unit identity.
 For a singleton family, Mathlib's `DescentDataAsCoalgebra.coalgebraEquivalence` and
 `toDescentDataAsCoalgebraCompCoalgebraEquivalenceFunctorIso` then identify this composite
 with Beck's particular comonad comparison functor. Thus effectivity is deduced from Beck
