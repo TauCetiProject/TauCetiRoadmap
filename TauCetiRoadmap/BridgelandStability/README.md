@@ -1,16 +1,15 @@
 # Roadmap: Bridgeland stability conditions on triangulated categories
 
-**Summary.** A stability condition on a triangulated category `D`, in Bridgeland's sense, consists
-of a *slicing* and a *central charge*. The slicing is a family of full subcategories `P(φ)`
-indexed by real numbers `φ`, the semistable objects of phase `φ`. It satisfies
-`P(φ + 1) = P(φ)[1]` and has no nonzero maps from higher to lower phase. Every object has a
-Harder–Narasimhan filtration whose factors are semistable with strictly decreasing phases. The
-central charge is an additive map `Z` to `ℂ`, and it sends each nonzero semistable object of phase
-`φ` to a point of the open ray through `exp(iπφ)`. Following Kontsevich–Soibelman, the central
-charge
-factors through a class map `v : K₀(D) → Λ` to a finitely generated free abelian group, and the
-stability condition must satisfy the *support property*: some quadratic form `Q` on `Λ ⊗ ℝ` is
-negative definite on the kernel of `Z` and nonnegative on the classes of semistable objects.
+**Summary.** A stability condition on a triangulated category `C`, in Bridgeland's sense, consists
+of a *slicing* and a *central charge*. The slicing is a family of full subcategories `P(φ)` indexed
+by real numbers `φ`, the semistable objects of phase `φ`. It satisfies `P(φ + 1) = P(φ)[1]` and has
+no nonzero maps from higher to lower phase. Every object has a Harder–Narasimhan filtration whose
+factors are semistable with strictly decreasing phases. The central charge is an additive map `Z` to
+`ℂ`, and it sends each nonzero semistable object of phase `φ` to a point of the open ray through
+`exp(iπφ)`. Following Kontsevich–Soibelman, the central charge factors through a class map
+`v : K₀(C) → Λ` to a finitely generated free abelian group, and the stability condition must satisfy
+the *support property*: some quadratic form `Q` on `Λ ⊗ ℝ` is negative definite on the kernel of `Z`
+and nonnegative on the classes of semistable objects.
 
 The basic dictionary says that a slicing gives a family of bounded t-structures:
 `P((a, a + 1])` is the heart of a bounded t-structure for every real `a`. A pre-stability
@@ -21,30 +20,26 @@ On a finite-length abelian category with finitely many simple objects, every suc
 Harder–Narasimhan property and satisfies the support property.
 
 The headline theorem is Bridgeland's deformation theorem. The set `Stab_Λ(D)` of stability
-conditions carries a natural topology, coming from a generalised metric on slicings and the
-topology of `Hom(Λ, ℂ)`. For this topology, the map `Stab_Λ(D) → Hom(Λ, ℂ)` taking a stability
-condition to its central charge is a local homeomorphism, so
-`Stab_Λ(D)` is a complex manifold of dimension `rank Λ`. In its effective form, if `σ` satisfies
-the support property with respect to `Q`, then the component of `σ` over the component `U` of
-central charges with `Q`-negative definite kernel covers `U`, and every point of it satisfies the
-support property with respect to the same `Q`. The roadmap
-also builds the commuting actions of the universal cover of `GL⁺(2, ℝ)` and of autoequivalences,
-the tilting of stability conditions at a torsion pair of the heart, and the wall-and-chamber
-structure for
-a set of objects of bounded mass, with the support property in place of the K3 lattice of
-Bridgeland's original argument. The flagship calculation
-is the bounded derived category of finite-dimensional vector spaces with `Λ = ℤ`: its space of
-stability conditions is a copy of `ℂ`, the action of `ℂ` is free and transitive, and, from the
-base point with `Z(k) = i`, the central charge map is the universal covering `ℂ → ℂ^×`,
-`λ ↦ i · exp(−iπλ)`.
+conditions carries a natural topology, coming from a generalised metric on slicings and the topology
+of `Hom(Λ, ℂ)`. For this topology, the map `Stab_Λ(D) → Hom(Λ, ℂ)` taking a stability condition to
+its central charge is a local homeomorphism, so `Stab_Λ(D)` is a complex manifold of dimension
+`rank Λ`. In its effective form, if `σ` satisfies the support property with respect to `Q`, then the
+component of `σ` over the component `U` of central charges with `Q`-negative definite kernel covers
+`U`, and every point of it satisfies the support property with respect to the same `Q`. The roadmap
+also builds the commuting actions of the universal cover of `GL⁺(2, ℝ)` and of autoequivalences, the
+tilt of the heart at the torsion pair cut out by a phase, and the wall-and-chamber structure for a
+set of objects of bounded mass, with the support property in place of the K3 lattice of Bridgeland's
+original argument. The flagship calculation is the bounded derived category of finite-dimensional
+vector spaces with `Λ = ℤ`: its space of stability conditions is a copy of `ℂ`, the action of `ℂ` is
+free and transitive, and, from the base point with `Z(k) = i`, the central charge map is the
+universal covering `ℂ → ℂ^×`, `λ ↦ i · exp(−iπλ)`.
 
 The roadmap builds on Mathlib's pretriangulated categories, t-structures and hearts, and on Tau
 Ceti's triangulated and abelian Grothendieck groups and the abelian structure on the heart of a
 t-structure, from which it takes `K₀` and the abelian structure of every heart.
 EtaleDualityAndPerverseSheaves supplies torsion theories and the tilt of a t-structure along a
-torsion
-theory of its heart. ZigzagPreprojective §8.2 constructs Seidel–Thomas twists; the twist along a
-spherical object acts on `Stab_Λ` through Layer 6 once a compatible class map is fixed.
+torsion theory of its heart. ZigzagPreprojective §8.2 constructs Seidel–Thomas twists; the twist
+along a spherical object acts on `Stab_Λ` through Layer 6 once a compatible class map is fixed.
 ScatteringDiagrams and CountingBundlesAndHallAlgebrasOfCurves cite stability conditions in their
 sources; neither depends on this roadmap and this roadmap does not depend on them.
 
@@ -58,11 +53,12 @@ Layer 8 holds the worked examples.
 ## How to read the build
 
 Each section names the objects it fixes and the facts later sections use, then lists targets
-introduced by "Define", "Construct" or "Prove". Layers are in build order, and each *Needs:* line
-names the inputs of the statement and of the route sketched, so a target proved by another route
-is not blocked behind an unrelated section. `Suggested.lean` prototypes the central structures
-(`HNFiltration`, `Slicing`, `PreStabilityCondition`, `StabilityCondition`, the topology) and
-states the t-structure of a slicing (§1.2), the deformation theorem in both forms (§5.1) and the
+introduced by "Define", "Construct" or "Prove". Layers are in build order, with one exception: §5.1
+uses the group of §6.1 and its action on pre-stability conditions (§6.2), which do not use Layer 5.
+Each *Needs:* line names the inputs of the statement and of the route sketched, so a target proved
+by another route is not blocked behind an unrelated section. `Suggested.lean` prototypes the central
+structures (`HNFiltration`, `Slicing`, `PreStabilityCondition`, `StabilityCondition`, the topology)
+and states the t-structure of a slicing (§1.2), the deformation theorem in both forms (§5.1) and the
 action of `ℂ` (§6.2). The prototypes are suggested forms; the README is the specification.
 
 Names in code font that are not declared in `Suggested.lean` or in a supplier, such as
@@ -83,10 +79,9 @@ These choices are part of the specification.
 2. **Subcategories are object properties.** Phase slices, interval subcategories, hearts, torsion
    classes and torsion-free classes are `CategoryTheory.ObjectProperty C`, closed under isomorphisms
    and containing the zero objects. Abelian structures on them are installed on
-   `ObjectProperty.FullSubcategory`, as Tau
-   Ceti does for the heart
-   (`CategoryTheory.Triangulated.TStructure.instAbelianHeartFullSubcategory`).
-   No second notion of full subcategory is introduced.
+   `ObjectProperty.FullSubcategory`, as Tau Ceti does for the heart
+   (`CategoryTheory.Triangulated.TStructure.instAbelianHeartFullSubcategory`). No second notion of
+   full subcategory is introduced.
 3. **Phases.** Phases are real numbers. A slicing satisfies `P(φ + 1) = P(φ)[1]`, with `[1]` the
    shift by `(1 : ℤ)`; in Lean, `P (φ + 1) (X⟦1⟧) ↔ P φ X` together with closure under
    isomorphisms. "Semistable of phase `φ`" means nonzero and in `P(φ)`; "stable" means a simple
@@ -203,9 +198,8 @@ Define `Slicing.interval s I` as in Convention 5. "Interval" means a set `I ⊆ 
   `s.interval I ≤ s.interval J`.
 - For nonzero `E`, `E ∈ s.interval I` exactly when every HN phase of `E` lies in `I`; for an
   interval `I`, exactly when `phiMinus E ∈ I` and `phiPlus E ∈ I`.
-- **Extension closure** (Bridgeland, the paragraph before Lemma 3.4): for a nonempty interval
-  `I`, `s.interval I` is the smallest isomorphism-closed object property containing every `P(φ)`
-  with
+- **Extension closure** (Bridgeland, the paragraph before Lemma 3.4): for a nonempty interval `I`,
+  `s.interval I` is the smallest isomorphism-closed object property containing every `P(φ)` with
   `φ ∈ I` and closed under extensions in distinguished triangles, in Mathlib's sense
   `ObjectProperty.IsTriangulatedClosed₂`, phrased with `ObjectProperty.extensionProduct`. (Mathlib's
   `ObjectProperty.IsClosedUnderExtensions` is about short exact sequences of an abelian category and
@@ -223,14 +217,13 @@ Mathlib `ObjectProperty.extensionProduct`, `ObjectProperty.IsTriangulatedClosed�
 
 ### 0.4 The generalised metric on slicings
 
-Define the distance `Slicing.edist s t : ℝ≥0∞` as the infimum of the `ε ≥ 0` such that each
-`t.P φ` lies in `s.interval (Set.Icc (φ − ε) (φ + ε))` and each `s.P φ` lies in
+Define the distance `Slicing.edist s t : ℝ≥0∞` as the infimum of the `ε ≥ 0` such that each `t.P φ`
+lies in `s.interval (Set.Icc (φ − ε) (φ + ε))` and each `s.P φ` lies in
 `t.interval (Set.Icc (φ − ε) (φ + ε))`, as in `Suggested.lean`. Prove that it equals Bridgeland's
-`sup_{E ≠ 0} max (|phiPlus_s E − phiPlus_t E|, |phiMinus_s E − phiMinus_t E|)` (Bridgeland, §6 and
+`sup_{E ≠ 0} max (|phiPlus_s E − phiPlus_t E|, |phiMinus_s E − phiMinus_t E|)` (Bridgeland, §6,
 Lemma 6.1). Prove also Bayer's Lemma 2.8: the supremum may be taken over semistable objects of `s`
-alone. Construct
-the `EMetricSpace (Slicing C)` instance; `edist s t = 0` gives `s = t` because each `P(φ)` is
-contained in the other slicing's `P(φ)`.
+alone. Construct the `EMetricSpace (Slicing C)` instance; `edist s t = 0` gives `s = t` because each
+`P(φ)` is contained in the other slicing's `P(φ)`.
 
 API: `edist (s.shift c) s = |c|` for a real `c` when `C` has a nonzero object, where
 `(s.shift c).P φ = s.P (φ + c)`.
@@ -245,7 +238,7 @@ Define `TStructure.IsBounded t` as `∀ X, t.bounded X` (Convention 6). Prove Br
 Lemma 3.2 in both directions:
 
 - A bounded t-structure is determined by its heart: two bounded t-structures with the same heart
-  are equal.
+  are equal (Bridgeland, the sentence before Lemma 3.2).
 - An isomorphism-closed full additive `A` is the heart of a bounded t-structure exactly when
   `Hom(A[k₁], B[k₂]) = 0` for `A, B ∈ A` and `k₁ > k₂`, and every nonzero object has a finite
   filtration by distinguished triangles with factors in `A[k₁], …, A[kₙ]` for integers
@@ -265,8 +258,9 @@ with inverse `[E] ↦ Σᵢ (−1)ⁱ [Hⁱ(E)]` (Bridgeland, proof of Propositi
 of `DerivedCategory.Bounded A` this agrees with Tau Ceti's
 `TauCeti.AbelianK0.boundedDerivedK0Equiv`, and the target includes that comparison.
 
-*Needs:* §0.3; Mathlib `TStructure`, `TStructure.heart`, `TStructure.bounded`; Tau Ceti
-`heartAbelian`, `shortExact_iff_exists_distTriang`, `TriangulatedK0`, `AbelianK0`,
+*Needs:* §0.3; EtaleDualityAndPerverseSheaves §2.1 (the cohomology functors `Hⁱ` of a t-structure);
+Mathlib `TStructure`, `TStructure.heart`, `TStructure.bounded`; Tau Ceti `heartAbelian`,
+`shortExact_iff_exists_distTriang`, `TriangulatedK0`, `AbelianK0`,
 `AbelianK0.boundedDerivedK0Equiv`.
 
 ### 1.2 The t-structures of a slicing
@@ -338,12 +332,11 @@ comparison between the two is part of this roadmap.
 - On the same category, `Z(V) = −dim V` is a stability function with every nonzero space of phase
   `1`; `Z(V) = dim V` is not a stability function, because `dim V > 0` is a positive real and
   `ℍ` excludes the positive real axis.
-- For finite-dimensional representations of the quiver `1 → 2` over a field, with simples `S₁`,
-  `S₂` and the indecomposable projective `P₁` (an extension `0 → S₂ → P₁ → S₁ → 0`), the
-  stability function with `Z(S₁) = −1 + i` and `Z(S₂) = 1 + i` has
-  `φ(S₂) = 1/4 < φ(P₁) = 1/2 < φ(S₁) = 3/4`, so `S₂ ⊂ P₁` does not destabilize and `P₁` is
-  semistable; with the values
-  exchanged, `S₂` destabilizes `P₁`, whose HN filtration is then `0 ⊂ S₂ ⊂ P₁`.
+- For finite-dimensional representations of the quiver `1 → 2` over a field, with simples `S₁`, `S₂`
+  and the indecomposable projective `P₁` (an extension `0 → S₂ → P₁ → S₁ → 0`), the stability
+  function with `Z(S₁) = −1 + i` and `Z(S₂) = 1 + i` has `φ(S₂) = 1/4 < φ(P₁) = 1/2 < φ(S₁) = 3/4`,
+  so `S₂ ⊂ P₁` does not destabilize and `P₁` is semistable; with the values exchanged, `S₂`
+  destabilizes `P₁`, whose HN filtration is then `0 ⊂ S₂ ⊂ P₁`.
 
 ### 2.2 Pre-stability conditions
 
@@ -419,13 +412,13 @@ finite-dimensional real vector spaces.
 
 ### 3.2 Local finiteness
 
-Define `Slicing.IsLocallyFinite` (Bridgeland, Definition 5.7): there is `η ∈ (0, 1/2)` such that
-for every `t`, every object of `P((t − η, t + η))` has finite length with respect to the short
-exact sequences of the abelian heart `P((t − 1/2, t + 1/2])` all of whose terms lie in
-`P((t − η, t + η))` (these are the strict short exact sequences of the thin category; Bridgeland,
-§4). Prove that every stability condition is locally finite: by §3.1 a chain of such subobjects
-has factors whose semistable factors have classes in a finite set and central charges in a
-narrow sector, so it is finite.
+Define `Slicing.IsLocallyFinite` (Bridgeland, Definition 5.7): there is `η ∈ (0, 1/2)` such that for
+every `t`, every object of `P((t − η, t + η))` has finite length with respect to the short exact
+sequences of the abelian heart `P((t − 1/2, t + 1/2])` all of whose terms lie in `P((t − η, t + η))`
+(these are the strict short exact sequences of the thin category; Bridgeland, Lemma 4.3). Prove that
+every stability condition is locally finite: by §3.1 a chain of such subobjects has factors whose
+semistable factors have classes in a finite set and central charges in a narrow sector, so it is
+finite.
 
 *Needs:* §§0.3, 1.2, 3.1.
 
@@ -433,28 +426,30 @@ narrow sector, so it is finite.
 
 First, in any abelian category, `Subobject X` is a modular lattice (Tau Ceti
 `CategoryTheory.Subobject.isModularLattice`, on main), so Mathlib's `JordanHolderLattice` instance
-for weakly lower modular lattices applies to it, with `IsMaximal` the
-covering relation. Prove that `A ⋖ B` exactly when `A < B` and the quotient `B / A` is simple, and
-that `JordanHolderLattice.Iso` of two pairs gives isomorphic quotients. Deduce that an object that
-is
-Artinian and Noetherian has a composition series, any two of which have the same simple factors up
-to permutation and isomorphism, and define the multiplicity of each simple object.
+for weakly lower modular lattices applies to it, with `IsMaximal` the covering relation. Prove that
+`A ⋖ B` exactly when `A < B` and the quotient `B / A` is simple, and that `JordanHolderLattice.Iso`
+of two pairs gives isomorphic quotients. Deduce that an object that is Artinian and Noetherian has a
+composition series, any two of which have the same simple factors up to permutation and isomorphism,
+and define the multiplicity of each simple object. For finitely generated modules Tau Ceti has these
+multiplicities already (`TauCeti.jordanHolderMultiplicity`, at the pin), and on main the length of
+an object (`CategoryTheory.length`); the targets here are for objects of an abelian category, and
+include the comparison with `TauCeti.jordanHolderMultiplicity` for `ModuleCat`.
 
 Then, for a stability condition, prove that each `P(φ)` is an abelian category of finite length, so
 every semistable object has a Jordan–Hölder filtration in `P(φ)` whose factors are stable, unique
 up to permutation and isomorphism. Stable objects are the simple objects of `P(φ)`.
 
-*Needs:* §§1.2, 3.2; Mathlib `JordanHolderLattice` and its instance for weakly lower modular
+*Needs:* §§1.2, 2.2, 3.2; Mathlib `JordanHolderLattice` and its instance for weakly lower modular
 lattices, `CompositionSeries`, `Subobject`, `IsArtinianObject`, `IsNoetherianObject`,
-`CategoryTheory.Simple`; Tau Ceti `CategoryTheory.Subobject.isModularLattice`.
+`CategoryTheory.Simple`; Tau Ceti `CategoryTheory.Subobject.isModularLattice`,
+`TauCeti.jordanHolderMultiplicity`.
 
 ### 3.4 Stable objects
 
 Define `σ.IsStable E` as: `E` is a simple object of `P(φ)` for some `φ`. Prove that a stable object
 has `End(E)` a division ring (and a division algebra over `k` when `C` is `k`-linear), and that two
-stable objects of the same phase
-are isomorphic or have no nonzero maps between them (Schur's lemma, Mathlib
-`CategoryTheory.Simple`).
+stable objects of the same phase are isomorphic or have no nonzero maps between them (Schur's lemma,
+Mathlib `CategoryTheory.Simple`).
 
 *Needs:* §3.3; Mathlib `CategoryTheory.Simple`, `CategoryTheory.Linear`.
 
@@ -467,8 +462,8 @@ Equip `Λ →+ ℂ` with the topology of pointwise convergence (Convention 12; `
 homeomorphism, and a `ℂ`-linear equivalence, to `Fin r → ℂ`; so `Λ →+ ℂ` is a finite-dimensional
 complex topological vector space and locally compact. Define the set of central charges with
 `Q`-negative definite kernel (`negDefKernelCharges` in `Suggested.lean`), prove it is open, and
-prove that `W ↦ W_ℝ` is continuous into
-`Λ_ℝ →ₗ[ℝ] ℂ`.
+prove that `W ↦ W_ℝ` is continuous into `Λ_ℝ →ₗ[ℝ] ℂ` with the topology of pointwise
+convergence.
 
 *Needs:* Mathlib `Module.finBasis`, `Module.Finite`, `Pi.topologicalSpace`,
 `LinearMap.liftBaseChange`.
@@ -485,11 +480,11 @@ continuous, the latter for the topology of `Slicing.edist` (Bayer, §2; the inst
   conditions with `σ` satisfying the support property for the quadratic form `Q`, and let
   `ε > 0`. If `|W(x) − Z(x)| < sin(πε) |Z(x)|` for all nonzero `x ∈ Λ` with `Q(x) ≥ 0`, and either
   `edist P P' < 1/4` or `P((0, 1]) = P'((0, 1])`, then `edist P P' < ε`.
-- **Continuity of phases and masses** (Bridgeland, §8, after Proposition 8.1): for each nonzero
-  `E`, the functions `σ ↦ phiPlus E`, `σ ↦ phiMinus E` and `σ ↦ σ.mass E` are continuous.
+- **Continuity of phases** (Bridgeland, §8, after Proposition 8.1): for each nonzero `E`, the
+  functions `σ ↦ phiPlus E` and `σ ↦ phiMinus E` are continuous. The continuity of
+  `σ ↦ σ.mass E` uses the mass estimate in the proof of Proposition 8.1 and is proved in §4.3.
 - **Closed semistable locus**: for each nonzero `E`, the set of `σ` in which `E` is semistable is
-  closed,
-  being the locus `phiPlus E = phiMinus E`.
+  closed, being the locus `phiPlus E = phiMinus E`.
 
 *Needs:* §§0.4, 2.2, 3.1, 4.1.
 
@@ -509,7 +504,9 @@ and prove:
   Proposition 8.1, proved there for `v = id`);
 - for every `v`, each open `d`-ball is open in the topology of §4.2 (one half of Bridgeland's
   Proposition 8.1, which needs no spanning hypothesis);
-- consequently distances between points of one connected component are finite.
+- consequently distances between points of one connected component are finite;
+- for each nonzero `E`, `σ ↦ σ.mass E` is continuous in the topology of §4.2 (the mass estimate
+  in the proof of Bridgeland's Proposition 8.1).
 
 *Needs:* §§3.1, 4.2.
 
@@ -532,9 +529,8 @@ Prove:
   connected component of `σ` in the preimage of `U`, then every point of `𝒰` has the support
   property for the same `Q`, and `Z` restricts to a covering map `𝒰 → U`.
 - **Path lifting**: let `σ` have the support property for `Q`. A continuous path `Z_t`,
-  `t ∈ [0, 1]`,
-  starting at `σ.Z`, along which `Q` stays negative definite on `ker Z_t`, lifts uniquely to a
-  continuous path `σ_t` with `σ_0 = σ` (Bayer, Theorem 1.2).
+  `t ∈ [0, 1]`, starting at `σ.Z`, along which `Q` stays negative definite on `ker Z_t`, lifts
+  uniquely to a continuous path `σ_t` with `σ_0 = σ` (Bayer, Theorem 1.2).
 
 The route is Bayer's. For a variation `W = Z + u ∘ p` of the real part of the central charge with
 `u` small (Bayer, Lemma 5.1), keep the heart `P((0, 1])`, build the HN filtrations of `W` on it
@@ -570,8 +566,12 @@ pairs `(T, f)` with `T ∈ Matrix.GLPos (Fin 2) ℝ`, acting on `ℂ` through th
 `Complex.basisOneI` (`1`, `i`), which fixes the orientation, and `f : ℝ → ℝ` strictly
 increasing with `f(φ + 1) = f(φ) + 1`, such that `T · exp(iπφ) ∈ ℝ_{>0} · exp(iπ f(φ))` for every
 `φ`; multiplication is componentwise composition. Give it the topology induced from
-`GL⁺(2, ℝ) × C(ℝ, ℝ)` with the compact-open topology. Prove:
+`GL⁺(2, ℝ) × C(ℝ, ℝ)` with the compact-open topology, which needs the first fact below. Prove:
 
+- every `f` occurring in an element is continuous: by the ray condition `exp(iπ f(φ))` is the
+  direction of `T · exp(iπφ)`, which depends continuously on `φ`, so a jump of the increasing
+  function `f` would be a positive multiple of `2`, while `f` increases by exactly `1` over every
+  interval of length `1`;
 - the projection `(T, f) ↦ T` is a surjective continuous homomorphism with kernel the infinite
   cyclic group generated by `(1, φ ↦ φ + 2)`;
 - the projection is a covering map and `GL2PlusCover` is simply connected, so it is a universal
@@ -604,12 +604,11 @@ of `ℂ`, `l` sends the slice `P(φ + Re l)`, whose central charges lie on
 `IsTriangulated` functors) and an additive automorphism `g : Λ ≃+ Λ` with
 `v ∘ TriangulatedK0.mapEquiv Φ = g ∘ v`, define `(Φ, g) · (Z, P) = (Z ∘ g⁻¹, φ ↦ Φ(P(φ)))` on
 `PreStabilityCondition v` (Bridgeland, Lemma 8.2), where `Φ(P(φ))` is the essential image. Prove
-that it preserves the
-support property, with `Q ∘ g_ℝ⁻¹`, that it is compatible with composition of pairs and with
-isomorphisms of functors, that it is an isometry for the metric of §4.3, and that it commutes with
-the action of `GL2PlusCover`.
+that it preserves the support property, with `Q ∘ g_ℝ⁻¹`, that it is compatible with composition of
+pairs and with isomorphisms of functors, that it is an isometry for the metric of §4.3, and that it
+commutes with the action of `GL2PlusCover`.
 
-*Needs:* §§4.2, 4.3, 6.1; Tau Ceti `TriangulatedK0.map`, `TriangulatedK0.mapEquiv`.
+*Needs:* §§2.2, 3.1, 4.2, 4.3, 6.1; Tau Ceti `TriangulatedK0.map`, `TriangulatedK0.mapEquiv`.
 
 **Checks.**
 - The shift: `Φ = [1]` is compatible with `g = −1`, since `[E[1]] = −[E]` in `K₀`
@@ -626,17 +625,14 @@ Torsion theories with torsion sequences, and the tilt of a t-structure along a t
 heart, are EtaleDualityAndPerverseSheaves §2.3 (*Tilting a t-structure along a torsion theory*): for
 a t-structure `t` with heart `A` and a torsion theory `(T, F)` of `A` (`Hom(T, F) = 0` and a torsion
 sequence `0 → E_T → E → E_F → 0` for every `E`), the tilt `t⁺` has
-`t⁺.le 0 = {X ∈ t.le 1 : H¹X ∈ T}`,
-`t⁺.ge 0 = {X ∈ t.ge 0 : H⁰X ∈ F}`, and its heart carries the torsion theory `(F, T[−1])`. This
-roadmap uses that tilt and adds:
+`t⁺.le 0 = {X ∈ t.le 1 : H¹X ∈ T}`, `t⁺.ge 0 = {X ∈ t.ge 0 : H⁰X ∈ F}`, and its heart carries the
+torsion theory `(F, T[−1])`. This roadmap uses that tilt and adds:
 
 - **Mathlib's torsion theories.** Mathlib's `CategoryTheory.Abelian.TorsionTheory T F` asks only
-  that
-  `T` and `F` be each other's orthogonals. Prove that a torsion theory of
-  EtaleDualityAndPerverseSheaves
-  §2.3 is a `TorsionTheory` in Mathlib's sense, and that a `TorsionTheory` with torsion sequences
-  for
-  every object is one of §2.3 (Huybrechts, Definition 1.10).
+  that `T` and `F` be each other's orthogonals. Prove that a torsion theory of
+  EtaleDualityAndPerverseSheaves §2.3 is a `TorsionTheory` in Mathlib's sense, and that a
+  `TorsionTheory` with torsion sequences for every object is one of §2.3 (Huybrechts, Definition
+  1.10).
 - **Uniqueness and adjoints.** The torsion sequence of an object is unique up to unique
   isomorphism, and `T ↪ A` has a right adjoint and `F ↪ A` a left adjoint. The closure of `T`
   under quotients and extensions, and of `F` under subobjects and extensions, is Mathlib's (the
@@ -648,7 +644,8 @@ roadmap uses that tilt and adds:
   general heart), and that `(F[1], T)` is a torsion theory of `A♯`.
 - **Boundedness.** If `t` is bounded, so is `t⁺`, and so `A♯` is the heart of a bounded t-structure.
 
-*Needs:* §1.1; EtaleDualityAndPerverseSheaves §2.3; Mathlib `CategoryTheory.Abelian.TorsionTheory`.
+*Needs:* §1.1; EtaleDualityAndPerverseSheaves §§2.1, 2.3; Mathlib
+`CategoryTheory.Abelian.TorsionTheory`.
 
 **Checks.**
 - `F = 0` gives `A♯ = A`, and `T = 0` gives `A♯ = A[1]`, matching the Checks of
@@ -661,8 +658,7 @@ For a pre-stability condition with heart `P((0, 1])` and `b ∈ (0, 1)`, prove t
 `P((b, b + 1])`, the heart of the rotated condition `b · σ` for the action of `ℂ`: since
 `(b · σ).slicing.P φ = σ.slicing.P (φ + b)`, `((b · σ).slicing.tStructure 0)` has heart
 `σ.slicing.interval (Set.Ioc b (b + 1))`. These statements are made for pre-stability conditions and
-hold for stability
-conditions by restriction.
+hold for stability conditions by restriction.
 
 *Needs:* §§1.2, 6.2, 7.1.
 
@@ -676,11 +672,10 @@ Say a set `S` of objects has *bounded mass* on a connected component `Σ` of `St
   lattice): if `S` has bounded mass on `Σ`, the set `{v(E) : E ∈ S}` is finite.
 - **Walls** (Bridgeland, *K3 surfaces*, Proposition 9.3 and its proof). Let `S` have bounded mass on
   `Σ` and let `B ⊆ Σ` be compact. There is a finite set `Γ` of pairs `(a, b)` in `Λ`, linearly
-  independent in `Λ_ℝ`, such that, with
-  `W_{a,b} = {σ ∈ Σ : σ.Z a = r · σ.Z b for some r > 0}`, every connected component `𝒞` of
-  `B \ ⋃_{(a,b) ∈ Γ} W_{a,b}` has the following property: if `E ∈ S` is semistable at some point of
-  `𝒞`, it is semistable at every point of `𝒞`; if moreover `v(E)` is primitive in `Λ`, it is stable
-  at every point of `𝒞`.
+  independent in `Λ_ℝ`, such that, with `W_{a,b} = {σ ∈ Σ : σ.Z a = r · σ.Z b for some r > 0}`,
+  every connected component `𝒞` of `B \ ⋃_{(a,b) ∈ Γ} W_{a,b}` has the following property: if
+  `E ∈ S` is semistable at some point of `𝒞`, it is semistable at every point of `𝒞`; if moreover
+  `v(E)` is primitive in `Λ`, it is stable at every point of `𝒞`.
 - **The walls are thin**: the image of `W_{a,b}` under `Z` lies in the real hypersurface
   `{W : Im(W(a) · conj W(b)) = 0}` of `Λ →+ ℂ`, which has empty interior when `a` and `b` are
   linearly independent in `Λ_ℝ`.
@@ -697,8 +692,7 @@ Let `k` be a field with `[Small.{v} k]` in the universe conventions of Tau Ceti'
 `DerivedCategory.Bounded A` is essentially small (every object is isomorphic to a finite sum of
 shifts of `k`), which `TriangulatedK0` and `TauCeti.AbelianK0.boundedDerivedK0Equiv` require. Take
 `v` the composite of `(AbelianK0.boundedDerivedK0Equiv A).symm` with
-`TauCeti.AbelianK0.finrankEquiv`.
-Prove:
+`TauCeti.AbelianK0.finrankEquiv`. Prove:
 
 - the stability function `i · dim` on the standard heart gives `σ₀ ∈ Stab_ℤ(C)`, in which `k[n]`
   is semistable of phase `1/2 + n` and `Z(k[n]) = (−1)ⁿ i`;
@@ -716,26 +710,26 @@ Prove:
 
 Let `A` be an essentially small abelian category in which every object is Artinian and Noetherian
 and which has finitely many isomorphism classes of simple objects `S₁, …, Sₙ`, and let `t` be a
-bounded t-structure on an essentially small `C` with heart `A` (for instance the standard heart
-of `DerivedCategory.Bounded` of finite-dimensional modules over a finite-dimensional algebra;
+bounded t-structure on an essentially small `C` with heart `A` (for instance the standard heart of
+`DerivedCategory.Bounded` of finite-dimensional modules over a finite-dimensional algebra;
 Bridgeland, Example 5.5). Prove that the Jordan–Hölder multiplicities of §3.3 induce an isomorphism
-`AbelianK0 A ≃+ (Fin n → ℤ)` sending `[Sᵢ]` to the `i`-th basis vector. Take `Λ = Fin n → ℤ` and
-`v` the composite of the isomorphism `TriangulatedK0 C ≃+ AbelianK0 A` of §1.1 with it. Prove that
-every choice `Z(Sᵢ) ∈ ℍ` gives a
-stability condition with heart `A`, that `σ ↦ (Z(Sᵢ))ᵢ` is a bijection from the stability
-conditions with heart `A` onto `ℍⁿ`, and that it restricts to a homeomorphism from the open subset
-where every `Z(Sᵢ)` has positive imaginary part onto the `n`-th power of the open upper
-half-plane. The support property holds because the
-finitely many `Z(Sᵢ)` lie in `ℍ`, so the cone they generate contains no line and
-`|Σ nᵢ Z(Sᵢ)| ≥ c · Σ nᵢ` for some `c > 0` and all `nᵢ ≥ 0`.
+`AbelianK0 A ≃+ (Fin n → ℤ)` sending `[Sᵢ]` to the `i`-th basis vector; this is the abelian-category
+form of Tau Ceti's `TauCeti.simpleClassBasis` for modules over an Artinian ring
+(GrothendieckEulerForms §4.1), which it recovers for `ModuleCat`. Take `Λ = Fin n → ℤ` and `v` the
+composite of the isomorphism `TriangulatedK0 C ≃+ AbelianK0 A` of §1.1 with it. Prove that every
+choice `Z(Sᵢ) ∈ ℍ` gives a stability condition with heart `A`, that `σ ↦ (Z(Sᵢ))ᵢ` is a bijection
+from the stability conditions with heart `A` onto `ℍⁿ`, and that it restricts to a homeomorphism
+from the open subset where every `Z(Sᵢ)` has positive imaginary part onto the `n`-th power of the
+open upper half-plane. The support property holds because the finitely many `Z(Sᵢ)` lie in `ℍ`, so
+the cone they generate contains no line and `|Σ nᵢ Z(Sᵢ)| ≥ c · Σ nᵢ` for some `c > 0` and all
+`nᵢ ≥ 0`.
 
 *Needs:* §§1.1, 2.1, 2.3, 3.1, 3.3, 4.2; Tau Ceti `AbelianK0.lift`.
 
 **Checks.**
-- For the quiver `1 → 2` of §2.1, the stability conditions with `Z(S₁) = −1 + i, Z(S₂) = 1 + i`
-  and with the values exchanged are not joined inside any chamber for `S = {P₁}`: `P₁` is
-  semistable in the
-  first and not in the second, and any path between them in the heart-`A` locus crosses the wall
+- For the quiver `1 → 2` of §2.1, the stability conditions with `Z(S₁) = −1 + i, Z(S₂) = 1 + i` and
+  with the values exchanged are not joined inside any chamber for `S = {P₁}`: `P₁` is semistable in
+  the first and not in the second, and any path between them in the heart-`A` locus crosses the wall
   `W_{[S₁],[S₂]}` where `Z(S₁)` and `Z(S₂)` have the same phase.
 
 ## Downstream consumers
@@ -752,15 +746,14 @@ This roadmap owns: Harder–Narasimhan filtrations, slicings, interval subcatego
 metric (Layer 0); bounded t-structures, Bridgeland's Lemma 3.2, the `K₀` of a bounded heart, and the
 t-structures of a slicing (Layer 1); stability functions on abelian categories, phase-ordered HN
 filtrations, pre-stability conditions with a class map and Bridgeland's Proposition 5.3 (Layer 2);
-the support property, local finiteness, Jordan–Hölder filtrations and stable objects (Layer 3);
-the topology on `Hom(Λ, ℂ)` and on `Stab_Λ(C)`, local injectivity, continuity of phases and masses
-and Bridgeland's metric (Layer 4); the deformation theorem in Bridgeland's and in the effective
-form and the complex-manifold structure (Layer 5); the universal cover of `GL⁺(2, ℝ)` and the
-actions of it, of `ℂ` and of autoequivalences (Layer 6); the comparison of torsion theories with
-Mathlib's `TorsionTheory`, the uniqueness of torsion sequences and their adjoints, the heart `A♯` of
-a tilt and the
-boundedness of the tilt, tilting stability conditions, and walls and chambers for sets of bounded
-mass (Layer 7); and the examples of Layer 8.
+the support property, local finiteness, Jordan–Hölder filtrations and stable objects (Layer 3); the
+topology on `Hom(Λ, ℂ)` and on `Stab_Λ(C)`, local injectivity, continuity of phases and masses and
+Bridgeland's metric (Layer 4); the deformation theorem in Bridgeland's and in the effective form and
+the complex-manifold structure (Layer 5); the universal cover of `GL⁺(2, ℝ)` and the actions of it,
+of `ℂ` and of autoequivalences (Layer 6); the comparison of torsion theories with Mathlib's
+`TorsionTheory`, the uniqueness of torsion sequences and their adjoints, the heart `A♯` of a tilt
+and the boundedness of the tilt, tilting stability conditions, and walls and chambers for sets of
+bounded mass (Layer 7); and the examples of Layer 8.
 
 Not owned here: t-structures, hearts and their abelian structure, and triangulated and abelian
 `K₀` (Mathlib and Tau Ceti, as listed below); torsion theories with torsion sequences and the tilt
@@ -769,10 +762,12 @@ of a t-structure along a torsion theory (EtaleDualityAndPerverseSheaves §2.3); 
 Harder–Narasimhan filtrations in lattices (Tau Ceti `Order/HarderNarasimhan/`); and every
 geometric construction of stability conditions (see "Beyond this roadmap").
 
-**Already in the library.** Of the targets above, only the modularity of `Subobject X` (§3.3) is
-in Tau Ceti, on main (`CategoryTheory.Subobject.isModularLattice`); §3.3 cites it. The suppliers in
-"Exact supplier contracts" are implemented on Tau Ceti's main branch; the preamble of "From Tau
-Ceti" says which of them are absent at this repository's pin.
+**Already in the library.** Of the targets above, only the modularity of `Subobject X` (§3.3) is in
+Tau Ceti, on main (`CategoryTheory.Subobject.isModularLattice`); §3.3 cites it. The module-theoretic
+cases of §3.3 and §8.2 are in Tau Ceti at the pin (`TauCeti.jordanHolderMultiplicity`,
+`TauCeti.simpleClassBasis`), and §§3.3 and 8.2 cite them. The suppliers in "Exact supplier
+contracts" are implemented on Tau Ceti's main branch; the preamble of "From Tau Ceti" says which of
+them are absent at this repository's pin.
 
 ## Exact supplier contracts
 
@@ -794,20 +789,23 @@ Ceti" says which of them are absent at this repository's pin.
   `CategoryTheory.Abelian.IsTorsionFreeClass`: torsion theories by orthogonality.
 - `JordanHolderLattice`, `CompositionSeries`: the Jordan–Hölder theorem for lattices.
 - `CategoryTheory.Abelian`, `CategoryTheory.Subobject`, `CategoryTheory.IsArtinianObject`,
-  `CategoryTheory.IsNoetherianObject`, `CategoryTheory.Simple`, `CompositionSeries`,
-  `FGModuleCat`.
+  `CategoryTheory.IsNoetherianObject`, `CategoryTheory.Simple`, `CategoryTheory.Linear`,
+  `FGModuleCat`, `ModuleCat`.
 - `Complex.exp`, `Complex.arg`, `QuadraticForm`, `TensorProduct`, `LinearMap.liftBaseChange`,
   `AddMonoidHom.toIntLinearMap`, `Module.Free`, `Module.Finite`, `Module.finBasis`,
   `Module.finrank`, `Complex.basisOneI`, `EssentiallySmall`.
-- `EMetricSpace`, `IsLocalHomeomorph`, `IsCoveringMap`, `connectedComponentIn`,
-  `SimplyConnectedSpace`, `ContinuousMap` with the compact-open topology, `ChartedSpace`,
-  `IsManifold`, `modelWithCornersSelf`, `Matrix.GLPos`.
+- `Pi.topologicalSpace`, `EMetricSpace`, `IsLocalHomeomorph`, `IsCoveringMap`,
+  `connectedComponentIn`, `SimplyConnectedSpace`, `ContinuousMap` with the compact-open topology,
+  `ChartedSpace`, `IsManifold`, `modelWithCornersSelf`, `Matrix.GLPos`.
 
 ### From EtaleDualityAndPerverseSheaves
 
+- §2.1 (*The abstract heart and its cohomology*): the cohomology functors `H⁰_t` and
+  `Hⁱ_t(X) = H⁰_t(X[i])` of a t-structure, valued in its abelian heart, with the long exact
+  sequence of a distinguished triangle and the detection of bounded objects by their cohomology.
+
 - §2.3 (*Tilting a t-structure along a torsion theory*): torsion theories on an abelian category
-  with
-  torsion sequences; the tilt `t⁺` of a t-structure along a torsion theory of its heart, with
+  with torsion sequences; the tilt `t⁺` of a t-structure along a torsion theory of its heart, with
   `t⁺.le 0` and `t⁺.ge 0` as above, the torsion theory `(F, T[−1])` of its heart, and its Checks.
 
 ### From Tau Ceti
@@ -831,6 +829,10 @@ single module `CategoryTheory/GrothendieckGroup/Triangulated.lean`, and the abel
   `TauCeti.AbelianK0.boundedDerivedK0Equiv`.
 - *Modular subobject lattices* (`CategoryTheory/Abelian/Subobject/Modular.lean`):
   `CategoryTheory.Subobject.isModularLattice`.
+- *Jordan–Hölder multiplicities of modules* (`RingTheory/CompositionSeries/Multiplicity.lean`):
+  `TauCeti.jordanHolderMultiplicity`.
+- *Simple classes of modules* (`RepresentationTheory/GrothendieckGroup/SimpleBasis.lean`):
+  `TauCeti.simpleClassBasis`.
 - *Abelian heart* (`CategoryTheory/Triangulated/TStructure/Heart.lean`):
   `CategoryTheory.Triangulated.TStructure.heartAbelian`,
   `CategoryTheory.Triangulated.TStructure.instAbelianHeartFullSubcategory`,
@@ -843,12 +845,12 @@ under this roadmap.*
 
 - **Geometric stability conditions.** Stability conditions on the bounded derived category of
   coherent sheaves of a smooth projective curve (Bridgeland, Theorem 9.1 for genus one; Macrì,
-  *Stability conditions on curves*, for higher genus), on surfaces by tilting `Coh(X)`
-  (Bridgeland, *K3 surfaces*; Arcara–Bertram, *Bridgeland-stable moduli spaces for K-trivial
-  surfaces*), the
+  *Stability conditions on curves*, for higher genus), on surfaces by tilting `Coh(X)` (Bridgeland,
+  *K3 surfaces*; Arcara–Bertram, *Bridgeland-stable moduli spaces for K-trivial surfaces*), the
   distinguished component of `Stab(X)` of a K3 surface and its covering of the period domain, and
-  the action of spherical twists on it. These need coherent cohomology, Riemann–Roch and the
-  Bogomolov–Gieseker inequality from SchemeAndStackFoundations and K3Surfaces.
+  the action of spherical twists on it. These need coherent cohomology and Riemann–Roch from
+  SchemeAndStackFoundations and K3Surfaces, and the Bogomolov–Gieseker inequality, which no roadmap
+  states yet.
 - **Stokes data and wall-crossing.** Bridgeland–Toledano Laredo's description of wall-crossing for
   Joyce invariants as the Stokes data of a family of irregular connections on `ℙ¹` parametrized by
   `Stab(D)`, the Kontsevich–Soibelman wall-crossing formula, and the comparison with scattering
@@ -869,25 +871,25 @@ the metric, the group actions, walls) and `DerivedAlgGeo/CategoryTheory/Triangul
 
 - Tom Bridgeland, [*Stability conditions on triangulated
   categories*](https://arxiv.org/abs/math/0212237), Annals of Mathematics 166 (2007), 317–345:
-  Definitions 2.1–2.3, Proposition 2.4, Lemma 3.2, Definition 3.3, Lemma 3.4, §4, Definition 5.1,
-  Lemma 5.2, Proposition 5.3, Example 5.5, Definition 5.7, Lemmas 6.1 and 6.4, Theorem 1.2
-  (proved in §7), Proposition 8.1 and the paragraph after it, Lemma 8.2, Theorem 9.1.
+  Definitions 2.1–2.3, Proposition 2.4, Lemma 3.2 and the sentence before it, Definition 3.3, Lemma
+  3.4 and the paragraphs before and after it, Lemma 4.3, Definition 5.1, Lemma 5.2, Proposition 5.3
+  and its proof, Example 5.5, Definition 5.7, §6 with Lemmas 6.1 and 6.4, Theorem 1.2 (proved in
+  §7), Proposition 8.1 and the paragraph after it, Lemma 8.2, Theorem 9.1.
 - Tom Bridgeland, [*Stability conditions on K3 surfaces*](https://arxiv.org/abs/math/0307164),
   Duke Mathematical Journal 141 (2008), 241–291: Definition 9.1, Lemma 9.2, Proposition 9.3.
 - Arend Bayer, [*A short proof of the deformation property of Bridgeland stability
   conditions*](https://arxiv.org/abs/1606.02169), Mathematische Annalen 375 (2019), 1597–1613:
-  Definition 1.1, Theorem 1.2 and its proof, §2 (Definitions 2.2 and 2.7, Proposition 2.3,
+  Definition 1.1, Theorem 1.2 and its proof, §2 (Definitions 2.1, 2.2 and 2.7, Proposition 2.3,
   Lemmas 2.8–2.9, Corollary 2.10), Lemmas 4.4 and 5.1, §§3–7.
 - Arend Bayer, Emanuele Macrì and Paolo Stellari, [*The space of stability conditions on abelian
   threefolds, and on some Calabi-Yau threefolds*](https://arxiv.org/abs/1410.1585), Inventiones
-  Mathematicae 206 (2016), 869–933: Appendix A, Definitions A.1–A.3, Lemma A.4, Proposition A.5.
+  Mathematicae 206 (2016), 869–933: Appendix A, Definitions A.2–A.3, Lemma A.4, Proposition A.5.
 - Maxim Kontsevich and Yan Soibelman, [*Stability structures, motivic Donaldson-Thomas invariants
   and cluster transformations*](https://arxiv.org/abs/0811.2435) (2008), §§1.2 and 2.1: the
   support property.
 - Daniel Huybrechts, [*Introduction to stability conditions*](https://arxiv.org/abs/1111.1745), in
   *Moduli Spaces*, LMS Lecture Note Series 411 (2014): Definition 1.10, Proposition 1.17 and the
-  sentence after it,
-  Lemma 2.14.
+  sentence after it, Lemma 2.14.
 - Dieter Happel, Idun Reiten and Sverre O. Smalø, *Tilting in abelian categories and quasitilted
   algebras*, Memoirs of the AMS 120 (1996), no. 575, Chapter I, Proposition 2.1.
 - Paul Seidel and Richard Thomas, [*Braid group actions on derived categories of coherent

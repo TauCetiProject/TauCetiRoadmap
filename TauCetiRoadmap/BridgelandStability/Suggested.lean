@@ -25,7 +25,8 @@ Headline theorems stated here:
   and heart `P((a, a + 1])` (Layer 1; Bridgeland, the paragraphs after Lemma 3.4, with the
   proof of Proposition 5.3 for boundedness);
 * Bridgeland's deformation theorem in its support-property form (Layer 5; Bridgeland,
-  Theorem 1.2; Bayer–Macrì–Stellari, Proposition A.5): the central charge map
+  Theorem 1.2, and Bayer, Theorem 1.2, in the support-property form; for the effective form,
+  Bayer–Macrì–Stellari, Proposition A.5): the central charge map
   `Stab_Λ(C) → Hom(Λ, ℂ)` is a local homeomorphism, and, more effectively, restricted to the
   component of a preimage it is a covering of the component of central charges whose kernel is
   `Q`-negative definite;
@@ -43,14 +44,14 @@ Headline theorems of the README that are not stated here, each for the reason gi
 * local finiteness (Layer 3): it needs the finite-length interval categories, which this file does
   not prototype; the equivalence of the norm and quadratic-form support properties needs only a
   norm on `ℝ ⊗[ℤ] Λ`, and is a README target that is not among the headline theorems;
-* the comparison with Bridgeland's mass metric (Layer 4): it needs the masses and phases `φ±` of
-  §0.2, which this file does not prototype;
+* the comparison with Bridgeland's mass metric (Layer 4): it needs the phases `φ±` of §0.2 and
+  the masses of §2.2, which this file does not prototype;
 * the complex-manifold structure (Layer 5) and the action of the universal cover of `GL⁺(2, ℝ)`
   and of autoequivalences (Layer 6): these are data (a charted space, a group and its actions),
   which this file states only through `exists_` theorems where their characterizing properties
   pin them, as for `exists_complexAddAction`;
 * the tilt and the wall-and-chamber theorem (Layer 7): the tilt is EtaleDualityAndPerverseSheaves
-  §2.3's, which is not yet in Tau Ceti, and the walls need the masses of §0.2;
+  §2.3's, which is not yet in Tau Ceti, and the walls need the masses of §2.2;
 * the worked examples (Layer 8): §8.1 needs `D^b` of vector spaces as an essentially small
   category with its `K₀`, which this file does not set up, and §8.2 needs stability functions on
   a heart, which need the abelian structure on hearts, not at this repository's pin.
@@ -204,8 +205,8 @@ which use a basis of `Λ`. -/
 
 variable [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
 
-/-- **Bridgeland's deformation theorem** (Bridgeland, Theorem 1.2, in the support-property form
-of Bayer–Macrì–Stellari, Proposition A.5): the central charge map `Stab_Λ(C) → Hom(Λ, ℂ)` is a
+/-- **Bridgeland's deformation theorem** (Bridgeland, Theorem 1.2; in the support-property form,
+Bayer, Theorem 1.2): the central charge map `Stab_Λ(C) → Hom(Λ, ℂ)` is a
 local homeomorphism. -/
 theorem isLocalHomeomorph_Z [IsTriangulated C] :
     IsLocalHomeomorph (fun σ : StabilityCondition v => σ.Z) := by
