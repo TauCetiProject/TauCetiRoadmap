@@ -37,13 +37,15 @@ Supplier declarations used, with their full names: from Mathlib `Metric.infDist`
 `Matrix.rank`, `Matrix.charpoly`, `Matrix.PosDef`, `Matrix.orthogonalGroup`,
 `Matrix.det_of_isLowerTriangular`, `MeasureTheory.Lp`, written `MeasureTheory.Lp U 2 P` for the
 random fields of Layer 7, `MeasureTheory.AEStronglyMeasurable`, `MeasureTheory.Integrable`, and
-`differentiableAt_inverse` and `IsCoercive` (pinned by the `#check` lines at the end), named in
-routes and Scope;
+`differentiableAt_inverse`, `ContinuousLinearMap.isUnit_of_forall_le_norm_inner_map`,
+`ContinuousLinearMap.antilipschitz_of_forall_le_inner_map` and `IsCoercive` (pinned by the
+`#check` lines at the end), named in routes and Scope;
 from Tau Ceti `LinearMap.leftSingularVector` and `TauCeti.Neuromanifold.MLPSpec`.
 
-Three declarations are proved Checks, not targets: `residual_bounds` and
-`errorEstimator_bounds` (§3.2), which close by the definition of the operator norm, and
-`eimMatrix_spec` (§4.1), which closes by unfolding and the determinant of a triangular matrix.
+Four declarations are proved Checks, not targets: `isUnit_of_re_coercive` (§2.1), which closes
+by two Mathlib lemmas, `residual_bounds` and `errorEstimator_bounds` (§3.2), which close by the
+definition of the operator norm, and `eimMatrix_spec` (§4.1), which closes by unfolding and the
+determinant of a triangular matrix.
 -/
 
 @[expose] public section
@@ -236,11 +238,25 @@ section Parametric
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
 
 /-- 2.1 An operator whose real part is coercive with constant `r > 0` is invertible, and the
-solution of `T u = f` has `‖u‖ ≤ ‖f‖ / r`. -/
+solution of `T u = f` has `‖u‖ ≤ ‖f‖ / r`. A proved Check, not a target: it is Mathlib's
+`ContinuousLinearMap.isUnit_of_forall_le_norm_inner_map` and
+`ContinuousLinearMap.antilipschitz_of_forall_le_inner_map`, since `re ⟪v, T v⟫ ≤ ‖⟪T v, v⟫‖`. -/
 theorem isUnit_of_re_coercive (T : V →L[ℂ] V) {r : ℝ} (hr : 0 < r)
     (hT : ∀ v, r * ‖v‖ ^ 2 ≤ RCLike.re ⟪v, T v⟫_ℂ) :
     IsUnit T ∧ ∀ f, ‖Ring.inverse T f‖ ≤ ‖f‖ / r := by
-  sorry
+  have hcr : (r.toNNReal : ℝ) = r := Real.coe_toNNReal r hr.le
+  have h : ∀ v, ‖v‖ ^ 2 * r.toNNReal ≤ ‖⟪T v, v⟫_ℂ‖ := fun v => by
+    rw [← inner_conj_symm, RCLike.norm_conj, hcr, mul_comm]
+    exact (hT v).trans (RCLike.re_le_norm _)
+  have hc : 0 < r.toNNReal := Real.toNNReal_pos.2 hr
+  have hu := T.isUnit_of_forall_le_norm_inner_map hc h
+  refine ⟨hu, fun f => ?_⟩
+  have ha := (T.antilipschitz_of_forall_le_inner_map hc h).le_mul_dist (Ring.inverse T f) 0
+  obtain ⟨u, rfl⟩ := hu
+  have hf : (u : V →L[ℂ] V) (Ring.inverse (u : V →L[ℂ] V) f) = f := by
+    rw [Ring.inverse_unit]; exact congrArg (· f) u.mul_inv
+  rw [dist_zero_right, map_zero, dist_zero_right, hf, NNReal.coe_inv, hcr, inv_mul_eq_div] at ha
+  exact ha
 
 /-- 2.1 The operators with coercive real part form an open set, on which `T ↦ T⁻¹ f` is
 holomorphic. -/
@@ -763,6 +779,8 @@ theorem exists_lipBall_far_of_vcDimSet_le (F : Set (ℝ → ℝ)) {m : ℕ}
 end ReLU
 
 #check @differentiableAt_inverse
+#check @ContinuousLinearMap.isUnit_of_forall_le_norm_inner_map
+#check @ContinuousLinearMap.antilipschitz_of_forall_le_inner_map
 #check @IsCoercive
 
 end TauCetiRoadmap.ParametricApproximationAndModelReduction

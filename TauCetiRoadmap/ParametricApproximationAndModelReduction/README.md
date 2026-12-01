@@ -184,10 +184,14 @@ C₀ < 0 the hypothesis fails, and for c₀ ≤ 0 the conclusion follows from σ
 
 ### 2.1 Coercive operators
 
-- **Lax–Milgram for a coercive real part** (`isUnit_of_re_coercive`). If T is a bounded operator
-  on a complex Hilbert space with r ‖v‖² ≤ re ⟨v, T v⟩ for some r > 0, then T is invertible and
-  ‖T⁻¹ f‖ ≤ ‖f‖ / r [CD, (2.17)–(2.21), pp. 22–23]. Route: T is bounded below by r, and so is
-  its adjoint, so the range is closed and dense.
+A bounded operator T on a complex Hilbert space with r ‖v‖² ≤ re ⟨v, T v⟩ for some r > 0 is
+invertible, and ‖T⁻¹ f‖ ≤ ‖f‖ / r [CD, (2.17)–(2.21), pp. 22–23]. This is Mathlib's
+`ContinuousLinearMap.isUnit_of_forall_le_norm_inner_map` and
+`ContinuousLinearMap.antilipschitz_of_forall_le_inner_map`, whose hypothesis
+r ‖v‖² ≤ |⟨T v, v⟩| is weaker, since re ⟨v, T v⟩ ≤ |⟨T v, v⟩|. The combination is proved in
+`Suggested.lean` as `isUnit_of_re_coercive` and is not a target; the Checks below
+test it.
+
 - **Holomorphy of the solution map** (`differentiableOn_inverse_apply`). The operators with
   coercive real part form an open set on which T ↦ T⁻¹ f is complex differentiable [CD, (2.21),
   p. 23]. Route: a perturbation of norm below r/2 keeps coercivity with constant r/2; inversion is
@@ -421,8 +425,8 @@ with Zᵣ, Yᵣ the first r columns and Sᵣ = diag(η₀, …, ηᵣ₋₁) [BG
 Stated pointwise in ω, the bound is the H∞ bound without defining the H∞ norm.
 
 **Checks.**
-- The example of §5.1 with r = 1: Aᵣ = −0.27674 is Hurwitz, the largest error over 8001
-  frequencies in [−1000, 1000] is 0.047620 and the bound 2(η₁ + η₂) is 0.055518; the error
+- The example of §5.1 with r = 1: Aᵣ = −0.27674 is Hurwitz, the error is largest near
+  ω = ±0.927, where it is 0.047620, and the bound 2(η₁ + η₂) is 0.055518; the error there
   exceeds η₁ = 0.025647, so the first discarded value alone does not bound it. With r = 2 the
   error at ω = 0 is 0.0042227, equal to the bound 2η₂.
 - Negative control for stability: n = 2, A = 0, B = C = 0, P = Q = diag(2, 1),
@@ -627,9 +631,11 @@ Inputs, not restated:
 - ReLUNetworkExpressivity: ReLU networks and Yarotsky's products.
 - MathematicalStatisticsAsymptotic: the VC dimension of a family of sets.
 - ClassicalApproximationSpaces: Besov spaces on the cube.
-- Lax–Milgram for real coercive forms (Mathlib's `IsCoercive`) and for Hermitian forms over
-  `RCLike` (OperatorTheory/UnboundedOperators §4.7); §2.1 is the complex case with a coercive
-  real part and no symmetry, which neither covers.
+- Lax–Milgram for real coercive forms (Mathlib's `IsCoercive`), for Hermitian forms over
+  `RCLike` (OperatorTheory/UnboundedOperators §4.7), and for operators over `RCLike` with
+  r ‖v‖² ≤ |⟨T v, v⟩| and no symmetry (Mathlib's
+  `ContinuousLinearMap.isUnit_of_forall_le_norm_inner_map`), which covers a coercive real part;
+  §2.1 adds the openness of the coercive operators and the holomorphy of T ↦ T⁻¹ f.
 - Eckart–Young and the truncated SVD (LowRankRandomizedAndTensorApproximation
   §§1.1, 1.3), Lax–Milgram and Céa (GalerkinMethodsAndLagrangeFiniteElements §§1.1, 1.3), the
   stable Lyapunov equation (MatrixFunctionsAndMatrixEquations §6.2), and Arnoldi bases
@@ -648,6 +654,9 @@ Every result that is not listed in a layer belongs to the
 - The scoped norms `Matrix.Norms.L2Operator`.
 - `MeasureTheory.Lp`, `MeasureTheory.AEStronglyMeasurable`, `MeasureTheory.Integrable`.
 - `deriv`, `fderiv`, `iteratedDeriv`, `differentiableAt_inverse`.
+- `ContinuousLinearMap.isUnit_of_forall_le_norm_inner_map` and
+  `ContinuousLinearMap.antilipschitz_of_forall_le_inner_map`: invertibility and the bound
+  ‖T⁻¹ f‖ ≤ ‖f‖ / r of §2.1.
 
 ### From Tau Ceti
 
@@ -746,7 +755,8 @@ Its modules are a cited source, not the specification.
 - [CD] A. Cohen, R. DeVore, Approximation of high-dimensional parametric PDEs, *Acta Numerica* 24
   (2015), 1–159.
 - [DHP] R. DeVore, B. Hanin, G. Petrova, Neural network approximation, *Acta Numerica* 30 (2021),
-  327–444.
+  327–444. Theorem and proposition numbers are those of the printed text, which in §3 differ
+  from those of the arXiv preprint.
 - [LPS] G. J. Lord, C. E. Powell, T. Shardlow, *An Introduction to Computational Stochastic PDEs*,
   Cambridge University Press, 2014.
 - [QMN] A. Quarteroni, A. Manzoni, F. Negri, *Reduced Basis Methods for Partial Differential
