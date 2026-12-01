@@ -343,8 +343,8 @@ theorem norm_integral_sub_quadrature_le_of_analyticOnEllipse {f : ℂ → ℂ} {
   sorry
 
 /-- 5.4 Integrands with a derivative of bounded variation (Trefethen, *ATAP*, Theorem 19.4, (19.9),
-for Clenshaw–Curtis; Trefethen 2008, Theorem 4.5, (4.13), for Gauss, with half its constant and
-the total variation): if `f, …, f^{(ν−1)}` are absolutely continuous on `[-1, 1]` and
+for Clenshaw–Curtis; Trefethen 2008, Theorem 4.5, (4.13), for Gauss, with the total
+variation): if `f, …, f^{(ν−1)}` are absolutely continuous on `[-1, 1]` and
 `f^{(ν)}` agrees almost everywhere with a function of finite variation `V`, `ν ≥ 1`, then the
 `(n + 1)`-point Clenshaw–Curtis error is at most `(32/15) V/(πν(n − ν)^ν)` for `n > ν`, and the
 `(n + 1)`-point Gauss–Legendre error at most `(32/15) V/(πν(2n + 1 − ν)^ν)` for `2n ≥ ν`. -/

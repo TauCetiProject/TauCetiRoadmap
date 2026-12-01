@@ -34,8 +34,8 @@ comparing Gauss and Clenshaw–Curtis quadrature; it follows none of them sectio
 
 Each layer has numbered subsections. Each subsection lists its targets as bold headlines with
 their Lean names, a source locator for a headline that restates a source result (theorem,
-definition or equation number with its printed page; Trefethen's book and paper by chapter or
-section, theorem and equation only, see References) and a proof route for a corollary or
+definition or equation number with its printed page; Trefethen's book by chapter, theorem and
+equation only, see References) and a proof route for a corollary or
 adaptation, a *Needs:* line, and **Checks**, sanity checks with the values computed for them.
 `Suggested.lean` states the headlines that carry a Lean name, each with every conclusion the
 README attaches to it, and the definitions those statements need; it is not an exhaustive
@@ -390,9 +390,8 @@ bound at ξ; this remark carries no Lean name. It also follows from QuadratureRu
   the Bernstein ellipse E_ρ, ρ > 1, and |f| ≤ M there, the (n + 1)-point Clenshaw–Curtis error is
   at most (64/15) M ρ¹⁻ⁿ/(ρ² − 1) for n ≥ 2, and the (n + 1)-point Gauss–Legendre error at most
   (64/15) M ρ⁻²ⁿ/(ρ² − 1) for n ≥ 0 [Trefethen, Theorem 19.3, (19.7)–(19.8), with n ≥ 1 for
-  Gauss]; [Trefethen 2008, Theorem 4.5, (4.14), for Gauss at every n ≥ 0, with (ρ − 1)ρ in
-  place of ρ² − 1]. Route:
-  the Chebyshev series of f converges absolutely and uniformly on [−1, 1]
+  Gauss]; [Trefethen 2008, Theorem 4.5, (4.14), p. 77, for Gauss at every n ≥ 0]. Route: the
+  Chebyshev series of f converges absolutely and uniformly on [−1, 1]
   (ChebyshevSeriesAndRationalApproximation 3.2), so the error is Σ aₖ E(Tₖ); the odd k
   contribute nothing, the coefficient bound |aₖ| ≤ 2Mρ⁻ᵏ is its 5.2, the terms with
   k ≤ 2n + 1 vanish for Gauss (exactness, OP General 5.3) and those with k ≤ n for
@@ -420,14 +419,12 @@ bound at ξ; this remark carries no Lean name. It also follows from QuadratureRu
   `f^{(ν)}` agree almost everywhere with a function of finite variation V. The (n + 1)-point
   Clenshaw–Curtis error is at most (32/15) V/(πν(n − ν)^ν) for n > ν [Trefethen, Theorem 19.4,
   (19.9)], and the (n + 1)-point Gauss–Legendre error at most (32/15) V/(πν(2n + 1 − ν)^ν) for
-  2n ≥ ν. The Gauss bound is that of [Trefethen 2008, Theorem 4.5, (4.13)] with half its
-  constant: there the constant is 64/15 and V is the Chebyshev-weighted norm `‖f^{(ν)}‖_T` of its
-  (4.5), which is at least the total variation, so the statement here is stronger on both
-  counts; the route below gains the factor 1/2 by bounding each even term by the mean of its
-  coefficient bound and the preceding one. It replaces (19.10) as printed in the author's
-  manuscript of 2018 of [Trefethen], the copy read for this roadmap, which states
-  (32/15) `V/(πν(n − 2ν − 1)^{2ν+1})` for n > 2ν + 1, a bound that is false (Checks); the
-  published editions were not compared. Route: the Chebyshev series of f converges absolutely
+  2n ≥ ν. The Gauss bound is [Trefethen 2008, Theorem 4.5, (4.13), p. 77] with the total
+  variation in place of the Chebyshev-weighted norm `‖f^{(ν)}‖_T` of its (4.5), which is at
+  least the total variation; the route below reaches the constant 32/15 by bounding each even
+  term by the mean of its coefficient bound and the preceding one. The author's manuscript of
+  2018 of [Trefethen] states (19.10) as (32/15) `V/(πν(n − 2ν − 1)^{2ν+1})` for n > 2ν + 1, a
+  bound that is false (Checks). Route: the Chebyshev series of f converges absolutely
   and uniformly (ChebyshevSeriesAndRationalApproximation 3.2, f being Lipschitz), so the error is
   Σ aₖ E(Tₖ), with E(Tₖ) = 0 for odd k (both rules are symmetric) and |E(Tₖ)| ≤ 2 + 2/15
   for even k ≥ 4 (5.1, positive weights summing to 2). ChebyshevSeriesAndRationalApproximation
@@ -568,8 +565,9 @@ kernel calculus and the Chebyshev coefficient bounds stay with their owners.
 No Tau Ceti roadmap owns these topics; each is material for a further roadmap built on this one.
 
 - Clenshaw–Curtis at the Gauss rate for all n beyond a threshold depending on ν [Trefethen 2008,
-  Theorem 5.1, (5.1), with its proof in §5]; [Trefethen, Theorem 19.5], which quotes it without
-  proof and, in the manuscript of 2018, in terms of the false form of (19.10) discussed in 5.4.
+  Theorem 5.1, (5.1), p. 78, with its proof in §5, pp. 78–80]; [Trefethen, Theorem 19.5], which
+  quotes it without proof and, in the manuscript of 2018, in terms of the false form of (19.10)
+  discussed in 5.4.
 - Gauss–Kronrod and Gauss–Turán rules, Stieltjes polynomials and their positivity.
 - Euler–Maclaurin and Romberg for endpoint singularities (Navot, Lyness), and the
   double-exponential and tanh–sinh transformations.
@@ -606,8 +604,9 @@ The names of 1.1 and 3.1 follow these.
   editions share; their paginations differ, so no page numbers are given. The statement of
   (19.10) discussed in 5.4 is that of the author's manuscript of 2018.
 - [Trefethen 2008] L. N. Trefethen, *Is Gauss quadrature better than Clenshaw–Curtis?*, SIAM
-  Review 50 (2008), 67–87, §§4–5. Cited by theorem and equation number from the author's version
-  in the Oxford University Research Archive, whose pagination differs from the journal's.
+  Review 50 (2008), 67–87, §§4–5. Cited with the journal's pages; the report in the Oxford
+  University Research Archive is an earlier text, with the constant 64/15 in (4.13) and
+  (ρ − 1)ρ²ⁿ⁺¹ in place of (1 − ρ⁻²)ρ²ⁿ⁺² in (4.14).
 
 [OPG]: ../SpecialFunctionsOrthogonalPolynomialsGeneral/README.md
 [AE]: ../AsymptoticExpansions/README.md
