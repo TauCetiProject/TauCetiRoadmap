@@ -11,8 +11,7 @@ name: Sync main
 # Whatever is waiting lands
 #   * while the queue is empty or stuck;
 #   * once a change to the dropdowns or the README list has waited two hours, or a report six;
-#   * at once for the umbrellas alone, which are regenerated once a day, when their own files or
-#     the generator change, and on demand;
+#   * for the umbrellas alone, once they were last written a day ago;
 #   * on a dispatch by hand.
 # A new roadmap is therefore missing from the issue forms for up to two hours and one turn of the
 # schedule. Nothing reads those lists but people filing an issue: in the fortnight to 2026-11-29
@@ -39,8 +38,6 @@ on:
   schedule:
     # Whatever a busy queue held back.
     - cron: "*/20 * * * *"
-    # The umbrellas.
-    - cron: "17 4 * * *"
   # Run on demand: everything is regenerated and lands whatever the queue holds.
   workflow_dispatch: {}
 
@@ -76,10 +73,6 @@ jobs:
       # No token here: the generators are the repository's own code and need none.
       - name: Regenerate the dropdowns, the README list and the umbrellas
         id: regenerate
-        env:
-          EVENT: ${{ github.event_name }}
-          SCHEDULE: ${{ github.event.schedule }}
-          BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
           python3 .github/scripts/check_roadmap_areas.py --fix
@@ -89,26 +82,12 @@ jobs:
           if ! git diff --cached --quiet -- "${lists[@]}"; then
             subject="sync roadmap dropdowns and README list"
           fi
-          # The umbrellas are regenerated with the dropdowns, and otherwise only when they are due.
-          due=false
-          case "$EVENT" in
-            workflow_dispatch) due=true ;;
-            schedule) if [ "$SCHEDULE" = "17 4 * * *" ]; then due=true; fi ;;
-            push)
-              # A history too shallow to hold `BEFORE` reads as due, which costs one regeneration.
-              if ! git fetch --quiet --depth=1 origin "$BEFORE" \
-                 || ! git diff --quiet "$BEFORE" HEAD -- umbrellas .github/scripts/gen_umbrella.py .github/workflows/sync-main.yml; then
-                due=true
-              fi ;;
-          esac
-          if [ -n "$subject" ] || [ "$due" = true ]; then
-            python3 .github/scripts/gen_umbrella.py --fix
-            # Staged before the comparison, so that the target list of a new umbrella, a file git
-            # does not track yet, counts as a change.
-            git add umbrellas
-            if ! git diff --cached --quiet -- umbrellas; then
-              if [ -n "$subject" ]; then subject="$subject, and umbrellas"; else subject="sync umbrellas"; fi
-            fi
+          python3 .github/scripts/gen_umbrella.py --fix
+          # Staged before the comparison, so that the target list of a new umbrella, a file git does
+          # not track yet, counts as a change.
+          git add umbrellas
+          if ! git diff --cached --quiet -- umbrellas; then
+            if [ -n "$subject" ]; then subject="$subject, and umbrellas"; else subject="sync umbrellas"; fi
           fi
           echo "subject=$subject" >> "$GITHUB_OUTPUT"
 
@@ -130,6 +109,7 @@ jobs:
           SUBJECT: ${{ steps.regenerate.outputs.subject }}
           EVENT: ${{ github.event_name }}
           LISTS_WAIT_SECONDS: 7200
+          UMBRELLAS_WAIT_SECONDS: 86400
           REPORT_WAIT_SECONDS: 21600
           # Keep the same as `queue_stale_seconds` in `gate` below.
           QUEUE_STALE_SECONDS: 21600
@@ -163,7 +143,12 @@ jobs:
           waiting="merge queue holds $total entr(y/ies) (oldest enqueued $oldest, last merge ${merged:-never})"
           case "$SUBJECT" in
             "") ;;
-            "sync umbrellas") out true false "$waiting; the umbrellas are due and go at once" ;;
+            "sync umbrellas")
+              written=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=main&path=umbrellas&per_page=1" --jq '.[0].commit.committer.date')
+              if [ "$(age "$written")" -ge "$UMBRELLAS_WAIT_SECONDS" ]; then
+                out true false "$waiting; the umbrellas were last written $written and go now"
+              fi
+              waiting="$waiting; the umbrellas wait, last written $written" ;;
             *)
               # How long the lists have been out of date: since the first move of `main` after they
               # were last written. A merge commit's own date is when it joined the queue, so the

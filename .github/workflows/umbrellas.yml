@@ -6,7 +6,7 @@ name: Umbrellas
 # the committed files equal what the generator makes of the roadmaps, so a hand
 # edit of a generated file, or a change of the generator without its output, is
 # caught before it merges. Pull requests that only change roadmaps are not
-# checked here: sync-main regenerates the umbrellas on main at least once a day.
+# checked here: sync-main brings the umbrellas on main up to date within a day.
 
 on:
   pull_request:

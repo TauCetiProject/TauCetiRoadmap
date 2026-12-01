@@ -148,12 +148,12 @@ recorded for it, and `--fix` and `--stats` name it.
   cycles, the size of each file.
 
 The [`sync-main`](../workflows/sync-main.yml) workflow runs `--fix` on `main`
-whenever the dropdown sync has a commit to land, and puts both in that commit.
-Otherwise it runs once a day, and at once when `umbrellas/` or the generator
-changes there. It does not land a commit of its own after every roadmap merge:
-a move of `main` outside the merge queue makes the queue rebuild every
-candidate, and roadmaps merge many times a day, so the umbrellas may lag the
-roadmaps by up to a day. The
+on every run and puts the result in whatever it lands next: a dropdown sync or
+the waiting progress reports. With nothing else to land, the umbrellas go alone
+while the merge queue is empty, or once they were last written a day ago. They
+do not land after every roadmap merge: a move of `main` outside the merge queue
+makes the queue rebuild every candidate, and roadmaps merge many times a day,
+so the umbrellas may lag the roadmaps by up to a day. The
 [`umbrellas`](../workflows/umbrellas.yml) workflow checks pull requests that touch
 `umbrellas/` or the generator, at the pull request's head commit: it runs
 `test_gen_umbrella.py`, which runs the generator on throwaway trees, and then the
