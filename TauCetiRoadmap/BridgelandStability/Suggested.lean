@@ -22,7 +22,8 @@ Definition A.3).
 Headline theorems stated here:
 
 * every slicing has, at each `a`, a t-structure with aisle `P((a, ∞))`, coaisle `P((-∞, a + 1])`
-  and heart `P((a, a + 1])` (Layer 1; Bridgeland, Proposition 5.3 and Lemma 3.2);
+  and heart `P((a, a + 1])` (Layer 1; Bridgeland, the paragraphs after Lemma 3.4, with the
+  proof of Proposition 5.3 for boundedness);
 * Bridgeland's deformation theorem in its support-property form (Layer 5; Bridgeland,
   Theorem 1.2; Bayer–Macrì–Stellari, Proposition A.5): the central charge map
   `Stab_Λ(C) → Hom(Λ, ℂ)` is a local homeomorphism, and, more effectively, restricted to the
@@ -50,8 +51,9 @@ Headline theorems of the README that are not stated here, each for the reason gi
   pin them, as for `exists_complexAddAction`;
 * the tilt and the wall-and-chamber theorem (Layer 7): the tilt is EtaleDualityAndPerverseSheaves
   §2.3's, which is not yet in Tau Ceti, and the walls need the masses of §0.2;
-* the worked examples (Layer 8): they need `D^b` of vector spaces as an essentially small category
-  with its `K₀`, which this file does not set up.
+* the worked examples (Layer 8): §8.1 needs `D^b` of vector spaces as an essentially small
+  category with its `K₀`, which this file does not set up, and §8.2 needs stability functions on
+  a heart, which need the abelian structure on hearts, not at this repository's pin.
 -/
 
 namespace TauCetiRoadmap.BridgelandStability
@@ -107,8 +109,8 @@ structure Slicing where
 namespace Slicing
 
 /-- The interval subcategory `P(I)`: the objects having a Harder–Narasimhan filtration all of
-whose phases lie in `I`. The README proves that it is the extension closure of the slices
-`P φ` with `φ ∈ I` (Bridgeland, the paragraph before Lemma 3.4). -/
+whose phases lie in `I`. The README proves that, for a nonempty interval `I`, it is the
+extension closure of the slices `P φ` with `φ ∈ I` (Bridgeland, the paragraph before Lemma 3.4). -/
 def interval (s : Slicing C) (I : Set ℝ) : ObjectProperty C :=
   fun E => ∃ F : HNFiltration s.P E, ∀ i, F.phase i ∈ I
 
@@ -122,10 +124,10 @@ noncomputable def edist (s t : Slicing C) : ℝ≥0∞ :=
 
 /-! ## Layer 1: slicings and bounded t-structures -/
 
-/-- The t-structure of a slicing at `a ∈ ℝ` (Bridgeland, proof of Proposition 5.3, there with
-`a = 0`): a bounded t-structure with `D^{≤ 0} = P((a, ∞))` and `D^{≥ 0} = P((-∞, a + 1])`, whose
-heart is `P((a, a + 1])`. These properties determine it; the README constructs it as
-`s.tStructure a`. -/
+/-- The t-structure of a slicing at `a ∈ ℝ` (Bridgeland, the paragraphs after Lemma 3.4, with
+the proof of Proposition 5.3 for boundedness): a bounded t-structure with `D^{≤ 0} = P((a, ∞))`
+and `D^{≥ 0} = P((-∞, a + 1])`, whose heart is `P((a, a + 1])`. These properties determine it;
+the README constructs it as `s.tStructure a`. -/
 theorem exists_tStructure [IsTriangulated C] (s : Slicing C) (a : ℝ) :
     ∃ t : TStructure C, t.le 0 = s.interval (Set.Ioi a) ∧
       t.ge 0 = s.interval (Set.Iic (a + 1)) ∧ t.heart = s.interval (Set.Ioc a (a + 1)) ∧
@@ -193,7 +195,12 @@ noncomputable instance : TopologicalSpace (StabilityCondition v) :=
       {U | ∃ (s : Slicing C) (ε : ℝ≥0∞), 0 < ε ∧
         U = {τ : StabilityCondition v | s.edist τ.slicing < ε}}
 
-/-! ## Layer 5: the deformation theorem -/
+/-! ## Layer 5: the deformation theorem
+
+`Λ` is free of finite rank, as in the README's Convention 8. The two deformation theorems use only
+that `Λ` is finitely generated, since torsion in `Λ` is invisible to `Λ →+ ℂ` and to
+`ℝ ⊗[ℤ] Λ`; freeness is kept for the charts of the complex-manifold structure (README, §5.2),
+which use a basis of `Λ`. -/
 
 variable [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
 
@@ -225,11 +232,11 @@ theorem isCoveringMap_Z_restrict [IsTriangulated C]
 
 /-! ## Layer 6: group actions -/
 
+omit [Module.Free ℤ Λ] [Module.Finite ℤ Λ] in
 /-- The action of `ℂ` on `Stab_Λ(C)` (README, §6.2): an additive action in which `λ` sends
 `(Z, P)` to `(exp (-iπλ) Z, P')` with `P' φ = P (φ + Re λ)`. These formulas determine it. It
 holds for every `Λ` and every pretriangulated `C`, so this theorem, unlike the other headlines,
 assumes neither `[IsTriangulated C]` nor that `Λ` is free of finite rank. -/
-omit [Module.Free ℤ Λ] [Module.Finite ℤ Λ] in
 theorem exists_complexAddAction :
     ∃ _ : AddAction ℂ (StabilityCondition v), ∀ (l : ℂ) (σ : StabilityCondition v),
       (l +ᵥ σ).Z = Complex.exp (-(Real.pi : ℂ) * l * Complex.I) • σ.Z ∧
