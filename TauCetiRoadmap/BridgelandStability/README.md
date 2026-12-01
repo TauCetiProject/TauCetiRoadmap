@@ -57,8 +57,9 @@ introduced by "Define", "Construct" or "Prove". Layers are in build order. Each 
 the inputs of the statement and of the route sketched, so a target proved by another route is not
 blocked behind an unrelated section. `Suggested.lean` prototypes the central structures
 (`HNFiltration`, `Slicing`, `PreStabilityCondition`, `StabilityCondition`, the topology) and states
-the t-structure of a slicing (§1.2), the action of `ℂ` (§5.2) and the deformation theorem in both
-forms (§6.1). The prototypes are suggested forms; the README is the specification.
+the t-structure of a slicing (§1.2), the action of `ℂ` (§5.2), the deformation theorem in both forms
+(§6.1) and the stability conditions on vector spaces (§8.1). The prototypes are suggested forms; the
+README is the specification.
 
 Names in code font that are not declared in `Suggested.lean` or in a supplier, such as
 `s.phiPlus`, `σ.mass`, `StabilityFunction` or `GL2PlusCover`, are proposed names for the objects a
@@ -698,7 +699,13 @@ Say a set `S` of objects has *bounded mass* on a connected component `Σ` of `St
   independent in `Λ_ℝ`, such that, with `W_{a,b} = {σ ∈ Σ : σ.Z a = r · σ.Z b for some r > 0}`,
   every connected component `𝒞` of `B \ ⋃_{(a,b) ∈ Γ} W_{a,b}` has the following property: if
   `E ∈ S` is semistable at some point of `𝒞`, it is semistable at every point of `𝒞`; if moreover
-  `v(E)` is primitive in `Λ`, it is stable at every point of `𝒞`.
+  `v(E)` is primitive in `Λ`, it is stable at every point of `𝒞`. Bridgeland's proof that the
+  semistable locus of `E` is open in `𝒞` uses a metric ball inside `𝒞`, which need not exist when
+  `B` has empty interior. Argue instead at a point `σ ∈ 𝒞` where `E` is semistable of
+  phase `φ`: the subobjects of `E` in `P((φ − 1/2, φ + 1/2])` that can destabilise it near `σ` have
+  classes in a finite set (first bullet), and for each such class `a` not proportional to `v(E)`
+  one has `Im(σ.Z a / σ.Z (v(E))) < 0`, since `σ` is on no wall; by continuity of `Z` this persists
+  on a neighbourhood of `σ`.
 - **The walls are thin**: the image of `W_{a,b}` under `Z` lies in the real hypersurface
   `{W : Im(W(a) · conj W(b)) = 0}` of `Λ →+ ℂ`, which has empty interior when `a` and `b` are
   linearly independent in `Λ_ℝ`.
@@ -725,6 +732,9 @@ essentially small (every object is isomorphic to a finite sum of shifts of `k`),
   `ℂ ≃ₜ Stab_ℤ(C)`;
 - under this homeomorphism `Z` is `λ ↦ exp(−iπλ) · i`, a universal covering of `ℂ^×` and a local
   homeomorphism that is not injective.
+
+`exists_homeomorph_stabilityCondition_fgModuleCat` in `Suggested.lean` states the homeomorphism of
+the second bullet with the formula of the third, taking essential smallness as a hypothesis.
 
 *Needs:* §§2.3, 3.1, 4.2, 5.2, 6.1; Mathlib `HasDerivedCategory`, `DerivedCategory.Bounded`,
 `FGModuleCat`, `EssentiallySmall`; Tau Ceti `TriangulatedK0`, `AbelianK0.boundedDerivedK0Equiv`,
@@ -934,7 +944,7 @@ the metric, the group actions, walls) and `DerivedAlgGeo/CategoryTheory/Triangul
 - Arend Bayer, [*A short proof of the deformation property of Bridgeland stability
   conditions*](https://arxiv.org/abs/1606.02169), Mathematische Annalen 375 (2019), 1597–1613:
   Definition 1.1, Theorem 1.2 and its proof, §2 (Definitions 2.1, 2.2 and 2.7, Proposition 2.3,
-  Lemmas 2.8–2.9, Corollary 2.10), Assumption 4.1, Lemmas 4.4 and 5.1, §§3–7.
+  Lemmas 2.8–2.9, Corollary 2.10), Assumption 4.1, Lemmas 4.2, 4.4 and 5.1, §§3–7.
 - Arend Bayer, Emanuele Macrì and Paolo Stellari, [*The space of stability conditions on abelian
   threefolds, and on some Calabi-Yau threefolds*](https://arxiv.org/abs/1410.1585), Inventiones
   Mathematicae 206 (2016), 869–933: Appendix A, Definitions A.2–A.3, Lemma A.4, Proposition A.5.

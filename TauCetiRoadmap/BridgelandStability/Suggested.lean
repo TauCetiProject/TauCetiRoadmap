@@ -1,4 +1,6 @@
 import Mathlib
+import TauCeti.CategoryTheory.GrothendieckGroup.Derived.Basic
+import TauCeti.CategoryTheory.GrothendieckGroup.FiniteDimensionalVectorSpace
 import TauCeti.CategoryTheory.GrothendieckGroup.Triangulated
 
 /-!
@@ -29,7 +31,10 @@ Headline theorems stated here:
   Bayer, Theorem 1.2): the central charge map `Stab_Λ(C) → Hom(Λ, ℂ)` is a local homeomorphism; and
   its effective form (Bayer–Macrì–Stellari, Proposition A.5; Bayer, Theorem 1.2): restricted to the
   component of a preimage, it is a covering of the component of central charges whose kernel is
-  `Q`-negative definite.
+  `Q`-negative definite;
+* the stability conditions on the bounded derived category of finite-dimensional vector spaces
+  (Layer 8): with `Λ = ℤ` they form a copy of `ℂ`, on which the central charge is a universal
+  covering of `ℂ^×`.
 
 Every headline theorem but the action of `ℂ` assumes `[IsTriangulated C]`, as the README's
 Convention 1 requires of every statement that uses truncation by phase; the structures themselves,
@@ -51,9 +56,8 @@ Headline theorems of the README that are not stated here, each for the reason gi
   pin them, as for `exists_complexAddAction`;
 * the tilt and the wall-and-chamber theorem (Layer 7): the tilt is EtaleDualityAndPerverseSheaves
   §2.3's, which is not in Tau Ceti, and the walls need the masses of §2.2;
-* the worked examples (Layer 8): §8.1 needs `D^b` of vector spaces as an essentially small
-  category with its `K₀`, which this file does not set up, and §8.2 needs stability functions on
-  a heart, which need the abelian structure on hearts, not at this repository's pin.
+* the finite-length hearts of §8.2 (Layer 8): they need stability functions on a heart, which need
+  the abelian structure on hearts, not at this repository's pin.
 -/
 
 namespace TauCetiRoadmap.BridgelandStability
@@ -237,6 +241,26 @@ theorem isCoveringMap_Z_restrict [IsTriangulated C]
     (∀ τ ∈ 𝒰, τ.SupportProperty Q) ∧
       ∃ h : Set.MapsTo (fun τ : StabilityCondition v => τ.Z) 𝒰 U,
         IsCoveringMap (h.restrict _ 𝒰 U) := by
+  sorry
+
+/-! ## Layer 8: worked examples -/
+
+/-- **Stability conditions on `D^b` of finite-dimensional vector spaces** (README, §8.1). Take
+`C = DerivedCategory.Bounded (FGModuleCat k)`, `Λ = ℤ` and `v` the composite of
+`(AbelianK0.boundedDerivedK0Equiv _).symm` with `AbelianK0.finrankEquiv`. Then `Stab_ℤ(C)` is
+homeomorphic to `ℂ`, and under the homeomorphism the central charge of `k` is
+`λ ↦ exp(−iπλ) · i`: a universal covering of `ℂ^×` and a local homeomorphism that is not
+injective. In the README the homeomorphism is `λ ↦ λ · σ₀`, for the action of `ℂ` and the
+stability condition `σ₀` of the standard heart with central charge `i · dim`. Essential smallness
+of `C`, which Tau Ceti's `K₀` needs, is a hypothesis here and the first target of §8.1; it holds,
+since every object is a finite sum of shifts of `k`. -/
+theorem exists_homeomorph_stabilityCondition_fgModuleCat (k : Type u) [Field k] [Small.{v} k]
+    [HasDerivedCategory.{w} (FGModuleCat.{v} k)]
+    [EssentiallySmall.{u} (DerivedCategory.Bounded (FGModuleCat.{v} k))] :
+    ∃ e : ℂ ≃ₜ StabilityCondition
+        (((AbelianK0.boundedDerivedK0Equiv (FGModuleCat.{v} k)).symm.trans
+          (AbelianK0.finrankEquiv k)).toAddMonoidHom),
+      ∀ l : ℂ, (e l).Z 1 = Complex.I * Complex.exp (-(Real.pi : ℂ) * l * Complex.I) := by
   sorry
 
 end TauCetiRoadmap.BridgelandStability
