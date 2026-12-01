@@ -11,7 +11,7 @@ second-order theory of the Cox and cluster models of spatial statistics on that 
 - Cox processes directed by random fields: reweighted stationary fields, χ² fields, two-phase
   fields and mixed Poisson processes;
 - log-Gaussian Cox processes: product densities of every order, the stationary form,
-  identifiability of the parameters and of the law, stationarity, the lower bound for isotropic
+  identifiability of the law, stationarity, the lower bound for isotropic
   pair correlations, the tilted field behind the Palm distributions, and ergodicity;
 - shot-noise Cox processes: the moments of every order of the shot-noise field, local
   integrability, product densities, the Laplace functional and the stationary case;
@@ -25,20 +25,19 @@ Penttinen, Stoyan and Stoyan, and Diggle, and the papers of Møller, Syversveen 
 on log-Gaussian Cox processes and of Møller and Waagepetersen on modern spatial point process
 modelling (see [References](#references)).
 
-Four other roadmaps are nearest.
+Three other roadmaps are nearest.
 - [SpatialPointProcessFoundations](../SpatialPointProcessFoundations/README.md) supplies the
   configuration space, counts, intensities, Laplace functionals and the determination of laws, Palm
   kernels, factorial moment measures and product densities, the Poisson random measure with its law,
   Laplace functional and Mecke equations, marking and thinning, and translation and stationarity on
-  Euclidean space. This roadmap builds Cox and Poisson cluster processes on those carriers.
+  Euclidean space, and lists Cox and Poisson cluster processes as outside its scope. This roadmap
+  builds them on those carriers, in the window form and in the joint-law form with the Poisson
+  kernel.
 - [SecondOrderRandomFields](../SecondOrderRandomFields/README.md) supplies Gaussian fields with
   given mean and covariance, strict and second-order stationarity, and the lower bound for
   isotropic correlations.
 - [ClassicalErgodicTheory](../ClassicalErgodicTheory/README.md) supplies the passage from mixing
   to ergodicity.
-- The PointProcesses roadmap states Cox processes in a joint-law form and Poisson cluster
-  processes on standard Borel spaces in its general theory of random measures; the boundary with
-  it is in Scope and ownership.
 
 Headlines that restate a source result cite a theorem, definition, section or equation number
 with its printed page; corollaries and adaptations carry a proof route.
@@ -347,6 +346,8 @@ These are fixed for every target. A statement that departs from them is a differ
   and the same pair correlation as N where f(x)f(y) > 0. This is the inhomogeneous Thomas and
   log-Gaussian construction of MW07 §4, pp. 650–652. Route: 1.2.
 
+*Needs:* 1.2; SecondOrderRandomFields §§1.1 and 1.3.
+
 **Checks.**
 
 - R = exp(Y − σ²/2) for a stationary Gaussian Y with covariance c: 𝔼R = 1 and
@@ -363,6 +364,8 @@ These are fixed for every target. A statement that departs from them is a differ
   with constant mean). Route: Isserlis' theorem gives 𝔼[U²V²] = 𝔼U² 𝔼V² + 2c² + 4mᵤmᵥc for a
   Gaussian pair (U, V) with means mᵤ, mᵥ and covariance c; uncorrelated jointly Gaussian
   components are independent.
+
+*Needs:* 1.2; Mathlib `IsGaussianProcess`.
 
 **Checks.**
 
@@ -381,6 +384,8 @@ These are fixed for every target. A statement that departs from them is a differ
   the second product density is C(x − y)(λ₁ − λ₂)² + 2p(λ₁ − λ₂)λ₂ + λ₂² (CSKM Example 5.4,
   (5.39)–(5.40), pp. 170–171, with the sign corrected). Route: 1.2.
 
+*Needs:* 1.2.
+
 **Checks.**
 
 - Decorrelation, C = p²: the second product density is (pλ₁ + (1 − p)λ₂)², so g = 1. At p = 0.3,
@@ -394,6 +399,8 @@ These are fixed for every target. A statement that departs from them is a differ
 - **Pair correlation of a mixed Poisson process.** If Λ = Xμ for a random variable X ≥ 0 with
   0 < 𝔼X and 𝔼X² < ∞, then g is the constant 𝔼X²/(𝔼X)² ≥ 1, with equality iff X is almost
   surely constant (MSW §3, p. 457, for X log-normal). Route: 1.2 and Jensen.
+
+*Needs:* 1.2.
 
 **Checks.**
 
@@ -416,6 +423,8 @@ These are fixed for every target. A statement that departs from them is a differ
   Route: the construction of
   1.1 applied to the law of the locally finite random measure exp(Y) μ.
 
+*Needs:* 1.1–1.2; Mathlib `IsGaussianProcess`.
+
 **Checks.**
 
 - n = 1: ρ = exp(m + σ²/2); at m = 0.3, σ² = 0.8, ρ = 2.0138.
@@ -432,11 +441,6 @@ These are fixed for every target. A statement that departs from them is a differ
   second-order stationary with mean m and stationary covariance C, the nth product density is
   ρⁿ ∏ over i < j of g(xᵢ − xⱼ), with ρ = exp(m + C(0)/2) and g = exp ∘ C (MSW (2)–(4), p. 456;
   CSKM Example 5.3, (5.38), p. 170).
-- **Identifiability of the parameters** (`logGaussianCox_parameters_injective`): in the
-  stationary case the map from the mean μ, variance σ² > 0 and correlation r with r(0) = 1 to
-  (ρ, g) = (exp(μ + σ²/2), exp(σ² r)) is injective (MSW, p. 457). The hypothesis σ² > 0 is needed
-  for the first parameter only: the second variance equals the first by the values at 0. The
-  proof is in `Suggested.lean`.
 - **The law is determined by (ρ, g)** (`map_eq_of_logGaussianCox`): two log-Gaussian Cox
   processes on the same space whose fields have the same exp(m(x) + c(x, x)/2) and exp(c(x, y))
   have the same law (MSW, p. 457). Route: (ρ, g) determine m and c, hence the finite-dimensional
@@ -449,9 +453,17 @@ These are fixed for every target. A statement that departs from them is a differ
   isotropic correlation on ℝᵈ, then g ≥ exp(−σ²/d) (MW §5.6.2, with the variance corrected).
   Route: SecondOrderRandomFields §3.2 gives φ ≥ −1/d.
 
+*Needs:* 1.1 and 3.1; SecondOrderRandomFields §§1.2–1.3 and 3.2; SpatialPointProcessFoundations
+§1.2.
+
 **Checks.**
 
 - The stationary form at n = 3 agrees with 3.1 to 14 digits (23.336064580943).
+- The parametrisation is identifiable (MSW, p. 457): the map from the mean μ, variance σ² > 0 and
+  correlation r with r(0) = 1 to (ρ, g) = (exp(μ + σ²/2), exp(σ² r)) is injective. Positivity is
+  assumed of the first variance only: the second variance equals the first by the values at 0.
+  This is algebra on reals, a check of the parametrisation rather than a target; it is proved in
+  `Suggested.lean` as `logGaussianCox_parameters_injective`.
 - MW §5.6.2 prints the bound exp(−1/d). Negative control at σ² = 2, d = 3: the sinc correlation
   sin t/t, an isotropic correlation on ℝ³ with minimum −0.2172, gives inf g = exp(2 · (−0.2172)) =
   0.6476, below exp(−1/3) = 0.7165 and above exp(−2/3) = 0.5134.
@@ -475,6 +487,8 @@ These are fixed for every target. A statement that departs from them is a differ
   divided by their volumes), so the law of the field is translation invariant, and so are the
   mean and covariance of Y.
 
+*Needs:* 1.5 and 3.2; SecondOrderRandomFields §1.3; SpatialPointProcessFoundations §7.1.
+
 **Checks.**
 
 - Y ≡ m deterministic: N is Poisson with intensity exp(m), stationary, and Y is second-order
@@ -497,6 +511,8 @@ These are fixed for every target. A statement that departs from them is a differ
   directed by the Palm distribution of Λ at x₀, which is the law of Λ under the tilting by
   Z(x₀)/ρ(x₀); then the previous bullet.
 
+*Needs:* 1.5 and 3.1; SpatialPointProcessFoundations §3.2.
+
 **Checks.**
 
 - Covariance c = 0: the tilted field has mean m, and the Palm distribution of the Poisson process
@@ -506,22 +522,29 @@ These are fixed for every target. A statement that departs from them is a differ
 
 ### 3.5 Ergodicity
 
-- **Mixing of Gaussian fields.** For d ≥ 1, a strictly stationary Gaussian field Y on ℝᵈ whose
-  covariance tends to 0 at infinity is mixing: P(Y ∈ A, Y(· + h) ∈ B) → P(Y ∈ A)P(Y ∈ B) as h
-  leaves compact sets, for all events A, B of the product σ-algebra on paths (Maruyama's theorem;
-  used for ergodicity in MSW, proof of Theorem 3, p. 460, citing Adler (1981), Theorem 6.5.4).
-  Route: for cylinder events on finitely many coordinates, the joint Gaussian law of the two
-  coordinate vectors has fixed marginal covariance Σ and cross-covariance tending to 0, and is
-  carried by range Σ × range Σ, on which the product law is nondegenerate; so the joint laws
-  converge in total variation to the product law. Every event of the product σ-algebra is
-  approximated in probability by cylinder events, which extends the limit to all events.
-- **Ergodicity.** For d ≥ 1, a stationary log-Gaussian Cox process on ℝᵈ whose correlation tends to
-  0 at infinity is mixing, and so ergodic (MSW Theorem 3(b), p. 459, and its proof, p. 460, in ℝ²
-  for ergodicity). Route: the field Y is mixing by the previous bullet. The Riemann-sum step of 3.2
-  carries this convergence to the joint laws of the masses of Λ on bounded windows and their
-  translates, which is mixing of Λ (DVJ2 Proposition 12.3.VI(a)(iii), p. 210). Then 1.5 transfers
-  mixing from the director to N, and mixing implies ergodicity for the noncompact group ℝᵈ
-  ([ClassicalErgodicTheory](../ClassicalErgodicTheory/README.md) §1.3).
+- **Mixing of Gaussian fields** (`mixing_of_isGaussianProcess`): a strictly stationary Gaussian
+  field Y on `E` d with measurable coordinates whose stationary covariance tends to 0 at infinity is
+  mixing: P(Y ∈ A, Y(· + h) ∈ B) → P(Y ∈ A)P(Y ∈ B) as h leaves compact sets, for all events A, B of
+  the product σ-algebra on paths; for d = 0 the filter `cocompact` is trivial and the statement
+  holds trivially (Maruyama's theorem; used for ergodicity in MSW, proof of Theorem 3, p. 460,
+  citing Adler (1981), Theorem 6.5.4). Route: for cylinder events on finitely many coordinates, the
+  joint Gaussian law of the two coordinate vectors has fixed marginal covariance Σ and
+  cross-covariance tending to 0, and is carried by range Σ × range Σ, on which the product law is
+  nondegenerate; so the joint laws converge in total variation to the product law. Every event of
+  the product σ-algebra is approximated in probability by cylinder events, which extends the limit
+  to all events.
+- **Ergodicity** (`mixing_and_ergodic_of_logGaussianCox`): for d ≥ 1, a log-Gaussian Cox process on
+  `E` d, with Λ = exp(Y) · Lebesgue for a jointly measurable second-order stationary Gaussian field
+  Y whose stationary covariance tends to 0 at infinity, is mixing, in the form of
+  `mixing_iff_of_isCoxOnWindows`, and ergodic under translations (`ErgodicVAdd`) (MSW Theorem 3(b),
+  p. 459, and its proof, p. 460, in ℝ² for ergodicity). Route: Y is strictly stationary
+  (SecondOrderRandomFields §1.3), so N is stationary (3.3), and Y is mixing by the previous bullet.
+  The Riemann-sum step of 3.2 carries this convergence to the joint laws of the masses of Λ on
+  bounded windows and their translates, which is mixing of Λ (DVJ2 Proposition 12.3.VI(a)(iii),
+  p. 210). Then 1.5 transfers mixing from the director to N, and mixing implies ergodicity for the
+  noncompact group ℝᵈ ([ClassicalErgodicTheory](../ClassicalErgodicTheory/README.md) §1.3).
+
+*Needs:* 1.5, 3.2 and 3.3; SecondOrderRandomFields §1.3; ClassicalErgodicTheory §1.3.
 
 **Checks.**
 
@@ -583,6 +606,8 @@ These are fixed for every target. A statement that departs from them is a differ
   Route: the Laplace functional of a Cox process (1.1), and that of the Poisson measure Φ
   (SpatialPointProcessFoundations §5.2) at `h(c, γ) = γ ∫ (1 − e^(−f)) k(c, ·) dμ`.
 
+*Needs:* 1.1–1.2 and 4.1; SpatialPointProcessFoundations §5.2.
+
 **Checks.**
 
 - Neyman–Scott clusters in one dimension (rate 4, mean cluster size 3, Gaussian scatter 0.15):
@@ -598,6 +623,8 @@ These are fixed for every target. A statement that departs from them is a differ
   ζ = Lebesgue ⊗ χ with σ-finite χ and k(c, x) = k₀(x − c) with ∫ k₀ = 1, the intensity is
   ∫ γ dχ and the second product density is (∫ γ dχ)² + (∫ γ² dχ) ∫ k₀(z) k₀(z + x − y) dz (MW
   Examples 5.5 and 5.7). Route: 4.2 and a change of variables.
+
+*Needs:* 4.2.
 
 **Checks.**
 
@@ -618,6 +645,8 @@ These are fixed for every target. A statement that departs from them is a differ
   Theorem 4.6, p. 118; MW §5.3, (5.6)–(5.8), and Example 5.4; CSKM (5.41), p. 171, and
   (5.47)–(5.48), p. 172). At κ = 0 both product densities are 0, in `ℝ≥0∞`. Route: 4.2 with χ the
   unit mass at α.
+
+*Needs:* 4.2.
 
 **Checks.**
 
@@ -696,6 +725,8 @@ These are fixed for every target. A statement that departs from them is a differ
   `(ακ)² (1 + exp(−‖x − y‖²/(4σ²))/(κ (4πσ²)^(d/2)))` (MW Example 5.3; CSKM (5.52), p. 173; IPSS
   §6.3.2, p. 377; MW07 (11), p. 651). Route: 5.1 and the convolution.
 
+*Needs:* 5.1.
+
 **Checks.**
 
 - d = 2, σ = 0.1, h = 0.07: quadrature of the convolution 7.0403, closed form 7.0403.
@@ -719,6 +750,8 @@ These are fixed for every target. A statement that departs from them is a differ
   circular segments.
 - **The Matérn cluster pair correlation.** By 5.1, g(h) = 1 + |B(0, R) ∩ B(h, R)|/(κ|B(0, R)|²); so
   g(0) = 1 + 1/(κ|B(0, R)|) and g(h) = 1 for ‖h‖ ≥ 2R (MW Example 5.3; IPSS §6.3.2, p. 376).
+
+*Needs:* 5.1; Mathlib `Real.arccos`.
 
 **Checks.**
 
@@ -750,9 +783,8 @@ The roadmap is complete when Tau Ceti proves all of the following.
 2. **Random-field directors.** Reweighted stationary fields and deterministic reweighting; χ²
    Cox processes; two-phase Cox processes; the pair correlation of mixed Poisson processes.
 3. **Log-Gaussian Cox processes.** Product densities and existence; the stationary form;
-   identifiability of the parameters and the law; the isotropic lower bound; stationary
-   directors; the stationarity criterion; tilting and the Palm distributions; ergodicity and
-   mixing.
+   identifiability of the law; the isotropic lower bound; stationary directors; the stationarity
+   criterion; tilting and the Palm distributions; ergodicity and mixing.
 4. **Shot-noise Cox processes.** Moments of every order of the shot-noise field, local
    integrability, product densities, the pair correlation bound, the Laplace functional and the
    stationary case.
@@ -780,19 +812,12 @@ The numbers are those of the layers above, and k.n names subsection n of Layer k
   composition products, product measures and Lebesgue measure on Euclidean space: Mathlib.
 
 **Scope boundaries.**
-- The PointProcesses roadmap states, in its layer on Cox processes, Cox processes in the
-  joint-law form (the joint law of director and process is the director law composed with the
-  Poisson kernel) with the Laplace functional, factorial moments, the count variance,
-  identifiability, the Mecke characterisation, simplicity, the transfer of stationarity,
-  ergodicity and mixing, the Palm–Cox theorem, mixed Poisson processes and a stationary
-  shot-noise example; and, in its layer on operations, Poisson cluster processes on a standard
-  Borel space with clusters given by a kernel into measures, with their Laplace functional,
-  intensity, local-finiteness criterion and Palm formula. This roadmap owns the window form of
-  the Cox property and the general Cox facts that its models consume (Layer 1), stated on the
-  carriers of SpatialPointProcessFoundations, and Poisson cluster processes with point-measure
-  clusters (5.2). The joint-law form of 1.1, with the Poisson kernel `exists_poissonPointKernel`,
-  transports each Cox statement to the other form, and the marking form of the Conventions does
-  the same for cluster processes.
+- Cox processes and Poisson cluster processes are outside SpatialPointProcessFoundations, which
+  supplies their carriers. This roadmap owns, on those carriers, the window form of the Cox
+  property, the joint-law form with the Poisson kernel `exists_poissonPointKernel` (1.1), the
+  general Cox facts that its models consume (Layer 1), and Poisson cluster processes with
+  point-measure clusters (5.2). Cox processes on general measurable or standard Borel spaces and
+  Poisson cluster processes with clusters given by a kernel into measures are not covered here.
 - Second-order intensity-reweighted stationarity, the K-, L-, F-, G- and J-functions, their
   estimators, minimum contrast estimation and space-time K-functions are outside this roadmap.
   This roadmap supplies the pair correlations they are fitted to.
@@ -842,7 +867,7 @@ Consumed in prose, as stated there:
 - §1.2, in prose: the existence of a Gaussian field with given mean and positive semidefinite
   covariance, and the determination of its finite-dimensional laws by them (3.2).
 - §1.3, in prose: a second-order stationary Gaussian field with measurable coordinates is
-  strictly stationary (3.3).
+  strictly stationary (3.3, 3.5).
 - §3.2, in prose: the simplex bound φ ≥ −1/d for isotropic correlations on ℝᵈ, d ≥ 1 (3.2).
 
 ### From [ClassicalErgodicTheory](../ClassicalErgodicTheory/README.md)
@@ -886,7 +911,7 @@ print-axioms to depend only on propext, Classical.choice and Quot.sound:
   counts on disjoint sets (MSSS IsCoxProcess.lintegral_eval_pi_eq_of_descFactorial), and the
   second factorial moment on rectangles and under a cover (MSSS
   lintegral_factorialPointSum_two_apply_prod_cox and bind_factorialPointSum_two_cox_of_cover);
-- 3.2: the identifiability of the log-Gaussian parameters (MSSS
+- 3.2: the injectivity of the log-Gaussian parametrisation, a Check of 3.2 (MSSS
   logGaussianCox_parameters_injective), proved again in `Suggested.lean`.
 
 Stated there with `sorry`: the factorial moments and variance of a Cox process, identifiability

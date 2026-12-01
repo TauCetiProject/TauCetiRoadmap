@@ -50,17 +50,15 @@ the locally finite measures that is better left to the implementation; the rewei
 deterministic function (2.1) and the pair correlation of a mixed Poisson process (2.4), one-line
 cases of `isProductDensity_of_isCoxOnWindows`; the existence of log-Gaussian Cox processes (3.1), a
 composition of `exists_isCoxOnWindows` with the measurability of the directing measure; the lower
-bound for isotropic log-Gaussian pair correlations (3.2), a composition with SecondOrderRandomFields
-§3.2, whose isotropic classes are not copied; the mixing of stationary Gaussian fields with decaying
-covariance (3.5), a statement about the mixing class of ClassicalErgodicTheory §1.3, not copied, for
-the shift action on paths; and the ergodicity of log-Gaussian Cox processes (3.5), a composition of
-`mixing_iff_of_isCoxOnWindows` with that mixing; the bound `g ≥ 1` for shot-noise Cox processes
-(4.2) and the Matérn cluster pair correlation (5.4), corollaries of the Lean-named product
-densities; the Neyman–Scott process as a Poisson cluster process and the general Neyman–Scott pair
-correlation (5.2), corollaries of the Lean-named cluster statements.
+bound for isotropic log-Gaussian pair correlations (3.2), the simplex bound of
+SecondOrderRandomFields §3.2 composed with the monotone `Real.exp`; the bound `g ≥ 1` for shot-noise
+Cox processes (4.2) and the Matérn cluster pair correlation (5.4), corollaries of the Lean-named
+product densities; the Neyman–Scott process as a Poisson cluster process and the general
+Neyman–Scott pair correlation (5.2), corollaries of the Lean-named cluster statements.
 
 Two declarations are proved here: the copied supporting lemma `map_sub_add_eq_map_map_sub`, and
-the target `logGaussianCox_parameters_injective`, whose proof is four lines.
+`logGaussianCox_parameters_injective`, a Check of 3.2 on the parametrisation rather than a target,
+whose proof is four lines.
 
 The implementation namespace of the README is `TauCeti`; the prototypes live in this roadmap's
 namespace.
@@ -550,9 +548,10 @@ theorem isProductDensity_logGaussianCox_stationary {d : ℕ} [IsProbabilityMeasu
         ∏ i, ∏ j ∈ Finset.Ioi i, Real.exp (stationaryCov Y P (x i - x j))) := by
   sorry
 
-/-- 3.2. **Identifiability of the parameters**: in the stationary case the
-map from the mean `μ`, variance `σ² > 0` and correlation `r` with `r 0 = 1` to
-`(ρ, g) = (e^{μ + σ²/2}, e^{σ² r})` is injective. -/
+/-- 3.2, a Check rather than a target: **the log-Gaussian parametrisation is injective**. The map
+from the mean `μ`, variance `σ² > 0` and correlation `r` with `r 0 = 1` to
+`(ρ, g) = (e^{μ + σ²/2}, e^{σ² r})` is injective. This is algebra on reals; the substance of
+identifiability is `map_eq_of_logGaussianCox`. -/
 theorem logGaussianCox_parameters_injective {d : ℕ} {μ μ' σsq σsq' : ℝ} {r r' : E d → ℝ}
     (hσ : 0 < σsq) (hr : r 0 = 1) (hr' : r' 0 = 1)
     (hρ : Real.exp (μ + σsq / 2) = Real.exp (μ' + σsq' / 2))
@@ -612,6 +611,35 @@ theorem isGaussianProcess_withDensity_exp {T : Type*} [IsProbabilityMeasure P] {
     IsProbabilityMeasure Q ∧ IsGaussianProcess Y Q ∧
       (∀ t, Q[Y t] = P[Y t] + cov[Y t, Y t₀; P]) ∧
       ∀ s t, cov[Y s, Y t; Q] = cov[Y s, Y t; P] := by
+  sorry
+
+/-- 3.5. **Mixing of Gaussian fields** (Maruyama): a strictly stationary Gaussian field on `E d`
+whose stationary covariance tends to `0` at infinity is mixing: for events `A`, `B` of the
+product σ-algebra on paths, `P(Y ∈ A, Y(· + h) ∈ B) → P(Y ∈ A) P(Y ∈ B)` as `h` leaves compact
+sets. For `d = 0` the filter `cocompact` is trivial and the statement holds trivially. -/
+theorem mixing_of_isGaussianProcess {d : ℕ} [IsProbabilityMeasure P] {Y : E d → Ω → ℝ}
+    (hYm : ∀ x, Measurable (Y x)) (hY : IsGaussianProcess Y P) (hYs : IsStrictlyStationary Y P)
+    (hC : Tendsto (stationaryCov Y P) (cocompact (E d)) (𝓝 0))
+    {A B : Set (E d → ℝ)} (hA : MeasurableSet A) (hB : MeasurableSet B) :
+    Tendsto (fun h : E d => P.real {ω | (fun t => Y t ω) ∈ A ∧ (fun t => Y (t + h) ω) ∈ B})
+      (cocompact (E d))
+      (𝓝 (P.real {ω | (fun t => Y t ω) ∈ A} * P.real {ω | (fun t => Y t ω) ∈ B})) := by
+  sorry
+
+/-- 3.5. **Ergodicity of log-Gaussian Cox processes**: for `d ≥ 1`, a log-Gaussian Cox process
+whose field is second-order stationary with stationary covariance tending to `0` at infinity is
+mixing, in the form of `mixing_iff_of_isCoxOnWindows`, and ergodic under translations. -/
+theorem mixing_and_ergodic_of_logGaussianCox {d : ℕ} (hd : 1 ≤ d) [IsProbabilityMeasure P]
+    {Λ : Ω → LocallyFiniteMeasure (E d)} {N : Ω → PointMeasure (E d)} (h : IsCoxOnWindows P Λ N)
+    {Y : E d → Ω → ℝ} (hYm : Measurable (uncurry Y)) (hY : IsGaussianProcess Y P)
+    (hYs : IsSecondOrderStationary Y P)
+    (hC : Tendsto (stationaryCov Y P) (cocompact (E d)) (𝓝 0))
+    (hΛ : ∀ᵐ ω ∂P, (Λ ω : Measure (E d)) =
+      volume.withDensity fun x => ENNReal.ofReal (Real.exp (Y x ω))) :
+    (∀ A B : Set (PointMeasure (E d)), MeasurableSet A → MeasurableSet B →
+      Tendsto (fun x : E d => (P.map N).real (A ∩ (x +ᵥ ·) ⁻¹' B)) (cocompact (E d))
+        (𝓝 ((P.map N).real A * (P.map N).real B))) ∧
+      ErgodicVAdd (E d) (PointMeasure (E d)) (P.map N) := by
   sorry
 
 end Layer3
@@ -848,7 +876,8 @@ theorem volume_ball_inter_ball_two (R : ℝ) (x y : E 2) :
 
 end Layer5Kernels
 
-/-! ## Upstream names used in the README -/
+-- Each library declaration that the README names in code font is pinned here by `#check`, so
+-- that a rename at a later pin fails in this file rather than leaving a stale name in the README.
 
 #check @ProbabilityTheory.IsGaussianProcess
 #check @ProbabilityTheory.poissonMeasure
@@ -861,5 +890,6 @@ end Layer5Kernels
 #check @MeasureTheory.withDensity_eq_iff_of_sigmaFinite
 #check @MeasureTheory.VAddInvariantMeasure
 #check @Filter.cocompact
+#check @ErgodicVAdd
 
 end TauCetiRoadmap.SpatialCoxAndClusterProcesses
