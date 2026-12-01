@@ -96,8 +96,10 @@ for the homoclinic group of an algebraic action].
 - For the cat map and `m ≥ 1`, `P^m = !![F_{2m+1}, F_{2m}; F_{2m}, F_{2m−1}]` with `F` the
   Fibonacci numbers, so `det(P^m − 1) = 2 − F_{2m+1} − F_{2m−1}` and `f_P^m` has
   `F_{2m+1} + F_{2m−1} − 2` fixed points (1.1): `1, 5, 16, 45, 121, 320, 841, 2205` for
-  `m = 1, …, 8`. `P` is the square of the golden map `!![0, 1; 1, 1]`, and the first seven counts
-  are the entries `a_2, a_4, …, a_14` of [BRW, Example 2, Table 1].
+  `m = 1, …, 8`. `P` is conjugate, by the swap of the two coordinates, to the square
+  `!![1, 1; 1, 2]` of the golden map `!![0, 1; 1, 1]`, so the two have the same fixed-point
+  counts, and the first seven counts are the entries `a_2, a_4, …, a_14` of
+  [BRW, Example 2, Table 1].
 - `!![1, 1; 0, 1]` (the shear) and `!![0, -1; 1, 0]` (the rotation) are not hyperbolic.
 
 ### Dependencies
@@ -254,7 +256,8 @@ which gives a second route once it reaches the pin.
   the reciprocal of the signed Lefschetz series `(1 − 3t + t²)/(1 − t)²` recorded for the same
   map in TaubesGromov §11.2.
 - The golden map `!![0, 1; 1, 1]` (`τ = 1`, `δ = −1`): `ζ(t) = (1 − t²)/(1 − t − t²)`, as in
-  [BRW, Example 2]; `!![-3, 1; -1, 0]` (`τ = −3`, `δ = 1`): `ζ(t) = (1 + t)²/(1 + 3t + t²)`.
+  [BRW, Example 2]; `!![-3, 1; -1, 0]` (`τ = −3`, `δ = 1`):
+  `ζ(t) = (1 + t)²/(1 − 3t + t²) = 1 + 5t + 15t² + ⋯`.
 - `!![3, 1; 1, 0]` (`τ = 3`, `δ = −1`): `N_1, N_2, N_3 = 3, 9, 36`, and
   `ζ(t) = (1 − t²)/(1 − 3t − t²) = 1 + 3t + 9t² + 30t³ + ⋯`; `!![-2, 1; 1, 0]` (`τ = −2`,
   `δ = −1`): `ζ(t) = (1 + t)(1 − t)/(1 − 2t − t²) = 1 + 2t + 4t² + 10t³ + ⋯`.
@@ -303,7 +306,7 @@ points, each with exactly `m` elements (Mathlib `Function.periodicOrbit_length`)
 
 - The cat map: the numbers of points of least period `1, …, 8` are
   `1, 4, 15, 40, 120, 300, 840, 2160`, and the numbers of orbits `1, 2, 5, 10, 24, 50, 120, 270`.
-- The singular `A = !![2, 0; 0, 3]`, `m = 2`: `|det(A − 1)| = 2` and `|det(A² − 1)| = 24`, so
+- `A = !![2, 0; 0, 3]` (`det A = 6`), `m = 2`: `|det(A − 1)| = 2` and `|det(A² − 1)| = 24`, so
   `22` points have least period `2`, forming `11` orbits.
 - At `m = 0` the left set is the set of non-periodic points, which is not counted by the formula;
   the hypothesis `m ≥ 1` is needed.
@@ -335,8 +338,8 @@ of HyperbolicDynamicsAndThermodynamicFormalism §9.1, which is stated there only
 For a hyperbolic `A` with `det A = ±1`, there is an injective additive map `φ : ℤ^d → 𝕋^d` whose
 range is `homoclinicSet A` (`exists_injective_addMonoidHom_range_eq_homoclinicSet`).
 
-Proved here; for `d = 2` it is the description in [LSV, Example 4.1] of the homoclinic group as
-the intersection of the stable and unstable lines of `0`. Take `φ(v) = π(P_s v)`.
+Proved here; for the golden automorphism of `𝕋²` it is the description in [LSV, Example 4.1] of
+the homoclinic group as the intersection of the stable and unstable lines of `0`. Take `φ(v) = π(P_s v)`.
 
 - Range in the homoclinic set: `f_A^k (π P_s v) = π(A^k P_s v) → 0`; and
   `π(P_s v) = π(−P_u v)` because `v ∈ ℤ^d`, so `f_{A⁻¹}^k (π P_s v) = π(−A^{−k} P_u v) → 0`.
@@ -439,7 +442,8 @@ conjugacies. Already owned elsewhere, and therefore not targets:
   (Tau Ceti main after the pinned commit: `TauCeti/Topology/Instances/AddCircle/Torus.lean`,
   `TauCeti/Dynamics/TorusAutomorphism.lean`, `TauCeti/Dynamics/TorusAutomorphism/Torsion/`); the
   numerical data of the cat map, `det P = 1`, `det(1 − tP) = 1 − 3t + t²` and `det(1 − P^m) < 0`
-  (pinned Tau Ceti `TauCeti.Dynamics.CatMap`); and the signed Lefschetz zeta function of
+  (pinned Tau Ceti: `TauCeti.det_catMap`, `TauCeti.charpolyRev_catMap`,
+  `TauCeti.det_one_sub_catMap_pow_neg`); and the signed Lefschetz zeta function of
   symplectic surface maps (TaubesGromov §11.2). The signed zeta functions differ from the zeta
   function of 2.2 by the signs of the fixed-point indices.
 
