@@ -120,7 +120,7 @@ These choices are part of the specification.
    original setting, `Λ = K₀(C)` and `v = id`, is the case where `K₀(C)` is free of finite rank,
    and the numerical setting is `Λ` the numerical Grothendieck group; both are instances, not
    separate definitions. `Λ_ℝ` is `ℝ ⊗[ℤ] Λ`, and `Z_ℝ : Λ_ℝ →ₗ[ℝ] ℂ` is
-   `Z.toIntLinearMap.liftBaseChange ℝ`.
+   `Z.toIntLinearMap.liftBaseChange ℝ` (`PreStabilityCondition.realCharge` in `Suggested.lean`).
 9. **Upper half-plane.** A stability function takes nonzero objects to
    `ℍ = {r · exp(iπφ) : r > 0, 0 < φ ≤ 1}`, the open upper half-plane together with the open
    negative real axis. The phase of a nonzero object is `arg Z(E) / π ∈ (0, 1]`, using Mathlib's
