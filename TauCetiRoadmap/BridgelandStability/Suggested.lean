@@ -11,27 +11,25 @@ part of the acceptance test of the finished roadmap. It is not an exhaustive che
 names are suggestions: the README fixes the mathematics, and an implementation may choose other
 names and packaging when it states the same things.
 
-Conventions (README, "Conventions"): `C` is a pretriangulated category in Mathlib's sense;
-phases are real numbers; `P (φ + 1)` is `P φ` shifted by `1`; a Harder–Narasimhan filtration has
-nonzero factors with strictly decreasing phases; the class map `v` goes from Tau Ceti's
-triangulated `K₀` to an abelian group `Λ` (finitely generated free in the README; each statement
-here assumes only what it uses); a central charge is an additive
-map `Λ →+ ℂ`, and a nonzero semistable object of phase `φ` has central charge on the open ray
-`ℝ_{>0} · exp (iπφ)`; the support property is the quadratic-form version (Bayer–Macrì–Stellari,
-Definition A.3; Bayer, Definition 1.1).
+Conventions (README, "Conventions"): `C` is a pretriangulated category in Mathlib's sense; phases
+are real numbers; `P (φ + 1)` is `P φ` shifted by `1`; a Harder–Narasimhan filtration has nonzero
+factors with strictly decreasing phases; the class map `v` goes from Tau Ceti's triangulated `K₀` to
+an abelian group `Λ` (finitely generated free in the README; each statement here assumes only what
+it uses); a central charge is an additive map `Λ →+ ℂ`, and a nonzero semistable object of phase `φ`
+has central charge on the open ray `ℝ_{>0} · exp (iπφ)`; the support property is the quadratic-form
+version (Bayer–Macrì–Stellari, Definition A.3; Bayer, Definition 1.1).
 
 Headline theorems stated here:
 
 * every slicing has, at each `a`, a t-structure with aisle `P((a, ∞))`, coaisle `P((-∞, a + 1])`
   and heart `P((a, a + 1])` (Layer 1; Bridgeland, the paragraph after Lemma 3.4, with the
   proof of Proposition 5.3 for boundedness);
-* Bridgeland's deformation theorem in its support-property form (Layer 5; Bridgeland,
-  Theorem 1.2, and Bayer, Theorem 1.2, in the support-property form; for the effective form,
-  Bayer–Macrì–Stellari, Proposition A.5): the central charge map
-  `Stab_Λ(C) → Hom(Λ, ℂ)` is a local homeomorphism, and, more effectively, restricted to the
-  component of a preimage it is a covering of the component of central charges whose kernel is
-  `Q`-negative definite;
-* the action of `ℂ` on `Stab_Λ(C)`, characterized by its formulas (Layer 6).
+* the action of `ℂ` on `Stab_Λ(C)`, characterized by its formulas (Layer 5);
+* Bridgeland's deformation theorem (Layer 6; Bridgeland, Theorem 1.2; in the support-property
+  form, Bayer, Theorem 1.2): the central charge map `Stab_Λ(C) → Hom(Λ, ℂ)` is a local
+  homeomorphism; and its effective form (Bayer–Macrì–Stellari, Proposition A.5; Bayer,
+  Theorem 1.2): restricted to the component of a preimage, it is a covering of the component of
+  central charges whose kernel is `Q`-negative definite.
 
 Every headline theorem but the action of `ℂ` assumes `[IsTriangulated C]`, as the README's
 Convention 1 requires from §0.3 on; the structures themselves, and the action of `ℂ`, need only a
@@ -47,8 +45,8 @@ Headline theorems of the README that are not stated here, each for the reason gi
   norm on `ℝ ⊗[ℤ] Λ`, and is a README target that is not among the headline theorems;
 * the comparison with Bridgeland's mass metric (Layer 4): it needs the phases `φ±` of §0.2 and
   the masses of §2.2, which this file does not prototype;
-* the complex-manifold structure (Layer 5) and the action of the universal cover of `GL⁺(2, ℝ)`
-  and of autoequivalences (Layer 6): these are data (a charted space, a group and its actions),
+* the action of the universal cover of `GL⁺(2, ℝ)` and of autoequivalences (Layer 5) and the
+  complex-manifold structure (Layer 6): these are data (a charted space, a group and its actions),
   which this file states only through `exists_` theorems where their characterizing properties
   pin them, as for `exists_complexAddAction`;
 * the tilt and the wall-and-chamber theorem (Layer 7): the tilt is EtaleDualityAndPerverseSheaves
@@ -118,8 +116,8 @@ def interval (s : Slicing C) (I : Set ℝ) : ObjectProperty C :=
 
 /-- Bridgeland's generalised distance between slicings, in the form of his Lemma 6.1, made
 symmetric: the infimum of `ε ≥ 0` such that each slice of either slicing lies in the interval
-subcategory `[φ - ε, φ + ε]` of the other. The README proves that it equals
-`sup_{E ≠ 0} max (|φ⁺_s E - φ⁺_t E|, |φ⁻_s E - φ⁻_t E|)` (Bridgeland, §6). -/
+subcategory `[φ - ε, φ + ε]` of the other. The README proves that it equals Bridgeland's
+`sup_{E ≠ 0} max (|φ⁺_s E - φ⁺_t E|, |φ⁻_s E - φ⁻_t E|)` (Bridgeland, §6, Lemma 6.1). -/
 noncomputable def edist (s t : Slicing C) : ℝ≥0∞ :=
   ⨅ (ε : ℝ≥0) (_ : (∀ (φ : ℝ) (X : C), t.P φ X → s.interval (Set.Icc (φ - ε) (φ + ε)) X) ∧
       ∀ (φ : ℝ) (X : C), s.P φ X → t.interval (Set.Icc (φ - ε) (φ + ε)) X), (ε : ℝ≥0∞)
@@ -164,9 +162,9 @@ variable {v}
 noncomputable def realCharge (σ : PreStabilityCondition v) : ℝ ⊗[ℤ] Λ →ₗ[ℝ] ℂ :=
   σ.Z.toIntLinearMap.liftBaseChange ℝ
 
-/-- The support property with respect to a quadratic form `Q` on `Λ ⊗ ℝ`
-(Bayer–Macrì–Stellari, Definition A.3; Bayer, Definition 1.1): `Q` is negative definite on the
-kernel of the central charge, and `Q (v E) ≥ 0` for every semistable `E`. -/
+/-- The support property with respect to a quadratic form `Q` on `Λ ⊗ ℝ` (Bayer–Macrì–Stellari,
+Definition A.3; Bayer, Definition 1.1): `Q` is negative definite on the kernel of the central
+charge, and `Q (v E) ≥ 0` for every semistable `E`. -/
 def SupportProperty (σ : PreStabilityCondition v) (Q : QuadraticForm ℝ (ℝ ⊗[ℤ] Λ)) : Prop :=
   (∀ x : ℝ ⊗[ℤ] Λ, σ.realCharge x = 0 → x ≠ 0 → Q x < 0) ∧
     ∀ (φ : ℝ) (E : C), σ.slicing.P φ E → 0 ≤ Q ((1 : ℝ) ⊗ₜ v (TriangulatedK0.of E))
@@ -197,16 +195,27 @@ noncomputable instance : TopologicalSpace (StabilityCondition v) :=
       {U | ∃ (s : Slicing C) (ε : ℝ≥0∞), 0 < ε ∧
         U = {τ : StabilityCondition v | s.edist τ.slicing < ε}}
 
-/-! ## Layer 5: the deformation theorem
+/-! ## Layer 5: group actions -/
+
+/-- The action of `ℂ` on `Stab_Λ(C)` (README, §5.2): an additive action in which `λ` sends
+`(Z, P)` to `(exp (-iπλ) Z, P')` with `P' φ = P (φ + Re λ)`. These formulas determine it. It
+holds for every `Λ` and every pretriangulated `C`, so this theorem, unlike the other headlines,
+assumes neither `[IsTriangulated C]` nor that `Λ` is finitely generated. -/
+theorem exists_complexAddAction :
+    ∃ _ : AddAction ℂ (StabilityCondition v), ∀ (l : ℂ) (σ : StabilityCondition v),
+      (l +ᵥ σ).Z = Complex.exp (-(Real.pi : ℂ) * l * Complex.I) • σ.Z ∧
+        ∀ φ : ℝ, (l +ᵥ σ).slicing.P φ = σ.slicing.P (φ + l.re) := by
+  sorry
+
+/-! ## Layer 6: the deformation theorem
 
 The two deformation theorems assume only that `Λ` is finitely generated: torsion in `Λ` is
-invisible to `Λ →+ ℂ` and to `ℝ ⊗[ℤ] Λ`, so they need no freeness (README, §5.1). -/
+invisible to `Λ →+ ℂ` and to `ℝ ⊗[ℤ] Λ`, so they need no freeness (README, §6.1). -/
 
 variable [Module.Finite ℤ Λ]
 
 /-- **Bridgeland's deformation theorem** (Bridgeland, Theorem 1.2; in the support-property form,
-Bayer, Theorem 1.2): the central charge map `Stab_Λ(C) → Hom(Λ, ℂ)` is a
-local homeomorphism. -/
+Bayer, Theorem 1.2): the central charge map `Stab_Λ(C) → Hom(Λ, ℂ)` is a local homeomorphism. -/
 theorem isLocalHomeomorph_Z [IsTriangulated C] :
     IsLocalHomeomorph (fun σ : StabilityCondition v => σ.Z) := by
   sorry
@@ -228,19 +237,6 @@ theorem isCoveringMap_Z_restrict [IsTriangulated C]
     (∀ τ ∈ 𝒰, τ.SupportProperty Q) ∧
       ∃ h : Set.MapsTo (fun τ : StabilityCondition v => τ.Z) 𝒰 U,
         IsCoveringMap (h.restrict _ 𝒰 U) := by
-  sorry
-
-/-! ## Layer 6: group actions -/
-
-omit [Module.Finite ℤ Λ] in
-/-- The action of `ℂ` on `Stab_Λ(C)` (README, §6.2): an additive action in which `λ` sends
-`(Z, P)` to `(exp (-iπλ) Z, P')` with `P' φ = P (φ + Re λ)`. These formulas determine it. It
-holds for every `Λ` and every pretriangulated `C`, so this theorem, unlike the other headlines,
-assumes neither `[IsTriangulated C]` nor that `Λ` is finitely generated. -/
-theorem exists_complexAddAction :
-    ∃ _ : AddAction ℂ (StabilityCondition v), ∀ (l : ℂ) (σ : StabilityCondition v),
-      (l +ᵥ σ).Z = Complex.exp (-(Real.pi : ℂ) * l * Complex.I) • σ.Z ∧
-        ∀ φ : ℝ, (l +ᵥ σ).slicing.P φ = σ.slicing.P (φ + l.re) := by
   sorry
 
 end TauCetiRoadmap.BridgelandStability
