@@ -483,8 +483,8 @@ These are fixed for every target. A statement that departs from them is a differ
   `ε`, or `⊤`; the normalized criterion replaces `ε` by `ε e₀` with
   `e₀ = sup_{f ∈ F} ‖S f‖` [NW, (4.3)–(4.5), p. 90; (4.49)–(4.50), p. 148]. `Λ^all` is
   `Set.univ` and `Λ^std` is the set of point evaluations (5.1). The compressive width of
-  CompressedSensingRecovery 6.1 (#3315) is the minimal error with `Λ^all` for the identity map
-  of a finite-dimensional space, with its set K as `F`.
+  CompressedSensingRecovery 6.1 is the minimal error with `Λ^all` for the identity map of a
+  finite-dimensional space, with its set K as `F`.
 - **Minimal error equals the approximation number** (`minimalError_closedBall_eq_singularValue`):
   for a bounded `S` from a Hilbert space to any normed space and `F` the unit ball,
   `e(n) = aₙ(S)` with `Λ^all` [NW, Corollary 4.12, p. 119, for compact `S` between Hilbert
