@@ -31,8 +31,8 @@ supplies controllability, observability, Hurwitz matrices and the real Lyapunov 
 [ReLUNetworkExpressivity](../ReLUNetworkExpressivity/README.md), which supplies ReLU networks and
 Yarotsky's approximation of products;
 [ClassicalApproximationSpaces](../ClassicalApproximationSpaces/README.md), which supplies Besov
-spaces on the cube; and the family roadmaps LowRankRandomizedAndTensorApproximation (Eckart–Young)
-and GalerkinMethodsAndLagrangeFiniteElements (Céa's lemma).
+spaces on the cube; and LowRankRandomizedAndTensorApproximation (Eckart–Young) and
+GalerkinMethodsAndLagrangeFiniteElements (Céa's lemma).
 
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry
 a Lean name, each with every conclusion the README attaches to it, and the definitions those
@@ -111,71 +111,74 @@ GalerkinMethodsAndLagrangeFiniteElements §§1.1, 1.3; §8.2 uses §8.1 and ReLU
 
 ### 1.1 Kolmogorov widths
 
-`kolmogorovWidth K n` is d_n(K), the least worst-case distance from K to a subspace of rank at
+`kolmogorovWidth K n` is dₙ(K), the least worst-case distance from K to a subspace of rank at
 most n [CD, (1.41), p. 11, and (8.11), p. 134].
 
 - **Elementary properties** (`kolmogorovWidth_spec`). For compact K the widths are nonnegative
-  and nonincreasing, d_0(K) is the largest norm on K, and d_n(K) tends to 0. Route: the only
+  and nonincreasing, d₀(K) is the largest norm on K, and dₙ(K) tends to 0. Route: the only
   subspace of rank 0 is zero; for the limit, cover K by finitely many balls of radius ε and take
   the span of their centres.
 
 **Checks.**
-- The ellipsoid K = {Σ x_i e_i : Σ (x_i/a_i)² ≤ 1} in ℓ², with a_0 ≥ a_1 ≥ ⋯ > 0 and a_i → 0, is
-  compact and has d_n(K) = a_n: the span of e_0, …, e_{n−1} gives a_n, and every subspace of
-  dimension n misses a unit vector of span(e_0, …, e_n), whose multiple by a_n lies in K.
-- Negative control for the point set: the points a_i e_i alone have smaller widths; for
-  {e_0, e_1} the line through e_0 + e_1 gives d_1 = 1/√2 < 1 = a_1.
+- The ellipsoid K = {Σ xᵢ eᵢ : Σ (xᵢ/aᵢ)² ≤ 1} in ℓ², with a₀ ≥ a₁ ≥ ⋯ > 0 and aᵢ → 0, is
+  compact and has dₙ(K) = aₙ: the span of e₀, …, eₙ₋₁ gives aₙ, and every subspace of
+  dimension n misses a unit vector of span(e₀, …, eₙ), whose multiple by aₙ lies in K.
+- Negative control for the point set: the points aᵢ eᵢ alone have smaller widths; for
+  {e₀, e₁} the line through e₀ + e₁ gives d₁ = 1/√2 < 1 = a₁.
 - Negative control for the rank: with `Module.finrank` in place of `Module.rank`, the whole of ℓ²
-  would count as rank 0, and d_0 of the ellipsoid above would be 0 instead of a_0.
+  would count as rank 0, and d₀ of the ellipsoid above would be 0 instead of a₀.
 
 ### 1.2 The weak greedy algorithm
 
-`greedySpace g n` is the span of g_0, …, g_{n−1}, `greedyError K g n` is σ_n, the largest distance
-from K to it, and `IsWeakGreedy K γ g` says that each g_n lies in K and is at distance at least
-γ σ_n from the greedy space [CD, (8.7)–(8.10), p. 134].
+`greedySpace g n` is the span of g₀, …, gₙ₋₁, `greedyError K g n` is σₙ, the largest distance
+from K to it, and `IsWeakGreedy K γ g` says that each gₙ lies in K and is at distance at least
+γ σₙ from the greedy space [CD, (8.7)–(8.10), p. 134].
 
 - **Existence** (`exists_isWeakGreedy`). Weak greedy sequences exist for nonempty compact K and
   every γ ≤ 1. Route: the distance to a closed subspace is continuous, so for γ = 1 a maximiser
   exists on compact K; for γ ≤ 0 any sequence in K works.
 - **Monotonicity** (`greedyError_spec`). For compact K and any sequence g, the greedy errors are
-  nonincreasing, σ_0 = d_0(K), and d_n(K) ≤ σ_n. Route: the greedy spaces increase and have rank
+  nonincreasing, σ₀ = d₀(K), and dₙ(K) ≤ σₙ. Route: the greedy spaces increase and have rank
   at most n.
 
 **Checks.**
-- On 40 random points of ℝ⁶ with decaying coordinates and γ = 1, the greedy errors are
-  2.8718, 1.6109, 0.6789, 0.4449, 0.1612, 0.0657, 0, nonincreasing and zero at step 6.
-- The bound γ ≤ 1 is needed: for K = {e_0} and γ = 2, the condition at n = 0 asks for
-  2 ≤ ‖g_0‖ = 1.
+- K = {(2, 0, 0), (1, 1, 0), (1, 1, 1)} in ℝ³ with γ = 1: the greedy sequence is (2, 0, 0),
+  (1, 1, 1), (1, 1, 0), and the greedy errors are σ₀ = 2, σ₁ = √2 (the distance of (1, 1, 1) to
+  the first axis), σ₂ = 1/√2 (the distance of (1, 1, 0) to the span of the first two) and σ₃ = 0,
+  nonincreasing and zero at step 3.
+- The bound γ ≤ 1 is needed: for K = {e₀} and γ = 2, the condition at n = 0 asks for
+  2 ≤ ‖g₀‖ = 1.
 
 ### 1.3 Greedy rates
 
 - **The product inequality** (`prod_greedyError_sq_le`). In a real Hilbert space, for a weak
   greedy sequence with constant γ > 0, every N ≥ 0 and 1 ≤ m < k,
-  ∏_{i=1}^{k} σ_{N+i}² ≤ γ^{−2k} (k/m)^m (k/(k−m))^{k−m} σ_{N+1}^{2m} d_m^{2k−2m}
+  ∏ᵢ₌₁ᵏ σ_(N+i)² ≤ γ⁻²ᵏ (k/m)^m (k/(k−m))ᵏ⁻ᵐ σ_(N+1)²ᵐ dₘ²ᵏ⁻²ᵐ
   [CD, Theorem 8.3, (8.21), p. 138].
-- **Widths control greedy errors** (`greedyError_le_widths`). σ_n ≤ √2 γ^{−1} d_0^{m/n}
-  d_m^{(n−m)/n} for 1 ≤ m < n, and σ_{2n} ≤ γ^{−1} √(2 d_0 d_n) for n ≥ 1 [CD, Corollary 8.4 (i),
+- **Widths control greedy errors** (`greedyError_le_widths`). σₙ ≤ √2 γ⁻¹ d₀^(m/n)
+  dₘ^((n−m)/n) for 1 ≤ m < n, and σ₂ₙ ≤ γ⁻¹ √(2 d₀ dₙ) for n ≥ 1 [CD, Corollary 8.4 (i),
   (8.26), p. 139].
-- **Polynomial rates** (`greedyError_le_of_widths_le_rpow`). If s > 0 and d_n ≤ C_0 max(1, n)^{−s}
-  for all n ≥ 0, then σ_n ≤ γ^{−2} 2^{4s+1} C_0 max(1, n)^{−s} for all n ≥ 0 [CD, Corollary 8.4
+- **Polynomial rates** (`greedyError_le_of_widths_le_rpow`). If s > 0 and dₙ ≤ C₀ max(1, n)⁻ˢ
+  for all n ≥ 0, then σₙ ≤ γ⁻² 2⁴ˢ⁺¹ C₀ max(1, n)⁻ˢ for all n ≥ 0 [CD, Corollary 8.4
   (ii), (8.27), p. 139].
-- **Exponential rates** (`greedyError_le_of_widths_le_exp`). If s > 0 and d_n ≤ C_0 exp(−c_0 n^s)
-  for all n ≥ 0, then σ_n ≤ C_0 max(√2 γ^{−1}, e^{c_1}) exp(−c_1 n^s) with c_1 = (c_0/2) 3^{−s}
+- **Exponential rates** (`greedyError_le_of_widths_le_exp`). If s > 0 and dₙ ≤ C₀ exp(−c₀ n^s)
+  for all n ≥ 0, then σₙ ≤ C₀ max(√2 γ⁻¹, e^(c₁)) exp(−c₁ n^s) with c₁ = (c₀/2) 3⁻ˢ
   [CD, Corollary 8.4 (iii), (8.28), p. 139].
 
 The constant γ > 1 is allowed in this subsection: a weak greedy sequence with γ > 1 forces every
-σ_n to vanish, and each inequality holds trivially. No positivity of C_0 or c_0 is assumed: for
-C_0 < 0 the hypothesis fails, and for c_0 ≤ 0 the conclusion follows from σ_n ≤ d_0 ≤ C_0.
+σₙ to vanish, and each inequality holds trivially. No positivity of C₀ or c₀ is assumed: for
+C₀ < 0 the hypothesis fails, and for c₀ ≤ 0 the conclusion follows from σₙ ≤ d₀ ≤ C₀.
 
 **Checks.**
-- On the ellipsoid of 1.1 in ℝ¹² with a_i = 2^{−i}, d_n = 2^{−n}; with γ = 1 the greedy errors
-  are σ_n = 2^{−n}, and (8.21) holds for N ≤ 3, 2 ≤ k ≤ 7 and all 1 ≤ m < k with largest ratio
-  of the two sides 0.0625, and (8.26) for 2 ≤ n ≤ 10 with largest ratio 0.25. With γ = 0.5 and
-  random admissible choices (100 runs) the largest ratios are 0.0113 and 0.212.
-- The case m = 1, n = 2 of (8.26) from (8.21) with N = 0, k = 2: σ_2⁴ ≤ σ_1² σ_2² ≤
-  4 γ^{−4} σ_1² d_1² and σ_1 ≤ d_0 give σ_2 ≤ √2 γ^{−1} (d_0 d_1)^{1/2}, the constant of (8.26).
-- The hypothesis at n = 0 in the polynomial case is needed: for K = {M e_0}, d_n = 0 for n ≥ 1
-  while σ_0 = d_0 = M is arbitrarily large.
+- On the ellipsoid of 1.1 in ℝ¹² with aᵢ = 2⁻ⁱ, dₙ = 2⁻ⁿ; with γ = 1 the greedy errors
+  are σₙ = 2⁻ⁿ, and (8.21) holds for N ≤ 3, 2 ≤ k ≤ 7 and all 1 ≤ m < k with largest ratio
+  of the two sides 0.0625, and (8.26) for 2 ≤ n ≤ 10 with largest ratio 0.25. With γ = 1/2 and
+  the admissible choice gₙ = aₙeₙ/2, the greedy errors are the same and the largest ratios are
+  0.00390625 and 0.125.
+- The case m = 1, n = 2 of (8.26) from (8.21) with N = 0, k = 2: σ₂⁴ ≤ σ₁² σ₂² ≤
+  4 γ⁻⁴ σ₁² d₁² and σ₁ ≤ d₀ give σ₂ ≤ √2 γ⁻¹ (d₀ d₁)^(1/2), the constant of (8.26).
+- The hypothesis at n = 0 in the polynomial case is needed: for K = {M e₀}, dₙ = 0 for n ≥ 1
+  while σ₀ = d₀ = M is arbitrarily large.
 
 ## Layer 2: holomorphy and sparse Taylor approximation
 
@@ -183,56 +186,57 @@ C_0 < 0 the hypothesis fails, and for c_0 ≤ 0 the conclusion follows from σ_n
 
 - **Lax–Milgram for a coercive real part** (`isUnit_of_re_coercive`). If T is a bounded operator
   on a complex Hilbert space with r ‖v‖² ≤ re ⟨v, T v⟩ for some r > 0, then T is invertible and
-  ‖T^{−1} f‖ ≤ ‖f‖ / r [CD, (2.17)–(2.21), pp. 22–23]. Route: T is bounded below by r, and so is
+  ‖T⁻¹ f‖ ≤ ‖f‖ / r [CD, (2.17)–(2.21), pp. 22–23]. Route: T is bounded below by r, and so is
   its adjoint, so the range is closed and dense.
 - **Holomorphy of the solution map** (`differentiableOn_inverse_apply`). The operators with
-  coercive real part form an open set on which T ↦ T^{−1} f is complex differentiable [CD, (2.21),
+  coercive real part form an open set on which T ↦ T⁻¹ f is complex differentiable [CD, (2.21),
   p. 23]. Route: a perturbation of norm below r/2 keeps coercivity with constant r/2; inversion is
   differentiable at the units of a Banach algebra (Mathlib's `differentiableAt_inverse`).
 
 **Checks.**
-- On ℂ with T = 1 + i, re⟨v, T v⟩ = |v|², r = 1, and |T^{−1} f| = |f|/√2 ≤ |f|.
+- On ℂ with T = 1 + i, re⟨v, T v⟩ = |v|², r = 1, and |T⁻¹ f| = |f|/√2 ≤ |f|.
 - Negative control: T = i on ℂ has re⟨v, T v⟩ = 0 and is invertible, but no r > 0 works, so the
   bound ‖f‖/r is not available; T = 0 shows that coercivity cannot be dropped for invertibility.
 
 ### 2.2 Affine parametric families
 
-`affineFamily A₀ Ψ z` is A₀ + Σ_j z_j Ψ_j and `paramSolution A₀ Ψ f z` is its inverse applied to
+`affineFamily A₀ Ψ z` is A₀ + Σⱼ zⱼ Ψⱼ and `paramSolution A₀ Ψ f z` is its inverse applied to
 f, the abstract form of the affine diffusion problem [CD, (1.5)–(1.9), p. 3, and (2.84)–(2.88),
 p. 33].
 
-- **Holomorphy on a polydisc** (`paramSolution_polydisc`). If Σ_j ‖Ψ_j‖ < ∞ and the real part of
+- **Holomorphy on a polydisc** (`paramSolution_polydisc`). If Σⱼ ‖Ψⱼ‖ < ∞ and the real part of
   T(z) is coercive with constant r > 0 for every z in the closed unit polydisc, then on the
-  polydisc T(z) is invertible, ‖u(z)‖ ≤ ‖f‖/r, and u is holomorphic in each variable z_j on a disc
+  polydisc T(z) is invertible, ‖u(z)‖ ≤ ‖f‖/r, and u is holomorphic in each variable zⱼ on a disc
   of radius ρ > 1 [CD, (2.89)–(2.96), p. 34, and Theorem 2.8, p. 36]. Route: §2.1, with the
-  perturbation (ρ − 1) ‖Ψ_j‖ < r/2.
+  perturbation (ρ − 1) ‖Ψⱼ‖ < r/2.
 
 The sources assume coercivity for real y in [−1, 1]^ℕ and derive the polydisc bound with real
 parts, (2.90); this roadmap takes the complex polydisc hypothesis directly, which is what the
 abstract operator form needs.
 
 **Checks.**
-- Scalar model: V = ℂ, A₀ = 1, Ψ_j = a_j with a = (0.3, 0.15, 0.08, 0.04), r = 1 − Σ a_j = 0.43;
+- Scalar model: V = ℂ, A₀ = 1, Ψⱼ = aⱼ with a = (0.3, 0.15, 0.08, 0.04), r = 1 − Σ aⱼ = 0.43;
   at the 16 corners of [−1, 1]⁴ the solution 1/(1 + a·y) is at most 1/r.
-- Negative control: A₀ = 1, Ψ_0 = 1 is coercive at z = 0 but T(−1) = 0, so the hypothesis must
+- Negative control: A₀ = 1, Ψ₀ = 1 is coercive at z = 0 but T(−1) = 0, so the hypothesis must
   hold on the whole polydisc.
 
 ### 2.3 Sparse Taylor approximation
 
-`monomial` gives y^ν = ∏_j y_j^{ν_j}.
+`monomial` gives y^ν = ∏_j yⱼ^(νⱼ).
 
 - **Stechkin's inequality** (`tsum_rpow_compl_le`). For 0 < p < q and a nonnegative family in
-  ℓ^p, the ℓ^q norm of the family off a set Λ of n largest terms is at most ‖c‖_{ℓ^p}
-  (n + 1)^{−(1/p − 1/q)} [CD, Lemma 3.6, (3.11), p. 43, stated for positive terms; zero terms
-  change nothing]. Its finite case p = 1 is CompressedSensingRecovery 2.2 (#3315).
+  ℓ^p, the ℓ^q norm of the family off a set Λ of n largest terms is at most ‖c‖_(ℓᵖ)
+  (n + 1)^(−(1/p − 1/q)) [CD, Lemma 3.6, (3.11), p. 43, stated for positive terms; zero terms
+  change nothing]. Its finite case p = 1 implies CompressedSensingRecovery §2.2 for q > 1:
+  extend the vector by zero and take s = n ≥ 1, where (n + 1)^(1/q − 1) ≤ s^(1/q − 1).
 - **Summable Taylor coefficients** (`exists_taylorCoeff`). Under the hypotheses of §2.2 with
-  (‖Ψ_j‖) ∈ ℓ^p, 0 < p < 1, the coefficients t_ν defined by A₀ t_0 = f and
-  A₀ t_ν + Σ_{j ∈ supp ν} Ψ_j t_{ν−e_j} = 0 have (‖t_ν‖) ∈ ℓ^p; their Taylor series converges
+  (‖Ψⱼ‖) ∈ ℓ^p, 0 < p < 1, the coefficients t_ν defined by A₀ t₀ = f and
+  A₀ t_ν + Σ_(j ∈ supp ν) Ψⱼ t_(ν−eⱼ) = 0 have (‖t_ν‖) ∈ ℓ^p; their Taylor series converges
   unconditionally to u(y) for every y ∈ [−1, 1]^ℕ; and for a set Λ of n largest ‖t_ν‖ the error
-  of the truncated series is at most ‖(‖t_ν‖)‖_{ℓ^p} (n + 1)^{−(1/p − 1)} uniformly in y
+  of the truncated series is at most ‖(‖t_ν‖)‖_(ℓᵖ) (n + 1)^(−(1/p − 1)) uniformly in y
   [CD, (3.20)–(3.21), p. 44, Theorem 3.9 (i) and Corollary 3.10, (3.39), p. 47]. Route: the
   recursion is the coefficient comparison in T(z) u(z) = f; summability is the proof of
-  Theorem 3.9 (Section 3.7 of [CD]) through Cauchy estimates on polydiscs of radii ρ_j ≥ 1 adapted
+  Theorem 3.9 (Section 3.7 of [CD]) through Cauchy estimates on polydiscs of radii ρⱼ ≥ 1 adapted
   to ν; the error is Stechkin with q = 1.
 
 The source prints the exponent in (3.11) as s := 1/q − 1/p, which is negative, and (3.14) has the
@@ -240,11 +244,13 @@ same sign slip; (3.12)–(3.13) and Remark 3.7, p. 43, give s = 1/p − 1/q, the
 here.
 
 **Checks.**
-- Stechkin on 30 random nonincreasing values with p = 1/2, q = 1 holds for every n; for a single
-  nonzero term and n = 0 both sides equal the term, so the constant is sharp.
-- Scalar model of §2.2: the recursion holds with t_ν = (−1)^{|ν|} (|ν|!/ν!) a^ν; at a random y the
-  truncation errors with n = 1, 5, 20, 80 terms are 0.3751, 0.0535, 0.0065, 0.00029, below the
-  bound.
+- Stechkin for cₖ = (k + 1)⁻³, k < 30, with p = 1/2, q = 1 holds for every n ≤ 29, with largest
+  ratio of the two sides 0.2373; for a single nonzero term and n = 0 both sides equal the term,
+  so the constant is sharp.
+- Scalar model of §2.2: the recursion holds with t_ν = (−1)^|ν| (|ν|!/ν!) a^ν. At
+  y = (1, −1, 1, −1), where u(y) = 1/1.19, the truncation errors with n = 1, 5, 20, 80 terms are
+  0.1597, 0.0097, 0.0196, 0.0014, below the bound with p = 1/2, which is 235.2/(n + 1) (the
+  ℓ^(1/2) quasi-norm of the coefficients is 235.2).
 - Negative control: for p = 1 the exponent 1/p − 1 vanishes and no rate follows, which is why
   p < 1.
 
@@ -252,12 +258,12 @@ here.
 
 ### 3.1 Weighted proper orthogonal decomposition
 
-For a snapshot matrix S with n_s columns in ℝ^{N_h} and a weight X = Rᵀ R with R invertible,
-`podError` is the snapshot projection error Σ_i ‖u_i − W Wᵀ X u_i‖²_X, and `podBasis R S`
-is R^{−1} applied to the first left singular vectors of R S.
+For a snapshot matrix S with nₛ columns in ℝ^(Nₕ) and a weight X = Rᵀ R with R invertible,
+`podError` is the snapshot projection error Σᵢ ‖uᵢ − W Wᵀ X uᵢ‖²_X, and `podBasis R S`
+is R⁻¹ applied to the first left singular vectors of R S.
 
-- **Optimality** (`isLeast_podError`). For N ≤ N_h, the least error over X-orthonormal W with N
-  columns is Σ_{i ≥ N} σ_i(R S)², the `tailSq` of R S [QMN, Proposition 6.2, p. 127; the
+- **Optimality** (`isLeast_podError`). For N ≤ Nₕ, the least error over X-orthonormal W with N
+  columns is Σ_(i ≥ N) σᵢ(R S)², the `tailSq` of R S [QMN, Proposition 6.2, p. 127; the
   unweighted case Proposition 6.1, p. 125, both for N at most the rank of S; past the rank the
   tail is 0 and the statement still holds]. Route: W ↦ R W is a bijection onto matrices with
   orthonormal columns and podError X S W = ‖R S − (R W)(R W)ᵀ R S‖_F², so the statement is
@@ -268,84 +274,93 @@ is R^{−1} applied to the first left singular vectors of R S.
   LowRankRandomizedAndTensorApproximation §1.1.
 
 **Checks.**
-- Random 5 × 4 snapshots with N = 2 and R = G + 3I: the POD error and the tail are both
-  38.425447, and 2000 random X-orthonormal bases give at least 55.35.
+- S with rows (1, 0, 2, 1), (0, 1, 1, 0), (1, 1, 0, 2), (2, 0, 1, 1), (0, 1, 1, 1), the upper
+  triangular R with rows (1, 1, 0, 0, 0), (0, 2, 0, 0, 0), (0, 0, 1, 1, 0), (0, 0, 0, 1, 0),
+  (0, 0, 0, 0, 2), and N = 2: the singular values of R S are 6.5559, 3.3923, 1.6668, 0.8565, and
+  the POD error of the POD basis and the tail 1.6668² + 0.8565² are both 3.511745; the
+  X-orthonormal first two columns of R⁻¹ give 38.
 - With X = I the statement is the unweighted POD of [QMN, Proposition 6.1, p. 125].
 - Negative control: without the hypothesis N ≤ rank S the left singular vectors past the rank are
   zero, and the POD basis is not X-orthonormal.
 
 ### 3.2 Residual bounds
 
-The two statements of this subsection close by the definition of the operator norm and are proved
-in `Suggested.lean`; they are proved Checks, not targets.
+The first two Checks of this subsection close by the definition of the operator norm; they are
+proved in `Suggested.lean` as `residual_bounds` and `errorEstimator_bounds` and are not targets.
 
 **Checks.**
-- `residual_bounds`, a proved Check: for A with ‖A‖ ≤ γ and β ‖v‖ ≤ ‖A v‖, A u = f and any u_N,
+- Two-sided residual bound: for A with ‖A‖ ≤ γ and β ‖v‖ ≤ ‖A v‖, A u = f and any u_N,
   ‖f − A u_N‖/γ ≤ ‖u − u_N‖ ≤ ‖f − A u_N‖/β [QMN, (3.71), p. 59].
-- `errorEstimator_bounds`, a proved Check: with 0 < β_LB ≤ β, the estimator ‖f − A u_N‖/β_LB
-  bounds the error and has effectivity at most γ/β_LB [QMN, (3.72)–(3.73), p. 59, and (3.79),
-  p. 63].
-- A random 4 × 4 example with γ and β the extreme singular values satisfies both, with
-  β_LB = 0.9 β.
+- Error estimator: with 0 < β_LB ≤ β, the estimator ‖f − A u_N‖/β_LB bounds the error and has
+  effectivity at most γ/β_LB [QMN, (3.72)–(3.73), p. 59, and (3.79), p. 63].
+- A = diag(1, 2), so β = 1 and γ = 2, u = (1, 1) and u_N = 0: the residual norm is √5 and
+  √5/2 ≤ √2 ≤ √5; with β_LB = 0.9 the estimator is 2.4845 ≥ √2 and the effectivity 1.7568 is at
+  most γ/β_LB = 2.2222.
 
 ## Layer 4: empirical interpolation
 
 ### 4.1 Interpolation data
 
-On a compact space X, `IsEIMData ρ t M` says ρ_i(t_i) = 1, ‖ρ_i‖ ≤ 1 and ρ_j(t_i) = 0 for
-i < j < M; `eimMatrix ρ t M` is B_M = (ρ_j(t_i)), `eimCardinal` the cardinal functions
-ℓ_i = Σ_j ρ_j (B_M^{−1})_{ji}, `eimInterp` the interpolant Σ_i g(t_i) ℓ_i, `eimSpace ρ M` the span
-X_M of ρ_0, …, ρ_{M−1}, and `lebesgueConst` the sup norm of Σ_i |ℓ_i| [QMN, (10.9), p. 199].
+On a compact space X, `IsEIMData ρ t M` says ρᵢ(tᵢ) = 1, ‖ρᵢ‖ ≤ 1 and ρⱼ(tᵢ) = 0 for
+i < j < M; `eimMatrix ρ t M` is B_M = (ρⱼ(tᵢ)), `eimCardinal` the cardinal functions
+ℓᵢ = Σⱼ ρⱼ (B_M⁻¹)ⱼᵢ, `eimInterp` the interpolant Σᵢ g(tᵢ) ℓᵢ, `eimSpace ρ M` the span
+X_M of ρ₀, …, ρ_(M−1), and `lebesgueConst` the sup norm of Σᵢ |ℓᵢ| [QMN, (10.9), p. 199].
 
-- **Cardinal functions** (`eimCardinal_apply`). ℓ_i(t_k) = δ_{ik} [QMN, (10.9), p. 199]. Route:
-  B_M B_M^{−1} = I with B_M invertible by `eimMatrix_spec`.
+- **Cardinal functions** (`eimCardinal_apply`). ℓᵢ(tₖ) = δᵢₖ [QMN, (10.9), p. 199]. Route:
+  B_M B_M⁻¹ = I with B_M invertible by `eimMatrix_spec`.
 - **Interpolation** (`eimInterp_spec`). The interpolant matches g at the points, lies in X_M and
-  reproduces X_M [QMN, p. 197]. Route: the cardinal property, and ρ_j = Σ_i ρ_j(t_i) ℓ_i.
+  reproduces X_M [QMN, p. 197]. Route: the cardinal property, and ρⱼ = Σᵢ ρⱼ(tᵢ) ℓᵢ.
+
+The first Check closes by unfolding and the determinant of a triangular matrix; it is proved in
+`Suggested.lean` as `eimMatrix_spec` and is not a target.
 
 **Checks.**
-- `eimMatrix_spec`, a proved Check: B_M is lower triangular with unit diagonal and entries of
-  modulus at most 1, so det B_M = 1 [QMN, Theorem 10.1, p. 198].
-- M = 1: ℓ_0 = ρ_0 and the interpolant is g(t_0) ρ_0.
+- B_M is lower triangular with unit diagonal and entries of modulus at most 1, so det B_M = 1
+  [QMN, Theorem 10.1, p. 198].
+- M = 1: ℓ₀ = ρ₀ and the interpolant is g(t₀) ρ₀.
 
 ### 4.2 The Lebesgue constant
 
 - **Lebesgue constant** (`lebesgueConst_le`). Λ_M ≤ 2^M − 1, and ‖I_M g‖ ≤ Λ_M ‖g‖
   [QMN, p. 199, and Exercise 3, p. 214, for the first; the second is (10.9) with the definition
-  of Λ_M on p. 199]. Route: B_M^{−1} has columns bounded by the recursion
-  |(B^{−1})_{ji}| ≤ Σ_{i ≤ k < j} |(B^{−1})_{ki}|, so column i has ℓ¹ norm at most 2^{M−1−i}, and
-  ‖ρ_j‖ ≤ 1.
+  of Λ_M on p. 199]. Route: B_M⁻¹ has columns bounded by the recursion
+  |(B⁻¹)ⱼᵢ| ≤ Σ_(i ≤ k < j) |(B⁻¹)ₖᵢ|, so column i has ℓ¹ norm at most 2ᴹ⁻¹⁻ⁱ, and
+  ‖ρⱼ‖ ≤ 1.
 - **Lebesgue inequality** (`norm_sub_eimInterp_le`). ‖g − I_M g‖ ≤ (1 + Λ_M) dist(g, X_M)
   [QMN, Proposition 10.1, (10.10), p. 199, and Exercise 4, p. 214]. Route: I_M reproduces X_M.
 
 **Checks.**
-- The worst case B_M with all subdiagonal entries −1: the column sums of |B_M^{−1}| are
-  2^{M−1}, …, 2, 1, total 2^M − 1, for M = 1, 3, 6 (1, 7, 63).
-- M = 1: Λ_1 = ‖ρ_0‖ ≤ 1 = 2^1 − 1.
+- The worst case B_M with all subdiagonal entries −1: the column sums of |B_M⁻¹| are
+  2ᴹ⁻¹, …, 2, 1, total 2^M − 1, for M = 1, 3, 6 (1, 7, 63).
+- M = 1: Λ₁ = ‖ρ₀‖ ≤ 1 = 2^1 − 1.
 
 ### 4.3 The greedy construction
 
-- **Greedy empirical interpolation** (`exists_eim_greedy`). For a compact set G of continuous
-  functions whose span has dimension at least M, there are snapshots ξ_m ∈ G, points t_m and
-  functions ρ_m forming interpolation data, where ξ_m is a worst-approximated snapshot for the
-  interpolant with m terms, t_m maximises the modulus of its residual, ρ_m is the residual
-  normalised at t_m, and the spans of ξ_0, …, ξ_m and ρ_0, …, ρ_m agree [QMN, (10.5)–(10.7),
+- **Greedy empirical interpolation** (`exists_eim_greedy`). On a nonempty compact space X, for a
+  compact set G of continuous functions whose span has dimension at least M, there are snapshots
+  ξₘ ∈ G, points tₘ and functions ρₘ forming interpolation data, where ξₘ is a worst-approximated
+  snapshot for the interpolant with m terms, tₘ maximises the modulus of its residual, ρₘ is the
+  residual normalised at tₘ, and the spans of ξ₀, …, ξₘ and ρ₀, …, ρₘ agree [QMN, (10.5)–(10.7),
   p. 197, and Theorem 10.1, p. 198]. Route: the residual map is continuous, so the maxima exist;
-  the residual is nonzero because G is not contained in X_m for m < M.
+  the residual is nonzero because G is not contained in Xₘ for m < M.
 
 [QMN, Theorem 10.1] assumes M strictly below the dimension of the span; the construction works up
-to the dimension. Its (10.6) writes t_{M+1} for t_{m+1}, and (10.8) writes r_j(x_j) for r_j(t_j).
+to the dimension. Its (10.6) writes t_(M+1) for tₘ₊₁, and (10.8) writes rⱼ(xⱼ) for rⱼ(tⱼ).
 
 **Checks.**
-- G = {1, x} on [0, 1]: ξ_0 = x (sup norm 1), t_0 = 1, ρ_0 = x; the residual of 1 is 1 − x, with
-  t_1 = 0 and ρ_1 = 1 − x; B_2 = [[1, 0], [0, 1]].
+- G = {1, x} on [0, 1]: ξ₀ = x (sup norm 1), t₀ = 1, ρ₀ = x; the residual of 1 is 1 − x, with
+  t₁ = 0 and ρ₁ = 1 − x; B₂ = [[1, 0], [0, 1]].
 - Negative control: for G = {1, 2} the span has dimension 1, and at m = 1 every residual
-  vanishes, so ρ_1 cannot be normalised; the dimension hypothesis is needed.
+  vanishes, so ρ₁ cannot be normalised; the dimension hypothesis is needed.
+- Negative control for nonemptiness: on the empty space with G = ∅ and M = 0 every hypothesis
+  but X ≠ ∅ holds, and no sequence of points exists. For M ≥ 1 the dimension hypothesis already
+  forces X ≠ ∅, since every continuous function on the empty space is 0.
 
 ## Layer 5: balanced truncation
 
 ### 5.1 Gramians and Hankel singular values
 
-`transferFunction E A B C s` is C (s E − A)^{−1} B over ℂ, and `realTransfer` is the
+`transferFunction E A B C s` is C (s E − A)⁻¹ B over ℂ, and `realTransfer` is the
 transfer function of a real system complexified, with E = I [BGW, (2.19), p. 495]. P and Q solve
 A P + P Aᵀ + B Bᵀ = 0 and Aᵀ Q + Q A + Cᵀ C = 0 [BGW, (3.15), p. 501].
 
@@ -355,48 +370,50 @@ A P + P Aᵀ + B Bᵀ = 0 and Aᵀ Q + Q A + Cᵀ C = 0 [BGW, (3.15), p. 501].
   the Gramian integrals, positive definite by §4.1 and §5.3 there, with the duality of §2.2.
 - **Hankel singular values** (`charpoly_mul_gramians`). If P = U Uᵀ, Q = L Lᵀ and
   Uᵀ L = Z diag(η) Yᵀ with Z, Y orthogonal and η ≥ 0, then for a controllable and observable
-  system every η_i is positive and the characteristic polynomial of P Q is ∏_i (X − η_i²)
+  system every ηᵢ is positive and the characteristic polynomial of P Q is ∏_i (X − ηᵢ²)
   [BGW, (3.16), p. 501]. Route: P Q = U (Uᵀ L Lᵀ) has the characteristic polynomial of
   Uᵀ L Lᵀ U = Z diag(η²) Zᵀ; a vector in the kernel of a positive
   semidefinite solution P is in the kernel of Bᵀ, and the kernel is Aᵀ-invariant, so
   controllability makes P definite without the Hurwitz hypothesis.
 
 **Checks.**
-- A random Hurwitz system with n = 6, m = q = 2: the eigenvalues of P Q are the squares of the
-  singular values of Uᵀ L.
+- The Hurwitz system A with rows (−1, 1, 0), (0, −2, 1), (0, 0, −3), B = (0, 0, 1)ᵀ,
+  C = (1, 0, 0), controllable and observable, with U and L the lower Cholesky factors of P and Q:
+  the singular values of Uᵀ L are η = (0.106869, 0.025647, 0.002111), and the eigenvalues of P Q
+  are 0.011421, 0.000658, 0.0000045, their squares.
 - Negative control for η ≥ 0: n = 1, A = −1/2, B = C = 1 gives P = Q = 1, and U = L = Z = 1,
   Y = −1, η = −1 satisfy the factorization.
 - The Hurwitz hypothesis is needed in `posDef_gramians`: A = 1/2, B = 1 gives P = −1.
 
 ### 5.2 Square-root balancing
 
-`btTrial U Z η hr` is V = U Z_r S_r^{−1/2} and `btTest L Y η hr` is W = L Y_r S_r^{−1/2},
-with Z_r, Y_r the first r columns and S_r = diag(η_0, …, η_{r−1}) [BGW, (3.16), p. 501].
+`btTrial U Z η hr` is V = U Zᵣ Sᵣ^(−1/2) and `btTest L Y η hr` is W = L Yᵣ Sᵣ^(−1/2),
+with Zᵣ, Yᵣ the first r columns and Sᵣ = diag(η₀, …, ηᵣ₋₁) [BGW, (3.16), p. 501].
 
-- **Balancing** (`balancedTruncation_spec`). For positive η and r ≤ n, Wᵀ V = I_r, and the
-  reduced system (Wᵀ A V, Wᵀ B, C V) has both Gramians equal to S_r. Route: Lᵀ U = Y diag(η) Zᵀ
-  gives Wᵀ V = I; P W = V S_r and Q V = W S_r turn Wᵀ (A P + P Aᵀ + B Bᵀ) W = 0 into the reduced
+- **Balancing** (`balancedTruncation_spec`). For positive η and r ≤ n, Wᵀ V = Iᵣ, and the
+  reduced system (Wᵀ A V, Wᵀ B, C V) has both Gramians equal to Sᵣ. Route: Lᵀ U = Y diag(η) Zᵀ
+  gives Wᵀ V = I; P W = V Sᵣ and Q V = W Sᵣ turn Wᵀ (A P + P Aᵀ + B Bᵀ) W = 0 into the reduced
   equation. No stability hypothesis is used.
 
 **Checks.**
-- The random example of §5.1 with r = 2: Wᵀ V = I and both reduced Lyapunov residuals vanish to
-  rounding.
+- The example of §5.1 with r = 1 and r = 2: Wᵀ V = I and both reduced Lyapunov residuals are
+  below 2 · 10⁻¹⁶.
 - r = n: V and W are inverse transposes and the full system is balanced.
 
 ### 5.3 Stability and the error bound
 
 - **Stability** (`isHurwitz_balancedTruncation`). For Hurwitz A, positive η and no retained value
-  η_i (i < r) equal to a discarded value η_j (j ≥ r), the truncated system is Hurwitz,
-  controllable and observable [BGW, p. 501, for nonincreasing η with η_{r−1} > η_r and the
+  ηᵢ (i < r) equal to a discarded value ηⱼ (j ≥ r), the truncated system is Hurwitz,
+  controllable and observable [BGW, p. 501, for nonincreasing η with ηᵣ₋₁ > ηᵣ and the
   stability conclusion]. Route: the reduced Lyapunov equations of §5.2 give re μ ≤ 0 for every
-  eigenvalue; an eigenvalue on the imaginary axis gives an invariant subspace of S_r² on which a
+  eigenvalue; an eigenvalue on the imaginary axis gives an invariant subspace of Sᵣ² on which a
   retained and a discarded value of η would coincide (the argument of Pernebo and Silverman, which
-  needs only that the two sets of values be disjoint). For Hurwitz A_r the positive definite S_r
+  needs only that the two sets of values be disjoint). For Hurwitz Aᵣ the positive definite Sᵣ
   solves both reduced Lyapunov equations, so it is the controllability and the observability
   Gramian of the reduced system, and LinearSystemsAndControl §§4.1, 5.2 give controllability and
   observability.
 - **The error bound** (`norm_realTransfer_sub_le`). Under the same hypotheses, for every real ω,
-  ‖H(iω) − H_r(iω)‖₂ ≤ 2 Σ_{j ≥ r} η_j [BGW, p. 501]. Route: remove one distinct discarded value
+  ‖H(iω) − Hᵣ(iω)‖₂ ≤ 2 Σ_(j ≥ r) ηⱼ [BGW, p. 501]. Route: remove one distinct discarded value
   at a time; each step changes the transfer function by at most twice that value on the imaginary
   axis, by an all-pass dilation of the error system; summing with multiplicity only weakens the
   bound.
@@ -404,12 +421,13 @@ with Z_r, Y_r the first r columns and S_r = diag(η_0, …, η_{r−1}) [BGW, (3
 Stated pointwise in ω, the bound is the H∞ bound without defining the H∞ norm.
 
 **Checks.**
-- The random example of §5.1 with r = 2: the reduced A_r is Hurwitz, the largest error over
-  4001 frequencies is 2.60892 and the bound is 4.45129; η_r alone is 1.36788, so the factor 2 and
-  the full tail are not decorative.
+- The example of §5.1 with r = 1: Aᵣ = −0.27674 is Hurwitz, the largest error over 8001
+  frequencies in [−1000, 1000] is 0.047620 and the bound 2(η₁ + η₂) is 0.055518; the error
+  exceeds η₁ = 0.025647, so the first discarded value alone does not bound it. With r = 2 the
+  error at ω = 0 is 0.0042227, equal to the bound 2η₂.
 - Negative control for stability: n = 2, A = 0, B = C = 0, P = Q = diag(2, 1),
   U = L = diag(√2, 1), Z = Y = I, η = (2, 1) and r = 1 satisfy every hypothesis except Hurwitz,
-  and the truncation A_r = 0 is not Hurwitz.
+  and the truncation Aᵣ = 0 is not Hurwitz.
 
 ## Layer 6: rational interpolation by projection
 
@@ -419,23 +437,26 @@ Stated pointwise in ω, the bound is the H∞ bound without defining the H∞ no
 [BGW, (2.6), p. 492]. In each statement both pencils s E − A and s Wᵀ E V − Wᵀ A V are
 invertible.
 
-- **Right tangential interpolation** (`transfer_mulVec_eq_of_mem_range`). If (s E − A)^{−1} B b
-  lies in the range of V, then H(s) b = H_r(s) b [BGW, Theorem 3.1 (a), (3.2), p. 498].
-- **Left tangential interpolation** (`vecMul_transfer_eq_of_mem_range`). If lᵀ C (s E − A)^{−1}
-  lies in the range of W, then lᵀ H(s) = lᵀ H_r(s) [BGW, Theorem 3.1 (b), (3.3), p. 498].
+- **Right tangential interpolation** (`transfer_mulVec_eq_of_mem_range`). If (s E − A)⁻¹ B b
+  lies in the range of V, then H(s) b = Hᵣ(s) b [BGW, Theorem 3.1 (a), (3.2), p. 498].
+- **Left tangential interpolation** (`vecMul_transfer_eq_of_mem_range`). If lᵀ C (s E − A)⁻¹
+  lies in the range of W, then lᵀ H(s) = lᵀ Hᵣ(s) [BGW, Theorem 3.1 (b), (3.3), p. 498].
 
-Route for both: with v = (s E − A)^{−1} B b = V x, the reduced pencil maps x to Wᵀ B b.
+Route for both: with v = (s E − A)⁻¹ B b = V x, the reduced pencil maps x to Wᵀ B b.
 
 **Checks.**
-- A random complex example with n = 7, r = 3 and s = 0.7 + 0.3i satisfies both.
+- E = I, A = diag(−1, −2, −3), B with rows (1, 0), (1, 1), (0, 1), C with rows (1, 1, 0),
+  (0, 1, 1), s = 1 + i, b = (1, 0), l = (0, 1), V = (s E − A)⁻¹ B b and W = (s E − A)⁻ᵀ Cᵀ l
+  (r = 1): H(s) b = Hᵣ(s) b = (0.7 − 0.3i, 0.3 − 0.1i) and
+  lᵀ H(s) = lᵀ Hᵣ(s) = (0.3 − 0.1i, 0.535294 − 0.158824i).
 - W arbitrary in the right case: the statement uses no condition on W beyond invertibility of the
   reduced pencil.
 
 ### 6.2 Hermite and gradient matching
 
 - **Hermite interpolation in s** (`deriv_bitangential_eq`). If both conditions of §6.1 hold at the
-  same s, the derivatives of z ↦ lᵀ H(z) b and z ↦ lᵀ H_r(z) b agree at s [BGW, Theorem 3.1 (c),
-  (3.5), p. 498]. Route: the derivative is −lᵀ C K^{−1} E K^{−1} B b, and both factors are
+  same s, the derivatives of z ↦ lᵀ H(z) b and z ↦ lᵀ Hᵣ(z) b agree at s [BGW, Theorem 3.1 (c),
+  (3.5), p. 498]. Route: the derivative is −lᵀ C K⁻¹ E K⁻¹ B b, and both factors are
   reproduced by the projections.
 - **Parameter gradients** (`fderiv_bitangential_eq`). For matrices depending on a real parameter,
   entrywise differentiable at p̂, the bitangential conditions at (s, p̂) give equal derivatives at
@@ -446,26 +467,28 @@ Route for both: with v = (s E − A)^{−1} B b = V x, the reduced pencil maps x
 p̂ suffices for the statement, and the parameter space here is a real normed space.
 
 **Checks.**
-- The example of §6.1 with both conditions: the central differences of the two derivatives agree
-  to 10^{−6}.
-- Negative control: with only the right condition and W random, the values at s agree but the
-  derivatives are 0.7809 − 5.6861i and 56.2949 + 27.8109i.
+- The example of §6.1: both derivatives in s are −0.08 + 0.06i. With A(p) = A + p A₁, A₁ with
+  rows (0, 1, 0), (1, 0, 1), (0, 1, 0), and the bases of §6.1 fixed, both derivatives in p at
+  p̂ = 0 are 0.164706 − 0.141176i.
+- Negative control: with V as in §6.1 and W = (1, 1, 1)ᵀ, only the right condition holds; the
+  values at s agree (0.3 − 0.1i) but the derivatives in s are −0.08 + 0.06i and −0.09 + 0.08i.
 
 ### 6.3 Moment matching
 
 - **Krylov moment matching** (`iteratedDeriv_transfer_eq_of_krylov_le`). If the range of V
-  contains the Krylov space K_k(M, v) with M = (s E − A)^{−1} E and v = (s E − A)^{−1} B b, then
-  the derivatives of order j < k of z ↦ H(z) b and z ↦ H_r(z) b agree at s; these are the
+  contains the Krylov space Kₖ(M, v) with M = (s E − A)⁻¹ E and v = (s E − A)⁻¹ B b, then
+  the derivatives of order j < k of z ↦ H(z) b and z ↦ Hᵣ(z) b agree at s; these are the
   moments of [BGW, (3.1), p. 496], which defines moment matching. Route: the j-th derivative is
-  (−1)^j j! C M^j v, and the reduced pencil maps M^j v = V x_j to the reduced moment, by
+  (−1)^j j! C M^j v, and the reduced pencil maps M^j v = V xⱼ to the reduced moment, by
   induction on j < k as in §6.1.
 
 The Arnoldi basis of (M, v) with k columns, of KrylovSubspaceMethodsAndOptimalRelaxation §1.1,
-spans K_k(M, v) and is therefore an admissible V.
+spans Kₖ(M, v) and is therefore an admissible V.
 
 **Checks.**
-- With n = 7, k = 3, V the Krylov matrix and W random, the moments of order 0, 1, 2 agree and the
-  moment of order 3 does not, so the bound j < k is sharp.
+- The system of §6.1 with b = (1, 1), k = 2, V = (v, M v) and W with rows (1, 0), (0, 1),
+  (1, 1): the moments of order 0 and 1 agree, and the first entries of the moments of order 2
+  are 0.104 − 0.28i and 0.102733 − 0.300452i, so the bound j < k is sharp.
 
 ## Layer 7: the stochastic Galerkin method
 
@@ -483,8 +506,8 @@ spans K_k(M, v) and is therefore an admissible V.
 **Checks.**
 - Θ a single point: α is A itself, and the statement is Lax–Milgram's hypothesis.
 - Negative control for the uniform bound: Θ = (0, 1] with the uniform law, U = ℝ and
-  A(θ)(v, w) = θ^{−1} v w is coercive with c = 1, but for the constant field X = 1 the integrand
-  θ^{−1} is not integrable, so α is not defined on all of L².
+  A(θ)(v, w) = θ⁻¹ v w is coercive with c = 1, but for the constant field X = 1 the integrand
+  θ⁻¹ is not integrable, so α is not defined on all of L².
 
 ### 7.2 Existence, uniqueness and quasi-optimality
 
@@ -500,40 +523,52 @@ spans K_k(M, v) and is therefore an admissible V.
   [LPS, Theorem 9.46, p. 396]. Route: Galerkin orthogonality and α(X_N − Y, X_N − Y) ≥ 0.
 
 **Checks.**
-- Θ with three atoms of weights 0.2, 0.5, 0.3, U = ℝ², S the constant fields: the Galerkin error
-  0.4902 is below (C/c) times the best approximation error, 6.19.
+- Θ with three atoms of weights 0.2, 0.5, 0.3, U = ℝ², A(θ) the matrices with rows (2, 0),
+  (0, 1); (1, 1/2), (1/2, 1); (3, 1), (1, 2), F(θ) = (1, 0), (0, 1), (1, 1), and S the constant
+  fields: C = 3.6180 and c = 1/2, and the Galerkin error 0.83354 is below (C/c) times the best
+  approximation error 0.75645, which is 5.4738.
 - S = {0}: the bound reads ‖X‖ ≤ (C/c) ‖X‖.
 
 ## Layer 8: deep ReLU approximation
 
 ### 8.1 Networks and bit extraction
 
-`reluClass` is the class Υ^{W,L} of functions ℝ^d → ℝ computed by ReLU networks with L
+`reluClass` is the class Υ^(W,L) of functions ℝ^d → ℝ computed by ReLU networks with L
 hidden layers of width W [DHP, §§2.1–2.2, pp. 331–333], and `lipBall` is the unit ball of
 Lip 1 on [0, 1] for the norm ‖f‖_C + |f|_Lip [DHP, p. 370].
 
-- **Bit extraction** (`exists_bitExtraction`). For even n ≥ 4 and integer data y_0, …, y_{n²}
-  with y_{jn} = 0 and |y_{i+1} − y_i| = 1, some S ∈ Υ^{11, 15n+2} interpolates y_i at i/n², and
+- **Bit extraction** (`exists_bitExtraction`). For even n ≥ 4 and integer data y₀, …, y_(n²)
+  with yⱼₙ = 0 and |yᵢ₊₁ − yᵢ| = 1, some S ∈ Υ^(11, 15n+2) interpolates yᵢ at i/n², and
   |S(t) − S(i/n²)| ≤ 1 on [i/n², (i+1)/n²] [DHP, Theorem 3.13, (3.28), p. 362].
 
 **Checks.**
 - The count: Cn parameters interpolate n² + 1 data, which gives the lower bound c L² for the VC
   dimension of [DHP, Theorem 3.12, p. 361].
-- Negative control: for n = 4 the data y_i = i for i ≤ 4 violate y_4 = 0, which the hypothesis
-  forbids.
+- Excluded data: for n = 4 the data yᵢ = i violate y₄ = 0. This shows what the hypothesis
+  excludes, not that it is needed: the affine S(t) = 16 t interpolates yᵢ = i at i/16 and moves
+  by 1 between consecutive nodes.
 
 ### 8.2 Super-convergence
 
 - **The rate 6/n²** (`exists_reluClass_lipBall_approx`). For even n ≥ 2, every f in the unit
-  ball of Lip 1 is within 6/n² on [0, 1] of some S ∈ Υ^{11, 16n+2} [DHP, Theorem 8.11, (8.45),
-  p. 414]. Route: the piecewise linear interpolant at the points j/n lies in Υ^{3,n} [DHP, p. 414,
+  ball of Lip 1 is within 6/n² on [0, 1] of some S ∈ Υ^(11, 16n+2) [DHP, Theorem 8.11, (8.45),
+  p. 414]. Route: the piecewise linear interpolant at the points j/n lies in Υ^(3,n) [DHP, p. 414,
   citing its Proposition 3.9]; bit extraction (§8.1) encodes the residual at the
   points i/n² as a ±1 walk, with proof on pp. 414–415.
-- **Besov classes.** For s > 0, 0 < q, τ ≤ ∞, 1 ≤ p ≤ ∞ and δ = s − d/τ + d/p > 0, the unit ball of
-  the Besov space B^s_q(L_τ) on [0, 1]^d is approximated in L_p by networks of width 6d with a
-  number of layers proportional to n log₂(n)^β at the rate C n^{−s/d}, β = max(1, 2d/(s − δ))
-  [DHP, Theorem 8.10, (8.29), p. 409]. The Besov space is that of ClassicalApproximationSpaces
-  CA-E10, and the proof uses Yarotsky's products, ReLUNetworkExpressivity §§6.1–6.3.
+- **Besov classes.** For s > 0, 0 < q ≤ ∞, 0 < τ < p ≤ ∞, 1 ≤ p and δ = s − d/τ + d/p > 0, the
+  unit ball of the Besov space B^s_q(L_τ) on [0, 1]^d is approximated in Lₚ by networks of width
+  6d with a number of layers proportional to n log₂(n)^β at the rate C n^(−s/d), where
+  β = max(1, 2d/(s − δ)) and s − δ = d/τ − d/p > 0 [DHP, Theorem 8.10, (8.29), p. 409, and its
+  proof, pp. 409–413]. The Besov space is that of ClassicalApproximationSpaces CA-E10, and the
+  proof uses Yarotsky's products, ReLUNetworkExpressivity §§6.1–6.3. This headline has no Lean
+  name, since the pinned libraries have no Besov space on the cube.
+
+[DHP, Theorem 8.10] is printed for every 0 < τ ≤ ∞, but s − δ vanishes at τ = p and is negative
+for τ > p, and the proof assumes τ < p at the outset (p. 409) and obtains the exponent as
+2d/(s − δ), twice the λ of (8.42), p. 411, in its last estimate, p. 413. For τ ≥ p the unit
+ball lies in a multiple of the unit ball of B^s_q(L_τ') for every τ' < p, so the headline applies
+with δ' = s − d/τ' + d/p, which ranges over (0, s); the exponent it gives,
+max(1, 2d/(s − δ')), exceeds 2d/s, and the constant depends on δ'.
 
 [DHP, Theorem 8.11] states (8.45) for every n ≥ 1, and its proof treats even n ≥ 4. Here the
 statement is for even n; n = 2 is trivial, since 6/4 exceeds the sup norm of every f in the ball.
@@ -542,6 +577,9 @@ statement is for even n; n = 2 is trivial, since 6/4 exceeds the sup norm of eve
 - n = 2: S = 0 lies in the class, and |f| ≤ 1 < 6/4.
 - Odd n is not covered: for n = 3 the bound 6/9 is below 1, so the case is not trivial, and the
   proof of [DHP] does not reach it.
+- Besov exponent: for d = 1, s = 1, τ = 1 and p = 2, δ = 1/2 = s − δ and β = max(1, 4) = 4.
+  Negative control for τ < p: at τ = p = 2 the same s gives δ = s and s − δ = 0, so β is not
+  defined.
 
 ### 8.3 A lower bound through the VC dimension
 
@@ -592,7 +630,7 @@ Inputs, not restated:
 - Lax–Milgram for real coercive forms (Mathlib's `IsCoercive`) and for Hermitian forms over
   `RCLike` (OperatorTheory/UnboundedOperators §4.7); §2.1 is the complex case with a coercive
   real part and no symmetry, which neither covers.
-- The family roadmaps: Eckart–Young and the truncated SVD (LowRankRandomizedAndTensorApproximation
+- Eckart–Young and the truncated SVD (LowRankRandomizedAndTensorApproximation
   §§1.1, 1.3), Lax–Milgram and Céa (GalerkinMethodsAndLagrangeFiniteElements §§1.1, 1.3), the
   stable Lyapunov equation (MatrixFunctionsAndMatrixEquations §6.2), and Arnoldi bases
   (KrylovSubspaceMethodsAndOptimalRelaxation §1.1).
@@ -614,7 +652,7 @@ Every result that is not listed in a layer belongs to the
 ### From Tau Ceti
 
 - `LinearMap.leftSingularVector` (`TauCeti/Analysis/InnerProductSpace/SingularValues.lean`), the
-  left singular vector σ_i^{−1} A v_i.
+  left singular vector σᵢ⁻¹ A vᵢ.
 - `TauCeti.Neuromanifold.MLPSpec` (`TauCeti/Geometry/Neuromanifold/MLP/Basic.lean`), the carrier
   of `reluSpec`.
 
@@ -643,12 +681,11 @@ Every result that is not listed in a layer belongs to the
 
 ### From [ClassicalApproximationSpaces](../ClassicalApproximationSpaces/README.md)
 
-- CA-E10: the Besov spaces B^s_{p,q}(Q) on the cube by isotropic moduli of smoothness, for every
+- CA-E10: the Besov spaces B^s_(p,q)(Q) on the cube by isotropic moduli of smoothness, for every
   0 < p, q ≤ ∞, used in the prose headline of §8.2.
 
 ### From LowRankRandomizedAndTensorApproximation
 
-A family roadmap; it supplies:
 - Conventions: `tailSq`, copied verbatim;
 - §1.1: the truncated singular value expansion;
 - §1.3: Eckart–Young–Mirsky, the least Frobenius error of rank-k approximation is the squared
@@ -656,27 +693,24 @@ A family roadmap; it supplies:
 
 ### From GalerkinMethodsAndLagrangeFiniteElements
 
-A family roadmap; it supplies:
 - §1.1: well-posedness of a coercive problem on a Hilbert space (Lax–Milgram);
-- §1.3: Céa's lemma ‖u − u_h‖ ≤ (‖B‖/α) dist(u, X) for a coercive form B with constant α.
+- §1.3: Céa's lemma ‖u − uₕ‖ ≤ (‖B‖/α) dist(u, X) for a coercive form B with constant α.
 
 ### From MatrixFunctionsAndMatrixEquations
 
-A family roadmap; it supplies:
 - §6.2: the stable Lyapunov equation has a unique solution, given by the Gramian integral;
 - §6.3: the reachability Gramian, named in the conventions and not redefined.
 
 ### From KrylovSubspaceMethodsAndOptimalRelaxation
 
-A family roadmap; it supplies:
-- §1.1: the first k Arnoldi vectors span the Krylov space K_k, used in §6.3.
+- §1.1: the first k Arnoldi vectors span the Krylov space Kₖ, used in §6.3.
 
 ## Beyond this roadmap (a roadmap for a roadmap; do not implement)
 
 The following material is recorded only to fix the boundary. Contributors should not attempt it
 under this roadmap.
 
-- **The lower bound c n^{−2} for networks of width 11 and depth of order n** on the Lipschitz
+- **The lower bound c n⁻² for networks of width 11 and depth of order n** on the Lipschitz
   ball [DHP, (8.49), p. 416, for Hölder classes, and the remark after it]. It needs the upper bound
   C L² for the VC dimension of deep ReLU networks [DHP, Theorem 3.12, p. 361, quoting Bartlett
   et al.], a sign-pattern count in real algebraic geometry that no roadmap owns.

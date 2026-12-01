@@ -11,7 +11,9 @@ public import TauCeti.Analysis.InnerProductSpace.SingularValues
 This file states the headlines of `README.md` that carry a Lean name, each with every conclusion
 the README attaches to it, against the pinned Mathlib and Tau Ceti, with `sorry` proofs and the
 definitions they need. These are suggested forms; the README's other headlines are targets of the
-same standing, stated in prose.
+same standing, stated in prose. One of them is the Besov-class rate of §8.2, which has no Lean
+statement because the pinned Mathlib and Tau Ceti have no Besov space on the cube
+(ClassicalApproximationSpaces CA-E10 owns it).
 
 Conventions (README, Conventions). Widths and greedy errors are real numbers defined by `⨅` and
 `⨆` over subtypes and are used only for compact sets, where they are genuine. The Kolmogorov
@@ -450,13 +452,14 @@ theorem norm_sub_eimInterp_le {ρ : ℕ → C(X, ℝ)} {t : ℕ → X} {M : ℕ}
       (1 + lebesgueConst ρ t M) * infDist g (eimSpace ρ M : Set C(X, ℝ)) := by
   sorry
 
-/-- 4.3 The greedy construction of empirical interpolation: for a compact set `G` of
-continuous functions whose span has dimension at least `M`, there are snapshots `ξₘ ∈ G`, points
-`tₘ` and functions `ρₘ` forming interpolation data, where `ξₘ` is a worst-approximated snapshot
-for the interpolant with `m` terms, `tₘ` a point where its residual has largest modulus, `ρₘ` the
-residual normalized at `tₘ`, and the spans of the first `m` snapshots and of the first `m`
-functions agree. -/
-theorem exists_eim_greedy {G : Set C(X, ℝ)} (hG : IsCompact G) {M : ℕ}
+/-- 4.3 The greedy construction of empirical interpolation: on a nonempty compact space, for a
+compact set `G` of continuous functions whose span has dimension at least `M`, there are
+snapshots `ξₘ ∈ G`, points `tₘ` and functions `ρₘ` forming interpolation data, where `ξₘ` is a
+worst-approximated snapshot for the interpolant with `m` terms, `tₘ` a point where its residual
+has largest modulus, `ρₘ` the residual normalized at `tₘ`, and the spans of the first `m`
+snapshots and of the first `m` functions agree. Without `Nonempty X` the statement fails for the
+empty space, `G = ∅` and `M = 0`. -/
+theorem exists_eim_greedy [Nonempty X] {G : Set C(X, ℝ)} (hG : IsCompact G) {M : ℕ}
     (hM : (M : Cardinal) ≤ Module.rank ℝ (Submodule.span ℝ G)) :
     ∃ (ξ ρ : ℕ → C(X, ℝ)) (t : ℕ → X), IsEIMData ρ t M ∧
       ∀ m < M, ξ m ∈ G ∧
