@@ -515,8 +515,9 @@ dividing `m`, its least period, and rotation acts freely on primitive sequences.
 
 Definitions: `lpsQuaternions p`, the integral quaternions of norm `p` that are `≡ 1` or
 `≡ i + j + k` modulo `2` [DSV, §2.6, pp. 67–68]; `quaternionSplitting x y`, the splitting attached
-to a solution of `x² + y² + 1 = 0` in `𝔽_q` [DSV, Proposition 2.5.2, p. 58]; `PGL₂ q`, the
-quotient of `GL₂(𝔽_q)` by its centre; `pslInPGL q`; `lpsSet p q x y`; `lpsGroup p q`
+to a solution of `x² + y² + 1 = 0` in `𝔽_q` [DSV, Proposition 2.5.2, p. 58]; `PGL₂ q`, Mathlib's
+`PGL(2, ZMod q)`, the quotient of `GL₂(𝔽_q)` by its centre; `pslInPGL q`, the range of
+`Matrix.SpecialLinearGroup.toPGL`; `lpsSet p q x y`; `lpsGroup p q`
 (`PSL₂(𝔽_q)` if `p` is a square modulo `q`, `PGL₂(𝔽_q)` otherwise); `lpsGraph p q x y`, the
 Cayley graph [DSV, §4.2, p. 113].
 
@@ -537,7 +538,7 @@ p. 52], of which Mathlib's `Nat.sum_four_squares` is the existence half.
   disconnected.
 
 *Needs:* Mathlib `Quaternion.normSq`, `Matrix.GeneralLinearGroup.mkOfDetNeZero`,
-`SimpleGraph.mulCayley`.
+`Matrix.ProjGenLinGroup`, `Matrix.SpecialLinearGroup.toPGL`, `SimpleGraph.mulCayley`.
 
 ### 7.2 Regularity, bipartiteness and girth
 
