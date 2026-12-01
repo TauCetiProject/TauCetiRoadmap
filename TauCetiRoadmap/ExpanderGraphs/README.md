@@ -829,8 +829,10 @@ belong to their owners.
 - `Matrix.IsHermitian.eigenvalues₀` (sorted nonincreasingly) and `Matrix.charpoly` (5.1, 8.2).
 - `PowerSeries.exp`, `PowerSeries.subst`, `PowerSeries.invOfUnit`, `PowerSeries.trunc` (6.3).
 - `Quaternion.normSq`, `Nat.sum_four_squares` and `Matrix.GeneralLinearGroup.mkOfDetNeZero`
-  (7.1). Mathlib has no `PGL₂` of a field; `PGL₂ q` is the quotient of `GL (Fin 2) (ZMod q)` by
-  its centre.
+  (7.1).
+- `Matrix.ProjGenLinGroup`, with the notation `PGL(n, R)`, the quotient of `GL n R` by its centre,
+  and `Matrix.SpecialLinearGroup.toPGL` (7.1): `PGL₂ q` is `PGL(2, ZMod q)`, and `pslInPGL q` is
+  the range of `Matrix.SpecialLinearGroup.toPGL`.
 
 ### From Tau Ceti
 

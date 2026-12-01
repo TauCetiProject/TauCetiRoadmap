@@ -1215,7 +1215,7 @@ Source: [[95]](#ref-95), Lemma2.1 and Remark2.2, pp.7–9; the base-discriminant
 
 Use successive-minimum witnesses with first vector one, and an adapted integral basis to express multiplication. If the coefficient-of-the-last-vector pairing on the middle `n−2` vectors were degenerate, multiplication by a nonscalar element would preserve a codimension-one rational subspace. That subspace would be a vector space over a proper extension of `ℚ`, contradicting divisibility of dimensions. A nonzero determinant term pairs the middle vectors so that their length products dominate the last minimum. Multiply these inequalities and apply Minkowski's second theorem. Convert independent short witnesses into a full integral basis using the named supplier; independence alone does not give index one.
 
-*Needs:* GeometryOfNumbersAndQuadraticArithmetic §§1.2–1.3 (successive minima; 1.3.3 for the product inequality of Minkowski's second theorem), [HeightsAndUnits Layer2.1, a basis from the minima](../HeightsAndUnits/README.md#layer-2-a-basis-from-the-minima-and-bombierivaaler-in-the-sup-norm).
+*Needs:* GeometryOfNumbersAndQuadraticArithmetic §§1.2–1.3 (successive minima; 1.3.3 for the product inequality of Minkowski's second theorem), [HeightsAndUnits Layer2.1, a basis from the minima](../../Completed/HeightsAndUnits/README.md#layer-2-a-basis-from-the-minima-and-bombierivaaler-in-the-sup-norm).
 
 Source: [[99]](#ref-99), Theorem1.6 p.3 and §3, Theorem3.1 p.5.
 

@@ -14695,6 +14695,8 @@ To prove this, restrict the additive module functor to the existing finite-proje
 
 For every connected semisimple simply connected group G over a number field F and every finite S containing the archimedean places, prove strong approximation provided each nontrivial F-simple factor has noncompact S-points. Equivalently, the same noncompactness holds for every nontrivial connected semisimple quotient Q of G. Then G(F) is dense in G(𝔸_F^S), and G(𝔸_F^S)=G(F)U for every open subgroup U. This theorem applies to all such groups and all finite S, not only to the norm-one application (Rapinchuk, *On strong approximation for algebraic groups*, arXiv:1207.4425v1, Theorem 2.3 and the reduction preceding it, pp.11–12).
 
+TauCetiRoadmap.AdelicAlgebraicGroups owns the strong approximation predicate and this theorem. `Approximation.HasStrongApproximation` and its supporting API below are those of AdelicAlgebraicGroups AA.4.2, the comparison of adelic points with the restricted product is AA.1.2, and the theorem is AA.4.2 “Strong approximation for semisimple groups” (`Approximation.hasStrongApproximation_of_simplyConnected`), whose absolutely almost simple case is *strong-approximation-sufficiency*. They are stated here in the form the norm-one application consumes; no second predicate or theorem is planned here.
+
 Use the native commutative Hopf-algebra point functor for G=Spec H. Write its evaluation topology as the infimum of the induced topologies of evaluation at every h∈H; this is `Approximation.evaluationTopology`. Define `Approximation.Points` to be H→ₐ[F]R with its convolution group for a topological F-algebra R. It is the same affine point functor over F, the adele ring, the infinite adele ring and each completion, with no new integral-model choice. Construct and prove the comparison with the restricted product of local points using any finite-presentation integral model outside a finite set: extend the finitely many Hopf operations over S-integers, impose integrality on generators, and prove independence after enlarging S. GlobalNumberFields supplies the scalar adele topology, and finite presentation identifies evaluation neighborhoods with the local congruence neighborhoods.
 
 The restricted-product comparison has the following API:
@@ -14724,7 +14726,7 @@ The supporting API comprises:
 - The norm-one group of the Hamilton algebra over ℚ has real points a²+b²+c²+d²=1, hence compact; adjoining an SL₂ factor makes the full real group noncompact but leaves this compact quotient. The factorwise hypothesis still fails.
 - For G_m/ℚ, take x₂=2 and x_p=1 at every other finite place, and U with U₅=1+5ℤ₅ and U_p=ℤ_p× for p≠5. A rational point in xU would have to be ±2 by its valuations, but their residues at 5 are 2 and 3, not 1. Thus xU contains no rational point; noncompactness alone does not imply strong approximation.
 
-*Needs:* TauCetiRoadmap.ReductiveGroupsPartII RG2.0.1; TauCetiRoadmap.ReductiveGroups Layer 6 and the native semisimple and simply connected Hopf-algebra predicates; TauCetiRoadmap.GlobalNumberFields Layers 4–6; Mathlib restricted products, affine algebra maps and topology. The norm-one application additionally needs §§7.10, 7.11 and 7.26.
+*Needs:* TauCetiRoadmap.ReductiveGroupsPartII RG2.0.1; TauCetiRoadmap.ReductiveGroups Layer 6 and the native semisimple and simply connected Hopf-algebra predicates; TauCetiRoadmap.GlobalNumberFields Layers 4–6; Mathlib restricted products, affine algebra maps and topology; TauCetiRoadmap.AdelicAlgebraicGroups AA.1.2 and AA.4.2. The norm-one application additionally needs §§7.10, 7.11 and 7.26.
 
 For a central simple C/F of degree d>1, SL₁(C) is connected semisimple and simply connected. Its archimedean product is noncompact unless C is itself a totally definite quaternion division algebra. Consequently, if semisimple B satisfies Eichler’s condition, J(B)′=B×′·(J(B)′∩U(Γ)) for every arithmetic order Γ, including every idele-conjugate order. Trivial field factors are omitted.
 
@@ -16882,6 +16884,10 @@ Simple modules and Artin–Wedderburn with its dimension formula (Layers1–2), 
 ### From TauCetiRoadmap.ReductiveGroupsPartII, RG2.0.1 and RG2.0a
 
 RG2.0.1 supplies the evaluation topology on affine group points, its functoriality and finite-generator comparison. Section 7.44 uses the same topology through the simple scoped definition needed for its signature. RG2.0a, “Weil restriction of an affine group scheme”, supplies restriction of scalars and the point-functor comparison used in §7.26; no second restriction-of-scalars construction is planned here.
+
+### From TauCetiRoadmap.AdelicAlgebraicGroups, AA.1.2 and AA.4.2
+
+AA.1.2 supplies the realization of adelic points as a restricted product of local points. AA.4.2 supplies the predicate `Approximation.HasStrongApproximation`, its equivalence with density of `G(F)` away from `S`, the consequence `G(𝔸_F^S)=G(F)U` for every open subgroup `U`, and strong approximation for connected semisimple simply connected groups (`Approximation.hasStrongApproximation_of_simplyConnected`). Section 7.44 states them in the form it applies to the norm-one groups; no second predicate or theorem is planned here.
 
 ### From TauCetiRoadmap.LFunctions, Layers 3 and 5
 

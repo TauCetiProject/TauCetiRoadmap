@@ -2846,7 +2846,7 @@ connected Galois monodromy using Deligne's finite-action theorem.
   Tate module, and the Frobenius and infinity-type identities: for a CM elliptic curve over a
   field containing the CM field, `V_ℓ(E) ⊗ ℚ̄_ℓ = ψ ⊕ ψ̄` and `a_𝔭 = ψ(𝔭) + ψ̄(𝔭)` with
   `|ψ(𝔭)| = N𝔭^{1/2}` (Deuring).
-- From [Chebotarev](../Chebotarev/README.md): natural density of the primes with prescribed
+- From [Chebotarev](../../Completed/Chebotarev/README.md): natural density of the primes with prescribed
   Frobenius in a quadratic extension (Layer 14) and the Tauberian theorem `wienerIkehara` it
   consumes from Arithmetic Dirichlet Series (Layer 12).
 - From *Deligne weights, purity and the Weil bounds*: Zariski density of open subgroups of

@@ -496,9 +496,11 @@ Over a number field `K`.
 3.14, p. 83, Liouville's inequality for the value of a polynomial.
 
 A nonzero algebraic integer `α` satisfies `1 ≤ ‖σ α‖ · house α ^ ([K : ℚ] - 1)` at every embedding
-`σ` (`NumberField.one_le_norm_embedding_mul_house_pow`), since its field norm is a nonzero integer,
-by `NumberField.norm_norm_le_norm_mul_house_pow`. (`one_le_house_of_isIntegral` is the weaker
-`1 ≤ house α`.) ⚠ Integrality is needed: `α = 1 / 2` in `ℚ` has `‖α‖ = 1 / 2`.
+`σ`, since its field norm is a nonzero integer, by `NumberField.norm_norm_le_norm_mul_house_pow`.
+This is already in Tau Ceti as `NumberField.one_le_norm_mul_house_pow`
+(`TauCeti/NumberTheory/Height/House.lean`) and is not proved again under another name.
+(`one_le_house_of_isIntegral` is the weaker `1 ≤ house α`.) ⚠ Integrality is needed: `α = 1 / 2`
+in `ℚ` has `‖α‖ = 1 / 2`.
 *Needs:* Mathlib only.
 
 ### 3.2 Sizes
@@ -545,7 +547,9 @@ Both over arbitrary finite index types. See *Exact supplier contracts* for the p
 ### 3.5 Siegel's lemma with a constant
 
 *Source:* Mathlib's `NumberField.house.exists_ne_zero_int_vec_house_le`. *Lean:*
-`NumberField.house.exists_const_ne_zero_int_vec_house_le`.
+`NumberField.exists_siegelConstant_linear`, already in Tau Ceti
+(`TauCeti/NumberTheory/NumberField/SiegelsLemma.lean`); it is the linear form that
+IntegralIwasawaTheory §4.1b specifies, and it also allows a system with no equation.
 
 There is `C ≥ 1`, depending only on `K`, such that every system `a` of linear equations over `𝓞 K`
 with at least one equation, at least twice as many unknowns as equations and entries of house at
@@ -1199,7 +1203,7 @@ below are interfaces: they change only together with the consumers.
   through its supplier table, whose names are frozen: Layers 0–4 (`mvTaylorCoeff`,
   `analyticAt_dslope_update`, `HasFPowerSeriesOnBall.norm_sub_partialSum_le`,
   `norm_le_of_mvTaylorCoeff_eq_zero`, `mvTaylorCoeff_prod_pow_mul_cexp`,
-  `eq_zero_of_sum_eval_mul_cexp`, `NumberField.one_le_norm_embedding_mul_house_pow`,
+  `eq_zero_of_sum_eval_mul_cexp`, `NumberField.one_le_norm_mul_house_pow`,
   `NumberField.one_le_pow_mul_norm_embedding_mul_pow`,
   `ThueSiegel.exists_ne_zero_int_vec_abs_le_of_pow_lt`,
   `ThueSiegel.exists_ne_zero_int_vec_norm_le_of_pow_le`, `exists_ne_zero_int_norm_sum_le`); 5.7

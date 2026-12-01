@@ -1580,7 +1580,11 @@ Use the ultraweakly closed ideal classification from V2 to prove a nonzero norma
 Define `IsFactor M` (nonzero identity and scalar centre), `IsFinite M` (every isometry of M is
 unitary) and `IsTypeIIOne M`: a finite factor without minimal projections, that is, every
 nonzero projection of M has a nonzero proper subprojection in M. Define `IsTracialState M τ` for
-a linear functional τ on M by `τ(1)=1`, `τ(x*x)≥0` and `τ(xy)=τ(yx)`.
+a linear functional τ on M by `τ(1)=1`, `τ(x*x)≥0` and `τ(xy)=τ(yx)`. For a positive continuous
+functional on a unital C*-algebra this is the tracial-state predicate of
+AmenableTracesOnCStarAlgebras §1.1, already in Tau Ceti as
+`PositiveContinuousLinearMap.IsTracialState` (`TauCeti/Analysis/CStarAlgebra/State/Tracial.lean`,
+with `isTracialState_iff_map_one` for the form `τ(1)=1`).
 First prove **V5.Dixmier**, Dixmier's property: for every von Neumann algebra M and x∈M, the
 norm-closed convex hull K(x) of the unitary conjugates `uxu*`, u∈U(M), meets the center of M
 (Peterson, Theorem 4.8.2, p. 75; for factors, where the center is ℂ1, Anantharaman–Popa,

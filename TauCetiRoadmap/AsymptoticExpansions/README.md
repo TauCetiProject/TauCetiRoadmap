@@ -1507,7 +1507,8 @@ consume them (see [Downstream consumers](#downstream-consumers)).
   phenomenon, hyperasymptotics and numerical acceleration.
 - Laplace integrals that converge only conditionally. DLMF assumes for 2.3.8 only that the
   integral converges for large `x`; here the Laplace integrals of Layers 3–5 are Lebesgue
-  integrals, as in Mathlib's `laplace` and `LaplaceConvergent`, so Watson's lemma (3.3, 4.2) and
+  integrals, as in the `laplace` and `LaplaceConvergent` of Mathlib pull request
+  [#40582](https://github.com/leanprover-community/mathlib4/pull/40582), so Watson's lemma (3.3, 4.2) and
   Laplace's method (5.2, 5.4) assume absolute convergence. The oscillatory integrals of 3.2 and
   Layer 6 are improper integrals under DLMF's own hypotheses.
 

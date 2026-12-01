@@ -2436,7 +2436,7 @@ DWP.1 §1.4, for which the second has only the Riemann hypothesis for all smooth
   (stated in prose there, from Mathlib's `Polynomial.finite_mahlerMeasure_le`): finitely many
   monic integer polynomials of degree `n` with all roots of absolute value `r`; consumed only
   through CurvesOverFiniteFields 1.3.
-- From [GlobalNumberFields](../GlobalNumberFields/README.md) Layer 11:
+- From [GlobalNumberFields](../../Completed/GlobalNumberFields/README.md) Layer 11:
   everything in the orders library named above, and `O.IsGorenstein` with the trace-dual
   criterion.
 - From [ClassFieldTheory](../ClassFieldTheory/README.md): Layer 5 `Br K`, `invMap` (normalized

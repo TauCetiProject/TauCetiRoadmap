@@ -1314,7 +1314,7 @@ containerDegree (ind_(L/F) 1 constituent) ≤ [L : F]. Define IsContainer ρ H f
 conjugacy in `Sₙ`; prove it is transitive and that `K^H` is a stem field of `ρ` when `ρ` is
 faithful and `H` is core-free. The LMFDB's `Container` is containerDegree ρ together with the
 `T`-number of containerPermutationGroup; for containerDegree ρ ≤ 5 the `T`-number is
-[polynomial Galois groups](../PolynomialGaloisGroups/README.md)' `TransitiveGroupLabel` (its Layer 6, for degree at most 5). At every degree the transitive permutation action remains a target; no numerical label above degree 5 is supplied here.
+[polynomial Galois groups](../../Completed/PolynomialGaloisGroups/README.md)' `TransitiveGroupLabel` (its Layer 6, for degree at most 5). At every degree the transitive permutation action remains a target; no numerical label above degree 5 is supplied here.
 
 The characterization by a permutation constituent is Frobenius reciprocity, Serre,
 *Linear Representations*, §7.2, applied to Ind_H^G 1 and the invariant space V^H.
@@ -1615,7 +1615,8 @@ imageOrder, imageIndex := (image ρ̄).index in `GL (Fin n) 𝔽`, IsSurjective 
 (imageIndex = 1), det ρ̄ : G_F →* 𝔽^× (a ModLRep F 1 𝔽), determinantIndex := [𝔽^× : det ρ̄(G_F)]
 and det_surjective ↔ determinantIndex = 1, IsAbelianImage, IsSolvableImage
 (Mathlib `IsSolvable`), IsIrreducible ρ̄ and IsAbsolutelyIrreducible ρ̄ (irreducible after
-base change to `AlgebraicClosure 𝔽`), with IsAbsolutelyIrreducible → IsIrreducible, and for
+base change to `AlgebraicClosure 𝔽`; ArithmeticGaloisRepresentations §1.7 defines the same notion
+for a representation on a module, `ContinuousRep.IsAbsolutelyIrreducible`), with IsAbsolutelyIrreducible → IsIrreducible, and for
 `n = 2` and `char 𝔽 ≠ 2` the converse under oddness at a real place, consumed from the
 [arithmetic Galois representations roadmap](../ArithmeticGaloisRepresentations/README.md) §4.1
 (*Absolute irreducibility from oddness*). In characteristic 2, instead require the chosen complex conjugation to act nontrivially; irreducibility then implies absolute irreducibility by the same supplier. Prove Nat.card (image ρ̄) = [splittingField ρ̄ : F],
@@ -1667,7 +1668,7 @@ The ramification API distinguishes inertia from the display's excluded places
 
 *Needs:* [arithmetic Galois representations](../ArithmeticGaloisRepresentations/README.md)
 §§3.3, 3.6; the sibling `PadicExtensionFamilies` 2.7; Tau Ceti `upperRamificationGroup`, `UpperJump`,
-`herbrand`, `HasseArf.lean`; [local fields and ramification](../LocalFieldsRamification/README.md)
+`herbrand`, `HasseArf.lean`; [local fields and ramification](../../Completed/LocalFieldsRamification/README.md)
 Layer 3; Layers 3.1, 9.1.
 
 
@@ -1711,7 +1712,7 @@ p. 513: semisimplicity and density are required in positive characteristic as we
 
 *Needs:* Tau Ceti `exists_isArithFrobAt`, `isArithFrobAt_eq_of_isUnramifiedAt`; Mathlib
 `ConjClasses`, `Matrix.charpoly`, `orderOf`; [arithmetic Galois representations](../ArithmeticGaloisRepresentations/README.md)
-§§5.1, 5.3, 5.7; [Chebotarev](../Chebotarev/README.md) `hasDirichletDensity_frobeniusPrimeSet`;
+§§5.1, 5.3, 5.7; [Chebotarev](../../Completed/Chebotarev/README.md) `hasDirichletDensity_frobeniusPrimeSet`;
 Layers 9.1, 9.2.
 
 **Checks.**
@@ -1792,7 +1793,7 @@ Layers 1 and 3; ArithmeticGaloisRepresentations Layers 3–5; Chebotarev and loc
 - **No label semantics**: no `nTj` numbers, no ordering of stem fields, no orbit or conjugate
   letter of a label, no stored `HardPrimes` set, no canonical generating sequence, no minimal sibling, no `image_label` of a
   subgroup of `GL₂(𝔽_ℓ)`, and no classification of transitive
-  groups ([polynomial Galois groups](../PolynomialGaloisGroups/README.md)).
+  groups ([polynomial Galois groups](../../Completed/PolynomialGaloisGroups/README.md)).
 - **No Sato–Tate statistics** (the Sato–Tate group of an Artin representation is its image, 7.4),
   no `ℓ`-adic image of an elliptic curve or modular form, no
   `p`-adic field family, no Hilbert weight-one dictionary, no abstract-group invariant of an image
@@ -2137,15 +2138,15 @@ The layer numbering is a dependency order. The useful extra information:
   Layer 2 (induced characters, Frobenius reciprocity), Layer 6 (the virtual-character ring, Artin
   and Brauer induction, elementary subgroups) and Layer 7 (projective representations and the
   lifting of a homomorphism to `PGL`).
-- From the [local fields and ramification roadmap](../LocalFieldsRamification/README.md): Layer 2
+- From the [local fields and ramification roadmap](../../Completed/LocalFieldsRamification/README.md): Layer 2
   (Frobenius of unramified extensions), Layer 3 (the lower and upper filtrations, Herbrand
   functions, Hasse–Arf) and Layer 4 (the tame quotient); from the
-  [local Galois groups roadmap](../LocalGaloisGroups/README.md): the conventions on `G_K` for a
+  [local Galois groups roadmap](../../Completed/LocalGaloisGroups/README.md): the conventions on `G_K` for a
   `p`-adic field and nothing else.
 - From the [completed number-field arithmetic roadmap](../../Completed/NumberFieldArithmetic/README.md):
   Layer 2 (`artinSymbol`, `artinHomAway`, the tower formula), Layer 4 (`relDiscr`), Layer 5 (the
   completion at a finite place, `decompositionHom`), Layer 6 (the global ramification groups).
-- From the [Chebotarev roadmap](../Chebotarev/README.md): `frobeniusPrimeSet`,
+- From the [Chebotarev roadmap](../../Completed/Chebotarev/README.md): `frobeniusPrimeSet`,
   `hasDirichletDensity_frobeniusPrimeSet`, `hasNaturalDensity_frobeniusPrimeSet`.
 - From the [`GL₂` automorphic representations roadmap](../GL2AutomorphicRepresentationsAndTransfer/README.md):
   R16.5.1 (the unfolding of the Hecke integral of a cusp form into local Whittaker zeta
@@ -2194,7 +2195,7 @@ The layer numbering is a dependency order. The useful extra information:
 - **Analytic consequences.** Nonvanishing on `Re s = 1`, zero-free regions, the Brauer–Siegel and
   Heilbronn–Aramata theorems, effective Chebotarev, and every estimate uniform in the conductor
   belong to the [analytic number theory roadmap](../AnalyticNumberTheoryPartI/README.md) and the
-  zeros roadmaps; Chebotarev density itself belongs to the [Chebotarev roadmap](../Chebotarev/README.md).
+  zeros roadmaps; Chebotarev density itself belongs to the [Chebotarev roadmap](../../Completed/Chebotarev/README.md).
 - **Finite-character analytic completion and Galois module structure.**
   [`ClassicalArithmeticCompletion`](../ClassicalArithmeticCompletion/README.md) §7.30 owns
   completedArtinLFunction on finite Galois characters, analyticArtinRootNumber, its
@@ -2212,7 +2213,7 @@ The layer numbering is a dependency order. The useful extra information:
   is built from, and the permutation group of the container up to conjugacy, never a letter or an
   index.
 - **Transitive-group classification.** The classification of transitive subgroups of `Sₙ` and
-  the data of `nTj` belong to the [polynomial Galois groups roadmap](../PolynomialGaloisGroups/README.md).
+  the data of `nTj` belong to the [polynomial Galois groups roadmap](../../Completed/PolynomialGaloisGroups/README.md).
 - **Sato–Tate groups as objects** — the ambient groups, the axioms, the statistics, and the
   weight-`0` degree-`1` groups `μ(n)` — belong to `SatoTateGroups`; the Sato–Tate group of an
   Artin representation of dimension `d` is its image group (7.4) read inside `U(d)` through a
