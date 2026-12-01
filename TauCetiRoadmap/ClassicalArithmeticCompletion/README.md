@@ -14265,6 +14265,7 @@ The supporting API comprises:
 
 - Its T-points are precisely units of reduced norm one, functorially in T.
 - After a splitting field, `SL₁(C)≅SL_d`.
+- For a central division algebra D over F of degree d, left multiplication in an F-basis of D embeds SL₁(D) in `GL_n`, n=d², as a closed subgroup equal to the norm-one group SL₁(D) of AdelicAlgebraicGroups AA.3.4, the Hopf-ideal quotient of the left regular `GL_n` whose points over an algebraic closure F̄ are the left multiplications by units of `D⊗F̄≅M_d(F̄)` of determinant one in `M_d`, that is of reduced norm one: the image is smooth with these F̄-points, and in characteristic zero they determine a reduced closed subgroup.
 - The norm-one group of a semisimple product is the product of the component norm-one groups.
 - Its adelic points identify with J(C)′=ker(Nrd), with compact-open order-unit factors.
 
@@ -14279,7 +14280,7 @@ To prove this, write each central-simple component as `M_r(D)`. For every r≥1 
 - For split C it agrees with the determinant-one matrix group from ReductiveGroups.
 - Over ℝ, SL₁(ℍ) is compact; it does not satisfy the archimedean noncompactness needed for strong approximation.
 
-*Needs:* TauCetiRoadmap.ReductiveGroupsPartII RG2.0a; [Reduced norm of a semisimple number-field algebra](#710-reduced-norm-of-a-semisimple-number-field-algebra); [TauCetiRoadmap.ReductiveGroups, layer 6 reductive and semisimple groups](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ReductiveGroups/README.md#layer-6-reductive-and-semisimple-groups); [TauCetiRoadmap.RepresentationTheory/SemisimpleAlgebras, layer 6 the brauer group and splitting fields](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/RepresentationTheory/SemisimpleAlgebras/README.md#layer-6-the-brauer-group-and-splitting-fields).
+*Needs:* TauCetiRoadmap.ReductiveGroupsPartII RG2.0a; TauCetiRoadmap.AdelicAlgebraicGroups AA.3.4 for the comparison with its SL₁(D); [Reduced norm of a semisimple number-field algebra](#710-reduced-norm-of-a-semisimple-number-field-algebra); [TauCetiRoadmap.ReductiveGroups, layer 6 reductive and semisimple groups](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ReductiveGroups/README.md#layer-6-reductive-and-semisimple-groups); [TauCetiRoadmap.RepresentationTheory/SemisimpleAlgebras, layer 6 the brauer group and splitting fields](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/RepresentationTheory/SemisimpleAlgebras/README.md#layer-6-the-brauer-group-and-splitting-fields).
 
 ### 7.27 Semilocal elimination preserves the determinant image
 
@@ -16885,9 +16886,9 @@ Simple modules and Artin–Wedderburn with its dimension formula (Layers1–2), 
 
 RG2.0.1 supplies the evaluation topology on affine group points, its functoriality and finite-generator comparison. Section 7.44 uses the same topology through the simple scoped definition needed for its signature. RG2.0a, “Weil restriction of an affine group scheme”, supplies restriction of scalars and the point-functor comparison used in §7.26; no second restriction-of-scalars construction is planned here.
 
-### From TauCetiRoadmap.AdelicAlgebraicGroups, AA.1.2 and AA.4.2
+### From TauCetiRoadmap.AdelicAlgebraicGroups, AA.1.2, AA.3.4 and AA.4.2
 
-AA.1.2 supplies the realization of adelic points as a restricted product of local points. AA.4.2 supplies the predicate `TauCetiRoadmap.AdelicAlgebraicGroups.Approximation.HasStrongApproximation`, its equivalence with density of `G(F)` away from `S`, the consequence `G(𝔸_F^S)=G(F)U` for every open subgroup `U`, and strong approximation for connected semisimple simply connected groups (`TauCetiRoadmap.AdelicAlgebraicGroups.Approximation.hasStrongApproximation_of_simplyConnected`). Section 7.44 restates the predicate and the theorem on the same point carrier and evaluation topology, through the simple definitions its signatures need, so its theorem follows from AA.4.2's; it adds preservation under finite products and applies the theorem to the norm-one groups of §7.26.
+AA.1.2 supplies the realization of adelic points as a restricted product of local points. AA.4.2 supplies the predicate `TauCetiRoadmap.AdelicAlgebraicGroups.Approximation.HasStrongApproximation`, its equivalence with density of `G(F)` away from `S`, the consequence `G(𝔸_F^S)=G(F)U` for every open subgroup `U`, and strong approximation for connected semisimple simply connected groups (`TauCetiRoadmap.AdelicAlgebraicGroups.Approximation.hasStrongApproximation_of_simplyConnected`). Section 7.44 restates the predicate and the theorem on the same point carrier and evaluation topology, through the simple definitions its signatures need, so its theorem follows from AA.4.2's; it adds preservation under finite products and applies the theorem to the norm-one groups of §7.26. AA.3.4 supplies the norm-one group SL₁(D) of a central division algebra D, the Hopf-ideal quotient of the left regular `GL_n` whose geometric points are the left multiplications by units of determinant one in `M_d`; §7.26 identifies its own SL₁(D) with it.
 
 ### From TauCetiRoadmap.LFunctions, Layers 3 and 5
 
