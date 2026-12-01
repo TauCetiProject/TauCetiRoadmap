@@ -13,8 +13,9 @@ the structure-preserving side of time integration. Its headline theorems are:
   IIIB and IIIC): their orders, their stability functions as Padé approximants, A-stability and,
   for Radau and Lobatto IIIC, L-stability;
 - nonlinear stability, on top of the algebraic and AN-stability theory of
-  NonlinearStabilityOfTimeSteppingSchemes §§1.1–1.3: B-stability implies AN-stability,
-  AN-stability implies A-stability when `1 − z A` is invertible on the closed left half-plane,
+  [NonlinearStabilityOfTimeSteppingSchemes](../NonlinearStabilityOfTimeSteppingSchemes/README.md)
+  §§1.1–1.3: B-stability implies AN-stability, AN-stability implies A-stability when `1 − z A`
+  is invertible on the closed left half-plane,
   the Burrage–Butcher criterion for small arguments, and for distinct nodes algebraic, B- and
   AN-stability coincide; Gauss, Radau IA, Radau IIA and Lobatto IIIC are algebraically stable
   while Lobatto IIIA and IIIB are not even AN-stable;
@@ -46,10 +47,11 @@ the simplifying assumptions and the Gauss, Radau IIA and Lobatto IIIA collocatio
 [LinearMultistepMethods](../LinearMultistepMethods/README.md), which supplies multistep methods
 and the root condition; and on [ExponentialIntegrators](../ExponentialIntegrators/README.md),
 which supplies the exponential Euler method and mild solutions in the non-parabolic setting; on
-the sibling roadmap MatrixFunctionsAndMatrixEquations (pull request #3256), which supplies the Padé
-polynomials of `e^z`; and on NonlinearStabilityOfTimeSteppingSchemes (pull request #3304), which
-supplies algebraic stability, the AN-stability function and their equivalence for distinct nodes.
-The leapfrog map of
+the sibling roadmap MatrixFunctionsAndMatrixEquations, which supplies the Padé polynomials of
+`e^z`; and on
+[NonlinearStabilityOfTimeSteppingSchemes](../NonlinearStabilityOfTimeSteppingSchemes/README.md),
+which supplies algebraic stability, the AN-stability function and their equivalence for distinct
+nodes. The leapfrog map of
 [LangevinAndHamiltonianMonteCarlo](../LangevinAndHamiltonianMonteCarlo/README.md) is recovered as
 a Strang splitting. The material is a synthesis of Hairer–Wanner, Hairer–Lubich–Wanner,
 Kunkel–Mehrmann and Hochbruck–Ostermann (see [References](#references)). Headlines that restate a
@@ -70,9 +72,10 @@ Layer 1 is complex analysis of rational approximations to `e^z` and uses only th
 polynomials of MatrixFunctionsAndMatrixEquations §4.1. Layer 2
 attaches Padé approximants to the six implicit families; it uses Layer 1, the stability function
 of OneStepMethodsForODEs §5 and the order theory of RungeKuttaOrderTheoryAndBSeries §§4–6.
-Layer 3 is the nonlinear stability theory; it uses NonlinearStabilityOfTimeSteppingSchemes
-§§1.1–1.3 and Layer 2 only for its examples. Layer 4 is
-linear algebra of matrix pencils and is independent of Layers 1–3. Layer 5 combines the order
+Layer 3 is the nonlinear stability theory; it uses
+[NonlinearStabilityOfTimeSteppingSchemes](../NonlinearStabilityOfTimeSteppingSchemes/README.md)
+§§1.1–1.3 and Layer 2 only for its examples. Layer 4 is linear algebra of matrix pencils and is
+independent of Layers 1–3. Layer 5 combines the order
 theory, the value of the stability function at infinity and the implicit function theorem for
 index-one problems; its multistep part uses LinearMultistepMethods §§1–3. Layer 6 is semigroup
 theory and uses the exponential Euler step of ExponentialIntegrators §3. Layers 7–9 are geometric
@@ -286,8 +289,9 @@ integral formula for the argument principle.
   `(s − 2, s)` approximant and are L-stable (HW, Theorem IV.5.5, p. 75, and Definition IV.3.7,
   p. 44).
   Route for all six: the order and the degree bounds of 2.2 make the quotient an approximant of
-  order `k + j`, hence the Padé pair by 1.1. The degrees drop below `s` where a row or column
-  vanishes: the last row of `A − 𝟙 bᵀ` (Radau IIA, Lobatto IIIA and IIIC) or its first column
+  order `k + j` with `stabDen` of value `1` at `0`, hence the Padé pair by the uniqueness under
+  `Q(0) = 1` of MatrixFunctionsAndMatrixEquations §4.1. The degrees drop below `s` where a row or
+  column vanishes: the last row of `A − 𝟙 bᵀ` (Radau IIA, Lobatto IIIA and IIIC) or its first column
   (Radau IA, Lobatto IIIB and IIIC) lowers the numerator by one each, the two together by two
   (Lobatto IIIC), as in the conditions (3.13)–(3.14) of HW, Proposition IV.3.8, p. 45; the first
   row of `A` (Lobatto IIIA) or its last column (Lobatto IIIB) lowers the denominator by one.
@@ -305,8 +309,8 @@ integral formula for the argument principle.
   rule) has `A` singular, yet `stabDen = 1 − z/2` has no zero on `Re z ≤ 0`, so A-stability in
   the sense of OneStepMethodsForODEs holds.
 
-*Needs:* 1.1, 1.3, 2.1, 2.2; OneStepMethodsForODEs §5.2; RungeKuttaOrderTheoryAndBSeries §6.5;
-Mathlib `Polynomial.shiftedLegendre`.
+*Needs:* 1.1, 1.3, 2.1, 2.2; MatrixFunctionsAndMatrixEquations §4.1; OneStepMethodsForODEs §5.2;
+RungeKuttaOrderTheoryAndBSeries §6.5; Mathlib `Polynomial.shiftedLegendre`.
 
 ## Layer 3: nonlinear stability
 
@@ -315,9 +319,10 @@ Mathlib `Polynomial.shiftedLegendre`.
 - `ButcherTableau.algStabMatrix` is `M = (b_i a_ij + b_j a_ji − b_i b_j)`, and
   `ButcherTableau.IsAlgebraicallyStable` is `b_i ≥ 0` with `M` positive semidefinite
   (`Matrix.PosSemidef`) (HW, Theorem IV.12.4 and Definition IV.12.5, p. 182): the definitions of
-  NonlinearStabilityOfTimeSteppingSchemes §1.1, which owns them together with the contractivity
-  of an algebraically stable method on dissipative fields in a real inner product space (HW,
-  Theorem IV.12.4, p. 182, after Burrage–Butcher and Crouzeix).
+  [NonlinearStabilityOfTimeSteppingSchemes](../NonlinearStabilityOfTimeSteppingSchemes/README.md)
+  §1.1, which owns them together with the contractivity of an algebraically stable method on
+  dissipative fields in a real inner product space (HW, Theorem IV.12.4, p. 182, after
+  Burrage–Butcher and Crouzeix).
 - `ButcherTableau.IsBStable` is HW, Definition IV.12.2, p. 181: contractivity on dissipative
   fields in every real inner product space. Algebraic stability implies B-stability by
   NonlinearStabilityOfTimeSteppingSchemes §1.1 applied in each space; this is a consequence, not
@@ -361,8 +366,8 @@ Mathlib `Polynomial.shiftedLegendre`.
 **Checks.**
 
 - The trapezoidal rule has `K(z₁, z₂) = (1 + z₁/2) / (1 − z₂/2)`; with `z₂ = 0` and `z₁ = −5` it
-  gives `1.5`, and `1 − A Z` has determinant `1`, so the invertibility clause does not exclude
-  the counterexample.
+  gives `−1.5`, of modulus `1.5`, and `1 − A Z` has determinant `1`, so the invertibility clause
+  does not exclude the counterexample.
 - `A = (1, 0; 0, −1)`, `b = (1, 0)`, `c = (0, 1)`: B-stable and AN-stable (the second stage does
   not enter the step) but not A-stable in the sense of OneStepMethodsForODEs, because
   `det (1 − z A)` vanishes at `z = −1` (OneStepMethodsForODEs §5.2, Check); this is why
@@ -659,7 +664,7 @@ Mathlib `Polynomial.shiftedLegendre`.
 ### 8.3 Bounds of the modified coefficients
 
 - `bwdEta κ μ` is `η = 2 max (κ, μ / (2 ln 2 − 1))`.
-- **Theorem** (`norm_modifiedCoeff_le`): under the bounds of 8.2,
+- **Theorem** (`norm_modifiedCoeff_le`): under the bounds of 8.2, with `d_1 = f` on `B_R(y₀)`,
   `‖f_j(y)‖ ≤ ln 2 · η M (η M j / R)^{j−1}` on `B_{R/2}(y₀)` (HLW, Theorem IX.7.5 and (7.8),
   p. 363, with the Cauchy estimate of Lemma IX.7.4, p. 362).
 
@@ -674,12 +679,12 @@ Mathlib `Polynomial.shiftedLegendre`.
 
 - `bwdH0` is `h₀ = R / (e η M)`, `bwdGamma` is `γ = e (2 + 1.65 η + μ)`, and
   `truncatedModifiedField d h N` is `f_1 + h f_2 + ⋯ + h^{N−1} f_N`.
-- **Theorem** (`exists_truncatedFlow_norm_sub_le`): if moreover `μ ≥ 1`, `0 < h ≤ h₀/4` and
-  `N = ⌊h₀/h⌋`, the solution of the truncated modified equation from `y₀` stays in `B_{R/2}(y₀)`
-  up to time `h` and differs from the step by at most `h γ M e^{−h₀/h}` (HLW, Theorem IX.7.6
-  with (7.12)–(7.13), p. 365). The hypothesis `μ ≥ 1` is used in the proof (p. 366, through
-  `η ≥ 5`) and holds for consistent methods; the theorem statement of the source leaves it
-  implicit.
+- **Theorem** (`exists_truncatedFlow_norm_sub_le`): under the hypotheses of 8.3 (with
+  `d_1 = f`), if moreover `μ ≥ 1`, `0 < h ≤ h₀/4` and `N = ⌊h₀/h⌋`, the solution of the truncated
+  modified equation from `y₀` stays in `B_{R/2}(y₀)` up to time `h` and differs from the step by
+  at most `h γ M e^{−h₀/h}` (HLW, Theorem IX.7.6 with (7.12)–(7.13), p. 365). The hypothesis
+  `μ ≥ 1` is used in the proof (p. 366, through `η ≥ 5`) and holds for consistent methods; the
+  theorem statement of the source leaves it implicit.
 
 **Checks.**
 
@@ -696,14 +701,14 @@ Mathlib `Polynomial.shiftedLegendre`.
   Hamiltonian with Lipschitz vector field on a finite-dimensional symplectic space, every
   coefficient `f_j` of the modified equation is the Hamiltonian vector field of a smooth `H_j`
   (HLW, Theorem IX.3.1, p. 343). On a vector space the integrability lemma applies globally.
-- **Theorem** (`norm_modifiedEnergy_sub_le`): if the bounds of 8.3 hold around every point of a
-  set `K`, a function `H̃` holomorphic and `Λ`-Lipschitz on the `R/2`-balls around `K` is a first
-  integral of the truncated modified field and is within `c h^p` of `H` on `K`, then along every
-  numerical orbit in `K` the drift of `H̃` after `n` steps is at most `n h γ M Λ e^{−h₀/h}`, and
-  for `n h ≤ e^{h₀/(2h)}` the drift of `H̃` is at most `γ M Λ e^{−h₀/(2h)}` and that of `H` at
-  most `2 c h^p + γ M Λ e^{−h₀/(2h)}`. This is the analytic core of HLW, Theorem IX.8.1 and its
-  proof, pp. 366–367, with `H̃` as data. Route: 8.4 at every point of the orbit and a telescoping
-  sum.
+- **Theorem** (`norm_modifiedEnergy_sub_le`): if the hypotheses of 8.4, with `d_1 = f`, hold
+  around every point of a set `K`, a function `H̃` holomorphic and `Λ`-Lipschitz on the
+  `R/2`-balls around `K` is a first integral of the truncated modified field and is within
+  `c h^p` of `H` on `K`, then along every numerical orbit in `K` the drift of `H̃` after `n` steps
+  is at most `n h γ M Λ e^{−h₀/h}`, and for `n h ≤ e^{h₀/(2h)}` the drift of `H̃` is at most
+  `γ M Λ e^{−h₀/(2h)}` and that of `H` at most `2 c h^p + γ M Λ e^{−h₀/(2h)}`. This is the
+  analytic core of HLW, Theorem IX.8.1 and its proof, pp. 366–367, with `H̃` as data. Route: 8.4
+  at every point of the orbit and a telescoping sum.
 - Long-time energy conservation for symplectic Runge–Kutta methods (HLW, Theorem IX.8.1, p. 367,
   after Benettin and Giorgilli) is a target of the same standing: for a symplectic method of
   order `p` with `∑ bᵢ = 1`, a Hamiltonian `H` on a finite-dimensional symplectic space whose
@@ -728,10 +733,14 @@ Mathlib `Polynomial.shiftedLegendre`.
 ### 9.1 Lie–Trotter and Strang
 
 - `strangStep` is `φ^{[1]}_{t/2} ∘ φ^{[2]}_t ∘ φ^{[1]}_{t/2}` with flows `TauCeti.flowOfLipschitz`.
-- **Theorem** (`lieTrotter_sub_flow_isBigO`): for globally Lipschitz `C²` fields the Lie–Trotter
-  splitting `φ^{[2]}_t ∘ φ^{[1]}_t` has local error `O(t²)` (HLW, (II.5.2), p. 47).
-- **Theorem** (`strangStep_sub_flow_isBigO`): for `C³` fields the Strang splitting has local
-  error `O(t³)` (HLW, (II.5.3), p. 47, and p. 48).
+- **Theorem** (`lieTrotter_sub_flow_isBigO`): for globally Lipschitz fields the Lie–Trotter
+  splitting `φ^{[2]}_t ∘ φ^{[1]}_t` has local error `O(t²)` (HLW, (II.5.2), p. 47). Route: by
+  Grönwall, a `K`-Lipschitz field has `‖φ_t y − y − t f(y)‖ ≤ K ‖f(y)‖ t² e^{K|t|} / 2`, so both
+  sides are `y + t (f₁ + f₂)(y) + O(t²)`; no smoothness is needed.
+- **Theorem** (`strangStep_sub_flow_isBigO`): for globally Lipschitz `C²` fields the Strang
+  splitting has local error `O(t³)` (HLW, (II.5.3), p. 47, and p. 48). Route: a `C²` field has
+  `φ_t y = y + t f + (t²/2) f′ f + O(t³)` locally uniformly in `y`, and the `t²` terms of the
+  composition add up to `(1/2) (f₁ + f₂)′ (f₁ + f₂)`.
 - `strangStep_neg_strangStep` (symmetry, `Φ_{−t} ∘ Φ_t = id`) is a proved sanity check: it is
   `Flow.map_add` three times.
 - The composition of Hamiltonian flows is symplectic, by the chain rule and
@@ -806,10 +815,11 @@ This roadmap owns:
 
 Boundaries:
 
-- MatrixFunctionsAndMatrixEquations (pull request #3256) §4.1 owns the Padé polynomials of `e^z`,
+- MatrixFunctionsAndMatrixEquations §4.1 owns the Padé polynomials of `e^z`,
   their order condition and their uniqueness under `Q(0) = 1`; 1.1 consumes them and adds the
   exact degrees, the leading term and uniqueness without the normalization.
-- NonlinearStabilityOfTimeSteppingSchemes (pull request #3304) §§1.1–1.3 owns the algebraic
+- [NonlinearStabilityOfTimeSteppingSchemes](../NonlinearStabilityOfTimeSteppingSchemes/README.md)
+  §§1.1–1.3 owns the algebraic
   stability matrix, algebraic stability, the AN-stability function, AN-stability, the
   contractivity of algebraically stable methods, the equivalence of algebraic and AN-stability
   for distinct nodes and BN-stability on `ℂ`; Layer 3 consumes them.
@@ -873,12 +883,12 @@ additive methods; the S-irreducible equivalence theorem; composition methods of 
 - §§6.1, 6.5: `collocationTableau`, `gaussNodePoly`, `radauIIANodePoly`, `lobattoIIIANodePoly`,
   copied verbatim, and the orders of the Gauss, Radau IIA and Lobatto IIIA methods (used in 2.3).
 
-### From MatrixFunctionsAndMatrixEquations (pull request #3256)
+### From MatrixFunctionsAndMatrixEquations
 
 - §4.1: `padeNum`, `padeDen`, copied verbatim; the order condition and the uniqueness under
-  `Q(0) = 1` (used in the routes of 1.1).
+  `Q(0) = 1` (used in the routes of 1.1 and 2.3).
 
-### From NonlinearStabilityOfTimeSteppingSchemes (pull request #3304)
+### From NonlinearStabilityOfTimeSteppingSchemes
 
 - §1.1: `ButcherTableau.algStabMatrix`, `ButcherTableau.IsAlgebraicallyStable`, copied verbatim;
   the contractivity of algebraically stable methods on dissipative fields in a real inner

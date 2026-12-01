@@ -960,8 +960,8 @@ theorem exists_rk_taylorCoeff_bound {s : ℕ} (T : ButcherTableau s) {f : E → 
           HasSum (fun j : ℕ ↦ h ^ (j + 1) • d (j + 1) y) (h • ∑ i, (T.b i : ℂ) • f (g i)) :=
   sorry
 
-/-- 8.3: Benettin–Giorgilli bounds of the modified coefficients:
-`‖f_j y‖ ≤ ln 2 η M (η M j / R)^{j-1}` on `B_{R/2}(y₀)`. -/
+/-- 8.3: Benettin–Giorgilli bounds of the modified coefficients: under the bounds of 8.2 with
+`d_1 = f` on `B_R(y₀)`, `‖f_j y‖ ≤ ln 2 η M (η M j / R)^{j-1}` on `B_{R/2}(y₀)`. -/
 theorem norm_modifiedCoeff_le {f : E → E} {d : ℕ → E → E} {y₀ : E} {R M κ μ : ℝ}
     (hR : 0 < R) (hM : 0 < M) (hκ₀ : 0 ≤ κ) (hμ₀ : 0 ≤ μ)
     (hf : DifferentiableOn ℂ f (closedBall y₀ (2 * R)))
@@ -973,7 +973,8 @@ theorem norm_modifiedCoeff_le {f : E → E} {d : ℕ → E → E} {y₀ : E} {R 
         Real.log 2 * bwdEta κ μ * M * (bwdEta κ μ * M * j / R) ^ (j - 1) :=
   sorry
 
-/-- 8.4: the exponentially small local error: for `μ ≥ 1`, `0 < h ≤ h₀ / 4` and
+/-- 8.4: the exponentially small local error: under the hypotheses of 8.3 (with `d_1 = f`), for
+`μ ≥ 1`, `0 < h ≤ h₀ / 4` and
 `N = ⌊h₀ / h⌋`, the solution of the truncated modified equation from `y₀` stays in
 `B_{R/2}(y₀)` up to time `h` and differs from the step by at most `h γ M e^{-h₀/h}`. -/
 theorem exists_truncatedFlow_norm_sub_le {f : E → E} {d : ℕ → E → E} {y₀ : E} {R M κ μ : ℝ}
@@ -991,7 +992,8 @@ theorem exists_truncatedFlow_norm_sub_le {f : E → E} {d : ℕ → E → E} {y�
   sorry
 
 /-- 8.5: the conditional energy estimate, the analytic core of long-time energy conservation,
-with the modified energy `H̃` as data. If the bounds of 8.3 hold around every point of `K`, a
+with the modified energy `H̃` as data. If the hypotheses of 8.4, with `d_1 = f`, hold around
+every point of `K`, a
 function `H̃` holomorphic and `Λ`-Lipschitz on the `R / 2`-balls around `K` is a first integral of
 the truncated modified field there and is within `c h^p` of `H` on `K`, then along every
 numerical orbit in `K` the drift of `H̃` is at most `n h γ M Λ e^{-h₀/h}`; over `n h ≤ e^{h₀/(2h)}`
@@ -1005,20 +1007,20 @@ theorem norm_modifiedEnergy_sub_le {f : E → E} {d : ℕ → E → E} {K : Set 
     (hd₁ : ∀ y₀ ∈ K, ∀ y ∈ ball y₀ R, d 1 y = f y)
     (hdM : ∀ y₀ ∈ K, ∀ j, 1 ≤ j → ∀ y ∈ ball y₀ R,
       ‖d j y‖ ≤ μ * M * (2 * κ * M / R) ^ (j - 1))
-    {h : ℝ} (hh : 0 < h) (hh₀ : h ≤ bwdH0 R M κ μ / 4) {Ht Hm : E → ℂ}
-    (hHt : ∀ y₀ ∈ K, DifferentiableOn ℂ Ht (ball y₀ R))
+    {h : ℝ} (hh : 0 < h) (hh₀ : h ≤ bwdH0 R M κ μ / 4) {Htilde H : E → ℂ}
+    (hHtilde : ∀ y₀ ∈ K, DifferentiableOn ℂ Htilde (ball y₀ R))
     (hcons : ∀ y₀ ∈ K, ∀ y ∈ closedBall y₀ (R / 2),
-      fderiv ℂ Ht y (truncatedModifiedField d h ⌊bwdH0 R M κ μ / h⌋₊ y) = 0)
-    (hLip : ∀ y₀ ∈ K, LipschitzOnWith Λ Ht (closedBall y₀ (R / 2)))
-    (hclose : ∀ y ∈ K, ‖Ht y - Hm y‖ ≤ c * h ^ p) {yn : ℕ → E}
+      fderiv ℂ Htilde y (truncatedModifiedField d h ⌊bwdH0 R M κ μ / h⌋₊ y) = 0)
+    (hLip : ∀ y₀ ∈ K, LipschitzOnWith Λ Htilde (closedBall y₀ (R / 2)))
+    (hclose : ∀ y ∈ K, ‖Htilde y - H y‖ ≤ c * h ^ p) {yn : ℕ → E}
     (hstep : ∀ n, yn (n + 1) = yn n + ∑' j : ℕ, ((h : ℂ) ^ (j + 1)) • d (j + 1) (yn n))
     (hK : ∀ n, yn n ∈ K) :
-    ∀ n : ℕ, ‖Ht (yn n) - Ht (yn 0)‖ ≤
+    ∀ n : ℕ, ‖Htilde (yn n) - Htilde (yn 0)‖ ≤
         n * h * bwdGamma κ μ * M * Λ * Real.exp (-(bwdH0 R M κ μ) / h) ∧
       (n * h ≤ Real.exp (bwdH0 R M κ μ / (2 * h)) →
-        ‖Ht (yn n) - Ht (yn 0)‖ ≤
+        ‖Htilde (yn n) - Htilde (yn 0)‖ ≤
             bwdGamma κ μ * M * Λ * Real.exp (-(bwdH0 R M κ μ) / (2 * h)) ∧
-          ‖Hm (yn n) - Hm (yn 0)‖ ≤
+          ‖H (yn n) - H (yn 0)‖ ≤
             2 * c * h ^ p + bwdGamma κ μ * M * Λ * Real.exp (-(bwdH0 R M κ μ) / (2 * h))) :=
   sorry
 
@@ -1059,17 +1061,18 @@ def strangStep (h₁ : LipschitzWith K₁ f₁) (h₂ : LipschitzWith K₂ f₂)
   TauCeti.flowOfLipschitz f₁ h₁ (t / 2)
     (TauCeti.flowOfLipschitz f₂ h₂ t (TauCeti.flowOfLipschitz f₁ h₁ (t / 2) y))
 
-/-- 9.1: the Lie–Trotter splitting has local error `O(t^2)`. -/
+/-- 9.1: the Lie–Trotter splitting of globally Lipschitz fields has local error `O(t^2)`; no
+smoothness is needed. -/
 theorem lieTrotter_sub_flow_isBigO (h₁ : LipschitzWith K₁ f₁) (h₂ : LipschitzWith K₂ f₂)
-    (hc₁ : ContDiff ℝ 2 f₁) (hc₂ : ContDiff ℝ 2 f₂) (y : E) :
+    (y : E) :
     (fun t ↦ TauCeti.flowOfLipschitz f₂ h₂ t (TauCeti.flowOfLipschitz f₁ h₁ t y) -
         TauCeti.flowOfLipschitz (fun x ↦ f₁ x + f₂ x) (h₁.add h₂) t y) =O[𝓝 0]
       fun t ↦ t ^ 2 :=
   sorry
 
-/-- 9.1: the Strang splitting has local error `O(t^3)`. -/
+/-- 9.1: the Strang splitting of globally Lipschitz `C²` fields has local error `O(t^3)`. -/
 theorem strangStep_sub_flow_isBigO (h₁ : LipschitzWith K₁ f₁) (h₂ : LipschitzWith K₂ f₂)
-    (hc₁ : ContDiff ℝ 3 f₁) (hc₂ : ContDiff ℝ 3 f₂) (y : E) :
+    (hc₁ : ContDiff ℝ 2 f₁) (hc₂ : ContDiff ℝ 2 f₂) (y : E) :
     (fun t ↦ strangStep h₁ h₂ t y -
         TauCeti.flowOfLipschitz (fun x ↦ f₁ x + f₂ x) (h₁.add h₂) t y) =O[𝓝 0]
       fun t ↦ t ^ 3 :=
