@@ -5,7 +5,11 @@ An umbrella `umbrellas/NAME.toml` names the roadmap areas (top-level directories
 `TauCetiRoadmap/`) that one goal needs; the library worker reads it for
 `--roadmap-only NAME`. Its target list `umbrellas/NAME-targets.md` breaks the goal into
 items, one per section or layer of a roadmap, each naming the items it needs; the worker
-reads it for `--roadmap-targets`. The worker's documentation defines both formats.
+reads it for `--roadmap-targets`. The worker's documentation defines both formats. With
+`--roadmap-only NAME` alone the worker draws from the members, and the root's area has no
+`sections`, so all of it is in scope; the work keeps to the items only with the target list,
+`tauceti work --roadmap-only NAME --roadmap-targets umbrellas/NAME-targets.md`, which is the
+invocation that honours `exclude_layers`.
 
 Every `umbrellas/*.toml` with a top-level key `root` is generated. `root` names a
 directory of `TauCetiRoadmap/`; the goal is what the roadmaps under it state, and
@@ -18,19 +22,29 @@ everything that this needs, read from the READMEs:
 - The text of a unit runs from its definition to the next heading of the same or a higher
   level; a bold label's text ends at the next heading or at the next bold label of the
   same or a higher level (fewer dots in its id).
-- A dependency comes only from a statement of dependency. A section needs what the
-  `*Needs:*` and `*Prerequisites:*` lines in its text name (a line runs to the end of its
-  paragraph): bare ids and `Layer k` are its own roadmap's, and citations
-  (`Name §1.2`, `Name §§1.1–1.3 and 2.4`, `Name Layers 3 and 5`, `Name A5.3`, ...) another
-  roadmap's; `Mathlib ...` and `Tau Ceti ...` name nothing, and stop the reading of local ids
-  only to the next `;`, sentence, list item, table row or cell, or blank line (an ordinary
-  sentence opener such as `The` or `For` is not taken for a name). A reference counts unless a
-  cue governs it: a negation right before it (`no Layer 6 input`, `without using §0.16`) or a
-  negated predicate right after it (`Layer 0 is not needed`), or a cue naming it a consumer (`§4.5
-  consumes it`, `used by §§4.4 and 4.5`). A cue acts on the reference it governs, never on the
-  rest of the sentence (`ASIDE_CUES`). A section without such a line
-  needs what the `Dependencies` subsection of its layer cites of other roadmaps. The rest of
-  the text (statements, routes, checks, examples, remarks) needs nothing.
+- A dependency comes only from a statement of dependency. A section needs what the `*Needs:*` and
+  `*Prerequisites:*` lines in its text name (a line runs to the end of its paragraph): bare ids
+  and `Layer k` are its own roadmap's, and citations (`Name §1.2`, `Name §§1.1–1.3 and 2.4`,
+  `Name Layers 3 and 5`, `Name §3.1 or §3.2`, `Name A5.3`, ...) another roadmap's. A parenthesis
+  that holds only ids is read as the list it holds (`(Layers 3 or 5)`); one after another
+  roadmap's id locates or details it (`Name A7.RegularL2 (§7.3)`) and is not read. An id followed
+  by `of Name` is that roadmap's alone (`§3.4 of Other`, `Name §2.1 or §3.4 of Other`), Name a
+  roadmap's name (`of_name`), not any capitalised word: `§2.1 of Fermat's last theorem` is the
+  citing roadmap's own §2.1, `Name §2.1 of Fermat's last theorem` Name's. A layer id may be
+  lettered (`Layer A`, `Layer PD`, `Layer ALS.F`) wherever it may be numeric, at any place of a
+  list or a range (`Name Layers B and 8`, `Name Layers A–C`); a range with a lettered end is the
+  layer headings of one level from one end to the other, in README order, and no unit carries a
+  lettered id, so a reference to one needs nothing. `Mathlib ...` and `Tau Ceti ...` name nothing,
+  and stop the reading of local ids only to the next `;`, sentence, list item, table row or cell,
+  or blank line (an ordinary sentence opener such as `The` or `For` is not taken for a name). A
+  reference counts unless a cue governs it: a negation right before it (`no Layer 6 input`,
+  `without using §0.16`) or a negated predicate right after it (`Layer 0 is not needed`), or a cue
+  naming it a consumer (`§4.5 consumes it`, `used by §§4.4 and 4.5`). A cue acts on the reference
+  it governs, never on the rest of the sentence (`ASIDE_CUES`); a list (references joined by `,`,
+  `and`, `or`) is governed whole, and so is a range, its ends and the ids between them
+  (`no Layers 3–6 input`, `§§2.1–2.4 consume it`, `used by Name Layers A–C`). A section without
+  such a line needs what the `Dependencies` subsection of its layer cites of other roadmaps. The
+  rest of the text (statements, routes, checks, examples, remarks) needs nothing.
 - A layer that has sections is not an item: no pull request completes it as such, it is
   done when its sections are. A need of it is a need of each of its sections (and of the
   sections of the layers nested in it); a unit's need of the layer it is in creates
@@ -49,6 +63,39 @@ everything that this needs, read from the READMEs:
   needs; its items are those units. Roadmaps under `Completed/` are known to the reader,
   so that their citations are read as citations, but they are never members or items,
   and a citation of one needs nothing.
+- An optional key `exclude_layers`, a list of layer titles, sets layers of the root's roadmaps
+  outside the goal: a layer under the root whose heading's title, what follows `Layer k` (`k` may
+  be lettered, `Layer A`, `Layer PD`) and the colon, full stop or dash after it, up to the end of
+  the heading (its final punctuation kept; a closing run of `#` is one after a space, as in
+  CommonMark, so `C#` keeps its `#`), equals one of the strings (case counts) is no part of the
+  goal, nor is any unit in its text, and what they need is not followed, so that a unit of another
+  roadmap that only they need is not in the goal either. A unit of the goal that needs one of them
+  is an error: the check fails, and so does `--fix`, which writes the files without that need;
+  both name it, as `--stats` does. So is a reference of a unit of the goal to a lettered layer
+  outside it (`Layer A`, `Name Layers B and 8`), which a cue sets aside as it does any reference.
+  Only a statement of dependency creates a need, so such a layer, or a section of one, named
+  elsewhere in the text (a paragraph that relates a result to the standard theory) is no error.
+  Nothing written in the text of such a layer creates a need of a unit of the goal: a section
+  without a `*Needs:*` line does not take the citations of a `Dependencies` subsection of an
+  excluded layer nested in its own. A layer of the goal whose units all lie in layers nested in it
+  that are outside the goal is a layer without sections: an item, which needs what the lines of
+  its text outside those layers name. The units of an excluded layer are no items of the target
+  list, but they stay in the root's area of the umbrella file, which has no `sections`: only
+  `--roadmap-targets` keeps the worker out of them. A title that matches no layer heading
+  excludes nothing and is no error; `--stats` names it.
+- A net under that check (`Goal.find_unread`) does not rely on the reader understanding the
+  sentence: in every statement of dependency of a roadmap of a member area, wherever it stands
+  (a `*Needs:*` or `*Prerequisites:*` paragraph, a list after its label included, a subsection
+  whose heading starts with `Dependencies`), an id that names a unit of an excluded layer (after
+  `Layer`, `§` or `Section`, in the list or range after it, the inside of a range included, or
+  alone with a dot or a letter) must be one the reader read there: as a need, as an error, or set
+  aside by a cue, at that very place. One that is not is an error of its own kind, which the check,
+  `--fix` and `--stats` report. The net reads the text as it shows (emphasis, code font and links
+  left out, signs in any case) and takes no number of a paper for a roadmap's (`Theorem 2.1`,
+  `Lee I §2.2`). Both are a lint, not a proof: they read English by rules of thumb, catch the
+  ordinary ways such a dependency gets written and are known to err both ways;
+  `.github/scripts/README.md` lists what they are known to miss and to report wrongly. A fenced
+  code block in a statement is an example: neither reads it.
 - An item is named `<Roadmap>.<id>` (`<Roadmap>.Layer<k>` for a layer) from its README
   alone, so that a citation added or removed elsewhere never renames it: by the id its
   heading or label starts with (the other ids of the line, such as `(A1.1)`, are aliases
@@ -71,15 +118,19 @@ dependency that survives: none is left out because another need implies it, sinc
 be done (merged, or ticked) out of order. `serves:` names the roadmaps under the root whose
 units need the item directly.
 
-Regeneration keeps what an operator records in the target list: an item's mark (`[x]`,
-`[~]`) and the clauses of its trailing group the generator does not write (`partial: #N`),
-by slug, the clauses placed before `needs:`. Check mode compares the file with what
-generation from the READMEs and that recorded state gives, so a change that only ticks
-items passes. A slug that is no longer an item loses its state, and `--fix` and `--stats`
-name it.
+The umbrella file's `description`, `goal`, `root` and `exclude_layers` are written by hand and
+kept as they are. Regeneration also keeps what an operator records in the target list: an
+item's mark (`[x]`, `[~]`) and the clauses of its trailing group the generator does not write
+(`partial: #N`), by slug, the clauses placed before `needs:`. Check mode compares the file
+with what generation from the READMEs and that recorded state gives, so a change that only
+ticks items passes. A slug that is no longer an item loses its state, and `--fix` and
+`--stats` name it.
 
-    python3 .github/scripts/gen_umbrella.py           # check: exit 1 if a file is stale
-    python3 .github/scripts/gen_umbrella.py --fix     # write the files
+    python3 .github/scripts/gen_umbrella.py           # check: exit 1 if a file is stale, if a
+                                                      # goal needs a unit of an excluded layer,
+                                                      # or if a statement names one unread
+    python3 .github/scripts/gen_umbrella.py --fix     # write the files; exit 1, the files written
+                                                      # all the same, in the last two cases
     python3 .github/scripts/gen_umbrella.py --stats   # counts and problems; writes nothing
 
 It reads only this checkout and needs Python 3.11 or later, for `tomllib`.
@@ -111,10 +162,11 @@ UNRESOLVED_SHOWN = 20
 # --- the citation reader -----------------------------------------------------------------------
 #
 # The base pattern reads a roadmap's name followed by its FIRST id: `Name §1.2`, `Name §§1.2`,
-# `Name Layer 3`, `Name A1.2`. `read_citations` reads on from the end of each match: lists
-# (`, 2.3`, ` and 3.5`, `, and §3.5`, `, Layers 4, 5`), ranges (`§§2.1–2.9`, `AL.3.2.1–AL.3.3.2`),
-# clause labels (`6.2a (a)`) and a list wrapped onto the next line. It also reads starts the base
-# pattern misses, each with its own form:
+# `Name Layer 3`, `Name Layer A`, `Name A1.2`. `read_citations` reads on from the end of each match:
+# lists (`, 2.3`, ` and 3.5`, ` or §3.5`, `, Layers 4, 5`, `Layers B and 8`), ranges (`§§2.1–2.9`,
+# `AL.3.2.1–AL.3.3.2`, `Layers A–C`), clause labels (`6.2a (a)`) and a list wrapped onto the next
+# line. A layer id may be lettered (`A`, `PD`, `ALS.F`) wherever it may be numeric. It also reads
+# starts the base pattern misses, each with its own form:
 #   bare      `Name 1.4, 4.4`, `Name SR.5.2`, `Name C.6`, `Name 7a`, `Name K3` (no section sign)
 #   lowlayer  `Name layer 9`
 #   paren     `Name (§§1.9, 2.49)`
@@ -127,8 +179,12 @@ UNRESOLVED_SHOWN = 20
 # further `.n` parts: `AI.0:integral.1`, `Layer AI.0:integral`, `E5:cotangent-export.2`.
 COLON_PART = r":[a-z]+(?:-[a-z]+)*(?:\.[0-9A-Za-z](?:[\w.]*[0-9A-Za-z])?)?"
 COLON = r"(?:" + COLON_PART + r")*"
-CITE_TAIL = (r",?\s+(?:§§?\s?(?P<sec>[0-9A-Za-z](?:[\w.]*[0-9A-Za-z])?" + COLON + r")|Layers?\s+(?P<layer>\d+)"
-             r"|(?P<pre>[A-Z]{1,3}\d+(?:\.[0-9A-Za-z]+)+" + COLON + r"))")
+# a lettered layer id (`A`, `PD`, `ALS.F`): capital letters in dot-separated parts, followed by no
+# word character, nor by a dot or a hyphen and one (`A.1`, `AG2`, `C-1`, `B-modules` are none)
+LETTERED_ID = r"[A-Z]+(?:\.[A-Z]+)*" + COLON + r"(?![\w]|[.\-]\w)"
+LETTERED_ID_RE = re.compile(LETTERED_ID)
+CITE_TAIL = (r",?\s+(?:§§?\s?(?P<sec>[0-9A-Za-z](?:[\w.]*[0-9A-Za-z])?" + COLON + r")|Layers?\s+(?P<layer>\d+|"
+             + LETTERED_ID + r")|(?P<pre>[A-Z]{1,3}\d+(?:\.[0-9A-Za-z]+)+" + COLON + r"))")
 TOK = r"[0-9A-Za-z](?:[0-9A-Za-z.]*[0-9A-Za-z])?" + COLON    # an id after a separator (no `_`, no `-`)
 HYPH = r"[A-Z]{1,4}-[A-Z]{0,2}\d+[a-z]?(?:\.\d+[a-z]?)*(?![\w-]|\.\w)"   # `OI-B30`, `C-1.1`
 SIGNED_TOK = r"[0-9A-Za-z](?:[\w.]*[0-9A-Za-z])?" + COLON   # an id after a section sign
@@ -137,8 +193,8 @@ CLAUSE = re.compile(r"[ \t]?\((?:[a-z]|[ivx]{1,5}|\d{1,2}|[a-z]?\d?′{1,2}|[a-z
 # a descriptive parenthetical inside a list, attached or after a space, over a line break but not a
 # paragraph
 ASIDE = re.compile(r"[ \t]?\((?:[^()\n]|\n(?![ \t]*\n))*\)")
-LIST_SEP = re.compile(r"(?:," + GAP + r"(?:and" + GAP + r")?|(?:[ \t]+|[ \t]*\n[ \t]*)and" + GAP
-                      + r"|[ \t]*&[ \t]*)")   # `and` may open a wrapped line, not a quote
+LIST_SEP = re.compile(r"(?:," + GAP + r"(?:(?:and|or)" + GAP + r")?|(?:[ \t]+|[ \t]*\n[ \t]*)(?:and|or)" + GAP
+                      + r"|[ \t]*&[ \t]*)")   # `and`, `or` may open a wrapped line, not a quote
 RANGE_SEP = re.compile(r"(?:[ \t]*–" + GAP + r"|-)")
 SIGN = re.compile(r"§§?[ \t]?")
 LAYER_WORD = re.compile(r"[Ll]ayers?[ \t]+")
@@ -146,12 +202,14 @@ OWN_AFTER = re.compile(r"[ \t]+(?:(?:of|in)[ \t]+(?:this|the[ \t]+present)\b|her
 LETTERS = re.compile(r"^[A-Za-z]*")
 # `3`, `6A`, `7c`, `AL.2`, `SR.2a`, `AI.0:integral`
 LAYER_ID = r"(?:[A-Z]{1,4}\.?)?\d+(?:\.\d+)*[A-Za-z]{0,2}(?![\w])" + COLON
+LAYER_ANY = r"(?:" + LAYER_ID + "|" + LETTERED_ID + ")"      # a layer id, numeric or lettered
 # The base pattern reads `Layers?\s+(\d+)` with no boundary after the digits: `Layer 6A` is Layer 6.
 LAYER_SUFFIX = re.compile(r"(?:(?:\.\d+)*[A-Za-z]{1,2}(?![\w])|(?:\.\d+)+(?![\w]))" + COLON
                           + r"|(?:" + COLON_PART + r")+")
 SIGNED_TOK_RE = re.compile(SIGNED_TOK)
 TOK_RE = re.compile(TOK)
 LAYER_ID_RE = re.compile(LAYER_ID)
+LAYER_ANY_RE = re.compile(LAYER_ANY)
 HYPH_OR_TOK_RE = re.compile(HYPH + "|" + TOK)
 WORDS = re.compile(r"[A-Za-z0-9]+")
 
@@ -182,14 +240,16 @@ def cited_id(m: re.Match) -> tuple[str, bool]:
 class Cite:
     """One id a README cites: `line` is where the id is written, `pos` the offset in the README
     where the citation begins (the roadmap's name, or the sign of `§3.4 of Name`); `form` records
-    how it was read."""
+    how it was read; `end`, when the citation's text goes on past its ids, is where it ends (after
+    the name of `§3.4 of Name`, after the closing quote of `Name, "Layer 9: ..."`)."""
 
-    __slots__ = ("citer", "line", "pos", "cited", "kind", "id", "form", "range_of", "at")
+    __slots__ = ("citer", "line", "pos", "cited", "kind", "id", "form", "range_of", "at", "end")
 
-    def __init__(self, citer, line, pos, cited, kind, ident, form, range_of=None, at=None):
+    def __init__(self, citer, line, pos, cited, kind, ident, form, range_of=None, at=None, end=None):
         self.citer, self.line, self.pos, self.cited = citer, line, pos, cited
         self.kind, self.id, self.form, self.range_of = kind, ident, form, range_of
         self.at = at                     # the offset of the id itself, when it is written there
+        self.end = end
 
 
 def _line_of(starts: list[int], pos: int) -> int:
@@ -207,9 +267,27 @@ def _accept(tok: str, prev: str, kind: str, signed: bool) -> bool:
     return prefix(tok) == prefix(prev) or (signed and "." in tok)
 
 
-def _continue(text: str, pos: int, first: str, kind: str, signed: bool):
+def of_name(alt: str) -> str:
+    """`of Name` after a reference, Name one of the roadmaps of the alternation `alt`, plain, after
+    `the roadmap`, or in bold (`§3.4 of Name`, `of Name's`, `of **Name**`): the one test of whether `of`
+    and the word after it name a roadmap. The reverse form (`§3.4 of Name`) reads the reference before
+    it as that roadmap's, and a list leaves such a reference to it (`read_citations`); before `of` and
+    any other word (`§2.1 of Fermat's last theorem`, `of Alphabet`) the list goes on."""
+    return r"[ \t]+of[ \t]+(?:the[ \t]+roadmap[ \t]+)?(?:\*\*)?(" + alt + r")\b(?:\*\*)?"
+
+
+# what may come between an id and `of Name`: the rest of a range the id opens (`R2–R3 of Name`)
+OF_NAME_LEAD = r"(?:(?:[ \t]*–[ \t]*|-)(?:§§?[ \t]?)?" + TOK + r")?"
+
+
+def _continue(text: str, pos: int, first: str, kind: str, signed: bool, before_of: re.Pattern | None = None):
     """The ids that continue a citation whose first id ends at `pos`:
-    [(kind, id, start, range_of, how)]."""
+    [(kind, id, start, range_of, how)]. In a list or a range of layers an id may be numeric or
+    lettered (`Layers B and 8`, `Layers 3 and PD`, `Layers A–C`). A parenthesis after an id is an
+    aside the list goes on after (`Name Layer 4 (§4.1, the refinement), Layer 6`): it locates the id
+    or picks parts of it (`Name A7.RegularL2 (§7.3)`), and its ids are not read. An id followed by
+    `of Name`, `before_of` (`of_name`), is left to that form (`Name §2.1 or §3.4 of Other` is Other's
+    §3.4)."""
     out, prev = [], first
     while True:
         p = pos
@@ -221,8 +299,12 @@ def _continue(text: str, pos: int, first: str, kind: str, signed: bool):
         if r:
             q = r.end()
             s = SIGN.match(text, q)
-            t = (SIGNED_TOK_RE if s else TOK_RE).match(text, s.end() if s else q)
-            if t and _accept(t.group(0), prev, kind, signed or bool(s)) and not OWN_AFTER.match(text, t.end()):
+            # a spaced dash before a lettered id is a dash of the sentence (`Layer 9 – A priori bounds`)
+            lettered = LETTERED_ID_RE.match(text, q) if kind == "layer" and not s and r.group(0).strip() == \
+                r.group(0) else None
+            t = lettered or (SIGNED_TOK_RE if s else TOK_RE).match(text, s.end() if s else q)
+            if t and (lettered or _accept(t.group(0), prev, kind, signed or bool(s))) \
+                    and not OWN_AFTER.match(text, t.end()) and not (before_of and before_of.match(text, t.end())):
                 out.append((kind, t.group(0).rstrip("."), t.start(), prev, "range"))
                 prev, pos = t.group(0), t.end()
                 continue
@@ -241,18 +323,22 @@ def _continue(text: str, pos: int, first: str, kind: str, signed: bool):
             new_kind, new_signed = kind, signed
             s = SIGN.match(text, q)
             lw = LAYER_WORD.match(text, q)
+            lettered = None
             if s:
                 q, new_kind, new_signed = s.end(), "section", True
                 t = SIGNED_TOK_RE.match(text, q)
             elif lw:
                 q, new_kind = lw.end(), "layer"
-                t = LAYER_ID_RE.match(text, q)
+                t = LAYER_ANY_RE.match(text, q)
             else:
-                t = HYPH_OR_TOK_RE.match(text, q)
-            if not t or OWN_AFTER.match(text, t.end()):
+                lettered = LETTERED_ID_RE.match(text, q) if kind == "layer" else None
+                lettered = None if lettered and sep.group(0).strip() == "," and \
+                    LETTERED_IN_PROSE.match(text, lettered.end()) else lettered
+                t = lettered or HYPH_OR_TOK_RE.match(text, q)
+            if not t or OWN_AFTER.match(text, t.end()) or before_of and before_of.match(text, t.end()):
                 continue
             tok = t.group(0).rstrip(".")
-            if (s or lw) and has_digit(tok) or _accept(tok, prev, kind, signed):
+            if s and has_digit(tok) or lw or lettered or _accept(tok, prev, kind, signed):
                 out.append((new_kind, tok, t.start(), None, "explicit" if (s or lw) else "implicit"))
                 kind, signed, prev, pos = new_kind, new_signed, tok, t.end()
                 break
@@ -263,23 +349,23 @@ def _continue(text: str, pos: int, first: str, kind: str, signed: bool):
 def extra_patterns(names) -> list[tuple[str, re.Pattern]]:
     alt = name_alternation(names)
     return [
-        ("lowlayer", re.compile(r"\b(" + alt + r")\b,?[ \t]+layers?[ \t]+(?P<layer>" + LAYER_ID + ")")),
+        ("lowlayer", re.compile(r"\b(" + alt + r")\b,?[ \t]+layers?[ \t]+(?P<layer>" + LAYER_ANY + ")")),
         ("prefixlayer", re.compile(r"\b(" + alt + r")\b,?[ \t]+Layers?[ \t]+(?P<layer>[A-Z]{1,4}\.?\d+(?:\.\d+)*"
                                    r"[A-Za-z]{0,2}(?![\w])" + COLON + r")")),
         ("bare", re.compile(r"\b(" + alt + r")\b(?:,[ \t]+(?=[A-Z]{1,4}\.?\d)|[ \t]+)(?P<tok>" + HYPH + "|" + TOK + r")(?![\w])")),
         ("paren", re.compile(r"\b(" + alt + r")\b[ \t]+\((?:§§?[ \t]?(?P<sec>" + SIGNED_TOK + r")|Layers?[ \t]+"
-                             r"(?P<layer>" + LAYER_ID + "))")),
+                             r"(?P<layer>" + LAYER_ANY + "))")),
         ("marked", re.compile(r"(?:\*\*|`)(?:[A-Za-z]+/)?(" + alt + r")(?:\*\*|`),?[ \t]+\(?(?:§§?[ \t]?(?P<sec>"
-                              + SIGNED_TOK + r")|Layers?[ \t]+(?P<layer>" + LAYER_ID + "))")),
+                              + SIGNED_TOK + r")|Layers?[ \t]+(?P<layer>" + LAYER_ANY + "))")),
         # `Name (its Conventions and Layers SR.0–SR.5)`, `Name (Conventions, and Layer AG2.0, ...)`
         ("conventions", re.compile(r"\b(" + alt + r")\b,?[ \t]+\(?(?:its[ \t]+)?Conventions,?[ \t]+and[ \t]+"
                                    r"(?:§§?[ \t]?(?P<sec>" + SIGNED_TOK + r")|Layers?[ \t]+(?P<layer>"
-                                   + LAYER_ID + "))")),
+                                   + LAYER_ANY + "))")),
         # `Name, "Layer 9: the Cartan, ..."`: a heading quoted after the name
         ("quoted", re.compile(r"\b(" + alt + r")\b,?[ \t]+\"(?:§§?[ \t]?(?P<sec>" + SIGNED_TOK + r")|Layers?[ \t]+"
-                              r"(?P<layer>" + LAYER_ID + "))")),
-        ("reverse", re.compile(r"(?:§[ \t]?(?P<sec>" + SIGNED_TOK + r")|\bLayer[ \t]+(?P<layer>" + LAYER_ID
-                               + r"))[ \t]+of[ \t]+(?:the[ \t]+roadmap[ \t]+)?(" + alt + r")\b")),
+                              r"(?P<layer>" + LAYER_ANY + "))")),
+        ("reverse", re.compile(r"(?:§[ \t]?(?P<sec>" + SIGNED_TOK + r")|\bLayer[ \t]+(?P<layer>" + LAYER_ANY
+                               + r"))" + of_name(alt))),
     ]
 
 
@@ -309,11 +395,21 @@ def _bare_ok(tok: str) -> bool:
     return bool(re.fullmatch(r"[A-Z]{1,4}(?:\.[A-Z]+)*\.?\d+[a-z]?(?:\.\d+[a-z]?)*(?:\.[A-Z]{1,3})?", tok))
 
 
+# the rest of a quoted heading, to its closing quote, over line breaks but not a blank line
+QUOTE_END = re.compile(r'(?:[^"\n]|\n(?![ \t]*\n))*"')
+
+
+def present_names(text: str, names: set[str], citer: str) -> set[str]:
+    """The roadmaps among `names` whose name occurs in the README `text` of `citer`, `citer` excepted:
+    those its citations, and `of Name` (`of_name`), may name."""
+    return (set(WORDS.findall(text)) & names) - {citer}
+
+
 def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
     """Every id the README `text` of `citer` cites among the roadmaps `names`, one Cite per
     occurrence. Only names that occur in the text can match, so the patterns are built from
     those, and only lines holding one of them are scanned."""
-    present = (set(WORDS.findall(text)) & names) - {citer}
+    present = present_names(text, names, citer)
     if not present:
         return []
     lines = text.split("\n")
@@ -329,6 +425,7 @@ def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
             i = text.find(n, i + 1)
     hit = sorted(hit)
     pattern = cite_pattern(present)
+    before_of = re.compile(OF_NAME_LEAD + of_name(name_alternation(present)))   # left to the reverse form
     out: list[Cite] = []
     taken: set[int] = set()                      # offsets of names already read
     for no in hit:
@@ -341,11 +438,13 @@ def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
             ext = LAYER_SUFFIX.match(line, m.end()) if layer else None
             if ext:                                      # `Layer 6A`: the base pattern read `6`
                 first, end, form = first + ext.group(0), m.end() + len(ext.group(0)), "base+suffix"
+            if before_of.match(line, end):               # `Name, §3.4 of Other`: Other's (the reverse form)
+                continue
             at = off + m.start()
             first_at = off + m.start("layer" if layer else "sec" if m.group("sec") else "pre")
             out.append(Cite(citer, no, at, m.group(1), kind, first, form, None, first_at))
             op = opener(m.group(0))
-            for k, ident, p, rng, how in _continue(text, off + end, first, kind, bool(m.group("sec"))):
+            for k, ident, p, rng, how in _continue(text, off + end, first, kind, bool(m.group("sec")), before_of):
                 out.append(Cite(citer, _line_of(starts, p), at, m.group(1), k, ident, f"list/{how}/{op}", rng, p))
     # a citation wrapped across one line break inside a paragraph (`... InductionRestriction` /
     # `Layer 2; ...`): the base pattern on the text with line breaks as spaces (same offsets)
@@ -365,10 +464,12 @@ def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
         ext = LAYER_SUFFIX.match(text, m.end()) if layer else None
         if ext:
             first, end = first + ext.group(0), m.end() + len(ext.group(0))
+        if before_of.match(text, end):
+            continue
         first_at = m.start("layer" if layer else "sec" if m.group("sec") else "pre")
         out.append(Cite(citer, ln, m.start(), m.group(1), kind, first, "wrapped", None, first_at))
         op = opener(m.group(0))
-        for k, ident, p, rng, how in _continue(text, end, first, kind, bool(m.group("sec"))):
+        for k, ident, p, rng, how in _continue(text, end, first, kind, bool(m.group("sec")), before_of):
             out.append(Cite(citer, _line_of(starts, p), m.start(), m.group(1), k, ident, f"wrapped+list/{how}/{op}",
                             rng, p))
     for form, pat in extra_patterns(present):
@@ -393,13 +494,17 @@ def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
                     kind, first, signed, end, group = "layer", m.group("layer"), False, m.end("layer"), "layer"
                 else:
                     kind, first, signed, end, group = "section", m.group("sec").rstrip("."), True, m.end("sec"), "sec"
+                if form != "reverse" and before_of.match(line, end):
+                    continue
                 taken.add(npos)
                 at = off + m.start()
-                out.append(Cite(citer, no, at, name, kind, first, form, None, off + m.start(group)))
+                close = QUOTE_END.match(text, off + end) if form == "quoted" else None
+                stop = off + m.end() if form == "reverse" else close.end() if close else None
+                out.append(Cite(citer, no, at, name, kind, first, form, None, off + m.start(group), stop))
                 if form == "reverse":
                     continue
                 op = opener(m.group(0))
-                for k, ident, p, rng, how in _continue(text, off + end, first, kind, signed):
+                for k, ident, p, rng, how in _continue(text, off + end, first, kind, signed, before_of):
                     out.append(Cite(citer, _line_of(starts, p), at, name, k, ident, f"{form}+list/{how}/{op}", rng, p))
     return out
 
@@ -502,7 +607,9 @@ def drop_ambiguous(cites: list[Cite], own_ids: set[str]) -> list[Cite]:
 
 # --- where a README defines an id --------------------------------------------------------------
 
-HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
+# an ATX heading; as in CommonMark, a closing run of `#` is one preceded by a space or a tab, or the
+# whole text: `## Layer 1: C#` is titled `Layer 1: C#`, `## Layer 1: C ##` is titled `Layer 1: C`
+HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*(?:(?<=[ \t])#+)?\s*$")
 BOLD = re.compile(r"^\s*(?:[-*+]\s+|\d+\.\s+)?\*\*(.+?)\*\*(.*)$")
 FENCE = re.compile(r"^\s*(```|~~~)")
 KEYWORD = r"(?:(?:Layer|Section|Part|Step|Stage|Target|Theorem|Appendix)\s+)"
@@ -763,7 +870,7 @@ class Readme:
             i, m = found
             return rows[i][0], lines[rows[i][0] - 1], m.group(1), "paragraph-paren"
         parent, _, last = ident.rpartition(".")
-        if parent and last.isdigit():
+        if parent and last.isdecimal():
             n = int(last)
             heads = sorted({i for k in ("hplain", "hkey", "bplain", "bkey") for i in idx[k].get(parent, ())})
             for i in heads:
@@ -784,14 +891,18 @@ class Readme:
 
     def expand_range(self, a: str, b: str, layer: bool) -> list[str] | None:
         """The ids of a range `a–b`: for layers the layer headings from a to b at the level of a,
-        with the letter prefix of a and b; for sections the ids of the same shape (number of
-        dot-separated parts, letter prefix) that the README defines between a and b, in order."""
+        with the letter prefix of a and b, or, when an end is lettered (`Layers A–C`, `Layers F–3`),
+        every layer heading from a to b at that level, lettered ids having no order but the README's;
+        for sections the ids of the same shape (number of dot-separated parts, letter prefix) that the
+        README defines between a and b, in order."""
         if layer:
-            if prefix(a) != prefix(b):
+            lettered = not (has_digit(a) and has_digit(b))
+            if not lettered and prefix(a) != prefix(b):
                 return None
             heads = []
             for no, kind, label, _ in self.rows:
-                m = re.match(r"\s*Layers?\s+(" + LAYER_ID + r")", label) if kind == "heading" else None
+                m = re.match(r"\s*Layers?\s+(" + (LAYER_ANY if lettered else LAYER_ID) + r")", label) \
+                    if kind == "heading" else None
                 if m:
                     src = self.lines[no - 1]
                     heads.append((no, m.group(1), len(src) - len(src.lstrip("#"))))
@@ -800,8 +911,8 @@ class Readme:
                 return None
             out = []
             for no, i, lvl in heads:
-                if pos[a][0] <= no <= pos[b][0] and lvl == pos[a][1] and prefix(i) == prefix(a) and i not in out \
-                        and id_key(a) <= id_key(i) <= id_key(b):
+                if pos[a][0] <= no <= pos[b][0] and lvl == pos[a][1] and i not in out \
+                        and (lettered or prefix(i) == prefix(a) and id_key(a) <= id_key(i) <= id_key(b)):
                     out.append(i)
             return out
         da, db = self.find_definition(a, False), self.find_definition(b, False)
@@ -859,7 +970,7 @@ def present(rd: Readme, token: str, layer: bool = False) -> bool:
     if re.search(r"(?<![\w.])" + re.escape(token) + r"(?![\w])", rd.text):
         return True
     parent, _, last = token.rpartition(".")
-    return bool(parent and last.isdigit()) and _enumerated(rd, parent, int(last))
+    return bool(parent and last.isdecimal()) and _enumerated(rd, parent, int(last))
 
 
 def defined(rd: Readme, token: str, layer: bool = False) -> bool:
@@ -871,7 +982,7 @@ def defined(rd: Readme, token: str, layer: bool = False) -> bool:
         if any(not FOREIGN.search(line[:m.start()].rstrip("§ ")) for m in tok.finditer(line)):
             return True
     parent, _, last = token.rpartition(".")
-    return not layer and bool(parent and last.isdigit()) and _enumerated(rd, parent, int(last))
+    return not layer and bool(parent and last.isdecimal()) and _enumerated(rd, parent, int(last))
 
 
 def why_unresolved(rd: Readme, ident: str, layer: bool) -> str:
@@ -959,13 +1070,17 @@ class Ref:
     an id of the README's own roadmap on a `*Needs:*` or `*Prerequisites:*` line; `pos` is where it
     begins in the
     README. `target` is None when the id does not resolve (`why` then holds what the report
-    needs to say why) or names a completed roadmap (`why` is "completed")."""
+    needs to say why) or names a completed roadmap (`why` is "completed"). A reference to a
+    lettered layer (`Layer A`), which no unit carries, has no target: `heading` holds the roadmap
+    and the line that defines the layer."""
 
-    __slots__ = ("pos", "target", "key", "citation", "where", "what", "why")
+    __slots__ = ("pos", "target", "key", "citation", "where", "what", "why", "heading", "span")
 
-    def __init__(self, pos, target, key, citation, where, what, why=None):
+    def __init__(self, pos, target, key, citation, where, what, why=None, heading=None):
         self.pos, self.target, self.key, self.citation = pos, target, key, citation
         self.where, self.what, self.why = where, what, why     # `Citer:line` and the id as cited
+        self.heading = heading
+        self.span = (pos, pos)          # the text of the occurrence: its id, or the range it is inside
 
 
 class Roadmap:
@@ -979,6 +1094,8 @@ class Roadmap:
         self.needs: list[tuple[int, int, int]] = []    # (line, start, end) of each *Needs:* text
                                                        # (or *Prerequisites:* text)
         self.statements: dict[tuple[str, int], list] = {}   # (source, start) -> its clauses
+        self.cite_spans: list[tuple[int, int, str]] = []    # (start, end, roadmap) of each citation
+        self.plain = ""                                     # the text as `Tree.refs` reads it
         self._heads = self._kinds = self._deps = self._leading = None
 
     def heading_rows(self) -> list[tuple[int, int]]:
@@ -1238,6 +1355,15 @@ def own_label(label: str) -> tuple[str, str] | None:
     return None
 
 
+def layer_heading_id(label: str) -> str | None:
+    """The id of a heading that starts with `Layer` and an id, numeric (the id `own_label` reads
+    there) or lettered (`Layer A`, `Layer PD`, `Layer ALS.F`, `LETTERED_ID`), which `own_label` does
+    not take, since no unit carries such an id; None for any other heading."""
+    ids = [c for c in _start_candidates(label, LAYER_LEAD, False)
+           if c[-1].isalnum() and (has_digit(c) or LETTERED_ID_RE.fullmatch(c))]
+    return max(ids, key=len) if ids else None
+
+
 def read_tree(root: pathlib.Path) -> tuple[dict[str, Roadmap], dict[str, Roadmap], list[str]]:
     """Every roadmap under TauCetiRoadmap/ (any depth) and under Completed/, by name; the
     completed roadmaps whose name an active roadmap also has; and the problems met. Two active
@@ -1296,9 +1422,8 @@ FULL_STOP = re.compile(r"\.(?=\s+[A-Z§*(`\x00\x01]|\s*$)")
 ABBREVIATION = re.compile(r"(?<![\w.])(?:e\.g|i\.e|[cC]f|resp|Thm|Prop|Sect|Lem|Cor|Def|Rem|Ex|Eq|Ch|Fig"
                           r"|[vV]ol|pp?|[nN]o)$")
 NEEDS_TOKEN = re.compile(r"(?P<sign>§§?|\bSections?\b)\s?|(?P<layer>\b[Ll]ayers?\b)"
-                         r"|(?P<range>[ \t]*[–-][ \t]*)|(?P<sep>,|\band\b|&)"
+                         r"|(?P<range>[ \t]*[–-][ \t]*)|(?P<sep>,|\band\b|\bor\b|&)"
                          r"|(?P<id>" + HYPH + "|" + SIGNED_TOK + r")|(?P<stop>\x00)|(?P<code>\x01)|(?P<other>\S)")
-REVERSE_OF = re.compile(r"\s+(?:the\s+roadmap\s+)?[A-Z\x00]")     # after `of`: `§3.4 of Name`
 
 
 def _masked(text: str) -> str:
@@ -1376,6 +1501,11 @@ NEGATED_AFTER = re.compile(r"\s*" + _cue(ASIDE_CUES["negated predicate"]) + r"\b
 CONSUMER_AFTER = re.compile(r"\s*,?\s*" + _cue(ASIDE_CUES["consumer verb"]) + r"\s+"
                             + _cue(ASIDE_CUES["the present unit"]) + r"\b", re.I)
 CONSUMER_PHRASE = re.compile(r"\b" + _cue(ASIDE_CUES["consumer phrase"]) + r"(?!\w)", re.I)
+# after a lettered id continuing a list after a lone comma, a word that makes it a word of the sentence
+# (`Layers 3 and 9, PD spaces`): any lower-case word but a joiner, a preposition and the words of the cues
+# after a reference (after `and` or `or` the list goes on: `Layers A and D supply`)
+LETTERED_IN_PROSE = re.compile(r"[ \t]+(?!(?:and|or|of|is|are|was|were|for|in|to|as|"
+                               + "|".join(ASIDE_CUES["consumer verb"]) + r")\b)[a-z]")
 OPENS_STATEMENT = re.compile(r"\s*" + _cue(ASIDE_CUES["opens a statement"]) + r"\b", re.I)
 LIST_GAP = re.compile(r"[\s,]*(?:(?:and|or|&)[\s,]*)?" + SIGN_BEFORE)    # what joins the references of a list
 
@@ -1414,9 +1544,22 @@ def _blank(m: re.Match) -> str:
 TITLE = re.compile(r"(?<![\w*])\*(?=[^\s*])(?:[^*\n]|\n(?![ \t]*\n))+?(?<=[^\s*])\*(?![\w*])")
 
 
-# a parenthesis that names only ids (`(§2.5)`, `(Layer CR.1)`, `(AL.3.1.1; §§2.1–2.3)`): its ids are read
-_PID = r"(?:§§?[ \t]?|(?:Sections?|Layers?)[ \t]+)?(?:[A-Z]{1,4}(?:\.[A-Z]+)*\.?)?\d+[A-Za-z]?(?:\.\d+[a-z]?)*" + COLON
-ID_PAREN = re.compile(r"\((" + _PID + r"(?:[ \t]*(?:,|;|–|-|\band\b|&)[ \t]*" + _PID + r")*)\)")
+# a parenthesis that names only ids: as on the line, signs and ids joined by `,`, `;`, `and`, `or`, `&` or a
+# dash, when the first id has its sign (`(§2.1, or §2.4)`, `(Layers 8 or 9)`, `(§§3.1–4.1, or Layers B–D)`):
+# lettered layer ids go on a run after `Layers` (`(Layers B, C)`), after `Layer` only past a dash or a joining
+# word, so that `(Layer 9, A)` stays an aside; otherwise ids each with a digit or after `Layer`, joined by `,`,
+# `;`, `and`, `&` or a dash (`(2.5)`, `(AL.3.1.1; 2.3)`); `(1 or 8)`, `(1-T)`, `(§9.1, GRH)` are asides
+_PNUM = r"(?:[A-Z]{1,4}(?:\.[A-Z]+)*\.?)?\d+[A-Za-z]?(?:\.\d+[a-z]?)*" + COLON
+_PID = r"(?:(?:§§?[ \t]?|(?:Sections?|Layers?)[ \t]+)?" + _PNUM + r"|Layers?[ \t]+" + LETTERED_ID + ")"
+_LID = r"(?:" + _PNUM + "|" + LETTERED_ID + ")"
+_ANY_SEP = r"[ \t]*(?:,(?:[ \t]*(?:and|or)\b)?|;|–|-|\b(?:and|or)\b|&)[ \t]*"
+_JOIN_SEP = r"[ \t]*(?:,[ \t]*(?:and|or)\b|–|-|\b(?:and|or)\b|&)[ \t]*"
+_LAYERS_RUN = r"Layers[ \t]+" + _LID + r"(?:" + _ANY_SEP + r"(?:Layers?[ \t]+)?" + _LID + ")*"
+_LAYER_RUN = (r"Layer[ \t]+" + _LID + r"(?:" + _JOIN_SEP + r"(?:Layers?[ \t]+)?" + _LID + "|" + _ANY_SEP
+              + r"(?:Layers?[ \t]+" + _LID + "|" + _PNUM + "))*")
+_SIGNED = r"(?:" + _LAYERS_RUN + "|" + _LAYER_RUN + r"|(?:§§?[ \t]?|Sections?[ \t]+)" + _PNUM + ")"
+ID_PAREN = re.compile(r"\((" + _SIGNED + "(?:" + _ANY_SEP + "(?:" + _SIGNED + "|" + _PNUM + "))*|" + _PID
+                      + r"(?:[ \t]*(?:,|;|–|-|\band\b|&)[ \t]*" + _PID + r")*)\)")
 
 
 def _unwrap(m: re.Match) -> str:
@@ -1454,20 +1597,26 @@ def _cue_text(text: str) -> str:
     return ITALIC.sub(_blank, text)
 
 
-def clause_ids(part: str, names: set[str]) -> list[tuple[str, str, str | None, int]]:
-    """The ids of the README's own roadmap that one clause names, as (kind, id, start of a range
-    or None, offset in the clause). An id counts when it follows `§`, `§§`, `Section`, `Layer` or
+def clause_ids(part: str, names: set[str],
+               after_of: re.Pattern | None = None) -> list[tuple[str, str, str | None, int]]:
+    """The ids of the README's own roadmap that one clause names, as (kind, id, start of a range or
+    None, offset in the clause). An id counts when it follows `§`, `§§`, `Section`, `Layer` or
     `Layers` (directly or through a list) or reads as a section id on its own (`1.2`, `2.4a`,
-    `D4.3`). Reading stops, for the rest of the clause, at a roadmap's name (the citation reader
-    reads another roadmap's ids), at any other capitalised word (`Mathlib`, `Tau Ceti`, a roadmap
-    written in words) that is not an ordinary sentence opener (`SENTENCE_OPENERS`), and at a stop
-    of `_prepared`. Past a sentence opener only an id after a sign (`§`, `Section`, `Layer`) is
-    read, since a bare id there is as often the subject of the sentence as a need. The ids right
-    before `of Name` (`§3.4 of Name`, `§§3.4 and 3.5 of Name`) are not its own."""
+    `D4.3`); a layer id may be lettered (`Layer A`, `Layers 8 and PD`, `Layers A–C`). Reading stops,
+    for the rest of the clause, at a roadmap's name (the citation reader reads another roadmap's
+    ids), at any other capitalised word (`Mathlib`, `Tau Ceti`, a roadmap written in words) that is
+    not an ordinary sentence opener (`SENTENCE_OPENERS`) nor a lettered layer id in a list of
+    layers, and at a stop of `_prepared`. Past a sentence opener only an id after a sign (`§`,
+    `Section`, `Layer`) is read, since a bare id there is as often the subject of the sentence as a
+    need. The ids right before `of Name` (`§3.4 of Name`, `§§3.4 and 3.5 of Name`), Name a roadmap's name
+    by `of_name` (`after_of`), are not its own; before `of` and any other word (`§3.4 of Theorem 3`)
+    they are."""
     out = []
     kind, mode, prev_id, rng = "section", None, None, False
     run: list[tuple[str, str, str | None, int]] = []      # the ids of the list being read
     opened = False                        # past a sentence opener, only an id after a sign is read
+    after = None                          # what the next id follows: "sign", "comma", "sep", "or", "range",
+                                          # "spaced range"
     for t in NEEDS_TOKEN.finditer(part):
         g = t.lastgroup
         if g == "code":
@@ -1476,24 +1625,36 @@ def clause_ids(part: str, names: set[str]) -> list[tuple[str, str, str | None, i
             out += run
             run = []
             kind, mode = ("section", "sign") if g == "sign" else ("layer", "layer")
-            prev_id, rng = None, False
+            prev_id, rng, after = None, False, "sign"
         elif g == "range":
             rng = prev_id is not None
+            after = "range" if t.group(0).strip() == t.group(0) else "spaced range"
         elif g == "sep":
             rng = False
+            after = {"or": "or", ",": "comma"}.get(t.group(0), "sep")
             if prev_id is None:               # a sign with no id after it (`the layer, 1.4`) governs nothing
                 kind, mode = "section", None
         elif g == "id":
             tok = t.group("id").rstrip(".")
-            if tok in names or (not has_digit(tok) and tok[0].isupper() and tok not in ("Layer", "Layers")
-                                and tok not in SENTENCE_OPENERS):
+            if after == "or" and mode == "layer" and "." in tok and has_digit(tok):
+                out += run                        # `Layer 1 or 3.1–9.1`: a section id ends the list of layers
+                run, kind, mode, prev_id, after = [], "section", None, None, None
+            # a lettered layer id in a list of layers: right after `Layer`, a separator or an unspaced dash, and
+            # after a separator not a word of the sentence (`Layer 9 PD duality`, `Layer 9 – A priori`)
+            lettered = LETTERED_ID_RE.match(part, t.start()) if mode == "layer" and tok not in names and after in (
+                "sign", "range", "comma", "sep", "or") else None
+            lettered = lettered is not None and lettered.end() == t.start() + len(tok) and not (
+                after == "comma" and LETTERED_IN_PROSE.match(part, lettered.end()))
+            after = None
+            if not lettered and (tok in names or (not has_digit(tok) and tok[0].isupper()
+                                                  and tok not in ("Layer", "Layers") and tok not in SENTENCE_OPENERS)):
                 break
             opened = opened or tok in SENTENCE_OPENERS
-            if has_digit(tok) and (mode is not None or (_bare_ok(tok) and not opened)):
+            if lettered or has_digit(tok) and (mode is not None or (_bare_ok(tok) and not opened)):
                 run.append((kind, tok, prev_id if rng else None, t.start()))
                 prev_id = tok
             else:
-                if tok == "of" and REVERSE_OF.match(part, t.end()):
+                if tok == "of" and after_of and after_of.match(part, len(part[:t.start()].rstrip(" \t"))):
                     run = []                      # `§3.4 of Name`: the list is the other roadmap's
                 out += run
                 run = []
@@ -1509,7 +1670,7 @@ def clause_ids(part: str, names: set[str]) -> list[tuple[str, str, str | None, i
 
 
 def statement_clauses(text: str, a: int, b: int, names: set[str],
-                      cites: list[tuple[int, int]]) -> list[Clause]:
+                      cites: list[tuple[int, int]], after_of: re.Pattern | None = None) -> list[Clause]:
     """The clauses of the statement of dependency `text[a:b]` (a `*Needs:*` or `*Prerequisites:*`
     paragraph, or a `Dependencies` subsection), `cites` being the sorted (start, end) offsets of
     the citations of other roadmaps (from the name to the last id). References joined only by
@@ -1518,7 +1679,9 @@ def statement_clauses(text: str, a: int, b: int, names: set[str],
     using §0.16`), when a negated predicate follows it (`Layer 0 is not needed`), or when it is
     the consumer: a verb with the present unit for object follows it (`§§4.4 and 4.5 consume it`),
     or it follows a consumer phrase (`used by §§4.4 and 4.5`, `D0.16 feeds D0.22`). `ASIDE_CUES`
-    lists the words; what they do not govern counts."""
+    lists the words; what they do not govern counts. A range of its own roadmap's ids (`Layers 3–6`,
+    `§§2.1–2.4`) is one reference, from its first end to its last: a cue governs it whole, both ends
+    and the ids between them, as it governs a citation's range."""
     seg = text[a:b]
     prepared, words = _prepared(seg, names), _cue_text(seg)
     pieces, sentence, pos = [], 0, 0
@@ -1535,11 +1698,21 @@ def statement_clauses(text: str, a: int, b: int, names: set[str],
             sentence += brk.group(0) not in (";", "|")    # `;` divides a sentence, it does not end it
     out = []
     for start, end, sentence in pieces:
-        ids = [(k, i, r, a + start + off) for k, i, r, off in clause_ids(prepared[start:end], names)]
+        ids = [(k, i, r, a + start + off) for k, i, r, off in clause_ids(prepared[start:end], names, after_of)]
         lo = bisect.bisect_left(cites, (a + start, -1))
         hi = bisect.bisect_left(cites, (a + end, -1))
-        refs = sorted({(p - a - start, e - a - start) for p, e in cites[lo:hi]}
-                      | {(p - a - start, p - a - start + len(i)) for _k, i, _r, p in ids})
+        # a range is one reference from its first end to its last; its last end (where the ids between
+        # the ends are read too) takes the cue found for the range
+        spans: list[tuple[int, int]] = []
+        joined: dict[int, int] = {}              # the offset of a range's last end -> that of its first
+        for n, (_k, i, r, p) in enumerate(ids):
+            s, e = p - a - start, p - a - start + len(i)
+            if r is not None and n and ids[n - 1][1] == r:
+                joined[s] = spans[-1][0]
+                spans[-1] = (spans[-1][0], e)
+            else:
+                spans.append((s, e))
+        refs = sorted({(p - a - start, e - a - start) for p, e in cites[lo:hi]} | set(spans))
         said = words[start:end]
         aside: dict[int, tuple[str, str]] = {}
         # the lists: references joined only by `,`, `and`, `or`
@@ -1568,6 +1741,9 @@ def statement_clauses(text: str, a: int, b: int, names: set[str],
                           or OPENS_STATEMENT.match(said, ref[1])):
                     break
                 aside.setdefault(a + start + ref[0], ("consumer", " ".join(phrase.group(0).split())))
+        for last, first in joined.items():
+            if a + start + first in aside:
+                aside[a + start + last] = aside[a + start + first]
         out.append(Clause(a + start, a + end, sentence, ids, aside))
     return out
 
@@ -1614,7 +1790,8 @@ class Tree:
     def refs(self, rm: Roadmap) -> list[Ref]:
         """Every citation the README of `rm` makes, and the ids of its own that its `*Needs:*` and
         `*Prerequisites:*` lines and its `Dependencies` subsections name, in the order of the
-        README."""
+        README. A lettered layer is read as a numeric one is, and only then set apart
+        (`lettered_ref`)."""
         if rm.refs is not None:
             return rm.refs
         rm.units()
@@ -1622,7 +1799,17 @@ class Tree:
         out: list[Ref] = []
         own_ids = {i for _, i in rd.ordered_ids()}
         text = named_in_words(plain_names(rd.text, self.names), self.words, rm.name)
+        text = blank_fences(text)                         # a fenced block is an example, not a statement
+        rm.plain = text
         cites = drop_ambiguous(read_citations(text, self.names, rm.name), own_ids)
+        present = present_names(text, self.names, rm.name)
+        after_of = re.compile(of_name(name_alternation(present))) if present else None    # as the citations
+        ends: dict[int, int] = {}
+        for c in cites:
+            ends[c.pos] = max(ends.get(c.pos, c.pos), (c.at + len(c.id)) if c.at is not None else c.pos,
+                              c.end or c.pos)
+        # where each citation stands: its id, a member of a range the range, else the whole citation
+        span = {id(c): (c.at, c.at + len(c.id)) if c.at is not None else (c.pos, ends[c.pos]) for c in cites}
         expanded = []
         for c in cites:
             target = self.roadmaps[c.cited]
@@ -1632,12 +1819,24 @@ class Tree:
             if ids is None:
                 self.ranges_kept.append(f"{rm.name}:{c.line}: {c.cited} {c.range_of}–{c.id}")
                 continue
-            expanded += [Cite(c.citer, c.line, c.pos, c.cited, c.kind, i, "range", c.range_of)
-                         for i in ids if i not in (c.range_of, c.id)]
+            inner = [Cite(c.citer, c.line, c.pos, c.cited, c.kind, i, "range", c.range_of)
+                     for i in ids if i not in (c.range_of, c.id)]
+            first = text.rfind(c.range_of, c.pos, c.at) if c.at is not None else -1
+            span.update((id(i), (first if first >= 0 else span[id(c)][0], span[id(c)][1])) for i in inner)
+            expanded += inner
+        read_as: list[tuple[Cite, bool]] = []          # each citation, with whether it names a unit
         for c in cites + expanded:
+            made = len(out)
             target = self.roadmaps[c.cited]
             what = f"{c.cited} {label_of(c.kind, c.id)}"
             where = f"{rm.name}:{c.line}"
+            if c.kind == "layer" and not has_digit(c.id):
+                found = self.lettered_ref(target, c.id, c.pos, True, where, what)
+                out += found
+                read_as.append((c, bool(found)))
+                for r in out[made:]:
+                    r.span = span[id(c)]
+                continue
             r = None if target.completed else self.resolve(target, c.kind, c.id, bare=c.form.split("+")[0] == "bare")
             namesake = self.shadowed.get(c.cited)
             if target.completed or (r is None and namesake is not None
@@ -1647,19 +1846,24 @@ class Tree:
                 out.append(Ref(c.pos, None, None, True, where, what, (target, c.id, c.kind == "layer")))
             else:
                 out.append(Ref(c.pos, r[0], (r[1], c.id), True, where, what))
+            out[-1].span = span[id(c)]
+            read_as.append((c, out[-1].target is not None or out[-1].why == "completed"))
         rm.needs = needs_spans(rd)
         # each statement of dependency in clauses, and the ids of its own roadmap that a clause
         # names, at their offsets (from a `Dependencies` subsection these count only for a layer
         # item: a section takes other roadmaps' units from there)
-        ends: dict[int, int] = {}
-        for c in cites:
-            ends[c.pos] = max(ends.get(c.pos, c.pos), (c.at + len(c.id)) if c.at is not None else c.pos)
         cite_pos = sorted(ends.items())
+        # for the net (`Goal.find_unread`): where the reader read an id as a unit of another roadmap
+        # (a citation's first id, or a member of a list under `§§` or `Layers`, even where that roadmap has no
+        # such unit: it is that roadmap's, and the reader reports it as unresolved)
+        rm.cite_spans = [(c.at, c.at + len(c.id), c.cited) if c.at is not None else (c.pos, ends[c.pos], c.cited)
+                         for c, unit in read_as if (unit or "list" not in c.form or c.form.rsplit("/", 1)[1] in (
+                             "§§", "Layers")) and (c.at is not None or c.range_of is None)]
         spans = [("*Needs:*", no, a, b) for no, a, b in rm.needs]
         spans += [("Dependencies", no, a, b) for no, _lvl, a, b in rm.dependency_subsections()]
         rm.statements = {}
         for source, no, a, b in spans:
-            clauses = statement_clauses(text, a, b, self.names, cite_pos)
+            clauses = statement_clauses(text, a, b, self.names, cite_pos, after_of)
             rm.statements[(source, a)] = clauses
             for clause in clauses:
                 for kind, ident, start, at in clause.ids:
@@ -1672,17 +1876,33 @@ class Tree:
                         else:
                             items += [(kind, i) for i in ids if i not in (start, ident)]
                     items.append((kind, ident))
+                    first = text.rfind(start, max(a, at - 200), at) if start is not None else -1
                     for kind2, ident2 in items:
                         what = f"{rm.name} {label_of(kind2, ident2)} ({source})"
-                        r = self.resolve(rm, kind2, ident2)
-                        if r is None:
-                            out.append(Ref(at, None, None, False, f"{rm.name}:{no}", what,
-                                           (rm, ident2, kind2 == "layer")))
+                        made = len(out)
+                        if kind2 == "layer" and not has_digit(ident2):
+                            out += self.lettered_ref(rm, ident2, at, False, f"{rm.name}:{no}", what)
                         else:
-                            out.append(Ref(at, r[0], (r[1], ident2), False, f"{rm.name}:{no}", what))
+                            r = self.resolve(rm, kind2, ident2)
+                            if r is None:
+                                out.append(Ref(at, None, None, False, f"{rm.name}:{no}", what,
+                                               (rm, ident2, kind2 == "layer")))
+                            else:
+                                out.append(Ref(at, r[0], (r[1], ident2), False, f"{rm.name}:{no}", what))
+                        for r in out[made:]:          # a member of a range stands for the range
+                            r.span = (first if ident2 != ident and first >= 0 else at, at + len(ident))
         out.sort(key=lambda r: r.pos)
         rm.refs = out
         return out
+
+    @staticmethod
+    def lettered_ref(target: Roadmap, ident: str, pos: int, citation: bool, where: str, what: str) -> list[Ref]:
+        """The reference to the lettered layer `ident` of `target` (`Layer A`): no unit carries such an
+        id, so it has no target and needs nothing; it holds the line that defines the layer, for
+        `Goal` to report it when the layer lies outside the goal. Nothing when no line of an active
+        roadmap defines the layer."""
+        d = None if target.completed else target.readme.find_definition(ident, True)
+        return [] if d is None else [Ref(pos, None, None, citation, where, what, heading=(target, d[0]))]
 
 
 # --- the goal of one umbrella ------------------------------------------------------------------
@@ -1736,6 +1956,8 @@ ITEM_LINE = re.compile(r"^\s*-\s*\[([ xX~])\]\s*(.*?)\s*$")
 ITEM_SLUG = re.compile(r"`([^`]+)`")
 ITEM_CLAUSES = re.compile(r"\(([^()]*)\)\s*$")
 OWN_CLAUSES = ("serves", "needs")        # the clauses the generator writes
+# what separates a layer's title from its id: spaces around at most one colon, full stop or dash
+LAYER_TITLE_SEP = re.compile(r"[ \t]*(?:(?:--|[:.—–-])[ \t]*)?")
 
 
 def read_state(path: pathlib.Path) -> dict[str, tuple[str, list[str]]]:
@@ -1761,6 +1983,356 @@ def read_state(path: pathlib.Path) -> dict[str, tuple[str, list[str]]]:
     return state
 
 
+# --- the net under the exclusion check -----------------------------------------------------------
+#
+# The reader reads English by rules, and a sentence may name a unit in a form they do not read. The net
+# looks at the text instead: in every statement of dependency of a member roadmap, a layer or section that
+# `exclude_layers` sets outside the goal named by its id must be one the reader reads there (`find_unread`).
+
+NET_GAP = re.compile(r"[^\S\n]+(?:\n[^\S\n]*)?|[^\S\n]*\n[^\S\n]*")      # white space, at most one line break
+NET_SIGN = re.compile(r"(?P<sec>§§?|\b(?i:sections?)\b)|(?P<lay>\b(?i:layers?)\b)")
+NET_TOKEN = re.compile(HYPH + r"|[0-9A-Za-z](?:[0-9A-Za-z.:]*[0-9A-Za-z])?")
+NET_SEP = re.compile(r"(?P<before>[^\S\n]*(?:\n[^\S\n]*)?)"
+                     r"(?P<sep>,(?:\s*(?:and|or)\b)?|;|/|&|\band/or\b|\band\b|\bor\b|"
+                     r"\bas\s+well\s+as\b|\bto\b|\bthrough\b|–|—|−|--?|\()(?P<after>[^\S\n]*(?:\n[^\S\n]*)?)"
+                     r"(?:(?P<sign>§§?|(?i:sections?)\b|(?i:layers?)\b)[^\S\n]*(?:\n[^\S\n]*)?)?")
+# a word that a number of a paper or a book follows (`Theorem 2.1`, `Lemmas 3.12–3.13`, `p. 61`): an id
+# right after it, or in a list after it, is no roadmap's
+NET_LOCATOR = re.compile(r"\b(?:theorems?|thms?\.?|lemmas?|lemmata|propositions?|props?\.?|corollar(?:y|ies)|cors?\.?"
+                         r"|definitions?|defs?\.?|remarks?|examples?|exercises?|conjectures?|claims?|chapters?|chs?\."
+                         r"|appendi(?:x|ces)|figures?|figs?\.|tables?|equations?|eqs?\.?|steps?|cases?|items?|parts?"
+                         r"|problems?|pp?\.|pages?|vols?\.|nos?\.|lines?)(?![\w-])[ \t]*(?:\n[ \t]*)?", re.I)
+NET_LOCATOR_SEP = re.compile(r"[ \t]*(?:,|\band\b|\bor\b|&|–|—|-)[ \t]*")
+NET_LOCATOR_DASH = re.compile(r"[ \t]*(?:–|—|-)[ \t]*")
+NET_PAREN_LIST = re.compile(r"\([ \t]*[0-9A-Za-z.]+(?:[ \t]*(?:,|\band\b|\bor\b|&|–|-)[ \t]*[0-9A-Za-z.]+)*[ \t]*\)")
+# words after a reference that say it is the README's own (`§8.1 from this roadmap`, `§8.1 above`)
+NET_THIS_ROADMAP = re.compile(r"[ \t\n]*(?:(?:of|from|in)[ \t\n]+this[ \t\n]+roadmap\b|above\b|below\b)", re.I)
+NET_LINK = re.compile(r"\[([^\[\]\n]*)\](?:\([^)\n]*\)|\[[^\]\n]*\])?")    # `[text](#anchor)`, `[text][key]`
+FENCE_OPEN = re.compile(r" {0,3}(`{3,}|~{3,})(.*)$")
+FENCE_CLOSE = re.compile(r" {0,3}(`{3,}|~{3,})[ \t]*$")
+
+
+def blank_fences(text: str) -> str:
+    """`text` with each fenced code block blanked, line breaks kept, as CommonMark reads them line by line:
+    a block opens at a line of at most three spaces and three backticks or more (with no backtick after
+    them on the line) or three tildes or more, and closes at the first later line of at most three spaces
+    and a fence of the same character, at least as long, with nothing after it but spaces; a block that
+    no line closes runs to the end of the text, as in CommonMark."""
+    out, start, fence, pos = [], None, None, 0
+    for line in text.split("\n"):
+        if fence is None:
+            m = FENCE_OPEN.match(line)
+            if m and not (m.group(1)[0] == "`" and "`" in m.group(2)):
+                start, fence = pos, m.group(1)
+        else:
+            m = FENCE_CLOSE.match(line)
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
+                out.append((start, pos + len(line)))
+                fence = None
+        pos += len(line) + 1
+    if fence is not None:
+        out.append((start, len(text)))
+    for a, b in reversed(out):
+        text = text[:a] + re.sub(r"[^\n]", " ", text[a:b]) + text[b:]
+    return text
+# the label named in a sentence, not opening a statement: before a noun (`the *Needs:* lines`) or after a
+# determiner (`each *Needs:* sentence`, `its *Prerequisites:* clause`)
+NET_LABEL_AS_WORD = re.compile(r"\s*(?:lines?|clauses?|lists?|sentences?|items?|entry|entries|paragraphs?|labels?)\b")
+NET_OPENS_LINE = re.compile(r"\s*(?:(?:[-*+]|\d+\.|>)\s+)*")
+NET_WORD_BEFORE_LABEL = re.compile(r"\b(?:the|a|an|each|every|its|their|this|these|those|whose)[ \t]*$", re.I)
+# what ends a paragraph for the net: a heading, a fence, a quote, a table, or a line opening with a label
+# (`**Checks.**`, `*Lean:*`); a list item and a line opening in bold (`**FamRoute** §8.1`) do not
+NET_PARAGRAPH_END = re.compile(r"[ \t]*(?:#|```|~~~|>|\|)|\s*(?:[-*+]\s+|\d+\.\s+)?(?:\*\*[^*\n]+[.:]\*\*|"
+                               r"\*[A-Z][\w ’'-]{0,40}:\*)")
+
+
+def net_visible(t: str) -> tuple[str, list[int]]:
+    """`t` as it reads: emphasis markers, code-font ticks and the syntax of a link left out, a link's
+    text kept and its target dropped (`Layer **8**`, `` `§8.1` ``, `[Layer 8](#layer-8)`); with the
+    offset in `t` of each character kept."""
+    keep = bytearray(b"\x01") * len(t)
+    for m in NET_LINK.finditer(t):
+        keep[m.start()] = 0
+        for i in range(m.end(1), m.end()):
+            keep[i] = 0
+    for i, c in enumerate(t):
+        if c in "*`" or c == "_" and not (0 < i < len(t) - 1 and t[i - 1].isalnum() and t[i + 1].isalnum()):
+            keep[i] = 0
+    idx = [i for i in range(len(t)) if keep[i]]
+    return "".join(t[i] for i in idx), idx
+
+
+def net_mentions(t: str, names=frozenset()):
+    """(kind, id, offset, start of its range or None, whether a plural sign or a range holds it, offset of
+    the sign that opens its list, or of a bare id itself) of each id in `t` that a sign names, through its
+    list or range (`Layers 3, 8 and 9`, `§§8.1–8.2`, `Layers 3 to 9`: kind `layer` or `section`), and of
+    each bare id with a digit and a dot or a letter (`8.1`, `A.1`, the id of `FamRoute.8.1` when FamRoute
+    is among `names`: kind `bare`), never a bare integer nor an id after a locator word (`Theorem 2.1`,
+    `NET_LOCATOR`). An id after a dash, `to` or `through` closes a range that opens at the id before it;
+    a plural list of layers goes on in a parenthesis that holds a list of ids alone (`Layers 9 (8, 10)`).
+    A lettered id goes on a list of layers as the reader takes it (`_continue`): not after a spaced
+    dash, not after a comma as a word of the sentence (`LETTERED_IN_PROSE`), and after `Layer` and a
+    lone comma not at all (`(Layer 9, A)`)."""
+    seen = set()
+    for m in NET_SIGN.finditer(t):
+        lead = m.start()                              # the sign that opens the list
+        kind = "layer" if m.group("lay") else "section"
+        plural = m.group(0)[-1] in "sS"
+        gap = NET_GAP.match(t, m.end())
+        if kind == "layer" and not gap:
+            continue
+        tok, first, how, prev = NET_TOKEN.match(t, gap.end() if gap else m.end()), True, None, None
+        while tok:
+            ident = tok.group(0)
+            lettered = LETTERED_ID_RE.fullmatch(ident) is not None
+            if kind == "layer":
+                ok = has_digit(ident) or lettered and (first or how in ("dash", "join", "range word") or how == "comma"
+                                                       and plural and not LETTERED_IN_PROSE.match(t, tok.end()))
+            else:
+                ok = has_digit(ident) or first and lettered      # `§A`, a lettered layer by the section sign
+            if not ok:
+                break
+            seen.add(tok.start())
+            ranged = how in ("dash", "spaced dash", "range word") and prev
+            yield kind, ident, tok.start(), prev if ranged else None, plural or bool(ranged), lead
+            sep = NET_SEP.match(t, tok.end())
+            if not sep:
+                break
+            word = sep.group("sep")
+            if word == "(" and not (plural and kind == "layer" and NET_PAREN_LIST.match(t, sep.start("sep"))):
+                break                                   # only a plural list of layers goes on in a parenthesis
+            how = ("spaced dash" if (sep.group("before") or sep.group("after")) else "dash") \
+                if word in ("–", "—", "−", "-", "--") else "comma" if word in (",", ";", "(") else \
+                "range word" if word in ("to", "through") else "join"
+            prev = ident
+            if sep.group("sign"):
+                lead = sep.start("sign")
+                kind = "layer" if sep.group("sign")[0] in "Ll" else "section"    # `LAYER`: L
+                plural, first = sep.group("sign")[-1] in "sS", True
+                how = how if how in ("dash", "range word") else None     # `Layer 3–Layer 9`, `§3.1 to §9.1`
+            else:
+                first = False
+            tok = NET_TOKEN.match(t, sep.end())
+    for m in NET_LOCATOR.finditer(t):                # `Theorem 2.1`, `Lemmas 3.12–3.13`: a paper's numbers
+        word = m.group(0).strip().lower().rstrip(".")
+        joins = NET_LOCATOR_SEP if word.endswith(("s", "ta", "pp")) else NET_LOCATOR_DASH
+        tok = NET_TOKEN.match(t, m.end())
+        while tok and has_digit(tok.group(0)):
+            seen.add(tok.start())
+            sep = joins.match(t, tok.end())             # a plural word goes on over a list, any over a range
+            tok = NET_TOKEN.match(t, sep.end()) if sep else None
+    last = (None, None)                               # where the bare id before ended, and its list's lead
+    for tok in NET_TOKEN.finditer(t):
+        ident, at = tok.group(0), tok.start()
+        head = ident.split(".", 1)[0]
+        if head in names and "." in ident:              # `FamRoute.8.1`
+            ident, at = ident[len(head) + 1:], at + len(head) + 1
+        if at in seen or not has_digit(ident) or not ("." in ident or any(c.isalpha() for c in ident)):
+            continue
+        if at == tok.start() and at and (t[at - 1].isalnum() or t[at - 1] in "_."):
+            continue
+        lead = last[1] if last[0] is not None and NET_LOCATOR_SEP.fullmatch(t, last[0], at) else at
+        last = (tok.end(), lead)                      # `Foundations 4.3, 8.2`: a list of bare ids, one lead
+        yield "bare", ident, at, None, False, lead
+
+
+NET_LIST_ITEM = re.compile(r"[ \t]*(?:[-*+]|\d+\.)[ \t]|[ \t]*(?:\n|$)")   # a list item, or a blank line
+
+
+def net_owner(t: str, at: int, names: list[tuple[int, int, str]]) -> tuple[str, int, int] | None:
+    """The roadmap named nearest before offset `at` of `t` in its clause, with where its name ends and
+    where the text it governs on its own level ends; None when none is. The clause runs back to a `;`, the
+    end of a sentence, a blank line or the start of a list item. The text of a parenthesis closed before
+    `at` is passed over, and a parenthesis open at `at` is left for the text before it, at a `;` in it as
+    well, which divides a gloss of what stands before it (`Name §8.1 (Other §2.1; ...), §8.4` and
+    `Name §§1.3, 6.3 (from §1.3 ...; from §6.3 ...)`: Name; `Layer 9 (Alpha §1.2; Layer 8)`: none). A name
+    after `of` governs the reference before it, not what follows (`§2.1 of Alpha, §3.1`: none)."""
+    ends = {e: (a, n) for a, e, n in names}
+    depth, outer = 0, at
+    for i in range(at - 1, -1, -1):                 # where the outermost parenthesis open at `at` opens
+        if t[i] == ")":
+            depth += 1
+        elif t[i] == "(":
+            depth, outer = (depth - 1, outer) if depth else (0, i)
+        elif t[i] == "\n" and NET_LIST_ITEM.match(t, i + 1):
+            break
+    depth, point, i = 0, at, at - 1
+    while i >= 0:
+        if depth == 0 and i + 1 in ends:
+            a, name = ends[i + 1]                   # after `of`, a name governs the reference before it
+            return None if NET_OF_BEFORE.search(t, 0, a) else (name, i + 1, point)
+        c = t[i]
+        if c == ")":
+            depth += 1
+        elif c == "(":
+            depth, point = (depth - 1, point) if depth else (0, i)
+        elif c == "\n" and NET_LIST_ITEM.match(t, i + 1):
+            return None
+        elif depth == 0 and c == ";":
+            if i < outer:
+                return None
+            i = outer                               # a gloss's `;`: on before the parenthesis
+            continue
+        elif depth == 0 and c == "." and FULL_STOP.match(t, i) and not ABBREVIATION.search(t, 0, i):
+            return None
+        i -= 1
+    return None
+
+
+def net_clause(t: str, at: int) -> tuple[int, int]:
+    """The clause of `t` that offset `at` stands in, as `net_owner` bounds it: from a `;`, the end of a
+    sentence, a blank line or the start of a list item to the next, a `;` inside a parenthesis open at
+    `at` not counted."""
+    depth, opened, start = 0, 0, 0
+    for i in range(at - 1, -1, -1):
+        c = t[i]
+        if c == ")":
+            depth += 1
+        elif c == "(":
+            depth, opened = (depth - 1, opened) if depth else (0, opened + 1)
+        elif c == "\n" and NET_LIST_ITEM.match(t, i + 1) or depth == 0 and opened == 0 and (
+                c == ";" or c == "." and FULL_STOP.match(t, i) and not ABBREVIATION.search(t, 0, i)):
+            start = i + 1
+            break
+    depth, end = 0, len(t)
+    for i in range(at, len(t)):
+        c = t[i]
+        if c == "(":
+            depth += 1
+        elif c == ")":
+            depth, opened = (depth - 1, opened) if depth else (0, opened - 1)
+        elif c == "\n" and NET_LIST_ITEM.match(t, i + 1) or depth == 0 and opened <= 0 and (
+                c == ";" or c == "." and FULL_STOP.match(t, i) and not ABBREVIATION.search(t, 0, i)):
+            end = i
+            break
+    return start, end
+
+
+NET_JOINER = re.compile(r",|;|&|\band\b|\bor\b")
+NET_OF_BEFORE = re.compile(r"\bof\s+(?:the\s+roadmap\s+)?(?:\*\*)?$")
+NET_OF = re.compile(r"\s+of\s+(?:the\s+roadmap\s+)?(?:\*\*)?$")
+
+
+def net_owner_after(t: str, end: int, names: list[tuple[int, int, str]], plural: bool) -> str | None:
+    """The roadmap of `of Name` right after the id ending at offset `end` of `t`, or after the plural list
+    or the range it stands in (`Layer 8 of Alpha`, `Layers 3–5 of Alpha`, `§§8.1 and 9.1 of Alpha`); None
+    when there is none, when another sign stands before `of` (`§§3.1–5.1, and Layers 1–2 of Alpha`), or a
+    joiner stands between a singular id and `of` (`§2.1 or 3.1 of Alpha`): the first id may be the
+    citer's own."""
+    for a, _b, name in names:
+        if a >= end:
+            between = t[end:a]
+            m = NET_OF.search(between)
+            run = between[:m.start()] if m else ""
+            return name if m and net_list_only(run) and not NET_SIGN.search(run) and (
+                plural or not NET_JOINER.search(run)) else None
+    return None
+
+
+NET_LIST_WORDS = frozenset(("and", "or", "layer", "layers", "section", "sections", "s", "part", "parts", "step",
+                            "steps", "stage", "stages", "target", "targets", "lane", "lanes", "milestone",
+                            "milestones"))
+
+
+_LOWER = r"(?:(?![A-ZÀ-ÞĀ-Ž])[^\W\d_])"
+# what may stand between two references of one source (`Kervaire–Milnor §4, p.510, and §§5–6`)
+NET_SOURCE_GAP = re.compile(r"(?:[ \t\n]*,?[ \t\n]*(?:pp?\.[ \t]*\d+(?:[–-]\d+)?|\([^()\n]*\)))*[ \t\n]*,?[ \t\n]*"
+                            r"(?:(?:and|or)[ \t\n]+)?")
+NET_IN_LIST = re.compile(r"(?:§§?|\b(?i:layers?|sections?))[ \t]*(?:[\w.]+[ \t]*(?:,|–|—|-|\band\b|\bor\b|&)[ \t]*)*$")
+# The capitalised words that stand right before a reference in the statements of the repository and are
+# ordinary English, not a name or a key: verbs, function words and adverbs, nouns that head a dependency or
+# name a kind of unit, words of a title. None makes a source of the reference after it (`net_attributed`).
+NET_ORDINARY_WORDS = frozenset((
+    # verbs
+    "Requires", "Require", "Uses", "Use", "Using", "Needs", "Need", "Assumes", "Assume", "Applies", "Apply",
+    "Follows", "Follow", "See", "Compare", "Recall", "Combine", "Take", "Build", "Construct", "Consume", "Prove",
+    "Put", "Depends", "Given", "Note", "Cf", "Implies", "Gives", "Yields",
+    # prepositions, conjunctions, determiners, adverbs
+    "By", "From", "Via", "With", "Within", "In", "On", "For", "As", "To", "And", "Or", "Nor", "The", "This",
+    "These", "Those", "Both", "Each", "Every", "All", "Any", "Only", "Also", "Then", "Thus", "Hence", "Here",
+    "Its", "After", "Before", "No", "Not", "Neither", "Especially", "Everything", "Earlier", "Later",
+    # nouns that head a dependency, or name a kind of unit
+    "Results", "Result", "Items", "Item", "Proof", "Statement", "Statements", "Input", "Inputs", "Output",
+    "Outputs", "Prerequisites", "Prerequisite", "Dependencies", "Dependency", "Definitions", "Internal",
+    "Route", "Conventions", "Notation", "Facts", "Application", "Construction", "Checks", "Caveat",
+    "Part", "Parts", "Step", "Steps", "Stage", "Stages", "Target", "Targets", "Section", "Sections", "Layer",
+    "Layers", "Lane", "Lanes", "Milestone", "Milestones",
+    # other common words met there (the last word of a title, an adjective, a letter, a symbol)
+    "Basic", "Bound", "Introduction", "Project", "Generic", "Pair", "Fragment", "Decomposition", "Formation",
+    "Forms", "Cyclic", "Directed", "Abelianization", "Submonoid", "Matrix", "Characters", "Curves", "Knots",
+    "Groups", "Fields", "Theory", "Topology", "Arithmetic", "Condensed", "Cotangent", "Completed", "Tableaux",
+    "Affiliation", "English", "Russian", "Gamma", "Beta", "Foundations", "Asymptotic", "Nonparametric",
+    "Lp", "Wkp", "Fin", "AΩ", "M₂", "H¹", "E₅", "Holor",
+))
+NET_ABBREVIATIONS = frozenset(("Ch", "Chs", "Lem", "Lems", "Prop", "Thm", "Cor", "Def", "Rem", "Ex", "Sect", "Fig",
+                               "Eq", "Vol", "Pt"))
+NET_AFTER_ID = re.compile(r"(?<![\w.])(?:§§?[ \t]?)?(?=[\w.]*\d)[0-9A-Z](?:[\w.]*\w)?[)\]]?[ \t]+$")
+# a source written right before a reference, which makes it that source's, not a roadmap's: a key in capitals
+# (`AMFSW §§4.1–4.3`, `PAI Layer 2`, `GS0 §0.32`), an author (`Lee I §§2.2–2.3`, `Banerjee 2018 §4`, `Hiai, §4.1`,
+# `Kervaire–Milnor §4`, `Rubin Chapter V §2`) or a source by name (`the source paper §1.4`)
+_NAME = r"[A-Z]" + _LOWER + r"+\.?(?:[’']" + _LOWER + r"+)?"
+NET_BY_WHOM = re.compile(r"(?:(?P<key>(?<![\w-])(?:[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*|[A-Z][a-z]?[A-Z][A-Za-z]?))|"
+                         r"(?P<who>(?<![\w-])" + _NAME + r"(?:[–-]" + _NAME + r")*(?:\d{4}[a-z]?)?)|"
+                         r"(?P<src>\b(?:papers?|book|article|notes|survey|thesis|monograph|preprint)))"
+                         r"(?P<colon>:)?(?P<comma>,)?(?:[ \t]+(?:[IVX]+|\d{4}[a-z]?|et[ \t]+al\.))?(?P<comma2>,)?"
+                         r"[ \t]*(?:\n[ \t]*)?(?P<paren>\()?$")
+
+
+def net_attributed(t: str, lead: int, kind: str, names) -> bool:
+    """Whether the reference whose list opens at offset `lead` of `t` (its sign, or a bare id) is a
+    source's by the word right before it (`NET_BY_WHOM`): before `§` a key, an author or a source by name;
+    before `Layer` a key of two capitals or more, with nothing between but a colon (`CS:Layer 1`); before a
+    bare id a key or an author, with nothing between or an opening parenthesis (`L 1.1`, `Foundations 4.3`,
+    `Kedlaya, (1.2.4.1)`). Not a roadmap's name, a word that opens a sentence (`Uses 8.1`, `For §2.1a`), a
+    word with a colon (`Internal: 3.1`), an ordinary English word (`NET_ORDINARY_WORDS`: `Requires §8.1`,
+    `Results of §8.1`, `Targets 2.1–2.2`), a word that glosses the id before it (`§1.4 Poisson, §1.6`), a
+    single letter after a comma (`K, §6.5`), nor an id of a list (`Layer B, §A.1`). A position at the start
+    of a sentence decides nothing (`Kato §12.10 gives …` is a source)."""
+    m = NET_BY_WHOM.search(t, max(0, lead - 60), lead)
+    if not m or m.end() != lead:
+        return False
+    word = m.group("key") or m.group("who") or m.group("src")
+    if word.endswith(".") and word[:-1] not in NET_ABBREVIATIONS:
+        return False                                  # `… Arzelà–Ascoli. Layer 3`: the end of a sentence
+    if word in names or word.rstrip(".") in SENTENCE_OPENERS or word.rstrip(".") in NET_ORDINARY_WORDS or \
+            word.lower() in ("a", "i"):
+        return False                                  # `Requires §8.1`, `Targets 2.1–2.2`: no source
+    if NET_AFTER_ID.search(t, max(0, m.start() - 40), m.start()):
+        return False                                  # `§1.4 Poisson, §1.6 Gamma`: a gloss of the id before
+    if not m.group("colon") and NET_IN_LIST.search(t, max(0, m.start() - 80), m.start()):
+        return False                                  # an id of a list (`Layer B, §A.1`), no source
+    sign = "§" if t.startswith("§", lead) else "bare" if kind == "bare" else "layer"
+    plain = not (m.group("comma") or m.group("comma2") or m.group("paren"))
+    if len(word) == 1 and not (plain and not m.group("colon")):
+        return False                                  # `K, §6.5`: a letter of the sentence, no key
+    if m.group("colon") and not m.group("key"):
+        return False                                  # `Statement: §2.1`, `Internal: 3.1`: a label
+    if sign == "layer":
+        return bool(m.group("key")) and len(word) >= 2 and plain and "\n" not in t[m.end("key"):lead]
+    if sign == "bare":
+        return bool(m.group("key") or m.group("who")) and (plain or bool(m.group("paren")))
+    return not m.group("paren")
+
+
+def net_list_only(t: str) -> bool:
+    """Whether `t`, glosses in parentheses left out, holds a list of ids and nothing else: ids, signs,
+    joiners, emphasis and code font (`§9.1 (the route), `, `'s Layers 9 and `), so that a name before it
+    governs what follows (`Name §9.1, §8.4`); a word of a sentence breaks it (`Alpha §1.2 for the base,
+    Layer 8`)."""
+    depth, kept = 0, []
+    for c in t:
+        depth += c == "("
+        if depth == 0:
+            kept.append(c)
+        depth -= c == ")" and depth > 0
+    rest = "".join(kept)
+    for m in NET_TOKEN.finditer(rest):
+        word = m.group(0)
+        if not (has_digit(word) or LETTERED_ID_RE.fullmatch(word) or word.lower() in NET_LIST_WORDS):
+            return False
+    return not NET_TOKEN.sub("", rest).strip(" \t\n,&–—−-§'’*`/:")
+
+
 class Goal:
     """The closure of an umbrella's root, its items and the two generated files."""
 
@@ -1777,7 +2349,9 @@ class Goal:
         self.targets_name = f"{self.stem}-targets.md"
         self.state = read_state(path.with_name(self.targets_name))
         self.family = self.family_order()
+        self.excluded_spans = self.find_excluded_layers()
         self.build()
+        self.unread = self.find_unread()
         live = set(self.slug.values())
         # a slug that is no longer an item loses what was recorded for it
         self.vanished = [(slug, mark, kept) for slug, (mark, kept) in self.state.items()
@@ -1796,6 +2370,48 @@ class Goal:
             pos = index.find(f"{n}/README.md")
             return (1, pos, n) if pos >= 0 else (2, 0, n)
         return sorted(names, key=rank)
+
+    def find_excluded_layers(self) -> dict[Roadmap, list[tuple[int, int, str, str]]]:
+        """For each roadmap of the family, (heading line, last line, id, title) of every layer whose
+        heading's title is one of `exclude_layers`: the text after `Layer k` (a lettered id such as
+        `Layer A` included, `layer_heading_id`) and the colon, full stop or dash after it, compared as
+        written, its own punctuation at either end included. Its text runs to the next heading of the
+        same or a higher level."""
+        titles = set(self.config.get("exclude_layers", ()))
+        out: dict[Roadmap, list[tuple[int, int, str, str]]] = {}
+        self.unmatched_titles = sorted(titles)
+        if not titles:
+            return out
+        for name in self.family:
+            rm = self.tree.roadmaps[name]
+            heads = rm.heading_rows()
+            for i, (no, lvl) in enumerate(heads):
+                label = HEADING.match(rm.readme.lines[no - 1]).group(2)
+                ident = layer_heading_id(label)
+                m = _id_at_start(label, ident, True, False) if ident else None
+                if m is None:
+                    continue
+                rest = label.lstrip()[m.end():]
+                title = rest[LAYER_TITLE_SEP.match(rest).end():].rstrip()
+                if title not in titles:
+                    continue
+                end = next((nxt - 1 for nxt, nl in heads[i + 1:] if nl <= lvl), len(rm.readme.lines))
+                out.setdefault(rm, []).append((no, end, ident, title))
+        matched = {title for spans in out.values() for _n, _e, _i, title in spans}
+        self.unmatched_titles = sorted(titles - matched)
+        return out
+
+    def excluded_line(self, rm: Roadmap, line: int) -> bool:
+        """Whether a line of the README of `rm` lies in the text of a layer that `exclude_layers` sets
+        outside the goal."""
+        return any(a <= line <= b for a, b, _i, _t in self.excluded_spans.get(rm, ()))
+
+    def excluded(self, u: Unit) -> bool:
+        """Whether the unit lies in the text of a layer that `exclude_layers` sets outside the goal."""
+        return self.excluded_line(u.roadmap, u.line)
+
+    def excluded_layer_of(self, rm: Roadmap, line: int) -> tuple[int, int, str, str]:
+        return next(s for s in self.excluded_spans[rm] if s[0] <= line <= s[1])
 
     def order(self, u: Unit) -> tuple:
         """The fixed total order that breaks cycles: area (the root's last), roadmap, end of the
@@ -1824,31 +2440,42 @@ class Goal:
                         citations_only: bool = False) -> list[tuple[int, Ref]]:
             """(rank, ref) of the references of one statement whose clauses are not set aside:
             rank 1 for the first sentence of a `*Needs:*` or `*Prerequisites:*` line, which states
-            the needs (`first_ranked`), rank 2 for the rest."""
+            the needs (`first_ranked`), rank 2 for the rest. Only units of the goal are read, so a
+            reference written in the text of a layer outside it (a `Dependencies` subsection of an
+            excluded layer nested in the unit's layer) is theirs, and creates no need. A reference
+            to a lettered layer counts only when the layer lies outside the goal."""
             out = []
             for clause in rm.statements[(source, a)]:
                 rank = 1 if first_ranked and clause.sentence == 0 else 2
                 for r in refs_in(rm, clause.start, clause.end):
                     if citations_only and not r.citation:
                         continue
+                    if self.excluded_line(rm, bisect.bisect_right(rm.readme.starts, r.pos)):
+                        continue
+                    if r.heading is not None and not self.excluded_line(*r.heading):
+                        continue                  # a lettered layer of the goal: no unit, no need
+                    self.consumed.add(id(r))
                     if r.pos in clause.aside:
-                        rule, cue = clause.aside[r.pos]
-                        entry = self.set_aside.setdefault((rm.name, r.pos), (rule, cue, rm, []))
-                        if r.what not in entry[3]:
-                            entry[3].append(r.what)
+                        if recording:
+                            rule, cue = clause.aside[r.pos]
+                            entry = self.set_aside.setdefault((rm.name, r.pos), (rule, cue, rm, []))
+                            if r.what not in entry[3]:
+                                entry[3].append(r.what)
                         continue
                     out.append((rank, r))
             return out
 
         def stated(u: Unit) -> list[tuple[int, Ref]]:
             """What a section needs: the references on its own `*Needs:*` and `*Prerequisites:*`
-            lines; without one, the citations in the `Dependencies` subsection of its layer."""
+            lines; without one, the citations in the `Dependencies` subsections of its layer, but
+            not in the text of a layer nested in it that is outside the goal."""
             rm = u.roadmap
             tree.refs(rm)
-            own = [a for no, a, b in rm.needs if (rm.owner[no] is u if u.structural else u.line <= no <= u.end)]
+            own = [a for no, a, b in rm.needs if (rm.owner[no] is u if u.structural else u.line <= no <= u.end)
+                   and not self.excluded_line(rm, no)]
             if own:
                 return [x for a in own for x in clause_refs(rm, "*Needs:*", a, True)]
-            self.without_needs[rm.name] += 1
+            self.without_needs[rm.name] += recording
             layer = rm.layer_of(u)
             if layer is None:
                 return []
@@ -1856,9 +2483,10 @@ class Goal:
                     for x in clause_refs(rm, "Dependencies", a, False, citations_only=True)]
 
         def layer_stated(u: Unit) -> list[tuple[int, Ref]]:
-            """What a layer item (a layer without sections) needs: the references on every
-            `*Needs:*` and `*Prerequisites:*` line in its text, and in its own `Dependencies`
-            subsection the citations and the ids of its own roadmap."""
+            """What a layer item (a layer without sections of the goal, `work`) needs: the
+            references on every `*Needs:*` and `*Prerequisites:*` line in its text, and in its own
+            `Dependencies` subsection the citations and the ids of its own roadmap, but none written
+            in the text of a layer nested in it that is outside the goal (`clause_refs`)."""
             rm = u.roadmap
             tree.refs(rm)
             rs = [x for no, a, b in rm.needs if u.line <= no <= u.end for x in clause_refs(rm, "*Needs:*", a, True)]
@@ -1881,21 +2509,32 @@ class Goal:
         def work(v: Unit) -> list[Unit]:
             """The items a need of `v` stands for: `v` itself, unless it is a layer with sections,
             which no pull request completes as such (it is done when its sections are): then every
-            section in it, and so on through the layers nested in it."""
+            section in it, and so on through the layers nested in it. In a layer of the goal, what
+            lies in a nested layer outside the goal (`exclude_layers`) counts for nothing: a layer
+            of the goal whose units all lie in such layers is a layer without sections, an item
+            itself, which needs what its own lines name (`layer_stated`). Never empty."""
             if v not in expanded:
                 parts = v.roadmap.contents(v) if v.kind == "layer" else []
+                if not self.excluded(v):
+                    parts = [p for p in parts if not self.excluded(p)]
                 expanded[v] = list(dict.fromkeys(w for p in parts for w in work(p))) if parts else [v]
             return expanded[v]
 
+        recording = True                          # a unit of the goal: its set-aside references are counted
+        self.consumed: set[int] = set()           # the references some unit's statement reads (`clause_refs`)
         all_keys: dict[Unit, dict] = collections.defaultdict(lambda: collections.defaultdict(set))
         self.serves: dict[Unit, set] = collections.defaultdict(set)
         self.without_needs: collections.Counter = collections.Counter()
         self.own_layer = 0
         self.set_aside: dict[tuple[str, int], tuple] = {}       # clauses whose references create no need
+        self.excluded_needs: list[tuple[Unit, Ref]] = []         # needs of a unit outside the goal
         edge_rank: dict[tuple[Unit, Unit], int] = {}
         roots = list(dict.fromkeys(w for name in self.family
                                    for u in sorted(tree.roadmaps[name].units().values(), key=lambda u: u.line)
-                                   for w in work(u)))
+                                   for w in work(u) if not self.excluded(w)))
+        # the items the layers outside the goal would have been
+        self.excluded_items = len({w for rm in self.excluded_spans for u in rm.units().values()
+                                   if self.excluded(u) for w in work(u)})
         deps: dict[Unit, list[Unit]] = {}
         met: dict[int, Ref] = {}                  # refs that create no dependency, by identity
         queue, seen = list(reversed(roots)), set(roots)
@@ -1905,6 +2544,9 @@ class Goal:
             out = []
             mine = enclosing_layers(u)
             for rank, r in (layer_stated(u) if u.kind == "layer" else stated(u)):
+                if r.heading is not None:                 # a lettered layer outside the goal: an error
+                    self.excluded_needs.append((u, r))
+                    continue
                 if r.target is None:
                     met[id(r)] = r
                     continue
@@ -1912,6 +2554,9 @@ class Goal:
                     continue
                 if r.target in mine:
                     self.own_layer += 1                   # a unit never needs the layer it is in
+                    continue
+                if self.excluded(r.target):               # an error: reported, not followed
+                    self.excluded_needs.append((u, r))
                     continue
                 if work(r.target) == [r.target]:
                     all_keys[r.target][r.key].add(rm.name)
@@ -1925,6 +2570,20 @@ class Goal:
                 if v not in seen:
                     seen.add(v)
                     queue.append(v)
+        # the units of the member roadmaps outside the goal read their statements too, so that the net
+        # (`find_unread`) asks only about what no unit reads; nothing they read is counted
+        recording = False
+        self.reached = {u.roadmap.name for u in seen}     # the READMEs the goal itself reads
+        areas = {u.roadmap.area for u in seen} | {self.root}
+        self.member_roadmaps = sorted((r for r in tree.roadmaps.values() if not r.completed and r.area in areas),
+                                      key=lambda r: r.rel)
+        for r in self.member_roadmaps:
+            for u in sorted(r.units().values(), key=lambda u: u.line):
+                if u not in seen and not self.excluded(u):
+                    if u.kind != "layer":
+                        stated(u)
+                    elif work(u) == [u]:
+                        layer_stated(u)
         units = sorted(seen, key=self.order)
         # cycles: inside a strongly connected component keep only the dependencies on an earlier unit
         rank = {u: i for i, u in enumerate(units)}
@@ -2023,6 +2682,194 @@ class Goal:
         self.slug = {u: s for s, u in slugs.items()}
         self.duplicates = sum(n - 1 for rm in {u.roadmap for u in self.units} for n in rm.leading().values() if n > 1)
 
+    def net_statements(self, rm: Roadmap):
+        """(line, start, end of the reader's statement or None, end) of each statement of dependency of
+        `rm` the net looks at: each `*Needs:*` or `*Prerequisites:*` paragraph, to the next label in it
+        (`*Lean:*`, as the reader ends it) or else to a blank line, a heading, a fence, a quote, a table or
+        a line that opens with a label (`NET_PARAGRAPH_END`), a list after the label included; and the text
+        of each subsection whose heading starts with `Dependencies`. A label that opens its line opens a
+        statement; one in running text named as a word of it (`the *Needs:* lines here name ...`,
+        `NET_LABEL_AS_WORD`) does not."""
+        rd = rm.readme
+        lines, starts = rd.lines, rd.starts
+        for no, a, b in rm.needs:
+            before = rd.text[starts[no - 1]:a]
+            before = before[:[m.start() for m in NEEDS_LABEL.finditer(before)][-1]]
+            if NET_OPENS_LINE.fullmatch(before):        # a label that opens its line opens a statement,
+                if no > 1 and lines[no - 2].strip() and NET_WORD_BEFORE_LABEL.search(lines[no - 2]):
+                    continue                            # unless a sentence goes on into it (`... on the⏎*Needs:*`)
+            elif NET_LABEL_AS_WORD.match(rd.text, a) or NET_WORD_BEFORE_LABEL.search(before) or \
+                    before.rstrip()[-1:] not in tuple(".):*]\"”"):
+                continue                                # the label named in running text (`; *Needs:* at the end`)
+            end = b
+            if b >= len(rd.text) or rd.text[b] == "\n":       # not cut at a label: the paragraph, and a list after it
+                j = bisect.bisect_right(starts, b)
+                while j < len(lines) and lines[j].strip() and not NET_PARAGRAPH_END.match(lines[j]):
+                    j += 1
+                end = max(b, starts[j - 1] + len(lines[j - 1]))
+            yield no, a, b, end
+        heads = rm.heading_rows()
+        for i, (no, lvl) in enumerate(heads):
+            title = HEADING.match(lines[no - 1]).group(2).strip()
+            if not title.startswith("Dependencies"):
+                continue
+            end = next((nxt - 1 for nxt, nl in heads[i + 1:] if nl <= lvl), len(lines))
+            a = starts[no] if no < len(lines) else len(rd.text)
+            b = max(a, starts[end - 1] + len(lines[end - 1]))
+            yield no, a, (b if title == "Dependencies" else None), b
+
+    def excluded_unit(self, rm: Roadmap, kind: str, ident: str) -> tuple[int, str] | None:
+        """(line, label) of the unit outside the goal that `ident` names in the README of `rm`, as a layer
+        (`Layer 8`), a section (`§8.1`) or a bare section id (`8.1`), looked up as the reader looks it up;
+        None when it names none."""
+        rd = rm.readme
+        d = rd.find_definition(ident, kind == "layer")
+        as_layer = d is not None and kind == "layer"
+        if d is None and (kind == "section" or kind == "layer" and not ident.isdigit()):
+            d = rd.find_definition(ident, kind == "section")
+            as_layer = d is not None and kind == "section"
+        if d is None or not self.excluded_line(rm, d[0]):
+            return None
+        row = rm.row(d[0])
+        is_layer = row[0] == "heading" and layer_heading_id(row[1]) is not None and kind != "bare" and \
+            _id_at_start(row[1], ident, True, False) is not None
+        if kind == "bare" and row[0] != "other" and (own_label(row[1]) or ("section", ""))[0] == "layer":
+            return None
+        return d[0], (f"Layer {ident}" if as_layer or is_layer else f"§{ident}")
+
+    def net_names(self, t: str) -> list[tuple[int, int, str]]:
+        """(start, end, name) of each roadmap named in `t` by its directory name (`FamRoute`, `FamRoute's`,
+        `FamRoute.8.1`), and of each roadmap with a layer outside the goal named in words (`Fam Route`,
+        `fam-route`: its words in any case, joined by spaces, hyphens or a line break)."""
+        present = frozenset(WORDS.findall(t)) & self.tree.names
+        if present not in self.net_patterns:
+            self.net_patterns[present] = re.compile(r"\b(?:" + name_alternation(present) + r")\b")
+        out = [(m.start(), m.end(), m.group(0)) for m in self.net_patterns[present].finditer(t)] if present else []
+        taken = {(a, b) for a, b, _n in out}
+        for name, pattern in self.net_words.items():
+            out += [(m.start(), m.end(), name) for m in pattern.finditer(t) if (m.start(), m.end()) not in taken]
+        return sorted(out)
+
+    def net_defines(self, name: str, ident: str) -> bool:
+        rd = self.tree.roadmaps[name].readme
+        return rd.find_definition(ident, True) is not None or rd.find_definition(ident, False) is not None
+
+    def find_unread(self) -> list[str]:
+        """The net under the exclusion check: each place in a statement of dependency of a member roadmap
+        (`net_statements`) that names a layer or section `exclude_layers` sets outside the goal
+        (`net_mentions`, on the text as it shows, `net_visible`; the units inside a range included), where
+        the reader took no reference to that unit at that very place (a `Ref` of `self.consumed` whose span
+        covers it: a need, an error, or set aside by a cue). Whose unit an id is: that of the roadmap of
+        `of Name` right after it (`net_owner_after`), whether that roadmap has it or not; else of a name that
+        governs the list it stands in (`net_owner`, `net_list_only`), when that roadmap has the id or the id
+        follows the name with no joiner between (`Name §3.3`), and else the README's own; no roadmap's
+        when a source stands right before it (`net_attributed`: `Lee I §2.2`, `AMFSW §4.3`, and a locator
+        word, `Theorem 2.1`); else of the README's own roadmap and of every roadmap its clause names
+        (`net_clause`: `§8.1 in FamRoute`, `FamRoute, in particular §8.1`). An id the reader read as a unit
+        of another roadmap (`Alpha §8.1`, `§8.1 of Alpha`, a unit of the README's own roadmap) is that
+        roadmap's; nothing in the text of a layer outside the goal counts. As an error: the place, at the
+        label of a `*Needs:*` paragraph, and what to do."""
+        if not self.excluded_spans:
+            return []
+        tree, out = self.tree, {}
+        by_name = {q.name: q for q in self.excluded_spans}
+        self.net_patterns: dict[frozenset, re.Pattern] = {}
+        self.net_words = {name: re.compile(r"(?<![\w-])" + r"[\s-]*".join(
+            re.findall(r"[A-Z]+(?=[A-Z][a-z]|\d|$)|[A-Z]?[a-z]+|\d+", name)) + r"(?![\w-])", re.I) for name in by_name}
+        for rm in self.member_roadmaps:
+            refs = tree.refs(rm)
+            pos = [r.pos for r in refs]
+            own = {r.pos for r in refs if not r.citation and (r.target is not None or r.heading)}
+            local = sorted((at, at + len(i), rm.name) for clauses in rm.statements.values() for c in clauses
+                           for _k, i, _r, at in c.ids if at in own)
+            cited = sorted(rm.cite_spans)
+            both = sorted(cited + local)
+            for no, a, b, end in self.net_statements(rm):
+                seg, src = net_visible(rm.plain[a:end])   # the text as it reads, and where each character is
+                seg = named_in_words(seg, tree.words, rm.name)   # `[class field theory](…) Layer 7`
+                names = self.net_names(seg)
+                if rm not in self.excluded_spans and not any(n in by_name for _s, _e, n in names):
+                    continue
+                read = [(r.span, (r.heading[0].name, r.heading[1]) if r.heading
+                         else (r.target.roadmap.name, r.target.line))
+                        for r in refs[bisect.bisect_left(pos, a):bisect.bisect_left(pos, end)]
+                        if id(r) in self.consumed and (r.heading or r.target)]
+                source_end, sourced_leads = None, set()   # the references that are a source's: their end, lists
+                links = [(m.start(1), m.end(1), m.group(0)[m.end(1) - m.start():].startswith("](#"))
+                         for m in NET_LINK.finditer(rm.plain, a, end)]    # link texts, and whether to an anchor here
+                for kind, ident, off, frm, plural, lead in net_mentions(seg, tree.names):
+                    at = a + src[off]                     # where the id stands in the README
+                    link = next((here for p, e, here in links if p <= at < e), None)
+                    rest = NET_THIS_ROADMAP.search(seg, off + len(ident), net_clause(seg, off)[1])
+                    said = rest is not None and net_list_only(seg[off + len(ident):rest.start()])
+                    mine = said or link is True        # the README's own, said so in words or by a link to here
+                    line = bisect.bisect_right(rm.readme.starts, at)
+                    if self.excluded_line(rm, line):
+                        continue
+                    if not rm.readme.lines[no - 1].lstrip().startswith("#"):
+                        line = no                    # a *Needs:* paragraph: at its label, as the reader's errors
+                    # `§8.1 from this roadmap` is the README's own whatever stands before it; `§10.1 of Alpha` is
+                    # Alpha's, whether Alpha has it or not
+                    explicit = rm.name if said else net_owner_after(seg, off + len(ident), names, plural)
+                    owner = explicit
+                    found = None if owner else net_owner(seg, off, names)
+                    if found and net_list_only(seg[found[1]:found[2]]):
+                        owner = found[0]                 # the name governs the list (`Alpha 3.1, 2.1`)
+                        # right after the name (`Name §3.3`, `` `Name §3.3` ``) it is that roadmap's in any case
+                        explicit = None if NET_JOINER.search(seg, found[1], found[2]) else owner
+                    governed = owner is not None
+                    if owner is not None and not explicit and owner != rm.name and not self.net_defines(owner, ident):
+                        owner = None                     # that roadmap has no such unit: it may be the README's own
+                    # a link to an anchor here, or `from this roadmap`, says it is no source's (`Import §8.1 from
+                    # this roadmap`, `Kato §9.1; [Layer 8](#…)`)
+                    sourced = owner is None and not governed and not mine and (lead in sourced_leads or net_attributed(
+                        seg, lead, kind, tree.names) or link is None and source_end is not None and
+                        source_end <= lead and NET_SOURCE_GAP.fullmatch(seg, source_end, lead) is not None)
+                    if sourced:
+                        source_end = max(source_end or 0, off + len(ident))
+                        sourced_leads.add(lead)
+                    if owner is not None:
+                        qs = [by_name[owner]] if owner in by_name else []
+                    elif sourced:
+                        qs = []                          # a source's (`Lee I §2.2`, `AMFSW §4.3`), no roadmap's
+                    elif governed:
+                        qs = [rm] if rm in self.excluded_spans else []
+                    elif mine:                           # `§8.1 above`, `[§8.1](#81-…)`: the README's own
+                        qs = [rm] if rm in self.excluded_spans else []
+                    else:                                # the README's own roadmap, or one named in the clause
+                        c0, c1 = net_clause(seg, off)
+                        qs = ([rm] if rm in self.excluded_spans else []) + [by_name[n] for n in sorted(
+                            {n for p, e, n in names if c0 <= p and e <= c1 and n in by_name and n != rm.name})]
+                    for q in qs:
+                        spans = cited if q is rm else both
+                        k = bisect.bisect_right(spans, (at, float("inf"), ""))
+                        if any(p <= at < e and name != q.name for p, e, name in spans[max(0, k - 8):k]):
+                            continue                 # read as another roadmap's unit
+                        inner = q.readme.expand_range(frm, ident, kind == "layer") if frm else None
+                        for i in [ident] + [i for i in inner or () if i not in (frm, ident)]:
+                            hit = self.excluded_unit(q, kind, i)
+                            # read here: a reference the reader took at this very place, to this unit
+                            if hit and not any(s0 <= at < s1 and key == (q.name, hit[0]) for (s0, s1), key in read):
+                                named_as = hit[1] if q is rm else f"{q.name} {hit[1]}"
+                                out[(rm.rel, line, q.name, hit[1])] = (
+                                    f"{UMBRELLA_DIR}/{self.path.name}: {rm.rel}/README.md:{line}: names {q.name} "
+                                    f"{hit[1]}, which `exclude_layers` sets outside the goal, in a form that is not "
+                                    f"read: write `{named_as}` on a *Needs:* line of the unit that needs it, or reword")
+        return [out[k] for k in sorted(out)]
+
+    def excluded_problems(self) -> list[str]:
+        """Each need of a unit of the goal on a unit of a layer outside it, or on a lettered layer
+        outside it, as an error to report."""
+        out = []
+        for u, r in self.excluded_needs:
+            line = r.where.rsplit(":", 1)[1]
+            rm, at = r.heading or (r.target.roadmap, r.target.line)
+            _a, _b, ident, title = self.excluded_layer_of(rm, at)
+            out.append(f"{UMBRELLA_DIR}/{self.path.name}: {u.roadmap.rel}/README.md:{line}: {self.slug[u]} needs "
+                       f"{r.what}, in {rm.name} Layer {ident} ({title}), which `exclude_layers` "
+                       f"sets outside the goal")
+        return list(dict.fromkeys(out))
+
     # --- the files ---
 
     def members(self) -> list[str]:
@@ -2108,11 +2955,16 @@ class Goal:
 
     def toml_text(self) -> str:
         stem, root = self.stem, self.root
+        excluding = "exclude_layers" in self.config
+        by_hand = "`description`, `goal`, `root` and `exclude_layers`" if excluding else \
+            "`description`, `goal` and `root`"
         header = [
             f"The umbrella {stem}, for `tauceti work --roadmap-only {stem}`: the roadmap areas that the "
-            f"roadmaps under {ROADMAP_DIR}/{root}/ need.",
-            f"Generated by {SCRIPT} from the roadmaps' READMEs; do not edit it by hand. Only `description`, "
-            f"`goal` and `root` are written by hand: the generator reads them and keeps them as they are. "
+            f"roadmaps under {ROADMAP_DIR}/{root}/ need. To keep the work to the items of the target list, "
+            f"give the worker that list as well:",
+            [f"  tauceti work --roadmap-only {stem} --roadmap-targets {UMBRELLA_DIR}/{self.targets_name}"],
+            f"Generated by {SCRIPT} from the roadmaps' READMEs; do not edit it by hand. Only {by_hand} are "
+            f"written by hand: the generator reads them and keeps them as they are. "
             f"It is regenerated once a day, and at once when the umbrella's own files or the generator change.",
             f"A member is an area, a top-level directory of {ROADMAP_DIR}/, that contains a unit the goal "
             f"needs. The goal needs every section of the roadmaps under {ROADMAP_DIR}/{root}/ and, "
@@ -2120,20 +2972,29 @@ class Goal:
             f"when it has none, what the Dependencies subsection of its layer cites. A need of a layer that "
             f"has sections is a need of each of its sections; a layer counts as a unit only when it has none, "
             f"and then needs what the *Needs:* lines in it and its own Dependencies subsection name. "
-            f"Roadmaps under {COMPLETED_DIR}/ are never members.",
+            f"Roadmaps under {COMPLETED_DIR}/ are never members."
+            + (f" A layer under {ROADMAP_DIR}/{root}/ whose heading's title is one of `exclude_layers` is outside "
+               f"the goal with every unit in it, and what they need is not followed; a unit of the goal that "
+               f"needs one of them is an error of the check." if excluding else ""),
             "`sections` lists the units of a member that the goal needs, in README order, with "
             "the roadmap's name in front in an area of several roadmaps. The root's area has no `sections`: "
-            "all of it is in scope. `targets` is the target list that orders the work, item by item.",
+            + ("with `--roadmap-only` alone all of it is in scope, the layers that `exclude_layers` sets "
+               "outside the goal included, though their units are no items of the target list. "
+               if excluding else "all of it is in scope. ")
+            + "`targets` is the target list that orders the work, item by item.",
         ]
         out = []
         for i, p in enumerate(header):
-            out += (["#"] if i else []) + textwrap.wrap(p, WRAP - 2, initial_indent="# ", subsequent_indent="# ",
-                                                        break_long_words=False, break_on_hyphens=False)
+            out += (["#"] if i else []) + (["# " + line for line in p] if isinstance(p, list) else
+                                           textwrap.wrap(p, WRAP - 2, initial_indent="# ", subsequent_indent="# ",
+                                                         break_long_words=False, break_on_hyphens=False))
         out.append("")
         for key in ("description", "goal"):
             if key in self.config:
                 out.append(f"{key} = {toml_string(self.config[key])}")
         out.append(f"root = {toml_string(root)}")
+        if excluding:
+            out.append("exclude_layers = [" + ", ".join(map(toml_string, self.config["exclude_layers"])) + "]")
         out.append(f"targets = {toml_string(self.targets_name)}")
         by_area = collections.defaultdict(list)
         for u in sorted(self.units, key=self.file_order):
@@ -2147,7 +3008,7 @@ class Goal:
         text = "\n".join(out) + "\n"
         back = tomllib.loads(text)
         assert [a["name"] for a in back["area"]] == self.members() and back["root"] == root
-        assert all(back.get(k) == self.config[k] for k in ("description", "goal") if k in self.config)
+        assert all(back.get(k) == self.config[k] for k in ("description", "goal", "exclude_layers") if k in self.config)
         return text
 
     def files(self) -> list[tuple[pathlib.Path, str]]:
@@ -2207,6 +3068,23 @@ class Goal:
             for cyc in (first, self.cycle_through(rest[0], inside) if rest else []):
                 if cyc:
                     out.append("      cycle: " + " -> ".join(self.slug[u] for u in cyc))
+        if "exclude_layers" in self.config:
+            spans = [(rm, s) for rm in sorted(self.excluded_spans, key=lambda rm: rm.rel)
+                     for s in self.excluded_spans[rm]]
+            problems = self.excluded_problems()
+            out.append(f"  layers outside the goal (exclude_layers): {len(spans)} in {len(self.excluded_spans)} "
+                       f"roadmaps, standing for {self.excluded_items} items; needs of them from the goal, not "
+                       f"followed (errors): {len(problems)}")
+            for rm, (no, _end, ident, title) in spans:
+                out.append(f"    {rm.rel}/README.md:{no}: Layer {ident}: {title}")
+            for p in problems:
+                out.append(f"    error: {p}")
+            out.append(f"  names of units outside the goal in a statement of dependency, in a form that is not read "
+                       f"(errors): {len(self.unread)}")
+            for p in self.unread:
+                out.append(f"    error: {p}")
+            out.append(f"  exclude_layers titles that match no layer heading: {len(self.unmatched_titles)}"
+                       + "".join(f"; {t!r}" for t in self.unmatched_titles))
         out.append(f"  citations of completed roadmaps met: {self.completed}")
         why = collections.Counter(self.tree.why(r) for r in self.unresolved)
         out.append(f"  ids not resolved (on *Needs:* and *Prerequisites:* lines and in Dependencies subsections): "
@@ -2252,6 +3130,9 @@ def load_config(path: pathlib.Path) -> dict | None:
     for key in ("root", "description", "goal"):
         if key in config and not isinstance(config[key], str):
             raise SystemExit(f"{UMBRELLA_DIR}/{path.name}: `{key}` must be a string")
+    layers = config.get("exclude_layers", [])
+    if not isinstance(layers, list) or not all(isinstance(t, str) and t for t in layers):
+        raise SystemExit(f"{UMBRELLA_DIR}/{path.name}: `exclude_layers` must be a list of layer titles")
     return config
 
 
@@ -2275,6 +3156,11 @@ def main(argv: list[str]) -> int:
     gone = [f"{UMBRELLA_DIR}/{g.targets_name}: {slug} [{mark}]" + (f" ({'; '.join(kept)})" if kept else "")
             + " is no longer an item; what the file recorded for it is dropped"
             for g in goals for slug, mark, kept in g.vanished]
+    excluded = [p for g in goals for p in g.excluded_problems()]
+    unread = [p for g in goals for p in g.unread]
+    if mode == "--fix":
+        for line in excluded + unread:
+            print(f"error: {line}", file=sys.stderr)
     if mode in ("--stats", "--fix"):
         for line in gone:
             print(line, file=sys.stderr)
@@ -2283,9 +3169,11 @@ def main(argv: list[str]) -> int:
               f"{len(tree.roadmaps) - len(tree.active) + len(tree.shadowed)}")
         for p in tree.problems:
             print(f"  problem: {p}")
-        if tree.ranges_kept:
-            print(f"  ranges whose inner ids could not be listed (both ends kept): {len(tree.ranges_kept)}")
-            for r in tree.ranges_kept[:UNRESOLVED_SHOWN]:
+        reached = {name for g in goals for name in g.reached}       # not those only the net reads
+        kept = [r for r in tree.ranges_kept if r.split(":", 1)[0] in reached]
+        if kept:
+            print(f"  ranges whose inner ids could not be listed (both ends kept): {len(kept)}")
+            for r in kept[:UNRESOLVED_SHOWN]:
                 print(f"    {r}")
         for g, fs in files:
             print("\n".join(g.stats(fs)))
@@ -2298,7 +3186,15 @@ def main(argv: list[str]) -> int:
                 if not path.exists() or path.read_text(encoding="utf-8") != text:
                     path.write_text(text, encoding="utf-8")
                     print(f"wrote {path.relative_to(ROOT).as_posix()}")
-        return 0
+        # The files lack each need of an excluded layer, so they do not state the goal in full: they
+        # are written for the author to read, and the exit status keeps them from being committed.
+        if excluded:
+            print(f"error: the files are written without {len(excluded)} need(s) of a layer that "
+                  "`exclude_layers` sets outside the goal; they are not to be committed", file=sys.stderr)
+        if unread:
+            print(f"error: {len(unread)} statement(s) of dependency name a unit outside the goal in a form that "
+                  "is not read; the files may lack a need of it and are not to be committed", file=sys.stderr)
+        return 1 if excluded or unread else 0
     drift = []
     for _g, fs in files:
         for path, text in fs:
@@ -2315,6 +3211,20 @@ def main(argv: list[str]) -> int:
         for d in drift:
             print(f"  - {d}")
         print(f"\nThey are generated, not edited by hand. Run\n  python3 {SCRIPT} --fix\nto regenerate them.")
+    if excluded:
+        print(("\n" if drift else "") + "A unit of an umbrella's goal needs a unit of a layer that the umbrella's "
+              "`exclude_layers` sets outside the goal:\n")
+        for p in excluded:
+            print(f"  - {p}")
+        print("\nThe goal must not depend on such a layer: name what the unit needs outside it.")
+    if unread:
+        print(("\n" if drift or excluded else "") + "A statement of dependency names a unit that an umbrella's "
+              "`exclude_layers` sets outside the goal, in a form the generator does not read:\n")
+        for p in unread:
+            print(f"  - {p}")
+        print("\nName the unit in a form that is read (`Layer 8`, `§8.1`, `FamRoute §8.1` on the *Needs:* line of "
+              "the unit that needs it), or reword the sentence so that it names no such unit.")
+    if drift or excluded or unread:
         return 1
     print("Umbrellas in sync: " + (", ".join(f"{g.stem} ({len(g.members())} members, {len(g.units)} items)"
                                              for g in goals) or "none has a `root` key") + ".")

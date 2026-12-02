@@ -86,8 +86,16 @@ An umbrella `umbrellas/NAME.toml` names the roadmap areas that one goal needs; t
 library worker reads it for `tauceti work --roadmap-only NAME`. Its target list
 `umbrellas/NAME-targets.md` breaks the goal into items, each naming the items it
 needs, for the worker's `--roadmap-targets`. The worker's documentation
-(`docs/umbrellas.md`, `docs/target-lists.md`) defines both formats. Both files
-are generated from the roadmaps' READMEs:
+(`docs/umbrellas.md`, `docs/target-lists.md`) defines both formats. With
+`--roadmap-only NAME` alone the worker draws from the members, and the root's
+area has no `sections`, so all of it is in scope; the work keeps to the items of
+the target list only with the list as well:
+
+    tauceti work --roadmap-only NAME --roadmap-targets umbrellas/NAME-targets.md
+
+This is the invocation that honours `exclude_layers` (below), and the generated
+umbrella file names it in its header. Both files are generated from the
+roadmaps' READMEs:
 
 - The goal is every section of the roadmaps under `TauCetiRoadmap/<root>/`,
   where `root` is set in the umbrella file, and, transitively, everything they
@@ -97,14 +105,37 @@ are generated from the roadmaps' READMEs:
   `Name Layers 3 and 5`, `Name A5.3`; a name may also be written
   `` `Name` `` or `TauCetiRoadmap.Name`, or in words right before a sign,
   `L-functions Layer 3` for `LFunctions Layer 3`, case, spaces and hyphens
-  ignored). A section without such a line needs
+  ignored). A parenthesis that holds only ids is read as the list it holds
+  (`(Layers 3 or 5)`), one whose first id has no sign only when its ids are
+  joined by `,`, `;`, `and`, `&` or a dash (`(1-T)`, `(2-D)`, `(1 or 8)` and
+  `(§9.1, GRH)` stay asides); one after another roadmap's id locates or details it
+  (`Name A7.RegularL2 (§7.3)`) and is not read. After `Layer k or` an id with a
+  dot opens a list of sections (`Layer 1 or 3.1–9.1`). An id followed by `of Name` is
+  that roadmap's alone (`Name §2.1 or §3.4 of Other`) when Name is a roadmap's
+  name; `of` and any other word leaves it as it is, the citing roadmap's own
+  id (`§2.1 of Fermat's last theorem`) as a citation
+  (`Name §2.1 of Fermat's last theorem`). The test file lists, in
+  one place, the forms the reader does not read (`COMPOSE_UNREAD`); a
+  generated test reads some twenty-six thousand composed statements against
+  what they mean, and some seventy-six thousand of the forms it does not read
+  against the net below.
+  A layer id may be lettered (`Layer A`, `Layer PD`) wherever it may
+  be numeric, at any place of a list or a range (`Name Layers B and 8`,
+  `Name Layers A–C`), except after a dash with spaces around it
+  (`Name Layer 9 – A priori bounds`) or, as a word of the sentence, after a
+  comma (`Name Layers 3 and 9, PD spaces`); a range with a lettered end is the
+  layer headings of one level from one end to the other, in README order. No unit carries a lettered
+  id, so a reference to one needs nothing. A section without such a line needs
   what the `### Dependencies` subsection of its layer cites. Nothing else in a
-  README (statements, checks, examples, remarks) creates a dependency. Within
+  README (statements, checks, examples, remarks) creates a dependency, nor does
+  a fenced code block inside such a line or subsection. Within
   those statements a reference creates no need when a negation governs it
   (`no Layer 6 input`, `Layer 0 is not needed`) or a cue names it a consumer
   (`§4.5 consumes it`, `used by §4.4`); a cue acts only on the reference it
-  governs. The cue words are one closed list in the script, and `--stats`
-  lists every reference they set aside.
+  governs, a list (references joined by `,`, `and`, `or`) and a range
+  (`no Layers 3–6 input`, `used by Name Layers A–C`) whole. The cue words are
+  one closed list in the script, and `--stats` lists every reference they set
+  aside.
 - A layer that has sections is not an item, since no pull request completes it
   as such: a need of it is a need of each of its sections. A layer without
   sections is an item, the unit of work; it needs what the `*Needs:*` and
@@ -123,6 +154,34 @@ are generated from the roadmaps' READMEs:
   the item's text), so a citation added or removed elsewhere never renames it.
 - Roadmaps under `Completed/` are never members or items, and citing one needs
   nothing.
+- An umbrella file may set `exclude_layers`, a list of layer titles, such as
+  `exclude_layers = ["Comparison with the standard theory"]`. A layer of a
+  roadmap under `TauCetiRoadmap/<root>/` whose heading's title, the text after
+  `Layer k` (`k` may be lettered, as in `Layer A` or `Layer PD`) and the colon,
+  full stop or dash that follows it, up to the end of the heading with its final
+  punctuation, equals one of these strings (case counts) is outside the goal:
+  it and every unit in its text are not items, and what they need is not
+  followed, so a section of another roadmap that only they need is not in the
+  goal. As in CommonMark, a closing run of `#` ends a heading only after a space:
+  `## Layer 1: C#` is titled `C#`. Nothing written in the text of such a layer
+  creates a need of a unit of the goal: a section without a `*Needs:*` line does
+  not take the citations of a `### Dependencies` subsection of an excluded layer
+  nested in its own. A layer of the goal whose units all lie in excluded layers
+  nested in it counts as a layer without sections: it is an item and needs what
+  the lines of its text outside those layers name. A unit of the goal whose
+  statement of dependency names a unit of an excluded layer is an error: the
+  check fails, and so does `--fix`, which writes the files without that need;
+  both, and `--stats`, name the unit and the reference. So is a reference of a
+  unit of the goal to a lettered layer that is excluded (`Layer A`,
+  `Name Layers B and 8`), which a negation or a consumer cue sets aside as it
+  does any reference. A mention of an excluded layer or of a
+  section in one elsewhere in the text, as in a paragraph that relates a result
+  to the standard theory, is not a statement of dependency and is no error. The units
+  of an excluded layer stay in the root's area
+  of the umbrella file, which has no `sections`, so only `--roadmap-targets`
+  keeps the worker out of them.
+- What the exclusion check does, and what it is known to get wrong, is set out
+  below.
 - The worker rejects a target list with a cycle. A dependency stated on the
   first sentence of a unit's own `*Needs:*` line outranks the others: inside
   each cycle the generator first keeps, among those stated ones, the
@@ -132,24 +191,164 @@ are generated from the roadmaps' READMEs:
   dependency is dropped that could be put back on its own. Each dropped one is
   recorded in a line starting with `>`.
 
-Only `description`, `goal` and `root` in an umbrella file are written by hand;
-the generator keeps them and writes everything else. In a target list, an
-item's mark (`[x]` done, `[~]` in flight) and the clauses of its trailing group
+### What the exclusion check does and does not catch
+
+The check is a lint and not a proof. It reads English by rules of thumb and is
+known to err in both directions: some ways of writing a dependency on an
+excluded unit pass, and some statements that name no excluded unit fail. It is
+there to catch the ordinary ways such a dependency gets written. A statement it
+reports should be reworded, and a dependency that matters should be written in a
+plain form: a `*Needs:*` label that opens its line, each reference with its own
+sign and, for another roadmap, that roadmap's name (`§8.1`, `Layer 8`, `Name
+§8.1`, `Name Layer 8`), and a negation in lower case after the label (`no Layer
+8 input`, `Layer 8 is not needed`).
+
+Two checks stand behind `exclude_layers`. The reader's: a unit of the goal whose
+statement of dependency it reads as naming a unit of an excluded layer is an
+error. The net's, which does not rely on the reader understanding the sentence:
+in every statement of dependency of a roadmap of a member area, wherever it
+stands and whether or not a unit owns it, each place that names a unit of an
+excluded layer must be a place where the reader read that unit: as a need, as
+an error, or set aside by a cue. Each place counts on its own: a reference the
+reader sets aside (`no FamRoute §8.1 input`) does not stand for another it does
+not read (`uniqueness uses FamRoute's §8.1`); a unit inside a range counts at
+the range.
+
+- The statements: each `*Needs:*` or `*Prerequisites:*` paragraph, a list right
+  after its label included, and each subsection whose heading starts with
+  `Dependencies`; not the text of an excluded layer, nor a fenced block, which
+  the reader skips as well. A label that opens its line opens a statement; one
+  in running text does only after the end of a sentence (`(…, p. 25). *Needs:*
+  …`), not where it is a word of the sentence (`the *Needs:* lines here name`,
+  `; *Needs:* at the end of a statement names`).
+- The text as it shows: emphasis, code-font ticks and the syntax of a link left
+  out, a link's target dropped (`Layer **8**`, `` `§8.1` ``, `[Layer 8](#layer-8)`
+  name Layer 8 and §8.1), and the signs in any case (`LAYER 8`).
+- A unit is named by an id after `Layer`, `Layers`, `§`, `§§` or `Section(s)`,
+  directly or in the list or range after the word (`Layers 3, 8 and 9`,
+  `§§3.1–9.1`, `Layers 3 to 9`, `Layers 9 (8, 10)`; the units inside a range
+  count), or by an id with a dot or a letter standing alone (`8.1`, `A.1`; never
+  a bare integer).
+- Whose unit an id names: that of the roadmap of `of Name` right after it, even
+  where that roadmap has no such unit (the reader then reports an unresolved
+  reference); else of a name that governs the list it stands in (`Alpha §1.2,
+  §8.1`, `Alpha 3.1, 2.1`) when that roadmap has such a unit or the id follows
+  the name directly (`Name §3.3`), and the README's own otherwise; else of the
+  README's own roadmap and of every roadmap its clause names,
+  in any form (`FamRoute's`, `Fam Route`, `FamRoute.8.1`, `FamRoute:§8.1`,
+  `§8.1 in FamRoute`). An id the reader read as another roadmap's unit is that
+  roadmap's, and so is a citation's first id, or an id of its list under `§§` or
+  `Layers`, where that roadmap has no such unit.
+- A number of a paper or a book names no unit: an id right after a word such as
+  `Theorem`, `Lemma`, `Proposition`, `Corollary`, `Definition`, `Remark`,
+  `Example`, `Chapter`, `Appendix`, `Figure`, `Table`, `Equation`, `Step`,
+  `Part`, `p.` or `pp.` (`Theorem 2.1`, `Lemmas 3.12–3.13`); and a reference right
+  after its source: a key in capitals (`AMFSW §§4.1–4.3`, `PAI Layer 2`,
+  `CS:Layer 1`, `L 1.1`), an author (`Lee I §§2.2–2.3`, `Hiai, §4.1`,
+  `Kervaire–Milnor §4, p. 510, and §§5–6`) or a source by name (`the source
+  paper §1.4`). An author is a name, never an ordinary English word: a verb, a
+  function word or an adverb, a noun that heads a dependency or names a kind of
+  unit, the last word of a title (`Requires §8.1`, `Uses 8.1`, `By §8.1`,
+  `Results of §8.1`, `Targets 2.1–2.2`; the list is data in the script, drawn
+  from the statements of the repository) is none, nor is a word that glosses
+  the id before it (`§1.4 Poisson, §1.6`), a word with a colon (`Internal: 3.1`)
+  or an id of a list (`Layer B, §A.1`). Where the word stands in its sentence
+  decides nothing (`Kato §12.10 gives …` is a source). A source governs the
+  reference right after it and that reference's list, never across `;`, a full
+  stop or a link. A link to an anchor (`[Layer 8](#layer-8-…)`) is no source's,
+  and a reference followed by `of this roadmap`, `from this roadmap`, `in this
+  roadmap`, `above` or `below` is the README's own, whatever name stands before
+  it.
+
+A name the reader did not read is an error of its own kind: the check, and
+`--fix` after writing the files, exit non-zero and name the line; `--stats`
+counts these on a line of their own.
+
+Known gaps. What neither check sees:
+
+- a unit named by description (`the comparison layer`), and one the reader reads
+  as another roadmap's (`Alpha §1.2 and §8.1 in FamRoute` names Alpha's §8.1,
+  which Alpha has), or that a name governs as its list does (`Alpha §1.2 and 8.1`
+  is Alpha's 8.1 where Alpha has one, though the README may mean its own);
+- a cue the reader applies where a human would not (`cannot be stated without
+  Layer 8`): a reference set aside counts as read;
+- a section of the README's own roadmap right after a capitalised word that is
+  a name and no ordinary word, where no source is meant (`Kummer 8.1`): the
+  word is taken for an author;
+- an id without a sign, a dot or a letter outside a list (`Layers 3 of the
+  proof, 8`), a lettered id with no sign of its own after a phrase, an id in a
+  parenthesis inside a parenthesis;
+- a lettered layer named by its bare id, without the word `Layer`
+  (`[P0](#layer-p0-…)`);
+- a range with a sign on both ends, with other words or marks, or of lettered
+  sections (`Layer 3 – Layer 9`, `§3.1 – §9.1`, `3.1 to 9.1`,
+  `Layers 3 up to 9`, `Layers 3, …, 9`, `§§A.1–C.2`), and a range one of whose
+  ends is no heading of the roadmap;
+- a reference after a source in the same list (`Kato §9.1 and Layer 8`);
+- an id in a parenthesis after another roadmap's citation, which is given to
+  that roadmap (`Alpha §1.2 (in the model of 10.1)`);
+- a label that does not open its line (`Some statement. *Needs:* …`, a table
+  cell), a label of another form (`**Dependencies:** Layer 4.`), and a list
+  separated from its label by a blank line;
+- a sign joined to its id by an HTML entity, a tag or a hyphen (`Layer&nbsp;8`,
+  `Layer <b>8</b>`, `Layer-8`), the slug of an item (`FamRoute.Layer8`), and a
+  subsection id that is no heading (`§8.1.2`, `§8.1a`);
+- a roadmap referred to by a pronoun or named in an earlier sentence (`Its
+  Layer 8`).
+
+The check is also known to report where nothing excluded is meant:
+
+- a negation or a consumer's statement that begins with a capital or follows a
+  full stop (`No Layer 8 input.`, `B.1. Used by Layer 8.`), and any such
+  statement in a `Dependencies` subsection of a layer that has sections, whose
+  cues no unit reads;
+- another roadmap's units written with words between the name and the id
+  (`Alpha Layers 3 to 9`, `the Alpha roadmap, Layer 8`, `Alpha, in particular
+  §8.1`);
+- a list of a paper's numbers after one locator word (`Theorems 9.1, 9.2, and
+  8.1 of [HB]`), and a number in a bracketed key or after an author and a comma
+  (`[HB, 8.1]`, `Heath-Brown, 8.1`, `Hartshorne IV, 2.1`).
+
+The net does report, as the README's own, an id that continues a citation past
+a phrase (`Name §2.1, decomposition groups, and §4.1`), a list of a roadmap that
+has no such unit (`Name §5.2, and §§4.3`), a reference after a paper's number
+and `and` (`HNR Theorem 2.1 and §5`), one after a roadmap named in words with
+other letters (`Néron models §5.4`), and one after a roadmap abbreviated by an
+ordinary word (`Foundations 4.3`): write the name again, or a sign on every id.
+The reader does not read `to` or `through` as a range: statements in the
+repository write ranges so, and reading them would change what those statements
+need. The net does read them, so such a range under a cue (`no Layers 3 to 9
+input`) is reported for an excluded layer inside it. An `exclude_layers` title
+that matches no layer heading excludes nothing and is no error; `--stats` names
+it on its own line.
+
+Only `description`, `goal`, `root` and `exclude_layers` in an umbrella file are
+written by hand; the generator keeps them and writes everything else. In a
+target list, an item's mark (`[x]` done, `[~]` in flight) and the clauses of its trailing group
 that the generator does not write (`partial: #N`, `in flight: #M`) are kept by
 slug when it is regenerated, so an operator may tick items in the file and a
 check of that change passes. A slug that is no longer an item loses what was
 recorded for it, and `--fix` and `--stats` name it.
 
 - `python3 .github/scripts/gen_umbrella.py` checks that the committed files equal
-  the generator's output and exits non-zero on drift.
-- `--fix` writes them.
+  the generator's output and exits non-zero on drift, when a unit of a goal
+  needs a unit of a layer that `exclude_layers` sets outside it, or when a
+  statement of dependency names such a unit in a form that is not read.
+- `--fix` writes them. When a unit of a goal needs a unit of an excluded layer,
+  or a statement names one in a form that is not read, it writes them all the
+  same and exits non-zero: the files may not state the goal in full and are not
+  to be committed.
 - `--stats` writes nothing and prints counts and problems: ids that resolve in
   no README, dependencies stated and written, dependencies dropped to break
-  cycles, the size of each file.
+  cycles, names of excluded units that are not read, `exclude_layers` titles
+  that match no heading, the size of each file.
 
 The [`sync-main`](../workflows/sync-main.yml) workflow runs `--fix` on `main`
-on every run and puts the result in whatever it lands next: a dropdown sync or
-the waiting progress reports. With nothing else to land, the umbrellas go alone
+on every run, then the check on what it wrote, and puts the result in whatever
+it lands next: a dropdown sync or the waiting progress reports. If either fails,
+the run fails and no umbrella file lands, so a goal that needs an excluded layer
+never reaches `main` as a target list without that need; the dropdowns and the
+reports land all the same. With nothing else to land, the umbrellas go alone
 while the merge queue is empty, or once they were last written a day ago. They
 do not land after every roadmap merge: a move of `main` outside the merge queue
 makes the queue rebuild every candidate, and roadmaps merge many times a day,
@@ -163,5 +362,5 @@ run `--fix` on the branch and commit the result.
 
 To add an umbrella, write `umbrellas/NAME.toml` with a one-line `description`
 and the `root` directory (optionally a `goal`, the statement the target list
-opens with), run `--fix`, and commit both files. An umbrella file without `root`
+opens with, and `exclude_layers`), run `--fix`, and commit both files. An umbrella file without `root`
 is left as it is.

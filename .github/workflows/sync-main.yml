@@ -88,6 +88,10 @@ jobs:
         run: |
           set -euo pipefail
           python3 .github/scripts/gen_umbrella.py --fix
+          # The check, on what --fix wrote: when a unit of a goal needs a layer that the umbrella's
+          # exclude_layers sets outside it, --fix writes the files without that need and fails, and
+          # the check fails on them too. Either ends the step here, with nothing of it staged.
+          python3 .github/scripts/gen_umbrella.py
           # Staged before the comparison, so that the target list of a new umbrella, a file git does
           # not track yet, counts as a change.
           git add umbrellas
@@ -265,12 +269,12 @@ jobs:
       contents: read
       pull-requests: write
     # Pinned to a full TauCetiProgress SHA, and `progress_ref` must be the SAME SHA.
-    uses: TauCetiProject/TauCetiProgress/.github/workflows/merge.yml@S_PENDING_PROGRESS_SHA
+    uses: TauCetiProject/TauCetiProgress/.github/workflows/merge.yml@52921f537447a069c55e003934a99fccf9482e11
     with:
       runs_on: '"ubuntu-latest"'
       prs: ${{ needs.prepare.outputs.prs || '[]' }}
       onto: ${{ needs.prepare.outputs.onto }}
-      progress_ref: S_PENDING_PROGRESS_SHA
+      progress_ref: 52921f537447a069c55e003934a99fccf9482e11
       # `tau-ceti-roadmap-sync`; see progress-merge.yml for why it must be this App.
       app_id: ${{ vars.SYNC_BOT_APP_ID }}
       hold_while_queue_busy: ${{ needs.prepare.outputs.hold == 'true' }}

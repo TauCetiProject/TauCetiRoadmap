@@ -21,7 +21,7 @@ stated here.
   `ℓ` are defined through the period ring `B_max` (SelmerBoundsForAnticyclotomicTwists §3.1), and
   neither library declares a crystalline period ring (`B_cris` or `B_max`); the attached
   representations need the forms of the previous item.
-* Taylor–Wiles places in a triangle (4.3): a statement about the even classes of the Tate twists
+* Taylor–Wiles places in a triangle (4.3): a statement about the even cocycles of the Tate twists
   `(O/ℓ^ν)(−e)` over the CM field of the data and about Frobenius data at auxiliary places, in the
   sense of the definitions of 4.1 and of the filter of most Frobenius data (1.1). These are
   definitions of this roadmap and of its background, built on modules of cocycles of the absolute

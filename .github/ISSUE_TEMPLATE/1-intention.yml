@@ -71,6 +71,7 @@ body:
         - ArithmeticKTheory
         - ArithmeticLocallySymmetricSpaces
         - ArithmeticLocallySymmetricSpacesPartII
+        - ArithmeticRamseyTheory
         - ArithmeticStatisticsPartI
         - ArithmeticStatisticsPartII
         - ArithmeticStatisticsPartIII
@@ -94,7 +95,10 @@ body:
         - AutomorphicPadicLFunctionsPartII
         - AutomorphicSpectralTheory
         - AutomorphicSpectralTheoryPartII
+        - AutomorphismsOfFreeGroups
         - AutomorphyLiftingBeyondTaylorWiles
+        - AxKochenErshov
+        - BackwardErrorAnalysisOfMatrixAlgorithms
         - BallQuotientsAndComplexHyperbolicLattices
         - BanachAlgebras
         - BanachSpaceTheory
@@ -156,6 +160,7 @@ body:
         - ComplexMultiplicationAndExplicitReciprocity
         - ComplexMultiplicationAndExplicitReciprocityPartII
         - ComplexTori
+        - CompressibleEulerEquations
         - ComputabilityTheory
         - ComputationalNumberTheory
         - ConditioningAndPerturbation
@@ -185,6 +190,7 @@ body:
         - DeligneWeightsAndPurityPartII
         - DelsarteTheoryOfCodesAndDesigns
         - DenoisingDiffusion
+        - DenseEigenvalueAlgorithms
         - DerivedDeRhamCohomology
         - DerivedModuleAlgebra
         - DiagrammaticCoherence
@@ -192,6 +198,7 @@ body:
         - DiamondSixOperations
         - DiamondsAndVStacks
         - DiamondsAndVStacksPartII
+        - DifferentialEntropyAndEntropyPower
         - DifferentialGeometry
         - DiffusionReverseStepKLBound
         - DimerModelsAndLozengeTilings
@@ -201,6 +208,8 @@ body:
         - DirectSummandsAndBigCohenMacaulay
         - DirectedMatrixTreeAndBEST
         - DirichletPadicLFunctions
+        - DiscriminantAnalysisAndLogisticRegression
+        - DispersiveHarmonicAnalysis
         - DistanceRegularGraphsCodesAndPolygons
         - DrinfeldModulesAndTModulesPartII
         - DynamicalDegreesOfRationalMaps
@@ -231,6 +240,7 @@ body:
         - EnhancedDerivedSheaves
         - EnriquesSurfaces
         - EnriquesSurfacesAndIntegralNonexistence
+        - EntropyMethodAndProductConcentration
         - EquiangularLinesAndTwoGraphs
         - Equidistribution
         - EquivariantIntersectionTheory
@@ -267,15 +277,19 @@ body:
         - FiniteGroupExtensionSplitting
         - FiniteGroupInvariants
         - FiniteSamplingDiscrepancy
+        - FiniteTwoTransitiveGroups
         - FinitenessAndDualityOfGroups
         - FirstOrderOptimization
         - FlagVarieties
+        - FloatingPointArithmetic
         - FlowMatching
         - Foams
+        - FoliationCStarAlgebras
         - Forcing
         - FormalConnectionsOpers
         - FormalLaurentPuiseux
         - FourManifolds
+        - FourierAnalyticAdditiveCombinatorics
         - FourierDeligneTransform
         - FractalGeometry
         - FreeGroupsAndLimitGroups
@@ -285,9 +299,12 @@ body:
         - FukayaTheory
         - FunctionFieldArithmetic
         - FunctionFieldArithmeticPartII
+        - FunctorOfPoints
         - GL2AutomorphicRepresentationsAndTransfer
         - GL2ModularityLifting
         - GL2ModularityLiftingPartII
+        - GSp4NonregularModularityLifting
+        - GalerkinMethodsAndLagrangeFiniteElements
         - GaloisActionOnEtaleCohomology
         - GaloisSectionsPadicPeriodMaps
         - GanGrossPrasadUnitaryGroups
@@ -315,6 +332,7 @@ body:
         - GlobalHolomorphicFunctions
         - GlobalQuadraticForms
         - GlobalShtukasAndFunctionFieldLanglands
+        - GlobalShtukasAndFunctionFieldLanglandsPartII
         - GraphColouring
         - GraphConnectivityAndFlows
         - GraphSpectra
@@ -338,6 +356,7 @@ body:
         - HanfNumbers
         - HankelFormsAndRealMomentProblems
         - HardSphereDynamicsAndKineticLimits
+        - HardyHilbertAndCarlemanInequalities
         - HeckeStacksAndLocalShtukas
         - HeckeStacksAndLocalShtukasPartII
         - HeegaardFloer
@@ -351,6 +370,7 @@ body:
         - HilbertModularSurfaces
         - HilbertModularVarietiesAndShimuraCurves
         - HilbertModules
+        - HittingAndCoverTimes
         - HochschildHomologyAndHKR
         - HodgeClassesForJacquetLanglands
         - HodgeTateAndCanonicalSubgroups
@@ -375,11 +395,13 @@ body:
         - InfinitaryModelExistence
         - InfinitelyDivisibleLawsAndTriangularArrays
         - InstantonFloerTheory
+        - IntegerPolyhedraAndTotalUnimodularity
         - IntegralHeckeAndGaloisDeterminants
         - IntegralIwasawaTheory
         - IntegralIwasawaTheoryPartII
         - IntegralLattices
         - InteriorPointMethods
+        - IntervalArithmeticAndVerifiedEnclosures
         - InverseGaloisAndArithmeticFundamentalGroups
         - InverseGaloisAndArithmeticFundamentalGroupsPartII
         - Isoperimetry
@@ -402,6 +424,8 @@ body:
         - KleinianGroups
         - KloostermanMomentsAndPotentialAutomorphy
         - KloostermanSheavesAndBesselIsocrystals
+        - KrylovMethodsAndOrthogonalPolynomials
+        - KrylovSubspaceMethodsAndOptimalRelaxation
         - LFunctions
         - LaguerreJacobi
         - LangevinAndHamiltonianMonteCarlo
@@ -411,6 +435,7 @@ body:
         - LargeDeviations
         - LatticePackingsAndPerfectForms
         - LawOfTheIteratedLogarithm
+        - LaxEquivalenceAndFiniteDifferenceSchemes
         - LefschetzPencilsAndVanishingCycles
         - LefschetzPencilsAndVanishingCyclesPartII
         - LieGroupoidsPoisson
@@ -430,15 +455,20 @@ body:
         - LocallyAnalyticDistributions
         - LocallyAnalyticDistributionsPartII
         - LocallyAnalyticRepresentationsOfLocalGroups
+        - LocallyCompactAbelianGroups
         - LogicAndDefinabilityInNumberTheory
+        - LorentzianGeometry
+        - LovaszLocalLemma
         - LovaszThetaFunction
         - LubinTateFormalModulesAndQuasiCanonicalLifts
+        - MCMCAsymptoticVariance
         - MaassForms
         - MalliavinSteinAndFourthMoment
         - MappingClassGroupsAndCanonicalRepresentations
         - MarkovChainMixing
         - MarkovChainsAndRenewal
         - MarkovDecisionProcesses
+        - MarkovRandomFieldsAndAutoModels
         - MartingaleCentralLimitTheorem
         - MassFormula
         - MatchingPolynomial
@@ -451,12 +481,15 @@ body:
         - MathematicalStatisticsHigherOrderAndResampling
         - MathematicalStatisticsNonparametric
         - MathematicalStatisticsSemiparametric
+        - MatrixFactorizationsAndSparseElimination
+        - MatrixFunctionsAndMatrixEquations
         - MatroidOptimization
         - McKaySkewGroup
         - MeanWidthAndCauchyFormulas
         - MeansMajorizationAndDiscreteInequalities
         - MetaplecticAutomorphicForms
         - MetaplecticAutomorphicFormsPartII
+        - MixedAndNonconformingFiniteElements
         - MixedHodgeModulesAndIrregularHodgeTheory
         - ModpRepresentationsOfGL2OverLocalFields
         - ModularCharactersAndBlocksPartII
@@ -484,6 +517,7 @@ body:
         - Neuromanifolds
         - NewtonAndQuasiNewtonMethods
         - NewtonPolygons
+        - NewtonTypeMethodsAndAlgorithmicDifferentiation
         - NilpotentOrbits
         - NonabelianLevelStructures
         - NonabsoluteIntegration
@@ -494,6 +528,7 @@ body:
         - NoncompactQuantumSymmetry
         - NoncongruenceModularForms
         - NonlinearProgrammingOptimality
+        - NonlinearStabilityOfTimeSteppingSchemes
         - NonordinaryCMSpecialValues
         - NumberFieldEnumeration
         - OcneanuRigidity
@@ -520,14 +555,18 @@ body:
         - PadicDifferentialEquationsAndRigidCohomologyPartII
         - PadicExtensionFamilies
         - PadicFamilies
+        - PadicFamiliesPartII
         - PadicFunctionalAnalysis
+        - PadicHodgeParametersInLocallyAnalyticRepresentations
         - PadicHodgeRegulators
         - PadicHodgeTheory
         - PadicHodgeTheoryPartII
         - PadicLocalLanglandsForGL2Qp
+        - PadicLocalLanglandsForGL2QpPartII
         - PadicMeasuresIwasawaAlgebras
         - PadicPeriodRings
         - PainleveEquations
+        - PeckOrdersAndGaussianUnimodality
         - PerfectAndChordalGraphs
         - PerfectoidQuotients
         - PerfectoidQuotientsPartII
@@ -556,6 +595,7 @@ body:
         - PotentialAutomorphyInfrastructurePartII
         - PotentialModularityAndCompatibleSystems
         - PresentationsOfMonoidalCategories
+        - PrimitiveGroupSocles
         - PrimitivePrimeDivisors
         - PrismaticCohomology
         - PrismaticCohomologyPartII
@@ -570,11 +610,13 @@ body:
         - PseudodifferentialOperators
         - PseudoholomorphicCurveAnalysis
         - PurityOfBranchLocus
+        - QDifferenceIsomonodromy
         - QSeriesPartitionsAndMockModularForms
         - QWittVectors
         - QuadraticCharactersAndReduction
         - QuadraticFormInvariants
         - QuadraticFormInvariantsPartII
+        - QuadraticMajoranaHamiltonians
         - QuadratureRulesAndPeanoKernels
         - QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups
         - QuantumEnvelopingAlgebras
@@ -599,6 +641,7 @@ body:
         - RationalHomotopyModels
         - ReLUNetworkExpressivity
         - RealAnalyticGeometry
+        - RealFunctionsDerivativesAndVariation
         - RealSemisimpleLieGroups
         - ReductiveGroups
         - ReductiveGroupsPartII
@@ -607,6 +650,7 @@ body:
         - RefinedTraceMethodsPartII
         - ReflectionInvariantTheory
         - RegretMinimizationAndEquilibria
+        - RegularSplittingsAndMMatrices
         - Regularity
         - RelativeFarguesFontaine
         - RelativeFarguesFontainePartII
@@ -623,18 +667,22 @@ body:
         - RigidAnalyticGeometry
         - RobustnessCertificates
         - RootSystemsPartII
+        - RotationDiscrepancy
         - RungePhenomenonAndLebesgueConstants
         - SNumbers
         - SamplingAndDiscreteFourierAnalysis
         - SatoTateGroups
+        - SaturationAndQuantifierElimination
         - ScatteringDiagrams
         - SchattenClassesAndSchurMultipliers
         - SchemeAndStackFoundations
         - SchemeKTheoryOperations
         - SchemeKTheoryOperationsPartII
+        - ScholzeFunctorAndModpCohomologyOfTheLubinTateTower
         - SchrodingerOperatorsAndSpectralTypes
         - SchubertGeometry
         - ScoreBasedDiffusion
+        - SecondOrderRandomFields
         - SeibergWittenTheory
         - SelmerIwasawaCohomology
         - SemiRiemannianFoundations
@@ -649,6 +697,7 @@ body:
         - ShimuraVarieties
         - ShimuraVarietiesPartII
         - ShortGRH
+        - SidonSetsAndLinearEquations
         - SieveMethodsAndPrimePatterns
         - SmallRamificationAndAbelianVarietyBaseCases
         - SmallRamificationAndAbelianVarietyBaseCasesPartII
@@ -660,6 +709,7 @@ body:
         - SobolevPolynomialApproximation
         - SolidAnalyticRings
         - SpanningTreesAndShortestPaths
+        - SpatialPointProcessFoundations
         - SpecialFunctionsAffineHeisenbergGroups
         - SpecialFunctionsAiry
         - SpecialFunctionsAppell
@@ -701,16 +751,20 @@ body:
         - StackPointsAndResidualGerbes
         - StandardDistributions
         - StatisticalLearningTheory
+        - SteinFunctionAlgebras
         - SteinsMethodForNormalApproximation
         - StochasticCalculus
+        - StochasticOrders
         - StokesReciprocity
         - StringOrientation
         - StronglyRegularAndMooreGraphs
         - StronglyRegularGraphsAndDesigns
+        - SubadditiveAndMultiplicativeErgodicTheorems
         - Subfactors
         - SubspaceTheorem
         - SuccessiveMinima
         - SurfaceGroupCharacterVarieties
+        - SymmetricChainDecompositions
         - SymmetricHyperbolicSystems
         - SymplecticFieldTheory
         - SymplecticGeometry
@@ -727,8 +781,10 @@ body:
         - TopologicalCombinatorics
         - TopologicalDataAnalysis
         - TopologicalKTheory
+        - TopologicalMirrorSymmetryForHitchinSystems
         - TopologicalSheafCohomology
         - TorsionCohomologyInfrastructure
+        - TraceInequalitiesAndQuantumEntropy
         - TracesOnCStarAlgebras
         - TriangulineVarietyAndItsLocalModel
         - TropicalAndBerkovichArithmetic
@@ -738,6 +794,7 @@ body:
         - UniversalApproximation
         - VStackSheavesAndLisseCategories
         - VStackSheavesAndLisseCategoriesPartII
+        - VariationalAnalysisAndMetricRegularity
         - VariationalMethods
         - Varifolds
         - VectorBundlesAndIsocrystals
@@ -752,7 +809,9 @@ body:
         - Yamabe
         - YangMillsConnectionsAndCaloricGauge
         - YoungIntegrationAndRoughPaths
+        - ZeroDimensionalIdeals
         - ZerosOfLFunctions
+        - ZerosOfOrthogonalPolynomials
         - ZigzagPreprojective
     validations:
       required: true
