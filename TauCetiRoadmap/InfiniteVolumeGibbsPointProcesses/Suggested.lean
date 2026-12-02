@@ -613,12 +613,26 @@ theorem isInfiniteGibbs_of_mapClusterPt {H : Finset (E d) → WithTop ℝ} {R : 
     IsInfiniteGibbs P z β R H := by
   sorry
 
-/-- 3.4: for `d ≥ 1`, a stationary probability measure is an infinite-volume Gibbs measure if and
-only if it satisfies the Georgii–Nguyen–Zessin equation
+/-- 3.4: for `d ≥ 1`, every infinite-volume Gibbs measure satisfies the Georgii–Nguyen–Zessin
+equation `E ∑_{ξ ∈ γ} f(ξ, γ - δ_ξ) = z E ∫ f(ξ, γ) e^{-β h(ξ, γ)} dξ`; no stability is
+needed. -/
+theorem gnz_of_isInfiniteGibbs (hd : 1 ≤ d) {H : Finset (E d) → WithTop ℝ} {R : ℝ} (hR : 0 < R)
+    (hnd : IsNonDegenerate H) (hher : IsHereditaryEnergy H) (hHm : IsEnergyMeasurable H)
+    (hfr : IsFiniteRange H R) {z : ℝ≥0} {β : ℝ} (hβ : 0 ≤ β)
+    {P : Measure (PointMeasure (E d))} (hP : IsInfiniteGibbs P z β R H)
+    (f : E d → Measure (E d) → ℝ≥0∞) (hf : Measurable (uncurry f)) :
+    ∫⁻ (γ : PointMeasure (E d)),
+        ∫⁻ ξ, f ξ ((γ : Measure (E d)) - Measure.dirac ξ) ∂(γ : Measure (E d)) ∂P =
+      (z : ℝ≥0∞) * ∫⁻ (γ : PointMeasure (E d)), ∫⁻ ξ, f ξ (γ : Measure (E d)) *
+        ENNReal.ofReal (boltzmann β (infLocalEnergy H R (γ : Measure (E d)) ξ)) ∂volume ∂P := by
+  sorry
+
+/-- 3.4: for `d ≥ 1` and a stable energy, a stationary probability measure is an infinite-volume
+Gibbs measure if and only if it satisfies the Georgii–Nguyen–Zessin equation
 `E ∑_{ξ ∈ γ} f(ξ, γ - δ_ξ) = z E ∫ f(ξ, γ) e^{-β h(ξ, γ)} dξ`. -/
 theorem isInfiniteGibbs_iff_gnz (hd : 1 ≤ d) {H : Finset (E d) → WithTop ℝ} {R : ℝ} (hR : 0 < R)
-    (hnd : IsNonDegenerate H) (hher : IsHereditaryEnergy H) (hHm : IsEnergyMeasurable H)
-    (hfr : IsFiniteRange H R) (z : ℝ≥0) {β : ℝ} (hβ : 0 ≤ β)
+    (hnd : IsNonDegenerate H) (hher : IsHereditaryEnergy H) (hst : IsStableEnergy H)
+    (hHm : IsEnergyMeasurable H) (hfr : IsFiniteRange H R) (z : ℝ≥0) {β : ℝ} (hβ : 0 ≤ β)
     {P : Measure (PointMeasure (E d))} [IsProbabilityMeasure P]
     [VAddInvariantMeasure (E d) (PointMeasure (E d)) P] :
     IsInfiniteGibbs P z β R H ↔

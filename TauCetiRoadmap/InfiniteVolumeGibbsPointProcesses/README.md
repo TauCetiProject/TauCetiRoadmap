@@ -16,8 +16,9 @@ finite-volume Gibbs measure, and the statistical theory that rests on it. Its he
 - for a non-degenerate, hereditary, stable, measurable, translation-invariant energy of finite
   range `R > 0`, every activity `z ≥ 0` and every `β ≥ 0`, an infinite-volume Gibbs measure exists,
   as a cluster point of the stationarised finite-volume Gibbs measures;
-- for `d ≥ 1` and a non-degenerate, hereditary, measurable energy of finite range `R > 0`, a
-  stationary probability measure is Gibbs iff it satisfies the Georgii–Nguyen–Zessin equation; a
+- for `d ≥ 1` and a non-degenerate, hereditary, measurable energy of finite range `R > 0`, every
+  infinite-volume Gibbs measure satisfies the Georgii–Nguyen–Zessin equation, and for a stable
+  such energy a stationary probability measure is Gibbs iff it satisfies that equation; a
   lower bound `C` on the local energy bounds the intensity by `z e^{−βC}`; the hard-core process
   at `β > 0` has intensity `z P(γ(B(0, R)) = 0) ∈ [z / (1 + z|B(0, R)|), z]`; and, for a
   translation-invariant energy, `ρ P⁰(γ(B(0, r)) = 1) = E[z e^{−β h(0, γ)}; γ(B(0, r)) = 0]`,
@@ -152,8 +153,9 @@ These are fixed for every target. A statement that departs from them is a differ
   subconfiguration with a point within `R` (3.1).
 - **Gibbs weight and `β = 0`.** The weight `e^{−βH}` is FiniteGibbsPointProcesses'
   `gibbsWeight`, which is `1` everywhere at `β = 0`, and `boltzmann β e` is the same convention
-  for a single local energy. So at `β = 0` the only infinite-volume Gibbs measure is the Poisson
-  process of intensity `z`, for every energy, hard-core energies included; the hard-core results
+  for a single local energy. So for `d ≥ 1` at `β = 0` the only infinite-volume Gibbs measure is
+  the Poisson process of intensity `z`, for every energy, hard-core energies included (on `E 0`
+  it is the law of the Dimension paragraph below); the hard-core results
   of 3.4 assume `β > 0`. Dereudre's text uses `e^{−0·∞} = 0`, which makes `β` irrelevant for a
   hard core.
 - **Infinite-volume Gibbs measures.** `IsInfiniteGibbs P z β R H` says that `P` is a stationary
@@ -211,8 +213,9 @@ These are fixed for every target. A statement that departs from them is a differ
   forgets multiplicities, which the simplicity of 3.2 makes harmless for Gibbs measures.
 - `localConfig`: `localConfig (PointMeasure.ofFinset x) Δ` is the set of the points of `x` in `Δ`,
   and `localConfig γ univ` is `PointMeasure.toFinset γ` for every point measure `γ`.
-- `localConfig`, negative control for reading masses instead of atoms: Lebesgue measure on
-  `Δ = [0, 1]^d` gives `localConfig = ∅`, though `μ(Δ) = 1`.
+- `localConfig`, negative control for reading masses instead of atoms: for `d ≥ 1`, Lebesgue
+  measure on `Δ = [0, 1]^d` gives `localConfig = ∅`, though `μ(Δ) = 1` (on `E 0` it is the unit
+  point mass at the origin and `localConfig = {0}`).
 - `cube`: `cube d n` has volume `(2n)^d`, which is `4` at `d = 2`, `n = 1`.
 - `cube`: `cube d 0 = {0}` has volume `0` for `d ≥ 1`, so the count ratios of 2.1 at `n = 0` are
   `0 / 0`, read as `0` in `ℝ`; the entropy ratio of 1.3 at `n = 0` is `0 / 0 = 0` in `ℝ≥0∞` when
@@ -305,13 +308,15 @@ Mathlib's `klDiv`.
 - **Existence of the limit** (`tendsto_specificEntropy`): for every `ζ ≥ 0` and every stationary
   probability measure, `cubeEntropy ζ P n / |Λ_n|` converges to `specificEntropy ζ P`, which is the
   supremum of the ratios over the cubes `Λ_{n+1}`. Georgii, Theorem (15.12), p. 314, and Definition
-  (15.13), p. 315, for lattice random fields, where the specific entropy is the infimum of the
-  normalised entropies; Dereudre, p. 196. Proof route: the lattice reduction above, with a priori
-  measure the Poisson law of the unit cube; the cube `[-n, n]^d` is a lattice cube up to a boundary
-  of Lebesgue measure zero, which a stationary law does not charge, and the product of the Poisson
-  laws of the cells is the Poisson law of the union. If the intensity is infinite, the mean count
-  `E γ(Λ_n)`, multiplicities included, is infinite for `n ≥ 1`, the entropy inequality with
-  `g = γ(Λ_n)` makes every ratio with `n ≥ 1` infinite, and both sides are `∞`.
+  (15.13), p. 315, for lattice random fields: there the entropy of a law in a cube is minus its
+  relative entropy, and Theorem (15.12) gives the specific entropy as the limit and the infimum of
+  the normalised entropies, so the specific relative entropy here is the supremum; Dereudre, p. 196.
+  Proof route: the lattice reduction above, with a priori measure the Poisson law of the unit cube;
+  the cube `[-n, n]^d` is a lattice cube up to a boundary of Lebesgue measure zero, which a
+  stationary law does not charge, and the product of the Poisson laws of the cells is the Poisson
+  law of the union. If the intensity is infinite, the mean count `E γ(Λ_n)`, multiplicities
+  included, is infinite for `n ≥ 1`, the entropy inequality with `g = γ(Λ_n)` makes every ratio with
+  `n ≥ 1` infinite, and both sides are `∞`.
 - **Compact level sets** (`isCompact_specificEntropy_le`): for `ζ ≥ 0` and `c < ∞`, the set of
   stationary probability measures with `specificEntropy ζ P ≤ c` is compact for the topology of
   local convergence. Dereudre, Proposition 5.8, p. 196, which states sequential compactness;
@@ -506,7 +511,7 @@ Mathlib's `klDiv`.
 - `boltzmann`: `boltzmann 0 ⊤ = 1`.
 - `boltzmann`, negative control for the `β = 0` convention: with `e^{−0·∞} = 0` the Poisson
   process would not satisfy the DLR equation of the hard core at `β = 0`, and the Conventions'
-  statement that the Poisson process is the only Gibbs measure at `β = 0` would fail.
+  statement that for `d ≥ 1` the Poisson process is the only Gibbs measure at `β = 0` would fail.
 - `infLocalEnergy`: for `μ = PointMeasure.ofFinset x` and `ξ ∉ x`, it is
   `localEnergy H (x ∩ B(ξ, R)) ξ`, which is `localEnergy H x ξ` when `H` has finite range `R`.
 - `infLocalEnergy`, negative control for the radius: for the Widom–Rowlinson energy computed with
@@ -540,9 +545,13 @@ Mathlib's `klDiv`.
 
 **Checks.**
 
-- At `β = 0` the DLR weight is `z^{#y}`, and the only infinite-volume Gibbs measure is the
-  Poisson process of intensity `z`, for every `H` (Conventions).
-- Negative control: `δ_∅` is stationary but not Gibbs for `H = 0` and `z > 0`: with
+- At `β = 0` the DLR weight is `z^{#y}`, and for `d ≥ 1` the only infinite-volume Gibbs measure
+  is the Poisson process of intensity `z`, for every `H` (Conventions).
+- Negative control for `d ≥ 1` in the previous Check: on `E 0` with `H = 0` and `z = 0.1`, the
+  Poisson process of intensity `z` has a multiple point with probability
+  `1 − e^{−z} − z e^{−z} = 0.0047`, so it is not simple and not Gibbs; the Gibbs measure puts a
+  single point at the origin with probability `(e − 1)z / (1 + (e − 1)z) = 0.1466`.
+- Negative control: for `d ≥ 1`, `δ_∅` is stationary but not Gibbs for `H = 0` and `z > 0`: with
   `F = 1{γ(Δ) = 0}` the left side is `1` and the right side is `e^{−z|Δ|}`, the Poisson
   probability of no point in `Δ`.
 - At `z = 0` the DLR weight is `1{y = ∅}`, and `δ_∅` is the only infinite-volume Gibbs measure.
@@ -602,8 +611,8 @@ Mathlib's `klDiv`.
 
 **Checks.**
 
-- `H = 0`: `P^{z,0}_Λ` is the Poisson law of intensity `z`, `A = 0`, `ζ = z`, and the relative
-  entropy is `0 ≤ z|Λ|`.
+- `H = 0`, `d ≥ 1`: `P^{z,0}_Λ` is the Poisson law of intensity `z`, `A = 0`, `ζ = z`, and the
+  relative entropy is `0 ≤ z|Λ|`.
 - `H(x) = 0.4 #x + 0.3 #x(#x − 1)/2` with `z = 3`, `β = 0.7`, `|Λ| = 2`: the relative entropy
   is `0.48656` against the bound `ζ|Λ| = 4.53470`, `ζ = 3 e^{−0.28}`; with `H(∅) = 0.5` added the
   entropy is unchanged and the bound is `4.88470`.
@@ -625,22 +634,40 @@ Mathlib's `klDiv`.
 
 *Needs:* 1.1, 3.1–3.2; FiniteGibbsPointProcesses §§5.2–5.3; SpatialPointProcessFoundations §5.3.
 
-- **GNZ characterisation** (`isInfiniteGibbs_iff_gnz`): for a non-degenerate, hereditary,
-  measurable energy of finite range `R > 0`, `z ≥ 0`, `β ≥ 0` and a stationary probability
-  measure `P`, `P` is an infinite-volume Gibbs measure iff for every measurable
-  `f : E d → Measure (E d) → ℝ≥0∞`,
+- **GNZ equation** (`gnz_of_isInfiniteGibbs`): for `d ≥ 1`, a non-degenerate, hereditary,
+  measurable energy of finite range `R > 0`, `z ≥ 0` and `β ≥ 0`, every infinite-volume Gibbs
+  measure `P` satisfies, for every measurable `f : E d → Measure (E d) → ℝ≥0∞`,
   `E ∑_{ξ ∈ γ} f(ξ, γ − δ_ξ) = z E ∫ f(ξ, γ) e^{−β h(ξ, γ)} dξ`, where the sum is the integral
   against `γ`, with multiplicity, and `h(ξ, γ) = infLocalEnergy H R γ ξ`. Dereudre, Theorem 5.2,
-  (5.22), p. 201. Dereudre states the equivalence for an arbitrary probability measure, while his
-  Definition 5.8 includes stationarity, which the equation does not express; the equivalence is
-  between the equation and the DLR equations, so the stationarity of `P` is a hypothesis here.
-  Proof route: Dereudre's, through local test functions and the DLR equation on a bounded set;
-  on a bounded set it is the finite-volume Georgii–Nguyen–Zessin characterisation of
-  FiniteGibbsPointProcesses §5.2 applied to the DLR law given the outside, of which lean-MSSS has a
-  proof without `sorry` (Prior formalization); the equation with `f(ξ, μ) = 1{μ{ξ} ≥ 1}` gives
-  simplicity, since `γ{ξ} = 0` for Lebesgue-almost every `ξ`.
+  (5.22), p. 201, the "only if" part, whose proof on p. 202 does not use stability. Proof route:
+  Dereudre's. It suffices to take `f` local, `f(ξ, γ) = 1_Δ(ξ) f(ξ, γ_Δ)` for a bounded `Δ`,
+  and to exhaust `ℝ^d` by cubes with monotone convergence. On `Δ` the DLR equation replaces `P` by
+  the DLR law given the outside, whose density against the Poisson law of `Δ` is `dlrWeight` over
+  a normalisation in `(0, ∞)` almost surely (Conventions); the Mecke formula of the Poisson law of
+  `Δ` (SpatialPointProcessFoundations §5.3), applied to that density, gives the equation, with
+  `h(ξ, γ)` read from the points within `R` of `ξ` by 3.1. The equation with
+  `f(ξ, μ) = 1{μ{ξ} ≥ 1}` gives simplicity, since `γ{ξ} = 0` for Lebesgue-almost every `ξ`.
+- **GNZ characterisation** (`isInfiniteGibbs_iff_gnz`): if moreover `H` is stable, a stationary
+  probability measure `P` is an infinite-volume Gibbs measure iff it satisfies the equation of
+  `gnz_of_isInfiniteGibbs`. Dereudre, Theorem 5.2, (5.22), p. 201, for `z > 0` and an energy
+  function in the sense of his Definition 5.1, p. 185, which includes stability. Dereudre states
+  the equivalence for an arbitrary probability measure, while his Definition 5.8 includes
+  stationarity, which the equation does not express; the equivalence is between the equation and
+  the DLR equations, so the stationarity of `P` is a hypothesis here. Proof route: the forward
+  direction is `gnz_of_isInfiniteGibbs`. For the converse at `z = 0`, the equation with
+  `f(ξ, μ) = 1{ξ ∈ [0, 1)^d}` gives `E γ([0, 1)^d) = 0`, so `P = δ_∅`, the Gibbs measure at
+  `z = 0` (Conventions). For `z > 0`, Dereudre's: the equation for `ψ(γ_{Δᶜ}) f(ξ, γ)`, with `f`
+  local on a bounded `Δ` and `ψ ≥ 0`, says that for `P`-almost every outer configuration the
+  conditional law on `Δ` satisfies the finite-volume equation with the Papangelou intensity
+  `z e^{−β h(ξ, y ∪ c)}`, `c` the outer points in the `R`-thickening of `Δ`. For `c` of finite
+  energy the conditional energy `y ↦ H(y ∪ c) − A #c`, with `A` the stability constant of `H`, is
+  non-degenerate, hereditary, measurable and stable with the same `A`, and it has the same
+  Papangelou intensity and Gibbs law as `y ↦ H(y ∪ c) − H(c)`; the finite-volume
+  Georgii–Nguyen–Zessin characterisation of FiniteGibbsPointProcesses §5.2 then identifies the
+  conditional law as the DLR law, which is the DLR equation on `Δ`. lean-MSSS has a proof of the
+  finite-volume formula without `sorry` (Prior formalization).
 - **Intensity bound** (`lawIntensity_le_of_localEnergy_ge`): for an infinite-volume Gibbs
-  measure of an energy as in the GNZ characterisation whose local energy is at least `C` at every
+  measure of an energy as in `gnz_of_isInfiniteGibbs` whose local energy is at least `C` at every
   configuration of finite energy, `ρ ≤ z e^{−βC}`. Proof route: the equation with
   `f(ξ, μ) = 1{ξ ∈ [0, 1)^d}`; the configurations of infinite local energy carry no mass under a
   Gibbs measure for `β > 0` and the factor is `1` at `β = 0`.
@@ -658,8 +685,8 @@ Mathlib's `klDiv`.
   `a = ρ / (1 − ρR)` and `z = a e^{aR}`: at `z = 2`, `R = 1`, `ρ = 0.460220` and
   `z P(γ([−1, 1]) = 0) = 0.460220`, inside the bounds `0.4 ≤ ρ ≤ 2`.
 - Hard rods at `z = 10`, `R = 0.5`: `ρ = 1.140423`, above the lower bound `0.909091`.
-- Negative control for `β > 0`: at `β = 0` the Gibbs measure is the Poisson process of intensity
-  `z`, with `ρ = z`, and `ρ = z P(γ(B(0, R)) = 0) = z e^{−z|B(0, R)|}` fails.
+- Negative control for `β > 0`: for `d ≥ 1` at `β = 0` the Gibbs measure is the Poisson process
+  of intensity `z`, with `ρ = z`, and `ρ = z P(γ(B(0, R)) = 0) = z e^{−z|B(0, R)|}` fails.
 - The local energy of the hard core is `≥ 0` at configurations of finite energy, so the
   intensity bound gives `ρ ≤ z` at every `β ≥ 0`.
 - `hardCoreEnergy`: it is `0` on `∅` and on one point.
@@ -787,10 +814,11 @@ closed ball `B(0, r)` holds only the point at the origin and `λ*(γ, 0) = z e^{
   atoms beyond every bound on one side and would have to cross such a gap.
 - **Comparison with bond percolation** (`criticalIntensity_le`): for `d ≥ 2`,
   `z_d ≤ log 3 · max(4, 2√d)^d`. Proof route: place the square lattice of spacing `1/2` in a
-  coordinate plane, and declare an edge open when the Poisson process has a point in the cube of
-  side `s = min(1/4, 1/(2√d))` centred at its midpoint. These cubes are disjoint, so the edges are
-  open independently with probability `p = 1 − e^{−z s^d}`; two points in the cubes of adjacent
-  edges are at distance at most `1/2 + s√d ≤ 1`; so an infinite open path gives an infinite chain.
+  coordinate plane, and declare an edge open when the Poisson process has a point in the half-open
+  cube `m + [−s/2, s/2)^d` of side `s = min(1/4, 1/(2√d))` centred at its midpoint `m`. These
+  cubes are disjoint, so the edges are open independently with probability `p = 1 − e^{−z s^d}`;
+  two points in the cubes of adjacent edges are at distance at most `1/2 + s√d ≤ 1`; so an
+  infinite open path gives an infinite chain.
   Peierls's argument, BernoulliPercolation §6.3, gives an infinite open path with positive
   probability for `p > 2/3`, that is for `z s^d > log 3`.
 - **Finiteness** (no Lean name): `z_d < ∞` for `d ≥ 2`. Dereudre, Proposition
@@ -801,8 +829,11 @@ closed ball `B(0, r)` holds only the point at the origin and `λ*(γ, 0) = z e^{
 - `d = 2`: `1 / π = 0.3183 ≤ z₂ = 1.4363 ≤ 16 log 3 = 17.578`; `d = 3`:
   `3 / (4π) = 0.2387 ≤ z₃ = 0.6530 ≤ 64 log 3 = 70.311`.
 - The geometry of the comparison: `1/2 + s√d` is `0.8536, 0.9330, 1` for `d = 2, 3, 4`, and
-  `s ≤ 1/4` keeps the cubes of perpendicular adjacent edges, whose midpoints are `1/4` apart in
-  the maximum norm, disjoint.
+  `s ≤ 1/4` keeps the half-open cubes of perpendicular adjacent edges, whose midpoints are `1/4`
+  apart in the maximum norm, disjoint.
+- Negative control for half-open cubes: for `d ≤ 4`, `s = 1/4`, and in the plane the closed
+  cubes at the midpoints `(1/4, 0)` and `(1/2, 1/4)` share the corner `(3/8, 1/8)`; the
+  half-open cubes `[1/8, 3/8) × [−1/8, 1/8)` and `[3/8, 5/8) × [1/8, 3/8)` are disjoint.
 - Negative control for the factor `2` between radius and step: a branching count with steps
   `≤ 1/2` for balls of radius `1/2` would give `z_d ≥ 2^d / |B(0, 1)|`, which is
   `1.273 < 1.4363` at `d = 2` but `1.910 > 0.6530` at `d = 3`, against the simulated value.
@@ -819,14 +850,16 @@ closed ball `B(0, r)` holds only the point at the origin and `λ*(γ, 0) = z e^{
   there is a coupling of the DLR law on `Δ` given `c` (the law with density proportional to
   `dlrWeight` against the Poisson law of `Δ`) and the Poisson law of intensity `z e^{−βC}` on
   `Δ` carried by pairs `(x, y)` with `x ⊆ y`. Dereudre, Lemma 5.2, p. 207, with the proof in
-  Georgii and Küneth. Proof route: the conditional intensity of the DLR law is at most
-  `z e^{−βC}`; couple the two spatial birth-and-death processes with these birth rates and unit
-  death rates on `Δ`, or construct the coupling cell by cell on a fine grid as in the proof of
-  Dereudre's Lemma 5.3, pp. 207–208, and pass to the limit with the ordered-coupling theorem of
-  Strassen and Kamae–Krengel–O'Brien, StochasticOrders §2.2, on `PointMeasure (E d)` (Polish by
-  SpatialPointProcessFoundations §1.2) with the order of measures, whose graph is closed for the
-  vague topology, through `PointMeasure.ofFinset`; for simple finite point measures it is the
-  inclusion of configurations.
+  Georgii and Küneth. No stability is assumed: adding the points of an inner configuration `w` one
+  at a time, heredity and the bound on the local energy give `H(w ∪ c) − H(c) ≥ C #w`, so the DLR
+  normalisation is finite and the conditional energy is stable. Proof route: the conditional
+  intensity of the DLR law is at most `z e^{−βC}`; couple the two spatial birth-and-death processes
+  with these birth rates and unit death rates on `Δ`, or construct the coupling cell by cell on a
+  fine grid as in the proof of Dereudre's Lemma 5.3, pp. 207–208, and pass to the limit with the
+  ordered-coupling theorem of Strassen and Kamae–Krengel–O'Brien, StochasticOrders §2.2, on
+  `PointMeasure (E d)` (Polish by SpatialPointProcessFoundations §1.2) with the order of measures,
+  whose graph is closed for the vague topology, through `PointMeasure.ofFinset`; for simple finite
+  point measures it is the inclusion of configurations.
 - **Domination of a Poisson process** (no Lean name): if instead the local energy is at most `C'`
   at every configuration of finite energy, the DLR law on `Δ` given `c` dominates the Poisson law
   of intensity `z e^{−βC'}`: there is a coupling carried by pairs `(x, y)` with `y ⊆ x`. Proof
@@ -878,15 +911,17 @@ closed ball `B(0, r)` holds only the point at the origin and `λ*(γ, 0) = z e^{
 - **Uniqueness at low activity** (no Lean name): for `R > 0`, `z < z_d / (2R)^d`
   and every `β ≥ 0` the Widom–Rowlinson Gibbs measure of range `2R` is unique. Proof route: 5.2
   with `C = 0` and range `2R`.
-- **Boundary-condition measures** (no Lean name): fix `z = β` and `Λ_n = [-n, n]^d`. Let
-  `Qₙ` be the law on `Λ_n` with density proportional to `z^{#x} e^{−z|Λ_n ∩ L_R(x)|}` against
-  the Poisson law of `Λ_n`, where `L_R(x) = ⋃_{ξ ∈ x} B(ξ, R)`, and `Pₙ` the same law conditioned
-  on no point in `Λ_n ∖ Λ̃_n`, `Λ̃_n` the set of points of `Λ_n` at distance at least `R/2` from
-  its complement. Their stationarisations, as in 3.3, have cluster points `P̄` and `Q̄` for the
+- **Boundary-condition measures** (no Lean name): fix `z = β` and `Λ_n = [-n, n]^d`, and let
+  `Λ̃_n` be the set of points of `Λ_n` at distance at least `R/2` from its complement and
+  `L_R(x) = ⋃_{ξ ∈ x} B(ξ, R)`. Let `Pₙ` be the law on `Λ_n` with density proportional to
+  `1{x ∩ (Λ_n ∖ Λ̃_n) = ∅} z^{#x} e^{−z|Λ_n ∩ L_R(x)|}` against the Poisson law of `Λ_n`, and
+  `Qₙ` the law with density proportional to `z^{#x} e^{−z|Λ̃_n ∩ L_R(x)|}`; the two area terms
+  are truncated to different sets, so `Pₙ` is not `Qₙ` conditioned on no point in
+  `Λ_n ∖ Λ̃_n`. Their stationarisations, as in 3.3, have cluster points `P̄` and `Q̄` for the
   topology of local convergence, and both are infinite-volume Gibbs measures of
   `widomRowlinsonEnergy R` with range `2R`. Dereudre, proof of Theorem 5.5, p. 210. Proof route:
   the cube entropies are bounded as in 3.3; for `Δ` at distance at least `2R` from the boundary of
-  `Λ_n` the local energies of points of `Δ` under the truncated area energy and under
+  `Λ_n` the local energies of points of `Δ` under both truncated area energies and under
   `widomRowlinsonEnergy R` agree, so the argument of `isInfiniteGibbs_of_mapClusterPt` applies.
 - **Two-type representation** (no Lean name): on pairs `(γ¹, γ²)` of configurations in `Λ_n`,
   let `A` be the event that the balls of radius `R/2` around `γ¹` and around `γ²` are disjoint and
@@ -894,6 +929,9 @@ closed ball `B(0, r)` holds only the point at the origin and `λ*(γ, 0) = z e^{
   proportional to `1_A z^{#γ¹} z^{#γ²}` against the product of Poisson laws has first marginal
   `Pₙ` and second marginal `Qₙ`. Dereudre, Lemma 5.4, p. 211. Proof route: integrate out the
   other type; the Poisson probability of no point in a set is the exponential of minus its volume.
+  Given `γ²`, the admissible `γ¹` are the configurations in `Λ̃_n ∖ L_R(γ²)`, which gives the
+  factor `e^{−z|Λ̃_n ∩ L_R(γ²)|}` of `Qₙ`; given `γ¹ ⊆ Λ̃_n`, the admissible `γ²` are those in
+  `Λ_n ∖ L_R(γ¹)`, which gives the factor `e^{−z|Λ_n ∩ L_R(γ¹)|}` of `Pₙ`.
 - **Random-cluster representation** (no Lean name): let `Rₙ` be the finite-volume Gibbs process on
   `Λ_n` with energy `−N_cc^{Λ_n}`, the number of connected components of the union of the balls of
   radius `R/2` that lie completely in `Λ_n`, activity `z` and inverse temperature `log 2`;
@@ -923,6 +961,10 @@ closed ball `B(0, r)` holds only the point at the origin and `λ*(γ, 0) = z e^{
 **Checks.**
 
 - `z^{#x} e^{−z A} = z^{#x} (e^z)^{−A}`: at `z = 2`, `#x = 3`, `A = 1.7` both are `0.266986`.
+- `Qₙ`, negative control for the truncation: for `d = 1`, `R = 1`, `n = 3`, `z = 0.7` and
+  `x = {n}`, the weight of `x` relative to `∅` is `z e^{−zR/2} = 0.4933` under `Qₙ`, which is
+  the second marginal of the two-type law, and would be `z e^{−zR} = 0.3476` with the area term
+  truncated to `Λ_n` instead of `Λ̃_n`.
 - `widomRowlinsonEnergy`, negative control for the range: a point at distance `1.5R` from a single
   other point has local energy `|B(0, R)| − |B(0, R) ∩ B(1.5R e₁, R)| < |B(0, R)|`, so the range is
   not `R`; at distance `2.5R` it is `|B(0, R)|`, the value at the empty configuration.
@@ -1049,8 +1091,8 @@ The roadmap is complete when Tau Ceti proves all of the following.
    ergodic theorem for Palm sums.
 3. **Infinite-volume Gibbs measures.** The locality of the DLR weight under finite range, the
    simplicity of Gibbs measures, the entropy bound, tightness and the Gibbs property of cluster
-   points, existence, the Georgii–Nguyen–Zessin characterisation, the intensity bounds and the
-   hard-core intensity, and the `J`-function identities.
+   points, existence, the Georgii–Nguyen–Zessin equation and characterisation, the intensity
+   bounds and the hard-core intensity, and the `J`-function identities.
 4. **Percolation.** Measurability, the zero-one law and the threshold of the Poisson Boolean
    model, its scaling, the branching lower bound, `z₁ = ∞`, and the comparison upper bound.
 5. **Uniqueness and phase transition.** Stochastic domination by a Poisson process, uniqueness
@@ -1226,10 +1268,10 @@ The corresponding targets are stated in lean-MSSS
 the carrier `Measure (E d)`: Layers 3–6 in `MSSS/GibbsPointProcesses/InfiniteVolume.lean`, 3.5 in
 `MSSS/GibbsPointProcesses/SummaryStatistics.lean` and the convex-window theorem of 2.3 in
 `MSSS/PointProcesses/Palm.lean`. By inspection of the sources, none of these targets is proved
-without `sorry` there; only the unfolding lemmas of the definitions are proved. The route of 3.4
-uses the finite-volume Georgii–Nguyen–Zessin formula, which lean-MSSS proves without `sorry` as
-georgii_nguyen_zessin in `MSSS/GibbsPointProcesses/Finite/Reference.lean`; it is a target of
-FiniteGibbsPointProcesses, not of this roadmap. The design differs
+without `sorry` there; only the unfolding lemmas of the definitions are proved. The route of the
+converse in 3.4 uses the finite-volume Georgii–Nguyen–Zessin formula, which lean-MSSS proves without
+`sorry` as georgii_nguyen_zessin in `MSSS/GibbsPointProcesses/Finite/Reference.lean`; it is a target
+of FiniteGibbsPointProcesses, not of this roadmap. The design differs
 in four places: the carrier here is `PointMeasure (E d)` of SpatialPointProcessFoundations; the
 Takacs–Fiksel test functions are translation covariant and the estimator theorems assume ergodicity;
 the local energy takes the configuration first, as in FiniteGibbsPointProcesses; and the percolation
