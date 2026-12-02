@@ -359,7 +359,7 @@ library and from other roadmaps.
 - [**p-adic comparison for the cohomology of functors on test rings**](PadicComparisonForFunctorCohomology/README.md):
   the p-adic comparison statements that the route proves for its own cohomology in place of the
   primitive, crystalline and Hodge–Tate comparison theorems.
-- [**Crystalline representations and Kisin modules**](CrystallineRepresentationsAndKisinModules/README.md):
+- [**Crystalline representations and value-field modules over Kummer charts**](CrystallineRepresentationsAndKisinModules/README.md):
   the p-adic Hodge theory used: crystalline representations defined through B_max, period rings as
   used, value-field modules over Kummer charts and frames, the limit theorem for crystalline
   representations, Bloch–Kato-type local conditions, Hodge–Tate cocharacters.

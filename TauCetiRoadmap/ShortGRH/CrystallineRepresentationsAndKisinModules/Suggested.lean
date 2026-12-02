@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Crystalline representations and Kisin modules: target signatures
+# Crystalline representations and value-field modules over Kummer charts: target signatures
 
 This file is not the roadmap. The definitive document for this folder is `README.md`. This file
 states the roadmap's headline theorems against the pinned Mathlib and Tau Ceti. None of them is

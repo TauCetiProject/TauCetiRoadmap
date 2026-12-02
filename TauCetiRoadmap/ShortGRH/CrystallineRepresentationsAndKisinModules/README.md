@@ -1,4 +1,4 @@
-# Crystalline representations and Kisin modules
+# Crystalline representations and value-field modules over Kummer charts
 
 The argument proves the Riemann hypothesis for Dirichlet L-functions through a one-sided bound for a sum over primes:
 such a bound at arbitrarily large scales gives a zero-free half-plane. At each scale the bound comes from comparing an
