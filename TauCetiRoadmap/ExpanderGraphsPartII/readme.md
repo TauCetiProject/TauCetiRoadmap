@@ -1,10 +1,10 @@
-# Roadmap: Expander Graphs
-**Summary.** This roadmap develops the foundations of the theory of expander graphs. It builds on the existing Lean repo LeanExpanderGraph [1], which formalises results from the literature on expander graphs, most notably Ref [2]. Simultaneously with the original PR (now closed) another ExpanderGraphs roadmap [4] was proposed and where possible this roadmap uses those results. It should, however, be noted that the motivation for Ref. [4] is quite different, and the models of graphs therein do not allow definitions of random graphs, in particular it is necessary to allow random processes to build edges from half edges as is enabled here, and so these foundations are included in this roadmap. The ultimate objective is to formalise the result that random regular graphs are good expanders with constant probability.
+# Roadmap: Expander Graphs Part II
+**Summary.** This roadmap develops the theory of expander graphs, in particular vertex expansion. It builds on the existing Lean repo LeanExpanderGraph [1], which formalises results from the literature on expander graphs, most notably Ref [2]. The ultimate objective is to formalise the result that random regular graphs are good vertex expanders with constant probability.
 
 The roadmap is divided into three layers: 
 - *Finite Multidigraph foundations* the definitions and results needed to represent finite directed graphs with parallel edges, and to develop their associated random walks and spectral theory.
-- *Expansion theory*  the definitions of vertex, edge and spectral expansion, together with the relationships between them and / or coincidence with the corresponding definitions in Ref [4].
-- *Random Regular Graphs are good expanders* the probabilistic and combinatorial arguments establishing that random regular bipartite graphs, and subsequently random regular graphs, are good expanders with constant probability.
+- *Vertex expansion theory*  the definition of vertex expansion.
+- *Random Regular Graphs are good vertex expanders* the probabilistic and combinatorial arguments establishing that random regular bipartite graphs, and subsequently random regular graphs, are good expanders with constant probability.
 
 The accompanying Suggested.lean file provides selected Lean definitions and headline theorem signatures. It is not intended to prescribe every intermediate definition or supporting lemma needed to complete the roadmap.
 
@@ -31,7 +31,7 @@ The accompanying Suggested.lean file provides selected Lean definitions and head
 
 ## Layer 1: Finite Multidigraph Foundations
 
-The purpose of this layer is to establish the graph-theoretic and linear-algebraic foundations required for the subsequent theory of expansion.
+The purpose of this layer is to establish the graph-theoretic and linear-algebraic foundations required for the subsequent theory of expansion. The notion of MultiDiGraph in Ref. [4], namely as a non-negative integer valued matrix, does not suffice and neither does that in Ref. [5], namely a collection of arrows. Instead, the structure Multidigraph must naturally admit a random process that generates the edges for a given set of vertices. 
 
 ### 1.1  Multidigraphs, degree and regularity
 
@@ -60,7 +60,7 @@ The formalisation should distinguish between:
 
 ### 1.3 Adjacency matrices and random walk matrices
 
-Define the adjacency matrix of a finite multidigraph, with entries counting the number of directed edges between each ordered pair of vertices.
+Define the adjacency matrix of a finite multidigraph, with entries counting the number of directed edges between each ordered pair of vertices. This is included for building the basic API of multidigraph.
 
 Develop the relationship between:
 
@@ -71,58 +71,9 @@ Develop the relationship between:
 
 Establish the fundamental properties of this matrix, particularly for regular directed graphs.
 
-### 1.4 Spectral gap
-
-Define the spectral gap using the contraction of the random walk towards the uniform distribution in the 
-$L2$ metric, following the definition of $\lambda(G)$ in Ref [2, Section 4.1.2].
-
-The development should establish that the definition is mathematically meaningful under the appropriate hypotheses, including:
-
-- Nonempty finite vertex sets.
-- Positive regular degree.
-- Existence of the relevant supremum.
-- The bounds on the contraction factor and spectral gap.
-- The relationship between contraction of probability distributions and the corresponding mean-zero L2 operator formulation.
-
-The spectral gap should provide the foundation for the definition of spectral expansion in Layer 2.
-
-## Layer 2: Expansion Theory
-
-The purpose of this layer is to formalise the principal notions of expansion and establish the mathematical relationships between them.
-
-The principal reference is [2, Sections 4.1.1–4.1.3].
-
-### 2.1 Vertex Expansion
+## Layer 2: Vertex Expansion Theory
 
 Define vertex expansion, as in Ref [2, Def 4.1], in terms of the growth of outgoing neighbourhoods of sufficiently small vertex subsets. The formalisation should support the general parameters, rather than only one particular choice.
-
-### 2.2 Edge Expansion
-
-Define edge expansion, as in Ref [2, Def 4.13], in terms of the number of directed edges leaving a sufficiently small vertex subset. 
-
-Parallel edges must be counted with their multiplicities.
-
-The regularity assumptions and the precise definition of the directed boundary must be made explicit.
-
-Show that the definition is consistent with that in Ref. [4]
-
-### 2.3 Spectral Expansion
-
-Define spectral expansion, as in Ref [2, Def 4.5], in terms of the spectral gap from Layer 1.
-
-Show that the definition is consistent with that in Ref. [4]
-
-### 2.4 Relationships Between Expansion Notions
-
-The principal objective is to establish the relationships between vertex, edge and spectral expansion.
-
-The headline results include:
-
-- *Spectral expansion implies vertex expansion.* Ref [2, Theorem 4.6].
-- *Vertex expansion implies spectral expansion.* Ref [2, Theorem 4.9]. The intended result is that a regular graph with sufficiently strong vertex expansion has a positive spectral gap. 
-- *Edge expansion implies spectral expansion under an appropriate self-loop condition.* Ref [2, Theorem 4.14(2)]. The self-loop hypothesis is essential to the stated result and must not be omitted.
-
-These results should be formalised with their precise hypotheses. They should not be treated as unrestricted equivalences.
 
 ## Layer 3: Random regular graphs are good expanders
 
@@ -169,16 +120,12 @@ This result is a distinct milestone from the bipartite construction in Section 3
 
 ## Scope and ownership
 
-This roadmap owns the targets stated above. Further results in the theory of expander graphs that are left to future roadmap(s) include:
+This roadmap owns the targets stated above. The theory of spectral expansion is left to Ref. [4] and further results in the theory of expander graphs that are left to future roadmap(s) include:
 
 - Applications of expander graphs.
 - Advanced pseudorandomness and derandomisation theory.
 
 ## Exact supplier contracts
-
-### From Tau Ceti
-
-- ExpanderGraphs
 
 ### From Mathlib
 
@@ -205,4 +152,6 @@ The repository's pinned Mathlib revision is authoritative. Any proposed dependen
 [3] https://github.com/sjh227/LeanExpanderGraph/blob/main/Formalising_Expander_Graphs.pdf 
 
 [4] https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ExpanderGraphs
+
+[5] https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/DirectedMatrixTreeAndBEST
 
