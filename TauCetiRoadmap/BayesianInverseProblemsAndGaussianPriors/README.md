@@ -13,7 +13,8 @@ regularization:
   their covariances agree, the difference of their means lies in that range, and an explicit
   operator built from the two covariances differs from the identity by a Hilbert–Schmidt
   operator; with its two inputs, Douglas's range-inclusion lemma for bounded operators and
-  Kakutani's dichotomy for infinite product measures, and its consequences for shifts (the
+  Kakutani's dichotomy for infinite product measures, whose factors need only be absolutely
+  continuous, and its consequences for shifts (the
   Cameron–Martin theorem in Hilbert form), for covariances diagonal in a common basis, and for
   dilations;
 - the Karhunen–Loève expansion of a square-integrable random variable in a Hilbert space and of
@@ -210,8 +211,12 @@ decides equivalence once both measures are products of one-dimensional Gaussians
   of ranges by `⟪C₁ h, h⟫ ≤ K ⟪C₂ h, h⟫`.
 - **Kakutani's dichotomy** (`infinitePi_kakutani`). Let `μₙ` and `νₙ`, `n ∈ ℕ`, be probability
   measures on measurable spaces `Xₙ`, and `μ`, `ν` their products (`Measure.infinitePi`). If
-  `μₙ` and `νₙ` are equivalent for every `n` and `∑ sqHellinger(μₙ, νₙ) < ∞`, then `μ` and `ν`
-  are equivalent; if the series diverges, `μ` and `ν` are mutually singular. Route, with
+  `νₙ ≪ μₙ` for every `n` and `∑ sqHellinger(μₙ, νₙ) < ∞`, then `ν ≪ μ`; if the series
+  diverges, `μ` and `ν` are mutually singular, with no hypothesis on the factors. The factors
+  need not be equivalent: a density `dνₙ/dμₙ` may vanish on a set of positive `μₙ`-mass, as for
+  Poisson laws whose intensity density vanishes on a set of positive mass. For
+  equivalent factors the first half, applied in both directions (`sqHellinger` is symmetric),
+  gives equivalent products. Route, with
   `aₙ = hellingerAffinity μₙ νₙ = 1 - sqHellinger(μₙ, νₙ)/2`: the affinity of `μ` and `ν` is at
   most that of their images on the first `n` coordinates (data processing), which is
   `∏_{k<n} aₖ` (products); a divergent series gives `∏_{k<n} aₖ → 0`, so `sqHellinger μ ν = 2`
@@ -220,7 +225,8 @@ decides equivalence once both measures are products of one-dimensional Gaussians
   `∫ (√Mₘ - √Mₙ)² dμ = 2 (1 - ∏_{m≤k<n} aₖ)` for `m < n`, by independence of the coordinates
   under `μ`; the right side tends to `0` because every `aₖ > 0` and `∑ (1 - aₖ) < ∞`, so `Mₙ`
   converges in `L¹(μ)` to a density of `ν` on every cylinder set, hence on the product
-  σ-algebra, and `ν ≪ μ`; symmetrically `μ ≪ ν`.
+  σ-algebra, and `ν ≪ μ`. Only `νₖ ≪ μₖ` is used: it makes `dνₖ/dμₖ` a density of `νₖ`, of
+  `μₖ`-mean `1`, and `aₖ = ∫ √(dνₖ/dμₖ) dμₖ > 0`.
 - **The dichotomy** (`equivalent_or_mutuallySingular`). Two Gaussian measures on a separable
   Hilbert space are either equivalent or mutually singular [St, Theorem 6.13, p. 531]; [Su,
   Theorem 2.51, p. 28]. Route: the criterion below either holds, or one of its conditions fails
@@ -255,8 +261,8 @@ decides equivalence once both measures are products of one-dimensional Gaussians
   with `c > 0` depending on `‖T‖`; if `T` is not Hilbert–Schmidt these sums are unbounded and
   `μ ⟂ₘ ν`. If `T` is Hilbert–Schmidt, its eigenbasis (Tau Ceti's spectral theorem) makes both
   measures images of products of one-dimensional Gaussians in the same coordinates, and
-  Kakutani's dichotomy with the affinity above gives equivalence, the eigenvalues of `T` and the
-  coordinates of the mean difference being square summable.
+  Kakutani's dichotomy with the affinity above, in both directions, gives equivalence, the
+  eigenvalues of `T` and the coordinates of the mean difference being square summable.
 
 *Needs:* 1.1; MathematicalStatisticsNonparametric §1.1 (data processing, products, and
 `sqHellinger P Q = 2 ↔ P ⟂ₘ Q`); Mathlib's absolute continuity, mutual singularity,
@@ -276,10 +282,13 @@ decides equivalence once both measures are products of one-dimensional Gaussians
 - Kakutani: `μₙ = N(0, 1)`, `νₙ = N(hₙ, 1)` have `sqHellinger = 2 (1 - e^{-hₙ²/8})`, summable
   exactly when `∑ hₙ² < ∞`: `hₙ = 1/(n + 1)` gives equivalent products and `hₙ = (n + 1)^{-1/2}`
   singular ones, the shift criterion of 1.3 in coordinates.
-- Negative control for the equivalence of the factors: `μ₀ = δ₀` and `ν₀ = ½ (δ₀ + δ₁)` on
-  `{0, 1}`, with `μₙ = νₙ` for `n ≥ 1`. The series is the single term `2 - √2`, finite, but
-  `ν` gives the cylinder `{x₀ = 1}` mass `½` and `μ` gives it `0`, so the products are neither
-  equivalent nor mutually singular.
+- One-sided factors: `μ₀ = ½ (δ₀ + δ₁)` and `ν₀ = δ₀` on `{0, 1}`, with `μₙ = νₙ` for `n ≥ 1`.
+  Here `ν₀ ≪ μ₀` with density `2 · 1{x = 0}`, which vanishes at `1`, and the series is the
+  single term `2 - √2 = 0.585786`, so `ν ≪ μ`. The converse fails: `μ` gives the cylinder
+  `{x₀ = 1}` mass `½` and `ν` gives it `0`, so the products are not equivalent, and not mutually
+  singular either.
+- Negative control for `νₙ ≪ μₙ`: `μ₀ = δ₀` and `ν₀ = δ₁`, with `μₙ = νₙ` for `n ≥ 1`. The
+  series is the single term `2`, finite, but the products are mutually singular.
 - `H = ℝ²`, `C₁ = I`, `C₂ = diag(2, 3)`: both ranges are `ℝ²`, `S = diag(√2, √3)`, and in finite
   dimension every operator is Hilbert–Schmidt, so the measures are equivalent, as two
   nondegenerate Gaussians on `ℝ²` are.
@@ -706,6 +715,9 @@ RegularizationOfLinearIllPosedProblems §4.1.
   truncation error of 2.1 and the uniform convergence of 2.2.
 - Parametric model reduction consumes the exact truncation error of 2.1, alongside the
   optimality of principal components in MathematicalStatisticsNonparametric 8.3.
+- PointProcessLikelihood (spatial statistics family) consumes Kakutani's dichotomy of 1.2, in
+  both halves, for its equivalence-or-singularity theorem for Poisson laws with σ-finite
+  intensities, where the factor densities may vanish.
 
 ## Scope and ownership
 
@@ -713,8 +725,8 @@ The roadmap is complete when Tau Ceti proves every statement of `Suggested.lean`
 targets of the layers above.
 
 1. **Gaussian measures on a Hilbert space.** The range of the square root, the Hilbert–Schmidt
-   square root, Douglas's lemma, Kakutani's dichotomy, the Feldman–Hájek dichotomy and
-   criterion, shifts, diagonal covariances and dilations.
+   square root, Douglas's lemma, Kakutani's dichotomy for absolutely continuous factors, the
+   Feldman–Hájek dichotomy and criterion, shifts, diagonal covariances and dilations.
 2. **Karhunen–Loève.** The exact truncation error, independence of the Gaussian coefficients, the
    covariance function as an integral kernel, the eigenbasis form of Mercer's theorem, uniform
    convergence for fields.

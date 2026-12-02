@@ -199,14 +199,15 @@ theorem douglas_factorization {𝕜 H₁ H₂ H₀ : Type*} [RCLike 𝕜]
   sorry
 
 /-- **Kakutani's dichotomy** (1.2). For probability measures `μₙ`, `νₙ` on measurable spaces
-`Xₙ`, `n ∈ ℕ`: if `μₙ` and `νₙ` are equivalent for every `n` and `∑ sqHellinger(μₙ, νₙ) < ∞`,
-the products are equivalent; if the series diverges, the products are mutually singular. -/
+`Xₙ`, `n ∈ ℕ`: if `νₙ ≪ μₙ` for every `n` and `∑ sqHellinger(μₙ, νₙ) < ∞`, the product of the
+`νₙ` is absolutely continuous with respect to that of the `μₙ`; if the series diverges, the
+products are mutually singular. The factors need not be equivalent; for equivalent factors the
+first half, applied in both directions, gives equivalent products. -/
 theorem infinitePi_kakutani {Xs : ℕ → Type*} [∀ n, MeasurableSpace (Xs n)]
     (μ ν : ∀ n, Measure (Xs n)) [∀ n, IsProbabilityMeasure (μ n)]
     [∀ n, IsProbabilityMeasure (ν n)] :
-    ((∀ n, μ n ≪ ν n ∧ ν n ≪ μ n) → Summable (fun n ↦ sqHellinger (μ n) (ν n)) →
-        Measure.infinitePi μ ≪ Measure.infinitePi ν ∧
-          Measure.infinitePi ν ≪ Measure.infinitePi μ) ∧
+    ((∀ n, ν n ≪ μ n) → Summable (fun n ↦ sqHellinger (μ n) (ν n)) →
+        Measure.infinitePi ν ≪ Measure.infinitePi μ) ∧
       (¬ Summable (fun n ↦ sqHellinger (μ n) (ν n)) →
         Measure.infinitePi μ ⟂ₘ Measure.infinitePi ν) := by
   sorry
