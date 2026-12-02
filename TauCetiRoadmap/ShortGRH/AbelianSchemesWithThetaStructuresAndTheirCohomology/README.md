@@ -722,16 +722,22 @@ a line bundle class (4.1, 4.2), quasi-finite homomorphisms (4.3), coordinates at
 affine and finite; (c) global functions on an integral abelian variety over a field are constant, and this passes to an
 affine base change.
 
-A *commutative group scheme* over `S` is a commutative group object of schemes over `S`, written additively; an *action*
-of a commutative ring `O` on it is a ring homomorphism from `O` to its endomorphisms. An *abelian scheme* over `S` is a
-commutative group scheme that is smooth and proper over `S` and on which multiplication by every integer `m ≠ 0` is
-surjective. (This is the usual notion. AbelianSchemesAndArithmeticModuli §A0.1 defines abelian schemes with
-geometrically connected fibres in place of the surjectivity of every `[m]`, and without commutativity in the structure;
-the two definitions give the same objects. A geometric fibre that is not connected has a nontrivial finite group of
-components, which `[m]` kills for `m` its order, so surjectivity of every `[m]` forces connected geometric fibres;
-conversely an abelian scheme of §A0.1 is commutative by §A1.2 (2), and on it `[m]`, `m ≠ 0`, is finite locally free of
-positive rank by §A3.2 (1), hence surjective.) A
-*homomorphism* is a morphism compatible with addition; an *isogeny* is a homomorphism that is finite, flat and
+An *abelian scheme* over `S` is the group scheme of
+[AbelianSchemesAndArithmeticModuli §A0.1](../../AbelianSchemesAndArithmeticModuli/README.md#a01-abelian-schemes):
+smooth and proper over `S`, with geometrically connected fibres. Use the existing Tau Ceti structure
+`TauCeti.AlgebraicGeometry.AbelianScheme` throughout this roadmap. Its group law is commutative by
+AbelianSchemesAndArithmeticModuli §A1.2 (2), and is written additively. An *action* of a commutative ring `O` on it is a
+ring homomorphism from `O` to its endomorphism ring.
+
+Prove the following *equivalent criterion*: a smooth proper commutative group scheme over `S` is an abelian scheme
+if and only if multiplication by every integer `m ≠ 0` is surjective. For an abelian scheme, `[m]` is finite locally
+free of positive rank by AbelianSchemesAndArithmeticModuli §A3.2 (1), hence surjective. Conversely, surjectivity of
+`[m]` is preserved by base change. Each geometric fibre has a finite group of connected components; multiplication
+by its order kills that group, so surjectivity forces it to be trivial. Thus the geometric fibres are connected.
+This is a criterion for the existing structure, not a separate definition or carrier. Surjectivity here is
+surjectivity of the scheme morphism, not surjectivity on `T`-points for every `S`-scheme `T`.
+
+A *homomorphism* is a morphism compatible with addition; an *isogeny* is a homomorphism that is finite, flat and
 surjective. For a class `c ∈ Pic(A)` and `T`-points `x, y` of `A`, `x^*c ∈ Pic(T)` and
 `⟨x, y⟩_c = (x + y)^*c − x^*c − y^*c + 0^*c ∈ Pic(T)`; `c` satisfies the *parallelogram law* if
 `(x + y)^*c + (x − y)^*c + 2·0^*c = 2(x^*c + y^*c)` for all `T` and all `T`-points `x, y`.
@@ -741,7 +747,9 @@ over the zero section is `Spec` of a finite `R`-algebra, flat if `f` is flat.
 (c) Let `A` be an integral abelian scheme over a field `k` and `X = A ×_k Spec C`. A regular function on `X` takes equal
 values at any two ring-valued points of `X` with the same image in `Spec C`.
 
-*Needs:* Mathlib (`AlgebraicGeometry.Smooth`, `AlgebraicGeometry.IsProper`, group objects in `Over S`).
+*Needs:* AbelianSchemesAndArithmeticModuli §A0.1 (abelian schemes and base change), §A1.2 (2) (commutativity),
+§A3.2 (1) (multiplication by a nonzero integer is finite locally free of positive rank); Mathlib
+(`AlgebraicGeometry.Smooth`, `AlgebraicGeometry.IsProper`, group objects in `Over S`).
 
 [ShortProof], `Lib/Shimura/AbelianScheme/Basic` (`New.AddObj`, `New.ModuleObj`, `New.IsAbelianScheme`, `New.IsIsogeny`,
 `New.IsGroupBaseChange`, `New.Pic.atPoint`, `New.Pic.pairing`, `New.Pic.ParallelogramLaw`,
@@ -2759,6 +2767,8 @@ finite type (in 5.4), `AlgebraicGeometry.Scheme.Hom.existsUnique_section_of_valu
 - Iwahori–Hecke operators, their injectivity and twisted conjugacy, and polynomial representations of `GL_a` with their
   Schur matrices (9.2, 9.6): IntegralRepresentationsOfGeneralLinearGroups §§1.1, 1.3, 6.1, 6.3, 6.4.
 - Weyl's character formula for `U(n)` (9.6): HolomorphicDiscreteSeriesOfUnitaryGroups §7.1.
+- Abelian schemes and base change, commutativity, and the multiplication isogenies used in the equivalent
+  divisibility criterion (4.1): AbelianSchemesAndArithmeticModuli §A0.1, §A1.2 (2), §A3.2 (1).
 - Isogenies over a base and the factorisation through an isogeny (4.3, 7.3): AbelianSchemesAndArithmeticModuli §A3.1.
 - The Appell–Humbert classification, which implies 5.3: AbelianSchemesAndArithmeticModuli §A5.3.
 - The comparison of `Vⁿ` with ℓ-adic étale cohomology (Conventions, 10.10, 10.12): CohomologyOfFunctorsOnTestRings
