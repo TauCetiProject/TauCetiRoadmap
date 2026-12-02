@@ -228,7 +228,7 @@ theorem bipartite_vertex_expanders_exist (n r : ℕ) (hn : 1 ≤ n) (hr : 2 ≤ 
   sorry
 
 
-/-! # 3.2 Random regular graphs are good expanders (Claude) -/
+/-! # 3.2 Random regular graphs are good expanders -/
 
 /-! ## Model: the pairing (configuration) model
 
