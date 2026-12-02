@@ -132,7 +132,8 @@ summed over all infinite places, appears in both bounds and cancels. Here
 The source forms are algebraic modular forms on the unitary group of a definite Hermitian space
 `X₀` of rank `k`, of large weight at the `a`-places. A Poincaré series carries them to forms on
 `U(Y₀)`, and the idempotent, after a translate by an element of `Ḡ`, to target forms. The chain
-identity says that the chain `Θ_ϑ` applied to the Poincaré series of a ramified source form
+identity says that the chain `Θ_ϑ` applied to the image of a ramified source form under the
+Poincaré map (the orthogonal projection of a Poincaré series to the forms of principal level)
 is a nonzero constant, the same for all twists, times a composite lift: a finite combination of
 chains of `m` theta lifts between definite spaces `X₀, …, X_m`, restricted to a definite subspace
 `Y_m` of `X_m`. Through the theta kernels these chains are written with derivatives at the origin of
