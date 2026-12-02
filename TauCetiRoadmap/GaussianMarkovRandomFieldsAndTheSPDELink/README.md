@@ -44,7 +44,7 @@ in its organization. Headlines that restate a source result cite a theorem, defi
 or equation number with its printed page; corollaries and adaptations carry a proof route.
 
 The nearest roadmaps:
-- MarkovRandomFieldsAndAutoModels (a roadmap of the spatial-statistics family) owns full
+- [MarkovRandomFieldsAndAutoModels](../MarkovRandomFieldsAndAutoModels/README.md) owns full
   conditionals, the Gaussian conditional specifications on a finite set of sites and the
   conditional form of a finite simultaneous autoregression; this roadmap takes its full
   conditionals for improper densities and treats the stationary autoregressions on the lattice.
@@ -74,9 +74,11 @@ Suggested home: `TauCeti/Probability/GaussianMarkov/` for Layers 1–5 and
 
 Layer 1 is finite-dimensional Gaussian algebra in the precision parametrization, built on Tau Ceti's
 Gaussian conditioning. Layer 2 defines the Markov properties of laws on a product and uses Layer 1
-for the Gaussian case. Layer 3 uses Layers 1–2 and Tau Ceti's Cholesky factor. Layer 4 uses the full
-conditionals of MarkovRandomFieldsAndAutoModels and is independent of Layers 2–3; the last bullet of
-2.1 also uses that roadmap's Markov property. Layer 5 treats stationary fields on `ℤ^d` through
+for the Gaussian case. Layer 3 uses Layers 1–2, Tau Ceti's Cholesky factor and the fill theorems of
+MatrixFactorizationsAndSparseElimination. Layer 4 uses the full conditionals of
+MarkovRandomFieldsAndAutoModels and the path spectrum of GraphSpectra, and is independent of
+Layers 2–3; the last bullet of 2.1 also uses the Markov property of
+MarkovRandomFieldsAndAutoModels. Layer 5 treats stationary fields on `ℤ^d` through
 their spectral densities and uses the Gaussian fields and lattice spectral measures of
 SecondOrderRandomFields and the Fejér–Riesz theorem. Layer 6 is Whittle's equation on `ℝ^d` in
 spectral form and uses the spectral and Matérn theory of SecondOrderRandomFields. Layer 7 uses Layer
@@ -288,9 +290,10 @@ Here `α` is a standard Borel space, `P` a finite measure on `ι → α`, and `G
 - For a law `P = (Measure.pi ρ).withDensity π` with `π` measurable, `ρ i` σ-finite and each
   factor standard Borel and nonempty, the Markov property of MarkovRandomFieldsAndAutoModels 1.2
   gives `IsLocalMarkovLaw` through that roadmap's 1.3. That theorem conditions `x_i` on the
-  functions on the subtypes of neighbours and of non-neighbours; transporting them through
-  measurable equivalences to the restrictions to `G.neighborFinset i` and its complement gives
-  the form used here.
+  coordinates on the subtype of neighbours of `i`, against those on the subtype of the sites
+  `j ≠ i` not adjacent to `i`; transporting them through measurable equivalences to the
+  restrictions to `G.neighborFinset i` and to `univ \ insert i (G.neighborFinset i)`, and `x i`
+  to `({i} : Finset ι).restrict`, gives the form used here.
 
 ### 2.2 Gaussian Markov random fields
 
@@ -368,20 +371,26 @@ Here the sites are `Fin n`, `Q` is positive definite, `L = precisionCholesky Q h
   `L' L'ᵀ` for the trailing block `L'` of `L` from row `i` on; its `(i, j)` entry is
   `L_{ii} L_{ji}`, and `condIndepFun_iff_precision_eq_zero` applies to that marginal law, whose
   coordinates other than `i` and `j` are those of `F(i, j)`.
-- **Separation forces a zero** (`cholesky_eq_zero_of_separates`): if `Q` vanishes off the edges
-  of `G`, `i < j`, and `F(i, j)` separates `i` from `j` in `G`, then `L_{ji} = 0`. RH,
-  Corollary 2.2, p. 42; HB, Corollary 12.1, p. 187. Route: `N(μ, Q⁻¹)` is globally Markov for `G`
-  (2.2), which with `A = {i}`, `B = {j}` and `S = F(i, j)` is the conditional independence of
-  the first bullet.
+- **Separation forces a zero** (corollary, stated in prose): if `Q` vanishes off the edges of
+  `G`, `i < j`, and `F(i, j)` separates `i` from `j` in `G`, then `L_{ji} = 0`. RH,
+  Corollary 2.2, p. 42; HB, Corollary 12.1, p. 187. Route: this is the Cholesky fill theorem of
+  [MatrixFactorizationsAndSparseElimination](../MatrixFactorizationsAndSparseElimination/README.md)
+  7.2 with its fill-path theorem 7.1. A nonzero `L_{ji}` is an edge of the filled graph of the
+  graph of `Q`, hence a walk from `i` to `j` in the graph of `Q`, and so in `G`, whose other
+  vertices are smaller than `i`; that walk avoids `F(i, j)`. Read probabilistically, it is the
+  global Markov property of `N(μ, Q⁻¹)` for `G` (2.2) with `A = {i}`, `B = {j}`, `S = F(i, j)`,
+  combined with the first bullet.
 - The converse of the second bullet fails (Check below; RH, Example 2.5, p. 43).
 
 ### 3.3 Band matrices
 
 - **Bandwidth is preserved** (`cholesky_eq_zero_of_bandwidth`): if `Q_{lk} = 0` whenever
   `l > k + p`, then `L_{ji} = 0` whenever `j > i + p`. RH, Theorem 2.9, p. 45; HB, Theorem 12.6,
-  p. 187. Route: for `j > i + p`, the set `F(i, j)` contains `i + 1, …, i + p`; a walk in the band
-  graph (edges between labels at most `p` apart) from `i` to `j` must visit one of them, so
-  `F(i, j)` separates and 3.2 applies.
+  p. 187. Route: the graph of `Q` joins only labels at most `p` apart. By the fill theorems of
+  MatrixFactorizationsAndSparseElimination 7.1–7.2, a nonzero `L_{ji}` with `j > i + p` would
+  give a walk from `j` to `i` whose other vertices are smaller than `i`; its first step goes
+  from `j` to a label at least `j − p > i`, which is neither `i` nor smaller than `i`. Band
+  factorizations are outside that roadmap, so the band statement is owned here.
 
 **Checks.**
 
@@ -405,7 +414,8 @@ Here the sites are `Fin n`, `Q` is positive definite, `L = precisionCholesky Q h
 - The pentadiagonal `6 × 6` matrix with diagonal `4`, first off-diagonals `−1` and second
   off-diagonals `0.5` (`p = 2`): every entry of `L` more than two below the diagonal is `0`.
 
-*Needs:* Layers 1–2; Tau Ceti `TauCeti.cholesky`, `TauCeti.cholesky_mul_transpose`,
+*Needs:* Layers 1–2; MatrixFactorizationsAndSparseElimination 7.1–7.2; Tau Ceti
+`TauCeti.cholesky`, `TauCeti.cholesky_mul_transpose`,
 `TauCeti.Probability.map_affine_multivariateGaussian`.
 
 ## Layer 4: improper and intrinsic Gaussian Markov random fields
@@ -445,7 +455,11 @@ Here `Q` is positive semidefinite, possibly singular.
   `k = 0, …, n` the vector `cos(πk(j + 1/2)/(n + 1))` is an eigenvector with eigenvalue
   `κ(2 − 2cos(πk/(n + 1)))`; and `|κ DᵀD|* = κⁿ (n + 1)`. RH, p. 96 and (3.23), for the
   eigenvalues and the rank; the eigenvectors and the generalized determinant are an adaptation.
-  Route: `DᵀD` is the Neumann second-difference matrix; the eigenvector identity is the
+  Route: `DᵀD` is the Laplacian `(SimpleGraph.pathGraph (n + 1)).lapMatrix ℝ` of the path on
+  `n + 1` vertices, whose spectrum `2 − 2cos(πk/(n + 1))`, `k = 0, …, n`, with the same cosine
+  eigenvectors, is the path theorem of [GraphSpectra](../GraphSpectra/README.md) 2.2; it gives
+  the eigenvalue conjunct, and the rank follows since only `k = 0` gives `0`. Directly, the
+  eigenvector identity is the
   sum-to-product formula `cos(a − h) + cos(a + h) = 2 cos h cos a` at interior rows, and at the
   two end rows the reflections `v_{−1} = v_0` and `v_{n+1} = v_n` of the cosine vector `v`;
   the generalized determinant is `κⁿ ∏_{k=1}^{n}(2 − 2cos(πk/(n + 1)))`, and with
@@ -482,8 +496,9 @@ Here `Q` is positive semidefinite, possibly singular.
 - Negative control (symmetry in the invariance): `Q = [[0, 1], [0, 0]]` and `v = (1, 0)` have
   `Q v = 0`, but at `μ = 0`, `x = (0, 1)` the quadratic form is `0` at `x` and `1` at `x + v`.
 
-*Needs:* MarkovRandomFieldsAndAutoModels 1.1; Mathlib `Matrix.rank`, `Matrix.charpoly`,
-`Polynomial.trailingCoeff`, `Polynomial.natTrailingDegree`, `gaussianPDF`.
+*Needs:* MarkovRandomFieldsAndAutoModels 1.1; GraphSpectra 2.2; Mathlib `Matrix.rank`,
+`Matrix.charpoly`, `Polynomial.trailingCoeff`, `Polynomial.natTrailingDegree`,
+`SimpleGraph.lapMatrix`, `SimpleGraph.pathGraph`, `gaussianPDF`.
 
 ## Layer 5: stationary autoregressions on the lattice
 
@@ -844,7 +859,8 @@ The roadmap is complete when Tau Ceti proves all of the following.
 The numbers are those of the layers above, and `k.n` names subsection `n` of Layer `k`.
 
 **Not owned here.** The following are used, not built:
-- full conditionals and the Markov property of a density: MarkovRandomFieldsAndAutoModels 1.1
+- full conditionals and the Markov property of a density:
+  [MarkovRandomFieldsAndAutoModels](../MarkovRandomFieldsAndAutoModels/README.md) 1.1
   (local copies `siteNormalizer`, `fullConditional`) and 1.2–1.3;
 - finite conditional independence and its Markov properties:
   [GraphicalModelsAndConditionalIndependence][gm]
@@ -858,6 +874,10 @@ The numbers are those of the layers above, and `k.n` names subsection `n` of Lay
 - the Fejér–Riesz theorem:
   [PositiveDefiniteSequencesAndToeplitzForms][pd]
   4.1;
+- the fill-path theorem and the Cholesky fill theorem:
+  [MatrixFactorizationsAndSparseElimination](../MatrixFactorizationsAndSparseElimination/README.md)
+  7.1–7.2;
+- the Laplacian spectrum of the path: [GraphSpectra](../GraphSpectra/README.md) 2.2;
 - isonormal processes:
   [WienerChaosAndMalliavinCalculus](../WienerChaosAndMalliavinCalculus/README.md) 1.1 (local
   copy `IsIsonormal`);
@@ -872,8 +892,12 @@ the observation update of 1.2 is the case of
 [KalmanFiltering](../KalmanFiltering/README.md) 3.1 at time `0` with observation matrix `1`,
 here in canonical form and proved from the block conditioning of 1.2; the implications of 2.1
 for finite state spaces are those of GraphicalModelsAndConditionalIndependence 2.4, here for
-every standard Borel state space; and the full conditionals of 4.1 extend the Gaussian conditional
-specifications of MarkovRandomFieldsAndAutoModels 4.1 to singular precisions.
+every standard Borel state space; the full conditionals of 4.1 extend the Gaussian conditional
+specifications of MarkovRandomFieldsAndAutoModels 4.1 to singular precisions; the zeros forced by
+separation in 3.2 are the Cholesky fill of MatrixFactorizationsAndSparseElimination 7.1–7.2 in
+the language of conditional independence, and the bandwidth of 3.3 a corollary of the same two
+sections; and the eigenvalues of the first-order random walk in 4.2 are the Laplacian spectrum
+of the path, GraphSpectra 2.2.
 
 Neighbours that are separate subjects: kriging and likelihood inference for spatial data, which
 belong to another roadmap of the spatial-statistics family; estimation of Gaussian graphical
@@ -933,7 +957,7 @@ Every result that is not listed in a layer belongs to the
 
 ### From MarkovRandomFieldsAndAutoModels
 
-MarkovRandomFieldsAndAutoModels, a roadmap of the spatial-statistics family, supplies:
+[MarkovRandomFieldsAndAutoModels](../MarkovRandomFieldsAndAutoModels/README.md) supplies:
 - 1.1, the normalizer `siteNormalizer` and the full conditional `fullConditional` of a density
   with respect to a product reference measure (local copies), used in 4.1;
 - 1.2–1.3, the Markov property of a density with respect to a graph and its local Markov
@@ -985,6 +1009,21 @@ used in 5.3.
 [WienerChaosAndMalliavinCalculus](../WienerChaosAndMalliavinCalculus/README.md) supplies 1.1,
 the isonormal process `IsIsonormal` (local copy), jointly Gaussian with covariance the inner
 product, used in 7.1.
+
+### From MatrixFactorizationsAndSparseElimination
+
+[MatrixFactorizationsAndSparseElimination](../MatrixFactorizationsAndSparseElimination/README.md)
+supplies 7.1, the fill-path theorem (`i` and `j` are adjacent in the filled graph of a graph
+exactly when they are distinct and joined by a walk whose other vertices are smaller than both),
+and 7.2, the Cholesky fill theorem (a nonzero entry below the diagonal of the Tau Ceti Cholesky
+factor of a real positive definite matrix is an edge of the filled graph of the graph of the
+matrix). They give the zeros of 3.2 forced by separation and the bandwidth of 3.3.
+
+### From GraphSpectra
+
+[GraphSpectra](../GraphSpectra/README.md) supplies 2.2, the Laplacian spectrum
+`2 − 2cos(πj/m)`, `j = 0, …, m − 1`, of the path on `m` vertices, used for the eigenvalues of
+4.2.
 
 ### From MathematicalStatisticsHighDimensional
 

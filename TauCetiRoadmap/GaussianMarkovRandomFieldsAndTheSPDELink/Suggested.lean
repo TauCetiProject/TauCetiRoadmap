@@ -204,6 +204,8 @@ end WienerChaosCopies
 #check @Polynomial.natTrailingDegree
 #check @SimpleGraph.neighborFinset
 #check @SimpleGraph.edist
+#check @SimpleGraph.lapMatrix
+#check @SimpleGraph.pathGraph
 #check @Finsupp.mapDomain
 #check @AddMonoidAlgebra.supDegree_mul
 #check @Submodule.starProjection
@@ -431,14 +433,6 @@ theorem cholesky_eq_zero_iff_condIndepFun {Q : Matrix (Fin n) (Fin n) ℝ} (hQ :
     precisionCholesky Q hQ j i = 0 ↔
       (fun x : Fin n → ℝ ↦ x i) ⟂ᵢ[(univ.filter fun k ↦ i < k ∧ k ≠ j).restrict,
         Finset.measurable_restrict _; gaussianLaw μ Q⁻¹] (fun x : Fin n → ℝ ↦ x j) := by
-  sorry
-
-/-- 3.2. **Separation forces a zero**: if `Q` vanishes off the edges of `G`, `i < j`, and the
-future of `i` except `j` separates `i` from `j` in `G`, then `L_{ji} = 0`. -/
-theorem cholesky_eq_zero_of_separates {G : SimpleGraph (Fin n)} {Q : Matrix (Fin n) (Fin n) ℝ}
-    (hQ : Q.PosDef) (hG : ∀ k l, k ≠ l → ¬G.Adj k l → Q k l = 0) {i j : Fin n} (hij : i < j)
-    (hsep : Separates G (univ.filter fun k ↦ i < k ∧ k ≠ j) {i} {j}) :
-    precisionCholesky Q hQ j i = 0 := by
   sorry
 
 /-- 3.3. **Band matrices**: if `Q` has lower bandwidth `p`, so has its Cholesky factor. -/
