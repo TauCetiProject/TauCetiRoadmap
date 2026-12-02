@@ -455,11 +455,14 @@ These are fixed for every target. A statement that departs from them is a differ
   Proposition 5.4, (5.24), and vL Theorem 4.7, p. 120, for n ≤ 2; CSKM (5.38), p. 170, for
   every n in the stationary case). Route: 1.2
   and the Laplace transform of the Gaussian variable ∑ᵢ Y(xᵢ).
-- **Existence.** A Gaussian field with almost surely continuous paths, or more generally with
-  exp ∘ Y almost surely locally integrable, directs a Cox process; the joint measurability of Y
-  and local finiteness hold for continuous paths (MW §5.6.1, after (5.21); vL §4.10.2, p. 120).
-  Route: the construction of
-  1.1 applied to the law of the locally finite random measure exp(Y) μ.
+- **Existence.** A jointly measurable Gaussian field Y with exp ∘ Y almost surely locally
+  integrable directs a Cox process. Almost surely continuous paths suffice: then a version of Y,
+  with the same finite-dimensional laws, is jointly measurable (Y is continuous in x and
+  measurable in ω on an event of probability one, and S is separable metric), and for μ locally
+  finite exp ∘ Y is almost surely locally bounded, hence locally integrable; when every path is
+  continuous, Y itself is jointly measurable (MW §5.6.1, after (5.21); vL §4.10.2, p. 120).
+  Route: the construction of 1.1 applied to the law of the locally finite random measure
+  exp(Y) μ.
 
 *Needs:* 1.1–1.2; Mathlib `IsGaussianProcess`.
 
