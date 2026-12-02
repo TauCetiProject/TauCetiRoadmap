@@ -42,6 +42,7 @@ body:
         - AlgebraicTopology
         - AlgebraicTopologyPartII
         - AlgebraicVectorBundles
+        - AlmostPeriodicityAndBohrSets
         - AmenableGroups
         - AmenableTracesOnCStarAlgebras
         - AnabelianGeometryAndNonabelianChabauty
@@ -57,6 +58,7 @@ body:
         - ArakelovGeometryAndAbelianHeights
         - ArakelovGeometryAndAbelianHeightsPartII
         - ArcTopologyAndDescent
+        - ArcwiseConnectedness
         - ArithmeticDirichletSeriesPartII
         - ArithmeticDynamics
         - ArithmeticDynamicsPartII
@@ -161,11 +163,15 @@ body:
         - ComplexMultiplicationAndExplicitReciprocityPartII
         - ComplexTori
         - CompressibleEulerEquations
+        - CompressibleEulerEquationsPartII
         - ComputabilityTheory
         - ComputationalNumberTheory
         - ConditioningAndPerturbation
+        - ConesOfRankKAndMonotoneFlows
         - ConformalMappingPartII
         - CongruenceSpectralGap
+        - ConstructiveFieldTheoryPhi4
+        - ConsumerTheoryDuality
         - ContinuousTimeMarkovChains
         - ConvexAnalysisAndDuality
         - ConvexLifting
@@ -174,6 +180,7 @@ body:
         - CountableStructureSpaces
         - CountableStructureSpacesPartII
         - CountingBundlesAndHallAlgebrasOfCurves
+        - CouplingFromThePast
         - CrystallineCohomology
         - CrystallineCohomologyPartII
         - CrystallineLocalGlobalCompatibilityCM
@@ -242,6 +249,7 @@ body:
         - EnhancedDerivedSheaves
         - EnriquesSurfaces
         - EnriquesSurfacesAndIntegralNonexistence
+        - EntropyAndSourceCoding
         - EntropyMethodAndProductConcentration
         - EquiangularLinesAndTwoGraphs
         - Equidistribution
@@ -257,6 +265,7 @@ body:
         - ExceptionalThetaCorrespondencesForG2
         - ExcursionOperatorsAndSpectralActionPartII
         - ExoticMonoidalStructuresAndAbstractAutomorphicity
+        - ExpanderConstructions
         - ExpanderGraphs
         - ExplicitCharacterSumsAndSieves
         - ExplicitMultiplicativeFunctions
@@ -384,6 +393,7 @@ body:
         - HomologicalStabilityOfGeneralLinearGroups
         - HomotopySpheres
         - HopfologicalAlgebra
+        - HorosphericalHomogeneousSpaces
         - HyperbolicDynamicsAndThermodynamicFormalism
         - HyperellipticCurves
         - Hyperfunctions
@@ -420,6 +430,7 @@ body:
         - K3BlochGroups
         - K3Surfaces
         - K3SurfacesAndSymplecticBoundedness
+        - KLRAlgebras
         - KTheoryFiniteLocalFields
         - KTheoryLowDegrees
         - KacMoody
@@ -469,6 +480,7 @@ body:
         - LovaszLocalLemma
         - LovaszThetaFunction
         - LubinTateFormalModulesAndQuasiCanonicalLifts
+        - LyapunovStabilityOfODEs
         - MCMCAsymptoticVariance
         - MaassForms
         - MalliavinSteinAndFourthMoment
@@ -476,6 +488,7 @@ body:
         - MarkovChainMixing
         - MarkovChainsAndRenewal
         - MarkovDecisionProcesses
+        - MarkovDiffusionOperators
         - MarkovRandomFieldsAndAutoModels
         - MartingaleCentralLimitTheorem
         - MassFormula
@@ -537,7 +550,9 @@ body:
         - NoncommutativeIntegration
         - NoncompactQuantumSymmetry
         - NoncongruenceModularForms
+        - NonintersectingPathsAndLGV
         - NonlinearProgrammingOptimality
+        - NonlinearSchrodingerEquations
         - NonlinearStabilityOfTimeSteppingSchemes
         - NonordinaryCMSpecialValues
         - NumberFieldEnumeration
@@ -551,10 +566,12 @@ body:
         - OperatorMonotoneFunctionsAndMatrixMeans
         - OperatorTheory
         - OptimalControlAndHamiltonJacobi
+        - OptimalStopping
         - OptimalTransport
         - Orbifolds
         - OrdinaryAutomorphicFormsAndModularityLifting
         - OrdinaryAutomorphicFormsAndModularityLiftingPartII
+        - OrnsteinUhlenbeckSemigroup
         - OrthogonalTamagawaAndLatticeMass
         - OverconvergentAutomorphicForms
         - PACBayesBounds
@@ -575,6 +592,7 @@ body:
         - PadicLocalLanglandsForGL2QpPartII
         - PadicMeasuresIwasawaAlgebras
         - PadicPeriodRings
+        - PadicallyClosedFields
         - PainleveEquations
         - PaleyGraphsAndCharacterSums
         - PeckOrdersAndGaussianUnimodality
@@ -590,6 +608,7 @@ body:
         - PhiGammaModulesAndIwasawaCohomology
         - PivotalSpherical
         - Poincare3D
+        - PoincareBendixson
         - PoissonApproximation
         - PolicyGradientMethods
         - PolylogarithmFunctions
@@ -683,6 +702,7 @@ body:
         - RobustnessCertificates
         - RootSystemsPartII
         - RotationDiscrepancy
+        - RuinTheory
         - RungePhenomenonAndLebesgueConstants
         - SNumbers
         - SamplingAndDiscreteFourierAnalysis
@@ -758,6 +778,7 @@ body:
         - SpectralManifolds
         - SpectralSequencesAndConvergence
         - SpectralSequencesAndConvergencePartII
+        - SpectralSparsification
         - SpectralSteepestDescent
         - SpinGeometry
         - SporadicOrders
