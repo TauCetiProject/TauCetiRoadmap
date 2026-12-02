@@ -69,9 +69,11 @@ body:
         - ArithmeticGaloisRepresentations
         - ArithmeticInterpolationDeterminants
         - ArithmeticKTheory
+        - ArithmeticKTheoryPartII
         - ArithmeticLocallySymmetricSpaces
         - ArithmeticLocallySymmetricSpacesPartII
         - ArithmeticRamseyTheory
+        - ArithmeticStatistics
         - ArithmeticStatisticsPartI
         - ArithmeticStatisticsPartII
         - ArithmeticStatisticsPartIII
@@ -113,6 +115,7 @@ body:
         - BorelEquivalenceRelations
         - BorelRegulators
         - BoundsOnCodes
+        - BridgelandStability
         - BunGAndNewtonStrata
         - CFSGBasicProperties
         - CFSGStatement
@@ -178,6 +181,7 @@ body:
         - CrystallineCohomologyPartII
         - CrystallineLocalGlobalCompatibilityCM
         - CstConjectureForDaggerVarieties
+        - CurieWeissModel
         - CurvesOverFiniteFields
         - CyclotomicClassGroupsAndStickelberger
         - DGAInfinity
@@ -313,6 +317,7 @@ body:
         - GaussianIsoperimetryAndClusters
         - GaussianLinearModels
         - GeneralAlgebraicKTheory
+        - GeneralAlgebraicKTheoryPartII
         - GeneralizedCohomology
         - GenericDoublePointInterpolation
         - GeometricCurrents
@@ -439,6 +444,7 @@ body:
         - LaxEquivalenceAndFiniteDifferenceSchemes
         - LefschetzPencilsAndVanishingCycles
         - LefschetzPencilsAndVanishingCyclesPartII
+        - LevyProcesses
         - LieGroupoidsPoisson
         - LieGroupsPartII
         - LieHighestWeightPartII
@@ -485,6 +491,7 @@ body:
         - MatrixFactorizationsAndSparseElimination
         - MatrixFunctionsAndMatrixEquations
         - MatroidOptimization
+        - MaxPlusSpectralTheory
         - McKaySkewGroup
         - MeanWidthAndCauchyFormulas
         - MeansMajorizationAndDiscreteInequalities
@@ -567,6 +574,7 @@ body:
         - PadicMeasuresIwasawaAlgebras
         - PadicPeriodRings
         - PainleveEquations
+        - PaleyGraphsAndCharacterSums
         - PeckOrdersAndGaussianUnimodality
         - PerfectAndChordalGraphs
         - PerfectoidQuotients
@@ -610,6 +618,7 @@ body:
         - PropositionalSatisfiability
         - PseudodifferentialOperators
         - PseudoholomorphicCurveAnalysis
+        - PurityForFlatCohomology
         - PurityOfBranchLocus
         - QDifferenceIsomonodromy
         - QSeriesPartitionsAndMockModularForms
@@ -644,6 +653,7 @@ body:
         - RealAnalyticGeometry
         - RealFunctionsDerivativesAndVariation
         - RealSemisimpleLieGroups
+        - RealSurfacePeriodIndex
         - ReductiveGroups
         - ReductiveGroupsPartII
         - ReductiveGroupsPartIII
@@ -660,6 +670,7 @@ body:
         - RenyiDivergenceAndPrivacy
         - RepresentationTheory
         - ResolutionOfSingularitiesCharacteristicZero
+        - RestrictedBoltzmannMachines
         - RestrictedPowerSeries
         - RicciFlow
         - RiemannHypothesisForDirichletLFunctions
@@ -672,6 +683,7 @@ body:
         - RungePhenomenonAndLebesgueConstants
         - SNumbers
         - SamplingAndDiscreteFourierAnalysis
+        - SatisfiabilityComplexity
         - SatoTateGroups
         - SaturationAndQuantifierElimination
         - ScatteringDiagrams
@@ -699,7 +711,9 @@ body:
         - ShimuraVarietiesPartII
         - ShortGRH
         - SidonSetsAndLinearEquations
+        - SiegelModularForms
         - SieveMethodsAndPrimePatterns
+        - SimulatedAnnealing
         - SmallRamificationAndAbelianVarietyBaseCases
         - SmallRamificationAndAbelianVarietyBaseCasesPartII
         - SmoothBundlesConnections
@@ -746,6 +760,7 @@ body:
         - SporadicOrders
         - SpringerResolutionAndCharacteristicCycles
         - StableHomotopyKTheory
+        - StableHomotopyKTheoryPartII
         - StablePeriodicCurved
         - StableReduction
         - StableReductionPartII
@@ -779,6 +794,7 @@ body:
         - TensorProductCombinatorics
         - ThetaSeries
         - ThresholdFunctionsAndMargins
+        - TimeReversalOfMarkovChains
         - TopologicalCombinatorics
         - TopologicalDataAnalysis
         - TopologicalKTheory
