@@ -16,15 +16,18 @@ templating, so the dropdown copies cannot be removed.
   and the list is renumbered, but existing entries are left exactly as they
   are, so a curated order or a hand-shortened title is preserved.
 
-The [`sync-roadmap-dropdowns`](../workflows/sync-roadmap-dropdowns.yml) workflow
+The [`sync-main`](../workflows/sync-main.yml) workflow
 runs `--fix` after every merge to `main` that changes the roadmap set and
-commits the result, so contributors never update the dropdowns or remember to
-list a new roadmap themselves. If they did already write a README line (with a
+lands the result, so contributors never update the dropdowns or remember to
+list a new roadmap themselves. The result lands at once while the merge queue
+is empty, and otherwise within about two hours, together with the waiting
+progress reports: each move of `main` outside the queue makes it rebuild every
+candidate. If they did already write a README line (with a
 nicer title than the heading), the heal sees no gap and leaves it untouched.
 
 ### One-time setup for the auto-commit
 
-The sync workflow pushes to `main`, which is protected, so it authenticates as a
+The sync workflow moves `main`, which is protected, so that step authenticates as a
 dedicated GitHub App that sits in the bypass list of main's protection ruleset.
 A ruleset (not classic branch protection) is required here: classic protection
 has no way to let an app bypass a required status check, so its direct push is
@@ -49,16 +52,18 @@ list waives every rule for the listed actor. One-time setup by an org admin:
    (Bypass mode: *Always*). Those rules still apply to everyone else, so humans
    are protected exactly as before; only the app may push directly.
 
-If setup is incomplete the workflow still runs and computes the fix, but the
-final `git push` fails, which is a visible signal rather than a silent miss.
+If setup is incomplete the workflow still runs and computes the fix, but its
+`gate` job fails, which is a visible signal rather than a silent miss.
 
 ## `check_roadmap_topics.py`
 
 Every roadmap directory (under `TauCetiRoadmap/` or `Completed/`) holds a
-`metadata.toml` whose one key, `topic`, is an arXiv `math.*` subject class; see
-"Filing a roadmap" in the root README. The script checks that each roadmap has
-one, that it names a class from the arXiv taxonomy (the list is in the script),
-and that no sub-roadmap carries a `metadata.toml` of its own, since a
+`metadata.toml` whose `topic` is an arXiv `math.*` subject class, and which may
+list the roadmap's `facades` as TauCeti module names; see "Filing a roadmap" in
+the root README. The script checks that each roadmap has a topic, that it names
+a class from the arXiv taxonomy (the list is in the script), that any facades
+are distinct `TauCeti.`-rooted module names, and that no sub-roadmap carries a
+`metadata.toml` of its own, since a
 sub-roadmap is filed under its parent's topic.
 
 - `python3 .github/scripts/check_roadmap_topics.py` exits non-zero, listing
@@ -340,19 +345,21 @@ recorded for it, and `--fix` and `--stats` name it.
   cycles, names of excluded units that are not read, `exclude_layers` titles
   that match no heading, the size of each file.
 
-The [`sync-umbrellas`](../workflows/sync-umbrellas.yml) workflow runs `--fix` on
-`main` once a day, and at once when `umbrellas/` or the generator changes there,
-then the check on what it wrote, and commits the result as the same app as the
-dropdown sync (the setup above applies). If either fails, the run fails and
-pushes nothing, so a goal that needs an excluded layer never reaches `main` as
-a target list without that need. It does not run after every roadmap merge: a push to `main` outside the
-merge queue makes the queue rebuild every candidate, and roadmaps merge many times
-a day, so the umbrellas may lag the roadmaps by up to a day. The
+The [`sync-main`](../workflows/sync-main.yml) workflow runs `--fix` on `main`
+on every run, then the check on what it wrote, and puts the result in whatever
+it lands next: a dropdown sync or the waiting progress reports. If either fails,
+the run fails and no umbrella file lands, so a goal that needs an excluded layer
+never reaches `main` as a target list without that need; the dropdowns and the
+reports land all the same. With nothing else to land, the umbrellas go alone
+while the merge queue is empty, or once they were last written a day ago. They
+do not land after every roadmap merge: a move of `main` outside the merge queue
+makes the queue rebuild every candidate, and roadmaps merge many times a day,
+so the umbrellas may lag the roadmaps by up to a day. The
 [`umbrellas`](../workflows/umbrellas.yml) workflow checks pull requests that touch
 `umbrellas/` or the generator, at the pull request's head commit: it runs
 `test_gen_umbrella.py`, which runs the generator on throwaway trees, and then the
 check, against the roadmaps of that same commit. A pull request that only changes
-roadmaps is not checked; the daily sync picks the change up. If the check fails,
+roadmaps is not checked; the sync picks the change up. If the check fails,
 run `--fix` on the branch and commit the result.
 
 To add an umbrella, write `umbrellas/NAME.toml` with a one-line `description`

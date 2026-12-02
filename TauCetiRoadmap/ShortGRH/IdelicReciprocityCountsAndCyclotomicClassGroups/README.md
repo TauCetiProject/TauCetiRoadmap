@@ -967,8 +967,13 @@ lower bound for the dual Selmer side. This roadmap does not derive that bound fr
 
 The Selmer bounds use local Tate duality only as one divisibility, for groups of crystalline cocycles of lattices in
 perfect duality modulo `ℓ^m`. Crystalline representations, their cocycles, Hodge–Tate jumps and the linear Frobenius
-are those of CrystallineRepresentationsAndKisinModules §3.1 (defined through `B_max`). 11.2 derives 5.2 (a)–(d) from
-local Tate duality, the local Euler characteristic and the dimensions and orthogonality of the Bloch–Kato conditions.
+are those of CrystallineRepresentationsAndKisinModules §3.1, with the crystalline predicate imported from
+PadicPeriodRings §4.3 and the auxiliary `B_max` criterion proved equivalent by
+CrystallineRepresentationsAndKisinModules §7.2(g). The predicate uses the comparison map and needs neither
+finite `ℚ_p`-dimension nor a chosen coefficient field. The hypothesis along a filter in 5.1 (2) uses
+`MaxAdmissibleAlong` of CrystallineRepresentationsAndKisinModules §3.1; its specializations to all elements
+and to elements near `1` are compared with crystalline and potentially crystalline representations in §7.2. 11.2 derives
+5.2 (a)–(d) from local Tate duality, the local Euler characteristic and the dimensions and orthogonality of the Bloch–Kato conditions.
 
 ### 5.1 Classes of Galois lattices, cup-orthogonality and the dual defect
 
@@ -990,7 +995,11 @@ character.
    the `ℤ_p`-algebra maps `g : O → ℂ_p`, the lattice `Y` is *in the class `(F, K, U)`* if it is admissible along the
    supremum of `F` and the filter of neighbourhoods of `1` (its periods fixed by almost all elements span), its Hodge–Tate
    jumps at `g` lie in `U_g`, and `Q` kills `s` on its periods (through the linear Frobenius at the Weil pair `(s, 0)`)
-   whenever `K(s, Q)` holds and `s` maps into inertia. A lattice in a class is potentially crystalline.
+   whenever `K(s, Q)` holds and `s` maps into inertia. A lattice in a class is potentially crystalline:
+   the finite `O`-basis needs only finitely many periods fixed near `1` to express its vectors, all fixed by the
+   inverse image of one `G_L`. Their `O`-multiples are fixed by the same subgroup and span, since the `O`-action
+   commutes with the group action. Apply the comparison criterion of CrystallineRepresentationsAndKisinModules
+   §7.2 (g) over `L`; this uses finite generation over `O`, without requiring `O[1/p]` to be a field.
 3. A *pairing* of `Y` and `L` modulo `p^m` is an `O`-linear `ψ : Y ⊗ L → O(1)` with `gψ − ψ = p^m c(g)` for a crystalline
    cocycle `c` of the Tate dual of `Y ⊗ L`, together with a `ℤ_p`-linear `f : O → ℤ_p`; it gives `Y × L → ℤ/p^m`. The
    *cup-orthogonal* `L^{⊥𝒬}` of a class `𝒬` is the module of functions `c : Γ → L` whose cup product with every crystalline
