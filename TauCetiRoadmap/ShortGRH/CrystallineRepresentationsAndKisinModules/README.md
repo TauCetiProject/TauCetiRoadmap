@@ -1723,7 +1723,8 @@ filter "near `1`" of `G_{K_Γ}`; the statements on `HT_γ`, `D_pcris`, `β_{s,m}
 in 3.1, which involve `g` only through `j(g)` and `ρ(g) = ρ'(j(g))`. (e) An element `g` with `j(g) = 1` is near `1`
 and acts on `B_max ⊗ T` by the `B_max`-linear map `1 ⊗ ρ(g)`, which fixes `D_pcris(T)`; as `D_pcris(T)` spans
 `B_max ⊗ T`, this map is the identity, and `ρ(g) = 1` because `T → B_max ⊗ T` is injective, `T` being flat over `ℤ_p`
-and `ℤ_p → B_max` injective (1.4 (a)). So `ρ = ρ'∘j`, and `ρ'` is potentially crystalline by 3.2 (c). By 3.3 (b), for
+and `ℤ_p → B_max` injective (1.4 (a)). So `ρ = ρ'∘j`, and `ρ'` satisfies `PotentiallyMaxAdmissible` by 3.2 (c),
+hence is potentially crystalline by 7.2 (c), since `T` has finite rank. By 3.3 (b), for
 `R = ℤ_p` or `ℚ_p` and a basis `e` of `T`, with `n` elements, there are `P ∈ GL_n(ℂ_p)` and integers `k_1, …, k_n`
 with `M_e(ρ'(g))·g(P) = P·diag(χ(g)^{−k_i})` for `g` near `1`; when `g` tends to `1`, `g(P)` tends to `P`
 (PadicPeriodRings §1.1) and `χ(g)` to `1`, so `M_e(ρ'(g))` tends to `1`, and the homomorphism `ρ'` is continuous. (f)
