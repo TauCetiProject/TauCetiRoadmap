@@ -1,0 +1,857 @@
+# Roadmap: Turning points and uniform Airy expansions
+
+**Summary.** This roadmap builds the uniform approximation of solutions of second-order linear
+differential equations through a simple turning point by Airy functions, with explicit error
+bounds, and the parallel uniform Airy expansion of integrals with two coalescing saddle points.
+
+- Olver's auxiliary functions of the Airy functions on the real line: the crossing point `c` of
+  `Ai` and `Bi`, the weight `E`, the modulus functions `M` and `N`, the envelopes
+  `env Ai = M/E` and `env Bi = E M`, and the constant `λ = sup π |x|^{1/2} M(x)² = 1.0395…`
+  that controls every error bound.
+- The Langer variable `ζ` of a function `f(x) = (x − x₀) p(x)` with `p` positive and `C²`,
+  defined by `(2/3) ζ^{3/2} = ∫_{x₀}^x f^{1/2}`, its smoothness through the turning point `x₀`,
+  and the coefficient `ψ` of the transformed equation `d²W/dζ² = (u² ζ + ψ(ζ)) W`.
+- Olver's weighted bounds for Volterra integral equations, and his theorem: for such `f`,
+  continuous `g` and `u > 0`, if the error-control function `H` has finite variation `𝒱(H)` at
+  the relevant end, the equation `w″ = (u² f(x) + g(x)) w` has solutions
+  `(dζ/dx)^{−1/2} (Ai(u^{2/3} ζ) + ε₂)` and `(dζ/dx)^{−1/2} (Bi(u^{2/3} ζ) + ε₁)` with
+  `|ε₂| ≤ env Ai(u^{2/3} ζ) λ⁻¹ (exp(λ 𝒱(H)/u) − 1)` and the corresponding bounds for `ε₁` and
+  for the derivatives; the location of the zeros of these solutions when
+  `λ⁻¹ (exp(λ 𝒱(H)/u) − 1) < 1/2`; and the higher approximations with coefficients `A_s`,
+  `B_s` and remainders `O(u^{−2n−1})`.
+- The Gans–Jeffreys connection formulas across a turning point, for real `f` and `g` with
+  `∫ |f|^{1/2}` divergent at both ends and finite variation of `H`, with explicit bounds on the
+  amplitude and phase errors; and the Bohr–Sommerfeld rule: for a `C⁴` potential `V` with a
+  single well of two simple turning points at every energy of a window `[E₁, E₂]`, confining
+  outside a bounded set, every energy `E` of the window at which `−ε² y″ + V y = E y` has a
+  nonzero solution decaying at both ends satisfies
+  `∫ (E − V)₊^{1/2} = π ε (n + 1/2) + O(ε²)` for some integer `n ≥ 0`, uniformly in `E`.
+- Integrals `∫ exp(x (t³/3 − ζ t)) φ(t) dt` along the contour of `Ai`: Bleistein's division by
+  `t² − ζ`, the exact identity after `n` steps, and the expansion in `Ai(x^{2/3} ζ)` and
+  `Ai′(x^{2/3} ζ)` with a compound remainder `O(x^{−n})` uniformly in `ζ` near `0`, which covers
+  the transition scale `ζ = O(x^{−2/3})` where the two saddles `±√ζ` coalesce.
+
+The roadmap is a synthesis of several sources: Olver (*Asymptotics and Special Functions*,
+Chapters 6, 11 and 13), the Digital Library of Mathematical Functions (Chapter 2), Wong
+(*Asymptotic Approximations of Integrals*, Chapter VII) for the coalescing saddles, and Hall
+(*Quantum Theory for Mathematicians*, Chapter 15) for comparison with the quasimode form of the
+Bohr–Sommerfeld rule. The layers follow proof dependency: the auxiliary functions and the Langer
+variable feed the error bounds of Layer 3, which give the zeros, the higher approximations, the
+connection formulas and the quantization rule; the integral theory of Layer 8 uses only the Airy
+functions and the contour integral of `Ai`.
+
+The nearest roadmaps and library areas are these.
+[AsymptoticExpansions](../AsymptoticExpansions/README.md) supplies the Liouville transformation,
+the Liouville–Green theorem with error bounds, Volterra integral equations and the cubic normal
+form of a phase with two coalescing critical points, and lists the uniform expansions in terms of
+special functions, the turning-point theory of the DLMF and the Airy-type expansion of coalescing
+saddles among the material it leaves to other roadmaps; this roadmap owns exactly that material
+for a simple turning point and for two coalescing saddles.
+[SpecialFunctionsAiry](../SpecialFunctionsAiry/README.md)
+supplies `Ai`, `Bi`, their real zeros, modulus and phase, and names the turning-point theory as
+a consumer; its modulus `√(Ai² + Bi²)` agrees with Olver's `M` only for `x ≤ c`, and the weighted
+functions of Layer 1 are owned here. [SpecialFunctionsBessel](../SpecialFunctionsBessel/README.md)
+and [SpecialFunctionsParabolicCylinder](../SpecialFunctionsParabolicCylinder/README.md) leave
+their large-order uniform expansions, which rest on this theory, out of scope; nothing passes
+from them to this roadmap.
+[SchrodingerOperatorsAndSpectralTypes](../SchrodingerOperatorsAndSpectralTypes/README.md)
+treats Schrödinger operators with bounded potentials by operator theory; Layer 7 here works with
+ordinary differential equations only and needs no operator.
+
+[Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
+`sorry`, the headlines below that carry a Lean name, each with every conclusion this README
+attaches to it, together with the definitions their statements need. It is not an exhaustive
+acceptance test: the other headlines of this README are targets of the same standing, stated in
+prose with their locators or proof routes.
+
+Suggested home: `TauCeti/Analysis/ODE/TurningPoint/` for Layers 1–7 and
+`TauCeti/Analysis/Asymptotics/CoalescingSaddles/` for Layer 8.
+
+## How to read the build
+
+Layer 1 defines the auxiliary functions of the Airy functions and proves their bounds; it uses
+only SpecialFunctionsAiry. Layer 2 constructs the Langer variable and the coefficient `ψ`. Layer 3
+proves Olver's error bounds for the first approximation from Layers 1–2 by a Volterra integral
+equation, whose weighted bounds it proves first. Layers 4 (zeros), 5 (higher approximations), 6
+(connection formulas) and 7 (Bohr–Sommerfeld) each use Layer 3 and not each other. Layer 8
+is independent of Layers 2–7. Each subsection has bold headlines with a Lean name, a locator with
+its printed page or a proof route, and a *Needs:* line; each layer ends with **Checks.** and
+*Dependencies*.
+
+## Conventions
+
+- **Airy functions.** `Ai`, `Bi : ℂ → ℂ` and their real restrictions are those of
+  SpecialFunctionsAiry (Conventions, §1.1), written through `Complex.regularizedHGFun`; the real
+  zeros `a_k` of `Ai` and `b_k` of `Bi`, numbered from `0` downwards starting at `k = 1`, are its
+  `negativeZero` construction (§5.2). `Suggested.lean` carries verbatim local copies.
+- **Large parameters.** The parameter of a differential equation is `u > 0`; the parameter of an
+  integral is `x > 0`. A uniform statement is an explicit inequality with constants independent
+  of the variable, as in AsymptoticExpansions (Conventions).
+- **Intervals with infinite endpoints.** An open interval with endpoints `a b : EReal` is the
+  set of reals whose image lies in `Set.Ioo a b`; its ends are the filters
+  `Filter.comap (↑) (𝓝[>] a)` and `Filter.comap (↑) (𝓝[<] b)`.
+- **Differential equations are not predicates.** Solutions are stated with `ContDiffOn` and
+  `iteratedDeriv 2 w x = (u ^ 2 * f x + g x) * w x` on the interval.
+- **Variations.** The variation of Olver's error-control function `H` over an interval is
+  written as the integral of `langerErrorDensity`, `|ψ| |ζ|^{−1/2} dζ/dx`, over that interval,
+  with an integrability hypothesis; the variation of `|ζ|^{1/2} B_s` in Layer 5 is the integral of
+  the norm of its derivative. The error factor `λ⁻¹ (exp(λ V) − 1)` is written `σ(V)` in prose.
+- **Powers.** Powers of positive reals are `Real.rpow`; `√` is the real square root, which is `0`
+  on negative arguments, so `semiclassicalAction` integrates only over the allowed region.
+- **Namespace.** Implementations live in `TauCeti`; the prototypes in `Suggested.lean` live in
+  `TauCetiRoadmap.TurningPointsAndUniformAiryExpansions`.
+
+## Layer 1: auxiliary functions of the Airy functions
+
+### 1.1 The crossing point and the weight function
+
+`airyCrossing` is the supremum `c` of the negative points where `Ai = Bi`, and `airyWeight` is
+`E(x) = (Bi(x)/Ai(x))^{1/2}` for `x ≥ c` and `E(x) = 1` for `x < c`.
+
+- **The crossing point** (`airyCrossing_spec`): `−0.36605 < c < −0.36604`, `Ai(c) = Bi(c)`, and
+  for `x ≥ c`, `0 < Ai(x) ≤ Bi(x)` with strict inequality for `x > c` (Olver, Ch. 11, §2.2,
+  p. 395; DLMF 2.8.19, p. 59).
+- **The weight function** (`airyWeight_spec`): `E` is continuous and nondecreasing on `ℝ`, and
+  `E ≥ 1` (Olver, Ch. 11, §2.2, (2.03), p. 395).
+
+*Proof route.* `Ai > 0` on `[0, ∞)` and `Ai` has no zero in `(a₁, 0)` (SpecialFunctionsAiry
+§5.2), and `Bi/Ai` has derivative `1/(π Ai²) > 0` by the Wronskian `Ai Bi′ − Ai′ Bi = 1/π`
+(SpecialFunctionsAiry §1.3); so `Bi/Ai` is strictly increasing on `(a₁, ∞)` and crosses `1` once
+there, at `c`. The numerical bracket is a sign check of `Ai − Bi` at the two endpoints from the
+Maclaurin series with a tail bound.
+
+*Needs:* SpecialFunctionsAiry §§1.1, 1.3, 5.2.
+
+### 1.2 The modulus functions
+
+`airyEnvModulus` is `M = (E² Ai² + E⁻² Bi²)^{1/2}` and `airyEnvDerivModulus` is
+`N = (E² Ai′² + E⁻² Bi′²)^{1/2}`; `envAi = M/E` and `envBi = E M`.
+
+- **Modulus functions** (`airyEnvModulus_spec`): `M` and `N` are continuous and positive, and
+  `M = (2 Ai Bi)^{1/2}` on `[c, ∞)` (Olver, Ch. 11, (2.02), (2.04)–(2.05), p. 395, and
+  (2.08)–(2.10), pp. 395–396).
+- **Asymptotic forms** (`airyEnv_isEquivalent`): as `x → +∞`, `E ∼ 2^{1/2} exp((2/3) x^{3/2})`,
+  `M ∼ π^{−1/2} x^{−1/4}` and `N ∼ π^{−1/2} x^{1/4}`; as `x → −∞`, `M ∼ π^{−1/2} |x|^{−1/4}` and
+  `N ∼ π^{−1/2} |x|^{1/4}` (Olver, Ch. 11, (2.06)–(2.07), p. 395, and (2.12), p. 396).
+
+Target in prose: the envelope inequalities `|Ai| ≤ env Ai`, `|Bi| ≤ env Bi`, `|Ai′| ≤ N/E` and
+`|Bi′| ≤ E N` on `ℝ` (DLMF 2.8.20–2.8.21, p. 59), immediate from the definitions.
+
+*Proof route.* Positivity: `Ai` and `Bi` have no common zero, by the Wronskian. The asymptotic
+forms follow from the expansions of SpecialFunctionsAiry §§3.2–3.4 at `±∞`; on `x ≤ c`, `M` and
+`N` are the modulus functions of SpecialFunctionsAiry §4.1, whose behaviour at `−∞` is its §4.4.
+
+*Needs:* 1.1; SpecialFunctionsAiry §§1.3, 3.2–3.4, 4.1, 4.4.
+
+### 1.3 The constant `λ`
+
+`airyEnvConstant` is `λ = sup_x π |x|^{1/2} M(x)²`.
+
+- **The constants** (`airyEnvConstant_spec`): the set of values is bounded above,
+  `1.0395 < λ < 1.0396`, and for every real `x`, `π E(x) M(x) |x|^{1/2} |Ai(x)| ≤ 1` and
+  `π E(x)⁻¹ M(x) |x|^{1/2} |Bi(x)| ≤ 1` (Olver, Ch. 11, §2.4, (2.13)–(2.15), p. 397: the
+  constants `λ`, `μ₁ = μ₂ = 1`).
+
+*Proof route.* Boundedness from 1.2. The bracket for `λ` is a computation on a compact interval
+with interval arithmetic, the tails being controlled by the asymptotic forms with explicit error
+bounds (SpecialFunctionsAiry §3.5); the supremum is attained near `x = 1.322`. Olver obtains
+`μ₁ = μ₂ = 1` by a numerical calculation eased by his Exercise 2.1 (p. 397); the bounds `≤ 1`
+need no computation. On `(−∞, c]`, `E = 1` and `π |x|^{1/2} M |Ai| ≤ π |x|^{1/2} M²`, which
+increases towards `−∞` by 1.4 (the first function) with limit `1` by 1.2. On `[c, ∞)` both
+products equal `π 2^{1/2} Ai Bi |x|^{1/2} = π |x|^{1/2} M²/2^{1/2} ≤ λ/2^{1/2} < 0.74`.
+
+*Needs:* 1.2, 1.4; SpecialFunctionsAiry §3.5.
+
+### 1.4 Monotonicity on the oscillatory side
+
+- **Monotonicity** (`airyEnv_strictMonoOn`): on `(−∞, c]` the functions
+  `(|x|^{1/4} M(x))⁻¹`, `N(x)/|x|^{1/4}`, `M`, `M′` and `M N` are strictly increasing (Olver,
+  Ch. 11, Lemma 5.1, p. 404).
+
+*Proof route.* On `x ≤ c`, `M² = Ai² + Bi²` satisfies `w‴ − 4x w′ − 2w = 0` and
+`M″ = x M + 1/(π² M³)` (SpecialFunctionsAiry §4.3); Olver's proof differentiates these
+identities and uses `M → 0`, `M′ → 0` at `−∞`.
+
+*Needs:* 1.2; SpecialFunctionsAiry §§4.1, 4.3, 4.4.
+
+**Checks.**
+
+- `airyCrossing`: `c = −0.36604 63280 8…` and `Ai(c) = Bi(c) = 0.44648 3770…`.
+- `airyCrossing` (negative control): `Ai = Bi` also at `x = −2.82332 8716…`; the infimum or an
+  arbitrary root would pick a point where `Bi/Ai` is not `≥ 1` on the right.
+- `airyWeight`: `E(c) = 1`, `E(0) = 3^{1/4} = 1.31607 4013…`, `E(1) = 2.987`, `E(2) = 9.718`,
+  `E(5) = 2464.0` (Olver, Table 2.1, pp. 396–397).
+- `airyWeight` (negative control): the formula `(Bi/Ai)^{1/2}` on `x < c` would give
+  `E(−1) = 0.44066…`, below `1`; this is why `E = 1` there.
+- `airyEnvModulus`: `M(0) = (2 Ai(0) Bi(0))^{1/2} = 0.66078 1664…`, `M(1) = 0.5716`,
+  `M(2) = 0.4800`, `M(5) = 0.3775`.
+- `airyEnvModulus` (negative control): the unweighted modulus `√(Ai² + Bi²)` of
+  SpecialFunctionsAiry is `3.29828…` at `x = 2`, not `0.4800`; it agrees with `M` only on
+  `x ≤ c`.
+- `airyEnvDerivModulus`: `N(0) = 0.48171 7190…`, `N(1) = 0.5687`, `N(2) = 0.6665`,
+  `N(5) = 0.8433`.
+- `airyEnvDerivModulus` (negative control): the unweighted `√(Ai′² + Bi′²)` is `4.10103…` at
+  `x = 2`, not `0.6665`.
+- `envAi`: `envAi 1 = 2^{1/2} Ai(1) = 0.19133 2370…`.
+- `envAi`: for `x ≥ c`, `envAi x = 2^{1/2} Ai(x)`, since `M = (2 Ai Bi)^{1/2}` there.
+- `envAi` (negative control): at the zero `a₁ = −2.33811` of `Ai`,
+  `envAi a₁ = M(a₁) = 0.45394 3202…`, not `0`; the envelope never vanishes, which is what makes
+  the error bounds of Layer 3 meaningful near zeros.
+- `envBi`: `envBi 1 = 2^{1/2} Bi(1) = 1.70755 4824…`.
+- `envBi`: for `x ≤ c`, `envBi x = M(x)`, since `E = 1` there.
+- `envBi` (negative control): at the zero `b₁ = −1.17371` of `Bi`,
+  `envBi b₁ = M(b₁) = |Ai(b₁)| = 0.52879 0955…`, while `|Bi(b₁)| = 0`.
+- `airyEnvConstant`: `λ = 1.03952 2543…`, the supremum being approached at `x = 1.32192…`
+  (Olver prints `1.04…` and `1.33…`).
+- `airyEnvConstant` (negative control): without the factor `|x|^{1/2}`, `sup π M²` is
+  `π M(0)² = 1.37172…`, attained at `0`.
+
+### Dependencies
+
+SpecialFunctionsAiry §§1.1, 1.3, 3.2–3.5, 4.1, 4.3–4.4, 5.2. No other layer.
+
+## Layer 2: the Langer variable
+
+Throughout, `(a, b)` is an open interval with `a b : EReal`, `x₀ ∈ (a, b)`, and
+`f(x) = (x − x₀) p(x)` with `p` positive and `C²` on `(a, b)` (Olver's hypothesis that
+`f(x)/(x − x₀)` is positive and twice continuously differentiable).
+
+### 2.1 Definition and the defining equation
+
+`langerZeta f x₀` is `ζ` with `(2/3) ζ^{3/2} = ∫_{x₀}^x f^{1/2}` for `x ≥ x₀` and
+`(2/3) (−ζ)^{3/2} = ∫_x^{x₀} (−f)^{1/2}` for `x < x₀`.
+
+- **The Langer variable** (`langerZeta_spec`): `ζ(x₀) = 0`, `ζ` is strictly increasing on
+  `(a, b)`, and `dζ/dx > 0` and `ζ (dζ/dx)² = f` there (Olver, Ch. 11, §3.1, (3.02)–(3.03),
+  p. 398).
+
+*Needs:* 2.2; Mathlib's fundamental theorem of calculus.
+
+### 2.2 Smoothness through the turning point
+
+- **Lemma 3.1** (`langerZeta_eq_mul`): `ζ(x) = (x − x₀) h(x)` with `h` positive and `C²` on
+  `(a, b)`, and `ζ` is `C³` there (Olver, Ch. 11, Lemma 3.1, p. 399).
+
+*Proof route.* For `x > x₀` substitute `t = x₀ + (x − x₀) s` to get
+`∫_{x₀}^x f^{1/2} = (x − x₀)^{3/2} ∫₀¹ s^{1/2} p(x₀ + (x − x₀) s)^{1/2} ds`, and likewise for
+`x < x₀`; the integral on the right is `C²` in `x` on all of `(a, b)` by differentiation under
+the integral, and `h` is the `2/3` power of `3/2` times it.
+
+*Needs:* Mathlib's parametric differentiation of integrals.
+
+### 2.3 The coefficient `ψ`
+
+`langerPsi f g x₀` is `5/(16 ζ²) + (4 f f″ − 5 f′²) ζ/(16 f³) + ζ g/f`, the coefficient of the
+transformed equation as a function of `x` (Olver, Ch. 11, (3.06), p. 398); its value at `x₀` is
+a junk value. `langerErrorDensity f g x₀` is `|ψ| |ζ|^{−1/2} dζ/dx`, the density of the
+variation of Olver's error-control function `H` (Olver, Ch. 11, (3.07)–(3.08), p. 399).
+
+- **Continuity and the second formula** (`langerPsi_spec`): for continuous `g`, `ψ` extends
+  continuously across `x₀`, and for `x ≠ x₀` it equals
+  `−f̂^{−3/4} d²(f̂^{−1/4})/dx² + g/f̂` with `f̂ = (dζ/dx)²` (Olver, Ch. 11, (3.04)–(3.06),
+  p. 398, and Lemma 3.1, p. 399).
+
+*Proof route.* By 2.2, `f̂ = (h + (x − x₀) h′)²` is positive and `C²`, so the second formula
+is continuous on `(a, b)`; the two formulas agree off `x₀` by `ζ f̂ = f` and direct
+differentiation.
+
+*Needs:* 2.1–2.2.
+
+### 2.4 The transformed equation
+
+Target in prose: if `w` solves `w″ = (u² f + g) w` on `(a, b)`, then `W = (dζ/dx)^{1/2} w`, as a
+function of `ζ`, solves `d²W/dζ² = (u² ζ + ψ(ζ)) W` (Olver, Ch. 11, (3.01)–(3.04), pp. 397–398;
+DLMF 2.8.14, p. 59). This is AsymptoticExpansions §11.3 applied with the inverse of `ζ`
+as the change of variable and `ż² f = ζ`, its Case II normalization.
+
+*Needs:* 2.2–2.3; AsymptoticExpansions §11.3; Mathlib `HasStrictDerivAt.to_localInverse`.
+
+**Checks.**
+
+- `langerZeta_id`: for `f(x) = x` and `x₀ = 0`, `ζ(x) = x` for every `x`.
+- `langerZeta`: for `f(x) = 2x`, `ζ(x) = 2^{1/3} x`, and `ζ (dζ/dx)² = 2^{1/3} x · 2^{2/3} = 2x`.
+- `langerZeta` (negative control): the variable `ζ = ∫_{x₀}^x f^{1/2}` of the Liouville–Green
+  theory is `(2/3) x^{3/2}` for `f = x`, not real for `x < 0`, and has `dζ/dx = 0` at the turning
+  point; the power `2/3` is what makes `ζ` smooth there.
+- `langerZeta`: for `f(x) = x + x²`, `dζ/dx = 1` and `d²ζ/dx² = 0.4` at `x = 0`.
+- `langerPsi_id_zero`: for `f(x) = x` and `g = 0`, `ψ(x) = 0` for every `x ≠ 0`, the term
+  `5/(16 ζ²)` cancelling `−5/(16 ζ²)`.
+- `langerPsi`: for `f(x) = x` and constant `g = κ`, `ψ = κ`.
+- `langerPsi`: for `f(x) = x + x²` and `g = 0`, the continuous extension has value
+  `−0.257…` at `x = 0`.
+- `langerPsi` (negative control): dropping the term `5/(16 ζ²)` gives `−3.1 · 10⁵` at
+  `x = 10⁻³` for `f(x) = x + x²`, so the extension of 2.3 fails.
+- `langerErrorDensity`: for `f(x) = x` and `g = 0` it vanishes off `0`.
+- `langerErrorDensity`: for `f(x) = x` and `g(x) = e^{−x²}` it is `e^{−x²} |x|^{−1/2}`,
+  integrable on `ℝ`.
+- `langerErrorDensity` (negative control): for `f(x) = x` and constant `g = 1` it is
+  `|x|^{−1/2}`, not integrable on `(0, ∞)`, so Layer 3 gives no bound with `b = ∞`.
+
+### Dependencies
+
+Mathlib's calculus. No other layer.
+
+## Layer 3: the first approximation
+
+### 3.1 Weighted Volterra equations
+
+On an open interval `(a, b)` with `a b : EReal`, consider
+`h(ξ) = ∫_a^ξ K(ξ, v) (φ(v) J(v) + ψ₀(v) h(v)) dv`, where `K` and `∂K/∂ξ` are continuous,
+`K(ξ, ξ) = 0`, `|K(ξ, v)| ≤ P₀(ξ) Q(v)` and `|∂K/∂ξ(ξ, v)| ≤ P₁(ξ) Q(v)` for `v ≤ ξ` with `P₀`,
+`P₁` positive and continuous, `J`, `φ`, `ψ₀` are continuous with `φ`, `ψ₀` integrable on each
+`(a, ξ)`, and `Q |J| ≤ κ` and `P₀ Q ≤ κ₀` on `(a, b)`. Put `Φ(ξ) = ∫_a^ξ |φ|` and
+`Ψ₀(ξ) = ∫_a^ξ |ψ₀|`.
+
+- **Existence and bound** (`exists_volterra_solution`): there is a `C¹` solution `h` with
+  `|h(ξ)| ≤ P₀(ξ) κ Φ(ξ) exp(κ₀ Ψ₀(ξ))` and `|h′(ξ)| ≤ P₁(ξ) κ Φ(ξ) exp(κ₀ Ψ₀(ξ))` (Olver, Ch. 6,
+  §10.2 and Theorem 10.1, (10.01)–(10.03), pp. 218–219, in the case `ψ₁ = 0`).
+- **Sharpened bound** (`exists_volterra_solution_of_eq`): if `φ = ψ₀` and `κ₀ > 0`, there is a
+  `C¹` solution with `|h(ξ)| ≤ P₀(ξ) (κ/κ₀) (exp(κ₀ Ψ₀(ξ)) − 1)` and the same bound with `P₁`
+  for `|h′(ξ)|` (Olver, Ch. 6, Theorem 10.2, (10.07), p. 220).
+
+Equations integrated from the right end `b`, as in the recessive case of 3.2, are the reflection
+`ξ ↦ −ξ` of these. Olver allows finitely many discontinuities and a term `ψ₁ h′`, which the uses
+here do not need.
+
+*Proof route.* Olver, Ch. 6, §10.3, pp. 219–220: the Liouville–Neumann series
+`h = ∑ (h_{s+1} − h_s)` with `h₀ = 0` satisfies `|h_{s+1} − h_s| ≤ P₀ κ Φ (κ₀ Ψ₀)^s/s!` and the
+same with `P₁` for the derivatives, by induction using `K(ξ, ξ) = 0`; the series converges
+locally uniformly with its derivative. When `φ = ψ₀`, the same induction gives
+`P₀ κ Ψ₀^{s+1} κ₀^s/(s + 1)!`, whose sum is
+`(κ/κ₀)(exp(κ₀ Ψ₀) − 1)`. This is the scheme of AsymptoticExpansions §10.1 with the weights
+`P₀`, `P₁`, `Q`, which §10.1 does not provide: its sharp bound covers only constant `P` and
+`J = ψ`.
+
+*Needs:* AsymptoticExpansions §10.1; Mathlib's differentiation of parametric integrals.
+
+### 3.2 Olver's theorem
+
+With the hypotheses of Layer 2, `g` continuous and complex valued, and `u > 0`:
+
+- **Recessive solution** (`exists_airyAi_approx`): if the variation of `H` over `(x, b)` is
+  finite for every `x ∈ (a, b)`, there is a `C²` solution `w` of `w″ = (u² f + g) w` with
+  `w = (dζ/dx)^{−1/2} (Ai(u^{2/3} ζ) + ε₂)`, where
+  `|ε₂(x)| ≤ env Ai(u^{2/3} ζ) σ(𝒱_{x,b}(H)/u)` and
+  `|ε₂′(x)| ≤ u^{2/3} (dζ/dx) (N/E)(u^{2/3} ζ) σ(𝒱_{x,b}(H)/u)` (Olver, Ch. 11, Theorem 3.1,
+  (3.09)–(3.11), pp. 399–400; envelopes as in DLMF 2.8.20–2.8.21, p. 59).
+- **Dominant solution** (`exists_airyBi_approx`): if the variation over `(a, x)` is finite for
+  every `x`, there is a solution `(dζ/dx)^{−1/2} (Bi(u^{2/3} ζ) + ε₁)` with
+  `|ε₁(x)| ≤ env Bi(u^{2/3} ζ) σ(𝒱_{a,x}(H)/u)` and
+  `|ε₁′(x)| ≤ u^{2/3} (dζ/dx) (E N)(u^{2/3} ζ) σ(𝒱_{a,x}(H)/u)` (same locators).
+
+*Proof route.* By 2.4 it suffices to treat `d²W/dζ² = (u² ζ + ψ) W`. The error satisfies a
+Volterra equation with kernel
+
+```text
+K(ζ, v) = π u^{−2/3} (Bi(u^{2/3} v) Ai(u^{2/3} ζ) − Ai(u^{2/3} v) Bi(u^{2/3} ζ)) ψ(v)
+```
+
+(Olver, Ch. 11, §3.3, (3.12)–(3.15), p. 400). For the dominant solution Olver bounds the kernel
+by `P₀(ζ) Q(v)` with `P₀ = E M` at `u^{2/3} ζ` and `Q(v) = π u^{−2/3} |v|^{1/2} E⁻¹ M` at
+`u^{2/3} v`, and takes `J = Bi(u^{2/3} v)` and `φ = ψ₀ = |v|^{−1/2} ψ(v)`; then `κ = μ₂/u = 1/u`
+and `κ₀ = λ/u` by 1.3, and the sharpened bound of 3.1 gives `σ(𝒱(H)/u)`. The recessive solution
+is the reflected case. The variable change back to `x` multiplies the derivative bound by
+`dζ/dx`.
+
+*Needs:* 1.1–1.3, 2.1–2.4, 3.1; SpecialFunctionsAiry §§1.2–1.3.
+
+### 3.3 Uniformity
+
+Target in prose: if the variation of `H` over `(a, b)` is finite, then
+`w = (dζ/dx)^{−1/2} (Ai(u^{2/3} ζ) + env Ai(u^{2/3} ζ) O(u⁻¹))` uniformly for `x ∈ (a, b)` as
+`u → ∞`, and likewise with `Bi` (Olver, Ch. 11, §4.2, p. 401). This is 3.2 with
+`σ(V/u) ≤ V e^{λ V}/u` for `u ≥ 1`.
+
+*Needs:* 3.2.
+
+**Checks.**
+
+- For `f(x) = x`, `g = 0` on `ℝ`, `ψ = 0`, the variation vanishes, and the solutions are
+  `Ai(u^{2/3} x)` and `Bi(u^{2/3} x)` exactly, with `ε₁ = ε₂ = 0`.
+- For `f(x) = x`, `g(x) = e^{−x²}` and the solution recessive at `+∞`, numerical integration
+  gives `|ε₂|` at most `0.31` and `|ε₂′|` at most `0.48` of the bounds at `u = 6`, and at most
+  `0.20` and `0.54` at `u = 2`.
+- 3.1: for `K(ξ, v) = ξ − v` on `(0, 1)`, `P₀ = P₁ = Q = J = 1` and `φ = ψ₀ = 1`, so that
+  `κ = κ₀ = 1`, the solution is `h = cosh ξ − 1`, within the sharpened bound `e^ξ − 1`.
+- 3.1: in the same example `h′ = sinh ξ ≤ e^ξ − 1`.
+- Negative control: the bound `|ε₂| ≤ |Ai(u^{2/3} ζ)| σ` with `|Ai|` in place of `env Ai` fails
+  at every zero of `Ai(u^{2/3} ζ)` where `ε₂ ≠ 0`.
+
+### Dependencies
+
+Layers 1–2; AsymptoticExpansions §10.1.
+
+## Layer 4: zeros
+
+Throughout, `f`, `g` are real, the hypotheses of Layer 2 hold, the variation of `H` over `(a, b)`
+is finite, and `σ(𝒱_{a,b}(H)/u) < 1/2` (Olver, Ch. 11, (6.01), p. 405).
+
+### 4.1 Zeros of the recessive solution
+
+- **Zeros of `w₂`** (`zeros_of_airyAi_approx`): let `w = (dζ/dx)^{−1/2} (Ai(u^{2/3} ζ) + ε)` be
+  a real solution with the bounds of 3.2. Every zero of `w` has `b_{n+1} < u^{2/3} ζ < b_n` for
+  some `n ≥ 1`; such a zero satisfies
+  `|u^{2/3} ζ − a_n| ≤ (π²/2) M(b_n)² σ(𝒱_{x,b}(H)/u)`; and when the range of `u^{2/3} ζ` reaches
+  `b_{n+1}`, the interval `b_{n+1} < u^{2/3} ζ < b_n` contains exactly one zero (Olver, Ch. 11,
+  §6.3, p. 407).
+
+*Proof route.* Olver, Ch. 11, §§6.1–6.2, pp. 405–407: write `Ai = M sin θ`, `Bi = M cos θ` on
+`x ≤ c` (SpecialFunctionsAiry §4.2) and use `θ(a_n) = nπ`, `θ(b_n) = (n − 1/2)π`
+(SpecialFunctionsAiry §5.2), `|θ′| = 1/(π M²)` and Lemma 5.1 (1.4); on `x ≥ c`,
+`|ε| ≤ 2^{1/2} Ai σ < Ai`. Uniqueness compares derivatives by the second bound of 3.2. Olver
+states the location bound with `σ` at `u^{−2/3} b_{n+1}`; the bound at the zero itself is
+smaller and comes out of the same argument.
+
+### 4.2 Zeros of the dominant solution
+
+- **Zeros of `w₁`** (`zeros_of_airyBi_approx`): with `Bi`, `ε₁` and the bounds of 3.2 in place of
+  `Ai`, `ε₂`, and with `a₀ = c`: no zero has `u^{2/3} ζ ≥ c`, every zero has
+  `a_n < u^{2/3} ζ < a_{n−1}` for some `n ≥ 1`, it satisfies
+  `|u^{2/3} ζ − b_n| ≤ (π²/2) M(a_{n−1})² σ(𝒱_{a,x}(H)/u)`, and when the range reaches `a_n` the
+  interval contains exactly one zero (Olver, Ch. 11, §§6.1–6.3, pp. 405–407).
+
+*Needs (4.1–4.2):* 1.1–1.4, 3.2; SpecialFunctionsAiry §§4.1–4.2, 5.2.
+
+### 4.3 Asymptotics of the zeros
+
+Target in prose: if the variation of `H` over `(a, b)` is bounded independently of `u`, the
+`n`th zero of `w₂` to the left of `x₀` is `X(u^{−2/3} a_n + M(b_n)² O(u^{−5/3}))` and that of `w₁`
+is `X(u^{−2/3} b_n + M(a_{n−1})² O(u^{−5/3}))`, with `X` the inverse of `ζ` (Olver, Ch. 11, §6.4,
+p. 407). This follows from 4.1–4.2 and `σ(V/u) = O(u⁻¹)`.
+
+*Needs:* 4.1–4.2.
+
+**Checks.**
+
+- For `f(x) = x`, `g = 0`, `w = Ai(u^{2/3} x)` has its zeros at `u^{−2/3} a_n` exactly, inside
+  `(u^{−2/3} b_{n+1}, u^{−2/3} b_n)` by the interlacing of SpecialFunctionsAiry §5.2.
+- Interlacing: `b₂ = −3.27109 3303… < a₁ = −2.33810 7410… < b₁ = −1.17371 3223…`, so the first
+  interval of 4.1 is `(b₂, b₁)`.
+- Negative control (indexing): the zero `a₁` of `Ai` lies in `(b₂, b₁)`, not in `(b₁, 0)`,
+  which contains no zero of `Ai`; pairing `a_n` with `(b_n, b_{n−1})` would be off by one.
+
+### Dependencies
+
+Layers 1, 3; SpecialFunctionsAiry §§4.1–4.2, 5.2.
+
+## Layer 5: higher approximations
+
+### 5.1 The averaging operator
+
+`turningPointAverage h` is `I(ζ) = ζ^{−1/2} ∫₀^ζ h(v) v^{−1/2} dv` for `ζ > 0`, `2 h(0)` at `0`,
+and `(−ζ)^{−1/2} ∫_ζ^0 h(v) (−v)^{−1/2} dv` for `ζ < 0`.
+
+- **Lemma 7.1** (`contDiffOn_turningPointAverage`): on an interval `(α, β)` containing `0`, if
+  `h` is `Cⁿ` then so is `I` (Olver, Ch. 11, Lemma 7.1, p. 410).
+
+*Proof route.* `I(ζ) = ∫₀¹ h(ζ s) s^{−1/2} ds` on both sides of `0`; differentiate under the
+integral.
+
+*Needs:* Mathlib's parametric differentiation of integrals.
+
+### 5.2 Olver's expansion
+
+On `(α, β) ∋ 0` let `ψ` be `C^∞`, `A₀ = 1`, `B_s = (1/2) I(ψ A_s − A_s″)` and
+`A_{s+1}′ = −(1/2) B_s″ + (1/2) ψ B_s` (Olver, Ch. 11, (7.08), p. 409, and (7.09), p. 410; DLMF
+2.8.17–2.8.18, p. 59), the constants of integration being arbitrary.
+
+- **Expansion of the recessive solution** (`exists_airyAi_expansion`): if `|ζ|^{1/2} B₀` and
+  `|ζ|^{1/2} B_n` have finite variation on `(ζ, β)` for every `ζ`, then
+  `d²W/dζ² = (u² ζ + ψ) W` has a solution
+  `W = Ai(u^{2/3} ζ) ∑_{s ≤ n} A_s u^{−2s} + Ai′(u^{2/3} ζ) u^{−4/3} ∑_{s < n} B_s u^{−2s} + ε`
+  with
+  `|ε| ≤ 2 env Ai(u^{2/3} ζ) exp(2λ 𝒱_{ζ,β}(|ζ|^{1/2} B₀)/u) 𝒱_{ζ,β}(|ζ|^{1/2} B_n)/u^{2n+1}`
+  and the same bound for `|ε′|` with `u^{2/3} (N/E)(u^{2/3} ζ)` in place of
+  `env Ai(u^{2/3} ζ)` (Olver, Ch. 11, Theorem 7.1, (7.10) and (7.12)–(7.13), p. 410).
+- Target in prose: the dominant counterpart with `Bi`, `Bi′`, `env Bi`, `E N` and the variation
+  over `(α, ζ)` (Olver, Ch. 11, Theorem 7.1, (7.11)–(7.13), p. 410).
+
+*Proof route.* The argument of 3.2 applied to the remainder, with the weighted Volterra bound of
+3.1 (Olver, Ch. 11, §7.3, p. 411); the recurrences make the inhomogeneous term `u^{−2n−1}` times
+a combination of `B_n` terms.
+
+*Needs:* 1.1–1.3, 3.1–3.2, 5.1.
+
+### 5.3 The envelope form
+
+Target in prose: if `ψ` is `C^∞` on `(α, β)` and the variations of `|ζ|^{1/2} B₀` and
+`|ζ|^{1/2} B_{n−1}` over the whole interval `(α, β)` are finite, then as `u → ∞`
+
+```text
+W = Ai(u^{2/3} ζ) ∑_{s<n} A_s u^{−2s} + Ai′(u^{2/3} ζ) ∑_{s<n−1} B_s u^{−2s−4/3}
+      + env Ai(u^{2/3} ζ) O(u^{1−2n})
+```
+
+uniformly for `ζ ∈ (α, β)`, and likewise with `Bi` (DLMF 2.8.15–2.8.16, p. 59, and
+2.8.22–2.8.23, p. 60; Olver, Ch. 11, §7.4, p. 411). This is 5.2 with `n − 1` in place of `n`,
+the variations over `(ζ, β)` being at most those over `(α, β)`, and the `Bi` form is the
+counterpart of 5.2 over `(α, ζ)`.
+
+*Needs:* 5.2.
+
+**Checks.**
+
+- `turningPointAverage_one`: the average of the constant `1` is `2` for every `ζ`.
+- `turningPointAverage`: the average of `h(v) = v` is `(2/3) ζ` on both sides of `0`, for example
+  `4/3` at `ζ = 2` and `−4/3` at `ζ = −2`.
+- `turningPointAverage` (negative control): without the normalizing factor,
+  `∫₀^ζ v^{−1/2} dv = 2 ζ^{1/2}` is not differentiable at `0`, so Lemma 7.1 fails for it.
+- For constant `ψ = κ`: `B₀ = κ`.
+- For constant `ψ = κ`: `A₁ = κ² ζ/2 + c₁`; the exact solution `Ai(u^{2/3} ζ + κ u^{−4/3})`
+  has `c₁ = 0`.
+- For constant `ψ = κ` and `c₁ = 0`: `B₁ = κ³ ζ/6`.
+- For constant `ψ = κ`: `A₂ = κ⁴ ζ²/24 + c₂`, and the Taylor expansion of
+  `Ai(u^{2/3} ζ + κ u^{−4/3})` in `u⁻¹` has `c₂ = κ³/6`.
+
+### Dependencies
+
+Layers 1, 3; AsymptoticExpansions §10.1.
+
+## Layer 6: connection formulas
+
+Throughout, `f`, `g` are real and the hypotheses of Layer 2 hold; `∫_x^{x₀} (−f)^{1/2} → ∞` at the
+left end and `∫_{x₀}^x f^{1/2} → ∞` at the right end, and the variation of `H` (with `u = 1`)
+over `(a, b)` is finite (Olver, Ch. 13, §7.1, conditions (i)–(iii), (7.06)–(7.07), pp. 491–492).
+
+### 6.1 The first Gans–Jeffreys formula
+
+- **Recessive to oscillatory** (`gansJeffreys_recessive`): if `σ(𝒱_{a,b}(H)) ≤ 1` and
+  `w ∼ f^{−1/4} exp(−∫_{x₀}^x f^{1/2})` at the right end, then there are real `α`, `δ` with
+  `|α| ≤ σ(𝒱_{a,b}(H))` and `2|δ|/π ≤ σ(𝒱_{a,b}(H))` such that
+  `w = 2 (1 + α) |f|^{−1/4} sin(∫_x^{x₀} |f|^{1/2} + π/4 + δ) + o(|f|^{−1/4})` at the left end
+  (Olver, Ch. 13, §7.2, (7.11)–(7.12), pp. 492–493).
+
+### 6.2 The second Gans–Jeffreys formula
+
+- **Oscillatory to dominant** (`gansJeffreys_oscillatory`): the solution with
+  `v = |f|^{−1/4} sin(∫_x^{x₀} |f|^{1/2} − π/4) + o(|f|^{−1/4})` at the left end satisfies
+  `v = −(1 + η) f^{−1/4} exp(∫_{x₀}^x f^{1/2}) (1 + o(1))` at the right end with
+  `|η| ≤ 2^{1/2} σ(𝒱_{a,b}(H))` (Olver, Ch. 13, §7.3, (7.15)–(7.16), p. 493).
+
+*Proof route (6.1–6.2).* Apply 3.2 with `u = 1` and compare with the Liouville–Green forms at
+the ends (AsymptoticExpansions §§11.1–11.2) through the asymptotic forms of `Ai` and `Bi` at
+`±∞` (SpecialFunctionsAiry §§3.2–3.4) and the limits of `ζ`; the bounds on `α`, `δ`, `η` come
+from the bounds of 3.2 at the ends and 1.3 (Olver, Ch. 13, §§7.2–7.3, pp. 492–494). The direction
+matters: 6.1 says nothing about a solution specified at the left end (Olver, Ch. 13, §7.4,
+p. 494).
+
+### 6.3 The large-parameter form
+
+Target in prose: for `w″ = (u² f + g) w` with the same hypotheses, the recessive solution
+`f^{−1/4} exp(−u ∫_{x₀}^x f^{1/2})` connects to
+`2 (1 + α) |f|^{−1/4} sin(u ∫_x^{x₀} |f|^{1/2} + π/4 + δ)` with `α, δ = O(u⁻¹)`, and likewise for
+6.2 with `η = O(u⁻¹)` (compare Olver, Ch. 13, Exercise 7.2, p. 494). This is 6.1–6.2
+applied to `u² f` in place of `f`, whose error-control variation is `𝒱(H)/u`.
+
+*Needs (6.1–6.3):* 3.2; AsymptoticExpansions §§11.1–11.2; SpecialFunctionsAiry §§3.2–3.4.
+
+**Checks.**
+
+- For `f(x) = x`, `g = 0` on `ℝ`: `w = 2 π^{1/2} Ai(x)` is the recessive solution of 6.1, and
+  `Ai(−x) ∼ π^{−1/2} x^{−1/4} sin((2/3) x^{3/2} + π/4)` gives `α = δ = 0`.
+- For the same equation, `v = −π^{1/2} Bi(x)` is the solution of 6.2, since
+  `Bi(−x) ∼ π^{−1/2} x^{−1/4} cos((2/3) x^{3/2} + π/4)`, and
+  `Bi(x) ∼ π^{−1/2} x^{−1/4} e^{(2/3) x^{3/2}}` gives `η = 0`.
+- Negative control: the phase `−π/4` in place of `+π/4` in 6.1 contradicts the first check at
+  `α = δ = 0`.
+
+### Dependencies
+
+Layer 3; AsymptoticExpansions §§11.1–11.2; SpecialFunctionsAiry §§3.2–3.4.
+
+## Layer 7: the Bohr–Sommerfeld rule
+
+Throughout, `V` is real and `C⁴`, `E₁ < E₂`, and for every `E ∈ [E₁, E₂]` there are `a < b`
+with `{V ≤ E} = [a, b]`, `{V < E} = (a, b)` and `V′(a) ≠ 0 ≠ V′(b)`; moreover
+`V ≥ E₂ + η` for `|x| ≥ R` with `η > 0`, and `|V″| (V − E₂)^{−3/2} + V′² (V − E₂)^{−5/2}` is
+integrable on `|x| ≥ R`. `semiclassicalAction V E` is `S(E) = ∫ (E − V)₊^{1/2}`. A bound state is
+a nonzero `C²` solution of `−ε² y″ + V y = E y` tending to `0` at `±∞`.
+
+### 7.1 Quantization
+
+- **Bound states obey the rule** (`bohrSommerfeld_of_boundState`): there are `C` and `ε₀ > 0`
+  such that for `0 < ε < ε₀`, every `E ∈ [E₁, E₂]` at which a bound state exists satisfies
+  `|S(E) − π ε (n + 1/2)| ≤ C ε²` for some integer `n ≥ 0` (Olver, Ch. 13, §8.2, pp. 495–496,
+  and §9.1, p. 497, with `u = 1/ε`).
+
+*Proof route.* Olver, Ch. 13, §8.2, pp. 495–496, made uniform in `E` as in §9.1, p. 497. With
+`u = 1/ε`, `f = V − E` and `g = 0`, conditions (i)–(iii) of Olver's §8.1 (p. 495) hold: `f`
+divided by `(x − a)(x − b)` is positive and `C²` because `V` is `C⁴` with simple turning points,
+`∫ |f|^{1/2}` diverges at `±∞` by the confinement, and the tail hypothesis makes the
+Liouville–Green error-control variation finite at `±∞`, the same for every `E ≤ E₂`. Fix an
+interior point `x₁` of `(a, b)` depending continuously on `E`. By 3.2 applied on `[x₁, ∞)` with
+the turning point `b`, and on `(−∞, x₁]` after `x ↦ −x` with the turning point `a`, the
+equation has solutions recessive at `+∞` and at `−∞` of the Airy form with error bounds; a
+bound state, decaying at both ends, is a multiple of each, since the dominant solutions of 3.2
+grow. At `x₁` the argument `u^{2/3} ζ` is large and negative, and the oscillatory forms of
+`Ai`, `Ai′` with error bounds (SpecialFunctionsAiry §§3.4–3.5) give the values and derivatives
+of both solutions up to `O(u⁻¹)` relative errors. The vanishing of their Wronskian
+(`TauCeti.wronskian_eq_of_hasDerivAt`) is the condition `sin(u S(E) − π/2) = O(u⁻¹)` displayed
+before Olver's (8.09) on p. 496, whence `u S(E) = (n + 1/2) π + O(u⁻¹)`. The `O`-constants
+depend on the quantities listed in Olver's §9.1, which are continuous in `E` on the compact
+window, so `C` is uniform; `n ≥ 0` because `S` is bounded below by a positive number on the
+window. The rule identifies the level, not the index: that `n` is the number of zeros of the
+bound state, and that every level in the window is attained, need oscillation theory and are
+in *Beyond this roadmap*. Hall proves a quasimode form of the rule, within `C ħ^{9/8}` of each
+level (Hall, Theorem 15.8, §15.6, pp. 320–321).
+
+*Needs:* 3.2; SpecialFunctionsAiry §§3.4–3.5; Tau Ceti `TauCeti.wronskian_eq_of_hasDerivAt`.
+
+**Checks.**
+
+- `semiclassicalAction_sq`: for `V(x) = x²`, `S(E) = π E/2` for `E ≥ 0`.
+- `semiclassicalAction`: for `V(x) = |x|`, `S(E) = (4/3) E^{3/2}`, for example `3.77124…` at
+  `E = 2`.
+- `semiclassicalAction`: `S(E) = 0` when `E ≤ inf V`, since `√` vanishes on negative arguments.
+- `semiclassicalAction` (negative control): the full-period action `∮ = 2 S` gives `π E` for
+  `V(x) = x²`, so with it the harmonic-oscillator levels below would satisfy
+  `∮ = 2 π ε (n + 1/2)`, not `π ε (n + 1/2)`.
+- For `V(x) = x²` the eigenvalues of `−ε² y″ + x² y = E y` are `E_n = ε (2n + 1)`, and
+  `S(E_n) = π ε (n + 1/2)` exactly.
+- For `V(x) = x⁴` and the window `[1, 2]`, finite-difference eigenvalues give
+  `max |S(E) − π ε (n + 1/2)|/ε²` between `0.12` and `0.15` for `ε = 0.1, 0.05, 0.025`.
+- Negative control: the rule without the `1/2`, `S(E) = π ε n`, has error about `1.57 ε` on the
+  same window, so the bound `C ε²` fails for it.
+
+### Dependencies
+
+Layer 3; SpecialFunctionsAiry §§3.4–3.5.
+
+## Layer 8: coalescing saddle points
+
+`airyRayIntegral x ζ φ` is `∫ exp(x (t³/3 − ζ t)) φ(t) dt` along the contour of `Ai` in
+SpecialFunctionsAiry §2.1, from `∞ e^{−πi/3}` through `0` to `∞ e^{πi/3}`, written as two rays.
+`airyValleyDomain R θ` is the disc `|t| < R` together with the open sectors of half-angle `θ`
+about the rays `arg t = ±π/3`. Wong's integrals carry the factor `exp(−x (u³/3 − ζ u))`; the
+convention here is that of SpecialFunctionsAiry §2.1, with `t = −u`, which changes the sign of
+the recursion below.
+
+### 8.1 Bleistein's division
+
+- **Division by `t² − ζ`** (`exists_unique_bleistein_division`): if `φ` is holomorphic on an
+  open set `U` containing both square roots of `ζ`, then `φ(t) = a + b t + (t² − ζ) ψ(t)` with
+  `ψ` holomorphic on `U`, and `a`, `b`, `ψ` are unique (Wong, Ch. VII, §4, (4.15) and
+  (4.19)–(4.20), pp. 368–369).
+
+*Proof route.* `a + b t` interpolates `φ` at `±√ζ` (Hermite interpolation `a = φ(0)`,
+`b = φ′(0)` when `ζ = 0`), and the quotient has removable singularities
+(`Complex.differentiableOn_update_limUnder_of_bddAbove`).
+
+*Needs:* Mathlib `Complex.differentiableOn_update_limUnder_of_bddAbove`.
+
+### 8.2 The exact identity
+
+- **Bleistein's identity** (`airyRayIntegral_eq_bleistein`): if `φ_m = a_m + b_m t + (t² − ζ) ψ_m`
+  and `φ_{m+1} = −ψ_m′` on an open set containing the two rays, with `φ_m` and `ψ_m` polynomially
+  bounded on the rays, then for `x > 0` and every `n`, with `J = airyRayIntegral x ζ` and the
+  Airy functions taken at `x^{2/3} ζ` (Wong, Ch. VII, (4.21)–(4.31), pp. 369–370),
+
+```text
+J(φ₀) = 2πi (x^{−1/3} Ai ∑_{m<n} a_m x^{−m} − x^{−2/3} Ai′ ∑_{m<n} b_m x^{−m}) + x^{−n} J(φ_n).
+```
+
+*Proof route.* `J(1) = 2πi x^{−1/3} Ai(x^{2/3} ζ)` by scaling `t = x^{−1/3} s` in
+SpecialFunctionsAiry §2.1, `J(t) = −2πi x^{−2/3} Ai′(x^{2/3} ζ)` by differentiating in `ζ`, and
+one integration by parts on each ray turns `J((t² − ζ) ψ)` into `−x⁻¹ J(ψ′)`, the boundary terms
+cancelling at `0` and vanishing at `∞`.
+
+*Needs:* 8.1; SpecialFunctionsAiry §2.1.
+
+### 8.3 The uniform expansion
+
+- **Compound uniform expansion** (`airyRayIntegral_uniform_expansion`): let the amplitudes
+  `φ₀(ζ, ·)` for real `ζ ∈ [−ζ₁, ζ₁]` be holomorphic on `airyValleyDomain R θ` and bounded there
+  by `C₀ (1 + |t|)^k` uniformly in `ζ`, with the divisions and recursion of 8.2 on that domain.
+  Then there is `ζ₀ > 0` such that for every `n` there is `C` for which
+  the following holds for all `x ≥ 1` and `ζ ∈ [−ζ₀, ζ₀]`, the Airy functions taken at
+  `x^{2/3} ζ` (Wong, Ch. VII, (4.31)–(4.34), pp. 370–372; the leading approximation is DLMF
+  §2.4(v), 2.4.17–2.4.21, p. 48):
+
+```text
+|J(φ₀) − 2πi (x^{−1/3} Ai ∑_{m<n} a_m x^{−m} − x^{−2/3} Ai′ ∑_{m<n} b_m x^{−m})|
+    ≤ C x^{−n} (x^{−1/3} |Ai| + x^{−2/3} |Ai′|).
+```
+
+*Proof route.* Wong, Ch. VII, pp. 371–372: by 8.2 with `n + 1` terms it suffices to bound
+`|J(φ_{n+1})|` by `C x (x^{−1/3} |Ai| + x^{−2/3} |Ai′|)`, Wong's (4.34). For
+`|x^{2/3} ζ|` bounded, scale `t = x^{−1/3} s` and use that `Ai` and `Ai′` have no common zero;
+otherwise use the saddle-point bound at `±√ζ` (`ζ > 0`) or `±i√|ζ|` (`ζ < 0`) together with the
+asymptotic forms of SpecialFunctionsAiry §§3.2–3.4. Cauchy estimates
+(`Complex.norm_deriv_le_of_forall_mem_sphere_norm_le`) bound the `φ_m`, `a_m`, `b_m` uniformly
+in `ζ` from the bound on `φ₀`.
+
+*Needs:* 8.1–8.2; SpecialFunctionsAiry §§2.1, 3.2–3.4; Mathlib
+`Complex.norm_deriv_le_of_forall_mem_sphere_norm_le`.
+
+### 8.4 Integrals with two coalescing saddles
+
+Target in prose: for `I(α, x) = ∫ e^{−x p(α, t)} q(α, t) dt` over a contour joining two valleys,
+with `p` having two saddles that coalesce at `α = α̂` as in AsymptoticExpansions §7.3, the cubic
+normal form `p = w³/3 − ζ(α) w + η(α)` of AsymptoticExpansions §7.3, with `t ↦ −w`, turns `I`
+into `e^{−x η} J(φ₀)` with `φ₀ = q dt/dw`, and 8.3 gives a compound expansion in `Ai` and `Ai′`
+uniformly for `α` near `α̂`, whose leading term is the approximation of DLMF §2.4(v),
+2.4.17–2.4.21, p. 48; the two saddles are `±√ζ(α)` and the transition region is
+`ζ = O(x^{−2/3})` (Wong, Ch. VII, §4, pp. 366–372; Olver, Ch. 9, §11, pp. 351–352).
+
+*Needs:* 8.3; AsymptoticExpansions §7.3.
+
+**Checks.**
+
+- `airyRayIntegral_one`: `J(1) = 2πi x^{−1/3} Ai(x^{2/3} ζ)`.
+- `airyRayIntegral`: `J(t) = −2πi x^{−2/3} Ai′(x^{2/3} ζ)`.
+- `airyRayIntegral`: `J(t²) = ζ J(1)`, since `t² − ζ` is the derivative of the phase divided by
+  `x`.
+- `airyRayIntegral` (negative control): with `exp(−x (t³/3 − ζ t))` the integrand grows like
+  `e^{x r³/3}` on both rays and the Bochner integral is the junk value `0`.
+- `airyRayIntegral`: for `φ(t) = 1/(t + 3)`, numerically, the remainder after `n = 1, 2, 3`
+  terms divided by `x^{−n} (x^{−1/3} |Ai| + x^{−2/3} |Ai′|)` stays between `0.001` and `0.06` for
+  `ζ ∈ {−1, 0, 1/2}` and `x` up to `40`.
+- `airyValleyDomain`: it contains `0` and every point `r e^{±πi/3}`, `r ≥ 0`, for all `R, θ > 0`.
+- `airyValleyDomain` (negative control): for `θ ≤ π/3` it contains no real `t ≥ R`, where
+  `exp(x t³/3)` grows; a bound on `φ₀` there is neither needed nor assumed.
+- `exists_unique_bleistein_division`: for `φ = 1` the division is `a = 1`, `b = 0`, `ψ = 0`.
+- `exists_unique_bleistein_division`: for `φ = t²` the division is `a = ζ`, `b = 0`, `ψ = 1`.
+
+### Dependencies
+
+SpecialFunctionsAiry §§2.1, 3.2–3.4; AsymptoticExpansions §7.3 (8.4 only). No other layer.
+
+## Downstream consumers
+
+- The large-order uniform expansions of Bessel functions (DLMF §10.20) and of parabolic cylinder
+  functions (DLMF §12.10), which SpecialFunctionsBessel and SpecialFunctionsParabolicCylinder leave
+  out of scope, use Layers 2–3 and 5.
+- Semiclassical spectral asymptotics for one-dimensional Schrödinger operators use Layer 7.
+- Other Liouville–Green-type error analyses with weighted kernels can use the Volterra bounds of
+  §3.1.
+- Uniform asymptotics of integrals with coalescing saddles, such as the Laguerre polynomials in
+  the transition region (Wong, Ch. VII, §5), use Layer 8.
+
+## Scope and ownership
+
+The roadmap is complete when every target below is a theorem of the TauCeti namespace with the
+hypotheses stated here, every owned definition has the API its Checks name, and every statement
+in `Suggested.lean` is proved.
+
+Owned here:
+
+- the auxiliary functions `airyCrossing`, `airyWeight`, `airyEnvModulus`, `airyEnvDerivModulus`,
+  `envAi`, `envBi` and the constant `airyEnvConstant`, with the theorems of Layer 1;
+- the Langer variable `langerZeta`, the coefficient `langerPsi`, the density
+  `langerErrorDensity` and the transformed equation (Layer 2);
+- Olver's weighted Volterra bounds, his first approximation with error bounds and its uniform
+  form (Layer 3), the zeros of the
+  approximations (Layer 4), and the higher approximations with `turningPointAverage` (Layer 5);
+- the Gans–Jeffreys connection formulas (Layer 6) and the Bohr–Sommerfeld rule for the energies
+  of bound states with `semiclassicalAction` (Layer 7);
+- `airyRayIntegral`, `airyValleyDomain`, Bleistein's division and identity and the uniform Airy
+  expansion of integrals with two coalescing saddles (Layer 8).
+
+**Not owned here.**
+
+- [AsymptoticExpansions](../AsymptoticExpansions/README.md) owns the Liouville–Green theorem and
+  the Liouville transformation (§§11.1–11.4), Volterra integral equations (§10.1) and the cubic
+  normal form (§7.3); they are consumed, not restated. The weighted bounds of §3.1 here extend
+  §10.1 and do not restate it. Its Bleistein method for real integrals
+  with a coalescing endpoint (§§7.1–7.2) is a different problem from the two saddles of Layer 8.
+- [SpecialFunctionsAiry](../SpecialFunctionsAiry/README.md) owns `Ai`, `Bi`, their real zeros,
+  their contour integrals, their asymptotic expansions and their (unweighted) modulus and phase;
+  `Suggested.lean` uses verbatim local copies of its definitions.
+- Formalized in Tau Ceti and not restated: the Airy functions with their equation and real
+  asymptotics (`TauCeti/Analysis/SpecialFunctions/Airy/`), a Liouville–Green theorem
+  (`TauCeti/Analysis/ODE/Liouville/`), the cubic normal form
+  (`TauCeti/Analysis/Complex/CubicNormalForm.lean`) and Bleistein's method for real integrals
+  (`TauCeti/Analysis/Asymptotics/Bleistein/`). These postdate the pin, so the routes cite the
+  roadmap suppliers instead.
+- [SchrodingerOperatorsAndSpectralTypes](../SchrodingerOperatorsAndSpectralTypes/README.md) owns
+  spectral theory of Schrödinger operators; Layer 7 is a statement about ordinary differential
+  equations and does not restate any of it.
+  [GeometricQuantization](../GeometricQuantization/README.md) uses Bohr–Sommerfeld for Lagrangian
+  fibres of a prequantum line bundle, a different notion.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- `Complex.regularizedHGFun` (`Mathlib/Analysis/SpecialFunctions/RegularizedHypergeometric.lean`):
+  the regularized `₀F₁` through which the local copies of `Ai`, `Bi` are written.
+- `HasStrictDerivAt.to_localInverse`
+  (`Mathlib/Analysis/Calculus/InverseFunctionTheorem/Deriv.lean`): the inverse of the Langer
+  variable. Used in §2.4.
+- `Complex.differentiableOn_update_limUnder_of_bddAbove`
+  (`Mathlib/Analysis/Complex/RemovableSingularity.lean`): removable singularities. Used in §8.1.
+- `Complex.norm_deriv_le_of_forall_mem_sphere_norm_le`
+  (`Mathlib/Analysis/Complex/Liouville.lean`): Cauchy's estimate. Used in §8.3.
+
+### From Tau Ceti
+
+- `TauCeti.wronskian_eq_of_hasDerivAt` (`TauCeti/Analysis/ODE/Wronskian.lean`, imported by
+  `Suggested.lean`): for real `φ`, `ψ` with `φ″ = q φ` and `ψ″ = q ψ` on `ℝ`, the Wronskian
+  `ψ φ′ − φ ψ′` is constant. Used in §7.1.
+
+### From other roadmaps
+
+- [AsymptoticExpansions](../AsymptoticExpansions/README.md): §7.3 (cubic normal form,
+  `p = w³/3 − ζ(α) w + η(α)`), consumed in §8.4; §10.1 (Volterra integral equations by
+  successive approximation), consumed in §3.1; §§11.1–11.2 (Liouville–Green theorem with the
+  bound `|ε_j| ≤ exp(½ V_j) − 1`, recessive and dominant solutions), consumed in Layer 6; §11.3
+  (Liouville transformation for a `C³` change of variable with positive derivative), consumed in
+  §2.4. Its hypotheses are carried: `f` positive and `C²` and `g` continuous on the
+  Liouville–Green intervals, which in Layer 6 are the intervals on either side of the turning
+  point.
+- [SpecialFunctionsAiry](../SpecialFunctionsAiry/README.md): Conventions and §1.1 (definitions,
+  local copies), §1.2 (Airy's equation), §1.3 (Wronskian `1/π`), §2.1 (ray integral of `Ai`),
+  §§3.2–3.5 (asymptotic expansions and error bounds on the real line, consumed in Layers 1, 6, 7
+  and 8), §§4.1–4.4 (modulus and
+  phase on `x ≤ c`), §5.2 (real zeros, their phases and interlacing).
+
+## Prior formalization
+
+- **[lean-CKMA](https://github.com/bjbraams/lean-CKMA)** (the author's project, Apache 2.0,
+  commit f2c08ab; design ideas and provenance): its synopsis file SYNOPSIS50.md lists the
+  turning-point material as entries 50.37 (simple turning points), 50.38 (turning-point
+  connection) and 50.39 (Bohr–Sommerfeld rule), and the Airy expansion of entry 50.18 (coalescing
+  saddles); none of them is formalized there. Coverage here: 50.37 (Layers 2–3, 5), 50.38
+  (Layer 6), 50.39 (Layer 7, the energy form; the index form is in *Beyond this roadmap*), the
+  Airy expansion of 50.18 (Layer 8).
+
+## Beyond this roadmap (a roadmap for a roadmap; do not implement)
+
+- **Complex turning points**: Olver's theory in complex domains with progressive paths and the
+  auxiliary functions of complex argument (Olver, Ch. 11, §§8–9), with the Bessel functions of
+  large order as the main application (Ch. 11, §10; DLMF §10.20).
+- **Other transition points**: a simple pole (Bessel-type approximations), two coalescing
+  turning points (parabolic cylinder approximations) and a turning point coalescing with a pole
+  (DLMF §2.8(iv)–(vi)); inhomogeneous equations (Olver, Ch. 11, §12).
+- **Index and existence in the Bohr–Sommerfeld rule**: that the bound state at a level with
+  `S(E) ≈ π ε (n + 1/2)` has exactly `n` zeros, and that every such level in the window carries a
+  bound state, so that the `n`th eigenvalue satisfies the rule. This needs the oscillation
+  theorem for `−ε² y″ + V y = E y` on the line and the continuity in `E` of the solutions
+  recessive at `±∞`; Mathlib and Tau Ceti have neither, and SpecialFunctionsMathieu §3.1 and
+  SpecialFunctionsLegendre §6.1 treat compact intervals only.
+- **Barrier penetration and multiple wells**: transmission coefficients through a barrier,
+  tunnelling splittings, and the Bohr–Sommerfeld rule with complex turning points.
+- **More saddles and endpoints**: three coalescing saddles (Pearcey integrals), a saddle
+  coalescing with an endpoint (Scorer- and Fresnel-type uniform expansions).
+
+## References
+
+- N. Bleistein, Uniform asymptotic expansions of integrals with many nearby stationary points and
+  algebraic singularities, *J. Math. Mech.* 17 (1967), 533–559. Cited through Wong, Ch. VII, §4,
+  p. 368.
+- C. Chester, B. Friedman and F. Ursell, An extension of the method of steepest descents, *Proc.
+  Cambridge Philos. Soc.* 53 (1957), 599–611. Cited through Wong, Ch. VII, §4, p. 367.
+- B. C. Hall, *Quantum Theory for Mathematicians*, Graduate Texts in Mathematics 267, Springer,
+  New York, 2013. Used: Theorem 15.8, §15.6, pp. 320–321.
+- NIST *Digital Library of Mathematical Functions*, Chapter 2 (F. W. J. Olver and R. Wong),
+  <https://dlmf.nist.gov/2>; printed in *NIST Handbook of Mathematical Functions*, Cambridge
+  University Press, 2010. Used: 2.4.17–2.4.21, §2.4(v), p. 48; 2.8.14–2.8.23, §2.8(iii),
+  pp. 59–60.
+- F. W. J. Olver, *Asymptotics and Special Functions*, A K Peters, Wellesley, 1997 (reprint of
+  the 1974 edition). Used: Chapter 6, §10, pp. 217–220 (Theorems 10.1 and 10.2); Chapter 9, §11,
+  pp. 351–352; Chapter 11, §2, pp. 394–397 (with
+  Table 2.1, pp. 396–397), §3, pp. 397–400 (Lemma 3.1, p. 399; Theorem 3.1, pp. 399–400), §4.2,
+  p. 401, Lemma 5.1, p. 404, §6, pp. 405–407, §7, pp. 408–411 (Lemma 7.1 and Theorem 7.1,
+  p. 410); Chapter 13, §7, pp. 491–494 (Exercise 7.2, p. 494), §8, pp. 494–496, §9.1, p. 497.
+- R. Wong, *Asymptotic Approximations of Integrals*, Academic Press, Boston, 1989 (SIAM Classics
+  reprint 2001). Used: Chapter VII, §4, pp. 366–372, (4.13)–(4.34).
