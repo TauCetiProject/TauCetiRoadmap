@@ -1,16 +1,7 @@
 module
 
-public import Mathlib.Algebra.RingQuot
-public import Mathlib.RingTheory.FreeRing
-public import Mathlib.Analysis.Quaternion
-public import Mathlib.LinearAlgebra.Matrix.ToLin
-public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import Mathlib.Algebra.Module.Projective
-public import Mathlib.Algebra.Category.ModuleCat.Simple
-public import Mathlib.RingTheory.Artinian.Defs
+public import Mathlib
 public import TauCeti.Algebra.Category.ModuleCat.RepresentationFinite
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
 
 /-!
 # Species and hereditary artinian rings: interface prototypes
@@ -27,8 +18,9 @@ choice-independent basic-ring species, iterated semilinear dual certificates and
 branch-system construction of Layers 5–6. In particular a pair of initial dimensions
 is not a substitute for these missing carriers. The uniform dihedral existence
 theorem is stated using two simple classes and `m` indecomposable classes.
-The proved recurrence check does not discharge that admitted existence theorem
-or the division-ring construction required in README Layer 7.3.
+The elementary quadratic-form and recurrence computations check the vertex weights,
+the endpoint convention and the side of the iterated dual in Layers 5 and 7.
+The division-ring construction itself is a target of Layer 7.3.
 -/
 
 @[expose] public noncomputable section
@@ -162,12 +154,14 @@ abbrev IndecomposableClasses (A : Type u) [Ring A] :=
   Skeleton (ObjectProperty.FullSubcategory
     fun M : ModuleCat.{u} A ↦ Module.Finite A M ∧ Indecomposable M)
 
-/-- The real–complex ring is representation-finite. -/
-theorem realComplex_finiteType :
-    TauCeti.IsRepresentationFinite.{0} RealComplexRing := sorry
-
 /-- The full module problem has four classes; the subspace problem has three. -/
 theorem realComplex_count : Nat.card (IndecomposableClasses RealComplexRing) = 4 := sorry
+
+/-- Finite type is a corollary of the four-class count in Layer 7.1. -/
+theorem realComplex_finiteType :
+    TauCeti.IsRepresentationFinite.{0} RealComplexRing :=
+  (TauCeti.isRepresentationFinite_iff _).2
+    (Nat.finite_of_card_ne_zero (by rw [realComplex_count]; decide))
 
 /-- The explicit family in README Layer 7.2 witnesses infinite representation type. -/
 theorem realQuaternion_infiniteType :
@@ -180,25 +174,24 @@ abbrev SimpleClasses (A : Type u) [Ring A] :=
 /-- The finite-order quantum-chain realization: a two-sided hereditary artinian ring
 with two simple classes and `m` indecomposable classes. Heredity is stated intrinsically
 as projectivity of left ideals of the ring and of its opposite. Layer 7.3 requires
-the division-ring construction and identifies its DRS diagram with I₂(m). -/
+the division-ring construction and identifies its DRS diagram with I₂(m).
+The bound reflects the parameter order `m - 2 ≥ 2` in this construction.
+The positive indecomposable count implies finite representation type. -/
 theorem dihedral_exists (m : ℕ) (hm : 4 ≤ m) :
-    ∃ (A : Type) (ringA : Ring A),
-      letI : Ring A := ringA
+    ∃ (A : Type) (_ : Ring A),
       IsArtinianRing A ∧ IsArtinianRing Aᵐᵒᵖ ∧
         (∀ I : Ideal A, Module.Projective A I) ∧
         (∀ I : Ideal Aᵐᵒᵖ, Module.Projective Aᵐᵒᵖ I) ∧
-        TauCeti.IsRepresentationFinite.{0} A ∧
         Nat.card (SimpleClasses A) = 2 ∧
         Nat.card (IndecomposableClasses A) = m := sorry
 
-/-- The five-class existence statement historically established by Schofield. -/
+/-- The five-class corollary of the uniform construction (Layer 7.3).
+Schofield first proved existence for this type. -/
 theorem schofield_exists :
-    ∃ (A : Type) (ringA : Ring A),
-      letI : Ring A := ringA
+    ∃ (A : Type) (_ : Ring A),
       IsArtinianRing A ∧ IsArtinianRing Aᵐᵒᵖ ∧
         (∀ I : Ideal A, Module.Projective A I) ∧
         (∀ I : Ideal Aᵐᵒᵖ, Module.Projective Aᵐᵒᵖ I) ∧
-        TauCeti.IsRepresentationFinite.{0} A ∧
         Nat.card (SimpleClasses A) = 2 ∧
         Nat.card (IndecomposableClasses A) = 5 :=
   dihedral_exists 5 (by decide)

@@ -41,7 +41,8 @@ distinguishes changing duals from a fixed Cartan matrix.
   Mⱼᵢ with left Dⱼ-action and right Dᵢ-action for arrows i → j. Parallel arrows
   are combined by direct sum. All nonzero arrow bimodules are finite dimensional
   on both sides. Basic definitions allow cycles; the tensor-ring/artinian bridge
-  and the ordered Lean prototype use acyclic species.
+  uses acyclic species. A topological ordering gives the condition
+  `Species.IsOrdered`.
 - A representation has finite-dimensional left Dᵢ-spaces Vᵢ and maps
   Mⱼᵢ ⊗[Dᵢ] Vᵢ → Vⱼ, linear over Dⱼ. Its dimension vector is
   (dim[Dᵢ] Vᵢ)ᵢ. Tensor products over division rings are balanced tensor products,
@@ -80,202 +81,292 @@ distinguishes changing duals from a fixed Cartan matrix.
 **Needs:** native modules over opposite rings, linear maps, finite-dimensional
 division-ring linear algebra, and the balanced tensor supplier below.
 
-1. Construct bimodule maps, equivalences, semilinear transport along division-ring
-   isomorphisms, direct sums, left/right duals, and tensor–Hom adjunctions. Prove
-   Mᴸᴿ ≅ M and Mᴿᴸ ≅ M under the respective finite-dimensional hypotheses.
-   Do not replace these by Mᴸᴸ ≅ M or Mᴿᴿ ≅ M for arbitrary bimodules.
-2. Bundle finite species and their representations. Construct relabellings,
-   opposites, restrictions to vertex subsets, disconnected components, and
-   crushing of parallel arrows. Record induced equivalences of representation
-   categories and invariance of dimension vectors under relabelling.
-3. Define relative valuations and their symmetrizers, Cartan matrices and
-   simple reflections. Construct modulation duality data and the forgetful
-   passage from 𝕜-species. For this passage prove finite-dimensional division
-   𝕜-algebras admit a nondegenerate symmetric 𝕜-linear pairing, hence the two
-   bimodule duals identify with the 𝕜-dual. This does not require 𝕜 to be perfect.
-4. Prove the symmetrizer identity dᵢCᵢⱼ = dⱼCⱼᵢ. For 𝕜-species construct
-   q(x) = ∑ᵢ dim[𝕜] (Dᵢ)xᵢ² − ∑ᵢ→ⱼ dim[𝕜] (Mⱼᵢ)xᵢxⱼ,
-   and, for loopless species, prove that its polar form
-   q(x+y) − q(x) − q(y) has matrix diag(dᵢ)C. Thus
-   q(x) = ½ xᵗ diag(dᵢ)Cx, fixing the factor of two.
+### 1.1 Bimodule duality
+
+Construct bimodule maps, equivalences, semilinear transport along division-ring
+isomorphisms, direct sums, left/right duals, and tensor–Hom adjunctions. Prove
+Mᴸᴿ ≅ M and Mᴿᴸ ≅ M under the respective finite-dimensional hypotheses.
+Do not replace these by Mᴸᴸ ≅ M or Mᴿᴿ ≅ M for arbitrary bimodules.
+[DRS, §1, pp. 232–233] gives the mixed bidual identifications.
+
+### 1.2 Species and relabelling
+
+Bundle finite species and their representations. Construct relabellings,
+opposites, restrictions to vertex subsets, disconnected components, and
+crushing of parallel arrows. Record induced equivalences of representation
+categories and invariance of dimension vectors under relabelling.
+For species, representations and crushing see [Lemay, Definitions 3.1, 7.2 and 6.3].
+
+### 1.3 Valuations and modulation duality
+
+Define relative valuations and their symmetrizers, Cartan matrices and
+simple reflections. Construct modulation duality data and the forgetful
+passage from 𝕜-species. For this passage prove finite-dimensional division
+𝕜-algebras admit a nondegenerate symmetric 𝕜-linear pairing, hence the two
+bimodule duals identify with the 𝕜-dual. This does not require 𝕜 to be perfect.
+The comparison of duals is [Lemay, Lemma 3.5 and Proposition 3.6], with
+species and 𝕜-species as in Definitions 3.1 and 3.3.
+
+### 1.4 The symmetrized form
+
+Prove the symmetrizer identity dᵢCᵢⱼ = dⱼCⱼᵢ. For 𝕜-species construct
+q(x) = ∑ᵢ dim[𝕜] (Dᵢ)xᵢ² − ∑ᵢ→ⱼ dim[𝕜] (Mⱼᵢ)xᵢxⱼ,
+and, for loopless species, prove that its polar form
+q(x+y) − q(x) − q(y) has matrix diag(dᵢ)C. Thus
+q(x) = ½ xᵗ diag(dᵢ)Cx, fixing the factor of two.
+Compare [Lemay, Definition 7.7]. The polar identity follows by expanding q
+and using both expressions for the ground-field dimension of each arrow.
 
 **Checks:** one vertex gives vector spaces over its division ring; all Dᵢ = 𝕜
 and one copy of 𝕜 per arrow recovers ordinary quiver representations. Crushing
 two parallel one-dimensional arrows produces the Kronecker bimodule, not an A₂
 edge. Duality compatibility is additional structure in the general theory.
 
-Sources: [Lemay, §§2–3, especially Definition 3.1, Lemma 3.5 and Proposition 3.6];
-[DRS, §1]; [Oppermann, §5].
-
 ## Layer 2: representation categories and tensor rings
 
 **Needs:** Layer 1, additive/abelian module categories and finite direct sums.
 
-1. Construct the category of representations with commuting vertex maps;
-   kernels and cokernels are computed vertexwise. Prove the finite-length and
-   Krull–Schmidt properties. Define simples at vertices, indecomposables,
-   isomorphism classes, and dimension-vector additivity on short exact sequences.
-2. Set S = ∏ᵢ Dᵢ and M = ⊕ᵢ,ⱼ Mⱼᵢ. Construct the noncommutative tensor ring
-   Tₛ(M) = S ⊕ M ⊕ (M ⊗[S] M) ⊕ ⋯, its grading, multiplication and universal
-   property. A quotient of a free ring by the additive, scalar-action and
-   vertex-idempotent relations is an equivalent construction; identify it with
-   the pathwise tensor description. The prototype uses this presentation so its
-   ring carrier does not presuppose the missing tensor-ring API.
-3. Prove the equivalence between representations and Tₛ(M)-modules with
-   finite-dimensional vertex spaces. For acyclic finite species prove that
-   Tₛ(M) is hereditary and artinian on both sides, and that these are exactly
-   its finitely generated modules. Construct projectives from paths starting
-   at a vertex and the length-one projective resolution of a representation.
-4. For 𝕜-species deduce the Euler identity
-   dim[𝕜] Hom(V,W) − dim[𝕜] Ext¹(V,W)
-   = ∑ᵢ dᵢ dim(V)ᵢ dim(W)ᵢ − ∑ᵢ→ⱼ dim[𝕜] (Mⱼᵢ) dim(V)ᵢ dim(W)ⱼ.
-   Keep this numerical identity separate from the construction over arbitrary
-   division rings, where no common scalar dimension is available.
-5. Define the lower triangular ring T(D,E;M) with entries (d,0;m,e) and product
-   (d,0;m,e)(d′,0;m′,e′) = (dd′,0;md′+em′,ee′).
-   Identify its left modules with triples (X,Y,M ⊗[D] X → Y) and identify it
-   with the tensor ring of the one-arrow species.
+### 2.1 The representation category
+
+Construct the category of representations with commuting vertex maps;
+kernels and cokernels are computed vertexwise. Prove the finite-length and
+Krull–Schmidt properties. Define simples at vertices, indecomposables,
+isomorphism classes, and dimension-vector additivity on short exact sequences.
+For representations and indecomposables see [Lemay, Definitions 7.2 and 7.6].
+
+### 2.2 The tensor ring
+
+Set S = ∏ᵢ Dᵢ and M = ⊕ᵢ,ⱼ Mⱼᵢ. Construct the noncommutative tensor ring
+Tₛ(M) = S ⊕ M ⊕ (M ⊗[S] M) ⊕ ⋯, its grading, multiplication and universal
+property. A quotient of a free ring by the additive, scalar-action and
+vertex-idempotent relations is an equivalent construction; identify it with
+the pathwise tensor description. This quotient is `Species.TensorRing`.
+[Lemay, Definition 4.5] gives the graded tensor construction.
+
+### 2.3 The module equivalence
+
+Prove the equivalence between representations and Tₛ(M)-modules with
+finite-dimensional vertex spaces. For acyclic finite species prove that
+Tₛ(M) is hereditary and artinian on both sides, and that these are exactly
+its finitely generated modules. Construct projectives from paths starting
+at a vertex and the length-one projective resolution of a representation.
+Use the functors of [Lemay, Proposition 7.3] on modules with finite-dimensional
+vertex spaces. For an ordered species compare [Oppermann, Lemma 5.3].
+
+### 2.4 The Euler identity
+
+For 𝕜-species deduce the Euler identity
+dim[𝕜] Hom(V,W) − dim[𝕜] Ext¹(V,W)
+= ∑ᵢ dᵢ dim(V)ᵢ dim(W)ᵢ − ∑ᵢ→ⱼ dim[𝕜] (Mⱼᵢ) dim(V)ᵢ dim(W)ⱼ.
+Keep this numerical identity separate from the construction over arbitrary
+division rings, where no common scalar dimension is available.
+Apply Hom(−,W) to the length-one resolution in §2.3 and take the
+alternating sum of dimensions. The resulting Euler form is [Lemay, Definition 7.7].
+
+### 2.5 The one-arrow triangular ring
+
+Define the lower triangular ring T(D,E;M) with entries (d,0;m,e) and product
+(d,0;m,e)(d′,0;m′,e′) = (dd′,0;md′+em′,ee′).
+Identify its left modules with triples (X,Y,M ⊗[D] X → Y) and identify it
+with the tensor ring of the one-arrow species.
+Specialize §2.2 to one arrow. All tensor powers of degree at least two vanish.
 
 **Checks:** a zero bimodule gives D × E and two simple indecomposables; the
 three indecomposables of T(𝕜,𝕜;𝕜) recover A₂. The equivalence must send the
 source projective to (D,M,id), fixing the left-module orientation.
 
-Sources: [Lemay, §§4 and 7, Proposition 7.3]; [Oppermann, Lemma 5.3].
-
 ## Layer 3: reflection functors
 
 **Needs:** Layers 1–2 and kernels, cokernels and tensor–Hom adjunctions.
 
-1. At a sink replace the vertex space by the kernel of the incoming-arrow
-   map; at a source use the dual cokernel construction. Reverse incident
-   arrows and use the appropriate dual bimodules. Construct these operations
-   on morphisms and prove that they are inverse equivalences on the full
-   subcategories without the relevant vertex-simple direct summand.
-2. Prove preservation of indecomposability away from the killed simple and
-   compute the dimension-vector transformation. For modulations identify it
-   with the simple reflection in C. For general species retain the changed
-   bimodules and the changed coefficients at every step.
-3. Construct admissible reflection sequences and Coxeter functors; prove
-   termination, reconstruction and uniqueness lemmas used in finite type.
-   Over finite-type species every indecomposable is obtained from a vertex
-   simple by inverse admissible reflections. Establish this conclusion rather
-   than assuming that all indecomposables are preprojective.
+### 3.1 Reflection at a sink or source
+
+At a sink replace the vertex space by the kernel of the incoming-arrow
+map; at a source use the dual cokernel construction. Reverse incident
+arrows and use the appropriate dual bimodules. Construct these operations
+on morphisms and prove that they are inverse equivalences on the full
+subcategories without the relevant vertex-simple direct summand.
+See [Oppermann, Construction 5.6] for the kernel and its inverse and
+[DRS, §1, pp. 233–234] for the rank-two duals.
+
+### 3.2 Dimension vectors under reflection
+
+Prove preservation of indecomposability away from the killed simple and
+compute the dimension-vector transformation. For modulations identify it
+with the simple reflection in C. For general species retain the changed
+bimodules and the changed coefficients at every step.
+Use the kernel or cokernel dimension formula at the reflected vertex.
+Compare [DRS, §1, p. 234] for the changing rank-two coefficient.
+
+### 3.3 Admissible sequences and Coxeter functors
+
+Construct admissible reflection sequences and Coxeter functors; prove
+termination, reconstruction and uniqueness lemmas used in finite type.
+Over finite-type species every indecomposable is obtained from a vertex
+simple by inverse admissible reflections. Establish this conclusion rather
+than assuming that all indecomposables are preprojective.
+See [Oppermann, Theorems 5.8 and 5.11 and Corollary 5.13] for the
+Coxeter functors, their dimension action and the simply connected finite-type case.
 
 **Checks:** reflection of a vertex simple is zero; source and sink operations
 are inverse only after excluding that simple. Repeating reflections in the DRS
 setting need not return the original species after two steps.
 
-Sources: [DR76]; [DRS, §1]; [Oppermann, Construction 5.6 and §§5–6].
-
 ## Layer 4: Gabriel–Dlab–Ringel for modulated quivers
 
 **Needs:** Layers 1–3 and the crystallographic root-system supplier.
 
-1. For a finite modulation prove finite representation type if and only if
-   every connected component of its valued graph has type Aₙ, Bₙ, Cₙ, Dₙ,
-   E₆, E₇, E₈, F₄ or G₂. Include disconnected and empty species. In the
-   necessity direction rule out oriented cycles and the non-finite valued
-   graphs; the theorem is not conditional on an a priori finite-type graph.
-2. In finite type prove that the dimension-vector map is a bijection from
-   indecomposable isomorphism classes to positive roots of C. Construct the
-   inverse by reflections and prove uniqueness and independence of choices.
-   Derive the number of indecomposables componentwise.
-3. For an acyclic 𝕜-species prove the equivalent criterion that the real
-   extension of q is positive definite. Relate the Cartan/reflection data to
-   the existing root-pairing interfaces. Recover the ordinary Gabriel theorem
-   when all vertex division rings and arrow coefficients are 𝕜.
+### 4.1 The finite-type criterion
+
+For a finite modulation prove finite representation type if and only if
+every connected component of its valued graph has type Aₙ, Bₙ, Cₙ, Dₙ,
+E₆, E₇, E₈, F₄ or G₂. Include disconnected and empty species. In the
+necessity direction rule out oriented cycles and the non-finite valued
+graphs; the theorem is not conditional on an a priori finite-type graph.
+The connected criterion is [DR76, Main Theorem], restated in
+[Lemay, Theorem 7.17(a)]. Decompose a representation across the components
+to obtain the disconnected case.
+
+### 4.2 Indecomposables and positive roots
+
+In finite type prove that the dimension-vector map is a bijection from
+indecomposable isomorphism classes to positive roots of C. Construct the
+inverse by reflections and prove uniqueness and independence of choices.
+Derive the number of indecomposables componentwise.
+The connected bijection is the second assertion of [Lemay, Theorem 7.17(a)].
+
+### 4.3 Positive definiteness for field species
+
+For an acyclic 𝕜-species prove the equivalent criterion that the real
+extension of q is positive definite. Relate the Cartan/reflection data to
+the existing root-pairing interfaces. Recover the ordinary Gabriel theorem
+when all vertex division rings and arrow coefficients are 𝕜.
+Apply §4.1 and the finite-type criterion for the symmetrized Cartan form
+using the polar identity in §1.4. For a topological ordering the statement is
+`FieldSpecies.finiteType_iff_positiveDefinite`.
 
 **Checks:** B₂/C₂ has four positive roots of two root lengths. A proposed
 criterion using only q(x) = 1 must fail the real–complex check in Layer 7.
-
-Sources: [DR76, Main Theorem]; [Lemay, Theorem 7.17(a)].
 
 ## Layer 5: dimension sequences and branch systems
 
 **Needs:** Layers 1–3, integer recurrences and the finite Coxeter supplier.
 
-1. Define dimension sequences by starting with (0,0) and replacing adjacent
-   entries (a,b) by (a+1,1,b+1). Prove closure under cyclic rotation and
-   reversal. Prove the equivalent recurrence characterization: start with
-   v₀ = (−1,0), v₁ = (0,1), and put vᵢ₊₁ = aᵢvᵢ − vᵢ₋₁. For a sequence
-   of length m, the intervening v₁,…,vₘ are nonnegative nonzero vectors,
-   vₘ = (1,0), and vₘ₊₁ = (0,−1). Construct the rank-two branch system
-   from these m vectors and prove distinctness and the adjacent-determinant
-   identities. The recurrence characterization includes both terminal conditions.
-2. Translate the DRS right-module convention explicitly: for our (E,D)-bimodule
-   M, use the (Dᵒᵖ,Eᵒᵖ)-bimodule N with reversed actions. Its dimension list is
-   aᵣ = dim[right] (Nᴸ⁽ʳ⁻¹⁾). Prove that the rank-two problem is finite if and
-   only if it has finite dualization, a dimension sequence of length m, and
-   a semilinear bimodule isomorphism Nᴸᵐ ≅ N. This is the complete dualization
-   certificate, not a condition on only the first two dimensions. Prove that m
-   is the number of indecomposables. When m is odd the isomorphism includes
-   isomorphisms between the exchanged division rings.
-3. Attach such sequences to the edges of a finite oriented graph. Reflect at
-   sinks, rotating the affected sequences as in [DRS, §3]. Define the branch
-   system as the nonnegative vectors that admissible reflections take to a
-   simple coordinate vector. Specify the intermediate species/sequence data
-   as part of admissibility, so this is not an orbit under one fixed matrix.
-4. Prove that this branch system is finite exactly when the underlying
-   Coxeter diagram is a disjoint union of finite Coxeter diagrams. For a
-   connected diagram of rank n and Coxeter number h its cardinality is nh/2.
-   Use the root-system supplier for the list, but own the connection between
-   that list and the changing integer reflection data here.
+### 5.1 Dimension sequences and the branch recurrence
+
+Define dimension sequences by starting with (0,0) and replacing adjacent
+entries (a,b) by (a+1,1,b+1). Prove closure under cyclic rotation and
+reversal. Prove the equivalent recurrence characterization: start with
+v₀ = (−1,0), v₁ = (0,1), and put vᵢ₊₁ = aᵢvᵢ − vᵢ₋₁. For a sequence
+of length m, the intervening v₁,…,vₘ are nonnegative nonzero vectors,
+vₘ = (1,0), and vₘ₊₁ = (0,−1). Construct the rank-two branch system
+from these m vectors and prove distinctness and the adjacent-determinant
+identities. The recurrence characterization includes both terminal conditions.
+For the recurrence, insertion and rotation see [DRS, §2, pp. 235–236,
+Proposition 2, its insertion reformulation and corollary] and [Oppermann, Definition 6.1 and
+Lemma 6.2], interchanging the two coordinates in the latter.
+`IsDimensionSequence` encodes insertion and `branchTail` computes the recurrence.
+
+### 5.2 The rank-two finiteness certificate
+
+Translate the DRS right-module convention explicitly: for our (E,D)-bimodule
+M, use the (Dᵒᵖ,Eᵒᵖ)-bimodule N with reversed actions. Its dimension list is
+aᵣ = dim[right] (Nᴸ⁽ʳ⁻¹⁾). Prove that the rank-two problem is finite if and
+only if it has finite dualization, a dimension sequence of length m, and
+a semilinear bimodule isomorphism Nᴸᵐ ≅ N. This is the complete dualization
+certificate, not a condition on only the first two dimensions. Prove that m
+is the number of indecomposables. When m is odd the isomorphism includes
+isomorphisms between the exchanged division rings.
+For necessity, including finite dualization and the semilinear period, see
+[DRS, Proposition 1, p. 233]. For the equivalence compare [Oppermann,
+Theorem 6.7] in the right-dual convention.
+
+### 5.3 Reflections of labelled graphs
+
+Attach such sequences to the edges of a finite oriented graph. Reflect at
+sinks, rotating the affected sequences as in [DRS, §3, pp. 236–237].
+Define the branch system as the nonnegative vectors that admissible reflections take to a
+simple coordinate vector. Specify the intermediate species/sequence data
+as part of admissibility, so this is not an orbit under one fixed matrix.
+
+### 5.4 Finite branch systems
+
+Prove that this branch system is finite exactly when the underlying
+Coxeter diagram is a disjoint union of finite Coxeter diagrams. For a
+connected diagram of rank n and Coxeter number h its cardinality is nh/2.
+These are the criterion and count in [DRS, Theorem 1, p. 237].
+Use the root-system supplier for the list and prove the connection to the
+changing integer reflection data.
 
 **Checks:** (1,1,1), (1,2,1,2) and (1,3,1,3,1,3) give A₂, B₂/C₂ and G₂.
 The sequence (1,2,2,1,3) gives the ordered vectors
 (0,1), (1,1), (2,1), (3,1), (1,0), followed by (0,−1). Rotation changes the
 chosen dimension coordinates and must not silently preserve that displayed list.
 
-Sources: [DRS, Proposition 1, §2 and Theorem 1]; [Oppermann, Definition 6.1,
-Lemma 6.2, Theorem 6.7 and §§7–9]; [Šaroch, Lemmas 1.3–1.4] for the
-special right-dual sequences used in Layer 7.3.
-
 ## Layer 6: hereditary artinian rings
 
 **Needs:** Layers 1–5, semisimple decomposition, projective covers and Morita
 equivalence. The general artinian extensions in this layer are owned here.
 
-1. For a ring A artinian on both sides construct its basic Morita-equivalent
-   ring B, write B/rad B = ∏ᵢ Dᵢ, and decompose rad B/(rad B)² into the
-   (Dⱼ,Dᵢ)-bimodules Mⱼᵢ. Prove independence of the species and its invariants
-   from the choices, up to relabelling and semilinear equivalence. Transport
-   simple multiplicities through the Morita equivalence to define dimension
-   types for A. These are not ranks over A itself.
-2. For hereditary A prove the reduction lemmas detecting infinite type from
-   a rank-two restriction of infinite type, a cycle, or a non-finite Coxeter
-   diagram. Prove finite dualization of the relevant bimodules when A has
-   finite type. Construct the DRS diagram using the rank-two classification,
-   including exponent ∞ when no finite certificate exists.
-3. Prove the **Dowbor–Ringel–Simson theorem**: A is representation-finite if
-   and only if the diagram is a disjoint union of Aₙ, Bₙ (= Cₙ as Coxeter
-   diagrams), Dₙ, E₆, E₇, E₈, F₄, G₂, H₃, H₄ and I₂(p), with p = 5 or
-   p ≥ 7 for the additional rank-two types. Equivalently, its native Coxeter
-   group is finite. B₂ and G₂ already account for exponents 4 and 6.
-4. In finite type identify B with the tensor ring of its species, and prove
-   that dimension types give a bijection with the branch system. Supply the
-   splitting/graded-ring argument under the finite-type diagram hypotheses;
-   do not assume every hereditary artinian ring has a chosen coefficient
-   subring or is already a tensor ring. Establish the tree case used in the
-   converse before invoking the representation equivalence.
-5. Prove the centrally finite corollary: if A/rad A is finite over its center,
-   only the crystallographic Coxeter types occur. Keep this hypothesis on the
-   corollary, so it does not exclude Schofield's example from the main theorem.
+### 6.1 The species of the basic ring
 
-The H₃ and H₄ branch systems have 15 and 60 vectors; I₂(p) has p. The diagram
-criterion does not by itself assert that every listed diagram is realizable by
+For a ring A artinian on both sides construct its basic Morita-equivalent
+ring B, write B/rad B = ∏ᵢ Dᵢ, and decompose rad B/(rad B)² into the
+(Dⱼ,Dᵢ)-bimodules Mⱼᵢ. Prove independence of the species and its invariants
+from the choices, up to relabelling and semilinear equivalence. Transport
+simple multiplicities through the Morita equivalence to define dimension
+types for A. These are not ranks over A itself.
+The basic-ring species is defined in [DRS, §4, p. 238].
+
+### 6.2 Reduction to the diagram
+
+For hereditary A prove the reduction lemmas detecting infinite type from
+a rank-two restriction of infinite type, a cycle, or a non-finite Coxeter
+diagram. Prove finite dualization of the relevant bimodules when A has
+finite type. Construct the DRS diagram using the rank-two classification,
+including exponent ∞ when no finite certificate exists.
+For finite dualization use §5.2. For reduction to the edge sequences and
+the finite diagram compare [DRS, §4, Theorem 2] and [Oppermann, Theorem 8.10].
+
+### 6.3 The finite-type classification
+
+Prove the **Dowbor–Ringel–Simson theorem**: A is representation-finite if
+and only if the diagram is a disjoint union of Aₙ, Bₙ (= Cₙ as Coxeter
+diagrams), Dₙ, E₆, E₇, E₈, F₄, G₂, H₃, H₄ and I₂(p), with p = 5 or
+p ≥ 7 for the additional rank-two types. Equivalently, its native Coxeter
+group is finite. B₂ and G₂ already account for exponents 4 and 6.
+[DRS, Theorem 2, p. 238] gives the equivalence with the diagram criterion.
+
+### 6.4 The tensor ring and dimension types
+
+In finite type identify B with the tensor ring of its species, and prove
+that dimension types give a bijection with the branch system. Supply the
+splitting/graded-ring argument under the finite-type diagram hypotheses;
+do not assume every hereditary artinian ring has a chosen coefficient
+subring or is already a tensor ring. Establish the tree case used in the
+converse before invoking the representation equivalence.
+See [DRS, Theorem 2 and the paragraph following it, p. 238] and
+[Oppermann, Corollaries 5.4–5.5] for the graded and tree reductions.
+[Oppermann, Theorem 9.10] compares the associated translation quivers.
+
+### 6.5 The centrally finite corollary
+
+Suppose A is hereditary artinian of finite representation type. If A/rad A
+is finite over its center, every component of its diagram is crystallographic
+[DRS, Theorem 3, p. 240]. The central-finiteness hypothesis applies only to
+this corollary.
+
+By §5.4 the H₃ and H₄ branch systems have 15 and 60 vectors and I₂(p) has p.
+The diagram criterion does not by itself assert that every listed diagram is realizable by
 a ring. In noncrystallographic types the integer branch vectors are not the
 coordinates of the usual Euclidean roots under a fixed integral Cartan matrix.
-
-Sources: [DRS, Theorems 2–3]; [Oppermann, Corollaries 5.4–5.5, Theorem 8.10
-and Theorem 9.10]. The latter root correspondence concerns the associated
-translation-quiver construction, not equality of the two coordinate systems.
 
 ## Layer 7: required realizations and example checks
 
 **Needs:** Layers 1–6, native real/complex/quaternion algebras, and the
-division-ring construction specified in item 3.
+division-ring construction in §7.3 for the dihedral realizations.
 
-### 1. The real–complex triangular ring
+### 7.1 The real–complex triangular ring
 
 Take T(ℝ,ℂ;ℂ), where ℂ has its natural left ℂ-action and right ℝ-action.
 Equivalently this is the subring of 2 × 2 complex matrices (r,0;z,w), r real.
@@ -292,9 +383,11 @@ q(a,b) = a² + 2b² − 2ab. Prove that precisely four indecomposables occur:
 Construct the four objects, prove completeness and pairwise nonisomorphism,
 and connect them to the four positive roots. Their q-values are 1,2,1,2.
 The subspace problem omits the source simple (ℝ → 0); the full module category
-has four indecomposables, not three. See [DR78, §1].
+has four indecomposables, as stated in `realComplex_count`. The nonzero count
+gives `realComplex_finiteType`. For the three subspace types see [DR78, §1,
+p. 1228].
 
-### 2. The real–quaternion triangular ring
+### 7.2 The real–quaternion triangular ring
 
 Take T(ℝ,ℍ;ℍ), with the same conventions. Compute
 C = ((2,−4),(−1,2)), symmetrizer (1,4), and
@@ -308,13 +401,14 @@ multiplications; those preserving Lₜ are exactly multiplication by Lₜ.
 Prove End(Xₜ,Yₜ,fₜ) ≅ Lₜ, hence indecomposability. An isomorphism gives
 Lₜq = Lₛ for some nonzero q; since 1 ∈ Lₜ, q ∈ Lₛ and consequently
 Lₜ = Lₛ. Comparing imaginary coordinates gives t = s. Thus there are
-infinitely many pairwise nonisomorphic indecomposables of vector (2,1).
+infinitely many pairwise nonisomorphic indecomposables of vector (2,1),
+witnessing `realQuaternion_infiniteType`.
 
 This verifies the side of the quaternion action and rules out mistaking this
-example for a finite G₂ case. Compare [DR78, §1, the objects C(1,h)]; translate
-its right-quaternion convention using the opposite ring or conjugation.
+example for a finite G₂ case. For C(1,h) see [DR78, §1 and Lemma 3, p. 1239].
+Translate the right-quaternion action using the opposite ring or conjugation.
 
-### 3. Schofield's I₂(5) case and uniform dihedral realizations
+### 7.3 Schofield's I₂(5) case and uniform dihedral realizations
 
 Check the invariants of Schofield's example against [Sch87], [Oppermann,
 Remark 6.8] and [Šaroch, §1]: there are two simple classes, five indecomposable
@@ -327,34 +421,35 @@ The side of dualization matters for the displayed coordinates. The left-dual
 sequence of this N is (1,3,1,2,2), a rotation of the same cyclic sequence.
 Layer 5's recurrence then gives (0,1), (1,1), (3,2), (2,1), (1,0).
 These are the dimensions of the right R-modules, hence of the corresponding
-left Rᵒᵖ-modules. The different list calculated for (1,2,2,1,3) in Layer 5
-belongs to a different dual iterate. Prove these comparisons rather than
-identifying the two coordinate lists.
+left Rᵒᵖ-modules [Šaroch, Lemmas 1.3–1.4, with n = 3]. The list calculated
+for (1,2,2,1,3) in §5.1 belongs to a different dual iterate. Prove the
+identification of each list with its own iterate.
 
 Use the finite-order quantum-chain construction of [Ren26, Theorems 1.1 and
 1.3, §§4–5 and Appendix A] for an element q of finite order ℓ ≥ 2.
 Prove the construction uniformly and specialize to ℓ = 3 for the I₂(5) check.
-Its prerequisites and outputs are targets here:
 
 1. Over a field 𝕜 containing q, construct the Laurent algebras with generators
    t₁,…,tₙ, relations tᵢ₊₁tᵢ = qtᵢtᵢ₊₁ and commuting nonadjacent generators.
    Prove the monomial basis and both Ore conditions, construct their fraction
-   division rings Tₙ, the compatible embeddings, and T = ⋃ₙ Tₙ.
+   division rings Tₙ, the compatible embeddings, and T = ⋃ₙ Tₙ
+   [Ren26, §2.4, Lemma 2.1].
 2. For 0 ≤ r ≤ ℓ define Pᵣ(X) = ∏₀≤h<r (1−qʰX) and
    Γₙ,ᵣ = Pᵣ(t₂)⋯Pᵣ(tₙ₊₁). Prove the conjugations by Γₙ,ᵣ agree on overlaps,
-   giving embeddings κᵣ of T; put Hᵣ = κᵣ(T), H = H₁ and t = t₁.
+   giving embeddings κᵣ of T. Put Hᵣ = κᵣ(T), H = H₁ and t = t₁ [Ren26, §5.1].
 3. Prove the right bases T = ⊕₀≤i≤r tⁱHᵣ for 1 ≤ r < ℓ, the adjacent-subspace
    identities Hₚ + Hₚt = Hₚ₊₁ + tHₚ₊₁ for 1 ≤ p < ℓ, and Hℓ = T.
    The right-hand sum for p = ℓ−1 equals T and is not direct. Prove
    [T:Hᵣ]left = ℓ−r+1 and identify the iterated duals with the corresponding
-   subspaces, retaining their scalar twists through the (ℓ+2)-nd dual.
+   subspaces, retaining their scalar twists through the (ℓ+2)-nd dual
+   [Ren26, Proposition 4.1, Lemma 5.1, Propositions 5.3, 5.5–5.6 and Theorems A.4, A.6].
 4. Obtain the right-dual period (1,2,…,2,1,ℓ), with ℓ−1 occurrences of 2.
    Apply Layers 5–6 to obtain heredity, artinianity on both sides, exactly ℓ+2
    indecomposables and diagram I₂(ℓ+2). Choosing a primitive ℓ-th root of unity
    over ℚ supplies every ℓ ≥ 2. Check ℓ = 2 and ℓ = 3 explicitly, and also
    ℓ = 4, whose six-term sequence differs from the modulation sequence for G₂.
    The existence of the division-ring data must be proved, not inserted as a
-   hypothesis of the realization theorem.
+   hypothesis of the realization theorem [Ren26, Theorems 4.3 and 1.3].
 
 At ℓ = 3 this realizes the same dimension-sequence type as Schofield, and the
 semisimple quotient cannot be finite over its center. Equality of these
@@ -363,8 +458,11 @@ The original construction uses extensions of simple artinian rings; [Sch85]
 is its unequal-index precursor, and the extra dual conditions are essential
 [DRS, §5, pp. 238–239].
 
-For context, [Ren26, Theorem 1.3] gives I₂(m) for every m ≥ 4, using q of
-order m−2 and sequence (1,2,…,2,1,m−2), with m−3 occurrences of 2.
+The theorem `dihedral_exists` records the two-sided ring properties, two
+simple classes and m indecomposable classes. The bound m ≥ 4 comes from
+m = ℓ+2 with ℓ ≥ 2. The class counts for m = 2 and m = 3 already occur in the
+zero-bimodule and one-arrow examples of §2.5. The corollary `schofield_exists`
+specializes the uniform existence theorem to m = 5.
 [GT26, Theorem 1.1] gives another construction for m ≥ 5, with division rings
 generated by two elements. The required construction above follows
 the quantum Laurent route; the quantum Weyl route in [GT26] is a comparison
@@ -376,8 +474,8 @@ here.
 This sub-roadmap owns the species carriers and their representation/tensor-ring
 bridge, reflections with changing duals, the two finite-type classification
 theorems, dimension sequences, branch systems, the general-artinian reduction
-and the three realization checks above. It supplies extensions of the ordinary
-Gabriel theorem without widening the scope of its implementation PRs.
+and the three realization checks above. The ordinary Gabriel theorem is the
+specialization with Dᵢ = 𝕜 and one copy of the standard 𝕜-bimodule per arrow.
 
 It reuses the ordinary-quiver, Artin-algebra and root-system interfaces rather
 than replacing them. Artin-algebra duality over a commutative artinian base is
@@ -385,16 +483,6 @@ not a supplier for arbitrary artinian rings. General tame species, Hall
 algebras, Kac-type classification beyond finite type, the pure-semisimplicity
 conjecture and additional higher-rank realization constructions are outside
 this roadmap.
-
-`Suggested.lean` is an interface aid; this README is definitive. Its genuine
-free-ring quotient tests the noncommutative tensor-ring carrier and the
-𝕜-species positive-definiteness statement. The two concrete triangular rings,
-the uniform dihedral existence theorem (two simple classes and m indecomposable
-classes, including Schofield's five-class case),
-and the dimension-sequence tests are also prototyped. The full modulation and
-DRS statements additionally need the duality transport, branch-system and
-basic-ring species constructions specified above; the file does not replace
-those constructions by unspecified predicates.
 
 ## Exact supplier contracts
 
@@ -431,24 +519,24 @@ those constructions by unspecified predicates.
   comparison needed for its finite-order realizations.
 - [Ren's Lean repository](https://github.com/oasisss6666/pure-semisimplicity-lean)
   is relevant prior work for quantum chains and iterated duals. Its documented
-  main theorem concerns q = 1/2 and the infinite dimension sequence. It is not
-  a supplier of the finite-order theorem. This roadmap specifies an independent
-  development against the native interfaces; any code integration requires
-  author coordination, a license check and a statement/axiom audit.
+  main theorem concerns q = 1/2 and the infinite dimension sequence. The
+  finite-order construction in §7.3 uses the native interfaces above.
 
 ### From quiver representations and Artin algebras
 
 - `TauCeti/Algebra/Category/ModuleCat/RepresentationFinite.lean` supplies
   `TauCeti.IsRepresentationFinite` for **any** ring, with an explicit module
   universe. Reuse it for tensor and triangular rings.
-- [Quiver representations, §§3–5](../QuiverRepresentations/README.md) supplies
-  the ordinary path-algebra equivalence, Morita framework, reflection-functor
-  specialization and Gabriel theorem. Prove agreement when vertex rings equal
-  𝕜. New bimodule-dependent constructions are targets of Layers 1–4 here.
-- [Artin algebras, §§1–5](../ArtinAlgebras/README.md) supplies projective covers,
-  radical/irreducible-morphism and valued-quiver interfaces in its stated
-  generality. Generalize only the lemmas needed for artinian rings in Layer 6;
-  do not infer a commutative Artin base or a duality from two-sided artinianity.
+- Quiver representations supplies the [ordinary path-algebra module equivalence (Layer 1)](../QuiverRepresentations/README.md#layer-1-representations-and-the-module-equivalence),
+  [basic Morita reduction (§3.1)](../QuiverRepresentations/README.md#31-covers-envelopes-and-basic-morita-reduction),
+  [reflections (§4.2)](../QuiverRepresentations/README.md#42-reflection-and-coxeter-interfaces)
+  and the [Gabriel correspondence (§5.1)](../QuiverRepresentations/README.md#51-dimension-root-correspondence).
+  Prove agreement with these interfaces for the ordinary quiver over 𝕜.
+- Artin algebras supplies the [categorical radical (§0.6)](../ArtinAlgebras/README.md#06-the-radical-as-a-morphism-ideal),
+  [projective covers of finitely generated functors (§1.5)](../ArtinAlgebras/README.md#15-projective-covers),
+  [irreducible-morphism bimodules (§5.1)](../ArtinAlgebras/README.md#51-irreducible-morphism-bimodules-and-valuations)
+  and the [valued Auslander–Reiten quiver (§5.3)](../ArtinAlgebras/README.md#53-the-valued-auslander-reiten-quiver).
+  Layer 6 owns the extensions needed for arbitrary two-sided artinian rings.
 - [Semisimple algebras](../SemisimpleAlgebras/README.md) supplies
   Artin–Wedderburn decomposition. Layer 6 owns extraction of the radical
   bimodules and the choice-independent Morita/species comparison.
