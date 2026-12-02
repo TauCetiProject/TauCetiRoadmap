@@ -1,7 +1,4 @@
-import Mathlib.CategoryTheory.Abelian.SerreClass.Bousfield
-import Mathlib.CategoryTheory.Abelian.SerreClass.Localization
-import Mathlib.CategoryTheory.Filtration.Basic
-import Mathlib.CategoryTheory.Simple
+import Mathlib
 import TauCeti.Algebra.Module.ProjectiveCover.Basic
 import TauCeti.RingTheory.GlobalDimension
 
@@ -9,16 +6,24 @@ import TauCeti.RingTheory.GlobalDimension
 # Stratified algebras and finite highest weight categories
 
 **This file is not the roadmap and is not exhaustive.** The README gives the specification.
-The admitted targets are the Artin-algebra global dimension bound (S2.3), the hereditary
-characterization by all total orders (S8.3), and existence of an order in dimension at most
-two (S8.4). The traces, finite flags and labeled projective covers give their module-theoretic
-interfaces. The trace and relation lemmas are elementary checks of those definitions.
+The admitted targets are the quasihereditary global dimension bound (S2.3), the two little
+finitistic dimension bounds for a standardly stratified algebra (S6.2), the hereditary
+characterization by all total orders (S8.3), and existence of an order in global dimension
+at most two (S8.4). The trace and relation lemmas are proved checks of the definitions.
 
 BGG reciprocity (S2.3) also needs costandards and their composition and flag multiplicities.
 The algebraic essential order (S4) uses actual standard and proper-costandard composition
-supports on the fixed strata. Ringel duality (S5.1) uses the characteristic tilting module
-and its filtered Hom equivalence. The bounded recollement (S7.3) needs the six functors of
-a heredity step.
+supports on the fixed strata. Ringel duality (S5.1–S5.2) needs the characteristic tilting
+module and the Hom equivalences on the specified filtered categories. The two-step
+construction (S5.3) also needs the inverse filtered equivalence to transport the Ringel
+dual's characteristic tilting module. The tensor comparison (S5.4) identifies labeled
+standards and tiltings on a product. The formulas in S6.1 use proper-costandard
+coresolutions, and S6.3–S6.4 relate the projective dimensions of standards to rejective
+chains of projectives. The bounded recollement (S7.3) needs the six functors of a heredity
+step. Strict fullness (S7.4) uses the functor on bounded derived categories
+induced by the inclusion of the exact category of filtered objects. Recognition in S8.1
+and S8.2 needs labeled projective covers with Verma flags in a central-character summand
+and Weyl flags for modules over the native Schur algebra, respectively.
 -/
 
 namespace TauCetiRoadmap.RepresentationTheory.StratifiedAlgebras
@@ -124,6 +129,23 @@ def IsQuasihereditary
   IsPrestandardlyStratified D ∧ HasDivisionStandardEnds D
 
 end Quasiheredity
+
+section FinitisticDimensions
+
+/-- S6.2: a total order giving a left standard stratification bounds the finite projective
+dimensions of finitely generated modules on both sides. -/
+theorem projectiveDimension_bounds_of_standardlyStratified
+    (𝕜 : Type u) [Field 𝕜] {A : Type u} [Ring A] [Algebra 𝕜 A]
+    [FiniteDimensional 𝕜 A] [Nontrivial A]
+    {I : Type u} [Fintype I] [LinearOrder I] (D : LabelledCovers (A := A) I)
+    (h : IsPrestandardlyStratified D) :
+    (∀ M : FGModuleCat.{u} A, projectiveDimension M.obj < ⊤ →
+      projectiveDimension M.obj ≤ ((2 * Fintype.card I - 2 : ℕ) : WithBot ℕ∞)) ∧
+    (∀ M : FGModuleCat.{u} Aᵐᵒᵖ, projectiveDimension M.obj < ⊤ →
+      projectiveDimension M.obj ≤ ((2 * Fintype.card I - 2 : ℕ) : WithBot ℕ∞)) := by
+  sorry
+
+end FinitisticDimensions
 
 section ArtinAlgebras
 
