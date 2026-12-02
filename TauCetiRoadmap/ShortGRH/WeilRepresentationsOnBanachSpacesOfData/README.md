@@ -105,7 +105,8 @@ representation of a unitary pair for its splitting characters, the mixed model a
 - *Labels.* Under each section heading, `*Origin:*` says where its statement comes from and `*Method of the formal
   proof:*` how [ShortProof] proves it. [ShortProof] is the shorter formal proof of the family `ShortGRH`; the line
   "[ShortProof], `path` (`declarations`)" at the end of a section names the file (under `src/`) and the declarations
-  where it proves the statement. The names of [ShortProof] occur only on that line.
+  where it proves the statement. The names of [ShortProof] occur only on that line and in the sentences that say what
+  [ShortProof] calls an object.
 - *The field.* `E` is a CM field with maximal totally real subfield `E⁺`, complex conjugation `y ↦ ȳ`, and a CM type
   `Φ`: for each infinite place `w` an embedding `τ_w : E → ℂ`. Its adele ring is `𝔸 = ℂ^Φ × 𝔸_f` (`E` is totally
   complex); `Ô ⊂ 𝔸_f` is the ring of integral finite adeles; conjugation acts on `𝔸` and on the finite places
@@ -2033,7 +2034,8 @@ edge from `k(d)` to `k′(d)` for the weights `γ`, `γ′`. Write `L_{i,Ψ}` fo
   `Σ_{i∈W_o} u_{o,i}·⟨y_{o,i}, L^t_{T′→S′}(Ψ′_{o,i})f_{o,i}⟩_{N_{o,i}, r} = β·c_o` for every `o`.
 
 **In standard terms.** Through 10.4 (b) and 10.7 (e), the kernels `θ^{S,T}[Ψ, Q]` of (c) are multiples of modulus one
-of standard theta kernels and the lifts are global theta lifts. [ShortProof] calls (c) the seesaw of periods. In the
+of standard theta kernels and the lifts are global theta lifts. [ShortProof] calls (c) the seesaw of periods
+(`New.Exchange.seesaw_periods`). In the
 literature the seesaw identity (Kudla (1984); MetaplecticAutomorphicForms §6.15) is an equality: for one theta kernel
 of a seesaw pair, restricted to its two dual pairs, the pairing of the lift of a form with a second form equals the
 pairing of the first form with the lift of the second. (c) compares two families of kernels that need not be
