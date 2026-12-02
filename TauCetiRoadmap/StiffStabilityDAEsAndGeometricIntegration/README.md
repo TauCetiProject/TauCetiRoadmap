@@ -5,10 +5,11 @@ methods for stiff problems, the first convergence theory for differential-algebr
 the structure-preserving side of time integration. Its headline theorems are:
 
 - the Padé approximants to `e^z`, whose explicit form, order condition and normalized uniqueness
-  come from MatrixFunctionsAndMatrixEquations §4.1: their exact degrees, the leading error
-  constant, uniqueness up to the factor `Q(0)`, simple zeros and poles, the theorem of Wanner,
-  Hairer and Nørsett that the `(k, j)` approximant is A-acceptable exactly for `k ≤ j ≤ k + 2`,
-  and the order-star bound `p ≤ 2 k₁ + 2` for every A-acceptable rational approximation;
+  come from [MatrixFunctionsAndMatrixEquations](../MatrixFunctionsAndMatrixEquations/README.md)
+  §4.1: their exact degrees, the leading error constant, uniqueness up to the factor `Q(0)`, simple
+  zeros and poles, the theorem of Wanner, Hairer and Nørsett that the `(k, j)` approximant is
+  A-acceptable exactly for `k ≤ j ≤ k + 2`, and the order-star bound `p ≤ 2 k₁ + 2` for every
+  A-acceptable rational approximation;
 - the six classical families of fully implicit methods (Gauss, Radau IA and IIA, Lobatto IIIA,
   IIIB and IIIC): their orders, their stability functions as Padé approximants, A-stability and,
   for Radau and Lobatto IIIC, L-stability;
@@ -40,20 +41,20 @@ the structure-preserving side of time integration. Its headline theorems are:
   splitting, and the symmetric Baker–Campbell–Hausdorff formula to third order.
 
 The roadmap builds on [OneStepMethodsForODEs](../OneStepMethodsForODEs/README.md), whose Butcher
-tableaux, stability function, A- and L-stability, contractivity of the implicit Euler and
-midpoint rules, Cooper's theorem and symplecticity criterion it takes over unchanged; on the
-sibling roadmap RungeKuttaOrderTheoryAndBSeries, which supplies rooted trees, the order theorem,
-the simplifying assumptions and the Gauss, Radau IIA and Lobatto IIIA collocation methods; on
-[LinearMultistepMethods](../LinearMultistepMethods/README.md), which supplies multistep methods
-and the root condition; and on [ExponentialIntegrators](../ExponentialIntegrators/README.md),
-which supplies the exponential Euler method and mild solutions in the non-parabolic setting; on
-the sibling roadmap MatrixFunctionsAndMatrixEquations, which supplies the Padé polynomials of
-`e^z`; and on
+tableaux, stability function, A- and L-stability, contractivity of the implicit Euler and midpoint
+rules, Cooper's theorem and symplecticity criterion it takes over unchanged; on the sibling roadmap
+RungeKuttaOrderTheoryAndBSeries, which supplies rooted trees, the order theorem, the simplifying
+assumptions and the Gauss, Radau IIA and Lobatto IIIA collocation methods; on
+[LinearMultistepMethods](../LinearMultistepMethods/README.md), which supplies multistep methods and
+the root condition; on [ExponentialIntegrators](../ExponentialIntegrators/README.md), which supplies
+the exponential Euler method and mild solutions in the non-parabolic setting; on the roadmap
+[MatrixFunctionsAndMatrixEquations](../MatrixFunctionsAndMatrixEquations/README.md), which supplies
+the Padé polynomials of `e^z`; and on
 [NonlinearStabilityOfTimeSteppingSchemes](../NonlinearStabilityOfTimeSteppingSchemes/README.md),
 which supplies algebraic stability, the AN-stability function and their equivalence for distinct
 nodes. The leapfrog map of
-[LangevinAndHamiltonianMonteCarlo](../LangevinAndHamiltonianMonteCarlo/README.md) is recovered as
-a Strang splitting. The material is a synthesis of Hairer–Wanner, Hairer–Lubich–Wanner,
+[LangevinAndHamiltonianMonteCarlo](../LangevinAndHamiltonianMonteCarlo/README.md) is recovered as a
+Strang splitting. The material is a synthesis of Hairer–Wanner, Hairer–Lubich–Wanner,
 Kunkel–Mehrmann and Hochbruck–Ostermann (see [References](#references)). Headlines that restate a
 source result cite a theorem, definition, section or equation number with its printed page;
 corollaries and adaptations carry a proof route.
@@ -815,7 +816,8 @@ This roadmap owns:
 
 Boundaries:
 
-- MatrixFunctionsAndMatrixEquations §4.1 owns the Padé polynomials of `e^z`,
+- [MatrixFunctionsAndMatrixEquations](../MatrixFunctionsAndMatrixEquations/README.md)
+  §4.1 owns the Padé polynomials of `e^z`,
   their order condition and their uniqueness under `Q(0) = 1`; 1.1 consumes them and adds the
   exact degrees, the leading term and uniqueness without the normalization.
 - [NonlinearStabilityOfTimeSteppingSchemes](../NonlinearStabilityOfTimeSteppingSchemes/README.md)
@@ -883,7 +885,7 @@ additive methods; the S-irreducible equivalence theorem; composition methods of 
 - §§6.1, 6.5: `collocationTableau`, `gaussNodePoly`, `radauIIANodePoly`, `lobattoIIIANodePoly`,
   copied verbatim, and the orders of the Gauss, Radau IIA and Lobatto IIIA methods (used in 2.3).
 
-### From MatrixFunctionsAndMatrixEquations
+### From [MatrixFunctionsAndMatrixEquations](../MatrixFunctionsAndMatrixEquations/README.md)
 
 - §4.1: `padeNum`, `padeDen`, copied verbatim; the order condition and the uniqueness under
   `Q(0) = 1` (used in the routes of 1.1 and 2.3).
