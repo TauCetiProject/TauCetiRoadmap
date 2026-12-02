@@ -876,10 +876,11 @@ Cauchy–Schwarz bound by the distance of the feature at `z` from that span. The
 strict Bochner, the positive definiteness of Wendland's functions and Micchelli's theorem with
 `sorry`. The other targets have no counterpart there.
 
-Related work: Mathlib's `RKHS` (`Mathlib/Analysis/InnerProductSpace/Reproducing.lean`) and the
-Mathlib work extending that file (a submodule constructor, and the integral operator and
-bilinear form of Mercer's theorem), which concerns the native space but not
-interpolation; Mathlib's radial functions (`Mathlib/Analysis/Normed/Group/RadialFunction.lean`).
+Related work: Mathlib's `RKHS` (`Mathlib/Analysis/InnerProductSpace/Reproducing.lean`), which
+includes the reproducing kernel Hilbert space structure on a complete submodule, and the
+proposals for Mathlib of the integral operator and bilinear form of Mercer's theorem, which are
+not in that file; both concern the native space but not interpolation. Also Mathlib's radial
+functions (`Mathlib/Analysis/Normed/Group/RadialFunction.lean`).
 
 ## References
 
