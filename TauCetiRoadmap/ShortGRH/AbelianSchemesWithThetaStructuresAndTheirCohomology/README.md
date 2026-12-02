@@ -724,8 +724,9 @@ affine base change.
 
 An *abelian scheme* over `S` is the group scheme of
 [AbelianSchemesAndArithmeticModuli §A0.1](../../AbelianSchemesAndArithmeticModuli/README.md#a01-abelian-schemes):
-smooth and proper over `S`, with geometrically connected fibres. Use the existing Tau Ceti structure
-`TauCeti.AlgebraicGeometry.AbelianScheme` throughout this roadmap. Its group law is commutative by
+smooth and proper over `S`, with geometrically connected fibres. On Tau Ceti's main branch, later than the revision
+pinned here: the structure `TauCeti.AlgebraicGeometry.AbelianScheme` of §A0.1; this roadmap uses it throughout.
+Its group law is commutative by
 AbelianSchemesAndArithmeticModuli §A1.2 (2), and is written additively. An *action* of a commutative ring `O` on it is a
 ring homomorphism from `O` to its endomorphism ring.
 
