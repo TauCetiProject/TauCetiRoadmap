@@ -71,6 +71,8 @@ Develop the relationship between:
 
 Establish the fundamental properties of this matrix, particularly for regular directed graphs.
 
+### 1.3 Multidigraphs and simple graphs
+
 ## Layer 2: Vertex Expansion Theory
 
 Define vertex expansion, as in Ref [2, Def 4.1], in terms of the growth of outgoing neighbourhoods of sufficiently small vertex subsets. The formalisation should support the general parameters, rather than only one particular choice.
