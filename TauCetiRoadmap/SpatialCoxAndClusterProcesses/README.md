@@ -19,6 +19,13 @@ second-order theory of the Cox and cluster models of spatial statistics on that 
   factorial moment measure, Neyman–Scott processes with the Thomas and Matérn cluster kernels,
   the planar lens area, and the pair correlation of cluster processes with random cluster sizes.
 
+Three of its theorems show the kind of statement it proves. Two Cox processes on a locally compact
+Polish space have the same law if and only if their directing random measures do. A
+log-Gaussian Cox process on ℝᵈ, directed by exp(Y) times Lebesgue measure for a Gaussian field Y
+with continuous paths, is stationary if and only if Y is second-order stationary. For d ≥ 1, if
+the field Y is jointly measurable and second-order stationary and its stationary covariance tends
+to 0 at infinity, the log-Gaussian Cox process is mixing and ergodic under translations.
+
 The roadmap is a synthesis of several sources: the books of Møller and Waagepetersen, Last and
 Penrose, Daley and Vere-Jones, Kallenberg, van Lieshout, Chiu, Stoyan, Kendall and Mecke, Illian,
 Penttinen, Stoyan and Stoyan, and Diggle, and the papers of Møller, Syversveen and Waagepetersen
@@ -57,8 +64,8 @@ that it derives the facts that Layers 2–5 use: the Laplace functional, the con
 process from any locally finite director, identifiability of the law, the void probabilities,
 and the product densities `𝔼 ∏ᵢ Z(xᵢ)` when the director has a density Z. Two count identities
 follow: the mixed second moment of counts and the variance of a linear statistic. Thinning
-follows, and the layer ends on `E` d with the transfer of stationarity, mixing and Palm
-distributions between a Cox process and its director.
+follows, and the layer ends on `E` d with the Laplace-functional criterion for mixing and the
+transfer of stationarity, mixing and Palm distributions between a Cox process and its director.
 
 Each model of Layers 2–5 is then a computation of the moments of its directing field, inserted
 into Layer 1. For fields built from Gaussian fields (Layers 2 and 3) the moments are Gaussian
@@ -117,7 +124,9 @@ These are fixed for every target. A statement that departs from them is a differ
   correlation `pairCorrelationOf` uses the convention a/0 = 0, that is, g = 0 where ρ(x)ρ(y) = 0,
   as MW Definition 4.4 does. The bare quotient in `ℝ≥0∞` agrees with it except where
   ρ₂ ≠ 0 = ρ(x)ρ(y), where it is ∞; for a product density that set is μ²-null, and the convention
-  makes the value there independent of the representative of ρ₂. A Bochner integral, a variance
+  makes the value there independent of the representative of ρ₂. Where ρ(x)ρ(y) = ∞ both give 0,
+  since a/∞ = 0 in `ℝ≥0∞` even for a = ∞; so a statement g = 1 + … or g ≥ 1 assumes
+  0 < ρ(x)ρ(y) < ∞. A Bochner integral, a variance
   or a covariance appears only where a hypothesis makes the integrand integrable: a Gaussian,
   second-order or {0, 1}-valued field, or square integrability in 1.3.
 - **Gaussian fields.** A Gaussian field is Mathlib's `IsGaussianProcess`. Its mean and covariance
@@ -218,7 +227,7 @@ These are fixed for every target. A statement that departs from them is a differ
   densities agree μⁿ-almost everywhere, by the uniqueness of densities
   (`MeasureTheory.withDensity_eq_iff_of_sigmaFinite`).
 - `pairCorrelationOf` ρ ρ₂ x y is ρ₂(x, y)/(ρ(x)ρ(y)) where ρ(x)ρ(y) ≠ 0, and 0 elsewhere (MW
-  Definition 4.4).
+  Definition 4.4). Where ρ(x)ρ(y) = ∞ the quotient is 0 in `ℝ≥0∞`, whatever ρ₂(x, y) is.
 - **Product densities of a Cox process** (`isProductDensity_of_isCoxOnWindows`): if Λ has
   density Z with respect to a σ-finite μ, then for every n the function x ↦ 𝔼 ∏ᵢ Z(xᵢ) is an nth
   product density of N (MW (5.3) for n = 1 and (5.4) for n = 2; CSKM (5.33), p. 169, and LP
@@ -232,7 +241,9 @@ These are fixed for every target. A statement that departs from them is a differ
 
 - n = 0: α₀ is the unit mass on the empty tuple, and ρ₀ = 𝔼 1 = 1.
 - Poisson process with intensity function ρ: ρ₂(x, y) = ρ(x)ρ(y), so `pairCorrelationOf` gives
-  g = 1 where ρ(x)ρ(y) > 0.
+  g = 1 where 0 < ρ(x)ρ(y) < ∞.
+- Negative control for the finiteness clause: at a point with ρ(x) = ∞ the Poisson value
+  ρ₂(x, y) = ρ(x)ρ(y) is ∞ for ρ(y) > 0, and `pairCorrelationOf` gives ∞/∞ = 0, not 1.
 - Mixed Poisson, Z = X constant in space: ρ = 𝔼X, ρ₂ = 𝔼X², and g = 𝔼X²/(𝔼X)². For X ~ Gamma(a, b),
   g = 1 + 1/a = 1.5 at a = 2 (Monte Carlo: 1.4994).
 - Negative control for the normalisation: an inhomogeneous Poisson process with ρ(x) = 1 and
@@ -278,10 +289,11 @@ These are fixed for every target. A statement that departs from them is a differ
   thinned with retention probabilities Π(x) for a random field Π with values in [0, 1], independent
   of (N, Z), the thinned process is a Cox process with directing density ΠZ (MW Example 5.2; LP
   Exercise 13.8, pp. 134–135, for deterministic Π). Its intensity and second product density, for N
-  Poisson, are those of CSKM (5.7)–(5.9), p. 160, with (5.8) read as (k(r) + p²) times the base
-  product density, and (5.10)–(5.11), p. 162, for Π the indicator of a random closed set. Route:
-  given (Z, Π), the thinning theorem of SpatialPointProcessFoundations §6.3 makes the retained
-  points Poisson with intensity ΠZμ, which is the joint-law form of 1.1 for the director ΠZμ.
+  Poisson, are those of CSKM (5.5) and (5.7)–(5.9), p. 160, the second product density being
+  (k(r) + p²) times that of N by (5.8), and (5.10)–(5.11), p. 162, for Π the indicator of a random
+  closed set. Route: given (Z, Π), the thinning theorem of SpatialPointProcessFoundations §6.3
+  makes the retained points Poisson with intensity ΠZμ, which is the joint-law form of 1.1 for the
+  director ΠZμ.
 
 *Needs:* 1.1–1.2; SpatialPointProcessFoundations §6.3.
 
@@ -297,17 +309,34 @@ These are fixed for every target. A statement that departs from them is a differ
   iff the law of its director is translation invariant (DVJ2 Example 12.1(c), pp. 181–182, and
   Exercise 12.1.4, p. 192). Route: (x +ᵥ Λ, x +ᵥ N) is again a Cox pair, so identifiability (1.1)
   gives P.map (x +ᵥ N) = P.map N iff P.map (x +ᵥ Λ) = P.map Λ.
+- **Laplace-functional criterion for mixing** (`mixing_iff_tendsto_laplaceFunctional`): a
+  random measure Λ on `E` d whose law is translation invariant is mixing iff
+  `𝔼 exp(−∫ g₁ dΛ − ∫ g₂ d(x +ᵥ Λ)) → L[g₁] L[g₂]` as x leaves compact sets, for all measurable
+  bounded g₁, g₂ ≥ 0 vanishing off a compact set, where L is the Laplace functional of Λ (DVJ2
+  Proposition 12.3.VI(a)(iii), (12.3.8), p. 210). Route: mixing gives the limit, since
+  exp(−∫ g dΛ) is a bounded measurable function of Λ. Conversely, the limit at t₁g₁ and t₂g₂,
+  t₁, t₂ ≥ 0, gives the convergence of the joint Laplace transforms of the masses
+  (Λ(Aⱼ))ⱼ, (Λ(Bₖ + x))ₖ on bounded windows, hence of their joint laws, to the product laws;
+  the cylinder events of finitely many masses generate the σ-algebra
+  (SpatialPointProcessFoundations §1.2), and translation invariance extends the limit from them to
+  all events, by approximation in the law of Λ uniformly in x.
+- **The criterion for point processes.** A point process N on `E` d whose law is translation
+  invariant is mixing iff `G[h₁ S_x h₂] → G[h₁] G[h₂]` as x leaves compact sets, for measurable
+  h₁, h₂ with values in [0, 1] and 1 − hᵢ vanishing off a compact set, where
+  `G[h] = 𝔼 exp(∫ log h dN)` is the probability generating functional and S_x h is the
+  translate of h matching x +ᵥ N (DVJ2 Proposition 12.3.VI(b)(iii), (12.3.11), p. 210). Route:
+  G[h] is the Laplace functional of N at −log h, and the previous bullet applies to N as a random
+  measure through `PointMeasure.toLocallyFinite`, which carries the topology and the Borel
+  structure of point measures (SpatialPointProcessFoundations §1.2).
 - **Mixing** (`mixing_iff_of_isCoxOnWindows`): a stationary Cox process on `E` d is mixing iff
   the law of its director is (DVJ2 Proposition 12.3.VII, p. 212; MSW, proof of Theorem 3, p. 459,
-  for ergodicity). Route: by DVJ2 Proposition 12.3.VI(a)(iii) and (b)(iii), p. 210, a stationary
-  random measure is mixing iff `L[g₁ + S_x g₂] → L[g₁] L[g₂]` as x leaves compact sets, for
-  bounded measurable g₁, g₂ ≥ 0 vanishing off compact sets, and a point process iff the
-  generating functional factorises in the same way, `G[h₁ S_x h₂] → G[h₁] G[h₂]`, for measurable
-  h with values in [0, 1] and 1 − h vanishing off a compact set. Here `G[h] = L_Λ[1 − h]` by 1.1,
-  and `1 − h₁ S_x h₂` is `(1 − h₁) + S_x(1 − h₂)` minus a product that vanishes once the supports
-  are disjoint. This gives the criterion for Λ at all g with values in [0, 1], and scaling g ↦ tg
-  with t ∈ (0, 1] together with the continuity theorem for Laplace transforms of the finitely
-  many masses involved extends it to all bounded g, as in DVJ2's proof of 12.3.VI(a).
+  for ergodicity). Route: by the two criteria above, mixing of N is the factorisation of its
+  generating functional and mixing of Λ that of its Laplace functional. Here `G[h] = L_Λ[1 − h]`
+  by 1.1, and `1 − h₁ S_x h₂` is `(1 − h₁) + S_x(1 − h₂)` minus a product that vanishes once the
+  supports are disjoint. This gives the criterion for Λ at all g with values in [0, 1], and
+  scaling g ↦ tg with t ∈ (0, 1] together with the continuity theorem for Laplace transforms of
+  the finitely many masses involved extends it to all bounded g, as in DVJ2's proof of
+  12.3.VI(a).
 - **Palm distributions of a Cox process.** Suppose that the intensity ν of Λ is σ-finite, and
   let Q be a Palm kernel of Λ (SpatialPointProcessFoundations §3.2). For ν-almost every x, Q(x, ·)
   is carried by locally finite measures, and the law ∫ κ(λ) Q(x, dλ), the Cox law directed by the
@@ -318,7 +347,7 @@ These are fixed for every target. A statement that departs from them is a differ
   `𝔼 ∫ 𝔼[g(x, N) | Λ] Λ(dx)`, and the Campbell–Little–Mecke formula for Λ (§3.2 there)
   disintegrates it over Q.
 
-*Needs:* 1.1–1.2; SpatialPointProcessFoundations §§2.2, 3.2, 5.3 and 7.1.
+*Needs:* 1.1–1.2; SpatialPointProcessFoundations §§1.2, 2.2, 3.2, 5.3 and 7.1.
 
 **Checks.**
 
@@ -327,6 +356,9 @@ These are fixed for every target. A statement that departs from them is a differ
 - Negative control for mixing: the mixed Poisson process with Λ = X · Lebesgue, X ~ Gamma(2, scale
   1.5), is stationary but not mixing. For a unit window A and a translate A + x disjoint from it,
   P(N(A) = 0, N(A + x) = 0) = `𝔼 e^(−2X)` = 0.0625, while P(N(A) = 0)² = 0.0256.
+- The criterion for the same director at g₁ = g₂ the indicator of [0, 1] and x ≥ 1: the left side
+  is `𝔼 e^(−2X)` = 0.0625 for every such x and L[g₁]L[g₂] = `(𝔼 e^(−X))²` = 0.0256, so the
+  director is not mixing either, as the Mixing bullet requires.
 - Palm of the mixed Poisson process: the Palm distribution of X · Lebesgue is the law of
   X′ · Lebesgue with X′ size-biased, `P(X′ ∈ dy) = y P(X ∈ dy)/𝔼X`, so the reduced Palm process
   is the mixed Poisson process directed by X′ · Lebesgue. Its intensity 𝔼X²/𝔼X = 4.5 is ρ g, as
@@ -337,14 +369,14 @@ These are fixed for every target. A statement that departs from them is a differ
 ### 2.1 Reweighted stationary fields
 
 - **Reweighted stationary directing fields** (`isProductDensity_two_of_isSecondOrderStationary`): if
-  Λ has density ρ(x)R(x) with ρ ≥ 0 deterministic and R ≥ 0 second-order stationary with mean 1 and
-  stationary covariance C, then ρ is a first and ρ(x)ρ(y)(1 + C(x − y)) a second product density,
-  and `pairCorrelationOf` gives g(x, y) = 1 + C(x − y) where ρ(x)ρ(y) > 0 (MW07 (12)–(13), p. 652).
-  Route: 1.2 with 𝔼[R(x)R(y)] = 1 + Cov(R(x), R(y)).
-- **Deterministic reweighting.** If N is a Cox process with directing density Z and f ≥ 0 is
-  measurable, the Cox process with directing density fZ has product densities ∏ᵢ f(xᵢ) 𝔼∏ᵢ Z(xᵢ)
-  and the same pair correlation as N where f(x)f(y) > 0. This is the inhomogeneous Thomas and
-  log-Gaussian construction of MW07 §4, pp. 650–652. Route: 1.2.
+  Λ has density ρ(x)R(x) with ρ ≥ 0 deterministic and finite and R ≥ 0 second-order stationary with
+  mean 1 and stationary covariance C, then ρ is a first and ρ(x)ρ(y)(1 + C(x − y)) a second product
+  density, and `pairCorrelationOf` gives g(x, y) = 1 + C(x − y) where ρ(x)ρ(y) > 0 (MW07 (12)–(13),
+  p. 652). Route: 1.2 with 𝔼[R(x)R(y)] = 1 + Cov(R(x), R(y)).
+- **Deterministic reweighting.** If N is a Cox process with directing density Z and f is measurable
+  with values in [0, ∞), the Cox process with directing density fZ has product densities ∏ᵢ f(xᵢ)
+  𝔼∏ᵢ Z(xᵢ) and the same pair correlation as N where f(x)f(y) > 0. This is the inhomogeneous Thomas
+  and log-Gaussian construction of MW07 §4, pp. 650–652. Route: 1.2.
 
 *Needs:* 1.2; SecondOrderRandomFields §§1.1 and 1.3.
 
@@ -361,18 +393,23 @@ These are fixed for every target. A statement that departs from them is a differ
   covariances cᵢ, then ρ(x) = ∑ᵢ (mᵢ(x)² + cᵢ(x, x)) and
   ρ₂(x, y) = ρ(x)ρ(y) + ∑ᵢ (2cᵢ(x, y)² + 4mᵢ(x)mᵢ(y)cᵢ(x, y)). This unifies MW Proposition 5.5
   (centred fields), MSW §3, p. 457 (one centred field), and D (6.9)–(6.11), p. 109 (one field
-  with constant mean). Route: Isserlis' theorem gives 𝔼[U²V²] = 𝔼U² 𝔼V² + 2c² + 4mᵤmᵥc for a
-  Gaussian pair (U, V) with means mᵤ, mᵥ and covariance c; uncorrelated jointly Gaussian
-  components are independent.
+  with constant mean). Route: 1.2 with 𝔼[U²V²] = 𝔼U² 𝔼V² + 2c² + 4mᵤmᵥc for a Gaussian pair
+  (U, V) = (Yᵢ(x), Yᵢ(y)) with means mᵤ, mᵥ and covariance c. Expanding about the means, this is
+  the fourth centred moment σᵤ²σᵥ² + 2c² of the Isserlis formula (Tau Ceti
+  `ProbabilityTheory.HasLaw.integral_mul_mul_mul_sub_multivariateGaussian`) plus the second
+  moments, the odd centred moments vanishing; all three are in StandardDistributions §5.3. For
+  i ≠ j, uncorrelated jointly Gaussian components are independent (§5.3 there), so
+  𝔼[Yᵢ(x)²Yⱼ(y)²] = 𝔼Yᵢ(x)² 𝔼Yⱼ(y)².
 
-*Needs:* 1.2; Mathlib `IsGaussianProcess`.
+*Needs:* 1.2; Mathlib `IsGaussianProcess`;
+[StandardDistributions](../StandardDistributions/README.md) §5.3.
 
 **Checks.**
 
 - The Gaussian identity, computed symbolically: 𝔼[U²V²] − 𝔼U² 𝔼V² = 2c(c + 2mᵤmᵥ); Monte Carlo
   at m = (0.7, −0.4), σ = (1.1, 0.9), correlation 0.6: 0.0390 against 0.0404.
-- Centred case: g = 1 + 2∑ᵢ cᵢ²/(ρρ), unchanged when c is replaced by −c, so the sign of the
-  correlation is not identified (MW Proposition 5.5).
+- Centred case, where ρ(x)ρ(y) > 0: g = 1 + 2∑ᵢ cᵢ²/(ρρ), unchanged when c is replaced by −c,
+  so the sign of the correlation is not identified (MW Proposition 5.5).
 - Negative control: D (6.11) prints g as a quotient whose numerator is 2σ⁴r² + 4μ²σ²r + 1; at
   μ = 0.5, σ² = 1, r = 0.4 it gives 1.1008, while ρ₂/ρ² is 1.4608.
 
@@ -388,7 +425,8 @@ These are fixed for every target. A statement that departs from them is a differ
 
 **Checks.**
 
-- Decorrelation, C = p²: the second product density is (pλ₁ + (1 − p)λ₂)², so g = 1. At p = 0.3,
+- Decorrelation, C = p²: the second product density is (pλ₁ + (1 − p)λ₂)², so g = 1 where the
+  intensity is positive. At p = 0.3,
   λ₁ = 5, λ₂ = 1 the corrected formula gives 1.0000.
 - Negative control: the sign printed in CSKM (5.40) gives 0.0083 at the same values, so g would
   not tend to 1 under decorrelation.
@@ -539,10 +577,12 @@ These are fixed for every target. A statement that departs from them is a differ
   `mixing_iff_of_isCoxOnWindows`, and ergodic under translations (`ErgodicVAdd`) (MSW Theorem 3(b),
   p. 459, and its proof, p. 460, in ℝ² for ergodicity). Route: Y is strictly stationary
   (SecondOrderRandomFields §1.3), so N is stationary (3.3), and Y is mixing by the previous bullet.
-  The Riemann-sum step of 3.2 carries this convergence to the joint laws of the masses of Λ on
-  bounded windows and their translates, which is mixing of Λ (DVJ2 Proposition 12.3.VI(a)(iii),
-  p. 210). Then 1.5 transfers mixing from the director to N, and mixing implies ergodicity for the
-  noncompact group ℝᵈ ([ClassicalErgodicTheory](../ClassicalErgodicTheory/README.md) §1.3).
+  By the Riemann-sum step of 3.2, `exp(−∫ g₁ dΛ − ∫ g₂ d(x +ᵥ Λ))` is almost surely a bounded
+  function of the paths Y and Y(· + x), measurable for the product σ-algebras, since x +ᵥ Λ has
+  density exp ∘ Y(· + x). The mixing of Y therefore gives the limit in the Laplace-functional
+  criterion of 1.5 (`mixing_iff_tendsto_laplaceFunctional`), so Λ is mixing. Then 1.5 transfers
+  mixing from the director to N, and mixing implies ergodicity for the noncompact group ℝᵈ
+  ([ClassicalErgodicTheory](../ClassicalErgodicTheory/README.md) §1.3).
 
 *Needs:* 1.5, 3.2 and 3.3; SecondOrderRandomFields §1.3; ClassicalErgodicTheory §1.3.
 
@@ -599,8 +639,9 @@ These are fixed for every target. A statement that departs from them is a differ
 - **Product densities** (`isProductDensity_shotNoiseCox`): for σ-finite ζ and μ, the intensity of a
   shot-noise Cox process is ρ and its second product density is ρ(x)ρ(y) + β(x, y) (MW
   Proposition 5.1, (5.17)). Route: 1.2 and 4.1.
-- **Pair correlation at least one.** Where ρ(x)ρ(y) > 0, g = 1 + β/(ρρ) ≥ 1, so shot-noise Cox
-  processes are clustered (MW Proposition 5.1). Route: the previous bullet.
+- **Pair correlation at least one.** Where 0 < ρ(x)ρ(y) < ∞, g = 1 + β/(ρρ) ≥ 1, so shot-noise
+  Cox processes are clustered (MW Proposition 5.1). Route: the previous bullet, and
+  (ρρ + β)/(ρρ) = 1 + β/(ρρ) in `ℝ≥0∞` for ρρ ≠ 0, ∞.
 - **Laplace functional** (`laplaceFunctional_shotNoiseCox`): for σ-finite ζ and μ, the Laplace
   functional of N at f is `exp(−∫ (1 − exp(−γ ∫ (1 − e^(−f)) k(c, ·) dμ)) dζ)` (MW (5.13)).
   Route: the Laplace functional of a Cox process (1.1), and that of the Poisson measure Φ
@@ -616,6 +657,12 @@ These are fixed for every target. A statement that departs from them is a differ
 - The same process: the mean count of [0, 1] is 12 (Monte Carlo 11.987).
 - Negative control: dropping the term β gives g = 1, the Poisson value, which the Monte Carlo
   variance 41.97 rejects against the Poisson variance 12.
+- Negative control for the clause ρ(x)ρ(y) < ∞: on ℝ let ζ = Lebesgue ⊗ χ with χ(dγ) = ½γ^(−3/2) dγ
+  on [1, ∞), a probability law with P(γ > t) = t^(−1/2) and ∫ γ dχ = ∞, and let k(c, ·) be the
+  standard Gaussian density centred at c. The points (c, γ) of Φ with γ > e^|c| have the finite mean
+  number ∫ e^(−|c|/2) dc = 4, and the others give each bounded window a finite mean mass, so Λ is
+  almost surely locally finite. Here ρ ≡ ∞ and β ≡ ∞, so ρ₂ ≡ ∞ and `pairCorrelationOf` gives
+  g ≡ ∞/∞ = 0, not a value at least 1.
 
 ### 4.3 The stationary case
 
@@ -704,7 +751,8 @@ These are fixed for every target. A statement that departs from them is a differ
   (Monte Carlo 0.05283).
 - For Poisson(3) cluster sizes the cluster Laplace functional and the shot-noise Cox Laplace
   functional of 4.2 agree (0.030128 at the same values).
-- S ≡ 1: g = 1, since each parent has one daughter and the daughters form a Poisson process.
+- S ≡ 1 and κ > 0: g = 1, since each parent has one daughter and the daughters form a Poisson
+  process.
 - Negative control: 𝔼S² in place of 𝔼[S(S − 1)] gives g − 1 = (α² + α)h/(α²κ) for Poisson sizes,
   not h/κ; the extra term is the self-pair count. For the binomial sizes above it gives
   Var N[0, 1] = 24.615 against 17.969.
@@ -748,8 +796,10 @@ These are fixed for every target. A statement that departs from them is a differ
   |B(x, R) ∩ B(y, R)| = 2R² arccos(r/(2R)) − (r/2)√(4R² − r²), and the lens is empty for r ≥ 2R,
   including R ≤ 0 (CSKM Example 5.5, (5.50)–(5.51), p. 173; IPSS (6.3.6), p. 376). Route: two
   circular segments.
-- **The Matérn cluster pair correlation.** By 5.1, g(h) = 1 + |B(0, R) ∩ B(h, R)|/(κ|B(0, R)|²); so
-  g(0) = 1 + 1/(κ|B(0, R)|) and g(h) = 1 for ‖h‖ ≥ 2R (MW Example 5.3; IPSS §6.3.2, p. 376).
+- **The Matérn cluster pair correlation.** For ακ > 0 and R > 0, by 5.1,
+  g(h) = 1 + |B(0, R) ∩ B(h, R)|/(κ|B(0, R)|²); so g(0) = 1 + 1/(κ|B(0, R)|) and g(h) = 1 for
+  ‖h‖ ≥ 2R (MW Example 5.3; IPSS §6.3.2, p. 376). At α = 0 or κ = 0 the intensity ακ is 0 and
+  `pairCorrelationOf` gives g = 0.
 
 *Needs:* 5.1; Mathlib `Real.arccos`.
 
@@ -778,7 +828,8 @@ The roadmap is complete when Tau Ceti proves all of the following.
    functional, construction from any director and identifiability; void probabilities; the
    product densities of a Cox process with a directing density; mixed second moments of counts
    and the variance of linear statistics; deterministic and random-field thinning; on `E` d, the
-   transfer of stationarity and mixing between a Cox process and its director, and the Palm
+   Laplace-functional criteria for mixing of random measures and point processes, the transfer
+   of stationarity and mixing between a Cox process and its director, and the Palm
    distributions of Cox processes.
 2. **Random-field directors.** Reweighted stationary fields and deterministic reweighting; χ²
    Cox processes; two-phase Cox processes; the pair correlation of mixed Poisson processes.
@@ -808,6 +859,9 @@ The numbers are those of the layers above, and k.n names subsection n of Layer k
   [SecondOrderRandomFields](../SecondOrderRandomFields/README.md) §§1.1–1.3 and 3.2;
 - mixing of group actions along `cocompact` and its implication of ergodicity:
   [ClassicalErgodicTheory](../ClassicalErgodicTheory/README.md) §1.3;
+- the fourth centred moment of a Gaussian vector, the vanishing of its odd centred moments and
+  the independence of uncorrelated jointly Gaussian coordinates:
+  [StandardDistributions](../StandardDistributions/README.md) §5.3;
 - Gaussian laws, `IsGaussianProcess`, the Poisson law `poissonMeasure`, kernels and their
   composition products, product measures and Lebesgue measure on Euclidean space: Mathlib.
 
@@ -845,7 +899,8 @@ Consumed by name, as local copies in `Suggested.lean`:
 
 Consumed in prose, as stated there:
 - §1.2: the generation of the σ-algebras of point measures and locally finite measures by counts
-  and masses on bounded windows (1.1, 3.2, 3.3);
+  and masses on bounded windows, and the subspace structure of point measures (1.1, 1.5, 3.2,
+  3.3);
 - §2.1: the Campbell formula (1.3, 4.1, 5.2);
 - §2.2: the determination of laws by joint count laws and by Laplace functionals (1.1, 1.5, 5.2);
 - §3.2: Palm kernels, reduced Palm kernels, their uniqueness and the Campbell–Little–Mecke
@@ -875,12 +930,24 @@ Consumed in prose, as stated there:
 - §1.3, in prose: the mixing class of a group action along `cocompact`, and the implications from
   mixing to weak mixing for noncompact groups and from weak mixing to ergodicity (3.5).
 
+### From [StandardDistributions](../StandardDistributions/README.md)
+
+- §5.3, in prose: the fourth centred moment of a Gaussian vector,
+  E[(Zᵢ − mᵢ)(Zⱼ − mⱼ)(Zₖ − mₖ)(Zₗ − mₗ)] = SᵢⱼSₖₗ + SᵢₖSⱼₗ + SᵢₗSⱼₖ for S positive
+  semidefinite, in the random-variable form of Tau Ceti
+  `ProbabilityTheory.HasLaw.integral_mul_mul_mul_sub_multivariateGaussian`; the vanishing of the
+  odd centred moments; and the independence of jointly Gaussian coordinates with zero
+  cross-covariance (2.2).
+
 ### From Tau Ceti and Mathlib
 
 - Mathlib `IsGaussianProcess`, Gaussian laws and the Gaussian moment generating function;
   `poissonMeasure`; `Kernel`, `Measure.pi`, `Measure.withDensity`, `Measure.bind`,
   `Measure.compProd` and `Finpartition`; `MeasureTheory.withDensity_eq_iff_of_sigmaFinite`;
-  `VAddInvariantMeasure` and `Filter.cocompact`; `Real.arccos`. No Tau Ceti module is imported.
+  `VAddInvariantMeasure` and `Filter.cocompact`; `Real.arccos`.
+- Tau Ceti `ProbabilityTheory.HasLaw.integral_mul_mul_mul_sub_multivariateGaussian` (module
+  `TauCeti.Probability.Distributions.Gaussian.MixedMoments`, imported by `Suggested.lean` for
+  this declaration only).
 
 ## Beyond this roadmap (a roadmap for a roadmap; do not implement)
 

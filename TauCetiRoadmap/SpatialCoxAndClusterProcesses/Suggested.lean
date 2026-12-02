@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import TauCeti.Probability.Distributions.Gaussian.MixedMoments
 
 /-!
 # Spatial Cox and cluster processes: suggested target signatures
@@ -40,21 +41,28 @@ Tau Ceti does not contain them. `LocallyFiniteMeasure`, `PointMeasure` with its 
 verbatim copies from SecondOrderRandomFields §§1.1 and 1.3. Each carries a docstring naming its
 owner and section. All copies sit in this roadmap's namespace.
 
-Bold headlines of the README not stated here, each for the reason given: the pair correlation of a
-thinned process and the random-field thinning of a Cox process (1.4), compositions of the thinning
-results of SpatialPointProcessFoundations §6.3 with 1.2, whose markings are not copied; the Palm
-distributions of a Cox process (1.5) and of a log-Gaussian Cox process (3.4), whose statement mixes
-the Poisson kernel, defined on locally finite measures, over a Palm kernel of `Λ` into all of
-`Measure S` (SpatialPointProcessFoundations §3.2), so needs a choice of extension of the kernel off
-the locally finite measures that is better left to the implementation; the reweighting by a
-deterministic function (2.1) and the pair correlation of a mixed Poisson process (2.4), one-line
-cases of `isProductDensity_of_isCoxOnWindows`; the existence of log-Gaussian Cox processes (3.1), a
+Bold headlines of the README not stated here, each for the reason given: the criterion for mixing of
+point processes (1.5), the Lean-named criterion for random measures applied through
+`PointMeasure.toLocallyFinite`; the pair correlation of a thinned process and the random-field
+thinning of a Cox process (1.4), compositions of the thinning results of
+SpatialPointProcessFoundations §6.3 with 1.2, whose markings are not copied; the Palm distributions
+of a Cox process (1.5) and of a log-Gaussian Cox process (3.4), whose statement mixes the Poisson
+kernel, defined on locally finite measures, over a Palm kernel of `Λ` into all of `Measure S`
+(SpatialPointProcessFoundations §3.2), so needs a choice of extension of the kernel off the locally
+finite measures that is better left to the implementation; the reweighting by a deterministic
+function (2.1) and the pair correlation of a mixed Poisson process (2.4), one-line cases of
+`isProductDensity_of_isCoxOnWindows`; the existence of log-Gaussian Cox processes (3.1), a
 composition of `exists_isCoxOnWindows` with the measurability of the directing measure; the lower
 bound for isotropic log-Gaussian pair correlations (3.2), the simplex bound of
 SecondOrderRandomFields §3.2 composed with the monotone `Real.exp`; the bound `g ≥ 1` for shot-noise
-Cox processes (4.2) and the Matérn cluster pair correlation (5.4), corollaries of the Lean-named
-product densities; the Neyman–Scott process as a Poisson cluster process and the general
-Neyman–Scott pair correlation (5.2), corollaries of the Lean-named cluster statements.
+Cox processes where `0 < ρ(x)ρ(y) < ∞` (4.2) and the Matérn cluster pair correlation for `ακ > 0`
+(5.4), corollaries of the Lean-named product densities; the Neyman–Scott process as a Poisson
+cluster process and the general Neyman–Scott pair correlation (5.2), corollaries of the Lean-named
+cluster statements.
+
+The one Tau Ceti import serves the `#check` of
+`ProbabilityTheory.HasLaw.integral_mul_mul_mul_sub_multivariateGaussian`, the Isserlis step of 2.2
+(StandardDistributions §5.3).
 
 Two declarations are proved here: the copied supporting lemma `map_sub_add_eq_map_map_sub`, and
 `logGaussianCox_parameters_injective`, a Check of 3.2 on the parametrisation rather than a target,
@@ -372,7 +380,8 @@ theorem measure_count_eq_zero_of_isCoxOnWindows [IsProbabilityMeasure P]
 /-! ### 1.2 Product densities -/
 
 /-- 1.2. The **pair correlation function** of a first and a second product density, with the
-convention `a/0 = 0`: `g(x, y) = ρ₂(x, y)/(ρ(x)ρ(y))` where `ρ(x)ρ(y) ≠ 0`, and `0` elsewhere. -/
+convention `a/0 = 0`: `g(x, y) = ρ₂(x, y)/(ρ(x)ρ(y))` where `ρ(x)ρ(y) ≠ 0`, and `0` elsewhere.
+Where `ρ(x)ρ(y) = ∞` the quotient is `0` in `ℝ≥0∞`, whatever `ρ₂(x, y)` is. -/
 def pairCorrelationOf (ρ : (Fin 1 → S) → ℝ≥0∞) (ρ₂ : (Fin 2 → S) → ℝ≥0∞) (x y : S) : ℝ≥0∞ :=
   if ρ (fun _ => x) * ρ (fun _ => y) = 0 then 0 else ρ₂ ![x, y] / (ρ (fun _ => x) * ρ (fun _ => y))
 
@@ -428,6 +437,25 @@ its director is invariant under translation. -/
 theorem isStationary_iff_of_isCoxOnWindows [IsProbabilityMeasure P]
     {Λ : Ω → LocallyFiniteMeasure (E d)} {N : Ω → PointMeasure (E d)} (h : IsCoxOnWindows P Λ N) :
     IsStationary P N ↔ VAddInvariantMeasure (E d) (LocallyFiniteMeasure (E d)) (P.map Λ) := by
+  sorry
+
+/-- 1.5. **Laplace-functional criterion for mixing**: a random measure `Λ` on `E d` whose law is
+translation invariant is mixing iff `𝔼 exp(-∫ g₁ dΛ - ∫ g₂ d(x +ᵥ Λ)) → L[g₁] L[g₂]` as `x` leaves
+compact sets, for all measurable bounded `g₁, g₂ ≥ 0` vanishing off a compact set. -/
+theorem mixing_iff_tendsto_laplaceFunctional [IsProbabilityMeasure P]
+    {Λ : Ω → LocallyFiniteMeasure (E d)} (hΛ : Measurable Λ)
+    (hst : VAddInvariantMeasure (E d) (LocallyFiniteMeasure (E d)) (P.map Λ)) :
+    (∀ A B : Set (LocallyFiniteMeasure (E d)), MeasurableSet A → MeasurableSet B →
+      Tendsto (fun x : E d => (P.map Λ).real (A ∩ (x +ᵥ ·) ⁻¹' B)) (cocompact (E d))
+        (𝓝 ((P.map Λ).real A * (P.map Λ).real B))) ↔
+      ∀ g₁ g₂ : E d → ℝ≥0∞, Measurable g₁ → Measurable g₂ →
+        (∃ C : ℝ≥0, ∀ y, g₁ y ≤ C ∧ g₂ y ≤ C) →
+        (∃ K : Set (E d), IsCompact K ∧ ∀ y ∉ K, g₁ y = 0 ∧ g₂ y = 0) →
+        Tendsto (fun x : E d => ∫⁻ ω, (expNeg ((∫⁻ y, g₁ y ∂(Λ ω : Measure (E d))) +
+            ∫⁻ y, g₂ y ∂((x +ᵥ Λ ω : LocallyFiniteMeasure (E d)) : Measure (E d))) : ℝ≥0∞) ∂P)
+          (cocompact (E d))
+          (𝓝 (laplaceFunctional P (fun ω => (Λ ω : Measure (E d))) g₁ *
+            laplaceFunctional P (fun ω => (Λ ω : Measure (E d))) g₂)) := by
   sorry
 
 /-- 1.5. **Mixing of a Cox process**: a stationary Cox process on `E d` is mixing iff the law of
@@ -891,5 +919,6 @@ end Layer5Kernels
 #check @MeasureTheory.VAddInvariantMeasure
 #check @Filter.cocompact
 #check @ErgodicVAdd
+#check @ProbabilityTheory.HasLaw.integral_mul_mul_mul_sub_multivariateGaussian
 
 end TauCetiRoadmap.SpatialCoxAndClusterProcesses
