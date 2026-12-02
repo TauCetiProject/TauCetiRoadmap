@@ -1,6 +1,6 @@
 # Roadmap: serial, biserial, Brauer graph and gentle algebras
 
-**Summary.** Develop the representation theory of Nakayama, biserial, special biserial, string, Brauer tree, Brauer graph, gentle and clannish algebras. The main goals are the classification and representation-finiteness of Artinian serial rings; quiver-and-relation descriptions of elementary Nakayama algebras and of basic biserial algebras; the classification of special-biserial modules by strings, bands and exceptional projective-injectives, together with explicit homomorphism spaces; and the tameness of biserial algebras. Functorial filtrations provide a reusable proof method. Brauer graphs connect symmetric special biserial algebras to cyclic-defect blocks, while trivial extensions connect them to gentle algebras. Homotopy strings and bands give the derived classification and derived tameness of gentle algebras. Dihedral group algebras and blocks supply further examples.
+**Summary.** Develop the representation theory of Nakayama, biserial, special biserial, string, Brauer tree, Brauer graph, gentle and clannish algebras. The main goals are the classification and representation-finiteness of Artinian serial rings; quiver-and-relation descriptions of elementary Nakayama algebras and of basic biserial algebras; the classification of special-biserial modules by strings, bands and exceptional projective-injectives, together with explicit homomorphism spaces; and the tameness of special biserial algebras. Functorial filtrations provide a reusable proof method. Brauer graphs connect symmetric special biserial algebras to cyclic-defect blocks, while trivial extensions connect them to gentle algebras. Homotopy strings and bands give the derived classification and derived tameness of gentle algebras. Dihedral group algebras and blocks supply further examples.
 
 The inputs come from quiver representations, Artin-algebra theory, modular block theory and homological algebra. The ordinary special-biserial module classification is developed for elementary algebras over an arbitrary field. The serial-ring results extend beyond algebras over fields. Algebraic closure is imposed separately on the biserial structure and classical tameness theorems, rather than globally.
 
@@ -199,7 +199,7 @@ Source: [VFCB98, Corollary 3].
 
 *Needs:* Layers 0.1 and 2.1; ordinary quivers, radicals and the intrinsic two-sided biserial predicate. The proof does not depend on string/band classification or tameness.
 
-## Layer 6: tameness of special biserial and biserial algebras
+## Layer 6: tameness from strings, bands and socle quotients
 
 ### 6.1 From bands to tame families
 
@@ -207,15 +207,15 @@ Over algebraically closed 𝕜, turn the constructors of Layer 4 into the famili
 
 Source: [WW85], with the explicit family construction from [BR87, §1] and [CB18, §1].
 
-### 6.2 Deformation and the general biserial theorem
+### 6.2 Socle quotients of self-injective algebras
 
-Formalize the transfer theorem in the form needed for relations. Let C be a finite-dimensional algebra, X an irreducible affine variety, and f₁,…,fᵣ : X → C regular maps. Put Aₓ = C/(f₁(x),…,fᵣ(x)). If Aₓ₀ is tame and on a dense open subset U all Aₓ are isomorphic to a fixed algebra A, then A is tame. Construct the family of quotient module conditions and the geometric representation-type argument establishing transfer. Quotient dimensions need not be constant on all of X.
+For a finite-dimensional self-injective algebra A over any field, prove that every indecomposable nonprojective module is annihilated by soc A. Indeed, if soc A acts nontrivially on M, there is a map from an indecomposable projective P to M nonzero on soc P. The socle of P is simple and essential, so the map is injective; self-injectivity splits it, making an indecomposable M projective.
 
-Use the bisected presentation to construct the deformation to special biserial algebras and apply the transfer theorem. Prove the headline result: **every finite-dimensional biserial algebra over an algebraically closed field is tame** (`isTame_of_isBiserial`), including nonbasic algebras by Morita invariance.
+Over algebraically closed 𝕜, conclude that A is tame if and only if A/soc A is tame. One direction is passage to a quotient; the other inflates the quotient's tame families and adds the finitely many indecomposable projectives as exceptions. Thus self-injective algebras with isomorphic socle quotients have the same tameness status. For a symmetric special biserial algebra, Layer 2.2 shows that A/soc A is a string algebra. Layer 10 uses this criterion for the explicit socle deformations in the dihedral-block presentations.
 
-Sources: [CB95, main biserial theorem and Theorem B]. The relations formulation and the biserial application are also recorded in [Schr, Theorems 15.49 and 15.51].
+Source: [ES20, introduction, §2 and the proof of Proposition 6.2(v)] for the socle-quotient comparison and its application. The argument above uses projective-injective modules and tame families directly.
 
-*Needs:* Layers 0.2, 4 and 5; affine varieties and regular matrix maps. The specialized relations-transfer interface is owned here.
+*Needs:* Layers 0.1–0.2, 2.2 and 4; simple essential socles of indecomposable projective-injectives, quotient inflation and polynomial families. No deformation-transfer or tame–wild theorem is an input.
 
 ## Layer 7: Brauer graph and Brauer tree algebras
 
@@ -289,7 +289,7 @@ Sources: [CB88], [CB89]; [H21, §1.2.2, Theorems 5.50 and 6.10] for the arbitrar
 Work over an algebraically closed field of characteristic p and a finite group G. A defect group belongs to a block B of 𝕜G. Use the existing block and defect-group objects; do not attach a single defect group to an arbitrary whole group algebra.
 
 1. **Cyclic defect.** If B has a nontrivial cyclic defect group D, construct its Brauer tree and prove its basic algebra is the associated Brauer tree algebra. The number e of edges is the number of simple B-modules and the exceptional multiplicity is (|D|−1)/e. Recover the projective radical branches and the representation-finiteness of B. A defect-zero block is a matrix algebra and is handled separately. Sources: [D66, Theorem 1] for the character/tree data; [J69] for module structure, with [Ku68] treating projectives in the cyclic-Sylow setting; [Zim, §3.1, Theorem 3.2] for the synthesis.
-2. **Dihedral defect.** In characteristic two, prove that blocks with dihedral defect groups are biserial and hence tame. Translate the quiver-and-relation presentations into Layer 5, retaining socle-deformation parameters when they occur. Do not infer special biseriality merely from being a socle deformation of a special biserial algebra. Sources: [E90, the dihedral-type classification]; for blocks with at least two simple modules, [ES20, Theorem 8.1, Theorem 2 and Corollary 3] give the chain strict dihedral type ⇒ generalized dihedral type ⇒ biserial. Treat the one-simple-module presentations from [E90] separately. Check biseriality from the presentations using Layer 5.
+2. **Dihedral defect.** In characteristic two, prove that blocks with dihedral defect groups are biserial and tame. Translate the quiver-and-relation presentations into Layer 5, retaining socle-deformation parameters when they occur. Do not infer special biseriality merely from being a socle deformation of a special biserial algebra. Sources: [E90, the dihedral-type classification]; for blocks with at least two simple modules, [ES20, Theorem 8.1, Theorem 2 and Corollary 3] give the chain strict dihedral type ⇒ generalized dihedral type ⇒ biserial. Treat the one-simple-module presentations from [E90] separately. Check biseriality from the presentations using Layer 5. For tameness, use the same presentations to identify the socle quotient with that of a symmetric special biserial algebra and apply Layers 6.1–6.2; [ES20, Proposition 6.2(ii), (iii), (v), and §8] supplies this comparison in the nonlocal cases. The finite projective exceptions are retained, so this argument does not require the general biserial-tameness theorem.
 3. **Concrete group algebras.** For a cyclic group C of order pʳ, prove 𝕜C ≅ 𝕜[x]/(x^(pʳ)), with x=g−1, and recover all indecomposables from Layer 1. In characteristic two, for a dihedral group D of order 2ʳ, r≥3, put q=2ʳ⁻² and prove
 
        𝕜D ≅ 𝕜⟨x,y⟩/(x², y², (xy)ᑫ−(yx)ᑫ).
@@ -346,9 +346,9 @@ Sources: [PS91] for the original derived-tame result, [BM03] for the explicit cl
 
 ## Scope and ownership
 
-This is a sub-roadmap of RepresentationTheory. It owns the serial/biserial predicates, finite-dimensional tame-family interface, word and filtration constructions, the special-biserial classification and homomorphism description, the clannish classification, Brauer graph constructors, and the gentle derived classification. The general biserial tameness proof has its own layer; a string/band classification of all biserial algebras is not asserted.
+This is a sub-roadmap of RepresentationTheory. It owns the serial/biserial predicates, finite-dimensional tame-family interface, word and filtration constructions, the special-biserial classification and homomorphism description, the clannish classification, Brauer graph constructors, the socle-quotient criterion for self-injective algebras, and the gentle derived classification. A string/band classification of all biserial algebras is not asserted.
 
-The general theories of projective covers, Krull–Schmidt decomposition, Auslander–Reiten duality, Morita equivalence, quiver representations, blocks and defect groups remain with their existing owners. No blanket reimplementation of those theories is intended. Full Auslander–Reiten quiver descriptions, derived-equivalence classification of Brauer trees or graphs, Geiß's general algebra-law degeneration theorem, surface models, skew-gentle and semilinear clannish algebras, and infinite-dimensional string-module classification are outside this roadmap. Classical clannish algebras themselves are included; “clannish” is not silently replaced by “gentle.”
+The general theories of projective covers, Krull–Schmidt decomposition, Auslander–Reiten duality, Morita equivalence, quiver representations, blocks and defect groups remain with their existing owners. No blanket reimplementation of those theories is intended. General biserial tameness, deformation-transfer theorems and the tame–wild dichotomy are outside this roadmap, as are full Auslander–Reiten quiver descriptions, derived-equivalence classification of Brauer trees or graphs, surface models, skew-gentle and semilinear clannish algebras, and infinite-dimensional string-module classification. Classical clannish algebras themselves are included; “clannish” is not silently replaced by “gentle.”
 
 Existing special cases are comparison targets: [StablePeriodicCurved §8.2](../../StablePeriodicCurved/README.md) already specifies truncated-polynomial modules and stable morphisms; [ZigzagPreprojective Layers 1–2](../../ZigzagPreprojective/README.md#layer-1-strict-ordinary-and-skew-zigzag-algebras) supply the type-A zigzag/Brauer-line family. [ModularCharactersAndBlocks](../ModularCharactersAndBlocks/README.md) explicitly leaves cyclic-defect structure and Brauer trees outside its scope; Layer 10 supplies that extension.
 
@@ -393,7 +393,6 @@ Use existing native constructions wherever their types give these contracts. The
 - **[CB18]** W. Crawley-Boevey, *Classification of modules for infinite-dimensional string algebras*, Trans. Amer. Math. Soc. 370 (2018), 3289–3313. Theorems 1.1–1.4, §§4 and 6–10. [Author version](https://www.math.uni-bielefeld.de/~wcrawley/string-revised.pdf).
 - **[VFCB98]** R. Vila-Freyer and W. Crawley-Boevey, *The structure of biserial algebras*, J. London Math. Soc. (2) 57 (1998), 41–54. Main Theorem and Corollary 3. [DOI](https://doi.org/10.1112/S0024610798005821).
 - **[CB95]** W. Crawley-Boevey, *Tameness of biserial algebras*, Arch. Math. 65 (1995), 399–407. [DOI](https://doi.org/10.1007/BF01198070).
-- **[Schr]** J. Schröer, *FD-Atlas*, §§7 and 15; Theorems 15.49 and 15.51 for relations deformations and biserial algebras. [Author PDF](https://www.math.uni-bonn.de/people/schroer/fd-atlas-files/FD_Atlas.pdf).
 - **[S15]** S. Schroll, *Trivial extensions of gentle algebras and Brauer graph algebras*, J. Algebra 444 (2015), 183–200. Theorems 1.1–1.3. [arXiv:1405.6419v3](https://arxiv.org/abs/1405.6419v3).
 - **[S18]** S. Schroll, *Brauer graph algebras*, in *Homological Methods, Representation Theory, and Cluster Algebras*, Springer, 2018. Locators use [arXiv:1612.00061v3](https://arxiv.org/abs/1612.00061v3), especially §§1–3.
 - **[PS91]** Z. Pogorzały and A. Skowroński, *Self-injective biserial standard algebras*, J. Algebra 138 (1991), 491–504. Trivial extensions and derived tameness; see also [S18, Theorem 3.3] and [BDF09, Theorem 2.7].
@@ -404,7 +403,7 @@ Use existing native constructions wherever their types give these contracts. The
 - **[Ku68]** H. Kupisch, *Projektive Moduln endlicher Gruppen mit zyklischer p-Sylow-Gruppe*, J. Algebra 10 (1968), 1–7.
 - **[Zim]** A. Zimmermann, *Structure of blocks with cyclic defect group and Green correspondence*, lecture notes, §3.1, Theorem 3.2. [Author PDF](https://www.lamfa.u-picardie.fr/alex/anale1.pdf).
 - **[E90]** K. Erdmann, *Blocks of Tame Representation Type and Related Algebras*, Lecture Notes in Mathematics 1428, Springer, 1990. The dihedral-type presentations and tables. [DOI](https://doi.org/10.1007/BFb0084003).
-- **[ES20]** K. Erdmann and A. Skowroński, *Algebras of generalized dihedral type*, Nagoya Math. J. 240 (2020). Theorem 2, Corollary 3 and §8, especially Theorem 8.1 for nonlocal dihedral blocks. [DOI](https://doi.org/10.1017/nmj.2019.1).
+- **[ES20]** K. Erdmann and A. Skowroński, *Algebras of generalized dihedral type*, Nagoya Math. J. 240 (2020). Theorem 2, Corollary 3, Proposition 6.2(ii), (iii), (v), and §8, especially Theorem 8.1 for nonlocal dihedral blocks. [DOI](https://doi.org/10.1017/nmj.2019.1).
 - **[BM03]** V. Bekkert and H. A. Merklen, *Indecomposables in derived categories of gentle algebras*, Algebr. Represent. Theory 6 (2003), 285–302. [DOI](https://doi.org/10.1023/A:1025142023594).
 - **[BD17]** I. Burban and Yu. Drozd, *On the derived categories of gentle and skew-gentle algebras: homological algebra and matrix problems*, [arXiv:1706.08358v1](https://arxiv.org/abs/1706.08358v1), 2017. Theorems 6.11, 6.12 and 6.20.
 - **[BDF09]** V. Bekkert, Yu. Drozd and V. Futorny, *Derived tame local and two-point algebras*, J. Algebra 322 (2009), 2433–2448. Definition 1.1 and Theorem 2.7. [Author version](https://imath.kiev.ua/~drozd/two-point.pdf).

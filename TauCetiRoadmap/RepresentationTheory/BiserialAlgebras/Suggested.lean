@@ -14,7 +14,7 @@ mathematical content; `sorry` marks theorem targets, not implemented proofs.
 The prototypes cover the intrinsic serial-ring theorem and representation-finiteness (Layer 1),
 elementary admissible presentations (Layer 0), the Nakayama quiver criterion (Layer 1), the
 special-biserial and gentle conditions (Layer 2), the bisected-presentation characterization
-(Layer 5), and special-biserial and biserial tameness (Layer 6). The matrix formulation of
+(Layer 5), and special-biserial tameness (Layer 6). The matrix formulation of
 tameness in Layer 0 is an explicit carrier for the usual bimodule-family definition; its
 comparison with the module-category formulation is part of that layer.
 
@@ -268,18 +268,12 @@ def IsTame : Prop :=
       ∃ i, ∃ (t : k) (g : (Matrix (Fin d) (Fin d) k)ˣ),
         ∀ a, ρ a * g = g * (F i a).map (Polynomial.eval t)
 
-/-- Layer 6.1: construct tame families from the string/band classification.
-This is an input to the deformation proof of `isTame_of_isBiserial` in Layer 6.2;
-deriving it from that later theorem would reverse the required dependency. -/
+/-- Layer 6.1: construct tame families directly from the string/band classification,
+including the finite list of exceptional projective-injectives. -/
 theorem isTame_of_special [IsAlgClosed k] (Q : Type u) [Quiver Q] [Fintype Q]
     [∀ i j : Q, Fintype (i ⟶ j)] (I : Ideal (TauCeti.pathAlgebra k Q)) [I.IsTwoSided]
     (hI : IsSpecialBiserialPresentation I) :
     IsTame k (TauCeti.pathAlgebra k Q ⧸ I) := sorry
-
-/-- Layer 6.2: Crawley-Boevey's biserial tameness theorem, using
-`isTame_of_special` and deformation transfer. Finite representation type is included. -/
-theorem isTame_of_isBiserial [IsAlgClosed k] [FiniteDimensional k A]
-    (hA : IsBiserial A) : IsTame k A := sorry
 
 end Tameness
 
