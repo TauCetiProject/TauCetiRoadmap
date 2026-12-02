@@ -532,7 +532,7 @@ a ball containing the closed domain.
 - Negative control (eventually, not always): on ℓ², A = I, T = −c vvᵀ with c = 1/v₁² = π²/6 ≈
   1.6449: A + T is injective (its eigenvalue on v is 1 − c ≈ −0.645) but the first Galerkin matrix
   is 0, singular; the inf-sup constants for n = 2, 3, 10 are 0.25, 0.361, 0.550 (they are
-  |1 − Σ_{k ≤ n} k⁻²|, whatever the truncation).
+  |1 − (1⁻² + 2⁻² + ⋯ + n⁻²)|, whatever the truncation).
 - Negative control: T = −A gives A + T = 0, not injective, and no Galerkin equation is solvable
   for u ≠ 0; the injectivity hypothesis cannot be dropped.
 
