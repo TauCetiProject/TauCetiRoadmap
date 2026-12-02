@@ -17,7 +17,7 @@ Fontaine's map (`WittVector.fontaineTheta`), `ℂ_p` (`PadicComplex`) and proper
 (`TauCeti.Perfectoid.IsIntegralPerfectoid`). Neither has test rings, the category of `p`-adic tests
 (products of `p`-complete absolutely integrally closed valuation rings over the integers of `ℂ_p`),
 the cohomology `Vⁿ(Y)`, charted schemes, or the period rings `A_max` and `B_max` of
-CrystallineRepresentationsAndKisinModules §1.3.
+PadicPeriodRings §4.1.
 
 * The primitive comparison (5.2): it needs test rings, `p`-adic tests with their tilts, schemes
   charted over a field, and the cohomology of points on tests with the tilted coefficients
