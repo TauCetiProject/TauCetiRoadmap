@@ -1737,7 +1737,7 @@ of `Y′`) for all outer variables `(ξ, y)` with `y_0 ∈ J_M` and `y_m = 1`:
 
 *Needs:* 2.15, 2.19, 3.1, 3.14, 3.15, 3.16.
 
-### 3.19 The tensor of evaluated data
+### 3.19 The cut sum of evaluated data
 
 *Origin:* particular to this proof: the tensor of data for the upper chain that the unfolding produces, its
 invariance, the identity (b) that it gives, and its expansion in glued vacua.
@@ -1746,7 +1746,7 @@ invariance, the identity (b) that it gives, and its expansion in glued vacua.
 double-lift chain; 3.18 (b) sums it over the cuts, which is linear in the tensor; invariance by the equivariance of the finite
 evaluation (3.8 (c)) and of the cut sum (3.16 (b)); admissibility by 3.12 and 3.16 (c).
 
-Let `ϑ` be a tame character. The *tensor of evaluated data*, which [ShortProof] calls `New.Data.seesawDatum`, is
+Let `ϑ` be a tame character. The *cut sum of evaluated data*, which [ShortProof] calls `New.Data.seesawDatum`, is
 `φ_ϑ := Σ_m(c ↦ ⊗_{i≤ϱ} evaluated datum of pair i at representatives of c)`, a tensor of data for the `ϱ + 1`
 double lifts `X_{2i} → X_{2i+1} → X_{2i+2}`. (a) `φ_ϑ` is jointly invariant for `ϑ`. (b) For `t` and an archimedean point `g` of `U(Y_0)` there is `c_{g,t} ∈ ℂ` with
 `ι_m^ϑ ∘ ⋯ ∘ ι_1^ϑ(𝒫_{g,t}φ) = c_{g,t}·res(C_m(φ_ϑ)φ)` for every tame character `ϑ` and every `φ ∈ 𝒮_X^{ram}`. (c) There is
