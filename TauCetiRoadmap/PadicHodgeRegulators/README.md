@@ -99,7 +99,8 @@ Kato2004 §§9.1–9.3 gives the same field convention and direct dual map.
 *Needs:* PadicPeriodRings §§2–4; ArithmeticGaloisDuality §R02.1.2 and its supplier PerfectoidTowers §P9.0
 for continuous cochains and inverse-limit comparisons on their stated domains; DerivedModuleAlgebra §1.T.1
 for the Milnor sequence of towers of complexes; NoncommutativeAndEquivariantIwasawa §F.6 for the finite-field
-specialization only. These are profinite-group constructions with no finite-`K` assumption. Lifting along
+specialization only. The cochain and limit machinery from ArithmeticGaloisDuality, PerfectoidTowers and
+DerivedModuleAlgebra has no finite-`K` assumption. Lifting along
 finite discrete surjections does not itself give sections of the period maps: those sections and the required
 period-specific limit and vanishing hypotheses remain targets of this section and §1.4.
 
@@ -2465,7 +2466,7 @@ Use `TauCeti.teichmuller 𝒪[K]`, `TauCeti.unitsMap_residue_teichmuller` and `T
 
 ### From TauCetiRoadmap.PadicPeriodRings and the local cohomology suppliers
 
-From PadicPeriodRings §§1.5,4.1–4.3 consume B_cris, B_dR, B_e, D_cris, D_dR and the underlying fundamental exact sequence. From FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 consume the finite-K comparison contracts, continuous nonequivariant sections and additional period sequences; continuous cohomology comes from ArithmeticGaloisDuality §R02.1.2. From NoncommutativeAndEquivariantIwasawa §F.6 consume the normalized finite complex, its H⁰ and H¹_f comparisons, the exponential kernel sequence, dual exponential, ordered adjunction, coefficient change and restriction/corestriction functoriality. Its crystalline exact fragment is
+From PadicPeriodRings §§1.5,4.1–4.3 consume B_cris, B_dR, B_e, D_cris, D_dR and the underlying fundamental exact sequence. From FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 consume the finite-K comparison contracts, continuous nonequivariant sections and additional period sequences; continuous cohomology comes from ArithmeticGaloisDuality §R02.1.2, with PerfectoidTowers §P9.0 for cochains into inverse limits and DerivedModuleAlgebra §1.T.1 for the Milnor sequence, on their stated domains. Period-specific sections and limit hypotheses remain targets of §§1.0 and 1.4. From NoncommutativeAndEquivariantIwasawa §F.6 consume the normalized finite complex, its H⁰ and H¹_f comparisons, the exponential kernel sequence, dual exponential, ordered adjunction, coefficient change and restriction/corestriction functoriality. Its crystalline exact fragment is
 
 ```text
 0 → H⁰(K,V) → D_cris(V)
@@ -2864,7 +2865,7 @@ Page numbers refer to the linked versions: journal numbering for journal PDFs, p
 - **Ara2003**: Amnon Besser, [p-adic Arakelov theory](https://arxiv.org/abs/math/0301029v1). arXiv:math/0301029v1; published J. Number Theory 111 (2005).
 - **BZ2017**: Amnon Besser, Sarah Livia Zerbes, [Vologodsky integration on curves with semi-stable reduction](https://arxiv.org/abs/1711.06950v1). arXiv:1711.06950v1 (19 November 2017).
 - **Besser2000**: Amnon Besser, [Syntomic regulators and p-adic integration I: rigid syntomic regulators](https://www.math.bgu.ac.il/~bessera/reg/reg.ps.gz). Public author PostScript; Israel J. Math. 120 (2000), 291–334.
-- **Kato1993**: Kazuya Kato, [Lectures on the approach to Iwasawa theory for Hasse–Weil L-functions via B_dR. I](https://doi.org/10.1007/BFb0084729), Arithmetic algebraic geometry (Trento, 1991), Lecture Notes in Math. 1553 (1993), 50–163, Chapter II, p. 115 (base-field convention), Proposition 1.2.3, p. 119 (cup product with log χ), Definition 1.2.4 and §1.2.5, p. 120 (definition and topology), §§1.2.6–1.2.7, p. 121 (proof), §§1.3.3–1.3.4, pp. 122–123 (exponential), and Theorem 1.4.1(4), p. 124 (duality, under the finite-residue-field hypothesis introduced there). Locators use the printed pagination, checked against the scanned typescript.
+- **Kato1993**: Kazuya Kato, [Lectures on the approach to Iwasawa theory for Hasse–Weil L-functions via B_dR. I](https://doi.org/10.1007/BFb0084729), Arithmetic algebraic geometry (Trento, 1991), Lecture Notes in Math. 1553 (1993), 50–163, Chapter II, p. 115 (base-field convention), Proposition 1.2.3, p. 119 (cup product with log χ), Definition 1.2.4 and §1.2.5, p. 120 (definition and topology), §§1.2.6–1.2.7, p. 121 (proof), §§1.3.3–1.3.4, pp. 122–123 (exponential), and Theorem 1.4.1(4), p. 124 (duality, under the finite-residue-field hypothesis introduced there). Locators use the printed pagination.
 - **Kato2004**: Kazuya Kato, [p-adic Hodge theory and values of zeta functions of modular forms](https://numdam.org/item/AST_2004__295__117_0.pdf), Astérisque 295 (2004), 117–290, §§9.1–9.3, pp. 186–188 (complete discretely valued base with perfect residue field, de Rham representations and the direct dual-exponential construction).
 - **BK1990**: Spencer Bloch and Kazuya Kato, [L-functions and Tamagawa numbers of motives](https://virtualmath1.stanford.edu/~conrad/BSDseminar/refs/BKTamagawa.pdf). Public seminar scan; Grothendieck Festschrift I (1990), 333–400.
 - **EN2016**: Veronika Ertl and Wiesława Nizioł, [Syntomic cohomology and p-adic motivic cohomology](https://arxiv.org/pdf/1603.01705v2). arXiv:1603.01705v2; locators use this version.
