@@ -322,10 +322,10 @@ library and from other roadmaps.
   modulus, zero symmetry for all characters, the theta series of a character, zero density for
   quadratic twists and a prime twist without zeros in a box.
 - [**Theta functions and units of CM lattices**](ThetaFunctionsAndUnitsOfCMLattices/README.md):
-  complex multiplication as used: CM lattices and their classes, the sigma and theta functions of a
-  CM lattice, the Galois action on their Taylor coefficients, the formal group and its Lubin–Tate
-  property at every prime, duplication formulas, the Kronecker limit formula and the Chowla–Selberg
-  class mean, integrality and unit properties.
+  complex multiplication as used: CM lattices and their classes, the reduced theta function and the
+  theta function of a CM lattice, the Galois action on their Taylor coefficients, the formal group
+  and its Lubin–Tate property at every prime, duplication formulas, the Kronecker limit formula and
+  the Chowla–Selberg class mean, integrality and unit properties.
 - [**Roadmap: idelic reciprocity, cocycle counts and cyclotomic class groups**](IdelicReciprocityCountsAndCyclotomicClassGroups/README.md):
   what the route needs beyond the class field theory already in the library: the link between
   places of a fixed algebraic closure and completions, the cocycle counts replacing duality and the

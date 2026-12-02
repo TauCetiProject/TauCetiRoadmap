@@ -22,6 +22,10 @@ why it cannot.
 * The measures that the second moment of Poincaré series uses: the compact-dual Haar measure
   (1.2), the polar formula for the Gram map (1.3), the big cell (2.4) and the fibre measure on
   frames (2.7).
+* The comparisons with the standard theory: `c_λ` as the lowest-`K`-type coefficient of the
+  discrete series `π_λ` (9.3), the `π_λ`-isotypic part cut out by `π(e_λ)` (9.4), the formal degree
+  and the character of `π_λ` (9.5), the cusp condition for its `K`-finite coefficients (9.7), and
+  the `π_λ`-isotypic part of the completed Fock space of an oscillator pair (9.9).
 
 None of the headlines after the first is statable at the pins without definitions that this file
 does not make. Mathlib has, at the pin, the unitary group `Matrix.unitaryGroup` of the standard
@@ -38,6 +42,8 @@ the pinned Tau Ceti has a fermionic Fock space of `gl n` (a Clifford algebra), n
 of the oscillator representation of `U(p, q)`. 2.4 is a statement about matrices over a ring with
 involution, but it needs the split form `J_T`, the unipotent group `𝖴`, the floor group `H_ϱ` and
 the Weyl elements of README 2.1, which take more than a few lines to write out as hypotheses.
+The comparisons of Layer 9 need, besides `U(J)` and `c_λ`, the discrete series `π_λ` of `U(p, q)`
+with its lowest `K`-type, formal degree and character, which neither pinned library has.
 -/
 
 namespace TauCetiRoadmap.ShortGRH.HolomorphicDiscreteSeriesOfUnitaryGroups
