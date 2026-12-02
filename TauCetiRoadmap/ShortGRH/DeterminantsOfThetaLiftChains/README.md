@@ -1376,12 +1376,13 @@ diagonal, a path datum on the new path.
 *Origin:* particular to this proof: the period of a path datum is carried from the first path to the last by `m²` turns,
 each with a constant whose modulus is a ratio of Hecke values.
 
-*Method of the formal proof:* a diagonal turn takes three steps. By the proportionality of periods, the period is
-first rewritten as an integral over the group of `Ỹ^{j+1}_j = Y^{j+1}_j`, the one space that the old and the new
-path share; the added line enters there through its own theta kernel. The flip of the pair of the line and the
-square law of 3.12 then interchange the lift and the transposed lift, and the proportionality of periods, applied
-again, returns a period on the new path. For (b), compose along the turns of 5.1, starting from the last path; the
-constants multiply.
+*Method of the formal proof:* a diagonal turn takes three steps. By the proportionality of periods, the
+proportionality of the periods on the old path is first reduced to that of integrals over the group of
+`Ỹ^{j+1}_j = Y^{j+1}_j`, the one space that the old and the new path share; the added line enters there through its
+own theta kernel. The flip of the pair of the line and the square law of 3.12 then interchange the lift and the
+transposed lift, and the proportionality of periods, applied again, derives the proportionality of the integrals so
+obtained from that of the periods on the new path. For (b), compose along the turns of 5.1, starting from the last
+path; the constants multiply.
 
 (a) For `i, j < m` there are `c(ϑ) ≠ 0` of modulus `R^turn_{ij}` up to a norm power such that every turn at `(i, j)`
 transfers periods with factor `#(O_E/𝔪(ϑ))^{2n_m}` and constants `c`.
