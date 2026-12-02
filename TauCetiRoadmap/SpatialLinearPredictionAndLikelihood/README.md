@@ -1070,8 +1070,8 @@ Every result that is not listed in a layer belongs to the
 
 ### From Mathlib
 
-- **Probability:** `IsGaussianProcess`, `multivariateGaussian`, `stdGaussian`, `gaussianReal`,
-  `HasLaw`, `IndepFun`, `condDistrib`, `cov[·, ·; ·]`, `Var[·; ·]`, conditional expectation
+- **Probability:** `IsGaussianProcess`, `multivariateGaussian`, `stdGaussian`, `condDistrib`,
+  `cov[·, ·; ·]`, `Var[·; ·]`, conditional expectation
   `P[X | m]` and conditional variance `Var[X; P | m]` with
   `integral_condVar_add_variance_condExp`, `TendstoInDistribution`;
   `tendstoInDistribution_iff_tendstoInDistribution_inner` (the Cramér–Wold theorem, for random
@@ -1079,16 +1079,18 @@ Every result that is not listed in a layer belongs to the
   inequality), `Measure.infinitePi` (products of probability measures) and
   `ProbabilityTheory.stdGaussian_map` (invariance of `stdGaussian` under linear isometries), for
   7.1.
-- **Analysis:** `Lp` with `MemLp.toLp`, `Fintype.linearCombination` with
-  `Fintype.range_linearCombination`, `Submodule.starProjection`,
-  `Submodule.starProjection_minimal`, `Submodule.norm_eq_iInf_iff_real_inner_eq_zero`; `RKHS`
-  and `RKHS.kerFun`; `fderiv`, `iteratedFDeriv`, `HasFDerivAt`, `ContDiffOn`, `Metric.ball`,
-  `Asymptotics.IsBigO`.
+- **Analysis:** `Fintype.linearCombination` with `Fintype.range_linearCombination`,
+  `Submodule.starProjection`, `Submodule.starProjection_minimal`,
+  `Submodule.norm_eq_iInf_iff_real_inner_eq_zero`; `RKHS` and `RKHS.kerFun`; `fderiv`,
+  `iteratedFDeriv`, `HasFDerivAt`.
 - **Logic:** `Classical.epsilon` and `Classical.epsilon_spec`, for the chosen predictors.
-- **Matrices:** `Matrix.fromBlocks`, `Matrix.inv`, `Matrix.PosDef`, `Matrix.PosSemidef`,
-  `Matrix.IsHermitian.eigenvalues`, `Matrix.charpoly`, `Matrix.toEuclideanLin`, `CFC.sqrt`, the
-  operator norm in the scope `Matrix.Norms.L2Operator`; `Matrix.add_mul_mul_inv_eq_sub` (the
-  Woodbury identity), for 4.2.
+- **Matrices:** `Matrix.fromBlocks`, `Matrix.IsHermitian.eigenvalues`, `CFC.sqrt`, the operator
+  norm in the scope `Matrix.Norms.L2Operator`; `Matrix.add_mul_mul_inv_eq_sub` (the Woodbury
+  identity), for 4.2.
+- The statements also use Mathlib's basic vocabulary, as it stands: laws and independence of
+  random variables, real Gaussian laws, square-integrable functions, balls, smoothness on a set,
+  big-O, matrix inverses, positive (semi)definite matrices, characteristic polynomials and the
+  Euclidean linear map of a matrix.
 
 ### From Tau Ceti
 

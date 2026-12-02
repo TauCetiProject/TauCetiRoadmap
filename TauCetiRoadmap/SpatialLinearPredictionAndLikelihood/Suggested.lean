@@ -94,6 +94,7 @@ end LocalCopies
 
 /-! ## Upstream declarations consumed -/
 
+-- Lemmas the proof routes use.
 #check @TauCeti.Probability.condDistrib_multivariateGaussian
 #check @EuclideanSpace.gaussianCondMean_of_posDef
 #check @Matrix.gaussianCondCov_of_posDef
@@ -104,44 +105,37 @@ end LocalCopies
 #check @TauCeti.Probability.multivariateGaussian_eq_withDensity
 #check @TauCeti.Probability.map_affine_multivariateGaussian
 #check @TauCeti.Probability.mgf_sum_mul_sq_pi_gaussianReal
+#check @TauCeti.brouwerFixedPoint_compactConvex_continuousOn
 #check @ProbabilityTheory.integral_condVar_add_variance_condExp
 #check @Submodule.norm_eq_iInf_iff_real_inner_eq_zero
 #check @Submodule.starProjection_minimal
-#check @RKHS.kerFun
-#check @RKHS
-#check @ProbabilityTheory.IsGaussianProcess
-#check @ProbabilityTheory.condDistrib
-#check @ProbabilityTheory.multivariateGaussian
-#check @ProbabilityTheory.stdGaussian
-#check @MeasureTheory.TendstoInDistribution
-#check @Matrix.fromBlocks
-#check @CFC.sqrt
-#check @Matrix.IsHermitian
-#check @Matrix.IsHermitian.eigenvalues
-#check @Matrix.toEuclideanLin
-#check @Submodule.starProjection
-#check @Asymptotics.IsBigO
-#check @Matrix.PosDef
-#check @Matrix.charpoly
-#check @MeasureTheory.MemLp.toLp
-#check @Classical.epsilon
 #check @Classical.epsilon_spec
-#check @iteratedFDeriv
-#check @Metric.ball
-#check @ContDiffOn
-#check @HasFDerivAt
-#check @fderiv
-#check @ProbabilityTheory.HasLaw
-#check @ProbabilityTheory.IndepFun
-#check @ProbabilityTheory.gaussianReal
-#check @Fintype.linearCombination
 #check @Fintype.range_linearCombination
 #check @Matrix.add_mul_mul_inv_eq_sub
 #check @tendstoInDistribution_iff_tendstoInDistribution_inner
 #check @ProbabilityTheory.meas_ge_le_variance_div_sq
 #check @MeasureTheory.Measure.infinitePi
 #check @ProbabilityTheory.stdGaussian_map
-#check @TauCeti.brouwerFixedPoint_compactConvex_continuousOn
+
+-- Definitions the README names in code font in its conventions, routes and Checks.
+#check @ProbabilityTheory.IsGaussianProcess
+#check @ProbabilityTheory.multivariateGaussian
+#check @ProbabilityTheory.stdGaussian
+#check @ProbabilityTheory.condDistrib
+#check @MeasureTheory.TendstoInDistribution
+#check @Classical.epsilon
+#check @Matrix.inv
+#check @Matrix.fromBlocks
+#check @Matrix.IsHermitian
+#check @Matrix.IsHermitian.eigenvalues
+#check @CFC.sqrt
+#check @Submodule.starProjection
+#check @Fintype.linearCombination
+#check @RKHS
+#check @RKHS.kerFun
+#check @fderiv
+#check @iteratedFDeriv
+#check @HasFDerivAt
 
 /-! ## Layer 1: best linear prediction -/
 
@@ -903,7 +897,7 @@ theorem mardia_marshall {κ : ℕ → Type*} [∀ n, Fintype (κ n)] [∀ n, Dec
     (hcard : Tendsto (fun n ↦ Fintype.card (κ n)) atTop atTop)
     (hX : ∀ n, Function.Injective (X n).mulVec) (hV : ∀ n, ∀ θ' ∈ Θ, (V n θ').PosDef)
     (hVd : ∀ n, ContDiffOn ℝ 3 (V n) Θ)
-    (h₁ : ∃ r > 0, Metric.ball θ r ⊆ Θ ∧ ∃ m > 0, ∃ M, ∀ n, ∀ θ' ∈ Metric.ball θ r,
+    (h₁ : ∃ r > 0, Metric.ball θ r ⊆ Θ ∧ ∃ m > (0 : ℝ), ∃ M, ∀ n, ∀ θ' ∈ Metric.ball θ r,
       (V n θ' - m • (1 : Matrix (κ n) (κ n) ℝ)).PosSemidef ∧
         ∀ k ≤ 3, ‖iteratedFDeriv ℝ k (V n) θ'‖ ≤ M)
     (h₂ : ∀ i,
@@ -940,7 +934,7 @@ theorem mardia_marshall_lattice {d : ℕ} (hd : 0 < d) (L : ℕ → Fin d → �
     (h₁ : ∃ r > 0, Metric.ball θ r ⊆ Θ ∧
       (∃ g : (Fin d → ℤ) → ℝ, Summable g ∧ ∀ h, ∀ θ' ∈ Metric.ball θ r, ∀ k ≤ 3,
         ‖iteratedFDeriv ℝ k (fun θ'' ↦ c θ'' h) θ'‖ ≤ g h) ∧
-      ∃ m > 0, ∀ n, ∀ θ' ∈ Metric.ball θ r,
+      ∃ m > (0 : ℝ), ∀ n, ∀ θ' ∈ Metric.ball θ r,
         ((Matrix.of fun a b : latticeBox (L n) ↦ c θ' fun k ↦ (a.1 k : ℤ) - b.1 k) -
           m • (1 : Matrix (latticeBox (L n)) (latticeBox (L n)) ℝ)).PosSemidef)
     (h₃ : let V : ∀ n, (Fin p → ℝ) → Matrix (latticeBox (L n)) (latticeBox (L n)) ℝ :=
