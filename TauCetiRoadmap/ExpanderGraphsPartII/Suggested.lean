@@ -25,7 +25,7 @@ See `README.md` for the mathematical scope, dependencies, references,
 and remaining implementation requirements.
 -/
 
-namespace TauCetiRoadmap.ExpanderGraphs
+namespace TauCetiRoadmap.ExpanderGraphsPartII
 
 open Multiset List Finset Vector Matrix
 
@@ -305,4 +305,4 @@ theorem random_regular_graphs_expand (D : ℕ) (hD : 3 ≤ D) :
         ((#(goodPairings N D α ((D : ℝ) - 101 / 100)) : ℝ) / (#(allPairings N D) : ℝ)) := by
   sorry
 
-end TauCetiRoadmap.ExpanderGraphs
+end TauCetiRoadmap.ExpanderGraphsPartII
