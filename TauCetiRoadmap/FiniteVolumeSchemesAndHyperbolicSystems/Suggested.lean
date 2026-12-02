@@ -463,7 +463,7 @@ theorem lintegral_sub_le_of_flux {f g : ℝ → ℝ} {Lf Lg K : ℝ≥0} {M T : 
     {u v : ℝ → ℝ → ℝ} (hu : IsEntropySolution (E := ℝ) f u₀ T u)
     (hv : IsEntropySolution (E := ℝ) g v₀ T v) :
     ∀ᵐ t ∂(volume.restrict (Ioo 0 T)), ∫⁻ x, ‖u t x - v t x‖ₑ ≤
-      ∫⁻ x, ‖u₀ x - v₀ x‖ₑ + ENNReal.ofReal t * min (essVar u₀) (essVar v₀) * K := by
+      (∫⁻ x, ‖u₀ x - v₀ x‖ₑ) + ENNReal.ofReal t * min (essVar u₀) (essVar v₀) * K := by
   sorry
 
 /-- 6.1 **Front tracking for a scalar law.** For a piecewise affine flux and step data there is
