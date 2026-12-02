@@ -216,8 +216,9 @@ coefficients. For `w ≥ 0` let `K∞^{≤w}` be the subgroup spanned by the `I_
 The integral model of `Sp_{2n}` is `TauCeti.Symplectic.groupScheme` with its matrix points. The
 integral models of `SO_{2n+1}` and `SO_{2n}` are the special orthogonal groups of the regular
 forms `x₁x_{2n+1} + ⋯ + x_nx_{n+2} + x_{n+1}²` and `x₁x_{2n} + ⋯ + x_nx_{n+1}`, compared with the
-Chevalley–Demazure groups of types `B_n` and `D_n` (CT20 §1.4 and §3.1). Level one means `G(Ẑ)` for
-these models, including `p = 2`.
+Chevalley–Demazure groups of types `B_n` and `D_n` (CT20 §1.1 for the forms, §1.4 for the groups
+with discrete series, §3.2 for regular forms). Level one means `G(Ẑ)` for these models, including
+`p = 2`.
 
 - The permitted groups for the mass computation are `Sp_{2n}`, `SO_{2n+1}` and `SO_{4n}`; `SO_{4n+2}`
   with `n ≥ 1` has no discrete series and is excluded.
