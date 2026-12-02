@@ -27,7 +27,7 @@ representation of a unitary pair, or a space of algebraic forms on a definite un
   the adelic points of a unitary group and the exchange identity of
   DeterminantsOfThetaLiftChains, Layer 3.
 * The vanishing of the periods of false lifts over a block (5.4), and the gluing identity and the
-  orthogonality of the glued forms to the false lifts (7.3 (a), (c)): they need the forms, the
+  orthogonality of the glued forms to the false lifts (7.3 (a), (b)): they need the forms, the
   Hecke polynomial operators and the descents above.
 
 The statements of 1.4 and 1.5 on the denominator of a projection in a finite-dimensional inner
