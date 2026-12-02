@@ -1,0 +1,283 @@
+name: Sync main
+
+# Everything that reaches `main` outside the merge queue, in one move of `main`.
+#
+# Three things are written to `main` without a pull request of their own: the `area` dropdowns of
+# the issue templates and the README's roadmap list (check_roadmap_areas.py), the umbrellas
+# (gen_umbrella.py), and the generated progress reports. Each such move makes the merge queue
+# rebuild every candidate. So they are prepared here together and land together: the regenerated
+# files as one commit, the waiting reports as a second on top of it, `main` moved once to both.
+#
+# Whatever is waiting lands
+#   * while the queue is empty or stuck;
+#   * once a change to the dropdowns or the README list has waited two hours, or a report six;
+#   * for the umbrellas alone, once they were last written a day ago;
+#   * on a dispatch by hand.
+# A new roadmap is therefore missing from the issue forms for up to two hours and one turn of the
+# schedule. Nothing reads those lists but people filing an issue: in the fortnight to 2026-11-29
+# the soonest anyone filed against a new roadmap was 2.8 hours after it was listed.
+#
+# `prepare` only makes the commit, as an object no branch points to. The move of `main` is the
+# TauCetiProgress gate's compare-and-swap, with the App that main's ruleset lists as a bypass actor
+# (SYNC_BOT_APP_ID, SYNC_BOT_APP_PRIVATE_KEY; setup in .github/scripts/README.md). The gate leaves
+# the commit out if `main` has moved since it was made; that move starts the next run here.
+#
+# A report's own pull request event is handled by progress-merge.yml, which lands it only while the
+# queue is empty. This workflow holds a pin of the gate; see progress-merge.yml for what must move
+# with it.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "TauCetiRoadmap/**"
+      - "umbrellas/**"
+      - ".github/scripts/check_roadmap_areas.py"
+      - ".github/scripts/gen_umbrella.py"
+      - ".github/workflows/sync-main.yml"
+  schedule:
+    # Whatever a busy queue held back.
+    - cron: "*/20 * * * *"
+  # Run on demand: everything is regenerated and lands whatever the queue holds.
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pull-requests: read
+
+# One run at a time, so that no two prepare a commit on the same `main`. A waiting run that a newer
+# one replaces loses nothing: each reads `main` and the open reports afresh. Only pushes to `main`,
+# the schedule and a dispatch start a run, so nobody outside can use the group to keep one waiting.
+concurrency:
+  group: sync-main
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    # `write` only to create the commit object. It cannot move `main`: the ruleset stops this token.
+    permissions:
+      contents: write
+      pull-requests: read
+    outputs:
+      onto: ${{ steps.commit.outputs.onto }}
+      prs: ${{ steps.decide.outputs.prs }}
+      hold: ${{ steps.decide.outputs.hold }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The tip, not the push that started the run: the commit must sit on `main` as it is now.
+          ref: main
+          persist-credentials: false
+
+      # No token in the two generator steps: they are the repository's own code and need none.
+      # Each stages what it wrote only once it has finished, and the commit is made from what is
+      # staged: a generator that fails turns the run red and leaves the other's files to land.
+      - name: Regenerate the dropdowns and the README list
+        id: lists
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/check_roadmap_areas.py --fix
+          lists=(.github/ISSUE_TEMPLATE/1-intention.yml .github/ISSUE_TEMPLATE/2-roadmap-issue.yml README.md)
+          git add "${lists[@]}"
+          git diff --cached --quiet -- "${lists[@]}" || echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Regenerate the umbrellas
+        id: umbrellas
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/gen_umbrella.py --fix
+          # The check, on what --fix wrote: when a unit of a goal needs a layer that the umbrella's
+          # exclude_layers sets outside it, --fix writes the files without that need and fails, and
+          # the check fails on them too. Either ends the step here, with nothing of it staged.
+          python3 .github/scripts/gen_umbrella.py
+          # Staged before the comparison, so that the target list of a new umbrella, a file git does
+          # not track yet, counts as a change.
+          git add umbrellas
+          git diff --cached --quiet -- umbrellas || echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Writes `subject`, what the generators changed, empty if nothing; `go`, whether anything lands
+      # in this run; `hold`, whether the gate is to look at the queue itself before it moves `main`;
+      # and `prs`, a JSON list of at most fifty reports for the gate, oldest first.
+      #
+      # Every move of `main` outside the queue resets every merge-queue group, and a group needs
+      # about half an hour of quiet `main` to finish its build. Moves every ten or fifteen minutes
+      # starved the queue for hours (2026-11-09: #451 passed its group build four times and was reset
+      # each time). A queue counts as stuck when it has merged nothing for six hours and its oldest
+      # entry is at least that old; the age of the oldest entry alone cannot tell a stuck queue from
+      # a long one (on 2026-11-24 entries of a queue that was merging waited up to 17 hours).
+      - name: Decide whether anything lands now
+        id: decide
+        # Also when a generator failed: the run is red, and the reports are not held up by it.
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LISTS: ${{ steps.lists.outputs.changed }}
+          UMBRELLAS: ${{ steps.umbrellas.outputs.changed }}
+          EVENT: ${{ github.event_name }}
+          LISTS_WAIT_SECONDS: 7200
+          UMBRELLAS_WAIT_SECONDS: 86400
+          REPORT_WAIT_SECONDS: 21600
+          REFUSED_RETRY_SECONDS: 86400
+          FAILED_RETRY_SECONDS: 21600
+          # Keep the same as `queue_stale_seconds` in `gate` below.
+          QUEUE_STALE_SECONDS: 21600
+        run: |
+          set -euo pipefail
+          out() {
+            echo "$3"
+            if [ "$1" = true ]; then echo "reports for the gate: $keep"; else keep='[]'; fi
+            { echo "subject=$SUBJECT"; echo "go=$1"; echo "hold=$2"; echo "prs=$keep"; } >> "$GITHUB_OUTPUT"; exit 0
+          }
+          SUBJECT=""
+          if [ "$LISTS" = true ]; then SUBJECT="sync roadmap dropdowns and README list"; fi
+          if [ "$UMBRELLAS" = true ]; then
+            if [ -n "$SUBJECT" ]; then SUBJECT="$SUBJECT, and umbrellas"; else SUBJECT="sync umbrellas"; fi
+          fi
+          age() { echo $(( now - $(date -u -d "$1" +%s) )); }
+          now=$(date -u +%s)
+          # Every open, non-draft progress report, oldest first. `--paginate` applies the filter to
+          # each page of the listing separately, so the filter prints one report per line and the
+          # lines of all pages are sorted together here.
+          reports=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '.[] | select(.draft | not) | select(.head.ref | startswith("progress/")) | "\(.number) \(.head.sha) \(.created_at)"' \
+            | sort -n)
+          # A report the gate refused, or crashed on, stays open for a human, and the gate comments
+          # each time. So such a report is not offered again while its head is one that was refused
+          # less than a day ago, or crashed the gate less than six hours ago. After that it is
+          # offered once more: some refusals lapse with time or with `main` (the cadence, a roadmap
+          # that has since merged), and a crash may have been GitHub's. A report that was only held
+          # for the queue has neither on its head and is always offered.
+          #
+          # Which head it was is read from the last line of the comment, which the gate writes
+          # itself. Only the last line is trusted: a refusal quotes text from the pull request, but
+          # always ends with the gate's closing sentence, so nothing quoted can stand last. Any
+          # comment on the present head holds the report, not only the latest: runs overlap, and a
+          # late refusal of an earlier head can follow the refusal of this one.
+          #
+          # This comes before anything is decided: a report that is not offered must not count as
+          # the oldest one waiting, or it would let everything else past a busy queue.
+          keep='[]'; first=""
+          while read -r number sha created; do
+            [ -n "$number" ] || continue
+            [ "$(jq length <<< "$keep")" -lt 50 ] || break
+            held=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$number/comments?per_page=100" \
+              --jq '.[] | select(.user.login == "github-actions[bot]")
+                    | (if (.body | startswith("The automated progress gate did not merge this pull request.")) then "refused"
+                       elif (.body | startswith("The automated progress gate could not judge this pull request")) then "failed"
+                       else empty end) as $kind
+                    | "\(.created_at) \($kind) \([.body | capture("\n<!-- progress-gate-\($kind)-head: (?<head>[0-9a-f]{40}) -->\\s*$").head][0] // "-")"' \
+              | while read -r at kind noted; do
+                  if [ "$kind" = refused ]; then retry=$REFUSED_RETRY_SECONDS; else retry=$FAILED_RETRY_SECONDS; fi
+                  if [ "$noted" = "$sha" ] && [ "$(age "$at")" -lt "$retry" ]; then echo "$kind at $at"; fi
+                done | tail -n 1) || held=""
+            if [ -n "$held" ]; then
+              echo "#$number: the gate $held on its present head; not offered again yet"
+              continue
+            fi
+            keep=$(jq -c --argjson n "$number" '. + [$n]' <<< "$keep")
+            first=${first:-$created}
+          done <<< "$reports"
+          [ -n "$SUBJECT" ] || [ -n "$first" ] || out false false "nothing is waiting"
+          [ "$EVENT" != workflow_dispatch ] || out true false "run by hand: it lands whatever the queue holds"
+          q=$(gh api graphql -f query='query($o:String!,$n:String!){ repository(owner:$o,name:$n){ mergeQueue(branch:"main"){ entries(first:1){ totalCount nodes{ enqueuedAt } } } } }' \
+               -f o="${GITHUB_REPOSITORY%/*}" -f n="${GITHUB_REPOSITORY#*/}" --jq '.data.repository.mergeQueue.entries | "\(.totalCount) \(.nodes[0].enqueuedAt // "")"')
+          total=${q%% *}; oldest=${q#* }
+          # The later of the oldest entry's arrival and the queue's last merge. Both are UTC in the
+          # same format, so they compare as strings; `merged` is empty if the queue never merged.
+          since=$oldest; merged=""
+          if [ "$total" != 0 ]; then
+            merged=$(gh api "repos/$GITHUB_REPOSITORY/activity?ref=refs/heads/main&activity_type=merge_queue_merge&per_page=1" --jq '.[0].timestamp // ""')
+            if [[ "$merged" > "$since" ]]; then since=$merged; fi
+          fi
+          if [ "$total" = 0 ] || [ -z "$oldest" ] || [ "$(age "$since")" -ge "$QUEUE_STALE_SECONDS" ]; then
+            out true true "the queue is empty or stuck; the gate looks again at the moment it moves main"
+          fi
+          waiting="merge queue holds $total entr(y/ies) (oldest enqueued $oldest, last merge ${merged:-never})"
+          case "$SUBJECT" in
+            "") ;;
+            "sync umbrellas")
+              written=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=main&path=umbrellas&per_page=1" --jq '.[0].commit.committer.date')
+              if [ "$(age "$written")" -ge "$UMBRELLAS_WAIT_SECONDS" ]; then
+                out true false "$waiting; the umbrellas were last written $written and go now"
+              fi
+              waiting="$waiting; the umbrellas wait, last written $written" ;;
+            *)
+              # How long the lists have been out of date: since the first move of `main` after they
+              # were last written. A merge commit's own date is when it joined the queue, so the
+              # moves are read from the activity log. A hundred entries are over two days of them.
+              synced=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=main&path=.github/ISSUE_TEMPLATE/1-intention.yml&per_page=1" --jq '.[0].commit.committer.date')
+              stale=$(gh api "repos/$GITHUB_REPOSITORY/activity?ref=refs/heads/main&per_page=100" \
+                        --jq '.[] | select(.actor.login != "tau-ceti-roadmap-sync[bot]") | .timestamp' \
+                      | while read -r at; do
+                          if [ "$(age "$at")" -lt "$(age "$synced")" ]; then echo "$at"; fi
+                        done | sort | sed -n 1p)
+              stale=${stale:-$synced}
+              if [ "$(age "$stale")" -ge "$LISTS_WAIT_SECONDS" ]; then
+                out true false "$waiting; the lists have been out of date since $stale and go now"
+              fi
+              waiting="$waiting; the lists wait since $stale" ;;
+          esac
+          if [ -n "$first" ] && [ "$(age "$first")" -ge "$REPORT_WAIT_SECONDS" ]; then
+            out true false "$waiting; the oldest report has waited since $first and goes now"
+          fi
+          out false false "$waiting${first:+; the oldest report waits since $first}"
+
+      # Written through the API because a commit no branch points to cannot be pushed. Each file
+      # is sent as a blob of its own and on standard input: one target list is close to a megabyte,
+      # and a command-line argument holds 128 kB.
+      - name: Make the commit, without moving main
+        id: commit
+        # `!cancelled()`: a generator that failed does not keep back what the other staged.
+        if: ${{ !cancelled() && steps.decide.outputs.subject != '' && steps.decide.outputs.go == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUBJECT: ${{ steps.decide.outputs.subject }}
+        run: |
+          set -euo pipefail
+          base="$(git rev-parse HEAD)"
+          entries='[]'
+          while IFS= read -r -d '' status && IFS= read -r -d '' path; do
+            blob=null
+            if [ "$status" != D ]; then
+              blob="$(jq -n --rawfile c "$path" '{content: $c, encoding: "utf-8"}' \
+                      | gh api -X POST "repos/$GITHUB_REPOSITORY/git/blobs" --input - --jq '.sha | @json')"
+            fi
+            entries="$(jq -c --arg p "$path" --argjson s "$blob" '. + [{path: $p, mode: "100644", type: "blob", sha: $s}]' <<< "$entries")"
+          done < <(git diff --cached --name-status --no-renames -z)
+          tree="$(jq -c --arg base "$(git rev-parse 'HEAD^{tree}')" '{base_tree: $base, tree: .}' <<< "$entries" \
+                  | gh api -X POST "repos/$GITHUB_REPOSITORY/git/trees" --input - --jq .sha)"
+          # No `[skip ci]`: reports may land on top of this commit in the same push, and a push that
+          # is skipped does not announce them.
+          onto="$(gh api -X POST "repos/$GITHUB_REPOSITORY/git/commits" \
+                    -f message="chore: $SUBJECT" -f tree="$tree" -f "parents[]=$base" \
+                    -f "author[name]=tau-ceti-roadmap-sync[bot]" \
+                    -f "author[email]=tau-ceti-roadmap-sync[bot]@users.noreply.github.com" --jq .sha)"
+          echo "made ${onto:0:7} on main ${base:0:7}: $SUBJECT"
+          echo "onto=$onto" >> "$GITHUB_OUTPUT"
+
+  gate:
+    needs: prepare
+    # `!cancelled()`: a step of `prepare` that failed does not keep back what the others made.
+    if: >-
+      ${{ !cancelled() && (needs.prepare.outputs.onto != ''
+          || (needs.prepare.outputs.prs != '' && needs.prepare.outputs.prs != '[]')) }}
+    # `write` here and nowhere else: the called workflow narrows it again to the job that explains
+    # a refusal on the pull request, and a called workflow cannot exceed what this grants.
+    permissions:
+      contents: read
+      pull-requests: write
+    # Pinned to a full TauCetiProgress SHA, and `progress_ref` must be the SAME SHA.
+    uses: TauCetiProject/TauCetiProgress/.github/workflows/merge.yml@ed95e5657fd1f781e717aedc7ef9e210e7c1b411
+    with:
+      runs_on: '"ubuntu-latest"'
+      prs: ${{ needs.prepare.outputs.prs || '[]' }}
+      onto: ${{ needs.prepare.outputs.onto }}
+      progress_ref: ed95e5657fd1f781e717aedc7ef9e210e7c1b411
+      # `tau-ceti-roadmap-sync`; see progress-merge.yml for why it must be this App.
+      app_id: ${{ vars.SYNC_BOT_APP_ID }}
+      hold_while_queue_busy: ${{ needs.prepare.outputs.hold == 'true' }}
+      queue_stale_seconds: 21600
+    secrets:
+      APP_PRIVATE_KEY: ${{ secrets.SYNC_BOT_APP_PRIVATE_KEY }}

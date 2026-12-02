@@ -2842,22 +2842,24 @@ Gamma §2.1.
             if title == "C#":                  # an item's title keeps its final `#` as well
                 assert items["FamRoute.2.2"]["desc"] == "§2.2 Over F#", items["FamRoute.2.2"]
 
-    def test_the_daily_sync_checks_what_it_wrote_before_it_commits(self) -> None:
-        # the check runs on the files `--fix` wrote, outside any condition, before the comparison
-        # that ends a run with nothing to do and before the commit: a run whose check fails stops
-        # (`set -e`) and pushes nothing
-        workflow = SCRIPT.parents[2] / ".github" / "workflows" / "sync-umbrellas.yml"
+    def test_the_sync_checks_what_it_wrote_before_it_stages_it(self) -> None:
+        # the check runs on the files `--fix` wrote, outside any condition and before they are
+        # staged: the commit is made from what is staged, so a run whose check fails stops
+        # (`set -e`) with no umbrella file in it
+        workflow = SCRIPT.parents[2] / ".github" / "workflows" / "sync-main.yml"
         lines = [line.strip() for line in workflow.read_text(encoding="utf-8").splitlines()]
-        assert "set -euo pipefail" in lines, lines
+        start = lines.index("id: umbrellas")
+        end = next(i for i in range(start, len(lines)) if lines[i].startswith("- name:"))
+        step = lines[start:end]
+        assert "set -euo pipefail" in step, step
 
         def first(test) -> int:
-            return next(i for i, line in enumerate(lines) if test(line))
+            return next(i for i, line in enumerate(step) if test(line))
         fix = first(lambda line: line == "python3 .github/scripts/gen_umbrella.py --fix")
         check = first(lambda line: line == "python3 .github/scripts/gen_umbrella.py")
+        stage = first(lambda line: line == "git add umbrellas")
         unchanged = first(lambda line: "git diff --cached --quiet" in line)
-        commit = first(lambda line: line.startswith("git commit"))
-        push = first(lambda line: "git push" in line)
-        assert fix < check < unchanged < commit < push, (fix, check, unchanged, commit, push)
+        assert fix < check < stage < unchanged, (fix, check, stage, unchanged)
 
 
 if __name__ == "__main__":
