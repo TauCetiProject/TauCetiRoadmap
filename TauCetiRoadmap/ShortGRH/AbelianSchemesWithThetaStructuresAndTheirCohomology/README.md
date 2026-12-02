@@ -531,8 +531,7 @@ frames and the matrices `β_Y` vary, and they add to the field, the CM type and 
 Lagrangian `Λ` and the numerical conditions of the construction. In the literature a PEL datum is a tuple
 `(B, *, V, ⟨·,·⟩, h)` with a fixed space (PELModuli §§M0.5–M0.6); "PEL data" names here data of the other kind above.
 10.1 attaches to `D` and each matrix with a signed frame `(x, J)`, `J` a reflection, unitary data of §M5.5, with an
-integral lattice whose dual
-quotient is `T`.
+integral lattice whose dual quotient is `T`.
 
 [ShortProof], `Lib/Shimura/ThetaModuli/PELThetaTori` (`New.PEL`, `New.Variety.HasPadding`, `New.PEL.levelTorsion`,
 `New.PEL.IsGoodAt`, `New.PEL.rTorsion`); `Lib/Shimura/ThetaModuli/FlatClosure` (`New.Variety.ThetaNull.IsCutDegree`,
@@ -697,8 +696,7 @@ that for every `𝔑 ≠ 0` in `𝓞_E` divisible by `N` there are PEL data of r
 alternating-type pairing of the kind of 3.2, every isotropic subset lies in a subgroup equal to its own annihilator.
 
 **In standard terms.** For every matrix `β` with a signed frame `(x, J)` in which `J` is a reflection, PEL data of
-this section give the
-unitary data of
+this section give the unitary data of
 PELModuli §M5.5 of 10.1, of signature `(1, n − 1)` at `Φ_{v₀}` and definite at the other places of the CM type, with
 the integral lattice `Eⁿ ∩ xÔⁿ`, whose dual quotient is `T`, of odd order (10.1 (a), (b)). The level, the Lagrangian
 `Λ`, `r`, `i` and goodness at the safe places are conditions of the construction with no counterpart in a PEL datum.
@@ -2224,8 +2222,7 @@ of the part of `B` that is conjugate-linear in the first variable, so that `E_B(
 the positivity of the Riemann form, read at each infinite place, makes it and every `Φ_v(β_Y)`, `v ≠ v₀`, positive
 definite. The lattices are those of 3.3 (a), as `{y ∈ Eⁿ : [y]_g = 0} = L_g`.
 
-Let `D` be PEL data (3.2) and `β ∈ M_n(E)` a matrix that has a signed frame `(x, J)` with `J` a reflection (3.1), that
-is,
+Let `D` be PEL data (3.2) and `β ∈ M_n(E)` a matrix that has a signed frame `(x, J)` with `J` a reflection (3.1), that is,
 the matrix of a moduli point; in this layer, outside 10.9, `β` is such a matrix, and the element `β` of `D` does not
 occur. Let `x` be a frame for `β`, with `xᴴβx = ε·1`. Write
 `𝔸_{ℚ,f}^× = ℚ_{>0}·Ẑ^×` for the finite ideles of `ℚ`, `H_β(y, z) = zᴴβy` on `Eⁿ` (linear in `y`),
@@ -2278,8 +2275,7 @@ image lies in `U_β`, and the image is the union of the classes of the double co
 Let `K ⊂ GU` be a subgroup with `gᴴg ∈ Ẑ^×·1` for every `g ∈ K` (for example `K(𝔑)`, whose elements and their inverses
 are integral), `GU¹ = {g ∈ GU : gᴴg ∈ Ẑ^×·1}`, and `𝓑` a set of representatives, for `β ~ zᴴβz` (`z ∈ GL_n(E)`), of
 the matrices of `M_n(E)` that have a signed frame `(x, J)` with `J` a reflection. For `β ∈ 𝓑` fix a frame `x_β`; let
-`X_β` be the set of reflections
-`J` with `Φ_{v₀}(β)J` positive definite (they correspond to the positive lines of `Φ_{v₀}(β)`), and
+`X_β` be the set of reflections `J` with `Φ_{v₀}(β)J` positive definite (they correspond to the positive lines of `Φ_{v₀}(β)`), and
 `U_β = {z ∈ GL_n(E) : zᴴβz = β}`, acting on `X_β × GU¹/K` by `z·(J, gK) = (Φ_{v₀}(z)JΦ_{v₀}(z)^{−1}, x_β^{−1}zx_βgK)`.
 (a) `(J, gK) ↦ (x_βg, J)` induces a bijection from `⊔_{β ∈ 𝓑} U_β\(X_β × GU¹/K)` onto the set of moduli points without
 marked vectors (3.1) modulo isomorphism at level `K`.

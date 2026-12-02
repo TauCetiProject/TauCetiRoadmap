@@ -953,8 +953,10 @@ decomposition of PadicHodgeTheory §8.1, `F` the field fixed by `j(D_A)` and `Y_
 `λ_h(u^* x)` vanish when `H^q(Y_F, Ω^h_{Y_F}) = 0`. No section identifies `λ_h` with the Hodge–Tate map of the
 literature, so 6.5 is not stated as a consequence of the Hodge–Tate decomposition.
 
-The decomposition `ℂ_p ⊗ Vⁱ = ⊕_a ℂ_p(−a) ⊗ H^{i−a}(Ω^a)` of PadicHodgeTheory §8.1 is about étale cohomology; the
-proofs of Layers 1–7 do not use it, and 8.2 uses it to place `v`.
+The Hodge–Tate decomposition of PadicHodgeTheory §8.1 is
+`ℂ_p ⊗_{ℚ_p} H^i_ét(Y_Ω, ℚ_p) ≅ ⊕_a ℂ_p(−a) ⊗_F H^{i−a}(Y_F, Ω^a_{Y_F/F})`,
+with `F` and `Y_F` as above. Its left side is étale cohomology, identified with `ℂ_p ⊗ Vⁱ(Y)` only through 8.1.
+The proofs of Layers 1–7 do not use this decomposition, and 8.2 uses it to place `v`.
 
 *Needs:* 5.2, 5.5, 6.1, 6.3, 6.4; CohomologyOfFunctorsOnTestRings §6.1 (Hodge cohomology, base change to `k`);
 CrystallineRepresentationsAndKisinModules §3.1 (Hodge–Tate weight of a vector);
@@ -1258,7 +1260,7 @@ do not use it. As in the Conventions, `Ω` is the fixed algebraic closure of `�
 *Origin:* comparison with the standard theory: the statements of 5.3, 5.5, 6.5 and 7.6, read in `p`-adic étale
 cohomology through the comparison of CohomologyOfFunctorsOnTestRings Layer 8 (Comparison with the standard theory).
 
-*Proof route:* each clause is the statement it names, carried along `ι`. The maps `ι_Y` are `ℚ_p`-linear isomorphisms
+*Proof route:* each clause is the statement it names, carried along `ι_Y`. The maps `ι_Y` are `ℚ_p`-linear isomorphisms
 that commute with pull-back along maps of proper `R`-schemes and with the action of the automorphisms of `Ω` over `R`.
 So `ι_Y` carries finite dimension and the continuity of 5.3 (b) to `Hⁿ_ét(Y_Ω, ℚ_p)` in (a); in (b) it is composed
 with `J_Y`, and 5.5 (b) passes through it by equivariance; in (c), `1 ⊗ ι_Y` carries vectors of weight `h` to vectors
@@ -1347,15 +1349,15 @@ with the standard theory); for smooth models, the crystalline comparison of Padi
 *Proof route:* (a) `j` is an open embedding with image `G_F` and `D_A` is closed in `Gal(Ω/K)`, so 5.3 (b) makes `ρ`
 continuous; 7.6 (a) gives the auxiliary `MaxAdmissible` condition, which CrystallineRepresentationsAndKisinModules §7.2
 (g), applied to `ρ∘j^{−1}` on `G_F` with `T = Vⁿ(Y)`, finite-dimensional by 5.3 (a), turns into crystallinity in
-Fontaine's sense. (b) The map `ι : B_cris → B_max` induced by `A_cris → A_max` supplied by PadicPeriodRings §4.1 is injective
+Fontaine's sense. (b) The map `ι_max : B_cris → B_max` induced by `A_cris → A_max` supplied by PadicPeriodRings §4.1 is injective
 and compatible with `φ` and `G_p`, `B_max` being that of CrystallineRepresentationsAndKisinModules §1.3
-(CrystallineRepresentationsAndKisinModules §7.1 (c), (d)). As `Vⁿ(Y)` and `Vⁿ(W)` are free over `ℚ_p`, `ι ⊗ 1` is
+(CrystallineRepresentationsAndKisinModules §7.1 (c), (d)). As `Vⁿ(Y)` and `Vⁿ(W)` are free over `ℚ_p`, `ι_max ⊗ 1` is
 injective on `B_cris ⊗ Vⁿ(Y)` and on `B_cris ⊗ Vⁿ(W)`, and it maps `D_cris(Vⁿ(Y))` onto the elements of
 `B_max ⊗ Vⁿ(Y)` fixed by `D_A` (CrystallineRepresentationsAndKisinModules §7.2 (a), (d)). On these elements `β_i`,
 which agrees there with `φ^{a_i} j(γ_i) ⊗ ρ(γ_i)` (CrystallineRepresentationsAndKisinModules §3.7 (a)), acts as
 `φ^{a_i} ⊗ 1`; so, `1 ⊗ u_i^*` commuting with `φ^{a_i} ⊗ 1`, the operator `Σ_i m_i (1 ⊗ u_i^*) ∘ β_i` of 7.6 (b),
-composed with `ι ⊗ 1` on `D_cris(Vⁿ(Y))`, is `ι ⊗ 1` composed with `Σ_i m_i (φ^{a_i} ⊗ u_i^*)`. If the operator of 7.6
-(b) is zero, the injectivity of `ι ⊗ 1` on `B_cris ⊗ Vⁿ(W)` makes `Σ_i m_i (φ^{a_i} ⊗ u_i^*)` zero on `D_cris(Vⁿ(Y))`;
+composed with `ι_max ⊗ 1` on `D_cris(Vⁿ(Y))`, is `ι_max ⊗ 1` composed with `Σ_i m_i (φ^{a_i} ⊗ u_i^*)`. If the operator of 7.6
+(b) is zero, the injectivity of `ι_max ⊗ 1` on `B_cris ⊗ Vⁿ(W)` makes `Σ_i m_i (φ^{a_i} ⊗ u_i^*)` zero on `D_cris(Vⁿ(Y))`;
 conversely, the elements fixed by `D_A` span `B_max ⊗ Vⁿ(Y)` over `B_max` by 7.6 (a), and the operator of 7.6 (b) is
 `B_max`-linear. `j(γ_i)` fixes `F`, so it acts trivially on the residue field `𝔽_{p^f}` of `F` and as
 `x ↦ x^{p^{−a_i}}` on that of `ℚ̄_p`; hence `f` divides `a_i`, and `φ^{a_i}` is linear over `F_0 = W(𝔽_{p^f})[1/p]`.
