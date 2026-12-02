@@ -74,27 +74,6 @@ def MultiDiGraph.regular [DecidableEq V]
     (G : MultiDiGraph V E) : Prop :=
   ∃ r : ℕ, G.isRegularOfDegree r
 
-/-- A simple graph as a symmetric multidigraph: one arc per dart. -/
-def SimpleGraph.toMultiDiGraph {V : Type*} [Fintype V] [DecidableEq V]
-    (G : SimpleGraph V) [DecidableRel G.Adj] : MultiDiGraph V G.Dart where
-  vertices := Finset.univ
-  edges := Finset.univ
-  edgeMap := fun d => (d.fst, d.snd)
-  edgesValid := by
-    intro e _
-    simp
-
-theorem SimpleGraph.toMultiDiGraph_adjacencyMatrix {V : Type*} [Fintype V]
-    [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
-    G.toMultiDiGraph.adjacencyMatrix = G.adjMatrix ℕ := by
-  sorry
-
-theorem SimpleGraph.toMultiDiGraph_isRegularOfDegree {V : Type*} [Fintype V]
-    [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ)
-    (h : G.IsRegularOfDegree d) :
-    G.toMultiDiGraph.isRegularOfDegree d := by
-  sorry
-
 /-! # 1.2 Neighbourhoods and cuts -/
 
 /-- Neighbourhood: for the purposes of the present project defined as the set of
@@ -146,122 +125,36 @@ noncomputable def MultiDiGraph.randomWalkMatrix [Fintype V]
   Matrix.of fun u v => if (∑ v, G.adjacencyMatrix u v : ℝ) = 0 then (if u = v then (1: ℝ) else
     (0: ℝ)) else (G.adjacencyMatrix u v : ℝ) / (∑ v, G.adjacencyMatrix u v : ℝ)
 
-/-! # 1.4 Spectral gap -/
+/-! # 1.4 Multidigraphs and simple graphs -/
 
-/-- Any vector of non-negative reals that sums to one is a discrete probability distribution -/
-noncomputable def IsProbVector {α : Type*} (x : α → ℝ) (s : Finset α) : Prop :=
-  (∑ i ∈ s, x i = 1) ∧ (∀ i ∈ s, 0 ≤ x i) ∧ (∀ i ∉ s, x i = 0)
+/-- A simple graph as a symmetric multidigraph: one arc per dart. -/
+def SimpleGraph.toMultiDiGraph {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] : MultiDiGraph V G.Dart where
+  vertices := Finset.univ
+  edges := Finset.univ
+  edgeMap := fun d => (d.fst, d.snd)
+  edgesValid := by
+    intro e _
+    simp
 
-/-- The `ℓ₂` Norm squared of a vector -/
-noncomputable def L2normSQ {α : Type*} (x : α → ℝ) (s : Finset α) : ℝ :=
-   ∑ i ∈ s, (x i)^2
+theorem SimpleGraph.toMultiDiGraph_adjacencyMatrix {V : Type*} [Fintype V]
+    [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+    G.toMultiDiGraph.adjacencyMatrix = G.adjMatrix ℕ := by
+  sorry
 
-open Classical in
-/-- The uniform distribution over a specified set;
-    note this is only meaningful for non-empty sets -/
-noncomputable def UniformDist {α : Type*} (s : Finset α) : α → ℝ :=
-  fun a => if a ∈ s then 1 / #s else 0
+theorem SimpleGraph.toMultiDiGraph_isRegularOfDegree {V : Type*} [Fintype V]
+    [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ)
+    (h : G.IsRegularOfDegree d) :
+    G.toMultiDiGraph.isRegularOfDegree d := by
+  sorry
 
-/-- The spectral gap of the random walk matrix of a MultiDiGraph -/
-noncomputable def MultiDiGraph.SpectralGap [Fintype V]
-    [DecidableEq V] (G : MultiDiGraph V E) : ℝ :=
-  1 - sSup { y : ℝ  | ∃ p : V → ℝ , (IsProbVector p G.vertices) ∧ (p ≠ UniformDist G.vertices) ∧
-    (y = √ (L2normSQ ((p ᵥ* G.randomWalkMatrix) - UniformDist (G.vertices)) G.vertices)
-    / √ (L2normSQ (p - UniformDist (G.vertices)) G.vertices))}
-
-/-! ## Layer 2: Expansion Theory -/
-
-/-! # 2.1 Vertex Expansion -/
+/-! ## Layer 2: Vertex Expansion Theory -/
 
 /-- Definition of vertex expansion. That `V` is Fintype not needed in the definition,
     but in practice `V` will be a Fintype for envisaged applications -/
 def vertexExpander [DecidableEq V] (K : ℝ) (A : ℝ) (G : MultiDiGraph V E ) : Prop :=
   ∀ s : Finset V, s ⊆  G.vertices →
        (A * #s ≤ #(MultiDiGraph.neighbourhoodOfSet G s)) ∨ K < #s
-
-/-! # 2.2 Edge Expansion -/
-
-/-- Definition of edge expansion: only valid for regular graphs. That `V` is a Fintype
-    not needed in the definition, but in practice `V` will be a Fintype for envisaged applications.
-    `r` is intended to be the regular degree of the graph, and that property should be assumed
-    when using this definition -/
-def edgeExpander [DecidableEq V] (K : ℝ) (ε : ℝ) (r : ℕ) (G : MultiDiGraph V E ) : Prop :=
-  ∀ s : Finset V, s ⊆  G.vertices →
-      (K < #s) ∨ (( ε * (#s : ℝ) * (r)) ≤ #(G.cut s))
-
-/-! # 2.3 Spectral Expansion -/
-
-/-- Definition of spectral expansion : only valid for regular graphs -/
-def spectralExpander [Fintype V] [DecidableEq V] (γ : ℝ) (G : MultiDiGraph V E ) :
-    Prop := γ ≤ G.SpectralGap
-
-/-! # 2.4 Relationships Between Expansion Notions -/
-
-/-- The characteristic vector of a set of vertices-/
-def CharacteristicVectorofVertexSet {V : Type*} [DecidableEq V]
-    (S : Finset V) : V → ℝ :=
-  fun v => if v ∈ S then 1 else 0
-
-/-- The main theorem for spectral expansion implies vertex expansion -/
-theorem SpectralImpliesVertex {V E : Type*} [Fintype V] [DecidableEq V]
-    [DecidableEq E] (G : MultiDiGraph V E) (hV: 0 < #G.vertices )
-    (r : ℕ) (hr : 0 < r) (hr1 : G.isRegularOfDegree r) :
-    ∀ γ : ℝ, ((γ ∈ Set.Ioc 0 1) ∧ (spectralExpander γ G)
-        → ( ∀ α ∈ Set.Icc 0 1 ,
-        vertexExpander (α * (#G.vertices)) (1 / ((1 - α ) * (1-γ)^2 + α ) ) G )) := by
-  sorry
-
-/-- A notable special case of `SpectralImpliesVertex`: a `γ` spectral expander is in particular
-a `(|G| / 2, 1 + γ)` vertex expander -/
-theorem SpectralImpliesVertexCor {V E : Type*} [Fintype V] [DecidableEq V] [DecidableEq E]
-    (G : MultiDiGraph V E) (hV: 0 < #G.vertices )
-    (r : ℕ) (hr : 0 < r) (hr1 : G.isRegularOfDegree r) :
-    ∀ γ : ℝ, (γ ∈ Set.Ioc 0 1) ∧ (spectralExpander γ G)
-        → vertexExpander (1/2 * (#G.vertices : ℝ ) ) (1 + γ) G := by
-  sorry
-
-/-- Vertex expansion implies spectral expansion -/
-theorem VertexImpliesSpectral {V E : Type*} [Fintype V] [DecidableEq V] [DecidableEq E]
-    (G : MultiDiGraph V E) (hV : 0 < #G.vertices)
-    (r : ℕ) (hr : 0 < r) (hr1 : G.isRegularOfDegree r)
-    (δ : ℝ) (hδ : 0 < δ)
-    (hVertex : vertexExpander ((#G.vertices : ℝ) / 2) (1 + δ) G) :
-    ∃ γ : ℝ, 0 < γ ∧ spectralExpander γ G := by
-  sorry
-
-/-- The expander mixing lemma relating spectral expansion to edge expansion. -/
-theorem ExpanderMixingLemma {V E : Type*} [Fintype V] [DecidableEq V] [DecidableEq E]
-    (G : MultiDiGraph V E) (hV: 0 < #G.vertices ) (r : ℕ)
-    (hr : 0 < r ∧ G.isRegularOfDegree r) (γ : ℝ) (hγ : spectralExpander γ G) :
-    ∀ S ⊆ G.vertices, ∀ T ⊆ G.vertices, |((MultiDiGraph.eST G S T) : ℝ)
-        / (#(G.vertices)*(r : ℝ)) - ((#S : ℝ) / (#G.vertices : ℝ))
-        * ((#T : ℝ) / (#G.vertices : ℝ))| ≤ (1 - γ) * √ (((#S : ℝ) / (#G.vertices : ℝ))
-        * (1- ((#S : ℝ) / (#G.vertices : ℝ)) ) * ((#T : ℝ) / (#G.vertices : ℝ))
-        * (1- ((#T : ℝ) /(#G.vertices : ℝ)) )) := by
-  sorry
-
-/-- Non-zero spectral expansion implies non-zero edge expansion-/
-theorem SpectralImpliesEdgeExpansion {V E : Type*} [Fintype V] [DecidableEq V] [DecidableEq E]
-    (G : MultiDiGraph V E) (hV: 0 < #G.vertices)
-    (r : ℕ) (hr : 0 < r ∧ G.isRegularOfDegree r)  (γ : ℝ) (hγ : spectralExpander γ G) (hγ2 : 0 < γ):
-    edgeExpander ((#G.vertices : ℝ) / 2) (γ / 2) r G := by
-  sorry
-
-/-- Edge expansion implies spectral expansion when every vertex has
-a sufficiently large fraction of self-loops.
--/
-theorem EdgeImpliesSpectralExpansion {V E : Type*} [Fintype V] [DecidableEq V] [DecidableEq E]
-    (G : MultiDiGraph V E) (hV : 2 ≤ #G.vertices)
-    (r : ℕ) (hr : 0 < r) (hr1 : G.isRegularOfDegree r)
-    (ε α : ℝ) (hα : α ∈ Set.Icc 0 1)
-    (hε : 0 ≤ ε)
-    (hEdge : edgeExpander ((#G.vertices : ℝ) / 2) ε r G)
-    (hSelfLoops : ∀ v ∈ G.vertices,
-      α * (r : ℝ) ≤
-        (((G.incidentOutEdges v).filter
-          (fun e => G.edgeMap e = (v, v))).card : ℝ)) :
-    spectralExpander (α * ε ^ 2 / 2) G := by
-  sorry
 
 /-! ## Layer 3: Random regular graphs are good expanders -/
 
