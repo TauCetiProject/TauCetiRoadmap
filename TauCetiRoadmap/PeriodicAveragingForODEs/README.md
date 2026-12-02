@@ -6,6 +6,8 @@ normed spaces. For a continuous periodic vector field that is continuously diffe
 in the state, with globally bounded field and state derivative, solutions of
 `x' = f(t/ε,x)` stay within `C ε` of the averaged equation on each fixed finite time
 interval. The constant is independent of positive ε and the initial fast phase.
+The comparison theorem also applies to nonperiodic fields with a uniformly bounded
+corrector and state derivative. Periodicity supplies these bounds in the main application.
 The development constructs the corrector and proves the estimate; it also treats
 bounded perturbations and removes large, additive, mean-zero periodic forcing exactly.
 
@@ -47,6 +49,8 @@ times follow by time translation. The fast phase α is arbitrary and real.
 
 ## Layer 1: Means and periodic primitives
 
+*Needs (PA1.1):* Mathlib normalized averages and Bochner interval integrals.
+
 **PA1.1 — Mean API.** Specialize the existing normalized average. Reuse its
 additivity, scalar and constant lemmas and prove the periodic-interval interface
 and continuous-linear-map compatibility on interval-integrable functions, the mean
@@ -57,6 +61,8 @@ when `‖h τ‖ ≤ M`. Prove continuity of the mean under uniform convergence 
 one period and its Lipschitz dependence on a parameter whenever the integrand
 has a uniform parameter Lipschitz bound.
 
+*Needs (PA1.2):* PA1.1; the fundamental theorem of calculus and periodic interval integrals.
+
 **PA1.2 — Primitive and solvability.** For continuous P-periodic h, define
 `Q h τ = ∫ s in 0..τ, h s - mean P h`. Prove differentiability, Q(0)=0,
 P-periodicity and `‖Q h τ‖ ≤ 2 P M` for all real τ when `‖h‖ ≤ M`.
@@ -65,6 +71,8 @@ periodic h admits a differentiable P-periodic primitive if and only if its
 mean is zero. Prove uniqueness of primitives up to a constant. Subtracting the
 mean of Q gives the unique zero-mean periodic primitive; prove all of these
 claims for vector-valued h as well as real h.
+
+*Needs (PA1.3):* PA1.1–PA1.2; interval changes of variables.
 
 **PA1.3 — Symmetry.** If `h(τ+P/2)=-h(τ)`, prove mean h=0 and that its centered
 primitive has the same antiperiodicity. Show that the arbitrary primitive need
@@ -75,6 +83,8 @@ about which swimmer geometry realizes them.
 
 ## Layer 2: Parameter integrals and complete trajectories
 
+*Needs (PA2.1):* PA1.1; parametric integration and TauCeti.flowOfLipschitz.
+
 **PA2.1 — Averaged field.** Set `f̄(x)=mean P (fun τ => f τ x)`. Under the
 principal hypotheses prove joint continuity of the state derivative under the
 integral, `D f̄(x)=mean P (fun τ => Dₓf τ x)`, `‖f̄ x‖ ≤ M` and global
@@ -84,6 +94,8 @@ Use the existing `TauCeti.flowOfLipschitz` of the averaged field as its native
 `Flow ℝ E`. Reuse its joint continuity, derivative, uniqueness, flow laws and
 initial-data estimates. PA2.1 owns the averaged field and its bounds and
 derivative formula, not a second generic flow or compatibility construction.
+
+*Needs (PA2.2):* DiracScatteringAndNonlinearFourierTransform §1.7; the fundamental theorem of calculus.
 
 **PA2.2 — Time-dependent solutions.** For a jointly continuous time-dependent
 field bounded by M and globally L-Lipschitz in its state uniformly in time,
@@ -116,6 +128,49 @@ variable is rescaled as in PA4.2. PA3 uses a corrected approximate trajectory
 without inverting the near-identity map; the explicit constants below are
 derived from the stated global M,L bounds, not quoted from the textbook.
 
+*Needs (PA3.0):* Mathlib chain rules and approximate-trajectory Grönwall comparison.
+
+**PA3.0 — Bounded-corrector comparison, without periodicity.** Let f be jointly
+continuous and uniformly L-Lipschitz in the state, and let F be an L-Lipschitz
+autonomous field with `‖F(x)‖ ≤ M`, where L,M≥0. Suppose U has jointly continuous
+time and state derivatives, with
+
+```
+∂τU(τ,x) = f(τ,x) - F(x),   U(0,x) = 0,
+‖U(τ,x)‖ ≤ K,              ‖DₓU(τ,x)‖ ≤ J,
+```
+
+for every real τ and state x, with K,J≥0. These are actual derivative hypotheses,
+not a prescribed residual. Given solutions xε of `xε'=f(t/ε,xε)` and z of
+`z'=F(z)` with the same initial value, prove, for ε>0 and 0≤t≤H,
+
+```
+‖xε(t)-z(t)‖ ≤ ε * (K + (L*K + J*M)*H*exp(L*H)).
+```
+
+Construct `yε(t)=z(t)+ε U(t/ε,z(t))`. The chain rule gives residual at most
+`ε(L*K+J*M)`; apply the existing approximate-trajectory Grönwall comparison
+and `‖yε-z‖≤εK`. This theorem holds in a real Banach space and does not require
+periodicity, a period-average definition of F, or finite dimensionality.
+For a phase α apply it to `fα(τ,x)=f(α+τ,x)` and a normalized corrector Uα;
+phase-uniform conclusions require the same K,J for all α. PA3.1 constructs
+exactly these data for the periodic case, making PA3.3 a corollary.
+
+This is the interface for almost-periodic applications when bounded corrector
+and state-derivative estimates are available. A general theory of uniformly
+or weakly almost-periodic means is not assigned here, and almost-periodicity
+alone is not substituted for those estimates. Convergence of long-time means
+without a bounded corrector requires a separate quantitative averaging statement;
+this target does not assert the same O(ε) rate in that setting.
+
+**Check.** The state-independent nonperiodic field
+`f(τ,x)=sin τ + sin(√2 τ)` has F=0 and normalized primitive
+`U(τ,x)=1-cos τ + (1-cos(√2 τ))/√2`. The phase-shifted normalized primitives
+satisfy `K=2+√2`, J=L=M=0, giving `|xε(t)-xε(0)|≤ε(2+√2)`.
+This tests that the general theorem has no hidden common-period requirement.
+
+*Needs (PA3.1):* PA1.1–PA1.2, PA2.1; parametric integration and joint differentiability.
+
 **PA3.1 — State-dependent periodic primitive.** Define
 `U(τ,x)=∫ s in 0..τ, f(s,x)-f̄(x)`. Prove its time derivative is f-f̄,
 its state derivative is the corresponding integral of Dₓf-Df̄, and both
@@ -127,6 +182,8 @@ For a fast phase α use
 `Uα(τ,x)=∫ s in 0..τ, f(α+s,x)-f̄(x)` with the same bounds. This is preferable
 to losing a factor of two by subtracting two primitives with different origins.
 
+*Needs (PA3.2):* PA3.0–PA3.1, PA2.1–PA2.2.
+
 **PA3.2 — Corrected trajectory.** Let z solve z'=f̄(z), z(0)=x₀, and let
 `yε(t)=z(t)+ε • Uα(t/ε,z(t))`. Prove yε(0)=x₀ and
 
@@ -137,6 +194,8 @@ yε'(t) = f(α+t/ε,z(t)) + ε • DₓUα(t/ε,z(t))(f̄(z(t))).
 
 This is an approximate trajectory of the original field. It does not require
 the near-identity map x↦x+εUα to be invertible.
+
+*Needs (PA3.3):* PA3.0–PA3.2.
 
 **PA3.3 — Uniform comparison.** For every ε>0, H≥0 and t∈[0,H], the solution
 of x'=f(α+t/ε,x), x(0)=x₀, satisfies
@@ -154,6 +213,8 @@ in α and x₀. Negative-time intervals follow by time reversal.
 
 ## Layer 4: Perturbations and fast additive forcing
 
+*Needs (PA4.1):* PA3.3 and Mathlib approximate-trajectory Grönwall comparison.
+
 **PA4.1 — Residual perturbations.** A continuously differentiable curve obeying
 `‖x'(t)-f(α+t/ε,x(t))‖ ≤ r` on [0,H], with initial mismatch at most δ₀,
 satisfies the PA3.3 bound with comparison term
@@ -164,11 +225,15 @@ separately use PA2.2 with its continuity and Lipschitz hypotheses. Derive an
 conclusion when both r(ε)=O(ε) and δ₀(ε)=O(ε). These include the special
 case of identical initial values. A fixed nonzero mismatch need not vanish.
 
+*Needs (PA4.2):* PA3.3, PA4.1 and chain rules.
+
 **PA4.2 — Time scaling.** Derive averaging for x'=a f(ωt,x), ω>0 and real a.
 For a≠0 use s=|a|t, ε=|a|/ω and the field sign(a)f. Give the O(|a|/ω) bound
 on `0 ≤ t ≤ H/|a|`, with constants independent of ω and a for fixed f,H.
 For a=0 the solution is constant. Also state the equivalent weak-field form
 `x'=ε f(t,x)` through times H/ε with its initial condition and rescaling map.
+
+*Needs (PA4.3):* PA1.2, PA2.1–PA2.2, PA3.3 and chain rules.
 
 **PA4.3 — Large periodic additive forcing.** For continuous P-periodic mean-zero
 g : ℝ→E with centered primitive G, prove the exact substitution
@@ -211,7 +276,8 @@ constant drift exactly. No division by another physical parameter is needed.
 ## Scope and ownership
 
 This roadmap owns the periodic-mean convenience API, centered primitives,
-bounded-field specialization of the supplied nonautonomous solution theorem, first-order corrector
+bounded-field specialization of the supplied nonautonomous solution theorem,
+bounded-corrector comparison without periodicity, first-order periodic corrector
 and quantitative averaging and perturbation theorems stated above. Existing
 integral, ODE and asymptotic notions retain their library definitions.
 It supplies general averaging to orientation and swimmer models, but does not
@@ -229,7 +295,7 @@ existing flow applied to that field; `transformedField` names F̃ in PA4.3.
 The main theorem interfaces are `primitive_periodic` and
 `centeredPrimitive_antiperiodic` for PA1.2–PA1.3, `averagedField_lipschitz`
 and `exists_global_timeDependent` for PA2.1–PA2.2, `averaging_bound` for PA3.3,
-and `reconstruction_bound` for PA4.3. The derivative and substitution sanity
+`bounded_corrector_bound` for PA3.0, and `reconstruction_bound` for PA4.3. The derivative and substitution sanity
 checks are `hasDerivAt_centeredPrimitive` and `remove_fast_forcing`.
 
 ### From DiracScatteringAndNonlinearFourierTransform
@@ -284,8 +350,7 @@ do not themselves average the field. The same module defines `gronwallBound`.
 Mathlib developments are [globally Lipschitz flows](https://github.com/leanprover-community/mathlib4/pull/44680),
 the [integral-curve API refactor](https://github.com/leanprover-community/mathlib4/pull/40062)
 and [maximal solutions](https://github.com/leanprover-community/mathlib4/pull/26413).
-These are design references, not declarations supplied by the pin. Adopt the
-Mathlib interfaces when available. The nonlinear Carathéodory supplier above
+These are design references, not declarations supplied by the pin. Follow the resulting Mathlib interfaces as these proposals evolve. The nonlinear Carathéodory supplier above
 owns global continuation; PA2.2's specialization does not wait for a proposal.
 
 ### From Tau Ceti ODEs and flows

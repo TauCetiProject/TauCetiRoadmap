@@ -94,6 +94,28 @@ theorem exists_global_timeDependent {f : ℝ → E → E}
       (∀ y : ℝ → E, y 0 = x₀ → (∀ t, HasDerivAt y (f t (y t)) t) → y = x) := by
   sorry
 
+/-- PA3.0: comparison from bounded actual corrector derivatives, without periodicity. -/
+theorem bounded_corrector_bound
+    {f U : ℝ → E → E} {F : E → E} {DU : ℝ → E → E →L[ℝ] E}
+    (hf : Continuous (Function.uncurry f))
+    (hU : Continuous (Function.uncurry U))
+    (hDU : Continuous (Function.uncurry DU))
+    (hUt : ∀ t x, HasDerivAt (fun s => U s x) (f t x - F x) t)
+    (hUx : ∀ t x, HasFDerivAt (U t) (DU t x) x)
+    (hU₀ : ∀ x, U 0 x = 0)
+    {L M K J : ℝ≥0} (hfL : ∀ t, LipschitzWith L (f t))
+    (hFL : LipschitzWith L F) (hFM : ∀ x, ‖F x‖ ≤ (M : ℝ))
+    (hUK : ∀ t x, ‖U t x‖ ≤ (K : ℝ))
+    (hUJ : ∀ t x, ‖DU t x‖ ≤ (J : ℝ))
+    {ε H : ℝ} (hε : 0 < ε) (hH : 0 ≤ H)
+    {x z : ℝ → E} (hx₀ : x 0 = z 0)
+    (hx : ∀ t, HasDerivAt x (f (t / ε) (x t)) t)
+    (hz : ∀ t, HasDerivAt z (F (z t)) t) :
+    ∀ t ∈ Icc 0 H,
+      ‖x t - z t‖ ≤ ε * ((K : ℝ) +
+        ((L : ℝ) * K + (J : ℝ) * M) * H * Real.exp ((L : ℝ) * H)) := by
+  sorry
+
 /-- PA3.3, with a Lipschitz witness for the average produced by PA2.1.
 The given derivative D is actual state-derivative data, not a proxy assumption. -/
 theorem averaging_bound [FiniteDimensional ℝ E] {P : ℝ} (hP : 0 < P)
