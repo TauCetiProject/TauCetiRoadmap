@@ -271,9 +271,9 @@ joint derivative. They must not merely assume the resulting derivative formula.
 
 ### From Mathlib ODEs
 
-`IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt` in
-`Mathlib/Analysis/ODE/ExistUnique.lean` supplies local nonautonomous solutions;
-`ODE_solution_unique_univ` and interval variants supply uniqueness.
+Existence is supplied by the nonlinear Carathéodory roadmap contract above.
+`ODE_solution_unique_univ` and interval variants in
+`Mathlib/Analysis/ODE/ExistUnique.lean` supply uniqueness comparisons.
 `dist_le_of_approx_trajectories_ODE` and its `_of_mem` variant in
 `Mathlib/Analysis/ODE/Gronwall.lean` compare approximate curves. Their continuity,
 one-sided derivative and residual hypotheses are discharged by PA3.2; they
