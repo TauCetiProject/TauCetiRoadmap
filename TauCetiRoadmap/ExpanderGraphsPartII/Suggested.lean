@@ -74,6 +74,27 @@ def MultiDiGraph.regular [DecidableEq V]
     (G : MultiDiGraph V E) : Prop :=
   ∃ r : ℕ, G.isRegularOfDegree r
 
+/-- A simple graph as a symmetric multidigraph: one arc per dart. -/
+def SimpleGraph.toMultiDiGraph {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] : MultiDiGraph V G.Dart where
+  vertices := Finset.univ
+  edges := Finset.univ
+  edgeMap := fun d => (d.fst, d.snd)
+  edgesValid := by
+    intro e _
+    simp
+
+theorem SimpleGraph.toMultiDiGraph_adjacencyMatrix {V : Type*} [Fintype V]
+    [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+    G.toMultiDiGraph.adjacencyMatrix = G.adjMatrix ℕ := by
+  sorry
+
+theorem SimpleGraph.toMultiDiGraph_isRegularOfDegree {V : Type*} [Fintype V]
+    [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ)
+    (h : G.IsRegularOfDegree d) :
+    G.toMultiDiGraph.isRegularOfDegree d := by
+  sorry
+
 /-! # 1.2 Neighbourhoods and cuts -/
 
 /-- Neighbourhood: for the purposes of the present project defined as the set of
