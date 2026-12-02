@@ -88,7 +88,7 @@ Define intrinsic biseriality over a ring by requiring, for every finitely genera
 
 The presentation prototypes are `HasTwoBranches`, `HasUniqueContinuation`, `IsSpecialBiserialPresentation`, `IsMonomialIdeal`, `IsStringPresentation`, `IsQuadraticMonomial` and `IsGentlePresentation`. Intrinsic biseriality uses `HasBiserialRadical`, `IsLeftBiserial` and `IsBiserial`; the implication targets are `isBiserial_of_special` and `isStringPresentation_of_isGentle`.
 
-Sources: [WW85, §1], [BR87, §1], [VFCB98, introduction], [S18, Definitions 1.2, 1.4 and 3.1, Theorem 1.5].
+Sources: [WW85, §1], [BR87, §3, pp.156–157], [VFCB98, introduction], [S18, Definitions 1.2, 1.4 and 3.1, Theorem 1.5].
 
 ### 2.2 The binomial-socle reduction
 
@@ -96,7 +96,7 @@ Normalize a special-biserial presentation into zero-path relations and binomial 
 
 The required module-level statement is precise: every indecomposable A-module is either one of those nonuniserial projective-injectives or is annihilated by L. Inflation from A/L is fully faithful and preserves indecomposability and isomorphism classes. This gives the additional finite list in the special-biserial classification; it must not be lost by simply labelling all modules “strings or bands.” Establish the normalization and reduction over arbitrary fields, retaining the nonzero binomial coefficients.
 
-Sources: [WW85, §1 and the classification argument]; [BR87, introduction and §1] for the passage to string algebras; [ABL11, §1, pp.2–3] explicitly records the binomial relations and their socle ideal. The field-general proof uses arrow/path bases and splitting of a projective-injective summand, not extraction of roots in 𝕜.
+Sources: [WW85, §1 and the classification argument] and [ABL11, §1, pp.2–3]. The latter identifies the binomial socle ideal and the string quotient. The field-general proof uses arrow/path bases and splitting of a projective-injective summand, not extraction of roots in 𝕜.
 
 *Needs:* Layers 0.1 and 1.2 for conventions and basic checks; finite path bases, projective modules and injectivity. No tame theorem is an input.
 
@@ -108,7 +108,7 @@ Use finite lists of arrows and formal inverses in traversal order, with specifie
 
 A band is a nonempty cyclic word all of whose powers are strings, and which is not a proper power. Identify bands under cyclic rotation and inverse reversal. Construct an A–𝕜[t,t⁻¹]-bimodule free on the positions of one period, with one gluing map carrying t. For a finite-dimensional module V over the parameter ring, define M(b,V) by tensor product. Rotating b preserves V, while inversion replaces the action of t by its inverse. In the polynomial parametrization, inversion replaces f by its normalized reciprocal f*(t) = f(0)⁻¹tᵈf(t⁻¹), d = degree(f), and preserves r. The dimension is length(b)·r·degree(f).
 
-Specify the constructor maps, prove all defining algebra relations, and show that the constructions descend to the stated equivalence relations. Sources: [BR87, §1]; [CB18, §§1–2, Theorem 1.1].
+Specify the constructor maps, prove all defining algebra relations, and show that the constructions descend to the stated equivalence relations. Sources: [BR87, §3, pp.157–161]; [CB18, §§1–2, Theorem 1.1].
 
 ### 3.2 Relations and filtration subquotients
 
@@ -153,7 +153,7 @@ As a representation-type criterion, prove that a finite-dimensional string algeb
 
 For the Kronecker quiver, recover the usual regular modules and their parameters. Over ℝ, the parameter f=t²+1 gives an indecomposable band with a real two-dimensional parameter space; it cannot be replaced by a scalar λ ∈ ℝ. Check inverse-band equivalence on this example.
 
-Sources: [WW85], [BR87, §1], [CB18, Theorems 1.1–1.4] in the finite-dimensional specialization; [SW83, Theorem 1] for the primitive-walk representation-finiteness criterion. The generic field is arbitrary throughout this layer.
+Sources: [WW85], [BR87, §3, theorem on p.161 for the string quotient], [CB18, Theorems 1.1–1.4] in the finite-dimensional specialization; [SW83, Theorem 1] for the primitive-walk representation-finiteness criterion. The generic field is arbitrary throughout this layer.
 
 ### 4.2 Krause's description of homomorphisms
 
@@ -205,13 +205,17 @@ Source: [VFCB98, Corollary 3].
 
 Over algebraically closed 𝕜, turn the constructors of Layer 4 into the families of Layer 0.2. At fixed total dimension there are finitely many relevant string words, primitive band words and band sizes. Strings and the extra projective-injectives give finite exceptions; the band parameter λ varies in 𝕜×. Construct the polynomial/rational matrices, verify the relations identically in the parameter and account for the excluded value zero. Conclude that special biserial, string and gentle algebras are tame (`isTame_of_special`). This construction is an input to Layer 6.2.
 
-Source: [WW85], with the explicit family construction from [BR87, §1] and [CB18, §1].
+Source: [WW85], with the explicit family construction obtained by specializing the band constructors in [BR87, §3, pp.160–161] and [CB18, §1].
 
 ### 6.2 Socle quotients of self-injective algebras
 
 For a finite-dimensional self-injective algebra A over any field, prove that every indecomposable nonprojective module is annihilated by soc A. Indeed, if soc A acts nontrivially on M, there is a map from an indecomposable projective P to M nonzero on soc P. The socle of P is simple and essential, so the map is injective; self-injectivity splits it, making an indecomposable M projective.
 
-Over algebraically closed 𝕜, conclude that A is tame if and only if A/soc A is tame. One direction is passage to a quotient; the other inflates the quotient's tame families and adds the finitely many indecomposable projectives as exceptions. Thus self-injective algebras with isomorphic socle quotients have the same tameness status. For a symmetric special biserial algebra, Layer 2.2 shows that A/soc A is a string algebra. Layer 10 uses this criterion for the explicit socle deformations in the dihedral-block presentations.
+Over algebraically closed 𝕜, conclude that A is tame if and only if A/soc A is tame. One direction is passage to a quotient; the other inflates the quotient's tame families and adds the finitely many indecomposable projectives as exceptions. Thus self-injective algebras with isomorphic socle quotients have the same tameness status.
+
+For an elementary self-injective special biserial presentation, write soc A = ⨁ᵢ soc(Aeᵢ). Layer 2.2 kills precisely the summands belonging to nonuniserial projectives in forming A/L. At each remaining vertex i, the uniserial projective has a unique longest nonzero path starting at i. Indeed there is at most one first arrow and each arrow has at most one nonzero continuation. This path spans soc(Aeᵢ) and survives in A/L. Kill these paths in the string presentation of A/L to obtain A/soc A. Delete an arrow killed by a path of length one. A simple projective-injective contributes its length-zero path eᵢ, so delete that isolated vertex as well. The remaining monomial ideal is admissible and the bounds on arrows and continuations still hold. This gives a string presentation, allowing the empty quiver for the zero algebra. For the Morita convention of Layer 0, carry out the path construction on the elementary representative.
+
+For example, in 𝕜[x]/(x³) the binomial ideal L is zero and the full socle quotient kills x². For 𝕜[x]/(x²) it deletes the loop, and for 𝕜 it deletes the vertex. Layer 10 uses the full socle quotient for explicit module families.
 
 Source: [ES20, introduction, §2 and the proof of Proposition 6.2(v)] for the socle-quotient comparison and its application. The argument above uses projective-injective modules and tame families directly.
 
@@ -289,14 +293,21 @@ Sources: [CB88], [CB89]; [H21, §1.2.2, Theorems 5.50 and 6.10] for the arbitrar
 Work over an algebraically closed field of characteristic p and a finite group G. A defect group belongs to a block B of 𝕜G. Use the existing block and defect-group objects; do not attach a single defect group to an arbitrary whole group algebra.
 
 1. **Cyclic defect.** If B has a nontrivial cyclic defect group D, construct its Brauer tree and prove its basic algebra is the associated Brauer tree algebra. The number e of edges is the number of simple B-modules and the exceptional multiplicity is (|D|−1)/e. Recover the projective radical branches and the representation-finiteness of B. A defect-zero block is a matrix algebra and is handled separately. Sources: [D66, Theorem 1] for the character/tree data; [J69] for module structure, with [Ku68] treating projectives in the cyclic-Sylow setting; [Zim, §3.1, Theorem 3.2] for the synthesis.
-2. **Dihedral defect.** In characteristic two, prove that blocks with dihedral defect groups are biserial and tame. Translate the quiver-and-relation presentations into Layer 5, retaining socle-deformation parameters when they occur. Do not infer special biseriality merely from being a socle deformation of a special biserial algebra. Sources: [E90, the dihedral-type classification]; for blocks with at least two simple modules, [ES20, Theorem 8.1, Theorem 2 and Corollary 3] give the chain strict dihedral type ⇒ generalized dihedral type ⇒ biserial. Treat the one-simple-module presentations from [E90] separately. Check biseriality from the presentations using Layer 5. For tameness, use the same presentations to identify the socle quotient with that of a symmetric special biserial algebra and apply Layers 6.1–6.2; [ES20, Proposition 6.2(ii), (iii), (v), and §8] supplies this comparison in the nonlocal cases. The finite projective exceptions are retained, so this argument does not require the general biserial-tameness theorem.
-3. **Concrete group algebras.** For a cyclic group C of order pʳ, prove 𝕜C ≅ 𝕜[x]/(x^(pʳ)), with x=g−1, and recover all indecomposables from Layer 1. In characteristic two, for a dihedral group D of order 2ʳ, r≥3, put q=2ʳ⁻² and prove
+2. **Concrete group algebras.** For a cyclic group C of order pʳ, prove 𝕜C ≅ 𝕜[x]/(x^(pʳ)), with x=g−1, and recover all indecomposables from Layer 1. In characteristic two, for a dihedral group D of order 2ʳ, r≥3, put q=2ʳ⁻² and prove
 
        𝕜D ≅ 𝕜⟨x,y⟩/(x², y², (xy)ᑫ−(yx)ᑫ).
 
-   Here x=s−1 and y=t−1 for two generating reflections. Prove surjectivity and dimension 4q=2ʳ; the alternating words of lengths 1,…,2q−1, together with 1 and one common length-2q word, give a basis. This explicit algebra is symmetric special biserial. Its exceptional nonuniserial projective is the regular module; the remaining indecomposables come from the string quotient killing its socle. Source: [R75], with the displayed presentation verified directly from the group relations.
+   Here x=s−1 and y=t−1 for two generating reflections. Prove surjectivity and dimension 4q=2ʳ; the alternating words of lengths 1,…,2q−1, together with 1 and one common length-2q word, give a basis. This explicit algebra is symmetric special biserial. Its exceptional nonuniserial projective is the regular module; the remaining indecomposables come from the string quotient killing its socle. For the Klein four group the same presentation with q=1 gives two commuting square-zero generators. Layer 6.1 supplies tame families for 𝕜D in both cases. Source: [R75], with the displayed presentation verified directly from the group relations.
 
-*Needs:* Layers 1, 4–7; ModularCharactersAndBlocks Layers 4, 6 and 7 for blocks, Brauer pairs/defect groups and correspondence. The cyclic/dihedral structure theorems are new targets here, not claimed to be supplied by that roadmap.
+3. **Dihedral defect.** Let p=2 and let B=b𝕜G have dihedral defect group D. First establish tameness of B from that of 𝕜D in item 2. Use the defect-group transfer in [AKO, Part IV, Theorem 5.12(b), p.280], in the direction from the defect-group algebra to the block of 𝕜G. The theorem also gives infinite representation type here, as required by the strict-dihedral recognition theorem. It applies even when D is a proper subgroup of a Sylow 2-subgroup of G.
+
+   For the positive tame implication, specialize the separable-extension argument of [BD77, §1, Propositions 1–2] as follows. Put R=𝕜D, S=B×R and embed R by r ↦ (br,r). The second projection splits this inclusion as an R-bimodule map. The right R-module B is a summand of the finite free module 𝕜G, hence is free since R is local. By the defect trace criterion choose c in B fixed by conjugation by D whose relative trace to G is b. In the tensor product of B with itself over R, the sum of gc ⊗ bg⁻¹ over left cosets gD is independent of representatives, centralizes the B-action and multiplies to b. Adding (0,1) ⊗ (0,1) in the corresponding tensor product of S over R gives a bimodule splitting of multiplication. Apply the tame ascent of [BD77, Proposition 2(2)] to the extension R ⊆ S and pass to the quotient B by Layer 0.2. The family step here is the one-parameter summand criterion used in that proposition.
+
+   Now pass to the basic algebra to identify its presentation. Erdmann gives block tameness from the defect theorem before the classification. Her observation that tameness follows for abstract algebras of dihedral type concerns the classification under its other structural hypotheses [E90, introduction, pp.IV, VI and IX–X]. For at least two simples, apply [ES20, §8, condition (4) and Theorem 8.1, Theorem 2 and Corollary 3] to get strict dihedral type ⇒ generalized dihedral type ⇒ biserial. For one simple, the block is Morita equivalent to 𝕜D by [M22, Theorem 2.1(1A) and the following Klein four case], so item 2 gives its presentation and biseriality.
+
+   Finally construct the families for each identified basic algebra. In the nonlocal cases [ES20, Examples 8.2–8.4 and Theorem 8.5] gives Λ(r,s,b), Γ(r,s,t) and Ω(m₁,m₂,m₃). In Λ the term with coefficient b in the border-loop square is a socle path, so Λ(r,s,b) has the same full socle quotient as Λ(r,s,0). The latter, Γ and Ω are symmetric special biserial [ES20, Propositions 5.2(i)–(ii) and 6.2(ii), (iii), (v)]. Apply Layers 4 and 6 to the common string quotient, inflate its strings and bands, and include the finitely many indecomposable projectives. Retain the parameter in the presentation and check the Layer 5 biserial relations where it occurs. This construction applies to the displayed families irrespective of which parameter values occur for group blocks.
+
+*Needs:* Layers 0.2, 1, 4–7 and ModularCharactersAndBlocks Layers 4, 6 and 7 for blocks, the defect trace criterion and correspondence. This layer owns the positive defect-group transfer in the dihedral case and the cyclic/dihedral structure and family targets.
 
 ## Layer 11: homotopy words and derived tameness of gentle algebras
 
@@ -369,7 +380,7 @@ Existing special cases are comparison targets: [StablePeriodicCurved §8.2](../.
 | Tau Ceti `RingTheory.Semisimple.BasicAlgebra` | `TauCeti.IsBasic`, with quotient a product of division rings | Layer 5; distinguished from the elementary predicate |
 | [QuiverRepresentations Layer 3](../QuiverRepresentations/README.md) | Admissible presentations, simple modules and Ext-quiver identification; native implementation `IsBasic.exists_surjective_pathAlgebra_isAdmissibleIdeal_ker` assumes algebraic closure | Layer 0 extends the presentation theorem to elementary algebras over arbitrary fields |
 | [ArtinAlgebras Layers 0, 1.5 and 7.1](../ArtinAlgebras/README.md) and native semiperfect-ring APIs | Krull–Schmidt, projective covers and Morita theory; the Artinian serial-ring specialization is proved without an Artin-algebra duality assumption | Layers 0–1, 4–6 |
-| [ModularCharactersAndBlocks Layers 4, 6 and 7](../ModularCharactersAndBlocks/README.md) | Block algebras, defect groups/Brauer pairs and Brauer correspondence | Layer 10 adds the structural classification |
+| [ModularCharactersAndBlocks Layers 4, 6 and 7](../ModularCharactersAndBlocks/README.md) | Block algebras, relative traces, defect groups/Brauer pairs and Brauer correspondence | Layer 10 adds dihedral tame transfer, structural classification and explicit families |
 | Mathlib `Algebra.TrivSqZeroExt.Basic` | `TrivSqZeroExt`, the trivial square-zero extension of a bimodule, its inclusions and universal maps | Layer 8 specializes it to the dual bimodule |
 | Mathlib homological algebra | `CochainComplex`, `HomotopyCategory`, `DerivedCategory`, projective resolutions and localization | Layer 11 constructs finite-generation/boundedness restrictions and their comparison as needed |
 
@@ -383,7 +394,7 @@ Use existing native constructions wherever their types give these contracts. The
 - **[F06]** R. Farnsteiner, *Nakayama algebras: Kupisch series and Morita type*, 7 June 2006. Proposition 3, Theorem 4 and Corollary 5. [BIREP seminar PDF](https://www.math.uni-bielefeld.de/birep/activities/topics/files/ss06-farnsteiner-nakayama-algebras.pdf), listed in the [seminar collection](https://www.math.uni-bielefeld.de/birep/activities/topics/index.php).
 - **[SW83]** A. Skowroński and J. Waschbüsch, *Representation-finite biserial algebras*, J. Reine Angew. Math. 345 (1983), 172–181. Theorem 1. [DOI](https://doi.org/10.1515/crll.1983.345.172).
 - **[WW85]** B. Wald and J. Waschbüsch, *Tame biserial algebras*, J. Algebra 95 (1985), 480–500. [DOI](https://doi.org/10.1016/0021-8693(85)90119-X).
-- **[BR87]** M. C. R. Butler and C. M. Ringel, *Auslander–Reiten sequences with few middle terms and applications to string algebras*, Comm. Algebra 15 (1987), 145–179. [DOI](https://doi.org/10.1080/00927878708823416).
+- **[BR87]** M. C. R. Butler and C. M. Ringel, *Auslander–Reiten sequences with few middle terms and applications to string algebras*, Comm. Algebra 15 (1987), 145–179. [DOI](https://doi.org/10.1080/00927878708823416). [German National Library scan](https://d-nb.info/1212177223/34).
 - **[Kr91]** H. Krause, *Maps between tree and band modules*, J. Algebra 137 (1991), 186–194. Admissible triples, pp.189–190; Theorem, p.191; proof and enumeration, pp.191–193. [DOI](https://doi.org/10.1016/0021-8693(91)90088-P). [Paderborn University Library record](https://digital.ub.uni-paderborn.de/hsx/content/titleinfo/42730) and [repository PDF](https://digital.ub.uni-paderborn.de/hsx/download/pdf/42730).
 - **[CB89M]** W. Crawley-Boevey, *Maps between representations of zero-relation algebras*, J. Algebra 126 (1989), 259–263. [DOI](https://doi.org/10.1016/0021-8693(89)90304-9).
 - **[ABL11]** I. Assem, J. C. Bustamante and P. Le Meur, *Special biserial algebras with no outer derivations*, author preprint dated 25 July 2011. §1, pp.2–3, for the binomial-socle reduction. [Author PDF](https://www.usherbrooke.ca/mathematiques/fileadmin/sites/mathematiques/documents/Recherche/Publications/Rapports_de_recherche/rr105.pdf).
@@ -402,7 +413,10 @@ Use existing native constructions wherever their types give these contracts. The
 - **[J69]** G. J. Janusz, *Indecomposable modules for finite groups*, Ann. of Math. 89 (1969), 209–241. [Publisher](https://annals.math.princeton.edu/1969/89-2/p01).
 - **[Ku68]** H. Kupisch, *Projektive Moduln endlicher Gruppen mit zyklischer p-Sylow-Gruppe*, J. Algebra 10 (1968), 1–7.
 - **[Zim]** A. Zimmermann, *Structure of blocks with cyclic defect group and Green correspondence*, lecture notes, §3.1, Theorem 3.2. [Author PDF](https://www.lamfa.u-picardie.fr/alex/anale1.pdf).
-- **[E90]** K. Erdmann, *Blocks of Tame Representation Type and Related Algebras*, Lecture Notes in Mathematics 1428, Springer, 1990. The dihedral-type presentations and tables. [DOI](https://doi.org/10.1007/BFb0084003).
+- **[BD77]** V. M. Bondarenko and Yu. A. Drozd, *The representation type of finite groups*, Zap. Nauchn. Sem. LOMI 71 (1977), 24–41. §1, pp.26–28, Propositions 1 and 2(2). [Author-hosted original](https://imath.kyiv.ua/~drozd/RepGroup.pdf), [English translation](https://doi.org/10.1007/BF01681468).
+- **[AKO]** M. Aschbacher, R. Kessar and B. Oliver, *Fusion Systems in Algebra and Topology*, Cambridge University Press, 2011. Part IV, Proposition 5.10 and Theorem 5.12. Locators use the [author manuscript, pp.279–280](https://www.math.univ-paris13.fr/~bobol/ako.pdf#page=280).
+- **[M22]** N. Macgregor, *Morita equivalence classes of tame blocks of finite groups*, J. Algebra 608 (2022), 719–754. [DOI](https://doi.org/10.1016/j.jalgebra.2022.06.014). Theorem 2.1 and the paragraph on Klein four defect. [Author preprint](https://arxiv.org/abs/2106.13056).
+- **[E90]** K. Erdmann, *Blocks of Tame Representation Type and Related Algebras*, Lecture Notes in Mathematics 1428, Springer, 1990. [Introduction, pp.III–VI and IX–X](https://link.springer.com/content/pdf/bfm:978-3-540-47115-8/1), chapters V–VI and the dihedral-type tables. [DOI](https://doi.org/10.1007/BFb0084003). See also Erdmann, *On the local structure of tame blocks*, pp.173–175, §1.1(a), [Numdam](https://www.numdam.org/item/AST_1990__181-182__173_0.pdf).
 - **[ES20]** K. Erdmann and A. Skowroński, *Algebras of generalized dihedral type*, Nagoya Math. J. 240 (2020). Theorem 2, Corollary 3, Proposition 6.2(ii), (iii), (v), and §8, especially Theorem 8.1 for nonlocal dihedral blocks. [DOI](https://doi.org/10.1017/nmj.2019.1).
 - **[BM03]** V. Bekkert and H. A. Merklen, *Indecomposables in derived categories of gentle algebras*, Algebr. Represent. Theory 6 (2003), 285–302. [DOI](https://doi.org/10.1023/A:1025142023594).
 - **[BD17]** I. Burban and Yu. Drozd, *On the derived categories of gentle and skew-gentle algebras: homological algebra and matrix problems*, [arXiv:1706.08358v1](https://arxiv.org/abs/1706.08358v1), 2017. Theorems 6.11, 6.12 and 6.20.
