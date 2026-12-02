@@ -70,7 +70,8 @@ use §4.1; §5.3 uses §1.1 and §5.1; §6.2 uses §6.1; §7.2 uses §7.1; §8.3
 
 ## Conventions
 
-The following conventions are copied verbatim from MatrixFactorizationsAndSparseElimination
+The following conventions are copied verbatim from
+[MatrixFactorizationsAndSparseElimination](../MatrixFactorizationsAndSparseElimination/README.md)
 (Conventions), which owns them:
 
 - **Spectral radius.** The spectral radius of a complex square matrix is Mathlib's
@@ -588,14 +589,17 @@ matrix `A + Aᴴ` are Mathlib's `Matrix.IsHermitian.eigenvalues₀` (the family'
   matrix `R = (1 − θτA)⁻¹(1 + (1 − θ)τA)` has `‖Rᵏ‖₂ ≤ 1` for all `k` if `θ ≥ 1/2`, or if
   `θ < 1/2` and `dτ(2 − 4θ) ≤ h²` [HV, (6.20) and Table 6.1, p. 105, with the eigenvalue criterion
   (6.19), p. 104]. Route: `A` is symmetric with eigenvalues in `(−4d/h², 0]` by 1.1; `R` is a
-  rational function of `A`, so symmetric with eigenvalues `r(τλ)`, `r(z) = (1 + (1 − θ)z)/(1 − θz)`;
+  rational function of `A`, so symmetric with eigenvalues `r(τλ)`, `r(z) = (1 + (1 − θ)z)/(1 − θz)`,
+  the stability function (OneStepMethodsForODEs §5.1) of the θ-method written as a two-stage
+  Runge–Kutta method with Butcher rows `(0, 0)`, `(1 − θ, θ)` and weights `(1 − θ, θ)`;
   `|r(z)| ≤ 1` for `z ≤ 0` when `θ ≥ 1/2`, and for `−4dτ/h² ≤ z ≤ 0` under the step condition;
   then 5.1.
 
 The two cases stay separate: `1/(2 − 4θ)` at `θ = 1/2` is the junk value `0`. The upper bound
 `θ ≤ 1` of the source is not needed.
 
-*Needs:* 1.1, 5.1; Mathlib `Matrix.IsHermitian.eigenvalues₀`, `IsStarNormal`.
+*Needs:* 1.1, 5.1; OneStepMethodsForODEs §5.1; Mathlib `Matrix.IsHermitian.eigenvalues₀`,
+`IsStarNormal`.
 
 **Checks.**
 - `θ = 0` (explicit Euler): the condition is `dτ/h² ≤ 1/2`; for `m = 9` the largest power norms
@@ -849,8 +853,9 @@ Inputs, not restated:
   and its residual form (§3.1).
 - [OneStepMethodsForODEs](../OneStepMethodsForODEs/README.md) §5: the stability function of a
   Runge–Kutta method.
-- MatrixFactorizationsAndSparseElimination (Conventions): the spectral radius, condition number,
-  inverse and order conventions, copied verbatim.
+- [MatrixFactorizationsAndSparseElimination](../MatrixFactorizationsAndSparseElimination/README.md)
+  (Conventions): the spectral radius, condition number, inverse and order conventions, copied
+  verbatim.
 
 Left to other roadmaps or outside the family:
 - the Lax–Richtmyer equivalence theorem and periodic Fourier stability
@@ -904,8 +909,10 @@ Left to other roadmaps or outside the family:
 ### From [LaxEquivalenceAndFiniteDifferenceSchemes][lax]
 
 - §2.1: the stencil symbol, copied verbatim as `stencilSymbol`.
-- §2.3 and §2.5: the periodic von Neumann criterion and the stability ranges of the upwind,
-  Lax–Wendroff and centred schemes, used in the Checks of §§5.2 and 6.2.
+- §2.3: the periodic von Neumann criterion, named in the route of §5.2 as the periodic form of its
+  criterion.
+- §2.5: the stability ranges of the upwind, Lax–Wendroff and centred schemes, used in the Check
+  of §6.2 and in its bullet on the insufficiency of the CFL condition.
 
 ### From [RegularSplittingsAndMMatrices](../RegularSplittingsAndMMatrices/README.md)
 
@@ -921,9 +928,10 @@ Left to other roadmaps or outside the family:
 
 ### From [OneStepMethodsForODEs](../OneStepMethodsForODEs/README.md)
 
-- §5.1: the stability function `R(z) = 1 + z bᵀ(1 − zA)⁻¹𝟙`, used in the Checks of §§5.3 and 7.3.
+- §5.1: the stability function `R(z) = 1 + z bᵀ(1 − zA)⁻¹𝟙`, named in the route of §5.3 and used
+  in the Check of §7.3.
 
-### From MatrixFactorizationsAndSparseElimination
+### From [MatrixFactorizationsAndSparseElimination](../MatrixFactorizationsAndSparseElimination/README.md)
 
 - Conventions: the spectral radius of a real matrix, the condition number, inverses and the
   entrywise order, copied verbatim.
