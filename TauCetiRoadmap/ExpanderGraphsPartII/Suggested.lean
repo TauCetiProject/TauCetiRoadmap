@@ -243,7 +243,7 @@ in- and out-degree exactly `D`. Parallel edges and loops are allowed.
 The sample space is the finite set of perfect matchings of the `N * D` half-edges,
 with the uniform distribution. NOTE: this induces a non-uniform distribution on the
 resulting multigraphs (weighted by loops and edge multiplicities); it is not "uniform over
-D-regular multigraphs". The model must match the one used in the source proof.
+D-regular multigraphs". 
 -/
 
 /-- A perfect matching of a set of half-edges, as a fixed-point-free involution. -/
