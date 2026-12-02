@@ -417,8 +417,25 @@ on `B_max=⋃_(r≥0)t⁻ʳB_max⁺`, with jointly continuous Galois action. Con
 `A_cris→A_max`, `B_cris⁺→B_max⁺→B_dR⁺` and `B_cris→B_max→B_dR`. Prove also the injectivity of
 `K⊗_{K₀}B_max⁺→B_dR⁺`, compatibly with the map from `K⊗_{K₀}B_cris`. The first integral map sends
 `γ_n(ξ)` to `(p^n/n!)(ξ/p)^n`; prove `φ(A_max)⊆A_cris`, `φ(B_max)⊆B_cris` inside `B_dR`, and injectivity of
-Frobenius on `B_max`. These are the single maximal period carriers for consumers; ramified coefficient
-extensions and the additional logarithm theory belong to PadicHodgeTheory §0.5.
+Frobenius on `B_max`. These are the single maximal period carriers for consumers; the additional logarithm
+and associated-graded comparison theory belongs to PadicHodgeTheory §0.5.
+
+**Ramified maximal periods and the injectivity proof.** On the same general base `K/K₀`, choose a uniformizer
+`π` and compatible `p`-power roots `π^♭`. Form `A_inf,K=O_K⊗_{W(k)}A_inf`, with its Fontaine map to `O_C`,
+and put `v=([π^♭]−π)/π` in `A_inf,K[1/p]`. Construct `A_max,K` as the separated `π`-adic completion of
+`A_inf,K[v]` and `B_max,K⁺=A_max,K[1/p]`. Prove the norm comparisons of Colmez's Remark 8.13 giving
+`B_max,K⁺≅K⊗_{K₀}B_max⁺`, compatibly with the continuous maps into Mathlib's `B_dR⁺`, `θ`, and the Galois
+action. Prove independence of the uniformizer and compatible roots under these identifications. Ramified
+Frobenius has target the `σ`-base-changed coefficient algebra unless a compatible coefficient lift is given;
+no Frobenius endomorphism of arbitrary `K` is assumed.
+
+Construct the `θ_v` expansion of Colmez §8.4, p. 60, and its completion comparison in §8.5, Proposition 8.14:
+the coordinates identify `B_max,K⁺` with `C_K{X}` as normed `K`-vector spaces and `B_dR⁺` with `C_K[[X]]`,
+with the natural map corresponding to inclusion. These coordinate identifications are linear, not ring
+isomorphisms, and do not choose a coefficient-field ring section `C_K→B_dR⁺`. Use the commuting diagram to
+prove the injectivity of `K⊗_{K₀}B_max⁺→B_dR⁺` above and deduce the crystalline tensor embedding after
+inverting `t`. The ramified carrier, norm comparisons, expansion and injectivity proof all belong here;
+none depends on the downstream PadicHodgeTheory roadmap.
 
 The de Rham carriers are Mathlib's `BDeRhamPlus O_C p` and `BDeRham O_C p`: identify them with the `ker θ`-adic completion of `A_inf[1/p]` and its localization by the §1.5 construction on `C_K`. Prove the valuation-ring quotient `B_dR^+/(t)=C_K`, complete discrete valuation structure and `grⁱ B_dR=C_K(i)`, with `Filⁱ=tⁱB_dR^+`.
 
@@ -434,9 +451,12 @@ Construct `B_st=B_cris[u]` in a logarithmic frame, its Galois action, `φ` and t
 
 Supply functorial maps for continuous valued embeddings of the base fields with compatible algebraic closures and logarithmic choices. They commute with `θ` on plus carriers, `φ`, Galois restriction, `N_p` and filtrations. Prove identity and composition, independence of primitive `θ`-kernel generators and Tate generators, and compatibility with the completion universal properties. When `K` is finite over `ℚ_p`, the completed-field and de Rham identifications are exactly §§1.1 and 1.5; no additional finite-`K` crystalline or semistable comparison contract is assumed.
 
-*Maximal-period source:* Colmez, Théorie d'Iwasawa des représentations de de Rham d'un corps local,
-§8.5, pp. 60–62, in particular Remark 8.13 and Proposition 8.14. Construct the maps by the explicit
-`ξ/p` presentation and the ordinary completion universal properties, on the same `A_inf` and `θ` as §3.
+*Maximal-period sources:* Colmez, *Espaces de Banach de dimension finie*, §8.4, p. 60 (`θ_v` expansion),
+and §8.5, pp. 61–62 (carriers, Remark 8.13 and Proposition 8.14), for the ramified presentation and injectivity;
+Colmez, *Théorie d'Iwasawa des représentations de de Rham d'un corps local*, §III.2, pp. 24–25,
+for `φ(B_max)⊆B_cris⊆B_max`, the Banach structure and generator independence. Pagination refers to the
+author-posted copies linked in References. Use the ordinary completion universal properties on the same
+`A_inf` and `θ` as §3, with the ramified expansion above for the tensor embedding.
 
 *Construction and source:* Brinon–Conrad, Definition 1.3.1, p. 7, §§4.3–4.4, pp. 52–64, §9.1, pp. 128–135, and §9.2, pp. 135–146. Fontaine, Le corps des périodes `p`-adiques, §§1.5.1–1.5.7, pp. 71–74; Theorem 2.2.1, pp. 76–77; §§2.3.1–2.3.4, pp. 78–79; §§3.1–3.2 and §4.2, pp. 79–86; §4.1, pp. 83–84, and Theorem 4.2.4, p. 86, proof §4.3, pp. 87–89. Apply the perfectoid primitive-kernel API, then §3's principal envelope and its completion. Identify the de Rham carriers by their universal properties and extend the action and period maps by continuity.
 
@@ -449,8 +469,11 @@ Supply functorial maps for continuous valued embeddings of the base fields with 
 - `K=Frac W(𝔽_p(s)^perf)` is allowed despite being infinite over `ℚ_p`; `K₀=K`, and no finite-residue-field or local compactness assumption is inserted.
 - `ξ∈pA_max`, and the map from the principal envelope sends every `γ_n(ξ)` to
   `(p^n/n!)(ξ/p)^n`. The maximal period ring does not replace the PD completion defining `A_cris`.
-- Under the supplied embeddings, `φ(B_max)⊆B_cris⊆B_max⊆B_dR`; the two crystalline-period predicates are
-  compared by a theorem, not by identifying `B_cris` and `B_max` as rings.
+- Under the supplied embeddings, `φ(B_max)⊆B_cris⊆B_max⊆B_dR`. The auxiliary `B_max`-admissibility
+  criterion is compared with §4.3's crystalline predicate in ShortGRH/CrystallineRepresentationsAndKisinModules
+  §7.2, not by identifying `B_cris` and `B_max` as rings.
+- The ramified presentation and its comparison with `K⊗_{K₀}B_max⁺` give the same map into `B_dR⁺`;
+  the `θ_v` proof uses linear coordinates, not an identification of these period rings with power-series rings.
 - `φ(t)=pt` and `N_pφ=pφN_p`; assigning `φ(u)=u` would violate the latter identity on `u`.
 - `θ(t)=0` before localization, so no unital `θ:B_cris→C_K` exists. The crystalline-to-de Rham map is nevertheless injective.
 - Changing `log(p)` changes the filtered embedding of `B_st` in `B_dR`. Its underlying `B_cris`-algebra, Frobenius and `p`-normalized monodromy retain their presentation-independent identifications.
@@ -541,7 +564,7 @@ Ramification over complete discretely valued fields with perfect residue field, 
 
 Consumers are DerivedDeRhamCohomology, CrystallineCohomology, NoncommutativeAndEquivariantIwasawa §F.6, FiniteFlatGroupsAndIntegralPadicHodgeTheory, SelmerIwasawaCohomology, NeronModelsAndSemistableAbelianVarieties, ArithmeticGaloisRepresentations and ArithmeticGaloisDuality. The downstream finite-`K` comparison contracts identifying crystalline and semistable realizations with their arithmetic interfaces belong to FiniteFlatGroupsAndIntegralPadicHodgeTheory. Its downstream integral theory, Sen operators on representations, admissibility and realization theorems are separate from the carrier and invariant-functor construction here. Geometric crystalline and derived de Rham comparisons, Raynaud realizations, abelian-variety comparison and Selmer conditions belong to the named consumers. In particular, the finite-`K` `B_st`/`D_st`/PeriodRealization package and the finite-`K` crystalline realization contracts are downstream interfaces, not prerequisites here.
 
-The procyclic theorem and finite-`K` core belong to §§0.1 and 1.1–1.5, including the declarations in namespace TauCetiRoadmap.PadicPeriodRings. The downstream ArithmeticGaloisDuality §R02.2.3a interface imports `procyclic_H1_equiv_coinvariants` from §0.1 with its three coefficient domains and evaluation map; it supplies arithmetic adapters, while the calculation, proof and boundary checks belong here. SelmerIwasawaCohomology likewise uses this supplied calculation for its arithmetic applications. The general-base completion, Tate–Sen calculation, period carriers (including `A_max`, `B_max⁺` and `B_max`), invariant functors, fixed fields and underlying fundamental sequence have their single owner in §§2–4. Their finite-`K` specializations use the same carriers, actions and structure maps; consumer interfaces import these constructions. FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P2 imports §3's principal envelope and §4.1's crystalline carriers and structure maps; NoncommutativeAndEquivariantIwasawa §F.6 owns the additional sequences, continuous sections and boundary maps built on §4.3's underlying fundamental sequence, and FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P3 specializes this package to Tate modules of `p`-divisible groups. These cohomology interfaces use the supplied topological additive `ℚ_p`-modules, continuous additive maps and jointly continuous Galois actions, together with the consumer's continuous nonequivariant sections; multiplication on `B_dR` is separately continuous and jointly continuous on fixed filtration stages as in §4.1. Section R07.P4 imports §4.3's fixed fields and regularity; §R07.P5 imports §§4.2–4.3's invariant functors and rational predicates. Its §R07.P5a owns the integral coefficient predicates, and §R07.3.0 identifies its arithmetic realization interfaces with the supplied finite-`K` specializations, including `B_st`, `D_st` and the `N_p=0` identity. Section 3 owns the ordinary principal envelope for `O_C`, including its presentation, completion, `θ` and initial property. General-ideal envelopes, envelopes for arbitrary `p`-adically complete rings, and derived or PD-filtered comparisons belong to the geometric consumers; DerivedDeRhamCohomology §PD.7 identifies its general envelope at `O_C` with §3's object by the two universal properties, retaining the supplied presentation, completion and `θ`. Its §§5.11–5.15 use that same `O_C` object for the derived comparisons. SelmerIwasawaCohomology consumes §§1–4 for the period foundations and the downstream continuous sections and arithmetic realizations for its local conditions.
+The procyclic theorem and finite-`K` core belong to §§0.1 and 1.1–1.5, including the declarations in namespace TauCetiRoadmap.PadicPeriodRings. The downstream ArithmeticGaloisDuality §R02.2.3a interface imports `procyclic_H1_equiv_coinvariants` from §0.1 with its three coefficient domains and evaluation map; it supplies arithmetic adapters, while the calculation, proof and boundary checks belong here. SelmerIwasawaCohomology likewise uses this supplied calculation for its arithmetic applications. The general-base completion, Tate–Sen calculation, period carriers (including `A_max`, `B_max⁺`, `B_max` and their ramified presentations), invariant functors, fixed fields and underlying fundamental sequence have their single owner in §§2–4. Their finite-`K` specializations use the same carriers, actions and structure maps; consumer interfaces import these constructions. FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P2 imports §3's principal envelope and §4.1's crystalline carriers and structure maps; NoncommutativeAndEquivariantIwasawa §F.6 owns the additional sequences, continuous sections and boundary maps built on §4.3's underlying fundamental sequence, and FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P3 specializes this package to Tate modules of `p`-divisible groups. These cohomology interfaces use the supplied topological additive `ℚ_p`-modules, continuous additive maps and jointly continuous Galois actions, together with the consumer's continuous nonequivariant sections; multiplication on `B_dR` is separately continuous and jointly continuous on fixed filtration stages as in §4.1. Section R07.P4 imports §4.3's fixed fields and regularity; §R07.P5 imports §§4.2–4.3's invariant functors and rational predicates. Its §R07.P5a owns the integral coefficient predicates, and §R07.3.0 identifies its arithmetic realization interfaces with the supplied finite-`K` specializations, including `B_st`, `D_st` and the `N_p=0` identity. Section 3 owns the ordinary principal envelope for `O_C`, including its presentation, completion, `θ` and initial property. General-ideal envelopes, envelopes for arbitrary `p`-adically complete rings, and derived or PD-filtered comparisons belong to the geometric consumers; DerivedDeRhamCohomology §PD.7 identifies its general envelope at `O_C` with §3's object by the two universal properties, retaining the supplied presentation, completion and `θ`. Its §§5.11–5.15 use that same `O_C` object for the derived comparisons. SelmerIwasawaCohomology consumes §§1–4 for the period foundations and the downstream continuous sections and arithmetic realizations for its local conditions.
 
 ## Exact supplier contracts
 
@@ -562,6 +585,8 @@ The procyclic theorem and finite-`K` core belong to §§0.1 and 1.1–1.5, inclu
 
 ## References
 
+- Pierre Colmez, [Espaces de Banach de dimension finie](https://webusers.imj-prg.fr/~pierre.colmez/jussieucorps.pdf); locators use the author-posted copy, §8.4, p. 60, and §8.5, pp. 61–62, especially Remark 8.13 and Proposition 8.14.
+- Pierre Colmez, [Théorie d'Iwasawa des représentations de de Rham d'un corps local](https://webusers.imj-prg.fr/~pierre.colmez/iwasawa-deRham.pdf); locators use the author-posted copy, §III.2, pp. 24–25.
 - Olivier Brinon and Brian Conrad, [CMI summer school notes on p-adic Hodge theory](https://math.stanford.edu/~conrad/papers/notes.pdf), 2009; locators use printed pagination.
 - Jean-Marc Fontaine and Yi Ouyang, [Theory of p-adic Galois representations](http://staff.ustc.edu.cn/~yiouyang/galoisrep.pdf); locators use printed pagination.
 - Jean-Marc Fontaine, [Le corps des périodes p-adiques](https://www.numdam.org/item/AST_1994__223__59_0.pdf), Astérisque 223 (1994), 59–111.
