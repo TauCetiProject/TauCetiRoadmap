@@ -149,6 +149,7 @@ body:
         - ColemanIntegrationPartII
         - ColemanPowerSeries
         - CombinatorialHeegaardFloer
+        - CombinatoricsOfWords
         - CompactOperators
         - CompactQuantumMetricSpaces
         - ComparisonSortingAndSelection
@@ -197,6 +198,7 @@ body:
         - DenseEigenvalueAlgorithms
         - DerivedDeRhamCohomology
         - DerivedModuleAlgebra
+        - DeterminantalPointProcesses
         - DiagrammaticCoherence
         - DiamondEtaleCohomology
         - DiamondSixOperations
@@ -272,12 +274,14 @@ body:
         - FaltingsFinitenessAndIsogenyTheorems
         - FaltingsFinitenessAndIsogenyTheoremsPartII
         - FarguesFontaineDiamonds
+        - FastAndNonequispacedFourierTransforms
         - FieldOfNorms
         - FilteredLocalGaloisGroups
         - FinancialMathematics
         - FiniteAffineBoundTightening
         - FiniteFlatGroupsAndIntegralPadicHodgeTheory
         - FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII
+        - FiniteGibbsPointProcesses
         - FiniteGroupExtensionSplitting
         - FiniteGroupInvariants
         - FiniteSamplingDiscrepancy
@@ -402,6 +406,7 @@ body:
         - InfinitelyDivisibleLawsAndTriangularArrays
         - InstantonFloerTheory
         - IntegerPolyhedraAndTotalUnimodularity
+        - IntegralGeometryOfConvexBodies
         - IntegralHeckeAndGaloisDeterminants
         - IntegralIwasawaTheory
         - IntegralIwasawaTheoryPartII
@@ -510,6 +515,7 @@ body:
         - ModularSymbolsPadicLFunctions
         - ModularityAndLanglandsExtensions
         - ModularityAndLanglandsExtensionsPartII
+        - MonteCarloMultilevelAndSDESchemes
         - MordellLawrenceVenkatesh
         - MordellLawrenceVenkateshPartII
         - MorseNovikov
@@ -633,6 +639,7 @@ body:
         - QuantumFoundations
         - QuantumGroups
         - QuantumOptimization
+        - QuasiMonteCarloSparseGridsAndTractability
         - QuasiRiemannHypothesis
         - QuasiregularMaps
         - QuaternionArithmetic
@@ -781,6 +788,7 @@ body:
         - SuccessiveMinima
         - SurfaceGroupCharacterVarieties
         - SymmetricChainDecompositions
+        - SymmetricFunctions
         - SymmetricHyperbolicSystems
         - SymplecticFieldTheory
         - SymplecticGeometry
