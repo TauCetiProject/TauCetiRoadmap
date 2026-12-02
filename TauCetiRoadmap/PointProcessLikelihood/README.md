@@ -3,21 +3,21 @@
 **Summary.** A point process observed on a window or up to a time has a likelihood against a
 Poisson reference law. This roadmap builds that likelihood and the asymptotic theory of the
 estimators it defines. Its main theorems are these.
-- For a σ-finite reference measure μ that is atomless on a window W, and intensities ρ₀, ρ₁ with
+- On a locally compact Polish space, for a σ-finite reference measure μ that is atomless on a
+  window W, and intensities ρ₀, ρ₁ with
   finite integrals over W and ρ₀ > 0 on W, the Poisson law with intensity ρ₁ · μ on W has the
   density `exp(∫_W (ρ₀ − ρ₁) dμ) · ∏_{u ∈ x} ρ₁(u)/ρ₀(u)` against the one with intensity ρ₀ · μ;
   their Hellinger affinity is `exp(−½ ∫_W (√ρ₁ − √ρ₀)² dμ)` and their Kullback–Leibler divergence
   is `∫_W (ρ₁ log(ρ₁/ρ₀) − ρ₁ + ρ₀) dμ`.
-- Kakutani's dichotomy: for probability measures Qᵢ ≪ Pᵢ, the product of the Qᵢ is absolutely
-  continuous with respect to the product of the Pᵢ iff the partial products of the Hellinger
-  affinities have a positive lower bound, and singular to it when they tend to 0. For a σ-finite
-  ν and a measurable h ≥ 0, the Poisson law with intensity h · ν is absolutely continuous with
-  respect to the one with intensity ν iff `∫ (√h − 1)² dν < ∞`, and singular to it otherwise.
+- The Poisson dichotomy, from Kakutani's dichotomy for infinite products: for a σ-finite ν and a
+  measurable h ≥ 0, the Poisson law with intensity h · ν is absolutely continuous with respect to
+  the one with intensity ν iff `∫ (√h − 1)² dν < ∞`, and singular to it otherwise.
 - Under Kutoyants' conditions A1–A3 the parametric Poisson experiments, localized by the
   normalizing matrices of the score, are locally asymptotically normal, which gives the
   Hájek–Le Cam bound and the convolution theorem; under his conditions B1–B5 on an open bounded
-  parameter set, the maximum-likelihood estimator is consistent, `Iₙ(ϑ)^{1/2}` times its error
-  converges in law to the standard Gaussian, and all its absolute moments converge.
+  parameter set, with the log-likelihood continuous on its closure, the maximum-likelihood
+  estimator is consistent, `Iₙ(ϑ)^{1/2}` times its error converges in law to the standard
+  Gaussian, and all its absolute moments converge.
 - For temporal marked point processes on the half-line with standard Borel marks, two
   compensators in the same history agree almost surely, two stochastic intensities agree almost
   everywhere, compensated integrals with integrable compensator integrals are martingales, and
@@ -36,19 +36,21 @@ asymptotics; Brémaud, Daley and Vere-Jones, and Karr for compensators, intensit
 counting-process likelihoods; Reiss for Poisson densities and distances; Ibragimov and
 Has'minskii through Kutoyants' appendix (see [References](#references)).
 
-Five other roadmaps are nearest.
+These other roadmaps are nearest.
 - [SpatialPointProcessFoundations](../SpatialPointProcessFoundations/README.md) supplies the
   marked carriers, the negative exponential and the Poisson random measure with its existence,
   simplicity and restriction theorems. It places temporal point processes outside its scope;
   this roadmap builds their compensators and intensities and the change of measure.
 - FiniteGibbsPointProcesses (a roadmap of the spatial statistics family) supplies the
-  finite-configuration carrier, the Poisson reference law, the Poisson densities and Campbell's
-  formula. Its Poisson likelihood is the log-linear case; the asymptotic theory is here.
+  finite-configuration carrier, the Poisson reference law with its Poisson sums, and the Poisson
+  densities. Its Poisson likelihood is the log-linear case; the asymptotic theory is here.
 - [MathematicalStatisticsAsymptotic](../MathematicalStatisticsAsymptotic/README.md) supplies
   local asymptotic normality, Anderson's lemma, the convolution theorem and the local asymptotic
   minimax theorem. This roadmap verifies its hypotheses for Poisson experiments.
 - [MathematicalStatisticsNonparametric](../MathematicalStatisticsNonparametric/README.md)
-  supplies the Hellinger affinity in which Kakutani's dichotomy is stated.
+  supplies the Hellinger affinity and distance, and BayesianInverseProblemsAndGaussianPriors (a
+  roadmap of the numerical analysis family) supplies Kakutani's dichotomy for infinite products
+  of absolutely continuous factors, which Layer 1 applies to Poisson laws.
 - [StochasticCalculus](../StochasticCalculus/README.md) supplies Lebesgue measure on the
   half-line, the filtered Poisson process, the counting-process/Stieltjes dictionary, density
   martingales and the Bayes formula, and the Brownian Girsanov theorem whose point-process
@@ -69,9 +71,8 @@ Suggested home: `TauCeti/Probability/PointProcess/Likelihood/`.
 Layer 1 is the exact theory of a Poisson law on a window: its density against another Poisson
 law, when such a density exists, and the distances between two Poisson laws. Everything is a
 computation with Poisson sums over tuples of points, so the layer needs no asymptotics. Its last
-two headlines leave the window: Kakutani's theorem decides absolute continuity of infinite
-products, and it decides the same question for Poisson laws whose intensities have infinite
-mass.
+headline leaves the window: Kakutani's dichotomy for infinite products decides absolute
+continuity for Poisson laws whose intensities have infinite mass.
 
 Layer 2 lets the intensity depend on a parameter in ℝᵖ and lets the window and the reference
 measure change with n. Kutoyants' conditions on the intensities give local asymptotic
@@ -107,6 +108,14 @@ These are fixed for every target. A statement that departs from them is a differ
 - **Namespace.** The implementation is in the namespace TauCeti, with `MeasureTheory` and
   `ProbabilityTheory` opened. `Suggested.lean` states the prototypes in the namespace
   `TauCetiRoadmap.PointProcessLikelihood`, with the local copies at their short names there.
+- **State space.** In Layers 1 and 2, S is a locally compact Polish metric space with its Borel
+  σ-algebra, the standing assumption of FiniteGibbsPointProcesses:
+  `[MetricSpace S] [PolishSpace S] [LocallyCompactSpace S] [MeasurableSpace S] [BorelSpace S]`.
+  Every theorem on configurations of S assumes it except the criterion of 1.2 and the sanity
+  check of 2.1, which hold on any measurable space. Without it the window theorems fail: on an
+  uncountable S with the countable–cocountable σ-algebra the diagonal of S × S is not
+  measurable, so neither is the number of points of a configuration (Checks of 1.1).
+  The Poisson dichotomy (1.7) is stated on an arbitrary measurable space.
 - **Spatial carrier.** On a window W a configuration is a `Finset S` with the σ-algebra
   `configMeasurableSpace`, the final σ-algebra of the maps `toConfig`, and `poissonConfigLaw Λ W`
   is the Poisson law with intensity Λ restricted to W (FiniteGibbsPointProcesses 1.1–1.2). As
@@ -114,7 +123,8 @@ These are fixed for every target. A statement that departs from them is a differ
   scope, never with Mathlib's global `Finset.instMeasurableSpace`, which is generated by the
   membership tests and is strictly coarser on an uncountable Polish space. Statements that
   compare laws ask the reference measure to be atomless on the window (`NullSingletonClass` of
-  its restriction to W), so that a configuration loses no multiplicity.
+  its restriction to W); with the measurable diagonal of a Polish S, a configuration then loses
+  no multiplicity.
 - **Parametric intensities.** An intensity is ρ : 𝔼ₚ → S → ℝ≥0 against a σ-finite reference
   measure μ, where 𝔼ₚ is `EuclideanSpace ℝ (Fin p)`. The family is defined on all of 𝔼ₚ; the
   hypotheses restrict attention to an open bounded set Θ, so local parameters `ϑ + φₙ u` never
@@ -123,9 +133,7 @@ These are fixed for every target. A statement that departs from them is a differ
   of Poisson experiments take their being probability measures, which FiniteGibbsPointProcesses
   1.2 proves for intensities of finite mass, as an instance argument.
 - **Values.** Likelihoods, likelihood ratios, divergences and integrals of nonnegative
-  functions are in ℝ≥0∞. The Hellinger affinity `hellingerAffinity` is the real-valued one of
-  MathematicalStatisticsNonparametric §1.1, a Bochner integral of a bounded function against a
-  finite measure, with values in [0, 1] for probability measures. Log-likelihoods are real and
+  functions are in ℝ≥0∞. Log-likelihoods are real and
   are used only with positive intensities and finite total intensity; their Bochner integrals
   then converge. `expNeg` is exp(−t) with value 0 at ∞, so Jacod's likelihood is 0 on a path
   whose integrated intensity is infinite.
@@ -187,6 +195,12 @@ These are fixed for every target. A statement that departs from them is a differ
   hypothesis): the configuration {a} has probability `1 − e⁻²` under the second law and
   `1 − e⁻¹` under the first, a ratio of 1.367879, while `poissonLikelihoodRatio` gives
   `2e⁻¹ = 0.735759` there.
+- S uncountable with the countable–cocountable σ-algebra, μ the probability that is 0 on
+  countable sets and 1 on cocountable ones, W = S, ρ₀ = 1, ρ₁ = 2 (negative control for the
+  standing assumption on S): μ is atomless, but a measurable set of n-tuples, n ≥ 1, meets Cⁿ
+  in ∅ or in Cⁿ for some cocountable C, so the number of points is not measurable. A
+  measurable function below the ratio is at most `2e⁻¹` on almost every n-tuple, n ≥ 1, and the
+  right side has total mass `e⁻² (1 + 2(e − 1)) = 0.600424`, not 1.
 
 ### 1.2 Absolute continuity on a window
 
@@ -244,10 +258,14 @@ These are fixed for every target. A statement that departs from them is a differ
   ρ₀ · μ, is `∫_W (ρ₁ log(ρ₁/ρ₀) − ρ₁ + ρ₀) dμ`, in ℝ≥0∞, with Mathlib's `klDiv`. When
   ∫_W ρ₀ dμ = ∞, P₀ is the zero measure and both sides are ∞. Route: for ∫_W ρ₀ dμ < ∞ the
   logarithm of the ratio of 1.1 is `∑_{u ∈ x} log(ρ₁/ρ₀)(u) + ∫_W (ρ₀ − ρ₁) dμ`; integrate it
-  under P₁ with Campbell's formula (FiniteGibbsPointProcesses 1.3). For ∫_W ρ₀ dμ = ∞ the
+  under P₁. For measurable g ≥ 0, `E₁ ∑_{u ∈ X} g(u) = ∫_W g ρ₁ dμ` by the Poisson sums of
+  FiniteGibbsPointProcesses 1.2 for the intensity ρ₁ · μ, since almost every tuple has distinct
+  entries: the n-th term is `n e^{−a} aⁿ⁻¹/n! · ∫_W g ρ₁ dμ` with `a = ∫_W ρ₁ dμ`. Apply it to
+  the positive and negative parts of log(ρ₁/ρ₀); the negative part is integrable, since
+  `ρ₁ log(ρ₀/ρ₁) ≤ ρ₀ − ρ₁ ≤ ρ₀`. For ∫_W ρ₀ dμ = ∞ the
   integrand is at least `ρ₀/2 − 3ρ₁/2`, since `ρ₁ log(ρ₀/ρ₁) ≤ √(ρ₀ρ₁) ≤ (ρ₀ + ρ₁)/2`.
 
-*Needs:* 1.1; FiniteGibbsPointProcesses 1.2–1.3.
+*Needs:* 1.1; FiniteGibbsPointProcesses 1.2.
 
 **Checks.**
 
@@ -289,34 +307,11 @@ These are fixed for every target. A statement that departs from them is a differ
 
 ### 1.6 Kakutani's dichotomy
 
-- `hellingerAffinity P Q` is `∫ √(dP/dν · dQ/dν) dν` with ν = P + Q, a real number in [0, 1]
-  for probability measures (MathematicalStatisticsNonparametric §1.1, consumed with its range).
-- **Kakutani's dichotomy** (`infinitePi_absolutelyContinuous_iff`; adaptation of Brémaud
-  Thm A.5.4, p. 539, whose Examples A.5.5–A.5.6 treat identically distributed factors). For
-  probability measures Qᵢ ≪ Pᵢ, the product
-  `Measure.infinitePi` Q is absolutely continuous with respect to the product of the Pᵢ iff the
-  partial products `∏_{i<n} hellingerAffinity(Pᵢ, Qᵢ)` have a positive lower bound c, uniform in
-  n, and singular to it when the partial products tend to 0. The partial products decrease in
-  [0, 1], so without a positive lower bound they tend to 0, and the two cases cover all
-  sequences. Route: the product of the densities dQᵢ/dPᵢ is a martingale of mean one under the
-  product of the Pᵢ; Brémaud's theorem makes it uniformly integrable iff the product of the
-  means of the square roots is positive, and the event that it converges to a finite positive
-  limit is a tail event.
-
-*Needs:* MathematicalStatisticsNonparametric §1.1; Mathlib `Measure.infinitePi`, martingale
-convergence and Kolmogorov's zero-one law.
-
-**Checks.**
-
-- `hellingerAffinity` of P with itself is `∫ √(½ · ½) d(2P) = 1`.
-- Without the square root (negative control) the affinity of P with itself would be
-  `∫ ½ · ½ d(2P) = ½`.
-- The Dirac masses at two distinct points have affinity 0: their densities against ν have
-  disjoint supports.
-- Pᵢ = Bernoulli(½) and Qᵢ = Bernoulli(½ + 1/i) for i ≥ 3: `Σ 1/i² < ∞`, and the partial product
-  of the affinities over i = 3, …, 200002 is 0.805504, so the products are equivalent.
-- Pᵢ = Bernoulli(½) and Qᵢ = Bernoulli(0.6) for every i: the product of 1997 affinities is
-  `3.95 · 10⁻⁵`, the partial products tend to 0, and the infinite products are singular.
+Kakutani's dichotomy is not a target here: it is BayesianInverseProblemsAndGaussianPriors 1.2,
+consumed by 1.7. For probability measures μᵢ, νᵢ, i ∈ ℕ, with νᵢ ≪ μᵢ and a finite sum of
+squared Hellinger distances (MathematicalStatisticsNonparametric §1.1), the product of the νᵢ is
+absolutely continuous with respect to the product of the μᵢ (`Measure.infinitePi`); when the sum
+is infinite the products are mutually singular. The factors need not be equivalent.
 
 ### 1.7 The Poisson dichotomy
 
@@ -334,9 +329,15 @@ convergence and Kolmogorov's zero-one law.
   is a function of the image measure `∑ δ_{xᵢ}`, so the image has the same Hellinger affinity,
   `exp(−½ ∫_B (√h − 1)² dν)` by the Poisson sum of 1.3's route; this holds with atoms, where the
   image keeps multiplicities. Since both intensities are finite on each piece, each piece law
-  of h · ν is absolutely continuous with respect to that of ν (as in 1.2), and 1.6 applies.
+  of h · ν is absolutely continuous with respect to that of ν (as in 1.2), though not
+  conversely where h vanishes. With `cₖ = ∫_{Bₖ} (√h − 1)² dν`, the squared Hellinger distance of
+  the k-th piece laws is `2 (1 − exp(−cₖ/2))`, and `∑ (1 − exp(−cₖ/2)) < ∞` iff `∑ cₖ < ∞`. So
+  Kakutani's dichotomy (BayesianInverseProblemsAndGaussianPriors 1.2) gives L' ≪ L when the
+  integral is finite and L' ⟂ L when it is infinite; then L' ≪ L fails, since L' is a
+  probability.
 
-*Needs:* 1.6; SpatialPointProcessFoundations §§5.1 and 6.1.
+*Needs:* BayesianInverseProblemsAndGaussianPriors 1.2; MathematicalStatisticsNonparametric §1.1;
+SpatialPointProcessFoundations §§5.1 and 6.1.
 
 **Checks.**
 
@@ -361,23 +362,22 @@ convergence and Kolmogorov's zero-one law.
 - `poissonExperiment μ W ρ ϑ` is the Poisson law on W with intensity ρ ϑ · μ.
 - `poissonLogLikelihood μ W ρ ϑ x` is `∑_{u ∈ x} log ρ(ϑ, u) − ∫_W (ρ(ϑ, ·) − 1) dμ`.
 - `psiDot` and `poissonFisherInformation` are as in the Conventions (Kutoyants B2, p. 50).
-- **The log-likelihood is the log-density** (`poissonConfigDensity_eq_exp_poissonLogLikelihood`).
-  For μ(W) < ∞ and ρ ϑ measurable, positive everywhere and integrable on W,
-  `poissonConfigDensity μ W (ρ ϑ) x` is exp(`poissonLogLikelihood μ W ρ ϑ x`). Route: take
-  logarithms in the density of FiniteGibbsPointProcesses 1.3, converting the lower integral of
-  ρ ϑ into a Bochner integral; this generalizes the log-linear case of its 6.1.
-
 *Needs:* FiniteGibbsPointProcesses 1.3 and 6.1; Mathlib `gradient`.
 
 **Checks.**
 
+- `poissonConfigDensity_eq_exp_poissonLogLikelihood`, a sanity check of `poissonLogLikelihood`
+  on any measurable space: for μ(W) < ∞ and ρ ϑ measurable, positive everywhere and integrable
+  on W, `poissonConfigDensity μ W (ρ ϑ) x` is exp(`poissonLogLikelihood μ W ρ ϑ x`), by taking
+  logarithms in the density of FiniteGibbsPointProcesses 1.3 and converting the lower integral
+  of ρ ϑ into a Bochner integral; it generalizes the log-linear case of its 6.1.
 - ρ(ϑ, x) = ϑ, p = 1, at ϑ = 3: `psiDot` is 1/3, the score `d/dϑ log ϑ`.
 - With the same ρ, taking `Ψ = √(ρ v/ρ ϑ)` without the factor 2 (negative control) gives 1/6,
   half the score.
-- ρ(ϑ, x) = e^{ϑx}, p = 1: `psiDot` at v = ϑ is x, the score of the log-linear intensity.
+- `ρ(ϑ, x) = e^{ϑx}`, p = 1: `psiDot` at v = ϑ is x, the score of the log-linear intensity.
 - ρ ≡ ϑ on a window of μ-mass 2 at ϑ = 3: the information is `2 · (1/3)² · 3 = 2/3 = μ(W)/ϑ`.
 - With the same data, `∫_W ∇ρ ∇ρᵀ dμ` without the division by ρ (negative control) gives 2.
-- ρ(ϑ, x) = e^{ϑx} on W = [0, 1] with μ Lebesgue, at ϑ = 0: the information is
+- `ρ(ϑ, x) = e^{ϑx}` on W = [0, 1] with μ Lebesgue, at ϑ = 0: the information is
   `∫_0^1 x² dx = 1/3`.
 - `mulVecE` of the matrix with rows (0, 1) and (1, 0) sends (1, 2) to (2, 1).
 - `mulVecE` of the identity matrix is the identity of 𝔼ₚ.
@@ -477,9 +477,14 @@ convergence and Kolmogorov's zero-one law.
   the closure of Θ at every configuration. `kutoyantsRate μ W ρ ϑ` is `φ(ϑ) = I(ϑ)^{−1/2}`.
 - `KutoyantsMLEConditions μ W ρ Θ` collects Kutoyants' B1–B5 (pp. 49–50) on an open bounded Θ,
   with `‖g‖²_ϑ = ∫_W |g|² ρ(ϑ, ·) dμ`: positive intensities with finite total mass (B1); C¹
-  dependence on the parameter, Ψ̇ ∈ L³, positive definite information, (2.14) and (2.15) (B2);
+  dependence on the parameter, Ψ̇ ∈ L³, positive definite information, (2.14) and (2.15), and
+  continuity of θ ↦ `poissonLogLikelihood` on the closure of Θ at every configuration (B2);
   (2.16) and (2.17) with a sequence λₙ → ∞ (B3); (2.18) with the same λₙ (B4); and (2.19) for
-  an integer m > p/2 (B5).
+  an integer m > p/2 (B5). Kutoyants asks B1–B5 on Θ only and takes the estimator (2.21),
+  p. 51, in the closure of Θ, where it attains the supremum of the likelihood over Θ; the
+  continuity on the closure makes that supremum the supremum over the closure, which
+  `IsPoissonMLE` maximizes. Without it the intensity at a boundary point is unconstrained
+  (Checks).
 - **Kutoyants' theorem on the maximum-likelihood estimator** (`poissonMLE_asymptotics`;
   Kutoyants Thm 2.4, (2.22)–(2.24), p. 51). Under B1–B5, for σ-finite μₙ atomless on Wₙ and
   maximum-likelihood estimators Tₙ, at every ϑ ∈ Θ: Tₙ → ϑ in probability;
@@ -512,7 +517,7 @@ convergence and Kolmogorov's zero-one law.
 - Constant intensity on Wₙ = [0, n] with Θ = (a, b), 0 < a < b, as ρ(θ, x) = max(θ, a/2), so
   that B1 holds: B2 holds, since the supremum in (2.14) is b/n and the ratio in (2.15) is
   `√(θ₁/θ₂) ≤ √(b/a)`.
-- With the same data, B3 and B4 hold with λₙ = n^{1/4} and the exponent ½ in (2.18): the term
+- With the same data, B3 and B4 hold with `λₙ = n^{1/4}` and the exponent ½ in (2.18): the term
   of (2.16) is `n^{1/4} · θ^{5/2} θ₁^{−3} n^{−1/2}` and that of (2.17) is at most
   `b n^{−1/2}/a²`, both tending to 0, and the term of (2.18) is at least `a^{3/4}/√b`.
 - With the same data, B5 holds with m = 1: the supremum in (2.19) is `θ²/θ₁² ≤ b²/a²`.
@@ -534,6 +539,13 @@ convergence and Kolmogorov's zero-one law.
 - With the same data, N = 80 gives the value 5 on the boundary of Θ; over the open set Θ the
   log-likelihood has no maximizer (negative control for the closure in `IsPoissonMLE`).
 - With the same data, the empty configuration gives the value 1, where `−10(θ − 1)` is largest.
+- Θ = (1, π) ∪ (π, 5), Wₙ = [0, n + 1] with μ Lebesgue, ρₙ(θ, x) = max(θ, ½) for θ ≠ π, and
+  ρₙ(π, ·) equal to `2(1 + εₙ)` on the first half of Wₙ and `2(1 − εₙ)` on the second, with
+  `εₙ = (2(n + 1))^{−1/2}` (negative control for the continuity on the closure): every other
+  field holds, as for Θ = (1, 5) above, since none mentions θ = π. At ϑ = 2 the log-likelihood
+  at π exceeds its supremum over the rest of the closure with a probability tending to
+  `P(Z₁ > ½ + ½ Z₀²) = 0.200662`, for independent standard normals Z₀, Z₁; on that event every
+  maximizer over the closure is π, so it is not consistent.
 
 ### 2.5 Fixed and growing windows
 
@@ -543,10 +555,6 @@ convergence and Kolmogorov's zero-one law.
   superposition is the Poisson law with intensity n ρ ϑ · μ, the normalization of 2.4 is
   `(nI)^{−1/2}`, and the classical √n-rate follows from 2.4 when B1–B5 hold for the intensities
   n ρ(ϑ, ·) · μ.
-- **A linear trend on growing windows** (`tendsto_poissonFisherInformation_linearTrend`;
-  adaptation of Kutoyants Example 2.5, p. 84). For ρ(ϑ, x) = ϑx + a with a > 0 and ϑ > 0 on
-  Wₙ = [0, n], `Iₙ(ϑ)/n² → 1/(2ϑ)`. Route:
-  `Iₙ = ∫_0^n x²/(ϑx + a) dx = n²/(2ϑ) − an/ϑ² + (a²/ϑ³) log(1 + ϑn/a)`.
 - **Periodic intensities** (Kutoyants Example 2.1 and Prop 2.3, p. 79). For the
   amplitude-modulated periodic intensities of Kutoyants' models A and B observed on [0, n], the
   maximum-likelihood estimator of the amplitude is consistent and asymptotically normal at the
@@ -557,6 +565,10 @@ convergence and Kolmogorov's zero-one law.
 **Checks.**
 
 - n = 5 copies of a window of mass 2 with ρ ≡ ϑ = 3: the information is `10/3 = 5 · 2/3`.
+- `tendsto_poissonFisherInformation_linearTrend`, a sanity check of `poissonFisherInformation`
+  on growing windows (adaptation of Kutoyants Example 2.5, p. 84): for ρ(ϑ, x) = ϑx + a with
+  a > 0 and ϑ > 0 on Wₙ = [0, n], `Iₙ(ϑ)/n² → 1/(2ϑ)`, from
+  `Iₙ = ∫_0^n x²/(ϑx + a) dx = n²/(2ϑ) − an/ϑ² + (a²/ϑ³) log(1 + ϑn/a)`.
 - ϑ = 2, a = 1: `Iₙ/n²` is 0.228806, 0.247566, 0.249751, 0.249975 at n = 10, 10², 10³, 10⁴,
   tending to 0.25.
 - With the same data, quadrature of the integral at n = 100 agrees with the closed form
@@ -565,18 +577,6 @@ convergence and Kolmogorov's zero-one law.
   `Iₙ/n` is 24.756629 at n = 100 and tends to ∞.
 
 ## Layer 3: temporal point processes and their compensators
-
-The temporal carrier, time-simplicity, predictable integrands, compensators and stochastic
-intensities, with the two uniqueness theorems and the martingale theorem for compensated integrals,
-are copied from Layer 10 of the open PointProcesses proposal: `TemporalPointMeasure` with the
-σ-algebras and coercions of the carriers, `TemporalPointMeasure.IsTimeSimple`,
-`IsPredictableIntegrand`, `IsCompensator`, `HasStochasticIntensity`, `IsCompensator.ae_eq`,
-`HasStochasticIntensity.ae_eq` and `martingale_compensated_integral`. The bodies and the statements
-are unchanged; only the binders differ. There the three theorems take the law P as an explicit
-argument and assume a nonempty standard Borel mark space; here P is implicit, the uniqueness
-theorems assume a standard Borel mark space only, and the martingale theorem assumes neither. The
-internal history is given here by the predicate `IsInternalHistory` on the canonical space, where
-the proposal defines it from the process.
 
 ### 3.1 The temporal carrier and the internal history
 
@@ -641,7 +641,10 @@ the proposal defines it from the process.
   difference of the predictable finite-variation processes `A((0, t] × B)` and
   `A'((0, t] × B)` stopped on Gₙ has a Doléans measure that vanishes on predictable sets, so the
   difference is indistinguishable from 0 (the uniqueness part of DVJ II Thm 14.1.VII); a
-  countable union of null sets and the π-λ theorem give `A(ω) = A'(ω)` almost surely.
+  countable union of null sets and the π-λ theorem give `A(ω) = A'(ω)` almost surely. The
+  Doléans-measure uniqueness of StochasticCalculus 2.5 is stated on a usual basis; it applies
+  here because the predictable σ-algebras of 𝓕 and of its usual augmentation agree
+  on (0, ∞) × Ω up to evanescent sets, and neither N nor A charges time 0.
 - **Uniqueness of intensities** (`HasStochasticIntensity.ae_eq`; DVJ II Prop 14.3.II(b),
   p. 391; Brémaud Thm 5.1.38(a), p. 182). For E standard Borel, P a probability and Q σ-finite,
   two stochastic intensities of N relative to Q agree dt P(dω) Q(dz)-almost everywhere. Route:
@@ -917,9 +920,8 @@ projections); Mathlib `Filtration.predictable`.
 
 ## Downstream consumers
 
-No roadmap on main consumes this one. By subject, its consumers are: the equivalence and
-singularity of Gaussian sequences and of Gaussian random fields, which use Kakutani's dichotomy
-(1.6) with Gaussian factors; and likelihood inference for Cox and cluster processes, listed
+No roadmap on main consumes this one. By subject, its consumers are likelihood inference for
+Cox and cluster processes, listed
 under [Beyond this roadmap](#beyond-this-roadmap-a-roadmap-for-a-roadmap-do-not-implement),
 whose tools are the likelihood ratios of 1.1 and the counting-process likelihood of Layer 4.
 
@@ -929,13 +931,13 @@ The roadmap is complete when Tau Ceti proves all of the following.
 
 1. **Poisson likelihoods.** The likelihood ratio of two Poisson laws on a window and the
    criterion for absolute continuity; the Hellinger affinity and the Kullback–Leibler divergence
-   of Poisson laws; the central limit theorem for Poisson integrals; Kakutani's dichotomy; the
+   of Poisson laws; the central limit theorem for Poisson integrals; the
    equivalence-or-singularity theorem for Poisson laws with σ-finite intensities.
 2. **Poisson experiments.** The log-likelihood and the Fisher information of a parametric
    intensity; local asymptotic normality under Kutoyants' A1–A3; uniform local asymptotic
    normality; the Hájek–Le Cam bound and the convolution theorem; the Ibragimov–Has'minskii
    theorem; Kutoyants' theorem on the maximum-likelihood estimator with its uniform and
-   efficiency forms; the fixed-window information identity and the trend and periodic examples.
+   efficiency forms; the fixed-window information identity and the periodic example.
 3. **Temporal point processes.** The temporal carrier, time-simplicity and the internal
    history with its event times and the σ-algebra it generates; predictable integrands,
    compensators and stochastic intensities with their almost-sure uniqueness; the martingale
@@ -956,8 +958,8 @@ The numbers are those of the layers above, and k.n names subsection n of Layer k
   SpatialPointProcessFoundations §§1.1 and 5.2; the Poisson random measure and the existence of
   its law: its §5.1; simplicity of Poisson processes with diffuse intensity: its §5.4; the
   mapping and restriction theorems: its §6.1;
-- the finite-configuration carrier, the Poisson reference law, Poisson densities and Campbell's
-  formula: FiniteGibbsPointProcesses 1.1–1.3; the log-linear Poisson likelihood: its 6.1;
+- the finite-configuration carrier, the Poisson reference law with its Poisson sums, and
+  Poisson densities: FiniteGibbsPointProcesses 1.1–1.3; the log-linear Poisson likelihood: its 6.1;
 - local asymptotic normality, the asymptotic representation theorem, the convolution theorem,
   Anderson's lemma and the local asymptotic minimax theorem:
   [MathematicalStatisticsAsymptotic](../MathematicalStatisticsAsymptotic/README.md) 7.3–7.6;
@@ -966,8 +968,11 @@ The numbers are those of the layers above, and k.n names subsection n of Layer k
   Poisson martingales, the counting-process/Stieltjes dictionary, density martingales and the
   Bayes formula: [StochasticCalculus](../StochasticCalculus/README.md) Conventions, 0.4, 0.6,
   2.1, 2.5 and 7.3;
-- the Hellinger affinity with its range [0, 1] for probability measures:
-  [MathematicalStatisticsNonparametric](../MathematicalStatisticsNonparametric/README.md) §1.1;
+- the Hellinger affinity and the squared Hellinger distance with their ranges for probability
+  measures: [MathematicalStatisticsNonparametric](../MathematicalStatisticsNonparametric/README.md)
+  §1.1;
+- Kakutani's dichotomy for infinite products of absolutely continuous factors, in both halves:
+  BayesianInverseProblemsAndGaussianPriors 1.2;
 - Kullback–Leibler divergence, infinite product measures, Radon–Nikodym derivatives,
   multivariate Gaussian laws, martingales and the continuous functional calculus for matrices:
   Mathlib.
@@ -982,22 +987,11 @@ The numbers are those of the layers above, and k.n names subsection n of Layer k
   the point-process analogue and uses only the Bayes formula of 7.3.
 - The general theory of random measures and Poisson processes on a space is
   SpatialPointProcessFoundations', which places temporal point processes outside its scope.
-- The open PointProcesses proposal states, in its Layer 10, the temporal carrier,
-  time-simplicity, the internal history, predictable integrands, compensators and stochastic
-  intensities with their almost-sure uniqueness, the martingale theorem for compensated
-  integrals and the hazard compensator for internal histories and their initial enlargements;
-  in its Layer 11, Watanabe's characterization for unmarked processes with a deterministic
-  atomless compensator and Poisson embedding; and in its Layer 12, the stationary linear Hawkes
-  process on the line. Eight declarations of 3.1–3.3 are copied from its Layer 10 with the
-  binder changes listed in the introduction to Layer 3: `TemporalPointMeasure`,
-  `TemporalPointMeasure.IsTimeSimple`, `IsPredictableIntegrand`, `IsCompensator`,
-  `HasStochasticIntensity`, `IsCompensator.ae_eq`, `HasStochasticIntensity.ae_eq` and
-  `martingale_compensated_integral`. The hazard compensator and Poisson embedding of 3.4 and
-  Watanabe's characterization of 4.4 are stated there as well; here they are stated in the
-  form Layer 4 uses, in the internal history of the canonical process with marks, against the
-  reference law P₀. The proposal places likelihood ratios and the Girsanov theorem for point
-  processes outside its scope, and its Hawkes material concerns existence and the stationary
-  law, not the likelihood of Layer 5.
+- Temporal point processes are owned here in the form Layer 4 uses: the canonical marked
+  process in its internal history, against the reference law P₀, with compensators and
+  intensities in a general history only as far as 3.2–3.3 state them. Existence of compensators
+  in a general history, change and enlargement of the history, and random time change are
+  outside this roadmap (Beyond this roadmap).
 - Existence, stationarity and the branching structure of Hawkes processes are outside this
   roadmap and outside the spatial statistics family, which owns only their likelihood (Layer 5).
 
@@ -1021,8 +1015,8 @@ Consumed in prose, as stated there:
 
 Consumed by name, as local copies in `Suggested.lean`: 1.1 `toConfig` and
 `configMeasurableSpace`; 1.2 `poissonConfigLaw`; 1.3 `poissonConfigDensity`. Consumed in prose:
-1.2 the Poisson sums and the probability-measure property; 1.3 the Poisson density theorem and
-Campbell's formula; 6.1 the log-linear Poisson likelihood, for 2.1.
+1.2 the Poisson sums and the probability-measure property, and its standing assumption on S
+(Conventions); 1.3 the Poisson density theorem; 6.1 the log-linear Poisson likelihood, for 2.1.
 
 ### From MathematicalStatisticsAsymptotic
 
@@ -1033,10 +1027,15 @@ Campbell's formula; 6.1 the log-linear Poisson likelihood, for 2.1.
 
 ### From MathematicalStatisticsNonparametric
 
-- §1.1: `hellingerAffinity`, as a local copy: for measures P, Q on a measurable space X,
-  `hellingerAffinity P Q : ℝ` is
-  `∫ x, √((P.rnDeriv (P + Q) x).toReal * (Q.rnDeriv (P + Q) x).toReal) ∂(P + Q)`.
-- §1.1, Range: `0 ≤ hellingerAffinity P Q ≤ 1` for probability measures P and Q, for 1.6.
+- §1.1: the Hellinger affinity and the squared Hellinger distance `2 (1 − affinity)`, in prose,
+  for the piece laws in the route of 1.7.
+
+### From BayesianInverseProblemsAndGaussianPriors
+
+- 1.2, Kakutani's dichotomy, in prose, for 1.7: for probability measures μᵢ, νᵢ on measurable
+  spaces indexed by ℕ with νᵢ ≪ μᵢ and a finite sum of squared Hellinger distances, the product
+  of the νᵢ is absolutely continuous with respect to that of the μᵢ; when the sum is infinite,
+  with no hypothesis on the factors, the products are mutually singular.
 
 ### From StochasticCalculus
 
@@ -1098,8 +1097,13 @@ processes.
 Mathlib has no likelihood theory for point processes and no Kakutani dichotomy for infinite
 products.
 
-The carrier and compensator declarations of 3.1–3.3 are copied from Layer 10 of the open
-PointProcesses proposal, as Scope and ownership and the introduction to Layer 3 record.
+Eight declarations of 3.1–3.3 are copied, with unchanged bodies and statements, from the
+`Suggested.lean` of the PointProcesses roadmap proposal by another contributor:
+`TemporalPointMeasure` with the σ-algebras and coercions of the carriers,
+`TemporalPointMeasure.IsTimeSimple`,
+`IsPredictableIntegrand`, `IsCompensator`, `HasStochasticIntensity`, `IsCompensator.ae_eq`,
+`HasStochasticIntensity.ae_eq` and `martingale_compensated_integral`; only the binders of the
+three theorems differ.
 
 Related library: [Statlib](https://github.com/stat-lib/statlib) (Apache-2.0) proves, at commit
 8c95743, that for probability measures the Rényi divergence of order `a > 0` of two countable
@@ -1108,15 +1112,17 @@ products is the sum of the divergences of the factors
 squared Hellinger distance H², infinite exactly for mutually singular measures
 (`Statlib/Divergence/Hellinger/Renyi.lean`); and that `1 − H²` is the Hellinger affinity, as
 one_sub_toReal_sqHellinger in `Statlib/Divergence/Hellinger/Basic.lean`. Together they give the
-singular half of Kakutani's dichotomy in 1.6: when the partial products of the affinities tend to 0,
-the sum is infinite and the products are mutually singular. In Tau Ceti every step of that argument
-except the countable tensorization belongs to
+singular half of Kakutani's dichotomy, which 1.7 consumes from
+BayesianInverseProblemsAndGaussianPriors 1.2: when the partial products of the affinities tend to
+0, the sum is infinite and the products are mutually singular. In Tau Ceti every step of that
+argument except the countable tensorization belongs to
 [RenyiDivergenceAndPrivacy](../RenyiDivergenceAndPrivacy/README.md): the Rényi divergence and its
 order `1/2` as `−2 log` of the affinity (1.2), its value ∞ exactly for mutually singular laws below
 order 1 (1.3), and its additivity over finite products (3.2). Statlib also proves that, for
 probability measures μ ≪ ν, the restriction of the countable product of copies of μ to the first n +
 1 coordinates has the density `∏ dμ/dν` against that of ν (`Statlib/Testing/Sequential/Basic.lean`),
-the identically distributed case of the product martingale in the route of 1.6. Statlib's squared
+the identically distributed case of the product martingale in the route of
+BayesianInverseProblemsAndGaussianPriors 1.2. Statlib's squared
 Hellinger distance is `½ ∫ (√p − √q)²`, one minus the affinity for probability measures, and half
 the squared Hellinger distance of MathematicalStatisticsNonparametric §1.1. No Statlib code is
 copied.

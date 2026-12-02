@@ -8,11 +8,13 @@ public import Mathlib
 **This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`.
 This file states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the headlines of
 `README.md` that carry a Lean name, each with every conclusion the README attaches to it, together
-with the definitions their statements need. The README's other headlines are targets of the same
-standing, stated in prose.
+with the definitions their statements need and two sanity checks of definitions (2.1 and 2.5).
+The README's other headlines are targets of the same standing, stated in prose.
 
 Conventions (README, Conventions). Spatial Poisson experiments live on the finite-configuration
-carrier of FiniteGibbsPointProcesses: a configuration is a `Finset S` with the scoped σ-algebra
+carrier of FiniteGibbsPointProcesses, over its standing state space: `S` locally compact Polish
+with its Borel σ-algebra, assumed by every window theorem except the criterion of 1.2. A
+configuration is a `Finset S` with the scoped σ-algebra
 `configMeasurableSpace` (never Mathlib's coarser global `Finset.instMeasurableSpace`), and
 `poissonConfigLaw Λ W` is the Poisson law with intensity `Λ|W`. A parametric intensity is
 `ρ : 𝔼ₚ → S → ℝ≥0` against a σ-finite reference measure `μ` that is atomless on the window,
@@ -23,9 +25,7 @@ marked Poisson law, given by the hypothesis
 `IsPoissonRandomMeasure P₀ (fun ω => (ω : Measure (ℝ≥0 × E))) (nnvolume.prod Q)`, and the
 internal history is given by the hypothesis `IsInternalHistory 𝓕`. Log-likelihoods are real and
 require positive finite intensities; likelihoods and divergences are in `ℝ≥0∞`, and Jacod's
-likelihood is `0` on paths where the integrated intensity is infinite. The Hellinger affinity is
-real, as in MathematicalStatisticsNonparametric §1.1, with values in `[0, 1]` for probability
-measures.
+likelihood is `0` on paths where the integrated intensity is infinite.
 
 Local copies. `expNeg`, `IsIntegerValued`, `IsPoissonRandomMeasure`,
 `MarkedLocallyFiniteMeasure` and `MarkedPointMeasure` are verbatim copies of the definitions of
@@ -33,17 +33,8 @@ SpatialPointProcessFoundations §§1.1, 5.1 and 5.2, and `nnvolume` of the defin
 StochasticCalculus (Conventions), at their short names in this roadmap's namespace. `toConfig`,
 `configMeasurableSpace`, `poissonConfigLaw` and `poissonConfigDensity` are verbatim copies of
 FiniteGibbsPointProcesses §§1.1–1.3. `TendstoInProbability` and `IsLocallyAsymptoticallyNormal`
-are verbatim copies of MathematicalStatisticsAsymptotic §§1.1 and 7.3. `hellingerAffinity` is a
-verbatim copy of MathematicalStatisticsNonparametric §1.1.
-
-Copied from the open PointProcesses proposal (its Layer 10): `TemporalPointMeasure` with the
-measurable-space and coercion instances of the carriers, `TemporalPointMeasure.IsTimeSimple`,
-`IsPredictableIntegrand`, `IsCompensator`, `HasStochasticIntensity`, `IsCompensator.ae_eq`,
-`HasStochasticIntensity.ae_eq` and `martingale_compensated_integral`. Their bodies and statements
-are unchanged. Only the binders of the three theorems differ: there the law `P` is explicit and
-the section variables add `[StandardBorelSpace E] [Nonempty E]`; here `P` is implicit, the two
-uniqueness theorems keep `[StandardBorelSpace E]` only, and `martingale_compensated_integral`
-keeps neither (README, Layer 3 and Scope and ownership). No definition depends on `sorry`.
+are verbatim copies of MathematicalStatisticsAsymptotic §§1.1 and 7.3. No definition depends on
+`sorry`.
 
 The prototypes live in the namespace `TauCetiRoadmap.PointProcessLikelihood`; the implementation
 namespace of the README is `TauCeti`.
@@ -163,19 +154,6 @@ def IsLocallyAsymptoticallyNormal {Ω : ℕ → Type*} [∀ n, MeasurableSpace (
 
 end LocalCopiesAsymptotic
 
-/-! ## Local copy from MathematicalStatisticsNonparametric, §1.1 -/
-
-section LocalCopiesNonparametric
-
-variable {X : Type*} [MeasurableSpace X]
-
-/-- Local copy of MathematicalStatisticsNonparametric §1.1: the Hellinger affinity
-`∫ √(p q) dν`, with densities relative to `ν = P + Q`. -/
-def hellingerAffinity (P Q : Measure X) : ℝ :=
-  ∫ x, √((P.rnDeriv (P + Q) x).toReal * (Q.rnDeriv (P + Q) x).toReal) ∂(P + Q)
-
-end LocalCopiesNonparametric
-
 /-! ## Layer 1: Poisson likelihoods and the absolute-continuity dichotomy -/
 
 section Layer1
@@ -193,8 +171,10 @@ def poissonLikelihoodRatio (μ : Measure S) (W : Set S) (ρ₀ ρ₁ : S → ℝ
 
 /-- **1.1** The Poisson likelihood ratio: the law with intensity `ρ₁ · μ` has density
 `poissonLikelihoodRatio μ W ρ₀ ρ₁` against the law with intensity `ρ₀ · μ`. -/
-theorem poissonConfigLaw_withDensity_eq_withDensity_poissonLikelihoodRatio (μ : Measure S)
-    [SigmaFinite μ] {W : Set S} [NullSingletonClass (μ.restrict W)] (hWm : MeasurableSet W)
+theorem poissonConfigLaw_withDensity_eq_withDensity_poissonLikelihoodRatio
+    [MetricSpace S] [PolishSpace S] [LocallyCompactSpace S] [BorelSpace S]
+    (μ : Measure S) [SigmaFinite μ] {W : Set S} [NullSingletonClass (μ.restrict W)]
+    (hWm : MeasurableSet W)
     {ρ₀ ρ₁ : S → ℝ≥0} (hρ₀ : Measurable ρ₀) (hρ₁ : Measurable ρ₁) (hpos : ∀ u ∈ W, 0 < ρ₀ u)
     (hρ₀W : ∫⁻ u in W, ρ₀ u ∂μ ≠ ∞) (hρ₁W : ∫⁻ u in W, ρ₁ u ∂μ ≠ ∞) :
     poissonConfigLaw (μ.withDensity fun u => (ρ₁ u : ℝ≥0∞)) W =
@@ -212,7 +192,9 @@ theorem poissonConfigLaw_absolutelyContinuous_iff {ν₀ ν₁ : Measure S} {W :
 /-- **1.3** The Hellinger affinity of two Poisson laws on a window:
 `∫ √(f₀ f₁) = exp (-½ ∫_W (√ρ₁ - √ρ₀)² dμ)`. Only `ρ₀` is asked to have a finite integral over
 `W`: when `ρ₁` has none, both sides are `0`. -/
-theorem lintegral_sqrt_poissonConfigDensity_mul (μ : Measure S) [SigmaFinite μ] {W : Set S}
+theorem lintegral_sqrt_poissonConfigDensity_mul
+    [MetricSpace S] [PolishSpace S] [LocallyCompactSpace S] [BorelSpace S]
+    (μ : Measure S) [SigmaFinite μ] {W : Set S}
     [NullSingletonClass (μ.restrict W)] (hWm : MeasurableSet W) (hW : μ W ≠ ∞)
     {ρ₀ ρ₁ : S → ℝ≥0} (hρ₀ : Measurable ρ₀) (hρ₁ : Measurable ρ₁)
     (hρ₀W : ∫⁻ u in W, ρ₀ u ∂μ ≠ ∞) :
@@ -225,7 +207,9 @@ theorem lintegral_sqrt_poissonConfigDensity_mul (μ : Measure S) [SigmaFinite μ
 /-- **1.4** The Kullback–Leibler divergence of two Poisson laws on a window:
 `∫_W (ρ₁ log (ρ₁ / ρ₀) - ρ₁ + ρ₀) dμ`. Only `ρ₁` is asked to have a finite integral over `W`:
 when `ρ₀` has none, both sides are `∞`. -/
-theorem klDiv_poissonConfigLaw (μ : Measure S) [SigmaFinite μ] {W : Set S}
+theorem klDiv_poissonConfigLaw
+    [MetricSpace S] [PolishSpace S] [LocallyCompactSpace S] [BorelSpace S]
+    (μ : Measure S) [SigmaFinite μ] {W : Set S}
     [NullSingletonClass (μ.restrict W)] (hWm : MeasurableSet W) {ρ₀ ρ₁ : S → ℝ≥0}
     (hρ₀ : Measurable ρ₀) (hρ₁ : Measurable ρ₁) (hpos : ∀ u ∈ W, 0 < ρ₀ u)
     (hρ₁W : ∫⁻ u in W, ρ₁ u ∂μ ≠ ∞) :
@@ -242,7 +226,9 @@ def poissonIntegral (Λ : Measure S) (W : Set S) (g : S → 𝔼ₚ) (x : Finset
 /-- **1.5** The central limit theorem for Poisson integrals in a triangular scheme: normalized
 covariance and the Lindeberg condition give convergence to the standard Gaussian. The covariance
 hypothesis puts each `f n` in `L²(Λ n|W n)`. -/
-theorem tendstoInDistribution_poissonIntegral (Λ : ℕ → Measure S) [∀ n, SigmaFinite (Λ n)]
+theorem tendstoInDistribution_poissonIntegral
+    [MetricSpace S] [PolishSpace S] [LocallyCompactSpace S] [BorelSpace S]
+    (Λ : ℕ → Measure S) [∀ n, SigmaFinite (Λ n)]
     (W : ℕ → Set S) [∀ n, NullSingletonClass ((Λ n).restrict (W n))]
     (hWm : ∀ n, MeasurableSet (W n)) (hW : ∀ n, Λ n (W n) ≠ ∞)
     [∀ n, IsProbabilityMeasure (poissonConfigLaw (Λ n) (W n))]
@@ -252,18 +238,6 @@ theorem tendstoInDistribution_poissonIntegral (Λ : ℕ → Measure S) [∀ n, S
       atTop (𝓝 0)) :
     TendstoInDistribution (fun n => poissonIntegral (Λ n) (W n) (f n)) atTop id
       (fun n => poissonConfigLaw (Λ n) (W n)) (multivariateGaussian 0 1) := by
-  sorry
-
-/-- **1.6** Kakutani's dichotomy: an infinite product of laws `Qᵢ ≪ Pᵢ` is absolutely
-continuous with respect to the product of the `Pᵢ` iff the partial products of the affinities
-have a positive lower bound, and singular to it when they tend to `0`. -/
-theorem infinitePi_absolutelyContinuous_iff {X : ℕ → Type*} [∀ i, MeasurableSpace (X i)]
-    (P Q : ∀ i, Measure (X i)) [∀ i, IsProbabilityMeasure (P i)]
-    [∀ i, IsProbabilityMeasure (Q i)] (hQP : ∀ i, Q i ≪ P i) :
-    (Measure.infinitePi Q ≪ Measure.infinitePi P ↔
-        ∃ c > 0, ∀ n, c ≤ ∏ i ∈ Finset.range n, hellingerAffinity (P i) (Q i)) ∧
-      (Tendsto (fun n ↦ ∏ i ∈ Finset.range n, hellingerAffinity (P i) (Q i)) atTop (𝓝 0) →
-        Measure.infinitePi Q ⟂ₘ Measure.infinitePi P) := by
   sorry
 
 /-- **1.7** The Poisson dichotomy for σ-finite intensities: the Poisson law with intensity
@@ -315,7 +289,8 @@ def poissonFisherInformation (μ : Measure S) (W : Set S) (ρ : 𝔼ₚ → S �
     Matrix (Fin p) (Fin p) ℝ :=
   fun i j => ∫ x in W, psiDot ρ ϑ ϑ x i * psiDot ρ ϑ ϑ x j * ρ ϑ x ∂μ
 
-/-- **2.1** The log-likelihood is the logarithm of the density of §1.3. -/
+/-- **2.1**, a sanity check of `poissonLogLikelihood`, on any measurable space: the
+log-likelihood is the logarithm of the density of FiniteGibbsPointProcesses §1.3. -/
 theorem poissonConfigDensity_eq_exp_poissonLogLikelihood (μ : Measure S) {W : Set S}
     (hW : μ W ≠ ∞) (ρ : 𝔼ₚ → S → ℝ≥0) (ϑ : 𝔼ₚ) (hm : Measurable (ρ ϑ))
     (hpos : ∀ u, 0 < ρ ϑ u) (hρW : ∫⁻ u in W, ρ ϑ u ∂μ ≠ ∞) (x : Finset S) :
@@ -371,7 +346,9 @@ structure KutoyantsLANConditions (μ : ℕ → Measure S) (W : ℕ → Set S)
 /-- **2.2** Kutoyants' LAN theorem: under A1–A3 the Poisson experiments, localized at `ϑ` with
 the normalizing matrices `φₙ = Qₙ^{-1/2}`, are locally asymptotically normal with identity
 information and central sequence `φₙ ∫ qₙ d(X - Λ)`. -/
-theorem isLocallyAsymptoticallyNormal_poissonExperiment (μ : ℕ → Measure S)
+theorem isLocallyAsymptoticallyNormal_poissonExperiment
+    [MetricSpace S] [PolishSpace S] [LocallyCompactSpace S] [BorelSpace S]
+    (μ : ℕ → Measure S)
     [∀ n, SigmaFinite (μ n)] (W : ℕ → Set S) [∀ n, NullSingletonClass ((μ n).restrict (W n))]
     (ρ : ℕ → 𝔼ₚ → S → ℝ≥0) (ϑ : 𝔼ₚ) (q : ℕ → S → 𝔼ₚ)
     [∀ n θ, IsProbabilityMeasure (poissonExperiment (μ n) (W n) (ρ n) θ)]
@@ -413,6 +390,10 @@ structure KutoyantsMLEConditions (μ : ℕ → Measure S) (W : ℕ → Set S)
   finite : ∀ n θ, ∫⁻ x in W n, ρ n θ x ∂μ n ≠ ∞
   /-- B2: continuous differentiability, `Ψ̇ ∈ L₃`, positive information, (2.14) and (2.15). -/
   contDiffOn : ∀ n x, ContDiffOn ℝ 1 (fun v => (ρ n v x : ℝ)) Θ
+  /-- B2, with the log-likelihood continuous on the closure of `Θ` at every configuration, so
+  that its supremum over the closure is its supremum over `Θ`, as in Kutoyants (2.21). -/
+  continuousOn_logLikelihood : ∀ n (x : Finset S),
+    ContinuousOn (fun θ => poissonLogLikelihood (μ n) (W n) (ρ n) θ x) (closure Θ)
   psiDot_L3 : ∀ n, ∀ θ ∈ Θ, ∫⁻ x in W n, ‖psiDot (ρ n) θ θ x‖ₑ ^ 3 * ρ n θ x ∂μ n < ∞
   posDef : ∀ n, ∀ θ ∈ Θ, (poissonFisherInformation (μ n) (W n) (ρ n) θ).PosDef
   inv_tendsto : Tendsto (fun n => ⨆ θ ∈ Θ,
@@ -446,7 +427,9 @@ structure KutoyantsMLEConditions (μ : ℕ → Measure S) (W : ℕ → Set S)
 /-- **2.4** Kutoyants' theorem on the maximum-likelihood estimator: under B1–B5, at every
 `ϑ ∈ Θ`, the estimator is consistent, `φₙ(ϑ)⁻¹ (ϑ̂ₙ - ϑ)` is asymptotically standard normal, and
 all its moments converge to those of the standard Gaussian. -/
-theorem poissonMLE_asymptotics (μ : ℕ → Measure S) [∀ n, SigmaFinite (μ n)]
+theorem poissonMLE_asymptotics
+    [MetricSpace S] [PolishSpace S] [LocallyCompactSpace S] [BorelSpace S]
+    (μ : ℕ → Measure S) [∀ n, SigmaFinite (μ n)]
     (W : ℕ → Set S) [∀ n, NullSingletonClass ((μ n).restrict (W n))] (ρ : ℕ → 𝔼ₚ → S → ℝ≥0)
     (Θ : Set 𝔼ₚ)
     [∀ n θ, IsProbabilityMeasure (poissonExperiment (μ n) (W n) (ρ n) θ)]
@@ -468,8 +451,8 @@ section Layer2Examples
 
 local notation "𝔼₁" => EuclideanSpace ℝ (Fin 1)
 
-/-- **2.5** A linear trend `ρ ϑ x = ϑ x + a` on the half-line, observed on `[0, n]`: the
-Fisher information grows like `n² / (2ϑ)`. -/
+/-- **2.5**, a sanity check of `poissonFisherInformation`: for a linear trend `ρ ϑ x = ϑ x + a`
+on the half-line, observed on `[0, n]`, the Fisher information grows like `n² / (2ϑ)`. -/
 theorem tendsto_poissonFisherInformation_linearTrend {a : ℝ} (ha : 0 < a) {ϑ : 𝔼₁}
     (hϑ : 0 < ϑ 0) :
     Tendsto (fun n : ℕ => poissonFisherInformation volume (Set.Icc (0 : ℝ) n)
@@ -483,9 +466,10 @@ end Layer2Examples
 
 section Layer3
 
+-- Eight declarations of 3.1–3.3 are copied from PointProcesses (README, Prior formalization).
+
 /-- **3.1** Temporal marked point measures: marked point measures on `ℝ≥0 × E` with no mass at
-time zero. Copied from the open PointProcesses proposal, Layer 10, unchanged, with the instances
-below. -/
+time zero. -/
 def TemporalPointMeasure (E : Type*) [MeasurableSpace E] :=
   {μ : MarkedPointMeasure ℝ≥0 E // (μ.1 : Measure (ℝ≥0 × E)) ({0} ×ˢ Set.univ) = 0}
 
@@ -498,8 +482,7 @@ instance : MeasurableSpace (TemporalPointMeasure E) := Subtype.instMeasurableSpa
 instance : CoeOut (TemporalPointMeasure E) (Measure (ℝ≥0 × E)) := ⟨fun N => N.1.1⟩
 instance : CoeOut (MarkedLocallyFiniteMeasure ℝ≥0 E) (Measure (ℝ≥0 × E)) := ⟨Subtype.val⟩
 
-/-- **3.1** The ground process has no two occurrences at the same time. Copied from the open
-PointProcesses proposal, Layer 10, unchanged. -/
+/-- **3.1** The ground process has no two occurrences at the same time. -/
 def TemporalPointMeasure.IsTimeSimple (N : TemporalPointMeasure E) : Prop :=
   ∀ t, (N : Measure (ℝ≥0 × E)) ({t} ×ˢ Set.univ) ≤ 1
 
@@ -515,15 +498,13 @@ def IsInternalHistory
 variable {Ω : Type*} [mΩ : MeasurableSpace Ω]
 
 /-- **3.2** A marked predictable integrand: measurable for the product of the predictable
-σ-algebra with the mark σ-algebra. Copied from the open PointProcesses proposal, Layer 10,
-unchanged. -/
+σ-algebra with the mark σ-algebra. -/
 def IsPredictableIntegrand {β : Type*} [MeasurableSpace β] (𝓕 : Filtration ℝ≥0 mΩ)
     (H : ℝ≥0 × Ω × E → β) : Prop :=
   Measurable[(𝓕.predictable).prod inferInstance] fun q : (ℝ≥0 × Ω) × E => H (q.1.1, q.1.2, q.2)
 
 /-- **3.2** `A` is a compensator of `N` in `𝓕`: `N` is adapted, `A` is a predictable random
-marked measure, and `𝔼 ∫ H dN = 𝔼 ∫ H dA` for every nonnegative predictable `H`. Copied from
-the open PointProcesses proposal, Layer 10, unchanged. -/
+marked measure, and `𝔼 ∫ H dN = 𝔼 ∫ H dA` for every nonnegative predictable `H`. -/
 def IsCompensator (P : Measure Ω) (𝓕 : Filtration ℝ≥0 mΩ) (N : Ω → TemporalPointMeasure E)
     (A : Ω → MarkedLocallyFiniteMeasure ℝ≥0 E) : Prop :=
   (∀ t, Measurable[𝓕 t] fun ω => (N ω : Measure (ℝ≥0 × E)).restrict (Set.Iic t ×ˢ Set.univ)) ∧
@@ -535,8 +516,7 @@ def IsCompensator (P : Measure Ω) (𝓕 : Filtration ℝ≥0 mΩ) (N : Ω → T
       ∫⁻ ω, ∫⁻ p, H (p.1, ω, p.2) ∂(N ω : Measure (ℝ≥0 × E)) ∂P =
         ∫⁻ ω, ∫⁻ p, H (p.1, ω, p.2) ∂(A ω : Measure (ℝ≥0 × E)) ∂P
 
-/-- **3.2** `N` has stochastic intensity `lam` relative to the reference measure `Q` in `𝓕`.
-Copied from the open PointProcesses proposal, Layer 10, unchanged. -/
+/-- **3.2** `N` has stochastic intensity `lam` relative to the reference measure `Q` in `𝓕`. -/
 def HasStochasticIntensity (P : Measure Ω) (𝓕 : Filtration ℝ≥0 mΩ)
     (N : Ω → TemporalPointMeasure E) (Q : Measure E) [SigmaFinite Q]
     (lam : ℝ≥0 × Ω × E → ℝ≥0∞) : Prop :=
@@ -545,9 +525,7 @@ def HasStochasticIntensity (P : Measure Ω) (𝓕 : Filtration ℝ≥0 mΩ)
       ∀ᵐ ω ∂P, (A ω : Measure (ℝ≥0 × E)) =
         (nnvolume.prod Q).withDensity fun p => lam (p.1, ω, p.2)
 
-/-- **3.2** Two compensators of the same process agree almost surely, as measures. Copied from
-the open PointProcesses proposal, Layer 10, with `P` implicit instead of explicit and without
-its `[Nonempty E]`. -/
+/-- **3.2** Two compensators of the same process agree almost surely, as measures. -/
 theorem IsCompensator.ae_eq [StandardBorelSpace E] {P : Measure Ω} [IsProbabilityMeasure P]
     {𝓕 : Filtration ℝ≥0 mΩ} {N : Ω → TemporalPointMeasure E}
     {A A' : Ω → MarkedLocallyFiniteMeasure ℝ≥0 E} (h : IsCompensator P 𝓕 N A)
@@ -556,8 +534,7 @@ theorem IsCompensator.ae_eq [StandardBorelSpace E] {P : Measure Ω} [IsProbabili
   sorry
 
 /-- **3.2** Two stochastic intensities of the same process agree `dt P(dω) Q(dz)`-almost
-everywhere. Copied from the open PointProcesses proposal, Layer 10, with `P` implicit instead of
-explicit and without its `[Nonempty E]`. -/
+everywhere. -/
 theorem HasStochasticIntensity.ae_eq [StandardBorelSpace E] {P : Measure Ω}
     [IsProbabilityMeasure P] {𝓕 : Filtration ℝ≥0 mΩ} {N : Ω → TemporalPointMeasure E}
     {Q : Measure E} [SigmaFinite Q] {lam lam' : ℝ≥0 × Ω × E → ℝ≥0∞}
@@ -566,9 +543,7 @@ theorem HasStochasticIntensity.ae_eq [StandardBorelSpace E] {P : Measure Ω}
   sorry
 
 /-- **3.3** The compensated pathwise integral `∫_{(0,t]} H dN - ∫_{(0,t]} H dA` of a predictable
-integrand with `𝔼 ∫_{(0,t]} |H| dA < ∞` for every `t` is a martingale. Copied from the open
-PointProcesses proposal, Layer 10, with `P` implicit instead of explicit and without its
-`[StandardBorelSpace E] [Nonempty E]`. -/
+integrand with `𝔼 ∫_{(0,t]} |H| dA < ∞` for every `t` is a martingale. -/
 theorem martingale_compensated_integral {P : Measure Ω} [IsProbabilityMeasure P]
     {𝓕 : Filtration ℝ≥0 mΩ} {N : Ω → TemporalPointMeasure E}
     {A : Ω → MarkedLocallyFiniteMeasure ℝ≥0 E} (h : IsCompensator P 𝓕 N A)
