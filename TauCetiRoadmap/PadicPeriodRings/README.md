@@ -612,7 +612,6 @@ The procyclic theorem and finite-`K` core belong to §§0.1 and 1.1–1.5, inclu
 ## References
 
 - Olivier Brinon, [On the injectivity of Frobenius on p-adic period rings](https://doi.org/10.1090/proc/15646), Proceedings of the American Mathematical Society 150 (2022), 75–78; locators use the [HAL manuscript](https://hal.science/hal-03138049v1/file/Frobenius.pdf), dated 10 February 2021: Lemmas 1–3 and Proposition 1, pp. 1–2; Theorem 1, p. 2.
-- Xavier Caruso, [An introduction to p-adic period rings](https://arxiv.org/pdf/1908.08424v1), 2019.
 - Pierre Colmez, [Espaces de Banach de dimension finie](https://webusers.imj-prg.fr/~pierre.colmez/jussieucorps.pdf); locators use the author-posted copy, §8.4, p. 60, and §8.5, pp. 61–62, especially Remark 8.13 and Proposition 8.14.
 - Pierre Colmez, [Théorie d'Iwasawa des représentations de de Rham d'un corps local](https://webusers.imj-prg.fr/~pierre.colmez/iwasawa-deRham.pdf); locators use the author-posted copy, §III.2, pp. 24–25.
 - Olivier Brinon and Brian Conrad, [CMI summer school notes on p-adic Hodge theory](https://math.stanford.edu/~conrad/papers/notes.pdf), 2009; locators use printed pagination.
