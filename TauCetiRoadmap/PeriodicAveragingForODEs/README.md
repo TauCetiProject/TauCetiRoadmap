@@ -128,9 +128,12 @@ variable is rescaled as in PA4.2. PA3 uses a corrected approximate trajectory
 without inverting the near-identity map; the explicit constants below are
 derived from the stated global M,L bounds, not quoted from the textbook.
 
-*Needs (PA3.0):* Mathlib chain rules and approximate-trajectory Grönwall comparison.
+*Needs (PA3.0):* Mathlib `hasStrictFDerivAt_uncurry_coprod`, chain rules and
+approximate-trajectory Grönwall comparison.
 
-**PA3.0 — Bounded-corrector comparison, without periodicity.** Let f be jointly
+**PA3.0 — Bounded-corrector comparison, without periodicity.** This is the
+roadmap's abstraction of the corrected-trajectory argument, with constants derived
+below; it is not quoted as a theorem from the textbook. Let f be jointly
 continuous and uniformly L-Lipschitz in the state, and let F be an L-Lipschitz
 autonomous field with `‖F(x)‖ ≤ M`, where L,M≥0. Suppose U has jointly continuous
 time and state derivatives, with
@@ -154,7 +157,9 @@ and `‖yε-z‖≤εK`. This theorem holds in a real Banach space and does not 
 periodicity, a period-average definition of F, or finite dimensionality.
 For a phase α apply it to `fα(τ,x)=f(α+τ,x)` and a normalized corrector Uα;
 phase-uniform conclusions require the same K,J for all α. PA3.1 constructs
-exactly these data for the periodic case, making PA3.3 a corollary.
+exactly these data for the periodic case, making the second bound of PA3.3 a corollary. Its sharper Grönwall bound
+and initial-mismatch variant follow from the same residual comparison, retaining
+the native `gronwallBound` and initial-distance terms.
 
 This is the interface for almost-periodic applications when bounded corrector
 and state-derivative estimates are available. A general theory of uniformly
@@ -175,8 +180,8 @@ This tests that the general theorem has no hidden common-period requirement.
 `U(τ,x)=∫ s in 0..τ, f(s,x)-f̄(x)`. Prove its time derivative is f-f̄,
 its state derivative is the corresponding integral of Dₓf-Df̄, and both
 derivatives are jointly continuous. Establish P-periodicity, U(0,x)=0 and
-uniform bounds `‖U‖ ≤ 2PM`, `‖DₓU‖ ≤ 2PL`. Prove the joint differentiability
-needed for the chain rule from the two continuous partial derivatives.
+uniform bounds `‖U‖ ≤ 2PM`, `‖DₓU‖ ≤ 2PL`. Discharge the hypotheses of `hasStrictFDerivAt_uncurry_coprod`
+to obtain the joint differentiability needed for the chain rule.
 
 For a fast phase α use
 `Uα(τ,x)=∫ s in 0..τ, f(α+s,x)-f̄(x)` with the same bounds. This is preferable
@@ -332,8 +337,11 @@ primitive increments. `Continuous.integral_hasStrictDerivAt` in
 `Mathlib/Analysis/Calculus/ParametricIntegral.lean` supply parameter differentiation
 once the compact-interval integrability and domination hypotheses are proved.
 PA2.1 and PA3.1 own the specialization, including continuous dependence of the
-state derivative and the bridge from continuous partial derivatives to the
-joint derivative. They must not merely assume the resulting derivative formula.
+state derivative. `hasStrictFDerivAt_uncurry_coprod` in
+`Mathlib/Analysis/Calculus/FDeriv/Partial.lean` supplies the joint derivative
+from continuous partial derivatives. PA3.0 uses it for the general corrector;
+PA3.1 verifies its hypotheses for the periodic primitive. These targets must
+not merely assume the resulting derivative formula.
 
 ### From Mathlib ODEs
 

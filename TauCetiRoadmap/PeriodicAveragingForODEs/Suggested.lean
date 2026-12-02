@@ -98,7 +98,6 @@ theorem exists_global_timeDependent {f : ℝ → E → E}
 theorem bounded_corrector_bound
     {f U : ℝ → E → E} {F : E → E} {DU : ℝ → E → E →L[ℝ] E}
     (hf : Continuous (Function.uncurry f))
-    (hU : Continuous (Function.uncurry U))
     (hDU : Continuous (Function.uncurry DU))
     (hUt : ∀ t x, HasDerivAt (fun s => U s x) (f t x - F x) t)
     (hUx : ∀ t x, HasFDerivAt (U t) (DU t x) x)
