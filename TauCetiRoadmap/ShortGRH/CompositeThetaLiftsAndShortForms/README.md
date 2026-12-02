@@ -6,8 +6,9 @@ the size of the composite theta lift on source forms, which together give Theore
 bound of the right size for such sums gives a zero-free half-plane for the L-functions involved. The bound
 for the prime sum is read off from the covolume of a lattice of theta lifts of target forms, for which the
 argument has an upper and a lower bound. The upper bound uses source forms: the chain identity of
-`ThetaLiftChainsAndTheSeesawIdentity` writes the chain of `m` lifts, from `Y₀` to `Y_m`, of the Poincaré series
-of a ramified source form `φ` as a nonzero constant times the composite lift `B_ϑ φ`, a finite combination of
+`ThetaLiftChainsAndTheSeesawIdentity` writes the chain of `m` lifts, from `Y₀` to `Y_m`, of the image under the
+Poincaré map (the orthogonal projection of a Poincaré series to the forms of principal level) of a ramified source
+form `φ` as a nonzero constant times the composite lift `B_ϑ φ`, a finite combination of
 chains of `m` theta lifts between definite unitary groups `U(X₀) → ⋯ → U(X_m)`, restricted to `Y_m`. This
 roadmap shows that `B_ϑ φ` is divisible by many primes and is not large.
 
