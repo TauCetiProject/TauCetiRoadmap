@@ -328,10 +328,13 @@ on `S = Spec K[ε]` an infinitesimal translation of `E_S` is a morphism differen
 `Suggested.lean` states (1) for zero-preserving maps to any separated group scheme as
 `AbelianScheme.isMonHom_of_zero_preserving`, (2) as
 `AbelianScheme.isCommMonObj` and (4) as `AbelianScheme.eq_of_restrict_nilpotent`.
-Register (2) as the canonical commutativity instance for abelian schemes. As part of implementing it, remove the
-explicit `[IsCommMonObj A.toOver]` hypotheses from
-[`TauCeti/AlgebraicGeometry/AbelianScheme/BaseChange.lean`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicGeometry/AbelianScheme/BaseChange.lean#L64)
-and use the derived instance throughout that file.
+(2) is the canonical commutativity instance for abelian schemes: statements about an abelian scheme `A`, including
+base change of `A` and of its endomorphism ring, derive commutativity from this instance rather than take
+`[IsCommMonObj A.toOver]` as an explicit hypothesis. In
+[`TauCeti/AlgebraicGeometry/AbelianScheme/BaseChange.lean`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicGeometry/AbelianScheme/BaseChange.lean)
+(on Tau Ceti's main branch, later than the revision pinned here), this requirement applies in particular to
+`isCommMonObj_baseChange`, `commGrpMk_baseChange_toOver`, `endBaseChange` and
+`endBaseChange_apply_asHom_hom_hom_hom`, all in the namespace `TauCeti.AlgebraicGeometry.AbelianScheme`.
 *Needs:* A0.1, A0.3; SchemeAndStackFoundations §4.1 (formal smoothness).
 
 ### A1.3 Invariant differentials
