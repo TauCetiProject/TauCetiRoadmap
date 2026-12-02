@@ -456,14 +456,14 @@ Here `Q` is positive semidefinite, possibly singular.
   `κ(2 − 2cos(πk/(n + 1)))`; and `|κ DᵀD|* = κⁿ (n + 1)`. RH, p. 96 and (3.23), for the
   eigenvalues and the rank; the eigenvectors and the generalized determinant are an adaptation.
   Route: `DᵀD` is the Laplacian `(SimpleGraph.pathGraph (n + 1)).lapMatrix ℝ` of the path on
-  `n + 1` vertices, whose spectrum `2 − 2cos(πk/(n + 1))`, `k = 0, …, n`, with the same cosine
-  eigenvectors, is the path theorem of [GraphSpectra](../GraphSpectra/README.md) 2.2; it gives
-  the eigenvalue conjunct, and the rank follows since only `k = 0` gives `0`. Directly, the
-  eigenvector identity is the
-  sum-to-product formula `cos(a − h) + cos(a + h) = 2 cos h cos a` at interior rows, and at the
-  two end rows the reflections `v_{−1} = v_0` and `v_{n+1} = v_n` of the cosine vector `v`;
-  the generalized determinant is `κⁿ ∏_{k=1}^{n}(2 − 2cos(πk/(n + 1)))`, and with
-  `2 − 2cos 2θ = 4 sin²θ` the product is `(∏_{k=1}^{m−1} 2 sin(πk/(2m)))² = m` for `m = n + 1`.
+  `n + 1` vertices. The path theorem of [GraphSpectra](../GraphSpectra/README.md) 2.2 gives its
+  eigenvalues with multiplicity, `2 − 2cos(πk/(n + 1))`, `k = 0, …, n`; the rank follows since
+  only `k = 0` gives `0`, and the generalized determinant of `κ DᵀD` is `κⁿ` times the product of
+  the others; with `2 − 2cos 2θ = 4 sin²θ` that product, `∏_{k=1}^{n}(2 − 2cos(πk/(n + 1)))`, is
+  `(∏_{k=1}^{m−1} 2 sin(πk/(2m)))² = m` for `m = n + 1`. The eigenvector identity is proved here
+  directly (the vectors are those of the proof sketch of that section): it is the sum-to-product
+  formula `cos(a − h) + cos(a + h) = 2 cos h cos a` at interior rows, and at the two end rows the
+  reflections `v_{−1} = v_0` and `v_{n+1} = v_n` of the cosine vector `v`.
 
 **Checks.**
 
@@ -1022,8 +1022,9 @@ matrix). They give the zeros of 3.2 forced by separation and the bandwidth of 3.
 ### From GraphSpectra
 
 [GraphSpectra](../GraphSpectra/README.md) supplies 2.2, the Laplacian spectrum
-`2 − 2cos(πj/m)`, `j = 0, …, m − 1`, of the path on `m` vertices, used for the eigenvalues of
-4.2.
+`2 − 2cos(πj/m)`, `j = 0, …, m − 1`, of the path on `m` vertices, as a multiset, used for the
+eigenvalues with multiplicity, the rank and the generalized determinant of 4.2. The eigenvector
+identity of 4.2 is proved there, not taken from GraphSpectra.
 
 ### From MathematicalStatisticsHighDimensional
 
