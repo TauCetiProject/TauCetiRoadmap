@@ -131,9 +131,9 @@ the standard objects.
   this theory here; in the literature the name means ℓ-adic étale cohomology `Hⁿ_ét(Y_Ω, ℚ_ℓ)`. The route uses no
   comparison between the two; for proper `Y` they agree through CohomologyOfFunctorsOnTestRings Layer 8 (Comparison
   with the standard theory), and 10.10–10.12 state the results of Layer 9 on étale cohomology. "Crystalline" is in the
-  sense of CrystallineRepresentationsAndKisinModules §3.1 (defined through `B_max`), which
-  CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory) compares with Fontaine's
-  notion; 10.11 states 9.8 in Fontaine's terms.
+  sense of the imported PadicPeriodRings §4.3 predicate. The route's auxiliary `B_max` criterion is specified in
+  CrystallineRepresentationsAndKisinModules §3.1 and proved equivalent in its §7.2; 10.11 states 9.8 using the
+  imported predicate.
 
 ### Table of symbols
 

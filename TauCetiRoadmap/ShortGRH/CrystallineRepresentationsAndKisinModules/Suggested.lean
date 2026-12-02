@@ -15,7 +15,8 @@ Tau Ceti has, at the pins, the action of `Gal(ℚ̄_p/ℚ_p)` on `ℂ_p` by cont
 (Mathlib has only the operation `σ • x`, defined as `UniformSpace.Completion.map` of `σ`, with none
 of the laws of an action) or on the tilt of its integers, Colmez's rings `A_max`, `B⁺` and
 `B_max` with their Frobenius and Galois actions, the period `t`, or anything built on them:
-admissible and crystalline representations, Hodge–Tate jumps, the linear Frobenius, crystalline
+auxiliary B_max-admissibility and the imported crystalline predicate of PadicPeriodRings §4.3,
+Hodge–Tate jumps, the linear Frobenius, crystalline
 cocycles, charts and Kisin modules.
 
 * Tate's vanishing theorem (1.6 (a)). It can be stated at the pins, on Mathlib's
@@ -33,9 +34,9 @@ cocycles, charts and Kisin modules.
   Kisin modules (5.8): they need `B⁺`, `A_max`, the ring `S_B` of a chart (2.1) and the modules
   `M(L)` and `N(L)` of 5.6.
 * The limit theorem (6.2 (c)) and the local conditions at limits of traces (6.4): they need
-  crystalline representations defined through `B_max` and, for 6.4, the local conditions of
+  the auxiliary `B_max`-admissibility predicates of §3.1 and, for 6.4, the local conditions of
   GaloisRepresentationsOfUnitaryEigenforms §1.3.
-* The comparisons with Fontaine's theory: `B_max`-crystalline is crystalline in Fontaine's sense
+* The comparisons with Fontaine's theory: `B_max`-admissibility characterizes the imported crystalline predicate
   (7.2 (b)), a polynomial kills a Weil pair exactly when it vanishes at Fontaine's Weil–Deligne
   operator (7.4 (c)), and a continuous cocycle lies in `Z_f(T)` exactly when its class lies in the
   Bloch–Kato group `H¹_f(K, V)` (7.5 (a)): besides `B_max` and the objects of Layer 3, they need

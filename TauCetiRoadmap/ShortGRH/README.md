@@ -360,7 +360,7 @@ library and from other roadmaps.
   the p-adic comparison statements that the route proves for its own cohomology in place of the
   primitive, crystalline and Hodge–Tate comparison theorems.
 - [**Crystalline representations and Kisin modules**](CrystallineRepresentationsAndKisinModules/README.md):
-  the p-adic Hodge theory used: crystalline representations defined through B_max, period rings as
+  the p-adic Hodge theory used: the crystalline predicate of PadicPeriodRings and its B_max criterion, period rings as
   used, Kisin modules over Kummer charts and frames, the limit theorem for crystalline
   representations, Bloch–Kato-type local conditions, Hodge–Tate cocharacters.
 - [**Abelian schemes with theta structures and their cohomology**](AbelianSchemesWithThetaStructuresAndTheirCohomology/README.md):

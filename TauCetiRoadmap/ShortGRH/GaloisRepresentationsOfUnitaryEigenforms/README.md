@@ -1359,8 +1359,9 @@ conjugate (2.1 (b)), and the local conditions of 1.3 are unchanged by conjugatio
 at a split `w` the polynomial `ι(Q)` is the characteristic polynomial of geometric Frobenius, so it kills it. For `w ∣ ℓ`:
 §16.1 gives a crystalline representation with labelled weights `{i − 1 − λ_{v,i}}` at `Φ_v` and, since
 `λ_{τ∘c} = −w₀λ_τ`, `{λ_{v,i} + n − i}` at the other embedding, which are the jumps `J_κ` in rank `n`. Reading this in the
-terms of 1.3 is 10.3 (b): it rests on the agreement of "crystalline" and of the Hodge–Tate jumps of
-CrystallineRepresentationsAndKisinModules §3.1, defined through `B_max`, with the notions of PadicHodgeTheory §§3.3–3.5,
+terms of 1.3 is 10.3 (b): it rests on the comparison of the auxiliary `B_max` criteria and Hodge–Tate jumps of
+CrystallineRepresentationsAndKisinModules §3.1 with the imported crystalline predicate and the notions of
+PadicHodgeTheory §§3.3–3.5,
 which is CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory). The signs agree as
 they stand: in §16.1 and in 3.1 of
 that roadmap the cyclotomic character has weight, respectively jump, `−1` (in PadicHodgeTheory it has weight `+1`, so

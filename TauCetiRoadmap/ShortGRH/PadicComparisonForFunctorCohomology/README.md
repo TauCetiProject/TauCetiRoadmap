@@ -1205,7 +1205,7 @@ is an open embedding onto the subgroup of `G_p` fixing `e(K)` pointwise (such a 
 field: IdelicReciprocityCountsAndCyclotomicClassGroups §1.3 (b)). Let `𝔭 = {r ∈ R : |e(r)| < 1}`. Let `Y` be a proper
 `R`-scheme charted over `R` and over `Ω`, `W` a proper `R`-scheme charted over `Ω`, and `ρ` the representation of `D_A`
 on `Vⁿ(Y)`.
-(a) `ρ` is crystalline (as in CrystallineRepresentationsAndKisinModules §3.1): the elements of `B_max ⊗_{ℤ_p} Vⁿ(Y)`
+(a) `MaxAdmissible ρ` holds (CrystallineRepresentationsAndKisinModules §3.1): the elements of `B_max ⊗_{ℤ_p} Vⁿ(Y)`
 fixed by `j(g) ⊗ ρ(g)` for all `g ∈ D_A` span it over `B_max`.
 (b) Let `u_i : W → Y` (`i ∈ I`, finite) be maps of `R`-schemes, `m_i ∈ ℤ`, `a_i ≥ 0` and `γ_i ∈ D_A` such that `j(γ_i)`
 acts on the residue field of `ℚ̄_p` as `x ↦ x^{p^{−a_i}}` (so that `(j(γ_i), a_i)` is a Weil pair, as in
@@ -1215,10 +1215,10 @@ CrystallineRepresentationsAndKisinModules §3.1). Suppose that for every field `
 at `(γ_i, a_i)` (CrystallineRepresentationsAndKisinModules §§3.1, 3.7): the `B_max`-linear endomorphism of
 `B_max ⊗ Vⁿ(Y)` that agrees with `φ^{a_i} j(γ_i) ⊗ ρ(γ_i)` on the elements fixed by an open subgroup.
 
-**In standard terms.** Here *crystalline* means crystalline for `B_max` (CrystallineRepresentationsAndKisinModules
-§3.1); in the literature it means crystalline for Fontaine's ring `B_cris`, and for continuous representations of the
-Galois group of a finite extension of `ℚ_p`, hence of `D_A` through `j`, the two agree
-(CrystallineRepresentationsAndKisinModules §7.2 (b), (d)). Through 8.1 (d) and 8.3, (a) says that `Hⁿ_ét(Y_Ω, ℚ_p)`,
+**In standard terms.** Part (a) states the auxiliary `MaxAdmissible` condition of
+CrystallineRepresentationsAndKisinModules §3.1. For continuous representations of the Galois group of a finite
+extension of `ℚ_p`, hence of `D_A` through `j`, its §7.2 (b), (d) identifies this condition with the crystalline
+predicate imported from PadicPeriodRings §4.3. Through 8.1 (d) and 8.3, (a) says that `Hⁿ_ét(Y_Ω, ℚ_p)`,
 on which `D_A` acts through `j` as `G_F` (`F` the field fixed by `j(D_A)`), is crystalline in Fontaine's sense, and
 (b) that `Σ_i m_i (φ^{a_i} ⊗ u_i^*) = 0` on `D_cris(Hⁿ_ét(Y_Ω, ℚ_p))`, `φ` the Frobenius of `B_cris`. When `Y` is
 smooth over `R`, (a) is the crystallinity, in PadicHodgeTheory §8.1, of the étale cohomology of the proper smooth

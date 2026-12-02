@@ -15,9 +15,12 @@ PadicHodgeTheory), the Weil–Deligne representation of `D_pst` given by Fontain
 Bloch–Kato condition `H¹_f` (SelmerIwasawaCohomology, PadicHodgeRegulators), labelled Hodge–Tate weights and the
 Breuil–Kisin embedding `W(k)⟦u⟧ → A_inf` (FiniteFlatGroupsAndIntegralPadicHodgeTheory). Layers 1–6 state this theory
 in the forms in which the route proves and uses it. All their statements are over `ℂ_p` and concern groups `Γ` mapping
-to `G_p = Gal(ℚ̄_p/ℚ_p)` with open image. Crystalline and potentially crystalline representations are defined there
-with Colmez's ring `B_max`, by asking that the invariant elements of `B_max ⊗ T` span it, so that "crystalline" in
-Layers 1–6 means `B_max`-crystalline. Three further objects of the route take the place of standard ones:
+to `G_p = Gal(ℚ̄_p/ℚ_p)` with open image. Crystalline representations use the predicate of PadicPeriodRings §4.3,
+defined with `B_cris`; potentially crystalline means crystalline after a finite extension. The route's spanning
+conditions over Colmez's `B_max` are auxiliary admissibility predicates, not alternative definitions of these
+standard notions. Section 7.2 proves their equivalence on continuous Galois representations and their lattices,
+including the coefficient and descent adapters needed here. Three further objects of the route take the place of
+standard ones:
 `B_max`-linear operators `β_{s,m}`, one for each Weil element, of which only the annihilating polynomials are
 recorded, in place of the Weil–Deligne representation of `D_pst`; the module `Z_f(T)` of crystalline cocycles of a
 lattice in place of the Bloch–Kato group `H¹_f`; and "Kummer charts" `Λ⟦z⟧ ⊂ A_inf`, with an existence theorem for
@@ -26,8 +29,8 @@ equivalence of categories.
 
 Layer 7 relates these objects to the standard ones. Inside `B_dR`, `φ(B_max) ⊆ B_cris ⊆ B_max`, so that for `Γ = G_K`,
 `K/ℚ_p` finite, and lattices in continuous representations the invariants for `B_max` and for `B_cris` are the same
-and "crystalline" in the sense of Layer 3 is Fontaine's notion; the Hodge–Tate jumps of a Hodge–Tate representation
-are its labelled Hodge–Tate weights with the opposite sign; for a potentially crystalline representation, `β_{s,m}` is
+and the auxiliary criterion of Layer 3 characterizes the imported crystalline predicate; the Hodge–Tate jumps of a
+Hodge–Tate representation are its labelled Hodge–Tate weights with the opposite sign; for a potentially crystalline representation, `β_{s,m}` is
 the extension of Fontaine's Weil–Deligne operator of `s`, so that a polynomial kills `(s, m)` exactly when it vanishes
 at that operator, and `Z_f(T)` is the module of continuous cocycles whose classes lie in `H¹_f`; and the Breuil–Kisin
 embedding of a uniformiser is a Kummer chart. A potentially crystalline action in the sense of Layer 3 on a finite
@@ -40,7 +43,7 @@ with Breuil–Kisin modules.
 Layer 1 builds the period rings: `A_inf`, `A_max`, `B⁺`, `B_max`, `B_dR⁺` and `B_dR`, the period `t`, the fundamental
 exact sequence for `B_max`, and Tate's vanishing theorem with its consequences. Layer 2 studies charts in `A_inf` and
 their rings, the extension of linear maps to `B⁺`, the existence of Kummer charts, and ratios of periods fixed near `1`.
-Layer 3 defines admissible, crystalline and potentially crystalline representations, Hodge–Tate jumps and the linear
+Layer 3 imports the crystalline predicate and defines auxiliary `B_max`-admissibility, Hodge–Tate jumps and the linear
 Frobenius, and proves the parts of Fontaine's theory the route needs. Layer 4 treats the local conditions: the rank of
 the crystalline cocycles, the Artin–Schreier sequence over the tilt, characters trivial on inertia near `1`, and twists.
 Layer 5 is the theory of period matrices, frames and Kisin modules over a Kummer chart, with the radius lemma. Layer 6
@@ -547,7 +550,7 @@ Part (a) is (b) for an open subgroup on which the invariance holds, with the Kum
 [ShortProof], `Lib/PadicHodge/Crystalline/FixedRatios.lean` (`New.Lift.Chart.IsChartOf.dvd_extendToBPlus`,
 `New.Period.exists_pow_mul_eq_wittFq_mul_of_isChartOf`, `New.Period.Bmax.exists_witt_ratio`)
 
-## Layer 3: Crystalline representations defined through `B_max`
+## Layer 3: Crystalline representations and auxiliary `B_max`-admissibility
 
 ### 3.1 Admissible representations, Hodge–Tate jumps and the linear Frobenius
 
@@ -556,10 +559,24 @@ Part (a) is (b) for an open subgroup on which the invariance holds, with the Kum
 Let `(Γ, j)` be a group over `G_p` and `ρ` an `R`-linear representation of `Γ` on `T` (`T` also a `ℤ_p`-module, compatibly).
 For a `ℤ_p`-algebra `B` with an action of `G_p` (or of `ℕ × G_p`), `Γ` acts on `B ⊗ T` by `g ↦ j(g) ⊗ ρ(g)`.
 
-- **Admissibility.** For a filter `F` on `Γ`, `Fix_F(B ⊗ T)` is the set of elements fixed by `j(g) ⊗ ρ(g)` for `F`-almost all
-  `g`. `ρ` is *admissible along `F`* if `Fix_F(B_max ⊗ T)` spans `B_max ⊗ T` over `B_max`; *crystalline* if this holds for
-  `F = {Γ}` (fixed by every `g`), *potentially crystalline* if it holds for `F` = "near `1`". `D_pcris(T)` is the set of
-  elements of `B_max ⊗ T` fixed for `g` near `1`.
+- **Canonical crystalline predicates.** For finite `K/ℚ_p` and a finite-dimensional continuous `ℚ_p`-representation
+  `V` of `G_K`, import the crystalline predicate of PadicPeriodRings §4.3, with its actual invariant functor
+  `D_cris(V)=(B_cris⊗_{ℚ_p}V)^{G_K}` from §4.2. Thus `V` is crystalline when
+  `dim_{K_0} D_cris(V)=dim_{ℚ_p} V`, and potentially crystalline when it becomes crystalline over a finite extension
+  of `K`. A stable lattice has these properties when its rational representation does; finite coefficient fields
+  use scalar restriction. Reuse these predicates rather than defining a second `IsCrystalline` using `B_max`.
+- **Auxiliary admissibility.** For a filter `F` on `Γ`, `Fix_F(B ⊗ T)` is the set of elements fixed by
+  `j(g) ⊗ ρ(g)` for `F`-almost all `g`. Define `MaxAdmissibleAlong F ρ` by the condition that
+  `Fix_F(B_max ⊗ T)` spans `B_max ⊗ T` over `B_max`. Its specializations `MaxAdmissible ρ` and
+  `PotentiallyMaxAdmissible ρ` use `F = {Γ}` (fixed by every `g`) and `F` = "near `1`", respectively.
+  `D_pcris(T)` is the set of elements of `B_max ⊗ T` fixed for `g` near `1`. These auxiliary predicates make sense
+  on the general coefficient modules and actions of the route, without a continuity assumption.
+
+  In the source-level statements of Layers 1–6, the crystalline and potentially crystalline hypotheses on general
+  coefficient modules (including the phrases *in the sense of 3.1*) refer to `MaxAdmissible` and
+  `PotentiallyMaxAdmissible`. State their Lean versions with these auxiliary predicates; standard crystalline
+  formulations use the imported predicates and the equivalences of §7.2. No continuity or descent theorem is
+  assumed by this notation: §7.2(e) proves it for the finite-rank actions to which it applies.
 - **Crystalline cocycles.** `Z_f(T)` is the `R`-module of maps `c : Γ → T` such that some `y ∈ B_max ⊗ T` has
   `1 ⊗ c(g) = (j(g) ⊗ ρ(g))(y) − y` for every `g ∈ Γ`.
 - **Hodge–Tate vectors and jumps.** `y ∈ ℂ_p ⊗ T` has *weight `u`* if `(j(g) ⊗ ρ(g))(y) = χ(j(g))^{−u} y` for every `g`. For a
@@ -577,16 +594,15 @@ For a `ℤ_p`-algebra `B` with an action of `G_p` (or of `ℕ × G_p`), `Γ` act
 
 Admissibility for `B_max` plays the part of Fontaine's admissibility for `B_cris`; `β_{s,m}` plays the part of the
 Weil–Deligne representation of `D_pst`, in the form `s ↦ s̄∘φ^m`, and "`P` kills `(s, m)`" that of the vanishing of
-`P` at the Weil–Deligne operator of `s`. The words are the route's: *crystalline* here means `B_max`-admissible for
-every `g ∈ Γ`, while in the literature (PadicPeriodRings §4.3) a crystalline representation is a continuous
-representation `V` of `G_K` with `dim_{K_0}(B_cris ⊗ V)^{G_K} = dim V`; `D_pcris(T)` here is a set of periods, while
-in the literature `D_pcris` is a module over `K_0^nr` with Frobenius and Galois action. The route's proofs use only
-the definitions above.
+`P` at the Weil–Deligne operator of `s`. The route proves its intermediate results using the auxiliary
+`B_max`-admissibility predicates, then §7.2 transports them to the crystalline predicate of PadicPeriodRings §4.3.
+`D_pcris(T)` here is a set of periods, while in the literature `D_pcris` is a module over `K_0^nr` with Frobenius
+and Galois action. The intermediate proofs use the auxiliary definitions above.
 
 **In standard terms.** Let `K ⊂ ℚ̄_p` be finite over `ℚ_p`, `Γ = G_K` with `j` the inclusion, and `T` a lattice, over
 `ℤ_p` or over the integers of a finite extension `E` of `ℚ_p`, in a finite-dimensional continuous representation `V`.
-Then `T` is crystalline exactly when `V` is crystalline in the sense of PadicPeriodRings §4.3, potentially crystalline
-exactly when `V` becomes crystalline over a finite extension of `K`, and `(B_max ⊗ T)^{G_K}` is `D_cris(V)` (7.2); for
+Then `MaxAdmissible` holds for the action on `T` exactly when `V` satisfies the imported crystalline predicate, and
+`PotentiallyMaxAdmissible` holds exactly when `V` becomes crystalline over a finite extension of `K`, and `(B_max ⊗ T)^{G_K}` is `D_cris(V)` (7.2); for
 `V` Hodge–Tate, `jump_γ(T, u)` is the multiplicity of the Hodge–Tate weight `−u` at `γ`, the cyclotomic character
 having weight `+1` (7.3); for `V` potentially crystalline, `D_pcris(T)` is `D_pst(V)`, `β_{s,m}` is the `B_max`-linear
 extension of Fontaine's operator `r_D(s) = s̄∘φ^m` on `D_pst(V)` (PadicHodgeTheory §5.3), and `P` kills `(s, m)`
@@ -595,7 +611,9 @@ whose classes lie in the Bloch–Kato group `H¹_f(K, V)` (7.5). The same holds 
 (7.2 (d)), as every potentially crystalline action on a finite free `ℤ_p`-module does (7.2 (e)), and for coefficients
 in `ℚ̄_p` (7.2 (f), 7.3 (c), 7.4 (e)).
 
-*Needs:* 1.5
+*Needs:* 1.5; PadicPeriodRings §§4.2–4.3 (the invariant functor and canonical crystalline predicate).
+The equivalence with the auxiliary criterion is a theorem of §7.2, not a definition or a prerequisite of the
+auxiliary development in Layers 3–6.
 
 [ShortProof], `Lib/PadicHodge/Crystalline/Basic.lean` (`New.Period.tensorAction`, `New.Period.fixedPeriods`,
 `New.Period.IsAdmissible`, `New.Period.IsCrystalline`, `New.Period.IsPotentiallyCrystalline`, `New.Period.Dpcris`,
@@ -1684,12 +1702,15 @@ Let `V` be a representation of `G_K`, with a commuting action of `R`, and `T` ei
 compatibly with `φ ⊗ 1`, with the structures of `K_0`-vector space and of `R`-module, and with the comparison maps to
 `B_cris ⊗_{ℚ_p} V` and `B_max ⊗_{ℚ_p} V`. The comparison map `B_max ⊗_{K_0} D_max(V) → B_max ⊗_{ℚ_p} V` is injective.
 
-(b) (*crystalline*) `T` is crystalline in the sense of 3.1 exactly when `V` is crystalline in the sense of
-PadicPeriodRings §4.3, that is, when `dim_{K_0} D_cris(V) = dim_{ℚ_p} V`.
+(b) (*the `B_max` criterion for crystallinity*) Prove a theorem, rather than a definitional identification:
+`V` satisfies the imported crystalline predicate of PadicPeriodRings §4.3 if and only if `MaxAdmissible` holds for
+the action on `T`, that is, if and only if `(B_max ⊗ T)^{G_K}` spans `B_max ⊗ T` over `B_max`. Equivalently,
+`dim_{K_0} D_cris(V) = dim_{ℚ_p} V` if and only if this spanning condition holds. Use this equivalence to restate
+the route's `B_max`-admissibility results on the canonical crystalline predicate; do not introduce a second one.
 
 (c) (*potentially crystalline*) `D_pcris(T)` is the union, over the finite extensions `L` of `K` in `ℚ̄_p`, of the
-images under `ι ⊗ 1` of the `D_cris,L(V) = (B_cris ⊗_{ℚ_p} V)^{G_L}`; and `T` is potentially crystalline exactly when
-the restriction of `V` to `G_L` is crystalline for some such `L`.
+images under `ι ⊗ 1` of the `D_cris,L(V) = (B_cris ⊗_{ℚ_p} V)^{G_L}`; and `PotentiallyMaxAdmissible` holds for the
+action on `T` exactly when the restriction of `V` to `G_L` satisfies the imported crystalline predicate for some such `L`.
 
 (d) (*groups acting through `j`*) Let `(Γ, j)` be a group over `G_p` and `ρ = ρ'∘j` for a representation `ρ'` of
 `j(Γ) = G_{K_Γ}`. Then admissibility of `ρ` along a filter `F` is admissibility of `ρ'` along `j_*F`, and (a)–(c) hold
@@ -1700,23 +1721,25 @@ of the `c∘j` with `c` in `Z_f(T)` for `ρ'`. This applies to the decomposition
 
 (e) (*potentially crystalline actions act through `j` and are continuous*) Let `(Γ, j)` be a group over `G_p` and `ρ`
 a linear action of `Γ`, with no continuity assumed, on a module `T` that is free of finite rank over `ℤ_p` or of
-finite dimension over `ℚ_p`. If `ρ` is potentially crystalline in the sense of 3.1, then `ρ = ρ'∘j` for an action `ρ'`
+finite dimension over `ℚ_p`. If `PotentiallyMaxAdmissible ρ` holds, then `ρ = ρ'∘j` for an action `ρ'`
 of `G_{K_Γ}` on `T` that is continuous for the `p`-adic topology of `T`; so `ρ'` is a representation of `G_{K_Γ}` on
 `V = T ⊗ ℚ_p` in the sense of this layer, `T` is `V` or a lattice in it, and (a)–(d) apply. Hence, on such modules,
-the potentially crystalline actions of `Γ` in the sense of 3.1 are exactly the `ρ'∘j` with `ρ'` continuous and `V`
-crystalline over some finite extension of `K_Γ`, and the crystalline ones are those with `V` crystalline, in the sense
-of PadicPeriodRings §4.3.
+the actions satisfying `PotentiallyMaxAdmissible` are exactly the `ρ'∘j` with `ρ'` continuous and `V`
+crystalline over some finite extension of `K_Γ`, and those satisfying `MaxAdmissible` are the ones with `V`
+crystalline, in the sense of PadicPeriodRings §4.3.
 
 (f) (*coefficients in `ℚ̄_p`*) Let `E ⊂ ℚ̄_p` be finite over `ℚ_p`, `V` an `E`-linear representation of `G_K` and
 `W = V ⊗_E ℚ̄_p`, with `R = ℚ̄_p`. For every filter `F` on `G_K`, `Fix_F(B_max ⊗ W) = Fix_F(B_max ⊗ V) ⊗_E ℚ̄_p`, and
-`W` is admissible along `F` exactly when `V` is. So `W` is crystalline, respectively potentially crystalline, in the
-sense of 3.1 exactly when `V` is crystalline, respectively crystalline over some finite extension of `K`, in the sense
-of PadicPeriodRings §4.3, and `D_pcris(W) = D_pcris(V) ⊗_E ℚ̄_p`. Every continuous representation of `G_K` on a
+`W` is admissible along `F` exactly when `V` is. So the action on `W` satisfies `MaxAdmissible`, respectively
+`PotentiallyMaxAdmissible`, exactly when `V` is crystalline, respectively crystalline over some finite extension of
+`K`, in the sense of PadicPeriodRings §4.3, and `D_pcris(W) = D_pcris(V) ⊗_E ℚ̄_p`. Every continuous representation of `G_K` on a
 finite-dimensional `ℚ̄_p`-vector space, `ℚ̄_p` having its `p`-adic topology, is such a `W`
 (ArithmeticGaloisRepresentations §1.5).
 
-The definition of 3.1 also applies to modules of other kinds, where PadicPeriodRings §4.3 has no notion: for instance,
-on a module killed by a power of `p`, `B_max ⊗ T = 0`, so every action is crystalline in the sense of 3.1.
+The auxiliary admissibility predicates of 3.1 also apply to modules where the rational predicate of
+PadicPeriodRings §4.3 does not apply: for instance,
+on a module killed by a power of `p`, `B_max ⊗ T = 0`, so every action is `MaxAdmissible`. This is not a
+definition of torsion crystallinity and must not be exposed as one.
 
 *Needs:* 1.4, 3.1, 3.2, 3.3, 3.5, 7.1; PadicPeriodRings §1.1 (The Galois action on `ℂ_p`), §4.2 (The general-base
 invariant functors), §4.3 (Fixed fields, regularity and the fundamental period identity);
