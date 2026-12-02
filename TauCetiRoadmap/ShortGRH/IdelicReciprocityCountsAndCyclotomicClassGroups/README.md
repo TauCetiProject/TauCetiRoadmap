@@ -1677,9 +1677,10 @@ Let `ℓ` be a prime and `O` as in the Conventions.
 1. For a CM field `E`, `e ≥ 0` and `ν ≥ 0`, the *odd cocycles* `Sha_e(O, ν)` are the odd module `Ш⁻(E, O/ℓ^ν, e)` of
    GaloisRepresentationsOfUnitaryEigenforms §9.2 (cocycles `G_E → (O/ℓ^ν)(−e)` unramified outside `ℓ`, vanishing on `I_A`
    for `e = 0` and on the elements of `D_A` with `χ_ℓ = 1` for `e > 0`, `A` above `ℓ`, and odd under `g ↦ g^c` if `e > 0`);
-   for `e = 0` they are the everywhere unramified homomorphisms `G_E → O/ℓ^ν`. [ShortProof] calls this module
-   `New.Selmer.shaOdd`. The letter `Sha` names a module of cocycles; in the literature `Ш¹` denotes a group of
-   classes that vanish at given places, and 11.3 (c) compares the two.
+   for `e = 0` they are the everywhere unramified homomorphisms `G_E → O/ℓ^ν`. The word *odd* refers to the
+   condition for `e > 0`: `Sha_0(O, ν)` contains the homomorphisms with `z(g^c) = z(g)` as well. [ShortProof] calls
+   this module `New.Selmer.shaOdd`. The letter `Sha` names a module of cocycles; in the literature `Ш¹` denotes a
+   group of classes that vanish at given places, and 11.3 (c) compares the two.
 2. For a Dirichlet character `ψ` modulo `N` with values in `O` and `e ≥ 0`, let `Υ = χ_ℓ^e ψ`. The *component*
    `C(ℓ, e, ψ, ν)` is the component of `Υ` with values in `O/ℓ^ν`, as in GaloisRepresentationsOfUnitaryEigenforms §9.2
    (`Υ⁻¹`-cocycles `G_ℚ → O/ℓ^ν` vanishing at `c` and at the elements of `Gal(Ω/ℚ(μ_N))` in inertia away from `ℓ` or in a
