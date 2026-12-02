@@ -61,10 +61,13 @@ class CheckRoadmapTopicsTest(unittest.TestCase):
         self.roadmap("TauCetiRoadmap/Beta", "topic = 'math.AG'  # literal string\n")
         self.roadmap("TauCetiRoadmap/Beta/SubRoadmap", None)
         self.roadmap("Completed/Gamma", '"topic" = "math.\\u004eT"\n')
+        self.roadmap("TauCetiRoadmap/Delta",
+                     'topic = "math.PR"\nfacades = ["TauCeti.Probability.DeFinetti", "TauCeti.«A b».C"]\n')
+        self.roadmap("TauCetiRoadmap/Epsilon", 'topic = "math.PR"\nfacades = []\n')
         (self.root / "TauCetiRoadmap" / "Scratch").mkdir()  # no README, so not a roadmap
         code, output, _ = self.run_check()
         self.assertEqual(code, 0, output)
-        self.assertIn("Roadmap topics valid (3 roadmaps).", output)
+        self.assertIn("Roadmap topics valid (5 roadmaps).", output)
 
     def test_missing_in_either_root(self) -> None:
         self.roadmap("TauCetiRoadmap/Alpha", None)
@@ -82,6 +85,14 @@ class CheckRoadmapTopicsTest(unittest.TestCase):
             "Duplicate": ('topic = "math.NT"\ntopic = "math.AG"\n', "not valid TOML"),
             "NotUtf8": (b'topic = "math.NT\xff"\n', "not valid TOML"),
             "ExtraKey": ('topic = "math.NT"\nsubject = "math.AG"\n', "unknown key subject"),
+            "FacadesString": ('topic = "math.NT"\nfacades = "TauCeti.A"\n', "`facades` must be a list"),
+            "FacadePath": ('topic = "math.NT"\nfacades = ["TauCeti/A/B.lean"]\n',
+                           "'TauCeti/A/B.lean' is not a TauCeti module name; did you mean 'TauCeti.A.B'?"),
+            "FacadeOutside": ('topic = "math.NT"\nfacades = ["Mathlib.Order.Basic"]\n',
+                              "'Mathlib.Order.Basic' is not a TauCeti module name"),
+            "FacadeRoot": ('topic = "math.NT"\nfacades = ["TauCeti"]\n', "'TauCeti' is not a TauCeti module"),
+            "FacadeNumber": ('topic = "math.NT"\nfacades = [3]\n', "3 is not a TauCeti module name"),
+            "FacadeTwice": ('topic = "math.NT"\nfacades = ["TauCeti.A", "TauCeti.A"]\n', "lists a module twice"),
             "Table": ('[topic]\ncode = "math.NT"\n', "must be a string"),
             "Number": ("topic = 3\n", "must be a string"),
             "List": ('topic = ["math.NT"]\n', "must be a string"),
