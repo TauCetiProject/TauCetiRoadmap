@@ -15,7 +15,8 @@ Tau Ceti has, at the pins, the action of `Gal(ℚ̄_p/ℚ_p)` on `ℂ_p` by cont
 (Mathlib has only the operation `σ • x`, defined as `UniformSpace.Completion.map` of `σ`, with none
 of the laws of an action) or on the tilt of its integers, Colmez's rings `A_max`, `B⁺` and
 `B_max` with their Frobenius and Galois actions, the period `t`, or anything built on them:
-auxiliary B_max-admissibility and the imported crystalline predicate of PadicPeriodRings §4.3,
+auxiliary B_max-admissibility and the coefficient-independent crystalline comparison-map predicate of
+PadicPeriodRings §4.3 (no finite ℚ_p-dimension or chosen coefficient field in its definition),
 Hodge–Tate jumps, the linear Frobenius, crystalline
 cocycles, charts and Kisin modules.
 

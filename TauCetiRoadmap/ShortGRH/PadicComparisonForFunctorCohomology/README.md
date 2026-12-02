@@ -127,12 +127,14 @@ results of Layers 5–7 on étale cohomology, the Hodge–Tate decomposition, `D
   Fontaine's period `t`, with their Frobenius `φ`, are those of PadicHodgeTheory §0.4. For a group `Γ` over `G_p` with
   field `K_Γ` (CrystallineRepresentationsAndKisinModules, Conventions) and a representation `ρ` of `Γ` on a
   `ℚ_p`-vector space `T`, `D_cris(T) = (B_cris ⊗ T)^Γ`, `Γ` acting by `g ↦ j(g) ⊗ ρ(g)`; it is a vector space over the
-  maximal unramified subfield of `K_Γ`, with the semilinear Frobenius `φ ⊗ 1`. When `T` is finite-dimensional and
-  `ρ = ρ′∘j` for a continuous representation `ρ′` of `j(Γ) = Gal(ℚ̄_p/K_Γ)` on `T`, `ρ` is *crystalline in Fontaine's
-  sense* if `D_cris(T)` has dimension `dim_{ℚ_p} T` over that field; *crystalline* without qualification is the notion
-  of CrystallineRepresentationsAndKisinModules §3.1, through `B_max`. For such `ρ` the two agree
-  (CrystallineRepresentationsAndKisinModules §7.2 (b), (d)); 8.3 applies this to the decomposition group `D_A`, on
-  which `j` is an open embedding.
+  maximal unramified subfield of `K_Γ`, with the semilinear Frobenius `φ ⊗ 1`. Crystalline means that the canonical
+  map `B_cris⊗_{K_0}D_cris(T)→B_cris⊗_{ℚ_p}T` is an isomorphism, as in PadicPeriodRings §4.3 with the pulled-back
+  period action. No finite `ℚ_p`-dimension, continuity or chosen coefficient field is needed to define it;
+  in particular it applies directly to `ℚ̄_p`-representations. On finite-dimensional continuous `ℚ_p`-representations
+  it is equivalent to the usual dimension criterion. The route's auxiliary condition through `B_max` is
+  `MaxAdmissible` of CrystallineRepresentationsAndKisinModules §3.1, equivalent to this predicate by §7.2(g) there.
+  General-filter conditions retain their auxiliary names. Section 8.3 adds the standard geometric comparison;
+  it does not supply a second definition of crystallinity.
 
 ### Table of symbols
 
@@ -1343,9 +1345,9 @@ and the Frobenius of `D_cris`, compared with 7.6 through CrystallineRepresentati
 with the standard theory); for smooth models, the crystalline comparison of PadicHodgeTheory §8.1.
 
 *Proof route:* (a) `j` is an open embedding with image `G_F` and `D_A` is closed in `Gal(Ω/K)`, so 5.3 (b) makes `ρ`
-continuous; 7.6 (a) says that `ρ` is crystalline for `B_max`, which CrystallineRepresentationsAndKisinModules §7.2
-(b), (d), applied to `ρ∘j^{−1}` on `G_F` with `T = Vⁿ(Y)`, finite-dimensional by 5.3 (a), turns into crystallinity in
-Fontaine's sense. (b) The map `ι : B_cris → B_max` induced by `A_cris → A_max` of PadicHodgeTheory §0.5 is injective
+continuous; 7.6 (a) gives the auxiliary `MaxAdmissible` condition, which CrystallineRepresentationsAndKisinModules §7.2
+(g), applied to `ρ∘j^{−1}` on `G_F` with `T = Vⁿ(Y)`, finite-dimensional by 5.3 (a), turns into crystallinity in
+Fontaine's sense. (b) The map `ι : B_cris → B_max` induced by `A_cris → A_max` supplied by PadicPeriodRings §4.1 is injective
 and compatible with `φ` and `G_p`, `B_max` being that of CrystallineRepresentationsAndKisinModules §1.3
 (CrystallineRepresentationsAndKisinModules §7.1 (c), (d)). As `Vⁿ(Y)` and `Vⁿ(W)` are free over `ℚ_p`, `ι ⊗ 1` is
 injective on `B_cris ⊗ Vⁿ(Y)` and on `B_cris ⊗ Vⁿ(W)`, and it maps `D_cris(Vⁿ(Y))` onto the elements of

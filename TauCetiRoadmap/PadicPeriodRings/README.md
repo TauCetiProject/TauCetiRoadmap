@@ -457,13 +457,20 @@ Supply functorial maps for continuous valued embeddings of the base fields with 
 
 ### 4.2 The general-base invariant functors
 
-**Covariant and contravariant period functors.** For a finite-dimensional continuous `ℚ_p`-representation `V` of `G_K`, define
+**Covariant and contravariant period functors.** For any `ℚ_p`-vector space `V` with a linear action of `G_K`, define the algebraic invariant functors
 `D_cris(V)=(B_cris⊗_{ℚ_p}V)^{G_K}`, `D_st(V)=(B_st⊗_{ℚ_p}V)^{G_K}`,
-and `D_dR(V)=(B_dR⊗_{ℚ_p}V)^{G_K}`. Use `K₀` as the scalar field for the first two, and `K` for the last. Tensor products with finite-dimensional `V` carry their canonical finite-product topology, independent of the basis. The induced Frobenius, monodromy and filtrations descend from §4.1; the crystalline and semistable filtrations are on `K⊗_{K₀}D`. Define `D*_st(V)=D_st(V^∨)` and `D*_cris(V)=D_cris(V^∨)`, retaining their contravariance.
+and `D_dR(V)=(B_dR⊗_{ℚ_p}V)^{G_K}`. Use `K₀` as the scalar field for the first two, and `K` for the last.
+The algebraic tensor products, invariant modules and canonical comparison maps do not require finite dimension,
+continuity or a chosen additional coefficient field. Any commuting scalar action is inherited by these objects
+and maps. For a group `Γ` mapping surjectively to `G_K`, the same construction uses the pulled-back action on
+the period ring and the given action on `V`, with `Γ`-invariants; the fixed scalar fields remain `K₀` and `K`.
+This includes ShortGRH's groups over `G_p` by taking `K=K_Γ`. Do not infer continuity of `V` from this definition.
+The continuous, filtered and duality API below retains its stated finite-dimensional continuous hypotheses.
+Tensor products with finite-dimensional `V` carry their canonical finite-product topology, independent of the basis. The induced Frobenius, monodromy and filtrations descend from §4.1; the crystalline and semistable filtrations are on `K⊗_{K₀}D`. Define `D*_st(V)=D_st(V^∨)` and `D*_cris(V)=D_cris(V^∨)`, retaining their contravariance.
 
-The tensor coefficients are topological additive `ℚ_p`-modules with jointly continuous `G_K`-action. For another finite-dimensional continuous representation `W`, the coefficient pairing `(B_dR⊗V)×(B_dR⊗W)→B_dR⊗(V⊗W)`, `(b⊗v,c⊗w)↦bc⊗(v⊗w)`, is separately continuous and jointly continuous on each pair of fixed filtration stages inherited from §4.1; all tensors here are over `ℚ_p`. Tensor and dual comparison maps use this filtered multiplicative interface and the algebraic ring structure; continuous cochains use the additive topology and action.
+For finite-dimensional continuous `V`, the tensor coefficients are topological additive `ℚ_p`-modules with jointly continuous `G_K`-action. For another finite-dimensional continuous representation `W`, the coefficient pairing `(B_dR⊗V)×(B_dR⊗W)→B_dR⊗(V⊗W)`, `(b⊗v,c⊗w)↦bc⊗(v⊗w)`, is separately continuous and jointly continuous on each pair of fixed filtration stages inherited from §4.1; all tensors here are over `ℚ_p`. Tensor and dual comparison maps use this filtered multiplicative interface and the algebraic ring structure; continuous cochains use the additive topology and action.
 
-Construct the functors on equivariant linear maps, with identity, composition, zero, finite direct sums, scalar maps and Tate twists. Supply the natural tensor and dual comparison maps as maps of the actual invariant modules; no tensor equivalence is asserted for arbitrary representations. Carry finite coefficient fields `E/ℚ_p` by scalar restriction and the commuting `E`-action on invariants, not by an unspecified Frobenius action on `E`. Prove `D_cris(V)=D_st(V)^{N_p=0}` as structured `K₀`-modules, and hence also for the nonzero scalar multiple `N=eN_p`.
+Construct the functors on equivariant linear maps, with identity, composition, zero, finite direct sums, scalar maps and Tate twists. Supply the natural tensor and dual comparison maps as maps of the actual invariant modules; no tensor equivalence is asserted for arbitrary representations. A commuting action of any `ℚ_p`-algebra `E` is retained on the algebraic invariants and comparison maps; `E/ℚ_p` need not be finite. Finite-dimensional continuous statements by scalar restriction require `V` finite-dimensional over `ℚ_p`. No Frobenius action on `E` is assumed. Prove `D_cris(V)=D_st(V)^{N_p=0}` as structured `K₀`-modules, and hence also for the nonzero scalar multiple `N=eN_p`.
 
 *Source:* Brinon–Conrad, §9.1, pp. 128–135 and §9.2, pp. 135–146, crystalline and semistable invariant functors and regularity; Fontaine, Représentations `p`-adiques semi-stables, §5.1 (5.1.2–5.1.7), pp. 155–157, invariant modules and the `N=0` comparison. These are general-base carrier functors; the consumer's finite-`K` realization comparisons are separate targets.
 
@@ -478,7 +485,36 @@ Construct the functors on equivariant linear maps, with identity, composition, z
 
 ### 4.3 Fixed fields, regularity and the fundamental period identity
 
-**General-base period identities.** For the same `K` and its canonical period topologies, prove `B_cris^{G_K}=B_st^{G_K}=K₀` and `(B_dR^+)^{G_K}=B_dR^{G_K}=K`. Construct the `G_K`-fixed embedding `K→B_dR^+` whose composite with `θ` is `K→C_K` and whose localization is §4.1's embedding `K→B_dR`. The plus fixed-field identity follows by restricting `B_dR^{G_K}=K` along the equivariant injection `B_dR^+→B_dR`. Prove regularity of the period rings `B=B_cris`, `B_st`, `B_dR` in the sense used by the invariant comparison: the canonical maps `B⊗_{B^{G_K}}D_B(V)→B⊗_{ℚ_p}V` are injective and `D_B(V)` has dimension at most `dim_{ℚ_p}V`; Galois-stable period lines satisfy the invertibility criterion that makes equality equivalent to the map being an isomorphism. Define the crystalline, semistable and de Rham predicates by dimension equality with `dim_{ℚ_p}V`, and prove the equivalence to the canonical comparison-map isomorphism formulation using this regularity. In particular generalBasePeriodRings carries these invariant and regularity identities as well as the inherited structures.
+**General-base period identities.** For the same `K` and its canonical period topologies, prove `B_cris^{G_K}=B_st^{G_K}=K₀` and `(B_dR^+)^{G_K}=B_dR^{G_K}=K`. Construct the `G_K`-fixed embedding `K→B_dR^+` whose composite with `θ` is `K→C_K` and whose localization is §4.1's embedding `K→B_dR`. The plus fixed-field identity follows by restricting `B_dR^{G_K}=K` along the equivariant injection `B_dR^+→B_dR`. For finite-dimensional continuous `V`, prove regularity of the period rings `B=B_cris`, `B_st`, `B_dR` in the sense used by the invariant comparison: the canonical maps `B⊗_{B^{G_K}}D_B(V)→B⊗_{ℚ_p}V` are injective and `D_B(V)` has dimension at most `dim_{ℚ_p}V`; Galois-stable period lines satisfy the invertibility criterion that makes equality equivalent to the map being an isomorphism.
+
+**Crystallinity by the comparison map.** For any `ℚ_p`-vector space `V` with a linear action of `G_K`,
+define `IsCrystalline V` to mean that the canonical algebraic map
+`α_cris,V : B_cris⊗_{K₀}D_cris(V) → B_cris⊗_{ℚ_p}V`, `b⊗d↦b·d`, is an isomorphism.
+There is no finite-dimensionality hypothesis in this definition, no chosen additional coefficient field parameter,
+and no continuity hypothesis merely to form the predicate. The same definition applies to the pulled-back
+period action and `Γ`-invariants of §4.2. Define potential crystallinity by crystallinity after restriction to
+one finite extension of `K` (or its inverse-image subgroup in `Γ`). A stable lattice is called crystalline
+when its rational representation is; this does not define an integral or torsion crystalline condition.
+
+**Coefficient-field independence.** This definition both avoids restricting to coefficient fields finite-dimensional
+over `ℚ_p` and avoids specifying a chosen coefficient field as part of the definition. For example it applies
+directly to a finite-dimensional `ℚ̄_p`-representation, viewed as a `ℚ_p`-vector space. A commuting coefficient
+action is inherited by `D_cris` and `α_cris`; its choice is not additional input to `IsCrystalline`.
+No finite coefficient-field model or descent theorem is needed to state or apply the predicate.
+As a separate scalar-extension theorem, for any fields `ℚ_p⊆E⊆E′` and `E`-linear action on `V`, identify
+`D_cris(V⊗_E E′)=D_cris(V)⊗_E E′` by expanding in an algebraic `E`-basis of `E′`, and identify the comparison
+maps under this extension. Faithful flatness gives crystallinity before extension if and only if it holds
+after extension. Neither `E/ℚ_p` nor `E′/ℚ_p` must be finite; these fields are parameters of this theorem only.
+For trivial `V=ℚ̄_p`, verify `D_cris(V)=K₀⊗_{ℚ_p}ℚ̄_p` and that `α_cris,V` is the tensor-associativity
+isomorphism, although `V` is infinite-dimensional over `ℚ_p`. The zero representation also satisfies the predicate.
+
+Prove injectivity of `α_cris,V` also in this algebraic generality: each invariant tensor has finite support in
+`V`, whose minimal `ℚ_p`-span is stable under the group action, so the finite-relation regularity argument
+applies. Keep dimension bounds and dimension-equality characterizations restricted to finite-dimensional
+`ℚ_p`-representations; for continuous ones prove that `IsCrystalline` is equivalent to
+`dim_{K₀}D_cris(V)=dim_{ℚ_p}V`. Do not use Mathlib's finite-rank dimension formula on the underlying infinite-dimensional
+`ℚ_p`-space of a nonzero `ℚ̄_p`-representation. Retain the semistable and de Rham dimension-equality predicates
+on the finite-dimensional continuous domain, with their comparison-map equivalences. In particular generalBasePeriodRings carries these invariant and regularity identities as well as the inherited structures.
 
 Prove the `G_K`-equivariant fundamental exact sequence
 `0 → ℚ_p → B_cris^{φ=1} → B_dR/Fil⁰ B_dR → 0`,

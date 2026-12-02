@@ -566,12 +566,17 @@ Part (a) is (b) for an open subgroup on which the invariance holds, with the Kum
 Let `(Γ, j)` be a group over `G_p` and `ρ` an `R`-linear representation of `Γ` on `T` (`T` also a `ℤ_p`-module, compatibly).
 For a `ℤ_p`-algebra `B` with an action of `G_p` (or of `ℕ × G_p`), `Γ` acts on `B ⊗ T` by `g ↦ j(g) ⊗ ρ(g)`.
 
-- **Canonical crystalline predicates.** For finite `K/ℚ_p` and a finite-dimensional continuous `ℚ_p`-representation
-  `V` of `G_K`, import the crystalline predicate of PadicPeriodRings §4.3, with its actual invariant functor
-  `D_cris(V)=(B_cris⊗_{ℚ_p}V)^{G_K}` from §4.2. Thus `V` is crystalline when
-  `dim_{K_0} D_cris(V)=dim_{ℚ_p} V`, and potentially crystalline when it becomes crystalline over a finite extension
-  of `K`. A stable lattice has these properties when its rational representation does; finite coefficient fields
-  use scalar restriction. Reuse these predicates rather than defining a second `IsCrystalline` using `B_max`.
+- **Canonical crystalline predicates.** For `K/ℚ_p` finite and any `ℚ_p`-vector space `V` with a linear action
+  of `G_K`, import PadicPeriodRings §4.3's predicate: the canonical map
+  `B_cris⊗_{K_0}(B_cris⊗_{ℚ_p}V)^{G_K} → B_cris⊗_{ℚ_p}V` is an isomorphism. This is also defined for
+  `(Γ,j)` using `Γ`-invariants and `K_Γ`, with the pulled-back action on `B_cris` (§4.2 there).
+  It requires neither finite dimension over `ℚ_p` nor an additional coefficient field as a parameter.
+  In particular `ℚ̄_p`-representations use this predicate directly, without choosing or descending to a finite
+  coefficient field. Potential crystallinity means the comparison is an isomorphism on the inverse image of
+  `G_L` for one finite extension `L/K_Γ`. A stable lattice has these properties when its rational representation
+  does. Continuity is a separate hypothesis or theorem, not an implicit part of this algebraic definition.
+  On finite-dimensional continuous `ℚ_p`-representations the comparison criterion is equivalent to the usual
+  dimension equality. Reuse this single predicate rather than defining another `IsCrystalline` using `B_max`.
 - **Auxiliary admissibility.** For a filter `F` on `Γ`, `Fix_F(B ⊗ T)` is the set of elements fixed by
   `j(g) ⊗ ρ(g)` for `F`-almost all `g`. Define `MaxAdmissibleAlong F ρ` by the condition that
   `Fix_F(B_max ⊗ T)` spans `B_max ⊗ T` over `B_max`. Its specializations `MaxAdmissible ρ` and
@@ -579,11 +584,13 @@ For a `ℤ_p`-algebra `B` with an action of `G_p` (or of `ℕ × G_p`), `Γ` act
   `D_pcris(T)` is the set of elements of `B_max ⊗ T` fixed for `g` near `1`. These auxiliary predicates make sense
   on the general coefficient modules and actions of the route, without a continuity assumption.
 
-  In the source-level statements of Layers 1–6, the crystalline and potentially crystalline hypotheses on general
-  coefficient modules (including the phrases *in the sense of 3.1*) refer to `MaxAdmissible` and
-  `PotentiallyMaxAdmissible`. State their Lean versions with these auxiliary predicates; standard crystalline
-  formulations use the imported predicates and the equivalences of §7.2. No continuity or descent theorem is
-  assumed by this notation: §7.2(e) proves it for the finite-rank actions to which it applies.
+  In source-level statements on arbitrary `ℤ_p`-modules and arbitrary filters, use these auxiliary predicates
+  explicitly. On rational representations of `(Γ,j)`, unqualified crystalline means the imported comparison-map
+  predicate; §7.2(g) proves equivalence with `MaxAdmissible`, without a finite coefficient-field hypothesis.
+  Potential crystallinity is equivalent to the near-`1` condition when `V` is finite-dimensional over any
+  commuting coefficient field, including `ℚ̄_p`; this finite-generation hypothesis gives a single finite extension.
+  For arbitrary infinite-dimensional modules a near-`1` spanning condition need not give one common extension.
+  No continuity theorem is assumed by this notation: §7.2(e) retains its finite-rank hypotheses.
 - **Crystalline cocycles.** `Z_f(T)` is the `R`-module of maps `c : Γ → T` such that some `y ∈ B_max ⊗ T` has
   `1 ⊗ c(g) = (j(g) ⊗ ρ(g))(y) − y` for every `g ∈ Γ`.
 - **Hodge–Tate vectors and jumps.** `y ∈ ℂ_p ⊗ T` has *weight `u`* if `(j(g) ⊗ ρ(g))(y) = χ(j(g))^{−u} y` for every `g`. For a
@@ -1682,11 +1689,11 @@ and `ℤ_p → B_max` injective (1.4 (a)). So `ρ = ρ'∘j`, and `ρ'` is poten
 `R = ℤ_p` or `ℚ_p` and a basis `e` of `T`, with `n` elements, there are `P ∈ GL_n(ℂ_p)` and integers `k_1, …, k_n`
 with `M_e(ρ'(g))·g(P) = P·diag(χ(g)^{−k_i})` for `g` near `1`; when `g` tends to `1`, `g(P)` tends to `P`
 (PadicPeriodRings §1.1) and `χ(g)` to `1`, so `M_e(ρ'(g))` tends to `1`, and the homomorphism `ρ'` is continuous. (f)
-`B_max ⊗ W = (B_max ⊗_{ℚ_p} V) ⊗_E ℚ̄_p`, with `G_K` acting on the first factor; expanding an element in an `E`-basis
-of `ℚ̄_p` shows that it is fixed along `F` exactly when its coefficients are, so
-`Fix_F(B_max ⊗ W) = Fix_F(B_max ⊗ V) ⊗_E ℚ̄_p`. Its `B_max`-span is `S ⊗_E ℚ̄_p`, `S` being the `B_max`-span of
-`Fix_F(B_max ⊗ V)`, an `E`-subspace, and `S ⊗_E ℚ̄_p` is all of `B_max ⊗ W` exactly when `S` is all of
-`B_max ⊗_{ℚ_p} V`. The last statement is ArithmeticGaloisRepresentations §1.5.
+`B_max ⊗ W = (B_max ⊗_{ℚ_p} V) ⊗_E E′`, with `G_K` acting on the first factor; expanding an element in an `E`-basis
+of `E′` shows that it is fixed along `F` exactly when its coefficients are, so
+`Fix_F(B_max ⊗ W) = Fix_F(B_max ⊗ V) ⊗_E E′`. Its `B_max`-span is `S ⊗_E E′`, `S` being the `B_max`-span of
+`Fix_F(B_max ⊗ V)`, an `E`-subspace, and `S ⊗_E E′` is all of `B_max ⊗ W` exactly when `S` is all of
+`B_max ⊗_{ℚ_p} V`. For `B_cris` the same coefficient expansion identifies invariants and comparison maps; faithful flatness gives the predicate equivalence. Applying it after each finite extension of `K` gives the potential equivalence. The optional finite coefficient-field model is ArithmeticGaloisRepresentations §1.5.
 
 Let `V` be a representation of `G_K`, with a commuting action of `R`, and `T` either `V` or a lattice in `V`.
 
@@ -1696,7 +1703,7 @@ compatibly with `φ ⊗ 1`, with the structures of `K_0`-vector space and of `R`
 
 (b) (*the `B_max` criterion for crystallinity*) Prove a theorem, rather than a definitional identification:
 `V` satisfies the imported crystalline predicate of PadicPeriodRings §4.3 if and only if `MaxAdmissible` holds for
-the action on `T`, that is, if and only if `(B_max ⊗ T)^{G_K}` spans `B_max ⊗ T` over `B_max`. Equivalently,
+the action on `T`, that is, if and only if `(B_max ⊗ T)^{G_K}` spans `B_max ⊗ T` over `B_max`. On the finite-dimensional `ℚ_p` domain, equivalently,
 `dim_{K_0} D_cris(V) = dim_{ℚ_p} V` if and only if this spanning condition holds. Use this equivalence to restate
 the route's `B_max`-admissibility results on the canonical crystalline predicate; do not introduce a second one.
 
@@ -1720,18 +1727,37 @@ the actions satisfying `PotentiallyMaxAdmissible` are exactly the `ρ'∘j` with
 crystalline over some finite extension of `K_Γ`, and those satisfying `MaxAdmissible` are the ones with `V`
 crystalline, in the sense of PadicPeriodRings §4.3.
 
-(f) (*coefficients in `ℚ̄_p`*) Let `E ⊂ ℚ̄_p` be finite over `ℚ_p`, `V` an `E`-linear representation of `G_K` and
-`W = V ⊗_E ℚ̄_p`, with `R = ℚ̄_p`. For every filter `F` on `G_K`, `Fix_F(B_max ⊗ W) = Fix_F(B_max ⊗ V) ⊗_E ℚ̄_p`, and
-`W` is admissible along `F` exactly when `V` is. So the action on `W` satisfies `MaxAdmissible`, respectively
-`PotentiallyMaxAdmissible`, exactly when `V` is crystalline, respectively crystalline over some finite extension of
-`K`, in the sense of PadicPeriodRings §4.3, and `D_pcris(W) = D_pcris(V) ⊗_E ℚ̄_p`. Every continuous representation of `G_K` on a
-finite-dimensional `ℚ̄_p`-vector space, `ℚ̄_p` having its `p`-adic topology, is such a `W`
-(ArithmeticGaloisRepresentations §1.5).
+(f) (*extension of coefficients, including `ℚ̄_p`*) Let `ℚ_p⊆E⊆E′` be fields, `V` an `E`-linear action of
+`G_K` and `W=V⊗_E E′`. Neither field extension is required to be finite. For every filter `F` on `G_K`,
+`Fix_F(B_max⊗W)=Fix_F(B_max⊗V)⊗_E E′`, and `W` is admissible along `F` exactly when `V` is.
+Prove the analogous identity for `B_cris`-invariants and comparison maps, as in PadicPeriodRings §4.3;
+faithful flatness identifies their crystalline predicates. Potential crystallinity, defined using one finite
+extension of `K`, is likewise preserved and reflected, applying the crystalline identity over each such extension.
+Also `D_pcris(W)=D_pcris(V)⊗_E E′`. These are scalar-extension theorems about the coefficient-independent
+predicate, not a requirement to choose a coefficient field in order to define it.
+In particular take `E′=ℚ̄_p`, with no finiteness hypothesis on `E/ℚ_p`. When a finite-dimensional continuous
+`ℚ̄_p`-representation is modeled over a finite extension, ArithmeticGaloisRepresentations §1.5 supplies such
+a model for use in the additional finite-dimensional period and Weil–Deligne comparisons.
 
-The auxiliary admissibility predicates of 3.1 also apply to modules where the rational predicate of
-PadicPeriodRings §4.3 does not apply: for instance,
-on a module killed by a power of `p`, `B_max ⊗ T = 0`, so every action is `MaxAdmissible`. This is not a
-definition of torsion crystallinity and must not be exposed as one.
+(g) (*the comparison criterion without a coefficient-field choice*) This part does not impose the finite-dimensional
+`ℚ_p` convention at the start of Layer 7. For any rational representation of `(Γ,j)`,
+prove that the crystalline comparison map of PadicPeriodRings §4.3 is an isomorphism if and only if
+`MaxAdmissible` holds. No finite `ℚ_p`-dimension, continuity or finite coefficient-field model is assumed.
+For the forward implication, extend the supplied crystalline comparison along `B_cris→B_max`.
+For the converse, write each `1⊗v` as a finite `B_max`-linear combination of invariant periods and apply `φ⊗1`.
+Since `φ(B_max)⊆B_cris`, the transformed coefficients and invariant periods lie in `B_cris⊗V`, proving
+surjectivity of the crystalline comparison map; injectivity is the general algebraic result of PadicPeriodRings §4.3.
+The transformation fixes `1⊗v`, so no surjectivity of `φ` on `B_max` is needed.
+For potential crystallinity, prove equivalence with `PotentiallyMaxAdmissible` when `V` is finite-dimensional
+over any `ℚ_p`-extension `E` acting through commuting scalars. Fixed periods are `E`-stable; finitely many
+periods span the finitely generated `B_max⊗_{ℚ_p}E`-module `B_max⊗_{ℚ_p}V`, and one inverse-image subgroup
+of some `G_L` fixes them all. This argument does not require `E/ℚ_p` finite, and `E` is a hypothesis for
+this uniformity theorem, not a parameter of the crystalline predicate. In (f), finite-field descent remains
+an available proof tool for finite-dimensional invariants and Weil–Deligne comparisons, not part of the definition.
+
+The auxiliary predicates still apply to arbitrary `ℤ_p`-modules and filters. For example, on a module killed
+by a power of `p`, `B_max⊗T=0`, so every action is `MaxAdmissible`; rationalizing also gives the zero
+representation. Neither observation defines torsion crystallinity, and neither is to be exposed as such.
 
 *Needs:* 1.4, 3.1, 3.2, 3.3, 3.5, 7.1; PadicPeriodRings §1.1 (The Galois action on `ℂ_p`), §4.2 (The general-base
 invariant functors), §4.3 (Fixed fields, regularity and the fundamental period identity);

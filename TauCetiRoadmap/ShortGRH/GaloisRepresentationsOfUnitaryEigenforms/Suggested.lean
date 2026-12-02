@@ -17,8 +17,8 @@ domain (`IsDedekindDomain.FiniteAdeleRing`), the unitary group of matrices over 
 of groups; Tau Ceti has Chebotarev's density theorem
 (`NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet`). Neither has the finite adelic
 unitary group of a CM field with its levels, algebraic modular forms on it with Hecke operators at
-split places, crystalline representations defined through `B_max` with their Hodge–Tate jumps and
-the linear Frobenius on periods (CrystallineRepresentationsAndKisinModules §3.1), or the filter of
+split places, crystalline representations defined by the coefficient-independent `B_cris` comparison map,
+the equivalent auxiliary `B_max` criterion, Hodge–Tate jumps and the linear Frobenius on periods (CrystallineRepresentationsAndKisinModules §3.1), or the filter of
 most Frobenius data of 1.2.
 
 * Every rank (7.3): every eigenform on `U(n)` has an attached `ℓ`-adic representation of rank `n`,

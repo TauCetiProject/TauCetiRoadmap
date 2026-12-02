@@ -15,6 +15,12 @@ surjectivity (§§1.3, 2), the full Tate–Sen H⁰ and H¹ twist calculation an
 the de Rham discrete valuation ring and field (§§1.5, 4.1), and the algebraic and
 completed principal divided-power universal properties (§3).
 
+README §4.3 defines crystallinity by bijectivity of the algebraic crystalline
+comparison map for any ℚ_p-vector space with a linear Galois action. It needs
+neither finite ℚ_p-dimension nor a chosen additional coefficient field.
+Dimension equality characterizes it on the finite-dimensional continuous domain.
+These period-carrier signatures are not yet statable at the pins.
+
 For general K, use a normed algebraic closure L and Mathlib's `UniformSpace.Completion L`.
 Mathlib's spectral norm supplies such an L. The valuation ring of K is a complete
 mixed-characteristic discrete valuation ring with arbitrary perfect residue field;

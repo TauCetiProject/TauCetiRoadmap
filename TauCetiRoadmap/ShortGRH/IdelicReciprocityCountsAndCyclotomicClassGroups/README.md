@@ -968,7 +968,11 @@ lower bound for the dual Selmer side. This roadmap does not derive that bound fr
 The Selmer bounds use local Tate duality only as one divisibility, for groups of crystalline cocycles of lattices in
 perfect duality modulo `ℓ^m`. Crystalline representations, their cocycles, Hodge–Tate jumps and the linear Frobenius
 are those of CrystallineRepresentationsAndKisinModules §3.1, with the crystalline predicate imported from
-PadicPeriodRings §4.3 and the auxiliary `B_max` criterion proved equivalent by §7.2 of that roadmap. 11.2 derives
+PadicPeriodRings §4.3 and the auxiliary `B_max` criterion proved equivalent by
+CrystallineRepresentationsAndKisinModules §7.2(g). The predicate uses the comparison map and needs neither
+finite `ℚ_p`-dimension nor a chosen coefficient field. Hypotheses along arbitrary filters in 5.1 and 5.2 use
+`MaxAdmissibleAlong` of CrystallineRepresentationsAndKisinModules §3.1; its specializations to all elements
+and to elements near `1` are compared with crystalline and potentially crystalline representations in §7.2. 11.2 derives
 5.2 (a)–(d) from local Tate duality, the local Euler characteristic and the dimensions and orthogonality of the Bloch–Kato conditions.
 
 ### 5.1 Classes of Galois lattices, cup-orthogonality and the dual defect
