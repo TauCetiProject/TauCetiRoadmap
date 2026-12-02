@@ -325,9 +325,9 @@ the weight and level of the pair;
 `θΞ(gk) = θ(ρ(s)Ξ)(g)`, where `ρ(s)Ξ = ∏_w ψ_w(det s_w)·Ξ(··diag(s, 1))` (`ψ` the tame part of the pair); `Θ_W` commutes
 with the actions of `G₀`;
 
-(d) let `w` be a split place with `w, w̄` off the places of the pair, of norm `q`, and let `H_w(X) = Σ_i (−X)^i
-q^{i(i−1)/2} T_{w,i}` be the Hecke polynomial operator at `X ∈ ℂ` (the sum over `i` up to the rank). If `y` is spherical
-at `w` and `H_w(X) y = p(X)·y` for every `X`, then `Θ_W y` is spherical at `w` and
+(d) let `w` be a split place with `w, w̄` off the places of the pair, of norm `q`, and let
+`H_w(X) = Σ_i (−X)^i q^{i(i−1)/2} T_{w,i}` be the Hecke polynomial operator at `X ∈ ℂ` (the sum over `i` up to the
+rank). If `y` is spherical at `w` and `H_w(X) y = p(X)·y` for every `X`, then `Θ_W y` is spherical at `w` and
 `H_w(X)(Θ_W y) = ∏_{0 ≤ i < t′}(1 − q^i·α·X) · p(q^{t′}·α·β⁻¹·X) · Θ_W y` for every `X`: the `q`-Pochhammer polynomial of
 rank `t′` at `αX` times the polynomial of `y` at `q^{t′}αβ⁻¹X`. Here `α = χ_W(ϖ_w)·q^{r′/2}` and
 `β = χ_V(ϖ_w)·q^{(r′+t′)/2}`, with `χ_W(x) = a_W(x/x̄)·υ(x)^{−r′}` and `χ_V(x) = a_V(x/x̄)·υ(x)^{−(r′+t′)}` the Hecke
