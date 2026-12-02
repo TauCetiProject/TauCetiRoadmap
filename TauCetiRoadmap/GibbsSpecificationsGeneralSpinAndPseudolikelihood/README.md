@@ -441,8 +441,9 @@ Tau Ceti's one-sided chain law `TauCeti.Probability.markovChainLaw` to a two-sid
 law on `ℤ → E` with Tau Ceti's `TauCeti.Measure.exists_isProjectiveLimit_of_countable`. Its
 window laws are the prefix laws of the one-sided chain, which
 `TauCeti.Probability.markovChainLaw_map_prefix_apply_singleton` computes as the products (3.3),
-and `toFullShift` carries it to `ChainConfig E`. Uniqueness is the π-system of cylinder events of
-consecutive sites, which generates the product σ-algebra.
+and `toFullShift` carries it to `ChainConfig E`. Uniqueness: the cylinder events on the windows
+`[−n, n]`, `n ∈ ℕ`, together with `∅`, form a π-system (two of them are disjoint or one contains
+the other), they generate the product σ-algebra, and (3.3) fixes their probabilities.
 
 *Needs:* ClassicalErgodicTheory 0.3 (item 3); Tau Ceti
 `TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Positive`,
