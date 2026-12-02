@@ -1,8 +1,8 @@
 # Roadmap: Expander Graphs Part II
-**Summary.** This roadmap develops the theory of expander graphs, in particular vertex expansion. It builds on the existing Lean repo LeanExpanderGraph [1], which formalises results from the literature on expander graphs, most notably Ref [2]. The ultimate objective is to formalise the result that random regular graphs are good vertex expanders with constant probability.
+**Summary.** This roadmap develops the theory of expander graphs, in particular vertex expansion. It uses as a reference the existing Lean repo LeanExpanderGraph [1], which formalises results from the literature on expander graphs, most notably Ref [2]. The ultimate objective is to formalise the result that random regular graphs are good vertex expanders with constant probability.
 
 The roadmap is divided into three layers: 
-- *Finite Multidigraph foundations* the definitions and results needed to represent finite directed graphs with parallel edges, and to develop their associated random walks and spectral theory.
+- *Finite Multidigraph foundations* the definitions and results needed to represent finite directed graphs with parallel edges, and to develop their associated random walks.
 - *Vertex expansion theory*  the definition of vertex expansion.
 - *Random Regular Graphs are good vertex expanders* the probabilistic and combinatorial arguments establishing that random regular bipartite graphs, and subsequently random regular graphs, are good expanders with constant probability.
 
@@ -31,11 +31,11 @@ The accompanying Suggested.lean file provides selected Lean definitions and head
 
 ## Layer 1: Finite Multidigraph Foundations
 
-The purpose of this layer is to establish the graph-theoretic and linear-algebraic foundations required for the subsequent theory of expansion. The notion of MultiDiGraph in Ref. [4], namely as a non-negative integer valued matrix, does not suffice and neither does that in Ref. [5], namely a collection of arrows. Instead, the structure Multidigraph must naturally admit a random process that generates the edges for a given set of vertices. 
+The purpose of this layer is to establish the graph-theoretic and linear-algebraic foundations required for the subsequent theory of expansion. The notion of MultiDiGraph in Ref. [4], namely as a non-negative integer valued matrix, does not suffice and neither does that in Ref. [5], namely a collection of arrows. Instead, the random models are defined on finite sample spaces of random data (function tuples M, matchings σ of half-edges), which map by an explicit function to graphs with an explicit finite edge type. A matrix quotients away the edge identities that the counting is done over. Also make sure the wording about [4] and [5] matches what they actually contain. 
 
 ### 1.1  Multidigraphs, degree and regularity
 
-Develop a representation of finite directed multigraphs which permits parallel edges. ```Suggested.Lean``` gives a suitable structure, which has the advantage (over, for example ```Quiver```, which is built for category theory) of enabling the full API to be constructed, as is required the theory of expander graphs.
+Develop a representation of finite directed multigraphs which permits parallel edges. ```Suggested.lean``` gives a suitable structure.
 
 The formalisation should cover:
 
@@ -82,7 +82,10 @@ Allow simple graph (Mathlib) to be treated as a multidigraph
 
 ## Layer 2: Vertex Expansion Theory
 
-Define vertex expansion, as in Ref [2, Def 4.1], in terms of the growth of outgoing neighbourhoods of sufficiently small vertex subsets. The formalisation should support the general parameters, rather than only one particular choice.
+The purpose of this layer is to define vertex expansion and bipartite vertex expansion. The formalisation should support the general parameters, rather than only one particular choice.
+
+- Define vertex expansion, as in Ref [2, Def 4.1], in terms of the growth of outgoing neighbourhoods of sufficiently small vertex subsets.
+- Define bipartite vertex expansion as in [3, Def 27]
 
 ## Layer 3: Random regular graphs are good expanders
 
@@ -101,7 +104,7 @@ The first objective is to establish the bipartite random graph result.
 Following Ref [3, Section 5.1], consider a bipartite multigraph with: n vertices in the left part. n vertices in the right part.
 Every left vertex having degree r, counted with multiplicity. No restriction that the right vertices have equal degrees.
 
-The objective is to formalise Ref [3, Theorem 31]
+The objective is to formalise Ref [3, Theorem 31], that at least 2/3 of random regular bipartite graphs are bipartite expanders with (K = n/(e³r⁴), A = r − 2, probability 2/3)
 
 The existing construction in ```Suggested.lean```, using ```Ω```, ```allM```, ```allGraphs``` and ```allGraphsH```, provides a starting point for this development.
 
@@ -129,12 +132,16 @@ This result is a distinct milestone from the bipartite construction in Section 3
 
 ## Scope and ownership
 
-This roadmap owns the targets stated above. The theory of spectral expansion is left to Ref. [4] and further results in the theory of expander graphs that are left to future roadmap(s) include:
+This roadmap owns the targets stated above. Spectral gap for multidigraphs and the relations between vertex, edge and spectral expansion for multidigraphs are left to future roadmaps, with 1.4 as the interface.
 
 - Applications of expander graphs.
 - Advanced pseudorandomness and derandomisation theory.
 
 ## Exact supplier contracts
+
+### From Tau Ceti
+
+None; [4] and [5] are cited for comparison only
 
 ### From Mathlib
 
