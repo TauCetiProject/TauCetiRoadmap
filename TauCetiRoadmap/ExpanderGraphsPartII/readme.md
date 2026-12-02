@@ -1,9 +1,9 @@
 # Roadmap: Expander Graphs
-**Summary.** This roadmap develops the foundations of the theory of expander graphs. It builds on the existing Lean repo LeanExpanderGraph [1], which formalises results from the literature on expander graphs, most notably Ref [2]. The ultimate objective is to formalise the result that random regular graphs are good expanders with constant probability.
+**Summary.** This roadmap develops the foundations of the theory of expander graphs. It builds on the existing Lean repo LeanExpanderGraph [1], which formalises results from the literature on expander graphs, most notably Ref [2]. Simultaneously with the original PR (now closed) another ExpanderGraphs roadmap [4] was proposed and where possible this roadmap uses those results. It should, however, be noted that the motivation for Ref. [4] is quite different, and the models of graphs therein do not allow definitions of random graphs, in particular it is necessary to allow random processes to build edges from half edges as is enabled here, and so these foundations are included in this roadmap. The ultimate objective is to formalise the result that random regular graphs are good expanders with constant probability.
 
 The roadmap is divided into three layers: 
 - *Finite Multidigraph foundations* the definitions and results needed to represent finite directed graphs with parallel edges, and to develop their associated random walks and spectral theory.
-- *Expansion theory*  the definitions of vertex, edge and spectral expansion, together with the relationships between them.
+- *Expansion theory*  the definitions of vertex, edge and spectral expansion, together with the relationships between them and / or coincidence with the corresponding definitions in Ref [4].
 - *Random Regular Graphs are good expanders* the probabilistic and combinatorial arguments establishing that random regular bipartite graphs, and subsequently random regular graphs, are good expanders with constant probability.
 
 The accompanying Suggested.lean file provides selected Lean definitions and headline theorem signatures. It is not intended to prescribe every intermediate definition or supporting lemma needed to complete the roadmap.
@@ -22,7 +22,7 @@ The accompanying Suggested.lean file provides selected Lean definitions and head
 
 ### Formalisation principles
 
-- Reuse existing results from Mathlib and LeanExpanderGraph wherever appropriate.
+- Reuse existing results from Mathlib, Tau Ceti and LeanExpanderGraph wherever appropriate.
 - Avoid duplicating existing definitions and results without a mathematical or architectural reason.
 - Supporting lemmas, intermediate definitions and API refinements are left to the implementing agent unless explicitly identified as mathematical milestones.
 - The definitions and theorem signatures in Suggested.lean are indicative interfaces, not an exhaustive inventory of the required formalisation.
@@ -104,9 +104,13 @@ Parallel edges must be counted with their multiplicities.
 
 The regularity assumptions and the precise definition of the directed boundary must be made explicit.
 
+Show that the definition is consistent with that in Ref. [4]
+
 ### 2.3 Spectral Expansion
 
 Define spectral expansion, as in Ref [2, Def 4.5], in terms of the spectral gap from Layer 1.
+
+Show that the definition is consistent with that in Ref. [4]
 
 ### 2.4 Relationships Between Expansion Notions
 
@@ -116,9 +120,7 @@ The headline results include:
 
 - *Spectral expansion implies vertex expansion.* Ref [2, Theorem 4.6].
 - *Vertex expansion implies spectral expansion.* Ref [2, Theorem 4.9]. The intended result is that a regular graph with sufficiently strong vertex expansion has a positive spectral gap. 
-- *Spectral expansion implies edge expansion.* Ref [2, Theorem 4.14(1)].
 - *Edge expansion implies spectral expansion under an appropriate self-loop condition.* Ref [2, Theorem 4.14(2)]. The self-loop hypothesis is essential to the stated result and must not be omitted.
-- *Expander mixing lemma.* Ref [2, Lemma 4.15]. Formalise the relationship between the number of edges between two vertex subsets and the product of their relative sizes, with an error controlled by the spectral expansion parameter.
 
 These results should be formalised with their precise hypotheses. They should not be treated as unrestricted equivalences.
 
@@ -145,7 +147,7 @@ The existing construction in ```Suggested.lean```, using ```Ω```, ```allM```, `
 
 In particular, the probability statement should be interpreted with respect to the finite sample space of the construction. If uniformity over the function tuples and uniformity over distinct resulting graphs are used interchangeably, the required correspondence must be justified.
 
-### 3.2 Random regular graphs are good expanders (Claude)
+### 3.2 Random regular graphs are good expanders
 
 The second objective is to establish the corresponding result for general random regular graphs, following Ref [2, Theorem 4.2].
 
@@ -169,13 +171,14 @@ This result is a distinct milestone from the bipartite construction in Section 3
 
 This roadmap owns the targets stated above. Further results in the theory of expander graphs that are left to future roadmap(s) include:
 
-- Cayley graph constructions.
-- Zig-zag products.
-- Explicit algebraic constructions such as Ramanujan graph constructions.
 - Applications of expander graphs.
 - Advanced pseudorandomness and derandomisation theory.
 
 ## Exact supplier contracts
+
+### From Tau Ceti
+
+- ExpanderGraphs
 
 ### From Mathlib
 
@@ -200,4 +203,6 @@ The repository's pinned Mathlib revision is authoritative. Any proposed dependen
 [2] https://people.seas.harvard.edu/%7Esalil/cs225/spring09/lecnotes/Chap4.pdf
 
 [3] https://github.com/sjh227/LeanExpanderGraph/blob/main/Formalising_Expander_Graphs.pdf 
+
+[4] https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ExpanderGraphs
 
