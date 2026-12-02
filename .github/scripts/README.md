@@ -55,10 +55,12 @@ final `git push` fails, which is a visible signal rather than a silent miss.
 ## `check_roadmap_topics.py`
 
 Every roadmap directory (under `TauCetiRoadmap/` or `Completed/`) holds a
-`metadata.toml` whose one key, `topic`, is an arXiv `math.*` subject class; see
-"Filing a roadmap" in the root README. The script checks that each roadmap has
-one, that it names a class from the arXiv taxonomy (the list is in the script),
-and that no sub-roadmap carries a `metadata.toml` of its own, since a
+`metadata.toml` whose `topic` is an arXiv `math.*` subject class, and which may
+list the roadmap's `facades` as TauCeti module names; see "Filing a roadmap" in
+the root README. The script checks that each roadmap has a topic, that it names
+a class from the arXiv taxonomy (the list is in the script), that any facades
+are distinct `TauCeti.`-rooted module names, and that no sub-roadmap carries a
+`metadata.toml` of its own, since a
 sub-roadmap is filed under its parent's topic.
 
 - `python3 .github/scripts/check_roadmap_topics.py` exits non-zero, listing

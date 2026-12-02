@@ -987,8 +987,8 @@ reviewers, can act on it without guessing.
 
 ### Filing a roadmap
 
-- **Give it an arXiv topic.** Each roadmap directory holds a `metadata.toml` with one key,
-  `topic`: the [arXiv math subject class](https://arxiv.org/category_taxonomy) under which a paper
+- **Give it an arXiv topic.** Each roadmap directory holds a `metadata.toml` whose key
+  `topic` is the [arXiv math subject class](https://arxiv.org/category_taxonomy) under which a paper
   proving the roadmap's main results would be listed.
 
   ```toml
@@ -999,6 +999,18 @@ reviewers, can act on it without guessing.
   Topics group the roadmaps by area, so that a reader can find the ones in their field. A
   sub-roadmap is filed under its parent's topic and has no `metadata.toml` of its own. The `build`
   check fails for a roadmap without a valid topic.
+- **Name its facades, once they are settled.** The same file may list the TauCeti modules a reader
+  imports to get the roadmap's results:
+
+  ```toml
+  topic = "math.PR"
+  facades = ["TauCeti.Probability.DeFinetti"]
+  ```
+
+  The progress reports then say, from those modules' import headers, which of the roadmap's results
+  each one exports. Without the list they make no claim about what is exported. A module named here
+  need not exist yet; the report says so until it does. An umbrella roadmap lists the facades of
+  all its sub-roadmaps.
 
 ## How changes are made
 
