@@ -970,7 +970,7 @@ perfect duality modulo `ℓ^m`. Crystalline representations, their cocycles, Hod
 are those of CrystallineRepresentationsAndKisinModules §3.1, with the crystalline predicate imported from
 PadicPeriodRings §4.3 and the auxiliary `B_max` criterion proved equivalent by
 CrystallineRepresentationsAndKisinModules §7.2(g). The predicate uses the comparison map and needs neither
-finite `ℚ_p`-dimension nor a chosen coefficient field. Hypotheses along arbitrary filters in 5.1 and 5.2 use
+finite `ℚ_p`-dimension nor a chosen coefficient field. The hypothesis along a filter in 5.1 (2) uses
 `MaxAdmissibleAlong` of CrystallineRepresentationsAndKisinModules §3.1; its specializations to all elements
 and to elements near `1` are compared with crystalline and potentially crystalline representations in §7.2. 11.2 derives
 5.2 (a)–(d) from local Tate duality, the local Euler characteristic and the dimensions and orthogonality of the Bloch–Kato conditions.
