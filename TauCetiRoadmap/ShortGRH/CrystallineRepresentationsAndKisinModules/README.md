@@ -597,7 +597,7 @@ For a `ℤ_p`-algebra `B` with an action of `G_p` (or of `ℕ × G_p`), `Γ` act
   `D_pcris(T)` is the set of elements of `B_max ⊗ T` fixed for `g` near `1`. These auxiliary predicates make sense
   on the general coefficient modules and actions of the route, without a continuity assumption.
   `MaxAdmissibleAlong`, `MaxAdmissible` and `PotentiallyMaxAdmissible` are proposed Lean names;
-  their signatures are not yet included in `Suggested.lean` because the period-ring carriers are absent at the pins.
+  their signatures are not declared in `Suggested.lean` because the period-ring carriers are absent at the pins.
 
   In source-level statements on arbitrary `ℤ_p`-modules and arbitrary filters, use these auxiliary predicates
   explicitly. On rational representations of `(Γ,j)`, unqualified crystalline means the imported comparison-map
@@ -605,6 +605,13 @@ For a `ℤ_p`-algebra `B` with an action of `G_p` (or of `ℕ × G_p`), `Γ` act
   Potential crystallinity is equivalent to the near-`1` condition when `V` is finite-dimensional over any
   commuting coefficient field, including `ℚ̄_p`; this finite-generation hypothesis gives a single finite extension.
   For arbitrary infinite-dimensional modules a near-`1` spanning condition need not give one common extension.
+  Throughout this roadmap, including statements on general modules, unqualified *potentially crystalline*
+  always means crystalline over one common finite extension of the base field. For a `ℤ_p`-module this
+  refers to its rational representation `T⊗_{ℤ_p}ℚ_p`, with the inverse-image subgroup of `G_L` as above;
+  it is not an integral or torsion crystalline condition. It is never an abbreviation for the weaker
+  `PotentiallyMaxAdmissible` condition. The general-module lemmas that need only near-`1` spanning name
+  that auxiliary condition explicitly. A potentially crystalline representation satisfies it, by taking
+  invariant periods over the one finite extension.
   No continuity theorem is assumed by this notation: §7.2(e) retains its finite-rank hypotheses.
 - **Crystalline cocycles.** `Z_f(T)` is the `R`-module of maps `c : Γ → T` such that some `y ∈ B_max ⊗ T` has
   `1 ⊗ c(g) = (j(g) ⊗ ρ(g))(y) − y` for every `g ∈ Γ`.
@@ -617,8 +624,9 @@ For a `ℤ_p`-algebra `B` with an action of `G_p` (or of `ℕ × G_p`), `Γ` act
   residue field of `ℚ̄_p` as `x ↦ x^{p^{−m}}`. `(s, 0)` is a Weil pair exactly when `s` lies in the inertia group. For `s ∈ Γ`,
   "`(s, m)` is a Weil pair" means that `(j(s), m)` is.
 - **The linear Frobenius.** `β_{s,m}` is a `B_max`-linear endomorphism of `B_max ⊗ T` that agrees with `φ^m j(s) ⊗ ρ(s)` on
-  `D_pcris(T)`, chosen when one exists (3.7 (a): it exists for Weil pairs and is unique when `T` is potentially
-  crystalline). A polynomial `P ∈ R[X]` *kills `(s, m)` on `T`* if `T` is potentially crystalline and `P(β_{s,m}) = 0`, the
+  `D_pcris(T)`, chosen when one exists (3.7 (a): it exists for Weil pairs and is unique when
+  `PotentiallyMaxAdmissible ρ` holds). A polynomial `P ∈ R[X]` *kills `(s, m)` on `T`* if
+  `PotentiallyMaxAdmissible ρ` holds and `P(β_{s,m}) = 0`, the
   coefficients acting on `B_max ⊗ T` through `T`.
 
 Admissibility for `B_max` plays the part of Fontaine's admissibility for `B_cris`; `β_{s,m}` plays the part of the
@@ -658,7 +666,11 @@ crystalline representations: here for admissibility along a filter, with the per
 *Method of the formal proof:* for (a), `t_c` is the power `t^{−c}` of the period of 1.5 (a), and the displayed identity
 is its behaviour under `φ` and `G_p`; multiplying fixed periods by it gives fixed periods of the twist. A representation
 through `χ^c` is then treated as a twist of a trivial action, for which all the vectors `1 ⊗ x` are fixed. (b) and (c)
-compare the filters involved.
+compare the filters involved for the auxiliary conditions. For the statements about potential crystallinity,
+use the one finite extension in the hypothesis (or `K` itself for a crystalline representation); restriction
+uses its compositum with the base field for `Γ′`. The pulled-back `B_cris`-invariant periods give
+surjectivity of the comparison map over that common extension; its injectivity is supplied by
+PadicPeriodRings §4.3. This argument does not require the near-`1` condition to imply a common extension.
 
 (a) For every `c ∈ ℤ` there is a unit `t_c` of `B_max` such that, for `σ(g) = χ(j(g))^c ρ(g)`, every `n ≥ 0`, `g ∈ Γ` and
 `y ∈ B_max ⊗ T`: `(φ^n j(g) ⊗ σ(g))(t_c y) = p^{−nc}·t_c·(φ^n j(g) ⊗ ρ(g))(y)`. Hence admissibility along any filter passes
@@ -679,7 +691,7 @@ extension; (b) says that a crystalline representation stays crystalline over eve
 the inclusion of `G_L` with `L/K` finite, says that restriction to `G_L` preserves crystalline and potentially
 crystalline representations (PadicHodgeTheory §3.5).
 
-*Needs:* 1.5, 3.1
+*Needs:* 1.5, 3.1; PadicPeriodRings §4.3 (the crystalline comparison map and its injectivity)
 
 [ShortProof], `Lib/PadicHodge/Crystalline/Basic.lean` (`New.Period.exists_tate_twist_unit`,
 `New.Period.IsAdmissible.tate_twist`, `New.Period.isAdmissible_of_cyclotomicGp_zpow`, `New.Period.IsAdmissible.mono`,
@@ -706,7 +718,8 @@ and `θ` of the resulting `W` is `P`.
 `UY = W·diag(t^{k_i})` and `N(g)·j(g)(W·diag(t^{k_i})) = W·diag(t^{k_i})` for `F`-almost all `g`. For such `g` the columns of
 `θ(W)` are Hodge–Tate vectors: `N(g)·j(g)(θ(W)_i) = χ(j(g))^{−k_i} θ(W)_i`, `θ(W)_i` the `i`-th column.
 
-(b) Let every element of `R` be algebraic over `ℤ_p`, `T` finite free over `R` with basis `e`, and `T` potentially crystalline.
+(b) Let every element of `R` be algebraic over `ℤ_p`, `T` finite free over `R` with basis `e`, and assume
+`PotentiallyMaxAdmissible ρ`.
 For each `γ : R → ℂ_p` there are `P ∈ GL_ι(ℂ_p)` and `k : ι → ℤ` such that: for `g` near `1` the columns of `P` are Hodge–Tate
 vectors of weights `k_i` for the matrices `γ(ρ(g))` in `e`; the `k_i` form the multiset of jumps of `T` at `γ`; and the
 `γ`-semilinear maps whose values on `e` are the rows of `P^{−1}` form a `ℂ_p`-basis of all `γ`-semilinear maps `T → ℂ_p`, the
@@ -756,7 +769,8 @@ with `f(ζx) = w·f(x)` spans over `ℂ_p` a space of dimension at most `Σ_{γ(
 near `1`, then `jump_γ(ρ', u + v) = jump_γ(ρ, u)`. For `ρ' = χ^c ρ`, `jump_γ(ρ', u − c) = jump_γ(ρ, u)`. If `R` is algebraic over
 `ℤ_p`, `T` is free and `Γ` acts on `T` through `χ^c`, the only jump at `γ` is `−c`, with multiplicity `rk_R T`.
 
-(e) (*twisted duals*) Let `R` be algebraic over `ℤ_p`, `T` free and potentially crystalline, and `b : T' ≅ Hom_R(T, R)` with
+(e) (*twisted duals*) Let `R` be algebraic over `ℤ_p`, `T` free with `PotentiallyMaxAdmissible ρ`, and
+`b : T' ≅ Hom_R(T, R)` with
 `b(σ(g)x)(ρ(g)y) = χ(j(g))^c·b(x)(y)`. Then `jump_γ(T', u) = jump_γ(T, −u − c)`.
 
 (f) (*subobjects*) Let `R` be a domain algebraic over `ℤ_p`, `T` free, and `h_i : T → S_i` finitely many jointly injective
@@ -869,7 +883,7 @@ identities. The converse in (f) is a descent: inertia together with a small open
 extension of `ℚ_p`, whose ring of integers, a ring of Witt vectors over a finite field, sits inside `B_max`; descending
 along it turns periods fixed near `1` into periods fixed by all of `Γ`.
 
-Let `T` be potentially crystalline and `(s, m)`, `(s', m')` Weil pairs.
+Assume `PotentiallyMaxAdmissible ρ` for the action on `T`, and let `(s, m)`, `(s', m')` be Weil pairs.
 
 (a) If `b ∈ B_max` is fixed by `j(g)` for `g` near `1`, then `φ^m j(s)(b) = b`. A `B_max`-linear endomorphism agreeing with
 `φ^m j(s) ⊗ ρ(s)` on `D_pcris(T)` exists and is unique, so `β_{s,m}` is defined; for `m = 0` it agrees with `j(s) ⊗ ρ(s)` on
@@ -877,10 +891,11 @@ Let `T` be potentially crystalline and `(s, m)`, `(s', m')` Weil pairs.
 
 (b) `β_{ss', m+m'} = β_{s,m}·β_{s',m'}`, `β_{s^n, nm} = (β_{s,m})^n`, and `β_{s,m}` commutes with the action of `R`.
 
-(c) (*compatibilities*) If `h : T → T'` is `ℤ_p`-linear, equivariant for `g` near `1` and for `g = s`, and `T'` is potentially
-crystalline, then `h ⊗ 1` intertwines the operators `β_{s,m}` of `T` and `T'`. If `B : T'' × T → T'` is `ℤ_p`-bilinear and
-equivariant for all `g`, with `T''`, `T`, `T'` potentially crystalline, then `B(β_{s,m}x, β_{s,m}y) = β_{s,m}B(x, y)` after base
-change. If `σ = χ^{−d}ρ` with `d ≥ 0`, then `β_{s,m}(σ) = p^{md}·β_{s,m}(ρ)`.
+(c) (*compatibilities*) If `h : T → T'` is `ℤ_p`-linear, equivariant for `g` near `1` and for `g = s`,
+and the action on `T'` satisfies `PotentiallyMaxAdmissible`, then `h ⊗ 1` intertwines the operators
+`β_{s,m}` of `T` and `T'`. If `B : T'' × T → T'` is `ℤ_p`-bilinear and equivariant for all `g`, with the
+actions on `T''`, `T`, `T'` satisfying `PotentiallyMaxAdmissible`, then
+`B(β_{s,m}x, β_{s,m}y) = β_{s,m}B(x, y)` after base change. If `σ = χ^{−d}ρ` with `d ≥ 0`, then `β_{s,m}(σ) = p^{md}·β_{s,m}(ρ)`.
 
 (d) (*subobjects*) Let `h_i : T' → S_i` be finitely many jointly injective maps, semilinear along a ring map `ψ : R' → R`,
 equivariant for `g` near `1` and for `g = s`. If `ψ(Q)` kills `(s, m)` on every `S_i`, then `Q` kills `(s, m)` on `T'`.
@@ -1077,6 +1092,12 @@ Weil pair `(s, k)` and `j(g)(y) = (1 ⊗ ν(g)^{−1})·y` for `g` near `1`.
 (c) For `ν` as in (b), let `Γ` act on a commutative `ℚ̄_p`-algebra `T` by `ρ(g)x = ν(g)x`. Then `ρ` is potentially crystalline;
 `jump_γ(ρ, u)` equals the corresponding number for the trivial action on `T`, for all `γ` and `u`; and for every Weil pair
 `(s, k)`, `X − ν(s)` kills `(s, k)` on `T`, that is, `β_{s,k}` is multiplication by `ν(s)`.
+
+For the potential-crystallinity conclusion, choose one finite extension over which the scalar character
+`ℚ̄_p(ν)` is crystalline, using the finite inertia image in (b). As a representation, `T` is an algebraic
+direct sum of copies of this character. Invariants and the crystalline comparison map commute with these
+direct sums, so that same extension makes all of `T` crystalline; the conclusion is the stronger condition,
+even if `T` is infinite-dimensional over `ℚ̄_p`.
 
 PadicHodgeTheory §3.3 states that representations with finite image on inertia are de Rham of weight zero; the action of
 Weil pairs in (c), which the route uses for `ℚ̄_p`-valued characters, is not part of it.
@@ -1630,7 +1651,7 @@ The presentation formulas `ξ^n/n! = (p^n/n!)(ξ/p)^n` and `φ(ξ) ∈ (p,ξ^p)`
 supplied ones of PadicPeriodRings §4.1; their basic injectivity and Frobenius-image inclusions are supplier
 results. For (d), 1.3 has already proved directly that `log[ε]` is a unit multiple of `μ`, so the
 localization presentation and the invertibility used in 1.4–1.5 are available independently of this step.
-Both `log[ε]` and the route's period `t` are now known to be units of the supplied `B_max` and uniformisers
+Both `log[ε]` and the route's period `t` are units of the supplied `B_max` and uniformisers
 of Mathlib's `B_dR⁺`, killed by `θ` and multiplied by `p` under `φ`. Their ratio lies in
 `B_max∩B_dR⁺`, is fixed by `φ`, and 1.5(c) identifies it as a nonzero element of `ℚ_p`.
 This proves only the normalization comparison `t=c·log[ε]`; it does not establish the earlier localization. Part (e) checks that the supplied injective Frobenius has the same
