@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import TauCeti.MeasureTheory.MeasurableSpace.Selection
+public import TauCeti.MeasureTheory.Measure.Atom
 
 /-!
 # Random closed sets and Boolean models: target signatures
@@ -417,10 +418,11 @@ theorem exists_measurable_mem_integrableSelections {P : Measure Ω} [IsProbabili
     ∃ ξ : Ω → Eucl d, Measurable ξ ∧ ξ ∈ integrableSelections P fun ω ↦ (X ω : Set (Eucl d)) := by
   sorry
 
-/-- 3.2, **Lyapunov's convexity theorem**: on a standard Borel space without atoms, the set of
+/-- 3.2, **Lyapunov's convexity theorem**: for a finite measure without atoms (no set is a
+`MeasureTheory.Measure.IsAtom`, as in SchattenClassesAndSchurMultipliers §7.1), the set of
 integrals of an integrable vector-valued function over measurable sets is convex and compact. -/
-theorem convex_and_isCompact_setIntegral_range [StandardBorelSpace Ω] {P : Measure Ω}
-    [IsFiniteMeasure P] [NullSingletonClass P] {f : Ω → Eucl d} (hf : Integrable f P) :
+theorem convex_and_isCompact_setIntegral_range {P : Measure Ω} [IsFiniteMeasure P]
+    (hP : ∀ A, ¬ P.IsAtom A) {f : Ω → Eucl d} (hf : Integrable f P) :
     Convex ℝ {x | ∃ A, MeasurableSet A ∧ ∫ ω in A, f ω ∂P = x} ∧
       IsCompact {x | ∃ A, MeasurableSet A ∧ ∫ ω in A, f ω ∂P = x} := by
   sorry
@@ -439,14 +441,14 @@ theorem selectionExpectation_spec {P : Measure Ω} [IsProbabilityMeasure P]
             ∫ ω, realSupportFunction (X ω : Set (Eucl d)) u ∂P := by
   sorry
 
-/-- 3.3: if the random set is almost surely convex, or the probability space is a standard Borel
-space without atoms, the selection expectation is convex and is the unique nonempty compact
-convex set whose support function is the mean support function. -/
+/-- 3.3: if the random set is almost surely convex, or the probability measure has no atoms, the
+selection expectation is convex and is the unique nonempty compact convex set whose support
+function is the mean support function. -/
 theorem convex_selectionExpectation {P : Measure Ω} [IsProbabilityMeasure P]
     {X : Ω → Closeds (Eucl d)} (hX : Measurable X)
     (hne : ∀ᵐ ω ∂P, (X ω : Set (Eucl d)).Nonempty)
     (hb : IsIntegrablyBounded P fun ω ↦ (X ω : Set (Eucl d)))
-    (h : (∀ᵐ ω ∂P, Convex ℝ (X ω : Set (Eucl d))) ∨ (StandardBorelSpace Ω ∧ NullSingletonClass P)) :
+    (h : (∀ᵐ ω ∂P, Convex ℝ (X ω : Set (Eucl d))) ∨ ∀ A, ¬ P.IsAtom A) :
     Convex ℝ (selectionExpectation P fun ω ↦ (X ω : Set (Eucl d))) ∧
       ∀ K : Set (Eucl d), IsCompact K → Convex ℝ K → K.Nonempty →
         (∀ u : Eucl d, realSupportFunction K u =
@@ -788,7 +790,7 @@ end Layer6
 #check @TauCeti.exists_measurable_forall_mem
 #check @MeasureTheory.ext_of_generate_finite
 #check @ProbabilityTheory.condDistrib_ae_eq_of_measure_eq_compProd
-#check @MeasureTheory.measurableEmbedding_embeddingReal
+#check @MeasureTheory.Measure.IsAtom
 #check @geometric_hahn_banach_point_open
 #check @Convex.interior_closure_eq_interior_of_nonempty_interior
 #check @Convex.interior_nonempty_iff_affineSpan_eq_top

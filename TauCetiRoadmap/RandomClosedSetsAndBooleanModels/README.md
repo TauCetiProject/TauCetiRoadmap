@@ -12,7 +12,7 @@ vanishes at the empty set, is upper semicontinuous along decreasing sequences an
 alternating is the capacity functional of exactly one law. The selection expectation of an
 almost surely nonempty, integrably bounded random closed set in `ℝ^d` is a nonempty compact set
 whose support function is the mean support function; it is convex when the set is almost surely
-convex or the probability space is a standard Borel space without atoms. A stationary random
+convex or the probability measure has no atoms. A stationary random
 closed set in `ℝ^d`, `d ≥ 1`, is almost surely empty or unbounded. The Boolean model is the union
 of the grains of a Poisson germ–grain process with nonempty compact grains of finite mean
 parallel volumes: its capacity functional, volume fraction, covariance and contact distribution
@@ -47,12 +47,12 @@ route for a corollary or adaptation, a *Needs:* line naming the earlier subsecti
 sections it uses, and Checks, which are sanity checks of the key definitions and theorems.
 Layer 1 builds the Fell topology, the Fell σ-algebra, the measurable operations and the invariance
 notions of random closed sets; Layer 2 is the theory of capacity functionals, with the
-Choquet–Matheron theorem. Layer 3, on selections and the selection expectation, uses only Layer 1
-and the support function. Layer 4 builds the Boolean model from the Poisson random measure of
-SpatialPointProcessFoundations and uses Layers 1–2. Layer 5 uses Layers 1–2 and the integral
-geometry of IntegralGeometryOfConvexBodies: measurability on the convex ring, standard random
-sets, specific intrinsic volumes and stereology. Layer 6 combines Layers 4 and 5 into the mean
-values of Boolean models.
+Choquet–Matheron theorem. Layer 3, on selections and the selection expectation, uses only Layer 1,
+the support function and atomless measures. Layer 4 builds the Boolean model from the Poisson
+random measure of SpatialPointProcessFoundations and uses Layers 1–2. Layer 5 uses Layers 1–2
+and the integral geometry of IntegralGeometryOfConvexBodies: measurability on the convex ring,
+standard random sets, specific intrinsic volumes and stereology. Layer 6 combines Layers 4 and 5
+into the mean values of Boolean models.
 
 ## Conventions
 
@@ -117,11 +117,12 @@ values of Boolean models.
 - **Support function.** `h_K(u)` is `realSupportFunction K u` of MeanWidthAndCauchyFormulas §1.1,
   the real value of the support function `supportFunction` of ConvexAnalysisAndDuality §2.1 for
   the inner product; it is `0` for the empty set, which occurs only on a null set in Layer 3.
-- **Atomless probability spaces.** Where a source asks for a probability space without atoms,
-  the statements ask for a standard Borel space with null singletons, `StandardBorelSpace Ω` and
-  `NullSingletonClass P`. For a finite measure on a standard Borel space the two agree: an atom
-  of a countably separated σ-algebra is, up to a null set, a single point. General atomless spaces
-  are in Beyond.
+- **Atomless measures.** A measure `P` has no atoms when no set is an atom in the sense of
+  Tau Ceti's `MeasureTheory.Measure.IsAtom` (a measurable set of positive measure whose measurable
+  subsets are null or of full measure), written `∀ A, ¬ P.IsAtom A`, the convention of
+  [SchattenClassesAndSchurMultipliers](../SchattenClassesAndSchurMultipliers/README.md) §7.1. It
+  is stronger than null singletons; for a finite measure on a standard Borel space the two agree
+  (that §7.1).
 
 ## Layer 1: the Fell topology and random closed sets
 
@@ -387,15 +388,14 @@ Lyapunov's theorem in its proof, p. 240, and Theorem 2.1.30, p. 243.
 
 - **Definition** (`selectionExpectation`): the closure of the set of means of the integrable
   selections.
-- **Lyapunov's convexity theorem** (`convex_and_isCompact_setIntegral_range`): on a standard
-  Borel space with a finite measure without atoms, `{∫_A f dP : A measurable}` is convex and
-  compact for integrable `f : Ω → ℝ^d`; Molchanov, p. 240, states it without proof. Route, in
-  finite dimension and without the duality of `L¹` and `L^∞`, which is not available:
-  1. Slicing: a measurable embedding `e : Ω → ℝ` (Mathlib's
-     `MeasureTheory.measurableEmbedding_embeddingReal`) has null fibres, so
-     `t ↦ P(A ∩ e⁻¹(-∞, t])` is continuous and increasing from `0` to `P(A)`; by the
-     intermediate value theorem every measurable `A` splits into finitely many measurable pieces
-     of measure at most any given `η > 0`.
+- **Lyapunov's convexity theorem** (`convex_and_isCompact_setIntegral_range`): for a finite
+  measure without atoms on any measurable space, `{∫_A f dP : A measurable}` is convex and
+  compact for integrable `f : Ω → ℝ^d`; Molchanov, p. 240, states it without proof. On a standard
+  Borel space the hypothesis may be read as null singletons (Conventions). Route, in finite
+  dimension and without the duality of `L¹` and `L^∞`, which is not available:
+  1. Splitting: by Sierpiński's theorem (SchattenClassesAndSchurMultipliers §7.1) every
+     measurable `A` is a disjoint union of `n` measurable pieces of measure `P(A)/n`, so of
+     measure at most any given `η > 0`.
   2. Purification: let `g` be simple with values in `[0, 1]` and refine its level sets into
      pieces of measure at most `η`. While at least `d + 1` pieces carry values in `(0, 1)`, their
      integrals of `f` are linearly dependent in `ℝ^d`; moving those values along a dependence
@@ -408,26 +408,28 @@ Lyapunov's theorem in its proof, p. 240, and Theorem 2.1.30, p. 243.
      the maximum of `⟨·, u⟩` on the range is `∫ ⟨f, u⟩⁺`, attained at the set `{⟨f, u⟩ > 0}`.
      If `∫_{A_n} f → x` with `⟨x, u⟩` equal to that maximum, then `P({⟨f, u⟩ > 0} \ A_n)` and
      `P(A_n ∩ {⟨f, u⟩ < 0})` tend to `0`, so `x - ∫_{⟨f, u⟩ > 0} f` is a limit of integrals over
-     subsets of `{⟨f, u⟩ = 0}`, where `f` takes values in `u^⊥ ≅ ℝ^{d-1}`; by induction it is
-     such an integral, and `x` is in the range. A point of the closure on its boundary lies on
+     subsets of `{⟨f, u⟩ = 0}`, where `f` takes values in `u^⊥ ≅ ℝ^{d-1}`; by induction, applied
+     to the restriction of `P` to that set, which has no atoms (§7.1), it is such an integral, and
+     `x` is in the range. A point of the closure on its boundary lies on
      such a supporting hyperplane (`geometric_hahn_banach_point_open` against the interior); a point
      of its interior is in the range by `Convex.interior_closure_eq_interior_of_nonempty_interior`
      when the range has interior points; if it has none, it lies in a hyperplane `u^⊥`
      (`Convex.interior_nonempty_iff_affineSpan_eq_top`), so `⟨f, u⟩ = 0` almost everywhere and
      the induction applies directly.
 
-*Needs:* Mathlib `MeasureTheory.measurableEmbedding_embeddingReal`,
+*Needs:* SchattenClassesAndSchurMultipliers §7.1 (Sierpiński's theorem, restriction, and the
+standard Borel case); Tau Ceti `MeasureTheory.Measure.IsAtom`; Mathlib
 `geometric_hahn_banach_point_open`, `Convex.interior_closure_eq_interior_of_nonempty_interior`
 and `Convex.interior_nonempty_iff_affineSpan_eq_top`.
 
 **Checks.**
 - On `[0, 1]` with Lebesgue measure and `f = (1, x)`, the range is the region between the curves
   `t ↦ (t, t²/2)` and `t ↦ (t, t - t²/2)`, which is convex.
-- Negative control for null singletons: on a one-point space the range is `{0, f}`, which is not
-  convex.
-- Negative control for the standard Borel hypothesis: on `[0, 1]` with the countable–cocountable
-  σ-algebra and the measure that is `1` on cocountable sets, singletons are null and the range of
-  `f = 1` is `{0, 1}`.
+- Negative control for the atomless hypothesis: on a one-point space with the Dirac measure the
+  whole space is an atom, and the range is `{0, f}`, which is not convex.
+- Negative control for reading the hypothesis as null singletons: on `[0, 1]` with the
+  countable–cocountable σ-algebra and the measure that is `1` on cocountable sets, singletons are
+  null, but the whole space is an atom, and the range of `f = 1` is `{0, 1}`.
 - For a deterministic `X = {0, 1} ⊂ ℝ`, the selection expectation is the closure of the set of
   means `E ξ` of `{0, 1}`-valued `ξ`, that is, of the probabilities of events.
 
@@ -444,7 +446,7 @@ p. 243, Theorem 2.1.31 (iii), p. 244, and Theorem 2.1.35 with (2.1.12), p. 247.
   needs no atomless hypothesis, and the equality of the support functions of a set and of its
   closed convex hull.
 - **Convexity and uniqueness** (`convex_selectionExpectation`): if `X` is almost surely convex,
-  or the probability space is a standard Borel space without atoms, then `E X` is convex and is
+  or `P` has no atoms, then `E X` is convex and is
   the unique nonempty compact convex set whose support function is `E h_X`; Molchanov,
   Proposition 2.1.25 (ii) with closure, Theorems 2.1.26 and 2.1.30, and Theorem 2.1.35. Route for
   the atomless case (Molchanov, Theorem 2.1.30): for two integrable selections `ξ_1, ξ_2` and
@@ -516,7 +518,7 @@ copy) and §6.2 (markings with enumerated marks, the marking theorem); Mathlib
 
 ### 4.2 Hitting numbers, capacity functional and volume fraction
 
-Sources: Last–Penrose, Theorem 17.3 and (17.6), p. 180, and Proposition 17.4, p. 181;
+Sources: Last–Penrose, Theorem 17.3 and (17.6), p. 180, and (17.8), p. 181;
 Schneider–Weil, Theorem 9.1.1, p. 380; Chiu et al., (3.6) and (3.9), pp. 71–72, and (3.16),
 p. 74.
 
@@ -527,7 +529,7 @@ p. 74.
 - **Capacity functional** (`IsBooleanModel.capacity_eq`):
   `T(C) = 1 - exp(-γ E V_d(Ξ₀ - C))`; Schneider–Weil, Theorem 9.1.1, Last–Penrose, (17.6).
 - **Volume fraction** (`IsBooleanModel.volumeFraction`): `P(x ∈ Ξ) = 1 - exp(-γ E V_d(Ξ₀))`
-  for every `x`; Last–Penrose, Proposition 17.4, Chiu et al. (3.16).
+  for every `x`; Last–Penrose, (17.8), Chiu et al. (3.16).
 
 *Needs:* 4.1, 2.1; SpatialPointProcessFoundations §5.1.
 
@@ -659,9 +661,17 @@ Theorem 9.2.1, p. 398; Kiderlen, (2.9), p. 36, and p. 37 with Exercise 2.8.
   the Conventions.
 - **Existence and independence of the window** (`specificIntrinsicVolume_tendsto`): for a
   standard random set and a compact convex `W` of positive volume, `V_j(Z ∩ r W)` is integrable
-  and `E V_j(Z ∩ r W) / V_d(r W) → V̄_j(Z)`; Schneider–Weil, Theorem 9.2.1. Route: integrability
-  from the bound of IntegralGeometryOfConvexBodies §7.2, `|V_j(Z ∩ W)| ≤ (2^N - 1) V_j(W)`; the
-  limit is that of an additive, translation-invariant, conditionally bounded functional of
+  and `E V_j(Z ∩ r W) / V_d(r W) → V̄_j(Z)`; Schneider–Weil, Theorem 9.2.1. Route for
+  integrability, for every compact convex window `W`: expand `V_j(Z ∩ W)` by inclusion–exclusion
+  over the finitely many lattice cubes `z + [0,1]^d`, `z ∈ ℤ^d`, that meet `W` (additivity of the
+  extension); each term is `V_j(Z ∩ K)` with `K` the intersection of `W` with some of these
+  cubes, convex and inside one of them, `z + [0,1]^d`, and the bound of
+  IntegralGeometryOfConvexBodies §7.2 gives `|V_j(Z ∩ K)| ≤ (2^{N(Z ∩ (z + [0,1]^d))} - 1) V_j(K)`,
+  since the convex ring index does not increase under intersection with a convex set; by
+  stationarity `N(Z ∩ (z + [0,1]^d))` has the law of `N(Z ∩ [0,1]^d)`, so the moment condition
+  makes every term integrable. The bound applied to `Z ∩ W` itself does not suffice when `W` is
+  not inside a unit cube, since `2^{N(Z ∩ W)}` need not be integrable (the last Check of 5.4).
+  The limit is that of an additive, translation-invariant, conditionally bounded functional of
   polyconvex sets (Schneider–Weil, Lemma 9.2.2), whose value at the half-open unit cube is the
   limit.
 - **Volume fraction** (`specificIntrinsicVolume_top`): for a stationary random closed set that is
@@ -697,7 +707,8 @@ isotropic formula, p. 416.
   integrate `E V_j(Z ∩ W ∩ g(r B^d))` over motions `g` in two ways, using stationarity, isotropy
   and Fubini, apply the principal kinematic formula on the convex ring of
   IntegralGeometryOfConvexBodies §7.1 to both sides, divide by `V_d(r B^d)` and let `r → ∞` with
-  5.2; integrability from the bound of §7.2.
+  5.2; integrability as in the route of 5.2, by inclusion–exclusion over the lattice cubes
+  meeting `W` and the bound of §7.2 on each term.
 - **Unbiased estimation**: the matrix of the formula is triangular with diagonal
   `c^j_j c^d_d V_d(W) = V_d(W)`, so `(E V_j(Z ∩ W))_j` determines `(V̄_k(Z))_k` when
   `V_d(W) > 0`; Kiderlen, p. 38.
@@ -751,15 +762,20 @@ p. 421, and (9.36)–(9.38), p. 426; Chiu et al., (10.1), p. 414, and (10.2), p.
 - Negative control: `V̄_0(Z)` of a three-dimensional set does not appear: `c^k_j c^{d-k+j}_d`
   with `d - k + j ≥ 1` for `k < d`, so the Euler characteristic density is not estimable from
   sections (Kiderlen, Exercise 2.10).
-- Negative control for isotropy in the first conjunct: in `ℝ³`, put at every point of the
-  uniformly shifted lattice `s ℤ³`, `1 < s < √2`, the same cluster of `M` disjoint balls of
-  radius `ρ` with centres in one horizontal plane and diameter of the cluster below `s - 1`, with
-  one random `M`, `P(M = m) = 2 · 3^{-m}` for `m ≥ 1`. This set is stationary and locally
-  polyconvex, and every unit cube meets at most one cluster, so `E 2^{N(Z ∩ [0, 1]^3)} ≤ E 2^M = 4`.
-  For the horizontal plane through `0` and the embedding `e` whose image of `[0, 1]^2` is the
-  unit square turned by `π/4` (diagonal `√2 > s`), with positive probability the plane cuts every
-  ball and the square contains two whole clusters, so `N ≥ 2M` and `E 4^M = ∞`: the section is
-  not standard.
+- Negative control for isotropy in the first conjunct: in `ℝ³`, fix `1 < s < √2` and
+  `0 < δ < min(s - 1, (√2 - s)/2)`, and let `M` be random with `P(M = m) = 2 · 3^{-m}` for
+  `m ≥ 1`. At every point of the uniformly shifted lattice `s ℤ³` put the same cluster of `M`
+  disjoint balls of radius `ρ_M = δ/(4M)` whose centres lie on a horizontal segment of length
+  `δ/2` centred at the lattice point, so that the cluster lies within `δ/2` of that point. Two
+  points of different clusters differ by more than `s - δ > 1` in one coordinate, so every unit
+  cube meets at most one cluster; the set is stationary and locally polyconvex, and
+  `E 2^{N(Z ∩ [0, 1]^3)} ≤ E 2^M = 4`. Take the horizontal plane through `0` and the embedding
+  `e` whose image of `[0, 1]^2` is the unit square turned by `π/4`, with diagonal `√2 > s`. Given
+  `M = m`, the plane cuts every ball of every cluster of one layer with probability
+  `2 ρ_m / s = δ/(2 m s)`, and, independently, the square contains two whole clusters with a
+  probability `c > 0` that does not depend on `m`; then `N(e⁻¹ Z ∩ [0, 1]^2) ≥ 2m`. So
+  `E 2^{N(e⁻¹ Z ∩ [0, 1]^2)} ≥ (c δ / (2 s)) ∑_{m ≥ 1} 2 · 3^{-m} 4^m / m = ∞`, and the section
+  is not standard.
 
 ## Layer 6: mean values of Boolean models with convex grains
 
@@ -863,7 +879,8 @@ By subject, its intended consumers are:
   SpatialPointProcessFoundations; the intrinsic volumes, the convex ring extension and the
   kinematic formulas of IntegralGeometryOfConvexBodies; Painlevé–Kuratowski convergence of
   VariationalAnalysisAndMetricRegularity; the support function of ConvexAnalysisAndDuality §2.1
-  and its real form of MeanWidthAndCauchyFormulas §1.1; Tau Ceti's Kuratowski–Ryll-Nardzewski
+  and its real form of MeanWidthAndCauchyFormulas §1.1; atomless measures and Sierpiński's
+  theorem of SchattenClassesAndSchurMultipliers §7.1; Tau Ceti's Kuratowski–Ryll-Nardzewski
   selection theorem.
 - Boundary with IntegralGeometryOfConvexBodies: that roadmap owns every deterministic statement,
   including the convex ring and its index as definitions; measurability on the space of closed
@@ -871,6 +888,9 @@ By subject, its intended consumers are:
 - Boundary with SpatialPointProcessFoundations: Poisson random measures and their marking are
   owned there; germ–grain processes as Poisson random measures on `ℝ^d × NonemptyCompacts` are an
   instance of its Poisson property, and this roadmap owns only their union sets.
+- Boundary with SchattenClassesAndSchurMultipliers: that roadmap owns atomless measures,
+  Sierpiński's theorem and their comparison with null singletons; Lyapunov's convexity theorem
+  for vector-valued integrals is owned here.
 - Boundary with VariationalAnalysisAndMetricRegularity: that roadmap owns Painlevé–Kuratowski
   convergence and its compactness and lists the Fell topology among the topics it leaves aside;
   the Fell topology, its identification with Painlevé–Kuratowski convergence and its σ-algebra
@@ -925,13 +945,21 @@ By subject, its intended consumers are:
 
 - §1.1: the definition of `realSupportFunction` (local copy), consumed in 3.3.
 
+### From [SchattenClassesAndSchurMultipliers](../SchattenClassesAndSchurMultipliers/README.md)
+
+- §7.1: the convention that a measure has no atoms when no set is a
+  `MeasureTheory.Measure.IsAtom`; Sierpiński's theorem (a measurable set of finite measure is a
+  disjoint union of `n` measurable sets of equal measure); atomlessness of restrictions to
+  measurable sets; and, on a standard Borel space, the equivalence of atomlessness with null
+  singletons for σ-finite measures. Consumed in 3.2 (statement and route) and 3.3.
+
 ### From Tau Ceti and Mathlib
 
 - Tau Ceti `TauCeti.exists_measurable_forall_mem`, the Kuratowski–Ryll-Nardzewski theorem (3.1,
-  5.1).
+  5.1), and `MeasureTheory.Measure.IsAtom` (3.2–3.3).
 - Mathlib `MeasureTheory.ext_of_generate_finite` (2.2),
   `ProbabilityTheory.condDistrib_ae_eq_of_measure_eq_compProd` (4.1),
-  `MeasureTheory.measurableEmbedding_embeddingReal`, `geometric_hahn_banach_point_open`,
+  `geometric_hahn_banach_point_open`,
   `Convex.interior_closure_eq_interior_of_nonempty_interior` and
   `Convex.interior_nonempty_iff_affineSpan_eq_top` (3.2), with the types `TopologicalSpace.Closeds`,
   `TopologicalSpace.NonemptyCompacts` and the maps `TopologicalSpace.NonemptyCompacts.toCloseds`,
@@ -944,9 +972,7 @@ By subject, its intended consumers are:
   the Wijsman topology in Polish spaces; the Fell topology is not Hausdorff there.
 - **Selection expectation in Banach spaces and other expectations** (Molchanov, §§2.1–2.2): the
   Banach-space version of the convexity theorem needs Uhl's extension of Lyapunov's theorem, and
-  the Vorob'ev and Doss expectations are separate theories. General atomless probability spaces
-  in 3.2–3.3 need an atomlessness predicate for measures beyond null singletons, which Mathlib
-  does not provide (its class of measures without atoms is the null-singleton class).
+  the Vorob'ev and Doss expectations are separate theories.
 - **Proper-rotation isotropy**: 4.5, 5.3–5.4 and 6.3 under invariance under the special
   orthogonal group only, as in Schneider–Weil; this needs the kinematic formulas with the Haar
   probability of the special orthogonal group, which IntegralGeometryOfConvexBodies states for
