@@ -17,21 +17,28 @@ Arthur's classification for classical groups is imported from ModularityAndLangl
 with that roadmap's premises (its twisted weighted fundamental lemma and trace inputs). The
 classifications, dimension formulas and weight 13 theorems below carry these premises as
 hypotheses. The explicit-formula inequalities, the spinor obstruction and the Leech lattice
-computations are unconditional.
+computations are unconditional. This roadmap determines no mass of `SO₁₅`, `Sp₁₄`, `SO₁₆`, `SO₁₇`
+or `Sp₁₆`: these masses are the result of a large published computation, which it uses only through
+one consequence, the rank-16 hypothesis `H₁₆` that no self-dual element of `Π_alg` has one of two
+archimedean parameters of rank 16 in motivic weight 24 (§5.9; Conventions, Mass tables). Among the
+main theorems, only the classification in weight 24 carries `H₁₆` as a hypothesis.
 
 The first main theorem is a classification: exactly eleven elements of `Π_alg` have motivic weight
 at most 22. Besides the trivial representation, five come from the cusp eigenforms of weights 12, 16,
 18, 20 and 22. The other five are four self-dual representations of `PGL₄` and the symmetric square
 of `Δ₁₁`. In weight 23, exactly thirteen elements have the weight `23/2` with multiplicity one, all of
-them symplectic. In weight 24, exactly three are self-dual and regular: no weight repeats, except
-that zero may occur twice when the rank is divisible by four.
+them symplectic. In weight 24, under `H₁₆`, exactly three are self-dual and regular: no weight
+repeats, except that zero may occur twice when the rank is divisible by four.
 
 The second is a dimension formula. For `1 ≤ g ≤ 8` and every `k` with `k_g > g`, the dimension of
 `S_k(Γ_g)` is a finite count of level-one Arthur parameters of `Sp_{2g}`, selected by conditions
-including a sign test. The count is computed from the masses of `SO_d` (`d ≤ 17`) and `Sp_{2n}`
+including a sign test. The count is computed from the masses of `SO_d` (`d ≤ 16`) and `Sp_{2n}`
 (`n ≤ 8`): signed rational numbers that the geometric side of Arthur's `L²`-Lefschetz trace formula
-attaches to torsion conjugacy classes. Scalar weights up to 13 are settled in every genus; for
-instance `S₁₂(Γ_g)` has dimension `1, 1, 1, 2, 2, 3, 3, 4, 2, 2, 1, 1` for `g = 1, …, 12`.
+attaches to torsion conjugacy classes. Those of `SO_d` (`d ≤ 13`) and `Sp_{2n}` (`n ≤ 6`) are
+determined here, which gives the formula for `g ≤ 6`; in genus 7 it also involves the masses of
+`Sp₁₄`, in genus 8 those of `Sp₁₄`, `SO₁₆` and `Sp₁₆`, which this roadmap does not determine.
+Scalar weights up to 13 are settled in every genus; for instance `S₁₂(Γ_g)` has dimension
+`1, 1, 1, 2, 2, 3, 3, 4, 2, 2, 1, 1` for `g = 1, …, 12`.
 
 The third concerns weight 13. For every `g ≥ 1`, `M₁₃(Γ_g) = S₁₃(Γ_g)` is a line when `g` is 8,
 12, 16 or 24 and zero otherwise. These four forms are theta series of the Leech lattice: for every
@@ -66,13 +73,15 @@ hypothetical representations; it ends with Miller's theorem and the repeated-wei
 vanishing. Layer 3 specializes Arthur's classification at level one: parameters, component
 groups, the holomorphic packet characters and the relation `EP = κ·N⊥ + R` between Euler–Poincaré
 characteristics and self-dual cuspidal counts. Layer 4 evaluates the geometric side of the trace
-formula: masses of torsion classes, the spinor obstruction, exact characters, and the recovery of
-all masses through `SO₁₇` and `Sp₁₆` in the order coarse tables, then the 27 known classes, then
-refined tables. Layer 5 classifies cuspidal representations of motivic weight at most 24 by
-combining Layers 2 and 4. Layer 6 provides the Siegel side: the Siegel operator, the theta maps
-attached to even unimodular lattices, first occurrence and the Rallis relation, from earlier
-lattice results that do not depend on Layer 7. Layer 7 counts Siegel eigenforms through their
-standard parameters, and Layer 8 realizes them by theta series and proves the stable statements.
+formula: masses of torsion classes, the spinor obstruction, exact characters, the recovery from
+coarse tables of the masses of `Sp₂, …, Sp₁₂` and of `SO_d`, `d ≤ 13`, then the 27 known classes and
+the refined criterion; it determines no mass of `SO₁₅`, `Sp₁₄`, `SO₁₆`, `SO₁₇` or `Sp₁₆`. Layer 5
+classifies cuspidal representations of motivic weight at most 24 by combining Layers 2 and 4, with
+the rank-16 hypothesis `H₁₆` (§5.9) at two parameters of rank 16 in weight 24. Layer 6 provides
+the Siegel side: the Siegel operator, the theta maps attached to even unimodular lattices, first
+occurrence and the Rallis relation, from earlier lattice results that do not depend on Layer 7.
+Layer 7 counts Siegel eigenforms through their standard parameters, and Layer 8 realizes them by
+theta series and proves the stable statements.
 
 ## Conventions
 
@@ -125,6 +134,18 @@ same-type root-number assertions of §1.8, to §§3.2–3.16, to §4.11 and afte
 are unconditional. The generalized Riemann hypothesis, where used, is the explicit hypothesis that
 every zero of every completed Rankin–Selberg function `Λ(s, π × π′)` with `π, π′ ∈ Π_alg` has real
 part `1/2`; it appears in the statement of each theorem that uses it.
+
+**Mass tables.** Layer 4 determines the masses of §4.1 for `Sp₂, …, Sp₁₂` and for the permitted `SO_d`
+with `d ≤ 13` (§4.13). It determines none for `SO₁₅`, `Sp₁₄`, `SO₁₆`, `SO₁₇` and `Sp₁₆`, and no
+statement assumes their values; in genus 7 and 8, §7.3 is a formula in the masses of `Sp₁₄`, `SO₁₆`
+and `Sp₁₆`. These masses are the result of a large published computation, which this roadmap uses
+only through one consequence, the rank-16 hypothesis `H₁₆` of §5.9: no self-dual element of `Π_alg`
+has one of the two archimedean parameters of rank 16 left by the rank bound in motivic weight 24.
+`H₁₆` is not a target of this roadmap; like the generalized Riemann hypothesis, it is stated as a
+hypothesis in every theorem that uses it. Stated under `H₁₆`: the classification of the regular
+self-dual classes of motivic weight 24 (§5.10(b)); and, at the two weights
+`(13, 13, 13, 13, 12, 12, 9, 9)` and `(13, 13, 13, 13, 12, 12, 11, 9)` of genus 8, the list of
+eigenparameters and the vanishing of `S_k(Γ₈)` (§§7.4(b) and 7.8). No other statement uses it.
 
 **Coefficients and universes.** Lattices are `TauCeti.IntegralLattice` objects in finite-dimensional
 `ℚ`-vector spaces; alternating forms are `ℚ`-valued. Automorphic spaces are complex. All finite
@@ -1177,9 +1198,13 @@ Masses are defined from the normalized geometric side of the trace formula befor
 values appears. They are signed rational coefficients of torsion conjugacy classes; characteristic
 polynomials index them, the spinor obstruction removes impossible orthogonal indices, exact torsion
 characters turn vanishings from Layer 2 into rational linear systems, and `SO₃` fixes the signs.
-Coarse tables use no known cusp forms; they produce the 27 known classes, which in turn give the
-refined `Sp₁₄`, `SO₁₆` and `SO₁₇` tables; `Sp₁₆` combines direct orbital integrals with a smaller linear
-system. The order prevents any classification of Layer 5 from entering its own input.
+Coarse tables use no known cusp forms; they determine the masses of `Sp₂, …, Sp₁₂` and of the
+permitted `SO_d` with `d ≤ 13`, and produce the 27 known classes. The masses of `SO₁₅`, `Sp₁₄`, `SO₁₆`,
+`SO₁₇` and `Sp₁₆` are not determined here, and no statement assumes their values (Conventions, Mass
+tables). The refined criterion (§4.15) and the recovery with part of the masses known (§4.17), which
+the published computation uses for `Sp₁₄`, `SO₁₆`, `SO₁₇` and for `Sp₁₆` respectively, are proved for
+every permitted group. The order prevents any
+classification of Layer 5 from entering its own input.
 
 ### 4.1 Geometric torsion classes and masses
 
@@ -1450,12 +1475,15 @@ agrees with `ModularForm.dimension_level_one`.
 
 ### 4.13 Mass tables through SO₁₇ and Sp₁₆
 
-This section determines every mass of the permitted `SO_d`, `d ≤ 17`, and of `Sp_{2n}`, `n ≤ 8`; §7.3 uses all of
-it, §§4.18, 5.4 and 5.10 use the tables, and §§5.3, 5.6 and 5.9 use the 27 known classes of §4.14.
+This section and §§4.14–4.17 treat the masses of the permitted `SO_d`, `d ≤ 17`, and of `Sp_{2n}`,
+`n ≤ 8`. The masses of `Sp₂, …, Sp₁₂` and of the permitted `SO_d` with `d ≤ 13` are determined here;
+those of `SO₁₅`, `Sp₁₄`, `SO₁₆`, `SO₁₇` and `Sp₁₆` are not determined in this roadmap. §§4.14, 4.18,
+5.4, 5.10 and 7.3 use the masses determined here, and §§5.3, 5.6 and 5.9 the 27 known classes of
+§4.14.
 
 Prove (CT20 §3.3 and Table 4): using only §2.8 with `m = 1`, that is
 `J_{F_ℓ}(U(λ)²) > A_{F_ℓ}` at some `ℓ ∈ (1/4)ℤ ∩ [1/2, 20]`, one obtains sets `Λ` satisfying §4.11 for
-`Sp₂, …, Sp₁₂` and `SO₃, SO₄, SO₅, SO₇, SO₈, SO₉, SO₁₁, SO₁₂, SO₁₃, SO₁₅`, so all their masses are
+`Sp₂, …, Sp₁₂` and `SO₃, SO₄, SO₅, SO₇, SO₈, SO₉, SO₁₁, SO₁₂, SO₁₃`, so all their masses are
 determined, in increasing dual dimension. Each vanishing row is a case of §2.16; the rank conditions are
 statements about explicit rational matrices.
 
@@ -1464,16 +1492,25 @@ statements about explicit rational matrices.
 **Checks.**
 
 - No classification of Layer 5 and no known cusp form is used.
-- For `SO₁₅`, `|P₁/∼| = 1339` columns and `1924` rows at `w = 35`.
-- For `Sp₁₄` the coarse method gives only `974` rows at `w = 90`, fewer than `1158` columns; it does not
-  determine the `Sp₁₄` masses.
+- The groups here are exactly the permitted groups of dual dimension at most `13`, so at each step the
+  masses of smaller dual dimension required by §4.11 are already determined; the largest systems have
+  `530` columns for `Sp₁₂` and `598` for `SO₁₃` (§4.9).
+- The masses determined here number `2135`, `888` for the six symplectic groups and `1247` for the nine
+  orthogonal ones (§4.9).
 
 **4.14 The twenty-seven known classes.**
-Prove: the coarse masses and §3.16 give the existence, with exact multiplicities, of 27 regular
-self-dual classes of motivic weight at most 24: the 11 of §5.3, the 13 top-simple classes of weight 23
-of §5.6, and the 3 regular self-dual classes of weight 24 of §5.10 (CT20 §3.3 and footnote 13). Grouped
-by parameter and self-duality they form 26 blocks, since `I₂₃` carries two classes. This is an
-existence statement; exhaustion is Layer 5.
+Prove: the masses of §4.13 and §3.16 give the existence, with exact multiplicities, of 27 regular
+self-dual classes of motivic weight at most 24 (CT20 §3.3 and footnote 13), in three parts:
+
+- (a) the 11 classes of motivic weight at most 22 of §5.3, of rank at most four, from the masses of the
+  groups of dual dimension at most `4`;
+- (b) the 13 top-simple classes of motivic weight 23 of §5.6, of rank at most ten, from the masses of the
+  groups of dual dimension at most `10`;
+- (c) the 3 regular self-dual classes of motivic weight 24 of §5.10, of ranks 7, 8 and 8, from the masses
+  of the groups of dual dimension at most `8`.
+
+No part uses a mass beyond those of §4.13. Grouped by parameter and self-duality the 27 classes form
+26 blocks, since `I₂₃` carries two classes. This is an existence statement; exhaustion is Layer 5.
 
 *Needs:* §§1.7, 3.16, 4.13; §2.20 for the `PGL₂` classes.
 
@@ -1482,21 +1519,21 @@ existence statement; exhaustion is Layer 5.
 - `27 = 11 + 13 + 3`, and the number of blocks is `26`.
 - `dim S₂₄(SL₂(ℤ)) = 2` while `S₂₃ = 0`.
 - Collapsing `Δ₂₃^a` and `Δ₂₃^b` into one class changes the diagonal of every Gram matrix that uses them.
+- Part (c) asserts existence only, through the groups `Sp₆` and `SO₈`; that there are no other regular
+  self-dual classes of motivic weight 24 is §5.10, which assumes `H₁₆` (§5.9) at two parameters of
+  rank 16 and uses only the masses of §4.13 at the others.
 
 **4.15 Refined mass tables.**
-Prove (CT20 §3.3 and Theorem 6): using §2.17 with `δ = m = 1` and the known set of the 27 classes, one
-obtains sets `Λ` of sizes `1274` (weights with `2w(λ)₁ ≤ 36`) for `Sp₁₄`, `1810` (`≤ 28`) for `SO₁₆` and
-`3477` (`≤ 63`) for `SO₁₇`, whose matrices have full column ranks `1158`, `992` and `2948`. Hence all masses
-of `SO_d`, `d ≤ 17` with discrete series, and of `Sp_{2n}`, `n ≤ 7`, are determined.
+Prove (CT20 §3.3): let `G` be permitted and `λ` a dominant weight of `G` as in §4.11 such that no class
+of §4.14 has weight vector `w(λ)`. If the quadruple of §2.17 formed from the candidate block
+`(U(λ), 1, 1)` and the 27 classes of §4.14 has `β_Q^F(t, t) < 0` for some test function `F` satisfying
+(POS) and some nonzero `t ≥ 0`, then `N⊥(w(λ)) = 0`, so `λ` may be taken in a set `Λ` of §4.11.
 
 *Needs:* §§2.17, 4.11, 4.14.
 
 **Checks.**
 
-- The `Sp₁₄` matrix has `1158` columns.
-- For `SO₁₇`, restricting to `2w(λ)₁ ≤ 61` gives `3461` rows without full column rank; the bound `63` is
-  needed.
-- The input classes come from §4.14, which uses only coarse masses.
+- The known set of the refined criterion comes from §4.14, which uses only masses of §4.13.
 
 **4.16 Easy and hard indices of Sp₁₆.**
 For `P ∈ P(Sp₁₆)` and a prime `p`, write `P = ∏_m ∏_{k ∈ S(p,m)} Φ_{mp^k}^{d(p,m,k)}` over `m` prime to `p`.
@@ -1516,39 +1553,38 @@ odd `p`, and `0 ∈ S(p, m)` or `1 ∈ S(p, m)` for `p = 2` (CT20 §3.3). The ha
 - At `p = 2`, `S = {1, 3}` passes and `S = {2, 3}` fails.
 
 **4.17 The masses of Sp₁₆.**
-Prove (CT20 Theorem 7 and §3.3): the masses `m_P` for easy `P` are given by Taïbi's direct computation of
-the orbital integrals (Tai17 §3.2) with the normalized local measures; after subtracting their
-contribution, a set `Λ` of `1086` weights with `2w(λ)₁ ≤ 36` satisfying (P1′) gives a full-column-rank
-system on the `766` hard orbits, which determines the remaining masses. All `2521` masses of `Sp₁₆` are
-thus determined.
+Prove the recovery of §4.11 with part of the masses known (CT20 §3.3, the route of Theorem 7): let `G`
+be permitted, `Λ` a finite set of weights with the vanishing required in §4.11, the masses of all
+permitted groups of smaller dual dimension known, and `P₁(G)/∼ = E ⊔ H`. If the masses `m_P` with
+`P ∈ E` are known and the matrix `(e_P tr(P; λ))_{λ ∈ Λ, P ∈ H}` has rank `|H|`, then the `m_P` with
+`P ∈ H` are the unique solution of the rational system whose right-hand side is that of §4.11 minus the
+contribution of the columns in `E`. For `Sp₁₆`, CT20 takes for `E` the easy orbits of §4.16 and for `H`
+the `766` hard ones; this roadmap does not determine the masses of `Sp₁₆`.
 
-*Needs:* §§4.2, 4.15, 4.16; AutomorphicSpectralTheory §6.9.
+*Needs:* §§4.11, 4.16.
 
 **Checks.**
 
 - The counts `766` and `2521` use the same negation convention.
-- Without the easy masses, the method of §4.15 over the weights with `2w(λ)₁ ≤ 116` gives only `1427`
-  rows satisfying (P1′) against `2521` columns (CT20 §3.3), so it cannot determine the masses alone.
+- With `E = ∅` the statement is §4.11; the columns in `E` need not be independent, since only the rank
+  on `H` enters, and each row still needs `N⊥(w(λ)) = 0`.
 - Easiness is a sufficient condition for the orbital integrals to need no bilinear algebra over finite
   fields (no enumeration of isotropic subspaces or Wall invariants); a hard index is one outside the
   condition, not one for which such algebra is shown to be necessary.
 
 ### 4.18 Nonvanishing of the masses
 
-Prove, for the groups of CT20 Theorem 6 (`SO_n` with `n ≤ 17` and `Sp_{2n}` with `2n ≤ 14`), that
-`m_P ≠ 0` for every `P ∈ P₁(G)` except six indices for `SO₁₃` and six for `SO₁₇` (CT20 Remark 3.10).
-No nonvanishing statement is made for `Sp₁₆`, whose `2521` masses are the values of §4.17.
+Prove, for `G` among `Sp_{2n}` with `n ≤ 6` and the permitted `SO_d` with `d ≤ 13`, from the masses
+of §4.13, that `m_P ≠ 0` for every `P ∈ P₁(G)` except six indices for `SO₁₃` (CT20 Remark 3.10).
 
-*Needs:* §§4.11, 4.15, 4.17.
+No nonvanishing statement is made for `SO₁₅`, `Sp₁₄`, `SO₁₆`, `SO₁₇` or `Sp₁₆`.
+
+*Needs:* §4.13.
 
 **Checks.**
 
 - The `SO₃` masses of §4.12 are `(−1/12, 1/4, 1/3)` on `P₁(SO₃)` = `{Φ₁³, Φ₁Φ₂², Φ₁Φ₃}`, all nonzero.
-- Within the groups of CT20 Theorem 6 the number of exceptional zero masses is twelve in total, so `P₁`
-  is almost sharp but not sharp there.
-- The nonvanishing clause has the range of Theorem 6: `Sp₁₄` satisfies `2n = 14 ≤ 14` and is covered,
-  while `Sp₁₆` fails `16 ≤ 14` and is not; reading the clause for every group of §§4.12–4.17 would claim
-  a fact about `Sp₁₆` that the cited remark does not contain.
+- The six zero masses of `SO₁₃` show that `P₁` is not sharp already among the groups of §4.13.
 
 ### Examples
 
@@ -1568,7 +1604,8 @@ Mathlib's level-one dimension formula, characteristic polynomials and `p`-adic i
 
 A finite classification needs two separate things: a cover containing every possible archimedean
 parameter, and an exclusion for every excluded point. Existence comes from §4.14 and the elliptic
-dictionary of §2.20; exhaustion from Layer 2.
+dictionary of §2.20; exhaustion from Layer 2. Only §5.10(b) assumes the rank-16 hypothesis `H₁₆`
+of §5.9. §§5.1–5.9 and §5.10(a) use masses only through §§4.13 and 4.14.
 
 ### 5.1 Covers and exclusions
 
@@ -1621,8 +1658,8 @@ restricts to smaller weights of the same parity.
 
 Prove (CL14 Théorème F; CT20 §1.3 and §2.4.6): exactly eleven elements of `Π_alg` have motivic weight
 at most 22: the trivial representation; `Δ₁₁, Δ₁₅, Δ₁₇, Δ₁₉, Δ₂₁`; `Δ₁₉,₇, Δ₂₁,₅, Δ₂₁,₉, Δ₂₁,₁₃`; and
-`Sym²Δ₁₁`. Each label is one isomorphism class and they are pairwise distinct. Existence: §§2.20 and
-4.14. Exhaustion: a cover of weight at most 22 (§5.2), exclusions of every unlisted parameter by §2.17,
+`Sym²Δ₁₁`. Each label is one isomorphism class and they are pairwise distinct. Existence: §2.20 and
+§4.14(a). Exhaustion: a cover of weight at most 22 (§5.2), exclusions of every unlisted parameter by §2.17,
 and, at each listed parameter, an exclusion of a further class (with `m = 2`, `δ = 0` for a putative
 non-self-dual pair).
 
@@ -1649,7 +1686,7 @@ explicit set of 187 parameters, §2.17 with `δ = m = 1` excludes a further self
 27 known classes. Six of the 187 are multiplicity free:
 `I₃ + I₁₁ + I₁₇ + I₂₁ + I₂₃`, `I₇ + I₁₅ + I₂₁ + I₂₃`, `I₃ + I₉ + I₁₅ + I₂₁ + I₂₃`,
 `I₁ + I₉ + I₁₇ + I₂₁ + I₂₃`, `I₅ + I₁₃ + I₁₇ + I₂₁ + I₂₃`, `I₅ + I₁₃ + I₁₉ + I₂₃`; by §§3.16 and 4.13 (the dual groups
-are `SO₉` and `SO₁₁`), `N⊥` is `1` at the first
+are `SO₉` and `SO₁₁`, and no mass outside §4.13 enters), `N⊥` is `1` at the first
 (the known `PGL₁₀` class) and `0` at the other five. The remaining set `V` has 181 elements, each with
 `I₂₃` of multiplicity at least two, of dimension between 14 and 42, and containing `I_w` with multiplicity
 one for some `w ∈ {1, 3, 5}`. The parameter `U_exc` is not among the 187 and hence not in `V`: the
@@ -1750,39 +1787,65 @@ particular `n ≤ 16`. The proof enumerates the `1260` effective multiplicity-fr
 one and epsilon one with top `I₂₄` and rank above 12, and excludes `1256` of them by §2.17 with the 16 known
 classes of rank at most four grouped into 15 blocks.
 
+Define the *rank-16 hypothesis* `H₁₆` as the proposition that no self-dual element of `Π_alg` has
+archimedean parameter `I₂ + I₄ + I₁₂ + I₁₄ + I₁₈ + I₂₀ + I₂₂ + I₂₄` or
+`I₂ + I₈ + I₁₂ + I₁₄ + I₁₈ + I₂₀ + I₂₂ + I₂₄`, the two parameters of rank 16 above. It is a
+consequence of the published computation of the masses of `SO₁₆` (CT20 §3.3 and Theorem 6): from
+these and the masses of §4.13, §3.16 gives `N⊥ = 0` at the weight vectors of the two parameters
+(CT20 Theorem 5).
+`H₁₆` is not a target of this roadmap; every theorem that uses it carries it as a hypothesis by
+name, written "assume `H₁₆` (§5.9)".
+
 *Needs:* §§1.8, 4.14, 5.1.
 
 **Checks.**
 
 - The known set has 16 classes in 15 blocks, because `I₂₃` carries two classes.
 - `ε(U) = 1` is forced by the orthogonal type of a regular self-dual class of even motivic weight.
-- The four survivors are candidates only; §5.10 decides them by masses.
+- The four survivors are candidates only; §5.10 decides the two of rank 13 by masses, and `H₁₆` is
+  the statement that the two of rank 16 carry no self-dual class.
+- At the two parameters of rank 16 no weight is zero, so no block of a nonsimple parameter of
+  `SO₁₆` with these weights has odd rank: the masses that give `N⊥ = 0` there are those of `SO₁₆`
+  and of §4.13.
 
 ### 5.10 The three regular self-dual classes of motivic weight 24
 
-Prove (CT20 Theorem 5 and §4.2): exactly three self-dual regular elements of `Π_alg` have motivic weight 24;
-their weights are `{±12, ±8, ±4, 0}`, `{±12, ±9, ±5, ±2}` and `{±12, ±10, ±7, ±1}`, of ranks 7, 8, 8, and they
-are orthogonal. By §5.9 the rank is at most 16; for every regular parameter of weight 24 and rank at most
-16, `N⊥` is computed by §3.16 from the masses of `SO_d`, `d ≤ 16`, and `Sp_{2n}`, `n ≤ 7`.
+Prove (CT20 Theorem 5 and §4.2), in two parts:
 
-*Needs:* §§3.16, 4.15, 5.9.
+- (a) without `H₁₆`: exactly three self-dual regular elements of `Π_alg` of motivic weight
+  24 have a parameter other than the two parameters of rank 16 of §5.9; their weights are
+  `{±12, ±8, ±4, 0}`, `{±12, ±9, ±5, ±2}` and `{±12, ±10, ±7, ±1}`, of ranks 7, 8, 8, and they are
+  orthogonal;
+- (b) assume `H₁₆` (§5.9). Then the three classes of (a) are the only self-dual regular elements of
+  `Π_alg` of motivic weight 24.
+
+By §5.9 a class of rank at least 13 has one of four parameters, of ranks 13, 13, 16, 16. For every
+regular parameter of weight 24 and rank at most 12, and for the two of rank 13, `N⊥` is computed by
+§3.16 from the masses of §4.13; at the two of rank 16, (b) takes the absence of self-dual classes
+from `H₁₆`. The existence of the three classes is §4.14(c), which does not use `H₁₆`.
+
+*Needs:* §§3.16, 4.13, 4.14, 5.9.
 
 **Checks.**
 
-- Odd ranks 11, 13, 15 require the dual groups `Sp₁₀`, `Sp₁₂`, `Sp₁₄`; masses only up to `Sp₈` do not
-  suffice.
+- Odd ranks 11 and 13 require the dual groups `Sp₁₀` and `Sp₁₂`; masses only up to `Sp₈` do not
+  suffice. No parameter of rank 14 or 15 is left by §5.9, so `Sp₁₄` is not used, and nothing is
+  computed at the two parameters of rank 16: (b) takes them from `H₁₆`.
 - The rank-7 class `O^odd(24,16,8)` has a zero weight; it corresponds to the group `Sp₆`.
 - Nothing is asserted about non-self-dual or nonregular classes of weight 24.
 
 ### Examples
 
-The list `L₂₄` of the 27 known classes (§4.14) is the full set of regular self-dual classes of motivic
-weight at most 24 with top weight simple, by §§5.3, 5.6 and 5.10. In weight 23 the class
-`Δ₂₃,₁₅,₇` has parameter `I₇ + I₁₅ + I₂₃`, and `Δ₂₃,₂₁,₁₇,₁₁,₃` has parameter `I₃ + I₁₁ + I₁₇ + I₂₁ + I₂₃`.
+The list `L₂₄` of the 27 known classes (§4.14) contains every regular self-dual class of motivic weight
+at most 23 with top weight simple, by §§5.3 and 5.6, and every regular self-dual class of motivic
+weight 24 whose parameter is not one of the two of rank 16 of §5.9, by §5.10(a). Under `H₁₆`
+(§5.9) it is the full set of such classes of motivic weight at most 24, by §5.10(b). In weight 23 the
+class `Δ₂₃,₁₅,₇` has parameter `I₇ + I₁₅ + I₂₃`, and `Δ₂₃,₂₁,₁₇,₁₁,₃` has parameter
+`I₃ + I₁₁ + I₁₇ + I₂₁ + I₂₃`.
 
 ### Dependencies
 
-Layers 2 and 4 (§§2.4, 2.8, 2.16–2.18, 2.20, 3.16, 4.14–4.15); ComputationalNumberTheory §§4.18 and 5.1;
+Layers 2 and 4 (§§2.4, 2.8, 2.16–2.18, 2.20, 3.16, 4.13, 4.14); ComputationalNumberTheory §§4.18 and 5.1;
 ModularityAndLanglandsExtensions §3.4 through §1.8.
 
 ## Layer 6: Siegel forms at level one, lattice theta maps and first occurrence
@@ -2135,7 +2198,10 @@ Siegel eigenforms are counted through their standard parameters: each realized p
 one eigenline, decided by the sign test of §3.3 with the characters of §§3.5 and 3.9–3.13. In the
 regular range the count is a finite computation from the self-dual counts of Layer 4; in low weight it
 uses the classification of Layer 5; in the singular scalar range it uses the lattice results of Layer 6,
-which do not depend on this layer.
+which do not depend on this layer. Only §7.4(b) and §7.8, at two weights of genus 8 with `k₁ = 13`,
+assume the rank-16 hypothesis `H₁₆` (§5.9), named in each statement; the rest of the layer does not
+assume it. In genus 7 and 8 the dimension formula (§7.3) involves the masses of `Sp₁₄`, `SO₁₆` and
+`Sp₁₆`, which this roadmap does not determine.
 
 ### 7.1 Siegel eigenlines and the discrete spectrum
 
@@ -2189,18 +2255,30 @@ the multiplicity factor of each assignment is exact.
 ### 7.3 Dimensions in genus at most eight
 
 Prove (CT20 Theorem 1, with Theorems 6–7): for every `1 ≤ g ≤ 8` and every dominant `k` with `k_g > g`,
-`dim S_k(Γ_g)` is given by §7.2 with all `N⊥` computed by §3.16 from the masses of `SO_d`, `d ≤ 17`, and
-`Sp_{2n}`, `n ≤ 8`. The rank recursion needs only groups of dual dimension at most `2g + 1 ≤ 17`, all of whose
-masses are known by §§4.13–4.17; there is no bound on `k₁`.
+`dim S_k(Γ_g)` is given by §7.2 with all `N⊥` computed by §3.16 from the masses of `Sp_{2n}` with
+`n ≤ g`, of `SO_{4n}` with `2n ≤ g` and of `SO_{2n+1}` with `2n ≤ g`; the rank recursion needs no
+others, and there is no bound on `k₁`. By genus:
 
-*Needs:* §§3.16, 4.13–4.17, 7.2.
+- (a) for `g ≤ 6` these groups are among those of §4.13, whose masses are determined there;
+- (b) for `g = 7` they are `Sp₁₄` and groups of §4.13;
+- (c) for `g = 8` they are `Sp₁₄`, `SO₁₆`, `Sp₁₆` and groups of §4.13.
+
+In (b) and (c) the statement is the formula in the masses of §4.1 of these groups and assumes nothing
+about their values; this roadmap does not determine the masses of `Sp₁₄`, `SO₁₆` and `Sp₁₆`.
+
+*Needs:* §§3.16, 4.3, 4.5, 4.13, 7.2.
 
 **Checks.**
 
-- `g = 8` needs the `Sp₁₆` masses of §4.17 in the recursion.
+- For `g = 6` the groups are `Sp₂, …, Sp₁₂`, `SO₄`, `SO₈`, `SO₁₂` and `SO₃`, `SO₅`, `SO₇`, all
+  groups of §4.13.
+- A symplectic class enters a parameter of `Sp_{2g}` only with `d` even (§3.1), hence with rank at
+  most `g`: the odd orthogonal groups stop at `SO₉` for `g = 8`, and `SO₁₅` and `SO₁₇`, through
+  which the symplectic classes of rank 14 and 16 are counted, are not used.
+- `g = 8` needs the `Sp₁₆` masses in the recursion, which §4 does not determine.
 - The statement is for every `k₁`, not for a finite sample of weights.
 - `g = 9` is not covered: the recursion would need masses of groups of dual dimension `19`, such as
-  `Sp₁₈`, which §4 does not determine.
+  `Sp₁₈`, outside the groups `SO_d`, `d ≤ 17`, and `Sp_{2n}`, `n ≤ 8`, that §4 treats.
 
 ### 7.4 Cusp eigenparameters in weight at most 13
 
@@ -2208,27 +2286,49 @@ This section determines the standard parameters of the cusp eigenforms of weight
 scalar weight with `g ≥ k`; §7.8 uses §7.4, and §7.9 uses §§7.4–7.7.
 
 Prove (CT20 §5.3.1): for `13 ≥ k₁ ≥ ⋯ ≥ k_g > g ≥ 1`, every block of a contributing parameter lies in `L₂₄`,
-the 27 classes of the Layer 5 Examples; counting the two `Δ₂₃` classes separately there are `223` candidate
-parameters in positive genus, of which `58` pass §3.3; identifying the two `Δ₂₃` classes there are `198`
-shapes with the same `58` passing, and with genus zero `199` shapes and `59` passing. Of the `58`
-eigenparameters, `29` have nonscalar weight and `29` scalar weight.
+the 27 classes of the Layer 5 Examples, in two parts:
 
-*Needs:* §§5.3, 5.6, 5.10, 7.2.
+- (a) for `k₁ ≤ 12` every block has motivic weight at most 22 and is one of the eleven classes of §5.3;
+  `H₁₆` is not assumed;
+- (b) for `k₁ = 13` the blocks of motivic weight at most 23 are among the classes of §§5.3 and 5.6,
+  and a block of motivic weight 24 has `d = 1` and is one of the three classes of §5.10(a) unless
+  its parameter is one of the two of rank 16 of §5.9. A block `π` with such a parameter has the
+  weights `±1`, `±6`, `±7`, `±9`, `±10`, `±11`, `±12`, and every other block except `[1]` has one
+  of them: `[d]` with `d ≥ 3` has `±1`, `Δ₁₁[d]` has `±6`, `Δ₁₅[d]` has `±7`, and a block of any
+  other class of `L₂₄`, or a second block with such a parameter, has its largest weight between 9
+  and 12. The weights of `ψ` being simple, `ψ = π ⊕ [1]`, so that `g = 8` and `k` is
+  `(13, 13, 13, 13, 12, 12, 9, 9)` or `(13, 13, 13, 13, 12, 12, 11, 9)`. At these two weights
+  assume `H₁₆` (§5.9), used through §5.10(b); at every other weight `H₁₆` is not assumed.
+
+Counting the two `Δ₂₃` classes separately there are `223` candidate parameters with blocks in `L₂₄`
+in positive genus, of which `58` pass §3.3; identifying the two `Δ₂₃` classes there are `198` shapes
+with the same `58` passing, and with genus zero `199` shapes and `59` passing. Of the `58`
+eigenparameters, `29` have nonscalar weight and `29` scalar weight; that there is no eigenparameter
+at the two weights of (b) is under `H₁₆`.
+
+*Needs:* §§5.3, 7.2; §§5.6, 5.10 for (b), and `H₁₆` (§5.9) at the two weights of (b).
 
 **Checks.**
 
 - The `25` extra candidates obtained by distinguishing `Δ₂₃^a` from `Δ₂₃^b` all fail the sign test.
 - The weight `k_i` is recovered as `a_i + i` from the ordered positive infinitesimal weights `a_i`.
-- `29 + 29 = 58`.
+- `29 + 29 = 58`. Of the `58`, `13` have `k₁ = 13`: the `11` rows of §7.8 with `k₁ = 13` and the two
+  scalar rows of weight 13 in genus 8 and 12 of §7.9; none of them is at one of the two weights of
+  (b). The other `45` are in the range of (a).
 
 **7.5 Scalar case (I) in low weight.**
 Prove (CT20 §5.3.2, case (I)): for scalar `1 ≤ k ≤ 13` and `g ≥ k`, a realized case-(I) parameter has
 `g = k = 12` and `ψ = Δ₁₁[12] ⊕ [1]`, which passes the sign test and gives one cuspidal eigenline in
-`S₁₂(Γ₁₂)`. A block crossing zero must be `Δ₁₁[12]`, which forces the distinguished block to be trivial;
-the eigenline is cuspidal because a nonzero `Φ` would introduce the zeta factors of §6.1, which this
-parameter does not have.
+`S₁₂(Γ₁₂)`. A block crossing zero must be `Δ₁₁[12]`, at `g = k = 12`, or `Δ₁₁[14]`, at
+`(g, k) = (14, 13)`; it forces the distinguished block to be trivial, and `Δ₁₁[14] ⊕ [1]` fails the
+sign test, with `χ(s) = (−1)^{2·14/4} = −1` against `ε_ψ(s) = ε(Δ₁₁) = 1`. The genus-12 eigenline is
+cuspidal: a nonzero `Φ` would introduce the zeta factors of §6.1, which its
+parameter does not have. `H₁₆` is not assumed: for `k = 13` no block has one of the two parameters of
+rank 16 of §5.9. In case (I) the shifted positive weights are simple and the only block whose class
+has the weight `0` is the distinguished one, of length one (§3.7), so by §7.4(b) such a block would
+leave room only for `[1]`, in genus 8.
 
-*Needs:* §§3.9, 5.3, 5.6, 5.10, 6.1, 7.1.
+*Needs:* §§3.9, 5.3, 6.1, 7.1; §§5.6, 5.10 and 7.4 for `k = 13`.
 
 **Checks.**
 
@@ -2243,9 +2343,12 @@ parameter, every block lies in `L₂₄` and `π_{i₀} = 1`; the alternative `�
 `(g, k) = (14, 13)` and `ψ = Sym²Δ₁₁[3] ⊕ Δ₁₁[8] ⊕ [3] ⊕ [1]`, which fails the sign test at the `Δ₁₁[8]`
 generator. Then `k ≡ 0 mod 4`, the remainder `ψ′` is one of the `1`, `2`, `24` lattice parameters of §6.9
 for `k = 4, 8, 12`, and by §6.10 every realized lift is noncuspidal except `g = k = 12`,
-`ψ = Δ₁₁[12] ⊕ [1]`, the form of §7.5.
+`ψ = Δ₁₁[12] ⊕ [1]`, the form of §7.5. `H₁₆` is not assumed: for `k = 13` the genus is even and at
+least 14 (§6.2), so that `d_{i₀} ≥ 3` and `π_{i₀}` has motivic weight at most 22; then
+`π_{i₀}[d_{i₀}] = Sym²Δ₁₁[3]` contains the weights `±12`, which are simple, and no block has motivic
+weight 24.
 
-*Needs:* §§3.10–3.12, 6.9, 6.10, 7.5.
+*Needs:* §§3.10–3.12, 5.3, 6.9, 6.10, 7.5; §6.2 for `k = 13`.
 
 **Checks.**
 
@@ -2260,9 +2363,12 @@ has `π_{i₀} = 1`, `k` odd and `g` even; if another zero-weight block is nontr
 `d = 1`, `k = 13`, `g = 24` and a third trivial block of length at least five. The sign test at the
 odd-pair generator forces a summand among `Δ₁₇[4]`, `Δ₁₇[8]`, `Δ₂₁[4]`, and exactly two parameters remain:
 `(g, k) = (16, 13)` with `ψ = Δ₁₇[8] ⊕ [9] ⊕ [7] ⊕ [1]`, and `(g, k) = (24, 13)` with `ψ = Δ₁₁[12] ⊕ [25]`.
-Both pass, with multiplicity one, and are cuspidal by odd weight.
+Both pass, with multiplicity one, and are cuspidal by odd weight. `H₁₆` is not assumed: for `k = 13` no
+block has one of the two parameters of rank 16 of §5.9, because the remainder `ψ′` of §3.10 has
+dimension 24 and simple nonzero weights, so that by §7.4(b) such a block would leave room in it only
+for `[1]`.
 
-*Needs:* §§3.10–3.12, 5.3, 5.6, 5.10, 6.2, 7.1.
+*Needs:* §§3.10–3.12, 5.3, 6.2, 7.1; §§5.6, 5.10 and 7.4 for `k = 13`.
 
 **Checks.**
 
@@ -2276,7 +2382,9 @@ Both pass, with multiplicity one, and are cuspidal by odd weight.
 
 Prove (CT20 Theorem 2 and Table 6): for nonscalar dominant `k` with `13 ≥ k₁ ≥ ⋯ ≥ k_g > g ≥ 1`,
 `dim S_k(Γ_g)` is `1` at the 29 weights below, with the stated standard parameter, and `0` at every other
-such weight.
+such weight. `H₁₆` (§5.9) is assumed only for the vanishing at the two weights of §7.4(b),
+`(13, 13, 13, 13, 12, 12, 9, 9)` and `(13, 13, 13, 13, 12, 12, 11, 9)` in genus 8; no row of the
+table uses it (`18` rows have `k₁ ≤ 12` and `11` have `k₁ = 13`).
 
 | Genus | Weight `k` | Standard parameter |
 |---:|---|---|
@@ -2310,13 +2418,19 @@ such weight.
 | 8 | `(13, 13, 13, 13, 9, 9, 9, 9)` | `Δ₂₁,₅[4] ⊕ [1]` |
 | 8 | `(13, 13, 13, 13, 11, 11, 11, 11)` | `Δ₂₁,₉[4] ⊕ [1]` |
 
-*Needs:* §7.4.
+*Needs:* §7.4; `H₁₆` (§5.9) at the two weights of §7.4(b).
 
 **Checks.**
 
 - `(13, 10, 7)`: `k_i − i = 12, 8, 4`, the positive weights of `O^odd(24,16,8)`, of rank `7 = 2·3 + 1`.
 - `(11, 11, 7, 7)`: `k_i − i = 10, 9, 4, 3`, the shifted weights `19/2 ± 1/2` and `7/2 ± 1/2` of `Δ₁₉,₇[2]`.
 - No statement is made outside `k_g > g`, and the 29 weights are pairwise distinct.
+- At the two weights of §7.4(b) the `k_i − i` are `12, 11, 10, 9, 7, 6, 2, 1` and
+  `12, 11, 10, 9, 7, 6, 4, 1`. A self-dual class `π` with the corresponding parameter of rank 16
+  gives `ψ = π ⊕ [1]`, which passes §3.3: `χ(s) = (−1)^4 = 1` by §3.5 and `ε_ψ(s) = ε(π × 1) = 1` by
+  §1.8. No parameter with blocks in `L₂₄` contributes there: the only one with these weights,
+  `Δ₁₉[2] ⊕ Δ₂₃,₁₃[2] ⊕ [5]` at the first, has an odd block of length 5 (§3.5). So the dimension at
+  each of the two weights is the number of such classes, and the vanishing at both is `H₁₆`.
 
 ### 7.9 All scalar cusp dimensions through weight thirteen
 
@@ -2394,7 +2508,7 @@ lattice (§8.6).
 
 ### Dependencies
 
-Layers 3–6 (§§3.3–3.16, 4.13–4.17, 5.3–5.10, 6.1–6.2, 6.9, 6.10); AutomorphicFormsOnReductiveGroups §7.2a.
+Layers 3–6 (§§3.3–3.16, 4.3, 4.5, 4.13, 5.3–5.10, 6.1–6.2, 6.9, 6.10); AutomorphicFormsOnReductiveGroups §7.2a.
 
 ## Layer 8: harmonic theta realizations and the stable range
 
@@ -2717,8 +2831,9 @@ form `F₈` is realized both on the Leech lattice (`ν = 1`) and on the rank-16 
 
 ### Dependencies
 
-Layers 6–7 (§§6.1–6.12, 7.9–7.10); CFSGBasicProperties P2-L; OrthogonalTamagawaAndLatticeMass §§4.1–4.2;
-Rank24LatticeConstructions Layer 6; AlgebraicCodingTheory Layer 5; SporadicOrders Layer 1;
+Layers 6–7 (§§6.1–6.12, 7.9–7.10); CFSGBasicProperties P2-L;
+OrthogonalTamagawaAndLatticeMass §§4.1–4.2; Rank24LatticeConstructions Layer 6;
+AlgebraicCodingTheory Layer 5; SporadicOrders Layer 1;
 AutomorphicLFunctionsAndLocalFactors §AL.1.4; Tau Ceti's lattice carrier and Golay code.
 
 ## Downstream consumers
@@ -2749,15 +2864,18 @@ quadratic minimization built on it, including the Rayleigh least-eigenvalue refi
 kernel and test function are imported); Miller's vanishing theorem in its form on archimedean
 parameters; level-one Arthur parameters, the restrictions to their component groups of the packet
 characters in the scalar holomorphic cases, and the triangular Euler–Poincaré relation; the masses
-of torsion classes, the spinor obstruction on their characteristic polynomials, resting on the
-imported Zassenhaus spinor-norm formula; Taïbi's explicit evaluation of the geometric side of the
-level-one `L²`-Lefschetz formula; the low-weight classifications; the genus-`g` unweighted theta map
-on even unimodular lattices, the harmonic theta map, first occurrence and the Rallis parameter
-relation at level one; the Siegel-modular-form inputs needed at level one (the Siegel operator and
-its standard-`L`-function relation, the vanishing and spanning theorems of the singular range,
-odd-weight boundary vanishing); the classification of Siegel eigenforms in low weight; the invariant
-alternating forms of Niemeier lattices, the Mathieu orbit-sum forms on the Leech lattice, the
-sublattices `Q_g` and the harmonic Leech theta series; and the stable range.
+of torsion classes and their determination for `Sp₂, …, Sp₁₂` and the permitted `SO_d` with
+`d ≤ 13`, no mass of `SO₁₅`, `Sp₁₄`, `SO₁₆`, `SO₁₇` or `Sp₁₆` being determined or assumed here; the
+rank-16 hypothesis `H₁₆` (§5.9), which enters only as a hypothesis of the theorems that use it; the
+spinor obstruction on the characteristic polynomials of torsion classes, resting on the imported
+Zassenhaus spinor-norm formula; Taïbi's explicit evaluation of the geometric side of the level-one
+`L²`-Lefschetz formula in terms of masses and Levi terms; the low-weight classifications; the
+genus-`g` unweighted theta map on even unimodular lattices, the harmonic theta map, first occurrence
+and the Rallis parameter relation at level one; the Siegel-modular-form inputs needed at level one
+(the Siegel operator and its standard-`L`-function relation, the vanishing and spanning theorems of
+the singular range, odd-weight boundary vanishing); the classification of Siegel eigenforms in low
+weight; the invariant alternating forms of Niemeier lattices, the Mathieu orbit-sum forms on the
+Leech lattice, the sublattices `Q_g` and the harmonic Leech theta series; and the stable range.
 
 It leaves to named roadmaps, by section:
 
