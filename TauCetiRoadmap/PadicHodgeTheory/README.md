@@ -191,7 +191,7 @@ and Proposition 8.14.
 - `γ_n(ξ)` maps to `(p^n/n!)(ξ/p)^n`.
 - `ξ∈pA_max` but `ξ∉pA_cris`; reduce the latter to the nonzero class of `p^♭` in the PD presentation modulo p.
 
-Use the injective maps `K⊗_(K₀)B_max⁺→B_dR⁺` and `K⊗_(K₀)B_cris→B_dR` supplied by PadicPeriodRings §4.1
+Use the injective maps `K⊗_{K₀}B_max⁺→B_dR⁺` and `K⊗_{K₀}B_cris→B_dR` supplied by PadicPeriodRings §4.1
 (Colmez, *Espaces de Banach de dimension finie*, Proposition 8.14, p. 62, using the `θ_v` expansion on p. 60). Prove the associated-graded isomorphism onto
 `B_HT` for the subspace filtration and injectivity after taking `Frac(B_cris)` (BC Thm. 9.1.5, p.131;
 Colmez, *Espaces de Banach de dimension finie*, §8.5, p. 62).
