@@ -517,6 +517,7 @@ body:
         - Neuromanifolds
         - NewtonAndQuasiNewtonMethods
         - NewtonPolygons
+        - NewtonTypeMethodsAndAlgorithmicDifferentiation
         - NilpotentOrbits
         - NonabelianLevelStructures
         - NonabsoluteIntegration
