@@ -14,27 +14,27 @@ space and time, and of spectral Galerkin methods built on trigonometric and Jaco
   `2q - 1`;
 - Fourier approximation of periodic functions: Bernstein's inequality in `L²`, the truncation
   error in the maximum norm, and trigonometric interpolation with real orders of smoothness;
-- Jacobi weights: the Gram–Schmidt polynomials of the Jacobi weight identified with the Jacobi
-  polynomials, their derivatives, and the error of the weighted `L²` projection and of the `H¹₀`
+- Jacobi weights: the derivatives and derivative norms of the Gram–Schmidt polynomials of the
+  Jacobi weight, and the error of the weighted `L²` projection and of the `H¹₀`
   projection in weighted Sobolev norms;
 - Legendre–Gauss–Lobatto interpolation and the Legendre–Galerkin method for a two-point
   boundary value problem, with its `H¹` error.
 
-The nearest roadmaps are the roadmap on conforming finite elements for elliptic problems, which
-supplies the abstract quasi-optimality and duality lemmas and the elliptic regularity hypothesis
-used in space; [PDE](../PDE/README.md), whose parabolic layer supplies the weak solution that is
-approximated; SpecialFunctionsOrthogonalPolynomialsGeneral
+The nearest roadmaps are
+[GalerkinMethodsAndLagrangeFiniteElements](../GalerkinMethodsAndLagrangeFiniteElements/README.md),
+which supplies the abstract quasi-optimality and duality lemmas and the elliptic regularity
+hypothesis used in space; [PDE](../PDE/README.md), whose parabolic layer supplies the weak
+solution that is approximated; SpecialFunctionsOrthogonalPolynomialsGeneral
 ([README](../SpecialFunctionsOrthogonalPolynomialsGeneral/README.md)), which supplies
 orthogonality measures, the monic orthogonal polynomials and their zeros;
 [LaguerreJacobi](../LaguerreJacobi/README.md), which supplies the Jacobi polynomials, the Jacobi
 measure, the derivative relation and the orthogonality relation; and
-PolynomialInterpolationAndBestApproximation
-([README](../PolynomialInterpolationAndBestApproximation/README.md)), whose interpolation
-conventions are used for the Lobatto interpolant. The roadmap is a multi-source synthesis of
-Thomée, Ern–Guermond (third volume), Bartels, Shen–Tang–Wang and Canuto et al. (see
-[References](#references)). Headlines that restate a source result cite a theorem, lemma,
-section or equation number with its printed page; corollaries and adaptations carry a proof
-route.
+[ZerosOfOrthogonalPolynomials](../ZerosOfOrthogonalPolynomials/README.md), which identifies the
+Gram–Schmidt polynomials of the Jacobi measure with the Jacobi polynomials. The roadmap is a
+multi-source synthesis of Thomée, Ern–Guermond (third volume), Bartels, Shen–Tang–Wang and Canuto
+et al. (see [References](#references)). Headlines that restate a source result cite a theorem,
+lemma, section or equation number with its printed page; corollaries and adaptations carry a
+proof route.
 
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry a
 Lean name, each with every conclusion the README attaches to it, and the definitions those
@@ -112,7 +112,7 @@ The layers are in build order: each layer needs only earlier layers and the supp
   against the measure. Negative parameters (`α = β = -1`) give an infinite measure, which
   `weightedNormSq` handles. The monic Jacobi polynomials are `monic (jacobiMeasure α β) n`, the
   Gram–Schmidt polynomials of SpecialFunctionsOrthogonalPolynomialsGeneral §2.2 (local copy);
-  6.1 identifies them with the rescaled `jacobi α β n`.
+  ZerosOfOrthogonalPolynomials §1.3 identifies them with the rescaled `jacobi α β n`.
 - **Functions on the interval** are `u : ℝ → ℝ` with `ContDiffOn ℝ m u (Ioo (-1) 1)` and finite
   weighted norms; the sources' weighted spaces `B^m_{α,β}` contain these, so the statements are
   the sources' estimates restricted to classically differentiable functions.
@@ -219,6 +219,13 @@ The layers are in build order: each layer needs only earlier layers and the supp
   the bound is not uniform in `λ`, which is why the heat-equation form carries `‖w2‖ = ‖Δu_tt‖`.
 - Peano kernels on `[0, 1]`: the difference quotient of `s³` minus `3·(1/2)²` is `0.25`, and
   `∫ K₂ · 6 = 0.25`; the trapezoid-minus-midpoint value of `s²` is `0.25 = ∫ K₃ · 2`.
+- Negative control for the form of the time terms (scalar, `S = V = H = ℝ`, `a(u, v) = uv`, so
+  `Ru = u`): one backward Euler step for `u = e^{-t}` with `k = 0.1` has error
+  `|1/1.1 - e^{-0.1}| = 4.254e-3` against the bound `k ∫₀^k |u''| = 9.52e-3`; one Crank–Nicolson
+  step for `u = t²`, `f = 2t + t²`, `k = 1`, `U⁰ = 0` gives `U¹ = 5/6`, error `1/6`, against
+  `(k²/4) ∫₀¹ |w2| = 1/2` (`u3 = 0`, `w2 = 2`). A bound in which each trailing term is folded
+  into the integral before it, and so multiplied by `nk` (for Crank–Nicolson also by `k²/8`),
+  gives `9.52e-4` and `0.0625` and fails both.
 
 ## Layer 2: the heat equation with an approximation family of order `r`
 
@@ -455,8 +462,9 @@ The layers are in build order: each layer needs only earlier layers and the supp
   the bound `‖∂^l (P_N u - u)‖ ≤ N^{l-m} |u|_m` with constant `1` is, in Fourier coefficients,
   the termwise inequality `|k|^{2l} ≤ N^{2(l-m)} |k|^{2m}` for `|k| > N`, which needs no
   supplier and is not restated here (Shen–Tang–Wang, Theorem 2.1, (2.48), pp. 34–35; Canuto et
-  al., (5.1.9)–(5.1.10), p. 270). FastAndNonequispacedFourierTransforms §5.3 owns the estimate
-  with an unspecified constant, in the full norms, for its band `−N ≤ k < N`.
+  al., (5.1.9)–(5.1.10), p. 270). The open roadmap FastAndNonequispacedFourierTransforms, §5.3,
+  states the estimate with an unspecified constant, in the full norms, for its band
+  `−N ≤ k < N`.
 - **Maximum norm** (`norm_sub_truncation_sq_le`): for `u` continuous and `m > 1/2`,
   `|u(x) - P_N u(x)|² ≤ 2/(2m - 1) N^{1-2m} ∑ |k|^{2m} |û_k|²`. Shen–Tang–Wang, Theorem 2.2,
   (2.49), p. 35, whose seminorm (2.46), p. 34, is the same coefficient sum with no factor `2π`,
@@ -506,17 +514,12 @@ The layers are in build order: each layer needs only earlier layers and the supp
 
 - `jacobi`, `jacobiMeasure` (LaguerreJacobi §§3.2, 4.1, local copies) and `weightedNormSq α β g`
   (Conventions).
-- **Orthogonality measure** (`isOrthogonalityMeasure_jacobiMeasure`): for `α, β > -1`.
-  Shen–Tang–Wang, §3.2, p. 70, where the weight is integrable exactly for `α, β > -1`. Proof
-  route: the moments are finite because the measure is finite and supported in `[-1, 1]`
-  (LaguerreJacobi §§4.1–4.2), and the support is `[-1, 1]` because the density is positive on
-  `(-1, 1)`.
-- **Identification** (`monic_jacobiMeasure_eq`): for `α, β > -1`, the Gram–Schmidt polynomial
+- **Cited from ZerosOfOrthogonalPolynomials §1.3** (not targets here): for `α, β > -1`,
+  `IsOrthogonalityMeasure (jacobiMeasure α β)`, and the Gram–Schmidt polynomial
   `monic (jacobiMeasure α β) n` of SpecialFunctionsOrthogonalPolynomialsGeneral §2.2 is
-  `jacobi α β n` divided by its leading coefficient. Proof route: `jacobi α β n` has degree `n`
-  (LaguerreJacobi §3.2) and is orthogonal to lower degrees (LaguerreJacobi §4.3), so the
-  uniqueness of the monic orthogonal polynomial (eq_monic of
-  SpecialFunctionsOrthogonalPolynomialsGeneral §2.2) applies.
+  `jacobi α β n` divided by its leading coefficient,
+  `monic (jacobiMeasure α β) n = C (jacobi α β n).leadingCoeff⁻¹ * jacobi α β n`. Below,
+  "the identification" is this second statement.
 - **Derivative relation** (`derivative_monic_jacobiMeasure`):
   `(p_{n+1}^{α,β})' = (n + 1) p_n^{α+1,β+1}` for the monic polynomials. Shen–Tang–Wang,
   (3.98)–(3.100), p. 72, in the normalization `J_n^{α,β}`, where
@@ -528,8 +531,8 @@ The layers are in build order: each layer needs only earlier layers and the supp
   relation and the norm sequence of LaguerreJacobi §4.3 for the parameters `(α, β)` and
   `(α + 1, β + 1)`.
 
-*Needs:* SpecialFunctionsOrthogonalPolynomialsGeneral §2.1, §2.2; LaguerreJacobi §§3.2, 3.3,
-4.1–4.3.
+*Needs:* ZerosOfOrthogonalPolynomials §1.3; SpecialFunctionsOrthogonalPolynomialsGeneral §2.1,
+§2.2; LaguerreJacobi §§3.2, 3.3, 4.1, 4.3.
 
 **Checks.**
 
@@ -597,12 +600,13 @@ The layers are in build order: each layer needs only earlier layers and the supp
 
 - `lglNodes n`: the `N + 1 = n + 2` nodes `-1`, the zeros of L_N' and `1`, where the interior
   nodes are `zeros (jacobiMeasure 1 1) n` of SpecialFunctionsOrthogonalPolynomialsGeneral §5.1
-  (local copy), since L_N' is a multiple of `p_{N-1}^{1,1}` by 6.1. `lglInterpolant n u` is
-  `Lagrange.interpolate` at these nodes, the convention of
+  (local copy), since L_N' is a multiple of `p_{N-1}^{1,1}` by 6.1 and the identification.
+  `lglInterpolant n u` is `Lagrange.interpolate` at these nodes, the convention of
   PolynomialInterpolationAndBestApproximation (Conventions). These are the `N + 1` points of
   Shen–Tang–Wang, Theorem 3.44, p. 137.
 - **Increasing nodes** (`lglNodes_strictMono`). Proof route: zeros_spec and zeros_mem_Ioo of
-  SpecialFunctionsOrthogonalPolynomialsGeneral §5.1.
+  SpecialFunctionsOrthogonalPolynomialsGeneral §5.1 at `jacobiMeasure 1 1`, an orthogonality
+  measure by ZerosOfOrthogonalPolynomials §1.3.
 - **Interpolation error** (`exists_lglInterpolant_error_le`): for fixed `m ≥ 1`, `m ≤ N + 1`,
   `N^{2(m-1)} (‖(I_N u - u)'‖² + N² ‖I_N u - u‖²_{ω^{-1,-1}}) ≤ C ‖u^{(m)}‖²_{ω^{m-1,m-1}}`.
   Shen–Tang–Wang, Theorem 3.44, (3.320), p. 137, with its proof in §6.5, pp. 222–223, which uses
@@ -610,7 +614,8 @@ The layers are in build order: each layer needs only earlier layers and the supp
   no `ω^{-1,-1}` hypothesis on `u` is imposed; when the right side is finite and `m ≥ 2`,
   `u ∈ H¹` follows by a Hardy inequality.
 
-*Needs:* 6.1, 6.2; SpecialFunctionsOrthogonalPolynomialsGeneral §5.1.
+*Needs:* 6.1, 6.2; ZerosOfOrthogonalPolynomials §1.3; SpecialFunctionsOrthogonalPolynomialsGeneral
+§5.1.
 
 **Checks.**
 
@@ -669,9 +674,11 @@ The layers are in build order: each layer needs only earlier layers and the supp
 This roadmap owns the error analysis of Galerkin methods for linear parabolic problems (Layers
 1–4) and the approximation theory of Fourier, Jacobi and Legendre spectral methods with the
 Legendre–Galerkin method (Layers 5–7). The Jacobi polynomials, the Jacobi measure, their
-derivative relation and orthogonality are LaguerreJacobi (§§3.2–3.3, 4.1–4.3), copied or
-consumed; 6.1 owns only the identification of SpecialFunctionsOrthogonalPolynomialsGeneral's
-Gram–Schmidt polynomials of the Jacobi measure with them and its monic corollaries.
+derivative relation and orthogonality are LaguerreJacobi (§§3.2–3.3, 4.1, 4.3), copied or
+consumed. That the Jacobi measure is an orthogonality measure, and the identification of
+SpecialFunctionsOrthogonalPolynomialsGeneral's Gram–Schmidt polynomials of the Jacobi measure
+with the rescaled Jacobi polynomials, are ZerosOfOrthogonalPolynomials §1.3, consumed; 6.1 owns
+only their monic corollaries, the derivative relation and the norms of derivatives.
 
 It does not build Sobolev spaces (`TauCeti.W1p0`, `TauCeti.Wkp` are Tau Ceti's), the weak
 parabolic solution (PDE §6.2) or the Dirichlet eigenbasis (PDE §4.4); 3.2 owns the expansion
@@ -683,11 +690,12 @@ measures, the monic orthogonal polynomials, their zeros and
 Gauss quadrature are SpecialFunctionsOrthogonalPolynomialsGeneral (§§2.1, 2.2, 5.1, 5.3);
 Bernstein's inequality in the maximum norm is PolynomialInterpolationAndBestApproximation §4.1.
 The trigonometric interpolant on the band −N ≤ k < N and the truncation and interpolation errors
-in the periodic Sobolev norms of integer order m ≥ 1 are FastAndNonequispacedFourierTransforms
-(§§5.2–5.3); Layer 5 uses the symmetric band with halved coefficients at ±N and real orders
-m > 1/2, and consumes nothing from it. KrylovMethodsAndOrthogonalPolynomials treats Gauss
-quadrature through the spectral measure of a symmetric matrix and states no estimate used here;
-Gauss–Radau and Gauss–Lobatto quadrature errors are outside both.
+in the periodic Sobolev norms of integer order m ≥ 1 are the open roadmap
+FastAndNonequispacedFourierTransforms (§§5.2–5.3); Layer 5 uses the symmetric band with halved
+coefficients at ±N and real orders m > 1/2, and consumes nothing from it.
+[KrylovMethodsAndOrthogonalPolynomials](../KrylovMethodsAndOrthogonalPolynomials/README.md)
+treats Gauss quadrature through the spectral measure of a symmetric matrix and states no estimate
+used here; Gauss–Radau and Gauss–Lobatto quadrature errors are outside both.
 
 ## Exact supplier contracts
 
@@ -733,15 +741,21 @@ Gauss–Radau and Gauss–Lobatto quadrature errors are outside both.
 ### From SpecialFunctionsOrthogonalPolynomialsGeneral
 
 - §2.1: `IsOrthogonalityMeasure` and `pairing`, copied verbatim.
-- §2.2: `monic`, copied verbatim, and its uniqueness eq_monic in the proof route of 6.1.
+- §2.2: `monic`, copied verbatim.
 - §5.1: `zeros`, copied verbatim, with zeros_spec and zeros_mem_Ioo in the proof route of 7.1.
 
 ### From LaguerreJacobi
 
-- §3.2: `jacobi`, copied verbatim, and its degree for `α, β > -1` (6.1).
+- §3.2: `jacobi`, copied verbatim, and its leading coefficient (6.1).
 - §3.3: the derivative relation (6.1).
-- §§4.1–4.2: `jacobiMeasure`, copied verbatim, its finiteness and its exponential moment (6.1).
-- §4.3: the orthogonality relation and the norm sequence (6.1).
+- §4.1: `jacobiMeasure`, copied verbatim.
+- §4.3: the norm sequence (6.1).
+
+### From ZerosOfOrthogonalPolynomials
+
+- §1.3: for `α, β > -1`, `IsOrthogonalityMeasure (jacobiMeasure α β)` (7.1) and
+  `monic (jacobiMeasure α β) n = C (jacobi α β n).leadingCoeff⁻¹ * jacobi α β n` (6.1, 7.1),
+  both stated there in prose; its local copy of `jacobi` agrees verbatim with the one here.
 
 ### From PolynomialInterpolationAndBestApproximation
 

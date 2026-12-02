@@ -229,7 +229,7 @@ theorem backwardEuler_error_le (ι : V →L[ℝ] H) (a : V →L[ℝ] V →L[ℝ]
     (hR : ∀ t, 0 ≤ t → IsRitzProjection a S (u t) (Ru t))
     (hRd : ∀ t, 0 ≤ t → IsRitzProjection a S (derivWithin u (Ici 0) t) (Rdu t)) (n : ℕ) :
     ‖ι (U n - u (n * k))‖ₑ ≤ ‖ι (U 0 - Ru 0)‖ₑ + ‖ι (Ru (n * k) - u (n * k))‖ₑ +
-      ∫⁻ s in Icc 0 (n * k), ‖ι (Rdu s - derivWithin u (Ici 0) s)‖ₑ +
+      (∫⁻ s in Icc 0 (n * k), ‖ι (Rdu s - derivWithin u (Ici 0) s)‖ₑ) +
       ENNReal.ofReal k * ∫⁻ s in Icc 0 (n * k), ‖u2 s‖ₑ := sorry
 
 /-- **Crank–Nicolson error bound** (README 1.3): `θ = 1/2`, `F n = f((n + 1/2) k)`; `u3` is the
@@ -249,8 +249,8 @@ theorem crankNicolson_error_le (ι : V →L[ℝ] H) (a : V →L[ℝ] V →L[ℝ]
     (hR : ∀ t, 0 ≤ t → IsRitzProjection a S (u t) (Ru t))
     (hRd : ∀ t, 0 ≤ t → IsRitzProjection a S (derivWithin u (Ici 0) t) (Rdu t)) (n : ℕ) :
     ‖ι (U n - u (n * k))‖ₑ ≤ ‖ι (U 0 - Ru 0)‖ₑ + ‖ι (Ru (n * k) - u (n * k))‖ₑ +
-      ∫⁻ s in Icc 0 (n * k), ‖ι (Rdu s - derivWithin u (Ici 0) s)‖ₑ +
-      ENNReal.ofReal (k ^ 2 / 8) * ∫⁻ s in Icc 0 (n * k), ‖u3 s‖ₑ +
+      (∫⁻ s in Icc 0 (n * k), ‖ι (Rdu s - derivWithin u (Ici 0) s)‖ₑ) +
+      ENNReal.ofReal (k ^ 2 / 8) * (∫⁻ s in Icc 0 (n * k), ‖u3 s‖ₑ) +
       ENNReal.ofReal (k ^ 2 / 4) * ∫⁻ s in Icc 0 (n * k), ‖w2 s‖ₑ := sorry
 
 end Abstract
@@ -372,7 +372,7 @@ theorem exists_crankNicolson_error_le {r : ℕ} (hr : 2 ≤ r) {C Creg : ℝ}
         ENNReal.ofReal (C' * h ^ r) * (ENNReal.ofReal (seminorm r r le_rfl (ur 0)) +
           ENNReal.ofReal (seminorm r r le_rfl (ur (n * k))) +
           ∫⁻ s in Icc 0 (n * k), ENNReal.ofReal (seminorm r r le_rfl (urt s))) +
-        ENNReal.ofReal (k ^ 2 / 8) * ∫⁻ s in Icc 0 (n * k), ‖u3 s‖ₑ +
+        ENNReal.ofReal (k ^ 2 / 8) * (∫⁻ s in Icc 0 (n * k), ‖u3 s‖ₑ) +
         ENNReal.ofReal (k ^ 2 / 4) * ∫⁻ s in Icc 0 (n * k), ‖w2 s‖ₑ := sorry
 
 end Heat
@@ -605,15 +605,9 @@ noncomputable def jacobiMeasure (α β : ℝ) : Measure ℝ :=
 def weightedNormSq (α β : ℝ) (g : ℝ → ℝ) : ℝ≥0∞ :=
   ∫⁻ x, ‖g x‖ₑ ^ 2 ∂jacobiMeasure α β
 
-/-- **The Jacobi measure is an orthogonality measure** (README 6.1) for `α, β > -1`. -/
-theorem isOrthogonalityMeasure_jacobiMeasure {α β : ℝ} (hα : -1 < α) (hβ : -1 < β) :
-    IsOrthogonalityMeasure (jacobiMeasure α β) := sorry
-
-/-- **The Gram–Schmidt polynomials of the Jacobi measure are the Jacobi polynomials**
-(README 6.1): `monic (jacobiMeasure α β) n` is `jacobi α β n` divided by its leading
-coefficient. -/
-theorem monic_jacobiMeasure_eq {α β : ℝ} (hα : -1 < α) (hβ : -1 < β) (n : ℕ) :
-    monic (jacobiMeasure α β) n = C (jacobi α β n).leadingCoeff⁻¹ * jacobi α β n := sorry
+/-! For `α, β > -1`, `IsOrthogonalityMeasure (jacobiMeasure α β)` and
+`monic (jacobiMeasure α β) n = C (jacobi α β n).leadingCoeff⁻¹ * jacobi α β n` are consumed from
+ZerosOfOrthogonalPolynomials, §1.3, which states them in prose; they are not targets here. -/
 
 /-- **Derivative relation** (README 6.1): `(p_{n+1}^{α,β})' = (n + 1) p_n^{α+1,β+1}` for the
 monic Jacobi polynomials. -/
