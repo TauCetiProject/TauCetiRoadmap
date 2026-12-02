@@ -31,7 +31,7 @@ The accompanying Suggested.lean file provides selected Lean definitions and head
 
 ## Layer 1: Finite Multidigraph Foundations
 
-The purpose of this layer is to establish the graph-theoretic and linear-algebraic foundations required for the subsequent theory of expansion. The notion of MultiDiGraph in Ref. [4], namely as a non-negative integer valued matrix, does not suffice and neither does that in Ref. [5], namely a collection of arrows. Instead, the random models are defined on finite sample spaces of random data (function tuples M, matchings σ of half-edges), which map by an explicit function to graphs with an explicit finite edge type. A matrix quotients away the edge identities that the counting is done over. Also make sure the wording about [4] and [5] matches what they actually contain. 
+The purpose of this layer is to establish the graph-theoretic and linear-algebraic foundations required for the subsequent theory of expansion. The notion of MultiDiGraph in Ref. [4], namely as a non-negative integer valued matrix, does not suffice and neither does that in Ref. [5], namely a collection of arrows. Instead, the random models are defined on finite sample spaces of random data (function tuples M, matchings σ of half-edges), which map by an explicit function to graphs with an explicit finite edge type. A matrix quotients away the edge identities that the counting is done over.
 
 ### 1.1  Multidigraphs, degree and regularity
 
@@ -133,6 +133,8 @@ This result is a distinct milestone from the bipartite construction in Section 3
 ## Scope and ownership
 
 This roadmap owns the targets stated above. Spectral gap for multidigraphs and the relations between vertex, edge and spectral expansion for multidigraphs are left to future roadmaps, with 1.4 as the interface.
+
+Also left to future roadmaps:
 
 - Applications of expander graphs.
 - Advanced pseudorandomness and derandomisation theory.
