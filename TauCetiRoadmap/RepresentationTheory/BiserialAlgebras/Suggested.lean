@@ -1,10 +1,6 @@
 module
 
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.RingTheory.TwoSidedIdeal.Operations
-import Mathlib.Algebra.DirectSum.Module
+import Mathlib
 import TauCeti.Algebra.Category.ModuleCat.RepresentationFinite
 import TauCeti.RepresentationTheory.Quiver.AdmissibleIdeal.Basic
 import TauCeti.RingTheory.Semisimple.BasicAlgebra
@@ -52,8 +48,8 @@ universe u
 def IsUniserial (R M : Type u) [Ring R] [AddCommGroup M] [Module R M] : Prop :=
   ∀ U V : Submodule R M, U ≤ V ∨ V ≤ U
 
-/-- A submodule of a uniserial module is uniserial. This elementary API check is proved. -/
-theorem isUniserial_submodule {R M : Type u} [Ring R] [AddCommGroup M] [Module R M]
+-- Sanity check: a submodule of a uniserial module is uniserial.
+example {R M : Type u} [Ring R] [AddCommGroup M] [Module R M]
     (hM : IsUniserial R M) (U : Submodule R M) : IsUniserial R U := by
   intro V W
   simpa only [Submodule.map_le_map_iff_of_injective U.subtype_injective] using
@@ -272,15 +268,18 @@ def IsTame : Prop :=
       ∃ i, ∃ (t : k) (g : (Matrix (Fin d) (Fin d) k)ˣ),
         ∀ a, ρ a * g = g * (F i a).map (Polynomial.eval t)
 
-/-- Crawley-Boevey's tameness theorem; finite representation type is included. -/
-theorem isTame_of_isBiserial [IsAlgClosed k] [FiniteDimensional k A]
-    (hA : IsBiserial A) : IsTame k A := sorry
-
-/-- The special-biserial tame theorem, downstream of the string/band classification. -/
+/-- Layer 6.1: construct tame families from the string/band classification.
+This is an input to the deformation proof of `isTame_of_isBiserial` in Layer 6.2;
+deriving it from that later theorem would reverse the required dependency. -/
 theorem isTame_of_special [IsAlgClosed k] (Q : Type u) [Quiver Q] [Fintype Q]
     [∀ i j : Q, Fintype (i ⟶ j)] (I : Ideal (TauCeti.pathAlgebra k Q)) [I.IsTwoSided]
     (hI : IsSpecialBiserialPresentation I) :
     IsTame k (TauCeti.pathAlgebra k Q ⧸ I) := sorry
+
+/-- Layer 6.2: Crawley-Boevey's biserial tameness theorem, using
+`isTame_of_special` and deformation transfer. Finite representation type is included. -/
+theorem isTame_of_isBiserial [IsAlgClosed k] [FiniteDimensional k A]
+    (hA : IsBiserial A) : IsTame k A := sorry
 
 end Tameness
 

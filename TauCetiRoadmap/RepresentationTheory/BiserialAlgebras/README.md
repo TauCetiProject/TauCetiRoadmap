@@ -24,13 +24,15 @@ Reuse the native path algebra, its path basis and its equivalence between quiver
 
 Reuse the module Jacobson radical, simple modules, projective covers, injective envelopes, finite length and the native representation-finite predicate. Build the uniserial-submodule API: submodules and quotients remain uniserial; a nonzero finite-length uniserial module has simple top and socle; its submodules are precisely its radical powers. Prove invariance of the serial and intrinsic biserial conditions under Morita equivalence, using the lattice equivalence on subobjects and preservation of simple objects and projectives.
 
+`Suggested.lean` gives `IsElementary`, `exists_elementary_presentation` and `IsUniserial`; its proved `example` checks closure under submodules.
+
 Sources: [CB25, §§1.4–1.5, §1.11] for presentations and uniserial modules; [EG71, §§1–2] for the ring setting. The elementary-field presentation is the usual split presentation argument with the split hypothesis supplied directly.
 
 ### 0.2 Tame families, with a usable comparison
 
 For algebraically closed 𝕜, define A to be tame if, for every positive integer d, finitely many A–𝕜[t]-bimodules free of rank d on the right, together with finitely many exceptional modules, contain all d-dimensional indecomposables among their specializations at t = λ. Construct the specialization functor and its comparison with matrices. After choosing a right basis, a family is an algebra map A → Mat_d(𝕜[t]); specialization evaluates every matrix entry. A change of basis is simultaneous conjugation by GL_d(𝕜).
 
-Show that an algebra map A → Mat_d(𝕜) defines an indecomposable module exactly when d > 0 and its commutant has no idempotents other than 0 and 1. This identifies `IsTame` in `Suggested.lean` with the bimodule-family definition. Prove invariance under algebra isomorphism and Morita equivalence, passage to quotient algebras, and the implication representation-finite ⇒ tame. In the Morita argument, account for the finitely many dimension vectors that can occur at fixed total dimension; dimension need not be preserved by the equivalence.
+Show that an algebra map A → Mat_d(𝕜) defines an indecomposable module exactly when d > 0 and its commutant has no idempotents other than 0 and 1. This identifies `IsTame` in `Suggested.lean` with the bimodule-family definition; `MatrixRepresentationIndecomposable` and `MatrixRepresentationIso` express the commutant criterion and change of basis. Prove invariance under algebra isomorphism and Morita equivalence, passage to quotient algebras, and the implication representation-finite ⇒ tame. In the Morita argument, account for the finitely many dimension vectors that can occur at fixed total dimension; dimension need not be preserved by the equivalence.
 
 Rational families over 𝕜[t,f(t)⁻¹] may be used in constructions. Supply the conversion to the preceding definition, allowing finite exceptional parameter values. Counting parameters or giving a set-theoretic parametrization alone is not the target.
 
@@ -48,13 +50,15 @@ Let R be a left and right Artinian ring whose indecomposable projective modules 
 
 is a bijection onto the isomorphism classes of nonzero finitely generated indecomposable left R-modules. The inverse records the top and the composition length. Establish existence of projective covers and finite decomposition for this Artinian-ring setting directly from semiperfectness; an Artin-algebra duality over a commutative coefficient ring is not an extra hypothesis.
 
-Consequently R is representation-finite, with exactly Σᵢ cᵢ indecomposable classes. Include Eisenbud–Griffith's stronger theorem: every left R-module, without a finite-generation assumption, is a direct sum of finite-length uniserial modules. State the right-module version separately. This stronger decomposition theorem is not needed to make the finite classification conditional on a general pure-semisimplicity theorem.
+Consequently R is representation-finite, with exactly Σᵢ cᵢ indecomposable classes. Include Eisenbud–Griffith's stronger theorem: every left R-module, without a finite-generation assumption, is a direct sum of finite-length uniserial modules. State the right-module version separately. The finite classification does not depend on the decomposition theorem for arbitrary modules.
+
+The prototypes use `IsLeftSerial`, `IsNakayama` and `radicalPower`; the theorem targets are `exists_projective_radical_quotient`, `isRepresentationFinite_of_isNakayama` and `exists_uniserial_internalSum`.
 
 Sources: [EG71, Theorem 1.2], together with uniqueness of the radical submodules and projective covers; [CB25, §1.11, theorem on p.52] for the finite-dimensional arbitrary-field specialization. [GR92] provides the broader representation-theoretic context.
 
 ### 1.2 Quivers and relations over arbitrary fields
 
-For a finite quiver Q and admissible I, prove that 𝕜Q/I is Nakayama if and only if every vertex has at most one incoming and at most one outgoing arrow. A connected such Q is a line with consistent orientation, an oriented cycle, or the one-vertex quiver without arrows. The cycle with one vertex is the one-loop quiver.
+For a finite quiver Q and admissible I, prove that 𝕜Q/I is Nakayama if and only if every vertex has at most one incoming and at most one outgoing arrow (`isNakayama_quotient_iff`). A connected such Q is a line with consistent orientation, an oriented cycle, or the one-vertex quiver without arrows. The cycle with one vertex is the one-loop quiver.
 
 Construct the monomial presentation from the projective lengths. For a line 1 → ⋯ → n, the permitted Kupisch data satisfy cₙ = 1, 2 ≤ cᵢ ≤ n−i+1 for i < n, and cᵢ₊₁ ≥ cᵢ−1. For a cycle on n vertices, all cᵢ ≥ 2 and cᵢ₊₁ ≥ cᵢ−1, with indices modulo n. Kill the unique path of length cᵢ starting at i whenever such a path exists. Prove that these relations have the specified projective lengths and recover every connected elementary Nakayama algebra. The cyclic data are identified under cyclic relabelling; on a line use the source-to-sink ordering. The original admissible presentation is monomial as well: factor a shortest nonzero term from a relation, and use nilpotence to invert the remaining scalar-plus-radical factor.
 
@@ -82,7 +86,9 @@ For a bound quiver (Q,I), require at most two incoming and two outgoing arrows a
 
 Define intrinsic biseriality over a ring by requiring, for every finitely generated indecomposable projective on either side, rad P = U+V for uniserial U,V with U∩V zero or simple. Permit U or V to be zero. Prove that every elementary special biserial algebra is biserial, over arbitrary 𝕜, by constructing the two branches of each projective and then passing to the opposite algebra. Prove the inclusions gentle ⇒ string ⇒ special biserial, and elementary Nakayama ⇒ string.
 
-Sources: [WW85, §1], [BR87, §1], [VFCB98, introduction], [S18, §§1.2, 3.1].
+The presentation prototypes are `HasTwoBranches`, `HasUniqueContinuation`, `IsSpecialBiserialPresentation`, `IsMonomialIdeal`, `IsStringPresentation`, `IsQuadraticMonomial` and `IsGentlePresentation`. Intrinsic biseriality uses `HasBiserialRadical`, `IsLeftBiserial` and `IsBiserial`; the implication targets are `isBiserial_of_special` and `isStringPresentation_of_isGentle`.
+
+Sources: [WW85, §1], [BR87, §1], [VFCB98, introduction], [S18, Definitions 1.2, 1.4 and 3.1, Theorem 1.5].
 
 ### 2.2 The binomial-socle reduction
 
@@ -139,7 +145,9 @@ Sources: [CB18, §§8–10, especially Theorems 9.1–9.2 and Lemma 10.2], restr
 
 For every elementary string algebra over arbitrary 𝕜, prove that the string modules and M(b,𝕜[t]/(fʳ)) above form a complete irredundant list of finite-dimensional indecomposables, subject exactly to the word and parameter equivalences in Layer 3.1. No string module is isomorphic to a band module. Return a bijection with the skeleton of the native category of finite indecomposable modules, not just a surjective list of presentations.
 
-For an elementary special biserial algebra, apply Layer 2.2 and add the finite list of nonuniserial indecomposable projective-injectives. Prove that this additional list does not overlap the inflated string/band list. Provide algorithms on a finite bound-quiver presentation to construct the string quotient, enumerate strings of bounded dimension, and enumerate primitive band words up to bounded dimension. Polynomial parameters remain part of the output over arbitrary fields.
+For an elementary special biserial algebra, apply Layer 2.2 and add the finite list of nonuniserial indecomposable projective-injectives. Prove that this additional list does not overlap the inflated string/band list.
+
+For its string quotient and each d ∈ ℕ, prove finiteness of the set of strings of length less than d and of the set of primitive band words of length at most d, modulo the word equivalences of Layer 3.1. After choosing an oriented representative b of a band class, its d-dimensional band modules are parametrized by pairs (f,r), with f monic irreducible, f(0) ≠ 0, r ≥ 1 and length(b)·r·degree(f) = d, subject to the parameter identifications of Layer 3.1. The finite word sets are the input to the family construction in Layer 6.1; the polynomial parameters are not asserted to form a finite set.
 
 As a representation-type criterion, prove that a finite-dimensional string algebra is representation-finite exactly when it has no band; derive the corresponding criterion for the string quotient of a special biserial algebra. The finite-word proof must show that arbitrarily long strings force a repeatable band, using the finite-state restrictions imposed by the admissible monomial relations.
 
@@ -175,11 +183,15 @@ Let 𝕜 be algebraically closed and A basic finite-dimensional. A **bisection**
 
 A bisected presentation has two surjective maps p,q : 𝕜Q → A, with the same vertex idempotents, arrows mapping into rad A, and q(a)p(x)=0 for every bad ax. Choose Q to be the ordinary quiver, so both kernels are admissible. Prove that A is biserial if and only if it has such a presentation. The use of two lift systems is essential: demanding p=q would impose the special-biserial zero-product condition.
 
+The prototypes are `Bisection`, `BisectedPresentation` and `isBiserial_iff_bisected`.
+
 Source: [VFCB98, unnumbered main Theorem].
 
 ### 5.2 The presentation by relations
 
 For each bad ax choose dₐₓ to be zero or a nonzero scalar multiple of a path parallel to a such that dₐₓx is good and the last arrow of the replacement path is different from a. Impose the coefficient compatibility: if dₐₓ=φb and dᵦᵧ=ψa are one-arrow replacements, then φψ≠1. Prove that every admissible ideal containing the relations (a−dₐₓ)x gives a biserial algebra, and that every basic biserial algebra admits a presentation of this form. These displayed relations need not generate the whole admissible ideal; additional relations and a nilpotence bound remain part of the presentation.
+
+For the forward implication, construct the bisected presentation of Layer 5.1 explicitly. Take p to be the quotient map and set q(a)=p(a−dₐₓ) for the unique bad predecessor x of a, or q(a)=p(a) if there is none. Modulo J², replacements of length at least two disappear. The remaining arrow changes are triangular with diagonal one, or two-arrow blocks with determinant 1−φψ. Thus q induces an invertible map on J/J²; together with its unchanged vertex idempotents and radical nilpotence this proves surjectivity and admissibility of its kernel. The prescribed relations give q(a)p(x)=0, so Layer 5.1 proves biseriality even when I has additional relations.
 
 Show how the zero replacement data recover the special-biserial condition. Keep this theorem as a classification of presentations, not a canonical, redundancy-free parametrization of isomorphism classes of all biserial algebras.
 
@@ -191,21 +203,19 @@ Source: [VFCB98, Corollary 3].
 
 ### 6.1 From bands to tame families
 
-Over algebraically closed 𝕜, turn the constructors of Layer 4 into the families of Layer 0.2. At fixed total dimension there are finitely many relevant string words, primitive band words and band sizes. Strings and the extra projective-injectives give finite exceptions; the band parameter λ varies in 𝕜×. Construct the polynomial/rational matrices, verify the relations identically in the parameter and account for the excluded value zero. Conclude that special biserial, string and gentle algebras are tame.
+Over algebraically closed 𝕜, turn the constructors of Layer 4 into the families of Layer 0.2. At fixed total dimension there are finitely many relevant string words, primitive band words and band sizes. Strings and the extra projective-injectives give finite exceptions; the band parameter λ varies in 𝕜×. Construct the polynomial/rational matrices, verify the relations identically in the parameter and account for the excluded value zero. Conclude that special biserial, string and gentle algebras are tame (`isTame_of_special`). This construction is an input to Layer 6.2.
 
 Source: [WW85], with the explicit family construction from [BR87, §1] and [CB18, §1].
 
 ### 6.2 Deformation and the general biserial theorem
 
-Formalize the transfer theorem in the form needed for relations. Let C be a finite-dimensional algebra, X an irreducible affine variety, and f₁,…,fᵣ : X → C regular maps. Put Aₓ = C/(f₁(x),…,fᵣ(x)). If Aₓ₀ is tame and on a dense open subset U all Aₓ are isomorphic to a fixed algebra A, then A is tame. Construct the family of quotient module conditions and the argument transferring one-parameter parametrizations. Quotient dimensions need not be constant on all of X.
+Formalize the transfer theorem in the form needed for relations. Let C be a finite-dimensional algebra, X an irreducible affine variety, and f₁,…,fᵣ : X → C regular maps. Put Aₓ = C/(f₁(x),…,fᵣ(x)). If Aₓ₀ is tame and on a dense open subset U all Aₓ are isomorphic to a fixed algebra A, then A is tame. Construct the family of quotient module conditions and the geometric representation-type argument establishing transfer. Quotient dimensions need not be constant on all of X.
 
-Use the bisected presentation to construct the deformation to special biserial algebras and apply the transfer theorem. Prove the headline result: **every finite-dimensional biserial algebra over an algebraically closed field is tame**, including nonbasic algebras by Morita invariance.
+Use the bisected presentation to construct the deformation to special biserial algebras and apply the transfer theorem. Prove the headline result: **every finite-dimensional biserial algebra over an algebraically closed field is tame** (`isTame_of_isBiserial`), including nonbasic algebras by Morita invariance.
 
-Also state the constant-dimension specialization: if the multiplication law of B lies in the Zariski closure of the GL_d-orbit of the multiplication law of A, and B is tame, then A is tame. This is Geiß's deformation theorem. Supply the affine algebra-law space, its change-of-basis action and the comparison when a relations family has constant dimension. Do not silently replace a relations deformation by a constant-dimension orbit degeneration, and do not assume that the tame locus is open.
+Sources: [CB95, main biserial theorem and Theorem B]. The relations formulation and the biserial application are also recorded in [Schr, Theorems 15.49 and 15.51].
 
-Sources: [CB95, main biserial theorem and Theorem B]; [G95, main theorem]. The relations formulation and the biserial application are also recorded in [Schr, Theorems 15.49 and 15.51].
-
-*Needs:* Layers 0.2, 4 and 5; affine varieties and regular matrix maps. The specialized deformation-transfer interface is owned here; the general tame–wild dichotomy is not a prerequisite assigned to another roadmap.
+*Needs:* Layers 0.2, 4 and 5; affine varieties and regular matrix maps. The specialized relations-transfer interface is owned here.
 
 ## Layer 7: Brauer graph and Brauer tree algebras
 
@@ -227,11 +237,11 @@ Sources: [S18, §§2.1–2.6, Theorems 2.6 and 2.8]; [S15, §2.2].
 
 Over algebraically closed 𝕜, prove that every connected nonsemisimple basic symmetric special biserial algebra is isomorphic to a Brauer graph algebra, reconstructing multiplicities and cyclic orders from its projective paths. Extend to products by adjoining semisimple 𝕜-factors explicitly. This is a characterization of the algebra class; a marked graph reconstruction is separate from any uniqueness claim about all presentations.
 
-A Brauer tree is a connected Brauer graph whose underlying graph is a tree and with at most one vertex of multiplicity greater than one. Prove that a connected Brauer graph algebra is representation-finite exactly when its graph is a Brauer tree. In the forward implication construct a band from a graph cycle or from a path between two distinct vertices of multiplicity greater than one. In the reverse implication rule out bands, and use Layer 4. Recover the Nakayama Brauer stars of Layer 1.3 and the multiplicity-one Brauer lines supplied by the ZigzagPreprojective roadmap.
+A Brauer tree is a connected Brauer graph whose underlying graph is a tree and with at most one vertex of multiplicity greater than one. Prove that a connected Brauer graph algebra is representation-finite exactly when its graph is a Brauer tree. In the forward implication construct a band from a graph cycle or from a path between two distinct vertices of multiplicity greater than one. In the reverse implication rule out bands, and use Layer 4. Recover the Nakayama Brauer stars of Layer 1.3 and the multiplicity-one Brauer lines supplied by [ZigzagPreprojective Layers 1–2](../../ZigzagPreprojective/README.md#layer-1-strict-ordinary-and-skew-zigzag-algebras).
 
 Sources: [S15, Theorem 1.1]; [S18, Theorem 1.8 and Corollary 2.9]; [SW83] for the underlying finite-type criterion. Tameness of all Brauer graph algebras follows from Layer 6.1.
 
-*Needs:* Layers 2, 4 and 6.1; finite permutations, symmetric bilinear forms and path quotients. The construction in 7.1 is independent of algebraic closure. ZigzagPreprojective supplies a comparison example, not the general graph construction.
+*Needs:* Layers 2, 4 and 6.1; finite permutations, symmetric bilinear forms and path quotients. The construction in 7.1 is independent of algebraic closure. ZigzagPreprojective Layers 1–2 supply the strict type-A zigzag algebras, bases and symmetric traces for the Brauer-line comparison.
 
 ## Layer 8: gentle algebras, trivial extensions and cuts
 
@@ -279,7 +289,7 @@ Sources: [CB88], [CB89]; [H21, §1.2.2, Theorems 5.50 and 6.10] for the arbitrar
 Work over an algebraically closed field of characteristic p and a finite group G. A defect group belongs to a block B of 𝕜G. Use the existing block and defect-group objects; do not attach a single defect group to an arbitrary whole group algebra.
 
 1. **Cyclic defect.** If B has a nontrivial cyclic defect group D, construct its Brauer tree and prove its basic algebra is the associated Brauer tree algebra. The number e of edges is the number of simple B-modules and the exceptional multiplicity is (|D|−1)/e. Recover the projective radical branches and the representation-finiteness of B. A defect-zero block is a matrix algebra and is handled separately. Sources: [D66, Theorem 1] for the character/tree data; [J69] for module structure, with [Ku68] treating projectives in the cyclic-Sylow setting; [Zim, §3.1, Theorem 3.2] for the synthesis.
-2. **Dihedral defect.** In characteristic two, prove that blocks with dihedral defect groups are biserial and hence tame. Translate the quiver-and-relation presentations into Layer 5, retaining socle-deformation parameters when they occur. Do not infer special biseriality merely from being a socle deformation of a special biserial algebra. Sources: [E90, the dihedral-type classification]; [ES20, §8 and Theorem 8.1]. Check biseriality from these presentations using Layer 5.
+2. **Dihedral defect.** In characteristic two, prove that blocks with dihedral defect groups are biserial and hence tame. Translate the quiver-and-relation presentations into Layer 5, retaining socle-deformation parameters when they occur. Do not infer special biseriality merely from being a socle deformation of a special biserial algebra. Sources: [E90, the dihedral-type classification]; for blocks with at least two simple modules, [ES20, Theorem 8.1, Theorem 2 and Corollary 3] give the chain strict dihedral type ⇒ generalized dihedral type ⇒ biserial. Treat the one-simple-module presentations from [E90] separately. Check biseriality from the presentations using Layer 5.
 3. **Concrete group algebras.** For a cyclic group C of order pʳ, prove 𝕜C ≅ 𝕜[x]/(x^(pʳ)), with x=g−1, and recover all indecomposables from Layer 1. In characteristic two, for a dihedral group D of order 2ʳ, r≥3, put q=2ʳ⁻² and prove
 
        𝕜D ≅ 𝕜⟨x,y⟩/(x², y², (xy)ᑫ−(yx)ᑫ).
@@ -292,7 +302,7 @@ Work over an algebraically closed field of characteristic p and a finite group G
 
 ### 11.1 Perfect complexes and homotopy words
 
-Construct homotopy strings from nonzero paths of positive length and their formal inverses. Consecutive direct letters have zero composite; consecutive inverse letters satisfy the opposite condition; at a change of direction the meeting terminal or initial arrows are distinct. Include a trivial word at each vertex. Attach an integer degree to one position and propagate degrees: a direct path p : i → j lowers the position degree by one, so right multiplication by p gives the degree-+1 differential Pⱼ → Pᵢ on left projectives. An inverse letter raises it. Construct the differential matrices, prove d²=0, and prove minimality by radical containment.
+Construct homotopy strings from nonzero paths of positive length and their formal inverses. Consecutive direct letters have zero composite; for consecutive inverse letters, the underlying paths composed in reversed traversal order also have zero composite. At a change of direction the meeting terminal or initial arrows are distinct. Include a trivial word at each vertex. Attach an integer degree to one position and propagate degrees: a direct path p : i → j lowers the position degree by one, so right multiplication by p gives the degree-+1 differential Pⱼ → Pᵢ on left projectives. An inverse letter raises it. Construct the differential matrices, prove d²=0, and prove minimality by radical containment.
 
 A homotopy band is a primitive cyclic homotopy word whose degree returns to its starting value, together with a finite-dimensional indecomposable invertible parameter operator. Construct the band complex by gluing one period with this operator. Define word equivalence including inverse reversal, cyclic reindexing, their induced degree changes and inversion of the parameter action. Keep global cohomological shift as part of the datum.
 
@@ -338,9 +348,9 @@ Sources: [PS91] for the original derived-tame result, [BM03] for the explicit cl
 
 This is a sub-roadmap of RepresentationTheory. It owns the serial/biserial predicates, finite-dimensional tame-family interface, word and filtration constructions, the special-biserial classification and homomorphism description, the clannish classification, Brauer graph constructors, and the gentle derived classification. The general biserial tameness proof has its own layer; a string/band classification of all biserial algebras is not asserted.
 
-The general theories of projective covers, Krull–Schmidt decomposition, Auslander–Reiten duality, Morita equivalence, quiver representations, blocks and defect groups remain with their existing owners. No blanket reimplementation of those theories is intended. Full Auslander–Reiten quiver descriptions, derived-equivalence classification of Brauer trees or graphs, surface models, skew-gentle and semilinear clannish algebras, and infinite-dimensional string-module classification are outside this roadmap. Classical clannish algebras themselves are included; “clannish” is not silently replaced by “gentle.”
+The general theories of projective covers, Krull–Schmidt decomposition, Auslander–Reiten duality, Morita equivalence, quiver representations, blocks and defect groups remain with their existing owners. No blanket reimplementation of those theories is intended. Full Auslander–Reiten quiver descriptions, derived-equivalence classification of Brauer trees or graphs, Geiß's general algebra-law degeneration theorem, surface models, skew-gentle and semilinear clannish algebras, and infinite-dimensional string-module classification are outside this roadmap. Classical clannish algebras themselves are included; “clannish” is not silently replaced by “gentle.”
 
-Existing special cases are comparison targets: [StablePeriodicCurved §8.2](../../StablePeriodicCurved/README.md) already specifies truncated-polynomial modules and stable morphisms; [ZigzagPreprojective](../../ZigzagPreprojective/README.md) supplies the type-A zigzag/Brauer-line family. [ModularCharactersAndBlocks](../ModularCharactersAndBlocks/README.md) explicitly leaves cyclic-defect structure and Brauer trees outside its scope; Layer 10 supplies that extension.
+Existing special cases are comparison targets: [StablePeriodicCurved §8.2](../../StablePeriodicCurved/README.md) already specifies truncated-polynomial modules and stable morphisms; [ZigzagPreprojective Layers 1–2](../../ZigzagPreprojective/README.md#layer-1-strict-ordinary-and-skew-zigzag-algebras) supply the type-A zigzag/Brauer-line family. [ModularCharactersAndBlocks](../ModularCharactersAndBlocks/README.md) explicitly leaves cyclic-defect structure and Brauer trees outside its scope; Layer 10 supplies that extension.
 
 ## Exact supplier contracts
 
@@ -363,18 +373,18 @@ Existing special cases are comparison targets: [StablePeriodicCurved §8.2](../.
 | Mathlib `Algebra.TrivSqZeroExt.Basic` | `TrivSqZeroExt`, the trivial square-zero extension of a bimodule, its inclusions and universal maps | Layer 8 specializes it to the dual bimodule |
 | Mathlib homological algebra | `CochainComplex`, `HomotopyCategory`, `DerivedCategory`, projective resolutions and localization | Layer 11 constructs finite-generation/boundedness restrictions and their comparison as needed |
 
-Use existing native constructions wherever their types give these contracts. The specialized predicates and constructors listed as targets above are not assumed as inputs. Neither unpublished sibling roadmaps nor private drafts are dependencies.
+Use existing native constructions wherever their types give these contracts. The specialized predicates and constructors listed as targets above are not assumed as inputs.
 
 ## References
 
 - **[GR92]** P. Gabriel and A. V. Roiter, *Representations of Finite-Dimensional Algebras*, Encyclopaedia of Mathematical Sciences 73, Springer, 1992; paperback 1997. [Publisher](https://link.springer.com/book/9783540537328). General background; Layer 1's ring-level theorem uses the explicit primary locator [EG71].
 - **[EG71]** D. Eisenbud and P. Griffith, *Serial Rings*, J. Algebra 17 (1971), 389–400. Theorems 1.2 and 4.1. [Author PDF](https://eisenbud.github.io/papers/pdfs/1971-001.pdf).
 - **[CB25]** W. Crawley-Boevey, *Representations of Algebras*, lecture notes, final version July 2025. §1.11, pp.48–53, especially the Nakayama criterion and classification on pp.51–52. [Author PDF](https://www.math.uni-bielefeld.de/~wcrawley/25RA/Representations_of_Algebras_final_version_2025-07.pdf).
-- **[F06]** R. Farnsteiner, *Nakayama algebras: Kupisch series and Morita type*, 7 June 2006. Proposition 3, Theorem 4 and Corollary 5. [Author PDF](https://www.math.uni-bielefeld.de/~sek/select/Nakayama-alg1.pdf).
+- **[F06]** R. Farnsteiner, *Nakayama algebras: Kupisch series and Morita type*, 7 June 2006. Proposition 3, Theorem 4 and Corollary 5. [BIREP seminar PDF](https://www.math.uni-bielefeld.de/birep/activities/topics/files/ss06-farnsteiner-nakayama-algebras.pdf), listed in the [seminar collection](https://www.math.uni-bielefeld.de/birep/activities/topics/index.php).
 - **[SW83]** A. Skowroński and J. Waschbüsch, *Representation-finite biserial algebras*, J. Reine Angew. Math. 345 (1983), 172–181. Theorem 1. [DOI](https://doi.org/10.1515/crll.1983.345.172).
 - **[WW85]** B. Wald and J. Waschbüsch, *Tame biserial algebras*, J. Algebra 95 (1985), 480–500. [DOI](https://doi.org/10.1016/0021-8693(85)90119-X).
 - **[BR87]** M. C. R. Butler and C. M. Ringel, *Auslander–Reiten sequences with few middle terms and applications to string algebras*, Comm. Algebra 15 (1987), 145–179. [DOI](https://doi.org/10.1080/00927878708823416).
-- **[Kr91]** H. Krause, *Maps between tree and band modules*, J. Algebra 137 (1991), 186–194. Admissible triples, pp.189–190; Theorem, p.191; proof and enumeration, pp.191–193. [DOI](https://doi.org/10.1016/0021-8693(91)90088-P). [Repository PDF](https://digital.ub.uni-paderborn.de/hsx/download/pdf/42730).
+- **[Kr91]** H. Krause, *Maps between tree and band modules*, J. Algebra 137 (1991), 186–194. Admissible triples, pp.189–190; Theorem, p.191; proof and enumeration, pp.191–193. [DOI](https://doi.org/10.1016/0021-8693(91)90088-P). [Paderborn University Library record](https://digital.ub.uni-paderborn.de/hsx/content/titleinfo/42730) and [repository PDF](https://digital.ub.uni-paderborn.de/hsx/download/pdf/42730).
 - **[CB89M]** W. Crawley-Boevey, *Maps between representations of zero-relation algebras*, J. Algebra 126 (1989), 259–263. [DOI](https://doi.org/10.1016/0021-8693(89)90304-9).
 - **[ABL11]** I. Assem, J. C. Bustamante and P. Le Meur, *Special biserial algebras with no outer derivations*, author preprint dated 25 July 2011. §1, pp.2–3, for the binomial-socle reduction. [Author PDF](https://www.usherbrooke.ca/mathematiques/fileadmin/sites/mathematiques/documents/Recherche/Publications/Rapports_de_recherche/rr105.pdf).
 - **[R75]** C. M. Ringel, *The indecomposable representations of the dihedral 2-groups*, Math. Ann. 214 (1975), 19–34. [DOI](https://doi.org/10.1007/BF01428252).
@@ -383,19 +393,18 @@ Use existing native constructions wherever their types give these contracts. The
 - **[CB18]** W. Crawley-Boevey, *Classification of modules for infinite-dimensional string algebras*, Trans. Amer. Math. Soc. 370 (2018), 3289–3313. Theorems 1.1–1.4, §§4 and 6–10. [Author version](https://www.math.uni-bielefeld.de/~wcrawley/string-revised.pdf).
 - **[VFCB98]** R. Vila-Freyer and W. Crawley-Boevey, *The structure of biserial algebras*, J. London Math. Soc. (2) 57 (1998), 41–54. Main Theorem and Corollary 3. [DOI](https://doi.org/10.1112/S0024610798005821).
 - **[CB95]** W. Crawley-Boevey, *Tameness of biserial algebras*, Arch. Math. 65 (1995), 399–407. [DOI](https://doi.org/10.1007/BF01198070).
-- **[G95]** C. Geiß, *On degenerations of tame and wild algebras*, Arch. Math. 64 (1995), 11–16. [DOI](https://doi.org/10.1007/BF01193544).
 - **[Schr]** J. Schröer, *FD-Atlas*, §§7 and 15; Theorems 15.49 and 15.51 for relations deformations and biserial algebras. [Author PDF](https://www.math.uni-bonn.de/people/schroer/fd-atlas-files/FD_Atlas.pdf).
 - **[S15]** S. Schroll, *Trivial extensions of gentle algebras and Brauer graph algebras*, J. Algebra 444 (2015), 183–200. Theorems 1.1–1.3. [arXiv:1405.6419v3](https://arxiv.org/abs/1405.6419v3).
 - **[S18]** S. Schroll, *Brauer graph algebras*, in *Homological Methods, Representation Theory, and Cluster Algebras*, Springer, 2018. Locators use [arXiv:1612.00061v3](https://arxiv.org/abs/1612.00061v3), especially §§1–3.
 - **[PS91]** Z. Pogorzały and A. Skowroński, *Self-injective biserial standard algebras*, J. Algebra 138 (1991), 491–504. Trivial extensions and derived tameness; see also [S18, Theorem 3.3] and [BDF09, Theorem 2.7].
-- **[H21]** U. Hansper, *Classification of the indecomposable finite dimensional modules of clannish algebras*, doctoral thesis, Bielefeld, December 2021. §1.2.2 and Theorems 5.50 and 6.10; arbitrary fields. [Thesis](https://www.math.uni-bielefeld.de/~wcrawley/hansper-thesis.pdf).
+- **[H21]** U. Hansper, *Classification of the indecomposable finite dimensional modules of clannish algebras*, doctoral thesis, Bielefeld, December 2021; institutional deposit 2022. §1.2.2 and Theorems 5.50 and 6.10; arbitrary fields. [Institutional DOI](https://doi.org/10.4119/unibi/2962952), [thesis PDF](https://www.math.uni-bielefeld.de/~wcrawley/hansper-thesis.pdf).
 - **[BTCB24]** R. Bennett-Tennenhaus and W. Crawley-Boevey, *Semilinear clannish algebras*, Proc. London Math. Soc. 129 (2024), e12637. [DOI](https://doi.org/10.1112/plms.12637). Locators here use [arXiv:2204.12138v3](https://arxiv.org/abs/2204.12138v3), Main Theorem and §§2.8–2.11.
 - **[D66]** E. C. Dade, *Blocks with cyclic defect groups*, Ann. of Math. 84 (1966), 20–48. Theorem 1. [DOI](https://doi.org/10.2307/1970529).
 - **[J69]** G. J. Janusz, *Indecomposable modules for finite groups*, Ann. of Math. 89 (1969), 209–241. [Publisher](https://annals.math.princeton.edu/1969/89-2/p01).
 - **[Ku68]** H. Kupisch, *Projektive Moduln endlicher Gruppen mit zyklischer p-Sylow-Gruppe*, J. Algebra 10 (1968), 1–7.
 - **[Zim]** A. Zimmermann, *Structure of blocks with cyclic defect group and Green correspondence*, lecture notes, §3.1, Theorem 3.2. [Author PDF](https://www.lamfa.u-picardie.fr/alex/anale1.pdf).
 - **[E90]** K. Erdmann, *Blocks of Tame Representation Type and Related Algebras*, Lecture Notes in Mathematics 1428, Springer, 1990. The dihedral-type presentations and tables. [DOI](https://doi.org/10.1007/BFb0084003).
-- **[ES20]** K. Erdmann and A. Skowroński, *Algebras of generalized dihedral type*, Nagoya Math. J. 240 (2020). §8 and Theorem 8.1. [DOI](https://doi.org/10.1017/nmj.2019.1).
+- **[ES20]** K. Erdmann and A. Skowroński, *Algebras of generalized dihedral type*, Nagoya Math. J. 240 (2020). Theorem 2, Corollary 3 and §8, especially Theorem 8.1 for nonlocal dihedral blocks. [DOI](https://doi.org/10.1017/nmj.2019.1).
 - **[BM03]** V. Bekkert and H. A. Merklen, *Indecomposables in derived categories of gentle algebras*, Algebr. Represent. Theory 6 (2003), 285–302. [DOI](https://doi.org/10.1023/A:1025142023594).
 - **[BD17]** I. Burban and Yu. Drozd, *On the derived categories of gentle and skew-gentle algebras: homological algebra and matrix problems*, [arXiv:1706.08358v1](https://arxiv.org/abs/1706.08358v1), 2017. Theorems 6.11, 6.12 and 6.20.
 - **[BDF09]** V. Bekkert, Yu. Drozd and V. Futorny, *Derived tame local and two-point algebras*, J. Algebra 322 (2009), 2433–2448. Definition 1.1 and Theorem 2.7. [Author version](https://imath.kiev.ua/~drozd/two-point.pdf).
