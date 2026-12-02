@@ -223,8 +223,21 @@ pinned here, has the kernel of `θ` for the integers of a complete algebraically
 - Use the supplied maps `θ : A_max → O_C`, `θ : B⁺ → ℂ_p` and `θ : B_dR⁺ → ℂ_p`, with `ξ/p ↦ 0`.
   Prove that the maps out of the quotient and completion presentation agree with these maps.
 
-The route also uses the presentation `B_max = B⁺[1/μ]`. Prove this as a localization property of the supplied
-`B_max`, not a new definition; §7.1(d) records its compatibility with the period `t` constructed in 1.5(a).
+The route also uses the presentation `B_max = B⁺[1/μ]`. Establish it here, before 1.4–1.5, by proving
+`log[ε]=μ·u` with `u∈A_maxˣ`, rather than by invoking the fundamental sequence of 1.5(c).
+For the direct proof, the tilt valuations from 1.1–1.2 give
+`μ^(p−1)=ξ^p b+p a` in `A_inf`; applying `θ` gives `θ(a)=0`, hence `a∈ξA_inf` and
+`μ^(p−1)∈p²A_max`. This includes `p=2`, and implies that `μ` is topologically nilpotent.
+Now use the convergent series
+`u=1+Σ_(n≥2)(−1)^(n+1)μ^(n−1)/n`.
+Its terms have `p`-divisibility at least `2⌊(n−1)/(p−1)⌋−v_p(n)`, which tends to infinity.
+For `p∤n` the terms lie in `μA_max`; for `v_p(n)=k≥1` they lie in `p^k A_max`.
+Thus `u−1` lies in the topologically nilpotent ideal `(p,μ)A_max`, and the geometric series gives its inverse.
+In particular, for `p=2,n=2`, `μ/2∈2A_max`; no odd-prime assumption enters the argument.
+The logarithm series therefore gives the asserted unit relation, and localizing at `log[ε]` is the same as
+localizing at `μ`. This is a property of the supplied `B_max`, not a new carrier definition.
+Section 7.1(d) subsequently compares the route's period `t` with `log[ε]`; it is not needed to establish
+this localization presentation.
 The inclusions and `B_cris` comparisons of §7.1 are theorems between the supplied rings throughout. The original
 source names below identify the proof being ported, not an instruction to retain its separate ring definitions.
 
@@ -583,6 +596,8 @@ For a `ℤ_p`-algebra `B` with an action of `G_p` (or of `ℕ × G_p`), `Γ` act
   `PotentiallyMaxAdmissible ρ` use `F = {Γ}` (fixed by every `g`) and `F` = "near `1`", respectively.
   `D_pcris(T)` is the set of elements of `B_max ⊗ T` fixed for `g` near `1`. These auxiliary predicates make sense
   on the general coefficient modules and actions of the route, without a continuity assumption.
+  `MaxAdmissibleAlong`, `MaxAdmissible` and `PotentiallyMaxAdmissible` are proposed Lean names;
+  their signatures are not yet included in `Suggested.lean` because the period-ring carriers are absent at the pins.
 
   In source-level statements on arbitrary `ℤ_p`-modules and arbitrary filters, use these auxiliary predicates
   explicitly. On rational representations of `(Γ,j)`, unqualified crystalline means the imported comparison-map
@@ -1613,10 +1628,12 @@ ones in use, rather than objects to be identified with newly defined rings. The 
 one of PadicHodgeTheory §0.3, whose uniqueness gives the compatibility with 1.5(b).
 The presentation formulas `ξ^n/n! = (p^n/n!)(ξ/p)^n` and `φ(ξ) ∈ (p,ξ^p)` identify the maps in (c) with the
 supplied ones of PadicPeriodRings §4.1; their basic injectivity and Frobenius-image inclusions are supplier
-results. For (d), `log[ε]` is killed by `θ` and has `φ(log[ε])=p·log[ε]`, while the route's `t` is a unit
-of the supplied `B_max` and a uniformiser of Mathlib's `B_dR⁺`. Thus `log[ε]/t` lies in `B_max∩B_dR⁺` and
-is fixed by `φ`; 1.5(c) makes it a nonzero element of `ℚ_p`. Since `t` is a unit multiple of `pμ`, the
-localization descriptions agree. Part (e) checks that the supplied injective Frobenius has the same
+results. For (d), 1.3 has already proved directly that `log[ε]` is a unit multiple of `μ`, so the
+localization presentation and the invertibility used in 1.4–1.5 are available independently of this step.
+Both `log[ε]` and the route's period `t` are now known to be units of the supplied `B_max` and uniformisers
+of Mathlib's `B_dR⁺`, killed by `θ` and multiplied by `p` under `φ`. Their ratio lies in
+`B_max∩B_dR⁺`, is fixed by `φ`, and 1.5(c) identifies it as a nonzero element of `ℚ_p`.
+This proves only the normalization comparison `t=c·log[ε]`; it does not establish the earlier localization. Part (e) checks that the supplied injective Frobenius has the same
 formula on the presentations; it does not reconstruct the operator.
 (f) An `x ∈ B_max` with `φ(x) = x` lies in `φ(B_max) ⊆ ι(B_cris)`. The ring `B_max^{G_K}` contains
 `ι(B_cris^{G_K}) = K_0` (PadicPeriodRings §4.3), and `φ` maps it injectively and `σ`-semilinearly into

@@ -420,6 +420,17 @@ on `B_max=⋃_(r≥0)t⁻ʳB_max⁺`, with jointly continuous Galois action. Con
 Frobenius on `B_max`. These are the single maximal period carriers for consumers; the additional logarithm
 and associated-graded comparison theory belongs to PadicHodgeTheory §0.5.
 
+For Frobenius injectivity, use the Witt-series realization of the radius-indexed rings in Caruso,
+*An introduction to p-adic period rings*, §3.2.2, pp. 36–37: writing the radius as `r` to distinguish it
+from ShortGRH's element `μ`, Frobenius identifies `A_r` with `A_(pr)` and `B_r⁺` with `B_(pr)⁺`.
+At `r=1`, `A_1=A_max` and `A_p⊆A_1`; the endomorphism is an isomorphism onto this smaller ring followed
+by an injection. Prove this coefficient-expansion identification, then rationalize and localize using
+`φ(t)=pt` to obtain injectivity on `B_max`. An equivalent proof may use the completion of
+`A_inf[φ(ξ)/p]` as the image ring. Do not infer injectivity merely from extending an injective map to a completion.
+This is part of the supplied Frobenius API used by ShortGRH §§7.1(f), 7.2(a), not an assertion that Frobenius
+is surjective on `B_max`.
+
+
 **Ramified maximal periods and the injectivity proof.** On the same general base `K/K₀`, choose a uniformizer
 `π` and compatible `p`-power roots `π^♭`. Form `A_inf,K=O_K⊗_{W(k)}A_inf`, with its Fontaine map to `O_C`,
 and put `v=([π^♭]−π)/π` in `A_inf,K[1/p]`. Construct `A_max,K` as the separated `π`-adic completion of
@@ -585,6 +596,7 @@ The procyclic theorem and finite-`K` core belong to §§0.1 and 1.1–1.5, inclu
 
 ## References
 
+- Xavier Caruso, [An introduction to p-adic period rings](https://arxiv.org/pdf/1908.08424v1), 2019, §3.2.2, pp. 35–37, especially the Frobenius identifications on p. 37.
 - Pierre Colmez, [Espaces de Banach de dimension finie](https://webusers.imj-prg.fr/~pierre.colmez/jussieucorps.pdf); locators use the author-posted copy, §8.4, p. 60, and §8.5, pp. 61–62, especially Remark 8.13 and Proposition 8.14.
 - Pierre Colmez, [Théorie d'Iwasawa des représentations de de Rham d'un corps local](https://webusers.imj-prg.fr/~pierre.colmez/iwasawa-deRham.pdf); locators use the author-posted copy, §III.2, pp. 24–25.
 - Olivier Brinon and Brian Conrad, [CMI summer school notes on p-adic Hodge theory](https://math.stanford.edu/~conrad/papers/notes.pdf), 2009; locators use printed pagination.
