@@ -175,7 +175,13 @@ Use FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P3's fundamental period se
 
 ### 0.5 Maximal periods, logarithms and semistable periods
 
-Define `A_max` as the p-completion of `A_inf[ξ/p]`, `B_max⁺=A_max[1/p]`, `B_max=B_max⁺[1/t]`. For finite `K/K₀` and uniformizer `π`, define the analogous ramified ring from `O_K⊗_(W(k))A_inf` and `([π^♭]−π)/π`. Construct Frobenius on the unramified ring, the maps into `B_dR⁺`, `A_cris→A_max` and `B_max,K⁺≅K⊗_(K₀)B_max⁺`. On ramified coefficients Frobenius is a map to the `σ-base-changed` algebra, unless a compatible coefficient lift is supplied; no Frobenius endomorphism of arbitrary `K` is assumed. Prove compatibility and continuity of these maps (Colmez §8.5, pp.61–62, Remark 8.13).
+Use the `A_max`, `B_max⁺=A_max[1/p]` and `B_max=B_max⁺[1/t]` of PadicPeriodRings §4.1, with their
+Frobenius, Galois action, maps into Mathlib's de Rham carriers and `A_cris→A_max`. Do not define a second set of
+unramified maximal period rings. For finite `K/K₀` and uniformizer `π`, construct the additional ramified ring
+from `O_K⊗_(W(k))A_inf` and `([π^♭]−π)/π`, and prove `B_max,K⁺≅K⊗_(K₀)B_max⁺`, compatibly with the supplied
+maps. On ramified coefficients Frobenius is a map to the `σ-base-changed` algebra, unless a compatible coefficient
+lift is supplied; no Frobenius endomorphism of arbitrary `K` is assumed. Prove compatibility and continuity of
+these maps (Colmez §8.5, pp.61–62, Remark 8.13).
 
 **Checks.**
 
@@ -183,7 +189,10 @@ Define `A_max` as the p-completion of `A_inf[ξ/p]`, `B_max⁺=A_max[1/p]`, `B_m
 - `γ_n(ξ)` maps to `(p^n/n!)(ξ/p)^n`.
 - `ξ∈pA_max` but `ξ∉pA_cris`; reduce the latter to the nonzero class of `p^♭` in the PD presentation modulo p.
 
-Prove `K⊗_(K₀)B_max⁺→B_dR⁺` injective (Colmez Prop. 8.14, p.62, using the `θ_v` expansion on p.60). Deduce injectivity `K⊗_(K₀)B_cris→B_dR`, the associated-graded isomorphism onto `B_HT` for the subspace filtration, and injectivity after taking `Frac(B_cris)` (BC Thm. 9.1.5, p.131; Colmez §8.5, p.62).
+Use the injective maps `K⊗_(K₀)B_max⁺→B_dR⁺` and `K⊗_(K₀)B_cris→B_dR` supplied by PadicPeriodRings §4.1
+(Colmez Prop. 8.14, p.62, using the `θ_v` expansion on p.60). Prove the associated-graded isomorphism onto
+`B_HT` for the subspace filtration and injectivity after taking `Frac(B_cris)` (BC Thm. 9.1.5, p.131;
+Colmez §8.5, p.62).
 
 Construct the additive-valued multiplicative logarithm `λ` on `(O_C^♭)ˣ`: the convergent `log[x]` series on `1+𝔪` and zero on the canonical k̄ˣ lifts. Prove `λ(xy)=λx+λy`, `φλ=pλ`, Galois compatibility, `λ(ε^a)=at` and `λ(y)=log_dR([y]/y^♯)+log(y^♯)` when `y^♯` is algebraic (BC Lemmas 9.2.2, 9.2.7, pp.137,140).
 

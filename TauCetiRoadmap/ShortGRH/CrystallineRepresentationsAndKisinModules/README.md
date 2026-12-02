@@ -40,8 +40,9 @@ result on the standard objects through Layer 7; the objects of Layers 1–6 are 
 the objects that the route's proofs use. The modules `N(L)` of Layer 5, called Kisin modules here, are not identified
 with Breuil–Kisin modules.
 
-Layer 1 builds the period rings: `A_inf`, `A_max`, `B⁺`, `B_max`, `B_dR⁺` and `B_dR`, the period `t`, the fundamental
-exact sequence for `B_max`, and Tate's vanishing theorem with its consequences. Layer 2 studies charts in `A_inf` and
+Layer 1 uses the supplied period rings `A_inf`, `A_max`, `B⁺`, `B_max` and Mathlib's `B_dR⁺` and `B_dR`, proves
+the presentations needed by this route, and constructs the period `t`, the fundamental exact sequence for `B_max`,
+and Tate's vanishing theorem with its consequences. Layer 2 studies charts in `A_inf` and
 their rings, the extension of linear maps to `B⁺`, the existence of Kummer charts, and ratios of periods fixed near `1`.
 Layer 3 imports the crystalline predicate and defines auxiliary `B_max`-admissibility, Hodge–Tate jumps and the linear
 Frobenius, and proves the parts of Fontaine's theory the route needs. Layer 4 treats the local conditions: the rank of
@@ -83,7 +84,7 @@ and `G_ℓ`, `ℚ̄_ℓ`, `ℂ_ℓ` are `G_p`, `ℚ̄_p`, `ℂ_p` for `p = ℓ`.
 | `ε, μ, τ, ξ` | a compatible system of `p`-power roots of unity in `O♭`; `[ε] − 1`, `[ε^{1/p}] − 1`, `μ/τ` | 1.1 |
 | `W(𝔪♭)` | the Witt vectors over `O♭` none of whose coordinates is a unit | 1.1 |
 | `A_max, B⁺, B_max, B_dR⁺` | the period rings | 1.3 |
-| `t, B_dR, Fil^n` | the period with `φ(t) = pt`, `g(t) = χ(g)t`; `Frac(B_dR⁺)`; `t^n B_dR⁺` | 1.5 |
+| `t, B_dR, Fil^n` | the period with `φ(t) = pt`, `g(t) = χ(g)t`; Mathlib's `BDeRham O_C p`; `t^n B_dR⁺` | 1.5 |
 | `(Γ, j), K_Γ` | a group over `G_p` and its field | above |
 | `M_e(ρ(g))` | the matrix of `ρ(g)` in a basis `e` | above |
 | Frobenius for `q`, Weil pair `(s, m)` | `g(x) ≡ x^q` on the integers of `ℚ̄_p`; `s^{−1}` a Frobenius for `p^m` | 1.1, 3.1 |
@@ -202,32 +203,33 @@ pinned here, has the kernel of `θ` for the integers of a complete algebraically
 `New.Period.toWittResidue_smul_of_isFrob`); `Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean`
 (`New.Lift.mu_sq_dvd_smul_mu_sub`)
 
-### 1.3 The rings `A_max`, `B⁺`, `B_max` and `B_dR⁺`
+### 1.3 The supplied period rings and their presentation
 
-*Origin:* definitions and conventions.
+*Origin:* the canonical carriers of Mathlib, PadicPeriodRings and PadicHodgeTheory, with the presentation used by
+[ShortProof] expressed as theorems on those carriers.
 
-- `A_max` is the `p`-adic completion of `A_inf[X]/(pX − ξ)`; write `ξ/p` for the class of `X`. `B⁺ = A_max[1/p]`,
-  `B_max = B⁺[1/μ]`, and `B_dR⁺` is the `ξ`-adic completion of `B⁺`.
-- The monoid `ℕ × G_p` acts on `A_max` and on `B⁺` by ring endomorphisms extending its action on `A_inf`, `(n, g)`
-  acting as `φ^n∘g`; it acts on `B_max` as well, since the images there of the elements `φ^n g(μ)` are units (1.4 (b)).
-  `G_p` acts on `B_dR⁺` by continuity.
-- `θ` extends to a ring map `A_max → O_C` with `ξ/p ↦ 0`, to a `ℚ_p`-algebra map `B⁺ → ℂ_p` and to `B_dR⁺ → ℂ_p`.
+- Use `A_max`, `B_max⁺ = A_max[1/p]` and `B_max = B_max⁺[1/log[ε]]` supplied by PadicPeriodRings §4.1 for
+  `C = ℂ_p`; `B⁺` is notation for this `B_max⁺`. Their Frobenius, Galois actions and maps are the supplied ones.
+  Prove the presentation of this same `A_max` as the `p`-adic completion of `A_inf[X]/(pX − ξ)` by sending
+  `X` to `ξ/p`. Use the regularity of `ξ` modulo `p` from 1.2 to identify the quotient with
+  `A_inf[ξ/p] ⊆ A_inf[1/p]`. This presentation is a theorem, not the definition of a second carrier.
+- Use Mathlib's `BDeRhamPlus O_C p` and `BDeRham O_C p` for `B_dR⁺` and `B_dR`, respectively, with the
+  canonical maps, topology, filtration and Galois action developed by PadicPeriodRings §§1.5, 4.1. Do not define
+  a replacement `B_dR⁺` by completing `B⁺`, or a replacement `B_dR` as its fraction field. Section 1.4(d)
+  proves the `B⁺`-completion presentation on Mathlib's carrier; 1.5(b) proves its fraction-field description.
+- The monoid `ℕ × G_p` acts on the supplied `A_max`, `B⁺` and `B_max` by the supplied commuting Frobenius
+  and Galois actions, with `(n,g)` acting as `φ^n∘g`. Their restrictions to `A_inf` agree with 1.1.
+  Use the supplied `G_p`-action on Mathlib's de Rham rings; no Frobenius endomorphism of `B_dR⁺` is asserted.
+- Use the supplied maps `θ : A_max → O_C`, `θ : B⁺ → ℂ_p` and `θ : B_dR⁺ → ℂ_p`, with `ξ/p ↦ 0`.
+  Prove that the maps out of the quotient and completion presentation agree with these maps.
 
-These are the rings `A_max`, `B⁺_max` and `B_max` of PadicHodgeTheory §0.5, where `B_max` is `B⁺_max[1/t]` for
-Fontaine's `t = log[ε]`. The period `t` of 1.5 (a) is a unit multiple of `pμ` in `A_max`, and Fontaine's `t` is a
-multiple of it by an element of `ℚ_p^×` (the quotient lies in `B_max`, is fixed by `φ`, and lies in `B_dR⁺` because
-`θ` kills Fontaine's `t`, so 1.5 (b), (c) apply); so the two localisations agree. `B_max` plays the part of Fontaine's
-`B_cris` in the route, and `B_dR⁺` is built here as the `ξ`-adic completion of `B⁺`, while the ring `B_dR⁺` of
-PadicPeriodRings §1.5 is built from Mathlib's `BDeRhamPlus`; the route's proofs use no comparison of `B_max` with
-`B_cris`, nor of the two constructions of `B_dR⁺`.
+The route also uses the presentation `B_max = B⁺[1/μ]`. Prove this as a localization property of the supplied
+`B_max`, not a new definition; §7.1(d) records its compatibility with the period `t` constructed in 1.5(a).
+The inclusions and `B_cris` comparisons of §7.1 are theorems between the supplied rings throughout. The original
+source names below identify the proof being ported, not an instruction to retain its separate ring definitions.
 
-**In standard terms.** By 7.1, `A_max`, `B⁺` and `B_max` are the rings `A_max`, `B_max⁺` and `B_max` of
-PadicHodgeTheory §0.5, with the same Frobenius and maps to `B_dR⁺`, the Galois action and `θ` being the unique
-extensions of those of `A_inf`; `B_dR⁺` and `B_dR` are Mathlib's `BDeRhamPlus` and `BDeRham` of `O_C`
-(PadicPeriodRings §1.5), with the same `θ`, Galois action and filtration; and Fontaine's `B_cris` of PadicPeriodRings
-§4.1 sits in `B_max` with `φ(B_max) ⊆ B_cris ⊆ B_max` inside `B_dR`.
-
-*Needs:* 1.1
+*Needs:* 1.1, 1.2; PadicPeriodRings §§1.5, 3, 4.1 (Mathlib's de Rham carriers, the logarithmic period,
+the maximal period rings and their canonical maps, topology, filtration and action).
 
 [ShortProof], `Lib/PadicHodge/PeriodRings/CrystallineRings.lean` (`New.Period.Amax`, `New.Period.Amax.xiDivP`,
 `New.Period.BPlus`, `New.Period.Bmax`, `New.Period.BdRPlus`, `New.Period.actAmax`, `New.Period.actBPlus`,
@@ -237,8 +239,8 @@ extensions of those of `A_inf`; `B_dR⁺` and `B_dR` are Mathlib's `BDeRhamPlus`
 ### 1.4 Structure of the period rings
 
 *Origin:* adapted from Colmez, *Théorie d'Iwasawa des représentations de de Rham d'un corps local* (1998), on the ring
-`A_max`: here with the kernel of `θ` on `B⁺`, the discrete valuation ring `B_dR⁺` built as the `ξ`-adic completion of
-`B⁺`, and a contraction principle for Frobenius-stable subsets of `B⁺`.
+`A_max`: here with the kernel of `θ` on `B⁺`, the `ξ`-adic completion presentation of Mathlib's `B_dR⁺`,
+and a contraction principle for Frobenius-stable subsets of `B⁺`.
 
 *Method of the formal proof:* (b) splits `ξ` into a Teichmüller part and `p` times a unit; the Teichmüller part lies in
 `pA_max`, so after Frobenius it contributes a multiple of `p^p`, and `φ(ξ)` is `p` times a unit. (c) is reduced to
@@ -263,8 +265,11 @@ an element dividing every `a ∈ A_inf` with `θ(φ^{s_j} a) = 0` for all `j`; t
 `θ(φ^{s_j} y) = 0` for all `j`. For `a ∈ A_inf`, `ξ^n | a` in `B⁺` implies `ξ^n | a` in `A_inf`. An element of `B⁺` divisible
 by every power of `ξ − pa` (`a ∈ A_inf`) is `0`.
 
-(d) `B_dR⁺` is a discrete valuation ring with uniformiser `ξ`; `θ : B_dR⁺ → ℂ_p` is onto with kernel `ξB_dR⁺`, and `x` is a
-unit exactly when `θ(x) ≠ 0`.
+(d) On Mathlib's `B_dR⁺`, reuse the discrete valuation ring structure, the surjectivity of `θ`, its kernel
+`ξB_dR⁺` and the unit criterion `θ(x) ≠ 0` supplied by PadicPeriodRings §§1.5, 4.1. Prove that for every `n ≥ 1`
+the natural map `A_inf[1/p]/ξ^n → B⁺/ξ^nB⁺` is bijective, and deduce the canonical identification of the
+`ξ`-adic completion of `B⁺` with this existing `B_dR⁺`, compatibly with `θ` and the Galois action. Use this
+presentation to port completion arguments, rather than retaining a second de Rham ring.
 
 (e) (*contraction*) Let `V ⊆ B⁺` lie in the image of `A_max`, and let `n ≥ 0` and `u ∈ A_inf` be such that every `v ∈ V`
 satisfies `ξ^n v = u·φ(w)` for some `w ∈ V`. Then `p^{n+1} v` lies in the image of `A_inf` for every `v ∈ V`. If `e ∈ A_inf`
@@ -304,9 +309,11 @@ multiple of it into `A_inf`, where `φ` fixes only `ℤ_p`.
 (a) There is `t ∈ A_max`, a unit multiple of `pμ`, with `φ(t) = pt` and `g(t) = χ(g)t` for all `g ∈ G_p`. In `B_dR⁺`, `t` is
 a unit multiple of `ξ`, hence a uniformiser.
 
-(b) Let `B_dR = Frac(B_dR⁺)`, with the action of `G_p`. Then `B_max` embeds `G_p`-equivariantly in `B_dR`. For `n ∈ ℤ` put
-`Fil^n = t^n B_dR⁺`: these are `G_p`-stable, decreasing, `Fil^m·Fil^n ⊆ Fil^{m+n}`, and for `y ∈ B_dR⁺` one has `y ∈ Fil^1`
-exactly when `θ(y) = 0`. There is a `G_p`-equivariant embedding of `ℚ̄_p` in `B_dR⁺` that is a section of `θ`; a nonzero
+(b) Use Mathlib's `B_dR`, with its supplied field structure and Galois action. Prove that the supplied map
+`B_dR⁺ → B_dR` makes it a fraction field of `B_dR⁺`; use this as a property, not a new carrier definition.
+The supplied `B_max → B_dR` is `G_p`-equivariant. For `n ∈ ℤ`, identify the supplied filtration with
+`Fil^n = t^n B_dR⁺`: these are `G_p`-stable, decreasing, `Fil^m·Fil^n ⊆ Fil^{m+n}`, and for `y ∈ B_dR⁺` one has
+`y ∈ Fil^1` exactly when `θ(y) = 0`. There is a `G_p`-equivariant embedding of `ℚ̄_p` in `B_dR⁺` that is a section of `θ`; a nonzero
 element of `ℚ̄_p` lies in `Fil^0` and not in `Fil^1`.
 
 (c) (*fundamental exact sequence*) For every `a ∈ B_max` and `β ∈ B_dR` there is `y ∈ B_max` with `φ(y) − y = a` and
@@ -318,7 +325,7 @@ divisible by `μ`.
 PadicPeriodRings §4.3 states the sequence `0 → ℚ_p → B_cris^{φ=1} → B_dR/Fil⁰ → 0` for `B_cris`; the surjectivity of
 `φ − 1` contained in (c) is not part of it.
 
-**In standard terms.** By 7.1, `B_dR` is Mathlib's `BDeRham` with its filtration, `B_max^{φ=1} = B_cris^{φ=1}`, and
+**In standard terms.** Here `B_dR` is Mathlib's `BDeRham` throughout. By 7.1, `B_max^{φ=1} = B_cris^{φ=1}`, and
 the period `t` of (a) is an element of `ℚ_p^×` times Fontaine's `log[ε]`; the second statement of (c) together with
 its first statement for `a = 0` is the exactness of `0 → ℚ_p → B_cris^{φ=1} → B_dR/B_dR⁺ → 0` of PadicPeriodRings §4.3
 (7.1 (g)).
@@ -1588,64 +1595,50 @@ integers of `E`.
 
 ### 7.1 The period rings
 
-*Origin:* this roadmap's own formulation: the rings of 1.3 and 1.5 compared with those of PadicHodgeTheory §0.5 and
+*Origin:* this roadmap's own formulation: compatibility of the presentations in 1.3–1.5 on the supplied rings of
 PadicPeriodRings §§1.5, 4.1, the inclusions `φ(B_max) ⊆ B_cris ⊆ B_max` inside `B_dR`, the injectivity of `φ` on
 `B_max`, and their consequences for invariants and for the fundamental exact sequence.
 
-*Proof route:* (a) If `p·f = (pX − ξ)·h` in `A_inf[X]`, then `ξh ≡ 0` modulo `p`, and `ξ` is nonzero in the domain
-`A_inf/p = O♭` (1.2 (a), (d)), so `h = ph'` and `f = (pX − ξ)h'`: `A_inf[X]/(pX − ξ)` has no `p`-torsion, and
-`X ↦ ξ/p` maps it isomorphically onto `A_inf[ξ/p] ⊆ A_inf[1/p]`, so the two `p`-adic completions are one ring. Ring
-endomorphisms of `A_max`, and ring maps from `A_max` to `O_C`, are `p`-adically continuous and are determined on
-`A_inf[ξ/p]` by their restriction to `A_inf`, `p` being a non-zero-divisor in the target; so the Frobenius of 1.3 is
-that of PadicHodgeTheory §0.5, and the action of `G_p` and `θ` are the unique extensions of those of `A_inf`. (b) In
-`A_inf[1/p]` and in `B⁺`, `ξ` is a non-zero-divisor and `θ` maps the quotient by `ξ` isomorphically onto `ℂ_p` (1.2
-(b), 1.4 (c)); so the map of (b) is an isomorphism on the graded pieces `ξ^iA_inf[1/p]/ξ^{i+1}` for `i < n`, and
-induction on `n` gives (b). The action of `G_p` on the limit, in 1.3 and in PadicPeriodRings §1.5, extends in both
-cases the action on `A_inf[1/p]`, which preserves `ξA_inf[1/p]`; PadicPeriodRings §1.5 identifies the `ker θ`-adic
-completion of `A_inf[1/p]` with `BDeRhamPlus`, and the lift of `ℚ̄_p` to `B_dR⁺` is unique (PadicHodgeTheory §0.3).
-Writing an element `x` of `A_max` as `Σ_m p^m s_m` with each `s_m` a polynomial in `ξ/p` over `A_inf` gives
-`x = a + (ξ/p)y` with `a ∈ A_inf`, `y ∈ A_max`; iterating, the image of `x` in `B⁺/ξ^nB⁺` is that of an element of
-`p^{1−n}A_inf`, so `A_max → B_dR⁺` is continuous for the canonical topology of PadicPeriodRings §4.1, and it agrees
-with the map of PadicHodgeTheory §0.5, which is continuous and equal to it on `A_inf[ξ/p]`. (c)
-`ξ^n/n! = (p^n/n!)(ξ/p)^n` with `p^n/n! ∈ ℤ_p`, so the envelope of PadicPeriodRings §3 lies in `A_inf[ξ/p]`, which
-gives `A_cris → A_max`; composed with `A_max → B_dR⁺` it is the injective map of PadicPeriodRings §4.1, the two being
-continuous and equal on the envelope. Conversely `φ(ξ) ∈ (p, ξ^p)` (PadicPeriodRings §4.1) and
-`ξ^p/p = (p − 1)!·γ_p(ξ)`, so `φ(ξ/p)` lies in the envelope, and by continuity `φ(A_max) ⊆ A_cris`. (d) `log[ε]` is
-killed by `θ` and has `φ(log[ε]) = p·log[ε]` (PadicPeriodRings §§3, 4.1); `t` is a unit of `B_max` and a uniformiser
-of `B_dR⁺`, so `log[ε]/t` lies in `B_max ∩ B_dR⁺` and is fixed by `φ`; by 1.5 (c) it lies in `ℚ_p`, and it is nonzero.
-As `t` is a unit multiple of `pμ`, `B⁺[1/μ] = B⁺[1/log[ε]]`, and inverting `log[ε]` in (c) gives the statements on
-`B_cris` and `B_max`. (e) If `φ(y) = 0` with `y ∈ B⁺`, then `θ(φ^j y) = 0` for every `j ≥ 1`, so `τ` divides `y` in
-`B⁺` (1.2 (c) with the general clause of 1.4 (c)), and `y/τ` again lies in the kernel since `φ(τ) = μ` is nonzero in
-the domain `B⁺`; so every power of `τ` divides `y`. Modulo `p`, `ξ` is `(ε^{1/p} − 1)^{p−1}`, the image of `τ^{p−1}`,
-so `τ^{p−1} = ξ − pa` with `a ∈ A_inf`, and the last clause of 1.4 (c) gives `y = 0`. On `B_max`, `φ(μ)` is a unit
-(1.4 (b)). (f) An `x ∈ B_max` with `φ(x) = x` lies in `φ(B_max) ⊆ ι(B_cris)`. The ring `B_max^{G_K}` contains
+*Proof route:* (a) Use the quotient presentation proved in 1.3; uniqueness on the dense subalgebra
+`A_inf[ξ/p]` gives compatibility with the supplied maps and actions. (b) Use the quotient and completion
+presentations proved in 1.4(d). Mathlib's de Rham carriers, their action, topology and filtration are already the
+ones in use, rather than objects to be identified with newly defined rings. The lift of `ℚ̄_p` is the supplied
+one of PadicHodgeTheory §0.3, whose uniqueness gives the compatibility with 1.5(b).
+The presentation formulas `ξ^n/n! = (p^n/n!)(ξ/p)^n` and `φ(ξ) ∈ (p,ξ^p)` identify the maps in (c) with the
+supplied ones of PadicPeriodRings §4.1; their basic injectivity and Frobenius-image inclusions are supplier
+results. For (d), `log[ε]` is killed by `θ` and has `φ(log[ε])=p·log[ε]`, while the route's `t` is a unit
+of the supplied `B_max` and a uniformiser of Mathlib's `B_dR⁺`. Thus `log[ε]/t` lies in `B_max∩B_dR⁺` and
+is fixed by `φ`; 1.5(c) makes it a nonzero element of `ℚ_p`. Since `t` is a unit multiple of `pμ`, the
+localization descriptions agree. Part (e) checks that the supplied injective Frobenius has the same
+formula on the presentations; it does not reconstruct the operator.
+(f) An `x ∈ B_max` with `φ(x) = x` lies in `φ(B_max) ⊆ ι(B_cris)`. The ring `B_max^{G_K}` contains
 `ι(B_cris^{G_K}) = K_0` (PadicPeriodRings §4.3), and `φ` maps it injectively and `σ`-semilinearly into
 `ι(B_cris^{G_K}) = K_0`, so it is `K_0`. (g) follows from (b), (d) and (f).
 
-Let `A_cris → A_max` be the map of PadicHodgeTheory §0.5, which sends `γ_n(ξ)` to `(p^n/n!)(ξ/p)^n`, and write `ι` for
+Let `A_cris → A_max` be the map of PadicPeriodRings §4.1, which sends `γ_n(ξ)` to `(p^n/n!)(ξ/p)^n`, and write `ι` for
 it and for the maps it induces after inverting `p` and `log[ε]`.
 
-(a) (*`A_max` and `B⁺`*) `X ↦ ξ/p` identifies the ring `A_max` of 1.3 with the `p`-adic completion of `A_inf[ξ/p]`,
-the ring `A_max` of PadicHodgeTheory §0.5, and `B⁺` with its `B_max⁺ = A_max[1/p]`, compatibly with the maps from
-`A_inf` and with `φ`; the action of `G_p` and the map `θ` of 1.3 are the unique extensions of those of `A_inf` to
-`A_max`, by ring endomorphisms and by a ring map to `O_C`.
+(a) (*the maximal-period presentation*) The quotient presentation of 1.3 identifies the `p`-adic completion of
+`A_inf[X]/(pX − ξ)` with the supplied `A_max`, and its rationalization with `B⁺ = B_max⁺`. The resulting maps
+from `A_inf`, Frobenius, Galois action and `θ` are the supplied structures of PadicPeriodRings §4.1.
 
-(b) (*`B_dR⁺` and `B_dR`*) For every `n ≥ 1` the map `A_inf[1/p]/ξ^n → B⁺/ξ^nB⁺` is bijective. Hence the ring `B_dR⁺`
-of 1.3 is the `ker θ`-adic completion of `A_inf[1/p]`, which is Mathlib's `BDeRhamPlus` of `O_C` (PadicPeriodRings
-§1.5), and `B_dR` is `BDeRham`, by an isomorphism that is the identity on `A_inf[1/p]` and respects `θ`, the action of
-`G_p`, the filtrations `Fil^n = ξ^nB_dR⁺`, the embeddings of `ℚ̄_p` (1.5 (b) and PadicHodgeTheory §0.3) and the maps
-from `A_max` (1.3 and PadicHodgeTheory §0.5).
+(b) (*the de Rham presentation*) The completion identification of 1.4(d) respects the supplied `θ`, action of
+`G_p`, canonical topology and filtration on Mathlib's `BDeRhamPlus O_C p`. Its extension after localization lands
+in Mathlib's `BDeRham O_C p` and agrees with the fraction-field property of 1.5(b). Verify compatibility with
+the supplied embedding of `ℚ̄_p` and with the maps from `A_max`; do not introduce additional period-ring carriers.
 
-(c) (*`A_cris` in `A_max`*) `ι : A_cris → A_max` and `ι : B_cris⁺ → B⁺` are injective and respect `φ`, the action of
-`G_p`, `θ` and the embeddings in `B_dR⁺` (PadicPeriodRings §4.1 and (b)). Moreover `φ(A_max) ⊆ ι(A_cris)` and
-`φ(B⁺) ⊆ ι(B_cris⁺)`.
+(c) (*`A_cris` in `A_max`*) Use the injective maps `ι : A_cris → A_max`, `ι : B_cris⁺ → B⁺` and their
+Frobenius, Galois, `θ` and de Rham compatibilities from PadicPeriodRings §4.1. Verify that their formulas on
+the quotient and completion presentations of 1.3–1.4 agree with the supplied maps. In particular retain the
+supplied inclusions `φ(A_max) ⊆ ι(A_cris)` and `φ(B⁺) ⊆ ι(B_cris⁺)`.
 
-(d) (*`B_max` and `t`*) The period `t` of 1.5 (a) is `c·log[ε]` for some `c ∈ ℚ_p^×`. Hence `B_max = B⁺[1/μ]` is
-`B_max⁺[1/log[ε]]`, the ring `B_max` of PadicHodgeTheory §0.5, with the same `φ` and embedding in `B_dR`, and with the
-action of `G_p` that extends the one of (a); `ι` extends to an injective map `ι : B_cris → B_max` with the same
-compatibilities; and `φ(B_max) ⊆ ι(B_cris)`. Inside `B_dR`: `φ(B_max) ⊆ B_cris ⊆ B_max`.
+(d) (*`B_max` and `t`*) The period `t` of 1.5(a) is `c·log[ε]` for some `c∈ℚ_p^×`. Hence the supplied
+`B_max=B_max⁺[1/log[ε]]` also has the localization presentation `B⁺[1/μ]`, compatibly with its supplied
+Frobenius, embedding in Mathlib's `B_dR` and Galois action. The map from `B_cris` is the supplied injective
+`ι:B_cris→B_max`; retain `φ(B_max)⊆ι(B_cris)`, or inside `B_dR`, `φ(B_max)⊆B_cris⊆B_max`.
 
-(e) (*Frobenius*) `φ` is injective on `B⁺` and on `B_max`.
+(e) (*Frobenius*) The maps on the presentations of `B⁺` and `B_max` agree with the supplied Frobenius;
+reuse its injectivity from PadicPeriodRings §4.1.
 
 (f) (*invariants*) `B_max^{φ=1} = ι(B_cris^{φ=1})` and `B_max^{G_K} = ι(B_cris^{G_K}) = K_0`.
 
@@ -1655,8 +1648,7 @@ first statement for `a = 0`, is the exactness of the `G_p`-equivariant sequence
 (c) for `a ≠ 0`, the surjectivity of `φ − 1` on `B_max` with a prescribed class modulo `B_dR⁺`, is not part of that
 sequence.
 
-*Needs:* 1.2, 1.3, 1.4, 1.5; PadicHodgeTheory §0.3 (Natural topologies and Fontaine's t), §0.5 (Maximal periods,
-logarithms and semistable periods); PadicPeriodRings §1.5 (The topological de Rham period rings), §3 (The principal
+*Needs:* 1.2, 1.3, 1.4, 1.5; PadicHodgeTheory §0.3 (Natural topologies and Fontaine's t); PadicPeriodRings §1.5 (The topological de Rham period rings), §3 (The principal
 Fontaine divided-power envelope), §4.1 (Period carriers and their structure maps), §4.3 (Fixed fields, regularity and
 the fundamental period identity)
 
@@ -1939,8 +1931,9 @@ frame theorems of 5.4 and 5.8 are not identified with Kisin's theorem (FiniteFla
 ## What the library already provides
 
 - Fontaine's map `θ : W(R♭) → R` and its surjectivity: Mathlib `WittVector.fontaineTheta`, `surjective_fontaineTheta`.
-- Definitions of a ring `B_dR⁺` and its localisation `B_dR` by another construction (completion of `W(O♭)[1/p]` along the
-  kernel of `θ`): Mathlib `BDeRhamPlus`, `BDeRham`; the properties of 1.4 (d) and 1.5 are not there.
+- The de Rham carriers used throughout: Mathlib `BDeRhamPlus` and `BDeRham`, the completion of
+  `W(O♭)[1/p]` along the kernel of `θ` and its localization. Their canonical structures are developed by
+  PadicPeriodRings §§1.5, 4.1; the presentations and additional results of 1.4–1.5 are theorems on these carriers.
 
 On Tau Ceti's main branch, later than the revision pinned here:
 
@@ -1965,13 +1958,14 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - Corestriction and Shapiro's lemma for continuous cohomology of profinite groups: ProfiniteCohomology §§6.2, 7.2 (used in
   4.1 (d)).
 - Mathlib's `BDeRhamPlus` and `BDeRham` of `O_C` as the `ker θ`-adic completion of `A_inf[1/p]` and its localisation,
-  with `θ`, the Galois action and the canonical topology: PadicPeriodRings §§1.5, 4.1 (used in 7.1).
+  with `θ`, the Galois action and the canonical topology: PadicPeriodRings §§1.5, 4.1 (used from 1.3 onward).
 - Fontaine's divided-power envelope and the rings `A_cris`, `B_cris⁺`, `B_cris` with `φ`, the estimate
   `φ(ξ) ∈ (p, ξ^p)`, the period `log[ε]` and the injective map to `B_dR`; the functor `D_cris`; the fixed fields
   `B_cris^{G_K} = K_0`, regularity, the crystalline predicate and the fundamental exact sequence: PadicPeriodRings
   §§3, 4.1–4.3 (used in 7.1, 7.2, 7.4).
-- Colmez's rings `A_max`, `B_max⁺`, `B_max` with the map `A_cris → A_max` and the maps to `B_dR⁺`, and the lift of
-  `ℚ̄_p` to `B_dR⁺`: PadicHodgeTheory §§0.3, 0.5 (used in 7.1).
+- Colmez's rings `A_max`, `B_max⁺`, `B_max`, with their actions, Frobenius and the maps from `A_cris` and into
+  Mathlib's de Rham rings: PadicPeriodRings §4.1 (used from 1.3 onward). The lift of `ℚ̄_p` to `B_dR⁺` is
+  supplied by PadicHodgeTheory §0.3.
 - Semilinear descent, Hodge–Tate representations and their fixed spaces, semistable representations, `D_pst` and
   Fontaine's recipe for the Weil–Deligne representation: PadicHodgeTheory §§0.1, 3.3, 3.5, 5.3 (used in 7.3, 7.4).
 - Labelled Hodge–Tate weights and their labels: FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1, R07.P7.2 (used
@@ -2008,7 +2002,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
   these rings, the period `t`, the fundamental exact sequence for `B_max`, Tate's vanishing of `H⁰(U, ℂ_p(i))`,
   Hodge–Tate elimination and the invariants of `B_dR` (Layer 1); the rings themselves are the Witt vectors `W(O♭)` of
   Mathlib's `PreTilt` (1.1), Mathlib's `BDeRhamPlus` and `BDeRham` of `O_C`, and the rings `A_max`, `B_max⁺`, `B_max`
-  of PadicHodgeTheory §0.5 (7.1);
+  supplied by PadicPeriodRings §4.1 (7.1);
 - charts and Kummer charts in `A_inf`, the ring `S_B`, and ratios of periods (Layer 2);
 - `B_max`-admissibility, crystalline and potentially crystalline representations, Hodge–Tate jumps, the linear Frobenius,
   and their properties (Layer 3);
