@@ -128,7 +128,7 @@ noncomputable def MultiDiGraph.randomWalkMatrix [Fintype V]
 /-! # 1.4 Multidigraphs and simple graphs -/
 
 /-- A simple graph as a symmetric multidigraph: one arc per dart. -/
-def SimpleGraph.toMultiDiGraph {V : Type*} [Fintype V] [DecidableEq V]
+def SimpleGraphtoMultiDiGraph {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] : MultiDiGraph V G.Dart where
   vertices := Finset.univ
   edges := Finset.univ
@@ -137,15 +137,15 @@ def SimpleGraph.toMultiDiGraph {V : Type*} [Fintype V] [DecidableEq V]
     intro e _
     simp
 
-theorem SimpleGraph.toMultiDiGraph_adjacencyMatrix {V : Type*} [Fintype V]
+theorem SimpleGraphtoMultiDiGraph_adjacencyMatrix {V : Type*} [Fintype V]
     [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
-    G.toMultiDiGraph.adjacencyMatrix = G.adjMatrix ℕ := by
+    (SimpleGraphtoMultiDiGraph G).adjacencyMatrix = G.adjMatrix ℕ := by
   sorry
 
-theorem SimpleGraph.toMultiDiGraph_isRegularOfDegree {V : Type*} [Fintype V]
+theorem SimpleGraphtoMultiDiGraph_isRegularOfDegree {V : Type*} [Fintype V]
     [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ)
     (h : G.IsRegularOfDegree d) :
-    G.toMultiDiGraph.isRegularOfDegree d := by
+    (SimpleGraphtoMultiDiGraph G).isRegularOfDegree d := by
   sorry
 
 /-! ## Layer 2: Vertex Expansion Theory -/
