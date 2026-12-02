@@ -4,7 +4,7 @@ public import Mathlib
 public import TauCeti.Algebra.Category.ModuleCat.RepresentationFinite
 
 /-!
-# Species and hereditary artinian rings: interface prototypes
+# Species and hereditary artinian rings: target signatures
 
 The roadmap is README.md; this file is not the roadmap. The genuine carriers below
 test an ordered species, its noncommutative tensor-ring presentation, and the

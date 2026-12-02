@@ -95,7 +95,8 @@ Bundle finite species and their representations. Construct relabellings,
 opposites, restrictions to vertex subsets, disconnected components, and
 crushing of parallel arrows. Record induced equivalences of representation
 categories and invariance of dimension vectors under relabelling.
-For species, representations and crushing see [Lemay, Definitions 3.1, 7.2 and 6.3].
+For species and representations see [Lemay, Definitions 3.1 and 7.2]. For
+crushing see [Lemay, journal Definition 6.3, arXiv v1 Definition 5.3].
 
 ### 1.3 Valuations and modulation duality
 
@@ -114,6 +115,7 @@ q(x) = ∑ᵢ dim[𝕜] (Dᵢ)xᵢ² − ∑ᵢ→ⱼ dim[𝕜] (Mⱼᵢ)xᵢx�
 and, for loopless species, prove that its polar form
 q(x+y) − q(x) − q(y) has matrix diag(dᵢ)C. Thus
 q(x) = ½ xᵗ diag(dᵢ)Cx, fixing the factor of two.
+`FieldSpecies.titsForm` evaluates q on real vertex coordinates.
 Compare [Lemay, Definition 7.7]. The polar identity follows by expanding q
 and using both expressions for the ground-field dimension of each arrow.
 
@@ -140,7 +142,13 @@ Set S = ∏ᵢ Dᵢ and M = ⊕ᵢ,ⱼ Mⱼᵢ. Construct the noncommutative ten
 Tₛ(M) = S ⊕ M ⊕ (M ⊗[S] M) ⊕ ⋯, its grading, multiplication and universal
 property. A quotient of a free ring by the additive, scalar-action and
 vertex-idempotent relations is an equivalent construction; identify it with
-the pathwise tensor description. This quotient is `Species.TensorRing`.
+the pathwise tensor description. The free ring on `Species.Generators` has
+vertex coefficients `Species.coefficient` and arrow elements `Species.arrow`.
+Its quotient by `Species.TensorRel` is `Species.TensorRing`. The constructors
+`coefficient_add`, `coefficient_mul`, `orthogonal` and `unit` present the
+vertex ring. The constructor `arrow_add` imposes additivity on each arrow,
+`left_action` and `right_action` impose its endpoint actions, and `left_zero`
+and `right_zero` kill products with coefficients at the wrong vertex.
 [Lemay, Definition 4.5] gives the graded tensor construction.
 
 ### 2.3 The module equivalence
@@ -369,9 +377,11 @@ division-ring construction in §7.3 for the dihedral realizations.
 ### 7.1 The real–complex triangular ring
 
 Take T(ℝ,ℂ;ℂ), where ℂ has its natural left ℂ-action and right ℝ-action.
-Equivalently this is the subring of 2 × 2 complex matrices (r,0;z,w), r real.
+`RealComplexRing` is the carrier of `realTriangularSubring` at ℂ. Its elements
+are the 2 × 2 complex matrices (r,0;z,w) with r real.
 Compute C = ((2,−2),(−1,2)), symmetrizer (1,2), and
-q(a,b) = a² + 2b² − 2ab. Prove that precisely four indecomposables occur:
+q(a,b) = a² + 2b² − 2ab (`complexForm`). Prove that precisely four
+indecomposables occur:
 
 | Dimension vector | Triple, written as a real-linear map X → Y | Endomorphism division ring |
 | --- | --- | --- |
@@ -389,9 +399,10 @@ p. 1228].
 
 ### 7.2 The real–quaternion triangular ring
 
-Take T(ℝ,ℍ;ℍ), with the same conventions. Compute
+Take T(ℝ,ℍ;ℍ), the ring `RealQuaternionRing`, with the same conventions. Compute
 C = ((2,−4),(−1,2)), symmetrizer (1,4), and
-q(a,b) = a² + 4b² − 4ab = (a−2b)². This is infinite type.
+q(a,b) = a² + 4b² − 4ab (`quaternionForm`). The identity `quaternionForm_square`
+gives q(a,b) = (a−2b)², so (2,1) is isotropic. This is infinite type.
 
 Give a direct family, as well as applying the finite-type criterion. For each
 t ∈ ℝ put uₜ = i + tj and take Xₜ = ℝ², Yₜ = ℍ with arrow map
@@ -412,9 +423,11 @@ Translate the right-quaternion action using the opposite ring or conjugation.
 
 Check the invariants of Schofield's example against [Sch87], [Oppermann,
 Remark 6.8] and [Šaroch, §1]: there are two simple classes, five indecomposable
-classes and a cyclic dual dimension sequence (1,2,2,1,3). Construct division
-rings H ⊂ T for which N = ₕTₜ has this **right-dual** sequence, including a
-semilinear period-five isomorphism, and construct the upper triangular ring
+classes and a cyclic dual dimension sequence (1,2,2,1,3). The theorem
+`schofield_dimensionSequence` verifies the insertion criterion of §5.1 for
+this list. Construct division rings H ⊂ T for which N = ₕTₜ has this
+**right-dual** sequence, including a semilinear period-five isomorphism,
+and construct the upper triangular ring
 R = (H,T;0,T). Its opposite supplies our left-module version.
 
 The side of dualization matters for the displayed coordinates. The left-dual
@@ -458,9 +471,11 @@ The original construction uses extensions of simple artinian rings; [Sch85]
 is its unequal-index precursor, and the extra dual conditions are essential
 [DRS, §5, pp. 238–239].
 
-The theorem `dihedral_exists` records the two-sided ring properties, two
-simple classes and m indecomposable classes. The bound m ≥ 4 comes from
-m = ℓ+2 with ℓ ≥ 2. The class counts for m = 2 and m = 3 already occur in the
+The theorem `dihedral_exists` records the two-sided ring properties and counts
+the module classes. There are two simple classes (`SimpleClasses`) and m
+classes of finitely generated indecomposables (`IndecomposableClasses`).
+The bound m ≥ 4 comes from m = ℓ+2 with ℓ ≥ 2. The class counts for m = 2
+and m = 3 already occur in the
 zero-bimodule and one-arrow examples of §2.5. The corollary `schofield_exists`
 specializes the uniform existence theorem to m = 5.
 [GT26, Theorem 1.1] gives another construction for m ≥ 5, with division rings
@@ -562,8 +577,8 @@ this roadmap.
   Algebras*, Axioms **1** (2012), 111–148.
   [Journal text](https://www.mdpi.com/2075-1680/1/2/111).
   Locators above use the journal numbering. In
-  [arXiv:1109.2107v1](https://arxiv.org/abs/1109.2107v1), journal §§3,4,7 are
-  §§2,3,6, and Theorem 7.17 is Theorem 6.17.
+  [arXiv:1109.2107v1](https://arxiv.org/abs/1109.2107v1), journal §§3,4,6,7 are
+  §§2,3,5,6, and Theorem 7.17 is Theorem 6.17.
 - **[DRS]** P. Dowbor, C. M. Ringel and D. Simson, *Hereditary artinian rings
   of finite representation type*, in *Representation Theory II*, LNM **832**
   (1980), 232–241. [Full text](https://noah.nrw/ubbihs/download/pdf/5112196).
