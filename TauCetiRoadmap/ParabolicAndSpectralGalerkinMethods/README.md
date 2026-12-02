@@ -462,9 +462,8 @@ The layers are in build order: each layer needs only earlier layers and the supp
   the bound `‖∂^l (P_N u - u)‖ ≤ N^{l-m} |u|_m` with constant `1` is, in Fourier coefficients,
   the termwise inequality `|k|^{2l} ≤ N^{2(l-m)} |k|^{2m}` for `|k| > N`, which needs no
   supplier and is not restated here (Shen–Tang–Wang, Theorem 2.1, (2.48), pp. 34–35; Canuto et
-  al., (5.1.9)–(5.1.10), p. 270). The open roadmap FastAndNonequispacedFourierTransforms, §5.3,
-  states the estimate with an unspecified constant, in the full norms, for its band
-  `−N ≤ k < N`.
+  al., (5.1.9)–(5.1.10), p. 270). FastAndNonequispacedFourierTransforms §5.3 states the
+  estimate with an unspecified constant, in the full norms, for its band `−N ≤ k < N`.
 - **Maximum norm** (`norm_sub_truncation_sq_le`): for `u` continuous and `m > 1/2`,
   `|u(x) - P_N u(x)|² ≤ 2/(2m - 1) N^{1-2m} ∑ |k|^{2m} |û_k|²`. Shen–Tang–Wang, Theorem 2.2,
   (2.49), p. 35, whose seminorm (2.46), p. 34, is the same coefficient sum with no factor `2π`,
@@ -690,8 +689,8 @@ measures, the monic orthogonal polynomials, their zeros and
 Gauss quadrature are SpecialFunctionsOrthogonalPolynomialsGeneral (§§2.1, 2.2, 5.1, 5.3);
 Bernstein's inequality in the maximum norm is PolynomialInterpolationAndBestApproximation §4.1.
 The trigonometric interpolant on the band −N ≤ k < N and the truncation and interpolation errors
-in the periodic Sobolev norms of integer order m ≥ 1 are the open roadmap
-FastAndNonequispacedFourierTransforms (§§5.2–5.3); Layer 5 uses the symmetric band with halved
+in the periodic Sobolev norms of integer order m ≥ 1 are FastAndNonequispacedFourierTransforms
+§§5.2–5.3; Layer 5 uses the symmetric band with halved
 coefficients at ±N and real orders m > 1/2, and consumes nothing from it.
 [KrylovMethodsAndOrthogonalPolynomials](../KrylovMethodsAndOrthogonalPolynomials/README.md)
 treats Gauss quadrature through the spectral measure of a symmetric matrix and states no estimate
