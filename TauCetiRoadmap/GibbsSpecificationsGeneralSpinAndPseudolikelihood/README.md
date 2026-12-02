@@ -46,10 +46,14 @@ The nearest roadmaps are these:
 - [MathematicalStatisticsAsymptotic](../MathematicalStatisticsAsymptotic/README.md) supplies
   convergence in probability, the multivariate Lindeberg–Feller theorem and the chi-squared
   limit of Gaussian quadratic forms that the coding limit theorems use.
-- MarkovRandomFieldsAndAutoModels (a roadmap of the same family) owns Markov random fields
-  on finite sets of sites, the canonical potential, auto-models, coding sets and the
+- [MarkovRandomFieldsAndAutoModels](../MarkovRandomFieldsAndAutoModels/README.md) owns Markov
+  random fields on finite sets of sites, the canonical potential, auto-models, coding sets and the
   pseudolikelihood in finite volume. Layer 5 here is its infinite-volume and asymptotic
   continuation.
+- [ClassicalErgodicTheory](../ClassicalErgodicTheory/README.md) builds the two-sided stationary
+  Markov shift of a Markov kernel with an invariant probability. Layer 4 takes the existence of
+  the stationary chain of a positive stochastic matrix from it, and adds its uniqueness and its
+  identification with the Gibbs measure of a Markov specification.
 
 The roadmap is a synthesis of several texts. The results of Layers 1–4 are in Georgii, *Gibbs
 Measures and Phase Transitions* (2nd ed., 2011), Chapters 2–4 and 8; those of Layer 5 in
@@ -72,9 +76,10 @@ Layer 5.
 Layer 1 builds the Gibbsian specification of a potential with an a priori measure; every other
 layer uses it. Layer 2 (existence) and Layer 3 (uniqueness) are independent of each other.
 Layer 4 uses only the finite-spin case, through Layer 1's agreement theorem and the
-one-dimensional uniqueness theorem of GibbsMeasuresAndTheIsingModel 3.2. Layer 5 uses Layers 1
-and 3 (for examples where the Gibbs measure is unique) but not Layers 2 and 4; its subsections
-are in proof order, 5.3 depending on 5.2 and 5.4 on 5.2–5.3.
+one-dimensional uniqueness theorem of GibbsMeasuresAndTheIsingModel 3.2, with the two-sided
+Markov shift of ClassicalErgodicTheory 0.3 for the existence of the stationary chain. Layer 5
+uses Layers 1 and 3 (for examples where the Gibbs measure is unique) but not Layers 2 and 4; its
+subsections are in proof order, 5.3 depending on 5.2 and 5.4 on 5.2–5.3.
 
 Each subsection lists its headlines in bold, with the Lean name of `Suggested.lean` in
 parentheses, then the proof route and what it needs, then checks. A *Check* is a computed
@@ -429,15 +434,19 @@ eigenvalue is `1` because `P` is stochastic, and `Matrix.exists_eq_smul_of_mulVe
 uniqueness up to scaling. MarkovChainsAndRenewal 3.2 (on a finite state space every irreducible
 chain has exactly one invariant probability) gives the same `α` in kernel form; the Perron form
 is used here because 4.2 needs the Perron eigenpair of the matrix `Q`, which is not stochastic,
-and the same two Tau Ceti lemmas serve both. The cylinder probabilities on the windows
-`[−n, n]` are a projective family, and Tau Ceti's
-`TauCeti.Measure.exists_isProjectiveLimit_of_countable` gives the measure; uniqueness is the
-π-system of cylinder events.
+and the same two Tau Ceti lemmas serve both. Existence is the special case of
+ClassicalErgodicTheory 0.3, item 3 (Markov shifts) for the Markov kernel
+`κ x = ∑_y P(x, y) δ_y` on the finite set `E` with invariant probability `α`: that item extends
+Tau Ceti's one-sided chain law `TauCeti.Probability.markovChainLaw` to a two-sided stationary
+law on `ℤ → E` with Tau Ceti's `TauCeti.Measure.exists_isProjectiveLimit_of_countable`. Its
+window laws are the prefix laws of the one-sided chain, which
+`TauCeti.Probability.markovChainLaw_map_prefix_apply_singleton` computes as the products (3.3),
+and `toFullShift` carries it to `ChainConfig E`. Uniqueness is the π-system of cylinder events of
+consecutive sites, which generates the product σ-algebra.
 
-*Needs:* Tau Ceti `TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Positive`,
-`TauCeti.MeasureTheory.Measure.ProjectiveLimit.Countable` (or MarkovChainsAndRenewal 3.2 for
-`α`); Mathlib
-`MeasureTheory.IsProjectiveMeasureFamily`.
+*Needs:* ClassicalErgodicTheory 0.3 (item 3); Tau Ceti
+`TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Positive`,
+`TauCeti.Probability.Process.MarkovChain` (or MarkovChainsAndRenewal 3.2 for `α`).
 
 ### 4.2 Markov specifications
 
@@ -576,8 +585,9 @@ the partition function. This is the finite-volume coding identity of MarkovRando
 - **Conditional central limit theorem** (`tendstoInDistribution_codingSum`): for bounded
   measurable vector functions `Y_i` of the spin at `i` and its neighbours, centred under the
   single-site laws, whose conditional covariance sums `V_n` eventually exceed
-  `δ #(C ∩ D_n) I` almost surely, `(R_nᵀ)⁻¹ ∑_{i ∈ C ∩ D_n} Y_i → N(0, I_p)` in law under every
-  Gibbs measure, for any measurable choice `R_n = sq(V_n)` with `R_nᵀ R_n = V_n`.
+  `δ #(C ∩ D_n) I` almost surely for some real `δ > 0`,
+  `(R_nᵀ)⁻¹ ∑_{i ∈ C ∩ D_n} Y_i → N(0, I_p)` in law under every Gibbs measure, for any
+  measurable choice `R_n = sq(V_n)` with `R_nᵀ R_n = V_n`.
 
 *Proof route.* Weak law: condition on the exterior of the finite coding set `C ∩ D_n`; by the
 coding lemma and `IsGibbsFamily`, the `h_i` are then independent, centred and bounded by `M`, so
@@ -756,6 +766,9 @@ Ownership:
 - From DimerModelsAndLozengeTilings Layer 4: `Subshift`, `Specification`, `Specification.IsGibbs`,
   `Specification.IsQuasilocal`, the tail σ-algebra and the convexity and face property of the
   Gibbs set.
+- From ClassicalErgodicTheory 0.3: the two-sided stationary Markov shift, whose finite-state case
+  is the existence half of 4.1; the uniqueness half and the correspondence of 4.2–4.3 are owned
+  here.
 - From MarkovRandomFieldsAndAutoModels: full conditionals and Markov random fields on finite sets
   of sites (its 1.2), the canonical potential (its 2.1), auto-models (its Layer 3) and the
   finite-volume coding identity and pseudolikelihood (its 5.1). This roadmap does not redefine
@@ -799,7 +812,12 @@ Ownership:
   positive eigenvector, unique up to scaling.
 - `TauCeti.Measure.exists_isProjectiveLimit_of_countable`
   (`TauCeti/MeasureTheory/Measure/ProjectiveLimit/Countable.lean`): a projective family of
-  probability measures on a countable product of standard Borel spaces has a projective limit.
+  probability measures on a countable product of standard Borel spaces has a projective limit
+  (the construction of ClassicalErgodicTheory 0.3, item 3).
+- `TauCeti.Probability.markovChainLaw` and
+  `TauCeti.Probability.markovChainLaw_map_prefix_apply_singleton`
+  (`TauCeti/Probability/Process/MarkovChain.lean`): the law on `ℕ → S` of the Markov chain with a
+  given initial law and kernel, and the product form of its prefix laws.
 - `TauCeti.covMatrix` (`TauCeti/Probability/Moments/Covariance.lean`): the covariance matrix of a
   measure on `EuclideanSpace ℝ ι`.
 - `TauCeti.Probability.chiSquaredMeasure` and
@@ -842,7 +860,13 @@ Ownership:
 - 8.1: the chi-squared law of `k` degrees of freedom is a probability measure, as a local
   instance copied in `Suggested.lean`.
 
-### From MarkovRandomFieldsAndAutoModels (roadmap of the same family)
+### From ClassicalErgodicTheory
+
+- 0.3, item 3: the two-sided stationary Markov shift on `ℤ → S` of a Markov kernel on a
+  countable `S` with an invariant probability, whose finite-dimensional laws are the stationary
+  laws of the one-sided chain; with `S = E` finite it is the existence half of 4.1.
+
+### From MarkovRandomFieldsAndAutoModels
 
 - 1.2: the Markov property of full conditionals, which 1.3 matches for the finite-volume laws.
 - 2.1: the canonical potential, through which a positive Markov random field on a finite window

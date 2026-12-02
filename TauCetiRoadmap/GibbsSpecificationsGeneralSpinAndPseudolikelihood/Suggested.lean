@@ -5,6 +5,7 @@ public import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Positive
 public import TauCeti.MeasureTheory.Measure.ProjectiveLimit.Countable
 public import TauCeti.Probability.Distributions.ChiSquared.Basic
 public import TauCeti.Probability.Moments.Covariance
+public import TauCeti.Probability.Process.MarkovChain
 
 /-!
 # Gibbs specifications with general spins, and pseudolikelihood: target signatures
@@ -684,9 +685,9 @@ theorem tendstoInDistribution_codingSum [Countable I] (G : SimpleGraph I)
     (hsq : ∀ A : Matrix (Fin p) (Fin p) ℝ, A.PosDef → (sq A)ᵀ * sq A = A)
     (μ : Measure (FullShift Γ I E)) [IsProbabilityMeasure μ]
     (hμ : IsGibbsFamily (gibbsKernelWith Γ Φ ρ) μ)
-    (hsub : ∃ δ > 0, ∀ᵐ ω ∂μ, ∀ᶠ n in atTop,
+    (hsub : ∃ δ > (0 : ℝ), ∀ᵐ ω ∂μ, ∀ᶠ n in atTop,
       ((∑ i ∈ D n with i ∈ C, TauCeti.covMatrix ((singleSiteLaw Φ ρ i ω.1).map fun y ↦
-        Y i (Function.update ω.1 i y))) - (δ * #{i ∈ D n | i ∈ C}) • 1).PosSemidef) :
+        Y i (Function.update ω.1 i y))) - (δ * (#{i ∈ D n | i ∈ C} : ℝ)) • 1).PosSemidef) :
     TendstoInDistribution
       (fun n (ω : FullShift Γ I E) ↦ WithLp.toLp 2 ((sq (∑ i ∈ D n with i ∈ C,
         TauCeti.covMatrix ((singleSiteLaw Φ ρ i ω.1).map fun y ↦
@@ -873,7 +874,6 @@ end Layer5
 #check @Matrix.PosSemidef
 #check @Matrix.mulVec
 #check @Matrix.vecMul
-#check @MeasureTheory.IsProjectiveMeasureFamily
 #check @MeasureTheory.Measure.bind
 #check @MeasureTheory.Measure.count
 #check @MeasureTheory.Measure.ext_of_generateFrom_of_iUnion
@@ -901,6 +901,8 @@ end Layer5
 #check @Matrix.exists_mulVec_eq_smul_of_pos
 #check @Matrix.exists_eq_smul_of_mulVec_eq_smul
 #check @TauCeti.Measure.exists_isProjectiveLimit_of_countable
+#check @TauCeti.Probability.markovChainLaw
+#check @TauCeti.Probability.markovChainLaw_map_prefix_apply_singleton
 #check @TauCeti.covMatrix
 #check @TauCeti.Probability.chiSquaredMeasure
 #check @TauCeti.Probability.isProbabilityMeasure_chiSquaredMeasure
