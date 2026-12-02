@@ -42,8 +42,9 @@ noncomputable def oneSubZeta (ζ : K) (hζ : IsPrimitiveRoot ζ p) :
       (by sorry)).toRingEquiv).toAdditive.toAddMonoidHom
 
 /-- The descent theorem (README §2.2): the `(x − T)` map, determined by its values on ideals
-coprime to `y`, has kernel exactly `(1 − ζ)` of the class group. -/
-theorem descent_injective (hmon : f.Monic) (ζ : K) (hζ : IsPrimitiveRoot ζ p) :
+coprime to `y`, has kernel exactly `(1 − ζ)` of the class group. `p` is odd: for `p = 2` the norm
+of `y − c` is `c² − f`, whose image `−c²` in `AdjoinRoot f` need not be a square. -/
+theorem descent_injective (hp2 : p ≠ 2) (hmon : f.Monic) (ζ : K) (hζ : IsPrimitiveRoot ζ p) :
     ∃ F : Additive (ClassGroup (CoordRing K p f)) →+
         Additive ((AdjoinRoot f)ˣ ⧸ (powMonoidHom p : (AdjoinRoot f)ˣ →* (AdjoinRoot f)ˣ).range),
       (∀ (𝔞 : Ideal (CoordRing K p f)) (h𝔞 : 𝔞 ∈ nonZeroDivisors (Ideal (CoordRing K p f)))
