@@ -145,10 +145,13 @@ vertex-idempotent relations is an equivalent construction; identify it with
 the pathwise tensor description. The free ring on `Species.Generators` has
 vertex coefficients `Species.coefficient` and arrow elements `Species.arrow`.
 Its quotient by `Species.TensorRel` is `Species.TensorRing`. The constructors
-`coefficient_add`, `coefficient_mul`, `orthogonal` and `unit` present the
-vertex ring. The constructor `arrow_add` imposes additivity on each arrow,
-`left_action` and `right_action` impose its endpoint actions, and `left_zero`
-and `right_zero` kill products with coefficients at the wrong vertex.
+`Species.TensorRel.coefficient_add`, `Species.TensorRel.coefficient_mul`,
+`Species.TensorRel.orthogonal` and `Species.TensorRel.unit` present the vertex
+ring. The constructor `Species.TensorRel.arrow_add` imposes additivity on each
+arrow, `Species.TensorRel.left_action` and `Species.TensorRel.right_action`
+impose its endpoint actions, and `Species.TensorRel.left_zero` and
+`Species.TensorRel.right_zero` kill products with coefficients at the wrong
+vertex.
 [Lemay, Definition 4.5] gives the graded tensor construction.
 
 ### 2.3 The module equivalence
