@@ -708,8 +708,8 @@ def normalFluxJump (M : SimplicialMesh d) (D : Fin M.numCells → Matrix (Fin d)
 `|K| ^ {2/d} ‖f + div(D_K ∇q_K)‖²_{L²(K)} + |K| ^ {1/d} ∑_F ‖[D∇q] · n‖²_{L²(F)}`. -/
 def residualIndicatorSq (M : SimplicialMesh d) (D : Fin M.numCells → Matrix (Fin d) (Fin d) ℝ)
     (f : E d → ℝ) (q : Fin M.numCells → MvPolynomial (Fin d) ℝ) (i : Fin M.numCells) : ℝ :=
-  cellSize (M.cell i) ^ 2 * ∫ x in (M.cell i).closedInterior,
-      (f x + evalₗ d (polyDiv d (polyFlux (D i) (q i))) x) ^ 2 +
+  cellSize (M.cell i) ^ 2 * (∫ x in (M.cell i).closedInterior,
+      (f x + evalₗ d (polyDiv d (polyFlux (D i) (q i))) x) ^ 2) +
     cellSize (M.cell i) * ∑ a, ∫ x in facet (M.cell i) a,
       evalₗ d (normalFluxJump M D q i a) x ^ 2 ∂μHE[d - 1]
 

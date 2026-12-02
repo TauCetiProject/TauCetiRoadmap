@@ -22,17 +22,18 @@ eigenvectors, and a posteriori error control with the adaptive algorithm it driv
   problem, and Γ-convergence of conforming discretizations with convergence of almost minimizers.
 
 The nearest roadmaps are [VariationalMethods](../VariationalMethods/README.md), whose compact form
-pairs, Courant–Fischer principle and Ritz–Galerkin convergence are the qualitative theory that
-this roadmap makes quantitative; GalerkinMethodsAndLagrangeFiniteElements, a family roadmap whose
-meshes, Lagrange spaces, Galerkin solutions and regularity hypothesis this roadmap uses; and
-MixedAndNonconformingFiniteElements, a family roadmap whose Raviart–Thomas spaces carry the
-equilibrated fluxes. [EigenvalueIterations](../EigenvalueIterations/README.md) has the matrix
-analogue of the Rayleigh quotient bound. The roadmap is a multi-source synthesis of Boffi's
-survey in Acta Numerica, Ern–Guermond II, Verfürth's monograph on a posteriori estimates,
-Brenner–Scott, Bartels and the article of Cascón, Kreuzer, Nochetto and Siebert on adaptive
-finite elements (see [References](#references)). Headlines that restate a source result
-cite a theorem, definition, section or equation number with its printed page; corollaries and
-adaptations carry a proof route.
+pairs, Courant–Fischer principle and Ritz–Galerkin convergence are the qualitative theory that this
+roadmap makes quantitative;
+[GalerkinMethodsAndLagrangeFiniteElements](../GalerkinMethodsAndLagrangeFiniteElements/README.md),
+whose meshes, Lagrange spaces, Galerkin solutions and regularity hypothesis this roadmap uses; and
+[MixedAndNonconformingFiniteElements](../MixedAndNonconformingFiniteElements/README.md), whose
+Raviart–Thomas spaces carry the equilibrated fluxes.
+[EigenvalueIterations](../EigenvalueIterations/README.md) has the matrix analogue of the Rayleigh
+quotient bound. The roadmap is a multi-source synthesis of Boffi's survey in Acta Numerica,
+Ern–Guermond II, Verfürth's monograph on a posteriori estimates, Brenner–Scott, Bartels and the
+article of Cascón, Kreuzer, Nochetto and Siebert on adaptive finite elements (see
+[References](#references)). Headlines that restate a source result cite a theorem, definition,
+section or equation number with its printed page; corollaries and adaptations carry a proof route.
 
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry a
 Lean name, each with every conclusion the README attaches to it, and the definitions those
@@ -94,7 +95,8 @@ The layers are in build order: each layer needs only earlier layers and the supp
   infinite-dimensional space `0` lies in the spectrum of a compact `T`, so the disc then
   automatically misses `0`.
 - **Meshes and finite element spaces** are the local copies of
-  GalerkinMethodsAndLagrangeFiniteElements (its Conventions and §§2.1–6.3): `E d`,
+  [GalerkinMethodsAndLagrangeFiniteElements](../GalerkinMethodsAndLagrangeFiniteElements/README.md)
+  (its Conventions and §§2.1–6.3): `E d`,
   `SimplicialMesh d`, `cellDiam`, `cellInball`, `IsShapeRegular`, `HasConnectedStars`,
   `lagrangeSubmoduleW1p0 Ω 2 M k`, `IsGalerkinSolution`.
   Families of meshes cover one fixed open set: `(T n).domainOpens = Ω`.
@@ -660,23 +662,24 @@ piecewise linear obstacle problem, and Γ-convergence of conforming discretizati
 
 It does not own compact form pairs, the min–max principle, monotonicity of Ritz values, or the
 qualitative Ritz–Galerkin convergence with its bounds through the distance from the span of the
-first eigenvectors; those are VariationalMethods §§3.1, 4.4 and 6.1, consumed with their
-definitions copied. The Rayleigh quotient bound for bounded operators with an orthonormal
-eigenbasis is EigenvalueIterations §3.1; 3.1 here is the exact identity for an unbounded form.
-Projection gaps and Γ-convergence with its minimizer theorems are Tau Ceti's. Meshes, Lagrange
-spaces, interpolation, inverse estimates and Galerkin solutions are
-GalerkinMethodsAndLagrangeFiniteElements, and the Raviart–Thomas spaces are
-MixedAndNonconformingFiniteElements; their definitions are copied verbatim. Elliptic regularity
-of eigenfunctions and of the source problem is a hypothesis (3.2). Mesh refinement by
-newest-vertex bisection and its closure estimate are hypotheses of 6.2. The approximation spaces
-of Pietsch in general quasi-normed groups are
-[ApproximationSpaces](../ApproximationSpaces/README.md) (AS-A05, AS-A06); 6.2 defines only the
-one quasi-norm it needs and does not use their theory. The projection-gap vocabulary is
-OperatorTheory [PrincipalAngles](../OperatorTheory/PrincipalAngles/README.md), Part C, implemented
-in Tau Ceti; sin Θ bounds for self-adjoint perturbations are OperatorTheory
-[SpectralSubspacePerturbation](../OperatorTheory/SpectralSubspacePerturbation/README.md) and are
-not used by Layer 2. Epi-convergence in finite dimensions is
-VariationalAnalysisAndMetricRegularity §2.1; Layer 7 works in the weak topology of a normed space.
+first eigenvectors; those are VariationalMethods §§3.1, 4.4 and 6.1, consumed with their definitions
+copied. The Rayleigh quotient bound for bounded operators with an orthonormal eigenbasis is
+EigenvalueIterations §3.1; 3.1 here is the exact identity for an unbounded form. Projection gaps and
+Γ-convergence with its minimizer theorems are Tau Ceti's. Meshes, Lagrange spaces, interpolation,
+inverse estimates and Galerkin solutions are
+[GalerkinMethodsAndLagrangeFiniteElements](../GalerkinMethodsAndLagrangeFiniteElements/README.md),
+and the Raviart–Thomas spaces are
+[MixedAndNonconformingFiniteElements](../MixedAndNonconformingFiniteElements/README.md); their
+definitions are copied verbatim. Elliptic regularity of eigenfunctions and of the source problem is
+a hypothesis (3.2). Mesh refinement by newest-vertex bisection and its closure estimate are
+hypotheses of 6.2. The approximation spaces of Pietsch in general quasi-normed groups are
+[ApproximationSpaces](../ApproximationSpaces/README.md) (AS-A05, AS-A06); 6.2 defines only the one
+quasi-norm it needs and does not use their theory. The projection-gap vocabulary is OperatorTheory
+[PrincipalAngles](../OperatorTheory/PrincipalAngles/README.md), Part C, implemented in Tau Ceti;
+sin Θ bounds for self-adjoint perturbations are OperatorTheory
+[SpectralSubspacePerturbation](../OperatorTheory/SpectralSubspacePerturbation/README.md) and are not
+used by Layer 2. Epi-convergence in finite dimensions is VariationalAnalysisAndMetricRegularity
+§2.1; Layer 7 works in the weak topology of a normed space.
 
 ## Exact supplier contracts
 
@@ -693,7 +696,7 @@ VariationalAnalysisAndMetricRegularity §2.1; Layer 7 works in the weak topology
 
 - §3.1: the Rayleigh quotient bound for bounded operators, as the matrix analogue of 3.1 (prose).
 
-### From GalerkinMethodsAndLagrangeFiniteElements
+### From [GalerkinMethodsAndLagrangeFiniteElements](../GalerkinMethodsAndLagrangeFiniteElements/README.md)
 
 - Conventions: `E`, `evalₗ`, `polynomialsDegLE`, `toOrderL` and `seminorm`, copied verbatim.
 - §1.3: Galerkin orthogonality (1.1).
@@ -707,7 +710,7 @@ VariationalAnalysisAndMetricRegularity §2.1; Layer 7 works in the weak topology
 - §6.1: `IsGalerkinSolution`, copied verbatim (Layers 4–6).
 - §6.3: `HasAdjointH2Regularity`, copied verbatim, and the Aubin–Nitsche bound (3.2).
 
-### From MixedAndNonconformingFiniteElements
+### From [MixedAndNonconformingFiniteElements](../MixedAndNonconformingFiniteElements/README.md)
 
 - Conventions: `PolyField`, `facet`, `facetNormal`, copied verbatim.
 - §4.1: `polyFieldsDegLE`, `polyDiv`, `polyGrad`, `xMul`, `raviartThomas`, `normalComp`, copied
