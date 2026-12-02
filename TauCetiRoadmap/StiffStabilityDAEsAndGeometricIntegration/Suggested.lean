@@ -1,9 +1,7 @@
-module
-
-public import Mathlib
-public import TauCeti.Analysis.Semigroups.GrowthBound
-public import TauCeti.Geometry.Symplectic.Hamiltonian.Flow
-public import TauCeti.Dynamics.Flow.OfLipschitz
+import Mathlib
+import TauCeti.Analysis.Semigroups.GrowthBound
+import TauCeti.Geometry.Symplectic.Hamiltonian.Flow
+import TauCeti.Dynamics.Flow.OfLipschitz
 
 /-!
 # Stiff stability, differential-algebraic equations and geometric integration: target signatures
@@ -49,8 +47,6 @@ vector field to a complexification of the symplectic space, for which this file 
 One declaration is a proved sanity check, not a target: `strangStep_neg_strangStep`. The
 `#check` lines at the end name the Mathlib and Tau Ceti declarations the README cites.
 -/
-
-@[expose] public section
 
 noncomputable section
 
