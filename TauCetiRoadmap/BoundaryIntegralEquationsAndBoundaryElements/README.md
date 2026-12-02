@@ -21,14 +21,14 @@ boundary element methods:
 
 The nearest roadmaps are [PDE](../PDE/README.md), whose trace on Lipschitz domains (§1.6) and
 fundamental solution (§3.4) are the starting point; the family roadmap on second-kind integral
-equations, whose Fredholm theorems in dual systems are applied to the boundary operators; and the
-family roadmap on Galerkin methods and Lagrange finite elements, whose Céa lemma gives the
-single-layer Galerkin bound; and [GeometricMeasureTheory](../GeometricMeasureTheory/README.md),
-whose outer normal and divergence theorem on Lipschitz domains give Green's formula for the
-conormal derivative. The roadmap is a multi-source synthesis of Sauter–Schwab, Kress and
-Ern–Guermond (see [References](#references)). Headlines that restate a source
-result cite a theorem, definition, section or equation number with its printed page; corollaries
-and adaptations carry a proof route.
+equations, whose Fredholm theorems in dual systems are applied to the boundary operators;
+[GalerkinMethodsAndLagrangeFiniteElements](../GalerkinMethodsAndLagrangeFiniteElements/README.md),
+whose Céa lemma gives the single-layer Galerkin bound; and
+[GeometricMeasureTheory](../GeometricMeasureTheory/README.md), whose outer normal and divergence
+theorem on Lipschitz domains give Green's formula for the conormal derivative. The roadmap is a
+multi-source synthesis of Sauter–Schwab, Kress and Ern–Guermond (see [References](#references)).
+Headlines that restate a source result cite a theorem, definition, section or equation number with
+its printed page; corollaries and adaptations carry a proof route.
 
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry a
 Lean name, each with every conclusion the README attaches to it, and the definitions those
@@ -101,8 +101,10 @@ do not use Layer 1, and Layers 4–5 use Layers 1 and 2.
 - **Compact boundaries.** Layers 2–3 take `CompactSpace (frontier Ω)` as an instance, so that
   `C(frontier Ω, ℝ)` carries the sup norm; it follows from boundedness and is stated because the
   carrier needs it.
-- **Galerkin conventions** follow GalerkinMethodsAndLagrangeFiniteElements: best approximation is
-  `Metric.infDist`, coercivity and inf-sup constants are explicit positive reals.
+- **Galerkin conventions** follow
+  [GalerkinMethodsAndLagrangeFiniteElements](../GalerkinMethodsAndLagrangeFiniteElements/README.md):
+  best approximation is `Metric.infDist`, coercivity and inf-sup constants are explicit positive
+  reals.
 - **Integral operators on the boundary** are continuous linear maps `A` with `IsKernelOperator`,
   the definition of SecondKindIntegralEquations (§1.2), copied verbatim.
 
@@ -124,8 +126,8 @@ Definition 3.9), defines the same space through charts. The dual of order −s i
   with 2000 nodes: 19.729, 39.439, 59.129 for m = 1, 2, 3, against 19.739, 39.478, 59.218), the
   value forced by the Fourier characterization.
 - Negative control: the indicator of a half circle has infinite energy at s = 1/2 (the quadrature
-  grows by log 2 per doubling: 26.59, 29.36, 32.13, 34.91) and finite energy at s = 1/4 (15.76,
-  15.96, 16.09, 16.19), so a jump is in the spaces of order below one half only.
+  grows by 4 log 2 ≈ 2.77 per doubling: 26.59, 29.36, 32.13, 34.91) and finite energy at s = 1/4
+  (15.76, 15.96, 16.09, 16.19), so a jump is in the spaces of order below one half only.
 - Comparison with the library's circle energy: `TauCeti.CircleSobolev.slobodeckijEnergy` on the
   circle of length 2π uses the arc distance, Lebesgue measure in one variable and the normalized
   measure in the other. For cos(mθ) at s = 1/2 it is ∫ (1 − cos mh)/h² dh over (−π, π), which is
@@ -363,7 +365,7 @@ The boundary is connected throughout this layer, as in Kress, §6.2, p. 83.
   exterior Dirichlet uniqueness, so it is constant in the domain by the no-jump relation and the
   interior Neumann uniqueness, and φ is constant; Gauss's integral of 2.4 puts 1 in the nullspace.
 
-*Needs:* 2.4, 3.1.
+*Needs:* 2.4, 3.1; SecondKindIntegralEquations §2.1, for the Fredholm alternative.
 
 **Checks.**
 
@@ -527,9 +529,10 @@ a ball containing the closed domain.
   the discrete inf-sup constants are 2.25, 0.883, 0.899, 0.893 for n = 1, 2, 3, 5 and converge to
   the smallest singular value 0.8922; the ratio of the Galerkin error to the best error for
   u = (k^−1.2) is 1.52, 1.30, 1.19, 1.11, 1.06, 1.03 for n = 1, 2, 3, 5, 10, 20, tending to 1.
-- Negative control (eventually, not always): A = I, T = −c vvᵀ with c = 1/v₁² ≈ 1.6444: A + T is
-  injective (its eigenvalue on v is 1 − c ≈ −0.644) but the first Galerkin matrix is 0, singular;
-  the inf-sup constants for n = 2, 3, 10 are 0.25, 0.361, 0.550.
+- Negative control (eventually, not always): on ℓ², A = I, T = −c vvᵀ with c = 1/v₁² = π²/6 ≈
+  1.6449: A + T is injective (its eigenvalue on v is 1 − c ≈ −0.645) but the first Galerkin matrix
+  is 0, singular; the inf-sup constants for n = 2, 3, 10 are 0.25, 0.361, 0.550 (they are
+  |1 − Σ_{k ≤ n} k⁻²|, whatever the truncation).
 - Negative control: T = −A gives A + T = 0, not injective, and no Galerkin equation is solvable
   for u ≠ 0; the injectivity hypothesis cannot be dropped.
 
@@ -579,7 +582,8 @@ Not owned:
 - the Fredholm theorems in dual systems and the compactness of weakly singular kernels on subsets
   of Euclidean space with Lebesgue measure (SecondKindIntegralEquations §§1.3, 2.1);
 - Céa's lemma, Babuška's bound and the discrete inf-sup theory
-  (GalerkinMethodsAndLagrangeFiniteElements §§1.2–1.3);
+  ([GalerkinMethodsAndLagrangeFiniteElements](../GalerkinMethodsAndLagrangeFiniteElements/README.md)
+  §§1.2–1.3);
 - Gårding's inequality for elliptic forms on domains and the Fredholm alternative for elliptic
   boundary value problems (PDE §§4.1, 4.3); 5.3 is the abstract Galerkin statement and does not
   restate them.
@@ -639,7 +643,7 @@ and abstract Galerkin bounds are consumed.
 - §2.1: the first and second Fredholm theorems and the Fredholm alternative in dual systems of
   Banach spaces, for compact operators adjoint in a nondegenerate pairing (3.2, 3.3).
 
-### From GalerkinMethodsAndLagrangeFiniteElements
+### From [GalerkinMethodsAndLagrangeFiniteElements](../GalerkinMethodsAndLagrangeFiniteElements/README.md)
 
 - §1.3: Céa's lemma (5.2) and Babuška's bound (5.3).
 
