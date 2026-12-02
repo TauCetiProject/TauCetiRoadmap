@@ -26,11 +26,15 @@ the word-indexed filtration and reconstruction functors (Layer 3), Brauer half-e
 successor-cycle relations and the reconstruction from a symmetric special-biserial algebra
 (Layer 7), the maximal-path graph and admissible-cut maps (Layer 8), the four clannish word
 types and their parameter rings (Layer 9), the Brauer tree construction for cyclic-defect blocks
-and the explicit dihedral group and bound-quiver algebra presentations (Layer 10),
+and the explicit dihedral-type bound-quiver algebra presentations (Layer 10),
 and graded homotopy words with their projective complexes and rational families
 (Layer 11). Consequently their classification bijections are specified in the README, rather
 than encoded by uninterpreted predicates here. General homotopy categories and complexes are
 already available; the missing derived carriers are the specialized combinatorial constructions.
+
+The dihedral group-algebra presentation in Layer 10 is left in the README as a worked example.
+Its carriers `DihedralGroup`, `MonoidAlgebra`, `FreeAlgebra` and `RingQuot` are available in the
+pinned Mathlib.
 
 `IsElementary` is deliberately stronger than `TauCeti.IsBasic` over a nonclosed field.
 All ordinary modules are left modules. Right-module conditions use the opposite ring.
