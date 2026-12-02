@@ -251,8 +251,10 @@ over ℚ to Sel_(2^∞)(A/K), and the maps the other way given by corestriction 
 1 − c, have composites equal to multiplication by 2 up to finite kernels and cokernels. They respect
 the local Kummer images at every place, so after rationalization they give the identity of coranks.
 No integral decomposition of the Selmer groups is claimed; for odd p the corresponding identity is
-SelmerIwasawaCohomology §4.28. This is `hasTwoInfinitySelmerCorank_baseChange` in `Suggested.lean`.
-(OAI Lemma 2.2, p. 5, and Lemma 9.2, p. 76.)
+SelmerIwasawaCohomology §4.28. When A has complex multiplication by an order in K, A^(k) is
+isogenous to A over ℚ and the identity reads s₂(A/K) = 2s₂(A); CMRankZeroConverse §4.3 proves this
+doubling for every p. This is `hasTwoInfinitySelmerCorank_baseChange` in `Suggested.lean`. (OAI
+Lemma 2.2, p. 5, and Lemma 9.2, p. 76.)
 
 **Checks.**
 
@@ -1454,7 +1456,7 @@ Parts 1–3 over 𝔽₂ are parts (i) and (iii) of 4 for the indicator function
 pp. 70–72; Chaiken 1982 for the all-minors theorem.)
 
 A proof route. For 1, expand f(E + 𝟙) over the subsets of P as in 3.3, with the programmed bits as
-variables and all of them 0 at the base point. Lemma 2.4 kills the cyclic terms and evaluates the
+variables and all of them 0 at the base point. §3.4 kills the cyclic terms and evaluates the
 forest terms; a component with no old vertex contracts to a vertex of label 0 with zero residues,
 killed by (G2); in the remaining components the new vertices disappear by neutral merging (3.1), so
 the term is the contraction of the old vertices along any tree with the induced alignments. For 2,
@@ -2442,15 +2444,15 @@ v_𝔭(D_(q,x)) on both sides; the primes of S and the local term at 2 are cover
 0; and η_x, ε_x are units of Λ[1/2].
 
 For (e): two lifts differ by a multiple of a_∞, which does not change the wedge. Base change along x
-gives C⁺\_(S_F)(𝕋_x)[1/2] ≃ C_x ⊕ Λ[1/2]a_∞[−1] (§4.1(e)), so at a height-one prime 𝔭 of Λ[1/2] the
-sign rule of SelmerIwasawaCohomology §3.14 (torsion in degree two subtracts its length, torsion in
-degree one adds it) gives v_𝔭(u_x) = length (H¹(C_x)/Λ[1/2]·z_(F,x))_𝔭 − length H²(C_x)_𝔭, which is
-≥ 0 by (d). The computation takes place in the fraction field of Λ, inside that of 𝒪 (base change
-along x, §4.1(b)), so u_x lies in the fraction field of Λ. The height-one primes of Λ are (2) and
-the (P) for P irreducible distinguished, and every nonzero element of Λ is a power of 2 times a
-distinguished polynomial times a unit (PadicMeasuresIwasawaAlgebras §4.3). So an element of the
-fraction field without pole at the height-one primes other than (2) lies in Λ[1/2]. Then §2.2
-applies to u ∈ 𝒪[G].
+gives C⁺\_(S_F)(𝕋_x)[1/2] ≃ C_x ⊕ Λ[1/2]a_∞[−1] (the real-place statement of §5.1), so at a
+height-one prime 𝔭 of Λ[1/2] the sign rule of SelmerIwasawaCohomology §3.14 (torsion in degree two
+subtracts its length, torsion in degree one adds it) gives v_𝔭(u_x) = length
+(H¹(C_x)/Λ[1/2]·z_(F,x))_𝔭 − length H²(C_x)_𝔭, which is ≥ 0 by (d). The computation takes place in
+the fraction field of Λ, inside that of 𝒪 (base change along x, §4.1(b)), so u_x lies in the
+fraction field of Λ. The height-one primes of Λ are (2) and the (P) for P irreducible distinguished,
+and every nonzero element of Λ is a power of 2 times a distinguished polynomial times a unit
+(PadicMeasuresIwasawaAlgebras §4.3). So an element of the fraction field without pole at the
+height-one primes other than (2) lies in Λ[1/2]. Then §2.2 applies to u ∈ 𝒪[G].
 
 **Checks.**
 
@@ -2492,7 +2494,7 @@ A proof route:
   H²(G_(ℚ,S_F), V_(h_x)) equals its locally trivial part, which is dual to the locally trivial part
   of H¹(G_(ℚ,S_F), V_(h_x)) through the Weil pairing; the latter lies in H¹_f(ℚ, V_(h_x)) = 0.
   Tate's formula gives dim H¹(G_(ℚ,S_F), V_(h_x)) = 1, as in CMRankZeroConverse §§1.2–1.3. With the
-  real line of §4.1(e) this is the dimension count of (a).
+  real line of the real-place statement of §5.1, this is the dimension count of (a).
 - Specialization of the determinant. Λ_((t)) is a discrete valuation ring with residue field ℚ₂. By
   §4.1(b) the derived fibre of C⁺\_(S_F)(𝕋_x) at t = 0 is C⁺\_(S_F)(T_(h_x)), whose rational
   cohomology is concentrated in degree one with dimension two, the generic rank (§5.2). Tor over the
@@ -3335,11 +3337,11 @@ gap:unramified-change-of-support); this graded model lifts over Λ[G] by splitti
 local augmentation ring and lifting invertible basis changes. The block of q has determinant
 l_(q,0), of residual t-order at most 4: at each of its two places the residual polynomial 1 + a_qθ +
 θ² has t-order 0 when a_q is odd and 2 when a_q is even, since θ ≡ (1 + t)^m with m odd. Eliminate
-all blocks at once by §2.11; the result has the size of C_base, which §4.3 (2) bounds in terms of K,
-augmentation C_base and uniform pole bounds. by s₂(E/K) = 1 and §6.5 (3), C_base ⊗^L ℤ₂ has
-one-dimensional rational H¹ and H², and its torsion length is bounded by the length of the finite
-group Sel_(2^∞)(E/K)/div (SelmerIwasawaCohomology §2.12a), by §6.6 (4) and by c_E at r_i. Apply
-§2.12, with η and the inverse of the eliminated block determinant in the numerator.
+all blocks at once by §2.11; the result has the size of the augmentation C_base, which §4.3 (2)
+bounds in terms of K, together with uniform bounds on the poles. By s₂(E/K) = 1 and §6.5 (3), C_base
+⊗^L ℤ₂ has one-dimensional rational H¹ and H², and its torsion length is bounded by the length of
+the finite group Sel_(2^∞)(E/K)/div (SelmerIwasawaCohomology §2.12a), by §6.6 (4) and by c_E at r_i.
+Apply §2.12, with η and the inverse of the eliminated block determinant in the numerator.
 
 **Checks.**
 
@@ -3492,19 +3494,21 @@ v(L_\*(h)) ≥ 2w(h) + s(h) − C for every parameter h on the filter with L(E^(
 on S itself, and M_ev, η and g depend only on E, the filter and D₀. (OAI Proposition 7.1, p. 53;
 proof pp. 54–55.)
 
-A proof route: OAI pp. 54–55. Existence: by Waldspurger's theorem with character
-(gap:waldspurger-existence-character, gap:flicker-criterion-character), the nonvanishing at D₀ gives
-a genuine cuspidal automorphic representation of Mp₂(𝔸) in the Waldspurger packet whose coefficient
-at D detects L(E^(σD), 1), with nonzero ψ_(D₀)-Whittaker functional. Take spherical vectors outside
-S and the holomorphic weight-3/2 vector at ∞. At p ∈ S, project a vector with nonzero D₀-functional
-to additive frequency D₀ under a large compact upper-unipotent group, then onto the isotypic part of
-a unit character of 2-power order that agrees with the forced action of −1 (OAI p. 54); the
-neighbourhoods of 1 and −1 contribute with the same sign, so the functional stays nonzero.
-MetaplecticAutomorphicForms §7.49 turns this vector into a classical form of level supported on S
-with character ψ of 2-power order; set η = ψχ_(−σ). Restrict the coefficients to the filter by a
-combination of twists by quadratic characters of conductor dividing 8∏_(p ∈ S)p and by principal
-characters (gap:half-integral-twist); this commutes with T(p²) for p ∉ S and fixes a(D₀). Shimura's
-formula (HalfIntegralWeightModularForms §1.1) gives the recurrence, using (ψ/η)(p)(−n/p) = (σn/p).
+A proof route: OAI pp. 54–55. Existence: L(E^(σD₀), 1) ≠ 0, so the existence clause of
+HalfIntegralWeightModularForms §5.6, applied with k = 1 to the newform of E^(−σ) and t = D₀, gives
+an eigenform g₀ of weight 3/2, at some level and character, with Shimura lift that newform and
+a_(g₀)(D₀) ≠ 0. The genuine cuspidal automorphic representation of Mp₂(𝔸) generated by g₀
+(MetaplecticAutomorphicForms §7.49) therefore has a nonzero ψ_(D₀)-Whittaker functional, and its
+coefficient at D detects L(E^(σD), 1). Take spherical vectors outside S and the holomorphic
+weight-3/2 vector at ∞. At p ∈ S, project a vector with nonzero D₀-functional to additive frequency
+D₀ under a large compact upper-unipotent group, then onto the isotypic part of a unit character of
+2-power order that agrees with the forced action of −1 (OAI p. 54); the neighbourhoods of 1 and −1
+contribute with the same sign, so the functional stays nonzero. MetaplecticAutomorphicForms §7.49
+turns this vector into a classical form of level supported on S with character ψ of 2-power order;
+set η = ψχ_(−σ). Restrict the coefficients to the filter by a combination of twists by quadratic
+characters of conductor dividing 8∏_(p ∈ S)p and by principal characters (gap:half-integral-twist);
+this commutes with T(p²) for p ∉ S and fixes a(D₀). Shimura's formula
+(HalfIntegralWeightModularForms §1.1) gives the recurrence, using (ψ/η)(p)(−n/p) = (σn/p).
 Orthogonality to unary theta series is automatic: T(p²) is normal, its eigenvalue on unary series is
 ψ′(p)(1 + p) (§6.3), and |a_p(E)| ≤ 2√p < p + 1 (EllipticCurves Layer 3).
 
@@ -3530,8 +3534,8 @@ on S. Proportionality there gives γ(ξ_D) = ν(D/D₀)ξ_D = z_D^(e−1)ξ_D, w
 - At D = D₀, y_D = 1 and z_D = 1, and both sides of the square identity equal 1.
 
 *Needs:* statement: HalfIntegralWeightModularForms §§0.3–0.4, 1.1 and 4.5–4.6;
-EllipticCurveModularity R29.5; Conventions (L_*, w, s); route: gap:waldspurger-ratio-character,
-gap:flicker-criterion-character and gap:waldspurger-existence-character; gap:half-integral-twist and
+EllipticCurveModularity R29.5; Conventions (L_*, w, s); route: HalfIntegralWeightModularForms §5.6
+(its existence clause); gap:waldspurger-ratio-character; gap:half-integral-twist and
 gap:half-integral-conjugation; MetaplecticAutomorphicForms §7.49; HalfIntegralWeightModularForms
 §§1.1, 4.5 and 4.7; EllipticCurves Layer 3.
 
@@ -3659,8 +3663,8 @@ multiplication by local Atkin–Lehner elements W_Q. Prove:
   the Atkin–Lehner eigenvalue of f_E and c_Q = π(W_Q(∞)) ∈ E(ℚ)_tors. Finally P(zΠ_ℓ) = Fr_ℓ(P(z)).
 
 (OAI Lemma 7.3, proof, pp. 56–59, "The supersingular coefficient function" and "The weighted
-coefficient comparison"; Jetchev–Kane 2011, Lemma 2.2 and Corollary 2.3; Cornut–Jetchev 2013, §§6.4,
-6.6–6.8 and Corollary 4.1.)
+coefficient comparison"; Jetchev–Kane 2011, Lemma 2.2 and Corollary 2.3; Cornut–Jetchev 2013, §§4.6,
+4.8–4.10 and Corollary 4.1, as numbered in the authors' version.)
 
 A proof route: from suppliers this item consumes the class set with stabilizers and the Hecke and
 Atkin–Lehner compatibility for every N prime to ℓ, 2-power levels included
@@ -3676,14 +3680,14 @@ conductor-one statement, the Frobenius statement and the equivariance of P are b
 relative Frobenius Ẽ → Ẽ^(ℓ) has degree ℓ, is an isomorphism on prime-to-ℓ Tate modules respecting
 the level subgroup, and acts on the Dieudonné lattice by a uniformizer (Cornut–Jetchev §4.8). In the
 adelic description of Ψ this is right multiplication by Π_ℓ. The reduction bijection is
-Cornut–Jetchev Corollary 4.1 at conductor one, with §§6.4, 6.7 and 6.8 for the adelic form of the
-Galois action and of reduction. Fixing the CM normalization of the embedding fixes the orientation
-at ℓ, and 𝔫 fixes the orientations at p | N (GrossZagierAndArithmeticHeights §0a.3). The torsor and
-the count follow from QuaternionArithmetic §6.4, with local numbers 2 at split level primes, 1 −
-(K|ℓ) = 2 at ℓ and 1 elsewhere. For P, write π as x ↦ φ([x − ∞]) with φ : J₀(N) → E. T_p(∞) = (p +
-1)∞ for p ∤ N, so π∘T_p = a_p(E)π exactly. π∘w_Q = w_Qπ + c_Q, with c_Q torsion by Manin–Drinfeld
-(EisensteinIdealAndRationalTorsion §7.9). Reduce at 𝔩 using SerreWeightAndLevelOptimisation §2.6,
-and use the Frobenius statement with π defined over ℚ.
+Cornut–Jetchev Corollary 4.1 at conductor one, with Cornut–Jetchev §§4.6 and 4.9–4.10 for the adelic
+form of the Galois action and of reduction. Fixing the CM normalization of the embedding fixes the
+orientation at ℓ, and 𝔫 fixes the orientations at p | N (GrossZagierAndArithmeticHeights §0a.3). The
+torsor and the count follow from QuaternionArithmetic §6.4, with local numbers 2 at split level
+primes, 1 − (K|ℓ) = 2 at ℓ and 1 elsewhere. For P, write π as x ↦ φ([x − ∞]) with φ : J₀(N) → E.
+T_p(∞) = (p + 1)∞ for p ∤ N, so π∘T_p = a_p(E)π exactly. π∘w_Q = w_Qπ + c_Q, with c_Q torsion by
+Manin–Drinfeld (EisensteinIdealAndRationalTorsion §7.9). Reduce at 𝔩 using
+SerreWeightAndLevelOptimisation §2.6, and use the Frobenius statement with π defined over ℚ.
 
 **Checks.**
 
@@ -3855,6 +3859,9 @@ L(E^(D), s) = 1. Prove:
   δ_odd + w(D)} for all D admissible at stage k with w(D) ≤ W lies in 𝒰. Define A_k(D) = 1 if D is
   admissible at stage k and v(a_k(D)) = δ_odd + w(D) < M_k, and A_k(D) = 0 otherwise. If A_k(D) = 1
   then ord_(s=1) L(E^(D), s) = 1, and j(P_D) ≤ w(D) + δ_odd + 2 when δ_odd + w(D) < M_k − 2.
+
+A D with A(D) = 1, for A = A_ev or A = A_k, is a *unit* of A. The identity for v(L_*(σD)) at units
+of A_ev is the *even unit bound*, and the bound on j(P_D) at units of A_k is the *odd unit bound*.
 
 (OAI Lemma 7.5, p. 60; proof pp. 60–61; the lower bounds are stated on p. 60.)
 
@@ -4072,8 +4079,7 @@ Layer 8 uses 1.3 to choose h_* and D_w, takes D₀ as given in 8.1, uses item 5.
 bound, and states the conclusion of item 9.5 as an explicit hypothesis in 8.6–8.10.
 HalfIntegralWeightModularForms supplies the carriers, T(p²), unary theta series, the Shimura
 decomposition and fields of definition, and receives gap:waldspurger-ratio-character,
-gap:flicker-criterion-character, gap:waldspurger-existence-character, gap:half-integral-twist,
-gap:half-integral-U, gap:half-integral-V and gap:half-integral-conjugation.
+gap:half-integral-twist, gap:half-integral-U, gap:half-integral-V and gap:half-integral-conjugation.
 MetaplecticAutomorphicForms supplies the Weil representation, the theta kernel and the
 adelic–classical comparison. QuaternionArithmetic, SerreWeightAndLevelOptimisation §2.6,
 EllipticCurvePeriodsAndModularParametrizations §4.10, ComplexMultiplicationAndExplicitReciprocity
@@ -4157,24 +4163,25 @@ and s(h_x) ≥ 0 bound v(L_\*(h_x)) − 2w(h_x) − s(h_x) by a constant indepen
 If s₂(E) = 0, then L(E, 1) ≠ 0, that is a(E) = 0. (OAI Proposition 9.7, p. 78.)
 
 A proof route: the root number of E is +1 by §0.3, so §1.3 gives D₀ on the filter of 1 with
-L(E^(D₀), 1) ≠ 0, and §§8.1 and 8.6 give an even symbol A on that filter, with its class-group
-tests. If A(1) = 1, §8.6 already gives L(E, 1) ≠ 0. If not, §3.8 gives a minimum seed with at least
-one vertex; in the quadratic case it is the stabilized seed of §3.8(2). Fix b, and to each nonzero
-linear form λ on 𝔽₂^b attach one copy of a neutral packet (§3.10) whose terminals all have
-activation λ. At x ≠ 0 the terminals present form a nonempty union of packets, which §3.9 makes
-partitionable, so its terminal function is nonzero (§3.4); at x = 0 none is present. The moving
-one-symbol form of §3.7, realized through §3.2(3) by primary primes that keep the local classes of
-1, gives a binary family based at h₀ = 1 with A = 1 at every x ≠ 0. The even unit bound of §8.6 at
-those vertices and §5.7 at the base give L(E, 1) ≠ 0. No odd coefficient system and no companion
-field is used.
+L(E^(D₀), 1) ≠ 0, and §§8.1 and 8.6 give an even symbol A on that filter, with the support enlarged
+as §3.2 requires, by primes whose classes generate the class group of F_E. If A(1) = 1, §8.6 already
+gives L(E, 1) ≠ 0. If not, §3.8 gives a minimum seed with at least one vertex; in the quadratic case
+it is the stabilized seed of §3.8(2). Fix b, and to each nonzero linear form λ on 𝔽₂^b attach one
+copy of a neutral packet (§3.10) whose terminals all have activation λ. At x ≠ 0 the terminals
+present form a nonempty union of packets, which §3.9 makes partitionable, so its terminal function
+is nonzero (§3.4); at x = 0 none is present. The moving one-symbol form of §3.7, realized through
+§3.2(3) by primary primes that keep the local classes of 1, gives a binary family based at h₀ = 1
+with A = 1 at every x ≠ 0. The even unit bound of §8.6 at those vertices and §5.7 at the base give
+L(E, 1) ≠ 0. No odd coefficient system and no companion field is used.
 
 *Needs:* statement: §§0.1, 0.2. Route: §§0.3, 1.3, 3.7–3.10, 5.7, 8.1, 8.6, 8.10, 9.0.
 
 ### 9.3 A companion twist with bounded central value
 
-Fix the positive odd-sign filter of §8.2, prepared in this order: the coefficient and class-group
-support of Layer 8 and its unit tests; the genus partner h_* of §8.2; its primes adjoined to the
-support. Call an imaginary quadratic field *exceptional* if it is ℚ(i), ℚ(√−3) or the CM field of E.
+Fix the positive odd-sign filter of §8.2, prepared in this order: the support of Layer 8, enlarged
+as §3.2 requires by primes whose classes generate the class group of F_E, and the even symbols of
+§8.6 on it; the genus partner h_* of §8.2; its primes adjoined to the support. Call an imaginary
+quadratic field *exceptional* if it is ℚ(i), ℚ(√−3) or the CM field of E.
 
 Prove that there are A and C such that every parameter h on this filter with a(E^(h)) = 1 admits a
 negative odd fundamental discriminant k′ with
@@ -4185,14 +4192,19 @@ negative odd fundamental discriminant k′ with
 
 A and C are independent of h and of ω(h). (OAI Lemma 9.8, p. 79.)
 
-A proof route: prepare finitely many even negative-index symbols, one for each total type at the
-class-group support, for both orientations in the quadratic case. In the quadratic case with F ≠ F′,
-use the orientation in which h has nonnegative initial donor balance; swapping the orientation swaps
-the two counts. Insert into k′ a bounded dummy supply of anchors, simple primes, reserves for every
-prepared symbol, donor slack and a fresh ramified prime when needed, realized by §3.2. Absorb h and
-the dummies into the curve and complete k′ by §1.4, with at most A₀ further primes and sign and
-local classes prescribed so that k′ is odd, negative, fundamental and a square at 2Nh. Because E^(h)
-has root number −1 and k′ is negative and a square at every prime of 2Nh, the twist by k′ has root
+A proof route: a frame at the fixed support has finitely many possible rational totals (§3.9). For
+each of them, and in the quadratic case for each orientation of §9.0, fix an even symbol of §8.6 on
+the corresponding filter of negative sign. The total at |hk′| is nonzero, because its sign class at
+2 is that of a negative discriminant; so in the full-torsion case the minimum seed of §3.8(1) has a
+vertex, and in the quadratic case use the stabilized seed of §3.8(2). In the quadratic case with F ≠
+F′, exchanging the orientation exchanges the numbers of donors and of bad vertices of §3.9(2); use
+the orientation in which the primes of h have at least as many donors as bad vertices. Choose by
+§3.2(3) a set Q₀ of new primes, of size bounded independently of h, carrying the anchors, simple
+vertices and label reserves that §3.9 needs for every fixed symbol and, when F ≠ F′, enough further
+donors to cover the reserved donors, the bad vertices in Q₀ and the at most A₀ primes added below.
+Apply §1.4 to the twist of E by h∏Q₀, adding at most A₀ further primes to k′ with sign and local
+classes prescribed so that k′ is odd, negative, fundamental and a square at 2Nh. Because E^(h) has
+root number −1 and k′ is negative and a square at every prime of 2Nh, the twist by k′ has root
 number +1 (§0.6), so §1.4 applies. Then §3.9 makes hk′ partitionable, §0.2 gives s₂(E^(hk′)) = 0,
 and §9.1 (with §9.0(2) if the other orientation was used) gives the bound. A k′ that is odd,
 negative and a square at 2 is ≡ 1 mod 8, so 2 splits in ℚ(√k′); hence ℚ(√k′) is never ℚ(i) or
@@ -4244,21 +4256,25 @@ odd normalization.
 
 With §9.5, §§8.5, 8.6 give at every actual stage (a precision M and a detecting prime ℓ, §8.2) an
 odd symbol of a fixed minimum normalized depth. Fix a nonprincipal ultrafilter on stages. Prove that
-there is a *limit odd symbol*, a graph symbol in the sense of §3.1, such that:
+there is a *limit odd symbol*, a graph symbol (§3.1) over the arithmetic alphabet 𝔄(F_E, S) of §3.2,
+such that:
 
 1. it satisfies the contraction, whole-prime omission, primary-isolation and good-twin rules of
    §8.10;
-2. it has a witness of bounded weight;
-3. at a unit, an advanced enough stage shows a(E^(h)) = 1 and j(P_h) ≤ w(h) + C (§8.6);
+2. it has a witness (§3.3);
+3. at a unit (§8.6), an advanced enough stage shows a(E^(h)) = 1 and j(P_h) ≤ w(h) + C (§8.6);
 4. for every weight bound W and every finite list of divisibility, precision and trace requirements,
    an ultrafilter-large set of stages agrees with the limit symbol on all graph data of weight at
    most W and meets the requirements, with ℓ outside any prescribed finite set.
 
+The *weight* of a graph datum is the number of its split vertices plus half the number of its simple
+vertices; for the datum of a configuration U it is w(U) of §8.7.
+
 The label spaces at a stage have dimension bounded independently of the stage, because ℓ adds at
-most two places in any fixed quadratic field. At each weight bound there are finitely many typed
-graphs and truth tables, and one of them occurs on an ultrafilter-large set; restriction makes these
-choices compatible. Enrichments of the support made later, for the companion of §9.8, are stabilized
-on the same ultrafilter. (OAI §9.5, p. 81.)
+most two places in any fixed quadratic field. At each weight bound there are finitely many frames up
+to isomorphism and finitely many tables of values on them, and one of them occurs on an
+ultrafilter-large set; restriction makes these choices compatible. Enrichments of the support made
+later, for the companion of §9.8, are stabilized on the same ultrafilter. (OAI §9.5, p. 81.)
 
 *Needs:* statement: §§3.1, 8.10. Route: §§8.2, 8.5, 8.6, 9.5; Mathlib `Ultrafilter`,
 `Filter.hyperfilter`.
@@ -4266,29 +4282,30 @@ on the same ultrafilter. (OAI §9.5, p. 81.)
 ### 9.7 A nonempty K-split witness in the full-torsion case
 
 Suppose E(ℚ)[2] ≅ (ℤ/2)². Let k be a negative parameter, a square at every prime of 2N, prime to the
-fixed support and to the primes ramified in ℚ(E[8]), with L(E^(k), 1) ≠ 0 and k a unit of a fixed
-even symbol for E; put K = ℚ(√k). Let S₀ contain the fixed support, the primes dividing 2Nk and
-primes whose classes generate Cl(K). Prove that on the positive filter of 1 that is a square at S₀
-there is an even unit test A^K on nonempty products D of primes split in K such that:
+fixed support and to the primes ramified in ℚ(E[8]), with L(E^(k), 1) ≠ 0 and k a unit (§8.6) of a
+fixed even symbol A_ev for E; put K = ℚ(√k). Let S₀ contain the fixed support, the primes dividing
+2Nk and primes whose classes generate Cl(K). Prove that on the positive filter of 1 that is a square
+at S₀ there is a function A^K with values in 𝔽₂ on nonempty products D of primes split in K,
+depending only on the graph datum of D over the arithmetic alphabet 𝔄(K, S₀) of §3.2, such that:
 
 1. A^K has a nonempty witness;
-2. A^K satisfies the oriented split contraction rule and primary isolation over K, for contractions
-   with nonempty output;
+2. A^K satisfies the contraction rule (G1) of §3.1 for the oriented bits between split vertices and
+   the isolation rule (G2) for primary vertices (§3.2), for contractions with nonempty output;
 3. A^K(D) = 1 implies L(E^(kD), 1) ≠ 0 and v(L_*(kD)) ≤ 2ω(D) + C_k.
 
 (OAI Lemma 9.12, p. 82.)
 
 A proof route: let g be the even form of §8.1 for E^(k), normalized so that a(1) = 1, with ψ/η =
 χ₋₄; nonzero weight-3/2 spaces in this normalization have even character, so ψ is even and η is odd.
-If its ordinary even test has a nonempty K-split witness, use it. Otherwise exact ratios give
-v(a(D)) ≥ ω(D) at nonempty K-split D, with equality nowhere, so v(a(D)) ≥ ω(D) + 1. Prove the trace
-congruence a_p(E^(k)) ≡ p + 1 mod 8 for every good K-split p outside S₀, by testing the H_p trace at
-a Frobenius lift against a fresh matched K-split prime and using §3.12. Then the further-divided
-forms ¼(B_U − Σ_J B_U[J]Θ_J) are integral (§8.7, §3.12), §8.8 applies to their module, and one fresh
-K-split trace at coefficient 1 reads the deeper bit (2^(−ω(D)−1) a(D) with its phase removed)
-modulo 2. Contraction comes from §8.9 and isolation from t(1) = 0. For the witness, K is not
-contained in ℚ(E[8]) because of its fresh ramification, so Chebotarev gives a good prime p inert in
-K and trivial on E[8]; then p ≡ 1 mod 8 and a_p(E^(k)) ≡ −2 mod 8, the test of t(Fr_p)² at
+If A_ev has a witness among nonempty products of primes split in K, use it. Otherwise exact ratios
+give v(a(D)) ≥ ω(D) at nonempty K-split D, with equality nowhere, so v(a(D)) ≥ ω(D) + 1. Prove the
+trace congruence a_p(E^(k)) ≡ p + 1 mod 8 for every good K-split p outside S₀, by testing the H_p
+trace at a Frobenius lift against a fresh matched K-split prime and using §3.12. Then the
+further-divided forms ¼(B_U − Σ_J B_U[J]Θ_J) are integral (§8.7, §3.12), §8.8 applies to their
+module, and one fresh K-split trace at coefficient 1 reads the deeper bit (2^(−ω(D)−1) a(D) with its
+phase removed) modulo 2. Contraction comes from §8.9 and isolation from t(1) = 0. For the witness, K
+is not contained in ℚ(E[8]) because of its fresh ramification, so Chebotarev gives a good prime p
+inert in K and trivial on E[8]; then p ≡ 1 mod 8 and a_p(E^(k)) ≡ −2 mod 8, the test of t(Fr_p)² at
 coefficient 1 is (a_p(E^(k)) − 1 − p)/4 ≡ 1 mod 2, and a fresh prime realizing Fr_p² is split in K
 and on the filter.
 
@@ -4444,9 +4461,9 @@ V_S(F); `MvPolynomial.restrictDegree`, `MvPolynomial.evalᵢ`, `MvPolynomial.ran
 `Matrix.det_updateRow_add`, `Matrix.det_permute`, `Matrix.det_fromBlocks_zero₂₁` and
 `Matrix.mul_adjugate` (§§3.5, 3.6); `legendreSym.quadratic_reciprocity` and
 `Nat.forall_exists_prime_gt_and_modEq` (§3.2); and `Submodule.dualAnnihilator` (§3.11). Their
-routine use is not a target. The pin has no Cauchy–Binet formula and no bordered-determinant
-identity without an invertibility hypothesis (`Matrix.det_add_replicateCol_mul_replicateRow` needs
-`IsUnit A.det`), so §3.5(4) builds both.
+routine use is not a target. Mathlib at the pin has no Cauchy–Binet formula, which Tau Ceti supplies
+(below), and no bordered-determinant identity without an invertibility hypothesis
+(`Matrix.det_add_replicateCol_mul_replicateRow` needs `IsUnit A.det`), which §3.5(4) builds.
 
 ### From Tau Ceti
 
@@ -4543,9 +4560,9 @@ characteristic formula), D7.1 and D7.3 (perfect amplitude, the residual criterio
 cochains in the derived category, cochain tensor comparison, compact Shapiro), D7.4 (derived local
 duality), D7.5 (duality when p = 2 and the field has real places), D7.6 (local abelian-variety
 duality, Poitou–Tate for lattices and rational coefficients) and D7.7.3–D7.7.4 (orthogonality data
-and Selmer-complex duality). These carry the Galois cohomology of Layers 2, 5–7. §D7.3,
+and Selmer-complex duality). These carry the Galois cohomology of Layers 2 and 4–7. §D7.3,
 "Cohomological finiteness and perfect amplitude", assumes bounded cd_p and does not apply over ℚ at
-p = 2; §3.2 reruns its proof with the amplitude bound proved there.
+p = 2; §4.1 reruns its proof with the amplitude bound proved there.
 
 ### From TauCetiRoadmap.KatoEulerSystems
 
@@ -4566,7 +4583,7 @@ the dihedral action and the Heegner family; §§2.2, 2.3 and 2.6 the inert norm 
 first-step relation and the reduction congruence; §7.8 that K is not the CM field and T ⊗ ℚ₂ is
 absolutely irreducible over G_K (Layer 6). EulerSystemsAndKolyvaginSystems §3.1 supplies the
 derivative operators, §3.5 descent through maps with bounded kernel, and §1.10 the H¹-level
-self-duality of the transverse condition at p = 2, which §5.1 upgrades to a chain-level split model.
+self-duality of the transverse condition at p = 2, which §4.4 upgrades to a chain-level split model.
 
 ### From TauCetiRoadmap.GrossZagierAndArithmeticHeights
 
@@ -4581,24 +4598,22 @@ prime to N (Cai–Shu–Tian, Theorem 1.1) and its elliptic form (§§6.1, 7.9, 
 HalfIntegralWeightModularForms §§0.3–0.4 supply the carrier with the theta multiplier and the
 vanishing for odd nebentypus, §1.1 Shimura's T(p²), §2.2 odd-rank lattice theta series with θ³ ∈
 M_(3/2)(4, 1), §§4.1 and 4.5–4.7 unary theta series, the theta subspace, the Shimura decomposition
-and fields of definition (Layer 8). MetaplecticAutomorphicForms §§2.2, 2.5, 4.4–4.5, 5.1, 7.1 and
-7.49 supply the Weil index and Hilbert symbol, the Weil operators on generators, the adelic Weil
-representation with its rational splitting, the theta kernel, the theta multiplier and the
-adelic–classical comparison at half-integral weight (§§8.1, 8.4).
+and fields of definition (Layer 8), and §5.6 the existence clause of Waldspurger's theorem (§8.1).
+MetaplecticAutomorphicForms §§2.2, 2.5, 4.4–4.5, 5.1, 7.1 and 7.49 supply the Weil index and Hilbert
+symbol, the Weil operators on generators, the adelic Weil representation with its rational
+splitting, the theta kernel, the theta multiplier and the adelic–classical comparison at
+half-integral weight (§§8.1, 8.4).
 
 What HalfIntegralWeightModularForms must provide (gap:waldspurger-ratio-character): §5.6 for every
-even Dirichlet character χ, not only χ = 1, and without hypothesis (H2). If g ∈ S_(k+1/2)(N, χ, F)
-is a T(p²)-eigenform for p ∤ N and t, t′ are squarefree with t/t′ ∈ ℚ_p^(×2) for every p | N, then
+even Dirichlet character χ, not only χ = 1. Let F be a newform of weight 2k and character χ², χ₀ =
+χχ₋₄^k, and χ_t the quadratic character of ℚ(√t). If g ∈ S_(k+1/2)(N, χ, F) is a T(p²)-eigenform for
+p ∤ N and t, t′ are squarefree with t/t′ ∈ ℚ_p^(×2) for every p | N, then
 a_g(t)²·χ(t′/t)·t′^(k−1/2)·L(1/2, π_F ⊗ χ₀^(−1)χ_(t′)) = a_g(t′)²·t^(k−1/2)·L(1/2, π_F ⊗
-χ₀^(−1)χ_t), with χ₀ = χχ₋₄^k. Used in §8.1. (Waldspurger 1981, Corollaire 2, pp. 483–484.)
-
-What HalfIntegralWeightModularForms must provide (gap:flicker-criterion-character): Flicker's
-criterion for the nonvanishing of S_(k+1/2)(N, χ, F), for every even Dirichlet character χ. Used in
-§8.1. (Waldspurger 1981, §I.2, Proposition 2, p. 377.)
-
-What HalfIntegralWeightModularForms must provide (gap:waldspurger-existence-character): the
-existence clause of Waldspurger's Théorème 1, with control of the level and the character. Used in
-§8.1. (Waldspurger 1981, Théorème 1, p. 378.)
+χ₀^(−1)χ_t). Nothing is assumed at 2. Waldspurger's proof starts from his condition (H2), that the
+local component π_(F,2) is not supercuspidal or that 16 divides the conductor of χ₀ or the level of
+F, and observes at its end that (H2) serves only to compare coefficients at indices in different
+square classes at 2, which the condition t/t′ ∈ ℚ₂^(×2) rules out. Used in §8.1. (Waldspurger 1981,
+Corollaire 2 and the end of its proof, pp. 483–484; (H2) is stated before Théorème 1, p. 378.)
 
 What HalfIntegralWeightModularForms must provide (gap:half-integral-twist): for f ∈ M_(k+1/2)(N, χ)
 with 4 | N and a Dirichlet character ν mod r, the twist Σ ν(n)a_f(n)qⁿ lies in M_(k+1/2)(lcm(N, r²),
@@ -4674,7 +4689,7 @@ AnalyticNumberTheoryPartII §5.29 Heath-Brown's quadratic large sieve; SieveMeth
 bounds; AutomorphicLFunctionsAndLocalFactors AL.2.4.1, AL.3.6.1, AL.3.6.3 and AL.3.9.4 completed
 L-functions, the Rankin–Selberg pole and strip bounds; AutomorphicSpectralTheory §§1.2, 2.4–2.6, 2.8
 and 3.5 the Eisenstein series, residues, Shahidi normalization and Maass–Selberg relations of the
-route to §6.1; GL2AutomorphicRepresentationsAndTransfer R16.2.1, R16.3.1, R16.5.3, R16.6.2 and
+route to §1.1; GL2AutomorphicRepresentationsAndTransfer R16.2.1, R16.3.1, R16.5.3, R16.6.2 and
 R17.4.13 local components, normalizations, U_p eigenvalues and the Gelbart–Jacquet lift;
 ArithmeticStatisticsPartI §0.6 squarefree integers in residue classes; ModularForms Layers 4, 5 and
 9 primitive twists (Layer 1).
@@ -4753,9 +4768,8 @@ entry names another version.
   §§8.15 and 8.19 (§9.4).
 - **Waldspurger.** Jean-Loup Waldspurger, Sur les coefficients de Fourier des formes modulaires de
   poids demi-entier, Journal de Mathématiques Pures et Appliquées 60 (1981), 375–484. Corollaire 2,
-  pp. 483–484; Théorème 1, p. 378; §I.2, Proposition 2, p. 377 (§8.1, with the requests
-  gap:waldspurger-ratio-character, gap:flicker-criterion-character and
-  gap:waldspurger-existence-character).
+  pp. 483–484, with the end of its proof; the condition (H2), p. 378 (§8.1, through
+  gap:waldspurger-ratio-character).
 - **Shimura.** Goro Shimura,
   [On modular forms of half integral weight](https://doi.org/10.2307/1970831),
   Annals of Mathematics 97 (1973), 440–481. The operators T(p²), through
