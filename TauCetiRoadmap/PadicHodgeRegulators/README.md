@@ -27,7 +27,7 @@ C_K=completion(K̄); use the period rings built from O_(C_K) and the continuous 
 In particular this includes discretely valued closed subfields of ℂₚ, such as the completion of ℚₚ^ur.
 It does not include every closed subfield of ℂₚ: discreteness is a hypothesis, and C_K is not assumed to
 be Mathlib's ℂₚ outside the finite-local-field specialization. This is the field hypothesis stated explicitly
-in Kato2004 §§9.1–9.3. Finite local Tate duality, the invariant H²(K,ℚₚ(1))≃ℚₚ and the trace to ℚₚ
+at the start of Kato1993, Chapter II, p. 115, and again in Kato2004 §§9.1–9.3. Finite local Tate duality, the invariant H²(K,ℚₚ(1))≃ℚₚ and the trace to ℚₚ
 below are used only when K/ℚₚ is finite. The constructions of exp and exp* do not use that duality.
 
 Choose compatible p-power roots ε and write vᵣ = ε^⊗r for the representation basis, t = log[ε] for the period, and dᵣ = t⁻ʳ ⊗ vᵣ for the invariant de Rham basis. Thus φ(dᵣ) = p⁻ʳdᵣ, Fil⁻ʳ is the whole Tate period line, and Fil⁻ʳ⁺¹ is zero. A formula below writing e_r for an invariant de Rham Tate vector means dᵣ; a twist formula writing e_j for a representation vector means vⱼ. Our Hodge–Tate weight of ℚₚ(1) is +1. A source using weight −1 has its numerical weights negated before applying a formula; the actual filtration is unchanged. The finite local condition supplier uses that other weight convention.
@@ -91,11 +91,17 @@ with §F.6's maps and with PhiGammaModulesAndIwasawaCohomology §5.7's reexport,
 period arrows and the naturality of connecting maps; do not introduce a second finite-field exponential.
 Include finite coefficient extensions throughout, keeping the period factors' K and K₀ scalar structures.
 
-*Source:* BK1990 §3.7 and Proposition 3.8; Kato1993, Chapter II, §1.2, for the de Rham cohomological
-construction, and Kato2004 §§9.1–9.3 for the explicit general-base field convention and dual map.
+*Source:* BK1990 §3.7 and Proposition 3.8; Kato1993, Chapter II, p. 115 (base-field convention),
+§§1.3.3–1.3.4, pp. 122–123 (period boundary and exponential), and Proposition 1.2.3, p. 119,
+Definition 1.2.4, p. 120, with proof in §1.2.7, p. 121 (cup-product comparison and dual exponential).
+Kato2004 §§9.1–9.3 gives the same field convention and direct dual map.
 
-*Needs:* PadicPeriodRings §§2–4; continuous cochains, tensor products and connecting maps;
-NoncommutativeAndEquivariantIwasawa §F.6 for the finite-field specialization only.
+*Needs:* PadicPeriodRings §§2–4; ArithmeticGaloisDuality §R02.1.2 and its supplier PerfectoidTowers §P9.0
+for continuous cochains and inverse-limit comparisons on their stated domains; DerivedModuleAlgebra §1.T.1
+for the Milnor sequence of towers of complexes; NoncommutativeAndEquivariantIwasawa §F.6 for the finite-field
+specialization only. These are profinite-group constructions with no finite-`K` assumption. Lifting along
+finite discrete surjections does not itself give sections of the period maps: those sections and the required
+period-specific limit and vanishing hypotheses remain targets of this section and §1.4.
 
 **Checks.**
 
@@ -153,7 +159,7 @@ See BK1990 §3.7, equations (3.7.1)–(3.7.3), Proposition 3.8 and Corollary 3.8
 - For K = Q_p and V = Q_p(2), blochKatoExp is an isomorphism Q_p·e_2 ≅ H^1(Q_p, Q_p(2)) ≅ Q_p.
 - For V = Q_p, D_dR(Q_p)/Fil^0 = 0, so blochKatoExp = 0 and H^1_e(K, Q_p) = 0.
 - For V = Q_p(1) and u ∈ 1 + p^c O_K (c > 1/(p − 1)), blochKatoExp(log u · e_1) = κ(u), the Kummer class (Bloch–Kato 3.10.1).
-- For V = Q_p(1), H^1_e = H^1_f has dimension [K : Q_p] but H^1(K, Q_p(1)) has dimension [K : Q_p] + 1: the exponential does not reach the valuation direction.
+- For K/ℚₚ finite and V = Q_p(1), H^1_e = H^1_f has dimension [K : Q_p] but H^1(K, Q_p(1)) has dimension [K : Q_p] + 1: the exponential does not reach the valuation direction.
 
 ### 1.3 The Bloch–Kato logarithm
 
@@ -208,14 +214,14 @@ and prove the following ordered adjunction using finite local Tate duality. For 
 - dualExp K V is H^1(K, V) → H^1(K, B_dR^+ ⊗ V) ≅ Fil^0 D_dR(V), using the inverse of cup product with log χ.
 - Natural in V; compatible with corestriction and trace (§1.7).
 
-See Kato1993, Chapter II, §1.2, especially Proposition 1.2.3; Kato2004 §§9.1–9.3, pp. 186–188. For finite-field adjunction see Berger2003 Introduction, p. 2; Berger2003 §II, p. 13; LZ2014 §2.4, p.5; Theorem B.6 and proof, pp.39–40.
+See Kato1993, Chapter II, Proposition 1.2.3, p. 119 (cup-product isomorphism), Definition 1.2.4 and §1.2.5, p. 120 (dual exponential and topology), and §§1.2.6–1.2.7, p. 121 (graded comparison and proof). The base convention is on p. 115; §1.4, p. 124 adds the finite-residue-field hypothesis for Theorem 1.4.1(4), the transpose/adjunction identification. Kato2004 §§9.1–9.3, pp. 186–188 gives the same direct definition. For the ordered finite-field adjunction also see Berger2003 Introduction, p. 2; Berger2003 §II, p. 13; LZ2014 §2.4, p.5; Theorem B.6 and proof, pp.39–40.
 
-*Needs:* §§1.0–1.2; PadicPeriodRings §§2,4.1–4.2. Only the finite-field comparison and adjunction use NoncommutativeAndEquivariantIwasawa §F.6 and ArithmeticGaloisDuality local Tate duality.
+*Needs:* §§1.0–1.2; PadicPeriodRings §§2,4.1–4.2; ArithmeticGaloisDuality §R02.1.2, PerfectoidTowers §P9.0 and DerivedModuleAlgebra §1.T.1 for the continuous-cochain and inverse-limit machinery, with the period-specific hypotheses proved here as in Kato1993 §1.2.7. Only the finite-field comparison and adjunction use NoncommutativeAndEquivariantIwasawa §F.6 and ArithmeticGaloisDuality local Tate duality.
 
 **Checks.**
 
 - For every general base K and V = ℚₚ, dualExp(log χ_cyclo)=1 in K; in particular this holds for K=Frac W(F̄_p).
-- For a nonzero a∈K, a·log χ represents the image of a under c⁺_{K,ℚₚ}, although a need not lie in ℚₚ; the period-coefficient cohomology is K-linear. No trace K→ℚₚ occurs.
+- For a nonzero a∈K, a·log χ represents the image of a under `c⁺_{K,ℚₚ}`, although a need not lie in ℚₚ; the period-coefficient cohomology is K-linear. No trace K→ℚₚ occurs.
 - For V = Q_p(r) with r ≥ 1, dualExp = 0.
 - For K/ℚₚ finite, V = Q_p and x ∈ D_dR(Q_p(1))/Fil^0 = K·e_1: [x, dualExp y] = `⟨exp_{Q_p(1)}(x),` y⟩, matching the Kummer/local class field theory pairing.
 - For V = Q_p(1), ker dualExp = H^1_g = H^1 ≠ H^1_f: the kernel is H^1_g, not H^1_f.
@@ -660,7 +666,7 @@ See BdJ2003 Theorem 1.6(2), p. 4; BdJ2003 Theorem 1.12, p. 6; BdJ2003 Conjecture
 **Checks.**
 
 - F = Q(ζ_m), p>3 and p ∤ m, σ an embedding into Q_p(ζ_m): reg_syn([ζ_m]_raw) = Li_2(σζ_m) ∈ p²Z_p[ζ_m].
-- For K the completion of the maximal unramified extension of ℚ_p inside ℂ_p, K is complete and discretely valued with residue field 𝔽̄_p, so the syntomic identity applies, but K/ℚ_p is infinite and outside the Bloch–Kato logarithm of §1.3; no étale conclusion is drawn there.
+- For K the completion of the maximal unramified extension of ℚ_p inside ℂ_p, K is complete and discretely valued with residue field 𝔽̄_p, so the syntomic identity applies, but K/ℚ_p is infinite, so §4.2's comparison, stated for finite K/ℚ_p, does not apply; no étale conclusion is drawn there.
 - GSWZ Example 4.3: all symbols 1 − α², 1 − α of ξ = 2[1 − α²] + [1 − α] and their complements are global units (norm ±1), so the theorem gives Layer 4's regulator of ξ at both places above 5 as D_5(ξ) of GSWZ (271) in that raw convention.
 - The symbol [p] ∈ P(Q) is not a special unit at p; no statement is made for presentations containing it.
 
@@ -2858,7 +2864,7 @@ Page numbers refer to the linked versions: journal numbering for journal PDFs, p
 - **Ara2003**: Amnon Besser, [p-adic Arakelov theory](https://arxiv.org/abs/math/0301029v1). arXiv:math/0301029v1; published J. Number Theory 111 (2005).
 - **BZ2017**: Amnon Besser, Sarah Livia Zerbes, [Vologodsky integration on curves with semi-stable reduction](https://arxiv.org/abs/1711.06950v1). arXiv:1711.06950v1 (19 November 2017).
 - **Besser2000**: Amnon Besser, [Syntomic regulators and p-adic integration I: rigid syntomic regulators](https://www.math.bgu.ac.il/~bessera/reg/reg.ps.gz). Public author PostScript; Israel J. Math. 120 (2000), 291–334.
-- **Kato1993**: Kazuya Kato, [Lectures on the approach to Iwasawa theory for Hasse–Weil L-functions via B_dR. I](https://doi.org/10.1007/BFb0084729), Arithmetic algebraic geometry (Trento, 1991), Lecture Notes in Math. 1553 (1993), 50–163, Chapter II, §1.2, especially Proposition 1.2.3 (cup product with log χ).
+- **Kato1993**: Kazuya Kato, [Lectures on the approach to Iwasawa theory for Hasse–Weil L-functions via B_dR. I](https://doi.org/10.1007/BFb0084729), Arithmetic algebraic geometry (Trento, 1991), Lecture Notes in Math. 1553 (1993), 50–163, Chapter II, p. 115 (base-field convention), Proposition 1.2.3, p. 119 (cup product with log χ), Definition 1.2.4 and §1.2.5, p. 120 (definition and topology), §§1.2.6–1.2.7, p. 121 (proof), §§1.3.3–1.3.4, pp. 122–123 (exponential), and Theorem 1.4.1(4), p. 124 (duality, under the finite-residue-field hypothesis introduced there). Locators use the printed pagination, checked against the scanned typescript.
 - **Kato2004**: Kazuya Kato, [p-adic Hodge theory and values of zeta functions of modular forms](https://numdam.org/item/AST_2004__295__117_0.pdf), Astérisque 295 (2004), 117–290, §§9.1–9.3, pp. 186–188 (complete discretely valued base with perfect residue field, de Rham representations and the direct dual-exponential construction).
 - **BK1990**: Spencer Bloch and Kazuya Kato, [L-functions and Tamagawa numbers of motives](https://virtualmath1.stanford.edu/~conrad/BSDseminar/refs/BKTamagawa.pdf). Public seminar scan; Grothendieck Festschrift I (1990), 333–400.
 - **EN2016**: Veronika Ertl and Wiesława Nizioł, [Syntomic cohomology and p-adic motivic cohomology](https://arxiv.org/pdf/1603.01705v2). arXiv:1603.01705v2; locators use this version.
