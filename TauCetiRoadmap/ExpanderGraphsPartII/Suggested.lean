@@ -156,10 +156,6 @@ def vertexExpander [DecidableEq V] (K : ℝ) (A : ℝ) (G : MultiDiGraph V E ) :
   ∀ s : Finset V, s ⊆  G.vertices →
        (A * #s ≤ #(MultiDiGraph.neighbourhoodOfSet G s)) ∨ K < #s
 
-/-! ## Layer 3: Random regular graphs are good expanders -/
-
-/-! # 3.1 Random regular bipartite graphs are good expanders -/
-
 /-- Prop for when a graph is bipartite with specified left part -/
 def isBipartite_vleft {V E : Type*} (G : MultiDiGraph V E) (vleft : Finset V) : Prop :=
   vleft ⊆ G.vertices -- basic requirement
@@ -220,6 +216,10 @@ noncomputable def allGraphsH  (n r : ℕ) :
   Finset (MultiDiGraph (Fin (n + n)) (Fin r × Fin n)) :=
   {G ∈ allGraphs n r | isBipartiteVertexExpander G (n / ((Real.exp 1)^3 * r^4))
   (r-2) {i : Fin (n + n) | i < n} }
+
+/-! ## Layer 3: Random regular graphs are good expanders -/
+
+/-! # 3.1 Random regular bipartite graphs are good expanders -/
 
 /-- At least two thirds of graphs constructed by `Ω` are
     (Θ(n), θ(r))- bipartite vertex expanders -/
