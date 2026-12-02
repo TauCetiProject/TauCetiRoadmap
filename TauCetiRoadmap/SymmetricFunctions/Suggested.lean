@@ -108,7 +108,8 @@ def IsQuasisymmetric {d : ℕ} {R : Type*} [CommSemiring R] (p : MvPolynomial (F
   ∀ (k : ℕ) (a : Fin k → ℕ), (∀ i, 0 < a i) → ∀ φ ψ : Fin k ↪o Fin d,
     p.coeff (∑ i, Finsupp.single (φ i) (a i)) = p.coeff (∑ i, Finsupp.single (ψ i) (a i))
 
-/-- Symmetric polynomials are quasisymmetric (§5.1). -/
+/-- Symmetric polynomials are quasisymmetric (§5.1). A sanity check that `IsQuasisymmetric` is the
+intended predicate, not a headline of the roadmap. -/
 theorem isQuasisymmetric_of_isSymmetric {d : ℕ} {R : Type*} [CommSemiring R]
     {p : MvPolynomial (Fin d) R} (hp : p.IsSymmetric) : IsQuasisymmetric p := by
   sorry
@@ -124,7 +125,8 @@ def fundamentalQuasisymmetric (d n : ℕ) (R : Type*) [CommSemiring R] (D : Fins
       Monotone f ∧ ∀ i j : Fin n, (i : ℕ) ∈ D → (j : ℕ) = i + 1 → f i < f j,
     ∏ i, X (f i)
 
-/-- The fundamental quasisymmetric polynomials are quasisymmetric (§5.1). -/
+/-- The fundamental quasisymmetric polynomials are quasisymmetric (§5.1). A sanity check that
+`fundamentalQuasisymmetric` is the intended definition, not a headline of the roadmap. -/
 theorem isQuasisymmetric_fundamentalQuasisymmetric (d n : ℕ) (R : Type*) [CommSemiring R]
     (D : Finset ℕ) : IsQuasisymmetric (fundamentalQuasisymmetric d n R D) := by
   sorry

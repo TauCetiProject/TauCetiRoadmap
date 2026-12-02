@@ -1,9 +1,10 @@
 # Roadmap: symmetric functions: bases and Cauchy kernels, skew functions, specializations, plethysm and quasisymmetric functions
 
 **Summary.** The ring Λ of symmetric functions over a commutative ring R is the graded ring of
-symmetric power series of bounded degree in countably many variables. Tau Ceti has Λ with its Schur
-basis `s_λ`, the generators `e_r`, `h_r` and `p_r`, the Hall form for which the Schur functions are
-orthonormal, the involution ω, the Hopf structure and the Littlewood–Richardson rule. This roadmap
+symmetric power series of bounded degree in countably many variables. RepresentationTheory/SchurWeyl
+builds Λ with its Schur basis `s_λ`, the generators `e_r`, `h_r` and `p_r`, the Hall form for
+which the Schur functions are orthonormal, the involution ω, the Hopf structure and the
+Littlewood–Richardson rule. This roadmap
 builds the rest of the classical theory on that ring: the monomial basis and the kernels relating
 the bases, skew Schur functions, specializations, plethysm, and the quasisymmetric and
 noncommutative symmetric functions.
@@ -56,27 +57,30 @@ expansion, the noncommutative symmetric functions and the duality between the tw
 
 ## Conventions
 
-- **The ring.** Λ over R is `TauCeti.SymmetricFunction R`, the direct sum over n of
-  `TauCeti.stableSymmetricSubmodule R n`; `Λⁿ` denotes the degree-n summand. An element of `Λⁿ` is
+- **The ring.** Λ over R is the stable ring `Λ_R` of SchurWeyl §7.5, the direct sum over n of its
+  degree-n modules; `Λⁿ` denotes the degree-n summand. An element of `Λⁿ` is
   a family of symmetric homogeneous polynomials of degree n in `Fin d` variables, one for each d,
   compatible under setting the last variable to zero. No second carrier is introduced. A statement
-  in finitely many variables is the image under `TauCeti.SymmetricFunction.specialization d`.
+  in finitely many variables is the image under the specialization of `Λ_R` to d variables, the
+  algebra map to `MvPolynomial (Fin d) R` of SchurWeyl §7.5. The change of coefficients is the
+  map from `Λ_R` to `Λ_S` attached to a ring homomorphism from R to S, which applies it to every
+  coefficient.
 - **Partitions and diagrams.** Partitions are `Nat.Partition n`, diagrams are `YoungDiagram`, the
   diagram of a partition is `YoungDiagram.ofPartition`, the transpose is `Nat.Partition.conjugate`
   on partitions and `YoungDiagram.transpose` on diagrams. Cells are zero-indexed pairs `(i, j)`
   with row i and column j, rows numbered downwards, and tableau entries start at 0. The formulas
   of the Summary index rows, columns and entries from 1, as in Macdonald. For a diagram λ, `s_λ`
-  is `TauCeti.stableSchur` of `TauCeti.shapePartition λ`, in degree `|λ|`. For diagrams `μ ≤ λ`,
-  the skew shape λ/μ is a horizontal strip when `YoungDiagram.InterlacedBy` holds and a vertical
-  strip when `YoungDiagram.IsVerticalStrip` holds, in the argument order of
-  `TauCeti.SymmetricFunction.of_stableHsymm_mul_of_stableSchur` and
-  `of_stableEsymm_mul_of_stableSchur`; `YoungDiagram.IsRimHook` takes the outer diagram first.
+  is the stable Schur function of SchurWeyl §7.5 at `TauCeti.shapePartition λ`, in degree `|λ|`.
+  For diagrams `μ ≤ λ`, the skew shape λ/μ is a horizontal strip when
+  `YoungDiagram.InterlacedBy λ μ` holds, a vertical strip when `YoungDiagram.IsVerticalStrip λ μ`
+  holds and a rim hook when `YoungDiagram.IsRimHook λ μ` holds; all three take the outer diagram
+  first.
 - **Families indexed by partitions.** For `μ : Nat.Partition n`, the products `e_μ`, `h_μ`, `p_μ`
   are the products over the parts of μ, as in `MvPolynomial.esymmPart`, `hsymmPart`, `psumPart`. A
-  basis of all of Λ is indexed by `Σ n, Nat.Partition n`, as
-  `TauCeti.SymmetricFunction.schurBasis` is.
+  basis of all of Λ is indexed by `Σ n, Nat.Partition n`, as the
+  Schur basis of SchurWeyl §7.5 is.
 - **Dominance.** `Nat.Partition.Dominates μ ν` reads "μ dominates ν".
-- **Hall form.** `TauCeti.SymmetricFunction.hallInner R`, bilinear and not sesquilinear, with
+- **Hall form.** The Hall form of `Λ_R` of SchurWeyl §7.5, bilinear and not sesquilinear, with
   `⟨s_λ, s_μ⟩ = δ_(λμ)` and different degrees orthogonal. On `Λⁿ ⊗ Λⁿ` and on `Λ ⊗ Λ` the form is
   the tensor square, `⟨a ⊗ b, c ⊗ d⟩ = ⟨a, c⟩ ⟨b, d⟩`.
 - **Centralizer orders.** `z_μ = ∏_(j ≥ 1) j^(m_j) m_j!` with `m_j` the multiplicity of j in μ,
@@ -92,12 +96,14 @@ expansion, the noncommutative symmetric functions and the duality between the tw
   near-concatenation `α ⊙ β` adds the last part of α to the first part of β; it is defined when
   both are nonempty.
 - **Descents.** A standard tableau of a shape with n cells has entries `0, …, n − 1`, as
-  `TauCeti.StandardYoungTableau` and `TauCeti.SkewStandardYoungTableau` do. Its zero-indexed
+  `TauCeti.StandardYoungTableau` and the standard skew tableaux of SchurWeyl §7.1 do. Its
+  zero-indexed
   descents are the `i < n − 1` such that the entry `i + 1` lies in a row strictly below the entry
   i. The descent d contributes the element `d + 1` to the subset of `{1, …, n − 1}` and `d + 1` to
   the major index. A permutation w of `Fin n` has a descent at `i < n − 1` when `w i > w (i + 1)`.
 - **q-integers.** `[m]_q = 1 + q + ⋯ + q^(m−1)` for a natural number m, so `[0]_q = 0`, and
-  `[m]_q! = [1]_q ⋯ [m]_q`. Gaussian binomial coefficients are `TauCeti.gaussianBinomial`.
+  `[m]_q! = [1]_q ⋯ [m]_q`. The Gaussian binomial coefficient `[n k]_q` at an element q of a
+  commutative semiring is that of ArithmeticStatisticsPartIV §3.2.
 - **Plethystic brackets.** `f[g]` is the plethysm of Layer 4, and `X = p_1` inside a bracket. The
   coefficients of the outer function f pass through the bracket unchanged. Inside the bracket an
   integer counts letters and a parameter is a letter: `p_n[2 X] = 2 p_n`, while
@@ -116,7 +122,7 @@ commutative ring R, and that the `m_μ` with `μ ⊢ n` form a basis of `Λⁿ`.
 coordinate of f at `m_μ` is the coefficient, in the specialization of f to `d ≥ ℓ(μ)` variables,
 of the monomial `x_0^(μ_0) x_1^(μ_1) ⋯` whose exponents are the parts of μ in decreasing order.
 Prove that the specialization of `m_μ` to d variables is zero exactly when μ has more than d
-parts, for a nontrivial ring R. Prove naturality in R under `TauCeti.SymmetricFunction.map`.
+parts, for a nontrivial ring R. Prove naturality in R under the change of coefficients.
 
 Prove the product rule: `m_μ m_ν = Σ_κ a^κ_(μν) m_κ`, where `a^κ_(μν)` is the number of pairs
 `(α, β)` of finitely supported functions `ℕ → ℕ` with `α + β` equal to the function
@@ -130,9 +136,8 @@ degree such that `coeff (d.mapDomain σ) f = coeff d f` for every `σ : Equiv.Pe
 exponent vector d. Bounded degree means that only finitely many homogeneous components are
 nonzero. (Macdonald I.2; Stanley §§7.1–7.3; Grinberg–Reiner §§2.1–2.2.)
 
-*Needs:* Tau Ceti `TauCeti.stableSymmetricSubmodule`, `TauCeti.SymmetricFunction.specialization`,
-`TauCeti.msymmBasis`, `TauCeti.SymmetricFunction.map`; Mathlib `MvPolynomial.msymm`,
-`MvPowerSeries`.
+*Needs:* SchurWeyl §7.5 for the stable ring, its specializations and the change of coefficients;
+Tau Ceti `TauCeti.msymmBasis`; Mathlib `MvPolynomial.msymm`, `MvPowerSeries`.
 
 **Checks.**
 
@@ -145,16 +150,17 @@ nonzero. (Macdonald I.2; Stanley §§7.1–7.3; Grinberg–Reiner §§2.1–2.2.
 ### 1.2 Multiplicative bases and the forgotten basis
 
 Define the stable products `e_μ`, `h_μ` and `p_μ`. Prove that the `e_μ` form an R-basis of Λ and
-that the `h_μ` do, over every commutative ring, from `TauCeti.SymmetricFunction.esymmAlgEquiv` and
-`hsymmAlgEquiv` and the monomial basis of the polynomial ring, with the partition whose
-multiplicity of `r + 1` is the exponent of the generator r. Prove that the `p_μ` form a basis when
-R is a ℚ-algebra, from `TauCeti.SymmetricFunction.psumAlgEquiv`. Define the forgotten functions
+that the `h_μ` do, over every commutative ring, from the free generation of Λ by the `e_r`
+and by the `h_r` (SchurWeyl §7.5) and the monomial basis of the polynomial ring, with the partition
+whose multiplicity of `r + 1` is the exponent of the generator r. Prove that the `p_μ` form a basis
+when R is a ℚ-algebra, from the rational power-sum presentation of SchurWeyl §7.5. Define the
+forgotten functions
 `f_μ = ω(m_μ)` and prove they form a basis. Prove `ω(e_μ) = h_μ`, `ω(p_μ) = ε_μ p_μ`, and that ω
 is an isometry of the Hall form. (Macdonald I.2; Stanley §§7.4–7.7; Grinberg–Reiner, Propositions
 2.4.1 and 2.4.3.)
 
-*Needs:* §1.1; Tau Ceti `TauCeti.SymmetricFunction.esymmAlgEquiv`, `hsymmAlgEquiv`,
-`psumAlgEquiv`, `omega`, `omega_of_stableSchur`.
+*Needs:* §1.1; SchurWeyl §7.5 for the free generation by the `e_r` and by the `h_r`, the rational
+power-sum presentation, ω and `ω(s_λ) = s_(λᵗ)`.
 
 **Checks.**
 
@@ -188,6 +194,9 @@ I.7; Stanley §§7.4–7.7.)
 `TauCeti.hsymmPart_eq_sum_kostkaNumber_smul_schurPoly`,
 `TauCeti.psumPart_eq_sum_card_fixedPoints_smul_msymm`, `Nat.Partition.Dominates`.
 
+*Suggested form:* the Gale–Ryser theorem is `exists_zeroOne_matrix_iff_dominates` in
+`Suggested.lean`.
+
 **Checks.**
 
 - `h_((2)) = m_((2)) + m_((1,1))` and `h_((1,1)) = m_((2)) + 2 m_((1,1))`.
@@ -201,13 +210,13 @@ I.7; Stanley §§7.4–7.7.)
 
 Define the completion `Λ̂` of Λ as the R-module of all families `(f_n)` with `f_n` in `Λⁿ`, with
 the convolution product `(fg)_n = Σ_(i+j=n) f_i g_j` computed by the graded multiplication of
-`TauCeti.stableSymmetricSubmodule`. Prove that it is a commutative R-algebra, that Λ embeds as the
+`Λ_R`. Prove that it is a commutative R-algebra, that Λ embeds as the
 families of finite support, that the map to `MvPowerSeries ℕ R` of §1.1 extends to an injective
 algebra map from `Λ̂` whose image is the set of all power series invariant under every
 permutation of the variables, and that an element is a unit exactly when its degree-0 component
-is. Extend ω and the change of coefficients `TauCeti.SymmetricFunction.map` to `Λ̂`, degree by
+is. Extend ω and the change of coefficients to `Λ̂`, degree by
 degree. For each d construct the algebra map from `Λ̂` to `MvPowerSeries (Fin d) R` extending
-`TauCeti.SymmetricFunction.specialization d`, and prove that it is the map to
+the specialization to d variables, and prove that it is the map to
 `MvPowerSeries ℕ R` followed by setting the variables of index at least d to zero.
 
 In `Λ̂` put `Ω = Σ_n h_n`, so that `ω Ω = Σ_n e_n`. Prove `Ω · Σ_n (−1)ⁿ e_n = 1`, and that in d
@@ -220,9 +229,8 @@ closed forms `h_n = Σ_(λ ⊢ n) z_λ⁻¹ p_λ` and `e_n = Σ_(λ ⊢ n) ε_λ
 `Ω = exp(Σ_(k ≥ 1) p_k/k)` in `Λ̂`, the exponential series being computed degree by degree.
 (Macdonald I.2; Stanley §§7.4–7.7; Grinberg–Reiner, Exercises 2.5.21 and 2.5.26.)
 
-*Needs:* §1.1; Tau Ceti
-`TauCeti.SymmetricFunction.sum_antidiagonal_of_stableHsymm_mul_neg_one_pow_mul_of_stableEsymm`,
-`TauCeti.SymmetricFunction.mul_of_stableEsymm_eq_sum`; Mathlib `PowerSeries.derivative`.
+*Needs:* §1.1; SchurWeyl §7.5 for `Σ_(i=0)^r (−1)^i e_i h_(r−i) = δ_(r,0)` and Newton's
+recursion between the `e_r` and the `p_r`; Mathlib `PowerSeries.derivative`.
 
 **Checks.**
 
@@ -246,7 +254,10 @@ Prove `C_n = Σ_λ h_λ ⊗ m_λ` and, for R a ℚ-algebra, `C_n = Σ_λ z_λ⁻
 `⟨h_λ, m_μ⟩ = δ_(λμ)` and `⟨e_λ, f_μ⟩ = δ_(λμ)`. Prove `C′_n = Σ_λ e_λ ⊗ m_λ = Σ_λ h_λ ⊗ f_λ`
 and, for R a ℚ-algebra, `C′_n = Σ_λ ε_λ z_λ⁻¹ p_λ ⊗ p_λ`.
 
-Prove the specializations. Under `TauCeti.SymmetricFunction.splitSpecialization R d e`, the image
+Prove the specializations. Under the specialization of `Λ ⊗ Λ` to two alphabets, the algebra map to
+`MvPolynomial (Fin d ⊕ Fin e) R` that specializes the first factor to the variables of `Fin d` and
+the second to those of `Fin e` and through which SchurWeyl §7.7 compares Δ with the splitting of
+an alphabet, the image
 of `C_n` in `MvPolynomial (Fin d ⊕ Fin e) R` is the value of
 `MvPolynomial.hsymm (Fin d × Fin e) R n` at the products `x_i y_j`, and the image of `C′_n` is
 the value of `MvPolynomial.esymm (Fin d × Fin e) R n` there. Deduce the polynomial identity
@@ -257,10 +268,12 @@ Prove that over ℤ the elements of `Λⁿ` with `⟨f, f⟩ = 1` are exactly th
 ordered field the Hall form is positive definite. (Macdonald I.4, (4.7); Stanley §§7.9 and 7.12
 and Theorem 7.14.3; Grinberg–Reiner, Theorem 2.5.1, Proposition 2.5.15 and Corollary 2.5.17.)
 
-*Needs:* §§1.1–1.3; Tau Ceti `TauCeti.SymmetricFunction.hallInner`, `hallInner_schurBasis`,
-`TauCeti.sum_aeval_schurPoly_mul_aeval_schurPoly`, `TauCeti.hallInner_hsymmPart_msymm`,
-`TauCeti.SymmetricFunction.splitSpecialization`, and `TauCeti.stableHallInner_stablePsumPart`
-for `⟨p_μ, p_ν⟩ = δ_(μν) z_μ`.
+*Needs:* §§1.1–1.3; SchurWeyl §7.5 for the Hall form, the orthonormality of the Schur basis and
+`⟨p_μ, p_ν⟩ = δ_(μν) z_μ`, and §7.7 for the specialization to two alphabets; Tau Ceti
+`TauCeti.sum_aeval_schurPoly_mul_aeval_schurPoly`, `TauCeti.hallInner_hsymmPart_msymm`.
+
+*Suggested form:* the two-alphabet identities are `sum_hsymmPart_mul_msymm` and
+`sum_schur_mul_schur_transpose` in `Suggested.lean`.
 
 **Checks.**
 
@@ -290,7 +303,7 @@ earlier layer.
 
 Prove that the Hall form makes Λ a self-dual Hopf algebra: `⟨f g, h⟩ = ⟨f ⊗ g, Δ h⟩`,
 `⟨1, f⟩ = ε(f)` and `⟨S f, g⟩ = ⟨f, S g⟩`, for the comultiplication Δ, counit ε and antipode S of
-`TauCeti.SymmetricFunction.instHopfAlgebra`. Prove `S f = (−1)ⁿ ω f` for f in `Λⁿ`.
+the Hopf structure of SchurWeyl §7.7. Prove `S f = (−1)ⁿ ω f` for f in `Λⁿ`.
 
 For f in Λ define the adjoint `f^⊥ : Λ →ₗ[R] Λ` by `f^⊥ g = (⟨f, ·⟩ ⊗ id)(Δ g)`. Prove
 `⟨f^⊥ g, h⟩ = ⟨g, f h⟩`, that this property determines `f^⊥`, that `f^⊥` lowers degree by n for
@@ -298,14 +311,15 @@ f in `Λⁿ`, that `f ↦ f^⊥` is an R-algebra homomorphism from Λ to the end
 commuting image, and the Leibniz rule `f^⊥(g h) = Σ (f₁^⊥ g)(f₂^⊥ h)` for `Δ f = Σ f₁ ⊗ f₂`.
 Deduce that `p_n^⊥` is a derivation for `n ≥ 1`, that `p_m^⊥ ∘ p_n − p_n ∘ p_m^⊥` is
 multiplication by `n δ_(mn)` over every R, and that for R a ℚ-algebra `p_n^⊥` corresponds under
-`psumAlgEquiv` to `n ∂/∂X_(n−1)`. Prove, for `k ≥ 1`, `h_k^⊥ m_μ = m_ν` when ν is μ with one
+the rational power-sum presentation of SchurWeyl §7.5 to `n ∂/∂X_(n−1)`. Prove, for `k ≥ 1`,
+`h_k^⊥ m_μ = m_ν` when ν is μ with one
 part equal to k removed, and 0 when μ has no part k. Prove the commutation rules
-`h_m^⊥ ∘ h_n = Σ_(k ≥ 0) h_(n−k) ∘ h_(m−k)^⊥` and `e_m^⊥ ∘ h_n = h_n ∘ e_m^⊥ + h_(n−1) ∘ e_(m−1)^⊥`,
-where `h_n` on the left of a composition denotes multiplication by `h_n`, and their images under
-ω.
+`h_m^⊥ ∘ h_n = Σ_(k ≥ 0) h_(n−k) ∘ h_(m−k)^⊥` and, for `m ≥ 1`,
+`e_m^⊥ ∘ h_n = h_n ∘ e_m^⊥ + h_(n−1) ∘ e_(m−1)^⊥`, where `h_n` on the left of a composition
+denotes multiplication by `h_n`, and their images under ω.
 
 For an integer m define the Bernstein operator `B_m = Σ_(i ≥ 0) (−1)^i h_(m+i) ∘ e_i^⊥`, with
-`TauCeti.SymmetricFunction.hsymmInt` supplying `h_k = 0` for `k < 0`; the sum is finite on each
+the convention `h_k = 0` and `e_k = 0` for `k < 0`; the sum is finite on each
 element. For an integer sequence `α = (α_0, …, α_(l−1))` define
 `s_α = det(h_(α_i − i + j))_(i,j < l)`. Prove `B_(α_0) ∘ ⋯ ∘ B_(α_(l−1))(1) = s_α`, the relation
 `B_m ∘ B_n = − B_(n−1) ∘ B_(m+1)`, and the straightening rule: with `β_i = α_i + l − 1 − i`, the
@@ -314,9 +328,9 @@ function `s_α` is 0 if some `β_i` is negative or two of them are equal, and ot
 I.5, Example 29; Zelevinsky, *Representations of finite classical groups*, §4.20; Grinberg–Reiner,
 Corollary 2.5.14, Definition 2.8.1 and Exercise 2.9.1.)
 
-*Needs:* Layer 1; Tau Ceti `TauCeti.SymmetricFunction.instHopfAlgebra`, `comul_of_stableHsymm`,
-`comul_of_stablePsum`, `antipode_of_stableHsymm`, `hsymmInt`,
-`of_stableSchur_eq_det_hsymmInt`; Mathlib `LinearMap.BilinForm`, `HopfAlgebra`.
+*Needs:* Layer 1; SchurWeyl §7.7 for the Hopf structure with Δ and S on the `e_n`, `h_n` and
+`p_n`, and §7.5 for the Jacobi–Trudi identity `s_λ = det(h_(λ_i − i + j))`; Mathlib
+`LinearMap.BilinForm`, `HopfAlgebra`.
 
 **Checks.**
 
@@ -331,11 +345,12 @@ Corollary 2.5.14, Definition 2.8.1 and Exercise 2.9.1.)
 
 For diagrams μ and λ of any sizes define `s_(λ/μ) = s_μ^⊥ s_λ` in Λ. Prove that it is 0 unless
 `μ ≤ λ`, that it is homogeneous of degree `|λ| − |μ|`, and that its specialization to d variables
-is `TauCeti.skewSchurPoly d R μ λ`, the sum of the weights of the semistandard tableaux of shape
+is the skew Schur polynomial of SchurWeyl §7.1, the sum of the weights of the semistandard tableaux
+of shape
 λ/μ with entries below d. One route splits a semistandard tableau of shape λ in the alphabet
 `Fin d ⊕ Fin e` at the letters of the first alphabet, which gives
 `s_λ(x, y) = Σ_μ s_μ(x) s_(λ/μ)(y)` for the tableau sums, and compares with
-`TauCeti.SymmetricFunction.splitSpecialization_comul` and §2.1.
+the specialization of Δ to two alphabets (SchurWeyl §7.7) and §2.1.
 
 Prove `Δ s_λ = Σ_(μ ≤ λ) s_μ ⊗ s_(λ/μ)` and `Δ s_(λ/μ) = Σ_(μ ≤ ν ≤ λ) s_(ν/μ) ⊗ s_(λ/ν)`.
 Prove `s_(λ/μ) = Σ_ν c^λ_(μν) s_ν`, where `c^λ_(μν)` is the Littlewood–Richardson coefficient
@@ -351,17 +366,16 @@ Prove the adjoint Pieri and Murnaghan–Nakayama rules: `h_n^⊥ s_λ` is the su
 a horizontal strip of n cells, `e_n^⊥ s_λ` the same for vertical strips, and
 `p_r^⊥ s_λ = Σ_μ (−1)^(ht(λ/μ)) s_μ` over the μ with λ/μ a rim hook of r cells, with
 `YoungDiagram.IsRimHook` and `YoungDiagram.rimHookHeight`. Prove that `⟨s_(λ/μ), h_1ⁿ⟩` for
-`n = |λ| − |μ|` is the number of standard tableaux of shape λ/μ,
-`Nat.card (TauCeti.SkewStandardYoungTableau μ λ)`. (Macdonald I.5; Stanley §§7.10 and 7.15;
+`n = |λ| − |μ|` is the number of standard skew tableaux of shape λ/μ
+in the sense of SchurWeyl §7.1. (Macdonald I.5; Stanley §§7.10 and 7.15;
 Grinberg–Reiner, Definition 2.3.1, Exercises 2.3.4, 2.3.5 and 2.3.7, Proposition 2.8.3 and
 Corollary 5.2.22.)
 
-*Needs:* §2.1; Tau Ceti `TauCeti.skewSchurPoly`, `TauCeti.BoundedSkewSSYT`,
-`TauCeti.SymmetricFunction.splitSpecialization_comul`, `TauCeti.LRTableau`,
+*Needs:* §2.1; SchurWeyl §7.1 for bounded skew tableaux, the skew Schur polynomial and standard
+skew tableaux, §7.2 for the Littlewood–Richardson rule, §7.5 for the two Pieri rules in Λ and
+§7.7 for the specialization of Δ to two alphabets; Tau Ceti `TauCeti.LRTableau`,
 `TauCeti.diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau`,
-`TauCeti.SymmetricFunction.of_stableHsymm_mul_of_stableSchur`,
-`of_stableEsymm_mul_of_stableSchur`, `TauCeti.psum_mul_schurPoly`,
-`TauCeti.SkewStandardYoungTableau`; SchurWeyl §7.2.
+`TauCeti.hsymm_mul_schurPoly`, `TauCeti.esymm_mul_schurPoly`, `TauCeti.psum_mul_schurPoly`.
 
 **Checks.**
 
@@ -396,9 +410,8 @@ that α refines, with `h_β` the product of the `h` of the parts; `ω r_α = r_(
 `r_α r_β = r_(α · β) + r_(α ⊙ β)` for nonempty α and β. (Macdonald I.3 and I.5, (5.4); Stanley
 §7.16, Theorem 7.16.1; Grinberg–Reiner, Theorem 2.4.6 and Exercise 2.9.14.)
 
-*Needs:* §§2.1–2.2; Tau Ceti `TauCeti.SymmetricFunction.hsymmInt`, `esymmInt`,
-`of_stableSchur_eq_det_hsymmInt`, `of_stableSchur_eq_det_esymmInt`,
-`YoungDiagram.armLength`, `YoungDiagram.legLength`; Mathlib `Matrix.det`, `Composition`.
+*Needs:* §§2.1–2.2; SchurWeyl §7.5 for both Jacobi–Trudi identities of a straight shape in Λ;
+Tau Ceti `YoungDiagram.armLength`, `YoungDiagram.legLength`; Mathlib `Matrix.det`, `Composition`.
 
 **Checks.**
 
@@ -457,8 +470,8 @@ the concatenated family; and that `(φ ∗ φ′)(p_n) = φ(p_n) + φ′(p_n)`. 
 `φ ↦ Σ_n φ(h_n) tⁿ` is a group isomorphism from the specializations onto the power series over A
 with constant term 1 under multiplication. (Macdonald I.2; Stanley §7.8.)
 
-*Needs:* Layer 1, §2.1; Tau Ceti `TauCeti.SymmetricFunction.esymmAlgEquiv`, `hsymmAlgEquiv`,
-`psumAlgEquiv`, `specialization`, `instHopfAlgebra`.
+*Needs:* Layer 1, §2.1; SchurWeyl §7.5 for the free generation by the `e_r` and by the `h_r`, the
+rational power-sum presentation and the specializations, and §7.7 for the Hopf structure.
 
 **Checks.**
 
@@ -472,8 +485,8 @@ with constant term 1 under multiplication. (Macdonald I.2; Stanley §7.8.)
 
 For q in a commutative ring A and a natural number n, the principal specialization `ps_(n,q)` is
 the evaluation at `(1, q, …, q^(n−1))`. Prove
-`ps_(n,q)(e_r) = q^(r(r−1)/2) · gaussianBinomial q n r`,
-`ps_(n,q)(h_r) = gaussianBinomial q (n + r − 1) r` for `n ≥ 1`, and
+`ps_(n,q)(e_r) = q^(r(r−1)/2) · [n r]_q`,
+`ps_(n,q)(h_r) = [n + r − 1  r]_q` for `n ≥ 1`, and
 `ps_(n,q)(p_r) = Σ_(i < n) q^(ri)`.
 
 Prove the hook-content formula in `ℤ[q]`, and by coefficient change in every commutative ring:
@@ -486,19 +499,26 @@ ps_(n,q)(s_λ) · ∏_(u ∈ λ) [h(u)]_q = q^(n(λ)) · ∏_((i,j) ∈ λ) [n +
 with `h(u) = YoungDiagram.hookLength λ u`, `n(λ) = Σ_((i,j) ∈ λ) i`, and `n + j − i` the
 subtraction of natural numbers. No bound on the number of rows is assumed: when λ has more than n
 rows the cell `(n, 0)` contributes `[0]_q = 0` and `ps_(n,q)(s_λ) = 0`; when λ has at most n rows
-every `n + j − i` is positive and the subtraction is exact. Deduce at `q = 1` that
-`Nat.card (TauCeti.BoundedSSYT n λ) · ∏_u h(u) = ∏_((i,j)) (n + j − i)`, and that this agrees with
-`TauCeti.finrank_weylModuleOfShape_eq_prod_div`. One route evaluates the bialternant
+every `n + j − i` is positive and the subtraction is exact. One route evaluates the bialternant
 `TauCeti.schurPoly_mul_alternant` at the powers of q, where both alternants are Vandermonde
 determinants, and converts the beta numbers to hook lengths. (Macdonald I.3, Examples; Stanley
 §7.21.)
 
-*Needs:* §3.1; ArithmeticStatisticsPartIV §3.2; Tau Ceti `TauCeti.gaussianBinomial`,
-`TauCeti.schurPoly_mul_alternant`, `YoungDiagram.hookLength`,
-`TauCeti/Combinatorics/Young/HookLength/BetaNumbers.lean`, `TauCeti.BoundedSSYT`; Mathlib
-`Matrix.det_vandermonde`.
+*Needs:* §3.1; ArithmeticStatisticsPartIV §3.2 for the Gaussian binomial coefficients; Tau Ceti
+`TauCeti.schurPoly_mul_alternant`, `YoungDiagram.hookLength`, the beta numbers of
+`Combinatorics/Young/HookLength/BetaNumbers.lean`; Mathlib `Matrix.det_vandermonde`.
+
+*Suggested form:* the hook-content formula is
+`principalSpecialization_diagramSchurPoly_mul_prod_hookLength` in `Suggested.lean`.
 
 **Checks.**
+
+- At `q = 1` the formula reads
+  `Nat.card (TauCeti.BoundedSSYT n λ) · ∏_u h(u) = ∏_((i,j)) (n + j − i)`. This agrees with the
+  library's count of semistandard tableaux, `TauCeti.finrank_weylModuleOfShape` with
+  `TauCeti.finrank_weylModuleOfShape_eq_prod_div` and
+  `TauCeti.weylDimension_weightOfShape_mul_prod_hookLength`, including for diagrams with more than
+  n rows.
 
 - `λ = (2,1)`, `n = 2`: `ps(s_λ) = q + q²`. The cells `(0,0)`, `(0,1)`, `(1,0)` have hook
   lengths 3, 1, 1 and `n + j − i` equal to 2, 3, 1, and `n(λ) = 1`:
@@ -515,7 +535,10 @@ Define the stable principal specialization `ps_q : Λ → R⟦q⟧`, the special
 `ps_q(h_r) · ∏_(i=1)^r (1 − q^i) = 1`. Prove `ps_q(e_r) · ∏_(i=1)^r (1 − q^i) = q^(r(r−1)/2)`,
 `ps_q(p_r) · (1 − q^r) = 1`, and `ps_q(s_λ) · ∏_(u ∈ λ) (1 − q^(h(u))) = q^(n(λ))`. Prove that for
 f in Λ the coefficient of `q^k` in `ps_q(f)` equals the coefficient of `q^k` in `ps_(n,q)(f)`,
-computed in `R[q]`, for every `n > k`. (Macdonald I.3, Examples; Stanley §7.21.)
+computed in `R[q]`, for every `n > k`. The value on `s_λ` over ℤ is the q-hook formula that
+FiniteReductiveGroups §5.5 states in `ℤ⟦t⟧` inside its degree formula; here it is a value of the
+specialization `ps_q`, over every commutative ring, deduced from the polynomial identity of §3.2.
+(Macdonald I.3, Examples; Stanley §7.21.)
 
 *Needs:* §§3.1–3.2; Mathlib `PowerSeries`.
 
@@ -555,6 +578,8 @@ rectangular diagram with a rows and b columns, sending π to the tableau with en
 (Macdonald I.5, Examples; Stanley §§7.20–7.21.)
 
 *Needs:* §3.2.
+
+*Suggested form:* MacMahon's box formula is `sum_planePartition_mul_prod` in `Suggested.lean`.
 
 **Checks.**
 
@@ -597,7 +622,7 @@ multiplies degree by n and is a morphism of Hopf algebras, that
 ### 4.2 The λ-ring structure and the universal property
 
 Prove that for every commutative monoid N the line-monomial structure
-`TauCeti.PreLambdaStructure.lineMonomial N` on `MonoidAlgebra ℤ N` is special in the sense of
+of SchemeKTheoryOperations §6.2.1 on `MonoidAlgebra ℤ N` is special in the sense of
 SchemeKTheoryOperations §6.2.2. More generally, for a special λ-ring A construct the
 line-monomial structure on `MonoidAlgebra A N`, whose total operation on `Σ_u a_u u`, with `a_u`
 in A and u in N, is `∏_u Σ_k λᵏ(a_u) uᵏ tᵏ`. Prove that it is special and that it is the only
@@ -621,9 +646,9 @@ Prove the universal property: for a special λ-ring A and a in A there is exactl
 morphisms of λ-rings. (Macdonald I.2 and I.8; Knutson,
 *λ-rings and the representation theory of the symmetric group*, Chapter I.)
 
-*Needs:* §4.1; SchemeKTheoryOperations §§6.2.1–6.2.2; Tau Ceti `TauCeti.PreLambdaStructure`,
-`TauCeti.PreLambdaStructure.lineMonomial`, `TauCeti.PreLambdaStructure.adams`,
-`TauCeti.SymmetricFunction.esymmAlgEquiv`.
+*Needs:* §4.1; SchemeKTheoryOperations §6.2.1 for pre-λ-structures and the line-monomial
+structure on a monoid algebra over ℤ, and §6.2.2 for special λ-rings and the Adams operations;
+SchurWeyl §7.5 for the free generation of Λ by the `e_r`.
 
 **Checks.**
 
@@ -692,7 +717,7 @@ Write `X = p_1`, let A be a special λ-ring, and let f be in `Λⁿ` over A. Pro
 standard substitutions.
 
 - **Sum of alphabets.** Under the identification of `Λ ⊗ Λ` with functions symmetric separately
-  in two alphabets, `TauCeti.SymmetricFunction.splitSpecialization`, the coproduct `Δ f` is
+  in two alphabets, by the specialization of §1.5, the coproduct `Δ f` is
   `f[X + Y]`: its image in the polynomial ring on `Fin d ⊕ Fin e` is `f[P]` for
   `P = Σ_i x_i + Σ_j y_j`. This holds over every commutative ring A.
 - **Negative alphabet.** `f[−X] = S f = (−1)ⁿ ω f`, so `ω f = (−1)ⁿ f[−X]`,
@@ -715,9 +740,8 @@ standard substitutions.
 
 (Macdonald I.8; Loehr and Remmel.)
 
-*Needs:* §§1.5, 2.1, 3.1–3.3, 4.2–4.3; SchemeKTheoryOperations §§6.2.1–6.2.2; Tau Ceti
-`TauCeti.PreLambdaStructure.lineMonomial`, `TauCeti.SymmetricFunction.splitSpecialization`,
-`splitSpecialization_comul`; Mathlib `MonoidAlgebra`, `PowerSeries`.
+*Needs:* §§1.5, 2.1, 3.1–3.3, 4.2–4.3; SchemeKTheoryOperations §§6.2.1–6.2.2; SchurWeyl §7.7 for
+the specialization of Δ to two alphabets; Mathlib `MonoidAlgebra`, `PowerSeries`.
 
 **Checks.**
 
@@ -764,8 +788,7 @@ every diagram λ contains exactly one diagram μ whose columns all have even len
 horizontal strip, so that the first sum is Ω times the third; and the second from the third by
 the rule `ω(f[g]) = f[ω g]` of §4.3. (Macdonald I.2, I.5 and I.8; Loehr and Remmel.)
 
-*Needs:* §§1.4, 4.2–4.4; SchurWeyl §7.2; Tau Ceti
-`TauCeti.SymmetricFunction.of_stableHsymm_mul_of_stableSchur`.
+*Needs:* §§1.4, 4.2–4.4; SchurWeyl §7.2, and §7.5 for the Pieri rule for `h_r s_μ` in Λ.
 
 **Checks.**
 
@@ -782,10 +805,12 @@ the rule `ω(f[g]) = f[ω g]` of §4.3. (Macdonald I.2, I.5 and I.8; Loehr and R
 ### 4.6 The internal coproduct, the internal product and Kronecker coefficients
 
 Define the internal coproduct `δ : Λ →ₐ[R] Λ ⊗[R] Λ` as the algebra homomorphism with
-`δ(h_n) = C_n`, the Cauchy element of §1.5, using `hsymmAlgEquiv`. Prove `δ(e_n) = C′_n` and
+`δ(h_n) = C_n`, the Cauchy element of §1.5, using the free generation of Λ by the `h_r`. Prove
+`δ(e_n) = C′_n` and
 `δ(p_n) = p_n ⊗ p_n`; that δ is coassociative and cocommutative with counit the specialization
-`h_n ↦ 1`, the evaluation at the single variable 1; and that under `splitSpecialization R d e`
-the image of `δ(f)` is the value of f at the family of products `x_i y_j`, which is `f[P]` of
+`h_n ↦ 1`, the evaluation at the single variable 1; and that under the specialization of §1.5 to two
+alphabets the image of `δ(f)` is the value of f at the family of products `x_i y_j`, which is `f[P]`
+of
 §4.4 for `P = Σ_(i,j) x_i y_j` and is written `f[XY]`. In this notation the Cauchy identity of
 §1.5 reads `h_n[XY] = Σ_(λ ⊢ n) s_λ[X] s_λ[Y]` for every n, the degree-n part of the identity
 usually written `Ω[XY] = Σ_λ s_λ[X] s_λ[Y]`, and `p_n[XY] = p_n[X] p_n[Y]`. Prove the
@@ -803,13 +828,13 @@ of the same n. Prove that it is symmetric in its three arguments, that `g(λ, μ
 
 Prove that the Frobenius characteristic carries the pointwise product of class functions to the
 internal product: for class functions φ, φ′ on `Equiv.Perm (Fin n)` over ℂ,
-`ch(φ φ′) = ch(φ) ∗ ch(φ′)` for `ch = TauCeti.stableFrobeniusCharacteristic n`. Deduce that
+`ch(φ φ′) = ch(φ) ∗ ch(φ′)` for ch the stable Frobenius characteristic of SchurWeyl §7.6. Deduce
+that
 `g(λ, μ, ν)` is the multiplicity of the Specht character `χ^ν` in `χ^λ χ^μ`, a natural number.
 (Macdonald I.7; Grinberg–Reiner, Exercise 2.9.4 and Remark 2.9.5.)
 
-*Needs:* §§1.5, 2.1, 3.1, 4.4; Tau Ceti `TauCeti.SymmetricFunction.hsymmAlgEquiv`,
-`splitSpecialization`, `TauCeti.stableFrobeniusCharacteristic`,
-`TauCeti.stableFrobeniusCharacteristic_spechtCharacter`; SchurWeyl §§7.5–7.6, and SchurWeyl
+*Needs:* §§1.5, 2.1, 3.1, 4.4; SchurWeyl §7.5 for the free generation by the `h_r`, §7.6 for the
+stable Frobenius characteristic with `ch(χ^λ) = s_λ`, and SchurWeyl
 §4.4, whose
 Kronecker transpose comparisons of Specht modules give the two transpose identities for
 `g(λ, μ, ν)` on taking characters.
@@ -844,8 +869,8 @@ For natural numbers `m ≥ 1` and n prove that the characteristic of the permuta
 multisets of n multisets of m natural numbers in which each `i` occurs `γ_i` times in total.
 (Macdonald I.7 and I.8; Stanley §7.24.)
 
-*Needs:* §§1.1, 1.5, 3.1, 4.3–4.4; Tau Ceti `TauCeti.stableFrobeniusCharacteristic`,
-`TauCeti/RepresentationTheory/Symmetric/YoungSubgroup`, `TauCeti.zPart`; SchurWeyl §7.6; Mathlib
+*Needs:* §§1.1, 1.5, 3.1, 4.3–4.4; SchurWeyl §7.6 for the stable Frobenius characteristic; Tau Ceti
+`RepresentationTheory/Symmetric/YoungSubgroup.lean`, `TauCeti.zPart`; Mathlib
 `Equiv.Perm.partition`, `MulAction.orbitRel`, `Finpartition`.
 
 **Checks.**
@@ -878,7 +903,7 @@ containing the symmetric polynomials, stable under setting the last variable to 
 `QSymⁿ` over R as the module of families of quasisymmetric homogeneous polynomials of degree n,
 one for each d, compatible under setting the last variable to zero, and QSym as the direct sum,
 with its graded commutative R-algebra structure, in the same way as
-`TauCeti.stableSymmetricSubmodule` and `TauCeti.SymmetricFunction`. Construct the injective
+the degree-n modules and the stable ring `Λ_R` of SchurWeyl §7.5. Construct the injective
 graded algebra map `ι : Λ → QSym` and the injective algebra map from QSym to `MvPowerSeries ℕ R`,
 and characterize its image as the power series of bounded degree whose coefficients satisfy the
 displayed condition for strictly increasing maps into ℕ.
@@ -910,9 +935,12 @@ the variables in every finite alphabet and restricts to the identity on Λ, and 
 §7.19; Grinberg–Reiner, Propositions 5.1.7, 5.2.8 and 5.2.15, Theorem 5.1.11 and Definition 5.2.4;
 Malvenuto and Reutenauer; Luoto–Mykytiuk–van Willigenburg, Chapter 3.)
 
-*Needs:* Layer 1; Tau Ceti `TauCeti.stableSymmetricSubmodule`,
-`TauCeti.SymmetricFunction.instHopfAlgebra`; Mathlib `Composition`, `Bialgebra`, `HopfAlgebra`,
-`MvPowerSeries`.
+*Needs:* Layer 1; SchurWeyl §7.5 for the construction of the stable ring and §7.7 for its Hopf
+structure; Mathlib `Composition`, `Bialgebra`, `HopfAlgebra`, `MvPowerSeries`.
+
+*Suggested form:* in finitely many variables, quasisymmetry is `IsQuasisymmetric` and `F` is
+`fundamentalQuasisymmetric` in `Suggested.lean`, with the checks
+`isQuasisymmetric_of_isSymmetric` and `isQuasisymmetric_fundamentalQuasisymmetric`.
 
 **Checks.**
 
@@ -954,7 +982,8 @@ Proposition 5.2.10 and Theorem 5.2.11.)
 ### 5.3 Gessel's expansion and the major index
 
 Prove Gessel's expansion: for diagrams `μ ≤ λ` with `|λ| − |μ| = n`,
-`ι(s_(λ/μ)) = Σ_T F_(comp(T))`, the sum over `T : TauCeti.SkewStandardYoungTableau μ λ`, with
+`ι(s_(λ/μ)) = Σ_T F_(comp(T))`, the sum over the standard skew tableaux T of shape λ/μ (SchurWeyl
+§7.1), with
 `comp(T)` the descent composition of T. One route applies §5.2 to the poset of cells of λ/μ,
 ordered componentwise and labelled so that each row is labelled increasingly and each column
 decreasingly, whose partitions are the semistandard tableaux.
@@ -973,8 +1002,12 @@ and the same with `comaj(T)` in place of `maj(T)`, the sums over
 `T : TauCeti.StandardYoungTableau λ`; the passage from comaj to maj uses that ρ fixes Λ. (Gessel;
 Stanley §§7.19 and 7.21; Grinberg–Reiner §5.2.)
 
-*Needs:* §§2.2, 3.3, 5.1–5.2; Tau Ceti `TauCeti.SkewStandardYoungTableau`,
+*Needs:* §§2.2, 3.3, 5.1–5.2; SchurWeyl §7.1 for standard skew tableaux; Tau Ceti
 `TauCeti.StandardYoungTableau`, `YoungDiagram.hookLength`.
+
+*Suggested form:* for a straight shape, Gessel's expansion is
+`diagramSchurPoly_eq_sum_fundamentalQuasisymmetric` and the major-index formula is
+`sum_pow_majorIndex_mul_prod_hookLength` in `Suggested.lean`, with `descents` and `majorIndex`.
 
 **Checks.**
 
@@ -1030,7 +1063,7 @@ defines a morphism of graded bialgebras `Ψ : B → QSym` with `ζ_Q ∘ Ψ = ζ
 evaluation `x_0 ↦ 1`, `x_i ↦ 0` for `i ≥ 1`, and that it is the only one. Prove that the morphism
 for `B = Λ` and ζ the evaluation at the single variable 1 is ι. (Aguiar, Bergeron and Sottile,
 *Combinatorial Hopf algebras and generalized Dehn–Sommerville relations*, Theorem 4.1, over a
-field; Grinberg–Reiner, Theorem 7.1.3, over a commutative ring.)
+field, with finite-dimensional components; Grinberg–Reiner, Theorem 7.1.3, over a commutative ring.)
 
 *Needs:* §5.1; Mathlib `Bialgebra`, `GradedAlgebra`.
 
@@ -1089,7 +1122,10 @@ RepresentationTheory/SchurWeyl Layer 7. Pre-λ-rings, special λ-rings and Adams
 general ring belong to SchemeKTheoryOperations §§6.2.1–6.2.2. Gaussian binomial coefficients
 belong to ArithmeticStatisticsPartIV §3.2. Hives, honeycombs and puzzles belong to
 TensorProductCombinatorics. The Hall–Littlewood polynomials in finitely many variables belong to
-SmoothRepresentationsOfLocalGroups §SR.4.3. Lozenge tilings belong to
+SmoothRepresentationsOfLocalGroups §SR.4.3. FiniteReductiveGroups §5.5 states the q-hook formula
+`s_μ(1, t, t², …) = t^(n(μ)) ∏ (1 − t^h)⁻¹` in `ℤ⟦t⟧` as part of Green's degree formula; §3.3
+constructs the stable principal specialization over every commutative ring and its values on the
+`e_r`, `h_r`, `p_r` and `s_λ`. Lozenge tilings belong to
 DimerModelsAndLozengeTilings; §3.5 treats plane partitions only through tableaux. The plethystic
 calculus on power series in a deformation variable belongs to HabiroNahmSeries §5.1 and
 HabiroCyclotomicCompletions §1.1; §4.5 is the plethystic exponential on the completion of Λ.
@@ -1122,71 +1158,62 @@ vectors on the group of §3.1; power sums of the first and second kind in NSym.
 
 Mathlib states no ring of symmetric functions in infinitely many variables, no quasisymmetric
 functions and no plethysm, and no open Mathlib pull request proposes one. The fundamental theorem
-of symmetric polynomials is Mathlib's (`MvPolynomial.esymmAlgEquiv`, pull request #6593). The Lean
+of symmetric polynomials is Mathlib's (`MvPolynomial.esymmAlgEquiv`,
+`RingTheory/MvPolynomial/Symmetric/FundamentalTheorem.lean`). The Lean
 Zulip thread "Symmetric Functions" in the stream "Is there code for X?" recommends realising the
 symmetric functions as a limit of graded rings of symmetric polynomials or as the free algebra on
 the elementary symmetric functions, and advises against taking symmetric power series in
-countably many variables as the carrier. The carrier `TauCeti.SymmetricFunction` follows the first
+countably many variables as the carrier. The stable ring of SchurWeyl §7.5 follows the first
 recommendation, and the power series of §§1.1 and 1.4 are images of it, not a second carrier.
 
 ### From Tau Ceti
 
-- **The stable ring** (`RingTheory/MvPolynomial/Symmetric/Stable/*.lean`):
-  `TauCeti.stableSymmetricSubmodule`, `TauCeti.stableSymmetricProj`, `TauCeti.stableSchur`,
-  `TauCeti.stableEsymm`, `TauCeti.stableHsymm`, `TauCeti.stablePsum`, `TauCeti.stablePsumPart`,
-  `TauCeti.SymmetricFunction`, `TauCeti.SymmetricFunction.specialization`, `schurBasis`, `map`,
-  `esymmAlgEquiv`, `hsymmAlgEquiv`, `psumAlgEquiv`, `omega`, `omega_of_stableSchur`, `hsymmInt`,
-  `esymmInt`, `of_stableSchur_eq_det_hsymmInt`, `of_stableSchur_eq_det_esymmInt`,
-  `of_stableHsymm_mul_of_stableSchur`, `of_stableEsymm_mul_of_stableSchur`,
-  `mul_of_stableEsymm_eq_sum`,
-  `sum_antidiagonal_of_stableHsymm_mul_neg_one_pow_mul_of_stableEsymm`.
-- **Hall form and Hopf structure** (`Stable/HallInner.lean`, `Stable/Bialgebra.lean`,
-  `Stable/HopfAlgebra.lean`): `TauCeti.SymmetricFunction.hallInner`, `hallInner_schurBasis`,
-  `instBialgebra`, `instIsCocomm`, `instHopfAlgebra`, `splitSpecialization`,
-  `splitSpecialization_comul`, `comul_of_stableEsymm`, `comul_of_stableHsymm`,
-  `comul_of_stablePsum`, `antipode_of_stableEsymm`, `antipode_of_stableHsymm`,
-  `antipode_of_stablePsum`.
 - **Finite Schur theory** (`RingTheory/MvPolynomial/Symmetric/Schur/*.lean`):
   `TauCeti.schurPoly`, `TauCeti.diagramSchurPoly`, `TauCeti.schurPoly_mul_alternant`,
   `TauCeti.msymmBasis`, `TauCeti.schurPolyBasis`, `TauCeti.hallInner`,
   `TauCeti.hallInner_hsymmPart_msymm`, `TauCeti.schurPoly_eq_sum_kostkaNumber_smul_msymm`,
   `TauCeti.hsymmPart_eq_sum_kostkaNumber_smul_schurPoly`,
   `TauCeti.sum_aeval_schurPoly_mul_aeval_schurPoly`,
-  `TauCeti.mk_sum_aeval_schurPoly_mul_aeval_schurPoly`, `TauCeti.skewSchurPoly`,
-  `TauCeti.psum_mul_schurPoly`,
+  `TauCeti.mk_sum_aeval_schurPoly_mul_aeval_schurPoly`, `TauCeti.hsymm_mul_schurPoly`,
+  `TauCeti.esymm_mul_schurPoly`, `TauCeti.psum_mul_schurPoly`,
   `TauCeti.diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau`.
 - **Tableaux** (`Combinatorics/Young/` and its subdirectories `StandardTableau/`, `HookLength/`,
   `LittlewoodRichardson/`; dominance in `Combinatorics/Enumerative/Partition/Dominance.lean`):
   `TauCeti.shapePartition`, `YoungDiagram.InterlacedBy`, `YoungDiagram.IsVerticalStrip`,
   `TauCeti.BoundedSSYT`, `TauCeti.kostkaNumber`,
   `TauCeti.kostkaNumber_self`, `TauCeti.kostkaNumber_ne_zero_iff`,
-  `TauCeti.SkewSemistandardYoungTableau`, `TauCeti.BoundedSkewSSYT`, `TauCeti.LRTableau`,
-  `TauCeti.StandardYoungTableau`, `TauCeti.standardCount`,
-  `TauCeti.SkewStandardYoungTableau`, `YoungDiagram.hookLength`, `YoungDiagram.armLength`,
-  `YoungDiagram.legLength`, `YoungDiagram.IsRimHook`, `YoungDiagram.rimHookHeight`,
-  `Nat.Partition.Dominates`.
-- **Characters** (`RepresentationTheory/Symmetric/`): `TauCeti.zPart`,
-  `TauCeti.stableFrobeniusCharacteristic`,
-  `TauCeti.stableFrobeniusCharacteristic_spechtCharacter`,
-  `TauCeti.stableHallInner_stablePsumPart`, the Young subgroups of `YoungSubgroup/`,
-  `TauCeti.psumPart_eq_sum_card_fixedPoints_smul_msymm` (`PermutationModule/PowerSum.lean`);
-  `TauCeti.finrank_weylModuleOfShape_eq_prod_div`
-  (`RepresentationTheory/ClassicalGroups/WeylModule/Dimension.lean`).
-- **λ-rings and q-binomials**: `TauCeti.PreLambdaStructure`,
-  `TauCeti.PreLambdaStructure.lineMonomial`, `TauCeti.PreLambdaStructure.adams`
-  (`RingTheory/LambdaRing/`); `TauCeti.gaussianPoly`, `TauCeti.gaussianBinomial`
-  (`RingTheory/Polynomial/GaussianBinomial.lean`).
+  `TauCeti.SkewSemistandardYoungTableau`, `TauCeti.LRTableau`,
+  `TauCeti.StandardYoungTableau`, `TauCeti.standardCount`, `YoungDiagram.hookLength`,
+  `YoungDiagram.armLength`, `YoungDiagram.legLength`, `YoungDiagram.IsRimHook`,
+  `YoungDiagram.rimHookHeight`, `Nat.Partition.Dominates`.
+- **Characters** (`RepresentationTheory/Symmetric/`): `TauCeti.zPart`, the Young subgroups of
+  `YoungSubgroup.lean`, `TauCeti.psumPart_eq_sum_card_fixedPoints_smul_msymm`
+  (`PermutationModule/PowerSum.lean`).
+- **Weyl modules** (`RepresentationTheory/ClassicalGroups/`): `TauCeti.finrank_weylModuleOfShape`
+  (`WeylModule/Character.lean`), `TauCeti.finrank_weylModuleOfShape_eq_prod_div`
+  (`WeylModule/Dimension.lean`), `TauCeti.weylDimension_weightOfShape_mul_prod_hookLength`
+  (`HookContent.lean`).
 
 ### From TauCetiRoadmap.RepresentationTheory.SchurWeyl
 
-Section 7.2 supplies Littlewood–Richardson tableaux and the rule
+Section 7.1 supplies bounded skew semistandard tableaux, the skew Schur polynomial as their
+weight sum, with its agreement with `TauCeti.diagramSchurPoly` on straight shapes and its
+stability under setting the last variable to zero, and standard skew tableaux. Section 7.2
+supplies Littlewood–Richardson tableaux and the rule
 `s_μ s_ν = Σ_κ c^κ_(μν) s_κ`, with the coefficient the number of Littlewood–Richardson tableaux
-of shape κ/μ and content ν. Section 7.5 supplies the stable ring with its Schur basis, the
-families `e_r`, `h_r`, `p_r` and their free generation, ω with `ω(s_λ) = s_(λᵗ)`, both
-Jacobi–Trudi identities, the Hall form with `⟨p_μ, p_ν⟩ = δ_(μν) z_μ`, and the rational
-power-sum presentation. Section 7.6 supplies the stable Frobenius characteristic over ℂ, an
+of shape κ/μ and content ν. Section 7.5 supplies the stable ring `Λ_R` as the direct sum of its
+degree-n modules, with the specializations to each finite alphabet and the change of
+coefficients, its Schur basis, the
+families `e_r`, `h_r`, `p_r` and their free generation, the relation
+`Σ_(i=0)^r (−1)^i e_i h_(r−i) = δ_(r,0)`, the Pieri rules, ω with `ω(s_λ) = s_(λᵗ)`, both
+Jacobi–Trudi identities, the Hall form with `⟨s_λ, s_μ⟩ = δ_(λμ)` and
+`⟨p_μ, p_ν⟩ = δ_(μν) z_μ`, and the rational
+power-sum presentation with Newton's recursion. Section 7.6 supplies the stable Frobenius
+characteristic over ℂ, an
 isometry sending `χ^λ` to `s_λ` and the class function f to `Σ_μ f(μ) p_μ / z_μ`. Section 7.7
-supplies the Hopf structure with its values on the three families of generators.
+supplies the Hopf structure with its values on the three families of generators and the
+comparison of Δ with the splitting of an alphabet `Fin d ⊕ Fin e`. Section 4.4 supplies the
+Kronecker transpose comparisons of Specht modules used in §4.6.
 
 ### From TauCetiRoadmap.SchemeKTheoryOperations
 
