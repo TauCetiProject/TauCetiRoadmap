@@ -270,10 +270,14 @@ and Theorem 7.14.3; Grinberg–Reiner, Theorem 2.5.1, Proposition 2.5.15 and Cor
 
 *Needs:* §§1.1–1.3; SchurWeyl §7.5 for the Hall form, the orthonormality of the Schur basis and
 `⟨p_μ, p_ν⟩ = δ_(μν) z_μ`, and §7.7 for the specialization to two alphabets; Tau Ceti
-`TauCeti.sum_aeval_schurPoly_mul_aeval_schurPoly`, `TauCeti.hallInner_hsymmPart_msymm`.
+`TauCeti.sum_aeval_schurPoly_mul_aeval_schurPoly`, `TauCeti.hallInner_hsymmPart_msymm`, and
+`TauCeti.aeval_hsymm_prod_eq_sum_finsuppAntidiag`, the expansion of `h_n` of a family of products
+over exponent vectors, from which the `h ⊗ m` form in two alphabets follows by grouping the
+exponent vectors by their partition.
 
 *Suggested form:* the two-alphabet identities are `sum_hsymmPart_mul_msymm` and
-`sum_schur_mul_schur_transpose` in `Suggested.lean`.
+`sum_schur_mul_schur_transpose` in `Suggested.lean`, with `productAlphabet` the family of
+products `x_i y_j`.
 
 **Checks.**
 
@@ -294,8 +298,8 @@ and Theorem 7.14.3; Grinberg–Reiner, Theorem 2.5.1, Proposition 2.5.15 and Cor
 
 ### Dependencies
 
-Tau Ceti's stable ring and finite Schur theory; SchurWeyl §7.5 for the power-sum norms. No
-earlier layer.
+SchurWeyl §7.5 for the stable ring, its Hall form and the power-sum norms, and §7.7 for the
+specialization to two alphabets; Tau Ceti's finite Schur theory. No earlier layer.
 
 ## Layer 2: adjoints, skew functions and determinants
 
@@ -452,8 +456,9 @@ this identity under `id ⊗ ω`:
 
 ### Dependencies
 
-Layer 1; Tau Ceti's Hopf structure, skew tableaux and Littlewood–Richardson tableaux; SchurWeyl
-§7.2.
+Layer 1; SchurWeyl §7.1 for the skew Schur polynomial and standard skew tableaux, §7.2, §7.5 for
+the Pieri rules and Jacobi–Trudi identities and §7.7 for the Hopf structure; Tau Ceti's skew
+tableaux and Littlewood–Richardson tableaux.
 
 ## Layer 3: specializations
 
@@ -490,7 +495,7 @@ the evaluation at `(1, q, …, q^(n−1))`. Prove
 `ps_(n,q)(p_r) = Σ_(i < n) q^(ri)`.
 
 Prove the hook-content formula in `ℤ[q]`, and by coefficient change in every commutative ring:
-for a diagram λ with at most n rows,
+for every diagram λ,
 
 ```text
 ps_(n,q)(s_λ) · ∏_(u ∈ λ) [h(u)]_q = q^(n(λ)) · ∏_((i,j) ∈ λ) [n + j − i]_q,
@@ -509,7 +514,8 @@ determinants, and converts the beta numbers to hook lengths. (Macdonald I.3, Exa
 `Combinatorics/Young/HookLength/BetaNumbers.lean`; Mathlib `Matrix.det_vandermonde`.
 
 *Suggested form:* the hook-content formula is
-`principalSpecialization_diagramSchurPoly_mul_prod_hookLength` in `Suggested.lean`.
+`principalSpecialization_diagramSchurPoly_mul_prod_hookLength` in `Suggested.lean`, with `qInt`
+the q-integer and `principalSpecialization` the map `ps_(n,q)` into `ℤ[q]`.
 
 **Checks.**
 
@@ -595,7 +601,7 @@ At `q = 1` the formula of §3.5 for `a = b = c = 2` counts 20 plane partitions:
 
 ### Dependencies
 
-Layers 1–2; ArithmeticStatisticsPartIV §3.2.
+Layers 1–2; SchurWeyl §§7.5 and 7.7; ArithmeticStatisticsPartIV §3.2.
 
 ## Layer 4: plethysm, the internal product and the cycle index
 
@@ -889,7 +895,7 @@ multisets of n multisets of m natural numbers in which each `i` occurs `γ_i` ti
 
 ### Dependencies
 
-Layers 1–3; SchemeKTheoryOperations §§6.2.1–6.2.2; SchurWeyl §§4.4, 7.2 and 7.5–7.6.
+Layers 1–3; SchemeKTheoryOperations §§6.2.1–6.2.2; SchurWeyl §§4.4, 7.2 and 7.5–7.7.
 
 ## Layer 5: quasisymmetric and noncommutative symmetric functions
 
@@ -1081,7 +1087,7 @@ field, with finite-dimensional components; Grinberg–Reiner, Theorem 7.1.3, ove
 
 ### Dependencies
 
-Layers 1–3; Mathlib's compositions and Hopf algebra classes.
+Layers 1–3; SchurWeyl §§7.1, 7.5 and 7.7; Mathlib's compositions and Hopf algebra classes.
 
 ## Worked examples
 
@@ -1157,7 +1163,7 @@ vectors on the group of §3.1; power sums of the first and second kind in NSym.
 - **Permutations.** `Equiv.Perm.partition`, `MulAction.orbitRel`, `Finpartition`.
 
 Mathlib states no ring of symmetric functions in infinitely many variables, no quasisymmetric
-functions and no plethysm, and no open Mathlib pull request proposes one. The fundamental theorem
+functions and no plethysm. The fundamental theorem
 of symmetric polynomials is Mathlib's (`MvPolynomial.esymmAlgEquiv`,
 `RingTheory/MvPolynomial/Symmetric/FundamentalTheorem.lean`). The Lean
 Zulip thread "Symmetric Functions" in the stream "Is there code for X?" recommends realising the
@@ -1174,7 +1180,9 @@ recommendation, and the power series of §§1.1 and 1.4 are images of it, not a 
   `TauCeti.hallInner_hsymmPart_msymm`, `TauCeti.schurPoly_eq_sum_kostkaNumber_smul_msymm`,
   `TauCeti.hsymmPart_eq_sum_kostkaNumber_smul_schurPoly`,
   `TauCeti.sum_aeval_schurPoly_mul_aeval_schurPoly`,
-  `TauCeti.mk_sum_aeval_schurPoly_mul_aeval_schurPoly`, `TauCeti.hsymm_mul_schurPoly`,
+  `TauCeti.mk_sum_aeval_schurPoly_mul_aeval_schurPoly`,
+  `TauCeti.aeval_hsymm_prod_eq_sum_finsuppAntidiag` (`Symmetric/Complete/Basic.lean`),
+  `TauCeti.hsymm_mul_schurPoly`,
   `TauCeti.esymm_mul_schurPoly`, `TauCeti.psum_mul_schurPoly`,
   `TauCeti.diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau`.
 - **Tableaux** (`Combinatorics/Young/` and its subdirectories `StandardTableau/`, `HookLength/`,
