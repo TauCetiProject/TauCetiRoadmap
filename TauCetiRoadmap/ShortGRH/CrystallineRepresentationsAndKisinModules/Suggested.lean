@@ -9,22 +9,25 @@ stated here, for the reasons below.
 
 At the pins Mathlib has the tilt `PreTilt`, Witt vectors, Fontaine's map
 `WittVector.fontaineTheta` with its surjectivity (`surjective_fontaineTheta`), a ring
-`BDeRhamPlus` and its localisation `BDeRham` built by another construction, `ℂ_p` as
+`BDeRhamPlus` and its localisation `BDeRham`, which this roadmap uses directly, `ℂ_p` as
 `PadicComplex`, the algebraic closure `PadicAlgCl` and `cyclotomicCharacter`. Neither Mathlib nor
 Tau Ceti has, at the pins, the action of `Gal(ℚ̄_p/ℚ_p)` on `ℂ_p` by continuous ring automorphisms
 (Mathlib has only the operation `σ • x`, defined as `UniformSpace.Completion.map` of `σ`, with none
 of the laws of an action) or on the tilt of its integers, Colmez's rings `A_max`, `B⁺` and
 `B_max` with their Frobenius and Galois actions, the period `t`, or anything built on them:
-admissible and crystalline representations, Hodge–Tate jumps, the linear Frobenius, crystalline
-cocycles, charts and Kisin modules.
+auxiliary B_max-admissibility, Hodge–Tate jumps, the linear Frobenius, crystalline
+cocycles, charts and Kisin modules. The imported crystalline predicate instead uses
+the B_cris comparison map of PadicPeriodRings §4.3; its definition needs neither
+finite ℚ_p-dimension nor a chosen additional coefficient field.
 
 * Tate's vanishing theorem (1.6 (a)). It can be stated at the pins, on Mathlib's
   `PadicComplex`, `PadicAlgCl` and `cyclotomicCharacter`, with the Galois action written through
   `UniformSpace.Completion.map`. Its vanishing clause is the `H⁰` part of PadicPeriodRings §1.4,
   whose `Suggested.lean` states it as `tateSen_H0`, and its trace bound is the normalised trace of
   PadicPeriodRings §1.3; so it is not stated a second time here.
-* The fundamental exact sequence for `B_max` (1.5 (c)): it needs `B_max` with its Frobenius and
-  the field `B_dR` of 1.5 (b) with the embedding of `B_max`.
+* The fundamental exact sequence for `B_max` (1.5 (c)): it needs the `B_max` supplied by
+  PadicPeriodRings §4.1, with its Frobenius and embedding in Mathlib's `BDeRham`. Section 1.3
+  reuses those carriers; its quotient and completion descriptions are presentation theorems.
 * The existence of Kummer charts (2.4 (b)): it needs `A_inf` with its Frobenius and its Galois
   action, and the charts of 2.1.
 * The rank of the crystalline cocycles (4.2 (a)): it needs `B_max`, the group `Z_f(T)` and the
@@ -33,9 +36,9 @@ cocycles, charts and Kisin modules.
   Kisin modules (5.8): they need `B⁺`, `A_max`, the ring `S_B` of a chart (2.1) and the modules
   `M(L)` and `N(L)` of 5.6.
 * The limit theorem (6.2 (c)) and the local conditions at limits of traces (6.4): they need
-  crystalline representations defined through `B_max` and, for 6.4, the local conditions of
+  the auxiliary `B_max`-admissibility predicates of §3.1 and, for 6.4, the local conditions of
   GaloisRepresentationsOfUnitaryEigenforms §1.3.
-* The comparisons with Fontaine's theory: `B_max`-crystalline is crystalline in Fontaine's sense
+* The comparisons with Fontaine's theory: `B_max`-admissibility characterizes the imported crystalline predicate
   (7.2 (b)), a polynomial kills a Weil pair exactly when it vanishes at Fontaine's Weil–Deligne
   operator (7.4 (c)), and a continuous cocycle lies in `Z_f(T)` exactly when its class lies in the
   Bloch–Kato group `H¹_f(K, V)` (7.5 (a)): besides `B_max` and the objects of Layer 3, they need

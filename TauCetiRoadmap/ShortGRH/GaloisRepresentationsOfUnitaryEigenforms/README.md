@@ -103,8 +103,14 @@ standard terms.
 Adeles, CM types and the `5040` condition are those of AdelicUnitaryGroupsAndAlgebraicModularForms §2.1; algebraic
 modular forms, their weights, the finite adelic unitary groups and levels are those of
 AdelicUnitaryGroupsAndAlgebraicModularForms §§1.4, 3.1, 6.1; Hecke operators at split places and sphericity are those of
-WeilRepresentationsOnBanachSpacesOfData §9.2; crystalline and potentially crystalline representations, Hodge–Tate jumps,
-Weil pairs and the linearised Frobenius on periods are those of CrystallineRepresentationsAndKisinModules §3.1; places of
+WeilRepresentationsOnBanachSpacesOfData §9.2. Crystalline means the algebraic comparison-map predicate of
+PadicPeriodRings §4.3, pulled back along each local datum as in CrystallineRepresentationsAndKisinModules §3.1;
+potentially crystalline means this holds over one finite extension of the local base. These predicates apply
+directly to `ℚ̄_ℓ`-representations without finite `ℚ_ℓ`-dimension, continuity or a chosen coefficient-field model
+as definitional hypotheses. Their equivalence with the route's `B_max` conditions is
+CrystallineRepresentationsAndKisinModules §7.2(g), including the potential criterion for finite-dimensional
+`ℚ̄_ℓ`-representations. Hodge–Tate jumps, Weil pairs and the linearised Frobenius on periods are those of
+CrystallineRepresentationsAndKisinModules §3.1; places of
 `Ω`, decomposition and inertia groups, local Artin maps at places of `Ω`, algebraic Hecke characters, characters of
 `U(1)` and `ℓ`-adic avatars are those of IdelicReciprocityCountsAndCyclotomicClassGroups §§1.1, 2.1, 7.1, 7.5, 9.1.
 
@@ -1359,8 +1365,9 @@ conjugate (2.1 (b)), and the local conditions of 1.3 are unchanged by conjugatio
 at a split `w` the polynomial `ι(Q)` is the characteristic polynomial of geometric Frobenius, so it kills it. For `w ∣ ℓ`:
 §16.1 gives a crystalline representation with labelled weights `{i − 1 − λ_{v,i}}` at `Φ_v` and, since
 `λ_{τ∘c} = −w₀λ_τ`, `{λ_{v,i} + n − i}` at the other embedding, which are the jumps `J_κ` in rank `n`. Reading this in the
-terms of 1.3 is 10.3 (b): it rests on the agreement of "crystalline" and of the Hodge–Tate jumps of
-CrystallineRepresentationsAndKisinModules §3.1, defined through `B_max`, with the notions of PadicHodgeTheory §§3.3–3.5,
+terms of 1.3 is 10.3 (b): it rests on the comparison of the auxiliary `B_max` criteria and Hodge–Tate jumps of
+CrystallineRepresentationsAndKisinModules §3.1 with the imported crystalline predicate and the notions of
+PadicHodgeTheory §§3.3–3.5,
 which is CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory). The signs agree as
 they stand: in §16.1 and in 3.1 of
 that roadmap the cyclotomic character has weight, respectively jump, `−1` (in PadicHodgeTheory it has weight `+1`, so
@@ -1766,11 +1773,14 @@ both (Cayley–Hamilton). (b) `r_A` is continuous on a compact group, so it has 
 `C` of `ℚ_ℓ` (2.2 (a)), and `ℚ̄_ℓⁿ` is the union of the `V_{C′} = V_C ⊗_C C′` over the finite extensions `C′ ⊇ C` in
 `ℚ̄_ℓ`, each a direct sum of copies of `V_C` as a representation over `ℚ_ℓ`. A period of `ℚ̄_ℓⁿ` fixed by a subgroup
 lies in some `B_max ⊗ V_{C′}`, and finitely many fixed periods spanning the image of a basis of `V_C` lie in one of
-them; so `ℚ̄_ℓⁿ` is crystalline, or potentially crystalline, in the sense of CrystallineRepresentationsAndKisinModules
-§3.1 exactly when `V_C` is, its periods fixed near `1` are the union of those of the `V_{C′}`, and its linearised
+them; so the `B_max`-spanning and near-`1` conditions on `ℚ̄_ℓⁿ` hold exactly when they do on `V_C`;
+by CrystallineRepresentationsAndKisinModules §7.2(g), these are exactly the imported crystalline and potentially
+crystalline predicates on `ℚ̄_ℓⁿ`. Thus `ℚ̄_ℓⁿ` is crystalline, or potentially crystalline, exactly when `V_C` is,
+its periods fixed near `1` are the union of those of the `V_{C′}`, and its linearised
 Frobenius restricts to theirs. To the `V_{C′}`, read through `j` (§7.2 (d) there),
 CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory) applies: by its §7.2 (b), (c)
-crystalline and potentially crystalline in the sense of its 3.1 are Fontaine's notions, by its §7.4 (b), (c) its
+the auxiliary `B_max` criteria are equivalent to the canonical comparison-map predicates (and the dimension
+criteria on these finite-dimensional `ℚ_ℓ`-models), by its §7.4 (b), (c) its
 linearised Frobenius of `(s, k)` is the operator of `s` of Fontaine's recipe extended linearly to the periods, and by
 its §7.3 (b), (c) its jumps at a coefficient embedding are labelled Hodge–Tate weights. A de Rham representation is
 potentially semistable, and it is potentially crystalline exactly when `N = 0` (`PadicHodgeTheory §5.3`). For the
@@ -1780,6 +1790,9 @@ their embeddings differ by an automorphism of the algebraic numbers in `ℚ̄_�
 extends by continuity, the algebraic numbers being dense in `ℚ̄_ℓ` (`ℚ̄_ℓ` is generated over `ℚ_ℓ` by the algebraic
 numbers, `ArithmeticGaloisRepresentations §2.1`); all these notions are invariant under such a conjugation. (c)
 follows from (a) and (b).
+
+The coefficient-field descent in this proof establishes the finite-dimensional period and Weil–Deligne comparisons;
+it is not required to define crystallinity or to apply the comparison-map predicate to `ℚ̄_ℓⁿ`.
 
 Let `r : G_E → GL_n(ℚ̄_ℓ)` be continuous, `A` a place of `Ω` over a finite place `w`, and `W_A ⊆ D_A` the elements
 acting on the residue field of `A` by an integral power of `x ↦ x^{q_w}`. If `A` does not lie above `ℓ`, `(ρ_A, N_A)`
@@ -2118,6 +2131,9 @@ On Tau Ceti's main branch, later than the revision pinned here:
 
 ## Results taken from other roadmaps
 
+- The crystalline comparison-map predicate (Conventions, 1.3, 7.3 (iv), 10.3): PadicPeriodRings §4.3,
+  imported through CrystallineRepresentationsAndKisinModules §3.1; its equivalence with the auxiliary `B_max`
+  criteria is CrystallineRepresentationsAndKisinModules §7.2(g).
 - Chebotarev's density theorem (1.2): `ArithmeticGaloisRepresentations §5.1`.
 - Local class field theory at a finite place, with the Artin map normalised by Frobenius, its compatibility with norms
   and the image of the units in inertia (6.4, 8.2, 8.3, 8.4): `ClassFieldTheory §6.1`, `ClassFieldTheory §7.1`, read at

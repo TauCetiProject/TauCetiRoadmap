@@ -130,10 +130,15 @@ the standard objects.
   `Ω′ = Ω`), with its action of the automorphisms of `Ω` over the base and its pull-backs. "ℓ-adic cohomology" names
   this theory here; in the literature the name means ℓ-adic étale cohomology `Hⁿ_ét(Y_Ω, ℚ_ℓ)`. The route uses no
   comparison between the two; for proper `Y` they agree through CohomologyOfFunctorsOnTestRings Layer 8 (Comparison
-  with the standard theory), and 10.10–10.12 state the results of Layer 9 on étale cohomology. "Crystalline" is in the
-  sense of CrystallineRepresentationsAndKisinModules §3.1 (defined through `B_max`), which
-  CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory) compares with Fontaine's
-  notion; 10.11 states 9.8 in Fontaine's terms.
+  with the standard theory), and 10.10–10.12 state the results of Layer 9 on étale cohomology.
+  "Crystalline" means the comparison-map predicate imported from PadicPeriodRings §4.3, using the pulled-back
+  period action and invariants of the group
+  over `G_ℓ` in question. It applies directly to the `ℚ̄_ℓ`-representations of 9.7 and 9.8, without requiring finite
+  `ℚ_ℓ`-dimension or choosing a coefficient field. CrystallineRepresentationsAndKisinModules §7.2(g) identifies it
+  with the route's auxiliary `B_max`-spanning condition; finite dimension over `ℚ̄_ℓ` also gives its potential
+  version. The general-filter auxiliary conditions are those of CrystallineRepresentationsAndKisinModules §3.1.
+  Section 10.11 restates 9.8 (b), (c) for a descent to a finite extension of `ℚ_ℓ`: the dimension of `D_cris`,
+  the crystalline Frobenius `φ^{f_w}` and the Hodge–Tate weights.
 
 ### Table of symbols
 
@@ -528,8 +533,7 @@ frames and the matrices `β_Y` vary, and they add to the field, the CM type and 
 Lagrangian `Λ` and the numerical conditions of the construction. In the literature a PEL datum is a tuple
 `(B, *, V, ⟨·,·⟩, h)` with a fixed space (PELModuli §§M0.5–M0.6); "PEL data" names here data of the other kind above.
 10.1 attaches to `D` and each matrix with a signed frame `(x, J)`, `J` a reflection, unitary data of §M5.5, with an
-integral lattice whose dual
-quotient is `T`.
+integral lattice whose dual quotient is `T`.
 
 [ShortProof], `Lib/Shimura/ThetaModuli/PELThetaTori` (`New.PEL`, `New.Variety.HasPadding`, `New.PEL.levelTorsion`,
 `New.PEL.IsGoodAt`, `New.PEL.rTorsion`); `Lib/Shimura/ThetaModuli/FlatClosure` (`New.Variety.ThetaNull.IsCutDegree`,
@@ -694,8 +698,7 @@ that for every `𝔑 ≠ 0` in `𝓞_E` divisible by `N` there are PEL data of r
 alternating-type pairing of the kind of 3.2, every isotropic subset lies in a subgroup equal to its own annihilator.
 
 **In standard terms.** For every matrix `β` with a signed frame `(x, J)` in which `J` is a reflection, PEL data of
-this section give the
-unitary data of
+this section give the unitary data of
 PELModuli §M5.5 of 10.1, of signature `(1, n − 1)` at `Φ_{v₀}` and definite at the other places of the CM type, with
 the integral lattice `Eⁿ ∩ xÔⁿ`, whose dual quotient is `T`, of odd order (10.1 (a), (b)). The level, the Lagrangian
 `Λ`, `r`, `i` and goodness at the safe places are conditions of the construction with no counterpart in a PEL datum.
@@ -2116,7 +2119,9 @@ Let `Γ` be a topological group, `V_i` (`i` in a finite set) finite-dimensional 
 is a finite combination `c = Σ_L c_L L` of words in the `s` with `Σ_L c_L Π_{s ∈ L} γ(θ(s)) = 1` such that
 `Σ_L c_L T_i(L)` kills every element of `ℂ_ℓ ⊗ V_i` of Hodge–Tate weight `u`, for every `i`.
 
-*Needs:* CrystallineRepresentationsAndKisinModules §3.1 (crystallinity, linear Frobenius, Hodge–Tate jumps).
+*Needs:* CrystallineRepresentationsAndKisinModules §3.1 (crystallinity, linear Frobenius, Hodge–Tate jumps),
+§7.2(g) (the auxiliary `B_max` criterion); PadicPeriodRings §§4.2–4.3 (invariants and the crystalline
+comparison-map predicate).
 
 [ShortProof], `Lib/Shimura/Eigenspace` (`New.Variety.IsEigenQuotient`, `New.Variety.exists_isEigenQuotient`,
 `New.Variety.IsEigenQuotient.isCrystalline`, `New.Variety.IsEigenQuotient.isKilledBy`,
@@ -2221,8 +2226,8 @@ of the part of `B` that is conjugate-linear in the first variable, so that `E_B(
 the positivity of the Riemann form, read at each infinite place, makes it and every `Φ_v(β_Y)`, `v ≠ v₀`, positive
 definite. The lattices are those of 3.3 (a), as `{y ∈ Eⁿ : [y]_g = 0} = L_g`.
 
-Let `D` be PEL data (3.2) and `β ∈ M_n(E)` a matrix that has a signed frame `(x, J)` with `J` a reflection (3.1), that
-is,
+Let `D` be PEL data (3.2) and `β ∈ M_n(E)` a matrix that has a signed frame `(x, J)` with `J` a reflection (3.1),
+that is,
 the matrix of a moduli point; in this layer, outside 10.9, `β` is such a matrix, and the element `β` of `D` does not
 occur. Let `x` be a frame for `β`, with `xᴴβx = ε·1`. Write
 `𝔸_{ℚ,f}^× = ℚ_{>0}·Ẑ^×` for the finite ideles of `ℚ`, `H_β(y, z) = zᴴβy` on `Eⁿ` (linear in `y`),
@@ -2275,8 +2280,8 @@ image lies in `U_β`, and the image is the union of the classes of the double co
 Let `K ⊂ GU` be a subgroup with `gᴴg ∈ Ẑ^×·1` for every `g ∈ K` (for example `K(𝔑)`, whose elements and their inverses
 are integral), `GU¹ = {g ∈ GU : gᴴg ∈ Ẑ^×·1}`, and `𝓑` a set of representatives, for `β ~ zᴴβz` (`z ∈ GL_n(E)`), of
 the matrices of `M_n(E)` that have a signed frame `(x, J)` with `J` a reflection. For `β ∈ 𝓑` fix a frame `x_β`; let
-`X_β` be the set of reflections
-`J` with `Φ_{v₀}(β)J` positive definite (they correspond to the positive lines of `Φ_{v₀}(β)`), and
+`X_β` be the set of reflections `J` with `Φ_{v₀}(β)J` positive definite (they correspond to the positive lines of
+`Φ_{v₀}(β)`), and
 `U_β = {z ∈ GL_n(E) : zᴴβz = β}`, acting on `X_β × GU¹/K` by `z·(J, gK) = (Φ_{v₀}(z)JΦ_{v₀}(z)^{−1}, x_β^{−1}zx_βgK)`.
 (a) `(J, gK) ↦ (x_βg, J)` induces a bijection from `⊔_{β ∈ 𝓑} U_β\(X_β × GU¹/K)` onto the set of moduli points without
 marked vectors (3.1) modulo isomorphism at level `K`.
@@ -2598,17 +2603,25 @@ and finite-level operation comparison).
 ### 10.11 Crystallinity, the linear Frobenius and Hodge–Tate jumps in Fontaine's terms
 
 *Origin:* particular to this roadmap: the consequences, for 9.8, of the comparison of
-CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory) between the notions of its
-§3.1 and Fontaine's.
+CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory) between the route's
+auxiliary `B_max` criterion and the canonical crystalline comparison map, and between its linear Frobenius
+and jumps and Fontaine's structured period theory.
 
-*Proof route:* `GL_m(ℚ̄_ℓ)` is the countable union of the closed subgroups `GL_m(L)`, `L` finite over `ℚ_ℓ`; by
+*Proof route:* By 9.8 (b), `ρ|_{D_A}` satisfies the comparison-map predicate. After choosing the finite
+coefficient model `ρ_L` below, reflect this predicate along `L⊆ℚ̄_ℓ` using
+CrystallineRepresentationsAndKisinModules §7.2(f). For the finite-dimensional continuous `ℚ_ℓ`-representation
+`ρ_L`, PadicPeriodRings §4.3 identifies it with the dimension equality in (a).
+CrystallineRepresentationsAndKisinModules §7.2(g) identifies the auxiliary `B_max` criterion used by the route
+without choosing a coefficient field in the definition. For the finite-dimensional period and operator comparisons,
+`GL_m(ℚ̄_ℓ)` is the countable union of the closed subgroups `GL_m(L)`, `L` finite over `ℚ_ℓ`; by
 Baire's theorem applied to the compact group `Gal(Ω/E)`, the preimage of one of them is an open subgroup, of finite
 index, and the image of the whole group lies in `GL_m(L′)` for the finite extension `L′` generated by the entries of
 the images of coset representatives. The vectors of `B_max ⊗ ρ` fixed by `D_A` are those of `B_max ⊗ ρ_L` tensored
 over `L` with `ℚ̄_ℓ`, so crystallinity, the linear Frobenius and the jumps of `ρ` are those of `ρ_L`, to which
 CrystallineRepresentationsAndKisinModules §§7.2–7.4 apply, through §7.2 (d) for the decomposition group `D_A` and §7.3
 (c) for the jumps. §7.2 (a), (b) identify `D_max = (B_max ⊗ ρ_L)^{D_A}` with `D_cris` compatibly with `φ` and give
-(a); on `D_max` the linear Frobenius at a Weil pair `(s, f_w)` with `s ∈ D_A` is `φ^{f_w}`, because `s` fixes `D_max`
+the structured period comparison in (a); this coefficient model is a proof tool, not part of the predicate. On
+`D_max` the linear Frobenius at a Weil pair `(s, f_w)` with `s ∈ D_A` is `φ^{f_w}`, because `s` fixes `D_max`
 (§7.4 (b)), and a polynomial kills the `B_max`-linear extension of an endomorphism of `D_max` exactly when it kills
 the endomorphism (§7.4 (c)), which gives (b). In (c), `j(s)` fixes `γ(a)` for `s ∈ D_γ` and `a ∈ L`, so
 `j(s) ⊗ ρ_L(s)` sends `cγ(a) ⊗ v` and `c ⊗ av` to the same element, and the action on `W_γ` is well defined. `W_γ` is
@@ -2643,7 +2656,9 @@ in the convention of CrystallineRepresentationsAndKisinModules §7.3 (b), in whi
 another finite extension of `ℚ_ℓ`, and they depend on `(e, j)` and `g` only through `ι_ℓ^{−1}∘g^{−1}∘e|_E`.
 Conversely, (a)–(c) give (b) and (c) of 9.8.
 
-*Needs:* 9.7, 9.8; CrystallineRepresentationsAndKisinModules §3.1 (crystallinity, linear Frobenius, Hodge–Tate jumps);
+*Needs:* PadicPeriodRings §§4.2–4.3 (invariants, the crystalline predicate and its finite-dimensional
+characterization); 9.7, 9.8; CrystallineRepresentationsAndKisinModules §3.1 (crystallinity, linear Frobenius,
+Hodge–Tate jumps);
 CrystallineRepresentationsAndKisinModules §7.2 (Crystalline representations), §7.3 (Hodge–Tate jumps), §7.4 (The
 linear Frobenius and the Weil–Deligne representation); ArithmeticGaloisRepresentations §1.5 (Descent from `ℚ̄_ℓ`);
 GaloisRepresentationsOfUnitaryEigenforms §1.3 (local data, jumps).
@@ -2750,6 +2765,8 @@ finite type (in 5.4), `AlgebraicGeometry.Scheme.Hom.existsUnique_section_of_valu
   §8.3 (`ℓ`-adic cohomology and `ℓ`-adic étale cohomology); ℓ-adic étale cohomology, its finite dimensionality and its
   continuous Galois action (10.10): EtaleCohomologyFoundations §F.4.5 (Rational realization and finite-dimensional
   cohomology), §F.4.6 (Continuous actions and finite-level operation comparison).
+- The crystalline comparison-map predicate, including its general coefficient domain (Conventions, 9.7, 9.8,
+  10.11): PadicPeriodRings §§4.2–4.3.
 - The comparison of crystallinity through `B_max`, the linear Frobenius and Hodge–Tate jumps with Fontaine's theory
   (Conventions, 10.11): CrystallineRepresentationsAndKisinModules §7.2 (Crystalline representations), §7.3 (Hodge–Tate
   jumps), §7.4 (The linear Frobenius and the Weil–Deligne representation); the descent of representations over `ℚ̄_ℓ`
