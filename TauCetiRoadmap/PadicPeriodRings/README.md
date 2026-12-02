@@ -420,15 +420,16 @@ on `B_max=⋃_(r≥0)t⁻ʳB_max⁺`, with jointly continuous Galois action. Con
 Frobenius on `B_max`. These are the single maximal period carriers for consumers; the additional logarithm
 and associated-graded comparison theory belongs to PadicHodgeTheory §0.5.
 
-For Frobenius injectivity, use the Witt-series realization of the radius-indexed rings in Caruso,
-*An introduction to p-adic period rings*, §3.2.2, pp. 36–37, and §3.3.1, p. 39:
-write the radius as `r` to distinguish it from the element `μ` of
-ShortGRH/CrystallineRepresentationsAndKisinModules. Frobenius identifies `A_r` with `A_(pr)`
-and `B_r⁺` with `B_(pr)⁺`.
-At `r=1`, `A_1=A_max` and `A_p⊆A_1`; the endomorphism is an isomorphism onto this smaller ring followed
-by an injection. Prove this coefficient-expansion identification, then rationalize and localize using
-`φ(t)=pt` to obtain injectivity on `B_max`. An equivalent proof may use the completion of
-`A_inf[φ(ξ)/p]` as the image ring. Do not infer injectivity merely from extending an injective map to a completion.
+For Frobenius injectivity, follow Brinon, *On the injectivity of Frobenius on p-adic period rings*,
+Lemmas 1–3 and Proposition 1, manuscript pp. 1–2 (HAL version of 10 February 2021).
+Choose compatible roots `p^♭` and put `x=[p^♭]/p`; since `ξ=[p^♭]−p` generates `ker θ`,
+`A_max` is also the `p`-adic completion of `A_inf[x]`.
+Use `A_max/p≅(O_C^♭/p^♭)[x]` and `φ(x)=p^(p−1)x^p` to establish Brinon's preimage-of-ideal
+estimates. They force the reduction of any element of `ker φ` to lie in every ideal `(x^(pm))`,
+`m≥1`, of this polynomial ring, hence to vanish. Then `p`-torsion-freeness and `p`-adic
+separatedness give `ker φ=0` on `A_max`. Rationalize and localize using `φ(t)=pt` to obtain
+injectivity on `B_max`, as in Brinon's Theorem 1. This proof covers arbitrary perfect residue
+fields and `p=2`; it does not assume that an injective map remains injective after completion.
 This is part of the supplied Frobenius API used by ShortGRH/CrystallineRepresentationsAndKisinModules
 §§7.1(f), 7.2(a), not an assertion that Frobenius is surjective on `B_max`.
 
@@ -605,6 +606,7 @@ The procyclic theorem and finite-`K` core belong to §§0.1 and 1.1–1.5, inclu
 
 ## References
 
+- Olivier Brinon, [On the injectivity of Frobenius on p-adic period rings](https://doi.org/10.1090/proc/15646), Proceedings of the American Mathematical Society 150 (2022), 75–78; locators use the [HAL manuscript](https://hal.science/hal-03138049v1/file/Frobenius.pdf), dated 10 February 2021: Lemmas 1–3 and Proposition 1, pp. 1–2; Theorem 1, p. 2.
 - Xavier Caruso, [An introduction to p-adic period rings](https://arxiv.org/pdf/1908.08424v1), 2019, §3.2.2, pp. 36–37 (radius-indexed rings and Frobenius identifications), and §3.3.1, p. 39 (`A_1=A_max`).
 - Pierre Colmez, [Espaces de Banach de dimension finie](https://webusers.imj-prg.fr/~pierre.colmez/jussieucorps.pdf); locators use the author-posted copy, §8.4, p. 60, and §8.5, pp. 61–62, especially Remark 8.13 and Proposition 8.14.
 - Pierre Colmez, [Théorie d'Iwasawa des représentations de de Rham d'un corps local](https://webusers.imj-prg.fr/~pierre.colmez/iwasawa-deRham.pdf); locators use the author-posted copy, §III.2, pp. 24–25.
