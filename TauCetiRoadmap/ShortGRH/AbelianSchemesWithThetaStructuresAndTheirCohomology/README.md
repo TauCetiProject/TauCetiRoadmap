@@ -131,8 +131,8 @@ the standard objects.
   this theory here; in the literature the name means ℓ-adic étale cohomology `Hⁿ_ét(Y_Ω, ℚ_ℓ)`. The route uses no
   comparison between the two; for proper `Y` they agree through CohomologyOfFunctorsOnTestRings Layer 8 (Comparison
   with the standard theory), and 10.10–10.12 state the results of Layer 9 on étale cohomology.
-  "Crystalline" means the comparison-map
-  predicate imported from PadicPeriodRings §4.3, using the pulled-back period action and invariants of the group
+  "Crystalline" means the comparison-map predicate imported from PadicPeriodRings §4.3, using the pulled-back
+  period action and invariants of the group
   over `G_ℓ` in question. It applies directly to the `ℚ̄_ℓ`-representations of 9.7 and 9.8, without requiring finite
   `ℚ_ℓ`-dimension or choosing a coefficient field. CrystallineRepresentationsAndKisinModules §7.2(g) identifies it
   with the route's auxiliary `B_max`-spanning condition; finite dimension over `ℚ̄_ℓ` also gives its potential
@@ -2226,7 +2226,8 @@ of the part of `B` that is conjugate-linear in the first variable, so that `E_B(
 the positivity of the Riemann form, read at each infinite place, makes it and every `Φ_v(β_Y)`, `v ≠ v₀`, positive
 definite. The lattices are those of 3.3 (a), as `{y ∈ Eⁿ : [y]_g = 0} = L_g`.
 
-Let `D` be PEL data (3.2) and `β ∈ M_n(E)` a matrix that has a signed frame `(x, J)` with `J` a reflection (3.1), that is,
+Let `D` be PEL data (3.2) and `β ∈ M_n(E)` a matrix that has a signed frame `(x, J)` with `J` a reflection (3.1),
+that is,
 the matrix of a moduli point; in this layer, outside 10.9, `β` is such a matrix, and the element `β` of `D` does not
 occur. Let `x` be a frame for `β`, with `xᴴβx = ε·1`. Write
 `𝔸_{ℚ,f}^× = ℚ_{>0}·Ẑ^×` for the finite ideles of `ℚ`, `H_β(y, z) = zᴴβy` on `Eⁿ` (linear in `y`),
@@ -2279,7 +2280,8 @@ image lies in `U_β`, and the image is the union of the classes of the double co
 Let `K ⊂ GU` be a subgroup with `gᴴg ∈ Ẑ^×·1` for every `g ∈ K` (for example `K(𝔑)`, whose elements and their inverses
 are integral), `GU¹ = {g ∈ GU : gᴴg ∈ Ẑ^×·1}`, and `𝓑` a set of representatives, for `β ~ zᴴβz` (`z ∈ GL_n(E)`), of
 the matrices of `M_n(E)` that have a signed frame `(x, J)` with `J` a reflection. For `β ∈ 𝓑` fix a frame `x_β`; let
-`X_β` be the set of reflections `J` with `Φ_{v₀}(β)J` positive definite (they correspond to the positive lines of `Φ_{v₀}(β)`), and
+`X_β` be the set of reflections `J` with `Φ_{v₀}(β)J` positive definite (they correspond to the positive lines of
+`Φ_{v₀}(β)`), and
 `U_β = {z ∈ GL_n(E) : zᴴβz = β}`, acting on `X_β × GU¹/K` by `z·(J, gK) = (Φ_{v₀}(z)JΦ_{v₀}(z)^{−1}, x_β^{−1}zx_βgK)`.
 (a) `(J, gK) ↦ (x_βg, J)` induces a bijection from `⊔_{β ∈ 𝓑} U_β\(X_β × GU¹/K)` onto the set of moduli points without
 marked vectors (3.1) modulo isomorphism at level `K`.
@@ -2763,7 +2765,8 @@ finite type (in 5.4), `AlgebraicGeometry.Scheme.Hom.existsUnique_section_of_valu
   §8.3 (`ℓ`-adic cohomology and `ℓ`-adic étale cohomology); ℓ-adic étale cohomology, its finite dimensionality and its
   continuous Galois action (10.10): EtaleCohomologyFoundations §F.4.5 (Rational realization and finite-dimensional
   cohomology), §F.4.6 (Continuous actions and finite-level operation comparison).
-- The crystalline comparison-map predicate, including its general coefficient domain (Conventions, 9.7, 9.8, 10.11): PadicPeriodRings §§4.2–4.3.
+- The crystalline comparison-map predicate, including its general coefficient domain (Conventions, 9.7, 9.8,
+  10.11): PadicPeriodRings §§4.2–4.3.
 - The comparison of crystallinity through `B_max`, the linear Frobenius and Hodge–Tate jumps with Fontaine's theory
   (Conventions, 10.11): CrystallineRepresentationsAndKisinModules §7.2 (Crystalline representations), §7.3 (Hodge–Tate
   jumps), §7.4 (The linear Frobenius and the Weil–Deligne representation); the descent of representations over `ℚ̄_ℓ`

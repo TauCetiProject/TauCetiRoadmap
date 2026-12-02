@@ -124,7 +124,7 @@ results of Layers 5–7 on étale cohomology, the Hodge–Tate decomposition, `D
   (CohomologyOfFunctorsOnTestRings §8.3 (b)), the limit being finitely generated over `ℤ_p` by §F.4.4; a group acting
   on `Ω` by `R`-algebra automorphisms acts on them through the maps `Y_Ω → Y_Ω` it induces, as on `Vⁿ(Y)`
   (CohomologyOfFunctorsOnTestRings §3.4). `A_cris`, `B_cris⁺ = A_cris[1/p]` and `B_cris = B_cris⁺[1/t]`, for
-  Fontaine's period `t`, with their Frobenius `φ`, are those of PadicHodgeTheory §0.4. For a group `Γ` over `G_p` with
+  Fontaine's period `t`, with their Frobenius `φ`, are those of PadicPeriodRings §§3, 4.1. For a group `Γ` over `G_p` with
   field `K_Γ` (CrystallineRepresentationsAndKisinModules, Conventions) and a representation `ρ` of `Γ` on a
   `ℚ_p`-vector space `T`, `D_cris(T) = (B_cris ⊗ T)^Γ`, `Γ` acting by `g ↦ j(g) ⊗ ρ(g)`; it is a vector space over the
   maximal unramified subfield `K_0` of `K_Γ`, with the semilinear Frobenius `φ ⊗ 1`. Crystalline means that the canonical
@@ -159,7 +159,7 @@ results of Layers 5–7 on étale cohomology, the Hodge–Tate decomposition, `D
 | `𝔡(D)` | `{x : n! ∣ xⁿ for all n}` | 7.3 |
 | `D_S` | `(A_max ⊗_{A_inf} W(S♭))^` | 7.4 |
 | `Hⁿ_ét(Y_Ω, Λ), Hⁿ_ét(Y_Ω, ℚ_p)` | étale and `p`-adic étale cohomology of `Y_Ω` | Conventions |
-| `B_cris, D_cris` | the crystalline period ring of Fontaine and its invariants | Conventions; PadicHodgeTheory §0.4 |
+| `B_cris, D_cris` | the crystalline period ring of Fontaine and its invariants | Conventions; PadicPeriodRings §§3, 4.1–4.2 |
 | `ι_Y` | the comparison `Vⁿ(Y) ≅ Hⁿ_ét(Y_Ω, ℚ_p)` | 8.1 |
 | `F, F_0, f` | the field fixed by `j(D_A)`, its maximal unramified subfield, its residue degree | 8.2, 8.3 |
 | `D_J` | the divided power envelope of `JT` relative to `(S, pS)` | 8.4 |
@@ -1304,7 +1304,7 @@ Frobenius and the auxiliary `B_max` criterion).
 
 *Origin:* comparison with the standard theory: the Hodge–Tate decomposition of the `p`-adic étale cohomology of a
 proper smooth variety over a finite extension of `ℚ_p` (PadicHodgeTheory §8.1) and the Galois invariants of `ℂ_p(r)`
-(PadicHodgeTheory §0.1), applied to the vectors of 6.5.
+(PadicPeriodRings §§1.2, 1.4), applied to the vectors of 6.5.
 
 *Proof route:* `F` is finite over `ℚ_p` because `j(D_A)` is open, and `Y_F` is proper and smooth over `F` because `Y`
 is proper and smooth over `R`. EtaleCohomologyFoundations §F.2.2 (invariance under extension of separably closed
@@ -1315,7 +1315,7 @@ algebraic and analytic comparisons stated there). For (a), write `w = Σ_a Σ_s 
 an `F`-basis of `H^{q+h−a}(Y_F, Ω^a_{Y_F})` and `c_{a,s} ∈ ℂ_p(−a)`. Then `w` has weight `h` exactly when
 `g(c_{a,s}) = χ(g)^{−h} c_{a,s}` for all `g ∈ G_F`, for the action of `G_F` on `ℂ_p(−a)`, that is, when `c_{a,s} ⊗ ζ`
 lies in `ℂ_p(h − a)^{G_F}` for a basis `ζ` of `ℚ_p(h)`. As `ℂ_p^{G_F} = F` and `ℂ_p(r)^{G_F} = 0` for `r ≠ 0`
-(PadicHodgeTheory §0.1), this says that `c_{a,s} = 0` for `a ≠ h` and `c_{h,s} ∈ F(−h)`. (b) is (a) for the vector
+(PadicPeriodRings §§1.2, 1.4), this says that `c_{a,s} = 0` for `a ≠ h` and `c_{h,s} ∈ F(−h)`. (b) is (a) for the vector
 `v_ét` of 8.1 (c), with `Θ_ét(0) = 0`.
 
 Let `R, E, A, e, j, k, Y, W, x, q, h` be as in 6.5, `F = K_{D_A}` the field fixed by `j(D_A)`
@@ -1339,8 +1339,8 @@ then `λ_h(u^* x) = 0` for every map `u : W → Y` of `R`-schemes.
 with the Hodge–Tate map of the literature.
 
 *Needs:* 6.5, 8.1; CrystallineRepresentationsAndKisinModules §3.1 (Hodge–Tate weight of a vector); PadicHodgeTheory
-§8.1 (Proper smooth, crystalline and semistable realizations); PadicHodgeTheory §0.1 (The completed algebraic closure
-and Tate–Sen descent); EtaleCohomologyFoundations §F.2.2 (Smooth base change in the rotated square).
+§8.1 (Proper smooth, crystalline and semistable realizations); PadicPeriodRings §§1.2, 1.4 (Ax–Sen–Tate and
+the Tate–Sen invariants); EtaleCohomologyFoundations §F.2.2 (Smooth base change in the rotated square).
 
 ### 8.3 Crystallinity in Fontaine's sense and the crystalline Frobenius
 
@@ -1491,7 +1491,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
   realization and finite-level cohomology limits; Integral finiteness, perfectness and derived reduction; Rational
   realization and finite-dimensional cohomology; Continuous actions and finite-level operation comparison)
   (Conventions; the paragraphs *In standard terms* of 5.2 and 5.3; 8.1 (a), 8.2, 8.3).
-- The Galois invariants of `ℂ_p(r)`: PadicPeriodRings §§1.1, 1.4 (8.2). The crystalline and maximal period
+- The Galois invariants of `ℂ_p(r)`: PadicPeriodRings §§1.2, 1.4 (8.2). The crystalline and maximal period
   carriers and `A_cris→A_max`: PadicPeriodRings §§3, 4.1; the invariant functor and crystalline comparison-map
   predicate, with its finite-dimensional characterization: PadicPeriodRings §§4.2–4.3 (Conventions, 8.1, 8.3).
 - The Hodge–Tate decomposition and crystalline comparison for proper smooth varieties: PadicHodgeTheory §8.1

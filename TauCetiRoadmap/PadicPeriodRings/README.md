@@ -421,14 +421,16 @@ Frobenius on `B_max`. These are the single maximal period carriers for consumers
 and associated-graded comparison theory belongs to PadicHodgeTheory §0.5.
 
 For Frobenius injectivity, use the Witt-series realization of the radius-indexed rings in Caruso,
-*An introduction to p-adic period rings*, §3.2.2, pp. 36–37: writing the radius as `r` to distinguish it
-from ShortGRH's element `μ`, Frobenius identifies `A_r` with `A_(pr)` and `B_r⁺` with `B_(pr)⁺`.
+*An introduction to p-adic period rings*, §3.2.2, pp. 36–37, and §3.3.1, p. 39:
+write the radius as `r` to distinguish it from the element `μ` of
+ShortGRH/CrystallineRepresentationsAndKisinModules. Frobenius identifies `A_r` with `A_(pr)`
+and `B_r⁺` with `B_(pr)⁺`.
 At `r=1`, `A_1=A_max` and `A_p⊆A_1`; the endomorphism is an isomorphism onto this smaller ring followed
 by an injection. Prove this coefficient-expansion identification, then rationalize and localize using
 `φ(t)=pt` to obtain injectivity on `B_max`. An equivalent proof may use the completion of
 `A_inf[φ(ξ)/p]` as the image ring. Do not infer injectivity merely from extending an injective map to a completion.
-This is part of the supplied Frobenius API used by ShortGRH §§7.1(f), 7.2(a), not an assertion that Frobenius
-is surjective on `B_max`.
+This is part of the supplied Frobenius API used by ShortGRH/CrystallineRepresentationsAndKisinModules
+§§7.1(f), 7.2(a), not an assertion that Frobenius is surjective on `B_max`.
 
 
 **Ramified maximal periods and the injectivity proof.** On the same general base `K/K₀`, choose a uniformizer
@@ -498,7 +500,8 @@ The algebraic tensor products, invariant modules and canonical comparison maps d
 continuity or a chosen additional coefficient field. Any commuting scalar action is inherited by these objects
 and maps. For a group `Γ` mapping surjectively to `G_K`, the same construction uses the pulled-back action on
 the period ring and the given action on `V`, with `Γ`-invariants; the fixed scalar fields remain `K₀` and `K`.
-This includes ShortGRH's groups over `G_p` by taking `K=K_Γ`. Do not infer continuity of `V` from this definition.
+This includes the groups over `G_p` in ShortGRH/CrystallineRepresentationsAndKisinModules by taking
+`K=K_Γ`, their fixed field defined in that sub-roadmap. Do not infer continuity of `V` from this definition.
 The continuous, filtered and duality API below retains its stated finite-dimensional continuous hypotheses.
 Tensor products with finite-dimensional `V` carry their canonical finite-product topology, independent of the basis. The induced Frobenius, monodromy and filtrations descend from §4.1; the crystalline and semistable filtrations are on `K⊗_{K₀}D`. Define `D*_st(V)=D_st(V^∨)` and `D*_cris(V)=D_cris(V^∨)`, retaining their contravariance.
 
@@ -519,10 +522,16 @@ Construct the functors on equivariant linear maps, with identity, composition, z
 
 ### 4.3 Fixed fields, regularity and the fundamental period identity
 
-**General-base period identities.** For the same `K` and its canonical period topologies, prove `B_cris^{G_K}=B_st^{G_K}=K₀` and `(B_dR^+)^{G_K}=B_dR^{G_K}=K`. Construct the `G_K`-fixed embedding `K→B_dR^+` whose composite with `θ` is `K→C_K` and whose localization is §4.1's embedding `K→B_dR`. The plus fixed-field identity follows by restricting `B_dR^{G_K}=K` along the equivariant injection `B_dR^+→B_dR`. For finite-dimensional continuous `V`, prove regularity of the period rings `B=B_cris`, `B_st`, `B_dR` in the sense used by the invariant comparison: the canonical maps `B⊗_{B^{G_K}}D_B(V)→B⊗_{ℚ_p}V` are injective and `D_B(V)` has dimension at most `dim_{ℚ_p}V`; Galois-stable period lines satisfy the invertibility criterion that makes equality equivalent to the map being an isomorphism.
+**General-base period identities.** For the same `K` and its canonical period topologies, prove `B_cris^{G_K}=B_st^{G_K}=K₀` and `(B_dR^+)^{G_K}=B_dR^{G_K}=K`. Construct the `G_K`-fixed embedding `K→B_dR^+` whose composite with `θ` is `K→C_K` and whose localization is §4.1's embedding `K→B_dR`. The plus fixed-field identity follows by restricting `B_dR^{G_K}=K` along the equivariant injection `B_dR^+→B_dR`. Prove the algebraic part of regularity for `B=B_cris`, `B_st`, `B_dR`, including
+`Frac(B)^{G_K}=B^{G_K}`: the canonical maps `B⊗_{B^{G_K}}D_B(V)→B⊗_{ℚ_p}V` are injective for every
+linear action on `V`, with no continuity or finite-dimensionality hypothesis. The proof uses a shortest
+relation between fixed vectors over `Frac(B)`: normalize its first coefficient to 1 and subtract its
+Galois transform, forcing every coefficient to be fixed and hence to lie in `B^{G_K}`.
+Dimension bounds and the period-line invertibility criterion characterizing dimension equality are stated
+for finite-dimensional continuous `V`, as in the usual regularity theorem.
 
 **Crystallinity by the comparison map.** For any `ℚ_p`-vector space `V` with a linear action of `G_K`,
-define `IsCrystalline V` to mean that the canonical algebraic map
+define the predicate with proposed Lean name `IsCrystalline V` to mean that the canonical algebraic map
 `α_cris,V : B_cris⊗_{K₀}D_cris(V) → B_cris⊗_{ℚ_p}V`, `b⊗d↦b·d`, is an isomorphism.
 There is no finite-dimensionality hypothesis in this definition, no chosen additional coefficient field parameter,
 and no continuity hypothesis merely to form the predicate. The same definition applies to the pulled-back
@@ -542,9 +551,9 @@ after extension. Neither `E/ℚ_p` nor `E′/ℚ_p` must be finite; these fields
 For trivial `V=ℚ̄_p`, verify `D_cris(V)=K₀⊗_{ℚ_p}ℚ̄_p` and that `α_cris,V` is the tensor-associativity
 isomorphism, although `V` is infinite-dimensional over `ℚ_p`. The zero representation also satisfies the predicate.
 
-Prove injectivity of `α_cris,V` also in this algebraic generality: each invariant tensor has finite support in
-`V`, whose minimal `ℚ_p`-span is stable under the group action, so the finite-relation regularity argument
-applies. Keep dimension bounds and dimension-equality characterizations restricted to finite-dimensional
+The algebraic injectivity argument above applies directly to `α_cris,V` for arbitrary `V`; it does not
+invoke a regularity theorem whose hypotheses require continuity on a finite-dimensional subrepresentation.
+Keep dimension bounds and dimension-equality characterizations restricted to finite-dimensional
 `ℚ_p`-representations; for continuous ones prove that `IsCrystalline` is equivalent to
 `dim_{K₀}D_cris(V)=dim_{ℚ_p}V`. Do not use Mathlib's finite-rank dimension formula on the underlying infinite-dimensional
 `ℚ_p`-space of a nonzero `ℚ̄_p`-representation. Retain the semistable and de Rham dimension-equality predicates
@@ -596,7 +605,7 @@ The procyclic theorem and finite-`K` core belong to §§0.1 and 1.1–1.5, inclu
 
 ## References
 
-- Xavier Caruso, [An introduction to p-adic period rings](https://arxiv.org/pdf/1908.08424v1), 2019, §3.2.2, pp. 35–37, especially the Frobenius identifications on p. 37.
+- Xavier Caruso, [An introduction to p-adic period rings](https://arxiv.org/pdf/1908.08424v1), 2019, §3.2.2, pp. 36–37 (radius-indexed rings and Frobenius identifications), and §3.3.1, p. 39 (`A_1=A_max`).
 - Pierre Colmez, [Espaces de Banach de dimension finie](https://webusers.imj-prg.fr/~pierre.colmez/jussieucorps.pdf); locators use the author-posted copy, §8.4, p. 60, and §8.5, pp. 61–62, especially Remark 8.13 and Proposition 8.14.
 - Pierre Colmez, [Théorie d'Iwasawa des représentations de de Rham d'un corps local](https://webusers.imj-prg.fr/~pierre.colmez/iwasawa-deRham.pdf); locators use the author-posted copy, §III.2, pp. 24–25.
 - Olivier Brinon and Brian Conrad, [CMI summer school notes on p-adic Hodge theory](https://math.stanford.edu/~conrad/papers/notes.pdf), 2009; locators use printed pagination.
