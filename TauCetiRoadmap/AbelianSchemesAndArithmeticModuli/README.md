@@ -327,7 +327,12 @@ the content here is the arbitrary base. Translation by a nonzero section is not 
 on `S = Spec K[ε]` an infinitesimal translation of `E_S` is a morphism different from the zero map.
 `Suggested.lean` states (1) for zero-preserving maps to any separated group scheme as
 `AbelianScheme.isMonHom_of_zero_preserving`, (2) as
-`AbelianScheme.isCommMonObj` and (4) as `AbelianScheme.eq_of_restrict_nilpotent`. *Needs:* A0.1, A0.3; SchemeAndStackFoundations §4.1 (formal smoothness).
+`AbelianScheme.isCommMonObj` and (4) as `AbelianScheme.eq_of_restrict_nilpotent`.
+Register (2) as the canonical commutativity instance for abelian schemes. As part of implementing it, remove the
+explicit `[IsCommMonObj A.toOver]` hypotheses from
+[`TauCeti/AlgebraicGeometry/AbelianScheme/BaseChange.lean`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicGeometry/AbelianScheme/BaseChange.lean#L64)
+and use the derived instance throughout that file.
+*Needs:* A0.1, A0.3; SchemeAndStackFoundations §4.1 (formal smoothness).
 
 ### A1.3 Invariant differentials
 
