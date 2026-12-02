@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# ExpanderGraphs: target signatures
+# ExpanderGraphsPartII: target signatures
 
 **This file is not the roadmap.**
 
