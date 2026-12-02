@@ -71,7 +71,14 @@ Develop the relationship between:
 
 Establish the fundamental properties of this matrix, particularly for regular directed graphs.
 
-### 1.3 Multidigraphs and simple graphs
+### 1.4 Multidigraphs and simple graphs
+
+Allow simple graph (Mathlib) to be treated as a multidigraph
+
+- A simple graph as a symmetric multidigraph: one arc per dart.
+- Adjacency matrices of simple graph and simple graph treated as a multidigraph are the same
+- Degree of simple graph and simple graph treated as a multidigraph are the same
+
 
 ## Layer 2: Vertex Expansion Theory
 
