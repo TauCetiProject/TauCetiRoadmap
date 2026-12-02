@@ -1590,6 +1590,37 @@ target. The contract:
   `hilbertClassArtinEquiv`, `gal_hilbertClassField_equiv_classGroup`), and the Hilbert class field
   is unramified at every prime and every infinite place and is the largest such abelian extension
   (`isUnramifiedAt_hilbertClassField`, `fieldRange_le_hilbertClassField_iff`).
+- **Conjugation of the Hilbert class field**, an open target. Let `K/F` be a finite Galois extension
+  of number fields and `G=Gal(K/F)`, acting on ideal classes covariantly, `σ[𝔞]=[σ𝔞]`. Tau Ceti's
+  `isGalois_hilbertClassFieldOver` shows that the Hilbert class field H of K is Galois over F,
+  realized inside `Fˢ`. Transport it along the K-isomorphism with `hilbertClassField K`: every σ in
+  G extends to a ring automorphism τ of `hilbertClassField K` with `τ|_K=σ`. Prove
+  `hilbertClassArtinEquiv_conj`: for every such τ and every class c,
+
+      hilbertClassArtinEquiv K (σ c) = τ ∘ hilbertClassArtinEquiv K c ∘ τ⁻¹.
+
+  The right side does not depend on the lift, since two lifts differ by an element of the abelian
+  group `Gal(H/K)`. Route: for a prime 𝔭 of K and a prime 𝔓 of H over it, the Artin symbol of `[𝔭]`
+  is the arithmetic Frobenius at 𝔓 (Tau Ceti `isArithFrobAt_rayClassArtinMap_idealClass` at the
+  trivial modulus). Mathlib's `IsArithFrobAt.conj` makes `τ Frob_𝔓 τ⁻¹` a Frobenius at `τ𝔓`, which
+  lies over `σ𝔭`. Prime ideals generate the ideal group, and the Hilbert class field is unramified
+  everywhere, so the two homomorphisms agree on every class. Consequently `Gal(H/K)` is a G-module
+  by conjugation and the Artin isomorphism is an isomorphism of G-modules. A G-stable subgroup of
+  `Cl(O_K)` therefore corresponds to an unramified abelian extension of K that is Galois over F.
+  Source: Sharifi, *Iwasawa Theory*, Propositions 1.3.1–1.3.2, pp.14–15.
+  *Needs:* Tau Ceti `hilbertClassArtinEquiv`, `isArithFrobAt_rayClassArtinMap_idealClass`,
+  `isGalois_hilbertClassFieldOver` and `nonempty_algEquiv_rayClassFieldOver`; Mathlib
+  `IsArithFrobAt.conj`, `ClassGroup.mulEquiv` and `RingOfIntegers.mapRingEquiv`.
+
+  **Checks** (conjugation).
+
+  - `K=F`: G is trivial and the statement is the identity.
+  - `F=ℚ`, `K=ℚ(√−23)`: `Cl(O_K)≅ℤ/3`, and complex conjugation c acts by inversion, since
+    `𝔞·c𝔞=(N𝔞)` is principal. H is K adjoined a root of `x³−x−1`, with `Gal(H/ℚ)≅S₃`, and a lift of
+    c conjugates `Gal(H/K)≅ℤ/3` to its inverse. The two sides agree. A version with the trivial
+    action on `Gal(H/K)` would fail here.
+  - `F=ℚ`, `K=ℚ(√−5)`: `Cl(O_K)≅ℤ/2`, `H=K(i)`. The prime `(2,1+√−5)` is fixed by c, and conjugation
+    on `Gal(H/K)≅ℤ/2` is trivial. Both sides are trivial.
 - **Kronecker–Weber** `kroneckerWeber`, with the least cyclotomic level equal to the norm of the
   finite part of `abelianConductor` (`isLeast_absNorm_abelianConductor_finitePart`), never
   `≡ 2 mod 4`, and the compatibility of conductors with ramification
@@ -2119,7 +2150,8 @@ stated in this README only.
    classes and extension of ideal classes along every finite extension of number fields that its
    route reads, and the conductor–discriminant formula,
    with the discriminant the **product** and the conductor the **lcm** of the character
-   conductors.
+   conductors, and the conjugation equivariance of the Hilbert class field isomorphism for a
+   Galois extension of the base.
 10. Hilbert reciprocity, derived from item 6 (Layer 14): Tau Ceti's `hilbertProductFormula`.
     Quadratic reciprocity is Mathlib's `legendreSym.quadratic_reciprocity`; its derivation from
     Hilbert reciprocity is a worked example (W.7), not a second theorem.
