@@ -33,7 +33,9 @@ the condition number bounds of Layer 8 are stated in prose only: their carriers,
 Lagrange spaces and quasi-uniformity (GalerkinMethodsAndLagrangeFiniteElements §§2.2, 4.1), are
 not in the pinned Mathlib or Tau Ceti. `fullMultigrid_dyadic_error_le`, `fullMultigrid_work_le`,
 `energyOpNorm_multigridMatrix_le_of_twoGrid` and `bddc_averaging_spectral_bounds` are the scalar,
-matrix or operator statements to which those theorems reduce; they mention no mesh.
+matrix or operator statements to which those theorems reduce; they mention no mesh. Likewise
+`le_of_wCycle_recursion` (2.2) is a scalar lemma that mentions none of the roadmap's objects: it
+is the scalar step of `norm_multigridMatrix_le_of_wCycle`.
 
 The `#check` lines at the end of the file pin the Mathlib declarations that the README names in
 its `*Needs:*` lines and supplier contracts.
@@ -140,9 +142,10 @@ def HasSmoothingProperty (η : ℕ → ℝ) : Prop :=
 def HasApproximationProperty (C_A : ℝ) : Prop :=
   ∀ ℓ, ‖H.A (ℓ + 1)‖ * ‖(H.A (ℓ + 1))⁻¹ - H.prol ℓ * (H.A ℓ)⁻¹ * H.restr ℓ‖ ≤ C_A
 
-/-- 1.2: **two-grid convergence** (Hackbusch, Theorem 11.35). Under the smoothing and
-approximation properties, `‖M^TG(ν, 0)‖ ≤ C_A η(ν)` at every level, and for every `ζ > 0` there
-is `ν₀` with `‖M^TG(ν, 0)‖ ≤ ζ` for all `ν ≥ ν₀` and all levels. -/
+/-- 1.2: **two-grid convergence** (Hackbusch, Theorem 11.35). If every level matrix is
+invertible, then under the smoothing and approximation properties, `‖M^TG(ν, 0)‖ ≤ C_A η(ν)` at
+every level, and for every `ζ > 0` there is `ν₀` with `‖M^TG(ν, 0)‖ ≤ ζ` for all `ν ≥ ν₀` and
+all levels. -/
 theorem norm_twoGridMatrix_le {η : ℕ → ℝ} {C_A : ℝ} (hunit : ∀ ℓ, IsUnit (H.A ℓ))
     (hS : H.HasSmoothingProperty η) (hA : H.HasApproximationProperty C_A) :
     (∀ ν ℓ, ‖H.twoGridMatrix ν 0 ℓ‖ ≤ C_A * η ν) ∧

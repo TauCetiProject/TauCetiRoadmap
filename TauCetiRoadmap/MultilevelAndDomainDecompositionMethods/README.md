@@ -28,8 +28,10 @@ adaptations carry a proof route.
 
 It continues [IterativeMethodsForLinearSystems](../IterativeMethodsForLinearSystems/README.md),
 which supplies the energy norm and Krylov spaces, and whose scope leaves multigrid and
-preconditioning to this roadmap. KrylovSubspaceMethodsAndOptimalRelaxation
-supplies preconditioned conjugate gradients, and GalerkinMethodsAndLagrangeFiniteElements
+preconditioning to this roadmap.
+[KrylovSubspaceMethodsAndOptimalRelaxation](../KrylovSubspaceMethodsAndOptimalRelaxation/README.md)
+supplies preconditioned conjugate gradients, and
+[GalerkinMethodsAndLagrangeFiniteElements](../GalerkinMethodsAndLagrangeFiniteElements/README.md)
 supplies the meshes, finite element spaces, inverse estimates and the Aubin–Nitsche bound that
 the finite element applications use.
 
@@ -492,7 +494,8 @@ projections `Pᵢ` onto subspaces `Wᵢ`, the infimum over decompositions with `
 `K(V_c) = sup_{‖v‖=1} inf_{v_c ∈ V_c} ⟨T̄⁻¹ (v − v_c), v − v_c⟩` [XZ, (5.16), p. 620].
 
 - **Convergence of the smoother** (`norm_one_sub_lt_one_iff`). `‖I − T‖ < 1` exactly when `T̄` is
-  positive definite [XZ, Theorem 4.1(a) with (4.5)–(4.7), p. 610].
+  positive definite [XZ, Theorem 4.1(a) with (4.5)–(4.7), p. 610, where the sentence before the
+  theorem prints 0 for 1 as the bound on the spectral radius].
 - **The two-level identity** (`norm_twoLevel_sq_eq_coarseOptimization`). If `‖I − T‖ < 1` and
   `V_c ≠ V`, the exact two-level method satisfies `‖(I − T)(I − Π_c)‖² = 1 − 1/K(V_c)` [XZ,
   Lemma 5.2, (5.12), p. 619, and Theorem 5.3, (5.15)–(5.16), p. 620, in the definite case].
@@ -702,19 +705,21 @@ Inputs, not restated:
   `Ring.inverse`, and the eigenvalues and eigenvector bases of self-adjoint operators.
 - [IterativeMethodsForLinearSystems](../IterativeMethodsForLinearSystems/README.md): the energy
   norm (§3.4) and Krylov spaces (§4.1).
-- KrylovSubspaceMethodsAndOptimalRelaxation: preconditioned conjugate gradient iterates
-  (§6.1) and their bound (§6.3).
-- GalerkinMethodsAndLagrangeFiniteElements: simplicial meshes and shape regularity
-  (§2.2), Lagrange spaces and their conformity (§§4.1–4.2), nodal interpolation (§5.1), the
-  global inverse estimate (§5.3), the energy error bound (§6.2) and the Aubin–Nitsche bound with
-  its regularity hypothesis (§6.3).
+- Preconditioned conjugate gradient iterates (§6.1) and their bound (§6.3), from
+[KrylovSubspaceMethodsAndOptimalRelaxation](../KrylovSubspaceMethodsAndOptimalRelaxation/README.md).
+- From
+  [GalerkinMethodsAndLagrangeFiniteElements](../GalerkinMethodsAndLagrangeFiniteElements/README.md):
+  simplicial meshes and shape regularity (§2.2), Lagrange spaces and their conformity
+  (§§4.1–4.2), nodal interpolation (§5.1), the global inverse estimate (§5.3), the energy error
+  bound (§6.2) and the Aubin–Nitsche bound with its regularity hypothesis (§6.3).
 
 Left to other roadmaps:
 - the conjugate gradient bound and stationary iterations
   ([IterativeMethodsForLinearSystems](../IterativeMethodsForLinearSystems/README.md));
-- preconditioned conjugate gradients (KrylovSubspaceMethodsAndOptimalRelaxation, Layer 6);
-- finite element spaces, interpolation, inverse estimates and Galerkin error bounds
-  (GalerkinMethodsAndLagrangeFiniteElements);
+- preconditioned conjugate gradients, Layer 6 of
+[KrylovSubspaceMethodsAndOptimalRelaxation](../KrylovSubspaceMethodsAndOptimalRelaxation/README.md);
+- finite element spaces, interpolation, inverse estimates and Galerkin error bounds, in
+  [GalerkinMethodsAndLagrangeFiniteElements](../GalerkinMethodsAndLagrangeFiniteElements/README.md);
 - elliptic regularity, which enters only as a hypothesis.
 
 Every result that is not listed in a layer belongs to the
@@ -740,14 +745,14 @@ Nothing beyond the pinned library is consumed.
 - §3.4: `energyNorm`, copied verbatim.
 - §4.1: `krylov`, copied verbatim.
 
-### From KrylovSubspaceMethodsAndOptimalRelaxation
+### From [KrylovSubspaceMethodsAndOptimalRelaxation](../KrylovSubspaceMethodsAndOptimalRelaxation/README.md)
 
 - §6.1: `IsPCGIterate`, copied verbatim;
 - §6.3: for Hermitian `A`, positive definite `M` and `γ M ≤ A ≤ Γ M` with `0 < γ ≤ Γ`, the bound
   `‖x − A⁻¹ b‖_A ≤ 2 ((√κ − 1)/(√κ + 1))^k ‖x₀ − A⁻¹ b‖_A` with `κ = Γ/γ` for every `k`-th
   preconditioned iterate.
 
-### From GalerkinMethodsAndLagrangeFiniteElements
+### From [GalerkinMethodsAndLagrangeFiniteElements](../GalerkinMethodsAndLagrangeFiniteElements/README.md)
 
 - §2.2: simplicial meshes, mesh size, shape regularity and quasi-uniformity;
 - §§4.1–4.2: Lagrange spaces and their conformity in the Sobolev space with zero trace;
