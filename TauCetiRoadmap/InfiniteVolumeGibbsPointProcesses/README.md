@@ -28,10 +28,10 @@ finite-volume Gibbs measure, and the statistical theory that rests on it. Its he
   `z_d / (2r)^d`; `1 / |B(0, 1)| ≤ z_d` in every dimension, `z₁ = ∞`, and
   `z_d ≤ log 3 · max(4, 2√d)^d` for `d ≥ 2`;
 - for a non-degenerate, hereditary, measurable energy of finite range `R > 0` with local energy at
-  least `C` at configurations of finite energy and `β ≥ 0`, the Gibbs measure is unique when
-  `z < z_d e^{Cβ} / R^d`; the Widom–Rowlinson model with radius `R > 0` has a unique Gibbs measure
-  for `z < z_d / (2R)^d` and every `β ≥ 0`, and for `d ≥ 2` and `z = β` large two Gibbs measures
-  with different intensities;
+  least `C` at configurations of finite energy and `β ≥ 0`, there is at most one Gibbs measure
+  when `z < z_d e^{Cβ} / R^d`; the Widom–Rowlinson model with radius `R > 0` has a unique Gibbs
+  measure for `z < z_d / (2R)^d` and every `β ≥ 0`, and for `d ≥ 2` and `z = β` large two Gibbs
+  measures with different intensities;
 - for `d ≥ 1`, an ergodic Gibbs measure of a non-degenerate, hereditary, measurable,
   translation-invariant energy of finite range with parameters `θ* = (z*, β*)` in a compact
   `D ⊆ (0, ∞) × [0, ∞)`, almost surely finite local energy at the origin, the stated moment bounds
@@ -53,11 +53,11 @@ The nearest roadmaps are these:
   superpositions, the translation action, the ergodicity of the stationary Poisson process (§7.4)
   and the stationary Palm probability with the refined Campbell theorem and Slivnyak's theorem
   (Layer 8).
-- FiniteGibbsPointProcesses (spatial statistics family) supplies finite configurations with
-  their conversions to and from point measures, the Poisson reference law, the energies with the
-  Gibbs weight and its `β = 0` convention, the finite-volume Gibbs measure, its
-  Georgii–Nguyen–Zessin and DLR equations, and the area-interaction density; this roadmap glues
-  the finite-volume theory into infinite volume.
+- [FiniteGibbsPointProcesses](../FiniteGibbsPointProcesses/README.md) supplies finite
+  configurations with their conversions to and from point measures, the Poisson reference law,
+  the energies with the Gibbs weight and its `β = 0` convention, the finite-volume Gibbs measure,
+  its Georgii–Nguyen–Zessin and DLR equations, the area-interaction density and the
+  pseudolikelihood; this roadmap glues the finite-volume theory into infinite volume.
 - [GeometryOfNumbersAndQuadraticArithmetic](../GeometryOfNumbersAndQuadraticArithmetic/README.md)
   §4.2 supplies the pointwise ergodic theorem for tempered Følner averages of a measure-preserving
   action of a locally compact group, and
@@ -65,11 +65,12 @@ The nearest roadmaps are these:
   theorem; Layer 2 specialises them to the translations of point processes.
 - [BernoulliPercolation](../BernoulliPercolation/README.md) §6.3 supplies Peierls's argument on
   `ℤ²`, which bounds the percolation threshold of the Boolean model from above.
-- [GibbsMeasuresAndTheIsingModel](../GibbsMeasuresAndTheIsingModel/README.md) owns Gibbs measures
-  of lattice spin systems, with Dobrushin's uniqueness criterion (§3.1), and the spatial statistics
-  family's GibbsSpecificationsGeneralSpinAndPseudolikelihood owns lattice specifications with a
-  general spin space, their topology of local convergence and the lattice pseudolikelihood. Both
-  are lattice theories; this roadmap consumes nothing from them (Scope and ownership).
+- [GibbsMeasuresAndTheIsingModel](../GibbsMeasuresAndTheIsingModel/README.md) owns Gibbs measures of
+  lattice spin systems, with Dobrushin's uniqueness criterion (§3.1), and
+  [GibbsSpecificationsGeneralSpinAndPseudolikelihood][gsgsp] owns lattice specifications with a
+  general spin space, their topology of local convergence (§2.1) and the lattice pseudolikelihood
+  (Layer 5). Both are lattice theories; this roadmap consumes nothing from them (Scope and
+  ownership).
 
 `Suggested.lean` states the headlines that carry a Lean name, each with every conclusion the
 README attaches to it; it is not an exhaustive acceptance test, and the other headlines are
@@ -254,7 +255,9 @@ These are fixed for every target. A statement that departs from them is a differ
   is bounded and measurable and not local, since changing `γ` outside any bounded set changes it.
 - `IsLocalBounded`: the constant `1` is local, with `Δ = ∅`, so `P ↦ ∫ 1 dP = (P univ).toReal` is
   continuous and the probability measures, where it is `1`, form a closed set; `P ↦ P univ` in
-  `ℝ≥0∞` is not continuous, since the Bochner integrals of an infinite measure are all `0`.
+  `ℝ≥0∞` is not continuous: a bounded local `F` is integrable against `∞ · δ_∅` only when
+  `F(∅) = 0`, so every such `F` has Bochner integral `0` against it, and this measure of total mass
+  `∞` lies in every neighbourhood of the zero measure.
 - `lawLocalConvergence`: `γ ↦ 1{γ(Δ) ≥ k}` is not continuous for the vague topology, so the topology
   of local convergence is strictly finer than the weak topology on laws (Dereudre's remark after
   Definition 5.6, p. 195).
@@ -322,10 +325,11 @@ Mathlib's `klDiv`.
   local convergence. Dereudre, Proposition 5.8, p. 196, which states sequential compactness;
   Georgii, Proposition (15.14), p. 315, for a standard Borel spin space. Proof route: by the
   supremum form of `tendsto_specificEntropy` the set lies in the set of
-  `isCompact_setOf_cubeEntropy_le` with `cₖ = c |Λ_k|` (at `k = 0` a stationary law has no atom at
-  the origin almost surely, so `cubeEntropy ζ P 0 = 0`); it is closed there, since stationarity is
-  a closed condition for the topology of local convergence and the specific entropy is a supremum
-  of lower semicontinuous functions on stationary laws.
+  `isCompact_setOf_cubeEntropy_le` with `cₖ = c |Λ_k|` (at `k = 0` and `d ≥ 1` a stationary law
+  has no atom at the origin almost surely, so `cubeEntropy ζ P 0 = 0`; on `E 0` every cube is the
+  whole space, of volume `1`, and `cubeEntropy ζ P k = specificEntropy ζ P ≤ c`); it is closed
+  there, since stationarity is a closed condition for the topology of local convergence and the
+  specific entropy is a supremum of lower semicontinuous functions on stationary laws.
 
 **Checks.**
 
@@ -659,7 +663,17 @@ Mathlib's `klDiv`.
   `z = 0` (Conventions). For `z > 0`, Dereudre's: the equation for `ψ(γ_{Δᶜ}) f(ξ, γ)`, with `f`
   local on a bounded `Δ` and `ψ ≥ 0`, says that for `P`-almost every outer configuration the
   conditional law on `Δ` satisfies the finite-volume equation with the Papangelou intensity
-  `z e^{−β h(ξ, y ∪ c)}`, `c` the outer points in the `R`-thickening of `Δ`. For `c` of finite
+  `z e^{−β h(ξ, y ∪ c)}`, `c` the outer points in the `R`-thickening of `Δ`. For `β > 0` the
+  outer configurations of infinite energy are `P`-null: on a bounded `Δ'`, with `c'` the outer
+  points near `Δ'`, the converse argument of FiniteGibbsPointProcesses §5.2 makes the conditional
+  density against the Poisson law of `Δ'` equal to `g(∅) ∏ᵢ z e^{−β h(yᵢ, {y₁, …, yᵢ₋₁} ∪ c')}`
+  for almost every `y`, in any order of its points; if `y` contains a finite `x` with `H(x) = ∞`
+  at distance more than `R` from the complement of `Δ'`, list the points of `x` first: the first
+  step to infinite energy has local energy `∞` by `IsFiniteRange`, and its factor is `0`. So
+  almost surely no such `x` exists, and letting `Δ'` grow gives finite energy on every bounded set;
+  on the complementary null set the Papangelou intensity of the equation and that of the
+  conditional energy below may differ, which does not affect the equation. At `β = 0` both
+  intensities are `z` and the DLR law is the Poisson law on `Δ`, for every `c`. For `c` of finite
   energy the conditional energy `y ↦ H(y ∪ c) − A #c`, with `A` the stability constant of `H`, is
   non-degenerate, hereditary, measurable and stable with the same `A`, and it has the same
   Papangelou intensity and Gibbs law as `y ↦ H(y ∪ c) − H(c)`; the finite-volume
@@ -893,8 +907,14 @@ closed ball `B(0, r)` holds only the point at the origin and `λ*(γ, 0) = z e^{
 
 **Checks.**
 
-- `d = 1`: `z₁ = ∞`, so a finite-range energy with local energy bounded below has a unique
-  Gibbs measure at every `z` and `β`.
+- `d = 1`: `z₁ = ∞`, so a finite-range energy with local energy bounded below has at most one
+  Gibbs measure at every `z` and `β`, and exactly one when it is also stable and translation
+  invariant (3.3).
+- Negative control for existence: on `ℝ` the energy `H(x) = ∑_{ξ ∈ x} arctan ξ` is
+  non-degenerate, hereditary, measurable, of every range `R > 0` and has local energy at least
+  `−π/2`, but at `z > 0`, `β > 0` the DLR equations force the Poisson process of the
+  non-constant intensity `z e^{−β arctan ξ}`, which is not stationary, so it has no
+  infinite-volume Gibbs measure; 5.2 asserts uniqueness, not existence.
 - Hard core with `R = 1` in `ℝ²` (`C = 0`): uniqueness for `z < z₂ = 1.4363` at every `β`.
 
 ### 5.3 The Widom–Rowlinson model
@@ -910,18 +930,19 @@ closed ball `B(0, r)` holds only the point at the origin and `λ*(γ, 0) = z e^{
   `|B(ξ, R) \ ⋃_{η ∈ x} B(η, R)|`, which depends only on the points within `2R` of `ξ`.
 - **Uniqueness at low activity** (no Lean name): for `R > 0`, `z < z_d / (2R)^d`
   and every `β ≥ 0` the Widom–Rowlinson Gibbs measure of range `2R` is unique. Proof route: 5.2
-  with `C = 0` and range `2R`.
-- **Boundary-condition measures** (no Lean name): fix `z = β` and `Λ_n = [-n, n]^d`, and let
-  `Λ̃_n` be the set of points of `Λ_n` at distance at least `R/2` from its complement and
+  with `C = 0` and range `2R`, and existence by 3.3.
+- **Boundary-condition measures** (no Lean name): fix `z = β` and `Λ_n = [-n, n]^d`, and let `Λ̃_n`
+  be the set of points of `Λ_n` at distance at least `R/2` from its complement and
   `L_R(x) = ⋃_{ξ ∈ x} B(ξ, R)`. Let `Pₙ` be the law on `Λ_n` with density proportional to
-  `1{x ∩ (Λ_n ∖ Λ̃_n) = ∅} z^{#x} e^{−z|Λ_n ∩ L_R(x)|}` against the Poisson law of `Λ_n`, and
-  `Qₙ` the law with density proportional to `z^{#x} e^{−z|Λ̃_n ∩ L_R(x)|}`; the two area terms
-  are truncated to different sets, so `Pₙ` is not `Qₙ` conditioned on no point in
-  `Λ_n ∖ Λ̃_n`. Their stationarisations, as in 3.3, have cluster points `P̄` and `Q̄` for the
-  topology of local convergence, and both are infinite-volume Gibbs measures of
-  `widomRowlinsonEnergy R` with range `2R`. Dereudre, proof of Theorem 5.5, p. 210. Proof route:
-  the cube entropies are bounded as in 3.3; for `Δ` at distance at least `2R` from the boundary of
-  `Λ_n` the local energies of points of `Δ` under both truncated area energies and under
+  `1{x ∩ (Λ_n ∖ Λ̃_n) = ∅} z^{#x} e^{−z|Λ_n ∩ L_R(x)|}` against the Poisson law of `Λ_n`, and `Qₙ`
+  the law with density proportional to `z^{#x} e^{−z|Λ̃_n ∩ L_R(x)|}`; the two area terms are
+  truncated to different sets, so `Pₙ` is not `Qₙ` conditioned on no point in `Λ_n ∖ Λ̃_n`. The
+  sequence of the pairs of their stationarisations, as in 3.3, has a cluster point `(P̄, Q̄)` in the
+  product of two compact sets of `isCompact_setOf_cubeEntropy_le`, so that both limits are taken
+  along one common subnet, and `P̄` and `Q̄` are infinite-volume Gibbs measures of
+  `widomRowlinsonEnergy R` with range `2R`. Dereudre, proof of Theorem 5.5, p. 210. Proof route: the
+  cube entropies are bounded as in 3.3; for `Δ` at distance at least `2R` from the boundary of `Λ_n`
+  the local energies of points of `Δ` under both truncated area energies and under
   `widomRowlinsonEnergy R` agree, so the argument of `isInfiniteGibbs_of_mapClusterPt` applies.
 - **Two-type representation** (no Lean name): on pairs `(γ¹, γ²)` of configurations in `Λ_n`,
   let `A` be the event that the balls of radius `R/2` around `γ¹` and around `γ²` are disjoint and
@@ -950,8 +971,9 @@ closed ball `B(0, r)` holds only the point at the origin and `λ*(γ, 0) = z e^{
   by the two representations the difference of the mean counts in a unit cube under `Qₙ` and `Pₙ`
   is the mean number of points of `Rₙ` in that cube whose component meets the complement of
   `Λ_n`; domination bounds it below by the Poisson probability of a point in the unbounded
-  cluster, up to a boundary fraction; `continuousOn_lintegral_count` passes the mean counts to the
-  cluster points.
+  cluster, up to a boundary fraction; `continuousOn_lintegral_count` passes the mean counts to
+  `P̄` and `Q̄` along the common subnet, which is why the pair, not each sequence separately, is
+  taken to a cluster point.
 - **Phase transition** (`widomRowlinson_phase_transition`): for `d ≥ 2` and `R > 0` there is
   `z₀` such that for every `z ≥ z₀` there are two infinite-volume Gibbs measures with activity
   `z` and inverse temperature `β = z` with different intensities. Dereudre, Theorem 5.5, p. 210,
@@ -998,8 +1020,12 @@ closed ball `B(0, r)` holds only the point at the origin and `λ*(γ, 0) = z e^{
   `C_{Λ_n}(f, γ) / |Λ_n| → z* E[f(γ) e^{−β* h(0, γ)}] − z E[f(γ) e^{−β h(0, γ)}]`. Dereudre,
   proof of Theorem 5.7, (5.40)–(5.41), p. 218, where `D` is a domain containing `(z*, β*)`
   (Definition 5.10, p. 217); without that hypothesis the integrability says nothing about
-  `E[|f| e^{−β* h}]`, and the sum part can diverge. Proof route: the sum is a Palm sum (2.4) and the
-  GNZ equation identifies its Palm mean; the integral is an action average (2.1); the factor
+  `E[|f| e^{−β* h}]`, and the sum part can diverge. Proof route: for the sum, the random measures
+  `∑_{ξ ∈ γ} f^±(τ_ξ(γ − δ_ξ)) δ_ξ` are stationary, with intensities `z* E[f^± e^{−β* h(0, γ)}]`
+  by the GNZ equation, finite by the integrability hypothesis, and the argument of 2.4 (2.1
+  applied to their smoothed versions, with the sandwich between windows) gives their limits per
+  unit volume; `tendsto_palmSum_div_volume` itself assumes `lawIntensity P < ∞`, which 6.1 does
+  not, and is not used. The integral is an action average (2.1); the factor
   `1 + |h|` bounds the derivative in `β` and gives equicontinuity in `(z, β)`, so the
   convergence on a countable dense subset of `D` extends to all of `D`.
 
@@ -1022,9 +1048,10 @@ closed ball `B(0, r)` holds only the point at the origin and `λ*(γ, 0) = z e^{
   with `θ* = (z*, β*) ∈ D`; `P` an ergodic infinite-volume Gibbs measure with parameters `θ*`;
   `f₁, …, f_K` measurable test functions with the integrability of 6.1; `h(0, γ) < ∞` almost surely;
   and identifiability: `∑_k (E[fₖ(γ) (z e^{−β h(0, γ)} − z* e^{−β* h(0, γ)})])² = 0` for `θ ∈ D`
-  only at `θ = θ*`. Then every choice of minimisers `θ̂_n(γ) ∈ D` of `∑_k C_{Λ_n}(fₖ, γ)²` converges
-  almost surely to `θ*`. Dereudre, Definition 5.10 and Theorem 5.7, (5.38)–(5.39), pp. 217–218, with
-  Lemma 5.6, p. 219, which Dereudre attributes to Guyon, Theorem 3.4.3. Adaptations: Dereudre
+  only at `θ = θ*`. Then every choice of minimisers `θ̂_n(γ) ∈ D` of `∑_k C_{Λ_n}(fₖ, γ)²`, for
+  each `n` at almost every `γ`, converges almost surely to `θ*`. Dereudre, Definition 5.10 and
+  Theorem 5.7, (5.38)–(5.39), pp. 217–218, with Lemma 5.6, p. 219, which Dereudre attributes to
+  Guyon, Theorem 3.4.3. Adaptations: Dereudre
   takes a bounded domain `D` and reduces to the ergodic case by the ergodic decomposition; here
   `D` is compact, the estimator being a minimiser over `D`, and `P` is ergodic. Proof route: by
   6.1 the normalised criterion converges almost surely, uniformly on `D`, to the identifiability
@@ -1043,17 +1070,17 @@ closed ball `B(0, r)` holds only the point at the origin and `λ*(γ, 0) = z e^{
 
 *Needs:* 6.1–6.2; FiniteGibbsPointProcesses §6.3.
 
-- **Consistency** (`pseudolikelihood_consistent`): under the hypotheses of 6.2 on `H`, `D`, `θ*`
-  and `P`, with `h(0, γ) < ∞` almost surely, `E[(1 + h(0, γ)²) sup_D e^{−β h(0, γ)}] < ∞` and
-  `P(h(0, γ) = h(0, ∅)) < 1`, every choice of minimisers for `f₁ = 1`, `f₂ = h(0, ·)`
-  converges almost surely to `θ*`. Dereudre, Definition 5.11 and Theorem 5.8, (5.44)–(5.45),
-  p. 221. Proof route: Dereudre's: (5.44) gives the integrability of 6.2, and with `z = e^{−θ}`
-  the function `ψ(θ, β) = E[e^{−θ* − β* h} (e^U − U − 1)]`, `U = (β* − β) h + θ* − θ`, is convex
-  and vanishes only where `U = 0` almost surely, which (5.45) excludes off `θ*`, using that the
-  void probability `P(γ(B(0, R)) = 0)` of a Gibbs measure is positive (the DLR equation on
+- **Consistency** (`pseudolikelihood_consistent`): under the hypotheses of 6.2 on `H`, `D`, `θ*` and
+  `P`, with `h(0, γ) < ∞` almost surely, `E[(1 + h(0, γ)²) sup_D e^{−β h(0, γ)}] < ∞` and
+  `P(h(0, γ) = h(0, ∅)) < 1`, every choice of minimisers for `f₁ = 1`, `f₂ = h(0, ·)`, for each `n`
+  at almost every `γ`, converges almost surely to `θ*`. Dereudre, Definition 5.11 and Theorem 5.8,
+  (5.44)–(5.45), p. 221. Proof route: Dereudre's: (5.44) gives the integrability of 6.2, and with
+  `z = e^{−θ}` the function `ψ(θ, β) = E[e^{−θ* − β* h} (e^U − U − 1)]`, `U = (β* − β) h + θ* − θ`,
+  is convex and vanishes only where `U = 0` almost surely, which (5.45) excludes off `θ*`, using
+  that the void probability `P(γ(B(0, R)) = 0)` of a Gibbs measure is positive (the DLR equation on
   `B(0, R)` with `F = 1{γ(B(0, R)) = 0}` has a positive integrand on the right, since the
-  normalisation is finite almost surely); its gradient is the identifiability function.
-  Adaptation: Dereudre assumes a stable energy; the argument uses only the DLR normalisation.
+  normalisation is finite almost surely); its gradient is the identifiability function. Adaptation:
+  Dereudre assumes a stable energy; the argument uses only the DLR normalisation.
 - **Critical points of the pseudolikelihood** (no Lean name): the two contrasts with `f₁ = 1`
   and `f₂ = h` are the partial derivatives in `log z` and `−β`
   of the logarithm of the pseudolikelihood of FiniteGibbsPointProcesses §6.3 with the
@@ -1113,7 +1140,8 @@ Every target of a layer, with or without a Lean name, is part of this list.
 - finite configurations with their conversions to and from point measures, the Poisson reference
   law, energies, the Gibbs weight, the finite-volume Gibbs measure, its Georgii–Nguyen–Zessin and
   DLR equations, the area-interaction density and the pseudolikelihood:
-  FiniteGibbsPointProcesses (spatial statistics family), §§1.1–1.2, 4.3, 5.1–5.3 and 6.3;
+  [FiniteGibbsPointProcesses](../FiniteGibbsPointProcesses/README.md), §§1.1–1.2, 4.3, 5.1–5.3 and
+  6.3;
 - the pointwise ergodic theorem for tempered Følner sequences of compact windows:
   [GeometryOfNumbersAndQuadraticArithmetic](../GeometryOfNumbersAndQuadraticArithmetic/README.md)
   §4.2; the Følner mean ergodic theorem:
@@ -1136,15 +1164,14 @@ Boundaries with neighbouring roadmaps:
 - Gibbs measures of lattice spin systems, their integrated DLR condition, Dobrushin's uniqueness
   criterion and the Ising model are
   [GibbsMeasuresAndTheIsingModel](../GibbsMeasuresAndTheIsingModel/README.md), whose scope list
-  names hard-core Gibbs point processes as a different notion and assigns them to a
-  point-process proposal; the infinite-volume hard-core process is owned here (3.4), and the
-  finite-volume one by FiniteGibbsPointProcesses (§4.1). Lattice specifications with a general
-  spin space, their topology of local convergence, existence and compactness of their Gibbs sets
-  and the lattice pseudolikelihood are GibbsSpecificationsGeneralSpinAndPseudolikelihood (spatial
-  statistics family), whose Downstream consumers section says that Gibbs point processes are
-  built without it. This roadmap owns the continuum counterparts on `ℝ^d` (3.2–3.3, 6.3) and
-  consumes nothing from either; Dobrushin's criterion in the continuum is in the boundary list
-  below;
+  names hard-core Gibbs point processes as a different notion and assigns them to a point-process
+  proposal; the infinite-volume hard-core process is owned here (3.4), and the finite-volume one by
+  FiniteGibbsPointProcesses (§4.1). Lattice specifications with a general spin space, their topology
+  of local convergence, existence and compactness of their Gibbs sets and the lattice
+  pseudolikelihood are [GibbsSpecificationsGeneralSpinAndPseudolikelihood][gsgsp], whose Downstream
+  consumers section says that Gibbs point processes are built without it. This roadmap owns the
+  continuum counterparts on `ℝ^d` (3.2–3.3, 6.3) and consumes nothing from either; Dobrushin's
+  criterion in the continuum is in the boundary list below;
 - ergodic theorems for abstract group actions are owned by the two ergodic-theory roadmaps
   above; Layer 2 owns only their form for point processes on `ℝ^d`, which
   SpatialPointProcessFoundations does not state (it proves the ergodicity of the stationary
@@ -1198,12 +1225,13 @@ roadmap consumes, by section:
 - §§8.1–8.3: `palmProbability` (local copy), the refined Campbell theorem and Slivnyak's
   theorem.
 
-### From FiniteGibbsPointProcesses (spatial statistics family)
+### From FiniteGibbsPointProcesses
 
-FiniteGibbsPointProcesses (spatial statistics family) owns point processes in a bounded window
-with a density against a Poisson process. This roadmap consumes, by section:
+[FiniteGibbsPointProcesses](../FiniteGibbsPointProcesses/README.md) owns point processes in a
+bounded window with a density against a Poisson process. This roadmap consumes, by section:
 - §§1.1–1.2: `toConfig`, `configMeasurableSpace`, `PointMeasure.toFinset`,
-  `PointMeasure.ofFinset`, `poissonConfigLaw` and `configLaw` (local copies) with the Poisson sums;
+  `PointMeasure.ofFinset`, `poissonConfigLaw` and `configLaw` (local copies), the universal
+  property of the final σ-algebra, the Poisson sums and the bridge to the Poisson process;
 - §4.3: `areaInteractionDensity` (local copy);
 - §§5.1–5.3: `IsNonDegenerate`, `IsHereditaryEnergy`, `IsStableEnergy`, `IsEnergyMeasurable`,
   `gibbsWeight`, `gibbsLaw`, `gibbsIntensity` and `dlrWeight` (local copies), the finiteness of
@@ -1305,3 +1333,5 @@ The locators refer to these editions; page numbers are printed page numbers.
 - X. Guyon, *Random Fields on a Network*, Springer, 1995 (cited through Dereudre).
 - J. Møller and R. P. Waagepetersen, *Statistical Inference and Simulation for Spatial Point
   Processes*, Chapman and Hall/CRC, 2004 (cited by number only).
+
+[gsgsp]: ../GibbsSpecificationsGeneralSpinAndPseudolikelihood/README.md

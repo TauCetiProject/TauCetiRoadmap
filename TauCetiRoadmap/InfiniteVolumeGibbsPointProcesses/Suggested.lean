@@ -876,8 +876,8 @@ theorem tendsto_takacsFiksel_div_volume (hd : 1 ≤ d) {H : Finset (E d) → Wit
   sorry
 
 /-- 6.2: strong consistency of the Takacs–Fiksel estimator for `d ≥ 1`: every minimiser over a
-compact `D ⊆ (0, ∞) × [0, ∞)` of `∑_k C_{Λ_n}(f_k, γ)²` converges almost surely to the true
-parameters. -/
+compact `D ⊆ (0, ∞) × [0, ∞)` of `∑_k C_{Λ_n}(f_k, γ)²`, for each `n` at almost every `γ`,
+converges almost surely to the true parameters. -/
 theorem takacsFiksel_consistent (hd : 1 ≤ d) {H : Finset (E d) → WithTop ℝ} {R : ℝ} (hR : 0 < R)
     (hnd : IsNonDegenerate H) (hher : IsHereditaryEnergy H) (hHm : IsEnergyMeasurable H)
     (hti : IsTranslationInvariant H) (hfr : IsFiniteRange H R)
@@ -896,7 +896,7 @@ theorem takacsFiksel_consistent (hd : 1 ≤ d) {H : Finset (E d) → WithTop ℝ
         θs.1 * boltzmann θs.2 (infLocalEnergy H R (γ : Measure (E d)) 0)) ∂P) ^ 2 = 0 →
       θ = θs)
     (θhat : ℕ → PointMeasure (E d) → ℝ × ℝ)
-    (hmin : ∀ n γ, θhat n γ ∈ D ∧ ∀ θ ∈ D,
+    (hmin : ∀ n, ∀ᵐ (γ : PointMeasure (E d)) ∂P, θhat n γ ∈ D ∧ ∀ θ ∈ D,
       ∑ k, takacsFiksel (θhat n γ).1 (θhat n γ).2 R H (cube d n) (f k) γ ^ 2 ≤
         ∑ k, takacsFiksel θ.1 θ.2 R H (cube d n) (f k) γ ^ 2) :
     ∀ᵐ (γ : PointMeasure (E d)) ∂P, Tendsto (fun n => θhat n γ) atTop (𝓝 θs) := by
@@ -920,7 +920,7 @@ theorem pseudolikelihood_consistent (hd : 1 ≤ d) {H : Finset (E d) → WithTop
     (hnondeg :
       P {γ : PointMeasure (E d) | infLocalEnergy H R (γ : Measure (E d)) 0 = localEnergy H ∅ 0} < 1)
     (θhat : ℕ → PointMeasure (E d) → ℝ × ℝ)
-    (hmin : ∀ n γ, θhat n γ ∈ D ∧ ∀ θ ∈ D,
+    (hmin : ∀ n, ∀ᵐ (γ : PointMeasure (E d)) ∂P, θhat n γ ∈ D ∧ ∀ θ ∈ D,
       ∑ k : Fin 2, takacsFiksel (θhat n γ).1 (θhat n γ).2 R H (cube d n)
           (![fun _ => 1, fun μ => (infLocalEnergy H R μ 0).untopD 0] k) γ ^ 2 ≤
         ∑ k : Fin 2, takacsFiksel θ.1 θ.2 R H (cube d n)
