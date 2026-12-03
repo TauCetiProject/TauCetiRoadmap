@@ -33,8 +33,10 @@ covariance model costs in prediction. Its main theorems are these.
   absolutely continuous laws, the conditional laws of the future merge in total variation
   (Blackwell and Dubins).
 - Prediction from a fine lattice in the spectral domain: if two comparable spectral densities
-  have a ratio tending to `c > 0` at infinity, the misspecified predictor is asymptotically
-  optimal and its presumed error is off by the factor `c`, with no equivalence of laws.
+  have a ratio tending to `c > 0` at infinity, the first is bounded away from `0` on bounded sets
+  and its aliased mass on bounded sets vanishes as the lattice refines, the misspecified
+  predictor is asymptotically optimal and its presumed error is off by the factor `c`, with no
+  equivalence of laws.
 - The Matérn family in dimension `1 ≤ d ≤ 3` on a bounded infinite set: Zhang's theorem that
   the laws are equivalent when `σ²/θ^{2ν}` agrees and orthogonal otherwise, so that neither the
   variance nor the scale has an estimator consistent at every parameter, while the maximum
@@ -75,8 +77,9 @@ total variation distance and martingale convergence; Tau Ceti supplies the suppo
 and fourth moments of Gaussian vectors and Hilbert–Schmidt operators.
 
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry
-a Lean name, each with every conclusion the README attaches to it, and the definitions those
-statements need. It is not an exhaustive acceptance test: the headlines without a Lean name are
+a Lean name, each with every conclusion the README attaches to it, the definitions those
+statements need, and `IsMicroergodic` of 3.1, an owned definition that only the prose of 7.1
+uses. It is not an exhaustive acceptance test: the headlines without a Lean name are
 targets of the same standing, stated in prose, and the module docstring of `Suggested.lean`
 gives the reason for each.
 
@@ -754,16 +757,21 @@ integration on `ℝ^d`.
   truncated series give `|latticeError| < 10⁻¹⁵` at `ω = 0.3` and `1.1`, `δ = 0.5`.
 - Negative control: the periodic `G` that agrees with `H` on the cell `[−π/δ, π/δ)` (ignoring the
   aliases) has error `0.3150` at `δ = 0.5`, against `0.2449` for the weighted mean.
-- Negative control for measurability: a periodic `G` whose values are a nonmeasurable choice of
-  signs `±1` has `∫ |G|² f = ∫ f < ∞`, but `|H − G|² f` is not measurable for `H = 1`, so its
-  Bochner integral is Lean's junk value `0` and minimality would fail; `G` and `H` are assumed
-  measurable.
+- Negative control for measurability: take `f(ω) = 1/(π(1 + ω²))`, `x = δ/2` and
+  `H(ω) = e^{iωx}`, and a periodic `G` whose values on the cell are a nonmeasurable choice of
+  signs `±1`. Then `∫ |G|² f = ∫ f < ∞`, but `|H − G|² f = (2 − 2G(ω) cos(ωx)) f(ω)` is not
+  measurable, since `cos(ωx) f(ω) ≠ 0` almost everywhere; its Bochner integral is Lean's junk
+  value `0`, below the minimal error `tanh(δ/2) > 0` of the Check above, so minimality would
+  fail. `G` and `H` are assumed measurable. (For `H = 1` the predictor is `1` and both sides are
+  `0`: a periodic predictand does not test the hypothesis.)
 
 ### 6.2 Stein's lattice theorem
 
 - **Lattice asymptotics** (`lattice_misspecified_asymptotics`): let `f₀, f₁ ≥ 0` be integrable on
-  `ℝ^d`, let `f₁/f₀ → c > 0` at infinity, `A f₀ ≤ f₁ ≤ B f₀` on all of `ℝ^d` with `A > 0`, and
-  `f₁` bounded away from `0` on bounded sets and tending to `0` at infinity. Write
+  `ℝ^d`, let `f₁/f₀ → c > 0` at infinity, `A f₀ ≤ f₁ ≤ B f₀` on all of `ℝ^d` with `A > 0`,
+  `f₁` bounded away from `0` on bounded sets, and, for every `R`, the alias sums
+  `∑_{j ≠ 0} f₁(ω + (2π/δ) • latticePoint j)` tending to `0` as `δ ↓ 0` uniformly in `‖ω‖ ≤ R`
+  (in `ℝ≥0∞`). Write
   `eⱼ = latticeError fⱼ δ H` and `Eᵢeⱼ² = ∫ |eⱼ|² fᵢ`. Then for every `ε > 0`, for all small
   `δ > 0` and every measurable `H` with `∫ |H|² f₁ < ∞`:
   - `|E₁e₁²/E₀e₁² − c| ≤ ε` when `E₁e₁² > 0` (Stein, §3.8, Theorem 10, (54), p. 102);
@@ -771,9 +779,16 @@ integration on `ℝ^d`.
   - `E₀(e₀ − e₁)² ≤ ε E₀e₀²` when `E₀e₀² > 0` ((56)).
 
   Route: Stein's proof, pp. 102–103, through his Theorem 9, (49), p. 99: the fraction of the
-  error of a lattice predictor carried by a bounded set of frequencies tends to `0` as `δ ↓ 0`;
+  error of a lattice predictor carried by a bounded set B of frequencies is at most
+  `M_δ(F₁, B)`, the supremum over B of the alias sum divided by the full sum, which tends to `0`
+  as `δ ↓ 0` by the alias hypothesis and the lower bound on B (for `f₀` as well, by `f₀ ≍ f₁`);
   (56) uses Cleveland's bound in the spectral domain, (59), p. 103, the bound of 1.1 for the
   closed span of the lattice observations, a limit of 1.1 over finite sublattices.
+
+  Stein's Theorem 10 assumes `f₁ → 0` at infinity in place of the alias hypothesis, and his proof
+  asserts that `M_δ(F₁, B) → 0` follows; it does not (Checks). The alias hypothesis holds when
+  `f₁ ≤ C(1 + ‖ω‖)^{−α}` with `α > d`, in particular for the exponential and Matérn densities
+  (compare Stein, (52)–(53), p. 101). The route does not use `f₁ → 0`.
 
 *Needs:* 1.1, 6.1; SecondOrderRandomFields §2.1.
 
@@ -785,6 +800,14 @@ integration on `ℝ^d`.
 - Negative control: `f₁ = 2/(π(1 + ω²)²)` (`K₁ = e^{−|t|}(1 + |t|)`), with `f₁/f₀ → 0`:
   `E₀(e₀ − e₁)²/E₀e₀²` stays at `0.087` for `δ = 0.1` and `0.02`; the misspecified predictor is
   not asymptotically optimal.
+- Negative control for the alias hypothesis, `d = 1`: let `f₁` be the maximum of `1/(1 + ω²)`
+  and, for each `i ≥ 1`, the value `1/i` on the intervals of width `wᵢ = 2^{−i}/i` centred at
+  `2πk4^i`, `k = 1, …, i`, and `f₀ = f₁/(1 + 1/(1 + ω²))`, so that `c = 1` and `f₁ → 0` at
+  infinity, with every other hypothesis true. At `δᵢ = 4^{−i}` and `ω` within `wᵢ/2` of `0`
+  the aliases `k = 1, …, i` add at least `1`, so the alias hypothesis fails; with `H` the
+  indicator of `(−wᵢ/2, wᵢ/2)` the ratio `E₁e₁²/E₀e₁²` is `2/(1 + π₀)` up to `1 + O(wᵢ²)`, with
+  `π₀ ≤ ½` the weight of `ω` in its alias sum, hence at least `4/3 − o(1)`, not `c = 1`; it is
+  `1.397`, `1.416`, `1.425`, `1.422`, `1.429` at `i = 1, …, 5` (aliases `|j| ≤ 10⁶`).
 
 ## Layer 7: the Matérn family under infill sampling
 
@@ -852,8 +875,9 @@ density, and the characteristic-function identity).
 
 ### 7.3 Merging of predictions
 
-- **Matérn merging** (`tendsto_tvDist_condDistrib_maternLaw`): if `σ₁²/θ₁^{2ν} = σ₂²/θ₂^{2ν}`,
-  then for any sequence of sites in `T`, almost surely under the first law, the conditional
+- **Matérn merging** (`tendsto_tvDist_condDistrib_maternLaw`): for `1 ≤ d ≤ 3`, `ν > 0`, a
+  bounded `T ⊆ ℝ^d` and positive parameters, if `σ₁²/θ₁^{2ν} = σ₂²/θ₂^{2ν}`, then for any
+  sequence of sites in `T`, almost surely under the first law, the conditional
   laws of the future observations given the first `n` merge in total variation (Zhang,
   Corollary 2, (6), p. 253, where the almost sure qualifier is implicit). Route: 5.3 for the
   image laws on `ℕ → ℝ`, equivalent by 7.1 when `T` is infinite and, as in 7.2, for every pair
@@ -866,8 +890,9 @@ density, and the characteristic-function identity).
 - Exponential case `ν = 1/2`: the second-moment shadow of the merging is 5.1, Checks.
 - Negative control: `e^{−|t|}` and `e^{−2|t|}` are the Matérn laws `ν = 1/2` with
   `(σ², θ) = (1, 1)` and `(1, 1/2)`, whose values of `σ²/θ` differ. On the dyadic design of 5.1
-  the conditional variances of `Z(1/3)` are `E₀e₀²` and `E₁e₁²`, and by 5.1, Checks their ratio
-  tends to `2`, so the conditional laws do not merge.
+  the conditional variances of `Z(1/3)` are `E₀e₀²` and `E₁e₁²`, and `E₁e₁²/E₀e₀²` is
+  `1.9729`, `1.9996`, `2.0000` at `n = 5, 33, 513`, tending to `2`, so the conditional laws do
+  not merge.
 
 ### 7.4 Consistency of the microergodic parameter
 
@@ -1039,7 +1064,7 @@ Every result that is not listed in a layer belongs to the
 - §2.4: for a probability measure and `m ≤ f ≤ M` with `0 < m`,
   `(∫ f)(∫ f⁻¹) ≤ (M + m)²/(4Mm)`, in its finite form for 1.1.
 
-## Beyond this roadmap (a roadmap for a roadmap; do not implement)
+## Beyond this roadmap
 
 The following material is recorded only to fix the boundary. Contributors should not attempt it
 under this roadmap.
@@ -1105,8 +1130,8 @@ The locators refer to these editions; page numbers are printed page numbers.
   Statistics*, Chapman & Hall/CRC, 2010; ch. 6, M. L. Stein, "Asymptotics for spatial processes",
   pp. 79–88.
 - M. L. Stein, Equivalence of Gaussian measures for some nonstationary random fields, *Journal
-  of Statistical Planning and Inference* (2004); cited through Zhang, whose reference list gives
-  it as in press.
+  of Statistical Planning and Inference* (2004), doi:10.1016/S0378-3758(03)00144-7; its
+  Theorem A.1 is cited for the form of 4.1 by Zhang, p. 252.
 - M. L. Stein, *Interpolation of Spatial Data: Some Theory for Kriging*, Springer Series in
   Statistics, Springer, 1999.
 - H. Zhang, Inconsistent estimation and asymptotically equal interpolations in model-based

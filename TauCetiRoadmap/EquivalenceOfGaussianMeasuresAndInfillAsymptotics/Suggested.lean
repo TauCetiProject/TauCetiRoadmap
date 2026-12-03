@@ -8,18 +8,19 @@ public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Basic
 /-!
 # Equivalence of Gaussian measures and infill asymptotics: target signatures
 
-**This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`.
-This file states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the headlines of
-the README that carry a Lean name, each with every conclusion the README attaches to it, together
-with the definitions their statements need. The README's other headlines are targets of the same
-standing, stated there in prose, each for the reason given: the matrix Kantorovich inequality
-(1.1) is the finite form of MeansMajorizationAndDiscreteInequalities §2.4 after the spectral
-theorem; the operator form of the Hilbert–Schmidt criterion (2.5) needs the Gaussian space of a
-law as a Hilbert space with its covariance operator, a carrier neither library has; and the
-microergodicity of `σ²/θ^{2ν}` (7.1) is one step from Zhang's theorem. The finite-dimensional
-criterion and dichotomy (2.2) and Kakutani's criterion for Gaussian sequences (2.3) are not
-targets here: they are BayesianInverseProblemsAndGaussianPriors §§1.2–1.3, which the README cites
-as worked instances.
+**This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`. This
+file states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the headlines of the
+README that carry a Lean name, each with every conclusion the README attaches to it, together with
+the definitions their statements need and the one owned definition that only prose uses,
+`IsMicroergodic` of 3.1, which the README's prose headline of 7.1 applies. The README's other
+headlines are targets of the same standing, stated there in prose, each for the reason given: the
+matrix Kantorovich inequality (1.1) is the finite form of MeansMajorizationAndDiscreteInequalities
+§2.4 after the spectral theorem; the operator form of the Hilbert–Schmidt criterion (2.5) needs the
+Gaussian space of a law as a Hilbert space with its covariance operator, a carrier neither library
+has; and the microergodicity of `σ²/θ^{2ν}` (7.1) is one step from Zhang's theorem. The
+finite-dimensional criterion and dichotomy (2.2) and Kakutani's criterion for Gaussian sequences
+(2.3) are not targets here: they are BayesianInverseProblemsAndGaussianPriors §§1.2–1.3, which the
+README cites as worked instances.
 
 Conventions, as in the README. A Gaussian law of a field indexed by a type `D` is a probability
 measure on `D → ℝ` with the product σ-algebra, under which the coordinates form a Gaussian
@@ -548,15 +549,19 @@ theorem latticeError_isMinimal {f : EuclideanSpace ℝ (Fin d) → ℝ} (hf : �
   sorry
 
 /-- **6.2** **Stein's lattice theorem**: for integrable `f₀, f₁ ≥ 0`, if `f₁/f₀ → c > 0` at
-infinity, `f₀ ≍ f₁`, `f₁` is bounded away from `0` on bounded sets and `f₁ → 0` at infinity,
-then as `δ ↓ 0`, uniformly over measurable predictands `H` with `∫ |H|² f₁ < ∞`,
-`E₁e₁²/E₀e₁² → c`, `E₀e₀²/E₁e₀² → 1/c` and `E₀(e₀ − e₁)²/E₀e₀² → 0`. -/
+infinity, `f₀ ≍ f₁`, `f₁` is bounded away from `0` on bounded sets and its alias sums
+`∑_{j ≠ 0} f₁(ω + 2πj/δ)` tend to `0` as `δ ↓ 0`, uniformly on bounded sets, then as `δ ↓ 0`,
+uniformly over measurable predictands `H` with `∫ |H|² f₁ < ∞`, `E₁e₁²/E₀e₁² → c`,
+`E₀e₀²/E₁e₀² → 1/c` and `E₀(e₀ − e₁)²/E₀e₀² → 0`. -/
 theorem lattice_misspecified_asymptotics {f₀ f₁ : EuclideanSpace ℝ (Fin d) → ℝ}
     (hf₀ : ∀ ω, 0 ≤ f₀ ω) (hi₀ : Integrable f₀) (hi₁ : Integrable f₁) {c : ℝ} (hc : 0 < c)
     (hlim : Tendsto (fun ω ↦ f₁ ω / f₀ ω) (cocompact _) (𝓝 c))
     (hcomp : ∃ A B : ℝ, 0 < A ∧ ∀ ω, A * f₀ ω ≤ f₁ ω ∧ f₁ ω ≤ B * f₀ ω)
     (hbdd : ∀ R : ℝ, ∃ a > 0, ∀ ω, ‖ω‖ ≤ R → a ≤ f₁ ω)
-    (hzero : Tendsto f₁ (cocompact _) (𝓝 0)) :
+    (halias : ∀ R : ℝ, Tendsto (fun δ : ℝ ↦ ⨆ (ω : EuclideanSpace ℝ (Fin d)) (_ : ‖ω‖ ≤ R),
+      ∑' j : {j : Fin d → ℤ // j ≠ 0},
+        ENNReal.ofReal (f₁ (ω + (2 * Real.pi / δ) • latticePoint (j : Fin d → ℤ))))
+      (𝓝[>] 0) (𝓝 0)) :
     let E : (EuclideanSpace ℝ (Fin d) → ℝ) → (EuclideanSpace ℝ (Fin d) → ℂ) → ℝ :=
       fun g e ↦ ∫ ω, ‖e ω‖ ^ 2 * g ω
     ∀ ε > (0 : ℝ), ∀ᶠ δ in 𝓝[>] 0, ∀ H : EuclideanSpace ℝ (Fin d) → ℂ,
