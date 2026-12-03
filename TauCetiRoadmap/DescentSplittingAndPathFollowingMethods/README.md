@@ -23,13 +23,14 @@ continuous optimization that go beyond plain gradient steps and local Newton the
 It consumes the BFGS update and the Dennis–Moré characterization of
 NewtonAndQuasiNewtonMethods, the proximal map and accelerated rates of FirstOrderOptimization,
 the monotonicity notions of ConvexAnalysisAndDuality and the self-concordance theory and damped
-Newton method of InteriorPointMethods; NonlinearProgrammingOptimality owns the optimality
-conditions that the methods target. Its results are used by numerical methods for optimal
-control, inverse problems and imaging, statistical estimation and machine learning, and by the
-analysis of interior-point solvers. The material is a synthesis of Nocedal–Wright, Nesterov,
-Bauschke–Combettes, Chambolle–Pock and Boumal (see [References](#references)). Headlines that
-restate a source result cite a theorem, definition or equation number with its printed page;
-corollaries and adaptations carry a proof route.
+Newton method of InteriorPointMethods, and the descent lemma of SpectralSteepestDescent;
+NonlinearProgrammingOptimality owns the optimality conditions that the methods target. Its
+results are used by numerical methods for optimal control, inverse problems and imaging,
+statistical estimation and machine learning, and by the analysis of interior-point solvers.
+The material is a synthesis of Nocedal–Wright, Nesterov, Bauschke–Combettes, Chambolle–Pock and
+Boumal (see [References](#references)). Headlines that restate a source result cite a theorem,
+definition or equation number with its printed page; corollaries and adaptations carry a proof
+route.
 
 Suggested.lean states, against the pinned Mathlib and Tau Ceti, the headlines below that carry
 a Lean name, each with every conclusion the README attaches to it, and the definitions those
@@ -193,8 +194,10 @@ The source's γ ≥ 1 and c₁ ≤ 1 serve only to give Δ̄ ≤ ε/β in the pr
 and putting ε/β into the minimum that defines Δ̄ removes both; a run with γ ≤ 0 cannot meet
 (4.20).
 
-*Needs:* 2.1; the second-order Taylor bound along segments from a Lipschitz gradient
-(Mathlib's mean value inequality), `Metric.thickening`.
+*Needs:* 2.1; the descent lemma of
+[SpectralSteepestDescent](../SpectralSteepestDescent/README.md) §5.1, applied to f and to −f on
+the segments [xₖ, xₖ + pₖ] inside the R₀-thickening, for the two-sided Taylor bound
+|f(xₖ + pₖ) − f(xₖ) − ⟪∇f(xₖ), pₖ⟫| ≤ (K/2)‖pₖ‖²; `Metric.thickening`.
 
 **Checks.**
 - For f(x) = x²/2 on ℝ with Bₖ = 2, Cauchy steps, η = 0.1, c₁ = γ = 1, Δ₀ = 1, Δmax = 10 and
@@ -614,8 +617,14 @@ p. 381.
 - On (0, 1) with F = −log x − log(1 − x), ν = 2, c(x) = x, x̄ = x₀ = 1/2, for k ≤ 79 and
   τ ∈ {0.29, 1/2} every iterate stays in (0, 1), λ[tₖc + F](xₖ) ≤ β, tₖ is above the lower
   bound and the gap is below its bound; at τ = 0.29, t₁ = 0.463 ≥ 0.396 and t₄₀ = 850.8 ≥ 20.4.
-- (negative control) Without c ≠ 0 the step γ/‖c‖⋆(x) is Lean's γ/0 = 0, t stays 0 and no gap
-  bound holds.
+- (negative control) The start condition λ_F(x₀) ≤ β is needed: on the same example with
+  τ = 0.29 and x₀ = 0.9, λ_F(x₀) = 0.883 > β, and after one step t₁ = 1.648, x₁ = 0.832 and
+  λ[t₁c + F](x₁) = 1.054 > β = 0.126.
+- At c = 0 the conclusions hold trivially: the step γ/‖c‖⋆(x) is Lean's γ/0 = 0, so t stays 0,
+  the t and gap bounds read 0 ≤ 0, and the scheme is the damped Newton method on F, which keeps
+  λ_F(xₖ) ≤ β by Lemma 5.2.2 with γ = 0 (on the same example, over τ ∈ {0.02, 0.1, 0.29, 1/2},
+  starts with λ_F(x₀) ≤ β and k ≤ 200, the largest λ_F(xₖ) − β is −4.2·10⁻⁴). The hypothesis
+  c ≠ 0 keeps the scheme off that junk value (Conventions) and is not needed for truth.
 
 The display for t₁ on p. 382 writes t₁ = γ/‖c‖⋆(x₀) in one chain with the upper bound
 ‖c‖⋆(x₀) ≤ (1 − r₀)⁻¹‖c‖⋆(x̄) ≤ (1 − β)/(1 − 2β) · ‖c‖⋆(x̄); read literally it bounds t₁ above.
@@ -674,8 +683,21 @@ Ownership boundaries.
   consumes nothing from it.
 - [VariationalAnalysisAndMetricRegularity](../VariationalAnalysisAndMetricRegularity/README.md),
   §2.4, owns Moreau envelopes and proximal maps under epi-convergence; there is no overlap.
+- [KrylovMethodsAndOrthogonalPolynomials](../KrylovMethodsAndOrthogonalPolynomials/README.md),
+  §§4.1 and 4.4, owns lower bounds for Krylov methods on quadratics: for each k a quadratic of
+  dimension k + 1 with spectrum in [α, β] on which every iterate in x₀ + Kₖ, conjugate gradients
+  and the heavy-ball method included, has error at least qᵏ‖e₀‖ in the energy norm (∀k ∃A). The
+  span-method bounds of 4.2 are different statements (the smooth convex bound, and one strongly
+  convex function on ℓ² for all k at once, ∃f ∀k); neither roadmap consumes the other.
 
 ## Exact supplier contracts
+
+### From SpectralSteepestDescent
+
+[SpectralSteepestDescent](../SpectralSteepestDescent/README.md), used with its hypotheses:
+- §5.1: the descent lemma on a real normed space: for f differentiable on the segment [x, x + h]
+  with ‖f′(y) − f′(x)‖ ≤ L‖y − x‖ there, f(x + h) ≤ f(x) + f′(x)h + (L/2)‖h‖². Used by 2.2, for f
+  and −f, with ‖f′(y) − f′(x)‖ = ‖∇f(y) − ∇f(x)‖ by the Riesz isometry.
 
 ### From NewtonAndQuasiNewtonMethods
 
@@ -734,7 +756,7 @@ Ownership boundaries.
 - `subdifferential` (TauCeti/Analysis/Convex/Subdifferential.lean) and `fenchelConjugate`
   (TauCeti/Analysis/Convex/Conjugate.lean), for the inner-product pairing `innerₗ`.
 
-## Beyond this roadmap (a roadmap for a roadmap; do not implement)
+## Beyond this roadmap
 
 The following material is recorded only to fix the boundary. Contributors should not attempt it
 under this roadmap.
