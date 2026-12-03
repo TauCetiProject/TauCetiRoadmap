@@ -18,21 +18,6 @@ MotivesAndAlgebraicCycles supplies finite-dimensionality via a Weil cohomology b
 Numerical equivalence then makes the intersection pairing perfect. The quantum operations
 use algebraic moduli, rational Chow classes and the resulting numerical state space.
 
-Suggested homes:
-
-- `TauCeti/AlgebraicGeometry/Moduli/Curves/` for the prestable-curve stack and its comparison with stable curves;
-- `TauCeti/AlgebraicGeometry/Moduli/StableMaps/` for the stable-map stack, universal curve,
-  evaluation and clutching morphisms, and its obstruction theory;
-- `TauCeti/AlgebraicGeometry/GromovWitten/` for tautological classes, Gromov–Witten classes and
-  invariants, their equations, and WDVV;
-- `TauCeti/AlgebraicGeometry/QuantumCohomology/` for Novikov rings, small and big products,
-  Dubrovin connections, and quantum `D`-modules.
-
-General moduli-stack, intersection-theoretic, formal-power-series, connection, and differential-
-operator constructions belong in shared directories rather than under their first example.
-
-## The end goals
-
 Fix a field `k` of characteristic zero and a smooth projective
 `k`-variety `X` of pure dimension `d`.
 
@@ -68,29 +53,29 @@ Fix a field `k` of characteristic zero and a smooth projective
    coordinate-free small connection and small quantum `D`-module over `Λ_X`, and prove that they
    are the divisor-slice restrictions of the big objects.
 
-## Scope and ownership
+VirtualFundamentalClassPartII supplies the general mapping-space obstruction theory;
+the curve and stable-map layers apply it to the geometry built here.
+Layers 0–1 establish the state space and coefficients, Layers 2–4 construct
+the moduli and virtual class, Layers 5–7 prove the invariant identities and
+WDVV, and Layers 8–10 build the quantum products and connections.
 
-[GromovWittenTheory](../GromovWittenTheory/README.md) owns the symplectic invariants of closed
-symplectic manifolds. [AnalyticStableMaps](../AnalyticStableMaps/README.md) owns their analytic
-stable-map carrier. The algebraic theory here uses numerical Chow, with comparison to
-symplectic invariants outside its scope.
+## How to read the build
 
-The base field has characteristic zero. The positive-characteristic bounded-class case of
-Behrend–Manin Def. 3.13 is outside the scope.
+The dependency spine is:
 
-This roadmap constructs ordinary algebraic Gromov–Witten theory for smooth projective varieties
-over a characteristic-zero field, with rational numerical Chow state space.
-It does not construct Gromov–Witten theory for singular targets, Deligne–Mumford target stacks,
-relative pairs, logarithmic maps, quasimaps, stable quotients, or nonprojective targets. It also
-does not construct equivariant, reduced, cosection-localized, real, open, K-theoretic, or derived
-Gromov–Witten theories.
-
-The quantum structures here are formal over the Novikov completion. Analytic convergence,
-semisimplicity, canonical coordinates, Stokes data, integral structures, Givental's symplectic
-formalism, reconstruction theorems beyond the stated divisor slice, mirror symmetry, and mirror
-theorems are outside this roadmap. The quantum `D`-module is the completed module with Dubrovin
-connection defined above; a general theory of algebraic `D`-modules on formal schemes is required
-only to the extent explicitly built in Layer 10.
+```text
+stable-map families ──→ curve and stable-map stacks ──→ universal geometry
+                                                        │
+numerical cycles ──→ Novikov completion                 ├─→ obstruction theory ─→ VFC
+       │                                                │                         │
+       └─→ numerical Chow state space                   └─→ forgetting/gluing ────┤
+                                                                                  v
+           descendants and virtual identities ─→ splitting/TRR ─→ WDVV
+                                                                  │
+                     small quantum product ←──────────────────────┤
+                                                                  v
+                       big potential/product ─→ flat connection ─→ quantum D-module
+```
 
 ## Conventions
 
@@ -129,82 +114,6 @@ only to the extent explicitly built in Layer 10.
 - **Stacks and Chow coefficients.** Moduli objects are groupoid-valued fppf stacks, fibre
   products are 2-fibre products, and Chow groups of Deligne–Mumford stacks have rational
   coefficients. Stabilizer orders are never suppressed from degree computations.
-
-## Exact supplier contracts
-
-### From Mathlib
-
-Use `MvPowerSeries.WithPiTopology` for the product topology and `LaurentSeries` for
-Laurent expansions in the connection parameter.
-
-Use `MvPowerSeries.WithPiTopology.continuous_coeff`, `MvPowerSeries.pderiv`,
-`MvPowerSeries.subst` with `hasSubst_of_constantCoeff_zero`, and
-`MvPowerSeries.isUnit_iff_constantCoeff`. Use `Derivation` for the algebraic derivations.
-Use Mathlib's commutative algebra, finite-rank lattices and topological-ring APIs.
-
-### From Tau Ceti
-
-Use `PrestableMap`, its evaluation and degree maps, scheme-level `Chow.ChowGroup` and
-`LineBundleClass.IsAmple`. For §§3.1 and 3.4–3.5, use
-`TauCeti.DualGraph.DegreeDecoration.IsStable`, `isStable_iff_weightedLogCanonicalDegree_pos`,
-`DegreeDecoration.clutch`, `DegreeDecoration.selfClutch`, `DegreeDecoration.StabilizationStep`
-and `exists_iso_of_reflTransGen_of_isStable` from
-`TauCeti/AlgebraicGeometry/Curves/StableMaps/DualGraph/`, and
-`PrestableMap.IsContractedComponent` from `StableMaps/Contracted.lean`. Specialize `TauCeti.NovikovSeries`, its commutative ring structure,
-`single_mul_single`, `periodFiltration`, topological ring and completeness instances, and
-`degreeDerivation` with `continuous_degreeDerivation`.
-
-For the field-extension comparisons of §§4.5 and 8.1, the map
-`NE(X_K) → NE(X)` restricts curve functionals to the ground-field divisors and
-preserves the period for the pulled-back ample class. Use `NovikovSeries.mapRingHom`
-and `NovikovSeries.continuous_mapRingHom` with period scale one. Use
-`NovikovSeries.rescaleContinuousAlgEquiv` to rescale the period by a positive
-constant in §1.2. In §8.4 use `NovikovSeries.gradeBy` and
-`NovikovSeries.gradeBy.gradedMonoid` for the degree `β ↦ 2c₁(T_X)·β`.
-
-### From other Tau Ceti roadmaps
-
-- [SchemeAndStackFoundations](../SchemeAndStackFoundations/README.md) Layer 1 supplies the
-  stack carriers and descent. Sections 4.14–4.15 supply Hilbert, Quot, Hom and Isom schemes,
-  the stable pointed-curve stack `StableCurves.Mbar`, its universal curve, forgetting morphism,
-  and smooth proper Deligne–Mumford geometry. Layer 5 supplies scheme intersection theory.
-- [StableReduction](../StableReduction/README.md) Layer 9 supplies stable reduction for pointed
-  curves and Layers 10–11 supply families of maps, the polarizations and stabilization of
-  pointed maps. The valuative theorem for stable maps is a target in Layer 3 below.
-- [StableReductionPartII](../StableReductionPartII/README.md) §§3.1–3.3
-  and 3.11 supply stable-curve clutching, cotangent lines and their forgetting formula.
-- [MotivesAndAlgebraicCycles](../MotivesAndAlgebraicCycles/README.md) §§0.5
-  and 3.1 supply the rational numerical Chow ring, operations and finite dimensionality.
-- [AlgebraicModuliForArithmeticGeometryPartII](../AlgebraicModuliForArithmeticGeometryPartII/README.md) §§1.1–1.2, 1.4 and 1.7(iii) supply the numerical
-  divisor lattice, numerical curve space, closed effective cone and Kleiman's criterion.
-- [VirtualFundamentalClass](../VirtualFundamentalClass/README.md) Layers 2, 3 and 6–9 supply
-  rational stack Chow and refined Gysin operations, the relative cotangent complex, obstruction
-  theories and the absolute and relative virtual classes and functoriality.
-- [AlgebraicVectorBundles](../AlgebraicVectorBundles/README.md) L1A–L2B supply vector bundles
-  and their geometric and sheaf comparisons. [DerivedModuleAlgebra](../DerivedModuleAlgebra/README.md)
-  §§0.4 and 0.25 supply the ring cotangent complex and the square-zero obstruction theory.
-  [EnhancedDerivedSheaves](../EnhancedDerivedSheaves/README.md) §0.3 and E1.8 supply derived
-  tensor and Hom and perfect complexes.
-
-## How to read the build
-
-The dependency spine is:
-
-```text
-stable-map families ──→ curve and stable-map stacks ──→ universal geometry
-                                                        │
-numerical cycles ──→ Novikov completion                 ├─→ obstruction theory ─→ VFC
-       │                                                │                         │
-       └─→ numerical Chow state space                   └─→ forgetting/gluing ────┤
-                                                                                  v
-           descendants and virtual identities ─→ splitting/TRR ─→ WDVV
-                                                                  │
-                     small quantum product ←──────────────────────┤
-                                                                  v
-                       big potential/product ─→ flat connection ─→ quantum D-module
-```
-
----
 
 ## Layer 0: numerical cycles and the algebraic state space
 
@@ -276,6 +185,12 @@ evaluation pushforwards are defined over `k`.
 
 - Map integral curve cycles to their numerical classes and pair them with Cartier divisors.
 - Bound effective classes by ample degree in the finite-rank lattice.
+- For an additive functional `b : Pic(X) → ℤ`, define the class condition by
+  `deg_C f^*L = b(L)` for every line bundle `L` over `k` and every geometric fibre.
+  Prove that these degrees factor through `Pic(X) → N¹(X)_ℤ`. If
+  `b = β̄ ∘ (Pic(X) → N¹(X)_ℤ)` with `β̄ ∈ NE(X)`, identify this moduli problem
+  with `MbarMap g n X β̄`. The quotient map is surjective, so `β̄` is unique.
+  The moduli problem is empty if `b` fails to factor or its factor is outside `NE(X)`.
 
 *Needs:* AlgebraicModuliForArithmeticGeometryPartII §§1.1–1.4, 1.7(iii).
 
@@ -359,14 +274,23 @@ Layer 0, AlgebraicModuliForArithmeticGeometryPartII and Tau Ceti Novikov series.
 Using the pointed prestable families from `StableReduction`, define the fppf stack
 `Mpre g n` of connected genus-`g`, `n`-pointed prestable curves. Prove effective descent for
 objects and arrows, construct the diagonal, and prove that it is an algebraic Artin stack,
-smooth and pure of dimension `3g-3+n` over `k`, locally of finite type (Behrend 1997, Prop. 2, p. 3).
+smooth and pure of dimension `3g-3+n` over `k`, locally of finite type and
+quasi-separated. Use Behrend 1997 (invariants), Prop. 2, pp. 3–4. Étale locally on
+any prestable family, choose enough additional disjoint smooth markings to make
+it stable. The maps from the supplied stable-curve stacks that forget these
+additional markings without contracting components cover `Mpre g n`; with `r`
+additional markings they are representable and smooth of relative dimension `r`.
+Use these covers and their marked-Isom diagonals to prove algebraicity and the
+dimension formula. SchemeAndStackFoundations §4.1 supplies the smooth lifting
+criterion, and StableReduction Layers 2–3 supply the curve-family and marking inputs.
 
 **API.**
 
 - Pull back families and markings and give the diagonal by the sheaf of marked isomorphisms.
 - Descend objects and arrows for fppf covers and compute the chart dimension.
 
-*Needs:* SchemeAndStackFoundations Layer 1 and StableReduction pointed prestable curves.
+*Needs:* SchemeAndStackFoundations §§1.18–1.20, 4.1, 4.14–4.15 and
+StableReduction Layers 2–3.
 
 **Checks.**
 
@@ -380,19 +304,20 @@ In the stable range `2g-2+n > 0`, identify the stable open locus with the suppli
 `StableCurves.Mbar g n`. Use its universal curve and forgetting morphism, and
 StableReductionPartII's clutching, cotangent lines and boundary comparison.
 
-Source: Behrend 1997, Lemma 1.
+Source: Behrend 1997 (invariants), Lemma 1.
 
 **API.**
 
 - Restrict a prestable family to the open stable locus.
 - Identify the universal curve and the clutching maps on this locus with the supplied ones.
 
-*Needs:* §2.1 and SchemeAndStackFoundations §4.15.
+*Needs:* §2.1, SchemeAndStackFoundations §4.15 and
+StableReductionPartII §§3.1–3.3, 3.11.
 
 ### 2.3 Stabilization
 
 Construct stabilization `Mpre g n → Mbar g n` in the stable range, with its cartesian
-comparisons on families and flatness (Behrend 1997, Prop. 3). For smoothness and dimension
+comparisons on families and flatness (Behrend 1997 (invariants), Prop. 3). For smoothness and dimension
 of the prestable stack use Prop. 2 of the same source.
 
 **API.**
@@ -422,16 +347,28 @@ SchemeAndStackFoundations §4.15, StableReduction Layer 9 and StableReductionPar
 
 ### 3.1 The stable-map stack
 
-Define `MbarMap g n X β` as the full substack of the stack of families of maps whose geometric
-fibres are stable and have numerical class `β`. Prove effective fppf descent and invariance of
-the class condition in connected families (Behrend–Manin §2, p. 12, before Lemma 2.2, for class constancy, and Def. 3.13 for the stack).
+Define the category fibred in groupoids `MbarMap g n X β` over `Sch/k` directly.
+An object over `S` is an `n`-pointed prestable family `π : C → S` of genus `g`,
+with its ordered disjoint smooth sections and a morphism `f : C → X`, such that
+all geometric fibres are stable maps and have the numerical functional `β` of
+§1.1. An arrow over `S′ → S` is a cartesian square of source curves compatible
+with every section and with `f`; composition and pullback use the supplied
+family operations. Prove effective fppf descent of these objects and arrows and
+local constancy of the class condition in families. For any prestable-map family,
+prove that the locus in the base where the fibres are stable is open by
+StableReduction §10.3, using the target polarization. Thus restricting a family
+to its stable locus commutes with base change.
+
+Source: Behrend–Manin §2, p. 12, before Lemma 2.2, for class constancy,
+Def. 3.2 for stable maps and Def. 3.13 for their stack (arXiv v2 numbering).
 
 **API.**
 
 - Give the objects, arrows and pullbacks of pointed stable maps.
 - Compare the class-zero moduli with pointed curves times the target and describe the stability condition on contracted components.
 
-*Needs:* §§1.1, 2.1 and StableReduction Layers 10–11.
+*Needs:* §§1.1, 2.1, SchemeAndStackFoundations §1.18 and
+StableReduction Layers 10–11, especially §10.3 for openness of stability.
 
 **Checks.**
 
@@ -449,7 +386,7 @@ and exponent by equivalences satisfying cocycle coherence.
 
 Source: Fulton–Pandharipande §2.3 (boundedness, p. 13), §§3–4 (rigidified parameter space for `ℙ^r`, pp. 14–26), and §5.1 (closed target condition in the proof of Thm. 1, p. 26), for the projective parameter construction.
 
-*Needs:* §3.1, SchemeAndStackFoundations §4.14 and StableReduction Layers 10–11.
+*Needs:* §3.1, SchemeAndStackFoundations §§1.21, 4.14 and StableReduction Layers 10–11.
 
 ### 3.3 Separatedness and properness
 
@@ -459,7 +396,20 @@ extension and prove uniqueness up to unique isomorphism after common base change
 Use StableReduction Layer 9 and map stabilization in Layer 11, together with the reduction to projective space in Behrend–Manin Cor. 4.8 and the extension argument in Fulton–Pandharipande §4.2, Props. 5–6. Behrend–Manin Thm. 3.14 gives the properness statement. Apply the valuative criterion
 for stacks to deduce properness.
 
-*Needs:* §§3.1–3.2, StableReduction Layers 9–11 and SchemeAndStackFoundations §4.15.
+The proper unramified diagonal has finite fibres, so the inertia is finite.
+Apply Keel–Mori from SchemeAndStackFoundations §1.23 to construct the coarse
+moduli algebraic space `MbarMapCoarse g n X β`, with its universal property and
+bijection on geometric isomorphism classes. Prove that this space is a projective
+scheme over `k` using the polarized quotient construction of §3.2 and the
+projectivity argument of Fulton–Pandharipande, Thm. 1 and §§4.1, 4.3, 5.1
+(arXiv v2). Carry the construction out over `k` with its chosen projective
+embedding and compare it with the source's complex-field case after base change.
+Retaining a fixed numerical functional selects an open and closed union of
+components of the bounded-degree parameter space, so the projectivity statement
+applies to this class convention as well.
+
+*Needs:* §§3.1–3.2, StableReduction Layers 9–11 and
+SchemeAndStackFoundations §§1.19–1.20, 1.23, 4.15.
 
 ### 3.4 Universal geometry
 
@@ -468,6 +418,12 @@ Construct the universal curve `π`, universal map `f`, ordered sections, evaluat
 range construct `st : MbarMap g n X β → Mbar g n`. Compare all of these with the family-level
 constructions in `StableReduction`.
 
+Prove that `MbarMap g n X β → Mpre g n` is representable by algebraic spaces,
+hence of Deligne–Mumford type. After fixing the pointed source curve, an
+automorphism of a map that is the identity on that curve is the identity.
+The relative Isom fibre is therefore a setoid, and the representability criterion
+of SchemeAndStackFoundations §1.20 applies to these algebraic stacks.
+
 Source: Behrend–Manin Def. 3.13 and the functoriality in §3.
 
 **API.**
@@ -475,7 +431,8 @@ Source: Behrend–Manin Def. 3.13 and the functoriality in §3.
 - Pull back the universal curve, sections and map along a map to the moduli stack.
 - Compute evaluation by restriction to a section and the curve forgetful map by forgetting the target morphism.
 
-*Needs:* §§2.3, 3.1 and StableReduction Layers 10–11.
+*Needs:* §§2.3, 3.1–3.3, SchemeAndStackFoundations §§1.19–1.20 and
+StableReduction Layers 10–11.
 
 **Checks.**
 
@@ -522,24 +479,39 @@ Layers 0–2 and StableReduction Layers 9–11.
 
 ### 4.1 The relative obstruction complex
 
-On the universal curve prove that `Rπ_* f^*T_X` is perfect of amplitude `[0,1]`, commutes with
-base change, and has rank `d(1-g)+c₁(T_X)·β` (Behrend 1997, “The Virtual Fundamental Classes”, p. 5, after Prop. 4). Dualize the differential of the universal map to
-construct
+Set `M = MbarMap g n X β` and `𝔅 = Mpre g n`, with the universal prestable
+curve `𝒞 → 𝔅`. Use §3.4 to identify the universal curve on `M` with
+`𝒞 ×_𝔅 M` and to verify that `M → 𝔅` is of Deligne–Mumford type. The family
+is prestable on scheme charts, and §3.3 gives the finite-type separated
+Deligne–Mumford source required by VirtualFundamentalClassPartII §9.1.
+
+Prove that the universal map makes `M` a `RelativeSpaceOfMaps` in the sense
+of that section. For a square-zero extension `T → T̄` over `𝔅`, extensions of
+`T → M` correspond to extensions of its map `C_T → X` on the fixed extended
+curve `C_T̄`. Stability extends because it is an open condition and a nilpotent
+thickening has the same geometric fibres; the functional `β` is preserved for
+the same reason. This verifies the supplier's infinitesimal mapping property.
+
+Apply VirtualFundamentalClassPartII §§9.2–9.3 to obtain
 
 ```text
 E = (Rπ_* f^*T_X)∨  ──→  L_(MbarMap/Mpre).
 ```
 
-Prove the `H⁰` isomorphism and `H⁻¹` epimorphism through the deformation and obstruction theory
-of a map with its source curve fixed.
+Use its derived pushforward, duality and base-change comparisons. The target is
+the full relative cotangent complex. Its construction gives the `H⁰`
+isomorphism and `H⁻¹` epimorphism, perfect amplitude `[−1,0]`, and obstruction
+sheaf `R¹π_*f^*T_X`.
+
+Source: VirtualFundamentalClassPartII §§9.1–9.3 and Behrend 1997 (invariants),
+“The Virtual Fundamental Classes”, pp. 5–7.
 
 **API.**
 
 - Give the map from the dual universal pushforward to the relative cotangent complex.
 - Compute its pullback in a family and identify the tangent and obstruction sheaves.
 
-*Needs:* §§2.1, 3.4, VirtualFundamentalClass §§3.3, 6.1, EnhancedDerivedSheaves
-§0.3 and E1.8, and DerivedModuleAlgebra §§0.4, 0.25.
+*Needs:* §§2.1, 3.1, 3.3–3.4 and VirtualFundamentalClassPartII §§9.1–9.3.
 
 **Checks.**
 
@@ -549,19 +521,31 @@ of a map with its source curve fixed.
 
 ### 4.2 Global resolution
 
-Use the quotient presentation from Layer 3 to construct an equivariant global two-term
-vector-bundle resolution of `E` and descend it to the stable-map stack (Behrend 1997,
-Prop. 5). Construct the presentation as a quotient of a quasi-projective parameter scheme
-with an ample linearized line bundle, and deduce the resolution property used for independence
-in VirtualFundamentalClass §7.3.
+Use the stable-map polarization
+`ω_π(Σs_i) ⊗ f^*A^{⊗3}` from StableReduction Layer 10, for an ample target
+line bundle `A`. Its degree is positive on every component of every stable
+fibre, so it meets the relative ampleness hypothesis of
+VirtualFundamentalClassPartII §9.4. Apply that section to obtain a global
+two-term vector-bundle resolution of `E`, with its supplied base-change
+comparisons (Behrend 1997 (invariants), Prop. 5).
 
-*Needs:* §§3.2, 4.1, AlgebraicVectorBundles L1A–L2B and VirtualFundamentalClass §7.3.
+For comparison with VirtualFundamentalClass §7.3, construct the quotient of a
+quasi-projective parameter scheme from §3.2 with an ample linearized line
+bundle, and deduce the resolution property of the stable-map stack. Identify
+the virtual class formed from the supplied resolution with that roadmap's
+resolution-independent class through VirtualFundamentalClassPartII §6.2.
+
+*Needs:* §§3.2, 4.1, StableReduction Layer 10, AlgebraicVectorBundles L1A–L2B,
+VirtualFundamentalClass §7.3 and VirtualFundamentalClassPartII §§6.2, 9.4.
 
 ### 4.3 Construction and virtual dimension
 
-Combine the relative obstruction theory with smoothness and pure dimension
-`3g-3+n` of `Mpre g n`. Construct
-`[MbarMap g n X β]vir` and prove that its dimension is
+Specialize VirtualFundamentalClassPartII §§6.2, 9.5 to the relative obstruction
+theory of §4.1 and the resolution of §4.2, over the smooth pure-dimensional
+base `Mpre g n` of dimension `3g-3+n`. The morphism is of Deligne–Mumford
+type by §3.4. Identify `rk E = d(1-g)+c₁(T_X)·β` using the supplied
+Riemann–Roch formula. Define `[MbarMap g n X β]vir` to be the resulting
+relative virtual class on `MbarMap g n X β`, and prove that its dimension is
 
 ```text
 vdim = (1-g)(d-3) + n + c₁(T_X)·β.
@@ -570,14 +554,17 @@ vdim = (1-g)(d-3) + n + c₁(T_X)·β.
 Prove independence from the projective embedding, quotient presentation, resolution, and
 strict model of every 2-pullback.
 
-Source: Behrend 1997, pp. 6–7.
+Source: Behrend 1997 (invariants), pp. 6–7, and
+VirtualFundamentalClassPartII §§6.2, 9.5.
 
 **API.**
 
-- Evaluate the relative virtual class on the fundamental class of the prestable stack.
+- Form the relative virtual class over the pure-dimensional prestable stack and
+  compare it with the class of VirtualFundamentalClass §9.2 using §4.2.
 - Track the dimension shift by relative rank and compare global resolutions.
 
-*Needs:* §§2.1, 4.1–4.2 and VirtualFundamentalClass §9.2.
+*Needs:* §§2.1, 3.4, 4.1–4.2, VirtualFundamentalClass §9.2 and
+VirtualFundamentalClassPartII §§6.2, 9.5.
 
 **Checks.**
 
@@ -611,7 +598,7 @@ After field extension, assemble the stack of a fixed functional as the union of 
 strata with that functional. Prove that the sum of their virtual classes is the
 flat pullback of the original one.
 
-Source: Behrend 1997, Props. 6–9, and Behrend’s product formula, Thm. 1.
+Source: Behrend 1997 (invariants), Props. 6–9, and Behrend 1999 (product), Thm. 1.
 
 *Needs:* §§3.5, 4.1–4.4 and VirtualFundamentalClass Layers 8–9.
 
@@ -623,8 +610,9 @@ Source: Behrend 1997, Props. 6–9, and Behrend’s product formula, Thm. 1.
 
 ### Dependencies
 
-Layers 2–3, VirtualFundamentalClass Layers 2, 3 and 6–9, AlgebraicVectorBundles
-L1A–L2B, DerivedModuleAlgebra §§0.4, 0.25, and EnhancedDerivedSheaves §0.3 and E1.8.
+Layers 2–3, VirtualFundamentalClass Layers 2, 3 and 6–9,
+VirtualFundamentalClassPartII §§6.2, 9.1–9.5, AlgebraicVectorBundles L1A–L2B
+and StableReduction Layer 10.
 
 ## Layer 5: tautological classes, Gromov–Witten classes, and invariants
 
@@ -1278,28 +1266,146 @@ Mirror theorems for projective targets use the small product (§8.1), the small 
 quantum `D`-module (§§10.3–10.4) and the divisor slice (§10.5). Enumerative reconstruction uses
 the invariants (§5.2), their equations (§§6.1–6.5) and WDVV (§7.2).
 
+## Scope and ownership
+
+[GromovWittenTheory](../GromovWittenTheory/README.md) owns the symplectic invariants of closed
+symplectic manifolds. [AnalyticStableMaps](../AnalyticStableMaps/README.md) owns their analytic
+stable-map carrier. The algebraic theory here uses numerical Chow, with comparison to
+symplectic invariants outside its scope.
+
+The base field has characteristic zero. The positive-characteristic bounded-class case of
+Behrend–Manin Def. 3.13 is outside the scope.
+
+This roadmap constructs ordinary algebraic Gromov–Witten theory for smooth projective varieties
+over a characteristic-zero field, with rational numerical Chow state space.
+It does not construct Gromov–Witten theory for singular targets, Deligne–Mumford target stacks,
+relative pairs, logarithmic maps, quasimaps, stable quotients, or nonprojective targets. It also
+does not construct equivariant, reduced, cosection-localized, real, open, K-theoretic, or derived
+Gromov–Witten theories.
+
+The quantum structures here are formal over the Novikov completion. Analytic convergence,
+semisimplicity, canonical coordinates, Stokes data, integral structures, Givental's symplectic
+formalism, reconstruction theorems beyond the stated divisor slice, mirror symmetry, and mirror
+theorems are outside this roadmap. The quantum `D`-module is the completed module with Dubrovin
+connection defined above; a general theory of algebraic `D`-modules on formal schemes is required
+only to the extent explicitly built in Layer 10.
+
+VirtualFundamentalClassPartII owns the general obstruction theory, global
+resolution and rank calculation for relative spaces of maps from prestable
+curves. This roadmap proves the stable-map instance of its mapping property
+and supplies the stable-map polarization, quotient presentation, universal
+geometry, gluing comparisons and resulting Gromov–Witten operations.
+
+### Suggested homes
+
+- `TauCeti/AlgebraicGeometry/Moduli/Curves/` for the prestable-curve stack and its comparison with stable curves;
+- `TauCeti/AlgebraicGeometry/Moduli/StableMaps/` for the stable-map stack, universal curve,
+  evaluation and clutching morphisms, and its obstruction theory;
+- `TauCeti/AlgebraicGeometry/GromovWitten/` for tautological classes, Gromov–Witten classes and
+  invariants, their equations, and WDVV;
+- `TauCeti/AlgebraicGeometry/QuantumCohomology/` for Novikov rings, small and big products,
+  Dubrovin connections, and quantum `D`-modules.
+
+General moduli-stack, intersection-theoretic, formal-power-series, connection, and differential-
+operator constructions belong in shared directories rather than under their first example.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+Use `MvPowerSeries.WithPiTopology` for the product topology and `LaurentSeries` for
+Laurent expansions in the connection parameter.
+
+Use `MvPowerSeries.WithPiTopology.continuous_coeff`, `MvPowerSeries.pderiv`,
+`MvPowerSeries.subst` with `hasSubst_of_constantCoeff_zero`, and
+`MvPowerSeries.isUnit_iff_constantCoeff`. Use `Derivation` for the algebraic derivations.
+Use Mathlib's commutative algebra, finite-rank lattices and topological-ring APIs.
+
+### From Tau Ceti
+
+Use `PrestableMap`, its evaluation and degree maps, scheme-level `Chow.ChowGroup` and
+`LineBundleClass.IsAmple`. For §§3.1 and 3.4–3.5, use
+`TauCeti.DualGraph.DegreeDecoration.IsStable`, `isStable_iff_weightedLogCanonicalDegree_pos`,
+`DegreeDecoration.clutch`, `DegreeDecoration.selfClutch`, `DegreeDecoration.StabilizationStep`
+and `exists_iso_of_reflTransGen_of_isStable` from
+`TauCeti/AlgebraicGeometry/Curves/StableMaps/DualGraph/`, and
+`PrestableMap.IsContractedComponent` from `StableMaps/Contracted.lean`. Specialize `TauCeti.NovikovSeries`, its commutative ring structure,
+`single_mul_single`, `periodFiltration`, topological ring and completeness instances, and
+`degreeDerivation` with `continuous_degreeDerivation`.
+
+For the field-extension comparisons of §§4.5 and 8.1, the map
+`NE(X_K) → NE(X)` restricts curve functionals to the ground-field divisors and
+preserves the period for the pulled-back ample class. Use `NovikovSeries.mapRingHom`
+and `NovikovSeries.continuous_mapRingHom` with period scale one. Use
+`NovikovSeries.rescaleContinuousAlgEquiv` to rescale the period by a positive
+constant in §1.2. In §8.4 use `NovikovSeries.gradeBy` and
+`NovikovSeries.gradeBy.gradedMonoid` for the degree `β ↦ 2c₁(T_X)·β`.
+
+### From other Tau Ceti roadmaps
+
+- [SchemeAndStackFoundations](../SchemeAndStackFoundations/README.md) Layer 1 supplies the
+  stack carriers and descent. Sections 4.14–4.15 supply Hilbert, Quot, Hom and Isom schemes,
+  the stable pointed-curve stack `StableCurves.Mbar`, its universal curve, forgetting morphism,
+  and smooth proper Deligne–Mumford geometry. Use §§1.18–1.21 for stack descent,
+  representability, quotients, and the Deligne–Mumford and valuative properness criteria;
+  §1.23 supplies Keel–Mori coarse moduli spaces and §4.1 the smooth lifting criterion.
+  Layer 5 supplies scheme intersection theory.
+- [StableReduction](../StableReduction/README.md) Layer 9 supplies stable reduction for pointed
+  curves and Layers 10–11 supply families of maps, the polarizations and stabilization of
+  pointed maps. Layer 3 proves the valuative theorem for stable maps.
+- [StableReductionPartII](../StableReductionPartII/README.md) §§3.1–3.3
+  and 3.11 supply stable-curve clutching, cotangent lines and their forgetting formula.
+- [MotivesAndAlgebraicCycles](../MotivesAndAlgebraicCycles/README.md) §§0.5
+  and 3.1 supply the rational numerical Chow ring, operations and finite dimensionality.
+- [AlgebraicModuliForArithmeticGeometryPartII](../AlgebraicModuliForArithmeticGeometryPartII/README.md) §§1.1–1.2, 1.4 and 1.7(iii) supply the numerical
+  divisor lattice, numerical curve space, closed effective cone and Kleiman's criterion.
+- [VirtualFundamentalClass](../VirtualFundamentalClass/README.md) Layers 2, 3 and 6–9 supply
+  rational stack Chow and refined Gysin operations, the relative cotangent complex, obstruction
+  theories and the absolute and relative virtual classes and functoriality.
+- [VirtualFundamentalClassPartII](../VirtualFundamentalClassPartII/README.md)
+  §9.1 defines `RelativeSpaceOfMaps`. Sections 9.2–9.5 supply derived pushforward
+  and duality on prestable families, the obstruction theory into the full relative
+  cotangent complex, its global two-term resolution under a relative polarization,
+  and the rank and virtual-dimension formulas. Section 6.2 forms the class and
+  compares it with VirtualFundamentalClass on a separated stack with the resolution
+  property. Layer 4 specializes these constructions to stable maps.
+- [AlgebraicVectorBundles](../AlgebraicVectorBundles/README.md) L1A–L2B supply vector bundles
+  and their geometric and sheaf comparisons. [DerivedModuleAlgebra](../DerivedModuleAlgebra/README.md)
+  §§0.4 and 0.25 supply the ring cotangent complex and the square-zero obstruction theory.
+  [EnhancedDerivedSheaves](../EnhancedDerivedSheaves/README.md) §0.3 and E1.8 supply derived
+  tensor and Hom and perfect complexes.
+
 ## References
 
-- K. Behrend, [*The product formula for Gromov–Witten invariants*](https://arxiv.org/abs/alg-geom/9710014), Theorems 1 and 9.
+Source locators for Behrend 1997 (invariants) follow arXiv
+alg-geom/9601011v1. Behrend 1999 (product) follows arXiv alg-geom/9710014v1.
+Behrend–Manin numbering and pages follow arXiv alg-geom/9506023v2, and
+Fulton–Pandharipande numbering and pages follow arXiv alg-geom/9608011v2.
+
+- **Behrend 1999 (product).** K. Behrend,
+  [*The product formula for Gromov–Witten invariants*](https://arxiv.org/abs/alg-geom/9710014v1),
+  J. Algebraic Geom. 8 (1999), no. 3, 529–541, Theorems 1 and 9.
 - J. Kock, [*Notes on psi classes*](https://mat.uab.cat/~kock/GW/notes/psi-notes.pdf), §1.4 for string and §5.4 for stable-map genus-zero recursion.
 
 - M. Kontsevich and Yu. Manin,
-  [*Relations between the correlators of the topological sigma-model coupled to gravity*](https://arxiv.org/abs/alg-geom/9708024),
+  [*Relations between the correlators of the topological sigma-model coupled to gravity*](https://arxiv.org/abs/alg-geom/9708024v1),
+  Comm. Math. Phys. 196 (1998), 385–398, cited as Kontsevich–Manin 1998,
   for the ancestor and descendant comparison and genus-zero recursion.
+  Its section, theorem and page locators follow arXiv v1.
 
 - K. Behrend and Yu. Manin,
-  [*Stacks of stable maps and Gromov–Witten invariants*](https://arxiv.org/abs/alg-geom/9506023),
+  [*Stacks of stable maps and Gromov–Witten invariants*](https://arxiv.org/abs/alg-geom/9506023v2),
   Duke Math. J. 85 (1996), 1–60, for stable-map stacks, decorated graphs, evaluation, gluing, and
   the axiomatic structure of the invariants.
-- K. Behrend,
-  [*Gromov–Witten invariants in algebraic geometry*](https://arxiv.org/abs/alg-geom/9601011),
+- **Behrend 1997 (invariants).** K. Behrend,
+  [*Gromov–Witten invariants in algebraic geometry*](https://arxiv.org/abs/alg-geom/9601011v1),
   Invent. Math. 127 (1997), 601–617, for the stable-map obstruction theory and virtual
   fundamental class in arbitrary genus.
 - K. Behrend and B. Fantechi,
   [*The intrinsic normal cone*](https://arxiv.org/abs/alg-geom/9601010), Invent. Math. 128
   (1997), 45–88, for perfect obstruction theories, virtual classes, and their functoriality.
 - W. Fulton and R. Pandharipande,
-  [*Notes on stable maps and quantum cohomology*](https://arxiv.org/abs/alg-geom/9608011),
+  [*Notes on stable maps and quantum cohomology*](https://arxiv.org/abs/alg-geom/9608011v2),
   Proc. Sympos. Pure Math. 62 (1997), Part 2, 45–96, for the projective construction of stable-map
   moduli, Gromov–Witten invariants, WDVV, and small and big quantum products.
 - M. Kontsevich and Yu. Manin,
