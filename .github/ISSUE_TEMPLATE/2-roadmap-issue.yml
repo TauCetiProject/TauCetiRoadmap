@@ -203,6 +203,7 @@ body:
         - DenseEigenvalueAlgorithms
         - DerivedDeRhamCohomology
         - DerivedModuleAlgebra
+        - DescentSplittingAndPathFollowingMethods
         - DeterminantalPointProcesses
         - DiagrammaticCoherence
         - DiamondEtaleCohomology
@@ -262,6 +263,7 @@ body:
         - EtaleDualityAndPerverseSheavesPartII
         - EtaleHomotopyTypes
         - EtaleMassFormula
+        - EuclideanJordanAlgebras
         - EulerSystemsAndKolyvaginSystems
         - EulerSystemsCyclotomicMainConjecture
         - ExceptionalThetaCorrespondencesForG2
