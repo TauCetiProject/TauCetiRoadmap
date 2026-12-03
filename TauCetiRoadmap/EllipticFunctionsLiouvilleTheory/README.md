@@ -411,9 +411,13 @@ Write `ζ` for Tau Ceti's `PeriodPair.weierstrassZeta`, with `ζ′ = −℘` of
 
 *Proof route.* Construction: the `j`-th derivative of `ζ` is periodic for `j ≥ 1` at every
 point, because `ζ(· + l) = ζ + η(l)` as functions, so the iterated derivatives of both sides
-agree; the terms
-with `j = 0` change by `η(l) ∑ c u 0 = 0`; meromorphy from `PeriodPair.hasDerivAt_weierstrassZeta`
-and Mathlib's `Meromorphic.deriv`. Decomposition: subtract from `f` the combination whose
+agree; the terms with `j = 0` change by `η(l) ∑ c u 0 = 0`. Meromorphy of `ζ`: it is
+differentiable off `Λ` (`PeriodPair.differentiableOn_weierstrassZeta`); near `0`, `ζ(z) − 1/z`
+is the locally uniform sum of the terms with `l ≠ 0`
+(`PeriodPair.hasSumLocallyUniformly_weierstrassZeta`), each analytic near `0`, so it is analytic
+at `0` and `ζ` is meromorphic there; at `l ∈ Λ` this transfers by `ζ(z + l) = ζ(z) + η(l)`
+(`PeriodPair.weierstrassZeta_add_coe`). Its iterated derivatives are then meromorphic by
+Mathlib's `Meromorphic.deriv`. Decomposition: subtract from `f` the combination whose
 principal part at each `u ∈ s` is that of `f` (the principal part of the `j`-th derivative of
 `ζ(z − u)` at `u` is (−1)ʲ j!/(z − u)ʲ⁺¹); the `ζ`-coefficients are the residues, which add up to
 `0` by §2.2, so the difference is elliptic without poles and constant by §2.1. Uniqueness: the
@@ -426,7 +430,9 @@ distinct points keep the principal parts independent (with `u₁ = u₂` and `n�
 the constants only).
 
 *Needs:* §§1.1–1.2, 2.1–2.2; Tau Ceti `PeriodPair.weierstrassZeta`,
-`PeriodPair.weierstrassZeta_add_coe`, `PeriodPair.hasDerivAt_weierstrassZeta`.
+`PeriodPair.weierstrassZeta_add_coe`, `PeriodPair.hasDerivAt_weierstrassZeta`,
+`PeriodPair.differentiableOn_weierstrassZeta`,
+`PeriodPair.hasSumLocallyUniformly_weierstrassZeta`.
 
 ### 3.2 Abel's theorem
 
@@ -532,17 +538,25 @@ with infinitely many zeros is `0`.
   every elliptic function `f` satisfies `P(f(z), f(w), f(z + w)) = 0` for a nonzero polynomial
   `P` in three variables, for `w` off a discrete set and then `z` off a discrete set
   (Freitag–Busam Exercise V.4.5, p. 284).
-- Target in prose: the **addition theorem for `℘`**. For `z`, `w` with `z`, `w`, `z + w`,
-  `z − w ∉ Λ`, `℘(z + w) = ((℘′(z) − ℘′(w))/(℘(z) − ℘(w)))²/4 − ℘(z) − ℘(w)`, and
-  `℘′(z + w) = −A℘(z + w) − B` for the line `y = Ax + B` through `(℘(z), ℘′(z))` and
-  `(℘(w), ℘′(w))` (Whittaker–Watson §20.3, p. 440, and §20.31, pp. 440–441; Lang Ch. 1 §3,
-  pp. 12–14).
+- **Addition theorem for `℘`** (`weierstrassP_add`): for `z`, `w ∉ Λ` with `℘(z) ≠ ℘(w)`
+  (equivalently `z + w`, `z − w ∉ Λ`),
+  `℘(z + w) = ((℘′(z) − ℘′(w))/(℘(z) − ℘(w)))²/4 − ℘(z) − ℘(w)` (Whittaker–Watson §20.3,
+  p. 440, and §20.31, pp. 440–441; Lang Ch. 1 §3, pp. 12–14).
+- **Addition theorem for `℘′`** (`derivWeierstrassP_add`): under the same hypotheses, with
+  `m = (℘′(z) − ℘′(w))/(℘(z) − ℘(w))`, `℘′(z + w) = −m(℘(z + w) − ℘(z)) − ℘′(z)`; that is,
+  `(℘(z + w), −℘′(z + w))` lies on the line through `(℘(z), ℘′(z))` and `(℘(w), ℘′(w))`
+  (Whittaker–Watson §20.3, p. 440; Lang Ch. 1 §3, pp. 12–14).
 
 *Proof route.* Algebraic relation (Whittaker–Watson §20.54): the elementary symmetric functions
-of the `m` values of `g` over the `m` points where `f` takes a given value are elliptic with
-poles only where `f` has poles, so they are rational functions of `f` by a degree count
-(§2.3, §2.1 applied to their products with powers of the denominator); clearing denominators
-gives `P` with degree `m` in `g`, and symmetrically degree at most `n` in `f`. Alternatively,
+of the `m` values of `g` over the `m` points where `f` takes a given value (§2.3) are elliptic
+and constant on the fibres of `f`, with poles only where `f` has a pole or takes one of the
+finitely many values `f(p)`, `p` a pole of `g` (for `f = ℘`, `g = ℘(· − c)` the first one is
+`℘(z − c) + ℘(z + c)`, with poles at `±c`). Multiplied by a product of powers of the `f − f(p)`
+they have poles only at the poles of `f`, and an elliptic function constant on the fibres of `f`
+with poles only at the poles of `f` is a polynomial in `f` (subtract multiples of powers of `f`
+to lower the order at the poles and conclude by §2.1); so the symmetric functions are rational
+in `f`, and clearing denominators gives `P` with degree `m` in `g`, and symmetrically degree at
+most `n` in `f`. Alternatively,
 descend `f` and `g` to the torus (§4.4): Tau Ceti's
 `TauCeti.RiemannSurface.MeromorphicFunction.natDegree_minpoly_ratFunc_le` and
 `TauCeti.RiemannSurface.MeromorphicFunction.exists_monic_natDegree_eq_degree_eval₂_eq_zero`, for
@@ -554,7 +568,8 @@ degrees `[ℂ(f, g) : ℂ(f)] ≤ m`, `[ℂ(f, g) : ℂ(g)] ≤ n` give them alw
 `℘` (Whittaker–Watson §20.3): with `℘(z) ≠ ℘(w)`, choose `A`, `B` with `℘′ = A℘ + B` at `z` and
 `w`; the elliptic function `℘′ − A℘ − B` has a triple pole at `0` and no other pole in `P(0)`, so
 it has exactly three zeros there counted with multiplicity (§2.3), whose sum lies in `Λ` (§2.4);
-two of them are `z` and `w` modulo `Λ`, so the third is `−(z + w)`. By
+two of them are `z` and `w` modulo `Λ`, so the third is `−(z + w)`. (The slope `A` is `m` above,
+and `℘(z) ≠ ℘(w)` holds exactly when `z ± w ∉ Λ`, by the value count of §2.3 for `℘`.) By
 `℘′² = 4℘³ − g₂℘ − g₃` (Mathlib `PeriodPair.derivWeierstrassP_sq`) the three values
 `℘(z)`, `℘(w)`, `℘(z + w)` are roots of `4X³ − (AX + B)² − g₂X − g₃`; for fixed `z` and `w`
 off a discrete set they are distinct, hence all its roots, and their sum is `A²/4`; the identity
@@ -585,17 +600,17 @@ field of meromorphic functions, read on `ℂ` through
   `℘`, `℘′` descend to, then the field of meromorphic functions on `X` is generated over `ℂ` by
   `P` and `P′` (Freitag–Busam Theorem V.3.3, p. 270, read on the torus; Lang Ch. 1 §2,
   Theorem 4, p. 8).
-- Target in prose: the field has degree `2` over the subfield generated by `P`, with basis `1`,
-  `P′` (Freitag–Busam Theorem V.3.3, p. 270).
+- **Degree two** (`finrank_adjoin_eq_two`): the field has degree `2` over the subfield
+  generated by `P` (Freitag–Busam Theorem V.3.3, p. 270).
 
 *Proof route.* Descent: Tau Ceti's `TauCeti.RiemannSurface.MeromorphicFunction.ofMeromorphic`
 applied to the function induced on `X` by `f`, which is meromorphic in each chart because the
 charts of `X` are local inverses of the quotient map; uniqueness by
 `TauCeti.RiemannSurface.MeromorphicFunction.eq_of_eventuallyEq_finitePart`. Lift: Tau Ceti's
 `TauCeti.RiemannSurface.MeromorphicFunction.meromorphicAt_finitePart` composed with the quotient
-map. Function field: §4.2 transported by the descent. Degree two: by the existence in §4.2,
-`1` and `P′` span the field over the subfield generated by `P`, and by the uniqueness in §4.2
-they are linearly independent over it.
+map. Function field: §4.2 transported by the descent. Degree two: `P′` exists by the descent,
+and `1`, `P′` is a basis over the subfield generated by `P`: by the existence in §4.2 they span
+the field over it, and by the uniqueness in §4.2 they are linearly independent over it.
 
 *Needs:* §§1.1, 4.2; Tau Ceti `TauCeti.RiemannSurface.MeromorphicFunction` and its field
 structure `TauCeti.RiemannSurface.MeromorphicFunction.instField`.
@@ -628,6 +643,10 @@ structure `TauCeti.RiemannSurface.MeromorphicFunction.instField`.
   `w = −0.31 + 0.42i`, `℘(z + w)` and `((℘′(z) − ℘′(w))/(℘(z) − ℘(w)))²/4 − ℘(z) − ℘(w)` are
   both `−3.03364 − 0.38894i`. Negative control: without the factor `1/4` the right side is
   `−6.24852 − 26.68186i`.
+- Addition theorem for `℘′` at the same `τ`, `z`, `w`: `℘′(z + w)` and
+  `−m(℘(z + w) − ℘(z)) − ℘′(z)` are both `−8.83109 − 12.81394i`. Negative control: putting
+  `(℘(z + w), ℘′(z + w))` itself on the line, `m(℘(z + w) − ℘(z)) + ℘′(z)`, gives
+  `8.83109 + 12.81394i`.
 
 ### Dependencies
 
@@ -667,9 +686,7 @@ Owned here:
 - the representation of even and general elliptic functions through `℘` and `℘′`, the algebraic
   relations, the addition theorem for `℘` and the algebraic addition theorem, and the
   identification with the meromorphic functions on the torus with the degree `2` of its function
-  field over `ℂ(℘)` (Layer 4). The addition theorem for `℘` and the degree `2` are also
-  formalized in Tau Ceti; the prose targets of §§4.3 and 4.4 that state them are discharged by
-  that formalization.
+  field over `ℂ(℘)` (Layer 4).
 
 **Not owned here.**
 
@@ -737,10 +754,12 @@ Owned here:
 ### From Tau Ceti
 
 - `PeriodPair.weierstrassZeta`, `PeriodPair.quasiPeriod`, `PeriodPair.weierstrassZeta_add_coe`,
-  `PeriodPair.hasDerivAt_weierstrassZeta`
+  `PeriodPair.hasDerivAt_weierstrassZeta`, `PeriodPair.differentiableOn_weierstrassZeta`,
+  `PeriodPair.hasSumLocallyUniformly_weierstrassZeta`
   (`TauCeti/Analysis/SpecialFunctions/Elliptic/WeierstrassZeta.lean`, imported by
   `Suggested.lean`): `ζ`, the quasi-period homomorphism `η : Λ →+ ℂ`, `ζ(z + l) = ζ(z) + η(l)`
-  at every `z`, and `ζ′ = −℘` off `Λ`. Used in §3.1.
+  at every `z`, `ζ′ = −℘` off `Λ`, differentiability off `Λ` and the locally uniform
+  convergence of its series on `ℂ`. Used in §3.1.
 - `TauCeti.Contour.residue` (`TauCeti/Analysis/Contour/Residue/Basic.lean`, imported): the
   residue, `0` where the function has no pole. Used in §§2.2, 3.1.
 - `TauCeti.Contour.classicalResidueTheorem_nullHomologous`
