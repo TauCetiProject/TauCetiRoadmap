@@ -38,11 +38,10 @@ the two derivatives are built from it, the Mittag-Leffler function is then the e
 of the equations they define, and complete monotonicity comes last because it needs the
 Laplace-transform and Bernstein-function theory of Tau Ceti.
 
-The nearest roadmaps and library areas are these. Tau Ceti defines the Riemann–Liouville
-integral and the Laplace-transform predicate used throughout (`Suggested.lean` carries verbatim
-copies of the two definitions), and supplies the complete-monotonicity and Bernstein–Widder
-theory that Layer 6 uses. [AsymptoticExpansions](../AsymptoticExpansions/README.md)
-§9.3 expands the same integral `I^μ f(x)` as `x → ∞`; nothing passes between the two roadmaps.
+The nearest roadmaps and library areas are these. Tau Ceti supplies the complete-monotonicity
+and Bernstein–Widder theory that Layer 6 uses.
+[AsymptoticExpansions](../AsymptoticExpansions/README.md) §9.3 expands the same integral
+`I^μ f(x)` as `x → ∞`; nothing passes between the two roadmaps.
 [HardyHilbertAndCarlemanInequalities](../HardyHilbertAndCarlemanInequalities/README.md)
 §2.2 proves Hardy's inequality for `x^(−r) I^r f` in `L^p(0, ∞)`; Layer 1 here needs only the
 `L¹` bound on `(0, T]`, which it proves itself.
@@ -80,7 +79,7 @@ and a *Needs:* line; each layer ends with **Checks.** and *Dependencies*.
 - **Base point and orders.** All operators have base point `0`. Orders are real. Statements about
   derivatives are made at points `x > 0`, almost everywhere on `(0, T]`, or on `(0, T)`; the value
   at `0` is never used. Data are functions on `ℝ` whose values on `(-∞, 0]` are irrelevant.
-- **The Riemann–Liouville integral** is Tau Ceti's `fractionalIntegral`,
+- **The Riemann–Liouville integral** is `fractionalIntegral`,
   `I^μ g(x) = Γ(μ)⁻¹ ∫₀^x (x − t)^(μ−1) g(t) dt`, for functions valued in a real normed space.
   Mathlib's `Real.Gamma 0 = 0` and `0⁻¹ = 0` make `I^0 g = 0` the junk value; every theorem about
   `I^μ` assumes `μ > 0`, and the derivatives below never call `I^0`.
@@ -98,7 +97,7 @@ and a *Needs:* line; each layer ends with **Checks.** and *Dependencies*.
   and `z^k / 0 = 0`, which is the value `0` of `1/Γ`; with this reading every identity of Layer 4
   holds for all complex `β`, as in the sources. `E_α` is `mittagLeffler α 1`. For real arguments
   the value is real and Layer 6 states facts about its real part.
-- **Laplace transforms** use the local copy of Tau Ceti's `HasLaplace`: `HasLaplace f s z` says
+- **Laplace transforms** use the predicate `HasLaplace`: `HasLaplace f s z` says
   that `t ↦ exp(−s t) f(t)` is integrable on `(0, ∞)` with integral `z`. A Laplace rule is
   stated as an implication between such predicates, with explicit half-planes. Complex powers
   `s^w` are Mathlib's principal `cpow`; for `Re s > 0` it satisfies `s^(a+b) = s^a s^b`.
@@ -135,11 +134,15 @@ Let `μ, ν > 0` and let `f` be integrable on `(0, T]`.
 the inner integral `∫_u^x (x − t)^(μ−1) (t − u)^(ν−1) dt = B(μ, ν) (x − u)^(μ+ν−1)`, then
 `B(μ, ν) = Γ(μ) Γ(ν) / Γ(μ + ν)` (`Complex.Gamma_mul_Gamma_eq_betaIntegral`). Tonelli applied to
 `|f|` gives the absolute convergence of the first headline, and the same Tonelli step gives
-`∫₀^T |I^μ f| ≤ ∫₀^T |f(u)| (T − u)^μ/Γ(μ + 1) du`, hence the `L¹` bound. For `μ + ν ≥ 1` the kernel
-`(x − u)^(μ+ν−1)` is bounded, so both sides are continuous in `x` on `(0, T]` and the almost
-everywhere identity holds everywhere; for continuous `f` both sides are continuous by §1.2.
+`∫₀^T |I^μ f| ≤ ∫₀^T |f(u)| (T − u)^μ/Γ(μ + 1) du`, hence the `L¹` bound. Everywhere form: at a
+fixed `x ∈ (0, T]`, Tonelli gives
+`∫₀^x (x − t)^(μ−1) ∫₀^t (t − u)^(ν−1) |f(u)| du dt = B(μ, ν) ∫₀^x (x − u)^(μ+ν−1) |f(u)| du`,
+which is at most `B(μ, ν) x^(μ+ν−1) ∫₀^T |f|` when `μ + ν ≥ 1`, and at most
+`B(μ, ν) M x^(μ+ν)/(μ + ν)` when `|f| ≤ M` on `[0, T]` (for `f` continuous there); in either case
+it is finite, so Fubini applies at that `x` and the identity holds there. No continuity of
+`I^μ I^ν f` is used.
 
-*Needs:* 1.2 (continuous case); Mathlib Fubini–Tonelli and the Beta integral.
+*Needs:* Mathlib Fubini–Tonelli and the Beta integral.
 
 ### 1.2 Continuity and the elementary bound
 
@@ -203,12 +206,19 @@ functions.
 - The Laplace rule for derivatives at `f = cos`, `s = 1.5 + 0.8i`: `𝓛[−sin](s)` and
   `s 𝓛[cos](s) − 1` are both `−0.2076025485… + 0.1908988952…i`. Negative control: without the
   term `− f(0)` the right side is `0.7923974515… + 0.1908988952…i`.
+- `HasLaplace (fun _ ↦ 1) s (1/s)` for `Re s > 0`: at `s = 1.5 + 0.8i` the integral and `1/s` are
+  both `0.5190311419… − 0.2768166090…i`.
+- `HasLaplace (t ↦ e^(t/2)) s (1/(s − 1/2))` for `Re s > 1/2`: at `s = 1.5 + 0.8i` both are
+  `0.6097560976… − 0.4878048780…i`.
+- Negative control for the half-plane: for `f(t) = e^(2t)` and `s = 1.5 + 0.8i` the formula
+  `1/(s − 2) = −0.5617977528… − 0.8988764045…i` is not a Laplace transform, since
+  `|e^(−st) f(t)| = e^(t/2)` is not integrable on `(0, ∞)`; `HasLaplace f s z` is false for every
+  `z`.
 
 ### Dependencies
 
 Mathlib's Fubini–Tonelli, dominated convergence, integration by parts on `(0, ∞)`, the Beta and
-Gamma integrals; Tau Ceti's definitions `fractionalIntegral` and `HasLaplace` (verbatim copies in
-`Suggested.lean`).
+Gamma integrals.
 
 ## Layer 2: The Riemann–Liouville derivative
 
@@ -247,13 +257,14 @@ integer.
 - Target in prose: the composition `D^μ D^ν f = D^(μ+ν) f` for `μ, ν ≥ 0` and `f = I^(μ+ν) φ`
   with `φ` integrable (Diethelm, Theorem 2.13, p. 29).
 
-*Proof route.* Left inverse: `I^(m−α) I^α f = I^m f` almost everywhere by §1.1, and both sides
-are continuous for `m ≥ 1`, so the identity holds everywhere; `m` applications of the Lebesgue
-differentiation theorem (`IntervalIntegrable.ae_hasDerivAt_integral`) give `D^m I^m f = f`
-almost everywhere. Correction term: `g` is absolutely continuous with `g' = D^α f` almost
-everywhere, so `g = g(0) + I^1 D^α f` (`AbsolutelyContinuousOnInterval.integral_deriv_eq_sub`).
-Apply `I^α` and use §1.1: `I^1 f = I^α I^(1−α) f = g(0) x^α / Γ(α + 1) + I^1 I^α D^α f` on
-`(0, T]`; differentiating almost everywhere gives `f = g(0) x^(α−1) / Γ(α) + I^α D^α f`.
+*Proof route.* Left inverse: `I^(m−α) I^α f = I^m f` at every `x ∈ (0, T]` by the everywhere
+semigroup law of §1.1 (`fractionalIntegral_fractionalIntegral`, with `(m − α) + α = m ≥ 1`);
+`m` applications of the Lebesgue differentiation theorem
+(`IntervalIntegrable.ae_hasDerivAt_integral`) give `D^m I^m f = f` almost everywhere.
+Correction term: `g` is absolutely continuous with `g' = D^α f` almost everywhere, so
+`g = g(0) + I^1 D^α f` (`AbsolutelyContinuousOnInterval.integral_deriv_eq_sub`). Apply `I^α`
+and use §1.1: `I^1 f = I^α I^(1−α) f = g(0) x^α / Γ(α + 1) + I^1 I^α D^α f` on `(0, T]`;
+differentiating almost everywhere gives `f = g(0) x^(α−1) / Γ(α) + I^α D^α f`.
 
 *Needs:* 1.1, 2.1; Mathlib's Lebesgue differentiation theorem and absolutely continuous
 functions.
@@ -716,8 +727,9 @@ in `Suggested.lean` is proved.
 
 Owned here:
 
-- the Riemann–Liouville derivative `riemannLiouvilleDeriv`, the Caputo derivative `caputoDeriv`
-  and the Mittag-Leffler function `mittagLeffler`;
+- the Riemann–Liouville integral `fractionalIntegral` and the Laplace-transform predicate
+  `HasLaplace` (Conventions), the Riemann–Liouville derivative `riemannLiouvilleDeriv`, the
+  Caputo derivative `caputoDeriv` and the Mittag-Leffler function `mittagLeffler`;
 - the semigroup, continuity, power and Laplace theorems for the Riemann–Liouville integral and
   the Laplace rule for derivatives (Layer 1);
 - the calculus of the two derivatives (Layers 2 and 3), the function theory of `E_{α,β}`
@@ -725,14 +737,7 @@ Owned here:
 
 **Not owned here.**
 
-- The definitions of the Riemann–Liouville integral (`fractionalIntegral`) and of the
-  Laplace-transform predicate (`HasLaplace`) are Tau Ceti's and are not restated: `Suggested.lean`
-  carries verbatim copies so that it compiles against the pinned Tau Ceti, and an implementation
-  uses the Tau Ceti declarations. The linearity of `I^μ`, the power rule of §1.2, the Laplace
-  rules for derivatives and for `e^(wt)`, and the real series of `e^(x²) erfc(x)` are also
-  formalized in Tau Ceti; the prose targets of §§1.2 and 1.3 that state the power rule and the
-  Laplace rule for derivatives are discharged by that formalization.
-- Formalized in Tau Ceti at the pin and consumed: completely monotone functions with their
+- Formalized in Tau Ceti and consumed: completely monotone functions with their
   closure under negative derivatives, the complete monotonicity of Laplace transforms of measures
   with finite moments and the uniqueness of Laplace transforms of finite measures, Bernstein
   functions, the Bernstein–Widder theorem, and the residue theorem (see *Exact supplier
@@ -823,8 +828,6 @@ Owned here:
   (`TauCeti/Analysis/CompletelyMonotone/Laplace/Representation.lean` and `Composition.lean`,
   imported): a Laplace transform of a finite measure is continuous completely monotone on
   `(0, ∞)`, and composition with a Bernstein function preserves this. Used in §6.1.
-- Tau Ceti's definitions `fractionalIntegral` and `HasLaplace`, carried in `Suggested.lean` as
-  verbatim copies (see *Scope and ownership*). Used throughout.
 
 ### From other roadmaps
 

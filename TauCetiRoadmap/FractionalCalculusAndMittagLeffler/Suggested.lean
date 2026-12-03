@@ -20,10 +20,9 @@ to it, together with the definitions their statements need. The README's other h
 targets of the same standing, stated there in prose with their locators or proof routes, and are
 not stated here.
 
-The conventions of the README are used throughout. The Riemann–Liouville integral is Tau Ceti's
-`fractionalIntegral` and the Laplace-transform predicate is Tau Ceti's `HasLaplace`; both are copied
-verbatim below so that this file compiles against the pinned Tau Ceti, and an implementation uses
-the Tau Ceti declarations. Orders are real, the base point is `0`, and statements about derivatives
+The conventions of the README are used throughout. The Riemann–Liouville integral is
+`fractionalIntegral` and the Laplace-transform predicate is `HasLaplace`, both defined below.
+Orders are real, the base point is `0`, and statements about derivatives
 are made at points `x > 0`. The Riemann–Liouville derivative uses the integer `⌊α⌋₊ + 1` and the
 Caputo derivative subtracts the Taylor polynomial of degree `⌈α⌉₊ - 1`, so both are defined at every
 order `α ≥ 0` without a case split. The Mittag-Leffler function has a real first parameter and a
@@ -56,26 +55,24 @@ open scoped Nat Real NNReal
 
 namespace TauCetiRoadmap.FractionalCalculusAndMittagLeffler
 
-/-! ## Definitions copied from Tau Ceti -/
+/-! ## The Riemann–Liouville integral and the Laplace-transform predicate -/
 
-section Copies
+section Integral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Verbatim copy of Tau Ceti's definition `TauCeti.fractionalIntegral`, so that this file
-compiles against the pinned Tau Ceti: the Riemann–Liouville fractional integral of order `μ`
+/-- Conventions: the Riemann–Liouville fractional integral of order `μ`
 (DLMF 2.6.33), `I^μ g(x) = Γ(μ)⁻¹ ∫₀^x (x - t)^(μ - 1) g(t) dt`. -/
 def fractionalIntegral (μ : ℝ) (g : ℝ → E) (x : ℝ) : E :=
   (Real.Gamma μ)⁻¹ • ∫ t in (0 : ℝ)..x, (x - t) ^ (μ - 1) • g t
 
-end Copies
+end Integral
 
-section CopiesLaplace
+section Laplace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [SMul ℂ E]
 
-/-- Verbatim copy of Tau Ceti's definition `TauCeti.HasLaplace`, so that this file compiles
-against the pinned Tau Ceti: `HasLaplace f s z μ` asserts that
+/-- Conventions: `HasLaplace f s z μ` asserts that
 `t ↦ Complex.exp (-s * t) • f t` is Bochner-integrable with respect to `μ` and has integral `z`.
 With the default measure `volume.restrict (Ioi 0)`, this is the one-sided Laplace transform
 `∫₀^∞ exp (-s t) • f t dt = z` at complex parameter `s`. -/
@@ -83,7 +80,7 @@ def HasLaplace (f : ℝ → E) (s : ℂ) (z : E) (μ : Measure ℝ := volume.res
   Integrable (fun t : ℝ ↦ Complex.exp (-s * t) • f t) μ ∧
     ∫ t : ℝ, Complex.exp (-s * t) • f t ∂μ = z
 
-end CopiesLaplace
+end Laplace
 
 /-! ## Layer 1: Riemann–Liouville integrals -/
 
