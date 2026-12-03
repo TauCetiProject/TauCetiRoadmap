@@ -8,12 +8,13 @@ public import Mathlib
 This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
 checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the
 headlines of the README that carry a Lean name, each with every conclusion the README attaches
-to it, together with the definitions their statements need. The README's other headlines are
-targets of the same standing, stated there in prose with their locators or proof routes, and are
-not stated here: the lower semicontinuity of potentials, their harmonicity off the support and
-their behaviour at infinity (1.1); the minimal energies of the segment, the circle and the disc
-and the equilibrium measure of `[a, b]` (1.4); the finiteness, nonnegativity and
-quasi-everywhere vanishing of the Green function (2.1); the Ullman criterion and the Erdős–Turán
+to it, together with the definitions their statements need. The README's other targets are
+supporting results and corollaries of these headlines, given there in prose with their locators
+or proof routes and not stated here: the lower semicontinuity of potentials, their harmonicity
+off the support, their behaviour at infinity and the maximum principle for potentials (1.1); the
+minimal energies of the segment, the circle and the disc and the equilibrium measure of
+`[a, b]` (1.4); the finiteness, nonnegativity and quasi-everywhere vanishing of the Green
+function and the Green function of `[-1, 1]` (2.1); the Ullman criterion and the Erdős–Turán
 criterion on `[-1, 1]` (3.2); and the Darboux asymptotics for `x < -1` (4.2).
 
 The conventions of the README are used throughout. The logarithmic kernel `log (1 / |z - w|)`
@@ -24,10 +25,10 @@ compact set is the transfinite diameter of ClassicalArithmeticCompletion §6.18,
 file carries a verbatim local copy. Orthogonal polynomials are those of
 SpecialFunctionsOrthogonalPolynomialsGeneral §§2.1–2.3, the root-counting measure is that of
 ZerosOfOrthogonalPolynomials §1.2, the Jacobi and Laguerre polynomials are those of LaguerreJacobi
-§§1.1, 3.2, and the Bessel zeros are those of SpecialFunctionsBessel §10.1, all as verbatim local
-copies. Weak convergence of measures on a compact set is tested against continuous functions. The
-definitions carry no `sorry`. The implementation namespace of the README is `TauCeti`; the
-prototypes live in this roadmap's namespace.
+§§1.1, 3.2, and the Bessel zeros are those of SpecialFunctionsBessel (Conventions), all as
+verbatim local copies. Weak convergence of measures on a compact set is tested against continuous
+functions. The definitions carry no `sorry`. The implementation namespace of the README is
+`TauCeti`; the prototypes live in this roadmap's namespace.
 -/
 
 @[expose] public section
@@ -124,21 +125,21 @@ namespace Real
 
 /-- `J_ν(x)` for real `ν`, `x`: the real part of the complex value.
 
-Verbatim local copy of `Real.besselJ` of the roadmap SpecialFunctionsBessel, §10.1, which owns
+Verbatim local copy of `Real.besselJ` of the roadmap SpecialFunctionsBessel, Conventions, which owns
 it. -/
 def besselJ (ν x : ℝ) : ℝ := (Complex.besselJ ν x).re
 
 /-- The `m`th positive zero of `f`, counting from `m = 1`: the `x > 0` with `f x = 0` such that
 exactly `m − 1` zeros of `f` lie in `(0, x)`.
 
-Verbatim local copy of `Real.positiveZero` of the roadmap SpecialFunctionsBessel, §10.1, which
+Verbatim local copy of `Real.positiveZero` of the roadmap SpecialFunctionsBessel, Conventions, which
 owns it. -/
 def positiveZero (f : ℝ → ℝ) (m : ℕ) : ℝ :=
   Classical.epsilon fun x => 0 < x ∧ f x = 0 ∧ {y | 0 < y ∧ y < x ∧ f y = 0}.ncard = m - 1
 
 /-- `j_{ν,m}`.
 
-Verbatim local copy of `Real.besselJZero` of the roadmap SpecialFunctionsBessel, §10.1, which
+Verbatim local copy of `Real.besselJZero` of the roadmap SpecialFunctionsBessel, Conventions, which
 owns it. -/
 def besselJZero (ν : ℝ) (m : ℕ) : ℝ := positiveZero (besselJ ν) m
 
@@ -322,7 +323,7 @@ def minimalCarrierCapacity (μ : Measure ℝ) : ℝ≥0∞ :=
 /-- 3.2 Regular nth-root asymptotics: `‖Pₙ‖^{1/n} → d(supp μ)` for the monic orthogonal
 polynomials `Pₙ`, that is `γₙ^{1/n} → 1 / cap(supp μ)` for their orthonormal leading
 coefficients. -/
-def IsRegular (μ : Measure ℝ) : Prop :=
+def HasRegularNthRootAsymptotics (μ : Measure ℝ) : Prop :=
   Tendsto (fun n : ℕ => Real.sqrt (normSq μ (monic μ) n) ^ (1 / (n : ℝ))) atTop
     (𝓝 (transfiniteDiameter (Complex.ofReal '' μ.support)))
 
@@ -341,10 +342,10 @@ theorem minimalCarrierCapacity_le_liminf_and_limsup_le {μ : Measure ℝ}
 
 /-- 3.2 Erdős–Turán criterion: a measure whose density with respect to the equilibrium measure
 of its support is positive almost everywhere is regular. -/
-theorem isRegular_of_ae_rnDeriv_pos {μ : Measure ℝ} (hμ : IsOrthogonalityMeasure μ)
-    (hS : IsCompact μ.support) {ω : Measure ℂ}
+theorem hasRegularNthRootAsymptotics_of_ae_rnDeriv_pos {μ : Measure ℝ}
+    (hμ : IsOrthogonalityMeasure μ) (hS : IsCompact μ.support) {ω : Measure ℂ}
     (hω : IsEquilibriumMeasure (Complex.ofReal '' μ.support) ω)
-    (hpos : ∀ᵐ z ∂ω, 0 < (μ.map Complex.ofReal).rnDeriv ω z) : IsRegular μ := by
+    (hpos : ∀ᵐ z ∂ω, 0 < (μ.map Complex.ofReal).rnDeriv ω z) : HasRegularNthRootAsymptotics μ := by
   sorry
 
 /-- 3.3 Zeros of real-rooted monic polynomials of asymptotically minimal sup norm on `[-1, 1]`
@@ -441,7 +442,6 @@ end Layer4
 #check @IsCompact.exists_isMaxOn
 #check @Polynomial.Chebyshev.integral_measureT_eq_integral_cos
 #check @circleAverage_log_norm_sub_const_eq_posLog
-#check @Complex.norm_le_of_forall_mem_frontier_norm_le
 #check @MeasureTheory.Measure.rnDeriv
 #check @Complex.besselJ_def
 #check @tendsto_tsum_of_dominated_convergence

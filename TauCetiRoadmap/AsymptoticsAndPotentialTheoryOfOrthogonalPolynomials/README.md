@@ -54,8 +54,8 @@ contain.
 [Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
 `sorry`, the headlines below that carry a Lean name, each with every conclusion this README
 attaches to it, together with the definitions their statements need. It is not an exhaustive
-acceptance test: the other headlines of this README are targets of the same standing, stated in
-prose with their locators or proof routes.
+acceptance test: the README's other targets are supporting results and corollaries of the
+stated headlines, given in prose with their locators or proof routes.
 
 Suggested home: `TauCeti/Analysis/Complex/LogarithmicPotential/` for Layers 1–2 and
 `TauCeti/Analysis/SpecialFunctions/OrthogonalPolynomials/Asymptotics/` for Layers 3–4.
@@ -122,7 +122,8 @@ and a *Needs:* line; each layer ends with **Checks.**
   for all parameters. Complex powers `a ^ b` are Mathlib's principal `cpow`. `₀F̃₁(; b; z)` is
   Mathlib's `Complex.regularizedHGFun 0 {b} z`, so that `(z/2)^{−α} J_α(z) = ₀F̃₁(; α + 1; −z²/4)`
   holds for every complex `α` and needs no case split at negative integers. `j_{α,k}` is
-  `Real.besselJZero α k` of [SpecialFunctionsBessel][BES] §10.1, counted from `k = 1`.
+  `Real.besselJZero α k` of [SpecialFunctionsBessel][BES] (defined in its Conventions; §10.1
+  proves that the zeros exist, are simple and are enumerated increasingly), counted from `k = 1`.
 - **Namespace.** Implementations live in the TauCeti namespace; `Suggested.lean` states the
   prototypes in `TauCetiRoadmap.AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials`.
 
@@ -145,10 +146,12 @@ The definitions `logKernel`, `logPotential` and `logEnergy` are those of the con
   (Borodachov–Hardin–Saff, Proposition 4.1.1, p. 129; Conway, Chapter 19, Proposition 5.2,
   p. 229, and Theorem 5.3, p. 230).
 - Target in prose: the maximum principle for potentials: if `μ` is a finite measure carried by a
-  compact set `L` and `U^μ ≤ M` on `L`, then `U^μ ≤ M` on `ℂ` (Conway, Chapter 19,
-  Proposition 5.10 with Lemma 5.9, pp. 232–233; its proof uses only the maximum principle for
-  harmonic functions on the bounded components of `ℂ ∖ L` and on the unbounded one, where
-  `U^μ → −∞`).
+  nonempty compact set `L` and `U^μ ≤ M` on `L`, then `U^μ ≤ M` on `ℂ` (Conway, Chapter 19,
+  Proposition 5.10, p. 233). Its proof has two inputs: Conway's Lemma 5.9, p. 232, a continuity
+  step: if `U^μ(a) < ∞` at `a ∈ L`, then for every `ε > 0` and `z` near `a`,
+  `U^μ(z) ≤ ε + U^μ(κ)` for a point `κ ∈ L` nearest to `z`, so `U^μ ≤ M + ε` on a neighbourhood
+  of `L`; and the maximum principle for harmonic functions on the bounded components of `ℂ ∖ L`
+  and on the unbounded one, where `U^μ → −∞`. Lemma 5.9 is a target of this subsection.
 
 *Proof route.* Descent: the kernel is bounded below on `K × K` and is the increasing limit of the
 continuous truncations `min(logKernel, m)`; weak convergence of `μₙ` and of `μₙ ⊗ μₙ` handles each
@@ -159,6 +162,8 @@ p. 130). Affine covariance: `log (1/|(a z + b) − (a w + b)|) = log (1/|z − w
 *Needs:* Mathlib `ProbabilityMeasure` and its topology, product measures,
 `MeasureTheory.lintegral_iSup` (monotone convergence), `ENNReal.log`, `EReal.toENNReal`; for the
 prose targets Mathlib `InnerProductSpace.HarmonicOnNhd`, and for the maximum principle
+Conway's Lemma 5.9 (the continuity step, proved from the triangle inequality
+`|w − κ| ≤ 2 |w − z|` and the absence of atoms where `U^μ < ∞`) with
 `InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_ball_re_eq` (a harmonic function is
 locally the real part of a holomorphic one) with `Complex.eqOn_of_isPreconnected_of_isMaxOn_norm`
 applied to its exponential.
@@ -331,24 +336,30 @@ Theorem 5.3, p. 230); both headlines follow because `I(ω) = −log d(K)` is a f
 
 ### 2.2 The Bernstein–Walsh inequality on `[−1, 1]`
 
+Bernstein's lemma on the Bernstein ellipses `E_ρ = {z : |z − 1| + |z + 1| < ρ + ρ⁻¹}`, `ρ > 1`
+(a complex polynomial of degree at most `d` bounded by `M` on `[−1, 1]` is bounded by `ρ^d M` on
+`E_ρ`), is owned by the roadmap ChebyshevSeriesAndRationalApproximation, §5.1, and consumed
+here. This subsection owns only its pointwise form, which 3.3 consumes.
+
 - **Bernstein–Walsh on the segment** (`norm_eval_le_mul_norm_joukowski_pow`): for every
   `p ∈ ℂ[X]` and `z ∈ ℂ`, `|p(z)| ≤ ‖p‖_{[−1,1]} |z + √(z − 1) √(z + 1)|^{deg p}`, where
   `‖p‖_{[−1,1]}` is the supremum of `|p|` on `[−1, 1]`. With 2.1 this is
   `|p(z)| ≤ ‖p‖_{[−1,1]} e^{deg(p) g(z)}`, the inequality that Borodachov–Hardin–Saff use as
   (4.6.4) in the proof of Theorem 4.6.2, p. 179.
 
-*Proof route.* Put `n = deg p` and `f(ζ) = ζⁿ p((ζ + ζ⁻¹)/2)`, a polynomial in `ζ` of degree at
-most `2n`. On `|ζ| = 1`, `(ζ + ζ⁻¹)/2 = cos t ∈ [−1, 1]`, so `|f| ≤ ‖p‖_{[−1,1]}` there, and by
-the maximum modulus principle on the closed unit disc also for `|ζ| ≤ 1`. For `z ∈ ℂ` put
-`w = z + √(z − 1) √(z + 1)`; then `|w| ≥ 1`, `(w + w⁻¹)/2 = z`, and `ζ = w⁻¹` gives
-`|p(z)| = |w|ⁿ |f(w⁻¹)| ≤ ‖p‖_{[−1,1]} |w|ⁿ`.
+*Proof route.* Put `w = z + √(z − 1) √(z + 1)`; then `|w| ≥ 1` and `(w + w⁻¹)/2 = z` (1.4), so
+`|z − 1| + |z + 1| = |w| + |w|⁻¹`, and since `t ↦ t + t⁻¹` increases on `[1, ∞)`, `z ∈ E_ρ`
+exactly when `|w| < ρ`. If `|w| = 1` then `z ∈ [−1, 1]` and the bound is trivial. Otherwise
+`z ∈ E_ρ` for every `ρ > |w|`, Bernstein's lemma (ChebyshevSeriesAndRationalApproximation §5.1)
+with `d = deg p` and `M = ‖p‖_{[−1,1]}` gives `|p(z)| ≤ ρ^{deg p} ‖p‖_{[−1,1]}`, and `ρ ↓ |w|`
+finishes.
 
 The Bernstein–Walsh inequality `|p(z)| ≤ ‖p‖_K e^{deg(p) g_K(z)}` for general compact `K` is in
 *Beyond this roadmap*: its proof needs the extended maximum principle for subharmonic functions or
 the domination principle for potentials, neither of which a supplier owns.
 
-*Needs:* 1.4 (the branch `√(z − 1) √(z + 1)` and `|w| ≥ 1`); Mathlib
-`Complex.norm_le_of_forall_mem_frontier_norm_le` (maximum modulus on bounded sets).
+*Needs:* 1.4 (the branch `√(z − 1) √(z + 1)` and `|w| ≥ 1`); ChebyshevSeriesAndRationalApproximation
+§5.1 (Bernstein's lemma on `E_ρ`).
 
 ### Checks
 
@@ -361,8 +372,8 @@ the domination principle for potentials, neither of which a supplier owns.
 - For `K` the closed disc of radius `r` about `c`, `g(z) = log⁺ (|z − c|/r)`, by 1.4.
 - Bernstein–Walsh for `T₅` at `z = 2`: `T₅(2) = 362 ≤ (2 + √3)⁵ = 723.998…`.
 - Bernstein–Walsh for `T₅` at `z = i`: `|T₅(i)| = 41 ≤ (1 + √2)⁵ = 82.012…`.
-- In the proof route, `|ζ⁵ T₅((ζ + ζ⁻¹)/2)| = |1 + ζ¹⁰|/2` is `0.499995…` at `ζ = 0.3 + 0.1i`,
-  at most `‖T₅‖_{[−1,1]} = 1`.
+- In the proof route, `|z − 1| + |z + 1| = |w| + |w|⁻¹`: at `z = 2`, both sides are `4`, with
+  `|w| = 2 + √3`; at `z = i`, both are `2√2 = 2.828427…`, with `|w| = 1 + √2`.
 - Negative control: with `log |z|` in place of `g`, the bound at `z = 2` would be
   `2⁵ = 32 < T₅(2) = 362`, so it fails.
 
@@ -406,15 +417,15 @@ measure of `L`; `ω_L(L ∩ Fₘ) → 1`, and since the kernel is bounded below 
 
 ### 3.2 Regularity and the Erdős–Turán criterion
 
-`IsRegular μ` is `‖Pₙ‖^{1/n} → d(S_ℂ)`, Stahl–Totik's `μ ∈ Reg` (Definition 3.1.2, p. 61,
-condition (i) of Theorem 3.1.1, `γₙ^{1/n} → 1/cap(S)`, read through `‖Pₙ‖ = 1/γₙ`; the case
-`d(S) = 0` is included).
+`HasRegularNthRootAsymptotics μ` is `‖Pₙ‖^{1/n} → d(S_ℂ)`; we then call `μ` regular. It is
+Stahl–Totik's `μ ∈ Reg` (Definition 3.1.2, p. 61, condition (i) of Theorem 3.1.1,
+`γₙ^{1/n} → 1/cap(S)`, read through `‖Pₙ‖ = 1/γₙ`; the case `d(S) = 0` is included).
 
-- **Erdős–Turán** (`isRegular_of_ae_rnDeriv_pos`): for `IsOrthogonalityMeasure μ` with compact
-  support and `ω` an equilibrium measure of `S_ℂ`, if the density of `μ` (carried to `ℂ`) with
-  respect to `ω` is positive `ω`-almost everywhere, then `μ` is regular (Stahl–Totik,
-  Theorem 4.1.1, p. 101, proof pp. 102–103). No hypothesis on `d(S)` is needed: when `d(S) = 0`
-  every such `μ` is regular by 3.1.
+- **Erdős–Turán** (`hasRegularNthRootAsymptotics_of_ae_rnDeriv_pos`): for
+  `IsOrthogonalityMeasure μ` with compact support and `ω` an equilibrium measure of `S_ℂ`, if the
+  density of `μ` (carried to `ℂ`) with respect to `ω` is positive `ω`-almost everywhere, then `μ` is
+  regular (Stahl–Totik, Theorem 4.1.1, p. 101, proof pp. 102–103). No hypothesis on `d(S)` is
+  needed: when `d(S) = 0` every such `μ` is regular by 3.1.
 - Target in prose: the Ullman criterion: `c_μ = d(S)` implies regularity (Stahl–Totik,
   Theorem 4.1.4, p. 102); it is the two bounds of 3.1.
 - Target in prose: the original Erdős–Turán theorem: if `supp μ = [−1, 1]` and the density of
@@ -656,9 +667,9 @@ the positive zeros of `J_α`); ZerosOfOrthogonalPolynomials §1.3; Mathlib
   and refers to Landkof) and the theory of quasi-everywhere statements for arbitrary sets.
 - **The Bernstein–Walsh inequality for general compact sets**, `|p(z)| ≤ ‖p‖_K e^{deg(p) g_K(z)}`,
   and the extended maximum principle for subharmonic functions behind it (Conway, Chapter 21,
-  Theorem 8.2, p. 339). It needs upper-semicontinuous subharmonic functions, which Mathlib does not
-  define at the pinned revision, or the domination principle for potentials; 2.2 here is the case
-  `K = [−1, 1]`.
+  8.2, the maximum principle, p. 339). It needs upper-semicontinuous subharmonic functions,
+  which Mathlib does not define at the pinned revision, or the domination principle for potentials;
+  2.2 here is the case `K = [−1, 1]`.
 - **The Mehler–Heine limit for complex parameters** `α, β`, for which the dominated-convergence
   route of 4.3 is unchanged but the branch of `n^{−α}` and the bound on the terms need checking.
 - **The characterizations of regularity through general polynomials** (Stahl–Totik, §§3.2–3.4:
@@ -691,9 +702,16 @@ Owned here:
 
 **Not owned here.**
 
-- [ClassicalArithmeticCompletion][CAC] owns the finite Fekete diameters, the transfinite diameter
-  and the monic Chebyshev norms (§§6.18–6.19) and their common limit, the disc and segment values
-  and the affine law (§6.40); this roadmap defines no capacity of its own.
+- [ClassicalArithmeticCompletion][CAC] owns the finite Fekete diameters, the transfinite diameter,
+  its affine law (§6.18) and the monic Chebyshev norms (§6.19), and their common limit and the
+  disc and segment values (§6.40); this roadmap defines no capacity of its own.
+- The roadmap ChebyshevSeriesAndRationalApproximation owns Bernstein's lemma on the
+  Bernstein ellipses (§5.1); 2.2 here is its pointwise form, with the identification of `E_ρ` as
+  `{z : |z + √(z − 1) √(z + 1)| < ρ}` as its only addition.
+- [DiophantineApproximationAndTranscendencePartII][DAT2] §3.7 states that every probability
+  measure on the unit circle has energy at least `0`, with equality exactly for normalized Haar
+  measure. That is the case `c = 0`, `r = 1` of 1.4 with the uniqueness and minimal energy of
+  1.2; that roadmap owns the statement on the unit circle as a consumer of 1.2 and 1.4.
 - [RandomMatrices][RM] owns the logarithmic energy with a confining external field on `ℝ`, its
   minimizer, the variational characterization and the logarithmic capacity of real sets in the
   random-matrix normalization (§§9.2, 9.4). The energy here has no external field and lives on
@@ -713,7 +731,7 @@ Owned here:
   zeros; [LaguerreJacobi][LJ] owns the Jacobi and Laguerre polynomials, their recurrences and
   measures; [SpecialFunctionsBessel][BES] owns the Bessel functions and their real zeros;
   [AsymptoticExpansions][AE] owns Darboux's method.
-- Formalized in Tau Ceti after the pinned revision, and named here only: the real-valued
+- Formalized in Tau Ceti, outside the pinned revision, and named here only: the real-valued
   logarithmic potential `∫ log ‖z − w‖ dμ(w)` of a finite measure on `ℂ` (the negative of
   `logPotential` where both are finite), its distributional Laplacian `2πμ`, and the continuity
   theorem that almost-everywhere convergence of potentials implies weak convergence of
@@ -722,7 +740,7 @@ Owned here:
   energy with a continuous confining field on `ℝ` with its minimizer (the Tau Ceti file
   `LogarithmicEnergy.lean` of the beta gases). These are not targets.
 - Related libraries: lean-DLMF (`github.com/bjbraams/lean-DLMF`, Apache-2.0) proves, without
-  `sorry` at commit 621d29d, the Jacobi generating function for complex `α, β, x` (4.1), the
+  `sorry`, the Jacobi generating function for complex `α, β, x` (4.1), the
   locally uniform Mehler–Heine limit for Jacobi polynomials with real `α, β` in the same
   `₀F̃₁` normalization (4.3), the pointwise Laguerre Mehler–Heine limit for `α > −1`, and the
   limit `n θ_{n,k} → j_{α,k}` of the Jacobi zeros (4.4), in the files `JacobiContinuation.lean`,
@@ -750,8 +768,7 @@ Owned here:
   `InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_ball_re_eq` and `HarmonicAt.analyticAt`
   (`Mathlib/Analysis/Complex/Harmonic/Analytic.lean`), with
   `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero`. Used in §§1.1, 2.1, 3.3.
-- `Complex.norm_le_of_forall_mem_frontier_norm_le` and
-  `Complex.eqOn_of_isPreconnected_of_isMaxOn_norm` (maximum modulus). Used in §§1.1, 2.2.
+- `Complex.eqOn_of_isPreconnected_of_isMaxOn_norm` (maximum modulus). Used in §1.1.
 - `Complex.besselJ`, `Complex.besselJ_def` (`Mathlib/Analysis/SpecialFunctions/Bessel.lean`) and
   `Complex.regularizedHGFun` (`Mathlib/Analysis/SpecialFunctions/RegularizedHypergeometric.lean`).
   Used in §§4.3–4.4.
@@ -760,8 +777,8 @@ Owned here:
 
 ### From Tau Ceti
 
-- None at the pinned revision. The logarithmic-potential results named under *Scope and
-  ownership* are on Tau Ceti main after the pin and are not a contract.
+- None. The logarithmic-potential results of Tau Ceti named under *Scope and ownership* are not
+  in the pinned revision and are not a contract.
 
 ### From other roadmaps
 
@@ -781,9 +798,9 @@ Owned here:
 - [LaguerreJacobi][LJ] §1.1: `Polynomial.laguerre`; §3.2: `Polynomial.jacobi` (verbatim local
   copies), defined for all parameters; §3.3: the three-term recurrence and the reflection
   formula; §4.1: the Jacobi measure. Used in Layer 4 and §3.2.
-- [SpecialFunctionsBessel][BES] §10.1: `Real.besselJ`, `Real.positiveZero`, `Real.besselJZero`
-  (verbatim local copies), with the characterization, simplicity and increasing order of the
-  positive zeros of `J_ν` for `ν > −1`. Used in §4.4.
+- [SpecialFunctionsBessel][BES] Conventions: `Real.besselJ`, `Real.positiveZero`,
+  `Real.besselJZero` (verbatim local copies); §10.1: the characterization, simplicity and
+  increasing order of the positive zeros of `J_ν` for `ν > −1`. Used in §4.4.
 - [AsymptoticExpansions][AE] §13.6: Darboux's method, 2.10.29–2.10.32, for functions
   holomorphic on a punctured disc, through Tau Ceti's circle Laurent coefficients. Used in §4.2.
 
@@ -808,8 +825,8 @@ Owned here:
   Theorem 4.6.2, pp. 178–179, Proposition 4.6.4, p. 180, Theorem 4.6.7, p. 183.
 - J. B. Conway, *Functions of One Complex Variable II*, Graduate Texts in Mathematics 159,
   Springer, New York, 1995. Used: Chapter 19, Proposition 5.2, p. 229, Theorem 5.3, p. 230,
-  Lemma 5.9 and Proposition 5.10, pp. 232–233; Chapter 21, Theorems 7.9 and 7.12, pp. 336–337,
-  Theorem 8.2, p. 339 (Beyond), Theorem 10.2, p. 352, Theorem 11.4, p. 357.
+  Lemma 5.9, p. 232, Proposition 5.10, p. 233; Chapter 21, Theorems 7.9 and 7.12, pp. 336–337,
+  8.2, the maximum principle, p. 339 (Beyond), Theorem 10.2, p. 352, Theorem 11.4, p. 357.
 - M. E. H. Ismail, *Classical and Quantum Orthogonal Polynomials in One Variable*, Encyclopedia of
   Mathematics and its Applications 98, Cambridge University Press, Cambridge, 2005. Used: (3.2.21),
   pp. 57–58; (4.3.11) and Theorem 4.3.1, pp. 90–91; Theorems 4.8.3–4.8.7, pp. 116–117; Lemma 20.1.1
