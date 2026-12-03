@@ -466,7 +466,9 @@ body:
         - LaxEquivalenceAndFiniteDifferenceSchemes
         - LefschetzPencilsAndVanishingCycles
         - LefschetzPencilsAndVanishingCyclesPartII
+        - LevelOneAutomorphicFormsForClassicalGroups
         - LevyProcesses
+        - LiCoefficientsArithmeticFormula
         - LieGroupoidsPoisson
         - LieGroupsPartII
         - LieHighestWeightPartII
@@ -685,9 +687,11 @@ body:
         - RandomGraphs
         - RandomMatrices
         - RandomProjectionsAndSketching
+        - RandomWalkFluctuationTheory
         - RandomWalksOnFiniteGroups
         - RandomizedSmoothing
         - Rank24LatticeConstructions
+        - RankOneConverse
         - RationalHomotopyModels
         - ReLUNetworkExpressivity
         - RealAnalyticGeometry
@@ -744,6 +748,7 @@ body:
         - SelmerIwasawaCohomology
         - SemiRiemannianFoundations
         - SemilinearWaveEquations
+        - SemiringSchemes
         - SequentCalculusAndCutElimination
         - SeriesOfIndependentRandomVariables
         - SerreModularityByCompatibleSystems
