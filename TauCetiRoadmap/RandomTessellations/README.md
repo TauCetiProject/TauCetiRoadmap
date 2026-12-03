@@ -24,10 +24,11 @@ spatial values are those of Meijering and Miles.
 [SpatialPointProcessFoundations](../SpatialPointProcessFoundations/README.md) supplies the Poisson
 random measure, the Mecke equations, stationarity and the stationary Palm probability with
 Slivnyak's theorem, on which the typical cells rest; the inversion formula over the Voronoi cell is
-owned here. The sibling roadmap IntegralGeometryOfConvexBodies supplies the intrinsic volumes, the
-invariant measures on rotations, Grassmannians and affine flats, Crofton's formula and the intrinsic
-volumes of zonoids; the sibling roadmap RandomClosedSetsAndBooleanModels supplies the measurable
-structure on compact sets in which cells live.
+owned here. [IntegralGeometryOfConvexBodies](../IntegralGeometryOfConvexBodies/README.md)
+supplies the intrinsic volumes, the invariant measures on rotations, Grassmannians and affine
+flats, Crofton's formula and the intrinsic volumes of zonoids; the sibling roadmap
+RandomClosedSetsAndBooleanModels supplies the measurable structure on compact sets in which cells
+live.
 [MeanWidthAndCauchyFormulas](../MeanWidthAndCauchyFormulas/README.md) supplies the support and width
 functions and the mean width, [ConvexAnalysisAndDuality](../ConvexAnalysisAndDuality/README.md) the
 support function behind them, and
@@ -330,6 +331,10 @@ and §8.2 (the refined Campbell theorem).
 Sources: Schneider–Weil, (10.14)–(10.19), p. 455, Theorem 10.1.2, p. 458, Theorem 10.1.3 and
 (10.21), pp. 458–459, Theorem 10.1.5, p. 460; Chiu et al., (9.8), p. 360.
 
+The relations of 3.1 and 3.2 are for finite intensities and incidence numbers: the Lean-named
+relations assume finite face intensities, and the Euler relations for incidences and the spatial
+relations, whose alternating sums are taken in `ℝ`, also finite incidence numbers.
+
 - **Definition** (`incidenceNumber`): `n_jk`, the mean number of `k`-faces incident with the
   typical `j`-face; for `j ≥ k` these are the `k`-faces of the typical `j`-face, for `j ≤ k` the
   `k`-faces containing it.
@@ -560,7 +565,7 @@ its proof, p. 486, Theorem 10.3.3 and (10.43)–(10.46), p. 489.
 
 *Needs:* 2.2, 3.1, 4.3, 5.1; IntegralGeometryOfConvexBodies §5.1 (Crofton's formula) and §5.4
 (zonoids); MeanWidthAndCauchyFormulas §3.2 (`∫ |⟪v, u⟫| dσ(u) = m_d ‖v‖` with
-m_d = 2κ_{d-1}/(d κ_d), so that for the uniform law `Π` is the ball of radius `γ m_d / 2`, which
+`m_d = 2κ_{d-1}/(d κ_d)`, so that for the uniform law `Π` is the ball of radius `γ m_d / 2`, which
 gives (10.46)).
 
 **Checks.**
@@ -725,8 +730,9 @@ Sources: Schneider–Weil, Theorem 7.3.1, p. 287, Theorem 7.2.7, p. 278, Theorem
   Theorem 8.2.3, p. 302, here needed for `q = d`, `k = 1`; a prose target, owned here since no
   other roadmap states it. Route: Schneider–Weil's proof, by the affine Blaschke–Petkantschin
   formula and polar coordinates.
-- **Intensities of all faces**: `d_k^(k)` for every `k`, Schneider–Weil, Theorem 10.2.4, through
-  the affine Blaschke–Petkantschin formula, Theorem 7.2.7; a prose target.
+- **Specific `k`-volumes of the `k`-faces**: `d_k^(k)` for every `k`, Schneider–Weil,
+  Theorem 10.2.4, through the affine Blaschke–Petkantschin formula, Theorem 7.2.7; a prose
+  target.
 - **Affine Blaschke–Petkantschin formula**: Schneider–Weil, Theorem 7.2.7, p. 278, the
   decomposition of `λ^{q+1}` on `(ℝ^d)^{q+1}` over the affine `q`-flats of
   IntegralGeometryOfConvexBodies §4.3; a prose target, owned here with the formula with spheres,
@@ -828,7 +834,7 @@ natural inputs for statistics of tessellation data, which are in Beyond.
 - §8.1: `palmProbability` (local copy), used in 2.4; §8.2: the refined Campbell theorem,
   consumed in 2.4; §8.3: Slivnyak's theorem, consumed in 6.1.
 
-### From IntegralGeometryOfConvexBodies (open roadmap)
+### From [IntegralGeometryOfConvexBodies](../IntegralGeometryOfConvexBodies/README.md)
 
 - Conventions and §§1.1–1.2: `Eucl`, `unitBallVolume`, `steinerPolynomial` and `intrinsicVolume`
   (local copies), used in Layers 3–6; §1.4, the intrinsic volume of a lower-dimensional body as
@@ -840,7 +846,7 @@ natural inputs for statistics of tessellation data, which are in Beyond.
 - §5.1: Crofton's formula, consumed in 5.2; §5.4: the intrinsic volumes of zonoids, consumed in
   4.3 and 5.2.
 
-### From RandomClosedSetsAndBooleanModels (open roadmap)
+### From RandomClosedSetsAndBooleanModels
 
 - §1.2: `compactsMeasurableSpace` (local copy) and the measurable embedding of compact sets into
   closed sets, consumed in 2.1 and 5.1.
@@ -918,7 +924,8 @@ the typical cell, the volume bias and the containment probabilities are not stat
   (pp. 146–150).
 - [C] P. Calka, Some classical problems in random geometry, Chapter 1 of D. Coupier (ed.),
   *Stochastic Geometry: Modern Research Frontiers*, Lecture Notes in Mathematics 2237, Springer,
-  2019, §1.3.4 (pp. 17–19).
+  2019, §1.3.4 (pp. 17–19). Section, equation and page numbers are those of the published
+  volume.
 - [LP] G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
   IMS Textbooks 7, 2018. §9.4 (pp. 87–89) and §12.4 (pp. 122–123).
 - [BBK] F. Baccelli, B. Błaszczyszyn and M. Karray, *Random Measures, Point Processes, and

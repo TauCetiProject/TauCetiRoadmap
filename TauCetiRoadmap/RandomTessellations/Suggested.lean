@@ -19,8 +19,9 @@ the mean volume of the Voronoi cell under the Palm probability and the volume-bi
 exchange formula, the measurability of incidence counts and the Euler relation for polytopes (3.1),
 the planar dual relation (3.2), the Mecke form of the intersection densities (4.3), the specific
 intrinsic volumes of the faces (5.2), the isoperimetric bound (5.3), the inball probability of the
-Poisson–Voronoi cell (6.2), and the intensities of all faces of the Poisson–Voronoi tessellation,
-the spherical moments of the simplex volume and the affine Blaschke–Petkantschin formula (6.3).
+Poisson–Voronoi cell (6.2), and the specific `k`-volumes of the `k`-faces of the Poisson–Voronoi
+tessellation, the spherical moments of the simplex volume and the affine Blaschke–Petkantschin
+formula (6.3).
 
 The conventions of the README are used throughout. The ambient space is `Eucl d`. Cells and
 faces are `TopologicalSpace.NonemptyCompacts (Eucl d)` with the Borel σ-algebra of the
@@ -47,9 +48,9 @@ ConvexAnalysisAndDuality §§2.1–2.2 (in the namespace `ConvexAnalysisAndDuali
 MeanWidthAndCauchyFormulas copies the first); `realSupportFunction`, `widthFunction` and `meanWidth`
 from MeanWidthAndCauchyFormulas §§1.1, 1.2 and 3.1; `Eucl`, `unitBallVolume`, `steinerPolynomial`,
 `intrinsicVolume`, `rot`, `rotationMeasure`, `uniformSphere`, `Subspaces`, `rotateSubspace`,
-`coordSubspace`, `grassmannianMeasure`, `standardFlat` and `affineFlat` from the open roadmap
+`coordSubspace`, `grassmannianMeasure`, `standardFlat` and `affineFlat` from
 IntegralGeometryOfConvexBodies, Conventions and §§1.1, 1.2, 4.1, 4.2 and 4.3;
-`compactsMeasurableSpace` from the open roadmap RandomClosedSetsAndBooleanModels §1.2.
+`compactsMeasurableSpace` from RandomClosedSetsAndBooleanModels §1.2.
 
 One supporting step is proved here, not a target: the copied `map_sub_add_eq_map_map_sub`, with
 the proof fields of the copied translation action.
