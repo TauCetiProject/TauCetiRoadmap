@@ -17,17 +17,24 @@ This file is not the roadmap: the roadmap is `README.md`, and this file is not a
 checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the headlines
 of the README that carry a Lean name, each with every conclusion the README attaches to it, together
 with the definitions their statements need. The README's other headlines are targets of the same
-standing, stated there in prose with their locators or proof routes, and are not stated here: the
-Wronskian identity `aₙ (pₙ qₙ₊₁ − pₙ₊₁ qₙ) = 1` (1.2), Schmüdgen's identities for the four
-polynomials `Aₙ, Bₙ, Cₙ, Dₙ` with `Aₙ Dₙ − Bₙ Cₙ = 1` (1.3), the existence of a solution and the
-moment bound `s₂ₙ ≥ (a₀ ⋯ aₙ₋₁)²` (1.4), the deficiency indices `(0, 0)` or `(1, 1)` of the minimal
-operator (2.3), the existence of the spectral measure at `e₀` of a self-adjoint extension and the
-representation of every solution by a self-adjoint extension in a larger space (3.1), the forms "for
-one `z`" of the criteria of 2.4 and the criterion "`p₀, q₀ ∈ ℓ²`" for indeterminacy (3.2), the
-decomposition of the maximal domain, the self-adjoint extensions in `ℓ²` as a one-parameter family
-and the transform identity of a von Neumann solution at a general base point (4.4), the disjointness
-of the supports of the von Neumann solutions (4.5), the asymptotic expansion of the transform of a
-solution (4.6) and the injectivity of the Nevanlinna parametrization (4.7).
+standing, stated there in prose with their locators or proof routes, and are not stated here. They
+are of two kinds. Corollaries kept in prose, each a short step from a stated theorem or from a
+target of SpecialFunctionsOrthogonalPolynomialsGeneral: the Wronskian identity
+`aₙ (pₙ qₙ₊₁ − pₙ₊₁ qₙ) = 1` (1.2, from General's Casoratian), Schmüdgen's identities for the four
+polynomials `Aₙ, Bₙ, Cₙ, Dₙ` with `Aₙ Dₙ − Bₙ Cₙ = 1` (1.3, from the Green sum), the existence of a
+solution and the moment bound `s₂ₙ ≥ (a₀ ⋯ aₙ₋₁)²` (1.4, from General's Favard theorem and monic
+extremal property), the forms "for one `z`" of the criteria of 2.4 and the criterion
+"`p_z, q_z ∈ ℓ²` at `z = 0`" for indeterminacy (3.2, from 2.4), the transform identity of a von
+Neumann solution at a general base point (4.4, a step of its route), the disjointness of the
+supports of the von Neumann solutions (4.5, from the atom statement), the asymptotic expansion of
+the transform of a solution (4.6, from Tau Ceti's expansion of resolvent transforms) and the
+injectivity of the Nevanlinna parametrization (4.7, algebra). Targets whose carrier is not in the
+pinned libraries: the deficiency indices `(0, 0)` or `(1, 1)` of the minimal operator (2.3,
+deficiency indices of UnboundedOperators), the existence of the spectral measure at `e₀` of a
+self-adjoint extension and the representation of every solution by a self-adjoint extension in a
+larger space (3.1, the spectral theorem for unbounded operators of SelfAdjointSpectralTheory), and
+the decomposition of the maximal domain with the self-adjoint extensions in `ℓ²` as a one-parameter
+family (4.4, the extension theory of UnboundedOperators).
 
 The conventions of the README are used throughout. A Jacobi matrix is a pair of real sequences
 `a, b : ℕ → ℝ` with `a n > 0`; the Jacobi expression acts on complex sequences by
@@ -35,17 +42,16 @@ The conventions of the README are used throughout. A Jacobi matrix is a pair of 
 The Hilbert space is Mathlib's `ℓ²(ℕ, ℂ)`, whose inner product is conjugate-linear in the first
 argument. The resolvent transform of a measure is Mathlib's `resolventTransform μ z`, equal to
 `∫ (x − z)⁻¹ dμ(x)`, which is Schmüdgen's `I_μ(z)`. The moment sequence of the Jacobi matrix is
-normalized by `s₀ = 1`, so its solutions are probability measures. The four Nevanlinna functions
-are `tsum`s; outside the indeterminate case the series do not converge and the functions take
-junk values, so every statement about them carries the indeterminacy hypothesis. Carleman's
-conditions are divergence of sums in `ℝ≥0∞`, where a vanishing moment gives the term `⊤`. Moment
-determinacy of a single measure is a verbatim local copy of Tau Ceti's
-`MeasureTheory.Measure.IsMomentDeterminate`, which is on Tau Ceti main after the pinned
-revision; the three-term recurrence polynomials are verbatim local copies from
+normalized by `s₀ = 1`, so its solutions are probability measures. The four Nevanlinna functions are
+`tsum`s; outside the indeterminate case the series need not converge, and where one does not the
+function takes a junk value, so every statement about them carries the indeterminacy hypothesis.
+Carleman's conditions are divergence of sums in `ℝ≥0∞`, where a vanishing moment gives the term `⊤`.
+Moment determinacy of a single measure is a verbatim local copy of Tau Ceti's
+`MeasureTheory.Measure.IsMomentDeterminate`, which is not at the pinned Tau Ceti revision; the
+three-term recurrence polynomials are verbatim local copies from
 SpecialFunctionsOrthogonalPolynomialsGeneral §§1.1–1.2. The definitions carry no `sorry`. The
 implementation namespace of the README is `TauCeti`; the prototypes live in this roadmap's
-namespace.
--/
+namespace. -/
 
 @[expose] public section
 
@@ -62,8 +68,7 @@ namespace TauCetiRoadmap.JacobiOperatorsAndIndeterminateMomentProblems
 `p_{n+2} = (X − α_{n+1}) p_{n+1} − β_{n+1} p_n`.
 
 Verbatim local copy of `monicThreeTerm` of the roadmap
-SpecialFunctionsOrthogonalPolynomialsGeneral, §1.1, which owns it; the same definition is in Tau
-Ceti main after the pinned revision. -/
+SpecialFunctionsOrthogonalPolynomialsGeneral, §1.1, which owns it. -/
 def monicThreeTerm {R : Type*} [CommRing R] (α β : ℕ → R) : ℕ → R[X]
   | 0 => 1
   | 1 => X - C (α 0)
@@ -72,8 +77,7 @@ def monicThreeTerm {R : Type*} [CommRing R] (α β : ℕ → R) : ℕ → R[X]
 /-- The corecursive polynomials `p_n^{(0)}` (DLMF 18.2.32): `p₀ = 0`, `p₁ = 1`.
 
 Verbatim local copy of `corecursive` of the roadmap
-SpecialFunctionsOrthogonalPolynomialsGeneral, §1.2, which owns it; the same definition is in Tau
-Ceti main after the pinned revision. -/
+SpecialFunctionsOrthogonalPolynomialsGeneral, §1.2, which owns it. -/
 def corecursive {R : Type*} [CommRing R] (α β : ℕ → R) : ℕ → R[X]
   | 0 => 0
   | 1 => 1
@@ -84,8 +88,7 @@ finite and `μ` is the only measure on `ℝ` with these moments: every measure `
 moments `∫ xⁿ dν = ∫ xⁿ dμ` is `μ`. Taking `n = 0` shows that such `ν` are finite.
 
 Verbatim local copy of `MeasureTheory.Measure.IsMomentDeterminate`
-(`TauCeti/Probability/Moments/Determinacy.lean`), which is formalized in Tau Ceti main after the
-pinned revision. -/
+(`TauCeti/Probability/Moments/Determinacy.lean`), which is not at the pinned Tau Ceti revision. -/
 structure IsMomentDeterminate (μ : Measure ℝ) : Prop where
   /-- Every polynomial moment of `μ` is finite. -/
   integrable_pow (n : ℕ) : Integrable (fun x : ℝ ↦ x ^ n) μ
@@ -539,6 +542,7 @@ end Indeterminate
 #check @lp.coeFn_smul
 #check @Real.geom_mean_le_arith_mean_weighted
 #check @Stirling.le_factorial_stirling
+#check @Orthonormal.tsum_inner_products_le
 
 /-! Tau Ceti contracts. -/
 

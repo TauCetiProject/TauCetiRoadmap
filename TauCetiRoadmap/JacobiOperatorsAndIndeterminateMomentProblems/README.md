@@ -117,8 +117,8 @@ page or a proof route, and a *Needs:* line; each layer ends with a Checks subsec
   parameter is encoded as `none : Option ℝ` in 4.4 and as a separate alternative in 4.7.
 - **Junk values.** The Nevanlinna functions are `tsum`s; in the determinate case the series need not
   converge, and where one does not, `tsum` is `0`; for the Gaussian `nevD = 0`. (A series can
-  converge in the determinate case: if `x` and `0` are atoms of the solution, then
-  `p_x, p_0 ∈ ℓ²`; Ismail, Theorem 11.2.1, p. 295.) Every statement about them carries the
+  converge in the determinate case: if `x` and `0` are atoms of the solution, then `p_z ∈ ℓ²` at
+  `z = x` and at `z = 0`; Ismail, Theorem 11.2.1, p. 295.) Every statement about them carries the
   indeterminacy hypothesis. Carleman's conditions are stated as `∑' … = ∞` in `ℝ≥0∞`, where a
   vanishing moment gives `0 ^ (negative) = ⊤`; the real `rpow` would give `0` there. The sum over
   `n ≥ 1` avoids the exponent `−1/0`. Point masses use `μ.real {x}` and `(∑' ‖pₙ(x)‖²)⁻¹`, both real
@@ -159,7 +159,7 @@ read at `n` and `n + 1`, with `q₁ = 1/a₀` producing the `e₀` term at `n = 
   `aₙ(pₙ(z)qₙ₊₁(z) − pₙ₊₁(z)qₙ(z)) = 1` (Schmüdgen 2017, Corollary 5.25, (5.52), p. 110). It is
   the Casoratian of SpecialFunctionsOrthogonalPolynomialsGeneral §1.2,
   `Pₙ Qₙ₊₁ − Pₙ₊₁ Qₙ = β₁ ⋯ βₙ` in the notation of 1.1, divided by `(a₀ ⋯ aₙ₋₁)² aₙ` through the
-  monic form of 1.1; equivalently, it is the Green sum below with `γ = q_z`, `β = p_z`.
+  monic form of 1.1; equivalently, it is the Green sum above with `γ = q_z`, `β = p_z`.
 
 *Proof route.* The Green sum telescopes. For the Wronskian of the two kinds, by 1.1 the summand of
 the Green sum with `γ = q_z`, `β = p_z` is `(e₀)ₖ (p_z)ₖ = δₖ₀`, so the sum is `p₀ = 1`.
@@ -337,13 +337,14 @@ symmetric operator defined everywhere is self-adjoint).
   `3.8·10⁴`, `7.2·10⁶` at `10, 20, 40, 80` terms: the limit-point case.
 - For the lognormal parameters of the Checks of Layer 4, `∑ |pₙ(i)|² = 2.4502522746…`: the
   limit-circle case.
-- For the same parameters, `∑ pₙ(0)² = 1.9824409074…` and `∑ qₙ(0)² = 0.4501204952…`, so
-  `p₀, q₀ ∈ ℓ²`.
-- Negative control: in the limit-circle case `p₀` lies in the maximal domain but not in the domain
-  of the closure of the minimal operator (Schmüdgen 2017, Lemma 6.22, p. 134), so the two operators
-  differ.
+- For the same parameters, `∑ pₙ(0)² = 1.9824409074…` and `∑ qₙ(0)² = 0.4501204952…`, so the
+  sequences `p_z`, `q_z` at `z = 0` lie in `ℓ²`.
+- Negative control: in the limit-circle case `p_z` at `z = 0` lies in the maximal domain but not in
+  the domain of the closure of the minimal operator (Schmüdgen 2017, Lemma 6.22, p. 134), so the two
+  operators differ.
 
-*Dependencies:* Layer 1; [UnboundedOperators][UO] §4.1; 4.3 for the Weyl inequality.
+*Dependencies:* Layer 1; [UnboundedOperators][UO] §4.1; the Weyl inequality of 4.3, whose
+*Needs:* are §§1.1 and 1.4 only, so no target of Layer 2 waits for Layers 3–4.
 
 ## Layer 3: Self-adjoint extensions and determinacy
 
@@ -362,8 +363,7 @@ is nonreal and `Au − zu = ξ`.
   (Schmüdgen 2017, Proposition 6.2, p. 122, and Corollary 6.3, p. 123).
 
 *Proof route.* The spectral measure exists by SelfAdjointSpectralTheory SA-E01 and SA-E05 (the
-resolvent formula; formalized in Tau Ceti main after the pin as the spectral measure of a
-self-adjoint partial linear map), and is
+resolvent formula), and is
 unique by Tau Ceti `MeasureTheory.Measure.ext_of_resolventTransform`. Its moments are
 `∫ xⁿ dν = ⟪e₀, Aⁿe₀⟫ = (τⁿe₀)₀` because `e₀` lies in the domain of every power of `A` and `A`
 agrees with `τ` on finitely supported sequences; integrability of `xⁿ` is the domain condition
@@ -380,8 +380,8 @@ since `e₀` is cyclic for a self-adjoint extension in `ℓ²`; this is the dens
   when the minimal operator is essentially self-adjoint (Schmüdgen 2017, Theorem 6.10,
   pp. 126–127; Schmüdgen 2012, Theorem 16.11, p. 372).
 - Target in prose: the forms "for one nonreal `z`" of 2.4, and the criterion that the problem is
-  indeterminate exactly when `p₀, q₀ ∈ ℓ²` (Schmüdgen 2017, Theorem 6.16 (i)⇔(v), p. 130); it is
-  the composition of this headline with 2.4.
+  indeterminate exactly when `p_z, q_z ∈ ℓ²` at `z = 0` (Schmüdgen 2017, Theorem 6.16 (i)⇔(v),
+  p. 130); it is the composition of this headline with 2.4.
 
 *Proof route.* If the closure `T̄` is self-adjoint, every solution `μ` gives, by 3.1 in the larger
 space, a self-adjoint extension `A_μ ⊇ T̄`; then `T̄` is a reducing part, and
@@ -408,12 +408,14 @@ the Conventions.
 
 *Proof route.* In the determinate case the closure is the unique self-adjoint extension, so the
 solution is the spectral measure of an extension in `ℓ²`, and 3.1 gives the density. For the
-criterion: if `μ` has finite support, both sides hold (Tau Ceti compact determinacy and finite
-dimension). Otherwise normalize `μ` to a probability measure, take its Jacobi matrix from
+criterion: if `μ` has finite support `{x₁, …, x_k}`, both sides hold: a measure `ν` with the same
+moments has `∫ ∏(x − xᵢ)² dν = ∫ ∏(x − xᵢ)² dμ = 0`, so `ν` is carried by the same finite set, and
+Tau Ceti compact determinacy applies to the pair; density holds in finite dimension. Otherwise
+normalize `μ` to a probability measure, take its Jacobi matrix from
 SpecialFunctionsOrthogonalPolynomialsGeneral §3.4, and use 3.2: determinacy is density of
-`(x ± i)ℂ[x]` in the closure of `ℂ[x]` in `L²(μ)`, which is density of `ℂ[x]` in
-`L²((1 + x²)μ)` by approximating compactly supported continuous functions (Schmüdgen 2017, proof
-of Corollary 6.11, p. 127).
+`(x ± i)ℂ[x]` in the closure of `ℂ[x]` in `L²(μ)`, which is density of `ℂ[x]` in `L²((1 + x²)μ)` by
+approximating compactly supported continuous functions (Schmüdgen 2017, proof of Corollary 6.11,
+p. 127).
 
 *Needs:* §§3.1–3.2; SpecialFunctionsOrthogonalPolynomialsGeneral §3.4; Tau Ceti
 `ext_of_forall_integral_pow_eq_of_support`.
@@ -444,11 +446,13 @@ p. 132); then 3.2.
 *Proof route.* The moment bound: by 1.4, `s₂ₙ^(−1/(2n)) ≤ (a₀ ⋯ aₙ₋₁)^(−1/n)`; by AM–GM with
 weights `k` and `n! ≥ (n/e)ⁿ`, `(a₀ ⋯ aₙ₋₁)^(−1/n) ≤ (e/n²)∑_{k ≤ n} k/aₖ₋₁` (6.12); summing over
 `n ≤ N` and exchanging sums, `∑_{n=k}^{N} k/n² < 2` (6.13). Hamburger: a measure with finite
-support is determinate by Tau Ceti compact determinacy; otherwise normalize to a probability
+support is determinate as in the route of 3.3 (every `ν` with its moments is carried by the same
+finite set, then Tau Ceti compact determinacy); otherwise normalize to a probability
 measure, take its Jacobi matrix (General §3.4); a divergent left side forces `∑ 1/aₖ = ∞`, and
 3.4 with 1.4 gives uniqueness among probability measures, hence among all measures with the same
-moments after scaling. Stieltjes: the symmetrization `σ(B) = (μ(√B) + μ(−√B))/2`, the image of `μ`
-under `x ↦ ±√x` with equal weights, has moments `σ₂ₙ = sₙ` and `σ₂ₙ₊₁ = 0`, so the Hamburger form
+moments after scaling. Stieltjes: the symmetrization
+`σ(B) = (μ({x ≥ 0 : √x ∈ B}) + μ({x ≥ 0 : −√x ∈ B}))/2`, the image of `μ` under `x ↦ ±√x` with
+equal weights, has moments `σ₂ₙ = sₙ` and `σ₂ₙ₊₁ = 0`, so the Hamburger form
 applies to `σ`; the symmetrization of another solution `ν` on `[0, ∞)` has the same moments, and
 `μ`, `ν` are the images of their symmetrizations under `x ↦ x²` (Schmüdgen 2017, Propositions
 3.18–3.19, p. 68, used in the proof of Theorem 4.3, p. 81).
@@ -469,8 +473,9 @@ applies to `σ`; the symmetrization of another solution `ν` on `[0, ∞)` has t
 - `PolynomialsDense` holds for every finitely supported measure.
 - Negative control: `PolynomialsDense` fails for the lognormal law, an absolutely continuous
   solution of an indeterminate problem, which by 4.5 is not a von Neumann solution.
-- `IsMomentDeterminate` holds for the Gaussian (Tau Ceti
-  `ext_of_forall_integral_pow_eq_of_exists_integrable_exp`).
+- `IsMomentDeterminate` holds for the Gaussian: a measure `ν` with the Gaussian moments has
+  `∫ e^(a|x|) dν ≤ 2∑ₙ a²ⁿ(2n − 1)!!/(2n)! = 2e^(a²/2)`, so both measures have an exponential
+  moment and Tau Ceti `ext_of_forall_integral_pow_eq_of_exists_integrable_exp` applies.
 - Negative control: the measures `logNormalMomentPerturbation ε`, `|ε| ≤ 1`, all have moments
   `e^(n²/2)` and are pairwise distinct (Tau Ceti `integral_pow_logNormalMomentPerturbation`,
   `injOn_logNormalMomentPerturbation`), so the lognormal law is not determinate.
@@ -544,7 +549,7 @@ of the polynomials; one such `z` gives all powers `(x − z)⁻ᵏ` and their co
 dense (Schmüdgen 2017, proof of Theorem 6.13 and Lemma 6.9, pp. 125–128).
 
 *Needs:* §§1.1, 1.4; SpecialFunctionsOrthogonalPolynomialsGeneral §9.1 (associated polynomials as
-integrals); Mathlib Bessel's inequality in `L²`.
+integrals); Mathlib Bessel's inequality `Orthonormal.tsum_inner_products_le`.
 
 ### 4.4 The von Neumann solutions
 
@@ -556,24 +561,24 @@ integrals); Mathlib Bessel's inequality in `L²`.
   and a solution has dense polynomials exactly when its transform is one of these (Schmüdgen 2017,
   Theorem 6.23, pp. 134–135, and Theorem 7.6, p. 149; Schmüdgen 2012, Corollary 16.27 and
   Theorem 16.28, p. 382).
-- Target in prose: the maximal domain is the direct sum of the domain of the closure of the
-  minimal operator and the span of `p₀, q₀` (Schmüdgen 2017, Lemma 6.22, p. 134); the self-adjoint
-  extensions in `ℓ²` are exactly the restrictions `Tₜ` of `T_max` to the closure domain plus
-  `ℂ(q₀ + tp₀)`, and `ℂp₀` for `t = ∞` (Theorem 6.23, p. 134); and for a von Neumann solution `μ`
-  and nonreal `z, w`, `I_μ(z) = −(A(z, w) + I_μ(w)C(z, w))/(B(z, w) + I_μ(w)D(z, w))`
-  (Proposition 7.5, p. 148). The identity fails for other solutions: for the lognormal law at
-  `z = 0.5 + i`, `w = −1 + 0.5i` the left side is `0.2056486242 + 0.6470315977i` and the right
-  side `0.2038333901 + 0.7395898734i`.
+- Target in prose: the maximal domain is the direct sum of the domain of the closure of the minimal
+  operator and the span of the sequences `p = p_z`, `q = q_z` at `z = 0` (Schmüdgen 2017,
+  Lemma 6.22, p. 134); the self-adjoint extensions in `ℓ²` are exactly the restrictions `Tₜ` of
+  `T_max` to the closure domain plus `ℂ(q + tp)`, and `ℂp` for `t = ∞` (Theorem 6.23, p. 134); and
+  for a von Neumann solution `μ` and nonreal `z, w`,
+  `I_μ(z) = −(A(z, w) + I_μ(w)C(z, w))/(B(z, w) + I_μ(w)D(z, w))` (Proposition 7.5, p. 148). The
+  identity fails for other solutions: for the lognormal law at `z = 0.5 + i`, `w = −1 + 0.5i` the
+  left side is `0.2056486242 + 0.6470315977i` and the right side `0.2038333901 + 0.7395898734i`.
 
-*Proof route.* Lemma 6.22 from 2.2 and 2.3 (deficiency `(1, 1)`, `T_max p₀ = 0`,
-`T_max q₀ = e₀`); Theorem 6.23 by the boundary form `W(ū, v)_∞` of 2.2 restricted to the
-two-dimensional quotient, with UnboundedOperators §4.3 (UO-D02) for the count of extensions. The
-transform formula: Proposition 7.5 from Proposition 5.21, Parseval in `L²(μ_t)` (the `pₙ` are an
-orthonormal basis there since `μ_t` is a von Neumann solution) and 1.3, then `w = iy → 0` with
-`I_{μ_t}(iy) → t` (Schmüdgen 2017, Lemma 6.24, p. 135) and 4.2 for the denominators. The criterion:
-von Neumann solutions are the spectral measures of the `Tₜ` by 3.1 and the unitary
-`ℓ² → L²(μ)` of a von Neumann solution (Definition 6.4, p. 123), and the transform determines the
-measure.
+*Proof route.* Lemma 6.22 from 2.2 and 2.3 (deficiency `(1, 1)`, and for `p = p_z`, `q = q_z` at
+`z = 0`, `T_max p = 0` and `T_max q = e₀`); Theorem 6.23 by the boundary form `W(ū, v)_∞` of 2.2
+restricted to the two-dimensional quotient, with UnboundedOperators §4.3 (UO-D02) for the count of
+extensions. The transform formula: Proposition 7.5 from Proposition 5.21, Parseval in `L²(μ_t)` (the
+`pₙ` are an orthonormal basis there since `μ_t` is a von Neumann solution) and 1.3, then
+`w = iy → 0` with `I_{μ_t}(iy) → t` (Schmüdgen 2017, Lemma 6.24, p. 135) and 4.2 for the
+denominators. The criterion: von Neumann solutions are the spectral measures of the `Tₜ` by 3.1 and
+the unitary `ℓ² → L²(μ)` of a von Neumann solution (Definition 6.4, p. 123), and the transform
+determines the measure.
 
 *Needs:* §§2.2–2.3, 3.1, 4.1–4.3; [UnboundedOperators][UO] §4.3 (UO-D02); Tau Ceti
 `ext_of_resolventTransform`.
@@ -622,8 +627,7 @@ case `n = 0` gives `y |F(iy)|` bounded, which forces `b = 0`, `∫ (1 + x²) dρ
 `dμ = (1 + x²)dρ`: `Im F(iy)/y → 0` gives `b = 0`; `y Im F(iy) = ∫ y²(1 + x²)/(x² + y²) dρ` bounded
 gives `∫ (1 + x²) dρ < ∞` by monotone convergence; then `(1 + xz)/(x − z) = (1 + x²)/(x − z) − x`
 turns the representation into `I_μ(z)` plus a constant, which vanishes since `F(iy) → 0` (Schmüdgen
-2017, Theorem A.14, p. 503, stated there without proof; formalized in Tau Ceti main after the pin as
-the resolvent case of the finite-measure Herglotz representation). The even-order conditions then
+2017, Theorem A.14, p. 503, stated there without proof). The even-order conditions then
 give `∫ x²ⁿ dμ = s₂ₙ` by monotone convergence, (7.14), and the odd-order ones the remaining moments
 (Schmüdgen 2017, pp. 154–155).
 
@@ -686,11 +690,16 @@ half-plane by Lemma 7.11, so it is a Pick function.
   `7.3890560989 = e²`, as they must be.
 - Negative control for the indeterminacy hypothesis: for the Gaussian, `∑ pₙ(i)pₙ(0)` diverges,
   `tsum` is `0`, and `nevD = 0` everywhere, so `nevD_ne_zero` fails without it.
-- For the Gaussian the junk values `A = 0`, `B = −1`, `C = 1`, `D = 0` still satisfy
-  `AD − BC = 1`.
+- For the Gaussian none of the four series is absolutely summable at `z ≠ 0` (on the real line
+  `|pₙ(x)|` is of order `n^(−1/4)` by the Hermite asymptotics; tested at
+  `z = 0.3, 1, −2.5, 2 + i, 0.1i`): the partial sums of the absolute values at
+  `z = 0.3` are `12.0, 23.8, 46.3` (for `nevD`) at `500, 2000, 8000` terms, growing like `√N` on the
+  real line, and exponentially off it (`4.2·10⁹, 2.2·10¹⁹, 5.9·10³⁸` at `z = 2 + i`). So `A = 0`,
+  `B = −1`, `C = 1`, `D = 0` at every `z`, and these junk values still satisfy `AD − BC = 1`.
 
-*Dependencies:* Layers 1–3; [UnboundedOperators][UO] §4.3; Tau Ceti Pick functions and resolvent
-transforms; SpecialFunctionsOrthogonalPolynomialsGeneral §4.3, §9.1.
+*Dependencies:* Layers 1–3 (the Weyl inequality of 4.3 needs Layer 1 only, and Layer 2 uses it);
+within the layer, 4.5 uses 4.7, which does not use 4.5; [UnboundedOperators][UO] §4.3; Tau Ceti Pick
+functions and resolvent transforms; SpecialFunctionsOrthogonalPolynomialsGeneral §4.3, §9.1.
 
 ## Downstream consumers
 
@@ -743,18 +752,13 @@ Owned here:
 - Formalized in Tau Ceti and consumed, not restated: moment determinacy under an exponential
   moment and for compact support, the lognormal counterexample, Stieltjes inversion and the
   asymptotic expansion of resolvent transforms, and the Nevanlinna representation of Pick functions
-  (see *Exact supplier contracts*). Formalized in Tau Ceti main after the pin, and named here
-  only: the predicate `IsMomentDeterminate` (of which `Suggested.lean` carries a verbatim local
-  copy), the spectral measure of a self-adjoint partial linear map, Tau Ceti's own finite Jacobi
-  matrices and their characteristic polynomials, the three-term recurrence polynomials, the
-  corecursive polynomials and their Casoratian (the same definitions as the local copies), the
-  J-fraction, the deficiency-subspace API, and the finite-measure case of the Herglotz
-  representation used in 4.6.
-- Finite Jacobi matrices and their inverse spectral problems belong to an open proposal on finite
-  Jacobi matrices, and Lanczos' method as Gauss quadrature to
+  (see *Exact supplier contracts*). The predicate `IsMomentDeterminate` is Tau Ceti's but not at
+  the pinned revision; `Suggested.lean` carries a verbatim local copy.
+- Finite Jacobi matrices and their inverse spectral problems belong to the roadmap
+  FiniteJacobiMatricesAndInverseSpectralProblems, and Lanczos' method as Gauss quadrature to
   [KrylovMethodsAndOrthogonalPolynomials][KRY]; nothing passes between them and this roadmap.
-- Nevanlinna–Pick interpolation in the disc (Schur's algorithm) belongs to an open proposal on
-  Nevanlinna–Pick interpolation, which excludes moment problems on the line.
+- Nevanlinna–Pick interpolation in the disc (Schur's algorithm) belongs to the roadmap
+  NevanlinnaPickInterpolation, which excludes moment problems on the line.
 
 ## Exact supplier contracts
 
@@ -777,6 +781,8 @@ Owned here:
 - `Real.geom_mean_le_arith_mean_weighted` (`Mathlib/Analysis/MeanInequalities.lean`) and
   `Stirling.le_factorial_stirling` (`Mathlib/Analysis/SpecialFunctions/Stirling.lean`): AM–GM and
   `n! ≥ √(2πn)(n/e)ⁿ`. Used in §3.5.
+- `Orthonormal.tsum_inner_products_le` (`Mathlib/Analysis/InnerProductSpace/Orthonormal.lean`):
+  Bessel's inequality. Used in §4.3.
 
 ### From Tau Ceti
 
@@ -809,10 +815,12 @@ All at the pinned revision and `#check`ed in `Suggested.lean`.
 ### From other roadmaps
 
 - [SpecialFunctionsOrthogonalPolynomialsGeneral][GEN] §1.1 `monicThreeTerm` and §1.2
-  `corecursive` (verbatim local copies; used in §1.1); §3.3 the orthonormal recurrence
-  (§1.4); §3.4 the Jacobi matrix of a measure (§§3.3, 3.5); §4.3 the Christoffel function
-  (§4.5); §7.2 Favard's theorem (§1.4); §8.1 completeness
-  under an exponential moment (a Check of Layer 3).
+  `corecursive` (verbatim local copies; used in §1.1); §1.2 the Casoratian (§1.2); §2.5 the monic
+  extremal property (§1.4); §3.3 the orthonormal recurrence (§1.4); §3.4 the Jacobi matrix of a
+  measure (§§3.3, 3.5); §4.1 the Christoffel–Darboux identity (§1.3); §4.3 the Christoffel
+  function (§4.5); §7.1 the functional of a recurrence (§1.4); §7.2 Favard's theorem (§1.4); §8.1
+  completeness under an exponential moment (a Check of Layer 3); §9.1 the associated polynomials
+  as integrals (§4.3).
 - [UnboundedOperators][UO] Layer 1 (UO-A01, the spectral integral; §3.1), §4.1 (UO-D01, deficiency
   indices; §2.4) and §4.3 (UO-D02, extensions of symmetric operators; §§3.2, 4.4).
 - [SelfAdjointSpectralTheory][SAST] Part E, E.1 (SA-E01 the spectral measure of an unbounded
