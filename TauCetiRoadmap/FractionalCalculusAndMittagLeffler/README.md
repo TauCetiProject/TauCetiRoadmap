@@ -38,9 +38,10 @@ the two derivatives are built from it, the Mittag-Leffler function is then the e
 of the equations they define, and complete monotonicity comes last because it needs the
 Laplace-transform and Bernstein-function theory of Tau Ceti.
 
-The nearest roadmaps and library areas are these. Tau Ceti supplies the Riemann–Liouville
-integral and the Laplace-transform predicate used throughout, and the complete-monotonicity and
-Bernstein–Widder theory that Layer 6 uses. [AsymptoticExpansions](../AsymptoticExpansions/README.md)
+The nearest roadmaps and library areas are these. Tau Ceti defines the Riemann–Liouville
+integral and the Laplace-transform predicate used throughout (`Suggested.lean` carries verbatim
+copies of the two definitions), and supplies the complete-monotonicity and Bernstein–Widder
+theory that Layer 6 uses. [AsymptoticExpansions](../AsymptoticExpansions/README.md)
 §9.3 expands the same integral `I^μ f(x)` as `x → ∞`; nothing passes between the two roadmaps.
 [HardyHilbertAndCarlemanInequalities](../HardyHilbertAndCarlemanInequalities/README.md)
 §2.2 proves Hardy's inequality for `x^(−r) I^r f` in `L^p(0, ∞)`; Layer 1 here needs only the
@@ -48,9 +49,10 @@ Bernstein–Widder theory that Layer 6 uses. [AsymptoticExpansions](../Asymptoti
 [InfinitelyDivisibleLawsAndTriangularArrays][idl] §7.2 treats stable laws as limit laws; §6.1
 here builds the one-sided stable measure from Bernstein–Widder and uses nothing from it.
 [SpecialFunctionsBessel](../SpecialFunctionsBessel/README.md) leaves DLMF §10.46 aside; Layer 4
-here is its formula 10.46.3, the Mittag-Leffler function. The roadmap on second-kind integral
-equations solves weakly singular Volterra equations with continuous data; §5.2 here gives the
-explicit resolvent of the constant-coefficient Abel kernel for `L¹` data.
+here is its formula 10.46.3, the Mittag-Leffler function.
+[SecondKindIntegralEquations](../SecondKindIntegralEquations/README.md) §6.2 solves weakly
+singular Volterra equations with continuous data; §5.2 here gives the explicit resolvent of the
+constant-coefficient Abel kernel for `L¹` data.
 
 [Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
 `sorry`, the headlines below that carry a Lean name, each with every conclusion this README
@@ -146,11 +148,16 @@ everywhere identity holds everywhere; for continuous `f` both sides are continuo
   `‖I^μ f(x)‖ ≤ M x^μ / Γ(μ + 1)` on `[0, T]` (Diethelm, proof of Theorem 2.2, p. 15, for the
   continuity; the bound is the proof route below).
 
+- Target in prose: the power rule `I^μ t^β = Γ(β + 1)/Γ(β + μ + 1) x^(β+μ)` for `μ > 0`,
+  `β > −1` and `x > 0` (Diethelm, Example 2.1, p. 20).
+
 *Proof route.* Substitute `t = x u`: `I^μ f(x) = x^μ Γ(μ)⁻¹ ∫₀¹ (1 − u)^(μ−1) f(x u) du`, which is
 continuous in `x` by dominated convergence with the integrable majorant `M (1 − u)^(μ−1)`; the
-bound is the same majorant with `∫₀¹ (1 − u)^(μ−1) du = 1/μ` and `μ Γ(μ) = Γ(μ + 1)`.
+bound is the same majorant with `∫₀¹ (1 − u)^(μ−1) du = 1/μ` and `μ Γ(μ) = Γ(μ + 1)`. Power rule:
+the same substitution gives `x^(β+μ) Γ(μ)⁻¹ B(β + 1, μ)`, and
+`B(β + 1, μ) = Γ(β + 1) Γ(μ)/Γ(β + μ + 1)` (`Complex.Gamma_mul_Gamma_eq_betaIntegral`).
 
-*Needs:* Mathlib dominated convergence.
+*Needs:* Mathlib dominated convergence and the Beta integral.
 
 ### 1.3 The Laplace rule
 
@@ -161,12 +168,19 @@ bound is the same majorant with `∫₀¹ (1 − u)^(μ−1) du = 1/μ` and `μ 
   `Re w > 0` and `Re s > 0` (Diethelm, Example D.1 (b), p. 231, for real `w` and `s`). Route: both
   sides are analytic in `s` on the half-plane and agree for real `s > 0` by
   `Complex.integral_cpow_mul_exp_neg_mul_Ioi`.
+- Target in prose: the Laplace rule for derivatives. If `f` is continuous on `[0, ∞)` with
+  derivative `f′` at every `t > 0`, `HasLaplace f s F` and `t ↦ e^(−st) f′(t)` is integrable on
+  `(0, ∞)`, then `HasLaplace f′ s (s F − f(0))` (Diethelm, Theorem D.11 (d), p. 231). Route:
+  `(e^(−st) f(t))′ = e^(−st) f′(t) − s e^(−st) f(t)` is integrable on `(0, ∞)`, so `e^(−st) f(t)`
+  has a limit at `∞`, which is `0` because `e^(−st) f` is integrable
+  (`MeasureTheory.tendsto_zero_of_hasDerivAt_of_integrableOn_Ioi`); integrate by parts
+  (`MeasureTheory.integral_Ioi_mul_deriv_eq_deriv_mul`).
 
 *Proof route.* `I^α f` is the convolution on `(0, ∞)` of `f` with `g(t) = t^(α−1)/Γ(α)`, whose
 Laplace transform is `s^(−α)` for `Re s > 0`. Tonelli applied to `e^(−t Re s) |f| * g` gives
 the integrability, and Fubini on `0 < u < t` gives the value.
 
-*Needs:* 1.1, the complex power rule above; Mathlib Fubini,
+*Needs:* 1.1, the complex power rule above; Mathlib Fubini, integration by parts on `(0, ∞)`,
 `Complex.integral_cpow_mul_exp_neg_mul_Ioi` (real `s` only) and the identity theorem for analytic
 functions.
 
@@ -180,16 +194,21 @@ functions.
   `1.1768851872…`; at `μ = 1/2`, `x = 1` the value is `2/√π = 1.1283791670…`.
 - The semigroup law at `μ = 0.3`, `ν = 0.5`, `g(t) = e^t cos 3t`, `x = 1.2`: both sides are
   `−1.2237344772…`.
-- The power rule (Tau Ceti, see *Scope and ownership*)
+- The power rule of §1.2
   `I^μ t^β = Γ(β + 1)/Γ(β + μ + 1) x^(β+μ)` at `μ = 0.3`, `β = −0.4`, `x = 1.2`: both sides are
   `1.3683771322…`.
-- The Laplace rule at `α = 0.4`, `f = cos`, `s = 1.5 + 0.8i`: `𝓛[I^α cos](s) = s^(−0.4) s/(s² + 1)`
-  (quadrature agrees to `10⁻⁵`, see the notes).
+- The Laplace rule at `α = 0.4`, `f = cos`, `s = 1.5 + 0.8i`: `𝓛[I^α cos](s)`, by quadrature of
+  `e^(−st) I^α cos(t)` over `(0, ∞)` with `I^α cos` from the incomplete Gamma function, and
+  `s^(−0.4) s/(s² + 1)` are both `0.3492381997… − 0.1684997980…i`.
+- The Laplace rule for derivatives at `f = cos`, `s = 1.5 + 0.8i`: `𝓛[−sin](s)` and
+  `s 𝓛[cos](s) − 1` are both `−0.2076025485… + 0.1908988952…i`. Negative control: without the
+  term `− f(0)` the right side is `0.7923974515… + 0.1908988952…i`.
 
 ### Dependencies
 
-Mathlib's Fubini–Tonelli, dominated convergence, the Beta and Gamma integrals; Tau Ceti's
-`fractionalIntegral` and `HasLaplace` (local copies).
+Mathlib's Fubini–Tonelli, dominated convergence, integration by parts on `(0, ∞)`, the Beta and
+Gamma integrals; Tau Ceti's definitions `fractionalIntegral` and `HasLaplace` (verbatim copies in
+`Suggested.lean`).
 
 ## Layer 2: The Riemann–Liouville derivative
 
@@ -206,12 +225,12 @@ Mathlib's Fubini–Tonelli, dominated convergence, the Beta and Gamma integrals;
   p. 28; Gorenflo–Kilbas–Mainardi–Rogosin, (E.3.9), p. 335).
 
 *Proof route.* Integer order: `I^1 f = ∫₀^x f` and the fundamental theorem of calculus give
-`D^(n+1) I^1 f = D^n f` on `(0, ∞)`. Power rule: Tau Ceti's power rule for `I^(m−α)` gives
+`D^(n+1) I^1 f = D^n f` on `(0, ∞)`. Power rule: the power rule of §1.2 for `I^(m−α)` gives
 `Γ(β + 1)/Γ(β + 1 + m − α) x^(β+m−α)`, and `m` derivatives multiply by the falling factorial
 `Γ(β + 1 + m − α)/Γ(β + 1 − α)`, which is `0` exactly when `β + 1 − α` is a non-positive
 integer.
 
-*Needs:* 1.1; Tau Ceti's power rule for `fractionalIntegral`.
+*Needs:* 1.1, 1.2 (the power rule).
 
 ### 2.2 Inverse laws
 
@@ -256,8 +275,8 @@ functions.
 
 ### Dependencies
 
-Layer 1; Mathlib's `iteratedDeriv`, Lebesgue differentiation and absolutely continuous functions;
-Tau Ceti's power rule for `fractionalIntegral`.
+Layer 1; Mathlib's `iteratedDeriv`, Lebesgue differentiation and absolutely continuous
+functions.
 
 ## Layer 3: The Caputo derivative
 
@@ -319,11 +338,11 @@ Taylor's formula.
   p. 338, case `m = 1`).
 
 *Proof route.* By §3.1, `D_*^α f = I^(m−α) f^(m)`, so §1.3 gives `s^(α−m) 𝓛[f^(m)]`, and the
-Laplace rule for the `m`-th derivative (Tau Ceti, see *Scope and ownership*, applied `m` times)
+Laplace rule for derivatives of §1.3, applied `m` times,
 gives `s^m F − ∑ s^(m−1−k) f^(k)(0)`. For `α = m`, `D_*^m f = f^(m)` on `(0, ∞)` and the second
 step alone suffices.
 
-*Needs:* 1.3, 3.1; the Laplace rule for derivatives (formalized in Tau Ceti).
+*Needs:* 1.3 (with the Laplace rule for derivatives), 3.1.
 
 **Checks.**
 
@@ -339,12 +358,13 @@ step alone suffices.
 - The relation of §3.1 at `α = 0.6` and `x = 1.2` gives the same value `1.2117325417…`.
 - At integer order `caputoDeriv 1 f = f'` on `(0, ∞)` for `f ∈ C¹[0, ∞)`: `D^1 [f − f(0)] = f'`.
 - The Laplace rule at `α = 1.6`, `f = cos`, `s = 1.5 + 0.8i`:
-  `s^1.6 · s/(s² + 1) − s^0.6` (quadrature to `10⁻⁵`).
+  `s^1.6 · s/(s² + 1) − s^0.6` and the quadrature of `e^(−st) D_*^1.6 cos(t)`, where
+  `D_*^1.6 cos = −I^0.4 cos`, are both `−0.3492381997… + 0.1684997980…i`.
 
 ### Dependencies
 
-Layers 1 and 2; Mathlib's Taylor formula and `iteratedDerivWithin`; the Laplace rule for
-derivatives.
+Layers 1 and 2 (with the Laplace rule for derivatives of §1.3); Mathlib's Taylor formula and
+`iteratedDerivWithin`.
 
 ## Layer 4: The Mittag-Leffler function
 
@@ -557,15 +577,16 @@ Layers 1–4.
   (`TauCeti.isBernsteinFunction_rpow` scaled by `λ`) by
   `TauCeti.IsContinuousCompletelyMonotoneOnIoi.comp_isBernsteinFunction`. Positivity: a Laplace
   transform of a nonzero measure is positive.
-- Target in prose (tools of complete monotonicity on `[0, ∞)`, none of them in Tau Ceti):
-  (i) if `f` is `TauCeti.IsCompletelyMonotone`, so is `−f′`, by shifting the index in the sign
-  condition; (ii) if `f(x) = ∫ g_u(x) dρ(u)` for a finite measure `ρ` and each `g_u` is
-  completely monotone on `[0, ∞)`, with every derivative `g_u^(n)` dominated on `[0, ∞)` by an
-  integrable function of `u`, then `f` is completely monotone, by differentiation under the
-  integral sign; (iii) the Laplace transform `x ↦ ∫ e^(−xp) dν(p)` of a finite measure on `ℝ≥0`
-  whose moments `∫ p^n dν` are all finite is completely monotone on `[0, ∞)`, smooth up to `0`, by
-  (ii) with the dominating functions `p^n` (Schilling–Song–Vondraček, Theorem 1.4, p. 3, gives the
-  open half-line).
+- Target in prose (the mixture tool of complete monotonicity on `[0, ∞)`): if
+  `f(x) = ∫ g_u(x) dρ(u)` for a finite measure `ρ` and each `g_u` is completely monotone on
+  `[0, ∞)`, with every derivative `g_u^(n)` dominated on `[0, ∞)` by an integrable function of
+  `u`, then `f` is completely monotone on `[0, ∞)`, by differentiation under the integral sign.
+  The two other tools the routes use are Tau Ceti's: the negative derivative within `[0, ∞)` of a
+  `TauCeti.IsCompletelyMonotone` function is `TauCeti.IsCompletelyMonotone`
+  (`TauCeti.IsCompletelyMonotone.neg_derivWithin`), and the Laplace transform
+  `x ↦ ∫ e^(−xp) dν(p)` of a measure `ν` on `ℝ≥0` whose moments `∫ p^n dν` are all finite is
+  `TauCeti.IsCompletelyMonotone`, smooth up to `0`
+  (`TauCeti.isCompletelyMonotone_laplaceTransform_of_moments`).
 
 *Proof route.* Pollard's argument. For `0 < α < 1`, `t ↦ exp(−t^α)` is continuous and completely
 monotone on `(0, ∞)` (`TauCeti.isContinuousCompletelyMonotoneOnIoi_exp_neg_mul_rpow`), so by
@@ -574,13 +595,15 @@ of a probability measure `σ_α`, the one-sided stable law. From
 `s^(−q) = Γ(q)⁻¹ ∫₀^∞ u^(q−1) e^(−us) du` and Tonelli, `∫ s^(−q) dσ_α = Γ(q/α + 1)/Γ(q + 1)`;
 at `q = αk` this is `k!/Γ(αk + 1)`. Let `ν` be the image of `σ_α` under `s ↦ s^(−α)`. Its moments
 are `k!/Γ(αk + 1)`, so `∫ e^(xp) dν(p) = E_α(x) < ∞` for `x ≥ 0` by monotone convergence, and
-dominated convergence gives `∫ e^(−xp) dν(p) = ∑ (−x)^k/Γ(αk + 1) = E_α(−x)`. Tool (iii) gives
-complete monotonicity on `[0, ∞)`. For `α = 1`, `ν = δ₁`. The moments `k!/Γ(αk + 1)` come from
+dominated convergence gives `∫ e^(−xp) dν(p) = ∑ (−x)^k/Γ(αk + 1) = E_α(−x)`.
+`TauCeti.isCompletelyMonotone_laplaceTransform_of_moments` gives complete monotonicity on
+`[0, ∞)`. For `α = 1`, `ν = δ₁`. The moments `k!/Γ(αk + 1)` come from
 this route; Gorenflo–Kilbas–Mainardi–Rogosin state the complete monotonicity and the density,
 not the moments.
 
-*Needs:* 4.1, tool (iii); Tau Ceti's Bernstein functions, composition theorem and
-Bernstein–Widder; Mathlib's dominated and monotone convergence.
+*Needs:* 4.1; Tau Ceti's `TauCeti.isCompletelyMonotone_laplaceTransform_of_moments`, Bernstein
+functions, composition theorem and Bernstein–Widder; Mathlib's dominated and monotone
+convergence.
 
 ### 6.2 Two parameters
 
@@ -589,15 +612,18 @@ Bernstein–Widder; Mathlib's dominated and monotone convergence.
   (Gorenflo–Kilbas–Mainardi–Rogosin, §4.10.2, pp. 85–86, and Lemma 4.26, p. 86).
 
 *Proof route.* For `β = α`: `E_{α,α}(−x) = −α d/dx E_α(−x)` by the second recurrence of §4.1, and
-the negative derivative of a completely monotone function is completely monotone (tool (i) of
-§6.1). For `β > α`:
+the negative derivative of a completely monotone function is completely monotone
+(`TauCeti.IsCompletelyMonotone.neg_derivWithin`; on `(0, ∞)` the derivative within `[0, ∞)` is
+the derivative). For `β > α`:
 `E_{α,β}(−x) = Γ(β − α)⁻¹ ∫₀¹ (1 − u)^(β−α−1) u^(α−1) E_{α,α}(−x u^α) du`
 (Gorenflo–Kilbas–Mainardi–Rogosin, Lemma 4.26, p. 86, which is §4.3 at `λ = −x`, `t = 1`), a
-mixture with nonnegative weights of completely monotone functions of `x` (tool (ii) of §6.1). The
+mixture with nonnegative weights of completely monotone functions of `x` (the mixture tool of
+§6.1). The
 domination: `E_{α,α}(−y) = α ∫ p e^(−yp) dν(p)` with `ν` from §6.1, so for `u ∈ (0, 1]` and
 `x ≥ 0`, `|d^n/dx^n E_{α,α}(−x u^α)| ≤ α ∫ p^(n+1) dν = α (n + 1)!/Γ(α(n + 1) + 1)`.
 
-*Needs:* 4.1, 4.3, 6.1 (headline and tools (i), (ii)).
+*Needs:* 4.1, 4.3, 6.1 (headline and the mixture tool); Tau Ceti's
+`TauCeti.IsCompletelyMonotone.neg_derivWithin`.
 
 ### 6.3 The spectral density
 
@@ -610,16 +636,30 @@ domination: `E_{α,α}(−y) = α ∫ p e^(−yp) dν(p)` with `ν` from §6.1, 
   half-plane `Re s > 0` for `0 < α ≤ 1` (Diethelm, Theorem 4.5, p. 72, for the formula; the
   half-plane is this route's). Route: `E_α(−t^α)` lies in
   `(0, 1]` by §6.1, so both sides are analytic on `Re s > 0`, and they agree on `Re s > 1` by §4.3.
+- Target in prose: the Stieltjes form of the density, `∫₀^∞ K_α(r)/(s + r) dr = s^(α−1)/(s^α + 1)`
+  for `0 < α < 1` and `s > 0`. Route: `G(z) = z^(α−1)/(z^α + 1)` is
+  holomorphic on the slit plane `ℂ \ (−∞, 0]`, which is star-convex about `1`, is `O(|z|^(−1))`
+  at `∞` and `O(|z|^(α−1))` at `0`; apply the residue theorem to `G(z)/(z − s)`, whose only pole
+  in the slit plane is `s`, with residue `G(s)`, on the contour formed by two circles of radii
+  `ε < s < R` and two rays at angles `±(π − δ)`, which is null-homologous in the slit plane and
+  winds once around `s`; let `δ → 0`, `ε → 0`, `R → ∞`, and the two rays give
+  `∫₀^∞ (−π⁻¹ Im G(r e^(iπ)))/(s + r) dr` with `−π⁻¹ Im G(r e^(iπ)) = K_α(r)`.
 
 *Proof route.* By §4.3 the Laplace transform of `E_α(−t^α)` is `s^(α−1)/(s^α + 1)`. Deform the
 Bromwich inversion contour to the Hankel path around the negative real axis: the integrand has
 no poles off the axis for `0 < α < 1` (the zeros of `s^α + 1` lie at `|arg s| = π/α > π`), and the
 jump across the cut gives `K_α(r) = −π⁻¹ Im [s^(α−1)/(s^α + 1)]_{s = r e^(iπ)}`. Alternatively,
 verify the Laplace transform of the right-hand side, `∫₀^∞ K_α(r)/(s + r) dr = s^(α−1)/(s^α + 1)`
-for `s > 0`, by a contour integral, and use uniqueness of the Laplace transform.
+for `s > 0` (the Stieltjes form above, by Tonelli), and use uniqueness of the Laplace transform:
+the finite measures `e^(−2t) E_α(−t^α) dt` and `e^(−2t) (∫₀^∞ e^(−rt) K_α(r) dr) dt` on `ℝ≥0` have
+the same Laplace transform at every `n ∈ ℕ` (both are the value at `s = n + 2` of the formula of
+§4.3), so they are equal (`TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq`), and the
+two continuous densities agree at every `t > 0`.
 
-*Needs:* 4.3, 6.1 (for the prose target); Mathlib's uniqueness of the Laplace transform (Fourier
-injectivity) and the residue theorem on a keyhole contour or the Mellin–Barnes integral.
+*Needs:* 4.3, 6.1 (for the prose target); Tau Ceti's
+`TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq`,
+`TauCeti.Contour.classicalResidueTheorem_nullHomologous` and
+`TauCeti.Contour.isNullHomologous_of_starConvex`; Mathlib's Tonelli theorem.
 
 **Checks.**
 
@@ -644,6 +684,9 @@ injectivity) and the residue theorem on a keyhole contour or the Mellin–Barnes
 - The spectral density is normalised: `∫₀^∞ K_α = 1` at `α = 0.3, 0.4, 0.5, 0.8`, matching
   `E_α(0) = 1`.
 - §6.3 at `α = 0.3`, `t = 1`: both sides are `0.4565944083…`.
+- The Stieltjes form of §6.3: at `α = 0.5`, `s = 2` both sides are `0.2928932188…`
+  (`= 1 − 1/√2`); at `α = 0.8`, `s = 1.5` both are `0.3869262613…`; at `α = 0.3`, `s = 0.7` both
+  are `0.6761069621…`.
 - §6.3 at `α = 0.5`, `t = 1`: both sides are `E_{1/2}(−1) = 0.4275835761…`.
 - The Laplace transform of `E_{1/2}(−t^(1/2)) = e^t erfc(√t)` at `s = 1` is
   `∫₀^∞ erfc(√t) dt = 1/2 = s^(−1/2)/(s^(1/2) + 1)`, a point covered by the prose target of §6.3
@@ -651,8 +694,8 @@ injectivity) and the residue theorem on a keyhole contour or the Mellin–Barnes
 
 ### Dependencies
 
-Layers 4 and 5; Tau Ceti's completely monotone functions, Bernstein functions and
-Bernstein–Widder theorem.
+Layers 4 and 5; Tau Ceti's completely monotone functions, Bernstein functions, Bernstein–Widder
+theorem and residue theorem.
 
 ## Downstream consumers
 
@@ -661,8 +704,9 @@ Bernstein–Widder theorem.
 - Renewal theory with heavy-tailed waiting times uses `E_α(−λ t^α)` as the survival function of
   the Mittag-Leffler distribution; its complete monotonicity (§6.1) makes it a mixture of
   exponentials.
-- Abel's integral equation and the weakly singular Volterra equations of the roadmap on
-  second-kind integral equations have the resolvent of §5.2 as their constant-coefficient case.
+- Abel's integral equation and the weakly singular Volterra equations of
+  [SecondKindIntegralEquations](../SecondKindIntegralEquations/README.md) §6.2 have the resolvent
+  of §5.2 as their constant-coefficient case.
 
 ## Scope and ownership
 
@@ -674,23 +718,25 @@ Owned here:
 
 - the Riemann–Liouville derivative `riemannLiouvilleDeriv`, the Caputo derivative `caputoDeriv`
   and the Mittag-Leffler function `mittagLeffler`;
-- the semigroup, continuity and Laplace theorems for the Riemann–Liouville integral (Layer 1),
-  which Tau Ceti defines but does not prove;
+- the semigroup, continuity, power and Laplace theorems for the Riemann–Liouville integral and
+  the Laplace rule for derivatives (Layer 1);
 - the calculus of the two derivatives (Layers 2 and 3), the function theory of `E_{α,β}`
   (Layer 4), the linear equations (Layer 5) and complete monotonicity (Layer 6).
 
 **Not owned here.**
 
-- Formalized in Tau Ceti and not restated: the definition of the Riemann–Liouville integral with
-  its power rule `I^μ t^β = Γ(β + 1)/Γ(β + μ + 1) x^(β+μ)` and its linearity
-  (`TauCeti/Analysis/MellinTransform/FractionalIntegral.lean`), the Laplace-transform predicate
-  with the Laplace rules for derivatives and for `e^(wt)`
-  (`TauCeti/Analysis/LaplaceTransform/Basic.lean` and `Elementary.lean`), and the real series of
-  `e^(x²) erfc(x)` (`TauCeti/Analysis/SpecialFunctions/Erf/`). `Suggested.lean` carries local
-  copies of the two definitions with their bodies verbatim, and an implementation uses the Tau
-  Ceti declarations.
-- Formalized in Tau Ceti at the pin and consumed: completely monotone functions, Bernstein
-  functions and the Bernstein–Widder theorem (see *Exact supplier contracts*).
+- The definitions of the Riemann–Liouville integral (`fractionalIntegral`) and of the
+  Laplace-transform predicate (`HasLaplace`) are Tau Ceti's and are not restated: `Suggested.lean`
+  carries verbatim copies so that it compiles against the pinned Tau Ceti, and an implementation
+  uses the Tau Ceti declarations. The linearity of `I^μ`, the power rule of §1.2, the Laplace
+  rules for derivatives and for `e^(wt)`, and the real series of `e^(x²) erfc(x)` are also
+  formalized in Tau Ceti; the prose targets of §§1.2 and 1.3 that state the power rule and the
+  Laplace rule for derivatives are discharged by that formalization.
+- Formalized in Tau Ceti at the pin and consumed: completely monotone functions with their
+  closure under negative derivatives, the complete monotonicity of Laplace transforms of measures
+  with finite moments and the uniqueness of Laplace transforms of finite measures, Bernstein
+  functions, the Bernstein–Widder theorem, and the residue theorem (see *Exact supplier
+  contracts*).
 - [AsymptoticExpansions](../AsymptoticExpansions/README.md) §9.3 owns the asymptotic expansions of
   `I^μ f(x)` as `x → ∞` (DLMF 2.6.33–2.6.47).
 - [HardyHilbertAndCarlemanInequalities](../HardyHilbertAndCarlemanInequalities/README.md) §2.2
@@ -706,18 +752,23 @@ Owned here:
 - [SpecialFunctionsEiLiErfIncompleteGamma](../SpecialFunctionsEiLiErfIncompleteGamma/README.md)
   owns the complex `erfc` and the Faddeeva function; `E_{1/2}(z) = e^(z²) erfc(−z)` for complex
   `z` is not a target of either roadmap.
-- The roadmap on second-kind integral equations owns the general theory of weakly singular
-  Volterra equations with continuous data. §5.2 owns only the explicit resolvent of the
-  constant-coefficient kernel `λ (t − τ)^(α−1)/Γ(α)` with `L¹` data; unique solvability for
-  continuous data, which both give in the overlap, is stated there in general and here only as a
-  consequence of the resolvent.
+- [SecondKindIntegralEquations](../SecondKindIntegralEquations/README.md) §6.2 owns the general
+  theory of weakly singular Volterra equations with continuous data. §5.2 here owns only the
+  explicit resolvent of the constant-coefficient kernel `λ (t − τ)^(α−1)/Γ(α)` with `L¹` data;
+  unique solvability for continuous data, which both give in the overlap, is stated there in
+  general and here only as a consequence of the resolvent.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
 - `Complex.Gamma_mul_Gamma_eq_betaIntegral` (`Mathlib/Analysis/SpecialFunctions/Gamma/Beta.lean`):
-  `Γ(s) Γ(t) = Γ(s + t) B(s, t)` for `Re s, Re t > 0`. Used in §§1.1, 4.3.
+  `Γ(s) Γ(t) = Γ(s + t) B(s, t)` for `Re s, Re t > 0`. Used in §§1.1, 1.2, 4.3.
+- `MeasureTheory.integral_Ioi_mul_deriv_eq_deriv_mul` and
+  `MeasureTheory.tendsto_zero_of_hasDerivAt_of_integrableOn_Ioi`
+  (`Mathlib/MeasureTheory/Integral/IntegralEqImproper.lean`): integration by parts on `(a, ∞)`,
+  and a function with integrable derivative that is itself integrable on `(a, ∞)` tends to `0`
+  at `∞`. Used in §1.3.
 - `Complex.integral_cpow_mul_exp_neg_mul_Ioi`
   (`Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean`): `∫₀^∞ t^(a−1) e^(−rt) dt = Γ(a) r^(−a)`
   for complex `a` with `Re a > 0` and real `r > 0`. Used in §1.3.
@@ -744,8 +795,23 @@ Owned here:
 - `TauCeti.RepresentsLaplace` and `TauCeti.hausdorff_bernstein_widder_existsUnique`
   (`TauCeti/Analysis/CompletelyMonotone/Laplace/Representation.lean` and
   `TauCeti/Analysis/CompletelyMonotone/Bernstein/HausdorffBernsteinWidder.lean`, imported): a
-  completely monotone function on `[0, ∞)` is the Laplace transform of a unique finite measure on
-  `ℝ≥0`. Used in §6.1.
+  function continuous on `[0, ∞)` is completely monotone on `(0, ∞)` if and only if it is the
+  Laplace transform of a finite measure on `ℝ≥0`, which is then unique. Used in §6.1.
+- `TauCeti.isCompletelyMonotone_laplaceTransform_of_moments` and
+  `TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq`
+  (`TauCeti/Analysis/CompletelyMonotone/Laplace/Representation.lean`, imported): the Laplace
+  transform of a measure on `ℝ≥0` with all moments finite is `TauCeti.IsCompletelyMonotone`, and
+  two finite measures on `ℝ≥0` whose Laplace transforms agree at every natural number are equal.
+  Used in §§6.1 and 6.3.
+- `TauCeti.IsCompletelyMonotone.neg_derivWithin`
+  (`TauCeti/Analysis/CompletelyMonotone/Closure.lean`, imported): the negative derivative within
+  `[0, ∞)` of a completely monotone function is completely monotone. Used in §6.2.
+- `TauCeti.Contour.classicalResidueTheorem_nullHomologous`
+  (`TauCeti/Analysis/Contour/Residue/Cycle.lean`, imported) and
+  `TauCeti.Contour.isNullHomologous_of_starConvex`
+  (`TauCeti/Analysis/Contour/Winding/StarConvex.lean`, imported): the residue theorem for a
+  closed piecewise-`C¹` curve null-homologous in an open set, and null-homology of closed curves
+  in star-convex sets. Used in §6.3.
 - `TauCeti.isBernsteinFunction_rpow`, `TauCeti.IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction`
   and `TauCeti.isContinuousCompletelyMonotoneOnIoi_exp_neg_mul_rpow`
   (`TauCeti/Analysis/CompletelyMonotone/Bernstein/Power.lean` and `Composition.lean`, imported):
@@ -757,8 +823,8 @@ Owned here:
   (`TauCeti/Analysis/CompletelyMonotone/Laplace/Representation.lean` and `Composition.lean`,
   imported): a Laplace transform of a finite measure is continuous completely monotone on
   `(0, ∞)`, and composition with a Bernstein function preserves this. Used in §6.1.
-- Tau Ceti's `fractionalIntegral` and `HasLaplace` (local copies with verbatim bodies, see *Scope
-  and ownership*). Used throughout.
+- Tau Ceti's definitions `fractionalIntegral` and `HasLaplace`, carried in `Suggested.lean` as
+  verbatim copies (see *Scope and ownership*). Used throughout.
 
 ### From other roadmaps
 

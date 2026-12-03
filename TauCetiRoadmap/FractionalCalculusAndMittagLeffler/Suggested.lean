@@ -6,6 +6,9 @@ public import TauCeti.Analysis.CompletelyMonotone.Laplace.Representation
 public import TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder
 public import TauCeti.Analysis.CompletelyMonotone.Bernstein.Power
 public import TauCeti.Analysis.CompletelyMonotone.Composition
+public import TauCeti.Analysis.CompletelyMonotone.Closure
+public import TauCeti.Analysis.Contour.Residue.Cycle
+public import TauCeti.Analysis.Contour.Winding.StarConvex
 
 /-!
 # Fractional calculus and Mittag-Leffler functions: target signatures
@@ -18,28 +21,30 @@ targets of the same standing, stated there in prose with their locators or proof
 not stated here.
 
 The conventions of the README are used throughout. The Riemann–Liouville integral is Tau Ceti's
-`fractionalIntegral` and the Laplace-transform predicate is Tau Ceti's `HasLaplace`; both are
-copied verbatim below with docstrings naming their Tau Ceti modules, and an implementation uses
-the Tau Ceti declarations. Orders are real, the base point is `0`, and statements about
-derivatives are made at points `x > 0`. The Riemann–Liouville derivative uses the integer
-`⌊α⌋₊ + 1` and the Caputo derivative subtracts the Taylor polynomial of degree `⌈α⌉₊ - 1`, so
-both are defined at every order `α ≥ 0` without a case split. The Mittag-Leffler function has a
-real first parameter and a complex second parameter, and its reciprocal-Gamma coefficients use
-Mathlib's `Complex.Gamma`, which vanishes at the poles, so that `z ^ k / Complex.Gamma w` is the
-value `0` of `1/Γ` there. The definitions carry no `sorry`. The implementation namespace of the
-README is `TauCeti`; the prototypes live in this roadmap's namespace.
+`fractionalIntegral` and the Laplace-transform predicate is Tau Ceti's `HasLaplace`; both are copied
+verbatim below so that this file compiles against the pinned Tau Ceti, and an implementation uses
+the Tau Ceti declarations. Orders are real, the base point is `0`, and statements about derivatives
+are made at points `x > 0`. The Riemann–Liouville derivative uses the integer `⌊α⌋₊ + 1` and the
+Caputo derivative subtracts the Taylor polynomial of degree `⌈α⌉₊ - 1`, so both are defined at every
+order `α ≥ 0` without a case split. The Mittag-Leffler function has a real first parameter and a
+complex second parameter, and its reciprocal-Gamma coefficients use Mathlib's `Complex.Gamma`, which
+vanishes at the poles, so that `z ^ k / Complex.Gamma w` is the value `0` of `1/Γ` there. The
+definitions carry no `sorry`. The implementation namespace of the README is `TauCeti`; the
+prototypes live in this roadmap's namespace.
 
-Prose targets of the README (no Lean name): the commutativity `I^μ I^ν = I^ν I^μ`; the complex
-Laplace transform `Γ(w) s^(-w)` of `t^(w-1)` for `Re w, Re s > 0`; the composition
+Prose targets of the README (no Lean name): the commutativity `I^μ I^ν = I^ν I^μ`; the power
+rule `I^μ t^β = Γ(β + 1) / Γ(β + μ + 1) x^(β + μ)`; the complex Laplace transform `Γ(w) s^(-w)`
+of `t^(w-1)` for `Re w, Re s > 0`; the Laplace rule for derivatives; the composition
 `D^μ D^ν f = D^(μ+ν) f` for `f = I^(μ+ν) φ`; `I^α D^α f = f` for `f = I^α φ`; the Laplace rule
 for the Riemann–Liouville derivative of order in `(0, 1)`; the identity
 `E_α(λ t^α) = 1 + λ I^α[E_α(λ s^α)](t)`; the sum over roots of unity
 `∑_{h<m} E_{α,β}(z e^{2πih/m}) = m E_{mα,β}(z^m)`; the solution of the Caputo initial value
-problem of order `α ∈ (m - 1, m)` with `m` initial values; the three tools of complete
-monotonicity (the negative derivative, mixtures, and the Laplace transform of a finite measure
-with finite moments); the continuous complete monotonicity on `(0, ∞)` of the relaxation
-function `E_α(-λ t^α)`, `λ > 0`, for `0 < α ≤ 1`, with `0 < E_α(-x) ≤ 1`; and the Laplace
-transform of `E_α(-t^α)` on the whole half-plane `Re s > 0`.
+problem of order `α ∈ (m - 1, m)` with `m` initial values; the mixture tool of complete
+monotonicity (the negative derivative and the Laplace transform of a measure with finite moments
+are Tau Ceti's); the continuous complete monotonicity on `(0, ∞)` of the relaxation
+function `E_α(-λ t^α)`, `λ > 0`, for `0 < α ≤ 1`, with `0 < E_α(-x) ≤ 1`; the Laplace
+transform of `E_α(-t^α)` on the whole half-plane `Re s > 0`; and the Stieltjes form
+`∫₀^∞ K_α(r) / (s + r) dr = s^(α-1) / (s^α + 1)` of the spectral density.
 -/
 
 @[expose] public section
@@ -57,9 +62,9 @@ section Copies
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Verbatim copy of Tau Ceti's `TauCeti.fractionalIntegral`
-(`TauCeti/Analysis/MellinTransform/FractionalIntegral.lean`): the Riemann–Liouville fractional
-integral of order `μ` (DLMF 2.6.33), `I^μ g(x) = Γ(μ)⁻¹ ∫₀^x (x - t)^(μ - 1) g(t) dt`. -/
+/-- Verbatim copy of Tau Ceti's definition `TauCeti.fractionalIntegral`, so that this file
+compiles against the pinned Tau Ceti: the Riemann–Liouville fractional integral of order `μ`
+(DLMF 2.6.33), `I^μ g(x) = Γ(μ)⁻¹ ∫₀^x (x - t)^(μ - 1) g(t) dt`. -/
 def fractionalIntegral (μ : ℝ) (g : ℝ → E) (x : ℝ) : E :=
   (Real.Gamma μ)⁻¹ • ∫ t in (0 : ℝ)..x, (x - t) ^ (μ - 1) • g t
 
@@ -69,11 +74,11 @@ section CopiesLaplace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [SMul ℂ E]
 
-/-- Verbatim copy of Tau Ceti's `TauCeti.HasLaplace`
-(`TauCeti/Analysis/LaplaceTransform/Basic.lean`):
-`HasLaplace f s z μ` asserts that `t ↦ Complex.exp (-s * t) • f t` is Bochner-integrable with
-respect to `μ` and has integral `z`. With the default measure `volume.restrict (Ioi 0)`, this is
-the one-sided Laplace transform `∫₀^∞ exp (-s t) • f t dt = z` at complex parameter `s`. -/
+/-- Verbatim copy of Tau Ceti's definition `TauCeti.HasLaplace`, so that this file compiles
+against the pinned Tau Ceti: `HasLaplace f s z μ` asserts that
+`t ↦ Complex.exp (-s * t) • f t` is Bochner-integrable with respect to `μ` and has integral `z`.
+With the default measure `volume.restrict (Ioi 0)`, this is the one-sided Laplace transform
+`∫₀^∞ exp (-s t) • f t dt = z` at complex parameter `s`. -/
 def HasLaplace (f : ℝ → E) (s : ℂ) (z : E) (μ : Measure ℝ := volume.restrict (Ioi 0)) : Prop :=
   Integrable (fun t : ℝ ↦ Complex.exp (-s * t) • f t) μ ∧
     ∫ t : ℝ, Complex.exp (-s * t) • f t ∂μ = z
@@ -415,6 +420,11 @@ end CompleteMonotonicity
 #check @TauCeti.IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction
 #check @TauCeti.IsContinuousCompletelyMonotoneOnIoi.comp_isBernsteinFunction
 #check @TauCeti.RepresentsLaplace.isContinuousCompletelyMonotoneOnIoi
+#check @TauCeti.IsCompletelyMonotone.neg_derivWithin
+#check @TauCeti.isCompletelyMonotone_laplaceTransform_of_moments
+#check @TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq
+#check @TauCeti.Contour.classicalResidueTheorem_nullHomologous
+#check @TauCeti.Contour.isNullHomologous_of_starConvex
 
 -- Mathlib, Gamma and Beta functions, Stirling's formula, Lebesgue differentiation, Taylor
 #check @Complex.Gamma_neg_nat_eq_zero
@@ -422,6 +432,8 @@ end CompleteMonotonicity
 #check @Real.convexOn_log_Gamma
 #check @Stirling.factorial_isEquivalent_stirling
 #check @Complex.integral_cpow_mul_exp_neg_mul_Ioi
+#check @MeasureTheory.integral_Ioi_mul_deriv_eq_deriv_mul
+#check @MeasureTheory.tendsto_zero_of_hasDerivAt_of_integrableOn_Ioi
 #check @IntervalIntegrable.ae_hasDerivAt_integral
 #check @AbsolutelyContinuousOnInterval.integral_deriv_eq_sub
 #check @taylor_integral_remainder
