@@ -107,16 +107,17 @@ everything that this needs, read from the READMEs:
   included, or alone with a dot or a letter) must be one the reader read there: as a need
   (followed when the unit reading it is in the goal), or set aside by a cue, at that very place.
   One that is not read is an error, which the check, `--fix` and `--stats` report, in a statement
-  outside every excluded layer, and only there. Inside an excluded layer the net looks only at the
-  statements that a unit of the goal reads, and what it finds there is a warning: `--stats` lists
-  it, the check and `--fix` print one line, and nothing fails. The comparison layers were written
-  before anything of the goal could need them, and the periodic job on the main branch must not
-  fail because one of their sections becomes needed; a warning may be imprecise (it does not know
-  what the reader ignores, such as a unit's need of the layer that holds it). The net reads the
-  text as it shows (emphasis, code font and links left out, signs in any case) and takes no number
-  of a paper for a roadmap's (`Theorem 2.1`, `Lee I §2.2`). The reader and the net are a lint,
-  not a proof: they read English by rules of thumb, catch the ordinary ways such a dependency
-  gets written and are known to err both ways;
+  outside every excluded layer, and only there. Inside an excluded layer the net looks only at what
+  a unit of the goal reads there: the lines, headings aside, of the statements it reads that lie in
+  the excluded layers that hold it, wherever the statement starts. What it finds there is a
+  warning: `--stats` lists it, the check and `--fix` print one line, and nothing fails. The
+  comparison layers were written before anything of the goal could need them, and the periodic
+  job on the main branch must not fail because one of their sections becomes needed; a warning
+  may be imprecise (it does not know what the reader ignores, such as a unit's need of the layer
+  that holds it). The net reads the text as it shows (emphasis, code font and links left out,
+  signs in any case) and takes no number of a paper for a roadmap's (`Theorem 2.1`, `Lee I §2.2`).
+  The reader and the net are a lint, not a proof: they read English by rules of thumb, catch the
+  ordinary ways such a dependency gets written and are known to err both ways;
   `.github/scripts/README.md` lists what they are known to miss and to report wrongly. A fenced
   code block in a statement is an example: neither reads it.
 - An item is named `<Roadmap>.<id>` (`<Roadmap>.Layer<k>` for a layer) from its README
@@ -2472,9 +2473,8 @@ class Goal:
             on what it does not read there, `find_unread`). A reference to a lettered layer counts only when
             the layer lies outside the goal."""
             rm = u.roadmap
-            no = bisect.bisect_right(rm.readme.starts, a)
-            if self.excluded_line(rm, no) and not self.excluded_line(rm, no, u):
-                self.read_inside.add((rm.name, a))         # for the net: a statement of the goal in such a layer
+            if self.excluded(u):          # for the net: it reads the lines of the statement in the layers that hold it
+                self.read_inside[(rm.name, a)].add(u)
             out = []
             for clause in rm.statements[(source, a)]:
                 rank = 1 if first_ranked and clause.sentence == 0 else 2
@@ -2576,7 +2576,8 @@ class Goal:
 
         recording = True                          # a unit of the goal: its set-aside references are counted
         self.consumed: set[int] = set()           # the references some unit's statement reads (`clause_refs`)
-        self.read_inside: set[tuple[str, int]] = set()   # statements in a layer outside the goal the goal reads
+        # (roadmap, statement) -> the units of the goal in an excluded layer that read the statement
+        self.read_inside: dict[tuple[str, int], set] = collections.defaultdict(set)
         all_keys: dict[Unit, dict] = collections.defaultdict(lambda: collections.defaultdict(set))
         self.serves: dict[Unit, set] = collections.defaultdict(set)
         self.without_needs: collections.Counter = collections.Counter()
@@ -2829,9 +2830,10 @@ class Goal:
         (`net_clause`: `§8.1 in FamRoute`, `FamRoute, in particular §8.1`). An id the reader read as a unit
         of another roadmap (`Alpha §8.1`, `§8.1 of Alpha`, a unit of the README's own roadmap) is that
         roadmap's. As an error: the place, at the label of a `*Needs:*` paragraph, and what to do. Nothing
-        in the text of a layer outside the goal is an error; in a statement there that a unit of the goal
-        reads (`clause_refs`) the same finding is a warning (`self.unread_inside`), and the rest of that text
-        is not looked at."""
+        in the text of a layer outside the goal is an error; in what a unit of the goal reads there (the
+        lines of a statement it reads, `clause_refs`, that lie in the excluded layers that hold it, wherever
+        the statement starts, headings aside) the same finding is a warning (`self.unread_inside`), and the
+        rest of that text is not looked at."""
         self.unread_inside: list[str] = []
         if not self.excluded_spans:
             return []
@@ -2869,8 +2871,10 @@ class Goal:
                     mine = said or link is True        # the README's own, said so in words or by a link to here
                     line = bisect.bisect_right(rm.readme.starts, at)
                     inside = self.excluded_line(rm, line)
-                    if inside and (rm.name, a) not in self.read_inside:
-                        continue                     # in an excluded layer, a statement no unit of the goal reads
+                    readers = self.read_inside.get((rm.name, a), ())
+                    if inside and (rm.row(line)[0] == "heading" or not any(not self.excluded_line(rm, line, v)
+                                                                           for v in readers)):
+                        continue                     # inside: a heading, or a line no unit of the goal reads
                     if not rm.readme.lines[no - 1].lstrip().startswith("#"):
                         line = no                    # a *Needs:* paragraph: at its label, as the reader's references
                     # `§8.1 from this roadmap` is the README's own whatever stands before it; `§10.1 of Alpha` is

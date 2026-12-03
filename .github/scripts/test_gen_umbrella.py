@@ -2525,6 +2525,52 @@ The comparison, stated in one piece.
             code, check = self.run_script(root=self.root / f"nested-{name}")
             assert code == 0 and "Umbrellas in sync" in check, (name, check)
 
+    def test_what_a_followed_unit_reads_of_a_statement_that_starts_outside_is_looked_at(self) -> None:
+        # the Dependencies subsection of Layer 1, of the goal, holds the excluded lettered Layer A, whose A.1 is in
+        # the goal: A.1 inherits the subsection and reads its lines inside Layer A, so the unread `FamOther's §8.1`
+        # there is a warning (exit 0); written `FamOther §8.1` it is read and followed; with no unit of Layer A in
+        # the goal (1.2 reads the subsection and its lines outside Layer A), nothing in Layer A is looked at
+        def route(needs: str, ref: str, more: str = "") -> str:
+            return f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* {needs}
+{more}
+### Dependencies
+
+Beta §1.1.
+
+#### Layer A: {COMPARISON}
+
+##### A.1 Comparison
+
+Gamma §1.1; {ref}.
+"""
+        cases = [("unread", route("Alpha §1.1; §A.1.", "the objects of FamOther's §8.1"), ["Beta.1.1", "Gamma.1.1"]),
+                 ("read", route("Alpha §1.1; §A.1.", "FamOther §8.1"), ["Beta.1.1", "Gamma.1.1", "FamOther.8.1"]),
+                 ("unrelated", route("Alpha §1.1.", "the objects of FamOther's §8.1",
+                                     "\n### 1.2 Without a line of needs\n\nThe base, again.\n"), None)]
+        for name, text, needs in cases:
+            code, output, items, stats = self.minimal(f"inherited-{name}", text, **self.other_family())
+            assert code == 0 and "error" not in output, (name, output)
+            code, check = self.run_script(root=self.root / f"inherited-{name}")
+            assert code == 0 and "Umbrellas in sync" in check, (name, check)
+            if needs is not None:
+                assert items["FamRoute.A.1"]["needs"] == needs, (name, items)
+            else:
+                assert "FamRoute.A.1" not in items and items["FamRoute.1.2"]["needs"] == ["Beta.1.1"], (name, items)
+            if name == "unread":
+                assert "FamOther.8.1" not in items, sorted(items)
+                assert "warning: 1 name(s) of a unit of a layer" in output and "warning: 1 name(s)" in check, \
+                    (output, check)
+                assert "(warnings): 1\n    warning: umbrellas/GRH.toml: TauCetiRoadmap/Fam/FamRoute/README.md:17: " \
+                       "names FamOther §8.1, a unit of a layer that `exclude_layers` names" in stats, stats
+            else:
+                assert "warning" not in output + check + stats, (name, output, check, stats)
+
     def test_a_followed_sections_own_layer_fails_nothing(self) -> None:
         # §2.1, followed, has no *Needs:* line: it takes Beta §1.1 from its layer's Dependencies subsection, which
         # lies inside the excluded layer: what the net finds unread there (the layer, §2.1 itself, its sibling §2.2,

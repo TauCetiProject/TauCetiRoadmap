@@ -219,12 +219,14 @@ it; one it does not read would be a need silently missing from the goal, with
 what that unit needs, and the check looks for such needs.
 
 The check fails only on statements of dependency that lie outside every
-excluded layer. Inside an excluded layer it looks only at the statements that a
-unit of the goal reads, and what it finds there is a warning: `--stats` lists
-each one, the check and `--fix` print one line when there are any, and nothing
-fails. The comparison layers were written before anything of the goal could
-need them, and the periodic job on `main` must not fail because one of their
-sections becomes needed. A warning may be imprecise.
+excluded layer. Inside an excluded layer it looks only at what a unit of the
+goal reads there (the lines, headings aside, of the statements it reads that lie
+in the excluded layers that hold it, wherever the statement starts), and what it
+finds there is a warning: `--stats` lists each one, the check and `--fix` print
+one line when there are any, and nothing fails. The comparison layers were
+written before anything of the goal could need them, and the periodic job on
+`main` must not fail because one of their sections becomes needed. A warning may
+be imprecise.
 
 The check is a lint
 and not a proof. It reads English by rules of thumb and is known to err in both
@@ -252,8 +254,8 @@ range counts at the range.
 - The statements: each `*Needs:*` or `*Prerequisites:*` paragraph, a list right
   after its label included, and each subsection whose heading starts with
   `Dependencies`; not a fenced block, which the reader skips as well. In the
-  text of an excluded layer, only the statements that a unit of the goal reads,
-  for warnings. A label that opens its line opens a statement; one
+  text of an excluded layer, only what a unit of the goal reads there, for
+  warnings. A label that opens its line opens a statement; one
   in running text does only after the end of a sentence (`(…, p. 25). *Needs:*
   …`), not where it is a word of the sentence (`the *Needs:* lines here name`,
   `; *Needs:* at the end of a statement names`).
