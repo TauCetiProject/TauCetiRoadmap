@@ -108,9 +108,13 @@ jobs:
       #    the result is exactly as fresh as it would be had the README push not happened, the same
       #    staleness any unpushed pull request already has, and the queue's full build is what
       #    tests the merge. The one change to `main` that commonly breaks every roadmap at once, a
-      #    move of the Lean toolchain or the Tau Ceti pin, is checked here: if `lean-toolchain`,
-      #    `lakefile.toml` or `lake-manifest.json` differ between the previous head and the
-      #    current base, the pull request builds in full. "Passed" means the newest completed
+      #    move of the Lean toolchain or the Tau Ceti pin, is checked here. Every pull request run
+      #    records the pins of the merge it judged, a hash of `lean-toolchain`, `lakefile.toml` and
+      #    `lake-manifest.json`, as a `Lean pins` notice on its `build` check, and a push skips only
+      #    if the previous head's build recorded the pins this merge has. Comparing the previous
+      #    head's own pin files with the current base instead built every pull request branched
+      #    before a pin bump in full on every push until it merged `main`; that comparison is kept
+      #    only for a build from before the notice existed. "Passed" means the newest completed
       #    `build` check run from GitHub Actions on the previous head concluded `success`, so a
       #    later failed re-run counts against it.
       #
@@ -151,13 +155,23 @@ jobs:
             exit 0
           }
           only_markdown() { [ -n "$1" ] && ! grep -qvE '\.md$' <<< "$1"; }
-          passed() {
-            local conclusion
-            conclusion="$(gh api "repos/$REPO/commits/$1/check-runs?check_name=build&filter=all&per_page=100" \
+          pin_files=(lean-toolchain lakefile.toml lake-manifest.json)
+          pins() { git ls-tree "$1" -- "${pin_files[@]}" | sha256sum | cut -c1-16; }
+          # The pins the newest completed `build` on $1 recorded, or `none` if it recorded none.
+          # Fails unless that build passed.
+          recorded_pins() {
+            local run conclusion recorded
+            run="$(gh api "repos/$REPO/commits/$1/check-runs?check_name=build&filter=all&per_page=100" \
               --jq '[.check_runs[] | select(.app.slug == "github-actions" and .status == "completed")]
-                    | sort_by(.completed_at) | last | .conclusion // ""' 2>/dev/null)" || return 1
-            echo "newest completed build on ${1:0:7}: ${conclusion:-none}"
-            [ "$conclusion" = success ]
+                    | sort_by(.completed_at) | last | "\(.id // "") \(.conclusion // "")"' 2>/dev/null)" || return 1
+            conclusion="${run#* }"
+            echo "newest completed build on ${1:0:7}: ${conclusion:-none}" >&2
+            [ "$conclusion" = success ] || return 1
+            recorded="$(gh api "repos/$REPO/check-runs/${run%% *}/annotations?per_page=100" \
+              --jq '.[] | select(.title == "Lean pins") | .message' 2>/dev/null)" || return 1
+            recorded="$(sed -nE '1s/^([0-9a-f]{16}):.*/\1/p' <<< "$recorded")"
+            echo "pins recorded on ${1:0:7}: ${recorded:-none}" >&2
+            echo "${recorded:-none}"
           }
           queue_built() {
             local runs
@@ -174,6 +188,10 @@ jobs:
             build
           fi
 
+          here="$(pins HEAD)"
+          tauceti="$(git show HEAD:lake-manifest.json | jq -r '.packages[] | select(.name == "TauCeti") | .rev[0:10]')"
+          echo "::notice title=Lean pins::$here: $(git show HEAD:lean-toolchain), Tau Ceti $tauceti"
+
           if ! files="$(git diff --name-only --no-renames HEAD^1 HEAD)" || [ -z "$files" ]; then
             build
           fi
@@ -186,10 +204,11 @@ jobs:
               && git fetch --quiet --no-tags --depth=1 origin "$BEFORE" "$AFTER" \
               && changed="$(git diff --name-only --no-renames "$BEFORE" "$AFTER")" \
               && only_markdown "$changed" \
-              && git diff --quiet "$BEFORE" HEAD^1 -- lean-toolchain lakefile.toml lake-manifest.json \
-              && passed "$BEFORE"; then
+              && recorded="$(recorded_pins "$BEFORE")" \
+              && { [ "$recorded" = "$here" ] \
+                   || { [ "$recorded" = none ] && git diff --quiet "$BEFORE" HEAD^1 -- "${pin_files[@]}"; }; }; then
             printf '%s\n' "$changed"
-            skip "Only Markdown changed since ${BEFORE:0:7}, whose build passed"
+            skip "Only Markdown changed since ${BEFORE:0:7}, whose build passed on the same pins"
           fi
           build
 
