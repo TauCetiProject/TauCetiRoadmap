@@ -225,13 +225,13 @@ bijection with that roadmap's ordered trees, preserving the number of vertices. 
 theorem PlaneTree.exists_equiv_orderedTree :
     ∃ e : PlaneTree ≃ RungeKuttaOrderTheoryAndBSeries.OrderedTree,
       (∀ ts : List PlaneTree, e (.node ts) = .node ts.length fun i ↦ e (ts.get i)) ∧
-        ∀ t, (e t).order = t.size :=
+        ∀ t : PlaneTree, (e t).order = t.size :=
   sorry
 
 /-- 1.3: a degree function is canonical when a word that is not a child of a vertex has no
 children: `d (u ++ [j]) = 0` unless `1 ≤ j ≤ d u`. -/
 def IsCanonical (d : List ℕ → ℕ) : Prop :=
-  ∀ u j, ¬(1 ≤ j ∧ j ≤ d u) → d (u ++ [j]) = 0
+  ∀ (u : List ℕ) (j : ℕ), ¬(1 ≤ j ∧ j ≤ d u) → d (u ++ [j]) = 0
 
 /-- 1.3, 1.4: locally finite plane trees, as canonical Ulam–Harris degree functions, with the
 topology of pointwise convergence of degrees (the local topology) and the product σ-algebra. -/
@@ -243,6 +243,8 @@ def IsAddress (d : List ℕ → ℕ) : List ℕ → Prop
   | [] => True
   | j :: u => 1 ≤ j ∧ j ≤ d [] ∧ IsAddress (fun v ↦ d (j :: v)) u
 
+/-- 1.3: `u ++ [j]` is an address of `d` exactly when `u` is one and `1 ≤ j ≤ d u`: the last
+letter is checked against the degree of the prefix before it. -/
 theorem isAddress_append_singleton (d : List ℕ → ℕ) (u : List ℕ) (j : ℕ) :
     IsAddress d (u ++ [j]) ↔ IsAddress d u ∧ 1 ≤ j ∧ j ≤ d u := by
   induction u generalizing d with
@@ -252,6 +254,8 @@ theorem isAddress_append_singleton (d : List ℕ → ℕ) (u : List ℕ) (j : �
     tauto
 
 open Classical in
+/-- 1.3: keeping the values of `d` on its addresses and setting it to `0` elsewhere gives a
+canonical degree function; this is the body of `prune`. -/
 theorem isCanonical_prune (d : List ℕ → ℕ) :
     IsCanonical (fun u ↦ if IsAddress d u then d u else 0) := by
   intro u j hj
@@ -281,14 +285,14 @@ def child (T : LocallyFiniteTree) (j : ℕ) : LocallyFiniteTree :=
   ⟨fun u ↦ T.1 (j :: u), fun u k hk ↦ T.2 (j :: u) k hk⟩
 
 /-- 1.3: the number of vertices, in `ℕ∞`. -/
-def vertexCount (T : LocallyFiniteTree) : ℕ∞ := {u | T.IsVertex u}.encard
+def vertexCount (T : LocallyFiniteTree) : ℕ∞ := {u : List ℕ | T.IsVertex u}.encard
 
 /-- 1.3: the tree has finitely many vertices. -/
-def IsFinite (T : LocallyFiniteTree) : Prop := {u | T.IsVertex u}.Finite
+def IsFinite (T : LocallyFiniteTree) : Prop := {u : List ℕ | T.IsVertex u}.Finite
 
 /-- 1.3: the number of vertices at depth `n`. -/
 def generationSize (T : LocallyFiniteTree) (n : ℕ) : ℕ :=
-  {u | T.IsVertex u ∧ u.length = n}.ncard
+  {u : List ℕ | T.IsVertex u ∧ u.length = n}.ncard
 
 /-- 1.3: the truncation `r_h(T)`: the finite tree of the vertices of depth at most `h`. -/
 def truncate : ℕ → LocallyFiniteTree → PlaneTree
@@ -308,7 +312,7 @@ def LocallyFiniteTree.toPlaneTree? (T : LocallyFiniteTree) : Option PlaneTree :=
 /-- 1.3: finite plane trees are exactly the finite locally finite trees. -/
 theorem PlaneTree.toLocallyFinite_injective :
     Function.Injective PlaneTree.toLocallyFinite ∧
-      Set.range PlaneTree.toLocallyFinite = {T | T.IsFinite} ∧
+      Set.range PlaneTree.toLocallyFinite = {T : LocallyFiniteTree | T.IsFinite} ∧
         ∀ t : PlaneTree, t.toLocallyFinite.vertexCount = t.size :=
   sorry
 
@@ -316,15 +320,17 @@ theorem PlaneTree.toLocallyFinite_injective :
 theorem LocallyFiniteTree.polishSpace : PolishSpace LocallyFiniteTree :=
   sorry
 
-/-- 1.4: its product σ-algebra is the Borel σ-algebra of the local topology. -/
-theorem LocallyFiniteTree.borelSpace : BorelSpace LocallyFiniteTree :=
-  sorry
+/-- 1.4: its product σ-algebra is the Borel σ-algebra of the local topology. This is a check,
+not a target: instance search finds it (a countable product of countable discrete spaces, then
+a subtype), so it is proved by `infer_instance`. -/
+instance LocallyFiniteTree.borelSpace : BorelSpace LocallyFiniteTree := by
+  infer_instance
 
 /-- 1.4: local convergence is eventual agreement of the truncations at every height (Janson,
 Lemma 6.2). -/
 theorem LocallyFiniteTree.tendsto_nhds_iff_truncate {T : ℕ → LocallyFiniteTree}
     {S : LocallyFiniteTree} :
-    Tendsto T atTop (𝓝 S) ↔ ∀ h, ∀ᶠ n in atTop, (T n).truncate h = S.truncate h :=
+    Tendsto T atTop (𝓝 S) ↔ ∀ h : ℕ, ∀ᶠ n : ℕ in atTop, (T n).truncate h = S.truncate h :=
   sorry
 
 /-! ## Layer 2: codings -/
@@ -336,7 +342,7 @@ def lukasiewiczPath (w : List ℕ) (k : ℕ) : ℤ :=
 /-- 2.1: `w` codes a forest of `r` trees: its Łukasiewicz path stays above `-r` before its end and
 ends at `-r`. For `r = 1` these are Le Gall's Łukasiewicz paths of trees. -/
 def IsForestCode (r : ℕ) (w : List ℕ) : Prop :=
-  (∀ k < w.length, -(r : ℤ) < lukasiewiczPath w k) ∧ lukasiewiczPath w w.length = -(r : ℤ)
+  (∀ k : ℕ, k < w.length → -(r : ℤ) < lukasiewiczPath w k) ∧ lukasiewiczPath w w.length = -(r : ℤ)
 
 /-- 2.1: **coding of forests.** A word codes a forest of `r` trees exactly when it is the
 depth-first list of numbers of children of a unique forest of `r` trees. -/
@@ -347,16 +353,16 @@ theorem isForestCode_iff_existsUnique (r : ℕ) (w : List ℕ) :
 /-- 2.2: **height function from the Łukasiewicz path** (Le Gall, Proposition 1.2): `H_n` counts
 the `j < n` at which the path is at its minimum over `[j, n]`. -/
 theorem PlaneTree.heights_getD_eq (t : PlaneTree) {n : ℕ} (hn : n < t.size) :
-    t.heights.getD n 0 = ((Finset.range n).filter fun j ↦
-      ∀ l ∈ Finset.Icc j n, lukasiewiczPath t.degrees j ≤ lukasiewiczPath t.degrees l).card :=
+    t.heights.getD n 0 = ((Finset.range n).filter fun j : ℕ ↦ ∀ l : ℕ, l ∈ Finset.Icc j n →
+      lukasiewiczPath t.degrees j ≤ lukasiewiczPath t.degrees l).card :=
   sorry
 
 /-- 2.2: **height function of a forest from its Łukasiewicz path**: the formula of
 `PlaneTree.heights_getD_eq` holds for the height function and the path of a forest. A `j` in an
 earlier tree is not counted, since the path at the start of the tree of `n` is strictly smaller. -/
 theorem PlaneForest.heights_getD_eq (f : PlaneForest) {n : ℕ} (hn : n < PlaneForest.size f) :
-    (PlaneForest.heights f).getD n 0 = ((Finset.range n).filter fun j ↦
-      ∀ l ∈ Finset.Icc j n,
+    (PlaneForest.heights f).getD n 0 = ((Finset.range n).filter fun j : ℕ ↦
+      ∀ l : ℕ, l ∈ Finset.Icc j n →
         lukasiewiczPath (PlaneForest.degrees f) j ≤ lukasiewiczPath (PlaneForest.degrees f) l).card :=
   sorry
 
@@ -364,7 +370,7 @@ theorem PlaneForest.heights_getD_eq (f : PlaneForest) {n : ℕ} (hn : n < PlaneF
 rise by at most one at each step, and have one zero for each tree (the roots). -/
 def IsForestHeights (r : ℕ) (H : List ℕ) : Prop :=
   H.count 0 = r ∧ H.head?.getD 0 = 0 ∧
-    ∀ i, i + 1 < H.length → H.getD (i + 1) 0 ≤ H.getD i 0 + 1
+    ∀ i : ℕ, i + 1 < H.length → H.getD (i + 1) 0 ≤ H.getD i 0 + 1
 
 /-- 2.2: **coding by the height function.** A list is the height function of a forest of `r`
 trees exactly when it is admissible, and the forest is then unique. -/
@@ -377,14 +383,14 @@ depth `H_i` of the `i`-th vertex in depth-first order. This gives depths only: s
 same depth. That the `i`-th vertex is first visited at that step is
 `PlaneTree.contourAddresses_spec`. -/
 theorem PlaneTree.contour_spec (t : PlaneTree) :
-    t.contour.length = 2 * t.size - 1 ∧ ∀ i < t.size,
+    t.contour.length = 2 * t.size - 1 ∧ ∀ i : ℕ, i < t.size →
       t.contour.getD (2 * i - t.heights.getD i 0) 0 = t.heights.getD i 0 :=
   sorry
 
 /-- 2.3: **first visits on the address-valued contour**: the contour is its sequence of depths,
 and the `i`-th vertex in depth-first order first occurs at the step `2i - H_i`. -/
 theorem PlaneTree.contourAddresses_spec (t : PlaneTree) :
-    t.contourAddresses.map List.length = t.contour ∧ ∀ i < t.size,
+    t.contourAddresses.map List.length = t.contour ∧ ∀ i : ℕ, i < t.size →
       t.contourAddresses.idxOf (t.vertices.getD i []) = 2 * i - t.heights.getD i 0 :=
   sorry
 
@@ -400,7 +406,7 @@ ancestor**: for `i ≤ j < |t|`, the least value of the contour on the steps fro
 `j`-th vertices in depth-first order. -/
 theorem PlaneTree.isLeast_contour_commonAncestor (t : PlaneTree) {i j : ℕ} (hij : i ≤ j)
     (hj : j < t.size) :
-    IsLeast ((fun k ↦ t.contour.getD k 0) ''
+    IsLeast ((fun k : ℕ ↦ t.contour.getD k 0) ''
         Set.Icc (2 * i - t.heights.getD i 0) (2 * j - t.heights.getD j 0))
       (commonPrefixLength (t.vertices.getD i []) (t.vertices.getD j [])) :=
   sorry
@@ -419,7 +425,7 @@ steps. -/
 theorem PlaneTree.exists_equiv_dyckWord :
     ∃ e : PlaneTree ≃ DyckWord, ∀ t : PlaneTree,
       (e t).toList = t.dyckSteps ∧ (e t).semilength + 1 = t.size ∧
-        ∀ i < t.contour.length, (t.contour.getD i 0 : ℤ) =
+        ∀ i : ℕ, i < t.contour.length → (t.contour.getD i 0 : ℤ) =
           ((t.dyckSteps.take i).count .U : ℤ) - (t.dyckSteps.take i).count .D :=
   sorry
 
@@ -443,14 +449,15 @@ whose path ends at `-r`, `r ≥ 1`, has exactly `r` rotations, counted by their 
 forest of `r` trees. -/
 theorem card_filter_isForestCode_rotate {w : List ℕ} {r : ℕ} (hr : 1 ≤ r)
     (hsum : w.sum + r = w.length) :
-    ((Finset.range w.length).filter fun i ↦ IsForestCode r (w.rotate i)).card = r :=
+    ((Finset.range w.length).filter fun i : ℕ ↦ IsForestCode r (w.rotate i)).card = r :=
   sorry
 
 /-- 2.5: the discrete Vervaat index: the first time `M ∈ [1, n]` at which the Łukasiewicz path
 attains its minimum over `[1, n]`. -/
 def vervaatIndex (w : List ℕ) : ℕ :=
-  ((List.range w.length).find? fun i ↦
-    decide (∀ j < w.length, lukasiewiczPath w (i + 1) ≤ lukasiewiczPath w (j + 1))).getD 0 + 1
+  ((List.range w.length).find? fun i : ℕ ↦
+    decide (∀ j : ℕ, j < w.length → lukasiewiczPath w (i + 1) ≤ lukasiewiczPath w (j + 1))).getD
+      0 + 1
 
 /-- 2.5: **the discrete Vervaat transform**: for a word of length `n ≥ 1` whose path ends at `-1`,
 the rotation by the Vervaat index is the only rotation that codes a tree. -/
@@ -464,7 +471,7 @@ summing to `n - 1`, by rotating the depth-first word. -/
 theorem injective_rotate_degrees (n : ℕ) :
     Function.Injective (fun p : {t : PlaneTree // t.size = n} × Fin n ↦ p.1.1.degrees.rotate p.2)
       ∧ Set.range (fun p : {t : PlaneTree // t.size = n} × Fin n ↦ p.1.1.degrees.rotate p.2) =
-        {w | w.length = n ∧ w.sum + 1 = n} :=
+        {w : List ℕ | w.length = n ∧ w.sum + 1 = n} :=
   sorry
 
 /-- 2.6: **enumeration of plane trees**: there are `catalan (n - 1)` plane trees with `n ≥ 1`
@@ -501,8 +508,8 @@ tree of height at most `h` with probability the product of `ν{k_u}` over its ve
 less than `h`. -/
 theorem bgwLaw_truncate (ν : Measure ℕ) [IsProbabilityMeasure ν] {h : ℕ} {t : PlaneTree}
     (ht : t.height ≤ h) :
-    bgwLaw ν {T | T.truncate h = t} =
-      ((t.vertices.filter fun u ↦ u.length < h).map fun u ↦ ν {t.degreeAt u}).prod :=
+    bgwLaw ν {T : LocallyFiniteTree | T.truncate h = t} =
+      ((t.vertices.filter fun u : List ℕ ↦ u.length < h).map fun u ↦ ν {t.degreeAt u}).prod :=
   sorry
 
 /-- 3.2: **the branching property and uniqueness** (Neveu, Proposition): `bgwLaw ν` is the only
@@ -514,12 +521,12 @@ theorem isBGW_bgwLaw_iff (ν : Measure ℕ) [IsProbabilityMeasure ν] (μ : Meas
 /-- 3.3: **bridge with PopulationDynamics 1.2.** Under the BGW law the generation sizes are a
 BGW process (`IsGaltonWatson`) with offspring law `ν`. -/
 theorem isGaltonWatson_generationSize (ν : Measure ℕ) [IsProbabilityMeasure ν] :
-    IsGaltonWatson ν (fun n T ↦ T.generationSize n) (bgwLaw ν) :=
+    IsGaltonWatson ν (fun (n : ℕ) (T : LocallyFiniteTree) ↦ T.generationSize n) (bgwLaw ν) :=
   sorry
 
 /-- 3.3: the BGW tree is finite with the extinction probability of PopulationDynamics 1.4. -/
 theorem bgwLaw_isFinite (ν : Measure ℕ) [IsProbabilityMeasure ν] :
-    (bgwLaw ν).real {T | T.IsFinite} = extinctionProb ν :=
+    (bgwLaw ν).real {T : LocallyFiniteTree | T.IsFinite} = extinctionProb ν :=
   sorry
 
 /-- 3.4: a finite tree has probability `∏_{u ∈ t} ν{k_u(t)}` (Le Gall, Proposition 1.4). -/
@@ -532,22 +539,23 @@ open Classical in
 where `τ` is the first time the walk `∑_{i < τ} (x_i - 1)` equals `-1`, and `none` on the
 sequences whose walk never reaches `-1`. -/
 def firstPassageWord (x : ℕ → ℕ) : Option (List ℕ) :=
-  if h : ∃ n, IsForestCode 1 (List.ofFn fun i : Fin n ↦ x i) then
+  if h : ∃ n : ℕ, IsForestCode 1 (List.ofFn fun i : Fin n ↦ x i) then
     some (List.ofFn fun i : Fin (Nat.find h) ↦ x i)
   else none
 
 /-- 3.4: **the Łukasiewicz path of a BGW tree** (Le Gall, Corollary 1.6): its depth-first word
 has the law of an independent sequence of law `ν` stopped when its walk first reaches `-1`. -/
 theorem bgwLaw_degrees_eq (ν : Measure ℕ) [IsProbabilityMeasure ν] (w : List ℕ) :
-    bgwLaw ν {T | T.toPlaneTree?.map PlaneTree.degrees = some w} =
-      Measure.infinitePi (fun _ : ℕ ↦ ν) {x | firstPassageWord x = some w} :=
+    bgwLaw ν {T : LocallyFiniteTree | T.toPlaneTree?.map PlaneTree.degrees = some w} =
+      Measure.infinitePi (fun _ : ℕ ↦ ν) {x : ℕ → ℕ | firstPassageWord x = some w} :=
   sorry
 
 /-- 3.5: **Dwass's formula for trees**: `n P(|T| = n) = P(ξ_1 + ⋯ + ξ_n = n - 1)` for `n ≥ 1`;
 through 3.3 this is BranchingProcessesAndRandomGraphs 1.2. -/
 theorem natCast_mul_bgwLaw_vertexCount (ν : Measure ℕ) [IsProbabilityMeasure ν] {n : ℕ}
     (hn : 1 ≤ n) :
-    (n : ℝ≥0∞) * bgwLaw ν {T | T.vertexCount = n} = ν.convolutionPower n {n - 1} :=
+    (n : ℝ≥0∞) * bgwLaw ν {T : LocallyFiniteTree | T.vertexCount = n} =
+      ν.convolutionPower n {n - 1} :=
   sorry
 
 /-- 3.5: the law of a forest of `r` independent BGW trees. -/
@@ -559,7 +567,8 @@ def bgwForestLaw (ν : Measure ℕ) (r : ℕ) : Measure (Fin r → LocallyFinite
 BranchingProcessesAndRandomGraphs 1.1. -/
 theorem natCast_mul_bgwForestLaw (ν : Measure ℕ) [IsProbabilityMeasure ν] {r n : ℕ}
     (hr : 1 ≤ r) (hrn : r ≤ n) :
-    (n : ℝ≥0∞) * bgwForestLaw ν r {F | ∑ i, (F i).vertexCount = n} =
+    (n : ℝ≥0∞) * bgwForestLaw ν r
+        {F : Fin r → LocallyFiniteTree | ∑ i : Fin r, (F i).vertexCount = n} =
       r * ν.convolutionPower n {n - r} :=
   sorry
 
@@ -595,11 +604,11 @@ def sizeConditionedLaw (ν : Measure ℕ) (n : ℕ) : Measure PlaneTree :=
 /-- 4.2: the size-conditioned law is the BGW law conditioned on `{|T| = n}`. -/
 theorem map_sizeConditionedLaw (ν : Measure ℕ) [IsProbabilityMeasure ν] (n : ℕ) :
     (sizeConditionedLaw ν n).map PlaneTree.toLocallyFinite =
-      (bgwLaw ν)[|{T | T.vertexCount = n}] :=
+      (bgwLaw ν)[|{T : LocallyFiniteTree | T.vertexCount = n}] :=
   sorry
 
 /-- 4.2: the span of an offspring law: the largest `d` dividing every `k` with `ν{k} ≠ 0`. -/
-def offspringSpan (ν : Measure ℕ) : ℕ := sSup {d : ℕ | ∀ k, ν {k} ≠ 0 → d ∣ k}
+def offspringSpan (ν : Measure ℕ) : ℕ := sSup {d : ℕ | ∀ k : ℕ, ν {k} ≠ 0 → d ∣ k}
 
 /-- 4.2: **the span condition** (Janson, Corollary 14.6): if `ν{0} > 0` and `ν{k} > 0` for some
 `k ≥ 2`, then `P(|T| = n) > 0` forces `n ≡ 1` modulo the span, and holds for all large such `n`.
@@ -607,18 +616,20 @@ The hypothesis `ν{0} > 0` is necessary (`δ_1`). The branching hypothesis `h2` 
 4.5 and 5.4, not a necessary one: for `ν = ½ δ_0 + ½ δ_1` every `n ≥ 1` has probability `2^(-n)`,
 and both conclusions hold (README 4.2). -/
 theorem bgwLaw_vertexCount_ne_zero (ν : Measure ℕ) [IsProbabilityMeasure ν] (h0 : ν {0} ≠ 0)
-    (h2 : ∃ k, 2 ≤ k ∧ ν {k} ≠ 0) :
-    (∀ n : ℕ, bgwLaw ν {T | T.vertexCount = n} ≠ 0 → n ≡ 1 [MOD offspringSpan ν]) ∧
-      ∀ᶠ j in atTop, bgwLaw ν {T | T.vertexCount = offspringSpan ν * j + 1} ≠ 0 :=
+    (h2 : ∃ k : ℕ, 2 ≤ k ∧ ν {k} ≠ 0) :
+    (∀ n : ℕ, bgwLaw ν {T : LocallyFiniteTree | T.vertexCount = n} ≠ 0 →
+        n ≡ 1 [MOD offspringSpan ν]) ∧
+      ∀ᶠ j : ℕ in atTop,
+        bgwLaw ν {T : LocallyFiniteTree | T.vertexCount = offspringSpan ν * j + 1} ≠ 0 :=
   sorry
 
 /-- 4.2: **Vervaat representation**: the depth-first word of the size-conditioned tree is the
 discrete Vervaat transform of `n` independent offspring numbers conditioned to add up to `n - 1`. -/
 theorem sizeConditionedLaw_degrees_eq (ν : Measure ℕ) [IsProbabilityMeasure ν] {n : ℕ}
-    (hn : bgwLaw ν {T | T.vertexCount = n} ≠ 0) (w : List ℕ) :
-    sizeConditionedLaw ν n {t | t.degrees = w} =
-      ((Measure.pi fun _ : Fin n ↦ ν)[|{x | ∑ i, x i + 1 = n}])
-        {x | (List.ofFn x).rotate (vervaatIndex (List.ofFn x)) = w} :=
+    (hn : bgwLaw ν {T : LocallyFiniteTree | T.vertexCount = n} ≠ 0) (w : List ℕ) :
+    sizeConditionedLaw ν n {t : PlaneTree | t.degrees = w} =
+      ((Measure.pi fun _ : Fin n ↦ ν)[|{x : Fin n → ℕ | ∑ i : Fin n, x i + 1 = n}])
+        {x : Fin n → ℕ | (List.ofFn x).rotate (vervaatIndex (List.ofFn x)) = w} :=
   sorry
 
 /-- 4.3: the tilted law `t^k w_k / Φ(t)` of a weight sequence, `Φ(t) = ∑ w_k t^k`. -/
@@ -646,10 +657,11 @@ theorem tiltedLaw_eq_tilted (w : ℕ → ℝ≥0) {t : ℝ} (ht : 0 < t)
         fun k ↦ (k : ℝ) * Real.log t :=
   sorry
 
-/-- 4.4: **uniform plane trees**: with geometric offspring, the tree conditioned to have `n ≥ 1`
-vertices is uniform on the `catalan (n - 1)` plane trees of that size. -/
+/-- 4.4: **uniform plane trees**: with geometric offspring, the tree conditioned to have `n`
+vertices is uniform on the `catalan (n - 1)` plane trees of that size. No hypothesis `1 ≤ n` is
+needed: every tree has at least one vertex, so `t.size = n` forces it. -/
 theorem sizeConditionedLaw_geometric {p : unitInterval} (hp : p ≠ 0) (hp' : p ≠ 1) {n : ℕ}
-    (hn : 1 ≤ n) {t : PlaneTree} (ht : t.size = n) :
+    {t : PlaneTree} (ht : t.size = n) :
     sizeConditionedLaw (geometricMeasure p) n {t} = ((catalan (n - 1) : ℕ) : ℝ≥0∞)⁻¹ :=
   sorry
 
@@ -658,7 +670,7 @@ theorem sizeConditionedLaw_geometric {p : unitInterval} (hp : p ≠ 0) (hp' : p 
 theorem tendsto_bgwLaw_vertexCount (ν : Measure ℕ) [IsProbabilityMeasure ν]
     (hcrit : offspringMean ν = 1) (hν : MemLp (fun k : ℕ ↦ (k : ℝ)) 2 ν) (h1 : ν {1} ≠ 1) :
     Tendsto (fun j : ℕ ↦ ((offspringSpan ν * j + 1 : ℕ) : ℝ) ^ ((3 : ℝ) / 2) *
-        (bgwLaw ν).real {T | T.vertexCount = offspringSpan ν * j + 1}) atTop
+        (bgwLaw ν).real {T : LocallyFiniteTree | T.vertexCount = offspringSpan ν * j + 1}) atTop
       (𝓝 (offspringSpan ν / Real.sqrt (2 * Real.pi * Var[fun k : ℕ ↦ (k : ℝ); ν]))) :=
   sorry
 
@@ -666,7 +678,8 @@ theorem tendsto_bgwLaw_vertexCount (ν : Measure ℕ) [IsProbabilityMeasure ν]
 of fringe subtrees equal to `s` in the size-conditioned tree is
 `n P(S_{n-k} = n - k) / P(S_n = n - 1) · P(T = s)`, `S_m` a sum of `m` offspring numbers. -/
 theorem lintegral_fringeCount (ν : Measure ℕ) [IsProbabilityMeasure ν] {n : ℕ}
-    (hn : bgwLaw ν {T | T.vertexCount = n} ≠ 0) {s : PlaneTree} (hs : s.size ≤ n) :
+    (hn : bgwLaw ν {T : LocallyFiniteTree | T.vertexCount = n} ≠ 0) {s : PlaneTree}
+    (hs : s.size ≤ n) :
     ∫⁻ t, (s.fringeCount t : ℝ≥0∞) ∂(sizeConditionedLaw ν n) =
       n * ν.convolutionPower (n - s.size) {n - s.size} / ν.convolutionPower n {n - 1} *
         bgwLaw ν {s.toLocallyFinite} :=
@@ -677,7 +690,7 @@ law other than `δ_1`, with span `d`, `P(ξ_1 + ⋯ + ξ_n = n - 1) ≥ e^(-εn)
 all large `n ≡ 1 (mod d)`. No moment beyond the mean is assumed. -/
 theorem eventually_exp_neg_le_convolutionPower (ν : Measure ℕ) [IsProbabilityMeasure ν]
     (hcrit : offspringMean ν = 1) (h1 : ν {1} ≠ 1) {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ j in atTop, ENNReal.ofReal (Real.exp (-ε * (offspringSpan ν * j + 1 : ℕ))) ≤
+    ∀ᶠ j : ℕ in atTop, ENNReal.ofReal (Real.exp (-ε * (offspringSpan ν * j + 1 : ℕ))) ≤
       ν.convolutionPower (offspringSpan ν * j + 1) {offspringSpan ν * j} :=
   sorry
 
@@ -687,9 +700,9 @@ offspring numbers conditioned on adding up to `n - 1` converge jointly to indepe
 law `ν` as `n → ∞` along `n ≡ 1 (mod d)`. -/
 theorem tendsto_cond_offspring_prefix (ν : Measure ℕ) [IsProbabilityMeasure ν]
     (hcrit : offspringMean ν = 1) (h1 : ν {1} ≠ 1) {ℓ : ℕ} (y : Fin ℓ → ℕ) :
-    Tendsto (fun j : ℕ ↦ ((Measure.infinitePi fun _ : ℕ ↦ ν)[|{x |
+    Tendsto (fun j : ℕ ↦ ((Measure.infinitePi fun _ : ℕ ↦ ν)[|{x : ℕ → ℕ |
         ∑ i ∈ Finset.range (offspringSpan ν * j + 1), x i + 1 = offspringSpan ν * j + 1}])
-          {x | ∀ i : Fin ℓ, x i = y i}) atTop (𝓝 (∏ i, ν {y i})) :=
+          {x : ℕ → ℕ | ∀ i : Fin ℓ, x i = y i}) atTop (𝓝 (∏ i : Fin ℓ, ν {y i})) :=
   sorry
 
 /-! ## Layer 5: local limits -/
@@ -720,8 +733,9 @@ def kestenLaw (ν : Measure ℕ) : Measure LocallyFiniteTree :=
 theorem kestenLaw_truncate (ν : Measure ℕ) [IsProbabilityMeasure ν]
     (hm : offspringMean ν ≠ 0) (hm' : offspringMean ν ≠ ⊤) {h : ℕ} {t : PlaneTree}
     (ht : t.height ≤ h) :
-    kestenLaw ν {T | T.truncate h = t} =
-      t.generationSize h / offspringMean ν ^ h * bgwLaw ν {T | T.truncate h = t} :=
+    kestenLaw ν {T : LocallyFiniteTree | T.truncate h = t} =
+      t.generationSize h / offspringMean ν ^ h *
+        bgwLaw ν {T : LocallyFiniteTree | T.truncate h = t} :=
   sorry
 
 /-- 5.1: **the spine step is size-biased**: for `0 < m < ∞`, the number of children of a spine
@@ -743,18 +757,21 @@ theorem lintegral_generationSize_kestenLaw (ν : Measure ℕ) [IsProbabilityMeas
 probability measures on locally finite trees converge in distribution exactly when the
 probabilities of every truncation cylinder `{truncate h = t}` converge. -/
 theorem tendsto_integral_iff_truncate (μ : ℕ → Measure LocallyFiniteTree)
-    (μ₀ : Measure LocallyFiniteTree) [∀ n, IsProbabilityMeasure (μ n)] [IsProbabilityMeasure μ₀] :
+    (μ₀ : Measure LocallyFiniteTree) [∀ n : ℕ, IsProbabilityMeasure (μ n)]
+    [IsProbabilityMeasure μ₀] :
     (∀ g : LocallyFiniteTree →ᵇ ℝ,
-        Tendsto (fun n ↦ ∫ T, g T ∂(μ n)) atTop (𝓝 (∫ T, g T ∂μ₀))) ↔
+        Tendsto (fun n : ℕ ↦ ∫ T, g T ∂(μ n)) atTop (𝓝 (∫ T, g T ∂μ₀))) ↔
       ∀ (h : ℕ) (t : PlaneTree),
-        Tendsto (fun n ↦ μ n {T | T.truncate h = t}) atTop (𝓝 (μ₀ {T | T.truncate h = t})) :=
+        Tendsto (fun n : ℕ ↦ μ n {T : LocallyFiniteTree | T.truncate h = t}) atTop
+          (𝓝 (μ₀ {T : LocallyFiniteTree | T.truncate h = t})) :=
   sorry
 
 /-- 5.3: **Kesten's theorem** (Kesten, Lemma (1.14); Abraham–Delmas, Theorem 3.1): a critical
 BGW tree conditioned to reach height `n` converges locally to Kesten's tree. -/
 theorem tendsto_integral_cond_survival (ν : Measure ℕ) [IsProbabilityMeasure ν]
     (hcrit : offspringMean ν = 1) (h1 : ν {1} ≠ 1) (g : LocallyFiniteTree →ᵇ ℝ) :
-    Tendsto (fun n ↦ ∫ T, g T ∂((bgwLaw ν)[|{T | T.generationSize n ≠ 0}])) atTop
+    Tendsto (fun n : ℕ ↦
+        ∫ T, g T ∂((bgwLaw ν)[|{T : LocallyFiniteTree | T.generationSize n ≠ 0}])) atTop
       (𝓝 (∫ T, g T ∂(kestenLaw ν))) :=
   sorry
 
@@ -762,7 +779,8 @@ theorem tendsto_integral_cond_survival (ν : Measure ℕ) [IsProbabilityMeasure 
 `0 < m < 1`, the BGW tree conditioned to reach height `n` converges locally to Kesten's tree. -/
 theorem tendsto_integral_cond_survival_of_subcritical (ν : Measure ℕ) [IsProbabilityMeasure ν]
     (hm : offspringMean ν ≠ 0) (hm' : offspringMean ν < 1) (g : LocallyFiniteTree →ᵇ ℝ) :
-    Tendsto (fun n ↦ ∫ T, g T ∂((bgwLaw ν)[|{T | T.generationSize n ≠ 0}])) atTop
+    Tendsto (fun n : ℕ ↦
+        ∫ T, g T ∂((bgwLaw ν)[|{T : LocallyFiniteTree | T.generationSize n ≠ 0}])) atTop
       (𝓝 (∫ T, g T ∂(kestenLaw ν))) :=
   sorry
 
@@ -780,8 +798,10 @@ theorem tendsto_integral_sizeConditionedLaw (ν : Measure ℕ) [IsProbabilityMea
 law other than `δ_1`, with span `d`, `P(|T| = n + d) / P(|T| = n) → 1` along `n ≡ 1 (mod d)`. -/
 theorem tendsto_bgwLaw_vertexCount_ratio (ν : Measure ℕ) [IsProbabilityMeasure ν]
     (hcrit : offspringMean ν = 1) (h1 : ν {1} ≠ 1) :
-    Tendsto (fun j : ℕ ↦ bgwLaw ν {T | T.vertexCount = offspringSpan ν * (j + 1) + 1} /
-        bgwLaw ν {T | T.vertexCount = offspringSpan ν * j + 1}) atTop (𝓝 1) :=
+    Tendsto (fun j : ℕ ↦
+        bgwLaw ν {T : LocallyFiniteTree | T.vertexCount = offspringSpan ν * (j + 1) + 1} /
+          bgwLaw ν {T : LocallyFiniteTree | T.vertexCount = offspringSpan ν * j + 1}) atTop
+      (𝓝 1) :=
   sorry
 
 end TauCetiRoadmap.BienaymeGaltonWatsonTrees

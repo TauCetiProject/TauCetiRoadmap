@@ -38,7 +38,8 @@ BranchingProcessesAndRandomGraphs, whose hitting-time theorem and law of the tot
 turns into statements about trees and forests through the coding; on LocalLimitTheorems, whose
 lattice local limit theorem gives the `n^(−3/2)` asymptotics; and on CombinatoricsOfWords, whose
 rotations of words enter the cycle lemma. It bridges its finite plane trees to the ordered trees
-that two other roadmaps already specify (1.2).
+of RungeKuttaOrderTheoryAndBSeries and to the labelled plane trees of WellQuasiOrdersAndKruskal,
+and compares them with the plane trees of FreeProbability (1.2).
 
 Layer 1 defines finite and locally finite plane trees and the local topology. Layer 2 codes trees
 and forests by the Łukasiewicz path, the height function and the contour, and proves the cycle
@@ -57,7 +58,10 @@ here. `AD` is Abraham–Delmas, `J` is Janson's survey of simply generated trees
 article on fringe subtrees, `LG` is Le Gall's survey, `P` is Pitman's lecture notes, `LP` is the
 book of Lyons and Peres, `N` is Neveu's article and `K` is Kesten's, all listed under References;
 page numbers are the printed ones. `Suggested.lean` states the headline theorems of each layer and
-declares every Lean name that this README gives as the roadmap's own.
+declares every Lean name that this README gives as the roadmap's own, except
+`PlaneTree.exists_equiv_planeTreeUnit` (1.2): its statement uses the `PlaneTree α` of
+WellQuasiOrdersAndKruskal, which is not on `main`, so `Suggested.lean` cannot import it, and the
+README gives its Lean form.
 
 ## Conventions
 
@@ -126,8 +130,11 @@ fringe subtree `PlaneTree.fringe? t u` rooted at `u` (`none` off the vertices); 
 this is the grafting `t ⊛_u s` of AD, §3.1.2, p. 15. On forests: `PlaneForest.size`, and the
 concatenations of the depth-first data of the trees. Prove:
 
-- an induction principle in which the hypothesis for `node ts` may use every member of `ts`, and
-  recursion on trees and forests together; `node` is injective;
+- recursion and induction on trees and forests together, by mutual structural recursion over
+  trees and lists as in `Suggested.lean`; `node` is injective. The induction principle in which
+  the hypothesis for `node ts` may use every member of `ts` is not stated here: it is the
+  `α = Unit` case of the principle of WellQuasiOrdersAndKruskal 1.1, read through the equivalence
+  of 1.2;
 - `size (node ts) = 1 + ∑ size tᵢ`, and `∑_{v ∈ t} k_v(t) + 1 = |t|` (AD, (4), p. 5; J, (2.2),
   p. 5); the forest form `∑_v k_v + r = n` for a forest of `r` trees with `n` vertices;
 - `vertices` has no duplicates and has `size` elements, listed in lexicographic order. As a set
@@ -163,25 +170,52 @@ RungeKuttaOrderTheoryAndBSeries 2.1 specifies `OrderedTree`, with `OrderedTree.n
 `e (node ts) = OrderedTree.node ts.length (fun i ↦ e ts[i])` and `(e t).order = t.size`; the first
 property determines `e` by induction. (Proved here.)
 
-FreeProbability 2.1 encodes a plane tree "as a rose tree (a vertex is the list of its subtrees)"
-and labels the non-root vertices `1, …, n` in depth-first order. Its `Suggested.lean` declares no
-Lean carrier for these trees, so the bridge is a shared carrier: an implementation of
-FreeProbability 2.1 uses `PlaneTree` itself, with `PlaneTree.node` as the rose-tree constructor,
-and the equivalence between the two encodings is the identity `Equiv.refl PlaneTree`. A plane
-tree with `n` edges there is a `PlaneTree` with `size = n + 1` here (1.1). Its depth-first
-labelling is read off `PlaneTree.vertices`: the vertex at index `i ≥ 1` of `t.vertices` gets the
-label `i`, and the root, at index `0`, gets none.
+WellQuasiOrdersAndKruskal 1.1 specifies the labelled plane trees `PlaneTree α`, with the single
+constructor `PlaneTree.node : α → List (PlaneTree α) → PlaneTree α`, and their size, the number of
+nodes (WellQuasiOrdersAndKruskal, Conventions). At `α = Unit` these are the trees of 1.1. Prove
+`PlaneTree.exists_equiv_planeTreeUnit`: there is an equivalence `e : PlaneTree ≃ PlaneTree Unit`
+with `e (node ts) = node () (ts.map e)`, which determines `e` by induction, and
+
+- `e` preserves the ordered list of children: the children of `e (node ts)` are the images of the
+  members of `ts`, in the same order (this is the defining equation);
+- `e` preserves the number of vertices: the size of `e t` in the sense of WellQuasiOrdersAndKruskal
+  1.1 is `t.size`.
+
+(Proved here, by induction on trees.) The general induction principle for plane trees, in which
+the hypothesis for `node a ts` may use every member of `ts`, is that of WellQuasiOrdersAndKruskal
+1.1; this roadmap uses its `α = Unit` case through `e`. The Lean form is given here and not in
+`Suggested.lean`, because WellQuasiOrdersAndKruskal is not on `main`; `size` stands for the size
+function of its 1.1, which its `Suggested.lean` does not name.
+
+```lean
+theorem PlaneTree.exists_equiv_planeTreeUnit :
+    ∃ e : PlaneTree ≃ WellQuasiOrdersAndKruskal.PlaneTree Unit,
+      (∀ ts : List PlaneTree, e (.node ts) = .node () (ts.map ⇑e)) ∧
+        ∀ t : PlaneTree, (e t).size = t.size
+```
+
+FreeProbability 2.1 describes plane trees in prose, "as a rose tree (a vertex is the list of its
+subtrees)", and labels the non-root vertices `1, …, n` in depth-first order; its `Suggested.lean`
+declares no Lean type for them. They compare with the trees of 1.1 as follows. A plane tree with
+`n` edges there is a `PlaneTree` with `size = n + 1` here, and its depth-first labels are the
+indices `i ≥ 1` in `PlaneTree.vertices`: the vertex at index `i ≥ 1` of `t.vertices` has the label
+`i`, and the root, at index `0`, has none. Nothing of FreeProbability is used here.
 
 **Checks.**
 
 - The tree of FreeProbability 2.1 whose root has two children, the first with one child, is
-  `node [node [leaf], leaf]`. Its vertices are `[[], [1], [1, 1], [2]]`, so `[1], [1, 1], [2]` get
-  the labels `1, 2, 3`, and the tree gets the partition `{1, 3}{2}` there. Labelling from index `0`
+  `node [node [leaf], leaf]`. Its vertices are `[[], [1], [1, 1], [2]]`, so `[1], [1, 1], [2]` have
+  the labels `1, 2, 3`, and the tree has the partition `{1, 3}{2}` there. Labelling from index `0`
   would give the root a label and shift every other label by one.
-- Both sides have `5 = catalan 3` trees with four vertices; RungeKuttaOrderTheoryAndBSeries 2.3
-  counts `4` unordered trees, so an equivalence with its `ButcherTree` would be false.
+- `e (node [leaf, node [leaf]]) = node () [node () [], node () [node () []]]`, of size `4` on both
+  sides; its mirror `node [node [leaf], leaf]` goes to `node () [node () [node () []], node () []]`,
+  a different tree. A map that sorted the children would send both to the same tree and could not
+  be injective.
+- All three encodings have `5 = catalan 3` trees with four vertices (WellQuasiOrdersAndKruskal,
+  Conventions, Checks, counts `1, 1, 2, 5, 14, 42` with one label); RungeKuttaOrderTheoryAndBSeries
+  2.3 counts `4` unordered trees, so an equivalence with its `ButcherTree` would be false.
 
-*Needs:* 1.1; RungeKuttaOrderTheoryAndBSeries 2.1; FreeProbability 2.1.
+*Needs:* 1.1; RungeKuttaOrderTheoryAndBSeries 2.1; WellQuasiOrdersAndKruskal 1.1.
 
 ### 1.3 Locally finite plane trees
 
@@ -229,7 +263,8 @@ The space `LocallyFiniteTree` carries the topology induced from the product of d
   countable, so the product is Polish; each condition `d (u ++ [j]) = 0` for `j ∉ [1, d u]` cuts
   out a closed set, since evaluations are continuous; Mathlib's `IsClosed.polishSpace`;
 - `LocallyFiniteTree.borelSpace`: the product σ-algebra is the Borel σ-algebra (countable product
-  of countable discrete spaces);
+  of countable discrete spaces, then a subtype). This is a check, not a target: instance search
+  proves it, and `Suggested.lean` declares it as an instance by `infer_instance`;
 - `LocallyFiniteTree.tendsto_nhds_iff_truncate`: `T_n → T` exactly when for every `h` the
   truncations `truncate h T_n` and `truncate h T` agree for all large `n` (J, Lemma 6.2, p. 19;
   AD, p. 5). Equivalently, for every address `u`, the degree `T_n.1 u` equals `T.1 u` for all
@@ -270,7 +305,7 @@ The space `LocallyFiniteTree` carries the topology induced from the product of d
 ### Dependencies
 
 Layer 1 uses Mathlib's lists, sets and Polish spaces, and RungeKuttaOrderTheoryAndBSeries 2.1 and
-FreeProbability 2.1 for the bridges of 1.2. Inside the layer, 1.2 and 1.3 use 1.1, and 1.4 uses 1.3.
+WellQuasiOrdersAndKruskal 1.1 for the bridges of 1.2. Inside the layer, 1.2 and 1.3 use 1.1, and 1.4 uses 1.3.
 
 ## Layer 2: codings
 
@@ -511,8 +546,9 @@ k_u(t)}`, a cylinder of the product measure (Mathlib's `Measure.infinitePi_map_r
 
 **Checks.**
 
-- `ν = δ_0`: the tree is `leaf` almost surely. `ν = δ_1`: the ray, almost surely. `ν = δ_2`: the
-  complete binary tree (AD, p. 6).
+- `ν = δ_0`: the tree is `leaf` almost surely. `ν = δ_1`: the ray, almost surely (AD, §2.2.2,
+  p. 6, for both). `ν = δ_2`: the complete binary tree, almost surely (proved here: the offspring
+  field is the constant `2`, and its `prune` is the complete binary tree of 1.3, Checks).
 - `ν = ½ δ_0 + ½ δ_2`, `h = 1`: the truncation is `leaf` or `node [leaf, leaf]`, each with
   probability `½`. The product over all vertices of `t`, including those at depth `h`, would give
   `⅛` for the second: vertices at the last level contribute no factor.
@@ -646,7 +682,7 @@ counts of vertices with a given number of children; P, (6.12), p. 125, is its co
 Layer 3 uses Layers 1 and 2, PopulationDynamics 1.1, 1.2 and 1.4,
 BranchingProcessesAndRandomGraphs 1.1 and 1.2, Tau Ceti's path laws of Markov chains and
 convolution powers, and Mathlib's product measures. Inside the layer: 3.2 uses 3.1; 3.3 uses 3.2;
-3.4 uses 3.1; 3.5 uses 3.3 and 3.4.
+3.4 uses 3.1 and 3.2, and 2.1 of Layer 2; 3.5 uses 3.3 and 3.4.
 
 ## Layer 4: weights and conditioning
 
@@ -783,9 +819,9 @@ strict monotonicity, and the identification is the first statement.
 
 ### 4.4 Geometric offspring and uniform plane trees
 
-Prove `sizeConditionedLaw_geometric`: for Mathlib's `geometricMeasure p` with `0 < p < 1` and
-`n ≥ 1`, every tree with `n` vertices has conditioned probability `1/catalan (n − 1)` (J, Example
-9.1, p. 26). Route: every such tree has weight `(1 − p)^(n−1) p^n` (4.1), and 2.6 counts them. The
+Prove `sizeConditionedLaw_geometric`: for Mathlib's `geometricMeasure p` with `0 < p < 1`, every
+tree with `n` vertices has conditioned probability `1/catalan (n − 1)` (J, Example 9.1, p. 26). No
+hypothesis `n ≥ 1` is stated: a tree has at least one vertex, so `t.size = n` gives it. Route: every such tree has weight `(1 − p)^(n−1) p^n` (4.1), and 2.6 counts them. The
 statement holds for every `0 < p < 1`, including the supercritical `p < ½`.
 
 **Checks.**
@@ -1207,9 +1243,12 @@ Stated elsewhere and used here:
   theorem for one law (1.4, 1.5); 4.5 applies them. The local limit theorem for triangular arrays
   (J, Lemma 13.1) is not among its items and is owned here, in 4.7 (a).
 - CombinatoricsOfWords (4.1) owns rotations of words and primitive words; 2.4 uses them.
-- RungeKuttaOrderTheoryAndBSeries (2.1) owns `OrderedTree` and the unordered `ButcherTree`;
-  FreeProbability (2.1) owns the bijection between plane trees and noncrossing partitions. 1.2
-  bridges to both and states no theory of theirs.
+- RungeKuttaOrderTheoryAndBSeries (2.1) owns `OrderedTree` and the unordered `ButcherTree`; 1.2
+  bridges to `OrderedTree` and states no theory of it.
+- WellQuasiOrdersAndKruskal (1.1) owns the labelled plane trees `PlaneTree α`, their size, and the
+  general nested induction principle for plane trees, in which the hypothesis for `node a ts` may
+  use every member of `ts`. This roadmap uses its `α = Unit` case through the equivalence of 1.2
+  and does not restate it.
 - StandardDistributions owns exponential tilting (7.8, through Mathlib's `Measure.tilted`) and
   weighted and size-biased laws (7.12, through Tau Ceti's `Measure.weighted`). 4.3 identifies
   `tiltedLaw` with a tilt (`tiltedLaw_eq_tilted`), and 5.1 identifies the spine step with a
@@ -1229,7 +1268,9 @@ Gromov–Hausdorff–Prokhorov distances; stable trees, the height process of Du
 looptrees; local limits of size-conditioned subcritical or supercritical trees, condensation, and
 conditionings other than on the size and on survival (on the number of leaves, the height, the
 maximal degree); multitype trees and branching random walks; unordered and labelled trees beyond the
-bridges of 1.2; random walks on trees and percolation on trees.
+bridges of 1.2; random walks on trees and percolation on trees. FreeProbability (2.1) owns the
+bijection between plane trees and noncrossing partitions; 1.2 compares its plane trees with
+`PlaneTree` and uses nothing from it.
 
 ## Exact supplier contracts
 
@@ -1338,11 +1379,14 @@ Imported from its `Suggested.lean` (namespace `TauCetiRoadmap.RungeKuttaOrderThe
 - 2.1: `OrderedTree`, with `OrderedTree.node (m : ℕ) (child : Fin m → OrderedTree)`, and
   `OrderedTree.order`, the number of vertices.
 
-### From TauCetiRoadmap.FreeProbability
+### From TauCetiRoadmap.WellQuasiOrdersAndKruskal
 
-- 2.1: plane trees as rose trees, with the depth-first labelling of their non-root vertices. Its
-  `Suggested.lean` declares no Lean type for them; 1.2 makes `PlaneTree` the shared carrier, with
-  the identity equivalence.
+Not imported: that roadmap is not on `main`, so the statement of 1.2 that uses it is given in the
+README only.
+
+- 1.1: `PlaneTree α`, with the single constructor
+  `PlaneTree.node : α → List (PlaneTree α) → PlaneTree α`; its size, the number of nodes; and the
+  induction principle in which the hypothesis for `node a ts` may use every member of `ts`.
 
 ## Prior work
 
@@ -1380,6 +1424,41 @@ The library has no statement of 1.2, of Kesten's theorem 5.3 under the condition
 of the local limit 5.4 for every critical law, or of the ratio limit 5.5. Other formal developments
 of the total progeny and the hitting-time theorem are listed in BranchingProcessesAndRandomGraphs.
 
+**What this roadmap takes from the library.** The library's author is the author of this roadmap,
+and the library is released under Apache-2.0. Each declaration name of `Suggested.lean` was
+searched for in the library's `BGW/` directory at `v1.0.1`.
+
+- *Names.* Comparing final identifiers, with the root namespace ignored (`BGW` there,
+  `TauCetiRoadmap.BienaymeGaltonWatsonTrees` here), many declarations of `Suggested.lean` share their name
+  with a library declaration, small helpers such as `PlaneTree.mirror` included. Most of these name the
+  same notion in the corresponding namespace, for example `PlaneTree`, `PlaneTree.size`,
+  `PlaneTree.contour`, `IsForestCode` and `LocallyFiniteTree.truncate`. Some name the same notion in another
+  namespace, for example `isForestCode_iff_existsUnique` and `spineStepLaw`. Two name different objects
+  there (`partitionFunction`, `LocallyFiniteTree.polishSpace`), and `PlaneTree.height` is a different function
+  there: the depth of the `i`-th vertex, where here it is the largest depth.
+- *Statements.* For the items of the table above, the library proves the same mathematical
+  statement, reformulated for its encoding: zero-based addresses on a W-type, the increments
+  `k − 1` in place of the numbers of children `k`, and probability mass functions in places. The
+  table records where the library's statement is weaker or different (3.3, 5.4). Among the
+  coinciding names, the library's `isForestCode_iff_existsUnique` assumes `r ≥ 1`, and its
+  `toLocallyFinite_injective` is injectivity alone, where 1.3 adds the range and the number of
+  vertices.
+- *Code.* Every theorem of `Suggested.lean` is a `sorry` except two short lemmas of 1.3.
+  `isAddress_append_singleton` has the statement of the library's
+  `BGW.BranchingRandomWalk.AddressedNermanRatio.BranchingProcess.present_snoc` (an `Aux` module),
+  read for an arbitrary degree function instead of a tree, and its proof has the same shape
+  (induction on the address, `simp`, `tauto`). `isCanonical_prune` has the statement of
+  `BGW.LocallyFinite.canonical_pruneRaw` for this roadmap's `prune`, with a different proof,
+  through `isAddress_append_singleton`. `Suggested.lean` neither imports nor calls the library. Its definition bodies use
+  the encoding of this roadmap (a nested inductive type, mutual structural recursion over trees
+  and lists, one-based addresses), where the library uses `PlaneTree.fold` on a W-type and
+  zero-based addresses. Seven bodies have the same form as the library's, each being the direct
+  formula for its object: `PlaneForest` (`List PlaneTree`), `PlaneTree.leaf` (`node []`),
+  `PlaneTree.weight` (the product of `w` over `degrees`), `PlaneTree.fringeSum` (real-valued here,
+  `ℝ≥0∞`-valued there), `PlaneTree.contourFunction` (the same sum of hat functions, indexed
+  differently), `LocallyFiniteTree.child` (`fun u ↦ T.1 (j :: u)`), and `LocallyFiniteTree.truncate`
+  (the root with the truncations of the children `1, …, rootDegree`).
+
 Two other Lean projects, both Apache-2.0, build BGW tree laws on Ulam–Harris words; they are
 related work, not sources of the targets above.
 [maix00/BranchingProcess](https://github.com/maix00/BranchingProcess) addresses vertices by
@@ -1402,9 +1481,10 @@ and defines `treeLaw θ : Measure (Subtree N)` from a sampled field `Word N → 
   arXiv:math/0511515 (LG).
 - J. Pitman, *Combinatorial stochastic processes*, Lecture Notes in Mathematics 1875, Springer,
   2006; Chapter 6 (P).
-- R. Lyons and Y. Peres, *Probability on trees and networks*, Cambridge University Press, 2016;
-  Chapter 12, read in the authors' online version (LP).
+- R. Lyons and Y. Peres, *Probability on Trees and Networks*, corrected and updated paperback
+  edition, version of 19 August 2026, https://rdlyons.pages.iu.edu/prbtree/book.pdf; Chapter 12;
+  page numbers are those of this version (LP).
 - J. Neveu, *Arbres et processus de Galton–Watson*, Ann. Inst. H. Poincaré Probab. Statist. 22
   (1986), 199–207 (N).
 - H. Kesten, *Subdiffusive behavior of random walk on a random cluster*, Ann. Inst. H. Poincaré
-  Probab. Statist. 22 (1986) (K).
+  Probab. Statist. 22 (1986), 425–487 (K).
