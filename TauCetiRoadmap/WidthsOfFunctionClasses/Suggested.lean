@@ -2,6 +2,8 @@ module
 
 public import Mathlib
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Basic
+public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Diagonal
+public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Isometry
 public import TauCeti.Analysis.Normed.Lp.Diagonal.Basic
 public import TauCeti.Analysis.Normed.Module.CoveringNumber
 public import TauCeti.Analysis.Sobolev.Circle.Basic
@@ -12,8 +14,13 @@ public import TauCeti.Analysis.Sobolev.Circle.Basic
 This file is not the roadmap and is not an exhaustive checklist: the roadmap is `README.md`. This
 file states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the headlines of the
 README that carry a Lean name, each with every conclusion the README attaches to it, together
-with the definitions their statements need. The README's other headlines are targets of the same
-standing, stated there in prose.
+with the definitions their statements need. The README's prose targets are corollaries of these
+headlines or supporting steps, each by one named input: the Gelfand numbers of 2.1 (the duality
+2.4), the approximation numbers and the case `σ = 1` of 2.2 (the identity of 2.3), the identity
+`aₙ = dₙ` out of `ℓ₁ᴹ` of 2.3 (best approximation column by column), the rearrangement of 3.0
+(Tau Ceti's diagonal approximation numbers on `ℕ`), the bound `3ᵈ N (1 + log N)^(d−1)` of 4.1 (the
+divisor-sum bound of SieveMethodsAndPrimePatterns §1.1) and the equality of the four widths in
+4.2 (SNumbers SN-B03).
 
 Widths are stated as s-numbers of operators: the Kolmogorov, Gelfand and Bernstein numbers and
 the dyadic entropy numbers of SNumbers, copied below verbatim, and the approximation numbers
@@ -35,12 +42,15 @@ universe u
 
 #check @ContinuousLinearMap.singularValue
 #check @lp.diagonalCLM
+#check @lp.singularValue_diagonalCLM
+#check @ContinuousLinearMap.singularValue_comp_linearIsometryEquiv
+#check @Equiv.tsum_eq
 #check @UnitAddTorus.mFourierBasis
 #check @UnitAddTorus.mFourierBasis_repr
 #check @ZLattice.covolume.tendsto_card_le_div'
 #check @EuclideanSpace.volume_ball
 #check @ENNReal.HolderConjugate
-#check @Matrix.toLin'
+#check @Matrix.toLpLin
 #check @Matrix.diagonal
 #check @Matrix.PosSemidef
 #check @Real.inner_le_Lp_mul_Lq
@@ -54,7 +64,11 @@ universe u
 
 namespace TauCetiRoadmap.WidthsOfFunctionClasses
 
-/-! ## Local copies of the SNumbers definitions -/
+/-! ## Local copies of the SNumbers definitions
+
+The five definitions of this section are copied verbatim from
+`TauCetiRoadmap/SNumbers/Suggested.lean` (Copyright (c) 2026 Mario Ullrich, released under the
+Apache 2.0 license). -/
 
 section General
 
@@ -146,13 +160,12 @@ end Layer1
 
 section Layer2
 
-/-- The real `N × M`-matrix `A` acting from `ℓ_p^M` to `ℓ_q^N` (README 2.0). -/
+/-- The real `N × M`-matrix `A` acting from `ℓ_p^M` to `ℓ_q^N`: the continuous version of
+Mathlib's `Matrix.toLpLin p q A` (README 2.0). -/
 def matrixCLM (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] {N M : ℕ}
     (A : Matrix (Fin N) (Fin M) ℝ) :
     PiLp p (fun _ : Fin M => ℝ) →L[ℝ] PiLp q (fun _ : Fin N => ℝ) :=
-  LinearMap.toContinuousLinearMap
-    ((WithLp.linearEquiv q ℝ (Fin N → ℝ)).symm.toLinearMap ∘ₗ Matrix.toLin' A ∘ₗ
-      (WithLp.linearEquiv p ℝ (Fin M → ℝ)).toLinearMap)
+  LinearMap.toContinuousLinearMap (Matrix.toLpLin p q A)
 
 /-- Kolmogorov numbers of a diagonal map into a smaller exponent: the `ℓ_r` norm of the tail,
 `1/r = 1/p - 1/q`, including the source exponent `q = ∞` (Pinkus 1985, Chapter VI, Theorem 2.2;
@@ -230,6 +243,8 @@ def boundedSymbol {d : ℕ} (w : (Fin d → ℤ) → ℝ) (hw : ∀ k, |w k| ≤
 def sobolevWeight (d : ℕ) (s : ℝ≥0) (k : Fin d → ℤ) : ℝ :=
   (1 + ∑ j, ((k j : ℤ) : ℝ) ^ 2) ^ (-((s : ℝ) / 2))
 
+/-- The isotropic Sobolev symbol is bounded by `1`, so that it defines a bounded multiplier
+(README 3.0). -/
 theorem abs_sobolevWeight_le_one (d : ℕ) (s : ℝ≥0) (k : Fin d → ℤ) :
     |sobolevWeight d s k| ≤ 1 := by
   unfold sobolevWeight
@@ -291,6 +306,8 @@ def hyperbolicCross (d N : ℕ) : Finset (Fin d → ℤ) :=
 def mixedWeight (d : ℕ) (s : ℝ≥0) (k : Fin d → ℤ) : ℝ :=
   ∏ j, (1 + ((k j : ℤ) : ℝ) ^ 2) ^ (-((s : ℝ) / 2))
 
+/-- The mixed Sobolev symbol is bounded by `1`, so that it defines a bounded multiplier
+(README 4.0). -/
 theorem abs_mixedWeight_le_one (d : ℕ) (s : ℝ≥0) (k : Fin d → ℤ) :
     |mixedWeight d s k| ≤ 1 := by
   unfold mixedWeight

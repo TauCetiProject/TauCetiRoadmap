@@ -39,8 +39,9 @@ Layer 1 is general: it holds for bounded operators between real normed spaces. L
 it and the SNumbers theory to matrices between the spaces `PiLp p (fun _ : Fin N => ℝ)`. Layers 3
 and 4 do not use Layer 2, and they use Layer 1 only through §3.4 (Carl's inequality); they reduce
 every width of a Fourier multiplier to a counting problem for lattice points, through the
-diagonal theory of Tau Ceti and the uniqueness of s-numbers on Hilbert spaces (SNumbers SN-B03).
-Each layer ends with its Checks, every number of which is recomputed in `notes/`.
+approximation numbers of diagonal operators in Tau Ceti (relabelled in 3.0) and the uniqueness of
+s-numbers on Hilbert spaces (SNumbers SN-B03). Each layer ends with its Checks; every number in
+them follows from the definitions by direct computation.
 
 ## Conventions
 
@@ -70,12 +71,12 @@ Each layer ends with its Checks, every number of which is recomputed in `notes/`
   `L²` by the inverse multiplier, so the widths of its unit ball in `L²` are the s-numbers of the
   multiplier with symbol `(1 + |k|²)^(-s/2)`; likewise for `Hˢ_mix` with
   `∏ (1 + k_j²)^(-s/2)`, the norm (10.2.1) of Dũng–Temlyakov–Ullrich (p. 174).
-- Tau Ceti has, at the pin, the circle Sobolev spaces `TauCeti.CircleSobolev` with the weight
+- The pinned Tau Ceti has the circle Sobolev spaces `TauCeti.CircleSobolev` with the weight
   `(1 + |k|)^(2s)` and the inclusions `TauCeti.CircleSobolev.inclusion`. For `d = 1` its
   `Hˢ → H⁰` inclusion is the multiplier with symbol `(1 + |k|)^(-s)`, whose approximation numbers
-  are `(1 + ⌈n/2⌉)^(-s)` by the rearrangement of 3.0. Its weight and `(1 + k²)^(s/2)` differ by a
-  factor between `1` and `2^(s/2)`, so the two normalizations give the same orders and different
-  constants. The multiplier model is used because it covers every `d` and the weight
+  are `(1 + ⌈n/2⌉)^(-s)` by the same rearrangement as in 3.0. Its weight and `(1 + k²)^(s/2)`
+  differ by a factor between `1` and `2^(s/2)`, so the two normalizations give the same orders and
+  different constants. The multiplier model is used because it covers every `d` and the weight
   `(1 + |k|²)ˢ` of (10.2.1), which `TauCeti.CircleSobolev` does not.
 - On a Hilbert space every s-number sequence is the approximation-number sequence (SNumbers
   SN-B03); in particular `dₙ = cₙ = bₙ = aₙ` for the multipliers of Layers 3 and 4, and every
@@ -176,8 +177,8 @@ from `e_k(T) ≤ ‖T‖ = d₀(T) ≤ B`.
 
 ### 2.0 Matrices between finite sequence spaces
 
-- `matrixCLM p q A`: for `A : Matrix (Fin N) (Fin M) ℝ`, the map `Matrix.toLin' A` from
-  `PiLp p (fun _ : Fin M => ℝ)` to `PiLp q (fun _ : Fin N => ℝ)`.
+- `matrixCLM p q A`: for `A : Matrix (Fin N) (Fin M) ℝ`, the continuous version of Mathlib's
+  `Matrix.toLpLin p q A` from `PiLp p (fun _ : Fin M => ℝ)` to `PiLp q (fun _ : Fin N => ℝ)`.
 
 ### 2.1 Diagonal maps into a smaller exponent
 
@@ -221,14 +222,18 @@ diagonals `λ`, a convex problem whose optimum is the stated maximum.
 
 ### 2.3 Linear widths from ℓ₁ᴹ
 
-- Not a target: `aₙ(S) = dₙ(S)` for every bounded `S` out of `ℓ₁` (Pinkus 1985, Chapter VI,
-  Proposition 1.1 (e), p. 198, for square matrices) is formalized in Tau Ceti as
-  ContinuousLinearMap.singularValue_lpOne_eq_kolmogorovNumber (file Lifting.lean
-  of its s-number library), for `lp` over any index type. For a matrix
-  `matrixCLM 1 q A` it applies through the isometry of `PiLp 1 (fun _ : Fin M => ℝ)` with the
-  finite `ℓ₁`. It is the finite case of SNumbers SN-A14 (Pietsch's lifting identity). The proof:
-  choose best approximations `v_j ∈ V` of the columns `A e_j` and put `R e_j = v_j`; then `R` has
-  rank `≤ n` and `‖A − R‖ = max_j ‖A e_j − v_j‖ ≤ ‖π_V A‖`.
+- Target in prose: `aₙ(matrixCLM 1 q A) = dₙ(matrixCLM 1 q A)` for every real matrix `A` and
+  every `q` (Pinkus 1985, Chapter VI, Proposition 1.1 (e), p. 198, for square matrices). It is a
+  consequence of SNumbers SN-A14 (Pietsch's lifting identity; compose with the norm-one section
+  `e_j ↦ δ_{e_j}` of the summation map), and is proved here directly.
+
+*Proof route.* `dₙ ≤ aₙ` is SNumbers SN-B01. For `aₙ ≤ dₙ`, fix `V` of dimension `≤ n` in the
+target. Best approximations from the finite-dimensional `V` exist, by compactness of closed
+balls in `V`; choose `v_j ∈ V` with `‖A e_j − v_j‖` equal to the distance from `A e_j` to `V`, and
+let `R` be the matrix with columns `v_j`. Then `R` has rank `≤ n`, and since an operator out of
+`ℓ₁ᴹ` has norm the largest norm of a column, `‖A − R‖ = max_j ‖A e_j − v_j‖ ≤ ‖π_V A‖`.
+
+*Needs:* SNumbers SN-A11, SN-B01.
 
 ### 2.4 Transpose duality
 
@@ -318,14 +323,25 @@ SN-A08, with its Gelfand width of the `ℓ₁ᴺ`-ball in `ℓ_{p'}ᴺ`, and its
 - `sobolevMultiplier d s`: the multiplier with symbol `sobolevWeight d s`, the embedding
   `Hˢ(𝕋ᵈ) → L²(𝕋ᵈ)` (Conventions).
 
-The approximation numbers of a multiplier are the nonincreasing rearrangement of `|w|`: `aₙ ≤ t` if
-and only if fewer than `n + 1` frequencies have `|w k| > t`. Pinkus 1985, Chapter IV, Theorem 4.1
-(p. 96), is the univariate model, for periodic convolutions with Fourier coefficients already in
-decreasing order. This is not a target: it is formalized in Tau Ceti as the index-set bounds
-lp.singularValue_diagonalCLM_le and lp.le_singularValue_diagonalCLM (file Diagonal.lean of its
-approximation-number library), transported by the unitary `UnitAddTorus.mFourierBasis` and the ideal
-property of the approximation numbers. Every headline of Layers 3 and 4 is a lattice-point count
-through it, cited below as the rearrangement of 3.0.
+- Target in prose (the rearrangement): if `e : ℕ ≃ (Fin d → ℤ)` makes `|w (e i)|` nonincreasing
+  in `i`, then `aₙ(torusMultiplier w) = |w (e n)|`; consequently `aₙ ≤ t` if and only if at most
+  `n` frequencies have `|w k| > t`. For `sobolevWeight d s` and `mixedWeight d s` such an `e`
+  exists: the symbol is positive, and for `s > 0` each set `{k : w k > t}` with `t > 0` is finite
+  (for `s = 0` the symbol is `1` and every `e` works). Pinkus 1985, Chapter IV, Theorem 4.1
+  (p. 96), is the univariate model, for periodic convolutions with Fourier coefficients already
+  in decreasing order. Every headline of Layers 3 and 4 is a lattice-point count through it,
+  cited below as the rearrangement of 3.0.
+
+*Proof route.* The map `x ↦ x ∘ e` is a linear isometric equivalence from `ℓ²(ℤᵈ)` to `ℓ²(ℕ)`
+(unconditional sums are invariant under bijections), and it carries `lp.diagonalCLM w` to
+`lp.diagonalCLM (w ∘ e)`. Composing with it and with `UnitAddTorus.mFourierBasis.repr` leaves the
+approximation numbers unchanged (`ContinuousLinearMap.singularValue_comp_linearIsometryEquiv`),
+and `lp.singularValue_diagonalCLM` evaluates them for nonincreasing `|w ∘ e|`. For the counting
+form: if `aₙ ≤ t`, every `k` with `|w k| > t` is among `e 0, …, e (n − 1)`; if `aₙ > t`, the
+`n + 1` frequencies `e 0, …, e n` all have `|w| > t`.
+
+*Needs:* Tau Ceti `lp.singularValue_diagonalCLM`,
+`ContinuousLinearMap.singularValue_comp_linearIsometryEquiv`; Mathlib `Equiv.tsum_eq`.
 
 ### 3.1 The circle
 
@@ -413,8 +429,9 @@ Entropy numbers do not depend on the scalar field. For `s = 0` the operator is t
 - `sobolevMultiplier`: 3.1 with `n / 2` in place of `(n + 1) / 2` gives `a₁ = 1`, wrong
   (negative control).
 - 3.2 with `n ≥ 1` holds for `d ≤ 4` and every `n` whose ball is fully enumerated (up to
-  `n = 1927296` at `d = 4`): the smallest ratio of the `(n+1)`-th value of `1 + |k|²` to
-  `n^(2/d)/9` is `2.25` (`d = 1`), `2.7` (`d = 2`), `3.393…` (`d = 3`), `4.033…` (`d = 4`), and of
+  `n = 1927296` at `d = 4`): the ratio of the `(n+1)`-th value of `1 + |k|²` to `n^(2/d)/9` has
+  infimum `2.25` for `d = 1` (it is `9/4 + 9/n²` at even `n`, never equal to `2.25`) and minimum
+  `2.7` (`d = 2`), `3.393…` (`d = 3`), `4.033…` (`d = 4`), and of
   `(1 + d)(n + 1)^(2/d)` to it `4`, `3`, `3.174…`, `3.535…`, attained at `n = 1` for the latter.
 - Negative control for 3.2: at `n = 0` the right side is `3ˢ · 0^(-s/d) = 0` in Lean while
   `a₀ = 1`; the hypothesis `1 ≤ n` is needed.
@@ -516,25 +533,24 @@ listed, `matrixCLM`, the multipliers and symbols, and `hyperbolicCross`.
   diagonal maps with equal exponents (SN-E04) and into a smaller target exponent from a finite one
   (SN-E05), and the inclusion `ℓ₁ → ℓ∞` (SN-E10–SN-E14). Nothing of these is restated; 2.1 adds
   the Kolmogorov numbers and the source exponent `∞`.
-- Formalized in Tau Ceti, but not in the pinned version: the SNumbers definitions, the comparisons
-  `dₙ, cₙ ≤ (n+1) eₙ`, `d_{2ⁿ} ≤ eₙ` and `aₙ ≤ 2 eₙ` on Hilbert spaces, the `ℓ₁` lifting identity
-  (2.3) and the index-set bounds for diagonal operators behind the rearrangement of 3.0; none of
-  them is a target. The pinned Tau Ceti has the approximation numbers, `lp.diagonalCLM` and the
-  circle Sobolev spaces `TauCeti.CircleSobolev`.
+- The pinned Tau Ceti has the approximation numbers, `lp.diagonalCLM`,
+  `lp.singularValue_diagonalCLM` (diagonal operators on `ℕ` with nonincreasing `|w|`) and the
+  circle Sobolev spaces `TauCeti.CircleSobolev`; the prose targets of 2.3 and 3.0 are routed
+  through them.
 - CompressedSensingRecovery Layer 6 owns the Gelfand width of a set, the `ℓ₁ᴺ`-ball and the
   two-sided Gelfand
   widths of `ℓ₁ᴺ`-balls in `ℓ_pᴺ`; 2.6 consumes them and owns only the dual statement.
 - ParametricApproximationAndModelReduction §1.1 owns the Kolmogorov width of a set and its
   elementary properties. This roadmap states widths of operators only.
-- QuasiMonteCarloSparseGridsAndTractability owns minimal errors (§4.1), tractability (§4.3), the
-  singular values of tensor products (§4.4) and sparse-grid dimensions (Layer 6). The mixed
-  multiplier is a tensor product of circle multipliers, and its approximation numbers are the
-  products of 4.2, consistent with §4.4; 4.2 does not use §4.4.
-- SieveMethodsAndPrimePatterns §1.1, AnalyticNumberTheoryPartI §3.12a and
-  ArithmeticDirichletSeriesPartII §5.1 own the divisor functions `τ_k` and their summatory bounds
-  and asymptotics; 4.1 consumes them.
-- MathematicalStatisticsAsymptotic §3.2 owns covering and bracketing numbers of function classes in
-  `L^r(P)`, a different notion (random-design entropy) not used here.
+- QuasiMonteCarloSparseGridsAndTractability owns minimal errors (§4.1), tractability
+  (§§4.2–4.3), the singular values of tensor products (§4.4) and sparse-grid dimensions
+  (Layer 6). The mixed multiplier is a tensor product of circle multipliers, and its
+  approximation numbers are the products of 4.2, consistent with §4.4; 4.2 does not use §4.4.
+- [SieveMethodsAndPrimePatterns][Sieve] §1.1, [AnalyticNumberTheoryPartI][ANT1] §3.12a and
+  [ArithmeticDirichletSeriesPartII][ADS2] §5.1 own the divisor functions `τ_k` and their
+  summatory bounds and asymptotics; 4.1 consumes them.
+- [MathematicalStatisticsAsymptotic][MSA] §3.2 owns covering and bracketing numbers of function
+  classes in `L^r(P)`, a different notion (random-design entropy) not used here.
 
 ## Exact supplier contracts
 
@@ -574,16 +590,17 @@ listed, `matrixCLM`, the multipliers and symbols, and `hyperbolicCross`.
 ### From Tau Ceti
 
 - `ContinuousLinearMap.singularValue` (approximation numbers), `lp.diagonalCLM` (the diagonal
-  operator on `ℓ²`) and `TauCeti.coveringNumber_le_of_subset_closedBall` (volumetric covering
-  bound), all at the pin; `TauCeti.CircleSobolev` and `TauCeti.CircleSobolev.inclusion` are
-  named in Conventions and a Check only.
+  operator on `ℓ²`), `lp.singularValue_diagonalCLM` (its approximation numbers for nonincreasing
+  `|w|` on `ℕ`, 3.0), `ContinuousLinearMap.singularValue_comp_linearIsometryEquiv` (invariance
+  under isometric isomorphisms, 3.0) and `TauCeti.coveringNumber_le_of_subset_closedBall`
+  (volumetric covering bound), all in the pinned Tau Ceti; `TauCeti.CircleSobolev` and
+  `TauCeti.CircleSobolev.inclusion` are named in Conventions and a Check only.
 
 ### From Mathlib
 
-- `UnitAddTorus.mFourierBasis`, `UnitAddTorus.mFourierBasis_repr`, `Matrix.toLin'`,
-  `exists_dual_vector`,
-  `ENNReal.HolderConjugate`, `ZLattice.covolume.tendsto_card_le_div'`,
-  `EuclideanSpace.volume_ball`.
+- `UnitAddTorus.mFourierBasis`, `UnitAddTorus.mFourierBasis_repr`, `Matrix.toLpLin`,
+  `exists_dual_vector`, `Equiv.tsum_eq`, `ENNReal.HolderConjugate`,
+  `ZLattice.covolume.tendsto_card_le_div'`, `EuclideanSpace.volume_ball`.
 
 ## Beyond this roadmap
 
@@ -591,8 +608,8 @@ listed, `matrixCLM`, the multipliers and symbols, and `hyperbolicCross`.
   Chapter VII, Theorem 1.1, p. 232) and their discretization lower bound (Theorem 2.1, p. 234):
   they need Sobolev classes on `[0, 1]` as operators, which no roadmap defines in this form.
 - Widths of `W_p^r` and of mixed classes in `L^q` for `p ≠ 2` or `q ≠ 2`
-  (Dũng–Temlyakov–Ullrich 2018, Chapter 4); entropy numbers of mixed classes (Chapter 6, §6.2 and
-  later), which need Carl's inequality with logarithmic factors.
+  (Dũng–Temlyakov–Ullrich 2018, Chapter 4); entropy numbers of mixed classes (Chapter 6, from §6.2
+  on), which need Carl's inequality with logarithmic factors.
 - Bernstein widths of sets and the Gelfand-width analogue of Tikhomirov's theorem for sets
   (Pinkus 1985, Chapter II, Theorem 3.4, p. 19); no roadmap defines Bernstein widths of sets.
 - Schütt's orders of the entropy numbers of the identities `ℓ_pᴺ → ℓ_qᴺ`, `p < q`, in the three
@@ -604,13 +621,17 @@ listed, `matrixCLM`, the multipliers and symbols, and `hyperbolicCross`.
   for `m ≥ 27ᵈ` and the matching lower bound for `m > (12e²)ᵈ` (Dũng–Temlyakov–Ullrich 2018,
   Theorem 10.2.2, pp. 174–175, stated without proof; Kühn–Sickel–Ullrich, *Approximation of mixed
   order Sobolev functions on the d-torus*). The counting of 4.1 gives other constants only.
-- Preasymptotic bounds for `m ≤ 4ᵈ` (Dũng–Temlyakov–Ullrich 2018, Theorem 10.2.3, p. 175).
+- Preasymptotic upper bounds for `d ≥ 2` and `2 ≤ m ≤ (d/2) 4ᵈ` (Dũng–Temlyakov–Ullrich 2018,
+  Theorem 10.2.3, p. 175).
 
 ## References
 
 - A. Pinkus, *n-Widths in Approximation Theory*, Ergebnisse der Mathematik 7, Springer, 1985.
 - D. Dũng, V. Temlyakov, T. Ullrich, *Hyperbolic Cross Approximation*, Advanced Courses in
-  Mathematics CRM Barcelona, Birkhäuser, 2018.
+  Mathematics CRM Barcelona, Birkhäuser, 2018. Numbers and pages are the book's. The arXiv
+  version (arXiv:1601.03978v3) numbers by chapter: Theorems 6.1.3, 6.1.5, 6.1.10–6.1.11, 10.2.2
+  and 10.2.3 there are 6.3, 6.5, 6.10–6.11, 10.2 and 10.3, and (2.3.1), (2.3.2), (4.1.1),
+  (6.2.1), (10.2.1), (10.2.2) are (2.15), (2.16), (4.1), (6.3), (10.1), (10.2).
 - S. Foucart, H. Rauhut, *A Mathematical Introduction to Compressive Sensing*, Birkhäuser, 2013.
 - B. Carl, Entropy numbers, s-numbers, and eigenvalue problems, J. Funct. Anal. 41 (1981),
   290–306 (cited through Dũng–Temlyakov–Ullrich, Theorem 6.1.5; not read).
@@ -620,3 +641,8 @@ listed, `matrixCLM`, the multipliers and symbols, and `hyperbolicCross`.
 - T. Kühn, W. Sickel, T. Ullrich, Approximation of mixed order Sobolev functions on the d-torus:
   asymptotics, preasymptotics, and d-dependence, Constr. Approx. 42 (2015), 353–398 (cited
   through Dũng–Temlyakov–Ullrich, (10.2.2) and Theorem 10.2.2; not read).
+
+[Sieve]: ../SieveMethodsAndPrimePatterns/README.md
+[ANT1]: ../AnalyticNumberTheoryPartI/README.md
+[ADS2]: ../ArithmeticDirichletSeriesPartII/README.md
+[MSA]: ../MathematicalStatisticsAsymptotic/README.md
