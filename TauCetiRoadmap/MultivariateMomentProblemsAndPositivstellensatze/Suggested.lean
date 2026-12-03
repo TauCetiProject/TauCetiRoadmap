@@ -15,11 +15,9 @@ Conventions. `A` is a commutative real algebra; a quadratic module, a preprime (
 `L : MvPolynomial ι ℝ →ₗ[ℝ] ℝ` is a `K`-moment functional when some measure carried by `K`
 integrates every polynomial to its value under `L`. The Hankel form of `L` in degree `n` is the
 bilinear form `(p, q) ↦ L (p * q)` on polynomials of total degree at most `n`; its rank is the rank
-of the moment matrix `(L (x^(α + β)))_{|α|, |β| ≤ n}`. Positive functionals of finite rank and
-the flat extension theorems (5.5, 5.6) are stated for at least two variables, because their
-one-variable cases are contained in HankelFormsAndRealMomentProblems §2.1 and §§4.1–4.2; the
-ranks of atomic functionals with signed weights (5.4) and the truncated `K(g)`-moment problem
-(5.7) are stated in every dimension.
+of the moment matrix `(L (x^(α + β)))_{|α|, |β| ≤ n}`. The theorems of Layer 5 are stated in
+every dimension, `d = 0` included; only Petersen's theorem (4.1, nonempty `ι`) and 4.2 (`d ≥ 2`)
+restrict the dimension.
 
 Targets in prose only (each composes one or two of the theorems below): separation of an element
 outside an Archimedean cone by a state (1.3, the weak form of 3.1); compactness of the set of an
@@ -242,10 +240,11 @@ theorem putinar [Fintype ι] {k : ℕ} (g : Fin k → MvPolynomial ι ℝ)
         (∀ q ∈ quadraticModuleOf g, 0 ≤ L q) ↔ IsMomentFunctional (basicClosedSet g) L := by
   sorry
 
-/-- 3.4 Handelman's theorem with its moment form: let the first `m` generators be of degree at
-most one and cut out a nonempty compact polyhedron. Every polynomial positive on `K(g)` lies in
-the preprime `P(g)`, and `L` is a `K(g)`-moment functional exactly when
-`L(g₁^{n₁} ⋯ g_k^{n_k}) ≥ 0` for all exponents (Schmüdgen 2017, Theorems 12.44 and 12.45). -/
+/-- 3.4 Handelman's theorem with its moment form: let the first `m` of the `k` generators be of
+degree at most one and cut out a nonempty compact polyhedron, the others being arbitrary
+polynomials. Every polynomial positive on `K(g)` lies in the preprime `P(g)`, and `L` is a
+`K(g)`-moment functional exactly when `L(g₁^{n₁} ⋯ g_k^{n_k}) ≥ 0` for all exponents (Schmüdgen
+2017, Theorems 12.44 and 12.45, for `m = k`). -/
 theorem handelman [Fintype ι] {k m : ℕ} (g : Fin k → MvPolynomial ι ℝ)
     (hlin : ∀ j : Fin k, (j : ℕ) < m → (g j).totalDegree ≤ 1)
     (hcpt : IsCompact {x : ι → ℝ | ∀ j : Fin k, (j : ℕ) < m → 0 ≤ eval x (g j)})
@@ -273,9 +272,8 @@ theorem exists_bounded_density_iff [Fintype ι] {k : ℕ} (g : Fin k → MvPolyn
 are finite and `μ` is the only measure on `ℝ` with these moments: every measure `ν` with finite
 moments `∫ xⁿ dν = ∫ xⁿ dμ` is `μ`. Taking `n = 0` shows that such `ν` are finite.
 
-Verbatim local copy of Tau Ceti's `MeasureTheory.Measure.IsMomentDeterminate`
-(`TauCeti/Probability/Moments/Determinacy.lean`), which is not at the pinned Tau Ceti revision;
-the roadmap on Jacobi operators and indeterminate moment problems carries the same copy. -/
+Verbatim local copy of the predicate of the roadmap on Jacobi operators and indeterminate moment
+problems (its *Conventions*). -/
 structure IsMomentDeterminate (μ : Measure ℝ) : Prop where
   /-- Every polynomial moment of `μ` is finite. -/
   integrable_pow (n : ℕ) : Integrable (fun x : ℝ ↦ x ^ n) μ
@@ -368,11 +366,11 @@ theorem hankelRank_le_card_and_eq_iff [Fintype ι]
             (restrictTotalDegree ι ℝ n) : Module.Dual ℝ (restrictTotalDegree ι ℝ n))) := by
   sorry
 
-/-- 5.5 Positive functionals of finite rank, `d ≥ 2`: if `L(p²) ≥ 0` for every `p` and the ranks
-of `L` are eventually `r`, then `L` is integration against exactly one measure, a positive
+/-- 5.5 Positive functionals of finite rank, in every dimension: if `L(p²) ≥ 0` for every `p` and
+the ranks of `L` are eventually `r`, then `L` is integration against exactly one measure, a positive
 combination of `r` point masses at the common zeros of the polynomials `p` with `L(p²) = 0`
 (Schmüdgen 2017, Theorem 17.29). -/
-theorem exists_atomic_of_hankelRank_eventually_eq [Fintype ι] (hι : 2 ≤ Fintype.card ι)
+theorem exists_atomic_of_hankelRank_eventually_eq [Fintype ι]
     (L : MvPolynomial ι ℝ →ₗ[ℝ] ℝ) (hpos : ∀ p, 0 ≤ L (p ^ 2)) {r : ℕ}
     (hr : ∃ n₀, ∀ n ≥ n₀, hankelRank L n = r) :
     ∃ s : Finset (ι → ℝ), ∃ w : (ι → ℝ) → ℝ, s.card = r ∧ (∀ x ∈ s, 0 < w x) ∧
@@ -382,11 +380,11 @@ theorem exists_atomic_of_hankelRank_eventually_eq [Fintype ι] (hι : 2 ≤ Fint
           μ = ∑ x ∈ s, ENNReal.ofReal (w x) • Measure.dirac x := by
   sorry
 
-/-- 5.6 Flat extensions, `d ≥ 2`: if the rank of `L` in degree `n ≥ 1` equals its rank in degree
-`n − 1`, then exactly one linear functional agrees with `L` in degree `2n` and has the same rank
-in every degree `≥ n`; it is positive on squares when `L(p²) ≥ 0` for `deg p ≤ n − 1`
+/-- 5.6 Flat extensions, in every dimension: if the rank of `L` in degree `n ≥ 1` equals its rank in
+degree `n − 1`, then exactly one linear functional agrees with `L` in degree `2n` and has the same
+rank in every degree `≥ n`; it is positive on squares when `L(p²) ≥ 0` for `deg p ≤ n − 1`
 (Schmüdgen 2017, Theorem 17.35, with Proposition 17.34). -/
-theorem existsUnique_flat_extension [Fintype ι] (hι : 2 ≤ Fintype.card ι)
+theorem existsUnique_flat_extension [Fintype ι]
     (L : MvPolynomial ι ℝ →ₗ[ℝ] ℝ) {n : ℕ} (hn : 1 ≤ n)
     (hflat : hankelRank L n = hankelRank L (n - 1)) :
     (∃! L' : MvPolynomial ι ℝ →ₗ[ℝ] ℝ, (∀ p, p.totalDegree ≤ 2 * n → L' p = L p) ∧
@@ -397,11 +395,11 @@ theorem existsUnique_flat_extension [Fintype ι] (hι : 2 ≤ Fintype.card ι)
         ∀ f, 0 ≤ L' (f ^ 2) := by
   sorry
 
-/-- 5.6 The flat extension theorem of Curto and Fialkow, `d ≥ 2`: if `L(p²) ≥ 0` for
+/-- 5.6 The flat extension theorem of Curto and Fialkow, in every dimension: if `L(p²) ≥ 0` for
 `deg p ≤ n − 1` and the ranks of `L` in degrees `n` and `n − 1` agree (`= r`), the measures
 representing `L` in degree `2n` are exactly one, a positive combination of `r` point masses
 (Schmüdgen 2017, Theorems 17.36 and 17.37). -/
-theorem existsUnique_atomic_of_flat [Fintype ι] (hι : 2 ≤ Fintype.card ι)
+theorem existsUnique_atomic_of_flat [Fintype ι]
     (L : MvPolynomial ι ℝ →ₗ[ℝ] ℝ) {n : ℕ} (hn : 1 ≤ n)
     (hpos : ∀ p : MvPolynomial ι ℝ, p.totalDegree ≤ n - 1 → 0 ≤ L (p ^ 2))
     (hflat : hankelRank L n = hankelRank L (n - 1)) :
@@ -436,7 +434,7 @@ theorem exists_atomic_basicClosedSet_iff [Fintype ι] {k : ℕ}
 
 end Polynomial
 
-/-! ## Supplier contracts -/
+-- The library results that the proof routes and Checks of the README use.
 
 #check @TauCeti.Measure.ext_of_forall_integral_monomial_eq_of_support
 #check @riesz_extension
@@ -458,5 +456,8 @@ end Polynomial
 #check @MeasureTheory.Measure.rnDeriv
 #check @Matrix.PosSemidef
 #check @MvPolynomial.restrictTotalDegree
+#check @Algebra.adjoin
+#check @Algebra.adjoin_eq_span
+#check @PointedCone
 
 end TauCetiRoadmap.MultivariateMomentProblemsAndPositivstellensatze

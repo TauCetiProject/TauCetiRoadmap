@@ -23,9 +23,10 @@ nonnegative combinations of products `g₁^{n₁} ⋯ g_k^{n_k}`.
   `1` is nonpositive under a pure state, and pure states of `Q` are characters.
 - Putinar's Positivstellensatz: if `Q(g)` is Archimedean, every polynomial positive on `K(g)`
   lies in `Q(g)`, and `L` is a `K(g)`-moment functional exactly when `L ≥ 0` on `Q(g)`.
-  Handelman's theorem: if the linear `gⱼ` cut out a nonempty compact polyhedron, every
-  polynomial positive on `K(g)` lies in `P(g)`, and `L` is a `K(g)`-moment functional exactly
-  when `L(g₁^{n₁} ⋯ g_k^{n_k}) ≥ 0` for all exponents. With Archimedean `Q(g)`, a measure `ν`
+  Handelman's theorem: if some of the `gⱼ` have degree at most one and cut out a nonempty
+  compact polyhedron, the others being arbitrary, every polynomial positive on `K(g)` lies in
+  `P(g)`, and `L` is a `K(g)`-moment functional exactly when `L(g₁^{n₁} ⋯ g_k^{n_k}) ≥ 0` for
+  all exponents. With Archimedean `Q(g)`, a measure `ν`
   on `K(g)` has a bounded density with respect to `μ` exactly when `L_ν ≤ c L_μ` on `Q(g)`.
 - Petersen's theorem: for `d ≥ 1`, a measure on `ℝ^d` whose marginals are moment-determinate
   is moment-determinate. In two or more variables a functional positive on every nonzero square
@@ -33,9 +34,9 @@ nonnegative combinations of products `g₁^{n₁} ⋯ g_k^{n_k}`.
 - The truncated problem: the Richter–Tchakaloff theorem (at most `dim V` atoms), the truncated
   `K`-moment problem on compact `K` with at most `C(2n + d, d)` atoms, Stochel's theorem passing
   from all truncations to the full problem, ranks of Hankel matrices of atomic functionals with
-  nonzero weights in every dimension, positive functionals of finite rank and the flat extension
-  theorem of Curto and Fialkow for `d ≥ 2`, and the truncated `K(g)`-moment problem with flat
-  data in every dimension.
+  nonzero weights, positive functionals of finite rank, the flat extension theorem with its
+  positive case due to Curto and Fialkow, and the truncated `K(g)`-moment problem with flat
+  data, all in every dimension.
 
 The roadmap is a synthesis of Schmüdgen (*The Moment Problem*, 2017), Chapters 1, 12, 13, 14 and
 17, and Lasserre (*Moments, Positive Polynomials and Their Applications*, 2010), Chapters 2 and 3.
@@ -43,17 +44,19 @@ The layers are ordered by proof dependency: Layer 1 is algebra of cones, Layer 2
 theory without Positivstellensätze, Layer 3 joins them, and Layers 4 and 5 use only Layers 1
 and 2, linear algebra and the suppliers.
 
-The nearest roadmaps and library areas are these. The roadmap on nonnegative polynomials and sums
-of squares owns the Gram matrix criterion for sums of squares, Newton polytopes, the Motzkin,
-Choi–Lam and Robinson forms, Hilbert's theorem on nonnegative forms and Pólya's theorem on
-positive forms on the simplex; it excludes the Positivstellensätze, which are owned here. The
-roadmap on Jacobi operators and indeterminate moment problems owns determinacy in one variable;
-§4.1 consumes its Riesz density criterion and its Carleman criterion.
+The nearest roadmaps and library areas are these.
+[NonnegativePolynomialsAndSumsOfSquares](../NonnegativePolynomialsAndSumsOfSquares/README.md)
+owns the Gram matrix criterion for sums of squares (its §1.1), Newton polytopes, the Motzkin,
+Choi–Lam and Robinson forms (§§3.1–3.3), the negative half of Hilbert's 1888 theorem (§3.4) and
+Pólya's theorem on positive forms on the simplex with its consequence for even positive definite
+forms (§§4.1–4.2); it excludes the Positivstellensätze, which are owned here, and §4.2 consumes
+its §§1.1 and 3.1. The roadmap on Jacobi operators and indeterminate moment problems owns
+determinacy in one variable; §4.1 consumes its Riesz density criterion and its Carleman criterion.
 [HankelFormsAndRealMomentProblems](../HankelFormsAndRealMomentProblems/README.md) owns the
 moment problems of Hamburger, Stieltjes and Hausdorff on `ℝ` and the truncated Hamburger problem,
 and leaves Haviland's theorem, the multivariate problem and flat extensions to other roadmaps;
-its Layer 2 and Layer 4 contain the one-variable cases of §§5.5 and 5.6, which are therefore
-stated here for `d ≥ 2`, and §5.7 consumes its §§4.1–4.2 for `d = 1`.
+for `d = 1` its §2.1 and §§4.1–4.2 say for moment sequences what the positive cases of §§5.5–5.6
+say for functionals, and Layer 5 states its theorems in every dimension by one route.
 [ConvexAnalysisAndDuality](../ConvexAnalysisAndDuality/README.md) owns Farkas' lemma (its §1.4),
 consumed by §3.4, and Choquet's barycentre theorem (its §6.1), a different theorem from the
 representation theorem on adapted spaces of §2.1. Tau Ceti owns the
@@ -65,8 +68,8 @@ Positivstellensatz.
 [Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
 `sorry`, the headlines below that carry a Lean name, each with every conclusion this README
 attaches to it, together with the definitions their statements need. It is not an exhaustive
-acceptance test: the other headlines of this README are targets of the same standing, stated in
-prose with their locators or proof routes.
+acceptance test: the prose corollaries of this README, each one step from a stated theorem, are
+targets of the same standing, stated with their locators or proof routes.
 
 Suggested home: `TauCeti/Analysis/MomentProblem/` for Layers 2, 4 and 5 and
 `TauCeti/Algebra/Order/Ring/Ordering/` for Layer 1 and §§3.1–3.2.
@@ -106,14 +109,11 @@ printed page or a proof route, and a *Needs:* line; each layer ends with **Check
   degree `n` (`hankelForm`) is `(p, q) ↦ L (p * q)` on `restrictTotalDegree ι ℝ n`, and
   `hankelRank L n` is its rank, the rank of the moment matrix `(L(x^(α+β)))_{|α|, |β| ≤ n}`
   (Schmüdgen, Proposition 17.17, p. 426).
-- **Several variables.** Sections 5.5 and 5.6 assume `d ≥ 2`: for `d = 1`,
-  HankelFormsAndRealMomentProblems §2.1 (atomic representation of a positive semidefinite Hankel
-  sequence with a singular section) and §§4.1–4.2 (the truncated Hamburger problem in the flat
-  case, with rank-many atoms) contain them in the language of moment sequences. HankelForms owns
-  ranks only for positive measures (its §1.2) and puts the truncated problem on an interval out
-  of its scope, so §5.4 (signed weights) and §5.7 (the truncated problem on `K(g)`) hold for every
-  `d`. Petersen's theorem assumes `ι` nonempty: on the one-point space `ℝ^0` an infinite measure
-  has no finite moments.
+- **Dimension.** Every theorem is stated for every `d ≥ 0`, with two exceptions: Petersen's
+  theorem assumes `ι` nonempty (on the one-point space `ℝ^0` an infinite measure has no finite
+  moments), and §4.2 assumes `d ≥ 2` (its conclusion fails for `d ≤ 1`). For `d = 0`,
+  `MvPolynomial ι ℝ` is `ℝ`, every functional is `L(1)` times evaluation at the one point, every
+  Hankel rank is `0` or `1`, and every functional is flat.
 - **Errata.** Schmüdgen's Proposition 12.54 (ii), p. 311, reads `[−1, 1]^d`-moment functional
   where `[0, 1]^d` is meant; (i) and (ii) are said to be equivalent "by definition", and (i) is
   the Hausdorff problem on `[0, 1]^d` (checked on the printed page).
@@ -211,6 +211,14 @@ because `q(−b) ≤ 0` for `b ∈ Q`, and `φ(a) = −q(−a) ≤ 0`.
   preprime, since `xy ∉ Q(x, y)`: from `xy = σ₀ + σ₁ x + σ₂ y`, setting `y = 0` and comparing
   leading terms of even and odd degree gives `y² | σ₀, σ₁`, likewise `x² | σ₀, σ₂`, and every
   term on the right then has degree at least `3`.
+- Agreement of `IsPreprime` with Mathlib: `IsPreprime S` holds exactly when `S` is the carrier of
+  a `Subalgebra ℝ≥0 A`, for the `ℝ≥0`-algebra structure that `A` inherits from `ℝ`; the API of
+  preprimes is built on that carrier.
+- Agreement of `preprimeOf` with Mathlib: `preprimeOf g` is the carrier of
+  `Algebra.adjoin ℝ≥0 (Set.range g)`, by `Algebra.adjoin_eq_span`.
+- Agreement of the cone hypotheses of §3.1 with Mathlib: a set containing `1` and closed under
+  addition and under multiplication by nonnegative reals is the carrier of a `PointedCone ℝ A`
+  containing `1`.
 - Sanity check for `IsArchimedeanCone`: `Q(1 − x²)` in `ℝ[x]` is Archimedean, by
   `isArchimedeanCone_iff` with `N = 1`.
 - Sanity check for `IsArchimedeanCone`: `P(x, 1 − x)` in `ℝ[x]` is Archimedean: `1 − x` and
@@ -325,8 +333,9 @@ covered by countably many such balls.
   polynomial is integrable and `∫ p dμ ≥ 0` on an ideal `I`, then `∫ p dμ = 0` on `I` and `μ`
   is carried by the zero set of `I` (Schmüdgen, Proposition 12.19, p. 292).
 
-*Proof route.* Schmüdgen, p. 292. For `t₀ ∉ K(g)` with `gⱼ ≤ −δ` on a ball `2U`, approximate the
-tent `h(t) = 2ρ − ‖t − t₀‖` uniformly on a box by polynomials `pₙ` (Stone–Weierstrass,
+*Proof route.* Schmüdgen, p. 292. For `t₀ ∉ K(g)` with `gⱼ ≤ −δ` on the ball `2U` of radius `2ρ`
+around `t₀`, approximate the tent `h(t) = max(2ρ − ‖t − t₀‖, 0)`, which vanishes outside `2U`,
+uniformly on a box carrying `μ` by polynomials `pₙ` (Stone–Weierstrass,
 `ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints`); then
 `0 ≤ ∫ gⱼ pₙ² dμ → ∫ gⱼ h² dμ ≤ −δρ² μ(U)`. For an ideal, `±p ∈ I` gives `∫ p dμ = 0`, and
 `p² ∈ I` gives `p = 0` almost everywhere; `I` is finitely generated (Hilbert's basis theorem), so
@@ -423,10 +432,11 @@ being closed. The converse is the integral of a nonnegative function.
 
 ### 3.4 Handelman's theorem
 
-- **Handelman's theorem** (`handelman`): if the generators `g₁, …, g_m` have degree at
-  most one and cut out a nonempty compact polyhedron, every polynomial positive on `K(g)` lies in
-  `P(g)`, and `L` is a `K(g)`-moment functional exactly when `L(g₁^{n₁} ⋯ g_k^{n_k}) ≥ 0` for
-  all exponents (Schmüdgen, Theorems 12.44 and 12.45, p. 308; Lasserre, Theorem 3.10, p. 65,
+- **Handelman's theorem** (`handelman`): of the generators `g₁, …, g_k`, let the first `m` have
+  degree at most one and cut out a nonempty compact polyhedron, the other `k − m` being arbitrary
+  polynomials. Then every polynomial positive on `K(g)` lies in `P(g)`, and `L` is a
+  `K(g)`-moment functional exactly when `L(g₁^{n₁} ⋯ g_k^{n_k}) ≥ 0` for all exponents
+  (Schmüdgen, Theorems 12.44 and 12.45, p. 308, for `m = k`; Lasserre, Theorem 3.10, p. 65,
   states the moment form for a polytope with nonempty interior, which is not needed here). It
   carries a Lean name although it combines §3.2 with Haviland's theorem, because it also proves
   that `P(g)` is Archimedean through Farkas' lemma.
@@ -444,8 +454,9 @@ the nonempty polyhedron is a nonnegative combination of `1, g₁, …, g_m`. Wri
 then `y(1) > 0` after adding a small multiple of the evaluation at a point of the polyhedron, and
 `y/y(1)` is the evaluation at a point of the polyhedron where `h < 0`, a contradiction (Schmüdgen's
 argument, p. 307). Applied to `λ ± xᵢ`, it puts every `xᵢ` among the bounded elements of `P(g)`,
-which is therefore Archimedean (§1.1). The characters nonnegative on `P(g)` are the points of
-`K(g)`, and §3.2 gives the first part; the second is §2.2, as in §3.3.
+which contains `1, g₁, …, g_m` whatever the other generators are, so `P(g)` is Archimedean (§1.1).
+The characters nonnegative on `P(g)` are the points of `K(g)`, and §3.2 gives the first part; the
+second is §2.2, as in §3.3.
 
 *Needs:* §§1.1, 2.2, 3.2; Farkas' lemma of
 [ConvexAnalysisAndDuality](../ConvexAnalysisAndDuality/README.md) §1.4.
@@ -456,7 +467,9 @@ which is therefore Archimedean (§1.1). The characters nonnegative on `P(g)` are
   `μ`, `ν` are finite measures carried by `K(g)`, then `∫ q dν ≤ c ∫ q dμ` on `Q(g)` for some
   `c` exactly when `ν = φ μ` with `φ` measurable and `0 ≤ φ ≤ c'` (Lasserre, Theorem 3.12 (b),
   p. 67, for `N − ‖x‖² ∈ Q(g)`, stated there with `0 ≤ L_ν(f² gⱼ) ≤ κ L_μ(f² gⱼ)` and proved
-  only in case (a); Schmüdgen, Corollary 12.29, p. 297, for the preordering of a compact `K(g)`).
+  only in case (a); there `ν` is a sequence, which the lower bound makes a moment sequence on
+  `K(g)`, and here that bound is replaced by the hypothesis that `ν` is a measure carried by
+  `K(g)`; Schmüdgen, Corollary 12.29, p. 297, for the preordering of a compact `K(g)`).
 
 *Proof route.* Written here, through Putinar's theorem. If `ν = φ μ` with `φ ≤ c`, the inequality
 holds because elements of `Q(g)` are nonnegative on `K(g)`. Conversely, `c L_μ − L_ν ≥ 0` on `Q(g)`,
@@ -493,17 +506,18 @@ set.
 
 ### Dependencies
 
-Layers 1 and 2; Mathlib's compactness of products, Krein–Milman, the separation of a point from a
-closed cone and Radon–Nikodym derivatives; Tau Ceti's compact determinacy.
+Layers 1 and 2; Farkas' lemma of
+[ConvexAnalysisAndDuality](../ConvexAnalysisAndDuality/README.md) §1.4; Mathlib's compactness of
+products, Krein–Milman and Radon–Nikodym derivatives; Tau Ceti's compact determinacy.
 
 ## Layer 4: Determinacy and positivity in several variables
 
 ### 4.1 Petersen's theorem
 
-**Definitions** (`IsMomentDeterminate`, `IsMvMomentDeterminate`): the first is a verbatim local
-copy of Tau Ceti's one-variable moment determinacy (see *Scope and ownership*); the second is its
-analogue on `ℝ^ι` with the mixed moments `∫ ∏ xᵢ^{nᵢ} dμ` (the determinacy of Schmüdgen,
-Theorem 14.6, p. 362).
+**Definitions** (`IsMomentDeterminate`, `IsMvMomentDeterminate`): the first is a verbatim local copy
+of the one-variable determinacy predicate of the roadmap on Jacobi operators and indeterminate
+moment problems (its *Conventions*); the second is its analogue on `ℝ^ι` with the mixed moments
+`∫ ∏ xᵢ^{nᵢ} dμ` (the determinacy of Schmüdgen, Theorem 14.6, p. 362).
 
 - **Petersen's theorem** (`isMvMomentDeterminate_of_marginals`): for nonempty `ι`, if every
   marginal `μ ∘ (x ↦ xᵢ)⁻¹` is moment-determinate, `μ` is moment-determinate (Schmüdgen,
@@ -536,13 +550,14 @@ inequality and uniqueness of measures on π-systems.
 `d > 2` by `p ↦ L₂(p(x₁, x₂, 0, …, 0))`, which is only positive semidefinite on squares, so a route
 valid for every `d ≥ 2` is used. Let `M = x₁⁴x₂² + x₁²x₂⁴ − 3x₁²x₂² + 1`, nonnegative by the
 arithmetic–geometric mean inequality for `x₁⁴x₂², x₁²x₂⁴, 1`
-(`Real.geom_mean_le_arith_mean3_weighted`) and not a sum of squares (the roadmap on nonnegative
-polynomials and sums of squares, §3.1; setting the other variables to `0` reduces `d > 2` to
-`d = 2`). The sums of squares of polynomials of degree at most `3` form a cone `Σ₃` in the
-polynomials of degree at most `6`; it does not contain `M`, being made of sums of squares, and it is
-closed: it is the image of the positive semidefinite matrices of trace one, a compact set not
-meeting `0`, under the Gram map of that roadmap, §1.1, multiplied by `[0, ∞)`. Separate `M` from
-`Σ₃` (`geometric_hahn_banach_point_closed`): `ℓ ≥ 0` on `Σ₃` and `ℓ(M) < 0`. Let `G` be the moment
+(`Real.geom_mean_le_arith_mean3_weighted`) and not a sum of squares
+([NonnegativePolynomialsAndSumsOfSquares](../NonnegativePolynomialsAndSumsOfSquares/README.md) §3.1;
+setting the other variables to `0` reduces `d > 2` to `d = 2`). The sums of squares of polynomials
+of degree at most `3` form a cone `Σ₃` in the polynomials of degree at most `6`; it does not contain
+`M`, being made of sums of squares, and it is closed: it is the image of the positive semidefinite
+matrices of trace one, a compact set not meeting `0`, under the Gram map of
+NonnegativePolynomialsAndSumsOfSquares §1.1, multiplied by `[0, ∞)`. Separate `M` from `Σ₃`
+(`geometric_hahn_banach_point_closed`): `ℓ ≥ 0` on `Σ₃` and `ℓ(M) < 0`. Let `G` be the moment
 functional of the standard Gaussian measure on `ℝ^d` (`Measure.pi` of
 `ProbabilityTheory.gaussianReal 0 1`), positive on nonzero squares because a nonzero polynomial
 vanishes only on a Lebesgue-null set and the density is positive, with `G(M) = 4`; then
@@ -554,10 +569,10 @@ Schur complement minus `ε I` is positive semidefinite, and `Matrix.PosDef.fromB
 positive definite `Hₙ` makes `H_{n+1}` positive definite. The resulting `L` is positive on nonzero
 squares, and `L(M) < 0` with `M ≥ 0` excludes a representing measure.
 
-*Needs:* the Gram criterion (§1.1) and the Motzkin polynomial (§3.1) of the roadmap on
-nonnegative polynomials and sums of squares; `geometric_hahn_banach_point_closed`,
-`Real.geom_mean_le_arith_mean3_weighted`, `Matrix.PosDef.fromBlocks₁₁`,
-`ProbabilityTheory.gaussianReal`, `Measure.pi`.
+*Needs:* the Gram criterion (§1.1) and the Motzkin polynomial (§3.1) of
+[NonnegativePolynomialsAndSumsOfSquares](../NonnegativePolynomialsAndSumsOfSquares/README.md);
+`geometric_hahn_banach_point_closed`, `Real.geom_mean_le_arith_mean3_weighted`,
+`Matrix.PosDef.fromBlocks₁₁`, `ProbabilityTheory.gaussianReal`, `Measure.pi`.
 
 **Checks.**
 
@@ -577,8 +592,9 @@ nonnegative polynomials and sums of squares; `geometric_hahn_banach_point_closed
 ### Dependencies
 
 Layer 2 for the prose corollary on compact supports; the roadmap on Jacobi operators and
-indeterminate moment problems (§§3.3, 3.5); the roadmap on nonnegative polynomials and sums of
-squares (§§1.1, 1.2, 3.1); Mathlib's Hahn–Banach separation.
+indeterminate moment problems (§§3.3, 3.5);
+[NonnegativePolynomialsAndSumsOfSquares](../NonnegativePolynomialsAndSumsOfSquares/README.md)
+§§1.1, 3.1; Mathlib's Hahn–Banach separation.
 
 ## Layer 5: The truncated moment problem
 
@@ -588,10 +604,11 @@ squares (§§1.1, 1.2, 3.1); Mathlib's Hahn–Banach separation.
   `μ`-integrable functions and a measurable set `Y` carrying `μ`, integration on `V` is a positive
   combination of at most `dim V` evaluations at points of `Y` (Schmüdgen, Theorem 1.24, p. 23,
   and Corollary 1.25, p. 24).
-- **Tchakaloff's cubature theorem** (prose): for a compactly supported measure on `ℝ^d` and every
-  `n` there is a positive cubature rule of degree `n` with at most `C(n + d, d)` nodes in the
-  support (Schmüdgen, Corollary 1.25, p. 24): take `Y` the support, which carries the measure
-  (`MeasureTheory.Measure.measure_compl_support`), and `V` the polynomials of degree at most `n`.
+- **Tchakaloff's cubature theorem** (prose): for a finite compactly supported measure on `ℝ^d`
+  and every `n` there is a positive cubature rule of degree `n` with at most `C(n + d, d)` nodes
+  in the support (Schmüdgen, Corollary 1.25, p. 24): take `Y` the support, which carries the
+  measure (`MeasureTheory.Measure.measure_compl_support`), and `V` the polynomials of degree at
+  most `n`, integrable because the measure is finite and carried by a compact set.
 
 *Proof route.* Schmüdgen, pp. 23–24, applied to the restriction of `μ` to `Y`, by induction on
 `m = dim V`. Let `C` be the cone of nonnegative combinations of the evaluations `l_x`, `x ∈ Y`, in
@@ -658,10 +675,10 @@ dimension less than `|s|`.
 
 ### 5.5 Positive functionals of finite rank
 
-- **Finite rank** (`exists_atomic_of_hankelRank_eventually_eq`): for `d ≥ 2`, if `L(p²) ≥ 0`
+- **Finite rank** (`exists_atomic_of_hankelRank_eventually_eq`): in every dimension, if `L(p²) ≥ 0`
   for all `p` and `hankelRank L n = r` for all large `n`, then `L` has exactly one representing
-  measure, a positive combination of `r` point masses at the common zeros of the polynomials
-  with `L(p²) = 0` (Schmüdgen, Theorem 17.29, p. 433).
+  measure, a positive combination of `r` point masses at the common zeros of the polynomials with
+  `L(p²) = 0` (Schmüdgen, Theorem 17.29, p. 433).
 
 *Proof route.* Schmüdgen, pp. 433–434. The quotient of the polynomials by `N_L = {p | L(p²) = 0}`
 is an `r`-dimensional inner product space on which multiplication by `xᵢ` gives commuting
@@ -669,22 +686,25 @@ symmetric operators (GNS construction); they have a common orthonormal eigenbasi
 (`LinearMap.IsSymmetric.directSum_isInternal_of_commute`), whose joint eigenvalues are `r`
 points `t_j` with `L(p) = ∑ |⟨1, e_j⟩|² p(t_j)`. Uniqueness: a representing measure `μ` has
 `∫ p² dμ = 0` for `p ∈ N_L`, so it is carried by the common zeros, a set of `r` points, and the
-weights are fixed by Lagrange interpolation.
+weights are fixed by Lagrange interpolation. Nothing in the route uses `d ≥ 1`: for `d = 0` there
+are no operators, the quotient has dimension `0` or `1`, and any orthonormal basis is a joint
+eigenbasis. For `r = 0`, `L(1) = 0` and the Cauchy–Schwarz inequality `L(p)² ≤ L(1) L(p²)` give
+`L = 0`, the zero measure.
 
 *Needs:* §5.4; `LinearMap.IsSymmetric.directSum_isInternal_of_commute`.
 
 ### 5.6 The flat extension theorem
 
-- **Flat extension** (`existsUnique_flat_extension`): for `d ≥ 2` and `n ≥ 1`, if
+- **Flat extension** (`existsUnique_flat_extension`): in every dimension, for `n ≥ 1`, if
   `hankelRank L n = hankelRank L (n − 1)`, exactly one functional agrees with `L` in degree `2n`
   and has rank `hankelRank L n` in every degree `m ≥ n`; it is positive on all squares when
   `L(p²) ≥ 0` for `deg p ≤ n − 1` (Schmüdgen, Theorem 17.35, p. 436, in the case of Theorem
   17.37).
-- **Curto–Fialkow** (`existsUnique_atomic_of_flat`): for `d ≥ 2` and `n ≥ 1`, if `L(p²) ≥ 0` for
-  `deg p ≤ n − 1` and the ranks in degrees `n` and `n − 1` agree, the measures representing `L` in
-  degree `2n` are exactly one, a positive combination of `hankelRank L n` point masses
-  (Schmüdgen, Theorems 17.36 and 17.37, pp. 436–437; Lasserre, Theorem 3.7, p. 62, in another
-  form: a positive semidefinite moment matrix with a positive flat extension one degree up).
+- **Curto–Fialkow** (`existsUnique_atomic_of_flat`): in every dimension, for `n ≥ 1`, if `L(p²) ≥ 0`
+  for `deg p ≤ n − 1` and the ranks in degrees `n` and `n − 1` agree, the measures representing `L`
+  in degree `2n` are exactly one, a positive combination of `hankelRank L n` point masses
+  (Schmüdgen, Theorems 17.36 and 17.37, pp. 436–437; Lasserre, Theorem 3.7, p. 62, in another form:
+  a positive semidefinite moment matrix with a positive flat extension one degree up).
 
 *Proof route.* Schmüdgen, §17.7, pp. 438–441 (headed "Proof of Theorem 17.36"; it proves
 Theorem 17.35). With `B` the monomials of degree at most `n − 1` and `A` those of degree at most
@@ -698,7 +718,11 @@ extension (Lemma 17.44), and it is positive when `L(p²) ≥ 0` for `deg p ≤ n
 p. 436), §5.5 applied to the extension gives `r` atoms at the common zeros `V_L` of `N_L`, and
 `|V_L| = r`. A measure representing `L` in degree `2n` has `∫ p² dμ = 0` for `p ∈ N_L`, so it is
 carried by `V_L`, and its `r` weights are fixed because the evaluations at the points of `V_L`
-are independent (§5.4; Schmüdgen, Proposition 17.27, p. 432).
+are independent (§5.4; Schmüdgen, Proposition 17.27, p. 432). The route uses no lower bound on
+`d`; for `d = 0` every polynomial has degree `0` and `L' = L`. Without positivity the extension
+need not be positive, even for `d = 1`: `L(1) = −1`, `L(x) = L(x²) = 0` is flat at `n = 1`
+(ranks `1` and `1`), and its only flat extension is `−δ₀`, since rank `1` in degree `2` forces
+`L'(x³) = L'(x⁴) = 0`.
 
 *Needs:* §§5.4, 5.5.
 
@@ -713,17 +737,13 @@ are independent (§5.4; Schmüdgen, Proposition 17.27, p. 432).
   Theorem 17.38, p. 437; Lasserre, Theorem 3.11, p. 66, in another form, without extension and
   with the rank condition in degrees `r` and `r − v`).
 
-*Proof route.* Schmüdgen, pp. 437–438. Forward: the extension by the atomic measure has rank at
-most `r` and at least `r`. Backward: rank `r` in degree `n + m` with rank at least `r` in
-between makes `L'` flat; Proposition 17.34 makes it positive, and §5.6 gives `r` atoms; for
-`d = 1`, where §5.6 is not stated, HankelFormsAndRealMomentProblems §4.1 (flat case) gives a
-representing measure of the moment sequence of `L'` up to degree `2(n + m)` and its §4.2 one with
-`r` atoms. Then the
-independent evaluations of §5.4 give polynomials `p_j` of degree at most `n` with
+*Proof route.* Schmüdgen, pp. 437–438. Forward: the extension by the atomic measure has rank at most
+`r` and at least `r`. Backward: rank `r` in degree `n + m` with rank at least `r` in between makes
+`L'` flat; Proposition 17.34 makes it positive, and §5.6, which holds in every dimension, gives `r`
+atoms. Then the independent evaluations of §5.4 give polynomials `p_j` of degree at most `n` with
 `p_j(x_i) = δ_{ij}`, so `0 ≤ L'(gₖ p_j²) = m_j gₖ(x_j)` puts the atoms in `K(g)`.
 
-*Needs:* §§5.4, 5.6; for `d = 1`,
-[HankelFormsAndRealMomentProblems](../HankelFormsAndRealMomentProblems/README.md) §§4.1–4.2.
+*Needs:* §§5.4, 5.6.
 
 **Checks.**
 
@@ -763,9 +783,9 @@ independent evaluations of §5.4 give polynomials `p_j` of degree at most `n` wi
 
 ### Dependencies
 
-Layer 2 (§2.2) for §5.3; HankelFormsAndRealMomentProblems §§4.1–4.2 for §5.7 in one variable;
-Mathlib's interiors of convex sets, separation from open convex sets, Riesz extension, the
-Riesz–Markov–Kakutani theorem and simultaneous diagonalization of commuting symmetric operators.
+Layer 2 (§2.2) for §5.3; Mathlib's interiors of convex sets, separation from open convex sets, Riesz
+extension, the Riesz–Markov–Kakutani theorem and simultaneous diagonalization of commuting symmetric
+operators.
 
 ## Downstream consumers
 
@@ -793,36 +813,37 @@ Owned here:
 - moment determinacy on `ℝ^d`, Petersen's theorem, the multivariate Carleman criterion and the
   positive functional without representing measure (Layer 4);
 - the Richter–Tchakaloff theorem, the truncated `K`-moment problem on compact sets, Stochel's
-  theorem (in prose), Hankel ranks of atomic functionals and the truncated `K(g)`-moment problem
-  in every dimension, positive functionals of finite rank and the flat extension theorems for
-  `d ≥ 2` (Layer 5).
+  theorem (in prose), Hankel ranks of atomic functionals, positive functionals of finite rank,
+  the flat extension theorems and the truncated `K(g)`-moment problem, all in every dimension
+  (Layer 5).
 
 **Not owned here.**
 
-- The roadmap on nonnegative polynomials and sums of squares owns the Gram criterion, Newton
-  polytopes, the Motzkin, Choi–Lam and Robinson forms, Hilbert's theorem on nonnegative forms,
-  Pólya's theorem with the Powers–Reznick bound (Schmüdgen, Proposition 12.51, p. 310) and
-  Reznick's uniform denominators; §4.2 consumes its §§1.1 and 3.1.
+- [NonnegativePolynomialsAndSumsOfSquares](../NonnegativePolynomialsAndSumsOfSquares/README.md)
+  owns the Gram criterion (§1.1), Newton polytopes (§1.2), Hilbert's positive cases in one
+  variable and in degree two (§§2.1–2.2), the Motzkin, Choi–Lam and Robinson forms (§§3.1–3.3),
+  the negative half of Hilbert's 1888 theorem (§3.4), Pólya's theorem with the Powers–Reznick
+  bound (§4.1; Schmüdgen, Proposition 12.51, p. 310) and its consequence for even positive
+  definite forms (§4.2); §4.2 here consumes its §§1.1 and 3.1. None of these is restated.
 - The roadmap on Jacobi operators and indeterminate moment problems owns determinacy in one
-  variable, the Riesz density criterion and the Carleman criterion, consumed by §4.1.
+  variable, the Riesz density criterion and the Carleman criterion, consumed by §4.1; §4.1
+  carries a verbatim local copy of its predicate `IsMomentDeterminate`.
 - [HankelFormsAndRealMomentProblems](../HankelFormsAndRealMomentProblems/README.md) owns the
   moment problems of Hamburger (§2.2), Stieltjes (§3.1) and Hausdorff (§3.3) on `ℝ` and the
   truncated Hamburger problem (Layer 4), and, in its §1.2, ranks of moment sections of positive
-  measures. Its §2.1 and §§4.1–4.2 contain the one-variable cases of §§5.5–5.6, which are
-  therefore stated here for `d ≥ 2`; §5.7 consumes its §§4.1–4.2 for `d = 1`. It owns neither
-  ranks of functionals with signed weights nor the truncated problem on an interval, so §§5.4 and
-  5.7 hold for every `d`.
+  measures. For `d = 1` its §2.1 and §§4.1–4.2 state, for moment sequences, what the positive
+  cases of §5.5 and of the Curto–Fialkow theorem of §5.6 state for functionals on
+  `MvPolynomial ι ℝ`; the theorems here are stated in every dimension, by one route that does not
+  distinguish `d`, and no one-variable case is a separate target. It owns neither the flat
+  extension theorem without positivity, nor ranks of functionals with signed weights (§5.4), nor
+  the truncated problem on `K(g)` (§5.7), and nothing of it is consumed.
 - [ConvexAnalysisAndDuality](../ConvexAnalysisAndDuality/README.md) owns Farkas' lemma (§1.4),
   consumed by §3.4, the Minkowski–Weyl theorem for polyhedra and the Minkowski–Carathéodory
   theorem, and Choquet's barycentre theorem for compact convex sets (§6.1), which is not the
   representation theorem on adapted spaces of §2.1.
-- Formalized in Tau Ceti and consumed: determinacy of a compactly supported finite measure on
+- In the pinned Tau Ceti and consumed: determinacy of a compactly supported finite measure on
   `ℝ^ι` by its mixed moments, `TauCeti.Measure.ext_of_forall_integral_monomial_eq_of_support`.
-- Formalized in Tau Ceti and not imported by `Suggested.lean`: one-variable moment determinacy
-  (`TauCeti/Probability/Moments/Determinacy.lean`), of which §4.1 carries a verbatim local copy,
-  and determinacy of measures on `ℝ^d` with exponential moments
-  (`TauCeti/Probability/Moments/LaplaceDeterminacy/Multivariate.lean`).
-- Formalized in Tau Ceti and not restated: the orderings and preorderings of fields with the
+- In the pinned Tau Ceti and not restated: the orderings and preorderings of fields with the
   Artin–Schreier extension theorem (`TauCeti/Algebra/Order/Ring/Ordering/`) and quantifier
   elimination for semialgebraic sets.
 - Mathlib owns sums of squares (`IsSumSq`), preorderings of rings, positive semidefinite matrices,
@@ -869,6 +890,9 @@ Owned here:
   semidefinite matrices and polynomials of bounded total degree. Used throughout.
 - `Subalgebra`, `Module.finrank`, `LinearMap.mk₂`, `MvPolynomial.aeval`: subalgebras, ranks,
   bilinear maps and evaluation of polynomials. Used in §§1.1, 3.3, 5.4.
+- `Algebra.adjoin`, `Algebra.adjoin_eq_span` and `PointedCone`: the subalgebra generated by a
+  set, as the span of the monoid it generates, and cones closed under nonnegative scalars. Used
+  in the Checks of Layer 1 as the carriers of preprimes and of the cones of §3.1.
 - Hölder's inequality, uniqueness of finite measures agreeing on a generating π-system, the
   Lebesgue integral of nonnegative functions and Hilbert's basis theorem for multivariate
   polynomials over a field. Used in §§2.3, 2.4, 4.1.
@@ -882,21 +906,20 @@ Owned here:
 
 ### From other roadmaps
 
-- [HankelFormsAndRealMomentProblems](../HankelFormsAndRealMomentProblems/README.md) §§4.1–4.2:
-  a positive semidefinite moment section of size `k + 1` with the rank of the section of size `k`
-  has a representing measure up to degree `2k`, and one with rank-many atoms. Used in §5.7 for
-  `d = 1`.
 - [ConvexAnalysisAndDuality](../ConvexAnalysisAndDuality/README.md) §1.4: Farkas' lemma, `A x = b`
   with `x ≥ 0` is solvable exactly when no `y` has `Aᵀ y ≥ 0` and `b ⬝ᵥ y < 0`. Used in §3.4.
-- The roadmap on nonnegative polynomials and sums of squares: the Gram criterion (§1.1) and the
-  Motzkin polynomial with its failure to be a sum of squares (§3.1). Used in §4.2.
+- [NonnegativePolynomialsAndSumsOfSquares](../NonnegativePolynomialsAndSumsOfSquares/README.md)
+  §1.1: for a finite set `M` of exponents, `f` is a sum of squares of polynomials with exponents
+  in `M` exactly when `f = ∑_{α, β ∈ M} Q_{αβ} x^{α+β}` for a positive semidefinite `Q`; §3.1:
+  the Motzkin polynomial `x⁴y² + x²y⁴ − 3x²y² + 1` in two variables is not a sum of squares.
+  Used in §4.2, with `M` the exponents of degree at most `3`.
 - The roadmap on Jacobi operators and indeterminate moment problems: the Riesz density criterion
   (§3.3, for a measure `μ` on `ℝ` with all moments finite, determinacy is density of complex
   polynomials in `L²((1 + x²) μ)`) and the Carleman criterion (§3.5, for a measure with all
   moments finite). Used in §4.1. Its one-variable determinacy predicate is the local copy
   `IsMomentDeterminate`.
 
-## Beyond this roadmap (a roadmap for a roadmap; do not implement)
+## Beyond this roadmap
 
 - **Schmüdgen's Positivstellensatz**: for compact `K(g)`, every polynomial positive on `K(g)`
   lies in the preordering `T(g)` (Schmüdgen, Theorems 12.24 and 12.25, p. 295). The step that
@@ -927,7 +950,7 @@ Owned here:
   the existence half is under *Beyond this roadmap*); 48.43 Schmüdgen's Positivstellensatz
   (*Beyond this roadmap*); 48.44 Putinar (§3.3); 48.45 Tchakaloff (§5.1); 48.46 flat moment
   theorem (§§5.6–5.7); 48.74 finite-rank moment functionals (§5.5); 48.75 positivity versus sums
-  of squares (§4.2); 48.70, 48.71 and 48.73 are under *Beyond this roadmap*; 48.72 is formalized in
+  of squares (§4.2); 48.70, 48.71 and 48.73 are under *Beyond this roadmap*; 48.72 is in the pinned
   Tau Ceti (`TauCeti/Analysis/InnerProductSpace/L2/Pi.lean`).
 
 ## References
