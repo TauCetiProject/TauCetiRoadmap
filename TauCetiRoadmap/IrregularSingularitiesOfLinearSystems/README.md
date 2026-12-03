@@ -215,7 +215,7 @@ permutation matrix times `diag(X^mᵢ)` is a gauge. Isotropy: the scalar case en
 *Needs:* Mathlib's `LaurentSeries.derivative`, `HahnSeries.order`, `Matrix.det_apply`.
 
 **Checks.**
-- `z^m` solves `X^(r+1) t′ = m X^r t` for `r = 0, 1, 2` and `m = −2, 0, 3` (zero residual,).
+- `z^m` solves `X^(r+1) t′ = m X^r t` for `r = 0, 1, 2` and `m = −2, 0, 3` (zero residual).
 - `c = X^r / 2` has no nonzero Laurent solution: the lowest order forces `v = 1/2`.
 - Negative control for the degree bound (`exists_laurent_solution_X_pow_succ`): `t = exp X`
   solves `X^(r+1) t′ = X^(r+1) t`, while `X^(r+1)` is not an integer multiple of `X^r`.
@@ -257,8 +257,7 @@ convergent series divisible by `X^(r+1)`, and `det T = exp ∫ (tr A − tr B)/X
 - Euler system: `det [[1, Ê], [0, 1]] = 1` while `Ê` diverges.
 - For `A = diag(2, −1) + z [[1, 2], [3, 4]] + z² [[0, 1], [−1, 0]]` at `r = 1` with the §1.1
   splitting `(T, B)` (`T₀₁` with coefficients `0, −2/3, −11/9, −43/27, …`),
-  `det T = exp ∫ (tr A − tr B)/z²` through order 6 and Liouville's formula holds through order 7
- .
+  `det T = exp ∫ (tr A − tr B)/z²` through order 6 and Liouville's formula holds through order 7.
 - `IsConvergent` holds for polynomials and for `exp X` (with `C = K = 1`); negative control: it
   fails for the Euler series, since `n! ≤ C Kⁿ` fails for large `n`.
 
@@ -308,8 +307,7 @@ real part on one side, inside the arc, where the modulus grows.
   every sector; negative control (proper subsectors): `exp(−1/z)` has the zero expansion on
   `(−π/2, π/2)` but not uniformly up to the boundary, where `|exp(−1/z)| = 1`.
 - Flatness at `φ = π` of `exp(1/z) z^(0.3 + 0.2i)`: ratio to `|z|^20` is `1.1·10⁻²²` at
-  `Re ζ = −5`; at `φ = π/2` the ratio to `|z|` grows (`24.2`, `801` at `Re ζ = −5, −10`)
- .
+  `Re ζ = −5`; at `φ = π/2` the ratio to `|z|` grows (`24.2`, `801` at `Re ζ = −5, −10`).
 - Negative control for `r ≥ 1`: at `r = 0`, `exp(a + μζ)` with `a = −1`, `μ = 0.3 + 0.2i` is not
   flat (its ratio to `|z|` is `215` at `Re ζ = −10`), although the
   right side holds.
@@ -530,8 +528,7 @@ maximum of the constants over the finitely many entries and make them positive.
 **Checks.**
 - Euler series, `r = 1`: `|Ê_n| = (n − 1)! ≤ n!`.
 - Rank two, `A = [[1, z], [0, 0]]`: `z³ f′ = f + z` gives `|f_{2k+1}| = (2k)!/(2ᵏ k!)`, and
-  `|fₙ| / (n!)^(1/2)` is `0.150, 0.0916, 0.0553, 0.0420` at `n = 11, 21, 41, 59`
- .
+  `|fₙ| / (n!)^(1/2)` is `0.150, 0.0916, 0.0553, 0.0420` at `n = 11, 21, 41, 59`.
 - Negative control (order `1/r` is sharp): for the same series
   `log(|fₙ| / (10ⁿ (n!)^(1/3)))` is `−1324, −55051, 2.17·10⁶` at
   `n = 10³ + 1, 10⁵ + 1, 10⁷ + 1`, so no estimate of order `1/3` holds.
