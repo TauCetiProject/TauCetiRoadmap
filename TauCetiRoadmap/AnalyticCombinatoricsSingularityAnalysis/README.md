@@ -91,11 +91,10 @@ proof route, and a *Needs:* line; each layer ends with **Checks.** and *Dependen
 - **Expansions** are written out as explicit remainder bounds: "`u ∼ ∑ cₖ φₖ`" means that
   `u − ∑_{k<N} cₖ φₖ` is `O` of the stated error for every `N`. This is how
   [AsymptoticExpansions](../AsymptoticExpansions/README.md) Conventions write generalized
-  expansions. Its expansion predicate, which it requires for expansions in an asymptotic scale,
-  is not at the Tau Ceti pin, so it is not used here.
-  `ringChoose_expansion` is such a scale expansion (scale `n^(α−1−k)`) and can be restated through
-  the predicate once the pin has it; `standardCoeff_expansion` is a generalized expansion, since
-  its error is not the next term.
+  expansions. Its expansion predicate, which its Conventions require for expansions in an
+  asymptotic scale, is not in the pinned Tau Ceti and is not used here: `ringChoose_expansion` is
+  such a scale expansion (scale `n^(α−1−k)`) with the predicate unfolded;
+  `standardCoeff_expansion` is a generalized expansion, since its error is not the next term.
 - **Junk values.** `Real.log 0 = 0` and `0 ^ s` are junk only at `n ∈ {0, 1}`, which `atTop`
   ignores. `logFactor` has the value `1` at `0` by definition, where the formula
   `−log(1 − z)/z` would give Lean's `0/0 = 0`. For `R > 0` and `φ < π`, `deltaDomainAt 0 φ R`
@@ -170,7 +169,8 @@ constant term, into `PowerSeries.exp`. This is the coefficient `G_k(α, 1)` of D
   p. 141, at `z = n`, `a = α`, `b = 1`).
 - **The coefficients are polynomials** (`standardScaleCoeff_polynomial`): `eₖ(α)` is a polynomial
   in `α` of degree at most `2k`, and for `k ≥ 1` it is divisible by `α (α − 1) ⋯ (α − k)`
-  (Flajolet–Sedgewick, Theorem VI.1 and its footnote 2, p. 381, which omits `k ≥ 1`; `e₀ = 1`).
+  (Flajolet–Sedgewick, Theorem VI.1 and its footnote 2, p. 381, where `eₖ` is defined for `k ≥ 1`
+  only; here `e₀ = 1`).
 
 *Proof route.* Leading term: `Ring.choose (α + n − 1) n = n^α / ((α + n) · GammaSeq α n)` by
 expanding both products, and `GammaSeq α n → Γ(α)` (`Complex.GammaSeq_tendsto_Gamma`); for
@@ -179,8 +179,8 @@ expanding both products, and `GammaSeq α n → Γ(α)` (`Complex.GammaSeq_tends
 `u_{n+1}/uₙ = exp δ(1/n)` with `δ(w) = log(1 + α w) − α log(1 + w)`, holomorphic for
 `|w| < min(1, 1/|α|)`. Then `log uₙ = −∑_{m ≥ n} δ(1/m)`; expanding `δ` in powers of `w` and each
 tail `∑_{m ≥ n} m^(−j)` by Euler–Maclaurin
-([AsymptoticExpansions](../AsymptoticExpansions/README.md) §13.1; the expansion of power sums,
-DLMF 2.10.7, is formalized in Tau Ceti after the pin) gives an expansion
+([AsymptoticExpansions](../AsymptoticExpansions/README.md) §13.1, or directly its expansion of
+power sums §13.3, DLMF 2.10.7, with `α = −j`) gives an expansion
 `log uₙ ∼ ∑ c_j n^(−j)`. Its coefficients satisfy `D(w) − D(w/(1 + w)) = −δ(w)` as power series,
 for `D = ∑ c_j w^j`; this equation has at most one solution with zero constant term, and
 `∑ d_j(α) w^j` is one, because `B_{m}(x + 1) − B_{m}(x) = m x^(m−1)`. Exponentiating gives the
@@ -195,7 +195,7 @@ Cauchy's formula on the Hankel contour `z = 1 + t/n` and Hankel's integral for `
 
 *Needs:* Mathlib `Complex.GammaSeq_tendsto_Gamma`, `Complex.Gamma_neg_nat_eq_zero`,
 `Polynomial.bernoulli`, `PowerSeries.subst`, `PowerSeries.exp`;
-[AsymptoticExpansions](../AsymptoticExpansions/README.md) §13.1.
+[AsymptoticExpansions](../AsymptoticExpansions/README.md) §§13.1, 13.3.
 
 ### 2.2 The logarithmic scale
 
@@ -417,9 +417,11 @@ bound.
   (55), p. 420, with its integration constant `L₀`, which follows by integrating the terms
   `c_j (1 − z)^(α_j)` explicitly.
 
-*Proof route.* Flajolet–Sedgewick, pp. 421–422: for `A < −1` integrate along the segment from `0`
-to `|z|` and the arc of the circle `|w − 1| = |1 − z|`; for `A > −1` integrate from `1` along the
-segment to `z`. The segment `[0, z]` lies in `Δ(φ, R)` by star-shape (§1.1).
+*Proof route.* Flajolet–Sedgewick, pp. 421–422: for `A < −1` and `z` near `1` integrate along
+the segment from `0` to `1 − |1 − z|` and then along the arc of the circle `|w − 1| = |1 − z|`
+to `z`, on which `|arg(w − 1)| ≥ |arg(z − 1)|`, so that the arc stays in `Δ(φ, R)`; for
+`A > −1` integrate from `1` along the segment to `z`. The segment `[0, z]` lies in `Δ(φ, R)` by
+star-shape (§1.1).
 
 *Needs:* Layer 1; Mathlib `intervalIntegral.integral_eq_sub_of_hasDerivAt`.
 
@@ -682,15 +684,18 @@ Owned here:
 
 **Not owned here.**
 - Darboux's method (DLMF 2.10.25–2.10.32), which needs only smoothness on the circle of
-  convergence, is owned by [AsymptoticExpansions](../AsymptoticExpansions/README.md) §13.6 and is
-  formalized in Tau Ceti (Darboux's comparison theorem for circle Laurent coefficients, with
-  finitely many exceptional points); so is the coefficient asymptotics of a function holomorphic
-  on a disc punctured at one pole of finite order (Taylor coefficients near a pole, the pole case
-  of Darboux's method). Meromorphic coefficient asymptotics with several poles
+  convergence, is owned by [AsymptoticExpansions](../AsymptoticExpansions/README.md) §13.6
+  (Darboux's comparison theorem for circle Laurent coefficients, with finitely many exceptional
+  points). Its pole case, the coefficient asymptotics of a function holomorphic on a disc
+  punctured at one pole of finite order, is §13.6 with the principal part as comparison function.
+  Both are formalized in Tau Ceti in revisions later than the pinned one, which has only the
+  circle Laurent coefficient with its additivity, Cauchy estimate and independence of the
+  radius. Meromorphic coefficient asymptotics with several poles
   (Flajolet–Sedgewick, Theorem IV.10, p. 258) are not restated; their polynomial-error form is the
   case `α ∈ {1, 2, …}` of §3.3.
 - The Cauchy–Hadamard formula for the radius of convergence is formalized in Tau Ceti (radius of a
-  power series as a `limsup`); Mathlib has `FormalMultilinearSeries.radius` with its liminf form.
+  power series as a `limsup`), and so is Mathlib's `FormalMultilinearSeries.radius_inv_eq_limsup`
+  for formal multilinear series.
 - Hankel's loop integral for `1/Γ` is owned by
   [SpecialFunctionsGamma](../SpecialFunctionsGamma/README.md) §8.1; Stirling's formula for `n!` is
   Mathlib's; complex Stirling on sectors is owned by
@@ -711,6 +716,8 @@ Owned here:
 
 - §13.1, Euler–Maclaurin (DLMF 2.10.1), for `C^(2m)` functions on `[a, n]`. Used in §2.1 for the
   tails `∑_{m ≥ n} m^(−j)`.
+- §13.3, the expansion of the power sums `∑_{1 ≤ m < n} m^α` for real `α ≠ −1` (DLMF 2.10.7).
+  Used in §2.1 for the same tails, with `α = −j`, as a shortcut of §13.1.
 - §13.6, Darboux's method, named in *Scope and ownership*; not used by a route.
 
 ### From [SpecialFunctionsGamma](../SpecialFunctionsGamma/README.md)
@@ -747,7 +754,7 @@ Owned here:
 - `AnalyticAt.analyticAt_localInverse`: the analytic inverse function theorem, §5.2.
 - `Complex.slitPlane`: the domain of the principal logarithm, §2.2.
 
-## Beyond this roadmap (a roadmap for a roadmap; do not implement)
+## Beyond this roadmap
 
 - **Hadamard products and polylogarithms**: closure of singularity analysis under Hadamard products
   (Flajolet–Sedgewick, Theorems VI.10–VI.11, pp. 422–423) and the singular expansions of
@@ -770,9 +777,8 @@ Owned here:
 ## Prior formalization
 
 - **[lean-CKMA](https://github.com/bjbraams/lean-CKMA)** (the author's project, Apache 2.0,
-  commit f2c08ab): its synopsis file `SYNOPSIS50.md` lists singularity analysis, the transfer
-  theorems and Hayman's method as entries 50.21, 50.22 and 50.73 (covered by Layers 1–6 here);
-  it has no Lean formalization of them.
+  commit f2c08ab) has no Lean formalization of singularity analysis, the transfer theorems or
+  Hayman's method.
 
 ## References
 

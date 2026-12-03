@@ -409,7 +409,7 @@ theorem coeff_exp_polynomial_isEquivalent (P : Polynomial ℝ) (hP : ∀ j, 0 �
 
 end Hayman
 
-/-! ## Supplier contracts -/
+-- Supplier contracts and the other library declarations the README names.
 
 -- Mathlib: the binomial series and the Gamma function.
 #check @Complex.one_div_one_sub_cpow_hasFPowerSeriesOnBall_zero
@@ -424,6 +424,7 @@ end Hayman
 #check @Polynomial.bernoulli
 #check @FormalMultilinearSeries.ofScalars
 #check @FormalMultilinearSeries.radius
+#check @FormalMultilinearSeries.radius_inv_eq_limsup
 #check @AnalyticAt.analyticAt_localInverse
 #check @Complex.slitPlane
 #check @Complex.arg
