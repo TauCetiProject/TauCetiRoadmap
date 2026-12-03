@@ -8,24 +8,32 @@ public import Mathlib
 **This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`.
 This file states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the headlines of
 `README.md` that carry a Lean name, each with every conclusion the README attaches to it, together
-with the definitions their statements need and two sanity checks of definitions (2.1 and 2.5).
-The README's other headlines are targets of the same standing, stated in prose.
-
+with the definitions their statements need and two sanity checks of definitions (2.1 and 2.5). The
+README's other headlines are targets of the same standing, stated in prose: the Hájek–Le Cam bound
+and the convolution theorem of 2.3 and the uniformity and efficiency of 2.4 are corollaries of a
+stated theorem and a supplier's; the uniform LAN of 2.2 and the Ibragimov–Has'minskii theorem of 2.4
+need a LAN uniform in the parameter and likelihood-ratio processes indexed by the local parameter,
+carriers nothing else here uses; the examples of 2.5, the Doléans-Dade identity of 4.1, the converse
+of 4.4, the other constructions of 4.5 and the Hawkes log-likelihood and score of 5.1 are instances
+or one-step corollaries of stated theorems; the events of 3.1, the hazard compensator and Poisson
+embedding of 3.4 and the filtered likelihood of 4.5 need carriers that are not built here
+(enumerations of events, regular conditional laws of the successive intervals and marks, Poisson
+random measures on an extended space, and a history larger than the internal one); and the
+generation of the σ-algebra in 3.1 is a measurability lemma.
 Conventions (README, Conventions). Spatial Poisson experiments live on the finite-configuration
-carrier of FiniteGibbsPointProcesses, over its standing state space: `S` locally compact Polish
-with its Borel σ-algebra, assumed by every window theorem except the criterion of 1.2. A
-configuration is a `Finset S` with the scoped σ-algebra
-`configMeasurableSpace` (never Mathlib's coarser global `Finset.instMeasurableSpace`), and
-`poissonConfigLaw Λ W` is the Poisson law with intensity `Λ|W`. A parametric intensity is
-`ρ : 𝔼ₚ → S → ℝ≥0` against a σ-finite reference measure `μ` that is atomless on the window,
-parametrized on all of `𝔼ₚ = EuclideanSpace ℝ (Fin p)`; the hypotheses restrict attention to an
-open bounded set `Θ`. Temporal likelihoods live on the canonical space `TemporalPointMeasure E` of
-Layer 3, with marks in `E` and mark reference law `Q`; the reference law `P₀` is the unit-rate
-marked Poisson law, given by the hypothesis
-`IsPoissonRandomMeasure P₀ (fun ω => (ω : Measure (ℝ≥0 × E))) (nnvolume.prod Q)`, and the
-internal history is given by the hypothesis `IsInternalHistory 𝓕`. Log-likelihoods are real and
-require positive finite intensities; likelihoods and divergences are in `ℝ≥0∞`, and Jacod's
-likelihood is `0` on paths where the integrated intensity is infinite.
+carrier of FiniteGibbsPointProcesses, over its standing state space: `S` locally compact Polish with
+its Borel σ-algebra, assumed by every window theorem except the criterion of 1.2. A configuration is
+a `Finset S` with the scoped σ-algebra `configMeasurableSpace` (never Mathlib's coarser global
+`Finset.instMeasurableSpace`), and `poissonConfigLaw Λ W` is the Poisson law with intensity `Λ|W`. A
+parametric intensity is `ρ : 𝔼ₚ → S → ℝ≥0` against a σ-finite reference measure `μ` that is atomless
+on the window, parametrized on all of `𝔼ₚ = EuclideanSpace ℝ (Fin p)`; the hypotheses restrict
+attention to an open bounded set `Θ`, convex in 2.4. Temporal likelihoods live on the canonical
+space `TemporalPointMeasure E` of Layer 3, with marks in `E` and mark reference law `Q`; the
+reference law `P₀` is the unit-rate marked Poisson law, given by the hypothesis
+`IsPoissonRandomMeasure P₀ (fun ω => (ω : Measure (ℝ≥0 × E))) (nnvolume.prod Q)`, and the internal
+history is given by the hypothesis `IsInternalHistory 𝓕`. Log-likelihoods are real and require
+positive finite intensities; likelihoods and divergences are in `ℝ≥0∞`, and Jacod's likelihood is
+`0` on paths where the integrated intensity is infinite.
 
 Local copies. `expNeg`, `IsIntegerValued`, `IsPoissonRandomMeasure`,
 `MarkedLocallyFiniteMeasure` and `MarkedPointMeasure` are verbatim copies of the definitions of
@@ -377,12 +385,15 @@ def IsPoissonMLE (μ : Measure S) (W : Set S) (ρ : 𝔼ₚ → S → ℝ≥0) (
   Measurable T ∧ ∀ x, T x ∈ closure Θ ∧
     ∀ θ ∈ closure Θ, poissonLogLikelihood μ W ρ θ x ≤ poissonLogLikelihood μ W ρ (T x) x
 
-/-- **2.4** Kutoyants' regularity conditions B1–B5 on an open bounded parameter set `Θ`. The
-weighted norms are `‖g‖²_ϑ = ∫_W |g|² ρ ϑ dμ`; `Ψ̇` is `psiDot`. -/
+/-- **2.4** Kutoyants' regularity conditions B1–B5 on an open bounded convex parameter set `Θ`.
+Convexity carries the integration of `Ψ̇` along segments in Θ by which Kutoyants' proof of Lemma 2.2
+passes from B2 and B5 to the moment bound (2.28). The weighted norms are `‖g‖²_ϑ = ∫_W |g|² ρ ϑ dμ`;
+`Ψ̇` is `psiDot`. -/
 structure KutoyantsMLEConditions (μ : ℕ → Measure S) (W : ℕ → Set S)
     (ρ : ℕ → 𝔼ₚ → S → ℝ≥0) (Θ : Set 𝔼ₚ) : Prop where
   isOpen : IsOpen Θ
   isBounded : Bornology.IsBounded Θ
+  convex : Convex ℝ Θ
   measurableSet : ∀ n, MeasurableSet (W n)
   /-- B1: equivalent finite intensity measures. -/
   measurable : ∀ n θ, Measurable (ρ n θ)

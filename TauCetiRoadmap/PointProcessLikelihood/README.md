@@ -15,7 +15,7 @@ estimators it defines. Its main theorems are these.
 - Under Kutoyants' conditions A1–A3 the parametric Poisson experiments, localized by the
   normalizing matrices of the score, are locally asymptotically normal, which gives the
   Hájek–Le Cam bound and the convolution theorem; under his conditions B1–B5 on an open bounded
-  parameter set, with the log-likelihood continuous on its closure, the maximum-likelihood
+  convex parameter set, with the log-likelihood continuous on its closure, the maximum-likelihood
   estimator is consistent, `Iₙ(ϑ)^{1/2}` times its error converges in law to the standard
   Gaussian, and all its absolute moments converge.
 - For temporal marked point processes on the half-line with standard Borel marks, two
@@ -41,7 +41,7 @@ These other roadmaps are nearest.
   marked carriers, the negative exponential and the Poisson random measure with its existence,
   simplicity and restriction theorems. It places temporal point processes outside its scope;
   this roadmap builds their compensators and intensities and the change of measure.
-- FiniteGibbsPointProcesses (a roadmap of the spatial statistics family) supplies the
+- [FiniteGibbsPointProcesses](../FiniteGibbsPointProcesses/README.md) supplies the
   finite-configuration carrier, the Poisson reference law with its Poisson sums, and the Poisson
   densities. Its Poisson likelihood is the log-linear case; the asymptotic theory is here.
 - [MathematicalStatisticsAsymptotic](../MathematicalStatisticsAsymptotic/README.md) supplies
@@ -59,10 +59,20 @@ These other roadmaps are nearest.
 Headlines that restate a source result cite a theorem, definition, section or equation number
 with its printed page; corollaries and adaptations carry a proof route.
 
-`Suggested.lean` states the headlines below that carry a Lean name, against the pinned Mathlib
-and Tau Ceti. Each is stated with every conclusion the README attaches to it, together with the
-definitions those statements need. It is not an exhaustive acceptance test. The other headlines
-are targets of the same standing, stated in prose.
+`Suggested.lean` states the headlines below that carry a Lean name, against the pinned Mathlib and
+Tau Ceti. Each is stated with every conclusion the README attaches to it, together with the
+definitions those statements need. It is not an exhaustive acceptance test. The other headlines are
+targets of the same standing, stated in prose: the Hájek–Le Cam bound and the convolution theorem of
+2.3 and the uniformity and efficiency of 2.4 are corollaries of a stated theorem and a supplier's;
+the uniform LAN of 2.2 and the Ibragimov–Has'minskii theorem of 2.4 need a LAN uniform in the
+parameter and likelihood-ratio processes indexed by the local parameter, carriers nothing else here
+uses; the examples of 2.5, the Doléans-Dade identity of 4.1, the converse of 4.4, the other
+constructions of 4.5 and the Hawkes log-likelihood and score of 5.1 are instances or one-step
+corollaries of stated theorems; the events of 3.1, the hazard compensator and Poisson embedding of
+3.4 and the filtered likelihood of 4.5 need carriers that are not built here (enumerations of
+events, regular conditional laws of the successive intervals and marks, Poisson random measures on
+an extended space, and a history larger than the internal one); and the generation of the σ-algebra
+in 3.1 is a measurability lemma.
 
 Suggested home: `TauCeti/Probability/PointProcess/Likelihood/`.
 
@@ -125,13 +135,13 @@ These are fixed for every target. A statement that departs from them is a differ
   compare laws ask the reference measure to be atomless on the window (`NullSingletonClass` of
   its restriction to W); with the measurable diagonal of a Polish S, a configuration then loses
   no multiplicity.
-- **Parametric intensities.** An intensity is ρ : 𝔼ₚ → S → ℝ≥0 against a σ-finite reference
-  measure μ, where 𝔼ₚ is `EuclideanSpace ℝ (Fin p)`. The family is defined on all of 𝔼ₚ; the
-  hypotheses restrict attention to an open bounded set Θ, so local parameters `ϑ + φₙ u` never
-  leave the domain of the family. `poissonExperiment μ W ρ ϑ` is the Poisson law with intensity
-  ρ ϑ · μ on W, and `intensityOn μ W ρ ϑ` is that intensity measure. Statements about the laws
-  of Poisson experiments take their being probability measures, which FiniteGibbsPointProcesses
-  1.2 proves for intensities of finite mass, as an instance argument.
+- **Parametric intensities.** An intensity is ρ : 𝔼ₚ → S → ℝ≥0 against a σ-finite reference measure
+  μ, where 𝔼ₚ is `EuclideanSpace ℝ (Fin p)`. The family is defined on all of 𝔼ₚ; the hypotheses
+  restrict attention to an open bounded set Θ, convex in 2.4, so local parameters `ϑ + φₙ u` never
+  leave the domain of the family. `poissonExperiment μ W ρ ϑ` is the Poisson law with intensity ρ ϑ
+  · μ on W, and `intensityOn μ W ρ ϑ` is that intensity measure. Statements about the laws of
+  Poisson experiments take their being probability measures, which FiniteGibbsPointProcesses 1.2
+  proves for intensities of finite mass, as an instance argument.
 - **Values.** Likelihoods, likelihood ratios, divergences and integrals of nonnegative
   functions are in ℝ≥0∞. Log-likelihoods are real and
   are used only with positive intensities and finite total intensity; their Bochner integrals
@@ -475,16 +485,18 @@ SpatialPointProcessFoundations §§5.1 and 6.1.
 
 - `IsPoissonMLE μ W ρ Θ T` says that T is measurable and maximizes `poissonLogLikelihood` over
   the closure of Θ at every configuration. `kutoyantsRate μ W ρ ϑ` is `φ(ϑ) = I(ϑ)^{−1/2}`.
-- `KutoyantsMLEConditions μ W ρ Θ` collects Kutoyants' B1–B5 (pp. 49–50) on an open bounded Θ,
-  with `‖g‖²_ϑ = ∫_W |g|² ρ(ϑ, ·) dμ`: positive intensities with finite total mass (B1); C¹
+- `KutoyantsMLEConditions μ W ρ Θ` collects Kutoyants' B1–B5 (pp. 49–50) on an open bounded convex
+  Θ, with `‖g‖²_ϑ = ∫_W |g|² ρ(ϑ, ·) dμ`: positive intensities with finite total mass (B1); C¹
   dependence on the parameter, Ψ̇ ∈ L³, positive definite information, (2.14) and (2.15), and
-  continuity of θ ↦ `poissonLogLikelihood` on the closure of Θ at every configuration (B2);
-  (2.16) and (2.17) with a sequence λₙ → ∞ (B3); (2.18) with the same λₙ (B4); and (2.19) for
-  an integer m > p/2 (B5). Kutoyants asks B1–B5 on Θ only and takes the estimator (2.21),
-  p. 51, in the closure of Θ, where it attains the supremum of the likelihood over Θ; the
-  continuity on the closure makes that supremum the supremum over the closure, which
-  `IsPoissonMLE` maximizes. Without it the intensity at a boundary point is unconstrained
-  (Checks).
+  continuity of θ ↦ `poissonLogLikelihood` on the closure of Θ at every configuration (B2); (2.16)
+  and (2.17) with a sequence λₙ → ∞ (B3); (2.18) with the same λₙ (B4); and (2.19) for an integer m
+  > p/2 (B5). Kutoyants asks B1–B5 on Θ only and takes the estimator (2.21), p. 51, in the closure
+  of Θ, where it attains the supremum of the likelihood over Θ; the continuity on the closure makes
+  that supremum the supremum over the closure, which `IsPoissonMLE` maximizes. Without it the
+  intensity at a boundary point is unconstrained (Checks). Kutoyants asks Θ open and bounded (B1, p.
+  50); his proof of Lemma 2.2, p. 55, writes the log-likelihood ratio of two parameters as the
+  integral of Ψ̇ along the segment joining them, so the segment must lie in Θ, and convexity is the
+  hypothesis that makes it do so. Without it B1–B5 do not give consistency (Checks).
 - **Kutoyants' theorem on the maximum-likelihood estimator** (`poissonMLE_asymptotics`;
   Kutoyants Thm 2.4, (2.22)–(2.24), p. 51). Under B1–B5, for σ-finite μₙ atomless on Wₙ and
   maximum-likelihood estimators Tₙ, at every ϑ ∈ Θ: Tₙ → ϑ in probability;
@@ -539,13 +551,24 @@ SpatialPointProcessFoundations §§5.1 and 6.1.
 - With the same data, N = 80 gives the value 5 on the boundary of Θ; over the open set Θ the
   log-likelihood has no maximizer (negative control for the closure in `IsPoissonMLE`).
 - With the same data, the empty configuration gives the value 1, where `−10(θ − 1)` is largest.
-- Θ = (1, π) ∪ (π, 5), Wₙ = [0, n + 1] with μ Lebesgue, ρₙ(θ, x) = max(θ, ½) for θ ≠ π, and
+- Θ = (1, π), Wₙ = [0, n + 1] with μ Lebesgue, ρₙ(θ, x) = max(θ, ½) for θ ≠ π, and
   ρₙ(π, ·) equal to `2(1 + εₙ)` on the first half of Wₙ and `2(1 − εₙ)` on the second, with
   `εₙ = (2(n + 1))^{−1/2}` (negative control for the continuity on the closure): every other
-  field holds, as for Θ = (1, 5) above, since none mentions θ = π. At ϑ = 2 the log-likelihood
-  at π exceeds its supremum over the rest of the closure with a probability tending to
+  field holds, as for Θ = (1, 5) above, since none mentions the boundary point π. At ϑ = 2 the
+  log-likelihood at π exceeds its supremum over [1, π) with a probability tending to
   `P(Z₁ > ½ + ½ Z₀²) = 0.200662`, for independent standard normals Z₀, Z₁; on that event every
   maximizer over the closure is π, so it is not consistent.
+- p = 1, Wₙ = [0, n′] with n′ = n + 1 and μ Lebesgue, and Θ the union of (1, 2) and the
+  intervals `(aⱼ, aⱼ + 4^{−j})`, `aⱼ = 3 + 2^{−j}`, j ≥ 1 (negative control for convexity).
+  Put `Hₙ = e^{10n′} − 1`, `wₙ = √n′/Hₙ`, `A_{n,j} = [(j − 1)wₙ, j wₙ)`, `h_{n,j} = Hₙ` for
+  `j ≤ ⌈n′/wₙ⌉` and 0 otherwise, and ρₙ(θ, x) = θ on [1, 2],
+  `5(1 + θ − aⱼ)(1 + h_{n,j} 1_{A_{n,j}}(x))` on the closure of the j-th interval, and 5
+  elsewhere. The score on each component is free of x, and B1–B5 and the continuity on the
+  closure hold, with `λₙ = n^{1/4}`, exponent ½ in (2.18) and m = 1, as for the constant family
+  above; a compact K ⊆ Θ meets finitely many components. At ϑ = 3/2 a configuration with between
+  1 and 3n′ points (probability tending to 1) has log-likelihood at least `6n′ − 5√n′` at the
+  left end of the interval whose set `A_{n,j}` holds a point, and at most `N log 2 ≤ 2.08 n′` on
+  [1, 2] (23.75 against 12.48 at n = 5): every maximizer is at least 3.
 
 ### 2.5 Fixed and growing windows
 
@@ -555,10 +578,16 @@ SpatialPointProcessFoundations §§5.1 and 6.1.
   superposition is the Poisson law with intensity n ρ ϑ · μ, the normalization of 2.4 is
   `(nI)^{−1/2}`, and the classical √n-rate follows from 2.4 when B1–B5 hold for the intensities
   n ρ(ϑ, ·) · μ.
-- **Periodic intensities** (Kutoyants Example 2.1 and Prop 2.3, p. 79). For the
-  amplitude-modulated periodic intensities of Kutoyants' models A and B observed on [0, n], the
-  maximum-likelihood estimator of the amplitude is consistent and asymptotically normal at the
-  √n-rate.
+- **Periodic intensities** (Kutoyants (2.67)–(2.68), p. 78, Example 2.1 and Prop 2.3,
+  pp. 79–80). Let ω > 0 and the amplitude a range over a bounded interval Θ = (α, β), observed
+  on [0, n] with Lebesgue reference measure. In model A, `S(a, x) = (a/2)(1 + cos ωx) + λ₀` with
+  λ₀ > 0 and α > 0; in model B, `S(a, x) = b exp(a cos ωx)` with b > 0. In both models the
+  maximum-likelihood estimator of a is consistent, uniformly on compact subsets of Θ, and
+  `√n(âₙ − a)` converges in law to N(0, σ²), with
+  `σ² = 2a / (1 − 2q + 2q^{3/2}(1 + q)^{−1/2})`, q = λ₀/a, in model A, and
+  `σ² = 1/(b I₀''(a))` in model B, where `I₀(a) = (2π)⁻¹ ∫_0^{2π} e^{a cos y} dy`. Route: both
+  families are smooth in a, B1–B5 hold (Kutoyants checks B4 on p. 80), and σ⁻² is the average
+  over a period of the Fisher information density `(∂ₐS)²/S`; then 2.4.
 
 *Needs:* 2.1, 2.4.
 
@@ -575,6 +604,10 @@ SpatialPointProcessFoundations §§5.1 and 6.1.
   2475.662913.
 - With the same data, the normalization of the fixed-window case (negative control) fails:
   `Iₙ/n` is 24.756629 at n = 100 and tends to ∞.
+- Model A with a = 2, λ₀ = 0.7: the closed form of σ² and the inverse of the period average of
+  `(1 + cos y)²/(4((a/2)(1 + cos y) + λ₀))` are both 6.093636.
+- Model B with a = ½, b = 1.3: `1/(b I₀''(a))` and the inverse of the period average of
+  `b cos²y e^{a cos y}` are both 1.404488.
 
 ## Layer 3: temporal point processes and their compensators
 
@@ -875,11 +908,23 @@ projections); Mathlib `Filtration.predictable`.
 - **Other constructions** (Brémaud Thm 5.4.1, p. 197). The same law is the Poisson embedding
   of 3.4 with f = λ, and, without marks, the time change of a unit-rate Poisson process by the
   cumulative intensity (Brémaud's construction); the constructions agree by uniqueness.
-- **Filtered likelihood** (Brémaud Thm 5.5.7, (5.40), p. 204). When the intensity depends on
-  information beyond the internal history, the likelihood with respect to the internal history
-  is the product formula with λ replaced by its conditional expectation given the observed past.
+- **Filtered likelihood** (Brémaud Thm 5.5.7, (5.40), p. 204). Let (Ω, R) be a probability space
+  with a history 𝓖 that contains the internal history 𝓕 of a marked point process X, and let X be,
+  under R and in 𝓖, the unit-rate marked Poisson process with mark law Q (intensity 1 relative to Q
+  in 𝓖). Let λ > 0 be 𝓖-predictable with `∫_0^T ∫ λ Q(dz) ds < ∞` R-almost surely, let L(T) be the
+  product formula of 4.1 with this λ, suppose that L(T) has mean 1 under R, and put P = L(T) · R.
+  Let λ̂ be the 𝓕-predictable projection of λ under P: an 𝓕-predictable process with the same P-mean
+  of `∫ H λ ds Q(dz)` and of `∫ H λ̂ ds Q(dz)` for every 𝓕-predictable H ≥ 0, a version of
+  `E_P[λ(t, z) | 𝓕_{t−}]`, chosen positive, as λ > 0 allows. Then for every t ≤ T the product
+  formula with λ̂ in place of λ is a version of `E_R[L(t) | 𝓕ₜ]`, the density of P against R on 𝓕ₜ.
+  Brémaud assumes in addition that L(T) is square-integrable under R, which his martingale route
+  uses and this route does not. Route: the route of 4.3 runs in 𝓖 (3.3 holds in any history), so λ
+  is the 𝓖-intensity of X under P on (0, T]; for 𝓕-predictable H the defining identity of λ̂ makes
+  λ̂ the 𝓕-intensity of X under P; the law of X under P is absolutely continuous with respect to P₀,
+  the law of X under R, hence time-simple; Jacod's formula of 4.4 for that law gives the density on
+  𝓕ₜ.
 
-*Needs:* 3.4, 4.2–4.4.
+*Needs:* 3.3–3.4, 4.2–4.4; StochasticCalculus 7.3.
 
 **Checks.**
 
@@ -958,8 +1003,9 @@ The numbers are those of the layers above, and k.n names subsection n of Layer k
   SpatialPointProcessFoundations §§1.1 and 5.2; the Poisson random measure and the existence of
   its law: its §5.1; simplicity of Poisson processes with diffuse intensity: its §5.4; the
   mapping and restriction theorems: its §6.1;
-- the finite-configuration carrier, the Poisson reference law with its Poisson sums, and
-  Poisson densities: FiniteGibbsPointProcesses 1.1–1.3; the log-linear Poisson likelihood: its 6.1;
+- the finite-configuration carrier, the Poisson reference law with its Poisson sums, and Poisson
+  densities: [FiniteGibbsPointProcesses](../FiniteGibbsPointProcesses/README.md) 1.1–1.3; the
+  log-linear Poisson likelihood: its 6.1;
 - local asymptotic normality, the asymptotic representation theorem, the convolution theorem,
   Anderson's lemma and the local asymptotic minimax theorem:
   [MathematicalStatisticsAsymptotic](../MathematicalStatisticsAsymptotic/README.md) 7.3–7.6;
@@ -989,9 +1035,10 @@ The numbers are those of the layers above, and k.n names subsection n of Layer k
   SpatialPointProcessFoundations', which places temporal point processes outside its scope.
 - Temporal point processes are owned here in the form Layer 4 uses: the canonical marked
   process in its internal history, against the reference law P₀, with compensators and
-  intensities in a general history only as far as 3.2–3.3 state them. Existence of compensators
-  in a general history, change and enlargement of the history, and random time change are
-  outside this roadmap (Beyond this roadmap).
+  intensities in a general history only as far as 3.2–3.3 state them. The one change of history
+  owned is the projection onto the internal history in the filtered likelihood of 4.5. Existence
+  of compensators in a general history, other changes and enlargements of the history, and
+  random time change are outside this roadmap (Beyond this roadmap).
 - Existence, stationarity and the branching structure of Hawkes processes are outside this
   roadmap and outside the spatial statistics family, which owns only their likelihood (Layer 5).
 
@@ -1011,7 +1058,7 @@ Consumed in prose, as stated there:
 - §5.4: almost sure simplicity of a Poisson process with diffuse intensity, for 4.4;
 - §6.1: the mapping theorem and the restriction theorem, for 1.7, 3.4 and 4.4.
 
-### From FiniteGibbsPointProcesses (spatial statistics family)
+### From [FiniteGibbsPointProcesses](../FiniteGibbsPointProcesses/README.md)
 
 Consumed by name, as local copies in `Suggested.lean`: 1.1 `toConfig` and
 `configMeasurableSpace`; 1.2 `poissonConfigLaw`; 1.3 `poissonConfigDensity`. Consumed in prose:
@@ -1045,7 +1092,7 @@ Consumed by name, as local copies in `Suggested.lean`: 1.1 `toConfig` and
   of the Poisson intensity of 3.4.
 - 2.5: the counting-process/Stieltjes dictionary and the dual predictable projection identity,
   for 3.2.
-- 7.3: the density process and the Bayes formula, for 4.3.
+- 7.3: the density process and the Bayes formula, for 4.3 and 4.5.
 
 ### From Mathlib
 
@@ -1054,7 +1101,7 @@ Consumed by name, as local copies in `Suggested.lean`: 1.1 `toConfig` and
   `Measure.rnDeriv`, `Measure.MutuallySingular`, `poissonMeasure` and `NullSingletonClass`;
   `Finset.instMeasurableSpace` is named only to exclude it (Conventions).
 
-## Beyond this roadmap (a roadmap for a roadmap; do not implement)
+## Beyond this roadmap
 
 - Bayes estimators for Poisson experiments (Kutoyants Thm 2.5, p. 57) and minimum distance
   estimators (Kutoyants Thm 2.6, p. 60).
