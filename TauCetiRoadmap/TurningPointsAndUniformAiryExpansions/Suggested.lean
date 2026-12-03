@@ -613,7 +613,8 @@ theorem airyRayIntegral_eq_bleistein {U : Set ℂ} (hU : IsOpen U)
   sorry
 
 /-- **8.3** The uniform Airy expansion at two coalescing saddle points (Chester, Friedman and
-Ursell, by Bleistein's method; Wong, Ch. VII, (4.31)–(4.34), pp. 370–372; DLMF 2.4.21): for
+Ursell, by Bleistein's method; Wong, Ch. VII, (4.31)–(4.34), pp. 370–372; DLMF §2.4(v),
+2.4.17–2.4.20, gives the normal form and the constant-amplitude `a₀` term): for
 amplitudes holomorphic and polynomially bounded on a disc and the two valleys of `t³` that the
 contour joins, the expansion holds with a compound remainder bound, uniformly for real `ζ`
 near `0`. -/

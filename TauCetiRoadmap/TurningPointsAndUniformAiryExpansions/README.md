@@ -16,7 +16,7 @@ bounds, and the parallel uniform Airy expansion of integrals with two coalescing
   the relevant end, the equation `w″ = (u² f(x) + g(x)) w` has solutions
   `(dζ/dx)^{−1/2} (Ai(u^{2/3} ζ) + ε₂)` and `(dζ/dx)^{−1/2} (Bi(u^{2/3} ζ) + ε₁)` with
   `|ε₂| ≤ env Ai(u^{2/3} ζ) λ⁻¹ (exp(λ 𝒱(H)/u) − 1)` and the corresponding bounds for `ε₁` and
-  for the derivatives; the location of the zeros of these solutions when
+  for the derivatives; for real `g`, the location of the zeros of the real solutions when
   `λ⁻¹ (exp(λ 𝒱(H)/u) − 1) < 1/2`; and, for an infinitely differentiable coefficient `ψ`, the
   higher approximations in `Ai` and in `Bi` with coefficients `A_s`, `B_s` and remainders
   bounded by envelopes times `u^{−2n−1}`, under finite variation of `|ζ|^{1/2} B₀` and
@@ -184,8 +184,9 @@ identities and uses `M → 0`, `M′ → 0` at `−∞`.
 **Checks.**
 
 - `airyCrossing`: `c = −0.36604 63280 8…` and `Ai(c) = Bi(c) = 0.44648 3770…`.
-- `airyCrossing` (negative control): `Ai = Bi` also at `x = −2.82332 8716…`; the infimum or an
-  arbitrary root would pick a point where `Bi/Ai` is not `≥ 1` on the right.
+- `airyCrossing` (negative control): `Ai = Bi` also at `x = −2.82332 8716…`, and the negative
+  roots are unbounded below. Taking that root instead of `c` fails: `Ai(a₁) = 0` at
+  `a₁ = −2.33811` between them, and `Bi/Ai = −1.81306…` at `x = −2`.
 - `airyWeight`: `E(c) = 1`, `E(0) = 3^{1/4} = 1.31607 4013…`, `E(1) = 2.987`, `E(2) = 9.718`,
   `E(5) = 2464.0` (Olver, Table 2.1, pp. 396–397).
 - `airyWeight` (negative control): the formula `(Bi/Ai)^{1/2}` on `x < c` would give
@@ -700,8 +701,9 @@ cancelling at `0` and vanishing at `∞`.
   by `C₀ (1 + |t|)^k` uniformly in `ζ`, with the divisions and recursion of 8.2 on that domain.
   Then there is `ζ₀ > 0` such that for every `n` there is `C` for which
   the following holds for all `x ≥ 1` and `ζ ∈ [−ζ₀, ζ₀]`, the Airy functions taken at
-  `x^{2/3} ζ` (Wong, Ch. VII, (4.31)–(4.34), pp. 370–372; the leading approximation is DLMF
-  §2.4(v), 2.4.17–2.4.21, p. 48):
+  `x^{2/3} ζ` (Wong, Ch. VII, (4.31)–(4.34), pp. 370–372, for the `Ai′` term and the
+  expansion; DLMF §2.4(v), 2.4.17–2.4.20, p. 48, gives the normal form and the approximation
+  with constant amplitude, the `a₀` term, which the substitution 2.4.21 reduces to `Ai`):
 
 ```text
 |J(φ₀) − 2πi (x^{−1/3} Ai ∑_{m<n} a_m x^{−m} − x^{−2/3} Ai′ ∑_{m<n} b_m x^{−m})|
@@ -735,10 +737,12 @@ real, and assume, with `R`, `θ`, `C₀`, `k` independent of `α ∈ A`:
 Then `I(α, x) = e^{−x η(α)} J(φ₀(α, ·))` with `J = airyRayIntegral x ζ(α)`, by the change of
 variable, and 8.3, with the divisions of 8.1, gives for every `n` the compound expansion of
 `e^{x η(α)} I(α, x)` in `Ai` and `Ai′` at `x^{2/3} ζ(α)` with the remainder bound of 8.3,
-uniformly for `x ≥ 1` and `α ∈ A` with `|ζ(α)| ≤ ζ₀`. Its leading term is the approximation of
-DLMF §2.4(v), 2.4.17–2.4.21, p. 48; the two saddles are `±√ζ(α)` and the transition region is
-`ζ = O(x^{−2/3})` (Wong, Ch. VII, §4, pp. 366–372, who assumes the extension of the change of
-variable to a domain containing the path, p. 368; Olver, Ch. 9, §11, pp. 351–352). The local
+uniformly for `x ≥ 1` and `α ∈ A` with `|ζ(α)| ≤ ζ₀`. DLMF §2.4(v), 2.4.17–2.4.20, p. 48,
+gives the normal form and the approximation with constant amplitude, the `a₀` term, which the
+substitution 2.4.21 reduces to `Ai`; the `Ai′` term and the expansion are Wong's (4.31)–(4.34).
+The two saddles are `±√ζ(α)` and the transition region is `ζ = O(x^{−2/3})` (Wong, Ch. VII,
+§4, pp. 366–372, who assumes the extension of the change of variable to a domain containing the
+path, p. 368; Olver, Ch. 9, §11, pp. 351–352). The local
 normal form alone does not give the identity: the hypotheses on the extension and on `φ₀` are
 part of the target. It has no Lean name because the contour `C` is general; given the
 hypotheses it is 8.3 after one change of variable.
@@ -808,10 +812,10 @@ Owned here:
   their contour integrals, their asymptotic expansions and their (unweighted) modulus and phase;
   `Suggested.lean` uses verbatim local copies of its definitions.
 - Tau Ceti: the constancy of the Wronskian (`TauCeti.wronskian_eq_of_hasDerivAt`, *From Tau
-  Ceti* below) is consumed in §7.1. The Airy functions, a Liouville–Green theorem, the cubic
-  normal form and Bleistein's method for real integrals are also formalized in Tau Ceti; they are
-  not restated here, and the routes cite them through the roadmaps that own them,
-  SpecialFunctionsAiry and AsymptoticExpansions.
+  Ceti* below) is consumed in §7.1. The pinned Tau Ceti has none of the Airy functions, the
+  Liouville–Green theorem, the cubic normal form or Bleistein's method; the routes cite them
+  through the roadmaps that own them, SpecialFunctionsAiry and AsymptoticExpansions, and
+  `Suggested.lean` carries local copies of `airyAi` and `airyBi`.
 - [SchrodingerOperatorsAndSpectralTypes](../SchrodingerOperatorsAndSpectralTypes/README.md) owns
   spectral theory of Schrödinger operators; Layer 7 is a statement about ordinary differential
   equations and does not restate any of it.
@@ -876,8 +880,8 @@ Owned here:
   `S(E) ≈ π ε (n + 1/2)` has exactly `n` zeros, and that every such level in the window carries a
   bound state, so that the `n`th eigenvalue satisfies the rule. This needs the oscillation
   theorem for `−ε² y″ + V y = E y` on the line and the continuity in `E` of the solutions
-  recessive at `±∞`; Mathlib and Tau Ceti have neither, and SpecialFunctionsMathieu §3.1 and
-  SpecialFunctionsLegendre §6.1 treat compact intervals only.
+  recessive at `±∞`; the pinned Mathlib and Tau Ceti have neither, and SpecialFunctionsMathieu
+  §3.1 and SpecialFunctionsLegendre §6.1 treat compact intervals only.
 - **Barrier penetration and multiple wells**: transmission coefficients through a barrier,
   tunnelling splittings, and the Bohr–Sommerfeld rule with complex turning points.
 - **More saddles and endpoints**: three coalescing saddles (Pearcey integrals), a saddle
