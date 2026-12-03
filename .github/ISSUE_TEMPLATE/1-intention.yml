@@ -131,6 +131,7 @@ body:
         - CharacterSumsOverFiniteFields
         - CharacteristicClasses
         - CharacteristicPolynomialsAndStarComplements
+        - ChebyshevSeriesAndRationalApproximation
         - ChevalleyGroups
         - CircleMethodThreePrimes
         - ClassFieldTheory
@@ -235,6 +236,7 @@ body:
         - EffectiveClassNumbers
         - EffectiveDiophantineMethods
         - EigenvalueAndSingularValueInequalities
+        - EigenvalueApproximationAndAdaptiveFiniteElements
         - EigenvalueIterations
         - EisensteinIdealAndRationalTorsion
         - ElectricalNetworksAndRandomWalks
