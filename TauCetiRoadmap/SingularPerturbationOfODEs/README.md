@@ -814,11 +814,7 @@ Owned here:
   Layer 1.
 - Formalized in Tau Ceti and not restated: global solutions of Lipschitz systems, the Dyson
   series propagator, Grönwall's inequality, and the Lyapunov–Perron construction of stable
-  manifolds of hyperbolic equilibria (`TauCeti/Analysis/ODE/`). Comparison theorems for scalar
-  first-order equations, Green's functions, second-order equations `w'' = q w` and linear
-  boundary value problems on intervals under a disjointness hypothesis are also formalized in
-  Tau Ceti; none of them has the small parameter, the convection hypothesis or the
-  `ε`-uniform estimates of Layer 4, and §4.2 does not restate them.
+  manifolds of hyperbolic equilibria (`TauCeti/Analysis/ODE/`), all at the pinned commit.
 
 ## Exact supplier contracts
 
