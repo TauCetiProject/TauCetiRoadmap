@@ -167,13 +167,13 @@ Definition 1.2.15, p. 20).
 
 - **Gevrey asymptotic series are Gevrey** (`IsGevreyAsymp.isGevrey`): for `α < β` and `ρ > 0`
   (Loday-Richaud, Proposition 1.2.10, p. 17).
-- **Agreement with Poincaré expansions** (prose target): `IsGevreyAsymp s a f α β ρ` gives, on each
-  closed substrip `α′ ≤ Im ζ ≤ β′` and along `Re ζ → −∞`, the Poincaré expansion of
-  AsymptoticExpansions §1.3 in the scale `exp(nζ)`, with coefficients `a` (fix `N` in the defining
-  bound).
-- **Derivative criterion** (prose target): `f` holomorphic on the sector is Gevrey asymptotic of
-  order `s` to some series exactly when on every proper subsector `|f^(N)(x)| ≤ C (N!)^(s+1) A^N`
-  for all `N` (Loday-Richaud, Proposition 1.2.11, p. 18).
+- **Agreement with Poincaré expansions** (prose target): for `α < β` and `ρ > 0`,
+  `IsGevreyAsymp s a f α β ρ` gives, on each closed substrip `α′ ≤ Im ζ ≤ β′` and along
+  `Re ζ → −∞`, the Poincaré expansion of AsymptoticExpansions §1.3 in the scale `exp(nζ)`, with
+  coefficients `a` (fix `N` in the defining bound).
+- **Derivative criterion** (prose target): for `α < β` and `ρ > 0`, `f` holomorphic on the
+  sector is Gevrey asymptotic of order `s` to some series exactly when on every proper subsector
+  `|f^(N)(x)| ≤ C (N!)^(s+1) A^N` for all `N` (Loday-Richaud, Proposition 1.2.11, p. 18).
 
 *Proof route.* For 1.2.10, apply the defining bound at `N` and `N + 1` and subtract: `aₙ xᴺ` is the
 difference of two remainders; divide by `|x|ᴺ` at a fixed point of the subsector.
@@ -274,14 +274,21 @@ connected sector.
 continuation, expand `1/(t − x)` geometrically for the expansion, and use the residue theorem for
 the variation; the estimate `∫ exp(−A/|t|^k) |t|^(−N−1) |dt| ≤ C A^(−N/k) Γ(N/k)` gives the Gevrey
 bound. Ramis–Sibuya: the `E`-valued Cauchy–Heine integrals of the flat differences give `gⱼ`,
-bounded on proper subsectors and Gevrey asymptotic of order `1/k`, with the same differences; then
-`fⱼ − gⱼ` glue to a holomorphic function on a punctured disc, bounded near `0` because the closed
-proper subsectors still cover a full turn (the chain inequalities are strict), which extends over
-`0` by the removable singularity theorem (`Complex.differentiableOn_update_limUnder_of_bddAbove`),
-hence is Gevrey asymptotic of every order to its Taylor series.
+bounded on proper subsectors and Gevrey asymptotic of order `1/k`, with the same differences. The
+continuation, the expansion and the Gevrey bound are norm estimates of the `E`-valued integrals.
+The variation is reduced to the scalar residue theorem as in 2.5: each continuous linear
+functional `ℓ` commutes with the integral (`ContinuousLinearMap.intervalIntegral_comp_comm`), so
+`ℓ ∘ gⱼ` is the Cauchy–Heine integral of `ℓ` applied to the flat difference, its variation is
+that scalar difference, and `SeparatingDual.eq_zero_of_forall_dual_eq_zero` gives the variation of
+`gⱼ`. Then `fⱼ − gⱼ` glue to a holomorphic function on a punctured disc, bounded near `0` because
+the closed proper subsectors still cover a full turn (the chain inequalities are strict), which
+extends over `0` by the removable singularity theorem
+(`Complex.differentiableOn_update_limUnder_of_bddAbove`), hence is Gevrey asymptotic of every order
+to its Taylor series.
 
 *Needs:* 2.1, 2.2; the residue theorem `TauCeti.Contour.classicalResidueTheorem_starConvex`;
-Mathlib's removable singularity theorem.
+Mathlib's removable singularity theorem, `ContinuousLinearMap.intervalIntegral_comp_comm` and
+`SeparatingDual.eq_zero_of_forall_dual_eq_zero`.
 
 **Checks.**
 - `logSector 0 1 1` contains `−1 + 0.5i` (`Re = −1 < log 1 = 0`) and not `−1 + 1.5i`.
@@ -616,7 +623,8 @@ repeat. The sums then agree on the last arc by Watson uniqueness 2.5.
 
 ### 5.3 The cochain characterization
 
-- **Malgrange–Ramis characterization** (prose target): for a multi-arc with `k₀ > 1/2`, `a` has a
+- **Malgrange–Ramis characterization** (prose target): for a multi-arc with `k₀ > 1/2` and
+  `β₀ − α₀ < 2π` (arcs of the circle, as in the source, whose arcs are arcs of `S¹`), `a` has a
   multisum `F` exactly when there is a finite covering of a full turn by sectors and holomorphic
   functions `fᵢ` on them, each asymptotic to `a` on its sector (Poincaré asymptotics suffices: with
   the flat differences, 2.6 makes each `fᵢ` Gevrey asymptotic of order `1/k₀` to `a`) and bounded on
@@ -823,7 +831,8 @@ Owned here:
 - `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq` (identity theorem): §§2.5, 5.2.
 - `Complex.differentiableOn_update_limUnder_of_bddAbove` (removable singularities): §2.6.
 - `MeasureTheory.integral_prod` (Fubini): §4.2.
-- `SeparatingDual.eq_zero_of_forall_dual_eq_zero`: the reduction to scalars in §2.5.
+- `SeparatingDual.eq_zero_of_forall_dual_eq_zero`: the reduction to scalars in §§2.5, 2.6, 3.2.
+- `ContinuousLinearMap.intervalIntegral_comp_comm`: the reduction to scalars in §2.6.
 - `Nat.factorial_le_pow`: §2.3.
 
 ## Beyond this roadmap (a roadmap for a roadmap; do not implement)
@@ -863,9 +872,9 @@ Owned here:
   integral along that ray on sectors of opening between `π` and `π` plus that opening (§3.2 here at
   `k = 1`); the holomorphy of the Laplace integral and a first-order remainder bound are proved, and
   the summation theorem itself is stated with `sorry`.
-- Tau Ceti has a formal Borel transform of power series
-  (`TauCeti/RingTheory/PowerSeries/Borel.lean`), the purely algebraic map `xⁿ ↦ xⁿ/n!`; it has no
-  analytic Borel sum.
+- Formalized in Tau Ceti, outside the pinned revision, and named here only: the formal Borel
+  transform of power series, the purely algebraic map `xⁿ ↦ xⁿ/n!`, under which the Cauchy product
+  of transforms is the binomial (Hurwitz) product of coefficients. It has no analytic Borel sum.
 
 ## References
 

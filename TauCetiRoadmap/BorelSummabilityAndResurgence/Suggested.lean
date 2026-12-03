@@ -433,6 +433,7 @@ end Resurgence
 #check @FormalMultilinearSeries.radius
 #check @Nat.factorial_le_pow
 #check @SeparatingDual.eq_zero_of_forall_dual_eq_zero
+#check @ContinuousLinearMap.intervalIntegral_comp_comm
 #check @AnalyticOnNhd.circleAverage_log_norm
 #check @Complex.differentiableOn_update_limUnder_of_bddAbove
 #check @AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq
