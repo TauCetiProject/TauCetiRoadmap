@@ -329,6 +329,7 @@ body:
         - GaussianComparisonInequalities
         - GaussianIsoperimetryAndClusters
         - GaussianLinearModels
+        - GaussianMarkovRandomFieldsAndTheSPDELink
         - GeneralAlgebraicKTheory
         - GeneralAlgebraicKTheoryPartII
         - GeneralizedCohomology
@@ -344,6 +345,7 @@ body:
         - GeometryOfNumbersAndQuadraticArithmetic
         - GeometryOfNumbersAndQuadraticArithmeticPartII
         - GibbsMeasuresAndTheIsingModel
+        - GibbsSpecificationsGeneralSpinAndPseudolikelihood
         - GlaubermanZStar
         - GlobalGaloisDeformations
         - GlobalGaloisDeformationsPartII
@@ -484,6 +486,7 @@ body:
         - LorentzianGeometry
         - LovaszLocalLemma
         - LovaszThetaFunction
+        - LowRankRandomizedAndTensorApproximation
         - LubinTateFormalModulesAndQuasiCanonicalLifts
         - LyapunovStabilityOfODEs
         - MCMCAsymptoticVariance
@@ -601,6 +604,7 @@ body:
         - PadicallyClosedFields
         - PainleveEquations
         - PaleyGraphsAndCharacterSums
+        - ParabolicAndSpectralGalerkinMethods
         - PeckOrdersAndGaussianUnimodality
         - PerfectAndChordalGraphs
         - PerfectoidQuotients
@@ -609,6 +613,7 @@ body:
         - PerfectoidSpaces
         - PerfectoidSpacesPartII
         - PerfectoidTowers
+        - PeriodicAveragingForODEs
         - PeriodicNonnegativeMatrices
         - PeriodsAndSpecialValues
         - PhiGammaModulesAndIwasawaCohomology
@@ -691,6 +696,7 @@ body:
         - RegretMinimizationAndEquilibria
         - RegularSplittingsAndMMatrices
         - Regularity
+        - RegularizationOfLinearIllPosedProblems
         - RelativeFarguesFontaine
         - RelativeFarguesFontainePartII
         - RelativeJacobiansAndIntegralCurveModels
@@ -709,6 +715,7 @@ body:
         - RootSystemsPartII
         - RotationDiscrepancy
         - RuinTheory
+        - RungeKuttaOrderTheoryAndBSeries
         - RungePhenomenonAndLebesgueConstants
         - SNumbers
         - SamplingAndDiscreteFourierAnalysis
@@ -724,6 +731,7 @@ body:
         - SchrodingerOperatorsAndSpectralTypes
         - SchubertGeometry
         - ScoreBasedDiffusion
+        - SecondKindIntegralEquations
         - SecondOrderRandomFields
         - SeibergWittenTheory
         - SelmerIwasawaCohomology
