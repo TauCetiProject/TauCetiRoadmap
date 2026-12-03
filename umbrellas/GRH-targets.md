@@ -22,6 +22,7 @@ file. It is regenerated once a day, and at once when the umbrella's own files or
 change. A line starting with `>` records a dependency dropped to break a cycle.
 
 ## AInfCohomology
+- [ ] `AInfCohomology.AI.0.1` — §AI.0.1 Cyclotomic periods and the shifted Fontaine map (needs: PerfectoidSpaces.P1.18)
 - [ ] `AInfCohomology.AI.1.1` — §AI.1.1 Principal décalage of a complex (needs: none)
 - [ ] `AInfCohomology.AI.1.2` — §AI.1.2 Décalage along an invertible ideal and its derived functor (needs: AInfCohomology.AI.1.1, EnhancedDerivedSheaves.0.2, EnhancedDerivedSheaves.E1.1, EnhancedDerivedSheaves.E1.2, EnhancedDerivedSheaves.E1.3, EnhancedDerivedSheaves.E1.4, EnhancedDerivedSheaves.E1.F3.H1, EnhancedDerivedSheaves.E1.5, EnhancedDerivedSheaves.E1.6, EnhancedDerivedSheaves.E1.7, EnhancedDerivedSheaves.E1.8, EnhancedDerivedSheaves.E1.8.DMA.1, EnhancedDerivedSheaves.E1.9)
 - [ ] `AInfCohomology.AI.1.3` — §AI.1.3 Multiplicativity (needs: AInfCohomology.AI.1.1, AInfCohomology.AI.1.2, EnhancedDerivedSheaves.E1.2, EnhancedDerivedSheaves.E1.4, PerfectoidSpaces.P0.3)
@@ -48,6 +49,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `AbelianSchemesAndArithmeticModuli.A3.4` — §A3.4 Torsion detects divisibility and integrality (needs: AbelianSchemesAndArithmeticModuli.A3.2, AbelianSchemesAndArithmeticModuli.A3.3)
 - [ ] `AbelianSchemesAndArithmeticModuli.A3.5` — §A3.5 Dual isogenies, Cartier-dual kernels and Weil pairings (needs: AbelianSchemesAndArithmeticModuli.A2.2, AbelianSchemesAndArithmeticModuli.A3.3)
 - [ ] `AbelianSchemesAndArithmeticModuli.A4.1` — §A4.1 The integral Tate module (needs: AbelianSchemesAndArithmeticModuli.A3.2, AbelianSchemesAndArithmeticModuli.A3.4, AbelianSchemesAndArithmeticModuli.A3.5, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.2, SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.4, SchemeAndStackFoundations.1.5, SchemeAndStackFoundations.1.6, SchemeAndStackFoundations.1.7, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11, SchemeAndStackFoundations.1.12, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.1.14, SchemeAndStackFoundations.1.15, SchemeAndStackFoundations.1.16, SchemeAndStackFoundations.1.17, SchemeAndStackFoundations.1.18, SchemeAndStackFoundations.1.19, SchemeAndStackFoundations.1.20, SchemeAndStackFoundations.1.21, SchemeAndStackFoundations.1.22, SchemeAndStackFoundations.1.22a, SchemeAndStackFoundations.1.23, SchemeAndStackFoundations.1.24, SchemeAndStackFoundations.1.25)
+- [ ] `AbelianSchemesAndArithmeticModuli.A4.5` — §A4.5 Barsotti–Tate groups (needs: AbelianSchemesAndArithmeticModuli.A3.2, AbelianSchemesAndArithmeticModuli.A3.5)
 - [ ] `AbelianSchemesAndArithmeticModuli.A6.1` — §A6.1 The degree of a homomorphism (needs: AbelianSchemesAndArithmeticModuli.A3.1, AbelianSchemesAndArithmeticModuli.A3.2, AbelianSchemesAndArithmeticModuli.A3.3, AbelianSchemesAndArithmeticModuli.A3.4, AbelianSchemesAndArithmeticModuli.A3.5, SchemeAndStackFoundations.5.2)
 - [ ] `AbelianSchemesAndArithmeticModuli.A6.2` — §A6.2 Faithfulness on Tate modules (needs: AbelianSchemesAndArithmeticModuli.A3.2, AbelianSchemesAndArithmeticModuli.A3.4, AbelianSchemesAndArithmeticModuli.A4.1)
 - [ ] `AbelianSchemesAndArithmeticModuli.A6.3` — §A6.3 Images of homomorphisms over the original field (needs: AbelianSchemesAndArithmeticModuli.A3.1)
@@ -243,6 +245,21 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `AlgebraicCurves.12D` — §12D Divisors and degrees, compared (needs: AlgebraicCurves.3.1, AlgebraicCurves.3.2, AlgebraicCurves.3.3, AlgebraicCurves.3.4, AlgebraicCurves.3.5, AlgebraicCurves.3.6, AlgebraicCurves.12A, AlgebraicCurves.12B)
 - [ ] `AlgebraicCurves.12E` — §12E Cohomology compared: H⁰ = L[D], the genus, and the canonical class (needs: AlgebraicCurves.4.1, AlgebraicCurves.4.2, AlgebraicCurves.4.3, AlgebraicCurves.4.4, AlgebraicCurves.5.1, AlgebraicCurves.5.2, AlgebraicCurves.5.3, AlgebraicCurves.5.4, AlgebraicCurves.5.5, AlgebraicCurves.5.6, AlgebraicCurves.5.7, AlgebraicCurves.12A, AlgebraicCurves.12B, AlgebraicCurves.12C, AlgebraicCurves.12D)
 
+## AlgebraicKTheory
+- [ ] `AlgebraicKTheory.0.1` — §0.1 The category of finite projectives (needs: none)
+- [ ] `AlgebraicKTheory.0.2` — §0.2 Extension of scalars on all modules (needs: none)
+- [ ] `AlgebraicKTheory.0.3` — §0.3 K₀ and its functoriality (needs: AlgebraicKTheory.0.1, AlgebraicKTheory.0.2)
+- [ ] `AlgebraicKTheory.0.4` — §0.4 Idempotents and rectangular equivalence (needs: AlgebraicKTheory.0.1, AlgebraicKTheory.0.3, ClassicalArithmeticCompletion.7.23)
+- [ ] `AlgebraicKTheory.0.5` — §0.5 [S²] Cancellation fails: the tangent-section module over C[S²,ℝ] (needs: AlgebraicKTheory.0.1, AlgebraicKTheory.0.3, AlgebraicKTheory.0.4, DifferentialGeometry.11.1)
+- [ ] `AlgebraicKTheory.0.6` — §0.6 Sphere complexification and complex frames (needs: AlgebraicKTheory.0.3, AlgebraicKTheory.0.5, CharacteristicClasses.C7, DifferentialGeometry.5.1)
+- [ ] `AlgebraicKTheory.0.7` — §0.7 Antiperiodic sections and the Möbius module (needs: AlgebraicKTheory.0.2, AlgebraicKTheory.0.3, AlgebraicKTheory.0.4, ClassicalArithmeticCompletion.7.23)
+- [ ] `AlgebraicKTheory.1.1` — §1.1 Elementary matrices and Eₙ[R] (needs: none)
+- [ ] `AlgebraicKTheory.1.2` — §1.2 The stable general linear group (needs: AlgebraicKTheory.1.1)
+- [ ] `AlgebraicKTheory.1.3` — §1.3 Whitehead's lemma (needs: AlgebraicKTheory.1.1, AlgebraicKTheory.1.2)
+- [ ] `AlgebraicKTheory.1.4` — §1.4 Lifting elementary matrices through surjections (needs: AlgebraicKTheory.1.1, AlgebraicKTheory.1.3)
+- [ ] `AlgebraicKTheory.2.1` — §2.1 K₁[R] (needs: AlgebraicKTheory.1.2, AlgebraicKTheory.1.3)
+- [ ] `AlgebraicKTheory.4.1` — §4.1 Stable range and the stability theorems (needs: AlgebraicKTheory.1.1, AlgebraicKTheory.1.3, AlgebraicKTheory.2.1)
+
 ## AlgebraicModuliForArithmeticGeometry
 - [ ] `AlgebraicModuliForArithmeticGeometry.1.1` — §1.1 Projective quotients and all integer twists (needs: SchemeAndStackFoundations.0.3, SchemeAndStackFoundations.5.4, StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)
 - [ ] `AlgebraicModuliForArithmeticGeometry.1.3` — §1.3 Coherent quotients, Plücker and partial flags (needs: none)
@@ -252,6 +269,50 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `AlgebraicModuliForArithmeticGeometry.7.6.1` — §7.6.1 Relative classes and section rigidifications (needs: SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11)
 - [ ] `AlgebraicModuliForArithmeticGeometry.7.6.1a` — §7.6.1a Rigidified representatives (needs: none)
 - [ ] `AlgebraicModuliForArithmeticGeometry.7.9` — §7.9 Components through the identity section (needs: SchemeAndStackFoundations.1.6, SchemeAndStackFoundations.1.7, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.13)
+
+## AlgebraicTopology
+- [ ] `AlgebraicTopology.1.2` — §1.2 Cover naturality (needs: none)
+- [ ] `AlgebraicTopology.1.4` — §1.4 Two-open pushouts (needs: none)
+- [ ] `AlgebraicTopology.2.1` — §2.1 Relative chain quotients (needs: none)
+- [ ] `AlgebraicTopology.2.4` — §2.4 Homology axioms (needs: none)
+- [ ] `AlgebraicTopology.2.5` — §2.5 Coordinate orientations (needs: none)
+- [ ] `AlgebraicTopology.2.6` — §2.6 Local systems (needs: none)
+- [ ] `AlgebraicTopology.3.1` — §3.1 Subdivision and the prism (needs: AlgebraicTopology.2.6)
+- [ ] `AlgebraicTopology.3.2` — §3.2 Small chains (needs: AlgebraicTopology.3.1)
+- [ ] `AlgebraicTopology.3.3` — §3.3 Local-coefficient excision (needs: AlgebraicTopology.2.6, AlgebraicTopology.3.2)
+- [ ] `AlgebraicTopology.3.4` — §3.4 Local Mayer–Vietoris (needs: AlgebraicTopology.3.2, AlgebraicTopology.3.3)
+- [ ] `AlgebraicTopology.3.5` — §3.5 Sphere calculations (needs: AlgebraicTopology.2.5, AlgebraicTopology.3.4)
+- [ ] `AlgebraicTopology.4.1` — §4.1 Cellular chain groups (needs: none)
+- [ ] `AlgebraicTopology.4.2` — §4.2 Cellular differentials (needs: AlgebraicTopology.2.5)
+- [ ] `AlgebraicTopology.4.3` — §4.3 Cellular comparison at chain level and with local coefficients (needs: none)
+- [ ] `AlgebraicTopology.4.4` — §4.4 Pointed quotients and suspension (needs: AlgebraicTopology.2.5, AlgebraicTopology.4.8)
+- [ ] `AlgebraicTopology.4.5` — §4.5 Cofibrations and CW transport (needs: AlgebraicTopology.4.8)
+- [ ] `AlgebraicTopology.4.6` — §4.6 Projective spaces (needs: AlgebraicTopology.4.1, AlgebraicTopology.4.2, AlgebraicTopology.4.3, AlgebraicTopology.4.4, AlgebraicTopology.4.5)
+- [ ] `AlgebraicTopology.4.7` — §4.7 Simplicial realizations (needs: AlgebraicTopology.2.5, AlgebraicTopology.4.1, AlgebraicTopology.4.2, AlgebraicTopology.4.3, AlgebraicTopology.4.4, AlgebraicTopology.4.5)
+- [ ] `AlgebraicTopology.4.8` — §4.8 Compact generation and the pointed adjunction (needs: none)
+- [ ] `AlgebraicTopology.4.9` — §4.9 Realization of a product of simplicial sets (needs: AlgebraicTopology.4.7)
+- [ ] `AlgebraicTopology.4.10` — §4.10 Connected maps, weak equivalences and CW approximation (needs: AlgebraicTopology.2.6, AlgebraicTopology.4.5)
+- [ ] `AlgebraicTopology.5.0` — §5.0 Spectral sequence of a filtered complex (needs: AlgebraicTopology.6.0)
+- [ ] `AlgebraicTopology.5.1` — §5.1 Eilenberg–Zilber and Künneth (needs: AlgebraicTopology.2.6)
+- [ ] `AlgebraicTopology.5.3` — §5.3 Finite covers and transfer (needs: AlgebraicTopology.2.6)
+- [ ] `AlgebraicTopology.5.5` — §5.5 Serre applications (needs: AlgebraicTopology.4.5, AlgebraicTopology.4.10, AlgebraicTopology.5.0, AlgebraicTopology.6.0, AlgebraicTopology.6.1, AlgebraicTopology.6.2)
+- [ ] `AlgebraicTopology.6.0` — §6.0 Restriction towers and homotopy-square maps (needs: AlgebraicTopology.2.1, AlgebraicTopology.2.4, AlgebraicTopology.2.5, AlgebraicTopology.2.6, AlgebraicTopology.3.1, AlgebraicTopology.3.2, AlgebraicTopology.3.3, AlgebraicTopology.3.4, AlgebraicTopology.3.5, AlgebraicTopology.4.1, AlgebraicTopology.4.2, AlgebraicTopology.4.3)
+- [ ] `AlgebraicTopology.6.1` — §6.1 Direct local-system cochains (needs: AlgebraicTopology.2.6, AlgebraicTopology.3.3, AlgebraicTopology.3.4, AlgebraicTopology.4.3, AlgebraicTopology.6.0)
+- [ ] `AlgebraicTopology.6.2` — §6.2 Products and category (needs: AlgebraicTopology.5.1, AlgebraicTopology.6.1)
+- [ ] `AlgebraicTopology.8.1` — §8.1 Relative homotopy and cellular connectivity (needs: AlgebraicTopology.4.8)
+- [ ] `AlgebraicTopology.8.2` — §8.2 Kan and cubical comparison (needs: AlgebraicTopology.4.4, AlgebraicTopology.4.5, AlgebraicTopology.4.6, AlgebraicTopology.4.7)
+- [ ] `AlgebraicTopology.8.3` — §8.3 Absolute Hurewicz (needs: AlgebraicTopology.2.5, AlgebraicTopology.4.10, AlgebraicTopology.8.2)
+- [ ] `AlgebraicTopology.8.4` — §8.4 Relative Hurewicz (needs: AlgebraicTopology.8.1, AlgebraicTopology.8.3)
+- [ ] `AlgebraicTopology.8.5` — §8.5 Whitehead and proper homotopy (needs: AlgebraicTopology.4.5, AlgebraicTopology.6.2, AlgebraicTopology.8.3, AlgebraicTopology.8.4)
+- [ ] `AlgebraicTopology.8.6` — §8.6 Sphere normalization (needs: AlgebraicTopology.2.5, AlgebraicTopology.4.4, AlgebraicTopology.8.3)
+- [ ] `AlgebraicTopology.8.7` — §8.7 Smooth-manifold CW type (needs: AlgebraicTopology.8.3, AlgebraicTopology.8.4, AlgebraicTopology.8.5, GeometricTopology.11.3)
+- [ ] `AlgebraicTopology.8.8` — §8.8 Nonabelian classifying spaces (needs: AlgebraicTopology.4.7, AlgebraicTopology.6.1, ClassifyingSpaces.1.1, ClassifyingSpaces.1.2, ClassifyingSpaces.1.3, ClassifyingSpaces.1.4)
+- [ ] `AlgebraicTopology.8.8c` — §8.8c Functorial abelian Eilenberg–MacLane models (needs: AlgebraicTopology.4.7, AlgebraicTopology.4.10, AlgebraicTopology.5.5, AlgebraicTopology.8.1, AlgebraicTopology.8.2, AlgebraicTopology.8.3, AlgebraicTopology.8.4, AlgebraicTopology.8.5, AlgebraicTopology.8.6, AlgebraicTopology.8.7)
+- [ ] `AlgebraicTopology.8.8d` — §8.8d Serre classes and Hurewicz modulo a class (needs: AlgebraicTopology.4.10, AlgebraicTopology.5.3, AlgebraicTopology.5.5, AlgebraicTopology.8.3, AlgebraicTopology.8.4, AlgebraicTopology.8.8c)
+- [ ] `AlgebraicTopology.8.9` — §8.9 Relative obstruction theory (needs: AlgebraicTopology.4.4, AlgebraicTopology.4.5, AlgebraicTopology.5.5, AlgebraicTopology.6.1, AlgebraicTopology.8.1)
+- [ ] `AlgebraicTopology.8.10` — §8.10 Ordinary representability (needs: AlgebraicTopology.4.5, AlgebraicTopology.4.8, AlgebraicTopology.4.9, AlgebraicTopology.6.1, AlgebraicTopology.8.3, AlgebraicTopology.8.8c, AlgebraicTopology.8.9)
+> Dropped to break a cycle: `AlgebraicTopology.4.8` needs `AlgebraicTopology.4.4`.
+> Dropped to break a cycle: `AlgebraicTopology.6.0` needs `AlgebraicTopology.6.1`.
 
 ## AmenableGroups
 - [ ] `AmenableGroups.1.1` — §1.1 The space UCB[G] (needs: none)
@@ -308,6 +369,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `ArithmeticGaloisRepresentations.1.2` — §1.2 Frames, coefficient extension, operations, Tate twists (needs: EtaleCohomologyFoundations.F.4.0)
 - [ ] `ArithmeticGaloisRepresentations.1.3` — §1.3 Induction from open subgroups (needs: none)
 - [ ] `ArithmeticGaloisRepresentations.1.4` — §1.4 Discrete coefficients and finite image (needs: ArithmeticGaloisRepresentations.1.1)
+- [ ] `ArithmeticGaloisRepresentations.1.5` — §1.5 Descent from ℚ̄_ℓ (serves: CrystallineRepresentationsAndKisinModules; needs: none)
 - [ ] `ArithmeticGaloisRepresentations.1.7` — §1.7 Semisimplification and absolute irreducibility (needs: none)
 - [ ] `ArithmeticGaloisRepresentations.1.8` — §1.8 Brauer–Nesbitt (needs: none)
 - [ ] `ArithmeticGaloisRepresentations.2.1` — §2.1 Decomposition groups (serves: IdelicReciprocityCountsAndCyclotomicClassGroups; needs: ArithmeticGaloisRepresentations.1.1, ArithmeticGaloisRepresentations.1.2, ArithmeticGaloisRepresentations.1.3, ArithmeticGaloisRepresentations.1.4, SubspaceTheorem.0.1, SubspaceTheorem.0.2)
@@ -427,6 +489,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `CharacteristicClasses.1.1b` — §1.1b [C1.1b] Numerable joins and frame specialization (needs: none)
 - [ ] `CharacteristicClasses.1.2` — §1.2 [C1.2] Bockstein input (needs: none)
 - [ ] `CharacteristicClasses.2.1` — §2.1 [C2.1] Thom classes (needs: none)
+- [ ] `CharacteristicClasses.C7` — §C7 Characteristic formulas and acceptance calculations (needs: none)
 
 ## ClassFieldTheory
 - [ ] `ClassFieldTheory.0.1` — §0.1 Mathematical interface (needs: none)
@@ -452,8 +515,15 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `ClassicalArithmeticCompletion.7.4` — §7.4 Orders in finite-dimensional algebras (needs: none)
 - [ ] `ClassicalArithmeticCompletion.7.10` — §7.10 Reduced norm of a semisimple number-field algebra (needs: SemisimpleAlgebras.Layer6, SchemeAndStackFoundations.2.22)
 - [ ] `ClassicalArithmeticCompletion.7.21` — §7.21 Maximal orders (needs: none)
+- [ ] `ClassicalArithmeticCompletion.7.23` — §7.23 Stable equality in the existing split K₀ (needs: none)
 - [ ] `ClassicalArithmeticCompletion.7.49` — §7.49 One trace-dual lattice bounds every overorder (needs: none)
 - [ ] `ClassicalArithmeticCompletion.7.56` — §7.56 Every order with nondegenerate regular trace lies in a maximal order (needs: none)
+
+## ClassifyingSpaces
+- [ ] `ClassifyingSpaces.1.1` — §1.1 Existence of a pointed map realizing a homomorphism (needs: none)
+- [ ] `ClassifyingSpaces.1.2` — §1.2 Uniqueness relative to the base point (needs: ClassifyingSpaces.1.1)
+- [ ] `ClassifyingSpaces.1.3` — §1.3 Pointed uniqueness and the pointed comparison with the models (needs: ClassifyingSpaces.1.1, ClassifyingSpaces.1.2)
+- [ ] `ClassifyingSpaces.1.4` — §1.4 The fundamental group is left adjoint to the classifying space (needs: ClassifyingSpaces.1.1, ClassifyingSpaces.1.2)
 
 ## ComplexComparisonPartII
 - [ ] `ComplexComparisonPartII.C3.2d.2` — §C3.2d.2 Representability of the relative Picard sheaf (needs: AlgebraicModuliForArithmeticGeometry.7.3, AlgebraicModuliForArithmeticGeometry.7.6.1, AlgebraicModuliForArithmeticGeometry.7.6.1a, SchemeAndStackFoundations.1.2, SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.20)
@@ -490,10 +560,37 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `DGAInfinity.5.4` — §5.4 The pretriangulated envelope (needs: DGAInfinity.1.3, DGAInfinity.5.1, DGAInfinity.5.2)
 - [ ] `DGAInfinity.5.5` — §5.5 Triangulated closure, perfect modules and compact objects (needs: DGAInfinity.5.1, DGAInfinity.5.4)
 
+## DGFloer
+- [ ] `DGFloer.1.1` — §1.1 Hurewicz in degree one (needs: none)
+- [ ] `DGFloer.1.2` — §1.2 Weak equivalences, CW approximation, Serre fibrations and their spectral sequences (needs: AlgebraicTopology.4.10)
+- [ ] `DGFloer.1.3` — §1.3 The spectral sequence of a filtered complex (needs: none)
+- [ ] `DGFloer.1.4` — §1.4 Serre classes, Eilenberg–MacLane spaces and mod-2 vanishing (needs: AlgebraicTopology.4.10)
+- [ ] `DGFloer.1.5` — §1.5 Pontryagin–Thom collapse (needs: GeometricTopology.1.1, GeometricTopology.1.2, GeometricTopology.1.3, GeometricTopology.1.3.1, GeometricTopology.1.4, GeometricTopology.1.5, GeometricTopology.1.6, GeometricTopology.1.7, GeometricTopology.1.7.1, GeometricTopology.1.7.2)
+- [ ] `DGFloer.1.6` — §1.6 Diffeomorphism groups and evaluation orbits (needs: none)
+
 ## DeformationAndDerivedPatchingAlgebra
 - [ ] `DeformationAndDerivedPatchingAlgebra.3.3` — §3.3 Finite actions and flat fibres (needs: PadicLocalLanglandsForGL2Qp.0.5)
 
+## DerivedDeRhamCohomology
+- [ ] `DerivedDeRhamCohomology.1.14` — §1.14 Filtered derived categories (needs: none)
+- [ ] `DerivedDeRhamCohomology.1.15` — §1.15 Completion of a filtered object (needs: DerivedModuleAlgebra.1.1)
+- [ ] `DerivedDeRhamCohomology.1.16` — §1.16 The Rees description of filtered modules (needs: DerivedModuleAlgebra.0.2)
+- [ ] `DerivedDeRhamCohomology.1.17` — §1.17 Completed filtered tensor products (needs: DerivedModuleAlgebra.0.2)
+- [ ] `DerivedDeRhamCohomology.1.18` — §1.18 The Beilinson t-structure (needs: none)
+- [ ] `DerivedDeRhamCohomology.1.19` — §1.19 The Beilinson heart is the category of complexes (needs: none)
+- [ ] `DerivedDeRhamCohomology.1.20` — §1.20 Ext groups in the category of complexes (needs: none)
+- [ ] `DerivedDeRhamCohomology.1.21` — §1.21 The weak Postnikov tower lemma (needs: DerivedModuleAlgebra.1.1)
+- [ ] `DerivedDeRhamCohomology.1.22` — §1.22 Valid exchanges of completion and derived operations (needs: DerivedModuleAlgebra.1.1, DerivedModuleAlgebra.1.3)
+- [ ] `DerivedDeRhamCohomology.PD.1` — §PD.1 Divided powers from identities on generators, and gluing on sums (needs: none)
+- [ ] `DerivedDeRhamCohomology.PD.2` — §PD.2 Extension along principal ideals, flat maps and localisation (needs: none)
+- [ ] `DerivedDeRhamCohomology.PD.4` — §PD.4 The divided power filtration and PD nilpotence (needs: none)
+- [ ] `DerivedDeRhamCohomology.PD.5` — §PD.5 Compatibility with a base, canonical divided powers and square-zero thickenings (needs: DerivedDeRhamCohomology.PD.1, DerivedDeRhamCohomology.PD.2, DerivedModuleAlgebra.0.DP.2, DerivedModuleAlgebra.0.DP.3)
+- [ ] `DerivedDeRhamCohomology.PD.6` — §PD.6 Divided power envelopes (needs: DerivedDeRhamCohomology.PD.2, DerivedDeRhamCohomology.PD.4, DerivedDeRhamCohomology.PD.5, DerivedModuleAlgebra.0.DP.3, DerivedModuleAlgebra.0.K.1, DerivedModuleAlgebra.1.1, DerivedModuleAlgebra.1.2, DerivedModuleAlgebra.1.3, DerivedModuleAlgebra.1.4, DerivedModuleAlgebra.1.5)
+
 ## DerivedModuleAlgebra
+- [ ] `DerivedModuleAlgebra.0.DP.1` — §0.DP.1 Homogeneous and multiplicative laws (needs: none)
+- [ ] `DerivedModuleAlgebra.0.DP.2` — §0.DP.2 Roby algebras and representability (needs: DerivedModuleAlgebra.0.DP.1)
+- [ ] `DerivedModuleAlgebra.0.DP.3` — §0.DP.3 The divided power algebra and its augmentation ideal (needs: none)
 - [ ] `DerivedModuleAlgebra.0.K.1` — §0.K.1 Koszul complex of a finite sequence (needs: none)
 - [ ] `DerivedModuleAlgebra.0.I.1` — §0.I.1 K-injective and K-flat replacements: point-site K-injective clause (needs: none)
 - [ ] `DerivedModuleAlgebra.0.1` — §0.1 Simplicial polynomial resolutions (needs: none)
@@ -517,6 +614,10 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `DerivedModuleAlgebra.1.3` — §1.3 The derived completion reflector (needs: DerivedModuleAlgebra.0.K.1, DerivedModuleAlgebra.0.2, DerivedModuleAlgebra.1.1, DerivedModuleAlgebra.1.1.1, DerivedModuleAlgebra.1.2)
 - [ ] `DerivedModuleAlgebra.1.4` — §1.4 The derived Koszul completion tower (needs: DerivedModuleAlgebra.0.K.1, DerivedModuleAlgebra.1.1, DerivedModuleAlgebra.1.3)
 - [ ] `DerivedModuleAlgebra.1.5` — §1.5 When ordinary quotient towers compute completion (needs: DerivedModuleAlgebra.0.K.1, DerivedModuleAlgebra.1.1, DerivedModuleAlgebra.1.3, DerivedModuleAlgebra.1.4)
+- [ ] `DerivedModuleAlgebra.1.6` — §1.6 Completion of simplicial commutative algebras (needs: DerivedModuleAlgebra.0.1, DerivedModuleAlgebra.0.2, DerivedModuleAlgebra.0.2.2, DerivedModuleAlgebra.1.1, DerivedModuleAlgebra.1.2, DerivedModuleAlgebra.1.3, DerivedModuleAlgebra.1.4)
+- [ ] `DerivedModuleAlgebra.1.7` — §1.7 Complete flatness and complete faithful flatness (needs: DerivedModuleAlgebra.0.2, DerivedModuleAlgebra.1.2)
+- [ ] `DerivedModuleAlgebra.1.8` — §1.8 Bounded torsion and complete Tor-amplitude (needs: DerivedModuleAlgebra.1.2, DerivedModuleAlgebra.1.3, DerivedModuleAlgebra.1.4, DerivedModuleAlgebra.1.5, DerivedModuleAlgebra.1.7)
+- [ ] `DerivedModuleAlgebra.1.9` — §1.9 Complete faithful-flat module descent (needs: DerivedModuleAlgebra.1.1, DerivedModuleAlgebra.1.3, DerivedModuleAlgebra.1.7, DerivedModuleAlgebra.1.8)
 - [ ] `DerivedModuleAlgebra.1.E.0` — §1.E.0 Finite models and the effectivity interfaces (needs: DerivedModuleAlgebra.0.2, DerivedModuleAlgebra.1.1)
 
 ## DifferentialGeometry
@@ -561,6 +662,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `DifferentialGeometry.10.2` — §10.2 Sard (needs: none)
 - [ ] `DifferentialGeometry.10.3` — §10.3 10.4 The degree (needs: DifferentialGeometry.3.3, DifferentialGeometry.5.2, DifferentialGeometry.5.3, DifferentialGeometry.6.3, DifferentialGeometry.9.2, DifferentialGeometry.10.1, DifferentialGeometry.10.2)
 - [ ] `DifferentialGeometry.10.5` — §10.5 Degree calculus (needs: DifferentialGeometry.5.4, DifferentialGeometry.8.3, DifferentialGeometry.10.3)
+- [ ] `DifferentialGeometry.11.1` — §11.1 exists_eq_zero_of_inner_eq_zero (needs: DifferentialGeometry.2.4, DifferentialGeometry.10.5)
 - [ ] `DifferentialGeometry.12.1` — §12.1 Metrics (needs: DifferentialGeometry.5.5a)
 - [ ] `DifferentialGeometry.12.2` — §12.2 Gradient (needs: DifferentialGeometry.12.1)
 - [ ] `DifferentialGeometry.12.3` — §12.3 Divergence, Hessian, Laplacian (needs: DifferentialGeometry.12.2)
@@ -671,7 +773,20 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `ExplicitZetaBounds.6.1a` — §6.1a Landau's iterated Perron identity (needs: none)
 
 ## FiniteFlatGroupsAndIntegralPadicHodgeTheory
+- [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.2` — §R07.1.2 Finite étale group schemes over a connected base are π₁-modules (needs: EtaleCohomologyFoundations.F.0.2)
+- [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.5` — §R07.1.5 The levels of a p-divisible group are its torsion, and multiplication by p is an epimorphism (needs: AbelianSchemesAndArithmeticModuli.A4.5)
+- [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.6` — §R07.1.6 Homomorphisms and standard examples of p-divisible groups (needs: AbelianSchemesAndArithmeticModuli.A4.5, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.5)
+- [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.7` — §R07.1.7 The Cartier dual of a p-divisible group (needs: FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.5, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.6)
+- [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.8` — §R07.1.8 The Tate module of a p-divisible group over a mixed-characteristic base (needs: FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.5, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.6, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.7)
 - [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.12` — §R07.1.12 Commutative formal Lie groups, their dimension and p-divisibility (needs: none)
+- [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P2` — §R07.P2 Crystalline period ring and its structures (needs: PadicPeriodRings.3, PadicPeriodRings.4.1)
+- [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P3` — §R07.P3 Fundamental period sequences with continuous sections (needs: FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.8, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P2, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P5, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P5a, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.24a, NoncommutativeAndEquivariantIwasawa.F.6, PadicPeriodRings.4.3)
+- [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P4` — §R07.P4 Period fixed fields and dimension bounds (needs: FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P2, PadicPeriodRings.4.3)
+- [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P5` — §R07.P5 Crystalline and de Rham realization data (needs: FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P2, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P4, PadicPeriodRings.4.2, PadicPeriodRings.4.3)
+- [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P5a` — §R07.P5a Crystalline predicates for integral coefficients (needs: FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P5)
+- [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.20` — §R07.1.20 Schematic closure of generic subgroups over a Dedekind base (needs: none)
+- [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.24` — §R07.1.24 Finite flat models of a generic group scheme and their order (needs: FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.20)
+- [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.24a` — §R07.1.24a Points and finite flat models of Galois modules (needs: FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.2, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.24)
 
 ## FiniteGroupInvariants
 - [ ] `FiniteGroupInvariants.9.1` — §9.1 Orders, ℤ[G]-lattices and Jordan–Zassenhaus (needs: ClassicalArithmeticCompletion.7.4, ClassicalArithmeticCompletion.7.10, ClassicalArithmeticCompletion.7.21, ClassicalArithmeticCompletion.7.49, ClassicalArithmeticCompletion.7.56)
@@ -687,6 +802,65 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `FunctionFieldArithmetic.4.1` — §4.1 Lubin–Tate formal modules (needs: AlgebraicCurves.9.1, AlgebraicCurves.9.2, AlgebraicCurves.9.3, ClassFieldTheory.5.1, LubinTateFormalModulesAndQuasiCanonicalLifts.0.1, LubinTateFormalModulesAndQuasiCanonicalLifts.0.2, LubinTateFormalModulesAndQuasiCanonicalLifts.1.1, LubinTateFormalModulesAndQuasiCanonicalLifts.1.2, LubinTateFormalModulesAndQuasiCanonicalLifts.1.3, LubinTateFormalModulesAndQuasiCanonicalLifts.1.4)
 - [ ] `FunctionFieldArithmetic.4.2` — §4.2 Local existence, local Kronecker–Weber and injectivity in equal characteristic (needs: ClassFieldTheory.4.1, ClassFieldTheory.6.1, ClassFieldTheory.7.1, ClassFieldTheory.8.1, FunctionFieldArithmetic.4.1)
 
+## GeneralAlgebraicKTheory
+- [ ] `GeneralAlgebraicKTheory.1.1` — §1.1 Homotopies from functors (needs: StableHomotopyKTheory.1.1, StableHomotopyKTheory.1.7, StableHomotopyKTheory.1.8, StableHomotopyKTheory.1.9, StableHomotopyKTheory.1.10, StableHomotopyKTheory.1.11, StableHomotopyKTheory.1.12, StableHomotopyKTheory.1.13, StableHomotopyKTheory.1.14, StableHomotopyKTheory.1.15, StableHomotopyKTheory.1.16)
+- [ ] `GeneralAlgebraicKTheory.1.2` — §1.2 Based homotopy fibres (needs: GeneralizedCohomology.2.10, StableHomotopyKTheory.2.4, StableHomotopyKTheory.2.5, StableHomotopyKTheory.2.6, StableHomotopyKTheory.2.7, StableHomotopyKTheory.2.8, StableHomotopyKTheory.2.9, StableHomotopyKTheory.2.10, StableHomotopyKTheory.2.11)
+- [ ] `GeneralAlgebraicKTheory.1.3` — §1.3 Bisimplicial realization and subdivision (needs: StableHomotopyKTheory.2.17, StableHomotopyKTheory.2.18, StableHomotopyKTheory.2.19, StableHomotopyKTheory.2.20, StableHomotopyKTheory.2.21, StableHomotopyKTheory.2.22, StableHomotopyKTheory.2.23, StableHomotopyKTheory.2.24, StableHomotopyKTheory.2.25, StableHomotopyKTheory.2.28)
+- [ ] `GeneralAlgebraicKTheory.1.4` — §1.4 Comma categories and Quillen’s criteria (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, StableHomotopyKTheory.2.31, StableHomotopyKTheory.2.32, StableHomotopyKTheory.2.33, StableHomotopyKTheory.2.34, StableHomotopyKTheory.2.35)
+- [ ] `GeneralAlgebraicKTheory.1.5` — §1.5 Acyclic maps and the plus construction (needs: GeneralAlgebraicKTheory.1.2, StableHomotopyKTheory.3.3, StableHomotopyKTheory.3.8, StableHomotopyKTheory.3.10, StableHomotopyKTheory.3.11, StableHomotopyKTheory.3.12, StableHomotopyKTheory.3.13, StableHomotopyKTheory.3.25, StableHomotopyKTheory.3.26, StableHomotopyKTheory.3.27)
+- [ ] `GeneralAlgebraicKTheory.1.6` — §1.6 Symmetric monoidal group completion (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, StableHomotopyKTheory.4.3, StableHomotopyKTheory.4.4, StableHomotopyKTheory.4.5, StableHomotopyKTheory.4.6, StableHomotopyKTheory.4.7, StableHomotopyKTheory.4.8, StableHomotopyKTheory.4.9, StableHomotopyKTheory.4.10, StableHomotopyKTheory.4.11, StableHomotopyKTheory.4.12, StableHomotopyKTheory.4.19, StableHomotopyKTheory.4.20, StableHomotopyKTheory.4.21)
+- [ ] `GeneralAlgebraicKTheory.1.7` — §1.7 Sequential K-theory diagrams in the supplied stable category (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralizedCohomology.2.3, GeneralizedCohomology.2.7, GeneralizedCohomology.3.4, GeneralizedCohomology.3.7)
+- [ ] `GeneralAlgebraicKTheory.1.8` — §1.8 Stable pairings and the sphere sign (needs: GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.7.1, GeneralizedCohomology.2.4, GeneralizedCohomology.2.7)
+- [ ] `GeneralAlgebraicKTheory.2.1` — §2.1 Exact categories and Quillen's category Q[A] (needs: none)
+- [ ] `GeneralAlgebraicKTheory.2.2` — §2.2 The universal property of Q[A] (needs: GeneralAlgebraicKTheory.2.1)
+- [ ] `GeneralAlgebraicKTheory.2.3` — §2.3 Small models, transport of the exact structure and independence (needs: GeneralAlgebraicKTheory.2.1)
+- [ ] `GeneralAlgebraicKTheory.2.4` — §2.4 The fundamental group of the Q-construction is the Grothendieck group (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.2.2, GeneralAlgebraicKTheory.2.3)
+- [ ] `GeneralAlgebraicKTheory.2.5` — §2.5 The K-groups of an exact category (needs: GeneralAlgebraicKTheory.2.3, GeneralAlgebraicKTheory.2.4)
+- [ ] `GeneralAlgebraicKTheory.2.6` — §2.6 Elementary properties: opposites, finite products and filtered colimits (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.2.5)
+- [ ] `GeneralAlgebraicKTheory.3.1` — §3.1 Scalar extension as an exact functor of finitely generated projectives, without a flatness hypothesis (needs: none)
+- [ ] `GeneralAlgebraicKTheory.3.2` — §3.2 The early ring model: functorial connective K-theory of unital rings (needs: GeneralAlgebraicKTheory.2.3, GeneralAlgebraicKTheory.2.4, GeneralAlgebraicKTheory.2.5, GeneralAlgebraicKTheory.2.6, GeneralAlgebraicKTheory.3.1)
+- [ ] `GeneralAlgebraicKTheory.3.6` — §3.6 The Q-extension category (needs: GeneralAlgebraicKTheory.2.1)
+- [ ] `GeneralAlgebraicKTheory.3.7` — §3.7 Monoidal products in the extension fibres (needs: GeneralAlgebraicKTheory.3.6)
+- [ ] `GeneralAlgebraicKTheory.3.8` — §3.8 Cartesian extension lifts (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.3.6)
+- [ ] `GeneralAlgebraicKTheory.3.9` — §3.9 Contractibility of the localised extension-action category (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.3.7)
+- [ ] `GeneralAlgebraicKTheory.3.10` — §3.10 The localised extension category fibres over Q (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.2.1, GeneralAlgebraicKTheory.3.8, GeneralAlgebraicKTheory.3.9)
+- [ ] `GeneralAlgebraicKTheory.3.11` — §3.11 Contractibility of extensions (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.3.6)
+- [ ] `GeneralAlgebraicKTheory.3.12` — §3.12 Split-exact group completion and Q-theory (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.2.5, GeneralAlgebraicKTheory.3.6, GeneralAlgebraicKTheory.3.10, GeneralAlgebraicKTheory.3.11)
+- [ ] `GeneralAlgebraicKTheory.3.13` — §3.13 Projective complements and cofinality (needs: AlgebraicKTheory.0.1, AlgebraicKTheory.0.2, AlgebraicKTheory.0.3, AlgebraicKTheory.0.4, AlgebraicKTheory.0.5, AlgebraicKTheory.0.6, AlgebraicKTheory.0.7, GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.3.12, StableHomotopyKTheory.4.15, StableHomotopyKTheory.4.20, StableHomotopyKTheory.4.21)
+- [ ] `GeneralAlgebraicKTheory.3.14` — §3.14 Normalized ring plus/Q and absolute K₀/K₁ comparisons (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.2.4, GeneralAlgebraicKTheory.3.12, GeneralAlgebraicKTheory.3.13)
+- [ ] `GeneralAlgebraicKTheory.4.1` — §4.1 The 3×3 lemma for exact categories (needs: none)
+- [ ] `GeneralAlgebraicKTheory.4.2` — §4.2 The exact category of conflations (needs: GeneralAlgebraicKTheory.4.1)
+- [ ] `GeneralAlgebraicKTheory.4.3` — §4.3 The Additivity theorem (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.2.5, GeneralAlgebraicKTheory.4.2)
+- [ ] `GeneralAlgebraicKTheory.4.4` — §4.4 Length-one resolution comparison (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.2.1)
+- [ ] `GeneralAlgebraicKTheory.4.5` — §4.5 Resolution dimensions and successive exact subcategories (needs: GeneralAlgebraicKTheory.2.6, GeneralAlgebraicKTheory.4.4)
+- [ ] `GeneralAlgebraicKTheory.4.6` — §4.6 The Resolution theorem (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.2.5, GeneralAlgebraicKTheory.2.6, GeneralAlgebraicKTheory.4.5)
+- [ ] `GeneralAlgebraicKTheory.5.1` — §5.1 Waldhausen structures and extra axioms (needs: StableHomotopyKTheory.6.1)
+- [ ] `GeneralAlgebraicKTheory.5.2` — §5.2 S-diagrams and latching cofibrations (needs: GeneralAlgebraicKTheory.5.1, StableHomotopyKTheory.6.1)
+- [ ] `GeneralAlgebraicKTheory.5.3` — §5.3 Isomorphic functors on object S (needs: GeneralAlgebraicKTheory.5.2, StableHomotopyKTheory.6.2)
+- [ ] `GeneralAlgebraicKTheory.5.4` — §5.4 The simplex fibres in Waldhausen additivity (needs: GeneralAlgebraicKTheory.5.2, StableHomotopyKTheory.6.2)
+- [ ] `GeneralAlgebraicKTheory.5.6` — §5.6 Object S-additivity (needs: GeneralAlgebraicKTheory.5.3, GeneralAlgebraicKTheory.5.4, StableHomotopyKTheory.6.2)
+- [ ] `GeneralAlgebraicKTheory.5.7` — §5.7 The K-theory space of a Waldhausen category (needs: GeneralAlgebraicKTheory.5.2, StableHomotopyKTheory.6.1, StableHomotopyKTheory.6.2)
+- [ ] `GeneralAlgebraicKTheory.5.8` — §5.8 Edgewise S/Q diagrams (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.2.1, GeneralAlgebraicKTheory.5.2)
+- [ ] `GeneralAlgebraicKTheory.5.9` — §5.9 Comparison of the S-construction with the Q-construction (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.2.5, GeneralAlgebraicKTheory.5.3, GeneralAlgebraicKTheory.5.7, GeneralAlgebraicKTheory.5.8)
+- [ ] `GeneralAlgebraicKTheory.5.10` — §5.10 Additivity for Waldhausen categories (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.5.2, GeneralAlgebraicKTheory.5.6, GeneralAlgebraicKTheory.5.7, StableHomotopyKTheory.6.2)
+- [ ] `GeneralAlgebraicKTheory.5.11` — §5.11 Relative S-delooping and spectra (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.5.2, GeneralAlgebraicKTheory.5.7, GeneralAlgebraicKTheory.5.10, StableHomotopyKTheory.2.24, StableHomotopyKTheory.6.1, StableHomotopyKTheory.6.2)
+- [ ] `GeneralAlgebraicKTheory.5.14` — §5.14 Swallowing a second weak-map nerve direction (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8)
+- [ ] `GeneralAlgebraicKTheory.7.1` — §7.1 The bisimplicial S-grid of a biexact functor (needs: GeneralAlgebraicKTheory.5.2, GeneralAlgebraicKTheory.5.7)
+- [ ] `GeneralAlgebraicKTheory.7.2` — §7.2 Stabilization of pairings (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.5.11, GeneralAlgebraicKTheory.5.14, GeneralAlgebraicKTheory.7.1)
+- [ ] `GeneralAlgebraicKTheory.7.3` — §7.3 Transport biexact natural isomorphisms to pairing homotopies (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.7.2)
+- [ ] `GeneralAlgebraicKTheory.7.4` — §7.4 External products from biexact functors: the K-theoretic pairing and its coherence (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.2.5, GeneralAlgebraicKTheory.3.2, GeneralAlgebraicKTheory.5.7, GeneralAlgebraicKTheory.5.9, GeneralAlgebraicKTheory.5.11, GeneralAlgebraicKTheory.7.2, GeneralAlgebraicKTheory.7.3)
+- [ ] `GeneralAlgebraicKTheory.7.5` — §7.5 The total K-group is a graded-commutative ring (needs: GeneralAlgebraicKTheory.1.1, GeneralAlgebraicKTheory.1.2, GeneralAlgebraicKTheory.1.3, GeneralAlgebraicKTheory.1.4, GeneralAlgebraicKTheory.1.5, GeneralAlgebraicKTheory.1.6, GeneralAlgebraicKTheory.1.7, GeneralAlgebraicKTheory.1.8, GeneralAlgebraicKTheory.7.4)
+- [ ] `GeneralAlgebraicKTheory.7.6` — §7.6 Units and the K₀ tensor comparison (needs: GeneralAlgebraicKTheory.7.4)
+- [ ] `GeneralAlgebraicKTheory.7.7` — §7.7 Transfer maps and the projection formula (needs: GeneralAlgebraicKTheory.2.6, GeneralAlgebraicKTheory.4.3, GeneralAlgebraicKTheory.4.6, GeneralAlgebraicKTheory.7.4)
+- [ ] `GeneralAlgebraicKTheory.7.8` — §7.8 Base change of a finite field transfer through an Artin algebra (needs: GeneralAlgebraicKTheory.3.1, GeneralAlgebraicKTheory.4.3, GeneralAlgebraicKTheory.7.7)
+> Dropped to break a cycle: `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.2`.
+> Dropped to break a cycle: `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.3`.
+> Dropped to break a cycle: `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.4`.
+> Dropped to break a cycle: `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.5`.
+> Dropped to break a cycle: `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.6`.
+> Dropped to break a cycle: `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.7`.
+> Dropped to break a cycle: `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.8`.
+
 ## GeneralizedCohomology
 - [ ] `GeneralizedCohomology.1.1` — §1.1 [G1.1] Theory categories (needs: none)
 - [ ] `GeneralizedCohomology.1.2` — §1.2 [G1.2] Reduced/unreduced comparison (needs: GeneralizedCohomology.1.1)
@@ -701,6 +875,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `GeneralizedCohomology.2.7` — §2.7 [G2.7] Represented theories and ordinary adapters (needs: GeneralizedCohomology.2.3, GeneralizedCohomology.2.4, GeneralizedCohomology.2.5)
 - [ ] `GeneralizedCohomology.2.8` — §2.8 [G2.8] Multiplicative infinite-loop construction (needs: GeneralizedCohomology.2.1, GeneralizedCohomology.2.2, GeneralizedCohomology.2.3, GeneralizedCohomology.2.4)
 - [ ] `GeneralizedCohomology.2.9` — §2.9 [G2.9] General topological-group classifiers (needs: CharacteristicClasses.1.1b, LieGroups.2.1, LieGroups.2.2, LieGroups.2.3, LieGroups.2.4)
+- [ ] `GeneralizedCohomology.2.10` — §2.10 [G2.10] Mapping-path replacements and homotopy fibres (needs: GeneralizedCohomology.2.1)
 - [ ] `GeneralizedCohomology.2.11` — §2.11 [G2.11] Enriched, quasicategorical and monoidal foundations (needs: GeneralizedCohomology.2.1, GeneralizedCohomology.2.2, GeneralizedCohomology.2.3, GeneralizedCohomology.2.4, GeneralizedCohomology.2.5, GeneralizedCohomology.2.9)
 - [ ] `GeneralizedCohomology.3.3` — §3.3 [G3.3] Arbitrary-CW comparison theorem (needs: GeneralizedCohomology.3.4)
 - [ ] `GeneralizedCohomology.3.4` — §3.4 [G3.4] Telescope and Milnor (needs: GeneralizedCohomology.2.4)
@@ -709,12 +884,33 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `GeneralizedCohomology.3.7` — §3.7 [G3.7] Continuity and finite-source formulas (needs: GeneralizedCohomology.2.6, GeneralizedCohomology.3.6)
 - [ ] `GeneralizedCohomology.3.8` — §3.8 [G3.8] Spectral homotopy limits and Postnikov covers (needs: GeneralizedCohomology.2.4, GeneralizedCohomology.2.7, GeneralizedCohomology.2.8, GeneralizedCohomology.3.4)
 - [ ] `GeneralizedCohomology.3.9` — §3.9 [G3.9] Integral localization and derived prime completion (needs: GeneralizedCohomology.2.8, GeneralizedCohomology.3.8)
+- [ ] `GeneralizedCohomology.3.10` — §3.10 [G3.10] Unstable skeletal mapping-space continuity (needs: GeneralizedCohomology.2.10)
 - [ ] `GeneralizedCohomology.4.1` — §4.1 [G4.1] Relative Leray–Hirsch (needs: GeneralizedCohomology.3.3, GeneralizedCohomology.3.4, GeneralizedCohomology.3.5)
 - [ ] `GeneralizedCohomology.4.2` — §4.2 [G4.2] Thom spaces and their comparisons (needs: CharacteristicClasses.2.1, GeneralizedCohomology.1.2)
 - [ ] `GeneralizedCohomology.4.3` — §4.3 [G4.3] Orientation data and Thom isomorphism (needs: GeneralizedCohomology.1.4, GeneralizedCohomology.4.1, GeneralizedCohomology.4.2)
 - [ ] `GeneralizedCohomology.5.1` — §5.1 [G5.1] Finite spectra and Spanier–Whitehead duality (needs: GeneralizedCohomology.2.4, GeneralizedCohomology.3.7)
 - [ ] `GeneralizedCohomology.5.3` — §5.3 [G5.3] Thom spectra from diagrams (needs: GeneralizedCohomology.2.4, GeneralizedCohomology.2.7, GeneralizedCohomology.2.9, GeneralizedCohomology.4.2, GeneralizedCohomology.4.3)
 - [ ] `GeneralizedCohomology.5.4` — §5.4 [G5.4] Canonical examples and maps (needs: GeneralizedCohomology.2.5, GeneralizedCohomology.2.8, GeneralizedCohomology.5.3, TopologicalKTheory.T7.1)
+
+## GeometricTopology
+- [ ] `GeometricTopology.1.1` — §1.1 Smooth collars (needs: DifferentialGeometry.3.1, DifferentialGeometry.3.2, DifferentialGeometry.3.3, DifferentialGeometry.3.4, DifferentialGeometry.3.5)
+- [ ] `GeometricTopology.1.2` — §1.2 Complements of embedded balls (needs: GeometricTopology.1.1)
+- [ ] `GeometricTopology.1.3` — §1.3 Gluing along the boundary and handle attachment (needs: GeometricTopology.1.1, GeometricTopology.1.2)
+- [ ] `GeometricTopology.1.3.1` — §1.3.1 Morse functions on compact manifolds with boundary (needs: DifferentialGeometry.3.1, DifferentialGeometry.3.2, DifferentialGeometry.3.3, DifferentialGeometry.3.4, DifferentialGeometry.3.5, GeometricTopology.1.1, GeometricTopology.1.3)
+- [ ] `GeometricTopology.1.4` — §1.4 Connected sum (needs: GeometricTopology.1.2, GeometricTopology.1.3)
+- [ ] `GeometricTopology.1.5` — §1.5 Tubular neighbourhoods (needs: none)
+- [ ] `GeometricTopology.1.6` — §1.6 PL manifolds through charts (needs: none)
+- [ ] `GeometricTopology.1.7` — §1.7 Compact smooth surfaces (needs: GeometricTopology.1.2, GeometricTopology.1.3, GeometricTopology.1.3.1, GeometricTopology.1.4, GeometricTopology.1.5, GeometricTopology.11.2.1, GeometricTopology.11.3)
+- [ ] `GeometricTopology.1.7.1` — §1.7.1 Polyhedral surfaces and explicit Euclidean embedding models (needs: GeometricTopology.1.1, GeometricTopology.1.2, GeometricTopology.1.3, GeometricTopology.1.4, GeometricTopology.1.5, GeometricTopology.1.6, GeometricTopology.1.7, GeometricTopology.11.2, GeometricTopology.11.2.1, GeometricTopology.11.3)
+- [ ] `GeometricTopology.1.7.2` — §1.7.2 Mapping class groups of compact surfaces and Dehn twists (needs: GeometricTopology.1.1, GeometricTopology.1.5, GeometricTopology.1.7, GeometricTopology.3.1, GeometricTopology.3.3, GeometricTopology.3.4)
+- [ ] `GeometricTopology.3.1` — §3.1 The topological group Diff[M] (needs: GeometricTopology.1.1)
+- [ ] `GeometricTopology.3.2` — §3.2 Smooth families and the reference inclusion (needs: GeometricTopology.3.1)
+- [ ] `GeometricTopology.3.3` — §3.3 Isotopy extension (needs: GeometricTopology.1.5)
+- [ ] `GeometricTopology.3.4` — §3.4 Cerf's theorem and the Smale conjecture (needs: GeometricTopology.1.1, GeometricTopology.3.1, GeometricTopology.3.2, GeometricTopology.3.3)
+- [ ] `GeometricTopology.11.1` — §11.1 The realization and its CW structure (needs: none)
+- [ ] `GeometricTopology.11.2` — §11.2 Triangulations and PL structures in dimension three (needs: GeometricTopology.1.6, GeometricTopology.11.1, GeometricTopology.11.2.1, GeometricTopology.11.3)
+- [ ] `GeometricTopology.11.2.1` — §11.2.1 Surfaces: smoothing, Radó's theorem and the Hauptvermutung in dimension two (needs: GeometricTopology.1.1, GeometricTopology.1.6, GeometricTopology.3.3, GeometricTopology.3.4, GeometricTopology.11.3)
+- [ ] `GeometricTopology.11.3` — §11.3 Smooth triangulations and combinatorial manifolds (needs: GeometricTopology.1.6, GeometricTopology.11.1)
 
 ## GeometryOfNumbersAndQuadraticArithmetic
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.1` — §2.1 Comparisons with the field theory (needs: GeometryOfNumbersAndQuadraticArithmetic.2.2, GlobalQuadraticForms.5.1, GlobalQuadraticForms.5.5, GlobalQuadraticForms.6.1, GlobalQuadraticForms.6.2, GlobalQuadraticForms.6.3, QuadraticFormInvariants.Layer1, QuadraticFormInvariants.Layer3, QuadraticFormInvariants.Layer5, QuadraticFormInvariants.6A, QuadraticFormInvariants.6B, QuadraticFormInvariants.6C, QuadraticFormInvariants.6D, QuadraticFormInvariants.6E)
@@ -815,6 +1011,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `IntegralHeckeAndGaloisDeterminants.0.5` — §0.5 Characteristic coefficients and trace comparisons (serves: CongruencesOfTwistedThetaLifts; needs: none)
 
 ## IntegralIwasawaTheory
+- [ ] `IntegralIwasawaTheory.2.0` — §2.0 Finite-coefficient global duality and compact arithmetic cochains (needs: ClassFieldTheory.5.1, ClassFieldTheory.10.1, ClassFieldTheory.11.1, ClassFieldTheory.12.1, ClassFieldTheory.13.1, DerivedModuleAlgebra.0.I.1, DerivedModuleAlgebra.0.2, DerivedModuleAlgebra.1.1, DerivedModuleAlgebra.1.1.1, ProfiniteCohomology.0.1, ProfiniteCohomology.0.2, ProfiniteCohomology.0.3, ProfiniteCohomology.1.1, ProfiniteCohomology.1.2, ProfiniteCohomology.1.3, ProfiniteCohomology.1.4, ProfiniteCohomology.1.5, ProfiniteCohomology.1.6, ProfiniteCohomology.1.7, ProfiniteCohomology.2.1, ProfiniteCohomology.2.2, ProfiniteCohomology.2.3, ProfiniteCohomology.2.4, ProfiniteCohomology.3.1, ProfiniteCohomology.3.2, ProfiniteCohomology.3.3, ProfiniteCohomology.3.4, ProfiniteCohomology.4.1, ProfiniteCohomology.4.2, ProfiniteCohomology.4.3, ProfiniteCohomology.4.4, ProfiniteCohomology.5.1, ProfiniteCohomology.5.2, ProfiniteCohomology.5.3, ProfiniteCohomology.5.4, ProfiniteCohomology.5.5, ProfiniteCohomology.6.1, ProfiniteCohomology.6.2, ProfiniteCohomology.6.3, ProfiniteCohomology.6.4, ProfiniteCohomology.6.5, ProfiniteCohomology.6.6, ProfiniteCohomology.7.1, ProfiniteCohomology.7.2, ProfiniteCohomology.7.3, ProfiniteCohomology.7.4, ProfiniteCohomology.8.1, ProfiniteCohomology.8.2, ProfiniteCohomology.8.3, ProfiniteCohomology.8.4, ProfiniteCohomology.8.5, ProfiniteCohomology.8.6, ProfiniteCohomology.8.7, ProfiniteCohomology.9.1, ProfiniteCohomology.9.2, ProfiniteCohomology.9.3, ProfiniteCohomology.9.4, ProfiniteCohomology.9.5, ProfiniteCohomology.9.6, ProfiniteCohomology.9.7, ProfiniteCohomology.9.8, ProfiniteCohomology.10.1, ProfiniteCohomology.10.2, ProfiniteCohomology.10.3, ProfiniteCohomology.10.4, ProfiniteCohomology.10.5, ProfiniteCohomology.10.6, ProfiniteCohomology.10.7, ProfiniteCohomology.11.1, ProfiniteCohomology.11.2, ProfiniteCohomology.11.3, ProfiniteCohomology.11.4, ProfiniteCohomology.11.5, ProfiniteCohomology.11.6, ProfiniteCohomology.11.7, ProfiniteCohomology.11.8, ProfiniteCohomology.Layer12)
 - [ ] `IntegralIwasawaTheory.4.1a` — §4.1a The exponential on its p-adic disc (needs: none)
 
 ## IntegralLattices
@@ -1004,6 +1201,12 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 ## NewtonPolygons
 - [ ] `NewtonPolygons.1.1` — §1.1 From multiplicative to additive values (needs: none)
 
+## NoncommutativeAndEquivariantIwasawa
+- [ ] `NoncommutativeAndEquivariantIwasawa.F.2` — §F.2 Compact tensors and continuous completed homology (needs: DerivedModuleAlgebra.0.2, DerivedModuleAlgebra.1.1.1, NoncommutativeAndEquivariantIwasawa.F.0, PadicMeasuresIwasawaAlgebras.5.2, ProfiniteCohomology.5.1, ProfiniteCohomology.5.2, ProfiniteCohomology.5.3, ProfiniteCohomology.5.4, ProfiniteCohomology.5.5, ProfiniteCohomology.6.1, ProfiniteCohomology.6.2, ProfiniteCohomology.6.3, ProfiniteCohomology.6.4, ProfiniteCohomology.6.5, ProfiniteCohomology.6.6, ProfiniteCohomology.7.1, ProfiniteCohomology.7.2, ProfiniteCohomology.7.3, ProfiniteCohomology.7.4, ProfiniteCohomology.8.1, ProfiniteCohomology.8.2, ProfiniteCohomology.8.3, ProfiniteCohomology.8.4, ProfiniteCohomology.8.5, ProfiniteCohomology.8.6, ProfiniteCohomology.8.7, ProfiniteCohomology.10.1, ProfiniteCohomology.10.2, ProfiniteCohomology.10.3, ProfiniteCohomology.10.4, ProfiniteCohomology.10.5, ProfiniteCohomology.10.6, ProfiniteCohomology.10.7)
+- [ ] `NoncommutativeAndEquivariantIwasawa.F.3` — §F.3 Continuous arithmetic cochains and duality (needs: ClassFieldTheory.5.1, ClassFieldTheory.10.1, ClassFieldTheory.11.1, ClassFieldTheory.12.1, ClassFieldTheory.13.1, DerivedModuleAlgebra.0.2, DerivedModuleAlgebra.S.1, DerivedModuleAlgebra.1.1, DerivedModuleAlgebra.1.1.1, IntegralIwasawaTheory.2.0, NoncommutativeAndEquivariantIwasawa.F.2, PadicMeasuresIwasawaAlgebras.5.2, ProfiniteCohomology.5.1, ProfiniteCohomology.5.2, ProfiniteCohomology.5.3, ProfiniteCohomology.5.4, ProfiniteCohomology.5.5, ProfiniteCohomology.6.1, ProfiniteCohomology.6.2, ProfiniteCohomology.6.3, ProfiniteCohomology.6.4, ProfiniteCohomology.6.5, ProfiniteCohomology.6.6, ProfiniteCohomology.7.1, ProfiniteCohomology.7.2, ProfiniteCohomology.7.3, ProfiniteCohomology.7.4, ProfiniteCohomology.8.1, ProfiniteCohomology.8.2, ProfiniteCohomology.8.3, ProfiniteCohomology.8.4, ProfiniteCohomology.8.5, ProfiniteCohomology.8.6, ProfiniteCohomology.8.7, ProfiniteCohomology.9.1, ProfiniteCohomology.9.2, ProfiniteCohomology.9.3, ProfiniteCohomology.9.4, ProfiniteCohomology.9.5, ProfiniteCohomology.9.6, ProfiniteCohomology.9.7, ProfiniteCohomology.9.8, ProfiniteCohomology.10.1, ProfiniteCohomology.10.2, ProfiniteCohomology.10.3, ProfiniteCohomology.10.4, ProfiniteCohomology.10.5, ProfiniteCohomology.10.6, ProfiniteCohomology.10.7, ProfiniteCohomology.11.1, ProfiniteCohomology.11.2, ProfiniteCohomology.11.3, ProfiniteCohomology.11.4, ProfiniteCohomology.11.5, ProfiniteCohomology.11.6, ProfiniteCohomology.11.7, ProfiniteCohomology.11.8, ProfiniteCohomology.Layer12)
+- [ ] `NoncommutativeAndEquivariantIwasawa.F.6` — §F.6 De Rham cohomology comparison and Weil–Deligne realization (needs: ClassFieldTheory.9.1, NoncommutativeAndEquivariantIwasawa.F.3, PadicPeriodRings.1.5, PadicPeriodRings.4.1, PadicPeriodRings.4.2, PadicPeriodRings.4.3, PerfectoidSpaces.P1.10, PerfectoidSpaces.P1.16, PerfectoidSpaces.P1.17, PerfectoidSpaces.P1.18, SmoothRepresentationsOfLocalGroups.SR.5.2)
+- [ ] `NoncommutativeAndEquivariantIwasawa.F.0` — §F.0 Shared low-degree matrix and congruence K-theory (needs: GeneralAlgebraicKTheory.3.14)
+
 ## PDE
 - [ ] `PDE.1.7` — §1.7 [A7] Hölder and Campanato spaces (needs: none)
 
@@ -1021,6 +1224,9 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `PadicFunctionalAnalysis.3.4` — §3.4 Bounded Amice transform, integral unit ball and φ,ψ (needs: RestrictedPowerSeries.7.1)
 - [ ] `PadicFunctionalAnalysis.5.3` — §5.3 Universal characters and bounded integral-measure functions (needs: PadicFunctionalAnalysis.3.4)
 
+## PadicHodgeTheory
+- [ ] `PadicHodgeTheory.0.3` — §0.3 Natural topologies and Fontaine's t (serves: CrystallineRepresentationsAndKisinModules; needs: AInfCohomology.AI.0.1, DerivedDeRhamCohomology.1.14, DerivedDeRhamCohomology.1.15, DerivedDeRhamCohomology.1.16, DerivedDeRhamCohomology.1.17, DerivedDeRhamCohomology.1.18, DerivedDeRhamCohomology.1.19, DerivedDeRhamCohomology.1.20, DerivedDeRhamCohomology.1.21, DerivedDeRhamCohomology.1.22, DerivedDeRhamCohomology.PD.6, DerivedModuleAlgebra.1.1, DerivedModuleAlgebra.1.2, DerivedModuleAlgebra.1.3, DerivedModuleAlgebra.1.4, DerivedModuleAlgebra.1.5, DerivedModuleAlgebra.1.6, DerivedModuleAlgebra.1.7, DerivedModuleAlgebra.1.8, DerivedModuleAlgebra.1.9, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P2, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P3, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P4, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P5, PadicPeriodRings.1.1, PadicPeriodRings.1.2, PadicPeriodRings.1.3, PadicPeriodRings.1.4, PadicPeriodRings.1.5, PadicPeriodRings.2, PadicPeriodRings.3, PadicPeriodRings.4, PerfectoidSpaces.P1.5, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.8, PerfectoidSpaces.P1.10, PerfectoidSpaces.P1.11, PerfectoidSpaces.P1.16, PerfectoidSpaces.P1.17, PerfectoidSpaces.P1.18)
+
 ## PadicLocalLanglandsForGL2Qp
 - [ ] `PadicLocalLanglandsForGL2Qp.0.5` — §0.5 Module cycles, specialization and multiplicity (needs: none)
 
@@ -1032,10 +1238,23 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `PadicMeasuresIwasawaAlgebras.4.5` — §4.5 The Iwasawa coordinate and the initial Fitting ideal (needs: none)
 - [ ] `PadicMeasuresIwasawaAlgebras.4.6` — §4.6 Characteristic ideals (needs: PadicMeasuresIwasawaAlgebras.4.1, PadicMeasuresIwasawaAlgebras.4.2, PadicMeasuresIwasawaAlgebras.4.4, PadicMeasuresIwasawaAlgebras.4.5)
 - [ ] `PadicMeasuresIwasawaAlgebras.5.1` — §5.1 Determinant lines of perfect complexes (needs: PadicMeasuresIwasawaAlgebras.4.4, PadicMeasuresIwasawaAlgebras.4.6)
+- [ ] `PadicMeasuresIwasawaAlgebras.5.2` — §5.2 Compact inverse systems and topological Nakayama (needs: PadicMeasuresIwasawaAlgebras.4.3)
 
 ## PadicPeriodRings
+- [ ] `PadicPeriodRings.0.1` — §0.1 H¹ of a procyclic group (needs: DerivedModuleAlgebra.1.1, DerivedModuleAlgebra.1.2, DerivedModuleAlgebra.1.3, DerivedModuleAlgebra.1.4, DerivedModuleAlgebra.1.5, EtaleCohomologyFoundations.F.4.0, PerfectoidTowers.P9.0, ProfiniteCohomology.3.1, ProfiniteCohomology.3.2, ProfiniteCohomology.3.3, ProfiniteCohomology.3.4, ProfiniteCohomology.5.1, ProfiniteCohomology.5.2, ProfiniteCohomology.5.3, ProfiniteCohomology.5.4, ProfiniteCohomology.5.5)
+- [ ] `PadicPeriodRings.0.2` — §0.2 Inflation–restriction and finite descent for topological coefficients (needs: PerfectoidTowers.P9.0, ProfiniteCohomology.3.1, ProfiniteCohomology.3.2, ProfiniteCohomology.3.3, ProfiniteCohomology.3.4, ProfiniteCohomology.5.1, ProfiniteCohomology.5.2, ProfiniteCohomology.5.3, ProfiniteCohomology.5.4, ProfiniteCohomology.5.5)
 - [ ] `PadicPeriodRings.1.1` — §1.1 The Galois action on ℂ_p (serves: CrystallineRepresentationsAndKisinModules; needs: none)
 - [ ] `PadicPeriodRings.1.2` — §1.2 Ax–Sen–Tate fixed points (serves: CrystallineRepresentationsAndKisinModules; needs: PadicPeriodRings.1.1)
+- [ ] `PadicPeriodRings.1.3` — §1.3 Normalized cyclotomic traces and almost trace surjectivity (needs: ClassFieldTheory.7.1, PadicPeriodRings.1.1, PadicPeriodRings.1.2, RamificationOfCompleteDiscretelyValuedFields.4a.1)
+- [ ] `PadicPeriodRings.1.4` — §1.4 Tate cohomology and the cyclotomic Banach calculation (needs: PadicPeriodRings.0.1, PadicPeriodRings.0.2, PadicPeriodRings.1.1, PadicPeriodRings.1.2, PadicPeriodRings.1.3, PerfectoidTowers.P9.0)
+- [ ] `PadicPeriodRings.1.5` — §1.5 The topological de Rham period rings (serves: CrystallineRepresentationsAndKisinModules; needs: PadicPeriodRings.1.1, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.10, PerfectoidSpaces.P1.16, PerfectoidSpaces.P1.17, PerfectoidSpaces.P1.18)
+- [ ] `PadicPeriodRings.2` — §2 Tate–Sen over a general p-adic field (needs: ClassFieldTheory.7.1, PadicPeriodRings.0.1, PadicPeriodRings.0.2, PadicPeriodRings.1.1, PadicPeriodRings.1.2, PadicPeriodRings.1.3, PadicPeriodRings.1.4, PerfectoidSpaces.P1.10, PerfectoidSpaces.P1.11, PerfectoidSpaces.P1.31, PerfectoidSpaces.P3.7, PerfectoidSpaces.P3.12, PerfectoidTowers.P9.0, RamificationOfCompleteDiscretelyValuedFields.3a.1, RamificationOfCompleteDiscretelyValuedFields.3a.2, RamificationOfCompleteDiscretelyValuedFields.3a.3, RamificationOfCompleteDiscretelyValuedFields.4a.1, RamificationOfCompleteDiscretelyValuedFields.4a.2, RamificationOfCompleteDiscretelyValuedFields.4a.3)
+- [ ] `PadicPeriodRings.3` — §3 The principal Fontaine divided-power envelope (serves: CrystallineRepresentationsAndKisinModules; needs: DerivedModuleAlgebra.0.DP.3, PerfectoidSpaces.P1.10, PerfectoidSpaces.P1.11, PerfectoidSpaces.P1.16, PerfectoidSpaces.P1.17, PerfectoidSpaces.P1.18)
+- [ ] `PadicPeriodRings.4` — §4 General-base topological period rings and functors (needs: none)
+- [ ] `PadicPeriodRings.4.1` — §4.1 Period carriers and their structure maps (serves: CrystallineRepresentationsAndKisinModules; needs: PadicPeriodRings.1.1, PadicPeriodRings.1.5, PadicPeriodRings.2, PadicPeriodRings.3, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.10, PerfectoidSpaces.P1.11, PerfectoidSpaces.P1.16, PerfectoidSpaces.P1.17, PerfectoidSpaces.P1.18)
+- [ ] `PadicPeriodRings.4.2` — §4.2 The general-base invariant functors (serves: CrystallineRepresentationsAndKisinModules, AbelianSchemesWithThetaStructuresAndTheirCohomology; needs: PadicPeriodRings.4.1, PerfectoidTowers.P9.0)
+- [ ] `PadicPeriodRings.4.3` — §4.3 Fixed fields, regularity and the fundamental period identity (serves: CrystallineRepresentationsAndKisinModules, AbelianSchemesWithThetaStructuresAndTheirCohomology; needs: PadicPeriodRings.0.2, PadicPeriodRings.1.4, PadicPeriodRings.2, PadicPeriodRings.3, PadicPeriodRings.4.1, PadicPeriodRings.4.2, PerfectoidTowers.P9.0)
+> Dropped to break a cycle: `PadicPeriodRings.1.3` needs `PadicPeriodRings.2`.
 
 ## PerfectoidSpaces
 - [ ] `PerfectoidSpaces.P0.1` — §P0.1 basic setup (needs: none)
@@ -1126,10 +1345,15 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `PerfectoidSpaces.P3.8` — §P3.8 the Fontaine–Wintenberger theorem (needs: AdicEtaleGeometry.A1.0.5, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.15, PerfectoidSpaces.P3.7)
 - [ ] `PerfectoidSpaces.P3.9` — §P3.9 tilting is an equivalence of finite étale algebras (needs: AdicEtaleGeometry.A1.2, PerfectoidSpaces.P2.3, PerfectoidSpaces.P3.5, PerfectoidSpaces.P3.6, PerfectoidSpaces.P3.7, PerfectoidSpaces.P3.8)
 - [ ] `PerfectoidSpaces.P3.10` — §P3.10 finite étale algebras over a perfectoid Tate ring are perfectoid (needs: AdicEtaleGeometry.A1.2, AdicEtaleGeometry.A1.3, PerfectoidSpaces.P3.9)
+- [ ] `PerfectoidSpaces.P3.11` — §P3.11 almost purity, categorical form (needs: PerfectoidSpaces.P3.9)
+- [ ] `PerfectoidSpaces.P3.12` — §P3.12 the integral closure is almost finite étale (needs: PerfectoidSpaces.P3.11)
 - [ ] `PerfectoidSpaces.P3.17a.1` — §P3.17a.1 sousperfectoid rings (needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.31)
 - [ ] `PerfectoidSpaces.P3.17a.2` — §P3.17a.2 stability of the class (needs: AdicEtaleGeometry.A1.2, AdicSpacesPartII.R0.3, AdicSpacesPartIII.R3.5, PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.30, PerfectoidSpaces.P1.31, PerfectoidSpaces.P2.3, PerfectoidSpaces.P3.10, PerfectoidSpaces.P3.17a.1)
 - [ ] `PerfectoidSpaces.P3.17a.3` — §P3.17a.3 stable uniformity and sheafiness (needs: AdicEtaleGeometry.A1.1, AdicSpacesPartIII.R3.1, AdicSpacesPartIII.R3.5, PerfectoidSpaces.P2.3, PerfectoidSpaces.P3.17a.2)
 - [ ] `PerfectoidSpaces.P7.16a` — §P7.16a finite flat regular towers with algebraically closed residue field (needs: none)
+
+## PerfectoidTowers
+- [ ] `PerfectoidTowers.P9.0` — §P9.0 continuous cochains and inverse limits (needs: ProfiniteCohomology.3.1, ProfiniteCohomology.3.2, ProfiniteCohomology.3.3, ProfiniteCohomology.3.4)
 
 ## PivotalSpherical
 - [ ] `PivotalSpherical.2.1` — §2.1 Scalar traces over a commutative ring (needs: none)
@@ -1233,6 +1457,14 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 
 ## QuasiRiemannHypothesis
 - [ ] `QuasiRiemannHypothesis.1.1` — §1.1 Zero-free half-planes (needs: none)
+
+## RamificationOfCompleteDiscretelyValuedFields
+- [ ] `RamificationOfCompleteDiscretelyValuedFields.3a.1` — §3a.1 Integer rings, the lower filtration and the different (needs: none)
+- [ ] `RamificationOfCompleteDiscretelyValuedFields.3a.2` — §3a.2 Herbrand functions and the upper numbering (needs: RamificationOfCompleteDiscretelyValuedFields.3a.1)
+- [ ] `RamificationOfCompleteDiscretelyValuedFields.3a.3` — §3a.3 Hasse–Arf over a separable residue extension (needs: RamificationOfCompleteDiscretelyValuedFields.3a.1, RamificationOfCompleteDiscretelyValuedFields.3a.2)
+- [ ] `RamificationOfCompleteDiscretelyValuedFields.4a.1` — §4a.1 The absolute upper filtration, inertia and wild inertia (needs: RamificationOfCompleteDiscretelyValuedFields.3a.1, RamificationOfCompleteDiscretelyValuedFields.3a.2)
+- [ ] `RamificationOfCompleteDiscretelyValuedFields.4a.2` — §4a.2 Finite separable extensions: ψ_[L/K] and the open-subgroup identity (needs: RamificationOfCompleteDiscretelyValuedFields.3a.1, RamificationOfCompleteDiscretelyValuedFields.3a.2, RamificationOfCompleteDiscretelyValuedFields.4a.1)
+- [ ] `RamificationOfCompleteDiscretelyValuedFields.4a.3` — §4a.3 Completed maximal unramified base change (needs: RamificationOfCompleteDiscretelyValuedFields.3a.1, RamificationOfCompleteDiscretelyValuedFields.3a.2, RamificationOfCompleteDiscretelyValuedFields.4a.1, ReductiveGroupsPartII.RG2.0.4)
 
 ## ReductiveGroups
 - [ ] `ReductiveGroups.Layer0` — Layer 0: the functor of points and the three-way dictionary (needs: SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.1.14, SchemeAndStackFoundations.1.15)
@@ -1905,6 +2137,110 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `SmoothRepresentationsOfLocalGroups.SR.4.3` — §SR.4.3 The general linear group (needs: ModularForms.2.1, ModularForms.2.2, SmoothRepresentationsOfLocalGroups.SR.2.1, SmoothRepresentationsOfLocalGroups.SR.2.2, SmoothRepresentationsOfLocalGroups.SR.2.3)
 - [ ] `SmoothRepresentationsOfLocalGroups.SR.5.2` — §SR.5.2 Integral blocks, Whittaker projectives and families (needs: ClassFieldTheory.9.1, ReductiveGroups.Layer2, ReductiveGroups.Layer4, ReductiveGroups.Layer5P, ReductiveGroupsPartII.RG2.2.4, InductionRestriction.0.1, InductionRestriction.Layer2.1, InductionRestriction.2.1.1, InductionRestriction.Layer2.2, SmoothRepresentationsOfLocalGroups.SR.0.1, SmoothRepresentationsOfLocalGroups.SR.0.2, SmoothRepresentationsOfLocalGroups.SR.0.3, SmoothRepresentationsOfLocalGroups.SR.0.4, SmoothRepresentationsOfLocalGroups.SR.2.1, SmoothRepresentationsOfLocalGroups.SR.2.2, SmoothRepresentationsOfLocalGroups.SR.2.3, SmoothRepresentationsOfLocalGroups.SR.3.1, SmoothRepresentationsOfLocalGroups.SR.3.2, SmoothRepresentationsOfLocalGroups.SR.3.3, SmoothRepresentationsOfLocalGroups.SR.3.4)
 
+## StableHomotopyKTheory
+- [ ] `StableHomotopyKTheory.1.1` — §1.1 Classifying space of a small category and of a functor (needs: none)
+- [ ] `StableHomotopyKTheory.1.3` — §1.3 The CW structure on the realisation of a simplicial set (needs: AlgebraicTopology.1.2, AlgebraicTopology.4.7)
+- [ ] `StableHomotopyKTheory.1.4` — §1.4 Realisations are strongly locally contractible (needs: AlgebraicTopology.4.7, StableHomotopyKTheory.1.3)
+- [ ] `StableHomotopyKTheory.1.5` — §1.5 Realisations of monomorphisms are closed subcomplex embeddings (needs: StableHomotopyKTheory.1.3)
+- [ ] `StableHomotopyKTheory.1.6` — §1.6 Compact sets in a realisation lie in finite subcomplexes (needs: StableHomotopyKTheory.1.3)
+- [ ] `StableHomotopyKTheory.1.7` — §1.7 B[C^op] is canonically homeomorphic to BC (needs: StableHomotopyKTheory.1.1)
+- [ ] `StableHomotopyKTheory.1.8` — §1.8 Classifying space of a product of categories (needs: StableHomotopyKTheory.1.1)
+- [ ] `StableHomotopyKTheory.1.9` — §1.9 Classifying space of a product, compactly generated case (needs: GeneralizedCohomology.2.1, StableHomotopyKTheory.1.1, StableHomotopyKTheory.1.8)
+- [ ] `StableHomotopyKTheory.1.10` — §1.10 A natural transformation induces a homotopy (needs: StableHomotopyKTheory.1.1, StableHomotopyKTheory.1.8)
+- [ ] `StableHomotopyKTheory.1.11` — §1.11 Adjoint functors and equivalences induce homotopy equivalences (needs: StableHomotopyKTheory.1.10)
+- [ ] `StableHomotopyKTheory.1.12` — §1.12 Categories with an initial or terminal object are contractible (needs: StableHomotopyKTheory.1.11)
+- [ ] `StableHomotopyKTheory.1.13` — §1.13 The nerve commutes with filtered colimits of categories (needs: none)
+- [ ] `StableHomotopyKTheory.1.14` — §1.14 Homotopy groups commute with filtered colimits of categories (needs: StableHomotopyKTheory.1.1, StableHomotopyKTheory.1.3, StableHomotopyKTheory.1.5, StableHomotopyKTheory.1.6, StableHomotopyKTheory.1.13)
+- [ ] `StableHomotopyKTheory.1.15` — §1.15 Filtered colimits along homotopy equivalences (needs: AlgebraicTopology.8.5, StableHomotopyKTheory.1.14)
+- [ ] `StableHomotopyKTheory.1.16` — §1.16 Filtered categories are contractible (needs: StableHomotopyKTheory.1.12, StableHomotopyKTheory.1.15)
+- [ ] `StableHomotopyKTheory.1.17` — §1.17 Homology of classifying spaces commutes with filtered colimits (needs: StableHomotopyKTheory.1.6, StableHomotopyKTheory.1.13)
+- [ ] `StableHomotopyKTheory.1.18` — §1.18 Path components of a classifying space (needs: AlgebraicTopology.4.7, StableHomotopyKTheory.1.1, StableHomotopyKTheory.1.3, StableHomotopyKTheory.1.6)
+- [ ] `StableHomotopyKTheory.1.19` — §1.19 Realisations of simplicial coverings are covering maps (needs: StableHomotopyKTheory.1.3)
+- [ ] `StableHomotopyKTheory.1.20` — §1.20 Coverings of BC are morphism-inverting functors (needs: StableHomotopyKTheory.1.1, StableHomotopyKTheory.1.3, StableHomotopyKTheory.1.4, StableHomotopyKTheory.1.19)
+- [ ] `StableHomotopyKTheory.1.21` — §1.21 π₁ of BC is the automorphism group in C[C⁻¹] (needs: StableHomotopyKTheory.1.20)
+- [ ] `StableHomotopyKTheory.1.23` — §1.23 Local coefficient systems on BC are morphism-inverting functors (needs: StableHomotopyKTheory.1.21)
+- [ ] `StableHomotopyKTheory.1.24` — §1.24 Homology of a small category with coefficients in a functor (needs: none)
+- [ ] `StableHomotopyKTheory.1.25` — §1.25 Homology of a category computes derived functors of colim (needs: StableHomotopyKTheory.1.24)
+- [ ] `StableHomotopyKTheory.1.27` — §1.27 Homology of BC with local coefficients is homology of C (needs: AlgebraicTopology.4.3, StableHomotopyKTheory.1.3, StableHomotopyKTheory.1.23, StableHomotopyKTheory.1.24)
+- [ ] `StableHomotopyKTheory.1.28` — §1.28 Classifying spaces of translation categories (needs: StableHomotopyKTheory.1.3, StableHomotopyKTheory.1.11, StableHomotopyKTheory.1.12, StableHomotopyKTheory.1.18, StableHomotopyKTheory.1.19, StableHomotopyKTheory.1.20)
+- [ ] `StableHomotopyKTheory.1.29` — §1.29 Asphericity of the nerve model (needs: AlgebraicTopology.8.8, StableHomotopyKTheory.1.1, StableHomotopyKTheory.1.28)
+- [ ] `StableHomotopyKTheory.1.34` — §1.34 Classifying spaces of groupoids are 1-types (needs: StableHomotopyKTheory.1.3, StableHomotopyKTheory.1.11, StableHomotopyKTheory.1.18, StableHomotopyKTheory.1.29)
+- [ ] `StableHomotopyKTheory.2.1` — §2.1 Weak homotopy equivalences of spaces (needs: AlgebraicTopology.8.5)
+- [ ] `StableHomotopyKTheory.2.4` — §2.4 Connecting map of a homotopy fibre (needs: GeneralizedCohomology.2.10)
+- [ ] `StableHomotopyKTheory.2.5` — §2.5 Long exact sequence of a homotopy fibre (needs: DGFloer.1.1, DGFloer.1.2, DGFloer.1.3, DGFloer.1.4, DGFloer.1.5, DGFloer.1.6, GeneralizedCohomology.2.10)
+- [ ] `StableHomotopyKTheory.2.6` — §2.6 The π₁-action at the pointed-set end of the fibre sequence (needs: StableHomotopyKTheory.2.5)
+- [ ] `StableHomotopyKTheory.2.7` — §2.7 Transport of homotopy fibres along paths in the base (needs: GeneralizedCohomology.2.4, GeneralizedCohomology.2.10)
+- [ ] `StableHomotopyKTheory.2.8` — §2.8 Homotopy pullbacks and homotopy-cartesian squares (needs: AlgebraicTopology.5.5, GeneralizedCohomology.2.1, GeneralizedCohomology.2.3, GeneralizedCohomology.2.5, GeneralizedCohomology.2.6, GeneralizedCohomology.2.10)
+- [ ] `StableHomotopyKTheory.2.9` — §2.9 Homotopy-cartesian squares over a contractible base (needs: StableHomotopyKTheory.2.7, StableHomotopyKTheory.2.8)
+- [ ] `StableHomotopyKTheory.2.10` — §2.10 Pasting homotopy-cartesian squares (needs: GeneralizedCohomology.2.1, GeneralizedCohomology.2.3, GeneralizedCohomology.2.10, StableHomotopyKTheory.2.5, StableHomotopyKTheory.2.6, StableHomotopyKTheory.2.8)
+- [ ] `StableHomotopyKTheory.2.11` — §2.11 From comma categories to homotopy fibres (needs: GeneralizedCohomology.2.7, GeneralizedCohomology.2.10)
+- [ ] `StableHomotopyKTheory.2.12` — §2.12 Quasi-fibrations (needs: AlgebraicTopology.5.5, AlgebraicTopology.8.1, GeneralizedCohomology.2.1, GeneralizedCohomology.2.3, GeneralizedCohomology.2.5, GeneralizedCohomology.2.10)
+- [ ] `StableHomotopyKTheory.2.13` — §2.13 Relative π-groups of excisive triads (needs: AlgebraicTopology.8.1)
+- [ ] `StableHomotopyKTheory.2.14` — §2.14 Dold–Lashof criterion for open covers (needs: AlgebraicTopology.8.1, StableHomotopyKTheory.2.12, StableHomotopyKTheory.2.13)
+- [ ] `StableHomotopyKTheory.2.15` — §2.15 Dold–Lashof criterion for exhaustions (needs: StableHomotopyKTheory.2.1, StableHomotopyKTheory.2.12)
+- [ ] `StableHomotopyKTheory.2.16` — §2.16 Dold–Lashof criterion for deformations (needs: AlgebraicTopology.8.1, StableHomotopyKTheory.2.1, StableHomotopyKTheory.2.5, StableHomotopyKTheory.2.12)
+- [ ] `StableHomotopyKTheory.2.17` — §2.17 Realisation of simplicial spaces and bisimplicial sets (needs: StableHomotopyKTheory.1.8)
+- [ ] `StableHomotopyKTheory.2.18` — §2.18 Diagonal and iterated realisation (needs: StableHomotopyKTheory.1.8, StableHomotopyKTheory.2.17)
+- [ ] `StableHomotopyKTheory.2.19` — §2.19 Proper simplicial spaces (needs: AlgebraicTopology.4.5, StableHomotopyKTheory.2.17)
+- [ ] `StableHomotopyKTheory.2.20` — §2.20 Realisation of simplicial spaces preserves finite limits (needs: StableHomotopyKTheory.2.17)
+- [ ] `StableHomotopyKTheory.2.21` — §2.21 The gluing lemma for pushouts along h-cofibrations (needs: AlgebraicTopology.4.5, StableHomotopyKTheory.2.1)
+- [ ] `StableHomotopyKTheory.2.22` — §2.22 Pushout products of h-cofibrations (needs: AlgebraicTopology.4.5)
+- [ ] `StableHomotopyKTheory.2.23` — §2.23 Weak equivalences of proper simplicial spaces (needs: AlgebraicTopology.2.1, AlgebraicTopology.4.5, StableHomotopyKTheory.2.18, StableHomotopyKTheory.2.19, StableHomotopyKTheory.2.21)
+- [ ] `StableHomotopyKTheory.2.24` — §2.24 Realising levelwise homotopy fibre sequences (needs: GeneralizedCohomology.2.10, StableHomotopyKTheory.2.12, StableHomotopyKTheory.2.14, StableHomotopyKTheory.2.23)
+- [ ] `StableHomotopyKTheory.2.25` — §2.25 The π_*-Kan fibre-square theorem (needs: AlgebraicTopology.8.2, GeneralizedCohomology.2.10)
+- [ ] `StableHomotopyKTheory.2.26` — §2.26 Bousfield–Kan homotopy colimit of a diagram of spaces (needs: StableHomotopyKTheory.2.17, StableHomotopyKTheory.2.19, StableHomotopyKTheory.2.23)
+- [ ] `StableHomotopyKTheory.2.28` — §2.28 Quasifibrations over a nerve (needs: StableHomotopyKTheory.1.3, StableHomotopyKTheory.2.8, StableHomotopyKTheory.2.12, StableHomotopyKTheory.2.14, StableHomotopyKTheory.2.15, StableHomotopyKTheory.2.16, StableHomotopyKTheory.2.26)
+- [ ] `StableHomotopyKTheory.2.30` — §2.30 The homology spectral sequence of a functor (needs: DGFloer.1.1, DGFloer.1.2, DGFloer.1.3, DGFloer.1.4, DGFloer.1.5, DGFloer.1.6, StableHomotopyKTheory.1.12, StableHomotopyKTheory.1.24, StableHomotopyKTheory.1.25, StableHomotopyKTheory.1.27)
+- [ ] `StableHomotopyKTheory.2.31` — §2.31 Quillen's Theorem A (needs: StableHomotopyKTheory.1.7, StableHomotopyKTheory.1.12, StableHomotopyKTheory.2.18, StableHomotopyKTheory.2.23, StableHomotopyKTheory.2.28)
+- [ ] `StableHomotopyKTheory.2.32` — §2.32 Quillen's prefibred functors are SGA 1 prefibered functors (needs: StableHomotopyKTheory.1.11)
+- [ ] `StableHomotopyKTheory.2.33` — §2.33 Theorem A for prefibred and precofibred functors (needs: StableHomotopyKTheory.2.31, StableHomotopyKTheory.2.32)
+- [ ] `StableHomotopyKTheory.2.34` — §2.34 Quillen's Theorem B (needs: StableHomotopyKTheory.1.7, StableHomotopyKTheory.1.12, StableHomotopyKTheory.2.5, StableHomotopyKTheory.2.8, StableHomotopyKTheory.2.9, StableHomotopyKTheory.2.10, StableHomotopyKTheory.2.11, StableHomotopyKTheory.2.28, StableHomotopyKTheory.2.31)
+- [ ] `StableHomotopyKTheory.2.35` — §2.35 Theorem B for prefibred functors (needs: StableHomotopyKTheory.2.11, StableHomotopyKTheory.2.32, StableHomotopyKTheory.2.34)
+- [ ] `StableHomotopyKTheory.3.1` — §3.1 Acyclic spaces (needs: none)
+- [ ] `StableHomotopyKTheory.3.2` — §3.2 An acyclic space has perfect π₁ with vanishing H₂ (needs: DGFloer.1.1, DGFloer.1.2, DGFloer.1.3, DGFloer.1.4, DGFloer.1.5, DGFloer.1.6, StableHomotopyKTheory.1.29, StableHomotopyKTheory.2.5, StableHomotopyKTheory.3.1)
+- [ ] `StableHomotopyKTheory.3.3` — §3.3 Acyclic maps (needs: GeneralizedCohomology.2.7, GeneralizedCohomology.2.10, StableHomotopyKTheory.3.1)
+- [ ] `StableHomotopyKTheory.3.4` — §3.4 Acyclic maps are surjective on π₁ with perfect kernel (needs: StableHomotopyKTheory.2.5, StableHomotopyKTheory.3.2, StableHomotopyKTheory.3.3)
+- [ ] `StableHomotopyKTheory.3.7` — §3.7 Acyclic maps are local-coefficient homology isomorphisms (needs: AlgebraicTopology.2.6, GeneralizedCohomology.2.10, StableHomotopyKTheory.3.3)
+- [ ] `StableHomotopyKTheory.3.8` — §3.8 Plus constructions as acyclic maps (needs: StableHomotopyKTheory.3.3, StableHomotopyKTheory.3.4)
+- [ ] `StableHomotopyKTheory.3.9` — §3.9 Acyclic maps that are isomorphisms on π₁ (needs: AlgebraicTopology.8.5, StableHomotopyKTheory.2.5, StableHomotopyKTheory.3.2, StableHomotopyKTheory.3.3)
+- [ ] `StableHomotopyKTheory.3.10` — §3.10 The plus construction by attaching 2- and 3-cells (needs: AlgebraicTopology.4.3, StableHomotopyKTheory.3.8)
+- [ ] `StableHomotopyKTheory.3.11` — §3.11 π₁ of the plus construction (needs: AlgebraicTopology.1.4, StableHomotopyKTheory.3.10)
+- [ ] `StableHomotopyKTheory.3.12` — §3.12 The plus construction is an integral homology isomorphism (needs: AlgebraicTopology.4.3, StableHomotopyKTheory.3.10)
+- [ ] `StableHomotopyKTheory.3.13` — §3.13 Local-coefficient acyclicity of plus (needs: AlgebraicTopology.4.3, StableHomotopyKTheory.3.7, StableHomotopyKTheory.3.9, StableHomotopyKTheory.3.11, StableHomotopyKTheory.3.12)
+- [ ] `StableHomotopyKTheory.3.14` — §3.14 Abelian spaces (needs: none)
+- [ ] `StableHomotopyKTheory.3.15` — §3.15 Connected H-spaces are abelian (needs: StableHomotopyKTheory.3.14)
+- [ ] `StableHomotopyKTheory.3.19` — §3.19 Cohomology is represented by Eilenberg–Mac Lane spaces (needs: AlgebraicTopology.8.10, DGFloer.1.1, DGFloer.1.2, DGFloer.1.3, DGFloer.1.4, DGFloer.1.5, DGFloer.1.6)
+- [ ] `StableHomotopyKTheory.3.20` — §3.20 Postnikov towers of principal fibrations for abelian spaces (needs: AlgebraicTopology.8.10, DGFloer.1.1, DGFloer.1.2, DGFloer.1.3, DGFloer.1.4, DGFloer.1.5, DGFloer.1.6, GeneralizedCohomology.2.10, StableHomotopyKTheory.3.14)
+- [ ] `StableHomotopyKTheory.3.21` — §3.21 Obstructions to extending maps through a principal fibration (needs: AlgebraicTopology.8.9, StableHomotopyKTheory.3.19, StableHomotopyKTheory.3.20)
+- [ ] `StableHomotopyKTheory.3.22` — §3.22 Extending maps into abelian spaces (needs: AlgebraicTopology.4.5, AlgebraicTopology.8.9, StableHomotopyKTheory.3.20, StableHomotopyKTheory.3.21)
+- [ ] `StableHomotopyKTheory.3.23` — §3.23 Homology Whitehead theorem for abelian spaces (needs: AlgebraicTopology.4.5, AlgebraicTopology.8.5, StableHomotopyKTheory.3.14, StableHomotopyKTheory.3.22)
+- [ ] `StableHomotopyKTheory.3.24` — §3.24 Homology isomorphisms between H-spaces are homotopy equivalences (needs: StableHomotopyKTheory.3.15, StableHomotopyKTheory.3.23)
+- [ ] `StableHomotopyKTheory.3.25` — §3.25 Universal property of the plus construction (needs: AlgebraicTopology.8.8, AlgebraicTopology.8.8c, AlgebraicTopology.8.8d, AlgebraicTopology.8.9, GeneralizedCohomology.2.10, StableHomotopyKTheory.3.7, StableHomotopyKTheory.3.9, StableHomotopyKTheory.3.10, StableHomotopyKTheory.3.11, StableHomotopyKTheory.3.14, StableHomotopyKTheory.3.22)
+- [ ] `StableHomotopyKTheory.3.26` — §3.26 Uniqueness of the plus construction up to homotopy under X (needs: AlgebraicTopology.8.5, StableHomotopyKTheory.3.7, StableHomotopyKTheory.3.9, StableHomotopyKTheory.3.25)
+- [ ] `StableHomotopyKTheory.3.27` — §3.27 Functoriality of the plus construction up to homotopy (needs: StableHomotopyKTheory.3.25)
+- [ ] `StableHomotopyKTheory.3.28` — §3.28 Recognising plus constructions into H-spaces (needs: StableHomotopyKTheory.2.7, StableHomotopyKTheory.3.12, StableHomotopyKTheory.3.15, StableHomotopyKTheory.3.23, StableHomotopyKTheory.3.24, StableHomotopyKTheory.3.25)
+- [ ] `StableHomotopyKTheory.4.1` — §4.1 Symmetric tensor on the core (needs: none)
+- [ ] `StableHomotopyKTheory.4.2` — §4.2 The classifying-space H-structure (needs: AlgebraicTopology.4.7, StableHomotopyKTheory.1.8, StableHomotopyKTheory.1.9, StableHomotopyKTheory.1.10, StableHomotopyKTheory.1.12, StableHomotopyKTheory.4.1)
+- [ ] `StableHomotopyKTheory.4.3` — §4.3 Quillen's S⁻¹S construction for a symmetric monoidal groupoid (needs: StableHomotopyKTheory.4.1)
+- [ ] `StableHomotopyKTheory.4.4` — §4.4 Actions of monoidal categories and the categories ⟨S, X⟩ and S⁻¹X (needs: StableHomotopyKTheory.1.10, StableHomotopyKTheory.1.12, StableHomotopyKTheory.4.1)
+- [ ] `StableHomotopyKTheory.4.5` — §4.5 π₀ of S⁻¹S is the Grothendieck group of the monoid of components (needs: StableHomotopyKTheory.1.18, StableHomotopyKTheory.4.3)
+- [ ] `StableHomotopyKTheory.4.6` — §4.6 Group completions of homotopy-commutative H-spaces (needs: StableHomotopyKTheory.4.2)
+- [ ] `StableHomotopyKTheory.4.7` — §4.7 The projection S⁻¹X → ⟨S, S⟩ is cofibred (needs: StableHomotopyKTheory.2.32, StableHomotopyKTheory.4.4)
+- [ ] `StableHomotopyKTheory.4.8` — §4.8 Invertible actions do not change the homotopy type (needs: AlgebraicTopology.8.5, StableHomotopyKTheory.2.35, StableHomotopyKTheory.4.4, StableHomotopyKTheory.4.7)
+- [ ] `StableHomotopyKTheory.4.9` — §4.9 Quillen’s homological group completion (needs: StableHomotopyKTheory.1.12, StableHomotopyKTheory.1.23, StableHomotopyKTheory.1.27, StableHomotopyKTheory.2.30, StableHomotopyKTheory.4.3, StableHomotopyKTheory.4.4, StableHomotopyKTheory.4.5, StableHomotopyKTheory.4.6, StableHomotopyKTheory.4.7)
+- [ ] `StableHomotopyKTheory.4.10` — §4.10 Group completions of group-like H-spaces (needs: StableHomotopyKTheory.3.24, StableHomotopyKTheory.4.3, StableHomotopyKTheory.4.5, StableHomotopyKTheory.4.6)
+- [ ] `StableHomotopyKTheory.4.11` — §4.11 Phantom maps and the Milnor sequence of a countable exhaustion (needs: GeneralizedCohomology.3.10, StableHomotopyKTheory.4.6, StableHomotopyKTheory.4.10)
+- [ ] `StableHomotopyKTheory.4.12` — §4.12 The fibration S⁻¹S → S⁻¹X → ⟨S, X⟩ (needs: StableHomotopyKTheory.2.32, StableHomotopyKTheory.2.35, StableHomotopyKTheory.4.4, StableHomotopyKTheory.4.8)
+- [ ] `StableHomotopyKTheory.4.14` — §4.14 Stable linear groups and their plus H-space (needs: AlgebraicKTheory.1.1, AlgebraicKTheory.1.2, AlgebraicKTheory.1.3, AlgebraicKTheory.1.4)
+- [ ] `StableHomotopyKTheory.4.15` — §4.15 Based free modules and projective complements (needs: AlgebraicKTheory.0.1, AlgebraicKTheory.0.2, AlgebraicKTheory.0.3, AlgebraicKTheory.0.4, AlgebraicKTheory.0.5, AlgebraicKTheory.0.6, AlgebraicKTheory.0.7, AlgebraicKTheory.4.1, GeneralizedCohomology.5.4)
+- [ ] `StableHomotopyKTheory.4.16` — §4.16 [S⁻¹S] B[S⁻¹S] ≃ ℤ × BGL[R]⁺ for based free modules (needs: StableHomotopyKTheory.1.17, StableHomotopyKTheory.2.31, StableHomotopyKTheory.3.28, StableHomotopyKTheory.4.4, StableHomotopyKTheory.4.5, StableHomotopyKTheory.4.9, StableHomotopyKTheory.4.14, StableHomotopyKTheory.4.15)
+- [ ] `StableHomotopyKTheory.4.19` — §4.19 Cofinality for actions: S⁻¹X ≃ T⁻¹X (needs: StableHomotopyKTheory.1.10, StableHomotopyKTheory.4.4, StableHomotopyKTheory.4.8)
+- [ ] `StableHomotopyKTheory.4.20` — §4.20 Quillen's cofinality theorem for symmetric monoidal groupoids (needs: StableHomotopyKTheory.1.10, StableHomotopyKTheory.1.34, StableHomotopyKTheory.3.24, StableHomotopyKTheory.4.9)
+- [ ] `StableHomotopyKTheory.4.21` — §4.21 Cofinality: the group completion of iso P[R] is K₀[R] × BGL[R]⁺ (needs: StableHomotopyKTheory.4.5, StableHomotopyKTheory.4.15, StableHomotopyKTheory.4.16, StableHomotopyKTheory.4.20)
+- [ ] `StableHomotopyKTheory.6.1` — §6.1 The K-theory symmetric spectrum of a Waldhausen category (needs: GeneralizedCohomology.2.2)
+- [ ] `StableHomotopyKTheory.6.2` — §6.2 The iterated S.-construction is a connective Ω-spectrum (needs: GeneralizedCohomology.2.3, GeneralizedCohomology.2.6, GeneralizedCohomology.5.4, StableHomotopyKTheory.1.6, StableHomotopyKTheory.1.10, StableHomotopyKTheory.2.18, StableHomotopyKTheory.2.19, StableHomotopyKTheory.2.21, StableHomotopyKTheory.2.23, StableHomotopyKTheory.2.24, StableHomotopyKTheory.6.1)
+> Dropped to break a cycle: `StableHomotopyKTheory.6.1` needs `StableHomotopyKTheory.6.2`.
+
 ## StableReduction
 - [ ] `StableReduction.0.1` — §0.1 Quasi-coherent groundwork for differentials, Fitting ideals and conductors (needs: none)
 - [ ] `StableReduction.1.1` — §1.1 The singular locus over a general base and the pointwise criterion (needs: StableReduction.0.1)
@@ -2131,7 +2467,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `AbelianSchemesWithThetaStructuresAndTheirCohomology.9.4` — §9.4 Marked and definite sums agree (needs: AbelianSchemesWithThetaStructuresAndTheirCohomology.8.1, AbelianSchemesWithThetaStructuresAndTheirCohomology.9.2, AbelianSchemesWithThetaStructuresAndTheirCohomology.9.3, AdelicUnitaryGroupsAndAlgebraicModularForms.7.9)
 - [ ] `AbelianSchemesWithThetaStructuresAndTheirCohomology.9.5` — §9.5 The Lefschetz count over marked pairs (needs: AbelianSchemesWithThetaStructuresAndTheirCohomology.3.1, AbelianSchemesWithThetaStructuresAndTheirCohomology.8.1, AbelianSchemesWithThetaStructuresAndTheirCohomology.8.2, AbelianSchemesWithThetaStructuresAndTheirCohomology.9.3)
 - [ ] `AbelianSchemesWithThetaStructuresAndTheirCohomology.9.6` — §9.6 Eigensystems of definite test eigenforms occur in each weight (serves: GaloisRepresentationsOfUnitaryEigenforms; needs: AbelianSchemesWithThetaStructuresAndTheirCohomology.8.1, AbelianSchemesWithThetaStructuresAndTheirCohomology.9.2, AbelianSchemesWithThetaStructuresAndTheirCohomology.9.3, AbelianSchemesWithThetaStructuresAndTheirCohomology.9.4, AbelianSchemesWithThetaStructuresAndTheirCohomology.9.5, GaloisRepresentationsOfUnitaryEigenforms.1.1, HolomorphicDiscreteSeriesOfUnitaryGroups.7.1, IntegralRepresentationsOfGeneralLinearGroups.1.1, IntegralRepresentationsOfGeneralLinearGroups.1.3)
-- [ ] `AbelianSchemesWithThetaStructuresAndTheirCohomology.9.7` — §9.7 Eigenquotients (needs: CrystallineRepresentationsAndKisinModules.3.1)
+- [ ] `AbelianSchemesWithThetaStructuresAndTheirCohomology.9.7` — §9.7 Eigenquotients (needs: PadicPeriodRings.4.2, PadicPeriodRings.4.3, CrystallineRepresentationsAndKisinModules.3.1, CrystallineRepresentationsAndKisinModules.7.2)
 - [ ] `AbelianSchemesWithThetaStructuresAndTheirCohomology.9.8` — §9.8 The Galois representation of an occurring eigensystem (serves: GaloisRepresentationsOfUnitaryEigenforms; needs: AbelianSchemesWithThetaStructuresAndTheirCohomology.8.2, AbelianSchemesWithThetaStructuresAndTheirCohomology.9.1, AbelianSchemesWithThetaStructuresAndTheirCohomology.9.5, AbelianSchemesWithThetaStructuresAndTheirCohomology.9.7, CohomologyOfFunctorsOnTestRings.3.5, CohomologyOfFunctorsOnTestRings.7.5, GaloisRepresentationsOfUnitaryEigenforms.1.1, GaloisRepresentationsOfUnitaryEigenforms.1.3, PadicComparisonForFunctorCohomology.6.5, PadicComparisonForFunctorCohomology.7.6)
 - [ ] `AdelicUnitaryGroupsAndAlgebraicModularForms.1.1` — §1.1 Quotient integrals by cutoffs (serves: SecondMomentsOfPoincareSeries, SiegelWeilAndRallisFormulasOnUnitaryGroups, WeilRepresentationsOnBanachSpacesOfData; needs: none)
 - [ ] `AdelicUnitaryGroupsAndAlgebraicModularForms.1.2` — §1.2 Quotients in stages and two vanishing criteria (needs: AdelicUnitaryGroupsAndAlgebraicModularForms.1.1)
@@ -2313,7 +2649,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `CongruencesOfTwistedThetaLifts.7.3` — §7.3 All data have regular families of m-fold twists (serves: DeterminantsOfThetaLiftChains; needs: CongruencesOfTwistedThetaLifts.2.8, CongruencesOfTwistedThetaLifts.7.1, CongruencesOfTwistedThetaLifts.7.2, DeterminantsOfThetaLiftChains.1.1, DeterminantsOfThetaLiftChains.1.3, OneSidedPrimeSumBoundsAndAdmissibleData.1.2, OneSidedPrimeSumBoundsAndAdmissibleData.3.2, OneSidedPrimeSumBoundsAndAdmissibleData.3.4, SelmerBoundsForAnticyclotomicTwists.5.4)
 - [ ] `CrystallineRepresentationsAndKisinModules.1.1` — §1.1 The tilt of O_C, the ring A_inf and its elements (serves: PadicComparisonForFunctorCohomology; needs: PadicPeriodRings.1.1, IdelicReciprocityCountsAndCyclotomicClassGroups.1.1)
 - [ ] `CrystallineRepresentationsAndKisinModules.1.2` — §1.2 Structure of A_inf (serves: PadicComparisonForFunctorCohomology; needs: CrystallineRepresentationsAndKisinModules.1.1)
-- [ ] `CrystallineRepresentationsAndKisinModules.1.3` — §1.3 The rings A_max, B⁺, B_max and B_dR⁺ (serves: SelmerBoundsForAnticyclotomicTwists, PadicComparisonForFunctorCohomology; needs: CrystallineRepresentationsAndKisinModules.1.1)
+- [ ] `CrystallineRepresentationsAndKisinModules.1.3` — §1.3 The supplied period rings and their presentation (serves: SelmerBoundsForAnticyclotomicTwists, PadicComparisonForFunctorCohomology; needs: PadicPeriodRings.1.5, PadicPeriodRings.3, PadicPeriodRings.4.1, CrystallineRepresentationsAndKisinModules.1.1, CrystallineRepresentationsAndKisinModules.1.2)
 - [ ] `CrystallineRepresentationsAndKisinModules.1.4` — §1.4 Structure of the period rings (needs: CrystallineRepresentationsAndKisinModules.1.2, CrystallineRepresentationsAndKisinModules.1.3)
 - [ ] `CrystallineRepresentationsAndKisinModules.1.5` — §1.5 The period t, the field B_dR and the fundamental exact sequence for B_max (needs: CrystallineRepresentationsAndKisinModules.1.2, CrystallineRepresentationsAndKisinModules.1.4)
 - [ ] `CrystallineRepresentationsAndKisinModules.1.6` — §1.6 Tate's vanishing theorem, Hodge–Tate elimination and the invariants of B_dR (serves: GaloisRepresentationsOfUnitaryEigenforms; needs: PadicPeriodRings.1.2, CrystallineRepresentationsAndKisinModules.1.5)
@@ -2322,8 +2658,8 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `CrystallineRepresentationsAndKisinModules.2.3` — §2.3 Extension of S-linear maps to B⁺, and the ring S_B (serves: SelmerBoundsForAnticyclotomicTwists; needs: CrystallineRepresentationsAndKisinModules.1.4, CrystallineRepresentationsAndKisinModules.2.2)
 - [ ] `CrystallineRepresentationsAndKisinModules.2.4` — §2.4 Existence of Kummer charts (serves: SelmerBoundsForAnticyclotomicTwists, PadicComparisonForFunctorCohomology; needs: CrystallineRepresentationsAndKisinModules.2.2)
 - [ ] `CrystallineRepresentationsAndKisinModules.2.5` — §2.5 Ratios of periods fixed near 1 (needs: CrystallineRepresentationsAndKisinModules.1.6, CrystallineRepresentationsAndKisinModules.2.3, CrystallineRepresentationsAndKisinModules.2.4)
-- [ ] `CrystallineRepresentationsAndKisinModules.3.1` — §3.1 Admissible representations, Hodge–Tate jumps and the linear Frobenius (serves: SelmerBoundsForAnticyclotomicTwists, IdelicReciprocityCountsAndCyclotomicClassGroups, GaloisRepresentationsOfUnitaryEigenforms and 2 more; needs: CrystallineRepresentationsAndKisinModules.1.5)
-- [ ] `CrystallineRepresentationsAndKisinModules.3.2` — §3.2 Tate twists, characters and restriction (serves: IdelicReciprocityCountsAndCyclotomicClassGroups, GaloisRepresentationsOfUnitaryEigenforms; needs: CrystallineRepresentationsAndKisinModules.1.5, CrystallineRepresentationsAndKisinModules.3.1)
+- [ ] `CrystallineRepresentationsAndKisinModules.3.1` — §3.1 Admissible representations, Hodge–Tate jumps and the linear Frobenius (serves: SelmerBoundsForAnticyclotomicTwists, IdelicReciprocityCountsAndCyclotomicClassGroups, GaloisRepresentationsOfUnitaryEigenforms and 2 more; needs: PadicPeriodRings.4.2, PadicPeriodRings.4.3, CrystallineRepresentationsAndKisinModules.1.5, CrystallineRepresentationsAndKisinModules.4.3, CrystallineRepresentationsAndKisinModules.5.1, CrystallineRepresentationsAndKisinModules.5.2, CrystallineRepresentationsAndKisinModules.5.4, CrystallineRepresentationsAndKisinModules.5.5)
+- [ ] `CrystallineRepresentationsAndKisinModules.3.2` — §3.2 Tate twists, characters and restriction (serves: IdelicReciprocityCountsAndCyclotomicClassGroups, GaloisRepresentationsOfUnitaryEigenforms; needs: PadicPeriodRings.4.3, CrystallineRepresentationsAndKisinModules.1.5, CrystallineRepresentationsAndKisinModules.3.1)
 - [ ] `CrystallineRepresentationsAndKisinModules.3.3` — §3.3 Hodge frames (serves: IdelicReciprocityCountsAndCyclotomicClassGroups, GaloisRepresentationsOfUnitaryEigenforms; needs: CrystallineRepresentationsAndKisinModules.1.5, CrystallineRepresentationsAndKisinModules.1.6, CrystallineRepresentationsAndKisinModules.3.1)
 - [ ] `CrystallineRepresentationsAndKisinModules.3.4` — §3.4 Hodge–Tate jumps under operations (serves: SelmerBoundsForAnticyclotomicTwists, IdelicReciprocityCountsAndCyclotomicClassGroups, GaloisRepresentationsOfUnitaryEigenforms; needs: PadicPeriodRings.1.2, CrystallineRepresentationsAndKisinModules.1.6, CrystallineRepresentationsAndKisinModules.3.1, CrystallineRepresentationsAndKisinModules.3.3)
 - [ ] `CrystallineRepresentationsAndKisinModules.3.5` — §3.5 Regularity of B_max and bases of fixed periods (needs: CrystallineRepresentationsAndKisinModules.2.5, CrystallineRepresentationsAndKisinModules.3.1)
@@ -2347,6 +2683,8 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `CrystallineRepresentationsAndKisinModules.6.2` — §6.2 Limits of crystalline lattices with bounded jumps (needs: CrystallineRepresentationsAndKisinModules.2.4, CrystallineRepresentationsAndKisinModules.3.4, CrystallineRepresentationsAndKisinModules.3.6, CrystallineRepresentationsAndKisinModules.6.1)
 - [ ] `CrystallineRepresentationsAndKisinModules.6.3` — §6.3 Hodge–Tate projectors with bounded denominators (needs: CrystallineRepresentationsAndKisinModules.1.4, CrystallineRepresentationsAndKisinModules.1.5, CrystallineRepresentationsAndKisinModules.3.3, CrystallineRepresentationsAndKisinModules.6.1)
 - [ ] `CrystallineRepresentationsAndKisinModules.6.4` — §6.4 Local conditions at limits of traces (serves: GaloisRepresentationsOfUnitaryEigenforms; needs: CrystallineRepresentationsAndKisinModules.3.2, CrystallineRepresentationsAndKisinModules.3.4, CrystallineRepresentationsAndKisinModules.3.7, CrystallineRepresentationsAndKisinModules.6.1, CrystallineRepresentationsAndKisinModules.6.2, CrystallineRepresentationsAndKisinModules.6.3, GaloisRepresentationsOfUnitaryEigenforms.1.3)
+- [ ] `CrystallineRepresentationsAndKisinModules.7.1` — §7.1 The period rings (needs: PadicHodgeTheory.0.3, PadicPeriodRings.1.5, PadicPeriodRings.3, PadicPeriodRings.4.1, PadicPeriodRings.4.3, CrystallineRepresentationsAndKisinModules.1.2, CrystallineRepresentationsAndKisinModules.1.3, CrystallineRepresentationsAndKisinModules.1.4, CrystallineRepresentationsAndKisinModules.1.5)
+- [ ] `CrystallineRepresentationsAndKisinModules.7.2` — §7.2 Crystalline representations (serves: AbelianSchemesWithThetaStructuresAndTheirCohomology; needs: ArithmeticGaloisRepresentations.1.5, PadicPeriodRings.1.1, PadicPeriodRings.4.2, PadicPeriodRings.4.3, CrystallineRepresentationsAndKisinModules.1.4, CrystallineRepresentationsAndKisinModules.3.1, CrystallineRepresentationsAndKisinModules.3.2, CrystallineRepresentationsAndKisinModules.3.3, CrystallineRepresentationsAndKisinModules.3.5, CrystallineRepresentationsAndKisinModules.7.1)
 - [ ] `DeterminantsOfThetaLiftChains.1.1` — §1.1 Critical pairs and ratio products (serves: NormsOfThetaLiftsAndExchangeIdentities, CongruencesOfTwistedThetaLifts, SelmerBoundsForAnticyclotomicTwists; needs: DivisibilityOfThetaDerivatives.1.5, DivisibilityOfThetaDerivatives.1.6, OneSidedPrimeSumBoundsAndAdmissibleData.3.2, OneSidedPrimeSumBoundsAndAdmissibleData.3.4)
 - [ ] `DeterminantsOfThetaLiftChains.1.2` — §1.2 Moduli up to norm powers and twisted pair characters (serves: NormsOfThetaLiftsAndExchangeIdentities; needs: DeterminantsOfThetaLiftChains.1.1, IdelicReciprocityCountsAndCyclotomicClassGroups.8.5)
 - [ ] `DeterminantsOfThetaLiftChains.1.3` — §1.3 Small ratios, denominators and regular families of twists (serves: NormsOfThetaLiftsAndExchangeIdentities, CongruencesOfTwistedThetaLifts; needs: DeterminantsOfThetaLiftChains.1.1, DeterminantsOfThetaLiftChains.2.1, NormsOfThetaLiftsAndExchangeIdentities.1.3, NormsOfThetaLiftsAndExchangeIdentities.2.5, OneSidedPrimeSumBoundsAndAdmissibleData.1.2)
@@ -2989,3 +3327,17 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `ZeroFreeRegionsAndPrimesInShortWindows.3.3` — §3.3 A zero in a box makes the theta tail large (needs: ZeroFreeRegionsAndPrimesInShortWindows.3.1, ZeroFreeRegionsAndPrimesInShortWindows.3.2)
 - [ ] `ZeroFreeRegionsAndPrimesInShortWindows.3.4` — §3.4 A mean square of theta series twisted by Jacobi symbols (needs: ExplicitCharacterSumsAndSieves.3.2, ZeroFreeRegionsAndPrimesInShortWindows.3.1)
 - [ ] `ZeroFreeRegionsAndPrimesInShortWindows.3.5` — §3.5 Zero density for quadratic twists over the primes of a class, and the choice of d (serves: OneSidedPrimeSumBoundsAndAdmissibleData; needs: ClassicalArithmeticCompletion.1.5, ClassicalArithmeticCompletion.1.6, ZeroFreeRegionsAndPrimesInShortWindows.1.1, ZeroFreeRegionsAndPrimesInShortWindows.3.3, ZeroFreeRegionsAndPrimesInShortWindows.3.4)
+> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.4.1`.
+> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.4.2`.
+> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.4.4`.
+> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.4.5`.
+> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.5.3`.
+> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.5.6`.
+> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.5.7`.
+> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.5.8`.
+> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.5.9`.
+> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.6.1`.
+> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.6.2`.
+> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.6.3`.
+> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.6.4`.
+> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.7.2`.
