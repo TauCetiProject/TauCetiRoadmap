@@ -192,22 +192,26 @@ theorem existsUnique_tameMeasure (p : ℕ) [Fact p.Prime]
         -η.generalizedBernoulli (k + 1) / (k + 1) := by
   sorry
 
-/-- Kummer congruence for a nonprincipal tame character, at modulus `D * p`
-(README §2.6a). -/
-theorem tameKummerCongruence (p : ℕ) [Fact p.Prime] [NeZero p] (hp : p ≠ 2)
-    (D : ℕ) [NeZero D] (hD : D.Coprime p) (χ : DirichletCharacter ℤ_[p] D) (hχ : χ ≠ 1)
-    (ω : DirichletCharacter ℤ_[p] p) (hω : ∀ a : ZMod p, a ≠ 0 → PadicInt.toZMod (ω a) = a)
+/-- Kummer congruence for a nonprincipal tame character, at modulus `D * p` (README §2.6a).
+The coefficients `K` carry the general hypotheses of `existsUnique_tameMeasure`; `teich` is the
+Teichmüller character modulo `p` (trivial at `p = 2`). Both values are integral and they agree
+modulo `p`, stated through the norm of `K`. -/
+theorem tameKummerCongruence (p : ℕ) [Fact p.Prime] [NeZero p]
+    {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
+    [Algebra ℤ_[p] K] [IsBoundedSMul ℤ_[p] K] [ContinuousSMul ℤ_[p] K] [Algebra ℚ K]
+    (D : ℕ) [NeZero D] (hD : D.Coprime p) (η : DirichletCharacter K D) (hne : η ≠ 1)
+    (hη : ∀ a, ‖η a‖ ≤ 1)
+    (teich : DirichletCharacter ℤ_[p] p)
+    (hteich : ∀ a : ZMod p, a ≠ 0 → PadicInt.toZMod (teich a) = a)
     (n : ℕ) (hn : 1 ≤ n) :
-    let χ' : DirichletCharacter ℤ_[p] (D * p) :=
-      DirichletCharacter.changeLevel (dvd_mul_right D p) χ
-    let ω' : DirichletCharacter ℤ_[p] (D * p) :=
-      DirichletCharacter.changeLevel (dvd_mul_left p D) ω
-    ∃ x y : ℤ_[p],
-      (x : ℚ_[p]) =
-        DirichletCharacter.generalizedBernoulli (χ'.ringHomComp (algebraMap ℤ_[p] ℚ_[p])) n / n ∧
-      (y : ℚ_[p]) = DirichletCharacter.generalizedBernoulli
-        ((χ' * ω' ^ (n - 1)).ringHomComp (algebraMap ℤ_[p] ℚ_[p])) 1 ∧
-      x - y ∈ Ideal.span {(p : ℤ_[p])} := by
+    let η' : DirichletCharacter K (D * p) :=
+      DirichletCharacter.changeLevel (dvd_mul_right D p) η
+    let teich' : DirichletCharacter K (D * p) :=
+      DirichletCharacter.changeLevel (dvd_mul_left p D) (teich.ringHomComp (algebraMap ℤ_[p] K))
+    ‖η'.generalizedBernoulli n / n‖ ≤ 1 ∧
+      ‖(η' * teich' ^ (n - 1)).generalizedBernoulli 1‖ ≤ 1 ∧
+      ‖η'.generalizedBernoulli n / n - (η' * teich' ^ (n - 1)).generalizedBernoulli 1‖ ≤
+        ‖(p : K)‖ := by
   sorry
 
 /-- The complex cyclotomic logarithm sum has the inverse-character Gauss normalization. -/
