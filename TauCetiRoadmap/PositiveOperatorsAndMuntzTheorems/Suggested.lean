@@ -8,9 +8,9 @@ public import Mathlib
 This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
 checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the
 headlines of the README that carry a Lean name, each with every conclusion the README attaches
-to it, together with the definitions their statements need. The README's other headlines are
-targets of the same standing, stated there in prose with their locators or proof routes, and are
-not stated here: the continuity of positive maps and their norm (1.1), Korovkin's theorem on
+to it, together with the definitions their statements need. The README's targets in prose are
+of the same standing, stated there with their locators or proof routes, and are not stated
+here: the continuity of positive maps and their norm (1.1), Korovkin's theorem on
 compact subsets of `ℝᵈ` (1.2), the tail bound of the Bernstein weights (2.1), the Taylor
 expansion of `Bₙ f` in forward differences (2.2), the pointwise form of simultaneous
 approximation (2.3), preservation of monotonicity of order `k` (3.1), and the uniform form of
@@ -100,7 +100,7 @@ theorem tendsto_iff_tendsto_one_cos_sin {α : Type*} {l : Filter α}
         (𝓝 ⟨Real.Angle.sin, Real.Angle.continuous_sin⟩) := by
   sorry
 
-/-- 1.4 The quantitative Korovkin estimate (a variant of Shisha–Mond): for a positive linear map of
+/-- 1.4 The quantitative Korovkin estimate (of Shisha–Mond type): for a positive linear map of
 `C([a, b])`, `δ > 0` and `x ∈ [a, b]`,
 `|L f x - f x| ≤ |f x| |L 1 x - 1| + (L 1 x + δ⁻² L((· - x)²) x) ω(f, δ)`. -/
 theorem abs_apply_sub_le {a b : ℝ} (L : C(Icc a b, ℝ) →ₚ[ℝ] C(Icc a b, ℝ)) (f : C(Icc a b, ℝ))
@@ -289,6 +289,16 @@ theorem det_cauchy {K : Type*} [Field K] {n : ℕ} (a b : Fin n → K)
       (∏ i, ∏ j ∈ Ioi i, (a j - a i) * (b j - b i)) / ∏ i, ∏ j, (a i + b j) := by
   sorry
 
+/-- 5.2 The Gram determinant of a family completed by one vector is the Gram determinant of the
+family times the squared distance of that vector to the span of the family (DeVore–Lorentz,
+Chapter 11, Proposition 5.3, in product form; for a dependent family both sides are `0`). -/
+theorem det_gram_sumElim_eq_mul_infDist_sq {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
+    [InnerProductSpace 𝕜 E] {n : ℕ} (v : Fin n → E) (g : E) :
+    (Matrix.gram 𝕜 (Sum.elim v fun _ : Unit ↦ g)).det =
+      (Matrix.gram 𝕜 v).det *
+        ((Metric.infDist g (Submodule.span 𝕜 (Set.range v) : Set E) ^ 2 : ℝ) : 𝕜) := by
+  sorry
+
 /-- 5.2 The `L²[0, 1]` distance from `xᑫ` to the span of distinct powers `x^λₖ`, all exponents
 greater than `-1/2` (DeVore–Lorentz, Chapter 11, Theorem 5.4):
 `inf_c ∫₀¹ (xᑫ - ∑ₖ cₖ x^λₖ)² = (2q + 1)⁻¹ ∏ₖ ((q - λₖ)/(q + λₖ + 1))²`. -/
@@ -409,6 +419,8 @@ end MuntzUniform
 #check @Matrix.det_fromBlocks_zero₂₁
 #check @Matrix.gram
 #check @Matrix.det_gram_ne_zero_iff_linearIndependent
+#check @Matrix.fromBlocks
+#check @Matrix.det_fromBlocks₁₁
 #check @Submodule.norm_starProjection_eq_infDist
 #check @integral_rpow
 #check @polynomialFunctions_closure_eq_top

@@ -48,8 +48,8 @@ passes between them and this roadmap beyond Mathlib's Bernstein basis.
 [Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
 `sorry`, the headlines below that carry a Lean name, each with every conclusion this README
 attaches to it, together with the definitions their statements need. It is not an exhaustive
-acceptance test: the other headlines of this README are targets of the same standing, stated in
-prose with their locators or proof routes.
+acceptance test: the README's targets in prose are of the same standing, stated there with
+their locators or proof routes.
 
 Suggested home: `TauCeti/Analysis/Approximation/PositiveOperators/` for Layers 1–4 and
 `TauCeti/Analysis/Approximation/Muntz/` for Layers 5–6.
@@ -171,9 +171,8 @@ is convergence of every `Lₙ f = f(a) Lₙ 1`.
   `f ∈ C([a, b], ℝ)`, `δ > 0` and `x ∈ [a, b]`,
   `|Lf(x) − f(x)| ≤ |f(x)| |L1(x) − 1| + (L1(x) + δ⁻² L((t − x)²)(x)) ω(f, δ)`.
 
-*Proof route.* This is a variant of the Shisha–Mond estimate, whose factor
-`L1(x) + δ⁻¹ (L1(x) L((t − x)²)(x))^(1/2)` comes from the Cauchy–Schwarz inequality; the form
-here, with `δ⁻² L((t − x)²)(x)`, avoids it. For `t, x ∈ [a, b]`,
+*Proof route.* The estimate is of Shisha–Mond type; the form here, with
+`δ⁻² L((t − x)²)(x)`, needs no Cauchy–Schwarz inequality. For `t, x ∈ [a, b]`,
 `|f(t) − f(x)| ≤ (1 + (t − x)²/δ²) ω(f, δ)`: when `|t − x| ≤ δ` the left side is at most
 `ω(f, δ)`, and otherwise the scaling inequality `ω(f, λδ) ≤ (1 + λ) ω(f, δ)` of
 PolynomialInterpolationAndBestApproximation §5.1 with `λ = |t − x|/δ ≥ 1` gives
@@ -270,10 +269,18 @@ under the iteration. For the degrees use the Taylor expansion: after the substit
   `f ∈ Cᵏ[0, 1]`, `(Bₙ f)⁽ᵏ⁾ → f⁽ᵏ⁾` uniformly on `[0, 1]` (DeVore–Lorentz, Chapter 10,
   Theorem 2.1 (i), p. 306, proof pp. 306–307; de Villiers, Theorem 3.4.2, p. 63, proof
   pp. 63–66).
-- Target in prose: the pointwise form, `(Bₙ f)⁽ᵏ⁾(x₀) → f⁽ᵏ⁾(x₀)` when `f` is bounded on `[0, 1]`,
-  `k − 1` times continuously differentiable near `x₀` and `f⁽ᵏ⁾(x₀)` exists. This adapts
-  DeVore–Lorentz, Theorem 2.1 (ii), p. 306, proof p. 307, which assumes `f ∈ C[0, 1]`: the proof
-  uses continuity away from `x₀` only through the tail bound of 2.1, which holds for bounded `f`.
+- Target in prose: the pointwise form, `(Bₙ f)⁽ᵏ⁾(x₀) → f⁽ᵏ⁾(x₀)` for `x₀ ∈ [0, 1]`, endpoints
+  included, when `f` is bounded on `[0, 1]`, `k − 1` times continuously differentiable near `x₀`
+  and `f⁽ᵏ⁾(x₀)` exists. This adapts DeVore–Lorentz, Theorem 2.1 (ii), p. 306, proof
+  pp. 306–307, which assumes `f ∈ C[0, 1]`. Route: at `x₀ = 0`, 2.2 gives
+  `(Bₙ f)⁽ᵏ⁾(0) = n(n − 1)⋯(n − k + 1) Δₕᵏ f(0)`, which tends to `f⁽ᵏ⁾(0)` by Taylor's formula
+  with Peano remainder at `0`, and `x₀ = 1` is symmetric. For `x₀ ∈ (0, 1)` write `f = P + g`
+  with `P` the Taylor polynomial of degree `k` at `x₀`, so that `g(x) = ε(x)(x − x₀)ᵏ` with
+  `ε(x) → 0` as `x → x₀`; the uniform form applies to `P`, and `(Bₙ g)⁽ᵏ⁾(x₀) → 0` by the formula
+  for the `k`-th derivative of the basis polynomials as `xᵛ⁻ᵏ(1 − x)ⁿ⁻ᵛ⁻ᵏ` times a polynomial in
+  `n` and `ν − nx` (DeVore–Lorentz, (2.5)–(2.6), pp. 306–307), with the sum split at
+  `|ν/n − x₀| = δ`: near `x₀` it is small with `ε`, and away from `x₀` it is controlled by the
+  boundedness of `g` and the tail bound of 2.1. Continuity of `f` away from `x₀` is not used.
 
 *Proof route.* By 2.2 and the mean value theorem for `k`-th differences,
 `Δₕᵏ f(ν/n) = hᵏ f⁽ᵏ⁾(ξ)` with `ξ ∈ [ν/n, (ν + k)/n]`, so
@@ -283,7 +290,9 @@ Mathlib's theorem.
 
 *Needs:* 2.1, 2.2; Mathlib `bernsteinApproximation_uniform` and the mean value form of
 `k`-th differences (de Villiers, Theorem 2.1.2, used at (3.4.18), p. 65), which is
-`exists_hasDerivAt_eq_slope` iterated.
+`exists_hasDerivAt_eq_slope` iterated; for the pointwise form, Taylor's formula with Peano
+remainder for a `k`-th derivative that exists at one point, by induction on `k` from the mean
+value theorem.
 
 ### Checks
 
@@ -502,25 +511,36 @@ triangular determinant `Matrix.det_fromBlocks_zero₂₁`.
 
 ### 5.2 The `L²` distance from a power to a span of powers
 
+- **Gram determinant and distance** (`det_gram_sumElim_eq_mul_infDist_sq`): in an inner product
+  space over `ℝ` or `ℂ`, for vectors `v₀, …, vₙ₋₁` and `g`,
+  `det G(v₀, …, vₙ₋₁, g) = det G(v₀, …, vₙ₋₁) · dist(g, span(v₀, …, vₙ₋₁))²`, with `G` the Gram
+  matrix; for linearly independent `vₖ` this is the ratio form of DeVore–Lorentz, Chapter 11,
+  Proposition 5.3, p. 346, and Borwein–Erdélyi, §4.2, E.2 a], p. 176, and for dependent `vₖ`
+  both sides are `0`.
 - **Exact distance** (`iInf_integral_sq_rpow_sub_sum`): for `q > −1/2` and distinct
   `λ₀, …, λₙ₋₁ > −1/2`,
   `inf_c ∫₀¹ (x^q − ∑ₖ cₖ x^λₖ)² dx = (2q + 1)⁻¹ ∏ₖ ((q − λₖ)/(q + λₖ + 1))²`
   (DeVore–Lorentz, Chapter 11, Theorem 5.4, p. 346, proof p. 347; Borwein–Erdélyi, §4.2,
   E.2 c], p. 177).
 
-*Proof route.* In `L²[0, 1]`, `⟨x^α, x^β⟩ = 1/(α + β + 1)` for `α, β > −1/2` (Mathlib
+*Proof route.* Gram determinant and distance: if the `vₖ` are linearly dependent, so is the
+completed family, and both determinants vanish by
+`Matrix.det_gram_ne_zero_iff_linearIndependent`. Otherwise `A = G(v₀, …, vₙ₋₁)` is invertible
+and `G(v₀, …, vₙ₋₁, g)` is the block matrix `[[A, b], [b*, ‖g‖²]]` with `bₖ = ⟪vₖ, g⟫`, so its
+determinant is `det A · (‖g‖² − b* A⁻¹ b)` by the Schur complement (`Matrix.det_fromBlocks₁₁`).
+With `c = A⁻¹ b`, `p = ∑ₖ cₖ vₖ` is the orthogonal projection of `g` to the span `K`, since
+`⟪vₖ, g − p⟫ = 0`, and `‖g‖² − b* A⁻¹ b = ‖g − p‖²`, which is `dist(g, K)²` by
+`Submodule.norm_starProjection_eq_infDist` applied to `Kᗮ`.
+
+Exact distance: in `L²[0, 1]`, `⟨x^α, x^β⟩ = 1/(α + β + 1)` for `α, β > −1/2` (Mathlib
 `integral_rpow`), so the Gram matrix of powers is a Cauchy matrix with `aᵢ = λᵢ + 1/2` and
-`bⱼ = λⱼ + 1/2`. The squared distance from `g` to the span of linearly independent `v₀, …, vₙ₋₁`
-is the ratio `det G(v₀, …, vₙ₋₁, g)/det G(v₀, …, vₙ₋₁)` of Gram determinants (DeVore–Lorentz,
-Chapter 11, Proposition 5.3, p. 346; Borwein–Erdélyi, §4.2, E.2 a], p. 176); this ratio is
-formalized in Tau Ceti as the Gram determinant of a family completed by one vector, equal to the
-Gram determinant of the family times the squared norm of the projection of that vector to the
-orthogonal complement, and is consumed, not restated. Evaluate both determinants by 5.1 and
-cancel. If `q` equals some `λₖ` both sides are `0`.
+`bⱼ = λⱼ + 1/2`. By the first headline the squared distance is the ratio of the Gram
+determinants of `x^λ₀, …, x^λₙ₋₁, x^q` and `x^λ₀, …, x^λₙ₋₁`; evaluate both by 5.1 and cancel.
+If `q` equals some `λₖ` both sides are `0`.
 
 *Needs:* 5.1; Mathlib `Matrix.gram`, `Matrix.det_gram_ne_zero_iff_linearIndependent`,
-`Submodule.norm_starProjection_eq_infDist`, `integral_rpow`; the Tau Ceti Gram-determinant
-formula for the distance (see *Scope and ownership*).
+`Matrix.fromBlocks`, `Matrix.det_fromBlocks₁₁`, `Submodule.norm_starProjection_eq_infDist`,
+`integral_rpow`.
 
 ### 5.3 The full Müntz theorem in `L²[0, 1]`
 
@@ -551,6 +571,11 @@ partial products.
   Hilbert matrix, determinant `1/2160`.
 - `aᵢ + bⱼ ≠ 0` is needed in 5.1: for `a = (0, 1)`, `b = (0, −1)` Lean's `0⁻¹ = 0` gives the
   matrix `[[0, −1], [1, 0]]` of determinant `1`, while the right side is `(−1)/0 = 0`.
+- Gram determinant and distance in `ℝ²` with `v₀ = (1, 0)`, `g = (2, 2)`:
+  `det [[1, 2], [2, 8]] = 4 = 1 · 2²`. Negative control: the distance itself, `2`, in place of its
+  square fails.
+- Gram determinant and distance with no `vₖ`: `det G(g) = ‖g‖²`, the squared distance to `{0}`;
+  with `v = (u, u)` both sides are `0`.
 - 5.2 with `q = 1/2`, `λ = (0, 1, 2)`: the squared distance is `1/2450`; with `q = 3`,
   `λ = (0, 1, 2)` it is `(1/7)(3/4)²(2/5)²(1/6)² = 1/2800`; with no exponents it is
   `‖x^q‖² = 1/(2q + 1)`.
@@ -562,8 +587,7 @@ partial products.
   `λₖ = −1/2 + 2⁻ᵏ` the series `∑ 2¹⁻ᵏ/(4¹⁻ᵏ + 1)` converges, so the span is not dense, although
   `∑ 1/(λₖ + 1/2) = ∞`.
 
-*Dependencies.* 5.1 uses only Mathlib; 5.2 uses 5.1 and Tau Ceti's Gram determinant formula;
-5.3 uses 5.2.
+*Dependencies.* 5.1 uses only Mathlib; 5.2 uses 5.1; 5.3 uses 5.2.
 
 ## Layer 6: Uniform and `Lᵖ` Müntz theorems
 
@@ -697,8 +721,8 @@ Owned here:
   the monotone decrease for convex functions (Layer 3);
 - Voronovskaya's theorem in pointwise, uniform and quantitative form, the localization principle,
   the converse for convexity and the saturation theorem (Layer 4);
-- Cauchy's determinant, the exact `L²` distance from a power to a span of powers and the full
-  `L²` Müntz theorem (Layer 5);
+- Cauchy's determinant, the Gram-determinant formula for the distance to a span, the exact `L²`
+  distance from a power to a span of powers and the full `L²` Müntz theorem (Layer 5);
 - Golitschek's estimate, the Müntz–Szász theorem in `C[0, 1]` and `Lᵖ[0, 1]` and the
   Clarkson–Erdős theorem (Layer 6).
 
@@ -707,16 +731,17 @@ Owned here:
 - Formalized in Mathlib and consumed, not restated: the Bernstein basis and its sums, uniform
   convergence of `bernsteinApproximation`, Weierstrass' and Stone–Weierstrass' theorems,
   Descartes' rule of signs, Gram matrices.
-- Formalized in Tau Ceti and consumed, not restated: the Gram determinant of a family completed by
-  further vectors, as the Gram determinant of the family times that of the projections of the
-  further vectors to the orthogonal complement of its span, and the inverse Gram matrix as
-  reciprocal squared distances (Tau Ceti `TauCeti/Analysis/InnerProductSpace/Gram/`); with one
-  further vector this is the distance formula used in 5.2.
+- Formalized in Tau Ceti: the Gram determinant of a family completed by further vectors, as the
+  Gram determinant of the family times that of the projections of the further vectors to the
+  orthogonal complement of its span, and the diagonal of the inverse Gram matrix of a linearly
+  independent family as the reciprocal squared distances of its members from the span of the
+  others. With one further vector the first is the Gram-determinant distance formula of 5.2 in
+  another form (the squared norm of a projection in place of a squared distance); the form of 5.2
+  is the one its route and the Müntz theorems use.
 - [PolynomialInterpolationAndBestApproximation][PIBA] owns the modulus of continuity and its
   scaling inequality (§5.1), Jackson's theorem (§5.2) and Popoviciu's rate
   `‖Bₙ f − f‖ ≤ (3/2) ω(f, 1/√n)` (§5.3). The bound `(5/4) ω(f, 1/√n)` of the Checks of Layer 1
-  is an instance of 1.4, not a target; since it implies the rate of §5.3, that section can be
-  proved from 1.4 rather than built independently.
+  is an instance of 1.4, not a target, and is sharper than the rate of §5.3.
 - [HankelFormsAndRealMomentProblems][HANKEL] owns the Hausdorff moment problem, whose proof uses
   the Bernstein basis.
 - [ToeplitzOperators][TOE] §1.2 owns the Fejér means on the circle and their `L¹` convergence;
@@ -750,7 +775,8 @@ Owned here:
   `convexOn_of_deriv2_nonneg`. Used in §§3.1, 3.3.
 - `taylor_mean_remainder_lagrange` (`Mathlib/Analysis/Calculus/Taylor.lean`). Used in §4.2.
 - `Matrix.gram`, `Matrix.det_gram_ne_zero_iff_linearIndependent`
-  (`Mathlib/Analysis/InnerProductSpace/GramMatrix.lean`),
+  (`Mathlib/Analysis/InnerProductSpace/GramMatrix.lean`), `Matrix.fromBlocks`,
+  `Matrix.det_fromBlocks₁₁` (`Mathlib/LinearAlgebra/Matrix/SchurComplement.lean`),
   `Submodule.norm_starProjection_eq_infDist`
   (`Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean`). Used in §5.2.
 - `integral_rpow` (`Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean`):
@@ -764,8 +790,7 @@ Owned here:
 
 ### From Tau Ceti
 
-- None at the pinned revision. The Gram-determinant results that §5.2 uses are on Tau Ceti main
-  after the pin and are named under *Scope and ownership*, not as a contract.
+- None.
 
 ### From other roadmaps
 
@@ -776,7 +801,7 @@ Owned here:
   of interpolation, and the lower bound `(2/π) log n` for the Lebesgue constant of the Chebyshev
   points. Used in a Check of Layer 1 only.
 
-## Beyond this roadmap (a roadmap for a roadmap; do not implement)
+## Beyond this roadmap
 
 - **The full Müntz theorems** for arbitrary distinct positive exponents in `C[0, 1]`, with the
   condition `∑ λₖ/(λₖ² + 1) = ∞` (Borwein–Erdélyi, Theorem 4.2.1, p. 171), and in
@@ -803,10 +828,7 @@ Owned here:
   `CKMA/Analysis/Approximation/Polynomial/Muntz.lean` proves the `C[0, 1]` form of 6.2 for strictly
   increasing exponents with `λ₀ > 0`, through the `L²` residual of 5.2. They are the starting
   point for §1.3 and §§5.2, 6.2, with positivity moved to Mathlib's `PositiveLinearMap` and the
-  exponents generalized to injective sequences bounded below. Coverage of the entries 47.13–47.18
-  of its synopsis file SYNOPSIS47.md: 47.13 (Layers 5–6), 47.16 (Layer 4), 47.17 (Layer 1),
-  47.18 (Layer 3); 47.14 is Mathlib's and 47.15 belongs to
-  PolynomialInterpolationAndBestApproximation §5.3.
+  exponents generalized to injective sequences bounded below.
 
 [PIBA]: ../PolynomialInterpolationAndBestApproximation/README.md
 [RPL]: ../RungePhenomenonAndLebesgueConstants/README.md
@@ -823,10 +845,10 @@ Owned here:
 - R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Grundlehren der mathematischen
   Wissenschaften 303, Springer, Berlin, 1993. Used: Chapter 1, §3, p. 8, (3.1), p. 8, Theorem 3.1,
   pp. 8–9, proof pp. 9–10, examples and Theorem 3.2, p. 10; Chapter 10, §1 and Theorem 1.1,
-  p. 303, proof pp. 303–304, (1.5)–(1.7), p. 304, (2.1)–(2.2), p. 305, (2.3)–(2.4) and
-  Theorem 2.1, p. 306, proof pp. 306–307, Theorem 3.1, p. 307, proof pp. 307–308, (3.3) and
-  Theorem 3.3, p. 308, proof p. 309, Theorem 4.1, p. 309,
-  proof p. 310, Corollary 4.2 and Theorem 4.3, p. 310, proof pp. 310–311, §5 and Theorem 5.1,
+  p. 303, proof pp. 303–304, (1.5)–(1.7), p. 304, (2.1)–(2.2), p. 305, (2.3)–(2.5) and
+  Theorem 2.1, p. 306, proof pp. 306–307, (2.6), p. 307, Theorem 3.1, p. 307, proof
+  pp. 307–308, (3.3) and Theorem 3.3, p. 308, proof p. 309, Theorem 4.1, p. 309, proof p. 310,
+  Corollary 4.2 and Theorem 4.3, p. 310, proof pp. 310–311, §5 and Theorem 5.1,
   p. 311; Chapter 11, Theorem 5.1 and Proposition 5.2, p. 345, Proposition 5.3, Theorem 5.4 and
   (5.9), p. 346, proofs pp. 346–347, Theorem 5.5, p. 347, Lemma 6.1, p. 349, Theorem 6.2, p. 350.
 - J. de Villiers, *Mathematics of Approximation*, Mathematics Textbooks for Science and
@@ -839,8 +861,8 @@ Owned here:
   Encyclopaedia of Mathematical Sciences 14, Springer, Berlin, 1990. Used: §4.5.1, Theorem 27,
   p. 125; §4.5.4, p. 126; Chapter 2, §7.1, Theorems 76–77, p. 179.
 - Attributions made in prose without a locator: P. P. Korovkin and H. Bohman (the theorems of
-  Layer 1, 1953–1957); O. Shisha and B. Mond (the estimate of which 1.4 is a variant,
-  1968); E. V. Voronovskaya
+  Layer 1, 1953–1957); O. Shisha and B. Mond (estimates of the type of 1.4, 1968);
+  E. V. Voronovskaya
   (4.1, 1932); V. S. Videnskij (4.2, 1985); G. Pólya and I. J. Schoenberg (3.2); A. Cauchy
   (5.1); Ch. H. Müntz and O. Szász (5.3, 6.2, 1914–1916); M. v. Golitschek (6.1); J. A. Clarkson
   and P. Erdős (6.4, 1943).
