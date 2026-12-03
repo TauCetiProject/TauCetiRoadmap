@@ -1,10 +1,13 @@
 # Roadmap: Schur algebras and modular Schur–Weyl duality
 
-**Summary.** Let $R$ be a commutative ring, $d\geq 1$, and $n\geq 0$. The Schur algebra,
+**Summary.** Let $R$ be a commutative ring and $d,n\geq 0$. The Schur algebra,
 the dual of the degree-$n$ polynomial coordinates on $d\times d$ matrices, acts on
 $T=(R^d)^{\otimes n}$. This action identifies it with the centralizer of place permutations
-and commutes with arbitrary change of scalars. Over every field $k$, the place permutations
-span the full commutant of the Schur algebra. For $d\geq n$ the multilinear weight space
+and commutes with arbitrary change of scalars. Conversely the place permutations span the
+full commutant of the Schur algebra, over every commutative ring when $d\geq n$ and over
+every field when $d<n$. In general the kernel of the place action is the ideal spanned by
+the elements of Murphy's signed basis whose shape has first row longer than $d$
+(Härterich's lemma). For $d\geq n$ the multilinear weight space
 gives an exact functor $F$ from homogeneous polynomial representations of degree $n$ to
 $k\mathfrak S_n$-modules. In characteristic $p>0$ it takes the costandard module
 $\nabla(\lambda)$ to the row Specht module $S^\lambda$, the Weyl module $\Delta(\lambda)$
@@ -12,13 +15,17 @@ to the dual Specht module $S_\lambda$, and the simple $L(\lambda)$ to $D_\lambda
 $p$-restricted $\lambda$ and to zero otherwise. The columns of the Schur decomposition
 matrix at the restricted weights thus give the lower-labelled symmetric-group decomposition matrix.
 
-SchurWeyl supplies the tensor actions and their characteristic-zero comparison.
-ReductiveGroups supplies the polynomial category and its highest weights.
-IntegralRepresentationsOfGeneralLinearGroups supplies the integral Weyl and costandard
-models. SymmetricGroupBlocks supplies the Specht modules and their simple constituents.
+ReductiveGroups supplies the polynomial category, its highest weights and its induced
+modules. IntegralRepresentationsOfGeneralLinearGroups supplies the integral minor models of
+the costandard modules. SymmetricGroupBlocks supplies the Specht modules and their simple
+constituents. TypeAHeckeAlgebras supplies Murphy's basis of the group algebra, and
+LanglandsParameterStacks the good filtrations behind the dimension count for $d<n$.
 
-Layer 0 identifies the two commutants. Layer 1 constructs the multilinear idempotent
-and the Schur functor. Layer 2 determines the images of costandard, Weyl and simple modules.
+Layer 0 identifies the Schur algebra with the centralizer and proves the reverse commutant
+for $d\geq n$. Layer 1 constructs the multilinear idempotent and the Schur functor. Layer 2
+identifies the minor models with the induced modules and determines the images of
+costandard, Weyl and simple modules. Layer 3 proves Härterich's lemma and the reverse
+commutant for $d<n$.
 
 ## Conventions
 
@@ -40,6 +47,16 @@ and the Schur functor. Layer 2 determines the images of costandard, Weyl and sim
   For such $\lambda$ the socle $D_\lambda$ of $S^\lambda$ is isomorphic to
   $D^{\lambda'}\otimes\operatorname{sgn}$, where $\lambda'$ is the transpose.
   Write $\mu\unlhd\lambda$ when $\lambda$ dominates $\mu$.
+- Tableaux have entries $1,\ldots,n$. The row-reading tableau $t^\lambda$ and the
+  permutation $d(t)$ of a standard tableau $t$ are those of TypeAHeckeAlgebras §1.2. At
+  $q=1$, transported along `groupAlgebraEquiv`, its basis element
+  $T_{d(s)}^*x_\lambda T_{d(t)}$ is $x_{st}=d(s)^{-1}x_\lambda d(t)$, where $x_\lambda$ is
+  the sum of the row stabilizer $\mathfrak S_\lambda$ of $t^\lambda$. Put
+  $y_\lambda=\sum_{w\in\mathfrak S_\lambda}\operatorname{sgn}(w)\,w$ and
+  $y_{st}=d(s)^{-1}y_\lambda d(t)$. Write $t'$ for the transpose of $t$, $a^*$ for the
+  anti-involution induced by $w\mapsto w^{-1}$, and $\langle a,b\rangle$ for the
+  coefficient of $1$ in $ab^*$. For standard tableaux $s,u$ with $n$ entries, $s\unlhd u$
+  means that for every $j$ the shape of the entries at most $j$ of $u$ dominates that of $s$.
 
 ## Layer 0: Tensor space and its two centralizers
 
@@ -63,25 +80,30 @@ modules over its finite free dual across $\Phi_R$. Explicitly, if $\xi_m$ is dua
 the monomial $x^m$, recover the coaction from a left module by
 $v\mapsto\sum_m \xi_m v\otimes x^m$.
 
-For every field $k$, identify $\operatorname{End}_{S_k(d,n)}(T)$ with the image of the
-right place action of $(k\mathfrak S_n)^{\mathrm{op}}$. For infinite $k$ the operators
-$g^{\otimes n}$ with $g\in GL_d(k)$ span $\Phi_k(S_k(d,n))$ by density of the
-invertible matrices. For the reverse inclusion, Doty's Corollary 12 and Propositions
-14–15 compute the dimensions of the place image and of the $GL_d(k)$-commutant
-by comparison with their complex dimensions. These are equal by SchurWeyl §8.1.
-For finite $k$, extend to $k(t)$. Commuting with the orbit
-matrices is a finite system of linear equations. Its kernel and the image of the place
-action both extend to those over $k(t)$, so the equality descends. The place action
-of the group algebra is faithful exactly when $d\geq n$. The two centralizer
-signatures use the native dual monomial and tensor bases. [Suggested.lean](Suggested.lean)
+For $d\geq n$, identify $\operatorname{End}_{S_R(d,n)}(T)$ with the image of the right
+place action of $R\mathfrak S_n$, over every commutative ring $R$. Put
+$w=(1,\ldots,n)$. Its letters are distinct, so $(I,w)$ and $(J,w)$ have the same
+letter-pair counts only when $I=J$. The dual monomial of the counts of $(J,w)$ therefore
+sends $v_w$ to $v_J$, and $T=S_R(d,n)v_w$. The dual monomial of
+$\prod_{a\leq n}x_{aa}$ is the projector onto the span of the words $w\circ\sigma$ with
+$\sigma\in\mathfrak S_n$. An endomorphism $\varphi$ commuting with $S_R(d,n)$ commutes
+with this projector, so $\varphi(v_w)=v_wa$ for some $a\in R\mathfrak S_n$. Then
+$\varphi$ and the right action of $a$ commute with $S_R(d,n)$ and agree on the generator
+$v_w$, hence everywhere. The place action of the group algebra is faithful exactly when
+$d\geq n$, so then $\operatorname{End}_{S_R(d,n)}(T)\cong(R\mathfrak S_n)^{\mathrm{op}}$.
+Layer 3 treats $d<n$ over fields. The two centralizer signatures use the native dual
+monomial and tensor bases. [Suggested.lean](Suggested.lean)
 
 **Checks.** For $n=0$ the empty word and the monomial $1$ identify $\Phi_R$ with
 scalar multiplication on $R$. For $d=2,n=1$ the functional dual to $x_{12}$ sends
-$v_2$ to $v_1$ and kills $v_1$, as in the degree-one matrix algebra comparison.
-For $k=\mathbb F_2$ and $d=n=2$ there are ten degree-two monomials in four
-matrix entries. The six elements of $GL_2(\mathbb F_2)$ span a space of dimension
-at most six on $T$, while the centralizer of the place permutations has dimension ten.
-The reverse commutant has basis the identity and the switch of the two tensor factors.
+$v_2$ to $v_1$ and kills $v_1$, as in the degree-one matrix algebra comparison. The
+transposed index order $f(x_{J,I})$ would send $v_1$ to $v_2$, and gives only an
+anti-isomorphism. For $k=\mathbb F_2$ and $d=n=2$ there are ten degree-two monomials in
+four matrix entries, so the centralizer of the place permutations has dimension ten.
+The six elements of $GL_2(\mathbb F_2)$ span a space of dimension exactly six on $T$,
+and their commutant has dimension three. The reverse commutant of the Schur algebra has
+basis the identity and the switch of the two tensor factors. Over a finite field the
+rational points of $GL_d$ do not replace the Schur algebra.
 
 ## Layer 1: The exact Schur functor
 
@@ -108,10 +130,16 @@ $N$ over $S$, so every proper submodule of $N$ is killed by $e$. Their sum is
 the unique maximal submodule. The simple quotient is the unique simple $L$ up to
 isomorphism with $eL\cong U$.
 
+**Check.** At $n=3$ the corner element of $\pi=(12)$ permutes letters. It sends
+$v_{132}=v_w(23)$ to $v_w((12)(23))=v_{231}$, whereas the right place action of $(12)$
+sends $v_{132}$ to $v_{312}$. The place action of $(12)$ does not commute with that of
+$(23)$, so it is not in the corner.
+
 ## Layer 2: Weyl modules, simple labels and decomposition numbers
 
-Let $k$ have characteristic $p>0$ and $d\geq n$. With $V=\mathbb Z^d$, realize
-the integral costandard module of shape $\lambda$ as the image of the Schur map
+Let $k$ be a field and $\lambda$ a partition with at most $d$ parts. With
+$V=\mathbb Z^d$, realize the integral costandard module of shape $\lambda$ as the image of
+the Schur map
 
 $$
 \bigotimes_j \bigwedge^{\lambda'_j} V
@@ -121,10 +149,24 @@ $$
 Alternate each column in top-to-bottom order and multiply in each row. Identifying
 the copy of $v_a$ in row $i$ with the polynomial variable $y_{ai}$ sends a column
 wedge of height $h$ to its minor in the first $h$ columns. Products of these minors
-span the integral polynomial model of $\nabla(\lambda)$, with each column of height
-$d$ contributing a determinant factor. Use its integral basis to identify this
-image after base change to $k$.
+span the integral polynomial model $\nabla_{\mathbb Z}(\lambda)$, with each column of
+height $d$ contributing a determinant factor. Its basis of products of minors remains a
+basis after every base change, so $\nabla_{\mathbb Z}(\lambda)\otimes k$ is the image of
+the Schur map over $k$. Identify it with the induced module $\nabla(\lambda)$. Over
+$\mathbb Q$ the polynomial model is the induced module by the characteristic-zero
+comparison of ReductiveGroups §10D. Over $\mathbb Z$ the induced module consists of the
+elements of the rational one that lie in $\mathbb Z[x_{ab},\det^{-1}]$. A rational
+polynomial that becomes integral after
+multiplication by a power of the determinant is integral, since the determinant is
+primitive. An integral polynomial in the rational span of the products of minors is an
+integral combination of them, by the saturation of IntegralRepresentations §1.2(d). Thus
+$\nabla_{\mathbb Z}(\lambda)$ is the induced module over $\mathbb Z$, and the base change
+of induced modules from $\mathbb Z$ in ReductiveGroups §10B identifies
+$\nabla_{\mathbb Z}(\lambda)\otimes k$ with $\nabla(\lambda)$. In particular, over every
+field the character of $\nabla(\lambda)$ is the Schur polynomial of $\lambda$ in $d$
+variables.
 
+For the rest of this layer, $k$ has characteristic $p>0$ and $d\geq n$.
 On multilinear vectors the source is the signed column permutation module and the
 target is the row tabloid module. The column wedges for a tableau $t$ map to the
 polytabloid $\sum_{c\in C_t}\operatorname{sgn}(c)\{ct\}$. Its coefficient on $\{t\}$
@@ -149,6 +191,8 @@ $$
    =[S^{\lambda'}:D^{\mu'}].
 $$
 
+Composition multiplicities are Tau Ceti's `TauCeti.jordanHolderMultiplicity`.
+
 **Checks.** The multilinear part of $\bigwedge^n k^d$ is the sign line, in agreement
 with $D_{(1^n)}\cong D^{(n)}\otimes\operatorname{sgn}$ in positive degree.
 At $n=p$, $L(p)$ is the Frobenius twist of the natural module. Its weights are $p$
@@ -161,42 +205,137 @@ $F(\Delta(2,1))$ has sign socle and trivial head. Thus $F(L(2,1))$ is the trivia
 line $D_{(2,1)}=D^{(3)}$, and $F(L(1^3))$ is the sign line. In particular
 $[\nabla(2,1):L(1^3)]=1$ and $[\nabla(1^3):L(2,1)]=0$.
 
+At $p=3$ and $n=5$, with neither label self-transpose,
+$[\nabla(4,1):L(3,2)]=[S^{(4,1)}:D_{(3,2)}]=[S^{(2,1,1,1)}:D^{(2,2,1)}]=1$. The mixed
+forms $[S^{(4,1)}:D^{(3,2)}]$, $[S^{(4,1)}:D^{(2,2,1)}]$, $[S^{(2,1,1,1)}:D_{(3,2)}]$ and
+$[S^{(2,1,1,1)}:D_{(2,2,1)}]$ are all zero.
+
+## Layer 3: Härterich's lemma and the reverse commutant for $d<n$
+
+Let $R$ be a commutative ring. The sign automorphism $w\mapsto\operatorname{sgn}(w)\,w$
+of $R\mathfrak S_n$ commutes with $*$ and sends $x_{st}$ to
+$\operatorname{sgn}(d(s))\operatorname{sgn}(d(t))\,y_{st}$. So the $y_{st}$, over pairs
+of standard tableaux of a common shape, form a cellular basis with the cell order of
+TypeAHeckeAlgebras §1.2. For every set of partitions closed under passing to dominating
+partitions, the span of the $y_{st}$ with shape in that set is a two-sided ideal.
+Explicitly, $x_{st}$ is the sum of the permutations carrying each row of $t$ onto the
+same row of $s$, and $y_{st}$ is $\operatorname{sgn}(d(s))\operatorname{sgn}(d(t))$ times
+the signed sum over the same permutations.
+
+Prove Murphy's pairing lemma. Let $s,t$ be standard of shape $\lambda$ and $u,v$
+standard of shape $\mu$. If $\langle x_{st},y_{u'v'}\rangle\neq0$ then $s\unlhd u$ and
+$t\unlhd v$, and $\langle x_{st},y_{s't'}\rangle=\pm1$. By the row description,
+$\langle x_{st},y_{u'v'}\rangle$ is, up to sign, the signed count of the permutations
+carrying each row of $t$ onto the same row of $s$ and each column of $v$ onto the same
+column of $u$. For $(u,v)=(s,t)$ such a permutation sends the entry in each box of $t$
+to the entry in the same box of $s$, so there is exactly one. The dominance condition
+is Murphy's Lemma 4.16. Transposition of standard tableaux reverses $\unlhd$.
+
+Prove Härterich's lemma over every commutative ring. Let $P$ be the set of partitions
+$\lambda$ of $n$ with $\lambda_1>d$, which is closed under passing to dominating
+partitions. The kernel of the place action $R\mathfrak S_n\to\operatorname{End}_R(T)$ is
+the two-sided ideal $A[P]$ spanned by the $y_{st}$ with shape in $P$. For the inclusion
+of $A[P]$, $y_\lambda$ is a multiple of the alternating sum over the first row of
+$t^\lambda$. That sum kills every basis tensor: the $\lambda_1>d$ letters in those places
+cannot all differ, and the transposition of two equal ones pairs off the terms with
+opposite signs. Hence every $y_{st}=d(s)^{-1}y_\lambda d(t)$ with shape in $P$ kills $T$.
+For the converse it suffices to show that no nonzero $b=\sum b_{st}y_{st}$ with
+$b_{st}=0$ for all shapes in $P$ lies in the kernel. Suppose one does, and choose $(s_0,t_0)$ with
+$b_{s_0t_0}\neq0$ such that no other pair $(s,t)$ with $b_{st}\neq0$ has $s\unlhd s_0$
+and $t\unlhd t_0$. The shape $\lambda_0$ of $s_0'$ has at most $d$ parts. The
+coefficient of $1$ in $x_{\lambda_0}d(s_0')\,b\,d(t_0')^{-1}$ is
+$\langle x_{t_0's_0'},b^*\rangle=\sum b_{st}\langle x_{t_0's_0'},y_{ts}\rangle$. By the
+pairing lemma only $(s_0,t_0)$ contributes, with $\pm b_{s_0t_0}\neq0$. Hence $b$ does
+not annihilate the right ideal $x_{\lambda_0}R\mathfrak S_n$. That ideal is isomorphic to
+the weight space of $T$ of content $\lambda_0$, a contradiction. The image of the place
+action is therefore free of rank
+$\sum_{\lambda_1\leq d}(f^\lambda)^2=\sum_{\ell(\lambda)\leq d}(f^\lambda)^2$, where
+$f^\lambda$ is the number of standard tableaux of shape $\lambda$.
+
+Let $k$ be a field and $d<n$. Identify $\operatorname{End}_{S_k(d,n)}(T)$ with the image
+of the right place action. That image lies in the commutant and has the dimension above,
+independent of $k$. Show that $\dim_k\operatorname{End}_{S_k(d,n)}(T)$ is independent of
+$k$ as well. Through ReductiveGroups §10D, $T$ is the polynomial $GL_d$-module
+$V^{\otimes n}$ with $V=\nabla(1)$ by Layer 2, and its $S_k(d,n)$-endomorphisms are its
+$GL_d$-endomorphisms. By tensor stability of good filtrations in LanglandsParameterStacks
+§4.1, $T$ has a good filtration. The bilinear form $\beta$ with orthonormal basis $v_I$
+satisfies $\beta(gv,v')=\beta(v,g^{\mathsf T}v')$, so $T$ is isomorphic to its
+transpose dual. By the transpose duality of ReductiveGroups §10B, $T$ therefore has a
+Weyl filtration with the same multiplicities. LanglandsParameterStacks §4.1 computes
+$H^i(GL_d,\nabla(\lambda)\otimes\nabla(\mu))$, and through
+$\Delta(\lambda)^*\cong\nabla(-w_0\lambda)$ this gives
+$\operatorname{Hom}(\Delta(\lambda),\nabla(\mu))=\delta_{\lambda\mu}k$ and
+$\operatorname{Ext}^1(\Delta(\lambda),\nabla(\mu))=0$. Induction along the two
+filtrations gives $\dim_k\operatorname{End}_{GL_d}(T)=\sum_\lambda(T:\nabla(\lambda))^2$.
+By Layer 2 the characters of the $\nabla(\lambda)$ are the Schur polynomials, which are
+unitriangular in the monomials. So the multiplicities are determined by
+$\operatorname{ch}T=(x_1+\cdots+x_d)^n$ and do not depend on $k$.
+
+Over $\mathbb Q$ the two dimensions agree. A polynomial vanishing on all rational
+matrices is zero, so $\Phi_{\mathbb Q}(S_{\mathbb Q}(d,n))$ is spanned by the operators
+$f^{\otimes n}$ with $f$ a rational $d\times d$ matrix. Tau Ceti's
+`TauCeti.toSubmodule_range_tensorPowerRep_asAlgebraHom_eq_span_range_map_const` replaces
+them by the $g^{\otimes n}$ with $g\in GL_d(\mathbb Q)$, and
+`TauCeti.centralizer_range_tensorPowerRep_eq_range_permTensorActionAlgHom` identifies
+their commutant with the image of the place action. Over every field both dimensions
+therefore equal their common value over $\mathbb Q$, and the image of the place action
+is the whole commutant. [Suggested.lean](Suggested.lean)
+
+**Checks.** At $d=1$ and $n=2$ the kernel of the place action is spanned by
+$y_{(2)}=1-(12)$. The unsigned $x_{(2)}=1+(12)$ acts by $2$, and the condition
+$\ell(\lambda)>d$ in place of $\lambda_1>d$ would select $y_{(1,1)}=1$.
+
+For $\lambda=(3,1)$ and $t=t^\lambda=123/4$, the transpose $t'=14/2/3$ has
+$d(t')=(234)$, so $y_{t't'}=1-(14)$ and $\langle x_\lambda,y_{t't'}\rangle=1$. With
+$d(t')$ replaced by its inverse the element would be $1-(13)$, whose pairing with
+$x_\lambda$ is $0$.
+
+For $d=2$ the place image and the commutant both have dimension $5$ at $n=3$ and $14$
+at $n=4$, over every field. Over $\mathbb F_2$ with $d=2$ and $n=3$, the commutant of
+$GL_2(\mathbb F_2)$ on $T$ has dimension $11$.
+
 ## Scope and ownership
 
-This roadmap supplies the coefficient-dual Schur algebra's action on tensor space,
-the reverse commutant over fields, the multilinear Schur functor and its effect on
-decomposition numbers. StratifiedAlgebras §S8.2 treats recognition of Weyl modules
-as standards from projective Weyl flags and the characteristic-two basic algebra of
-$S_k(2,2)$. [StratifiedAlgebras §S8.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/489f6892ac44f5e02fb66333aeb4da34fd7c6dcc/TauCetiRoadmap/RepresentationTheory/StratifiedAlgebras/README.md?plain=1#L304)
+This roadmap supplies the coefficient-dual Schur algebra's action on tensor space and
+its identification with the centralizer of place permutations over every commutative
+ring, the reverse commutant, Härterich's lemma with Murphy's pairing lemma at $q=1$, the
+identification of the integral minor models with the induced modules of $GL_d$ over
+every field, the multilinear Schur functor and its effect on decomposition numbers.
+StratifiedAlgebras §S8.2 takes the identification of Layer 0 for its characteristic-two
+Schur algebra example. It treats the recognition of Weyl modules as standards from
+projective Weyl flags and the basic algebra of $S_k(2,2)$. Young modules, tilting
+modules, the right adjoint of the Schur functor and its derived functors are not part
+of this roadmap. [StratifiedAlgebras §S8.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/489f6892ac44f5e02fb66333aeb4da34fd7c6dcc/TauCetiRoadmap/RepresentationTheory/StratifiedAlgebras/README.md?plain=1#L304)
 
 ## Exact supplier contracts
 
 ### From Tau Ceti
 
 Use `TauCeti.SchurAlgebra`, `SchurAlgebra.basis` and `SchurAlgebra.equivMatrix`
-for the convolution dual, its dual monomial basis and the degree-one comparison.
-[SchurAlgebra.lean](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/Algebra/AlgebraicGroup/MatrixMonoid/SchurAlgebra.lean)
-
-### From SchurWeyl
-
-Layer 8 and §8.1 give the ordinary tensor comparison. Use `TauCeti.tensorPowerBasis`
-and `TauCeti.permTensorActionAlgHom` for the word basis and left place action, and
-`TauCeti.permTensorActionAlgHom_injective_iff` for the faithfulness threshold.
-[§8.1](../RepresentationTheory/SchurWeyl/README.md#81-the-simultaneous-decomposition) · [TensorAction.Basic](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/Symmetric/TensorAction/Basic.lean) · [TensorAction.Faithful](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/Symmetric/TensorAction/Faithful.lean)
+for the convolution dual, its dual monomial basis and the degree-one comparison. Use
+`TauCeti.tensorPowerBasis` and `TauCeti.permTensorActionAlgHom` for the word basis and
+left place action, and `TauCeti.permTensorActionAlgHom_injective_iff` for the
+faithfulness threshold. Layer 3 uses
+`TauCeti.toSubmodule_range_tensorPowerRep_asAlgebraHom_eq_span_range_map_const` and
+`TauCeti.centralizer_range_tensorPowerRep_eq_range_permTensorActionAlgHom` over
+$\mathbb Q$. Composition multiplicities are `TauCeti.jordanHolderMultiplicity`.
+[SchurAlgebra.lean](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/Algebra/AlgebraicGroup/MatrixMonoid/SchurAlgebra.lean) · [TensorAction.Basic](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/Symmetric/TensorAction/Basic.lean) · [TensorAction.Faithful](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/Symmetric/TensorAction/Faithful.lean) · [TensorAction.GeneralLinear](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/Symmetric/TensorAction/GeneralLinear.lean) · [ClassicalGroups.TensorPower](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/ClassicalGroups/TensorPower.lean) · [CompositionSeries.Multiplicity](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RingTheory/CompositionSeries/Multiplicity.lean)
 
 ### From ReductiveGroups
 
 §10B supplies the simple highest weights, the Weyl heads and induced socles, the
-highest-weight bound on constituents and transpose duality for split $GL_d$.
-§10D identifies homogeneous polynomial representations through their matrix
-coefficient coalgebras and finite duals over every field.
+highest-weight bound on constituents, transpose duality for split $GL_d$ and the base
+change of induced modules from $\mathbb Z$ to every field. §10D identifies homogeneous
+polynomial representations through their matrix coefficient coalgebras and finite duals
+over every field, and identifies the polynomial flag-minor model with the induced module
+in characteristic zero.
 [§10B](../ReductiveGroups/README.md#10b-induction-weyl-modules-and-simple-heads) · [§10D](../ReductiveGroups/README.md#10d-algebraic-peterweyl-and-polynomial-monoid-actions)
 
 ### From IntegralRepresentationsOfGeneralLinearGroups
 
 §1.1 supplies the one-colour minor model, the determinant twist for full-height
-columns and the Weyl module dual to the polynomial model. §1.2 gives the integral basis of products
-of minors and its validity after base change.
+columns and the Weyl module dual to the polynomial model. §1.2 gives the basis of
+products of minors over every commutative ring, its character and its saturation.
 [§1.1](../ShortGRH/IntegralRepresentationsOfGeneralLinearGroups/README.md#11-the-polynomial-model) · [§1.2](../ShortGRH/IntegralRepresentationsOfGeneralLinearGroups/README.md#12-a-basis-of-products-of-minors-over-every-ring-and-its-character)
 
 ### From SymmetricGroupBlocks
@@ -205,7 +344,28 @@ of minors and its validity after base change.
 duality. §§1.3–1.5 supply dominance for constituents, decomposition numbers
 and the exhaustive lower labels, with $D_\lambda=\operatorname{soc}S^\lambda$
 for restricted $\lambda$.
-[§1.1](https://github.com/TauCetiProject/TauCetiRoadmap/blob/ab2bee90deb49039a529e0aa2d6e3e808071b350/TauCetiRoadmap/SymmetricGroupBlocks/README.md#11-integral-basis-and-coefficient-change) · [§1.5](https://github.com/TauCetiProject/TauCetiRoadmap/blob/ab2bee90deb49039a529e0aa2d6e3e808071b350/TauCetiRoadmap/SymmetricGroupBlocks/README.md#15-dual-specht-modules-and-restricted-labels)
+[§1.1](https://github.com/TauCetiProject/TauCetiRoadmap/blob/7abd9354918ba5ec8dd10376a2caf1a034b8451c/TauCetiRoadmap/SymmetricGroupBlocks/README.md#11-integral-basis-and-coefficient-change) · [§1.5](https://github.com/TauCetiProject/TauCetiRoadmap/blob/7abd9354918ba5ec8dd10376a2caf1a034b8451c/TauCetiRoadmap/SymmetricGroupBlocks/README.md#15-dual-specht-modules-and-restricted-labels)
+
+### From TypeAHeckeAlgebras
+
+§1.1 supplies `TauCeti.TypeAHeckeAlgebra.groupAlgebraEquiv`, used at $q=1$. §1.2
+supplies Murphy's cellular basis over every commutative ring, its cell order and the
+permutations $d(t)$.
+[§1.1](../TypeAHeckeAlgebras/README.md#11-the-finite-and-infinite-hecke-algebras) · [§1.2](../TypeAHeckeAlgebras/README.md#12-split-semisimplicity-and-the-specht-modules)
+
+### From LanglandsParameterStacks
+
+§4.1 supplies, for split reductive groups over a field, the cohomology of
+$\nabla(\lambda)\otimes\nabla(\mu)$ and tensor stability of good filtrations. Its
+induced and Weyl modules are those of ReductiveGroups §10B.
+[§4.1](../LanglandsParameterStacks/README.md#41-highest-weight-modules-and-good-filtrations)
+
+### From GrothendieckEulerForms
+
+§4.1 supplies the Grothendieck group of finite-dimensional modules over a
+finite-dimensional algebra, with its basis of simple classes, and Layer 2 the map induced
+by an exact functor (`TauCeti.ExactK0.map`).
+[§4.1](../GrothendieckEulerForms/README.md#41-the-two-groups)
 
 ## References
 
@@ -214,8 +374,15 @@ for restricted $\lambda$.
 - D. Benson and S. Doty, *Schur–Weyl duality over finite fields*, §3, (2) and (3),
   for the coefficient-dual comparison over commutative rings and the reverse commutant
   over every field. [Article](https://arxiv.org/abs/0805.1235)
-- S. Doty, *Schur–Weyl duality in positive characteristic*, Theorem 1, for the two
-  commutants of the group actions over infinite fields. [Article](https://arxiv.org/abs/math/0610591)
+- S. Doty, *Schur–Weyl duality in positive characteristic*, Lemma 10, Proposition 11
+  and Corollary 12 for Murphy's pairing and Härterich's lemma at $q=1$, and Propositions
+  14–15 for the dimension count. [Article](https://arxiv.org/abs/math/0610591)
+- G. E. Murphy, *The representations of Hecke algebras of type Aₙ*, J. Algebra 173
+  (1995), 97–121, Lemma 4.16, for the pairing of the two Murphy bases.
+  [Article](https://doi.org/10.1006/jabr.1995.1079)
+- M. Härterich, *Murphy bases of generalized Temperley–Lieb algebras*, Arch. Math. 72
+  (1999), 337–345, Lemma 3, for the kernel of the place action.
+  [Article](https://doi.org/10.1007/s000130050341)
 - K. Akin, D. A. Buchsbaum and J. Weyman, *Schur functors and Schur complexes*,
   for the integral exterior-to-symmetric construction. [Article](https://doi.org/10.1016/0001-8708(82)90039-1)
 - A. Kleshchev and D. Nakano, *On comparing the cohomology of general linear and
