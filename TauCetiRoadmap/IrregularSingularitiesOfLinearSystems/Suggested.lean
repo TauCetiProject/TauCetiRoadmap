@@ -6,16 +6,17 @@ public import Mathlib
 # Irregular singularities of linear systems: target signatures
 
 This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
-checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the
-headlines of the README that carry a Lean name, each with every conclusion the README attaches
-to it, together with the definitions their statements need. The README's other headlines are
-targets of the same standing, stated there in prose with their locators or proof routes, and are
-not stated here: the reduction of a diagonalizable leading term (§1.2), the formal isotropy group
-(§1.3), the formal fundamental solution (§1.4), the absence of flat exponentials on arcs of
-length at least `π/r` (§2.1), the genericity of short arcs and of the arcs between consecutive
-anti-Stokes directions (§2.2), the actual fundamental solution `F E` and its invertibility
-(§2.3), the Stokes matrix of an anti-Stokes direction and its rotation by a full turn (§3.2),
-the topological monodromy (§3.3) and the `r`-summability of the normal-form gauge (§5.1).
+checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the headlines
+of the README that carry a Lean name, each with every conclusion the README attaches to it, together
+with the definitions their statements need. The README's other headlines are targets of the same
+standing, stated there in prose with their locators or proof routes, and are not stated here: the
+reduction of a diagonalizable leading term (§1.2), the formal isotropy group (§1.3), the formal
+fundamental solution (§1.4), the open-arc flatness criterion for `exp(q) z^μ` with `q` a polynomial
+in `1/z` (§2.1), the genericity of short arcs and of the arcs between consecutive anti-Stokes
+directions (§2.2), the actual fundamental solution `F E` and its invertibility (§2.3), the Stokes
+matrix of an anti-Stokes direction and its rotation by a full turn (§3.2), the topological monodromy
+(§3.3) and the `r`-summability of the normal-form gauge (§5.1), whose statement needs the sibling's
+`k`-summability, which the pinned libraries do not have.
 
 The asymptotic expansion `HasAsymptoticExpansion` is owned by the AsymptoticExpansions roadmap
 (§1.1) and the sector `logSector` by the BorelSummabilityAndResurgence roadmap (§2.1); the
@@ -327,7 +328,6 @@ between consecutive solutions of the gauge equation and the last solution is the
 turned once. -/
 theorem monodromy_eq_mul_inv_prod_stokes {r : ℕ} {A : ℂ → Matrix ι ι ℂ}
     {Λ : ι → ℂ[X]} {R : ℝ} (hR : 0 < R)
-    (hA : ∀ i j, DifferentiableOn ℂ (fun z => A z i j) (Metric.ball 0 R \ {0}))
     {m : ℕ} {a b : ℕ → ℝ} (hchain : IsArcChain m a b) {F : ℕ → ℂ → Matrix ι ι ℂ}
     (hF : ∀ ν ≤ m, ∀ ζ ∈ logSector (a ν) (b ν) R, ∀ i j, HasDerivAt (fun ξ => F ν ξ i j)
       ((cexp (-(r * ζ)) • (A (cexp ζ) * F ν ζ -
@@ -418,7 +418,8 @@ theorem exists_system_of_stokesData {r : ℕ} (hr : 1 ≤ r) {Λ : ι → ℂ[X]
 def eulerSystem : Matrix (Fin 2) (Fin 2) ℂ⟦X⟧ :=
   !![-1, PowerSeries.X; 0, 0]
 
-/-- The Euler series `∑_{n ≥ 0} (-1)ⁿ n! z^(n+1)`. -/
+/-- The Euler series `∑_{n ≥ 0} (-1)ⁿ n! z^(n+1)`, as a power series for the Checks of this file;
+the series and its coefficients are owned by the BorelSummabilityAndResurgence roadmap (§4.4). -/
 def eulerSeries : ℂ⟦X⟧ :=
   PowerSeries.mk fun m => if m = 0 then 0 else (-1 : ℂ) ^ (m - 1) * (m - 1).factorial
 

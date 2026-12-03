@@ -22,8 +22,9 @@ classification by Stokes data.
   a prescribed zero pattern; the factorization of the topological monodromy into the formal
   monodromy `exp(2πi L)` and the Stokes matrices of one turn; triviality of all Stokes matrices
   exactly for convergent `T`.
-- Classification: two systems with the same normal form are holomorphically equivalent exactly
-  when their Stokes matrices agree, and every admissible family of Stokes matrices occurs.
+- Classification: two systems with the same normal form are equivalent by a holomorphic gauge
+  `G` with `G(0) = 1` exactly when the Stokes matrices of their sectorial solutions on a common
+  chain of arcs agree, and every admissible family of Stokes matrices occurs.
 - Summability: `T` is `r`-summable in every direction that is not anti-Stokes, with the
   sectorial solutions as its sums.
 
@@ -95,11 +96,11 @@ exhaustive acceptance test, and the prose headlines are targets of the same stan
   Definitions 3.3.5, 3.3.6, pp. 77–78, and 3.3.9, p. 79).
 - **Junk values.** `Real.log R` for `R ≤ 0` is junk, and every theorem that concludes on a sector
   assumes `0 < R ≤ ρ` (the radius of the disc of holomorphy of `A`) or produces `R > 0`; the
-  monodromy theorem, which has no `ρ`, assumes `R > 0` and `A` holomorphic on the punctured disc
-  of radius `R`. `π / r` at `r = 0` is `0`; every theorem that needs the
-  irregular case assumes `1 ≤ r`. `taylorSeries` of a function not holomorphic at `0` is junk;
-  it is used only under holomorphy hypotheses. The inverse `⁻¹` of a singular matrix is junk; the
-  monodromy theorem assumes the Stokes matrices invertible.
+  monodromy theorem, which has no `ρ`, assumes `R > 0` and needs no holomorphy of `A`, since its
+  hypotheses give the holomorphy of `W` and of the `F ν`. `π / r` at `r = 0` is `0`; every theorem
+  that needs the irregular case assumes `1 ≤ r`. `taylorSeries` of a function not holomorphic at `0`
+  is junk; it is used only under holomorphy hypotheses. The inverse `⁻¹` of a singular matrix is
+  junk; the monodromy theorem assumes the Stokes matrices invertible.
 - **Namespace.** Implementations live in `TauCeti`; `Suggested.lean` states the prototypes in
   `TauCetiRoadmap.IrregularSingularitiesOfLinearSystems`.
 
@@ -145,10 +146,10 @@ the same triangular recursion.
   polynomials `x − 1` and `x`, coprime.
 - Negative control for coprimality: `A(0) = 1` on `Fin 2` with two blocks has equal block
   polynomials, and the order-one Sylvester equation of `A = 1 + [[0, X], [X, 0]]` has a zero
-  determinant and no solution (`notes/check_formal.out`).
+  determinant and no solution.
 - With one block, the splitting is `T = 1`, `B = A`; with blocks `{0, 1}`, `{2}` of a random
   `3 × 3` system at `r = 1, 2` the recursion has nonzero determinants and zero residual through
-  order 7 (`notes/check_formal.out`).
+  order 7.
 - Negative control for `r ≥ 1` (`not_exists_formalBlockSplitting_rank_zero`): at `r = 0` the
   system `[[1, X], [0, 0]]` has no splitting, since the order-one equation of the entry `(0, 1)`
   reads `t₁ = t₁ + 1`; at `r = 1` the same system splits with `T₀₁ = −∑_{n≥1} (n − 1)! zⁿ`.
@@ -163,8 +164,8 @@ the same triangular recursion.
   3.3.1, p. 72, and the homological system (3.8), p. 76, in the unramified case with distinct
   leading eigenvalues.
 - **Diagonalizable leading term** (prose target): if `A(0) = P D P⁻¹` with `D` diagonal with
-  distinct entries, `P⁻¹ T` with `T` the normal-form gauge of `P⁻¹ A P` is the unique gauge with
-  constant term `P⁻¹`.
+  distinct entries, `P T`, with `T` the normal-form gauge of `P⁻¹ A P`, is the unique gauge of
+  `A` to `diag(Λ)` with constant term `P`.
 
 *Proof route.* Apply §1.1 with the partition into singletons: `B = diag(b₁, …, bₙ)`. The diagonal
 gauge `tⱼ = exp(∑_{k>r} (bⱼ)_k z^(k−r)/(k − r))` satisfies `z^(r+1) tⱼ′ = (bⱼ − Λⱼ) tⱼ` with `Λⱼ`
@@ -176,11 +177,11 @@ entrywise the scalar argument of §1.3 over `ℂ⟦X⟧` gives `Λ = Λ'` on the
 
 **Checks.**
 - Euler system: `Λ = (−1, 0)`, `T₀₁ = Ê = ∑_{n≥0} (−1)ⁿ n! z^(n+1)` (coefficients
-  `0, 1, −1, 2, −6, 24, −120, 720`; `notes/check_formal.out`).
+  `0, 1, −1, 2, −6, 24, −120, 720`).
 - The diagonal gauge kills the coefficients of order above `r`: for
   `A = diag(2, −1) + z [[1, 2], [3, 4]] + z² [[0, 1], [−1, 0]]` at `r = 1`, the §1.1 splitting has
   `b₀ = 2 + z + 2z² + (5/3)z³ + …` and `b₁ = −1 + 4z − 2z² − 3z³ + …`, so `Λ = (2 + z, −1 + 4z)`,
-  and the residual of `z² tⱼ′ = (bⱼ − Λⱼ) tⱼ` is zero through order 7 (`notes/check_formal.out`).
+  and the residual of `z² tⱼ′ = (bⱼ − Λⱼ) tⱼ` is zero through order 7.
 - `normalFormMatrix` of a constant family is a constant diagonal matrix; of `(1 + 2X, 0)` it has
   `(0, 0)` entry with coefficients `1, 2, 0, …`.
 - Negative control: without the degree bound uniqueness fails. For the system of the previous
@@ -214,8 +215,7 @@ permutation matrix times `diag(X^mᵢ)` is a gauge. Isotropy: the scalar case en
 *Needs:* Mathlib's `LaurentSeries.derivative`, `HahnSeries.order`, `Matrix.det_apply`.
 
 **Checks.**
-- `z^m` solves `X^(r+1) t′ = m X^r t` for `r = 0, 1, 2` and `m = −2, 0, 3` (zero residual,
-  `notes/check_formal.out`).
+- `z^m` solves `X^(r+1) t′ = m X^r t` for `r = 0, 1, 2` and `m = −2, 0, 3` (zero residual,).
 - `c = X^r / 2` has no nonzero Laurent solution: the lowest order forces `v = 1/2`.
 - Negative control for the degree bound (`exists_laurent_solution_X_pow_succ`): `t = exp X`
   solves `X^(r+1) t′ = X^(r+1) t`, while `X^(r+1)` is not an integer multiple of `X^r`.
@@ -258,7 +258,7 @@ convergent series divisible by `X^(r+1)`, and `det T = exp ∫ (tr A − tr B)/X
 - For `A = diag(2, −1) + z [[1, 2], [3, 4]] + z² [[0, 1], [−1, 0]]` at `r = 1` with the §1.1
   splitting `(T, B)` (`T₀₁` with coefficients `0, −2/3, −11/9, −43/27, …`),
   `det T = exp ∫ (tr A − tr B)/z²` through order 6 and Liouville's formula holds through order 7
-  (`notes/check_formal.out`).
+ .
 - `IsConvergent` holds for polynomials and for `exp X` (with `C = K = 1`); negative control: it
   fails for the Euler series, since `n! ≤ C Kⁿ` fails for large `n`.
 
@@ -276,13 +276,23 @@ Mathlib's power series, Laurent series and characteristic polynomials.
 - **Flat exponentials** (`isFlat_cexp_iff`): for `r ≥ 1`, `exp(a z^(−r)) z^μ` is `O(z^N)` for
   every `N` on the closed arc `[φ₁, φ₂]` exactly when `Re(a exp(−i r φ)) < 0` for every `φ` in the
   arc.
-- **No flatness on long arcs** (prose target): for `r ≥ 1` and `a ≠ 0`, `exp(a z^(−r)) z^μ` is
-  flat on no closed arc of length at least `π/r` (Loday-Richaud, p. 103), since
-  `Re(a exp(−i r φ))` vanishes at two directions `π/r` apart.
+- **Open-arc flatness criterion** (prose target): for `r ≥ 1`, a polynomial `q` in `1/z` of
+  degree `r` with leading coefficient `a ≠ 0` and `μ ∈ ℂ`, `exp(q(z)) z^μ` is flat on every closed
+  subarc of an open arc `(φ₁, φ₂)` exactly when `Re(a exp(−i r φ)) < 0` for every `φ` in the open
+  arc, and it is then exponentially flat of order `r` on those subarcs. In particular it is flat
+  on no open arc longer than `π/r` (Loday-Richaud, p. 103), since `Re(a exp(−i r φ))` vanishes at
+  directions `π/r` apart. This is the form the routes of §§2.4–2.6, 3.1, 3.2 and 4.2 use for
+  `exp(q_i − q_j) z^(L_i − L_j)`; the closed-arc form of `isFlat_cexp_iff` does not extend to such
+  `q`: at `r = 2`, `exp(i/z² − 1/z)` has modulus `exp(−1/|z|)` at the direction `0`, flat on the
+  closed arc `[0, 0]`, although `Re(i) = 0` there.
 
 *Proof route.* `|exp(a e^(−rζ))| = exp(e^(−r Re ζ) Re(a e^(−i r Im ζ)))`; on a compact arc with
 negative maximum `−c`, the bound `exp(−c e^(−r x)) ≤ C_N e^(N x)` holds as `x → −∞`; at a
-direction with `Re = 0` the modulus along the ray is `|z^μ|`, not flat.
+direction with `Re = 0` the modulus along the ray is `|z^μ|`, not flat. Open-arc criterion: the
+lower terms of `q` are `O(|z|^(1−r))`, so on a closed subarc where the maximum of
+`Re(a e^(−irφ))` is `−c < 0`, `|exp(q) z^μ| ≤ exp(−c |z|^(−r)/2)` for small `|z|`; conversely
+the zeros of `Re(a e^(−irφ))` are simple, so a zero in the open arc has directions of positive
+real part on one side, inside the arc, where the modulus grows.
 
 *Needs:* Mathlib's `Real.isBigO_exp_comp_exp_comp`.
 
@@ -299,9 +309,9 @@ direction with `Re = 0` the modulus along the ray is `|z^μ|`, not flat.
   `(−π/2, π/2)` but not uniformly up to the boundary, where `|exp(−1/z)| = 1`.
 - Flatness at `φ = π` of `exp(1/z) z^(0.3 + 0.2i)`: ratio to `|z|^20` is `1.1·10⁻²²` at
   `Re ζ = −5`; at `φ = π/2` the ratio to `|z|` grows (`24.2`, `801` at `Re ζ = −5, −10`)
-  (`notes/check_stokes.out`).
+ .
 - Negative control for `r ≥ 1`: at `r = 0`, `exp(a + μζ)` with `a = −1`, `μ = 0.3 + 0.2i` is not
-  flat (its ratio to `|z|` is `215` at `Re ζ = −10`, `notes/check_stokes.out`), although the
+  flat (its ratio to `|z|` is `215` at `Re ζ = −10`), although the
   right side holds.
 
 ### 2.2 Anti-Stokes directions and generic arcs
@@ -326,7 +336,7 @@ direction strictly between `α` and `α⁺`. The anti-Stokes directions of the p
 - `r = 2`, `ev = (1, 0)`: the pair `(0, 1)` gives `α = kπ` and the pair `(1, 0)` gives
   `α = π/2 + kπ`, alternating with spacing `π/2 = π/r`.
 - `(−π/2, 3π/2)` is generic; negative control: `(−π/2 − 0.01, 3π/2)` is not, since it contains
-  the Stokes arc `[−π/2, π/2]` of `0` (`notes/check_stokes.out`).
+  the Stokes arc `[−π/2, π/2]` of `0`.
 - Every open arc of length `π` is generic for the Euler system (140 centres tested).
 - With `ev` constant there is no anti-Stokes direction and every arc is generic; this is why the
   existence theorem assumes distinct leading eigenvalues.
@@ -402,7 +412,8 @@ contraction mapping theorem.
 `G` on `(a 0, b (m−1))` to `F m` on `(a m, b m)` across the overlap `O = (a m, b (m−1))`. There
 `G E` and `F m E` are fundamental solutions (§2.3), so `(G E)⁻¹ F m E` is a constant `C`
 (`Convex.is_const_of_fderivWithin_eq_zero`). Its entries `C_ij exp(q_i − q_j)` are asymptotic to
-`δ_ij` on `O`, so `C_ii = 1` and `C_ij ≠ 0` only when `exp(q_i − q_j)` is flat on `O` (§2.1),
+`δ_ij` on `O`, so `C_ii = 1` and `C_ij ≠ 0` only when `exp(q_i − q_j)` is flat on `O` (§2.1,
+open-arc criterion),
 that is, when `O` lies in an open arc of length `π/r` whose closure is the Stokes arc of an
 anti-Stokes direction `α` of the pair. Since `(a 0, b m)` is generic that closure is not inside
 it, so the open arc contains `(a 0, b (m−1))` or `(a m, b m)`. Order the indices so that `C` is
@@ -419,7 +430,7 @@ into closed subarcs of the two arcs.
 **Checks.**
 - Euler system: the Laplace sums at angles `0.3` and `π − 0.3`, sectorial on
   `(0.3 − π/2, 0.3 + π/2)` and `(π/2 − 0.3, 3π/2 − 0.3)`, agree on the overlap (difference below
-  `10⁻⁵⁰` at `z = 0.1 e^(iπ/2)`, `notes/check_stokes.out`), so `C = 1` and they glue to the sum on
+  `10⁻⁵⁰` at `z = 0.1 e^(iπ/2)`), so `C = 1` and they glue to the sum on
   the generic arc `(0.3 − π/2, 3π/2 − 0.3)`.
 - Negative control for genericity: the sums at angles `π ∓ 0.3`, on `(π/2 − 0.3, 3π/2 − 0.3)` and
   `(π/2 + 0.3, 3π/2 + 0.3)`, do not glue, and no sectorial solution exists on the union
@@ -450,17 +461,17 @@ arcs of opening less than `2π` turning once, all of radius at least `R`. Consec
 `F_j E (C_j − 1) E⁻¹` with `C_j` as in §2.4: a factor bounded on proper subsectors times
 exponentials `exp(q_i − q_j) z^(L_i − L_j)` with `Re((ev i − ev j) e^(−irφ)) > 0` on the overlap,
 hence `≥ c > 0` on its closed subarcs, so they are exponentially flat of order `r` on proper
-subsectors; the same holds across the wrap, where the last solution meets the first one turned by
-`2π`. BorelSummabilityAndResurgence §2.6 (the Ramis–Sibuya theorem with `k = r` and `ρ = R`,
-entrywise in `ℂ`) gives a Gevrey series to which `F` is Gevrey asymptotic of order `1/r` on `I`; it
-is `T` because Poincaré coefficients are unique. Finitely many subarcs `I` give the bound on the
-proper subsector.
+subsectors (§2.1, open-arc criterion); the same holds across the wrap, where the last solution meets
+the first one turned by `2π`. BorelSummabilityAndResurgence §2.6 (the Ramis–Sibuya theorem with
+`k = r` and `ρ = R`, entrywise in `ℂ`) gives a Gevrey series to which `F` is Gevrey asymptotic of
+order `1/r` on `I`; it is `T` because Poincaré coefficients are unique. Finitely many subarcs `I`
+give the bound on the proper subsector.
 
 *Needs:* 2.1–2.4; BorelSummabilityAndResurgence §§2.1, 2.6.
 
 **Checks.**
 - Gevrey bound for the Euler sum on `|arg z| ≤ π/2 + 1`: the remainder after `N` terms is at
-  most `0.389 · 3ᴺ N! |z|ᴺ` for `N < 15`, `|z| ∈ {0.05, 0.1, 0.2}` (`notes/check_stokes.out`).
+  most `0.389 · 3ᴺ N! |z|ᴺ` for `N < 15`, `|z| ∈ {0.05, 0.1, 0.2}`.
 - `(−π/2, 3π/2)` is a generic arc of the Euler system on which the Borel sum is the sectorial
   solution; `(π/2 − 0.3, 3π/2 + 0.3)` is not generic and carries none (§2.4).
 
@@ -474,14 +485,15 @@ proper subsector.
 
 *Proof route.* By the computation in the route of §2.4, `F₁⁻¹ F₂ = E C E⁻¹` with `C` constant;
 entry `(i, j)` is `C_ij exp(q_i − q_j) z^(L_i − L_j)`, asymptotic to `δ_ij`. Off the diagonal it
-would be flat on an arc longer than `π/r`, so `C_ij = 0` by §2.1; on the diagonal `C_ii = 1`.
+would be flat on an open arc longer than `π/r`, so `C_ij = 0` by the open-arc criterion of
+§2.1; on the diagonal `C_ii = 1`.
 
 *Needs:* 2.1, 2.3, 2.4.
 
 **Checks.**
 - `|exp(1/z)|/|z|^10` at `|z| = 0.001` and `arg z = π/2 + 0.3, π, 3π/2 − 0.3` is
-  `4.5·10⁻⁹⁹, 5.1·10⁻⁴⁰⁵, 4.5·10⁻⁹⁹`: flat on closed subarcs of `(π/2, 3π/2)`
-  (`notes/check_stokes.out`), so uniqueness fails at opening exactly `π`.
+  `4.5·10⁻⁹⁹, 5.1·10⁻⁴⁰⁵, 4.5·10⁻⁹⁹`: flat on closed subarcs of `(π/2, 3π/2)`, so uniqueness fails
+  at opening exactly `π`.
 
 ### 2.7 Expansions of solutions are formal solutions
 
@@ -519,7 +531,7 @@ maximum of the constants over the finitely many entries and make them positive.
 - Euler series, `r = 1`: `|Ê_n| = (n − 1)! ≤ n!`.
 - Rank two, `A = [[1, z], [0, 0]]`: `z³ f′ = f + z` gives `|f_{2k+1}| = (2k)!/(2ᵏ k!)`, and
   `|fₙ| / (n!)^(1/2)` is `0.150, 0.0916, 0.0553, 0.0420` at `n = 11, 21, 41, 59`
-  (`notes/check_stokes.out`).
+ .
 - Negative control (order `1/r` is sharp): for the same series
   `log(|fₙ| / (10ⁿ (n!)^(1/3)))` is `−1324, −55051, 2.17·10⁶` at
   `n = 10³ + 1, 10⁵ + 1, 10⁷ + 1`, so no estimate of order `1/3` holds.
@@ -539,22 +551,23 @@ Layer 1; BorelSummabilityAndResurgence §§2.1, 2.6; AsymptoticExpansions §§1.
   `F₂` on overlapping sectors of radius `R` there is exactly one `S` with `IsStokesMatrix`; it has
   unit diagonal, `det S = 1`, and `S_ij ≠ 0` for `i ≠ j` only if `Re((ev i − ev j) e^(−i r φ)) > 0`
   at every direction `φ` of the overlap. Loday-Richaud, (3.15)–(3.16), p. 99, Proposition 3.5.8,
-  p. 100, and Theorem 3.5.14 with the remark after it, p. 106.
+  p. 100, and Theorem 3.5.14 with the remark after it, p. 106. "Stokes matrix" is meant here in
+  the wide sense of that remark (any two overlapping sectorial solutions); Loday-Richaud reserves
+  the term for the matrices attached to anti-Stokes directions, which are those of §3.2.
 
 *Proof route.* The computation in the route of §2.4. `F₁ E` and `F₂ E` are fundamental solutions on
 the convex overlap (§2.3), so `(F₁ E)⁻¹ F₂ E` has zero derivative and is constant
 (`Convex.is_const_of_fderivWithin_eq_zero`). The entries of `E S E⁻¹ = F₁⁻¹ F₂` are asymptotic to
-`δ_ij`; §2.1 gives the zero pattern and the unit diagonal. Ordering the indices by
-`Re(ev i e^(−i r φ))` at one direction of the overlap makes `S` unitriangular, so `det S = 1`
-(`Matrix.BlockTriangular.det`).
+`δ_ij`; the open-arc criterion of §2.1 gives the zero pattern, and the unit diagonal follows.
+Ordering the indices by `Re(ev i e^(−i r φ))` at one direction of the overlap makes `S`
+unitriangular, so `det S = 1` (`Matrix.BlockTriangular.det`).
 
 *Needs:* 1.4, 2.1, 2.3.
 
 **Checks.**
 - Euler system, anti-Stokes direction `π`: with `F₁` the sum below `π` and `F₂` the sum above,
-  `S₀₁ = −2πi` to 30 digits, from the Borel sums at angles `π ∓ 0.3` at `z = 0.1 e^(iπ)`
-  (`notes/check_stokes.out`); the zero pattern allows `S₀₁` there because
-  `Re(−e^(−iφ)) = −cos φ > 0` near `π`.
+  `S₀₁ = −2πi` to 30 digits, from the Borel sums at angles `π ∓ 0.3` at `z = 0.1 e^(iπ)`; the zero
+  pattern allows `S₀₁` there because `Re(−e^(−iφ)) = −cos φ > 0` near `π`.
 - Euler system, direction `0`: the sums at angles `±0.3` agree to `3·10⁻⁵⁶`, so the Stokes matrix
   there is `1`; negative control: the pattern forbids `S₁₀ ≠ 0` near `π`.
 - `IsStokesMatrix` holds with `S = 1` for `F₁ = F₂`; for `F₂ = 2 F₁` with `F₁` invertible it holds
@@ -575,9 +588,9 @@ the convex overlap (§2.3), so `(F₁ E)⁻¹ F₂ E` has zero derivative and is
   Loday-Richaud, Theorem 3.5.14, p. 106, in the single-level case. Rotation:
   `S_{α+2π} = e^(−2πiL) S_α e^(2πiL)`.
 
-*Proof route.* The two arcs overlap in `(α − π/(2r), α + π/(2r))`, on which only pairs with
-anti-Stokes direction `α` are flat. Rotation: `ζ ↦ F(ζ − 2πi)` is a sectorial solution on the
-arc turned by `2π`, and `E(ζ) = E(ζ − 2πi) e^(2πiL)`.
+*Proof route.* The two arcs overlap in `(α − π/(2r), α + π/(2r))`, on which, by the open-arc
+criterion of §2.1, only pairs with anti-Stokes direction `α` are flat. Rotation: `ζ ↦ F(ζ − 2πi)` is
+a sectorial solution on the arc turned by `2π`, and `E(ζ) = E(ζ − 2πi) e^(2πiL)`.
 
 *Needs:* 2.2, 2.5, 2.6, 3.1.
 
@@ -606,7 +619,7 @@ the half-plane by the identity theorem.
 - Euler system, `L = 0`, one turn from `0` with `S = 1` at `0` and `S = [[1, −2πi], [0, 1]]` at
   `π`: the predicted monodromy of `W = [[exp(1/z), f], [0, 1]]` is `[[1, 2πi], [0, 1]]`, and the
   continuation `f(ζ + 2πi) = f(ζ) + 2πi exp(1/z)` (from `f = e^(1/z) E₁(1/z)`) agrees to
-  `1.7·10⁻⁴⁵` (`notes/check_stokes.out`).
+  `1.7·10⁻⁴⁵`.
 - `IsArcChain 2` holds for `a = (−π/2, π/2, 3π/2)`, `b = (3π/2, 5π/2, 7π/2)`; negative control: it
   fails for `m = 0`, since `a 0 = a 0 + 2π` is false; it fails when consecutive arcs do not
   overlap (`a 1 ≥ b 0`).
@@ -643,7 +656,8 @@ determinants.
 
 ### 4.1 Classification by Stokes matrices
 
-- **Equal Stokes matrices iff holomorphic equivalence** (`stokesMatrices_eq_iff_exists_gauge`):
+- **Equal Stokes matrices iff equivalence by a gauge with `G(0) = 1`**
+  (`stokesMatrices_eq_iff_exists_gauge`):
   two systems with the same normal form `Λ` and sectorial solutions `F`, `F'` on the same chain
   of arcs, each closing up after one turn, have equal Stokes matrices exactly when a gauge `G`
   holomorphic on `|z| < R` with `G(0) = 1` and `z^(r+1) G′ = A′ G − G A` carries `F` to `F'`.
@@ -672,13 +686,14 @@ the Stokes matrices of `F`, and §3.1 uniqueness gives `S' = S`.
   surjectivity part, pp. 97–98, with Sibuya's proof of Theorem 3.5.5, §3.5.4, pp. 107–113.
 
 *Proof route.* The arcs, of opening less than `2π`, are arcs of the circle of directions and the
-chain is a covering of it. The matrices `E S_ν E⁻¹` are flat isotropies on the overlaps (§2.1), a
-1-cocycle of germs tangent to `1`. Sibuya's successive approximations by Cauchy–Heine integrals
-(BorelSummabilityAndResurgence §2.6; Loday-Richaud (3.18)–(3.26), pp. 108–113) split it as
-`F_ν⁻¹ F_{ν+1}` with `F_ν` asymptotic to a common series; then `A = (z^(r+1) F_ν′ + F_ν Λ) F_ν⁻¹`
-glues to a bounded holomorphic function on a punctured disc, holomorphic at `0`, and the common
-expansion is its normal-form gauge by §§2.7, 1.2. The Cauchy–Heine integrals are taken over
-overlaps, which have opening less than `2π` as the sibling requires.
+chain is a covering of it. The matrices `E S_ν E⁻¹` are flat isotropies on the overlaps (§2.1,
+open-arc criterion), a 1-cocycle of germs tangent to `1`. Sibuya's successive approximations by
+Cauchy–Heine integrals (BorelSummabilityAndResurgence §2.6; Loday-Richaud (3.18)–(3.26), pp.
+108–113) split it as `F_ν⁻¹ F_{ν+1}` with `F_ν` asymptotic to a common series; then
+`A = (z^(r+1) F_ν′ + F_ν Λ) F_ν⁻¹` glues to a bounded holomorphic function on a punctured disc,
+holomorphic at `0`, and the common expansion is its normal-form gauge by §§2.7, 1.2. The
+Cauchy–Heine integrals are taken over overlaps, which have opening less than `2π` as the sibling
+requires.
 
 *Needs:* 1.2, 2.1, 2.7, 3.1; BorelSummabilityAndResurgence §2.6.
 
