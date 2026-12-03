@@ -1015,7 +1015,7 @@ suffices to treat `Q = diag(q₁, …, q_m)`, `qᵢ ≠ 0`. For `ε > 0` the dam
 `(2π/λ)^{m/2} |det Q|^{−1/2} e^{iπ sgn Q/4} e^{−i ξᵀQ⁻¹ξ/(2λ)}`, the principal square roots of
 `(−iλqᵢ)^{−1}` producing the factors `e^{±iπ/4}`. Parseval (`SchwartzMap.integral_fourier_smul_eq`)
 writes the integral as an integral of `û` against this, and Taylor's formula for `e^{−iξᵀQ⁻¹ξ/(2λ)}`
-to order `k` in `1/λ`, with remainder bounded by `|ξ|^{2k} λ^{−k}/k!`, gives the sum,
+to order `k` in `1/λ`, with remainder bounded by `(‖Q⁻¹‖/2)^k |ξ|^{2k} λ^{−k}/k!`, gives the sum,
 `∫ (ξᵀQ⁻¹ξ)^j û(ξ) dξ` being `(2π)^m (−quadDiffOp (Q⁻¹))^j u (0)` up to Mathlib's normalization of
 `𝓕`. Mathlib's Fourier transform of Schwartz functions needs an inner product space, which
 `Fin m → ℝ` with the sup norm is not: the integral is first moved to `EuclideanSpace ℝ (Fin m)` by
