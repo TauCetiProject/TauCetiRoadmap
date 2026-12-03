@@ -319,12 +319,14 @@ approximation); Mathlib `RatFunc.num_div_denom`.
   (5.52), p. 153, proof pp. 154–157]. Route (Braess): the knots ξ_k = e^(−a z_k) with
   z_k = 2n − 2√(n(n − k)), a = π/(2√n), give P(x) = ∏_(k<n) (x + ξ_k)(x + 1/ξ_k) with
   |x P(−x)/P(x)| ≤ n e^(−π√n + 4.2) on [0, 1] [B, (5.68)]; the substitution z = 2x/(1 + x²) and
-  the knots ζ_k = max(z₀, 2ξ_k/(1 + ξ_k²)), z₀ = 3n e^(−π√n + 5), give a polynomial of degree n
-  whose function (5.53) has the stated error.
+  the knots ζ_k = max(z₀, 2ξ_k/(1 + ξ_k²)), z₀ = 3n e^(−π√n + 5), give a polynomial p of degree
+  n whose quotient x (p(x) − p(−x))/(p(x) + p(−x)), the form of §3.1 [B, (5.53), p. 153], has
+  the stated error; that error is 2x p(−x)/(p(x) + p(−x)) for x > 0 [B, (5.54), p. 153].
 - **Two-sided form** (prose). e^(−π√(n+2)) ≤ E_(n+1,n)(|x|) ≤ 6n e^(−π√n + 7) for n ≥ 3, the
   lower bound from §3.3 at n + 1, since R_(n+1,n) ⊆ R_(n+1,n+1).
 
-*Needs:* §3.1 (the form (5.53) of the error); ChebyshevSeriesAndRationalApproximation 7.1.
+*Needs:* §3.1 (the quotient x (p(x) − p(−x))/(p(x) + p(−x)) and its error);
+ChebyshevSeriesAndRationalApproximation 7.1.
 
 **Checks.**
 
@@ -539,10 +541,6 @@ Not owned:
   weaker Eₙ(|x|) ≤ 6/n;
 - Laguerre polynomials and orthogonality ([LaguerreJacobi][LJ]); Padé approximants of Stieltjes
   series and de Montessus de Ballore (ChebyshevSeriesAndRationalApproximation);
-- formalized in Tau Ceti:
-  `TauCeti/Analysis/Polynomial/BestApproximation.lean` (the error of best polynomial approximation
-  and de la Vallée-Poussin's polynomial bound) and `TauCeti/Analysis/Fourier/Fejer.lean`
-  (nonnegativity of the Fejér kernel, the step behind |σ_k(f)| ≤ M in §1.1);
 - potential theory, equilibrium measures and the Bernstein–Walsh inequality, which belong to the
   potential theory of orthogonal polynomials and are not used here.
 
