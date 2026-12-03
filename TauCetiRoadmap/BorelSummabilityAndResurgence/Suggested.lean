@@ -14,10 +14,10 @@ to it, together with the definitions their statements need. The README's other h
 targets of the same standing, stated there in prose with their locators or proof routes, and are
 not stated here: stability of Gevrey series under composition (§1.1), the derivative criterion
 for Gevrey asymptotics (§2.1), the Cauchy–Heine theorem (§2.6), the algebra and ramification of
-`k`-summable series (§3.1), the pre-Tauberian theorem and the first Martinet–Ramis Tauberian
-theorem (§3.4), the summability algebra at level one (§4.2), the late-terms law (§4.5), the
-agreement of Gevrey asymptotics with Poincaré expansions (§2.1), and the Malgrange–Ramis and
-cochain characterization of multisummability and the inclusion of the single levels (§5.3).
+`k`-summable series (§3.1), the pre-Tauberian theorem (§3.4), the summability algebra at level
+one (§4.2), the late-terms law (§4.5), the agreement of Gevrey asymptotics with Poincaré
+expansions (§2.1), and the Malgrange–Ramis and cochain characterization of multisummability and
+the inclusion of the single levels (§5.3).
 
 The conventions of the README are used throughout. The variable at the singular point `x = 0`
 is written in logarithmic coordinates `x = exp ζ`, so that a sector of any opening, also wider
@@ -235,6 +235,15 @@ theorem exists_isGevreyAsymp_kLaplace [CompleteSpace E] {k θ δ R K A : ℝ} {a
 Proposition 5.3.12). -/
 theorem isKSummable_iff_isKBorelSummable [CompleteSpace E] {k θ : ℝ} (hk : 0 < k)
     (a : ℕ → E) : IsKSummable k θ a ↔ IsKBorelSummable k θ a := by
+  sorry
+
+/-- 3.4: the first Martinet–Ramis Tauberian theorem. A `k₁`-sum on `[α₁, β₁]` of a series
+Gevrey of order `1/k₂`, `k₁ < k₂`, is a `k₂`-sum of it on every `k₂`-wide closed subarc
+(Loday-Richaud, Corollary 5.3.15). -/
+theorem isKSumOn_of_isGevrey_of_isKSumOn [CompleteSpace E] {k₁ k₂ α₁ β₁ α₂ β₂ : ℝ}
+    (hk₁ : 0 < k₁) (hk : k₁ < k₂) (hα : α₁ ≤ α₂) (hβ : β₂ ≤ β₁) (hlen : π / k₂ ≤ β₂ - α₂)
+    {a : ℕ → E} {f : ℂ → E} (hsum : IsKSumOn k₁ α₁ β₁ a f) (hgev : IsGevrey (1 / k₂) a) :
+    IsKSumOn k₂ α₂ β₂ a f := by
   sorry
 
 /-- 3.4: the second Martinet–Ramis Tauberian theorem. A series `k₁`-summable in all directions

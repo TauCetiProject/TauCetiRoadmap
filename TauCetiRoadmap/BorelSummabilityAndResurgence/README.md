@@ -28,14 +28,15 @@ singular points with their Stokes multipliers and late coefficients (§10.4); it
 remainder theory of DLMF §2.11. This roadmap consumes its §4.3: the level-one Laplace integral of
 Layer 4 is its `rayLaplace`, and the gluing step of §3.2 is its gluing theorem. Its Watson's lemma
 (an expansion of a Laplace integral) is a different theorem from the uniqueness lemma of §2.5. The
-sibling roadmap on irregular singularities of linear systems consumes §§2.1, 2.4, 2.6, 3.1, 5.1 and
-5.3 and owns the applications to differential equations: formal structure, Newton polygons, the main
-asymptotic existence theorem, and the summability and multisummability of formal solutions. The
-roadmap on fractional calculus and Mittag-Leffler functions owns the Mittag-Leffler function and its
-Laplace rules; the Laplace transforms of level `k` here are defined directly and do not use them.
-The roadmap on analytic combinatorics owns coefficient asymptotics from singularities of convergent
-generating functions; §4.5 here goes the other way, from a singularity of the minor to the growth of
-the coefficients of a divergent series.
+sibling roadmap on irregular singularities of linear systems consumes §§2.1, 2.6 and 3.1, uses §§4.3
+and 4.4 in its Checks, and owns the applications to linear systems: formal structure, sectorial
+existence, the single-level summability of formal solutions and Stokes matrices; the
+multisummability of formal solutions of linear systems with several levels is beyond both roadmaps.
+The roadmap on fractional calculus and Mittag-Leffler functions owns the Mittag-Leffler function and
+its Laplace rules; the Laplace transforms of level `k` here are defined directly and do not use
+them. The roadmap on analytic combinatorics owns coefficient asymptotics from singularities of
+convergent generating functions; §4.5 here goes the other way, from a singularity of the minor to
+the growth of the coefficients of a divergent series.
 
 [Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
 `sorry`, the headlines below that carry a Lean name, each with every conclusion this README attaches
@@ -52,11 +53,11 @@ Layer 1 defines Gevrey series and the formal Borel transform. Layer 2 defines se
 asymptotics and exponential flatness and proves their basic theory: algebra, flat equals
 exponentially flat, optimal truncation, the Gevrey Borel–Ritt theorem, Watson's lemma and the
 Ramis–Sibuya theorem. Layer 3 defines `k`-summability (Ramis's definition through Layer 2) and
-connects it with the Borel–Laplace method; it ends with a Tauberian theorem. Layer 4 is level one:
-minors, convolution, the Laplace integral along a ray, the lateral jump across a simple pole and the
-Euler series. Layer 5 builds multisummability from Layers 2–3 and Layer 6 builds resurgence from
-Layer 4. Each subsection has bold headlines, most with a Lean name, a locator with its printed page
-or a proof route, and a *Needs:* line; each layer ends with **Checks.** and *Dependencies*.
+connects it with the Borel–Laplace method; it ends with the Tauberian theorems. Layer 4 is level
+one: minors, convolution, the Laplace integral along a ray, the lateral jump across a simple pole
+and the Euler series. Layer 5 builds multisummability from Layers 2–3 and Layer 6 builds resurgence
+from Layer 4. Each subsection has bold headlines, most with a Lean name, a locator with its printed
+page or a proof route, and a *Needs:* line; each layer ends with **Checks.** and *Dependencies*.
 
 ## Conventions
 
@@ -73,7 +74,7 @@ or a proof route, and a *Needs:* line; each layer ends with **Checks.** and *Dep
   `log |ρ′|` for negative `ρ′`.
 - **Arcs and directions.** `k`-summability on a closed arc `[α, β]` asks for a sum on an open
   sector containing it; in a direction `θ` it means on the closed arc of length `π/k` bisected by
-  `θ` (Loday-Richaud, Definition 5.1.6, p. 137, and the remark after Notation 5.1.7). Only closed
+  `θ` (Loday-Richaud, Definition 5.1.6 and the remark after Notation 5.1.7, p. 137). Only closed
   arcs are used; an open arc of length `> π/k` contains a closed one of length `≥ π/k`.
 - **Borel transforms.** At level `k` the Borel transform is `xⁿ ↦ ξⁿ / Γ(1 + n/k)` (Balser's
   normalization; his book is not used here), a power series in `ξ`, and the Laplace transform
@@ -117,8 +118,8 @@ positive radius.
 
 - **Gevrey order and Borel radius** (`isGevrey_iff_radius_borelTransform_pos`): for `k > 0`, a
   complex series is Gevrey of order `1/k` exactly when the series `∑ borelTransform k a n ξⁿ` has a
-  positive radius of convergence (Loday-Richaud, the remark after Definition 5.3.1, p. 145, at level
-  one, and Definition 5.3.5, p. 151).
+  positive radius of convergence (Loday-Richaud, Definition 5.3.3 (i), p. 148, at level one, and
+  Definition 5.3.6 (i), p. 152).
 
 *Proof route.* `Γ(1 + n/k)` and `(n!)^(1/k)` agree up to factors `Bⁿ` and powers of `n`, by
 Stirling's formula for both or by log-convexity of `Γ` (`Real.Gamma_nat_eq_factorial`); the radius
@@ -262,12 +263,12 @@ connected sector.
   `logSector αⱼ βⱼ ρ` of opening less than `2π` form a cyclic chain covering a full turn
   (`αⱼ < αⱼ₊₁ < βⱼ < βⱼ₊₁` for consecutive sectors, and the last sector overlaps the first shifted
   by `2π`; one sector cannot, being shorter than `2π`). If `fⱼ` is holomorphic on the `j`-th sector
-and bounded on each of its proper subsectors, and every consecutive
-difference, including `f₀(ζ − 2πi) − f_{p−1}(ζ)` across the wrap, is exponentially flat of order
-`k` on the overlap, then there is a Gevrey series `a` of order `1/k` to which every `fⱼ` is
-Gevrey asymptotic of order `1/k` on its sector (adapted from Loday-Richaud, Theorem 5.2.1,
-p. 140, with the remark after it: there the `fⱼ` have asymptotic expansions, Definition 1.1.1,
-p. 2, which makes them bounded on proper subsectors, and that is all the proof uses).
+  and bounded on each of its proper subsectors, and every consecutive difference, including
+  `f₀(ζ − 2πi) − f_{p−1}(ζ)` across the wrap, is exponentially flat of order `k` on the overlap,
+  then there is a Gevrey series `a` of order `1/k` to which every `fⱼ` is Gevrey asymptotic of order
+  `1/k` on its sector (adapted from Loday-Richaud, Theorem 5.2.1, p. 140, with the remark after it:
+  there the `fⱼ` have asymptotic expansions, Definition 1.1.1, p. 2, which makes them bounded on
+  proper subsectors, and that is all the proof uses).
 
 *Proof route.* Cauchy–Heine: Loday-Richaud's proof, pp. 27–29: deform the segment for the
 continuation, expand `1/(t − x)` geometrically for the expansion, and use the residue theorem for
@@ -366,9 +367,12 @@ substitution `u = r^k` gives `kLaplace k θ′ ϕ ζ = exp(−kζ) rayLaplace q 
 `∑ bₙ t^(n/k)` at `0` (exponents `n/k + 1` in the notation of AsymptoticExpansions §4.3). So
 AsymptoticExpansions' gluing theorem `rayLaplace_differentiableOn_and_eqOn`, with
 `α₁ = −min(kδ, π)`, `α₂ = min(kδ, π)` and `σ = max(A, 0)`, gives holomorphy and agreement of the
-Laplace integrals in directions `θ′ ∈ (−δ, δ)`; they glue to `f`. On the subsector about `θ′` of
-opening `π/k` the Gevrey bound is Nevanlinna's estimate (5.3): split `ϕ` into its Taylor polynomial
-of degree `N − 1` and the remainder, bound the remainder by `C A^N |ξ|^N / Γ(1 + N/k)` on the ray
+Laplace integrals in directions `θ′ ∈ (−δ, δ)`; they glue to `f`. That theorem is scalar
+(`q : ℂ → ℂ`): for `E`-valued `ϕ` apply it to `ℓ ∘ ϕ` for each continuous linear functional `ℓ`,
+which commutes with the Bochner integral where it converges, and conclude with
+`SeparatingDual.eq_zero_of_forall_dual_eq_zero`, as in 2.5. On the subsector about `θ′` of opening
+`π/k` the Gevrey bound is Nevanlinna's estimate (5.3): split `ϕ` into its Taylor polynomial of
+degree `N − 1` and the remainder, bound the remainder by `C A^N |ξ|^N / Γ(1 + N/k)` on the ray
 (Cauchy estimates on the disc, the growth bound beyond it), and integrate against `|exp(−r^k W)|`.
 
 *Needs:* 1.2, 2.1; AsymptoticExpansions §4.3; Mathlib's `Real.Gamma_eq_integral`.
@@ -400,9 +404,10 @@ the derivative in `ξ^k` (Conventions).
   continues to an unbounded open sector containing that arc with `‖ϕ(ξ)‖ ≤ K exp(A |ξ|^k₂)`; the
   `k₁`-sum is then `kLaplace k₂ θ ϕ` in the bisecting direction `θ` and the directions near it
   (adapted from Loday-Richaud, Theorem 5.3.14, pp. 166–167, proof pp. 167–173).
-- **First Martinet–Ramis Tauberian theorem** (prose target): for `0 < k₁ < k₂` and closed arcs
-  `I₁ ⊇ I₂` of lengths `≥ π/k₁` and `≥ π/k₂`, a series Gevrey of order `1/k₂` and `k₁`-summable on
-  `I₁` is `k₂`-summable on `I₂`, with the same sum there (Loday-Richaud, Corollary 5.3.15, p. 173).
+- **First Martinet–Ramis Tauberian theorem** (`isKSumOn_of_isGevrey_of_isKSumOn`): in a complete
+  space, for `0 < k₁ < k₂` and closed arcs `[α₁, β₁] ⊇ [α₂, β₂]` with `π/k₂ ≤ β₂ − α₂`, if `f` is a
+  `k₁`-sum of a series Gevrey of order `1/k₂` on `[α₁, β₁]` (`IsKSumOn k₁ α₁ β₁ a f`), then the same
+  `f` is a `k₂`-sum of it on `[α₂, β₂]` (Loday-Richaud, Corollary 5.3.15, p. 173).
 
 *Proof route.* The pre-Tauberian theorem as in Loday-Richaud, by Nevanlinna-type estimates
 (5.8)–(5.14), pp. 167–173, done there in full for `1/k₁ < 2/k₂`; the other case is reduced in the
@@ -448,7 +453,7 @@ the series is `k₁`-summable, so by 5.3.15 it is `k₂`-summable in every direc
 
 ### Dependencies
 
-Layers 1–2; Tau Ceti (Cauchy's theorem); Mathlib's Gamma integral.
+Layers 1–2; AsymptoticExpansions §4.3; Tau Ceti (Cauchy's theorem); Mathlib's Gamma integral.
 
 ## Layer 4: level one: minors, convolution, Stokes jumps and the Euler series
 
@@ -604,30 +609,32 @@ difference of the last pieces, Gevrey of order `1/k_(m+1)`. Loday-Richaud proves
 with the multi-level Tauberian Theorem 7.7.5, p. 233, proved in a framework (the sheaf spaces of
 wild analytic continuation of Loday-Richaud, §3.6.2, p. 116) not built here; here use induction with
 the first Tauberian theorem 3.4 instead: `v₀ = u − (v₁ + ⋯ + v_m)` is Gevrey of order `1/k₁`, so 3.4
-makes it `k₁`-summable on the arc of level `1`, with the same sum on the arc of level `0`; merge it
-into `v₁` and repeat. The sums then agree on the last arc by Watson uniqueness 2.5.
+makes it `k₁`-summable on the arc of level `1`, with the same sum there; merge it into `v₁` and
+repeat. The sums then agree on the last arc by Watson uniqueness 2.5.
 
-*Needs:* 2.5, 3.4, 5.1.
+*Needs:* 2.5, 3.1, 3.4, 5.1.
 
 ### 5.3 The cochain characterization
 
 - **Malgrange–Ramis characterization** (prose target): for a multi-arc with `k₀ > 1/2`, `a` has a
   multisum `F` exactly when there is a finite covering of a full turn by sectors and holomorphic
-  functions `fᵢ` on them, bounded on proper subsectors, every consecutive difference exponentially
-  flat of order `k₀`, the differences on sectors meeting `[αⱼ, βⱼ]` flat of order `kⱼ₊₁` (`j < ν`)
-  and no difference on the sectors meeting the last arc; then `F` is the function given there
-  (Loday-Richaud, Definitions 7.2.10, p. 206, and 7.3.1, p. 209, Remark 7.2.11, p. 206, Proposition
-  7.3.2, p. 209, and Theorem 7.5.3, p. 220).
+  functions `fᵢ` on them, each asymptotic to `a` on its sector (Poincaré asymptotics suffices: with
+  the flat differences, 2.6 makes each `fᵢ` Gevrey asymptotic of order `1/k₀` to `a`) and bounded on
+  proper subsectors, every consecutive difference exponentially flat of order `k₀`, the differences
+  on sectors meeting `[αⱼ, βⱼ]` flat of order `kⱼ₊₁` (`j < ν`) and no difference on the sectors
+  meeting the last arc; then `F` is the function given there (Loday-Richaud, Definitions 7.2.10, p.
+  206, and 7.3.1, p. 209, Remark 7.2.11, p. 206, Proposition 7.3.2, p. 209, and Theorem 7.5.3, p.
+  220).
 - **Single levels are multisummable** (prose target): a series `kⱼ`-summable on `[αⱼ, βⱼ]` is
   multisummable on the multi-arc with sum its `kⱼ`-sum (Loday-Richaud, Proposition 7.2.14 (ii), p.
   207).
 - **Products** (`IsMultisum.mul`): the multisum of a Cauchy product is the product of the multisums
   (Loday-Richaud, Proposition 7.2.14 (i), p. 207, transported by Theorem 7.5.3, p. 220).
 
-The characterization and the single levels are the forms in which formal solutions of linear
-systems are proved multisummable (Loday-Richaud, Theorem 7.3.5, p. 210); that theorem rests on the
-main asymptotic existence theorem and is beyond both this roadmap and the sibling roadmap on
-irregular singularities.
+The characterization and the single levels are the forms in which formal solutions of linear systems
+are proved multisummable (Loday-Richaud, Theorem 7.3.5, p. 210); that theorem rests on the main
+asymptotic existence theorem and is beyond both this roadmap and the sibling roadmap on irregular
+singularities.
 
 *Proof route.* Proposition 7.3.2 by the Ramis–Sibuya theorem 2.6 (one direction) and Borel–Ritt 2.4
 (the other); Theorem 7.5.3 as in Loday-Richaud, pp. 220–222, with the Malgrange–Ramis Lemma 7.2.3,
@@ -683,8 +690,8 @@ Layers 2–4.
 ### 6.1 Continuable germs
 
 **Definition** (`IsOmegaContinuable`): `ϕ` is holomorphic on a disc `|ξ| < r` that meets `Ω` at most
-in `0`, and continues analytically (`TauCeti.ContinuesAlong`, at the pin) along every continuous
-path `c : [0, 1] → ℂ \ Ω` that starts in that disc (Delabaere, Definition 3.7, p. 39).
+in `0`, and continues analytically (`TauCeti.ContinuesAlong`) along every continuous path
+`c : [0, 1] → ℂ \ Ω` that starts in that disc (Delabaere, Definition 3.7, p. 39).
 
 *Needs:* Tau Ceti's continuation along paths (`TauCeti.ContinuesAlong`,
 `TauCeti.IsAnalyticContinuationAlong`), with its uniqueness lemmas and the monodromy theorem
@@ -713,7 +720,7 @@ theorem, with both factors continuable, is in *Beyond this roadmap*.
 - Negative control for the disc condition: with `Ω = {1/2}` and `ϕ = 1/(1 − ξ)`, the radius must be
   at most `1/2` although `ϕ` is holomorphic on `|ξ| < 1`; with `r = 1` the disjointness fails.
 - Negative control for the paths: `ϕ = 1/(1 − ξ)` is not `{2}`-continuable, since the path
-  `c(t) = 2t` avoids `2` until its end but no function element is analytic at `c(1/2) = 1`.
+  `c(t) = 3t/2` avoids `2` but no function element is analytic at `c(2/3) = 1`.
 - `6.2` at `ϕ = exp`, `ψ = 1/(1 − ξ)`: `borelConv` is `e^ξ ∫₀^ξ e^(−s)/(1 − s) ds`
   (`0.41227039380346451` at `ξ = 0.3` both ways), which is `{1}`-continuable.
 - Negative control for an entire factor:
@@ -731,10 +738,9 @@ Layer 4; Tau Ceti (continuation along paths, Cauchy's theorem).
 
 The sibling roadmap on irregular singularities of linear systems consumes §2.1 (`logSector` and
 Gevrey asymptotics), §2.6 (Cauchy–Heine, and Ramis–Sibuya for its Gevrey bound) and §3.1
-(`k`-summability) for the summability of formal solutions, and checks its examples against the
-jump of §4.3 and the Euler series of §4.4.
-Natural further consumers are the exact WKB analysis and the resurgence of Painlevé transcendents
-(Beyond).
+(`k`-summability) for the summability of formal solutions, and checks its examples against the jump
+of §4.3 and the Euler series of §4.4. Natural further consumers are the exact WKB analysis and the
+resurgence of Painlevé transcendents (Beyond).
 
 ## Scope and ownership
 
@@ -759,20 +765,19 @@ Owned here:
 **Not owned here.**
 - Poincaré asymptotic expansions and their Borel–Ritt theorem are owned by
   [AsymptoticExpansions](../AsymptoticExpansions/README.md) §§1.3–1.6, and its Watson's lemma
-  (§§3.3, 4.2) is the expansion of a Laplace integral, a different theorem from §2.5 here; the
-  asymptotic-expansion predicate, the Poincaré Borel–Ritt theorem and that Watson's lemma are
-  formalized in Tau Ceti after the pin. Its §4.3 owns `rayLaplace` and the gluing of Laplace
-  integrals over neighbouring rays, consumed here in §§3.2 and 4.2–4.4. Its §10.4 owns the solutions
-  at an irregular singularity of rank one with their Stokes multipliers (DLMF 2.7.17) and late
-  coefficients (DLMF 2.7.12–2.7.18), the differential-equation counterpart of §4.5; it excludes only
-  the remainder theory of DLMF §2.11, and §4.3 here is the Stokes jump of Borel sums.
+  (§§3.3, 4.2) is the expansion of a Laplace integral, a different theorem from §2.5 here. Its §4.3
+  owns `rayLaplace` and the gluing of Laplace integrals over neighbouring rays, consumed here in
+  §§3.2 and 4.2–4.4. Its §10.4 owns the solutions at an irregular singularity of rank one with their
+  Stokes multipliers (DLMF 2.7.17) and late coefficients (DLMF 2.7.12–2.7.18), the
+  differential-equation counterpart of §4.5; it excludes only the remainder theory of DLMF §2.11,
+  and §4.3 here is the Stokes jump of Borel sums.
 - Écalle's convolution theorem for two continuable germs and the resurgent algebra are in *Beyond
-  this roadmap*; their only proof is in Sauzin's volume I, not read.
-- Linear differential systems at irregular singular points: formal structure, sectorial
-  existence, the summability of their formal solutions at a single level (Loday-Richaud,
-  Theorem 5.2.5, p. 142) and their Stokes matrices belong to the sibling roadmap on irregular
-  singularities of linear systems; the multisummability of their formal solutions (Theorem 7.3.5,
-  p. 210) is beyond both roadmaps.
+  this roadmap*, with Sauzin's volume I cited by title.
+- Linear differential systems at irregular singular points: formal structure, sectorial existence,
+  the summability of their formal solutions at a single level (Loday-Richaud, Theorem 5.2.5, p. 142)
+  and their Stokes matrices belong to the sibling roadmap on irregular singularities of linear
+  systems; the multisummability of their formal solutions (Theorem 7.3.5, p. 210) is beyond both
+  roadmaps.
 - The Mittag-Leffler function and the Laplace rules of fractional calculus belong to the roadmap on
   fractional calculus and Mittag-Leffler functions; nothing here uses them.
 - Coefficient asymptotics from singularities of convergent generating functions belong to
@@ -832,15 +837,16 @@ Owned here:
 - **Écalle's convolution theorem and the resurgent algebra**: for closed discrete `Ω₁`, `Ω₂` with
   `Ω₁ ∪ Ω₂ ∪ (Ω₁ + Ω₂)` closed and discrete, the convolution of an `Ω₁`-continuable and an
   `Ω₂`-continuable germ is continuable off that set (stated in Delabaere, Theorem 3.2, p. 39, as a
-  reminder; Delabaere proves the case of `ℤ` on the first sheets, §4.3 and Theorem 4.1, pp. 79–87,
-  by a symmetric homotopy whose construction is partly left to the reader); hence, for `Ω + Ω ⊆ Ω`,
-  the `Ω`-resurgent series form an algebra. The proof is in Sauzin, *Divergent Series, Summability
-  and Resurgence I*, cited by title.
+  reminder, where the display of `Ω₁ + Ω₂` misprints `ω₂ ∈ Ω₁` for `ω₂ ∈ Ω₂`; Delabaere proves the
+  case of `ℤ` on the first sheets, §4.3 and Theorem 4.1, pp. 79–87, by a symmetric homotopy whose
+  construction is partly left to the reader); hence, for `Ω + Ω ⊆ Ω`, the `Ω`-resurgent series form
+  an algebra. The proof is in Sauzin, *Divergent Series, Summability and Resurgence I*, cited by
+  title.
 - **Alien calculus**: alien derivations, the bridge equation and Stokes automorphisms (Écalle;
   Sauzin, *Divergent Series, Summability and Resurgence I*, by title).
 - **Resurgent composition and nonlinear equations**: stability of resurgent series under
   substitution and inversion, and the summability of formal solutions of nonlinear equations
-  (Braaksma; Delabaere's treatment of Painlevé I in volume III, chapters 5–6, not read here).
+  (Braaksma; Delabaere's treatment of Painlevé I in volume III, chapters 5–6).
 - **Further approaches to multisummability**: Écalle's acceleration, Balser–Tougeron iterated
   Laplace integrals (Loday-Richaud, Definition 7.4.4 and Theorem 7.4.5, p. 218), the relative Watson
   lemma (Loday-Richaud, Theorem 7.2.1, p. 200, proved there only through the Tauberian theorem), and
@@ -851,10 +857,15 @@ Owned here:
 - **[lean-CKMA](https://github.com/bjbraams/lean-CKMA)** (the author's project, Apache 2.0, commit
   f2c08ab): its synopsis file `SYNOPSIS50.md` lists Gevrey asymptotics, Borel–Laplace summation,
   multisummability and resurgence as entries 50.42–50.56 and 50.72 (covered by Layers 1–6 here, with
-  50.48, 50.53, 50.54, 50.56 and 50.72 in Beyond); it has no Lean formalization of them.
+  50.48, 50.53, 50.54, 50.56 and 50.72 in Beyond). Of these only 50.45 is begun in Lean, at level
+  one, in `CKMA/Analysis/Asymptotics/BorelLaplace.lean`: a Borel transform continued with
+  exponential growth to a sector of opening less than `π` about a ray is summed by the Laplace
+  integral along that ray on sectors of opening between `π` and `π` plus that opening (§3.2 here at
+  `k = 1`); the holomorphy of the Laplace integral and a first-order remainder bound are proved, and
+  the summation theorem itself is stated with `sorry`.
 - Tau Ceti has a formal Borel transform of power series
-  (`TauCeti/RingTheory/PowerSeries/Borel.lean`, after the pin), the purely algebraic map
-  `xⁿ ↦ xⁿ/n!`; it has no analytic Borel sum.
+  (`TauCeti/RingTheory/PowerSeries/Borel.lean`), the purely algebraic map `xⁿ ↦ xⁿ/n!`; it has no
+  analytic Borel sum.
 
 ## References
 
@@ -869,21 +880,21 @@ Owned here:
   18; Proposition 1.2.12, pp. 18–19; Definition 1.2.15, p. 20; Proposition 1.2.17, pp. 20–21;
   Theorem 1.3.1, p. 22, proof pp. 22–25; Definition 1.4.1, p. 26; Theorem 1.4.2, p. 27, proof pp.
   27–29; Comment 5.1.1 and Definition 5.1.2, p. 135; Theorem 5.1.3 and Corollary 5.1.4, p. 136;
-  Comments 5.1.5 and Definition 5.1.6, p. 137; Remark 5.1.8, Comment 5.1.9 and Propositions
-  5.1.10–5.1.11, p. 138; Theorem 5.2.1, p. 140; Theorem 5.2.5, p. 142; Definition 5.3.1, pp.
-  145–146; p. 147; Definition 5.3.5, p. 151; Definition 5.3.6, p. 152; Proposition 5.3.7, pp.
-  152–153; Theorem 5.3.9, pp. 156–163; Definition 5.3.11, p. 164; Proposition 5.3.12, p. 165;
-  Theorem 5.3.14, pp. 166–173; Corollary 5.3.15, p. 173; Corollary 5.3.16 and Example 5.3.17, p.
-  174; Example 7.1.1, pp. 198–199; Theorem 7.2.1, p. 200; Lemma 7.2.3, p. 202; Example 7.2.8, p.
-  205; Definition 7.2.9, p. 205; Definition 7.2.10, Remark 7.2.11, p. 206; Proposition 7.2.14, p.
-  207; Definition 7.3.1, Proposition 7.3.2, p. 209; Theorem 7.3.5, p. 210; Definition 7.4.4 and
-  Theorem 7.4.5, p. 218; Proposition 7.5.1, pp. 219–220; Definition 7.5.2 and Theorem 7.5.3, p. 220;
-  Definition 7.5.5, p. 222; Proposition 7.5.7, p. 223; Theorem 7.7.5, p. 233.
-- K. Iwaki and T. Nakanishi, Exact WKB analysis and cluster algebras, *J. Phys. A* 47 (2014). Not
-  read; cited by title in *Beyond this roadmap* only.
-- F. W. J. Olver, *Asymptotics and Special Functions*, A K Peters, 1997. Not read for this roadmap;
-  cited by title in *Beyond this roadmap* only.
+  Comments 5.1.5, Definition 5.1.6 and Notation 5.1.7, p. 137; Remark 5.1.8, Comment 5.1.9 and
+  Propositions 5.1.10–5.1.11, p. 138; Theorem 5.2.1, p. 140; Theorem 5.2.5, p. 142; Definition
+  5.3.1, pp. 145–146; p. 147; Definition 5.3.3, p. 148; Definition 5.3.5, p. 151; Definition 5.3.6,
+  p. 152; Proposition 5.3.7, pp. 152–153; Theorem 5.3.9, pp. 156–163; Definition 5.3.11, p. 164;
+  Proposition 5.3.12, p. 165; Theorem 5.3.14, pp. 166–173; Corollary 5.3.15, p. 173; Corollary
+  5.3.16 and Example 5.3.17, p. 174; Example 7.1.1, pp. 198–199; Theorem 7.2.1, p. 200; Lemma 7.2.3,
+  p. 202; Example 7.2.8, p. 205; Definition 7.2.9, p. 205; Definition 7.2.10, Remark 7.2.11, p. 206;
+  Proposition 7.2.14, p. 207; Definition 7.3.1, Proposition 7.3.2, p. 209; Theorem 7.3.5, p. 210;
+  Definition 7.4.4 and Theorem 7.4.5, p. 218; Proposition 7.5.1, pp. 219–220; Definition 7.5.2 and
+  Theorem 7.5.3, p. 220; Definition 7.5.5, p. 222; Proposition 7.5.7, p. 223; Theorem 7.7.5, p. 233.
+- K. Iwaki and T. Nakanishi, Exact WKB analysis and cluster algebras, *J. Phys. A* 47 (2014). Cited
+  by title in *Beyond this roadmap* only.
+- F. W. J. Olver, *Asymptotics and Special Functions*, A K Peters, 1997. Cited by title in *Beyond
+  this roadmap* only.
 - R. B. Paris, *Hadamard Expansions and Hyperasymptotic Evaluation*, Cambridge University Press,
-  2011. Not read; cited by title in *Beyond this roadmap* only.
+  2011. Cited by title in *Beyond this roadmap* only.
 - D. Sauzin, *Divergent Series, Summability and Resurgence I*, Lecture Notes in Mathematics 2153,
-  Springer, 2016. Not available; cited by title in *Beyond this roadmap* only.
+  Springer, 2016. Cited by title in *Beyond this roadmap* only.
