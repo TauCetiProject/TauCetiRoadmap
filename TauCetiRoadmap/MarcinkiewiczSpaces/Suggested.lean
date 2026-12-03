@@ -77,19 +77,19 @@ theorem distribution_decreasingRearrangement (f : X → ℝ≥0∞) (s : ℝ≥0
   sorry
 
 /-- The rearrangement preserves the integral. -/
-theorem lintegral_decreasingRearrangement [SFinite μ] {f : X → ℝ≥0∞} (hf : Measurable f) :
+theorem lintegral_decreasingRearrangement {f : X → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ t in Ioi (0 : ℝ), decreasingRearrangement μ f t = ∫⁻ x, f x ∂μ := by
   sorry
 
 /-- The truncation formula `∫_{(0,t]} f* = inf_c (∫ (f - c) dμ + t c)`. -/
-theorem lintegral_Ioc_decreasingRearrangement [SFinite μ] {f : X → ℝ≥0∞} (hf : Measurable f)
+theorem lintegral_Ioc_decreasingRearrangement {f : X → ℝ≥0∞} (hf : Measurable f)
     {t : ℝ} (ht : 0 ≤ t) :
     ∫⁻ s in Ioc 0 t, decreasingRearrangement μ f s =
       ⨅ c : ℝ≥0∞, (∫⁻ x, (f x - c) ∂μ) + ENNReal.ofReal t * c := by
   sorry
 
 /-- Subadditivity of the integrated rearrangement. -/
-theorem lintegral_Ioc_decreasingRearrangement_add_le [SFinite μ] {f g : X → ℝ≥0∞}
+theorem lintegral_Ioc_decreasingRearrangement_add_le {f g : X → ℝ≥0∞}
     (hf : Measurable f) (hg : Measurable g) {t : ℝ} (ht : 0 ≤ t) :
     ∫⁻ s in Ioc 0 t, decreasingRearrangement μ (f + g) s ≤
       (∫⁻ s in Ioc 0 t, decreasingRearrangement μ f s) +

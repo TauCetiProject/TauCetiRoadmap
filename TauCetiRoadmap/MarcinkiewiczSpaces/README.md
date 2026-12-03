@@ -13,9 +13,9 @@ theorem that weak `L^p` is Grothendieck for every sigma-finite measure and `1 < 
 BanachSpaceTheory supplies the bidual and Goldstine's theorem, the Eberlein–Šmulian theorem,
 weakly compact operators and Gantmacher's theorem, and the representation of the dual of `C(K)`
 by regular measures. SchattenClassesAndSchurMultipliers supplies Sierpiński's theorem, and
-VonNeumannAlgebras supplies finite measure algebras and the probability classification.
-Mathlib supplies measures, the layer-cake formula, almost-everywhere quotients, and normed
-lattices with a solid norm. The rearrangement built here is the commutative case of the
+VonNeumannAlgebras supplies the probability classification, and BochnerSpaces supplies the
+quotient of finite-measure sets. Mathlib supplies measures, the layer-cake formula,
+almost-everywhere quotients, and normed lattices with a solid norm. The rearrangement built here is the commutative case of the
 generalized singular values of NoncommutativeIntegration.
 
 Layer 1 builds distribution functions and decreasing rearrangements. Layer 2 builds Banach
@@ -72,16 +72,22 @@ Lemmas 3.8, 3.11, 3.13 and 3.18.
 ### 1.2 Equimeasurability and preservation of the integral
 
 Prove equimeasurability: for every `s`, the Lebesgue measure of `{t > 0 | s < f*(t)}`
-equals `d_f(s)`. Deduce `∫_{(0,∞)} f* = ∫ f dμ` for measurable `f` on an s-finite space.
-See thesis Lemma 3.12.
+equals `d_f(s)`. Deduce `∫_{(0,∞)} f* = ∫ f dμ` for measurable `f` and any measure `μ`.
+Apply Mathlib's layer-cake identity to finite truncations and pass to the limit by
+monotone convergence for extended-valued functions. See thesis Lemma 3.12.
 
 *Needs:* §1.1 and Mathlib’s layer-cake API.
 
 ### 1.3 Truncation and subadditivity
 
-Prove the truncation formula: on an s-finite space, for measurable `f` and `t ≥ 0`,
-`∫_{(0,t]} f* = inf_{c : ℝ≥0∞} (∫ (f − c) dμ + t c)`, with truncated subtraction. Deduce the
-subadditivity `∫_{(0,t]} (f + g)* ≤ ∫_{(0,t]} f* + ∫_{(0,t]} g*` for measurable `f` and `g`.
+For any measure `μ`, measurable `f` and `t ≥ 0`, prove
+`∫_{(0,t]} f* = inf_{c : ℝ≥0∞} (∫ (f − c)₊ dμ + t c)`, with truncated subtraction.
+For finite `c`, layer cake expresses the objective as `t c + ∫_{(c,∞)} d_f(a) da`,
+and the left side as `∫_{(0,∞)} min(t, d_f(a)) da`. For `t > 0`, the threshold
+`c = f*(t)` switches the minimum from `t` to `d_f`, giving equality. If this
+threshold is infinite, both sides are infinite. For `t = 0`, choose `c = ∞`.
+Deduce subadditivity of the integrated rearrangement for measurable `f` and `g` by using
+the sum of their thresholds and `(f + g − (a + b))₊ ≤ (f − a)₊ + (g − b)₊`.
 See thesis Lemmas 3.17 and 3.26.
 
 *Needs:* §§1.1–1.2 and Mathlib integration.
@@ -101,7 +107,9 @@ The indicator of a measurable set of measure `m` rearranges to the indicator of
 `(0, m)` on `(0, ∞)`: equal to one for `0 < t < m` and to zero for `t ≥ m`. On a single atom
 of mass one no measurable set has measure `1/2`, although the integrated rearrangement of the
 constant one up to `1/2` is `1/2`, so the hypothesis that the space be atomless cannot be
-dropped.
+dropped. On one point of infinite mass with `f = 1`, integrate up to `t = 1`. The
+truncation objective is infinite for `c < 1` and equals `c` for finite `c ≥ 1`, so both
+sides of §1.3 equal one.
 
 *Needs:* §§1.1–1.4.
 
@@ -113,10 +121,14 @@ Define a function norm `ρ` on measurable `f : X → ℝ≥0∞`: `ρ(f) = 0` if
 everywhere, `ρ(f + g) ≤ ρ(f) + ρ(g)`, `ρ(c f) = c ρ(f)` for finite `c ≥ 0`, and `ρ(f) ≤ ρ(g)`
 when `f ≤ g` almost everywhere. Say that `ρ` has the Fatou property when `f_n ↑ f` pointwise
 implies `ρ(f_n) ↑ ρ(f)`. Define `E_ρ(μ)` as the subspace of `X →ₘ[μ] ℝ` of classes `f` with
-`ρ(‖f‖ₑ) < ∞`, normed by `ρ(‖f‖ₑ)`. Prove that `E_ρ(μ)` is a normed lattice with solid norm
-and that its elements are finite almost everywhere. Prove that it is complete when `ρ` has
-the Fatou property. Under that same hypothesis, prove countable interpolation for `E_ρ(μ)`.
-See thesis Definitions 3.1 and 3.3 and Lemmas 3.2 and 3.4.
+`ρ(‖f‖ₑ) < ∞`, normed by `ρ(‖f‖ₑ)`. Prove that a measurable `f : X → ℝ≥0∞` with
+`ρ(f) < ∞` is finite almost everywhere. Indeed, on `A = {f = ∞}` one has
+`n ρ(1_A) ≤ ρ(f)` for every positive integer `n`, so `ρ(1_A) = 0` and `μ(A) = 0`.
+Prove that `E_ρ(μ)` is a normed lattice with solid norm and is complete when `ρ` has
+the Fatou property. For countable interpolation, take the pointwise supremum `w` of
+the increasing sequence using representatives on a common conull set. Since
+`u₁ ≤ w ≤ v₁`, solidity and `|w| ≤ |u₁| ⊔ |v₁|` show that `w ∈ E_ρ(μ)` for any
+function norm. See thesis Definitions 3.1 and 3.3 and Lemmas 3.2 and 3.4.
 
 *Needs:* Mathlib `MeasureTheory.AEEqFun` and the countable interpolation convention.
 
@@ -142,8 +154,12 @@ and Lemma 3.31.
 
 Develop the gauge conditions. `M_ψ(s, t) ≥ 1` for all `s > 1` and `t > 0`. A uniform lower
 gap holds iff some `s > 1` has `inf_{t > 0} M_ψ(s, t) > 1`. If it holds for one `s > 1`, it holds
-for every `s > 1` with a possibly different gap constant. It holds iff the gap at zero and the
-gap at infinity hold for a common `s`, and iff there are `C > 0` and `0 < α < 1` with
+for every `s > 1` with a possibly different gap constant. Each endpoint gap also holds
+for every dilation once it holds for one. For `1 < s′ < s`, concavity gives
+`ψ(s′t) − ψ(t) ≥ ((s′ − 1)/(s − 1)) (ψ(st) − ψ(t))` for every `t > 0`. Divide by
+`ψ(t)` and take the lower limit at the endpoint in question. For `s′ ≥ s`, use
+monotonicity. The uniform gap holds iff both endpoint gaps hold, and iff there are
+`C > 0` and `0 < α < 1` with
 `ψ(λt) ≤ C λ^α ψ(t)` for `0 < λ ≤ 1` and `t > 0`. Under a uniform lower gap,
 `∫_{(0,t]} ψ(u)/u du ≤ ((s − 1) c / (c − 1)) ψ(t)` for every `t > 0`. Conversely, if this
 integral is at most `C ψ(t)` for every `t > 0`, then a uniform lower gap holds. See thesis
@@ -205,14 +221,16 @@ nonnegative on the positive cone of `E`. Prove that every bounded functional is 
 difference of two positive ones. Prove the Riesz–Kantorovich formulas
 `(x' ⊔ y')(u) = sup {x'(v) + y'(u − v) | 0 ≤ v ≤ u}` for `u ≥ 0`, and the corresponding
 formula for `⊓`. Prove that they make the dual a Dedekind complete Banach lattice with solid
-dual norm, and that `|x'(u)| ≤ |x'|(|u|)`.
+dual norm, and that `|x'(u)| ≤ |x'|(|u|)`. See thesis §2.1, Definition 2.2 and the
+discussion following it.
 
 *Needs:* Mathlib’s continuous dual and the real Banach lattice conventions.
 
 ### 3.4 Order continuity of a norm
 
 A Banach lattice has order continuous norm if every decreasing net of positive elements
-with infimum zero converges to zero in norm.
+with infimum zero converges to zero in norm. See thesis §2.1, immediately after
+Definition 2.3.
 
 *Needs:* the Banach lattice conventions.
 
@@ -305,17 +323,21 @@ de Pagter–Sukochev, Theorem 4.3.
 ### 4.1 Rearrangement comparison by isomorphisms modulo null sets
 
 On `(0, γ)` with Lebesgue measure, let `f` be measurable, positive and finite almost
-everywhere, with `f*` finite for `0 < t < γ`. For `γ = ∞` also assume `f*(t) → 0` as
-`t → ∞`. For every `a > 1`, prove that a measure-preserving isomorphism `φ` of `(0, γ)`
-modulo null sets satisfies `a⁻¹ f ≤ f* ∘ φ ≤ a f` almost everywhere. Match the bands
+everywhere. For `γ = ∞` also assume `f*(t) → 0` as `t → ∞`, so every positive superlevel
+set has finite measure. In either case, the superlevel measures tend to zero as the
+level increases, so `f*` is finite for `0 < t < γ`. For every `a > 1`, prove that a
+measure-preserving isomorphism `φ` of `(0, γ)` modulo null sets satisfies
+`a⁻¹ f ≤ f* ∘ φ ≤ a f` almost everywhere. Match the bands
 `a^k < f ≤ a^(k+1)` to the bands of `f*` by equimeasurability and the standard Borel
 finite-measure isomorphism on each band. On the half-line, if `f = 1` on `(0,1)` and
 `f = 2` elsewhere, `f* = 2` everywhere and the upper inequality fails for `1 < a < 2`.
 Composition with a measure-preserving isomorphism preserves rearrangements and gives an
 isometric lattice automorphism of `M_ψ(0, γ)` whose adjoint is a lattice automorphism.
-See thesis Lemma 4.2 for finite `γ` and de Pagter–Sukochev, Lemma 5.5(i) for the half-line.
+Thesis Lemma 4.2 gives the finite-interval comparison. On the half-line,
+de Pagter–Sukochev, Lemma 5.5(i), gives `f ≤ 2 f* ∘ φ`, the one-sided estimate
+used in §4.2. The band matching above proves the two-sided comparison for general `a > 1`.
 
-*Needs:* §§1.1–1.2 and 2.3 and Tau Ceti’s standard Borel probability classification.
+*Needs:* §§1.1–1.2, §2.3, §3.3 and Tau Ceti’s standard Borel probability classification.
 
 ### 4.2 Uniform-gap sufficiency
 
@@ -407,19 +429,21 @@ Grothendieck. On `(0, ∞)` the space is `L¹ ∩ L^∞`, which is not Grothendi
 
 ### 4.8 Sigma-finite measure algebras
 
-Extend the finite measure algebra from VonNeumannAlgebras Layer 2 to sigma-finite
-measures. Use measurable sets of finite measure modulo null symmetric difference, with
-union, intersection and relative complement and metric `μ(A ∆ B)`. Prove separability
-when the sigma-algebra is countably generated, by adjoining a finite-measure exhaustion
-to the generators and approximating on each exhaustion set. If this algebra is separable
-and the measure is atomless, classify it up to a measure-preserving isomorphism as the
-finite-measure classes of Lebesgue measure on `(0, μ(X))`. Normalize each positive
-finite-measure member of a countable partition and use VonNeumannAlgebras' probability
-classification, then rescale and patch to consecutive intervals of the corresponding
-lengths. See thesis Lemma 6.2 and Theorem 6.4 and de Pagter–Sukochev, Proposition 6.2,
-Step 1.
+Use BochnerSpaces §3.3 for the quotient of finite-measure measurable sets by null
+symmetric difference, its metric `μ(A ∆ B)`, its set operations, its transport under
+restriction and measure-preserving maps, and its separability criterion in terms of
+`MeasureTheory.IsSeparable μ`. On a countably generated sigma-algebra, apply
+Mathlib's `MeasureTheory.isSeparable_of_sigmaFinite`.
 
-*Needs:* VonNeumannAlgebras Layer 2 and SchattenClassesAndSchurMultipliers §7.1.
+For an atomless sigma-finite measure with separable finite-measure quotient, classify
+that quotient up to a measure-preserving isomorphism as the finite-measure classes of
+Lebesgue measure on `(0, μ(X))`. Normalize each positive finite-measure member of a countable
+partition and use VonNeumannAlgebras' probability classification. Rescale and patch onto
+consecutive intervals of the corresponding lengths. A null space gives the one-element
+quotient. See thesis Theorem 6.4 and de Pagter–Sukochev, Proposition 6.2, Step 1.
+
+*Needs:* BochnerSpaces §3.3, VonNeumannAlgebras Layer 2, SchattenClassesAndSchurMultipliers
+§7.1 and Mathlib measure separability.
 
 ### 4.9 Transport along measure-algebra isomorphisms
 
@@ -434,7 +458,7 @@ classification above this restricts to an isometric lattice isomorphism
 sigma-finiteness, a point of infinite mass and the empty space have the same algebra of
 finite-measure classes, while their spaces of real measurable functions differ.
 
-*Needs:* §§1.1–1.2, §2.2 and §4.8.
+*Needs:* §§1.1–1.2, §2.2, §4.8 and BochnerSpaces §3.3.
 
 ### 4.10 Conditional expectation and the product embedding
 
@@ -491,14 +515,17 @@ decreasing rearrangement for a commutative algebra. Layer 1 constructs the scala
 rearrangement independently.
 
 SchattenClassesAndSchurMultipliers §7.1 owns atomlessness and Sierpiński's theorem.
-VonNeumannAlgebras Layer 2 owns finite measure algebras and the classification of separable
-atomless probability measure algebras. This roadmap supplies the sigma-finite extension.
+VonNeumannAlgebras Layer 2 owns finite measure algebras and the probability classification.
+BochnerSpaces §3.3 owns the quotient of finite-measure measurable sets for arbitrary measures.
+This roadmap owns the classification of the separable atomless sigma-finite quotients and the
+resulting transfer for fully symmetric spaces.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
-Use `MeasureTheory.Measure`, `MeasureTheory.SFinite`, `MeasureTheory.SigmaFinite`,
+Use `MeasureTheory.Measure`, `MeasureTheory.SigmaFinite`, `MeasureTheory.IsSeparable`,
+`MeasureTheory.isSeparable_of_sigmaFinite` from `Mathlib.MeasureTheory.Measure.SeparableMeasure`,
 `MeasureTheory.AEEqFun` (`X →ₘ[μ] ℝ`), `MeasureTheory.lintegral`, the layer-cake API in
 `Mathlib.MeasureTheory.Integral.Layercake`, `MeasureTheory.condExp` and Lebesgue measure
 `volume` on `ℝ`. Use `StrongDual`, `StrongDual.toWeakDual`, `WeakDual`, `WeakSpace`,
@@ -522,6 +549,12 @@ and preservation of atomlessness under sigma-finite products.
 
 Use Layer 2 for finite measure algebras with the symmetric-difference metric and the
 Lebesgue interval classification of separable atomless probability measure algebras.
+
+### From BochnerSpaces
+
+Use §3.3 for the quotient of finite-measure measurable sets modulo null symmetric difference,
+its metric, union, intersection and relative complement, its compatibility with restriction
+and measure-preserving maps, and its separability comparison with Mathlib's `IsSeparable`.
 
 ### From Tau Ceti
 
@@ -554,9 +587,3 @@ The point-map classification gives the isomorphisms of the finite-measure Borel 
   Proposition 1.
 - P. Meyer-Nieberg, *Banach Lattices*, Springer (1991), Theorems 2.4.14 and 5.3.13, for
   Theorem 2.7 and Kühn's theorem.
-
-## Provenance
-
-The author's local Lean 4 project GrothendieckMarcinkiewicz formalizes the thesis's main
-results against Mathlib. The repository and its Git history are local. The roadmap and its
-Lean signatures state the targets independently.
