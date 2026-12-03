@@ -88,9 +88,9 @@ jobs:
         run: |
           set -euo pipefail
           python3 .github/scripts/gen_umbrella.py --fix
-          # The check, on what --fix wrote: when a unit of a goal needs a layer that the umbrella's
-          # exclude_layers sets outside it, --fix writes the files without that need and fails, and
-          # the check fails on them too. Either ends the step here, with nothing of it staged.
+          # The check, on what --fix wrote: when a statement outside every layer of exclude_layers names a
+          # unit of one in a form that is not read, --fix writes the files, which may lack that need, and
+          # fails, and the check fails on them too. Either ends the step here, with nothing of it staged.
           python3 .github/scripts/gen_umbrella.py
           # Staged before the comparison, so that the target list of a new umbrella, a file git does
           # not track yet, counts as a change.
