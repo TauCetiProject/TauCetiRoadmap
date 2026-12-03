@@ -351,6 +351,7 @@ body:
         - GlobalQuadraticForms
         - GlobalShtukasAndFunctionFieldLanglands
         - GlobalShtukasAndFunctionFieldLanglandsPartII
+        - GowersUniformityNorms
         - GraphColouring
         - GraphConnectivityAndFlows
         - GraphReconstruction
@@ -545,6 +546,7 @@ body:
         - NewtonAndQuasiNewtonMethods
         - NewtonPolygons
         - NewtonTypeMethodsAndAlgorithmicDifferentiation
+        - NilpotentLieHeightsAndFiltrations
         - NilpotentOrbits
         - NonabelianLevelStructures
         - NonabsoluteIntegration
