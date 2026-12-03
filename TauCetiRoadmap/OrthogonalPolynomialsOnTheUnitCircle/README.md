@@ -41,8 +41,8 @@ The nearest roadmaps and library areas are these.
 [PositiveDefiniteSequencesAndToeplitzForms](../PositiveDefiniteSequencesAndToeplitzForms/README.md)
 owns Toeplitz sections, circle moments and their positivity (§§3.1–3.4) and the truncated
 trigonometric moment problem (Layer 5); this roadmap copies its two definitions and consumes §§3.2
-and 5.3. The Nevanlinna–Pick interpolation roadmap owns Schur functions, the Schur algorithm and
-Schur's theorem (its §§1.1–2.4); Layer 2 consumes them and owns their link to measures.
+and 5.3. [NevanlinnaPickInterpolation][npi] owns Schur functions, the Schur algorithm and Schur's
+theorem (its §§1.1–2.4); Layer 2 consumes them and owns their link to measures.
 [ToeplitzOperators](../OperatorTheory/ToeplitzOperators/README.md) owns Toeplitz operators on the
 Hardy space, and Tau Ceti owns the Herglotz representation and the boundary Hardy space that
 Layers 2 and 4 use. On the real line,
@@ -94,8 +94,8 @@ The numbers in the Checks are recomputed from the definitions at 50 significant 
   PositiveDefiniteSequencesAndToeplitzForms §§3.1–3.2. The Gram matrix `⟨zʲ, zᵏ⟩ = c(k − j)` is the
   transpose of the section, with the same determinant. Here `Dₙ` is the determinant of size `n`;
   Simon, Golinskii, Khrushchev and Nikolski write `Dₙ` for size `n + 1`.
-- **Schur functions.** `IsSchurFunction`, `schurStep` and `schurParam` are verbatim copies of the
-  Nevanlinna–Pick interpolation roadmap's §§1.1, 1.2 and 2.1. The Schur function of `μ` is
+- **Schur functions.** `IsSchurFunction`, `schurStep` and `schurParam` are verbatim copies of
+  [NevanlinnaPickInterpolation][npi] §§1.1, 1.2 and 2.1. The Schur function of `μ` is
   `measureSchur μ`, built from Tau Ceti's Herglotz transform
   `μ.herglotzTransform w = ∫ (z + w)/(z − w) dμ(z)`.
 - **Weights and junk values.** `weight μ` is the Radon–Nikodym derivative of `μ` with respect to
@@ -249,7 +249,8 @@ measures on the circle; no other layer.
 `0`, where `F = μ.herglotzTransform` is the Carathéodory function of `μ`.
 
 - **Schur function of a measure** (`isSchurFunction_measureSchur`): for a probability measure,
-  `measureSchur μ` is a Schur function (Khrushchev, Theorem 8.2, p. 323; Simon, §3).
+  `measureSchur μ` is a Schur function (Khrushchev, Theorem 8.2, p. 323; Simon, (2.4)–(2.5),
+  §2).
 - **Geronimus' theorem** (`schurParam_measureSchur`): for a nontrivial probability measure the
   Schur parameters of `measureSchur μ` are the Verblunsky coefficients (Simon, Theorem 3.1, §3;
   Khrushchev, Theorems 8.20–8.21, p. 335).
@@ -267,8 +268,8 @@ degree `N + 1` with `Re F > 0` on the open disc and `Re F = 0` on the circle off
 `z f = (F − 1)/(F + 1)` is rational, holomorphic near the closed disc and of modulus one on the
 circle. Divided by the finite Blaschke product of its zeros in the disc it has no zero near the
 closed disc and modulus one on the circle, so it is a constant of modulus one by the maximum
-modulus principle applied to it and its inverse (the argument of the Nevanlinna–Pick interpolation
-roadmap's §2.4). That roadmap's §2.4 then gives the parameters. The equality `γₙ = αₙ` for
+modulus principle applied to it and its inverse (the argument of NevanlinnaPickInterpolation
+§2.4). That roadmap's §2.4 then gives the parameters. The equality `γₙ = αₙ` for
 `n ≤ N` is the last step of the next paragraph, applied to `μ`: both formulas for
 `conj(c_{n+1})` hold for it when `n ≤ N`, by the prose target of 2.2.
 
@@ -280,16 +281,16 @@ from 1.2 and `⟨Φₙ*, 1⟩ = ‖Φₙ‖²`. Schur's expansion of `F = (1 + z
 `conj(c_{n+1}) − γₙ ∏_{j<n} (1 − |γⱼ|²) = Qₙ(γ₀, …, γₙ₋₁)` for another universal polynomial `Qₙ`
 (Simon, (3.6)–(3.7)). Suppose `αⱼ = γⱼ` for `j < n` for every nontrivial measure. Fix one, with
 first parameters `a₀, …, aₙ₋₁`. For each `g` in the open disc, the sequence
-`a₀, …, aₙ₋₁, g, 0, 0, …` is the parameter sequence of a Schur function `f` (the Nevanlinna–Pick
-roadmap's §2.3), which is not a finite Blaschke product (its §2.4); Tau Ceti's Herglotz
-representation of `(1 + z f)/(1 − z f)` gives a probability measure with Schur function `f`, which
-is nontrivial by the finite-support target. Its value of `conj(c_{n+1})` is `g R + Qₙ(a)` with
-`R = ∏ (1 − |aⱼ|²) > 0`, and also lies in the closed disc of centre `Pₙ(a)` and radius `R`, because
-its `αₙ` lies in the open disc (1.3). So the open disc of centre `Qₙ(a)` and radius `R` lies in the
-closed disc of centre `Pₙ(a)` and the same radius, which forces `Pₙ(a) = Qₙ(a)`; comparing the two
-formulas for the given measure gives `αₙ = γₙ`.
+`a₀, …, aₙ₋₁, g, 0, 0, …` is the parameter sequence of a Schur function `f`
+(NevanlinnaPickInterpolation §2.3), which is not a finite Blaschke product (its §2.4); Tau Ceti's
+Herglotz representation of `(1 + z f)/(1 − z f)` gives a probability measure with Schur function
+`f`, which is nontrivial by the finite-support target. Its value of `conj(c_{n+1})` is `g R + Qₙ(a)`
+with `R = ∏ (1 − |aⱼ|²) > 0`, and also lies in the closed disc of centre `Pₙ(a)` and radius `R`,
+because its `αₙ` lies in the open disc (1.3). So the open disc of centre `Qₙ(a)` and radius `R` lies
+in the closed disc of centre `Pₙ(a)` and the same radius, which forces `Pₙ(a) = Qₙ(a)`; comparing
+the two formulas for the given measure gives `αₙ = γₙ`.
 
-*Needs:* 1.2, 1.3; the Nevanlinna–Pick interpolation roadmap's §§1.1–1.3, 2.1, 2.3 and 2.4; Tau
+*Needs:* 1.2, 1.3; [NevanlinnaPickInterpolation][npi] §§1.1–1.3, 2.1, 2.3 and 2.4; Tau
 Ceti `TauCeti.exists_isFiniteMeasure_eq_herglotzTransform_add`,
 `MeasureTheory.Measure.differentiableOn_herglotzTransform`,
 `MeasureTheory.Measure.re_herglotzTransform_nonneg`; Mathlib
@@ -310,10 +311,10 @@ Ceti `TauCeti.exists_isFiniteMeasure_eq_herglotzTransform_add`,
 *Proof route.* Uniqueness: by 1.2 the `αⱼ` determine every `Φₙ`, and `∫ Φₙ dμ = 0` for `n ≥ 1`
 determines the moments inductively; trigonometric polynomials are dense in `C(Circle)`
 (Stone–Weierstrass), so the measures agree. Existence (Simon, §3): the sequence is a Schur sequence,
-so the Nevanlinna–Pick roadmap's §2.3 gives a Schur function `f` with these parameters;
+so NevanlinnaPickInterpolation §2.3 gives a Schur function `f` with these parameters;
 `F = (1 + z f)/(1 − z f)` has nonnegative real part and `F(0) = 1`, so Tau Ceti's Herglotz
 representation gives a probability measure `μ` with Carathéodory function `F`, whose Schur function
-is `f`. `f` is not a finite Blaschke product (the Nevanlinna–Pick roadmap's §2.4), so `μ` is
+is `f`. `f` is not a finite Blaschke product (NevanlinnaPickInterpolation §2.4), so `μ` is
 nontrivial by the finite-support target of 2.1, and by 2.1 its Verblunsky coefficients are the given
 ones. The moment target: by the recursion of 1.2 up to index `n − 1`, the coefficients of
 `Φ₀, …, Φₙ` are polynomials in `α₀, …, αₙ₋₁` and their conjugates, and `∫ Φₖ dμ = ⟨1, Φₖ⟩ = 0` for
@@ -321,7 +322,7 @@ ones. The moment target: by the recursion of 1.2 up to index `n − 1`, the coef
 `1, z, …, zᵏ` are independent in `L²(μ)`, which holds for `k < n` when no fewer than `n` points
 carry `μ`.
 
-*Needs:* 1.2, 2.1 (with its finite-support target); the Nevanlinna–Pick interpolation roadmap's
+*Needs:* 1.2, 2.1 (with its finite-support target); [NevanlinnaPickInterpolation][npi]
 §§2.3–2.4; Tau Ceti
 `TauCeti.exists_isFiniteMeasure_eq_herglotzTransform_add`; Mathlib
 `MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure`,
@@ -338,7 +339,7 @@ carry `μ`.
 
 *Proof route.* Finite support: the argument of 1.3 for `n < N`, and `‖Φ_{N+1}‖ = 0` because
 `Φ_{N+1}` vanishes on the `N + 1` points, while `‖Φ_N‖ > 0`. Existence: as in 2.2, with the Schur
-sequence that stops at `N`: by the Nevanlinna–Pick roadmap's §§2.3–2.4 it is the parameter
+sequence that stops at `N`: by NevanlinnaPickInterpolation §§2.3–2.4 it is the parameter
 sequence of a finite Blaschke product `f` of degree `N`. Then `B = z f` has degree `N + 1`, takes
 the value `1` at exactly `N + 1` points `ζⱼ` of the circle, all simple, and
 `F = (1 + B)/(1 − B)` is rational, purely imaginary on the circle off the `ζⱼ`, with `F(0) = 1`;
@@ -351,7 +352,7 @@ their Toeplitz section of size `N + 2` is not positive definite
 (PositiveDefiniteSequencesAndToeplitzForms §3.2), and PositiveDefiniteSequencesAndToeplitzForms
 §5.3 says that at most one finite measure has these moments.
 
-*Needs:* 1.3, 2.1, 2.2; the Nevanlinna–Pick interpolation roadmap's §§2.3–2.4;
+*Needs:* 1.3, 2.1, 2.2; [NevanlinnaPickInterpolation][npi] §§2.3–2.4;
 PositiveDefiniteSequencesAndToeplitzForms §§3.2, 5.3.
 
 ### 2.4 Bernstein–Szegő approximations
@@ -411,7 +412,7 @@ are those of `μ`; all are probability measures and trigonometric polynomials ar
 
 ### Dependencies
 
-Layer 2 uses Layer 1, the Nevanlinna–Pick interpolation roadmap's §§1.1–1.3, 2.1, 2.3 and 2.4,
+Layer 2 uses Layer 1, [NevanlinnaPickInterpolation][npi] §§1.1–1.3, 2.1, 2.3 and 2.4,
 PositiveDefiniteSequencesAndToeplitzForms §§3.2 and 5.3, and Tau Ceti's Herglotz representation.
 
 ## Layer 3: kernels, paraorthogonal polynomials and the CMV matrix
@@ -648,12 +649,12 @@ Golinskii, (9.3.5), p. 207).
   almost everywhere (Simon, (8.11), §8; Golinskii, p. 208). Route: `P[w]` is a harmonic majorant of
   `|D|²` (Tau Ceti's `TauCeti.harmonicOnNhd_planarPoissonIntegral`), and a holomorphic function on
   the disc with a harmonic majorant `u` of its squared modulus is the disk function of a Hardy
-  element of squared norm at most `u(0)`; this is formalized in Tau Ceti (the Hardy-space
-  harmonic-majorant theorem), and can otherwise be proved from
-  `TauCeti.hardyBasis`, `TauCeti.HardySpace.diskFunction_def` and the Parseval identity
-  `∫ |D(rζ)|² dm(ζ) = ∑ |dₖ|² r^{2k}` for the Taylor coefficients. Tau Ceti's
-  `TauCeti.HardySpace.tendsto_eLpNorm_diskFunction_sub` gives `D(r ·) → D*` in `L²`, hence along a
-  sequence `rₖ → 1` almost everywhere (convergence in measure, then a subsequence);
+  element of squared norm at most `u(0)`. This step is proved here: by the Parseval identity
+  `∫ |D(rζ)|² dm(ζ) = ∑ |dₖ|² r^{2k}` for the Taylor coefficients `dₖ` and the mean value property
+  of `u`, `∑ |dₖ|² r^{2k} ≤ u(0)` for every `r < 1`, so `∑ |dₖ|² ≤ u(0)`, and the Hardy element
+  `∑ dₖ eₖ` (`TauCeti.hardyBasis`) has disk function `D` by `TauCeti.HardySpace.diskFunction_def`.
+  Tau Ceti's `TauCeti.HardySpace.tendsto_eLpNorm_diskFunction_sub` gives `D(r ·) → D*` in `L²`,
+  hence along a sequence `rₖ → 1` almost everywhere (convergence in measure, then a subsequence);
   `log |D(r ·)|² = P[log w](r ·) → log w` in `L¹` by the previous target, hence almost everywhere
   along a further subsequence, so `|D*|² = w`.
 - Target in prose (polynomial multiples): for a polynomial `q` and a Hardy element `x` there is a
@@ -807,7 +808,7 @@ Owned here:
   truncated trigonometric moment problem (Layer 5). This roadmap copies `toeplitzSection` and
   `circleMoment` verbatim and consumes §§3.2 and 5.3; its own Toeplitz-determinant target 1.5 is the
   product formula through the Verblunsky coefficients, which that roadmap leaves out of its scope.
-- The Nevanlinna–Pick interpolation roadmap owns Schur functions, the Schur step, Schur parameters,
+- [NevanlinnaPickInterpolation][npi] owns Schur functions, the Schur step, Schur parameters,
   Schur's theorem, finite Blaschke products, Pick's theorem and the Carathéodory–Fejér problem for
   Schur functions; this roadmap copies `IsSchurFunction`, `schurStep` and `schurParam` verbatim and
   consumes its §§1.1–2.4. Measures, orthogonal polynomials and Geronimus' theorem are outside that
@@ -816,10 +817,10 @@ Owned here:
   (`TauCeti/Analysis/Complex/Herglotz.lean`), the measures `TauCeti.circleDensityMeasure`, the
   boundary Hardy space with its disk functions (`TauCeti/Analysis/Fourier/Hardy/`), the planar
   Poisson integral and Prokhorov's compactness for finite measures; all are consumed, none restated.
-  Tau Ceti also proves that a holomorphic function on the disc
-  whose squared modulus has a harmonic majorant is a disk function of its Hardy space; 4.3 uses
-  that step and does not restate it as a headline.
-  Herglotz's theorem on positive-definite sequences is formalized in Tau Ceti
+  The pinned Tau Ceti has the inequality from a Hardy element to a harmonic majorant of its disk
+  function, not the converse; 4.3 proves the converse as a step of the route of its
+  boundary-values target.
+  Herglotz's theorem on positive-definite sequences is in the pinned Tau Ceti
   (`TauCeti/Analysis/Bochner/Herglotz.lean`) and is not used here.
 - [ToeplitzOperators](../OperatorTheory/ToeplitzOperators/README.md) owns Toeplitz and Hankel
   operators on the Hardy space, the Brown–Halmos theorem, Fredholm theory and the stability of
@@ -936,13 +937,13 @@ Owned here:
   exactly when no set of fewer than `n` points carries the measure; §5.3: a finite measure is
   determined by the moments `c_k`, `|k| < N`, when the section of size `N` is not positive
   definite. Used in §§1.5, 2.3, 4.4.
-- The Nevanlinna–Pick interpolation roadmap, §§1.1–1.3 and 2.1: Schur functions, the Schur step and
+- [NevanlinnaPickInterpolation][npi] §§1.1–1.3 and 2.1: Schur functions, the Schur step and
   its inverse, and Schur parameters (`IsSchurFunction`, `schurStep`, `schurParam` copied verbatim);
   §2.1: the parameters of a Schur function form a Schur sequence; §2.3: every Schur sequence is the
   parameter sequence of a Schur function; §2.4: a Schur function is a finite Blaschke product of
   degree `n` exactly when its parameters stop at `n` with modulus one. Used in §§2.1–2.3.
 
-## Beyond this roadmap (a roadmap for a roadmap; do not implement)
+## Beyond this roadmap
 
 - **The general strong Szegő theorem.** For `w = e^L` with `L` real, bounded and
   `∑ |k| |L̂(k)|² < ∞`, `Dₙ(w) e^{−n L̂(0)} → exp ∑_{k≥1} k |L̂(k)|²` (Szegő 1952 and Widom 1976;
@@ -984,5 +985,6 @@ Owned here:
 
 [simon]: https://arxiv.org/abs/math/0502485
 [sfopg]: ../SpecialFunctionsOrthogonalPolynomialsGeneral/README.md
+[npi]: ../NevanlinnaPickInterpolation/README.md
 [dirac]: ../DiracScatteringAndNonlinearFourierTransform/README.md
 [pdstf]: ../PositiveDefiniteSequencesAndToeplitzForms/README.md
