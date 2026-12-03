@@ -737,6 +737,7 @@ body:
         - SatisfiabilityComplexity
         - SatoTateGroups
         - SaturationAndQuantifierElimination
+        - ScatteredDataKernelInterpolation
         - ScatteringDiagrams
         - SchattenClassesAndSchurMultipliers
         - SchemeAndStackFoundations
