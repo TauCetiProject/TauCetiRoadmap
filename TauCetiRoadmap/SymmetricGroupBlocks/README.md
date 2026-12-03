@@ -16,8 +16,10 @@ conjugates of a Sylow `p`-subgroup of `𝔖_(pw)`.
 SchurWeyl supplies the ordinary Specht representations and their characters.
 ModularCharactersAndBlocks supplies Brauer’s count of simples, reduction of
 stable lattices and the Brauer homomorphism. GrothendieckEulerForms supplies
-the Cartan map and projective/simple pairing. Residue branching and Scopes
-equivalences use the actual labelled modules and block idempotents built here.
+the Cartan map and projective/simple pairing. SymmetricGroupBranchingAndEquivalences
+uses the labelled modules and block idempotents for residue branching and Scopes
+equivalences. ModularSchurWeyl uses the lower labels to identify the images of
+simple polynomial modules under the Schur functor.
 
 Layer 0 constructs cores and ordered quotients on the abacus. Layer 1
 constructs integral Specht lattices, classifies the modular simples in
@@ -181,8 +183,14 @@ the pairing with a tabloid vector. Conclude the equivariant isomorphism
 
     S^λ_R ≅ Hom_R(S^{λ′}_R, R) ⊗ sgn,
 
-compatible with coefficient change. Over a field this is James, Theorem
-8.15, proved there by reduction from `ℚ`.
+compatible with coefficient change. The suggested signature
+`exists_linearEquiv_dual_transpose` puts the sign on the dual action in the
+intertwining identity. [Suggested.lean](Suggested.lean)
+
+James states the field case as `S^λ ⊗ sgn ≅ (S^{λ′})*` in Theorem 8.15
+(p. 33). He reduces the integral tabloid coefficients of the map from
+Theorem 6.7 modulo `p`. Lemma 8.14 (p. 32) puts `(S^{λ′})⊥` in its kernel
+over `𝔽_p`, and equality follows by dimensions. [James, §8](https://doi.org/10.1007/BFb0067716)
 
 Prove James’s submodule theorem over every field. By the identity
 `b_t v = ⟨v,e_t⟩ e_t` of §1.1, a submodule `U ≤ M^λ` pairs
@@ -196,6 +204,13 @@ Prove that `p` equal positive rows force `D^λ = 0`. In the integral pairing
 common to the two expansions. It multiplies both column signs by the same
 sign, so each orbit contributes a multiple of `p`. The converse follows
 from the count in §1.3.
+
+**Check.** In characteristic three, `W = S^((2,1))` is the sum-zero plane
+of the three-point permutation module. The constants span a trivial line.
+The `−1`-eigenspaces of `(12)` and `(23)` are respectively `k(1,−1,0)` and
+`k(0,1,−1)`, so `W` contains no sign line. Twisting the constants gives a
+sign line in `W ⊗ sgn`. Thus `W ⊗ sgn ≇ W`, while the displayed duality
+for the self-transpose shape `(2,1)` gives `W ⊗ sgn ≅ W*`.
 
 ### 1.3 Dominance, permutation filtrations and the simple labels
 
@@ -231,7 +246,8 @@ family for the exhaustive-simple-family API. In particular `k` splits
 
 ### 1.4 Decomposition numbers, projectives and Cartan matrices
 
-For `μ` a simple label put `d_(λ,μ) = [S^λ:D^μ]`. Prove
+For `μ` an upper simple label put `d_(λ,μ) = [S^λ:D^μ]`, written
+`decompositionNumber k λ μ` in Lean. Prove
 `d_(λ,μ) ≠ 0 → λ ⊴ μ` and `d_(μ,μ) = 1` by the preceding induction and
 distinctness. Extending a composition series preserves these multiplicities
 by absolute simplicity. Taking scalar extensions from the prime field proves
@@ -378,7 +394,8 @@ with equality of cores at fixed degree. This proves Nakayama’s theorem. The
 quotient bijection produces a partition of each admissible core and weight.
 
 Construct the primitive central idempotent `e_κ(n)` for each admissible
-core. Prove orthogonality, sum one, exhaustiveness and naturality under
+core. The predicate `IsCoreBlock` specifies its action on modular Specht
+modules. Prove orthogonality, sum one, exhaustiveness and naturality under
 relabelling the underlying finite set. Over the fraction field, the lifted
 idempotent acts on `S^λ` as the identity for core `κ` and as zero for each
 other core. The same holds on the stable lattice over the valuation ring
@@ -459,7 +476,8 @@ Number rows and columns from one. The ladders are the level sets of
 (smallest row indices). Prove that a partition is `p`-regular exactly when
 every ladder meets it in a segment starting at the top, that `λʳᵉᵍ` is a
 `p`-regular partition of the same size, and that it equals `λ` when `λ` is
-already `p`-regular.
+already `p`-regular. The predicate `IsRegularization p λ μ` characterizes
+this `p`-regular label `μ` by equality of ladder counts.
 
 For a finite `k[𝔖_n]`-module `V` and `i ∈ (ZMod p)^n` let `V_i` be the
 simultaneous generalized eigenspace of `X_1,…,X_n` with eigenvalues
@@ -532,17 +550,26 @@ have it.
 This roadmap owns modular Specht and decomposition theory in both
 labellings, ordered abaci, the integral symmetric-group centre calculation
 used for Nakayama’s theorem, the block and defect formulas, and
-regularization. It owns the comparison of the row Specht modules with the
-cellular Specht modules of TypeAHeckeAlgebras at `q = 1`. It does not own
-the combinatorics of the Mullineux map, which translates between the two
-labellings. SchurWeyl owns ordinary characters and
-ModularCharactersAndBlocks owns the general block theory. The branching and
-block-equivalence roadmap takes the labelled modules, additive elements
-`X_j` and projectors from here for categorical branching, the graded
-Hecke/KLR comparison and the Scopes and RoCK equivalences.
-The modular Schur–Weyl roadmap uses `S^λ`, `S_λ` and `D_λ` of Layer 1 as
-the multilinear parts of the costandard, standard and simple polynomial
-representations, and compares decomposition numbers.
+regularization. It identifies the Murphy cell modules of TypeAHeckeAlgebras
+at `q = 1` with the dual row Specht modules. ModularCharactersAndBlocks
+supplies the general block theory.
+
+This roadmap proves the transpose duality of §1.2 over every commutative
+ring. Over a characteristic-zero field, tensoring by `sgn` and using the
+tabloid-form self-duality of `S^{λ′}` gives `S^λ ⊗ sgn ≅ S^{λ′}`. SchurWeyl
+constructs its normalized intertwiner, proves the self-duality and supplies
+the ordinary characters.
+[SchurWeyl §4.2](../RepresentationTheory/SchurWeyl/README.md#42-the-sign-transpose-intertwiner-t_%CE%BB)
+· [§4.3](../RepresentationTheory/SchurWeyl/README.md#43-the-character-identity-and-specht-self-duality)
+
+SymmetricGroupBranchingAndEquivalences takes the labelled modules, additive
+elements `X_j` and block projectors from here for categorical branching, the
+Mullineux involution, the graded Hecke/KLR comparison and the Scopes and RoCK
+equivalences. ModularSchurWeyl identifies `S^λ`, `S_λ` and, for restricted
+`λ`, `D_λ` as the multilinear parts of the costandard, Weyl and simple
+polynomial modules, respectively, and compares decomposition numbers.
+[Branching and block equivalences](https://github.com/bwebste/TauCetiRoadmap/blob/adf9f07883f44935db44f70f9ee5efbf078365a3/TauCetiRoadmap/SymmetricGroupBranchingAndEquivalences/README.md)
+· [Modular Schur–Weyl](https://github.com/bwebste/TauCetiRoadmap/blob/adf9f07883f44935db44f70f9ee5efbf078365a3/TauCetiRoadmap/ModularSchurWeyl/README.md)
 
 ## Exact supplier contracts
 
@@ -553,11 +580,11 @@ Use `Nat.Partition.countRestricted` for the upper simple labels, the
 `Nat.Partition.card_restricted_eq_card_countRestricted` for the count
 in §1.3. Use `Representation`, `Subrepresentation.quotient`,
 `Representation.IsIrreducible`, `MonoidAlgebra`, the centre as a
-`Subalgebra.center`, and `Sylow`. The pinned Tau Ceti predicate
-`Nat.Partition.Dominates` has the partial-sum convention of the Mathlib
-dominance development.
+`Subalgebra.center`, and `Sylow`. In `Nat.Partition.Dominates μ λ` the
+sum of the first `t` parts of `μ` is at least that of `λ` for every `t`,
+with both lists in decreasing order.
 [Glaisher’s theorem](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Partition/Glaisher.html)
-· [Mathlib dominance PR](https://github.com/leanprover-community/mathlib4/pull/42725)
+· [Dominance relation in mathlib4#42725](https://github.com/leanprover-community/mathlib4/blob/774d36b8613c34badf2c35c3863164ca74059312/Mathlib/Combinatorics/Enumerative/Partition/Dominance.lean#L255-L256)
 
 ### From SchurWeyl and the symmetric-group library
 
@@ -577,7 +604,7 @@ field-general submodule theorem extend the rational
 `TauCeti.spechtModuleStandardBasis` and
 `TauCeti.spechtSubrepresentation_le_or_le_orthogonal`. Use
 `Representation.IsIrreducible.nonempty_equiv_trivial_or_standard_perm_fin_three`
-for the characteristic-two comparison. [Suggested Lean interfaces](Suggested.lean)
+for the characteristic-two comparison.
 
 ### From ModularCharactersAndBlocks
 
@@ -641,8 +668,10 @@ code from these projects. [Ellis](https://github.com/apellis/categorification-le
 - G. James and A. Kerber, *The Representation Theory of the Symmetric
   Group* (1981), §2.7, pp. 76–78, for the abacus, Theorem 6.2.39 for the shape
   of a defect group, Theorem 6.2.45 for the defect groups of the block of
-  weight `w`, and 6.3.45–6.3.59 for ladders, regularization and the proof
-  followed in §2.4.
+  weight `w`, and 6.3.45–6.3.59 for ladders and regularization. Section 2.4
+  adapts their proof by residue induction of projective characters to residue
+  restriction. [Chapter 2](https://doi.org/10.1017/CBO9781107340732.007)
+  · [Chapter 6](https://doi.org/10.1017/CBO9781107340732.011)
 - A. Kleshchev and D. Nakano, *On comparing the cohomology of general
   linear and symmetric groups*, Pacific J. Math. **201** (2001), 339–355,
   §2.1, (2.1.1), for the two simple labellings. D. Hemmer and D. Nakano,
