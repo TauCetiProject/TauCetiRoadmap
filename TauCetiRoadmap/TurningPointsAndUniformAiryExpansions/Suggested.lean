@@ -12,10 +12,11 @@ headlines of the README that carry a Lean name, each with every conclusion the R
 to it, together with the definitions their statements need. The README's other headlines are
 targets of the same standing, stated there in prose with their locators or proof routes, and are
 not stated here: the envelope inequalities (§1.2), the transformed equation (§2.4), the uniform
-form of the first approximation (§3.3), the asymptotics of the zeros (§4.3), the dominant
-counterpart of Olver's expansion (§5.2), the envelope form of the expansions (§5.3), the
-large-parameter connection formulas (§6.3) and the expansion of integrals with two coalescing
-saddles through the cubic normal form (§8.4).
+form of the first approximation (§3.3), the asymptotics of the zeros (§4.3), the envelope form
+of the expansions (§5.3) and the large-parameter connection formulas (§6.3), each a one-line
+consequence of a stated theorem; and the expansion of integrals with two coalescing saddles
+through the cubic normal form (§8.4), which is §8.3 after a change of variable along a general
+contour, under hypotheses on that change of variable stated in the README.
 
 The Airy functions `airyAi`, `airyBi`, their real restrictions and their real zeros are owned by
 the SpecialFunctionsAiry roadmap (its Conventions and §§1.1, 5.2). The pinned Tau Ceti does not
@@ -233,7 +234,8 @@ theorem langerPsi_spec {a b : EReal} {x₀ : ℝ} (hx₀ : x₀ ∈ Ioo' a b) {f
 /-! ## Layer 3: the first approximation -/
 
 /-- **3.1** Olver's weighted Volterra theorem (Olver, Ch. 6, Theorem 10.1, (10.01)–(10.03),
-pp. 218–219), real variable, continuous data and `ψ₁ = 0`: the equation
+pp. 218–219), real variable and `ψ₁ = 0`; `φ` and `ψ₀` need only be integrable on each
+`(a, ξ)`, and may be unbounded, as `|v|^{−1/2} ψ(v)` is at a turning point: the equation
 `h(ξ) = ∫_a^ξ K(ξ, v) (φ(v) J(v) + ψ₀(v) h(v)) dv` with `K(ξ, ξ) = 0`,
 `|K(ξ, v)| ≤ P₀(ξ) Q(v)`, `|∂K/∂ξ| ≤ P₁(ξ) Q(v)`, `Q |J| ≤ κ` and `P₀ Q ≤ κ₀` has a `C¹` solution
 with `|h|/P₀, |h′|/P₁ ≤ κ Φ exp(κ₀ Ψ₀)`, where `Φ = ∫_a^ξ |φ|` and `Ψ₀ = ∫_a^ξ |ψ₀|`. -/
@@ -243,8 +245,7 @@ theorem exists_volterra_solution {a b : EReal} {K K₁ : ℝ → ℝ → ℂ} {J
     (hK₁ : ContinuousOn (Function.uncurry K₁) (Ioo' a b ×ˢ Ioo' a b))
     (hKderiv : ∀ v ∈ Ioo' a b, ∀ ξ ∈ Ioo' a b, HasDerivAt (fun ξ => K ξ v) (K₁ ξ v) ξ)
     (hdiag : ∀ ξ ∈ Ioo' a b, K ξ ξ = 0)
-    (hJ : ContinuousOn J (Ioo' a b)) (hφ : ContinuousOn φ (Ioo' a b))
-    (hψ₀ : ContinuousOn ψ₀ (Ioo' a b))
+    (hJ : ContinuousOn J (Ioo' a b))
     (hP₀ : ContinuousOn P₀ (Ioo' a b)) (hP₁ : ContinuousOn P₁ (Ioo' a b))
     (hQ : ContinuousOn Q (Ioo' a b))
     (hP₀pos : ∀ ξ ∈ Ioo' a b, 0 < P₀ ξ) (hP₁pos : ∀ ξ ∈ Ioo' a b, 0 < P₁ ξ)
@@ -271,7 +272,7 @@ theorem exists_volterra_solution_of_eq {a b : EReal} {K K₁ : ℝ → ℝ → �
     (hK₁ : ContinuousOn (Function.uncurry K₁) (Ioo' a b ×ˢ Ioo' a b))
     (hKderiv : ∀ v ∈ Ioo' a b, ∀ ξ ∈ Ioo' a b, HasDerivAt (fun ξ => K ξ v) (K₁ ξ v) ξ)
     (hdiag : ∀ ξ ∈ Ioo' a b, K ξ ξ = 0)
-    (hJ : ContinuousOn J (Ioo' a b)) (hψ₀ : ContinuousOn ψ₀ (Ioo' a b))
+    (hJ : ContinuousOn J (Ioo' a b))
     (hP₀ : ContinuousOn P₀ (Ioo' a b)) (hP₁ : ContinuousOn P₁ (Ioo' a b))
     (hQ : ContinuousOn Q (Ioo' a b))
     (hP₀pos : ∀ ξ ∈ Ioo' a b, 0 < P₀ ξ) (hP₁pos : ∀ ξ ∈ Ioo' a b, 0 < P₁ ξ)
@@ -288,7 +289,6 @@ theorem exists_volterra_solution_of_eq {a b : EReal} {K K₁ : ℝ → ℝ → �
         ‖deriv h ξ‖ ≤ P₁ ξ * (κ / κ₀) *
           (Real.exp (κ₀ * ∫ v in Iio ξ ∩ Ioo' a b, ‖ψ₀ v‖) - 1) := by
   sorry
-
 
 /-- **3.2** Olver's Theorem 3.1 of Ch. 11, recessive solution: `w'' = (u² f + g) w` has a
 solution `f̂^{−1/4} (Ai(u^{2/3} ζ) + ε₂)` with
@@ -459,6 +459,41 @@ theorem exists_airyAi_expansion {α β : EReal} (hα : α < 0) (hβ : 0 < β) {�
             u ^ (2 * n + 1) := by
   sorry
 
+/-- **5.2** Olver's Theorem 7.1 of Ch. 11, dominant solution: for coefficients `A_s`, `B_s`
+satisfying (7.08)–(7.09), `W'' = (u² ζ + ψ) W` has a solution
+`Bi(u^{2/3} ζ) ∑_{s ≤ n} A_s u^{−2s} + Bi′(u^{2/3} ζ) u^{−4/3} ∑_{s < n} B_s u^{−2s} + ε`
+with the error bounds (7.12), the variations being taken over `(α, ζ)`. -/
+theorem exists_airyBi_expansion {α β : EReal} (hα : α < 0) (hβ : 0 < β) {ψ : ℝ → ℂ}
+    (hψ : ContDiffOn ℝ ∞ ψ (Ioo' α β)) {A B : ℕ → ℝ → ℂ}
+    (hA0 : ∀ ζ ∈ Ioo' α β, A 0 ζ = 1)
+    (hB : ∀ s, ∀ ζ ∈ Ioo' α β, B s ζ =
+      turningPointAverage (fun v => ψ v * A s v - iteratedDeriv 2 (A s) v) ζ / 2)
+    (hA : ∀ s, ∀ ζ ∈ Ioo' α β, HasDerivAt (A (s + 1))
+      (-(iteratedDeriv 2 (B s) ζ) / 2 + ψ ζ * B s ζ / 2) ζ)
+    {u : ℝ} (hu : 0 < u) (n : ℕ)
+    (hV : ∀ m ∈ ({0, n} : Finset ℕ), ∀ ζ ∈ Ioo' α β,
+      IntegrableOn (fun v => ‖deriv (fun y => ((√|y| : ℝ) : ℂ) * B m y) v‖)
+        (Iio ζ ∩ Ioo' α β)) :
+    ∃ W ε : ℝ → ℂ, ContDiffOn ℝ 2 W (Ioo' α β) ∧
+      (∀ ζ ∈ Ioo' α β, iteratedDeriv 2 W ζ = (u ^ 2 * ζ + ψ ζ) * W ζ) ∧
+      ∀ ζ ∈ Ioo' α β,
+        W ζ = (Real.airyBi (u ^ (2 / 3 : ℝ) * ζ) : ℂ) *
+            ∑ s ∈ Finset.range (n + 1), A s ζ / (u : ℂ) ^ (2 * s) +
+          (deriv Real.airyBi (u ^ (2 / 3 : ℝ) * ζ) / u ^ (4 / 3 : ℝ) : ℝ) *
+            ∑ s ∈ Finset.range n, B s ζ / (u : ℂ) ^ (2 * s) + ε ζ ∧
+        ‖ε ζ‖ ≤ 2 * envBi (u ^ (2 / 3 : ℝ) * ζ) *
+          Real.exp (2 * airyEnvConstant / u *
+            ∫ v in Iio ζ ∩ Ioo' α β, ‖deriv (fun y => ((√|y| : ℝ) : ℂ) * B 0 y) v‖) *
+          (∫ v in Iio ζ ∩ Ioo' α β, ‖deriv (fun y => ((√|y| : ℝ) : ℂ) * B n y) v‖) /
+            u ^ (2 * n + 1) ∧
+        ‖deriv ε ζ‖ ≤ 2 * u ^ (2 / 3 : ℝ) *
+          (airyWeight (u ^ (2 / 3 : ℝ) * ζ) * airyEnvDerivModulus (u ^ (2 / 3 : ℝ) * ζ)) *
+          Real.exp (2 * airyEnvConstant / u *
+            ∫ v in Iio ζ ∩ Ioo' α β, ‖deriv (fun y => ((√|y| : ℝ) : ℂ) * B 0 y) v‖) *
+          (∫ v in Iio ζ ∩ Ioo' α β, ‖deriv (fun y => ((√|y| : ℝ) : ℂ) * B n y) v‖) /
+            u ^ (2 * n + 1) := by
+  sorry
+
 /-! ## Layer 6: connection formulas -/
 
 /-- **6.1** The first Gans–Jeffreys formula (Olver, Ch. 13, §7.2, (7.11)–(7.12)): the solution
@@ -511,7 +546,7 @@ def semiclassicalAction (V : ℝ → ℝ) (E : ℝ) : ℝ := ∫ x, √(E - V x)
 §9.1, p. 497, in the semiclassical form `u = 1/ε`): if `−ε² y'' + V y = E y` has a nonzero
 solution decaying at both ends with `E` in a window of single-well energies, then
 `|S(E) − π ε (n + 1/2)| ≤ C ε²` for some `n : ℕ`. -/
-theorem bohrSommerfeld_of_boundState {V : ℝ → ℝ} (hV : ContDiff ℝ 4 V) {E₁ E₂ : ℝ}
+theorem bohrSommerfeld_of_boundState {V : ℝ → ℝ} (hV : ContDiff ℝ 3 V) {E₁ E₂ : ℝ}
     (hwell : ∀ E ∈ Icc E₁ E₂, ∃ a b, a < b ∧ {x | V x ≤ E} = Icc a b ∧ {x | V x < E} = Ioo a b ∧
       deriv V a ≠ 0 ∧ deriv V b ≠ 0)
     {R η : ℝ} (hη : 0 < η) (hconf : ∀ x, R ≤ |x| → E₂ + η ≤ V x)
@@ -602,34 +637,7 @@ theorem airyRayIntegral_uniform_expansion {R θ ζ₁ C₀ k : ℝ} (hR : 0 < R)
           x ^ (-(2 / 3 : ℝ)) * ‖deriv Ai (((x ^ (2 / 3 : ℝ) * ζ : ℝ) : ℂ))‖) := by
   sorry
 
-/-! ## Checks -/
-
-/-- Check of the Langer variable: for `f(x) = x` the variable is `ζ = x`. -/
-theorem langerZeta_id (x : ℝ) : langerZeta id 0 x = x := by
-  sorry
-
-/-- Check of `langerPsi`: for `f(x) = x` and `g = 0` the coefficient vanishes off `0`, the
-`5/(16 ζ²)` term cancelling the second. -/
-theorem langerPsi_id_zero {x : ℝ} (hx : x ≠ 0) : langerPsi id 0 0 x = 0 := by
-  sorry
-
-/-- Check of `turningPointAverage`: the average of the constant `1` is `2`. -/
-theorem turningPointAverage_one (ζ : ℝ) : turningPointAverage (fun _ => 1) ζ = 2 := by
-  sorry
-
-/-- Check of `airyRayIntegral`: with amplitude `1` it is `2πi x^{−1/3} Ai(x^{2/3} ζ)`. -/
-theorem airyRayIntegral_one {x : ℝ} (hx : 0 < x) (ζ : ℂ) :
-    airyRayIntegral x ζ (fun _ => 1) =
-      2 * π * I * ((x ^ (-(1 / 3 : ℝ)) : ℝ) : ℂ) * Ai (((x ^ (2 / 3 : ℝ) : ℝ) : ℂ) * ζ) := by
-  sorry
-
-/-- Check of `semiclassicalAction`: for the harmonic oscillator `V = x²`, `S(E) = π E / 2`. -/
-theorem semiclassicalAction_sq {E : ℝ} (hE : 0 ≤ E) :
-    semiclassicalAction (fun x => x ^ 2) E = π * E / 2 := by
-  sorry
-
-/-! ## Route tools from Tau Ceti and Mathlib -/
-
+-- Route tools from Tau Ceti and Mathlib named in the README.
 #check @TauCeti.wronskian_eq_of_hasDerivAt
 #check @HasStrictDerivAt.to_localInverse
 #check @Complex.differentiableOn_update_limUnder_of_bddAbove
