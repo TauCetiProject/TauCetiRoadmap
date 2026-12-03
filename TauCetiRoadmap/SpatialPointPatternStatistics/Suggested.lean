@@ -24,9 +24,8 @@ lower Lebesgue integrals. The convention `a/0 = 0` of the sources is made explic
 statement depends on their value.
 
 Local copies. `IsIntegerValued` and `IsPoissonRandomMeasure` are verbatim copies of the
-definitions of SpatialPointProcessFoundations §§1.1 and 5.1, which copies them, with their
-bodies, from the Tau Ceti library at commit `d395922`; the pinned Tau Ceti does not contain them.
-`LocallyFiniteMeasure`, `PointMeasure` with its coercions, `PointMeasure.toLocallyFinite`, the
+definitions of SpatialPointProcessFoundations §§1.1 and 5.1; the pinned Tau Ceti does not contain
+them. `LocallyFiniteMeasure`, `PointMeasure` with its coercions, `PointMeasure.toLocallyFinite`, the
 vague topology and Borel structures, `PointMeasure.count`, `intensity`, `factorialMeasure`,
 `factorialMomentMeasure`, `IsProductDensity`, `IsPoissonPointProcess`, `E`, `unitCube`, the
 translation action on `PointMeasure` with its supporting lemma, `IsStationary`,
@@ -45,9 +44,7 @@ and of the void probabilities of §5.2 there; the reweighted and log-Gaussian Co
 compositions of SpatialCoxAndClusterProcesses §§2.1 and 3.2 with Layer 2; the unbiased estimator of
 `λ²` (4.1), the almost-everywhere overlap condition (4.2), ratio-unbiasedness (4.3) and the
 conditional mean of Ripley's estimator for a Poisson process (4.4), compositions of the Lean-named
-estimator statements with SpatialPointProcessFoundations §§5.3 and 5.4; the ergodic case of the
-consistency theorem (4.5), a composition of `ae_tendstoUniformlyOn_ratioTranslationK` with the
-tempered pointwise ergodic theorem of GeometryOfNumbersAndQuadraticArithmetic §4.2; the Palm form of
+estimator statements with SpatialPointProcessFoundations §§5.3 and 5.4; the Palm form of
 `K_w` (5.1), which in Campbell form is the definition of `b_w` at one test function; independent
 labelling and cross-type `K`-functions (5.2), compositions of `lintegral_markTranslationEstimator`
 with a computation of the density `b_w`; separable space–time covariances (6.2), Fubini applied to
@@ -79,15 +76,13 @@ section TauCetiCopies
 
 variable {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
 
-/-- Local copy of SpatialPointProcessFoundations §1.1 (there a copy of
-`MeasureTheory.Measure.IsIntegerValued` of the Tau Ceti library at commit `d395922`): a measure
+/-- Local copy of SpatialPointProcessFoundations §1.1: a measure
 is integer-valued if every measurable set of finite mass has natural-number mass. Sets of
 infinite mass are allowed, and multiplicities need not be at most one. -/
 def IsIntegerValued (μ : Measure X) : Prop :=
   ∀ ⦃A : Set X⦄, MeasurableSet A → μ A < ∞ → ∃ n : ℕ, μ A = n
 
-/-- Local copy of SpatialPointProcessFoundations §5.1 (there a copy of
-`TauCeti.Probability.IsPoissonRandomMeasure` of the Tau Ceti library at commit `d395922`): a
+/-- Local copy of SpatialPointProcessFoundations §5.1: a
 measurable random measure with independent Poisson counts on disjoint measurable sets of finite
 intensity and almost surely infinite counts on measurable sets of infinite intensity. No topology
 or simplicity assumption is imposed. -/
@@ -703,6 +698,23 @@ theorem ae_tendstoUniformlyOn_ratioTranslationK {N : Ω → PointMeasure (E d)} 
       (fun r => (kFunction P N (fun _ => lam) r).toReal) atTop (Icc 0 r₀) := by
   sorry
 
+/-- 4.5. **The ergodic case of the consistency theorem**: for `d ≥ 1`, a point process on `E d`
+under a probability measure whose law is ergodic under translations (which includes
+stationarity), with intensity `λ > 0` on the unit cube and `K(r₀) < ∞`, has, along the dilates
+`a n • W₀` of every increasing sequence `a n → ∞`, a ratio estimator converging to `K` almost
+surely, uniformly on `[0, r₀]`. -/
+theorem ae_tendstoUniformlyOn_ratioTranslationK_of_ergodic [IsProbabilityMeasure P] (hd : 1 ≤ d)
+    {N : Ω → PointMeasure (E d)} (hN : Measurable N)
+    (herg : ErgodicVAdd (E d) (PointMeasure (E d)) (P.map N)) {lam : ℝ≥0} (hlam : 0 < lam)
+    (hint : intensityDensity P (fun ω => (N ω : LocallyFiniteMeasure (E d))) (unitCube d) = lam)
+    {r₀ : ℝ} (hK : kFunction P N (fun _ => lam) r₀ < ∞) {W₀ : Set (E d)}
+    (hW₀ : IsCompact W₀) (hW₀c : Convex ℝ W₀) (hW₀i : (0 : E d) ∈ interior W₀)
+    {a : ℕ → ℝ} (ha : Monotone a) (hatop : Tendsto a atTop atTop) :
+    ∀ᵐ ω ∂P, TendstoUniformlyOn
+      (fun n r => (ratioTranslationK (a n • W₀) (N ω : Measure (E d)) r).toReal)
+      (fun r => (kFunction P N (fun _ => lam) r).toReal) atTop (Icc 0 r₀) := by
+  sorry
+
 end Layer4
 
 /-! ## Layer 5: mark-weighted `K`-functions -/
@@ -735,17 +747,21 @@ def markTranslationEstimator (W : Set (E d)) (w : M → M → ℝ≥0∞) (r : �
 /-- 5.3. **Unbiasedness of the mark-weighted translation estimator**: if the `w`-weighted second
 factorial measure has the translation-invariant density `b_w(y - x)`, `W` has finite volume and
 `|W ∩ (W + h)| > 0` for almost every `h ∈ B(0, r)`, then the estimator has mean
-`λ² c_w K_w(r)` for every normalisation `λ > 0`, `c_w ∈ (0, ∞)`. -/
+`λ² c_w K_w(r)`, with `λ > 0` the ground intensity on the unit cube and `c_w ∈ (0, ∞)` the mean
+weight of two independent marks from the typical mark law. -/
 theorem lintegral_markTranslationEstimator {N : Ω → Measure (E d × M)} (hN : Measurable N)
     {w : M → M → ℝ≥0∞} (hw : Measurable (uncurry w)) {bw : E d → ℝ≥0∞} (hbw : Measurable bw)
     (hdens : ∀ f : E d → E d → ℝ≥0∞, Measurable (uncurry f) →
       ∫⁻ ω, pairSum (N ω) (fun p q => f p.1 q.1 * w p.2 q.2) ∂P =
         ∫⁻ x, ∫⁻ y, f x y * bw (y - x))
-    {lam : ℝ≥0} (hlam0 : 0 < lam) {cw : ℝ≥0∞} (hcw0 : 0 < cw) (hcw : cw < ∞)
+    {lam : ℝ≥0} (hlam0 : 0 < lam) (hlam : intensity P N (unitCube d ×ˢ univ) = lam)
+    (hcw0 : 0 < markPairMean (typicalMarkLaw P N) w)
+    (hcw : markPairMean (typicalMarkLaw P N) w < ∞)
     {W : Set (E d)} (hW : MeasurableSet W) (hWf : volume W < ∞) {r : ℝ}
     (hWr : ∀ᵐ h ∂(volume.restrict (closedBall (0 : E d) r)), 0 < volume (W ∩ (· + h) '' W)) :
     ∫⁻ ω, markTranslationEstimator W w r (N ω) ∂P =
-      (lam : ℝ≥0∞) ^ 2 * cw * markWeightedK lam cw bw r := by
+      (lam : ℝ≥0∞) ^ 2 * markPairMean (typicalMarkLaw P N) w *
+        markWeightedK lam (markPairMean (typicalMarkLaw P N) w) bw r := by
   sorry
 
 end Layer5

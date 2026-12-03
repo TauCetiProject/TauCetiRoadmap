@@ -194,7 +194,7 @@ These are fixed for every target. A statement that departs from them is a differ
 - `reducedSecondMoment` P N μ ρ A B is 𝒦_A(B) = μ(A)⁻¹ 𝔼 ∑≠ 1[x ∈ A, y − x ∈ B] w(x, y) with
   w = `pairWeight` ρ.
 - `IsReweightedStationary` P N μ ρ: 𝒦_A is one σ-finite measure 𝒦 for every measurable A with
-  0 < μ(A) < ∞, the second-order intensity-reweighted stationarity of MW Definition 4.5, (4.4),
+  0 < μ(A) < ∞, the second-order intensity-reweighted stationarity of MW Definition 4.5, (4.4).
   The σ-finiteness, which MW leaves implicit, is what lets
   𝔼 ∑≠ f(x, y − x) w(x, y) = ∫ ∫ f(x, h) 𝒦(dh) dx extend from rectangles to every f ≥ 0.
 - **Agreement with the reduced second factorial moment measure**
@@ -224,7 +224,7 @@ These are fixed for every target. A statement that departs from them is a differ
   where the bare inverse in `ℝ≥0∞` would give ∞.
 - Poisson process with intensity ρ > 0: ρ₂ = ρ ⊗ ρ, so g = 1 and 𝒦 is Lebesgue measure (2.3).
 - Agreement with α₂^!: for the Poisson process of intensity 3 on the line and B = [−0.4, 0.4],
-  Monte Carlo gives α₂^!(B) = 7.262 against λ² 𝒦(B) = 9 · 0.8 = 7.2.
+  the Mecke formula gives α₂^!(B) = 3² · |B| = 7.2, and g = 1 gives λ² 𝒦(B) = 9 · 0.8 = 7.2.
 - The value 𝒦(B) does not depend on A: for ρ ≡ 1 and g = 1 + e^(−‖h‖) on ℝ, and A = [0, 1] or
   [5, 7], 𝒦_A of [−1, 1] is 2 + 2(1 − e^(−1)) = 3.2642 in both cases. Negative control for the
   normalisation: without the factor μ(A)⁻¹, A = [5, 7] gives 6.5285.
@@ -334,8 +334,8 @@ These are fixed for every target. A statement that departs from them is a differ
 
 - Thomas, κ = 25, σ = 0.05: quadrature of 2πt g(t) and `thomasK` agree to six digits at r = 0.05,
   0.1 and 0.3 (0.016702, 0.056701, 0.322738).
-- Polar formula, d = 3, g(t) = e^(−t), r = 1.3: d ω_d ∫ t² e^(−t) dt = 3.5912, Monte Carlo over the
-  ball 3.5906.
+- Polar formula, d = 3, g(t) = e^(−t), r = 1.3: d ω_d ∫ t² e^(−t) dt = 3.5912, and a Cartesian
+  quadrature of ∫_(b(0, 1.3)) e^(−‖h‖) dh gives the same 3.5912.
 - Gaussian determinantal process (DeterminantalPointProcesses §7.3) with covariance
   ρ exp(−‖x‖²/α²): g = 1 − exp(−2r²/α²) and K(r) = π r² − (πα²/2)(1 − e^(−2r²/α²)) < π r², the
   repulsive side of the Poisson value; at α = 0.1, r = 0.1 quadrature and closed form give
@@ -397,8 +397,8 @@ These are fixed for every target. A statement that departs from them is a differ
 
 **Checks.**
 
-- Planar Poisson, λ = 50, on the torus: at r = 0.02, 0.05, 0.08 the Monte Carlo F is 0.0620,
-  0.3297, 0.6425 and G is 0.0623, 0.3236, 0.6329, against 1 − e^(−λπr²) = 0.0609, 0.3248, 0.6341.
+- Planar Poisson, λ = 50: at r = 0.02, 0.05, 0.08, F = G = 1 − e^(−λπr²) = 0.0609, 0.3248,
+  0.6341.
 - r < 0: the closed ball is empty, so F = G = 0 and the Poisson formula gives e⁰ = 1 = 1 − F.
 - `E` 0 is one point of volume 1. For the Poisson process with λ = 1 there and r ≥ 0,
   F(r) = P(N ≠ 0) = 1 − e^(−1) = 0.632121, and G(r) = 𝔼[N 1[N ≥ 2]] = 1 − e^(−1) as well.
@@ -432,8 +432,9 @@ These are fixed for every target. A statement that departs from them is a differ
 
 **Checks.**
 
-- Mixed Poisson, Λ ~ Gamma(2, scale 1.5), |W| = 4: Monte Carlo mean 3.0008 (λ = 3) and variance
-  5.2503, against λ/|W| + λ²(g − 1) = 0.75 + 4.5 = 5.25.
+- Mixed Poisson, Λ ~ Gamma(2, scale 1.5), |W| = 4: λ = 𝔼Λ = 3 and g − 1 = Var Λ/λ² = 1/2. The
+  law of total variance gives Var(N(W)/|W|) = 𝔼Λ/|W| + Var Λ = 0.75 + 4.5 = 5.25, the value of
+  λ/|W| + λ²(g − 1).
 - Negative control: the Poisson formula λ/|W| = 0.75 omits the pair-correlation term and is
   wrong by a factor 7 here.
 - ξ with three points in W = [0, 2]: `intensityEstimator` W ξ = 3/2.
@@ -523,11 +524,14 @@ These are fixed for every target. A statement that departs from them is a differ
 
 **Checks.**
 
-- n = 5, t = 0.2 on the unit square: Monte Carlo 𝔼 K̂ = 0.1001 against π t² (n − 1)/n = 0.1005.
-- n = 3, t = 0.7 < √2/2: Monte Carlo 1.0260 against 1.0263.
-- Negative control: n = 3, t = 1.0 > √2/2: Monte Carlo 1.9925 against 2.0944. Beyond t₀ the
-  weight is 0 on missed circles and the estimator is biased downwards, so the threshold
-  hypothesis cannot be dropped.
+- With D(x) the distance from x to the farthest corner of the unit square, circles about x of
+  radius s ∈ (0, D(x)) meet the square in positive length and those of radius s > D(x) miss it,
+  so by the route 𝔼 K̂(t) = ((n − 1)/n) ∫ π min(t, D(x))² dx over the square, for every t > 0.
+- n = 5, t = 0.2: D ≥ √2/2 > t, so 𝔼 K̂ = π t² (n − 1)/n = 0.1005; n = 3, t = 0.7 < √2/2:
+  1.0263.
+- Negative control: n = 3, t = 1.0 > √2/2: quadrature gives 𝔼 K̂ = (2/3) · 2.9597 = 1.9731
+  against π t² (n − 1)/n = 2.0944. Beyond t₀ the weight is 0 on missed circles and the
+  estimator is biased downwards, so the threshold hypothesis cannot be dropped.
 - Ripley's t₀ = inf{s : some circle of radius s about a point of W misses W} (R77 p. 180) is
   √2/2 for the unit square, by the two conjuncts of `circleFraction_unitSquare`.
 - GG p. 214 prints h* = √2 for the unit square. That is the value of GG's own definition (the
@@ -562,10 +566,13 @@ These are fixed for every target. A statement that departs from them is a differ
   pair counts are squeezed between those for the dilates (a ± r₀/ε) W₀; this gives convergence at
   each r, and monotonicity in r with the open-ball limits at jumps gives uniformity, as in the
   Glivenko–Cantelli theorem.
-- **Ergodic processes.** For d ≥ 1, a stationary point process on `E` d under a probability
-  measure, ergodic under translations, with finite positive intensity λ and K(r₀) < ∞ satisfies
-  the hypotheses of the consistency theorem, so its K̂ converges to K almost surely, uniformly on
-  [0, r₀]. Route: the dilates A_n = a_n W₀ form a tempered Følner sequence in `E` d: they are
+- **Ergodic processes** (`ae_tendstoUniformlyOn_ratioTranslationK_of_ergodic`): for d ≥ 1, let N
+  be a measurable point process on `E` d under a probability measure whose law is ergodic under
+  translations (Mathlib's `ErgodicVAdd`, which includes stationarity), with intensity λ > 0 on the
+  unit cube and K(r₀) < ∞, and let W₀ be as above. Then along the dilates a_n W₀ of every
+  increasing sequence a_n → ∞, K̂ converges to K almost surely, uniformly on [0, r₀] (GG
+  Theorem 5.7, p. 214, after Heinrich). Route: verify the hypotheses of the consistency theorem.
+  The dilates A_n = a_n W₀ form a tempered Følner sequence in `E` d: they are
   nested, and if b(0, ε) ⊆ W₀ ⊆ b(0, D) then A_n − A_k ⊆ (2D/ε) A_n for k < n and the
   κ-neighbourhood of A_n differs from A_n by o(|A_n|). Apply the pointwise ergodic theorem along
   tempered Følner sequences of GeometryOfNumbersAndQuadraticArithmetic §4.2 to the translation
@@ -624,7 +631,8 @@ These are fixed for every target. A statement that departs from them is a differ
   points is c_w, so b_w = c_w λ² g, and K = ∫_(b(0, r)) g by 1.3.
 - **Cross-type K-functions.** For a stationary marked process with M = {1, …, k}, type
   probabilities p_i = ζ{i} > 0 and w(m, n) = 1[m = i, n = j], K_w is the cross K-function K_ij,
-  and K_ij(B) = |B| when the components i and j are independent (MW Proposition 4.4). Route:
+  and for i ≠ j, when the components i and j are independent, the cross measure 𝒦_ij is Lebesgue
+  measure, so K_ij(r) = |b(0, r)| (MW Proposition 4.4, which writes 𝒦_ij(B) = |B|). Route:
   c_w = p_i p_j and λ_i = λ p_i, so λ² c_w K_w = λ_i λ_j K_ij; then MW (4.2) for each component.
 
 *Needs:* 1.3, 2.1, 5.1.
@@ -637,17 +645,19 @@ These are fixed for every target. A statement that departs from them is a differ
 - **Unbiasedness of the mark-weighted translation estimator**
   (`lintegral_markTranslationEstimator`): if the w-weighted second factorial measure has the
   density b_w(y − x), W has finite volume and |W ∩ (W + h)| > 0 for almost every h ∈ b(0, r),
-  then the estimator has mean λ² c_w K_w(r) for every normalisation λ > 0 and 0 < c_w < ∞, in
-  particular for the ground intensity and the mean weight of two independent marks from the
-  typical mark law (IPSS p. 353 for the cross-type and mark-product cases). Route: as for 4.2,
-  with the density b_w in place of 𝒦; the normalisation cancels.
+  then the estimator has mean λ² c_w K_w(r), with λ > 0 the ground intensity
+  𝔼 N([0, 1)^d × M) and c_w = `markPairMean` (`typicalMarkLaw` P N) w the mean weight of two
+  independent marks from the typical mark law, provided 0 < c_w < ∞ (IPSS p. 353 for the
+  cross-type and mark-product cases). Route: as for 4.2, with the density b_w in place of 𝒦;
+  the normalisation cancels, so the mean is ∫_(b(0, r)) b_w.
 
 *Needs:* 1.1, 4.2, 5.1.
 
 **Checks.**
 
 - Planar Thomas process (κ = 20, α = 5, σ = 0.03) with independent exponential marks of mean 2 and
-  w(m, n) = mn, r = 0.06: Monte Carlo K_w = 0.04319 and K = 0.04298, against `thomasK` = 0.04292.
+  w(m, n) = mn, r = 0.06: c_w = 4, and by independent labelling (5.2)
+  K_w = K = `thomasK` 20 0.03 0.06 = π · 0.06² + (1 − e^(−1))/20 = 0.042916.
 - w ≡ 1: c_w = 1, b_w = λ² g and K_w = K.
 - `typicalMarkLaw` of independent exponential marks of mean 2 is the exponential law of mean 2.
 - `typicalMarkLaw` of a process of finite positive intensity whose marks all equal m₀ is the
@@ -668,8 +678,8 @@ These are fixed for every target. A statement that departs from them is a differ
   r = 2 contribute 0, since the overlap vanishes and `translationWeight` is 0.
 - Negative control for independent labelling: the Poisson process of intensity 1 on the line
   with mark m_x = 1 + the number of other points within distance 1/2, w(m, n) = mn and r = 1/2.
-  The Mecke formula gives c_w = (𝔼 m)² = 4 and K_w(1/2) = (9 + 3/4)/4 = 2.4375 (Monte Carlo
-  2.4368), against K(1/2) = 1.
+  The Mecke formula gives c_w = (𝔼 m)² = 4 and K_w(1/2) = (9 + 3/4)/4 = 2.4375, against
+  K(1/2) = 1.
 
 ## Layer 6: space–time K-functions
 
@@ -689,18 +699,19 @@ These are fixed for every target. A statement that departs from them is a differ
   (12.5), p. 225). Route: SpatialCoxAndClusterProcesses §1.2 gives the product density
   ρ(x)ρ(y) 𝔼[R(x)R(y)] = ρ(x)ρ(y)(1 + C(y − x)), as in its §2.1 on `E` d; then 1.3 on
   G = ℝ² × ℝ and polar coordinates in the spatial factor.
-  D (12.5) carries an extra factor λ⁻² that the reweighting has already removed; in the present
-  form C is the covariance of R, which D writes σ² r(s, t).
+  D (12.5) carries an extra factor λ⁻², which is wrong in that formula: D's σ² r(s, t) is the
+  covariance of R, which has mean 1, so the pair correlation is 1 + σ² r and no λ⁻² arises (for
+  a non-constant λ(x, t) the factor is not even a number). Here C is that covariance.
 - **Separable covariances.** If C(s, u) = C₁(s)C₂(u), then
-  K(r, v) − π r² v = 2π (∫₀^r C₁(s) s ds)(∫₀^v C₂(u) du) (D (12.6), p. 226, with the same
-  correction). Route: Fubini.
+  K(r, v) − π r² v = 2π (∫₀^r C₁(s) s ds)(∫₀^v C₂(u) du) (D (12.6), p. 226, without its factor
+  λ⁻²). Route: Fubini.
 
 *Needs:* 1.3; SpatialCoxAndClusterProcesses §§1.1–1.2 and 2.1; SecondOrderRandomFields §1.3.
 
 **Checks.**
 
-- Poisson on ℝ² × ℝ, λ = 30, r = 0.1, v = 0.2, on the torus: Monte Carlo 0.00634 against
-  π r² v = 0.00628.
+- Poisson on ℝ² × ℝ, λ = 30, r = 0.1, v = 0.2: g = 1, so K(r, v) = |b(0, r) × (0, v]| =
+  π r² v = 0.00628, for every λ.
 - C ≡ 0: R is deterministic in mean square, and K(r, v) = π r² v.
 - Negative control: the one-sided window (0, v] matters. A two-sided window [−v, v] doubles the
   Poisson value to 2π r² v, so D's formula is the one-sided K.
@@ -818,7 +829,8 @@ The numbers are those of the layers above, and k.n names subsection n of Layer k
 - the Cox property on windows and the product densities of Cox, reweighted, log-Gaussian and
   Thomas processes: SpatialCoxAndClusterProcesses §§1.1–1.2, 2.1, 3.2 and 5.3;
 - second-order stationary fields and their covariance: SecondOrderRandomFields §§1.1 and 1.3;
-- the determinantal test cases: DeterminantalPointProcesses §§2.2 and 7.3;
+- the determinantal test cases:
+  [DeterminantalPointProcesses](../DeterminantalPointProcesses/README.md) §§2.2 and 7.3;
 - the pointwise ergodic theorem along tempered Følner sequences:
   [GeometryOfNumbersAndQuadraticArithmetic](../GeometryOfNumbersAndQuadraticArithmetic/README.md)
   §4.2;
@@ -839,8 +851,9 @@ The numbers are those of the layers above, and k.n names subsection n of Layer k
   GeometryOfNumbersAndQuadraticArithmetic §4.2.
 - The spherical contact distribution of a Boolean model is RandomClosedSetsAndBooleanModels'; at
   point grains it is the empty-space function F of 3.1.
-- The Strauss and area-interaction models are FiniteGibbsPointProcesses'; their summary
-  statistics, the J-function included, are not computed here.
+- The Strauss and area-interaction models are
+  [FiniteGibbsPointProcesses](../FiniteGibbsPointProcesses/README.md)' (§§4.1 and 4.3); their
+  summary statistics, the J-function included, are not computed here.
 
 ## Exact supplier contracts
 
@@ -888,7 +901,7 @@ Consumed in prose, as stated there:
 - §§1.1 and 1.3, as local copies: `IsSecondOrderField`, `IsSecondOrderStationary` and
   `stationaryCov`.
 
-### From DeterminantalPointProcesses
+### From [DeterminantalPointProcesses](../DeterminantalPointProcesses/README.md)
 
 - §§2.2 and 7.3, in prose: the pair correlation of a determinantal process and the Gaussian
   model, as test cases (2.5).
