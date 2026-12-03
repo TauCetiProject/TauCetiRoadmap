@@ -112,6 +112,7 @@ body:
         - BordismFormalGroups
         - BorelEquivalenceRelations
         - BorelRegulators
+        - BoundaryIntegralEquationsAndBoundaryElements
         - BoundsOnCodes
         - BridgelandStability
         - BunGAndNewtonStrata
@@ -162,6 +163,7 @@ body:
         - ComplexMultiplicationAndExplicitReciprocity
         - ComplexMultiplicationAndExplicitReciprocityPartII
         - ComplexTori
+        - CompressedSensingRecovery
         - CompressibleEulerEquations
         - CompressibleEulerEquationsPartII
         - ComputabilityTheory
@@ -479,6 +481,7 @@ body:
         - LocallyAnalyticDistributionsPartII
         - LocallyAnalyticRepresentationsOfLocalGroups
         - LocallyCompactAbelianGroups
+        - LogPluricanonicalForms
         - LogicAndDefinabilityInNumberTheory
         - LorentzianGeometry
         - LovaszLocalLemma
@@ -604,6 +607,7 @@ body:
         - PainleveEquations
         - PaleyGraphsAndCharacterSums
         - ParabolicAndSpectralGalerkinMethods
+        - ParametricApproximationAndModelReduction
         - PeckOrdersAndGaussianUnimodality
         - PerfectAndChordalGraphs
         - PerfectoidQuotients
@@ -808,6 +812,7 @@ body:
         - StatisticalLearningTheory
         - SteinFunctionAlgebras
         - SteinsMethodForNormalApproximation
+        - StiffStabilityDAEsAndGeometricIntegration
         - StochasticCalculus
         - StochasticOrders
         - StokesReciprocity
