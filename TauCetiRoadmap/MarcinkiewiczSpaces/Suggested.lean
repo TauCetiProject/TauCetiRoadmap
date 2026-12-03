@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib
 import TauCeti.Analysis.Normed.Operator.WeaklyCompact
+import TauCeti.MeasureTheory.Measure.Atom
 
 /-!
 # Marcinkiewicz spaces and the Grothendieck property: target signatures
@@ -11,8 +12,8 @@ import TauCeti.Analysis.Normed.Operator.WeaklyCompact
 The roadmap is `README.md`; this file is not the roadmap. It states, against the pinned Mathlib
 and Tau Ceti, the roadmap's headline theorems that are statable there, each with `sorry`,
 together with the definitions their statements need: the distribution function, the decreasing
-rearrangement and the atomless predicate of Layer 1, and the Grothendieck property and the
-countable interpolation property of Layer 3.
+rearrangement of Layer 1, the Grothendieck property of Layer 3, and the countable interpolation
+property of the Conventions.
 
 Headline theorems of the README that are not statable at the pins, and what each lacks:
 
@@ -33,6 +34,11 @@ open scoped ENNReal ZeroAtInfty
 
 namespace TauCetiRoadmap.MarcinkiewiczSpaces
 
+/-- Countable interpolation for an ordered type. -/
+def CountableInterpolation (E : Type*) [Preorder E] : Prop :=
+  ∀ u v : ℕ → E, Monotone u → Antitone v → (∀ n, u n ≤ v n) →
+    ∃ w : E, ∀ n, u n ≤ w ∧ w ≤ v n
+
 /-! ## Layer 1: distribution functions and rearrangements -/
 
 section Rearrangement
@@ -46,11 +52,6 @@ noncomputable def distribution (f : X → ℝ≥0∞) (s : ℝ≥0∞) : ℝ≥0
 /-- The decreasing rearrangement `f*(t) = inf {s | d_f(s) ≤ t}`. Only `t > 0` is used. -/
 noncomputable def decreasingRearrangement (f : X → ℝ≥0∞) (t : ℝ) : ℝ≥0∞ :=
   sInf {s | distribution μ f s ≤ ENNReal.ofReal t}
-
-/-- A measure is atomless if every measurable set of positive measure contains a measurable
-subset of strictly smaller positive measure. This is stronger than `NoAtoms`. -/
-def IsAtomless : Prop :=
-  ∀ A, MeasurableSet A → 0 < μ A → ∃ B ⊆ A, MeasurableSet B ∧ 0 < μ B ∧ μ B < μ A
 
 variable {μ}
 
@@ -91,16 +92,9 @@ theorem lintegral_Ioc_decreasingRearrangement_add_le [SFinite μ] {f g : X → �
         ∫⁻ s in Ioc 0 t, decreasingRearrangement μ g s := by
   sorry
 
-/-- Sierpiński's theorem: an atomless measure takes every value below the measure of a set of
-finite measure on its measurable subsets. -/
-theorem IsAtomless.exists_subset_measure_eq (hμ : IsAtomless μ) {C : Set X}
-    (hC : MeasurableSet C) (hCfin : μ C ≠ ∞) {t : ℝ≥0∞} (ht : t ≤ μ C) :
-    ∃ A ⊆ C, MeasurableSet A ∧ μ A = t := by
-  sorry
-
 /-- On an atomless sigma-finite space, the integrated rearrangement is a supremum of integrals
 over sets of the given measure. -/
-theorem IsAtomless.lintegral_Ioc_decreasingRearrangement [SigmaFinite μ] (hμ : IsAtomless μ)
+theorem lintegral_Ioc_decreasingRearrangement_eq_iSup [SigmaFinite μ] (hμ : ∀ A, ¬ μ.IsAtom A)
     {f : X → ℝ≥0∞} (hf : Measurable f) {t : ℝ} (ht : 0 ≤ t)
     (htX : ENNReal.ofReal t ≤ μ univ) :
     ∫⁻ s in Ioc 0 t, decreasingRearrangement μ f s =
@@ -150,10 +144,6 @@ theorem isGrothendieck_of_forall_seq [CompleteSpace E]
     IsGrothendieck 𝕜 E := by
   sorry
 
-/-- Check: `c₀` is not Grothendieck. -/
-theorem not_isGrothendieck_zeroAtInfty : ¬ IsGrothendieck 𝕜 C₀(ℕ, 𝕜) := by
-  sorry
-
 end Grothendieck
 
 /-! ## Layer 3: Banach lattices -/
@@ -162,13 +152,6 @@ section BanachLattice
 
 variable {E : Type*} [NormedAddCommGroup E] [Lattice E] [IsOrderedAddMonoid E]
   [HasSolidNorm E] [NormedSpace ℝ E] [CompleteSpace E]
-
-variable (E) in
-/-- The countable interpolation property: between an increasing sequence and a decreasing
-sequence that dominates it there is an element. -/
-def CountableInterpolation : Prop :=
-  ∀ u v : ℕ → E, Monotone u → Antitone v → (∀ n, u n ≤ v n) →
-    ∃ w : E, ∀ n, u n ≤ w ∧ w ≤ v n
 
 /-- In a Grothendieck Banach lattice every norm-bounded disjoint sequence is weakly null. -/
 theorem IsGrothendieck.tendsto_weakSpace_of_pairwise_disjoint (hE : IsGrothendieck ℝ E)
