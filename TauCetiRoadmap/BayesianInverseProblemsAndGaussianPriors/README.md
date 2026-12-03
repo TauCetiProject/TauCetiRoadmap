@@ -52,14 +52,14 @@ with its trace, eigen-expansions, the Karhunen–Loève expansion with its momen
 and the Gaussian measures with a given trace-class covariance; it takes the Kalman gain and the
 measurement update, and the conditional law of a linearly observed Gaussian state, from
 [KalmanFiltering](../KalmanFiltering/README.md); Mercer's theorem from
-[RandomMatrices](../RandomMatrices/README.md); and the
-Tikhonov operator from the family roadmap RegularizationOfLinearIllPosedProblems, whose
-functional is the MAP functional of a linear Gaussian problem. The Cameron–Martin space of a
-Gaussian measure on a Banach space, with its translation theorem, belongs to
-[StochasticCalculus](../StochasticCalculus/README.md) §8.1; Layer 1 here is the Hilbert-space
-theory, which identifies that space with the range of `C^{1/2}`. Its downstream consumers are
-sampling methods on function space, data assimilation, and the numerical analysis of random
-fields and of partial differential equations with random coefficients.
+[RandomMatrices](../RandomMatrices/README.md); and the Tikhonov operator from
+[RegularizationOfLinearIllPosedProblems][rlip] §4.1, whose functional is the MAP functional of
+a linear Gaussian problem. The Cameron–Martin space of a Gaussian measure on a Banach space, with
+its translation theorem, belongs to [StochasticCalculus](../StochasticCalculus/README.md) §8.1;
+Layer 1 here is the Hilbert-space theory, which identifies that space with the range of
+`C^{1/2}`. Its downstream consumers are sampling methods on function space, data assimilation,
+and the numerical analysis of random fields and of partial differential equations with random
+coefficients.
 
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry
 a Lean name, each with every conclusion the README attaches to it, and the definitions those
@@ -216,7 +216,12 @@ decides equivalence once both measures are products of one-dimensional Gaussians
   need not be equivalent: a density `dνₙ/dμₙ` may vanish on a set of positive `μₙ`-mass, as for
   Poisson laws whose intensity density vanishes on a set of positive mass. For
   equivalent factors the first half, applied in both directions (`sqHellinger` is symmetric),
-  gives equivalent products. Route, with
+  gives equivalent products. [Sh, Chapter 7, §6, Theorem 3, p. 169, and Corollary 1 of
+  Theorem 4, p. 172] state this one-sided form for real coordinates: with `νₙ ≪ μₙ`, the
+  products are equivalent or mutually singular, and `ν ≪ μ` exactly when
+  `∑ (1 - ∫ √(dνₙ/dμₙ) dμₙ) < ∞`, the summand being `sqHellinger(μₙ, νₙ)/2`; the route below
+  works on arbitrary measurable spaces, and its divergent half needs no hypothesis on the
+  factors. Route, with
   `aₙ = hellingerAffinity μₙ νₙ = 1 - sqHellinger(μₙ, νₙ)/2`: the affinity of `μ` and `ν` is at
   most that of their images on the first `n` coordinates (data processing), which is
   `∏_{k<n} aₖ` (products); a divergent series gives `∏_{k<n} aₖ → 0`, so `sqHellinger μ ν = 2`
@@ -679,16 +684,16 @@ in a Hilbert space.
   form of KalmanFiltering §1.5 rewrites `(Aᵀ Γ⁻¹ A + C⁻¹)⁻¹ Aᵀ Γ⁻¹` as the Kalman gain.
 - **Isotropic covariances give the Tikhonov operator** (`kalmanGain_smul_one_eq_tikhonov`). For
   `C = c I` and `Γ = γ I` with `c, γ > 0`, the Kalman gain is the Tikhonov operator `tikhonov`
-  of `A` with parameter `α = γ / c`, of the family roadmap RegularizationOfLinearIllPosedProblems
-  §4.1. Route: `c Aᵀ (c A Aᵀ + γ I)⁻¹ = (Aᵀ A + (γ/c) I)⁻¹ Aᵀ`, the push-through identity.
+  of `A` with parameter `α = γ / c`, of [RegularizationOfLinearIllPosedProblems][rlip] §4.1. Route:
+  `c Aᵀ (c A Aᵀ + γ I)⁻¹ = (Aᵀ A + (γ/c) I)⁻¹ Aᵀ`, the push-through identity.
 - On Hilbert spaces, for the prior `N(0, C)`, a bounded linear `A : H → Y` into a Hilbert space and
   white noise in `Y` (the potential `½ ‖y - A u‖²`), the functional of 5.1 with `J = C^{1/2}` is
   `½ ‖y - A C^{1/2} h‖² + ½ ‖h‖²`, whose unique minimizer is the Tikhonov solution of
   `A C^{1/2}` with `α = 1`, by the variational characterization of
-  RegularizationOfLinearIllPosedProblems §4.1; the MAP estimator is `C^{1/2}` of it.
+  [RegularizationOfLinearIllPosedProblems][rlip] §4.1; the MAP estimator is `C^{1/2}` of it.
 
 *Needs:* 3.2, 4.2, 4.3 and 5.1; KalmanFiltering §1.1, §1.5 and §3.1;
-RegularizationOfLinearIllPosedProblems §4.1.
+[RegularizationOfLinearIllPosedProblems][rlip] §4.1.
 
 **Checks.**
 
@@ -764,8 +769,8 @@ The numbers are those of the layers, and k.n names subsection `n` of Layer `k`.
 - The Hellinger affinity and distance, the independence of the dominating measure, products,
   data processing and the characterization of singularity by `sqHellinger = 2`:
   MathematicalStatisticsNonparametric §1.1.
-- The Tikhonov operator and its variational characterization: the family roadmap
-  RegularizationOfLinearIllPosedProblems §4.1.
+- The Tikhonov operator and its variational characterization:
+  [RegularizationOfLinearIllPosedProblems][rlip] §4.1.
 - Trace-class and Hilbert–Schmidt operators, approximation numbers, the continuous functional
   calculus and the spectral theorem for compact self-adjoint operators: Tau Ceti.
 
@@ -851,10 +856,11 @@ of an admissible shift to §8.1.
 
 ### From RegularizationOfLinearIllPosedProblems
 
-The family roadmap RegularizationOfLinearIllPosedProblems supplies the Tikhonov operator
-`tikhonov` (§4.1), copied verbatim, and its variational characterization (§4.1), for 5.3.
+[RegularizationOfLinearIllPosedProblems][rlip] supplies the Tikhonov operator `tikhonov` (§4.1),
+copied verbatim, and its variational characterization (§4.1): for `α > 0`, `R_α y` is the unique
+minimizer of `‖K x - y‖² + α ‖x‖²`. Used by 5.3.
 
-## Beyond this roadmap (a roadmap for a roadmap; do not implement)
+## Beyond this roadmap
 
 No Tau Ceti roadmap owns these topics; each is material for a further roadmap built on this one.
 
@@ -902,3 +908,7 @@ infinite, so the products are mutually singular. Statlib's squared Hellinger dis
   Feldman–Hájek theorem to which [St, §6.8, p. 547] and [Su, §2.9, p. 32] refer.
 - [LPS] G. J. Lord, C. E. Powell, T. Shardlow, *An Introduction to Computational Stochastic PDEs*,
   Cambridge Texts in Applied Mathematics, Cambridge University Press, 2014, §§5.4 and 7.4.
+- [Sh] A. N. Shiryaev, *Probability-2*, 3rd edition, Graduate Texts in Mathematics 95, Springer,
+  2019, Chapter 7, §6.
+
+[rlip]: ../RegularizationOfLinearIllPosedProblems/README.md
