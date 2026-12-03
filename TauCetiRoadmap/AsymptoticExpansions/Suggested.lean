@@ -2,7 +2,15 @@ module
 
 public import Mathlib
 public import TauCeti.Analysis.Complex.Laurent.Basic
+public import TauCeti.Analysis.Calculus.Morse.Basic
+public import TauCeti.Analysis.Calculus.Morse.CriticalPointContinuation
+public import TauCeti.Analysis.Calculus.Morse.Index
+public import TauCeti.Analysis.Calculus.Morse.LocalNormalForm
 public import TauCeti.Analysis.Contour.Residue.Basic
+public import TauCeti.Probability.Moments.LaplaceDeterminacy
+public import TauCeti.LinearAlgebra.Matrix.Signature
+public import TauCeti.Probability.Distributions.Gaussian.Density
+public import TauCeti.Probability.Distributions.Gaussian.Transforms
 
 /-!
 # Asymptotic expansions: suggested target signatures
@@ -14,7 +22,14 @@ nor the roadmap. Among the headline theorems, Handelsman–Lew (8.4) is not stat
 hypotheses are the four truncations of DLMF 2.5.21–2.5.24 and the domains of DLMF Table 2.5.2,
 which this file has no carrier for, and the README states it in words. The saddle-point
 expansion (5.5) is two applications of `hasAsymptoticExpansion_laplace_contour` and is not
-stated separately.
+stated separately. Of 4.4a only Lerch's theorem is stated: the convolution theorem is two
+Mathlib lemmas composed, the other rules there are one-step corollaries, and the inversion at
+jumps and the derivative rule rest on AnalyticNumberTheoryPartIII §7.3 and
+ArithmeticDirichletSeriesPartII §0.1a.
+In several variables, the quadratic model of Laplace's method (5.7) is the case `U = ℝ^m`,
+`φ = xᵀHx/2` of 5.9, the Morse lemma in integral form (5.8) is a change of variables in Tau
+Ceti's Morse chart, and the expansion form of 6.4 follows from its remainder estimate; the
+README states these three in words.
 
 The definitions have real bodies. The scale functions are named `phi`, because `φ` is
 Mathlib's scoped notation for Euler's totient. Every theorem is stated with `sorry`.
@@ -218,6 +233,32 @@ theorem exists_inverseLaplace_hasExpansion {Q : ℂ → ℂ} {c : ℝ} {α a : �
         =O[𝓝[>] 0] fun t => t ^ ((α N).re - 1) :=
   sorry
 
+section Lerch
+
+/-- **4.4a** Lerch's uniqueness theorem (Arendt–Batty–Hieber–Neubrander, Proposition 1.7.2 and
+Theorem 1.7.3): if `e^{−σt} f` and `e^{−σt} g` are integrable on `(0, ∞)` and their Laplace
+integrals agree at every point `σ + n b` (`n ∈ ℕ`, `b > 0`) of a progression, then `f = g`
+almost everywhere on `(0, ∞)`. -/
+theorem ae_eq_of_integral_exp_mul_eq {f g : ℝ → ℂ} {σ b : ℝ} (hb : 0 < b)
+    (hf : IntegrableOn (fun t => Real.exp (-σ * t) • f t) (Ioi 0))
+    (hg : IntegrableOn (fun t => Real.exp (-σ * t) • g t) (Ioi 0))
+    (h : ∀ n : ℕ, ∫ t in Ioi (0 : ℝ), cexp (-((σ + n * b : ℝ) * t)) * f t =
+      ∫ t in Ioi (0 : ℝ), cexp (-((σ + n * b : ℝ) * t)) * g t) :
+    f =ᵐ[volume.restrict (Ioi 0)] g :=
+  sorry
+
+/-! Supplier contracts of 4.4a. -/
+
+#check @TauCeti.Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq
+#check @MeasureTheory.convolution
+#check @MeasureTheory.Integrable.integrable_convolution
+#check @MeasureTheory.integral_convolution
+#check @MeasureTheory.withDensity_eq_iff_of_sigmaFinite
+#check @MeasurableEmbedding.map_injective
+#check @MeasureTheory.Measure.eqOn_open_of_ae_eq
+
+end Lerch
+
 /-! ## Layer 5: Laplace's method -/
 
 /-- **5.1** The coefficients `b_s` of Laplace's method (DLMF 2.3.15–2.3.18):
@@ -284,6 +325,89 @@ theorem hasAsymptoticExpansion_laplace_contour {γ : ℝ → ℂ} {p q : ℂ →
       fun ζ => cexp (cexp ζ * p (γ 0)) *
         ∫ τ in Ioi (0 : ℝ), cexp (-(cexp ζ * p (γ τ))) * q (γ τ) * deriv γ τ :=
   sorry
+
+/-! ## Layer 5, continued: Laplace's method in several variables -/
+
+section SeveralVariables
+
+open Matrix
+
+variable {m : ℕ}
+
+/-- **5.6** The Hessian matrix of `phi` at `x`, in the standard basis of `Fin m → ℝ`. It is
+`LinearMap.BilinForm.toMatrix'` of the second derivative, entry by entry
+(`LinearMap.BilinForm.toMatrix'_apply`). -/
+def hessianMatrix (phi : (Fin m → ℝ) → ℝ) (x : Fin m → ℝ) : Matrix (Fin m) (Fin m) ℝ :=
+  Matrix.of fun i j => fderiv ℝ (fderiv ℝ phi) x (Pi.single i 1) (Pi.single j 1)
+
+/-- **5.6** The constant-coefficient second-order operator `F ↦ ∑ᵢⱼ Bᵢⱼ ∂ᵢ∂ⱼ F`. -/
+def quadDiffOp (B : Matrix (Fin m) (Fin m) ℂ) (F : (Fin m → ℝ) → ℂ) (x : Fin m → ℝ) : ℂ :=
+  ∑ i, ∑ j, B i j * fderiv ℝ (fderiv ℝ F) x (Pi.single i 1) (Pi.single j 1)
+
+/-- **5.6** The coefficients of Laplace's method (`ζ = −1`) and of stationary phase (`ζ = i`) at a
+nondegenerate critical point `x₀` of `phi` (Hörmander's operator `L_j` of Theorem 7.7.5, with
+`f = −iζphi`): with
+`H` the Hessian matrix, `Q = ∑ᵢⱼ (H⁻¹)ᵢⱼ ∂ᵢ∂ⱼ` and
+`g x = phi x − phi x₀ − (x − x₀)ᵀ H (x − x₀) / 2`,
+`c_j = (−ζ)^{−j} ∑_{μ ≤ 2j} (−1)^μ Q^{j+μ}(g^μ A)(x₀) / (2^{j+μ} μ! (j+μ)!)`. -/
+def criticalPointCoeff (ζ : ℂ) (phi : (Fin m → ℝ) → ℝ) (A : (Fin m → ℝ) → ℂ) (x₀ : Fin m → ℝ)
+    (j : ℕ) : ℂ :=
+  (-ζ)⁻¹ ^ j * ∑ μ ∈ range (2 * j + 1),
+    (-1) ^ μ / ((2 : ℂ) ^ (j + μ) * (μ ! : ℂ) * ((j + μ)! : ℂ)) *
+      (quadDiffOp ((hessianMatrix phi x₀)⁻¹.map ((↑) : ℝ → ℂ)))^[j + μ]
+        (fun x => (((phi x - phi x₀ - (x - x₀) ⬝ᵥ (hessianMatrix phi x₀ *ᵥ (x - x₀)) / 2 : ℝ))
+          : ℂ) ^ μ * A x) x₀
+
+/-- **5.6** The Hessian matrix and Tau Ceti's Morse vocabulary: symmetry, the quadratic form,
+nondegeneracy as `det ≠ 0`, and the signature as positive index minus Morse index. -/
+theorem hessianMatrix_spec {phi : (Fin m → ℝ) → ℝ} {x : Fin m → ℝ} (hphi : ContDiffAt ℝ 2 phi x)
+    (hcrit : fderiv ℝ phi x = 0) :
+    (hessianMatrix phi x).IsSymm ∧
+      (∀ v, TauCeti.hessianQuadraticForm phi x v = v ⬝ᵥ (hessianMatrix phi x *ᵥ v)) ∧
+      (TauCeti.IsNondegenerateCriticalPoint phi x ↔ (hessianMatrix phi x).det ≠ 0) ∧
+      Matrix.signature (hessianMatrix phi x) =
+        (sigPos (TauCeti.hessianQuadraticForm phi x) : ℤ) - TauCeti.morseIndex phi x :=
+  sorry
+
+/-- **5.7** The Gaussian integral of a positive-definite quadratic form with a complex linear
+term (Hörmander (3.4.1)″ and Theorem 7.6.1). -/
+theorem integral_cexp_neg_half_quadratic {H : Matrix (Fin m) (Fin m) ℝ} (hH : H.PosDef)
+    (c : Fin m → ℂ) :
+    Integrable (fun x : Fin m → ℝ => cexp (-((x ⬝ᵥ (H *ᵥ x) : ℝ) : ℂ) / 2 + ∑ i, c i * x i)) ∧
+      ∫ x : Fin m → ℝ, cexp (-((x ⬝ᵥ (H *ᵥ x) : ℝ) : ℂ) / 2 + ∑ i, c i * x i) =
+        (((2 * π) ^ ((m : ℝ) / 2) * H.det ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) *
+          cexp (c ⬝ᵥ ((H.map ((↑) : ℝ → ℂ))⁻¹ *ᵥ c) / 2) :=
+  sorry
+
+/-- **5.9** Laplace's method at a nondegenerate interior minimum (Wong, Chapter IX, Theorem 3),
+with the coefficients of `criticalPointCoeff` at `ζ = −1`. -/
+theorem hasAsymptoticExpansion_laplace_interiorMin {U : Set (Fin m → ℝ)} {phi : (Fin m → ℝ) → ℝ}
+    {A : (Fin m → ℝ) → ℂ} {x₀ : Fin m → ℝ} {lam₀ : ℝ} (hU : IsOpen U) (hx₀ : x₀ ∈ U)
+    (hphiU : ContinuousOn phi U) (hsmooth : ∃ V ∈ 𝓝 x₀, ContDiffOn ℝ ∞ phi V ∧ ContDiffOn ℝ ∞ A V)
+    (hH : (hessianMatrix phi x₀).PosDef)
+    (hsep : ∀ ε : ℝ, 0 < ε → ∃ η : ℝ, 0 < η ∧ ∀ x ∈ U, ε ≤ ‖x - x₀‖ → phi x₀ + η ≤ phi x)
+    (hint : IntegrableOn (fun x => Real.exp (-(lam₀ * phi x)) • A x) U) :
+    HasAsymptoticExpansion atTop (fun j (lam : ℝ) => lam ^ (-((m : ℝ) / 2 + j)))
+      (fun j => (((2 * π) ^ ((m : ℝ) / 2) * (hessianMatrix phi x₀).det ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) *
+        criticalPointCoeff (-1) phi A x₀ j)
+      fun lam : ℝ => Real.exp (lam * phi x₀) • ∫ x in U, Real.exp (-(lam * phi x)) • A x :=
+  sorry
+
+/-- **5.9** The leading term of Laplace's method under minimal regularity: `phi` of class `C²`
+and `A` continuous near the minimum (Wong, Chapter IX, (5.3) and Exercise 5). -/
+theorem tendsto_laplace_leadingTerm {U : Set (Fin m → ℝ)} {phi : (Fin m → ℝ) → ℝ}
+    {A : (Fin m → ℝ) → ℂ} {x₀ : Fin m → ℝ} {lam₀ : ℝ} (hU : IsOpen U) (hx₀ : x₀ ∈ U)
+    (hphiU : ContinuousOn phi U) (hphi : ∃ V ∈ 𝓝 x₀, ContDiffOn ℝ 2 phi V) (hA : ContinuousAt A x₀)
+    (hH : (hessianMatrix phi x₀).PosDef)
+    (hsep : ∀ ε : ℝ, 0 < ε → ∃ η : ℝ, 0 < η ∧ ∀ x ∈ U, ε ≤ ‖x - x₀‖ → phi x₀ + η ≤ phi x)
+    (hint : IntegrableOn (fun x => Real.exp (-(lam₀ * phi x)) • A x) U) :
+    Tendsto (fun lam : ℝ => (lam ^ ((m : ℝ) / 2) * Real.exp (lam * phi x₀)) •
+        ∫ x in U, Real.exp (-(lam * phi x)) • A x) atTop
+      (𝓝 ((((2 * π) ^ ((m : ℝ) / 2) * (hessianMatrix phi x₀).det ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) *
+        A x₀)) :=
+  sorry
+
+end SeveralVariables
 
 /-! ## Layer 6: stationary phase -/
 
@@ -363,6 +487,130 @@ theorem hasAsymptoticExpansion_stationaryPhase {p : ℝ → ℝ} {q : ℝ → �
             (PowerSeries.mk qs) s)
         fun x => cexp (-(((x * p a : ℝ) : ℂ) * I)) * F x :=
   sorry
+
+/-! ## Layer 6, continued: stationary phase in several variables -/
+
+section SeveralVariables
+
+open scoped SchwartzMap
+
+open Matrix
+
+variable {m : ℕ}
+
+/-- **6.3** The quadratic phase (Hörmander, Lemma 7.7.3; Zworski, Theorem 3.13): for a real
+symmetric nonsingular `Q` and a Schwartz amplitude, the expansion of
+`∫ e^{iλ xᵀQx/2} u(x) dx` with the factor `e^{iπ sgn Q/4}`. -/
+theorem isBigO_integral_fresnel_quadratic_sub {Q : Matrix (Fin m) (Fin m) ℝ} (hQ : Q.IsSymm)
+    (hdet : Q.det ≠ 0) (u : 𝓢(Fin m → ℝ, ℂ)) (k : ℕ) :
+    (fun lam : ℝ => (∫ x : Fin m → ℝ, cexp (((lam * (x ⬝ᵥ (Q *ᵥ x)) / 2 : ℝ) : ℂ) * I) * u x) -
+        (((2 * π / lam) ^ ((m : ℝ) / 2) * |Q.det| ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) *
+          cexp (π * I * Matrix.signature Q / 4) *
+          ∑ j ∈ range k, (lam : ℂ)⁻¹ ^ j * ((I / 2) ^ j / (j ! : ℂ)) *
+            (quadDiffOp (Q⁻¹.map ((↑) : ℝ → ℂ)))^[j] (⇑u) 0)
+      =O[atTop] fun lam : ℝ => lam ^ (-((m : ℝ) / 2 + k)) :=
+  sorry
+
+/-- **6.3** Integration by parts against a real phase whose gradient may vanish, the amplitude
+vanishing to matching order there (Hörmander, Theorem 7.7.1, (7.7.1)′). The constant is uniform
+over phases with bounded derivatives up to order `k + 1` on `X`. -/
+theorem exists_norm_integral_cexp_I_mul_le {X K : Set (Fin m → ℝ)} (hX : IsOpen X)
+    (hK : IsCompact K) (hKX : K ⊆ X) (k : ℕ) (B : ℝ) :
+    ∃ C : ℝ, ∀ f : (Fin m → ℝ) → ℝ, ContDiffOn ℝ (k + 1 : ℕ) f X →
+      (∀ j ≤ k + 1, ∀ x ∈ X, ‖iteratedFDeriv ℝ j f x‖ ≤ B) →
+      ∀ u : (Fin m → ℝ) → ℂ, ContDiff ℝ k u → tsupport u ⊆ K →
+      ∀ S : ℝ, 0 ≤ S →
+      (∀ j ≤ k, ∀ x ∈ K, ‖iteratedFDeriv ℝ j u x‖ ≤ S * ‖fderiv ℝ f x‖ ^ (2 * k - j)) →
+      ∀ lam : ℝ, 0 < lam →
+        ‖∫ x, cexp (((lam * f x : ℝ) : ℂ) * I) * u x‖ ≤ C * S * lam ^ (-(k : ℝ)) :=
+  sorry
+
+/-- **6.4** Stationary phase at a nondegenerate interior critical point (Zworski, Theorem 3.16;
+Grigis–Sjöstrand, Proposition 2.3; coefficients of Hörmander, Theorem 7.7.5), with a remainder
+bounded by finitely many derivatives of the amplitude, uniformly over amplitudes supported in
+`K`. -/
+theorem norm_stationaryPhase_remainder_le {U K : Set (Fin m → ℝ)} {phi : (Fin m → ℝ) → ℝ}
+    {x₀ : Fin m → ℝ} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U) (hx₀ : x₀ ∈ U)
+    (hphi : ContDiffOn ℝ ∞ phi U) (hcrit : fderiv ℝ phi x₀ = 0)
+    (hdet : (hessianMatrix phi x₀).det ≠ 0) (hiso : ∀ x ∈ K, x ≠ x₀ → fderiv ℝ phi x ≠ 0) (k : ℕ) :
+    ∃ C : ℝ, ∀ A : (Fin m → ℝ) → ℂ, ContDiff ℝ ∞ A → tsupport A ⊆ K →
+      ∀ S : ℝ, (∀ j ≤ 2 * k + m + 1, ∀ x, ‖iteratedFDeriv ℝ j A x‖ ≤ S) →
+      ∀ lam : ℝ, 1 ≤ lam →
+        ‖(∫ x, cexp (((lam * phi x : ℝ) : ℂ) * I) * A x) -
+          cexp (((lam * phi x₀ : ℝ) : ℂ) * I) *
+            (((2 * π / lam) ^ ((m : ℝ) / 2) *
+              |(hessianMatrix phi x₀).det| ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) *
+            cexp (π * I * Matrix.signature (hessianMatrix phi x₀) / 4) *
+            ∑ j ∈ range k, (lam : ℂ)⁻¹ ^ j * criticalPointCoeff I phi A x₀ j‖ ≤
+          C * S * lam ^ (-((m : ℝ) / 2 + k)) :=
+  sorry
+
+/-- **6.5** Stationary phase with parameters (Hörmander, Theorem 7.7.6): the critical point
+`xc y` moves smoothly with the parameter `y`, the signature `σ` is that at `y = 0`, and the
+remainder is uniform in `y`. -/
+theorem exists_stationaryPhase_parametric {p : ℕ} {phi : (Fin m → ℝ) × (Fin p → ℝ) → ℝ}
+    (hphi : ∃ W ∈ 𝓝 ((0 : Fin m → ℝ), (0 : Fin p → ℝ)), ContDiffOn ℝ ∞ phi W)
+    (hcrit : fderiv ℝ (fun x => phi (x, 0)) 0 = 0)
+    (hdet : (hessianMatrix (fun x => phi (x, 0)) 0).det ≠ 0) :
+    ∃ X ∈ 𝓝 (0 : Fin m → ℝ), ∃ Y ∈ 𝓝 (0 : Fin p → ℝ), ∃ xc : (Fin p → ℝ) → (Fin m → ℝ),
+      xc 0 = 0 ∧ ContDiffOn ℝ ∞ xc Y ∧
+      (∀ y ∈ Y, xc y ∈ X ∧ ∀ x ∈ X, fderiv ℝ (fun x' => phi (x', y)) x = 0 ↔ x = xc y) ∧
+      ∀ K : Set ((Fin m → ℝ) × (Fin p → ℝ)), IsCompact K → K ⊆ X ×ˢ Y → ∀ k : ℕ,
+        ∃ C : ℝ, ∀ u : (Fin m → ℝ) × (Fin p → ℝ) → ℂ, ContDiff ℝ ∞ u → tsupport u ⊆ K →
+          ∀ S : ℝ, (∀ j ≤ 2 * k, ∀ z : (Fin m → ℝ) × (Fin p → ℝ),
+            ‖iteratedFDeriv ℝ j (fun x => u (x, z.2)) z.1‖ ≤ S) →
+          ∀ y ∈ Y, ∀ lam : ℝ, 1 ≤ lam →
+            ‖(∫ x, cexp (((lam * phi (x, y) : ℝ) : ℂ) * I) * u (x, y)) -
+              cexp (((lam * phi (xc y, y) : ℝ) : ℂ) * I) *
+                (((2 * π / lam) ^ ((m : ℝ) / 2) *
+                  |(hessianMatrix (fun x => phi (x, y)) (xc y)).det| ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) *
+                cexp (π * I * Matrix.signature (hessianMatrix (fun x => phi (x, 0)) 0) / 4) *
+                ∑ j ∈ range k, (lam : ℂ)⁻¹ ^ j *
+                  criticalPointCoeff I (fun x => phi (x, y)) (fun x => u (x, y)) (xc y) j‖ ≤
+              C * S * lam ^ (-(k : ℝ)) :=
+  sorry
+
+end SeveralVariables
+
+/-! Supplier names cited by 5.6–5.9 and 6.3–6.5. -/
+
+#check @TauCeti.IsNondegenerateCriticalPoint
+#check @TauCeti.isNondegenerateCriticalPoint_iff_separatingLeft
+#check @TauCeti.hessianQuadraticForm
+#check @TauCeti.hessianQuadraticForm_apply
+#check @TauCeti.hessianQuadraticForm_comp
+#check @TauCeti.morseIndex
+#check @TauCeti.morseIndex_def
+#check @TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart_of_contDiffOn
+#check @sigPos
+#check @sigNeg
+#check @Matrix.toQuadraticForm'
+#check @Matrix.PosDef
+#check @Matrix.IsHermitian.spectral_theorem
+#check @LinearMap.BilinForm.nondegenerate_iff_det_ne_zero
+#check @ContDiffAt.isSymmSndFDerivAt
+#check @GaussianFourier.integral_cexp_neg_sum_mul_add
+#check @MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar
+#check @MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul
+#check @MeasureTheory.tendsto_integral_filter_of_dominated_convergence
+#check @map_add_eq_sum_add_integral_iteratedFDeriv
+#check @SchwartzMap
+#check @SchwartzMap.integral_fourier_smul_eq
+#check @ContDiffBump
+#check @ContDiffAt.contDiffAt_implicitFunction
+#check @TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation
+#check @Matrix.signature
+#check @Matrix.signature_def
+#check @Matrix.signature_diagonal
+#check @Matrix.signature_neg
+#check @Matrix.signature_add_transpose
+#check @LinearMap.BilinForm.toMatrix'_apply
+#check @ProbabilityTheory.charFun_multivariateGaussian
+#check @TauCeti.Probability.multivariateGaussian_eq_withDensity
+#check @TauCeti.Probability.multivariateGaussianPDF
+#check @TauCeti.Probability.mgf_inner_multivariateGaussian
+#check @PiLp.volume_preserving_ofLp
+#check @EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp
 
 /-! ## Layer 7: coalescing critical points -/
 

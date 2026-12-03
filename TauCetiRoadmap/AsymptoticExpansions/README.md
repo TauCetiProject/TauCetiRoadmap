@@ -5,7 +5,10 @@ their behaviour as a variable tends to a limit. An asymptotic expansion describe
 partial sums approximate the function with errors of ever smaller order. This roadmap builds the
 general methods for finding such expansions, those of Chapter 2 of the NIST *Digital Library of
 Mathematical Functions* (DLMF §§2.1–2.10; see [References](#references)), for arbitrary functions
-under explicit hypotheses.
+under explicit hypotheses. Layer 4 adds two statements of DLMF §1.14(iii): if `e^{−σt} f` is
+integrable on `(0, ∞)`, the values of its Laplace integral at the points `σ + nb` (`n ∈ ℕ`, `b > 0`)
+determine `f` almost everywhere (Lerch), and the Laplace integral of the convolution `f ∗ g` is the
+product of the two Laplace integrals on `Re z ≥ σ`.
 
 Throughout the roadmap, `f` has the expansion `∑ a_n φ_n` along a filter when, for every `N`,
 `f − ∑_{n<N} a_n φ_n` is `O(φ_N)`. When each `φ_{n+1}` is `o(φ_n)`, the `φ_n` form an asymptotic
@@ -32,6 +35,18 @@ sector of opening less than `π`. Applied to the two halves of a path through a 
 `p′(t₀) = 0 ≠ p″(t₀)`, it gives the saddle-point expansion
 `2 e^{−z p(t₀)} ∑ Γ(s + ½) b_{2s} z^{−s−½}` of the contour integral.
 
+Layers 5 and 6 also treat integrals over `ℝ^m`, in §§5.6–5.9 and 6.3–6.5, with Tau Ceti's Morse
+lemma as supplier. Let `x₀` be an interior minimum of `φ` with positive definite Hessian `H`,
+separated from the rest of the domain, let `e^{−λ₀φ} A` be integrable for some `λ₀`, and let `φ` be
+`C²` and `A` continuous near `x₀`. Then
+`∫ e^{−λφ} A ∼ e^{−λφ(x₀)} (2π/λ)^{m/2} (det H)^{−1/2} A(x₀)` as `λ → +∞`, and the full expansion
+holds when `φ` and `A` are `C^∞` near `x₀` (§5.9). If instead `x₀` is a nondegenerate critical point
+of a real phase `φ` and `A` is smooth with compact support on which `x₀` is the only critical point,
+then `∫ e^{iλφ} A ∼ e^{iλφ(x₀)} (2π/λ)^{m/2} |det H|^{−1/2} e^{iπ sgn H/4} A(x₀)` (§6.4). The
+coefficients of both full expansions are given by one formula, evaluated at two values of a
+parameter, and the stationary-phase remainder is bounded uniformly in finitely many derivatives of
+`A`.
+
 For `w″ = (f + g) w`, with `f` positive and `C²` and `g` continuous on an interval, the
 Liouville–Green theorem gives solutions `f^{−1/4} exp(±∫ f^{1/2}) (1 + ε)` with
 `|ε| ≤ exp(½ V) − 1`, where `V`, assumed finite, integrates an explicit expression in `f` and `g`
@@ -47,12 +62,15 @@ rays and the contour tools for Mellin–Barnes integrals.
 Layer 1 is the foundation: the notion and its algebra, including that of asymptotic power series.
 Every later layer states its conclusions through it. Layer 2, on transcendental equations, uses the
 inversion of power series. Layers 3–7 are the integral methods, in dependency order, from Watson's
-lemma to uniform methods for coalescing critical points. Layers 8–9 are the Mellin-transform and
-distributional methods; the continued Mellin transforms of Layer 8 feed Layer 9. Layers 10–12 are
-the differential and difference equations. Volterra integral equations underlie the existence and
-error bounds for the irregular singularity of rank one and for Layer 11, and their discrete analogue
-underlies Layer 12. Layer 13, on sums, is independent of Layers 6–12. Each layer's worked examples
-are statements to prove, testing the general theorems on explicit functions.
+lemma to uniform methods for coalescing critical points; Layer 4 also proves Lerch's uniqueness
+theorem and the convolution theorem for Laplace integrals, and Layers 5–6 treat integrals over `ℝ^m`
+at a nondegenerate critical point as well as one-variable integrals. Layers 8–9 are the
+Mellin-transform and distributional methods; the continued Mellin transforms of Layer 8 feed
+Layer 9. Layers 10–12 are the differential and difference equations. Volterra integral equations
+underlie the existence and error bounds for the irregular singularity of rank one and for Layer 11,
+and their discrete analogue underlies Layer 12. Layer 13, on sums, is independent of Layers 6–12.
+Each layer's worked examples are statements to prove, testing the general theorems on explicit
+functions.
 
 Suggested home: `TauCeti/Analysis/Asymptotics/`, beside Tau Ceti's existing
 `TauCeti/Analysis/Asymptotics/Lemmas.lean`, with the differential equations of Layers 10–11 under
@@ -470,6 +488,115 @@ DLMF 2.4.2–2.4.5.
 `TauCeti.differentiableOn_integral_mul_cexp_neg_mul`; Mathlib's Riemann–Lebesgue lemma
 `tendsto_integral_exp_inner_smul_cocompact` and the unbounded-rectangle Cauchy theorems.
 
+### 4.4a Uniqueness, convolution and inversion at jumps
+
+DLMF §1.14(iii). Throughout, `f, g : ℝ → ℂ` and `σ ∈ ℝ`, with `t ↦ e^{−σt} f(t)` and
+`t ↦ e^{−σt} g(t)` integrable on `(0, ∞)`, and `F(z) = ∫₀^∞ e^{−zt} f(t) dt`,
+`G(z) = ∫₀^∞ e^{−zt} g(t) dt`, which converge absolutely for `Re z ≥ σ`. Only the values of `f`
+and `g` on `(0, ∞)` enter.
+
+- **Lerch's uniqueness theorem** (`ae_eq_of_integral_exp_mul_eq`): if `b > 0` and
+  `F(σ + nb) = G(σ + nb)` for every `n ∈ ℕ`, then `f = g` almost everywhere on `(0, ∞)`
+  (Arendt–Batty–Hieber–Neubrander, Proposition 1.7.2 and Theorem 1.7.3, p. 40, for a progression
+  starting to the right of the abscissa of convergence; with absolute convergence at `σ` the
+  progression may start at `σ`, by the route below).
+- **The convolution theorem**: for `Re z ≥ σ`, the Laplace
+  convolution `(f ∗ g)(t) = ∫₀ᵗ f(u) g(t − u) du` has an absolutely convergent Laplace integral at
+  `z`, equal to `F(z) G(z)` (DLMF 1.14.30–1.14.31, for piecewise continuous `f`, `g` of exponential
+  growth; Arendt–Batty–Hieber–Neubrander, Proposition 1.6.4, p. 37). In Mathlib's vocabulary
+  `f ∗ g` is the convolution `MeasureTheory.convolution` of the zero extensions `1_{(0,∞)} f` and
+  `1_{(0,∞)} g` with the multiplication of `ℂ`; for `t > 0` it is `∫₀ᵗ f(u) g(t − u) du`, and it
+  vanishes for `t ≤ 0`. It has no Lean name: it is two Mathlib lemmas composed (route below).
+- **Uniqueness on half-planes and for continuous functions**: if `F(s) = G(s)` for all real
+  `s > σ′`, for some `σ′ ≥ σ` (in particular if `F = G` on the half-plane `Re z > σ′`), then
+  `f = g` almost everywhere on `(0, ∞)`; if moreover `f` and `g` are continuous on `(0, ∞)`, then
+  `f = g` there (DLMF §1.14(iii), Uniqueness; Cohen, Theorem 2.1, p. 23). Route: Lerch's theorem
+  with `σ` replaced by `σ′ + 1` and `b = 1`, then `MeasureTheory.Measure.eqOn_open_of_ae_eq`.
+- **Integration** (Arendt–Batty–Hieber–Neubrander, Corollary 1.6.5, p. 38): for
+  `Re z ≥ σ` with `Re z > 0`, the Laplace integral of `t ↦ ∫₀ᵗ f(u) du` converges absolutely at
+  `z` and equals `F(z)/z`. Route: `∫₀ᵗ f = f ∗ 1`; apply the convolution theorem with `σ` replaced
+  by `Re z`, and use `∫₀^∞ e^{−zt} dt = 1/z`.
+- **Derivatives with jumps** (DLMF 1.14.28): let `0 = t₀ < t₁ < ⋯ < t_m` and
+  `t_{m+1} = ∞`, let `f′ : ℝ → ℂ` be a function (no differentiability of `f` is assumed) with
+  `t ↦ e^{−σt} f′(t)` integrable on `(0, ∞)`, and suppose that on each `(t_{k−1}, t_k)` the
+  function `f` agrees with a function `f_k` satisfying
+  `f_k(t) = f_k(t_{k−1}) + ∫_{t_{k−1}}^t f′(u) du` for every finite `t ∈ [t_{k−1}, t_k]`. The
+  one-sided limits are `f(0+) = f₁(0)`, `f(t_k−) = f_k(t_k)` and `f(t_k+) = f_{k+1}(t_k)`. Then
+  for every `z` with `Re z ≥ σ`,
+  `∫₀^∞ e^{−zt} f′(t) dt = z F(z) − f(0+) − ∑_{k=1}^{m} e^{−z t_k} (f(t_k+) − f(t_k−))`.
+  Route: fix `λ > max(0, −Re z)` and put `e_k(t) = 1_{[t_k,∞)}(t) e^{−λ(t−t_k)}`, with Laplace
+  integral `e^{−z t_k}/(z + λ)` at `z`. Then `f − ∑_k (f(t_k+) − f(t_k−)) e_k`, redefined on the
+  null set `{t₀, …, t_m}`, is a primitive of `f′ + λ ∑_k (f(t_k+) − f(t_k−)) e_k` on `[0, ∞)`
+  with value `f(0+)` at `0`; apply the rule for derivatives of
+  [ArithmeticDirichletSeriesPartII §0.1a][ads2-01a] to it, and the terms in `λ` cancel. The case
+  `m = 0` is that rule (DLMF 1.14.27), consumed and not restated.
+- **Inversion at jumps**: suppose further that `f` is locally piecewise `C¹` on
+  `[0, ∞)`: for every `T > 0` there are `0 = t₀ < t₁ < ⋯ < t_m = T` such that on each
+  `(t_{k−1}, t_k)` the function `f` agrees with a function that is `C¹` on `[t_{k−1}, t_k]`. Then
+  for every `c ≥ σ` the limit `lim_{η→∞} (2πi)⁻¹ ∫_{c−iη}^{c+iη} e^{tz} F(z) dz` is
+  `(f(t+) + f(t−))/2` at every `t > 0` (Cohen, (2.14), p. 28), `f(0+)/2` at `t = 0`, and `0` at
+  every `t < 0`. Route: the zero extension `1_{(0,∞)} f` has two-sided Laplace integral `F` on the
+  line `Re z = c`, and it is of bounded variation on `[t − δ, t + δ]` for small `δ > 0` (piecewise
+  `C¹` there; `0` to the left of `0`); apply the pointwise inversion at points of bounded
+  variation of [AnalyticNumberTheoryPartIII §7.3][ant3-73], whose limit is the mean of the
+  one-sided limits. In the same way, the inversion of 4.4 at points where `q` is differentiable
+  is the one-sided case of the Dini-point form of §7.3: differentiability at `t` bounds the Dini
+  quotient.
+
+*Proof route for Lerch's theorem.* Put `h = f − g`, so that `∫₀^∞ e^{−(σ+nb)t} h(t) dt = 0` for
+every `n`. The kernel is real, so the same holds for `u = Re h` and `v = Im h`. Write
+`u = u⁺ − u⁻`. On `(0, ∞)` with Lebesgue measure let `ν±` have the `ℝ≥0∞`-valued densities
+`ENNReal.ofReal (e^{−σt} u±(t))`; they are finite. Let `μ±` be their images under the map
+`t ↦ (bt : ℝ≥0)` from the subtype `(0, ∞)`, a measurable embedding. Then
+`∫ e^{−nx} dμ⁺(x) = ∫ e^{−nx} dμ⁻(x)` for every `n ∈ ℕ`, so `μ⁺ = μ⁻` by Tau Ceti's
+`TauCeti.Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq`. Hence `ν⁺ = ν⁻`
+(`MeasurableEmbedding.map_injective`), and `MeasureTheory.withDensity_eq_iff_of_sigmaFinite` gives
+`u⁺ = u⁻`, that is `u = 0`, almost everywhere on `(0, ∞)`; likewise `v = 0`.
+
+*Proof route for the convolution theorem.* For `0 < u < t`, `e^{−zt} = e^{−zu} e^{−z(t−u)}`, so
+`e^{−zt} (f ∗ g)(t)` is the convolution of `t ↦ 1_{(0,∞)}(t) e^{−zt} f(t)` and
+`t ↦ 1_{(0,∞)}(t) e^{−zt} g(t)`, which are integrable on `ℝ` because `|e^{−zt}| ≤ e^{−σt}` for
+`t > 0`. Their convolution is integrable (`MeasureTheory.Integrable.integrable_convolution`), with
+integral the product of the two integrals (`MeasureTheory.integral_convolution`); it vanishes for
+`t ≤ 0`, so its integral over `ℝ` is the Laplace integral over `(0, ∞)`.
+
+**Checks.**
+
+- Equality at finitely many points does not suffice: `f(t) = (1 − 3t) e^{−t}` has
+  `F(s) = (s − 2)/(s + 1)²`, so `F(2) = 0` (the transform of `g = 0`), while `F(1) = −1/4`.
+- The conclusion holds only almost everywhere: the indicator `f` of `{1}` and `g = 0` have
+  `F = G = 0`, and `f(1) ≠ g(1)`.
+- The integrability hypothesis is what excludes junk values: for `f(t) = e^{t²}` the integrand
+  `e^{−st} f(t)` is not integrable on `(0, ∞)` for any real `s`, so every Bochner integral
+  `∫₀^∞ e^{−st} f(t) dt` is `0`, the value for `g = 0`, while `f ≠ 0`.
+- `f = 1`, `g(t) = t`: `f ∗ g = t²/2`, with transform `z⁻³ = z⁻¹ · z⁻²`; at `z = 1.5 + 0.8i` both
+  sides are `0.0205074504… − 0.2025058944…i`.
+- `f(t) = e^{t/2}`, `g = cos`, `σ = 1`: `(f ∗ g)(t) = (2e^{t/2} − 2 cos t + 4 sin t)/5`; at
+  `z = 1.5 + 0.8i` its transform and `F(z) G(z) = (z − 1/2)⁻¹ z (z² + 1)⁻¹` are both
+  `0.2243353022… − 0.2997345457…i`.
+- The zero extensions matter: for `f = g = e^{−|t|}` the convolution on `ℝ` without them is
+  `(1 + |t|) e^{−|t|}`, whose Laplace integral at `z = 1` is `3/4`, while `F(1) G(1) = 1/4` is that
+  of the Laplace convolution `t e^{−t}`.
+- Derivatives with a jump: `f = 1 + t` on `[0, 1)` and `f = 0` on `[1, ∞)` has `f′ = 1_{(0,1)}`,
+  `f(0+) = 1` and the jump `f(1+) − f(1−) = −2`; at `z = 1.5 + 0.8i` both sides of the rule are
+  `0.4826528041… − 0.1507056426…i`, and without the jump term the right side would be
+  `0.1717402449… + 0.1694219162…i`.
+- The rule with jumps needs no `Re z > 0`: `f = e^{−2t}(1 + t)` on `[0, 1)` and `f = 0` on
+  `[1, ∞)` has `σ = −1` admissible, and at `z = 0` both sides are `−0.7293294335…`.
+- Inversion at a jump: for `f = 1_{[0,1)}`, `F(z) = (1 − e^{−z})/z`, the limit at `t = 1` is
+  `1/2`; a formula with limit `f(1) = 0` fails.
+- Inversion at `t = 0`: for the same `f` the limit at `t = 0` is `f(0+)/2 = 1/2`, not `f(0+) = 1`.
+
+*Needs:* Tau Ceti's `TauCeti.Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq`; Mathlib's
+`MeasureTheory.convolution`, `MeasureTheory.Integrable.integrable_convolution`,
+`MeasureTheory.integral_convolution`, `MeasureTheory.withDensity_eq_iff_of_sigmaFinite`,
+`MeasurableEmbedding.map_injective` and `MeasureTheory.Measure.eqOn_open_of_ae_eq`;
+ArithmeticDirichletSeriesPartII §0.1a and AnalyticNumberTheoryPartIII §7.3 (for the prose
+targets).
+
+[ads2-01a]: ../ArithmeticDirichletSeriesPartII/README.md#01a-the-transform-of-a-derivative
+[ant3-73]: ../AnalyticNumberTheoryPartIII/README.md#73-principal-value-inversion-on-vertical-lines
+
 ### 4.5 Haar's method
 
 DLMF 2.4.6–2.4.9. If `Q` and a comparison function `F` with inverse transform `f` (both given by
@@ -492,6 +619,9 @@ for `j ≤ m`, then `q(t) = f(t) + o(t^{−m} e^{ct})`.
 Layers 1 and 3; Mathlib `Complex.Gamma`, the identity theorem, the Riemann–Lebesgue lemma
 `tendsto_integral_exp_inner_smul_cocompact`, and the unbounded-rectangle Cauchy theorems; Tau
 Ceti's `TauCeti/Analysis/Complex/LaplaceTransform.lean` (for 4.4).
+
+For 4.4a: Tau Ceti's `TauCeti/Probability/Moments/LaplaceDeterminacy.lean`, Mathlib's convolution
+and density lemmas, ArithmeticDirichletSeriesPartII §0.1a and AnalyticNumberTheoryPartIII §7.3.
 
 ## Layer 5: Laplace's method and saddle points
 
@@ -572,6 +702,232 @@ Prove the explicit `b₀` and `b₂` of 2.4.16, as checks, with `ω₀ = ph p″
 
 *Needs:* 5.4.
 
+### 5.6 Hessians, signature and the coefficients in several variables
+
+Subsections 5.6–5.9 and 6.3–6.5 work on `ℝ^m = Fin m → ℝ`, with Lebesgue measure and, in
+`Suggested.lean`, the sup norm of `Fin m → ℝ`; no statement depends on the choice of norm, up to the
+constants. For `φ : (Fin m → ℝ) → ℝ`, `hessianMatrix φ x` is the matrix `(∂ᵢ∂ⱼφ(x))` of
+`fderiv ℝ (fderiv ℝ φ) x` in the standard basis. It is `LinearMap.BilinForm.toMatrix'` of the second
+derivative (`LinearMap.BilinForm.toMatrix'_apply`), and the matrix of Tau Ceti's critical Hessian in
+a basis (`TauCeti/Geometry/Manifold/Morse/Hessian.lean`) for the standard basis; a definition on
+`Fin m → ℝ` avoids the manifold layer. For a real square matrix `Q`, `sgn Q = Matrix.signature Q` is
+Tau Ceti's signature, `sigPos − sigNeg` of the quadratic form `Matrix.toQuadraticForm'` of `Q`
+(`v ↦ vᵀQv`), Mathlib's positive and negative indices of inertia; for symmetric `Q` it is the number
+of positive minus the number of negative eigenvalues. For a complex matrix `B`,
+`quadDiffOp B F = ∑ᵢⱼ Bᵢⱼ ∂ᵢ∂ⱼF`. For `ζ ∈ ℂ` (here `ζ = −1` or `ζ = i`), `A : (Fin m → ℝ) → ℂ` and
+a point `x₀`, with `H = hessianMatrix φ x₀`, define
+
+```text
+criticalPointCoeff ζ φ A x₀ j
+    = (−ζ)^{−j} ∑_{μ=0}^{2j} (−1)^μ (2^{j+μ} μ! (j+μ)!)⁻¹ · Q^{j+μ}(g^μ A)(x₀),
+Q = quadDiffOp (H⁻¹),     g(x) = φ(x) − φ(x₀) − ½ (x − x₀)ᵀ H (x − x₀).
+```
+
+This is the operator `L_j` of Hörmander, Theorem 7.7.5 (p. 220), for the phase `f = −iζφ`: there
+`f″ = −iζH` and `⟨f″⁻¹D, D⟩ = −(i/ζ) Q` with `D = −i∂`, and the index pair `(ν, μ)` of Hörmander's
+sum has `ν = j + μ`; his restriction `2ν ≥ 3μ` is `μ ≤ 2j`, and the terms with `μ > 2j` vanish in
+any case, because `g^μ` vanishes to order `3μ` at `x₀`. So `ζ = −1` gives the coefficients of
+Laplace's method (5.9) and `ζ = i` those of stationary phase (6.4).
+
+**The Hessian matrix in the Morse vocabulary** (`hessianMatrix_spec`). If `φ` is `C²` at `x` and
+`fderiv ℝ φ x = 0`, then `H = hessianMatrix φ x` is symmetric,
+`TauCeti.hessianQuadraticForm φ x v = vᵀHv` for every `v`,
+`TauCeti.IsNondegenerateCriticalPoint φ x` holds exactly when `det H ≠ 0`, and `Matrix.signature H`
+is `sigPos` of `TauCeti.hessianQuadraticForm φ x` minus `TauCeti.morseIndex φ x`. Route: symmetry of
+second derivatives (`ContDiffAt.isSymmSndFDerivAt`); expansion of `fderiv ℝ (fderiv ℝ φ) x v v` in
+the standard basis; Tau Ceti's `TauCeti.isNondegenerateCriticalPoint_iff_separatingLeft` with
+Mathlib's `LinearMap.BilinForm.nondegenerate_iff_det_ne_zero`; and `TauCeti.morseIndex_def`, by
+which the Morse index is `sigNeg` of the Hessian quadratic form, which is `Matrix.toQuadraticForm'`
+of `H` read through the standard basis.
+
+**Checks.**
+
+- `hessianMatrix` of `φ(x) = x₁² − x₂²` (`m = 2`, `x = (x₁, x₂)`) is `diag(2, −2)` at every point:
+  the convention is the second derivative itself, and a Hessian normalized by `½` would give
+  `diag(1, −1)`.
+- `hessianMatrix` of `φ(x) = x₁x₂` is `[[0, 1], [1, 0]]`, with determinant `−1`.
+- For a real matrix `M`, `hessianMatrix` of `φ(x) = ½ xᵀMx` is `(M + Mᵀ)/2` at every point; it is
+  `M` only for symmetric `M` (for `M = [[0, 1], [0, 0]]` it is `[[0, ½], [½, 0]]`).
+- The convention of `Matrix.signature`, used in 6.3–6.5, as Tau Ceti's `Matrix.signature_diagonal`
+  gives it: the signature of `diag(1, −1)` is `0`.
+- The signature of the `2 × 2` identity is `2`.
+- The signature of the negative of the `2 × 2` identity is `−2` (`Matrix.signature_neg`).
+- `Matrix.signature [[1, 2], [2, 1]] = 0` (eigenvalues `3` and `−1`), although both diagonal entries
+  are positive: the signature is not read off the diagonal.
+- `Matrix.signature diag(1, 0) = 1`: a null direction counts as neither sign.
+- `quadDiffOp 1 F = 4` for `F(x) = x₁² + x₂²`: the Laplacian; an operator normalized by `½`
+  would give `2`.
+- `quadDiffOp B F = (cᵀBc) F` for `F(x) = e^{c·x}`, `c ∈ ℝ^m`.
+- `(quadDiffOp 1)^[2] F = 24` for `m = 1`, `F(x) = x⁴`.
+- `quadDiffOp B F = 0` for `B = [[0, 1], [−1, 0]]` and every `C²` function `F`: only the symmetric
+  part of `B` acts.
+- `criticalPointCoeff ζ φ A x₀ 0 = A(x₀)` for every `ζ`.
+- If `φ(x) = c + ½ (x − x₀)ᵀH(x − x₀)`, then `g = 0` and
+  `criticalPointCoeff ζ φ A x₀ j = (−2ζ)^{−j} Q^j A(x₀)/j!`.
+- For `m = 1`, `φ(x) = x²/2 + x⁴/4`, `A = 1`, `ζ = −1`: the coefficients `j = 0, 1, 2` are `1`,
+  `−3/4` and `105/32`, those of `∫ e^{−λφ} dx = √(2π/λ) (1 − 3/(4λ) + 105/(32λ²) + O(λ^{−3}))`.
+  Without the sign `(−1)^μ` the coefficient `j = 1` would be `+3/4`.
+- For `m = 1`, `φ(x) = x²/2`, `A(x) = e^{−x²/2}`, `ζ = i`: the coefficients `j = 0, 1, 2` are `1`,
+  `−i/2` and `−3/8`, those of
+  `∫ e^{iλx²/2 − x²/2} dx = √(2π/λ) e^{iπ/4} (1 + i/λ)^{−1/2}`.
+- For `m = 2`, `φ(x) = x₁²/2 + x₂² + x₁⁴/4 + x₁²x₂²/2`, `A(x) = cos x₁ + x₂ + 1`, `ζ = −1`
+  (`det H = 2`): the coefficients `j = 0, 1` are `2` and `−5/2`.
+
+*Needs:* Tau Ceti `TauCeti.IsNondegenerateCriticalPoint`, `TauCeti.hessianQuadraticForm`,
+`TauCeti.morseIndex`, `TauCeti.morseIndex_def`,
+`TauCeti.isNondegenerateCriticalPoint_iff_separatingLeft`, `Matrix.signature`,
+`Matrix.signature_def`, `Matrix.signature_diagonal` and `Matrix.signature_neg`; Mathlib `sigPos`,
+`sigNeg`, `Matrix.toQuadraticForm'`, `ContDiffAt.isSymmSndFDerivAt`,
+`LinearMap.BilinForm.toMatrix'_apply` and `LinearMap.BilinForm.nondegenerate_iff_det_ne_zero`.
+
+### 5.7 Gaussian integrals
+
+**Gaussian integral of a quadratic form** (`integral_cexp_neg_half_quadratic`). For a real
+positive-definite matrix `H` (`Matrix.PosDef`) and `c ∈ ℂ^m`, the function
+`x ↦ exp(−½ xᵀHx + cᵀx)` is integrable on `ℝ^m` and
+
+```text
+∫_{ℝ^m} exp(−½ xᵀHx + cᵀx) dx = (2π)^{m/2} (det H)^{−1/2} exp(½ cᵀH⁻¹c).
+```
+
+Hörmander, (3.4.1)″ (p. 85) for `c = 0`, and Theorem 7.6.1 (p. 206) for the Fourier transform,
+`c = −iξ`; Zworski, Theorem 3.1 (p. 28). For `c = iξ` with `ξ` real it is already at the pins:
+Mathlib's `ProbabilityTheory.charFun_multivariateGaussian` gives the characteristic function
+`exp(−ξᵀSξ/2)` of the Gaussian law with covariance `S = H⁻¹`, and Tau Ceti's
+`TauCeti.Probability.multivariateGaussian_eq_withDensity` writes that law as Lebesgue measure with
+the density `TauCeti.Probability.multivariateGaussianPDF`,
+`(2π)^{−m/2} (det S)^{−1/2} exp(−xᵀS⁻¹x/2)`; for real `c` the moment generating function
+`TauCeti.Probability.mgf_inner_multivariateGaussian` gives it as well. Only the complex linear term
+is not at the pins. Route: transport the two results from `EuclideanSpace ℝ (Fin m)` to `Fin m → ℝ`
+with `PiLp.volume_preserving_ofLp`, which gives the formula for `c ∈ iℝ^m`; both sides are entire in
+`c ∈ ℂ^m` (differentiation under the integral sign, with the integrable majorant
+`exp(−½ xᵀHx + R|x|)` on `|c| ≤ R`), so they agree on `ℂ^m` by the identity theorem in each
+variable. Mathlib's diagonal `GaussianFourier.integral_cexp_neg_sum_mul_add`, after the spectral
+theorem `Matrix.IsHermitian.spectral_theorem` and the measure-preserving substitution `x = Oy`
+(`MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar`), is an alternative route.
+
+**The quadratic model of Laplace's method.** Prove first, for `H` as above and a Schwartz function
+`u` on `ℝ^m`, that for every `k`, as `λ → +∞`,
+
+```text
+∫ e^{−λ xᵀHx/2} u(x) dx = (2π/λ)^{m/2} (det H)^{−1/2} ∑_{j<k} λ^{−j} ((½ Q)^j u)(0)/j!
+                          + O(λ^{−m/2−k}),       Q = quadDiffOp (H⁻¹).
+```
+
+Route: Taylor's formula for `u` at `0` of order `2k` (`map_add_eq_sum_add_integral_iteratedFDeriv`)
+with remainder bounded by a constant times `|x|^{2k}`; the scaling `x = y/√λ`; the moments
+`∫ x^α e^{−xᵀHx/2} dx`, which are the derivatives `∂_c^α` at `c = 0` of the Gaussian integral above
+(differentiation under the integral sign); odd moments vanish, and summing the even ones against
+the Taylor coefficients of `u` gives `((½ Q)^j u)(0)/j!`, since `exp(½ cᵀH⁻¹c)` is the exponential
+of the quadratic form dual to `Q` (Hörmander, (7.6.7), p. 208, in Fourier form). This is the case
+`φ = ½ xᵀHx`, `A = u`, `U = ℝ^m` of 5.9, which is proved from it; it has no name of its own in
+`Suggested.lean`.
+
+**Checks.**
+
+- For `m = 2` and `H = [[2, 1], [1, 2]]` (`det H = 3`), the integral with `c = 0` is
+  `2π/√3 ≈ 3.6275987`; without the factor `½` in the exponent it would be `π/√3`.
+- For the same `H` and `c = (1, i)`: `cᵀH⁻¹c = −2i/3`, and the integral is `(2π/√3) e^{−i/3}`.
+- For `m = 1`, `H = (1)` and `u(x) = e^{−x²/2}`, both sides of the quadratic model are
+  `√(2π/(λ + 1))`, whose expansion `√(2π/λ)(1 − 1/(2λ) + 3/(8λ²) − ⋯)` has the coefficients
+  `((½ Q)^j u)(0)/j! = (½)^j u^{(2j)}(0)/j!`, namely `1`, `−1/2`, `3/8`.
+
+*Needs:* Mathlib `ProbabilityTheory.charFun_multivariateGaussian`, `PiLp.volume_preserving_ofLp`,
+`GaussianFourier.integral_cexp_neg_sum_mul_add`, `Matrix.PosDef`,
+`Matrix.IsHermitian.spectral_theorem`,
+`MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar`,
+`map_add_eq_sum_add_integral_iteratedFDeriv` and differentiation under the integral sign; Tau Ceti
+`TauCeti.Probability.multivariateGaussian_eq_withDensity` and
+`TauCeti.Probability.mgf_inner_multivariateGaussian`; 5.6 for `quadDiffOp`.
+
+### 5.8 The Morse lemma in integral form
+
+Let `φ` be `C^∞` on a neighbourhood of a nondegenerate critical point `x₀`, with `H` its Hessian
+matrix there. Then there are open sets `V ∋ x₀` and `W ∋ 0`, a `C^∞` diffeomorphism `ψ : V → W` with
+`ψ(x₀) = 0` and `φ = φ(x₀) + ½ ψᵀHψ` on `V`, and the Jacobian `J = |det D(ψ⁻¹)|`, `C^∞` and positive
+on `W` with `J(0) = 1`, such that for all `G : ℝ → ℂ` and `u : ℝ^m → ℂ`
+
+```text
+∫_V G(φ(x)) u(x) dx = ∫_W G(φ(x₀) + ½ yᵀHy) u(ψ⁻¹(y)) J(y) dy.
+```
+
+This is a corollary, stated without a name of its own in `Suggested.lean`. Route: Tau Ceti's Morse
+lemma `TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart_of_contDiffOn` (with `n = ∞`), whose
+quadratic form `fderiv ℝ (fderiv ℝ φ) x₀ v v` is `vᵀHv` by 5.6, and Mathlib's change of variables
+`MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`. The value `J(0) = 1` comes from the
+second-order chain rule at a critical point (`TauCeti.hessianQuadraticForm_comp`):
+`H = Dψ(x₀)ᵀ H Dψ(x₀)`, so `det Dψ(x₀) = ±1` (Wong, Chapter IX, (2.7), p. 479, proved on p. 480;
+Grigis–Sjöstrand, proof of Proposition 2.3, p. 23). With `G(t) = e^{−λt}` or `G(t) = e^{iλt}` it
+reduces the integrals of 5.9 and 6.4, localized near `x₀`, to the quadratic models of 5.7 and 6.3
+with amplitude `(u ∘ ψ⁻¹) J`, which takes the value `u(x₀)` at `0`. The higher coefficients obtained
+this way depend on the Taylor coefficients of `ψ⁻¹`, which the Morse lemma does not fix; their
+explicit form `criticalPointCoeff` comes from the interpolation of 5.9 and 6.4.
+
+*Needs:* 5.6; Tau Ceti `TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart_of_contDiffOn` and
+`TauCeti.hessianQuadraticForm_comp`; Mathlib
+`MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`.
+
+### 5.9 Laplace's method at an interior minimum
+
+Let `U ⊆ ℝ^m` be open, `x₀ ∈ U`, `φ : ℝ^m → ℝ` continuous on `U` and `A : ℝ^m → ℂ`. Assume that
+`H = hessianMatrix φ x₀` is positive definite; that `x₀` is the strict minimum of `φ` on `U` in the
+uniform sense, for every `ε > 0` there is `η > 0` with `φ(x) ≥ φ(x₀) + η` for `x ∈ U` and
+`‖x − x₀‖ ≥ ε` (Wong's condition (ii)); and that `e^{−λ₀φ} A` is integrable on `U` for some `λ₀`
+(condition (i)). The minimum makes `x₀` a critical point.
+
+- **The expansion** (`hasAsymptoticExpansion_laplace_interiorMin`). If moreover `φ` and `A` are
+  `C^∞` on a neighbourhood of `x₀`, then as `λ → +∞`, in the scale `λ^{−m/2−j}`,
+
+  ```text
+  e^{λφ(x₀)} ∫_U e^{−λφ(x)} A(x) dx
+      ∼ ∑_j (2π)^{m/2} (det H)^{−1/2} criticalPointCoeff (−1) φ A x₀ j · λ^{−m/2−j}.
+  ```
+
+  Wong, Chapter IX, Theorem 3 (p. 495), (5.2)–(5.3), for `φ` and `A` smooth on `U`, and
+  Chapter VIII, §10 (p. 459), for `m = 2`; the coefficients are those of Hörmander, Theorem 7.7.5
+  (p. 220), for the phase `f = i(φ − φ(x₀))`, which has `Im f ≥ 0`. Its first term is
+  `(2π)^{m/2} (det H)^{−1/2} A(x₀) λ^{−m/2}`, since `criticalPointCoeff ζ φ A x₀ 0 = A(x₀)` (5.6).
+- **The leading term under minimal regularity** (`tendsto_laplace_leadingTerm`). If `φ` is `C²` on
+  a neighbourhood of `x₀` and `A` is continuous at `x₀`, then
+  `λ^{m/2} e^{λφ(x₀)} ∫_U e^{−λφ} A → (2π)^{m/2} (det H)^{−1/2} A(x₀)` (Wong, Chapter IX, (5.3),
+  p. 495, and Exercise 5, p. 507).
+
+Route of the expansion. (a) Far from `x₀`: on `{x ∈ U : ‖x − x₀‖ ≥ ε}`,
+`e^{−λφ} ≤ e^{−λ₀φ} e^{−(λ−λ₀)(φ(x₀)+η)}` for `λ ≥ λ₀`, so that part is
+`e^{−λφ(x₀)} O(e^{−λη})`. (b) Near `x₀`, a cutoff `χ` (Mathlib `ContDiffBump`) equal to `1` near
+`x₀` and supported in a ball where `φ` and `A` are smooth. (c) Hörmander's interpolation (proof of
+Theorem 7.7.5, pp. 220–222): for `s ∈ [0, 1]` put `φ_s = φ(x₀) + ½ (x − x₀)ᵀH(x − x₀) + s g`; on a
+small enough ball `φ_s − φ(x₀) ≥ c|x − x₀|²` uniformly in `s`, since `|g| ≤ C|x − x₀|³`. For
+`I(s) = ∫ χA e^{−λ(φ_s − φ(x₀))}` one has `I^{(μ)}(s) = (−λ)^μ ∫ χA g^μ e^{−λ(φ_s − φ(x₀))}`, so
+`|I^{(2k)}(s)| ≤ C λ^{2k} ∫ |x − x₀|^{6k} e^{−cλ|x − x₀|²} dx = O(λ^{−m/2−k})`: for this sign of the
+phase no integration by parts is needed. Taylor's formula in `s` to order `2k`, with each
+`I^{(μ)}(0)` expanded by the quadratic model of 5.7 for the amplitude `χ A g^μ`, gives the terms
+`(−1)^μ (2π/λ)^{m/2} (det H)^{−1/2} λ^{μ−ν} ((½ Q)^ν (g^μ A))(x₀)/(μ! ν!)`, and collecting
+`j = ν − μ` gives `criticalPointCoeff (−1)`.
+
+Route of the leading term: (a) as above; near `x₀`, the substitution `x = x₀ + y/√λ`, the pointwise
+limit `λ(φ(x₀ + y/√λ) − φ(x₀)) → ½ yᵀHy` from the `C²` Taylor formula, the lower bound `c|y|²` on
+the ball from positive-definiteness and continuity of the Hessian, dominated convergence
+(`MeasureTheory.tendsto_integral_filter_of_dominated_convergence`) and 5.7 at `c = 0`.
+
+**Checks.**
+
+- `m = 1`, `U = ℝ`, `φ(x) = x²/2 + x⁴/4`, `A = 1`: `∫ e^{−λφ} = √(2π/λ)(1 − 3/(4λ) + O(λ^{−2}))`;
+  at `λ = 400`, `(√(λ/2π) ∫ e^{−λφ} − 1) λ = −0.741961…`, against `−3/4 + 105/(32λ) = −0.741797…`.
+- `m = 2`, `U = ℝ²`, `φ(x) = x₁²/2 + x₂² + x₁⁴/4 + x₁²x₂²/2`, `A(x) = cos x₁ + x₂ + 1`: the
+  leading coefficient is `(2π)(det H)^{−1/2} · 2 = 2^{3/2} π`.
+- For the same `φ` and `A`, the coefficient of `λ^{−2}` is `−(5/2)(2π)/√2`.
+- The minimum must be interior: for `U = (0, ∞)`, `φ(x) = x²/2`, `A = 1`, the integral is
+  `½ √(2π/λ)`, half the formula at the boundary point `x₀ = 0 ∉ U`.
+- The separation cannot be dropped: `φ(x) = (x² − 1)²/8` on `U = ℝ` has minima `±1` with
+  `φ″(±1) = 1`, and `∫ e^{−λφ} ∼ 2√(2π/λ)`, twice the formula at `x₀ = 1`.
+- Smoothness is needed for the expansion: `φ(x) = x²/2 + |x|³` is `C²` but not `C³` at `0`; the
+  leading term is `√(2π/λ)`, but `∫ e^{−λφ} = √(2π/λ) − 4/λ + O(λ^{−3/2})`, whose second term is
+  outside the scale `λ^{−1/2−j}`.
+
+*Needs:* 5.6, 5.7; 1.1 for `HasAsymptoticExpansion`; Mathlib `ContDiffBump`, Taylor's formula and
+`MeasureTheory.tendsto_integral_filter_of_dominated_convergence`.
+
 ### Examples
 
 - 5.2 with `a = 0`, `p(t) = t²`, `q = 1` (`μ = 2`, `λ = 1`, `p₀ = 1`):
@@ -587,6 +943,11 @@ Prove the explicit `b₀` and `b₂` of 2.4.16, as checks, with `ω₀ = ph p″
 
 1.4, Layers 3 and 4; the residue API of ContourIntegration; Mathlib `PowerSeries.binomialSeries`
 and `PowerSeries.subst`.
+
+5.6–5.9: 1.1; the Morse lemma, Hessian index and matrix signature of Tau Ceti (`TauCeti.morseIndex`,
+`Matrix.signature` and their companions) and its Gaussian density; Mathlib Gaussian integrals and
+characteristic functions, `sigPos`, `sigNeg`, the spectral theorem for Hermitian matrices and the
+change of variables formula.
 
 ## Layer 6: stationary phase
 
@@ -633,6 +994,187 @@ The `b`-terms come from repeated integration by parts,
 
 *Needs:* 3.2, 5.1, 5.2, 6.1; Mathlib `descPochhammer` and change of variables on intervals.
 
+### 6.3 The quadratic phase
+
+**Quadratic phase with a Schwartz amplitude** (`isBigO_integral_fresnel_quadratic_sub`). Let `Q` be
+a real symmetric matrix with `det Q ≠ 0`, `u` a Schwartz function on `ℝ^m` (Mathlib `SchwartzMap`)
+and `k ∈ ℕ`. Then, as `λ → +∞`,
+
+```text
+∫ e^{iλ xᵀQx/2} u(x) dx = (2π/λ)^{m/2} |det Q|^{−1/2} e^{iπ sgn Q/4}
+                           · ∑_{j<k} λ^{−j} ((i/2)^j/j!) (quadDiffOp (Q⁻¹))^j u (0) + O(λ^{−m/2−k}),
+```
+
+with `sgn Q = Matrix.signature Q` (5.6). Hörmander, Lemma 7.7.3 (p. 218); Zworski, Theorem 3.13 (p.
+46); Grigis–Sjöstrand, (2.4)–(2.6) (p. 21). The integral converges absolutely, since `u` is
+integrable. Route: an orthogonal `O` diagonalizes `Q` (`Matrix.IsHermitian.spectral_theorem`), so it
+suffices to treat `Q = diag(q₁, …, q_m)`, `qᵢ ≠ 0`. For `ε > 0` the damped Gaussian
+`e^{−ε|x|²/2 + iλxᵀQx/2}` has Fourier transform given by Mathlib's
+`GaussianFourier.integral_cexp_neg_sum_mul_add` with `bᵢ = (ε − iλqᵢ)/2`, `Re bᵢ > 0`; letting
+`ε → 0` gives the Fourier transform of `e^{iλxᵀQx/2}` as a tempered function,
+`(2π/λ)^{m/2} |det Q|^{−1/2} e^{iπ sgn Q/4} e^{−i ξᵀQ⁻¹ξ/(2λ)}`, the principal square roots of
+`(−iλqᵢ)^{−1}` producing the factors `e^{±iπ/4}`. Parseval (`SchwartzMap.integral_fourier_smul_eq`)
+writes the integral as an integral of `û` against this, and Taylor's formula for `e^{−iξᵀQ⁻¹ξ/(2λ)}`
+to order `k` in `1/λ`, with remainder bounded by `|ξ|^{2k} λ^{−k}/k!`, gives the sum,
+`∫ (ξᵀQ⁻¹ξ)^j û(ξ) dξ` being `(2π)^m (−quadDiffOp (Q⁻¹))^j u (0)` up to Mathlib's normalization of
+`𝓕`. Mathlib's Fourier transform of Schwartz functions needs an inner product space, which
+`Fin m → ℝ` with the sup norm is not: the integral is first moved to `EuclideanSpace ℝ (Fin m)` by
+the measure-preserving equivalence of `EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp`,
+composing `u` with the continuous linear equivalence, which keeps it a Schwartz function.
+
+**Weighted integration by parts** (`exists_norm_integral_cexp_I_mul_le`). Let `X ⊆ ℝ^m` be open,
+`K ⊆ X` compact, `k ∈ ℕ` and `B ∈ ℝ`. There is `C` such that for every real `f`, `C^{k+1}` on `X`
+with all derivatives of order at most `k + 1` bounded by `B` there, every `C^k` function `u` with
+support in `K`, and every `S ≥ 0` with `‖D^j u(x)‖ ≤ S |∇f(x)|^{2k−j}` for `j ≤ k` and `x ∈ K`,
+
+```text
+|∫ e^{iωf(x)} u(x) dx| ≤ C S ω^{−k}         (ω > 0).
+```
+
+Hörmander, Theorem 7.7.1 (p. 216), in the form (7.7.1)′, for real `f`: there the right side is
+`C ω^{−k} ∑_{|α|≤k} sup |D^α u| |f′|^{|α|−2k}`, which is at most a constant times `S ω^{−k}` under
+the hypothesis here. Route: Hörmander's proof, integration by parts with the operator
+`|f′|^{−2} ∑ ∂ⱼf ∂ⱼ /(iω)` (Hörmander, p. 216), which needs no lower bound on `|f′|` because the
+hypothesis makes `u` vanish to matching order where `f′` does. When `|f′| ≥ ε` on `K` it is the
+non-stationary phase bound of QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.3(i),
+applied to the imaginary phase `iωf`, which this subsection consumes for the part of 6.4 away from
+the critical point; the weighted form is what the remainder estimate of 6.4 uses near it.
+
+**Checks.**
+
+- `m = 2`, `u(x) = e^{−|x|²/2}`, `Q = diag(1, −1)`: the integral is exactly `2π/√(1 + λ²)`, and
+  the leading term is `2π/λ`, with `sgn Q = 0` and no phase factor.
+- `m = 2`, `u(x) = e^{−|x|²/2}`, `Q = 1`: the integral is `2π/(1 − iλ)`, with leading term
+  `2πi/λ = (2π/λ) e^{iπ·2/4}`.
+- `m = 2`, `u(x) = e^{−|x|²/2}`, `Q = −1`: the integral is `2π/(1 + iλ)`, with leading term
+  `−2πi/λ`; a formula with `|sgn Q|` in place of `sgn Q` would give `+2πi/λ`.
+- `m = 2`, `u(x) = e^{−|x|²/2}`, `Q = 1`, `k = 2`: `quadDiffOp 1 u (0) = Δu(0) = −2`, so the term
+  `j = 1` is `(2πi/λ) · λ^{−1} (i/2)(−2) = 2π/λ²`, the second term of
+  `2π/(1 − iλ) = (2πi/λ)(1 − i/λ + O(λ^{−2}))`.
+- `m = 1`, `Q = (1)`, `u(x) = e^{−x²/2}`: the integral is `√(2π/(1 − iλ))` (principal root), and
+  the leading term `√(2π/λ) e^{iπ/4}` is the full-line Fresnel integral, twice the value
+  `½ √(π/x) e^{iπ/4}` of the 6.2 example at `x = λ/2`.
+- Without vanishing of `u` the bound of weighted integration by parts fails: for `m = 1`,
+  `f(x) = x²/2` near `0` and `u` a bump with `u(0) = 1`, the integral is
+  `√(2π/ω) e^{iπ/4} + O(ω^{−3/2})`, not `O(ω^{−1})`, and the hypothesis with `k = 1` would require
+  `|u(0)| ≤ S · 0`.
+- The bound needs `S ≥ 0`. Take `m = 1`, `X = (−1, 1)`, `K = [−½, ½]`, `k = 1` and `B = 1/4`.
+  With `f = 0`, `u = 0` and `S = −1` the hypothesis holds (`0 ≤ −1 · 0`), and the conclusion
+  `0 ≤ −C ω^{−1}` would force `C ≤ 0`. But `f(x) = x/4` is admissible (`|f| < 1/4`, `f′ = 1/4`,
+  `f″ = 0` on `X`), and for a nonnegative bump `u ≠ 0` with support in `[−½, ½]` and
+  `S = 16 max_{j≤1} sup ‖D^j u‖` the hypothesis holds while `Re ∫ e^{ix/4} u ≥ cos(1/8) ∫ u > 0` at
+  `ω = 1`, which `C ≤ 0` contradicts.
+
+*Needs:* 5.6, 5.7; Tau Ceti `Matrix.signature`; Mathlib `SchwartzMap`,
+`GaussianFourier.integral_cexp_neg_sum_mul_add`, `SchwartzMap.integral_fourier_smul_eq`,
+`EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp` and
+`Matrix.IsHermitian.spectral_theorem`;
+QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.3(i).
+
+### 6.4 Stationary phase at a nondegenerate critical point
+
+Let `U ⊆ ℝ^m` be open, `K ⊆ U` compact, `φ` real and `C^∞` on `U`, and `x₀ ∈ U` a critical point
+with `det H ≠ 0`, `H = hessianMatrix φ x₀`, such that `∇φ ≠ 0` on `K ∖ {x₀}`.
+
+- **The remainder estimate** (`norm_stationaryPhase_remainder_le`). For every `k` there is `C`
+  such that for every `C^∞` amplitude `A` with support in `K`, every `S` bounding `‖D^j A‖` on
+  `ℝ^m` for `j ≤ 2k + m + 1`, and every `λ ≥ 1`,
+
+  ```text
+  |∫ e^{iλφ} A dx − e^{iλφ(x₀)} (2π/λ)^{m/2} |det H|^{−1/2} e^{iπ sgn H/4}
+                    ∑_{j<k} λ^{−j} criticalPointCoeff i φ A x₀ j|  ≤  C S λ^{−m/2−k}.
+  ```
+
+  Here `sgn H = Matrix.signature H`. Zworski, Theorem 3.16 (pp. 49–50), with the derivative count
+  `2N + n + 1` of (3.5.8); Grigis–Sjöstrand, Proposition 2.3 (p. 22); the coefficients are
+  Hörmander's `L_j u` of Theorem 7.7.5 (p. 220) for `f = φ`, with remainder
+  `C ω^{−k} ∑_{|α|≤2k} sup |D^α u|` there. The term `j = 0` of the sum is `A(x₀)`, since
+  `criticalPointCoeff ζ φ A x₀ 0 = A(x₀)` (5.6), as in Zworski, (3.5.10). The count `2k + m + 1` is
+  Zworski's, chosen for one statement valid in every dimension; for even `m` Hörmander's theorem
+  gives the same remainder with `2k + m` derivatives.
+- **The expansion.** For a fixed such `A`, as `λ → +∞`, in the sense of `HasAsymptoticExpansion`,
+
+  ```text
+  e^{−iλφ(x₀)} ∫ e^{iλφ} A
+      ∼ ∑_j (2π)^{m/2} |det H|^{−1/2} e^{iπ sgn H/4} criticalPointCoeff i φ A x₀ j · λ^{−m/2−j},
+  ```
+
+  a corollary of the remainder estimate with `S` fixed (Hörmander, (7.7.12), p. 220).
+
+Route of the remainder estimate. A partition of unity separates a small ball around `x₀` from the
+rest of `K`, where `|∇φ| ≥ ε` and the non-stationary phase bound (6.3, via
+QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.3(i)) gives `O(λ^{−N})` for every `N`,
+with constants linear in the `C^N` norm of `A`. Near `x₀`, Hörmander's interpolation gives the
+formula: as in 5.9, with `φ_s = φ(x₀) + ½ (x − x₀)ᵀH(x − x₀) + s g`, the bound on `I^{(2k)}(s)`
+comes from weighted integration by parts (6.3) with `u = A g^{2k}`, which vanishes to order `6k` at
+`x₀` while `|∇φ_s| ≥ c|x − x₀|` there, and the Taylor coefficients in `s` are evaluated by the
+quadratic phase of 6.3, which produces `criticalPointCoeff i`. This is Hörmander's Theorem 7.7.5,
+with remainder `ω^{−k}` from `2k` derivatives; to reach `λ^{−m/2−k}` apply it at order
+`k′ = k + ⌈m/2⌉` and bound the terms `k ≤ j < k′` by `C S λ^{−m/2−j}`, which uses `2k′ ≤ 2k + m + 1`
+derivatives. Zworski's route, the Morse lemma in integral form (5.8) with `G(t) = e^{iλt}` and the
+quadratic phase of 6.3 for the amplitude `(A ∘ ψ⁻¹) J` cut off to a Schwartz function, gives the
+existence of an expansion and its leading term (`J(0) = 1`), but not the formula for the higher
+coefficients.
+
+**Checks.**
+
+- `m = 2`, `φ(x) = x₁²/2 + x₁⁴/4 − x₂²/2`, `A(x) = e^{−|x|²}` (outside the compact-support
+  hypothesis, but the integral factorizes and the expansion still holds): `sgn H = 0` and
+  `|det H| = 1`, so the prefactor is `2π/λ` with no phase.
+- For the same `φ` and `A`, the coefficients `j = 0, 1, 2` are `1`, `−3i/4` and `−265/32`.
+- For the same `φ` and `A`, numerically `(λ ∫ e^{iλφ}A/(2π) − 1) λ` is `−0.012936 − 0.749844i` at
+  `λ = 640`, against `c₁ + c₂/λ = −0.012939 − 0.75i`.
+- The coefficient `−3i/4` is the sum of the contributions `−3i/4` of the quartic term, `−i` of the
+  factor `e^{−x₁²}` and `+i` of `e^{−x₂²}` (each `j = 1` coefficient is linear in these).
+- `x₀` must be the only critical point in `K`: for `m = 1`, `φ(x) = x³/3 − x` on `K = [−2, 2]`
+  has the critical points `±1`, with `φ″(±1) = ±2`, and both contribute a term of size `λ^{−1/2}`.
+- Nondegeneracy cannot be dropped: `φ(x) = x³` at `x₀ = 0` gives an integral of order `λ^{−1/3}`,
+  not `λ^{−1/2}`.
+
+*Needs:* 5.6, 5.8, 6.3; 1.1; Tau Ceti `Matrix.signature`; Mathlib `ContDiffBump`;
+QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.3(i).
+
+### 6.5 Stationary phase with parameters
+
+**Parametric stationary phase** (`exists_stationaryPhase_parametric`). Let `φ(x, y)` be real and
+`C^∞` near `(0, 0) ∈ ℝ^m × ℝ^p`, with `∇ₓφ(0, 0) = 0` and `det ∂ₓ²φ(0, 0) ≠ 0`. Then there are
+neighbourhoods `X ∋ 0` and `Y ∋ 0` and a `C^∞` map `xc : Y → X` with `xc(0) = 0` such that for
+`y ∈ Y` the point `xc(y)` is the only critical point of `φ(·, y)` in `X`, and for every compact
+`K ⊆ X × Y` and every `k` there is `C` with
+
+```text
+|∫ e^{iλφ(x,y)} u(x, y) dx − e^{iλφ(xc(y),y)} (2π/λ)^{m/2} |det ∂ₓ²φ(xc(y), y)|^{−1/2} e^{iπσ/4}
+          ∑_{j<k} λ^{−j} criticalPointCoeff i φ(·, y) u(·, y) xc(y) j|  ≤  C S λ^{−k}
+```
+
+for `y ∈ Y`, `λ ≥ 1`, every `C^∞` amplitude `u` with support in `K` and every `S` bounding the
+`x`-derivatives of `u` of order at most `2k`, where `σ` is the signature of `∂ₓ²φ(0, 0)`. Hörmander,
+Theorem 7.7.6 (p. 222), for real `φ`. Route: Mathlib's implicit function theorem
+`ContDiffAt.contDiffAt_implicitFunction` with `n = ∞`, applied to `∇ₓφ`, gives a `C^∞` germ `xc` at
+`0`, and at nearby parameters by local uniqueness. Tau Ceti's critical-point continuation
+`TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation` (for a `C³`
+family it returns a `C²` branch) gives the rest: the branch is the only critical point near
+`(0, 0)`, the continued point is nondegenerate, and its Morse index is locally constant, so the
+signature `σ` is constant on `Y` (5.6). Hörmander's proof of Theorem 7.7.5 is uniform in `y`,
+because every constant in it depends only on bounds for finitely many derivatives of `φ` and on a
+lower bound for `|det ∂ₓ²φ|`; the constant of weighted integration by parts (6.3) is uniform in the
+phase for this reason.
+
+**Checks.**
+
+- `φ(x, y) = (x − y)²/2` (`m = p = 1`): `xc(y) = y`, `σ = 1`, and for `u(x, y) = e^{−(x−y)²/2} χ(y)`
+  (outside the compact-support hypothesis in `x`; a cutoff in `x` changes the integral by
+  `O(λ^{−N})` for every `N`) the integral is `√(2π/(1 − iλ)) χ(y)`, whose expansion is the sum with
+  leading term `√(2π/λ) e^{iπ/4} χ(y)`, the same for every `y`.
+- `φ(x, y) = x²/2 + xy`: `xc(y) = −y`, `φ(xc(y), y) = −y²/2`, and the phase factor
+  `e^{−iλy²/2}` of the leading term moves with `y`.
+- The signature is that at `y = 0` only on a small `Y`: `φ(x, y) = (1 − y) x²/2` has signature
+  `1` for `y < 1` and `−1` for `y > 1`, and is degenerate at `y = 1`.
+
+*Needs:* 5.6, 6.3, 6.4; Mathlib `ContDiffAt.contDiffAt_implicitFunction`; Tau Ceti
+`TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation`,
+`TauCeti.morseIndex` and `Matrix.signature`.
+
 ### Examples
 
 - 6.1 with `q(t) = e^{−t}` (`α_s = s + 1`, `c_s = (−1)^s/s!`):
@@ -650,6 +1192,11 @@ The `b`-terms come from repeated integration by parts,
 
 3.2, 3.3, 4.1, 5.1 and 5.2; Mathlib `descPochhammer`, integration by parts and change of
 variables on intervals.
+
+6.3–6.5: 1.1, 5.6–5.8; non-stationary phase from
+QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.3(i); Tau Ceti `Matrix.signature` and the
+critical-point continuation; Mathlib `SchwartzMap` and its Fourier transform, and the implicit
+function theorem.
 
 ## Layer 7: coalescing critical points
 
@@ -1413,6 +1960,18 @@ named.
   Berry's error-function smoothing, hyperasymptotics, and the numerical acceleration and
   resummation of §2.11(vi).
 - **Numerically satisfactory solutions** (DLMF §2.7(iv)), which is terminology rather than theorem.
+- **Laplace-transform foundations** outside 4.4a: the Laplace-transform predicate and the rule for
+  derivatives of primitives (ArithmeticDirichletSeriesPartII §§0.1–0.1a), pointwise inversion of
+  two-sided Laplace and Mellin transforms (AnalyticNumberTheoryPartIII §7.3), and Laplace
+  transforms of measures on `ℝ≥0` (Tau Ceti).
+- **Neighbouring material on integrals over `ℝ^m`**: complex Gaussian integrals, the normalized
+  multivariate Laplace limit under a uniform majorant and stationary phase for holomorphic phases
+  on `ℂ^n` (RiemannHypothesisForDirichletLFunctions/PositivityOfDirichletSeriesWithKernels §§7.1
+  and 8.1), `p`-adic stationary phase (the same roadmap, §8.2), oscillatory integrals defined by
+  regularization (PseudodifferentialOperators §3.1), and non-stationary phase with `L¹` norms
+  (QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.3(i), consumed by 6.3 and 6.4).
+  Degenerate critical points, Newton polyhedra and oscillation indices, and the decay of Fourier
+  transforms of surface measures, are outside this roadmap.
 
 ## Prior formalization
 
@@ -1440,6 +1999,13 @@ interoperable. The following secondary provenance map records source counterpart
 | 12. Difference equations | `ODE/Difference` |
 | 13. Sums | `PowerSums`, `IntegralComparison`; `Sums/Basic`, `Sums/EulerMaclaurin`, `Sums/PowerSums`, `Sums/Darboux` |
 
+For 4.4a, the sorry-free file `DLMF/AlgebraicAnalytic/Transforms/Laplace.lean` of `lean-DLMF`
+(commit `621d29d1`) proves DLMF 1.14.20 (Bromwich inversion at points of continuity and local
+bounded variation), 1.14.28 (derivatives with jumps), 1.14.31 (the convolution theorem) and the
+uniqueness of continuous functions with equal transforms, all for functions of exponential growth.
+4.4a assumes only absolute convergence of the Laplace integral at `σ`, states Lerch's theorem
+almost everywhere and along a progression, and states the inversion at jumps.
+
 ## Scope and ownership
 
 The roadmap is complete when Tau Ceti proves all of the following.
@@ -1455,7 +2021,10 @@ The roadmap is complete when Tau Ceti proves all of the following.
 4. **Laplace transforms of a complex variable** (DLMF 2.4.1–2.4.9): Watson's lemma in sectors,
    its extension by rotation of the path, inverse Laplace transforms and Haar's method.
 5. **Laplace's method and saddle points** (DLMF 2.3.13–2.3.18 and 2.4.10–2.4.16).
+   **Laplace's method in several variables** at a nondegenerate interior minimum (5.6–5.9).
 6. **Stationary phase** (DLMF 2.3.19–2.3.23).
+   **Stationary phase in several variables** at a nondegenerate critical point, with parameters
+   (6.3–6.5).
 7. **Coalescing critical points** (DLMF 2.3.24–2.3.33 and 2.4.17–2.4.20): Bleistein's change of
    variables, the uniform remainder bound and the uniform expansion 2.3.32 under the hypotheses
    of 7.2, and the local cubic normal form.
@@ -1469,6 +2038,15 @@ The roadmap is complete when Tau Ceti proves all of the following.
 13. **Sums and sequences** (DLMF 2.10.1–2.10.32).
 
 The numbers are those of the layers above, and `k.n` names subsection `n` of Layer `k`.
+
+Item 4 includes 4.4a, which takes from DLMF §1.14(iii) Lerch's uniqueness theorem, the
+convolution theorem, the rules for integrals and for derivatives with jumps (DLMF 1.14.28), and
+the inversion integral at jumps. For 4.4a this roadmap consumes the rule for derivatives of
+ArithmeticDirichletSeriesPartII §0.1a and the pointwise inversion of AnalyticNumberTheoryPartIII
+§7.3. Uniqueness and convolution are stated here because they complete the one-sided Laplace
+transform of Layer 4 (Watson's lemma, inverse transforms and Haar's method) for arbitrary
+functions; those two roadmaps develop the predicate, the derivative rule and the inversion for
+their Tauberian arguments, and state neither theorem.
 
 **What this roadmap owns:** the general theory listed above, the DLMF formulas named there with
 the hypotheses and conventions specified in the layers, and the following auxiliary results,
@@ -1486,6 +2064,9 @@ which the layers need and which neither Mathlib nor Tau Ceti provides:
 | The line-shift identity with simple poles and vanishing horizontal connectors, and its iteration over infinitely many lines | 8.2 |
 | The pole-separated bound `\|Γ(x + iy)\| ≤ C (1 + \|y\|)^K e^{−π\|y\|/2}` on vertical strips | 8.6 |
 | The exponential Mellin inversion `∫_ℝ Γ(c + iy) w^{−c−iy} dy = 2π e^{−w}` | 8.7 |
+| The Hessian matrix on `Fin m → ℝ`, the operator `quadDiffOp` and the coefficients `criticalPointCoeff` | 5.6 |
+| The Gaussian integral `∫ exp(−½ xᵀHx + cᵀx) dx = (2π)^{m/2} (det H)^{−1/2} exp(½ cᵀH⁻¹c)` with a complex linear term `c ∈ ℂ^m` (the case `c ∈ iℝ^m` is Mathlib's characteristic function with Tau Ceti's Gaussian density, and `c ∈ ℝ^m` is Tau Ceti's moment generating function) | 5.7 |
+| The expansion of `∫ e^{iλxᵀQx/2} u` for Schwartz `u`, and weighted integration by parts against a real phase | 6.3 |
 
 These are general tools, and this roadmap is their only owner: the special-function roadmaps
 consume them (see [Downstream consumers](#downstream-consumers)).
@@ -1510,6 +2091,23 @@ consume them (see [Downstream consumers](#downstream-consumers)).
   integrals, as in Mathlib's `laplace` and `LaplaceConvergent`, so Watson's lemma (3.3, 4.2) and
   Laplace's method (5.2, 5.4) assume absolute convergence. The oscillatory integrals of 3.2 and
   Layer 6 are improper integrals under DLMF's own hypotheses.
+- The Laplace-transform foundations that 4.4a consumes or borders. The Laplace-transform
+  predicate with its value API and the rule for the transform of a derivative of a primitive
+  (DLMF 1.14.27) are ArithmeticDirichletSeriesPartII §§0.1–0.1a; 4.4a derives the rule with jumps
+  from it. Pointwise inversion of two-sided Laplace and Mellin transforms at points of bounded
+  variation and at Dini points, with the windowed error, is AnalyticNumberTheoryPartIII §7.3; 4.4a
+  states only its one-sided form at jumps. Laplace transforms of finite measures on `ℝ≥0`, their
+  uniqueness and the transform of a convolution of measures are Tau Ceti's; 4.4a treats functions,
+  and its Lerch theorem rests on that uniqueness. BorelSummabilityAndResurgence §4.2 states the
+  product formula for Laplace integrals, along a rotated ray, of segment convolutions of
+  holomorphic germs, with the holomorphy and growth of the convolution; its product formula is the
+  convolution theorem of 4.4a for the restrictions to the ray. FractionalCalculusAndMittagLeffler
+  §1.3 states the Laplace rule of the Riemann–Liouville integral, the convolution with
+  `t^{α−1}/Γ(α)`.
+- The Morse lemma and the Hessian index, which Tau Ceti proves (see
+  [Exact supplier contracts](#exact-supplier-contracts)), and the material on integrals over `ℝ^m`
+  listed in [Excluded material](#excluded-material) under its owners. The integrals over `ℝ^m` of
+  5.7–5.9 and 6.3–6.5 are Lebesgue integrals.
 
 [Excluded material](#excluded-material) lists these with their owners.
 
@@ -1518,6 +2116,18 @@ subsections listed at the top (all within §§2.1–2.10), stated for arbitrary 
 explicit hypotheses; it consumes the Gamma asymptotics of ZerosOfLFunctions and the residue
 theory of ContourIntegration, and it excludes expansions of named special functions, uniform
 expansions in special functions, and the remainder and Stokes-phenomenon theory of §2.11.
+
+Laplace's method and stationary phase in several variables at nondegenerate critical points
+(5.6–5.9 and 6.3–6.5) are part of the general methods owned here; for them the roadmap also
+consumes the non-stationary phase bound of QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups
+§1.3(i), Tau Ceti's Morse lemma and matrix signature, and the Gaussian laws of Mathlib and Tau Ceti.
+Neither 6.4 nor RiemannHypothesisForDirichletLFunctions/PositivityOfDirichletSeriesWithKernels
+§8.1(c) contains the other: §8.1(c) is the leading term for phases `Re(βg)` with `g` holomorphic
+on `ℂ^n`, uniform in `g`, with Banach-valued amplitudes and `2n + 2` derivatives, while 6.4 at
+`k = 1` and `m = 2n` covers those phases (signature `0`) with `2n + 3` derivatives, scalar
+amplitudes, no uniformity in the phase and every real phase of any signature. Likewise the leading
+term of 5.9 and the normalized Laplace limit of §7.1 of that roadmap, which has an integer
+parameter and a global majorant, are independent statements.
 
 ## Exact supplier contracts
 
@@ -1538,6 +2148,31 @@ No L-function theory is needed by this contract.
 Residues and the residue theorem, in `TauCeti/Analysis/Contour/Residue/`: `TauCeti.Contour.residue`
 is the coefficient of `(z − z₀)⁻¹` of the Laurent expansion. 5.3 and Layer 8 compute these
 residues and add the vertical-line shift with decay hypotheses; they define no new residue notion.
+
+### From [ArithmeticDirichletSeriesPartII §0.1a][ads2-01a]
+
+- **The transform of a derivative of a primitive**: if `f, f′ : ℝ → ℂ` satisfy
+  `f(t) = f(0) + ∫₀ᵗ f′(u) du` for every `t ≥ 0`, and `t ↦ e^{−zt} f(t)` and `t ↦ e^{−zt} f′(t)`
+  are integrable on `(0, ∞)`, then `∫₀^∞ e^{−zt} f′(t) dt = z ∫₀^∞ e^{−zt} f(t) dt − f(0)`, for
+  every complex `z`. 4.4a derives from it the rule for derivatives with jumps.
+
+### From [AnalyticNumberTheoryPartIII §7.3][ant3-73]
+
+- **Pointwise inversion at points of bounded variation, two-sided Laplace form**: for
+  `g : ℝ → ℂ` and real `c` with `u ↦ e^{−cu} g(u)` integrable on `ℝ`, `G(c + iy)` its two-sided
+  Laplace integral, and `g` of bounded variation on some `[u₀ − δ, u₀ + δ]` with `δ > 0`,
+  `(2π)⁻¹ ∫_{−T}^{T} G(c + iy) e^{(c+iy)u₀} dy → (g(u₀−) + g(u₀+))/2` as `T → ∞`. 4.4a applies
+  it to the zero extension of a locally piecewise `C¹` function.
+
+### From [QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.1, item 1.3][qom-13]
+
+[qom-13]: ../QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups/README.md#11-the-star-product-expansion
+
+- **Non-stationary phase** (§1.3(i)): for an imaginary-valued smooth phase `φ` on a fixed open set
+  with `|∇φ| ≥ ε > 0` near the compact support of the amplitude `f` and bounded derivatives up to
+  order `N + 1`, `∫ f e^{tφ} = O(t^{−N} ∑_{|α|≤N} ‖∂^α f‖_{L¹})`, with constants controlled by `ε`
+  and the derivative bounds. 6.3 and 6.4 apply it with `tφ = iλφ` for real `φ`, away from the
+  critical point.
 
 ### From Tau Ceti
 
@@ -1565,6 +2200,32 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
   `TauCeti.IsFrobeniusIntegrableAt`). None of it treats analytic equations in the complex domain.
   The regular singular points of 10.3 are unrelated to that Frobenius theorem, and their names
   avoid the word `frobenius`.
+- `TauCeti/Probability/Moments/LaplaceDeterminacy.lean` has
+  `TauCeti.Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq`: two finite measures `μ`, `ν` on
+  `ℝ≥0` with `∫ e^{−nx} dμ(x) = ∫ e^{−nx} dν(x)` for every `n ∈ ℕ` are equal. 4.4a proves Lerch's
+  theorem from it.
+- `TauCeti/Analysis/Calculus/Morse/` has nondegenerate critical points
+  `TauCeti.IsNondegenerateCriticalPoint` (`C²`, vanishing differential, invertible second
+  derivative), with `TauCeti.isNondegenerateCriticalPoint_iff_separatingLeft`; the Hessian
+  quadratic form `TauCeti.hessianQuadraticForm` with `TauCeti.hessianQuadraticForm_apply` and the
+  chain rule at a critical point `TauCeti.hessianQuadraticForm_comp`; the Morse index
+  `TauCeti.morseIndex` with `TauCeti.morseIndex_def` (it is `sigNeg` of the Hessian form); and the
+  Morse lemma on a neighbourhood,
+  `TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart_of_contDiffOn`: a chart `ψ`, `C^n` in
+  both directions, with `ψ(a) = 0` and `g = g(a) + ½ D²g(a)(ψ, ψ)` on its source. 5.6 and 5.8 use
+  them. 6.5 uses the critical-point continuation
+  `TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation`: for a `C³`
+  family with a nondegenerate critical point it gives a `C²` branch of critical points, locally the
+  only one, nondegenerate, with locally constant Morse index.
+- `TauCeti/LinearAlgebra/Matrix/Signature.lean` defines the signature of a square matrix,
+  `Matrix.signature A = sigPos A.toQuadraticForm' − sigNeg A.toQuadraticForm'`
+  (`Matrix.signature_def`), with `Matrix.signature_diagonal`, `Matrix.signature_neg` and
+  `Matrix.signature_add_transpose`. 5.6 and 6.3–6.5 use it for the phase factor `e^{iπ sgn H/4}`.
+- `TauCeti/Probability/Distributions/Gaussian/` writes the multivariate Gaussian law with positive
+  definite covariance as Lebesgue measure with a density,
+  `TauCeti.Probability.multivariateGaussian_eq_withDensity` with
+  `TauCeti.Probability.multivariateGaussianPDF`, and computes its moment generating function along
+  a direction, `TauCeti.Probability.mgf_inner_multivariateGaussian`. 5.7 uses them.
 
 ### From Mathlib
 
@@ -1584,7 +2245,31 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
 - The Riemann–Lebesgue lemma `tendsto_integral_exp_inner_smul_cocompact`.
 - `circleIntegral`, the Cauchy integral formula and the unbounded-rectangle Cauchy theorems of
   `Mathlib/Analysis/Complex/CauchyIntegral.lean`.
+- Gaussian integrals over `ι → ℝ` with complex diagonal coefficients of positive real part and a
+  linear term, `GaussianFourier.integral_cexp_neg_sum_mul_add`; the characteristic function of a
+  multivariate Gaussian law `ProbabilityTheory.charFun_multivariateGaussian`, which with Tau Ceti's
+  density is the Gaussian integral of a positive definite matrix with a purely imaginary linear
+  term; and `PiLp.volume_preserving_ofLp` and
+  `EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp` to move integrals between
+  `Fin m → ℝ` and `EuclideanSpace ℝ (Fin m)`. Mathlib has no Gaussian integral with a purely
+  imaginary quadratic exponent.
+- The implicit function theorem with smoothness, `ContDiffAt.contDiffAt_implicitFunction`.
+- The indices of inertia `sigPos` and `sigNeg` (in the root namespace),
+  `Matrix.toQuadraticForm'`, `Matrix.PosDef`, `Matrix.IsHermitian.spectral_theorem`,
+  `LinearMap.BilinForm.nondegenerate_iff_det_ne_zero` and `LinearMap.BilinForm.toMatrix'_apply`;
+  the symmetry of second derivatives `ContDiffAt.isSymmSndFDerivAt`.
+- Schwartz functions `SchwartzMap` with their Fourier transform and
+  `SchwartzMap.integral_fourier_smul_eq`; the change of variables formula
+  `MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul` and, for linear maps,
+  `MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar`; dominated convergence along a
+  filter, `MeasureTheory.tendsto_integral_filter_of_dominated_convergence`; Taylor's formula with
+  integral remainder `map_add_eq_sum_add_integral_iteratedFDeriv`; `ContDiffBump`. Mathlib has no
+  Morse lemma (`Mathlib/RingTheory/Polynomial/Morse.lean` is unrelated).
 - `Finset.sum_range_by_parts`.
+- For 4.4a: `MeasureTheory.convolution`, with `MeasureTheory.Integrable.integrable_convolution`
+  and `MeasureTheory.integral_convolution` (the integral of a convolution of integrable functions
+  is the product of their integrals); `MeasureTheory.withDensity_eq_iff_of_sigmaFinite`,
+  `MeasurableEmbedding.map_injective` and `MeasureTheory.Measure.eqOn_open_of_ae_eq`.
 - `ODE_solution_unique` and the Picard–Lindelöf theorem `IsPicardLindelof`.
 - **Mathlib pull request [#40582](https://github.com/leanprover-community/mathlib4/pull/40582)
   (Laplace transform)** defines
@@ -1609,13 +2294,23 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
 
 - NIST *Digital Library of Mathematical Functions*, Chapter 2 (F. W. J. Olver and R. Wong),
   <https://dlmf.nist.gov/2>.
+- NIST *Digital Library of Mathematical Functions*, §1.14(iii), <https://dlmf.nist.gov/1.14>.
 - F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974; reprinted A K Peters,
   1997. Chapters 1–4 (expansions and integrals), 5–7 (differential equations), 8 (sums), 9
   (uniform methods) and 10 (equations with a large parameter).
 - F. W. J. Olver, Asymptotic expansions of the coefficients in asymptotic series solutions of
   linear differential equations, *Methods Appl. Anal.* 1 (1994), 1–13.
 - R. Wong, *Asymptotic Approximations of Integrals*, Academic Press, 1989; reprinted SIAM, 2001.
-  Chapters 1–3 and 5–7.
+  Chapters 1–3 and 5–7; Chapters 8–9 (printed VIII–IX: double and higher-dimensional integrals) for
+  5.8 and 5.9.
+- L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Grundlehren 256,
+  Springer, 1983. Sections 3.4, 7.6 and 7.7.
+- M. Zworski, *Semiclassical Analysis*, Graduate Studies in Mathematics 138, AMS, 2012. Chapter 3.
+- A. Grigis and J. Sjöstrand, *Microlocal Analysis for Differential Operators: An Introduction*,
+  London Math. Soc. Lecture Note Series 196, Cambridge University Press, 1994. Chapter 2.
+- W. Arendt, C. J. K. Batty, M. Hieber and F. Neubrander, *Vector-valued Laplace Transforms and
+  Cauchy Problems*, 2nd ed., Birkhäuser, 2011. §§1.6–1.7.
+- A. M. Cohen, *Numerical Methods for Laplace Transform Inversion*, Springer, 2007. §§2.1–2.2.
 - R. Wong and H. Li, Asymptotic expansions for second-order linear difference equations,
   *J. Comput. Appl. Math.* 41 (1992), 65–94; and II, *Stud. Appl. Math.* 87 (1992), 289–324.
 - N. Bleistein and R. A. Handelsman, *Asymptotic Expansions of Integrals*, Holt, Rinehart and
