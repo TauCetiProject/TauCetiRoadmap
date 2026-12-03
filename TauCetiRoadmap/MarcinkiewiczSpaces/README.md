@@ -133,22 +133,27 @@ for the resulting spaces. See thesis Definition 3.21.
 
 Prove that the Marcinkiewicz norm is a fully symmetric function norm with the Fatou property,
 so that `M_ψ(μ)` is a Banach lattice. Prove that `‖f‖'_{M_ψ} = sup_{t > 0} t f*(t) / ψ(t)`
-satisfies `‖f‖' ≤ ‖f‖_{M_ψ}`. Prove that under a uniform lower gap with constants `s` and `c`,
-`‖f‖_{M_ψ} ≤ ((s − 1) c / (c − 1)) ‖f‖'`. See thesis Definition 3.28 and Lemma 3.31.
+satisfies `‖f‖' ≤ ‖f‖_{M_ψ}`, using monotonicity of `f*`. See thesis Definition 3.28
+and Lemma 3.31.
 
 *Needs:* §§1.1–1.3 and §§2.1–2.2.
 
-### 2.4 Dilation gaps and the gauge integral
+### 2.4 Dilation gaps, the gauge integral and norm comparison
 
 Develop the gauge conditions. `M_ψ(s, t) ≥ 1` for all `s > 1` and `t > 0`. A uniform lower
-gap holds iff some `s > 1` has `inf_{t > 0} M_ψ(s, t) > 1`. It holds iff the gap at zero and
-the gap at infinity hold for a common `s`, and iff there are `C > 0` and `0 < α < 1` with
+gap holds iff some `s > 1` has `inf_{t > 0} M_ψ(s, t) > 1`. If it holds for one `s > 1`, it holds
+for every `s > 1` with a possibly different gap constant. It holds iff the gap at zero and the
+gap at infinity hold for a common `s`, and iff there are `C > 0` and `0 < α < 1` with
 `ψ(λt) ≤ C λ^α ψ(t)` for `0 < λ ≤ 1` and `t > 0`. Under a uniform lower gap,
 `∫_{(0,t]} ψ(u)/u du ≤ ((s − 1) c / (c − 1)) ψ(t)` for every `t > 0`. Conversely, if this
 integral is at most `C ψ(t)` for every `t > 0`, then a uniform lower gap holds. See thesis
 Lemmas 3.29, 3.30 and 3.32.
 
-*Needs:* the gauge conventions and Mathlib concavity and integration.
+With the integral estimate established, deduce
+`‖f‖_{M_ψ} ≤ ((s − 1) c / (c − 1)) ‖f‖'_{M_ψ}` by integrating
+`f*(u) ≤ ‖f‖'_{M_ψ} ψ(u)/u`. See thesis Lemma 3.31.
+
+*Needs:* §2.3, the gauge conventions and Mathlib concavity and integration.
 
 ### 2.5 Weak Lebesgue spaces
 
@@ -234,6 +239,14 @@ sequence is weakly null. A norm-bounded disjoint sequence in a Banach lattice is
 or has a subsequence `(v_n)` with `ε ∑ |a_n| ≤ ‖∑ a_n v_n‖` for some `ε > 0` and all finitely
 supported real `(a_n)`. See thesis Theorem 2.7, Proposition 2.22 and Lemma 2.31.
 
+A sufficient condition for weak nullity is a constant `1 ≤ β < 2` such that
+`‖u + v‖ ≤ β max(‖u‖, ‖v‖)` for every disjoint pair in `E`. For a disjoint sequence of norm
+at most `C`, recursively group consecutive terms into pairs to bound the norm of every
+sum of `2^k` terms by `β^k C`. If the sequence is not weakly null, a functional, after
+possibly changing sign, is at least some `ε > 0` on a subsequence. Applied to the sums
+of its first `2^k` terms, the functional grows at least as fast as `2^k ε`, contradicting
+the norm bound. See thesis Lemma 2.8.
+
 *Needs:* §§3.1 and 3.3–3.4, and BanachSpaceTheory B2.
 
 ### 3.7 Weak compactness in AL-spaces and the dual of C(K)
@@ -306,11 +319,24 @@ See thesis Lemma 4.2 for finite `γ` and de Pagter–Sukochev, Lemma 5.5(i) for 
 
 ### 4.2 Uniform-gap sufficiency
 
-Under a uniform lower gap, prove that the dual of `M_ψ(0, γ)` has order continuous norm
-for every `0 < γ ≤ ∞` (thesis Theorem 5.1 for the half-line and Lemma 5.4 for finite
-`γ`). Apply Lotz's theorem with `u₀ = 5Ψ`, where `Ψ(t) = ψ(t)/t`, and `G` the set
-of the composition operators `T_φ` above. The integral bound for the gauge gives
-`Ψ ∈ M_ψ`, and decreasingness gives `f*(t) ≤ ‖f‖_{M_ψ} Ψ(t)`.
+Under a uniform lower gap, choose `c₂ > 1` with `ψ(2r) ≥ c₂ ψ(r)` for all `r > 0` by §2.4.
+For disjoint `u, v ∈ M_ψ(0, γ)`, put `C = max(‖u‖_{M_ψ}, ‖v‖_{M_ψ})`. For every `t > 0`,
+prove `∫₀ᵗ (u + v)* ≤ 2 C ψ(t/2)`. For `C > 0` choose a nonnegative supporting slope
+`ℓ` of the concave function `C ψ` at `t/2`. For `w = |u|` and `w = |v|`, integration of the
+positive part on the rearranged interval gives
+`∫ (w − ℓ)₊ = sup_{r > 0} (∫₀ʳ w* − ℓr) ≤ C ψ(t/2) − ℓt/2`.
+Use the truncation formula at threshold `ℓ`. Disjointness gives
+`(|u + v| − ℓ)₊ = (|u| − ℓ)₊ + (|v| − ℓ)₊` almost everywhere. The case `C = 0` is immediate.
+The estimate uses the global gauge and works on both finite intervals and the half-line.
+
+Dividing by `ψ(t)` gives `‖u + v‖_{M_ψ} ≤ (2/c₂) C`, with `2/c₂ < 2`. Apply the dyadic
+sum argument in §3.6 with `β = max(1, 2/c₂)` to obtain weak nullity of bounded disjoint
+sequences. The dual norm is therefore order continuous. See thesis Lemmas 2.8 and 3.27
+and Theorem 5.1.
+
+Apply Lotz's theorem with `u₀ = 5Ψ`, where `Ψ(t) = ψ(t)/t`, and `G` the set of the
+composition operators `T_φ` above. The integral bound for the gauge gives `Ψ ∈ M_ψ`, and
+decreasingness gives `f*(t) ≤ ‖f‖_{M_ψ} Ψ(t)`.
 
 For nonzero `f ≥ 0` on the finite interval, or on the half-line with `f*(∞) = 0`, add a
 strictly positive function of Marcinkiewicz norm at most `‖f‖_{M_ψ}` before applying the
