@@ -2,7 +2,11 @@
 Copyright (c) 2026 Pascal van den Bosch. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+import Mathlib.Analysis.LocallyConvex.WeakSpace
+import Mathlib.Analysis.Normed.Group.ZeroAtInfty
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.MeasureTheory.Integral.Layercake
+import Mathlib.Topology.Algebra.Module.Complement
 import TauCeti.Analysis.Normed.Operator.WeaklyCompact
 import TauCeti.MeasureTheory.Measure.Atom
 
