@@ -151,7 +151,8 @@ The definitions `logKernel`, `logPotential` and `logEnergy` are those of the con
   step: if `U^μ(a) < ∞` at `a ∈ L`, then for every `ε > 0` and `z` near `a`,
   `U^μ(z) ≤ ε + U^μ(κ)` for a point `κ ∈ L` nearest to `z`, so `U^μ ≤ M + ε` on a neighbourhood
   of `L`; and the maximum principle for harmonic functions on the bounded components of `ℂ ∖ L`
-  and on the unbounded one, where `U^μ → −∞`. Lemma 5.9 is a target of this subsection.
+  and on the unbounded one, where `U^μ → −∞` when `μ ≠ 0`. For `μ = 0` the potential is `0`, and
+  `M ≥ 0` because `L` is nonempty. Lemma 5.9 is a target of this subsection.
 
 *Proof route.* Descent: the kernel is bounded below on `K × K` and is the increasing limit of the
 continuous truncations `min(logKernel, m)`; weak convergence of `μₙ` and of `μₙ ⊗ μₙ` handles each
