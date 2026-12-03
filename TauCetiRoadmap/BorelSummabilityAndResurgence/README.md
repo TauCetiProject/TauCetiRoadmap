@@ -275,19 +275,21 @@ continuation, expand `1/(t − x)` geometrically for the expansion, and use the 
 the variation; the estimate `∫ exp(−A/|t|^k) |t|^(−N−1) |dt| ≤ C A^(−N/k) Γ(N/k)` gives the Gevrey
 bound. Ramis–Sibuya: the `E`-valued Cauchy–Heine integrals of the flat differences give `gⱼ`,
 bounded on proper subsectors and Gevrey asymptotic of order `1/k`, with the same differences. The
-continuation, the expansion and the Gevrey bound are norm estimates of the `E`-valued integrals.
-The variation is reduced to the scalar residue theorem as in 2.5: each continuous linear
-functional `ℓ` commutes with the integral (`ContinuousLinearMap.intervalIntegral_comp_comm`), so
-`ℓ ∘ gⱼ` is the Cauchy–Heine integral of `ℓ` applied to the flat difference, its variation is
-that scalar difference, and `SeparatingDual.eq_zero_of_forall_dual_eq_zero` gives the variation of
-`gⱼ`. Then `fⱼ − gⱼ` glue to a holomorphic function on a punctured disc, bounded near `0` because
-the closed proper subsectors still cover a full turn (the chain inequalities are strict), which
-extends over `0` by the removable singularity theorem
-(`Complex.differentiableOn_update_limUnder_of_bddAbove`), hence is Gevrey asymptotic of every order
-to its Taylor series.
+expansion and the Gevrey bound are norm estimates of the `E`-valued integrals. The change of path
+in the continuation and the variation are reduced to the scalar theorems as in 2.5: each
+continuous linear functional `ℓ` commutes with the integral
+(`ContinuousLinearMap.intervalIntegral_comp_comm`), so `ℓ ∘ gⱼ` is the Cauchy–Heine integral of
+`ℓ` applied to the flat difference `ϕ`; Cauchy's theorem for `t ↦ ℓ(ϕ(t))/(t − x)` gives the
+change of path, the residue theorem gives the variation, which is `ℓ ∘ ϕ`, and
+`SeparatingDual.eq_zero_of_forall_dual_eq_zero` gives both for `gⱼ`. Then `fⱼ − gⱼ` glue to a
+holomorphic function on a punctured disc, bounded near `0` because the closed proper subsectors
+still cover a full turn (the chain inequalities are strict), which extends over `0` by the
+removable singularity theorem (`Complex.differentiableOn_update_limUnder_of_bddAbove`), hence is
+Gevrey asymptotic of every order to its Taylor series.
 
-*Needs:* 2.1, 2.2; the residue theorem `TauCeti.Contour.classicalResidueTheorem_starConvex`;
-Mathlib's removable singularity theorem, `ContinuousLinearMap.intervalIntegral_comp_comm` and
+*Needs:* 2.1, 2.2; Cauchy's theorem `TauCeti.Contour.cauchyTheorem_starConvex` and the residue
+theorem `TauCeti.Contour.classicalResidueTheorem_starConvex`; Mathlib's removable singularity
+theorem, `ContinuousLinearMap.intervalIntegral_comp_comm` and
 `SeparatingDual.eq_zero_of_forall_dual_eq_zero`.
 
 **Checks.**
@@ -813,7 +815,7 @@ Owned here:
 
 - `TauCeti.Contour.cauchyTheorem_starConvex` (`TauCeti/Analysis/Contour/StarConvex.lean`,
   imported): Cauchy's theorem for closed piecewise `C¹` curves in a star-shaped open set. Used in
-  §6.2 (change of path).
+  §§2.6 (Cauchy–Heine continuation) and 6.2 (change of path).
 - `TauCeti.Contour.classicalResidueTheorem_starConvex` (same file): the residue theorem with
   winding numbers on a star-shaped open set. Used in §§2.6 (Cauchy–Heine variation) and 4.3.
 - `TauCeti.ContinuesAlong` and `TauCeti.IsAnalyticContinuationAlong`
@@ -872,9 +874,6 @@ Owned here:
   integral along that ray on sectors of opening between `π` and `π` plus that opening (§3.2 here at
   `k = 1`); the holomorphy of the Laplace integral and a first-order remainder bound are proved, and
   the summation theorem itself is stated with `sorry`.
-- Formalized in Tau Ceti, outside the pinned revision, and named here only: the formal Borel
-  transform of power series, the purely algebraic map `xⁿ ↦ xⁿ/n!`, under which the Cauchy product
-  of transforms is the binomial (Hurwitz) product of coefficients. It has no analytic Borel sum.
 
 ## References
 
