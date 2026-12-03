@@ -2485,9 +2485,9 @@ is not pinned: the principal ideal theorem is stated on Tau Ceti's `hilbertClass
 existential field. The one exception, `exists_ringEquiv_hilbertClassField_extends`, is a genuine
 existence theorem: the extension of an automorphism of K to the Hilbert class field is unique only
 up to `Gal(H/K)`, so there is no canonical witness to pin. Every open headline is statable at the
-pins using this definition, including absolute unit-filtration reciprocity on the native absolute Galois group. The
-comparison of the reciprocity conductor of a character with its Artin conductor is not among
-them: it is Tau Ceti's `conductorExponent_fixedField_ker`, read through the kernel identity of
+pins using this definition, including absolute unit-filtration reciprocity on the native
+absolute Galois group. The comparison of the reciprocity conductor of a character with its Artin
+conductor is not among them: it is Tau Ceti's `conductorExponent_fixedField_ker`, read through the kernel identity of
 Layer 7.
 
 ⚠ **The correspondence runs in one direction on subgroups and the opposite direction on fields.**
