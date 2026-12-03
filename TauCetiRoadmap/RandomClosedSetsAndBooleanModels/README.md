@@ -26,9 +26,10 @@ given by Miles' formulas.
 
 [SpatialPointProcessFoundations](../SpatialPointProcessFoundations/README.md) supplies the
 Poisson random measure on which the Boolean model is built and the marking theorem that turns
-Poisson germs with independent grains into a Poisson germ–grain process. The open roadmap
-IntegralGeometryOfConvexBodies supplies the intrinsic volumes, their additive extension to the
-convex ring and the deterministic kinematic formulas that this roadmap takes in expectation.
+Poisson germs with independent grains into a Poisson germ–grain process.
+[IntegralGeometryOfConvexBodies](../IntegralGeometryOfConvexBodies/README.md) supplies the
+intrinsic volumes, their additive extension to the convex ring and the deterministic kinematic
+formulas that this roadmap takes in expectation.
 [VariationalAnalysisAndMetricRegularity](../VariationalAnalysisAndMetricRegularity/README.md)
 supplies Painlevé–Kuratowski convergence of sets, and
 [ConvexAnalysisAndDuality](../ConvexAnalysisAndDuality/README.md) with
@@ -120,9 +121,9 @@ into the mean values of Boolean models.
 - **Atomless measures.** A measure `P` has no atoms when no set is an atom in the sense of
   Tau Ceti's `MeasureTheory.Measure.IsAtom` (a measurable set of positive measure whose measurable
   subsets are null or of full measure), written `∀ A, ¬ P.IsAtom A`, the convention of
-  [SchattenClassesAndSchurMultipliers](../SchattenClassesAndSchurMultipliers/README.md) §7.1. It
-  is stronger than null singletons; for a finite measure on a standard Borel space the two agree
-  (that §7.1).
+  [SchattenClassesAndSchurMultipliers](../SchattenClassesAndSchurMultipliers/README.md) §7.1. For
+  a σ-finite measure it is stronger than null singletons; for a finite measure on a standard Borel
+  space the two agree (that §7.1).
 
 ## Layer 1: the Fell topology and random closed sets
 
@@ -911,7 +912,7 @@ By subject, its intended consumers are:
   Poisson random measure with intensity `Λ ⊗ K`); consumed in the route of 4.1 for the constant
   kernel `Q` on the grains.
 
-### From IntegralGeometryOfConvexBodies (open roadmap)
+### From [IntegralGeometryOfConvexBodies](../IntegralGeometryOfConvexBodies/README.md)
 
 - Conventions and §§1.1–1.2: `Eucl`, `unitBallVolume`, `kinematicConst`, `steinerPolynomial`,
   `intrinsicVolume` (local copies), the closed forms of `κ_j` and the Steiner formula, consumed in

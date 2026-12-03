@@ -32,7 +32,7 @@ namespace: `outerLimit`, `innerLimit` and `TendstoPK` from VariationalAnalysisAn
 from MeanWidthAndCauchyFormulas §1.1; `IsPoissonRandomMeasure` from SpatialPointProcessFoundations
 §5.1; `Eucl`, `unitBallVolume`, `kinematicConst`, `steinerPolynomial`, `intrinsicVolume`,
 `IsConvexValuation`, `IsHausdorffContinuous`, `IsPolyconvex`, `inclusionExclusion`,
-`convexRingExtension`, `convexRingIndex` and `unitCube` from the open roadmap
+`convexRingExtension`, `convexRingIndex` and `unitCube` from
 IntegralGeometryOfConvexBodies, Conventions and §§1.1, 1.2, 2.1, 2.2, 2.3 and 3.2. The marking
 theorem of SpatialPointProcessFoundations §6.2 enters only through the proof route of
 `isBooleanModel_of_iIndep`.
@@ -107,8 +107,7 @@ section PoissonCopy
 
 variable {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
 
-/-- Local copy of SpatialPointProcessFoundations §5.1 (there a copy of
-`TauCeti.Probability.IsPoissonRandomMeasure` of the Tau Ceti library at commit `d395922`): a
+/-- Local copy of SpatialPointProcessFoundations §5.1: a
 measurable random measure with independent Poisson counts on disjoint measurable sets of finite
 intensity and almost surely infinite counts on measurable sets of infinite intensity. No topology
 or simplicity assumption is imposed. -/
