@@ -304,6 +304,7 @@ body:
         - FourManifolds
         - FourierAnalyticAdditiveCombinatorics
         - FourierDeligneTransform
+        - FourierRestrictionSpacesAndKdV
         - FractalGeometry
         - FreeGroupsAndLimitGroups
         - FreeProbability
@@ -542,6 +543,7 @@ body:
         - NeronModelsAndSemistableAbelianVarieties
         - NeronModelsAndSemistableAbelianVarietiesPartII
         - Neuromanifolds
+        - NevanlinnaPickInterpolation
         - NewtonAndQuasiNewtonMethods
         - NewtonPolygons
         - NewtonTypeMethodsAndAlgorithmicDifferentiation
@@ -559,6 +561,7 @@ body:
         - NonlinearProgrammingOptimality
         - NonlinearSchrodingerEquations
         - NonlinearStabilityOfTimeSteppingSchemes
+        - NonnegativePolynomialsAndSumsOfSquares
         - NonordinaryCMSpecialValues
         - NumberFieldEnumeration
         - OcneanuRigidity
@@ -732,6 +735,7 @@ body:
         - SeibergWittenTheory
         - SelmerIwasawaCohomology
         - SemiRiemannianFoundations
+        - SemilinearWaveEquations
         - SequentCalculusAndCutElimination
         - SeriesOfIndependentRandomVariables
         - SerreModularityByCompatibleSystems
@@ -756,6 +760,7 @@ body:
         - SobolevMapsBetweenManifolds
         - SobolevPolynomialApproximation
         - SolidAnalyticRings
+        - SolitaryWavesAndBlowUp
         - SpanningTreesAndShortestPaths
         - SpatialPointProcessFoundations
         - SpecialFunctionsAffineHeisenbergGroups
