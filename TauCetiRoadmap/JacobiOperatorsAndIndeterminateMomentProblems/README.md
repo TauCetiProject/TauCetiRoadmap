@@ -139,7 +139,9 @@ polynomials of the Conventions (Schmüdgen 2017, Proposition 5.6, p. 98, and §5
 
 - **Monic form** (`firstKind_eq_monicThreeTerm`): `pₙ = (a₀ ⋯ aₙ₋₁)⁻¹ Pₙ` and
   `qₙ = (a₀ ⋯ aₙ₋₁)⁻¹ Qₙ`, where `Pₙ = monicThreeTerm b β n` and `Qₙ = corecursive b β n` with
-  `β_{k} = a_{k−1}²` (Schmüdgen 2017, Corollary 5.7, p. 98, for the leading coefficient).
+  `β_{k} = a_{k−1}²` (Schmüdgen 2017, Corollary 5.7, p. 98, for the leading coefficient). This
+  holds for every real sequence `a`, without `aₙ > 0`: if `aₘ = 0`, both sides vanish from
+  `n = m + 1` on.
 - **Eigen-relations** (`jacobiExpr_firstKindSeq`): `τ p_z = z p_z` and `τ q_z = e₀ + z q_z` for
   every complex `z` (Schmüdgen 2017, Lemma 5.16, p. 105).
 
@@ -230,6 +232,9 @@ theorem).
 - Negative control: `(X − b₁)/a₁`, missing `1/a₀`, is off from `q₂` by `0.419` at `x = 0.37` for
   the parameters above.
 - The monic form of 1.1 holds for `n ≤ 6` at `z = 0.3 + 0.8i` to `10⁻⁶⁰` for both kinds.
+- The monic form of 1.1 does not use `aₙ > 0`: for `a ≡ −1`, `b = 0`, `p₁ = −X = (−1)⁻¹P₁` and
+  `p₂ = X² − 1 = P₂ = ((−1)(−1))⁻¹P₂`; for `a = (1, 0, 1, …)` with Lean's `0⁻¹ = 0`, `pₙ = 0` and
+  `(a₀ ⋯ aₙ₋₁)⁻¹ = 0` for `n ≥ 2`. Exact for random integer and zero `a`, `n ≤ 8`.
 - `W(q_z, p_z)ₙ = 1` for `n < 10` at `z = 0.3 + 0.8i`.
 - Negative control: the opposite order gives `W(p_z, q_z)₀ = −1`.
 - `W(γ, γ)ₙ = 0` for every sequence `γ`.
@@ -316,7 +321,8 @@ not use 2.4);
   all of `ℓ²`, `‖T_max u‖ ≤ (β + 2α)‖u‖`, and `T_max` is self-adjoint (adaptation of Schmüdgen
   2017, Proposition 6.21, p. 133, whose bound is `3 max(α, β)`).
 - **Converse** (`abs_le_of_norm_jacobiMin_le`): if `‖T_min u‖ ≤ c‖u‖` on the minimal domain, then
-  `|bₙ| ≤ c` and `aₙ ≤ c` (Schmüdgen 2017, Proposition 6.21, p. 133).
+  `|bₙ| ≤ c` and `aₙ ≤ c` (Schmüdgen 2017, Proposition 6.21, p. 133); this holds for every real
+  sequence `a`, without `aₙ > 0`.
 
 *Proof route.* `τ = S + M + S*` with `S` the weighted shift `eₙ ↦ aₙeₙ₊₁` of norm
 `sup aₙ` and `M` the diagonal operator of norm `sup |bₙ|`; a bounded symmetric operator defined
@@ -330,6 +336,9 @@ symmetric operator defined everywhere is self-adjoint).
 
 - `jacobiMax` on `e₀` gives `b₀e₀ + a₀e₁`.
 - `e₀` lies in the minimal domain.
+- The converse of 2.5 does not use `aₙ > 0`: `‖T_min eₙ‖² = aₙ₋₁² + bₙ² + aₙ²` (with `a₋₁ = 0`)
+  for every real `a`, so `|bₙ| ≤ c` and `aₙ ≤ |aₙ| ≤ c`; for `a ≡ −1`, `b = 0` the hypothesis
+  holds with `c = 2` (`‖S + S*‖ ≤ 2` for the unweighted shift `S`) and `aₙ = −1 ≤ 2`.
 - For `aₙ ≡ 1/2`, `b = 0`, the truncations have norm `0.99978…` at size 150, approaching the bound
   `sup |b| + 2 sup a = 1` of 2.5; Schmüdgen's `3M = 3/2` is not sharp.
 - For `aₙ ≡ 1`, `bₙ ≡ 1` the truncations approach the bound `3` (`2.99957…` at size 150).
@@ -357,9 +366,11 @@ is nonreal and `Au − zu = ξ`.
   self-adjoint extension of the minimal operator in `ℓ²` and `ν` is its spectral measure at `e₀`,
   then `ν` solves the moment problem and the polynomials are dense in `L²(ν)` (Schmüdgen 2017,
   Theorem 6.1, p. 121, Corollary 6.3, p. 123, and Definition 6.4, p. 123).
-- Target in prose: every self-adjoint `A` has a spectral measure at every `ξ`, unique by Stieltjes
-  inversion; and every solution is the spectral measure at `e₀` of a self-adjoint extension of the
-  minimal operator in a possibly larger Hilbert space, multiplication by `x` on `L²(μ)`
+- That every self-adjoint `A` has a spectral measure at every `ξ`, unique by Stieltjes inversion,
+  is SelfAdjointSpectralTheory SA-E05 with SA-E44 read through the resolvent (see *Conventions*);
+  it is consumed, not a target.
+- Target in prose: every solution is the spectral measure at `e₀` of a self-adjoint extension of
+  the minimal operator in a possibly larger Hilbert space, multiplication by `x` on `L²(μ)`
   (Schmüdgen 2017, Proposition 6.2, p. 122, and Corollary 6.3, p. 123).
 
 *Proof route.* The spectral measure exists by SelfAdjointSpectralTheory SA-E01 and SA-E05 (the
@@ -826,7 +837,7 @@ All at the pinned revision and `#check`ed in `Suggested.lean`.
 - [SelfAdjointSpectralTheory][SAST] Part E, E.1 (SA-E01 the spectral measure of an unbounded
   self-adjoint operator, SA-E05 its resolvent formula, SA-E44 uniqueness): §§3.1, 4.4.
 
-## Beyond this roadmap (a roadmap for a roadmap; do not implement)
+## Beyond this roadmap
 
 - **Krein's criterion**: an absolutely continuous `μ = f dx` with
   `∫ log f(x)/(1 + x²) dx > −∞` is indeterminate and the polynomials are not dense in `L²(μ)`

@@ -30,11 +30,12 @@ supports of the von Neumann solutions (4.5, from the atom statement), the asympt
 the transform of a solution (4.6, from Tau Ceti's expansion of resolvent transforms) and the
 injectivity of the Nevanlinna parametrization (4.7, algebra). Targets whose carrier is not in the
 pinned libraries: the deficiency indices `(0, 0)` or `(1, 1)` of the minimal operator (2.3,
-deficiency indices of UnboundedOperators), the existence of the spectral measure at `e₀` of a
-self-adjoint extension and the representation of every solution by a self-adjoint extension in a
-larger space (3.1, the spectral theorem for unbounded operators of SelfAdjointSpectralTheory), and
-the decomposition of the maximal domain with the self-adjoint extensions in `ℓ²` as a one-parameter
-family (4.4, the extension theory of UnboundedOperators).
+deficiency indices of UnboundedOperators), the representation of every solution by a self-adjoint
+extension in a larger Hilbert space (3.1; `IsSpectralMeasureAt` is defined on `ℓ²(ℕ, ℂ)` only),
+and the decomposition of the maximal domain with the self-adjoint extensions in `ℓ²` as a
+one-parameter family (4.4, the extension theory of UnboundedOperators). The existence and
+uniqueness of the spectral measure of a self-adjoint operator at a vector (3.1) is not a target:
+it is SelfAdjointSpectralTheory SA-E05 with SA-E44 read through the resolvent, and is consumed.
 
 The conventions of the README are used throughout. A Jacobi matrix is a pair of real sequences
 `a, b : ℕ → ℝ` with `a n > 0`; the Jacobi expression acts on complex sequences by
@@ -156,8 +157,8 @@ def jacobiMeasures (a b : ℕ → ℝ) : Set (Measure ℝ) :=
 /-- 1.1: the orthonormal polynomials are the monic recurrence polynomials of
 SpecialFunctionsOrthogonalPolynomialsGeneral §1.1 with `α = b` and `β_{n+1} = aₙ²`, divided by
 `a₀ ⋯ a_{n−1}`, and the polynomials of the second kind are the corecursive polynomials
-divided by the same product. -/
-theorem firstKind_eq_monicThreeTerm {a : ℕ → ℝ} (ha : ∀ n, 0 < a n) (b : ℕ → ℝ) (n : ℕ) :
+divided by the same product. This holds for every real sequence `a`. -/
+theorem firstKind_eq_monicThreeTerm (a b : ℕ → ℝ) (n : ℕ) :
     firstKind a b n =
         C (∏ k ∈ range n, a k)⁻¹ * monicThreeTerm b (fun k ↦ a (k - 1) ^ 2) n ∧
       secondKind a b n =
@@ -263,8 +264,8 @@ theorem jacobiMax_bounded {a b : ℕ → ℝ} (ha : ∀ n, 0 < a n) {α β : ℝ
   sorry
 
 /-- 2.5: a bounded minimal operator has bounded coefficients (Schmüdgen 2017,
-Proposition 6.21). -/
-theorem abs_le_of_norm_jacobiMin_le {a : ℕ → ℝ} (ha : ∀ n, 0 < a n) (b : ℕ → ℝ) {c : ℝ}
+Proposition 6.21). This holds for every real sequence `a`. -/
+theorem abs_le_of_norm_jacobiMin_le (a b : ℕ → ℝ) {c : ℝ}
     (hc : ∀ u : (jacobiMin a b).domain, ‖jacobiMin a b u‖ ≤ c * ‖(u : ℓ²(ℕ, ℂ))‖) (n : ℕ) :
     |b n| ≤ c ∧ a n ≤ c := by
   sorry
