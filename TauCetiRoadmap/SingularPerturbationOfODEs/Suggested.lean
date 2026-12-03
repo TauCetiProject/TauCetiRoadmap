@@ -18,9 +18,10 @@ not stated here: the initial-layer estimate (§2.2), the invariance of the graph
 the stability of the decoupled fast block (§2.4), repelling slow manifolds (§3.5), the stability
 estimate for a dissipative zeroth-order term (§4.1), existence and uniqueness for the boundary
 value problem (§4.2), the matching principle (§4.4) and the derivative bounds of every order
-(§4.5). Existence in §4.2 is a corollary of the stability of §4.1 and the Tau Ceti theorem
-`TauCeti.exists_hasDerivAt_and_mem_of_disjoint` on linear boundary value problems, which
-postdates the pin.
+(§4.5). All but §4.2 are corollaries of headlines stated here, or (the matching principle) not
+a single formal statement. Existence in §4.2 follows from the stability of §4.1 and, for linear
+boundary value problems, `TauCeti.exists_hasDerivAt_and_mem_of_disjoint`, which is on Tau Ceti's
+main branch and not at the pinned commit.
 
 Conventions, as in the README: the slow variable lies in a finite-dimensional real normed space
 `E` and the fast variable in `F`; the vector fields are `f : E × F × ℝ → E` and

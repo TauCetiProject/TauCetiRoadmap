@@ -40,21 +40,25 @@ equivalence of the Hurwitz property with the decay of the matrix exponential (§
 stability hypotheses here are written as that decay and Layer 1 consumes the equivalence.
 [AsymptoticExpansions](../AsymptoticExpansions/README.md) owns the Liouville–Green theorem for
 `w'' = (u² f + g) w` (§11), the other classical route to equations with a large parameter; nothing
-passes between the two roadmaps. The open roadmap TurningPointsAndUniformAiryExpansions owns
+passes between the two roadmaps. TurningPointsAndUniformAiryExpansions (#3471) owns
 Liouville–Green approximation through a turning point;
 [PeriodicAveragingForODEs](../PeriodicAveragingForODEs/README.md) owns first-order averaging, the
 other standard multiple-scale reduction;
 [LyapunovStabilityOfODEs](../LyapunovStabilityOfODEs/README.md) owns stability of equilibria
 from the linearization, which the routes here reprove in the uniform form they need instead of
-consuming it; and the open roadmap
-StiffStabilityDAEsAndGeometricIntegration treats the numerical side of the same index-one
-reduction. No target here is owned by any of them.
+consuming it; and StiffStabilityDAEsAndGeometricIntegration (#3321) treats the numerical side
+of the same index-one reduction. No target here is owned by any of them.
 
 [Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
 `sorry`, the headlines below that carry a Lean name, each with every conclusion this README
 attaches to it, together with the definitions their statements need. It is not an exhaustive
 acceptance test: the other headlines of this README are targets of the same standing, stated in
-prose with their locators or proof routes.
+prose with their locators or proof routes. Six of them are corollaries of Lean-named headlines
+(the initial-layer estimate, the invariance of `y = −L x`, repelling manifolds, the dissipative
+bound and the derivative bounds of every order) or not a single formal statement (the matching
+principle); existence and uniqueness for the boundary value problem (§4.2) is a result in its
+own right, stated in prose because its existence half is a Tau Ceti theorem that is not at the
+pinned commit.
 
 Suggested home: `TauCeti/Analysis/ODE/SingularPerturbation/` for Layers 1–3 and
 `TauCeti/Analysis/ODE/BoundaryLayer/` for Layer 4.
@@ -178,13 +182,15 @@ so it is first extended to `ℝ` by `Set.IccExtend`, and the solutions agree on 
   `e^{t/2} (−cos t, sin t)`, so at `ε = 1`, `γ = 1/16` the claimed bound fails at `t = 4` by the
   factor `2.356`.
 - Same family: `A t` is conjugate to `A 0` by a rotation, and `q = 3/2`.
-- Same family: with `γ = 1/16` the best constant is `C = 2.01340` (at `s ≈ 2.0`), so the
+- Same family: with `γ = 1/16` the best constant is `C = 2.013405` (rounded up; the supremum
+  `2.0134045` is attained at `s ≈ 1.9966`), so the
   threshold is `ε = γ² /(2 C q) = 0.000647`.
 - Same family at that threshold: the ratio of `‖z t‖` to `2 C e^{−γ t/ε} ‖z 0‖` stays below
   `0.442` for 13 initial directions on `[0, 0.2]`.
 - Same family with the forcing `r t = (cos 40t, 1)`, `ρ = √2`: the ratio of `‖z t‖` to the full
   bound of §1.3 stays below `0.090` for three initial values.
-- `A = [[−1, 10], [0, −1]]`, which is not normal: the best `C` for the rate `γ = 1/2` is `7.3759`.
+- `A = [[−1, 10], [0, −1]]`, which is not normal: the best `C` for the rate `γ = 1/2` is
+  `sup_s e^{−s/2} (√(100 s² + 4) + 10 s)/2 = 7.37603`, attained at `s ≈ 1.990`.
 - Same `A` with `D = [[0, 0], [0.01, 0]]`: the ratio of `‖exp (s • (A + D))‖` to the bound of §1.2
   stays below `0.923` on `[0, 40]`.
 - Same `A`, negative control: `D = [[0, 0], [0.1, 0]]` already gives the eigenvalue `0`, so the
@@ -209,16 +215,24 @@ so it is first extended to `ℝ` by `Set.IccExtend`, and the solutions agree on 
   small `ε`, the uniformity and the `C¹` hypothesis come from the proof route (compare O'Malley,
   §2D, pp. 46–55, for smooth data).
 
-*Proof route.* Stability of `B ξ` and §1.2 make `h ξ` exponentially stable for the layer problem,
-so `Y` enters a small ball around `h ξ` at a finite fast time `τ₁` and stays; on `[0, ε τ₁]` the
-full solution stays within `O(ε)` of `(ξ, Y(t/ε))` by Grönwall in the fast time. After that, the
-deviation `w = y − h (x)` satisfies a slowly varying fast system with forcing `O(ε)` plus a
-quadratic term, and §1.3, applied on the compact neighbourhood of `x₀([0, T])` where §1.1 gives
-uniform constants, keeps `w` small and decaying; the slow component then differs from `x₀` by a
-Grönwall estimate (`dist_le_of_approx_trajectories_ODE`). Existence on `[0, T]` follows from the
-a priori bounds and local existence.
+*Proof route.* By the implicit function theorem `h` is `C¹` on `U` (a continuous root with
+invertible `B x` is the implicit branch). Stability of `B ξ` and §1.2 make `h ξ` exponentially
+stable for the layer problem, so `Y` enters a small ball around `h ξ` at a finite fast time `τ₁`
+and stays; on `[0, ε τ₁]` the full solution stays within `O(ε)` of `(ξ, Y(t/ε))` by Grönwall in
+the fast time. After that, the deviation `w = y − h (x)` satisfies `ε w' = B (x t) w + r` with
+`r = O(ε) + o(‖w‖)`. Under `C¹` data `t ↦ B (x t)` is only continuous, so §1.3, which needs a
+Lipschitz coefficient, is not used; instead the time-dependent form of §1.2 is applied piecewise.
+By §1.1 on a compact neighbourhood of `x₀([0, T])` there are uniform `C`, `γ`; `x` is Lipschitz in
+`t` uniformly in `ε`, and `B` is uniformly continuous there, so `[ε τ₁, T]` splits into finitely
+many intervals, their number independent of `ε`, on each of which `B (x t)` stays within
+`γ/(4C)` of a constant stable map. With `‖w‖` small the `o(‖w‖)` term adds at most `γ/(4C)`, and
+§1.2 bounds the propagator on each interval by `C e^{−γ s/2}` in the fast time `s`; the factor `C`
+per interval is absorbed by `e^{−γ ℓ/(2ε)}` for small `ε`, so `w` stays small and decays to
+`O(ε)`. The slow component then differs from `x₀` by a Grönwall estimate
+(`dist_le_of_approx_trajectories_ODE`). Existence on `[0, T]` follows from the a priori bounds and
+local existence. (In §2.2, with `C²` data, `B (x t)` is Lipschitz and §1.3 applies directly.)
 
-*Needs:* §§1.1–1.3; Mathlib `IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt`,
+*Needs:* §§1.1–1.2; Mathlib `IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt`,
 `dist_le_of_approx_trajectories_ODE`.
 
 ### 2.2 The first-order composite approximation
@@ -251,14 +265,20 @@ error then satisfies a slowly varying fast system with `O(ε)` forcing, handled 
   `(ξ, η)` satisfies
   `‖x t − ∑_{n ≤ m} εⁿ (a n t + α n (t/ε))‖ ≤ K εᵐ⁺¹` and the same bound for `y` with `b`, `β`
   on `[0, T]` (Verhulst, Theorem 8.2, §8.3, p. 104; construction pp. 103–104). The exponential
-  bound on the layer terms is an addition: Verhulst requires only that they tend to `0`
-  (the matching conditions, p. 104), and the bound follows from the construction by §1.2.
+  bound on the layer terms is an addition, and it holds for O'Malley's normalization of the
+  initial values (§2D, pp. 49–51), not for the one printed by Verhulst on p. 104, whose slow
+  layer terms tend to constants; see the proof route.
 
 *Proof route.* The outer terms solve linear inhomogeneous systems along `x₀` (for `b n`,
 algebraic equations with the invertible `B (x₀ t)`); the layer terms solve linear systems with
-the coefficient of the layer solution, whose decay follows from §1.2, with initial values
-`α n 0 = 0`, `β n 0 = −b n 0` for `n ≥ 1` (Verhulst, p. 104). The remainder is estimated as in
-§2.2 with `ρ = O(εᵐ⁺¹)`.
+the coefficient of the layer solution, whose decay follows from §1.2. The slow layer terms are
+fixed by decay at infinity, `α n τ = −∫_τ^∞ (dα n/dσ) dσ`, the fast ones by `β n 0 = −b n 0`, and
+the outer terms take the initial values `a n 0 = −α n 0` for `n ≥ 1` (O'Malley, §2D,
+pp. 49–51, where `X₁(0) = −ξ₀(0)`). Verhulst, p. 104, normalizes instead by `a n 0 = 0` and
+`α n 0 = 0`; his `α n` then tend to constants, not to `0`, and do not satisfy the exponential
+bound of the headline (for `x' = y`, `ε y' = −y` from `(0, 1)` they give `α 1 τ = 1 − e^{−τ}`,
+while the headline needs `a 1 = 1`, `α 1 τ = −e^{−τ}`). The remainder is estimated as in §2.2
+with `ρ = O(εᵐ⁺¹)`.
 
 *Needs:* §§1.2–1.3, §2.2.
 
@@ -306,10 +326,11 @@ the computation on O'Malley, p. 30 (for `v`) and pp. 35–36 (for `u`).
   `ε = 1/10`, with defect `0.0775 x − 0.1020 y`.
 - Same system with `x 0 = 1`, `y 0 = 0`: `x₀ t = e^{−t/2}`, `h x = 3x/4` and
   `Y τ = (3/4)(1 − e^{−4τ})`.
-- Same data: the slow error of §2.2 divided by `ε` is `0.3708` at `ε = 0.01` and `0.3744` at
-  `ε = 0.001`.
-- Same data: the fast error of §2.2 divided by `ε` is `0.3668` at `ε = 0.01` and `0.3738` at
-  `ε = 0.001`.
+- Same data: the slow error of §2.2 divided by `ε` has supremum over `[0, 1]` equal to `0.3708`
+  at `ε = 0.01` (at `t ≈ 0.015`) and `0.3744` at `ε = 0.001` (at `t ≈ 0.0021`).
+- Same data: the fast error of §2.2 divided by `ε` has supremum over `[0, 1]` equal to `0.3701`
+  at `ε = 0.01` (at `t ≈ 0.020`) and `0.3743` at `ε = 0.001` (at `t ≈ 0.0026`); the same values
+  are the suprema over `[0, T]` for every `T ≥ 0.02`.
 - O'Malley, pp. 52–53: for `x' = y x`, `ε y' = y − y³`, `x 0 = 1`, `y 0 = 1/2`, with `h = 1` and
   `x₀ t = e^t`, the ratio `(x(1) − e)/ε` is `−1.0801, −1.0999, −1.1019` at
   `ε = 0.1, 0.01, 0.001`.
@@ -322,6 +343,10 @@ the computation on O'Malley, p. 30 (for `v`) and pp. 35–36 (for `u`).
   `ε y' = −y + y² + 2ε y²` from `y 0 = 1 − ε`, above the equilibrium `1/(1 + 2ε)`, blows up at
   `t = ε log(k / (k − 1/(1 − ε)))`, `k = 1 + 2ε`, that is at `0.2603` for `ε = 0.1` and `0.04635`
   for `ε = 0.01`.
+- `x' = y`, `ε y' = −y` from `(0, 1)`: the solution is `x = ε (1 − e^{−t/ε})`, `y = e^{−t/ε}`, so
+  the expansion of §2.3 with `m = 1` has `a 1 = 1` and `α 1 τ = −e^{−τ}`, with `a 1 0 = −α 1 0`.
+- Same system, negative control for the initial values of the layer terms: `α 1 0 = 0` gives
+  `α 1 τ = 1 − e^{−τ}`, which tends to `1`, not to `0`.
 - `slowFastField`: its second component at `(x, y)` is `ε⁻¹ • g (x, y, ε)`.
 - `slowFastField`: for the linear example it is the matrix `[[1, −2], [3/ε, −4/ε]]`.
 - `slowFastField`, negative control: at `ε = 0` it is the junk `(f, 0)`, not the reduced
@@ -384,10 +409,16 @@ bounded by `L ‖w‖` on the compact image, so `w = 0` by Grönwall forwards an
    is a contraction on the graphs of size at most `ε D₀` and Lipschitz constant at most `ε Δ₀`,
    for small `ε` (Shchepakina–Sobolev–Mortell, Lemma 3, (9.29)–(9.31), p. 195, and
    (9.32)–(9.36), p. 196). Its fixed point gives the invariant graph `k*`, within `K ε` of `h`.
-2. *Attraction to `k*`.* For a solution starting within `3ρ₀` of `k*`, the deviation
-   `w = y − k* x` solves a slowly varying fast system whose nonlinearity vanishes at `w = 0`
-   and has small Lipschitz constant in the tube, so §1.3 gives
-   `‖w t‖ ≤ N e^{−c t/ε} ‖w 0‖`, and the solution stays in the tube.
+2. *Tracking and attraction for `k*`.* The graph `k*` is only Lipschitz (constant `ε Δ₀`), so
+   `y − k* x` is not differentiated; the estimates are for differences of two solutions in the
+   variables `(x, y − h x)`, which are differentiable since `h` is `C²`. For a solution `γ`
+   starting within `3ρ₀` of `k*`, the initial point of a solution `γ̃` on the graph of `k*` is the
+   fixed point of a Lyapunov–Perron map in forward time (the asymptotic phase): the difference
+   `γ − γ̃` solves a slowly varying fast system along `γ̃`, with propagator bounded by §1.3, plus
+   slow terms of small Lipschitz constant, and the map is a contraction on differences decaying
+   like `e^{−c t/ε}`. This gives `‖γ t − γ̃ t‖ ≤ N e^{−c t/ε} ‖y 0 − k* (x 0)‖`, and then
+   `‖y t − k* (x t)‖ ≤ ‖y t − ỹ t‖ + ‖k* (x̃ t) − k* (x t)‖ ≤ (1 + ε Δ₀) N e^{−c t/ε} δ`; in
+   particular the solution stays in the tube.
 3. *Uniqueness.* Let `k` be invariant within `ρ₀` of `h`, and take `ε` with `K ε ≤ ρ₀`. The
    backward orbit of a point `(x, k x)` exists for all time and, by invariance on every
    `[a, 0]`, stays on the graph of `k`, hence within `2ρ₀` of `k*`. Step 2 applied from time
@@ -440,10 +471,10 @@ identifies it with `k`.
   graph with `‖x t − v t‖ ≤ ε N e^{−c t/ε} δ` and `‖y t − k (v t)‖ ≤ N e^{−c t/ε} δ` on `[0, T]`
   (Shchepakina–Sobolev–Mortell, (2.7)–(2.8), §2.2, pp. 27–28).
 
-*Proof route.* By uniqueness (§3.2, step 3) `k = k*`, and attractivity is step 2 of §3.2. The
-point `v 0` is the fixed point of a second Lyapunov–Perron map in forward time, the asymptotic
-phase: `x t − v t` solves a linear system forced by `w`, and integrating the forcing from `∞`
-gives the factor `ε` (the time scale of `w`).
+*Proof route.* By uniqueness (§3.2, step 3) `k = k*`, and both headlines are step 2 of §3.2,
+with `v = x̃`: the point `v 0` is the asymptotic phase. The factor `ε` in the slow estimate comes
+from integrating the slow equation for `x − x̃`, forced by a difference that decays on the time
+scale `ε`, from `∞`.
 
 *Needs:* §1.3, §3.2.
 
@@ -462,10 +493,16 @@ Target in prose: **repelling slow manifolds**: if every `fastJacobian g h x` is 
 (`−B x` stable), the same statements hold with `t ↦ −t`, which turns the system into one with
 `g` replaced by `−g` (Kuehn, Definition 3.1.3, p. 55).
 
-*Proof route.* By §1.1 the fast Jacobians are uniformly stable on a compact neighbourhood of
-`K`. Multiply the data by a bump function equal to `1` near `K` and supported in `U`, replacing
-`g` far from the manifold by `B̄ (y − h̄ x)`, so that `GlobalSlowFastHyp (r + 2)` holds for the
-modified system (Shchepakina–Sobolev–Mortell, Remark 2.1, p. 27); apply §§3.1–3.2 and restrict.
+*Proof route.* By §1.1 the fast Jacobians satisfy `‖exp (s • B x)‖ ≤ C e^{−γ s}` uniformly on a
+compact neighbourhood `K'` of `K` in `U`. Take bump functions `χ ≤ χ₁` of `x` alone, `χ = 1` near
+`K`, `χ₁ = 1` on the support of `χ` and supported in `K'`, and set `h̄ = χ₁ h`,
+`f̄ = χ f`, `ḡ = χ g + (1 − χ) (−γ) (y − h̄ x)`, so the constant map far from `K` is `B̄ = −γ`,
+a negative multiple of the identity. Then `ḡ (x, h̄ x, 0) = 0` everywhere, and the fast Jacobian
+`χ B x − (1 − χ) γ` commutes with its second part, so
+`‖exp (s • (χ B x − (1 − χ) γ))‖ ≤ C e^{−γ s}`; a general constant `B̄` would not do, since a
+convex combination of two stable maps need not be stable. Thus `GlobalSlowFastHyp (r + 2)` holds
+for the modified system (compare Shchepakina–Sobolev–Mortell, Remark 2.1, p. 27); apply
+§§3.1–3.2 and restrict.
 Uniqueness is lost (Verhulst, Example 8.7, p. 110), since the slow manifold depends on the
 cut-off outside `K`.
 
@@ -555,9 +592,10 @@ Target in prose: **existence and uniqueness**: under the hypotheses of
 
 *Proof route.* Uniqueness by §4.1 applied to the difference. Existence: write the equation as a
 first-order system on `ℝ²` for `(u, u')` with continuous coefficients, subtract a function with
-the boundary values, and apply Tau Ceti's theorem on linear boundary value problems (after the
-pin, `TauCeti.exists_hasDerivAt_and_mem_of_disjoint` in `TauCeti/Analysis/ODE/BoundaryValue.lean`)
-with both boundary subspaces `{u = 0}`; its disjointness hypothesis is the uniqueness just proved.
+the boundary values, and apply Tau Ceti's theorem on linear boundary value problems
+(`TauCeti.exists_hasDerivAt_and_mem_of_disjoint` in `TauCeti/Analysis/ODE/BoundaryValue.lean`, on
+Tau Ceti's main branch and not at the pinned commit) with both boundary subspaces `{u = 0}`; its
+disjointness hypothesis is the uniqueness just proved.
 
 *Needs:* §4.1; the Tau Ceti boundary value theorem above.
 
@@ -628,7 +666,7 @@ inequality. For the `C²` case of the first-order composite, `v 1` needs only `a
 
 - **Kellogg–Tsan bounds** (`abs_deriv_le_kelloggTsan`): for `C²` data with `a > α > 0` on
   `[0, 1]`, there are `K` and `ε₀ > 0` such that for `0 < ε < ε₀` every solution satisfies
-  `|u' x| ≤ K (1 + ε⁻¹ e^{−α x/ε})` and `|u'' x| ≤ K (1 + ε⁻² e^{−α x/ε})` on `[0, 1]`
+  `|u' x| ≤ K (1 + ε⁻¹ e^{−α x/ε})` and `|u'' x| ≤ K (1 + ε⁻² e^{−α x/ε})` on `[0, 1]`.
   This adapts Roos–Stynes–Tobiska, Lemma 1.8, §1.1.3, p. 21, which assumes `b ≤ 0` in the present
   notation and sufficiently smooth data and prints the proof for `i = 1` only; here `b` is
   bounded of either sign, through §4.1 for small `ε`, and the data are `C²`.
@@ -745,8 +783,8 @@ Owned here:
   equivalence with the decay of the matrix exponential (§5.1) and the Lyapunov equation (§5.2);
   the operator form used here is stated through the decay and not redefined.
 - [AsymptoticExpansions](../AsymptoticExpansions/README.md) owns the Liouville–Green (WKB) theorem
-  for equations with a large parameter (§11); the open roadmap TurningPointsAndUniformAiryExpansions
-  owns its extension through turning points. Turning points of `ε u'' + a u' + b u = f`, where `a`
+  for equations with a large parameter (§11); TurningPointsAndUniformAiryExpansions (#3471) owns
+  its extension through turning points. Turning points of `ε u'' + a u' + b u = f`, where `a`
   vanishes, are in *Beyond this roadmap*.
 - [PeriodicAveragingForODEs](../PeriodicAveragingForODEs/README.md) owns first-order periodic
   averaging; nothing about averaging is stated here.
@@ -755,11 +793,11 @@ Owned here:
   Layer 1.
 - Formalized in Tau Ceti and not restated: global solutions of Lipschitz systems, the Dyson
   series propagator, Grönwall's inequality, and the Lyapunov–Perron construction of stable
-  manifolds of hyperbolic equilibria (`TauCeti/Analysis/ODE/`). Tau Ceti versions after the pin
-  add comparison theorems for scalar equations, Green's functions and linear boundary value
-  problems on intervals under `TauCeti/Analysis/ODE/`. The last of these gives the existence
-  half of §4.2 for the equation `ε u'' + a u' + b u = f`, in which `ε` is just a coefficient;
-  that is why §4.2 is a prose corollary and not a Lean-named target.
+  manifolds of hyperbolic equilibria (`TauCeti/Analysis/ODE/`). Tau Ceti's main branch, beyond
+  the pinned commit, adds comparison theorems for scalar equations, Green's functions and linear
+  boundary value problems on intervals under `TauCeti/Analysis/ODE/`. The last of these gives
+  the existence half of §4.2 for the equation `ε u'' + a u' + b u = f`, in which `ε` is just a
+  coefficient; that is why §4.2 is a prose target and not a Lean-named one.
 
 ## Exact supplier contracts
 
@@ -784,7 +822,7 @@ Owned here:
 
 ### From Tau Ceti
 
-All at the pinned commit and imported by `Suggested.lean`.
+All at the pinned commit and imported by `Suggested.lean`, except the last item.
 
 - `TauCeti.dysonSeriesLeft` and `TauCeti.hasDerivAt_dysonSeriesLeft_apply`
   (`TauCeti/Analysis/ODE/DysonSeries.lean`): the propagator of `w' = M(t) w` for continuous `M`.
@@ -799,6 +837,10 @@ All at the pinned commit and imported by `Suggested.lean`.
   (`TauCeti/Analysis/ODE/LyapunovPerron/Basic.lean`): the Lyapunov–Perron solution of
   `X' = A X + N(X)` under an exponential dichotomy of `A` and a small Lipschitz `N`. Used in §3.2
   as the template of the contraction; the variable-coefficient version is built there.
+- `TauCeti.exists_hasDerivAt_and_mem_of_disjoint` (`TauCeti/Analysis/ODE/BoundaryValue.lean`):
+  existence for linear boundary value problems on an interval, with a continuous coefficient,
+  disjointness of the transported boundary subspace and complementary dimensions. On Tau Ceti's
+  main branch and not at the pinned commit; used for existence in the prose target of §4.2.
 
 ### From other roadmaps
 
@@ -852,9 +894,9 @@ All at the pinned commit and imported by `Suggested.lean`.
   (4.6), p. 24.
 - R. E. O'Malley, Jr., *Singular Perturbation Methods for Ordinary Differential Equations*,
   Applied Mathematical Sciences 89, Springer, New York, 1991. Used: §2B, pp. 29–36 (Riccati
-  equation, pp. 30–31; Exercise 1, p. 31); §2D, pp. 46–55 (examples, pp. 52–53); §2E, pp. 56–58;
-  §3A, pp. 93–98; §3E, p. 126; §3F, pp. 135–138; §3H, pp. 140–148; §3I, pp. 149–151; §3M,
-  pp. 164–172; §3P, p. 189.
+  equation, pp. 30–31; Exercise 1, p. 31); §2D, pp. 46–55 (initial values of the layer terms,
+  pp. 49–51; examples, pp. 52–53); §2E, pp. 56–58; §3A, pp. 93–98; §3E, p. 126; §3F,
+  pp. 135–138; §3H, pp. 140–148; §3I, pp. 149–151; §3M, pp. 164–172; §3P, p. 189.
 - H.-G. Roos, M. Stynes and L. Tobiska, *Robust Numerical Methods for Singularly Perturbed
   Differential Equations*, 2nd ed., Springer Series in Computational Mathematics 24, Springer,
   Berlin, 2008. Used: Part I, §1.1, Lemma 1.1, p. 10; Theorem 1.4, pp. 14–15; (1.7), p. 16;
