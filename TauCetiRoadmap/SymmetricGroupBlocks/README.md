@@ -614,6 +614,7 @@ code from these projects. [Ellis](https://github.com/apellis/categorification-le
   [Book](https://doi.org/10.1007/BFb0067708)
 - G. James, *On the decomposition matrices of the symmetric groups. II*,
   J. Algebra **43** (1976), 45–54, for regularization.
+  [Article](https://doi.org/10.1016/0021-8693(76)90143-5)
 - G. James and A. Kerber, *The Representation Theory of the Symmetric
   Group* (1981), §2.7, pp. 76–78, for the abacus, Theorem 6.2.39 for the shape
   of a defect group, Theorem 6.2.45 for the defect groups of the block of
