@@ -16,12 +16,9 @@ to it, together with the definitions their statements need. The README's other h
 targets of the same standing, stated there in prose with their locators or proof routes, and are
 not stated here: the initial-layer estimate (§2.2), the invariance of the graph of `−L(ε)` and
 the stability of the decoupled fast block (§2.4), repelling slow manifolds (§3.5), the stability
-estimate for a dissipative zeroth-order term (§4.1), existence and uniqueness for the boundary
-value problem (§4.2), the matching principle (§4.4) and the derivative bounds of every order
-(§4.5). All but §4.2 are corollaries of headlines stated here, or (the matching principle) not
-a single formal statement. Existence in §4.2 follows from the stability of §4.1 and, for linear
-boundary value problems, `TauCeti.exists_hasDerivAt_and_mem_of_disjoint`, which is on Tau Ceti's
-main branch and not at the pinned commit.
+estimate for a dissipative zeroth-order term (§4.1), the matching principle (§4.4) and the
+derivative bounds of every order (§4.5). Each is a corollary of a headline stated here, or (the
+matching principle) not a single formal statement.
 
 Conventions, as in the README: the slow variable lies in a finite-dimensional real normed space
 `E` and the fast variable in `F`; the vector fields are `f : E × F × ℝ → E` and
@@ -147,7 +144,7 @@ theorem tikhonov {f : E × F × ℝ → E} {g : E × F × ℝ → F} {h : E → 
     (hstab : ∀ x ∈ U,
       Tendsto (fun s : ℝ => NormedSpace.exp (s • fastJacobian g h x)) atTop (𝓝 0))
     (hx₀ : ∀ t ∈ Icc 0 T, HasDerivWithinAt x₀ (f (x₀ t, h (x₀ t), 0)) (Icc 0 T) t)
-    (hx₀U : ∀ t ∈ Icc 0 T, x₀ t ∈ U) (hx₀0 : x₀ 0 = ξ)
+    (hT : 0 ≤ T) (hx₀U : ∀ t ∈ Icc 0 T, x₀ t ∈ U) (hx₀0 : x₀ 0 = ξ)
     (hY : ∀ τ ∈ Ici (0 : ℝ), HasDerivWithinAt Y (g (ξ, Y τ, 0)) (Ici 0) τ) (hY0 : Y 0 = η)
     (hYlim : Tendsto Y atTop (𝓝 (h ξ))) (hd : 0 < d) :
     (∃ ε₀ > (0 : ℝ), ∀ ε ∈ Ioo 0 ε₀, ∃ γ : ℝ → E × F, γ 0 = (ξ, η) ∧
@@ -166,7 +163,7 @@ theorem norm_sub_composite_le {f : E × F × ℝ → E} {g : E × F × ℝ → F
     (hstab : ∀ x ∈ U,
       Tendsto (fun s : ℝ => NormedSpace.exp (s • fastJacobian g h x)) atTop (𝓝 0))
     (hx₀ : ∀ t ∈ Icc 0 T, HasDerivWithinAt x₀ (f (x₀ t, h (x₀ t), 0)) (Icc 0 T) t)
-    (hx₀U : ∀ t ∈ Icc 0 T, x₀ t ∈ U) (hx₀0 : x₀ 0 = ξ)
+    (hT : 0 ≤ T) (hx₀U : ∀ t ∈ Icc 0 T, x₀ t ∈ U) (hx₀0 : x₀ 0 = ξ)
     (hY : ∀ τ ∈ Ici (0 : ℝ), HasDerivWithinAt Y (g (ξ, Y τ, 0)) (Ici 0) τ) (hY0 : Y 0 = η)
     (hYlim : Tendsto Y atTop (𝓝 (h ξ))) :
     ∃ K ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε ∈ Ioo 0 ε₀, ∀ γ : ℝ → E × F, γ 0 = (ξ, η) →
@@ -184,7 +181,7 @@ theorem exists_vasilieva_expansion {f : E × F × ℝ → E} {g : E × F × ℝ 
     (hstab : ∀ x ∈ U,
       Tendsto (fun s : ℝ => NormedSpace.exp (s • fastJacobian g h x)) atTop (𝓝 0))
     (hx₀ : ∀ t ∈ Icc 0 T, HasDerivWithinAt x₀ (f (x₀ t, h (x₀ t), 0)) (Icc 0 T) t)
-    (hx₀U : ∀ t ∈ Icc 0 T, x₀ t ∈ U) (hx₀0 : x₀ 0 = ξ)
+    (hT : 0 ≤ T) (hx₀U : ∀ t ∈ Icc 0 T, x₀ t ∈ U) (hx₀0 : x₀ 0 = ξ)
     (hY : ∀ τ ∈ Ici (0 : ℝ), HasDerivWithinAt Y (g (ξ, Y τ, 0)) (Ici 0) τ) (hY0 : Y 0 = η)
     (hYlim : Tendsto Y atTop (𝓝 (h ξ))) (m : ℕ) :
     ∃ (a : ℕ → ℝ → E) (b : ℕ → ℝ → F) (α : ℕ → ℝ → E) (β : ℕ → ℝ → F) (K c ε₀ : ℝ),
@@ -349,6 +346,21 @@ theorem abs_le_of_convection_of_small {ε α B R : ℝ} {a b w : ℝ → ℝ} (h
     ∀ x ∈ Icc (0 : ℝ) 1, |w x| ≤ Real.exp ((B + 1) / α) * (max |w 0| |w 1| + 2 * R) := by
   sorry
 
+/-- §4.2, existence and uniqueness: under the hypotheses of `abs_le_of_convection_of_small`
+and continuous `f`, the problem `bvpOperator ε a b u = f` on `[0, 1]`, `u 0 = A₀`, `u 1 = A₁` has a
+`C²` solution, and any two `C²` solutions agree on `[0, 1]`. -/
+theorem exists_bvp_solution_and_unique {ε α B A₀ A₁ : ℝ} {a b f : ℝ → ℝ} (hε : 0 < ε)
+    (hα : 0 < α) (ha : Continuous a) (hb : Continuous b) (hf : Continuous f)
+    (haα : ∀ x ∈ Icc (0 : ℝ) 1, α ≤ a x) (hbB : ∀ x ∈ Icc (0 : ℝ) 1, |b x| ≤ B)
+    (hsmall : ε ≤ α ^ 2 / (2 * (B + 1) ^ 2)) :
+    (∃ u : ℝ → ℝ, ContDiff ℝ 2 u ∧ (∀ x ∈ Icc (0 : ℝ) 1, bvpOperator ε a b u x = f x) ∧
+        u 0 = A₀ ∧ u 1 = A₁) ∧
+      ∀ u₁ u₂ : ℝ → ℝ, ContDiff ℝ 2 u₁ → ContDiff ℝ 2 u₂ →
+        (∀ x ∈ Icc (0 : ℝ) 1, bvpOperator ε a b u₁ x = f x) →
+        (∀ x ∈ Icc (0 : ℝ) 1, bvpOperator ε a b u₂ x = f x) →
+        u₁ 0 = u₂ 0 → u₁ 1 = u₂ 1 → ∀ x ∈ Icc (0 : ℝ) 1, u₁ x = u₂ x := by
+  sorry
+
 /-- §4.3, the elementary layer: for `ε u'' + u' = f` with `|f'| ≤ M`, the composite
 `u₀ x + (A₀ − u₀ 0) e^{−x/ε}`, `u₀ x = A₁ − ∫ₓ¹ f`, is within `ε (M + |A₀ − u₀ 0|)` of `u`, for
 every `ε > 0`. -/
@@ -419,40 +431,6 @@ theorem exists_sDecomposition {α A₀ A₁ : ℝ} {a b f : ℝ → ℝ} (hα : 
         (∀ x ∈ Icc (0 : ℝ) 1, bvpOperator ε a b S x = f x ∧ bvpOperator ε a b Eₗ x = 0) ∧
         ∀ l ≤ q, ∀ x ∈ Icc (0 : ℝ) 1, |iteratedDeriv l S x| ≤ K ∧
           |iteratedDeriv l Eₗ x| ≤ K * ε⁻¹ ^ l * Real.exp (-α * x / ε) := by
-  sorry
-
-/-! ## Checks -/
-
-/-- Check of `slowManifoldCorrection` (Kuehn, Example 3.1.6): for `x' = −x`, `ε y' = x² − y`
-the correction of `h x = x²` is `2 x²`. -/
-theorem slowManifoldCorrection_kuehn (x : ℝ) :
-    slowManifoldCorrection (fun p : ℝ × ℝ × ℝ => -p.1) (fun p => p.1 ^ 2 - p.2.1)
-      (fun x => x ^ 2) x = 2 * x ^ 2 := by
-  sorry
-
-/-- Check of `IsInvariantGraph` (Kuehn, Example 3.1.6): `y = x² / (1 − 2ε)` is invariant. -/
-theorem isInvariantGraph_kuehn {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 2) :
-    IsInvariantGraph (slowFastField (fun p : ℝ × ℝ × ℝ => -p.1) (fun p => p.1 ^ 2 - p.2.1) ε)
-      (fun x => x ^ 2 / (1 - 2 * ε)) := by
-  sorry
-
-/-- Check of `IsInvariantGraph`, negative control: the critical manifold `y = x²` is not
-invariant for `ε > 0`. -/
-theorem not_isInvariantGraph_kuehn_critical {ε : ℝ} (hε : 0 < ε) :
-    ¬ IsInvariantGraph
-      (slowFastField (fun p : ℝ × ℝ × ℝ => -p.1) (fun p => p.1 ^ 2 - p.2.1) ε)
-      (fun x => x ^ 2) := by
-  sorry
-
-/-- Check of `outerCoeff` (Holmes, §2.2): for `ε u'' + 2 u' + 2 u = 0`, `u 1 = 1`, the first
-outer coefficient is `e^{1−x}`. -/
-theorem outerCoeff_holmes (x : ℝ) :
-    outerCoeff (fun _ => 2) (fun _ => 2) (fun _ => 0) 1 0 x = Real.exp (1 - x) := by
-  sorry
-
-/-- Check of `bvpOperator`: the layer function `e^{−x/ε}` is in the kernel of `ε u'' + u'`. -/
-theorem bvpOperator_layer {ε : ℝ} (hε : 0 < ε) (x : ℝ) :
-    bvpOperator ε (fun _ => 1) (fun _ => 0) (fun x => Real.exp (-x / ε)) x = 0 := by
   sorry
 
 /-! ## Route tools from Tau Ceti and Mathlib -/

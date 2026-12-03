@@ -40,25 +40,22 @@ equivalence of the Hurwitz property with the decay of the matrix exponential (§
 stability hypotheses here are written as that decay and Layer 1 consumes the equivalence.
 [AsymptoticExpansions](../AsymptoticExpansions/README.md) owns the Liouville–Green theorem for
 `w'' = (u² f + g) w` (§11), the other classical route to equations with a large parameter; nothing
-passes between the two roadmaps. TurningPointsAndUniformAiryExpansions (#3471) owns
+passes between the two roadmaps. TurningPointsAndUniformAiryExpansions owns
 Liouville–Green approximation through a turning point;
 [PeriodicAveragingForODEs](../PeriodicAveragingForODEs/README.md) owns first-order averaging, the
 other standard multiple-scale reduction;
 [LyapunovStabilityOfODEs](../LyapunovStabilityOfODEs/README.md) owns stability of equilibria
 from the linearization, which the routes here reprove in the uniform form they need instead of
-consuming it; and StiffStabilityDAEsAndGeometricIntegration (#3321) treats the numerical side
-of the same index-one reduction. No target here is owned by any of them.
+consuming it; and StiffStabilityDAEsAndGeometricIntegration treats the numerical side of the
+same index-one reduction. No target here is owned by any of them.
 
 [Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
 `sorry`, the headlines below that carry a Lean name, each with every conclusion this README
-attaches to it, together with the definitions their statements need. It is not an exhaustive
-acceptance test: the other headlines of this README are targets of the same standing, stated in
-prose with their locators or proof routes. Six of them are corollaries of Lean-named headlines
-(the initial-layer estimate, the invariance of `y = −L x`, repelling manifolds, the dissipative
-bound and the derivative bounds of every order) or not a single formal statement (the matching
-principle); existence and uniqueness for the boundary value problem (§4.2) is a result in its
-own right, stated in prose because its existence half is a Tau Ceti theorem that is not at the
-pinned commit.
+attaches to it, together with the definitions their statements need. The six other headlines
+of this README are targets of the same standing, stated in prose with their proof routes: five
+are corollaries of Lean-named headlines (the initial-layer estimate, the invariance of
+`y = −L x`, repelling manifolds, the dissipative bound and the derivative bounds of every order)
+and one is not a single formal statement (the matching principle).
 
 Suggested home: `TauCeti/Analysis/ODE/SingularPerturbation/` for Layers 1–3 and
 `TauCeti/Analysis/ODE/BoundaryLayer/` for Layer 4.
@@ -185,10 +182,11 @@ so it is first extended to `ℝ` by `Set.IccExtend`, and the solutions agree on 
 - Same family: with `γ = 1/16` the best constant is `C = 2.013405` (rounded up; the supremum
   `2.0134045` is attained at `s ≈ 1.9966`), so the
   threshold is `ε = γ² /(2 C q) = 0.000647`.
-- Same family at that threshold: the ratio of `‖z t‖` to `2 C e^{−γ t/ε} ‖z 0‖` stays below
-  `0.442` for 13 initial directions on `[0, 0.2]`.
-- Same family with the forcing `r t = (cos 40t, 1)`, `ρ = √2`: the ratio of `‖z t‖` to the full
-  bound of §1.3 stays below `0.090` for three initial values.
+- Same family at that threshold: the supremum over all initial values and over `t ∈ [0, 0.2]` of
+  the ratio of `‖z t‖` to `2 C e^{−γ t/ε} ‖z 0‖` is `0.44416`, attained at `t ≈ 0.001173`.
+- Same family with the forcing `r t = (cos 40t, 1)`, `ρ = √2`, at the same `ε`: the ratio of
+  `‖z t‖` to the full bound of §1.3 on `[0, 0.2]` stays below `0.090` for the initial values
+  `(0, 0)`, `(1, −1)` and `(3, 2)` (maximum `0.08935`, for `(3, 2)` at `t ≈ 0.00165`).
 - `A = [[−1, 10], [0, −1]]`, which is not normal: the best `C` for the rate `γ = 1/2` is
   `sup_s e^{−s/2} (√(100 s² + 4) + 10 s)/2 = 7.37603`, attained at `s ≈ 1.990`.
 - Same `A` with `D = [[0, 0], [0.01, 0]]`: the ratio of `‖exp (s • (A + D))‖` to the bound of §1.2
@@ -205,11 +203,12 @@ so it is first extended to `ℝ` by `Set.IccExtend`, and the solutions agree on 
 ### 2.1 Tikhonov's theorem
 
 - **Tikhonov's theorem** (`tikhonov`): let `f`, `g` be `C¹`, `h` continuous on an open set `U`
-  with `g (x, h x, 0) = 0` and `fastJacobian g h x` stable for `x ∈ U`; let `x₀` solve the reduced
-  problem `x₀' = f (x₀, h x₀, 0)` on `[0, T]` inside `U` with `x₀ 0 = ξ`, and let the layer
-  solution `Y' = g (ξ, Y, 0)`, `Y 0 = η` tend to `h ξ`. Then for small `ε` the solution from
-  `(ξ, η)` exists on `[0, T]`, and as `ε → 0` its slow component converges to `x₀` uniformly on
-  `[0, T]` and its fast component converges to `h ∘ x₀` uniformly on `[d, T]` for every `d > 0`.
+  with `g (x, h x, 0) = 0` and `fastJacobian g h x` stable for `x ∈ U`; let `T ≥ 0` and let `x₀`
+  solve the reduced problem `x₀' = f (x₀, h x₀, 0)` on `[0, T]` inside `U` with `x₀ 0 = ξ` (so
+  `ξ ∈ U`), and let the layer solution `Y' = g (ξ, Y, 0)`, `Y 0 = η` tend to `h ξ`. Then for
+  small `ε` the solution from `(ξ, η)` exists on `[0, T]`, and as `ε → 0` its slow component
+  converges to `x₀` uniformly on `[0, T]` and its fast component converges to `h ∘ x₀` uniformly
+  on `[d, T]` for every `d > 0`.
   This is an adaptation of Verhulst, Theorem 8.1, §8.2, p. 99, which assumes smooth data and the
   existence of the solution and gives the limits on `[0, L]` and `[d, L]`; the existence for
   small `ε`, the uniformity and the `C¹` hypothesis come from the proof route (compare O'Malley,
@@ -491,18 +490,25 @@ scale `ε`, from `∞`.
 
 Target in prose: **repelling slow manifolds**: if every `fastJacobian g h x` is anti-stable
 (`−B x` stable), the same statements hold with `t ↦ −t`, which turns the system into one with
-`g` replaced by `−g` (Kuehn, Definition 3.1.3, p. 55).
+`f` and `g` replaced by `−f` and `−g`; that system has the stable fast Jacobians `−B x` and the
+same invariance equation, hence the same invariant graphs (Kuehn, Definition 3.1.3, p. 55).
 
 *Proof route.* By §1.1 the fast Jacobians satisfy `‖exp (s • B x)‖ ≤ C e^{−γ s}` uniformly on a
-compact neighbourhood `K'` of `K` in `U`. Take bump functions `χ ≤ χ₁` of `x` alone, `χ = 1` near
-`K`, `χ₁ = 1` on the support of `χ` and supported in `K'`, and set `h̄ = χ₁ h`,
-`f̄ = χ f`, `ḡ = χ g + (1 − χ) (−γ) (y − h̄ x)`, so the constant map far from `K` is `B̄ = −γ`,
-a negative multiple of the identity. Then `ḡ (x, h̄ x, 0) = 0` everywhere, and the fast Jacobian
-`χ B x − (1 − χ) γ` commutes with its second part, so
-`‖exp (s • (χ B x − (1 − χ) γ))‖ ≤ C e^{−γ s}`; a general constant `B̄` would not do, since a
-convex combination of two stable maps need not be stable. Thus `GlobalSlowFastHyp (r + 2)` holds
-for the modified system (compare Shchepakina–Sobolev–Mortell, Remark 2.1, p. 27); apply
-§§3.1–3.2 and restrict.
+compact neighbourhood `K'` of `K` in `U`. Take bump functions `χ ≤ χ₁` of `x`, `χ = 1` near `K`,
+`χ₁ = 1` on the support of `χ` and supported in `K'`, set `h̄ = χ₁ h`, and cut off in the fast
+direction too: `ψ` is a bump function of `w = y − h̄ x`, equal to `1` for `‖w‖ ≤ ρ` and supported
+in `‖w‖ ≤ 2ρ`. Put `f̄ = χ ψ f` and `ḡ = χ ψ g + (1 − χ ψ) (−γ) (y − h̄ x)`, so the constant map
+far from `K` is `B̄ = −γ`, a negative multiple of the identity. Then `ḡ (x, h̄ x, 0) = 0`
+everywhere, and since `ψ = 1` near `w = 0` the fast Jacobian is `χ B x − (1 − χ) γ`, which
+commutes with its second part, so `‖exp (s • (χ B x − (1 − χ) γ))‖ ≤ C e^{−γ s}`; a general
+constant `B̄` would not do, since a convex combination of two stable maps need not be stable. The
+support of `χ ψ` is compact in `(x, y)`, `y − h̄ x` is bounded on it, and the derivatives of
+`y − h̄ x` of every order `≥ 1` are bounded everywhere; so for `ε ∈ [0, 1]` the field `f̄` and
+the derivatives of orders `1` to `r + 2` of `f̄` and `ḡ` are bounded. Thus
+`GlobalSlowFastHyp (r + 2)` holds for the modified system (compare Shchepakina–Sobolev–Mortell,
+Remark 2.1, p. 27). Apply §§3.1–3.2: for small `ε` the `Cʳ` invariant graph `k` lies within `ρ`
+of `h̄`, where `ψ = 1`, so at the points `(x, k x)` with `x ∈ K` the modified and the original
+fields agree, and `k` satisfies the original invariance equation on `K`, where `h̄ = h`.
 Uniqueness is lost (Verhulst, Example 8.7, p. 110), since the slow manifold depends on the
 cut-off outside `K`.
 
@@ -511,12 +517,11 @@ cut-off outside `K`.
 **Checks.**
 
 - Kuehn, Example 3.1.6, pp. 56–58, in slow–fast form `x' = −x`, `ε y' = x² − y`: the graph
-  `y = x²/(1 − 2ε)` satisfies the invariance equation exactly (Lean Check
-  `isInvariantGraph_kuehn`).
-- Same example: `slowManifoldCorrection` gives `h₁ = 2x²` (Lean Check
-  `slowManifoldCorrection_kuehn`), the coefficient of `ε` in `x²/(1 − 2ε) = x² + 2ε x² + …`.
+  `y = x²/(1 − 2ε)` satisfies the invariance equation exactly.
+- Same example: `slowManifoldCorrection` gives `h₁ = 2x²`, the coefficient of `ε` in
+  `x²/(1 − 2ε) = x² + 2ε x² + …`.
 - Same example, negative control: the critical manifold `y = x²` has the defect `−2ε x²` and is
-  not invariant (Lean Check `not_isInvariantGraph_kuehn_critical`).
+  not invariant.
 - Shchepakina–Sobolev–Mortell, Example 1, pp. 28–31: for `x₁' = x₂`, `x₂' = y`,
   `ε y' = −y + 2x₂ − 4(1 + 2ε) x₁` the graph `y = −4x₁ + 2x₂` is exactly invariant.
 - Same example: `slowManifoldCorrection` gives `h₁ = 0`.
@@ -540,8 +545,9 @@ cut-off outside `K`.
 - `GlobalSlowFastHyp`: it holds for every `r` for `x' = 1`, `ε y' = −y + sin x`, `h = sin`.
 - `GlobalSlowFastHyp`, negative control: it fails for the Kuehn example, where the slow field
   `−x` is unbounded, so that example falls under §3.5 and not §3.2.
-- `GlobalSlowFastHyp`: the bounds are required only for `ε ∈ [0, 1]`; over all real `ε` they
-  would exclude `ε y' = −y + ε x`, whose derivative `∂ₓ g = ε` is unbounded in `ε`.
+- `GlobalSlowFastHyp`: the bounds are required only for `ε ∈ [0, 1]`; it holds for every `r` for
+  `x' = 1`, `ε y' = −y + ε sin x`, `h = 0`, whereas bounds over all real `ε` would exclude this
+  example, whose derivative `∂ₓ g = ε cos x` is unbounded in `ε`.
 - `GlobalSlowFastHyp`, negative control: it fails for `x' = 1`, `ε y' = y − sin x`, whose fast
   Jacobian `+1` is not stable.
 
@@ -586,18 +592,27 @@ the constant barrier gives the bound.
 
 ### 4.2 Existence and uniqueness
 
-Target in prose: **existence and uniqueness**: under the hypotheses of
-`abs_le_of_convection_of_small` and continuous `f`, the problem `bvpOperator ε a b u = f` on
-`[0, 1]`, `u 0 = A₀`, `u 1 = A₁` has a `C²` solution, and any two solutions agree on `[0, 1]`.
+- **Existence and uniqueness** (`exists_bvp_solution_and_unique`): for `ε > 0`, continuous `a`,
+  `b`, `f` with `a ≥ α > 0` and `|b| ≤ B` on `[0, 1]`, and `ε ≤ α² / (2 (B + 1)²)` (the
+  hypotheses of `abs_le_of_convection_of_small`), the problem `bvpOperator ε a b u = f` on
+  `[0, 1]`, `u 0 = A₀`, `u 1 = A₁` has a `C²` solution, and any two `C²` solutions agree on
+  `[0, 1]`. This adapts Roos–Stynes–Tobiska, Part I, the remark after Lemma 1.1, p. 10 (and
+  p. 11), where uniqueness, and with it existence, follow from the comparison principle under
+  the sign condition `b ≤ 0` of the present notation; here that condition is replaced by the
+  smallness of `ε`, through §4.1.
 
-*Proof route.* Uniqueness by §4.1 applied to the difference. Existence: write the equation as a
-first-order system on `ℝ²` for `(u, u')` with continuous coefficients, subtract a function with
-the boundary values, and apply Tau Ceti's theorem on linear boundary value problems
-(`TauCeti.exists_hasDerivAt_and_mem_of_disjoint` in `TauCeti/Analysis/ODE/BoundaryValue.lean`, on
-Tau Ceti's main branch and not at the pinned commit) with both boundary subspaces `{u = 0}`; its
-disjointness hypothesis is the uniqueness just proved.
+*Proof route.* Uniqueness: the difference `w` of two solutions has `bvpOperator ε a b w = 0` on
+`[0, 1]` and zero boundary values, so `abs_le_of_convection_of_small` with `R = 0` gives `w = 0`
+there. Existence by shooting: the equation is the linear system
+`(u, u', 1)' = M(t) (u, u', 1)` on `ℝ³`, with `M` continuous on `ℝ` (its last row zero and the
+forcing `f/ε` in the entry of `u''` against the constant component), whose solutions for all
+`t ∈ ℝ` are given by the Dyson series propagator of Tau Ceti. Let `p` be the solution of the
+equation with `p 0 = A₀`, `p' 0 = 0`, and `φ` the solution of the homogeneous equation with
+`φ 0 = 0`, `φ' 0 = 1`. Then `φ 1 ≠ 0`, since otherwise uniqueness would give `φ = 0` on
+`[0, 1]`, against `φ' 0 = 1`; and `u = p + ((A₁ − p 1)/φ 1) φ` is the solution. It is `C²` on
+`ℝ`, because `u'' = (f − a u' − b u)/ε` is continuous.
 
-*Needs:* §4.1; the Tau Ceti boundary value theorem above.
+*Needs:* §4.1; Tau Ceti `TauCeti.dysonSeriesLeft` and `TauCeti.hasDerivAt_dysonSeriesLeft_apply`.
 
 ### 4.3 The elementary layer
 
@@ -693,7 +708,7 @@ with `S` and `E` extended to `ℝ` as solutions of the equation.
 **Checks.**
 
 - Holmes, §2.2, pp. 58–69: for `ε u'' + 2u' + 2u = 0`, `u 0 = 0`, `u 1 = 1`, `outerCoeff` gives
-  `u₀ = e^{1−x}` (Lean Check `outerCoeff_holmes`).
+  `u₀ = e^{1−x}`.
 - Same problem: `outerCoeff` gives `u₁ = (1 − x) e^{1−x}/2`.
 - Same problem: `outerCoeff` gives `u₂ = (x² − 6x + 5) e^{1−x}/8`.
 - Same problem: `u₀`, `u₁`, `u₂` satisfy the recursion of `outerCoeff_spec` exactly.
@@ -718,7 +733,7 @@ with `S` and `E` extended to `ℝ` as solutions of the equation.
   `ε = 1` (`0.3679`) and `ε = 0.5` (`0.1353`).
 - Elementary layer, negative control: putting the layer at `x = 1` gives an error `0.990` at
   `x = 1/2`, `ε = 0.01`.
-- `bvpOperator`: `e^{−x/ε}` lies in the kernel of `ε u'' + u'` (Lean Check `bvpOperator_layer`).
+- `bvpOperator`: `e^{−x/ε}` lies in the kernel of `ε u'' + u'`.
 - `bvpOperator`, negative control: `e^{(x−1)/ε}`, a layer at the wrong end, has image
   `2 e^{(x−1)/ε}/ε` under `ε u'' + u'`.
 - `bvpOperator`: on the constant function `1` it is `b`.
@@ -730,6 +745,12 @@ with `S` and `E` extended to `ℝ` as solutions of the equation.
 - Small-`ε` stability, negative control for the threshold: `u'' + u' + (π² + 1/4) u = 0` has the
   solution `e^{−x/2} sin π x` with zero boundary values, so at `ε = 1`, above the threshold
   `α² / (2 (B + 1)²) = 0.004044` for `α = 1`, `B = π² + 1/4`, no stability bound holds.
+- Existence and uniqueness, negative control for the threshold: in the same example the problem
+  with `f = 0` and zero boundary values has the two solutions `0` and `e^{−x/2} sin π x`, so the
+  uniqueness half of `exists_bvp_solution_and_unique` fails above the threshold.
+- Existence and uniqueness for the Holmes problem `ε u'' + 2u' + 2u = 0`, `u 0 = 0`, `u 1 = 1`:
+  the threshold for `α = B = 2` is `2/9`, and for every `ε ≤ 2/9` the solution is the exact
+  solution of the `bvpOperator` Check above.
 - Convection stability for `ε u'' + u' = 1`, `u 0 = u 1 = 0`: the maximum of `|u x| / (1 − x)` is
   `0.418` at `ε = 1`, against the bound `R / α = 1`.
 - Same problem: that maximum is `1.000` at `ε = 0.01`, so the bound is sharp as `ε → 0`.
@@ -783,8 +804,8 @@ Owned here:
   equivalence with the decay of the matrix exponential (§5.1) and the Lyapunov equation (§5.2);
   the operator form used here is stated through the decay and not redefined.
 - [AsymptoticExpansions](../AsymptoticExpansions/README.md) owns the Liouville–Green (WKB) theorem
-  for equations with a large parameter (§11); TurningPointsAndUniformAiryExpansions (#3471) owns
-  its extension through turning points. Turning points of `ε u'' + a u' + b u = f`, where `a`
+  for equations with a large parameter (§11); TurningPointsAndUniformAiryExpansions owns its
+  extension through turning points. Turning points of `ε u'' + a u' + b u = f`, where `a`
   vanishes, are in *Beyond this roadmap*.
 - [PeriodicAveragingForODEs](../PeriodicAveragingForODEs/README.md) owns first-order periodic
   averaging; nothing about averaging is stated here.
@@ -793,11 +814,11 @@ Owned here:
   Layer 1.
 - Formalized in Tau Ceti and not restated: global solutions of Lipschitz systems, the Dyson
   series propagator, Grönwall's inequality, and the Lyapunov–Perron construction of stable
-  manifolds of hyperbolic equilibria (`TauCeti/Analysis/ODE/`). Tau Ceti's main branch, beyond
-  the pinned commit, adds comparison theorems for scalar equations, Green's functions and linear
-  boundary value problems on intervals under `TauCeti/Analysis/ODE/`. The last of these gives
-  the existence half of §4.2 for the equation `ε u'' + a u' + b u = f`, in which `ε` is just a
-  coefficient; that is why §4.2 is a prose target and not a Lean-named one.
+  manifolds of hyperbolic equilibria (`TauCeti/Analysis/ODE/`). Comparison theorems for scalar
+  first-order equations, Green's functions, second-order equations `w'' = q w` and linear
+  boundary value problems on intervals under a disjointness hypothesis are also formalized in
+  Tau Ceti; none of them has the small parameter, the convection hypothesis or the
+  `ε`-uniform estimates of Layer 4, and §4.2 does not restate them.
 
 ## Exact supplier contracts
 
@@ -822,7 +843,7 @@ Owned here:
 
 ### From Tau Ceti
 
-All at the pinned commit and imported by `Suggested.lean`, except the last item.
+All at the pinned commit and imported by `Suggested.lean`.
 
 - `TauCeti.dysonSeriesLeft` and `TauCeti.hasDerivAt_dysonSeriesLeft_apply`
   (`TauCeti/Analysis/ODE/DysonSeries.lean`): the propagator of `w' = M(t) w` for continuous `M`.
@@ -837,10 +858,6 @@ All at the pinned commit and imported by `Suggested.lean`, except the last item.
   (`TauCeti/Analysis/ODE/LyapunovPerron/Basic.lean`): the Lyapunov–Perron solution of
   `X' = A X + N(X)` under an exponential dichotomy of `A` and a small Lipschitz `N`. Used in §3.2
   as the template of the contraction; the variable-coefficient version is built there.
-- `TauCeti.exists_hasDerivAt_and_mem_of_disjoint` (`TauCeti/Analysis/ODE/BoundaryValue.lean`):
-  existence for linear boundary value problems on an interval, with a continuous coefficient,
-  disjointness of the transported boundary subspace and complementary dimensions. On Tau Ceti's
-  main branch and not at the pinned commit; used for existence in the prose target of §4.2.
 
 ### From other roadmaps
 
@@ -899,8 +916,9 @@ All at the pinned commit and imported by `Suggested.lean`, except the last item.
   pp. 135–138; §3H, pp. 140–148; §3I, pp. 149–151; §3M, pp. 164–172; §3P, p. 189.
 - H.-G. Roos, M. Stynes and L. Tobiska, *Robust Numerical Methods for Singularly Perturbed
   Differential Equations*, 2nd ed., Springer Series in Computational Mathematics 24, Springer,
-  Berlin, 2008. Used: Part I, §1.1, Lemma 1.1, p. 10; Theorem 1.4, pp. 14–15; (1.7), p. 16;
-  Remark 1.6, p. 17; Lemma 1.8, pp. 21–22; Lemma 1.9, p. 23; §1.2, p. 25.
+  Berlin, 2008. Used: Part I, §1.1, Lemma 1.1 and the remark after it, pp. 10–11;
+  Theorem 1.4, pp. 14–15; (1.7), p. 16; Remark 1.6, p. 17; Lemma 1.8, pp. 21–22; Lemma 1.9,
+  p. 23; §1.2, p. 25.
 - E. Shchepakina, V. Sobolev and M. P. Mortell, *Singular Perturbations: Introduction to System
   Order Reduction Methods with Applications*, Lecture Notes in Mathematics 2114, Springer, Cham,
   2014. Used: §2.1, pp. 25–27 (Definition 4, (2.4), Proposition 1, Remark 2.1); §2.2, pp. 27–31
