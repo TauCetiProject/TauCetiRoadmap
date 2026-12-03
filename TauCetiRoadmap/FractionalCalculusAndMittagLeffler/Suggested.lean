@@ -21,7 +21,8 @@ targets of the same standing, stated there in prose with their locators or proof
 not stated here.
 
 The conventions of the README are used throughout. The Riemann–Liouville integral is
-`fractionalIntegral` and the Laplace-transform predicate is `HasLaplace`, both defined below.
+`fractionalIntegral`, defined below; the Laplace-transform predicate is `HasLaplace`, a verbatim
+local copy of the predicate of ArithmeticDirichletSeriesPartII §0.1, which owns it.
 Orders are real, the base point is `0`, and statements about derivatives
 are made at points `x > 0`. The Riemann–Liouville derivative uses the integer `⌊α⌋₊ + 1` and the
 Caputo derivative subtracts the Taylor polynomial of degree `⌈α⌉₊ - 1`, so both are defined at every
@@ -32,8 +33,7 @@ definitions carry no `sorry`. The implementation namespace of the README is `Tau
 prototypes live in this roadmap's namespace.
 
 Prose targets of the README (no Lean name): the commutativity `I^μ I^ν = I^ν I^μ`; the power
-rule `I^μ t^β = Γ(β + 1) / Γ(β + μ + 1) x^(β + μ)`; the complex Laplace transform `Γ(w) s^(-w)`
-of `t^(w-1)` for `Re w, Re s > 0`; the Laplace rule for derivatives; the composition
+rule `I^μ t^β = Γ(β + 1) / Γ(β + μ + 1) x^(β + μ)`; the composition
 `D^μ D^ν f = D^(μ+ν) f` for `f = I^(μ+ν) φ`; `I^α D^α f = f` for `f = I^α φ`; the Laplace rule
 for the Riemann–Liouville derivative of order in `(0, 1)`; the identity
 `E_α(λ t^α) = 1 + λ I^α[E_α(λ s^α)](t)`; the sum over roots of unity
@@ -44,6 +44,10 @@ are Tau Ceti's); the continuous complete monotonicity on `(0, ∞)` of the relax
 function `E_α(-λ t^α)`, `λ > 0`, for `0 < α ≤ 1`, with `0 < E_α(-x) ≤ 1`; the Laplace
 transform of `E_α(-t^α)` on the whole half-plane `Re s > 0`; and the Stieltjes form
 `∫₀^∞ K_α(r) / (s + r) dr = s^(α-1) / (s^α + 1)` of the spectral density.
+
+Consumed from roadmaps on main and not restated: the transform of a derivative
+(ArithmeticDirichletSeriesPartII §0.1a) and the complex Gamma–Laplace integral
+`∫₀^∞ t^(w-1) e^(-st) dt = Γ(w) s^(-w)` (AnalyticNumberTheoryPartII §4.5c).
 -/
 
 @[expose] public section
@@ -72,7 +76,8 @@ section Laplace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [SMul ℂ E]
 
-/-- Conventions: `HasLaplace f s z μ` asserts that
+/-- Local copy, verbatim, of `HasLaplace` from ArithmeticDirichletSeriesPartII §0.1 (owner).
+`HasLaplace f s z μ` asserts that
 `t ↦ Complex.exp (-s * t) • f t` is Bochner-integrable with respect to `μ` and has integral `z`.
 With the default measure `volume.restrict (Ioi 0)`, this is the one-sided Laplace transform
 `∫₀^∞ exp (-s t) • f t dt = z` at complex parameter `s`. -/
@@ -428,9 +433,6 @@ end CompleteMonotonicity
 #check @Complex.Gamma_mul_Gamma_eq_betaIntegral
 #check @Real.convexOn_log_Gamma
 #check @Stirling.factorial_isEquivalent_stirling
-#check @Complex.integral_cpow_mul_exp_neg_mul_Ioi
-#check @MeasureTheory.integral_Ioi_mul_deriv_eq_deriv_mul
-#check @MeasureTheory.tendsto_zero_of_hasDerivAt_of_integrableOn_Ioi
 #check @IntervalIntegrable.ae_hasDerivAt_integral
 #check @AbsolutelyContinuousOnInterval.integral_deriv_eq_sub
 #check @taylor_integral_remainder

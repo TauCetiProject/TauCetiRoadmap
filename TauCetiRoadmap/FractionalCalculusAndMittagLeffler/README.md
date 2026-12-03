@@ -52,6 +52,9 @@ here is its formula 10.46.3, the Mittag-Leffler function.
 [SecondKindIntegralEquations](../SecondKindIntegralEquations/README.md) §6.2 solves weakly
 singular Volterra equations with continuous data; §5.2 here gives the explicit resolvent of the
 constant-coefficient Abel kernel for `L¹` data.
+[ArithmeticDirichletSeriesPartII][ads2] §§0.1–0.1a supplies the Laplace-transform predicate and
+the transform of a derivative, and [AnalyticNumberTheoryPartII][ant2] §4.5c the complex
+Gamma–Laplace integral; Layers 1, 3 and 4 state their Laplace rules with them.
 
 [Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
 `sorry`, the headlines below that carry a Lean name, each with every conclusion this README
@@ -97,8 +100,9 @@ and a *Needs:* line; each layer ends with **Checks.** and *Dependencies*.
   and `z^k / 0 = 0`, which is the value `0` of `1/Γ`; with this reading every identity of Layer 4
   holds for all complex `β`, as in the sources. `E_α` is `mittagLeffler α 1`. For real arguments
   the value is real and Layer 6 states facts about its real part.
-- **Laplace transforms** use the predicate `HasLaplace`: `HasLaplace f s z` says
-  that `t ↦ exp(−s t) f(t)` is integrable on `(0, ∞)` with integral `z`. A Laplace rule is
+- **Laplace transforms** use the predicate `HasLaplace` of [ArithmeticDirichletSeriesPartII][ads2]
+  §0.1: `HasLaplace f s z` says that `t ↦ exp(−s t) f(t)` is integrable on `(0, ∞)` with integral
+  `z`. A Laplace rule is
   stated as an implication between such predicates, with explicit half-planes. Complex powers
   `s^w` are Mathlib's principal `cpow`; for `Re s > 0` it satisfies `s^(a+b) = s^a s^b`.
 - **Real and complex parameters.** Diethelm states Theorems 4.3 and 7.2 for real `λ` and
@@ -167,25 +171,19 @@ the same substitution gives `x^(β+μ) Γ(μ)⁻¹ B(β + 1, μ)`, and
 - **Laplace transform of `I^α f`** (`hasLaplace_fractionalIntegral`): for `α > 0`, `Re s > 0`
   and `HasLaplace f s F`, `HasLaplace (I^α f) s (s^(-α) F)` (Diethelm, Theorem 7.1, p. 134, for
   real `s`; Evangelista–Lenzi, (2.28), p. 63).
-- Target in prose: the complex power rule `HasLaplace (t ↦ t^(w−1)) s (Γ(w) s^(−w))` for
-  `Re w > 0` and `Re s > 0` (Diethelm, Example D.1 (b), p. 231, for real `w` and `s`). Route: both
-  sides are analytic in `s` on the half-plane and agree for real `s > 0` by
-  `Complex.integral_cpow_mul_exp_neg_mul_Ioi`.
-- Target in prose: the Laplace rule for derivatives. If `f` is continuous on `[0, ∞)` with
-  derivative `f′` at every `t > 0`, `HasLaplace f s F` and `t ↦ e^(−st) f′(t)` is integrable on
-  `(0, ∞)`, then `HasLaplace f′ s (s F − f(0))` (Diethelm, Theorem D.11 (d), p. 231). Route:
-  `(e^(−st) f(t))′ = e^(−st) f′(t) − s e^(−st) f(t)` is integrable on `(0, ∞)`, so `e^(−st) f(t)`
-  has a limit at `∞`, which is `0` because `e^(−st) f` is integrable
-  (`MeasureTheory.tendsto_zero_of_hasDerivAt_of_integrableOn_Ioi`); integrate by parts
-  (`MeasureTheory.integral_Ioi_mul_deriv_eq_deriv_mul`).
+- Consumed, not restated: the complex power rule
+  `∫₀^∞ t^(w−1) e^(−st) dt = Γ(w) s^(−w)`, absolutely convergent, for `Re w > 0` and `Re s > 0`,
+  is [AnalyticNumberTheoryPartII][ant2] §4.5c (there `Γ(w) exp(−w Log s)`, which is `Γ(w) s^(−w)`
+  with Mathlib's principal `cpow`); the rule for derivatives, `HasLaplace f′ s (s F − f(0))` for
+  `f` continuous at `0` from the right and differentiable on `(0, ∞)` with `HasLaplace f s F` and
+  `t ↦ e^(−st) f′(t)` integrable on `(0, ∞)`, is ArithmeticDirichletSeriesPartII §0.1a.
 
 *Proof route.* `I^α f` is the convolution on `(0, ∞)` of `f` with `g(t) = t^(α−1)/Γ(α)`, whose
 Laplace transform is `s^(−α)` for `Re s > 0`. Tonelli applied to `e^(−t Re s) |f| * g` gives
 the integrability, and Fubini on `0 < u < t` gives the value.
 
-*Needs:* 1.1, the complex power rule above; Mathlib Fubini, integration by parts on `(0, ∞)`,
-`Complex.integral_cpow_mul_exp_neg_mul_Ioi` (real `s` only) and the identity theorem for analytic
-functions.
+*Needs:* 1.1; AnalyticNumberTheoryPartII §4.5c; ArithmeticDirichletSeriesPartII §0.1; Mathlib
+Fubini–Tonelli.
 
 **Checks.**
 
@@ -203,11 +201,6 @@ functions.
 - The Laplace rule at `α = 0.4`, `f = cos`, `s = 1.5 + 0.8i`: `𝓛[I^α cos](s)`, by quadrature of
   `e^(−st) I^α cos(t)` over `(0, ∞)` with `I^α cos` from the incomplete Gamma function, and
   `s^(−0.4) s/(s² + 1)` are both `0.3492381997… − 0.1684997980…i`.
-- The Laplace rule for derivatives at `f = cos`, `s = 1.5 + 0.8i`: `𝓛[−sin](s)` and
-  `s 𝓛[cos](s) − 1` are both `−0.2076025485… + 0.1908988952…i`. Negative control: without the
-  term `− f(0)` the right side is `0.7923974515… + 0.1908988952…i`.
-- `HasLaplace (fun _ ↦ 1) s (1/s)` for `Re s > 0`: at `s = 1.5 + 0.8i` the integral and `1/s` are
-  both `0.5190311419… − 0.2768166090…i`.
 - `HasLaplace (t ↦ e^(t/2)) s (1/(s − 1/2))` for `Re s > 1/2`: at `s = 1.5 + 0.8i` both are
   `0.6097560976… − 0.4878048780…i`.
 - Negative control for the half-plane: for `f(t) = e^(2t)` and `s = 1.5 + 0.8i` the formula
@@ -217,8 +210,9 @@ functions.
 
 ### Dependencies
 
-Mathlib's Fubini–Tonelli, dominated convergence, integration by parts on `(0, ∞)`, the Beta and
-Gamma integrals.
+Mathlib's Fubini–Tonelli, dominated convergence, the Beta and Gamma integrals;
+ArithmeticDirichletSeriesPartII §0.1 (the predicate `HasLaplace`) and AnalyticNumberTheoryPartII
+§4.5c (the complex power rule).
 
 ## Layer 2: The Riemann–Liouville derivative
 
@@ -349,11 +343,13 @@ Taylor's formula.
   p. 338, case `m = 1`).
 
 *Proof route.* By §3.1, `D_*^α f = I^(m−α) f^(m)`, so §1.3 gives `s^(α−m) 𝓛[f^(m)]`, and the
-Laplace rule for derivatives of §1.3, applied `m` times,
-gives `s^m F − ∑ s^(m−1−k) f^(k)(0)`. For `α = m`, `D_*^m f = f^(m)` on `(0, ∞)` and the second
-step alone suffices.
+rule for derivatives of ArithmeticDirichletSeriesPartII §0.1a, applied to `f^(k)` for `k < m`,
+gives `s^m F − ∑ s^(m−1−k) f^(k)(0)`. Its hypotheses hold at each step with `E = ℂ`: `f^(k)` is
+continuous on `[0, ∞)` and has derivative `f^(k+1)` on `(0, ∞)`, and for `Re s > σ` the bound
+`|e^(−st) f^(j)(t)| ≤ e^(−σt) |f^(j)(t)|` makes `e^(−st) f^(j)` integrable for every `j ≤ m`.
+For `α = m`, `D_*^m f = f^(m)` on `(0, ∞)` and the second step alone suffices.
 
-*Needs:* 1.3 (with the Laplace rule for derivatives), 3.1.
+*Needs:* 1.3, 3.1; ArithmeticDirichletSeriesPartII §0.1a.
 
 **Checks.**
 
@@ -374,7 +370,7 @@ step alone suffices.
 
 ### Dependencies
 
-Layers 1 and 2 (with the Laplace rule for derivatives of §1.3); Mathlib's Taylor formula and
+Layers 1 and 2; ArithmeticDirichletSeriesPartII §0.1a (§3.3); Mathlib's Taylor formula and
 `iteratedDerivWithin`.
 
 ## Layer 4: The Mittag-Leffler function
@@ -449,13 +445,13 @@ an entire function exists in Mathlib, so the two bounds are stated directly.
   (Gorenflo–Kilbas–Mainardi–Rogosin, Lemma 3.24, p. 49, and (3.7.44), p. 50), the case `β = 1`,
   `μ = α` of the previous headline combined with the first recurrence of §4.1.
 
-*Proof route.* Termwise: the complex power rule of §1.3,
+*Proof route.* Termwise: the complex power rule of AnalyticNumberTheoryPartII §4.5c,
 `∫₀^∞ e^(−st) t^(w−1) dt = Γ(w) s^(−w)` for `Re w > 0`, `Re s > 0`, summed against
 `λ^k / Γ(αk + β)`, gives `∑ λ^k s^(−αk−β) = s^(α−β)/(s^α − λ)`, because `|λ| < |s|^α`. Summability
 uses the same product bound for `|Γ(αk + β)|`. The fractional integral is termwise the
 complex power rule `I^μ t^(w−1) = Γ(w)/Γ(w + μ) x^(w+μ−1)`, the Beta integral at complex `w`.
 
-*Needs:* 1.1, 1.3 (the complex power rule), 4.1; Mathlib's Beta integral
+*Needs:* 1.1, 4.1; AnalyticNumberTheoryPartII §4.5c; Mathlib's Beta integral
 `Complex.Gamma_mul_Gamma_eq_betaIntegral`.
 
 **Checks.**
@@ -727,11 +723,11 @@ in `Suggested.lean` is proved.
 
 Owned here:
 
-- the Riemann–Liouville integral `fractionalIntegral` and the Laplace-transform predicate
-  `HasLaplace` (Conventions), the Riemann–Liouville derivative `riemannLiouvilleDeriv`, the
-  Caputo derivative `caputoDeriv` and the Mittag-Leffler function `mittagLeffler`;
-- the semigroup, continuity, power and Laplace theorems for the Riemann–Liouville integral and
-  the Laplace rule for derivatives (Layer 1);
+- the Riemann–Liouville integral `fractionalIntegral`, the Riemann–Liouville derivative
+  `riemannLiouvilleDeriv`, the Caputo derivative `caputoDeriv` and the Mittag-Leffler function
+  `mittagLeffler`;
+- the semigroup, continuity, power and Laplace theorems for the Riemann–Liouville integral
+  (Layer 1);
 - the calculus of the two derivatives (Layers 2 and 3), the function theory of `E_{α,β}`
   (Layer 4), the linear equations (Layer 5) and complete monotonicity (Layer 6).
 
@@ -742,6 +738,12 @@ Owned here:
   with finite moments and the uniqueness of Laplace transforms of finite measures, Bernstein
   functions, the Bernstein–Widder theorem, and the residue theorem (see *Exact supplier
   contracts*).
+- [ArithmeticDirichletSeriesPartII][ads2] §0.1 owns the Laplace-transform predicate `HasLaplace`
+  with its API, and §0.1a the transform of a derivative; this roadmap uses the predicate (a
+  verbatim local copy in `Suggested.lean`) and owns only the Laplace rules of `I^α` (§1.3), of the
+  Caputo derivative (§3.3) and of `t^(β−1) E_{α,β}(λ t^α)` (§4.3).
+- [AnalyticNumberTheoryPartII][ant2] §4.5c owns the complex Gamma–Laplace integral
+  `∫₀^∞ t^(w−1) e^(−st) dt = Γ(w) s^(−w)`, the complex power rule used in §§1.3 and 4.3.
 - [AsymptoticExpansions](../AsymptoticExpansions/README.md) §9.3 owns the asymptotic expansions of
   `I^μ f(x)` as `x → ∞` (DLMF 2.6.33–2.6.47).
 - [HardyHilbertAndCarlemanInequalities](../HardyHilbertAndCarlemanInequalities/README.md) §2.2
@@ -769,14 +771,6 @@ Owned here:
 
 - `Complex.Gamma_mul_Gamma_eq_betaIntegral` (`Mathlib/Analysis/SpecialFunctions/Gamma/Beta.lean`):
   `Γ(s) Γ(t) = Γ(s + t) B(s, t)` for `Re s, Re t > 0`. Used in §§1.1, 1.2, 4.3.
-- `MeasureTheory.integral_Ioi_mul_deriv_eq_deriv_mul` and
-  `MeasureTheory.tendsto_zero_of_hasDerivAt_of_integrableOn_Ioi`
-  (`Mathlib/MeasureTheory/Integral/IntegralEqImproper.lean`): integration by parts on `(a, ∞)`,
-  and a function with integrable derivative that is itself integrable on `(a, ∞)` tends to `0`
-  at `∞`. Used in §1.3.
-- `Complex.integral_cpow_mul_exp_neg_mul_Ioi`
-  (`Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean`): `∫₀^∞ t^(a−1) e^(−rt) dt = Γ(a) r^(−a)`
-  for complex `a` with `Re a > 0` and real `r > 0`. Used in §1.3.
 - `Complex.Gamma_neg_nat_eq_zero` (`Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean`): the value
   `0` at the poles. Used in §§2.1, 4.1.
 - `Real.convexOn_log_Gamma` (`Mathlib/Analysis/SpecialFunctions/Gamma/BohrMollerup.lean`) and
@@ -829,9 +823,25 @@ Owned here:
   imported): a Laplace transform of a finite measure is continuous completely monotone on
   `(0, ∞)`, and composition with a Bernstein function preserves this. Used in §6.1.
 
-### From other roadmaps
+### From [ArithmeticDirichletSeriesPartII][ads2] §§0.1–0.1a
 
-None. The roadmaps named in *Scope and ownership* bound this one; nothing is consumed from them.
+- **`HasLaplace`** (§0.1): for `f : ℝ → E` with `NormedSpace ℝ E` and `SMul ℂ E`, `s : ℂ`, `z : E`
+  and a measure `μ` with default `volume.restrict (Ioi 0)`, `HasLaplace f s z μ` is the
+  conjunction of the integrability of `t ↦ exp(−s t) • f t` with respect to `μ` and
+  `∫ exp(−s t) • f t ∂μ = z`. `Suggested.lean` carries a verbatim local copy. Used in §§1.3, 3.3,
+  4.3.
+- **The transform of a derivative** (§0.1a): for a complex Banach space `E`,
+  if `f` is continuous at `0` from the right, `f` has derivative `f′(t)` at every `t > 0`,
+  `HasLaplace f s z` and `t ↦ e^(−st) • f′(t)` is integrable on `(0, ∞)`, then
+  `HasLaplace f′ s (s • z − f(0))`, for every complex `s`. Used in §3.3 with `E = ℂ`.
+
+### From [AnalyticNumberTheoryPartII][ant2] §4.5c
+
+- **The complex Gamma–Laplace integral**: for `Re w > 0` and `Re s > 0`,
+  `∫₀^∞ t^(w−1) e^(−st) dt = Γ(w) exp(−w Log s)`, absolutely convergent, with the principal
+  logarithm. Used in §1.3 for the kernel `t^(α−1)/Γ(α)` and termwise in §4.3.
+
+The other roadmaps named in *Scope and ownership* bound this one; nothing is consumed from them.
 
 ## Beyond this roadmap (a roadmap for a roadmap; do not implement)
 
@@ -866,7 +876,7 @@ None. The roadmaps named in *Scope and ownership* bound this one; nothing is con
   Example 3.1, p. 49; Definition 3.2 and Theorem 3.1, p. 50; Lemma 3.4 and Theorem 3.7, p. 53;
   Theorem 3.8, p. 54; Definition 4.2, p. 67; Theorem 4.1, p. 68; Theorem 4.3, p. 70; Theorem 4.5,
   p. 72; Lemma 6.2, p. 86; Theorem 6.5, p. 93; Theorem 7.1, p. 134; Theorem 7.2 and Remark 7.1,
-  p. 135; the display preceding (7.4), p. 136; Example D.1 (b), p. 231.
+  p. 135; the display preceding (7.4), p. 136.
 - R. Gorenflo, A. A. Kilbas, F. Mainardi and S. V. Rogosin, *Mittag-Leffler Functions, Related
   Topics and Applications*, Springer Monographs in Mathematics, Springer, Berlin, 2014. Used:
   Proposition 3.1, p. 19; (3.7.7), p. 41; §3.7.2, p. 47; Proposition 3.23 and
@@ -889,3 +899,5 @@ None. The roadmaps named in *Scope and ownership* bound this one; nothing is con
   §3.7.2, p. 47.
 
 [idl]: ../InfinitelyDivisibleLawsAndTriangularArrays/README.md
+[ads2]: ../ArithmeticDirichletSeriesPartII/README.md#01-the-one-sided-laplace-transform
+[ant2]: ../AnalyticNumberTheoryPartII/README.md
