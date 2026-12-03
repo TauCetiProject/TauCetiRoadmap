@@ -1,8 +1,8 @@
 # Roadmap: spline approximation and total positivity
 
 **Summary.** This roadmap builds the approximation theory of univariate splines on arbitrary knot
-sequences on top of the B-splines, their dual functionals and the Schoenberg–Whitney theorem of
-the roadmap SplinesAndMultiresolution. Its theorems are these.
+sequences on top of the B-splines, Marsden's identity and the Schoenberg–Whitney theorem of the
+roadmap SplinesAndMultiresolution. Its theorems are these.
 
 - *Knot insertion* (Boehm). Inserting a knot `u ∈ [t l, t (l + 1))` writes every B-spline of
   degree `k` as `ω_j N'_j + (1 − ω_{j+1}) N'_{j+1}` in the B-splines `N'` of the refined
@@ -27,8 +27,9 @@ the roadmap SplinesAndMultiresolution. Its theorems are these.
 - *Jackson estimates without a mesh ratio* (de Boor–Fix; Schumaker). For `f ∈ W^{j,p}[a, b]`,
   `1 ≤ j ≤ k + 1`, `1 ≤ p ≤ ∞`, some spline `S` of degree `k` satisfies
   `‖(f − S)^{(r)}‖_p ≤ C h^{j−r} ‖f^{(j)}‖_p` for all `r < j`, `h` the largest knot spacing in
-  `[a, b]`, `C` depending only on `k` and `p`; for continuous `f`,
-  `‖f − S‖_∞ ≤ C ω_{k+1}(f, h)_∞`.
+  `[a, b]`, `C` depending only on `k` and `p`; for `f ∈ Lᵖ[a, b]`, `1 ≤ p ≤ ∞`, some spline `S`
+  satisfies `‖f − S‖_p ≤ C ω_{k+1}(f, h)_p`, through the Steklov means that approximate `f` on
+  subintervals by functions of `W^{r,p}` with `‖f − g‖_p + t^r ‖g^{(r)}‖_p ≤ C ω_r(f, t)_p`.
 - *Natural and smoothing splines of order m* (Schoenberg, de Boor; Kimeldorf–Wahba). For
   `m ≤ n` distinct sites in `[a, b]`, the natural spline of degree `2m − 1` through given data
   uniquely minimizes `∫_a^b (g^{(m)})²` among interpolants in `W^{m,2}[a, b]`. For weights
@@ -53,17 +54,16 @@ splines; this roadmap uses its B-spline definition verbatim and its §§1.2–1.
 as proof steps. [ClassicalApproximationSpaces][cas] owns moduli of smoothness, Whitney's inequality
 (CA-A08, CA-A09) and spline approximation on dyadic meshes (CA-E02–CA-E06); its modulus on an
 interval enters §5.3; its dyadic `Lᵖ` stability (CA-E03) is, for `p ≥ 1`, the dyadic case of
-§4.1, and its dyadic Jackson inequality (CA-E04) at `p = ∞` is the dyadic case of §5.3; neither is
-restated. [MathematicalStatisticsNonparametric][msn] §5.8 owns the cubic smoothing spline with
+§4.1, and its dyadic Jackson inequality (CA-E04) is, for `p ≥ 1`, the dyadic case of §5.3; neither
+is restated. [MathematicalStatisticsNonparametric][msn] §5.8 owns the cubic smoothing spline with
 unit weights, its matrix form and cross-validation. The theorems of Layer 6 treat every order `m`,
 positive weights and sites anywhere in `[a, b]`, and so generalize that section's existence and
 natural-form statements (`m = 2`, unit weights, interior sites) and the natural case of the
 minimum-curvature theorem of SplinesAndMultiresolution §4.2; those are not separate targets here
 (Scope). The roadmap TotalNonnegativityAndBidiagonalFactorization owns the Desnanot–Jacobi
-identity (its §1.3) and the variation-diminishing property of totally nonnegative square
-matrices. This roadmap uses neither: total positivity and variation diminution of B-spline
-expansions are proved here by knot insertion, and the three-term identity in the route of §2.2 is
-derived from Tau Ceti's Jacobi complementary-minor theorem.
+identity (its §1.3), which the route of §2.2 uses, and the variation-diminishing property of
+totally nonnegative square matrices, which is not used: total positivity and variation
+diminution of B-spline expansions are proved here by knot insertion.
 
 [Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
 `sorry`, the headlines below that carry a Lean name, each with every conclusion this README
@@ -80,11 +80,12 @@ their Lean names, a source locator for a headline that restates a source result 
 for a corollary or adaptation, a *Needs:* line, and Checks, which are sanity checks of the key
 definitions and theorems. Layer 1 rests on SplinesAndMultiresolution §2.1 (the recurrence) and
 Mathlib's `List.signVariations`. Layer 2 uses Layer 1, SplinesAndMultiresolution §§2.2, 3.3 and
-Tau Ceti's Jacobi complementary-minor theorem.
+TotalNonnegativityAndBidiagonalFactorization §1.3.
 Layer 3 uses Layers 1–2 and SplinesAndMultiresolution §§2.2, 2.4. Layer 4 uses
 SplinesAndMultiresolution §§1.1, 1.3, 2.1–2.4 and is independent of Layers 1–3. Layer 5 uses
-Layer 4, SplinesAndMultiresolution §3.2, PolynomialInterpolationAndBestApproximation §4.3 and
-ClassicalApproximationSpaces CA-A03, CA-A08, CA-A09. Layer 6 uses SplinesAndMultiresolution
+Layer 4, SplinesAndMultiresolution §3.2, PolynomialInterpolationAndBestApproximation §4.3,
+ClassicalApproximationSpaces CA-A03, CA-A08, CA-A09 and Mathlib's fundamental theorem of
+calculus and Tonelli's theorem. Layer 6 uses SplinesAndMultiresolution
 §§1.2–1.3, 2.1–2.3 and Mathlib's interval integral and `Lᵖ` spaces, and none of
 the earlier layers. There are no dependency cycles between layers.
 
@@ -164,9 +165,10 @@ the earlier layers. There are no dependency cycles between layers.
 - On the knots `0, 1, 2, 3, …`, degree `2`, inserting `u = 5/2` with `l = 2`: the weights are
   `1, 3/4, 1/4, 0, 0` for `j = 0, …, 4`, and at `x = 9/4`, `N_0 = 9/32` equals
   `1 · N'_0 + (1 − 3/4) N'_1 = 1/12 + (1/4)(19/24)`.
-- Exact check (rational arithmetic) on 300 random integer knot sequences in `[0, 6]` with repeated
-  knots, degrees `0` to `3`, every index and the sites `p/4`, `−4 ≤ p < 30`: the identity holds in
-  all 73644 cases.
+- Exact check (rational arithmetic) on every nondecreasing knot list `t 0, …, t 5` with entries in
+  `{0, 1, 2, 3}` (extended constantly to the right), degrees `0` to `3`, every `l < 5` with
+  `t l < t (l + 1)`, `u = t l + (q/4)(t (l + 1) − t l)`, `q ≤ 3`, every `j ≤ 5` and the sites
+  `p/4`, `−2 ≤ p ≤ 14`: the identity holds in every case.
 - Negative control: the denominator `t (j + k + 1) − t j` in place of `t (j + k) − t j` gives
   `23/48` instead of `9/32` in the example above.
 - Negative control for `insertKnot`: the index `l` must locate `u`. Inserting `5/2` with `l = 1`
@@ -190,8 +192,7 @@ the earlier layers. There are no dependency cycles between layers.
 - `c = (1, −1)`, `ω = 1/2`: `d = (1/2, 0, −1/2)`, one sign change on each side.
 - Negative control: `ω = 2` is outside `[0, 1]`; for `c = (1, 1)` it gives `d = (2, 1, −1)`, with
   one sign change against none.
-- Exact check on 20000 random vectors of length at most `7` and weights in `{0, 1/4, …, 1}`: no
-  failure.
+- Exact check on every `c ∈ {−1, 0, 1}^n`, `n ≤ 4`, with weights in `{0, 1/2, 1}`: no failure.
 
 ## Layer 2: total positivity of the collocation matrix
 
@@ -217,8 +218,9 @@ the earlier layers. There are no dependency cycles between layers.
 
 - Knots `0, 1, 2, …`, degree `1`, indices `ν = (0, 2)` (not consecutive), sites `(1/2, 5/2)`:
   the matrix is `diag(1/2, 1/2)`, of determinant `1/4`.
-- Exact check on 1500 random configurations (degrees `0` to `3`, repeated knots, `p ≤ 4`, sites
-  increasing or with repetitions, indices arbitrary increasing): no negative determinant.
+- Exact check on the knot lists of §1.1, degrees `0` to `2`, `p ≤ 3`, every increasing `ν` with
+  entries below `5` and every nondecreasing choice of sites from `{0, 1/2, …, 3}`: no negative
+  determinant.
 - Negative control: the decreasing sites `(5/2, 1/2)` with `ν = (0, 2)` give determinant `−1/4`;
   the sites must be nondecreasing.
 
@@ -232,25 +234,23 @@ the earlier layers. There are no dependency cycles between layers.
   nonzero exactly when the diagonal is (SplinesAndMultiresolution §3.3) and nonnegative by §2.1; a
   gap is closed by the three-term identity of [S, Remark 3.2, pp. 105–106] for an `(r + 1) × r`
   matrix, as on [S, p. 170], whose other terms are positive by induction. That identity is the
-  Desnanot–Jacobi identity for the square matrix obtained by adjoining a unit column;
-  Desnanot–Jacobi in turn is Tau Ceti's Jacobi complementary-minor theorem
-  `Matrix.det_mul_det_submatrix_adjugate` for a `2 × 2` minor of the adjugate, divided by the
-  determinant as an identity of polynomials in the entries. If a diagonal entry vanishes, the matrix
+  Desnanot–Jacobi identity of TotalNonnegativityAndBidiagonalFactorization §1.3 (over any
+  commutative ring, here `ℝ`) for the square matrix obtained by adjoining a unit column, expanded
+  along that column. If a diagonal entry vanishes, the matrix
   splits into blocks with a zero block [S, proof of Thm 4.61, p. 166].
 - **Checkerboard inverse** (no Lean name). A nonsingular collocation matrix at increasing sites
   has an inverse whose entries alternate in sign along rows and columns [DL, Ch. 5, p. 165].
   Route: Cramer's rule with §2.1.
 
-*Needs:* §2.1; SplinesAndMultiresolution §§2.2, 3.3; Tau Ceti
-`Matrix.det_mul_det_submatrix_adjugate`; Mathlib `Matrix.det`.
+*Needs:* §2.1; SplinesAndMultiresolution §§2.2, 3.3; TotalNonnegativityAndBidiagonalFactorization
+§1.3; Mathlib `Matrix.det`.
 
 **Checks.**
 
 - Knots `0, 1, 2, 3, 4`, degree `1`, `ν = (0, 1)`, sites `(5/2, 11/4)`: `N_0(5/2) = 0`, the rows
   are `(0, 1/2)` and `(0, 1/4)`, and the determinant is `0`.
-- Exact check: 800 random trials with each site inside the support of its B-spline give 480
-  positive minors, all positive as predicted; on the 1500 configurations of §2.1 with strictly
-  increasing sites the criterion holds in every case.
+- Exact check on the configurations of §2.1 with strictly increasing sites: the minor is positive
+  exactly when the diagonal is, in every case.
 - Negative control: the equal sites `(3/2, 3/2)` with `ν = (0, 1)` on the knots `0, 1, 2, …`,
   degree `1`, have positive diagonal entries `1/2` and determinant `0`; the sites must be
   strictly increasing.
@@ -277,8 +277,9 @@ the earlier layers. There are no dependency cycles between layers.
 
 - Knots `0, …, 6`, degree `2`, `c = (1, −1, 1, −1)`: on the sites `p/4`, `0 ≤ p ≤ 24`, the values
   have `3` sign changes, as many as `c`.
-- Exact check on 1500 random configurations (degrees `0` to `3`, repeated knots, coefficients in
-  `{−3, …, 3}`, up to `8` sites): no failure.
+- Exact check on the knot lists of §1.1, degrees `0` to `3`, the `5 − k` B-splines of degree `k`,
+  every `c ∈ {−1, 0, 1}^{5−k}` and the sites `p/4`, `−1 ≤ p ≤ 13` (hence every increasing subset
+  of them): no failure.
 - Negative control: sites must be increasing. For `c = (1, 1, −1, −1)` on the same knots the
   values at `1, 5, 2` are `1/2, −1/2, 1`, with `2` sign changes against `S⁻(c) = 1`; at `1, 2, 5`
   there is `1`.
@@ -300,8 +301,8 @@ the earlier layers. There are no dependency cycles between layers.
 
 - Knots `0, …, 6`, degree `2`, `c = (1, −1, 1, −1)`: the values at `1, 5/2, 7/2, 5` are
   `1/2, −1/2, 1/2, −1/2`, and `ι = (0, 1, 2, 3)` works, with `N_{ι r}(τ r) = 1/2, 3/4, 3/4, 1/2`.
-- On the 1500 configurations of §3.1, a greedy choice of the indices succeeds for every
-  alternation of the values.
+- On the configurations of §3.1, a greedy choice of the indices succeeds for the maximal
+  alternation of the values at the sites, in every case.
 - `q = 1`: a positive value `s(τ 0) > 0` comes from some `c_i > 0` with `N_i(τ 0) > 0`, since the
   B-splines are nonnegative.
 
@@ -319,8 +320,8 @@ the earlier layers. There are no dependency cycles between layers.
 
 **Checks.**
 
-- Exact check on 500 random knot sequences with nondecreasing coefficients, at `40` points of
-  `[t k, t n)`: no decrease.
+- Exact check on the knot lists of §1.1, degrees `0` to `3`, `n = 5 − k`, every nondecreasing
+  `c ∈ {−1, 0, 1}^n` and the points `q/8` in `[t k, t n)`: no decrease.
 - Negative control: the interval `[t k, t n)` is needed. On the knots `0, …, 6`, degree `2`,
   `c = (−1, −1, −1, −1)` (nondecreasing) gives `s(0) = 0` and `s(1/2) = −1/8`, decreasing on
   `[t 0, t 2)`; with `c = (1, 1, 1, 1)` the spline falls from `1` at `4` to `1/2` at `5`, on
@@ -335,13 +336,16 @@ the earlier layers. There are no dependency cycles between layers.
   `|c_j| ≤ (2k + 3) 9^k h_j^{−1/p} ‖∑_{i<n} c_i N_i‖_{L_p[t j, t (j + k + 1)]}`, with
   `h_j = t (j + k + 1) − t j` [S, Thm 4.41, (4.86), p. 145, with `m = k + 1`; the
   printed constant `(2m + 1) 9^{m−1}` is used, although the proof on p. 147 gives
-  `(2m − 1) 9^{m−1}`]; [DL, Ch. 5, Lemma 4.1, (4.6), p. 145, with an unspecified constant]. The
+  `(2m − 1) 9^{m−1}`, as does (4.99) on p. 148]; [DL, Ch. 5, Lemma 4.1, (4.6), p. 145, with an
+  unspecified constant]. The
   other B-splines may be degenerate: they vanish identically. If `N_j` itself is degenerate the
   bound fails, the right side being `0` (a norm on a
   point). Route [S, (4.87)–(4.92), pp. 145–147]:
   `λ_j f = ∫ f · D^{k+1} ψ_j` up to a sign and scaling, with `ψ_j = G_j φ_j`,
   `φ_j(x) = (x − t (j + 1)) ⋯ (x − t (j + k))/k!` and `G_j` a smooth transition from `0` to `1`
-  across the support. Duality `λ_j N_i = δ_{ij}` comes from the Peano representation of the
+  across the support. These are not the de Boor–Fix functionals of SplinesAndMultiresolution §2.4,
+  which evaluate derivatives at a point and so are not bounded on `Lᵖ`; integrals against
+  `D^{k+1} ψ_j` are. Duality `λ_j N_i = δ_{ij}` comes from the Peano representation of the
   divided difference of the smooth `ψ_j` (SplinesAndMultiresolution §2.3) and the divided
   difference of a polynomial (its §1.3), since on the knots of `N_i` the function `ψ_j` agrees,
   with multiplicities, with `φ_j` (`i > j`), with `0` (`i < j`) or with a polynomial of degree
@@ -353,7 +357,8 @@ the earlier layers. There are no dependency cycles between layers.
   `‖∑ c_j N_j‖_{L_p[t k, t n]} ≤ ‖c‖_{p, coeffMeasure}` and
   `‖c‖_{p, coeffMeasure} ≤ D_k ‖∑ c_j N_j‖_{L_p[t k, t n]}`, with `D_k` depending only on `k` [DL,
   Ch. 5, Thm 4.2, (4.9), p. 145]; [S, Thm 4.42, (4.99), p. 148, for `p = ∞`]. Route: the upper bound
-  by Hölder's inequality, the partition of unity and `∫ N_j = (t (j + k + 1) − t j)/(k + 1)`
+  by Jensen's inequality `|∑ c_j N_j|^p ≤ ∑ |c_j|^p N_j` for the partition of unity and
+  `∫ N_j = (t (j + k + 1) − t j)/(k + 1)`
   (below); the lower bound by the coefficient bound, each point lying in at most `k + 1` supports.
   Degenerate B-splines need no hypothesis: they carry mass `0` in `coeffMeasure`.
 - **Integral of a B-spline** (no Lean name). `∫ N_{j,k} = (t (j + k + 1) − t j)/(k + 1)`
@@ -361,7 +366,8 @@ the earlier layers. There are no dependency cycles between layers.
   `f(y) = y^{k+1}/(k + 1)!`, whose divided difference of order `k + 1` is `1/(k + 1)!` by its
   §1.3; both sides vanish when `t j = t (j + k + 1)`.
 
-*Needs:* SplinesAndMultiresolution §§1.1, 1.3, 2.1–2.4; Mathlib `eLpNorm`, Hölder's inequality.
+*Needs:* SplinesAndMultiresolution §§1.1, 1.3, 2.1–2.4; Mathlib `eLpNorm`, Jensen's inequality,
+the comparison of `Lᵖ` norms on a finite measure.
 
 **Checks.**
 
@@ -376,11 +382,14 @@ the earlier layers. There are no dependency cycles between layers.
   `0, 1, 1 + ε, 2, 3, …` (not clamped), `n = 2`, `c = (1, 1)`: the spline is `1` on
   `[t 1, t 2] = [1, 1 + ε]`, so `‖S‖_1 = ε`, while `‖c‖_1 = 1 + ε/2`; at `ε = 1/100` the ratio is
   `201/2`, unbounded as `ε → 0`.
-- `∫ N = 3/2` for the hat function on the knots `0, 1, 3` (exact); the formula holds on 60 random
-  knot sequences, degrees `0` to `3`.
-- 40 clamped random knot sequences in `[0, 1]` (one to five interior knots on the grid `1/64`),
-  degrees `1` to `3`, coefficients in `{−4, …, 4}`, norms on a grid of 4000 points, `p = 1, 2, ∞`:
-  the upper bound never fails, and the largest ratio `‖c‖/‖S‖` on this sample is `4.41` (`p = 1`).
+- `∫ N = 3/2` for the hat function on the knots `0, 1, 3` (exact); the formula holds exactly for
+  every B-spline of degree `0` to `3` on the knot lists of §1.1.
+- Degree `1`, `p = ∞`, knots clamped on `[0, 1]` with simple interior knots: `S` is piecewise
+  linear with value `c_j` at `t (j + 1)`, so `‖S‖_∞ = max_j |c_j| = ‖c‖_{∞, coeffMeasure}` and both
+  bounds hold with `D_1 = 1` (exact check for interior knots from `{1/4, 1/2, 3/4}` and
+  coefficients in `{−2, …, 2}`).
+- `p = 1` and nonnegative coefficients: the upper bound is an equality,
+  `‖S‖_1 = ∑ c_j ∫ N_j = ‖c‖_{1, coeffMeasure}`, by the integral of a B-spline.
 - Negative control: the weights are needed. Degree `0`, knots `0, 1/100, 1`, `c = (1, 0)`:
   `‖S‖_1 = 1/100`, while the unweighted `ℓ¹` norm of `c` is `1`; as the first interval shrinks no
   constant bounds `‖c‖_1` by `‖S‖_1`.
@@ -409,7 +418,8 @@ the earlier layers. There are no dependency cycles between layers.
 **Checks.**
 
 - Degree `0`: `λ_i f` is the mean of `f` on `[t i, t (i + 1))`; (i) holds, (ii) holds with
-  `C = 1` by Hölder's inequality, and (iii) with `C = 2`.
+  `C = 1` by the comparison `‖f‖_1 ≤ h^{1−1/p} ‖f‖_p` on an interval of length `h`, and (iii) with
+  `C = 2`.
 - Degree `0`, `f(x) = x` on one interval `[0, 1)`: `Q f = 1/2` and
   `‖f − Q f‖_∞ = 1/2 = ‖f − 1/2‖_∞`.
 - Negative control: point evaluations are excluded by (ii) for `p < ∞`: the indicator of a point
@@ -424,12 +434,13 @@ the earlier layers. There are no dependency cycles between layers.
 - **Local approximation** (no Lean name). For `f = taylorRep j α d g` on an interval `I` of
   length `|I|` starting at `α`, the Taylor polynomial of degree below `j` satisfies
   `‖f − P‖_{L_p(I)} ≤ |I|^j ‖g‖_{L_p(I)}/(j − 1)!` [DL, Ch. 7, (7.12), p. 225]. Route: the
-  remainder is at most `|I|^{j−1}/(j − 1)!` times `∫_I |g|`, and Hölder's inequality. This is the
-  one-dimensional case of the Bramble–Hilbert estimate of
+  remainder is at most `|I|^{j−1}/(j − 1)!` times `∫_I |g|`, and
+  `∫_I |g| ≤ |I|^{1−1/p} ‖g‖_{L_p(I)}` (the comparison of `Lᵖ` norms on a finite measure). This
+  is the one-dimensional case of the Bramble–Hilbert estimate of
   [SobolevPolynomialApproximation][spa], Layer 4, which is stated there for weak derivatives; the
   elementary form is used here.
 
-*Needs:* Mathlib `intervalIntegral`, Hölder's inequality.
+*Needs:* Mathlib `intervalIntegral`, the comparison of `Lᵖ` norms on a finite measure.
 
 **Checks.**
 
@@ -450,7 +461,8 @@ the earlier layers. There are no dependency cycles between layers.
   all `r < j` [S, Thm 6.25, (6.49), p. 230, and Cor. 6.26, (6.52), p. 232, with `σ = j`, `q = p`];
   [DL, Ch. 7, Thm 7.3, (7.13), p. 225, the case `j = k + 1`,
   `r = 0`]. No bound on the ratio of knot spacings is
-  assumed. Route [S, pp. 223–230]: coarsen the breakpoints to a 3-quasi-uniform subset whose
+  assumed. The Lean form assumes `a < b`; for `a = b` both sides are norms on a point, which
+  vanish. Route [S, pp. 223–230]: coarsen the breakpoints to a 3-quasi-uniform subset whose
   spacings are comparable with the original maximal spacing [S, Lemma 6.17, (6.35), p. 223]; on the
   clamped knots of the subset apply the quasi-interpolant of §4.2 with the local approximation of
   §5.1 on the `2k + 1` surrounding intervals, summed over the knot intervals, each point lying in at
@@ -473,28 +485,71 @@ the earlier layers. There are no dependency cycles between layers.
 
 ### 5.3 Modulus form
 
-- **Uniform Jackson estimate** (`exists_spline_sup_sub_le_intervalModulus`). There is `C`
-  depending only on `k` such that for knots clamped on `[a, b]`, `h` as in §5.2 and `f`
-  continuous on `[a, b]`, some spline `S = ∑_{i<n} c_i N_i` satisfies
-  `‖f − S‖_{L_∞[a,b]} ≤ C ω_{k+1}(f, h)_{∞,[a,b]}` [S, Thm 6.27, (6.53), p. 232, `p = ∞`];
-  [DL, Ch. 7, Thm 7.3, (7.11), p. 225]. Route: first pass to the simple knots on the distinct
-  breakpoints in `[a, b]`, clamped at `a` and `b` [DL, Ch. 7, (7.4), p. 224], whose B-splines are
-  nondegenerate and span splines of the original knots (SplinesAndMultiresolution §3.2), with the
-  same largest spacing; then on each knot interval, §4.2 (iii) with the
-  polynomial of Whitney's inequality on `I_l = [t (l − k), t (l + k + 1)]`
-  (ClassicalApproximationSpaces CA-A09, taking the real part of its complex polynomial), whose
-  modulus on `I_l` at step `|I_l|/(k + 1)` is at most the modulus on `[a, b]` at that step; since
-  `|I_l| ≤ (2k + 1) h`, the step is below `2h`, and the modulus at `2h` is at most `2^{k+1}`
-  times the modulus at `h` (ClassicalApproximationSpaces CA-A08, with CA-A03 on intervals; when
-  `2h` exceeds `(b − a)/(k + 1)` the modulus is constant beyond that step).
+- **Steklov means** (`exists_taylorRep_eLpNorm_add_le_intervalModulus`). For `r ≥ 1` there is `C`,
+  depending only on `r`, such that for `1 ≤ p ≤ ∞`, `t > 0` and `f ∈ Lᵖ[a, b]` some
+  `g = taylorRep r a d u` with `u ∈ Lᵖ` satisfies
+  `‖f − g‖_{L_p[a, b − r²t]} + t^r ‖u‖_{L_p[a, b − r²t]} ≤ C ω_r(f, t)_{p,[a,b]}`, and some
+  `g = taylorRep r (a + r²t) d u` satisfies the same on `[a + r²t, b]` [S, Lemma 2.66,
+  (2.139)–(2.140), pp. 60–61, with the constants `r^{r+1}` and `r^r (2^r − 1)`, the case `p = ∞`
+  stated for continuous `f`]; [DL, Ch. 6, Thm 2.4, (2.12)–(2.15), p. 177]. This is one direction
+  of the equivalence of the K-functional of `(L_p, W^{r,p})` with the modulus (Johnen), on a
+  subinterval; when `r²t > b − a` the subinterval is empty. Route [S, p. 61]: the Steklov mean
+  `g(x) = ∑_{i=1}^r (−1)^{i+1} C(r, i) ∫_{[0,1]^r} f(x + i t (σ_1 + ⋯ + σ_r)) dσ` uses `f` only
+  on `[a, b]` for `x ≤ b − r²t`. Since `∑_{i=0}^r (−1)^{r−i} C(r, i) f(x + i s) = Δ_s^r f(x)`,
+  `f − g = (−1)^r ∫ Δ^r_{t(σ_1 + ⋯ + σ_r)} f(x) dσ`, with steps at most `rt`; Jensen's inequality
+  for the probability measure `dσ` and Tonelli's theorem give
+  `‖f − g‖_p ≤ ω_r(f, rt)_p ≤ r^r ω_r(f, t)_p` (ClassicalApproximationSpaces CA-A03 on intervals,
+  CA-A08, since `rt ≤ (b − a)/r`). By the fundamental theorem of calculus,
+  `∫_0^1 φ(x + sσ) dσ` has derivative `(φ(x + s) − φ(x))/s` almost everywhere; applied `r` times,
+  `g` is `taylorRep r a d u` with `d_j = g^{(j)}(a)` and
+  `u = ∑_{i=1}^r (−1)^{i+1} C(r, i) (it)^{−r} Δ^r_{it} f`, so
+  `t^r ‖u‖_p ≤ ∑_i C(r, i) i^{−r} ω_r(f, it)_p ≤ (2^r − 1) ω_r(f, t)_p`. The right-hand form uses
+  the backward steps `x − i t (σ_1 + ⋯ + σ_r)`, whose differences have the same norms.
+- **Jackson estimate in the modulus** (`exists_spline_eLpNorm_sub_le_intervalModulus`). For
+  `1 ≤ p ≤ ∞` there is `C` depending only on `k` and `p` such that for knots clamped on
+  `[a, b] = [t k, t n]` with `a < b`, `h` as in §5.2 and `f ∈ Lᵖ[a, b]`, some spline
+  `S = ∑_{i<n} c_i N_i` satisfies `‖f − S‖_{L_p[a,b]} ≤ C ω_{k+1}(f, h)_{p,[a,b]}`
+  [S, Thm 6.27, (6.53), p. 232, `C` depending on `m` and `p`, for continuous `f` when `p = ∞`];
+  [DL, Ch. 7, Thm 7.3, (7.11), p. 225]. For `a = b` both sides vanish. Route, with `r = k + 1`:
+  first pass to the simple knots on the distinct breakpoints in `[a, b]`, clamped at `a` and `b`
+  [DL, Ch. 7, (7.4), p. 224], whose B-splines are nondegenerate and span splines of the original
+  knots (SplinesAndMultiresolution §3.2), with the same largest spacing; let `Q` be the
+  quasi-interpolant of §4.2 and `Ĩ_l = [t (l − k), t (l + k + 1)]`, of length at most
+  `(2k + 1) h`, the window of the knot interval `I_l`; each point lies in at most `2k + 1`
+  windows. If `h ≤ (b − a)/(2 r (r + 1))`, the windows of the knot intervals starting left of the
+  midpoint lie in `[a, b − r²h]` and the others in `[a + r²h, b]`; take the Steklov means `g` of
+  the left and right forms above with `t = h`. On `I_l`,
+  `f − Q f = ((f − g) − Q(f − g)) + (g − Q g)`; by §4.2 (iii) with the polynomial `0` the first
+  term is at most `C ‖f − g‖_{L_p(Ĩ_l)}`, and by §4.2 (iii) with the Taylor polynomial of `g` at the
+  left end of `Ĩ_l` and §5.1 the second is at most `C ((2k + 1) h)^r ‖u‖_{L_p(Ĩ_l)}/k!`. Summing
+  the `p`-th powers over the knot intervals (the maximum for `p = ∞`) gives
+  `‖f − Q f‖_p ≤ C' ω_r(f, h)_p` by the Steklov bound. If `h > (b − a)/(2 r (r + 1))`, take the
+  polynomial `P` of Whitney's inequality on `[a, b]` (ClassicalApproximationSpaces CA-A09, the
+  real part of its complex polynomial) in §4.2 (iii) on every window:
+  `‖f − Q f‖_p ≤ (2k + 1) C ‖f − P‖_p ≤ C' ω_r(f, (b − a)/r)_p`, and with
+  `h' = (b − a)/(2 r (r + 1)) < h`,
+  `ω_r(f, (b − a)/r)_p = ω_r(f, 2(r + 1) h')_p ≤ (2(r + 1))^r ω_r(f, h)_p` (CA-A03 on intervals,
+  CA-A08).
 
-*Needs:* §4.2; SplinesAndMultiresolution §3.2; ClassicalApproximationSpaces CA-A03, CA-A08,
-CA-A09.
+*Needs:* §§4.2, 5.1; SplinesAndMultiresolution §3.2; ClassicalApproximationSpaces CA-A03, CA-A08,
+CA-A09; Mathlib `intervalIntegral.integral_hasDerivAt_right`,
+`MeasureTheory.lintegral_lintegral_swap`, Jensen's inequality.
 
 **Checks.**
 
-- `k = 0`, `f(x) = |x − 1/2|` on `[0, 1]`: `ω_1(f, h)_∞ = h`, and the piecewise constant
-  midpoint values have error `h/2`.
+- Steklov means, `r = 1`, `p = 1`, `f` the indicator of `[1/2, ∞)` on `[0, 1]`, `t ≤ 1/4`:
+  `ω_1(f, t)_1 = t`, `g(x)` is the mean of `f` over `[x, x + t]`, and on `[0, 1 − t]`,
+  `‖f − g‖_1 = t/2` and `t ‖g'‖_1 = t`: the constant `r^r (2^r − 1) = 1` is attained.
+- Steklov means, `r = 2`, `p = ∞`, `f(x) = |x − 1/2|` on `[0, 1]`, `t = 1/20`:
+  `ω_2(f, t)_∞ = 2t`, and `t² ‖g''‖_∞ = 7t/2` on `[0, 1 − 4t]`, below `r^r (2^r − 1) · 2t = 24t`.
+- Negative control for Steklov means: `t > 0` is needed. At `t = 0` the right side is `0`, but
+  for `r = 1` and `f` the indicator of `[1/2, ∞)` on `[0, 1]` no `taylorRep 1 0 d u`, a continuous
+  function, has `‖f − g‖_{L_1[0, 1]} = 0`.
+- `k = 0`, `p = ∞`, `f(x) = |x − 1/2|` on `[0, 1]`: `ω_1(f, h)_∞ = h`, and the piecewise
+  constant midpoint values have error `h/2`.
+- `k = 0`, `p = 1`, `f` the indicator of `[1/2, 1]` on the uniform knots of `[0, 1]` with
+  `h = 1/(2N + 1)`: `ω_1(f, h)_1 = h`, and the best piecewise constant has error `h/2`, on the
+  knot interval that contains `1/2`.
 - Negative control: the order `k + 1` cannot be raised. Piecewise constants (`k = 0`) and
   `f(x) = x`: `ω_2(f, h)_∞ = 0`, while the best piecewise constant error is `h/2 = 1/20` at
   `h = 1/10`.
@@ -628,8 +683,9 @@ Owned here:
   dependence of a divided difference only on the Hermite data at its nodes;
 - de Boor's `Lᵖ` stability for clamped knots, the integral of a B-spline, quasi-interpolants and
   their near-best property;
-- local polynomial approximation in the Taylor representation and Jackson estimates for arbitrary
-  knots, with derivatives and in the uniform modulus;
+- local polynomial approximation in the Taylor representation, Steklov means on subintervals of
+  an interval (one direction of Johnen's equivalence) and Jackson estimates for arbitrary knots,
+  with derivatives and in the modulus, `1 ≤ p ≤ ∞`;
 - natural splines of every order `m`, minimum-norm interpolation, weighted smoothing splines of
   order `m`, their existence, natural form, uniqueness criterion and limits in `λ`.
 
@@ -646,8 +702,9 @@ Not owned:
 - Moduli of smoothness, Whitney's inequality and the dyadic splines with their B-spline basis,
   `Lᵖ` stability, Jackson, inverse and Besov estimates ([ClassicalApproximationSpaces][cas],
   CA-A01–CA-A10, CA-E02–CA-E06). Its CA-E03 stability on dyadic meshes is, for `p ≥ 1`, the dyadic
-  case of §4.1, and its CA-E04 Jackson inequality at `p = ∞` the dyadic case of §5.3; for
-  `1 ≤ p < ∞` CA-E04 is not a case of any target here. Neither is restated.
+  case of §4.1, and its CA-E04 Jackson inequality, for `p ≥ 1`, the dyadic case of §5.3. Neither
+  is restated. Its CA-A07 states the K-functional equivalence on `ℝ^d` and `𝕋^d` only; the
+  Steklov means of §5.3 are the one-sided interval form used here.
 - The representer theorem in a reproducing kernel Hilbert space and the cubic smoothing spline
   with unit weights, its matrix form `(I + α Q R⁻¹ Qᵀ)⁻¹ Y` and cross-validation
   ([MathematicalStatisticsNonparametric][msn] §5.8). `exists_smoothingSpline` and
@@ -661,8 +718,8 @@ Not owned:
   (its §1.3) and the variation-diminishing property of totally nonnegative matrices (the roadmap
   TotalNonnegativityAndBidiagonalFactorization, Layers 1–3), and oscillation matrices with their
   spectral theory (the roadmap OscillationMatricesAndSmallVibrations). This roadmap proves the
-  total positivity of B-spline collocation by knot insertion and uses neither; the three-term
-  identity in the route of §2.2 comes from Tau Ceti's Jacobi complementary-minor theorem.
+  total positivity of B-spline collocation by knot insertion; of these it uses only the
+  Desnanot–Jacobi identity, in the route of §2.2.
 - Bernstein operators, their variation-diminishing property and Pólya–Schoenberg zeros (the
   roadmap PositiveOperatorsAndMuntzTheorems, Layer 3). The Bernstein basis is the B-spline basis
   of the knots `0, …, 0, 1, …, 1`, but the statements there concern the Bernstein operator.
@@ -683,14 +740,17 @@ here.
 
 - `List.signVariations` and its lemmas (Layers 1, 3).
 - `Matrix.det`, `Matrix.IsTotallyNonneg` (Layer 2).
-- `MeasureTheory.eLpNorm`, `MeasureTheory.MemLp`, `intervalIntegral`, Hölder's inequality
-  (`MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ`)
-  (Layers 4–6); `Polynomial`, `ContDiff`, `iteratedDeriv` (Layers 5–6); Fubini's theorem
+- `MeasureTheory.eLpNorm`, `MeasureTheory.MemLp`, `intervalIntegral`, the comparison of `Lᵖ`
+  norms on a finite measure (`MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ`) and
+  Jensen's inequality (`ConvexOn.map_sum_le`) (Layers 4–6); `Polynomial`, `ContDiff`,
+  `iteratedDeriv` (Layers 5–6); the fundamental theorem of calculus
+  (`intervalIntegral.integral_hasDerivAt_right`) and Tonelli's theorem
+  (`MeasureTheory.lintegral_lintegral_swap`) (§5.3); Fubini's theorem
   `MeasureTheory.integral_integral_swap` (§6.2); `Matrix.PosDef` (§6.3).
 
-### From Tau Ceti
+### From the roadmap TotalNonnegativityAndBidiagonalFactorization
 
-- `Matrix.det_mul_det_submatrix_adjugate`, Jacobi's complementary-minor theorem (§2.2).
+- §1.3, the Desnanot–Jacobi identity over a commutative ring (§2.2).
 
 ### From the roadmap SplinesAndMultiresolution
 
@@ -711,13 +771,16 @@ here.
 ### From [ClassicalApproximationSpaces][cas]
 
 - CA-A08, the modulus `intervalModulus` on an interval (verbatim local copy) with CA-A03 on
-  intervals, and CA-A09, Whitney's inequality for `p = ∞` (§5.3).
+  intervals, and CA-A09, Whitney's inequality, for `1 ≤ p ≤ ∞` (§5.3).
 
 ## Beyond this roadmap
 
-- The modulus form of §5.3 for `1 ≤ p < ∞` [S, Thm 6.27, (6.53), p. 232]; [DL, Ch. 7, Thm 7.3,
-  (7.11), p. 225]. Its route needs the equivalence of the K-functional of `(L_p, W^{k+1}_p)` on an
-  interval with the modulus, which no roadmap states on an interval.
+- The forms of §5.2 with the error in `L_q`, `p < q ≤ ∞`, and the factor `h^{j−r+1/q−1/p}`, and
+  with the modulus `ω_{k+1−j}(f^{(j)}, h)_p` in place of `‖f^{(j)}‖_p`
+  [S, Thm 6.25, (6.49), p. 230, and Cor. 6.26, p. 232].
+- The reverse direction of §5.3's Steklov bound, the full equivalence of the K-functional of
+  `(L_p, W^{r,p})` on an interval with the modulus [S, Thm 2.67, (2.143), p. 62], and Whitney's
+  extension theorem [S, Thm 2.70, p. 65].
 - The sign of the Hermite collocation determinant with right derivatives at repeated sites
   [S, Thm 4.67, p. 171] and of its minors with sign factors [S, Thm 4.73, p. 177].
 - The Oslo algorithm for inserting several knots at once, and the convergence of control

@@ -1,5 +1,4 @@
 import Mathlib
-import TauCeti.LinearAlgebra.Matrix.Determinant.Jacobi
 
 /-!
 # Spline approximation and total positivity: target signatures
@@ -17,7 +16,8 @@ expansions (§3.1, `signVariations_bSpline_sum_le` with `S⁻(c) ≤ n − 1`), 
 giving a nonnegative spline (§3.3, nonnegativity of B-splines in SplinesAndMultiresolution §2.2),
 the integral of a B-spline (§4.1, the Peano kernel of SplinesAndMultiresolution §2.3), the
 near-best property of the quasi-interpolant (§4.2, from `exists_quasiInterpolant`) and the local
-Taylor estimate (§5.1, the integral remainder with Hölder's inequality).
+Taylor estimate (§5.1, the integral remainder with the comparison of `Lᵖ` norms on a finite
+measure).
 
 Conventions (README, Conventions). A knot sequence is a monotone `t : ℕ → ℝ`; `bSpline t k i` is
 the right-continuous normalized B-spline of degree `k` with knots `t i, …, t (i + k + 1)`, a
@@ -31,11 +31,13 @@ interval is a verbatim copy of `intervalModulus` of ClassicalApproximationSpaces
 
 Supplier declarations named in the README are pinned by the `#check` lines below: Mathlib's
 `List.signVariations`, `Matrix.IsTotallyNonneg`, `Matrix.det`, `MeasureTheory.eLpNorm`,
-`MeasureTheory.MemLp`, `intervalIntegral`, `Matrix.PosDef`, Hölder's inequality
-`MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ` and Fubini's theorem
-`MeasureTheory.integral_integral_swap`; and Tau Ceti's Jacobi complementary-minor theorem
-`Matrix.det_mul_det_submatrix_adjugate`, from which the route of §2.2 derives the three-term
-determinantal identity.
+`MeasureTheory.MemLp`, `intervalIntegral`, `Matrix.PosDef`, the comparison of `Lᵖ` norms on a
+finite measure `MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ`, Jensen's inequality
+`ConvexOn.map_sum_le`, the fundamental theorem of calculus
+`intervalIntegral.integral_hasDerivAt_right`, Tonelli's theorem
+`MeasureTheory.lintegral_lintegral_swap` and Fubini's theorem
+`MeasureTheory.integral_integral_swap`. The Desnanot–Jacobi identity used in the route of §2.2 is
+that of the roadmap TotalNonnegativityAndBidiagonalFactorization, §1.3.
 -/
 
 #check @List.signVariations
@@ -47,7 +49,9 @@ determinantal identity.
 #check @Matrix.PosDef
 #check @MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ
 #check @MeasureTheory.integral_integral_swap
-#check @Matrix.det_mul_det_submatrix_adjugate
+#check @ConvexOn.map_sum_le
+#check @intervalIntegral.integral_hasDerivAt_right
+#check @MeasureTheory.lintegral_lintegral_swap
 
 noncomputable section
 
@@ -257,16 +261,35 @@ theorem exists_spline_eLpNorm_iteratedDeriv_sub_le (k : ℕ) (p : ℝ≥0∞) (h
             C * ENNReal.ofReal (h ^ (j - r)) * eLpNorm g p (volume.restrict (Icc (t k) (t n))) := by
   sorry
 
-/-- 5.3 Uniform Jackson estimate in the modulus of smoothness of order `k + 1`, for arbitrary
-knots. -/
-theorem exists_spline_sup_sub_le_intervalModulus (k : ℕ) :
+/-- 5.3 Steklov means: on `[a, b − r²t]` (and on `[a + r²t, b]`) a function of the Taylor
+representation of order `r` approximates `f ∈ Lᵖ[a, b]` with
+`‖f − g‖_p + t^r ‖g^{(r)}‖_p ≤ C ω_r(f, t)_{p,[a,b]}`, `C` depending only on `r` (one direction of
+Johnen's equivalence of the K-functional with the modulus). -/
+theorem exists_taylorRep_eLpNorm_add_le_intervalModulus (r : ℕ) (hr : 1 ≤ r) :
+    ∃ C : ℝ≥0, ∀ p : ℝ≥0∞, 1 ≤ p → ∀ a b t : ℝ, 0 < t → ∀ f : ℝ → ℝ,
+      MemLp f p (volume.restrict (Icc a b)) →
+        (∃ (d : ℕ → ℝ) (u : ℝ → ℝ), MemLp u p (volume.restrict (Icc a (b - (r : ℝ) ^ 2 * t))) ∧
+          eLpNorm (fun x => f x - taylorRep r a d u x) p
+              (volume.restrict (Icc a (b - (r : ℝ) ^ 2 * t))) +
+            ENNReal.ofReal (t ^ r) * eLpNorm u p (volume.restrict (Icc a (b - (r : ℝ) ^ 2 * t))) ≤
+          C * intervalModulus p r a b (fun x => (f x : ℂ)) t) ∧
+        (∃ (d : ℕ → ℝ) (u : ℝ → ℝ), MemLp u p (volume.restrict (Icc (a + (r : ℝ) ^ 2 * t) b)) ∧
+          eLpNorm (fun x => f x - taylorRep r (a + (r : ℝ) ^ 2 * t) d u x) p
+              (volume.restrict (Icc (a + (r : ℝ) ^ 2 * t) b)) +
+            ENNReal.ofReal (t ^ r) * eLpNorm u p (volume.restrict (Icc (a + (r : ℝ) ^ 2 * t) b)) ≤
+          C * intervalModulus p r a b (fun x => (f x : ℂ)) t) := by
+  sorry
+
+/-- 5.3 Jackson estimate in the modulus of smoothness of order `k + 1`, for arbitrary knots and
+`1 ≤ p ≤ ∞`. -/
+theorem exists_spline_eLpNorm_sub_le_intervalModulus (k : ℕ) (p : ℝ≥0∞) (hp : 1 ≤ p) :
     ∃ C : ℝ≥0, ∀ (t : ℕ → ℝ) (n : ℕ), IsClamped t k n → t k < t n → ∀ h : ℝ,
       (∀ l, k ≤ l → l < n → t (l + 1) - t l ≤ h) →
-      ∀ f : ℝ → ℝ, ContinuousOn f (Icc (t k) (t n)) →
+      ∀ f : ℝ → ℝ, MemLp f p (volume.restrict (Icc (t k) (t n))) →
         ∃ c : ℕ → ℝ,
-          eLpNorm (fun x => f x - ∑ i ∈ Finset.range n, c i * bSpline t k i x) ∞
+          eLpNorm (fun x => f x - ∑ i ∈ Finset.range n, c i * bSpline t k i x) p
               (volume.restrict (Icc (t k) (t n))) ≤
-            C * intervalModulus ∞ (k + 1) (t k) (t n) (fun x => (f x : ℂ)) h := by
+            C * intervalModulus p (k + 1) (t k) (t n) (fun x => (f x : ℂ)) h := by
   sorry
 
 /-! ## Layer 6: natural splines and smoothing splines of order `m` -/
