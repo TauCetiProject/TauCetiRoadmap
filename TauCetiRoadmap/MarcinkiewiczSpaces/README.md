@@ -1,157 +1,303 @@
 # Roadmap: Marcinkiewicz spaces and the Grothendieck property
 
-**Summary.** Use decreasing rearrangements to build weak Lebesgue and Marcinkiewicz Banach
-spaces and the lattice criteria that determine when they are Grothendieck. A Banach space is
-Grothendieck if every weak-star convergent sequence in its dual converges weakly to the same
-limit. For a positive, concave gauge on the positive reals, the criterion on a finite Lebesgue
-interval is a strict lower dilation gap at zero. On the half-line a gap is also needed at
-infinity. A uniform lower dilation gap gives sufficiency on any sigma-finite measure space,
-including weak Lebesgue spaces with exponent strictly greater than one.
+**Summary.** Build distribution functions and decreasing rearrangements on measure spaces, the
+weak Lebesgue and Marcinkiewicz Banach lattices defined from them, and the Banach lattice
+criteria that decide when these spaces are Grothendieck. A Banach space is Grothendieck if every
+weak-star convergent sequence in its dual converges weakly to the same limit. For a positive,
+concave gauge `ψ`, the Marcinkiewicz space on a finite Lebesgue interval `(0, γ)` is Grothendieck
+exactly when, for some `s > 1`, the lower limit of `ψ(st)/ψ(t)` as `t → 0⁺` is strictly greater
+than one. On the half-line the same lower limit must also be strictly greater than one as
+`t → ∞`. These conditions transfer to every sigma-finite measure space, and they give Lotz's
+theorem that weak `L^p` is Grothendieck for every sigma-finite measure and `1 < p < ∞`.
 
-BanachSpaceTheory supplies weak compactness, the adjoint criterion for weakly compact operators,
-and the dual of the continuous functions on a compact space. NoncommutativeIntegration supplies
-commutative rearrangement and Lorentz interfaces that serve as the starting point for the
-Marcinkiewicz norm. The first two layers develop integrated rearrangements and function spaces.
-The third develops the lattice criteria, and the fourth applies them on Lebesgue intervals and
-transports the result.
+BanachSpaceTheory supplies the bidual and Goldstine's theorem, the Eberlein–Šmulian theorem,
+weakly compact operators and Gantmacher's theorem, and the representation of the dual of `C(K)`
+by regular measures. Mathlib supplies measures, the layer-cake formula, almost-everywhere
+quotients, and normed lattices with a solid norm. The rearrangement built here is the
+commutative case of the generalized singular values of NoncommutativeIntegration.
+
+Layer 1 builds distribution functions and decreasing rearrangements. Layer 2 builds Banach
+function spaces, full symmetry, and the Marcinkiewicz and weak `L^p` spaces. Layer 3 builds
+Grothendieck spaces, the order structure on the dual of a Banach lattice, and the criteria of
+Kühn and Lotz. Layer 4 proves the endpoint criteria on Lebesgue intervals and transfers them to
+sigma-finite measure spaces.
 
 ## Conventions
 
-Write `d_f(a) = μ {x | f(x) > a}` for nonnegative extended-real `f`, and
-`f*(t) = inf {a | d_f(a) ≤ t}` for `t > 0`. For real-valued functions use the absolute value
-before taking the rearrangement. All function spaces use almost-everywhere equivalence.
-For `0 < γ ≤ ∞`, use Lebesgue measure restricted to `(0, γ)` and extend the
-rearrangement by zero beyond its total mass. A gauge `ψ` is real, positive and concave on
-`(0, ∞)`. The Marcinkiewicz norm is
-`sup_{t > 0} (1 / ψ(t)) ∫₀ᵗ f*(u) du`. In this convention the weak `L^p` gauge is
-`ψ(t) = t^(1−1/p)`.
+- Rearrangements act on functions `f : X → ℝ≥0∞`. For a real-valued `f` they act on `‖f‖ₑ`.
+  The distribution function is `d_f(s) = μ {x | s < f x}` for `s : ℝ≥0∞`. The decreasing
+  rearrangement is `f*(t) = inf {s | d_f(s) ≤ t}` for real `t`, where `t` is read in `ℝ≥0∞`
+  through `ENNReal.ofReal`. Only `t > 0` is used. Integrals of `f*` are lower Lebesgue
+  integrals over `Ioc 0 t` or `Ioi 0` in `ℝ` with `volume`.
+- A space is *atomless* if every measurable set of positive measure contains a measurable
+  subset of strictly smaller positive measure. This is stronger than Mathlib's `NoAtoms`, which
+  only asks that points be null.
+- All function spaces are subspaces of the almost-everywhere quotient `X →ₘ[μ] ℝ` and carry the
+  pointwise almost-everywhere order.
+- A gauge is a function `ψ : ℝ → ℝ` that is positive and concave on `(0, ∞)`. Only its values
+  on `(0, ∞)` matter, and on a space of finite total mass `γ` only its values on `(0, γ)`
+  matter. The value `ψ(0⁺)` may be positive. The Marcinkiewicz norm is
+  `‖f‖_{M_ψ} = sup_{t > 0} (1 / ψ(t)) ∫₀ᵗ f*(u) du`. Write `M_ψ(s, t) = ψ(st)/ψ(t)`. The weak
+  `L^p` gauge is `ψ(t) = t^(1 − 1/p)`.
+- A *uniform lower gap* means that there are `s > 1` and `c > 1` with `ψ(st) ≥ c ψ(t)` for
+  every `t > 0`. The *gap at zero* means `liminf_{t → 0⁺} M_ψ(s, t) > 1` for some `s > 1`. The
+  *gap at infinity* means `liminf_{t → ∞} M_ψ(s, t) > 1` for some `s > 1`.
+- Banach lattices are real. A real Banach lattice is a complete `NormedAddCommGroup` with a
+  `Lattice` structure, `IsOrderedAddMonoid`, `NormedSpace ℝ`, an ordered scalar action and
+  `HasSolidNorm`. Elements `u` and `v` are disjoint when `|u| ⊓ |v| = 0`. A sequence is
+  disjoint when its terms are pairwise disjoint.
+- The continuous dual is Mathlib's `StrongDual`. Weak and weak-star convergence are
+  convergence in `WeakSpace` and in `WeakDual`.
 
 ## Layer 1: Distribution functions and rearrangements
 
-- Use Tau Ceti's scalar decreasing rearrangement, including its order duality, equimeasurability,
-  integral preservation and almost-everywhere congruence. Use its truncation formula on an
-  s-finite space, which expresses the integral of the rearrangement up to `t > 0` as
-  `inf_{a ≥ 0} (t a + ∫ (f − a)₊ dμ)`. Prove subadditivity of the integrated rearrangement
-  using this formula. See thesis Lemmas 3.17 and 3.26.
-- On an atomless sigma-finite space, for finite `0 < t ≤ μ(X)`, identify the integrated
-  rearrangement up to `t` with the supremum of integrals of `f` over measurable sets of
-  measure `t`. Supply Sierpiński's measurable-subset theorem for the level-set cut.
-  See thesis Proposition 3.24.
-- **Check.** The indicator of a measurable set of finite measure `m` rearranges to the step
-  function equal to one for `0 < t < m` and zero for `t ≥ m`. On a single atom of mass one no
-  measurable set has mass `1/2`, although the integrated rearrangement of the constant one
-  up to `1/2` is `1/2`.
+- Define `d_f` and `f*` as in the Conventions. Prove that `d_f` is antitone and right
+  continuous, that `f*` is antitone and right continuous on `(0, ∞)`, and the duality
+  `f*(t) ≤ s ↔ d_f(s) ≤ t` for every real `t` and every `s : ℝ≥0∞`. Prove monotonicity under
+  almost-everywhere inequality and invariance under almost-everywhere equality. Prove
+  `(f + g)*(s + t) ≤ f*(s) + g*(t)` for `s, t ≥ 0`, `(c f)* = c f*` for finite `c`, and
+  `(f_n)* ↑ f*` when `f_n ↑ f` pointwise. See thesis Definitions 3.7 and 3.10 and
+  Lemmas 3.8, 3.11, 3.13 and 3.18.
+- Prove equimeasurability: for every `s`, the Lebesgue measure of `{t > 0 | s < f*(t)}`
+  equals `d_f(s)`. Deduce `∫_{(0,∞)} f* = ∫ f dμ` for measurable `f` on an s-finite space.
+  See thesis Lemma 3.12.
+- Prove the truncation formula: on an s-finite space, for measurable `f` and `t ≥ 0`,
+  `∫_{(0,t]} f* = inf_{c : ℝ≥0∞} (∫ (f − c) dμ + t c)`, with truncated subtraction. Deduce the
+  subadditivity `∫_{(0,t]} (f + g)* ≤ ∫_{(0,t]} f* + ∫_{(0,t]} g*` for measurable `f` and `g`.
+  See thesis Lemmas 3.17 and 3.26.
+- Define the atomless predicate of the Conventions. Prove Sierpiński's theorem: on an atomless
+  space, a measurable set `C` of finite measure contains, for every `t ≤ μ(C)`, a measurable
+  subset of measure exactly `t`. Prove that on an atomless sigma-finite space, for measurable
+  `f` and `0 ≤ t ≤ μ(X)` finite, `∫_{(0,t]} f*` is the supremum of `∫_A f dμ` over measurable
+  sets `A` of measure `t`. See thesis Proposition 3.24.
+- **Checks.** The indicator of a measurable set of measure `m` rearranges to the indicator of
+  `(0, m)` on `(0, ∞)`: equal to one for `0 < t < m` and to zero for `t ≥ m`. On a single atom
+  of mass one no measurable set has measure `1/2`, although the integrated rearrangement of the
+  constant one up to `1/2` is `1/2`, so the hypothesis that the space be atomless cannot be
+  dropped. The countable–cocountable measure on `ℝ`, with values `0` and `1`, satisfies
+  `NoAtoms` and is not atomless.
 
-## Layer 2: Marcinkiewicz Banach function spaces
+## Layer 2: Banach function spaces and Marcinkiewicz spaces
 
-- Define a function norm on nonnegative measurable functions, with almost-everywhere monotonicity,
-  subadditivity, homogeneity under finite nonnegative scalars, and vanishing exactly on
-  functions that vanish almost everywhere. Formalize the Fatou property as preservation
-  of pointwise suprema of increasing sequences. Construct the corresponding real
-  normed lattice as a subspace of the almost-everywhere quotient and prove completeness under
-  the Fatou property. Define full symmetry by comparison of integrated rearrangements.
-- Show that the Marcinkiewicz norm is fully symmetric, has the Fatou property, and is equivalent
-  under a uniform lower dilation gap to
-  `sup_{t > 0} t f*(t) / ψ(t)`. Here a uniform lower gap means that some `s > 1` and
-  `c > 1` satisfy `ψ(st) ≥ c ψ(t)` for every `t > 0`. Develop the equivalent global lower
-  power estimate and the estimate `∫₀ᵗ ψ(u)/u du ≤ C ψ(t)`. See thesis
-  Definitions 3.1, 3.3, 3.21 and 3.28 and Lemmas 3.4 and 3.29–3.32.
-- Use Tau Ceti's weak Lorentz quasi-norm, `eLorentzNorm` with second exponent `∞`, and its
-  superlevel and rearrangement formulas. For `1 < p < ∞`, identify the finite-norm carrier
-  with the Marcinkiewicz space for the power gauge in the conventions, and compare the two
-  norms explicitly. See thesis Lemma 3.20.
-- **Checks.** For an indicator of measure `m` the weak `L^p` quasi-norm is `m^(1/p)`.
-  The power gauge has a uniform lower gap and the constant gauge has no gap.
+- Define a function norm `ρ` on measurable `f : X → ℝ≥0∞`: `ρ(f) = 0` iff `f = 0` almost
+  everywhere, `ρ(f + g) ≤ ρ(f) + ρ(g)`, `ρ(c f) = c ρ(f)` for finite `c ≥ 0`, and `ρ(f) ≤ ρ(g)`
+  when `f ≤ g` almost everywhere. Say that `ρ` has the Fatou property when `f_n ↑ f` pointwise
+  implies `ρ(f_n) ↑ ρ(f)`. Define `E_ρ(μ)` as the subspace of `X →ₘ[μ] ℝ` of classes `f` with
+  `ρ(‖f‖ₑ) < ∞`, normed by `ρ(‖f‖ₑ)`. Prove that `E_ρ(μ)` is a normed lattice with solid norm
+  and that its elements are finite almost everywhere. Prove that it is complete when `ρ` has
+  the Fatou property. Prove that `E_ρ(μ)` has the countable interpolation property of Layer 3.
+  See thesis Definitions 3.1 and 3.3 and Lemmas 3.2 and 3.4.
+- Say that `ρ` is fully symmetric when `∫_{(0,t]} g* ≤ ∫_{(0,t]} f*` for every `t > 0` implies
+  `ρ(g) ≤ ρ(f)`. A fully symmetric function norm on Lebesgue measure on `(0, γ)` defines a norm
+  on every sigma-finite space of total mass `γ` through `f ↦ ρ(f*)`. Write `E(0, γ)` and `E(μ)`
+  for the resulting spaces. See thesis Definition 3.21.
+- Prove that the Marcinkiewicz norm is a fully symmetric function norm with the Fatou property,
+  so that `M_ψ(μ)` is a Banach lattice. Prove that `‖f‖'_{M_ψ} = sup_{t > 0} t f*(t) / ψ(t)`
+  satisfies `‖f‖' ≤ ‖f‖_{M_ψ}`. Prove that under a uniform lower gap with constants `s` and `c`,
+  `‖f‖_{M_ψ} ≤ ((s − 1) c / (c − 1)) ‖f‖'`. See thesis Definition 3.28 and Lemma 3.31.
+- Develop the gauge conditions. `M_ψ(s, t) ≥ 1` for all `s > 1` and `t > 0`. A uniform lower
+  gap holds iff some `s > 1` has `inf_{t > 0} M_ψ(s, t) > 1`. It holds iff the gap at zero and
+  the gap at infinity hold for a common `s`, and iff there are `C > 0` and `0 < α < 1` with
+  `ψ(λt) ≤ C λ^α ψ(t)` for `0 < λ ≤ 1` and `t > 0`. Under a uniform lower gap,
+  `∫_{(0,t]} ψ(u)/u du ≤ ((s − 1) c / (c − 1)) ψ(t)` for every `t > 0`. Conversely, if this
+  integral is at most `C ψ(t)` for every `t > 0`, then a uniform lower gap holds. See thesis
+  Lemmas 3.29, 3.30 and 3.32.
+- Define the weak `L^p` quasi-norm `‖f‖_{p,∞} = sup_{t > 0} t^(1/p) f*(t)` for `1 < p < ∞`.
+  Prove that it equals `sup_{s > 0} s d_f(s)^(1/p)` and satisfies the quasi-triangle
+  inequality with constant `2^(1/p)`. Prove that for `ψ(t) = t^(1 − 1/p)`,
+  `‖f‖_{p,∞} ≤ ‖f‖_{M_ψ} ≤ (p / (p − 1)) ‖f‖_{p,∞}`, so that the weak `L^p` space is `M_ψ(μ)`
+  with an equivalent norm. See thesis Definition 3.6 and Lemmas 3.9, 3.14 and 3.20.
+- **Checks.** For an indicator of measure `m`, `‖f‖_{p,∞} = m^(1/p)`. The power gauge has a
+  uniform lower gap and the constant gauge has none. For `ψ(t) = min(t, 1)` the gap at zero
+  holds and the gap at infinity fails. For `ψ(t) = 1 + t` the gap at zero fails. On `(0, γ)`
+  with `γ ≤ 1`, `ψ(t) = min(t, 1)` gives `‖f‖_{M_ψ} = ‖f‖_∞`. On `(0, ∞)` it gives a norm
+  equivalent to `max(‖f‖₁, ‖f‖_∞)`. On a finite interval, `ψ(t) = 1 + t` gives a norm
+  equivalent to `‖f‖₁`.
 
-## Layer 3: Grothendieck spaces and real Banach lattices
+## Layer 3: Grothendieck spaces and Banach lattices
 
-- Define the Grothendieck property using sequences in the continuous dual and the weak and
-  weak-star topologies. Prove the equivalent condition that every bounded operator to
-  `c₀` is weakly compact, and prove stability under bounded quotients and complemented
-  subspaces. Derive these using weak compactness and the adjoint criterion from
-  BanachSpaceTheory B2. See thesis Lemma 1.25, Theorem 1.27 and Lemma 1.28.
-- Equip the real continuous dual of a Banach lattice with its positive cone and solid norm
-  via the Riesz–Kantorovich formula. Develop principal ideals with their order-unit norm,
-  Kakutani representation, the norm characterization of abstract L-spaces, and the
-  equivalence between order continuity of the dual norm and weak nullity of bounded
-  disjoint sequences. Establish the Grothendieck property's implication of dual order
-  continuity. See thesis Theorems 2.7 and 2.13–2.14 and Proposition 2.22.
-- Prove the Grothendieck weak-compactness criterion for bounded sets of the dual of `C(K)`
-  in terms of uniform decay on pairwise disjoint norm-one continuous test functions
-  (thesis Theorem 2.24). Prove the almost-order-boundedness characterization of relative
-  weak compactness in abstract L-spaces and the disjoint subsequence dichotomy (Theorem 2.26
-  and Lemma 2.31). Develop Kühn's sufficient condition for weak convergence from testing
-  disjoint sequences, and the dual disjointification result (Theorem 2.21 and Proposition 2.33).
-- Prove Lotz's sufficient condition (thesis Theorem 2.34). Assume countable interpolation
-  and order continuity of the dual norm. A family of positive endomorphisms must preserve
-  disjointness of positive dual elements under precomposition. Require that a fixed positive
-  vector `u₀` can dominate the absolute value of each unit-ball vector after applying some
-  member of the family to `u₀`. Also require that applying an arbitrary sequence of family
-  members to the respective terms of a disjoint sequence in `[0, u₀]` yields an order-bounded
-  sequence.
+- Define the Grothendieck property of a normed space over `RCLike 𝕜` by sequences in
+  `StrongDual 𝕜 E`: weak-star convergence to `x'` implies weak convergence to `x'`. Prove that
+  a Banach space `E` is Grothendieck iff every bounded operator `E → C₀(ℕ, 𝕜)` is weakly
+  compact in the sense of `ContinuousLinearMap.IsWeaklyCompact`. Prove that the Grothendieck
+  property passes from a Banach space to its image under a surjective bounded operator onto a
+  Banach space, and to closed complemented subspaces. Prove that a Banach space is Grothendieck
+  when every sequence of it lies in a closed Grothendieck subspace. See thesis Lemma 1.25,
+  Theorem 1.27, Lemma 1.28, Corollary 1.29 and Lemma 1.30.
+- **Checks.** A reflexive space is Grothendieck. `C₀(ℕ, 𝕜)` is not Grothendieck: the
+  coordinate functionals are weak-star null and not weakly null.
+- Order the dual of a real Banach lattice `E` by its cone of positive functionals, those
+  nonnegative on the positive cone of `E`. Prove that every bounded functional is the
+  difference of two positive ones. Prove the Riesz–Kantorovich formulas
+  `(x' ⊔ y')(u) = sup {x'(v) + y'(u − v) | 0 ≤ v ≤ u}` for `u ≥ 0`, and the corresponding
+  formula for `⊓`. Prove that they make the dual a Dedekind complete Banach lattice with solid
+  dual norm, and that `|x'(u)| ≤ |x'|(|u|)`.
+- Define the countable interpolation property: for an increasing sequence `(u_n)` and a
+  decreasing sequence `(v_n)` with `u_n ≤ v_n` for all `n`, some `w` has `u_n ≤ w ≤ v_n` for
+  all `n`. Say that a Banach lattice has order continuous norm when every downward directed net
+  with infimum zero converges to zero in norm.
+- Define AL-spaces (`‖u + v‖ = ‖u‖ + ‖v‖` for `u, v ≥ 0`) and AM-spaces
+  (`‖u ⊔ v‖ = max(‖u‖, ‖v‖)` for `u, v ≥ 0`). For `u ≥ 0` in a Banach lattice, normed by
+  `‖v‖_u = inf {α > 0 | |v| ≤ α u}`, the principal ideal `{v | ∃ α, |v| ≤ α u}` is an AM-space
+  with order unit `u`. The dual of an AL-space is an AM-space with an order unit, and the dual of
+  an AM-space is an AL-space. Kakutani's representation theorem: an AM-space with order unit
+  `u` is isometrically lattice isomorphic to `C(K, ℝ)` for a compact Hausdorff `K`, by an
+  isomorphism sending `u` to the constant one. See thesis Lemma 2.12 and Theorems 2.13
+  and 2.14.
+- For a Banach lattice `E`, the dual has order continuous norm iff every norm-bounded disjoint
+  sequence in `E` is weakly null. A Grothendieck Banach lattice has a dual with order
+  continuous norm. In particular, in a Grothendieck Banach lattice every norm-bounded disjoint
+  sequence is weakly null. A norm-bounded disjoint sequence in a Banach lattice is weakly null
+  or has a subsequence `(v_n)` with `ε ∑ |a_n| ≤ ‖∑ a_n v_n‖` for some `ε > 0` and all finitely
+  supported real `(a_n)`. See thesis Theorem 2.7, Proposition 2.22 and Lemma 2.31.
+- Grothendieck's criterion: for compact Hausdorff `K`, a bounded set `A` of the dual of
+  `C(K, ℝ)` is relatively weakly compact iff, for every disjoint sequence `(f_n)` of norm-one
+  functions in `C(K, ℝ)`, `sup_{x' ∈ A} |x'(f_n)| → 0`. The Dunford–Pettis criterion in
+  AL-spaces: a nonempty bounded set `A` of an AL-space is relatively weakly compact iff for every
+  `ε > 0` there is `u ≥ 0` with `A ⊆ [−u, u] + ε · ball`. Deduce that, in an AL-space, a sequence
+  of norm-one elements is not relatively weakly compact when it contains `N` pairwise disjoint
+  terms for every `N`. See thesis Theorem 2.24, Theorem 2.26, Lemma 2.27 and Corollary 2.29.
+- Dual disjointification: let `(x'_n)` be a sequence of positive functionals on a Banach lattice
+  `E` that contains `N` pairwise disjoint terms for every `N`. If some `u₀ ≥ 0` and `δ > 0`
+  satisfy `x'_n(u₀) ≥ δ` for every `n`, then there are a subsequence `(x'_{n_m})`, a disjoint
+  sequence `(v_m)` in `[0, u₀]` and `ε > 0` with `x'_{n_m}(v_m) ≥ ε` for every `m`. The proof
+  uses Kakutani's representation of the principal ideal of `u₀`, the AL-space criterion and
+  Grothendieck's criterion. If `(x'_n)` in the dual of a Banach space `E` satisfies
+  `c ∑ |a_n| ≤ ‖∑ a_n x'_n‖` for some `c > 0`, then there is `δ > 0` such that for every finite
+  `F ⊆ ℕ` some `x` of norm one has `x'_n(x) > δ` for all `n ∈ F`. See thesis Lemma 2.32 and
+  Proposition 2.33.
+- Kühn's theorem: a Banach lattice `E` with the countable interpolation property is
+  Grothendieck iff its dual has order continuous norm and every weak-star null disjoint sequence
+  of positive functionals is weakly null. See thesis Theorem 2.21 and de Pagter–Sukochev,
+  Theorem 4.2.
+- Lotz's theorem: let `E` be a Banach lattice with the countable interpolation property whose
+  dual has order continuous norm. Let `G` be a set of positive operators `T : E → E` whose
+  adjoints are lattice homomorphisms of the dual, and let `u₀ ≥ 0` in `E`. Assume that every
+  `u ∈ E` satisfies `|u| ≤ ‖u‖ T u₀` for some `T ∈ G`. Assume that for every disjoint sequence
+  `(u_n)` in `[0, u₀]` and every sequence `(T_n)` in `G` there is `v ≥ 0` with `T_n u_n ≤ v` for
+  all `n`. Then `E` is Grothendieck. See thesis Theorem 2.34, Lotz, Theorem 1, and
+  de Pagter–Sukochev, Theorem 4.3.
 
 ## Layer 4: The endpoint criteria and transfer
 
-- On a finite Lebesgue interval, prove the Grothendieck property iff for some `s > 1`
-  the lower limit of `ψ(st)/ψ(t)` is strictly greater than one as `t` tends
-  to zero from above. On the entire half-line require both the zero and infinity lower
-  limits to be strictly greater than one for a common `s > 1`. Show that in the latter case
-  these gaps imply a uniform lower gap. Use the criterion from Layer 3 for sufficiency
-  and construct bounded disjoint sequences that are not weakly null when the required
-  gap fails. See thesis Theorem 5.5.
-- Prove transport of the Grothendieck property of a fully symmetric Fatou function space
-  on `(0, μ(X))` to its realization on a sigma-finite measure space. Use the
-  classification of atomless sigma-finite standard Borel measures up to null sets,
-  embed into an atomless product space with a contractive averaging projection,
-  and use countably generated factor reduction for testing sequences on an arbitrary
-  sigma-finite measure space. Establish the required isomorphism and projection lemmas
-  along the way. See thesis Theorem 6.4 and Propositions 6.5–6.7.
-- Deduce that a uniform lower gap gives the Grothendieck property for `M_ψ(μ)`
-  for any sigma-finite `μ`, and that weak `L^p(μ)` is Grothendieck for
-  `1 < p < ∞`. See thesis Theorems 4.3 and 6.8 and Corollary 6.9.
+- On `(0, γ)` with Lebesgue measure, for every measurable `f : (0, γ) → (0, ∞)` with `f*`
+  finite on `(0, γ)` and every `a > 1`, there is a measure-preserving bijection `φ` of `(0, γ)` with `a⁻¹ f ≤ f* ∘ φ ≤ a f` almost everywhere.
+  Composition with such bijections preserves rearrangements and gives isometric lattice
+  automorphisms of `M_ψ(0, γ)`. Their adjoints are lattice homomorphisms. See thesis Lemma 4.2.
+- Under a uniform lower gap, the dual of `M_ψ(0, γ)` has order continuous norm for every
+  `0 < γ ≤ ∞`. Apply Lotz's theorem with `u₀(t) = 2t/ψ(t)` and with `G` the composition
+  operators of measure-preserving bijections, and deduce that `M_ψ(0, γ)` is Grothendieck. For
+  `ψ(t) = t^(1 − 1/p)` this shows that weak `L^p(0, γ)` is Grothendieck. See thesis Theorems
+  4.3 and 5.1 and Lotz, Theorem 2.
+- For `γ < ∞`, the gap at zero gives a gauge comparable to `ψ` on `(0, γ)` that has a uniform
+  lower gap, so `M_ψ(0, γ)` is Grothendieck. For `γ = ∞`, the gaps at zero and at infinity
+  give a uniform lower gap. See thesis Lemmas 3.32 and 5.4.
+- Prove necessity. If the dual of `M_ψ(0, γ)` has order continuous norm, then `ψ(0⁺) = 0`,
+  and if moreover `γ = ∞` then `ψ(t) → ∞` as `t → ∞`. Otherwise `M_ψ(0, γ)` contains a
+  disjoint sequence equivalent to the unit vector basis of `ℓ¹`. See thesis Lemma 5.2.
+- For disjoint `h_1, …, h_N` and `τ > 0`, prove
+  `∑ ∫_{(0,τ]} h_n* ≤ ∫_{(0,Nτ]} (∑ h_n)*`, from the truncation formula. For `γ = ∞` with
+  `ψ(0⁺) = 0`, let `P` be the decreasing step function equal on each dyadic interval
+  `(2^k, 2^(k+1)]`, `k ∈ ℤ`, to the slope of `ψ` there. It satisfies `∫_{(0,t]} P ≤ 2ψ(t)` and
+  `∫_{(0,t]} P ≥ ψ(t)/2` for every `t > 0`. If the uniform lower gap fails, then disjoint
+  functions with the same rearrangement as `P` form a bounded disjoint sequence whose convex
+  combinations all have norm at least `1/4`. By Mazur's theorem it is not weakly
+  null, so by Layer 3 the space is not Grothendieck. For `γ < ∞`, run the same argument with
+  translated copies of a profile near zero when the gap at zero fails. See thesis
+  Proposition 5.3 and Lemma 5.4.
+- **Endpoint criteria.** For `0 < γ < ∞`, `M_ψ(0, γ)` is Grothendieck iff the gap at zero
+  holds. `M_ψ(0, ∞)` is Grothendieck iff the gaps at zero and at infinity both hold. See thesis
+  Theorem 5.5 and de Pagter–Sukochev, Theorem 5.6.
+- **Checks.** With `ψ(t) = min(t, 1)` the space on `(0, 1)` is `L^∞(0, 1)`, which is
+  Grothendieck. On `(0, ∞)` the space is `L¹ ∩ L^∞`, which is not Grothendieck. With
+  `ψ(t) = 1 + t` the space on `(0, 1)` is `L¹(0, 1)`, which is not Grothendieck.
+- Measure algebras. For a measure space, the measure algebra is the quotient of the measurable
+  sets of finite measure by null symmetric difference, with the metric `μ(A ∆ B)`. Prove that
+  it is separable when the sigma-algebra is countably generated and the measure is
+  sigma-finite. Prove the classification: an atomless sigma-finite measure space with separable
+  measure algebra has a measure algebra isomorphic, by a measure-preserving Boolean
+  isomorphism, to that of Lebesgue measure on `(0, μ(X))`. See thesis Lemma 6.2 and Theorem
+  6.4.
+- Prove that a measure-preserving Boolean isomorphism between measure algebras induces a
+  lattice isomorphism between the spaces of almost-everywhere finite measurable functions,
+  modulo null functions. The isomorphism maps the class of each level set `{f > a}` to the
+  class of `{T f > a}`, so it preserves distribution functions and rearrangements. It
+  restricts to an isometric lattice isomorphism `E(μ) ≅ E(0, μ(X))` for every fully symmetric
+  `E`. See thesis Lemma 6.5.
+- Prove that for a sigma-finite sub-sigma-algebra `Λ` and a fully symmetric `E(μ)` with the
+  Fatou property, the conditional expectation onto `Λ` is a well-defined positive linear
+  contraction of `E(μ)`. Apply it to `μ × λ` on `X × (0, 1)` and the sub-sigma-algebra of
+  sets `A × (0, 1)`. Then `f ↦ f ⊗ 1` is an isometric lattice embedding of `E(μ)` into
+  `E(μ × λ)` whose range is the range of a positive contractive projection. See thesis
+  Lemma 6.6.
+- **Transfer.** Let `E` be fully symmetric with the Fatou property. If `E(0, γ)` is
+  Grothendieck, then `E(μ)` is Grothendieck for every sigma-finite `μ` with `μ(X) = γ`. First
+  handle atomless spaces with separable measure algebra, by the classification. Then handle
+  spaces with separable measure algebra, as complemented subspaces of `E(μ × λ)`. Finally,
+  every sequence of `E(μ)` lies in `E` of a countably generated sub-sigma-algebra, and the
+  separable reduction of Layer 3 applies. See thesis Proposition 6.7 and de Pagter–Sukochev,
+  Proposition 6.2.
+- **Sigma-finite spaces.** Let `μ` be sigma-finite with `γ = μ(X)`. If the gap at zero holds,
+  and either `γ < ∞` or the gap at infinity holds, then `M_ψ(μ)` is Grothendieck. For
+  `1 < p < ∞`, weak `L^p(μ)` is Grothendieck. See thesis Theorem 6.8 and Corollary 6.9,
+  de Pagter–Sukochev, Theorem 6.3 and Corollary 6.4.
 
 ## Scope and ownership
 
-This roadmap concerns scalar commutative function spaces and the real Banach lattice
-machinery above. BanachSpaceTheory owns the general weak-compactness infrastructure and
-the measure representation of the dual of `C(K)`. NoncommutativeIntegration owns
-generalized singular values and noncommutative Lorentz spaces.
+This roadmap owns distribution functions and decreasing rearrangements of functions on
+measure spaces, the atomless predicate and Sierpiński's theorem, commutative Banach function
+spaces with full symmetry, Marcinkiewicz and weak `L^p` spaces, Grothendieck spaces, and the real
+Banach lattice theory of Layer 3. It works with scalar functions on commutative measure spaces.
+BanachSpaceTheory owns weak topologies, weak compactness, weakly compact operators and the
+measure representation of the dual of `C(K)`. NoncommutativeIntegration owns generalized
+singular values and noncommutative Lorentz spaces. Its identification of `μ_t` with the
+decreasing rearrangement for a commutative algebra uses the rearrangement of Layer 1.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
-Use `MeasureTheory.Measure`, `MeasureTheory.AEEqFun`, `MeasureTheory.Lp`, the layer-cake
-API in `Mathlib.MeasureTheory.Integral.Layercake`, and the Lebesgue measure API.
-Use `WeakSpace`, `WeakDual`, `NormedSpace.Dual`, `ContinuousLinearMap` and
-`HasSolidNorm` for the functional analysis interfaces.
+Use `MeasureTheory.Measure`, `MeasureTheory.SFinite`, `MeasureTheory.SigmaFinite`,
+`MeasureTheory.AEEqFun` (`X →ₘ[μ] ℝ`), `MeasureTheory.lintegral`, the layer-cake API in
+`Mathlib.MeasureTheory.Integral.Layercake`, `MeasureTheory.condExp` and Lebesgue measure
+`volume` on `ℝ`. Use `StrongDual`, `StrongDual.toWeakDual`, `WeakDual`, `WeakSpace`,
+`toWeakSpace`, `ContinuousLinearMap`, `Submodule.ClosedComplemented`,
+`ZeroAtInftyContinuousMap` (`C₀(ℕ, 𝕜)`), `ContinuousMap`, `Lattice`, `IsOrderedAddMonoid` and
+`HasSolidNorm`.
 
 ### From BanachSpaceTheory
 
-Use B1 for bidual evaluation and B2 §2.1 and §2.6 for relative Eberlein–Šmulian
-and the weak compactness of adjoints. Use B5 §5.4 for the regular measure representation
-of the dual of `C(K)`.
+Use B1 §1.2 for the bidual and Goldstine's theorem and §1.3 for the weak and weak-star
+topologies. Use B2 §2.1 for the Eberlein–Šmulian theorem and §2.6 for weakly compact operators
+and Gantmacher's theorem. Use B5 §5.4 for the regular measure representation of the dual of
+`C(K)`.
 
-### From NoncommutativeIntegration and Tau Ceti
+### From Tau Ceti
 
-Use NoncommutativeIntegration §§1.1 and 1.6 for the rearrangement and Lorentz interfaces
-and §2.4 for the commutative interpolation context. Reuse
-`MeasureTheory.Measure.decreasingRearrangement`,
-`decreasingRearrangement_le_iff`, `decreasingRearrangement_congr_ae`,
-`volume_restrict_setOf_lt_decreasingRearrangement` and
-`lintegral_decreasingRearrangement_eq_iInf_lintegral_sub` from
-`TauCeti.MeasureTheory.Function.DecreasingRearrangement` on Tau Ceti main. Use `TauCeti.eLorentzNorm` and
-`TauCeti.MemLorentz` from `TauCeti.MeasureTheory.Function.Lorentz`.
+Use `ContinuousLinearMap.IsWeaklyCompact` and Gantmacher's theorem
+`ContinuousLinearMap.isWeaklyCompact_precomp_iff` from
+`TauCeti.Analysis.Normed.Operator.WeaklyCompact`. Use the Eberlein–Šmulian theorem in
+`TauCeti.Analysis.Normed.Module.WeakSpace.EberleinSmulian`.
 
 ## References
 
-- Pascal van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz
-  spaces*, TU Delft master's thesis (2019), Chapters 1–6.
+- B. de Pagter and F. A. Sukochev, *The Grothendieck property in Marcinkiewicz spaces*,
+  [arXiv:1912.01162](https://arxiv.org/abs/1912.01162). Numbering of version 1: Theorem 4.2
+  (Kühn), Theorem 4.3 (Lotz), Theorem 5.6 (endpoint criteria), Proposition 6.2 (transfer),
+  Theorem 6.3 and Corollary 6.4 (sigma-finite spaces and weak `L^p`).
+- H. P. Lotz, *Weak convergence in the dual of weak `L^p`*, Israel J. Math. 176 (2010),
+  209–220.
+- P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+  master's thesis, TU Delft (2019),
   [TU Delft repository](https://resolver.tudelft.nl/uuid:fbb37593-56dd-46ce-af07-92689af74d77).
-- *The Grothendieck property in Marcinkiewicz spaces*, for the published endpoint
-  characterization. [TU Delft publication record](https://research.tudelft.nl/en/publications/the-grothendieck-property-in-marcinkiewicz-spaces/).
-- Pascal van den Bosch, Lean formalization `GrothendieckMarcinkiewicz`, Lean 4.36.0,
-  revision `6a1a41d04722d2b799692e4abeaa7b1eaf67d9e6`. The two endpoint theorems are
-  `GM.thesis_theorem_5_5_i_iff` and `GM.thesis_theorem_5_5_ii_iff`. The transfer and
-  weak Lebesgue corollary are `GM.thesis_theorem_6_8_general` and
-  `GM.thesis_corollary_6_9_general`.
+  The thesis locators of the layers use its numbering.
+- B. Kühn, *Schwache Konvergenz in Banachverbänden*, Arch. Math. 35 (1980), 554–558,
+  Proposition 1.
+- P. Meyer-Nieberg, *Banach Lattices*, Springer (1991), Theorems 2.4.14 and 5.3.13, for
+  Theorem 2.7 and Kühn's theorem.
+
+## Provenance
+
+A Lean 4 formalization of the thesis by its author, GrothendieckMarcinkiewicz, proves the
+results of Layers 1 to 4 against Mathlib, outside Tau Ceti. It is a cited source, not a
+specification.
