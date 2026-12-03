@@ -731,13 +731,6 @@ Owned here:
 - Formalized in Mathlib and consumed, not restated: the Bernstein basis and its sums, uniform
   convergence of `bernsteinApproximation`, Weierstrass' and Stone–Weierstrass' theorems,
   Descartes' rule of signs, Gram matrices.
-- Formalized in Tau Ceti: the Gram determinant of a family completed by further vectors, as the
-  Gram determinant of the family times that of the projections of the further vectors to the
-  orthogonal complement of its span, and the diagonal of the inverse Gram matrix of a linearly
-  independent family as the reciprocal squared distances of its members from the span of the
-  others. With one further vector the first is the Gram-determinant distance formula of 5.2 in
-  another form (the squared norm of a projection in place of a squared distance); the form of 5.2
-  is the one its route and the Müntz theorems use.
 - [PolynomialInterpolationAndBestApproximation][PIBA] owns the modulus of continuity and its
   scaling inequality (§5.1), Jackson's theorem (§5.2) and Popoviciu's rate
   `‖Bₙ f − f‖ ≤ (3/2) ω(f, 1/√n)` (§5.3). The bound `(5/4) ω(f, 1/√n)` of the Checks of Layer 1
