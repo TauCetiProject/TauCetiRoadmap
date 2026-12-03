@@ -8,6 +8,11 @@ public import TauCeti.Analysis.Contour.Residue.Cycle
 public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField
 public import TauCeti.Analysis.Complex.RiemannSurface.ComplexTorus
 public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Degree
+public import TauCeti.Analysis.Contour.Winding.StarConvex
+public import TauCeti.Analysis.Contour.Winding.Number.Concat
+public import TauCeti.Analysis.Contour.Winding.Number.Segment.Bounds
+public import TauCeti.Analysis.Contour.Winding.Integer
+public import TauCeti.Analysis.Contour.LogDerivFTC
 
 /-!
 # Elliptic functions: Liouville's theorems and the field `ℂ(℘, ℘′)`: target signatures
@@ -22,10 +27,9 @@ unique representatives in a period parallelogram (1.2); the periods of `℘` are
 (1.3); the elliptic functions without zeros and those with the same principal parts (2.1); order `0`
 means constant, the base-point independence of the order and the two kinds of elliptic function of
 order two (2.3); the dimension count for poles of bounded order at given distinct points (3.1); the
-product formula in Weierstrass's `σ` (3.2). The degree `2` of the function field of `ℂ / Λ` over
-`ℂ(P)` (4.4) is not a target: it is formalized in Tau Ceti up to one prose step. The entire case
-of Liouville's first theorem is not a target: it is a composition of two Mathlib lemmas and is
-formalized in Tau Ceti (README 2.1).
+product formula in Weierstrass's `σ` (3.2); the explicit addition theorem for `℘` (4.3); the
+degree `2` of the function field of `ℂ / Λ` over `ℂ(P)` (4.4). The entire case of Liouville's
+first theorem is not a target: it is a composition of two Mathlib lemmas (README 2.1).
 
 The conventions of the README are used throughout. A lattice is a Mathlib `PeriodPair` `L` with
 lattice `L.lattice`. Functions are raw functions `ℂ → ℂ`; an identity between meromorphic
@@ -307,6 +311,7 @@ The Mathlib and Tau Ceti declarations named in the README. -/
 #check @PeriodPair.meromorphic_weierstrassP
 #check @PeriodPair.meromorphic_derivWeierstrassP
 #check @PeriodPair.order_weierstrassP
+#check @PeriodPair.analyticOnNhd_weierstrassP
 #check @PeriodPair.weierstrassP_neg
 #check @PeriodPair.derivWeierstrassP_neg
 #check @PeriodPair.derivWeierstrassP_sq
@@ -334,6 +339,12 @@ The Mathlib and Tau Ceti declarations named in the README. -/
 #check @TauCeti.Contour.residue
 #check @TauCeti.Contour.residue_logDeriv_eq_meromorphicOrderAt
 #check @TauCeti.Contour.classicalResidueTheorem_nullHomologous
+#check @TauCeti.Contour.isNullHomologous_of_starConvex
+#check @TauCeti.Contour.windingNumber_concat
+#check @TauCeti.Contour.windingNumber_segment_interval
+#check @TauCeti.Contour.windingNumber_segment_re_mem_Ioo
+#check @TauCeti.Contour.exists_int_windingNumber_of_closed
+#check @TauCeti.Contour.windingNumber_comp_eq_integral_logDeriv
 #check @TauCeti.RiemannSurface.MeromorphicFunction
 #check @TauCeti.RiemannSurface.MeromorphicFunction.finitePart
 #check @TauCeti.RiemannSurface.MeromorphicFunction.instField
