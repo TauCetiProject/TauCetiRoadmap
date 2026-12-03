@@ -3,9 +3,11 @@
 **Summary.** Let `k` be any field of prime characteristic `p`. The simple
 modules of `k[𝔖_n]` are indexed by partitions of `n` in which each part occurs
 fewer than `p` times. For each such partition `μ`, the simple `D^μ` is the
-quotient of the row Specht module by the radical of its tabloid form. The
-multiplicity of `D^μ` in `S^λ` vanishes unless `μ` dominates `λ`, and is one
-on the diagonal. The same simples are the socles `D_λ` of the `S^λ` with
+quotient of the row Specht module by the radical of its tabloid form.
+For any partition `λ` of `n`, moving its boxes to the tops of their
+`p`-ladders gives its regularization. The simple with this label occurs once in `S^λ`, and
+every constituent label dominates it.
+The same simples are the socles `D_λ` of the `S^λ` with
 `λ_i − λ_(i+1) < p` for all `i`, and `D_λ ≅ D^{λ′} ⊗ sgn`. Two Specht
 modules belong to the same block exactly when their partitions have the
 same `p`-core. If the core has size `n−pw`, the defect groups are the
@@ -47,9 +49,10 @@ weights of Specht modules.
   `D^λ` is its form quotient, defined for every partition and nonzero exactly
   for `p`-regular `λ`. A lower index is the dual one: `S_λ` is the
   contragredient dual of `S^λ`, and `D_λ` is the socle of `S^λ` for
-  `p`-restricted `λ` (§1.5). Each family lists every simple once. These
-  index positions are those of Kleshchev–Nakano and Hemmer–Nakano.
-  Kleshchev–Mathas–Ram use the opposite ones: their row Specht module `S^λ`
+  `p`-restricted `λ` (§1.5). Each family lists every simple once.
+  Kleshchev–Nakano and Hemmer–Nakano use these simple labels.
+  Hemmer–Nakano write `S_λ` for the dual Specht module.
+  In Kleshchev–Mathas–Ram the Specht indices are reversed. Their row Specht module `S^λ`
   is `S_λ` here, and their column Specht module `S_λ` is the row Specht
   module `S^λ` here, named after the row tabloids.
   Decomposition matrices have ordinary labels as rows and nonzero simple
@@ -139,9 +142,9 @@ being orthonormal. A tabloid with two entries of one row in one column of
 `|C_t| = ∏_j λ′_j!` is a nonzerodivisor of `R`, comparing coefficients of
 `{t}` gives `v = v_t e_t`: the sign-isotypic part of `M^λ_R` for `C_t` is
 the line `R e_t`, with generator normalized by coefficient one on the row
-tabloid `{t}`, since only the identity in `C_t` fixes `{t}`. This is the
-only use of characteristic zero. Taking `R = ℤ ⊂ ℂ`, the integral tabloid
-lattice meets the complex sign line in `ℤ e_t`, and the integral Specht
+tabloid `{t}`, since only the identity in `C_t` fixes `{t}`. Over
+`ℤ ⊂ ℂ` the integral tabloid lattice meets the complex sign line in
+`ℤ e_t`, and the integral Specht
 lattice inside its complexification is exactly `ℤ[𝔖_n] e_t`, by the orbit
 description above.
 
@@ -295,10 +298,18 @@ entries of some row of any `ν`-tabloid lie in one column of `t` (James,
 Lemma 4.6), and the pairing-off of §1.1 applies. So the kernel pairs to
 zero with every polytabloid and lies in `(S^λ)⊥`. Both quotients of `M^λ`
 are free of rank `f^λ`. Hence over every commutative ring the cell module
-of `λ` is `S_λ`, the **dual** of the row Specht module. Over a field of
-characteristic `p` deduce, by induction up the dominance order from the
-two unitriangularities, that the cellular simple of `λ` is `D_λ` when `λ`
-is `p`-restricted and zero otherwise.
+of `λ` is `S_λ`, the **dual** of the row Specht module.
+
+Over a field of characteristic `p` write `C_λ` for this cell module and
+`L_μ` for a nonzero cell form quotient. Apply the cellular composition-factor
+bound (Graham–Lehrer, Proposition 3.6). Strictly dominating partitions are
+lower in the supplier’s cell order, so `[C_λ : L_μ] ≠ 0 → μ ⊴ λ`.
+Write `L_μ ≅ D_ν` for its restricted label. It occurs in `C_μ = S_μ`, hence
+`ν ⊴ μ` by the lower-label multiplicities above. It also occurs in
+`C_ν = S_ν`, whose head is `D_ν`, so the cellular bound gives `μ ⊴ ν`.
+Thus `μ = ν`. Since the nonzero cell form quotients exhaust the simples,
+the cell form of `λ` is nonzero exactly for restricted `λ` and then has
+quotient `D_λ`.
 
 **Checks.** At `p = 2`, `S^((1,1))` is the trivial module with zero form
 quotient: `D^((1,1)) = 0`, while `D_((1,1)) = D^((2))`. The cell form
@@ -306,8 +317,12 @@ quotient: `D^((1,1)) = 0`, while `D_((1,1)) = D^((2))`. The cell form
 `p = 3`, `n = 3` the restricted labels are `(2,1)` and `(1,1,1)`. The
 socle of the sum-zero plane is the constant line, so
 `D_((2,1)) = D^((3))`, and `D_((1,1,1)) = D^((2,1))` is the sign line.
-Without the sign twist `D_((2,1))` would be the sign line. For `n = 4`,
-`p = 3` the lower labels `(3,1), (2,2), (2,1,1), (1,1,1,1)` name the same
+In the Murphy cell of `(2,1)` the three row cosets sum to zero because
+their sum is the row symmetrizer of `(3)`. The cell is the three-point
+permutation module modulo constants, with sign socle and trivial head.
+In particular `[S_((2,1)) : D_((1,1,1))] = d_((2,1),(3)) = 1`, while
+`d_((3),(2,1)) = 0`. For `n = 4`, `p = 3` the lower labels
+`(3,1), (2,2), (2,1,1), (1,1,1,1)` name the same
 simples as the upper labels `(3,1), (4), (2,1,1), (2,2)` in that order.
 
 ## Layer 2: Nakayama’s theorem, defect groups and regularization
@@ -458,6 +473,9 @@ has a basis of simultaneous eigenvectors indexed by the standard tableaux
 `j`. Hence for every integer polynomial `f` the characteristic polynomial
 of `f(X_1,…,X_n)` on the lattice of §1.1 is `∏_T (x − f(c_T))`. Reduce it
 modulo `p` for an `f` that is one at `i` and zero elsewhere on `𝔽_p^n`.
+The generalized `1`-eigenspace of `f(X_1,…,X_n)` is exactly `(S^λ)_i` by
+the simultaneous primary decomposition, so its dimension is the
+multiplicity of `1` as a root of the reduced characteristic polynomial.
 
 For `p`-regular `μ` let `a_m(μ)` be the number of nodes of `μ` on ladder
 `m`, and let `i^μ` list the residue `1−m` with multiplicity `a_m(μ)` for
@@ -494,8 +512,9 @@ of `S^μ`, the unitriangularity of §1.4 and the first lemma then give
 This identifies the least constituent label in dominance order even when
 the form quotient of `S^λ` vanishes. The argument uses §§1.1, 1.4 and 2.1
 only. It is the restriction-side form of the proof by `r`-induction of
-projective characters in James–Kerber, 6.3.50–6.3.57, whose 6.3.54 and
-6.3.55 are the two ladder lemmas.
+projective characters in James–Kerber, 6.3.50–6.3.57. The chain bound and
+diagonal uniqueness are the iterated forms of their one-step dominance
+lemma 6.3.54 and unique-predecessor lemma 6.3.55, respectively.
 
 **Checks.** At `p = 3` the bottom node of `(1,1,1)` moves from `(3,1)` to
 `(1,2)`, giving `(2,1)`, and `(2,1,1,1,1,1,1)ʳᵉᵍ = (4,3,1)`. The ladder
@@ -573,8 +592,10 @@ The trivial action of a normal `p`-subgroup on simples is §8.1, also applied
 to the base group in the wreath product.
 [ModularCharactersAndBlocks](../RepresentationTheory/ModularCharactersAndBlocks/README.md)
 
-From ModularCharactersAndBlocksPartII use §6.1 in §2.2 above: the ordinary
-characters of a block form one connected component of the Brauer graph.
+### From ModularCharactersAndBlocksPartII
+
+Use §6.1 in §2.2 above to identify the ordinary characters of a block
+with one connected component of the Brauer graph.
 [ModularCharactersAndBlocksPartII](../ModularCharactersAndBlocksPartII/README.md)
 
 ### From GrothendieckEulerForms
@@ -590,7 +611,9 @@ For the normalization comparison in §2.1, specialize the additive recursion
 of §1.6 at `q = 1`. The classical polynomial, centre and block
 calculations take place in the group algebra. For §1.5 use the cellular
 basis and cell modules of §1.2 and the cellular simples of §1.4, again at
-`q = 1`. The value `q = −1` also has `Q = 1` and differs by the sign twist
+`q = 1`. Apply Graham–Lehrer, Proposition 3.6, to the cell order of §1.2
+to obtain the dominance bound used to identify these simples. The value
+`q = −1` also has `Q = 1` and differs by the sign twist
 of §1.1 there, which would exchange `S_λ` with `S^{λ′}`.
 [TypeAHeckeAlgebras](../TypeAHeckeAlgebras/README.md)
 
@@ -613,7 +636,7 @@ code from these projects. [Ellis](https://github.com/apellis/categorification-le
   module, and Theorem 8.15 for the duality with the transposed shape.
   [Book](https://doi.org/10.1007/BFb0067708)
 - G. James, *On the decomposition matrices of the symmetric groups. II*,
-  J. Algebra **43** (1976), 45–54, for regularization.
+  J. Algebra **43** (1976), 45–54, Theorem A, p. 47, for regularization.
   [Article](https://doi.org/10.1016/0021-8693(76)90143-5)
 - G. James and A. Kerber, *The Representation Theory of the Symmetric
   Group* (1981), §2.7, pp. 76–78, for the abacus, Theorem 6.2.39 for the shape
@@ -622,18 +645,24 @@ code from these projects. [Ellis](https://github.com/apellis/categorification-le
   followed in §2.4.
 - A. Kleshchev and D. Nakano, *On comparing the cohomology of general
   linear and symmetric groups*, Pacific J. Math. **201** (2001), 339–355,
-  §2.1, and D. Hemmer and D. Nakano, *Specht filtrations for Hecke
-  algebras of type A*, J. London Math. Soc. **69** (2004), 623–638, §2.2,
-  for the lower labels `D_λ = soc S^λ` and `S_λ = (S^λ)*`. A. Kleshchev,
+  §2.1, (2.1.1), for the two simple labellings. D. Hemmer and D. Nakano,
+  *Specht filtrations for Hecke algebras of type A*, J. London Math. Soc.
+  **69** (2004), 623–638, §2.2, p. 625, give `D_λ = soc S^λ` and
+  write `S_λ = (S^λ)*`. A. Kleshchev,
   A. Mathas and A. Ram, *Universal graded Specht modules for cyclotomic
-  Hecke algebras*, Proc. London Math. Soc., use the opposite positions.
+  Hecke algebras*, Proc. London Math. Soc., introduction and Theorem 7.25,
+  use the opposite Specht positions after forgetting the grading.
   [Kleshchev–Nakano](https://doi.org/10.2140/pjm.2001.201.339)
   · [Hemmer–Nakano](https://doi.org/10.1112/S0024610704005186)
   · [Kleshchev–Mathas–Ram](https://doi.org/10.1112/plms/pds019)
+- J. J. Graham and G. I. Lehrer, *Cellular algebras*, Invent. Math.
+  **123** (1996), 1–34, Proposition 3.6 for the order on the composition
+  factors of a cell module. [Article](https://doi.org/10.1007/BF01232365)
 - G. E. Murphy, *The idempotents of the symmetric group and Nakayama’s
   conjecture*, J. Algebra **81** (1983), 258–265. C. Ryba, *Stable
-  centres I: wreath products*, §3, especially Theorem 3.15 for the
-  integral centre and residue proof. [Murphy](https://doi.org/10.1016/0021-8693(83)90219-3)
+  centres I: wreath products*, Proposition 3.11 for the triangular
+  class-sum expansion in the integral centre and Theorem 3.15 for the
+  residue proof of Nakayama’s theorem. [Murphy](https://doi.org/10.1016/0021-8693(83)90219-3)
   · [Ryba](https://arxiv.org/abs/2107.03752)
 - M. Wildon, *Vertices of Specht modules and blocks of the symmetric
   group*, Theorems 3.3–3.4 and §6 for the classical block and defect
@@ -646,4 +675,6 @@ code from these projects. [Ellis](https://github.com/apellis/categorification-le
   and the Brauer pairs*, Publ. Math.
   Univ. Paris 7, vol. 25 (1987), 171–189, and M. Broué, *Les `ℓ`-blocs des
   groupes `GL(n,q)` et `U(n,q²)` et leurs structures locales*, Astérisque
-  **133–134** (1986), §2. [Article](https://doi.org/10.4007/annals.2008.167.245)
+  **133–134** (1986), §2, p. 166, Theorem (2.2) and Proposition (2.4).
+  [Chuang–Rouquier](https://doi.org/10.4007/annals.2008.167.245)
+  · [Broué](https://www.numdam.org/item/SB_1984-1985__27__159_0/)
