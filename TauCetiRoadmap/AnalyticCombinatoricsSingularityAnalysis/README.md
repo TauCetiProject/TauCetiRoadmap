@@ -688,14 +688,13 @@ Owned here:
   (Darboux's comparison theorem for circle Laurent coefficients, with finitely many exceptional
   points). Its pole case, the coefficient asymptotics of a function holomorphic on a disc
   punctured at one pole of finite order, is §13.6 with the principal part as comparison function.
-  Both are formalized in Tau Ceti in revisions later than the pinned one, which has only the
-  circle Laurent coefficient with its additivity, Cauchy estimate and independence of the
-  radius. Meromorphic coefficient asymptotics with several poles
-  (Flajolet–Sedgewick, Theorem IV.10, p. 258) are not restated; their polynomial-error form is the
-  case `α ∈ {1, 2, …}` of §3.3.
+  Of this material the pinned Tau Ceti has only the circle Laurent coefficient with its
+  additivity, Cauchy estimate and independence of the radius. Meromorphic coefficient
+  asymptotics with several poles (Flajolet–Sedgewick, Theorem IV.10, p. 258) are not restated;
+  their polynomial-error form is the case `α ∈ {1, 2, …}` of §3.3.
 - The Cauchy–Hadamard formula for the radius of convergence is formalized in Tau Ceti (radius of a
-  power series as a `limsup`), and so is Mathlib's `FormalMultilinearSeries.radius_inv_eq_limsup`
-  for formal multilinear series.
+  power series as a `limsup`), and Mathlib has it for formal multilinear series as
+  `FormalMultilinearSeries.radius_inv_eq_limsup`.
 - Hankel's loop integral for `1/Γ` is owned by
   [SpecialFunctionsGamma](../SpecialFunctionsGamma/README.md) §8.1; Stirling's formula for `n!` is
   Mathlib's; complex Stirling on sectors is owned by
