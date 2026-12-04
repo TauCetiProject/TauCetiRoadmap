@@ -65,8 +65,10 @@ loose arrows to `m` (CartesianDoubleCategories 2.1). The symbol `⊤` with one l
 always a tabulator; with two object subscripts it is the local terminal.
 
 **Regular categories.** A regular category is a category with Mathlib's `CategoryTheory.Regular`
-instance: finite limits and regular epimorphisms stable under pullback. `Sub(A)` is Mathlib's
-`Subobject A`.
+instance: finite limits, a coequalizer for every kernel pair, and regular epimorphisms stable
+under pullback. `Sub(A)` is Mathlib's `Subobject A`.
+
+**Names.** Names in code font that are not Mathlib or Tau Ceti declarations are proposed names.
 
 ## Layer 0: the definition
 
@@ -108,8 +110,9 @@ cartesian equipment is locally posetal in their sense if and only if it is local
 and unit-pure. Unit-purity is therefore not part of the definition here; 1.5 proves this lemma
 and shows that the difference between the two readings is exactly unit-purity.
 
-**API.** `IsDiscrete x`; the class of double categories of relations as a mixin on a flat
-cartesian equipment; discreteness is invariant under isomorphism of objects; the terminal
+**API.** `IsDiscrete x`; the class `IsDoubleCategoryOfRelations D` of double categories of
+relations as a mixin on a flat cartesian equipment; `dupSnd x` and `dupFst x` for `δ₁` and
+`δ₂`; discreteness is invariant under isomorphism of objects; the terminal
 object is discrete; a product of discrete objects is discrete; discreteness transports along
 equivalences of double categories.
 
@@ -160,9 +163,10 @@ that such a functor `F` preserves companions, conjoints, restrictions and extens
 (Equipments 2.5, 3.5), local products and local terminals, the Frobenius equation, and the
 reverse of 1.2: `F (r°) ≅ (F r)°`. Define the 2-category `DblRel` as the full sub-2-category of
 the 2-category of cartesian equipments on the double categories of relations, with cartesian
-double functors and tight transformations. Record the lax variant: a lax double functor that
+double functors and tight transformations. Record the lax variant: a normal lax double functor that
 preserves finite products strictly on objects and tight arrows and whose comparison
-`F m × F n ⇒ F (m × n)` is invertible; the right adjoint `G` of 3.4 is of this kind.
+`F m × F n ⇒ F (m × n)` is invertible. Normality is part of the variant. The right adjoint `G`
+of 3.4 is of this kind when `D` there is cartesian and satisfies conditions 1–3 of 3.4.
 
 **Checks.**
 
@@ -283,7 +287,7 @@ rules above. The source [La22, Proposition 10.3] takes the right-hand side as th
 the reverse and does not verify the identities; this roadmap defines the reverse without
 tabulators and proves the formula.
 
-**API.** The mirror-image composite
+**API.** `cup a`, `cap a` and `reverse r` for `η_a`, `ε_a` and `r°`. The mirror-image composite
 `(λ⁻¹)_! ⊙ (η_a × U_b) ⊙ α_! ⊙ (U_a × (r × U_b)) ⊙ (U_a × ε_b) ⊙ ρ_! : b ⇸ a` is isomorphic
 to `r°`; the transpose `r ↦ r̂ = (r × U_b) ⊙ ε_b` of BicategoriesOfRelations 2.5, with inverse
 built from `η_b`, is an equivalence of
@@ -453,15 +457,23 @@ Throughout this layer `D` is a double category of relations.
 
 Assume `D` has tabulators (CartesianDoubleCategories 2.1). Since `D` is flat, the universal
 property is one-dimensional: tight arrows `t ⟶ ⊤m` correspond bijectively to pairs
-`(u : t ⟶ a, v : t ⟶ b)` for which a cell `U_t ⇒ m` with frames `(u, v)` exists. Prove:
+`(u : t ⟶ a, v : t ⟶ b)` for which a cell `U_t ⇒ m` with frames `(u, v)` exists.
 
-- the legs are jointly monic, and `⟨l, r⟩ : ⊤m ⟶ a × b` is a monomorphism;
+CartesianDoubleCategories 2.1 states, and this section uses without a second proof, that in a
+flat double category the legs of a tabulator are jointly monic, so that
+`⟨l, r⟩ : ⊤m ⟶ a × b` is a monomorphism; that in a precartesian equipment a tabulator of
+`m ∧ n` is a pullback of the tabulators of `m` and `n` over `a × b` and a tabulator of
+`⊤_{a,b}` is `a × b`; and that a tabulator of a restriction `(f, g)^* n` is the limit of the
+diagram `a ⟶ c ⟵ ⊤n ⟶ d ⟵ b`. The targets of this section are the statements specific to a
+double category of relations. Prove:
+
 - `⊤` is a functor `D(a, b) ⥤ MonoOver (a × b)` and descends to a monotone map
-  `⊤ : D(a, b) → Sub(a × b)`;
+  `⊤ : D(a, b) → Sub(a × b)`, which preserves binary meets and the top element by the cited
+  statements;
 - `⊤(U_a)` is `a` with legs `(𝟙, 𝟙)` if and only if the relation `≈` of 1.5 is equality on
   tight arrows with codomain `a`;
-- `⊤(m ∧ n)` is the pullback of `⊤m` and `⊤n` over `a × b`, and `⊤(⊤_{a,b}) ≅ a × b`;
-- `⊤((f, g)^* n)` is the pullback of `⊤n ⟶ c × d` along `f × g`;
+- `⊤((f, g)^* n) ⟶ a × b` is the pullback of `⊤n ⟶ c × d` along `f × g : a × b ⟶ c × d`, from
+  the cited limit formula;
 - `⊤(m°)` is `⊤m` with its two legs exchanged, by the last item of 1.2.
 
 A tabulator is *strong* when `m ≅ l^* ⊙ r_!`, equivalently when the tabulating cell is
@@ -469,7 +481,7 @@ opcartesian (CartesianDoubleCategories 2.2). Lambert [La22, Definition 4.8] call
 equipment *functionally complete* when it has tabulators, every tabulator is strong, and
 `(l_! ⊙ l^*) ∧ (r_! ⊙ r^*) ≅ U_{⊤m}` for every tabulator, which says that `⟨l, r⟩` is an
 inclusion; when `D` is unit-pure with strong tabulators this last clause follows from the
-first item above, by 2.2. CartesianDoubleCategories 2.4 uses the name for strong tabulators
+monicity of `⟨l, r⟩`, by 2.2. CartesianDoubleCategories 2.4 uses the name for strong tabulators
 with jointly monic legs, which `D` has as soon as its tabulators are strong. This is not the
 functional completeness of Carboni and Walters
 [CW, Definition 3.1], which is a condition on a bicategory of relations stated with maps in
@@ -494,21 +506,30 @@ Mathlib `MonoOver`, `Subobject`.
 
 ### 2.2 Inclusions and monomorphisms
 
-Prove:
+CartesianDoubleCategories 2.4 proves, for every unit-pure equipment, that each inclusion
+(Equipments 3.3) is a monomorphism of the tight category, and that with strong tabulators each
+monomorphism is an inclusion. This roadmap does not prove these again. For a double category
+of relations `D` they read:
 
-- if `D` is unit-pure, every inclusion (Equipments 3.3) is a monomorphism of the tight
-  category;
-- if `D` is unit-pure and has strong tabulators, every monomorphism is an inclusion: for a
-  monomorphism `f : a ⟶ b` the tabulator of the kernel `f_! ⊙ f^* : a ⇸ a` has legs `k₁`, `k₂`
-  with `k₁ ≫ f = k₂ ≫ f` by unit-purity, hence `k₁ = k₂`, hence
-  `f_! ⊙ f^* ≅ k₁^* ⊙ k₁_! ≤ U_a`;
-- under the same hypotheses, for a tabulator with legs `l : ⊤m ⟶ a` and `r : ⊤m ⟶ b`,
-  `(l_! ⊙ l^*) ∧ (r_! ⊙ r^*) ≅ U_{⊤m}` in `D(⊤m, ⊤m)`, because the left side is the kernel of
-  the monomorphism `⟨l, r⟩`.
+- if `D` is unit-pure, every inclusion is a monomorphism of the tight category;
+- if `D` is unit-pure and has strong tabulators, the inclusions are exactly the monomorphisms.
 
-The source states the first two with the hypotheses "the unit functor is fully faithful" and
-"tabulators are strong"; the second uses unit-purity as well, and both hypotheses are stated
-here.
+The target specific to this roadmap is the clause of Lambert's functional completeness. Prove:
+if `D` is unit-pure and has strong tabulators, then for a tabulator with legs `l : ⊤m ⟶ a` and
+`r : ⊤m ⟶ b`,
+
+```text
+(l_! ⊙ l^*) ∧ (r_! ⊙ r^*)  ≅  U_{⊤m}        in D(⊤m, ⊤m).
+```
+
+The proof: with `j = ⟨l, r⟩ : ⊤m ⟶ a × b`, the left side is isomorphic to the kernel
+`j_! ⊙ j^*`, because `U_{a × b} ≅ U_a × U_b` (CartesianDoubleCategories 0.1) and a product of
+cartesian cells is cartesian (CartesianDoubleCategories 1.1); `j` is a
+monomorphism by 2.1, hence an inclusion by the cited theorem.
+
+The source [La22, Lemma 4.6] has full faithfulness of the unit functor, which is unit-purity, as
+the hypothesis of both of its parts, and strong tabulators as the additional hypothesis of the
+second; these are the hypotheses of CartesianDoubleCategories 2.4 and of the two items above.
 
 **Checks.**
 
@@ -517,7 +538,8 @@ here.
   equivalence relation to the same set with the total one is a monomorphism and is not an
   inclusion.
 
-*Needs:* 2.1, 1.5; Equipments 3.3; CartesianDoubleCategories 2.3, 2.4. *Reference:*
+*Needs:* 2.1, 1.5; Equipments 3.3; CartesianDoubleCategories 0.1, 1.1, 1.2, 2.3, 2.4.
+*Reference:*
 [La22, Lemma 4.6, Proposition 4.7].
 
 ### 2.3 The subobject comprehension scheme
@@ -531,7 +553,7 @@ connection: `u^* ⊙ v_! ≤ m` if and only if `s ≤ ⊤m`. Prove that the foll
 2. every tabulator is strong, and every monomorphism `⟨u, v⟩ : s ⟶ a × b` is a tabulator of
    `u^* ⊙ v_!`.
 
-`D` has a *subobject comprehension scheme* when these hold. The Galois connection and the
+`D` has a *subobject comprehension scheme* (`HasSubobjectComprehension D`) when these hold. The Galois connection and the
 equivalence of 1 and 2 use only that `D` is a flat equipment with tabulators whose tight
 category has binary products. Prove, under the same hypotheses, that a subobject comprehension
 scheme implies unit-purity: for `f ≈ g : a ⟶ b` one has `g_! ≤ f_!` (1.5); the monomorphisms
@@ -616,7 +638,9 @@ transformations.
 **Checks.**
 
 - For `E = Type u`, under `Types.subobjectEquivSet` the composite is relational composition.
-- `relComp (relId A) R = R = relComp R (relId B)`.
+- For `f : A ⟶ B` and `g : B ⟶ C` the composite of the subobjects `⟨𝟙, f⟩ : A ⟶ A × B` and
+  `⟨𝟙, g⟩ : B ⟶ B × C` is the subobject `⟨𝟙, f ≫ g⟩ : A ⟶ A × C`. This fixes diagrammatic
+  order: with the two factors exchanged the composite is typable only when `A = C`.
 
 *Needs:* Equipments 0.1, 0.3; BicategoriesOfRelations 4.1; Mathlib `CategoryTheory.Regular`,
 `Regular.strongEpiMonoFactorisation`, `Regular.exists_inf_pullback_eq_exists_inf`,
@@ -666,9 +690,10 @@ on the tight category and is `Types.subobjectEquivSet` on loose arrows. The inst
 ### 3.3 Regularity of the tight category
 
 Let `D` be a double category of relations with a subobject comprehension scheme (2.3); in
-particular `D` has tabulators, they are strong, and `D` is unit-pure. The printed statement of
-the source names only "cartesian" as hypothesis; these are the standing hypotheses of its
-section and all of them are used. Prove:
+particular `D` has tabulators, they are strong, and `D` is unit-pure. This differs from the
+printed statement of [La22, Theorem 9.4], which names only "cartesian" as hypothesis: the
+hypotheses here are the standing hypotheses of the section that contains it, and the proof uses
+all of them. Prove:
 
 - the tight category `D₀` has finite limits (2.4);
 - every tight arrow `f : a ⟶ b` factors as a cover followed by an inclusion: the inclusion
@@ -695,22 +720,36 @@ Lemma 10.1].
 Let `D` be a flat double category whose tight category `D₀` is regular. Define on loose arrows
 `F : Rel(D₀) → D`, `F(s) = u^* ⊙ v_!` for a subobject `⟨u, v⟩ : s ⟶ a × b`, when `D` is an
 equipment, and `G : D → Rel(D₀)`, `G(m) = ⊤m`, when `D` has tabulators with `⟨l, r⟩` monic.
-Prove the theorem of Lambert: the identity functor of `D₀` extends to an adjunction
-`F ⊣ G` in which `F : Rel(D₀) ⥤ D` is an oplax double functor and `G` a lax double functor,
-both the identity on objects and tight arrows (Equipments 1.4), if and only if
+Prove the theorem of Lambert in the following form: there is an adjunction `F ⊣ G` in which
+`F : Rel(D₀) ⥤ D` is an oplax double functor and `G : D ⥤ Rel(D₀)` is a normal lax double
+functor, both the identity on objects and tight arrows (Equipments 1.4), if and only if
 
 1. `D` is a unit-pure equipment,
 2. `D` has tabulators and each `⟨l, r⟩ : ⊤m ⟶ a × b` is monic, and
 3. for every regular epimorphism `e` of `D₀` the cell `unitCell e` is opcartesian, that is,
    `e` is a cover.
 
-The source uses the phrase "monic tabulators" both for condition 2 and for the monicity of the
-legs separately; condition 2 is the one that the proof uses. Prove in addition that `F` is
-normal, and that the unit comparison of `G` is invertible exactly by unit-purity.
+In that case `F` and `G` are isomorphic to the functors given on loose arrows by the two
+formulas above, and `F` is normal. This differs from the printed statement of
+[La22, Theorem 6.5], which does not ask that `G` be normal: the necessity of conditions 1–3 is
+[La22, Lemma 6.1], whose hypothesis is a normalized adjunction, and without normality of `G`
+condition 1 is not necessary, as the last Check shows.
+
+The proof of necessity: a cell `U_a ⇒ U_b` with frames `(f, g)`, composed with the unit
+comparison `F(U_a) ⇒ U_a` of `F`, corresponds under the adjunction to a cell
+`U_a ⇒ G(U_b) ≅ U_b` of `Rel(D₀)` with frames `(f, g)`, which exists only when `f = g`; the unit
+of the adjunction at `U_a` gives `U_a ⇒ F(U_a)`, so `F` is normal; `f_!` and `f^*` are `F` of
+the subobjects `⟨𝟙, f⟩` and `⟨f, 𝟙⟩`; the subobject `G(m)` is a tabulator of `m`; and the oplax
+comparison of `F` at the composite `e^* ⊙ e_! = U_b` of `Rel(D₀)` gives `U_b ≤ e^* ⊙ e_!` in
+`D`. For sufficiency, `F` is oplax by condition 3, `G` is lax by condition 2 and normal by
+unit-purity (CartesianDoubleCategories 2.3). The source uses the phrase "monic tabulators" both
+for condition 2 and for the monicity of the legs separately; condition 2 is the one that the
+proof uses.
 
 Then prove that the following are equivalent for such `D`:
 
-1. `F ⊣ G` is an adjoint equivalence of double categories;
+1. there is an adjunction `F ⊣ G` as above that is an adjoint equivalence of double
+   categories;
 2. conditions 1–3 above hold, every tabulator is strong, and every monomorphism
    `⟨u, v⟩ : s ⟶ a × b` is a tabulator of `u^* ⊙ v_!`;
 3. `D` is an equipment, regular epimorphisms are covers, and `D` has a subobject comprehension
@@ -721,6 +760,14 @@ Then prove that the following are equivalent for such `D`:
 - For `D = Rel(E)` both `F` and `G` are the identity.
 - For `D = SpanDbl E`, which is not flat, the statement does not apply; the comparison with
   spans is the subject of [Al] and is outside this roadmap.
+- Negative control for normality. Let `D` have tight category `Type u`, exactly one loose
+  arrow `a ⇸ b` for each pair of objects and exactly one cell for each frame. `D` is a flat
+  equipment, the tabulator of `a ⇸ b` is `a × b` with its projections, and every unit cell is
+  opcartesian, so conditions 2 and 3 hold. `F` sending every relation to the one loose arrow
+  and `G` sending `a ⇸ b` to the top subobject of `a × b` form an adjunction of an oplax and a
+  lax double functor over the identity. `G` is not normal, since `G(U_a)` is the top subobject
+  of `a × a`, and `D` is not unit-pure, since a cell `U_a ⇒ U_b` with frames `(f, g)` exists
+  for `f ≠ g`.
 
 *Needs:* 3.1, 3.2, Layer 2; Equipments 1.1, 1.4, 3.3; CartesianDoubleCategories 2.1–2.4.
 *Reference:* [La22, Lemmas 6.1–6.3, Proposition 6.4, Theorem 6.5, Lemmas 7.3 and 7.4,
@@ -747,17 +794,34 @@ for a double category `D` the following are equivalent:
 
 Deduce that for a unit-pure double category of relations the comprehension scheme of Hoshino
 and Nasu for monomorphisms holds if and only if the subobject comprehension scheme of 2.3
-holds. Prove that `E ↦ Rel(E)` is a biequivalence between the 2-category of regular
-categories, regular functors and natural transformations and the full sub-2-category of
-`DblRel` on the double categories of relations with a subobject comprehension scheme.
+holds. Prove that the 2-functor `E ↦ Rel(E)` of 3.1, from the 2-category of regular
+categories, regular functors and natural transformations to the full sub-2-category of
+`DblRel` on the double categories of relations with a subobject comprehension scheme, has the
+following two properties, which together say that it is a biequivalence of 2-categories:
+
+- every object of the codomain is equivalent, as a double category, to `Rel(E)` for a regular
+  category `E` (the first theorem of this section);
+- for regular categories `E` and `E'` the functor from the category of regular functors
+  `E ⥤ E'` and natural transformations to the category of cartesian double functors
+  `Rel(E) ⥤ Rel(E')` and tight transformations is an equivalence of categories.
+
+For the second property: the tight part `H₀` of a cartesian double functor
+`H : Rel(E) ⥤ Rel(E')` preserves the terminal object, covers and inclusions, and preserves
+pullbacks because a commutative square `u ≫ h = v ≫ e` of `E` is a pullback exactly when
+`u^* ⊙ v_! ≅ h_! ⊙ e^*` and `(u_! ⊙ u^*) ∧ (v_! ⊙ v^*) ≅ U`; so `H₀` is a regular functor, and
+`H ≅ Rel(H₀)` because every loose arrow is `l^* ⊙ r_!` for its tabulator. A tight
+transformation `Rel(K) ⟶ Rel(K')` is a natural transformation `K ⟶ K'`, its cell components
+being unique by flatness. The statement on objects is [La22, Theorem 10.2]; the statement on
+hom-categories is this roadmap's own and is in none of the sources.
 
 **Checks.**
 
 - `RelDbl.{u}` is equivalent to `Rel(Type u)`.
 - The setoid example is not equivalent to `Rel(E)` for any regular `E`, since it is not
-  unit-pure; its loose bicategory is biequivalent to that of `RelDbl`.
+  unit-pure; its loose bicategory is biequivalent, in the sense of BicategoriesOfRelations 0.4,
+  to that of `RelDbl`.
 
-*Needs:* 3.2–3.4; 0.3; Tau Ceti `Biequivalence`. *Reference:* [La22, Theorem 10.2];
+*Needs:* 3.1–3.4; 0.3; BicategoriesOfRelations 0.4. *Reference:* [La22, Theorem 10.2];
 [HN, Definition 3.2.10, Theorem 4.2.9 (i), (iv)]; [CW, Theorem 3.5].
 
 ### Examples
@@ -778,7 +842,7 @@ BicategoriesOfRelations Layer 4; Mathlib
 
 ### 4.1 Division
 
-A double category of relations `D` has *division* when for every `p : a ⇸ b` and every object
+A double category of relations `D` has *division* (`HasDivision D`) when for every `p : a ⇸ b` and every object
 `c` the monotone map `p ⊙ − : D(b, c) → D(a, c)` has a right adjoint `(−) / p`:
 `p ⊙ n ≤ q` if and only if `n ≤ q / p`, for `n : b ⇸ c` and `q : a ⇸ c`. Prove:
 
@@ -797,13 +861,14 @@ A double category of relations `D` has *division* when for every `p : a ⇸ b` a
 - In `RelDbl`, `(q / p) y z ↔ ∀ x, p x y → q x z`.
 - `q / U_a ≅ q` and `q / (p ⊙ p') ≅ (q / p) / p'`.
 
-*Needs:* Layer 1. *Reference:* [La22, Definition 11.1]; [FS].
+*Needs:* Layer 1. *Reference:* [La22, Definition 11.1]; [FS, §II, 2.31].
 
 ### 4.2 Division and universal quantification
 
 Let `D` be a double category of relations with a subobject comprehension scheme, so that
-`D ≃ Rel(D₀)` with `D₀` regular (3.5). The printed statement of the source omits the
-comprehension hypothesis. Prove that `D` has division if and only if for every tight arrow
+`D ≃ Rel(D₀)` with `D₀` regular (3.5). This differs from the printed statement of
+[La22, Theorem 11.2], which omits the comprehension scheme although its proof uses the
+equivalence of 3.5. Prove that `D` has division if and only if for every tight arrow
 `f : x ⟶ y` the functor `Subobject.pullback f : Sub(y) ⥤ Sub(x)` has a right adjoint `∀_f`.
 In one direction `∀_f` is `(−) / f_!` under `Sub(x) ≃ D(x, 1)`. In the other, for `p : a ⇸ b`
 with tabulator legs `l : ⊤p ⟶ a`, `r : ⊤p ⟶ b` and `q ∈ Sub(a × c)`,
@@ -822,11 +887,11 @@ each `D(a, b)` has finite joins.
 - In `Rel(E)` for `E` the category of types the displayed formula gives the formula of 4.1.
 
 *Needs:* 4.1, 3.5, 2.3; Mathlib `Subobject.pullback`, `Subobject.existsPullbackAdj`.
-*Reference:* [La22, Theorem 11.2]; [FS].
+*Reference:* [La22, Theorem 11.2]; [FS, §I, 7 and §II, 2.32].
 
 ### 4.3 Powers
 
-A double category of relations `D` has *powers* when for every object `a` there are an object
+A double category of relations `D` has *powers* (`HasPowers D`) when for every object `a` there are an object
 `P a` and a loose arrow `∈_a : P a ⇸ a` such that for every `R : x ⇸ a` there is a unique tight
 arrow `χ_R : x ⟶ P a` with `R ≅ (χ_R, 𝟙)^* (∈_a) = (χ_R)_! ⊙ ∈_a`. Prove:
 
@@ -937,8 +1002,8 @@ A loose arrow `p : a ⇸ b` of a double category of relations is a *partial map*
   without establishing that it exists; the argument here does not use it;
 - conversely, if `D` is unit-pure with strong tabulators and `l` is a monomorphism, then `p`
   is a partial map: `l` is an inclusion by 2.2, and
-  `p° ⊙ p ≅ r^* ⊙ l_! ⊙ l^* ⊙ r_! ≅ r^* ⊙ r_! ≤ U_b`. The source asserts this direction
-  without proof.
+  `p° ⊙ p ≅ r^* ⊙ l_! ⊙ l^* ⊙ r_! ≅ r^* ⊙ r_! ≤ U_b`. [LP, Theorem A.1] is the first item
+  only; this converse is this roadmap's own statement.
 
 Define total loose arrows by `U_a ≤ p ⊙ p°`; partial maps and total loose arrows are the
 single-valued and total 1-cells of BicategoriesOfRelations 3.1, by which `p` is a map if and
@@ -982,7 +1047,9 @@ Layers 0–2; Equipments Layers 1 and 4; CartesianDoubleCategories Layers 1 and 
 
 The implementation belongs in `TauCeti/CategoryTheory/DoubleCategory/Relations/`, with `Rel(E)`
 under `DoubleCategory/Examples/RegularRel/` and double ologs under `DoubleCategory/Olog/`.
-Names in `Suggested.lean` illustrate interfaces and are not mandated spellings.
+Names in `Suggested.lean` illustrate interfaces and are not mandated spellings. That file
+restates the classes of Equipments and CartesianDoubleCategories that its statements need,
+because it cannot import them; those copies are not targets of this roadmap.
 
 This roadmap owns: discreteness of objects in a flat cartesian equipment and the definition of
 a double category of relations; the reverse and the equivalence with the loose opposite; the
@@ -991,8 +1058,9 @@ scheme; the double category `Rel(E)` of a regular category and its characterizat
 and powers; double ologs, instances and the query formulas.
 
 It does not own: pseudo double categories, companions, restriction and extension (Equipments);
-cartesian equipments, local products, tabulators, unit-purity and the Beck–Chevalley conditions
-in general (CartesianDoubleCategories); the definition and internal calculus of bicategories of
+cartesian equipments, local products, tabulators and their general properties, unit-purity,
+the comparison of inclusions with monomorphisms and the Beck–Chevalley conditions in general
+(CartesianDoubleCategories); the definition and internal calculus of bicategories of
 relations and the theorem that the maps of a functionally complete bicategory of relations
 form a regular category (BicategoriesOfRelations); right adjoints to restriction, the regular
 and first-order fibrations of loose arrows and every result of [La26] other than Lemma 10.1,
@@ -1022,7 +1090,7 @@ derivation of the full structure of an elementary topos from power objects.
   `Subobject.pullback_top`; `Subobject/MonoOver.lean` supplies `MonoOver`,
   `MonoOver.pullback`, `MonoOver.map`, `MonoOver.exists` and `MonoOver.existsPullbackAdj`;
   `Subobject/Types.lean` supplies `Types.subobjectEquivSet`.
-- `Mathlib/CategoryTheory/Subobject/Classifier/Defs.lean` supplies `Classifier`,
+- `Mathlib/CategoryTheory/Subobject/Classifier/Defs.lean` supplies `Subobject.Classifier`,
   `HasSubobjectClassifier` and `SubobjectRepresentableBy`, used in 4.3. Mathlib has no power
   objects and no definition of elementary topos at the pin; 4.3 defines power objects.
 - `Mathlib/Logic/Relation.lean` supplies `Relation.Comp`, used for `RelDbl`;
@@ -1034,7 +1102,8 @@ Mathlib has no double categories and no bicategories of relations.
 
 ### From Tau Ceti
 
-- `TauCeti/CategoryTheory/Bicategory/Biequivalence.lean` supplies biequivalences, used in 3.5.
+No declaration of Tau Ceti is used. Tau Ceti has no pseudo double categories and no
+biequivalences; 3.5 states its last theorem without them.
 
 ### From Equipments
 
@@ -1052,11 +1121,14 @@ Mathlib has no double categories and no bicategories of relations.
 
 ### From CartesianDoubleCategories
 
-- Layer 0 supplies cartesian double categories (0.1) and cartesian double functors (0.2).
-- Layer 1 supplies cartesian equipments (its opening definition), local products and local
-  terminals (1.2) and the Frobenius comparison cell (1.4).
-- Layer 2 supplies tabulators and monic tabulators (2.1), strong tabulators (2.2),
-  unit-purity (2.3) and the comparison of inclusions with monomorphisms (2.4).
+- Layer 0 supplies cartesian double categories with the isomorphism `U_a × U_b ≅ U_{a × b}`
+  (0.1) and cartesian double functors (0.2).
+- Layer 1 supplies cartesian equipments (its opening definition), products of cartesian cells
+  (1.1), local products and local terminals (1.2) and the Frobenius comparison cell (1.4).
+- Layer 2 supplies tabulators, joint monicity of their legs in a flat double category and the
+  tabulators of local products and of restrictions (2.1), strong tabulators (2.2), unit-purity
+  (2.3) and the comparison of inclusions with monomorphisms (2.4); consumed in 2.1 and 2.2,
+  which cite these statements and do not prove them again.
 - Layer 3 supplies the internal Beck–Chevalley condition (3.1) and its derivation from strong
   tabulators together with the construction of pullbacks (3.2).
 - Layer 4 supplies the passage from invertible cells and tight natural isomorphisms to
@@ -1065,7 +1137,8 @@ Mathlib has no double categories and no bicategories of relations.
 ### From BicategoriesOfRelations
 
 - 0.1 supplies locally thin bicategories and their hom-preorders, 0.3 the category `Map(B)`
-  and 0.4 pseudofunctors between locally thin bicategories; consumed in 1.1 and 1.6.
+  and 0.4 pseudofunctors and biequivalences between locally thin bicategories; consumed in
+  1.1, 1.6 and a Check of 3.5.
 - 1.1 supplies the definition of a cartesian structure, 1.2 local meets and the recovery of
   the tensor from them, 1.3 the statement that maps are comonoid homomorphisms; consumed in
   1.1 and 1.6.
@@ -1106,4 +1179,4 @@ Mathlib has no double categories and no bicategories of relations.
 - [GP99] M. Grandis and R. Paré, *Limits in double categories*, Cahiers de Topologie et
   Géométrie Différentielle Catégoriques 40 (1999), no. 3, 162–220.
 - [FS] P. J. Freyd and A. Scedrov, *Categories, Allegories*, North-Holland Mathematical
-  Library 39, North-Holland, 1990.
+  Library 39, North-Holland, 1990. The locators are those given in [La22, §11].
