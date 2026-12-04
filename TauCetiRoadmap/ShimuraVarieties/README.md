@@ -1,20 +1,28 @@
 # Roadmap: complex Shimura varieties and canonical models
 
-**Summary.** Construct the complex analytic and algebraic towers attached to pure Shimura data, their Baily–Borel compactifications, and canonical models over their cocharacter reflex fields. The arithmetic input is reduction theory and adelic levels; the geometric input is Hermitian domains, analytification and scheme descent. Complex multiplication first constructs the Siegel model, from which Hodge and abelian-type existence follow. A separate marked-conjugation construction handles general data, including exceptional Hermitian factors. The resulting towers carry finite level maps, right translations, ordered Hecke correspondences, component reciprocity and arithmetic minimal compactifications. `Suggested.lean` states the o-minimal foundations of §§3.4b–3.4e, the o-minimality of `R_an,exp` of §3.5a and the reflex-field theorems of §5.1.
+**Summary.** A quotient of the upper half-plane by a congruence subgroup is a Riemann surface, but also the complex points of a modular curve, defined over a number field. Shimura varieties are their higher-dimensional analogues. This roadmap constructs and compactifies them over ℂ, and descends them to canonical models over number fields.
 
-## Scope and ownership
+All algebraic groups are connected reductive over ℚ. A pure Shimura datum (G,X) is such a group with a nonempty G(ℝ)-conjugacy class X of homomorphisms from the Deligne torus to G over ℝ, subject to three axioms making the components of X Hermitian symmetric domains. For a compact open subgroup `K⊂G(𝔸_f)`, the Shimura variety of level K is `G(ℚ)∖(X×G(𝔸_f)/K)`, a finite disjoint union of quotients of a component of X by arithmetic groups. The reflex field E(G,X) is the field of definition of the conjugacy class of cocharacters attached to X.
 
-This roadmap owns the passage from an actual Shimura datum to its analytic quotient, its automorphic compactification, and its special-point canonical model. It also owns the CM calculations needed to establish the canonical condition, the connected/full reconstruction, marked conjugation and effective canonical descent. The modular examples identify these constructions with the existing elliptic moduli objects as schemes over their stated fields, including pairing components and cusp parameters.
+Over ℂ, Baily and Borel's theorem makes every Shimura variety of finite level the analytic space of a normal quasi-projective complex scheme, smooth at neat level and open in a normal projective minimal compactification. By Borel's theorem, if Γ is a torsion-free arithmetic subgroup of the identity component of the holomorphic automorphism group of a Hermitian symmetric domain D, every holomorphic map from a smooth complex scheme of finite type to Γ∖D is algebraic. Torsion-freeness matters: the exponential map from ℂ to the j-line is not algebraic.
 
-The datum/domain foundations, cocharacter class and reflex field, special pairs, effective stabilizers and Hodge/abelian-type predicates are constructed in prerequisite §§P.1–P.4 here. General level commensurability, neat-level existence, reduction, strong approximation, local simply connected torsors and class-set abelianization belong to AdelicAlgebraicGroups, §§3–4. The retained stabilizer and component results specialize those contracts to the effective Hermitian action and its positive rational component image.
+For quasi-projective sources, Borel's theorem gets a second proof through o-minimal structures, in which every definable subset of the line is a finite union of points and open intervals. The roadmap develops their theory through cell decomposition and dimension. It proves, after van den Dries and Miller, that `R_an,exp`, the real field with the exponential and restricted analytic functions, is o-minimal. The graph of the map is analytic and definable in `R_an,exp`, so algebraic by Peterzil and Starchenko's definable Chow theorem.
 
-Structural reductive groups, root subgroups and Weil restriction belong to ReductiveGroups and ReductiveGroupsPartII. ComplexComparisonPartII Layer `C−1` owns the analytic locally ringed category and scheme analytification; §§C0.7 and `C1`.9 supply analytic étale descent and proper coherent GAGA. Its Layers `C0, C2` and `C4` supply coherent analytic modules, the ideal/section/bundle comparisons and ordinary projective Chow. Finite analytic quotients, the quasi-projective scheme quotient extension, continuous field descent, the general theory of o-minimal structures with cell decomposition, dimension, definable choice and curve selection (§§3.4b–3.4e) and the independent `o`-minimal inputs are targets here. ArithmeticLocallySymmetricSpaces supplies properness and arithmetic quotients; the extra rigidity inputs are constructed here before Layer 7.
+A special pair (T,h) is a ℚ-torus T in G with a point h of X factoring through T over ℝ. A canonical model is a normal quasi-projective scheme over E(G,X) with an isomorphism of its complex analytic space onto the Shimura variety. Each special point [h,a] must be defined over the maximal abelian extension of the pair's reflex field E(T,h), with Galois acting through its reflex norm by an explicit reciprocity law. For instance, the multiplicative group with h(z)=zz̄ has two points at principal level 5, which Galois must exchange, so two copies of Spec ℚ are not a canonical model.
 
-Rational polarized Siegel moduli and their analytic families are constructed in §5.0 before canonical existence. The genus-one comparisons and normalized CM action are proved in §§5.11–5.13 and 8.9–8.13. AbelianSchemesAndArithmeticModuli supplies duals, torsion, realizations and the analytic weight-one equivalence; this roadmap owns its algebraization and CM arithmetic application. NeronModelsAndSemistableAbelianVarieties supplies semistable inertia and Néron–Ogg–Shafarevich. This roadmap also owns the CM types, reflex fields and reflex norms of Section 5.1. Section P.3a owns the Mumford–Tate group of a finite-dimensional rational Hodge structure, its connectedness, its scalars in nonzero pure weight and its reductivity in the polarizable case, as the single construction that later roadmaps consume. Section 7.0i.1 specializes it to an abelian variety over a number field and owns the description of that group as the fixer of finitely many untwisted rational Hodge tensors, the open subgroup of the Galois group over which the `ℓ`-adic representation lands in the Mumford–Tate group, independent of `ℓ`, the Mumford–Tate-valued `ℓ`-adic representation and its Frobenius classes in the conjugation quotient; ArithmeticGaloisRepresentations supplies the conjugation quotient and the Frobenius lifts.
+Two canonical models of the same Shimura variety are related by a unique isomorphism over the reflex field inducing their comparisons over ℂ. For the Siegel datum, the rational moduli of polarized abelian varieties with level structure are a canonical model over ℚ, by the main theorem of complex multiplication. Embedding in a Siegel datum gives the data of Hodge type, and descent along central isogenies those of abelian type. A separate construction, conjugating Shimura varieties by automorphisms of ℂ, covers every pure datum, including exceptional Hermitian factors.
 
-ModularCurves owns full ordered-basis, fixed-pairing, fine `Γ₁` and coarse `Γ₀` moduli. ModularCurvesPartII owns their analytic comparison and generalized-elliptic compactifications. ClassFieldTheory owns arithmetic reciprocity and the cyclic Hasse norm theorem. Completed/RestrictedProducts and the Tau Ceti restricted-product library supply adelic carriers; no second restricted-product construction is needed here. Manifold gluing is also imported from Tau Ceti. General analytic spaces with nilpotents use ComplexComparisonPartII §C−1.1; invariant finite analytic quotients and holomorphic bundle descent are constructed in §P.6.
+The main theorem of complex multiplication concerns a complex abelian variety A with complex multiplication by a product E of CM fields of degree 2 dim A, with CM type Φ. Its reflex field E*, generated by the sums of φ(a) over φ in Φ, is a CM field. Let σ in Aut(ℂ) fix E*, and let a finite idele s of E* have Artin image σ on the maximal abelian extension, unramified uniformizers going to inverse arithmetic Frobenius. Then a unique E-linear quasi-isogeny α from A to σA satisfies α(r(s)x)=σx on the rational finite-adelic Tate module, r being the reflex norm of Φ.
 
-Arithmetic toroidal compactifications, integral and bad-prime models, automorphic bundles, intersection cohomology, and étale cohomology of Shimura varieties are downstream. ShimuraCompactifications supplies no input here: only the independent complex cusp-chart theorem used in the definable argument is required below. Arithmetic minimal descent uses intrinsic logarithmic top differentials and generalized-elliptic curves. The compactification statements use actual auxiliary canonical models; §8.16a constructs the broader finite-domain pure models needed in Pink’s reduction.
+The roadmap builds on AdelicAlgebraicGroups for reduction theory, ComplexComparisonPartII for analytification and GAGA, and ClassFieldTheory for reciprocity. The canonical models for GL₂ are compared over ℚ with elliptic moduli schemes of ModularCurves. ShimuraCompactifications builds toroidal models on the canonical and minimal models.
+
+After preliminaries on the data and Mumford–Tate groups, Layers 0 to 3 hold the complex theory. Layer 4 defines canonical models, constructs those of tori, and proves uniqueness; Layers 5 to 7 then construct them in the order above. Layer 8 builds the arithmetic towers and minimal compactifications over the reflex field.
+
+## How to read the build
+
+Layers 0–3 construct arithmetic components, the complex tower, its minimal compactification and algebraicity. Sections 3.4b–3.4e develop the general theory of o-minimal structures that the definable route of §§3.5a–3.7 applies to `R_an,exp`. The extension of general datum maps, the codimension-one complex partial extension and its logarithmic section embedding follow the algebraization of maps and finite quotients in Layer 3. The earlier full-ring argument uses its own local cusp/logarithmic calculation on the separating projective realization; it does not invoke that later global linear-system theorem. Layer 4 fixes canonical reciprocity and proves the three foundational descent results—disjoint special reflex fields, descent of translations and uniqueness—conditionally on actual models. They precede the existence constructions, so inheritance and independence do not depend on the final tower theorem. Layer 5 constructs the CM and Siegel instance; Layer 6 gives the Hodge/abelian-type route. Layer 7 supplies a separate general-data route. Layer 8 applies conditional tower and compactification functoriality to whichever existence route supplied the models. Its abelian-type application does not use Layer 7; §8.16a constructs its auxiliary finite-domain models from the abelian-type strict models.
+
+`Suggested.lean` states the o-minimal foundations of §§3.4b–3.4e, the o-minimality of `R_an,exp` of §3.5a and the reflex-field and type-trace realization theorems of §5.1. The remaining headline signatures require the datum, analytic, realization and canonical-model carriers specified below.
 
 ## Conventions
 
@@ -33,120 +41,6 @@ The connected datum for a semisimple group is a `Gᵃᵈ(ℝ)⁺`-class of `S→
 Full elliptic level uses a row `(P,Q)`. Right multiplication by `[[a,b],[c,d]]` gives `(aP+cQ,bP+dQ)`, with pairing raised to `det`. Thus `[[1,1],[0,1]]` sends `(P,Q)` to `(P,P+Q)`, and `[[0,1],[−1,0]]` sends it to `(−Q,P)`. Full fine level requires `N≥3`, fine `Γ₁` requires `N≥4`, and `Γ₀` is coarse at every positive `N`. Our `K₁` fixes the first column `e₁`. AdelicAlgebraicGroups §5.2 fixes the second row covector instead; only their `SL₂` intersections agree. These full compact opens are not related by basis-swap conjugation.
 
 For `GL₂` the determinant component datum uses `Y=ℝˣ/ℝ_{>0}={±1}`. At principal `N`-level it has `φ(N)` geometric points and model `μ_N^prim`. Replacing `Y` by one point gives the strict torus datum, with `(ℤ/N)ˣ/{±1}` and the maximal-real cyclotomic model. At `N=3` these sets have two and one points respectively; at `N=1,2` the sign quotient has one point and the formula `φ(N)/2` is inapplicable. All isomorphisms and uniqueness statements retain the specified complex comparison. A normal compactification with the same open is not thereby the specified minimal compactification.
-
-## Exact supplier contracts
-
-### From Mathlib
-
-Use `MulAction.orbitRel`, `MulAction.orbitRel.Quotient` and `MulAction.stabilizer` from `Mathlib.GroupTheory.GroupAction.Defs` for the actual orbit relation and subgroup. They supply no quotient topology or analytic structure. The point quotient of §1.1 retains both the domain and finite-adelic coordinates.
-
-Use `AlgebraicGeometry.Scheme`, its native morphisms, `AlgebraicGeometry.IsFinite`, `AlgebraicGeometry.IsProper` and `AlgebraicGeometry.IsOpenImmersion`. Finite means affine with finite ring maps; proper means separated, universally closed and locally of finite type. These predicates do not assert any Shimura comparison. `IntermediateField.LinearDisjoint` is the actual subalgebra-based field relation used in the disjoint-reflex-field argument.
-
-CM types use `NumberField.IsCMField` from `Mathlib.NumberTheory.NumberField.CMField` for the factors of a CM algebra, the conjugate embedding `NumberField.ComplexEmbedding.conjugate φ = star φ` (with `RingHom.involutiveStar`), and `IntermediateField.adjoin` and `IntermediateField.adjoin_le_iff` for the reflex field. `Algebra.norm` and `LinearMap.det` supply the determinants in the reflex norm.
-
-The o-minimal foundations of §§3.4b–3.4e use `Fin.cons`, `Fin.tail`, `Fin.init`, `Fin.append` and `Fin.appendEquiv` for coordinates, `MeasureTheory.IsSetAlgebra` for the Boolean closure of definable sets, `Setoid.IsPartition` for cell decompositions, and `Set.OrdConnected`, `StrictMonoOn`, `StrictAntiOn`, `ContinuousOn`, `IsLocallyClosed` and `OrderTopology` for the order-topological statements. `Set.Definable` and `Set.DefinableMap` from `Mathlib.ModelTheory.Definability`, over the parameter set `Set.univ`, express definability with parameters in a first-order language. These carry no o-minimal structure, cell or dimension theory. The language of `R_an,exp` in §3.5a is a `FirstOrder.Language` with a `FirstOrder.Language.Structure` on `ℝ`; its function symbols are described by `MvPolynomial.eval`, `AnalyticOnNhd` on the closed cube `Set.Icc (-1) 1` (analyticity at every point of the cube, hence on an open neighbourhood of it by `isOpen_analyticAt`) and `Real.exp`. Mathlib proves no o-minimality theorem for it.
-
-The canonical level tower is a `CategoryTheory.Functor` into `CategoryTheory.Over (Spec E)`. Base change is `CategoryTheory.Over.pullback` under its `HasPullbacksAlong` hypothesis, with `Over.pullbackId` and `Over.pullbackComp` as natural isomorphisms. The Hecke diagram is the native `CategoryTheory.Limits.span`; its ordered arrows are `WalkingSpan.Hom.fst` and `.snd`. `Limits.spanCompIso` supplies the natural comparison after applying a functor. These native category constructions are used directly.
-
-### From Tau Ceti
-
-`TauCeti.Geometry.Manifold.Gluing.Basic` supplies `TauCeti.chartedSpaceOfIsOpenEmbedding` and `TauCeti.isManifold_chartedSpaceOfIsOpenEmbedding`. Their inputs are a covering family of open embeddings of charted pieces and locally compatible `ContMDiffAt` deck maps. `TauCeti.contMDiff_chartedSpaceOfIsOpenEmbedding` and `TauCeti.partialDiffeomorphOfIsOpenEmbedding` identify the smooth chart inclusions. Apply them over `ℂ` with analytic regularity once the quotient charts and holomorphic deck maps have been established. This imports manifold atlas transport; locally `ℂ`-ringed finite quotients use §P.6 and nilpotent analytic spaces use the analytic category below.
-
-Tau Ceti's `TauCeti.Topology.Algebra.RestrictedProduct.Basic` supplies `TauCeti.integralSubgroup`, `TauCeti.isOpen_integralSubgroup` and `TauCeti.isCompact_integralSubgroup`: the integral subgroup is open when each reference subgroup is open, and compact when each is compact. `TauCeti.Topology.Algebra.RestrictedProduct.Map` supplies `TauCeti.restrictedProductMap` and `TauCeti.continuous_restrictedProductMap`, assuming coordinate homomorphisms preserve the reference subgroups at almost every index and are continuous. `TauCeti.Topology.Algebra.RestrictedProduct.Diagonal` supplies `TauCeti.rationalDiagonal`; its continuity theorem additionally requires one cofinite set on which every source point is integral, rather than only a separate almost-everywhere condition for each point. `TauCeti.Topology.Algebra.RestrictedProduct.TopologicalSpace`, `TauCeti.isOpen_restrictedProduct_iff`, tests openness on the principal stages. AdelicAlgebraicGroups §§1.1–1.5 adds integral-model and level interpretation to these native restricted-product carriers.
-
-`TauCeti.Geometry.RealAlgebraic.Semialgebraic.Basic` supplies `TauCeti.IsSemialgebraic`, the Boolean algebra of sets generated by polynomial zero and positivity sets, with `TauCeti.IsSemialgebraic.exists_eq_setOf_sign_eval` and the projection class `TauCeti.HasSemialgebraicProjections`; its instance on `ℝ`, the Tarski–Seidenberg theorem, is in `TauCeti.Geometry.RealAlgebraic.CAD.Existence`, and `TauCeti.Geometry.RealAlgebraic.CAD.Basic` supplies `TauCeti.IsCAD` and `TauCeti.IsCAD.finite`. `TauCeti.Geometry.RealAlgebraic.Semialgebraic.RingLanguage` supplies `TauCeti.isSemialgebraic_iff_definable_real`, identifying semialgebraic sets with the sets definable with parameters in the ordered field `ℝ`. `TauCeti.Geometry.RealAlgebraic.Semialgebraic.Dimension.Basic` supplies `TauCeti.semialgebraicDim`, the supremum of the `d` for which a subset of `ℝⁿ` contains a nonempty subset homeomorphic to an open subset of `ℝᵈ`; the sibling modules `Closure`, `Product`, `Projection` and `Manifold` supply its closure, product and projection laws on semialgebraic sets and the manifold comparisons `TauCeti.semialgebraicDim_eq_finrank_of_chartedSpace` and `TauCeti.semialgebraicDim_eq_two_mul_finrank_of_complex_chartedSpace`. Sections 3.4b–3.4d build the general o-minimal theory on these carriers.
-
-`TauCeti.Geometry.Hodge.Orthogonal` supplies `TauCeti.Hodge.exists_isCompl_of_isPolarizable`: if a pure Hodge structure `TauCeti.Hodge.HodgeStructure` of weight `n` has a finite-dimensional rational space and is `TauCeti.Hodge.IsPolarizable`, every `TauCeti.Hodge.RationalHodgeSubstructure` has a complementary rational Hodge substructure, orthogonal to it for some polarization, namely `TauCeti.Hodge.RationalHodgeSubstructure.orthogonal`. These carriers are a Hodge filtration of one weight on the complexification of a lattice, with an integral polarizing form; they carry no algebraic group and no Deligne-torus action. Section P.3a applies them to each weight summand of a rational Hodge structure, through the dictionary of §P.3 and a chosen lattice. `TauCeti.Algebra.HopfAlgebra.HopfIdeal.Basic` supplies `TauCeti.HopfIdeal` with arbitrary suprema, and `TauCeti.HopfIdeal.sSup_toIdeal` identifies the ideal of a supremum with the supremum of the ideals; §P.3a uses it for the largest Hopf ideal killed by a Hodge homomorphism.
-
-`TauCeti.AlgebraicGeometry.Quotient.Affine` supplies `TauCeti.AffineInvariantQuotient.quotient` and `.projection`, the spectrum of the fixed subring and its affine-target universal property. `TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Affine` supplies `.isFinite_projection_of_finiteType`, `.isQuotientMap_projection` and `.projection_eq_iff_exists_smul`. For a finite group acting on a commutative algebra of finite type over an invariant base, the projection is finite, integral and surjective; its point fibres are precisely the group orbits. This imports the affine invariant construction. Invariant affine covers, scheme gluing, descended ampleness and the free-action torsor comparison use the roadmap contracts below.
-
-### Analytic category and common arithmetic extensions
-
-Use ComplexComparisonPartII §C−1.1, `ComplexAnalyticSpace` and `complexSchemeAnalytification`, for complex analytic spaces locally presented as `(V(I), O_U/I)`, including nilpotents, open/closed subspaces, gluing and fibre products. Analytification represents locally `ℂ`-ringed morphisms to finite-type complex schemes and preserves products, immersions and étale/smooth charts. The holomorphic vector-bundle dictionary is ComplexComparisonPartII §C0.3. Finite actions with fixed points and bundle descent use §P.6 here; ComplexComparisonPartII §C−1.2 supplies the locally separated algebraic-space analytic quotient, and §C0.7 / `analyticEtaleDescent` supplies coherent analytic gluing along its étale presentation.
-
-For the main CM theorem import GL2AutomorphicRepresentationsAndTransfer §R16.1.7, `chevalley_power_congruence` with its finitely generated subgroup `E=U`, empty excluded-place set and `n` the exponent of `U/U′`, together with that section's finite-index consequence. Deduce the global-unit topology comparison and CM `closure` quotient in §5.9a here. Import the cyclic quadratic norm local-global theorem separately from **ClassFieldTheory Layer 13**, `cyclicHasseNorm` and `isGlobalNorm_iff_isLocalNormEverywhere`, with all finite and infinite places retained. Apply these inputs componentwise to product CM algebras.
-
-For marked conjugation import the relative/global Weil extensions from [GL2AutomorphicRepresentationsAndTransfer §R17.5.0](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/GL2AutomorphicRepresentationsAndTransfer/README.md#r1750-the-global-weil-group-and-character-comparison), on its chosen carriers with their projections, fundamental classes, transition maps, local maps and reciprocity comparisons. Generic transfer and field-tower coherence belong to this same supplier contract, using ClassFieldTheory Layer 11’s class formation and norm laws. Section 7.0 here owns the Serre protorus, Serre-torus pushouts, proalgebraic Taniyama extension, finite-adelic section and marked torsors, including the compatibility of these constructions with the imported Weil data. Section 7.5 owns their Shimura marked comparison.
-
-### From the neighbouring roadmap layers
-
-The following contracts specify mathematical inputs, within the scope of their named repository targets. Additional contracts are constructed by the local prerequisite targets below. A roadmap specification supplies a build obligation; the input must be proved before it is used as a theorem.
-
-**[AdelicAlgebraicGroups, Layer 3, reduction and arithmetic quotients](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#layer-3-reduction-and-arithmetic-quotients).** Import AdelicAlgebraicGroups §3.4, arithmetic subgroups attached to a level (the carrier `Reduction.levelArithmetic` and the commensurability of `Γ_{x,U}` and `Γ_{x′,U′}`), for arbitrary compact-open levels and representatives. Section 0.1 constructs the bridge from an integral-model compact level to `G(ℚ)∩GL_n(ℤ)` for every faithful rational embedding, and arithmeticity of the effective domain image after removing compact ineffective factors. Preserve the finite-index rational component subgroup. Import class-number-finite separately; Layer 0 does not replan reduction or pairwise commensurability.
-
-**[AdelicAlgebraicGroups, Layer 4, approximation, neat levels and Hecke maps](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#layer-4-approximation-neat-levels-and-hecke-maps).** Layers 0–1 specialize the real-stabilizer version of level-covering-map to the Shimura effective-domain quotient: remove the actual central/compact ineffective kernel before asserting freeness or quotient-action degree. Supply finite topological level maps, the effective kernel of a normal `K/K′` action and the generic double-coset combinatorics of Hecke spans. The supplier's single-intersection Cartesian comparison requires both neat `U` and `U′L=U`. Section 1.5 owns the analytic comparison: a literal geometric decomposition requires an effective-free common target; arbitrary coarse targets use the normalization of the reduced fibre product. Arithmetic neatness remains owned by §P.4 / AdelicAlgebraicGroups §4.3. Distinguish the effective normal-level quotient action from the full automorphism group over the base of a disconnected cover. Specialize the existing class-set/Kneser/Hasse theorems for components; import AdelicAlgebraicGroups §4.5 integral almost-all-prime lifts and finite-adelic abelianization, and require only the positive rational component image and local openness specialization of SVI 5.20–5.21.
-
-**[ArithmeticLocallySymmetricSpaces, §§ALS.0.5–ALS.0.9](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md#als05-the-symmetric-space-is-contractible-with-proper-action).** Import symmetric-space properness and effective arithmetic quotient/manifold results on their stated domains. Finite normalizer index and ranked `S`-arithmetic rigidity are the local targets §§7.0c–7.0d; neither is inferred from proper discontinuity.
-
-**[ReductiveGroups, layer 7 structure theory](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ReductiveGroups/README.md#layer-7-structure-theory).** Import rational parabolic/root, maximal-torus, Weyl and reductive structural theory. Real approximation and the real-torus specialization are §P.5; global centre cohomology and adjoint comparison are §7.0e. The restriction-of-scalars classification, CM splitting, root subgroups and root-centre comparisons are constructed in §§7.1–7.4. The norm and approximation steps for the quadratic splitting torus use §7.0f and ClassFieldTheory Layer 13. Section 7.7 owns the marked central adjustment from the Platonov–Rapinchuk perfection theorem. Sections P.3a and 7.0i.1 also import Layer 3's correspondence between Hopf ideals and closed subgroups with identity components, and Layer 5's unipotent radical with the reductivity of Layer 6.
-
-**[ReductiveGroupsPartII, Layer RG2.0a](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ReductiveGroupsPartII/README.md#layer-rg20a-weil-restriction-and-the-deligne-torus).** Import the existing ReductiveGroups Part II finite-free Weil restriction of affine group schemes and descent/splitting interfaces, applying them to field extensions here. The reflex norm uses its split character/cocharacter products, torus norm, base-change and diagonal-embedding compatibilities; construct the norm/cocharacter specialization in §§P.3, 4.2 and 4.9 without rebuilding general Weil restriction.
-
-**[ComplexComparisonPartII, §C−1.1, analytic spaces and analytification](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#c-11-analytic-local-models-and-scheme-analytification) and [ComplexComparisonPartII, Layer C0, coherent analytic modules](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c0-coherent-analytic-modules-and-coherent-analytification).** Analytification as locally `ℂ`-ringed spaces, including nilpotents, with products, open/closed immersions, étale local isomorphisms and smooth manifold comparison; faithful comparison of morphisms, with finite invariant quotients constructed in §P.6. ComplexComparisonPartII §§C−1.1–C−1.2 supply the analytic category, locally ringed comparisons and completed analytic stalks; §C0.7 supplies coherent analytic étale descent, and §C1.9 supplies proper coherent GAGA. Finite invariant analytic quotients and equivariant bundle descent are the local target §P.6. At the manifold level use Tau Ceti’s open-embedding gluing with holomorphic deck maps. Apply étale chart comparison to strict-SNC punctured-polydisk coordinates.
-
-**[ComplexComparisonPartII, Layer C2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c2-projective-and-proper-consequences-of-coherent-gaga).** Use `projectiveComplexGaga` and `properSchemeGagaEquivalence` from [ComplexComparisonPartII §C1.9](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#c19-projective-and-proper-coherent-gaga) for coherent GAGA, then ComplexComparisonPartII §§C2.1–C2.2 for its coherent ideal, section and bundle comparisons. Apply these to the automorphic compactification constructed in Layer 2.
-
-**[ComplexComparisonPartII, Layer C4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c4-analytic-images-chow-algebraization-and-morphism-comparison).** Import Chow for closed projective analytic subspaces and graph algebraicity between proper schemes. The general theory of o-minimal structures, the independent KUY cusp charts, `R_an,exp o`-minimality, nilpotent-orbit/Hodge-norm estimates, polarized period-map definability and Peterzil–Starchenko definable Chow are constructed in §§3.4b–3.5d here before the alternative Borel argument; they use no arithmetic toroidal model.
-
-**[ModularCurves, layer 0 scheme theoretic prerequisites](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#layer-0-scheme-theoretic-prerequisites).** Import Layer 0D’s already specified equivalence between finite continuous absolute-Galois sets and finite étale field schemes, with products and morphisms. Import Layer 0C’s invariant affine quotient/free-action API directly. The affine invariant quotient is supplied by Tau Ceti as specified above; ModularCurves §0C supplies the invariant-affine-cover free-action quotient and torsor comparison. Section 3.4a here supplies the quasi-projective quotient outside the projective-source domain of SchemeAndStackFoundations §1.17.
-
-**[ClassFieldTheory, layer 11 the global class formation and global artin reciprocity](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ClassFieldTheory/README.md#layer-11-the-global-class-formation-and-global-artin-reciprocity).** Import ClassFieldTheory Layer 11 arithmetic Artin reciprocity, continuity and kernel, norm/restriction compatibility, and Layers 12–13 ray class fields and generation by good primes. Invert its arithmetic Frobenius convention in `geometricArtin`. Import Layer `13 cyclicHasseNorm` for the quadratic CM norm step; §5.9a deduces the unit-topology and CM `closure`-quotient consequences of GL2AutomorphicRepresentationsAndTransfer §R16.1.7. The CM norm-kernel deduction itself is constructed in Layer 5.
-
-**[AlgebraicModuliForArithmeticGeometry, §3.5, polarized descent](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#35-geometric-comparisons-and-polarized-descent).** Import the stated polarized fpqc descent and scheme comparisons. Continuous infinite-transcendence field descent, invariant morphisms and closed subschemes are constructed in §4.9b here. Flat base change of global sections in the consumers of §4.9b, including §8.18, uses [SchemeAndStackFoundations §2.6](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/SchemeAndStackFoundations/README.md#26-quasi-coherent-cohomology), `qcoh_higherDirectImages` in degree zero, with qcqs structure map and quasi-coherent sheaf. Invariant morphisms and closed ideals use §4.9b separately; dense-open equality retains reduced source and separated target.
-
-**[AbelianSchemesAndArithmeticModuli, Layer A2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md#layer-a2-duality-polarizations-and-ample-classes).** Dual abelian schemes, rational polarizations and Rosati involutions, with `E`-conjugation compatibility and functorial alternating pairings. Separate positive rational similitudes from integral polarization degree.
-
-**[AbelianSchemesAndArithmeticModuli, Layer A3](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md#layer-a3-isogenies-finite-flat-quotients-torsion-and-pairings).** Finite torsion group schemes and finite flat quotients, quasi-isogeny effects on integral and rational Tate modules, and the polarized Weil pairing with its Tate twist and finite-level symplectic comparison.
-
-**[AbelianSchemesAndArithmeticModuli, Layer A4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md#layer-a4-realizations-and-deformations).** Degree-one Betti/de Rham/étale comparison, rational and integral Tate realizations and `Lie`-eigenspace comparison, including faithful action of quasi-isogenies.
-
-**[AbelianSchemesAndArithmeticModuli, Layer A5](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md#layer-a5-complex-uniformization-and-families).** The analytic equivalence of polarizable integral homological type `(−1,0),(0,−1)` variations with polarized complex abelian families, with morphisms, base change and integral levels. The converse algebraization over algebraic bases is Layer 5 after §5.0 and Borel; `A5` must not use Layer 5 to provide its analytic equivalence.
-
-**[AbelianSchemesAndArithmeticModuli, Layer A6](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md#layer-a6-arithmetic-hom-and-exports).** Endomorphism-algebra semisimplicity, full-CM action/rank-one Betti consequences, and rigidity and number-field spreading of endomorphisms. The Frobenius proof instead imports the existing all-characteristic scalar-extended `Hom` injectivity, finite-rank, characteristic-polynomial and normal-base extension theorems; no stronger positive-characteristic Tate theorem is required.
-
-**[ArithmeticGaloisRepresentations, §1.11 and §§2.1–2.2, conjugation quotients and Frobenius](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ArithmeticGaloisRepresentations/README.md#111-uniqueness-of-lattices-and-symplectic-models).** Import the conjugation quotient `Conj_H=H//H` with `χ_H:H→Conj_H` for a connected reductive `H` over a field, its points over an algebraically closed field the semisimple conjugacy classes, `χ_H` constant on conjugacy classes over every field, and the instance `GL_n→𝔸^{n−1}×G_m` given by the characteristic polynomial; from §§2.1–2.2, decomposition and inertia groups, arithmetic Frobenius lifts and unramified representations. Its Frobenius is arithmetic; §7.0i.1 inverts it.
-
-**[NeronModelsAndSemistableAbelianVarieties, §5.1, Néron–Ogg–Shafarevich](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/NeronModelsAndSemistableAbelianVarieties/README.md#51-néronoggshafarevich).** Import the Néron–Ogg–Shafarevich equivalence over a henselian discrete valuation ring and at a finite place of a number field: good reduction exactly when the inertia group acts trivially on `T_ℓ(A)`, for `ℓ` different from the residue characteristic, together with §3.10, potential semistable reduction, and §3.7, the unipotent inertia action on a semistable `T_ℓ(A)`. Section 5.6 uses the direction from trivial inertia to good reduction, and §7.0i.1 the direction from good reduction to an unramified `ρ_ℓ`.
-
-**[SchemeAndStackFoundations, §§1.17–1.23, quotients and stacks](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/SchemeAndStackFoundations/README.md#117-categorical-and-geometric-quotients-and-artins-bootstrap).** Import §1.17, `finiteGroupQuotient_projective`, only for finite actions on projective schemes over a Noetherian base, with its invariant sheaf, ample-power and flat-base-change laws. The characteristic-zero normal quasi-projective quotient and descended ample power are constructed in §3.4a here from the pinned affine invariants.
-
-**[AlgebraicModuliForArithmeticGeometry, §2.1, Hom and Isom schemes](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#21-hilbert-families-and-graph-parameters).** Import `homAndIsomSchemes` only for its projective flat source and quasi-projective target. The cocharacter incidence of §4.9a is constructed here by splitting the family of tori and selecting a finite Weyl/Galois orbit; `G_m` is not a projective source.
-
-**[AlgebraicModuliForArithmeticGeometry, §5.4, closures and normalization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#54-closures-and-normalization).** Use §5.4 for schematic closures and normalization and §5.3 for finite correspondences. Finite group quotients of normal quasi-projective characteristic-zero schemes use §3.4a here; free actions give effective torsor quotients. Descent of finite, surjective and étale morphisms uses ModularCurves §§0C and `0E` and the field-descent contract in Exact supplier contracts. Normal projective curve compactifications use AlgebraicCurves Layer 12. Scheme-theoretic `closure` must commute with extension of fields, retaining the specified ambient scheme.
-
-**[InverseGaloisAndArithmeticFundamentalGroups, §§IG.2.4 and IG.2.7, Hilbert specialization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/InverseGaloisAndArithmeticFundamentalGroups/README.md#ig27-weak-approximation-local-conditions-and-norm-pullbacks).** Use Hilbert subsets defined by integral finite étale covers and Hilbert specialization with local conditions over `ℚ`. For the incidence `W → V` retain the constant field `E(D)`: its geometric irreducibility is over `E(D)`, so `W×_{E(D)}L` remains integral for each finite `L/E(D)`. Connected specialization of that cover at `v∈V(Q)` in the prescribed real open gives linear disjointness over `E(D)`. No geometric irreducibility of `W/Q` is required.
-
-**[ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison).** Uniformisation `E(ℂ) ≅ ℂ/Λ` with `H₁(E,ℤ) = Λ`, compatible with Tate modules and full level-`N` bases, and the analytic formula for the scheme-theoretic Weil pairing; in particular the reference root `ζ_ref = e_N(τ/N, 1/N)` on `ℂ/(ℤ τ + ℤ), Im τ > 0`, is independent of `τ` (this calibration fixes the root convention of Layer 8).
-
-**[ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level).** Analytic uniformization of the full ordered level `N ≥ 3`, fixed-pairing, `Γ₁ (N ≥ 4)` and coarse `Γ₀` (every `N > 0`) curves as isomorphisms, with the ordered-basis determinant identified with the chosen root of unity. Import [AdelicAlgebraicGroups §5.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#52-gl₂-over-ℚ-and-principal-levels) separately for its adelic/analytic component calculation. Their comparison is constructed here in §§5.0 and 8.9–8.13, including the genus-one moduli identification, full-level components and determinant/Weil-pairing laws.
-
-**[ModularCurvesPartII, §§6.1–6.2 and 4.8, compact comparison and cusp parameters](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#61-compact-analyticalgebraic-modular-comparison).** Cusp labels, effective stabilizers and widths, analytic parameter `exp(2 π i z/w)` and its transformation under level maps.
-
-**[ModularCurvesPartII, §4.10, geometric connectedness of a fixed-pairing curve](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#410-geometric-connectedness-of-a-fixed-pairing-curve).** Open fixed-pairing fibre geometrically connected and irreducible, deduced from `Γ(N)` quotient without importing arithmetic compactification.
-
-**[ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125).** The basic isogeny correspondences on the modular curves (both legs as moduli maps), their description on the upper half-plane, and the pullback and trace normalization of the Hecke action on differentials. Layer 8 supplies the adelic dictionary for nonintegral `g` through its row-basis comparison; ModularCurvesPartII supplies the geometric isogeny legs and their action on differentials.
-
-**[ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent).** Compatibility of the analytic–algebraic comparison with level changes, diamond operators and complex conjugation; fields of definition of the components and of the canonical cusp. Residue fields of all cusps come from ModularCurvesPartII §§4.1–4.8, 5.11 and 6.3.
-
-**[ModularCurvesPartII, §§5.2, 5.15–5.16 and 5.19, coarse compactifications](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#52-integral-coarse-modular-curves).** Characteristic-zero coarse compactifications for full/composite levels and finite quotients; do not substitute the prime-level diamond quotients of ModularCurves Layer 10.
-
-**[ModularCurvesPartII, §§4.1–4.8, 5.11 and 6.3, formal cusps and cusp fields](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#63-cusp-fields-and-pairing-components).** Normal proper generalized-elliptic compactification, boundary subscheme and formal Tate charts over actual cusp residue fields, compatible with the full/coarse open and all finite legs.
-
-**[ModularCurves, 5b full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5b-full-ordered-bases-and-fixed-pairing).** Existing full ordered-basis scheme for `N ≥ 3` and its row-action/Weil-pairing convention; fixed-pairing model after cyclotomic base change. ModularCurvesPartII §§1.2–1.5 and ModularCurvesPartII §3.14 supply the analytic comparison.
-
-**[ModularCurves, 5a tate normal form and y₁n for n4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5a-tate-normal-form-and-y₁n-for-n4).** Existing fine `Γ₁` moduli scheme for `N ≥ 4` with a point of exact order; the `K₁` stabilizer dictionary uses the first row-basis generator.
-
-**[ModularCurves, 9e the coarse j line and y₀n](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9e-the-coarse-j-line-and-y₀n).** Existing characteristic-zero coarse `Γ₀` cyclic-subgroup moduli: `Y_0(1)` is the coarse `j`-line and, for `N ≥ 3, Y_full(N)/B` by the coarse Borel-quotient formula. No universal elliptic family is claimed.
-
-**[ModularCurves, 0d finite étale schemes and galois actions](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#0d-finite-étale-schemes-and-galois-actions).** The equivalence between finite étale `K`-schemes and finite continuous `Gal(K^s/K)`-sets over a field `K`, used to attach a scheme to the Galois set of formula `(64)`.
-
-**[ModularCurves, 9d coarse moduli schemes and finite quotients](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9d-coarse-moduli-schemes-and-finite-quotients).** Coarse moduli `M([Γ₀(N)])` as a finite quotient of a rigidified representable cover, for `N = 2`, where `9E`'s Borel-quotient formula is not used.
-
-## How to read the build
-
-Layers 0–3 construct arithmetic components, the complex tower, its minimal compactification and algebraicity. Sections 3.4b–3.4e develop the general theory of o-minimal structures that the definable route of §§3.5a–3.7 applies to `R_an,exp`. The extension of general datum maps, the codimension-one complex partial extension and its logarithmic section embedding follow the algebraization of maps and finite quotients in Layer 3. The earlier full-ring argument uses its own local cusp/logarithmic calculation on the separating projective realization; it does not invoke that later global linear-system theorem. Layer 4 fixes canonical reciprocity and proves the three foundational descent results—disjoint special reflex fields, descent of translations and uniqueness—conditionally on actual models. They precede the existence constructions, so inheritance and independence do not depend on the final tower theorem. Layer 5 constructs the CM and Siegel instance; Layer 6 gives the Hodge/abelian-type route. Layer 7 supplies a separate general-data route. Layer 8 applies conditional tower and compactification functoriality to whichever existence route supplied the models. Its abelian-type application does not use Layer 7; §8.16a constructs its auxiliary finite-domain models from the abelian-type strict models.
-
-`Suggested.lean` states the o-minimal foundations of §§3.4b–3.4e, the o-minimality of `R_an,exp` of §3.5a and the reflex-field and type-trace realization theorems of §5.1. The remaining headline signatures require the datum, analytic, realization and canonical-model carriers specified below.
 
 ## Prerequisites constructed here
 
@@ -1436,6 +1330,15 @@ Earlier constructions used here are 0.5 Finite analytic component decomposition;
 
 **Target.** `TauCeti.Shimura.siegel_moduli_uniformization`. Construct the complex analytic uniformization and universal-family comparison of these charts with the Siegel double quotient of Layers 1–3. Use the Riemann bilinear relations and AbelianSchemesAndArithmeticModuli `A5`, comparing homology, integral lattices, polarizations and finite-adelic levels. Give pullback, morphism and level-change laws. For `g=1` identify this rational Siegel moduli functor with the full ordered-basis elliptic functor of ModularCurves §5B; compare AA.5.2’s adelic/analytic components with the independently supplied ModularCurvesPartII §§1.2–1.5 and §3.14 algebraic-curve uniformization, preserving the ordered basis and pairing value. This identification is constructed here; §§5.11–5.13 and 8.9 verify canonical reciprocity, and §§8.11–8.13 verify the determinant and row-action laws. ([Milne, SVI](https://jmilne.org/math/xnotes/svi.pdf), §6, especially Proposition 6.3, pp.70–71, and Theorem 6.11, p.74; [ModularCurvesPartII](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md), §§1.2–1.5,3.14.)
 
+*Needs:* §§P.4, 1.1–1.4, 2.7, 3.3 and 3.4a (the Siegel datum and its double quotient, level maps and
+translations, its algebraization at neat level and its coarse finite quotients);
+AbelianSchemesAndArithmeticModuli Layers A0, A1, A2, A3, A4, A5 and A6 (abelian schemes, rigidity,
+duality and polarizations, isogenies and level structures, Tate realizations, complex uniformization and
+the Riemann bilinear relations, Hom and quasi-isogenies); SchemeAndStackFoundations §§1.17 and 1.23
+(quotients and representability, fine and coarse moduli spaces); ModularCurves §5.2 (full ordered bases
+and fixed pairing); AdelicAlgebraicGroups §5.2 (`GL₂` over `ℚ` and principal levels); ModularCurvesPartII
+§§1.2–1.5 and 3.14 (elliptic uniformization, the analytic Weil pairing, open modular uniformization).
+
 **Checks.**
 
 - At genus one all elliptic curves carry the canonical principal polarization, including the universal full-level family.
@@ -1490,6 +1393,12 @@ Prove the type-norm identities as follows. `(a)` For `E*⊂k⊂ℂ, N_{k,Φ}=N_�
 
 Prove `TauCeti.Shimura.ReflexNorm.cm_type` as follows. For the CM torus datum `(Res_{E/ℚ}G_m,h_Φ)` of the local datum foundations of §§P.1–P.4, so that `E(T,h_Φ)=E*`, the cocharacter reflex norm `r_{h_Φ}:Res_{E*/ℚ}G_m→Res_{E/ℚ}G_m` of [4.2 Reflex norm of a special torus](#42-reflex-norm-of-a-special-torus) equals `N_Φ`, as morphisms of tori and on finite ideles. In split coordinates both send a to the element whose `φ`-component is the product of `ρ(a)` over the embeddings `ρ:E*→ℂ` for which `σ⁻¹∘φ∈Φ`, where `σ∈Aut(ℚ̄/ℚ)` extends `ρ`. This condition is independent of the extension: two such `σ` differ on the right by an automorphism fixing `E*`, and that stabilizer preserves `Φ`. Embeddings and compositions here are restricted to `ℚ̄` (SVI Example 12.4(b), p.112, and `(60)`, p.114; Milne CM, Proposition 1.26, p.17).
 
+*Needs:* §§P.1–P.4 (the local datum foundations: the CM torus datum and its cocharacter reflex field);
+§4.2 (*Reflex norm of a special torus*); ReductiveGroupsPartII Layer RG2.0a (Weil restriction and the
+Deligne torus); AdelicAlgebraicGroups §1.4 (restriction of scalars on adelic points); Mathlib
+`NumberField.IsCMField`, `NumberField.ComplexEmbedding.conjugate`, `IntermediateField.adjoin`,
+`IntermediateField.adjoin_le_iff` and `LinearMap.det`.
+
 **Checks.**
 
 - For `E=ℚ(i)` and `Φ={i↦i}, E*=ℚ(i)` and `N_Φ` is the identity under the selected embedding; `N_Φ(2+i)·ι(N_Φ(2+i))=(2+i)(2−i)=5=Nm(2+i)`.
@@ -1512,6 +1421,11 @@ Use `A5` to obtain the analytic family. Add an appropriate level after an étale
 Borel algebraizes its classifying map into the neat arithmetic quotient. Pull back the universal abelian scheme and descend through the level cover.
 
 Algebraize homomorphisms via the relative moduli/rigidity and proper comparison, not a claim that all holomorphic functions on `S` are algebraic.
+
+*Needs:* §§3.2 and 5.0 (Borel algebraicity; the rational Siegel moduli); AbelianSchemesAndArithmeticModuli
+Layer A5 (analytic abelian families); AbelianSchemesAndArithmeticModuli §§A1.2, A3.7 and A3.8 (rigidity,
+polarized Weil pairings, full level structures); ComplexComparisonPartII Layer C4 (the proper
+comparison).
 
 **Checks.**
 
@@ -1542,6 +1456,11 @@ Expose the following operations and laws.
 - An actual abelian variety with an injective CM-algebra action of dimension `2 dim A` supplies the full CM object and its `Lie` type; a compatible polarization is included when Rosati data are required.
 - Two `E`-linear quasi-homomorphisms between full CM objects agreeing on `H₁(-,Q)`, or on a rational Tate module after comparison, are equal.
 
+*Needs:* §5.1 (*CM types, reflex fields and reflex norms*); AbelianSchemesAndArithmeticModuli Layer A5
+(uniformization, `H₁` and the `Lie` eigenspaces); AbelianSchemesAndArithmeticModuli §§A2.5, A3.9, A6.2,
+A6.7, A6.14 and A6.22 (polarizations, the Rosati involution, faithfulness on Tate modules,
+finite-dimensional `End⁰`, Rosati positivity, coefficient Hom and quasi-isogenies).
+
 **Checks.**
 
 - An elliptic curve with an imaginary quadratic embedding in `End⁰` has a full CM action of degree two.
@@ -1562,6 +1481,10 @@ At maximal order the integral lattice is locally an invertible `O_E`-module, yie
 
 Use injectivity of rational `Hom` on Tate modules for uniqueness of a quasi-isogeny.
 
+*Needs:* §5.3 (*CM abelian varieties with their algebra action*); AbelianSchemesAndArithmeticModuli
+Layer A5 (uniformization); AbelianSchemesAndArithmeticModuli §§A3.2, A4.1, A6.2 and A6.7 (torsion of the
+multiplication maps, the Tate module, faithfulness and injectivity of Hom on Tate modules).
+
 **Checks.**
 
 - The rational rank statement includes product CM algebras.
@@ -1580,6 +1503,10 @@ Use the fixed CM action/type locus and rigidity to show its moduli point is alge
 Extend the field to define the action/polarization/level. Do not assert that every arbitrary complex abelian variety has a number-field model.
 
 The rigidity and descent argument for the CM locus is proved here, as a step separate from the main theorem.
+
+*Needs:* §§5.0, 5.1 and 5.3 (the rational Siegel moduli; CM types; CM abelian varieties);
+AbelianSchemesAndArithmeticModuli Layer A6 (endomorphisms, Hom and their spreading and descent);
+AlgebraicModuliForArithmeticGeometry §3.5 (polarized descent); §4.9b (continuous field descent).
 
 **Checks.**
 
@@ -1601,6 +1528,10 @@ Apply NeronModelsAndSemistableAbelianVarieties §5.1 to get good reduction. The 
 
 Compactness and the Rosati norm constraint alone do not imply finite inertia. In particular, absolute local inertia is not virtually pro-p.
 
+*Needs:* §§5.4 and 5.5 (the rank-one CM Tate module; number-field models);
+NeronModelsAndSemistableAbelianVarieties §§3.7, 3.10 and 5.1 (unipotence of inertia of exponent two,
+semistable reduction after a finite separable extension, Néron–Ogg–Shafarevich).
+
 **Checks.**
 
 - This is potential good reduction, not good reduction over the original field.
@@ -1620,6 +1551,11 @@ Let `C` be the centralizer of `E` in `End⁰` of the reduction. AbelianSchemesAn
 
 AbelianSchemesAndArithmeticModuli §A6.11 makes the Frobenius endomorphism integral over `Z`, so its element of `E` lies in `O_E`. The compatible polarization and Rosati conjugation give `ππbar=q`.
 
+*Needs:* §§5.4 and 5.6 (the rank-one CM Tate module; potential good reduction);
+AbelianSchemesAndArithmeticModuli §§A2.5, A3.1, A3.9, A4.1, A6.7, A6.11 and A6.25 (polarizations,
+isogenies, the Rosati involution, the integral Tate module, finite rank of Hom, the characteristic
+polynomial on the Tate module, relative Hom and normal-base extension).
+
 **Checks.**
 
 - The Frobenius is arithmetic `q`-power on the reduction; Layer `4 art` is its inverse on Galois reciprocity.
@@ -1637,6 +1573,10 @@ Compare the `Lie` eigenspace lengths of the CM action at `P` with the Frobenius 
 Use type counting to identify the valuation at each CM prime.
 
 Translate the product ideal through the reflex norm. For product algebras use the torus norm; the field reflex-type formula alone is not a product reflex type.
+
+*Needs:* §§4.2, 5.1 and 5.7 (the reflex norm of a special torus; CM types and reflex norms; the CM
+Frobenius endomorphism); AbelianSchemesAndArithmeticModuli Layer A4 (the realizations at the good
+reduction: Tate modules, `Lie` and the Barsotti–Tate group of the Frobenius kernel).
 
 **Checks.**
 
@@ -1657,6 +1597,10 @@ Compose ideal multiplications to obtain a finite ray-class homomorphism; prove i
 
 At almost every suitable good unramified prime use Shimura–Taniyama. Dirichlet/Chebotarev prime generation of ray classes extends equality to every class.
 
+*Needs:* §§5.1, 5.4, 5.5 and 5.8 (CM types and reflex norms; the rank-one CM Tate module; number-field
+models; the Shimura–Taniyama calculation); ClassFieldTheory Layer 11 (the global class formation and
+global Artin reciprocity).
+
 **Checks.**
 
 - Equality only on a few Frobenius elements is insufficient; excluded primes form a finite set and remaining primes generate every ray class.
@@ -1670,6 +1614,9 @@ This uses [5.5 Number-field models for full CM objects](#55-number-field-models-
 **Target.** `TauCeti.Shimura.unit_congruence_topology`. For a number field `F` and a finite-index torsion-free subgroup `U⊂O_F×`, import [GL2AutomorphicRepresentationsAndTransfer §R16.1.7](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/GL2AutomorphicRepresentationsAndTransfer/README.md#r1617-congruences-detecting-finite-index-subgroups-of-s-units), `chevalley_power_congruence`, with its finitely generated subgroup `E=U` and empty excluded-place set; for a finite-index `U′⊂U` take `n` the exponent of the finite group `U/U′`, so that `Uⁿ⊂U′`. Deduce that the finite-idelic subspace topology on `U` equals its full profinite topology: congruence kernels have finite index, and the supplier places one inside every finite-index `U′⊂U`. Identify the `closure` of `U` in the compact integral finite ideles with its profinite completion, hence also its `closure` in `A_{f,F}×`. For a CM field `E` choose such a `U` inside the maximal real subfield's units and prove
 `ker(art_E:A_{f,E}×/E×→Gal(E^ab/E))=closure(E×)/E×≅closure(U)/U`.
 This quotient is fixed by CM conjugation and uniquely divisible by every positive integer; use the unit rank and the identification with `(ℤ̂/Z)^r`. Apply this componentwise to CM product algebras before §5.10. This target owns these topology and residual-kernel deductions; the generic Chevalley congruence theorem remains with the `GL₂` supplier, while ClassFieldTheory Layer 13 supplies the cyclic Hasse norm theorem separately. ([Serre, Sur les groupes de congruence des variétés abéliennes](https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=3061&wshow=paper), §3.5, pp.3–20; [Milne 2007c](https://jmilne.org/math/articles/2007c.pdf), Lemma 3.6, p.21.)
+
+*Needs:* §4.1 (*Milne geometric Artin conversion*); GL2AutomorphicRepresentationsAndTransfer §R16.1.7
+(`chevalley_power_congruence`); ClassFieldTheory Layer 11 (global Artin reciprocity).
 
 **Checks.**
 
@@ -1686,6 +1633,10 @@ Reduce by an `E`-linear quasi-isogeny to maximal integral order. Choose an `E`-l
 The ideal theorem identifies `η(σ)/r_Φ(s)` modulo every finite torsion level. The conjugation/norm-one condition removes the residual `closure` ambiguity (`2007c` 3.6–3.12), using §5.9a and ClassFieldTheory Layer 13’s cyclic Hasse norm theorem.
 
 Faithfulness on the rational Tate module gives uniqueness. Transport back through the chosen `E`-isogeny.
+
+*Needs:* §§4.1, 4.2, 5.4, 5.9 and 5.9a (the Artin convention; reflex norms; the rank-one CM Tate module;
+CM ideal reciprocity; the CM closure quotient); ClassFieldTheory Layers 11 and 13 (global Artin
+reciprocity; the cyclic Hasse norm theorem).
 
 **Checks.**
 
@@ -1706,6 +1657,11 @@ Class field theory identifies the quotient scalar as a positive rational number.
 
 Apply the formula to the actual symplectic Tate trivialization and its `K`-orbit, not a raw matrix without the quasi-isogeny equivalence.
 
+*Needs:* §§4.1 and 5.10 (the Artin convention; the main theorem of complex multiplication);
+AbelianSchemesAndArithmeticModuli §§A2.5, A3.7, A3.8 and A3.9 (polarizations, polarized Weil pairings,
+level structures, the Rosati involution); ClassFieldTheory Layer 11 (the cyclotomic character and global
+reciprocity).
+
 **Checks.**
 
 - The similitude factor is `χ/N`, not `N/χ` in this `α` convention.
@@ -1722,6 +1678,10 @@ Prove `TauCeti.Shimura.siegel_special_cm` as follows. Assume `g≥1`. For the ge
 Use the Mumford–Tate torus criterion for a polarized weight-one Hodge structure, with the Mumford–Tate group of §P.3a.
 
 By complete reducibility and positive Rosati involution, a torus Mumford–Tate action gives a full CM algebra in the endomorphisms. Conversely a full CM algebra forces a torus Hodge image.
+
+*Needs:* §§P.1, P.3a, P.4 and 5.3 (special pairs; Mumford–Tate groups; the Siegel datum; CM abelian
+varieties); AbelianSchemesAndArithmeticModuli §§A6.5, A6.8, A6.14 and A6.37 (complete reducibility, the
+semisimple endomorphism algebra, Rosati positivity, the CM isotypic decomposition).
 
 **Checks.**
 
@@ -1742,6 +1702,11 @@ Construct the rational generic Siegel moduli object from §5.0 and its analytic 
 For every special point use the product-algebra CM criterion and main theorem to identify Galois transport of the represented polarized level object.
 
 Compare its scalar action with the special-pair cocharacter reflex norm. Extend to all levels via finite quotients.
+
+*Needs:* §§P.4, 3.4a, 4.2, 4.3 and 4.4 (the Siegel datum; finite quotients; reflex norms, finite-level
+reciprocity and the canonical-model condition); §§5.0, 5.2, 5.10, 5.11 and 5.12 (the rational Siegel
+moduli and their algebraization; the main theorem of complex multiplication with polarization and level;
+Siegel special points are full CM).
 
 **Checks.**
 
@@ -1932,6 +1897,9 @@ Construct §§7.0a–7.0b before §7.5, §7.0c before §7.12, §§7.0e–7.0f be
 
 **Target.** `TauCeti.Shimura.SerreProtorus`. For every finite Galois CM extension `L/ℚ` construct the torus `S^L` with character lattice consisting of `χ=Σ n_ρ[ρ]∈Z[Hom(L,ℚ̄)]` such that `(σ−1)(c+1)χ=0` for every `σ`, with `c` complex conjugation. Construct its universal cocharacter `μ^L`, rational weight, conjugation and the norm transition maps `S^{L′}→S^L`. Prove the universal mapping property for a rational torus split by `L` with a cocharacter satisfying this character relation. Form the Serre protorus `S=lim S^L` and its universal cocharacter, with finite-level factorization of torus morphisms. Use the algebraic torus character dictionary of ReductiveGroups and RG2.0a. ([Milne–Shih, Langlands's construction of the Taniyama group](https://jmilne.org/math/articles/1982c.pdf), §1, equations (1.1)–(1.3), pp.230–232.)
 
+*Needs:* ReductiveGroups Layer 4 (diagonalizable groups and tori: the character dictionary);
+ReductiveGroupsPartII Layer RG2.0a (Weil restriction and the Deligne torus).
+
 **Checks.**
 
 - For `L=ℚ(i)`, the two character coefficients have constant sum under conjugation; `S^L` is `Res_{L/ℚ}G_m`.
@@ -1941,6 +1909,11 @@ Construct §§7.0a–7.0b before §7.5, §7.0c before §7.12, §§7.0e–7.0f be
 ### 7.0b Taniyama extension and torsors
 
 **Target.** `TauCeti.Shimura.TaniyamaExtension`. For finite Galois CM extensions `L/ℚ`, use GL2AutomorphicRepresentationsAndTransfer §R17.5.0’s relative extensions `1→C_L→W_{L/ℚ}→Gal(L/ℚ)→1` and global Weil group, with their supplied transfer, norm-transition, local-map and reciprocity compatibilities. Use the imported projection and abelianization comparison to lift elements of `Gal(L^ab/ℚ)` as in Milne–Shih (3.2), retaining the class-formation fundamental class represented by the imported extension. Construct the associated Serre-torus extensions over `Gal(L^ab/ℚ)` by Milne–Shih §3’s cocharacter cocycle construction using §7.0a, and pull them back to `Gal(ℚ̄/ℚ)`. Prove that changing a representative cocycle by a coboundary gives an isomorphism of the resulting Serre-torus extensions preserving their finite-adelic sections. Prove that the Serre-level transition maps induce Galois restriction on the quotient and the §7.0a norm on the kernel, and that the imported transfer/reciprocity squares remain commutative after the Serre-torus maps. Use this single Weil-extension system throughout. Construct the compatible extensions by `S^L` and their inverse limit `1→S→𝒯→Gal(ℚ̄/ℚ)→1`, with the norm-compatible continuous finite-adelic homomorphic section. Prove independence from the auxiliary Weil representatives, the transition laws and the extension multiplication. For `σ` construct the actual `S`-torsor `S_σ` above `σ`, its distinguished finite-adelic point and the contracted-product multiplication isomorphisms, with identity, associativity and cocycle laws. Push these torsors along the universal marked cocharacter homomorphism `S→T^ad`; give base-change and torus-morphism compatibility and faithful descent of morphisms. This supplies the arithmetic torsors of §7.5, before their Shimura interpretation. ([Milne–Shih](https://jmilne.org/math/articles/1982c.pdf), §2, especially Corollary 2.8 and Remark 2.9, pp.233–239; §3, diagrams (3.1)–(3.2), pp.242–243, transfer diagram, p.250, Proposition 3.11 and Lemma 3.12, pp.250–256; Remark 3.18, p.259.)
+
+*Needs:* §7.0a (*Serre protorus*); GL2AutomorphicRepresentationsAndTransfer §R17.5.0 (relative Weil
+groups, the global Weil group, transfer and reciprocity); ClassFieldTheory Layer 11 (the global class
+formation and its fundamental class); SchemeAndStackFoundations §§1.15 and 1.16 (torsors and contracted
+products).
 
 **Checks.**
 
@@ -1953,6 +1926,10 @@ Construct §§7.0a–7.0b before §7.5, §7.0c before §7.12, §§7.0e–7.0f be
 
 **Target.** `TauCeti.Shimura.finite_normalizer_index`. Let `D` be a positive-dimensional Hermitian symmetric domain with no Euclidean or compact factors and `Γ⊂Aut_hol(D)` a torsion-free arithmetic lattice acting effectively. Prove that `N=Norm_{Aut_hol(D)}(Γ)` is discrete and `[N:Γ]` is finite. Lifting automorphisms of `Γ∖D` to its simply connected domain identifies `Aut_hol(Γ∖D)=N/Γ`; consequently its algebraic automorphism group is finite. Prove countability and closedness of `N` and apply the Baire/`Lie` argument, then use finite covolume for the index. Retain component permutations for a finite disjoint union. ([Milne 1999](https://jmilne.org/math/articles/1999cP.pdf), Lemma 2.2 and its normalizer proof, p.4; Margulis, Discrete subgroups of semisimple `Lie` groups, II §6.3, cited there.)
 
+*Needs:* §P.2 (*Hermitian components*); ArithmeticLocallySymmetricSpaces §§ALS.0.5–ALS.0.9 (proper
+actions of arithmetic groups and their quotients); AdelicAlgebraicGroups §3.4 (arithmetic quotients and
+the Borel–Harish-Chandra covolume criterion).
+
 **Checks.**
 
 - A neat modular arithmetic curve has finite automorphism group, although its open analytic uniformization is noncompact.
@@ -1962,6 +1939,10 @@ Construct §§7.0a–7.0b before §7.5, §7.0c before §7.12, §§7.0e–7.0f be
 ### 7.0d Ranked S-arithmetic reconstruction
 
 **Target.** `TauCeti.Shimura.s_arithmetic_reconstruction`. For the almost `ℚ`-simple simply connected connected datum of §7.1, construct `Γ₀` from the lifted conjugated Hecke correspondences on the Hermitian universal cover of §7.6 as in Milne 3.3–3.4. For a sufficiently large nonempty finite set `S` of finite primes, its subgroup `Γ₀,S^+` is an irreducible lattice in `G′_S=Aut(D′)^+×∏_{p∈S}G(ℚ_p)`. Require the sum of local ranks to be at least two. Prove arithmeticity in this precise setting: recover a `ℚ`-group `G₁` and `ψ_S:(G₁)_R×∏_{p∈S}(G₁)_{ℚ_p}→G′_S` with an `S`-arithmetic subgroup mapping commensurably to `Γ₀,S^+, ψ_∞` surjective with compact kernel and each `ψ_p` an isomorphism. Prove uniqueness and compatibility as `S` grows. Apply superrigidity to the adjoint faithful representations of this lattice, retaining unboundedness and Zariski density, to place `Γ₀` in `ψ(G₁(Q))·Z(G(𝔸_f))`, and identify the compatible finite-local maps. No rank-one lattice rigidity is asserted. ([Milne 1983](https://jmilne.org/math/articles/1983a.pdf), Lemmas 3.5–3.7 and their proofs, pp.248–250, using Margulis's arithmeticity and superrigidity theorems, Theorems 7 and 8 of Margulis 1977.)
+
+*Needs:* §§1.5, 7.1 and 7.6 (holomorphic Hecke correspondences; the reduced datum; the Hermitian
+universal cover of the conjugate quotient); AdelicAlgebraicGroups §3.4 (`S`-arithmetic subgroups and
+arithmetic quotients); ReductiveGroups Layer 7 (structure theory).
 
 **Checks.**
 
@@ -1973,6 +1954,10 @@ Construct §§7.0a–7.0b before §7.5, §7.0c before §7.12, §§7.0e–7.0f be
 
 **Target.** `TauCeti.Shimura.global_centre_adjoint_comparison`. For a semisimple simply connected group `G` over a number field `k` with no simple factor of type `A_n` for `n≥4`, prove injectivity of `H¹(k,Z(G))→∏_{v finite}H¹(k_v,Z(G))`. Construct the centre's finite character/Galois module, reduce by products and Weil restriction, and use the cyclic splitting-field argument in the corrected Lemma 3.8; this is not an assertion about `H¹(k,G)`. Construct twisting compatibility. Separately prove the adjoint Hasse comparison used in Milne p.258: classes of torsors under a semisimple adjoint `k`-group that agree at every place agree globally, with the comparison isomorphism on the represented inner forms. Apply it to the finite-locally trivial marked twists with equal real classes. The exceptional `A_n` central adjustment is the separate §7.7 proof using its rank-one subgroups, rather than an application of the first assertion. ([Milne 1983](https://jmilne.org/math/articles/1983a.pdf), corrected Lemma 3.8, p.250; special-point transition, p.258, citing Langlands, *Les débuts d'une formule des traces stables*, VII.6, for the adjoint Hasse principle; V. P. Platonov and A. S. Rapinchuk, *Algebraic Groups and Number Theory*, Academic Press (1994), Theorem 6.22, p.336, for the adjoint Hasse principle and twisting.)
 
+*Needs:* ReductiveGroups Layers 4, 6 and 7 (character modules of tori, centres of semisimple groups,
+structure theory); ReductiveGroupsPartII Layer RG2.0a (Weil restriction); AdelicAlgebraicGroups §4.1
+(weak approximation and torsors); ClassFieldTheory Layer 11 (global class field theory).
+
 **Checks.**
 
 - For `SL₂` the centre is `μ₂`, so the first map is the finite-place square-class test.
@@ -1983,6 +1968,10 @@ Construct §§7.0a–7.0b before §7.5, §7.0c before §7.12, §§7.0e–7.0f be
 
 **Target.** `TauCeti.Shimura.quadratic_torus_norms`. For a quadratic CM extension `L/F` with `F` totally real and `T` split by `L` and compact at all real places, conjugation acts by `−1` on `X_*(T)`; identify `T` with a product of `Res¹_{L/F}G_m` using a lattice basis. Construct `H¹(F,T)≅(F×/Nm L×)^r`, with its localization maps. Import the cyclic Hasse norm theorem from ClassFieldTheory Layer 13 and prove the real-localization surjectivity needed to prescribe a single real obstruction: weak approximation chooses representatives with the required signs. A totally positive representative a becomes a norm after the totally real extension `F(√a)`, since `Nm(√a)=a` in the base-changed quadratic algebra. Prove compatibility of these operations with the root-torus inclusions in §7.10 and with successive extensions. ([Milne 1983](https://jmilne.org/math/articles/1983a.pdf), Remark 4.2, p.253, and Weyl-length induction, pp.260–261.)
 
+*Needs:* ClassFieldTheory Layer 13 (the cyclic Hasse norm theorem); AdelicAlgebraicGroups §4.1 (weak
+approximation and torsors); ReductiveGroups Layer 4 (tori and cocharacter lattices); ReductiveGroupsPartII
+Layer RG2.0a (Weil restriction).
+
 **Checks.**
 
 - For `ℚ(i)/Q` the real norm image is `ℝ>0`, so `−1` gives a nontrivial real class.
@@ -1992,6 +1981,9 @@ Construct §§7.0a–7.0b before §7.5, §7.0c before §7.12, §§7.0e–7.0f be
 ### 7.0g Compact-case metric input
 
 **Target.** `TauCeti.Shimura.compact_negative_ke_metric`. For a smooth projective complex variety `V` with ample canonical bundle, construct the unique Kähler–Einstein metric with usual Ricci form `−ω` and Kähler class `2πc₁(K_V)`. Prove existence by the negative-first-Chern-class complex Monge–Ampère argument and uniqueness by its comparison principle. Prove completeness on `V` and compatibility with finite étale covers: pullback is the normalized metric on each compact cover by uniqueness. Isomorphisms between such covers preserve it, so their lifts give the invariant metric needed for the conjugated arithmetic tower. Use Milne's opposite sign for Ricci of a volume element only when translating to his positive-volume criterion. Apply his Theorem 2.4 to the lifted group action and finite volume to recover the Hermitian symmetric universal cover; a negative Einstein metric alone is insufficient to assert symmetry. This compact-case input precedes §7.6. ([Yau, On the Ricci curvature of a compact Kähler manifold and the complex Monge–Ampère equation, I](https://doi.org/10.1002/cpa.3160310304), §6, Theorems 4–5 and the ample-canonical deduction, pp.383–385; [Milne, Kazhdan's theorem on arithmetic varieties](https://www.jmilne.org/math/articles/1984T.pdf), Theorem 2.4 and Remark 2.7, pp.9–12.)
+
+*Needs:* ComplexHessianEquations Layers 4 and 6 (the comparison principle and the a priori estimates for
+the complex Monge–Ampère equation); §P.2 (*Hermitian components*).
 
 **Checks.**
 
@@ -2004,6 +1996,11 @@ Construct §§7.0a–7.0b before §7.5, §7.0c before §7.12, §§7.0e–7.0f be
 **Target.** `TauCeti.Shimura.clozel_top_forms_growth`. In the reduced case of §7.1 let `G/ℚ` be connected, simply connected, semisimple and almost `ℚ`-simple, with `G(ℝ)` noncompact and Hermitian domain `D`. Construct the finite-place supercuspidal input of Clozel §3.1: a place `p_0`, a unitary supercuspidal `π_(p_0)`, a compact open `K_(p_0)` with nonzero fixed vectors, and its matrix-coefficient test. Choose a nonempty finite set `S` of primes disjoint from `{p_0}`, a sufficiently small neat factorizable `K_0`, and a nested normal congruence tower `K_i=K_(p_0)×K_(S,i)×K^(S,p_0)`, with `K_(S,i)` tending to 1 and the other factors fixed. Prove that `Γ_i=G(ℚ)∩K_i` have trivial intersection; the adelic `K_i` themselves retain the fixed local factors. For the holomorphic discrete series `W` of square-integrable holomorphic top forms on `D`, prove
 `liminf_i m(W,L²_cusp(Γ_i∖G(ℝ)))/[Γ_0:Γ_i]>0`.
 Use SmoothRepresentationsOfLocalGroups §SR.`3a`.1 for local matrix coefficients and formal-degree orthogonality, and AutomorphicSpectralTheory §0.48 for real discrete series, §6.18 for pseudo-coefficients, and §§6.12–6.16 for fine expansions and trace distributions. Construct the shrinking-level trace estimates needed for this bound here, as in Clozel §§3,5; these estimates are additional to the supplied trace identities. Identify the `W`-multiplicity with `dim H⁰_(2)(Γ_i∖D,Ω^dim D)`, and deduce a positive normalized lower bound for these `L²` holomorphic top forms, after discarding finitely many levels if necessary. Prove its transport to conjugate varieties by extension to top forms on smooth compactifications and invariance of their algebraic dimensions. This is the congruence-tower bound with fixed supercuspidal place; it assumes no general limit-multiplicity conjecture. ([Clozel, On limit multiplicities of discrete series representations in spaces of automorphic forms](https://doi.org/10.1007/BF01388963), Invent. Math. `83 (1986)`, Theorem `1A`, §3, pp.268–276, and Theorem 1, §5.1, pp.280–281; [Milne, Kazhdan's theorem on arithmetic varieties](https://www.jmilne.org/math/articles/1984T.pdf), p.19 and Lemmas 3.18–3.19, p.20.)
+
+*Needs:* §7.1 (the reduced case); SmoothRepresentationsOfLocalGroups §SR.3a.1 (supercuspidal matrix
+coefficients and formal degrees); AutomorphicSpectralTheory §§0.48, 6.12–6.16 and 6.18 (real discrete
+series, fine expansions and trace distributions, pseudo-coefficients); AdelicAlgebraicGroups §4.3 (neat
+levels).
 
 **Checks.**
 
@@ -2018,6 +2015,12 @@ Use SmoothRepresentationsOfLocalGroups §SR.`3a`.1 for local matrix coefficients
 Use AbelianSchemesAndArithmeticModuli §§A4.1, `A4`.3–`A4`.4 and `A5`.6–`A5`.7 for abelian schemes, degree-one realizations, exterior powers and the homology/cohomology conventions. Use ComplexComparisonPartII §§C5.1–C5.3 for the multiplicative Betti/de Rham and relative Hodge comparisons, and §C6.6 for the rational étale comparison. These are the realization carriers of this target. On every tensor expression, if `c_dR,A` is the Betti/de Rham comparison, require `c_dR,τA(t_B^τ)=τ_*c_dR,A(t_B)`, with scalar extension understood. Require the analogous equality for the finite-adelic étale comparison and algebraic base change of étale realizations. Prove compatibility with quasi-isogenies, products, duality, contractions and tensor relations; transport by `τ` followed by `σ` equals transport by `στ`.
 
 Construct the family form as well. For an abelian scheme over a smooth connected finite-type complex base, a rational flat tensor of type `(0,0)` on every fibre has a horizontal algebraic de Rham realization and compatible étale realization, and conjugation transports these to the rational flat Hodge tensor on the conjugate family. Construct those algebraic realizations on the supplied bundles; analytic flatness alone does not assert algebraicity. Prove the deformation principle for compatible horizontal realization sections, then reduce abelian Hodge tensors to CM fibres and the split Weil classes of Deligne's proof. This supplies the absolute-Hodge and family input independently of the general Shimura conjugation theorem. ([Deligne, Hodge cycles on abelian varieties](https://www.jmilne.org/math/Documents/Deligne82.pdf), §2, Theorem 2.11, Theorems 2.12 and 2.15, tensor formulation preceding Example 2.3, p.16, and §§3–6.)
+
+*Needs:* §§P.3, P.3a and 5.3 (Hodge structures, Mumford–Tate groups, CM abelian varieties);
+AbelianSchemesAndArithmeticModuli §§A4.1, A4.3, A4.4, A5.6 and A5.7 (the Tate module, first de Rham
+cohomology, the exterior structure, analytic families, degree-one realization conventions);
+ComplexComparisonPartII §§C5.1–C5.3 and C6.6 (the multiplicative Betti/de Rham and relative Hodge
+comparisons, the rational étale comparison).
 
 **Checks.**
 
@@ -2050,6 +2053,11 @@ Retain the finite-adelic realization equality of §7.0i, so that the tensor-pres
 
 For an abelian-type connected datum, use its actual Hodge-type witness and central derived isogeny. The complex comparisons of §§6.3 and 6.6 give a common sufficiently small finite level and the finite effective quotient maps through the relevant congruence completions. Retain these maps, their kernels and their level indices, rather than identifying full varieties from their derived groups. Conjugation preserves the finite étale common covers and their finite quotient diagrams. At torsion-free effective target levels these are unramified quotient maps; covering-space theory gives the same Hermitian universal domain and a finite-index extension or subgroup of its arithmetic lattice. For an arbitrary arithmetic subgroup commensurable with these congruence groups, use their common finite-index subgroup and ComplexComparisonPartII §C6.2 / `riemannExistence` to algebraize the finite analytic covers before conjugating them. This proves the moduli branch of §7.6 for abelian type. Use the earlier complex quotient comparisons, without the conjugation comparisons of §§7.7–7.11. ([Milne, Kazhdan's theorem on arithmetic varieties](https://www.jmilne.org/math/articles/1984T.pdf), p.2, moduli argument and finite étale reduction; [Milne, SVI](https://jmilne.org/math/xnotes/svi.pdf), §14, especially Proposition 14.16, pp.127–128.)
 
+*Needs:* §§2.7, 3.2, 3.3, 5.2, 6.2, 6.3, 6.6 and 7.0i (the connected algebraization and its maps; weight-one
+algebraization; Hodge-type models; connected towers and central-isogeny descent; absolute Hodge tensors);
+AbelianSchemesAndArithmeticModuli §A5.5 (the polarized Hodge equivalence); ComplexComparisonPartII §C6.2
+(`riemannExistence`).
+
 **Checks.**
 
 - For the Siegel datum, transport of the polarization and level gives the conjugate polarized abelian moduli problem.
@@ -2066,6 +2074,10 @@ Use the classification of `ℚ`-simple semisimple groups as restrictions of scal
 Separate the central torus/component reconstruction from the semisimple conjugation assertion.
 
 Use product and central-isogeny descent only with their completed symmetry; do not identify full data by derived groups.
+
+*Needs:* §§P.1, 6.4, 6.5 and 6.6 (pure data; connected and full canonical formulations; products;
+central-isogeny descent); ReductiveGroups Layer 7 (structure theory); ReductiveGroupsPartII Layer RG2.0a
+(Weil restriction).
 
 **Checks.**
 
@@ -2088,6 +2100,10 @@ Construct the diagonal inclusion into `Res_{F′/Q}(G′_{F′})` with the induc
 
 Apply the subgroup comparison principle of Milne 1.6 and §6.4. Compatibility and choice independence are checked in the marked comparison.
 
+*Needs:* §§P.1, 3.4, 6.4 and 7.1 (pure data; algebraic maps of data; connected formulations; the reduced
+datum); ReductiveGroups Layer 7 (structure theory); ReductiveGroupsPartII Layer RG2.0a (Weil
+restriction).
+
 **Checks.**
 
 - The extension need not be chosen canonically.
@@ -2109,6 +2125,10 @@ Construct the reductive subgroup generated by `T′` and the `±α` root groups 
 
 Use the `A₁` symplectic realization and Layers 5–6 to prove its marked conjugation comparison from CM, not just canonical-model existence. Prove that `A₁` comparison here, with its functoriality for the inclusion (Milne 1983 Remark 1.5, p.242; Milne–Shih, Conjugates of Shimura varieties, §9); canonical-model existence for the `A₁` datum alone does not give it.
 
+*Needs:* §§P.1, 5.10, 5.11, 6.2, 6.7 and 7.2 (pure data; the main theorem of complex multiplication with
+polarization and level; Hodge- and abelian-type canonical models; the auxiliary splitting extension);
+ReductiveGroups Layer 7 (structure theory).
+
 **Checks.**
 
 - A root may be compact at some places and noncompact at another.
@@ -2129,6 +2149,8 @@ Use irreducibility of the absolute root system and Galois action to show the rel
 Compute each subgroup centre by vanishing of its root characters.
 
 Apply Corollary 4.4 to their adelic intersections with the rational quotient retained.
+
+*Needs:* §7.3 (*Root subdata of type A₁*); ReductiveGroups Layer 7 (structure theory).
 
 **Checks.**
 
@@ -2159,6 +2181,10 @@ Expose the following operations and laws.
 - An inclusion of connected data preserving the marked adjoint torus/cocharacter induces the compatible inclusion of twists and their adelic trivializations. Identity and composition hold.
 - Two morphisms of contracted-product twists agreeing after a common torsor-trivializing faithfully flat extension are equal; marked isomorphisms also retain the torus and distinguished adelic trivialization.
 
+*Needs:* §§P.1, P.3, 6.3, 7.0a, 7.0b and 7.1 (special pairs; cocharacters; connected towers; the Serre
+protorus; the Taniyama extension and its torsors; the reduced datum); ReductiveGroups Layer 7 (structure
+theory); SchemeAndStackFoundations §1.16 (contracted products).
+
 **Checks.**
 
 - For `τ=id` the distinguished torsor section gives the original datum and identity adelic map.
@@ -2181,6 +2207,11 @@ For symplectic/abelian-type quotients use §7.0j: transport all defining tensors
 For the remaining `E₆/E₇` and mixed `D` cases construct the Bergman-form and lower-dimensional arithmetic-subvariety argument of Kazhdan, On arithmetic varieties II, pp.139–159. Use §7.0h’s proved Clozel bound and multiplicity/top-form comparison for the nonzero `L²` top-form input, and Milne’s detailed proof exposition §§2–4 for the finite-volume and Bergman nondegeneracy arguments. Milne 1983 Theorem 3.2 states the conclusion.
 
 Prove that exceptional uniformization argument as an input to the weak comparison; the general conjugation theorem is not a premise.
+
+*Needs:* §§2.7, 3.3 and 5.2 (Baily–Borel algebraization; unique algebraization; weight-one
+algebraization); §§7.0g, 7.0h, 7.0i and 7.0j (the compact-case metric, Clozel's top-form growth, absolute
+Hodge tensors, conjugation of tensor moduli); ReductiveGroups Layer 7 (structure theory);
+ArithmeticLocallySymmetricSpaces §§ALS.0.5–ALS.0.9 (arithmetic quotients).
 
 **Checks.**
 
@@ -2205,6 +2236,12 @@ Use §7.0d’s irreducible `S`-arithmetic reconstruction at sufficiently large n
 
 Handle the nonexceptional central obstruction using Lemma 3.8 in its corrected form, which concerns `H¹(k,Z(G))` (§7.0e). In the exceptional `Aₙ` cases §3.10 uses rank-one subgroups after a totally real extension making their semisimple forms isotropic at all finite places. Platonov–Rapinchuk 1979 Theorem 1 proves perfection of `SL₁(D)`, not simplicity; it cannot be applied as a no-noncentral-normal-subgroup theorem to the full reductive `Hα` containing `T`. The exact passage from the semisimple perfection result to the central adjustment on the marked torus must be proved separately. Finite étale comparison rigidity in §§2.1–2.2 then gives the tower isomorphism once this adjustment is justified.
 
+*Needs:* §§1.5, 6.3 and 7.3 (holomorphic Hecke correspondences; connected towers; type-`A₁` subdata);
+§§7.0d, 7.0e, 7.0f and 7.6 (`S`-arithmetic reconstruction; centre cohomology and the adjoint comparison;
+quadratic torus norms; uniformization of conjugates); AdelicAlgebraicGroups §4.2 (strong approximation for
+semisimple groups); ReductiveGroups Layer 7 (structure theory); ArithmeticLocallySymmetricSpaces
+§§ALS.0.5–ALS.0.9 (arithmetic quotients).
+
 **Checks.**
 
 - The finite adelic map does not identify the real forms.
@@ -2227,6 +2264,9 @@ At the CM-split auxiliary extension compare both maps on every rank-one subvarie
 
 The centre intersection forces the residual adelic adjustment to be rational. Normalize the marked point and use density of its rational/adelic orbit for uniqueness.
 
+*Needs:* §§4.8 and 6.7 (density of Hecke translates; abelian-type canonical models); §§7.3, 7.4, 7.5 and
+7.7 (type-`A₁` subdata; central separation; the marked conjugated datum; the weak comparison).
+
 **Checks.**
 
 - No chosen isomorphism or Langlands axiom is an input.
@@ -2248,6 +2288,9 @@ Prove the precise density and compatibility needed to extend equivariance contin
 
 Compare finite levels to obtain the completed action identity. The precise density statement is a required proof input of this target.
 
+*Needs:* §§6.3, 7.2 and 7.8 (connected towers with completed symmetry; the auxiliary splitting extension;
+the marked comparison); ReductiveGroups Layer 7 (structure theory).
+
 **Checks.**
 
 - Equivariance for `G(𝔸_f)` alone does not establish the connected canonical formulation.
@@ -2268,6 +2311,10 @@ After simultaneous CM splitting of the two tori, measure their real discrepancy 
 
 For a compact reflection shorten via the real normalizer; for a noncompact reflection use its `A₁` subgroup and weak approximation to localize the change at one real place. Induct on the length and compare common refinements.
 
+*Needs:* §§7.0e, 7.0f, 7.3, 7.5, 7.8 and 7.9 (the adjoint Hasse comparison; quadratic torus norms;
+type-`A₁` subdata; the marked conjugated datum and comparison; completed symmetry); AdelicAlgebraicGroups
+§4.1 (weak approximation); ReductiveGroups Layer 7 (structure theory).
+
 **Checks.**
 
 - Point-independence is proved by Weyl-length induction, not asserted from density of one chosen orbit.
@@ -2285,6 +2332,10 @@ Reassemble connected comparisons through the central/torus component extension.
 Normalize reflex-field-fixing twists using the cocharacter class and prove the same special-point action as Layer 4.
 
 Apply uniqueness of marked comparisons and transitive transitions to identify the two composites. This produces the cocycle law; continuity is a distinct next theorem.
+
+*Needs:* §§4.2, 4.4 and 6.4 (reflex norms; the canonical-model condition; connected and full
+formulations); §§7.1, 7.9 and 7.10 (the reduced datum; completed symmetry; independence of the marked
+point).
 
 **Checks.**
 
@@ -2306,6 +2357,10 @@ Reciprocity at finite level gives an open Galois stabilizer for each point; take
 
 For a zero-dimensional finite étale level use all geometric points to rigidify its finite permutation group; do not impose positive dimension in the final canonical-model theorem.
 
+*Needs:* §§4.3, 4.8, 7.0c and 7.11 (finite-level reciprocity; density of Hecke translates; the finite
+normalizer index; the descent cocycle); ArithmeticLocallySymmetricSpaces §§ALS.0.5–ALS.0.9 (arithmetic
+quotients).
+
 **Checks.**
 
 - A finite subset of an arbitrary orbit need not rigidify; density and finite automorphisms are used.
@@ -2323,6 +2378,9 @@ Spread the variety and the finite rigidifying subset to a finitely generated fie
 For automorphisms fixing `L` the canonical comparisons and the split comparisons agree on `Σ` and hence agree globally.
 
 Use the continuity criterion of Milne 1999 Theorem 1.1 and Corollary 1.2; Remark 1.3(c) there records that the earlier Lemma 3.23 of Milne 1994 omits the continuity condition.
+
+*Needs:* §§4.9b, 7.11 and 7.12 (continuous field descent; the descent cocycle; finite rigidifying special
+points); AlgebraicModuliForArithmeticGeometry §3.5 (polarized descent).
 
 **Checks.**
 
@@ -2342,6 +2400,10 @@ At neat level combine quasi-projectivity from Layers 2–3 with Milne 1999 Theor
 Descend all compatible finite-level maps using the constructed equivariant system; extend to non-neat levels by finite quotients.
 
 The established canonical descent action verifies the exact Layer 4 field of definition and geometric-Artin formula. Compare auxiliary choices through §7.10 and the specified analytic identity.
+
+*Needs:* §§2.7, 3.3, 3.5, 4.4 and 4.9b (quasi-projective algebraization; finite quotients and normalization;
+the canonical-model condition; continuous field descent); §§7.10, 7.11 and 7.13 (independence of the marked point; the descent cocycle
+and its continuity); AlgebraicModuliForArithmeticGeometry §3.5 (polarized descent).
 
 ([J. S. Milne, Descent for Shimura varieties](https://jmilne.org/math/articles/1999cP.pdf), Theorem 2.3 and Remark 2.4, pp.4–5; 1983 Theorem 7.2.)
 
@@ -2921,6 +2983,128 @@ Earlier constructions used here are 0.5 Finite analytic component decomposition;
 ## Downstream consumers
 
 HilbertModularVarietiesAndShimuraCurves specializes the canonical towers, datum functoriality, finite level maps and modular-curve comparisons of Layer 8. PerfectoidShimuraVarieties uses the component and stabilizer results of Layer 0, the analytic points and translations of Layer 1, the Baily–Borel compactification and the towers of Layer 8; HodgeTateAndCanonicalSubgroups uses the general-data minimal compactification. CompletedCohomologyPartII uses the canonical towers and Hecke correspondences of Layer 8, and HeegnerPointEulerSystems the CM theory of Layer 5. ShimuraCompactifications consumes the canonical open, complex minimal boundary, arithmetic minimal model and extended finite legs to build toroidal models; it supplies no prerequisite to this construction. AutomorphicBundles uses the actual canonical tower for its descent. SatoTateGroups §9.10 uses the open subgroup `Γ_E^𝐆` and its `ℓ`-independence from §7.0i.1, Deligne's inclusion of the connected `ℓ`-adic monodromy group of an abelian variety in its Mumford–Tate group; the Mumford–Tate instance of the finite tensor stabilizers of AutomorphicBundles §1.1 is the finite family of untwisted Hodge tensors of §7.0i.1. ShimuraData §§1.2–1.4 use the Mumford–Tate group of a rational Hodge structure from §P.3a, with its connectedness and its reductivity in the polarizable case; §7.0i.1 is its weight-one instance for an abelian variety. Arithmetic intersection and cohomology developments use normal projective minimal models, component fields and cusp comparisons. ComplexMultiplicationAndExplicitReciprocity uses the CM types, reflex fields and reflex norms of Section 5.1, the main theorem and the polarization formula; its explicit reciprocity applications do not feed back into Layer 5.
+
+## Scope and ownership
+
+This roadmap owns the passage from an actual Shimura datum to its analytic quotient, its automorphic compactification, and its special-point canonical model. It also owns the CM calculations needed to establish the canonical condition, the connected/full reconstruction, marked conjugation and effective canonical descent. The modular examples identify these constructions with the existing elliptic moduli objects as schemes over their stated fields, including pairing components and cusp parameters.
+
+The datum/domain foundations, cocharacter class and reflex field, special pairs, effective stabilizers and Hodge/abelian-type predicates are constructed in prerequisite §§P.1–P.4 here. General level commensurability, neat-level existence, reduction, strong approximation, local simply connected torsors and class-set abelianization belong to AdelicAlgebraicGroups, §§3–4. The retained stabilizer and component results specialize those contracts to the effective Hermitian action and its positive rational component image.
+
+Structural reductive groups, root subgroups and Weil restriction belong to ReductiveGroups and ReductiveGroupsPartII. ComplexComparisonPartII Layer `C−1` owns the analytic locally ringed category and scheme analytification; §§C0.7 and `C1`.9 supply analytic étale descent and proper coherent GAGA. Its Layers `C0, C2` and `C4` supply coherent analytic modules, the ideal/section/bundle comparisons and ordinary projective Chow. Finite analytic quotients, the quasi-projective scheme quotient extension, continuous field descent, the general theory of o-minimal structures with cell decomposition, dimension, definable choice and curve selection (§§3.4b–3.4e) and the independent `o`-minimal inputs are targets here. ArithmeticLocallySymmetricSpaces supplies properness and arithmetic quotients; the extra rigidity inputs are constructed here before Layer 7.
+
+Rational polarized Siegel moduli and their analytic families are constructed in §5.0 before canonical existence. The genus-one comparisons and normalized CM action are proved in §§5.11–5.13 and 8.9–8.13. AbelianSchemesAndArithmeticModuli supplies duals, torsion, realizations and the analytic weight-one equivalence; this roadmap owns its algebraization and CM arithmetic application. NeronModelsAndSemistableAbelianVarieties supplies semistable inertia and Néron–Ogg–Shafarevich. This roadmap also owns the CM types, reflex fields and reflex norms of Section 5.1. Section P.3a owns the Mumford–Tate group of a finite-dimensional rational Hodge structure, its connectedness, its scalars in nonzero pure weight and its reductivity in the polarizable case, as the single construction that later roadmaps consume. Section 7.0i.1 specializes it to an abelian variety over a number field and owns the description of that group as the fixer of finitely many untwisted rational Hodge tensors, the open subgroup of the Galois group over which the `ℓ`-adic representation lands in the Mumford–Tate group, independent of `ℓ`, the Mumford–Tate-valued `ℓ`-adic representation and its Frobenius classes in the conjugation quotient; ArithmeticGaloisRepresentations supplies the conjugation quotient and the Frobenius lifts.
+
+ModularCurves owns full ordered-basis, fixed-pairing, fine `Γ₁` and coarse `Γ₀` moduli. ModularCurvesPartII owns their analytic comparison and generalized-elliptic compactifications. ClassFieldTheory owns arithmetic reciprocity and the cyclic Hasse norm theorem. Completed/RestrictedProducts and the Tau Ceti restricted-product library supply adelic carriers; no second restricted-product construction is needed here. Manifold gluing is also imported from Tau Ceti. General analytic spaces with nilpotents use ComplexComparisonPartII §C−1.1; invariant finite analytic quotients and holomorphic bundle descent are constructed in §P.6.
+
+Arithmetic toroidal compactifications, integral and bad-prime models, automorphic bundles, intersection cohomology, and étale cohomology of Shimura varieties are downstream. ShimuraCompactifications supplies no input here: only the independent complex cusp-chart theorem used in the definable argument is required above. Arithmetic minimal descent uses intrinsic logarithmic top differentials and generalized-elliptic curves. The compactification statements use actual auxiliary canonical models; §8.16a constructs the broader finite-domain pure models needed in Pink’s reduction.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+Use `MulAction.orbitRel`, `MulAction.orbitRel.Quotient` and `MulAction.stabilizer` from `Mathlib.GroupTheory.GroupAction.Defs` for the actual orbit relation and subgroup. They supply no quotient topology or analytic structure. The point quotient of §1.1 retains both the domain and finite-adelic coordinates.
+
+Use `AlgebraicGeometry.Scheme`, its native morphisms, `AlgebraicGeometry.IsFinite`, `AlgebraicGeometry.IsProper` and `AlgebraicGeometry.IsOpenImmersion`. Finite means affine with finite ring maps; proper means separated, universally closed and locally of finite type. These predicates do not assert any Shimura comparison. `IntermediateField.LinearDisjoint` is the actual subalgebra-based field relation used in the disjoint-reflex-field argument.
+
+CM types use `NumberField.IsCMField` from `Mathlib.NumberTheory.NumberField.CMField` for the factors of a CM algebra, the conjugate embedding `NumberField.ComplexEmbedding.conjugate φ = star φ` (with `RingHom.involutiveStar`), and `IntermediateField.adjoin` and `IntermediateField.adjoin_le_iff` for the reflex field. `Algebra.norm` and `LinearMap.det` supply the determinants in the reflex norm.
+
+The o-minimal foundations of §§3.4b–3.4e use `Fin.cons`, `Fin.tail`, `Fin.init`, `Fin.append` and `Fin.appendEquiv` for coordinates, `MeasureTheory.IsSetAlgebra` for the Boolean closure of definable sets, `Setoid.IsPartition` for cell decompositions, and `Set.OrdConnected`, `StrictMonoOn`, `StrictAntiOn`, `ContinuousOn`, `IsLocallyClosed` and `OrderTopology` for the order-topological statements. `Set.Definable` and `Set.DefinableMap` from `Mathlib.ModelTheory.Definability`, over the parameter set `Set.univ`, express definability with parameters in a first-order language. These carry no o-minimal structure, cell or dimension theory. The language of `R_an,exp` in §3.5a is a `FirstOrder.Language` with a `FirstOrder.Language.Structure` on `ℝ`; its function symbols are described by `MvPolynomial.eval`, `AnalyticOnNhd` on the closed cube `Set.Icc (-1) 1` (analyticity at every point of the cube, hence on an open neighbourhood of it by `isOpen_analyticAt`) and `Real.exp`. Mathlib proves no o-minimality theorem for it.
+
+The canonical level tower is a `CategoryTheory.Functor` into `CategoryTheory.Over (Spec E)`. Base change is `CategoryTheory.Over.pullback` under its `HasPullbacksAlong` hypothesis, with `Over.pullbackId` and `Over.pullbackComp` as natural isomorphisms. The Hecke diagram is the native `CategoryTheory.Limits.span`; its ordered arrows are `WalkingSpan.Hom.fst` and `.snd`. `Limits.spanCompIso` supplies the natural comparison after applying a functor. These native category constructions are used directly.
+
+### From Tau Ceti
+
+`TauCeti.Geometry.Manifold.Gluing.Basic` supplies `TauCeti.chartedSpaceOfIsOpenEmbedding` and `TauCeti.isManifold_chartedSpaceOfIsOpenEmbedding`. Their inputs are a covering family of open embeddings of charted pieces and locally compatible `ContMDiffAt` deck maps. `TauCeti.contMDiff_chartedSpaceOfIsOpenEmbedding` and `TauCeti.partialDiffeomorphOfIsOpenEmbedding` identify the smooth chart inclusions. Apply them over `ℂ` with analytic regularity once the quotient charts and holomorphic deck maps have been established. This imports manifold atlas transport; locally `ℂ`-ringed finite quotients use §P.6 and nilpotent analytic spaces use the analytic category below.
+
+Tau Ceti's `TauCeti.Topology.Algebra.RestrictedProduct.Basic` supplies `TauCeti.integralSubgroup`, `TauCeti.isOpen_integralSubgroup` and `TauCeti.isCompact_integralSubgroup`: the integral subgroup is open when each reference subgroup is open, and compact when each is compact. `TauCeti.Topology.Algebra.RestrictedProduct.Map` supplies `TauCeti.restrictedProductMap` and `TauCeti.continuous_restrictedProductMap`, assuming coordinate homomorphisms preserve the reference subgroups at almost every index and are continuous. `TauCeti.Topology.Algebra.RestrictedProduct.Diagonal` supplies `TauCeti.rationalDiagonal`; its continuity theorem additionally requires one cofinite set on which every source point is integral, rather than only a separate almost-everywhere condition for each point. `TauCeti.Topology.Algebra.RestrictedProduct.TopologicalSpace`, `TauCeti.isOpen_restrictedProduct_iff`, tests openness on the principal stages. AdelicAlgebraicGroups §§1.1–1.5 adds integral-model and level interpretation to these native restricted-product carriers.
+
+`TauCeti.Geometry.RealAlgebraic.Semialgebraic.Basic` supplies `TauCeti.IsSemialgebraic`, the Boolean algebra of sets generated by polynomial zero and positivity sets, with `TauCeti.IsSemialgebraic.exists_eq_setOf_sign_eval` and the projection class `TauCeti.HasSemialgebraicProjections`; its instance on `ℝ`, the Tarski–Seidenberg theorem, is in `TauCeti.Geometry.RealAlgebraic.CAD.Existence`, and `TauCeti.Geometry.RealAlgebraic.CAD.Basic` supplies `TauCeti.IsCAD` and `TauCeti.IsCAD.finite`. `TauCeti.Geometry.RealAlgebraic.Semialgebraic.RingLanguage` supplies `TauCeti.isSemialgebraic_iff_definable_real`, identifying semialgebraic sets with the sets definable with parameters in the ordered field `ℝ`. `TauCeti.Geometry.RealAlgebraic.Semialgebraic.Dimension.Basic` supplies `TauCeti.semialgebraicDim`, the supremum of the `d` for which a subset of `ℝⁿ` contains a nonempty subset homeomorphic to an open subset of `ℝᵈ`; the sibling modules `Closure`, `Product`, `Projection` and `Manifold` supply its closure, product and projection laws on semialgebraic sets and the manifold comparisons `TauCeti.semialgebraicDim_eq_finrank_of_chartedSpace` and `TauCeti.semialgebraicDim_eq_two_mul_finrank_of_complex_chartedSpace`. Sections 3.4b–3.4d build the general o-minimal theory on these carriers.
+
+`TauCeti.Geometry.Hodge.Orthogonal` supplies `TauCeti.Hodge.exists_isCompl_of_isPolarizable`: if a pure Hodge structure `TauCeti.Hodge.HodgeStructure` of weight `n` has a finite-dimensional rational space and is `TauCeti.Hodge.IsPolarizable`, every `TauCeti.Hodge.RationalHodgeSubstructure` has a complementary rational Hodge substructure, orthogonal to it for some polarization, namely `TauCeti.Hodge.RationalHodgeSubstructure.orthogonal`. These carriers are a Hodge filtration of one weight on the complexification of a lattice, with an integral polarizing form; they carry no algebraic group and no Deligne-torus action. Section P.3a applies them to each weight summand of a rational Hodge structure, through the dictionary of §P.3 and a chosen lattice. `TauCeti.Algebra.HopfAlgebra.HopfIdeal.Basic` supplies `TauCeti.HopfIdeal` with arbitrary suprema, and `TauCeti.HopfIdeal.sSup_toIdeal` identifies the ideal of a supremum with the supremum of the ideals; §P.3a uses it for the largest Hopf ideal killed by a Hodge homomorphism.
+
+`TauCeti.AlgebraicGeometry.Quotient.Affine` supplies `TauCeti.AffineInvariantQuotient.quotient` and `.projection`, the spectrum of the fixed subring and its affine-target universal property. `TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Affine` supplies `.isFinite_projection_of_finiteType`, `.isQuotientMap_projection` and `.projection_eq_iff_exists_smul`. For a finite group acting on a commutative algebra of finite type over an invariant base, the projection is finite, integral and surjective; its point fibres are precisely the group orbits. This imports the affine invariant construction. Invariant affine covers, scheme gluing, descended ampleness and the free-action torsor comparison use the roadmap contracts below.
+
+### Analytic category and common arithmetic extensions
+
+Use ComplexComparisonPartII §C−1.1, `ComplexAnalyticSpace` and `complexSchemeAnalytification`, for complex analytic spaces locally presented as `(V(I), O_U/I)`, including nilpotents, open/closed subspaces, gluing and fibre products. Analytification represents locally `ℂ`-ringed morphisms to finite-type complex schemes and preserves products, immersions and étale/smooth charts. The holomorphic vector-bundle dictionary is ComplexComparisonPartII §C0.3. Finite actions with fixed points and bundle descent use §P.6 here; ComplexComparisonPartII §C−1.2 supplies the locally separated algebraic-space analytic quotient, and §C0.7 / `analyticEtaleDescent` supplies coherent analytic gluing along its étale presentation.
+
+For the main CM theorem import GL2AutomorphicRepresentationsAndTransfer §R16.1.7, `chevalley_power_congruence` with its finitely generated subgroup `E=U`, empty excluded-place set and `n` the exponent of `U/U′`, together with that section's finite-index consequence. Deduce the global-unit topology comparison and CM `closure` quotient in §5.9a here. Import the cyclic quadratic norm local-global theorem separately from **ClassFieldTheory Layer 13**, `cyclicHasseNorm` and `isGlobalNorm_iff_isLocalNormEverywhere`, with all finite and infinite places retained. Apply these inputs componentwise to product CM algebras.
+
+For marked conjugation import the relative/global Weil extensions from [GL2AutomorphicRepresentationsAndTransfer §R17.5.0](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/GL2AutomorphicRepresentationsAndTransfer/README.md#r1750-the-global-weil-group-and-character-comparison), on its chosen carriers with their projections, fundamental classes, transition maps, local maps and reciprocity comparisons. Generic transfer and field-tower coherence belong to this same supplier contract, using ClassFieldTheory Layer 11’s class formation and norm laws. Section 7.0 here owns the Serre protorus, Serre-torus pushouts, proalgebraic Taniyama extension, finite-adelic section and marked torsors, including the compatibility of these constructions with the imported Weil data. Section 7.5 owns their Shimura marked comparison.
+
+### From the neighbouring roadmap layers
+
+The following contracts specify mathematical inputs, within the scope of their named repository targets. Additional contracts are constructed by the local prerequisite targets above. A roadmap specification supplies a build obligation; the input must be proved before it is used as a theorem.
+
+**[AdelicAlgebraicGroups, Layer 3, reduction and arithmetic quotients](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#layer-3-reduction-and-arithmetic-quotients).** Import AdelicAlgebraicGroups §3.4, arithmetic subgroups attached to a level (the carrier `Reduction.levelArithmetic` and the commensurability of `Γ_{x,U}` and `Γ_{x′,U′}`), for arbitrary compact-open levels and representatives. Section 0.1 constructs the bridge from an integral-model compact level to `G(ℚ)∩GL_n(ℤ)` for every faithful rational embedding, and arithmeticity of the effective domain image after removing compact ineffective factors. Preserve the finite-index rational component subgroup. Import class-number-finite separately; Layer 0 does not replan reduction or pairwise commensurability.
+
+**[AdelicAlgebraicGroups, Layer 4, approximation, neat levels and Hecke maps](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#layer-4-approximation-neat-levels-and-hecke-maps).** Layers 0–1 specialize the real-stabilizer version of level-covering-map to the Shimura effective-domain quotient: remove the actual central/compact ineffective kernel before asserting freeness or quotient-action degree. Supply finite topological level maps, the effective kernel of a normal `K/K′` action and the generic double-coset combinatorics of Hecke spans. The supplier's single-intersection Cartesian comparison requires both neat `U` and `U′L=U`. Section 1.5 owns the analytic comparison: a literal geometric decomposition requires an effective-free common target; arbitrary coarse targets use the normalization of the reduced fibre product. Arithmetic neatness remains owned by §P.4 / AdelicAlgebraicGroups §4.3. Distinguish the effective normal-level quotient action from the full automorphism group over the base of a disconnected cover. Specialize the existing class-set/Kneser/Hasse theorems for components; import AdelicAlgebraicGroups §4.5 integral almost-all-prime lifts and finite-adelic abelianization, and require only the positive rational component image and local openness specialization of SVI 5.20–5.21.
+
+**[ArithmeticLocallySymmetricSpaces, §§ALS.0.5–ALS.0.9](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md#als05-the-symmetric-space-is-contractible-with-proper-action).** Import symmetric-space properness and effective arithmetic quotient/manifold results on their stated domains. Finite normalizer index and ranked `S`-arithmetic rigidity are the local targets §§7.0c–7.0d; neither is inferred from proper discontinuity.
+
+**[ReductiveGroups, layer 7 structure theory](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ReductiveGroups/README.md#layer-7-structure-theory).** Import rational parabolic/root, maximal-torus, Weyl and reductive structural theory. Real approximation and the real-torus specialization are §P.5; global centre cohomology and adjoint comparison are §7.0e. The restriction-of-scalars classification, CM splitting, root subgroups and root-centre comparisons are constructed in §§7.1–7.4. The norm and approximation steps for the quadratic splitting torus use §7.0f and ClassFieldTheory Layer 13. Section 7.7 owns the marked central adjustment from the Platonov–Rapinchuk perfection theorem. Sections P.3a and 7.0i.1 also import Layer 3's correspondence between Hopf ideals and closed subgroups with identity components, and Layer 5's unipotent radical with the reductivity of Layer 6.
+
+**[ReductiveGroupsPartII, Layer RG2.0a](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ReductiveGroupsPartII/README.md#layer-rg20a-weil-restriction-and-the-deligne-torus).** Import the existing ReductiveGroups Part II finite-free Weil restriction of affine group schemes and descent/splitting interfaces, applying them to field extensions here. The reflex norm uses its split character/cocharacter products, torus norm, base-change and diagonal-embedding compatibilities; construct the norm/cocharacter specialization in §§P.3, 4.2 and 4.9 without rebuilding general Weil restriction.
+
+**[ComplexComparisonPartII, §C−1.1, analytic spaces and analytification](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#c-11-analytic-local-models-and-scheme-analytification) and [ComplexComparisonPartII, Layer C0, coherent analytic modules](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c0-coherent-analytic-modules-and-coherent-analytification).** Analytification as locally `ℂ`-ringed spaces, including nilpotents, with products, open/closed immersions, étale local isomorphisms and smooth manifold comparison; faithful comparison of morphisms, with finite invariant quotients constructed in §P.6. ComplexComparisonPartII §§C−1.1–C−1.2 supply the analytic category, locally ringed comparisons and completed analytic stalks; §C0.7 supplies coherent analytic étale descent, and §C1.9 supplies proper coherent GAGA. Finite invariant analytic quotients and equivariant bundle descent are the local target §P.6. At the manifold level use Tau Ceti’s open-embedding gluing with holomorphic deck maps. Apply étale chart comparison to strict-SNC punctured-polydisk coordinates.
+
+**[ComplexComparisonPartII, Layer C2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c2-projective-and-proper-consequences-of-coherent-gaga).** Use `projectiveComplexGaga` and `properSchemeGagaEquivalence` from [ComplexComparisonPartII §C1.9](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#c19-projective-and-proper-coherent-gaga) for coherent GAGA, then ComplexComparisonPartII §§C2.1–C2.2 for its coherent ideal, section and bundle comparisons. Apply these to the automorphic compactification constructed in Layer 2.
+
+**[ComplexComparisonPartII, Layer C4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c4-analytic-images-chow-algebraization-and-morphism-comparison).** Import Chow for closed projective analytic subspaces and graph algebraicity between proper schemes. The general theory of o-minimal structures, the independent KUY cusp charts, `R_an,exp o`-minimality, nilpotent-orbit/Hodge-norm estimates, polarized period-map definability and Peterzil–Starchenko definable Chow are constructed in §§3.4b–3.5d here before the alternative Borel argument; they use no arithmetic toroidal model.
+
+**[ModularCurves, layer 0 scheme theoretic prerequisites](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#layer-0-scheme-theoretic-prerequisites).** Import Layer 0D’s already specified equivalence between finite continuous absolute-Galois sets and finite étale field schemes, with products and morphisms. Import Layer 0C’s invariant affine quotient/free-action API directly. The affine invariant quotient is supplied by Tau Ceti as specified above; ModularCurves §0C supplies the invariant-affine-cover free-action quotient and torsor comparison. Section 3.4a here supplies the quasi-projective quotient outside the projective-source domain of SchemeAndStackFoundations §1.17.
+
+**[ClassFieldTheory, layer 11 the global class formation and global artin reciprocity](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ClassFieldTheory/README.md#layer-11-the-global-class-formation-and-global-artin-reciprocity).** Import ClassFieldTheory Layer 11 arithmetic Artin reciprocity, continuity and kernel, norm/restriction compatibility, and Layers 12–13 ray class fields and generation by good primes. Invert its arithmetic Frobenius convention in `geometricArtin`. Import Layer `13 cyclicHasseNorm` for the quadratic CM norm step; §5.9a deduces the unit-topology and CM `closure`-quotient consequences of GL2AutomorphicRepresentationsAndTransfer §R16.1.7. The CM norm-kernel deduction itself is constructed in Layer 5.
+
+**[AlgebraicModuliForArithmeticGeometry, §3.5, polarized descent](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#35-geometric-comparisons-and-polarized-descent).** Import the stated polarized fpqc descent and scheme comparisons. Continuous infinite-transcendence field descent, invariant morphisms and closed subschemes are constructed in §4.9b here. Flat base change of global sections in the consumers of §4.9b, including §8.18, uses [SchemeAndStackFoundations §2.6](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/SchemeAndStackFoundations/README.md#26-quasi-coherent-cohomology), `qcoh_higherDirectImages` in degree zero, with qcqs structure map and quasi-coherent sheaf. Invariant morphisms and closed ideals use §4.9b separately; dense-open equality retains reduced source and separated target.
+
+**[AbelianSchemesAndArithmeticModuli, Layer A2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md#layer-a2-duality-polarizations-and-ample-classes).** Dual abelian schemes, rational polarizations and Rosati involutions, with `E`-conjugation compatibility and functorial alternating pairings. Separate positive rational similitudes from integral polarization degree.
+
+**[AbelianSchemesAndArithmeticModuli, Layer A3](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md#layer-a3-isogenies-finite-flat-quotients-torsion-and-pairings).** Finite torsion group schemes and finite flat quotients, quasi-isogeny effects on integral and rational Tate modules, and the polarized Weil pairing with its Tate twist and finite-level symplectic comparison.
+
+**[AbelianSchemesAndArithmeticModuli, Layer A4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md#layer-a4-realizations-and-deformations).** Degree-one Betti/de Rham/étale comparison, rational and integral Tate realizations and `Lie`-eigenspace comparison, including faithful action of quasi-isogenies.
+
+**[AbelianSchemesAndArithmeticModuli, Layer A5](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md#layer-a5-complex-uniformization-and-families).** The analytic equivalence of polarizable integral homological type `(−1,0),(0,−1)` variations with polarized complex abelian families, with morphisms, base change and integral levels. The converse algebraization over algebraic bases is Layer 5 after §5.0 and Borel; `A5` must not use Layer 5 to provide its analytic equivalence.
+
+**[AbelianSchemesAndArithmeticModuli, Layer A6](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md#layer-a6-arithmetic-hom-and-exports).** Endomorphism-algebra semisimplicity, full-CM action/rank-one Betti consequences, and rigidity and number-field spreading of endomorphisms. The Frobenius proof instead imports the existing all-characteristic scalar-extended `Hom` injectivity, finite-rank, characteristic-polynomial and normal-base extension theorems; no stronger positive-characteristic Tate theorem is required.
+
+**[ArithmeticGaloisRepresentations, §1.11 and §§2.1–2.2, conjugation quotients and Frobenius](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ArithmeticGaloisRepresentations/README.md#111-uniqueness-of-lattices-and-symplectic-models).** Import the conjugation quotient `Conj_H=H//H` with `χ_H:H→Conj_H` for a connected reductive `H` over a field, its points over an algebraically closed field the semisimple conjugacy classes, `χ_H` constant on conjugacy classes over every field, and the instance `GL_n→𝔸^{n−1}×G_m` given by the characteristic polynomial; from §§2.1–2.2, decomposition and inertia groups, arithmetic Frobenius lifts and unramified representations. Its Frobenius is arithmetic; §7.0i.1 inverts it.
+
+**[NeronModelsAndSemistableAbelianVarieties, §5.1, Néron–Ogg–Shafarevich](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/NeronModelsAndSemistableAbelianVarieties/README.md#51-néronoggshafarevich).** Import the Néron–Ogg–Shafarevich equivalence over a henselian discrete valuation ring and at a finite place of a number field: good reduction exactly when the inertia group acts trivially on `T_ℓ(A)`, for `ℓ` different from the residue characteristic, together with §3.10, potential semistable reduction, and §3.7, the unipotent inertia action on a semistable `T_ℓ(A)`. Section 5.6 uses the direction from trivial inertia to good reduction, and §7.0i.1 the direction from good reduction to an unramified `ρ_ℓ`.
+
+**[SchemeAndStackFoundations, §§1.17–1.23, quotients and stacks](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/SchemeAndStackFoundations/README.md#117-categorical-and-geometric-quotients-and-artins-bootstrap).** Import §1.17, `finiteGroupQuotient_projective`, only for finite actions on projective schemes over a Noetherian base, with its invariant sheaf, ample-power and flat-base-change laws. The characteristic-zero normal quasi-projective quotient and descended ample power are constructed in §3.4a here from the pinned affine invariants.
+
+**[AlgebraicModuliForArithmeticGeometry, §2.1, Hom and Isom schemes](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#21-hilbert-families-and-graph-parameters).** Import `homAndIsomSchemes` only for its projective flat source and quasi-projective target. The cocharacter incidence of §4.9a is constructed here by splitting the family of tori and selecting a finite Weyl/Galois orbit; `G_m` is not a projective source.
+
+**[AlgebraicModuliForArithmeticGeometry, §5.4, closures and normalization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#54-closures-and-normalization).** Use §5.4 for schematic closures and normalization and §5.3 for finite correspondences. Finite group quotients of normal quasi-projective characteristic-zero schemes use §3.4a here; free actions give effective torsor quotients. Descent of finite, surjective and étale morphisms uses ModularCurves §§0C and `0E` and the field-descent contract in Exact supplier contracts. Normal projective curve compactifications use AlgebraicCurves Layer 12. Scheme-theoretic `closure` must commute with extension of fields, retaining the specified ambient scheme.
+
+**[InverseGaloisAndArithmeticFundamentalGroups, §§IG.2.4 and IG.2.7, Hilbert specialization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/InverseGaloisAndArithmeticFundamentalGroups/README.md#ig27-weak-approximation-local-conditions-and-norm-pullbacks).** Use Hilbert subsets defined by integral finite étale covers and Hilbert specialization with local conditions over `ℚ`. For the incidence `W → V` retain the constant field `E(D)`: its geometric irreducibility is over `E(D)`, so `W×_{E(D)}L` remains integral for each finite `L/E(D)`. Connected specialization of that cover at `v∈V(Q)` in the prescribed real open gives linear disjointness over `E(D)`. No geometric irreducibility of `W/Q` is required.
+
+**[ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison).** Uniformisation `E(ℂ) ≅ ℂ/Λ` with `H₁(E,ℤ) = Λ`, compatible with Tate modules and full level-`N` bases, and the analytic formula for the scheme-theoretic Weil pairing; in particular the reference root `ζ_ref = e_N(τ/N, 1/N)` on `ℂ/(ℤ τ + ℤ), Im τ > 0`, is independent of `τ` (this calibration fixes the root convention of Layer 8).
+
+**[ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level).** Analytic uniformization of the full ordered level `N ≥ 3`, fixed-pairing, `Γ₁ (N ≥ 4)` and coarse `Γ₀` (every `N > 0`) curves as isomorphisms, with the ordered-basis determinant identified with the chosen root of unity. Import [AdelicAlgebraicGroups §5.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#52-gl₂-over-ℚ-and-principal-levels) separately for its adelic/analytic component calculation. Their comparison is constructed here in §§5.0 and 8.9–8.13, including the genus-one moduli identification, full-level components and determinant/Weil-pairing laws.
+
+**[ModularCurvesPartII, §§6.1–6.2 and 4.8, compact comparison and cusp parameters](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#61-compact-analyticalgebraic-modular-comparison).** Cusp labels, effective stabilizers and widths, analytic parameter `exp(2 π i z/w)` and its transformation under level maps.
+
+**[ModularCurvesPartII, §4.10, geometric connectedness of a fixed-pairing curve](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#410-geometric-connectedness-of-a-fixed-pairing-curve).** Open fixed-pairing fibre geometrically connected and irreducible, deduced from `Γ(N)` quotient without importing arithmetic compactification.
+
+**[ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125).** The basic isogeny correspondences on the modular curves (both legs as moduli maps), their description on the upper half-plane, and the pullback and trace normalization of the Hecke action on differentials. Layer 8 supplies the adelic dictionary for nonintegral `g` through its row-basis comparison; ModularCurvesPartII supplies the geometric isogeny legs and their action on differentials.
+
+**[ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent).** Compatibility of the analytic–algebraic comparison with level changes, diamond operators and complex conjugation; fields of definition of the components and of the canonical cusp. Residue fields of all cusps come from ModularCurvesPartII §§4.1–4.8, 5.11 and 6.3.
+
+**[ModularCurvesPartII, §§5.2, 5.15–5.16 and 5.19, coarse compactifications](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#52-integral-coarse-modular-curves).** Characteristic-zero coarse compactifications for full/composite levels and finite quotients; do not substitute the prime-level diamond quotients of ModularCurves Layer 10.
+
+**[ModularCurvesPartII, §§4.1–4.8, 5.11 and 6.3, formal cusps and cusp fields](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#63-cusp-fields-and-pairing-components).** Normal proper generalized-elliptic compactification, boundary subscheme and formal Tate charts over actual cusp residue fields, compatible with the full/coarse open and all finite legs.
+
+**[ModularCurves, 5b full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5b-full-ordered-bases-and-fixed-pairing).** Existing full ordered-basis scheme for `N ≥ 3` and its row-action/Weil-pairing convention; fixed-pairing model after cyclotomic base change. ModularCurvesPartII §§1.2–1.5 and ModularCurvesPartII §3.14 supply the analytic comparison.
+
+**[ModularCurves, 5a tate normal form and y₁n for n4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5a-tate-normal-form-and-y₁n-for-n4).** Existing fine `Γ₁` moduli scheme for `N ≥ 4` with a point of exact order; the `K₁` stabilizer dictionary uses the first row-basis generator.
+
+**[ModularCurves, 9e the coarse j line and y₀n](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9e-the-coarse-j-line-and-y₀n).** Existing characteristic-zero coarse `Γ₀` cyclic-subgroup moduli: `Y_0(1)` is the coarse `j`-line and, for `N ≥ 3, Y_full(N)/B` by the coarse Borel-quotient formula. No universal elliptic family is claimed.
+
+**[ModularCurves, 0d finite étale schemes and galois actions](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#0d-finite-étale-schemes-and-galois-actions).** The equivalence between finite étale `K`-schemes and finite continuous `Gal(K^s/K)`-sets over a field `K`, used to attach a scheme to the Galois set of formula `(64)`.
+
+**[ModularCurves, 9d coarse moduli schemes and finite quotients](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9d-coarse-moduli-schemes-and-finite-quotients).** Coarse moduli `M([Γ₀(N)])` as a finite quotient of a rigidified representable cover, for `N = 2`, where `9E`'s Borel-quotient formula is not used.
 
 ## References
 

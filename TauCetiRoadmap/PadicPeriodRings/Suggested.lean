@@ -15,6 +15,12 @@ surjectivity (§§1.3, 2), the full Tate–Sen H⁰ and H¹ twist calculation an
 the de Rham discrete valuation ring and field (§§1.5, 4.1), and the algebraic and
 completed principal divided-power universal properties (§3).
 
+README §4.3 defines crystallinity by bijectivity of the algebraic crystalline
+comparison map for any ℚ_p-vector space with a linear Galois action. It needs
+neither finite ℚ_p-dimension nor a chosen additional coefficient field.
+Dimension equality characterizes it on the finite-dimensional continuous domain.
+These period-carrier signatures are not yet statable at the pins.
+
 For general K, use a normed algebraic closure L and Mathlib's `UniformSpace.Completion L`.
 Mathlib's spectral norm supplies such an L. The valuation ring of K is a complete
 mixed-characteristic discrete valuation ring with arbitrary perfect residue field;
@@ -26,8 +32,8 @@ envelope is an actual subalgebra of `Localization.Away (p : A)` for a regular pa
 Inertia in the character criterion is the concrete set of algebraic automorphisms
 acting trivially on the residue field. Completed unramified descent of §2 needs
 the completed maximal unramified extension with its residue-Galois action over an
-arbitrary perfect residue field, which the roadmap consumes from LocalFieldsRamification
-(README §0.3); the pinned local-field ramification and reciprocity declarations require
+arbitrary perfect residue field, which the roadmap consumes from
+RamificationOfCompleteDiscretelyValuedFields §4a.3 (README §0.3); the pinned local-field ramification and reciprocity declarations require
 a finite residue field. Sen break-spacing needs the general-base absolute upper
 ramification filtration and the proalgebraic unit group consumed there, and the
 fundamental group of that unit group built in §2. These objects are absent at the pins,
