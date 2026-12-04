@@ -56,8 +56,7 @@ generalises Macaulay's theorem (Güntürkün, §3, Conjecture 3.4).
    degree `d`.
 3. The Hilbert function of `S/I` is `hilbertFunction I d`, the dimension over `k` of the image of
    `S_d` in `S/I` (Tau Ceti's `TauCeti.GradedAlgebra.quotientPiece`). It is defined for every
-   ideal; every theorem about it assumes homogeneity, directly or through a generation
-   hypothesis.
+   ideal; every theorem about it assumes homogeneity.
 4. Macaulay expansions. For `d ≥ 1` and `a ≥ 1`, a Macaulay expansion of `a` in degree `d` is a
    list `s = [m_d, m_{d-1}, …, m_δ]` (its entry `s_k` in position `k` is `m_{d-k}`), strictly
    decreasing, with at most `d` entries, `s_k ≥ d − k`, and `a = ∑ₖ C(s_k, d − k)`. The definition
@@ -395,7 +394,8 @@ with "general" meaning "in a nonempty Zariski-open set"); Gasharov §2 and Theor
 Güntürkün, Theorem 2.9; Dellaca, Theorem 2.2(1). Route, following Blancafort's proof: the
 forms `ℓ` for which `dim (I_d + ℓ S_{d−1})` is maximal are those at which some minor of maximal
 size of the matrix of multiplication by `ℓ` (from `S_{d−1}` to `S_d / I_d`, entries linear in
-`c`) does not vanish, a condition `F(c) ≠ 0` with `F ≠ 0` (Blancafort's set `U_R(d, V)`). The
+`c`) does not vanish (Blancafort's set `U_R(d, V)`); choose one such minor `F` that is not
+identically zero, and every `c` with `F(c) ≠ 0` gives such a form. The
 bound is proved by induction on `(n, d)` in lexicographic order: `n = 1` and `d = 1` directly,
 and for `n, d ≥ 2` by the exact sequences of multiplication by `ℓ` and by a second general form,
 on `S_d / I_d` and on the colon space `(I_d : ℓ)` of degree `d − 1`, with the numerical properties
@@ -442,7 +442,8 @@ the rest of the list at `d`; induct on the length.
 ### Examples
 
 - The Hilbert function of `k[x, y, z]/(x³, xy, y⁴, yz, z²)` is `(1, 3, 3, 2, 0, …)`; it grows
-  maximally from degree three on (`0^⟨j⟩ = 0`), and its Gotzmann list is empty.
+  maximally from degree four on (`0^⟨j⟩ = 0`), but not from degree three to four
+  (`2^⟨3⟩ = 2 > 0`), and its Gotzmann list is empty.
 
 ### Dependencies
 
