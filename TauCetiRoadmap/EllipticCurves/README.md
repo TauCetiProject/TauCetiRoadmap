@@ -98,9 +98,11 @@ or **extension**; unmarked milestones are core, and the provenance section recor
   abstract group and survive that migration; only their spellings (`W.toAffine.Point`) would
   update.
 - **Isogenies are coordinate-ring pullbacks, backwards.** An isogeny `φ : W₁ → W₂` is the
-  structure above: a `pullback : CoordinatePullback W₁ W₂` together with
+  structure `TauCeti.Isogeny`: a `pullback : CoordinatePullback W₁ W₂`, which is a `K`-algebra
+  map `W₂.CoordinateRing →ₐ[K] W₁.FunctionField`, together with
   `mapsInfinity` — integrality of `W₁.CoordinateRing` over the pulled-back
-  `W₂.CoordinateRing`, i.e. `φ(O₁) = O₂` with no places in the statement (the fibre over
+  `W₂.CoordinateRing`, i.e. `φ(O₁) = O₂` with no places in the statement and no ellipticity or
+  normality hypothesis (the fibre over
   `O₂` may, and for nontrivial kernels does, contain other points). Every conditioned map is
   injective, with automatically **finite** fraction-field extension, so an `Isogeny` is a
   *nonzero* isogeny by construction; `deg φ` is `Module.finrank`, and (in)separability is that of the field
@@ -321,7 +323,7 @@ and 5 all use it.
 
 - **The isogeny type** (Tau Ceti's `TauCeti.Isogeny`, with `TauCeti.Isogeny.degree`; ⚠
   *mathlib-track* — this whole bullet is proven in the shared upstream development, consumed
-  and deduplicated when its PRs land). The structure of the foundations section: `pullback`
+  and deduplicated when its PRs land). The structure of §Conventions: `pullback`
   and `mapsInfinity`. First theory: automatic injectivity and **finiteness**
   (`TauCeti.Isogeny.finiteDimensional` — a nonconstant map of one-variable function fields is
   finite, the inseparable case included), `deg φ ≥ 1` (`TauCeti.Isogeny.degree_pos`), the separable and inseparable
@@ -2372,7 +2374,7 @@ only hold for, these revisions:
   nothing more; only the class-group half — `pushClass`, `toPointHom` — needs
   `[IsIntegrallyClosed W₂.CoordinateRing]` (supplied for elliptic curves by the
   smoothness milestone) and `[DecidableEq F]`. In particular the equivalence
-  `MapsInfinity ⟺ φ(O₁) = O₂` is hypothesis-free (foundations above), so do not add an
+  `MapsInfinity ⟺ φ(O₁) = O₂` is hypothesis-free (§Conventions above), so do not add an
   ellipticity or normality side condition to statements that do not use one.
   His upstreaming of division-polynomial material is also in flight; Layers 0–1 are specified
   to **coordinate with that work, not fork it** — where the upstream lands first, the roadmap
