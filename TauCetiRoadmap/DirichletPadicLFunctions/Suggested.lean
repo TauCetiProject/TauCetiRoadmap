@@ -201,7 +201,7 @@ theorem kummerCongruence (p : ℕ) [Fact p.Prime] [NeZero p]
     {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     [Algebra ℤ_[p] K] [IsBoundedSMul ℤ_[p] K] [ContinuousSMul ℤ_[p] K] [Algebra ℚ K]
     (N : ℕ) [NeZero N] (hpN : p ∣ N) (χ : DirichletCharacter K N)
-    (hcond : ∀ k : ℕ, χ.conductor ≠ p ^ k) (hχ : ∀ a, ‖χ a‖ ≤ 1)
+    (hcond : ∀ k : ℕ, χ.conductor ≠ p ^ k)
     (teich : DirichletCharacter ℤ_[p] p)
     (hteich : ∀ a : ZMod p, a ≠ 0 → PadicInt.toZMod (teich a) = a)
     (m n r : ℕ) (hm : 1 ≤ m) (hmn : m ≤ n) (hr : p ^ r ∣ n - m) :
