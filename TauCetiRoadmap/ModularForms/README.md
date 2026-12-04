@@ -832,7 +832,7 @@ $\chi$ on $\Gamma_1(N)$, fixedness forces $\chi=\chi^{-1}$.
   including the constant term. Equivalently, the expansion comes from a real power series.
   Rankin (p. 257) calls the fixed forms at full level *real modular forms*. Booker uses
   *self-dual* for real-coefficient cusp forms in the new subspace (abstract and Theorem 1.1).
-- **Sturm criterion.** Suppose $J=\operatorname{diag}(-1,1)$ normalizes $\Gamma$, its strict
+- **Sturm criterion.** Suppose $J=\mathrm{diag}(-1,1)$ normalizes $\Gamma$, its strict
   periods are discrete, and $d=[\mathrm{SL}_2(\mathbb Z):\mathrm{SL}_2(\mathbb Z)\cap\Gamma]$
   is finite. In the expansion at the strict width of infinity, prove that fixedness is
   equivalent to reality of the coefficients with $0\le n\le\lfloor\max(0,kd)/12\rfloor$.
