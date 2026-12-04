@@ -218,7 +218,7 @@ decides equivalence once both measures are products of one-dimensional Gaussians
   equivalent factors the first half, applied in both directions (`sqHellinger` is symmetric),
   gives equivalent products. [Sh, Chapter 7, §6, Theorem 3, p. 169, and Corollary 1 of
   Theorem 4, p. 172] state this one-sided form for real coordinates: with `νₙ ≪ μₙ`, the
-  products are equivalent or mutually singular, and `ν ≪ μ` exactly when
+  products satisfy either `ν ≪ μ` or `μ ⟂ₘ ν`, and `ν ≪ μ` exactly when
   `∑ (1 - ∫ √(dνₙ/dμₙ) dμₙ) < ∞`, the summand being `sqHellinger(μₙ, νₙ)/2`; the route below
   works on arbitrary measurable spaces, and its divergent half needs no hypothesis on the
   factors. Route, with
