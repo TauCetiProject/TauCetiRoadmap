@@ -7,11 +7,10 @@ import Mathlib
 /-!
 # Bicategories of relations: target signatures
 
-**This file is not the roadmap and is not exhaustive.** The definitive document is
-`README.md` beside it; these are suggested forms only, and the markdown specifies
-all required results.
+The definitive document is `README.md` beside this file; the declarations here are suggested
+forms of some of its targets, and the README specifies all required results.
 
-The prototype fixes the encoding pinned in the README's Conventions:
+The file fixes the encoding of the README's Conventions:
 
 * "locally posetal" is a Mathlib `Bicategory` whose hom-categories are thin
   (`IsLocallyThin`), with `r ≤ s` meaning `Nonempty (r ⟶ s)`;
@@ -21,13 +20,33 @@ The prototype fixes the encoding pinned in the README's Conventions:
   its structural equivalences, and on every object a diagonal and a terminal
   1-cell with chosen right adjoints.
 
-`CartesianBicategory` below lists the tensor, the comonoid data and the lax
-naturality cells. The README (Layer 1.1) also requires the pentagon, triangle,
-hexagon and unit-naturality isomorphisms, the counit and cocommutativity
-isomorphisms and the compatibility of the diagonals with the tensor; they are
-not repeated in this prototype. The local meet, the
-Frobenius law, the cup and cap, the involution and the transpose are written out
-so that their orientation is unambiguous. The `sorry`s are roadmap targets.
+`CartesianBicategory` is the whole structure of README 1.1: the tensor, the four structural
+equivalences with their naturality, the pentagon, triangle and hexagon isomorphisms, the
+comonoids with coassociativity, both counit laws and cocommutativity, the compatibility of the
+diagonals with the tensor, and the two lax naturality cells. The local meet, the Frobenius law,
+the cup and cap, the involution and the transpose are written out so that their orientation is
+unambiguous. Every `sorry` is the proof of a theorem and is a roadmap target.
+
+## Headline theorems
+
+Stated here: local meets and the local top (`le_localMeet_iff`, `le_localTop`); compact closure
+(`nonempty_zigzag_iso`); the involution (`conv_mono`, `nonempty_conv_conv_iso`,
+`nonempty_conv_comp_iso`); the transpose (`nonempty_untranspose_transpose_iso`,
+`nonempty_transpose_untranspose_iso`); the calculus of maps (`nonempty_conv_iso_rightAdjoint`,
+`isLeftAdjoint_iff`, `le_of_le_of_isLeftAdjoint`); the modular law (`modular_law`); the
+Beck–Chevalley equality of README 4.1 (`pullback_exists_eq_exists_pullback`); associativity of
+composition of relations in a regular category (`RelHom.comp_assoc`); and the classification of
+the maps of `Rel(E)` as the graphs (`RelHom.isMap_iff_exists_graph`).
+
+Not stated here, with the carrier each one lacks:
+
+* "the tensor is the cartesian product on the category of maps" (README 1.3) needs the category
+  of maps `Map(B)` of README 0.3, a quotient category that this file does not construct;
+* "`Rel(E)` is a bicategory of relations" (README 4.3) needs the `Bicategory` and
+  `CartesianBicategory` instances on `Rel(E)` of README 4.1 and 4.3, whose construction is
+  itself the target;
+* the characterisation theorem (README 5.2) needs both of the above and the biequivalences of
+  locally thin bicategories of README 0.4.
 -/
 
 universe w v u
@@ -57,7 +76,8 @@ theorem nonempty_adjunction_iff {B : Type u} [Bicategory.{w, v} B] [IsLocallyThi
   sorry
 
 /-- A cartesian structure on a locally thin bicategory, in the form of
-Carboni–Walters (Layer 1.1). Selected fields; see the module docstring. -/
+Carboni–Walters (Layer 1.1). Since `B` is locally thin, every field whose type is a 2-cell or
+an isomorphism of 1-cells is a subsingleton, so these fields are laws. -/
 class CartesianBicategory (B : Type u) [Bicategory.{w, v} B] [IsLocallyThin B] where
   /-- The tensor on objects. -/
   tensorObj : B → B → B
@@ -93,6 +113,31 @@ class CartesianBicategory (B : Type u) [Bicategory.{w, v} B] [IsLocallyThin B] w
     tensorHom r s ≫ (braiding X' Y').hom ≅ (braiding X Y).hom ≫ tensorHom s r
   /-- The symmetry is an involution. -/
   braiding_braiding : ∀ X Y : B, (braiding X Y).hom ≫ (braiding Y X).hom ≅ 𝟙 _
+  /-- Naturality of the left unitor in all 1-cells. -/
+  leftUnitor_naturality : ∀ {X Y : B} (r : X ⟶ Y),
+    tensorHom (𝟙 unit) r ≫ (leftUnitor Y).hom ≅ (leftUnitor X).hom ≫ r
+  /-- Naturality of the right unitor in all 1-cells. -/
+  rightUnitor_naturality : ∀ {X Y : B} (r : X ⟶ Y),
+    tensorHom r (𝟙 unit) ≫ (rightUnitor Y).hom ≅ (rightUnitor X).hom ≫ r
+  /-- The pentagon. -/
+  pentagon : ∀ W X Y Z : B,
+    tensorHom (associator W X Y).hom (𝟙 Z) ≫ (associator W (tensorObj X Y) Z).hom ≫
+        tensorHom (𝟙 W) (associator X Y Z).hom ≅
+      (associator (tensorObj W X) Y Z).hom ≫ (associator W X (tensorObj Y Z)).hom
+  /-- The triangle. -/
+  triangle : ∀ X Y : B,
+    (associator X unit Y).hom ≫ tensorHom (𝟙 X) (leftUnitor Y).hom ≅
+      tensorHom (rightUnitor X).hom (𝟙 Y)
+  /-- The first hexagon. -/
+  hexagon_forward : ∀ X Y Z : B,
+    (associator X Y Z).hom ≫ (braiding X (tensorObj Y Z)).hom ≫ (associator Y Z X).hom ≅
+      tensorHom (braiding X Y).hom (𝟙 Z) ≫ (associator Y X Z).hom ≫
+        tensorHom (𝟙 Y) (braiding X Z).hom
+  /-- The second hexagon. -/
+  hexagon_reverse : ∀ X Y Z : B,
+    (associator X Y Z).inv ≫ (braiding (tensorObj X Y) Z).hom ≫ (associator Z X Y).inv ≅
+      tensorHom (𝟙 X) (braiding Y Z).hom ≫ (associator X Z Y).inv ≫
+        tensorHom (braiding X Z).hom (𝟙 Y)
   /-- The diagonal `Δ_X : X ⟶ X ⊗ X`. -/
   diag : ∀ X : B, X ⟶ tensorObj X X
   /-- Its right adjoint `Δ_X^* : X ⊗ X ⟶ X`. -/
@@ -109,6 +154,23 @@ class CartesianBicategory (B : Type u) [Bicategory.{w, v} B] [IsLocallyThin B] w
   diag_coassoc : ∀ X : B,
     diag X ≫ tensorHom (diag X) (𝟙 X) ≫ (associator X X X).hom ≅
       diag X ≫ tensorHom (𝟙 X) (diag X)
+  /-- The left counit law `Δ ≫ (t ⊗ 𝟙) ≫ λ ≅ 𝟙`. -/
+  diag_counit_left : ∀ X : B,
+    diag X ≫ tensorHom (toUnit X) (𝟙 X) ≫ (leftUnitor X).hom ≅ 𝟙 X
+  /-- The right counit law `Δ ≫ (𝟙 ⊗ t) ≫ ρ ≅ 𝟙`. -/
+  diag_counit_right : ∀ X : B,
+    diag X ≫ tensorHom (𝟙 X) (toUnit X) ≫ (rightUnitor X).hom ≅ 𝟙 X
+  /-- Cocommutativity `Δ ≫ σ ≅ Δ`. -/
+  diag_comm : ∀ X : B, diag X ≫ (braiding X X).hom ≅ diag X
+  /-- The diagonal of a tensor: `Δ_{X ⊗ Y} ≅ (Δ_X ⊗ Δ_Y) ≫ m`, with `m` the middle-four
+  interchange `α ≫ (𝟙 ⊗ (α⁻¹ ≫ (σ ⊗ 𝟙) ≫ α)) ≫ α⁻¹`. -/
+  diag_tensor : ∀ X Y : B,
+    diag (tensorObj X Y) ≅
+      tensorHom (diag X) (diag Y) ≫ (associator X X (tensorObj Y Y)).hom ≫
+        tensorHom (𝟙 X)
+          ((associator X Y Y).inv ≫ tensorHom (braiding X Y).hom (𝟙 Y) ≫
+            (associator Y X Y).hom) ≫
+        (associator X Y (tensorObj X Y)).inv
   /-- Every 1-cell is a lax comonoid homomorphism for the diagonals. -/
   diag_lax : ∀ {X Y : B} (r : X ⟶ Y), r ≫ diag Y ⟶ diag X ≫ tensorHom r r
   /-- Every 1-cell is a lax comonoid homomorphism for the terminal 1-cells. -/
@@ -182,17 +244,17 @@ section Relations
 variable [IsBicategoryOfRelations B]
 
 /-- The zigzag law for the self-duality (Layer 2.3). -/
-theorem cup_cap_zigzag (X : B) :
+theorem nonempty_zigzag_iso (X : B) :
     Nonempty ((leftUnitor X).inv ≫ tensorHom (cup X) (𝟙 X) ≫ (associator X X X).hom ≫
       tensorHom (𝟙 X) (cap X) ≫ (rightUnitor X).hom ≅ 𝟙 X) :=
   sorry
 
 /-- The involution is involutive (Layer 2.4). -/
-theorem conv_conv {X Y : B} (r : X ⟶ Y) : Nonempty (conv (conv r) ≅ r) :=
+theorem nonempty_conv_conv_iso {X Y : B} (r : X ⟶ Y) : Nonempty (conv (conv r) ≅ r) :=
   sorry
 
 /-- The involution reverses composition (Layer 2.4). -/
-theorem conv_comp {X Y Z : B} (r : X ⟶ Y) (s : Y ⟶ Z) :
+theorem nonempty_conv_comp_iso {X Y Z : B} (r : X ⟶ Y) (s : Y ⟶ Z) :
     Nonempty (conv (r ≫ s) ≅ conv s ≫ conv r) :=
   sorry
 
@@ -200,19 +262,23 @@ theorem conv_comp {X Y Z : B} (r : X ⟶ Y) (s : Y ⟶ Z) :
 theorem conv_mono {X Y : B} {r s : X ⟶ Y} (h : r ≤ s) : conv r ≤ conv s :=
   sorry
 
-/-- Transposition is inverse to `untranspose` (Layer 2.5). -/
-theorem untranspose_transpose {X Y : B} (r : X ⟶ Y) :
+/-- `untranspose` is a left inverse of transposition (Layer 2.5). -/
+theorem nonempty_untranspose_transpose_iso {X Y : B} (r : X ⟶ Y) :
     Nonempty (untranspose (transpose r) ≅ r) :=
   sorry
 
+/-- `untranspose` is a right inverse of transposition (Layer 2.5). -/
+theorem nonempty_transpose_untranspose_iso {X Y : B} (s : tensorObj X Y ⟶ (unit : B)) :
+    Nonempty (transpose (untranspose s) ≅ s) :=
+  sorry
+
 /-- For a map `f`, the involution computes the right adjoint (Layer 3.1). -/
-theorem conv_iso_rightAdjoint {X Y : B} (f : X ⟶ Y) [Bicategory.IsLeftAdjoint f] :
+theorem nonempty_conv_iso_rightAdjoint {X Y : B} (f : X ⟶ Y) [Bicategory.IsLeftAdjoint f] :
     Nonempty (conv f ≅ Bicategory.rightAdjoint f) :=
   sorry
 
-/-- A 1-cell is a map exactly when both lax comonoid cells are invertible
-in a bicategory
-of relations (Layer 3.1). -/
+/-- In a bicategory of relations a 1-cell is a map exactly when both lax comonoid
+cells are invertible (Layer 3.1). -/
 theorem isLeftAdjoint_iff {X Y : B} (f : X ⟶ Y) :
     Bicategory.IsLeftAdjoint f ↔
       diag X ≫ tensorHom f f ≤ f ≫ diag Y ∧ toUnit X ≤ f ≫ toUnit Y :=
@@ -242,6 +308,14 @@ section RelOfRegular
 open Limits
 
 variable {E : Type u} [Category.{v} E] [Regular E]
+
+/-- The Beck–Chevalley equality for direct images along a pullback square in a
+regular category (Layer 4.1). -/
+theorem pullback_exists_eq_exists_pullback {P X Y Z : E} {f' : P ⟶ X} {g' : P ⟶ Y}
+    {f : X ⟶ Z} {g : Y ⟶ Z} (h : IsPullback f' g' f g) (a : Subobject X) :
+    (Subobject.pullback g).obj ((Subobject.exists f).obj a) =
+      (Subobject.exists g').obj ((Subobject.pullback f').obj a) :=
+  sorry
 
 /-- A relation from `X` to `Y` in a regular category: a subobject of `X ⨯ Y`
 (Layer 4.1). -/
@@ -280,10 +354,13 @@ theorem RelHom.graph_comp {X Y Z : E} (f : X ⟶ Y) (g : Y ⟶ Z) :
 theorem RelHom.graph_injective {X Y : E} : Function.Injective (RelHom.graph : (X ⟶ Y) → _) :=
   sorry
 
-end RelOfRegular
+/-- The maps of `Rel(E)` are exactly the graphs: a relation has a right adjoint
+if and only if it is the graph of a morphism (Layer 4.2). -/
+theorem RelHom.isMap_iff_exists_graph {X Y : E} (r : RelHom X Y) :
+    (∃ s : RelHom Y X, RelHom.graph (𝟙 X) ≤ r.comp s ∧ s.comp r ≤ RelHom.graph (𝟙 Y)) ↔
+      ∃ f : X ⟶ Y, r = RelHom.graph f :=
+  sorry
 
-/-- For `E = Type u`, relations are subsets of the product (Layer 4.4). -/
-noncomputable example (X Y : Type u) : Subobject (X × Y) ≃o Set (X × Y) :=
-  Types.subobjectEquivSet (X × Y)
+end RelOfRegular
 
 end TauCetiRoadmap.BicategoriesOfRelations

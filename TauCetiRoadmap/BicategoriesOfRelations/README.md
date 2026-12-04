@@ -23,15 +23,16 @@ object is discrete. The headline theorems are:
 - for a regular category `E`, relations in `E` form a bicategory of relations
   whose maps are exactly the graphs of morphisms of `E`;
 - a bicategory of relations in which every 1-cell into the unit has a tabulation
-  is biequivalent to `Rel(E)` for the regular category `E` of its maps.
+  is biequivalent, in the sense defined in 0.4, to `Rel(E)` for the regular
+  category `E` of its maps.
 
 The roadmap builds on Mathlib's bicategories and their adjunctions, and on
 Mathlib's regular categories and subobject lattices, which supply images, their
 stability under pullback and Frobenius reciprocity. It feeds
-[DoubleCategoriesOfRelations](../DoubleCategoriesOfRelations/README.md), whose
-loose bicategories are bicategories of relations in the sense defined here, and
-[DoubleCategoricalQuantification](../DoubleCategoricalQuantification/README.md),
-which uses the involution, the transpose and the modular law.
+the roadmap DoubleCategoriesOfRelations, whose loose bicategories are
+bicategories of relations in the sense defined here, and the roadmap
+DoubleCategoricalQuantification, which uses the involution, the transpose and
+the modular law.
 
 Layer 0 sets up bicategories with thin hom-categories, their maps and the
 category of maps. Layer 1 defines cartesian bicategories and derives local meets
@@ -53,7 +54,7 @@ of their displayed laws is transcribed accordingly.
 
 **Locally posetal means locally thin.** The roadmap's bicategories are Mathlib
 bicategories in which any two parallel 1-cells have at most one 2-cell between
-them (`IsLocallyThin` in the prototype). For parallel 1-cells, `r ≤ s` means
+them (`IsLocallyThin` in `Suggested.lean`). For parallel 1-cells, `r ≤ s` means
 `Nonempty (r ⟶ s)`. This preorder is a scoped instance, never a global one,
 because Mathlib's `Cat` is a bicategory whose 1-cells must not acquire an order.
 The hom-preorders are not assumed antisymmetric: the loose bicategory of a double
@@ -100,7 +101,10 @@ layers in the bicategory of relations between types are collected in 4.4, after
 that bicategory has been constructed.
 
 **Names.** Lean names in this README and in `Suggested.lean` illustrate
-interfaces; they are not mandated spellings.
+interfaces; they are not mandated spellings. Names in code font that are not
+Mathlib or Tau Ceti declarations are proposed names; `MapCat`, `MapCat.mk` and
+`LocallyThinBiequivalence` are proposed names that `Suggested.lean` does not
+declare.
 
 ## Layer 0: locally thin bicategories
 
@@ -186,7 +190,7 @@ postcomposition with `f` preserve every join that exists.
 
 ### 0.3 The category of maps
 
-Define the category `Map(B)` (`MapCat B`): its objects are those of `B` and its
+Define the category `Map(B)` (proposed name `MapCat B`): its objects are those of `B` and its
 morphisms `X ⟶ Y` are isomorphism classes of maps `X ⟶ Y`. Composition and
 identities are induced from `B`. When the hom-preorders of `B` are partial
 orders the quotient is trivial; provide the resulting description of morphisms
@@ -194,7 +198,7 @@ as maps.
 
 **API.**
 
-- The category, the class `MapCat.mk f` of a map, `MapCat.mk f = MapCat.mk g ↔
+- The category, the class `MapCat.mk f` of a map (a proposed name), `MapCat.mk f = MapCat.mk g ↔
   Nonempty (f ≅ g)`, and induction on morphisms by representatives.
 - An isomorphism in `Map(B)` is the class of an equivalence in `B`, and every
   equivalence gives an isomorphism.
@@ -213,25 +217,47 @@ identities and composition up to isomorphism. Provide this constructor. Prove
 that pseudofunctors preserve adjunctions and maps and so induce functors
 `Map(B) ⥤ Map(B')`.
 
-Define a *biequivalence* between locally thin bicategories `B` and `B'`:
-pseudofunctors `F : B ⥤ B'` and `G : B' ⥤ B` with equivalences
-`e_X : G (F X) ⟶ X` in `B` and `e'_Y : F (G Y) ⟶ Y` in `B'` that are natural up
-to isomorphism in every 1-cell, `G (F r) ≫ e_Y ≅ e_X ≫ r` and
-`F (G s) ≫ e'_Y ≅ e'_X ≫ s`. Construct from this data a
-`Bicategory.Biequivalence` of Tau Ceti. Prove that a pseudofunctor `F` for which every
-object of `B'` is equivalent to some `F X` and every monotone map
-`B(X, Y) → B'(F X, F Y)` is an equivalence of preorders is part of a
-biequivalence.
+Define a *biequivalence* between locally thin bicategories `B` and `B'`
+(a structure, proposed name `LocallyThinBiequivalence B B'`): pseudofunctors
+`F : B ⥤ B'` and `G : B' ⥤ B` with, for every object `X` of `B` and `Y` of
+`B'`, equivalences `e_X : G (F X) ⟶ X` in `B` and `e'_Y : F (G Y) ⟶ Y` in `B'`
+(Mathlib's `Bicategory.Equivalence`) that are natural up to isomorphism in
+every 1-cell: `G (F r) ≫ e_Y ≅ e_X ≫ r` for `r : X ⟶ Y` in `B` and
+`F (G s) ≫ e'_Y ≅ e'_X ≫ s` for `s : X ⟶ Y` in `B'`. Because `B` and `B'` are
+locally thin, no further condition on 2-cells is part of the definition. This
+is the notion of biequivalence used in 2.2 and 5.2; biequivalences of
+bicategories that are not locally thin are not defined in this roadmap. Say
+that a pseudofunctor `F` *is a biequivalence* when it is the `F` of such a
+structure.
+
+Prove the criterion: a pseudofunctor `F : B ⥤ B'` between locally thin
+bicategories is a biequivalence if and only if every object of `B'` is
+equivalent to `F X` for some object `X` of `B` and, for all `X` and `Y`, the
+monotone map `B(X, Y) → B'(F X, F Y)` is an equivalence of preorders, that is,
+`F r ≤ F r' → r ≤ r'` and every `s : F X ⟶ F Y` is isomorphic to `F r` for some
+`r`. In particular a pseudofunctor that is the identity on objects and an
+equivalence on every hom-preorder is a biequivalence.
 
 **API.**
 
 - The constructor, the induced functor on categories of maps and its
   compatibility with identity and composite pseudofunctors.
-- The structure of a biequivalence, its symmetry and composition, and the
-  criterion.
+- The structure of a biequivalence, the identity biequivalence, its symmetry
+  and composition, and the criterion in both directions.
+- A biequivalence preserves and reflects `≤` and isomorphism of 1-cells,
+  adjunctions, maps and equivalences, and induces an equivalence of categories
+  `Map(B) ≌ Map(B')`.
 
-*Needs:* 0.1–0.3; Mathlib `Pseudofunctor`, `Bicategory.Equivalence`; Tau Ceti
-`Bicategory.Biequivalence`.
+**Checks.**
+
+- The pseudofunctor from the one-object bicategory of the preordered monoid
+  `(Bool, &&)` to that of `(Prop, ∧)` sending `b` to `b = true` is a
+  biequivalence.
+- The pseudofunctor from `LocallyDiscrete (Discrete PUnit)` to
+  `LocallyDiscrete (Discrete Bool)` that picks out `true` is an equivalence on
+  every hom-preorder and is not a biequivalence.
+
+*Needs:* 0.1–0.3; Mathlib `Pseudofunctor`, `Bicategory.Equivalence`.
 
 ### Examples
 
@@ -268,7 +294,8 @@ A *cartesian structure* on a locally thin bicategory `B`
    `Δ ≫ σ ≅ Δ`. The diagonals are compatible with the tensor:
    `Δ_{X ⊗ Y} ≅ (Δ_X ⊗ Δ_Y) ≫ m`, where
    `m : (X ⊗ X) ⊗ (Y ⊗ Y) ⟶ (X ⊗ Y) ⊗ (X ⊗ Y)` is the middle-four interchange
-   equivalence built from `α` and `σ`.
+   equivalence
+   `m := α_{X,X,Y⊗Y} ≫ (𝟙_X ⊗ (α_{X,Y,Y}^{-1} ≫ (σ_{X,Y} ⊗ 𝟙_Y) ≫ α_{Y,X,Y})) ≫ α_{X,Y,X⊗Y}^{-1}`.
 4. *Lax naturality.* For every 1-cell `r : X ⟶ Y`, the inequalities
    `r ≫ Δ_Y ≤ Δ_X ≫ (r ⊗ r)` and `r ≫ t_Y ≤ t_X`.
 
@@ -279,13 +306,24 @@ adjoints on each object is unique; it is what makes `X ⊗ Y` a product in
 `Map(B)` (1.3) and what 1.4 uses to prove uniqueness. The corresponding
 statements for the terminal 1-cells, `t_I ≅ 𝟙_I` and
 `t_{X ⊗ Y} ≅ (t_X ⊗ t_Y) ≫ λ`, and `Δ_I ≫ λ ≅ 𝟙_I`, follow from items 1–4 and
-are proved in 1.2 and 1.3. Package the tensor as a pseudofunctor `B × B ⥤ B` on Mathlib's product
-bicategory.
+are proved in 1.2 and 1.3. Package the tensor as a pseudofunctor `B × B ⥤ B`
+on Mathlib's product bicategory.
+
+A pseudofunctor `F : B ⥤ B'` between cartesian bicategories *preserves the
+cartesian structure* when there are equivalences
+`φ_{X,Y} : F X ⊗ F Y ⟶ F (X ⊗ Y)` and `φ_I : I ⟶ F I` in `B'` such that
+`(F r ⊗ F s) ≫ φ ≅ φ ≫ F (r ⊗ s)` for all 1-cells `r` and `s`,
+`Δ_{F X} ≫ φ_{X,X} ≅ F Δ_X` and `t_{F X} ≫ φ_I ≅ F t_X` for every object `X`,
+and `F` carries each of `α`, `λ`, `ρ` and `σ` to the corresponding structural
+equivalence of `B'` up to the isomorphisms that `φ` and `φ_I` induce, for
+example `(φ_I ⊗ 𝟙) ≫ φ_{I,X} ≫ F λ_X ≅ λ_{F X}`.
 
 **API.**
 
 - Projections for every field, the tensor pseudofunctor, and monotonicity and
   congruence lemmas for `⊗` in each argument.
+- Pseudofunctors preserving the cartesian structure: the identity, composites,
+  and preservation of `Δ_X^*` and `t_X^*` up to isomorphism.
 - `(r ⊗ 𝟙) ≫ (𝟙 ⊗ s) ≅ r ⊗ s ≅ (𝟙 ⊗ s) ≫ (r ⊗ 𝟙)`.
 - The tensor of two maps is a map with `(f ⊗ g)^* ≅ f^* ⊗ g^*`; the structural
   equivalences, `Δ_X` and `t_X` are maps.
@@ -452,15 +490,16 @@ equivalent to the mirrored law
 
 A *bicategory of relations* is a cartesian bicategory in which every object is
 discrete (`IsBicategoryOfRelations B`, a proposition about a cartesian
-structure). Prove that the property transports along a biequivalence that
-preserves the tensor and the comonoids, and that a full sub-bicategory on a
-class of objects containing `I` and closed under `⊗` is again a bicategory of
-relations.
+structure). Prove that the property transports along a biequivalence (0.4)
+that preserves the cartesian structure (1.1): if `F : B ⥤ B'` is such a
+pseudofunctor, then `B` is a bicategory of relations if and only if `B'` is.
+Prove that a full sub-bicategory on a class of objects containing `I` and
+closed under `⊗` is again a bicategory of relations.
 
 **API.**
 
-- The class; transport along structure-preserving biequivalences; full
-  sub-bicategories.
+- The class; transport along biequivalences preserving the cartesian
+  structure; full sub-bicategories.
 
 *Needs:* 2.1, 0.4; Mathlib `InducedBicategory.lean`.
 
@@ -707,8 +746,8 @@ Throughout, `E` is a regular category in Mathlib's sense.
 ### 4.1 The bicategory `Rel(E)`
 
 Prove the Beck–Chevalley property of direct images in `E`: for a pullback
-square with `f' ≫ f = g' ≫ g`, where `f : X ⟶ Z`, `g : Y ⟶ Z`, `f' : P ⟶ X`
-and `g' : P ⟶ Y`,
+square `IsPullback f' g' f g`, that is `f' ≫ f = g' ≫ g` with `f : X ⟶ Z`,
+`g : Y ⟶ Z`, `f' : P ⟶ X` and `g' : P ⟶ Y`,
 
 ```text
 (Subobject.pullback g).obj ((Subobject.exists f).obj a)
@@ -716,7 +755,9 @@ and `g' : P ⟶ Y`,
 ```
 
 for every subobject `a` of `X`. Together with Mathlib's Frobenius reciprocity
-for regular categories this is the input to associativity.
+for regular categories this is the input to associativity. This roadmap is the
+owner of this equality; it is stated for an arbitrary pullback square of an
+arbitrary regular category so that every other use of it is an instance.
 
 Define relations `X ⟶ Y` as `Subobject (X ⨯ Y)`. Define the identity relation
 as the subobject represented by the diagonal `X ⟶ X ⨯ X`, and the composite of
@@ -750,7 +791,8 @@ that 0.1 builds from it.
 `Subobject.existsPullbackAdj`, and the Frobenius reciprocity results of
 `Mathlib/CategoryTheory/RegularCategory/Basic.lean`.
 
-*Reference:* [CW] §3; [Gran] for regular categories.
+*Reference:* [CW] §3; [Gran, Theorem 2.3] for associativity of the composition
+of relations in a regular category.
 
 ### 4.2 Graphs and maps
 
@@ -784,7 +826,9 @@ exactly the graphs: a relation `r : X ⟶ Y` is a map iff `r = graph f` for some
 
 *Needs:* 4.1, 0.2, 0.3.
 
-*Reference:* [CW] §3.
+*Reference:* [CW] §3; [Gran, Lemma 3.1] for the characterisation of
+monomorphisms and regular epimorphisms in the last API item, where composition
+is written in applicative order.
 
 ### 4.3 `Rel(E)` is a bicategory of relations
 
@@ -805,7 +849,7 @@ transpose of 2.5 is the pullback along the right unitor of the product.
 - The three identifications, and `graph (prod.map f g) = graph f ⊗ graph g`.
 - A regular functor (one preserving finite limits and regular epimorphisms)
   induces a pseudofunctor between the bicategories of relations that preserves
-  the cartesian structure and commutes with graphs.
+  the cartesian structure in the sense of 1.1 and commutes with graphs.
 
 **Checks.**
 
@@ -929,12 +973,16 @@ of relations, then
 2. the assignment sending a relation of `Map(B)` represented by a jointly monic
    span `⟨f, g⟩` to `f° ≫ g` is a well-defined identity-on-objects pseudofunctor
    `Rel(Map(B)) ⥤ B`;
-3. this pseudofunctor is a biequivalence, preserves the cartesian structure and
-   restricts to the identity on maps.
+3. this pseudofunctor is an equivalence on every hom-preorder, hence a
+   biequivalence by the criterion of 0.4; it preserves the cartesian structure
+   in the sense of 1.1; and it sends the graph of a morphism of `Map(B)`
+   represented by a map `f` to a 1-cell isomorphic to `f`.
 
-Combined with 4.2, the constructions `E ↦ Rel(E)` and `B ↦ Map(B)` are mutually
-inverse up to equivalence between regular categories and functionally complete
-bicategories of relations.
+Combined with the isomorphism `E ≅ Map(Rel(E))` of 4.2, this says that the
+constructions `E ↦ Rel(E)` and `B ↦ Map(B)` are mutually inverse on objects:
+up to isomorphism of categories on regular categories, and up to biequivalence
+preserving the cartesian structure on functionally complete bicategories of
+relations.
 
 **API.**
 
@@ -962,18 +1010,17 @@ bicategories of relations.
 
 ### Dependencies
 
-Layers 0–4, including the biequivalences of 0.4.
+Layers 0–4, including the biequivalences of 0.4 and the pseudofunctors
+preserving the cartesian structure of 1.1.
 
 ## Downstream consumers
 
-- [DoubleCategoriesOfRelations](../DoubleCategoriesOfRelations/README.md)
-  proves that the loose bicategory of a double category of relations is a
+- DoubleCategoriesOfRelations proves that the loose bicategory of a double category of relations is a
   bicategory of relations in the sense of 2.2. It receives the
   definitions of Layers 1 and 2, the classification of maps in 3.1, the
   construction of `Rel(E)` in Layer 4 as its loose bicategory, and the
   characterisation of 5.2.
-- [DoubleCategoricalQuantification](../DoubleCategoricalQuantification/README.md)
-  receives the involution of 2.4 and its value on maps (3.1), the transpose of
+- DoubleCategoricalQuantification receives the involution of 2.4 and its value on maps (3.1), the transpose of
   2.5 with its formula `r̂ = (r ⊗ 𝟙) ≫ ε`, the two sliding inequalities and the
   modular laws of 3.2, and the classes of preorders and symmetric 1-cells of
   3.1, which it uses for Frobenius reciprocity, for exponentials of identity
@@ -986,22 +1033,32 @@ The implementation belongs in
 `TauCeti/CategoryTheory/Bicategory/Relations/` (Layers 1–3 and 5) and
 `TauCeti/CategoryTheory/RegularCategory/Rel/` (Layer 4).
 
-This roadmap owns locally thin bicategories and their categories of maps;
-cartesian structures on locally thin bicategories; discrete objects and
-bicategories of relations; the involution, transpose, modular law and allegory
-laws; relations in a regular category; and the characterisation of `Rel(E)` by
-functional completeness.
+This roadmap owns locally thin bicategories, their categories of maps and
+biequivalences between them (0.4); cartesian structures on locally thin
+bicategories; discrete objects and bicategories of relations; the involution,
+transpose, modular law and allegory laws; relations in a regular category; and
+the characterisation of `Rel(E)` by functional completeness.
+
+It also owns two statements about regular categories that other roadmaps use:
+the Beck–Chevalley equality
+`(Subobject.pullback g).obj ((Subobject.exists f).obj a) =
+(Subobject.exists g').obj ((Subobject.pullback f').obj a)` for a pullback
+square `IsPullback f' g' f g` in a regular category (4.1), and the instance
+`Regular (Type u)` (4.4). A roadmap that needs either one cites 4.1 or 4.4 and
+does not prove it again.
 
 It does not own the following.
 
 - Cartesian bicategories whose hom-categories are not thin, in the sense of
   Carboni, Kelly, Walters and Wood [CKWW], with examples such as spans and
   profunctors. Their definition requires tensor products specified up to
-  coherent 2-cells, and they are the subject of a separate roadmap, of which the
-  locally thin theory here is the special case.
+  coherent 2-cells. They are outside this roadmap, and no existing roadmap
+  plans them; the locally thin theory here is the special case.
+- Biequivalences of bicategories that are not locally thin, and the
+  tricategorical structure on bicategories. 0.4 defines biequivalences only
+  between locally thin bicategories.
 - Double categories, equipments, and double categories of relations, owned by
-  [DoubleCategoriesOfRelations](../DoubleCategoriesOfRelations/README.md) and
-  the roadmaps it cites.
+  DoubleCategoriesOfRelations and the roadmaps it cites.
 - Tabular, power and division allegories beyond the laws of 3.3, and the
   interpretation of regular logic in a regular category.
 
@@ -1026,9 +1083,9 @@ It does not own the following.
   0.1.
 - `Mathlib/CategoryTheory/RegularCategory/Basic.lean` supplies `Regular`,
   stability of regular epimorphisms under pullback, strong-epi-mono
-  factorisations (`hasStrongEpiMonoFactorisations`), `frobeniusMorphism`, and
-  Frobenius reciprocity for direct images
-  (`exists_inf_pullback_eq_exists_inf`).
+  factorisations (`Regular.hasStrongEpiMonoFactorisations`),
+  `Regular.frobeniusMorphism`, and Frobenius reciprocity for direct images
+  (`Regular.exists_inf_pullback_eq_exists_inf`).
 - `Mathlib/CategoryTheory/Subobject/Basic.lean` supplies `Subobject`,
   `Subobject.pullback`, `Subobject.exists`, `Subobject.existsPullbackAdj`,
   `Subobject.exists_comp` and the pullback-square lemmas for
@@ -1044,21 +1101,22 @@ It does not own the following.
 
 At Mathlib commit `1b1ccf4b088b32fa3f23f2de1127433254a81e1e` these files contain
 no Beck–Chevalley equality for `Subobject.exists` along pullback squares, no
-instance of `Regular`, no bicategory of relations in a regular category, and no
-class of locally thin bicategories. All of these are Tau Ceti targets, in 4.1,
-4.4 and 0.1. Adopt any matching Mathlib declaration that exists at
-implementation time.
+instance of `Regular`, no bicategory of relations in a regular category, no
+class of locally thin bicategories, and no notion of biequivalence. All of
+these are targets of this roadmap, in 4.1, 4.4, 4.1, 0.1 and 0.4. Where Mathlib
+has a matching declaration when a target is implemented, use it.
 
 ### From Tau Ceti
 
-- `TauCeti/CategoryTheory/Bicategory/Biequivalence.lean` supplies
-  `Bicategory.Biequivalence`. 0.4 gives the data of a biequivalence between
-  locally thin bicategories in elementary form and constructs a
-  `Bicategory.Biequivalence` from it; 2.2 and 5.2 use that form.
-- `TauCeti/CategoryTheory/Thin.lean` supplies thinness of induced categories.
+- `TauCeti/CategoryTheory/Thin.lean` supplies thinness of induced categories
+  (`TauCeti.CategoryTheory.instIsThinInducedCategory`).
 - `TauCeti/CategoryTheory/Subobject/FactorThru.lean` supplies
   `Subobject.factors_iff_existsUnique`, used in 4.1 and 4.2 to work with
   representing monomorphisms.
+
+At Tau Ceti commit `2fd255d997f47c0b5d834ee416c7015d55444ce5` there is no
+declaration of biequivalences of bicategories; the notion that 2.2 and 5.2 use
+is the target of 0.4.
 
 ## References
 
@@ -1079,4 +1137,6 @@ implementation time.
 - [Gran] M. Gran, *An introduction to regular categories*, in *New Perspectives
   in Algebra, Topology and Categories*, Coimbra Mathematical Texts 1, Springer,
   2021, [arXiv:2004.08964](https://arxiv.org/abs/2004.08964). Mathlib's
-  reference for regular categories.
+  reference for regular categories. Theorem 2.3 is associativity of the
+  composition of relations (4.1), and Lemma 3.1 characterises monomorphisms and
+  regular epimorphisms by their graphs (4.2).
