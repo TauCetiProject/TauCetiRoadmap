@@ -18,7 +18,8 @@ functions `sigmaC` and `generalizedDivisor` with complex parameter (Layer 11), t
 Stated here:
 
 * Layer 7: Fourier decay `‖𝓕 f ξ‖ ≤ V / (2π|ξ|)` for integrable functions of bounded variation;
-  principal-value Mellin inversion at a point of local bounded variation; the windowed error of
+  principal-value Mellin inversion at a point of local bounded variation; principal-value
+  two-sided Laplace and Mellin inversion at a Dini point; the windowed error of
   the Dirichlet-kernel integral; Brown's aliasing bound for the sampling series of an integrable
   spectrum;
 * Layer 8: the rectangle residue theorem in Mathlib's edge form, with Tau Ceti's residue, and with
@@ -77,6 +78,33 @@ theorem tendsto_truncated_mellinInv {f : ℝ → ℂ} {σ : ℝ} (hf : MellinCon
     Tendsto (fun T : ℝ ↦ (1 / (2 * π) : ℂ) *
         ∫ y in -T..T, (x₀ : ℂ) ^ (-((σ : ℂ) + y * I)) * mellin f ((σ : ℂ) + y * I))
       atTop (𝓝 ((Function.leftLim f x₀ + Function.rightLim f x₀) / 2)) :=
+  sorry
+
+/-- **7.3, two-sided Laplace inversion at a Dini point.** Let `g : ℝ → ℂ` and `c ∈ ℝ` with
+`u ↦ e^{−cu} g(u)` integrable, and suppose that `v ↦ (g(u₀ − v) − g(u₀))/v` is integrable on
+`[−δ, δ]` for some `δ > 0`. Then the inverse two-sided Laplace integral truncated at height `T`
+tends to `g(u₀)`: `(2π)⁻¹ ∫_{−T}^{T} G(c + iy) e^{(c+iy)u₀} dy → g(u₀)` as `T → ∞`, where
+`G(s) = ∫ g(u) e^{−su} du`. -/
+theorem tendsto_truncated_laplaceInv_of_dini {g : ℝ → ℂ} {c : ℝ}
+    (hg : Integrable fun u : ℝ ↦ (Real.exp (-c * u) : ℂ) * g u) {u₀ δ : ℝ} (hδ : 0 < δ)
+    (hdini : IntervalIntegrable (fun v : ℝ ↦ (g (u₀ - v) - g u₀) / (v : ℂ)) volume (-δ) δ) :
+    Tendsto (fun T : ℝ ↦ (1 / (2 * π) : ℂ) *
+        ∫ y in -T..T, (∫ u : ℝ, Complex.exp (-(((c : ℂ) + y * I) * u)) * g u) *
+          Complex.exp (((c : ℂ) + y * I) * u₀))
+      atTop (𝓝 (g u₀)) :=
+  sorry
+
+/-- **7.3, principal-value Mellin inversion at a Dini point.** Let `f : ℝ → ℂ` be Mellin
+convergent on the line `Re s = σ`, and let `0 < δ < x₀` with `t ↦ (f(t) − f(x₀))/(t − x₀)`
+integrable on `[x₀ − δ, x₀ + δ]`. Then the inverse Mellin integral truncated at height `T` tends
+to `f(x₀)`. Neither Dini's condition nor local bounded variation implies the other. -/
+theorem tendsto_truncated_mellinInv_of_dini {f : ℝ → ℂ} {σ : ℝ} (hf : MellinConvergent f σ)
+    {x₀ δ : ℝ} (hδ : 0 < δ) (hδx₀ : δ < x₀)
+    (hdini : IntervalIntegrable (fun t : ℝ ↦ (f t - f x₀) / ((t - x₀ : ℝ) : ℂ)) volume
+      (x₀ - δ) (x₀ + δ)) :
+    Tendsto (fun T : ℝ ↦ (1 / (2 * π) : ℂ) *
+        ∫ y in -T..T, (x₀ : ℂ) ^ (-((σ : ℂ) + y * I)) * mellin f ((σ : ℂ) + y * I))
+      atTop (𝓝 (f x₀)) :=
   sorry
 
 /-- **7.3, the windowed error.** There is an absolute constant `C` such that for every integrable

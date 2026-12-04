@@ -99,7 +99,7 @@ theorem primePowerHasseUnitIndex_one (p a : ℕ) [Fact p.Prime]
 
 /-- The degree-pⁿ layer cut out by the subgroup pⁿℤₚ of the Galois group. -/
 def zpExtensionLayer (p : ℕ) [Fact p.Prime]
-    {K L : Type*} [Field K] [Field L] [Algebra K L]
+    {K L : Type*} [Field K] [Field L] [Algebra K L] [IsGalois K L]
     (e : Gal(L/K) ≃ₜ* Multiplicative ℤ_[p]) (n : ℕ) : IntermediateField K L :=
   IntermediateField.fixedField
     (Subgroup.comap e.toMonoidHom (powMonoidHom (α := Multiplicative ℤ_[p]) (p ^ n)).range)
