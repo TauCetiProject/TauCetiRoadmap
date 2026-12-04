@@ -61,16 +61,35 @@ docstrings record the source's form.
 Beck–Chevalley condition are properties, stated as `Prop`-valued classes. Chosen products,
 tabulators and local products are obtained from them by the usual choice, as Mathlib does for
 `HasLimit`; structures carrying the universal property as data (`LooseProduct`, `LocalProduct`,
-`Tabulator`) are provided so that examples can supply explicit choices.
+`LooseCoproduct`, `LocalCoproduct`, `Tabulator`) are provided so that examples can supply explicit choices.
+
+**Names.** Names in code font that are not Mathlib or Tau Ceti declarations are proposed
+names. Among them `Suggested.lean` declares `PseudoDoubleCategoryStruct`,
+`PseudoDoubleCategory`, `Globular`, `Companion`, `Conjoint`, `LooseProduct`, `LocalProduct`,
+`LooseCoproduct`, `LocalCoproduct`, `Tabulator`, `HasTabulators`, `IsUnitPure`, `IsInclusion`,
+`HasBeckChevalley` and `IsCommuter`; the first five restate Equipments 0.1 and 2.1 with all
+their laws, because that file cannot import the implementation of Equipments.
 
 ## Layer 0: cartesian and cocartesian double categories
 
 ### 0.1 Cartesian and precartesian double categories
 
-A pseudo double category `D` is *cartesian* (`IsCartesian D`) when the strict double functors
-`Δ : D ⥤ D × D` and `! : D ⥤ 1` of Equipments 1.3 have right adjoints `× : D × D ⥤ D` and
-`I : 1 ⥤ D` in `DblCat`. It is *precartesian* (`IsPrecartesian D`) when they have right
-adjoints in `DblCatLax`, so that `×` and `I` are lax double functors.
+Let `Δ : D ⥤ D × D` and `! : D ⥤ 1` be the strict double functors of Equipments 1.3. A pseudo
+double category `D` is *cartesian* (`IsCartesian D`) when both of the following adjoints exist
+in the 2-category `DblCat`, in the sense of Equipments 1.4:
+
+- a right adjoint `× : D × D ⥤ D` of the diagonal, `Δ ⊣ ×` (the *binary products*);
+- a right adjoint `I : 1 ⥤ D` of the functor to the terminal double category, `! ⊣ I` (the
+  *terminal object*).
+
+The definition asks for these two adjoints and for nothing else. A right adjoint is unique up
+to unique isomorphism, so `IsCartesian D` is a property. Neither adjoint gives the other: the
+empty double category has a right adjoint to `Δ` and none to `!`, and the double category of
+commutative squares of a category with a terminal object and without binary products has a
+right adjoint to `!` and none to `Δ`.
+
+`D` is *precartesian* (`IsPrecartesian D`) when `Δ` and `!` both have right adjoints in
+`DblCatLax`, so that `×` and `I` are lax double functors.
 
 Say that `D` *has finite products of loose arrows over finite products of objects* when `D₀`
 has finite products and, for one choice of a binary product cone `(a × a', π₁, π₂)` for each
@@ -132,7 +151,8 @@ identities. The source writes only the first direction and cites Grandis for the
 
 - The double category of commutative squares of a category `C` is cartesian iff `C` has finite
   products.
-- The double category on `PUnit` of a monoidal category `C` (Equipments 0.5) is precartesian
+- The double category on `Discrete PUnit` of a monoidal category `C` (Equipments 0.5) is
+  precartesian
   iff `C` has finite products, and cartesian iff moreover the tensor product
   `C × C ⥤ C` preserves finite products and the unit object is terminal. For a cartesian
   monoidal category it is cartesian; for abelian groups with the tensor product it is
@@ -193,8 +213,8 @@ separate hypothesis wherever it is used.
 **Checks.**
 
 - If `D` is cocartesian then `Dˡᵒᵖ` is cocartesian.
-- The double category on `PUnit` of a monoidal category `C` is cocartesian iff `C` has finite
-  coproducts, the tensor functor `C × C ⥤ C` preserves them and the unit object is initial.
+- The double category on `Discrete PUnit` of a monoidal category `C` is cocartesian iff `C`
+  has finite coproducts, the tensor functor `C × C ⥤ C` preserves them and the unit object is initial.
 
 *Needs:* 0.1, 0.2; Equipments 0.4. *Reference:* [La26, Definition 12.1 and Remark 12.2].
 
@@ -219,8 +239,8 @@ a *cocartesian equipment* is a cocartesian one.
 In a cartesian equipment the product `α × α'` of cartesian cells is cartesian and the product
 of opcartesian cells is opcartesian, because `× : D × D ⥤ D` is a pseudo double functor
 between equipments (Equipments 3.5). In a precartesian equipment the product of cartesian
-cells is cartesian. Consequently, in a cartesian equipment, for tight arrows `f : a ⟶ c`, `f' : a' ⟶ c'`,
-`g : b ⟶ d`, `g' : b' ⟶ d'` and loose arrows `n : c ⇸ d`, `n' : c' ⇸ d'`, `m : a ⇸ b`,
+cells is cartesian. Consequently, in a cartesian equipment, for tight arrows `f : a ⟶ c`,
+`f' : a' ⟶ c'`, `g : b ⟶ d`, `g' : b' ⟶ d'` and loose arrows `n : c ⇸ d`, `n' : c' ⇸ d'`, `m : a ⇸ b`,
 `m' : a' ⇸ b'`, there are canonical globular isomorphisms
 
 ```text
@@ -440,7 +460,10 @@ l^* ⊙ r_!  ⟶  m        (l^* : a ⇸ T,  r_! : T ⇸ b)
 ```
 
 corresponding to `τ` under `Cell (U_T) m l r ≃ (∐_{l,r} U_T ⟶ m)` and
-`∐_{l,r} U_T ≅ l^* ⊙ r_!` is invertible. Prove that this holds iff `τ` is opcartesian.
+`∐_{l,r} U_T ≅ l^* ⊙ r_!` is invertible. Explicitly, with `ε` the counit of `l^*` and `ε'`
+the counit of `r_!`, it is the cell `hcomp (hcomp ε τ) ε'` from `(l^* ⊙ U_T) ⊙ r_!` to
+`(U_a ⊙ m) ⊙ U_b`, composed with unitors on both sides. Prove that it is invertible iff `τ` is
+opcartesian.
 `HasStrongTabulators D` asserts that every loose arrow has a strong tabulator.
 
 **API.** A strong tabulator exhibits `m` as the extension of `U_T` along `(l, r)`; strongness
@@ -453,7 +476,8 @@ is invariant under isomorphism of tabulators; for a strong tabulator and any `p 
 - In `CospanDbl (Type u)` the cospan `∅ → PUnit ← ∅` has tabulator `∅`, and it is not strong:
   `l^* ⊙ r_!` is the cospan with apex `∅`.
 
-*Needs:* 2.1; Equipments 3.1–3.4. *Reference:* [Al, Definition 5.1.1]; [La22, Definition 4.5];
+*Needs:* 2.1; Equipments 3.1–3.4. *Reference:* [Al, the paragraph after Definition 5.1.1,
+printed p. 96]; [La22, Definition 4.5];
 [HN, Definition 2.1.14]; [La26, Definition 8.5 and Remark 8.6].
 
 ### 2.3 Unit-purity
@@ -501,8 +525,8 @@ with apex `s` is the span with apex `a × s × x`, and the comparison to `m` is 
 - `RelDbl`, `SpanDbl C` and `CospanDbl C` are unit-pure.
 - `ProfDbl` is not unit-pure: cells between unit profunctors with frames `F` and `G` are the
   natural transformations between `F` and `G`.
-- The double category on `PUnit` of a monoidal category is unit-pure iff the unit object has
-  no endomorphism other than the identity.
+- The double category on `Discrete PUnit` of a monoidal category is unit-pure iff the unit
+  object has no endomorphism other than the identity.
 
 *Needs:* 0.1, 1.1, 2.1; Equipments 2.4, 3.6. *Reference:* [Al, Definition 4.3.7,
 Remark 4.3.8, Examples 4.3.9 and 4.3.10, Lemma 4.3.11]; [La22, Definition 4.3];
@@ -624,7 +648,14 @@ inclusion. Pseudo double functors preserve comparison cells.
    internal Beck–Chevalley condition.
 
 The first bijection in 1 is the universal property of the cartesian cell
-`Cell (f_! ⊙ g^*) (U_C) f g`, since `f_! ⊙ g^* ≅ (f, g)^* U_C`.
+`Cell (f_! ⊙ g^*) (U_C) f g`, since `f_! ⊙ g^* ≅ (f, g)^* U_C`. In 3, any two globular cells
+`l^* ⊙ r_! ⟶ f_! ⊙ g^*` are equal, because they correspond to cells
+`Cell (U_T) (f_! ⊙ g^*) l r` and by 1 and unit-purity there is exactly one of those.
+
+Statements 2 and 3 assume unit-purity. [La22, Lemma 7.2] states 3 for every equipment with
+strong tabulators and proves it by reference to [Al, Proposition 5.2.3], which assumes
+unit-purity; the statement here keeps that hypothesis, and the second Check below shows that 2
+fails without it.
 
 **Checks.**
 
@@ -653,8 +684,8 @@ Let `D` be an equipment and consider commutative squares of tight arrows
 as in Equipments 3.4, with the comparison
 `β_m : ∐_{f,g} ((h, k)^* m) ⟶ (u, v)^* (∐_{p,q} m)` for `m : a ⇸ b`.
 
-**Theorem.** Under the formulas `∐_{f,g} n = f^* ⊙ n ⊙ g_!` and `(h, k)^* m = h_! ⊙ m ⊙ k^*`,
-the cell `β_m` is
+By Equipments 3.4, under the formulas `∐_{f,g} n = f^* ⊙ n ⊙ g_!` and
+`(h, k)^* m = h_! ⊙ m ⊙ k^*` the cell `β_m` is
 
 ```text
 f^* ⊙ h_! ⊙ m ⊙ k^* ⊙ g_!  ⟶  u_! ⊙ p^* ⊙ m ⊙ q_! ⊙ v^*,
@@ -663,15 +694,17 @@ f^* ⊙ h_! ⊙ m ⊙ k^* ⊙ g_!  ⟶  u_! ⊙ p^* ⊙ m ⊙ q_! ⊙ v^*,
 the loose composite of the comparison `f^* ⊙ h_! ⟶ u_! ⊙ p^*` of the first square (3.1 with
 legs `f`, `h` over `u`, `p`), the identity of `m`, and the comparison
 `k^* ⊙ g_! ⟶ q_! ⊙ v^*` of the transpose of the second square (3.1 with legs `k`, `g` over
-`q`, `v`). Therefore, if these two comparison cells are invertible then `β_m` is invertible for
-every `m`, and `β` is a natural isomorphism. In particular, in an equipment
-with the internal Beck–Chevalley condition, `β` is invertible whenever both squares are
-pullbacks; this is the *external Beck–Chevalley condition*.
+`q`, `v`). This identification is a target of Equipments 3.4; it is cited here and not proved
+again.
 
-Write the proof out: it consists of the identification of `β_m` with the displayed composite,
-which is the statement that the mate of a pasting is the pasting of the mates
-(Equipments 2.4 and 3.4), followed by the observation that loose composition preserves
-invertible globular cells. The source proves the statement by citation.
+**Theorem.** If the two comparison cells are invertible then `β_m` is invertible for every
+`m`, and `β` is a natural isomorphism. In particular, in an equipment with the internal
+Beck–Chevalley condition, `β` is invertible whenever both squares are pullbacks; this is the
+*external Beck–Chevalley condition*.
+
+The proof applies the identification of Equipments 3.4 and the fact that loose composition of
+cells preserves invertible globular cells, which follows from functoriality of `hcomp` and the
+interchange law (Equipments 0.1). The source proves the statement by citation.
 
 **API.** The same statement for the comparison `∐_{h,k} ((f, g)^* n) ⟶ (p, q)^* (∐_{u,v} n)`
 with `n : x' ⇸ y'`, which uses the two squares in the other orientation; the special cases in
@@ -859,8 +892,8 @@ Layers 0 and 1; Equipments Layer 2.
 
 `RelDbl.{u}` is a cartesian and cocartesian equipment. The product of `m : X ⇸ Y` and
 `m' : X' ⇸ Y'` is `fun p q => m p.1 q.1 ∧ m' p.2 q.2`, the terminal loose arrow is the total
-relation `fun _ _ => True` on `PUnit`, the coproduct is the relation on sums relating `inl x` to `inl y` when
-`m x y`, `inr x'` to `inr y'` when `m' x' y'`, and nothing else, and the initial loose arrow is
+relation `fun _ _ => True` on `PUnit`, the coproduct is the relation on sums relating `inl x`
+to `inl y` when `m x y`, `inr x'` to `inr y'` when `m' x' y'`, and nothing else, and the initial loose arrow is
 the relation on `PEmpty`. It is flat and unit-pure, has strong monic tabulators, satisfies the
 internal and external Beck–Chevalley conditions, and `(f, g)^*` preserves local coproducts.
 
@@ -883,7 +916,7 @@ Beck–Chevalley conditions, and its span comparison functor is isomorphic to th
 - The tabulator of `⊤_{a,b}` is `a × b`.
 
 *Needs:* Layers 0–4; Equipments 4.2; Mathlib `HasFiniteLimits`. *Reference:* [Al,
-Examples 4.2.7, 4.3.9 and 5.2.2]; [LP, Example 4.6].
+Proposition 4.2.7, Examples 4.3.9 and 5.2.2]; [LP, Example 4.6].
 
 ### 5.3 Cospans
 
@@ -931,15 +964,17 @@ Layers 0–4; Equipments Layer 4; Mathlib `HasFiniteLimits`, `HasFiniteColimits`
 
 ## Downstream consumers
 
-- [DoubleCategoriesOfRelations](../DoubleCategoriesOfRelations/README.md) uses flat cartesian
-  equipments (0.1, 1.1), local products (1.2), the Frobenius comparison cell (1.4), tabulators
-  and functional completeness (2.1, 2.2, 2.4), unit-purity (2.3), the internal Beck–Chevalley
-  condition (3.1, 3.2) and comonoid homomorphisms (4.3).
-- [DoubleCategoricalQuantification](../DoubleCategoricalQuantification/README.md) uses local
-  products and coproducts (1.2, 1.3), reindexing (1.4), strong tabulators (2.2), both
-  Beck–Chevalley conditions (3.1, 3.3) and commuter and cocommuter cells (4.1, 4.2).
-- [Equipments](../Equipments/README.md) is a supplier; its 1.4 and 3.4 point here for the
-  unpacking of adjoints to the diagonal and for invertibility of its comparison.
+- [DoubleCategoriesOfRelations](../DoubleCategoriesOfRelations/README.md) uses cartesian
+  double categories and functors (0.1, 0.2), cartesian equipments and local products (Layer 1
+  and 1.2), the Frobenius comparison cell (1.4), tabulators and strong tabulators (2.1, 2.2),
+  unit-purity (2.3), inclusions and monomorphisms (2.4), the internal Beck–Chevalley condition
+  and pullbacks from tabulators (3.1, 3.2) and the calculus of commuters (4.1, 4.2).
+- [DoubleCategoricalQuantification](../DoubleCategoricalQuantification/README.md) uses
+  cartesian and cocartesian double categories and cartesian functors (0.1–0.3), local products
+  and coproducts (1.1–1.3), tabulators and strong tabulators (2.1, 2.2), unit-purity (2.3), the
+  Beck–Chevalley conditions (3.1–3.3) and commuter and cocommuter cells (4.1).
+- [Equipments](../Equipments/README.md) is a supplier; its 1.4 points to the adjoint `×` of
+  0.1 here, and its 3.4 points to Layer 3 here for invertibility of its comparison.
 
 ## Scope and ownership
 
@@ -947,7 +982,9 @@ The implementation belongs in `TauCeti/CategoryTheory/DoubleCategory/`, with Lay
 `DoubleCategory/Cartesian/`, Layer 1 under `DoubleCategory/Cartesian/Local/`, Layer 2 under
 `DoubleCategory/Tabulator/`, Layer 3 under `DoubleCategory/BeckChevalley/`, Layer 4 under
 `DoubleCategory/Commuter/`, and the verifications of Layer 5 beside the example files of
-Equipments. Names in `Suggested.lean` illustrate interfaces and are not mandated spellings.
+Equipments. Names in `Suggested.lean` illustrate interfaces and are not mandated spellings; the
+implementation uses the pseudo double categories, companions and conjoints of Equipments in
+place of the copies that file carries.
 
 This roadmap owns cartesian, precartesian and cocartesian double categories and their
 functors, local finite products and coproducts, the Frobenius comparison cell as a
@@ -972,9 +1009,10 @@ passage from a cartesian equipment to one.
 
 ### From Mathlib
 
-- `Mathlib/CategoryTheory/Limits/Shapes/FiniteProducts.lean`, `BinaryProducts.lean`,
-  `Terminal.lean`, `IsTerminal.lean` supply `HasFiniteProducts`, `HasFiniteCoproducts`,
-  `BinaryFan`, `prod.lift`, `Limits.diag`, `IsTerminal`, `IsInitial`.
+- `Mathlib/CategoryTheory/Limits/Shapes/FiniteProducts.lean`,
+  `BinaryProducts/BinaryProducts.lean`, `BinaryProducts/BinaryFan.lean`, `Terminal.lean` and
+  `IsTerminal.lean` supply `HasFiniteProducts`, `HasFiniteCoproducts`, `BinaryFan`,
+  `prod.lift`, `coprod.desc`, `Limits.diag`, `Limits.codiag`, `IsTerminal`, `IsInitial`.
 - `Mathlib/CategoryTheory/Limits/Preserves/Finite.lean` supplies `PreservesFiniteProducts` and
   `PreservesFiniteCoproducts`; `Mathlib/CategoryTheory/Adjunction/Limits.lean` supplies
   preservation of limits by right adjoints.
@@ -1008,7 +1046,8 @@ No Tau Ceti file outside the implementation of Equipments is consumed directly.
   by normal lax functors.
 - 3.1–3.6: cartesian and opcartesian cells, the characterization of equipments, the formulas
   for restriction and extension, inclusions and covers, `∐_{f,g} ⊣ (f, g)^*` with its
-  comparison cell, preservation by double functors, and the tight 2-category.
+  comparison cell and the expression of that cell through the comparison cells of the two
+  squares, preservation by double functors, and the tight 2-category.
 - 4.1–4.4: `RelDbl`, `SpanDbl C`, `CospanDbl C`, `ProfDbl` and the double functors between
   them.
 
