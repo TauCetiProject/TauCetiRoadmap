@@ -5,9 +5,10 @@ the size of the composite theta lift on source forms, which together give Theore
 `OneSidedPrimeSumBoundsAndAdmissibleData`. The argument bounds a one-sided sum over primes, and a one-sided
 bound of the right size for such sums gives a zero-free half-plane for the L-functions involved. The bound
 for the prime sum is read off from the covolume of a lattice of theta lifts of target forms, for which the
-argument has an upper and a lower bound. The upper bound uses source forms: the seesaw identity of
-`ThetaLiftChainsAndTheSeesawIdentity` writes the chain of `m` lifts, from `Y₀` to `Y_m`, of the Poincaré series
-of a ramified source form `φ` as a nonzero constant times the composite lift `B_ϑ φ`, a finite combination of
+argument has an upper and a lower bound. The upper bound uses source forms: the chain identity of
+`ThetaLiftChainsAndTheSeesawIdentity` writes the chain of `m` lifts, from `Y₀` to `Y_m`, of the image under the
+Poincaré map (the orthogonal projection of a Poincaré series to the forms of principal level) of a ramified source
+form `φ` as a nonzero constant times the composite lift `B_ϑ φ`, a finite combination of
 chains of `m` theta lifts between definite unitary groups `U(X₀) → ⋯ → U(X_m)`, restricted to `Y_m`. This
 roadmap shows that `B_ϑ φ` is divisible by many primes and is not large.
 
@@ -1646,7 +1647,7 @@ invertible matrix, a diagonal matrix and an invertible matrix; [ShortProof]
   §7.3 (b), (d)), the local prime sums `s_p(y, σ)` with their total (its §4.1, used in 2.1 (b)), the
   prime sums `s_fin` and Theorem A: OneSidedPrimeSumBoundsAndAdmissibleData.
 - The spaces, weights, theta kernels and their gauges, source forms and ramified source forms, chain data, the
-  composite lift, the operator `Up`, the lower chain and the seesaw identity:
+  composite lift, the operator `Up`, the lower chain and the chain identity:
   ThetaLiftChainsAndTheSeesawIdentity.
 - The numbers `I_p`, `v(π_p)`, `γ_p`, the predicted divisibility of a family of Young diagrams and the standard
   data: DivisibilityOfThetaDerivatives.

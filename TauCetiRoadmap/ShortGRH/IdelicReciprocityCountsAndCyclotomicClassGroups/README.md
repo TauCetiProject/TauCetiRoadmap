@@ -12,12 +12,12 @@ formula of Greenberg and
 Wiles, Grunwald's theorem with an extra clause on units, Hecke characters of CM fields and the non-vanishing of their
 `L`-functions on the real half-line `s ≥ 1`, the `ℓ`-adic characters attached to algebraic Hecke characters, and two
 cyclotomic inputs: a nonzero integer of explicit size in all twisted Stickelberger ideals, and a uniform bound for the
-odd classes of a CM field inside a cyclotomic field at every prime. The standard theory is the reference: Layer 11
+odd cocycles of a CM field inside a cyclotomic field at every prime. The standard theory is the reference: Layer 11
 relates the route's counts of cocycles and its local duality for crystalline cocycles to the standard theorems (by the
 formula of Greenberg and Wiles, the count of trivialised cocycles is equivalent to the vanishing of a dual Selmer
 group, and the inequality for relations follows from the formula; the local duality for crystalline cocycles follows
 from local Tate duality, the local Euler characteristic and the orthogonality of the Bloch–Kato conditions), and
-identifies its odd classes with homomorphisms from the class group for `e = 0` and, for `e > 0` and odd `ℓ`, with the
+identifies its odd cocycles with homomorphisms from the class group for `e = 0` and, for `e > 0` and odd `ℓ`, with the
 part of a Selmer group of classes on which complex conjugation acts by `(−1)^{e+1}`; the route's objects are one way
 to prove these results and are the objects that its proofs use.
 
@@ -39,7 +39,7 @@ with a function analytic at `1`, its values at the primes of degree one have mea
 algebraic Hecke character, given on Artin symbols by the character and its infinity type, and compatible with
 restriction to CM extensions; its local behaviour at every finite place, those above `ℓ` included, is stated for CM
 fields containing a primitive `5040`-th root of unity in GaloisRepresentationsOfUnitaryEigenforms §6.4 (e). (5) *Odd
-classes* (10.7): for a CM field `E ⊂ ℚ(μ_N)` and `t ≥ 0` there is an integer `0 < X ≤ 2^{4(N+t+3)^{27}}·h_E` whose
+cocycles* (10.7): for a CM field `E ⊂ ℚ(μ_N)` and `t ≥ 0` there is an integer `0 < X ≤ 2^{4(N+t+3)^{27}}·h_E` whose
 valuation bounds, at every prime `ℓ` (`2` included), the length of the module of odd cocycles of `G_E` in `O/ℓ^ν(−e)`
 unramified outside `ℓ` and trivial on the elements of the decomposition groups above `ℓ` with trivial cyclotomic
 character, for all `e < t` and all `ν`. In standard terms (11.3), for `e = 0` this module is `Hom(Cl(E), O/ℓ^ν)`, and
@@ -47,7 +47,7 @@ for `e > 0` and odd `ℓ` it is, through `z ↦ [z]`, the part on which complex 
 Selmer group of classes in `H¹(G_E, (O/ℓ^ν)(−e))`; this part contains the same part of the Tate–Shafarevich group of
 `(O/ℓ^ν)(−e)` for the places above `ℓ` and `∞`.
 
-The roadmap is used by the roadmaps of the lower bound: CongruencesOfTwistedThetaLifts (odd classes, relations modulo
+The roadmap is used by the roadmaps of the lower bound: CongruencesOfTwistedThetaLifts (odd cocycles, relations modulo
 `ℓ`, Selmer modules, avatars) and SelmerBoundsForAnticyclotomicTwists (relations, Selmer cocycles, crystalline local
 duality, Galois characters coming from `U(1)`); by OneSidedPrimeSumBoundsAndAdmissibleData,
 ThetaLiftChainsAndTheSeesawIdentity, DivisibilityOfThetaDerivatives and DeterminantsOfThetaLiftChains (characters of
@@ -66,7 +66,7 @@ Layer 6 is Grunwald's theorem in prime exponent and the CM extensions of prime d
 characters of `U(1)` of a CM field, splitting characters and values of algebraic Hecke characters. Layer 8 treats Hecke
 `L`-functions for real `s ≥ 1`. Layer 9 treats `ℓ`-adic avatars. Layer 10 contains the cyclotomic inputs. Layer 11
 compares the route's objects with the standard ones: relations and trivialised cocycles with the dual Selmer group,
-crystalline cocycles under local duality with the Bloch–Kato conditions, and odd classes with class groups, Selmer
+crystalline cocycles under local duality with the Bloch–Kato conditions, and odd cocycles with class groups, Selmer
 groups of classes and Tate–Shafarevich groups.
 
 ## Conventions and notation
@@ -131,12 +131,12 @@ gives a `*Proof route:*` from the sections it cites.
 | `(θ, n)` | algebraic Hecke character: finite-idele character and infinity type | 7.5 |
 | `L^S(s, ψ)`, `ψ(ϖ_v)` | partial Euler product of real `s > 1` | 8.1 |
 | `r_θ` | `ℓ`-adic avatar of `(θ, n)` | 9.1 |
-| `Sha_e(O, ν)`, `C(ℓ, e, ψ, ν)` | odd classes of a CM field, odd component over `ℚ` | 10.1 |
+| `Sha_e(O, ν)`, `C(ℓ, e, ψ, ν)` | odd cocycles of a CM field, odd component over `ℚ` | 10.1 |
 | Stickelberger property of `X` | divisibility at every prime and congruence with twisted Stickelberger sums | 10.1 |
 | `M^*`, `Z¹_{L^⊥}(K, M^*)` | `Hom(M, μ_m)`; dual Selmer cocycles, the cocycles of the dual Selmer group | 11.1 |
 | `F_ι` | local conditions zero above `N`, free at the split places `v_i`, unramified elsewhere | 11.1 |
 | `H¹_f(K, L)`, `A`, `A′` | Bloch–Kato condition on a lattice; its images modulo `ℓ^m` for `L` and `L′` | 11.2 |
-| `H¹_{(ℓ)}(E, ·)`, `Ш¹_S(E, ·)` | classes with the local conditions of the odd classes; Tate–Shafarevich group for `S` the places above `ℓ` and `∞` | 11.3 |
+| `H¹_{(ℓ)}(E, ·)`, `Ш¹_S(E, ·)` | classes with the local conditions of the odd cocycles; Tate–Shafarevich group for `S` the places above `ℓ` and `∞` | 11.3 |
 
 ## Layer 1: Places of the algebraic closure and their completions
 
@@ -995,11 +995,12 @@ character.
    the `ℤ_p`-algebra maps `g : O → ℂ_p`, the lattice `Y` is *in the class `(F, K, U)`* if it is admissible along the
    supremum of `F` and the filter of neighbourhoods of `1` (its periods fixed by almost all elements span), its Hodge–Tate
    jumps at `g` lie in `U_g`, and `Q` kills `s` on its periods (through the linear Frobenius at the Weil pair `(s, 0)`)
-   whenever `K(s, Q)` holds and `s` maps into inertia. A lattice in a class is potentially crystalline:
-   the finite `O`-basis needs only finitely many periods fixed near `1` to express its vectors, all fixed by the
-   inverse image of one `G_L`. Their `O`-multiples are fixed by the same subgroup and span, since the `O`-action
-   commutes with the group action. Apply the comparison criterion of CrystallineRepresentationsAndKisinModules
-   §7.2 (g) over `L`; this uses finite generation over `O`, without requiring `O[1/p]` to be a field.
+   whenever `K(s, Q)` holds and `s` maps into inertia. When the image of `Γ` in `G_{ℚ_p}` is open, a lattice in a
+   class is potentially crystalline: the finite `O`-basis needs only finitely many periods fixed near `1` to express
+   its vectors, all fixed by the inverse image of one `G_L`. Their `O`-multiples are fixed by the same subgroup and
+   span, since the `O`-action commutes with the group action. Apply the comparison criterion of
+   CrystallineRepresentationsAndKisinModules §7.2 (g) over `L`; this uses finite generation over `O`, without
+   requiring `O[1/p]` to be a field.
 3. A *pairing* of `Y` and `L` modulo `p^m` is an `O`-linear `ψ : Y ⊗ L → O(1)` with `gψ − ψ = p^m c(g)` for a crystalline
    cocycle `c` of the Tate dual of `Y ⊗ L`, together with a `ℤ_p`-linear `f : O → ℤ_p`; it gives `Y × L → ℤ/p^m`. The
    *cup-orthogonal* `L^{⊥𝒬}` of a class `𝒬` is the module of functions `c : Γ → L` whose cup product with every crystalline
@@ -1667,13 +1668,13 @@ CrystallineRepresentationsAndKisinModules §§3.2, 3.4, 3.7, 4.4, 4.5 (Tate twis
 
 ## Layer 10: Cyclotomic inputs
 
-The lower bound charges each prime `ℓ` an error that contains the length of the odd classes of the CM field of the data,
-which lies in a cyclotomic field. This layer bounds them by one integer of explicit size, at every prime, `2` included,
-through Kolyvagin's method for the Euler system of Gauss sums, with Bernoulli numbers replaced by an integer that lies in
-all twisted Stickelberger ideals. 11.3 compares the odd classes with class groups, Selmer groups of classes and
-Tate–Shafarevich groups.
+The lower bound charges each prime `ℓ` an error that contains the length of the odd cocycles of the CM field of the
+data, which lies in a cyclotomic field. This layer bounds them by one integer of explicit size, at every prime, `2`
+included, through Kolyvagin's method for the Euler system of Gauss sums, with Bernoulli numbers replaced by an integer
+that lies in all twisted Stickelberger ideals. 11.3 compares the odd cocycles with class groups, Selmer groups of
+classes and Tate–Shafarevich groups.
 
-### 10.1 Odd classes, components and the Stickelberger property
+### 10.1 Odd cocycles, components and the Stickelberger property
 
 *Origin:* definitions and conventions.
 
@@ -1683,12 +1684,13 @@ Selmer groups of classes and Tate–Shafarevich groups.
 
 Let `ℓ` be a prime and `O` as in the Conventions.
 
-1. For a CM field `E`, `e ≥ 0` and `ν ≥ 0`, the *odd classes* `Sha_e(O, ν)` are the odd module `Ш⁻(E, O/ℓ^ν, e)` of
+1. For a CM field `E`, `e ≥ 0` and `ν ≥ 0`, the *odd cocycles* `Sha_e(O, ν)` are the odd module `Ш⁻(E, O/ℓ^ν, e)` of
    GaloisRepresentationsOfUnitaryEigenforms §9.2 (cocycles `G_E → (O/ℓ^ν)(−e)` unramified outside `ℓ`, vanishing on `I_A`
    for `e = 0` and on the elements of `D_A` with `χ_ℓ = 1` for `e > 0`, `A` above `ℓ`, and odd under `g ↦ g^c` if `e > 0`);
-   for `e = 0` they are the everywhere unramified homomorphisms `G_E → O/ℓ^ν`. Here *odd classes* and the letter `Sha`
-   name these modules of cocycles; in the literature `Ш¹` denotes a group of classes that vanish at given places, and
-   11.3 (c) compares the two.
+   for `e = 0` they are the everywhere unramified homomorphisms `G_E → O/ℓ^ν`. The word *odd* refers to the
+   condition for `e > 0`: `Sha_0(O, ν)` contains the homomorphisms with `z(g^c) = z(g)` as well. [ShortProof] calls
+   this module `New.Selmer.shaOdd`. The letter `Sha` names a module of cocycles; in the literature `Ш¹` denotes a
+   group of classes that vanish at given places, and 11.3 (c) compares the two.
 2. For a Dirichlet character `ψ` modulo `N` with values in `O` and `e ≥ 0`, let `Υ = χ_ℓ^e ψ`. The *component*
    `C(ℓ, e, ψ, ν)` is the component of `Υ` with values in `O/ℓ^ν`, as in GaloisRepresentationsOfUnitaryEigenforms §9.2
    (`Υ⁻¹`-cocycles `G_ℚ → O/ℓ^ν` vanishing at `c` and at the elements of `Gal(Ω/ℚ(μ_N))` in inertia away from `ℓ` or in a
@@ -1890,13 +1892,13 @@ vanishing at `g₀` and on `s` is zero.
 `New.OddPart.classNumber_mul_index_idelesPowAt_le`, `New.OddPart.exists_detecting_points_cocycles`,
 `New.OddPart.exists_detecting_points_mem_ker`)
 
-### 10.7 One integer bounding the odd classes of a cyclotomic CM field at every prime
+### 10.7 One integer bounding the odd cocycles of a cyclotomic CM field at every prime
 
 *Origin:* particular to this proof: for a CM field contained in a cyclotomic field, a bound for the length of its odd
-classes at every prime `ℓ`, `2` included, and for all Tate twists below a given bound, by the valuation of a single
+cocycles at every prime `ℓ`, `2` included, and for all Tate twists below a given bound, by the valuation of a single
 nonzero integer of explicit size.
 
-*Method of the formal proof:* for `e = 0` the odd classes are unramified homomorphisms, and (a) is the bound by the
+*Method of the formal proof:* for `e = 0` the odd cocycles are unramified homomorphisms, and (a) is the bound by the
 class number. For `e > 0` they decompose into the components of 10.1 (2), one for each Dirichlet character modulo `N`,
 and 10.5 (b) gives (b). In (c) an annihilator `m` and `k` detecting points give `v_O(m^k)`; the points are those of
 10.6 when `ℓ ≤ y²` and those of 10.5 (c) when `ℓ > y²`, and `X` gathers these bounds over all `e < t`.
@@ -2137,11 +2139,11 @@ coefficients), §R02.4.2 (The local terms: the local Tate pairing), §D7.7.2 (Co
 ProfiniteCohomology §8.3 (Graded commutativity), §9.5 (Hilbert 90, in two steps), §9.6 (The Kummer sequence and
 isomorphism).
 
-### 11.3 Odd classes, class groups and Selmer groups of classes
+### 11.3 Odd cocycles, class groups and Selmer groups of classes
 
 *Origin:* adapted from the description of the unramified abelian extensions of a number field by its class group (the
 Hilbert class field, ClassFieldTheory §13.1) and from the Tate–Shafarevich groups of Galois groups with restricted
-ramification (ArithmeticGaloisDuality §R02.4.2): here for the odd classes and the components of 10.1.
+ramification (ArithmeticGaloisDuality §R02.4.2): here for the odd cocycles and the components of 10.1.
 
 *Proof route:* (a) A continuous homomorphism `G_E → O/ℓ^ν` that vanishes on every inertia group cuts out an abelian
 extension of `E` unramified at every finite place, and at the infinite places since `E` is totally complex; it lies in
@@ -2205,7 +2207,7 @@ subgroups `I_A ∩ Gal(Ω/ℚ(μ_N))`, `A` not above `ℓ`, and `D_A ∩ ker χ_
 The letter `Sha` is the route's: `Sha_0(O, ν)` is `Hom(Cl(E), O/ℓ^ν)`, which can be larger than `Ш¹_S(E, O/ℓ^ν)`, the
 homomorphisms that also vanish on the decomposition groups above `ℓ` (for `E = ℚ(√−23)`, `ℓ = 3`, `O = ℤ_3` and
 `ν ≥ 1`, the first is `ℤ/3` and the second `0`, the primes above `3` being non-principal and the class group of order
-`3`); and for `e > 0` the odd classes vanish above `ℓ` only on the elements with trivial cyclotomic character, so (c)
+`3`); and for `e > 0` the odd cocycles vanish above `ℓ` only on the elements with trivial cyclotomic character, so (c)
 is an inclusion with a quotient of bounded length. The superscript `−` refers to `[z] ↦ [z^c]`: on
 `H¹_{(ℓ)}(E, M_e)^−` and on `Ш¹_S(E, M_e)^−` complex conjugation, acting on `G_E` and on `M_e`, is `(−1)^{e+1}`, so
 for odd `e` these are the parts that it fixes, the plus parts in the usual sense. For `ℓ = 2` the map `z ↦ [z]` on

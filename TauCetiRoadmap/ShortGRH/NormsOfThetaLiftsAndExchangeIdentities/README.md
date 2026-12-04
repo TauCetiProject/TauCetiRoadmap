@@ -1626,7 +1626,7 @@ most `10m·x₁ + k·(6β_tot − h_dir)`.
 ## Layer 7: The comparison operator and the cost of one lift
 
 The first factors are glued to tuples of forms on `V°`. The adjoint of the gluing map, applied to the lift `Θ_{j,ϑ}`, is
-a twist-free injective map `Θ°` divided by the number `c′_ϑ` of Layer 4 (a seesaw identity), and the glued forms are
+a twist-free injective map `Θ°` divided by the number `c′_ϑ` of Layer 4 (the gluing identity), and the glued forms are
 orthogonal to the false lifts. The comparison operator `U_ϑ`, an integer multiple of `glue_ϑ·glue_ϑ*`, then compares
 the Gram determinant of the lift at a twist with that at the trivial twist: `vol(Θ_{j,ϑ}|𝒢(W_j))·det(pr U_ϑ)`
 depends on `ϑ` only through `Γ_j(ϑ)`. Bounds for
@@ -1716,7 +1716,7 @@ Prove, for `1 ≤ j ≤ m` and a twist `ϑ`:
 `New.Rows.hookNumberMinus_le`, `New.Rows.M_pow_denominatorExponent_sq_mul_le_exp`,
 `New.Rows.weylNormSq_evalForm_productForm_le`, `New.Rows.normSqAt_glue_le`)
 
-### 7.3 The map `Θ°`, the seesaw identity and orthogonality to the false lifts
+### 7.3 The map `Θ°`, the gluing identity and orthogonality to the false lifts
 
 *Origin:* adapted from the published use of seesaw identities to pair a lift with an integral form built from theta
 series of the factors of a subgroup (Böcherer, Dummigan and Schulze-Pillot (2012); Prasanna (2006)): here for the lift
@@ -1734,7 +1734,7 @@ Let `c°_i = M^{l₁}·c_{γ_i}·#Γ·c″`, a nonzero number independent of the
 whose inner
 product with a tuple `ζ` is `Σ_i c°_i·∫_{[U(W_j)]} y(g)·𝖥_i(g)·⟨ζ_i, θ°(g, ·)⟩ dg`. Prove:
 
-(a) (seesaw identity) `c′_ϑ·glue_ϑ^*∘Θ_{j,ϑ} = Θ°` on `𝒢(W_j)`, for every twist `ϑ`;
+(a) (gluing identity) `c′_ϑ·glue_ϑ^*∘Θ_{j,ϑ} = Θ°` on `𝒢(W_j)`, for every twist `ϑ`;
 
 (b) for `y ∈ 𝒢(W_j)`, the form `glue_ϑ(Θ° y)` is orthogonal to the false lifts for `e₀` and the orthogonal complement of
 the range of `Θ_{j,ϑ}` on `𝒢(W_j)` (1.3); more generally the periods of 5.4 (a) vanish for every false lift `Ξ` of
@@ -1743,6 +1743,8 @@ the range of `Θ_{j,ϑ}` on `𝒢(W_j)` (1.3); more generally the periods of 5.4
 (c) `Θ°` is injective;
 
 (d) `c′_ϑ ≠ 0` for every twist `ϑ`; hence `Γ_j(ϑ)/Γ_j(1) = |c′_1|²/|c′_ϑ|²` is a nonzero real number.
+
+[ShortProof] calls (a) the seesaw identity (`New.Rows.twistFactor_smul_adjoint_glue_comp`).
 
 *Needs:* 1.3, 4.6, 5.4, 7.1; ThetaLiftChainsAndTheSeesawIdentity §2.5, §2.7; DeterminantsOfThetaLiftChains §2.1;
 SecondMomentsOfPoincareSeries §2.3 (b) (`dim 𝒢(W_j) = d_T`), §5.7 (c) (`d_T > 0`).

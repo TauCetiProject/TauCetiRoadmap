@@ -1,4 +1,4 @@
-# Crystalline representations and Kisin modules
+# Crystalline representations and value-field modules over Kummer charts
 
 The argument proves the Riemann hypothesis for Dirichlet L-functions through a one-sided bound for a sum over primes:
 such a bound at arbitrarily large scales gives a zero-free half-plane. At each scale the bound comes from comparing an
@@ -37,8 +37,8 @@ embedding of a uniformiser is a Kummer chart. A potentially crystalline action i
 free `ℤ_p`-module is always continuous and acts through the Galois group, so the notion is not wider than Fontaine's
 there. The sections whose statements Layer 7 translates carry a paragraph **In standard terms**, which states their
 result on the standard objects through Layer 7; the objects of Layers 1–6 are one way to prove these results and are
-the objects that the route's proofs use. The modules `N(L)` of Layer 5, called Kisin modules here, are not identified
-with Breuil–Kisin modules.
+the objects that the route's proofs use. The value-field modules `N(L)` of Layer 5 are not identified with
+Breuil–Kisin modules.
 
 Layer 1 uses the supplied period rings `A_inf`, `A_max`, `B⁺`, `B_max` and Mathlib's `B_dR⁺` and `B_dR`, proves
 the presentations needed by this route, and constructs the period `t`, the fundamental exact sequence for `B_max`,
@@ -47,9 +47,9 @@ their rings, the extension of linear maps to `B⁺`, the existence of Kummer cha
 Layer 3 imports the crystalline predicate and defines auxiliary `B_max`-admissibility, Hodge–Tate jumps and the linear
 Frobenius, and proves the parts of Fontaine's theory the route needs. Layer 4 treats the local conditions: the rank of
 the crystalline cocycles, the Artin–Schreier sequence over the tilt, characters trivial on inertia near `1`, and twists.
-Layer 5 is the theory of period matrices, frames and Kisin modules over a Kummer chart, with the radius lemma. Layer 6
-proves that crystallinity, Hodge–Tate jumps and killing polynomials pass to limits of traces. Layer 7 compares the
-period rings, crystalline representations, Hodge–Tate jumps, the linear Frobenius, crystalline cocycles and Kummer
+Layer 5 is the theory of period matrices, frames and value-field modules over a Kummer chart, with the radius lemma.
+Layer 6 proves that crystallinity, Hodge–Tate jumps and killing polynomials pass to limits of traces. Layer 7 compares
+the period rings, crystalline representations, Hodge–Tate jumps, the linear Frobenius, crystalline cocycles and Kummer
 charts with the objects of the general roadmaps.
 
 ## Conventions and notation
@@ -95,7 +95,7 @@ and `G_ℓ`, `ℚ̄_ℓ`, `ℂ_ℓ` are `G_p`, `ℚ̄_p`, `ℂ_p` for `p = ℓ`.
 | `HT_γ(T, u), jump_γ(T, u)` | Hodge–Tate maps of weight `u` at `γ` and their number | 3.1 |
 | `β_{s,m}` | the linear Frobenius of a Weil pair | 3.1 |
 | `ι_a, 𝒦_a` | `r ↦ φ^{−a}(r)` from `A_inf` to `B_dR`; the value field of a Kummer chart | 5.1 |
-| `(O, ζ), L, M(L), N(L), a(L)` | coefficients, a jump lattice, its `A_inf`-module and Kisin module, its jump bound | 5.6 |
+| `(O, ζ), L, M(L), N(L), a(L)` | coefficients, a jump lattice, its `A_inf`-module and value-field module, its jump bound | 5.6 |
 | `A_cris, B_cris⁺, B_cris, D_cris(V)` | Fontaine's crystalline periods and invariants (PadicPeriodRings §§4.1, 4.2) | 7.1, 7.2 |
 | `ι, D_max(V)` | the inclusion of `B_cris` in `B_max`; `(B_max ⊗ V)^{G_K}` | 7.1, 7.2 |
 | `W_γ, W{q}` | `ℂ_p ⊗_{E,γ} V`; `W(q)^{G_L}` | 7.3 |
@@ -1154,13 +1154,13 @@ Weil–Deligne operators under twisting, `r_D(s)` for `ν·r` being `ν`'s opera
 [ShortProof], `Lib/PadicHodge/Characters.lean` (`New.GaloisRep.twistPairing_decompRep`, `New.GaloisRep.isAdmissible_twist`,
 `New.GaloisRep.jump_twist`, `New.GaloisRep.PolyKillsAt.twist`, `New.GaloisRep.localConditions_twist`)
 
-## Layer 5: Period matrices, frames and Kisin modules over Kummer charts
+## Layer 5: Period matrices, frames and value-field modules over Kummer charts
 
 ### 5.1 The different and the value fields of a Kummer chart
 
 *Origin:* particular to this proof: a bound for the different of a Kummer chart, the maps `φ^{−a} : A_inf → B_dR` and the
-subfields `𝒦_a` of `B_dR` in which the values of forms on Kisin modules lie, with the transfer of linear relations along
-`S`-linear maps.
+subfields `𝒦_a` of `B_dR` in which the values of forms on value-field modules lie, with the transfer of linear
+relations along `S`-linear maps.
 
 *Method of the formal proof:* for (a), Weierstrass division (2.2 (c)) gives a monic `P` of degree `e` with `E | P(z)`;
 comparing valuations on the coefficients of `P'`, whose leading coefficient is `e`, shows that `θ(P'(z))` divides
@@ -1307,13 +1307,14 @@ Let `c` be a chart and `t ∈ G_p` fix the chart with `t(z) = [ε]z`. Let `Z ∈
 `New.Lift.Chart.pow_smul_mem_span_of_unit`, `New.Lift.Chart.exists_ev_eq_frobEnd_pow`, `New.Lift.Chart.IsRadiusFactorization`,
 `New.Lift.Chart.radius_lemma`)
 
-### 5.6 Jump lattices, forms and Kisin modules
+### 5.6 Jump lattices, forms and value-field modules
 
 *Origin:* definitions and conventions.
 
 The modules `M(L)` and `N(L)` below play the part of the Breuil–Kisin–Fargues module and the Breuil–Kisin module of a
-crystalline lattice. The name *Kisin module* is the route's: here it means the `S`-module `N(L)` cut out of
-`W(C♭) ⊗ L` by conditions on `B_dR`-valued forms, while in the literature (FiniteFlatGroupsAndIntegralPadicHodgeTheory
+crystalline lattice. The value-field module `N(L)` is the `S`-module of the elements of `M(L)` on which every form
+takes values in the value field `𝒦_0` of the Kummer chart (5.1 (c)); [ShortProof] calls it the Kisin module
+(`New.Lift.KummerChart.JumpLattice.kisinModule`). In the literature (FiniteFlatGroupsAndIntegralPadicHodgeTheory
 §R07.4.2) a Kisin module is a finite free `𝔖`-module with a Frobenius whose linearisation has cokernel killed by a
 power of `E(u)`. No section of this roadmap identifies `N(L)` or `M(L)` with these modules, and the route's proofs use
 no such identification. Let `Γ` be a group over `G_p` and `k` a Kummer chart for `Γ` with subgroup `Γ'`.
@@ -1333,7 +1334,7 @@ no such identification. Let `Γ` be a group over `G_p` and `k` a Kummer chart fo
   *crystalline* if its restriction to the vectors `1 ⊗ x` comes from a `ℤ_p`-linear map `L → B_max`.
 - **The modules.** `M(L)` is the `A_inf`-module of the `x` with `τ^N x ∈ A_inf ⊗ L` for some `N` and `λ(φ^{n+1}x) ∈ B_dR⁺` for all `n ≥ 0`
   and all forms `λ`. For an `A_inf`-submodule `Q`, `Q^𝒦` is the `S`-module of the `x ∈ Q` with `λ(x) ∈ 𝒦_0` for every form `λ`
-  (5.1 (c)). The *Kisin module* is `N(L) = M(L)^𝒦`. `φ^l M(L)` is the set of `x` with `φ^{−l}x ∈ M(L)`.
+  (5.1 (c)). The *value-field module* is `N(L) = M(L)^𝒦`. `φ^l M(L)` is the set of `x` with `φ^{−l}x ∈ M(L)`.
 - **Letter projectors and types.** `e_i = (p^f − 1)^{−1} Σ_{0≤n<p^f−1} ([i]^{−1}ζ)^n` on `W(C♭) ⊗ L` (`ζ` acting through `L`). A form `λ`
   has *type `u` at `i`* if `λ(e_i(1 ⊗ x)) ∈ Fil^{−u}` for every `x ∈ L`. The *jump multiplicity* of `u` at `i` is
   `Σ_{γ(ζ)=θ([i])} jump_γ(L, u)`.
@@ -1358,9 +1359,9 @@ no such identification. Let `Γ` be a group over `G_p` and `k` a Kummer chart fo
 ### 5.7 Letter projectors and forms of given type
 
 *Origin:* adapted from Berger, *Limites de représentations cristallines* (2004), and Wach, *Représentations p-adiques
-potentiellement cristallines* (1996), the heights of Wach lattices labelled by embeddings: here for the Kisin module of a
-Kummer chart inside `A_inf` in place of the Wach lattice over the cyclotomic tower, with upper bounds, letter by letter,
-on the spaces of `B_dR`-valued forms of a given type by the jump multiplicities.
+potentiellement cristallines* (1996), the heights of Wach lattices labelled by embeddings: here for the value-field
+module of a Kummer chart inside `A_inf` in place of the Wach lattice over the cyclotomic tower, with upper bounds,
+letter by letter, on the spaces of `B_dR`-valued forms of a given type by the jump multiplicities.
 
 *Method of the formal proof:* for (c), a form `λ` of type `u` at `i` is sent to the function
 `x ↦ θ(t^u λ(e_i(1 ⊗ x)))` on `L`, its leading coefficient. Each of these functions has Hodge–Tate weight `u`, and `ζ`
@@ -1392,7 +1393,7 @@ that every form of type `u` at `i` is a `ℚ̄_p`-linear combination of the `ν_
 `New.Lift.KummerChart.JumpLattice.exists_span_formsOfType_mod_pred`,
 `New.Lift.KummerChart.JumpLattice.formsOfType_subset_pred_of_notMem`)
 
-### 5.8 The frame theorem for Kisin modules
+### 5.8 The frame theorem for value-field modules
 
 *Origin:* particular to this proof: nine properties of `M(L)` and `N(L)` for a jump lattice over a Kummer chart; the nearest
 published results are the theorem of Kisin (2006) on the Breuil–Kisin module of a crystalline lattice and the comparison
@@ -1437,7 +1438,7 @@ terms (a fully faithful functor, the prismatic `F`-crystal of a crystalline latt
 `New.Lift.KummerChart.JumpLattice.free_kisinModule`, `New.Lift.KummerChart.JumpLattice.valueFieldPoints_frobKisinAinf_eq_span`,
 `New.Lift.KummerChart.JumpLattice.saturateBy_tau_span_kisinModule`)
 
-### 5.9 Kisin modules through crystalline forms, and normalising elements
+### 5.9 Value-field modules through crystalline forms, and normalising elements
 
 *Origin:* particular to this proof: membership in `M(L)` and in `N(L)` tested by crystalline forms, and stability of `M(L)` under
 the elements of `Γ` that normalise `Γ'`.
@@ -2044,8 +2045,8 @@ On Tau Ceti's main branch, later than the revision pinned here:
 ## Downstream consumers
 
 - SelmerBoundsForAnticyclotomicTwists uses the rank of the crystalline cocycles (4.2), the Artin–Schreier sequence (4.3)
-  and the frame theorem for Kisin modules with its stability under normalising elements (5.8, 5.9) for the local loss and
-  the lifting of crystalline extension classes in large weight.
+  and the frame theorem for value-field modules with its stability under normalising elements (5.8, 5.9) for the local
+  loss and the lifting of crystalline extension classes in large weight.
 - GaloisRepresentationsOfUnitaryEigenforms uses the closure properties, jumps and linear Frobenius (3.2–3.7), the
   characters of 4.4, the twists of 4.5 and the limit theorems of Layer 6 for the local behaviour above `ℓ` of the Galois
   representations of eigenforms.
@@ -2073,7 +2074,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
   and their properties (Layer 3);
 - crystalline cocycles and their rank, the Artin–Schreier sequence over the tilt, characters trivial on inertia near `1`,
   and twists by characters in local form (Layer 4);
-- period matrices, frames, the radius lemma, jump lattices and Kisin modules of Kummer charts (Layer 5);
+- period matrices, frames, the radius lemma, jump lattices and value-field modules of Kummer charts (Layer 5);
 - the uniform period bound and the passage of crystallinity, jumps and killing polynomials to limits of traces (Layer
   6);
 - the comparison of these objects with those of the general roadmaps: `B_max` with `B_cris` and `B_dR⁺` with Mathlib's

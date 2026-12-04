@@ -18,7 +18,7 @@ small ramification and a space `Z` spanned by lifts, each with a twisted main su
 (1.5), the projection to `Z` has bounded denominators on the integral forms `y` orthogonal to the false lifts: a single
 operator `Λ` on `Z`, whose determinant has `ℓ`-adic norm at least `ℓ^(−dim Z·r_O·β_ℓ)` (`r_O` the rank of the smaller
 space of the descent pair), makes every `Λ(pr_Z y)` integral. The exponent `β_ℓ` is made up of explicit local losses,
-the twist allowance, an error term (class number and odd classes) and `v_ℓ` of the order of the chosen general linear
+the twist allowance, an error term (class number and odd cocycles) and `v_ℓ` of the order of the chosen general linear
 groups; no order of a group of even cocycles occurs in it. (3) *Ribet's
 element* (6.5): for finitely many conjugate self-dual `ℓ`-adic representations, some of which have the trace of a
 twisted main summand plus `t′` powers of the inverse cyclotomic character, there is one Hecke-side element, a
@@ -219,8 +219,8 @@ Tau Ceti. Sections cite the sibling roadmaps of this family by section number, `
 | `c̃_i, e_c` | scaled label, type projection | 1.4 |
 | `e′_ℓ` | the twist allowance `(4f + 3)·r·v_ℓ(n_GL) + 2^(−ℓ)` | 1.5 |
 | `sel(ρ, Q, γ)` | crystalline Selmer length with divisible coefficients | 1.5 |
-| `Ev_e(O, S, ν), Sha_e(O, ν)` | even cocycles and odd classes in `(O/ℓ^ν)(−e)` | 4.1 |
-| `β_ℓ, loc_ℓ, e_ℓ, o_D` | clearing bound, local defect bound, error term, odd class bound | 6.1 |
+| `Ev_e(O, S, ν), Sha_e(O, ν)` | even and odd cocycles in `(O/ℓ^ν)(−e)` | 4.1 |
+| `β_ℓ, loc_ℓ, e_ℓ, o_D` | clearing bound, local defect bound, error term, odd cocycle bound | 6.1 |
 
 ## Layer 1: Conjugate self-dual representations, main summands and lift settings
 
@@ -969,23 +969,23 @@ comes from some `c ∈ O` with
 
 Ribet's method leaves, beside the Selmer group of the main summand, the extensions of the characters among
 themselves: classes of `G_E` in the Tate twists `(O/ℓ^ν)(−e)`, `0 < e < t`. Their odd parts are bounded by the odd
-class bound (6.1); the even parts, whose orders are not controlled, are removed by auxiliary places. Over the totally
-real field `F`, Kummer maps satisfy a reciprocity law with the even cocycles; Taylor–Wiles places chosen one after
-another, each with a new Kummer map that the earlier places do not see, cut the even cocycles down in a triangle.
-Throughout, `E` is a CM field in `Ω` containing a primitive `5040`-th root of unity.
+cocycle bound (6.1); the even parts, whose orders are not controlled, are removed by auxiliary places. Over the
+totally real field `F`, Kummer maps satisfy a reciprocity law with the even cocycles; Taylor–Wiles places chosen one
+after another, each with a new Kummer map that the earlier places do not see, cut the even cocycles down in a
+triangle. Throughout, `E` is a CM field in `Ω` containing a primitive `5040`-th root of unity.
 
 ### 4.1 Even cocycles, triangles and auxiliary twists
 
 *Origin:* definitions and conventions.
 
 *Method of the formal proof:* the definitions use cocycles rather than classes, with explicit vanishing conditions;
-for `ℓ` odd and `e > 0` the odd classes contain exactly one cocycle of each class of their image, while the even
+for `ℓ` odd and `e > 0` the odd cocycles contain exactly one cocycle of each class of their image, while the even
 cocycles contain every coboundary (8.6).
 
 1. For a coefficient ring `O`, a set `S` of places, `ν ≥ 0` and `e ≥ 0`, the *even cocycles* `Ev_e(O, S, ν)` are the
    locally constant cocycles `c : G_E → (O/ℓ^ν)(−e)` unramified outside the places above `ℓ` and `S ∪ S̄`, with
    `c(g^c) = c(g)`, that vanish on the elements of the decomposition groups above `ℓ` with `cyc = 1`. [ShortProof]
-   calls this module `New.Selmer.evenClasses`. The *odd classes*
+   calls this module `New.Selmer.evenClasses`. The *odd cocycles*
    `Sha_e(O, ν)` are the cocycles in `(O/ℓ^ν)(−e)` unramified outside `ℓ`, vanishing on the local set above `ℓ` (the
    inertia groups above `ℓ` if `e = 0`, the elements of the decomposition groups above `ℓ` with `cyc = 1` otherwise),
    and with `c(g^c) = −c(g)` if `e ≠ 0`. These are modules of cocycles, not of classes, and `Sha` is the route's
@@ -1021,16 +1021,17 @@ and `ℓ` odd it maps `Sha_e(O, ν)` isomorphically onto the part of that group 
 places above `ℓ`; and `Sha_0(O, ν)` is `Hom(Cl(E), O/ℓ^ν)` (IdelicReciprocityCountsAndCyclotomicClassGroups §11.3
 (a)–(c)).
 
-*Needs:* 1.1; GaloisRepresentationsOfUnitaryEigenforms §9.2, IdelicReciprocityCountsAndCyclotomicClassGroups §§10.1, 10.7 (odd classes over cyclotomic fields: the module of odd classes in the Tate twist
-`(O/ℓ^ν)(−e)` consists of the continuous cocycles of `G_E`, not taken modulo coboundaries, that are unramified outside
-`ℓ`, vanish on the local set above `ℓ`, which is the inertia groups above `ℓ` if `e = 0` and the elements of the
-decomposition groups above `ℓ` with trivial cyclotomic character otherwise, and, if `e ≠ 0`, are negated by complex
-conjugation; for a CM field `E` inside the cyclotomic field of conductor `N_c` and an integer `t`, there is one nonzero
-integer `X ≤ 2^(4(N_c + t + 3)^27)·h_E` such that for every prime `ℓ`, every coefficient ring `O` at `ℓ` with enough
-roots of unity, every `e < t` and every `ν`, the length of the odd classes in `(O/ℓ^ν)(−e)` is at most the valuation of
-`X` in `O`); GaloisRepresentationsOfUnitaryEigenforms §§9.2, 9.3 (Selmer modules: locally constant cocycles of `G_E` in a power of
-a module, unramified outside a set of places and obeying given linear relations; their length with coefficients in
-`K_O/O` bounds the length at every finite level; and the Galois characters that come from `U(1)`).
+*Needs:* 1.1; GaloisRepresentationsOfUnitaryEigenforms §9.2, IdelicReciprocityCountsAndCyclotomicClassGroups §§10.1,
+10.7 (odd cocycles over cyclotomic fields: the module of odd cocycles in the Tate twist `(O/ℓ^ν)(−e)` consists of the
+continuous cocycles of `G_E`, not taken modulo coboundaries, that are unramified outside `ℓ`, vanish on the local set
+above `ℓ`, which is the inertia groups above `ℓ` if `e = 0` and the elements of the decomposition groups above `ℓ`
+with trivial cyclotomic character otherwise, and, if `e ≠ 0`, are negated by complex conjugation; for a CM field `E`
+inside the cyclotomic field of conductor `N_c` and an integer `t`, there is one nonzero integer
+`X ≤ 2^(4(N_c + t + 3)^27)·h_E` such that for every prime `ℓ`, every coefficient ring `O` at `ℓ` with enough roots of
+unity, every `e < t` and every `ν`, the length of the odd cocycles in `(O/ℓ^ν)(−e)` is at most the valuation of `X` in
+`O`); GaloisRepresentationsOfUnitaryEigenforms §§9.2, 9.3 (Selmer modules: locally constant cocycles of `G_E` in a
+power of a module, unramified outside a set of places and obeying given linear relations; their length with
+coefficients in `K_O/O` bounds the length at every finite level; and the Galois characters that come from `U(1)`).
 
 [ShortProof], `New/Congruences/FirstOrder/EvenClasses` (`New.Selmer.evenClasses`, `New.Selmer.IsTameGeneratorFamily`, `New.Selmer.IsPrimeTriangle`, `New.Selmer.IsAuxTwist`, `New.Selmer.IsTameGeneratorFamily.mem_selmerModule_of_tame_eq_zero`, `New.Selmer.eq_zero_of_forall_mem_Z1_of_mem_evenClasses`)
 
@@ -1149,10 +1150,10 @@ no two equal or conjugate; [ShortProof] `Lib/GaloisRep/TaylorWiles.lean` (`New.P
 ### 4.4 Even parts and the triangle cost of Tate twists
 
 *Origin:* particular to this proof: a prime triangle gives the triangle cost (3.1 (6)) of every module of cocycles in
-a Tate twist, with the bound made of a crystalline colength and the length of the odd classes.
+a Tate twist, with the bound made of a crystalline colength and the length of the odd cocycles.
 
 *Method of the formal proof:* the even part `c + c∘(g ↦ g^c)` of a cocycle is an even cocycle, and the odd part is
-counted by the odd classes; the triangle condition on the even part is the defining property of the prime triangle.
+counted by the odd cocycles; the triangle condition on the even part is the defining property of the prime triangle.
 
 (a) Let `e ≠ 0` and `c` a continuous cocycle in `(O/ℓ^ν)(−e)`, unramified outside `ℓ` and `S ∪ S̄`, vanishing on the
 elements of the decomposition groups above `ℓ` with `cyc = 1`. Then `c + c∘(g ↦ g^c) ∈ Ev_e(O, S, ν)`.
@@ -1162,14 +1163,15 @@ unramified outside `ℓ` and the `w_j, w̄_j`, such that `(χ(g₀)^e − 1)` ki
 `Sha_e(O, ν)`, is at most `b`, then `Z` has triangle cost `({ty(j) = e}, ℓ^h, b)` for `τ, τ′, φ, φ′`, with
 `τ′_j = (τ_j^c)⁻¹` and `φ′_j = (φ_j^c)⁻¹`.
 
-*Needs:* 3.1, 4.1; GaloisRepresentationsOfUnitaryEigenforms §9.2, IdelicReciprocityCountsAndCyclotomicClassGroups §§10.1, 10.7 (odd classes over cyclotomic fields: the module of odd classes in the Tate twist
-`(O/ℓ^ν)(−e)` consists of the continuous cocycles of `G_E`, not taken modulo coboundaries, that are unramified outside
-`ℓ`, vanish on the local set above `ℓ`, which is the inertia groups above `ℓ` if `e = 0` and the elements of the
-decomposition groups above `ℓ` with trivial cyclotomic character otherwise, and, if `e ≠ 0`, are negated by complex
-conjugation; for a CM field `E` inside the cyclotomic field of conductor `N_c` and an integer `t`, there is one nonzero
-integer `X ≤ 2^(4(N_c + t + 3)^27)·h_E` such that for every prime `ℓ`, every coefficient ring `O` at `ℓ` with enough
-roots of unity, every `e < t` and every `ν`, the length of the odd classes in `(O/ℓ^ν)(−e)` is at most the valuation of
-`X` in `O`).
+*Needs:* 3.1, 4.1; GaloisRepresentationsOfUnitaryEigenforms §9.2, IdelicReciprocityCountsAndCyclotomicClassGroups
+§§10.1, 10.7 (odd cocycles over cyclotomic fields: the module of odd cocycles in the Tate twist `(O/ℓ^ν)(−e)` consists
+of the continuous cocycles of `G_E`, not taken modulo coboundaries, that are unramified outside `ℓ`, vanish on the
+local set above `ℓ`, which is the inertia groups above `ℓ` if `e = 0` and the elements of the decomposition groups
+above `ℓ` with trivial cyclotomic character otherwise, and, if `e ≠ 0`, are negated by complex conjugation; for a CM
+field `E` inside the cyclotomic field of conductor `N_c` and an integer `t`, there is one nonzero integer
+`X ≤ 2^(4(N_c + t + 3)^27)·h_E` such that for every prime `ℓ`, every coefficient ring `O` at `ℓ` with enough roots of
+unity, every `e < t` and every `ν`, the length of the odd cocycles in `(O/ℓ^ν)(−e)` is at most the valuation of `X` in
+`O`).
 
 [ShortProof], `New/Congruences/FirstOrder/TateTwistCocycles` (`New.Selmer.add_conjGal_mem_evenClasses`, `New.Selmer.hasTriangleCost_tateTwist`)
 
@@ -1394,18 +1396,18 @@ for forms orthogonal to the false lifts gives the bound for denominators (6.9).
 
 *Origin:* adapted from the minus parts of class groups of cyclotomic fields (Stickelberger's theorem; for large `ℓ` a
 bound of this kind follows from the main conjecture, Mazur and Wiles (1984), Greither (1992), Theorem 3.2): here an upper bound
-for the lengths of the odd classes at every prime and every finite level by the valuations of one integer of explicit
+for the lengths of the odd cocycles at every prime and every finite level by the valuations of one integer of explicit
 size, the same for all primes; with the definitions of the constants of the denominator bound.
 
-*Method of the formal proof:* (a) is the background bound for odd classes over cyclotomic fields: for `0 < e < t` a
+*Method of the formal proof:* (a) is the background bound for odd cocycles over cyclotomic fields: for `0 < e < t` a
 nonzero Stickelberger bound of size at most `2^((N_c + e + 3)^6)` gives an integer that kills the module, a power of
 their product bounds the length for small and for large `ℓ`, and the class number serves for `e = 0`; `o_D` is the
 integer so obtained for `N_c` and the `t` of the data. The other constants are explicit.
 
-(a) *The odd class bound.* The integer comes before the prime: there is a positive integer `o_D`, depending on the
+(a) *The odd cocycle bound.* The integer comes before the prime: there is a positive integer `o_D`, depending on the
 data `D` only, with `o_D ≤ 2^(4(N_c + t + 3)^27)·h_E` (`N_c = q₁·d`, the order of the cyclotomic field `ℚ(ζ_{q₁d})`
 that contains `E` by OneSidedPrimeSumBoundsAndAdmissibleData §2.3 (a); `h_E` the class number of `E`), such that for every prime `ℓ`, for all large coefficient rings `O` at `ℓ`, all `e < t` and
-all `ν ≥ 0`, the length over `O` of the odd classes `Sha_e(O, ν)` (for `e = 0`: of the everywhere unramified
+all `ν ≥ 0`, the length over `O` of the odd cocycles `Sha_e(O, ν)` (for `e = 0`: of the everywhere unramified
 homomorphisms) is at most the valuation of `o_D` in `O`, that is, its normalised length is at most `v_ℓ(o_D)`. Fix
 such an `o_D` once for the data; it does not depend on `ℓ`, on `ι` or on `O`.
 
@@ -1419,13 +1421,13 @@ such an `o_D` once for the data; it does not depend on `ℓ`, on `ι` or on `O`.
 
 *Needs:* 1.5, 4.1; SelmerBoundsForAnticyclotomicTwists §4.1 (the local loss bound `B_ℓ`);
 OneSidedPrimeSumBoundsAndAdmissibleData §2.3 (a) (`E` lies in `ℚ(ζ_{q₁d})`, for `N_c`); GaloisRepresentationsOfUnitaryEigenforms §9.2, IdelicReciprocityCountsAndCyclotomicClassGroups §§10.1, 10.7 (odd
-classes over cyclotomic fields: the module of odd classes in the Tate twist `(O/ℓ^ν)(−e)` consists of the continuous
+cocycles over cyclotomic fields: the module of odd cocycles in the Tate twist `(O/ℓ^ν)(−e)` consists of the continuous
 cocycles of `G_E`, not taken modulo coboundaries, that are unramified outside `ℓ`, vanish on the local set above `ℓ`,
 which is the inertia groups above `ℓ` if `e = 0` and the elements of the decomposition groups above `ℓ` with trivial
 cyclotomic character otherwise, and, if `e ≠ 0`, are negated by complex conjugation; for a CM field `E` inside the
 cyclotomic field of conductor `N_c` and an integer `t`, there is one nonzero integer `X ≤ 2^(4(N_c + t + 3)^27)·h_E`
 such that for every prime `ℓ`, every coefficient ring `O` at `ℓ` with enough roots of unity, every `e < t` and every
-`ν`, the length of the odd classes in `(O/ℓ^ν)(−e)` is at most the valuation of `X` in `O`).
+`ν`, the length of the odd cocycles in `(O/ℓ^ν)(−e)` is at most the valuation of `X` in `O`).
 
 [ShortProof], `New/Congruences/FirstOrder/TraceRelations` (`New.Selmer.oddClassBound`, `New.Selmer.oddClassBound_le`, `New.Selmer.localDefectBound`, `New.Selmer.denominatorError`, `New.Selmer.clearingBound`, `New.Selmer.eventually_length_shaOdd_le`); `New/Congruences/FirstOrder/DenominatorBound` (`New.Selmer.liftValuationBound`); `Lib/Cyclotomic/OddSha` (`New.exists_length_shaOdd_le`)
 
@@ -1507,12 +1509,12 @@ normalised dual defects (6.2 (b)) of the summands adding up to at most `r′·lo
 through lattices in a family; here as an element of a polynomial algebra in tie variables at the places of a prime
 triangle, for a twisted main summand plus `t′` Tate twists, whose top coefficient is bounded by the Selmer length with
 divisible coefficients, the ramification of the twist, the local defects and an error term made of the class number,
-the odd classes and the order of the chosen groups, without the orders of the groups of even cocycles.
+the odd cocycles and the order of the chosen groups, without the orders of the groups of even cocycles.
 
 *Method of the formal proof:* the coefficient ring is enlarged until the representations, the twist and the triangle
-are defined over it; block-diagonal lattices (6.2 (a)) put the family in the form of 3.7; the cocycles of the block are
-bounded by 6.4, those of the characters by the triangle cost of 4.4 with the odd classes, and the relations at the old
-places by 6.3; Ribet's lemma to first order (3.7) gives the element.
+are defined over it; block-diagonal lattices (6.2 (a)) put the family in the form of 3.7; the cocycles of the block
+are bounded by 6.4, those of the characters by the triangle cost of 4.4 with the odd cocycles, and the relations at
+the old places by 6.3; Ribet's lemma to first order (3.7) gives the element.
 
 Let `V` with `c` be a lift setting for `ϑ`, `t′ = t_V`, `r′ = r_V`, `(bad places, Q, ψ, ram)` an auxiliary twist, and
 `h ≤ v_ℓ(n_GL)`. Let `(ν, w, τ, φ, g₀, t′, ty, h_Δh, h_Δ²²h)` be a prime triangle. Let `u_x` (`x ∈ Y`, finite) be
@@ -1530,7 +1532,7 @@ coefficients `K_O/O`, relaxed at the places above `M` and of `Q ∪ Q̄` not abo
 `sel`. In the proof, the Ribet cocycles of the block are, modulo coboundaries, classes of extensions over the algebra
 spanned by the family (8.5), and those of the characters are controlled through the even cocycles, which for `ℓ` odd
 map onto the part fixed by `[z] ↦ [z^c]` of a group of classes, with kernel the coboundaries (8.6), and through the
-odd classes (IdelicReciprocityCountsAndCyclotomicClassGroups §11.3). 6.5 is an analogue, for the coefficient of a
+odd cocycles (IdelicReciprocityCountsAndCyclotomicClassGroups §11.3). 6.5 is an analogue, for the coefficient of a
 common Ribet element, of the bound of a congruence ideal by the length of a Selmer group (Bellaïche and Chenevier
 (2009); Urban (2001)); no comparison of that coefficient with a congruence ideal or a reducibility ideal is stated.
 
@@ -1639,7 +1641,7 @@ ThetaLiftChainsAndTheSeesawIdentity §2.16 (descent pairs and lifted Hecke polyn
 *Origin:* particular to this proof: the denominator of the projection to a space spanned by lifts, for a twist with
 short Selmer groups, is cleared by an operator whose determinant has `ℓ`-adic norm at least `ℓ^(−dim Z·r_O·β_ℓ)`, on the
 integral forms orthogonal to the false lifts; the bound is made of local losses, the twist allowance, the class number,
-the odd classes and the order of the chosen groups.
+the odd cocycles and the order of the chosen groups.
 
 *Method of the formal proof:* each lift generator gives, through the base data of 2.6 and the operator of 6.7, a linear
 map with every lift generator as eigenvector and an eigenvalue of bounded valuation at it (projections of forms
@@ -1791,7 +1793,7 @@ scale `x₁`), §3.4 (`m`-fold twists).
 The route states its Galois-theoretic notions in forms suited to its proofs: conjugate self-duality imposed on traces,
 tame exponents read through a Kummer character, main summands defined through the traces of lifts, Selmer lengths of
 modules of cocycles cut out by crystalline relations, Ribet cocycles,
-even cocycles and odd classes as cocycles with vanishing
+even and odd cocycles with vanishing
 conditions, Kummer maps defined by relations, Taylor–Wiles places without a residual condition, and a Hecke algebra of
 functions on eigensystems. The standard theory is the reference. This layer states, for each of these notions, its
 identification with the standard one or the implication that holds (8.1–8.9). This layer, with the comparisons made in
@@ -1800,7 +1802,7 @@ the family state and that are not restated here: those of semisimplicity, of att
 conditions and of Selmer modules of cocycles (GaloisRepresentationsOfUnitaryEigenforms §§10.1, 10.2, 10.3, 10.4,
 10.7), of crystalline relations with the Bloch–Kato conditions (SelmerBoundsForAnticyclotomicTwists §6.1), of
 crystalline and potentially crystalline lattices with Fontaine's notions (CrystallineRepresentationsAndKisinModules
-§7.2), and of odd classes and relations with class groups, Selmer groups of classes and dual Selmer groups
+§7.2), and of odd cocycles and relations with class groups, Selmer groups of classes and dual Selmer groups
 (IdelicReciprocityCountsAndCyclotomicClassGroups §§11.1, 11.3). The route does not use this layer.
 
 ### 8.1 Conjugate self-duality on traces
@@ -2033,7 +2035,7 @@ congruence ideal or a reducibility ideal.
 ### 8.6 Even cocycles and Selmer groups of classes
 
 *Origin:* comparison of the even cocycles of 4.1 (1) with groups of classes in Galois cohomology and their parts under
-complex conjugation; for the odd classes the comparison is IdelicReciprocityCountsAndCyclotomicClassGroups §11.3; not
+complex conjugation; for the odd cocycles the comparison is IdelicReciprocityCountsAndCyclotomicClassGroups §11.3; not
 part of the formal proof.
 
 *Proof route:* The cyclotomic character is trivial on the inertia groups at the places of `Ω` not above `ℓ`
@@ -2063,18 +2065,18 @@ the coboundaries, a module isomorphic to the quotient of `(O/ℓ^ν)(−e)` by i
 plus that of the coboundaries, and `H¹_{(ℓ),S}(E, (O/ℓ^ν)(−e))` is the direct sum of its `+` and `−` parts.
 (c) The fixed complex conjugation `c`, acting on `G_E` by conjugation and on `(O/ℓ^ν)(−e)` by `χ(c)^e = (−1)^e`, acts
 on `H¹(G_E, (O/ℓ^ν)(−e))` by `[z] ↦ (−1)^e[z^c]`, so the `+` part is the part on which `c` acts by `(−1)^e`. For
-`e > 0` and `ℓ` odd the odd classes `Sha_e(O, ν)` map isomorphically onto `H¹_{(ℓ)}(E, (O/ℓ^ν)(−e))^−` (§11.3 (b)):
-for `S = ∅`, the even cocycles modulo coboundaries and the odd classes are the two parts of one group of classes.
+`e > 0` and `ℓ` odd the odd cocycles `Sha_e(O, ν)` map isomorphically onto `H¹_{(ℓ)}(E, (O/ℓ^ν)(−e))^−` (§11.3 (b)):
+for `S = ∅`, the even cocycles modulo coboundaries and the odd cocycles are the two parts of one group of classes.
 
 Check: for `e ≠ 0` and all large `ν`, `χ^e` is not `≡ 1` modulo `ℓ^ν` on `G_E`, so `G_E` does not fix every element of
 `(O/ℓ^ν)(−e)` and `Ev_e(O, S, ν)` contains nonzero coboundaries: `z ↦ [z]` is not injective on the even cocycles,
-while for `ℓ` odd it is injective on the odd classes (§11.3 (b)).
+while for `ℓ` odd it is injective on the odd cocycles (§11.3 (b)).
 
 Above `ℓ` the condition is the vanishing on `D_A ∩ ker cyc`, which for classes means being inflated from
 `Gal(E_v(μ_{ℓ^∞})/E_v)` at the place `v` below `A` (§11.3 (b)), not the vanishing of the local class.
 
 *Needs:* 4.1; IdelicReciprocityCountsAndCyclotomicClassGroups §1.4 (Frobenius, inertia, roots of unity and tame
-inertia at a place of `Ω`), (b), §11.3 (Odd classes, class groups and Selmer groups of classes), (b).
+inertia at a place of `Ω`), (b), §11.3 (Odd cocycles, class groups and Selmer groups of classes), (b).
 
 ### 8.7 Kummer maps and dual Selmer cocycles
 
@@ -2261,12 +2263,12 @@ Hecke operators `T_{w,j}` at a split place, acting through `ι_w`), §6.3 (Finit
   IntegralHeckeAndGaloisDeterminants §0.5. The characters and idempotents of labels: FiniteReductiveGroups §5.7.
 - The results named `ShortGRH background` on the *Needs:* lines: Galois representations of eigensystems in the weak
   sense and their local behaviour, avatars, Selmer modules, base data and places of the Taylor–Wiles method, odd
-  classes over cyclotomic fields, global duality with relations, and the spherical chain lemma. Each entry names the
+  cocycles over cyclotomic fields, global duality with relations, and the spherical chain lemma. Each entry names the
   form used and where `[ShortProof]` proves it.
 - The comparisons with the standard theory of attached representations, of the local conditions and of Selmer modules
   of cocycles (GaloisRepresentationsOfUnitaryEigenforms Layer 10), of crystalline relations with the Bloch–Kato
   conditions (SelmerBoundsForAnticyclotomicTwists Layer 6), of crystalline lattices with Fontaine's notions
-  (CrystallineRepresentationsAndKisinModules Layer 7), and of odd classes and relations with class groups, Selmer
+  (CrystallineRepresentationsAndKisinModules Layer 7), and of odd cocycles and relations with class groups, Selmer
   groups of classes and dual Selmer groups (IdelicReciprocityCountsAndCyclotomicClassGroups Layer 11).
 
 ## Exact supplier contracts

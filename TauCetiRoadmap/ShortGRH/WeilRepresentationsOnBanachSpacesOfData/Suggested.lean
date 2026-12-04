@@ -33,7 +33,7 @@ theta kernel or a theta lift.
   HolomorphicDiscreteSeriesOfUnitaryGroups §4.1, forms of a type
   (AdelicUnitaryGroupsAndAlgebraicModularForms §5.1), the Fock model at the real places (2.1) and
   the theta lifts of 6.4.
-* Seesaw, unfolding and periods (7.4, 8.8, 8.9, 8.10): they need theta lifts; 8.8 also needs the
+* Periods and unfolding (7.4, 8.8, 8.9, 8.10): they need theta lifts; 8.8 also needs the
   Bessel groups of graded spaces (8.1) and the constant terms of data (8.7), and 8.9 and 8.10 the
   splittings of 5.1 and the terms of theta kernels at rational matrices (6.12).
 * The unramified correspondence at split places (9.3): it needs the Hecke polynomial operators of

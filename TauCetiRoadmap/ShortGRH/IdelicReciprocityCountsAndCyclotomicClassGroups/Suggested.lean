@@ -40,10 +40,10 @@ character (`TauCeti.LFunctions.heckeLFunctionC`). What each headline needs beyon
   periods of CrystallineRepresentationsAndKisinModules §3.1, for which neither library has the
   period ring `B_max`) is GaloisRepresentationsOfUnitaryEigenforms §6.4 (e), which states it for CM
   fields containing a primitive `5040`-th root of unity.
-* The odd classes (10.7): the module `Sha_e(O, ν)` of 10.1, cocycles of the absolute Galois group of
-  a CM field with values in `(O/ℓ^ν)(−e)`, unramified outside `ℓ`, with conditions on the inertia
-  and decomposition groups above `ℓ` and odd under complex conjugation. It is a definition that
-  neither library has, and the integer `X` of 10.7 is bounded through it.
+* The odd cocycles (10.7): the module `Sha_e(O, ν)` of 10.1, cocycles of the absolute Galois group
+  of a CM field with values in `(O/ℓ^ν)(−e)`, unramified outside `ℓ`, with conditions on the inertia
+  and decomposition groups above `ℓ` and, for `e > 0`, odd under complex conjugation. It is a
+  definition that neither library has, and the integer `X` of 10.7 is bounded through it.
 -/
 
 namespace TauCetiRoadmap.ShortGRH.IdelicReciprocityCountsAndCyclotomicClassGroups
