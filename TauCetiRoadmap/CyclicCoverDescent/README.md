@@ -15,7 +15,7 @@ p is an odd prime, K has characteristic zero, and f is monic and separable of de
 ## Layer 0: the curve and its affine ring
 
 ### 0.1 The model
-Prove that R is a Dedekind domain, free of rank p over `K[x]`, and the coordinate ring of `C∖{∞}`. Prove that ∞ is a single K-rational point, totally ramified over x=∞, and that C has genus `(p−1)(d−1)/2`. K need not contain ζ here: AlgebraicCurves §10.6 states the Kummer genus formula for constant fields containing a primitive p-th root of unity, but its local data `e=p/r_P`, `d=p/r_P−1` hold without one, and the Hurwitz formula of its §7.4 then gives the genus. Sources: Schaefer 1998, §3, first paragraph; Stichtenoth Proposition 3.7.3 through AlgebraicCurves Layer 10. *Needs:* Mathlib `AdjoinRoot`, `IsDedekindDomain`; AlgebraicCurves §7.4, §10.6.
+Prove that R (`CoordRing` in `Suggested.lean`) is a Dedekind domain (`isDedekindDomain_coordRing`), free of rank p over `K[x]`, and the coordinate ring of `C∖{∞}`. Prove that ∞ is a single K-rational point, totally ramified over x=∞, and that C has genus `(p−1)(d−1)/2`. K need not contain ζ here: AlgebraicCurves §10.6 states the Kummer genus formula for constant fields containing a primitive p-th root of unity, but its local data, ramification index `p/r_P` and different exponent `p/r_P−1`, hold without one, and the Hurwitz formula of its §7.4 then gives the genus. Sources: Schaefer 1998, §3, first paragraph; Stichtenoth Proposition 3.7.3 through AlgebraicCurves Layer 10. *Needs:* Mathlib `AdjoinRoot`, `IsDedekindDomain`; AlgebraicCurves §7.4, §10.6.
 
 **Checks.** `d=1` gives genus 0. `p=3`, `d=2` gives genus 1: `y³=x²−k` is an elliptic curve. `x⁵=y²−1` gives genus 2, the curve `y²=x⁵+1`.
 
