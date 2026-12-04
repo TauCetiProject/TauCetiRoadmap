@@ -137,9 +137,10 @@ differential inequality, and stands alone. Layer 8 stands alone apart from the s
 - `u₀(x) = x` on `[0, 1]` and `0` elsewhere, `Δx = 1/N`: each cell contributes `Δx²/4`, so the
   projection error is `1/(4N) ≤ 2/N = Δx · essVar u₀`.
 - Negative control: `essVar` ignores null sets, `eVariationOn` does not; the indicator of
-  `{0}` has `essVar = 0` and `eVariationOn = 2`, so the reconstruction identity needs the
-  right-continuous representative that `finiteVolumeReconstruction` is, and fails for the
-  representative that differs at one point.
+  `{0}` has `essVar = 0` and `eVariationOn = 2`. So the route's pointwise step, `eVariationOn` of
+  the reconstruction equal to `gridTV v`, needs the right-continuous representative that
+  `finiteVolumeReconstruction` is, and fails for the representative that differs at one point;
+  the identity for `essVar` holds for both.
 
 *Needs:* GeometricMeasureTheory §3.3; Mathlib `eVariationOn`; Tau Ceti `TauCeti.totalVariationOn`,
 `TauCeti.Real.ofReal_sum_abs_sub_le_totalVariationOn`.
@@ -467,10 +468,12 @@ with `k = v(s', x')` and `φ(s, x) = θ_{ε₀}(s − s') θ_ε(x − x')`. The 
   proof compares `u(T)` with `u(s)` for `s < T` only through `ν(u, ε₀)`, which contains the value
   `u(T)`, and uses bounded variation only for `v`.
 - **Exact solutions** (`kuznetsovForm_nonneg`): for continuous `f`, if `u` is itself the entropy
-  solution on `(0, T')`, `L¹`-continuous on `[0, T]`, with integrable datum, and `v` is bounded
-  and measurable with integrable slices, then `Λ_{ε,ε₀}(u, v) ≥ 0`. Route: for fixed `(s', x')`
-  the test function is nonnegative, and the terms at `T` and `0` are the limits of a cut-off in
-  time by `L¹` continuity.
+  solution on `(0, T')`, `L¹`-continuous on `[0, T]`, with integrable datum `u₀` and
+  `u(0) = u₀` a.e., and `v` is bounded and measurable with integrable slices, then
+  `Λ_{ε,ε₀}(u, v) ≥ 0`. The hypothesis on `u(0)` is needed because the term at `0` of the
+  Kružkov functional is a Bochner integral, which nothing else makes measurable. Route: for fixed
+  `(s', x')` the test function is nonnegative; the term at `0` is the datum term of the entropy
+  inequality, and the term at `T` is the limit of a cut-off in time by `L¹` continuity.
 
 *Needs:* HamiltonJacobiAndConservationLaws §§6.1–6.2, 6.4; Tau Ceti
 `TauCeti.lintegral_enorm_comp_add_sub_le_mul_totalVariationOn`.
@@ -537,6 +540,11 @@ with `k = v(s', x')` and `φ(s, x) = θ_{ε₀}(s − s') θ_ε(x − x')`. The 
 - Front tracking for `f(u) = |u|` and data `−1, 1`: the solution is a pair of fronts from `0`
   through the breakpoint value `0`, moving with speeds `−1` and `1`; the value `0` is not a value
   of the data, which is why the breakpoints enter the range.
+- Negative control for `kuznetsovForm_nonneg` (the hypothesis `u(0) = u₀` a.e.): `f = 0`,
+  `T = 1`, `T' = 2`, `ε = ε₀ = 1/4`, `v = 0`, `u₀` the indicator of `[0, 1]`, `u(t) = u₀` for
+  `t ≠ 0` and `u(0) = u₀ + 1_A` with `A ⊆ [0, 1]` a Bernstein set. Every other hypothesis
+  holds, the term at `0` is the junk value `0`, and the form is
+  `−(∫₀^{ε₀} θ_{ε₀}) · ∫ u₀ = −1/2`; with `u(0) = u₀` it is `0`.
 
 *Needs:* 3.4, 4.1, 4.4, 6.2; HamiltonJacobiAndConservationLaws §§6.2–6.4 (§6.3 with its heat
 kernel for the first bullet).

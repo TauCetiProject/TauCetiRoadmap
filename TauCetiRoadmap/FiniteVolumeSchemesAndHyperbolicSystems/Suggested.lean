@@ -519,11 +519,13 @@ theorem kuznetsov {f : ℝ → ℝ} {L : ℝ≥0} (hf : LipschitzWith L f) {θ :
         timeModulus u T ε₀ := by
   sorry
 
-/-- 6.2 The doubled form is nonnegative when `u` is itself an `L¹`-continuous entropy solution. -/
+/-- 6.2 The doubled form is nonnegative when `u` is itself an `L¹`-continuous entropy solution
+with `u 0 = u₀` almost everywhere. -/
 theorem kuznetsovForm_nonneg {f : ℝ → ℝ} (hf : Continuous f) {θ : ℝ → ℝ}
     (hθ : IsMollifierProfile θ) {ε ε₀ T T' : ℝ} (hε : 0 < ε) (hε₀ : 0 < ε₀) (hTT' : T < T')
     {u v : ℝ → ℝ → ℝ} {u₀ : ℝ → ℝ} (hu₀ : Integrable u₀ volume)
     (hu : IsEntropySolution (E := ℝ) f u₀ T' u) (huc : IsL1ContinuousOn u (Icc 0 T))
+    (hu0 : u 0 =ᵐ[volume] u₀)
     (hvm : AEStronglyMeasurable (Function.uncurry v) ((volume.restrict (Icc 0 T)).prod volume))
     (hvb : ∃ C, ∀ t ∈ Icc 0 T, ∀ x, |v t x| ≤ C) (hvi : ∀ t ∈ Icc 0 T, Integrable (v t) volume) :
     0 ≤ kuznetsovForm f θ ε ε₀ T u v := by
