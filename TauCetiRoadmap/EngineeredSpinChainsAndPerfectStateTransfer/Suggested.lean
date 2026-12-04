@@ -141,8 +141,8 @@ theorem existsUnique_isPST {n : ℕ} (l : Fin (n + 1) → ℝ) (hl : StrictMono 
       IsJacobi J ∧ J.charpoly = ∏ i, (X - C (l i)) ∧ IsPST J t := by
   sorry
 
-/-- 3.4 Kay, Lemma 5: a persymmetric Jacobi matrix has zero diagonal if and only if its spectrum
-is symmetric about `0`. -/
+/-- 3.4 A persymmetric Jacobi matrix has zero diagonal if and only if its spectrum is symmetric
+about `0`; the "if" direction is Kay, Lemma 5. -/
 theorem forall_diag_eq_zero_iff {n : ℕ} {J : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     (hJ : IsJacobi J) (hP : IsPersymmetric J) :
     (∀ i, J i i = 0) ↔ J.charpoly.comp (-X) = (-1) ^ (n + 1) * J.charpoly := by
@@ -161,9 +161,9 @@ theorem isPST_krawtchoukChain_iff {n : ℕ} (hn : 1 ≤ n) (t : ℝ) :
     IsPST (krawtchoukChain n) t ↔ ∃ m : ℤ, t = (2 * m + 1) * Real.pi := by
   sorry
 
-/-- 4.3 Kay, §2.5.1: a chain with an even number `n + 1` of sites and perfect state transfer at a
-time `t > 0` has middle coupling at least `(n + 1)π/(4t)`. -/
-theorem le_middle_coupling_of_isPST {n : ℕ} (hn : Odd n)
+/-- 4.3 Kay, §2.5.1: a chain with an even number `n + 1` of sites (`2i + 1 = n`) and perfect
+state transfer at a time `t > 0` has middle coupling at least `(n + 1)π/(4t)`. -/
+theorem le_middle_coupling_of_isPST {n : ℕ}
     {J : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} (hJ : IsJacobi J) {t : ℝ} (ht : 0 < t)
     (h : IsPST J t) (i : Fin n) (hi : 2 * (i : ℕ) + 1 = n) :
     ((n : ℝ) + 1) * Real.pi / (4 * t) ≤ J i.castSucc i.succ := by

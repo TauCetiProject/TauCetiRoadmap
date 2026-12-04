@@ -141,7 +141,8 @@ real `x` and every real vector `v` with `J v = x v`,
 `v₀ vₙ χ_J′(x) = (a₁ ⋯ aₙ) (v · v)`. (Proved here.)
 
 Route. Let `u₀, …, uₙ` be Mathlib's orthonormal eigenbasis of the symmetric `J`
-(`Matrix.IsHermitian.eigenvectorBasis`, `mulVec_eigenvectorBasis`) with eigenvalues `λ₀, …, λₙ`,
+(`Matrix.IsHermitian.eigenvectorBasis`, `Matrix.IsHermitian.mulVec_eigenvectorBasis`) with
+eigenvalues `λ₀, …, λₙ`,
 so that `χ_J = ∏_k (X − λ_k)` (`Matrix.IsHermitian.charpoly_eq`). *The corner of the resolvent.*
 For real `z` not among the `λ_k`, `B = z − J` is invertible and
 `B⁻¹ = Σ_k (z − λ_k)⁻¹ u_k u_kᵀ`, so `B⁻¹ n 0 = Σ_k u_k(n) u_k(0)/(z − λ_k)`. Also
@@ -163,7 +164,8 @@ injective is strictly monotone) gives `l`. *The end product.* At `z = λ_k`,
 sides vanish. Otherwise `x = λ_k` for one `k`, `v = c_k u_k`, and
 `v₀ vₙ χ_J′(x) = c_k² a₁ ⋯ aₙ = (a₁ ⋯ aₙ)(v · v)`.
 
-*Needs:* Mathlib `Matrix.IsHermitian.eigenvectorBasis`, `mulVec_eigenvectorBasis`, `charpoly_eq`,
+*Needs:* Mathlib `Matrix.IsHermitian.eigenvectorBasis`,
+`Matrix.IsHermitian.mulVec_eigenvectorBasis`, `Matrix.IsHermitian.charpoly_eq`,
 `Matrix.inv_def`, `Matrix.eval_charpoly`, `Matrix.adjugate_fin_succ_eq_det_submatrix`,
 `Matrix.det_of_isUpperTriangular`, `Polynomial.eq_of_infinite_eval_eq`, `Tuple.monotone_sort`,
 `Lagrange.eval_nodal_derivative_eval_node_eq`.
@@ -199,8 +201,8 @@ vector `u`. If `v = 0` there is nothing to prove; otherwise `v = c u` and `R v =
 
 ### Examples
 
-- The largest eigenvalue `l n` always has a symmetric eigenvector, and `l (n − 1)` an
-  antisymmetric one (for `n ≥ 1`).
+- For a persymmetric Jacobi matrix, the largest eigenvalue `l n` has a symmetric eigenvector,
+  and `l (n − 1)` an antisymmetric one (for `n ≥ 1`).
 
 ### Dependencies
 
@@ -317,8 +319,8 @@ Hald); Mathlib `Matrix.det_neg`, `Matrix.charpoly_units_conj`.
 
 - With a symmetric admissible spectrum, the chain of 3.3 has no fields (3.4); this is how Kay
   designs field-free chains.
-- `exp(−2itJ) = γ² · 1` whenever `IsPST J t` (3.2 and `R² = 1`): the state returns to every site
-  at time `2t`.
+- For a Jacobi matrix `J`, `exp(−2itJ) = γ² · 1` whenever `IsPST J t` (3.2 and `R² = 1`): the
+  state returns to every site at time `2t`.
 
 ### Dependencies
 
@@ -381,9 +383,10 @@ since `n ≥ 1` there is such a `k`, and the condition is `t ∈ (2ℤ + 1)π`.
 
 ### 4.3 The lower bound on the middle coupling
 
-For odd `n`, a Jacobi matrix `J` of size `n + 1` and `t > 0` with `IsPST J t`, prove
-`le_middle_coupling_of_isPST`: the middle coupling `J i (i + 1)`, `2i + 1 = n`, is at least
-`(n + 1)π/(4t)`. (Kay, §2.5.1, with a short proof; written out here.)
+For a Jacobi matrix `J` of size `n + 1` and `t > 0` with `IsPST J t`, and an index `i` with
+`2i + 1 = n` (so `n` is odd and the number of sites even), prove `le_middle_coupling_of_isPST`:
+the middle coupling `J i (i + 1)` is at least `(n + 1)π/(4t)`. (Kay, §2.5.1, with a short proof;
+written out here.)
 
 Route. Take `l` from 2.1; by 1.2 and 3.1, `J` is persymmetric and every gap is `(2m + 1)π/t` with
 `2m + 1 > 0` (gap and `t` are positive), hence at least `π/t`. Compute `tr(R J)` twice.
@@ -422,8 +425,8 @@ at `m = 0` gives PST for `n ≥ 1`, and for `n = 0` the matrix is `(0)` with
 
 ### Examples
 
-- For a PST chain at `t > 0` the spectral width `l n − l 0` is a sum of `n` gaps, each at least
-  `π/t`, so at least `nπ/t`; the scaled Krawtchouk chain has width exactly `nπ/t`.
+- For a Jacobi chain with PST at `t > 0` the spectral width `l n − l 0` is a sum of `n` gaps,
+  each at least `π/t`, so at least `nπ/t`; the scaled Krawtchouk chain has width exactly `nπ/t`.
 
 ### Dependencies
 
