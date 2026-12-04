@@ -10,137 +10,136 @@ import Mathlib
 The roadmap is README.md; this file is not the roadmap. These are suggested
 forms, not an exhaustive checklist. The markdown specifies all required results.
 
-The roadmap is stated for an abstract double category of relations, whose
-definition belongs to other roadmaps and is not available to this file. The
-prototype therefore fixes two things that do not need it.
+## What is stated here
 
-* The values of the operators in the model of relations between types
-  (README Layers 0–3 and 5, the **Checks** for `RelDbl`): restriction,
-  extension and dependent product along a pair of functions, possibility,
-  necessity, division and the exponential, with the adjunctions between them
-  stated as Galois connections.
-* The order-theoretic core of the local cartesian closure theorem (README 3.3)
-  and of the modal axiom (K) (README 5.3), for abstract Galois connections.
+* README 1.1: `depProd`, the dependent product of a relation along a pair of
+  functions, with `gc_bicompl_depProd`. This is the one operator of the model
+  `RelDbl` that Mathlib does not have. Restriction is `Function.bicompl`,
+  extension is `Relation.Map` with `Relation.map_le_iff_le_bicompl`, and
+  possibility and necessity are `SetRel.preimage`, `SetRel.image` and
+  `SetRel.core` with `SetRel.image_core_gc`; none of these is restated.
+* The order-theoretic forms of four results, for Galois connections between
+  lattices, to which the proofs for a flat equipment reduce after passing to
+  the order quotients of the hom-categories: adjoint modalities of a preorder
+  (README 0.4, `u_le_of_le_l`, `u_le_u_u_of_l_l_le`), local cartesian closure
+  (README 3.3, `inf_le_iff_le_pi`), stability of exponentials under
+  restriction (README 3.4, `map_himp_of_frobenius`), and the modal axiom (K)
+  with its companion inequality (README 5.3, `u_himp_le`, `l_inf_u_le`).
 
-The following are specified in README.md and not prototyped here: every
-definition and theorem for a general equipment or double category of relations;
-the Beck–Chevalley condition; data instances; tabulators; global and local
-distributivity; the statements about fibrations; description logic.
+## Headline theorems not stated here
+
+Neither Mathlib nor Tau Ceti at the pins has pseudo double categories. Each of
+the following needs the carrier named, which a supplier roadmap owns.
+
+* `∐_{𝟙,!} ((𝟙, φ)^* r) ≅ ◇_r φ̂` (README 0.2) and the Beck–Chevalley theorem
+  for dependent products (README 1.2): an equipment (Equipments) with a
+  terminal object, and for 1.2 strong tabulators and unit-purity
+  (CartesianDoubleCategories).
+* `◇_{r°} ⊣ □_r` from the tabulator (README 2.2) and local cartesian closure
+  (README 3.3): a double category of relations (DoubleCategoriesOfRelations)
+  with strong tabulators (CartesianDoubleCategories).
+* Local distributivity (README 4.3): a cartesian and cocartesian double
+  category (CartesianDoubleCategories).
+* The source–target fibration is regular, coherent or first-order (README 5.1,
+  5.2): the above together with the classes of fibrations of LogicFibrations.
+* Soundness of the interpretation of attributive concept languages (README
+  5.4): an FOML double category of relations, which needs all of the above.
 -/
-
-universe u
 
 namespace TauCetiRoadmap.DoubleCategoricalQuantification
 
-/-! ### The model of relations between types -/
+/-! ### Layer 0: adjoint modalities of a preorder (README 0.4) -/
 
-section Rel
+section Closure
 
-variable {A B X Y S : Type u}
+variable {P : Type*} [Preorder P] {l u : P → P}
 
-/-- Restriction `(f, g)^* n` of a relation along a pair of functions. -/
-def restrict (f : A → X) (g : B → Y) (n : X → Y → Prop) : A → B → Prop :=
-  fun a b => n (f a) (g b)
+/-- README 0.4 (2), first half: the right adjoint of an inflationary map is
+deflationary. -/
+theorem u_le_of_le_l (gc : GaloisConnection l u) (hl : ∀ a, a ≤ l a) (b : P) : u b ≤ b :=
+  (hl (u b)).trans (gc.l_u_le b)
 
-/-- Extension `∐_{f,g} m`, the left adjoint of restriction. -/
-def extend (f : A → X) (g : B → Y) (m : A → B → Prop) : X → Y → Prop :=
-  fun x y => ∃ a b, f a = x ∧ g b = y ∧ m a b
+/-- README 0.4 (2), second half: the right adjoint `u` of a map `l` with
+`l (l a) ≤ l a` satisfies `u b ≤ u (u b)`. -/
+theorem u_le_u_u_of_l_l_le (gc : GaloisConnection l u) (hl : ∀ a, l (l a) ≤ l a) (b : P) :
+    u b ≤ u (u b) :=
+  gc.le_u (gc.le_u ((hl (u b)).trans (gc.l_u_le b)))
 
-/-- Dependent product `∏_{f,g} s`, the right adjoint of restriction (README 1.1). -/
+end Closure
+
+/-! ### Layer 1: dependent products in the model -/
+
+section DepProd
+
+variable {A B X Y : Type*}
+
+/-- The dependent product `∏_{f,g} s` of a relation `s` along a pair of
+functions (README 1.1, first Check): the right adjoint of restriction
+`n ↦ Function.bicompl n f g`. -/
 def depProd (f : A → X) (g : B → Y) (s : A → B → Prop) : X → Y → Prop :=
   fun x y => ∀ a b, f a = x → g b = y → s a b
 
-theorem extend_le_iff (f : A → X) (g : B → Y) (m : A → B → Prop) (n : X → Y → Prop) :
-    extend f g m ≤ n ↔ m ≤ restrict f g n := by
-  constructor
-  · intro h a b hab
-    exact h _ _ ⟨a, b, rfl, rfl, hab⟩
-  · rintro h _ _ ⟨a, b, rfl, rfl, hab⟩
-    exact h a b hab
-
-theorem restrict_le_iff (f : A → X) (g : B → Y) (n : X → Y → Prop) (s : A → B → Prop) :
-    restrict f g n ≤ s ↔ n ≤ depProd f g s := by
+/-- Restriction is left adjoint to the dependent product (README 1.1). With
+`Relation.map_le_iff_le_bicompl` this is the chain `∐ ⊣ (f, g)^* ⊣ ∏` in the
+model. -/
+theorem gc_bicompl_depProd (f : A → X) (g : B → Y) :
+    GaloisConnection (fun n : X → Y → Prop => Function.bicompl n f g) (depProd f g) := by
+  intro n s
   constructor
   · rintro h _ _ hn a b rfl rfl
     exact h a b hn
   · intro h a b hn
     exact h _ _ hn a b rfl rfl
 
-/-- Possibility `◇_r φ = r ⊙ φ` (README 0.2). -/
-def possibility (r : X → Y → Prop) (φ : Y → Prop) : X → Prop :=
-  fun x => ∃ y, r x y ∧ φ y
+end DepProd
 
-/-- Necessity `□_r φ` (README 2.2). -/
-def necessity (r : X → Y → Prop) (φ : Y → Prop) : X → Prop :=
-  fun x => ∀ y, r x y → φ y
+/-! ### Layer 3: local cartesian closure -/
 
-/-- `◇_{r°} ⊣ □_r` (README 2.2). -/
-theorem possibility_flip_le_iff (r : X → Y → Prop) (ψ : X → Prop) (φ : Y → Prop) :
-    possibility (flip r) ψ ≤ φ ↔ ψ ≤ necessity r φ := by
-  constructor
-  · intro h x hx y hxy
-    exact h y ⟨x, hxy, hx⟩
-  · rintro h y ⟨x, hxy, hx⟩
-    exact h x hx y hxy
+section Closed
 
-/-- Division of `r` by `φ : S → Y`: a restriction followed by a dependent
-product (README 1.3). -/
-def division (r : X → Y → Prop) (φ : S → Y) : X → Prop :=
-  fun x => ∀ s, r x (φ s)
+variable {P Q : Type*}
 
-theorem division_eq_depProd (r : X → Y → Prop) (φ : S → Y) (x : X) :
-    division r φ x ↔
-      depProd (id : X → X) (fun _ : S => PUnit.unit) (restrict id φ r) x PUnit.unit := by
-  constructor
-  · rintro h _ s rfl -
-    exact h s
-  · intro h s
-    exact h x s rfl rfl
-
-/-- The exponential in a hom-preorder of relations (README 3.1). -/
-def exponential (m p : X → Y → Prop) : X → Y → Prop :=
-  fun x y => m x y → p x y
-
-/-- The tabulator of a relation, with its two legs. -/
-abbrev Tab (m : X → Y → Prop) : Type u := {t : X × Y // m t.1 t.2}
-
-/-- README 3.3 in the model: the exponential is the dependent product, along
-the legs of the tabulator of `m`, of the identity exponential of the
-restriction of `p`. -/
-theorem exponential_iff (m p : X → Y → Prop) (x : X) (y : Y) :
-    exponential m p x y ↔
-      depProd (fun t : Tab m => t.1.1) (fun t : Tab m => t.1.2)
-        (fun t t' => t = t' → restrict (fun t : Tab m => t.1.1) (fun t : Tab m => t.1.2) p t t')
-        x y := by
-  sorry
-
-end Rel
-
-/-! ### The order-theoretic core -/
-
-section Order
-
-variable {P Q : Type*} [SemilatticeInf P] [SemilatticeInf Q]
-
-/-- README 3.3. `P` is a hom-preorder `D(x, y)` and `Q` is `D(T, T)` for the
-tabulator `T` of `m = ex u`, where `u` is the loose identity of `T`; `ex`,
-`re`, `pi` are extension, restriction and dependent product along the legs,
-`frob` is Frobenius reciprocity and `h` is the identity exponential of
-README 3.2. The hom-categories of the roadmap are preorders, and the lemma is
-applied to their order quotients. -/
-theorem inf_le_iff_le_pi {ex : Q → P} {re : P → Q} {h : Q → Q} {pi : Q → P} (u : Q)
+/-- README 3.3. `P` is the order quotient of `D(x, y)` and `Q` that of
+`D(T, T)` for the tabulator `T` of `m = ex u`, where `u` is the loose identity
+of `T`; `ex`, `re`, `pi` are extension, restriction and dependent product along
+the legs, `frob` is Frobenius reciprocity and `h` is the identity exponential
+of README 3.2. -/
+theorem inf_le_iff_le_pi [SemilatticeInf P] [SemilatticeInf Q]
+    {ex : Q → P} {re : P → Q} {h : Q → Q} {pi : Q → P} (u : Q)
     (hex : GaloisConnection ex re) (hpi : GaloisConnection re pi)
     (frob : ∀ n : P, ex (u ⊓ re n) = ex u ⊓ n)
     (hu : ∀ a b : Q, a ⊓ u ≤ b ↔ a ≤ h b) (n p : P) :
     ex u ⊓ n ≤ p ↔ n ≤ pi (h (re p)) := by
   rw [← frob, hex (u ⊓ re n) p, inf_comm, hu, hpi n]
 
-/-- README 5.3, the axiom (K) for a right adjoint between Heyting algebras. -/
-theorem box_himp_le {H K : Type*} [HeytingAlgebra H] [HeytingAlgebra K] {dia : K → H}
-    {box : H → K} (gc : GaloisConnection dia box) (φ ψ : H) :
-    box (φ ⇨ ψ) ≤ box φ ⇨ box ψ := by
-  sorry
+/-- README 3.4: a right adjoint `re` whose left adjoint `ex` satisfies
+Frobenius reciprocity preserves Heyting implication. -/
+theorem map_himp_of_frobenius [GeneralizedHeytingAlgebra P] [GeneralizedHeytingAlgebra Q]
+    {ex : Q → P} {re : P → Q} (gc : GaloisConnection ex re)
+    (frob : ∀ (n : Q) (m : P), ex (n ⊓ re m) = ex n ⊓ m) (m p : P) :
+    re (m ⇨ p) = re m ⇨ re p :=
+  eq_of_forall_le_iff fun n => by
+    rw [← gc n (m ⇨ p), le_himp_iff, le_himp_iff, ← frob, gc (n ⊓ re m) p]
 
-end Order
+end Closed
+
+/-! ### Layer 5: modal axioms (README 5.3) -/
+
+section Modal
+
+variable {H K : Type*} [GeneralizedHeytingAlgebra H] [GeneralizedHeytingAlgebra K]
+  {l : K → H} {u : H → K}
+
+/-- README 5.3 (2), the axiom (K): `□ (φ ⊃ ψ) ≤ □ φ ⊃ □ ψ` for a right
+adjoint `□`. -/
+theorem u_himp_le (gc : GaloisConnection l u) (φ ψ : H) : u (φ ⇨ ψ) ≤ u φ ⇨ u ψ := by
+  rw [le_himp_iff, ← gc.u_inf]
+  exact gc.monotone_u himp_inf_le
+
+/-- README 5.3: `◇ (φ ∧ □ ψ) ≤ ◇ φ ∧ ψ` for an adjoint pair `◇ ⊣ □`. -/
+theorem l_inf_u_le (gc : GaloisConnection l u) (φ : K) (ψ : H) : l (φ ⊓ u ψ) ≤ l φ ⊓ ψ :=
+  le_inf (gc.monotone_l inf_le_left) ((gc.monotone_l inf_le_right).trans (gc.l_u_le ψ))
+
+end Modal
 
 end TauCetiRoadmap.DoubleCategoricalQuantification

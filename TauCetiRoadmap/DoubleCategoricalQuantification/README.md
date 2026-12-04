@@ -1,10 +1,11 @@
 # Roadmap: quantification and modality in double categories of relations
 
-**Summary.** Formalize Lambert's *Quantification in double-categorical database schemas*
-[La26]. In an equipment, restriction of loose arrows along a pair of tight arrows is
-substitution and its left adjoint, extension, is existential quantification. The paper asks in
-addition for right adjoints to restriction, *dependent products*, and shows what they give in a
-double category of relations `D`:
+**Summary.** Build right adjoints to restriction in an equipment, and derive the universal
+quantifiers, necessity operators, exponentials and first-order logic that they give in a double
+category of relations. In an equipment, restriction of loose arrows along a pair of tight
+arrows is substitution and its left adjoint, extension, is existential quantification. A right
+adjoint to restriction is a *dependent product*, and in a double category of relations `D`
+that has them:
 
 - relational division, the query "all `x` related to every element of a list", is a
   restriction followed by a dependent product;
@@ -18,6 +19,9 @@ double category of relations `D`:
 - consequently the source–target functor of `D` is a regular, coherent or first-order fibration
   in the sense of Jacobs, according to the structure assumed, and `D` interprets first-order
   logic, the modal axiom (K) and the description logic of attributive concept languages.
+
+The results are those of Lambert [La26]; where a statement or proof here differs from the
+source, the subsection says how.
 
 The roadmap is the last of a chain. Pseudo double categories, restriction, extension and the
 model of relations between types come from [Equipments](../Equipments/README.md). Cartesian and
@@ -64,8 +68,9 @@ stated at that generality.
 
 **Double ologs.** A *double olog* is a small double category of relations
 (DoubleCategoriesOfRelations 5.1); [La26] adds that it is finitely presented. No definition or
-theorem of [La26] uses smallness or a presentation, and the model `RelDbl` of relations between types is not small. The roadmap therefore states
-everything for double categories of relations and uses the adjectives of [La26] for the
+theorem of [La26] uses smallness or a presentation, and the model `RelDbl` of relations
+between types is not small. The roadmap therefore states everything for double categories of
+relations and uses the adjectives of [La26] for the
 additional structure: a *`∏`-double category of relations* (1.2) is what [La26] calls a
 `∏`-double olog when it is small, and an *FOML double category of relations* (5.2) is an FOML
 double olog when it is small.
@@ -97,13 +102,21 @@ loose identity of the tabulator along its legs in exchanged order; 2.2 proves `r
 4.1. A predicate on `X` in `RelDbl` is a relation `X → PUnit → Prop`, identified with a subset
 of `X`.
 
-**Running example.** Several Checks use the following relation `R` between a three-element type
-of shops and a three-element type of ingredients, and the list `S`:
+**Running example.** Several Checks use the relation `R` of divisibility, `R x y ↔ x ∣ y`,
+between the four-element type `X₀ = {1, 2, 3, 5}` and the three-element type `Y₀ = {4, 6, 9}`,
+and the subset `S` of `Y₀`:
 
 ```text
-R = { (Arcadia, toe), (Arcadia, wheat), (Arcadia, salts),
-      (Elgrim, toe),  (Elgrim, wheat),  (Phial, wheat) }          S = {wheat, toe}
+R = { (1, 4), (1, 6), (1, 9), (2, 4), (2, 6), (3, 6), (3, 9) }          S = {4, 6}
 ```
+
+The element `1` is related to everything, `2` to exactly the elements of `S`, `3` to one
+element of `S` and one outside it, and `5` to nothing.
+
+**Names.** Names in code font that are not Mathlib or Tau Ceti declarations are proposed names.
+`Suggested.lean` declares `depProd`, `gc_bicompl_depProd`, `u_le_of_le_l`,
+`u_le_u_u_of_l_l_le`, `inf_le_iff_le_pi`, `map_himp_of_frobenius`, `u_himp_le` and
+`l_inf_u_le`; the subsections that they belong to name them.
 
 ## Layer 0: predicates, possibility and adjoint modalities
 
@@ -171,8 +184,10 @@ needs neither cartesian structure nor `φ` monic.
 
 **Checks.**
 
-- In `RelDbl`, `◇_r φ = {x | ∃ y, r x y ∧ y ∈ φ}`.
-- For the running example, `◇_R S` is all three shops.
+- In `RelDbl`, `◇_r φ = {x | ∃ y, r x y ∧ y ∈ φ}`. With the relation written as a subset of
+  the product this is Mathlib's `SetRel.preimage r φ`, and `◇_{r ⊙ s} ≅ ◇_s ⋙ ◇_r` is
+  `SetRel.preimage_comp`.
+- For the running example, `◇_R S = {1, 2, 3}`: `5` divides no element of `S`.
 - In the double category of spans in `Type`, `◇_r` applied to the predicate of `φ : S → Y` is
   the span `X ← {(e, s) | tgt e = φ s} → PUnit`, where `e` ranges over the apex of `r`.
 
@@ -206,8 +221,8 @@ In a flat equipment the adjunction is the two-way rule `∐_{𝟙,h} m ≤ n ↔
 **Checks.**
 
 - In `RelDbl`, `∃_Z m = {x | ∃ z, m x z}`, and `φ ⊙ (!_Z)^* = {(x, z) | x ∈ φ}`.
-- For the running example, `∃` applied to `R` is all three shops, and applied to the converse
-  of `R` is all three ingredients.
+- For the running example, `∃` applied to `R` is `{1, 2, 3}`, and applied to the converse of
+  `R` is all of `Y₀`.
 
 *Needs:* Equipments 2.3, 3.4.
 *Reference:* [La26, Discussion 5.4]; [Sh, Theorem 4.1 and §5].
@@ -233,6 +248,8 @@ The source states the second inequality of (2) as `□ □ ≤ □`; that inequa
 **API.**
 
 - The structure of an adjoint modality, and uniqueness of `□` up to unique isomorphism.
+- The order-theoretic form of (2) for a Galois connection on a preorder, to which the flat case
+  reduces: `u_le_of_le_l` and `u_le_u_u_of_l_l_le` of `Suggested.lean`.
 - The monad on `Pred x` of a preorder `r` in a general equipment, with unit and multiplication
   induced by the cells `U_x ⇒ r` and `r ⊙ r ⇒ r` of a monoid in the loose bicategory, and the
   comonad structure on `□`.
@@ -241,7 +258,7 @@ The source states the second inequality of (2) as `□ □ ≤ □`; that inequa
 
 - In `RelDbl` every `r` has an adjoint modality, `□ φ = {y | ∀ x, r x y → x ∈ φ}`.
 - In `RelDbl` with `r` the order `≤` on `ℕ`: `◇_r {0} = {0}`, `□ {0} = {0}` and `□ {1} = ∅`,
-  the last because `0 ≤ 1` and `0 ∉ {1}`.
+  the last because `0 ≤ y` for every `y` and `0 ∉ {1}`.
 - Symmetry of `r` is not used in (3): in `RelDbl` with `r` the order `≤` on `ℕ`,
   `φ ≤ □ ◇_r φ` and `◇_r □ ψ ≤ ψ` hold for all `φ`, `ψ`.
 
@@ -254,8 +271,8 @@ The source states the second inequality of (2) as `□ □ ≤ □`; that inequa
 - `RelDbl`: all of 0.1–0.4, with the formulas of the Checks proved as `Iff` statements about
   relations.
 - The double category of spans in a category with pullbacks and a terminal object: 0.1–0.3.
-- The running example: the three existential queries of the figure in [La26, §4], `∃` of `R`,
-  `∃` of the converse of `R`, and `◇_R S`.
+- The running example: the three existential queries `∃` of `R`, `∃` of the converse of `R`,
+  and `◇_R S`; compare the figure in [La26, §4].
 
 ### Dependencies
 
@@ -301,8 +318,12 @@ consequence.
 **Checks.**
 
 - `RelDbl` has dependent products:
-  `∏_{f,g} s = {(x, y) | ∀ a b, f a = x → g b = y → s a b}`.
-- In `RelDbl`, on predicates `∏_f ψ = Set.kernImage f ψ = {y | ∀ a, f a = y → a ∈ ψ}`, and for
+  `∏_{f,g} s = {(x, y) | ∀ a b, f a = x → g b = y → s a b}`. In Mathlib's terms restriction
+  `(f, g)^* n` is `Function.bicompl n f g`, extension `∐_{f,g} m` is `Relation.Map m f g`, and
+  `∐_{f,g} ⊣ (f, g)^*` is `Relation.map_le_iff_le_bicompl`; the dependent product is `depProd`
+  of `Suggested.lean`, and `(f, g)^* ⊣ ∏_{f,g}` is `gc_bicompl_depProd` there.
+- In `RelDbl`, on predicates `∏_f ψ = Set.kernImage f ψ = {y | ∀ a, f a = y → a ∈ ψ}`, with
+  `∐_f ⊣ f^* ⊣ ∏_f` given by `Set.image_preimage` and `Set.preimage_kernImage`, and for
   `m : X ⇸ Y`, `∏_{𝟙,!_Y} m = {x | ∀ y, m x y}`.
 - The double category of spans in `Type` has dependent products: `D(X, Y)` is the slice of
   `Type` over `X × Y`, restriction is pullback, and `∏_{f,g}` is the dependent product of
@@ -353,12 +374,10 @@ satisfy Beck–Chevalley for every pair of pullback squares. The proof is
 CartesianDoubleCategories 3.2 (3) and 3.3 followed by the mate theorem. The tight category is
 not assumed to have pullbacks; the condition quantifies over the squares that are pullbacks.
 
-[La26, Lemma 7.1] states the last result without the word unit-pure, deriving unit-purity from
-discreteness by [HN, Lemma 4.1.9]. That lemma concerns equipments that are locally posetal in
-the sense of Hoshino and Nasu, which is flatness together with unit-purity
-(DoubleCategoriesOfRelations 0.1, 1.5); for the flat double categories of relations of this
-roadmap unit-purity is a hypothesis, satisfied whenever there is a subobject comprehension
-scheme (DoubleCategoriesOfRelations 2.3).
+[La26, Lemma 7.1] states the last result without the hypothesis of unit-purity, deriving it
+from discreteness by [HN, Lemma 4.1.9], which concerns equipments that are flat and unit-pure
+(DoubleCategoriesOfRelations 1.5); here unit-purity is a hypothesis, which holds whenever
+there is a subobject comprehension scheme (DoubleCategoriesOfRelations 2.3).
 
 **API.**
 
@@ -387,7 +406,7 @@ scheme (DoubleCategoriesOfRelations 2.3).
 DoubleCategoriesOfRelations 1.5, 2.3; LogicFibrations 2.2, 2.3; Mathlib `mateEquiv`,
 `conjugateEquiv`, `IsPullback`.
 *Reference:* [La26, Definition 6.3, Remark 6.4, Lemma 7.1, Remark 7.2, Example 7.3];
-[Al, §5.2, Proposition 5.2.3], which [La26] cites as Lemma 5.2.3; [HN, Lemma 4.1.9];
+[Al, §5.2, Proposition 5.2.3]; [HN, Lemma 4.1.9];
 [Ja, §1.9].
 
 ### 1.3 Relational division
@@ -416,10 +435,10 @@ a restriction followed by a dependent product, the universal counterpart of
 
 - In `RelDbl`, `r ÷ φ = {x | ∀ s, r x (φ s)}`. This is Codd's division of `r` by the unary
   relation `Set.range φ`.
-- For the running example with `φ` the inclusion of `S`: `R ÷ φ = {Arcadia, Elgrim}`, the
-  shops stocking every ingredient on the list.
-- For the running example, `∏_{𝟙,!} R = {Arcadia}` and `∏_{𝟙,!} R° = {wheat}`: the shops
-  stocking every ingredient, and the ingredients stocked by every shop.
+- For the running example with `φ` the inclusion of `S`: `R ÷ φ = {1, 2}`, the elements
+  dividing every element of `S`.
+- For the running example, `∏_{𝟙,!} R = {1}`, the elements dividing every element of `Y₀`, and
+  `∏_{𝟙,!} R° = ∅`, because `5` divides no element of `Y₀`.
 - In `RelDbl` with `s` empty, `r ÷ φ = ⊤` and `◇_r φ̂ = ⊥`, so the inequality
   `r ÷ φ ≤ ◇_r φ̂` requires the cover hypothesis.
 
@@ -467,8 +486,9 @@ the predicate of an arrow (0.1).
 ### Examples
 
 - `RelDbl` with the formula of 1.1, proved by exhibiting the two-way rule.
-- The running example: all six queries of the figure in [La26, §4]. The existential three are in
-  Layer 0; the universal two are the third Check of 1.3; necessity is 2.2.
+- The running example: the two universal queries of the third Check of 1.3 and the division of
+  the second, beside the existential three of Layer 0 and necessity in 2.2; compare the figure
+  in [La26, §4].
 - [La26, Example 7.3] as the third Check of 1.2.
 
 ### Dependencies
@@ -546,9 +566,13 @@ tabulator of `r°` is the operator `□_r†` above.
 **Checks.**
 
 - In `RelDbl`, `□_r φ = {x | ∀ y, r x y → y ∈ φ}` and `□_r† ψ = {y | ∀ x, r x y → x ∈ ψ}`.
-- For the running example, `□_R S = {Elgrim, Phial}`: the shops all of whose ingredients are
-  on the list. Compare `R ÷ S = {Arcadia, Elgrim}` (1.3): division quantifies over the list,
-  necessity over the stock.
+  With the relation written as a subset of the product, `□_r` is Mathlib's `SetRel.core r`,
+  `◇_{r°}` is `SetRel.image r`, the adjunction `◇_{r°} ⊣ □_r` is `SetRel.image_core_gc`, and
+  the API bullets on `∧`, `⊤` and composites are `SetRel.core_inter`, `SetRel.core_univ` and
+  `SetRel.core_comp`.
+- For the running example, `□_R S = {2, 5}`: the elements all of whose multiples in `Y₀` lie in
+  `S`, which holds of `5` vacuously. Compare `R ÷ S = {1, 2}` (1.3): division quantifies over
+  `S`, necessity over the elements related to `x`.
 - In `RelDbl`, `□_r ⊤ = ⊤`, and `□_r ⊥ = {x | ¬ ∃ y, r x y}`.
 
 *Needs:* 2.1, 1.1; DoubleCategoriesOfRelations 1.2, 2.1, 4.1; Mathlib `Adjunction.comp`.
@@ -581,7 +605,7 @@ Let `D` be a double category of relations with strong tabulators and dependent p
 ### Examples
 
 - `RelDbl`: the four operators, with the formulas above.
-- The running example: the necessity query of the figure in [La26, §4].
+- The running example: the necessity query `□_R S`; compare the figure in [La26, §4].
 - A Kripke frame `(W, r)` is an object of `RelDbl` with a loose endomorphism; a valuation of a
   propositional letter is a predicate on `W`, and `◇_r`, `□_r` are the Kripke semantics of the
   modal operators.
@@ -696,6 +720,7 @@ closed. Lambert writes `m^*(n)` for `(d, c)^* n`, `∐_m` and `∏_m` for `∐_{
 - The order-theoretic core as a lemma about Galois connections between meet-semilattices:
   given `ex ⊣ re ⊣ pi`, an element `u` with `ex (u ⊓ re n) = ex u ⊓ n` for all `n`, and a
   right adjoint `h` of `− ⊓ u`, the map `p ↦ pi (h (re p))` is right adjoint to `ex u ⊓ −`.
+  This is `inf_le_iff_le_pi` of `Suggested.lean`.
 - Consistency: in a unit-pure `D`, where the tabulator of `U_x` is `(𝟙, 𝟙) : x ⟶ x × x`
   (CartesianDoubleCategories 2.3), the formula for `m = U_x` returns `U_x ⊃ p` of 3.2.
 
@@ -727,6 +752,13 @@ is invertible. The proof is the standard one from Frobenius reciprocity for `∐
 `n ↦ m ∧ ∐_{f,g} n` and `n ↦ ∐_{f,g} ((f, g)^* m ∧ n)`, which are isomorphic. The source
 attributes the preservation to Beck–Chevalley; the condition that it is equivalent to is
 Frobenius reciprocity (LogicFibrations 2.5).
+
+**API.**
+
+- The comparison cell and its invertibility.
+- The order-theoretic form, for a Galois connection `ex ⊣ re` between generalized Heyting
+  algebras with `ex (n ⊓ re m) = ex n ⊓ m`: `re (m ⇨ p) = re m ⇨ re p`. This is
+  `map_himp_of_frobenius` of `Suggested.lean`.
 
 **Checks.**
 
@@ -769,13 +801,13 @@ define *negation* `¬ p := p ⊃ ⊥` on each `D(x, y)`.
 **Checks.**
 
 - In `RelDbl`, `¬ p = {(x, y) | ¬ p x y}`.
-- The two queries of [La26, Example 12.5] on the running example, with
-  `e : PUnit → Ingredient` the element `salts`: `(𝟙, e)^* (¬ R) = {Elgrim, Phial}`, the shops
-  that do not stock it, and `(𝟙, e)^* (¬ R) ≅ ¬ ((𝟙, e)^* R)`; and `R ⊙ ¬ ê`, which is
-  `◇_R (¬ ê)`, is all three shops, the shops stocking some other ingredient.
-- For the running example, with `t` the element `toe`:
-  `(𝟙, t)^* R ∧ ¬ ((𝟙, e)^* R) = {Elgrim}` and `(𝟙, t)^* R ∨ (𝟙, e)^* R = {Arcadia, Elgrim}`,
-  the conjunctive and disjunctive queries of [La26, Examples 12.5 and 12.6].
+- For the running example, with `e : PUnit → Y₀` the element `9`:
+  `(𝟙, e)^* (¬ R) = {2, 5}`, the elements that do not divide `9`, and
+  `(𝟙, e)^* (¬ R) ≅ ¬ ((𝟙, e)^* R)`; and `R ⊙ ¬ ê`, which is `◇_R (¬ ê)`, is `{1, 2, 3}`, the
+  elements dividing some element other than `9`.
+- For the running example, with `t` the element `4`:
+  `(𝟙, t)^* R ∧ ¬ ((𝟙, e)^* R) = {2}` and `(𝟙, t)^* R ∨ (𝟙, e)^* R = {1, 2, 3}`. Compare the
+  queries of [La26, Examples 12.5 and 12.6].
 - `¬ ¬ p ≅ p` is not a law: in the flat cartesian equipment with one object, one tight arrow
   and loose arrows the elements of the three-element chain `0 < h < 1` with `⊙ = ∧`, which is
   locally cartesian closed with local initial object `0`, `¬ h = 0` and `¬ ¬ h = 1`.
@@ -866,14 +898,11 @@ The sixth step uses the identity `Δ ≫ (∇ × 𝟙) = (Δ + Δ) ≫ γ` of 4.
 companions and `γ_! ⊙ γ^* ≅ U`, which holds because `γ` is invertible:
 `Δ_! ⊙ (∇ × 𝟙)_! ⊙ γ^* ≅ (Δ + Δ)_! ⊙ γ_! ⊙ γ^* ≅ (Δ + Δ)_!`, and dually on the right.
 
-The proof printed in [La26] reaches the same seventh line through the interchanger `δ`: it
-replaces `(∇ × 𝟙)_! ⊙ γ^*` by `δ^*` and then moves `δ` past the diagonals on the ground that
-`δ` is invertible. By the second Check of 4.2 `δ` is not invertible, and the first of these
-steps fails (second Check below); the route above does not mention `δ`. The printed proof also
-writes `(m + q)` throughout where `(m × q)` is meant and contains a stray `= Δ^*`. The same
-chain proves the binary statement, with globular isomorphisms, in every cartesian and
-cocartesian equipment that is globally distributive and satisfies Frobenius reciprocity for
-`∐_{∇,∇}`; state it at that generality and deduce the case of double categories of relations.
+The proof printed in [La26, Theorem 13.2] replaces `(∇ × 𝟙)_! ⊙ γ^*` by `δ^*` and treats the
+interchanger `δ` as invertible, which it is not (second Check of 4.2); the chain above uses
+only the invertibility of `γ`. The same chain proves the binary statement, with globular
+isomorphisms, in every cartesian and cocartesian equipment that is globally distributive and
+satisfies Frobenius reciprocity for `∐_{∇,∇}`; state it at that generality and deduce the case of double categories of relations.
 The nullary statement in a double category of relations is
 `m ∧ ∐_{¡,¡} U_∅ ≅ ∐_{¡,¡} ((¡, ¡)^* m ∧ U_∅) ≤ ∐_{¡,¡} U_∅`,
 by Frobenius reciprocity and monotonicity.
@@ -886,7 +915,7 @@ by Frobenius reciprocity and monotonicity.
 **Checks.**
 
 - In `RelDbl` the two sides are `{(x, y) | m x y ∧ (p x y ∨ q x y)}`.
-- The step `(∇ × 𝟙)_! ⊙ γ^* ≅ δ^*` of the printed proof fails in `RelDbl` for
+- `(∇ × 𝟙)_! ⊙ γ^* ≅ δ^*` fails in `RelDbl` for
   `x = y = z = PUnit`: the left side relates each of the four points of `(x + x) × (y + z)` to
   a point of `(x × y) + (x × z)`, and `δ^*` relates only the two points in the image of `δ`.
 
@@ -920,7 +949,7 @@ is used here.
 ### Examples
 
 - `RelDbl`: negation, global and local distributivity.
-- The running example: the three compound queries of 4.1.
+- The running example: the compound queries of the second and third Checks of 4.1.
 - Relations between finite types, the full sub-double category of `RelDbl` on the finite
   types, form a globally distributive cocartesian double category of relations.
 
@@ -1022,6 +1051,9 @@ adjoint, in particular `□_r` of 2.2. Prove, for predicates `φ`, `ψ` on `y`:
 Dually, for a left adjoint `◇` in a cocartesian equipment, `◇ (φ ∨ ψ) ≅ ◇ φ ∨ ◇ ψ` and
 `◇ ⊥ ≅ ⊥`; and for an adjoint pair `◇ ⊣ □`, `◇ (φ ∧ □ ψ) ≤ ◇ φ ∧ ψ`.
 
+In a flat equipment (2) and the last inequality are, on order quotients, `u_himp_le` and
+`l_inf_u_le` of `Suggested.lean`.
+
 Assemble: in an FOML double category of relations, for every loose endomorphism `r : x ⇸ x`
 the operator `□_r` on `Pred x` satisfies (1)–(3); it also satisfies T and 4 when `r` is a
 preorder, and B when `r` is moreover symmetric (2.3).
@@ -1082,12 +1114,12 @@ Prove:
 
 **Checks.**
 
-- For the running example on the disjoint union `X` of shops and ingredients, with role
-  `stocks` interpreted as `R` and atomic concept `Listed` as `S`: `⟦∃ stocks.Listed⟧` is all
-  three shops, `⟦∀ stocks.Listed⟧` is `{Elgrim, Phial}` together with all three ingredients,
-  which stock nothing, and `⟦∃ stocks.⊤ ⊓ ∀ stocks.Listed⟧ = {Elgrim, Phial}`.
-- `∀ R.C ⊑ ∃ R.C` is not valid: in the running example it fails at every ingredient, which
-  stocks nothing.
+- For the running example on the disjoint union `X = X₀ ⊔ Y₀`, with a role `ρ` interpreted as
+  `R`, which relates no element of `Y₀` to anything, and an atomic concept `Listed` interpreted
+  as `S`: `⟦∃ ρ.Listed⟧ = {1, 2, 3}`, `⟦∀ ρ.Listed⟧` is `{2, 5}` together with all of `Y₀`,
+  and `⟦∃ ρ.⊤ ⊓ ∀ ρ.Listed⟧ = {2}`.
+- `∀ R.C ⊑ ∃ R.C` is not valid: in the running example with `C = Listed` it fails at `5` and
+  at every element of `Y₀`, which are related to nothing.
 
 *Needs:* 5.2, 5.3, 4.1, 2.2, 0.1.
 *Reference:* [La26, Definitions 14.4 and 14.5, Remark 14.6]; Baader et al. [BCMNP].
@@ -1119,7 +1151,8 @@ Layer 5 needs Layers 0–4 and LogicFibrations Layers 1–4 and 6.5.
 
 The implementation belongs in `TauCeti/CategoryTheory/DoubleCategory/Quantification/`, with the
 relation model in `TauCeti/CategoryTheory/DoubleCategory/Examples/`. Names in `Suggested.lean`
-illustrate interfaces and are not mandated spellings.
+illustrate interfaces and are not mandated spellings. The model uses Mathlib's operators on
+relations listed in the supplier contract and adds to them only the dependent product.
 
 This roadmap owns: predicates of an equipment and the possibility operators; adjoint
 modalities; dependent products, their Beck–Chevalley condition and `∏`-double categories of
@@ -1143,11 +1176,6 @@ arbitrary loose `r`, is DoubleCategoriesOfRelations Layer 4; this roadmap assume
 adjoints to restriction, obtains the right adjoints of Layer 2 from tabulators, and records
 the comparison with division in 1.1, 1.3 and 2.2.
 
-Correspondence with the numbered items of [La26], by section: §5 is 0.1–0.3; §6 is 1.1–1.4;
-§7 is 1.2 and 5.1; §8 is 0.4 and Layer 2; §9 is 3.1; §10 is supplied, with Corollary 10.5 in
-5.1; §11 is 3.2–3.4 and 5.1; §12 is 4.1; §13 is 4.2–4.4 and 5.2; §14 is 5.2–5.4. Sections 1–4
-are the introduction and the worked example, which appear here as the running example.
-
 ## Exact supplier contracts
 
 ### From Mathlib
@@ -1157,19 +1185,32 @@ are the introduction and the worked example, which appear here as the running ex
   uniqueness of adjoints; `Adjunction/Mates.lean` supplies `mateEquiv` and `conjugateEquiv`;
   `Adjunction/Comma.lean` supplies `adjunctionOfCostructuredArrowTerminals` and
   `isLeftAdjoint_iff_hasTerminal_costructuredArrow`, used in 1.1.
-- `Mathlib/Order/GaloisConnection/Basic.lean` supplies `GaloisConnection` with `l_sup` and
-  `u_inf`; `Mathlib/Order/Closure.lean` supplies `ClosureOperator`;
+- `Mathlib/Order/GaloisConnection/Defs.lean` supplies `GaloisConnection`, with
+  `GaloisConnection.monotone_u` and `GaloisConnection.compose`;
+  `Mathlib/Order/GaloisConnection/Basic.lean` supplies `GaloisConnection.l_sup` and
+  `GaloisConnection.u_inf`; `Mathlib/Order/Closure.lean` supplies `ClosureOperator`;
   `Mathlib/Order/Heyting/Basic.lean` supplies `HeytingAlgebra` and `himp`, used for the order
   quotients of flat hom-categories.
 - `Mathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Defs.lean` supplies `IsPullback`;
   `Mathlib/CategoryTheory/Limits/Shapes/StrictInitial.lean` supplies
   `HasStrictInitialObjects`; `Mathlib/CategoryTheory/Distributive/Cartesian.lean` supplies
   `IsCartesianDistributive`, used in 4.2.
-- `Mathlib/Data/Set/Lattice/Image.lean` supplies `Set.kernImage`, the value of `∏_f` on
-  predicates of `RelDbl`.
+- `Mathlib/Basic/Rel.lean` supplies, for a relation `R : SetRel α β` given as a subset of
+  `α × β`: `SetRel.inv`, `SetRel.comp`, `SetRel.preimage` (the value of `◇_r` in `RelDbl`),
+  `SetRel.image` (the value of `◇_{r°}`), `SetRel.core` (the value of `□_r`),
+  `SetRel.image_subset_iff` and `SetRel.image_core_gc` (the adjunction `◇_{r°} ⊣ □_r`),
+  `SetRel.preimage_comp`, `SetRel.preimage_union`, `SetRel.core_comp`, `SetRel.core_inter` and
+  `SetRel.core_univ`.
+- `Mathlib/Logic/Relation.lean` supplies `Relation.Map`, the value of `∐_{f,g}` in `RelDbl`,
+  and `Relation.map_le_iff_le_bicompl`, the adjunction `∐_{f,g} ⊣ (f, g)^*`;
+  `Mathlib/Logic/Function/Defs.lean` supplies `Function.bicompl`, the value of `(f, g)^*`.
+- `Mathlib/Data/Set/Operations.lean` supplies `Set.kernImage`, the value of `∏_f` on
+  predicates of `RelDbl`; `Mathlib/Data/Set/Lattice/Image.lean` supplies `Set.image_preimage`
+  and `Set.preimage_kernImage`, the adjunctions `∐_f ⊣ f^* ⊣ ∏_f` on predicates.
 
-Mathlib has no double categories, no modal operators on relations beyond `Set.image`,
-`Set.preimage` and `Set.kernImage`, and no description logic.
+Beyond these Mathlib has no right adjoint to `Function.bicompl`, which is the dependent product
+`∏_{f,g}` on relations, no division of relations, no double categories and no description
+logic.
 
 ### From Equipments
 
