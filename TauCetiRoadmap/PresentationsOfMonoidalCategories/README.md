@@ -483,11 +483,11 @@ The analogue of 1.4. The statements and proofs are this roadmap's own.
   hexagons, and `HexF` and `HexR` on simples are the indexed hexagons of the Conventions.
 - **Consequence for data.** Take `S(G)` as in 1.4.
   - If `hexagon_forward` holds at `(a, b, v)` for all `a b` and `v ∈ G`, then it holds at
-    `(a, b, c)` for `c ∈ S(G)`, through `HexF a b (d ⊗ v)`. The same holds with the generator in
-    the second slot. Lean: `PreRSymbols.hexagonForwardAt_of_generators`.
+    `(a, b, c)` for `c ∈ S(G)`, through `HexF a b (s ⊗ v)` with `s ∈ S(G)`. The same holds with
+    the generator in the second slot. Lean: `PreRSymbols.hexagonForwardAt_of_generators`.
   - If `hexagon_reverse` holds at `(v, b, c)` for all `b c` and `v ∈ G`, then it holds at
-    `(a, b, c)` for `a ∈ S(G)`, through `HexR (d ⊗ v) b c`. The same holds with the generator in
-    the second slot. Lean: `PreRSymbols.hexagonReverseAt_of_generators`.
+    `(a, b, c)` for `a ∈ S(G)`, through `HexR (s ⊗ v) b c` with `s ∈ S(G)`. The same holds with
+    the generator in the second slot. Lean: `PreRSymbols.hexagonReverseAt_of_generators`.
   - The indices `d` and `g` of the Conventions are always arbitrary.
   - If `u ∉ S(G)`, the unit instances also need `R^{au}_a = R^{ua}_a = 1`.
   - `RSymbols.ofGenerators G` (proposed name) packages this.
