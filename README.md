@@ -1114,8 +1114,9 @@ work on and claim it. This is powered by the
    pick the roadmap area and list the specific targets you mean to take (keep the scope as
    narrow as you can, so the rest stays open for others). Opening the issue claims it: the bot
    assigns it to you, moves it to *Claimed* on the board until the form's **Claim expiry** (a
-   date or a duration; 30 days if blank), and confirms with a comment. If no confirmation
-   appears, comment `claim` on the issue. Filing it through the API works as well as the web
+   date or a duration; 30 days if blank), and confirms with a comment. Wait for that
+   confirmation; if none appears, comment `claim`, or `claim <the same date or duration>` if you
+   chose a custom expiry. Filing it through the API works as well as the web
    form: title the issue `[Intention]: ...` and the `intention` label is applied for you, so no
    repository permissions are needed; a `### Claim expiry` section in the body sets the expiry.
 2. **It expires.** Claims carry a time-to-live (30 days by default, 90 days max) and are

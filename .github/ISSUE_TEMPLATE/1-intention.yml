@@ -10,9 +10,10 @@ body:
         contributors and worker agents don't duplicate it.
 
         Opening this issue claims it for you on the Tau Ceti board until the **Claim expiry**
-        below; the bot confirms with a comment, and the claim auto-releases when it expires.
-        Afterwards, comment `claim` to renew (e.g. `claim 3 weeks`) or `disclaim` to release it.
-        Keep the scope as specific as you reasonably can.
+        below, and the claim auto-releases when it expires. Wait for the bot's confirmation; if
+        none appears, comment `claim`, or `claim <the same date or duration>` if you chose a
+        custom expiry. Afterwards, comment `claim` to renew (e.g. `claim 3 weeks`) or `disclaim`
+        to release it. Keep the scope as specific as you reasonably can.
   - type: dropdown
     id: area
     attributes:
