@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Crystalline representations and value-field modules over Kummer charts: target signatures
+# Crystalline representations and quasi-Kisin modules over Kummer charts: target signatures
 
 This file is not the roadmap. The definitive document for this folder is `README.md`. This file
 states the roadmap's headline theorems against the pinned Mathlib and Tau Ceti. None of them is
@@ -16,7 +16,7 @@ Tau Ceti has, at the pins, the action of `Gal(ℚ̄_p/ℚ_p)` on `ℂ_p` by cont
 of the laws of an action) or on the tilt of its integers, Colmez's rings `A_max`, `B⁺` and
 `B_max` with their Frobenius and Galois actions, the period `t`, or anything built on them:
 auxiliary B_max-admissibility, Hodge–Tate jumps, the linear Frobenius, crystalline
-cocycles, charts and value-field modules. The imported crystalline predicate instead uses
+cocycles, charts and quasi-Kisin modules. The imported crystalline predicate instead uses
 the B_cris comparison map of PadicPeriodRings §4.3; its definition needs neither
 finite ℚ_p-dimension nor a chosen additional coefficient field.
 
@@ -33,7 +33,7 @@ finite ℚ_p-dimension nor a chosen additional coefficient field.
 * The rank of the crystalline cocycles (4.2 (a)): it needs `B_max`, the group `Z_f(T)` and the
   Hodge–Tate jumps of 3.1.
 * The frame theorem for a period matrix (5.4), the radius lemma (5.5) and the frame theorem for
-  value-field modules (5.8): they need `B⁺`, `A_max`, the ring `S_B` of a chart (2.1) and the
+  quasi-Kisin modules (5.8): they need `B⁺`, `A_max`, the ring `S_B` of a chart (2.1) and the
   modules `M(L)` and `N(L)` of 5.6.
 * The limit theorem (6.2 (c)) and the local conditions at limits of traces (6.4): they need
   the auxiliary `B_max`-admissibility predicates of §3.1 and, for 6.4, the local conditions of

@@ -360,10 +360,10 @@ library and from other roadmaps.
 - [**p-adic comparison for the cohomology of functors on test rings**](PadicComparisonForFunctorCohomology/README.md):
   the p-adic comparison statements that the route proves for its own cohomology in place of the
   primitive, crystalline and Hodge–Tate comparison theorems.
-- [**Crystalline representations and value-field modules over Kummer charts**](CrystallineRepresentationsAndKisinModules/README.md):
+- [**Crystalline representations and quasi-Kisin modules over Kummer charts**](CrystallineRepresentationsAndKisinModules/README.md):
   the p-adic Hodge theory used: the crystalline predicate of PadicPeriodRings and its B_max
   criterion, Mathlib's de Rham rings and the maximal period rings supplied by PadicPeriodRings,
-  value-field modules over Kummer charts and frames, the limit theorem for crystalline
+  quasi-Kisin modules over Kummer charts and frames, the limit theorem for crystalline
   representations, Bloch–Kato-type local conditions, Hodge–Tate cocharacters.
 - [**Abelian schemes with theta structures and their cohomology**](AbelianSchemesWithThetaStructuresAndTheirCohomology/README.md):
   moduli of abelian varieties as used: abelian schemes and isogenies, line bundles and theta
