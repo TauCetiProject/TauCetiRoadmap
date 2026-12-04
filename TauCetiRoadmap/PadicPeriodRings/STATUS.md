@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"PadicPeriodRings","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+# Status: PadicPeriodRings
+
+This file documents the status of the PadicPeriodRings roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The finite-`K` theory of `ℂ_p` is well under way. The Galois action, Ax–Sen–Tate and Tate's degree-zero calculation are proved. Tate's `H¹` calculation, the normalized-trace splittings and the de Rham period `t` are not. The divided-power envelope behind `A_cris` exists, along with its completion and `log[ε]`, but without its universal properties. The general-base Tate–Sen theorem (Section 2) and the period rings and functors of Section 4 have not begun.
+
+### Named results
+
+- **The Ax–Sen–Tate theorem** — for `K` finite over `ℚ_p`, the `G_K`-invariants of `ℂ_p` are exactly `K` ([`fixedPoints_algEquiv_eq_range`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Padics/Complex/FixedPoints.html#PadicComplex.fixedPoints_algEquiv_eq_range)). For any subgroup, the invariants are the closure of its fixed field ([`fixedPoints_eq_closure_fixedField`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Padics/Complex/FixedPoints.html#PadicComplex.fixedPoints_eq_closure_fixedField)). Both are proved for any algebraically closed ultrametric field of characteristic zero.
+- **Tate's theorem on twisted invariants** — for `i ≠ 0` and `K` finite over `ℚ_p`, no nonzero element of `ℂ_p` satisfies `χ(σ)^i σ(y) = y` for all `σ ∈ G_K` ([`forall_cyclotomicCharacter_zpow_mul_smul_eq_iff`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Padics/Complex/TateTwist.html#PadicComplex.forall_cyclotomicCharacter_zpow_mul_smul_eq_iff)).
+- **`B_dR^+` is a discrete valuation ring** — this holds for Mathlib's own carrier over any `p`-adically complete valuation ring with algebraically closed characteristic-zero fraction field ([`bDeRhamPlus_isDiscreteValuationRing`](https://taucetiproject.org/docs/TauCeti/RingTheory/Perfectoid/BDeRham/Valuation.html#TauCeti.bDeRhamPlus_isDiscreteValuationRing)), and its localization `B_dR` is a field ([`bDeRham_isField`](https://taucetiproject.org/docs/TauCeti/RingTheory/Perfectoid/BDeRham/Valuation.html#TauCeti.bDeRham_isField)).
+- **`H¹` of a procyclic group** — evaluation at the generator identifies `H¹(Ẑ, M)` with the coinvariants `M/(σ − 1)M` for discrete torsion `M` ([`h1AddEquivCoinvariants`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/ZHat/Coinvariants/Basic.html#TauCeti.zHat.h1AddEquivCoinvariants)). It does the same for profinite modules, finitely generated modules over compact rings and finite-dimensional spaces over locally compact fields ([`h1AddEquivCoinvariantsOfSurjective`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/ZHat/Coinvariants/Basic.html#TauCeti.zHat.h1AddEquivCoinvariantsOfSurjective)).
+- **Convergence of `log[ε]`** — the divided-power series `log[ε]` converges in the completed principal envelope for every prime, including `2` ([`hasSum_cyclotomicLogarithm`](https://taucetiproject.org/docs/TauCeti/RingTheory/Perfectoid/Cyclotomic/Logarithm.html#TauCeti.Perfectoid.hasSum_cyclotomicLogarithm)).
+
+### Notable definitions and infrastructure
+
+- **The principal Fontaine envelope** [`periodPDEnvelope`](https://taucetiproject.org/docs/TauCeti/RingTheory/DividedPowers/Padic/PrincipalEnvelope.html#TauCeti.periodPDEnvelope) and its `p`-adic completion [`periodPDEnvelopeCompletion`](https://taucetiproject.org/docs/TauCeti/RingTheory/DividedPowers/Padic/PrincipalEnvelope/Completion.html#TauCeti.periodPDEnvelopeCompletion) are the future `A_cris`. They come with their unique divided powers, functoriality and the quotient `D/J₀`. The source also contains the completed augmentation playing the role of `θ_cris`.
+- **The full cyclotomic tower** [`cyclotomicTower`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/Tower.html#TauCeti.cyclotomicTower) is `K(μ_{p^∞})`. Its Galois group embeds through `χ` as an open subgroup of `ℤ_p^×` for `K` finite over `ℚ_p`, and its fixing subgroup is `ker χ`. Together with [`padicUnitLog`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Padics/UnitsDecomposition/UnitLog.html#TauCeti.padicUnitLog) it supplies the `log χ` class that `tateSen_H1` needs.
+- **Cochain-level tools for Banach coefficients** include the [trace homotopy](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/ContCohomology/TraceHomotopy.html#TauCeti.ContCohomology.traceHomotopy) for finite quotients with its norm bounds and the [controlled-limit vanishing criterion](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/ContCohomology/H1/ControlledLimit.html#TauCeti.ContCohomology.subsingleton_H1_of_approx_preimage_norm_le) for `H¹`. Together they are the abstract shape of `tate_finiteCochainControl` and `tate_cocycleLimit`.
+
+### Roadmap coverage
+
+Section 0: the procyclic `H¹` of §0.1 is in place in all three coefficient settings. In §0.2, finite-group vanishing in characteristic zero is proved; the topological inflation–restriction comparison is not established in the supplied material. §0.3 is consumed, not built. In Section 1, §§1.1–1.2 (the Galois action on `ℂ_p` and Ax–Sen–Tate) are done, and so are `padicUnitLog` and `cyclotomicTower` from §1.6; whether `residueInertia` is there is unclear. §1.3 is partial: there is the trace-ideal formula for local fields, plus Tate's bound and the completed normalized trace to `ℚ_p` over the base `ℚ_p` only. The Sen tower estimates, the inverse of `γ_n − 1` and almost-étaleness are missing. §1.4 is partial: degree zero is done, degree one is not. §1.5 is partial: the valuation-ring structure is done, but the Galois action, canonical topology, uniformizer `t` and graded pieces are not. Section 3 is partial: the envelope, its completion and `log[ε]` exist, but its universal properties do not. Sections 2 and 4 are untouched.
+
+## The frontier
+
+- **Tate's `H¹` for finite `K`** — prove `H¹(Gal(K̄/K_∞), ℂ_p) = 0` and then `tateSen_H1`. The controlled-limit and trace-homotopy tools are ready. The missing input is the trace-one element of small valuation from `tate_algebraicTraceDescent`, which needs the Sen tower estimates of §1.3.
+- **Normalized traces over finite `K`** — the completed trace exists only for the tower over `ℚ_p` at level zero. What remains is `R_n` on `K̂_∞` for general finite `K` with uniform bounds, and the bounded inverse of `γ_n − 1` on `ker R_n`.
+- **Universal properties of the envelope** — `periodPDEnvelope_universal` and `periodPDEnvelope_complete_universal`. Uniqueness of extensions from the base ring is proved; existence of the divided-power lift is not.
+- **The de Rham period `t`** — show that `log[ε]` maps to a uniformizer of `B_dR^+` with `g(t) = χ(g)t`, and put the `G_K`-action and canonical topology on `B_dR^+` and `B_dR`. This needs the comparison map from the completed envelope into `B_dR^+`.
+- **The general base** — `PadicFieldCompletion` and the general-base trace and tower estimates open Section 2, on which Section 4 depends. They rely on the perfect-residue ramification theory consumed from RamificationOfCompleteDiscretelyValuedFields.
