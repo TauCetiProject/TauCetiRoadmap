@@ -504,7 +504,8 @@ Axiom 2, which is finite. The same injection gives finiteness of the field of co
 positive characteristic; an element of `K` algebraic over the prime field is `0` or a root of
 unity, so lies in it.
 
-**Checks.** Each of the following satisfies all of the requirements but one.
+**Checks.** Each of the first four satisfies all of the requirements but one; the last
+satisfies all of them.
 
 - `ℚ` with the `2`-adic place removed: all the remaining places are locally compact, and no
   product formula family has exactly these places as its members (§1.1).
