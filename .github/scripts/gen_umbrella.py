@@ -150,20 +150,33 @@ with what generation from the READMEs and that recorded state gives, so a change
 ticks items passes. A slug that is no longer an item loses its state, and `--fix` and
 `--stats` name it.
 
+`--validate` is the check without the comparison of the files, for a change of the roadmaps alone,
+whose files lag the READMEs until they are regenerated: it fails on what else the check fails on
+(`validation_errors`). With `--base DIR` it fails only on an error that the tree at DIR, a
+checkout of the base of the change, does not have, compared without line numbers, and on what
+stops the generator, which hides what comes after it (`validate`).
+
     python3 .github/scripts/gen_umbrella.py           # check: exit 1 if a file is stale or if a
                                                       # statement outside the excluded layers
                                                       # names a unit of one unread
     python3 .github/scripts/gen_umbrella.py --fix     # write the files; exit 1, the files written
                                                       # all the same, in the last case
     python3 .github/scripts/gen_umbrella.py --stats   # counts and problems; writes nothing
+    python3 .github/scripts/gen_umbrella.py --validate [--base DIR]
+                                                      # exit 1 if a statement outside the excluded
+                                                      # layers names a unit of one unread, or if the
+                                                      # generator stops; compares and writes no file;
+                                                      # exit 2 if DIR holds no TauCetiRoadmap/
 
-It reads only this checkout and needs Python 3.11 or later, for `tomllib`.
+It reads only this checkout, and with `--base` the tree at DIR, and needs Python 3.11 or later,
+for `tomllib`.
 """
 
 from __future__ import annotations
 
 import bisect
 import collections
+import gc
 import json
 import pathlib
 import re
@@ -2835,6 +2848,7 @@ class Goal:
         the statement starts, headings aside) the same finding is a warning (`self.unread_inside`), and the
         rest of that text is not looked at."""
         self.unread_inside: list[str] = []
+        self.unread_keys: list[tuple[str, str, str, str]] = []
         if not self.excluded_spans:
             return []
         tree, out, warn = self.tree, {}, {}
@@ -2925,6 +2939,11 @@ class Goal:
                                     f"{hit[1]}, a unit of a layer that `exclude_layers` names, in a form that is not "
                                     f"read: write `{named_as}` on a *Needs:* line of the unit that needs it, or reword")
         self.unread_inside = [warn[k] for k in sorted(warn)]
+        # each error as `--validate --base` compares it with another tree's: by the umbrella, the roadmap, the
+        # unit whose text holds the statement and the unit named, which a line added above it does not change
+        owners = {r.rel: r.owner for r in self.member_roadmaps}
+        self.unread_keys = [(self.path.name, rel, label_of(*o.own) if (o := owners[rel][line]) else "", f"{q} {named}")
+                            for rel, line, q, named in sorted(out)]
         return [out[k] for k in sorted(out)]
 
     def excluded_problems(self) -> list[str]:
@@ -3221,9 +3240,66 @@ def first_difference(old: str, new: str) -> int:
     return next((i + 1 for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)) + 1)
 
 
+def validation_errors(root: pathlib.Path) -> tuple[str | None, list[tuple[tuple, str]]]:
+    """What the check and `--fix` fail on in the tree at `root`, other than a generated file that differs from what
+    the generator makes, which is not compared: the message of what stops the generator (an umbrella file that does
+    not parse, two roadmaps of one name, two items of one slug), or None; and, when nothing stops it, (key, message)
+    of each name of a unit of a layer that `exclude_layers` names, in a statement outside every such layer, in a
+    form that is not read (`Goal.find_unread`), keyed by the umbrella, the roadmap, the unit whose text holds the
+    statement and the unit named. Nothing is written."""
+    try:
+        tree = Tree(root)
+        goals = [Goal(tree, path, config) for path in sorted((root / UMBRELLA_DIR).glob("*.toml"))
+                 if (config := load_config(path)) is not None]
+    except SystemExit as e:
+        if not isinstance(e.code, str):
+            raise
+        return e.code, []
+    return None, [(key, message) for g in goals for key, message in zip(g.unread_keys, g.unread)]
+
+
+def validate(base: pathlib.Path | None) -> int:
+    """`--validate`: print what `validation_errors` finds in this checkout, and exit 1 if it finds anything. What
+    stops the generator is always printed, since nothing after it is read. With `--base DIR`, of the other errors
+    only those that the tree at DIR, read by this generator, does not have: where a key occurs more often here than
+    there, each of its places is printed, since which of them is new cannot be told. The tree at DIR is read only
+    when this checkout has such an error; when the generator stops on it, the two cannot be compared and every error
+    is printed. Exit 2 when DIR holds no `TauCetiRoadmap/`."""
+    if base is not None and not (base / ROADMAP_DIR).is_dir():
+        print(f"--base {base}: no {ROADMAP_DIR}/ there", file=sys.stderr)
+        return 2
+    stop, found = validation_errors(ROOT)
+    if stop is not None:
+        print(f"error: {stop}\n\nThe generator stops on this error, so nothing after it is checked"
+              + (f", and it is named whether or not the tree at {base} has it." if base is not None else "."))
+        return 1
+    compared = False
+    if found and base is not None:
+        gc.collect()                    # this checkout's tree is garbage with cycles: freed before the other is read
+        stop, known = validation_errors(base)
+        if stop is not None:
+            print(f"The tree at {base} cannot be compared with, since the generator stops on it: {stop}\n")
+        else:
+            compared = True
+            here = collections.Counter(key for key, _message in found)
+            there = collections.Counter(key for key, _message in known)
+            found = [(key, message) for key, message in found if here[key] > there[key]]
+    for _key, message in found:
+        print(f"error: {message}")
+    what = f"place(s) of an error new against {base}" if compared else "error(s)"
+    tail = "that the check and `--fix` fail on. The generated files are not compared with the roadmaps."
+    if found:
+        print(f"\n{len(found)} {what} {tail}")
+        return 1
+    print(f"No {'error new against ' + str(base) if compared else 'error'} {tail}")
+    return 0
+
+
 def main(argv: list[str]) -> int:
+    if argv[:1] == ["--validate"] and (len(argv) == 1 or len(argv) == 3 and argv[1] == "--base"):
+        return validate(pathlib.Path(argv[2]).resolve() if len(argv) == 3 else None)
     if len(argv) > 1 or (argv and argv[0] not in ("--fix", "--stats")):
-        print(f"usage: python3 {SCRIPT} [--fix | --stats]", file=sys.stderr)
+        print(f"usage: python3 {SCRIPT} [--fix | --stats | --validate [--base DIR]]", file=sys.stderr)
         return 2
     mode = argv[0] if argv else "check"
     tree = Tree(ROOT)
