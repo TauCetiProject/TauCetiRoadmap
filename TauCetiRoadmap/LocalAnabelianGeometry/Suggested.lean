@@ -15,9 +15,9 @@ These statements suggest Lean forms for headline milestones; discharging them fi
 layer nor the roadmap.
 
 Stated here, against the pinned Mathlib and Tau Ceti: the logarithm on principal units and the
-spanning lemma (0.5–0.6), the unfiltered recovery of the numerical invariants (Layer 1), of inertia
-and wild inertia (Layer 3) and of the cyclotomic character (Layer 2) in their `G_K` forms, and
-uniformizing characters with their existence (7.1–7.2), with the one predicate those need.
+spanning lemma (0.5–0.6), the unfiltered recovery of the numerical invariants (2.1), of the
+cyclotomic character (2.2) and of inertia and wild inertia (2.3) in their `G_K` forms, and
+uniformizing characters with their existence (4.4–4.5), with the one predicate those need.
 
 Not stated here:
 
@@ -28,9 +28,10 @@ Not stated here:
 * 0.4 and every filtered statement: the upper filtration of `G_K` and of its quotients, the solvable
   quotients `G_K^m`, filtered isomorphisms and `Out_Filt` are those of FilteredLocalGaloisGroups,
   and the absolute upper filtration of ClassFieldTheory Layer 7 has no declaration at the pin.
-* the `m`-step forms of Layers 1–4, which need `G_K^m`, and Layers 5, 6, 7.3–7.4 and 8, which
-  further need the Galois action on `ℂ_p` of PadicPeriodRings §1.1 and the Hodge–Tate weights of
-  FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1, neither declared at the pins.
+* the constructions of Layer 1 and the `m`-step forms of Layer 2, which need `G_K^m`, and
+  Layers 3, 4.1–4.3, 4.6, 5 and 6, which further need the Galois action on `ℂ_p` of
+  PadicPeriodRings §1.1 and the Hodge–Tate weights of FiniteFlatGroupsAndIntegralPadicHodgeTheory
+  §R07.P7.1, neither declared at the pins.
 
 Suggested home: `TauCeti/NumberTheory/LocalField/Anabelian/`.
 -/
@@ -82,7 +83,7 @@ theorem algebraMap_comp_ringHom {K' : Type*} [Field K'] [ValuativeRel K'] [Topol
 
 end Units
 
-/-! ## Layers 1–3: unfiltered recovery -/
+/-! ## Layer 2: comparison without the filtration -/
 
 section Recovery
 
@@ -94,9 +95,9 @@ variable {p p' : ℕ} [Fact p.Prime] [Fact p'.Prime]
 
 include hK hK'
 
-/-- **The numerical invariants from `G^ab`** [Hyeon 2025, Prop. 3.1]: the residue characteristic,
-the degree, the residue field size, the absolute ramification index and the number of `p`-power
-roots of unity. -/
+/-- **The numerical invariants from `G^ab`** [Hoshi 2021, Prop. 3.6; Hyeon 2025, Prop. 3.1]: the
+residue characteristic, the degree, the residue field size, the absolute ramification index and the
+number of `p`-power roots of unity. -/
 theorem eq_of_continuousMulEquiv_abelianization
     (α : Field.absoluteGaloisGroupAbelianization K ≃ₜ* Field.absoluteGaloisGroupAbelianization K') :
     p = p' ∧ Module.finrank ℚ_[p] K = Module.finrank ℚ_[p'] K' ∧
@@ -106,8 +107,8 @@ theorem eq_of_continuousMulEquiv_abelianization
         Nat.card {ζ : K'ˣ // ∃ n : ℕ, ζ ^ p' ^ n = 1} :=
   sorry
 
-/-- **Inertia is recovered from `G_K`** [Mochizuki 1997, Cor. 1.3], through the `m`-step form
-[Hyeon 2025, Lem. 4.1]. -/
+/-- **Inertia is recovered from `G_K`** [Mochizuki 1997, Cor. 1.3; Hoshi 2021, Prop. 3.6], through
+the `m`-step form [Hyeon 2025, Lem. 4.1]. -/
 theorem map_inertiaSubgroup (α : Field.absoluteGaloisGroup K ≃ₜ* Field.absoluteGaloisGroup K') :
     (inertiaSubgroup K).map α.toMulEquiv.toMonoidHom = inertiaSubgroup K' :=
   sorry
@@ -141,7 +142,7 @@ theorem localCyclotomicCharacter_comp_continuousMulEquiv (ℓ : ℕ) [Fact ℓ.P
 
 end Cyclotomic
 
-/-! ## Layer 7: uniformizing characters -/
+/-! ## Layer 4: uniformizing characters -/
 
 section Uniformizing
 
@@ -151,16 +152,17 @@ variable (p : ℕ) [Fact p.Prime]
   (E : Type) [Field E] [ValuativeRel E] [TopologicalSpace E] [IsNonarchimedeanLocalField E]
   [FinitePadicExtension E p]
 
-/-- A character `ρ : G_K^ab → Eˣ` is **uniformizing** [Hyeon 2025, §5; Mochizuki 1997, Def. 3.2]
+/-- A character `ρ : G_K^ab → Eˣ` is **uniformizing** [Mochizuki 1997, Def. 3.2; Hyeon 2025, §5]
 if it is continuous and on an open subgroup of units it is a field embedding read through the
 Artin map. -/
 def IsUniformizing (ρ : Field.absoluteGaloisGroupAbelianization K →* Eˣ) : Prop :=
   Continuous ρ ∧ ∃ I : Subgroup 𝒪[K]ˣ, IsOpen (I : Set 𝒪[K]ˣ) ∧ ∃ ι : K →ₐ[ℚ_[p]] E, ∀ u ∈ I,
     (ρ (artinMap K (Units.map (algebraMap 𝒪[K] K).toMonoidHom u)) : E) = ι ((u : 𝒪[K]) : K)
 
-/-- **Existence** [Hyeon 2025, Ex. 5.4]: for `K ⊆ E`, the transfer to `G_E^ab`, the projection to
-the image of inertia, and `Art_E⁻¹` give a continuous character equal to the inclusion on all of
-`𝒪_K^×`. -/
+/-- **Existence** [Serre, *Abelian ℓ-adic representations*, III, App. §4; Hyeon 2025, Ex. 5.4]: for
+`K ⊆ E`, the transfer to `G_E^ab`, the projection to the image of inertia, and `Art_E⁻¹` give a
+continuous character equal to the inclusion on all of `𝒪_K^×`, the Lubin–Tate character of `E`
+restricted to `G_K`. -/
 theorem exists_isUniformizing [Algebra K E] [IsScalarTower ℚ_[p] K E] :
     ∃ ρ : Field.absoluteGaloisGroupAbelianization K →* Eˣ, IsUniformizing p K E ρ ∧ ∀ u : 𝒪[K]ˣ,
         (ρ (artinMap K (Units.map (algebraMap 𝒪[K] K).toMonoidHom u)) : E) =
