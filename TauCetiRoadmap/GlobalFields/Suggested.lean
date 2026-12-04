@@ -1,0 +1,393 @@
+module
+
+public import Mathlib
+public import TauCeti.FieldTheory.FunctionField.Basic
+public import TauCeti.FieldTheory.FunctionField.Place.Basic
+public import TauCeti.FieldTheory.FunctionField.Place.Degree
+public import TauCeti.NumberTheory.NumberField.Global.Places.Basic
+
+/-!
+# Global fields, their adeles and ideles: target signatures
+
+This file is not the roadmap: the roadmap is `README.md`. This file states the roadmap's headline
+definitions and theorems against the pinned Mathlib and Tau Ceti, each theorem with `sorry`. The
+README's other targets (API, permanence properties, comparisons and Checks) are stated there in
+prose. It is read as suggested forms, never as an exhaustive checklist.
+
+Names are the README's, without the prefixes `Field.`, `AbsoluteValue.` and `IsGlobalField.`
+that the README suggests for Tau Ceti.
+
+Points where this file differs in form from the README, with the same meaning:
+
+* `Place.rep` chooses a representative of a place, and `Place.Completion` is Mathlib's
+  `AbsoluteValue.Completion` of that representative. The README defines the completion from the
+  uniform structure of the place (§§0.1, 0.2), which does not depend on a representative; the two
+  are isomorphic as topological fields under `K`.
+* `Place.normAbs` is a function to `ℝ≥0`; the README's `K →*₀ ℝ≥0` bundles it with
+  `normAbs_mul`.
+* Axiom 2 (README §1.2) is stated by the elementary predicates `IsDiscreteAbs` and
+  `HasFiniteResidueField` on an absolute value.
+* The diagonal map is the ring homomorphism `diagonal`; the README's `K`-algebra structure on the
+  adele ring is `diagonal.toAlgebra`.
+* Compactness of `𝔸_K/K` and of the idele classes of norm one (README §§3.2, 3.4) are stated as
+  the existence of a compact set meeting every coset, and self-duality (README §4.1) as the
+  bijection `a ↦ ψ(a ·)` onto the continuous characters with the annihilator of `K`; that the
+  bijection is a homeomorphism is in the README.
+
+Left to the README, for want of a short statement at the pins and not for want of a carrier:
+places in finite extensions and base change (§§0.4, 1.6, 2.5), the comparisons with the adeles of
+a function field (§§2.3, 2.4), the `S`-unit theorem (§3.5), and the measures of §§4.2 and 4.3.
+-/
+
+@[expose] public noncomputable section
+
+namespace TauCetiRoadmap.GlobalFields
+
+open Filter MeasureTheory NumberField
+open scoped NNReal RestrictedProduct
+
+universe u
+
+/-! ## Layer 0: places and absolute values on a field -/
+
+section Places
+
+variable (K : Type u) [Field K]
+
+/-- Equivalence of nontrivial real absolute values (README §0.1). -/
+def placeSetoid : Setoid {v : AbsoluteValue K ℝ // v.IsNontrivial} where
+  r v w := v.1.IsEquiv w.1
+  iseqv := ⟨fun _ => AbsoluteValue.IsEquiv.rfl, fun h => h.symm, fun h₁ h₂ => h₁.trans h₂⟩
+
+/-- **Places** of a field (README §0.1, `Field.Place`): classes of nontrivial absolute values. -/
+def Place : Type u := Quotient (placeSetoid K)
+
+variable {K}
+
+/-- The place of a nontrivial absolute value. -/
+def Place.mk (v : AbsoluteValue K ℝ) (hv : v.IsNontrivial) : Place K :=
+  Quotient.mk (placeSetoid K) ⟨v, hv⟩
+
+/-- A representative of a place. -/
+def Place.rep (v : Place K) : AbsoluteValue K ℝ := (Quotient.out v).1
+
+/-- A place is archimedean when its absolute values are (README §0.1). -/
+def Place.IsArchimedean (v : Place K) : Prop := ¬ IsNonarchimedean (v.rep : K → ℝ)
+
+/-- The completion `K_v` at a place (README §0.2). -/
+abbrev Place.Completion (v : Place K) : Type u := v.rep.Completion
+
+/-- **Weak approximation** (README §0.2): `K` is dense in a finite product of completions at
+distinct places. -/
+theorem Place.denseRange_pi {ι : Type*} [Finite ι] (v : ι → Place K)
+    (hv : Function.Injective v) :
+    DenseRange fun x : K => fun i => algebraMap K (v i).Completion x := by
+  sorry
+
+/-- An absolute value is discrete: its values below `1` stay away from `1`. -/
+def IsDiscreteAbs (v : AbsoluteValue K ℝ) : Prop :=
+  ∃ c : ℝ, c < 1 ∧ ∀ x, v x < 1 → v x ≤ c
+
+/-- A nonarchimedean absolute value has finite residue field: finitely many classes of
+`{v ≤ 1}` modulo `{v < 1}`. -/
+def HasFiniteResidueField (v : AbsoluteValue K ℝ) : Prop :=
+  ∃ s : Finset K, ∀ x, v x ≤ 1 → ∃ y ∈ s, v (x - y) < 1
+
+/-- **Axiom 2** of Artin and Whaples for one absolute value (README §1.2): archimedean, or
+discrete with finite residue field. -/
+def SatisfiesAxiomTwo (v : AbsoluteValue K ℝ) : Prop :=
+  ¬ IsNonarchimedean (v : K → ℝ) ∨
+    (IsNonarchimedean (v : K → ℝ) ∧ IsDiscreteAbs v ∧ HasFiniteResidueField v)
+
+/-- A place is locally compact when its completion is (README §0.3). -/
+def Place.IsLocallyCompact (v : Place K) : Prop := LocallyCompactSpace v.Completion
+
+/-- README §0.3, `isLocallyCompact_iff`: a place is locally compact exactly when it is
+archimedean, or discrete with finite residue field. -/
+theorem Place.isLocallyCompact_iff (v : Place K) :
+    v.IsLocallyCompact ↔ SatisfiesAxiomTwo v.rep := by
+  sorry
+
+/-- The normalized absolute value on the completion at a locally compact place: the Haar
+character of multiplication (README §0.3). -/
+def Place.normAbsCompletion (v : Place K) [LocallyCompactSpace v.Completion]
+    (x : v.Completion) : ℝ≥0 :=
+  open Classical in
+  if hx : x = 0 then 0 else distribHaarChar v.Completion (Units.mk0 x hx)
+
+/-- The **normalized absolute value** `‖x‖_v` at a locally compact place (README §0.3). -/
+def Place.normAbs (v : Place K) [LocallyCompactSpace v.Completion] (x : K) : ℝ≥0 :=
+  v.normAbsCompletion (algebraMap K v.Completion x)
+
+theorem Place.normAbs_mul (v : Place K) [LocallyCompactSpace v.Completion] (x y : K) :
+    v.normAbs (x * y) = v.normAbs x * v.normAbs y := by
+  sorry
+
+/-- README §0.3, `normAbs_eq_rpow`: the normalized absolute value is a positive power of the
+absolute values of the place. -/
+theorem Place.normAbs_eq_rpow (v : Place K) [LocallyCompactSpace v.Completion] :
+    ∃ c : ℝ, 0 < c ∧ ∀ x : K, (v.normAbs x : ℝ) = v.rep x ^ c := by
+  sorry
+
+end Places
+
+/-! ## Layer 1: the axioms of Artin and Whaples -/
+
+section Axioms
+
+variable {K : Type u} [Field K]
+
+/-- A **product formula family** (README §1.1): pairwise inequivalent nontrivial absolute values
+with positive exponents, satisfying the product formula. This is Axiom 1 of Artin and Whaples. -/
+structure IsProductFormulaFamily {ι : Type*} (v : ι → AbsoluteValue K ℝ) (e : ι → ℝ) : Prop where
+  isNontrivial : ∀ i, (v i).IsNontrivial
+  not_isEquiv : Pairwise fun i j => ¬ (v i).IsEquiv (v j)
+  exponent_pos : ∀ i, 0 < e i
+  finite_mulSupport : ∀ x : K, x ≠ 0 → (Function.mulSupport fun i => v i x).Finite
+  finprod_eq_one : ∀ x : K, x ≠ 0 → ∏ᶠ i, v i x ^ e i = 1
+
+end Axioms
+
+/-- A **global field** (README §1.2): a field with a product formula family one of whose members
+is archimedean, or discrete with finite residue field. -/
+class IsGlobalField (K : Type u) [Field K] : Prop where
+  exists_family : ∃ (ι : Type u) (v : ι → AbsoluteValue K ℝ) (e : ι → ℝ),
+    IsProductFormulaFamily v e ∧ ∃ i, SatisfiesAxiomTwo (v i)
+
+section Characterization
+
+variable {K : Type u} [Field K]
+
+/-- README §1.3: a number field is a global field. -/
+instance isGlobalField_of_numberField [NumberField K] : IsGlobalField K := by
+  sorry
+
+/-- README §1.3: a function field over a finite field is a global field. No separability is
+assumed. This is a theorem and not an instance: `k` is not determined by `K`. -/
+theorem isGlobalField_of_isFunctionField (k : Type*) [Field k] [Finite k] [Algebra k K]
+    (h : TauCeti.IsFunctionField k K) : IsGlobalField K := by
+  sorry
+
+/-- **The characterization theorem** (README §1.4; Artin and Whaples 1945, Theorem 3). -/
+theorem IsGlobalField.numberField_or_isFunctionField [IsGlobalField K] :
+    NumberField K ∨
+      ∃ (p : ℕ) (_ : Fact p.Prime) (_ : Algebra (ZMod p) K), TauCeti.IsFunctionField (ZMod p) K := by
+  sorry
+
+/-- README §1.5: every place of a global field is locally compact. -/
+instance IsGlobalField.locallyCompactSpace_completion [IsGlobalField K] (v : Place K) :
+    LocallyCompactSpace v.Completion := by
+  sorry
+
+/-- README §1.5: the places of a global field are countable. -/
+instance IsGlobalField.countable_place [IsGlobalField K] : Countable (Place K) := by
+  sorry
+
+theorem IsGlobalField.finite_isArchimedean [IsGlobalField K] :
+    {v : Place K | v.IsArchimedean}.Finite := by
+  sorry
+
+theorem IsGlobalField.finite_mulSupport_normAbs [IsGlobalField K] {x : K} (hx : x ≠ 0) :
+    (Function.mulSupport fun v : Place K => v.normAbs x).Finite := by
+  sorry
+
+/-- **The product formula** for the normalized absolute values (README §1.5). -/
+theorem IsGlobalField.finprod_normAbs_eq_one [IsGlobalField K] {x : K} (hx : x ≠ 0) :
+    ∏ᶠ v : Place K, v.normAbs x = 1 := by
+  sorry
+
+/-- README §1.5, `placeEquivNumberField`: the places of a number field are those of
+GlobalNumberFields, with the same normalized absolute values. -/
+theorem exists_placeEquivNumberField [NumberField K] :
+    ∃ e : Place K ≃ TauCeti.GlobalNumberFields.Place K,
+      ∀ (v : Place K) (x : K),
+        (v.normAbs x : ℝ) = TauCeti.GlobalNumberFields.normalizedAbsValue (e v) x := by
+  sorry
+
+/-- README §1.5, `placeEquivFunctionField`: the places of a function field over a finite field
+are those of `TauCeti.Place`, with `‖x‖_v = |k|^(−deg(P) ord_P x)`. -/
+theorem exists_placeEquivFunctionField (k : Type*) [Field k] [Finite k] [Algebra k K]
+    (h : TauCeti.IsFunctionField k K) :
+    haveI := isGlobalField_of_isFunctionField k h
+    ∃ e : Place K ≃ TauCeti.Place k K,
+      ∀ (v : Place K) (x : K), x ≠ 0 →
+        (v.normAbs x : ℝ) = (Nat.card k : ℝ) ^ (-((e v).degree : ℤ) * (e v).ord x) := by
+  sorry
+
+/-- README §1.6: a finite extension of a global field is global, separable or not. -/
+theorem IsGlobalField.of_finiteDimensional (K L : Type u) [Field K] [Field L] [Algebra K L]
+    [FiniteDimensional K L] [IsGlobalField K] : IsGlobalField L := by
+  sorry
+
+/-- README §1.6: a field over which a global field is finite is global. -/
+theorem IsGlobalField.of_finiteDimensional_top (K L : Type u) [Field K] [Field L] [Algebra K L]
+    [FiniteDimensional K L] [IsGlobalField L] : IsGlobalField K := by
+  sorry
+
+/-- **Uniqueness of the product formula** (README §3.6): a nonempty product formula family on a
+global field consists of all places, with the normalized absolute values up to one exponent. -/
+theorem IsProductFormulaFamily.eq_normAbs_rpow [IsGlobalField K] {ι : Type*} [Nonempty ι]
+    {v : ι → AbsoluteValue K ℝ} {e : ι → ℝ} (h : IsProductFormulaFamily v e) :
+    (Function.Bijective fun i => Place.mk (v i) (h.isNontrivial i)) ∧
+      ∃ c : ℝ, 0 < c ∧ ∀ (i : ι) (x : K),
+        v i x ^ e i = ((Place.mk (v i) (h.isNontrivial i)).normAbs x : ℝ) ^ c := by
+  sorry
+
+end Characterization
+
+/-! ## Layer 2: completions, adeles and ideles -/
+
+section Adeles
+
+variable {K : Type u} [Field K]
+
+/-- The reference subring `B_v` of `K_v` (README, Conventions): the valuation ring at a
+nonarchimedean place and all of `K_v` at an archimedean place. -/
+def Place.integerSubring (v : Place K) : Subring v.Completion :=
+  open Classical in
+  if h : IsNonarchimedean (norm : v.Completion → ℝ) then
+    { carrier := {x | ‖x‖ ≤ 1}
+      mul_mem' := fun {a b} ha hb => by
+        have h₁ : ‖a * b‖ = ‖a‖ * ‖b‖ := norm_mul a b
+        have h₂ : ‖a‖ * ‖b‖ ≤ 1 * 1 := mul_le_mul ha hb (norm_nonneg b) zero_le_one
+        simpa [h₁] using h₂
+      one_mem' := by simp
+      add_mem' := fun {a b} ha hb => (h a b).trans (max_le ha hb)
+      zero_mem' := by simp
+      neg_mem' := fun {a} ha => by simpa using ha }
+  else ⊤
+
+/-- README §2.2: the reference subrings are open. -/
+instance Place.fact_isOpen_integerSubring :
+    Fact (∀ v : Place K, IsOpen (v.integerSubring : Set v.Completion)) := by
+  sorry
+
+variable (K) in
+/-- The **adele ring** `𝔸_K` (README §2.2): the restricted product of the completions at all
+places with respect to the `B_v`. -/
+abbrev AdeleRing : Type u := Πʳ v : Place K, [v.Completion, v.integerSubring]
+
+/-- README §2.2: an element of a global field is integral at all but finitely many places. -/
+theorem IsGlobalField.eventually_mem_integerSubring [IsGlobalField K] (x : K) :
+    ∀ᶠ v : Place K in cofinite, algebraMap K v.Completion x ∈ v.integerSubring := by
+  sorry
+
+/-- The diagonal map `K → 𝔸_K` (README §2.2). -/
+def diagonal [IsGlobalField K] : K →+* AdeleRing K where
+  toFun x := ⟨fun v => algebraMap K v.Completion x, IsGlobalField.eventually_mem_integerSubring x⟩
+  map_one' := by ext v; exact map_one (algebraMap K v.Completion)
+  map_mul' x y := by ext v; exact map_mul (algebraMap K v.Completion) x y
+  map_zero' := by ext v; exact map_zero (algebraMap K v.Completion)
+  map_add' x y := by ext v; exact map_add (algebraMap K v.Completion) x y
+
+/-- README §2.2: the adele ring of a global field is locally compact. -/
+instance IsGlobalField.locallyCompactSpace_adeleRing [IsGlobalField K] :
+    LocallyCompactSpace (AdeleRing K) := by
+  sorry
+
+/-- README §2.3, `adeleRingEquivNumberField`: for a number field the adele ring is Mathlib's. -/
+theorem exists_adeleRingEquivNumberField [NumberField K] :
+    ∃ e : AdeleRing K ≃+* NumberField.AdeleRing (𝓞 K) K,
+      Continuous e ∧ Continuous e.symm ∧
+        ∀ x : K, e (diagonal x) = algebraMap K (NumberField.AdeleRing (𝓞 K) K) x := by
+  sorry
+
+variable (K) in
+/-- The **idele group** (README §2.4): the units of the adele ring with the units topology. -/
+abbrev IdeleGroup : Type u := (AdeleRing K)ˣ
+
+/-- The principal idele of a nonzero element. -/
+def principalIdele [IsGlobalField K] : Kˣ →* IdeleGroup K := Units.map (diagonal (K := K))
+
+end Adeles
+
+/-! ## Layer 3: the arithmetic of a global field in its adeles -/
+
+section Arithmetic
+
+variable {K : Type u} [Field K] [IsGlobalField K]
+
+/-- The **idele norm** `|a| = ∏_v ‖a_v‖_v` (README §3.1). -/
+def ideleNorm (a : IdeleGroup K) : ℝ≥0 :=
+  ∏ᶠ v : Place K, v.normAbsCompletion ((a : AdeleRing K) v)
+
+theorem ideleNorm_mul (a b : IdeleGroup K) : ideleNorm (a * b) = ideleNorm a * ideleNorm b := by
+  sorry
+
+theorem continuous_ideleNorm : Continuous (ideleNorm (K := K)) := by
+  sorry
+
+/-- **The product formula for ideles** (README §3.1): the norm is `1` on `K^×`. -/
+theorem ideleNorm_principalIdele (x : Kˣ) : ideleNorm (principalIdele x) = 1 := by
+  sorry
+
+/-- README §3.1, `ideleNorm_eq_distribHaarChar`: the idele norm is the factor by which
+multiplication scales Haar measure on the adele ring. -/
+theorem ideleNorm_eq_distribHaarChar (a : IdeleGroup K) :
+    ideleNorm a = distribHaarChar (AdeleRing K) a := by
+  sorry
+
+/-- README §3.2: `K` is discrete in its adele ring. -/
+theorem discreteTopology_range_diagonal : DiscreteTopology (diagonal (K := K)).range := by
+  sorry
+
+/-- README §3.2: `𝔸_K/K` is compact, in the form `𝔸_K = K + W` with `W` compact. -/
+theorem exists_isCompact_forall_exists_sub_diagonal_mem :
+    ∃ W : Set (AdeleRing K), IsCompact W ∧ ∀ a : AdeleRing K, ∃ x : K, a - diagonal x ∈ W := by
+  sorry
+
+/-- **The adelic Minkowski lemma** (README §3.3). -/
+theorem exists_ne_zero_forall_normAbs_le :
+    ∃ C : ℝ≥0, ∀ a : IdeleGroup K, C < ideleNorm a →
+      ∃ x : K, x ≠ 0 ∧ ∀ v : Place K,
+        v.normAbs x ≤ v.normAbsCompletion ((a : AdeleRing K) v) := by
+  sorry
+
+/-- **Strong approximation** (README §3.3), explicit form: away from one place `v₀`, an element
+of `K` approximates given targets at finitely many places and is integral elsewhere. -/
+theorem exists_forall_norm_sub_lt_and_mem_integerSubring (v₀ : Place K) (S : Finset (Place K))
+    (hS : v₀ ∉ S) (y : ∀ v : Place K, v.Completion) {ε : ℝ} (hε : 0 < ε) :
+    ∃ x : K, (∀ v ∈ S, ‖algebraMap K v.Completion x - y v‖ < ε) ∧
+      ∀ v : Place K, v ∉ S → v ≠ v₀ → algebraMap K v.Completion x ∈ v.integerSubring := by
+  sorry
+
+/-- **Compactness of the idele classes of norm one** (README §3.4), in the form: a compact set
+of ideles meets every class of norm one. -/
+theorem exists_isCompact_forall_normOne_exists_principalIdele_mul_mem :
+    ∃ W : Set (IdeleGroup K), IsCompact W ∧
+      ∀ a : IdeleGroup K, ideleNorm a = 1 → ∃ x : Kˣ, principalIdele x * a ∈ W := by
+  sorry
+
+/-- README §3.5: a Dedekind domain whose fraction field is a global field has finite class
+group. -/
+theorem IsGlobalField.finite_classGroup (A : Type*) [CommRing A] [IsDedekindDomain A]
+    [Algebra A K] [IsFractionRing A K] : Finite (ClassGroup A) := by
+  sorry
+
+end Arithmetic
+
+/-! ## Layer 4: duality and measures -/
+
+section Duality
+
+variable {K : Type u} [Field K] [IsGlobalField K]
+
+/-- README §4.1: there is a nontrivial continuous character of `𝔸_K` trivial on `K`. -/
+theorem exists_addChar_adeleRing :
+    ∃ ψ : AddChar (AdeleRing K) Circle,
+      Continuous ψ ∧ (∃ a, ψ a ≠ 1) ∧ ∀ x : K, ψ (diagonal x) = 1 := by
+  sorry
+
+/-- **Self-duality of the adele ring** (README §4.1, `adeleRing_selfDual`): for a nontrivial
+continuous character `ψ` trivial on `K`, every continuous character is `x ↦ ψ (a * x)` for
+exactly one adele `a`, and it is trivial on `K` exactly when `a` lies in `K`. -/
+theorem adeleRing_selfDual (ψ : AddChar (AdeleRing K) Circle) (hψ : Continuous ψ)
+    (hψ₁ : ∃ a, ψ a ≠ 1) (hψK : ∀ x : K, ψ (diagonal x) = 1)
+    (χ : AddChar (AdeleRing K) Circle) (hχ : Continuous χ) :
+    ∃! a : AdeleRing K, (∀ x, χ x = ψ (a * x)) ∧
+      ((∀ x : K, χ (diagonal x) = 1) ↔ a ∈ (diagonal (K := K)).range) := by
+  sorry
+
+end Duality
+
+end TauCetiRoadmap.GlobalFields
