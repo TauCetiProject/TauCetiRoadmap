@@ -7,7 +7,7 @@ and commutes with arbitrary change of scalars. Conversely the place permutations
 full commutant of the Schur algebra, over every commutative ring when $d\geq n$ and over
 every field when $d<n$. In general the kernel of the place action is the ideal spanned by
 the elements of Murphy's signed basis whose shape has first row longer than $d$
-(Härterich's lemma). For $d\geq n$ the multilinear weight space
+(Härterich's lemma). For $d\geq n$ and a field $k$, the multilinear weight space
 gives an exact functor $F$ from homogeneous polynomial representations of degree $n$ to
 $k\mathfrak S_n$-modules. In characteristic $p>0$ it takes the costandard module
 $\nabla(\lambda)$ to the row Specht module $S^\lambda$, the Weyl module $\Delta(\lambda)$
@@ -89,8 +89,10 @@ $\prod_{a\leq n}x_{aa}$ is the projector onto the span of the words $w\circ\sigm
 $\sigma\in\mathfrak S_n$. An endomorphism $\varphi$ commuting with $S_R(d,n)$ commutes
 with this projector, so $\varphi(v_w)=v_wa$ for some $a\in R\mathfrak S_n$. Then
 $\varphi$ and the right action of $a$ commute with $S_R(d,n)$ and agree on the generator
-$v_w$, hence everywhere. The place action of the group algebra is faithful exactly when
-$d\geq n$, so then $\operatorname{End}_{S_R(d,n)}(T)\cong(R\mathfrak S_n)^{\mathrm{op}}$.
+$v_w$, hence everywhere. The words $w\circ\sigma$ are distinct, so the coordinates of
+$v_wa$ at those words recover every coefficient of $a$. Thus the place action is faithful
+for $d\geq n$ and $\operatorname{End}_{S_R(d,n)}(T)\cong(R\mathfrak S_n)^{\mathrm{op}}$.
+For a nonzero ring $R$, faithfulness also implies $d\geq n$.
 Layer 3 treats $d<n$ over fields. The two centralizer signatures use the native dual
 monomial and tensor bases. [Suggested.lean](Suggested.lean)
 
@@ -102,8 +104,8 @@ anti-isomorphism. For $k=\mathbb F_2$ and $d=n=2$ there are ten degree-two monom
 four matrix entries, so the centralizer of the place permutations has dimension ten.
 The six elements of $GL_2(\mathbb F_2)$ span a space of dimension exactly six on $T$,
 and their commutant has dimension three. The reverse commutant of the Schur algebra has
-basis the identity and the switch of the two tensor factors. Over a finite field the
-rational points of $GL_d$ do not replace the Schur algebra.
+basis the identity and the switch of the two tensor factors. Thus over a finite field
+the span of the rational-point action can be a proper subalgebra of the Schur algebra.
 
 ## Layer 1: The exact Schur functor
 
@@ -122,8 +124,8 @@ on $(1-e)T$. Left multiplication on the right regular module now gives
 $k\mathfrak S_n\cong eSe$. Under this isomorphism $\pi\in\mathfrak S_n$ permutes
 the first $n$ letters and takes $v_w\sigma$ to $v_w(\pi\sigma)$.
 
-Construct the exact functor $F(M)=eM$ with this left $\mathfrak S_n$-action and the
-induced map on Grothendieck groups of finite-dimensional modules. Prove the
+Transport the corner functor $F(M)=eM$ along this isomorphism. Prove that $F$ is exact
+and induces a map on Grothendieck groups of finite-dimensional modules. Establish the
 idempotent correspondence. For a simple $S$-module $L$, $eL$ is zero or simple.
 For a simple corner module $U$, form $N=Se\otimes_{eSe}U$. Here $eN=U$ generates
 $N$ over $S$, so every proper submodule of $N$ is killed by $e$. Their sum is
@@ -137,7 +139,7 @@ $(23)$, so it is not in the corner.
 
 ## Layer 2: Weyl modules, simple labels and decomposition numbers
 
-Let $k$ be a field and $\lambda$ a partition with at most $d$ parts. With
+Let $k$ be a field and $\lambda$ a partition of $n$ with at most $d$ parts. With
 $V=\mathbb Z^d$, realize the integral costandard module of shape $\lambda$ as the image of
 the Schur map
 
@@ -146,25 +148,33 @@ $$
    \longrightarrow \bigotimes_i \operatorname{Sym}^{\lambda_i} V .
 $$
 
-Alternate each column in top-to-bottom order and multiply in each row. Identifying
-the copy of $v_a$ in row $i$ with the polynomial variable $y_{ai}$ sends a column
-wedge of height $h$ to its minor in the first $h$ columns. Products of these minors
-span the integral polynomial model $\nabla_{\mathbb Z}(\lambda)$, with each column of
-height $d$ contributing a determinant factor. Its basis of products of minors remains a
-basis after every base change, so $\nabla_{\mathbb Z}(\lambda)\otimes k$ is the image of
-the Schur map over $k$. Identify it with the induced module $\nabla(\lambda)$. Over
-$\mathbb Q$ the polynomial model is the induced module by the characteristic-zero
-comparison of ReductiveGroups §10D. Over $\mathbb Z$ the induced module consists of the
-elements of the rational one that lie in $\mathbb Z[x_{ab},\det^{-1}]$. A rational
-polynomial that becomes integral after
-multiplication by a power of the determinant is integral, since the determinant is
-primitive. An integral polynomial in the rational span of the products of minors is an
-integral combination of them, by the saturation of IntegralRepresentations §1.2(d). Thus
-$\nabla_{\mathbb Z}(\lambda)$ is the induced module over $\mathbb Z$, and the base change
-of induced modules from $\mathbb Z$ in ReductiveGroups §10B identifies
-$\nabla_{\mathbb Z}(\lambda)\otimes k$ with $\nabla(\lambda)$. In particular, over every
-field the character of $\nabla(\lambda)$ is the Schur polynomial of $\lambda$ in $d$
-variables.
+Alternate each column in top-to-bottom order and multiply in each row. Identify the
+copy of $v_a$ in row $i$ with the entry $y_{ai}$ of a generic $d\times d$ matrix $y$.
+Then a column wedge of height $h$ maps to its minor in the first $h$ columns. For
+$A=\mathbb Z$ or $k$, write $P_A(\lambda)$ for the $A$-span of the products with one
+such minor for each column of $\lambda$. Each column of height $d$ contributes a
+determinant factor. The basis of products in IntegralRepresentations §1.2 identifies
+$P_{\mathbb Z}(\lambda)\otimes k$ with $P_k(\lambda)$, the image of the Schur map over $k$.
+
+Identify $P_A(\lambda)$ with the induced module from the lower Borel $B^-$.
+For $d=0$ the empty partition gives the trivial line on both sides. For $d>0$,
+each $p\in P_A(\lambda)$ satisfies $p(yb)=\lambda(b)p(y)$ for upper triangular $b$,
+where $\lambda(b)=\prod_i b_{ii}^{\lambda_i}$. The left action is
+$(a\cdot p)(y)=p(a^{\mathsf T}y)$. Send $p$ to the regular function
+$F_p(g)=p(g^{-\mathsf T})$ on $GL_d$. The coordinate-ring identities
+$F_p(gb^-)=\lambda(b^-)^{-1}F_p(g)$ for $b^-\in B^-$ and
+$F_{a\cdot p}(g)=F_p(a^{-1}g)$ give the equivariance and left translation of
+ReductiveGroups §§1.1 and 10B.
+
+Conversely, for an induced function $F$, write $F(y^{-\mathsf T})=Q(y)/\det(y)^r$
+with $Q$ polynomial and $r\geq0$. Then $Q(yb)=\lambda(b)\det(b)^r Q(y)$ for upper
+triangular $b$. This is a polynomial identity since localization at $\det(y)$ and the
+diagonal entries of the generic $b$ is injective. The weight $\lambda+r(1,\ldots,1)$
+adds $r$ full-height columns, so §1.2(d) of IntegralRepresentations gives
+$Q=\det(y)^r p$ for a unique $p\in P_A(\lambda)$. Thus $F=F_p$. This identification
+commutes with $\mathbb Z\to k$ on each basis polynomial, giving
+$P_{\mathbb Z}(\lambda)\otimes k\cong\nabla(\lambda)$ over every field. Its formal
+character is the Schur polynomial of $\lambda$ in $d$ variables by §1.2(c).
 
 For the rest of this layer, $k$ has characteristic $p>0$ and $d\geq n$.
 On multilinear vectors the source is the signed column permutation module and the
@@ -193,7 +203,10 @@ $$
 
 Composition multiplicities are Tau Ceti's `TauCeti.jordanHolderMultiplicity`.
 
-**Checks.** The multilinear part of $\bigwedge^n k^d$ is the sign line, in agreement
+**Checks.** For $d=1$ and $\lambda=(1)$, the minor $y$ maps to $F(g)=g^{-1}$.
+Left translation by $a$ sends $F$ to $aF$, giving the natural weight $1$.
+
+The multilinear part of $\bigwedge^n k^d$ is the sign line, in agreement
 with $D_{(1^n)}\cong D^{(n)}\otimes\operatorname{sgn}$ in positive degree.
 At $n=p$, $L(p)$ is the Frobenius twist of the natural module. Its weights are $p$
 times the coordinate weights, so its multilinear space vanishes.
@@ -228,8 +241,9 @@ $t\unlhd v$, and $\langle x_{st},y_{s't'}\rangle=\pm1$. By the row description,
 $\langle x_{st},y_{u'v'}\rangle$ is, up to sign, the signed count of the permutations
 carrying each row of $t$ onto the same row of $s$ and each column of $v$ onto the same
 column of $u$. For $(u,v)=(s,t)$ such a permutation sends the entry in each box of $t$
-to the entry in the same box of $s$, so there is exactly one. The dominance condition
-is Murphy's Lemma 4.16. Transposition of standard tableaux reverses $\unlhd$.
+to the entry in the same box of $s$, so there is exactly one. Murphy's Lemma 4.16
+gives the dominance condition over $\mathbb Z$. The pairings over $R$ are the images
+of these integer coefficients. Transposition of standard tableaux reverses $\unlhd$.
 
 Prove Härterich's lemma over every commutative ring. Let $P$ be the set of partitions
 $\lambda$ of $n$ with $\lambda_1>d$, which is closed under passing to dominating
@@ -247,29 +261,33 @@ coefficient of $1$ in $x_{\lambda_0}d(s_0')\,b\,d(t_0')^{-1}$ is
 $\langle x_{t_0's_0'},b^*\rangle=\sum b_{st}\langle x_{t_0's_0'},y_{ts}\rangle$. By the
 pairing lemma only $(s_0,t_0)$ contributes, with $\pm b_{s_0t_0}\neq0$. Hence $b$ does
 not annihilate the right ideal $x_{\lambda_0}R\mathfrak S_n$. That ideal is isomorphic to
-the weight space of $T$ of content $\lambda_0$, a contradiction. The image of the place
-action is therefore free of rank
+the weight space of $T$ of content $\lambda_0$, a contradiction. The images of the
+$y_{st}$ of shapes with $\lambda_1\leq d$ form an $R$-basis of the place image.
+For $R\ne0$ its rank is
 $\sum_{\lambda_1\leq d}(f^\lambda)^2=\sum_{\ell(\lambda)\leq d}(f^\lambda)^2$, where
 $f^\lambda$ is the number of standard tableaux of shape $\lambda$.
 
 Let $k$ be a field and $d<n$. Identify $\operatorname{End}_{S_k(d,n)}(T)$ with the image
-of the right place action. That image lies in the commutant and has the dimension above,
-independent of $k$. Show that $\dim_k\operatorname{End}_{S_k(d,n)}(T)$ is independent of
-$k$ as well. Through ReductiveGroups §10D, $T$ is the polynomial $GL_d$-module
-$V^{\otimes n}$ with $V=\nabla(1)$ by Layer 2, and its $S_k(d,n)$-endomorphisms are its
-$GL_d$-endomorphisms. By tensor stability of good filtrations in LanglandsParameterStacks
-§4.1, $T$ has a good filtration. The bilinear form $\beta$ with orthonormal basis $v_I$
-satisfies $\beta(gv,v')=\beta(v,g^{\mathsf T}v')$, so $T$ is isomorphic to its
-transpose dual. By the transpose duality of ReductiveGroups §10B, $T$ therefore has a
-Weyl filtration with the same multiplicities. LanglandsParameterStacks §4.1 computes
+of the right place action. If $d=0$, then $n>0$ and $T=0$, so both sides are zero.
+Assume $0<d<n$. The place image lies in the commutant and has the dimension above,
+independent of $k$. Show that $\dim_k\operatorname{End}_{S_k(d,n)}(T)$ is independent
+of $k$ as well. Through ReductiveGroups §10D, $T$ is the polynomial $GL_d$-module
+$V^{\otimes n}$ with $V=\nabla(1)$ by Layer 2, and its $S_k(d,n)$-endomorphisms are
+its endomorphisms as a rational $GL_d$-module. By tensor stability of good filtrations
+in LanglandsParameterStacks §4.1, $T$ has a good filtration. The bilinear form $\beta$
+with orthonormal basis $v_I$ satisfies $\beta(gv,v')=\beta(v,g^{\mathsf T}v')$, so
+$T$ is isomorphic to its transpose dual. Dualizing its good filtration by
+ReductiveGroups §10B gives a Weyl filtration with the same multiplicities.
+LanglandsParameterStacks §4.1 computes
 $H^i(GL_d,\nabla(\lambda)\otimes\nabla(\mu))$, and through
 $\Delta(\lambda)^*\cong\nabla(-w_0\lambda)$ this gives
 $\operatorname{Hom}(\Delta(\lambda),\nabla(\mu))=\delta_{\lambda\mu}k$ and
 $\operatorname{Ext}^1(\Delta(\lambda),\nabla(\mu))=0$. Induction along the two
 filtrations gives $\dim_k\operatorname{End}_{GL_d}(T)=\sum_\lambda(T:\nabla(\lambda))^2$.
-By Layer 2 the characters of the $\nabla(\lambda)$ are the Schur polynomials, which are
-unitriangular in the monomials. So the multiplicities are determined by
-$\operatorname{ch}T=(x_1+\cdots+x_d)^n$ and do not depend on $k$.
+By Layer 2 the formal characters of the $\nabla(\lambda)$ are the Schur polynomials.
+Their expansions in the monomial symmetric functions are unitriangular for dominance
+over $\mathbb Z$. Thus $\operatorname{ch}T=(x_1+\cdots+x_d)^n$ determines the
+multiplicities independently of $k$.
 
 Over $\mathbb Q$ the two dimensions agree. A polynomial vanishing on all rational
 matrices is zero, so $\Phi_{\mathbb Q}(S_{\mathbb Q}(d,n))$ is spanned by the operators
@@ -281,7 +299,7 @@ their commutant with the image of the place action. Over every field both dimens
 therefore equal their common value over $\mathbb Q$, and the image of the place action
 is the whole commutant. [Suggested.lean](Suggested.lean)
 
-**Checks.** At $d=1$ and $n=2$ the kernel of the place action is spanned by
+**Checks.** Over $\mathbb Z$ at $d=1$ and $n=2$ the kernel of the place action is spanned by
 $y_{(2)}=1-(12)$. The unsigned $x_{(2)}=1+(12)$ acts by $2$, and the condition
 $\ell(\lambda)>d$ in place of $\lambda_1>d$ would select $y_{(1,1)}=1$.
 
@@ -289,6 +307,11 @@ For $\lambda=(3,1)$ and $t=t^\lambda=123/4$, the transpose $t'=14/2/3$ has
 $d(t')=(234)$, so $y_{t't'}=1-(14)$ and $\langle x_\lambda,y_{t't'}\rangle=1$. With
 $d(t')$ replaced by its inverse the element would be $1-(13)$, whose pairing with
 $x_\lambda$ is $0$.
+
+At shape $(3,2)$, $u=123/45$ strictly dominates $s=135/24$. Each row of $s$ meets
+each column of $u$ at most once, so only the identity contributes to
+$\langle x_{ss},y_{u'u'}\rangle=1$. In the reverse pairing the transposition $(12)$
+preserves the rows of $u$ and the columns of $s$, giving $\langle x_{uu},y_{s's'}\rangle=0$.
 
 For $d=2$ the place image and the commutant both have dimension $5$ at $n=3$ and $14$
 at $n=4$, over every field. Over $\mathbb F_2$ with $d=2$ and $n=3$, the commutant of
@@ -305,37 +328,48 @@ StratifiedAlgebras §S8.2 takes the identification of Layer 0 for its characteri
 Schur algebra example. It treats the recognition of Weyl modules as standards from
 projective Weyl flags and the basic algebra of $S_k(2,2)$. Young modules, tilting
 modules, the right adjoint of the Schur functor and its derived functors are not part
-of this roadmap. [StratifiedAlgebras §S8.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/489f6892ac44f5e02fb66333aeb4da34fd7c6dcc/TauCetiRoadmap/RepresentationTheory/StratifiedAlgebras/README.md?plain=1#L304)
+of this roadmap. [StratifiedAlgebras §S8.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/489f6892ac44f5e02fb66333aeb4da34fd7c6dcc/TauCetiRoadmap/RepresentationTheory/StratifiedAlgebras/README.md?plain=1#L304) · [Scope agreement](https://github.com/TauCetiProject/TauCetiRoadmap/pull/3393#issuecomment-7392894901)
 
 ## Exact supplier contracts
 
 ### From Tau Ceti
 
 Use `TauCeti.SchurAlgebra`, `SchurAlgebra.basis` and `SchurAlgebra.equivMatrix`
-for the convolution dual, its dual monomial basis and the degree-one comparison. Use
-`TauCeti.tensorPowerBasis` and `TauCeti.permTensorActionAlgHom` for the word basis and
-left place action, and `TauCeti.permTensorActionAlgHom_injective_iff` for the
-faithfulness threshold. Layer 3 uses
-`TauCeti.toSubmodule_range_tensorPowerRep_asAlgebraHom_eq_span_range_map_const` and
-`TauCeti.centralizer_range_tensorPowerRep_eq_range_permTensorActionAlgHom` over
-$\mathbb Q$. Composition multiplicities are `TauCeti.jordanHolderMultiplicity`.
-[SchurAlgebra.lean](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/Algebra/AlgebraicGroup/MatrixMonoid/SchurAlgebra.lean) · [TensorAction.Basic](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/Symmetric/TensorAction/Basic.lean) · [TensorAction.Faithful](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/Symmetric/TensorAction/Faithful.lean) · [TensorAction.GeneralLinear](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/Symmetric/TensorAction/GeneralLinear.lean) · [ClassicalGroups.TensorPower](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/ClassicalGroups/TensorPower.lean) · [CompositionSeries.Multiplicity](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RingTheory/CompositionSeries/Multiplicity.lean)
+for the convolution dual, its dual monomial basis and the degree-one comparison.
+`TauCeti.Comodule.convolutionAction` gives the dual algebra action on a right comodule.
+Use `TauCeti.tensorPowerBasis` and `TauCeti.permTensorActionAlgHom` for the word basis
+and left place action. `TauCeti.permTensorActionAlgHom_injective_of_le` gives
+faithfulness for $n\le d$ over every commutative ring. The converse in
+`TauCeti.permTensorActionAlgHom_injective_iff` assumes `[Nontrivial R]`.
+[SchurAlgebra.lean](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/Algebra/AlgebraicGroup/MatrixMonoid/SchurAlgebra.lean) · [Comodule.Convolution](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/Algebra/Coalgebra/Comodule/Convolution.lean) · [TensorAction.Basic](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/Symmetric/TensorAction/Basic.lean) · [TensorAction.Faithful](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/Symmetric/TensorAction/Faithful.lean)
+
+Layer 1 specializes `IsIdempotentElem.cornerFunctor` to the multilinear idempotent.
+Composition multiplicities in Layer 2 are `TauCeti.jordanHolderMultiplicity`.
+[Morita.Corner](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RingTheory/Morita/Corner.lean) · [CompositionSeries.Multiplicity](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RingTheory/CompositionSeries/Multiplicity.lean)
+
+For the integral character calculation use `TauCeti.schurPolyBasis`. For the comparison
+over $\mathbb Q$, apply `TauCeti.toSubmodule_range_tensorPowerRep_asAlgebraHom_eq_span_range_map_const`
+with arguments `ℚ d n` and `TauCeti.centralizer_range_tensorPowerRep_eq_range_permTensorActionAlgHom`
+with `(k := ℚ) (n := d) (d := n)`. Both use infinitude of $\mathbb Q$, and the latter also
+uses `NeZero (n.factorial : ℚ)`.
+[Schur.Basis](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Basis.lean) · [ClassicalGroups.TensorPower](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/ClassicalGroups/TensorPower.lean) · [TensorAction.GeneralLinear](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/Symmetric/TensorAction/GeneralLinear.lean)
 
 ### From ReductiveGroups
 
-§10B supplies the simple highest weights, the Weyl heads and induced socles, the
-highest-weight bound on constituents, transpose duality for split $GL_d$ and the base
-change of induced modules from $\mathbb Z$ to every field. §10D identifies homogeneous
-polynomial representations through their matrix coefficient coalgebras and finite duals
-over every field, and identifies the polynomial flag-minor model with the induced module
-in characteristic zero.
-[§10B](../ReductiveGroups/README.md#10b-induction-weyl-modules-and-simple-heads) · [§10D](../ReductiveGroups/README.md#10d-algebraic-peterweyl-and-polynomial-monoid-actions)
+§1.1 supplies cotensor induction and its description by equivariant functions over
+the base ring. §10B fixes the lower Borel and left translation for induced modules,
+and supplies the simple highest weights, Weyl heads, induced socles, highest-weight
+bound on constituents and transpose duality for split $GL_d$. §10D identifies
+homogeneous polynomial representations through their matrix coefficient coalgebras
+and finite duals over every field.
+[§1.1](../ReductiveGroups/README.md#11-rational-cohomology-and-algebraic-induction) · [§10B](../ReductiveGroups/README.md#10b-induction-weyl-modules-and-simple-heads) · [§10D](../ReductiveGroups/README.md#10d-algebraic-peterweyl-and-polynomial-monoid-actions)
 
 ### From IntegralRepresentationsOfGeneralLinearGroups
 
-§1.1 supplies the one-colour minor model, the determinant twist for full-height
-columns and the Weyl module dual to the polynomial model. §1.2 gives the basis of
-products of minors over every commutative ring, its character and its saturation.
+§1.1 supplies the one-colour minor model, its right upper-triangular weight and the
+Weyl module dual to the polynomial model. §1.2 gives the basis of products of minors
+over every commutative ring and its Schur character. In §1.2(d), adding $r$ full-height
+columns multiplies each basis polynomial by $\det^r$.
 [§1.1](../ShortGRH/IntegralRepresentationsOfGeneralLinearGroups/README.md#11-the-polynomial-model) · [§1.2](../ShortGRH/IntegralRepresentationsOfGeneralLinearGroups/README.md#12-a-basis-of-products-of-minors-over-every-ring-and-its-character)
 
 ### From SymmetricGroupBlocks
@@ -362,10 +396,10 @@ induced and Weyl modules are those of ReductiveGroups §10B.
 
 ### From GrothendieckEulerForms
 
-§4.1 supplies the Grothendieck group of finite-dimensional modules over a
-finite-dimensional algebra, with its basis of simple classes, and Layer 2 the map induced
-by an exact functor (`TauCeti.ExactK0.map`).
-[§4.1](../GrothendieckEulerForms/README.md#41-the-two-groups)
+§2.2 supplies the map induced by an exact functor (`TauCeti.ExactK0.map`). §4.1
+supplies the Grothendieck group of finite-dimensional modules over a finite-dimensional
+algebra and its basis of simple classes.
+[§2.2](../GrothendieckEulerForms/README.md#22-exact-k) · [§4.1](../GrothendieckEulerForms/README.md#41-the-two-groups)
 
 ## References
 
@@ -374,9 +408,10 @@ by an exact functor (`TauCeti.ExactK0.map`).
 - D. Benson and S. Doty, *Schur–Weyl duality over finite fields*, §3, (2) and (3),
   for the coefficient-dual comparison over commutative rings and the reverse commutant
   over every field. [Article](https://arxiv.org/abs/0805.1235)
-- S. Doty, *Schur–Weyl duality in positive characteristic*, Lemma 10, Proposition 11
-  and Corollary 12 for Murphy's pairing and Härterich's lemma at $q=1$, and Propositions
-  14–15 for the dimension count. [Article](https://arxiv.org/abs/math/0610591)
+- S. Doty, *Schur–Weyl duality in positive characteristic*, Lemmas 9–10, Proposition 11
+  and Corollary 12 for Murphy's pairing and Härterich's lemma at $q=1$ over integral
+  domains, and Propositions 14–15 for the dimension count over infinite fields.
+  [Article](https://arxiv.org/abs/math/0610591)
 - G. E. Murphy, *The representations of Hecke algebras of type Aₙ*, J. Algebra 173
   (1995), 97–121, Lemma 4.16, for the pairing of the two Murphy bases.
   [Article](https://doi.org/10.1006/jabr.1995.1079)
