@@ -197,6 +197,7 @@ body:
         - CstConjectureForDaggerVarieties
         - CurieWeissModel
         - CurvesOverFiniteFields
+        - CyclicCoverDescent
         - CyclotomicClassGroupsAndStickelberger
         - DGAInfinity
         - DGFloer
@@ -340,6 +341,7 @@ body:
         - GaloisSectionsPadicPeriodMaps
         - GanGrossPrasadUnitaryGroups
         - GaugeQuiltFieldTheory
+        - GaussQuadratureErrorsAndExtrapolation
         - GaussianComparisonInequalities
         - GaussianIsoperimetryAndClusters
         - GaussianLinearModels
@@ -790,6 +792,7 @@ body:
         - SiegelModularForms
         - SieveMethodsAndPrimePatterns
         - SimulatedAnnealing
+        - SingularPerturbationOfODEs
         - SmallRamificationAndAbelianVarietyBaseCases
         - SmallRamificationAndAbelianVarietyBaseCasesPartII
         - SmoothBundlesConnections
