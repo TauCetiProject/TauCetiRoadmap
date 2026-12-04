@@ -2965,7 +2965,7 @@ and PDE, Part II consumes them for its stochastic models.
 Fix a smooth radial `χ` on `ℝ^d` with `χ = 1` on the ball of radius `1` and `χ = 0` outside the
 ball of radius `2`, nonincreasing in `|ξ|`, and put `ψ(ξ) = χ(ξ/2) − χ(ξ)`, supported in the
 annulus `1 ≤ |ξ| ≤ 4`. Define the inhomogeneous blocks `P_0 f = 𝓕⁻¹(χ 𝓕f)`,
-`P_j f = 𝓕⁻¹(ψ(2^{−j}·) 𝓕f)` for `j ≥ 1`, and the homogeneous blocks `Ṗ_j f = 𝓕⁻¹(ψ(2^{−j}·)𝓕f)`
+`P_j f = 𝓕⁻¹(ψ(2^{1−j}·) 𝓕f)` for `j ≥ 1`, and the homogeneous blocks `Ṗ_j f = 𝓕⁻¹(ψ(2^{−j}·)𝓕f)`
 for `j ∈ ℤ`, as Fourier multipliers on tempered distributions (Mathlib's `FourierMultiplier`
 with the `2π` convention of the Conventions), so that `Σ_{j≥0} P_j = I` on `𝓢'` and
 `Σ_{j∈ℤ} Ṗ_j = I` on `𝓢'` modulo polynomials. Prove the Bernstein inequalities: for `𝓕f`
@@ -2989,12 +2989,12 @@ periodic versions on `𝕋^d = ℝ^d/ℤ^d` by Fourier series.
 
 **Checks.**
 
-- `f = exp(2πi ξ₀·x)` with `|ξ₀| = 2^j`, `j ≥ 2`, as a tempered distribution: `P_k f = ψ(2^{−k}ξ₀) f`
-  with `|2^{−k}ξ₀| = 2^{j−k}`, and `ψ(η) = χ(η/2) − χ(η)` equals `1` at `|η| = 2` and `0` at
-  `|η| = 1` and `|η| = 4`; so `P_{j−1} f = f` and `P_k f = 0` for every `k ≠ j − 1`, including
-  `k = j`: the block carrying a frequency of size `2^j` is `P_{j−1}`, not `P_j`, in this cutoff
-  convention. `|∇f| = 2π 2^j |f|`, so Bernstein's constant for `|α| = 1`, `p = q = ∞` is at
-  least `2π`, and the reverse inequality is an equality up to `2π`.
+- `f = exp(2πi ξ₀·x)` with `|ξ₀| = 2^j`, `j ≥ 1`, as a tempered distribution: `P_0 f = χ(ξ₀) f = 0`
+  and `P_k f = ψ(2^{1−k}ξ₀) f` for `k ≥ 1` with `|2^{1−k}ξ₀| = 2^{j+1−k}`, and
+  `ψ(η) = χ(η/2) − χ(η)` equals `1` at `|η| = 2` and `0` at `|η| ≤ 1` and `|η| ≥ 4`; so
+  `P_j f = f` and `P_k f = 0` for every `k ≠ j`: the block carrying a frequency of size `2^j` is
+  `P_j`. `|∇f| = 2π 2^j |f|`, so Bernstein's constant for `|α| = 1`, `p = q = ∞` is at least
+  `2π`, and the reverse inequality is an equality up to `2π`.
 - The constant `1`: `𝓕1 = δ₀`, `P_0 1 = 1` and `P_j 1 = 0` for `j ≥ 1`; in the homogeneous
   decomposition `Ṗ_j 1 = 0` for every `j`, which is why homogeneous spaces are taken modulo
   polynomials.
@@ -3038,12 +3038,13 @@ targets, not this section's.
 
 **Checks.**
 
-- One annular block: if `𝓕f` is supported in `{2^j ≤ |ξ| ≤ 2^{j+1}}`, `j ≥ 1`, then
-  `ψ(2^{−k}ξ) ≠ 0` needs `2^k < |ξ| < 2^{k+2}`, so only `k = j − 1` and `k = j` survive and the
-  norm is `(2^{(j−1)sq}‖P_{j−1}f‖_p^q + 2^{jsq}‖P_jf‖_p^q)^{1/q}`; when `𝓕f` is carried by the
-  single frequency size `2^{j+1}`, where `ψ_j = 1`, this is exactly `2^{js}‖P_j f‖_p = 2^{js}‖f‖_p`.
-  Changing `s` from `0` to `1` at `j = 2` multiplies the value by `4`. This single-block value is
-  the contribution PseudodifferentialOperators' interface must reproduce.
+- One annular block: if `𝓕f` is supported in `{2^j ≤ |ξ| ≤ 2^{j+1}}`, `j ≥ 1`, then `P_0 f = 0`
+  and `ψ(2^{1−k}ξ) ≠ 0` needs `2^{k−1} < |ξ| < 2^{k+1}`, so only `k = j` and `k = j + 1` survive
+  and the norm is `(2^{jsq}‖P_j f‖_p^q + 2^{(j+1)sq}‖P_{j+1}f‖_p^q)^{1/q}`; when `𝓕f` is carried
+  by the single frequency size `2^j`, where `ψ_j = 1`, this is exactly
+  `2^{js}‖P_j f‖_p = 2^{js}‖f‖_p`. Changing `s` from `0` to `1` at `j = 2` multiplies the value by
+  `4`. This single-block value is the contribution PseudodifferentialOperators' interface must
+  reproduce.
 - Dilation: for `λ = 2^m` the homogeneous blocks shift, `Ṗ_j(f(λ·)) = (Ṗ_{j−m}f)(λ·)`, and
   `‖g(λ·)‖_p = λ^{−d/p}‖g‖_p`, so `‖f(λ·)‖_{Ḃ^s_{p,q}} = λ^{s − d/p}‖f‖_{Ḃ^s_{p,q}}` exactly, while
   the inhomogeneous norm is not homogeneous, since `P_0` does not shift: for `f` with `𝓕f`
@@ -3058,8 +3059,8 @@ targets, not this section's.
   `2^{j/2}‖P_j f‖_∞` are bounded and do not tend to `0`, so `f ∉ c^{1/2}`; the smooth functions
   are not dense in `𝒞^{1/2}`, and `c^{1/2}` is a proper closed subspace.
 - The Dirac mass `δ₀` on `ℝ^d` lies in `B^{−d/p'}_{p,∞}` for every `p` and in `𝒞^{−d}`: its blocks
-  are `𝓕⁻¹ψ_j`, with `‖𝓕⁻¹ψ_j‖_p = 2^{jd/p'}‖𝓕⁻¹ψ‖_p`; so negative regularity is exactly
-  `−d/p'`, and a candidate definition giving `δ₀` regularity `0` is refuted.
+  are `𝓕⁻¹ψ_j`, with `‖𝓕⁻¹ψ_j‖_p = 2^{(j−1)d/p'}‖𝓕⁻¹ψ‖_p` for `j ≥ 1`; so negative regularity is
+  exactly `−d/p'`, and a candidate definition giving `δ₀` regularity `0` is refuted.
 - Integer `s` is excluded from `𝒞^s = C_b^{⌊s⌋, s−⌊s⌋}`: `f(x) = x log|x|` cut off at infinity on
   `ℝ` lies in `𝒞^1`, the Zygmund class, since its second differences satisfy
   `f(x+h) − 2f(x) + f(x−h) = h φ(x/h)` with `φ(t) = (t+1)log|t+1| + (t−1)log|t−1| − 2t log|t|`
@@ -3102,10 +3103,10 @@ stochastic models are constructed in PDE, Part II.
 
 **Checks.**
 
-- `f = g = exp(2πi ξ₀·x)`, `|ξ₀| = 2^j`, `j ≥ 2`: both are carried by the single block `P_{j−1}`
+- `f = g = exp(2πi ξ₀·x)`, `|ξ₀| = 2^j`, `j ≥ 1`: both are carried by the single block `P_j`
   (§7.1's first Check), and `fg = exp(4πi ξ₀·x)` has frequency `2^{j+1}`; the only nonzero term
-  of `T_f g = Σ_m S_{m−1}f · P_m g` is `m = j − 1`, and `S_{j−2}f = Σ_{k≤j−3} P_k f = 0`, so
-  `T_f g = 0`, likewise `T_g f = 0`, and `R(f, g) = P_{j−1}f · P_{j−1}g = fg`: the resonant term
+  of `T_f g = Σ_m S_{m−1}f · P_m g` is `m = j`, and `S_{j−1}f = Σ_{k≤j−2} P_k f = 0`, so
+  `T_f g = 0`, likewise `T_g f = 0`, and `R(f, g) = P_j f · P_j g = fg`: the resonant term
   carries the product, as it must for two fields at the same frequency.
 - `f = 1`: `P_0 1 = 1` and `P_k 1 = 0` for `k ≥ 1`, so `S_{j−1}1 = 1` for `j ≥ 2` and `0` for
   `j ≤ 1`; hence `T_1 g = Σ_{j≥2} P_j g`, `T_g 1 = S_{−1}g · P_0 1 = 0`, and
