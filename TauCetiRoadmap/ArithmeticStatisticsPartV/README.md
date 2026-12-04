@@ -2722,7 +2722,7 @@ From [TauCetiRoadmap.ClassicalArithmeticCompletion §1.66](../ClassicalArithmeti
 
 ### Secondary cubic supplier contracts
 
-Use [ArithmeticStatisticsPartIII §2.11, refinement-cubic-secondary-congruence-count](../ArithmeticStatisticsPartIII/README.md#211-secondary-cubic-densities) for the dyadic averaged lattice count, including `m⁴≤X`, the `m/T` error and the separate translated coefficient. Use [refinement-cubic-secondary-sieve-error](../ArithmeticStatisticsPartIII/README.md#211-secondary-cubic-densities) for strongly acceptable specifications, the primitive-index local integrals, projective-root switching and the optimized error. Their source is [[5]](#ref-5), Theorem27 and Remark3 pp.19–20, §7 pp.21–22 and §9 pp.27–36. The cumulative field and class-group specializations are §3.5; no cumulative estimate for a noninvariant lattice is required here.
+Use [ArithmeticStatisticsPartIII §2.11, refinement-cubic-secondary-congruence-count](../ArithmeticStatisticsPartIII/README.md#211-secondary-cubic-densities) for the dyadic averaged lattice count, including `m⁴≤X`, the `m/T` error and the separate translated coefficient. Use [refinement-cubic-secondary-sieve-error](../ArithmeticStatisticsPartIII/README.md#211-secondary-cubic-densities) for strongly acceptable specifications, the primitive-index local integrals, projective-root switching and the optimized error. Their source is [[5]](#ref-5), Theorem27 and Remark3 pp.19–20, §7 pp.21–22 and §9 pp.26–36. The cumulative field and class-group specializations are §3.5; no cumulative estimate for a noninvariant lattice is required here.
 
 ### From earlier arithmetic-statistics parts
 
