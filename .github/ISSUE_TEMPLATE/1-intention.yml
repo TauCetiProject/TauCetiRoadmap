@@ -613,6 +613,7 @@ body:
         - PCurvature
         - PDE
         - PELModuli
+        - PELModuliPartII
         - PadicDifferentialEquationsAndRigidCohomology
         - PadicDifferentialEquationsAndRigidCohomologyPartII
         - PadicExtensionFamilies
