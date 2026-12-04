@@ -46,3 +46,6 @@ jobs:
           default-ttl: "30d"
           max-ttl: "90d"
           auto-add-labels: "intention"
+          claim-on-open: true
+          # The label of a field in .github/ISSUE_TEMPLATE/1-intention.yml; rename both together.
+          claim-expiry-field: "Claim expiry"

@@ -1110,21 +1110,22 @@ To avoid two contributors (human or AI) building the same thing, register what y
 work on and claim it. This is powered by the
 [intentions bot](https://github.com/leanprover-community/intentions) and the project board.
 
-1. **Register an intention.** Open an issue with the **Intention** template: pick the roadmap
-   area and list the specific targets you mean to take (keep the scope as narrow as you can, so
-   the rest stays open for others). Filing it through the API works as well as the web form:
-   title the issue `[Intention]: ...` and the `intention` label is applied for you, so no
-   repository permissions are needed.
-2. **Claim it.** Comment `claim` on the issue. The bot assigns it to you and moves it to
-   *Claimed* on the board. For a custom window, comment `claim 3 weeks` or `claim 2026-08-01`;
-   bare `claim` uses the project default.
-3. **It expires.** Claims carry a time-to-live (30 days by default, 90 days max) and are
+1. **Register an intention, which claims it.** Open an issue with the **Intention** template:
+   pick the roadmap area and list the specific targets you mean to take (keep the scope as
+   narrow as you can, so the rest stays open for others). Opening the issue claims it: the bot
+   assigns it to you, moves it to *Claimed* on the board until the form's **Claim expiry** (a
+   date or a duration; 30 days if blank), and confirms with a comment. If no confirmation
+   appears, comment `claim` on the issue. Filing it through the API works as well as the web
+   form: title the issue `[Intention]: ...` and the `intention` label is applied for you, so no
+   repository permissions are needed; a `### Claim expiry` section in the body sets the expiry.
+2. **It expires.** Claims carry a time-to-live (30 days by default, 90 days max) and are
    released automatically if they go stale, so nothing stays blocked forever. Comment `claim`
-   again to extend, or `disclaim` to release early. Opening a PR that says `Closes #<issue>`
-   advances the card and refreshes the claim; merging it completes the task.
+   again to extend (`claim 3 weeks`, `claim 2026-08-01`), or `disclaim` to release early.
+   Opening a PR that says `Closes #<issue>` advances the card and refreshes the claim; merging
+   it completes the task.
 
 Automated roadmap workers **respect these claims**: within an area they will not author a
-target that someone else has claimed. So before a substantial push, register and claim it. A
+target that someone else has claimed. So register an intention before a substantial push. A
 claim is cooperative, not a hard lock; it signals intent so others (people and workers) can
 steer around you.
 
