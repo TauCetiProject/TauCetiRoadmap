@@ -1695,7 +1695,7 @@ Route:
 
 Sources: Kenig–Merle 2006, (3.1)–(3.3) and the identities on p. 8. Their equality cases for (3.3)
 omit the constant multiple; Killip–Visan, Theorem 4.4 (p. 33), states them as `cW(λ(x − x₀))`. The
-equality cases are not needed here. the computation after Kenig–Merle 2008, (3.3) (p. 15), prints
+equality cases are not needed here. The computation after Kenig–Merle 2008, (3.3) (p. 15), prints
 the exponent `(N − 2)/2` where `(N − 2)/N` is meant: as printed it would give
 `∫|∇W|² = C_N^{−4/(4−N)}`, which is undefined for `N = 4`.
 
@@ -1744,9 +1744,9 @@ Route: own, in `y = ‖∇f‖₂²/‖∇W‖₂²`. By §6.1, `∫|f|^{2*} ≤
   times.
 
 Sources: Kenig–Merle 2006, Lemma 3.4 (pp. 8–9), Corollary 3.8, Theorem 3.9 and Corollary 3.13
-(pp. 9–10), and Remark 3.14 (p. 10) above the threshold. Their (3.6) takes the coercivity
-constant equal to the `δ̄` of (3.5). That fails for `N = 5`, where `1 − (1 − δ̄)^{2/3} < δ̄`; the
-factor `min(1, 2/(N − 2))` above repairs it. Killip–Visan, Corollary 4.5 (p. 33), leave the
+(pp. 9–10), and Remark 3.14 (p. 10) above the threshold. Their (3.5) and (3.6) share one `δ̄`;
+the proof gives (3.6) with a constant `Cδ̄`, and the route above makes it explicit as
+`min(1, 2/(N − 2))δ₁`. Killip–Visan, Corollary 4.5 (p. 33), leave the
 trapping as an exercise.
 
 **Checks.**
@@ -1984,8 +1984,8 @@ Sources:
 - The exponents of step 5 at `d = 3`: `|a|⁴∇b ∈ L²L^{6/5}` from `a ∈ L^{10}_{t,x}` and
   `∇b ∈ W = L^{10}L^{30/13}`, since `4/10 + 1/10 = 1/2` and `4/10 + 13/30 = 5/6`; for the wave,
   `|a|⁴b ∈ L¹L²` from `a, b ∈ X = L⁵L^{10}`.
-- Uniformity in `J` is needed: the `ε₁` of §4.3 depends on `E` and `L`, so bounds that grew with
-  `J` would make the choice of `J` in the last step circular.
+- Uniformity in `J` is needed: the `ε₁` of §4.3 depends on `K`, `K′` and `L`, so bounds that grew
+  with `J` would make the choice of `J` in the last step circular.
 
 *Needs:* §1.3, §1.4, Layer 3, §4.1, §4.3, §4.4, §§5.1–5.4.
 
@@ -2741,7 +2741,8 @@ Prove:
 Route:
 1. *Poincaré coordinates.* `|Φ(x)| = 2r/(1 + r²)` increases from `0` to `1` on `[0, 1)`. The
    radial and tangential stretching factors of `Φ` are `2(1 − r²)/(1 + r²)²` and `2/(1 + r²)`. The
-   operator identity is a direct computation, checked symbolically for `d = 3, 4, 5`: first
+   operator identity holds for every `d ≥ 3`, by the conformal covariance of the Laplacian under
+   stereographic projection, and is a direct computation: first
    `Δw − yᵀ∇²w y − d y·∇w` in the variable `x` equals
    `((1 + r²)²/4)Δ(w∘Φ) − ((d − 2)(1 + r²)/2)x·∇(w∘Φ)`, then the conjugation by
    `(1 + r²)^{(d−2)/2}` removes the first-order term and the term `c_dw`.
@@ -2829,8 +2830,9 @@ time `0`. Prove:
   `E(u₀) < E(W)` and `‖∇u₀‖₂ < ‖∇W‖₂`, then `u` is global, `‖u‖_{S(ℝ)} < ∞`, and `u` scatters in
   `Ḣ¹` in both directions. If `E(u₀) ≤ (1 − δ₀)E(W)` with `0 < δ₀ < 1`, then
   `‖u‖_{S(ℝ)} ≤ M(δ₀)`, a bound that depends only on `d` and `δ₀`. If moreover `u₀ ∈ L²`, then
-  `u` scatters in `H¹` (`exists_isH1SolutionOn_scattersInH1_of_energy_lt`; there `IsRadialL2` is
-  radial symmetry, `energyW` and `kineticEnergyW` are `E(W)` and `‖∇W‖₂²`, and
+  `u` scatters in `H¹` (`exists_isH1SolutionOn_scattersInH1_of_energy_lt`, which states the
+  qualitative part, `‖u‖_{S(ℝ)} < ∞`, and not the bound `M(δ₀)`; there `IsRadialL2` is radial
+  symmetry, `energyW` and `kineticEnergyW` are `E(W)` and `‖∇W‖₂²`, and
   `spaceTimeIntegral p I u` is `∫_I∫|u|^p`);
 - **blow-up above the threshold** (their Remarks 3.14 and 5.15): if `u₀ ∈ Ḣ¹`, `E(u₀) < E(W)`,
   `‖∇u₀‖₂ > ‖∇W‖₂`, and either `|x|u₀ ∈ L²` or `u₀ ∈ L²` is radial, then `T₊ < ∞` and `T₋ < ∞`
@@ -2911,7 +2913,8 @@ Let `d ∈ {3, 4, 5}`; data and solutions are real. Let `(u₀, u₁) ∈ Ḣ¹ 
   `‖∇u₀‖₂ < ‖∇W‖₂`, then `(u, v)` is global, `‖u‖_{X(ℝ)} < ∞`, and `(u, v)` scatters in
   `Ḣ¹ × L²` in both directions. If `E(u₀, u₁) ≤ (1 − δ₀)E(W)` with `0 < δ₀ < 1`, then
   `‖u‖_{X(ℝ)} ≤ M(δ₀)` (`exists_isWaveSolutionOn_scattersInEnergySpace_of_waveEnergy_lt`, for
-  `u₀ ∈ L²`; `IsRealL2` says that an element of `L²` is real valued);
+  `u₀ ∈ L²`, which states the qualitative part, a finite `L^{2(d+1)/(d−2)}_{t,x}` norm, and not
+  the bound `M(δ₀)`; `IsRealL2` says that an element of `L²` is real valued);
 - **blow-up above the threshold** (their Theorem 1.1 ii)): if `‖∇u₀‖₂ > ‖∇W‖₂`, then `T₊ < ∞`
   and `T₋ < ∞` (`exists_le_of_waveEnergy_lt_of_lt_kineticEnergy`, for `u₀ ∈ L²`).
 
@@ -2991,7 +2994,8 @@ Let `d = 3` and `y(f) = ‖f‖₂‖∇f‖₂/(‖Q‖₂‖∇Q‖₂)` (§6.
   and `energyQ` are `M(Q)`, `‖∇Q‖₂²` and `E(Q)`, and `y(u₀) < 1` reads
   `M(u₀)‖∇u₀‖₂² < M(Q)‖∇Q‖₂²`);
 - **blow-up above the threshold** (Holmer–Roudenko's Theorem 1.1 (2)): if `y(u₀) > 1`, and either
-  `|x|u₀ ∈ L²` or `u₀` is radial, then `T₊ < ∞` and `T₋ < ∞`.
+  `|x|u₀ ∈ L²` or `u₀` is radial, then `T₊ < ∞` and `T₋ < ∞`
+  (`exists_le_of_mass_mul_energy_lt_of_lt_kineticEnergy`).
 
 Route:
 1. *Scattering.* By §7.3, `(ME)_c > 0` and `(SC)((ME)_c)` holds. If `(ME)_c < M(Q)E(Q)`, §7.3
@@ -3044,7 +3048,10 @@ Prove:
   of the cubic `(NLS)`. Their scattering sizes on `[0, T]` are
   `T^{(d−2)/(2(d+2))}‖W‖_{2(d+2)/(d−2)}`, `T^{(d−2)/(d+2)}‖W‖_{2(d+2)/(d−2)}` and `T^{1/5}‖Q‖₅`,
   and the same on `[−T, 0]`, so none of them scatters in either direction. `W` and `(W, 0)` have
-  energy `E(W)` and kinetic energy `‖∇W‖₂²`, and `Q` has mass–energy `M(Q)E(Q)` and `y(Q) = 1`;
+  energy `E(W)` and kinetic energy `‖∇W‖₂²`, and `Q` has mass–energy `M(Q)E(Q)` and `y(Q) = 1`
+  (`exists_isH1SolutionOn_not_scattersInH1_of_isCubicGroundState` for `e^{it}Q`, and
+  `exists_ae_eq_groundStateW_not_scatters` for `W` and `(W, 0)` when `d = 5`, where `W ∈ L²`; the
+  latter uses the norm `L^{2(d+1)/(d−2)}_{t,x}` for the wave equation, also constant in time);
 - **degenerating bounds**: for `0 < λ < 1`, `λW`, `(λW, 0)` and `λQ` satisfy the hypotheses of
   the scattering statements of §§9.1–9.3, and the scattering sizes of their solutions tend to `∞`
   as `λ ↑ 1`. So `M(δ₀) → ∞` as `δ₀ → 0` in §9.1 and §9.2;

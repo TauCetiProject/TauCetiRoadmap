@@ -7,8 +7,8 @@ public import Mathlib
 
 The roadmap is `README.md`, and this file is not the roadmap. It states the headline theorems of the
 README's summary against the pinned Mathlib, each with `sorry`, with the definitions their
-statements need. Everything else the roadmap plans, including every API bullet and every check,
-lives in the README.
+statements need, except the parts listed at the end of this note. Everything else the roadmap
+plans, including every API bullet and every check, lives in the README.
 
 * `E` is a real inner product space of dimension `d = finrank ℝ E`, with Lebesgue measure.
   Functions of `x` are elements of `L²(E; ℂ)`; `kineticEnergy f` is `‖∇f‖₂²`, computed through the
@@ -34,11 +34,22 @@ Stated here:
   below `W`;
 * `exists_isWaveSolutionOn_scattersInEnergySpace_of_waveEnergy_lt` and
   `exists_le_of_waveEnergy_lt_of_lt_kineticEnergy`: the energy-critical wave equation below `W`;
-* `exists_isH1SolutionOn_scattersInH1_of_mass_mul_energy_lt`: the focusing cubic equation on `ℝ³`
-  below `Q`;
+* `exists_isH1SolutionOn_scattersInH1_of_mass_mul_energy_lt` and
+  `exists_le_of_mass_mul_energy_lt_of_lt_kineticEnergy`: the focusing cubic equation on `ℝ³`
+  below and above `Q`;
+* `exists_isH1SolutionOn_not_scattersInH1_of_isCubicGroundState` and
+  `exists_ae_eq_groundStateW_not_scatters`: solutions on the thresholds that do not scatter,
+  `e^{it}Q`, and `W` and `(W, 0)` for `d = 5`;
 * `lintegral_rpow_four_le_of_defocusing`, `exists_isH1SolutionOn_scattersInH1_of_defocusing` and
   `exists_isNLSSolutionOn_scattersInSobolev`: the interaction Morawetz estimate and the defocusing
   theorems on `ℝ³`.
+
+Stated in the README only:
+* the bounds `M(δ₀)` of §9.1 and §9.2, which depend only on `d` and `δ₀`, and their degeneration
+  at the thresholds (§9.4): the theorems here state the qualitative part, a finite space-time
+  norm;
+* the solutions `W` and `(W, 0)` of §9.4 for `d = 3, 4`, and the blow-up of §9.1 for data in
+  `Ḣ¹ ∖ L²`: `W ∉ L²` for `d = 3, 4`, and these data are not elements of `L²`.
 -/
 
 @[expose] public section
@@ -253,6 +264,30 @@ theorem exists_isH1SolutionOn_scattersInH1_of_mass_mul_energy_lt (hd : finrank �
       spaceTimeIntegral 5 univ u < ⊤ ∧ ScattersInH1 atTop u ∧ ScattersInH1 atBot u := by
   sorry
 
+/-- **Holmer–Roudenko**: a datum in `H¹(ℝ³)` that is radial or has finite variance, with
+`M(u₀)E(u₀) < M(Q)E(Q)` and `M(u₀)‖∇u₀‖₂² > M(Q)‖∇Q‖₂²`, has no `H¹` solution of the focusing
+cubic equation beyond a finite time in either direction. -/
+theorem exists_le_of_mass_mul_energy_lt_of_lt_kineticEnergy (hd : finrank ℝ E = 3)
+    {Q : E → ℝ} (hQ : IsCubicGroundState Q) {u₀ : Lp ℂ 2 (volume : Measure E)}
+    (hk : kineticEnergy u₀ ≠ ⊤)
+    (hu₀ : IsRadialL2 u₀ ∨ ∫⁻ x, ‖x‖ₑ ^ 2 * ‖(u₀ : E → ℂ) x‖ₑ ^ 2 ≠ ⊤)
+    (hE : mass u₀ * energy (-1) 2 u₀ < massQ Q * energyQ Q)
+    (hK : massQ Q * kineticEnergyQ Q < mass u₀ * (kineticEnergy u₀).toReal) :
+    ∃ T₀ > 0, ∀ (T : ℝ) (u : ℝ → Lp ℂ 2 (volume : Measure E)), u 0 = u₀ →
+      (IsH1SolutionOn (-1) 2 (Ico 0 T) u ∨ IsH1SolutionOn (-1) 2 (Ioc (-T) 0) u) → T ≤ T₀ := by
+  sorry
+
+/-- **Sharpness for the cubic equation**: `e^{it}Q` is a global `H¹` solution on the threshold,
+with infinite `L⁵` norm on `[0, ∞)` and on `(−∞, 0]`, that scatters in neither direction. -/
+theorem exists_isH1SolutionOn_not_scattersInH1_of_isCubicGroundState (hd : finrank ℝ E = 3)
+    {Q : E → ℝ} (hQ : IsCubicGroundState Q) :
+    ∃ q : Lp ℂ 2 (volume : Measure E), (q : E → ℂ) =ᵐ[volume] (fun x ↦ (Q x : ℂ)) ∧
+      ∀ u : ℝ → Lp ℂ 2 (volume : Measure E),
+        (∀ t, u t = Complex.exp ((t : ℂ) * Complex.I) • q) →
+        IsH1SolutionOn (-1) 2 univ u ∧ spaceTimeIntegral 5 (Ici 0) u = ⊤ ∧
+          spaceTimeIntegral 5 (Iic 0) u = ⊤ ∧ ¬ ScattersInH1 atTop u ∧ ¬ ScattersInH1 atBot u := by
+  sorry
+
 variable (E) in
 /-- The exponent `2(d + 1)/(d − 2)` of the space-time norm of SemilinearWaveEquations. -/
 def waveStrichartzExponent : ℝ :=
@@ -312,6 +347,23 @@ theorem exists_le_of_waveEnergy_lt_of_lt_kineticEnergy (hd₃ : 3 ≤ finrank �
     ∃ T₀ > 0, ∀ (T : ℝ) (u v : ℝ → Lp ℂ 2 (volume : Measure E)), u 0 = f → v 0 = g →
       (IsWaveSolutionOn (-1) (Ico 0 T) u v ∨ IsWaveSolutionOn (-1) (Ioc (-T) 0) u v) →
         T ≤ T₀ := by
+  sorry
+
+/-- **Sharpness for `W`** in dimension `5`, where `W ∈ L²`: the constant `W` is a global `H¹`
+solution of the energy-critical Schrödinger equation and `(W, 0)` a global solution of the wave
+equation, both on the threshold, with infinite space-time norms on `[0, ∞)` and on `(−∞, 0]`, and
+neither scatters in either direction. -/
+theorem exists_ae_eq_groundStateW_not_scatters (hd : finrank ℝ E = 5) :
+    ∃ w : Lp ℂ 2 (volume : Measure E), (w : E → ℂ) =ᵐ[volume] (fun x ↦ (groundStateW E x : ℂ)) ∧
+      ∀ u v : ℝ → Lp ℂ 2 (volume : Measure E), (∀ t, u t = w) → (∀ t, v t = 0) →
+        (IsH1SolutionOn (-1) (energyCriticalPower E) univ u ∧
+          spaceTimeIntegral (2 * (finrank ℝ E + 2) / (finrank ℝ E - 2)) (Ici 0) u = ⊤ ∧
+          spaceTimeIntegral (2 * (finrank ℝ E + 2) / (finrank ℝ E - 2)) (Iic 0) u = ⊤ ∧
+          ¬ ScattersInH1 atTop u ∧ ¬ ScattersInH1 atBot u) ∧
+        (IsWaveSolutionOn (-1) univ u v ∧
+          spaceTimeIntegral (waveStrichartzExponent E) (Ici 0) u = ⊤ ∧
+          spaceTimeIntegral (waveStrichartzExponent E) (Iic 0) u = ⊤ ∧
+          ¬ ScattersInEnergySpace atTop u v ∧ ¬ ScattersInEnergySpace atBot u v) := by
   sorry
 
 end TauCetiRoadmap.CriticalDispersiveScattering
