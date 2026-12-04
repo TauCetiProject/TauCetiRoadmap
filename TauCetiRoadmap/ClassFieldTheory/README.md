@@ -1627,12 +1627,13 @@ open target. The contract:
     `a²+5b²=2` has no integral solution, and it is fixed by c; conjugation on `Gal(H/K)≅ℤ/2` is
     trivial. Both actions are trivial, and both sides are the same nonidentity Artin symbol.
   - `F=ℚ`, K the cyclic cubic field of conductor 163, defined by `x³+x²−54x−169`:
-    `Cl(O_K)≅(ℤ/2)²`, and a generator σ of `Gal(K/ℚ)` acts on it with order 3, as it must, since
-    `c·σc·σ²c` is the extension of a class of ℚ. H has degree 12 over ℚ with `Gal(H/ℚ)≅A₄`, so a
-    lift of σ acts on `Gal(H/K)≅(ℤ/2)²` with order 3. Since `σc≠σ⁻¹c` for every class `c≠1`, the
-    statement fixes the direction of the action: the contravariant version
-    `Art(σ⁻¹c)=τArt(c)τ⁻¹` fails here. (Computed with PARI/GP 2.19: class group certified by
-    `bnfcertify`, H by `bnrclassfield`, its group by `galoisidentify`.)
+    `Cl(O_K)≅(ℤ/2)²` (LMFDB number field
+    [3.3.26569.1](https://www.lmfdb.org/NumberField/3.3.26569.1), defined there by
+    `x³−x²−54x+169`), and a generator σ of `Gal(K/ℚ)` acts on it with order 3, as it must, since
+    `c·σc·σ²c` is the extension of a class of ℚ. H has degree 12 over ℚ, and `Gal(H/ℚ)`, an
+    extension of `ℤ/3` by `(ℤ/2)²` on which σ acts with order 3, is `A₄`, so a lift of σ acts on
+    `Gal(H/K)≅(ℤ/2)²` with order 3. Since `σc≠σ⁻¹c` for every class `c≠1`, the statement fixes
+    the direction of the action: the contravariant version `Art(σ⁻¹c)=τArt(c)τ⁻¹` fails here.
 - **Kronecker–Weber** `kroneckerWeber`, with the least cyclotomic level equal to the norm of the
   finite part of `abelianConductor` (`isLeast_absNorm_abelianConductor_finitePart`), never
   `≡ 2 mod 4`, and the compatibility of conductors with ramification
@@ -2162,8 +2163,8 @@ stated in this README only.
    classes and extension of ideal classes along every finite extension of number fields that its
    route reads, and the conductor–discriminant formula,
    with the discriminant the **product** and the conductor the **lcm** of the character
-   conductors, and the conjugation equivariance of the Hilbert class field isomorphism for a
-   Galois extension of the base.
+   conductors, and the extension of automorphisms of a number field to its Hilbert class field
+   and the conjugation equivariance of its Artin isomorphism.
 10. Hilbert reciprocity, derived from item 6 (Layer 14): Tau Ceti's `hilbertProductFormula`.
     Quadratic reciprocity is Mathlib's `legendreSym.quadratic_reciprocity`; its derivation from
     Hilbert reciprocity is a worked example (W.7), not a second theorem.
