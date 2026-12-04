@@ -78,14 +78,19 @@ vcomp (α : Cell m n f g) (β : Cell n p f' g') (hf : f ≫ f' = f'') (hg : g �
 ```
 
 with the two proofs as auto-parameters discharged by the category automation. This is the
-pattern Mathlib uses for pseudofunctors out of strict bicategories (`Pseudofunctor.mapComp'`),
-and the design recommended for double categories in the Lean Zulip thread "Proposal: Double
-categories in mathlib" (December 2025 – January 2026). No cast, `HEq` or `eqToHom` appears in
-the definition. A cell with both frames identities is *globular*; with this convention the
-tight composite of two globular cells is again of type `Cell m p (𝟙 a) (𝟙 b)`.
+pattern Mathlib uses for pseudofunctors out of strict bicategories (`Pseudofunctor.mapComp'`).
+No cast, `HEq` or `eqToHom` appears in the definition. A cell with both frames identities is
+*globular*; with this convention the tight composite of two globular cells is again of type
+`Cell m p (𝟙 a) (𝟙 b)`.
 
 **Universes.** Objects, tight arrows, loose arrows and cells have independent universe
 parameters `u`, `v`, `w`, `x`.
+
+**Names.** Names in code font that are not Mathlib or Tau Ceti declarations are proposed names.
+Those declared in `Suggested.lean` are `PseudoDoubleCategoryStruct`, `PseudoDoubleCategory`
+with its operations and laws, `Globular`, `LooseArrow`, `srcTgt`, `Companion`, `Conjoint`,
+`Restriction`, `Extension` and `IsEquipment`; in that file the two frame equalities of `vcomp`
+are explicit arguments.
 
 **Notation for an equipment.** For a tight arrow `f : a ⟶ b` the companion is
 `f_! : a ⇸ b` and the conjoint is `f^* : b ⇸ a`. For loose arrows with fixed endpoints,
@@ -121,6 +126,14 @@ A pseudo double category on a category `D` consists of the following.
   globular ones: for `α : Cell m n f g` the square formed by `leftUnitor m`, `leftUnitor n`,
   `hcomp (unitCell f) α` and `α` commutes, and similarly for the other two.
 - The pentagon and triangle identities for globular cells.
+
+The class `PseudoDoubleCategoryStruct` carries the operations, with each coherence isomorphism
+given by two cells (`leftUnitor`, `leftUnitorInv`, and so on), and `PseudoDoubleCategory`
+extends it by the axioms as `Prop`-valued fields: `id_vcomp`, `vcomp_id`, `vcomp_assoc`,
+`unitCell_id`, `unitCell_comp`, `hcomp_cellId`, `interchange`, the six inverse laws, the three
+naturality laws `leftUnitor_naturality`, `rightUnitor_naturality`, `associator_naturality`,
+`pentagon` and `triangle`. Every statement of this roadmap about a pseudo double category is
+about this lawful class.
 
 This is Shulman's definition [Sh, Definition 2.1] with the two categories `D₀`, `D₁` and the
 functors between them unpacked. The printed text of [Sh, Definition 2.1] has `R(M ⊙ N) = RM`;
@@ -218,7 +231,7 @@ Construct, with their coherence data:
 - the loose opposite `Dˡᵒᵖ`, with `Loose a b` replaced by `Loose b a` and the loose direction of
   cells reversed;
 - the product `D × E` of two pseudo double categories;
-- the terminal double category on `PUnit`.
+- the terminal double category on `Discrete PUnit`.
 
 **API.** `(Dᵗᵒᵖ)ᵗᵒᵖ`, `(Dˡᵒᵖ)ˡᵒᵖ` and the commutation of the two duals, as isomorphisms of double
 categories (1.1); projections and pairing for the product; `LooseBicat (Dˡᵒᵖ)` is the opposite
@@ -238,8 +251,9 @@ Show that a strict double category in the sense of MatesDoubleCategories M1.1, w
 two edge categories designated tight, gives a pseudo double category whose coherence
 isomorphisms are identity cells, and that every pseudo double category with identity coherence
 cells arises this way. Show that a monoidal category `C` is the same as a pseudo double
-category on `PUnit`: loose arrows are objects of `C`, cells are morphisms, `⊙` is the tensor
-product.
+category on `Discrete PUnit`: loose arrows are objects of `C`, cells are morphisms, `⊙` is the
+tensor product. The tight category must be discrete: on a one-object category with a
+non-identity endomorphism the cells with that frame are additional data.
 
 **API.** The comparison is functorial: strict double functors of MatesDoubleCategories M1.1
 give strict double functors in the sense of 1.1, and lax monoidal functors correspond to lax
@@ -259,7 +273,7 @@ double functors between the associated double categories.
 
 - The terminal double category.
 - The double category of commutative squares in a category.
-- The double category on `PUnit` of a monoidal category.
+- The double category on `Discrete PUnit` of a monoidal category.
 
 ### Dependencies
 
@@ -345,7 +359,7 @@ double category are strict.
 
 **Checks.**
 
-- Restricted to double categories on `PUnit`, `DblCatLax` is the 2-category of monoidal
+- Restricted to double categories on `Discrete PUnit`, `DblCatLax` is the 2-category of monoidal
   categories, lax monoidal functors and monoidal natural transformations.
 
 *Needs:* 1.1, 1.2; Mathlib `Bicategory.Strict`, `Cat`. *Reference:* [Sh, Proposition 6.17 and
@@ -367,18 +381,21 @@ invertible.
 An equivalence of double categories is an equivalence in `DblCat`. Prove that a pseudo double
 functor `F` is part of an equivalence iff its functors `F₀` on tight categories and `F₁` on
 categories of loose arrows are part of equivalences of categories whose inverse functors, units
-and counits are carried to one another by `src` and `tgt`. The criterion by hom-categories
-needs restrictions along isomorphisms and is 3.5.
+and counits are carried to one another by `src` and `tgt`; this is the unpacked form of
+[Sh, Theorem 7.8]. The criterion by hom-categories needs restrictions along isomorphisms and is
+3.5.
 
 **Checks.**
 
 - For categories with pullbacks, an adjunction `L ⊣ R` with `L` preserving pullbacks induces an
   adjunction of span double categories (4.2) in `DblCat`.
-- The diagonal `D ⥤ D × D` has a right adjoint in `DblCat` exactly when the data of
-  CartesianDoubleCategories 0.1 exist; this roadmap proves only the unpacked form above.
+- For the terminal double category `1`, the diagonal `1 ⥤ 1 × 1` is an isomorphism of double
+  categories, and its inverse is both a left and a right adjoint of it in `DblCat`.
 
 *Needs:* 1.3; Mathlib `Bicategory.Adjunction`, `CategoryTheory.Adjunction`,
-`CategoryTheory.mateEquiv`. *Reference:* [GP04, §3]; [Sh, §6].
+`CategoryTheory.mateEquiv`. *Reference:* [GP04, §3] for oplax–lax adjunctions and
+[GP04, §4.1 and Theorem 4.3] for adjunctions between pseudo double functors;
+[Sh, Theorem 7.8 and §8].
 
 ### 1.5 Action on loose bicategories
 
@@ -453,8 +470,12 @@ also a conjoint of `e⁻¹`.
 
 **Checks.**
 
-- The comparison `(f ≫ g)_! ≅ f_! ⊙ g_!` followed by its inverse is the identity cell, and the
-  comparison for `𝟙 a ≫ f` agrees with the left unitor.
+- For three composable tight arrows `f`, `g`, `h`, the two globular isomorphisms
+  `(f ≫ g ≫ h)_! ≅ (f_! ⊙ g_!) ⊙ h_!` built from the comparisons, one through `(f ≫ g)_!` and
+  one through `(g ≫ h)_!` followed by the inverse associator, are equal.
+- The comparison for `𝟙 a ≫ f` agrees with the left unitor.
+- In `RelDbl` (4.1) the comparison is the equivalence of `fun x z => g (f x) = z` with
+  `fun x z => ∃ y, f x = y ∧ g y = z`.
 
 *Needs:* 2.1; Mathlib `LocallyDiscrete`, `Pseudofunctor`. *Reference:* [Sh, Proposition 4.16].
 
@@ -516,7 +537,7 @@ the naturality square of `τ` at `f`.
 - A lax double functor that is not normal need not preserve companions: the lax monoidal
   functor from the terminal monoidal category picking a non-unit monoid.
 
-*Needs:* 2.1, 1.1, 1.2. *Reference:* [Sh, §6, the paragraph before Proposition 6.8].
+*Needs:* 2.1, 1.1, 1.2. *Reference:* [Sh, §6, the paragraph after Example 6.4].
 
 ### Examples
 
@@ -572,7 +593,11 @@ of `f` and the restriction along `(𝟙 c, f)` is a conjoint. The implication fr
 implication from 1 to 3 applied to `Dᵗᵒᵖ`; write it out, since the source leaves it to duality.
 
 `IsEquipment D` is the class asserting 3, as the conjunction of `HasCompanions` and
-`HasConjoints`; the theorem supplies `IsFibered srcTgt` and its dual as instances.
+`HasConjoints`; the theorem supplies `IsFibered srcTgt` and its dual as instances. In
+`Suggested.lean` the equivalences of 3 with 1 and with 2 are
+`isEquipment_iff_isFibered_srcTgt` and `isEquipment_iff_isFibered_srcTgt_op`, and the two
+formulas are `exists_restriction_of_companion_of_conjoint` and
+`exists_extension_of_conjoint_of_companion`.
 
 **API.** `restrict f n g : Loose a b`, `extend f m g : Loose c d` defined by the two formulas
 with chosen companions and conjoints, their cartesian and opcartesian cells, and the
@@ -586,11 +611,12 @@ f^* ≅ restrict (𝟙 c) (U_c) f ≅ extend f (U_a) (𝟙 a).
 **Checks.**
 
 - Commutative squares in a category `C` form an equipment iff `C` is a groupoid.
-- The double category on `PUnit` of a monoidal category is an equipment.
+- The double category on `Discrete PUnit` of a monoidal category is an equipment.
 - `Dᵗᵒᵖ` and `Dˡᵒᵖ` are equipments when `D` is, with companions and conjoints exchanged in
   `Dˡᵒᵖ` and with restrictions and extensions exchanged in `Dᵗᵒᵖ`.
 
-*Needs:* 3.1, Layer 2; Mathlib `Functor.IsFibered`, `IsFibered.of_exists_isCartesian'`.
+*Needs:* 3.1, Layer 2; Mathlib `Functor.IsFibered`,
+`Functor.IsFibered.of_exists_isStronglyCartesian`.
 *Reference:* [Sh, Theorem 4.1, Definition 4.8, equations (4.9)–(4.12)]. In the Theory and
 Applications of Categories version the definition is numbered 4.2 and the equations (10)–(13).
 
@@ -628,10 +654,11 @@ In an equipment, for `f : a ⟶ c` and `g : b ⟶ d`, restriction and extension 
 ```
 
 with `∐_{f,g} ⊣ (f, g)^*`. Prove that the adjunction is the composite of the adjunctions of
-2.3, that `(f, g) ↦ (f, g)^*` is a pseudofunctor `(D × D)ᵒᵖ ⥤ Cat` and `(f, g) ↦ ∐_{f,g}` a
-pseudofunctor `D × D ⥤ Cat`, and that the first is the pseudofunctor of fibers of the fibration
-`srcTgt` under the equivalence of 0.2. Hom-sets across a pair of tight arrows are computed by
-either functor: `Cell m n f g ≃ (m ⟶ (f, g)^* n) ≃ (∐_{f,g} m ⟶ n)`.
+2.3, that `(f, g) ↦ (f, g)^*` is a pseudofunctor `LocallyDiscrete (D × D)ᵒᵖ ⥤ Cat` and
+`(f, g) ↦ ∐_{f,g}` a pseudofunctor `LocallyDiscrete (D × D) ⥤ Cat`, and that the first is the
+pseudofunctor of fibers of the fibration `srcTgt` under the equivalence of 0.2. Hom-sets across
+a pair of tight arrows are computed by either functor:
+`Cell m n f g ≃ (m ⟶ (f, g)^* n) ≃ (∐_{f,g} m ⟶ n)`.
 
 For a commutative square of tight arrows in each coordinate,
 
@@ -647,8 +674,10 @@ For a commutative square of tight arrows in each coordinate,
 
 construct the canonical Beck–Chevalley comparison
 `∐_{f,g} ((h, k)^* m) ⟶ (u, v)^* (∐_{p,q} m)` for `m : a ⇸ b` as the mate of the
-pseudofunctoriality isomorphism, and express it through the comparison cells
-`f^* ⊙ h_! ⇒ u_! ⊙ p^*` and `k^* ⊙ g_! ⇒ q_! ⊙ v^*` of the two squares. This roadmap constructs
+pseudofunctoriality isomorphism. Prove that under the formulas `∐_{f,g} n ≅ f^* ⊙ n ⊙ g_!` and
+`(h, k)^* m ≅ h_! ⊙ m ⊙ k^*` of 3.2 it is the loose composite of the comparison cell
+`f^* ⊙ h_! ⇒ u_! ⊙ p^*` of the first square, the identity of `m`, and the comparison cell
+`k^* ⊙ g_! ⇒ q_! ⊙ v^*` of the second square (2.4). This roadmap constructs
 the comparison; conditions under which it is invertible are the subject of
 CartesianDoubleCategories Layer 3.
 
@@ -670,9 +699,9 @@ full; the source treats it by duality. A normal lax functor has comparison cells
 `F (restrict f n g) ≅ restrict (F f) (F n) (F g)`, and these are natural and compatible with
 3.3. An equivalence of double categories transports the equipment property. A pseudo double
 functor `F : D ⥤ E` between equipments is part of an equivalence (1.4) iff its tight functor is
-an equivalence of categories and each `D(a, b) ⥤ E(F a, F b)` is an equivalence; both
-implications use restriction along isomorphisms, and neither implication holds for
-arbitrary pseudo double categories.
+an equivalence of categories and each `D(a, b) ⥤ E(F a, F b)` is an equivalence
+[Sh, Corollary 7.9, with Propositions 7.5 and 7.7]; both implications use restriction along
+isomorphisms, and neither implication holds for arbitrary pseudo double categories.
 
 Define the sub-2-categories of `DblCat`, `DblCatLax` and `DblCatOplax` on the equipments.
 
@@ -682,8 +711,8 @@ Define the sub-2-categories of `DblCat`, `DblCatLax` and `DblCatOplax` on the eq
   from `srcTgt` to `srcTgt`.
 
 *Needs:* 3.2, 1.1, 1.4, 2.5. *Reference:* [Sh, Proposition 6.8, Definitions 6.14–6.16,
-Proposition 6.17]. In the Theory and Applications of Categories version the proposition is
-numbered 6.4.
+Proposition 6.17, Theorem 7.8, Corollary 7.9]. In the Theory and Applications of Categories
+version Proposition 6.8 is numbered 6.4.
 
 ### 3.6 Proarrow equipments
 
@@ -694,10 +723,16 @@ tight arrows of `D` and with 2-cells `f ⟶ g` the globular cells `f_! ⇒ g_!`,
 `K ⥤ LooseBicat D` is a proarrow equipment. Conversely, from a proarrow equipment with `K`
 strict construct an equipment whose cells `Cell m n f g` are the 2-cells
 `m ⊙ g_! ⟶ f_! ⊙ n` of `M`. Prove the axioms of 0.1 for it, including associativity of tight
-composition of cells and interchange, and prove that the two constructions are mutually inverse
-up to isomorphism of double categories that is the identity on objects and tight arrows, and up
-to an identity-on-objects biequivalence of proarrow equipments. The source gives only a sketch
-of the converse construction and of the round trips.
+composition of cells and interchange. Prove the two round trips. Starting from an equipment
+`D`, the equipment constructed from `K ⥤ LooseBicat D` is isomorphic to `D` by an isomorphism
+of double categories that is the identity on objects and tight arrows. Starting from a proarrow
+equipment `K ⥤ M` with `K` strict and with constructed equipment `D'`, there are pseudofunctors
+from the tight 2-category of `D'` to `K` and from `LooseBicat D'` to `M`, each the identity on
+objects and on 1-cells and bijective on 2-cells. This last condition, a pseudofunctor that is
+the identity on objects and an isomorphism on each hom-category, is the comparison of
+bicategories used in this roadmap; it is stated in these terms wherever it occurs, and no
+general notion of biequivalence is needed. The source asserts that the two constructions are
+inverse up to isomorphism and gives only a sketch of the converse construction.
 
 Define the *tight 2-category* of an equipment to be `K`. It is locally discrete exactly when
 `unit : D ⥤ D₁` is full on cells between unit loose arrows with given frames; this condition is
@@ -755,8 +790,10 @@ with the legs and the frames; loose composition is by pullback. It is an equipme
 restriction along `(f, g)` is the limit of the evident diagram, extension is composition of the
 legs with `f` and `g`.
 
-**API.** `LooseBicat (SpanDbl C)` is Mathlib's `SpanBicat C ⊤ ⊤` (`Bicategory/Span/Basic.lean`),
-by an identity-on-objects biequivalence that is an isomorphism on hom-categories; the
+**API.** `LooseBicat (SpanDbl C)` is compared with Mathlib's `SpanBicat C ⊤ ⊤`
+(`Bicategory/Span/Basic.lean`) by a pseudofunctor that is bijective on objects, sending `a` to
+the object of `SpanBicat C ⊤ ⊤` with underlying object `a`, and an isomorphism on each
+hom-category; the
 construction is built through the projection and lifting API of that file
 (`πₗ`, `πᵣ`, `compLift`, `isLimitCompPullbackCone`), so that it does not depend on how
 pullbacks are chosen. A functor `F : C ⥤ C'` induces a normal oplax double functor, pseudo iff
@@ -879,7 +916,8 @@ limits other than those named above are outside this roadmap; no target here dep
 - `Mathlib/CategoryTheory/FiberedCategory/HomLift.lean`, `Cartesian.lean`, `Cocartesian.lean`,
   `Fibered.lean`, `Fiber.lean` supply `Functor.IsHomLift`, `IsCartesian`,
   `IsStronglyCartesian`, `IsCocartesian`, `IsStronglyCocartesian`, `Functor.IsPreFibered`,
-  `Functor.IsFibered` with `IsFibered.of_exists_isCartesian'`, and `Functor.Fiber`. Mathlib has
+  `Functor.IsFibered` with `Functor.IsFibered.of_exists_isStronglyCartesian`, and
+  `Functor.Fiber`. Mathlib has
   no class for opfibrations; 3.2 states condition 2 for the opposite functor.
 - `Mathlib/CategoryTheory/Bicategory/Span/Basic.lean` supplies `SpanBicat` and the pullback
   proxy API used in 4.2.
@@ -888,17 +926,20 @@ limits other than those named above are outside this roadmap; no target here dep
   `Functor.toProfunctor`, `Functor.toProfunctorRev` and `ProfCat`.
 - `Mathlib/CategoryTheory/Category/RelCat.lean` supplies `RelCat` and `RelCat.graphFunctor`.
 
-Mathlib has no double categories. The Zulip thread named in the Conventions is the only design
-discussion; it produced no pull request. If Mathlib adopts a definition of pseudo double
-category, Tau Ceti adopts it and re-expresses this roadmap's API on it.
+Mathlib has no double categories and no biequivalences of bicategories. If Mathlib adopts a
+definition of pseudo double category, Tau Ceti adopts it and re-expresses this roadmap's API on
+it.
 
 ### From Tau Ceti
 
-- `TauCeti/CategoryTheory/Bicategory/Strict/Pseudofunctor.lean` and
-  `TauCeti/CategoryTheory/Bicategory/Biequivalence.lean` supply pseudofunctors between strict
-  bicategories and biequivalences, used in 1.3, 3.6 and 4.2.
-- `TauCeti/CategoryTheory/Bicategory/Adjunction/Basic.lean` and `Mate.lean` supply additional
-  lemmas on adjunctions and mates in a bicategory, used in 2.3 and 2.4.
+- `TauCeti/CategoryTheory/Bicategory/Strict/Pseudofunctor.lean` supplies the
+  compatibility of `Pseudofunctor.isoMapOfCommSq` with pasting of commutative squares, for
+  pseudofunctors out of a strict bicategory; it is used in 3.4 for the isomorphisms that the
+  pseudofunctors `(f, g) ↦ (f, g)^*` and `(f, g) ↦ ∐_{f,g}` assign to commutative squares of
+  tight arrows.
+
+Adjunctions and mates in a bicategory (2.3, 2.4) are those of Mathlib's
+`Bicategory/Adjunction/Basic.lean` and `Adjunction/Mate.lean`, listed above.
 
 ### From MatesDoubleCategories
 
