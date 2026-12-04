@@ -11,7 +11,7 @@ import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Normalized
 These signatures are suggested forms, not an exhaustive checklist. `README.md` is the definitive
 roadmap. The statements cover normalized Mellin continuation and algebraic Dirichlet values
 (§§0.1–0.4), existence of the Iwasawa logarithm (§0.6), arithmetic smoothing, wild-character
-interpolation and tame interpolation (§§1.2, 2.2 and 2.4), the tame Kummer congruence (§2.6a),
+interpolation and tame interpolation (§§1.2, 2.2 and 2.4), the Kummer congruences (§2.6a),
 complex and p-adic logarithmic values and the Bernoulli residue limit
 (§§3.4, 3.6–3.7), continuous and locally analytic Morita Gamma, Gross–Koblitz,
 Ferrero–Greenberg and the finite-level distribution rank theorem (Layer 4), and the full
@@ -192,26 +192,25 @@ theorem existsUnique_tameMeasure (p : ℕ) [Fact p.Prime]
         -η.generalizedBernoulli (k + 1) / (k + 1) := by
   sorry
 
-/-- Kummer congruence for a nonprincipal tame character, at modulus `D * p` (README §2.6a).
-The coefficients `K` carry the general hypotheses of `existsUnique_tameMeasure`; `teich` is the
-Teichmüller character modulo `p` (trivial at `p = 2`). Both values are integral and they agree
-modulo `p`, stated through the norm of `K`. -/
-theorem tameKummerCongruence (p : ℕ) [Fact p.Prime] [NeZero p]
+/-- Kummer congruences for a character whose modulus `N` is divisible by `p` and whose conductor
+is not a power of `p` (README §2.6a). The coefficients `K` carry the general hypotheses of
+`existsUnique_tameMeasure`; `teich` is the Teichmüller character modulo `p` (trivial at `p = 2`).
+For `1 ≤ m ≤ n` with `p ^ r ∣ n - m`, both values are integral and they agree modulo `p ^ (r + 1)`,
+stated through the norm of `K`. -/
+theorem kummerCongruence (p : ℕ) [Fact p.Prime] [NeZero p]
     {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     [Algebra ℤ_[p] K] [IsBoundedSMul ℤ_[p] K] [ContinuousSMul ℤ_[p] K] [Algebra ℚ K]
-    (D : ℕ) [NeZero D] (hD : D.Coprime p) (η : DirichletCharacter K D) (hne : η ≠ 1)
-    (hη : ∀ a, ‖η a‖ ≤ 1)
+    (N : ℕ) [NeZero N] (hpN : p ∣ N) (χ : DirichletCharacter K N)
+    (hcond : ∀ k : ℕ, χ.conductor ≠ p ^ k) (hχ : ∀ a, ‖χ a‖ ≤ 1)
     (teich : DirichletCharacter ℤ_[p] p)
     (hteich : ∀ a : ZMod p, a ≠ 0 → PadicInt.toZMod (teich a) = a)
-    (n : ℕ) (hn : 1 ≤ n) :
-    let η' : DirichletCharacter K (D * p) :=
-      DirichletCharacter.changeLevel (dvd_mul_right D p) η
-    let teich' : DirichletCharacter K (D * p) :=
-      DirichletCharacter.changeLevel (dvd_mul_left p D) (teich.ringHomComp (algebraMap ℤ_[p] K))
-    ‖η'.generalizedBernoulli n / n‖ ≤ 1 ∧
-      ‖(η' * teich' ^ (n - 1)).generalizedBernoulli 1‖ ≤ 1 ∧
-      ‖η'.generalizedBernoulli n / n - (η' * teich' ^ (n - 1)).generalizedBernoulli 1‖ ≤
-        ‖(p : K)‖ := by
+    (m n r : ℕ) (hm : 1 ≤ m) (hmn : m ≤ n) (hr : p ^ r ∣ n - m) :
+    let teich' : DirichletCharacter K N :=
+      DirichletCharacter.changeLevel hpN (teich.ringHomComp (algebraMap ℤ_[p] K))
+    ‖χ.generalizedBernoulli n / n‖ ≤ 1 ∧
+      ‖(χ * teich' ^ (n - m)).generalizedBernoulli m / m‖ ≤ 1 ∧
+      ‖χ.generalizedBernoulli n / n - (χ * teich' ^ (n - m)).generalizedBernoulli m / m‖ ≤
+        ‖(p : K)‖ ^ (r + 1) := by
   sorry
 
 /-- The complex cyclotomic logarithm sum has the inverse-character Gauss normalization. -/
