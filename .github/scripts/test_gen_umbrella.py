@@ -2058,9 +2058,22 @@ A table of the layer's internal needs.
         text = (root / "umbrellas" / "GRH.toml").read_text(encoding="utf-8")
         umbrella = tomllib.loads(text)
         assert umbrella["exclude_layers"] == [COMPARISON], umbrella       # written by hand, kept
-        # the header names the invocation that keeps to the items, and says that `--roadmap-only`
-        # alone still takes the excluded layers of the root
+        # the header says what `--roadmap-only` alone does, names the target list alone, which keeps new
+        # authoring to the items, and with the umbrella, and says what the umbrella adds; it says that
+        # `--roadmap-only` alone still takes the excluded layers of the root, and that finishing the list
+        # establishes the goal but need not complete every roadmap of the members
+        assert "With `--roadmap-only GRH` alone the worker authors in a member it draws, preferring the targets of " \
+               "its `sections`." in comment_text(text), text
+        assert "#   tauceti work --roadmap-targets umbrellas/GRH-targets.md" in text.splitlines(), text
         assert INVOCATION in text.splitlines(), text
+        assert "The target list alone keeps new authoring to its items: a round takes an open item of the list " \
+               "whose needs are done, and when the list offers none, it authors nothing:" in comment_text(text), text
+        assert "Adding `--roadmap-only GRH` takes the items only from the members that exist as roadmap areas, " \
+               "scopes the maintenance of open pull requests to the members, as `--roadmap-only` does to an area, " \
+               "and names the umbrella and its description in the agent's prompt:" in comment_text(text), text
+        assert "Finishing the target list establishes the goal. It need not complete every roadmap of the members: " \
+               "a unit of a member that the goal does not need, such as one of a layer that `exclude_layers` sets " \
+               "outside the goal, is no item of the list." in comment_text(text), text
         assert "A layer under TauCetiRoadmap/Fam/ whose heading's title is one of `exclude_layers` is outside the " \
                "goal with every unit in it that the goal does not need, and what those need is not followed; a unit " \
                "of such a layer that a unit of the goal needs is in the goal, with what it needs." \
@@ -2849,6 +2862,15 @@ The comparison, stated in one piece.
         code, check = self.run_script(root=self.root / "messages")
         assert code == 1 and "names a unit of a layer that an umbrella's `exclude_layers` names, in a form the " \
                              "generator does not read" in check, check
+        # the advice records a real need in a form that is read, says that taking the title out of
+        # `exclude_layers` does not record it, and has a need stated in error corrected
+        assert "in a form that is not read: if the need is real, write `§2.1` on a *Needs:* line of the unit that " \
+               "needs it; if it is stated in error, correct it" in output, output
+        assert "A real need is recorded by naming the unit in a form that is read (`Layer 8`, `§8.1`, " \
+               "`FamRoute §8.1` on the *Needs:* line of the unit that needs it); it is then followed like any other " \
+               "need. Taking the title out of `exclude_layers` puts every layer of that title into the goal, but " \
+               "does not record the need. A need stated in error is corrected instead: reword the sentence so that " \
+               "it names no such unit." in check, check
         rest = stats.replace("layers outside the goal (exclude_layers)", "")
         assert "outside the goal" not in output + check + rest, (output, check, stats)
 
@@ -3010,6 +3032,8 @@ Gamma §1.1.
         assert "exclude_layers" not in text, text
         assert INVOCATION in text.splitlines(), text
         assert "The root's area has no `sections`: all of it is in scope." in comment_text(text), text
+        assert "It need not complete every roadmap of the members: a unit of a member that the goal does not need " \
+               "is no item of the list." in comment_text(text), text
         code, output = self.run_script("--stats", root=root)
         assert "exclude_layers" not in output, output
         # a key that names no layer of the tree changes no item
