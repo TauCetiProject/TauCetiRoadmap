@@ -19,12 +19,17 @@ regular, coherent and intuitionistic first-order logic (6.5).
 The roadmap builds on Mathlib's fibered categories (`Functor.IsFibered`, `HasFibers`, cartesian
 morphisms), which supply the fibrations and their fibres but no reindexing functors; on Mathlib's
 mate calculus for adjunctions; and on Mathlib's regular categories and subobject lattices, which
-supply images, pullback of subobjects and Frobenius reciprocity for the main example. It feeds
-[DoubleCategoricalQuantification](../DoubleCategoricalQuantification/README.md), which proves that
-the source–target fibration of a suitably structured double category of relations is a regular,
-a coherent and a first-order fibration.
+supply images, pullback of subobjects and Frobenius reciprocity for the main example. The
+Beck–Chevalley identity for images in a regular category and the regularity of `Type u`, used in
+5.3, are targets of the roadmap BicategoriesOfRelations (its 4.1 and 4.4) and are cited from it.
+This roadmap feeds the roadmap DoubleCategoricalQuantification, which proves that the
+source–target fibration of a suitably structured double category of relations is a regular, a
+coherent and a first-order fibration.
 
 ## Conventions
+
+**Names.** Names in code font that are not Mathlib or Tau Ceti declarations are proposed names.
+Those that `Suggested.lean` declares are declared there with the meaning given here.
 
 **Fibrations.** A fibration is a functor `p : E ⥤ B` with Mathlib's `[p.IsFibered]`. Objects and
 morphisms of `E` lie over objects and morphisms of `B` in the sense of Mathlib's `IsHomLift`. Do
@@ -65,7 +70,8 @@ exchanges `(r, s)` with `(v, u)`; it is a pullback square exactly when the origi
 
 **Base products.** Whenever the base is required to have finite products, they are chosen:
 the hypothesis is Mathlib's `[CartesianMonoidalCategory B]`, with `I ⊗ J`, `fst I J`, `snd I J`,
-`lift`, `toUnit` and the terminal object `𝟙_ B`. The *parametrised diagonal* is
+`lift`, `toUnit` and the terminal object `𝟙_ B`. For `u : K ⟶ I`, the map written `u ⊗ 𝟙 J` is
+Mathlib's `u ▷ J : K ⊗ J ⟶ I ⊗ J`. The *parametrised diagonal* is
 
 ```text
 δ_{I,J} = lift (𝟙 (I ⊗ J)) (snd I J) : I ⊗ J ⟶ (I ⊗ J) ⊗ J,
@@ -75,9 +81,12 @@ and the plain diagonal is `Δ_J = lift (𝟙 J) (𝟙 J) : J ⟶ J ⊗ J`.
 
 **Fibrewise structure.** Fibrewise limits and colimits are stated with Mathlib's
 `HasFiniteProducts`, `HasFiniteCoproducts`, `PreservesFiniteProducts` and
-`PreservesFiniteCoproducts`. A fibre is *cartesian closed* when it has finite products and
-Mathlib's `MonoidalClosed` holds for the cartesian monoidal structure they determine (Mathlib's
-former `CartesianClosed` is deprecated in favour of this). Binary products in a fibre are written
+`PreservesFiniteCoproducts`. Wherever a statement names a product of two objects of a fibre
+(Frobenius, exponentials, the classes of Layer 4), the finite products of every fibre are chosen:
+each fibre carries a `CartesianMonoidalCategory` instance, which
+`CartesianMonoidalCategory.ofHasFiniteProducts` supplies when none is given. A fibre is
+*cartesian closed* when Mathlib's `MonoidalClosed` holds for this structure. Binary products in a
+fibre are written
 `X × Y` in general and `X ∧ Y` in a preorder fibration; binary coproducts are `X + Y` and `X ∨ Y`;
 the terminal and initial objects are `⊤` and `⊥`; the exponential is `X ⇒ Y`.
 
@@ -98,7 +107,8 @@ For a fibration `p` with `[HasFibers p]` and `u : I ⟶ J`, define `reindex p u 
 object `Y` it is the domain of a chosen cartesian lift of `u` with codomain `Y`, taken in the fibre
 over `I` (Mathlib's `HasFibers.mkPullback` and `HasFibers.pullbackMap`). On a morphism it is the
 unique vertical map induced by the universal property of the lift (`HasFibers.inducedMap`). Write
-`u̅_Y : u^* Y ⟶ Y` for the chosen cartesian lift, a morphism of `E` over `u`, natural in `Y`.
+`u̅_Y : u^* Y ⟶ Y` for the chosen cartesian lift (`reindexLift p u Y`), a morphism of `E` over
+`u`, natural in `Y`.
 
 Prove the universal property in the form used everywhere below: for `X` over `I` and `Y` over `J`,
 composition with `u̅_Y` is a bijection between morphisms `X ⟶ u^* Y` of `E_I` and morphisms
@@ -114,6 +124,9 @@ composition with `u̅_Y` is a bijection between morphisms `X ⟶ u^* Y` of `E_I`
 - Independence of the `HasFibers` instance: for two instances, reindexing commutes with the
   comparison equivalences of fibres up to a canonical isomorphism.
 - `reindex p u` is an equivalence when `u` is an isomorphism.
+- The inclusion `HasFibers.ι I` of a fibre is faithful (Mathlib) and reflects isomorphisms: a
+  morphism of `E_I` whose image in `E` is an isomorphism is an isomorphism. Mathlib has no such
+  instance for `Fiber.fiberInclusion` or for `HasFibers.ι`; prove it for both.
 
 **Checks.**
 
@@ -123,7 +136,8 @@ composition with `u̅_Y` is a bijection between morphisms `X ⟶ u^* Y` of `E_I`
 
 *Needs:* Mathlib `Functor.IsFibered`, `Functor.IsCartesian`, `Functor.IsStronglyCartesian`,
 `HasFibers`, `HasFibers.mkPullback`, `HasFibers.pullbackMap`, `HasFibers.inducedMap`,
-`Functor.Fiber`.
+`HasFibers.Fib.hom_ext`, `HasFibers.Fib.isoMk`, `IsCartesian.ext`,
+`IsStronglyCartesian.isIso_of_base_isIso`, `Functor.Fiber`.
 *Reference:* Jacobs, §1.4 (cloven fibrations and reindexing).
 
 ### 0.2 Pseudofunctoriality
@@ -328,7 +342,8 @@ u^* (Y ⇒ Z) ⟶ (u^* Y ⇒ u^* Z),
 ```
 
 the transpose of `u^* (Y ⇒ Z) × u^* Y ≅ u^* ((Y ⇒ Z) × Y) ⟶ u^* Z`, is an isomorphism for all
-`Y`, `Z` over `J`. In a preorder fibration that also has fibred finite coproducts, the posetal
+`Y`, `Z` over `J`; it is Mathlib's `expComparison (reindex p u) Y` at `Z`. In a preorder
+fibration that also has fibred finite coproducts, the posetal
 reflection of each fibre is then a Heyting algebra and reindexing is a Heyting homomorphism.
 
 **API.**
@@ -451,7 +466,10 @@ families are used: all pullback squares; the *projection squares*
 
 For one commuting square with all four adjoints (`∐_r`, `∐_s`, `∏_u`, `∏_v`), the functors
 `v^* ⋙ ∐_r` and `∐_s ⋙ u^*` are left adjoint to `r^* ⋙ ∏_v` and `∏_u ⋙ s^*` respectively, and
-`bc_∐` and `bc_∏` are conjugate under these adjunctions. Hence
+`bc_∐` and `bc_∏` are conjugate under these adjunctions: `bc_∐` is a mate of the inverse of
+`reindexSquare`, `bc_∏` is the mate of the same transformation under the other pair of
+adjunctions, and Mathlib's `iterated_mateEquiv_conjugateEquiv` identifies the iterated mate with
+the conjugate. Hence
 
 ```text
 bc_∐ is an isomorphism  ↔  bc_∏ is an isomorphism.
@@ -478,26 +496,30 @@ all pullback squares; and conversely with the roles exchanged.
   it follows from Beck–Chevalley for coproducts along `u` and `u ⊗ 𝟙 J` in those transposed
   squares, not from Beck–Chevalley for simple coproducts.
 
-*Needs:* 2.2; Mathlib `conjugateEquiv`, `conjugateIsoEquiv`, `Adjunction.comp`.
+*Needs:* 2.2; Mathlib `conjugateEquiv`, `conjugateIsoEquiv`, `Adjunction.comp`,
+`iterated_mateEquiv_conjugateEquiv`, `conjugateEquiv_iso`, `conjugateEquiv_of_iso`.
 *Reference:* Jacobs, §1.9.
 
 ### 2.4 Frobenius reciprocity
 
-Assume fibred binary products and a coproduct along `u : I ⟶ J`. The *Frobenius comparison* is
+Assume chosen finite products in the fibres over `I` and `J` and a coproduct along `u : I ⟶ J`.
+The *Frobenius comparison* is
 
 ```text
 frob : ∐_u (u^* Y × X) ⟶ Y × ∐_u X        for X over I, Y over J,
 ```
 
 whose first component is the transpose of the projection `u^* Y × X ⟶ u^* Y` and whose second
-component is `∐_u` of the projection to `X`. The coproduct *satisfies Frobenius* when `frob` is an
-isomorphism for all `X`, `Y`. In a preorder fibration this is
+component is `∐_u` of the projection to `X`. It is Mathlib's `frobeniusMorphism` for the
+adjunction `∐_u ⊣ u^*`, a natural transformation in `X` for each `Y`. The coproduct *satisfies
+Frobenius* when `frob` is an isomorphism for all `X`, `Y`. In a preorder fibration this is
 `Y ∧ ∃_u X ≤ ∃_u (u^* Y ∧ X)`, the other inequality being automatic.
 
 **API.**
 
-- `CoproductAlong.frobeniusMap`, its naturality in `X` and `Y`, the predicate, and independence
-  of the choice of coproduct.
+- `CoproductAlong.frobeniusMap`, its naturality in `Y`, the predicate
+  `CoproductAlong.IsFrobenius`, and independence of the choice of coproduct and of the chosen
+  finite products.
 - Frobenius is stable under composition of maps and holds along isomorphisms.
 - Preorder form and the symmetric variant `∃_u (X ∧ u^* Y) ≈ ∃_u X ∧ Y`.
 
@@ -509,7 +531,7 @@ isomorphism for all `X`, `Y`. In a preorder fibration this is
 - For a regular category, Mathlib's `Regular.exists_inf_pullback_eq_exists_inf` is Frobenius for
   the subobject fibration (5.3).
 
-*Needs:* 1.1, 2.1.
+*Needs:* 1.1, 2.1; Mathlib `frobeniusMorphism`.
 *Reference:* Jacobs, §1.9; Lawvere 1970.
 
 ### 2.5 Frobenius and exponentials
@@ -521,11 +543,12 @@ Assume fibred finite products, cartesian closed fibres over `I` and `J`, and a c
 2. `u^*` preserves exponentials, that is, `u^* (Y ⇒ Z) ⟶ (u^* Y ⇒ u^* Z)` is an isomorphism for
    all `Y`, `Z` over `J`.
 
-The proof is the Yoneda argument on
-`Hom(∐_u (u^* Y × X), Z) ≅ Hom(X, u^* Y ⇒ u^* Z)` and
-`Hom(Y × ∐_u X, Z) ≅ Hom(X, u^* (Y ⇒ Z))`; record that the two comparison maps correspond under
-these bijections. Corollary: in a fibred cartesian closed category every coproduct along a map
-satisfies Frobenius.
+The comparison map of (2) is Mathlib's `expComparison (reindex p u) Y`, and the equivalence is
+Mathlib's `frobeniusMorphism_iso_of_expComparison_iso` and
+`expComparison_iso_of_frobeniusMorphism_iso` applied to the adjunction `∐_u ⊣ u^*`: the two
+comparison maps are conjugate (`frobeniusMorphism_mate`). The target here is the statement for
+`CoproductAlong`, not a second proof. Corollary: in a fibred cartesian closed category every
+coproduct along a map satisfies Frobenius.
 
 **API.**
 
@@ -541,7 +564,8 @@ satisfies Frobenius.
   `interior {0} ∩ ℝ = ∅` with `{0} ∩ ℝ = {0}`, and 1.3 shows that the interior map does not
   preserve `⇒`.
 
-*Needs:* 1.3, 2.4.
+*Needs:* 1.3, 2.4; Mathlib `expComparison`, `frobeniusMorphism_mate`,
+`frobeniusMorphism_iso_of_expComparison_iso`, `expComparison_iso_of_frobeniusMorphism_iso`.
 *Reference:* Jacobs, §1.9; Lawvere 1970.
 
 ### 2.6 Simple quantification
@@ -585,7 +609,8 @@ Beck–Chevalley for the corresponding squares.
 
 ### Dependencies
 
-Layers 0 and 1; Mathlib `CategoryTheory/Adjunction/Mates.lean`, `IsPullback`,
+Layers 0 and 1; Mathlib `CategoryTheory/Adjunction/Mates.lean`,
+`CategoryTheory/Monoidal/Closed/Functor.lean`, `IsPullback`,
 `CategoryTheory/FiberedCategory/Cocartesian.lean`.
 
 ## Layer 3: equality
@@ -676,7 +701,8 @@ where `∐_{snd}` is the simple coproduct along `snd I J : I ⊗ J ⟶ J` (2.6).
 that `p` has coproducts along every map, and that these coproducts satisfy Frobenius. On the
 projections and parametrised diagonals they agree with the given structure, hence satisfy
 Beck–Chevalley for the projection squares and the diagonal squares. Beck–Chevalley for all
-pullback squares is a further property, not a consequence; it holds in the examples of Layer 5.
+pullback squares is not asserted here: it is a separate hypothesis in 4.2 and is proved
+separately for each example of Layer 5.
 
 **API.**
 
@@ -933,8 +959,9 @@ fibration* `Sub(C)` is its `∫`. Prove:
   composition with `δ_{I,J}` and `Eq(u, v)` the equalizer subobject.
 - If `C` is regular (Mathlib's `Regular`), `Sub(C)` has coproducts along every map, given by
   `Subobject.exists` with `Subobject.existsPullbackAdj`; they satisfy Beck–Chevalley for every
-  pullback square, because regular epimorphisms are stable under base change, and Frobenius, by
-  `Regular.exists_inf_pullback_eq_exists_inf`. Hence `Sub(C)` is a regular fibration.
+  pullback square, by the Beck–Chevalley equality of BicategoriesOfRelations 4.1 and the transfer
+  lemma of 5.1, and Frobenius, by `Regular.exists_inf_pullback_eq_exists_inf`. Hence `Sub(C)` is
+  a regular fibration. The equality of subobjects itself is not proved here.
 - Define `IsCoherentCategory C`: `C` is regular, every `Subobject X` has a least element and
   binary suprema, and every `Subobject.pullback f` preserves them. Then `Sub(C)` is a coherent
   fibration; distributivity is derived from Frobenius and pullback-stability, not assumed.
@@ -942,16 +969,19 @@ fibration* `Sub(C)` is its `∫`. Prove:
   map, has an upper adjoint `∀_f`. Then every `Subobject X` is a Heyting algebra with
   `A ⇒ B = ∀_a (a^* B)` for `a` the arrow of `A`, pullback preserves `⇒`, and `Sub(C)` is a
   first-order fibration.
-- `Type u` is a Heyting category, and `Types.subobjectEquivSet` extends to an isomorphism of
+- `Type u` is a Heyting category, its regularity being `Regular (Type u)` of
+  BicategoriesOfRelations 4.4, and `Types.subobjectEquivSet` extends to an isomorphism of
   first-order fibrations between `Sub(Type u)` and the powerset fibration.
 
 **API.**
 
 - `Sub(C)`, the classes `IsCoherentCategory` and `IsHeytingCategory`, the four theorems, and the
   comparison with the powerset fibration.
-- The Beck–Chevalley identity `(Subobject.pullback u).obj ((Subobject.exists s).obj A) =
-  (Subobject.exists r).obj ((Subobject.pullback v).obj A)` for `IsPullback r v u s` in a regular
-  category.
+- The Beck–Chevalley comparison of 2.2 for `Sub(C)`, `C` regular, is an isomorphism for every
+  `IsPullback r v u s`. Under the comparison of 5.1 this is the equality
+  `(Subobject.pullback u).obj ((Subobject.exists s).obj A) =
+  (Subobject.exists r).obj ((Subobject.pullback v).obj A)`, which is BicategoriesOfRelations 4.1
+  with `f = s`, `g = u`, `f' = v`, `g' = r`.
 - A functor preserving finite limits and regular epimorphisms between regular categories induces
   a morphism of regular fibrations.
 
@@ -964,7 +994,8 @@ fibration* `Sub(C)` is its `∫`. Prove:
 - For a monomorphism `f`, `Subobject.exists f = Subobject.map f` (`Subobject.exists_iso_map`), so
   `∃_f A` is `A` composed with `f`.
 
-*Needs:* 5.1, 4.2; Mathlib `Subobject`, `Subobject.pullback`, `Subobject.exists`,
+*Needs:* 5.1, 4.2; BicategoriesOfRelations 4.1 (the Beck–Chevalley equality) and 4.4
+(`Regular (Type u)`); Mathlib `Subobject`, `Subobject.pullback`, `Subobject.exists`,
 `Subobject.existsPullbackAdj`, `Subobject.pullback_top`, `Subobject.inf_pullback`,
 `MonoOver.exists`, `Regular`, `Regular.exists_inf_pullback_eq_exists_inf`,
 `Types.subobjectEquivSet`.
@@ -1011,7 +1042,8 @@ fibre `Over I`, and prove that reindexing along `u` is isomorphic to `Over.pullb
 ### Dependencies
 
 Layers 0–4; Mathlib's `Subobject`, `Regular`, `Over`, `Arrow`, `ExponentiableMorphism`,
-`Order.Frame`, `Set.image` and `Preord` files listed in the supplier contracts.
+`Order.Frame`, `Set.image` and `Preord` files listed in the supplier contracts; for 5.3,
+BicategoriesOfRelations 4.1 and 4.4.
 
 ## Layer 6: predicate logic and soundness
 
@@ -1080,8 +1112,11 @@ and distributivity from the rules for `⇒`.
 **Checks.**
 
 - `φ ⊢_Γ ∃ φ'` whenever `φ` is `φ'` with a term substituted for the bound variable.
-- `∀ φ ⊢_Γ ∃ φ` is not derivable in the empty signature with one sort: it fails in the structure
-  of 6.5's second Check, so by soundness it has no derivation.
+- In the empty signature with one sort `s`, the sequent `∀ ⊤ ⊢_[] ∃ ⊤` in the empty context
+  (both quantifiers binding a variable of sort `s`) is not derivable: it fails in the structure
+  of 6.5's second Check, so by soundness it has no derivation. The empty context matters: for
+  `Γ = [s]` the sequent `∀ φ ⊢_Γ ∃ φ` is derivable, by substituting the variable of `Γ` for the
+  bound one.
 - For a signature with a relation symbol `R` of empty arity, excluded middle `⊤ ⊢ R ∨ ¬ R` is
   not derivable, by soundness in `Fam(Opens ℝ)` (6.5's third Check).
 
@@ -1179,8 +1214,8 @@ regular (coherent, first-order) sequents.
 
 - In the powerset fibration soundness specialises to: a derivable sequent `φ ⊢_Γ ψ` satisfies
   `∀ tuple, φ holds → ψ holds` in every set-valued structure.
-- In the powerset fibration with the sort interpreted by `Empty`, the sequent `∀ φ ⊢_[] ∃ φ`
-  fails for `φ = ⊤`: `⟦∀ ⊤⟧ = Set.univ` and `⟦∃ ⊤⟧ = ∅` over the one-point type.
+- In the powerset fibration with the sort interpreted by `Empty`, the sequent `∀ ⊤ ⊢_[] ∃ ⊤`
+  in the empty context fails: `⟦∀ ⊤⟧ = Set.univ` and `⟦∃ ⊤⟧ = ∅` over the one-point type.
 - In `Fam(Opens ℝ)` with a relation symbol `R` of empty arity interpreted by `Ioo 0 1` over the
   one-point type, `⊤ ⊢ R ∨ ¬ R` fails: `Ioo 0 1 ⊔ (Ioo 0 1 ⇒ ⊥)` omits the points `0` and `1`.
 
@@ -1203,7 +1238,7 @@ Check of 6.3 only.
 
 ## Downstream consumers
 
-- [DoubleCategoricalQuantification](../DoubleCategoricalQuantification/README.md) applies 4.2 to
+- The roadmap DoubleCategoricalQuantification applies 4.2 to
   the source–target functor `⟨src, tgt⟩ : D₁ ⥤ D₀ × D₀` of a locally posetal cartesian equipment,
   whose fibre over `(x, y)` is the hom-preorder `D(x, y)` and whose reindexing along `(f, g)` is
   restriction. It uses 0.3, 0.4, 1.1–1.3, 2.1–2.6, 3.1, 3.4, 4.1, 4.2 and 6.5.
@@ -1228,14 +1263,14 @@ It does not own:
   roadmap on the categorical semantics of type theory; nothing in this roadmap depends on them.
 - Higher-order logic, toposes and triposes, beyond `Type` as an example of a Heyting category.
 - Opfibrations and bifibrations as a subject: cocartesian lifts appear only in 2.1's comparison.
-- The fibrations of algebraic topology. Mathlib's and Tau Ceti's Hurewicz, Serre and Kan
-  fibrations, used by [GeneralizedCohomology](../GeneralizedCohomology/README.md), are a different
+- The fibrations of algebraic topology. Hurewicz, Serre and Kan fibrations are a different
   notion and share no declarations with this roadmap.
+- The Beck–Chevalley equality for `Subobject.exists` and `Subobject.pullback` along a pullback
+  square of a regular category, and the instance `Regular (Type u)`. Both are targets of
+  BicategoriesOfRelations (4.1 and 4.4); 5.3 cites them.
 
-The files under `TauCeti/CategoryTheory/Grothendieck/` concern sections of the covariant
-Grothendieck construction `Grothendieck F` of a functor `F : D ⥤ Cat` and limits along them; they
-are not reindexing infrastructure for `IsFibered` and are not extended here. Layer 5.1 uses
-Mathlib's contravariant `Pseudofunctor.CoGrothendieck`, which is the form Mathlib proves fibered.
+Layer 5.1 uses Mathlib's contravariant `Pseudofunctor.CoGrothendieck`, which is the form Mathlib
+proves fibered, and not the covariant `Grothendieck F` of a functor `F : D ⥤ Cat`.
 
 ## Exact supplier contracts
 
@@ -1265,8 +1300,14 @@ Mathlib's contravariant `Pseudofunctor.CoGrothendieck`, which is the form Mathli
   with fibre `F.obj ⟨op S⟩`.
 - `Mathlib/CategoryTheory/Adjunction/Mates.lean` supplies `TwoSquare`-based `mateEquiv` with its
   pasting lemmas `mateEquiv_vcomp`, `mateEquiv_hcomp`, `mateEquiv_square`, and `conjugateEquiv`
-  with `conjugateEquiv_comp` and the isomorphism form `conjugateIsoEquiv`. These carry 2.2 and
-  2.3.
+  with `conjugateEquiv_comp`, `conjugateEquiv_iso`, `conjugateEquiv_of_iso` and the isomorphism
+  form `conjugateIsoEquiv`, and `iterated_mateEquiv_conjugateEquiv`, which identifies an iterated
+  mate with a conjugate. These carry 2.2 and 2.3.
+- `Mathlib/CategoryTheory/Monoidal/Closed/Functor.lean` supplies, for a functor `F` between
+  categories with chosen finite products and a left adjoint `L ⊣ F`, the Frobenius morphism
+  `frobeniusMorphism F h A`, the exponential comparison `expComparison F A`, their conjugacy
+  `frobeniusMorphism_mate`, and `frobeniusMorphism_iso_of_expComparison_iso` and
+  `expComparison_iso_of_frobeniusMorphism_iso`. These carry 2.4 and 2.5.
 - `Mathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Defs.lean` supplies `IsPullback`.
 - `Mathlib/CategoryTheory/Monoidal/Cartesian/Basic.lean` supplies `CartesianMonoidalCategory`
   with `fst`, `snd`, `lift`, `toUnit`; `Mathlib/CategoryTheory/Monoidal/Closed/Basic.lean`
@@ -1285,8 +1326,9 @@ Mathlib's contravariant `Pseudofunctor.CoGrothendieck`, which is the form Mathli
   `MonoOver.existsPullbackAdj`; `Subobject/Types.lean` supplies `Types.subobjectEquivSet`.
 - `Mathlib/CategoryTheory/RegularCategory/Basic.lean` supplies `Regular`, its strong-epi–mono
   factorisations, stability of regular epimorphisms under base change, and Frobenius reciprocity
-  `Regular.exists_inf_pullback_eq_exists_inf`. Its module documentation lists the interpretation of
-  regular logic as open; 5.3 and 6.5 provide it.
+  `Regular.exists_inf_pullback_eq_exists_inf`. It has no Beck–Chevalley equality for
+  `Subobject.exists`, no instance `Regular (Type u)` and no interpretation of regular logic; the
+  first two come from BicategoriesOfRelations, and 5.3 and 6.5 provide the third.
 - `Mathlib/CategoryTheory/Comma/Arrow.lean` and `Mathlib/CategoryTheory/Comma/Over/Pullback.lean`
   supply `Arrow`, `Arrow.rightFunc`, `Over.map`, `Over.pullback`, `Over.mapPullbackAdj`;
   `Mathlib/CategoryTheory/LocallyCartesianClosed/ExponentiableMorphism.lean` supplies
@@ -1303,18 +1345,27 @@ Mathlib's contravariant `Pseudofunctor.CoGrothendieck`, which is the form Mathli
   and Tarski semantics, used only for the comparison Check of 6.3. Layer 6's syntax is
   many-sorted and is defined here.
 
-All missing infrastructure specified above is Tau Ceti work. Adopt any matching Mathlib interface
-that exists at implementation time, in particular a Mathlib reindexing functor for `IsFibered` or
-a Mathlib notion of coherent or Heyting category, and remove duplication when Mathlib absorbs it.
+All missing infrastructure specified above is Tau Ceti work. Where Mathlib provides a matching
+interface, in particular a reindexing functor for `IsFibered` or a notion of coherent or Heyting
+category, use Mathlib's and do not duplicate it.
 
 ### From Tau Ceti
 
-- `TauCeti/CategoryTheory/FiberedCategory/Fiber.lean` supplies the instance that
-  `Fiber.fiberInclusion` reflects isomorphisms, used in 0.1 to detect isomorphisms of a fibre in
-  the total category.
-- `TauCeti/CategoryTheory/Adjunction/Mates.lean` supplies identity mates and transfer of identity
-  and composition comparisons across mates for ordinary categories, used for the pasting
-  statements of 2.2.
+- `TauCeti/CategoryTheory/Adjunction/Mates.lean` supplies `mateEquiv_adjunction_id` (the mate
+  across identity adjunctions), `homEquiv_conjugateEquiv` (the conjugate in terms of the hom-set
+  bijections) and `app_comp_map_hom_app_of_mateEquiv`, `app_comp_map_inv_app_of_mateEquiv`, used
+  for the pasting statements of 2.2.
+
+Tau Ceti has no directory `TauCeti/CategoryTheory/FiberedCategory/`; every statement about
+fibres and reindexing in Layer 0 is a target of this roadmap.
+
+### From BicategoriesOfRelations
+
+- 4.1: the Beck–Chevalley equality
+  `(Subobject.pullback g).obj ((Subobject.exists f).obj a) =
+  (Subobject.exists g').obj ((Subobject.pullback f').obj a)` for a pullback square
+  `f' ≫ f = g' ≫ g` of a regular category. 4.4: `Regular (Type u)`. Both are used in 5.3 only;
+  Layers 0–4 and 6 do not depend on them.
 
 ## References
 
