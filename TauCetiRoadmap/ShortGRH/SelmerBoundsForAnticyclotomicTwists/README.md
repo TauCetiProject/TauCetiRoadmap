@@ -26,7 +26,10 @@ whose reductions modulo each power of `ℓ` have zero local Tate cup product wit
 the class, under every pairing that is equivariant modulo that power; pairings that are equivariant integrally
 contribute nothing, by the orthogonality of the Bloch–Kato conditions. The bound is explicit, linear in the rank of
 the lattice and uniform in `ℓ`; the power of `ℓ` that makes the cup products vanish does not depend on the rank in the
-essential cases. The proof uses quasi-Kisin modules over Kummer charts.
+essential cases. The proof uses quasi-Kisin modules over Kummer charts: for a lattice `L`, submodules of
+`W(ℂ_p^♭) ⊗ L` on whose elements every equivariant `A_inf`-linear map to `B_dR` takes values in the value field of
+the chart. The name is not used in the sense of Moon and of Du, Liu, Moon and Shimizu, whose quasi-Kisin modules
+carry a Frobenius endomorphism of finite `E`-height.
 
 The standard theory is the reference, and Layer 6 states the results on its objects. A module of cocycles that is cut
 out by the crystalline relations of a lattice potentially crystalline above `ℓ`, and normalised at an element acting
@@ -768,9 +771,10 @@ for its Frobenius, `τ = [ε^{1/p}] − 1`, `Fil^n = Fil^n B_dR` for `n ∈ ℤ`
 quasi-Kisin module of CrystallineRepresentationsAndKisinModules §5.6, of elements on which every form takes values in
 the value field `𝒦₀`; [ShortProof] calls both of them Kisin modules, `𝒩(L)` being
 `New.Lift.KummerChart.JumpLattice.kisinLoc`. That section sets the quasi-Kisin module against the Breuil–Kisin
-modules of the literature; no section identifies the modules below with those. Let `L` be a lattice over `O` that is
-crystalline over `Γ′`, with a finite set `U_L(i) ⊂ ℤ` for each letter `i` that contains the jumps of `L` at the
-embeddings over `i`.
+modules of the literature; no section identifies the modules below with those. Nor is the name used in the sense of
+Moon (2019), Definition 2.2, or of Du, Liu, Moon and Shimizu (2024), Definition 4.1, whose quasi-Kisin modules carry a
+Frobenius endomorphism of finite `E`-height. Let `L` be a lattice over `O` that is crystalline over `Γ′`, with a
+finite set `U_L(i) ⊂ ℤ` for each letter `i` that contains the jumps of `L` at the embeddings over `i`.
 
 - `M(L) = 𝕎 ⊗_{ℤ_p} L`, on which `φ` acts through `𝕎` and `Γ` diagonally. `M(L)_i`, the *part at the letter* `i`, is
   the submodule on which `1 ⊗ ζ` acts as the Teichmüller lift `[i]`; `M(L)` is the direct sum of the `M(L)_i`, and
@@ -1854,7 +1858,11 @@ coefficients).
   cited in 3.7.
 - M. Chida, M.-L. Hsieh, *Special values of anticyclotomic L-functions for modular forms*, J. reine angew. Math. 741
   (2018).
+- H. Du, T. Liu, Y. S. Moon, K. Shimizu, *Completed prismatic F-crystals and crystalline ℤ_p-local systems*,
+  arXiv:2203.03444v2 (2024): Definition 4.1, cited in 3.3a.
 - G. Gras, A. Munnier, *Extensions cycliques `T`-totalement ramifiées*, Publ. Math. Besançon (1998).
 - N. Katz, *p-adic L-functions for CM fields*, Invent. Math. 49 (1978).
 - B. Mazur, K. Rubin (2005), cited in 2.1.
+- Y. S. Moon, *Extending p-divisible groups and Barsotti–Tate deformation ring in the relative case*,
+  arXiv:1808.01580v2 (2019): Definition 2.2, cited in 3.3a.
 - J. Nekovář, *Selmer complexes*, Astérisque 310 (2006).
