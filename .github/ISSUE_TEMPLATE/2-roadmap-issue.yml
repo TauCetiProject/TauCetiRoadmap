@@ -306,6 +306,7 @@ body:
         - FiniteGroupInvariants
         - FiniteSamplingDiscrepancy
         - FiniteTwoTransitiveGroups
+        - FiniteVolumeSchemesAndHyperbolicSystems
         - FinitenessAndDualityOfGroups
         - FirstOrderOptimization
         - FlagVarieties
