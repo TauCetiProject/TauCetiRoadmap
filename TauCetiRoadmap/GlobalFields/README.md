@@ -115,15 +115,16 @@ targets are §1.4, §1.6, §2.5 and §4.1.
   complex place. `q_v` is the cardinality of the residue field at a nonarchimedean place.
 - **Completions.** `K_v` is the completion of `K` for the uniform structure of the place `v`,
   which does not depend on the representative. `O_v` is its valuation ring when `v` is
-  nonarchimedean, and `B_v` denotes `O_v` at a nonarchimedean place and all of `K_v` at an
-  archimedean place.
+  nonarchimedean, and `B_v`, `Field.Place.integerSubring v`, denotes `O_v` at a nonarchimedean
+  place and all of `K_v` at an archimedean place.
 - **Adeles and ideles.** `𝔸_K` is Mathlib's `RestrictedProduct` of the `K_v` with respect to the
   `B_v`, over all places and the cofinite filter. The idele group is `(𝔸_K)ˣ` with Mathlib's
   units topology, which is not the subspace topology of `𝔸_K`. The idele class group is
   `C_K = (𝔸_K)ˣ / K^×`, and `C_K¹` is its subgroup of norm one.
 - **Finite sets of places.** `S` denotes a finite set of places containing all archimedean
-  places. `O_S` is the ring of elements of `K` that are integral at every place outside `S`. It
-  is used only for nonempty `S`.
+  places. `O_S`, `sIntegers S`, is the ring of elements of `K` that lie in `B_v` at every place
+  `v` outside `S`, that is, are integral at every nonarchimedean place outside `S`. It is used only
+  for nonempty `S`.
 - **Characters.** Characters are continuous homomorphisms to Mathlib's `Circle`. Additive groups
   enter Mathlib's `PontryaginDual` through `Multiplicative`, as in LocallyCompactAbelianGroups.
 - **Measures.** Haar measures are regular Borel measures. `μ_v` is the *standard* additive Haar
@@ -133,7 +134,7 @@ targets are §1.4, §1.6, §2.5 and §4.1.
   nonarchimedean place and is `dμ_v(x)/‖x‖_v` at an archimedean place, that is `dx/|x|` on `ℝ^×`
   and `2 dx dy/(x² + y²)` on `ℂ^×`. `μ_K^×` is their restricted product on the ideles. These are
   the conventions of AdelicAlgebraicGroups §0.4 for number fields. No other normalization of
-  multiplicative measure is introduced; §4.4 gives the factor to the one derived from self-dual
+  multiplicative measure is introduced; §4.3 gives the factor to the one derived from self-dual
   additive measures.
 - **Counting measure on a discrete norm group.** In positive characteristic the image of the
   idele norm is the discrete group `q^ℤ`, and it carries counting measure. The measure on the
@@ -149,8 +150,9 @@ targets are §1.4, §1.6, §2.5 and §4.1.
   discriminant, `h`, `R`, `w_K` its class number, regulator and number of roots of unity.
 - For a function field, `g` is the genus, `deg v = [κ(v) : 𝔽_q]` the degree of a place, so that
   `q_v = q^(deg v)`, and `h` the number of divisor classes of degree zero.
-- Lean names are suggestions for Tau Ceti. `Field.Place` and `AbsoluteValue.` names are in the
-  root namespace; the others are in the namespace `IsGlobalField`.
+- A backticked name of this roadmap's own is a declaration of `Suggested.lean`. The README writes
+  the names beginning with `Place` with the prefix `Field.`, as they would be named in Tau Ceti;
+  `Suggested.lean` omits it.
 
 ## Layer 0: places and absolute values on a field
 
@@ -159,27 +161,28 @@ Throughout this layer `K` is an arbitrary field.
 ### 0.1 Places
 
 Define `Field.Place K` as the quotient of the nontrivial absolute values `AbsoluteValue K ℝ` by
-`AbsoluteValue.IsEquiv`. Supply:
+`AbsoluteValue.IsEquiv`, for Mathlib's setoid of that relation restricted to them
+(`placeSetoid`). Supply:
 
-- `Field.Place.mk`, the class of a nontrivial absolute value, and the induction principle;
+- `Field.Place.mk`, the class of a nontrivial absolute value, a chosen representative
+  `Field.Place.rep v`, and the induction principle;
   `mk v = mk w ↔ v.IsEquiv w`; `mk (v ^ c) = mk v` for `0 < c` whenever `v ^ c` is an absolute
   value, which it is for `c ≤ 1`.
 - `Field.Place.IsArchimedean`: a representative, equivalently every representative, fails
   Mathlib's `IsNonarchimedean`. A field with an archimedean place has characteristic zero, and a
   place is archimedean exactly when its representatives are unbounded on the image of `ℕ`.
 - For a nonarchimedean place, the valuation ring `{x | v x ≤ 1}` as a `ValuationSubring K`, its
-  maximal ideal `{x | v x < 1}` and its residue field `Field.Place.ResidueField`; these do not
-  depend on the representative. `Field.Place.IsDiscrete`: the value group `v(K^×)` of a
-  representative is a discrete subgroup of `ℝ_(>0)`, equivalently the valuation ring is a
-  discrete valuation ring. For a discrete place, `ord_v : K^× → ℤ`, normalized so that a
-  generator of the maximal ideal has order `1`.
-- `Field.Place.uniformSpace v`, the uniform structure on `K` defined by any representative, with
-  its topology, for which `K` is a topological field. Two places are equal exactly when their
-  topologies are equal.
-- `Field.Place.comap`: for a field homomorphism `σ : K → L` and a place `w` of `L` whose
+  maximal ideal `{x | v x < 1}` and its residue field; these do not depend on the representative.
+  The place is *discrete* when the value group `v(K^×)` of a representative is a discrete
+  subgroup of `ℝ_(>0)`, equivalently the valuation ring is a discrete valuation ring. For a
+  discrete place, `ord_v : K^× → ℤ`, normalized so that a generator of the maximal ideal has
+  order `1`.
+- The uniform structure of `v` on `K`, defined by any representative, with its topology, for
+  which `K` is a topological field. Two places are equal exactly when their topologies are equal.
+- Restriction: for a field homomorphism `σ : K → L` and a place `w` of `L` whose
   representatives are nontrivial on `σ(K)`, the place `w ∘ σ` of `K`. For an algebraic extension
   every place of `L` restricts to a place of `K`, because an absolute value trivial on `K` is
-  trivial on every algebraic extension. Write `w | v` when `v = comap w`.
+  trivial on every algebraic extension. Write `w | v` when `v` is the restriction of `w`.
 - The comparison maps into `Field.Place K` from the existing place types:
   `NumberField.InfinitePlace K → Field.Place K`, `w ↦ mk w`, which is injective with image the
   archimedean places; `IsDedekindDomain.HeightOneSpectrum A → Field.Place K` for a Dedekind
@@ -229,8 +232,8 @@ Functions*, Chapter 1.)
 
 ### 0.2 Completions and weak approximation
 
-For a place `v` define `Field.Place.Completion v`, written `K_v`: the completion of `K` for
-`Field.Place.uniformSpace v`. It is a complete Hausdorff topological field with a dense embedding
+For a place `v` define `Field.Place.Completion v`, written `K_v`: the completion of `K` for the
+uniform structure of `v`. It is a complete Hausdorff topological field with a dense embedding
 of `K`, and for each representative `a` of `v` it is isomorphic, as a topological field under
 `K`, to Mathlib's `AbsoluteValue.Completion a`; each representative extends to an absolute value
 of `K_v` defining its topology. For a nonarchimedean place the closure `O_v` of the valuation
@@ -277,27 +280,29 @@ are cases of the statement here under the comparison maps of §0.1, and neither 
 A place `v` is *locally compact* (`Field.Place.IsLocallyCompact`) when `K_v` is a locally compact
 space. Prove:
 
-- `isLocallyCompact_iff`: `v` is locally compact exactly when it is archimedean, or it is
-  discrete with finite residue field. In the second case `K_v` is Mathlib's
-  `IsNonarchimedeanLocalField` for the valuative relation of `v`, and `O_v` is compact.
-- For an archimedean place, `K_v` is isomorphic as a topological field to `ℝ` or to `ℂ`
-  (`Field.Place.IsReal`, `Field.Place.IsComplex`), and exactly one of the two holds.
+- `Field.Place.isLocallyCompact_iff`: `v` is locally compact exactly when it is archimedean, or
+  it is discrete with finite residue field (the predicate `SatisfiesAxiomTwo` of §1.2 on a
+  representative). In the second case `K_v` is Mathlib's `IsNonarchimedeanLocalField` for the
+  valuative relation of `v`, and `O_v` is compact.
+- For an archimedean place, `K_v` is isomorphic as a topological field to `ℝ` or to `ℂ` (the
+  place is *real* or *complex*), and exactly one of the two holds.
 - For a locally compact place define the normalized absolute value
   `Field.Place.normAbs v : K →*₀ ℝ≥0` by `‖x‖_v = MeasureTheory.distribHaarChar K_v x` for
   `x ≠ 0`: the factor by which multiplication by `x` scales every Haar measure of the additive
-  group of `K_v`. The same formula defines `‖·‖_v` on `K_v`, continuously.
+  group of `K_v`. It is multiplicative (`Field.Place.normAbs_mul`). The same formula defines
+  `‖·‖_v` on `K_v` (`Field.Place.normAbsCompletion`), continuously.
 - The values: `‖x‖_v = |x|` at a real place; `‖z‖_v = |z|²` at a complex place; and
   `‖x‖_v = q_v^(−ord_v x)` at a nonarchimedean place, where `q_v` is the cardinality of the
   residue field. In particular `‖x‖_v ≤ 1` exactly on `O_v` at a nonarchimedean place.
-- `normAbs_eq_rpow`: for every representative `a` of `v` there is `c > 0` with
+- `Field.Place.normAbs_eq_rpow`: for every representative `a` of `v` there is `c > 0` with
   `‖x‖_v = a(x)^c` for all `x`. The function `‖·‖_v` is an absolute value except at a complex
   place, and at a complex place `‖·‖_v^(1/2)` is one. In every case
   `‖x + y‖_v ≤ 4 max(‖x‖_v, ‖y‖_v)`.
 
 *Route.* For an archimedean place there are three steps. (i) A representative `a` restricts on
-`ℚ` to `|·|^c` with `0 < c ≤ 1`, by Ostrowski's theorem. (ii) *Artin's lemma*,
-`AbsoluteValue.rpow_inv_of_natCast`: the function `f = a^(1/c)` satisfies the triangle
-inequality, so it is an absolute value in the place of `a` with `f(n) = n` for `n ∈ ℕ`. Indeed
+`ℚ` to `|·|^c` with `0 < c ≤ 1`, by Ostrowski's theorem. (ii) *Artin's lemma*: the function
+`f = a^(1/c)` satisfies the triangle inequality, so it is an absolute value in the place of `a`
+with `f(n) = n` for `n ∈ ℕ`. Indeed
 `f` is multiplicative and `f(x + y) ≤ 2^(1/c) max(f x, f y)`, hence
 `f(x₁ + ⋯ + x_m) ≤ (2m)^(1/c) max f(x_i)` by grouping into `2^r ≥ m` terms; expanding
 `(x + y)^n` by the binomial theorem, with `f` of a binomial coefficient equal to that
@@ -331,7 +336,8 @@ on `ℂ = ℝ²`.
 - The places `ord_a` of `ℂ(t)` are discrete with residue field `ℂ`; their completions `ℂ((t−a))`
   are not locally compact, and they have no normalized absolute value.
 - A discrete place with infinite residue field and a nondiscrete nonarchimedean place both fail
-  `IsLocallyCompact`: the place `ord_t` of `ℚ(t)`, and the place of `ℚ_p(p^(1/p^∞))` above `p`.
+  `Field.Place.IsLocallyCompact`: the place `ord_t` of `ℚ(t)`, and the place of
+  `ℚ_p(p^(1/p^∞))` above `p`.
 
 *Needs:* §§0.1, 0.2; Mathlib `MeasureTheory.distribHaarChar`, `IsNonarchimedeanLocalField`,
 `NormedAlgebra.Real.nonempty_algEquiv_or`,
@@ -343,12 +349,12 @@ AdelicAlgebraicGroups §0.1 (*local-haar-character*).
 Let `L/K` be a finite extension and `v` a locally compact place of `K`. Prove:
 
 - The set of places `w | v` of `L` is finite and nonempty, and each is locally compact.
-- `completionTensorHom`: the natural map `L ⊗_K K_v → ∏_(w | v) L_w` is a surjective
-  homomorphism of `K_v`-algebras whose kernel is the nilradical, and it is a homeomorphism modulo
-  the kernel for the topology of a finite-dimensional `K_v`-vector space on the source. It is an
-  isomorphism when `L/K` is separable. With `n_w = [L_w : K_v]`, `Σ_(w | v) n_w ≤ [L : K]`, with
+- The natural map `L ⊗_K K_v → ∏_(w | v) L_w` is a surjective homomorphism of `K_v`-algebras
+  whose kernel is the nilradical, and it is a homeomorphism modulo the kernel for the topology of
+  a finite-dimensional `K_v`-vector space on the source. It is an isomorphism when `L/K` is
+  separable. With `n_w = [L_w : K_v]`, `Σ_(w | v) n_w ≤ [L : K]`, with
   equality exactly when `L ⊗_K K_v` is reduced.
-- `normAbs_eq_normAbs_norm`: `‖x‖_w = ‖N_(L_w/K_v) x‖_v` for `x ∈ L_w`. For `x ∈ K`,
+- `‖x‖_w = ‖N_(L_w/K_v) x‖_v` for `x ∈ L_w`. For `x ∈ K`,
   `‖x‖_w = ‖x‖_v^(n_w)`.
 - When `L ⊗_K K_v` is reduced, `∏_(w | v) ‖x‖_w = ‖N_(L/K) x‖_v` for `x ∈ L`, and
   `Σ_(w | v) Tr_(L_w/K_v) x = Tr_(L/K) x`.
@@ -402,14 +408,13 @@ K ℝ` with exponents `e : ι → ℝ` such that
 3. for every `x ≠ 0` the set of `i` with `v i x ≠ 1` is finite;
 4. for every `x ≠ 0`, `∏ᶠ i, v i x ^ e i = 1`.
 
-This is the predicate `AbsoluteValue.IsProductFormulaFamily v e`. Write `|x|_i = (v i x)^(e i)`.
+This is the predicate `IsProductFormulaFamily v e`. Write `|x|_i = (v i x)^(e i)`.
 The family is the same thing as a set of places with one Artin–Whaples valuation chosen in each.
 Supply:
 
 - invariance under reindexing along a bijection, and under replacing `(v i, e i)` by
   `((v i)^c, e i / c)` for `0 < c ≤ 1`;
-- `IsProductFormulaFamily.smul`: multiplying all exponents by one `c > 0` gives a product
-  formula family;
+- multiplying all exponents by one `c > 0` gives a product formula family;
 - the empty family is a product formula family on every field; a nonempty family exists only on
   an infinite field;
 - the *field of constants* of a family all of whose members are nonarchimedean:
@@ -440,9 +445,10 @@ Supply:
   `3 · (1/9) · 3 = 1`. With `3^(−ord_P)`, forgetting `deg P`, the product is `3 · (1/3) · 3 = 3`.
 - `ℂ(t)` with `exp(−ord_a)` for `a ∈ ℂ ∪ {∞}`, exponents `1`, is a product formula family: for
   `x = (t − 1)²/t` the orders are `2` at `1`, `−1` at `0` and `−1` at `∞`, with sum `0`.
-- `ℚ` with the `2`-adic place left out carries no product formula family supported on the
-  remaining places, whatever the exponents: at `x = 2` the only member with value `≠ 1` is the
-  real one, and `2^e = 1` forces `e = 0`.
+- `ℚ` with the `2`-adic place left out: no product formula family has exactly the remaining
+  places as its members, whatever the exponents: at `x = 2` the only member with value `≠ 1` is
+  the real one, and `2^e = 1` forces `e = 0`. The empty family, which has no members, is a
+  product formula family on `ℚ` as on every field.
 - Multiplying all exponents of the family on `ℚ` by `1/2` gives another product formula family;
   multiplying only the exponent at `2` by `1/2` does not, at `x = 2`.
 
@@ -462,9 +468,10 @@ members of a family are pairwise inequivalent absolute values on `K`, so every f
 indexed by a set of them. By §0.3 the last condition says that the member is archimedean,
 or discrete with finite residue field; this is Axiom 2 of Artin and Whaples, and the product
 formula family is their Axiom 1. The definition states the condition in the second form, on the
-absolute value itself: `¬ IsNonarchimedean (v i)`, or `IsNonarchimedean (v i)` with value group
-discrete and finitely many residue classes; `isGlobalField_iff_exists_isLocallyCompact` is the
-form with completions.
+absolute value itself, `SatisfiesAxiomTwo (v i)`: `¬ IsNonarchimedean (v i)`, or
+`IsNonarchimedean (v i)` with values below `1` bounded away from `1` (`IsDiscreteAbs`) and finitely
+many residue classes (`HasFiniteResidueField`). By `Field.Place.isLocallyCompact_iff` this is
+equivalent to the form with completions.
 
 *Why a class with values in `Prop`.* The alternatives are a structure carrying a family of
 places, or a class carrying one. By §3.6 the family is unique: it consists of all places of `K`,
@@ -483,9 +490,8 @@ as the predicate of §1.1, for the fields that have a product formula and are no
 Prove, uniformly from the axioms:
 
 - a global field is infinite;
-- `IsGlobalField.charZero_iff`: `K` has characteristic zero exactly when some member of the
-  family is archimedean, and then exactly the members above the real place of `ℚ` are, finitely
-  many;
+- `K` has characteristic zero exactly when some member of the family is archimedean, and then
+  exactly the members above the real place of `ℚ` are, finitely many;
 - in positive characteristic the field of constants of the family (§1.1) is finite, is the
   algebraic closure of the prime field in `K`, and is not `K`.
 
@@ -500,8 +506,8 @@ unity, so lies in it.
 
 **Checks.** Each of the following satisfies all of the requirements but one.
 
-- `ℚ` with the `2`-adic place removed: all the remaining places are locally compact, and there is
-  no product formula family on them (§1.1).
+- `ℚ` with the `2`-adic place removed: all the remaining places are locally compact, and no
+  product formula family has exactly these places as its members (§1.1).
 - `ℂ(t)` with the family of §1.1: a product formula family all of whose members are discrete,
   with residue field `ℂ`, infinite. No member is locally compact. The field is not global: it is
   uncountable.
@@ -519,10 +525,10 @@ unity, so lies in it.
 
 Prove:
 
-- `NumberField.isGlobalField`, an instance: a number field is a global field. The family is the
+- `isGlobalField_of_numberField`, an instance: a number field is a global field. The family is the
   infinite places with exponent `mult w`, which is `1` at a real and `2` at a complex place, and
   the finite places with exponent `1`.
-- `TauCeti.IsFunctionField.isGlobalField`: if `k` is a finite field and
+- `isGlobalField_of_isFunctionField`: if `k` is a finite field and
   `TauCeti.IsFunctionField k F`, then `F` is a global field. The family is indexed by
   `TauCeti.Place k F`, with the absolute value `c^(−deg(P) ord_P)`, `c = |k|`, and exponent `1`.
   The same for Mathlib's `FunctionField k F`. No separability is assumed.
@@ -620,25 +626,30 @@ Functions*, Chapter 12.)
 
 Let `K` be a global field. Prove, by cases through §1.4:
 
-- every place of `K` is locally compact; `Field.Place K` is countably infinite, so that the index
-  type of every product formula family on `K` is countable; the archimedean places are finite in
-  number, and there are none in positive characteristic;
-- `placeEquivNumberField : Field.Place K ≃ TauCeti.GlobalNumberFields.Place K` for a number
-  field, extending the two maps of §0.1, with `‖x‖_v` equal to
-  `TauCeti.GlobalNumberFields.normalizedAbsValue`;
-- `placeEquivFunctionField : Field.Place F ≃ TauCeti.Place k F` for a finite field `k` and
+- every place of `K` is locally compact (`IsGlobalField.locallyCompactSpace_completion`);
+  `Field.Place K` is countably infinite (`IsGlobalField.countable_place` for countability), so
+  that the index type of every product formula family on `K` is countable; the archimedean places
+  are finite in number (`IsGlobalField.finite_isArchimedean`), and there are none in positive
+  characteristic;
+- an equivalence `Field.Place K ≃ TauCeti.GlobalNumberFields.Place K` for a number field,
+  extending the two maps of §0.1, with `‖x‖_v` equal to
+  `TauCeti.GlobalNumberFields.normalizedAbsValue`; `exists_placeEquivNumberField` states that an
+  equivalence with this equality exists;
+- an equivalence `Field.Place F ≃ TauCeti.Place k F` for a finite field `k` and
   `TauCeti.IsFunctionField k F`, inverse to the map of §0.1, with
-  `‖x‖_v = |k|^(−deg(P) ord_P x)` and `q_v = |k|^(deg P)`. In particular every place of `F` is
-  trivial on `k`, and the right side does not depend on `k` among the finite subfields over
-  which `F` is a function field;
+  `‖x‖_v = |k|^(−deg(P) ord_P x)` for `x ≠ 0` and `q_v = |k|^(deg P)`. In particular every place
+  of `F` is trivial on `k`, and the right side does not depend on `k` among the finite subfields
+  over which `F` is a function field. `exists_placeEquivFunctionField` states that an
+  equivalence with the first equality exists;
 - for a Dedekind domain `A` with fraction field `K`, not a field, the map of §0.1 identifies
   `IsDedekindDomain.HeightOneSpectrum A` with the complement of a set `S_A` of places that
   contains all archimedean places, and `S_A` is nonempty. `A` is the ring of elements of `K`
   integral at every place outside `S_A`, and every `O_S` with `S` nonempty is such an `A`, with
   `S_A = S`;
 - `IsGlobalField.finprod_normAbs_eq_one`: for `x ∈ K^×`, `‖x‖_v = 1` for all but finitely many
-  places, and `∏ᶠ v, ‖x‖_v = 1`. This is the product formula in its normalized form; with
-  §0.3 it exhibits a product formula family on `K` indexed by all places.
+  places (`IsGlobalField.finite_mulSupport_normAbs`), and `∏ᶠ v, ‖x‖_v = 1`. This is the product
+  formula in its normalized form; with §0.3 it exhibits a product formula family on `K` indexed
+  by all places.
 
 *Route.* A number field has no places other than those of §0.1: a place restricts to a place of
 `ℚ`, which by Ostrowski's theorem is real or `p`-adic, and the places of `K` above a given one
@@ -779,15 +790,19 @@ NumberFieldArithmetic §5.1; AlgebraicCurves §5.7.
 Define
 
 ```text
-IsGlobalField.AdeleRing K := Πʳ v : Field.Place K, [K_v, B_v]
+AdeleRing K := Πʳ v : Field.Place K, [K_v, B_v]
 ```
 
 Mathlib's restricted product over all places for the cofinite filter, where `B_v = O_v` at a
-nonarchimedean place and `B_v = K_v` at an archimedean place; write `𝔸_K`. An element is a family
-`(x_v)` with `x_v ∈ O_v` for all but finitely many `v`. Prove, uniformly:
+nonarchimedean place and `B_v = K_v` at an archimedean place; write `𝔸_K` for `AdeleRing K`. An
+element is a family `(x_v)` with `x_v ∈ O_v` for all but finitely many `v`. Prove, uniformly:
 
+- an element of `K` lies in `O_v` for all but finitely many `v`
+  (`IsGlobalField.eventually_mem_integerSubring`), so that `x ↦ (x)_v` is a ring homomorphism
+  `diagonal : K →+* 𝔸_K`, the diagonal map;
 - `𝔸_K` is a commutative topological ring and a `K`-algebra through the diagonal map, which is
-  injective; it is Hausdorff, locally compact, second countable and σ-compact;
+  injective; it is Hausdorff, locally compact (`IsGlobalField.locallyCompactSpace_adeleRing`),
+  second countable and σ-compact;
 - for a finite set `S` of places containing the archimedean ones, `𝔸_(K,S) = ∏_(v ∈ S) K_v ×
   ∏_(v ∉ S) O_v` is an open subring with the product topology, `𝔸_K` is the union of the
   `𝔸_(K,S)`, and a subset of `𝔸_K` is open exactly when it meets every `𝔸_(K,S)` in an open set;
@@ -805,8 +820,9 @@ nonarchimedean place and `B_v = K_v` at an archimedean place; write `𝔸_K`. An
   `C_v ⊆ K_v` with `C_v = O_v` for all but finitely many `v`.
 
 The topology, the ring structure and local compactness are Mathlib's for `RestrictedProduct`;
-the hypotheses to check are that the `B_v` are open subrings and that all but finitely many are
-compact, which is §2.1 with the finiteness of the archimedean places. The decomposition along a
+the hypotheses to check are that the `B_v` are open subrings
+(`Field.Place.fact_isOpen_integerSubring`) and that all but finitely many are compact, which is
+§2.1 with the finiteness of the archimedean places. The decomposition along a
 set of places and the description of compact subsets are RestrictedProducts Layers 1 and 2, and
 second countability is the countability of `Field.Place K` (§1.5).
 
@@ -832,28 +848,32 @@ compactness instances; RestrictedProducts Layers 0, 1 and 2.
 
 ### 2.3 Comparison with the existing adele rings
 
-Prove, as isomorphisms of topological rings that are `K`-algebra maps and commute with the
-projections to the completions through the isomorphisms of §2.1:
+Prove the following comparisons. The first three are isomorphisms of topological rings that are
+`K`-algebra maps and commute with the projections to the completions through the isomorphisms of
+§2.1:
 
-- `adeleRingEquivNumberField : 𝔸_K ≃ NumberField.AdeleRing (𝓞 K) K` for a number field `K`,
-  restricting to `K_∞ ≃ NumberField.InfiniteAdeleRing K` and
-  `𝔸_K^fin ≃ IsDedekindDomain.FiniteAdeleRing (𝓞 K) K`;
+- an isomorphism `𝔸_K ≃ NumberField.AdeleRing (𝓞 K) K` for a number field `K`, restricting to
+  `K_∞ ≃ NumberField.InfiniteAdeleRing K` and `𝔸_K^fin ≃ IsDedekindDomain.FiniteAdeleRing (𝓞 K) K`;
+  `exists_adeleRingEquivNumberField` states that a ring isomorphism exists that is a
+  homeomorphism and is compatible with the two diagonal maps of `K`;
 - for a Dedekind domain `A` with fraction field `K`, not a field, and `S_A` as in §1.5,
   `𝔸_K^(S_A) ≃ IsDedekindDomain.FiniteAdeleRing A K`, so that
   `𝔸_K ≃ K_(S_A) × IsDedekindDomain.FiniteAdeleRing A K`, with `K_(S_A)` as in §2.2, the product
   `∏_(v ∈ S_A) K_v` when `S_A` is finite;
-- `adeleRingEquivFunctionField`: for a finite field `k` and `TauCeti.IsFunctionField k K`,
-  `𝔸_K` is the restricted product of the `P.Completion` over `P : TauCeti.Place k K` with respect
-  to their valuation rings, which is the adele ring of
-  AutomorphicLFunctionsAndLocalFactors §AL.0.6.1;
+- for a finite field `k` and `TauCeti.IsFunctionField k K`, `𝔸_K` is the restricted product of
+  the `P.Completion` over `P : TauCeti.Place k K` with respect to their valuation rings, which is
+  the adele ring of AutomorphicLFunctionsAndLocalFactors §AL.0.6.1;
 - for a function field, the repartition ring `A_K` of AlgebraicCurves §4.1, whose entries are in
   `K`, maps injectively to `𝔸_K` with dense image; for a divisor `D` the preimage of
   `𝔸_K(D) = {x | ord_v x_v ≥ −D(v) for all v}` is `TauCeti.adeleFiltration` at `D`; and
   `A_K/(A_K(D) + K) → 𝔸_K/(𝔸_K(D) + K)` is an isomorphism of `k`-vector spaces.
 
-All four are instances of one statement: a bijection of index types with compatible isomorphisms
-of the factors, carrying the reference subrings to each other at all but finitely many indices,
-induces an isomorphism of restricted products (RestrictedProducts Layer 1). The uniform theorems
+The first three are instances of one statement: a bijection of index types with compatible
+isomorphisms of the factors, carrying the reference subrings to each other at all but finitely
+many indices, induces an isomorphism of restricted products (RestrictedProducts Layer 1). The
+fourth is not an isomorphism: its map is induced factorwise by the maps `K → K_v`, which carry
+the integral elements of `K` at `v` into `O_v`, and is an instance of the componentwise maps of
+restricted products (RestrictedProducts §1.1). The uniform theorems
 of Layers 3 and 4 are transported along these isomorphisms to the existing carriers, and the
 existing theorems about those carriers are the corresponding cases; the Checks of the later
 sections record each agreement. Nothing proved about `NumberField.AdeleRing` in
@@ -879,13 +899,14 @@ AlgebraicCurves §§4.1 and 5.7; AutomorphicLFunctionsAndLocalFactors §AL.0.6.1
 
 ### 2.4 The idele group
 
-Define `IsGlobalField.IdeleGroup K := (𝔸_K)ˣ` with the units topology, the topology induced by
-`a ↦ (a, a⁻¹)` from `𝔸_K × 𝔸_K`, and `IsGlobalField.IdeleClassGroup K`, written `C_K`, as its
-quotient by the image of `K^×` under the diagonal map. Prove, uniformly:
+Define `IdeleGroup K := (𝔸_K)ˣ` with the units topology, the topology induced by
+`a ↦ (a, a⁻¹)` from `𝔸_K × 𝔸_K`, the principal ideles `principalIdele : K^× →* (𝔸_K)ˣ`, the
+diagonal map on units, and the idele class group `C_K` as the quotient of the idele group by the
+principal ideles. Prove, uniformly:
 
-- `ideleGroupEquiv : (𝔸_K)ˣ ≃ₜ* Πʳ v, [K_vˣ, B_vˣ]`, where `B_vˣ = O_v^×` at a nonarchimedean
-  place and `K_v^×` at an archimedean place; the underlying group isomorphism is Mathlib's
-  `RestrictedProduct.unitsEquiv`, and the content is that it is a homeomorphism;
+- an isomorphism of topological groups `(𝔸_K)ˣ ≃ₜ* Πʳ v, [K_vˣ, B_vˣ]`, where `B_vˣ = O_v^×` at
+  a nonarchimedean place and `K_v^×` at an archimedean place; the underlying group isomorphism is
+  Mathlib's `RestrictedProduct.unitsEquiv`, and the content is that it is a homeomorphism;
 - the idele group is a Hausdorff, locally compact, second countable topological group; an idele
   is a family `(a_v)` with `a_v ∈ K_v^×` for all `v` and `a_v ∈ O_v^×` for all but finitely many;
 - the inclusion `(𝔸_K)ˣ → 𝔸_K` is continuous and is not an embedding; the map `a ↦ (a, a⁻¹)` is
@@ -924,19 +945,20 @@ ArithmeticGaloisDuality §R02.3.2.
 
 Let `L/K` be a finite extension; `L` is global by §1.6. Prove, uniformly given §1.6:
 
-- `adeleExtension : 𝔸_K →+* 𝔸_L`, sending `(x_v)` to the family whose component at `w | v` is
+- the extension map `𝔸_K →+* 𝔸_L`, sending `(x_v)` to the family whose component at `w | v` is
   the image of `x_v` in `L_w`; it is a closed embedding, compatible with the diagonal maps, and
   compatible with composition in a tower;
-- `adeleBaseChangeEquiv : 𝔸_K ⊗_K L ≃A[𝔸_K] 𝔸_L`, an isomorphism of topological `𝔸_K`-algebras
+- base change, `𝔸_K ⊗_K L ≃A[𝔸_K] 𝔸_L`, an isomorphism of topological `𝔸_K`-algebras
   for the module topology on the source, carrying `K ⊗_K L = L` to the diagonal `L`. Hence a
   `K`-basis of `L` gives an isomorphism of topological groups `𝔸_L ≅ 𝔸_K^n`, `n = [L : K]`,
   carrying `L` to `K^n`;
 - the trace `𝔸_L → 𝔸_K` and the norm `(𝔸_L)ˣ → (𝔸_K)ˣ`, continuous, with component at `v` the
   sum of the local traces, respectively the product of the local norms, over `w | v`; they
-  restrict to `Tr_(L/K)` and `N_(L/K)` on the diagonal, and
-  `N(adeleExtension a) = a^n`. When `L/K` is not separable, `Tr_(L/K) = 0` and every local trace
-  `Tr_(L_w/K_v)` is `0`, so the trace on adeles is `0`; the composition of a character of
-  `𝔸_K/K` with the trace is then trivial and is not a character with which `𝔸_L` is self-dual.
+  restrict to `Tr_(L/K)` and `N_(L/K)` on the diagonal, and `N(a) = a^n` for an idele `a` of `K`
+  regarded in `𝔸_L` by the extension map. When `L/K` is not separable, `Tr_(L/K) = 0` and every
+  local trace `Tr_(L_w/K_v)` is `0`, so the trace on adeles is `0`; the composition of a
+  character of `𝔸_K/K` with the trace is then trivial and is not a character with which `𝔸_L` is
+  self-dual.
   Layer 4 therefore takes an arbitrary nontrivial character of `𝔸_L/L`;
 - for `L = K^(1/p^m)` in characteristic `p`, the `p^m`-th power map is an isomorphism of
   topological rings `𝔸_L ≅ 𝔸_K`, and the norm on ideles is this map;
@@ -980,20 +1002,22 @@ RestrictedProducts Layer 1; GlobalNumberFields Layer 8.
 
 ### 3.1 The idele norm and the product formula
 
-Define `IsGlobalField.ideleNorm : (𝔸_K)ˣ →* ℝ≥0ˣ`, `|a| = ∏_v ‖a_v‖_v`, a finite product. Prove:
+Define `ideleNorm : (𝔸_K)ˣ →* ℝ≥0ˣ`, `|a| = ∏_v ‖a_v‖_v`, a finite product. Prove:
 
-- it is a continuous homomorphism, and an open map onto its image;
-- `ideleNorm_algebraMap`: `|x| = 1` for `x ∈ K^×`. This is the product formula of §1.5 and is
+- it is a continuous homomorphism (`ideleNorm_mul`, `continuous_ideleNorm`), and an open map onto
+  its image;
+- `ideleNorm_principalIdele`: `|x| = 1` for `x ∈ K^×`. This is the product formula of §1.5 and is
   the only input; the norm therefore descends to `C_K`. Write `𝕀_K¹` for its kernel in the
   ideles and `C_K¹` for its kernel in `C_K`;
 - `ideleNorm_eq_distribHaarChar`: `|a| = MeasureTheory.distribHaarChar 𝔸_K a`. Multiplication by
   an idele `a` scales every Haar measure of the additive group `𝔸_K` by `|a|`;
 - the image of the norm is a closed subgroup of `ℝ_(>0)` other than `1`. In characteristic zero
-  it is `ℝ_(>0)`, and for each archimedean place `v` the map `t ↦` (the idele with a positive
-  real number of normalized absolute value `t` at `v` and `1` elsewhere) is a continuous section.
+  it is `ℝ_(>0)` (`range_ideleNorm_of_charZero`), and for each archimedean place `v` the map
+  `t ↦` (the idele with a positive real number of normalized absolute value `t` at `v` and `1`
+  elsewhere) is a continuous section.
   In characteristic `p` it is `q^(δℤ)`, where `q` is the cardinality of the field of constants
   and `δ` is the greatest common divisor of the degrees of the places; and `δ = 1`, so the image
-  is `q^ℤ`;
+  is `q^ℤ` (`range_ideleNorm_of_charP`);
 - `|N_(L/K) a| = |a|` for a finite extension `L/K` and an idele `a` of `L`;
 - on `𝕀_K¹` the units topology coincides with the subspace topology of `𝔸_K`, and `𝕀_K¹` is
   closed in `𝔸_K`;
@@ -1046,12 +1070,13 @@ for all `v ∉ S` and `P(b) > 1`, or some `‖b_v‖_v ≤ 1/q_v < 1/(2c)` and `
 
 Prove:
 
-- `discreteTopology_algebraMap_range`: the image of `K` in `𝔸_K` is discrete, hence closed.
+- `discreteTopology_range_diagonal`: the image of `K` in `𝔸_K` is discrete, hence closed.
   *Uniform.* For a place `v₀`, the open set `U` of adeles with `‖x_v‖_v ≤ 1` at every
   nonarchimedean `v ≠ v₀`, and `‖x_v‖_v < 1` at every archimedean `v` and at `v₀`, contains no
   nonzero element of `K`, by the product formula;
-- `compactSpace_quotient`: `𝔸_K/K` is compact; equivalently there is a compact `W ⊆ 𝔸_K` with
-  `𝔸_K = K + W`. *By cases for the rational fields, then uniform.* By §1.4 and §1.6, `K` is
+- `𝔸_K/K` is compact; equivalently there is a compact `W ⊆ 𝔸_K` with `𝔸_K = K + W`
+  (`exists_isCompact_forall_exists_sub_diagonal_mem`). *By cases for the rational fields, then
+  uniform.* By §1.4 and §1.6, `K` is
   finite over `K₀ = ℚ` or `K₀ = 𝔽_p(t)`, and §2.5 gives `𝔸_K/K ≅ (𝔸_(K₀)/K₀)^n`;
 - for `K₀ = ℚ`: `𝔸_ℚ = ℚ + [0, 1) × ∏_p ℤ_p`, a direct decomposition; this is GlobalNumberFields
   Layer 5 under §2.3;
@@ -1093,11 +1118,12 @@ Prove, uniformly from §§3.1 and 3.2:
 
 - `exists_ne_zero_forall_normAbs_le`: there is a constant `C_K > 0` such that for every idele `a`
   with `|a| > C_K` there is `x ∈ K^×` with `‖x‖_v ≤ ‖a_v‖_v` for every place `v`;
-- strong approximation, `denseRange_algebraMap_away`: for every place `v₀`, the image of `K` in
-  `𝔸_K^(v₀)`, the adeles away from `v₀`, is dense; equivalently `K + K_(v₀)` is dense in `𝔸_K`;
-- the explicit form: for a place `v₀`, a finite set `S` of places not containing `v₀`, elements
-  `x_v ∈ K_v` for `v ∈ S` and `ε > 0`, there is `x ∈ K` with `‖x − x_v‖_v < ε` for `v ∈ S` and
-  `x ∈ O_v` for every nonarchimedean `v ∉ S ∪ {v₀}`;
+- strong approximation: for every place `v₀`, the image of `K` in `𝔸_K^(v₀)`, the adeles away
+  from `v₀`, is dense; equivalently `K + K_(v₀)` is dense in `𝔸_K`;
+- the explicit form, `exists_forall_norm_sub_lt_and_mem_integerSubring`: for a place `v₀`, a
+  finite set `S` of places not containing `v₀`, elements `x_v ∈ K_v` for `v ∈ S` and `ε > 0`,
+  there is `x ∈ K` with `‖x − x_v‖_v < ε` for `v ∈ S` and `x ∈ O_v` for every nonarchimedean
+  `v ∉ S ∪ {v₀}`;
 - agreement: with all archimedean places of a number field left out this is
   `IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap` of GlobalNumberFields Layer 6, and
   for a function field it is AlgebraicCurves §5.3.
@@ -1142,7 +1168,9 @@ Prove, uniformly from §§3.1–3.3:
 
 - `K^×` is discrete and closed in the idele group, and `C_K` is a Hausdorff locally compact
   group;
-- `IdeleClassGroup.compactSpace_normOne`: `C_K¹ = 𝕀_K¹/K^×` is compact;
+- `C_K¹ = 𝕀_K¹/K^×` is compact
+  (`exists_isCompact_forall_normOne_exists_principalIdele_mul_mem`: a compact set of ideles meets
+  every class of norm one);
 - `C_K/C_K¹` is isomorphic through the norm to its image: `ℝ_(>0)` in characteristic zero, the
   infinite cyclic discrete group `q^ℤ` in characteristic `p`. In characteristic zero
   `C_K ≅ C_K¹ × ℝ_(>0)` as topological groups, through the section that puts `t^(1/n)`, in the
@@ -1169,9 +1197,15 @@ ideles maps onto `C_K¹`.
   `u ∈ ∏_p ℤ_p^×`, so `C_ℚ ≅ ℝ_(>0) × ∏_p ℤ_p^×` and `C_ℚ¹ ≅ ∏_p ℤ_p^×`, compact.
 - `K = 𝔽_3(t)`: `C_K¹ ≅ (∏_v O_v^×)/𝔽_3^×`, compact, and `C_K ≅ C_K¹ × ℤ` with the idele `t` at
   the place `t` as generator.
-- `K = ℚ(√2)`: `C_K¹` contains the image of the norm-one elements `(e^u, e^(−u))` of
-  `ℝ^× × ℝ^×`, and their image is compact only because the unit `1 + √2` identifies `u` with
-  `u + log(1 + √2)`. Compactness of `C_K¹` contains the existence of a unit of infinite order.
+- `K = ℚ(√2)`, of class number `1`: `C_K¹` is the image of `N × ∏_v O_v^×`, where `N`, the
+  norm-one part of `ℝ^× × ℝ^×`, is the four lines `(±e^u, ±e^(−u))`. It is compact because the
+  units `±(1 + √2)^n` act on `N` with compact quotient: `1 + √2` has norm `−1`, since
+  `(1 + √2)(1 − √2) = −1`, and carries the line with signs `(+, +)` to the line with signs
+  `(+, −)`, and `(1 + √2)² = 3 + 2√2` shifts `u` on the line `(+, +)` by `2 log(1 + √2)`. The
+  line `(e^u, e^(−u))` alone, with every finite component `1`, maps injectively to `C_K¹`, since
+  a principal idele whose finite components are all `1` is `1`; its image is a one-parameter
+  subgroup that is not closed. Compactness of `C_K¹` contains the existence of a unit of infinite
+  order.
 - In characteristic zero the norm-one subgroup is not open: `C_ℚ/C_ℚ¹ ≅ ℝ_(>0)` is connected.
 
 *Needs:* §§2.4, 3.1–3.3; Tau Ceti
@@ -1185,13 +1219,13 @@ Let `S` be a finite nonempty set of places containing the archimedean ones, `O_S
 cases; the others are proved uniformly from it and §3.4:
 
 - `O_S` is a Dedekind domain with fraction field `K`, not a field, with `S_(O_S) = S` (§1.5);
-- `ideleClassGroupQuotientEquivClassGroup : (𝔸_K)ˣ/(K^× · 𝕀_(K,S)) ≃* ClassGroup O_S`, induced
-  by the divisor map of §2.4;
-- `finite_classGroup`: `ClassGroup O_S` is finite. It is the image of the compact group `C_K¹`
-  in a discrete group, up to the finite index of `|𝕀_(K,S)|` in `|(𝔸_K)ˣ|`, which is `1` in
-  characteristic zero. Consequently every Dedekind domain `A` with fraction field `K` has finite
-  class group: if `A` is not a field, `ClassGroup A` is a quotient of `ClassGroup O_S` for any
-  finite nonempty `S ⊆ S_A` containing the archimedean places;
+- an isomorphism `(𝔸_K)ˣ/(K^× · 𝕀_(K,S)) ≃* ClassGroup O_S`, induced by the divisor map of
+  §2.4;
+- `ClassGroup O_S` is finite. It is the image of the compact group `C_K¹` in a discrete group,
+  up to the finite index of `|𝕀_(K,S)|` in `|(𝔸_K)ˣ|`, which is `1` in characteristic zero.
+  Consequently every Dedekind domain `A` with fraction field `K` has finite class group
+  (`IsGlobalField.finite_classGroup`): if `A` is not a field, `ClassGroup A` is a quotient of
+  `ClassGroup O_S` for any finite nonempty `S ⊆ S_A` containing the archimedean places;
 - in characteristic `p`, the group `𝕀_K¹/(K^× · ∏_v O_v^×)` of divisor classes of degree zero is
   finite, of order `h`; and for `S = {v₀}`, `|ClassGroup O_S| = h · deg v₀`, by the surjectivity
   of the degree (§3.1);
@@ -1223,8 +1257,9 @@ with a compact set.
 - `K = 𝔽_3(t)`, `S = {∞}`: `O_S = 𝔽_3[t]`, units `𝔽_3^×`, rank `0`, class group trivial.
   `S = {0, ∞}`: `O_S = 𝔽_3[t, 1/t]`, units `𝔽_3^× · t^ℤ`, rank `1`.
 - `K = 𝔽_3(t)`, `S = {v₀}` with `v₀` the place `t² + 1` of degree `2`: `O_S` is the ring of
-  `f/(t² + 1)^n` with `deg f ≤ 2n`; its units are `𝔽_3^×`, since `c (t² + 1)^k` has a pole at
-  infinity for `k ≠ 0`; and its class group has order `h · deg v₀ = 1 · 2`, generated by the
+  `f/(t² + 1)^n` with `deg f ≤ 2n`; its units are `𝔽_3^×`: a unit has order `0` at every place
+  other than `v₀`, so it is `c (t² + 1)^k` with `c ∈ 𝔽_3^×`, and `ord_∞ (c (t² + 1)^k) = −2k`
+  vanishes only for `k = 0`; and its class group has order `h · deg v₀ = 1 · 2`, generated by the
   class of a place of degree one. A class number that forgot `deg v₀` would be `1`.
 - `K` the function field of `y² = x³ − x` over `𝔽_3`, `S` the place at infinity:
   `x³ − x` vanishes at every `x ∈ 𝔽_3`, so the curve has the three points `(x, 0)` and the point
@@ -1272,7 +1307,9 @@ because `ι` is nonempty.
   have `c = 1` and `c = 1/2`.
 - A family on `ℚ` that omits a place, or that changes the exponent at one place, is excluded
   (§1.1): the form `ρ` would not be constant.
-- The empty family is a product formula family and has no `c`; nonemptiness is used.
+- The empty family is a product formula family. For it the clause on `c` holds vacuously, and
+  the first clause fails: a map from the empty index type is not onto `Field.Place K`, which is
+  nonempty for a global field. Nonemptiness is used.
 - On `ℂ(t)`, which is not global, the conclusion fails: the family of §1.1 misses every place
   that is not trivial on `ℂ`, and there are such places, since `ℂ(t)` embeds in `ℂ`.
 
@@ -1284,7 +1321,7 @@ because `ι` is nonempty.
 
 Prove, uniformly from §§3.2 and 3.3 and the duality theory of locally compact abelian groups:
 
-- there is a nontrivial character of `𝔸_K` that is trivial on `K`;
+- there is a nontrivial character of `𝔸_K` that is trivial on `K` (`exists_addChar_adeleRing`);
 - `adeleRing_selfDual`: for every such `ψ`, the map `α_ψ : 𝔸_K → PontryaginDual 𝔸_K`,
   `a ↦ (x ↦ ψ(ax))`, is an isomorphism of topological groups, and the annihilator of `K` is
   `α_ψ(K)`. Hence the characters of `𝔸_K/K` are the `x ↦ ψ(ξx)`, `ξ ∈ K`, each for exactly one
@@ -1355,18 +1392,18 @@ Let `μ_v` be the standard Haar measure on `K_v` and `μ_K` the integral measure
 - `μ_K` exists and is the unique Haar measure giving `∏_v C_v`, with `C_v` Borel and `C_v = O_v`
   for all but finitely many `v`, the mass `∏_v μ_v(C_v)`; this is AnalyticNumberTheoryPartII
   §5.3f applied to the countable family of the `K_v`;
-- `selfDualMeasure`: there is exactly one Haar measure `μ_K^sd` on `𝔸_K` that is carried to its
-  own dual measure by `α_ψ`, for one, equivalently for every, nontrivial character `ψ` of `𝔸_K`
-  trivial on `K`. *Uniform:* replacing `ψ` by `ψ(c ·)` composes `α_ψ` with multiplication by
+- the self-dual measure: there is exactly one Haar measure `μ_K^sd` on `𝔸_K` that is carried to
+  its own dual measure by `α_ψ`, for one, equivalently for every, nontrivial character `ψ` of
+  `𝔸_K` trivial on `K`. *Uniform:* replacing `ψ` by `ψ(c ·)` composes `α_ψ` with multiplication by
   `c ∈ K^×`, which preserves Haar measure by §3.1 and the product formula;
-- `measure_quotient_selfDual`: for `μ_K^sd`, counting measure on `K` and the quotient measure,
-  `𝔸_K/K` has volume `1`. *Uniform:* if the quotient has volume `V`, the dual of the quotient
+- for `μ_K^sd`, counting measure on `K` and the quotient measure, `𝔸_K/K` has volume `1`.
+  *Uniform:* if the quotient has volume `V`, the dual of the quotient
   measure is `V⁻¹` times counting measure on the annihilator of `K` and the dual of counting
   measure on `K` is the measure of mass `1` on `(PontryaginDual 𝔸_K)/K^⊥`; transported by `α_ψ`
   these are compatible with `μ_K^sd` in Weil's formula, and comparing with the original triple
   gives `V² = 1`;
-- define `IsGlobalField.discriminantNorm K`, written `D_K`, as the square of the `μ_K`-volume of
-  `𝔸_K/K`. Then `μ_K^sd = D_K^(−1/2) μ_K`;
+- define the invariant `D_K` as the square of the `μ_K`-volume of `𝔸_K/K`. Then
+  `μ_K^sd = D_K^(−1/2) μ_K`;
 - `D_K = |d_K|`, the absolute value of the discriminant, for a number field, and
   `D_K = q^(2g−2)` for a function field of genus `g` with field of constants `𝔽_q`. *By cases:*
   these are the volumes `|d_K|^(1/2)` of AdelicAlgebraicGroups §0.4 and `q^(g−1)` of
@@ -1441,7 +1478,7 @@ restricted product on the idele group. Prove:
   which `μ_K^×` corresponds, under the exact sequence of the norm, to `μ_K^1` and the measure of
   the Conventions on the image of the norm, `dt/t` on `ℝ_(>0)` or counting measure on `q^ℤ`. In
   characteristic `p` it is the restriction of `μ_K^×` to the open subgroup `𝕀_K¹`;
-- `measure_normOne`: with counting measure on `K^×`, the volume of `C_K¹` for the quotient of
+- with counting measure on `K^×`, the volume of `C_K¹` for the quotient of
   `μ_K^1` is `2^(r₁) (2π)^(r₂) h R / w_K` for a number field, and `h/(q − 1)` for a function
   field with `h` divisor classes of degree zero. *By cases:* the number-field value is the
   volume of the norm-one part of `K_∞^×` modulo the units, with Mathlib's
@@ -1762,10 +1799,6 @@ ownership*; not consumed.
   Soc.* 52 (1946), 245–247.
 - J. W. S. Cassels, "Global fields", Chapter II of J. W. S. Cassels and A. Fröhlich (eds.),
   *Algebraic Number Theory*, Academic Press, 1967.
-- D. Ramakrishnan and R. J. Valenza, *Fourier Analysis on Number Fields*, Springer, 1999,
-  Chapters 4 and 5.
-- H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Springer, 2009, Chapters 1
-  and 3.
 - J. T. Tate, "Fourier analysis in number fields and Hecke's zeta-functions", thesis, Princeton,
   1950; printed as Chapter XV of Cassels and Fröhlich, *Algebraic Number Theory*.
 - A. Weil, *Basic Number Theory*, 3rd ed., Springer, 1974, Chapters I–IV and VII.

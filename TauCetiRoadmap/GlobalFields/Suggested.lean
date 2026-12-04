@@ -14,8 +14,7 @@ definitions and theorems against the pinned Mathlib and Tau Ceti, each theorem w
 README's other targets (API, permanence properties, comparisons and Checks) are stated there in
 prose. It is read as suggested forms, never as an exhaustive checklist.
 
-Names are the README's, without the prefixes `Field.`, `AbsoluteValue.` and `IsGlobalField.`
-that the README suggests for Tau Ceti.
+Names are the README's, without the prefix `Field.` that the README writes before `Place`.
 
 Points where this file differs in form from the README, with the same meaning:
 
@@ -23,20 +22,21 @@ Points where this file differs in form from the README, with the same meaning:
   `AbsoluteValue.Completion` of that representative. The README defines the completion from the
   uniform structure of the place (§§0.1, 0.2), which does not depend on a representative; the two
   are isomorphic as topological fields under `K`.
-* `Place.normAbs` is a function to `ℝ≥0`; the README's `K →*₀ ℝ≥0` bundles it with
-  `normAbs_mul`.
+* `Place.normAbs` and `ideleNorm` are functions to `ℝ≥0`; the README's `K →*₀ ℝ≥0` and
+  `(𝔸_K)ˣ →* ℝ≥0ˣ` bundle them with `Place.normAbs_mul` and `ideleNorm_mul`.
 * Axiom 2 (README §1.2) is stated by the elementary predicates `IsDiscreteAbs` and
   `HasFiniteResidueField` on an absolute value.
 * The diagonal map is the ring homomorphism `diagonal`; the README's `K`-algebra structure on the
   adele ring is `diagonal.toAlgebra`.
+* The ring `O_S` of `S`-integers is `sIntegers S`, a subring of `K`.
 * Compactness of `𝔸_K/K` and of the idele classes of norm one (README §§3.2, 3.4) are stated as
-  the existence of a compact set meeting every coset, and self-duality (README §4.1) as the
-  bijection `a ↦ ψ(a ·)` onto the continuous characters with the annihilator of `K`; that the
-  bijection is a homeomorphism is in the README.
+  the existence of a compact set meeting every coset. In self-duality (README §4.1) the additive
+  group `𝔸_K` enters Mathlib's `PontryaginDual` through `Multiplicative`.
 
-Left to the README, for want of a short statement at the pins and not for want of a carrier:
-places in finite extensions and base change (§§0.4, 1.6, 2.5), the comparisons with the adeles of
-a function field (§§2.3, 2.4), the `S`-unit theorem (§3.5), and the measures of §§4.2 and 4.3.
+Not statable at the pins: the self-dual Haar measure on `𝔸_K`, for which `𝔸_K/K` has volume `1`,
+and the factor `D_K^(1/2)` between the two multiplicative Haar measures on the ideles (README
+§§4.2, 4.3). Both need the dual of a Haar measure on a locally compact abelian group, which
+neither Mathlib nor Tau Ceti has at the pins.
 -/
 
 @[expose] public noncomputable section
@@ -54,10 +54,10 @@ section Places
 
 variable (K : Type u) [Field K]
 
-/-- Equivalence of nontrivial real absolute values (README §0.1). -/
-def placeSetoid : Setoid {v : AbsoluteValue K ℝ // v.IsNontrivial} where
-  r v w := v.1.IsEquiv w.1
-  iseqv := ⟨fun _ => AbsoluteValue.IsEquiv.rfl, fun h => h.symm, fun h₁ h₂ => h₁.trans h₂⟩
+/-- Equivalence of nontrivial real absolute values (README §0.1): Mathlib's setoid of
+`AbsoluteValue.IsEquiv`, restricted to the nontrivial absolute values. -/
+def placeSetoid : Setoid {v : AbsoluteValue K ℝ // v.IsNontrivial} :=
+  Setoid.comap Subtype.val inferInstance
 
 /-- **Places** of a field (README §0.1, `Field.Place`): classes of nontrivial absolute values. -/
 def Place : Type u := Quotient (placeSetoid K)
@@ -196,19 +196,19 @@ theorem IsGlobalField.finprod_normAbs_eq_one [IsGlobalField K] {x : K} (hx : x �
     ∏ᶠ v : Place K, v.normAbs x = 1 := by
   sorry
 
-/-- README §1.5, `placeEquivNumberField`: the places of a number field are those of
-GlobalNumberFields, with the same normalized absolute values. -/
+/-- README §1.5: the places of a number field are those of GlobalNumberFields, with the same
+normalized absolute values. -/
 theorem exists_placeEquivNumberField [NumberField K] :
     ∃ e : Place K ≃ TauCeti.GlobalNumberFields.Place K,
       ∀ (v : Place K) (x : K),
         (v.normAbs x : ℝ) = TauCeti.GlobalNumberFields.normalizedAbsValue (e v) x := by
   sorry
 
-/-- README §1.5, `placeEquivFunctionField`: the places of a function field over a finite field
-are those of `TauCeti.Place`, with `‖x‖_v = |k|^(−deg(P) ord_P x)`. -/
+/-- README §1.5: the places of a function field over a finite field are those of
+`TauCeti.Place`, with `‖x‖_v = |k|^(−deg(P) ord_P x)`. The binder `[IsGlobalField K]` follows from
+`h` by `isGlobalField_of_isFunctionField`. -/
 theorem exists_placeEquivFunctionField (k : Type*) [Field k] [Finite k] [Algebra k K]
-    (h : TauCeti.IsFunctionField k K) :
-    haveI := isGlobalField_of_isFunctionField k h
+    (h : TauCeti.IsFunctionField k K) [IsGlobalField K] :
     ∃ e : Place K ≃ TauCeti.Place k K,
       ∀ (v : Place K) (x : K), x ≠ 0 →
         (v.normAbs x : ℝ) = (Nat.card k : ℝ) ^ (-((e v).degree : ℤ) * (e v).ord x) := by
@@ -285,7 +285,7 @@ instance IsGlobalField.locallyCompactSpace_adeleRing [IsGlobalField K] :
     LocallyCompactSpace (AdeleRing K) := by
   sorry
 
-/-- README §2.3, `adeleRingEquivNumberField`: for a number field the adele ring is Mathlib's. -/
+/-- README §2.3: for a number field the adele ring is Mathlib's. -/
 theorem exists_adeleRingEquivNumberField [NumberField K] :
     ∃ e : AdeleRing K ≃+* NumberField.AdeleRing (𝓞 K) K,
       Continuous e ∧ Continuous e.symm ∧
@@ -327,6 +327,18 @@ theorem ideleNorm_eq_distribHaarChar (a : IdeleGroup K) :
     ideleNorm a = distribHaarChar (AdeleRing K) a := by
   sorry
 
+/-- README §3.1: in characteristic zero the idele norm is onto the positive reals. -/
+theorem range_ideleNorm_of_charZero [CharZero K] :
+    Set.range (ideleNorm (K := K)) = {t | 0 < t} := by
+  sorry
+
+/-- README §3.1: in characteristic `p` the image of the idele norm is `q^ℤ`, where `q` is the
+cardinality of the field of constants, the algebraic closure of `𝔽_p` in `K`. -/
+theorem range_ideleNorm_of_charP (p : ℕ) [Fact p.Prime] [Algebra (ZMod p) K] :
+    Set.range (ideleNorm (K := K)) =
+      Set.range fun n : ℤ => (Nat.card (integralClosure (ZMod p) K) : ℝ≥0) ^ n := by
+  sorry
+
 /-- README §3.2: `K` is discrete in its adele ring. -/
 theorem discreteTopology_range_diagonal : DiscreteTopology (diagonal (K := K)).range := by
   sorry
@@ -364,6 +376,19 @@ theorem IsGlobalField.finite_classGroup (A : Type*) [CommRing A] [IsDedekindDoma
     [Algebra A K] [IsFractionRing A K] : Finite (ClassGroup A) := by
   sorry
 
+/-- The ring `O_S` of `S`-integers (README, Conventions): the elements of `K` that lie in `B_v`
+at every place `v` outside `S`. -/
+def sIntegers (S : Finset (Place K)) : Subring K :=
+  ⨅ (v : Place K) (_ : v ∉ S), v.integerSubring.comap (algebraMap K v.Completion)
+
+/-- **The `S`-unit theorem** (README §3.5): for a finite nonempty set `S` of places containing
+the archimedean ones, the unit group of `O_S` is finitely generated of rank `|S| − 1`. -/
+theorem sUnits_rank (S : Finset (Place K)) (hS : S.Nonempty)
+    (harch : ∀ v : Place K, v.IsArchimedean → v ∈ S) :
+    Module.Finite ℤ (Additive (sIntegers S)ˣ) ∧
+      Module.finrank ℤ (Additive (sIntegers S)ˣ) = S.card - 1 := by
+  sorry
+
 end Arithmetic
 
 /-! ## Layer 4: duality and measures -/
@@ -378,14 +403,16 @@ theorem exists_addChar_adeleRing :
       Continuous ψ ∧ (∃ a, ψ a ≠ 1) ∧ ∀ x : K, ψ (diagonal x) = 1 := by
   sorry
 
-/-- **Self-duality of the adele ring** (README §4.1, `adeleRing_selfDual`): for a nontrivial
-continuous character `ψ` trivial on `K`, every continuous character is `x ↦ ψ (a * x)` for
-exactly one adele `a`, and it is trivial on `K` exactly when `a` lies in `K`. -/
+/-- **Self-duality of the adele ring** (README §4.1): for a nontrivial continuous character `ψ`
+trivial on `K`, the map `a ↦ (x ↦ ψ (a * x))` is an isomorphism of topological groups from `𝔸_K`
+onto its Pontryagin dual, and the character `x ↦ ψ (a * x)` is trivial on `K` exactly when `a`
+lies in `K`. -/
 theorem adeleRing_selfDual (ψ : AddChar (AdeleRing K) Circle) (hψ : Continuous ψ)
-    (hψ₁ : ∃ a, ψ a ≠ 1) (hψK : ∀ x : K, ψ (diagonal x) = 1)
-    (χ : AddChar (AdeleRing K) Circle) (hχ : Continuous χ) :
-    ∃! a : AdeleRing K, (∀ x, χ x = ψ (a * x)) ∧
-      ((∀ x : K, χ (diagonal x) = 1) ↔ a ∈ (diagonal (K := K)).range) := by
+    (hψ₁ : ∃ a, ψ a ≠ 1) (hψK : ∀ x : K, ψ (diagonal x) = 1) :
+    ∃ e : Multiplicative (AdeleRing K) ≃ₜ* PontryaginDual (Multiplicative (AdeleRing K)),
+      (∀ a x : AdeleRing K, e (Multiplicative.ofAdd a) (Multiplicative.ofAdd x) = ψ (a * x)) ∧
+      ∀ a : AdeleRing K,
+        (∀ x : K, ψ (a * diagonal x) = 1) ↔ a ∈ (diagonal (K := K)).range := by
   sorry
 
 end Duality
