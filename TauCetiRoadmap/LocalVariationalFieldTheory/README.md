@@ -718,14 +718,14 @@ The construction has the following API.
 
 - Construct finite-order evolutionary prolongation and the current Θ−K; prove divergence equals minus the Euler pairing and derive the improvement law.
 - Construct gauge superpotentials with density-dual versus metric-identified Euler comparison, including affine reference independence.
-- On a positive Riemannian metric, compare the all-signature action with the curvature-norm density `|F_A|²`: −F²/4 is −one-half of `|F_A|²`, whose first variation `2⟨F_A,d_A a⟩` has Euler one-form `2D_A†F_A` through the Green identity, so the action's Euler one-form is −D_A†F_A.
+- On a positive Riemannian metric with a positive definite Ad-invariant Lie-algebra pairing κ, compare the all-signature action with the curvature-norm density `|F_A|²`: −F²/4 is −one-half of `|F_A|²`, whose first variation `2⟨F_A,d_A a⟩` has Euler one-form `2D_A†F_A` through the Green identity, so the action's Euler one-form is −D_A†F_A.
 
 **Checks.**
 
 - For L=u₁²/2 and constant shift δu=1, j=u₁ and Dj=u₂=−E; reversing the sign of j fails.
 - For L→L+D(u²/2), the shift boundary term increases by u and K increases by u, so Θ−K stays u₁.
 - For an Abelian field with F¹⁰=f(x¹) and ε=x¹, J⁰=∂₁(x¹f)−x¹∂₁f=f; with f=2 both sides are 2.
-- For a positive two-plane curvature F₁₂=a, |F|²=a² and −F²/4=−a²/2; their amplitude derivatives are 2a and −a. At a=3 they are 6 and −3.
+- For a positive two-plane curvature F₁₂=a with Abelian pairing κ(u,v)=uv, |F|²=a² and −F²/4=−a²/2; their amplitude derivatives are 2a and −a. At a=3 they are 6 and −3. With κ(u,v)=−uv the same curvature gives −F²/4=+a²/2, which is not −one-half of a norm.
 
 
 ### Examples
@@ -1091,11 +1091,11 @@ Cauchy functionals and their graded bracket, model equation resolutions, and the
 Lorentzian Dirac/stress adapters. These extend the linear vector-bundle jets and
 smooth-base transposes of PseudodifferentialOperators P1.0. LVF also owns the
 all-signature local Yang–Mills equation and identity theory with its positive-metric
-comparison (§4.1 above): for a positive metric its density is −one-half of the
-curvature-norm density `|F_A|²`, so its Euler one-form is −D_A†F_A. The Yang–Mills
-energy on a closed Riemannian manifold and its global variational calculus are not
-LVF's: the Scope and ownership of SmoothBundlesConnections leaves them to
-SmoothBundlesConnections, Part II.
+comparison (§4.1 above): for a positive metric and a positive definite pairing its
+density is −one-half of the curvature-norm density `|F_A|²`, so its Euler one-form is
+−D_A†F_A. The Yang–Mills energy on a closed Riemannian manifold and its global
+variational calculus are not LVF's: the Scope and ownership of SmoothBundlesConnections
+leaves them to SmoothBundlesConnections, Part II.
 
 DifferentialGeometry Layers 0–2, 5–6 and 12 own ordinary forms, orientation, Stokes,
 de Rham cohomology and the positive metric/density comparison. SmoothBundlesConnections
