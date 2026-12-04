@@ -17,6 +17,7 @@ body:
         - AInfCohomology
         - AbelianSchemesAndArithmeticModuli
         - AbelianSchemesAndArithmeticModuliPartII
+        - AbelianSurfacesModularity
         - AbelianVarietiesOverFiniteFields
         - AbhyankarLemma
         - AdaptiveTimeSteppingForODEs
@@ -46,6 +47,7 @@ body:
         - AmenableGroups
         - AmenableTracesOnCStarAlgebras
         - AnabelianGeometryAndNonabelianChabauty
+        - AnalysisOnTheSierpinskiGasket
         - AnalyticNumberTheoryPartI
         - AnalyticNumberTheoryPartII
         - AnalyticNumberTheoryPartIII
@@ -114,8 +116,10 @@ body:
         - BorelRegulators
         - BoundaryIntegralEquationsAndBoundaryElements
         - BoundsOnCodes
+        - BranchingProcessesAndRandomGraphs
         - BridgelandStability
         - BunGAndNewtonStrata
+        - CATZeroSpaces
         - CFSGBasicProperties
         - CFSGStatement
         - CMRankZeroConverse
@@ -123,12 +127,14 @@ body:
         - CStarClassification
         - CalibratedGeometry
         - CanonicalModelsAndGonality
+        - CantorSetAndCompactMetricSpaces
         - CategoricalOperatorAlgebras
         - CharacterSumsOverFiniteFields
         - CharacteristicClasses
         - CharacteristicPolynomialsAndStarComplements
         - ChebyshevSeriesAndRationalApproximation
         - ChevalleyGroups
+        - ChromaticHomotopyTheory
         - CircleMethodThreePrimes
         - ClassFieldTheory
         - ClassicalAdicEtaleCohomology
@@ -193,6 +199,7 @@ body:
         - CyclotomicClassGroupsAndStickelberger
         - DGAInfinity
         - DGFloer
+        - DGFloerPartII
         - DeRhamCohomologyAndDuality
         - DecisionTreeComplexity
         - DeformationAndDerivedPatchingAlgebra
@@ -370,6 +377,7 @@ body:
         - GroupActionsOnRiemannSurfaces
         - GroupSchemesOverABase
         - HabiroCohomologyFoundations
+        - HabiroCohomologyFoundationsPartII
         - HabiroCyclotomicCompletions
         - HabiroNahmSeries
         - HabiroNumberFields
@@ -382,6 +390,7 @@ body:
         - HankelFormsAndRealMomentProblems
         - HardSphereDynamicsAndKineticLimits
         - HardyHilbertAndCarlemanInequalities
+        - HeatEquationOnTheLineAndWidder
         - HeckeStacksAndLocalShtukas
         - HeckeStacksAndLocalShtukasPartII
         - HeegaardFloer
@@ -420,6 +429,7 @@ body:
         - InertAnticyclotomicCMMainConjecture
         - InfinitaryModelExistence
         - InfinitelyDivisibleLawsAndTriangularArrays
+        - InformationTheoreticCryptography
         - InstantonFloerTheory
         - IntegerPolyhedraAndTotalUnimodularity
         - IntegralGeometryOfConvexBodies
@@ -444,6 +454,7 @@ body:
         - KTheoryFiniteLocalFields
         - KTheoryLowDegrees
         - KacMoody
+        - KacMoodyPartII
         - KakutaniFixedPointAndContinuousGames
         - KalmanFiltering
         - KatoEulerSystems
@@ -479,6 +490,7 @@ body:
         - LinearSystemsAndControl
         - LocalFieldsRamificationPartII
         - LocalGaloisDeformationRings
+        - LocalGaloisDeformationRingsPartII
         - LocalLanglandsCorrespondenceForG2
         - LocalLimitTheorems
         - LocalPurity
@@ -489,6 +501,7 @@ body:
         - LocallyCompactAbelianGroups
         - LogPluricanonicalForms
         - LogicAndDefinabilityInNumberTheory
+        - LogicAndDefinabilityInNumberTheoryPartII
         - LorentzianGeometry
         - LovaszLocalLemma
         - LovaszThetaFunction
@@ -544,6 +557,7 @@ body:
         - MorseNovikov
         - MorseTheory
         - MotivesAndAlgebraicCycles
+        - MotivesAndAlgebraicCyclesPartII
         - MotivicEtaleKTheory
         - MotivicStructuresInModuliOfCurves
         - MultiArmedBandits
@@ -636,6 +650,7 @@ body:
         - PolynomialGaloisGroupsPartII
         - PolynomialGaloisGroupsPartIII
         - PolynomialInterpolationAndBestApproximation
+        - PolynomialMethodInCombinatorics
         - PopulationDynamics
         - PositiveDefiniteSequencesAndToeplitzForms
         - PositiveMass
@@ -656,6 +671,7 @@ body:
         - ProetaleCohomologyOfPAdicCurvesAndTowers
         - ProfiniteCohomology
         - ProfiniteCohomologyPartII
+        - ProjectionsSlicesAndKakeya
         - PropositionalSatisfiability
         - PseudodifferentialOperators
         - PseudoholomorphicCurveAnalysis
@@ -692,6 +708,7 @@ body:
         - RandomizedSmoothing
         - Rank24LatticeConstructions
         - RankOneConverse
+        - RankZeroOneBSDPartII
         - RationalHomotopyModels
         - ReLUNetworkExpressivity
         - RealAnalyticGeometry
@@ -827,6 +844,7 @@ body:
         - StochasticOrders
         - StokesReciprocity
         - StringOrientation
+        - StrongPerfectGraphTheorem
         - StronglyRegularAndMooreGraphs
         - StronglyRegularGraphsAndDesigns
         - SubadditiveAndMultiplicativeErgodicTheorems
@@ -881,6 +899,7 @@ body:
         - Yamabe
         - YangMillsConnectionsAndCaloricGauge
         - YoungIntegrationAndRoughPaths
+        - ZagierConjecturePolylogarithms
         - ZeroDimensionalIdeals
         - ZerosOfLFunctions
         - ZerosOfOrthogonalPolynomials
