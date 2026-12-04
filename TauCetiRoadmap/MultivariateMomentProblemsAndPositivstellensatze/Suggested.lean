@@ -244,7 +244,7 @@ theorem putinar [Fintype ι] {k : ℕ} (g : Fin k → MvPolynomial ι ℝ)
 degree at most one and cut out a nonempty compact polyhedron, the others being arbitrary
 polynomials. Every polynomial positive on `K(g)` lies in the preprime `P(g)`, and `L` is a
 `K(g)`-moment functional exactly when `L(g₁^{n₁} ⋯ g_k^{n_k}) ≥ 0` for all exponents (Schmüdgen
-2017, Theorems 12.44 and 12.45, for `m = k`). -/
+2017, Theorems 12.44 and 12.45). -/
 theorem handelman [Fintype ι] {k m : ℕ} (g : Fin k → MvPolynomial ι ℝ)
     (hlin : ∀ j : Fin k, (j : ℕ) < m → (g j).totalDegree ≤ 1)
     (hcpt : IsCompact {x : ι → ℝ | ∀ j : Fin k, (j : ℕ) < m → 0 ≤ eval x (g j)})
@@ -444,7 +444,7 @@ end Polynomial
 #check @geometric_hahn_banach_point_closed
 #check @exists_extension_of_le_sublinear
 #check @ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints
-#check @LinearMap.IsSymmetric.directSum_isInternal_of_commute
+#check @LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute
 #check @Convex.interior_closure_eq_interior_of_nonempty_interior
 #check @Convex.interior_nonempty_iff_affineSpan_eq_top
 #check @geometric_hahn_banach_point_open

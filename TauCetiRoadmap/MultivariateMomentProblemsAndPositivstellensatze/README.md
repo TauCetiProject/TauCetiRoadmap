@@ -311,8 +311,8 @@ push the measure forward to `ℝ^d`. The converse is the integral of a nonnegati
   polynomial integrable, polynomials `gⱼ` and `cⱼ ≥ 0`, `μ` is carried by
   `{x | |gⱼ(x)| ≤ cⱼ for all j}` exactly when `∫ gⱼ^{2n} dμ ≤ Mⱼ cⱼ^{2n}` for all `n` and some
   `Mⱼ` (Schmüdgen, Proposition 12.15, p. 291).
-- **Determinacy of compactly supported measures** (prose): a measure carried by a compact set
-  is determined among all measures with finite moments by its moments: the other measure
+- **Determinacy of compactly supported measures** (prose): a finite measure carried by a compact
+  set is determined among all measures with finite moments by its moments: the other measure
   satisfies the growth bounds of the first with `gⱼ = xⱼ`, so is carried by the same box, and
   `TauCeti.Measure.ext_of_forall_integral_monomial_eq_of_support` applies (Schmüdgen,
   Proposition 12.17, p. 291).
@@ -436,7 +436,7 @@ being closed. The converse is the integral of a nonnegative function.
   degree at most one and cut out a nonempty compact polyhedron, the other `k − m` being arbitrary
   polynomials. Then every polynomial positive on `K(g)` lies in `P(g)`, and `L` is a
   `K(g)`-moment functional exactly when `L(g₁^{n₁} ⋯ g_k^{n_k}) ≥ 0` for all exponents
-  (Schmüdgen, Theorems 12.44 and 12.45, p. 308, for `m = k`; Lasserre, Theorem 3.10, p. 65,
+  (Schmüdgen, Theorems 12.44 and 12.45, p. 308; Lasserre, Theorem 3.10, p. 65,
   states the moment form for a polytope with nonempty interior, which is not needed here). It
   carries a Lean name although it combines §3.2 with Haviland's theorem, because it also proves
   that `P(g)` is Archimedean through Farkas' lemma.
@@ -576,8 +576,8 @@ squares, and `L(M) < 0` with `M ≥ 0` excludes a representing measure.
 
 **Checks.**
 
-- Sanity check for `IsMvMomentDeterminate`: a measure carried by `[0, 1]²` is determinate, by
-  Tau Ceti's compact determinacy with the prose corollary of §2.3.
+- Sanity check for `IsMvMomentDeterminate`: a finite measure carried by `[0, 1]²` is determinate,
+  by Tau Ceti's compact determinacy with the prose corollary of §2.3.
 - Sanity check for `IsMvMomentDeterminate` (Carleman corollary): for the standard Gaussian
   marginal the partial sums of `∑ ((2n − 1)!!)^(−1/(2n))` are `5.4995`, `21.234`, `71.584` at
   `N = 10, 100, 1000`, growing like `√N`, so the product of Gaussians is determinate.
@@ -683,15 +683,15 @@ dimension less than `|s|`.
 *Proof route.* Schmüdgen, pp. 433–434. The quotient of the polynomials by `N_L = {p | L(p²) = 0}`
 is an `r`-dimensional inner product space on which multiplication by `xᵢ` gives commuting
 symmetric operators (GNS construction); they have a common orthonormal eigenbasis
-(`LinearMap.IsSymmetric.directSum_isInternal_of_commute`), whose joint eigenvalues are `r`
-points `t_j` with `L(p) = ∑ |⟨1, e_j⟩|² p(t_j)`. Uniqueness: a representing measure `μ` has
+(`LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute`), whose joint eigenvalues are
+`r` points `t_j` with `L(p) = ∑ |⟨1, e_j⟩|² p(t_j)`. Uniqueness: a representing measure `μ` has
 `∫ p² dμ = 0` for `p ∈ N_L`, so it is carried by the common zeros, a set of `r` points, and the
 weights are fixed by Lagrange interpolation. Nothing in the route uses `d ≥ 1`: for `d = 0` there
 are no operators, the quotient has dimension `0` or `1`, and any orthonormal basis is a joint
 eigenbasis. For `r = 0`, `L(1) = 0` and the Cauchy–Schwarz inequality `L(p)² ≤ L(1) L(p²)` give
 `L = 0`, the zero measure.
 
-*Needs:* §5.4; `LinearMap.IsSymmetric.directSum_isInternal_of_commute`.
+*Needs:* §5.4; `LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute`.
 
 ### 5.6 The flat extension theorem
 
@@ -806,7 +806,8 @@ Owned here:
 - quadratic modules, preprimes, the Archimedean property, bounded elements, states, localizing
   matrices and the theorems of Layer 1;
 - adapted spaces with their representation theorem, Haviland's theorem and the support criteria of
-  Layer 2, with determinacy of compactly supported measures among all measures with finite moments;
+  Layer 2, with determinacy of compactly supported finite measures among all measures with finite
+  moments;
 - the representation theorem of Stone, Kadison, Krivine and Jacobi, Putinar's and Handelman's
   Positivstellensätze with their moment forms, the multidimensional Hausdorff problem and the
   bounded density criterion (Layer 3);
@@ -880,7 +881,7 @@ Owned here:
   `Matrix.PosDef.fromBlocks₁₁` (`Mathlib/LinearAlgebra/Matrix/PosDef.lean`),
   `ProbabilityTheory.gaussianReal` and `Measure.pi`: the weighted AM–GM inequality for three
   numbers, the Schur complement criterion, the Gaussian law and product measures. Used in §4.2.
-- `LinearMap.IsSymmetric.directSum_isInternal_of_commute`
+- `LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute`
   (`Mathlib/Analysis/InnerProductSpace/JointEigenspace.lean`): commuting symmetric operators on a
   finite-dimensional inner product space have a joint eigenspace decomposition. Used in §5.5.
 - `MeasureTheory.Measure.measure_compl_support` and `MeasureTheory.Measure.rnDeriv`: the support
@@ -913,7 +914,8 @@ Owned here:
   in `M` exactly when `f = ∑_{α, β ∈ M} Q_{αβ} x^{α+β}` for a positive semidefinite `Q`; §3.1:
   the Motzkin polynomial `x⁴y² + x²y⁴ − 3x²y² + 1` in two variables is not a sum of squares.
   Used in §4.2, with `M` the exponents of degree at most `3`.
-- The roadmap on Jacobi operators and indeterminate moment problems: the Riesz density criterion
+- The roadmap on Jacobi operators and indeterminate moment problems
+  (JacobiOperatorsAndIndeterminateMomentProblems): the Riesz density criterion
   (§3.3, for a measure `μ` on `ℝ` with all moments finite, determinacy is density of complex
   polynomials in `L²((1 + x²) μ)`) and the Carleman criterion (§3.5, for a measure with all
   moments finite). Used in §4.1. Its one-variable determinacy predicate is the local copy
