@@ -74,7 +74,10 @@ number-field statement and the function-field statement along the comparison iso
 function fields satisfy the axioms (§1.3), that all places of a global field are locally compact
 with the product formula for the normalized absolute values (§1.5), the splitting of completions
 in finite extensions (§1.6), and the compactness of `𝔸_K/K` for the two rational fields `ℚ` and
-`𝔽_p(t)` (§3.2). Three further statements have conclusions that differ in the two cases and are
+`𝔽_p(t)` (§3.2). Two supporting facts are also proved by cases: that the ring `O_S` of
+`S`-integers is a Dedekind domain (§1.5, used by §3.5), and that the integral closure of `O_S`
+in a finite extension is a finite module (§2.5). Three further statements have conclusions that
+differ in the two cases and are
 computed in each: the image of the idele norm (§3.1), the value of `D_K` (§4.2) and the volume
 of the idele classes of norm one (§4.3). Every other statement of Layers 3 and 4 is uniform.
 
@@ -291,8 +294,17 @@ space. Prove:
   place, and at a complex place `‖·‖_v^(1/2)` is one. In every case
   `‖x + y‖_v ≤ 4 max(‖x‖_v, ‖y‖_v)`.
 
-*Route.* An archimedean complete field contains the completion `ℝ` of `ℚ` as a closed subfield
-and is a normed `ℝ`-algebra for a suitable power of the absolute value, so Mathlib's
+*Route.* For an archimedean place there are three steps. (i) A representative `a` restricts on
+`ℚ` to `|·|^c` with `0 < c ≤ 1`, by Ostrowski's theorem. (ii) *Artin's lemma*,
+`AbsoluteValue.rpow_inv_of_natCast`: the function `f = a^(1/c)` satisfies the triangle
+inequality, so it is an absolute value in the place of `a` with `f(n) = n` for `n ∈ ℕ`. Indeed
+`f` is multiplicative and `f(x + y) ≤ 2^(1/c) max(f x, f y)`, hence
+`f(x₁ + ⋯ + x_m) ≤ (2m)^(1/c) max f(x_i)` by grouping into `2^r ≥ m` terms; expanding
+`(x + y)^n` by the binomial theorem, with `f` of a binomial coefficient equal to that
+coefficient, gives `f(x + y)^n ≤ (2(n + 1))^(1/c) (f x + f y)^n`, and the `n`-th root tends to
+`f x + f y`. Neither Mathlib nor Tau Ceti has this lemma at the pins, and it is a target here.
+(iii) The completion for `f` contains the closure of `ℚ`, which is `ℝ` with its usual absolute
+value, so it is a normed field and a normed `ℝ`-algebra, and Mathlib's
 `NormedAlgebra.Real.nonempty_algEquiv_or`, the Gelfand–Mazur theorem over `ℝ`, makes it `ℝ` or
 `ℂ`; both are locally compact. For a nonarchimedean place, `K_v` is locally compact exactly when
 the open subgroup `O_v` is compact, and Mathlib's
@@ -352,8 +364,11 @@ Haar measure by the normalized absolute value of its determinant; this gives the
 shows that `x ↦ ‖N x‖_v^(1/n)` is, up to a power, an absolute value on `E` extending `v`.
 The places `w | v` correspond to the residue fields of `L ⊗_K K_v`, because the image of `L` in
 each is dense and every completion `L_w` receives `L ⊗_K K_v`. The scaling of Haar measure by
-the determinant is proved on elementary matrices; AdelicAlgebraicGroups §0.3 owns the transport
-of Haar measures along linear isomorphisms of products.
+the determinant at a nonarchimedean place is AdelicAlgebraicGroups §0.1,
+*linear-haar-change-of-variables*, and is consumed. The archimedean case is proved here: over
+`ℝ` it is Mathlib's `MeasureTheory.Measure.addHaar_image_linearMap`, and over `ℂ` it follows
+from the real case because the determinant of a `ℂ`-linear map regarded as `ℝ`-linear is
+`|det_ℂ|²`, the normalized absolute value of `det_ℂ`.
 
 (Cassels, §§8–11; Weil, *Basic Number Theory*, Chapter I, §2, Corollary 3, and Chapter III,
 §§1–4.)
@@ -371,8 +386,9 @@ of Haar measures along linear isomorphisms of products.
   separable. `‖P(s)‖_w = 2^(−deg P) = ‖N P(s)‖_v = ‖P(t)‖_v`.
 - For a diagonal matrix `diag(p, 1)` on `ℚ_p²` the scaling factor is `1/p = ‖det‖_p`.
 
-*Needs:* §§0.1–0.3; Mathlib `MeasureTheory.distribHaarChar`, `Algebra.norm`, `Algebra.trace`,
-`TensorProduct`; AdelicAlgebraicGroups §0.3.
+*Needs:* §§0.1–0.3; Mathlib `MeasureTheory.distribHaarChar`,
+`MeasureTheory.Measure.addHaar_image_linearMap`, `Algebra.norm`, `Algebra.trace`,
+`TensorProduct`; AdelicAlgebraicGroups §0.1 (*linear-haar-change-of-variables*).
 
 ## Layer 1: the axioms of Artin and Whaples
 
@@ -632,6 +648,15 @@ above a place of `k(x)` are those of `TauCeti.Place k F` by §0.4 and AlgebraicC
 identification of the normalized absolute values is §0.3 with the residue cardinalities
 `Ideal.absNorm` and `|k|^(deg P)`. The product formula is then that of §1.3.
 
+That `O_S` is a Dedekind domain with fraction field `K` and with height-one primes the places
+outside `S` is proved by cases. For a number field, `O_S` is Mathlib's `Set.integer` of the set
+of primes of `𝓞 K` in `S`, which Tau Ceti proves to be a Dedekind domain for every set of primes
+of every Dedekind domain (`TauCeti/RingTheory/DedekindDomain/SInteger/Basic.lean`). For a
+function field, Riemann's theorem (AlgebraicCurves §3.4) gives for each `v ∈ S` an `x_v` with a
+pole at `v` and no other pole, since `ℓ(n v) > ℓ((n − 1) v)` for large `n`; the sum `x` of the
+`x_v` has pole set exactly `S`, and `O_S` is the integral closure `R_x` of `k[x]` in `K`, which
+is a Dedekind domain with the stated primes by AlgebraicCurves §§2.1 and 2.2.
+
 **Checks.**
 
 - `ℚ(√2)` has two real places and no complex place; `ℚ(i)` one complex place; `𝔽_3(t)` none.
@@ -642,9 +667,10 @@ identification of the normalized absolute values is §0.3 with the residue cardi
 - For `x = 3/(1 + i)` in `ℚ(i)` the normalized values are `9/2`, `2`, `1/9` (§1.1).
 
 *Needs:* §§0.1–0.4, 1.3, 1.4; Mathlib `IsDedekindDomain.HeightOneSpectrum`, `Ideal.absNorm`;
-Tau Ceti `TauCeti.GlobalNumberFields.Place`, `TauCeti.GlobalNumberFields.normalizedAbsValue`,
-`TauCeti.Place`, `TauCeti.Place.degree`; GlobalNumberFields Layer 0; AlgebraicCurves §§0.3,
-0.4, 2.2 and 6.3.
+`Set.integer`; Tau Ceti `TauCeti.GlobalNumberFields.Place`,
+`TauCeti.GlobalNumberFields.normalizedAbsValue`, `TauCeti.Place`, `TauCeti.Place.degree`, the
+instance `IsDedekindDomain (S.integer K)`, `TauCeti.exists_forall_dim_eq_degree_add_one_sub_genus`;
+GlobalNumberFields Layer 0; AlgebraicCurves §§0.3, 0.4, 2.1, 2.2, 3.4 and 6.3.
 
 ### 1.6 Finite extensions
 
@@ -767,8 +793,10 @@ nonarchimedean place and `B_v = K_v` at an archimedean place; write `𝔸_K`. An
   `𝔸_(K,S)`, and a subset of `𝔸_K` is open exactly when it meets every `𝔸_(K,S)` in an open set;
 - the projections `𝔸_K → K_v` are continuous open ring homomorphisms, and the inclusions
   `K_v → 𝔸_K` are closed embeddings of additive groups;
-- for a set `T` of places, `𝔸_K ≅ 𝔸_K^T × 𝔸_(K,T)` as topological rings, where `𝔸_K^T` and
-  `𝔸_(K,T)` are the restricted products over the places outside `T` and in `T`. With `T` the
+- for a set `T` of places, `𝔸_K ≅ 𝔸_K^T × K_T` as topological rings, where `𝔸_K^T` and `K_T`
+  are the restricted products over the places outside `T` and in `T`; `K_T` is the product
+  `∏_(v ∈ T) K_v` when `T` is finite. The notation `𝔸_(K,S)` is kept for the subring above, which
+  is `K_S × ∏_(v ∉ S) O_v`. With `T` the
   archimedean places, `𝔸_K ≅ K_∞ × 𝔸_K^fin`, where `K_∞ = ∏_(v archimedean) K_v`; in positive
   characteristic `K_∞` is the empty product, a one-point space, and `𝔸_K = 𝔸_K^fin`;
 - `𝔸_K` has a compact open subgroup exactly when `K` has positive characteristic; in
@@ -788,9 +816,12 @@ second countability is the countability of `Field.Place K` (§1.5).
 
 - In `𝔸_ℚ`, the family with `1/p` at every prime `p` is not an adele; the family with `p` at
   every prime `p` and `1` at the real place is an adele all of whose components are nonzero.
-- Replacing `B_v = K_v` by any other open subring at the finitely many archimedean places, or
-  `O_v` by `π_v O_v` at finitely many places, does not change the restricted product or its
-  topology; replacing `O_v` by `π_v O_v` at all places does.
+- Replacing `O_v` by another compact open subring at finitely many nonarchimedean places does
+  not change the restricted product or its topology: for `ℚ(i)` at the place above `3`, the
+  subring `ℤ_3 + 3ℤ_3[i]` of index `3` in `O_v = ℤ_3[i]` gives the same ring `𝔸_K`. For the
+  additive groups, replacing `O_v` by the subgroup `π_v O_v` at finitely many places changes
+  nothing, and replacing it at all places gives a different group: the adele with every
+  component `1` is excluded.
 - `𝔸_(𝔽_3(t))` has the compact open subring `∏_v O_v`. `𝔸_ℚ ≅ ℝ × 𝔸_ℚ^fin` has none: its
   identity component `ℝ` is not compact.
 - The topology of `𝔸_ℚ` is strictly finer than the one induced by the product `∏_v ℚ_v`: the
@@ -809,7 +840,7 @@ projections to the completions through the isomorphisms of §2.1:
   `𝔸_K^fin ≃ IsDedekindDomain.FiniteAdeleRing (𝓞 K) K`;
 - for a Dedekind domain `A` with fraction field `K`, not a field, and `S_A` as in §1.5,
   `𝔸_K^(S_A) ≃ IsDedekindDomain.FiniteAdeleRing A K`, so that
-  `𝔸_K ≃ 𝔸_(K,S_A) × IsDedekindDomain.FiniteAdeleRing A K`, and the first factor is the product
+  `𝔸_K ≃ K_(S_A) × IsDedekindDomain.FiniteAdeleRing A K`, with `K_(S_A)` as in §2.2, the product
   `∏_(v ∈ S_A) K_v` when `S_A` is finite;
 - `adeleRingEquivFunctionField`: for a finite field `k` and `TauCeti.IsFunctionField k K`,
   `𝔸_K` is the restricted product of the `P.Completion` over `P : TauCeti.Place k K` with respect
@@ -903,7 +934,10 @@ Let `L/K` be a finite extension; `L` is global by §1.6. Prove, uniformly given 
 - the trace `𝔸_L → 𝔸_K` and the norm `(𝔸_L)ˣ → (𝔸_K)ˣ`, continuous, with component at `v` the
   sum of the local traces, respectively the product of the local norms, over `w | v`; they
   restrict to `Tr_(L/K)` and `N_(L/K)` on the diagonal, and
-  `N(adeleExtension a) = a^n`;
+  `N(adeleExtension a) = a^n`. When `L/K` is not separable, `Tr_(L/K) = 0` and every local trace
+  `Tr_(L_w/K_v)` is `0`, so the trace on adeles is `0`; the composition of a character of
+  `𝔸_K/K` with the trace is then trivial and is not a character with which `𝔸_L` is self-dual.
+  Layer 4 therefore takes an arbitrary nontrivial character of `𝔸_L/L`;
 - for `L = K^(1/p^m)` in characteristic `p`, the `p^m`-th power map is an isomorphism of
   topological rings `𝔸_L ≅ 𝔸_K`, and the norm on ideles is this map;
 - for a number field the first two agree, under §2.3, with
@@ -914,9 +948,13 @@ Let `L/K` be a finite extension; `L` is global by §1.6. Prove, uniformly given 
 `K`-basis `ω₁, …, ω_n` of `L`, the `O_v`-span of the `ω_j` equals `∏_(w | v) O_w` for all but
 finitely many `v`: choose `S` nonempty; the integral closure `B` of `O_S` in `L` is a finite
 `O_S`-module, so it and `⨁ O_S ω_j` are lattices in `L` and agree after inverting finitely many
-places, and `B ⊗ O_v = ∏_(w | v) O_w`. Finiteness of `B` holds for a separable extension by the
-trace form and for `L = K^(1/p)`, where `B = O_S^(1/p)` and `O_S` is finite over its subring of
-`p`-th powers; the general case is a tower. The two facts give a bijection of index types with
+places, and `B ⊗ O_v = ∏_(w | v) O_w`. Finiteness of `B` is proved by cases. For number fields
+the extension is separable and the trace form gives it. For function fields over the finite
+field `k`, take `x ∈ K` with pole set exactly `S` (§1.5), so that `O_S` is the integral closure
+`R_x` of `k[x]` in `K` and `B` is the integral closure of `k[x]` in `L`; this is a finite
+`k[x]`-module by AlgebraicCurves §2.1, which proves finiteness of the normalization of `k[x]`
+in every finite extension of `k(x)` with no separability hypothesis, and so `B` is finite over
+`O_S`. The two facts give a bijection of index types with
 compatible isomorphisms of factors and reference subrings, hence the isomorphism of restricted
 products.
 
@@ -933,7 +971,8 @@ products.
 - For `L = 𝔽_2(s)`, `s² = t`: the idele of `L` with `s` at the place `s` and `1` elsewhere maps
   under squaring to the idele of `K` with `t` at the place `t` and `1` elsewhere.
 
-*Needs:* §§0.4, 1.6, 2.2–2.4; Mathlib `IsModuleTopology`, `TensorProduct`,
+*Needs:* §§0.4, 1.5, 1.6, 2.2–2.4; AlgebraicCurves §§2.1 and 2.2; Mathlib `IsModuleTopology`,
+`TensorProduct`,
 `ContinuousAlgEquiv`; Tau Ceti `TauCeti.GlobalNumberFields.adeleBaseChangeEquiv`;
 RestrictedProducts Layer 1; GlobalNumberFields Layer 8.
 
@@ -972,7 +1011,16 @@ theorem, FunctionFieldArithmetic §0.2, and is the only part by cases. For the t
 finite set `S` that contains the places where `b` is not a unit, and the product over `S` is
 close to that of `b`, which is `1`; so the product over the places outside `S` is greater than
 `1/2`, which forces `‖a_v‖_v = 1` at every `v ∉ S`, the values there being powers of
-`q_v ≥ 2`.
+`q_v ≥ 2`. Closedness of `𝕀_K¹` in `𝔸_K` is a separate argument. For an adele `a` the product
+`P(a) = ∏_v ‖a_v‖_v` is defined in `[0, ∞)`, since all but finitely many factors are at most
+`1`, and `𝕀_K¹` is the set where `P = 1`: an adele with `P(a) = 1` has every component nonzero
+and all but finitely many of norm `1`, so it is an idele. Let `P(a) ≠ 1`. If `P(a) < 1`, choose
+a finite `S` containing the archimedean places and the places with `‖a_v‖_v > 1` such that
+`∏_(v ∈ S) ‖a_v‖_v < 1`; the adeles `b` close to `a` at the places of `S` and integral outside
+`S` form a neighbourhood of `a` on which `P < 1`. If `P(a) = c > 1`, choose `S` containing also
+the places with `‖a_v‖_v ≠ 1` and those with `q_v ≤ 2c`; for `b` in the same kind of
+neighbourhood with `∏_(v ∈ S) ‖b_v‖_v` in the interval from `1` to `2c`, either `‖b_v‖_v = 1`
+for all `v ∉ S` and `P(b) > 1`, or some `‖b_v‖_v ≤ 1/q_v < 1/(2c)` and `P(b) < 1`.
 
 (Cassels, §16; Weil, *Basic Number Theory*, Chapter IV, §§3–4.)
 
@@ -1133,7 +1181,8 @@ ArithmeticGaloisDuality §R02.3.2.
 ### 3.5 Class groups and `S`-units
 
 Let `S` be a finite nonempty set of places containing the archimedean ones, `O_S` the ring of
-`S`-integers and `𝕀_(K,S)` as in §2.4. Prove, uniformly from §3.4:
+`S`-integers and `𝕀_(K,S)` as in §2.4. The first statement is §1.5's and is proved there by
+cases; the others are proved uniformly from it and §3.4:
 
 - `O_S` is a Dedekind domain with fraction field `K`, not a field, with `S_(O_S) = S` (§1.5);
 - `ideleClassGroupQuotientEquivClassGroup : (𝔸_K)ˣ/(K^× · 𝕀_(K,S)) ≃* ClassGroup O_S`, induced
@@ -1430,7 +1479,7 @@ AdelicAlgebraicGroups §0.4; LocallyCompactAbelianGroups §4.1.
 
 ## Downstream consumers
 
-- Roadmaps on `S`-adeles and `S`-ideles of a global field start from `𝔸_(K,S)`, `𝔸_K^T` and
+- Roadmaps on `S`-adeles and `S`-ideles of a global field start from `𝔸_(K,S)`, `K_T`, `𝔸_K^T` and
   `𝕀_(K,S)` of §§2.2 and 2.4 and from the `S`-unit theorem of §3.5.
 - The explicit formula on the idele class group uses `C_K`, the norm and its image (§3.1), the
   compactness of `C_K¹` and the structure of `C_K/C_K¹` (§3.4), the measures `μ_K^×` and `μ_K^1`
@@ -1473,7 +1522,9 @@ constant field are AlgebraicCurves'; the idele degree, the `S`-class groups and 
 groups of a function field as carriers are ArithmeticGaloisDuality §R02.3.2's; the adeles of a
 curve with their residue characters, self-dual measures and Poisson summation are
 AutomorphicLFunctionsAndLocalFactors §AL.0.6.1's; F. K. Schmidt's theorem on divisors of degree
-one is FunctionFieldArithmetic §0.2's. Restricted products of Haar measures, the standard
+one is FunctionFieldArithmetic §0.2's, which transports it from the surjectivity of the idele
+degree in ArithmeticGaloisDuality §R02.3.2 and also gives a route through the Weil bound.
+Restricted products of Haar measures, the standard
 character and self-dual measures at the completions of a number field, adelic Schwartz–Bruhat
 functions, Poisson summation and quotient measures are AnalyticNumberTheoryPartII §§5.3f–5.3k's.
 The Haar character of a nonarchimedean local field, the normalized measures on the adeles and
@@ -1490,6 +1541,19 @@ Where a supplier proves the number-field case or the function-field case of a st
 Layers 3 and 4 on its own carrier, that statement stays with the supplier. This roadmap owns the
 carrier for a global field, the comparison, and the proof for a global field, which is uniform
 except in the places named under *How to read the build*.
+
+For function fields this means the following. ArithmeticGaloisDuality §R02.3.2 defines `J_F`,
+`C_F` and the degree and states that the degree vanishes on `F^×`, that it is onto `ℤ`, that the
+classes of degree zero are compact with `C_F ≅ ker(deg) × ℤ`, and that `Cl_S(F)` is finite for
+nonempty `S` with its exact sequence of `S`-units. Of these, this roadmap proves again, for the
+carrier `C_K` of a global field: the vanishing on `K^×` (§3.1), the compactness and the
+splitting (§3.4), and the finiteness of the class group of `O_S` (§3.5); it adds the rank of the
+`S`-units. It does not prove the surjectivity of the degree again, and consumes it through
+FunctionFieldArithmetic §0.2. The reason for the second proofs is that the carrier is new and
+uniform: the proofs here are one argument for number fields and function fields, from §§3.2 and
+3.3, where §R02.3.2 argues from the divisor class group of a curve. The statements of §R02.3.2
+are compared with these in §§2.4, 3.1, 3.4 and 3.5 and are not consumed, so no cycle arises
+through FunctionFieldArithmetic §0.2.
 
 **Not in this roadmap.** Schwartz–Bruhat functions on `𝔸_K`, the adelic Poisson summation
 formula and the Riemann–Roch theorem in its adelic form. Zeta functions, `L`-functions and
@@ -1528,7 +1592,8 @@ particular class of global fields is not.
 - `RestrictedProduct` with its topology, its topological ring and local compactness instances,
   and `RestrictedProduct.unitsEquiv`; `Units.isEmbedding_embedProduct`; `IsModuleTopology`;
   `ContinuousAlgEquiv`; `TensorProduct`; `Algebra.norm`, `Algebra.trace`.
-- `MeasureTheory.distribHaarChar`, `MeasureTheory.Measure.IsAddHaarMeasure`,
+- `MeasureTheory.distribHaarChar`, `MeasureTheory.Measure.addHaar_image_linearMap`,
+  `Set.integer`, `MeasureTheory.Measure.IsAddHaarMeasure`,
   `MeasureTheory.Measure.addHaarMeasure`, `PontryaginDual`, `Circle`,
   `MonoidHom.isOpenMap_of_sigmaCompact`.
 - `Height.AdmissibleAbsValues` and its instance `NumberField.instAdmissibleAbsValues`, compared
@@ -1574,6 +1639,10 @@ particular class of global fields is not.
   compared in §2.3.
 - `IsDedekindDomain.HeightOneSpectrum.isNonarchimedeanLocalField_adicCompletion`
   (`TauCeti/RingTheory/DedekindDomain/AdicValuation/ValuativeRel.lean`); consumed by §2.1.
+- The instance `IsDedekindDomain (S.integer K)` for a set `S` of height-one primes of a Dedekind
+  domain (`TauCeti/RingTheory/DedekindDomain/SInteger/Basic.lean`), and
+  `TauCeti.exists_forall_dim_eq_degree_add_one_sub_genus`
+  (`TauCeti/FieldTheory/FunctionField/RiemannRoch/Genus.lean`); consumed by §1.5.
 
 ### From GlobalNumberFields (completed)
 
@@ -1598,9 +1667,13 @@ of indices and the description of compact subsets; consumed by §§2.2, 2.3 and 
 **§0.3 Places, valuation rings and order functions** and **§0.4 Degrees of places and residue
 fields**: `TauCeti.Place` and its degree, consumed by §§1.3 and 1.5. **§0.5 Existence,
 separation and weak approximation**: compared in §0.2. **§1.1 The places of k(x)**: consumed by
-§§1.5 and 3.2. **§2.2 Places and height-one primes**: consumed by §1.5. **§3.2 The product
-formula and the class group**: consumed by §1.3. **§3.4 Riemann's theorem and the genus** and
-**§4.4 Duality and the Riemann–Roch theorem**: the genus and the order `q^g` of
+§§1.5 and 3.2. **§2.1 Finite normalization**: the integral closure of `k[x]` in a finite
+extension of `k(x)` is a finite module and a Dedekind domain, with no separability hypothesis;
+consumed by §§1.5 and 2.5. **§2.2 Places and height-one primes**: consumed by §§1.5 and 2.5.
+**§3.2 The product
+formula and the class group**: consumed by §1.3. **§3.4 Riemann's theorem and the genus**:
+functions with one prescribed pole, consumed by §1.5.
+**§3.4** and **§4.4 Duality and the Riemann–Roch theorem**: the genus and the order `q^g` of
 `𝔸_K/(K + ∏ O_v)`, consumed by the comparison `D_K = q^(2g−2)` of §4.2. **§4.1 Repartitions and
 their filtration**: compared in §2.3. **§5.3 Strong approximation**: compared in §3.3.
 **§5.6 Finite constant fields: the class number**: compared in §3.5. **§5.7 Local components
@@ -1640,9 +1713,11 @@ in §4.3. **§5.3k Quotient measures and the two quotient conventions**: consume
 
 ### From AdelicAlgebraicGroups
 
-**§0.1 Borel structure and local normalization**, the unit *local-haar-character*: the Haar
-character of a nonarchimedean local field; consumed by §0.3. **§0.3 Products, transport and
-changes of normalization**: consumed by §0.4. **§0.4 Adeles and ideles**, the units
+**§0.1 Borel structure and local normalization**, the units *local-haar-character*, the Haar
+character of a nonarchimedean local field, consumed by §0.3, and
+*linear-haar-change-of-variables*, the scaling of Haar measure by the determinant, consumed by
+§0.4. **§0.3 Products, transport and changes of normalization**: consumed by §4.2. **§0.4 Adeles
+and ideles**, the units
 *Normalized Haar measure on the adeles*, *idele-haar-character* and *Normalized Haar measure on
 the ideles*: the measures of a number field with `vol(𝒪_v) = 1` and `vol(𝒪_v^×) = 1`, the volume
 `|d_K|^(1/2)` and the factor `|d_K|^(1/2)` between the two multiplicative measures; compared in

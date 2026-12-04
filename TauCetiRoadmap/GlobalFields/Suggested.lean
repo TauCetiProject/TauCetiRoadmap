@@ -46,7 +46,7 @@ namespace TauCetiRoadmap.GlobalFields
 open Filter MeasureTheory NumberField
 open scoped NNReal RestrictedProduct
 
-universe u
+universe u v
 
 /-! ## Layer 0: places and absolute values on a field -/
 
@@ -215,13 +215,13 @@ theorem exists_placeEquivFunctionField (k : Type*) [Field k] [Finite k] [Algebra
   sorry
 
 /-- README §1.6: a finite extension of a global field is global, separable or not. -/
-theorem IsGlobalField.of_finiteDimensional (K L : Type u) [Field K] [Field L] [Algebra K L]
-    [FiniteDimensional K L] [IsGlobalField K] : IsGlobalField L := by
+theorem IsGlobalField.of_finiteDimensional (K : Type u) (L : Type v) [Field K] [Field L]
+    [Algebra K L] [FiniteDimensional K L] [IsGlobalField K] : IsGlobalField L := by
   sorry
 
 /-- README §1.6: a field over which a global field is finite is global. -/
-theorem IsGlobalField.of_finiteDimensional_top (K L : Type u) [Field K] [Field L] [Algebra K L]
-    [FiniteDimensional K L] [IsGlobalField L] : IsGlobalField K := by
+theorem IsGlobalField.of_finiteDimensional_top (K : Type u) (L : Type v) [Field K] [Field L]
+    [Algebra K L] [FiniteDimensional K L] [IsGlobalField L] : IsGlobalField K := by
   sorry
 
 /-- **Uniqueness of the product formula** (README §3.6): a nonempty product formula family on a
