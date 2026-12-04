@@ -15,8 +15,8 @@ The headline theorems are these.
   ideal whose monomials of each degree form an initial segment of the lexicographic order) with
   the same Hilbert function. A function `h : ℕ → ℕ` is the Hilbert function of a quotient by a proper homogeneous ideal of
   the polynomial ring in `n` variables if and only if `h(0) = 1`, `h(1) ≤ n` and
-  `h(i + 1) ≤ h(i)^⟨i⟩` for all `i ≥ 1` (an O-sequence with `h(1) ≤ n`). Its forward half,
-  Macaulay's bound `H(d + 1) ≤ H(d)^⟨d⟩`, is already formalised elsewhere (see Scope).
+  `h(i + 1) ≤ h(i)^⟨i⟩` for all `i ≥ 1` (an O-sequence with `h(1) ≤ n`). Its forward half is
+  Macaulay's bound `H(d + 1) ≤ H(d)^⟨d⟩`.
 - *The Clements–Lindström theorem.* For bounds `e_1 ≤ e_2 ≤ ⋯ ≤ e_n` on the exponents of
   `x_1 > x_2 > ⋯ > x_n` (infinite bounds allowed),
   among the sets of monomials of degree `d` with exponents below the bounds, a lexicographic
@@ -24,17 +24,23 @@ The headline theorems are these.
   bounds. With no bounds this is Macaulay's combinatorial theorem.
 - *Green's hyperplane restriction theorem.* Over an infinite field, a general linear form `ℓ`
   satisfies `H_{I+(ℓ)}(d) ≤ H_I(d)_⟨d⟩` for `d ≥ 1`.
-- *Gotzmann's persistence and representation theorems.* If `I` is generated in degrees at most
-  `d ≥ 1` and `H(d + 1) = H(d)^⟨d⟩`, then `H(j + 1) = H(j)^⟨j⟩` for every `j ≥ d`. For every
-  homogeneous ideal there is exactly one weakly decreasing list `a_1 ≥ ⋯ ≥ a_s ≥ 0` with
+- *Gotzmann's representation theorem.* For every homogeneous ideal there is exactly one weakly
+  decreasing list `a_1 ≥ ⋯ ≥ a_s ≥ 0` with
   `H(d) = C(d + a_1, a_1) + C(d + a_2 − 1, a_2) + ⋯ + C(d + a_s − (s − 1), a_s)` for all large `d`.
 
-Layer 1 is the arithmetic of Macaulay expansions and of the two operators. Layer 2 is the
+Layer 1 is the arithmetic of Macaulay expansions and of the operators. Layer 2 is the
 combinatorics of lex segments of monomials and the Clements–Lindström theorem. Layer 3 reduces
 every Hilbert function to a count of monomials, using the Gröbner-basis dimension count of Tau
-Ceti, and proves the headline results on Hilbert functions. The roadmap sits beside the Hilbert–Serre theorem of AlgebraicModuliForArithmeticGeometry
-§1.5, which gives the eventual polynomial in general; Gotzmann's representation gives its shape
-for quotients of polynomial rings over a field.
+Ceti, and proves the headline results on Hilbert functions.
+
+The roadmap sits beside the Hilbert–Serre theorem of AlgebraicModuliForArithmeticGeometry, which
+gives the eventual polynomial in general; Gotzmann's representation gives its shape for quotients
+of polynomial rings over a field. Downstream, Gotzmann's regularity and persistence theorems (not
+treated here), with the Gotzmann number of a Hilbert polynomial, give the embedding of the
+Hilbert scheme into a product of two Grassmannians and its equations (Haiman–Sturmfels, §4,
+Proposition 4.2 and display (20)); Green's theorem gives variations of the Eakin–Sathaye theorem
+on reductions of ideals (Caviglia, Introduction); and the Eisenbud–Green–Harris conjecture
+generalises Macaulay's theorem (Güntürkün, §3, Conjecture 3.4).
 
 ## Conventions
 
@@ -79,14 +85,18 @@ for quotients of polynomial rings over a field.
 
 ### 1.1 Existence and uniqueness of the Macaulay expansion
 
-For `d ≥ 1` and `a ≥ 1`, a list `s` is a Macaulay expansion of `a` in degree `d` if and only if
-`s = macaulayCoeffs d a` (`isMacaulayExpansion_iff`). So the expansion exists and is unique, and
-`macaulayUpper` and `macaulayLower` are the operators of the sources.
+For `d ≥ 1` and every `a`, a list `s` is a Macaulay expansion of `a` in degree `d` (the
+predicate of Convention 4, read for every `a`) if and only if `s = macaulayCoeffs d a`
+(`isMacaulayExpansion_iff`). So the expansion exists and is unique, and `macaulayUpper` and
+`macaulayLower` are the operators of the sources. For `a = 0` both sides say `s = []`, since each
+term `C(s_k, d − k)` of an admissible nonempty list is at least `1`; the sources state the range
+`a ≥ 1`.
 
 Checks.
 - `21 = C(6,4) + C(4,3) + C(2,2) + C(1,1)`, so `21^⟨4⟩ = C(7,5) + C(5,4) + C(3,3) + C(2,2) = 28`
-  and `21_⟨4⟩ = C(5,4) + C(3,3) + C(1,2) + C(0,1) = 6`.
-- `7 = C(4,3) + C(3,2)` gives `7^⟨3⟩ = C(5,4) + C(4,3) = 9`.
+  and `21_⟨4⟩ = C(5,4) + C(3,3) + C(1,2) + C(0,1) = 6` (the value `28` is Güntürkün's example,
+  p. 3).
+- `7 = C(4,3) + C(3,2)` gives `7^⟨3⟩ = C(5,4) + C(4,3) = 9` (Favacchio's example, §1).
 - The degree matters: `3 = C(3,1)` gives `3^⟨1⟩ = C(4,2) = 6`, while `3 = C(3,2)` gives
   `3^⟨2⟩ = C(4,3) = 4`.
 - `C(n + d − 1, d)^⟨d⟩ = C(n + d, d + 1)` and `C(n + d − 1, d)_⟨d⟩ = C(n + d − 2, d)` for
@@ -113,25 +123,38 @@ rest. Sources: Gasharov §2, display (1) (statement and the operator `a_⟨d⟩`
 Favacchio §1 (the operator `a^⟨d⟩` and the convention `0^⟨d⟩ = 0`) and the proof of Lemma 2.6,
 whose greedy argument is the one above for a slightly different normal form.
 
-### 1.2 Arithmetic of the two operators
+### 1.2 Arithmetic of the operators
 
 Let `d ≥ 1`, and write `s = macaulayCoeffs d a`, with `m_j` the entry of `s` in degree `j`.
 
 1. *Comparison.* For all `a, b`, `a < b` if and only if `s`, padded with zeros to length `d`, is
    lexicographically smaller than the padded list of `b`.
-2. *Monotonicity.* If `a < b` then `a^⟨d⟩ < b^⟨d⟩` and `a_⟨d⟩ ≤ b_⟨d⟩`.
+2. *Monotonicity.* If `a < b` then `a^⟨d⟩ < b^⟨d⟩`, `a_⟨d⟩ ≤ b_⟨d⟩` and
+   `a − a_⟨d⟩ ≤ b − b_⟨d⟩`.
 3. *Pascal.* `a − a_⟨d⟩ = ∑ C(m_j − 1, j − 1)` (both entries lowered by one).
-4. *One step down.* If `a ≥ 2` and the last entry of `s` satisfies `m_δ > δ`, then
-   `(a − 1)_⟨d⟩ = a_⟨d⟩ − 1`.
-5. *Identities.* `a^⟨d⟩ = a + (a_⟨d⟩)^⟨d⟩` and `(a^⟨d⟩)_⟨d+1⟩ = a^⟨d⟩ − a`.
+4. *One step down.* If `s` is nonempty and its last entry satisfies `m_δ > δ`, then
+   `(a − 1)_⟨d⟩ = a_⟨d⟩ − 1`. (The condition excludes `a = 1`, whose list is `[d]`.)
+5. *Raising the top entries.* Write `a^+ = ∑ C(m_j + 1, j)` (top entries raised by one, bottom
+   entries kept; `0^+ = 0`). It is a third operator: `1^+ = C(d + 1, d) = d + 1` while
+   `1^⟨d⟩ = 1`. For all `r`, `a^+ ≤ r` if and only if `a ≤ r_⟨d⟩`.
+6. *Recursion.* For `d ≥ 2`, `a^+ = a + (a − a_⟨d⟩)^+`, the second operator taken in degree
+   `d − 1`. With item 5 in degrees `d − 1` and `d` this gives, for all `c`: if
+   `a − a_⟨d⟩ ≤ c_⟨d−1⟩` then `a ≤ (a + c)_⟨d⟩`.
 
 Checks.
-- `d = 4`, `a = 21`: `21 − 21_⟨4⟩ = 15 = C(5,3) + C(3,2) + C(1,1) + C(0,0)`, and
-  `21^⟨4⟩ = 28 = 21 + 6^⟨4⟩` with `6 = C(5,4) + C(3,3)`, `6^⟨4⟩ = C(6,5) + C(4,4) = 7`.
+- `d = 4`, `a = 21`: `21 − 21_⟨4⟩ = 15 = C(5,3) + C(3,2) + C(1,1) + C(0,0)`.
 - The hypothesis of item 4 is needed: `d = 2`, `a = 4 = C(3,2) + C(1,1)` has last entry
   `m_1 = 1 = δ`, and `3_⟨2⟩ = C(2,2) = 1 = 4_⟨2⟩ = C(2,2) + C(0,1)`, not `4_⟨2⟩ − 1 = 0`.
-- Exhaustively for `1 ≤ d ≤ 6` and `0 ≤ a < 300`: items 1–5 hold (items 1 and 2 against every
+- Exhaustively for `1 ≤ d ≤ 6` and `0 ≤ a < 300`: items 1–4 hold (items 1 and 2 against every
   `b` with `a < b < a + 60`).
+- Items 5 and 6 for `d = 4`, `a = 21 = C(6,4) + C(4,3) + C(2,2) + C(1,1)`:
+  `21^+ = C(7,4) + C(5,3) + C(3,2) + C(2,1) = 50`, and `50_⟨4⟩ = 21` while `49_⟨4⟩ = 20`, so
+  `21^+ ≤ r` exactly when `21 ≤ r_⟨4⟩`. In degree `3`,
+  `21 − 21_⟨4⟩ = 15 = C(5,3) + C(3,2) + C(2,1)` (the trailing `C(0,0)` of item 3 is carried into
+  `C(2,1)`), `15^+ = C(6,3) + C(4,2) + C(3,1) = 29`, and `21 + 29 = 50`.
+- Exhaustively for `1 ≤ d ≤ 6` (item 6 and its consequence: `2 ≤ d ≤ 6`): item 5 for all
+  `a, r < 300`, item 6 for all `a < 300`, the consequence for all `a, c < 200`, and the third
+  inequality of item 2 against every `b` with `a < b < a + 60`.
 
 *Needs:* 1.1.
 
@@ -148,12 +171,29 @@ gives `a_⟨d⟩ ≤ b_⟨d⟩`. Item 3 is Pascal's rule
 `C(m, j) = C(m − 1, j) + C(m − 1, j − 1)` termwise. Item 4: by the hockey-stick identity,
 `C(m_δ, δ) − 1 = C(m_δ − 1, δ) + C(m_δ − 2, δ − 1) + ⋯ + C(m_δ − δ, 1)`, which, when `m_δ > δ`,
 replaces the last term of `s` to give the expansion of `a − 1`; lowering it gives
-`C(m_δ − 2, δ) + ⋯ + C(m_δ − δ − 1, 1) = C(m_δ − 1, δ) − 1`. Item 5: `a^⟨d⟩ − a = ∑ C(m_j, j + 1)`
-by Pascal's rule; the list `[m_j − 1]`, after dropping the tail of entries with `m_j = j`, is the
-expansion of `a_⟨d⟩`, whose upper operator is `∑ C(m_j, j + 1)`; and the list `[m_j + 1]` is the
-expansion of `a^⟨d⟩` in degree `d + 1`, which lowering turns into `∑ C(m_j, j + 1)`. Sources:
-Blancafort, Lemma 2.1 (items 1, 2 and 4, as a list of known facts) and the use of item 3 in the
-proof of Theorem 2.2.
+`C(m_δ − 2, δ) + ⋯ + C(m_δ − δ − 1, 1) = C(m_δ − 1, δ) − 1`. For the third
+inequality of item 2, `(a + 1)_⟨d⟩ − a_⟨d⟩` is `1` or `0`: item 4 applied to `a + 1` when its last
+entry exceeds its degree, and otherwise the list of `a` is that of `a + 1` without its last term
+`C(δ, δ)`, which lowering sends to `0`. Item 5: the list `[m_j + 1]` in degrees `j` is an
+expansion of `a^+` in degree `d`. If `a ≤ r_⟨d⟩`, with `r = ∑ C(l_j, j)`, the padded list of `a`
+is lexicographically at most the list `[l_j − 1]` of `r_⟨d⟩` (item 1, with the entries `l_j = j`
+replaced by zeros), so `[m_j + 1]` is at most `[l_j]` and `a^+ ≤ r` by item 1. Conversely the
+expansion of `r_⟨d⟩ + 1` exceeds `[l_j − 1]` at a first position `p`, where its entry is at least
+`l_p` (at least `p` if `l_p = p`), so its raised list exceeds `[l_j]` there and
+`(r_⟨d⟩ + 1)^+ > r`; since `a ↦ a^+` is increasing (item 1 again), `a^+ ≤ r` forces
+`a ≤ r_⟨d⟩`. Item 6: by Pascal's rule
+`a^+ = a + ∑ C(m_j, j − 1)`. By item 3, `a − a_⟨d⟩` is `∑ C(m_j − 1, j − 1)`, whose list
+`[m_j − 1]` in degrees `j − 1` is an expansion in degree `d − 1` except for a trailing
+`C(m_1 − 1, 0) = 1` when `δ = 1`; adding it by `C(x, i) + C(x, i − 1) = C(x + 1, i)` from the
+bottom gives the expansion, and since `C(x + 1, i) + C(x + 1, i − 1) = C(x + 2, i)` the top-raise
+of the carried list is still `∑ C(m_j, j − 1)`. The consequence: `a − a_⟨d⟩ ≤ c_⟨d−1⟩` gives
+`(a − a_⟨d⟩)^+ ≤ c` (item 5 in degree `d − 1`), so `a^+ ≤ a + c` (item 6) and `a ≤ (a + c)_⟨d⟩`
+(item 5 in degree `d`). Sources: Blancafort, Lemma 2.1 (items 1 and 2, and item 4 as the strict
+inequality `(a − 1)_⟨d⟩ < a_⟨d⟩`; the equality in item 4 is proved here), the operator `(n_d)^+` of
+§2 (which is `a^+`) and the use of items 2–6 in the proof of Theorem 2.2. There
+Blancafort quotes Corollary 4.11 of Robbiano's notes (item 5 in degree `d − 1` combined with
+item 6) and Corollary 4.12 (item 5 in degree `d`); item 6 in the form stated here is not quoted.
+Items 5 and 6 are proved here.
 
 ### Dependencies
 
@@ -238,9 +278,9 @@ For every homogeneous ideal `I` of `S` there is exactly one lex ideal `L` with
 
 Checks.
 - `I = (x³, xy, y⁴, yz, z²)` in `k[x, y, z]` has Hilbert function `(1, 3, 3, 2, 0, 0, …)`
-  (the surviving monomials are `1; x, y, z; x², xz, y²; x²z, y³`). Its lex ideal has degree-two
-  part spanned by `x², xy, xz`, degree-three part by the first eight monomials of degree three, and
-  contains every monomial of degree at least four.
+  (the surviving monomials are `1; x, y, z; x², xz, y²; x²z, y³`; Güntürkün, Example 2.3). Its
+  lex ideal has degree-two part spanned by `x², xy, xz`, degree-three part by the first eight
+  monomials of degree three, and contains every monomial of degree at least four.
 
 *Needs:* 2.1, 2.2 (no bounds); Tau Ceti `MonomialOrder.finrank_map_weightedHomogeneousSubmodule`
 and `TauCeti.GradedAlgebra.quotientPiece`; Mathlib `MonomialOrder.degLex`,
@@ -263,16 +303,18 @@ for a monomial ideal the standard monomials are the monomials outside it, so
 monomials, and its monomials of degree `d` form the lex segment of size `C(n + d − 1, d) − H(d)`,
 which the Hilbert function determines.
 
-### 3.2 Macaulay's bound (not a target)
+### 3.2 Macaulay's bound
 
-For a homogeneous ideal `I` and `d ≥ 1`, `hilbertFunction I (d + 1) ≤ (hilbertFunction I d)^⟨d⟩`.
-This is already formalised in a maintained public library (see Prior formalization), so it is
-not a target here; it is the forward half of 3.3, whose route proves it as follows.
+For a homogeneous ideal `I` and `d ≥ 1`, `hilbertFunction I (d + 1) ≤ (hilbertFunction I d)^⟨d⟩`
+(`hilbertFunction_succ_le_macaulayUpper`). It is a corollary of 3.1 and 2.1, stated on its own
+because the forward half of 3.3 is this bound.
 
 Checks.
 - `(1, 2, 4)` is not the start of a Hilbert function: `2 = C(2,1)` and `2^⟨1⟩ = C(3,2) = 3 < 4`.
 - `S` itself (`I = 0`) attains the bound in every degree `d ≥ 1`:
   `C(n + d − 1, d)^⟨d⟩ = C(n + d, d + 1)` (Güntürkün, Example 2.7).
+
+*Needs:* 3.1, 2.1.
 
 Sources: Güntürkün, Theorem 2.6(b); Dellaca, Theorem 2.2(2). Argument, from 3.1 and 2.1: take the
 lex ideal `L` of 3.1. Its monomials of degree `d + 1` contain the upper shadow of its monomials of
@@ -293,13 +335,13 @@ Checks.
 - Exhaustively for `0 ≤ n ≤ 3`: every O-sequence `(h 0, …, h 4)` with `h 1 ≤ n` makes the
   degree-wise lex segments of sizes `C(n + d − 1, d) − h d` an ideal (shadows nested).
 
-*Needs:* 3.1, 2.1, 1.2; Tau Ceti `MonomialOrder.finrank_map_weightedHomogeneousSubmodule`;
+*Needs:* 3.1, 3.2, 2.1, 1.2; Tau Ceti `MonomialOrder.finrank_map_weightedHomogeneousSubmodule`;
 Mathlib `MvPolynomial.mem_ideal_span_monomial_image`, `Nat.multichoose_eq`.
 
 Sources: Blancafort, Theorem 2.8 with `R_0 = k` (the case `n ≥ 1`, for ideals inside the
 irrelevant ideal, which for homogeneous ideals means proper); Favacchio, Definition 1.1,
 Theorem 1.2 and Proposition 3.2. Route, `⇒`: a proper homogeneous ideal contains no nonzero
-constant, so `h 0 = 1`; `h 1 ≤ dim S_1 = n`; the argument of 3.2 gives the rest. `⇐`: first `h d ≤ C(n + d − 1, d)`
+constant, so `h 0 = 1`; `h 1 ≤ dim S_1 = n`; 3.2 gives the rest. `⇐`: first `h d ≤ C(n + d − 1, d)`
 for all `d`, by induction: `h 1 ≤ n`, and
 `h(d + 1) ≤ h(d)^⟨d⟩ ≤ C(n + d − 1, d)^⟨d⟩ = C(n + d, d + 1)`,
 using that `a ↦ a^⟨d⟩` is increasing (1.2) and the value at the top (2.1 with `L = ∅`). Let `L_d` be
@@ -325,12 +367,26 @@ Checks.
 - For `I = 0` and `n ≥ 1`: `C(n + d − 1, d)_⟨d⟩ = C(n + d − 2, d)`, the dimension of the
   degree-`d` part of a
   polynomial ring in `n − 1` variables, attained by every nonzero `ℓ`.
-- Over `ℚ`, 1000 cases (random homogeneous monomial and binomial ideals in two or three
-  variables, `d ≤ 4`, a linear form with random coefficients of size up to `10⁶`) satisfy the
-  bound, computed by exact rank.
+- Over `ℚ`, `I = (x² − y², xy − z²)` in `ℚ[x, y, z, w]` and `ℓ = x + 2y + 3z + 5w`, `d = 3`:
+  `H_I(3) = 12 = C(5,3) + C(2,2) + C(1,1)`, so `12_⟨3⟩ = C(4,3) + C(1,2) + C(0,1) = 4`, and
+  `H_{I+(ℓ)}(3) = 4` (exact rank of the degree-three part of `I + (ℓ)`): the bound holds with
+  equality.
 
 *Needs:* 1.1, 1.2; Mathlib `MvPolynomial.funext` (a nonzero polynomial over an infinite field has
-a non-root, used to combine finitely many conditions).
+a non-root, used to combine finitely many conditions), `MvPolynomial.aeval`,
+`MvPolynomial.IsHomogeneous.aeval`, `MvPolynomial.finSuccEquiv`,
+`MvPolynomial.finSuccEquiv_X_zero`, `Polynomial.quotientSpanXSubCAlgEquiv`.
+
+The passage to `n − 1` variables is part of 3.4. For a nonzero linear form `ℓ`, choose an
+invertible matrix sending `ℓ` to `X 0`; the substitutions `MvPolynomial.aeval` by the linear
+forms of the matrix and of its inverse are mutually inverse `k`-algebra maps of `S` (checked on
+the variables), and `MvPolynomial.IsHomogeneous.aeval` shows that each maps `S_d` into `S_d`, so
+they preserve homogeneity and `hilbertFunction`. Mathlib's `MvPolynomial.finSuccEquiv` writes `S`
+as polynomials in `X 0` over the polynomial ring in the other `n − 1` variables, sending `X 0` to
+`Polynomial.X` (`MvPolynomial.finSuccEquiv_X_zero`), and `Polynomial.quotientSpanXSubCAlgEquiv`
+at `0` identifies the quotient by `X 0` with that ring. The automorphism of `S` and the
+compatibility of these identifications with the grading are proved here; the image of
+`I + (X 0)` there has the same Hilbert function as `I + (X 0)`.
 
 Sources: Blancafort, Theorem 2.2 with `R_0 = k` (the good forms are a Zariski-open set, and the
 bound) and its proof; Caviglia §1 (the statement over any infinite field, of any characteristic,
@@ -343,62 +399,14 @@ size of the matrix of multiplication by `ℓ` (from `S_{d−1}` to `S_d / I_d`, 
 bound is proved by induction on `(n, d)` in lexicographic order: `n = 1` and `d = 1` directly,
 and for `n, d ≥ 2` by the exact sequences of multiplication by `ℓ` and by a second general form,
 on `S_d / I_d` and on the colon space `(I_d : ℓ)` of degree `d − 1`, with the numerical properties
-of the operators in 1.2 (Blancafort uses items 1, 3 and 4 there). Several general conditions are combined by
+of the operators in 1.2 (Blancafort uses items 2 and 3 there, item 4 as the strict inequality of
+his Lemma 2.1(ii), and items 5 and 6, in the form `a − a_⟨d⟩ ≤ c_⟨d−1⟩ ⇒ a ≤ (a + c)_⟨d⟩`, in
+subcase (a) of case (1) of the inductive step).
+Several general conditions are combined by
 multiplying their polynomials, whose product is nonzero and has a non-root
 (`MvPolynomial.funext`).
 
-### 3.5 Gotzmann's persistence theorem
-
-Let `d ≥ 1` and let `I` be generated by a set of homogeneous polynomials of degrees at most `d`. If
-`hilbertFunction I (d + 1) = (hilbertFunction I d)^⟨d⟩`, then
-`hilbertFunction I (j + 1) = (hilbertFunction I j)^⟨j⟩` for every `j ≥ d` (`gotzmann_persistence`).
-
-Checks.
-- `I = (x²)` in `k[x, y]`: `H = (1, 2, 2, 2, …)`, `2 = C(2,2) + C(1,1)`, `2^⟨d⟩ = 2` for `d ≥ 1`;
-  maximal growth from degree two persists.
-- The generation hypothesis cannot be dropped: `I = (x², y⁴)` in `k[x, y]` has
-  `H = (1, 2, 2, 2, 1, 0, …)`; with `d = 2`, `H(3) = 2 = 2^⟨2⟩`, but `H(4) = 1 < 2 = 2^⟨3⟩`
-  (the generator `y⁴` has degree four).
-- 2884 random monomial ideals in at most three variables generated in degrees at most `d ≤ 3`
-  with maximal growth from `d` to `d + 1` keep maximal growth through degree `d + 7`.
-
-*Needs:* 3.1 and 2.1 (through the argument of 3.2), 3.4, 1.2; Mathlib
-`linearIndependent_algebraMap_comp_iff` (for the change of field); and one step that no target
-supplies, described at the end of the route.
-
-Sources: Dellaca, Theorem 2.2(3) and Theorem 6.1 with its proof; Hoefel–Mermin, Theorems 2.8
-and 2.9; Güntürkün, Theorem 2.8; Gasharov §1 (Green's short proof via 3.4). Route. Since `I` is
-generated in degrees at most `d`, it is generated in degrees at most `d + 1` too, so it suffices
-to prove the step from `d` to `d + 1`: `H(d + 2) = H(d + 1)^⟨d+1⟩`. First pass to an infinite
-field `K ⊇ k` (for example rational functions over `k`): the degree-`d` part of the extended ideal
-is the `K`-span of `I_d`, and linear independence over `k` of coefficient vectors persists over
-`K` (`linearIndependent_algebraMap_comp_iff`), so Hilbert functions and the generation hypothesis
-are unchanged. Over `K`, take `ℓ` general for the finitely many conditions used below (3.4,
-combined by a product of the polynomials `F`), let `R = S/I` and `R' = R/ℓR`, a quotient of a
-polynomial ring in `n − 1` variables by an ideal generated in degrees at most `d`. With
-`a = H(d)` and `b = a^⟨d⟩ = H(d + 1)`, 3.4 gives `H_{R'}(d) ≤ a_⟨d⟩`, and the exact sequence
-`R_d → R_{d+1} → R'_{d+1} → 0` (multiplication by `ℓ`), Macaulay's bound for `R'` (3.2) and 1.2
-give `b ≤ a + H_{R'}(d + 1) ≤ a + H_{R'}(d)^⟨d⟩ ≤ a + (a_⟨d⟩)^⟨d⟩ = b` (items 2 and 5). So every
-step is an equality: multiplication by `ℓ` is injective in degree `d`,
-`H_{R'}(d + 1) = H_{R'}(d)^⟨d⟩`, and `H_{R'}(d + 1) = b − a = b_⟨d+1⟩` (item 5). Thus `R'` has
-maximal growth from `d` to `d + 1`, and induction on `n` gives
-`H_{R'}(d + 2) = (b_⟨d+1⟩)^⟨d+1⟩ = b^⟨d+1⟩ − b` (1.2, item 5). From
-`R_{d+1} → R_{d+2} → R'_{d+2} → 0`, `H(d + 2) = b^⟨d+1⟩ − κ`, where `κ` is the dimension of the
-kernel of multiplication by `ℓ` on `R_{d+1}`. The remaining step is `κ = 0`. The sources above
-attribute it to Green and do not prove it, and Green's paper is not used here. The one proof of
-this theorem in the sources used is Dellaca's proof of his Theorem 6.1, which for the free module
-`S` (one generator, in degree `0`) and `M = S/I` with `I ≠ 0` is the step above: degenerate `I` to
-the lex ideal of 3.1 by Pardue's operations, which change graded Betti numbers only by
-consecutive cancellations (Peeva); the lex ideal has no generator in degree `d + 1`, so if
-`H(d + 2) < H(d + 1)^⟨d+1⟩` it has one in degree `d + 2`, whose Betti number could only cancel
-against a first syzygy of degree `d + 2`, and by the linear resolutions of lex ideals such a
-syzygy would come from a generator of degree `d + 1`. Graded
-Betti numbers, Peeva's cancellation theorem and the resolutions of lex ideals are neither targets
-here nor in the pinned libraries, so whoever builds 3.5 supplies either Green's argument for
-`κ = 0` or these three results; this is the one place where the roadmap rests on a cited proof
-rather than a route it writes out.
-
-### 3.6 Gotzmann's representation of the Hilbert function
+### 3.5 Gotzmann's representation of the Hilbert function
 
 For every homogeneous ideal `I` there is exactly one weakly decreasing list `a_0 ≥ a_1 ≥ ⋯` of
 natural numbers with `hilbertFunction I d = ∑ᵢ C(d + a_i − i, a_i)` for all large `d`
@@ -438,16 +446,16 @@ the rest of the list at `d`; induct on the length.
 
 ### Dependencies
 
-Layers 1 and 2 (1.2 is used by 3.3, 3.4 and 3.5); Tau Ceti `GradedAlgebra/Quotient` and
+Layers 1 and 2 (1.2 is used by 3.3 and 3.4); Tau Ceti `GradedAlgebra/Quotient` and
 `MvPolynomial/Groebner/Homogeneous`; Mathlib.
 
 ## Scope and ownership
 
-Owned here: Macaulay expansions and the two Macaulay operators, lex segments and their growth, the
+Owned here: Macaulay expansions and the Macaulay operators, lex segments and their growth, the
 Clements–Lindström theorem (with Macaulay's combinatorial theorem as its unbounded case), lex
-ideals, Macaulay's theorem (the lex ideal and the characterisation of Hilbert functions), Green's hyperplane restriction theorem for
-linear forms, and Gotzmann's persistence and representation theorems for quotients of polynomial
-rings over a field.
+ideals, Macaulay's theorem (the lex ideal, Macaulay's bound and the characterisation of Hilbert
+functions), Green's hyperplane restriction theorem for linear forms, and Gotzmann's representation
+theorem for quotients of polynomial rings over a field.
 
 Already in the library or owned elsewhere, and not restated:
 - Mathlib proves the Kruskal–Katona theorem in the colex, lower-shadow form
@@ -461,23 +469,32 @@ Already in the library or owned elsewhere, and not restated:
   (`TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_add`).
 - The Hilbert–Serre theorem and the existence of the Hilbert polynomial are owned by
   AlgebraicModuliForArithmeticGeometry §1.5; the Hilbert–Samuel polynomial by
-  PadicLocalLanglandsForGL2Qp §0.5. Gotzmann's representation in 3.6 is proved without them.
-- Hilbert functions of toric rings are owned by GroebnerGeometry; Hilbert functions of curve
-  models by CanonicalModelsAndGonality §2.2.
+  PadicLocalLanglandsForGL2Qp §0.5. Gotzmann's representation in 3.5 is proved without them.
+- GroebnerGeometry §4.9 defines the Hilbert function, Hilbert series and eventual Hilbert
+  polynomial of every finitely generated graded module over a polynomial ring and proves the graded
+  syzygy theorem; `hilbertFunction I` is its Hilbert function for the cyclic module `S/I` (the image
+  of `S_d` in `S/I` is the degree-`d` part of `S/I` for homogeneous `I`). 3.5 adds the Gotzmann
+  shape of the eventual polynomial of `S/I`, proved without the syzygy theorem. GroebnerGeometry
+  §2.6 owns the Hilbert functions of semigroup rings. Hilbert functions of curve models are owned
+  by CanonicalModelsAndGonality §2.2.
 
 Not treated here: regular sequences and complete intersections (Güntürkün, Remark 2.4, compares
 a complete intersection of `n` forms with the ideal of powers of the variables), depth, primary
 decomposition, Gotzmann's regularity theorem
 (Castelnuovo–Mumford regularity of the saturation), generic initial ideals as objects, Green's
-theorem for forms of higher degree (Herzog–Popescu, Gasharov), the Eisenbud–Green–Harris and
-lex-plus-powers conjectures, and Betti numbers of lex ideals.
+theorem for forms of higher degree (Herzog–Popescu, Gasharov), and the Eisenbud–Green–Harris and
+lex-plus-powers conjectures.
+
+Gotzmann's persistence theorem is not a target here. The proof of it among the sources
+of this roadmap, Dellaca's proof of Theorem 6.1, goes through graded Betti numbers and Pardue's
+deformation of an ideal to its lex ideal, which this roadmap does not own.
 
 Prior formalization. The ATLAS library (`facebookresearch/atlas-lean`, commit `f99a5a5dc`)
 proves Macaulay's bound for Hilbert functions in any number of variables over any field
 (`MathlibExt/RingTheory/ProjectiveHilbertGrowth.lean` and
 `MathlibExt/RingTheory/MvPolynomial/MacaulayGrowth.lean`, declaration
 `MathlibExt.RingTheory.ProjectiveHilbertGrowth.macaulay_growth`: `H(d + 1)` is at most the upper
-Macaulay transform of `H(d)` for `d > 0`), which is why 3.2 is not a target here. In the same
+Macaulay transform of `H(d)` for `d > 0`). In the same
 library, `MathlibExt/Combinatorics/Enumerative/MacaulayBound.lean`
 (`Finsupp.card_le_macaulayPow_card_of_forall_sub_single_mem`) proves the bound for a set of
 monomials of degree `d + 1` all of whose degree-`d` divisors lie in a given set, and
@@ -487,7 +504,7 @@ family of monomials of one degree; these are forms of Macaulay's combinatorial t
 unbounded case of 2.2), with no bounds `e` and no lex segments. Its `MathlibExt/Combinatorics/Enumerative/MacaulayPow.lean` defines the upper operator
 (`Nat.macaulayPow`) by the same greedy rule as Convention 4, and its
 `WantedExt/AlgebraicGeometry/ProjectiveHilbertGrowthWanted.lean` states Gotzmann's persistence
-theorem as an open wanted statement (`gotzmann_persistence`), without proof. Nothing there
+theorem as an open wanted statement, without proof. Nothing there
 treats lex ideals, Green's theorem or Gotzmann's representation. The
 formal-conjectures repository (`google-deepmind/formal-conjectures`, commit `32b7067`) states,
 with `sorry`, the Eisenbud–Green–Harris conjecture and, as solved variants, the existence half of
@@ -519,8 +536,11 @@ ideals and no Hilbert functions.
 - `MvPolynomial.isNoetherianRing` (`[Finite σ] [IsNoetherianRing R]`).
 - `MvPolynomial.funext` (`[IsDomain R] [Infinite R]`): polynomials with equal evaluations are
   equal.
-- `linearIndependent_algebraMap_comp_iff` (`[Finite ι']`, `[FaithfulSMul R S]`, `[IsDomain S]`):
-  linear independence of vectors `ι → ι' → R` is unchanged by `algebraMap R S`.
+- `MvPolynomial.aeval`, and `MvPolynomial.IsHomogeneous.aeval`: substituting homogeneous
+  polynomials of degree `n` into a homogeneous polynomial of degree `m` gives one of degree `n * m`.
+- `MvPolynomial.finSuccEquiv R n : MvPolynomial (Fin (n + 1)) R ≃ₐ[R] Polynomial (MvPolynomial
+  (Fin n) R)`, with `MvPolynomial.finSuccEquiv_X_zero` (`X 0 ↦ Polynomial.X`).
+- `Polynomial.quotientSpanXSubCAlgEquiv x : (R[X] ⧸ Ideal.span {X − C x}) ≃ₐ[R] R`.
 - `Finset.kruskal_katona` (cited in Scope only).
 
 ### From Tau Ceti
@@ -540,31 +560,38 @@ ideals and no Hilbert functions.
 ## References
 
 - S. Güntürkün, *A survey on the Eisenbud–Green–Harris conjecture*, arXiv:2103.14106v2 (2021):
-  §2, Definition 2.1, Example 2.3, the Macaulay representation and the example `21^⟨4⟩ = 28` on
-  p. 3, Example 2.7, Theorems 2.6, 2.8 and 2.9.
+  Example 2.3, Remark 2.4, the Macaulay representation and the example `21^⟨4⟩ = 28` on p. 3,
+  Example 2.7, Theorems 2.6 and 2.9; §3, Conjecture 3.4.
 - V. Gasharov, *Hilbert functions and homogeneous generic forms II*, Compositio Math. 116 (1999),
-  167–172 (publisher's open page): §1; §2, displays (1) and (2) and Theorem 2.2(1).
+  167–172 (publisher's open page): §2, displays (1) and (2) and Theorem 2.2(1).
 - J. Mermin and I. Peeva, *Hilbert functions and lex ideals*, J. Algebra 313 (2007),
   doi:10.1016/j.jalgebra.2007.03.036 (version on J. Mermin's page, whose numbering is cited):
-  §2, Lemmas 2.5, 2.7, 2.10, 2.19, Theorems 2.15, 2.18 and 2.20 with proofs.
+  Introduction; §2, Lemmas 2.5, 2.7, 2.10, 2.19, Theorems 2.18 and 2.20 with proofs.
 - J. Mermin, *Lexicographic ideals*, PhD thesis, Cornell University (2006) (author's page):
-  Definition 1.2.2, Proposition 1.2.5, Theorem 2.2.8 with proof.
+  Proposition 1.2.5, Theorem 2.2.8 with proof.
 - G. Favacchio, *A numerical property of Hilbert functions and lex segment ideals*,
   arXiv:1710.09358v3 (2018): §1 (the operator and Definition 1.1), Theorem 1.2, Lemma 2.6,
   Proposition 3.2.
-- A. H. Hoefel and J. Mermin, *Gotzmann squarefree ideals*, arXiv:1010.3194v1 (2010): §2,
-  Theorem 2.4, Corollary 2.5, Theorems 2.8 and 2.9.
+- A. H. Hoefel and J. Mermin, *Gotzmann squarefree ideals*, arXiv:1010.3194v1 (2010):
+  Corollary 2.5.
 - R. Dellaca, *Hilbert polynomials and module generating degrees*, arXiv:1511.07859v1 (2015):
-  Definitions 2.1 and 2.3, Theorems 2.2 and 2.5, Proposition 3.1, Theorem 6.1 with its proof.
+  Definition 2.3, Theorems 2.2 and 2.5, and the proof of Theorem 6.1 (Scope).
+- M. Haiman and B. Sturmfels, *Multigraded Hilbert schemes*, arXiv:math/0201271v1 (2002): §4,
+  Proposition 4.2 with the paragraph before it, and display (20).
 - G. Caviglia, *A hyperplane restriction theorem and applications to reductions of ideals*,
-  arXiv:2104.11836v1 (2021): §1, the definition of general linear forms and the General
-  Hyperplane Restriction Theorem (1.1) with the remark on the characteristic.
+  arXiv:2104.11836v1 (2021): Introduction; §1, the definition of general linear forms and the
+  General Hyperplane Restriction Theorem (1.1) with the remark on the characteristic.
 - C. Blancafort, *Hilbert functions of graded algebras over Artinian rings*, arXiv:math/9504203v1
-  (1995): Lemma 2.1, Theorem 2.2 with its proof, Theorem 2.8, Corollary 3.7, Definition 3.10.
+  (1995): §2 (the operators `(n_d)^±`), Lemma 2.1, Theorem 2.2 with its proof, Theorem 2.8,
+  Corollary 3.7, Definition 3.10.
 - F. S. Macaulay, *Some properties of enumeration in the theory of modular systems*, Proc. London
   Math. Soc. 26 (1927), 531–555; G. Gotzmann, *Eine Bedingung für die Flachheit und das
   Hilbertpolynom eines graduierten Ringes*, Math. Z. 158 (1978), 61–70; M. Green, *Restrictions of
   linear series to hyperplanes, and some results of Macaulay and Gotzmann*, Lecture Notes in
   Math. 1389 (1989), 76–86; G. F. Clements and B. Lindström, *A generalization of a combinatorial
   theorem of Macaulay*, J. Combin. Theory 7 (1969), 230–238 (attributions, as cited by Gasharov
-  and by Mermin–Peeva).
+  and by Mermin–Peeva); K. Pardue, *Deformation classes of graded modules and maximal Betti
+  numbers*, Illinois J. Math. 40 (1996), 564–585 (attribution, as cited by Dellaca); L. Robbiano,
+  *Introduction to the theory of Hilbert functions*, The Curves Seminar at Queen's VII, Queen's
+  Papers in Pure and Appl. Math. 85 (1990) (attribution, Corollaries 4.11 and 4.12 as cited by
+  Blancafort).
