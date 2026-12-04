@@ -38,12 +38,11 @@ variation, Legendre's condition, and, for `E = ℝ`, Jacobi's sufficient conditi
 (coercivity from a positive solution of the accessory equation, existence of such a solution, the
 sufficiency theorem). Layer 3 treats strong minima over piecewise `C¹` curves.
 
-The first-variation formula and the equivalence of the Euler–Lagrange equation with stationarity
-that SymplecticGeometry/IntegrableSystems §3.2 asks for are, in a chart, the cases `E = ℝⁿ` of 1.1
-and 1.2, for `C²` curves and smooth Lagrangians. The Legendre and Weierstrass conditions here are
-the classical counterparts, for curves with fixed endpoints and `y′ = u`, of the minimum condition
-in Pontryagin's principle in OptimalControlAndHamiltonJacobi Layer 6, and serve as worked examples
-for it.
+For a curve in one chart and fixed-endpoint variations `y + αη`, 1.1 and 1.2 with `E = ℝⁿ` give
+the stationarity half of what SymplecticGeometry/IntegrableSystems §3.2 asks for, without its
+endpoint term. The Legendre and Weierstrass conditions here are classical analogues, for curves
+with fixed endpoints and `y′ = u`, of the minimum condition in Pontryagin's principle in
+OptimalControlAndHamiltonJacobi Layer 6.
 
 ## Conventions
 
@@ -482,7 +481,7 @@ Route. If a competitor `z` differs from `y` at some `x ∈ [a, b]` while `z(a) =
   `J(α sin) = α² ∫₀^π (cos² x − sin² x) dx = 0`. For `T > π`, `y = 0` is not even a weak local
   minimum: `J(α sin(π x/T)) = α² (π² − T²)/(2T) < 0` for `α ≠ 0`. In Liberzon's normalisation this
   Lagrangian has `P = 1`, `Q = −1`, the case of his Riccati example `w′ = w² + 1` (§2.6.2, p. 51),
-  whose solutions cannot exist on an interval of length `π` or more.
+  whose solutions cannot exist on a closed interval of length `π` or more.
 - Weak is not strong. For `L = z²(1 − z²)` on `[0, 1]` and `y = 0`: `L_y = 0` and `L_z = 0` along
   `y`, `P = 2`, `Q = 0`, the accessory solutions are the linear functions, and no point of `(0, 1]`
   is conjugate to `0`, so `y = 0` is a strict weak local minimum. It is not a strong local minimum,
@@ -695,9 +694,10 @@ Lagrange multiplier theorem in Banach spaces (Mathlib).
 - SymplecticGeometry/IntegrableSystems (on main) §3.2 asks for the first-variation formula for
   smooth variations of curves in a manifold `Q`, with the endpoint term, and the equivalence, for
   `C²` curves, between the Euler–Lagrange equations and stationarity under fixed-endpoint
-  variations. In a chart these are the cases `E = ℝⁿ` of 1.1 and 1.2, which hold for `C¹` curves
-  and Lagrangians `C¹` on an open set of jets, in du Bois-Reymond's integrated form; the endpoint
-  term and the manifold are not treated here.
+  variations. For a curve in one chart and fixed-endpoint variations `y + αη`, 1.1 and 1.2 with
+  `E = ℝⁿ` give the stationarity half, for `C¹` curves and Lagrangians `C¹` on an open set of
+  jets, in du Bois-Reymond's integrated form; the endpoint term, general smooth variations and
+  the manifold are not treated here.
 - LocalVariationalFieldTheory (on main) treats Lagrangians on jet bundles over manifolds, the
   Euler operator and Noether's theorems; it compares its one-dimensional case with
   IntegrableSystems.
@@ -706,8 +706,8 @@ Lagrange multiplier theorem in Banach spaces (Mathlib).
   optimal controls of the fixed-time problem with free final state, measurable with values in a
   compact set. The Weierstrass condition 3.2 has the form of such a minimum condition for
   `y′ = u`, but it concerns local strong minima with both endpoints fixed, over piecewise `C¹`
-  curves and all slopes `w ∈ E`, so neither statement contains the other; 3.2 and 3.3 supply
-  classical examples for that layer.
+  curves and all slopes `w ∈ E`, so neither statement contains the other; 3.2 and 3.3 are
+  classical analogues of that layer's conditions.
 - RiemannianGeometry (on main) R3 owns Jacobi fields, index forms and conjugate points along
   geodesics, with the geodesic analogues of 2.5 (a segment with no conjugate point in `(a, b]` is
   strictly locally minimizing) and of the necessity of Jacobi's condition. Its statements concern
