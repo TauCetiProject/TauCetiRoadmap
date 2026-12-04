@@ -1317,8 +1317,11 @@ takes values in the value field `𝒦_0` of the Kummer chart (5.1 (c)); [ShortPr
 (`New.Lift.KummerChart.JumpLattice.kisinModule`). In the literature (FiniteFlatGroupsAndIntegralPadicHodgeTheory
 §R07.4.2) a Kisin module is a finite free `𝔖`-module with a Frobenius whose linearisation has cokernel killed by a
 power of `E(u)`. The prefix *quasi* marks the difference: no section of this roadmap identifies `N(L)` or `M(L)`
-with these modules, and the route's proofs use no such identification. Let `Γ` be a group over `G_p` and `k` a
-Kummer chart for `Γ` with subgroup `Γ'`.
+with these modules, and the route's proofs use no such identification. The name has this meaning here only: the
+quasi-Kisin modules of Moon (2019, Definition 2.2) and of Du–Liu–Moon–Shimizu (2024, Definition 4.1) carry a Frobenius
+endomorphism of finite `E`-height, whereas `φ` need not map `N(L)` into itself: 5.8 (h) gives only
+`E^{a(L)} φ(N(L)) ⊆ N(L)`, and for `L = ℤ_p(1)` the image `φ(N(L))` is not contained in `N(L)`. Let `Γ` be a group over
+`G_p` and `k` a Kummer chart for `Γ` with subgroup `Γ'`.
 
 - **Letters.** A *letter* is a unit `i` of `𝔽_{p^f}`; `[i] ∈ S` is its Teichmüller lift; there are `p^f − 1` letters, permuted by
   `i ↦ i^p`.
@@ -1360,7 +1363,7 @@ Kummer chart for `Γ` with subgroup `Γ'`.
 ### 5.7 Letter projectors and forms of given type
 
 *Origin:* adapted from Berger, *Limites de représentations cristallines* (2004), and Wach, *Représentations p-adiques
-potentiellement cristallines* (1996), the heights of Wach lattices labelled by embeddings: here for the value-field
+potentiellement cristallines* (1996), the heights of Wach lattices labelled by embeddings: here for the quasi-Kisin
 module of a Kummer chart inside `A_inf` in place of the Wach lattice over the cyclotomic tower, with upper bounds,
 letter by letter, on the spaces of `B_dR`-valued forms of a given type by the jump multiplicities.
 
@@ -2112,6 +2115,8 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - X. Caruso, *An introduction to p-adic period rings* (2019).
 - P. Colmez, *Théorie d'Iwasawa des représentations de de Rham d'un corps local*, Ann. of Math. 148 (1998).
 - B. Conrad, *Lifting global representations with local properties*, preprint (2011).
+- H. Du, T. Liu, Y. S. Moon, K. Shimizu, *Completed prismatic F-crystals and crystalline ℤ_p-local systems*,
+  arXiv:2203.03444v2 (2024).
 - J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque 223 (1994).
 - J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque 223 (1994), Exp. III.
 - J.-M. Fontaine, *Représentations ℓ-adiques potentiellement semi-stables*, Astérisque 223 (1994), Exp. VIII.
@@ -2119,6 +2124,8 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - M. Kisin, *Crystalline representations and F-crystals*, Progr. Math. 253 (2006).
 - M. Kisin, *Potentially semi-stable deformation rings*, J. Amer. Math. Soc. 21 (2008).
 - T. Liu, *Torsion p-adic Galois representations and a conjecture of Fontaine*, Ann. Sci. ENS 40 (2007), 633–674.
+- Y. S. Moon, *Extending p-divisible groups and Barsotti–Tate deformation ring in the relative case*,
+  arXiv:1808.01580v2 (2019).
 - J.-P. Serre, *Abelian ℓ-adic representations and elliptic curves* (1968).
 - J. Tate, *p-divisible groups* (1967).
 - N. Wach, *Représentations p-adiques potentiellement cristallines*, Bull. Soc. Math. France 124 (1996), 375–400.
