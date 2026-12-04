@@ -4,7 +4,9 @@
 `i∂ₜu + Δu = μ|u|^α u` on a Euclidean space `E` of dimension `d ≥ 1`, for the power nonlinearity
 with `α > 0` and `μ = 1` (defocusing) or `μ = −1` (focusing): local well-posedness in `L²`, `H¹`
 and `H^s` at subcritical and critical powers, the symmetries and conservation laws, global
-existence, blow-up and scattering.
+existence, blow-up and scattering. Then carry the energy-space theory to an open set with the
+Dirichlet condition, to equations with a potential, a Hartree term, a harmonic potential or a
+constant magnetic field, and to the logarithmic equation and large defocusing powers.
 
 The headline theorems are these.
 
@@ -24,18 +26,43 @@ The headline theorems are these.
 - **Scattering.** Small data scatter: in `L²` at `α = 4/d`, and in `H¹` for
   `4/d ≤ α < 4/(d − 2)`. When `μ = 1` and `α₀(d) < α < 4/(d − 2)`, every `u₀ ∈ Σ` scatters in `Σ`,
   where `α₀(d) = (2 − d + √(d² + 12d + 4))/(2d)` is the Strauss exponent.
+- **Domains.** On an open `Ω ⊆ E` with the Dirichlet condition, every gauge-invariant
+  nonlinearity with gradient structure that is `H¹`-subcritical has local weak solutions in
+  `H¹₀(Ω)`, and the problem is well-posed wherever they are unique: for local nonlinearities on
+  every `Ω` in dimension one, and in dimension two for growth `α ≤ 2`, by Trudinger's inequality.
+  On a bounded plane domain with `C²` boundary the cubic equation has global `H²` solutions when
+  `μ = 1`, and when `μ = −1` and `‖u₀‖₂² < 4` (Brezis–Gallouët).
+- **Potentials and nonlocal terms.** For `i∂ₜu + Δu + Vu + f(x, u) + (W ⋆ |u|²)u = 0` with
+  `V ∈ Lᵖ + L^∞`, `p ≥ 1`, `p > d/2`, an even `W ∈ L^q + L^∞`, `q ≥ 1`, `q > d/4`, and an
+  `H¹`-subcritical `f`, the equation is well-posed in `H¹` with conservation of mass and energy;
+  solutions are global under mass-subcritical bounds on `F` and `W⁺`, and negative energy forces
+  blow-up under sign conditions on `V + ½x · ∇V` and `W + ½x · ∇W`. The well-posedness and
+  global existence theory holds with `Δ` replaced by `Δ − U` for a harmonic potential `U`, or in
+  `ℝ³` by the magnetic Laplacian `(∇ + ia)²` of a constant field; Mehler's formula gives their
+  local dispersive estimates.
+- **The logarithmic equation and large powers.** `i∂ₜu + Δu + Vu + u log|u|² = 0` is globally
+  well-posed on every open set in `H¹₀ ∩ {|u|² log|u|² ∈ L¹}`. For `μ = 1` and every `α > 0`,
+  every `u₀ ∈ H¹₀ ∩ L^{α+2}` has a global weak solution that conserves the mass and does not
+  increase the energy.
 
 The roadmap rests on **PDE** for the Schrödinger group, its Strichartz estimates and the Sobolev
 spaces, and on Tau Ceti's realization of PDE Layer 8: the weak formulation of the inhomogeneous
 equation and Duhamel's formula with forcing in dual Strichartz spaces. From
 **DispersiveHarmonicAnalysis** it takes the fractional chain rule for `|u|^α u`, which the `H^s`
-theory needs, and from **IncompressibleFluids** the Gagliardo–Nirenberg inequality.
+theory needs, and from **IncompressibleFluids** the Gagliardo–Nirenberg inequality and Young's
+convolution inequality. For Layers 11–13 it takes `H¹₀` and the Dirichlet Laplacian of an open set
+from **SchrodingerOperatorsAndSpectralTypes**, the Eberlein–Šmulian theorem from
+**BanachSpaceTheory**, and Stone's theorem, Trudinger's inequality and the convex conjugate from
+Tau Ceti.
 
 Layer 1 sets up the equation, its conserved quantities, its solutions and the notions of
 scattering. Layer 2 treats its symmetries, and Layer 3 its nonlinear estimates and the
 conservation of mass and energy. Layers 4–6 build the local theory in `L²`, `H¹` and `H^s`.
 Layer 7 proves the conservation of momentum and Layer 8 global existence. Layer 9 proves the
-virial identity and blow-up, and Layer 10 scattering.
+virial identity and blow-up, and Layer 10 scattering. Layer 11 solves the equation on an open set
+with the Dirichlet condition by the energy method. Layer 12 adds potentials, Hartree terms,
+harmonic potentials and a constant magnetic field, and Layer 13 treats the logarithmic equation
+and global weak solutions for large defocusing powers.
 
 ## Conventions
 
@@ -70,6 +97,18 @@ virial identity and blow-up, and Layer 10 scattering.
   `u(t) = S(t)u(0) − i∫_0^t S(t − s)F(s) ds` (PDE §8.2).
 - **Constants.** `A ≲ B` means `A ≤ CB` with `C` depending only on `d`, `α`, `μ` and the exponents
   named, and `A ≈ B` means `A ≲ B ≲ A`.
+- **The general equation.** Layers 11–13 write equations as Cazenave does,
+  `i∂ₜu + Δu + g(u) = 0`, so `(NLS)` is `g(u) = −μ|u|^α u`. The model nonlinearity is
+  `g(u) = Vu + f(x, u) + (W ⋆ |u|²)u` with `V` and `W` real, `W` even, and
+  `f(x, z) = (z/|z|)f(x, |z|)` for a real `f(x, s)`, `s ≥ 0`, with `f(x, 0) = 0`. Then
+  `F(x, s) = ∫_0^s f(x, σ) dσ`, `G(u) = ∫(½V|u|² + F(x, |u|) + ¼(W ⋆ |u|²)|u|²)` and the energy is
+  `E(u) = ½‖∇u‖₂² − G(u)`, which for `g(u) = −μ|u|^α u` is §1.1's energy. `V ∈ Lᵖ + L^∞` means
+  `V = V₁ + V₂` with `V₁ ∈ Lᵖ` and `V₂ ∈ L^∞`. Since `g(ū)` is the conjugate of `g(u)`, the
+  time-reversal symmetry above holds for these equations, except in §12.6, where conjugation
+  reverses the magnetic field.
+- **Domains.** `Ω ⊆ E` is open, with no boundedness or boundary regularity unless a statement
+  names it. `H¹₀(Ω)` is the closure of `C_c^∞(Ω)` in `H¹(Ω)`, complex valued, and `H⁻¹(Ω)` is its
+  dual; functions on `Ω` are extended by zero to `E`.
 
 ## Layer 1: the equation and its solutions
 
@@ -996,6 +1035,563 @@ pseudo-conformal law with the virial identity, and the free solutions, for which
 
 Layers 1–3, 5, 8 and 9; PDE §8.2.
 
+## Layer 11: the Cauchy problem in a domain
+
+`Ω ⊆ E` is open, with the Dirichlet condition built into `H¹₀(Ω)`, and the equation is
+`i∂ₜu + Δu + g(u) = 0`. On a bounded domain the Strichartz estimates fail (Cazenave, Remark 2.7.3,
+p. 53), so this layer runs the energy method: compactness gives weak solutions for every
+gauge-invariant nonlinearity with gradient structure, and well-posedness follows whenever weak
+solutions are unique. Uniqueness is proved separately for local nonlinearities in dimensions one and
+two.
+
+### 11.1 The Dirichlet Laplacian and solutions in `H¹₀(Ω)`
+
+Take the Dirichlet Laplacian `Δ_Ω` from SchrodingerOperatorsAndSpectralTypes §3.4, applied to `Ω`
+with the Euclidean metric: the operator of the form `∫ ∇u · conj(∇v)` on `H¹₀(Ω)` is the
+Friedrichs extension `Δ_F ≥ 0` there, and `Δ_Ω = −Δ_F`. Prove:
+- the predicate `MemH10` holds for `f ∈ L²` exactly when `f` vanishes outside `Ω` and its
+  restriction lies in `H¹₀(Ω)`; extension by zero maps `H¹₀(Ω)` isometrically into `H¹`, with the
+  gradient extended by zero, so `kineticEnergy f = ‖∇f‖₂²`, and `H¹₀(E) = H¹`;
+- `S_Ω(t) = e^{itΔ_Ω}` is a unitary group on `L²(Ω)` (Stone's theorem) that restricts to an
+  isometry group of `H¹₀(Ω)` and extends to one of `H⁻¹(Ω)`, the dual of `H¹₀(Ω)` (Cazenave,
+  Theorem 3.3.1, pp. 63–64, for this triple of groups);
+- for `m ≥ 1` the resolvent `J_m = (I − Δ_Ω/m)⁻¹` maps `H⁻¹(Ω)` to `H¹₀(Ω)`, is a contraction of
+  `Lᵖ(Ω)` for `1 ≤ p < ∞`, and `J_m f → f` as `m → ∞` for `f` in `H¹₀(Ω)`, `L²(Ω)` or `H⁻¹(Ω)`, in
+  that space (Cazenave, (3.3.15)–(3.3.19), p. 68), and for `f ∈ Lᵖ(Ω)`, `1 < p < ∞`, in `Lᵖ(Ω)`
+  (Proposition 1.5.2, p. 16).
+
+A **weak `H¹₀` solution** on an interval `I ∋ 0` is a `u ∈ L^∞(I, H¹₀(Ω)) ∩ W^{1,∞}(I, H⁻¹(Ω))` with
+`i∂ₜu + Δu + g(u) = 0` in `H⁻¹(Ω)` for almost every `t` and `u(0) = u₀`; a **strong** one is
+moreover in `C(I, H¹₀(Ω)) ∩ C¹(I, H⁻¹(Ω))`. Local well-posedness in `H¹₀(Ω)` means uniqueness of
+weak solutions, a maximal strong solution with the blow-up alternative in `‖u‖_{H¹}` and continuous
+dependence (Cazenave, Definitions 3.1.1, 3.1.4 and 3.1.5 with Remark 3.1.6, pp. 56–58). Prove that
+weak solutions are continuous into `L²(Ω)` and weakly continuous into `H¹₀(Ω)` (Remark 3.1.2(ii), p.
+57, and property (iii) of Cazenave's Section 1.1, p. 1), that they satisfy Duhamel's formula
+`u(t) = S_Ω(t)u₀ + i∫_0^t S_Ω(t − s)g(u(s)) ds` in `H⁻¹(Ω)` (Proposition 3.1.3, p. 57), and that,
+for `g` with the hypotheses of §11.3, a curve is an `IsDomainSolution` on `[0, T)` exactly when it
+is a weak solution on every `[0, T′]`, `T′ < T`.
+
+**Checks.**
+
+- `Ω = (0, π)`, `d = 1`: `sin(kx)` is an eigenfunction of `Δ_Ω` with eigenvalue `−k²`, so
+  `S_Ω(t) sin(kx) = e^{−ik²t} sin(kx)`. Its sup norm does not decay, so no dispersive estimate
+  holds on a bounded domain, as Remark 2.7.2 (p. 52) says.
+- `Ω = E`: `H¹₀(E) = H¹` by density of `C_c^∞`, `Δ_E` is PDE §8.1's Laplacian and `S_E = S`. For
+  `g(u) = −μ|u|^α u` with `α < 4/(d − 2)`, a weak solution on `[0, T)` lies in
+  `L^∞_loc(L^{α+2})` by §3.2, so it is a solution in the sense of §1.2.
+
+*Needs:* §1.2, §3.2; SchrodingerOperatorsAndSpectralTypes §3.4 (`H¹₀` and the Friedrichs Laplacian
+of an open set); PDE §4.2 (`H⁻¹` and Lax–Milgram for `J_m`), §6.1 (the Gelfand triple
+`H¹₀ ⊆ L² ⊆ H⁻¹`); Tau Ceti `IsSelfAdjoint.exists_isUnitary_complexGenerator_eq_I_smul` (Stone's
+theorem).
+
+### 11.2 Potentials and local nonlinearities on a domain
+
+Prove, for every open `Ω` (Cazenave, Example 3.2.1, Proposition 3.2.2 and Remark 3.2.3,
+pp. 58–59):
+- for real `V ∈ Lᵖ(Ω)` with `p ≥ 1`, `p > d/2`, the map `g(u) = Vu` is the gradient of
+  `G(u) = ½∫V|u|²` on `H¹₀(Ω)`, satisfies `‖Vu‖_{r′} ≤ ‖V‖_p‖u‖_r` with `r = 2p/(p − 1)`, which lies
+  in `[2, 2*)` (`r = ∞` when `d = p = 1`), and `Im(g(u)ū) = 0`; `V ∈ Lᵖ + L^∞` splits into two such
+  terms.
+
+And for a local nonlinearity (Example 3.2.4, Proposition 3.2.5 and Remarks 3.2.6–3.2.7,
+pp. 59–61): let `f(x, s)`, `s ≥ 0`, be real, measurable in `x`, with `f(x, 0) = 0` and
+`|f(x, s) − f(x, s′)| ≤ L(K)|s − s′|` for `s, s′ ≤ K`, extended by `f(x, z) = (z/|z|)f(x, |z|)`.
+- If `L` is continuous when `d = 1`, and `L(K) ≤ CK^α` with `0 ≤ α < 4/(d − 2)` when `d ≥ 2`, then
+  `g(u) = f(x, u)` is the gradient of `G(u) = ∫F(x, |u|)` on `H¹₀(Ω)`, maps `H¹₀`-bounded sets
+  Lipschitz from `L^r` to `L^{r′}` with `r = α + 2` (`r = 2` when `d = 1`), and
+  `Im(g(u)ū) = 0`.
+- If only `L(K) ≤ C(1 + K^α)`, then `g = g₁ + g₂` with `g₁` from `f` cut off at `s = 1` (the
+  case `α = 0`) and `g₂` with exponent `α`.
+
+**Checks.**
+
+- `g(u) = −μ|u|^α u` is `f(x, s) = −μs^{α+1}` with `L(K) = |μ|(α + 1)K^α`,
+  `F(x, s) = −μs^{α+2}/(α + 2)` and `G(u) = −μ/(α + 2)∫|u|^{α+2}`, so `E = ½‖∇u‖₂² − G` is §1.1's
+  energy.
+- `r = 2p/(p − 1) < 2* = 2d/(d − 2)` is `p > d/2`; at `p = d/2` the term `Vu` is critical and
+  `r = 2*`, excluded. `V ∈ L^∞` is `p = ∞`, `r = 2`.
+- `f(x, s) = −μ(s + s^{α+1})` has `L(K) ≤ C(1 + K^α)` but not `L(K) ≤ CK^α`; the split takes
+  `f₁ = −μ(s + s^{α+1})` for `s ≤ 1` and `f₁ = −2μ` beyond, with `L₁ ≤ |μ|(α + 2)`, and `f₂ = 0` on
+  `[0, 1]`.
+
+*Needs:* §3.1–§3.2, §11.1.
+
+### 11.3 The energy method
+
+Let `g = g₁ + … + g_k`, each `g_j` with Cazenave's hypotheses (3.3.5)–(3.3.8) (pp. 65–66):
+`g_j = G_j′` with `G_j ∈ C¹(H¹₀(Ω), ℝ)`; `g_j ∈ C(H¹₀(Ω), L^{ρ_j′}(Ω))` and
+`‖g_j(v) − g_j(u)‖_{ρ_j′} ≤ C(M)‖v − u‖_{r_j}` when `‖u‖_{H¹} + ‖v‖_{H¹} ≤ M`, with
+`r_j, ρ_j ∈ [2, 2*)` (`[2, ∞]` when `d = 1`); and `Im(g_j(u)ū) = 0`. Set `E(u) = ½‖∇u‖₂² − G(u)`.
+Prove:
+- **Segal's theorem** (Cazenave, Theorem 3.3.1, pp. 63–65): for `g : L²(Ω) → L²(Ω)` Lipschitz on
+  bounded sets, with gradient structure and `Im ∫ g(u)ū = 0` for every `u ∈ L²(Ω)` (Cazenave's
+  (3.3.1); `g_m` below satisfies only this integrated form), every `u₀ ∈ L²(Ω)` has a unique global
+  solution, which conserves the mass, and conserves the energy when `u₀ ∈ H¹₀(Ω)`. Cazenave quotes
+  the local step from Segal; prove it by the contraction principle for Duhamel's formula in
+  `C([0, T], L²(Ω))` and the regularity for `u₀ ∈ D(Δ_Ω)` by Grönwall's inequality for the
+  difference quotients `(u(t + h) − u(t))/h`.
+- **Local weak solutions** (Theorem 3.3.5, p. 66): for every `M` there is `T(M) > 0` such that
+  every `u₀ ∈ H¹₀(Ω)` with `‖u₀‖_{H¹} ≤ M` has a weak solution on `(−T(M), T(M))` with
+  `‖u‖_{L^∞H¹} ≤ 2M`, `‖u(t)‖₂ = ‖u₀‖₂` and `E(u(t)) ≤ E(u₀)`. Route (pp. 67–71): solve with
+  `g_m = J_m g(J_m ·)` by Segal's theorem; bound the solutions in
+  `L^∞(H¹₀) ∩ W^{1,∞}(H⁻¹)` by mass and energy uniformly in `m` (Lemmas 3.3.6–3.3.7, p. 67); pass
+  to the limit by weak compactness and the convergence in `C([−T, T], L²)` of Cazenave's
+  Proposition 1.3.14 (p. 12), the limit conserving mass by Lemma 3.3.8 (p. 70).
+- **Uniqueness gives well-posedness** (Theorem 3.3.9, pp. 71–73): if weak solutions are unique,
+  the problem is locally well-posed in `H¹₀(Ω)` and conserves mass and energy.
+- **A criterion** (Corollary 3.3.11, p. 73): if `g(0) ∈ L²(Ω)` and `g` is Lipschitz from `L²` to
+  `L²` on `H¹₀`-bounded sets, weak solutions are unique, by Duhamel's formula and Grönwall's
+  inequality.
+- **Global weak solutions** (Theorem 3.4.1, p. 74; Corollary 3.4.2, p. 75; Theorem 3.4.3,
+  p. 76): if `G(u) ≤ ½(1 − δ)‖u‖²_{H¹} + C(A)` for `‖u‖₂ ≤ A`, every `u₀` with `‖u₀‖₂ ≤ A` has a
+  global weak solution bounded in `H¹`; if the bound holds for every `A`, all are global; if
+  `G(u) ≤ ½(1 − δ)‖u‖²_{H¹} + θ(‖u‖₂)` near `0` with `θ(0) = 0` and `G(0) = 0`, small data are
+  global.
+
+**Checks.**
+
+- For `g(u) = −μ|u|^α u`, `α < 4/(d − 2)`, (3.3.5)–(3.3.8) hold with `r = ρ = α + 2` by §11.2. For
+  `α > 4/(d − 2)`, `α + 2 > 2*` and (3.3.6) fails: those powers are §13.3's.
+- Theorem 3.3.5 gives only `E(u(t)) ≤ E(u₀)`: the energy can drop in the weak limit, and equality
+  comes with uniqueness in Theorem 3.3.9.
+- In the defocusing case `μ = 1`, `G ≤ 0`, so (3.4.1) holds with `δ = 1/2` for every `A`, and
+  weak solutions are global on every `Ω`.
+
+*Needs:* §3.2, §11.1–§11.2; Tau Ceti `IsSelfAdjoint.exists_isUnitary_complexGenerator_eq_I_smul`
+(Stone's theorem); Mathlib `norm_le_gronwallBound_of_norm_deriv_right_le` (Grönwall's inequality).
+
+### 11.4 Dimensions one and two
+
+Prove:
+- **Dimension one** (Cazenave, Theorem 3.5.1 and Corollaries 3.5.2–3.5.3, pp. 77–78): for every
+  open `Ω ⊆ E` with `d = 1` and `f` as in §11.2, `H¹₀(Ω) ⊆ L^∞` makes `g` Lipschitz on
+  `H¹₀`-bounded sets of `L²`, so Corollary 3.3.11 gives local well-posedness in `H¹₀(Ω)` with
+  conservation of mass and energy. If `F(x, s) ≤ C(1 + s^ν)s²` with `ν < 4`, all solutions are
+  global and bounded in `H¹`; for `ν = 4` this holds when `‖u₀‖₂` is small; small data in `H¹`
+  are always global.
+- **Dimension two** (Theorem 3.6.1, pp. 78–79, which Cazenave attributes to Vladimirov, citing also
+  Ogawa and Ogawa–Ozawa): for every open `Ω ⊆ E` with `d = 2` and `f` with `L(K) ≤ C(1 + K^α)`,
+  `α ≤ 2`, weak solutions are unique, so the problem is locally well-posed in `H¹₀(Ω)` with
+  conservation of mass and energy (`eqOn_of_isDomainSolution_of_finrank_eq_two`). Solutions with
+  small `‖u₀‖₂` are global, and all are global when `F(x, s) ≤ C(1 + s^ν)s²` with `ν < 2` (Corollary
+  3.6.2, p. 80); for the power nonlinearity, when `μ ≥ 0` or `α < 2` (Remark 3.6.4, p. 80;
+  `exists_global_isDomainSolution_of_finrank_eq_two`).
+
+The uniqueness proof estimates `w = v − u` by `½ d/dt‖w‖₂² ≤ C∫(1 + h²)|w|²` with `h = |u| + |v|` in
+the `H¹₀`–`H⁻¹` duality, bounds `∫h²|w|²` by `Cp‖w‖₂^{2(p − 2)/p}` for every `p > 2`, and integrates
+the resulting differential inequality, letting `p → ∞` (pp. 78–79). The bound rests on Trudinger's
+inequality in the form of Remark 1.3.6 (p. 9): for every `M` there are `γ > 0` and `K` with
+`∫(e^{γ|u|²} − 1) ≤ K` for all `u ∈ H¹₀(Ω)` with `‖u‖_{H¹} ≤ M`, for every open `Ω ⊆ E`, `d = 2`.
+Prove it from Tau Ceti's Trudinger inequality on `W^{1,2}_0` of a set of finite measure,
+`TauCeti.W1p.setLIntegral_exp_abs_value_div_rpow_le`: for a test function `φ`, `v = (|φ| − 1)⁺` lies
+in `W^{1,2}_0({|φ| > 1/2})`, a set of measure at most `4‖φ‖₂²`, with `‖∇v‖₂ ≤ ‖∇φ‖₂`; bound
+`e^{γ|φ|²} − 1` by `C|φ|²` where `|φ| ≤ 2` and by `e^{4γv²}` where `|φ| > 2`, and pass to `u` by
+density and Fatou's lemma.
+
+**Checks.**
+
+- `d = 1`, `α = 4` is the mass-critical power of §4.2: the threshold `ν = 4` of Corollary 3.5.2
+  is the same.
+- `d = 2`, `α = 2`: the cubic equation, mass-critical in `d = 2`. For `μ < 0` Theorem 3.6.1 still
+  gives uniqueness, and globality needs small mass, as for the whole plane in §4.2 and §8.1.
+- On a bounded `Ω ⊆ ℝ²`, Tau Ceti's Trudinger inequality applies to `|u|`, which lies in
+  `W^{1,2}_0(Ω)` with `‖∇|u|‖₂ ≤ ‖∇u‖₂`; the cut-off
+  argument is what removes the finite measure.
+
+*Needs:* §3.2, §11.1, §11.2, §11.3; Tau Ceti `TauCeti.W1p.setLIntegral_exp_abs_value_div_rpow_le`
+(Trudinger's inequality).
+
+### 11.5 The Brezis–Gallouët theorem
+
+Let `Ω ⊆ E`, `d = 2`, be bounded with `C²` boundary. Brezis and Gallouët allow every domain with
+compact smooth boundary, exterior domains included; the bounded case is the one where PDE §5.1
+supplies the global `H²` estimate. Prove (Brezis–Gallouët, Theorem 1, p. 677):
+for `μ ∈ {1, −1}`, `α = 2` and `u₀ ∈ H²(Ω) ∩ H¹₀(Ω)`, if `μ = 1`, or `μ = −1` and `‖u₀‖₂² < 4`,
+then the cubic equation `i∂ₜu + Δu = μ|u|²u` has a unique solution in
+`C([0, ∞), H²(Ω) ∩ H¹₀(Ω)) ∩ C¹([0, ∞), L²(Ω))`. Brezis and Gallouët write
+`iu_t − Δu + k|u|²u = 0`; the conjugate `conj u` solves the equation here with `μ = k`.
+
+Route (pp. 677–680):
+- **The Brezis–Gallouët inequality** (Lemma 2, p. 677, proof p. 678):
+  `‖u‖_∞ ≤ C(1 + (log(1 + ‖u‖_{H²}))^{1/2})` for `u ∈ H²(Ω)` with `‖u‖_{H¹} ≤ 1`. Extend `u` to
+  `ℝ²` with a bounded extension operator for `H¹` and `H²`, and split `‖û‖₁` at `|ξ| = R` with the
+  Cauchy–Schwarz inequality against `(1 + |ξ|)` and `(1 + |ξ|²)`; then take `R = ‖u‖_{H²}`. On
+  `E` itself no extension is needed (`exists_eLpNorm_top_le_of_finrank_eq_two`).
+- **The product bound** (Lemma 3, p. 678): `‖|u|²u‖_{H²} ≤ C‖u‖²_∞‖u‖_{H²}`, from the
+  Gagliardo–Nirenberg inequality `‖∇u‖₄² ≤ C‖u‖_∞‖u‖_{H²}`, proved here for the extension of `u` to
+  `ℝ²` by integrating `∫|∇u|⁴` by parts.
+- **Local existence** (Lemma 4, pp. 678–679): the contraction principle for Duhamel's formula in
+  `C([0, T], D(Δ_Ω))`, `D(Δ_Ω) = H² ∩ H¹₀`, as in the local step of §11.3, gives a maximal solution
+  in `C([0, T_max), H² ∩ H¹₀) ∩ C¹([0, T_max), L²)` with `‖u‖_{H²} → ∞` if `T_max < ∞`; `|u|²u`
+  maps `H² ∩ H¹₀` to itself, Lipschitz on bounded sets by Lemma 3's bounds applied to
+  `|u|²u − |v|²v`.
+- **The bounds** (pp. 679–680): mass and energy conservation bound `‖u‖_{H¹}`, through the
+  inequality `‖u‖₄⁴ ≤ ½‖u‖₂²‖∇u‖₂²` (the footnote on p. 679) when `μ = −1`; then Duhamel's formula
+  for `Δ_Ω u` and Lemmas 2–3 give `y(t) ≤ C + C∫_0^t y(1 + log(1 + y))` for `y = ‖u‖_{H²}`, whence
+  `y(t) ≤ e^{c₁e^{c₂t}}`.
+
+The `H²` extension operator is the higher-order reflection across `C²` boundary charts (PDE §1.6's
+charts, whose graph functions are `C²` here), which Brezis and Gallouët take as known
+(pp. 677–678). The norm equivalence
+`‖u‖_{H²} ≈ ‖Δu‖₂ + ‖u‖₂` on `H² ∩ H¹₀` is PDE §5.1's global `H²` estimate.
+
+**Checks.**
+
+- The threshold `‖u₀‖₂² < 4` comes from `‖u‖₄⁴ ≤ ½‖u‖₂²‖∇u‖₂²` and the energy: it is below the
+  sharp threshold `‖Q‖₂² ≈ 11.70` of the whole plane, where `Q` solves `ΔQ − Q + Q³ = 0`.
+- The bound `e^{c₁e^{c₂t}}` is double exponential; it only shows `T_max = ∞`.
+- On `E = ℝ²` the inequality of Lemma 2 fails without the logarithm: `log log(1/|x|)` near `0`
+  is in `H¹` and unbounded, so `H¹ ⊄ L^∞`.
+
+*Needs:* §3.2, §11.1, §11.3; PDE §1.6 (boundary charts), §5.1 (global `H²` regularity).
+
+### Examples
+
+- Defocusing NLS on a bounded interval: §11.4 gives global well-posedness in `H¹₀` for every
+  `α > 0`.
+- Cubic NLS on a disc: §11.4 gives `H¹₀` solutions and §11.5 global `H²` solutions.
+
+### Dependencies
+
+Layer 11 uses Layers 1 and 3, SchrodingerOperatorsAndSpectralTypes §3.4, PDE §4.2 and §6.1, and
+Tau Ceti's Stone theorem and Trudinger inequality, and Mathlib's Grönwall inequality; §11.5 uses
+PDE §1.6 and §5.1.
+
+## Layer 12: potentials, Hartree terms and confinement
+
+The equation is `i∂ₜu + Δu + g(u) = 0` on `E` with `g(u) = Vu + f(x, u) + (W ⋆ |u|²)u` (Cazenave,
+Example 3.2.11, p. 63), and in §12.4–§12.6 with `Δ` replaced by a self-adjoint operator `A ≤ 0`.
+
+### 12.1 The Hartree term and the model nonlinearity
+
+Prove (Cazenave, Example 3.2.8 and Proposition 3.2.9, pp. 61–63, and Remark 3.2.10, p. 63): for
+real, even `W ∈ Lᵖ(E)` with `p ≥ 1`, `p > d/4`, the Hartree term `g(u) = (W ⋆ |u|²)u` is the
+gradient of `G(u) = ¼∫(W ⋆ |u|²)|u|²` on `H¹`, satisfies
+`‖(W ⋆ (uv))w‖_{r′} ≤ ‖W‖_p‖u‖_r‖v‖_r‖w‖_r` with `r = 4p/(2p − 1) ∈ [2, 2*)`, and
+`Im(g(u)ū) = 0`; `W ∈ Lᵖ + L^∞` splits into two such terms. Hence `g` of Example 3.2.11, with
+`V ∈ Lᵖ + L^∞` (`p ≥ 1`, `p > d/2`), `f` as in §11.2 and `W ∈ L^q + L^∞` even (`q ≥ 1`,
+`q > d/4`), is a sum `g₁ + … + g₆` of terms with the hypotheses of §11.3, and
+`G(u) = ∫(½V|u|² + F(x, |u|) + ¼(W ⋆ |u|²)|u|²)`. For `f(x, u) = −μ|u|^α u` this `g` is
+`potentialNonlinearity`.
+
+**Checks.**
+
+- Evenness gives `∫(W ⋆ (uv̄))|w|² = ∫(W ⋆ |w|²)uv̄`, which makes `G′ = g`; for odd `W`, `G = 0`.
+- `d = 3`, `W = |x|^{−1}`: `W1_{B₁} ∈ Lᵖ` exactly for `p < 3`, so `p = 2 > 3/4` applies with
+  `W1_{B₁ᶜ} ∈ L^∞`. `W = δ` is excluded, though it formally gives the cubic term `|u|²u`.
+- Cazenave's statement of Proposition 3.2.9 (v) reads "for all `u ∈ ℝᴺ`" and (3.2.21) takes
+  `u : ℝᴺ → ℝ`; both mean complex `u ∈ H¹`.
+
+*Needs:* §3.2, §11.2–§11.3; IncompressibleFluids §2.1 (Young's convolution inequality).
+
+### 12.2 Well-posedness in `H¹` and in `L²`
+
+Prove:
+- **`H¹`** (Cazenave, Theorem 4.3.1 and Corollary 4.3.3, p. 92): for `g` as in §12.1 the equation is
+  locally well-posed in `H¹` and conserves the mass and `E(u) = ½‖∇u‖₂² − G(u)`, which is
+  `potentialNLSEnergy` for a power `f` (`exists_maximal_isDomainSolution_univ_of_potential`). By
+  §11.3 only uniqueness is needed, and it holds because two weak `H¹` solutions satisfy Duhamel's
+  formula and the Strichartz estimates of PDE §8.2 bound their difference (Proposition 4.2.3, p.
+  85).
+- **`L²`** (Theorem 4.6.4, p. 113, and Corollary 4.6.5, p. 114): for `V ∈ L^ρ + L^∞` with
+  `ρ ≥ 1`, `ρ > d/2`, `W ∈ L^ν + L^∞` with `ν ≥ 1`, `ν > d/2`, and `f(x, ·)` with `f(x, 0) = 0`
+  and `|f(x, z₁) − f(x, z₂)| ≤ C(1 + |z₁|^α + |z₂|^α)|z₁ − z₂|`, `0 ≤ α < 4/d`, every `u₀ ∈ L²`
+  has a unique solution in `C([0, T], L²) ∩ L^q(0, T; L^r)` with the conclusions of §4.1; when
+  `V`, `W` are real and `f(x, z)z̄` is real, the mass is conserved and the solution is global. The
+  proof is §4.1's contraction, with each term in its own dual Strichartz space.
+
+**Checks.**
+
+- `V = W = 0`, `f = −μ|u|^α u`: the `H¹` statement is §5.1 and the `L²` statement is §4.1.
+- `d = 3`, Coulomb `V = c|x|^{−1}`: `V1_{B₁} ∈ Lᵖ` exactly for `p < 3`, so `p = 2 > 3/2` applies.
+  For `V = c|x|^{−2}`, `V1_{B₁} ∈ Lᵖ` needs `p < 3/2`, which collides with `p > 3/2`: the
+  inverse-square potential is critical and excluded.
+- For the `L²` theory `W ∈ L^ν`, `ν > d/2`, is stronger than the `H¹` condition `q > d/4`: the
+  Hartree term must be controlled without derivatives.
+
+*Needs:* §3.1, §4.1, §11.3, §12.1; PDE §8.2.
+
+### 12.3 Global existence and blow-up
+
+Prove:
+- **Global existence** (Cazenave, Theorem 6.1.1 and Corollary 6.1.2, pp. 163–164): if
+  `F(x, s) ≤ As²(1 + s^ν)` with `0 ≤ ν < 4/d` and `W⁺ ∈ L^σ + L^∞` with `σ ≥ 1`, `σ ≥ d/2`
+  (`σ > 1` if `d = 2`), every `H¹` solution of §12.2 is global and bounded in `H¹`.
+- **The virial identity** (Proposition 6.5.1, p. 179): if moreover `x · ∇V ∈ L^σ + L^∞` with
+  `σ ≥ 1`, `σ > d/2`, `f` does not depend on `x`, and `x · ∇W ∈ L^δ + L^∞` with `δ ≥ 1`,
+  `δ > d/4`, then for `|x|u₀ ∈ L²` the variance `v(t) = ∫|x|²|u|²` is `C²` with
+  `v′ = 4 Im ∫ ū x · ∇u` and `v″ = 16E(u₀) + I₁ + I₂ + I₃`, where
+  `I₁ = ∫(8(d + 2)F(|u|) − 4d Re(f(u)ū))`, `I₂ = 8∫(V + ½x · ∇V)|u|²` and
+  `I₃ = 4∫((W + ½x · ∇W) ⋆ |u|²)|u|²`.
+- **Blow-up** (Theorem 6.5.4, p. 185): if also `2(d + 2)F(s) ≤ dsf(s)`, `V + ½x · ∇V ≤ 0` and
+  `W + ½x · ∇W ≤ 0`, then `E(u₀) < 0` forces `T_max < ∞`, since `v(t)` lies below a quadratic
+  polynomial with leading coefficient `8E(u₀)`.
+
+**Checks.**
+
+- `V = W = 0`, `f = −μ|u|^α u`: `∫(8(d + 2)F − 4d Re(fū)) = 4μ(dα − 4)/(α + 2) · ‖u‖_{α+2}^{α+2}`,
+  the identity of §9.1, and `2(d + 2)F ≤ dsf` is `μ(dα − 4) ≤ 0`; with `E(u₀) < 0` it is `μ = −1`,
+`dα ≥ 4`, Glassey's case of §9.2.
+- `V = c|x|^{−a}` with `0 < a < 2`: `V + ½x · ∇V = c(1 − a/2)|x|^{−a} ≤ 0` exactly when `c ≤ 0`.
+  In this sign convention `E` contains `−½∫V|u|²`, so `c ≤ 0` is a repulsive potential.
+- The Hartree term with `W = c|x|^{−2}` gives `W + ½x · ∇W = 0`: the inverse-square interaction
+  scales like the mass-critical power and drops out of the virial identity.
+
+*Needs:* §3.2, §9.1, §12.2.
+
+### 12.4 Generators with a local dispersive estimate
+
+Let `A ≤ 0` be self-adjoint on `L²(Ω)`, `X_A` its form domain normed by `‖u‖₂² − (Au, u)`, and
+`T(t) = e^{itA}`. Prove:
+- **Local Strichartz estimates** (Cazenave, Theorem 2.7.1, pp. 51–52): if
+  `‖T(t)‖_{L¹ → L^∞} ≤ K|t|^{−d/2}` for `0 < |t| < t₀`, then `T` and its Duhamel integral satisfy
+  the Strichartz estimates on every bounded interval, at admissible pairs with `q > 2`, with
+  constants depending on `K` and `1 + T/t₀`.
+- **The abstract theorem** (Theorems 3.7.1 and 4.12.1, pp. 80–81 and 143–144): if `X_A ⊆ Lᵖ(Ω)` for
+  `2 ≤ p < 2*`, the resolvents `(I − λA)⁻¹`, `λ > 0`, are uniformly bounded on `Lᵖ` for
+  `2d/(d + 2) ≤ p ≤ 2d/(d − 2)`, `T` has the local dispersive estimate above, and `g = g₁ + … + g_k`
+  satisfies (3.7.3)–(3.7.6), the hypotheses of §11.3 with `H¹₀` replaced by `X_A`, then the equation
+  `i∂ₜu + Au + g(u) = 0` is locally well-posed in `X_A` and conserves the mass and
+  `E(u) = ½(‖u‖²_{X_A} − ‖u‖₂²) − G(u)`. If for every `M > 0` there are `K(M)` and `ε(M) > 0` with
+  `G(u) ≤ K(M) + ½(1 − ε(M))‖u‖²_{X_A}` on `‖u‖₂ ≤ M`, all solutions are global (Remark 4.12.2, p.
+  144).
+- **`D(A)` solutions** (Theorem 5.7.1, p. 160): if a Banach space `D(A) ⊆ Y ⊆ L²` has
+  `‖u‖_Y ≤ ε‖u‖_{D(A)} + C_ε‖u‖₂` for every `ε > 0`, and each `g_j` satisfies the hypotheses of
+  Theorem 4.12.3 (p. 144) on `Y` (`g_j ∈ C(Y, L²)` bounded on bounded sets, and Lipschitz from
+  `L^{r_j}` to `L^{ρ_j′}` on bounded sets of `Y`), then for `u₀ ∈ D(A)` the solution lies in
+  `C([0, T_max), D(A)) ∩ C¹([0, T_max), L²)`.
+
+Cazenave writes the dispersive estimate (4.12.2) for all `t ≠ 0`, but the estimates of
+§12.5–§12.6 hold only for small `|t|`; Theorem 2.7.1's local hypothesis is what the proofs use.
+
+**Checks.**
+
+- `A = Δ`, `Ω = E`: `X_A = H¹`, the estimate holds for all `t` with `K = (4π)^{−d/2}`, and the
+  theorem is §12.2.
+- `A = Δ_Ω` on a bounded `Ω`: the local dispersive estimate fails at every `t ≠ 0` (Cazenave,
+  Remark 2.7.2, p. 52: `e^{itΔ_Ω}` would map `L²(Ω) ⊆ L¹(Ω)` onto `L²(Ω)` inside `L^∞`), so this
+  section does
+  not apply, and Layer 11's energy method is what remains.
+
+*Needs:* §11.3, §12.2; PDE §8.1 (the time-pairing argument for Strichartz estimates); Tau Ceti
+`IsSelfAdjoint.exists_isUnitary_complexGenerator_eq_I_smul` (Stone's theorem).
+
+### 12.5 Harmonic potentials
+
+Let `U(x) = ¼ Σ_j ω_j² ⟪x, e_j⟫²` for an orthonormal basis `(e_j)` of `E` and `ω_j ≥ 0`, and
+`A_U = Δ − U` with `D(A_U) = {u ∈ H¹ : U|u|² ∈ L¹, Δu − Uu ∈ L²}`. Prove (Cazenave, §9.2,
+pp. 287–291):
+- `A_U` is self-adjoint and `≤ 0` with form domain `X = {u ∈ H¹ : U|u|² ∈ L¹}`
+  (Lemmas 9.2.1–9.2.2, pp. 288–289), and `(I − λA_U)⁻¹` is a contraction of `Lᵖ`
+  (Lemma 9.2.3, p. 289);
+- **Mehler's formula**: in one dimension, for `0 < |t| < π/ω`, `e^{it(∂² − ω²x²/4)}` has the kernel
+  `(ω/(4πi sin(ωt)))^{1/2} exp(iω((x² + y²) cos(ωt) − 2xy)/(4 sin(ωt)))`, and `e^{itA_U}` is the
+  tensor product of these over the coordinates `⟪x, e_j⟫` (Remark 9.2.5, p. 289). Route: for
+  `u ∈ C_c^∞` the integral against this kernel solves `i∂ₜv + A_U v = 0` classically, lies in
+  `D(A_U)`, and tends to `u` in `L²` as `t → 0`, as the free kernel does (PDE §8.1), so it is
+  `e^{itA_U}u`;
+- hence the local dispersive estimate
+  `‖e^{itA_U}‖_{L¹ → L^∞} = Π_j (ω_j/(4π|sin(ω_j t)|))^{1/2} ≤ C|t|^{−d/2}` for `0 < |t| ≤ δ`,
+  `δ < π/(2 max_j ω_j)`, where a factor with `ω_j = 0` reads `(4π|t|)^{−1/2}` and every `δ > 0`
+  works when all `ω_j` vanish (Lemma 9.2.4, p. 289, for this `U`).
+
+Then §12.4 gives (Theorem 9.2.6, p. 290): for `g` as in §12.1, local well-posedness in `X` with
+conservation of mass and of `E(u) = ½‖∇u‖₂² + ½∫U|u|² − G(u)`, and `D(A_U)` regularity; global
+solutions for small data in `X` (Remark 9.2.7) and for every datum when `W⁺ ∈ L^q + L^∞`,
+`q > d/2`, and `F(x, s) ≤ C(1 + s^ν)s²`, `ν < 4/d` (Remark 9.2.8, p. 290); and unique global `L²`
+solutions when `α < 4/d` and `W ∈ L^q + L^∞`, `q > d/2` (Theorem 9.2.9, pp. 290–291).
+
+Cazenave states Lemma 9.2.4 for every `U ∈ C^∞` with `U ≥ 0` and `∂^βU ∈ L^∞` for `|β| ≥ 2`, and
+cites "Oh, proposition 2.2" for it. Oh's paper (*Comm. Partial Differential Equations* 13 (1988))
+has no such proposition and no dispersive estimate: its Definition 2.1 (p. 1501) defines the class
+`(V)_a`, Remark 2.2 comments on it, and its Cauchy problem is referred to another paper of Oh (p.
+1518). This roadmap therefore proves the estimate for the harmonic potentials above only.
+
+**Checks.**
+
+- `ω_j → 0`: the kernel tends to `(4πit)^{−1/2}e^{i(x − y)²/(4t)}`, the free kernel, and the bound
+  to `(4π|t|)^{−d/2}`.
+- At `t = π/ω` (all `ω_j = ω`) the bound is infinite: `e^{iπA_U/ω}` is `u ↦ u(−x)` up to a
+  constant phase, which is not bounded from `L¹` to `L^∞`; the estimate is only local, as §12.4
+  allows.
+- `U = 0` is the free equation, and the theorem is §12.2.
+
+*Needs:* §12.1, §12.3–§12.4; PDE §4.2 (Lax–Milgram), §8.1 (the free kernel).
+
+### 12.6 A constant magnetic field
+
+In `E = ℝ³` let `a(x) = (b/2)(−x₂, x₁, 0)`, the potential of the field `(0, 0, b)`, and
+`A_b u = (∇ + ia)²u = Δu + 2ia · ∇u − |a|²u`. Prove (Cazenave, §9.1, pp. 283–287):
+- `A_b` is self-adjoint and `≤ 0` with form domain `X = {u ∈ L² : ∇u + iau ∈ L²}`, by
+  Lax–Milgram (Lemma 9.1.1, p. 283);
+- the diamagnetic inequality `|∇|u|| ≤ |∇u + iau|` a.e., hence `X ⊆ Lᵖ` for `2 ≤ p ≤ 6`, and
+  `D(A_b) ⊆ Lᵖ` for `2 ≤ p ≤ ∞` (Lemma 9.1.2, p. 284);
+- `(I − λA_b)⁻¹` is a contraction of `Lᵖ` (Lemma 9.1.3, pp. 284–285);
+- the local dispersive estimate
+  `‖e^{itA_b}‖_{L¹ → L^∞} ≤ |b|/(4π(4π|t|)^{1/2}|sin(bt)|)` for `0 < |t| < π/|b|`
+  (Lemma 9.1.4, pp. 285–286).
+
+Route for the last item: `A_b = ∂₃² + (Δ′ − b²|x′|²/4) + ibR` with `x′ = (x₁, x₂)`, `Δ′` the
+Laplacian in `x′` and `R = x₁∂₂ − x₂∂₁` the generator of rotations about the `x₃`-axis. The three
+parts commute, so `e^{itA_b}` is the free group in `x₃`, the harmonic group of §12.5 in `x′` with
+`ω = |b|`, and a rotation by the angle `bt`, which is an isometry of `L¹` and `L^∞`. The bound is
+the product `(4π|t|)^{−1/2} · |b|/(4π|sin(bt)|)`. Cazenave derives the lemma instead from a kernel
+formula that the book attributes to Avron–Herbst–Simon; their (3.5) (p. 860) is the kernel of the
+heat semigroup `e^{−tH₀(a)}`, which they credit to Feynman and Hibbs, and the book's real-time
+kernel is its continuation `t ↦ −it`, which has the phase of `e^{−itA_b}`. The modulus, hence the
+estimate, is the same.
+
+Then §12.4 gives (Theorem 9.1.5, p. 286, which Cazenave attributes to Cazenave and Esteban): for `g`
+as in §12.1 with `d = 3`, `V ∈ Lᵖ + L^∞` with `p > 3/2`, `W ∈ L¹ + L^∞` real and even, and `f` with
+`|f(x, u) − f(x, v)| ≤ C(1 + |u|^α + |v|^α)|u − v|`, `0 ≤ α < 4`, local well-posedness in `X` with
+conservation of mass and of `E(u) = ½‖∇u + iau‖₂² − G(u)`; global solutions when `W⁺ ∈ L^q + L^∞`,
+`q > 3/2`, and `F(x, s) ≤ C(1 + s^ν)s²`, `ν < 4/3` (Remark 9.1.7, p. 287); and unique global `L²`
+solutions when `α < 4/3` and `W ∈ L^q + L^∞`, `q > 3/2` (Theorem 9.1.8, p. 287).
+
+**Checks.**
+
+- `b → 0`: the bound tends to `(4π|t|)^{−3/2}`, the free one.
+- At `t = π/|b|` the bound is infinite: the transverse motion is periodic (the harmonic group of
+  §12.5 with `ω = |b|` returns to a reflection), as §12.4's local hypothesis allows.
+- `curl a = (0, 0, b)` and `div a = 0`, which is why `(∇ + ia)²` has no `(div a)u` term, and
+  `|a|² = b²|x′|²/4`, `2ia · ∇ = ibR`.
+
+*Needs:* §12.1, §12.3, §12.4, §12.5; PDE §1.4 (Sobolev embeddings), §4.2 (Lax–Milgram).
+
+### Examples
+
+- The Hartree equation `i∂ₜu + Δu + (|x|^{−1} ⋆ |u|²)u = 0` in `d = 3`: §12.2–§12.3 give global
+  well-posedness in `H¹`, as `|x|^{−1}1_{B₁} ∈ L²`, `|x|^{−1}1_{B₁ᶜ} ∈ L^∞`, and `W⁺ = W` satisfies
+  §12.3's condition with `σ = 2`.
+- The Gross–Pitaevskii equation `i∂ₜu + Δu − |x|²u − μ|u|²u = 0` in `d ≤ 3`: §12.5 with all
+  `ω_j = 2`.
+
+### Dependencies
+
+Layer 12 uses Layer 11, Layers 3–5 and 9, PDE §1.4, §4.2 and §8, IncompressibleFluids §2.1 and Tau
+Ceti's Stone theorem.
+
+## Layer 13: the logarithmic equation and large nonlinearities
+
+### 13.1 The Orlicz space of the logarithm
+
+Let `F(z) = |z|² log|z|²` and, as in Cazenave (§9.3, p. 292), `A(s) = −s² log s²` for
+`0 ≤ s ≤ e^{−3}` and `A(s) = 3s² + 4e^{−3}s − e^{−6}` for `s ≥ e^{−3}`, `B = F + A`,
+`a(z) = zA(|z|)/|z|²`, `b(z) = zB(|z|)/|z|²`. Prove:
+- `A` is convex, `C¹`, `C²` and positive away from `0`, and its convex conjugate `A*` is convex,
+  `C¹` and positive away from `0`;
+- (Lemma 9.3.1, p. 292; Cazenave 1983, Lemma 2.1, p. 1130) the Orlicz spaces
+  `X = {u : A(|u|) ∈ L¹(Ω)}` and `X′ = {u : A*(|u|) ∈ L¹(Ω)}` with the Luxemburg norms
+  `‖u‖_X = inf{k > 0 : ∫A(|u|/k) ≤ 1}` are reflexive Banach spaces with `X′ = X*`; if `uₘ → u` in
+  `X` then `A(|uₘ|) → A(|u|)` in `L¹`; and if `uₘ → u` a.e. and `∫A(|uₘ|) → ∫A(|u|) < ∞`, then
+  `uₘ → u` in `X`;
+- (Lemma 9.3.2, p. 292; Cazenave 1983, Lemma 2.5, p. 1131) `u ↦ a(u)` is continuous `X → X′` and
+  bounded on bounded sets; and with `W = H¹₀(Ω) ∩ X`, `W* = H⁻¹(Ω) + X′`, the map
+  `u ↦ Δu + Vu + u log|u|²` is continuous and bounded `W → W*` for `V ∈ Lᵖ + L^∞`, `p ≥ 1`,
+  `p > d/2` (Lemma 9.3.3, p. 293).
+
+**Checks.**
+
+- At `s = e^{−3}`, `−s² log s² = 6e^{−6}` and `3s² + 4e^{−3}s − e^{−6} = 6e^{−6}`, and both
+  derivatives are `10e^{−3}`. Cazenave's book prints the constant as `−e^{−3}`, which makes `A`
+  discontinuous; Cazenave 1983 (p. 1127) has `−e^{−6}`.
+- `B(s) = s² log s² + A(s)` is `0` for `s ≤ e^{−3}` and `2s² log s + 3s² + 4e^{−3}s − e^{−6}` above,
+  of growth `s² log s`: the logarithm splits into the convex part `A`, which controls small
+  values, and the part `B`, which grows slower than any `s^{2+ε}` and is handled in `H¹`.
+- `u ∈ L²` with `|u| = e^{−|x|²}` lies in `X`, while `|u|² log|u|² = −2|x|²e^{−2|x|²}` is
+  integrable; `|u|(x) = (1 + |x|)^{−d/2}(log(2 + |x|))^{−1}` is in `L²` for `d ≥ 1` but not in `X`.
+- Cazenave calls `(X, ‖·‖_X)` an inner product space; it is a normed space.
+
+*Needs:* §3.2, §11.1–§11.2; Tau Ceti `TauCeti.fenchelConjugate` (the convex conjugate).
+
+### 13.2 The logarithmic Schrödinger equation
+
+The equation is `i∂ₜu + Δu + Vu + u log|u|² = 0` on an open `Ω` with real `V ∈ Lᵖ + L^∞`, `p ≥ 1`,
+`p > d/2`, and `E(u) = ½‖∇u‖₂² − ½∫V|u|² − ½∫|u|² log|u|²` on `W`; for `V = 0` these are
+`logNonlinearity` and `logEnergy`. Prove (Cazenave, Theorem 9.3.4, pp. 293–294): every `u₀ ∈ W` has
+a unique global solution `u ∈ C(ℝ, W) ∩ C¹(ℝ, W*)`, bounded in `W`, which conserves the mass and the
+energy and depends continuously on `u₀` in `W`, uniformly on bounded time intervals
+(`existsUnique_global_isDomainSolution_log`, with `V = 0`). Cazenave and Haraux prove it on `ℝᴺ`,
+`N ≥ 3`, with `k = 1` in their notation, for `V⁺ ∈ L^N + L^∞` and `V⁻ ∈ L^{N/2} + L^∞` (Théorème
+2.1, pp. 28–29); the book proves it on every open set.
+
+Route (pp. 294–298):
+- **Uniqueness** by Lemma 9.3.5 (p. 294): `|Im((v log|v|² − u log|u|²)(v̄ − ū))| ≤ 4|v − u|²`
+  (Cazenave and Haraux's Lemme 1.1.1, p. 24, states it for `z Log|z|` with the constant `1`, that is
+`2` here; the identity in the book's proof is off by the factor `−2`, and `4` remains a valid
+constant).
+  The real `V` drops out of `d/dt‖v − u‖₂²`, so `d/dt‖v − u‖₂² ≤ 8‖v − u‖₂²` along two solutions
+  (p. 298), and Grönwall's inequality applies, although `z ↦ z log|z|²` is not Lipschitz at `0`.
+- **Existence** by compactness: truncate `V` at height `m`, replace `a` by its linearization on
+  `|z| ≤ 1/m` and `b` by its cut-off at `|z| = m`, which makes the nonlinearity globally Lipschitz,
+  and solve by Corollary 3.3.11 (Step 1, p. 295); bound the solutions in `L^∞(ℝ, H¹₀(Ω))`, and on
+  each `Ω ∩ {|x| < k}` in `W^{1,∞}(ℝ, H⁻¹)`, by mass and energy (Step 2, p. 296); pass to the limit
+  with Lemma 9.3.6 (pp. 294–295), which gives convergence almost everywhere from boundedness in
+  `H¹₀` on the bounded pieces `Ω ∩ {|x| < k}`, and Lemma 9.3.1.
+
+**Checks.**
+
+- Gaussian standing waves, `V = 0`: for `u = e^{iωt}φ` with `φ = ce^{−|x|²/2}`,
+  `Δφ = (|x|² − d)φ` and `φ log φ² = (log c² − |x|²)φ`, so `−ωφ + Δφ + φ log φ² = 0` exactly when
+  `ω = log c² − d`: every `c > 0` gives a standing wave, the Gausson of Cazenave's Remark 9.3.8
+  (p. 298). Its orbital stability under radial perturbations is Cazenave 1983, Theorem 4.8
+  (p. 1138), and is not part of this roadmap.
+- `u ↦ ku` maps solutions to solutions of the equation with `Vu` replaced by `(V − log k²)u`: the
+  logarithm turns scaling of the amplitude into a constant potential, so the mass is not a small
+  parameter.
+- Lemma 9.3.5 at `v = 0`: the left side is `0`, as `Im(u log|u|² ū) = 0`.
+
+*Needs:* §11.1, §11.3, §13.1; PDE §1.6 (Rellich's theorem); Mathlib
+`norm_le_gronwallBound_of_norm_deriv_right_le` (Grönwall's
+inequality).
+
+### 13.3 Weak solutions for large defocusing powers
+
+For an open `Ω`, `μ > 0` and every `α > 0`, let `V = H¹₀(Ω) ∩ L^{α+2}(Ω)`, with dual
+`V* = H⁻¹(Ω) + L^{(α+2)/(α+1)}(Ω)`, and `E(u) = ½‖∇u‖₂² + μ/(α + 2)∫|u|^{α+2}`. Prove (Cazenave,
+Theorem 9.4.1, p. 299, which Cazenave attributes to Strauss): every `u₀ ∈ V` has a global solution
+`u ∈ L^∞(ℝ, V) ∩ W^{1,∞}(ℝ, V*)` of `i∂ₜu + Δu = μ|u|^α u` with `‖u(t)‖₂ = ‖u₀‖₂` and
+`E(u(t)) ≤ E(u₀)` (`exists_global_isDomainSolution_of_defocusing`). It is weakly continuous into `V`
+(Remark 9.4.2, p. 299), hence continuous into `L²` (last check).
+
+Route (pp. 300–302): `V` and `V*` are reflexive (Lemma 9.4.5, p. 300, by Eberlein–Šmulian); solve
+with the truncations `f_m(z) = −μ|z|^α z` for `|z| ≤ m` and `−μm^α z` for `|z| ≥ m`, which are
+globally Lipschitz, by Corollary 3.3.11; bound the solutions in `L^∞(ℝ, H¹₀) ∩ W^{1,∞}(ℝ, V*)` by
+mass and energy; extract a limit converging weakly in `H¹₀` at every `t` and almost everywhere in
+`(t, x)` (Lemma 9.4.6, p. 300), and pass to the limit in `|u|^α u` with this convergence and the
+bound in `L^{α+2}`. Cazenave heads the proof "Proof of Theorem 9.4.2" (p. 301); it is the proof of
+Theorem 9.4.1.
+
+**Checks.**
+
+- For `α < 4/(d − 2)` the theorem is §11.3's (Remark 9.4.4, p. 300), with uniqueness on `E`
+  (§5.2), in `d = 1` (§11.4) and in `d = 2` for `α ≤ 2` (§11.4).
+- For `α > 4/(d − 2)` neither uniqueness nor energy conservation is known (Remark 9.4.7, p. 303),
+  which is why the conclusion is the inequality `E(u(t)) ≤ E(u₀)` and why no well-posedness is
+  claimed.
+- The focusing case `μ < 0` is not covered (Remark 9.4.8, p. 303): the energy no longer bounds
+  `‖u‖_{H¹}`.
+- Mass conservation and weak continuity give continuity into `L²`: a weakly continuous curve of
+  constant norm in a Hilbert space is norm continuous.
+
+*Needs:* §11.3; PDE §1.4 (Sobolev embeddings), §1.6 (Rellich's theorem); BanachSpaceTheory §2.1
+(the Eberlein–Šmulian theorem, Tau Ceti `TauCeti.isCompact_toWeakSpace_iff_isSeqCompact`), §2.3
+(reflexivity and weakly compact balls).
+
+### Examples
+
+- The logarithmic equation on `E` with `V = 0`: global well-posedness in `W`, and the Gaussian
+  standing waves of §13.2.
+- The defocusing septic equation `α = 6` in `d = 3`, energy-supercritical: §13.3 gives global
+  weak solutions.
+
+### Dependencies
+
+Layer 13 uses Layer 11, §3.2, PDE §1.4 and §1.6, BanachSpaceTheory §2.1 (through Tau Ceti's
+Eberlein–Šmulian theorem) and §2.3,
+Tau Ceti's convex conjugate and Mathlib's Grönwall inequality.
+
 ## Downstream consumers
 
 The roadmap is the Cauchy theory that the nonlinear analysis of the Schrödinger equation starts
@@ -1008,6 +1604,10 @@ from.
   of §4.2, §5.4 and §6.2 and the scattering notions of §1.3.
 - The theory on tori and in Fourier restriction norm spaces uses the notion of solution of §1.2
   and the nonlinear estimates of Layer 3.
+- The stability and asymptotic stability of solitary waves of equations with a potential use the
+  `H¹` theory with a potential of §12.2 and its conservation laws.
+- The theory on bounded domains and manifolds with boundary starts from Layer 11, and the theory
+  of the Gross–Pitaevskii equation from §12.5.
 
 ## Scope and ownership
 
@@ -1021,13 +1621,23 @@ This roadmap owns:
   and critical powers, with uniqueness and continuous dependence;
 - the conservation laws, proved for the solutions constructed here;
 - global existence, the virial identity and Glassey's blow-up theorem;
-- the pseudo-conformal conservation law, small-data scattering, and scattering in `Σ`.
+- the pseudo-conformal conservation law, small-data scattering, and scattering in `Σ`;
+- the Cauchy problem on an open set with the Dirichlet condition: weak and strong `H¹₀` solutions,
+  the energy method, uniqueness in dimensions one and two, and the Brezis–Gallouët theorem;
+- the equation with a potential `V ∈ Lᵖ + L^∞` and a Hartree term in `H¹` and `L²`, its global
+  existence and blow-up, and the theory for self-adjoint generators with a local dispersive
+  estimate, applied to harmonic potentials and a constant magnetic field;
+- the Orlicz space of the logarithm, the logarithmic equation, and global weak solutions for
+  large defocusing powers.
 
 - **PDE** owns the Schrödinger propagator, its dispersive estimate (§8.1) and the Strichartz
   estimates with Duhamel's formula for forcing in dual Strichartz spaces (§8.2). It also owns
   weak derivatives (§1.1), the Sobolev spaces `W^{k,p}` with their agreement with the
   Bessel-potential scale (§1.3), the Sobolev embeddings (§1.4) and Besov spaces (§7.2). Nothing
   of these is restated here. Layer 1 consumes them through Tau Ceti's realization of PDE Layer 8.
+  Layers 11–13 also take from PDE `H⁻¹` and Lax–Milgram (§4.2, in §11.1 and §12.5–§12.6), the
+  Gelfand triple (§6.1), boundary charts and Rellich's theorem (§1.6) and global `H²` regularity
+  (§5.1).
 - **OneParameterSemigroups**, Part A, owns strongly continuous semigroups; Tau Ceti implements it.
   Tau Ceti's mild solutions of inhomogeneous Cauchy problems,
   `TauCeti.Semigroups.IsForcedMildSolution`, connect Duhamel's formula to them, and §1.2 cites
@@ -1040,19 +1650,32 @@ This roadmap owns:
 - **IncompressibleFluids** owns the Ladyzhenskaya and Gagliardo–Nirenberg inequalities on `H¹` in
   dimension `d ≥ 2` (§3.1, N8), which §3.2 consumes. It also states the tame product estimate on
   `Hˢ` in §3.3 (N10); this roadmap takes its product estimates from DispersiveHarmonicAnalysis
-  §3.1 instead.
-- **SchrodingerOperatorsAndSpectralTypes** treats the spectral theory of `−Δ + V`. Every equation
-  here has the free Laplacian; nonlinear Schrödinger equations with potentials, magnetic fields or
-  a quadratic confinement are not part of this roadmap.
+  §3.1 instead. Its Young convolution inequality (§2.1, L5) is what §12.1 uses for the Hartree
+  term.
+- **BanachSpaceTheory** owns the Eberlein–Šmulian theorem (§2.1), which Tau Ceti implements, and
+  the characterization of reflexivity by weakly compact balls (§2.3); §13.3 uses both.
+- **SchrodingerOperatorsAndSpectralTypes** treats the spectral theory of `−Δ + V` and builds
+  `H¹₀` and the Friedrichs Laplacian of an open set (§3.4), which §11.1 consumes. This roadmap
+  proves only what the nonlinear theory uses about `Δ + V`, `Δ − U` and `(∇ + ia)²`: the Hölder
+  bounds of the potential terms, self-adjointness of the harmonic and magnetic operators, and
+  their local dispersive estimates (§12.5–§12.6). Their spectra, and dispersive and Strichartz
+  estimates for decaying potentials, are not part of it.
 - Not part of this roadmap:
   - ground states, the sharp Gagliardo–Nirenberg constant and the mass threshold of the
     mass-critical equation;
   - orbital stability and instability, minimal-mass and log-log blow-up;
   - Morawetz estimates, energy-space scattering for large data, profile decompositions and the
     Kenig–Merle method;
-  - Fourier restriction norm spaces, the equation on tori and on bounded domains;
+  - Fourier restriction norm spaces, the equation on tori, Strichartz estimates on domains, and
+    the Brezis–Gallouët theorem on exterior domains;
   - modified scattering below the Strauss exponent;
-  - the logarithmic, derivative, Hartree and coupled nonlinear Schrödinger equations;
+  - the derivative and coupled nonlinear Schrödinger equations;
+  - dispersive estimates for potentials of quadratic growth other than the harmonic potentials of
+    §12.5, magnetic fields other than constant ones, and blow-up with a harmonic potential or a
+    magnetic field;
+  - stationary states and their stability for the equations of Layers 12–13, the Gausson
+    included;
+  - uniqueness and energy conservation for the weak solutions of §13.3;
   - ill-posedness below the critical regularity.
 
 ## Exact supplier contracts
@@ -1077,7 +1700,14 @@ At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json
   (`Mathlib/Analysis/Distribution/DerivNotation.lean:270`), and `SchwartzMap.toLp`
   (`Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean:1312`). Used in §1.2.
 - `MeasureTheory.eLpNorm`, the Bochner and lower Lebesgue integrals, `HasDerivAt` and `Filter.Tendsto`.
-- Mathlib has no Schrödinger group, no Strichartz estimate and no nonlinear evolution equation.
+- `MeasureTheory.convolution` (`Mathlib/Analysis/Convolution.lean:401`) with
+  `ContinuousLinearMap.lsmul` (`Mathlib/Analysis/Normed/Operator/Mul.lean:187`), and
+  `HasCompactSupport`, `tsupport`, `MeasureTheory.MemLp` and `Real.log`. Used in `Suggested.lean`
+  for §11.1, §12.1–§12.2 and §13.2–§13.3.
+- Grönwall's inequality `norm_le_gronwallBound_of_norm_deriv_right_le`
+  (`Mathlib/Analysis/ODE/Gronwall.lean:134`). Used in §11.3 and §13.2.
+- Mathlib has no Schrödinger group, no Strichartz estimate, no nonlinear evolution equation, no
+  Orlicz space, no magnetic Laplacian and no Mehler kernel.
 
 ### From Tau Ceti
 
@@ -1133,6 +1763,21 @@ declarations below (file paths under `TauCeti/`). The layers above cite these de
 - `TauCeti.exists_eLpNorm_rieszPotential_le` (`MeasureTheory/Integral/RieszPotential/Basic.lean:829`):
   the Hardy–Littlewood–Sobolev inequality. Used in §3.2.
 
+Layers 11–13 use these declarations, present at the pinned `2fd255d` (paths under `TauCeti/`):
+
+- `IsSelfAdjoint.exists_isUnitary_complexGenerator_eq_I_smul`
+  (`Analysis/Semigroups/Group/Stone/Unbounded.lean:69`): Stone's theorem, a self-adjoint operator
+  is the generator of a unitary group up to the factor `i`. Used in §11.1, §11.3 and §12.4.
+- `TauCeti.W1p.setLIntegral_exp_abs_value_div_rpow_le` (`Analysis/Sobolev/Trudinger.lean:438`):
+  Trudinger's inequality for `u ∈ W^{1,n}_0(Ω)`, the closure of test functions in the real space
+  `TauCeti.W1p0` (`Analysis/Sobolev/W1p/Zero.lean:158`), with the bound `e(nⁿ + 5)μ(Ω)` and no
+  regularity of `Ω`. Used in §11.4.
+- `TauCeti.fenchelConjugate` (`Analysis/Convex/Conjugate.lean:119`): the convex conjugate for a
+  pairing, applied with the product pairing on `ℝ` to `s ↦ A(|s|)`. Used in §13.1.
+- `TauCeti.isCompact_toWeakSpace_iff_isSeqCompact`
+  (`Analysis/Normed/Module/WeakSpace/EberleinSmulian.lean:153`): the Eberlein–Šmulian theorem.
+  Used in §13.3.
+
 ### From TauCetiRoadmap.PDE
 
 - §1.1 (A1): weak derivatives and the Sobolev classes `W^{1,p}`, carried by Tau Ceti's pinned
@@ -1140,14 +1785,23 @@ declarations below (file paths under `TauCeti/`). The layers above cite these de
 - §1.3 (A3): `W^{k,2} = H^{k,2}`, with the factor `4π²` between the two `H¹` norms, consumed in the
   Conventions.
 - §1.4 (A4): the Gagliardo–Nirenberg–Sobolev embedding `W^{1,2} ⊆ L^{2*}` for `d ≥ 3`, consumed in
-  §5.4 at the endpoint `p = 2*`.
+  §5.4 at the endpoint `p = 2*`; Morrey's embedding `W^{1,6}(ℝ³) ⊆ L^∞`, consumed in §12.6, and the
+  iterated embedding `H^q_0 ⊆ L^∞` for `q > d/2`, consumed in §13.3.
+- §1.6 (A6): boundary charts of Lipschitz and `C¹` domains and the extension operator, consumed in
+  §11.5 for the `H²` extension of a `C²` domain, and Rellich's theorem, consumed in §13.2–§13.3 on
+  the bounded pieces `Ω ∩ {|x| < k}`.
+- §4.2 (D17): `H⁻¹(Ω)` and existence by Lax–Milgram, consumed in §11.1 for `J_m` and in
+  §12.5–§12.6.
+- §5.1 (E20): the global `H²` estimate for the Dirichlet problem on a `C²` domain, consumed in
+  §11.5.
+- §6.1 (F24): Bochner spaces and the Gelfand triple `H¹₀ ⊆ L² ⊆ H⁻¹`, consumed in §11.1.
 - §7.2 (X0.2): Besov spaces, consumed in §3.3, §6.1 and §6.3.
 - §8.1 (X1.1): the Schrödinger propagator `S(t)` with symbol `e^{−4π²it|ξ|²}` and its dispersive
-  estimate, consumed in the Conventions, §1.3 and §10.2.
+  estimate, consumed in the Conventions, §1.3, §10.2 and §12.4–§12.5.
 - §8.2 (X1.2): the Strichartz estimates at every admissible pair, including the endpoint
   `(2, 2d/(d − 2))` for `d ≥ 3` and the pair `(4, ∞)` for `d = 1`, the mild solution with forcing in
-  dual Strichartz spaces, and the regularity-shifted estimates, consumed in §1.2, §3.4 and
-  Layers 4–6, 8 and 10.
+  dual Strichartz spaces, and the regularity-shifted estimates, consumed in §1.2, §3.4,
+  Layers 4–6, 8 and 10, and §12.2.
 
 ### From TauCetiRoadmap.DispersiveHarmonicAnalysis
 
@@ -1159,11 +1813,25 @@ declarations below (file paths under `TauCeti/`). The layers above cite these de
   `C‖G(u)‖_{p₁}‖D^s u‖_{p₂}` for `C¹` functions `F` with `F(0) = 0` and any `G` with
   `|F′(τv + (1 − τ)w)| ≤ G(v) + G(w)`; consumed in §3.3.
 
+### From TauCetiRoadmap.SchrodingerOperatorsAndSpectralTypes
+
+- §3.4: `H¹₀(X)`, the closure of `C_c^∞(X; ℂ)` in `H¹(X)`, and the Friedrichs Laplacian `Δ_F ≥ 0`,
+  the operator of the form `⟪du, dv⟫` on `H¹₀(X)`, for a Riemannian manifold `X`; consumed in
+  §11.1 for `X = Ω` with the Euclidean metric, where `Δ_Ω = −Δ_F`.
+
 ### From TauCetiRoadmap.IncompressibleFluids
 
+- §2.1 (L5): Young's convolution inequality `‖k ⋆ f‖_q ≤ ‖k‖_r‖f‖_p` for `1 + 1/q = 1/r + 1/p`,
+  consumed in §12.1.
 - §3.1 (N8): the Gagliardo–Nirenberg inequality `‖u‖_q ≤ C(d, q)‖u‖₂^{1−θ}‖∇u‖₂^θ` on `H¹` with
   `θ = d(1/2 − 1/q)`, for `2 ≤ q ≤ 2d/(d − 2)` when `d ≥ 3` and `2 ≤ q < ∞` when `d = 2`, consumed
   in §3.2.
+
+### From TauCetiRoadmap.BanachSpaceTheory
+
+- §2.1: the Eberlein–Šmulian theorem, through the Tau Ceti declaration above, consumed in §13.3.
+- §2.3: a normed space is reflexive exactly when its closed unit ball is weakly compact, consumed
+  in §13.3.
 
 ### From TauCetiRoadmap.OneParameterSemigroups
 
@@ -1173,11 +1841,17 @@ for them directly.
 
 ## References
 
+- J. Avron, I. Herbst, B. Simon, *Schrödinger operators with magnetic fields. I. General
+  interactions*, Duke Math. J. 45 (1978), 847–883: (3.5) (p. 860) (§12.6).
+- H. Brezis, T. Gallouët, *Nonlinear Schrödinger evolution equations*, Nonlinear Anal. 4 (1980),
+  677–681: Theorem 1 and Lemma 2 (p. 677), Lemmas 3–4 (pp. 678–679), and the proof of Theorem 1
+  with its footnote (pp. 679–680) (§11.5).
 - T. Cazenave, *Semilinear Schrödinger Equations*, Courant Lecture Notes in Mathematics 10,
   American Mathematical Society, 2003:
   - Theorem 1.3.7 (p. 9) (§3.2);
   - Definition 3.1.1, Remark 3.1.2, Proposition 3.1.3, Definition 3.1.5 and Remark 3.1.6
-    (pp. 56–58), and Lemma 4.2.8 (p. 88) (§1.2);
+    (pp. 56–58), and Lemma 4.2.8 (p. 88) (§1.2), with Definition 3.1.4 (p. 57), Theorem 3.3.1
+    (pp. 63–65) and (3.3.15)–(3.3.19) (p. 68) (§11.1, §11.3);
   - Proposition 3.2.5 (p. 60) and (4.6.6)–(4.6.7) (p. 111) (§3.1); Proposition 4.9.4 (pp. 126–127)
     (§3.3);
   - Theorem 4.6.1 (pp. 109–110), Corollary 4.6.5 (p. 114), Theorem 4.7.1 (pp. 115–116) and
@@ -1190,17 +1864,46 @@ for them directly.
     (Layer 6);
   - (3.1.5) (p. 56) (§7.1);
   - Theorem 6.1.1 and Corollary 6.1.2 (pp. 163–164), Theorem 6.2.1 (pp. 165–166) and Remark 6.8.1
-    (p. 208) (Layer 8);
-  - Proposition 6.5.1 (p. 179), Theorem 6.5.4 (p. 185) and Remark 6.5.9 (p. 188) (Layer 9);
+    (p. 208) (Layer 8, §12.3);
+  - Proposition 6.5.1 (p. 179), Theorem 6.5.4 (p. 185) and Remark 6.5.9 (p. 188) (Layer 9, §12.3);
   - Remark 6.4.7 (p. 177), (6.7.5)–(6.7.6), Theorem 6.7.1 and Remark 6.7.2 (pp. 204–206), and
     (7.5.3) and (7.5.5) (p. 224) (Layer 2);
   - (6.3.3) (p. 167), §7.1 (pp. 211–212), Theorem 7.2.1 (p. 213), (7.3.4), Theorem 7.3.1 and
     Corollary 7.3.4 (pp. 215–217), Theorems 7.4.1 (p. 220) and 7.4.4 (p. 221), Theorem 7.5.2 and
     Remark 7.5.3 (pp. 226–227), Theorems 7.5.10 and 7.5.11 (p. 231), and Remark 7.9.6 (p. 253)
-    (Layer 10).
+    (Layer 10);
+  - property (iii) of Section 1.1 (p. 1), Remark 1.3.6 (p. 9), Proposition 1.3.14 (p. 12) and
+    Proposition 1.5.2 (p. 16) (§11.1, §11.3–§11.4); Theorem 2.7.1 (pp. 51–52) and Remarks
+    2.7.2–2.7.3 (pp. 52–53) (§11.1, §12.4);
+  - Examples 3.2.1 and 3.2.4, Propositions 3.2.2 and 3.2.5, and Remarks 3.2.3 and 3.2.6–3.2.7
+    (pp. 58–61) (§11.2);
+  - (3.3.5)–(3.3.8) (pp. 65–66), Theorem 3.3.5 (p. 66), Lemmas 3.3.6–3.3.7 (p. 67), Lemma 3.3.8
+    (p. 70), Theorem 3.3.9 (pp. 71–73), Corollary 3.3.11 (p. 73), Theorem 3.4.1 (p. 74),
+    Corollary 3.4.2 (p. 75) and Theorem 3.4.3 (p. 76) (§11.3);
+  - Theorem 3.5.1 and Corollaries 3.5.2–3.5.3 (pp. 77–78), Theorem 3.6.1 (pp. 78–79), and
+    Corollary 3.6.2 and Remark 3.6.4 (p. 80) (§11.4);
+  - Example 3.2.8, Proposition 3.2.9, Remark 3.2.10 and Example 3.2.11 (pp. 61–63) (§12.1);
+  - Proposition 4.2.3 (p. 85), Theorem 4.3.1 and Corollary 4.3.3 (p. 92), Theorem 4.6.4 (p. 113)
+    and Corollary 4.6.5 (p. 114) (§12.2);
+  - Theorem 3.7.1 (pp. 80–81), Theorem 4.12.1 and Remark 4.12.2 (pp. 143–144) and Theorem 5.7.1
+    (p. 160) (§12.4);
+  - Lemmas 9.2.1–9.2.4 and Remark 9.2.5 (pp. 288–289), Theorem 9.2.6 and Remarks 9.2.7–9.2.8
+    (p. 290), and Theorem 9.2.9 (pp. 290–291) (§12.5);
+  - Lemmas 9.1.1–9.1.4 (pp. 283–286), Theorem 9.1.5 (p. 286), and Remark 9.1.7 and Theorem 9.1.8
+    (p. 287) (§12.6);
+  - Lemmas 9.3.1–9.3.2 (p. 292), Lemma 9.3.3 and Theorem 9.3.4 (pp. 293–294), Lemmas 9.3.5–9.3.6
+    (pp. 294–295), the proof of Theorem 9.3.4 (pp. 295–298) and Remark 9.3.8 (p. 298)
+    (§13.1–§13.2);
+  - Theorem 9.4.1 and Remark 9.4.2 (p. 299), Remark 9.4.4 and Lemmas 9.4.5–9.4.6 (p. 300), the
+    proof (pp. 301–302) and Remarks 9.4.7–9.4.8 (p. 303) (§13.3).
+- T. Cazenave, *Stable solutions of the logarithmic Schrödinger equation*, Nonlinear Anal. 7
+  (1983), 1127–1140: the function `A` (p. 1127), Lemma 2.1 (p. 1130), Lemma 2.5 (p. 1131) and
+  Theorem 4.8 (p. 1138) (§13.1–§13.2).
 - T. Cazenave, D. Fang, Z. Han, *Continuous dependence for NLS in fractional order spaces*,
   Ann. Inst. H. Poincaré Anal. Non Linéaire 28 (2011), 135–147, arXiv:1006.2745, numbering and
   pages of arXiv version 2: Theorem 1.2 (p. 2), Corollary 1.3 (p. 3), Lemmas 2.1–2.2 (pp. 4–7) (§6.3).
+- T. Cazenave, A. Haraux, *Équations d'évolution avec non linéarité logarithmique*, Ann. Fac. Sci.
+  Toulouse Math. (5) 2 (1980), 21–51: Lemme 1.1.1 (p. 24) and Théorème 2.1 (pp. 28–29) (§13.2).
 - T. Cazenave, F. B. Weissler, *The Cauchy problem for the critical nonlinear Schrödinger equation
   in H^s*, Nonlinear Anal. 14 (1990), 807–836: conditions (1.4)–(1.7) and (1.9) (p. 808),
   Theorems 1.1 and 1.2 (p. 809), the remark on (1.6) and (1.9) (p. 811), (1.11) and
@@ -1244,6 +1947,9 @@ for them directly.
 - S. Machihara, H. Miyazaki, T. Ozawa, *A unified integral equation approach to conservation laws
   for nonlinear Schrödinger equations*, arXiv:2605.16691, version 2, 2026: Propositions 3.3–3.5
   (pp. 9–10), Proposition 3.7 (p. 11), Proposition 3.10 (p. 12) (§3.4, §7.1, §9.1, §10.2).
+- Y.-G. Oh, *Existence of semiclassical bound states of nonlinear Schrödinger equations with
+  potentials of the class (V)_a*, Comm. Partial Differential Equations 13 (1988), 1499–1519:
+  Definition 2.1 and Remark 2.2 (p. 1501), and p. 1518 (§12.5).
 - T. Ozawa, *Remarks on proofs of conservation laws for nonlinear Schrödinger equations*, Calc.
   Var. Partial Differential Equations 25 (2006), 403–408, numbering and pages of the Hokkaido
   University Preprint Series in Mathematics 706 (2005): Propositions 1 and 2 (p. 3) (§3.4).

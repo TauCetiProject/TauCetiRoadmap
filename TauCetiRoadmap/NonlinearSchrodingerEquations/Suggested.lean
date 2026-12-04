@@ -20,6 +20,13 @@ exponent `q = 4(α + 2)/(dα)` of `r = α + 2`, and satisfies the equation again
 functions (`IsNLSSolution`). Kinetic energy, momentum and the Sobolev norms are computed through
 the `L²` Fourier transform, the variance in physical space.
 
+Layers 11–13 write equations as `i ∂ₜu + Δu + g(u) = 0`, so the power case is `g(u) = -μ|u|^α u`.
+A weak solution in an open set `Ω` (`IsDomainSolution`) is a continuous `L²`-valued curve on
+`[0, T)` with values in `H¹₀(Ω)` (`MemH10`: an `L²` limit of Schwartz functions with compact support
+in `Ω` and bounded kinetic energy), bounded in `H¹` on every `[0, T']` with `T' < T`, that satisfies
+the equation against Schwartz test functions with compact support in `Ω`; on `Ω = univ` it is an
+`H¹` solution on `E`.
+
 Stated here:
 - Tsutsumi's `L²` theory for `dα < 4`, with global existence, conservation of mass and continuous
   dependence (§4.1);
@@ -33,9 +40,16 @@ Stated here:
   (§8.1);
 - the virial identity and Glassey's blow-up theorem (§9.1–§9.2);
 - small-data global existence and scattering in `H¹` (§10.1);
-- scattering in `Σ` for the defocusing equation above the Strauss exponent (§10.3).
+- scattering in `Σ` for the defocusing equation above the Strauss exponent (§10.3);
+- uniqueness and global existence in a plane domain for `α ≤ 2`, and the Brezis–Gallouët
+  inequality on the plane (§11.4–§11.5);
+- local well-posedness in `H¹` with a potential and a Hartree term (§12.2);
+- the logarithmic equation and global weak solutions for every defocusing power (§13.2–§13.3).
 
-Every headline theorem of the README is stated.
+Every headline theorem of Layers 1–10 is stated. Of Layers 11–13, the energy method for general
+nonlinearities (§11.3), the one-dimensional theory (§11.4), the Brezis–Gallouët existence theorem
+(§11.5), the `L²` theory, global existence and blow-up with a potential (§12.2–§12.3) and the
+magnetic and harmonic-potential theorems (§12.5–§12.6) are planned in the README only.
 -/
 
 @[expose] public section
@@ -319,6 +333,142 @@ theorem exists_tendsto_sigma_of_defocusing [Nontrivial E] {α : ℝ}
           fourierProfile t (u t)) ∧
         Tendsto (fun t ↦ ‖w t - g‖ₑ ^ 2 + kineticEnergy (w t - g) + variance (w t - g))
           atTop (𝓝 0) := by
+  sorry
+
+/-- `f ∈ L²` **lies in `H¹₀(Ω)`** (§11.1): it is the `L²` limit of Schwartz functions with
+compact support in `Ω` and bounded kinetic energy. -/
+def MemH10 (Ω : Set E) (f : Lp ℂ 2 (volume : Measure E)) : Prop :=
+  ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∃ φ : ℕ → 𝓢(E, ℂ),
+    (∀ n, HasCompactSupport (φ n) ∧ tsupport (φ n) ⊆ Ω) ∧
+    Tendsto (fun n ↦ (φ n).toLp 2 (volume : Measure E)) atTop (𝓝 f) ∧
+    ∀ n, kineticEnergy ((φ n).toLp 2 (volume : Measure E)) ≤ C
+
+/-- `u` is a **weak solution** of `i ∂ₜu + Δu + g(u) = 0` **in `Ω` on `[0, T)`** (§11.1): `u` is
+continuous from `[0, T)` to `L²` with values in `H¹₀(Ω)`, bounded in `H¹` on every `[0, T']` with
+`T' < T`, and for every Schwartz `φ` with compact support in `Ω` and every `t ∈ [0, T)` the
+pairings `∫ conj(φ) g(u(s))` are integrable and
+`⟪φ, u(t)⟫ = ⟪φ, u(0)⟫ + i (∫₀ᵗ ⟪Δφ, u(s)⟫ ds + ∫₀ᵗ ∫ conj(φ) g(u(s)) dx ds)`. -/
+def IsDomainSolution (Ω : Set E) (g : (E → ℂ) → E → ℂ) (T : ℝ)
+    (u : ℝ → Lp ℂ 2 (volume : Measure E)) : Prop :=
+  ContinuousOn u (Ico 0 T) ∧ (∀ t ∈ Ico 0 T, MemH10 Ω (u t)) ∧
+  (∀ T' < T, ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ t ∈ Icc 0 T', kineticEnergy (u t) ≤ C) ∧
+  ∀ φ : 𝓢(E, ℂ), HasCompactSupport φ → tsupport φ ⊆ Ω → ∀ t ∈ Ico 0 T,
+    (∀ s ∈ Icc 0 t, Integrable (fun x ↦ (starRingEnd ℂ) (φ x) * g (u s : E → ℂ) x)) ∧
+    IntegrableOn (fun s ↦ ∫ x, (starRingEnd ℂ) (φ x) * g (u s : E → ℂ) x) (Ioc 0 t) ∧
+    ⟪φ.toLp 2, u t⟫_ℂ = ⟪φ.toLp 2, u 0⟫_ℂ + Complex.I *
+      ((∫ s in Ioc 0 t, ⟪(Δ φ).toLp 2, u s⟫_ℂ) +
+        ∫ s in Ioc 0 t, ∫ x, (starRingEnd ℂ) (φ x) * g (u s : E → ℂ) x)
+
+/-- The **nonlinearity with a potential and a Hartree term**
+`g(u) = Vu − μ|u|^α u + (W ⋆ |u|²)u` of `i ∂ₜu + Δu + g(u) = 0` (§12.1). -/
+def potentialNonlinearity (V W : E → ℝ) (μ α : ℝ) (v : E → ℂ) (x : E) : ℂ :=
+  (V x : ℂ) * v x - powerNonlinearity μ α (v x) +
+    ((convolution W (fun y ↦ ‖v y‖ ^ 2) (ContinuousLinearMap.lsmul ℝ ℝ) volume x : ℝ) : ℂ) * v x
+
+/-- The **energy** `½‖∇f‖₂² − ∫ (½V|f|² − μ/(α + 2)|f|^{α+2} + ¼(W ⋆ |f|²)|f|²)` of
+`potentialNonlinearity` (§12.2). -/
+def potentialNLSEnergy (V W : E → ℝ) (μ α : ℝ) (f : Lp ℂ 2 (volume : Measure E)) : ℝ :=
+  (kineticEnergy f).toReal / 2 - ∫ x, (V x * ‖(f : E → ℂ) x‖ ^ 2 / 2 -
+    μ / (α + 2) * ‖(f : E → ℂ) x‖ ^ (α + 2) +
+    convolution W (fun y ↦ ‖(f : E → ℂ) y‖ ^ 2) (ContinuousLinearMap.lsmul ℝ ℝ) volume x *
+      ‖(f : E → ℂ) x‖ ^ 2 / 4)
+
+/-- The **logarithmic nonlinearity** `g(u) = u log |u|²` (§13.2); `Real.log 0 = 0` gives
+`g(0) = 0`. -/
+def logNonlinearity (v : E → ℂ) (x : E) : ℂ :=
+  v x * (Real.log (‖v x‖ ^ 2) : ℂ)
+
+/-- The **energy** `½‖∇f‖₂² − ½ ∫ |f|² log |f|²` of the logarithmic equation (§13.2). -/
+def logEnergy (f : Lp ℂ 2 (volume : Measure E)) : ℝ :=
+  (kineticEnergy f).toReal / 2 -
+    (∫ x, ‖(f : E → ℂ) x‖ ^ 2 * Real.log (‖(f : E → ℂ) x‖ ^ 2)) / 2
+
+/-- **Uniqueness in a plane domain** (§11.4, Vladimirov's theorem). In dimension two, for
+`0 < α ≤ 2`, two weak solutions of `i ∂ₜu + Δu = μ |u|^α u` in an open `Ω` on `[0, T)` with the same
+initial value coincide. -/
+theorem eqOn_of_isDomainSolution_of_finrank_eq_two (hE : finrank ℝ E = 2) {Ω : Set E}
+    (hΩ : IsOpen Ω) {μ α T : ℝ} (hα : 0 < α) (hα₂ : α ≤ 2)
+    {u v : ℝ → Lp ℂ 2 (volume : Measure E)}
+    (hu : IsDomainSolution Ω (fun w x ↦ -powerNonlinearity μ α (w x)) T u)
+    (hv : IsDomainSolution Ω (fun w x ↦ -powerNonlinearity μ α (w x)) T v) (h0 : u 0 = v 0) :
+    EqOn u v (Ico 0 T) := by
+  sorry
+
+/-- **Global solutions in a plane domain** (§11.4). In dimension two, for `0 < α ≤ 2` with
+`μ ≥ 0` or `α < 2`, every `u₀ ∈ H¹₀(Ω)` gives a global weak solution in the open set `Ω` that is
+bounded in `H¹` and conserves mass and energy. -/
+theorem exists_global_isDomainSolution_of_finrank_eq_two (hE : finrank ℝ E = 2) {Ω : Set E}
+    (hΩ : IsOpen Ω) {μ α : ℝ} (hα : 0 < α) (hα₂ : α ≤ 2) (hμα : 0 ≤ μ ∨ α < 2)
+    {u₀ : Lp ℂ 2 (volume : Measure E)} (hu₀ : MemH10 Ω u₀) :
+    ∃ u : ℝ → Lp ℂ 2 (volume : Measure E), u 0 = u₀ ∧
+      (∀ T, IsDomainSolution Ω (fun w x ↦ -powerNonlinearity μ α (w x)) T u) ∧
+      ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ t, 0 ≤ t → kineticEnergy (u t) ≤ C ∧
+        mass (u t) = mass u₀ ∧ energy μ α (u t) = energy μ α u₀ := by
+  sorry
+
+/-- **The Brezis–Gallouët inequality** on the plane (§11.5):
+`‖f‖_∞ ≤ C (1 + (log(1 + ‖f‖_{H²}))^{1/2})` whenever `‖f‖_{H¹} ≤ 1`. -/
+theorem exists_eLpNorm_top_le_of_finrank_eq_two (hE : finrank ℝ E = 2) :
+    ∃ C : ℝ, 0 < C ∧ ∀ f : Lp ℂ 2 (volume : Measure E), sobolevNormSq 1 f ≤ 1 →
+      sobolevNormSq 2 f ≠ ⊤ →
+      eLpNorm (f : E → ℂ) ⊤ volume ≤ ENNReal.ofReal
+        (C * (1 + Real.sqrt (Real.log (1 + Real.sqrt (sobolevNormSq 2 f).toReal)))) := by
+  sorry
+
+/-- **Local well-posedness in `H¹` with a potential and a Hartree term** (§12.2). For real
+`V ∈ Lᵖ + L^∞` with `p ≥ 1`, `p > d/2`, real even `W ∈ L^q + L^∞` with `q ≥ 1`, `q > d/4`, and
+`(d - 2)α < 4`, every `u₀ ∈ H¹` has a maximal solution of
+`i ∂ₜu + Δu + Vu − μ|u|^α u + (W ⋆ |u|²)u = 0` on `[0, T_max)` that conserves mass and energy;
+`‖∇u(t)‖₂ → ∞` as `t → T_max` when `T_max < ∞`; and every solution with the same initial value
+lives within `[0, T_max)` and agrees with it. -/
+theorem exists_maximal_isDomainSolution_univ_of_potential [Nontrivial E] {V W : E → ℝ}
+    {p q μ α : ℝ} (hp : 1 ≤ p) (hpd : (finrank ℝ E : ℝ) / 2 < p)
+    (hV : ∃ V₁ V₂ : E → ℝ, V = V₁ + V₂ ∧ MemLp V₁ (ENNReal.ofReal p) ∧ MemLp V₂ ⊤)
+    (hq : 1 ≤ q) (hqd : (finrank ℝ E : ℝ) / 4 < q)
+    (hW : ∃ W₁ W₂ : E → ℝ, W = W₁ + W₂ ∧ MemLp W₁ (ENNReal.ofReal q) ∧ MemLp W₂ ⊤)
+    (hWeven : ∀ x, W (-x) = W x) (hα : 0 < α) (hαd : ((finrank ℝ E : ℝ) - 2) * α < 4)
+    {u₀ : Lp ℂ 2 (volume : Measure E)} (hu₀ : kineticEnergy u₀ ≠ ⊤) :
+    ∃ Tmax : ℝ≥0∞, 0 < Tmax ∧ ∃ u : ℝ → Lp ℂ 2 (volume : Measure E), u 0 = u₀ ∧
+      (∀ T : ℝ, ENNReal.ofReal T < Tmax →
+        IsDomainSolution univ (potentialNonlinearity V W μ α) T u) ∧
+      (∀ t, 0 ≤ t → ENNReal.ofReal t < Tmax → mass (u t) = mass u₀ ∧
+        potentialNLSEnergy V W μ α (u t) = potentialNLSEnergy V W μ α u₀) ∧
+      ContinuousOn (fun t ↦ kineticEnergy (u t)) {t | 0 ≤ t ∧ ENNReal.ofReal t < Tmax} ∧
+      (Tmax ≠ ⊤ → Tendsto (fun t ↦ kineticEnergy (u t)) (𝓝[<] Tmax.toReal) (𝓝 ⊤)) ∧
+      ∀ (T : ℝ) (v : ℝ → Lp ℂ 2 (volume : Measure E)),
+        IsDomainSolution univ (potentialNonlinearity V W μ α) T v → v 0 = u₀ →
+        ENNReal.ofReal T ≤ Tmax ∧ EqOn u v (Ico 0 T) := by
+  sorry
+
+/-- **The logarithmic Schrödinger equation** (§13.2, the Cazenave–Haraux theorem, here with
+`V = 0`). In an open `Ω`, every `u₀ ∈ H¹₀(Ω)` with `|u₀|² log |u₀|² ∈ L¹` has a global weak solution
+of `i ∂ₜu + Δu + u log |u|² = 0` that conserves mass and energy, and every weak solution with the
+same initial value and `∫ |u|² |log |u|²|` bounded on bounded time intervals agrees with it. -/
+theorem existsUnique_global_isDomainSolution_log {Ω : Set E} (hΩ : IsOpen Ω)
+    {u₀ : Lp ℂ 2 (volume : Measure E)} (hu₀ : MemH10 Ω u₀)
+    (hlog : Integrable (fun x ↦ ‖(u₀ : E → ℂ) x‖ ^ 2 * Real.log (‖(u₀ : E → ℂ) x‖ ^ 2))) :
+    ∃ u : ℝ → Lp ℂ 2 (volume : Measure E), u 0 = u₀ ∧
+      (∀ T, IsDomainSolution Ω logNonlinearity T u) ∧
+      (∀ t, 0 ≤ t →
+        Integrable (fun x ↦ ‖(u t : E → ℂ) x‖ ^ 2 * Real.log (‖(u t : E → ℂ) x‖ ^ 2)) ∧
+        mass (u t) = mass u₀ ∧ logEnergy (u t) = logEnergy u₀) ∧
+      ∀ (T : ℝ) (v : ℝ → Lp ℂ 2 (volume : Measure E)), IsDomainSolution Ω logNonlinearity T v →
+        v 0 = u₀ → (∀ T' < T, ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ t ∈ Icc 0 T',
+          ∫⁻ x, ENNReal.ofReal (‖(v t : E → ℂ) x‖ ^ 2 *
+            |Real.log (‖(v t : E → ℂ) x‖ ^ 2)|) ≤ C) →
+        EqOn u v (Ico 0 T) := by
+  sorry
+
+/-- **Global weak solutions for every defocusing power** (§13.3, Strauss's theorem). In an open
+`Ω`, for `μ > 0` and every `α > 0`, every `u₀ ∈ H¹₀(Ω) ∩ L^{α+2}` gives a global weak solution of
+`i ∂ₜu + Δu = μ |u|^α u` that conserves mass and does not increase the energy. -/
+theorem exists_global_isDomainSolution_of_defocusing {Ω : Set E} (hΩ : IsOpen Ω) {μ α : ℝ}
+    (hμ : 0 < μ) (hα : 0 < α) {u₀ : Lp ℂ 2 (volume : Measure E)} (hu₀ : MemH10 Ω u₀)
+    (hu₀' : MemLp (u₀ : E → ℂ) (ENNReal.ofReal (α + 2))) :
+    ∃ u : ℝ → Lp ℂ 2 (volume : Measure E), u 0 = u₀ ∧
+      (∀ T, IsDomainSolution Ω (fun w x ↦ -powerNonlinearity μ α (w x)) T u) ∧
+      ∀ t, 0 ≤ t → MemLp (u t : E → ℂ) (ENNReal.ofReal (α + 2)) ∧
+        mass (u t) = mass u₀ ∧ energy μ α (u t) ≤ energy μ α u₀ := by
   sorry
 
 end TauCetiRoadmap.NonlinearSchrodingerEquations
