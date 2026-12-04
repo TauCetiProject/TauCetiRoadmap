@@ -108,6 +108,7 @@ body:
         - BallQuotientsAndComplexHyperbolicLattices
         - BanachAlgebras
         - BanachSpaceTheory
+        - BayesianInverseProblemsAndGaussianPriors
         - BelyiMaps
         - BernoulliPercolation
         - BestArmIdentification
@@ -568,6 +569,7 @@ body:
         - MotivicEtaleKTheory
         - MotivicStructuresInModuliOfCurves
         - MultiArmedBandits
+        - MultilevelAndDomainDecompositionMethods
         - MultiquadraticPartII
         - NashBlowups
         - NeronModelsAndSemistableAbelianVarieties
