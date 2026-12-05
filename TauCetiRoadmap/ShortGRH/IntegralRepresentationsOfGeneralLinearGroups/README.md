@@ -8,7 +8,10 @@ Steinberg character and Shintani descent; the Jacquet modules, the Satake isomor
 over a non-archimedean local field. The roadmap states its results on these standard objects through the comparison of
 Layer 7. The objects of the route, a model in coordinates, a ring of class functions on all square matrices and linear
 forms that are eigenforms at pro-`p` Iwahori level, are one way to prove them, and the proofs of the route, in Layers
-1–6, are stated on them. The route has two halves.
+1–6, are stated on them. Where a result of Layers 1–6 is a consequence of a theorem of the standard theory stated in
+another roadmap, it is derived from that theorem: Schur's lemma, irreducibility and Schur orthogonality (2.4 (a)–(c)),
+and the orthonormality of Green's functions `τ_P` and the irreducibility and degree of the characters `Ξ_c` (4.4 (b),
+(c), 5.3 (a), (b)). The route has two halves.
 
 The first half (Layers 1–3) is the theory of the polynomial representations of a product `∏_τ GL(n_τ)` over an
 arbitrary commutative ring, in a model by polynomials in a matrix of variables. The representation of a weight `κ`
@@ -26,13 +29,15 @@ maps from `GL(n + 1)` to `GL(n) × GL(1)` (3.3, 3.4), whose norm bound does not 
 
 The second half (Layers 4–6) is `GL_n` over finite and over local fields. Over a finite field `k`, Green's cuspidal
 functions and the characters `Ξ_c` attached to squarefree polynomials `c` (labels) are defined by Green's formula in
-the ring of class functions on all square matrices, with parabolic induction as product; no Deligne–Lusztig induction
-is used (Layer 4). They are shown to be orthonormal irreducible characters through lifts to `GL_n(k′) ⋊ Gal(k′/k)` for
-extensions `k′/k`, which also give Shintani lifting of the `Ξ_c` in prime degree (Layer 5). Over a non-archimedean
-local field, Layer 6 states the pro-`p` Iwahori level structure of `GL_N`: a decomposition and a twisted conjugacy
-statement, the operators `U_t`, and *exponents*, linear forms that are eigenforms of the `U_t`; Satake's formula on
-exponents, the fact that a sorted unramified exponent is seen by spherical vectors, and chains of roots of the Hecke
-polynomial of a spherical vector in a unitary representation.
+the ring of class functions on all square matrices, with parabolic induction as product (Layer 4). On the groups
+`GL_n(k)` they are Green's cuspidal characters and their Harish-Chandra products, and their orthonormality,
+irreducibility and degree are derived from Green's theory as FiniteReductiveGroups states it, through Deligne–Lusztig
+characters (4.4, 5.3). The formal proof obtains them without Deligne–Lusztig induction, through lifts to
+`GL_n(k′) ⋊ Gal(k′/k)` for extensions `k′/k`, which also give Shintani lifting of the `Ξ_c` in prime degree (Layer 5).
+Over a non-archimedean local field, Layer 6 states the pro-`p` Iwahori level structure of `GL_N`: a decomposition and a
+twisted conjugacy statement, the operators `U_t`, and *exponents*, linear forms that are eigenforms of the `U_t`;
+Satake's formula on exponents, the fact that a sorted unramified exponent is seen by spherical vectors, and chains of
+roots of the Hecke polynomial of a spherical vector in a unitary representation.
 
 Layer 7 compares each object of the route with its standard counterpart. For one place the model of Layers 1–3 is the
 Weyl module with its contravariant form, and the hook number is the product of the hook lengths (7.1); the branching
@@ -71,7 +76,11 @@ Shintani lifting and the Iwahori-level statements enter the Galois representatio
   `*Method of the formal proof:*` how [ShortProof] proves it. [ShortProof] is the shorter formal proof of the family
   `ShortGRH`; the line "[ShortProof], `path` (`declarations`)" at the end of a section names the file (under `src/`)
   and the declarations where it proves the statement. The names of [ShortProof] occur only on that line. The sections
-  of Layer 7 are not statements of [ShortProof]; they carry `*Proof route:*` in place of the method.
+  of Layer 7 are not statements of [ShortProof]; they carry `*Proof route:*` in place of the method. Where a statement
+  of Layers 1–6 is a consequence of a theorem of another roadmap (2.4 (a)–(c), 4.4 (b), (c), 5.3 (a), (b)), its
+  `*Origin:*` names that theorem, and a `*Proof route:*` paragraph after the method line gives the derivation from it,
+  citing only earlier sections and other roadmaps; that derivation is the proof this roadmap asks for, and the method
+  line records how [ShortProof] proves the statement.
 - *Rings and matrices.* `R` is a commutative ring. For finite sets `a`, `b`, `M_{a×b}(R)` is the set of matrices with
   rows `a` and columns `b`; `z*` is the conjugate transpose of a complex matrix and `zᵀ` the transpose; `diag(x)` is
   the diagonal matrix of a vector `x`. `U(n)` is the group of complex unitary matrices with rows and columns `n`, with
@@ -504,12 +513,13 @@ the library's own model of the Weyl modules of one `GL_n` over `ℝ` or `ℂ` (`
 
 ### 2.4 Schur's lemma, irreducibility, Schur orthogonality and the highest coefficient
 
-*Origin:* adapted from the published theory of the irreducibility of the Weyl modules of `GL_n(ℂ)` under the unitary
-group (the unitarian trick; Goodman and Wallach, Symmetry, Representations, and Invariants (2009), ch. 5; Howe,
-Perspectives on invariant theory (1995)) and of the orthogonality relations of Schur on compact groups: here for the
-Schur matrices
-of 1.1 on products of unitary groups, with the highest coefficient as a product of principal minors, and the
-polarisation of products of determinants that irreducibility gives.
+*Origin:* (a)–(c) are consequences of the theory of the rational representations of `GL_n(ℂ)` through their
+characters, with the unitarian trick, as Tau Ceti states it for its rational Weyl modules, and of Schur's lemma and
+Schur orthogonality for compact groups, RepresentationTheory/CompactGroups §§2.3, 4.1 (Goodman and Wallach, Symmetry,
+Representations, and Invariants (2009), ch. 5; Howe, Perspectives on invariant theory (1995)): here for the Schur
+matrices of 1.1 on products of unitary groups and for the conjugate action. (d) and (e) are the route's: the highest
+coefficient as a product of principal minors, and the polarisation of products of determinants that irreducibility
+gives.
 
 *Method of the formal proof:* the evaluation vector at the identity frame spans the highest weight space; a matrix that
 commutes with the action preserves that space, so it multiplies the vector by a scalar, hence also its translates,
@@ -517,6 +527,38 @@ which span; commuting with `S_κ(u)` for unitary `u` is a polynomial condition, 
 in the general linear groups. Schur orthogonality follows by averaging a matrix over the compact group and applying
 Schur's lemma, and irreducibility from Schur orthogonality. The highest coefficient is the kernel evaluated at a
 permutation array. Polarisation applies irreducibility to the semi-invariant `∏ det(η_{τ,k}Y_τ)`.
+
+*Proof route:* (a)–(c) from the standard theory, in three steps.
+(1) *The representation.* For one place, with `GL(n, ℂ)` identified with `GL_N(ℂ)` through the fixed numbering,
+`ρ_{κ,e}` is a rational representation (`TauCeti.IsRationalRep`): by 1.3 (a), (b) its entries are polynomials in `g`
+times `det(g)^e`. By 1.3 (d) for the fixed numbering, its character at `diag(x)` times the alternant `det(x_a^b)` is
+`(x_0⋯x_{N−1})^e` times the alternant `det(x_a^{λ_κ(N−1−b)+b})`. With the columns of both alternants taken in the
+reverse order, the bialternant identity `TauCeti.diagramSchurPoly_mul_alternant`, for the Young diagram with rows
+`λ_κ(0) ≥ ⋯ ≥ λ_κ(N − 1)`, writes the second alternant as the Schur polynomial `s_{λ_κ}` times the first; the first
+being a nonzero polynomial, the character at `diag(x)` is `(x_0⋯x_{N−1})^e·s_{λ_κ}(x)`. The rational Weyl module
+`TauCeti.rationalWeylRep` of the dominant weight `λ_κ + e·(1, …, 1)`, whose last entry is `e` and whose polynomial part
+has the rows of `λ_κ`, has the same character at the invertible diagonal matrices (`TauCeti.char_rationalWeylRep`,
+`TauCeti.char_weylRepOfShape_diagonal_eq_eval_diagramSchurPoly`). So the two are equivalent
+(`TauCeti.IsRationalRep.nonempty_equiv_of_forall_character_diagGL_eq`), and `ρ_{κ,e}` is irreducible
+(`TauCeti.isIrreducible_rationalWeylRep`). Its restriction to `U(N)` is irreducible by the unitarian trick
+(`TauCeti.IsRationalRep.isIrreducible_comp_toUnits_iff`), and it preserves `⟨·,·⟩_G` (2.3 (c)). For several places, by
+1.3 (b), `S_κ(u)` is the Kronecker product over `τ` of the one-place Schur matrices of the `u_τ`, so on `∏_τ U(n_τ)` the
+representation `π : u ↦ S_κ(u)` is the external tensor product of irreducible unitary representations `π_τ`.
+(2) *Irreducibility.* By RepresentationTheory/CompactGroups §2.2, `π`, which preserves `⟨·,·⟩_G`, is an orthogonal
+direct sum of irreducible subrepresentations `σ_1, …, σ_m`. By §6.2 there, the `L²` inner product of the characters
+of `σ_j` and `σ_{j′}` is `1` if they are equivalent and `0` if not (inequivalent irreducibles have no nonzero
+intertwiner, §2.3 there), so the character `χ_π = Σ_j χ_{σ_j}` has `L²` norm squared at least `m`. The Haar
+probability measure of `∏_τ U(n_τ)` is the product of those of the factors, by its uniqueness (§0.1 there), and
+`χ_π(u) = ∏_τ χ_{π_τ}(u_τ)`; so the `L²` norm squared of `χ_π` is the product of those of the `χ_{π_τ}`, which are
+`1` (§6.2 there), and `m = 1`.
+(3) *The three clauses.* (a) is Schur's lemma for the self-intertwiners of the irreducible `π` (§2.3 there). (b) As
+`u ↦ ū` is a continuous automorphism of `U(n)^Φ` and `∏_τ det(ū_τ)^{e_τ}` is a scalar, `ρ` has the invariant subspaces
+of `π`, which are `0` and `ℂ^{B(κ)}`; the span of the translates of `v ≠ 0` is invariant. Over `ℂ`, `P_κ` is bijective
+and `P_κ(S_κ(u)ξ)(y) = P_κ(ξ)(uᵀy)` (2.1 (e)), which gives the form with polynomials. (c) `ρ` is continuous (1.3 (a)),
+preserves `⟨·,·⟩_G` (2.3 (c)) and is irreducible by (b), of dimension `|B(κ)|`. Write `ℓ = ⟨ℓ̃, ·⟩_G` and
+`m_{v,w}(u) := ⟨ρ(u)v, w⟩_G`, the matrix coefficients of §3.1 there. Then `⟨a, ρ(u^{−1})b⟩_G = m_{a,b}(u)` and
+`ℓ(ρ(u)c) = conj(m_{c,ℓ̃}(u))`, so the left side of (c) is the `L²` inner product of `m_{c,ℓ̃}` with `m_{a,b}`, which
+§4.1 there evaluates as `|B(κ)|^{−1}·conj(⟨c, a⟩_G)·⟨ℓ̃, b⟩_G = |B(κ)|^{−1}·⟨a, c⟩_G·ℓ(b)`.
 
 (a) *Schur's lemma.* A complex matrix that commutes with `S_κ(u)` for every `u ∈ ∏_τ U(n_τ)` is a scalar.
 
@@ -540,14 +582,8 @@ supported function `c` on `U(n)^Φ` such that for every commutative `ℂ`-algebr
 `∏_τ ∏_{k∈Ω_τ} det(η_{τ,k}Y_τ) = Σ_u c(u)·∏_τ det(E_r u_τᵀ Y_τ)^{|Ω_τ|}`.
 
 The library has Schur orthogonality for continuous representations of compact groups
-(`ContRepresentation.schur_orthogonality_self`) and irreducibility of its own Weyl modules under `U(n)`
-(`TauCeti.IsRationalRep.isIrreducible_comp_toUnits_iff` with `TauCeti.isIrreducible_rationalWeylRep`), to build on;
-(c) follows from the first once the Schur matrices are seen as a continuous representation for the Haar probability
-measure. The corresponding roadmap sections are RepresentationTheory/CompactGroups §4.1 (Schur orthogonality for one
-irreducible unitary representation) and RepresentationTheory/ClassicalGroups §3.3 (the rational irreducible
-representations of `GL_n` by highest weight); (a)–(c) also follow from them, for a family by the external tensor
-product over `τ`, through the identification 7.1 (a) of the model of 1.1 with these representations, whose route does
-not use (a)–(c).
+(`ContRepresentation.schur_orthogonality_self`, the statement of RepresentationTheory/CompactGroups §4.1). Step (1) of
+the proof route uses its rational Weyl modules and the unitarian trick, and does not use (a)–(c).
 
 **In standard terms.** Through 7.1 (a), (b), (a) is Schur's lemma and (b) the irreducibility of the restriction to
 `U(n)^Φ` of `u ↦ ρ_{κ,e}(ū)`, the complex conjugate of the external tensor product of the representations of highest
@@ -556,8 +592,13 @@ weights `λ_κ(τ, ·) + e_τ·(1, …, 1)`; (c) is Schur orthogonality for it a
 diagonal matrix coefficient of `ρ_{κ,e}` at the weight vector `ev_{y_p}`, of norm `1`, as a product of principal
 minors.
 
-*Needs:* 1.3, 2.1, 2.3 (c); HolomorphicDiscreteSeriesOfUnitaryGroups §4.1 (a) (products of principal minors); Mathlib
-`MeasureTheory.Measure.haar`.
+*Needs:* 1.3, 2.1, 2.3 (c); HolomorphicDiscreteSeriesOfUnitaryGroups §4.1 (a) (products of principal minors);
+RepresentationTheory/CompactGroups §0.1 (The Haar probability measure), §2.2 (Complete reducibility), §2.3 (Schur's
+lemma for continuous intertwiners), §3.1 (Matrix coefficients), §4.1 (One irreducible), §6.2 (Orthonormality of
+characters), for (a)–(c); Tau Ceti `TauCeti.IsRationalRep.nonempty_equiv_of_forall_character_diagGL_eq`,
+`TauCeti.char_rationalWeylRep`, `TauCeti.char_weylRepOfShape_diagonal_eq_eval_diagramSchurPoly`,
+`TauCeti.diagramSchurPoly_mul_alternant`, `TauCeti.isIrreducible_rationalWeylRep`,
+`TauCeti.IsRationalRep.isIrreducible_comp_toUnits_iff` (the unitarian trick); Mathlib `MeasureTheory.Measure.haar`.
 
 [ShortProof], `Lib/GLn/SchurModule/WeylKernel` (`New.GL.zariski_dense_unitary`, `New.mem_range_scalar_of_commute_schur`);
 `Lib/GLn/SchurModule/SchurOrthogonality` (`New.conjWeylRep`, `New.gramForm`, `New.schur_orthogonality`,
@@ -935,10 +976,12 @@ Steinberg is induced from a torus" in which the formal proof uses it.
 
 ### 4.4 Green's cuspidal functions `τ_P`
 
-*Origin:* adapted from Green, The characters of the finite general linear groups (1955), Theorems 2, 9, 12–14, the
-cuspidal characters of `GL_n(𝔽_q)`, their degree and their values, with the criterion for two of them to coincide (as
-in FiniteReductiveGroups §5.2): here defined by Green's formula in the ring of 4.1, named by irreducible polynomials
-through a fixed injective character of `K^×`, with cuspidality, orthonormality and independence of the root.
+*Origin:* (b) and (c) are consequences of Green's theory of the cuspidal characters of `GL_n(𝔽_q)`,
+FiniteReductiveGroups §5.2, with Green's virtual characters and eigenvalue sums of its §5.6 (b) (Green, The characters
+of the finite general linear groups (1955), Theorems 2, 9, 12–14): on `GL_d(k)`, `τ_P` is the cuspidal character
+attached to a regular character, and distinct `P` give distinct characters. The definitions, (a) and (d) are the
+route's: `τ_P` is defined by Green's formula in the ring of 4.1 and named by an irreducible polynomial through a fixed
+injective character of `K^×`, with cuspidality in the sense of 4.1 (b) and independence of the root.
 
 *Method of the formal proof:* cuspidality is 4.3 (b). Independence of the root: the roots of `P` are the Frobenius
 conjugates of one of them, and the corresponding characters `θ_x` agree, up to the conjugation, on the eigenvalues that
@@ -947,6 +990,39 @@ a root named by a character of `L^×`; writing `τ_S` through `(β·μ) ∗ 𝟙
 `τ_P` (4.2 (d)) and the torus identity 4.3 (f) turn the inner product into a mean over `L^×` of a product of characters,
 which is `1` or `0` by the orthogonality of the characters of `L^×`; for `S` of another degree `τ_S` lives in another
 rank.
+
+*Proof route:* (b), (c) from FiniteReductiveGroups §§5.2, 5.6 (b). Let `k̄ ⊂ K` be the algebraic closure of `k` in `K`
+and `𝔽_{q^n} ⊂ k̄` its subfield with `q^n` elements, so that the groups `GL_n(k)` and the fields `𝔽_{q^n}` are as in
+FiniteReductiveGroups (Conventions); there `R_{T_{(n)}}(θ)` is Green's virtual character of a character `θ` of
+`𝔽_{q^n}^×` (§5.6 (b)) and `σ_θ = (−1)^{n−1}R_{T_{(n)}}(θ)` the cuspidal character of a regular `θ` (§5.2). On virtual
+characters the pairing of that roadmap agrees with `⟨·,·⟩_n`. Write `Ind_{a,b}` for Harish-Chandra induction from
+`GL_a(k) × GL_b(k)` along the block upper triangular matrices, on class functions (ReductiveGroups Layer 7c).
+(1) *Products.* For `A_1, …, A_s ∈ 𝓗(k)` and sizes `n_1 + ⋯ + n_s = n`, `(∏_a A_a|_{n_a})|_{GL_n(k)}` is the class
+function induced from the block upper triangular group `P_b` of 4.2 (e) of the inflation of `g ↦ ∏_a A_a(g_a)`: by
+4.2 (e) and Frobenius reciprocity for `P_b ⊂ GL_n(k)` both have the same pairing with every class function. By
+ReductiveGroups Layer 7c this is the Harish-Chandra induction of `⊗_a A_a|_{GL_{n_a}(k)}`; for `s = 2` it is
+`Ind_{n_1,n_2}`.
+(2) *Green's virtual characters.* Let `θ̃ : K^× → ℂ^×` be a homomorphism and `η : K → ℂ` equal to `θ̃` on `K^×`. Then
+`C_η|_{GL_n(k)} = −R_{T_{(n)}}(θ̃|_{𝔽_{q^n}^×})` for every `n ≥ 1`. Indeed, by 4.3 (b) `C_η ∗ 𝟙 = −β_η` and `C_η`
+vanishes in dimension `0`, so by (1) `Σ_{1≤a≤n} Ind_{a,n−a}(C_η|_{GL_a(k)} ⊗ 1) = −β_η|_{GL_n(k)}`. The eigenvalues of
+an invertible matrix over `k` lie in `k̄^×`, so `β_η|_{GL_n(k)}` is the eigenvalue sum `b_{θ̃}^{(n)}` of §5.6 (b) for
+the restriction of `θ̃` to `k̄^×`, which §5.6 (b) writes as
+`Σ_{1≤a≤n} Ind_{a,n−a}(R_{T_{(a)}}(θ̃|_{𝔽_{q^a}^×}) ⊗ 1)`. By induction on `n` the terms with `a < n` agree, and the
+terms with `a = n` give the claim.
+(3) *Regularity.* As `x^{Q−1} = 1` and `ω` is injective, `ω` maps `𝔽_Q^×` onto the group of `(Q − 1)`-th roots of
+unity; for `z₀ ∈ 𝔽_Q^×` with `ω(z₀) = e^{2πi/(Q−1)}`, `θ_x|_{𝔽_Q^×}` is the character with `z₀ ↦ ω(x)`. So
+`x ↦ θ_x|_{𝔽_Q^×}` is an isomorphism from `𝔽_Q^×` onto its group of characters, with `θ_{x^q} = θ_x^q` there. The roots
+of `P` are the `d` distinct `x^{q^i}`, so `θ_P := θ_x|_{𝔽_{q^d}^×}` is regular, its Frobenius orbit is the set of the
+`θ_{x^{q^i}}|_{𝔽_Q^×}`, which determines the roots of `P` and so `P`, and orbits of polynomials of different degrees
+have different sizes.
+(4) *Green's cuspidal characters.* By (2) for `θ̃ = θ_x` on `K^×` and the definition of `τ_P`,
+`τ_P|_{GL_d(k)} = (−1)^{d−1}R_{T_{(d)}}(θ_P) = σ_{θ_P}`, an irreducible cuspidal character (§5.2); and
+`σ_{θ_P} = σ_{θ_S}` only if `θ_S` lies in the orbit of `θ_P` (§5.2), that is, by (3), only if `S = P`.
+(b) For `S` of degree `d`, distinct irreducible characters are orthogonal and an irreducible character has norm `1`;
+for `S` of another degree, `τ_S` vanishes in dimension `d`. (c) `δ𝟙` is the constant `1`, so `∂_{d,τ_P}𝟙` is the
+constant `⟨τ_P, 𝟙⟩_d`. For `d ≥ 2`, `σ_{θ_P}` is cuspidal and the trivial character is not (its Harish-Chandra
+restriction to `GL_1(k) × GL_{d−1}(k)` is the trivial character), so the two are distinct irreducible characters and the
+pairing is `0`. For `d = 1`, `P = X − x` with `x ≠ 1`, and `σ_{θ_P} = θ_x|_{k^×}` is not trivial, by (3).
 
 Let `k` be finite with `q` elements, `K` an algebraically closed field containing `k`, and `ω : K^× → ℂ^×` an injective
 character. For `Q ≥ 2` and `x ∈ K` with `x^{Q−1} = 1`, let `θ_x := ω^j` on `K^×` and `θ_x(0) := 0`, where `j ∈ ℕ`
@@ -966,8 +1042,10 @@ The formal proof fixes one exponent `j` for each `x`. That `τ_P` does not depen
 with `a = 1`: two admissible `j` differ by a multiple of `Q − 1`, so the two characters agree at every `z` with
 `z^Q = z`.
 
-FiniteReductiveGroups §5.2 with §5.6 (b) (which identifies Green's class function with `R_{T_{(n)}}^G`) also implies (a) and
-(b), through Deligne–Lusztig theory; the formal proof avoids it.
+Through step (4) of the proof route, FiniteReductiveGroups §5.2 also gives (a) on the invertible classes, with
+cuspidality in the sense of Harish-Chandra restriction; (a) itself concerns all classes and the cuspidality
+of 4.1 (b), which is stronger, and its proof is the one of the method line. The formal proof proves (b) and (c)
+without Deligne–Lusztig characters, as the method line describes.
 
 **In standard terms.** By 7.3 (b), `τ_P|_{GL_d(k)}` is the irreducible cuspidal character `(−1)^{d−1}R_{T_{(d)}}(θ_P)`
 of FiniteReductiveGroups §5.2 attached to the regular character `θ_P = θ_x|_{𝔽_{q^d}^×}` of `𝔽_{q^d}^×`, whose
@@ -978,7 +1056,8 @@ name *Green's cuspidal function*, for `C_η` and for `τ_P`, refers to Green's f
 are not the Green functions `Q_T^G` of FiniteReductiveGroups §5.6, the values of the Deligne–Lusztig characters at
 unipotent elements.
 
-*Needs:* 4.1, 4.2, 4.3.
+*Needs:* 4.1, 4.2, 4.3; FiniteReductiveGroups §5.2 (Green's cuspidal characters), §5.6 (Uniformity and Green
+functions), for (b), (c); ReductiveGroups Layer 7c (Harish–Chandra functors and biadjunctions), for (b), (c).
 
 [ShortProof], `Lib/LocalGL/Green/TauFunctions` (`New.thetaChar`, `New.greenTau`, `New.labelChar`, `New.IsLabel`,
 `New.charName`, `New.labelChar_eq_greenTau`, `New.isCuspidal_greenTau`, `New.greenTau_eq`, `New.rankInner_greenTau`,
@@ -987,9 +1066,9 @@ unipotent elements.
 ## Layer 5: Lifts along extensions of finite fields and Green's characters of labels
 
 This layer defines descent from `GL_n(k′) ⋊ Gal(k′/k)` and lifts of class functions (5.1), shows that lifts are
-multiplicative and that the eigenvalue sums lift (5.2), deduces that the characters `Ξ_c` of labels are orthonormal
-irreducible characters with their degree bound, twists and idempotents (5.3), and proves Shintani lifting of the `Ξ_c`
-in prime degree (5.4).
+multiplicative and that the eigenvalue sums lift (5.2), states that the characters `Ξ_c` of labels are orthonormal
+irreducible characters, with their degree bound, twists and idempotents (5.3), and proves Shintani lifting of the
+`Ξ_c` in prime degree (5.4).
 
 ### 5.1 Descent along a coset, and the extension of invariant characters
 
@@ -1087,7 +1166,7 @@ of `GL_n(k)` for every `n`.
 `Lift_ℤ(β_θ, B)`; taking `k′ = k` and (b), `β_θ|_{GL_n(k)}` is a virtual character of `GL_n(k)` for every `n`.
 
 FiniteReductiveGroups §5.6 (b) also gives the last clause of (d) through Deligne–Lusztig characters; the lift itself is used
-in 5.3 and 5.4.
+in 5.4.
 
 *Needs:* 4.2, 4.3, 5.1.
 
@@ -1097,12 +1176,13 @@ in 5.3 and 5.4.
 
 ### 5.3 The characters of labels
 
-*Origin:* adapted from Green, The characters of the finite general linear groups (1955), Theorems 2, 9, 12–14, and
-from the published theory of the characteristic map of `GL_n(𝔽_q)` and of the irreducibility of Harish-Chandra
-products of distinct cuspidal characters (as in FiniteReductiveGroups §5.4), of which this is the case of a squarefree
-label: here the characters are products, for the induction product of 4.1, of the functions `τ_P` of 4.4, with
-orthonormality, a lower bound for the degree in place of its value, the twist by `χ∘det`, and their central
-idempotents.
+*Origin:* (a) and (b) are consequences of Green's cuspidal characters and of the characteristic map of a label,
+FiniteReductiveGroups §§5.2, 5.4 (Green, The characters of the finite general linear groups (1955), Theorems 2, 9,
+12–14), for the irreducibility of Harish-Chandra products of distinct cuspidal characters, of which this is the case
+of a squarefree label: on `GL_r(k)`, `Ξ_c` is the irreducible character of the Green datum with value `(1)` at the
+orbits attached to the factors of `c`, and (b) is a lower bound implied by its degree. The definitions and (c)–(e) are
+the route's: the characters are products, for the induction product of 4.1, of the functions `τ_P` of 4.4, with the
+twist by `χ∘det` and their central idempotents.
 
 *Method of the formal proof:* orthonormality is an induction on the irreducible factors of the labels, through the
 adjunction and the Leibniz rule of 4.2 (c), (d) and the orthonormality of the `τ_P` (4.4). That `Ξ_c` is a character comes
@@ -1111,6 +1191,24 @@ of norm one with integral inner products with all characters and a degree of non
 irreducible character. For the degree bound, pairing `Ξ_c` with the indicator of the identity times `μ` (whose value at
 the identity is `∏_{i<r}(−q^i)` by 4.3 (e)) gives `Ξ_c(1)·∏_{i<r} q^i·m = |GL_r(k)|` for a natural number `1 ≤ m ≤ q^r`, and
 `∏_{i<r}(1 − q^{−i−1}) ≥ 1 − r/q`. The twist computes `θ` of a determinant as `θ` of the product of the eigenvalues.
+
+*Proof route:* (a), (b) from FiniteReductiveGroups §§5.2, 5.4. Let `c = P_1⋯P_s` with `P_i` monic irreducible
+of degrees `d_i`, `Σ_i d_i = r`. Each `τ_{P_i}` vanishes off dimension `d_i` (4.4), and a product `∗` of functions
+vanishing off dimensions `a` and `b` vanishes off dimension `a + b` (4.1 (a)), so `Ξ_c = Ξ_c|_r`. By step (1) of the
+proof route of 4.4, `Ξ_c|_{GL_r(k)}` is the Harish-Chandra induced character, from the block diagonal subgroup
+`∏_i GL_{d_i}(k)`, of `⊗_i τ_{P_i}|_{GL_{d_i}(k)}`, which is `⊗_i σ_{θ_{P_i}}` by step (4) there. By step (3) there,
+the `θ_{P_i}` are regular and lie in distinct Frobenius orbits `O_i`, and distinct labels give distinct sets of orbits.
+For the label `m` of FiniteReductiveGroups with `m(O_i) = 1` and `m = 0` elsewhere, `L_m = ∏_i GL_{d_i}` and
+`σ_m = ⊠_i σ_{θ_{P_i}}`, the product `∗` being commutative (4.2 (a)), so that the factors of `Ξ_c` may be taken in
+the order of the blocks of `L_m`; so `Ξ_c|_{GL_r(k)} = R_{L_m}^G(σ_m) = ch_m(⊗_i p_1)` (§5.4 (b)), which is the
+character `χ_λ` of the Green datum `λ` with `λ(O_i) = (1)`, as `s_{(1)} = p_1`. By §5.4 (d) it is irreducible, and
+characters of Green data with distinct labels are distinct (§5.4 (a), (d)), which gives (a). (b) Write
+`ψ_n(q) = ∏_{1≤i≤n}(q^i − 1)`. The degree of an induced character is the index times the degree of the inducing
+character; the block upper triangular subgroup with blocks of sizes `d_1, …, d_s` has index `ψ_r(q)/∏_iψ_{d_i}(q)` in
+`GL_r(k)`, the order of `GL_n(k)` being `q^{n(n−1)/2}ψ_n(q)`, and `σ_{θ_{P_i}}` has degree `ψ_{d_i−1}(q)` (§5.2); so
+`Ξ_c(1) = ψ_r(q)/∏_i(q^{d_i} − 1) > 0`. As `|GL_r(k)| = q^{r(r−1)/2}ψ_r(q)` and `∏_i(q^{d_i} − 1)² ≤ q^{2r}`,
+`Ξ_c(1)²/|GL_r(k)| ≥ q^{−r(r−1)/2−2r}ψ_r(q) = q^{−r}∏_{1≤i≤r}(1 − q^{−i})`, which is at least
+`q^{−r}(1 − Σ_{1≤i≤r} q^{−i}) ≥ (1 − r/q)/q^r`.
 
 Let `k`, `q`, `K`, `ω` be as in 4.4. A *label* of degree `r` is a monic squarefree `c ∈ k[X]` of degree `r` with `c(0) ≠ 0`;
 `Ξ_c := ∏_{P|c} τ_P ∈ 𝓗(k)`, the product `∗` over the monic irreducible factors.
@@ -1131,9 +1229,8 @@ for other `c`). The `e_c` are orthogonal central idempotents. For a nonzero `l �
 family of finite fields `k_w` and labels `c_w` of degree `r`, the tensor products `⊗_w e_{c_w}` in `ℂ[∏_w GL_r(k_w)]` are
 orthogonal central idempotents, and so is any sum of them.
 
-The formal proof states (e) for one fixed choice of `ω`, on an algebraic closure of `k`. FiniteReductiveGroups §5.4 with §5.2
-and §5.6 (b) also implies (a), and its §5.5 gives the exact degree, through Deligne–Lusztig theory; the formal proof
-avoids it.
+The formal proof states (e) for one fixed choice of `ω`, on an algebraic closure of `k`, and proves (a) and (b)
+without Deligne–Lusztig characters, as the method line describes.
 
 **In standard terms.** By 7.3 (c), for a label `c`, `Ξ_c|_{GL_r(k)}` is the Harish-Chandra product of the cuspidal
 characters of FiniteReductiveGroups §5.2 attached to the regular characters `θ_P` of the irreducible factors `P` of
@@ -1147,7 +1244,8 @@ attached to `θ` is `θ`. A *label* here is a polynomial; through `P ↦` (the F
 a label of FiniteReductiveGroups, a function from Frobenius orbits to `ℕ`, with values in `{0, 1}`, and this
 correspondence depends on `ω`.
 
-*Needs:* 4.2, 4.3, 4.4, 5.1 (a), 5.2.
+*Needs:* 4.2, 4.3, 4.4; FiniteReductiveGroups §5.2 (Green's cuspidal characters), §5.4 (The characteristic map of a
+label), for (a), (b).
 
 [ShortProof], `Lib/LocalGL/Green/LabelCharacters` (`New.labelChar_X_sub_C`, `New.rankPart_labelChar`,
 `New.rankInner_labelChar_mul_constOne`, `New.rankInner_labelChar`, `New.IsLabel.isIrreducibleChar_labelChar`,
@@ -1282,6 +1380,13 @@ permutation matrix and `k ∈ I₁`, and such that, if `g ∈ I₁`, then `u ∈
 
 ReductiveGroupsPartII §RG2.4.2 (the Iwahori–Bruhat decomposition and the Iwahori factorisation) and §RG2.4.4 (the Iwasawa
 decomposition) also imply (a), through Bruhat–Tits theory; the formal proof avoids it.
+
+**In standard terms.** (a) is the Iwasawa decomposition `GL_N(F) = B(F)·GL_N(𝒪)`, `B` the upper triangular Borel
+subgroup (ReductiveGroupsPartII Layer RG2.4, Examples, *gl-n-decompositions*), refined by the Bruhat decomposition of
+`GL_N(𝓀)` on the factor in `GL_N(𝒪)`, together with the Iwahori factorisation of `I₁` (§RG2.4.2,
+*iwahori-factorization*): `I₁` is the pro-unipotent radical of the Iwahori subgroup at the barycentre of the standard
+alcove, the preimage of the upper triangular matrices of `GL_N(𝓀)` (Layer RG2.3, Examples, *classical-level-subgroups*
+(a)), and it is the product of its upper unitriangular, diagonal and lower unitriangular elements.
 
 *Needs:* 6.1.
 
@@ -1572,6 +1677,8 @@ unitary dual of `GL_N(F)` (SmoothRepresentationsOfLocalGroups §§SR.2.1, SR.2.2
 AutomorphicSpectralTheory §7.0b). This layer states how each object of the route is related to its standard
 counterpart, by an identification or by the implication that holds; through it, the paragraphs **In standard terms**
 of Layers 1–6 state the results of the route on the standard objects. The route of Layers 1–6 does not use this layer.
+Where a statement of Layers 1–6 is derived from the standard theory, the comparison that the derivation needs is
+proved in its proof route (2.4, 4.4, 5.3), and the section of this layer refers to it (7.1 (a), 7.3).
 
 ### 7.1 The polynomial model and the Weyl modules
 
@@ -1579,13 +1686,10 @@ of Layers 1–6 state the results of the route on the standard objects. The rout
 (RepresentationTheory/ClassicalGroups) and with the Weyl and dual Weyl lattices of
 IntegralWeylModulesOfGeneralLinearGroups; not part of the formal proof.
 
-*Proof route:* (a) For one place, by 1.3 (a), (b), `g ↦ S_κ(g)` is a polynomial representation of `GL_N(ℂ)` and
-`ρ_{κ,e}` a rational one, so `ρ_{κ,e}` is a direct sum of representations `V_ν` (RepresentationTheory/ClassicalGroups
-§§0.4, 3.3). By 1.3 (d) for the fixed numbering, its character at `diag(x)` is `(x_0⋯x_{N−1})^e` times the quotient of
-the two alternants there, which is the Schur polynomial `s_{λ_κ}(x)`. The character of `V_ν` is
-`(x_0⋯x_{N−1})^{ν_{N−1}}` times the Schur polynomial of `ν − ν_{N−1}·(1, …, 1)` (§§4.2, 4.3 there), and after
-multiplication by a common power of `x_0⋯x_{N−1}` these characters are linearly independent (the Schur basis of §4.1
-there); so the sum has the single term `ν = λ_κ + e·(1, …, 1)`. For several places, by 1.3 (b), `S_κ(g)` is the
+*Proof route:* (a) For one place, step (1) of the proof route of 2.4 shows that `ρ_{κ,e}` is equivalent to the
+rational Weyl module of highest weight `λ_κ + e·(1, …, 1)`, which is `V_{λ_κ+e·(1, …, 1)}`
+(RepresentationTheory/ClassicalGroups §3.3); it uses only 1.3 (a), (b), (d). For several places, by 1.3 (b),
+`S_κ(g)` is the
 Kronecker product over `τ` of the one-place Schur matrices, on `B(κ) = ∏_τ B_τ`, and `∏_τ det(g_τ)^{e_τ}` is the
 product of the twists. (b) Positivity is 2.1 (b) and invariance 2.3 (c), as `|det u_τ| = 1`. For `n′ = n` the
 exponents `d_τ` vanish, and 2.3 (a) with `z = 1` reads `S_κ(w)*G_κ = G_κS_κ(w*)`, which is the contravariance. If
@@ -1683,25 +1787,8 @@ reciprocity for parabolic induction.
 of Coxeter tori, Green's cuspidal characters and their Harish-Chandra products (Green (1955), Theorems 2, 9, 12–14;
 FiniteReductiveGroups §§5.2, 5.4, 5.6 (b)); not part of the formal proof.
 
-*Proof route:* (a) By 4.3 (b), `C_η ∗ 𝟙 = −β_η` and `C_η` vanishes in dimension `0`. On `GL_n(k)`, `β_η` is the
-eigenvalue sum `b_{θ̃}^{(n)}` of FiniteReductiveGroups §5.6 (b) for the restriction of `θ̃` to `k̄^×`, the eigenvalues
-of an invertible matrix lying in `k̄^×`, and by 7.2 (a) `C_η ∗ 𝟙` restricts to
-`Σ_{1≤a≤n} Ind_{a,n−a}(C_η|_{GL_a(k)} ⊗ 1)`. §5.6 (b) there writes
-`b_{θ̃}^{(n)} = Σ_{1≤a≤n} Ind_{a,n−a}(R_{T_{(a)}}(θ̃|_{𝔽_{q^a}^×}) ⊗ 1)`. By induction on `n` the terms with `a < n`
-agree, and the terms with `a = n` are the two sides of (a). (b) As `x^{Q−1} = 1` with `Q = q^d` and `ω` is injective,
-`ω` maps `𝔽_Q^×` onto the group of `(Q − 1)`-th roots of unity; for `z₀ ∈ 𝔽_Q^×` with `ω(z₀) = e^{2πi/(Q−1)}`,
-`θ_x|_{𝔽_Q^×}` is the character with `z₀ ↦ ω(x)`. So `x ↦ θ_x|_{𝔽_Q^×}` is an isomorphism from `𝔽_Q^×` onto its group
-of characters, with `θ_{x^q} = θ_x^q`. The roots of `P` are the `d` distinct `x^{q^i}`, so `θ_P` is regular and its
-orbit is the set of the `θ_{x^{q^i}}|_{𝔽_Q^×}`, which determines `P`; orbits of polynomials of different degrees have
-different sizes. Then (a) with `θ̃ = θ_x` and `τ_P = (−1)^d(C_{θ_x})|_d` (4.4) gives the formula. (c)
-`Ξ_c = ∏_i τ_{P_i}` for `∗` (5.3), and 7.2 (a) with the formula of (b) for each `τ_{P_i}` gives the first formula. The
-label of FiniteReductiveGroups with value `1` at the orbits of the `θ_{P_i}` has the Levi subgroup `∏_i GL_{d_i}` and
-the cuspidal character `⊠_i (−1)^{d_i−1}R_{T_{(d_i)}}(θ_{P_i})` (§5.2 there), and §5.4 (b), (d) there, with
-`s_{(1)} = p_1`, identify its Harish-Chandra induction with the irreducible character of the Green datum stated; the
-degree of a character induced from a subgroup is the index times the degree of the inducing character, the index in
-`GL_r(k)` of the block upper triangular subgroup with blocks of sizes `d_1, …, d_s` is
-`∏_{1≤j≤r}(q^j − 1)/∏_{1≤i≤s}∏_{1≤j≤d_i}(q^j − 1)` (the group `GL_n(k)` has `q^{n(n−1)/2}∏_{1≤j≤n}(q^j − 1)`
-elements), and the cuspidal character attached to `θ_{P_i}` has degree `∏_{1≤j<d_i}(q^j − 1)` (§5.2 there).
+*Proof route:* (a) is step (2) of the proof route of 4.4, and (b) is its steps (3) and (4). (c) is the proof route
+of 5.3, which also gives the degree.
 
 Let `k` be finite with `q` elements, `K` an algebraically closed field containing `k`, `k̄ ⊂ K` the algebraic closure
 of `k` in `K` and `𝔽_{q^n} ⊂ k̄` its subfield with `q^n` elements, so that the groups `GL_n(k)` and the fields
@@ -2046,8 +2133,12 @@ the space of maps of the multiplicity-free branching rule.
 
 ## Results taken from other roadmaps
 
-No section of Layers 1–6 takes a result from a roadmap outside this family. They cite these background roadmaps of the
-family: AdelicUnitaryGroupsAndAlgebraicModularForms §§1.4, 1.5, 3.1, 6.1 (in 2.3 and 6.1),
+The proof routes of the statements of Layers 1–6 that are derived from the standard theory take results from these
+general roadmaps: RepresentationTheory/CompactGroups §§0.1, 2.2, 2.3, 3.1, 4.1, 6.2 (in 2.4) and ReductiveGroups
+Layer 7c (in 4.4 and 5.3); and from this roadmap of the family RiemannHypothesisForDirichletLFunctions:
+FiniteReductiveGroups §§5.2, 5.4, 5.6 (in 4.4 and 5.3). Otherwise no section of Layers 1–6 takes a result from a
+roadmap outside this family. They cite these background roadmaps of the family:
+AdelicUnitaryGroupsAndAlgebraicModularForms §§1.4, 1.5, 3.1, 6.1 (in 2.3 and 6.1),
 HolomorphicDiscreteSeriesOfUnitaryGroups §4.1 (a) (in 2.4), GaloisRepresentationsOfUnitaryEigenforms §§1.1, 5.2 (c),
 (d) (in 5.1 and 6.1), WeilRepresentationsOnBanachSpacesOfData §9.1 (in 6.1, 6.5 and 6.8) and
 AuxiliaryAlgebraAndAnalysisForThetaLifts §2.2 (b) (in 6.8).
@@ -2059,7 +2150,7 @@ SmoothRepresentationsOfLocalGroups §§SR.0.3, SR.2.1, SR.2.2, SR.2a.1, SR.3a.1,
 RiemannHypothesisForDirichletLFunctions: IntegralWeylModulesOfGeneralLinearGroups (Conventions), §§0.1, 3.1, 3.2 (in
 7.1), FiniteReductiveGroups §§4.6 (b), 5.2, 5.4, 5.6 (b), 5.11 (a), (b), (d) (in 7.3, 7.4 and 7.5) and
 LocalFactorsOfTwistsAndTypes §2.1 (b), (d) (in 7.6). The paragraphs **In standard terms** also name
-RepresentationTheory/CompactGroups §4.1 (in 2.4) and SmoothRepresentationsOfLocalGroups §SR.2.3 (in 6.5).
+ReductiveGroupsPartII Layers RG2.3 and RG2.4 (in 6.2) and SmoothRepresentationsOfLocalGroups §SR.2.3 (in 6.5).
 
 ## What the library already provides
 
@@ -2069,6 +2160,16 @@ RepresentationTheory/CompactGroups §4.1 (in 2.4) and SmoothRepresentationsOfLoc
 - A virtual character of norm one of a finite group, over `ℂ`, is an irreducible character or the negative of one:
   `TauCeti.exists_eq_irreducibleCharacter_or_neg`, on the virtual characters `TauCeti.virtualCharacters`
   (`TauCeti/RepresentationTheory/CharacterTable/VirtualCharacter.lean`). Used in 5.1.
+- Rational representations of `GL_n(ℂ)` with the same character at the invertible diagonal matrices are equivalent,
+  and a rational representation is irreducible exactly when its restriction to the unitary group is:
+  `TauCeti.IsRationalRep.nonempty_equiv_of_forall_character_diagGL_eq`,
+  `TauCeti.IsRationalRep.isIrreducible_comp_toUnits_iff`
+  (`TauCeti/RepresentationTheory/ClassicalGroups/UnitaryTrick.lean`). The rational Weyl modules, their irreducibility
+  and their characters: `TauCeti.rationalWeylRep`, `TauCeti.isIrreducible_rationalWeylRep`,
+  `TauCeti.char_rationalWeylRep` (`TauCeti/RepresentationTheory/ClassicalGroups/WeylModule/Rational.lean`),
+  `TauCeti.char_weylRepOfShape_diagonal_eq_eval_diagramSchurPoly` (`…/WeylModule/Character.lean`). Jacobi's
+  bialternant formula: `TauCeti.diagramSchurPoly_mul_alternant`
+  (`TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Bialternant.lean`). Used in the proof route of 2.4.
 
 ## References
 
