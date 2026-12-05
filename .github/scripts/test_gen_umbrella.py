@@ -2039,6 +2039,32 @@ A table of the layer's internal needs.
         code, output = self.run_script("--fix", root=clash)
         assert code == 1 and "two items would be named Fam.A1" in output, output
 
+    def test_validation_names_what_stops_the_generator_whatever_the_base_holds(self) -> None:
+        # nothing after what stops the generator is read, so `--validate` names it and fails, as the check does, with
+        # no base, against a base without it and against one with it. A base that stops the generator cannot be
+        # compared with: every error of a tree that does not stop is named, after a line saying why, even one that
+        # the base's README holds as well; a tree without an error passes, and the base is not read
+        clash, plain, both = self.root / "clash", self.root / "clash-plain", self.root / "clash-both"
+        self.tree(clash, {"Fam": "# Roadmap: clash\n\n### A1 First\n### Aα1 Second\n"})
+        self.tree(plain, {"Fam": "# Roadmap: clash\n\n### A1 First\n"})
+        self.tree(both, {"Fam": "# Roadmap: clash\n\nAn overview.\n\n### A1 First\n### Aα1 Second\n"})
+        for args in ((), ("--base", str(plain)), ("--base", str(both))):
+            code, output = self.run_script("--validate", *args, root=clash)
+            assert code == 1 and "error: two items would be named Fam.A1: TauCetiRoadmap/Fam/README.md:3 and " \
+                                 "TauCetiRoadmap/Fam/README.md:4" in output, (args, output)
+            assert "nothing after it is checked" in output, (args, output)
+        unread = route_family(self.validation_route("1.1; the objects of FamRoute's §2.1.", "1.1."))
+        stopped, root, clean = self.root / "stopped", self.root / "unread", self.root / "clean"
+        self.tree(stopped, unread, EXCLUDING + "exclude_layers = []\n")       # a key twice: the file does not parse
+        self.tree(root, unread, EXCLUDING)
+        self.tree(clean, route_family(self.validation_route("1.1.", "1.1.")), EXCLUDING)
+        code, output = self.run_script("--validate", "--base", str(stopped), root=root)
+        assert code == 1 and f"The tree at {stopped.resolve()} cannot be compared with, since the generator stops on " \
+                             "it: umbrellas/GRH.toml does not parse" in output and \
+            "README.md:11: names FamRoute §2.1" in output and "\n1 error(s) that the check" in output, output
+        code, output = self.run_script("--validate", "--base", str(stopped), root=clean)
+        assert code == 0 and "cannot be compared" not in output, output
+
     def excluding_tree(self, name: str, umbrella: str = EXCLUDING, **family) -> pathlib.Path:
         root = self.root / name
         self.tree(root, comparison_family(**family), umbrella)
@@ -2851,6 +2877,133 @@ The comparison, stated in one piece.
                              "generator does not read" in check, check
         rest = stats.replace("layers outside the goal (exclude_layers)", "")
         assert "outside the goal" not in output + check + rest, (output, check, stats)
+
+    def validation_route(self, one: str, two: str, above: str = "") -> str:
+        """A route whose Layer 1 holds 1.1, which needs Alpha §1.1, and 1.2 and 1.3, whose *Needs:* lines are `one`
+        and `two` (lines 11 and 15 when `above` is empty and `one` one line), and whose excluded Layer 2 holds 2.1
+        and 2.2; `above` stands between the title and Layer 1."""
+        return f"""# Roadmap: route
+{above}
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1.
+
+### 1.2 Second
+
+*Needs:* {one}
+
+### 1.3 Third
+
+*Needs:* {two}
+
+## Layer 2: {COMPARISON}
+
+### 2.1 First
+
+*Needs:* Alpha §1.1.
+
+### 2.2 Second
+
+*Needs:* Beta §1.1.
+"""
+
+    def tree_bytes(self, *roots: pathlib.Path) -> dict[pathlib.Path, bytes]:
+        """Every file under the trees, with its bytes."""
+        return {p: p.read_bytes() for root in roots for p in sorted(root.rglob("*")) if p.is_file()}
+
+    def test_validation_fails_on_an_unread_name_and_not_on_stale_files(self) -> None:
+        # `--validate` fails on what the check and `--fix` fail on besides a generated file that differs, and writes
+        # nothing: a change of a README alone in which 1.2 needs §2.1 in a form that is read passes, though the
+        # generated files do not match the roadmaps, and leaves every file of both trees as it was; one in which 1.2
+        # names §2.1 in a form that is not read fails, with no base and against the tree before the change, and
+        # passes against itself, where nothing is new
+        root, base = self.root / "validate", self.root / "validate-base"
+        self.tree(root, route_family(self.validation_route("1.1.", "1.1.")), EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0, output
+        shutil.copytree(root, base)
+        readme = root / "TauCetiRoadmap" / "Fam" / "FamRoute" / "README.md"
+        readme.write_text(self.validation_route("1.1; §2.1.", "1.1."), encoding="utf-8")
+        code, output = self.run_script(root=root)
+        assert code == 1 and "umbrellas/GRH-targets.md: differs from the generated file" in output, output
+        before = self.tree_bytes(root, base)
+        for args in ((), ("--base", str(base))):
+            code, output = self.run_script("--validate", *args, root=root)
+            assert code == 0 and "error:" not in output and "differs" not in output, (args, output)
+        assert self.tree_bytes(root, base) == before
+        readme.write_text(self.validation_route("1.1; the objects of FamRoute's §2.1.", "1.1."), encoding="utf-8")
+        before = self.tree_bytes(root, base)
+        for args in ((), ("--base", str(base))):
+            code, output = self.run_script("--validate", *args, root=root)
+            assert code == 1 and "error: umbrellas/GRH.toml: TauCetiRoadmap/Fam/FamRoute/README.md:11: names " \
+                                 "FamRoute §2.1, a unit of a layer that `exclude_layers` names, in a form that is " \
+                                 "not read" in output and "differs" not in output, (args, output)
+        assert self.tree_bytes(root, base) == before
+        code, output = self.run_script("--validate", "--base", str(root), root=root)
+        assert code == 0 and "error:" not in output, output
+
+    def test_validation_against_a_base_fails_only_on_a_new_error(self) -> None:
+        # on the base, 1.2 names §2.1 in a form that is not read; the change adds a paragraph above, which moves that
+        # line, and has 1.3 name §2.2 so: only 1.3's error is new. A second such name of §2.1 in 1.2 is new as well, and
+        # both places are printed, since which one is new cannot be told. A change that removes the base's error
+        # passes; a base that is no tree of roadmaps is a usage error
+        unread = "1.1; the objects of FamRoute's §2.1."
+        base, root = self.root / "known-base", self.root / "known"
+        self.tree(base, route_family(self.validation_route(unread, "1.1.")), EXCLUDING)
+        self.tree(root, route_family(self.validation_route(unread, "1.1; the maps of FamRoute's §2.2.",
+                                                           "\nAn overview.\n")), EXCLUDING)
+        code, output = self.run_script("--validate", root=base)
+        assert code == 1 and "README.md:11: names FamRoute §2.1" in output, output
+        code, output = self.run_script("--validate", root=root)
+        assert code == 1 and "README.md:13: names FamRoute §2.1" in output and \
+            "README.md:17: names FamRoute §2.2" in output, output
+        code, output = self.run_script("--validate", "--base", str(base), root=root)
+        assert code == 1 and "names FamRoute §2.1" not in output and "README.md:17: names FamRoute §2.2" in output \
+            and f"\n1 place(s) of an error new against {base.resolve()} " in output, output
+        twice = unread + "\n\n*Prerequisites:* the maps of FamRoute's §2.1."
+        (root / "TauCetiRoadmap" / "Fam" / "FamRoute" / "README.md").write_text(
+            self.validation_route(twice, "1.1.", "\nAn overview.\n"), encoding="utf-8")
+        code, output = self.run_script("--validate", "--base", str(base), root=root)
+        assert code == 1 and "README.md:13: names FamRoute §2.1" in output and \
+            "README.md:15: names FamRoute §2.1" in output and "\n2 place(s) of an error new against" in output, output
+        (root / "TauCetiRoadmap" / "Fam" / "FamRoute" / "README.md").write_text(
+            self.validation_route("1.1.", "1.1."), encoding="utf-8")
+        code, output = self.run_script("--validate", "--base", str(base), root=root)
+        assert code == 0 and "error:" not in output, output
+        (self.root / "no-roadmaps").mkdir()
+        for head in (base, root):                                   # with an error and without
+            for missing in (self.root / "nowhere", self.root / "no-roadmaps"):
+                code, output = self.run_script("--validate", "--base", str(missing), root=head)
+                assert code == 2 and f"--base {missing.resolve()}: no TauCetiRoadmap/ there" in output, output
+
+    def test_each_part_of_the_key_tells_a_new_error_from_the_bases(self) -> None:
+        # on the base, FamRoute's 1.2 names §2.1 in a form that is not read; each change adds an error that agrees with
+        # it in all but one part of the key, and only the added one is named: 1.3 names §2.1 (the unit that holds the
+        # statement), 1.2 names §2.2 on a second paragraph (the unit named), FamOther's 1.2 names FamRoute's §2.1 (the
+        # roadmap), a second umbrella over the same root (the umbrella)
+        unread = "1.1; the objects of FamRoute's §2.1."
+        base = self.root / "key-base"
+        self.tree(base, route_family(self.validation_route(unread, "1.1.")), EXCLUDING)
+        other = {"Fam/FamOther": "# Roadmap: other\n\n## Layer 1: other\n\n### 1.2 Other second\n\n"
+                                 "*Needs:* the objects of FamRoute's §2.1.\n"}
+        cases = [("holder", self.validation_route(unread, unread), {},
+                  "GRH.toml: TauCetiRoadmap/Fam/FamRoute/README.md:15: names FamRoute §2.1"),
+                 ("named", self.validation_route(unread + "\n\n*Prerequisites:* the maps of FamRoute's §2.2.", "1.1."),
+                  {}, "GRH.toml: TauCetiRoadmap/Fam/FamRoute/README.md:13: names FamRoute §2.2"),
+                 ("roadmap", self.validation_route(unread, "1.1."), other,
+                  "GRH.toml: TauCetiRoadmap/Fam/FamOther/README.md:7: names FamRoute §2.1"),
+                 ("umbrella", self.validation_route(unread, "1.1."), {},
+                  "Other.toml: TauCetiRoadmap/Fam/FamRoute/README.md:11: names FamRoute §2.1")]
+        for name, route, more, new in cases:
+            root = self.root / f"key-{name}"
+            self.tree(root, route_family(route, **more), EXCLUDING)
+            if name == "umbrella":
+                (root / "umbrellas" / "Other.toml").write_text(EXCLUDING, encoding="utf-8")
+            code, output = self.run_script("--validate", "--base", str(base), root=root)
+            named = [line for line in output.splitlines() if line.startswith("error: ")]
+            assert code == 1 and len(named) == 1 and f"error: umbrellas/{new}" in named[0], (name, output)
 
     def test_a_needs_line_under_a_layers_heading_is_no_units(self) -> None:
         # a *Needs:* line right under the heading of a layer that has sections is no unit's, and so is a subsection
