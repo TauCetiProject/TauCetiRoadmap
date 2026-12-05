@@ -1593,15 +1593,14 @@ names the owner of the others.
 | 4.8.3, Scope | Kawamura's `u(10₁₃₉) = 4` | GeometricTopology 4.8.3 with the EquivariantKhovanovHomology roadmap §7.5: `10₁₃₉` is the closure of a positive braid with `10` crossings and `3` Seifert circles, so `s = 8`, `g₄ = 4 ≤ u` |
 | 3.4, Scope | Cerf's theorem and `Γ₄ = 0` | the CerfTheory roadmap |
 | Scope | sphere-target transversality and the Pontryagin–Thom construction | TangentialBordism (B1 transversality, B5 Pontryagin–Thom) |
-| 3.4, Summary | Hatcher's proof of the Smale conjecture | not here |
+| 3.4, Summary | Hatcher's proof of the Smale conjecture | the DiffeomorphismGroupsOfThreeManifolds roadmap (PR 4019), Layer 3 |
 | 1.6, 2.3, 6.4, 11.2–11.4, Scope | the torus trick, topological microbundles, the Kirby–Siebenmann obstruction and TOP/PL comparison, smoothing of PL discs in smooth `4`-manifolds, Galewski–Stern–Matumoto | not here |
 | 6.4, Scope | Levine's satellite theorem through `τ` and `ε` of Mazur satellites; the grid-invariant connected-sum adapter of CombinatorialHeegaardFloer | not here |
 | 10.3, Scope | Yazdi's infinite family; Gabai's realization theorem and the singular-surface form of the Thurston norm | not here |
 | Scope | constructive hyperbolization of closed Haken manifolds | not here |
 
 The items marked "not here" are developments of high-dimensional topological manifolds, of Heegaard
-Floer theory, of taut foliations and sutured manifold hierarchies, of the Smale conjecture and of
-hyperbolization; each is a roadmap of its own, and nothing in this roadmap rests on them: where a
+Floer theory, of taut foliations and sutured manifold hierarchies and of hyperbolization; each is a roadmap of its own, and nothing in this roadmap rests on them: where a
 theorem here would use hyperbolization (the hyperbolicity of `J(k, l)`, Layer 7.3) it carries the
 hyperbolic structure as a hypothesis. The one published theorem of high-dimensional topology
 consumed here is Chapman's topological invariance of Whitehead torsion, for the topological form of
