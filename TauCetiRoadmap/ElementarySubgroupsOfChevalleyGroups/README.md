@@ -735,7 +735,8 @@ and 3.1 applies). The inductive step combines the exact sequence of pointed sets
 1 → K₁^G(A) → K₁^G(A[x]) × K₁^G(A[x⁻¹]) → K₁^G(A[x, x⁻¹]), for every commutative ring A over which
 G has isotropic rank at least two at every maximal ideal (Stavrova 2014, Theorem 1.1; Suslin 1977,
 Theorem 5.1, for GLₙ, n ≥ 3; Abe 1983, Theorem 2.16, for Chevalley groups outside the types above),
-with K₁^G(k) ≅ K₁^G(k(x)) for simply connected semisimple G (Gille 2007, Théorème 5.8).
+with K₁^G(k) ≅ K₁^G(k(x)) for simply connected semisimple G (Stavrova 2014, §1; Gille 2007,
+Théorème 5.8, states it for G simply connected, absolutely almost simple and isotropic).
 
 **Checks.**
 
@@ -1069,7 +1070,7 @@ Abe's special submodules in place of a single ideal for multiply laced Φ.
 Type A, in GLₙ: for commutative R and n ≥ 3, for every subgroup H ⊆ GLₙ(R) normalized by Eₙ(R) there
 is a unique ideal I with Eₙ(R, I) ⊆ H ⊆ Cₙ(R, I), and conversely every subgroup between Eₙ(R, I) and
 Cₙ(R, I) is normalized by Eₙ(R), because ⁅Eₙ(R), Cₙ(R, I)⁆ ⊆ Eₙ(R, I) (Vaserstein 1981; Bass 1964,
-Theorem 4.2(e), in the stable range; Wilson 1972 for n ≥ 4). It follows from the general statement
+Theorem 4.2(d) and (e), in the stable range; Wilson 1972 for n ≥ 4). It follows from the general statement
 for SLₙ, simply laced, since Cₙ(R, I) ∩ SLₙ(R) is C(R, I) for SLₙ and the diagonal torus of GLₙ
 normalizes Eₙ(R, I).
 
@@ -1424,18 +1425,21 @@ smooth G, and K_m smooth, connected and unipotent over a field), used in 4.1 and
 - P. M. Cohn, *On the structure of the GL₂ of a ring*, Publ. Math. IHÉS 30 (1966), 5–53, §§6–7.
 - N. Iwahori and H. Matsumoto, *On some Bruhat decomposition and the structure of the Hecke rings of
   p-adic Chevalley groups*, Publ. Math. IHÉS 25 (1965), 5–48, §2.
-- P. Gille, *Le problème de Kneser–Tits*, Séminaire Bourbaki 983 (2007), Théorème 5.8.
+- P. Gille, *Le problème de Kneser–Tits*, Séminaire Bourbaki, Exp. 983 (2007), Astérisque 326
+  (2009), 39–82, Théorème 5.8.
 - E. Kulikova and A. Stavrova, *Centralizer of the elementary subgroup of an isotropic reductive
-  group*, Vestnik St. Petersburg Univ. Math. 46 (2013), no. 1, 22–28, Theorem 1.
+  group*, Vestnik St. Petersburg Univ. Math. 46 (2013), no. 1, 22–28, Theorem 1 (as stated in Stavrova–Stepanov,
+  Theorem 4.2).
 - W. Klingenberg, *Lineare Gruppen über lokalen Ringen*, Amer. J. Math. 83 (1961), 137–153.
 - A. Luzgarev and A. Stavrova, *Elementary subgroup of an isotropic reductive group is perfect*,
-  St. Petersburg Math. J. 23 (2012), no. 5, 881–890, Theorem 1.
+  St. Petersburg Math. J. 23 (2012), no. 5, 881–890, Theorem 1 (as stated in Stavrova–Stepanov,
+  Theorem 4.3).
 - B. Margaux, *The structure of the group G(k[t]): variations on a theme of Soulé*, Algebra Number
   Theory 3 (2009), 393–409.
 - G. D. Mostow, *Fully reducible subgroups of algebraic groups*, Amer. J. Math. 78 (1956), 200–221.
 - V. Petrov and A. Stavrova, *Elementary subgroups in isotropic reductive groups*, St. Petersburg
   Math. J. 20 (2009), no. 4, 625–644 (Russian original Algebra i Analiz 20 (2008), no. 4),
-  Theorem 1.
+  Theorem 1 (as stated in Stavrova–Stepanov, Theorem 4.1).
 - C. Soulé, *Chevalley groups over polynomial rings*, in *Homological Group Theory (Durham, 1977)*,
   LMS Lecture Note Ser. 36, CUP, 1979, 359–367.
 - A. Stavrova, *Homotopy invariance of non-stable K₁-functors*, J. K-Theory 13 (2014);
@@ -1444,15 +1448,17 @@ smooth G, and K_m smooth, connected and unipotent over a field), used in 4.1 and
   arXiv:1801.08748: Theorem 1.1; §4, Theorems 4.1–4.3 (restating Petrov–Stavrova, Kulikova–Stavrova
   and Luzgarev–Stavrova) (numbering of arXiv v2).
 - A. Stepanov, *Structure of Chevalley groups over rings via universal localization*, J. Algebra 450
-  (2016), 522–548; arXiv:1303.6082: Lemma 4.3, Corollary 4.4, Proposition 5.1, §3.
+  (2016), 522–548; arXiv:1303.6082: Lemma 4.3, Corollary 4.4, Proposition 5.1, §3 (numbering of
+  arXiv v5).
 - A. A. Suslin, *On the structure of the special linear group over polynomial rings*, Izv. Akad. Nauk
-  SSSR Ser. Mat. 41 (1977), 235–252; English translation Math. USSR Izv. 11 (1977), 221–238, §1 and
-  Theorem 5.1 (as recorded in Stavrova 2014, §1).
+  SSSR Ser. Mat. 41 (1977), 235–252; English translation Math. USSR Izv. 11 (1977), 221–238: §1
+  (Corollaries 1.2 and 1.4, Lemma 1.3) and Theorem 5.1 (numbering of the Russian original).
 - G. Taddei, *Normalité des groupes élémentaires dans les groupes de Chevalley sur un anneau*, in
   *Applications of algebraic K-theory to algebraic geometry and number theory*, Contemp. Math. 55,
   Part II, AMS, 1986, 693–710.
 - M. van der Put and M. F. Singer, *Galois Theory of Linear Differential Equations*, Grundlehren der
-  Mathematischen Wissenschaften 328, Springer, 2003, Theorem 4.29.
+  Mathematischen Wissenschaften 328, Springer, 2003, Theorem 4.29 (as restated in
+  Biswas–Gupta–Mj–Whang, §2.1).
 - L. N. Vaserstein, *On the normal subgroups of GLₙ over a ring*, in *Algebraic K-Theory, Evanston
   1980*, Lecture Notes in Math. 854, Springer, 1981, 456–465.
 - L. N. Vaserstein, *On normal subgroups of Chevalley groups over commutative rings*, Tôhoku Math. J.
