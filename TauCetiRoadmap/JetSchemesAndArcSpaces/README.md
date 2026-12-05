@@ -968,7 +968,7 @@ Not owned here:
   affine `G` over a field of characteristic zero; 5.1–5.2 here prove these for all group schemes
   over every base.
 - Elementary generation of the groups of points `SL_n(k[u]/(u^N)) = (J_{N−1} SL_n)(k)` as matrix
-  groups (ElementaryGenerationOverLocalRings, Layer 4).
+  groups (ElementarySubgroupsOfChevalleyGroups, Layer 4, for every Chevalley group).
 - Discrepancies of divisors over a normal variety, of pairs, klt and lc pairs, and multiplier ideals
   of pairs (MultiplierIdealsOfPairsAndPointSeparation §§9.10a–9.10b); 7.4 builds its Gorenstein
   vocabulary on §9.10a.
