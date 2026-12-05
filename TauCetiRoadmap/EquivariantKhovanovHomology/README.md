@@ -555,7 +555,7 @@ the sign disappears. Closed surfaces with `χ ≠ 0` act by maps of nonzero degr
 genus-three surface movie by `±2(h² + 4t)`.
 
 The removal of the sign ambiguity is the
-Gl2LinkHomologyFunctoriality roadmap's, through the `gl₂` foams of Foams; nothing in this
+Gl2LinkHomologyFunctoriality roadmap's (open PR 3771), through the `gl₂` foams of Foams; nothing in this
 roadmap uses it.
 
 *Needs:* §4.1; KhovanovHomology §§7.1, 7.5, 7.7, 7.8, 7.9; Mathlib `HomotopyCategory`,
@@ -897,8 +897,8 @@ and Lee's thinness theorem for alternating diagrams (Layer 7).
 GeometricTopology assigns "the Lee deformation of Khovanov homology and Rasmussen's invariant" to
 "GeometricTopology, Part II" (GeometricTopology, Scope and ownership, the bullet on
 GeometricTopology, Part II; and §6.3, "its proof consumes the Rasmussen invariant, which is
-GeometricTopology, Part II's, built on KhovanovHomology"). The GeometricTopologyPartII roadmap does
-not cover that material; this roadmap owns Lee homology and Rasmussen's invariant, and supplies
+GeometricTopology, Part II's, built on KhovanovHomology"). The GeometricTopologyPartII roadmap
+(open PR 3784) leaves that material here; this roadmap owns Lee homology and Rasmussen's invariant, and supplies
 GeometricTopology §6.3 the invariant `rasmussenInvariant ℚ` with its slice-genus bound. The
 applications named in the same passage, the Conway knot (Piccirillo, *The Conway knot is not
 slice*, Proposition 1.4 and Theorem 1.5) and the zero-shake-genus examples, combine `s` with the
@@ -926,8 +926,8 @@ knot cobordisms with the cobordism distance, concordance and the slice genus.
   closed evaluation (§1.3), the nilvalent state spaces (§2.12) and the Bar-Natan monoidal
   2-categories `BN_A` (§4.2); §3.2 here takes hom-categories of `BN_A` and builds the functor from
   KhovanovHomology's formal category into them.
-- The Gl2LinkHomologyFunctoriality roadmap owns sign-fixed `gl₂` functoriality; Layer 4 here is
-  the projective functor only.
+- The Gl2LinkHomologyFunctoriality roadmap (open PR 3771) owns sign-fixed `gl₂` functoriality and
+  the `gl₂` theory with its `T`-family over `R[T]`; Layer 4 here is the projective functor only.
 - [SpectralSequencesAndConvergence](../SpectralSequencesAndConvergence/README.md) owns the spectral
   sequence of a filtered complex and its convergence (Layers 3 and 5).
 - [GeometricTopology](../GeometricTopology/README.md) owns the concordance group, the slice genus
@@ -939,6 +939,18 @@ knot cobordisms with the cobordism distance, concordance and the slice genus.
   consumes; §7.5 here is an independent proof through `s`.
 - The identification of `ℤ[h, t]` and `A_U` with the `U(2)`-equivariant cohomology of a point and of
   `CP¹` is equivariant topology and is not a target here; the roadmap uses the algebraic objects.
+
+**Downstream consumers.**
+
+- The KhovanovArcAlgebras roadmap (open PR 3776) builds its arc algebras over the Frobenius
+  extensions of Layer 1 (§1.1, the changes of variable and scalar twists of §§1.3–1.4, the gradings
+  of §1.5) and the circle tensors of §2.1, and cites the closed evaluation of §3.1 for the
+  Frobenius normal form of saddle sequences.
+- The SkeinLasagnaModules roadmap (open PR 3777) uses Lee's theorem and the generators `[s_o]`
+  (§5.3), their behaviour under cobordisms (§5.4) and Rasmussen's invariant (Layer 7) for its Lee
+  lasagna invariants.
+- The GeometricTopologyPartII roadmap (open PR 3784) uses the slice-genus bound (§7.4) and the
+  positive-knot formula (§7.5) in its Layer 12.3, the trace-embedding applications.
 
 ## Exact supplier contracts
 
@@ -1016,10 +1028,10 @@ functoriality), §5.3 (convergence under cohomological boundedness).
 Layer 6.1 (the concordance group, slice genus, `g_s ≤ g`), §4.3 (Seifert's algorithm and the genus
 of its surface), §4.11 (the braid presentation of `T(p, q)`).
 
-### From sibling roadmaps
+### From Gl2LinkHomologyFunctoriality (open PR 3771)
 
-The Gl2LinkHomologyFunctoriality roadmap (sign-fixed functoriality) is cited for the boundary of
-Layer 4 only; no target here consumes it.
+Sign-fixed functoriality (its Layers 5, 6 and 8) is cited for the boundary of Layer 4 only; no target here
+consumes it.
 
 ## References
 
