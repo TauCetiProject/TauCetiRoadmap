@@ -33,12 +33,12 @@ finite ℚ_p-dimension nor a chosen additional coefficient field.
 * The existence of Kummer charts (2.4 (b)): it needs `A_inf` with its Frobenius and its Galois
   action, and the charts of 2.1.
 * The rank of the crystalline cocycles (4.2 (a)): it needs `B_max`, the group `Z_f(T)` and the
-  Hodge–Tate jumps of 3.1, and the Bloch–Kato dimension formula of PadicHodgeRegulators §1.5.
+  Hodge–Tate jumps of 3.1.
 * The frame theorem for a period matrix (5.4), the radius lemma (5.5) and the frame theorem for
   Breuil–Kisin modules (5.8): they need `B⁺`, `A_max`, the Kummer frame and the ring `S_B` of a
-  chart (2.1), and the modules `M(L)` and `N(L)` of 5.6, `N(L)` being the Breuil–Kisin module
-  of Kisin's functor (FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.16) for that frame,
-  placed in `W(ℂ_p^♭) ⊗ L` through the embedding without Frobenius twist.
+  chart (2.1), and the modules `M(L)` and `N(L)` of 5.6, `N(L)` being a lattice of finite
+  `E`-height (FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.2, after a twist of the
+  Frobenius) in the étale `φ`-module (§R07.4.5) of `L` over the Kummer tower of that frame.
 * The limit theorem (6.2 (c)) and the local conditions at limits of traces (6.4): they need
   the auxiliary `B_max`-admissibility predicates of §3.1 and, for 6.4, the local conditions of
   GaloisRepresentationsOfUnitaryEigenforms §1.3.
