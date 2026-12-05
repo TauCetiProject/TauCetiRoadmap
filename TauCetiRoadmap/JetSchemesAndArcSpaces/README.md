@@ -803,10 +803,12 @@ For `Y` smooth of dimension `n` over `k`, a cylinder is `C = π_m^{-1}(B)` with
 
 For an arbitrary variety `X` of dimension `n`, a cylinder is `C = π_m^{-1}(B) ⊆ J_∞(X)` with
 `B ⊂ J_m(X)` constructible. For `e ≥ 0` let `J_∞(X)^{(e)} = Cont^e(Jac_X)` (7.2's notation, with
-`Jac_X = Fitt_n(Ω_X)`). Prove that there is `c ≥ 1` such that for `m ≥ ce` the truncation
+`Jac_X = Fitt_n(Ω_X)`). Prove that for `m ≥ e` the truncation
 `π_{m+1}(J_∞(X)) → π_m(J_∞(X))` is a piecewise trivial fibration with fibre `𝔸^n` over
-`π_m(J_∞(X)^{(e)})` (Denef–Loeser, Lemma 4.1), and define
-`codim C = min_e ((m+1)n − dim π_m(C ∩ J_∞(X)^{(e)}))`, each term computed for `m ≥ ce`, with
+`π_m(J_∞(X)^{(e)})` (Ein–Mustaţă 2009, Proposition 4.1; the original form, for the arcs whose
+`e`-jets do not lie in `J_e(X_sing)` and `m ≥ ce` for a constant `c`, is Denef–Loeser, Lemma 4.1),
+and define
+`codim C = min_e ((m+1)n − dim π_m(C ∩ J_∞(X)^{(e)}))`, each term computed for `m ≥ e`, with
 `codim C = ∞` iff `C ⊆ J_∞(X_sing)` (Ein–Mustaţă–Yasuda, §2). For smooth `X` this is the first
 definition.
 
@@ -884,8 +886,10 @@ for `𝔞 = 𝒪_X(−D)` with `D` an effective Cartier divisor, `a(E; X, 𝔞^c
 notions below extend §9.10a's klt and lc pairs. Define the **log canonical threshold**
 `lct(X, 𝔞) = sup {c ≥ 0 : a(E; X, 𝔞^c) ≥ 0 for all E}` and, for a closed `W ⊊ X`, the **minimal
 log discrepancy** `mld(W; X, 𝔞^c) = inf {a(E; X, 𝔞^c) : c_X(E) ⊆ W}`, with the convention
-`mld = −∞` when some value is negative and `dim X ≥ 2` (Ein–Mustaţă–Yasuda, Definition 1.1;
-Ishii 2013, Definition 3.1). Prove that both are computed on a log resolution of `(X, 𝔞 · I_W)`
+`mld = −∞` whenever the infimum is negative (Ein–Mustaţă–Yasuda, Definition 1.1; for `dim X ≥ 2`
+this is automatic, Ein–Mustaţă–Yasuda, Proposition 1.3 (iii), and for `dim X = 1` it is a
+convention, Ishii 2013, Definition 3.1 and Remark 3.2; Ein–Ishii, Definitions 2.6 and 2.7). Prove
+that both are computed on a log resolution of `(X, 𝔞 · I_W)`
 (ResolutionOfSingularitiesCharacteristicZero §§5.1–5.2), through §9.10a (b) there.
 
 **Mather and Mather–Jacobian discrepancies.** For an arbitrary variety `X` of dimension `n` and a
@@ -933,7 +937,8 @@ Prove **Grauert–Riemenschneider vanishing**: `R^i g_* ω_Y = 0` for `i > 0` an
 resolution, by compactifying and applying AlgebraicModuliForArithmeticGeometry §9.10
 `algebraicAdjointVanishing` to a relatively ample divisor, with Serre vanishing and the Leray
 spectral sequence. Prove **Elkik's theorem** in the form: a normal Gorenstein variety has rational
-singularities iff it has canonical singularities (Kollár–Mori, Corollary 5.24). For
+singularities iff it has canonical singularities (Elkik, Flenner; Kollár–Mori, Corollary 5.24, as
+cited in Mustaţă 2001, Remark 2.2). For
 `⇒`, rational singularities give `g_*ω_Y = ω_X` by duality, so `K_{Y/X} ≥ 0`; for `⇐`,
 `K_{Y/X} ≥ 0` gives `g_*ω_Y = ω_X`, Grauert–Riemenschneider gives `Rg_*ω_Y = ω_X`, and Grothendieck
 duality on the Cohen–Macaulay `X` gives `Rg_*𝒪_Y = 𝒪_X`. Under Grauert–Riemenschneider vanishing,
@@ -988,7 +993,7 @@ codimensions by `ord(K_{Y′/Y})`, giving
   point.
 - `Y = 𝔸²`, `𝔞 = (y² − x³)`: `dim J_m(Z) ≤ (m+1)(2 − 5/6)` for all `m` with equality for
   `m + 1 ∈ 6ℕ`, giving `lct = 5/6`.
-- Monomial ideals: `lct` of `(x^a, y^b)` on `𝔸²` is `1/a + 1/b` (Mustaţă 2002, last section).
+- Monomial ideals: `lct` of `(x^a, y^b)` on `𝔸²` is `1/a + 1/b` (Mustaţă 2002, Proposition 4.10).
 
 ### 7.6 Mather–Jacobian discrepancies of arbitrary varieties via arcs
 
@@ -1001,7 +1006,8 @@ and `W ⊊ X` closed. Prove:
   The key input: for a divisorial valuation `q·val_E` over `X`, the closure of the arcs with that
   valuation is an irreducible cylinder of codimension `q(k̂_E + 1)` (Ishii 2013, Proposition 2.13,
   from de Fernex–Ein–Ishii), proved from 7.3 by the triangular form of jets.
-- **Inversion of adjunction** (de Fernex–Docampo, Theorem 4.10; Ishii 2013, Proposition 3.10;
+- **Inversion of adjunction** (de Fernex–Docampo, Theorem 4.10 for `dim X ≥ 2`, Remark 4.12 for
+  curves; Ishii 2013, Proposition 3.10;
   Ein–Ishii, Proposition 2.9): if `X ⊂ A` is a closed subvariety of codimension `e` of a smooth
   variety `A`, `𝔞̃` an ideal on `A` with `𝔞 = 𝔞̃ 𝒪_X` nonzero, and `W ⊊ X` closed, then
   `mld_MJ(W; X, 𝔞^c) = mld(W; A, 𝔞̃^c · I_X^e)`.
@@ -1024,9 +1030,9 @@ proof of Theorem 4.10, Claim 4.11, using Ein–Mustaţă 2009, Lemmas 8.3 and 8.
 
 **Corollary (local complete intersections).** For `X` a normal local complete intersection variety
 of dimension `n` and `W ⊊ X` closed, `mld(W; X) = inf_m ((m+1)n − dim π_{m,0}^{-1}(W))`, since
-`mld = mld_MJ` by 7.4 (Ein–Mustaţă 2004, Corollary 3.2; Ein–Mustaţă 2009, Theorems 7.4 and 7.9; both
-stated for uncountable `k`, and both sides of the formula are unchanged by an extension of the
-algebraically closed base field).
+`mld = mld_MJ` by 7.4 (Ein–Mustaţă 2004, Corollary 3.2; Ein–Mustaţă 2009, Theorems 7.4 and 7.9;
+stated over `ℂ` and over uncountable `k` respectively, and both sides of the formula are unchanged
+by an extension of the algebraically closed base field).
 
 *Needs:* 6.3, 7.1–7.5.
 
@@ -1222,42 +1228,47 @@ Not owned here:
 - P. Vojta, *Jets via Hasse–Schmidt derivations*, in Diophantine Geometry, CRM Series 4, Edizioni
   della Normale, Pisa (2007), 335–361; arXiv:math/0407113, numbered as in its version 3.
   Definition 1.1, Lemma 1.7 (0.2); Definition 1.3, Proposition 1.6, Corollary 1.8, (1.4), (1.5.1)
-  (1.1, 1.5, 2.1); Lemmas 3.3, 3.4, 4.2, Theorem 3.6, Corollary 5.3 (1.3, 3.2); Lemmas 5.5, 5.7 (1.2);
+  (1.1, 1.5, 2.1); Remark 1.5 (1.4); Lemmas 3.3, 3.4, 4.2, Theorem 3.6, Corollary 5.3 (1.3, 3.2);
+  Lemmas 5.5, 5.7 (1.2);
   Proposition 5.1 (3.1); Theorems 4.3, 4.5 and Proposition 4.6, jet schemes of an arbitrary morphism
   of schemes (4.1); Propositions 5.6, 5.8–5.10 and Corollary 5.11 (3.3, 4.2, 4.3).
 - M. Mustaţă, *Jet schemes of locally complete intersection canonical singularities*, with an
   appendix by D. Eisenbud and E. Frenkel, Invent. Math. 145 (2001), 397–424; arXiv:math/0008002,
-  numbered as in its version 5. Lemma 1.2 (2.3); Propositions 1.4–1.7, dimension criteria for jet
+  numbered as in its version 5. Lemma 1.2 (2.3); Remark 2.2 (7.4); Propositions 1.4–1.7, dimension
+  criteria for jet
   schemes of lci varieties (6.3); Theorems 0.1 and 3.3 (7.7).
 - M. Mustaţă, *Singularities of pairs via jet schemes*, J. Amer. Math. Soc. 15 (2002), 599–615;
   arXiv:math/0102201, numbered as in its version 1. Theorem 0.1, Corollary 0.2, Theorem 3.1 and
   Corollary 3.4: log canonical and klt pairs and log canonical thresholds on smooth varieties via
-  dimensions of jet schemes (7.5).
+  dimensions of jet schemes (7.5); Proposition 4.10, monomial ideals (7.5).
 - L. Ein, M. Mustaţă, T. Yasuda, *Jet schemes, log discrepancies and inversion of adjunction*,
   Invent. Math. 153 (2003), 519–535; arXiv:math/0209392, numbered as in its version 3.
-  Definition 1.1 (7.4); §2, codimension of cylinders on singular varieties (7.1); Corollary 2.5 and
+  Definition 1.1 and Proposition 1.3 (iii) (7.4); §2, codimension of cylinders on singular varieties
+  (7.1); Corollary 2.5 and
   Theorem 2.6, minimal log discrepancies via contact loci (7.5).
 - T. de Fernex, R. Docampo, *Jacobian discrepancies and rational singularities*, J. Eur. Math. Soc.
   16 (2014), 165–199; arXiv:1106.2172, numbered as in its version 5. Definition 3.1, Remark 3.2,
   Propositions 3.3–3.4 and Corollary 3.5, Mather and Jacobian discrepancies (7.4); Definitions 4.1
-  and 4.3, Remarks 4.2 and 4.4 (7.4); Proposition 4.9 and Theorem 4.10 with Claim 4.11, inversion of
-  adjunction (7.6).
+  and 4.3, Remarks 4.2 and 4.4 (7.4); Proposition 4.9 and Theorem 4.10 with Claim 4.11 and
+  Remark 4.12, inversion of adjunction (7.6).
 - S. Ishii, *Mather discrepancy and the arc spaces*, Ann. Inst. Fourier 63 (2013), 89–111;
-  arXiv:1106.0345, numbered as in its version 2. Definitions 3.1 and 3.3 (7.4); Proposition 2.13
+  arXiv:1106.0345, numbered as in its version 2. Definitions 3.1 and 3.3, Remark 3.2 (7.4);
+  Proposition 2.13
   (7.6); Propositions 3.5 and 3.7, Mather invariants via contact loci (7.6); Corollary 3.6 (7.5);
   Proposition 3.10, inversion of adjunction (7.6).
 - L. Ein, S. Ishii, *Singularities with respect to Mather–Jacobian discrepancies*, in Commutative
   Algebra and Noncommutative Algebraic Geometry II, MSRI Publ. 68, Cambridge Univ. Press (2015),
-  125–168; arXiv:1310.6882, numbered as in its version 1. Definitions 2.1, 2.3, 2.7 and Remarks 2.4,
-  2.5 (7.4); Propositions 2.9 and 2.13, inversion of adjunction and the jet formula (7.6);
-  Proposition 3.1 (7.7).
+  125–168; arXiv:1310.6882, numbered as in its version 1. Definitions 2.1, 2.3, 2.6, 2.7 and
+  Remarks 2.4, 2.5 (7.4); Propositions 2.9 and 2.13, inversion of adjunction and the jet formula
+  (7.6); Proposition 3.1 (7.7).
 - L. Ein, M. Mustaţă, *Inversion of adjunction for local complete intersection varieties*, Amer. J.
   Math. 126 (2004), 1355–1365; arXiv:math/0301164, numbered as in its version 2. Corollary 3.2,
   reducing minimal log discrepancies of lci varieties to a smooth ambient variety (7.6); Theorem 1.3
   and Remark 3.3 (7.7).
 - L. Ein, M. Mustaţă, *Jet schemes and singularities*, in Algebraic Geometry Seattle 2005, Proc.
   Sympos. Pure Math. 80.2, AMS (2009), 505–546; arXiv:math/0612862, numbered as in its version 2.
-  Survey over an algebraically closed field: Corollary 2.11 (4.3), (3.1) (4.4), Lemma 6.1 and
+  Survey over an algebraically closed field: Corollary 2.11 (4.3), (3.1) (4.4), Proposition 4.1
+  (7.1), Lemma 6.1 and
   Theorem 6.2 (7.3), §7 with Theorems 7.4 and 7.9 (7.5, 7.6), Corollary 9.3 and Remark 9.6 (7.4),
   Lemmas 8.3 and 8.4 (7.6).
 - L. Ein, R. Lazarsfeld, M. Mustaţă, *Contact loci in arc spaces*, Compos. Math. 140 (2004),
@@ -1268,5 +1279,5 @@ Not owned here:
   the fibre lemma (7.3); Lemma 4.1, the stable fibration of truncations over `Cont^e(Jac_X)` (7.1).
 - J. Kollár, S. Mori, *Birational Geometry of Algebraic Varieties*, Cambridge Tracts in Math. 134
   (1998). Corollary 5.24: a normal Gorenstein variety has rational singularities iff it has canonical
-  singularities (7.4).
+  singularities (7.4), as cited in Mustaţă 2001, Remark 2.2.
 - [Stacks], Lemma 09CC: Koszul regularity in local rings (6.2).
