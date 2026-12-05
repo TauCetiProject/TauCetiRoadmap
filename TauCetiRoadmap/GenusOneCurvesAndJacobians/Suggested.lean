@@ -18,20 +18,30 @@ and ArithmeticStatisticsPartII §1.5. `ratFuncMapDegree` and `HasWeightAtMost` a
 the definitions of the EllipticSurfacesAndUniruledness roadmap (Convention 10 and §3.2), and
 `IsMinimalShortData` states the minimality of its Convention 9 for short data.
 
+The general theory of genus-one models of degrees 1 to 5 enters here through its explicit
+algebraic shadow: the Jacobian curve `E⟨c₄, c₆⟩` (README Convention 5) with its discriminant, the
+generalized binary quartics `(P, Q)` (README Convention 2) with their integral `a`-invariants
+(README §2.5), whose `c₄`, `c₆`, `Δ` specialize at `P = 0` to `2⁴I`, `2⁵J`, `2⁴Δ(g)`, and the
+binary-quartic corollaries of Layers 2, 3, 5 and 6.
+
 The following headline theorems are not statable at the pins, and nothing is stated in their
 place here:
 
-* Weil's theorem `jacobian C_g ≅ E_{I(g),J(g)}` (README §2.5), and the same Jacobian formula for
-  plane cubics and quadric intersections (README §§4.2, 4.4): the Jacobian of a curve without a
-  rational point (SchemeAndStackFoundations §3.6) and the curve `C_g` as a scheme
-  (HyperellipticCurves Layer 0) are not in the pinned libraries. Their explicit content on points
-  is stated below: the covering map lands on `E_{I,J}`, is the doubling map on the linear-factor
-  form, and maps the rational points of `C_g` onto the coset of `2E(K)` cut out by the cubic
-  invariant.
-* The identification of the Jacobian fibration of a quartic family with the Jacobian elliptic
-  surface of its minimal Weierstrass data (README §6.3): Jacobian elliptic surfaces over `ℙ¹` and
-  regular minimal models of genus-one fibrations are not in the pinned libraries. The minimal
-  data themselves are stated below.
+* The Jacobian theorem `jacobian C_Φ ≅ E_Φ` for models of degree `n ≤ 5` (README §§2.4–2.6),
+  including Weil's formula for binary quartics: the Jacobian of a curve without a rational point
+  (SchemeAndStackFoundations §3.6) and the curves `C_Φ` as schemes are not in the pinned
+  libraries. For binary quartics, the explicit content on points is stated below: the covering
+  map lands on `E_{I,J}`, is the doubling map on the linear-factor form, and maps the rational
+  points of `C_g` onto the coset of `2E(K)` cut out by the cubic invariant.
+* The invariants `c₄`, `c₆` of ternary cubics, quadric intersections and Pfaffian models as
+  polynomials (README §1.3), the bijection between models with fixed invariants and `ker Ob_n`
+  (README §4.3), and the minimisation theorems (README Layer 7): Pfaffians, the Brauer group of a
+  field with its obstruction map, and minimal models of genus-one curves are not in the pinned
+  libraries.
+* The identification of the Jacobian fibration of a family with the Jacobian elliptic surface of
+  its minimal Weierstrass data (README §6.3): Jacobian elliptic surfaces over `ℙ¹` and regular
+  minimal models of genus-one fibrations are not in the pinned libraries. The minimal data
+  themselves are stated below.
 -/
 
 noncomputable section
@@ -129,6 +139,68 @@ def coveringY {K : Type*} [Field K] (g : BinaryQuartic K) (x y z : K) : K :=
 
 /-! ## Layer 0: the Jacobian curve and its invariants -/
 
+/-- The Jacobian curve `E⟨c₄, c₆⟩ : Y² = X³ − 27 c₄ X − 54 c₆` (README Convention 5). -/
+abbrev jacobianCurve {R : Type*} [CommRing R] (c₄ c₆ : R) : WeierstrassCurve R :=
+  WeierstrassCurve.shortCurve (-27 * c₄) (-54 * c₆)
+
+/-- The discriminant of `E⟨c₄, c₆⟩` is `2⁶ 3⁹ (c₄³ − c₆²)`, that is `6¹² Δ` when
+`c₄³ − c₆² = 1728 Δ` (README §0.1). -/
+example {R : Type*} [CommRing R] (c₄ c₆ : R) :
+    (jacobianCurve c₄ c₆).Δ = 2 ^ 6 * 3 ^ 9 * (c₄ ^ 3 - c₆ ^ 2) := by
+  simp only [jacobianCurve, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
+    WeierstrassCurve.b₆, WeierstrassCurve.b₈, WeierstrassCurve.shortCurve]
+  ring
+
+/-- For a binary quartic, `E_{(0,g)} = E⟨2⁴I, 2⁵J⟩` is `E_{16I,64J}` (README Convention 5). -/
+example {R : Type*} [CommRing R] (I J : R) :
+    jacobianCurve (16 * I) (32 * J) = curveIJ (16 * I) (64 * J) := by
+  simp only [jacobianCurve, curveIJ, WeierstrassCurve.shortCurve]
+  congr 1; ring
+
+/-- A generalized binary quartic `y² + P(x, z) y = Q(x, z)`, a genus-one model of degree 2
+(README Convention 2): `P = l x² + m xz + n z²` and `Q = a x⁴ + b x³z + c x²z² + d xz³ + e z⁴`. -/
+structure GenBinaryQuartic (R : Type*) where
+  /-- The coefficients `(l, m, n)` of `P`. -/
+  P : Fin 3 → R
+  /-- The coefficients `(a, b, c, d, e)` of `Q`. -/
+  Q : BinaryQuartic R
+
+namespace GenBinaryQuartic
+
+variable {R : Type*} [CommRing R]
+
+/-- The Weierstrass curve of `a`-invariants of a generalized binary quartic (README §2.5),
+following Cremona–Fisher–Stoll; its `c₄`, `c₆` are the invariants of the model. -/
+def aCurve (φ : GenBinaryQuartic R) : WeierstrassCurve R :=
+  let l := φ.P 0; let m := φ.P 1; let n := φ.P 2
+  let a := φ.Q 0; let b := φ.Q 1; let c := φ.Q 2; let d := φ.Q 3; let e := φ.Q 4
+  { a₁ := m
+    a₂ := c - l * n
+    a₃ := l * d + n * b
+    a₄ := -4 * a * e + b * d - (l ^ 2 * e + l * n * c + n ^ 2 * a)
+    a₆ := -4 * a * c * e + a * d ^ 2 + b ^ 2 * e -
+      (l ^ 2 * c * e + m ^ 2 * a * e + n ^ 2 * a * c + l * n * b * d) + l * m * b * e +
+        m * n * a * d }
+
+/-- At `P = 0` the invariants are `c₄ = 2⁴ I` and `c₆ = 2⁵ J` (README §1.3). -/
+example (g : BinaryQuartic R) : (aCurve ⟨0, g⟩).c₄ = 16 * invI g := by
+  simp only [aCurve, WeierstrassCurve.c₄, WeierstrassCurve.b₂, WeierstrassCurve.b₄, invI,
+    Pi.zero_apply]
+  ring
+
+example (g : BinaryQuartic R) : (aCurve ⟨0, g⟩).c₆ = 32 * invJ g := by
+  simp only [aCurve, WeierstrassCurve.c₆, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
+    WeierstrassCurve.b₆, invJ, Pi.zero_apply]
+  ring
+
+/-- At `P = 0` the discriminant is `Δ(0, g) = 2⁴ Δ(g)` (README Convention 4). -/
+example (g : BinaryQuartic R) : (aCurve ⟨0, g⟩).Δ = 16 * disc g := by
+  simp only [aCurve, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
+    WeierstrassCurve.b₆, WeierstrassCurve.b₈, disc, Pi.zero_apply]
+  ring
+
+end GenBinaryQuartic
+
 /-- The discriminant of `E_{I(g),J(g)}` is `2⁴ 3¹² Δ(g)`, over every commutative ring. -/
 example {R : Type*} [CommRing R] (g : BinaryQuartic R) :
     (curveIJ (invI g) (invJ g)).Δ = 2 ^ 4 * 3 ^ 12 * disc g := by
@@ -144,9 +216,9 @@ theorem j_curveIJ {K : Type*} [Field K] (g : BinaryQuartic K)
       (curveIJ (invI g) (invJ g)).j = 256 * invI g ^ 3 / disc g := by
   sorry
 
-/-! ## Layer 2: Weil's theorem -/
+/-! ## Layer 3: the 2-covering of a binary quartic -/
 
-/-- **The covering map is the doubling map on the linear-factor form** (README §2.3): at the point
+/-- **The covering map is the doubling map on the linear-factor form** (README §3.4): at the point
 `(X : 1 : z)` of `C_{q_O}` with `z ≠ 0`, whose image under `φ_O` is the point `(9X, 27z)` of
 `E_{I,J}`, the covering map `π_{q_O}` is the point `2·(9X, 27z)`. On points this fixes the sign
 that the `X`-coordinate alone leaves open (`[−2] ∘ φ_O` has the same `X`-coordinate). -/
@@ -158,16 +230,14 @@ theorem covering_linearFactorForm_eq_two_smul {K : Type*} [Field K] (h2 : (2 : K
       2 • WeierstrassCurve.Affine.Point.some (W' := (curveIJ I J).toAffine) (9 * X) (27 * z) h' := by
   sorry
 
-/-! ## Layer 3: the 2-covering -/
-
-/-- **The covering map lands on `E_{I,J}`** (README §3.1): an affine point of `C_g` with `z ≠ 0`
+/-- **The covering map lands on `E_{I,J}`** (README §§3.3–3.4): an affine point of `C_g` with `z ≠ 0`
 maps to an affine point of `E_{I(g),J(g)}`. -/
 theorem covering_equation {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (g : BinaryQuartic K)
     {x y z : K} (hz : z ≠ 0) (hC : z ^ 2 = eval g x y) :
     (curveIJ (invI g) (invJ g)).toAffine.Equation (coveringX g x y z) (coveringY g x y z) := by
   sorry
 
-/-- **The image of the rational points is a coset of `2E(K)`** (README §3.2): for a `K`-soluble
+/-- **The image of the rational points is a coset of `2E(K)`** (README §§3.1, 3.5): for a `K`-soluble
 binary quartic g with `Δ(g) ≠ 0`, the points `π_g(x : y : z)` for `(x : y : z) ∈ C_g(K)` (the
 points with `z = 0` mapping to `O`) form a single coset `P₀ + 2E(K)` in `E_{I(g),J(g)}(K)`. -/
 theorem covering_image_eq_coset {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
@@ -189,7 +259,7 @@ def irrationalCovariant {K : Type*} [Field K] (g : BinaryQuartic K) (x y : K) :
   algebraMap K _ (g₄ g x y / 3) -
     algebraMap K _ (4 * eval g x y / 9) * AdjoinRoot.root (curveIJ (invI g) (invJ g)).toAffine.f
 
-/-- **The coset is cut out by the cubic invariant** (README §3.2): for a `K`-soluble binary
+/-- **The coset is cut out by the cubic invariant** (README §3.5): for a `K`-soluble binary
 quartic g with `E_{I(g),J(g)}` elliptic and a point `(x₀, y₀)` at which the irrational covariant
 is a unit, the image `π_g(C_g(K))` is the fibre of Tau Ceti's descent map
 `WeierstrassCurve.Affine.μ` over the square class `z(g)` of `G_g(x₀, y₀)`. -/
@@ -204,7 +274,7 @@ theorem covering_image_eq_μ_fibre {K : Type*} [Field K] (g : BinaryQuartic K)
           (Multiplicative.ofAdd P) = QuotientGroup.mk hu.unit} := by
   sorry
 
-/-! ## Layer 5: quartic families and their j-maps -/
+/-! ## Layer 5: families of models and their j-maps -/
 
 /-- The degree of a rational function as a map `ℙ¹ → ℙ¹` (README convention 11). Local copy of
 `ratFuncMapDegree` of the EllipticSurfacesAndUniruledness roadmap (its Convention 10). -/
@@ -229,6 +299,14 @@ theorem ratFuncMapDegree_jMap {k : Type*} [Field k] (h2 : (2 : k) ≠ 0) (h3 : (
       (EuclideanDomain.gcd (invI g ^ 3) (disc g)).natDegree := by
   sorry
 
+/-- **The gcd formula for the degree of a rational function** (README §5.3): for any representation
+`f = N/D`, `deg f = max(deg N, deg D) − deg gcd(N, D)`. The j-map degree formula of §5.4 is the case
+`N = c₄³`, `D = Δ`. -/
+theorem ratFuncMapDegree_div {k : Type*} [Field k] {N D : k[X]} (hD : D ≠ 0) :
+    ratFuncMapDegree (algebraMap k[X] (RatFunc k) N / algebraMap k[X] (RatFunc k) D) =
+      max N.natDegree D.natDegree - (EuclideanDomain.gcd N D).natDegree := by
+  sorry
+
 /-- **Bézout certificate for the degree of a rational function** (README §5.5). -/
 theorem ratFuncMapDegree_div_of_certificate {k : Type*} [Field k] {N D G N₁ D₁ A B : k[X]}
     (hD : D ≠ 0) (hN : N = G * N₁) (hD' : D = G * D₁) (hAB : A * N₁ + B * D₁ = 1) :
@@ -244,7 +322,7 @@ theorem ratFuncMapDegree_map_le {R k : Type*} [CommRing R] [IsDomain R] [Field k
         algebraMap k[X] (RatFunc k) (D.map φ)) ≤ max N₀.natDegree D₀.natDegree := by
   sorry
 
-/-! ## Layer 6: the Jacobian fibration of a quartic family -/
+/-! ## Layer 6: the Jacobian fibration of a family of models -/
 
 /-- A Weierstrass equation over `k[t]` has weight at most `d` when `deg aᵢ ≤ i·d`. Local copy of
 `HasWeightAtMost` of the EllipticSurfacesAndUniruledness roadmap (its §3.2). -/
