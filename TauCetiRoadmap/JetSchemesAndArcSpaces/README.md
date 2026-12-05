@@ -37,7 +37,8 @@ local field; this roadmap supplies the characteristic-free jet schemes of consta
 RG2.3.7 uses in equal characteristic. SchemeAndStackFoundations supplies limits of schemes,
 étale coordinates, Cohen–Macaulay rings and duality; ResolutionOfSingularitiesCharacteristicZero
 supplies the log resolutions of Layer 7. CohomologyOfGroupSchemesAndCurrentAlgebras (open PR 3783)
-consumes the jet group schemes of Layer 5.
+computes the cohomology of the affine jet groups of Tau Ceti that Layer 5 extends to all group
+schemes.
 
 Layer 0 sets up the truncated polynomial rings and Hasse–Schmidt derivations. Layer 1 constructs
 the jet algebras of an arbitrary algebra as Weil restrictions, their Hasse–Schmidt presentations,
@@ -865,12 +866,14 @@ centre meeting `X_sm` has `a(E; X) ≥ 0` (it is exceptional over a smooth varie
 
 ## Downstream consumers
 
-- **CohomologyOfGroupSchemesAndCurrentAlgebras** (open PR 3783), Layer 5, uses the jet group
-  schemes `J_N G`, their truncations and the semidirect structure of 5.1–5.2.
+- **CohomologyOfGroupSchemesAndCurrentAlgebras** (open PR 3783), Layer 5, works with Tau Ceti's
+  affine jet groups `jetHopfAlgebra k O(G) N` in characteristic zero; 5.1 identifies them with
+  `J_{N−1} G` for affine `G`, and 5.1–5.2 give the semidirect structure and the unipotence of the
+  truncation kernels over every base, of which its 5.1 states the affine characteristic-zero case.
 - **ReductiveGroupsPartII** RG2.3.7 uses, in equal characteristic, the jet schemes of constant
   models: for `𝒳 = X ×_κ κ⟦π⟧`, its `i`-th Greenberg realization is `J_{i−1}(X/κ)`.
-- The **ElementaryGenerationOverLocalRings** roadmap works with the points
-  `SL_n(k[u]/(u^N)) = (J_{N−1} SL_n)(k)`.
+- The **ElementaryGenerationOverLocalRings** roadmap (open PR 3795), Layer E4, works with the
+  points `SL_n(k[u]/(u^N)) = (J_{N−1} SL_n)(k)` as matrix groups and cites Layer 5 for the boundary.
 
 ## Scope and ownership
 
@@ -990,8 +993,10 @@ Not owned here:
 
 ### From CohomologyOfGroupSchemesAndCurrentAlgebras (open PR 3783)
 
-- Consumer only: Layer 5 there consumes 5.1–5.2 here and owns the Lie algebra and cohomology of
-  jet groups.
+- Nothing is taken from it. Its Layer 5 owns the Lie algebras and cohomology of jet groups. Its 5.1
+  also states the semidirect decomposition `J_N G = G ⋉ (K₁/K_N)` and the unipotence of `K₁/K_N`
+  for affine `G` in characteristic zero, from Tau Ceti's jet Hopf algebras; 5.1–5.2 here prove these
+  for all group schemes over every base, and the two agree through the identification of 5.1.
 
 ## References
 
