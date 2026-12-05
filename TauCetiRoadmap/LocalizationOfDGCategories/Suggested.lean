@@ -1,12 +1,4 @@
-import Mathlib.Algebra.Ring.NegOnePow
-import Mathlib.CategoryTheory.Center.Basic
-import Mathlib.CategoryTheory.Center.Preadditive
-import Mathlib.CategoryTheory.Localization.Predicate
-import Mathlib.CategoryTheory.Triangulated.Generators
-import Mathlib.CategoryTheory.Triangulated.Subcategory
-import Mathlib.CategoryTheory.Triangulated.Triangulated
-import Mathlib.RingTheory.GradedAlgebra.Basic
-import Mathlib.RingTheory.OreLocalization.Ring
+import Mathlib
 
 /-!
 # Localization of DG algebras and DG categories: target signatures
@@ -18,14 +10,16 @@ with `sorry`, and is read as suggested forms, never as an exhaustive checklist.
 Stated here:
 
 * graded Ore localization (README §0.1 and §0.2): a multiplicative set of homogeneous graded-central
-  elements of a `ℤ`-graded ring is an Ore set in Mathlib's sense, the Ore localization at a set of
-  homogeneous elements is `ℤ`-graded with `deg (s⁻¹ a) = deg a − deg s`, and a graded-central
-  element of odd degree squares to zero once `2` is invertible;
+  elements of a `ℤ`-graded ring is an Ore set in Mathlib's sense, and the Ore localization at an
+  Ore set of homogeneous elements is `ℤ`-graded with `deg (s⁻¹ a) = deg a − deg s`;
 * central localization of a triangulated category in degree zero (README §5.1): for a
   multiplicative set `S` of central endomorphisms of the identity commuting with the shift, the
   objects killed by some `s ∈ S` form the thick closure of the cones of the `s`, every `s` acts
   with square zero on its own cone, and the Verdier localization at that subcategory computes
-  morphisms as fractions with denominators in `S`.
+  morphisms as fractions with denominators in `S`. Once the torsion objects are known to form a
+  triangulated subcategory, the three fraction statements follow from Tau Ceti's approximation
+  lemmas for Verdier localizations; they are stated because together they are the fraction
+  theorem.
 
 The graded version of the central localization (central elements of nonzero cohomological or
 internal degree, README §§5.1, 5.4) is stated in the README only: Mathlib's `CatCenter` is the
@@ -51,19 +45,18 @@ open CategoryTheory Limits Pretriangulated OreLocalization
 
 section GradedOre
 
-variable {A : Type*} [Ring A] (𝒜 : ℤ → AddSubgroup A) [GradedRing 𝒜]
+variable {A : Type*} [Ring A] (𝒜 : ℤ → AddSubgroup A)
 
 /-- A homogeneous element `s` of degree `n` is **graded central** when
 `s * a = (-1)^(n * m) * (a * s)` for every homogeneous `a` of degree `m` (README Conventions). -/
 def IsGradedCentral (n : ℤ) (s : A) : Prop :=
   s ∈ 𝒜 n ∧ ∀ (m : ℤ) (a : A), a ∈ 𝒜 m → s * a = ((n * m).negOnePow : ℤ) • (a * s)
 
-/-- **Graded-central sets are Ore** (README §0.2). A submonoid of homogeneous graded-central
-elements satisfies Mathlib's (left) Ore condition, so `OreLocalization S A` is its ring of
-fractions `s⁻¹ a`. -/
-@[instance_reducible]
-noncomputable def oreSetOfIsGradedCentral (S : Submonoid A)
-    (hS : ∀ s ∈ S, ∃ n : ℤ, IsGradedCentral 𝒜 n s) : OreSet S :=
+/-- **Graded-central sets are Ore** (README §0.2). In a `ℤ`-graded ring, a submonoid of
+homogeneous graded-central elements is an Ore set in Mathlib's (left) sense, so
+`OreLocalization S A` is its ring of fractions `s⁻¹ a`. -/
+theorem nonempty_oreSet_of_isGradedCentral [GradedRing 𝒜] (S : Submonoid A)
+    (hS : ∀ s ∈ S, ∃ n : ℤ, IsGradedCentral 𝒜 n s) : Nonempty (OreSet S) :=
   sorry
 
 /-- The degree-`n` part of the Ore localization at a set of homogeneous elements: the additive
@@ -73,17 +66,13 @@ def oreLocalizationGrading (S : Submonoid A) [OreSet S] (n : ℤ) :
   AddSubgroup.closure {x | ∃ (m p : ℤ) (a : A) (s : S),
     a ∈ 𝒜 m ∧ (s : A) ∈ 𝒜 p ∧ m - p = n ∧ x = a /ₒ s}
 
-/-- **The Ore localization is graded** (README §0.1). If every element of the Ore set `S` is
-homogeneous, the subgroups `oreLocalizationGrading 𝒜 S n` form a ring grading of `S⁻¹A`. -/
-@[instance_reducible]
-noncomputable def gradedRingOreLocalization (S : Submonoid A) [OreSet S]
-    (hS : ∀ s ∈ S, ∃ p : ℤ, (s : A) ∈ 𝒜 p) : GradedRing (oreLocalizationGrading 𝒜 S) :=
-  sorry
-
-/-- **Odd central elements are nilpotent** (README §0.2, Checks). A graded-central element of
-odd degree squares to zero when `2` is invertible, so inverting it kills the ring. -/
-theorem mul_self_eq_zero_of_isGradedCentral {n : ℤ} {s : A} (hs : IsGradedCentral 𝒜 n s)
-    (hn : Odd n) (h2 : IsUnit (2 : A)) : s * s = 0 :=
+/-- **The Ore localization is graded** (README §0.1). For a `ℤ`-graded ring and an Ore set `S`
+of homogeneous elements, the subgroups `oreLocalizationGrading 𝒜 S n` form a ring grading of
+`S⁻¹A`: their sum is direct and exhausts `S⁻¹A`, and multiplication adds degrees. -/
+theorem isInternal_oreLocalizationGrading [GradedRing 𝒜] (S : Submonoid A) [OreSet S]
+    (hS : ∀ s ∈ S, ∃ p : ℤ, (s : A) ∈ 𝒜 p) :
+    DirectSum.IsInternal (oreLocalizationGrading 𝒜 S) ∧
+      SetLike.GradedMonoid (oreLocalizationGrading 𝒜 S) :=
   sorry
 
 end GradedOre
@@ -129,7 +118,9 @@ variable {D : Type*} [Category* D] [Preadditive D] (L : C ⥤ D) [L.Additive]
 
 /-- **Central localization: numerators** (README §5.1; Balmer, Theorem 3.6 and Lemma 3.8). Every
 morphism of the Verdier localization becomes, after precomposition with the image of some
-`s ∈ S`, the image of a morphism of `C`. -/
+`s ∈ S`, the image of a morphism of `C`. Given `isTriangulated_torsion`, this is Tau Ceti's
+`CategoryTheory.ObjectProperty.TrWLocalization.exists_map_comp_eq_map` for the family
+`(s.app X)_{s ∈ S}`, whose hypothesis holds by naturality of the `s`. -/
 theorem exists_map_app_comp_eq_map
     (hS : ∀ s ∈ S, ∀ X : C, s.app (X⟦(1 : ℤ)⟧) = (s.app X)⟦(1 : ℤ)⟧')
     {X Y : C} (g : L.obj X ⟶ L.obj Y) :
@@ -137,13 +128,18 @@ theorem exists_map_app_comp_eq_map
   sorry
 
 /-- **Central localization: the kernel** (README §5.1). A morphism vanishes in the Verdier
-localization exactly when some `s ∈ S` kills it. -/
+localization exactly when some `s ∈ S` kills it. Given `isTriangulated_torsion` and
+`isIso_map_app`, the forward direction is Tau Ceti's
+`CategoryTheory.ObjectProperty.TrWLocalization.exists_comp_eq_zero_of_map_eq_zero` for the family
+`(s.app X)_{s ∈ S}`, and the reverse direction cancels the isomorphism `L.map (s.app X)`. -/
 theorem map_eq_zero_iff
     (hS : ∀ s ∈ S, ∀ X : C, s.app (X⟦(1 : ℤ)⟧) = (s.app X)⟦(1 : ℤ)⟧')
     {X Y : C} (f : X ⟶ Y) : L.map f = 0 ↔ ∃ s ∈ S, s.app X ≫ f = 0 :=
   sorry
 
-/-- Every element of `S` becomes invertible in the Verdier localization (README §5.1). -/
+/-- Every element of `S` becomes invertible in the Verdier localization (README §5.1). The cone
+of `s.app X` is killed by `s * s` (`mul_app_eq_zero_of_distTriang`), so `s.app X` lies in
+`(torsion S).trW`. -/
 theorem isIso_map_app
     (hS : ∀ s ∈ S, ∀ X : C, s.app (X⟦(1 : ℤ)⟧) = (s.app X)⟦(1 : ℤ)⟧')
     {s : CatCenter C} (hs : s ∈ S) (X : C) : IsIso (L.map (s.app X)) :=

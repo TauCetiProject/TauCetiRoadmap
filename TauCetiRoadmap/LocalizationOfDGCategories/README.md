@@ -48,9 +48,9 @@ module categories and derived tensor products, pretriangulated envelopes, perfec
 derived Morita theory and Drinfeld quotients that every layer uses. Mathlib's Ore localization,
 its localization of categories at a class of morphisms and its Verdier localization `trW`, with
 Tau Ceti's Verdier-localization lemmas, carry the algebraic and triangulated sides.
-ModelCategoryTheory (open PR 2269, Part ModelCategories) supplies the transfer
+ModelCategoryTheory, Part ModelCategories, supplies the transfer
 theorem, under-categories, left properness and homotopy pushouts behind the model structures of
-Layer 1. The InfinityCategoryTheory family (open PR 2270, Parts AdjunctionsAndLocalizations and
+Layer 1. The InfinityCategoryTheory family (Parts AdjunctionsAndLocalizations and
 StableInfinityCategories) holds the ∞-categorical localizations and Verdier quotients, which this
 roadmap does not use and with which it is not compared.
 
@@ -91,9 +91,9 @@ worked examples close the specification.
    degree `n` is a family `s = (s_X ∈ G^n(X, X))` with `s_Y ∘ f = (−1)^{n|f|} f ∘ s_X` for every
    homogeneous `f : X → Y`, in Keller's composition order; they form the graded centre `Z*(G)`,
    which is graded commutative. For a triangulated category `T`, an element of degree `n` of the
-   graded centre `Z*(T)` is a natural transformation `s : 𝟭 ⟶ ⟦n⟧` with `s_{X⟦1⟧} = (−1)^n
-   (s_X)⟦1⟧` (Benson–Iyengar–Krause, Section 4). In degree zero, without the sign condition, this
-   is Mathlib's `CategoryTheory.CatCenter`. Signs are `Int.negOnePow`.
+   graded centre `Z*(T)` is a natural transformation `s : 𝟭 ⟶ ⟦n⟧` with
+   `s_{X⟦1⟧} = (−1)^n (s_X)⟦1⟧` (Benson–Iyengar–Krause, Section 4). In degree zero, without the
+   sign condition, this is Mathlib's `CategoryTheory.CatCenter`. Signs are `Int.negOnePow`.
 6. **Multiplicative sets of central elements.** A denominator set is a submonoid `S` of the
    multiplicative monoid of `Z*(G)` (or of `Z*(T)`, or of `H(A)` in Layers 2–3) consisting of
    homogeneous elements. `S⁻¹ M` for a graded module `M` over `G` (a family of graded modules
@@ -141,13 +141,19 @@ Ore set of homogeneous elements. Define the grading of `OreLocalization S A` in 
 homogeneous `a` of degree `m` and `s` of degree `p`, has degree `m − p`, and prove that it is a
 ring grading. Prove the universal property among graded ring maps: a degree-preserving ring map
 `A → B` sending `S` to units factors uniquely through `S⁻¹ A`, and the factorization preserves
-degrees. Do the same for graded right modules, with `OreLocalization S M` graded in the same way,
+degrees. Do the same for graded left modules, with `OreLocalization S M` graded in the same way,
 and for a `ℤ × Γ`-grading (Convention 7). Prove that `S⁻¹ A` is flat as a right `A`-module, being
 the filtered colimit of the free right modules `s⁻¹ A`, and that `S⁻¹ A ⊗_A M ≅ S⁻¹ M` for graded
 left modules `M`, with Mathlib's `OreLocalization S M` on the right. Prove the mirror statements
 for a right Ore set (Mathlib's Ore set in `Aᵐᵒᵖ`): the ring of fractions `A S⁻¹` is flat as a left
 `A`-module and `M ⊗_A A S⁻¹ ≅ M S⁻¹` for right modules `M`. When `S` is both left and right Ore,
 the two rings of fractions are canonically isomorphic.
+In [Suggested.lean](Suggested.lean) the degree-`n` part is
+`TauCetiRoadmap.LocalizationOfDGCategories.oreLocalizationGrading`, the additive subgroup generated
+by the fractions of degree `n`, and
+`TauCetiRoadmap.LocalizationOfDGCategories.isInternal_oreLocalizationGrading` states that, for a
+`GradedRing` and an Ore set of homogeneous elements, these parts form an internal direct sum and a
+graded monoid.
 *Needs:* Mathlib `OreLocalization.OreSet`, `OreLocalization`, `OreLocalization.oreDiv`,
 `GradedRing`, `GradedAlgebra`, `Module.Flat`.
 
@@ -161,7 +167,10 @@ the two rings of fractions are canonically isomorphic.
   `t⁻¹` in degree zero.
 - For `B = k⟨s, t⟩/(st − 1)` in degree zero and `S = {sⁿ}`, `S` is not a right Ore set: `s(1 − ts)
   = 0` while `(1 − ts)sᵐ ≠ 0` for all `m` (BCL, Example 5.18). A definition of Ore set dropping
-  the cancellation condition would accept it, and the resulting `B S⁻¹` is not flat.
+  the cancellation condition would accept it, and the flatness statement above would fail: for
+  `B' = B ∗_k k⟨y⟩ = k⟨s, t, y⟩/(st − 1)` and the same `S`, which again satisfies the Ore
+  condition but not cancellation, the ring `B'[S⁻¹] ≅ k⟨s, s⁻¹, y⟩` obtained by inverting `s` is
+  flat as neither a left nor a right `B'`-module (BCL, Example 5.18).
 
 ### 0.2 Graded-central denominators
 
@@ -171,6 +180,10 @@ left and a right Ore set, that the two rings of fractions coincide, and that `S�
 every graded bimodule on which `S` acts graded-centrally. Prove that for `A` graded commutative
 and `S` of even degree, `S⁻¹ A` is graded commutative. Prove that a graded-central element of odd
 degree squares to zero when `2` is invertible in `A`, so that inverting it gives the zero ring.
+In [Suggested.lean](Suggested.lean) graded centrality is
+`TauCetiRoadmap.LocalizationOfDGCategories.IsGradedCentral`, and
+`TauCetiRoadmap.LocalizationOfDGCategories.nonempty_oreSet_of_isGradedCentral` states, for a
+`GradedRing`, that a submonoid of graded-central elements is an Ore set in Mathlib's sense.
 *Needs:* §0.1.
 
 **Checks.**
@@ -188,11 +201,15 @@ commutative `k`-algebra, its action on every graded Hom module `G(X, Y)` through
 through the target, and prove that the two actions agree up to the sign `(−1)^{n|f|}`. Define
 `Z*(T)` for a triangulated category, prove that its degree-zero part is a subring of Mathlib's
 `CatCenter T` (the elements commuting with the shift), and that `Z*(T)` acts on the graded Hom
-modules `Hom^*_T(X, Y) = ⨁_n Hom_T(X, Y⟦n⟧)` compatibly with composition. For a DG category `C`
-and the homotopy category `H⁰(pretr C)` of its pretriangulated envelope (DGAInfinity §5.4),
+modules `Hom^*_T(X, Y) = ⨁_n Hom_T(X, Y⟦n⟧)` compatibly with composition. For a DG category `C`,
+construct its graded cohomology category `H*(C)`: the objects of `C`, the `k`-module
+`H^n Hom_C(X, Y)` in degree `n`, and the composition induced by that of `C`, well defined on
+classes by the Leibniz rule, whose degree-zero part is `H⁰(C)` (`TauCeti.DGHomotopyCategory`). For
+`C` and the homotopy category `H⁰(pretr C)` of its pretriangulated envelope (DGAInfinity §5.4),
 construct the restriction from `Z*(H⁰(pretr C))` to `Z*(H*(C))`; it is not surjective in general,
 and Layer 5 needs only elements of `Z*(H*(C))`. Give the `Γ`-graded versions of Convention 7.
-*Needs:* §0.2; Mathlib `CategoryTheory.CatCenter`; DGAInfinity §5.4.
+*Needs:* §0.2; Mathlib `CategoryTheory.CatCenter`; DGAInfinity §§1.2, 5.4; Tau Ceti
+`TauCeti.DGHomotopyCategory`.
 
 **Checks.**
 - For `C` the one-object DG category of a graded commutative algebra `A` with zero differential,
@@ -229,11 +246,11 @@ basic properties and the description of `Hqe` by quasi-representable bimodules.
 
 Construct the projective model structure on `CochainComplex (ModuleCat k) ℤ`: weak equivalences
 the quasi-isomorphisms, fibrations the degreewise surjections, generated by the inclusions of the
-spheres into the disks, as a Mathlib `HomotopicalAlgebra.ModelCategory` (on a type synonym, as
-Mathlib's injective structure on bounded-below complexes does). Prove that it is cofibrantly
-generated and combinatorial in the sense of ModelCategoryTheory Part ModelCategories §6.1, and
-that cofibrant complexes are degreewise projective and homotopically flat (Hovey, Lemma 2.3.8 and
-Theorem 2.3.11).
+spheres into the disks, as a Mathlib `HomotopicalAlgebra.ModelCategory` (a scoped instance, the
+form Mathlib gives its injective model structure on the bounded-below complexes
+`CochainComplex.Plus C`). Prove that it is cofibrantly generated and combinatorial in the sense of
+ModelCategoryTheory Part ModelCategories §6.1, and that cofibrant complexes are degreewise
+projective and homotopically flat (Hovey, Lemma 2.3.8 and Theorem 2.3.11).
 *Needs:* ModelCategoryTheory Part ModelCategories §§1.4, 6.1; Mathlib
 `HomotopicalAlgebra.ModelCategory`, `HomologicalComplex.monoidalCategory`.
 
@@ -368,14 +385,15 @@ that `A → L_S A` is a homological epimorphism (§6.3).
 
 ### 2.5 The cohomology of a derived localization
 
-Prove: `H(L_S A) ≅ H(A)[S⁻¹]` exactly when `H(A) → H(A)[S⁻¹]` is a homological epimorphism
-(BCL, Theorem 5.1); this holds when `H(A)[S⁻¹]` is flat as a left or a right `H(A)`-module (BCL,
-Corollary 5.2), in particular when `S` is an Ore set or a right Ore set in `H(A)` (BCL,
-Proposition 5.14(1) with Remark 5.17), where `H(A)[S⁻¹]` is the ring of fractions of §0.1, and when
-`S` consists of graded-central classes, where `H(L_S A) ≅ H(A) ⊗_{k[S]} k[S, S⁻¹]` (BCL, Theorem
-5.3, with §0.2). For a single class `s`, prove that `{1, s, s², …}` is a right Ore set in `H(A)`
-exactly when `L_s A ≃ A ⊗_{k⟨s⟩} k⟨s, s⁻¹⟩` as `A`-modules (BCL, Corollary 5.16). For `A`
-concentrated in nonpositive cohomological degrees and `S ⊆ H⁰(A)`, prove
+Prove: `L_S(H(A)) ≃ H(A)[S⁻¹]` exactly when `H(A) → H(A)[S⁻¹]` is a homological epimorphism, and
+then `H(L_S A) ≅ H(A)[S⁻¹]` (BCL, Theorem 5.1); this holds when `H(A)[S⁻¹]` is flat as a left or a
+right `H(A)`-module (BCL, Corollary 5.2), in particular when `S` is an Ore set or a right Ore set in
+`H(A)` (BCL, Proposition 5.14(1) with Remark 5.17), where `H(A)[S⁻¹]` is the ring of fractions of
+§0.1, and when `S` consists of graded-central classes, where
+`H(L_S A) ≅ H(A) ⊗_{k[S]} k[S, S⁻¹]` (BCL, Theorem 5.3, with §0.2). For a single class `s`,
+prove that `{1, s, s², …}` is a right Ore set in `H(A)` exactly when
+`L_s A ≃ A ⊗_{k⟨s⟩} k⟨s, s⁻¹⟩` as `A`-modules (BCL, Corollary 5.16). For `A` concentrated in
+nonpositive cohomological degrees and `S ⊆ H⁰(A)`, prove
 `H⁰(L_S A) ≅ H⁰(A)[S⁻¹] ≅ H⁰(A) ∗_{k⟨S⟩} k⟨S, S⁻¹⟩` (BCL, Theorem 5.8, translated by Convention
 2). For `S ⊆ H⁰(A)` and `S' ⊆ H⁰(B)`, prove `L_{S ⊗ 1 ∪ 1 ⊗ S'}(A ⊗ B) ≃ L_S A ⊗ L_{S'} B`
 (BCL, Proposition 6.1), for `A`, `B` homotopically flat over `k`.
@@ -490,11 +508,12 @@ Corollary 8.7). Prove the universal property in `Hqe`: for every small DG catego
 sends `S` to isomorphisms (the `π₀` form of Toën, Corollary 8.7). Prove the quasi-functor form:
 restriction `T(L_S C, D) → T(C, D)` is fully faithful with essential image the quasi-functors
 sending `S` to isomorphisms (the `H⁰` form of Toën, Corollary 8.8). Prove that Drinfeld's DG
-category `K` with two objects and morphisms freely generated by an arrow, its two homotopy
-inverses and the higher homotopies of 3.7.1 there, is a cofibrant model of the free isomorphism
-(Drinfeld, 3.7.3), and that replacing `k` by `K` gives the same `L_S C`. For a set `{X_i}` of
-objects of a DG category with a zero object in `H⁰`, define Toën's quotient `C/⟨X_i⟩ =
-L_{X_i → 0} C`.
+category `K` with two objects, freely generated by a closed arrow `f` of degree zero, a closed
+arrow `g` of degree zero back, homotopies `α₁`, `α₂` of degree `−1` from `gf` and `fg` to the
+identities, and one homotopy `u` of degree `−2` between `fα₁` and `α₂f` (Drinfeld, 3.7.1), is a
+cofibrant model of the free isomorphism (Drinfeld, 3.7.3), and that replacing `k` by `K` gives the
+same `L_S C`. For a set `{X_i}` of objects of a DG category with a zero object in `H⁰`, define
+Toën's quotient `C/⟨X_i⟩ = L_{X_i → 0} C`.
 *Needs:* §§1.3–1.4; ModelCategoryTheory Part ModelCategories §3.5.
 
 **Checks.**
@@ -510,7 +529,12 @@ A right `C`-module `M` is `S`-local when `M(f)` is a quasi-isomorphism for every
 that restriction along `C → L_S C` is fully faithful from `D(L_S C)` to `D(C)` with essential image
 the `S`-local modules, that `C → L_S C` is a homological epimorphism (§6.3), and that the left
 adjoint `M ↦ M ⊗^L_C L_S C` is the localization of modules, smashing, with kernel the localizing
-subcategory generated by the cones of `h_f : h_X → h_Y` for `f : X → Y` in `S`.
+subcategory generated by the cones of `h_f : h_X → h_Y` for `f : X → Y` in `S`. The route for the
+first statement: Toën's universal property in quasi-functor form (Toën, Corollary 8.8, for `Cᵒᵖ`
+and in a larger universe) with target the DG category of cofibrant complexes, whose
+quasi-functors from `Cᵒᵖ` are the right `C`-modules (Toën, Theorem 7.2(1) and Corollary 7.6),
+taken on `H⁰`; by the Yoneda lemma the `S`-local modules are the right orthogonal of the compact
+objects `Cone(h_f)`, which gives the kernel.
 *Needs:* §4.1; §3.2's form for categories; DGAInfinity §§1.3, 5.1.
 
 ### 4.3 Comparison with Drinfeld quotients
@@ -541,17 +565,20 @@ idempotent completions identifies `Perf(L_S C)` with the idempotent completion o
 For a DG algebra `A` and `S ⊆ H⁰(A)`, prove that the endomorphism DG algebra of the object of
 `L_S(BA)`, where `BA` is the one-object DG category (`TauCeti.DGSingleObj`), is quasi-isomorphic to
 the derived localization `L_S A` of Layer 2. The route: both have derived categories equivalent to
-the `S`-local `A`-modules, the object corresponding to the localization of `A` (§§3.1, 4.2), and
-DGAInfinity's derived Morita theorem (§6.4 there) identifies the endomorphism algebras of that
-compact generator. For `S` containing classes of nonzero degree, the comparison is §5.5.
+the `S`-local `A`-modules, the object corresponding to the localization of `A`, which is `L_S A`
+(BCL, Corollary 4.27; §§3.1, 4.2), and DGAInfinity's derived Morita theorem (§6.4 there)
+identifies the endomorphism algebras of that compact generator. For `S` containing classes of
+nonzero degree, the comparison is §5.5.
 *Needs:* §§3.1, 4.2; DGAInfinity §6.4; Tau Ceti `TauCeti.DGSingleObj`, `TauCeti.DGEnd`.
 
 ### Examples
 
 For the `k`-linear category `C` of the quiver `1 → 2` (degree zero) and `S` its arrow `a`,
 `L_S C` is quasi-equivalent to the linear category of two isomorphic objects, Morita equivalent
-to `k`. In `pretr C ≃ Dᵇ(kQ)`, the cone of `a`, a nonzero map between the two indecomposable
-projectives, is the simple module at the source of that map, the Verdier quotient by it is `Dᵇ(k)`, and the comparison of §4.3 holds on the two objects.
+to `k`. In `pretr C ≃ Dᵇ(kQ)`, the cone of `h_a : h_1 → h_2`, a nonzero map between the two
+indecomposable projectives, is the simple module at vertex `2`, the target of `a` (in the
+right-module convention `h_1` is itself the simple projective at vertex `1`); the Verdier
+quotient by it is `Dᵇ(k)`, and the comparison of §4.3 holds on the two objects.
 
 ### Dependencies
 
@@ -577,7 +604,16 @@ morphism `u : X' → X` has its cone in `J_S` exactly when there are `s ∈ S` o
 localization functor of §0.4 as the comparison, so that `T/J_S` is equivalent to `S⁻¹ T` (Balmer,
 Theorem 3.6). In degree zero this says: every morphism `LX → LY` becomes, after precomposition
 with `L(s_X)` for some `s ∈ S`, the image of a morphism `X → Y`, and `L f = 0` exactly when
-`f ∘ s_X = 0` for some `s ∈ S`.
+`f ∘ s_X = 0` for some `s ∈ S`. [Suggested.lean](Suggested.lean) states this degree-zero case, for
+`S` a submonoid of Mathlib's `CategoryTheory.CatCenter T` whose elements commute with `⟦1⟧`: `J_S`
+is `TauCetiRoadmap.LocalizationOfDGCategories.torsion`, the cones of the `s_X` are
+`TauCetiRoadmap.LocalizationOfDGCategories.cones`, the square-zero statement is
+`TauCetiRoadmap.LocalizationOfDGCategories.mul_app_eq_zero_of_distTriang`, the thick closure is
+`TauCetiRoadmap.LocalizationOfDGCategories.triangEnvelope_cones_eq_torsion` with
+`TauCetiRoadmap.LocalizationOfDGCategories.isTriangulated_torsion`, and the fractions are
+`TauCetiRoadmap.LocalizationOfDGCategories.exists_map_app_comp_eq_map`,
+`TauCetiRoadmap.LocalizationOfDGCategories.map_eq_zero_iff` and
+`TauCetiRoadmap.LocalizationOfDGCategories.isIso_map_app`.
 
 Prove the relative form needed for DG categories: if `S` is a denominator set in `Z*(G)` for the
 graded full subcategory `G` on a set of objects `𝒢` of `T` (with `G^n(X, Y) = Hom_T(X, Y⟦n⟧)`),
@@ -631,11 +667,11 @@ A right `C`-module `M` is `S`-local when `H(M(s_X))`, the action of `s_X` on `H^
 bijective for every `X` and `s ∈ S`. Prove that restriction `D(C_S) → D(C)` is fully faithful
 with essential image the `S`-local modules, and that the derived extension (left Kan extension)
 `M ↦ M ⊗^L_C C_S`, the derived coend `∫^X M(X) ⊗ C_S(−, X)` of Convention 10, satisfies
-`H^*(M ⊗^L_C C_S)(X) ≅ S⁻¹ H^*M(X)`. The route: `S⁻¹ H^* C(−, X)` is a filtered colimit of
-representable graded modules, hence flat over `H^*(C)`, so the Künneth comparison
-`H^*(M ⊗^L_C N) ≅ H^*M ⊗_{H^*C} H^*N` holds for `N = C_S(−, X)` (with §5.2). For a single central
-`s`, identify `M ⊗^L_C C_S` with the telescope of `M` along `s`. Prove that the right Kan extension
-`RHom_C(C_S, M)` is `M` on local modules.
+`H^*(M ⊗^L_C C_S)(X) ≅ S⁻¹ H^*M(X)`. The route: `S⁻¹ H^* C(X, −)` is a filtered colimit of
+representable graded left modules, hence flat over `H^*(C)`, so the Künneth comparison
+`H^*(M ⊗^L_C N) ≅ H^*M ⊗_{H^*C} H^*N` holds for the left module `N = C_S(X, −)` (with §5.2).
+For a single central `s`, identify `M ⊗^L_C C_S` with the telescope of `M` along `s`. Prove that
+the right Kan extension `RHom_C(C_S, M)` is `M` on local modules.
 *Needs:* §5.2; §6.1; DGAInfinity §§1.3, 5.1.
 
 **Checks.**
@@ -655,11 +691,14 @@ gives `C_S`.
 *Needs:* §§0.1–0.2, 5.2–5.3.
 
 **Checks.**
-- For `C` with one object, `End = k[t]` with `t` of bidegree `(−2, 2)` and `Γ = ℤ` acting by the
-  internal shift, `H^{0,0} End_{C_S} = k`, `H^{−2j,2j} End_{C_S} = k·tʲ` for all `j ∈ ℤ`, and all
-  other bidegrees vanish. A localization at bidegree-zero denominators only (Toën's localization at
-  degree-zero morphisms) cannot invert `t`, and treating `t` as degree zero by forgetting the
-  bigrading would wrongly make `H^{0,0}` equal to `k[t, t⁻¹]`.
+- Let `C` have objects `X⟨γ⟩`, `γ ∈ ℤ`, with `Hom(X⟨γ⟩, X⟨δ⟩)` the part of internal degree
+  `δ − γ` of `k[t]`, where `t` has bidegree `(−2, 2)`, zero differential, `Γ = ℤ` acting by
+  `X⟨γ⟩⟨δ⟩ = X⟨γ + δ⟩`, and `S = {tⁿ}`. Then `H^{0,0} Hom_{C_S}(X, X) = k`,
+  `H^{−2j,2j} Hom_{C_S}(X, X) = k·tʲ` for all `j ∈ ℤ`, and all other bidegrees vanish. On a
+  category with one object Convention 7 makes `H^{n,γ}` independent of `γ`, so the internal
+  degree needs the objects `X⟨γ⟩`. A localization at bidegree-zero denominators only (Toën's
+  localization at degree-zero morphisms) cannot invert `t`, and treating `t` as degree zero by
+  forgetting the bigrading would wrongly make `H^{0,0}` equal to `k[t, t⁻¹]`.
 
 ### 5.5 One-object categories
 
@@ -722,31 +761,37 @@ Hom complexes of `L_S C` (§4.3) and of `C_S` (§5.2).
 
 A DG functor `F : C → D` is a homological epimorphism when the multiplication
 `D ⊗^L_C D → D` is an isomorphism in the derived category of `D`-bimodules. Prove that this holds
-exactly when restriction `D(D) → D(C)` is fully faithful (Pauksztello; Nicolás–Saorín, for DG
-algebras; the same argument for DG categories), and that then the essential image is the modules
-`M` with `M ⊗^L_C D ≃ M`. Prove that `A → L_S A`, `C → L_S C`, `C → C_S` and Drinfeld's quotient
+exactly when restriction `D(D) → D(C)` is fully faithful (Pauksztello, Theorem 3.9, for DG
+algebras; Nicolás–Saorín, Section 4 of arXiv:0801.0500, the Lemma opening it and the definition
+after it, for DG categories), and that then the essential image is the modules `M` with
+`M ⊗^L_C D ≃ M`. Prove that `A → L_S A`, `C → L_S C`, `C → C_S` and Drinfeld's quotient
 functors are homological epimorphisms (§§2.4, 4.2, 5.3; Drinfeld, Proposition 4.6(ii)).
 *Needs:* §6.1; DGAInfinity §5.1.
 
 ### 6.4 Base change and compatibility with tensor products
 
 Let `F : C → D` be a homological epimorphism. Prove: for a right `D`-module `M` and a left
-`D`-module `N`, `M ⊗^L_C N ≃ M ⊗^L_D N` (restriction along `F` understood); for any right
-`C`-module `M` and left `C`-module `N`,
-`(M ⊗^L_C D) ⊗^L_D (D ⊗^L_C N) ≃ M ⊗^L_C D ⊗^L_C N`; and the same for bimodules over a third
-category, so that localization commutes with derived tensor products of bimodules: for `S`-local
-bimodules the derived tensor over `C` equals that over the localization. Prove the compatibility of
-quotients and localizations with tensor products of DG categories: for `K` homotopically flat,
-`(C/B) ⊗ K` is a quotient of `C ⊗ K` modulo `B ⊗ K` (Drinfeld, Proposition 1.6.3);
-`L_S C ⊗^L D ≃ L_{S ⊗ 1}(C ⊗^L D)` in `Hqe`, with `S ⊗ 1 = {f ⊗ 1_Y}`; and for central `S`,
-`C_S ⊗^L D ≃ (C ⊗^L D)_{S ⊗ 1}`, `S ⊗ 1` being central in `H*(C ⊗^L D)`.
+`D`-module `N`, `M ⊗^L_C N ≃ M ⊗^L_D N` (restriction along `F` understood), and the same for
+bimodules over a third category, so that localization commutes with derived tensor products of
+bimodules: for `S`-local bimodules the derived tensor over `C` equals that over the localization.
+Prove the compatibility of quotients and localizations with tensor products of DG categories: for
+`K` homotopically flat, `(C/B) ⊗ K` is a quotient of `C ⊗ K` modulo `B ⊗ K` (Drinfeld,
+Proposition 1.6.3); `L_S C ⊗^L D ≃ L_{S ⊗ 1}(C ⊗^L D)` in `Hqe`, with `S ⊗ 1 = {f ⊗ 1_Y}`; and for
+central `S` such that `S ⊗ 1` is central in `H*(C ⊗^L D)`, as it is when `k` is a field by the
+Künneth formula, `C_S ⊗^L D ≃ (C ⊗^L D)_{S ⊗ 1}`.
 *Needs:* §§6.1–6.3, 4.1–4.3, 5.2; DGAInfinity §5.1.
 
 **Checks.**
-- For `C = k[x]`, `D = k[x, x⁻¹]` and `M = N = k[x]/(x)`, both sides of the second statement
-  vanish, while `M ⊗^L_C N` has cohomology `k` in degrees `−1` and `0`: base change is a statement
-  about `D`-modules, not an isomorphism `M ⊗^L_C N ≃ (M ⊗^L_C D) ⊗^L_D (D ⊗^L_C N)` for all `M`,
+- For `C = k[x]`, `D = k[x, x⁻¹]` and `M = N = k[x]/(x)`, `M ⊗^L_C D` and `D ⊗^L_C N` vanish,
+  while `M ⊗^L_C N` has cohomology `k` in degrees `−1` and `0`: base change is a statement about
+  `D`-modules, not an isomorphism `M ⊗^L_C N ≃ (M ⊗^L_C D) ⊗^L_D (D ⊗^L_C N)` for all `M`,
   `N`.
+- Over `k = ℤ` and for a prime `p`, let `C` be the one-object category of the endomorphism DG
+  algebra `A` of `ℤ --p--> ℤ` in degrees `−1, 0`, with `H*(A) = 𝔽_p[ε]/(ε²)` and `ε` of degree
+  `1` graded central, and `D` that of `ℤ/p`. Then `H*(C ⊗^L D)` is `A/p`, the endomorphism
+  algebra of `𝔽_p ⊕ 𝔽_p⟦1⟧` with zero differential, in which `(ε ⊗ 1)ψ + ψ(ε ⊗ 1)` is a nonzero
+  multiple of `1` for a generator `ψ` of degree `−1`: `ε ⊗ 1` is not graded central, so the
+  centrality of `S ⊗ 1` is a hypothesis over a general `k`.
 
 ## Worked examples
 
@@ -757,10 +802,13 @@ quotients and localizations with tensor products of DG categories: for `K` homot
 2. **A non-Ore localization.** For `A = k⟨x, y⟩` and `S = {x}`, `H(L_S A)` is the free product
    `A ∗_{k[x]} k[x, x⁻¹]`, not a ring of fractions (§2.5).
 3. **Odd central denominators.** For `A = Λ(t)`, `|t| = 1`, over `ℚ`: `L_t A ≃ 0`, and for any DG
-   category with `t` acting centrally in odd degree, `C_t` has zero Hom cohomology (§§0.2, 5.4).
-4. **Nonzero bidegree.** For `End = k[t]` with `t` of bidegree `(−2, 2)`, the central localization
-   has `H^{0,0} = k` and `H^{−2j,2j} = k·tʲ` (§5.4), and a module `M` with `H^*M(X) = k[t]/(t)`
-   has zero left Kan extension (§5.3).
+   category over a ring in which `2` is invertible, with `t` acting centrally in odd degree, `C_t`
+   has zero Hom cohomology (§§0.2, 5.4). Over `𝔽₂` the one-object category of `𝔽₂[t]`, `|t| = 1`,
+   has `t` central and `C_t` with Hom cohomology `𝔽₂[t, t⁻¹]`.
+4. **Nonzero bidegree.** For the `ℤ`-graded DG category of the Check of §5.4, with objects `X⟨γ⟩`
+   and `t` of bidegree `(−2, 2)`, the central localization has `H^{0,0} = k` and
+   `H^{−2j,2j} = k·tʲ` on `X` (§5.4), and a module on whose cohomology `t` acts by zero has zero
+   left Kan extension (§5.3).
 5. **A quiver.** For the quiver `1 → 2` and its arrow, Toën's localization, Drinfeld's quotient by
    the cone and the Verdier quotient of `Dᵇ(kQ)` by the simple module that is the cone of the arrow,
 equivalent to `Dᵇ(k)`, agree (§§4.3–4.4).
@@ -800,9 +848,9 @@ Verdier quotient by a thick subcategory), localizing closures, and the graded lo
   This roadmap uses them and builds localizations on top; it does not rebuild DG quotients.
 - *General model-category theory*: the small object argument, combinatorial and transferred model
   structures, under-categories, properness, homotopy pushouts and Quillen adjunctions:
-  ModelCategoryTheory Part ModelCategories (open PR 2269).
+  ModelCategoryTheory Part ModelCategories.
 - *∞-categorical localization and Verdier quotients of stable ∞-categories*, and the comparison
-  of dg nerves with them: the InfinityCategoryTheory family (open PR 2270), Parts
+  of dg nerves with them: the InfinityCategoryTheory family, Parts
   AdjunctionsAndLocalizations (§2.4) and StableInfinityCategories (§6.3), with the dg nerve of
   Part DerivedInfinityCategories. This roadmap stays at the DG level and makes no comparison with
   those localizations.
@@ -866,7 +914,7 @@ twisted objects), §5.4 (the pretriangulated envelope), §5.5 (`Perf` and compac
 quotients, Drinfeld's model and its universal property), §7.2 (the Verdier comparison, with the
 homotopical flatness alternatives), Layer 8 (Hochschild cohomology, named under Scope only).
 
-### From ModelCategoryTheory (open PR 2269), Part ModelCategories
+### From ModelCategoryTheory, Part ModelCategories
 
 §1.4 (the small object argument), §6.1 (combinatorial model categories), §6.4 (transferred model
 structures, `exists_transferred` and the path-object criterion), §3.3 (`modelCategoryUnder`, model
@@ -874,7 +922,7 @@ structures on under-categories and pushout along a map), §3.4 (left properness)
 pushout squares and their independence of the resolution), §4.1 (Quillen adjunctions and derived
 functors).
 
-### From InfinityCategoryTheory (open PR 2270)
+### From InfinityCategoryTheory
 
 Cited only in Scope and ownership, to draw the boundary: Part AdjunctionsAndLocalizations §2.4
 (localization of an ∞-category at a class of morphisms) and Part StableInfinityCategories §6.3
@@ -907,9 +955,9 @@ Cited only in Scope and ownership, to draw the boundary: Part AdjunctionsAndLoca
 - W. G. Dwyer, *Noncommutative localization in homotopy theory*, in *Non-commutative localization
   in algebra and topology*, London Math. Soc. Lecture Note Ser. **330** (2006), 24–39.
 - D. Pauksztello, *Homological epimorphisms of differential graded algebras*, Comm. Algebra
-  **37** (2009), 2337–2350.
+  **37** (2009), 2337–2350, arXiv:0705.0118.
 - P. Nicolás and M. Saorín, *Parametrizing recollement data for triangulated categories*, J.
-  Algebra **322** (2009), 1220–1250.
+  Algebra **322** (2009), 1220–1250, arXiv:0801.0500.
 - M. Hovey, *Model categories*, Mathematical Surveys and Monographs **63**, Amer. Math. Soc.
   (1999).
 - S. Schwede and B. Shipley, *Algebras and modules in monoidal model categories*, Proc. London
