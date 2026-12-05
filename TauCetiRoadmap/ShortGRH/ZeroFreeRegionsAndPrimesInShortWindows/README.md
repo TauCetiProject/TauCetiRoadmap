@@ -19,7 +19,8 @@ here enter that argument, as [ShortProof] proves it, at four places.
 - The one-sided bound at a point `x` is completed by the prime number theorem for the remainder at a second, much larger
   cut-off, with every power of the logarithm saved. [ShortProof] proves it by a Tauberian theorem with a rate (2.1),
   fed by a zero-free region with a bound for the logarithmic derivative (1.4), which rests on a growth bound near
-  `Re s = 1` (1.3); OneSidedPrimeSumBoundsAndAdmissibleData §6.2 draws it from 2.1 and 1.4 in the same way.
+  `Re s = 1` (1.3); OneSidedPrimeSumBoundsAndAdmissibleData §6.2 derives it from the prime number theorem in
+  arithmetic progressions with an error term at two fixed moduli (ZerosOfLFunctions §8.7).
 - The construction of the data needs primes `≡ 1` modulo the powers `m^k` of a fixed modulus `m`, with logarithm in a
   prescribed window, uniformly in `k`. [ShortProof] takes them from 2.2, and so does
   OneSidedPrimeSumBoundsAndAdmissibleData §3.7.
@@ -28,21 +29,26 @@ here enter that argument, as [ShortProof] proves it, at four places.
 
 The published theorems are the reference. Several statements here are weaker or cruder forms of them, in the shape in
 which [ShortProof] proves them directly: the zero-free region of 1.4 is a weaker form of the classical zero-free
-region, the primes of 2.2 and the prime number theorem that 2.1 gives are consequences of the Siegel–Walfisz theorem,
-and the growth bound of 1.3, the reflection of 1.2 and the transformation of 3.2 (a) are weaker forms of the convexity
-bound, the functional equation and the theta transformation formula. Layer 4 states, for each of them, the published
-theorem that implies it, in the range and with the constants that its sections give, with the general roadmap that
-states that theorem (ZerosOfLFunctions, AnalyticNumberTheoryPartI, ExplicitZetaBounds), and it says plainly what the
+region and of the classical bound for the logarithmic derivative, the primes of 2.2 are a consequence of the
+Siegel–Walfisz theorem, the prime number theorem that 2.1 gives at fixed moduli is a consequence of the prime number
+theorem in arithmetic progressions with an error term, and the growth bound of 1.3, the reflection of 1.2 and the
+transformation of 3.2 (a) are weaker forms of the convexity bound, the functional equation and the theta
+transformation formula. Layer 4 states, for each of them, the published theorem that implies it, in the range and
+with the constants that its sections give, with the general roadmap that states that theorem (ZerosOfLFunctions,
+AnalyticNumberTheoryPartI, AnalyticNumberTheoryPartIII, ExplicitZetaBounds), and it says plainly what the
 zero-density estimate of AnalyticNumberTheoryPartI §1.7 gives for the choice of `d` in 3.5: the choice for `β > 4/5`
-only. The statements of Layers 1–3 are the forms that the route uses, and their proofs do not pass through the
-published theorems.
+only. The statements of Layers 1–3 are the forms that the route uses. One of them, 2.2 (b), is derived from the
+expansion of the logarithmic derivative near the line one (RieszSumsOverPrimesAndExceptionalZeros §0.30b) and the
+classical zero-free region (ZerosOfLFunctions §6.4); the proofs of the others do not pass through the published
+theorems.
 
 Layer 1 treats the L-functions of all characters: the functions with the pole removed and the quadratic twists (1.1),
 reflection (1.2), growth near `Re s = 1` (1.3) and the zero-free region (1.4). Layer 2 passes from zero-free regions
 to primes: the Tauberian theorem (2.1) and primes in windows (2.2). Layer 3 gives the zero-density count for quadratic
 twists and the choice of `d` (3.1–3.5). Layer 4 compares these statements with the standard theorems: the classical
-zero-free region (4.1), the Siegel–Walfisz theorem (4.2), zero-density estimates (4.3), and the convexity bound, the
-functional equation and the theta transformation (4.4).
+zero-free region and bounds for the logarithmic derivative (4.1), the prime number theorem in arithmetic progressions
+and the Siegel–Walfisz theorem (4.2), zero-density estimates (4.3), and the convexity bound, the functional equation
+and the theta transformation (4.4).
 
 ## Conventions and notation
 
@@ -51,7 +57,10 @@ functional equation and the theta transformation (4.4).
 `*Method of the formal proof:*`, how [ShortProof] proves it. The last line of a section names where [ShortProof] proves
 it, as `[ShortProof], path (declarations)`, with the path relative to its directory `src/`. The sections of Layer 4,
 which [ShortProof] does not prove, carry `*Proof route:*` in place of the method line, a route for a contributor
-resting on the sections it names, and no [ShortProof] line.
+resting on the sections it names, and no [ShortProof] line. Where a statement of Layers 1–3 is derived here from a
+theorem of another roadmap (2.2 (b)), its `*Origin:*` names that theorem, and a `*Proof route:*` paragraph after the
+method line gives the derivation from it; that derivation is the proof this roadmap asks for, and the method line
+records how [ShortProof] proves the statement.
 
 **Standard terms.** A paragraph beginning **In standard terms.**, after the statement of a section that other roadmaps
 use, names the standard theorem of which the section, or what the route draws from it, is a case or a consequence, the
@@ -73,9 +82,9 @@ is. `Γ_ℝ(s) = π^{−s/2}Γ(s/2)`; the gamma factor of `χ` is `Γ_ℝ(s + j)
 `τ(χ) = Σ_{b mod q} χ(b)e^{2πib/q}`.
 
 **Letters.** The letters `q`, `d`, `m` are general here. OneSidedPrimeSumBoundsAndAdmissibleData §0.2 applies 3.5 with
-the modulus `q₀` of its parameters; its §3.7 applies 2.2 with `m = q₀d`, as [ShortProof] does; and its §6.2 applies
-2.1 with 1.4 (c) for the characters modulo `q` and their twists by `(·/d)`, where `q` is `q₀` or `1` and `d` is the
-prime of its parameters.
+the modulus `q₀` of its parameters; and its §3.7 applies 2.2 with `m = q₀d`, as [ShortProof] does. [ShortProof]
+applies 2.1 with 1.4 (c) for the characters modulo `q` and their twists by `(·/d)`, where `q` is `q₀` or `1` and `d`
+is the prime of those parameters, for the prime number theorem that that roadmap's §6.2 uses.
 
 ### Table of symbols
 
@@ -85,13 +94,13 @@ prime of its parameters.
 | `L(s, χ), Γ_ℝ` | the continued L-function; `π^{−s/2}Γ(s/2)` | Conventions |
 | `τ(χ)` | the Gauss sum `Σ_{b mod q} χ(b)e^{2πib/q}` | Conventions |
 | `Λ, μ, φ` | the von Mangoldt, Möbius and Euler functions | standard |
-| `E_χ` | `L(s, χ)`, or the entire continuation of `(s − 1)L(s, χ)` when `χ` is principal | 1.1 |
+| `E_χ` | `L(s, χ)` (Mathlib `DirichletCharacter.LFunction`), or the entire continuation of `(s − 1)L(s, χ)` when `χ` is principal (Mathlib `DirichletCharacter.LFunctionTrivChar₁`) | 1.1 |
 | `f_χ` | `E_χ(s)`, or `E_χ(s)/s` when `χ` is principal; holomorphic on `Re s > 0` | 1.1 |
 | `δ_χ` | `1` if `χ` is principal, `0` otherwise | 1.1 |
-| `ξ·(·/d)` | for a character `ξ` modulo `q` and an odd prime `d`, the character `n ↦ ξ(n)(n/d)` modulo `qd` | 1.1 |
+| `ξ·(·/d)` | for a character `ξ` modulo `q` and an odd prime `d`, the product of `ξ` and the Legendre character modulo `d` at level `qd`, `n ↦ ξ(n)(n/d)` | 1.1 |
 | `l` | a logarithmic scale: the regions are `Re s ≥ 1 − l^{−a}` with `s` of modulus at most `e^l`, and the moduli are at most `e^l` | 1.3, 1.4 |
 | `(a/b), n°` | the Jacobi symbol (Legendre symbol when `b` is prime); the odd part of an integer `n ≥ 1` | 3.1 |
-| `w_j, θ_c, Γ_j` | the weight `x^j e^{−πx²}`; the theta series of a sequence `c`; the Mellin transform of `w_j` | 3.1 |
+| `w_j, θ_c, Γ_j` | the weight `x^j e^{−πx²}`; the theta series of a sequence `c`; `Γ_ℝ(s + j)/2`, the Mellin transform of `w_j` | 3.1 |
 | `cμ, J_j(c, T)` | the sequence `n ↦ c(n)μ(n)`; the theta tail integral of `c` at `T` | 3.1 |
 | `c₀, β₁` | the constant of the classical zero-free region of ZerosOfLFunctions §6.4; the exceptional zero of a real character, if it has one | 4.1 |
 | `ν(β, H; X)` | the number of primes `d ≤ X` of the class of 3.5 that are bad for `(β, H)` | 4.3 |
@@ -116,12 +125,14 @@ Chinese remainder theorem to be `1` modulo `q` and a quadratic non-residue modul
 
 Let `χ` be a Dirichlet character modulo `q ≥ 1`.
 
-- `E_χ(s) = L(s, χ)` if `χ` is not principal. If `χ = χ₀`, `E_χ` is the entire function equal to `(s − 1)L(s, χ₀)` for
-  `s ≠ 1`.
+- `E_χ = L(·, χ)`, Mathlib's `DirichletCharacter.LFunction`, if `χ` is not principal. If `χ = χ₀`, `E_χ` is Mathlib's
+  `DirichletCharacter.LFunctionTrivChar₁ q`, the entire function equal to `(s − 1)L(s, χ₀)` for `s ≠ 1`.
 - `f_χ(s) = E_χ(s)` if `χ` is not principal, and `f_χ(s) = E_χ(s)/s` if it is. So `f_χ` is holomorphic on `Re s > 0`,
   and `f_χ(s) = L(s, χ₀)(s − 1)/s` for `s ≠ 1`.
-- For a Dirichlet character `ξ` modulo `q` and an odd prime `d`, `ξ·(·/d)` is the Dirichlet character modulo `qd` with
-  `(ξ·(·/d))(n) = ξ(n)·(n/d)` for every integer `n`, where `(n/d)` is the Legendre symbol.
+- For a Dirichlet character `ξ` modulo `q` and an odd prime `d`, `ξ·(·/d)` is the product, among the Dirichlet
+  characters modulo `qd`, of `ξ` and the Legendre character modulo `d` (Mathlib `quadraticChar (ZMod d)`, with complex
+  values through `MulChar.ringHomComp`), each changed to level `qd` (Mathlib `DirichletCharacter.changeLevel`). Its
+  value at every integer `n` is `(ξ·(·/d))(n) = ξ(n)·(n/d)`, where `(n/d)` is the Legendre symbol (`legendreSym`).
 
 These have the following properties.
 
@@ -134,7 +145,8 @@ These have the following properties.
   `E_{ξ·(·/d)}(s) = L(s, ξ·(·/d))`.
 
 *Needs:* Mathlib `DirichletCharacter.LFunction`, `DirichletCharacter.LFunctionTrivChar₁`,
-`DirichletCharacter.LFunction_ne_zero_of_one_le_re`, `legendreSym`.
+`DirichletCharacter.LFunction_ne_zero_of_one_le_re`, `DirichletCharacter.changeLevel`, `quadraticChar`,
+`MulChar.ringHomComp`, `legendreSym`.
 
 [ShortProof], `Lib/General/NumberTheory/ImaginaryQuadraticField` (`New.entireL`, `New.quadTwist`);
 `Lib/Analytic/PrimeNumberTheorem/LFunctionGrowth` (`New.regularL`, `New.differentiableAt_regularL`);
@@ -242,8 +254,12 @@ Let `χ` be a Dirichlet character modulo `q ≥ 1`, primitive or not.
   `|E_χ′(s)/E_χ(s)| ≤ 2l^{25}`.
 - (c) For all large `l`, depending on `χ`, the conclusion of (b) holds.
 
-**In standard terms.** (b), for `l` beyond an absolute bound, and (c) are consequences of the classical zero-free
-region for every Dirichlet character, ZerosOfLFunctions §6.4, together with the bound
+**In standard terms.** (c) is a consequence of the classical bound for the logarithmic derivative of one L-function,
+AnalyticNumberTheoryPartIII §10.3, read on Dirichlet L-functions through AnalyticNumberTheoryPartI §0.30: for a fixed
+`χ` it gives `c > 0` and `C` such that `E_χ` has no zero on `Re s ≥ 1 − c/log(|Im s| + 3)` and
+`|E_χ′/E_χ(s)| ≤ C log(|Im s| + 3)` there, a region that contains that of (c) once `l` is large (4.1 (d)). (b), for
+`l` beyond an absolute bound, and (c) are also consequences of the classical zero-free region for every Dirichlet
+character, ZerosOfLFunctions §6.4, together with the bound
 `|E_χ′/E_χ(s)| ≤ C₁ log²(q(|Im s| + 3)) + 1/|s − β₁|` in a slightly narrower region that the local expansion of `L′/L`
 (AnalyticNumberTheoryPartI §0.30, its paragraph §0.30a) gives there, `β₁` being the exceptional zero of a real `χ`
 (4.1 (a)): for `q ≤ e^l` the region of (b) lies inside the classical one once `l` exceeds an absolute bound, and the
@@ -253,10 +269,10 @@ the supposition that every real zero `β ∈ (0, 1)` of the L-function of a real
 conductor `q′` satisfies `(1 − β)·log q′ ≥ c₂`, for one `c₂ > 0`; this supposition, the exclusion of Landau–Siegel
 zeros, is not contained in the classical zero-free region, which allows the exceptional zero (4.1 (c)).
 
-Any fixed exponent in place of `25` serves 2.1 and 2.2. The non-vanishing in (c) also follows from ZerosOfLFunctions
-§6.4 (the region `Re s > 1 − c/log(q(|Im s| + 3))` for every Dirichlet character modulo `q`, with at most one real
-exceptional zero) and `L(1, χ) ≠ 0`; the bound for the logarithmic derivative does not follow from that section alone,
-and follows from it together with AnalyticNumberTheoryPartI §0.30, its paragraph §0.30a (4.1).
+Any fixed exponent in place of `25` serves 2.1 and 2.2. The route proves (c) from (a) and the uniform form (b). In
+[ShortProof], (c) feeds 2.1 for the prime number theorem with an error term at fixed moduli, whose standard form is
+4.2 (a), and the uniform form (b), for all characters of modulus at most `e^l` at once, gives 2.2 (b), which 2.2 also
+derives without 1.3 and 1.4.
 
 *Needs:* 1.1, 1.3; Mathlib `DirichletCharacter.norm_LSeries_product_ge_one`.
 
@@ -300,17 +316,20 @@ and all large `l`, `F` is complex differentiable at every `s` with `Re s ≥ 1 �
 
 **In standard terms.** The theorem is an abstract Tauberian statement, in which no L-function occurs, and it is not
 stated here as a case of a published theorem: the Tauberian theorem of AnalyticNumberTheoryPartIII §12.1 and the
-library's theorems of Newman and of Wiener–Ikehara give limits without a rate (4.2 (c)). What
-OneSidedPrimeSumBoundsAndAdmissibleData §6.2 draws from it with 1.4 (c), as [ShortProof] does, the prime number
-theorem `|R_q(y)| ≤ (log y)^{−B}` for every `B` and all large `y`, for the remainders `R_q` of that roadmap's §0.1
-with `d` an odd prime not dividing `q`, is a consequence of the Siegel–Walfisz theorem at the fixed moduli `q` and
-`qd`, AnalyticNumberTheoryPartI §0.32 (4.2 (a)).
+library's theorems of Newman and of Wiener–Ikehara give limits without a rate, and the transfer theorem in Ingham's
+form, AnalyticNumberTheoryPartIII §10.2, bounds the summatory function of a Dirichlet series with coefficients
+`O(log n)`, where 2.1 bounds a Lipschitz function through its Laplace transform (4.2 (c)). What [ShortProof] draws
+from it with 1.4 (c), the prime number theorem `|R_q(y)| ≤ (log y)^{−B}` for every `B` and all large `y`, for the
+remainders `R_q` of OneSidedPrimeSumBoundsAndAdmissibleData §0.1 with `d` an odd prime not dividing `q`, is a
+consequence of the prime number theorem in arithmetic progressions with an error term at the fixed moduli `q` and
+`qd`, ZerosOfLFunctions §8.7 at `K = ℚ` (4.2 (a)); that roadmap's §6.2 derives it from that section.
 
 The library's Tauberian theorems of Newman and of Wiener–Ikehara (`TauCeti.LSeries.newmanLaplace_tendsto_integral`,
-`TauCeti.LSeries.wienerIkehara_of_eventually_nonneg`) give limits without a rate and do not serve here; the prime
-number theorem for the remainders `R_q` of OneSidedPrimeSumBoundsAndAdmissibleData §0.1, which that roadmap's §6.2
-draws from 2.1 and 1.4 (c), also follows from AnalyticNumberTheoryPartI §0.32 by orthogonality and partial summation
-(4.2 (a)).
+`TauCeti.LSeries.wienerIkehara_of_eventually_nonneg`) give limits without a rate and do not serve here. 2.1 is the
+formal proof's route to the prime number theorem with an error term at fixed moduli, of which 4.2 (a) is the
+standard form: with 1.4 (c) it gives the prime number theorem for the remainders `R_q` of
+OneSidedPrimeSumBoundsAndAdmissibleData §0.1, which ZerosOfLFunctions §8.7 gives by orthogonality and partial
+summation (4.2 (a)).
 
 *Needs:* Mathlib `Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le` (Cauchy's estimates for iterated
 derivatives), `hasDerivAt_integral_of_dominated_loc_of_deriv_le` (differentiation under the integral sign),
@@ -325,20 +344,40 @@ derivatives), `hasDerivAt_integral_of_dominated_loc_of_deriv_le` (differentiatio
 range of the Siegel–Walfisz theorem (Montgomery and Vaughan, *Multiplicative Number Theory I* (2007), Corollary 11.19):
 here one prime `p ≡ 1 (mod m^k)`, for the powers of one fixed `m` divisible by `4`, with `log p` in a window
 `[U, U + W]`, uniformly for `m^k ≤ W^A` and `W ≤ U ≤ W^A`; there is no count, and no exceptional zero has to be
-controlled.
+controlled. Statement (b) is derived here from the expansion of the logarithmic derivative near the line one,
+RieszSumsOverPrimesAndExceptionalZeros §0.30b, and the classical zero-free region, ZerosOfLFunctions §6.4.
 
 *Method of the formal proof:* (a): for `4 ∣ m`, every unit `u` modulo `m^k` with `u ≡ 1 (mod m²)` is `(1 + 2c)²` for a
 root `c` of `c² + c = (u − 1)/4`; the right side is divisible by `m`, hence nilpotent modulo `m^k`, and Newton's method
 from `c = 0` finds the root. So a character whose square is principal is trivial on these units. (b): such a character
 `χ` comes from a character `χ₁` modulo `m²` with `f_χ = f_{χ₁}`, as `m^k` and `m²` have the same prime factors; 1.4 (a)
-for the finitely many characters modulo `m²` supplies the hypothesis of 1.4 (b) near `1`, and 1.4 (b) at
-`l = (A + 1)log X` gives (b). (c): put `X = √W` and `n = m^k`. By orthogonality and 1.1 (b), the Dirichlet series of `Λ`
-on the class of `1` modulo `n` at `1 + z` is expressed through the `E_χ′/E_χ(1 + z)` of the characters modulo `n`, and
-(b), with `2A` for `A`, controls it on the disc `|z| ≤ 1/X`. If no prime `p ≡ 1 (mod n)` had `log p` in the window, `z`
-times the part of that series beyond `e^U`, divided by a Gaussian factor in `z`, would be at most `3U` on the circle
-`|z| = 1/X`, since the terms in the window would come only from prime powers that are not primes, whose series converges
-absolutely at `3/4` (`ψ − θ = O(√x)`); at `z = 0` it equals `e^{X/4−2}/φ(n)`, larger than `3U` once `X` is large, as
-`n, U ≤ X^{2A}`. The maximum principle excludes this.
+for the finitely many characters modulo `m²` supplies the hypothesis of 1.4 (b) near `1`, and 1.4 (b) at `l = (A + 1)log
+X` gives (b). (c): put `X = √W` and `n = m^k`. By orthogonality and 1.1 (b), the Dirichlet series of `Λ` on the class of
+`1` modulo `n` at `1 + z` is expressed through the `E_χ′/E_χ(1 + z)` of the characters modulo `n`, and (b), with `2A`
+for `A`, controls it on the disc `|z| ≤ 1/X`. If no prime `p ≡ 1 (mod n)` had `log p` in the window, `z` times the part
+of that series beyond `e^U`, divided by a Gaussian factor in `z`, would be at most `3U` on the circle `|z| = 1/X`, since
+the terms in the window would come only from prime powers that are not primes, whose series converges absolutely at
+`3/4` (`ψ − θ = O(√x)`); at `z = 0` it equals `e^{X/4−2}/φ(n)`, larger than `3U` once `X` is large, as `n, U ≤ X^{2A}`.
+The maximum principle excludes this.
+
+*Proof route:* (a) and (c) as in the method line, the root `c` of (a) by Mathlib
+`Polynomial.existsUnique_nilpotent_sub_and_aeval_eq_zero`; (b) from the expansion of the logarithmic derivative near
+the line one and the classical zero-free region, without 1.3 and 1.4. Let `X ≥ 2`, `k ≥ 2` with `n = m^k ≤ X^A`, `χ`
+modulo `n`, `ℒ = log 2n ≤ log 2 + A log X`, and `|s − 1| ≤ 1/X`. RieszSumsOverPrimesAndExceptionalZeros §0.30b at
+`t = 0`, for the entire function `E_χ` (the function `F` of that section), gives an absolute `C` such that the zeros
+`w` of `E_χ` with `|w − 2| ≤ 3` have `Re w < 1` and number at most `Cℒ` with multiplicity. The left side of its
+statement (b) is, up to the sign `(−1)^{k+1}`, the `k`-th Taylor coefficient at `2` of
+`g = E_χ′/E_χ − Σ_{|w−2|≤3} m_w/(· − w)`, which is holomorphic on the open disc of radius `3` about `2` once its
+removable singularities are filled; so those coefficients are at most `Cℒ2^{−k}`, and as `|s − 2| ≤ 1 + 1/X ≤ 3/2`,
+`|g(s)| ≤ 4Cℒ`. By ZerosOfLFunctions §6.4 at the modulus `n` (`dirichletLFunction_zeroFreeRegion`, with its constant
+`c₀`), every such `w` other than the exceptional zero `β₁` of a real `χ` has `Re w < 1 − c₀/log 6n`, as `|Im w| ≤ 3`;
+once `c₀/log 6n ≥ 2/X`, which holds for all large `X` depending on `A`, `|s − w| ≥ c₀/(2 log 6n)`. If `χ` is real, it
+is induced from one of the finitely many characters `χ₁` modulo `m²` (statement (a)), and `L(·, χ) = L(·, χ₁)`
+because every prime dividing `m^k` divides `m²`, so that the Euler factors of Mathlib
+`DirichletCharacter.LFunction_changeLevel` are `1`; each `E_{χ₁}` is entire and nonzero at `1` (1.1 (a)), so some
+`η = η(m) > 0` leaves no zero of any `L(·, χ₁)` in `[1 − η, 1)`. Hence `β₁ < 1 − η`, a simple zero, and
+`|s − β₁| ≥ η/2` once `X ≥ 2/η`. So `s` is not a zero of `E_χ`, and
+`|E_χ′(s)/E_χ(s)| ≤ 4Cℒ + Cℒ·2 log(6n)/c₀ + 2/η`, which is at most `X` for all large `X`, depending on `m` and `A`.
 
 Let `m ≥ 1` with `4 ∣ m`.
 
@@ -350,22 +389,27 @@ Let `m ≥ 1` with `4 ∣ m`.
 - (c) Let `A` be a natural number. For all large real `W` (depending on `m` and `A`): for every integer `k ≥ 2` with
   `m^k ≤ W^A` and every real `U` with `W ≤ U ≤ W^A`, there is a prime `p ≡ 1 (mod m^k)` with `U ≤ log p ≤ U + W`.
 
-**In standard terms.** (c) is the case `n = m^k` of a consequence of the Siegel–Walfisz theorem,
+**In standard terms.** (a) is the case of the modulus `m^k` of the classification of real primitive characters,
+AnalyticNumberTheoryPartI §0.34a (4.2 (d)). (c) is the case `n = m^k` of a consequence of the Siegel–Walfisz theorem,
 AnalyticNumberTheoryPartI §0.32: for every natural number `A` and all large `W`, depending on `A` only, every integer
 `1 ≤ n ≤ W^A` and every real `U` with `W ≤ U ≤ W^A`, some prime `p ≡ 1 (mod n)` has `U ≤ log p ≤ U + W` (4.2 (b)). The
 hypothesis `4 ∣ m`, the restriction to the powers of one modulus and the dependence of the threshold on `m` belong to
 the route through (a) and (b).
 
 The library's prime number theorem in progressions
-(`NumberField.Chebotarev.primeCount_primesCongruent_isEquivalent_logIntegral`) is for one fixed modulus and does not
-give the uniformity in `k`. AnalyticNumberTheoryPartI §0.32 (the Siegel–Walfisz theorem, in an effective form resting
+(`NumberField.Chebotarev.primeCount_primesCongruent_isEquivalent_logIntegral`) is for one fixed modulus, and the count
+in a ray class of ZerosOfLFunctions §8.7 has constants and a threshold that depend on the modulus; neither gives the
+uniformity in `k`. AnalyticNumberTheoryPartI §0.32 (the Siegel–Walfisz theorem, in an effective form resting
 on the exclusion of Landau–Siegel zeros) also implies (c), since `m^k ≤ W^A ≤ U^A ≤ (log p)^A` for the primes `p`
 concerned; so does RieszSumsOverPrimesAndExceptionalZeros §1.7b (iii) (Linnik's theorem with its lower bound
 `π(x; a, q) ≥ c′x/(q^{7/4} log x)` for `x ≥ q^L`, with `c′` and `L` absolute, where `π(x; a, q)` counts the primes
 `p ≤ x` with `p ≡ a (mod q)`; it is applied with `q = m^k`, `a = 1` at `x = e^{U+W}` and compared with the trivial bound
-`π(e^U; 1, m^k) ≤ e^U`).
+`π(e^U; 1, m^k) ≤ e^U`). That section rests on the same exclusion, through AnalyticNumberTheoryPartI §0.1.
 
-*Needs:* 1.1, 1.4; Mathlib `ArithmeticFunction.vonMangoldt.residueClass`, `Chebyshev.isBigO_psi_sub_theta_sqrt`.
+*Needs:* 1.1; RieszSumsOverPrimesAndExceptionalZeros §0.30b (Taylor coefficients of the logarithmic derivative);
+ZerosOfLFunctions §6.4 (The region for Hecke L-functions); Mathlib
+`Polynomial.existsUnique_nilpotent_sub_and_aeval_eq_zero`, `DirichletCharacter.LFunction_changeLevel`,
+`ArithmeticFunction.vonMangoldt.residueClass`, `Chebyshev.isBigO_psi_sub_theta_sqrt`.
 
 [ShortProof], `Lib/Analytic/Primes` (`New.factorsThrough_sq_of_sq_eq_one`,
 `New.eventually_norm_logDeriv_entireL_le_near_one`, `New.exists_prime_modEq_one_log_mem`; steps
@@ -392,13 +436,14 @@ Pólya–Vinogradov inequality, and no large sieve for real characters is used.
   `θ_c(u) = u^{1/2} Σ_{n≥1} c(n)w_j(nu)` for `u > 0`; the series converges absolutely, and
   `|θ_c(u)| ≤ 3u^{−1/2}e^{−u}`. For a Dirichlet character `χ`, `θ_χ` is the theta series of `n ↦ χ(n)`, of the parity
   of `χ` unless another parity is named.
-- `Γ_j(s) = ∫_0^∞ w_j(x)x^{s−1} dx` for `Re s > 0`.
+- `Γ_j(s) = Γ_ℝ(s + j)/2` (Mathlib `Complex.Gammaℝ`), half the gamma factor of a character of parity `j`. On
+  `Re s > 0` it is the Mellin transform `∫_0^∞ w_j(x)x^{s−1} dx` of `w_j` (3.2 (e)).
 - `cμ` is the sequence `n ↦ c(n)μ(n)`; for `T > 0`, `J_j(c, T) = ∫_{1/T}^∞ (|θ_c(u)| + |θ_{cμ}(u)|) du/u`, both theta
   series of parity `j`.
 - For an integer `n ≥ 1`, `n°` is its odd part, `n` divided by the largest power of `2` dividing it; `(a/b)` is the
   Jacobi symbol, for an integer `a` and an odd `b ≥ 1`.
 
-*Needs:* Mathlib `jacobiSym`, `ArithmeticFunction.moebius`, `mellin`.
+*Needs:* Mathlib `jacobiSym`, `ArithmeticFunction.moebius`, `Complex.Gammaℝ`.
 
 [ShortProof], `Lib/Analytic/DirichletTheta` (`New.gaussianMonomial`, `New.gaussianTheta`, `New.thetaSeries`,
 `New.gaussianMellin`, `New.summable_and_norm_gaussianTheta_le`, `New.norm_thetaSeries_le`);
@@ -421,7 +466,7 @@ into (a). For any `χ ≠ χ₀`, the bound `|χ̂| ≤ 1` turns it, for `t ≤ 
 which the bound of 3.1 gives for `t ≥ 1`; this makes the integral in (b) absolutely convergent and holomorphic on
 `Re s > 0`, and (b) then follows from (d) by analytic continuation. (d) is integration term by term on `Re s > 1`; (c)
 splits the integral at `q^{−1/2}`, the fixed point of `u ↦ 1/(qu)`, and maps one half onto the other with (a); (e) is a
-change of variable in the integral defining `Γ_j`.
+change of variable in the Mellin integral of `w_j`.
 
 Let `j ∈ {0, 1}`.
 
@@ -433,15 +478,15 @@ Let `j ∈ {0, 1}`.
 - (d) For every `c : ℕ → ℂ` with `|c(n)| ≤ 1` and every `s` with `Re s > 1`, the theta series of `c` of parity `j`
   satisfies `∫_0^∞ θ_c(u)u^{s−1/2} du/u = Γ_j(s)Σ_{n≥1}c(n)n^{−s}`. In particular, for every Dirichlet character `χ`,
   the theta series of `χμ` of parity `j` has the transform `Γ_j(s)/L(s, χ)` on `Re s > 1`.
-- (e) `Γ_j(s) = Γ_ℝ(s + j)/2` for `Re s > 0`; so `Γ_j` is holomorphic and without zeros on `Re s > 0`, and bounded on
-  `1/2 ≤ Re s ≤ 2`.
+- (e) For `Re s > 0`, `Γ_j(s) = ∫_0^∞ w_j(x)x^{s−1} dx`, the Mellin transform of `w_j`; `Γ_j` is holomorphic and
+  without zeros on `Re s > 0`, and bounded on `1/2 ≤ Re s ≤ 2`.
 
 HalfIntegralWeightModularForms §4.1 has the Fricke identity, with the Gauss sum, for primitive even characters, and
 LFunctions §§5.4, 6.8 the Mellin representation on `Re s > 1`; they do not give (a) for odd characters or (b) on
 `0 < Re s ≤ 1`; 4.4 (c) states the transformation, with the root number, for both parities.
 
 *Needs:* 3.1; Mathlib `HurwitzZeta.evenKernel_functional_equation`, `HurwitzZeta.oddKernel_functional_equation`,
-`hasSum_mellin_pi_mul_sq`, `DirichletCharacter.norm_gaussSum_stdAddChar`.
+`hasSum_mellin_pi_mul_sq`, `mellin`, `DirichletCharacter.norm_gaussSum_stdAddChar`.
 
 [ShortProof], `Lib/Analytic/DirichletTheta` (`New.norm_thetaSeries_inv`, `New.hasMellin_thetaSeries_char`,
 `New.integral_norm_thetaSeries_div`, `New.mellin_thetaSeries`, `New.mellin_thetaSeries_moebius`, `New.gaussianMellin_eq`,
@@ -503,6 +548,10 @@ and take all theta series of parity `j`.
 
 - (a) `Σ_{1≤v≤T²} |θ_{α_v}(u)|² ≤ C T² u^{−2δ}` for every `u ≥ 1/T`.
 - (b) `Σ_{1≤v≤T²} J_j(α_v, T) ≤ C T^{2+δ}`.
+
+Heath-Brown's quadratic large sieve, AnalyticNumberTheoryPartII §5.29, bounds mean squares of sums of real characters
+in every range, over the primitive real characters of conductor at most `Q`, with a factor `(QN)^ε`; at `Q = T²` this
+factor grows with `T`, so it does not give (a) at `u = 1/log T`, where the right side of (a) is `C T²(log T)^{2δ}`.
 
 *Needs:* 3.1; ExplicitCharacterSumsAndSieves §3.2 (Pólya–Vinogradov for every nonprincipal character); Mathlib
 `jacobiSym`.
@@ -579,9 +628,10 @@ Several statements of Layers 1–3 are weaker or cruder forms of published theor
 proves them without those theorems. The published theorems are the reference, and this layer states, for each such
 statement, the published theorem that implies it, in the range and with the constants that the section gives, and the
 general roadmap section that states that theorem, where there is one: the classical zero-free region, with its
-possible exceptional zero, for 1.4 (4.1), the Siegel–Walfisz theorem for 2.2 (c) and for the prime number theorem that
-2.1 gives (4.2), and the convexity bound, the functional equation and the theta transformation formula for 1.3, 1.2
-and 3.2 (a) (4.4). For the count of quadratic twists of 3.5 it states what the zero-density estimate of
+possible exceptional zero, and the classical bounds for the logarithmic derivative for 1.4 (4.1), the prime number
+theorem in arithmetic progressions with an error term for what 2.1 gives at fixed moduli and the Siegel–Walfisz
+theorem for 2.2 (c) (4.2), and the convexity bound, the functional equation and the theta transformation formula for
+1.3, 1.2 and 3.2 (a) (4.4). For the count of quadratic twists of 3.5 it states what the zero-density estimate of
 AnalyticNumberTheoryPartI §1.7 gives, and the range that it does not reach (4.3). [ShortProof] proves none of the
 sections of this layer; their routes rest on the sections they name.
 
@@ -589,7 +639,8 @@ sections of this layer; their routes rest on the sections they name.
 
 *Origin:* this roadmap's own formulation: the implication from the classical zero-free region of Dirichlet L-functions
 (Montgomery and Vaughan, *Multiplicative Number Theory I* (2007), Theorem 11.3), with the bound for the logarithmic
-derivative that the local expansion of `L′/L` gives inside it, to 1.4.
+derivative that the local expansion of `L′/L` gives inside it, to 1.4; and the implication from the classical bound
+for the logarithmic derivative of one L-function, AnalyticNumberTheoryPartIII §10.3, to 1.4 (c).
 
 *Proof route:* (a) Let `ψ` modulo `q′ ∣ q` be the primitive character inducing `χ`. Off `Re s = 0`,
 `L(s, χ) = L(s, ψ)·∏_{p∣q, p∤q′}(1 − ψ(p)p^{−s})` (Mathlib `DirichletCharacter.LFunction_changeLevel`), and on
@@ -619,7 +670,15 @@ exceptional zero of one fixed `χ`, if there is one, satisfies `β₁ < 1 − 1/
 character has no exceptional zero, so `β₁` is a real zero in `(0, 1)` of `L(·, ψ)`, `ψ` real, primitive and
 nonprincipal of conductor `q′` with `3 ≤ q′ ≤ q ≤ e^l`, and the supposition gives `1 − β₁ ≥ c₂/log q′ ≥ c₂/l`; then
 `β₁ < 1 − l^{−25}` and `|s − β₁| ≥ c₂/l − l^{−25} ≥ c₂/(2l)` on the region of 1.4 (b) for large `l`, so that region
-contains no zero of `E_χ`, and (a) gives the bound `C₁(2l + 2)² + 2l/c₂`, which is at most `2l^{25}` for large `l`.
+contains no zero of `E_χ`, and (a) gives the bound `C₁(2l + 2)² + 2l/c₂`, which is at most `2l^{25}` for large
+`l`. (d) Fix `χ` modulo `q`, and let `ψ` be the ray class character of `ℚ` of modulus `(q)∞` that
+AnalyticNumberTheoryPartI §0.30 attaches to `χ`: its L-function is `L(·, χ)`, and `ψ` is trivial exactly when `χ` is
+principal. AnalyticNumberTheoryPartIII §10.3 gives `c > 0`, `C`, and `G` holomorphic on a neighbourhood of
+`R_c = {s : Re s ≥ 1 − c/log(|Im s| + 3)}`, such that `L(s, χ) ≠ 0` and `−L′/L(s, χ) = G(s) + δ_χ/(s − 1)` on
+`R_c ∖ {1}`, and `|G| ≤ C log(|Im s| + 3)` on `R_c`. The factor `s − 1` of `E_χ` for principal `χ` adds `1/(s − 1)` to
+the logarithmic derivative, so `E_χ′/E_χ = −G` on `R_c ∖ {1}`; as `E_χ(1) ≠ 0` (1.1 (a)), `E_χ` has no zero on `R_c`,
+and `E_χ′/E_χ = −G` there by continuity. For `|s| ≤ e^l` and `l ≥ 1`, `log(|Im s| + 3) ≤ l + 2`, so the region of
+1.4 (b) lies in `R_c` once `l^{−25} ≤ c/(l + 2)`, and `|E_χ′/E_χ(s)| ≤ C(l + 2) ≤ 2l^{25}` on it once `l` is large.
 
 Let `c₀ > 0` be a constant for which the Dirichlet form of ZerosOfLFunctions §6.4
 (`dirichletLFunction_zeroFreeRegion`) gives: for every Dirichlet character `χ` modulo `q ≥ 1`, primitive or not,
@@ -634,8 +693,8 @@ has an exceptional zero.
 (b) *1.4 from the classical region.* There is an absolute `l₁` such that for every `l ≥ l₁`, every Dirichlet character
 `χ` modulo `q ≤ e^l` for which, when `χ` is real, `L(·, χ)` has no zero in `[1 − 1/l, 1)`, and every `s` with
 `Re s ≥ 1 − l^{−25}` and `|s| ≤ e^l`: `E_χ(s) ≠ 0` and `|E_χ′(s)/E_χ(s)| ≤ 2l^{25}`. The hypothesis of 1.4 (b) on real
-characters implies the one here; so (a) implies 1.4 (b) for `l ≥ max(l₁, 10¹⁰)`, and 1.4 (c) for every `χ`. The uses
-of 1.4 (b) in 2.2 are at large `l`, where this threshold does not matter.
+characters implies the one here; so (a) implies 1.4 (b) for `l ≥ max(l₁, 10¹⁰)`, and 1.4 (c) for every `χ`. The use
+of 1.4 (b) in the method of 2.2 is at large `l`, where this threshold does not matter.
 
 (c) *Without the hypothesis on real characters.* ZerosOfLFunctions §6.4 places no lower bound on `1 − β₁`, and the
 conclusion of 1.4 (b) fails for a real `χ` whose exceptional zero satisfies `β₁ ≥ 1 − l^{−25}`. A lower bound for
@@ -646,28 +705,37 @@ character modulo `q ≤ e^l`, with no hypothesis on real characters. The supposi
 Landau–Siegel zeros, which AnalyticNumberTheoryPartI §0.34 (Uniform exclusion of Landau–Siegel zeros) states; the
 classical zero-free region does not contain it, and no section of Layers 1–3 uses it.
 
+(d) *1.4 (c) from the bound for one character.* For every Dirichlet character `χ` modulo `q ≥ 1`, the classical
+bound for the logarithmic derivative, AnalyticNumberTheoryPartIII §10.3, read on `L(·, χ)` through
+AnalyticNumberTheoryPartI §0.30, implies the conclusion of 1.4 (c): for all large `l`, depending on `χ`,
+`E_χ(s) ≠ 0` and `|E_χ′(s)/E_χ(s)| ≤ 2l^{25}` for every `s` with `Re s ≥ 1 − l^{−25}` and `|s| ≤ e^l`. For one fixed
+`χ` the width of that section depends on `χ` and leaves out an exceptional zero, so this implication needs neither
+statement (a) nor a hypothesis on real characters.
+
 1.4 records a region of width `l^{−25}` and the bound `2l^{25}`, where (a) gives, for `q ≤ e^l` and `|s| ≤ e^l`, a
 region of width of order `1/l` and a bound of order `l²` away from an exceptional zero; it does not locate an
 exceptional zero.
 
-*Needs:* 1.1, 1.4; ZerosOfLFunctions §6.4 (The region for Hecke L-functions), §6.2 (The region for the Dedekind zeta
-function), §4.4 (The local count for the two families); AnalyticNumberTheoryPartI §0.30 (Rational
-Dirichlet-to-ray-class dictionary), its paragraph §0.30a (Conductor-uniform rational logarithmic-derivative adapter),
-§0.33 (Zero-free zeta strip and logarithmic bounds), its paragraph §0.33a (Derivative and logarithmic-derivative
-bounds right of the curve); Mathlib `DirichletCharacter.LFunction_changeLevel`.
+*Needs:* 1.1, 1.4; ZerosOfLFunctions §6.4, §6.2, §4.4; AnalyticNumberTheoryPartI §0.30, §0.30a, §0.33, §0.33a;
+AnalyticNumberTheoryPartIII §10.3 (The classical logarithmic-derivative bound); Mathlib
+`DirichletCharacter.LFunction_changeLevel`.
 
-### 4.2 The Siegel–Walfisz theorem, the remainders `R_q` and primes in windows
+### 4.2 The prime number theorem in progressions, the remainders `R_q`, primes in windows and real characters
 
-*Origin:* this roadmap's own formulation: consequences of the Siegel–Walfisz theorem (Montgomery and Vaughan,
-*Multiplicative Number Theory I* (2007), Corollary 11.19) that [ShortProof] obtains instead from 2.1 with 1.4 (c), and
-from 2.2 (a), (b).
+*Origin:* this roadmap's own formulation: consequences of the prime number theorem in arithmetic progressions with an
+error term, at fixed moduli, of the Siegel–Walfisz theorem (Montgomery and Vaughan, *Multiplicative Number Theory I*
+(2007), Corollary 11.19) and of the classification of real primitive characters, for what [ShortProof] obtains
+instead from 2.1 with 1.4 (c), from 2.2 (a), (b), and by Newton's method in 2.2 (a).
 
 *Proof route:* (a) The classes `a_b` exist and are prime to `qd` by the Chinese remainder theorem, as `d ∤ q` and
-`d ∤ b`. The `ψ` form of AnalyticNumberTheoryPartI §0.32 (its signature `siegel_walfisz`), at the fixed moduli `q` and
-`qd`, gives `ψ(t; a, r) = t/φ(r) + O_A(t(log t)^{−A})` for every `A` and every class `a` prime to `r`, and
-`Σ_{1≤b<d} (b/d) = 0`; hence `|𝓔_q(t)| ≤ C·t(log t)^{−A}` for all large `t`, and for every `t ≥ 2` once `C` is
-enlarged, `𝓔_q` being bounded on bounded intervals. For `A > 1` and `y > 1`,
-`∫_y^∞ t(log t)^{−A}·t^{−2} dt = (log y)^{1−A}/(A − 1)`. With `λ_q`, `G_q`, `c_q` and `R_q` as in
+`d ∤ b`. Through AnalyticNumberTheoryPartI §0.30, the ray class group of `ℚ` of modulus `(r)∞` is `(ℤ/r)ˣ`, an ideal
+`(n)` with `n ≥ 1` prime to `r` going to the class of `n`, and the weight of `(n)` in the sum *rayClassPsi* of
+ZerosOfLFunctions §8.7 is `Λ(n)`; so at `K = ℚ`, for a class `a` prime to `r`, that sum is `ψ(t; a, r)`, and
+`#Cl_{(r)∞} = φ(r)`. At a fixed modulus §8.7 gives `ψ(t; a, r) = t/φ(r) + O(t exp(−c√log t))` for some `c > 0`, its
+exceptional terms being `O(t^β)` with `β < 1` and absorbed by the error. Applied at `r = q` and at `r = qd`, with
+`Σ_{1≤b<d} (b/d) = 0`, this gives `|𝓔_q(t)| ≤ C′·t exp(−c√log t)`, hence `|𝓔_q(t)| ≤ C·t(log t)^{−A}` for every `A`
+and all large `t`, and for every `t ≥ 2` once `C` is enlarged, `𝓔_q` being bounded on bounded intervals. For `A > 1`
+and `y > 1`, `∫_y^∞ t(log t)^{−A}·t^{−2} dt = (log y)^{1−A}/(A − 1)`. With `λ_q`, `G_q`, `c_q` and `R_q` as in
 OneSidedPrimeSumBoundsAndAdmissibleData §0.1, writing `1/n − 1/y = ∫_n^y t^{−2} dt` in the definition of `R_q` gives
 `R_q(y) = ∫₁^y 𝓔_q(t)t^{−2} dt − c_q` for `y ≥ 1`. By orthogonality modulo `q`, `d` being odd and prime to
 `q`, `G_q(s) = Σ λ_q(n)n^{−s} − s/(φ(q)(s − 1))` on `Re s > 1`, and partial summation turns this into
@@ -675,46 +743,77 @@ OneSidedPrimeSumBoundsAndAdmissibleData §0.1, writing `1/n − 1/y = ∫_n^y t^
 with `A > 1`, to `∫₁^∞ 𝓔_q(t)t^{−2} dt`, so the meromorphic function `G_q` has no pole at `1` and
 `c_q = Re G_q(1) = G_q(1)` is that integral. Hence `R_q(y) = −∫_y^∞ 𝓔_q(t)t^{−2} dt`, and with `A = B + 2`,
 `|R_q(y)| ≤ C(log y)^{−B−1}/(B + 1) ≤ (log y)^{−B}` for `y ≥ 2` with `log y ≥ C/(B + 1)`. (b) Let `1 ≤ n ≤ W^A`
-and `W ≤ U ≤ W^A`. At `x = e^U` and at `x = e^{U+W}`, `n ≤ (log x)^A`, so the prime-count form of
-AnalyticNumberTheoryPartI §0.32 (its signature `siegel_walfisz_primeCount`), with range exponent `A` and error
-exponent `A + 2`, gives
+and `W ≤ U ≤ W^A`. At `x = e^U` and at `x = e^{U+W}`, `n ≤ (log x)^A`, so the supposition, with range exponent `A`
+and error exponent `A + 2`, gives
 `π(e^{U+W}; 1, n) − π(e^U; 1, n) = (Li(e^{U+W}) − Li(e^U))/φ(n) + O(e^{U+W}U^{−A−2})`. For `W ≥ 1` the main term is at
 least `e^{U+W}/(2(U + W)n) ≥ e^{U+W}/(4U^{A+1})`, which exceeds the error once `U` is large; so some prime
-`p ≡ 1 (mod n)` has `U < log p ≤ U + W`.
+`p ≡ 1 (mod n)` has `U < log p ≤ U + W`. (d) Let `k ≥ 2` and let `χ` modulo `m^k` have `χ²` principal. If `χ` is
+principal, it is induced from the principal character modulo `m²`. Otherwise let `ψ` be the primitive character
+inducing `χ` (Mathlib `DirichletCharacter.primitiveCharacter`, `DirichletCharacter.primitiveCharacter_isPrimitive`,
+`DirichletCharacter.changeLevel_primitiveCharacter`), of conductor `f ∣ m^k` (`DirichletCharacter.conductor_dvd_level`).
+Changing the level is an injective homomorphism of the groups of characters
+(`DirichletCharacter.changeLevel_eq_one_iff`), so `ψ²` is trivial because `χ²` is, and its values on units are `±1`;
+and `ψ` is not trivial because `χ` is not. So `ψ` is a primitive nonprincipal real character, and by
+AnalyticNumberTheoryPartI §0.34a, `f = |D|` for a fundamental discriminant `D` (Mathlib `Int.IsFundamentalDiscr`); by
+`Int.isFundamentalDiscr_iff_squarefree`, `f` is an odd squarefree number, or `4` or `8` times one. Every prime factor
+of `f` divides `m^k`, hence `m`; so the odd part of `f`, which is squarefree, divides `m`, and the power of `2` in `f`
+divides `8`, which divides `m²` because `4 ∣ m`. Hence `f ∣ m²`, and `χ`, which factors through its conductor
+(`DirichletCharacter.factorsThrough_conductor`), factors through `m²`, a divisor of `m^k`
+(`DirichletCharacter.FactorsThrough.mono`): it is induced from a character modulo `m²`.
 
 (a) *The twisted prime sum behind the remainders `R_q`.* Let `q ≥ 1` and let `d` be an odd prime not dividing `q`.
 For `1 ≤ b < d` let `a_b` be the class modulo `qd` with `a_b ≡ 1 (mod q)` and `a_b ≡ b (mod d)`. For real `t ≥ 1` let
 `ψ(t; a, r) = Σ_{n≤t, n≡a (mod r)} Λ(n)` and `𝓔_q(t) = ψ(t; 1, q) − Σ_{1≤b<d} (b/d)·ψ(t; a_b, qd) − t/φ(q)`. The
-Siegel–Walfisz theorem, AnalyticNumberTheoryPartI §0.32, at the moduli `q` and `qd`, implies: for every `A > 0` there
-is `C`, depending on `A`, `q` and `d`, with `|𝓔_q(t)| ≤ C·t(log t)^{−A}` for every `t ≥ 2`; hence, for `A > 1`,
-`∫_y^∞ |𝓔_q(t)|t^{−2} dt ≤ C(log y)^{1−A}/(A − 1)` for every `y ≥ 2`. For the sequence `λ_q` of
+prime number theorem in arithmetic progressions with an error term, ZerosOfLFunctions §8.7 at `K = ℚ`, at the fixed
+moduli `q` and `qd`, implies: for every `A > 0` there is `C`, depending on `A`, `q` and `d`, with
+`|𝓔_q(t)| ≤ C·t(log t)^{−A}` for every `t ≥ 2`; hence, for `A > 1`, `∫_y^∞ |𝓔_q(t)|t^{−2} dt ≤ C(log y)^{1−A}/(A − 1)`
+for every `y ≥ 2`. For the sequence `λ_q` of
 OneSidedPrimeSumBoundsAndAdmissibleData §0.1, `𝓔_q(t) = Σ_{n≤t} λ_q(n) − t/φ(q)`; partial summation, with the
 constant `c_q` fixed by the Dirichlet series of `λ_q`, turns this bound into the prime number theorem
 `|R_q(y)| ≤ (log y)^{−B}`, for every `B > 0` and all large `y`, for the remainders `R_q = R_q^{(d)}` of that section,
-which that roadmap's §6.2 draws from 2.1 and 1.4 (c), at `q = q₀` and `q = 1`, as [ShortProof] does.
+which [ShortProof] draws from 2.1 and 1.4 (c), at `q = q₀` and `q = 1`, and which that roadmap's §6.2 derives from
+ZerosOfLFunctions §8.7 by the same orthogonality and partial summation.
 
-(b) *Primes in windows.* AnalyticNumberTheoryPartI §0.32 implies: for every natural number `A` and all large real `W`,
-depending on `A` only, for every integer `n` with `1 ≤ n ≤ W^A` and every real `U` with `W ≤ U ≤ W^A`, there is a
-prime `p ≡ 1 (mod n)` with `U ≤ log p ≤ U + W`. With `n = m^k` this is 2.2 (c), for every `m ≥ 1` and with a threshold
-that does not depend on `m`.
+(b) *Primes in windows.* Suppose the Siegel–Walfisz theorem in its classical form (Montgomery and Vaughan,
+Corollary 11.19): for all `A, B > 0` there are `C` and `x₀` with `|π(x; a, n) − Li(x)/φ(n)| ≤ C·x(log x)^{−B}` for
+every `x ≥ x₀`, every `n ≤ (log x)^A` and every `a` prime to `n`, `π(x; a, n)` counting the primes `p ≤ x` with
+`p ≡ a (mod n)` and `Li(x) = ∫_2^x dt/log t`. Then for every natural number `A` and all large real `W`, depending on
+`A` only, for every integer `n` with `1 ≤ n ≤ W^A` and every real `U` with `W ≤ U ≤ W^A`, there is a prime
+`p ≡ 1 (mod n)` with `U ≤ log p ≤ U + W`. With `n = m^k` this is 2.2 (c), for every `m ≥ 1` and with a threshold
+that does not depend on `m`. The supposition is the statement of the signature `siegel_walfisz_primeCount` of
+AnalyticNumberTheoryPartI §0.32, which obtains it, with effective constants, from its §0.34; no section of Layers 1–3
+uses it.
 
 (c) *The Tauberian theorem.* 2.1 is an abstract statement, in which no L-function occurs, and this layer names no
 published theorem of which it is a case: the Tauberian theorem of AnalyticNumberTheoryPartIII §12.1 and the library's
-theorems of Newman and of Wiener–Ikehara cited in 2.1 give limits without a rate, and the estimates with error terms
-of AnalyticNumberTheoryPartI §0.18 and §0.32 are derived there from the explicit formula with a zero-free region, and
-in the form stated there also from its §0.34, not from a Tauberian theorem. The comparison is made for what 2.1 gives
-with 1.4 (c) for the remainders, which is (a).
+theorems of Newman and of Wiener–Ikehara cited in 2.1 give limits without a rate. The transfer theorem in Ingham's
+form, AnalyticNumberTheoryPartIII §10.2, passes by a contour integral from a zero-free region with a polylogarithmic
+bound to an error term for the summatory function of a Dirichlet series with coefficients `O(log n)`, where 2.1 bounds
+a Lipschitz function through one Taylor coefficient of its Laplace transform; neither theorem is a case of the other.
+The estimates with error terms of ZerosOfLFunctions §8.7 are derived there from the explicit formula with a zero-free
+region, not from a Tauberian theorem. The comparison is made for what 2.1 gives with 1.4 (c) for the remainders, which
+is (a).
+
+(d) *Real characters modulo `m^k`.* The classification of real primitive characters, AnalyticNumberTheoryPartI
+§0.34a, implies 2.2 (a): for every `m ≥ 1` with `4 ∣ m` and every `k ≥ 2`, every Dirichlet character modulo `m^k`
+whose square is principal is induced from a character modulo `m²`. The implication uses only the shape of the
+conductor of a real primitive character, an odd squarefree number or `4` or `8` times one.
 
 2.2 (c) gives one prime in each window and no count, where (b) comes from an asymptotic count; and the prime number
-theorem for `R_q` records no rate beyond every power of `log y`. (a) and (b) use the Siegel–Walfisz theorem in its
-classical form (Montgomery and Vaughan, Corollary 11.19), which gives the statements of the signatures
-`siegel_walfisz` and `siegel_walfisz_primeCount`, and whose constants and thresholds the published proofs do not make
-effective; so this route gives no effective threshold in (b). (a) uses it at two fixed moduli only, where it is the
-prime number theorem in arithmetic progressions with an error term. AnalyticNumberTheoryPartI §0.32 asks in addition
-for effective constants and thresholds, which it obtains from the exclusion of Landau–Siegel zeros
-(AnalyticNumberTheoryPartI §0.34); (a) and (b) do not use that effectivity and do not depend on that exclusion.
+theorem for `R_q` records no rate beyond every power of `log y`. Statement (a) uses the prime number theorem in
+arithmetic progressions at the two fixed moduli `q` and `qd` only, with the error term of ZerosOfLFunctions §8.7, and
+needs no uniformity in the modulus. Statement (b) takes the Siegel–Walfisz theorem in its classical form as its
+supposition; the published proofs do not make its constants and thresholds effective, so statement (b) gives no
+effective threshold. AnalyticNumberTheoryPartI §0.32 states that theorem with effective constants and thresholds,
+which it obtains from the exclusion of Landau–Siegel zeros (AnalyticNumberTheoryPartI §0.34); statement (b) does not
+depend on that section.
 
-*Needs:* 2.1, 2.2; AnalyticNumberTheoryPartI §0.32 (Siegel–Walfisz theorem); Mathlib `legendreSym`.
+*Needs:* 2.1, 2.2; ZerosOfLFunctions §8.7 (Effective counting in a ray class);
+AnalyticNumberTheoryPartI §0.30, §0.34a; Mathlib `legendreSym`, `DirichletCharacter.primitiveCharacter`,
+`DirichletCharacter.primitiveCharacter_isPrimitive`, `DirichletCharacter.changeLevel_primitiveCharacter`,
+`DirichletCharacter.conductor_dvd_level`,
+`DirichletCharacter.changeLevel_eq_one_iff`, `DirichletCharacter.factorsThrough_conductor`,
+`DirichletCharacter.FactorsThrough.mono`, `Int.IsFundamentalDiscr`, `Int.isFundamentalDiscr_iff_squarefree`.
 
 ### 4.3 Zero-density estimates and the count for quadratic twists
 
@@ -805,10 +904,10 @@ gives `θ_χ(1/(qt)) = i^j√q τ(χ̄)^{−1}θ_χ̄(t)`, the sign `χ̄(−1) 
 `Re s < 0`, `ord_s L(·, χ) = 1` if `s + j ∈ {0, −2, −4, …}` and `0` otherwise. With `L(s, χ) ≠ 0` on `Re s ≥ 1`
 (`s ≠ 1`), this gives 1.2, with multiplicities.
 
-(b) *The convexity bound and 1.3.* There are absolute constants `κ ≥ 2` and `l₃` such that for every `l ≥ l₃` and
-every Dirichlet character `χ` modulo `q ≤ e^l`, primitive or not: `|f_χ(s)| ≤ l^κ` for every `s` with `Re s ≥ 1 − 1/l`
-and `|s| ≤ 3e^l`, and `|f_χ′(s)| ≤ 2l^{κ+1}` for every `s` with `Re s ≥ 1 − 1/(2l)` and `|s| ≤ 2e^l`. This is 1.3 (b),
-(c) with `l^κ` and `2l^{κ+1}` in place of `l²` and `2l³`, which serve 1.4 (1.3). For primitive nonprincipal `χ` the
+(b) *The convexity bound and 1.3.* There are absolute constants `κ ≥ 2` and `l₃` such that for every `l ≥ l₃` and every
+Dirichlet character `χ` modulo `q ≤ e^l`, primitive or not: `|f_χ(s)| ≤ l^κ` for every `s` with `Re s ≥ 1 − 1/l` and
+`|s| ≤ 3e^l`, and `|f_χ′(s)| ≤ 2l^{κ+1}` for every `s` with `Re s ≥ 1 − 1/(2l)` and `|s| ≤ 2e^l`. This is 1.3 (b), (c)
+with `l^κ` and `2l^{κ+1}` in place of `l²` and `2l³`, which serve 1.4 (1.3). For primitive nonprincipal `χ` the
 convexity bound alone gives order `l`; the power `κ` comes from the deleted Euler factors.
 
 (c) *The theta transformation and 3.2 (a).* Let `χ ≠ χ₀` be a primitive Dirichlet character modulo `q` of parity `j`,
@@ -837,13 +936,13 @@ These sections cite this roadmap:
 - OneSidedPrimeSumBoundsAndAdmissibleData §3.7 (admissible data exist at every large integer): 2.2 (c) with
   `m = q₀d`, for the primes `p₀`, `p₁` and the prime level `N` of the data, `≡ 1` modulo a power of `q₀d`, with
   logarithm in a prescribed window.
-- OneSidedPrimeSumBoundsAndAdmissibleData §6.2 (the one-sided bound): 2.1 with 1.4 (c), for the prime number theorem
-  `|R_q(y)| ≤ (log y)^{−B}` for its remainders at `q = q₀` and `q = 1`, applied at the second cut-off.
 - IdelicReciprocityCountsAndCyclotomicClassGroups §10.2 (b) (the trivial zeros, for Voronoi-type congruences): 1.2 at
   the negative integers, for the trivial zeros of imprimitive characters.
 
-[ShortProof] uses three more results of this roadmap in proofs of sections that cite existing roadmap sections, Mathlib
-or the library for them: 1.1 (b)–(d) in OneSidedPrimeSumBoundsAndAdmissibleData §0.2, for the transform of the remainder
+[ShortProof] uses four more results of this roadmap in proofs of sections that cite existing roadmap sections, Mathlib
+or the library for them: 2.1 with 1.4 (c) in OneSidedPrimeSumBoundsAndAdmissibleData §6.2, for the prime number
+theorem `|R_q(y)| ≤ (log y)^{−B}` at `q = q₀` and `q = 1`, which that section derives from ZerosOfLFunctions §8.7;
+1.1 (b)–(d) in OneSidedPrimeSumBoundsAndAdmissibleData §0.2, for the transform of the remainder
 of the prime sum and its residues; 1.2 in the open strip in OneSidedPrimeSumBoundsAndAdmissibleData §6.4 (b), the strip
 form on the critical line; and 1.1 (d), for the twist by `(·/d)` of the character modulo `1`, in
 ThetaFunctionsAndUnitsOfCMLattices §5.4.
@@ -892,13 +991,24 @@ On Tau Ceti's main branch, later than the revision pinned here:
   has no pole in `Re s > β`: PositivityOfDirichletSeriesWithKernels §6.4 (b). Used by OneSidedPrimeSumBoundsAndAdmissibleData
   §0.2 (the one-sided criterion), with `g(u) = R_q(e^u)e^u` for the remainder `R_q` of that roadmap, simple poles and
   residues of nonnegative real part at the real points.
+- The classification of real primitive characters: a real primitive nonprincipal Dirichlet character of conductor `f`
+  is the Kronecker character of a fundamental discriminant `D` with `|D| = f`: AnalyticNumberTheoryPartI §0.34a (used
+  in 4.2 (d)).
+- The expansion of the logarithmic derivative near the line one, uniform in the modulus, for every Dirichlet
+  character: at most `C log(q(|t| + 2))` zeros in the disc of radius `3` about `2 + it`, and Taylor coefficients of
+  `E_χ′/E_χ` minus their contribution bounded by `C log(q(|t| + 2))2^{−k}`: RieszSumsOverPrimesAndExceptionalZeros
+  §0.30b (used in 2.2 (b)).
 - The primitivity of `ψ·(·/d)` for primitive `ψ` modulo `q′` and an odd prime `d ∤ q′`: ClassicalArithmeticCompletion
   §§1.5–1.6 (used in 3.5 and 4.3).
 - The classical zero-free region for every Dirichlet character, with at most one exceptional zero, the region for `ζ`,
-  and the local count of zeros: ZerosOfLFunctions §6.4, §6.2, §4.4 (used in 4.1).
-- The local expansion of `L′/L` for primitive characters and the bound for `ζ′/ζ + 1/(s − 1)` to the right of the
-  classical curve: AnalyticNumberTheoryPartI §0.30 (paragraph §0.30a), §0.33 (paragraph §0.33a) (used in 4.1).
-- The Siegel–Walfisz theorem in its `ψ` and prime-count forms: AnalyticNumberTheoryPartI §0.32 (used in 4.2).
+  and the local count of zeros: ZerosOfLFunctions §6.4, §6.2, §4.4 (used in 4.1; §6.4 also in 2.2 (b)).
+- The identification of Dirichlet characters with ray class characters of `ℚ`, the local expansion of `L′/L` for
+  primitive characters and the bound for `ζ′/ζ + 1/(s − 1)` to the right of the classical curve:
+  AnalyticNumberTheoryPartI §0.30 (paragraph §0.30a), §0.33 (paragraph §0.33a) (used in 4.1; §0.30 also in 4.2).
+- The classical bound for the logarithmic derivative of one Hecke L-function, with constants depending on the
+  character: AnalyticNumberTheoryPartIII §10.3 (used in 4.1).
+- The prime number theorem with an error term in a ray class, at `K = ℚ` and a fixed modulus: ZerosOfLFunctions §8.7
+  (used in 4.2 (a)).
 - The zero-density estimate for the primitive characters of bounded conductor: AnalyticNumberTheoryPartI §1.7 (used in
   4.3).
 - Rademacher's convexity bound for primitive Dirichlet L-functions and for `ζ`: ExplicitZetaBounds §3.2 (used in 4.4).
