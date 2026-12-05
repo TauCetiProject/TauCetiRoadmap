@@ -74,8 +74,8 @@ foliations, and Layer 11 triangulations and PL structures. Layer 9 also treats c
 bodies and Heegaard splittings of manifolds with boundary, meridian discs and the graph-of-groups
 decomposition of the fundamental group of a handlebody cut along them, the uniqueness up to
 isotopy and stabilization of the Heegaard splittings of handlebodies, pants decompositions of
-surfaces, and pants decompositions of Heegaard surfaces adapted to disc systems. The layers are grouped by subject; the
-next section gives the order in which they are built.
+surfaces, and pants decompositions of Heegaard surfaces adapted to disc systems. The layers are
+grouped by subject; the next section gives the order in which they are built.
 
 ## How to read the build
 
@@ -9055,7 +9055,8 @@ of genus `g` is **minimal** when it has `g` discs. Prove:
    free group of rank `b₁(Γ_Δ)`. For a handlebody every vertex group is free (9.1, item 2 of
    9.1.1).
 6. **Curves disjoint from the discs lie in one vertex group.** If a closed curve `γ` in `C` is
-   disjoint from every disc of `Δ` and lies in the piece `C_v`, its free homotopy class in `C`
+   disjoint from every disc of `Δ`, pushing it out of the open thickenings along their `[−1, 1]`
+   coordinates moves it into a single piece `C_v`, and its free homotopy class in `C`
    corresponds, under item 5, to the conjugacy class of an element of the vertex group
    `π₁(C_v)`. If `γ` is not null-homotopic in `C` the vertex `v` is unique: a nontrivial element
    fixing two vertices of the Bass–Serre tree fixes the edge path between them, whose edge
@@ -9265,15 +9266,15 @@ carries the cuffs of one onto the cuffs of the other. Prove:
 4. **Transport.** A diffeomorphism of `F` carries pants decompositions to pants decompositions;
    `Mod(F)` (Layer 1.7.2) acts on isotopy classes of pants decompositions, with finitely many
    orbits, classified by the dual graph (a vertex for each pants, an edge for each cuff, a leg
-   for each boundary circle of `F`), a pair of pants having orientation-preserving
-   diffeomorphisms realizing every permutation of its boundary circles.
+   for each boundary circle of `F`, labelled by that circle), a pair of pants having
+   orientation-preserving diffeomorphisms realizing every permutation of its boundary circles.
 5. **Curves on the two simplest surfaces.** For `F` a torus with one boundary circle (type
    `(1, 1)`) or a sphere with four (type `(0, 4)`) the essential curves up to isotopy correspond
    to slopes `p/q ∈ ℚ ∪ {∞}`: on the one-holed torus through the capped torus and its slopes
    (Layer 1.7.2's `Mod⁺(T²) ≅ SL₂(ℤ)` and the slope convention of Layer 5), on the four-holed
-   sphere through the branched double cover `T² → S²` by `x ↦ −x` with the four branch points
-   removed, an essential curve lifting to two parallel curves of one slope (Hatcher, Example
-   after the Theorem). Curves of slopes `p/q` and `r/s` with `|ps − qr| = 1` are realized meeting
+   sphere through the branched double cover `T² → S²` by `x ↦ −x` with discs about the four
+   branch points removed, an essential curve lifting to two parallel curves of one slope
+   (Hatcher, Example after the Theorem). Curves of slopes `p/q` and `r/s` with `|ps − qr| = 1` are realized meeting
    transversely in one point on the one-holed torus and in two points on the four-holed sphere.
 6. **Elementary moves and the pants graph** (Hatcher–Thurston; Hatcher): replacing a cuff `β` of
    `P` by a curve `γ` disjoint from the other cuffs and meeting `β` transversely in one point
@@ -10406,8 +10407,8 @@ This roadmap owns the following, by layer.
   graph (Layer 9.3); and meridional and adapted pants decompositions of Heegaard surfaces and
   their behaviour under stabilization (Layer 9.4). Heegaard surfaces here are orientable;
   strongly irreducible splittings, untelescoping and the Casson–Gordon theorem on weakly reducible
-  splittings, the `2`-cells of the pants complex and its simple connectivity (Hatcher), and the
-  connectivity of complete disc systems under disc slides are not targets of this roadmap.
+  splittings, and the `2`-cells of the pants complex with its simple connectivity (Hatcher) are
+  not targets of this roadmap.
 - **Layer 10.** Codimension-one transversely oriented foliations of 3-manifolds, Reeb
   components, Reeb stability, the Novikov–Rosenberg theorem and the existence of foliations
   on closed orientable 3-manifolds.
