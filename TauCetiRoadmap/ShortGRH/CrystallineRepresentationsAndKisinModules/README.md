@@ -56,7 +56,10 @@ representations, labelled Hodge–Tate weights and Weil–Deligne operators, and
 route needs. Layer 4 treats the local conditions: the crystalline cocycles and the Bloch–Kato condition, their rank,
 the Artin–Schreier sequence over the tilt, characters trivial on inertia near `1`, and twists. Layer 5 is the theory
 of period matrices, frames and Breuil–Kisin modules over a Kummer chart, with the radius lemma. Layer 6 proves that
-crystallinity, Hodge–Tate jumps and killing polynomials pass to limits of traces.
+crystallinity, Hodge–Tate jumps and killing polynomials pass to limits of traces. Layer 7 gathers the identifications
+with the standard objects under the numbers by which other roadmaps cite them, and proves the comparisons that no
+proof of the route uses: the de Rham presentation, the fundamental exact sequence for `B_cris`, the Weil–Deligne
+representation and the Kummer chart of a uniformiser.
 
 ## Conventions and notation
 
@@ -135,7 +138,7 @@ A section carries a `*Proof route:*`, a route through earlier sections of this r
 roadmaps, for each statement that it derives from a theorem of a general roadmap, named in its `*Origin:*`; for each
 statement identifying an object of the route with a standard one, a statement that the formal proof does not contain;
 and, in 5.6 and 5.8, for the statements that `N(L)` is the only Breuil–Kisin module of its lattice and that forms
-describe it.
+describe it. The sections of Layer 7 carry a `*Proof route:*` in place of the method line.
 
 ## Layer 1: Period rings over `ℂ_p`
 
@@ -412,10 +415,10 @@ NoncommutativeAndEquivariantIwasawa §F.6.
 **In standard terms.** The completion identification of 1.4 (d) respects the canonical topology and the filtration of
 Mathlib's `BDeRhamPlus O_C p` and is compatible with the maps from `A_max`, its extension after localization lands in
 Mathlib's `BDeRham O_C p` compatibly with the fraction-field property of (b), and the embedding of `ℚ̄_p` of (b) is the
-lift of `ℚ̄_p` that PadicHodgeTheory supplies, by its uniqueness. Through (e) and 1.4 (g), which give
+lift of `ℚ̄_p` that PadicHodgeTheory §0.3 supplies, by its uniqueness. Through (e) and 1.4 (g), which give
 `B_max^{φ=1} = ι(B_cris^{φ=1})`, the second statement of (c) together with its first statement for `a = 0` is equivalent
-to the exactness of the `G_p`-equivariant sequence `0 → ℚ_p → B_cris^{φ=1} → B_dR/B_dR⁺ → 0` of PadicPeriodRings; the
-first statement of (c) for `a ≠ 0` is not part of that sequence.
+to the exactness of the `G_p`-equivariant sequence `0 → ℚ_p → B_cris^{φ=1} → B_dR/B_dR⁺ → 0` of PadicPeriodRings
+§4.3; the first statement of (c) for `a ≠ 0` is not part of that sequence.
 
 *Needs:* 1.2, 1.3, 1.4; PadicPeriodRings §4.1, §4.3;
 NoncommutativeAndEquivariantIwasawa §F.6 (De Rham cohomology comparison and Weil–Deligne realization)
@@ -830,7 +833,7 @@ classes lie in the Bloch–Kato group `H¹_f(K, V)` (4.1 (e)). The same holds fo
 (3.5 (f)), as every potentially crystalline action on a finite free `ℤ_p`-module does (3.5 (g)), and for coefficients
 in `ℚ̄_p` ((b), 3.4 (i), 3.7).
 
-*Needs:* 1.3, 1.5; PadicPeriodRings §4.1, §4.2, §4.3
+*Needs:* 1.3, 1.5; PadicPeriodRings §4.1, §4.2, §4.3; ArithmeticGaloisRepresentations §1.5
 
 [ShortProof], `Lib/PadicHodge/Crystalline/Basic.lean` (`New.Period.tensorAction`, `New.Period.fixedPeriods`,
 `New.Period.IsAdmissible`, `New.Period.IsCrystalline`, `New.Period.IsPotentiallyCrystalline`, `New.Period.Dpcris`,
@@ -989,10 +992,9 @@ lattice in `V` stable under the integers `O_E` (then `R = O_E`), and `γ : R →
 
 (h) If `V` is Hodge–Tate, then `jump_γ(T, u) = dim_L W_γ{u}`, the multiplicity of the Hodge–Tate weight `−u` in `W_γ`,
 the cyclotomic character having weight `+1` and jump `−1`. If `V` is de Rham and `E` contains every embedding of `K`,
-then `jump_γ(T, u) = dim_E gr^u(e_τ D_dR(V))` for the embedding `τ = γ^{−1}|_K : K → E`, which is the label of `γ` in
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.2: the multiset of jumps of `T` at `γ` is the negative of the
-labelled multiset `HT_τ(V)` of §R07.P7.1. For `E = ℚ_p`, `γ` the inclusion and `V` de Rham,
-`jump(T, u) = dim_K gr^u D_dR(V)`.
+then `jump_γ(T, u) = dim_E gr^u(e_τ D_dR(V))` for the embedding `τ = γ^{−1}|_K : K → E`: the multiset of jumps of
+`T` at `γ` is the negative of the labelled multiset `HT_τ(V)` of FiniteFlatGroupsAndIntegralPadicHodgeTheory
+§R07.P7.1. For `E = ℚ_p`, `γ` the inclusion and `V` de Rham, `jump(T, u) = dim_K gr^u D_dR(V)`.
 
 (i) A continuous representation of `G_K` on a finite-dimensional `ℚ̄_p`-space, `ℚ̄_p` having its `p`-adic topology, is
 `V_E ⊗_E ℚ̄_p` for some finite `E ⊂ ℚ̄_p` and some `E`-linear continuous representation `V_E`
@@ -1752,10 +1754,11 @@ and field `K'` (2.1).
   the Kummer tower (§R07.4.5).
 - **The Breuil–Kisin module `N(L)`.** Use the module supplied by FiniteFlatGroupsAndIntegralPadicHodgeTheory
   §R07.4.16: let `𝔐 = 𝔐(L|Γ')` be the Breuil–Kisin module of the lattice `L` of `G_{K'}` for the Kummer frame
-  `(K', π, ϖ♭)` of the chart (finite free over `𝔖`, with a Frobenius defined after inverting `E(u)`, for Hodge–Tate
-  weights of either sign), and `c : 𝔐 ⊗_{𝔖,ι₁} W(C♭) ≅ L ⊗ W(C♭)` a `φ`- and `G_{K'_∞}`-equivariant identification
-  as there, where `ι₁ = φ∘ι₀` and `ι₀ : u ↦ z` is the embedding of 2.1. Then `N(L) = φ^{−1}(c(𝔐 ⊗ 1))`, `φ^{−1}`
-  acting on `W(C♭)`; by (a) it does not depend on `c`. Do not define `N(L)` a second time by forms: the description
+  `(K', π, ϖ♭)` of the chart (a Breuil–Kisin module in the sense of §R07.4.15, finite free over `𝔖`, with a
+  Frobenius defined after inverting `E(u)`, for Hodge–Tate weights of either sign), and
+  `c : 𝔐 ⊗_{𝔖,ι₁} W(C♭) ≅ L ⊗ W(C♭)` a `φ`- and `G_{K'_∞}`-equivariant identification as there, where
+  `ι₁ = φ∘ι₀` and `ι₀ : u ↦ z` is the embedding of 2.1. Then `N(L) = φ^{−1}(c(𝔐 ⊗ 1))`, `φ^{−1}` acting on `W(C♭)`;
+  by (a) it does not depend on `c`. Do not define `N(L)` a second time by forms: the description
   `N(L) = M(L)^𝒦` of [ShortProof] is the characterisation below, and 5.8 gives the properties of `N(L)`.
 - **`M(L)` as a base change.** `M(L)` is the base change `A_inf ⊗_S N(L)` of `N(L)` along the embedding of 2.1,
   without Frobenius twist (5.8 (c), (i)).
@@ -2161,6 +2164,258 @@ vanish at that of `r`. These limit statements are particular to the route.
 `New.GaloisRep.IsTraceLimit.isGoodAt`, `New.GaloisRep.IsTraceLimit.tendsto_jump`, `New.GaloisRep.IsTraceLimit.jumpsRelAt`,
 `New.GaloisRep.IsTraceLimit.isKilledBy`, `New.GaloisRep.IsTraceLimit.polyKillsAt`, `New.GaloisRep.local_clauses_of_trace_limit`)
 
+## Layer 7: Comparison with the standard theory
+
+This layer gathers the identifications of the objects of the route with those of the general roadmaps, under the
+numbers by which other roadmaps cite them. The sections that introduce the objects prove these identifications, and
+each statement below that such a section proves names it; 7.1 (b), (g), 7.4 (d), (e) and 7.6 (c), which no proof of
+Layers 1–6 uses, are proved here. No section of Layers 1–6 needs this layer. `K`, `K_0`, `G_K`, continuous
+representations and lattices are as in the Conventions; `A_cris`, `B_cris⁺`, `B_cris`, `log[ε]` and `ι` as in 1.3;
+`D_cris(V)` and `D_max(V)` as in 3.5.
+
+### 7.1 The period rings
+
+*Origin:* this roadmap's own formulation: compatibility of the presentations in 1.3–1.5 on the supplied rings of
+PadicPeriodRings §§1.5, 4.1, the inclusions `φ(B_max) ⊆ B_cris ⊆ B_max` inside `B_dR`, the injectivity of `φ` on
+`B_max`, and their consequences for invariants and for the fundamental exact sequence.
+
+*Proof route:* (a) and (e) are proved in 1.3, (c) is 1.4 (f), (d) is 1.5 (e) and (f) is 1.4 (g). (b) Use the
+completion identification of 1.4 (d): Mathlib's de Rham carriers, with their action, topology and filtration, are the
+rings in use from 1.3 on, not objects to be identified with newly defined rings, and their localization is the
+fraction field of 1.5 (b). The embedding of `ℚ̄_p` of 1.5 (b) is a `G_p`-equivariant `ℚ_p`-algebra section of `θ`, so
+it is the lift of PadicHodgeTheory §0.3, by the uniqueness of that lift. (g) By (d) and (f),
+`B_max^{φ=1} = ι(B_cris^{φ=1})` inside `B_dR`. The second statement of 1.5 (c) says that
+`B_max^{φ=1} ∩ B_dR⁺ = ℚ_p`, which is the exactness of the sequence at `B_cris^{φ=1}`, and its first statement for
+`a = 0` says that `B_max^{φ=1} → B_dR/B_dR⁺` is onto, which is the exactness at `B_dR/B_dR⁺`.
+
+(a) (*the maximal-period presentation*) The quotient presentation of 1.3 identifies the `p`-adic completion of
+`A_inf[X]/(pX − ξ)` with the supplied `A_max`, and its rationalization with `B⁺ = B_max⁺`. The resulting maps from
+`A_inf`, Frobenius, Galois action and `θ` are the supplied structures of PadicPeriodRings §4.1.
+
+(b) (*the de Rham presentation*) The completion identification of 1.4 (d) respects the supplied `θ`, action of `G_p`,
+canonical topology and filtration of Mathlib's `BDeRhamPlus O_C p`, and is compatible with the maps from `A_max`. Its
+extension after localization lands in Mathlib's `BDeRham O_C p` and agrees with the fraction-field property of
+1.5 (b), and the embedding of `ℚ̄_p` of 1.5 (b) is the lift of `ℚ̄_p` of PadicHodgeTheory §0.3.
+
+(c) (*`A_cris` in `A_max`*) The maps `ι : A_cris → A_max` and `ι : B_cris⁺ → B⁺` of PadicPeriodRings §4.1 are
+injective and compatible with Frobenius, the Galois action, `θ` and the maps to `B_dR`; their formulas on the quotient
+and completion presentations of 1.3 and 1.4 (d) agree with the supplied maps; and `φ(A_max) ⊆ ι(A_cris)`,
+`φ(B⁺) ⊆ ι(B_cris⁺)`.
+
+(d) (*`B_max` and `t`*) The period `t` of 1.5 (a) is `c·log[ε]` for some `c ∈ ℚ_p^×`. The supplied
+`B_max = B_max⁺[1/log[ε]]` has the localization presentation `B⁺[1/μ]`, compatibly with its supplied Frobenius,
+embedding in Mathlib's `B_dR` and Galois action. The map from `B_cris` is the supplied injective
+`ι : B_cris → B_max`, and `φ(B_max) ⊆ ι(B_cris)`, or inside `B_dR`, `φ(B_max) ⊆ B_cris ⊆ B_max`.
+
+(e) (*Frobenius*) The Frobenius maps on the presentations of `B⁺` and of `B_max = B⁺[1/μ]` agree with the supplied
+Frobenius, which is injective on `B_max` (PadicPeriodRings §4.1).
+
+(f) (*invariants*) For every `K`, `B_max^{φ=1} = ι(B_cris^{φ=1})` and `B_max^{G_K} = ι(B_cris^{G_K}) = K_0`.
+
+(g) (*the fundamental exact sequence*) Through (d) and (f), the second statement of 1.5 (c), together with its first
+statement for `a = 0`, is the exactness of the `G_p`-equivariant sequence `0 → ℚ_p → B_cris^{φ=1} → B_dR/B_dR⁺ → 0`
+of PadicPeriodRings §4.3; each implies the other. The first statement of 1.5 (c) for `a ≠ 0`, the surjectivity of
+`φ − 1` on `B_max` with a prescribed class modulo `B_dR⁺`, is not part of that sequence.
+
+*Needs:* 1.3, 1.4, 1.5; PadicHodgeTheory §0.3 (Natural topologies and Fontaine's t); PadicPeriodRings §1.5 (The
+topological de Rham period rings), §3 (The principal Fontaine divided-power envelope), §4.1 (Period carriers and their
+structure maps), §4.3 (Fixed fields, regularity and the fundamental period identity)
+
+### 7.2 Crystalline representations
+
+*Origin:* adapted from Caruso, *An introduction to p-adic period rings* (2019; arXiv:1908.08424v1), Theorem 4.3.6 for
+`μ = 1`, where `B_1 = B_max`, and the paragraph following it, which give (b) and the bijection of (a) for crystalline
+`V`: here admissibility for `B_max` in the sense of 3.1 compared with Fontaine's crystalline representations, defined
+with `B_cris` (PadicPeriodRings §4.3), with the invariants compared for every `V`, filters, groups over `G_p`,
+automatic continuity and coefficients in `ℚ̄_p`.
+
+*Proof route:* (a)–(e) are 3.5 (c)–(g), (f) is 3.1 (b) and (g) is 3.1 (a).
+
+In (a)–(c), `V` is a continuous representation of `G_K`, with a commuting action of `R`, and `T` either `V` or a
+lattice in `V`.
+
+(a) (*the invariants*) `Fix_{{Γ}}(B_max ⊗ T) = D_max(V)`, and `ι ⊗ 1` maps `D_cris(V)` bijectively onto `D_max(V)`,
+compatibly with `φ ⊗ 1`, with the structures of `K_0`-vector space and of `R`-module, and with the comparison maps to
+`B_cris ⊗_{ℚ_p} V` and `B_max ⊗_{ℚ_p} V`. The comparison map `B_max ⊗_{K_0} D_max(V) → B_max ⊗_{ℚ_p} V` is injective.
+
+(b) (*the `B_max` criterion for crystallinity*) `V` satisfies the crystalline predicate of PadicPeriodRings §4.3 if
+and only if `MaxAdmissible` holds for the action on `T`, that is, if and only if `(B_max ⊗ T)^{G_K}` spans
+`B_max ⊗ T` over `B_max`; equivalently, `dim_{K_0} D_cris(V) = dim_{ℚ_p} V` if and only if this spanning condition
+holds.
+
+(c) (*potentially crystalline*) `D_pcris(T)` is the union, over the finite extensions `L` of `K` in `ℚ̄_p`, of the
+images under `ι ⊗ 1` of the `D_cris,L(V) = (B_cris ⊗_{ℚ_p} V)^{G_L}`; and `PotentiallyMaxAdmissible` holds for the
+action on `T` exactly when the restriction of `V` to `G_L` satisfies the crystalline predicate for some such `L`.
+
+(d) (*groups acting through `j`*) Let `(Γ, j)` be a group over `G_p` and `ρ = ρ'∘j` for a continuous representation
+`ρ'` of `j(Γ) = G_{K_Γ}`. Then admissibility of `ρ` along a filter `F` is admissibility of `ρ'` along `j_*F`, and
+(a)–(c) hold for `ρ` with `K_Γ` and `ρ'` in place of `K` and `V`. The spaces `HT_γ(T, u)` and `D_pcris(T)` of `ρ` are
+those of `ρ'`; when `T` is potentially crystalline, `β_{s,m}` for `ρ` is `β_{j(s),m}` for `ρ'`; and `Z_f(T)` for `ρ`
+consists of the `c∘j` with `c` in `Z_f(T)` for `ρ'`. This applies to the decomposition group of a place of a number
+field above `p`, read in `G_p` through an embedding of the algebraic closure into `ℚ̄_p` that induces the place.
+
+(e) (*potentially crystalline actions act through `j` and are continuous*) Let `(Γ, j)` be a group over `G_p` and `ρ`
+a linear action of `Γ`, with no continuity assumed, on a module `T` that is free of finite rank over `ℤ_p` or of
+finite dimension over `ℚ_p`. If `PotentiallyMaxAdmissible ρ` holds, then `ρ = ρ'∘j` for an action `ρ'` of `G_{K_Γ}`
+on `T` that is continuous for the `p`-adic topology of `T`; so `ρ'` is a continuous representation of `G_{K_Γ}` on
+`V = T ⊗ ℚ_p`, `T` is `V` or a lattice in it, and (a)–(d) apply. Hence, on such modules, the actions satisfying
+`PotentiallyMaxAdmissible` are exactly the `ρ'∘j` with `ρ'` continuous and `V` crystalline over some finite extension
+of `K_Γ`, and those satisfying `MaxAdmissible` are the ones with `V` crystalline, in the sense of PadicPeriodRings
+§4.3.
+
+(f) (*extension of coefficients, including `ℚ̄_p`*) Let `ℚ_p ⊆ E ⊆ E′` be fields, neither extension required to be
+finite, `V` an `E`-linear action of `G_K` and `W = V ⊗_E E′`. For every filter `F` on `G_K`,
+`Fix_F(B_max ⊗ W) = Fix_F(B_max ⊗ V) ⊗_E E′`, and `W` is admissible along `F` exactly when `V` is; the
+`B_cris`-invariants and the crystalline comparison map of `W` are those of `V` extended to `E′`, so `W` is
+crystalline, or potentially crystalline, exactly when `V` is; and `D_pcris(W) = D_pcris(V) ⊗_E E′`. In particular
+this holds for `E′ = ℚ̄_p`, with no finiteness hypothesis on `E/ℚ_p`.
+
+(g) (*the comparison criterion without a coefficient-field choice*) For every rational representation of `(Γ, j)`,
+with no finite `ℚ_p`-dimension, continuity or finite coefficient field assumed, the crystalline comparison map of
+PadicPeriodRings §4.3 is an isomorphism if and only if `MaxAdmissible` holds. If `V` is finite-dimensional over a
+field `E ⊇ ℚ_p` acting through commuting scalars, `E/ℚ_p` not necessarily finite, then `V` is potentially
+crystalline if and only if `PotentiallyMaxAdmissible` holds.
+
+*Needs:* 3.1, 3.5; PadicPeriodRings §4.3 (Fixed fields, regularity and the fundamental period identity)
+
+### 7.3 Hodge–Tate jumps
+
+*Origin:* this roadmap's own formulation: the spaces `HT_γ(T, u)` of 3.1 compared with the Hodge–Tate fixed spaces of
+PadicHodgeTheory §3.3 and the labelled Hodge–Tate weights of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1.
+
+*Proof route:* (a)–(d) are 3.4 (g)–(j); in (b), `τ = γ^{−1}|_K` is the label that
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.2 attaches to `γ`.
+
+Let `E/ℚ_p` be finite, `V` an `E`-linear continuous representation of `G_K` (`R = E`), `T` either `V` or a lattice in
+`V` stable under the integers `O_E` (then `R = O_E`), and `γ : R → ℂ_p` a `ℤ_p`-algebra map; it extends to
+`E → ℚ̄_p`. Let `L ⊂ ℚ̄_p` be a finite Galois extension of `K` containing `γ(E)`, `W_γ = ℂ_p ⊗_{E,γ} V`, on which
+`g ∈ G_L` acts by `g ⊗ ρ(g)`, `W_γ^∨` its `ℂ_p`-linear dual, and `W{q} = W(q)^{G_L}` as in PadicHodgeTheory §3.3.
+
+(a) For every `u ∈ ℤ`, `HT_γ(T, u)` is `ℚ̄_p ⊗_L W_γ^∨{−u}`, and `jump_γ(T, u) = dim_L W_γ^∨{−u}`.
+
+(b) If `V` is Hodge–Tate, then `jump_γ(T, u) = dim_L W_γ{u}`, the multiplicity of the Hodge–Tate weight `−u` in `W_γ`,
+the cyclotomic character having weight `+1` and jump `−1`. If `V` is de Rham and `E` contains every embedding of `K`,
+then `jump_γ(T, u) = dim_E gr^u(e_τ D_dR(V))` for the embedding `τ = γ^{−1}|_K : K → E`, which is the label of `γ` in
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.2: the multiset of jumps of `T` at `γ` is the negative of the
+labelled multiset `HT_τ(V)` of §R07.P7.1. For `E = ℚ_p`, `γ` the inclusion and `V` de Rham,
+`jump(T, u) = dim_K gr^u D_dR(V)`.
+
+(c) A continuous representation of `G_K` on a finite-dimensional `ℚ̄_p`-space, `ℚ̄_p` having its `p`-adic topology, is
+`V_E ⊗_E ℚ̄_p` for some finite `E ⊂ ℚ̄_p` and some `E`-linear continuous representation `V_E`
+(ArithmeticGaloisRepresentations §1.5), and its jumps at `γ : ℚ̄_p → ℂ_p` are those of `V_E` at the restriction of `γ`
+to `E` (3.4 (b)).
+
+(d) If `T` is potentially crystalline, `V` is de Rham; so (b) applies, and `T` has jumps in `[a, b]` at `γ` exactly
+when the Hodge–Tate weights of `W_γ` lie in `[−b, −a]`.
+
+*Needs:* 3.4; PadicHodgeTheory §3.3 (Fontaine's functors and Hodge–Tate descent);
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1 (Period functors with finite coefficients), §R07.P7.2 (Labelled
+Sen operators); ArithmeticGaloisRepresentations §1.5 (Descent from `ℚ̄_ℓ`)
+
+### 7.4 The linear Frobenius and the Weil–Deligne representation
+
+*Origin:* this roadmap's own formulation: the operators `β_{s,m}` of 3.1 and 3.7 compared with the Weil–Deligne
+representation of `D_pst` given by Fontaine's recipe (NoncommutativeAndEquivariantIwasawa §F.6).
+
+*Proof route:* (a) is 3.5 (h), and (b) and (c) are 3.7 (g) and (h). (d) If `w ∈ W_K` has `α(w) ≤ 0`, then
+`(w, −α(w))` is a Weil pair, and otherwise `(w^{−1}, α(w))` is, with `r_D(w) = r_D(w^{−1})^{−1}`; by (b), and as
+`D_pst(V)` injects into `B_max ⊗_{ℚ_p} V` by (a), `β_{s,m}` determines `r_D(s)`. The monodromy operator of
+`D_pst(V)` is `0`, as in the route of 3.5 (h). For the last clause, take unramified characters `ψ_1 ≠ ψ_2` of `G_K`
+with values in `ℤ_p^×` and `s ∈ W_K` with `α(s) = −f_K`, `f_K` the residue degree of `K`. On the crystalline
+representations `ψ_1 ⊕ ψ_1 ⊕ ψ_2` and `ψ_1 ⊕ ψ_2 ⊕ ψ_2`, `r_D(s)` acts on the line `D_pst(ψ_i)` by `ψ_i(s)`, and
+`ψ_1(s) ≠ ψ_2(s)`; so the same polynomials vanish at both operators, those divisible by `(X − ψ_1(s))(X − ψ_2(s))`,
+while the two, with multiplicities `(2, 1)` and `(1, 2)`, are not conjugate. (e) `β_{s,m}` of
+`V` commutes with the action of `E` (3.7 (b)), so `β_{s,m} ⊗ 1` is defined on
+`B_max ⊗ W = (B_max ⊗_{ℚ_p} V) ⊗_E ℚ̄_p`; it is `B_max`-linear and agrees with `φ^m s ⊗ ρ(s)` on
+`D_pcris(W) = D_pcris(V) ⊗_E ℚ̄_p` (3.1 (b)), and `W` satisfies `PotentiallyMaxAdmissible` (3.1 (b)), so it is
+`β_{s,m}` for `W` by the uniqueness in 3.7 (a); and `D_pst(V) ⊗_E ℚ̄_p` spans `B_max ⊗ W` and injects into it by (a).
+
+Let `V` be a potentially crystalline continuous representation of `G_K`, with a commuting action of `R`, and `T`,
+`D_pst(V)`, `K_0^nr`, the Weil group `W_K`, the exponent `α` and Fontaine's operators `r_D(w) = w̄∘φ^{−α(w)}` on
+`D_pst(V)` as in 3.5 (h) and 3.7. An element `s ∈ G_K` forms a Weil pair `(s, m)` exactly when `s ∈ W_K` and
+`α(s) = −m ≤ 0`.
+
+(a) `D_pst(V)` lies in `B_cris ⊗_{ℚ_p} V`, and `ι ⊗ 1` maps it onto `D_pcris(T)`, compatibly with `φ ⊗ 1` and with the
+actions of `G_K` and of `R`. The map `B_max ⊗_{K_0^nr} D_pst(V) → B_max ⊗_{ℚ_p} V` is an isomorphism.
+
+(b) For every Weil pair `(s, m)` with `s ∈ G_K`, `β_{s,m}(b·x) = b·r_D(s)(x)` for `b ∈ B_max` and `x ∈ D_pst(V)`:
+`β_{s,m}` is the `B_max`-linear extension of Fontaine's operator `r_D(s) = s̄∘φ^m`.
+
+(c) A polynomial `P ∈ R[X]` kills `(s, m)` on `T` exactly when `P(r_D(s)) = 0` on `D_pst(V)`, `R` acting through `V`.
+
+(d) The operators `β_{s,m}`, over all Weil pairs, determine `r_D` on all of `W_K`, and the monodromy operator of
+`D_pst(V)` is `0`; so they determine the Weil–Deligne representation of `V`. The relation "`P` kills `(s, m)`"
+records, for each `s`, only the polynomials over `R` that vanish at `r_D(s)`: it determines neither the conjugacy
+class of `r_D(s)` nor the representation `r_D`.
+
+(e) (*coefficients in `ℚ̄_p`*) Let `V` moreover be `E`-linear for a finite `E ⊂ ℚ̄_p`, and `W = V ⊗_E ℚ̄_p` as in 7.2
+(f). Then `D_pcris(W)` is the image of `D_pst(V) ⊗_E ℚ̄_p`, `β_{s,m}` for `W` is the `B_max`-linear extension of
+`r_D(s) ⊗ 1`, and a polynomial `P ∈ ℚ̄_p[X]` kills `(s, m)` on `W` exactly when `P(r_D(s) ⊗ 1) = 0` on
+`D_pst(V) ⊗_E ℚ̄_p`.
+
+*Needs:* 3.1, 3.5, 3.7, 7.2; NoncommutativeAndEquivariantIwasawa §F.6 (De Rham cohomology comparison and Weil–Deligne
+realization)
+
+### 7.5 The crystalline cocycles `Z_f(T)` and the Bloch–Kato condition
+
+*Origin:* this roadmap's own formulation: the module `Z_f(T)` of 3.1 compared with the Bloch–Kato condition `H¹_f`
+(SelmerIwasawaCohomology §4.9; PadicHodgeRegulators §1.1).
+
+*Proof route:* (a) and (b) are 4.1 (e) and (f), and (c) is 4.2 (d).
+
+Let `T` be a lattice in a continuous representation `V` of `G_K`, with `R`, `Z¹(G_K, T)`, `B¹(G_K, T)`, `H¹_f(K, V)`,
+`H¹_f(K, T)` and the condition that `R` preserves `T` as in 4.1.
+
+(a) A continuous cocycle `c : G_K → T` lies in `Z_f(T)` exactly when its class in `H¹(K, V)` lies in `H¹_f(K, V)`. If
+`V` is potentially crystalline, `Z_f(T) ⊆ Z¹(G_K, T)`, so `Z_f(T)` is the preimage of `H¹_f(K, V)` in `Z¹(G_K, T)`.
+
+(b) If `V` is potentially crystalline, `c ↦ [c]` gives an exact sequence of `ℤ_p`-modules
+`0 → B¹(G_K, T) → Z_f(T) → H¹_f(K, T) → 0`, which is a sequence of `R`-modules when `R` preserves `T`, and
+`rk_{ℤ_p} Z_f(T) = rk_{ℤ_p} T − dim_{ℚ_p} H⁰(K, V) + dim_{ℚ_p} H¹_f(K, V)`.
+
+(c) If `V` is potentially crystalline, the number of negative jumps of `T` at the inclusion `ℤ_p ⊂ ℂ_p`, counted with
+multiplicity, is `dim_K D_dR(V)/Fil⁰`; so, given (b), the rank formula 4.2 (a) for `T` is equivalent to the formula
+`dim H¹_f(K, V) = [K : ℚ_p]·dim_K D_dR(V)/Fil⁰ + dim H⁰(K, V)` for this `V`; PadicHodgeRegulators §1.5 states that
+formula for every de Rham `V`, and 4.2 (a) is its case of potentially crystalline `V`.
+
+*Needs:* 4.1, 4.2; SelmerIwasawaCohomology §4.9 (The Bloch–Kato local condition on `T` and `W`);
+PadicHodgeRegulators §1.1 (The Bloch–Kato local conditions H¹_e, H¹_f, H¹_g), §1.5 (Dimensions of the Bloch–Kato
+subspaces)
+
+### 7.6 Kummer charts and the Breuil–Kisin embedding
+
+*Origin:* this roadmap's own formulation: the embedding `𝔖 → A_inf` of FiniteFlatGroupsAndIntegralPadicHodgeTheory
+§R07.4.1 read as a chart in the sense of 2.1.
+
+*Proof route:* (a) and (b) are 2.1 (a) and (b). (c) An element of `G_p` fixes `Λ` pointwise exactly when it fixes the
+`(p^f − 1)`-th roots of unity (2.4 (a)), that is, lies in `G_{K_0}`, and `K = K_0(π)`. Every `X^{p^n} − π` is
+Eisenstein over the integers of `K`, so `G_K` acts transitively on the `p^n`-th roots of `π`, and, by compactness, on
+the compatible systems of `p`-power roots of `π`; `ε^l π♭` is such a system, so some `g ∈ G_K` has
+`g([π♭]) = [ε]^l [π♭]`. The index of `G_K` in `G_p` is `[K : ℚ_p] = ef`, and `G_K` maps onto the Galois group of the
+residue field of `ℚ̄_p` over `k`, which contains `x ↦ x^{p^f}`. For `K/ℚ_p` unramified and `π = −p`,
+`E(u) = u + p`, `w = −1` and `A = 1`, `w` and `A` as in the route of 2.1 (b).
+
+Let `π` be a uniformiser of `K`, and `e`, `f`, `k = 𝔽_{p^f}`, `π♭`, `E(u)` and the embedding
+`𝔖 = W(k)⟦u⟧ → A_inf`, `u ↦ [π♭]`, of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1 as in 2.1.
+
+(a) Its restriction to `W(k)` is an isomorphism onto `Λ = W(𝔽_{p^f})` of 2.1, so it is a `Λ`-algebra map
+`Λ⟦X⟧ → A_inf` with `X ↦ z = [π♭]`.
+
+(b) There are units `A(X)`, `c(X)` of `Λ⟦X⟧` with `X^e A(X) + p = c(X)·E(X)`, and `A(π) = −p/π^e`. With `ϖ♭ = π♭` and
+these `f`, `e`, `A`, the embedding is a chart; its ring `S` is the image of `𝔖`, and its element `E = z^e A(z) + p` is
+a unit multiple of the image of `E(u)`.
+
+(c) An element of `G_p` fixes this chart exactly when it lies in `G_K`. With `Γ' = G_K` the chart is a Kummer chart
+for `G_K`, `j` being the inclusion, every element of `G_K` fixes it, `ef = [G_p : G_K]`, and `G_K` contains a
+Frobenius for `p^f`; it is unramified when `K/ℚ_p` is unramified and `π = −p`. So, with `π = −p` when `K/ℚ_p` is
+unramified, it has all the properties of 2.4 (b) for `Γ = G_K`.
+
+A Kummer chart for `G_K` need not be of this form: by 2.1 it is the Kummer frame of a field `K' ⊇ K` with `[K' : K]`
+prime to `p`, and the chart of 2.4 (b) need not be this one.
+
+*Needs:* 2.1, 2.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1 (The Breuil–Kisin coefficient rings
+`𝔖, 𝒪_ℰ, 𝔖^ur, 𝒪` and `S`)
+
 ## What the library already provides
 
 - Fontaine's map `θ : W(R♭) → R` and its surjectivity: Mathlib `WittVector.fontaineTheta`, `surjective_fontaineTheta`.
@@ -2205,9 +2460,11 @@ On Tau Ceti's main branch, later than the revision pinned here:
   Mathlib's de Rham rings, `φ(B_max) ⊆ B_cris ⊆ B_max` and the injectivity of Frobenius on `B_max`: PadicPeriodRings
   §4.1 (used from 1.3 onward).
 - Semilinear descent, Hodge–Tate representations and their fixed spaces, and the de Rham comparison
-  `gr D_dR ≅ D_HT`: PadicHodgeTheory §§0.1, 3.3 (used in 3.4, 5.7); `D_pst` and Fontaine's recipe for the
+  `gr D_dR ≅ D_HT`: PadicHodgeTheory §§0.1, 3.3 (used in 3.4, 5.7); the lift of `ℚ̄_p` to `B_dR⁺`: PadicHodgeTheory
+  §0.3 (used in 7.1); `D_pst` and Fontaine's recipe for the
   Weil–Deligne representation: NoncommutativeAndEquivariantIwasawa §F.6 (used in 3.5, 3.7).
-- Labelled Hodge–Tate weights: FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1 (used in 3.4); descent of
+- Labelled Hodge–Tate weights: FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1 (used in 3.4), and the label of
+  an embedding: §R07.P7.2 (used in 7.3); descent of
   `ℚ̄_p`-representations to a finite coefficient field: ArithmeticGaloisRepresentations §1.5 (used in 3.1, 3.4).
 - The Bloch–Kato condition `H¹_f` on `V` and on a lattice, and its dimension: SelmerIwasawaCohomology §4.9;
   PadicHodgeRegulators §§1.1, 1.5 (used in 4.1, 4.2).
@@ -2236,7 +2493,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - CongruencesOfTwistedThetaLifts uses 4.2 (c) for the cocycles of Tate twists.
 - For each of these roadmaps, "crystalline", the period rings, the Hodge–Tate jumps, the linear Frobenius and the
   crystalline cocycles are identified with the objects of the general roadmaps in 1.3–1.5, 3.1, 3.4, 3.5, 3.7 and
-  4.1.
+  4.1, and these identifications are gathered in Layer 7.
 
 ## Scope and ownership
 
@@ -2260,7 +2517,10 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - period matrices, frames, the radius lemma, jump lattices, and the frame theorem for the Breuil–Kisin modules of jump
   lattices over Kummer charts, given by Kisin's functor, with their description by forms (Layer 5);
 - the uniform period bound and the passage of crystallinity, jumps and killing polynomials to limits of traces (Layer
-  6).
+  6);
+- the comparison with the standard theory: the identifications above gathered under their citation numbers, and the
+  comparisons of the de Rham presentation, of the fundamental exact sequence for `B_cris`, of the Weil–Deligne
+  representation and of the Kummer chart of a uniformiser (Layer 7).
 
 ### Not owned here
 

@@ -236,16 +236,17 @@ from theorems of other roadmaps when the statement is a consequence of such a th
 derivation is the proof the roadmap asks for, and the method line records how `[ShortProof]` proves
 the statement. A paragraph headed **In standard terms** after a statement gives its result on the
 standard objects of the literature, or names a standard theorem that implies it; it creates no
-dependency. Every roadmap of the family except CrystallineRepresentationsAndKisinModules,
-DeterminantsOfThetaLiftChains and PairsOfFramesAtOnePlace ends with a layer titled *Comparison with
-the standard theory*, which relates the objects of the route to the standard ones and states results
+dependency. Every roadmap of the family except DeterminantsOfThetaLiftChains and
+PairsOfFramesAtOnePlace ends with a layer titled *Comparison with the standard theory*, which
+relates the objects of the route to the standard ones and states results
 of the roadmap on the standard objects. Its sections carry `*Origin:*`, in place of the method line a
 paragraph that gives the proof (`*Proof route:*`; `*Route:*` or `*Method:*` in some roadmaps), and
 `*Needs:*`; a section has a pointer only where `[ShortProof]` proves one of its statements
 (SecondMomentsOfPoincareSeries §6.4). The umbrella of the family leaves these layers out, except
 for a section that a section of an earlier layer needs, with what it needs in turn.
-CrystallineRepresentationsAndKisinModules has no such layer: it identifies its objects with the
-standard ones in the sections that study them; its §3.1 (a), which
+CrystallineRepresentationsAndKisinModules identifies its objects with the standard ones in the
+sections that study them, and its comparison layer gathers these identifications under the numbers
+by which other roadmaps cite them; its §3.1 (a), which
 AbelianSchemesWithThetaStructuresAndTheirCohomology §9.7 needs, identifies the criterion for
 crystalline representations that the route uses with the standard one.
 
