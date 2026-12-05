@@ -5,6 +5,10 @@ import TauCeti.Algebra.TemperleyLieb.Trace
 import TauCeti.Algebra.TemperleyLieb.MarkovTrace
 import TauCeti.Algebra.TemperleyLieb.JonesWenzl
 import TauCeti.Algebra.Cellular.Basic
+import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.BinaryForm.Basic
+import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
+import TauCeti.Algebra.Coalgebra.Comodule.Finite.Abelian
+import TauCeti.Algebra.Coalgebra.Comodule.Finite.Monoidal
 
 /-!
 # Temperley–Lieb diagrams, categories and algebras: target signatures
@@ -55,13 +59,20 @@ The Layer 8 statements below are stated on Tau Ceti's spin model
 `TauCeti.TemperleyLieb.spinRep` at `q = 1`, which is the evaluation representation at `δ = −2` on
 `(K²)^⊗n`: with `false` the first basis vector, its cap is `−ω` and its cup `e₀ ⊗ e₁ − e₁ ⊗ e₀`,
 for `ω(x, y) = x₀ y₁ − x₁ y₀` the determinant form, so each generator acts as the README's
-`η ∘ ω`.
+`η ∘ ω`. The last two, the Clebsch–Gordan rule and the classification of the simple objects of
+`Rep(SL₂)` (README §8.8), are stated in Tau Ceti's `TauCeti.FGComoduleCat` on the binary forms
+`TauCeti.SpecialLinear.binaryForms`, through `TauCeti.FGComoduleCat.of`; they need no linear
+Temperley–Lieb category.
 
 Conventions (see `README.md`): the loop parameter is `δ = q + q⁻¹`, a closed circle evaluates to
 `δ`; the Markov trace is unnormalized, `tr 1 = δ ^ n` on `n` strands. Tau Ceti's spin-model trace
 `TauCeti.TemperleyLieb.markovTrace` is stated for `δ = -(q + q⁻¹)`, the case `q ↦ -q` of this
 convention.
 -/
+
+universe u
+
+open CategoryTheory MonoidalCategory Limits
 
 namespace TauCetiRoadmap.TemperleyLieb
 
@@ -153,6 +164,33 @@ theorem spinRep_one_jonesWenzl (K : Type*) [Field K] [CharZero K] {δ : K}
     TauCeti.TemperleyLieb.spinRep (n := n) (1 : Kˣ) hδ (TauCeti.TemperleyLieb.jonesWenzl δ n) =
       (n.factorial : K)⁻¹ • ∑ σ : Equiv.Perm (Fin n),
         Matrix.of fun s t : Fin n → Bool ↦ if s = t ∘ σ then (1 : K) else 0 :=
+  sorry
+
+/-- The binary forms of degree `d`, as an object of Tau Ceti's category `Rep(SL₂)` of
+finite-dimensional comodules over `O(SL₂)`: the subcomodule
+`TauCeti.SpecialLinear.binaryForms K d` of the polynomial functions on `K²`, with its inherited
+coaction. -/
+noncomputable abbrev binaryFormsRep (K : Type u) [Field K] (d : ℕ) :
+    TauCeti.FGComoduleCat.{u, u, u} K (TauCeti.SpecialLinear.coordinateHopfAlgebra K 2) :=
+  letI := TauCeti.SpecialLinear.polynomialComodule K 2
+  TauCeti.FGComoduleCat.of (TauCeti.SpecialLinear.binaryForms K d)
+
+/-- **Clebsch–Gordan for `SL₂`.** Over a field of characteristic zero,
+`Sym^a V ⊗ Sym^b V ≅ ⊞ Sym^c V` over `c = a + b, a + b − 2, …, |a − b|` in `Rep(SL₂)`, with the
+binary forms of degree `c` as `Sym^c V`. README §8.8, transported from §7.4 along §8.7. -/
+theorem nonempty_tensor_iso_biproduct_binaryFormsRep (K : Type u) [Field K] [CharZero K]
+    (a b : ℕ) :
+    Nonempty (binaryFormsRep K a ⊗ binaryFormsRep K b ≅
+      ⨁ fun c : Fin (min a b + 1) ↦ binaryFormsRep K (a + b - 2 * (c : ℕ))) :=
+  sorry
+
+/-- **The simple objects of `Rep(SL₂)`.** Over a field of characteristic zero, every simple
+finite-dimensional `SL₂`-comodule is isomorphic to the binary forms of exactly one degree.
+README §8.8. -/
+theorem existsUnique_nonempty_iso_binaryFormsRep (K : Type u) [Field K] [CharZero K]
+    (X : TauCeti.FGComoduleCat.{u, u, u} K (TauCeti.SpecialLinear.coordinateHopfAlgebra K 2))
+    [Simple X] :
+    ∃! d : ℕ, Nonempty (X ≅ binaryFormsRep K d) :=
   sorry
 
 end TauCetiRoadmap.TemperleyLieb
