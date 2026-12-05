@@ -6,6 +6,8 @@ import TauCeti.Algebra.AlgebraicGroup.Unipotent.Basic
 import TauCeti.Algebra.Coalgebra.Comodule.Abelian
 import TauCeti.Algebra.Coalgebra.Comodule.Trivial
 import TauCeti.Algebra.HopfAlgebra.WeilRestriction
+import TauCeti.Algebra.Lie.GeneralLinear.Finrank
+import TauCeti.Algebra.Lie.GeneralLinear.Radical
 
 /-!
 # Cohomology of group schemes and current algebras: target signatures
@@ -31,10 +33,10 @@ rational `G`-module is a module over `Lie G` (the counit-derivation Lie algebra)
 *Stated below.* The degeneration of the hypercohomology spectral sequence for a complex with
 cohomology in one degree, over any commutative ring (1.5); Hochschild's theorem for smooth unipotent groups (3.3); the nonvanishing of the
 higher cohomology of the jet groups `J_N SL₂` for `N ≥ 2` (5.2); the isomorphism
-`Hⁿ(𝔰𝔩₂[t], k) ≅ Hⁿ(𝔰𝔩₂, k)` derived from the Laplacian identity (4.4); for a
-finite-dimensional semisimple Lie algebra `L` in characteristic zero, the isomorphism
-`Hⁿ(L[t], k) ≅ Hⁿ(L, k)` (4.5; the README fixes the map as restriction to the constant currents);
-and `dim Hⁿ(t·𝔰𝔩₂[t], k) = 2n + 1` (4.5).
+for a finite-dimensional Lie algebra `L` with trivial radical (that is, semisimple) in
+characteristic zero, the isomorphism `Hⁿ(L[t], k) ≅ Hⁿ(L, k)` (4.5; the README fixes the map as
+restriction to the constant currents), with its instance `Hⁿ(𝔰𝔩₂[t], k) ≅ Hⁿ(𝔰𝔩₂, k)` derived from
+it; and `dim Hⁿ(t·𝔰𝔩₂[t], k) = 2n + 1` (4.5).
 
 *Not stated here.*
 
@@ -47,14 +49,15 @@ and `dim Hⁿ(t·𝔰𝔩₂[t], k) = 2n + 1` (4.5).
   of this roadmap (1.2, 2.4, 2.6). At the pins the pullback is only `Functor.mapExtAddHom` of
   `TauCeti.ComoduleCat.corestrict`, under which the trivial comodule is preserved only up to
   isomorphism. Mathlib has no spectral sequence of a composite functor.
-* The relative vanishing `Hⁿ(𝔤[t], 𝔤; k) = 0` for `n > 0` (4.4, 4.5), Hochschild's theorem for
+* The relative vanishing `Hⁿ(𝔤[t], 𝔤; k) = 0` for `n > 0` (4.5), Hochschild's theorem for
   connected groups (3.4) and the jet-group comparison (5.2): they are statements about relative
   Chevalley–Eilenberg cohomology, which neither pinned library has.
-* The codifferential `∂` of `t𝔰𝔩₂[t]` and the Laplacian identity `d∂ + ∂d = 2w − ½Ω` (4.4): they
-  are identities of operators on the Chevalley–Eilenberg complex in all degrees, which the pinned
-  libraries have only in degrees at most two.
-* The Garland–Lepowsky decomposition of `Hⁿ(t𝔤[t], k)` as a graded `𝔤`-module (4.5): `Ext` over
-  `U(t𝔤[t])` carries neither the action of `𝔤` nor the weight grading.
+* The Garland–Lepowsky theorem for parabolics of symmetrizable Kac–Moody algebras (4.4): neither
+  pinned library has Kac–Moody algebras, their integrable highest-weight modules or Lie algebra
+  homology, which KacMoody and 4.4 supply.
+* Garland's decomposition of `Hⁿ(t𝔤[t], k)` as a graded `𝔤`-module and the Laplacian identity
+  for `𝔰𝔩₂` (4.5): `Ext` over `U(t𝔤[t])` carries neither the action of `𝔤` nor the weight
+  grading, and the pinned Chevalley–Eilenberg complex exists only in degrees at most two.
 * The arc-group theorem `H^*(L⁺G, k) = k` (5.4) and the low-weight results with coefficients
   (5.5): the coordinate Hopf algebra of the positive loop group `L⁺G` is absent at the pins.
 -/
@@ -187,24 +190,24 @@ abbrev currentAlgebra : Type u := k[X] ⊗[k] L
 def positiveCurrents : LieIdeal k (currentAlgebra k L) :=
   (LieAlgebra.ExtendScalars.map (Polynomial.aeval (0 : k)) (LieHom.id : L →ₗ⁅k⁆ L)).ker
 
-/-- **The rank-one absolute form (4.4).** Over a field of characteristic zero,
-`Hⁿ(𝔰𝔩₂[t], k) ≅ Hⁿ(𝔰𝔩₂, k)` for every `n`. The README derives this from the vanishing of
-`Hⁿ(t·𝔰𝔩₂[t], k)^{𝔰𝔩₂}` for `n > 0`, proved by the Laplacian identity without Kac–Moody theory;
-it is the case `L = 𝔰𝔩₂` of `nonempty_lieCohomology_currentAlgebra_iso`, stated separately because
-it is a separate target with a separate proof. -/
+/-- **Garland's theorem, absolute form (4.5).** For a finite-dimensional Lie algebra `L` with
+trivial radical over a field of characteristic zero (equivalently, `L` semisimple),
+`Hⁿ(L[t], k) ≅ Hⁿ(L, k)` for every `n`, cohomology being taken with all cochains. The README
+derives it from the Garland–Lepowsky theorem (4.4) and fixes the map as restriction to the
+constant currents; this form records only its target. -/
+theorem nonempty_lieCohomology_currentAlgebra_iso [CharZero k] [FiniteDimensional k L]
+    [LieAlgebra.HasTrivialRadical k L] (n : ℕ) :
+    Nonempty (lieCohomology k (currentAlgebra k L) n ≅ lieCohomology k L n) :=
+  sorry
+
+/-- **The `𝔰𝔩₂` case (4.5).** Over a field of characteristic zero,
+`Hⁿ(𝔰𝔩₂[t], k) ≅ Hⁿ(𝔰𝔩₂, k)` for every `n`: the instance `L = 𝔰𝔩₂` of
+`nonempty_lieCohomology_currentAlgebra_iso`, through Tau Ceti's trivial-radical instance for
+`sl n`. -/
 theorem nonempty_lieCohomology_currentAlgebra_sl₂_iso [CharZero k] (n : ℕ) :
     Nonempty (lieCohomology k (currentAlgebra k (LieAlgebra.SpecialLinear.sl (Fin 2) k)) n ≅
       lieCohomology k (LieAlgebra.SpecialLinear.sl (Fin 2) k) n) :=
-  sorry
-
-/-- **Garland–Lepowsky, absolute form (4.5).** For a finite-dimensional semisimple Lie algebra `L`
-over a field of characteristic zero, `Hⁿ(L[t], k) ≅ Hⁿ(L, k)` for every `n`, cohomology being
-taken with all cochains. The README fixes the map as restriction to the constant currents; this
-form records only its target. -/
-theorem nonempty_lieCohomology_currentAlgebra_iso [CharZero k] [FiniteDimensional k L]
-    [LieAlgebra.IsSemisimple k L] (n : ℕ) :
-    Nonempty (lieCohomology k (currentAlgebra k L) n ≅ lieCohomology k L n) :=
-  sorry
+  nonempty_lieCohomology_currentAlgebra_iso k _ n
 
 /-- **The rank-one computation (4.5).** Over a field of characteristic zero, `Hⁿ(t·𝔰𝔩₂[t], k)`
 is the irreducible `𝔰𝔩₂`-module `L(2n)` of highest weight `2n`, concentrated in `t`-degree

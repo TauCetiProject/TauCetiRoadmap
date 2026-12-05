@@ -27,21 +27,27 @@ The headline theorems are these.
   `U`, `Hⁿ(U, M) ≅ Hⁿ(Lie U, M)`, equivariantly for groups acting on `U` by automorphisms; for a
   smooth connected group `G` of finite type with Levi decomposition `G = U ⋊ L`,
   `Hⁿ(G, M) ≅ Hⁿ(Lie G, Lie L; M)`, relative Lie algebra cohomology.
-- *Invariant cohomology of `𝔰𝔩₂` currents.* Over a field of characteristic zero,
-  `Hⁿ(t𝔰𝔩₂[t], k)^{𝔰𝔩₂} = 0` for `n > 0`, so `H^*(𝔰𝔩₂[t], 𝔰𝔩₂; k) = k`. The proof is a
-  Laplacian identity `d∂ + ∂d = 2w − ½Ω` on the Chevalley–Eilenberg complex of `t𝔰𝔩₂[t]`, with
-  `w` the weight and `Ω` the Casimir of the constant `𝔰𝔩₂`, and uses no Kac–Moody theory (4.4).
-- *Garland–Lepowsky.* For a split simple Lie algebra `𝔤` over a field of characteristic zero,
+- *Garland–Lepowsky.* Let `𝔤` be a symmetrizable Kac–Moody algebra over a field of
+  characteristic zero, `𝔭_J = 𝔤_J ⊕ 𝔲_J` the standard parabolic of any subset `J` of the simple
+  roots, with opposite nilradical `𝔲_J⁻`, and `L(λ)` the integrable simple module of any dominant
+  integral weight `λ`. Then `H_p(𝔲_J⁻, L(λ)) ≅ ⊕_{w ∈ ᴶW, ℓ(w) = p} L_J(w·λ)` as `𝔤_J`-modules,
+  `ᴶW` the minimal representatives of `W_J \ W` and `L_J(μ)` the simple integrable
+  `𝔤_J`-modules (4.4). The proof is Kostant's Laplacian, which acts on the `L_J(ξ)`-isotypic
+  part of the chain complex by `½(|λ + ρ|² − |ξ + ρ|²)`. Finite type is Kostant's theorem.
+- *Currents.* For a split simple Lie algebra `𝔤` over a field of characteristic zero, the
+  affine case with `J` the finite nodes and `λ = 0` is Garland's theorem
   `Hⁿ(t𝔤[t], k) ≅ ⊕_{w ∈ W^aff_0, ℓ(w) = n} L(w·0)` as graded `𝔤`-modules, `W^aff_0` the
   minimal coset representatives of the finite Weyl group in the affine Weyl group. Consequently,
-  for every finite-dimensional semisimple `𝔤`, `H^*(𝔤[t], 𝔤; k) = k` and restriction gives
-  `H^*(𝔤[t], k) ≅ H^*(𝔤, k)`. For `𝔤 = 𝔰𝔩₂` this reads `Hⁿ(t𝔰𝔩₂[t], k) ≅ L(2n)` in
-  `t`-degree `n(n+1)/2` (4.5).
+  for every finite-dimensional semisimple `𝔤`, `Hⁿ(t𝔤[t], k)^𝔤 = 0` for `n > 0`,
+  `H^*(𝔤[t], 𝔤; k) = k` and restriction gives `H^*(𝔤[t], k) ≅ H^*(𝔤, k)`. For `𝔤 = 𝔰𝔩₂` this
+  reads `Hⁿ(t𝔰𝔩₂[t], k) ≅ L(2n)` in `t`-degree `n(n+1)/2`, and the Laplacian becomes the identity
+  `d∂ + ∂d = 2w − ½Ω` on the Chevalley–Eilenberg complex of `t𝔰𝔩₂[t]`, with `w` the weight and
+  `Ω` the Casimir of the constant `𝔰𝔩₂` (4.5).
 - *Arc groups.* Let `G` be a connected semisimple group over a field of characteristic zero and
   `L⁺G` its positive loop group, the affine group scheme whose points over a `k`-algebra `R` are
-  `G(R⟦t⟧)`. Its rational cohomology is trivial, `H^*(L⁺G, k) = k`. For `G = SL₂` and
-  `G = PGL₂` this rests on 2.6, 3.3 and 4.4 and not on Garland–Lepowsky, which the general case
-  uses. Each jet group `J_N G`, with points `G(R[t]/t^N)`, has
+  `G(R⟦t⟧)`. Its rational cohomology is trivial, `H^*(L⁺G, k) = k`, by 2.6, 3.3 and the
+  vanishing of `Hⁿ(t𝔤[t], k)^𝔤`; `G = SL₂` and `G = PGL₂` are the rank-one instances. Each jet
+  group `J_N G`, with points `G(R[t]/t^N)`, has
   nonzero higher cohomology for `N ≥ 2`: the vanishing is a property of the limit. In low
   loop-rotation weight, `H¹` and `H²` of `L⁺G` with coefficients in a `G`-module `M` are computed
   explicitly; for instance `H¹(L⁺G, 𝔤) = k` in weight one for absolutely simple `𝔤`, and
@@ -53,7 +59,10 @@ cohomology for linearly reductive groups is ReductiveGroups Layer 6A, already im
 Ceti. The hypercohomology and composite-functor spectral sequences are SpectralSequencesAndConvergencePartII
 Layers 2 and 3.
 The Chevalley–Eilenberg complex is ArithmeticLocallySymmetricSpaces ALS.F.5, implemented in Tau
-Ceti with its relative subcomplex. Jet groups, the positive loop group and its congruence
+Ceti with its relative subcomplex. Symmetrizable Kac–Moody algebras, their Levi data, Weyl groups
+and minimal coset representatives, integrable highest-weight modules, complete reducibility and
+the generalized Casimir are KacMoody Layers 0–3; Kostant's theorem for split reductive groups, the
+finite-type case of Garland–Lepowsky, is ArithmeticLocallySymmetricSpaces ALS.4.5. Jet groups, the positive loop group and its congruence
 subgroups come from Tau Ceti's loop-group files and FormalConnectionsOpers F3.1. AffineLieAlgebras
 A1 owns the continuous cochains of currents and the continuous
 degree-two cohomology of `𝔤((t))`; Layer 4 here computes the continuous cohomology of the positive
@@ -66,7 +75,8 @@ builds quotients by normal subgroups for Hopf algebras of arbitrary type, the in
 supplies the Lie algebra side (long exact sequences and the Hochschild–Serre reduction for
 Lie algebras) and proves Hochschild's comparison theorems in characteristic zero. Layer 4 develops
 current algebras, their weight gradings and continuous cohomology, the low-weight computations, the
-Laplacian identity for `𝔰𝔩₂` currents and the Garland–Lepowsky theorem. Layer 5 assembles the jet
+Garland–Lepowsky theorem for parabolics of symmetrizable Kac–Moody algebras, and its
+specialization to currents with the `𝔰𝔩₂` case. Layer 5 assembles the jet
 groups and arc groups.
 
 The roadmap works in characteristic zero. Layers 1 and 2 are characteristic-free, but every
@@ -711,7 +721,7 @@ a quotient. Compute directly, for semisimple `𝔤` and trivial coefficients:
 
 - `𝔤 = 𝔰𝔩₂`: `[−,−] : Λ²𝔰𝔩₂ → 𝔰𝔩₂` is an isomorphism, so `K = 0` and `H²(t𝔰𝔩₂[t], k)_2 = 0`.
   In weight `3` the cochains have dimensions `3` (degree one), `9` (degree two) and `1` (degree
-  three); with `H¹_3 = 0` and `H³_3 = 0` (4.4, Checks), the Euler characteristic gives
+  three); with `H¹_3 = 0` and `H³_3 = 0` (4.5, Checks), the Euler characteristic gives
   `dim H²_3 = 9 − 3 − 1 = 5 = dim L(4)`.
 - `𝔤 = 𝔰𝔩₃`: `Λ²𝔰𝔩₃ = 𝔰𝔩₃ ⊕ V ⊕ V^*` with `dim V = 10`, so `dim H²(t𝔰𝔩₃[t], k)_2 = 20`.
 - For `M = 𝔤` absolutely simple (for instance split simple), `H¹(𝔤[t], 𝔤; 𝔤)_1 = End_𝔤(𝔤) = k`.
@@ -721,147 +731,164 @@ a quotient. Compute directly, for semisimple `𝔤` and trivial coefficients:
 
 *Needs:* 3.1, 4.1, 4.2.
 
-### 4.4 Invariant cohomology of `t𝔰𝔩₂[t]`: the Laplacian identity
+### 4.4 Parabolic subalgebras of Kac–Moody algebras and the Garland–Lepowsky theorem
 
-This item is the input to the arc-group theorem for `SL₂` and `PGL₂` (5.4). It is standalone: it
-uses no Kac–Moody theory and does not depend on 4.5.
+*Setting.* `k` is a field of characteristic zero, `A` a symmetrizable generalized Cartan matrix
+indexed by `I` with a rational realization `H_Q` (KacMoody Layer 0), and `𝔤 = 𝔤(A)` the Kac–Moody
+algebra over `k` on the full realization `H = H_k` (KacMoody 1.1), with root spaces `𝔤_α`, positive
+roots `Δ⁺`, invariant form `( , )` normalized as in KacMoody 1.3, Weyl group `W` with length `ℓ`,
+`ρ` with `ρ(h_i) = 1`, and dot action `w·λ = w(λ + ρ) − ρ` (KacMoody Conventions). For `J ⊆ I` put
+`Q_J = ⊕_{j ∈ J} ℤα_j`, `Δ_J = Δ ∩ Q_J`, and define:
 
-*Setting.* `k` is a field of characteristic zero, `𝔤 = 𝔰𝔩₂(k)` with the basis of Convention 7,
-`𝔫 = t𝔤[t]`, and `(x, y) = tr(xy)` the trace form, so `(e, f) = 1`, `(h, h) = 2`. Fix the dual bases
-`(x_a) = (e, f, h)` and `(x^a) = (f, e, h/2)`, `(x_a, x^b) = δ_a^b`. Write `C^n = C^n(𝔫, k)` for the
-alternating forms `𝔫 [⋀^Fin n]→ₗ[k] k`, `C^n_w` for those of weight `w` (Convention 5), and `d` for
-the Chevalley–Eilenberg differential with trivial coefficients (Convention 3),
-`(dω)(x₀, …, xₙ) = Σ_{i<j} (−1)^{i+j} ω([xᵢ, xⱼ], x₀, …, x̂ᵢ, …, x̂ⱼ, …, xₙ)`; on one-forms
-`(dω)(x, y) = −ω([x, y])`. Define the following operators on `C^•`.
+- the *Levi subalgebra* `𝔤_J`, generated by `H` and the `e_j`, `f_j` for `j ∈ J`; it is
+  `H ⊕ ⊕_{α ∈ Δ_J} 𝔤_α`, and KacMoody 1.1's Levi embedding identifies it with the Kac–Moody
+  algebra of the Levi datum `A_J` (KacMoody 0.1) on the realization `H`, a central enlargement of
+  the minimal realization of `A_J` in the sense of KacMoody 0.2;
+- the *nilradicals* `𝔲_J = ⊕_{α ∈ Δ⁺ ∖ Δ_J} 𝔤_α` and `𝔲_J⁻ = ⊕_{α ∈ Δ⁺ ∖ Δ_J} 𝔤_{−α}`, and the
+  *parabolic* `𝔭_J = 𝔤_J ⊕ 𝔲_J`. Prove `𝔲_J` and `𝔲_J⁻` are subalgebras normalized by `𝔤_J`, and
+  `𝔭_J` is a subalgebra with ideal `𝔲_J`; `J = ∅` gives the Borel `𝔟 = H ⊕ 𝔫⁺` with `𝔲_∅ = 𝔫⁺`;
+- `ᴶW = {w ∈ W : w⁻¹α_j > 0 for all j ∈ J}`, the minimal-length representatives of the cosets
+  `W_J w`: the inverses of KacMoody 2.3's minimal representatives `W^J` of `W/W_J`. Prove that for
+  `w ∈ ᴶW` the inversion set `Φ_w = {β ∈ Δ⁺ : w⁻¹β < 0}` consists of `ℓ(w)` real roots in
+  `Δ⁺ ∖ Δ_J`, with `Σ_{β ∈ Φ_w} β = ρ − wρ` (KacMoody 2.2), and that `w·λ` is `J`-dominant
+  integral for `λ ∈ P⁺`;
+- `L_J(μ)`, for `J`-dominant integral `μ`, the simple highest-weight `𝔤_J`-module of KacMoody 3.1
+  for the Levi datum; it is integrable (KacMoody 3.2), and finite-dimensional exactly when `A_J` is
+  of finite type.
 
-- *Weight.* `E : 𝔫 → 𝔫`, `E(t^m z) = m t^m z` (the derivation `t∂_t`), and
-  `(L_E ω)(x₁, …, xₙ) = Σᵢ ω(x₁, …, E xᵢ, …, xₙ)`; on `C^n_w`, `L_E = w`.
-- *Casimir.* The constant currents act on `𝔫` by the adjoint action and on cochains by
-  `(z·ω)(x₁, …, xₙ) = −Σᵢ ω(x₁, …, [z, xᵢ], …, xₙ)`; set
-  `Ω = e·f· + f·e· + ½ h·h·`. It acts on the `L(m)`-isotypic part of any locally finite
-  `𝔤`-module by `m(m + 2)/2`; on `𝔤` and on `𝔤^*` by `4`.
-- *Cobracket.* `δ : 𝔫 → 𝔫 ⊗ 𝔫`,
+For `λ ∈ P⁺` let `L(λ)` be the integrable simple `𝔤`-module (KacMoody 3.1–3.2) and
+`C_p(𝔲_J⁻, L(λ)) = Λ^p 𝔲_J⁻ ⊗ L(λ)` the Chevalley–Eilenberg chain complex, with boundary
+`∂(x₁ ∧ ⋯ ∧ x_p ⊗ v) = Σᵢ (−1)^{i+1} x₁ ∧ ⋯ x̂ᵢ ⋯ ∧ x_p ⊗ xᵢv
++ Σ_{i<j} (−1)^{i+j} [xᵢ, xⱼ] ∧ x₁ ∧ ⋯ x̂ᵢ ⋯ x̂ⱼ ⋯ ∧ x_p ⊗ v` and the action of `𝔤_J` on both
+factors, which commutes with `∂`. Prove the **Garland–Lepowsky theorem**: for every `J ⊆ I`, every
+`λ ∈ P⁺` and every `p ≥ 0` there is an isomorphism of `𝔤_J`-modules
 
-      δ(t^m z) = ½ Σ_{i=1}^{m−1} Σ_a t^i x_a ⊗ t^{m−i} [z, x^a],
+    H_p(𝔲_J⁻, L(λ)) ≅ ⊕_{w ∈ ᴶW, ℓ(w) = p} L_J(w·λ),
 
-  so `δ(tz) = 0`. Under the residue pairing `⟨t^m x, t^{−m′} y⟩ = δ_{m m′}(x, y)` between `𝔫` and
-  `𝔫⁻ = t⁻¹𝔤[t⁻¹]`, `⟨δ(x), a ⊗ b⟩ = ½ ⟨x, [a, b]⟩`: `δ` is one half of the transpose of the
-  bracket of `𝔫⁻`.
-- *Codifferential.* `∂ : C^{n+1} → C^n`,
+multiplicity free, the summand of `w` generated by the class of the cycle
+`f_{β₁} ∧ ⋯ ∧ f_{β_p} ⊗ v_{wλ}`, where `Φ_w = {β₁, …, β_p}`, `f_β` spans `𝔤_{−β}` and `v_{wλ}` spans
+the extremal weight space `L(λ)_{wλ}` (KacMoody 3.2); its weight is
+`wλ − Σ_{β ∈ Φ_w} β = w·λ` (Garland and Lepowsky 1976, Theorem 8.5; Kumar 2002, §3.2, Lemma 3.2.6
+and Theorem 3.2.7).
 
-      (∂ω)(x₁, …, xₙ) = Σ_{s=1}^{n} (−1)^{s−1} ω(δ(x_s), x₁, …, x̂_s, …, xₙ),
+Route (Kostant's Laplacian, in Kumar's form):
 
-  where `ω(a ⊗ b, …) = ω(a, b, …)` extended linearly; `∂ = 0` on `C¹`. Equivalently, with
-  `ι_x = AlternatingMap.curryLeft` (`ι_x ω = ω(x, …)`) and `ι_{a ⊗ b} = ι_b ι_a`, `∂` is the
-  unique family of linear maps with `∂ = 0` on `C¹` and `ι_x ∂ω = ι_{δ(x)} ω − ∂ ι_x ω`. Define it
-  by this recursion on the degree, in the style of Tau Ceti's construction of `d`, and prove the
-  closed formula. `∂` preserves weight and `∂∂ = 0`.
+1. *Finiteness.* Each `H`-weight space of `C_•(𝔲_J⁻, L(λ))` is finite-dimensional: its weights are
+   `μ − β` with `μ ≤ λ` a weight of `L(λ)` and `β ∈ Q₊` a sum of roots of `𝔲_J`, and the root
+   spaces are finite-dimensional (KacMoody 1.2). Grade the complex by the class of `λ − ν` in
+   `Q/Q_J`; each graded piece has weights in a single cone `λ − γ − Q_{J,+}` and is an integrable
+   `𝔤_J`-module in category `O` for the Levi datum, hence a direct sum of modules `L_J(ξ)`
+   (KacMoody 3.3). The boundary preserves `H`-weights, so the homology is computed weight by
+   weight on finite-dimensional complexes.
+2. *Positive forms.* Work first over `ℚ`, where `𝔤`, `L(λ)` and the complex are defined
+   (KacMoody 1.1, 3.1). Prove that the form `(x, y)₀ = −(ω₀x, y)`, `ω₀` the Chevalley involution
+   of KacMoody 1.4, is positive definite on `𝔫⁻`, and that the contravariant form of KacMoody 3.4
+   is positive definite on `L(λ)` (Kac, Theorem 11.7, whose Hermitian forms restrict to these
+   symmetric forms on the `ℚ`-forms). Their product is a positive-definite form on every weight space of
+   `C_•(𝔲_J⁻, L(λ))`; let `∂*` be the adjoint of `∂` and `□ = ∂∂* + ∂*∂` the Laplacian. By
+   finite-dimensional Hodge theory on each weight space, `H_p ≅ ker □ ∩ C_p`, compatibly with
+   `𝔤_J`.
+3. *Kumar's formula.* On the `L_J(ξ)`-isotypic part of `C_•(𝔲_J⁻, L(λ))`,
+   `□ = ½((λ + ρ, λ + ρ) − (ξ + ρ, ξ + ρ))` (Kumar 2002, Theorem 3.4.2; Kumar 1984; the
+   finite-dimensional case is Kostant 1961, Theorem 5.7). The proof expresses `□` through the
+   generalized Casimir operators of `𝔤` and of `𝔤_J` (KacMoody 3.3, applied to `𝔤` and to the Levi
+   datum), which act on `L(λ)` by `(λ + 2ρ, λ)` and on `L_J(ξ)` by `(ξ + 2ρ, ξ)`. Hence the harmonic
+   part is the sum of the components `L_J(ξ)` with `|ξ + ρ|² = |λ + ρ|²`.
+4. *Kostant's lemma.* A `J`-dominant weight `ξ` of `C_p(𝔲_J⁻, L(λ))` with `|ξ + ρ|² = |λ + ρ|²` is
+   `w·λ` for a unique `w ∈ ᴶW`, with `ℓ(w) = p`, and `L_J(w·λ)` occurs in `C_•` exactly once
+   (Kumar 2002, Lemma 3.2.6; Kostant 1961, Lemma 5.12 and Theorem 5.14). With 3 this gives the
+   decomposition over `ℚ`.
+5. *Base change.* For `ℚ ⊆ k` the complex over `k` is the base change of the complex over `ℚ`,
+   weight space by weight space, and homology of finite-dimensional complexes commutes with field
+   extension (ALS.F.5's base change); the `L_J(ξ)` over `ℚ` stay simple over `k` (KacMoody 3.3, the
+   change of coefficient field).
 
-Prove:
+*Cohomological form with trivial coefficients.* Let `C^•_res(𝔲_J, k) = ⊕_ν (Λ^•𝔲_J)^*_ν` be the
+`H`-finite cochains (those vanishing off finitely many `H`-weight spaces), a subcomplex of the
+Chevalley–Eilenberg complex of Convention 3 stable under the coadjoint action of `𝔤_J`. Prove
 
-1. *Equivariance.* `δ([z, x]) = z·δ(x)` for constant `z` (the Casimir tensor `Σ_a x_a ⊗ x^a` is
-   invariant), so `∂` commutes with the action of `𝔤`; so do `d` and `L_E`. Hence `d`, `∂` and
-   `L_E` commute with `Ω`.
-2. *The Laplacian identity.* For every `n` and every `ω ∈ C^n`,
+    H^p_res(𝔲_J, k) ≅ ⊕_{w ∈ ᴶW, ℓ(w) = p} L_J(w·0)
 
-       (d∂ + ∂d) ω = 2 L_E ω − ½ Ω ω,
+as `𝔤_J`-modules: `H^p_res(𝔲_J, k)` is the restricted dual of `H_p(𝔲_J, k)`; the Chevalley
+involution `ω` of KacMoody 1.4 exchanges `𝔲_J` and `𝔲_J⁻` and twists `H_p(𝔲_J⁻, k)` into
+`H_p(𝔲_J, k)`; and the restricted dual of the `ω`-twist of `L_J(μ)` is again `L_J(μ)` (KacMoody
+3.4). When `𝔲_J` is finite-dimensional all cochains are `H`-finite.
 
-   so on `C^n_w` it reads `d∂ + ∂d = 2w − ½Ω`.
-3. *Conclusion.* On the `𝔤`-invariant subcomplex `C^•(𝔫, k)^𝔤`, `Ω = 0`, so for `w > 0` the
-   operator `∂/(2w)` is a contracting homotopy of `C^•(𝔫, k)^𝔤_w`, while `C^•_0 = k` sits in degree
-   `0`. Hence, in the graded model of 4.2 and in the model with all cochains (a product over
-   weights),
+*Finite type.* When `A` is of finite type, `𝔤` is split semisimple, `𝔭_J` runs over the standard
+parabolics, and the statement is Kostant's theorem. Its cohomological form
+`H^q(𝔫, V_λ) ≅ ⊕_{w ∈ W^P, ℓ(w) = q} V^M_{w·λ}` over a splitting field is ArithmeticLocallySymmetricSpaces
+ALS.4.5, owned there; it has the same summands (`W^P` there is `ᴶW` here), and nothing here
+reproves it.
 
-       Hⁿ(t𝔰𝔩₂[t], k)^{𝔰𝔩₂} = 0   and   Hⁿ(𝔰𝔩₂[t], 𝔰𝔩₂; k) = 0   for n > 0,
-
-   the first by exactness of `𝔤`-invariants on the finite-dimensional weight pieces (3.1), the
-   second by 3.1's semidirect-product identification `C^•(𝔤[t], 𝔤; k) = C^•(𝔫, k)^𝔤`. With 4.2
-   also `H^*_cont(𝔰𝔩₂⟦t⟧, 𝔰𝔩₂; k) = k`, and with 3.1's product theorem restriction to constants is
-   an isomorphism `H^*(𝔰𝔩₂[t], k) ≅ H^*(𝔰𝔩₂, k) = k ⊕ k[−3]`.
-4. *Localization.* Since `T = d∂ + ∂d` commutes with `d` and with `𝔤`, on the `L(m)`-isotypic part
-   of `C^•_w` where `8w ≠ m(m + 2)` the operator `T` is a nonzero scalar and `∂/T` contracts it. So
-   the weight-`w` part of `H^*(t𝔰𝔩₂[t], k)` is a sum of copies of `L(m)` with `m(m + 2) = 8w`.
-
-Route for 2. Both sides are characterized by their commutators with the interior products `ι_x`,
-and the proof is an induction on the degree with injectivity of `ω ↦ (x ↦ ι_x ω)`. By Cartan's
-formula `ι_x d + d ι_x = L_x` (the action of `x ∈ 𝔫` on cochains) and the recursion for `∂`, the
-commutator of `d∂ + ∂d` with `ι_x` is an operator `U_x` of order at most one, and the commutator of
-`U_x` with `ι_y` is contraction with a tensor in `𝔫 ⊗ 𝔫`. The same holds for `T = 2L_E − ½Ω`:
-`[ι_x, L_E] = ι_{Ex}`, and `[ι_x, Ω]` is `ι_{4x}` plus a sum of terms `z·ι_{[z′, x]}` over the
-Casimir tensor. Both sides vanish on `C⁰`, so the identity reduces to:
-
-- (a) *degree one*: `Σ_a [t^i x_a, t^{m−i}[z, x^a]]` summed as in `δ` gives
-  `[−,−](δ(t^m z)) = −2(m − 1) t^m z`, from `Σ_a [x_a, [x^a, z]] = 4z` (the adjoint Casimir);
-- (b) *a tensor identity*: for modes `x, y` of `𝔫`, the antisymmetrization in `Λ²𝔫` of
-  `x·δ(y) − δ([x, y]) − y·δ(x) − u(x, y)` vanishes, where `x·` is the adjoint action on `𝔫 ⊗ 𝔫`
-  and `u(x, y) = −½ Σ_a ([x^a, x] ⊗ [x_a, y] + [x_a, x] ⊗ [x^a, y])` is the tensor produced by the
-  Casimir term. On modes `t^m z`, `t^n z′` this is a finite identity among structure constants of
-  `𝔰𝔩₂`, by the sums `Σ_i` in `δ`.
-
-Up to sign and the normalization of `∂`, the identity is the rank-one, Kac–Moody-free case of the
-Laplacian calculation of Garland and Lepowsky (1976) used in 4.5, whose eigenvalue
-`½(|λ + ρ̂|² − |ρ̂|²)` on the part of `𝔥̂`-weight `λ` (finite part `μ`, weight `w`) is
-`½ c(μ) − h^∨ w`, with `c(μ) = |μ + ρ|² − |ρ|²` the eigenvalue of `Ω` and `h^∨ = 2` for `𝔰𝔩₂`.
-
-`Suggested.lean` states the isomorphism `H^*(𝔰𝔩₂[t], k) ≅ H^*(𝔰𝔩₂, k)` of item 3 as
-`nonempty_lieCohomology_currentAlgebra_sl₂_iso` (its target only, in the `Ext` model described
-in 4.5).
+*Needs:* 3.1; KacMoody 0.1–0.2 (Levi datum, enlargements), 1.1–1.4 (algebra, Levi embeddings, root
+spaces, invariant form, Chevalley involution), 2.1–2.3 (Weyl group, inversion sets, minimal coset
+representatives), 3.1–3.4 (`L(λ)`, integrability, complete reducibility and the Casimir in `O`,
+contravariant forms); ALS.F.5 (base change).
 
 **Checks.**
 
-- *Degree zero.* `C⁰ = k` has weight `0`, `Ω = 0` on it, and `d = 0` on `C⁰` with trivial
-  coefficients: both sides vanish.
-- *Degree one fixes the normalizations.* Let `ω ∈ C¹_m`, `ω(t^{m′} y) = δ_{m m′} φ(y)` with
-  `φ ∈ 𝔤^*`. Then `∂ω = 0` and
-  `(∂dω)(t^m y) = (dω)(δ(t^m y)) = −ω([−,−]δ(t^m y)) = 2(m − 1) φ(y)`, by (a). The right side is
-  `2m − ½ · 4 = 2(m − 1)`, as `Ω = 4` on `𝔤^*`. For `m = 1` both vanish, matching
-  `H¹(t𝔰𝔩₂[t], k) = 𝔤^*` in weight one (4.3); localization gives `m(m + 2) = 8` for `L(2)`.
-- *Degree two, weight two.* `C²_2 = Λ²(t𝔤)^*` and every `ω` there is `ω(tx, ty) = φ([x, y])` with
-  `φ ∈ 𝔤^*` (`[−,−] : Λ²𝔰𝔩₂ → 𝔰𝔩₂` is an isomorphism); `dω = 0` (no three-cochains of weight two),
-  `(∂ω)(t²z) = ½ Σ_a φ([x_a, [z, x^a]]) = −2φ(z)` and
-  `(d∂ω)(tx, ty) = −(∂ω)(t²[x, y]) = 2φ([x, y]) = 2ω(tx, ty)`. The right side is
-  `2 · 2 − ½ · 4 = 2`, as `Λ²𝔰𝔩₂ ≅ 𝔰𝔩₂`. So `H^*(t𝔰𝔩₂[t], k)_2 = 0`, agreeing with 4.3, and no
-  `m` has `m(m + 2) = 16`.
-- *Weight three.* Localization allows only `L(4)` (`4 · 6 = 24`). `C³_3 = Λ³(t𝔤)^* = k` is
-  trivial, so `H³_3 = 0`; with `H¹_3 = 0` this gives 4.3's count `H²_3 ≅ L(4)`.
-- `∂` is not the zero map: on the weight-three one-forms `(t³𝔤)^*`, `∂d = 4`.
+- *Rank one.* `A = (2)`, `J = ∅`, `λ = nω`: `C_• = (k f ⊗ L(n) → L(n))`, `f ⊗ v ↦ fv`, so
+  `H₀ = L(n)/fL(n)` is the weight `nω` and `H₁ = ker f = k f ⊗ v_{−n}` has weight
+  `−2ω − nω = s·nω`. `ᴶW = {1, s}` and `Φ_s = {α}`, matching the representative `f ⊗ v_{sλ}`.
+- *`J = I`.* `𝔲_I⁻ = 0`, `ᴶW = {1}`, and the theorem says `H₀ = L(λ) = L_I(λ)`.
+- *Euler characteristic.* For `J = ∅` the `L_∅(μ)` are the one-dimensional `H`-modules `k_μ`, and
+  the alternating sum of characters reads
+  `ch L(λ) · ∏_{α > 0}(1 − e^{−α})^{mult α} = Σ_{w ∈ W} (−1)^{ℓ(w)} e^{w·λ}`, the Weyl–Kac
+  formula of KacMoody 4.4 (which KacMoody proves independently; the agreement is a check).
+- *Dominance is needed.* `A = (2)`, `J = ∅`, `λ = −ω`: `L(λ) = M(λ)` is free over `U(𝔫⁻)`, so
+  `H₀ = k_{−ω}` and `H₁ = 0`, while `1·λ = s·λ = −ω` and the formula would put a summand in
+  degree one.
+- *A Levi of affine type.* For `A` of rank three with `A_J = A_1^(1)` (for instance
+  `a₀₁ = a₁₀ = −2`, `a₁₂ = a₂₁ = −1`, `a₀₂ = a₂₀ = 0`, `J = {0, 1}`), the `L_J(w·λ)` are
+  integrable highest-weight modules of an affine algebra, infinite-dimensional as soon as their
+  level is nonzero; step 1 still applies since each graded piece lies in a single cone, and no
+  finite-dimensionality of the Levi is used.
 
-*Needs:* 3.1, 4.1, 4.2, 4.3; Mathlib `AlternatingMap.curryLeft`, `LieAlgebra.SpecialLinear.sl`;
-Tau Ceti `TauCeti.LieModule.Cohomology.d`, `relativeCochains`.
+### 4.5 Currents: Garland's theorem and its corollaries
 
-### 4.5 The Garland–Lepowsky theorem
+Let `𝔤` be split simple over `k` with a pinning, and `𝔤̂ = 𝔤[t, t⁻¹] ⊕ kK ⊕ kd` the untwisted affine
+Kac–Moody algebra of KacMoody 1.5, with `I = {0, 1, …, r}` and `J = {1, …, r}` the finite nodes.
+Then `𝔤_J = 𝔤 ⊕ kK ⊕ kd` (the constants, the centre and the degree derivation), `𝔲_J = t𝔤[t]`,
+`𝔲_J⁻ = t⁻¹𝔤[t⁻¹]`, `𝔭_J = 𝔤[t] ⊕ kK ⊕ kd`, and `ᴶW = W^aff_0` (Convention 8). The `H`-finite
+cochains on `t𝔤[t]` are the graded cochains of 4.2, since `d` acts on the functional dual to
+`t^m x` by `−m` and each weight piece of `Λ(t𝔤[t])` is finite-dimensional (4.1). The cohomological
+form of 4.4 with `J` the finite nodes is **Garland's theorem**: the isomorphism of graded
+`𝔤`-modules
 
-Let `𝔤` be split simple over `k` with a pinning, and `W^aff_0` as in Convention 8. Prove the
-isomorphism of graded `𝔤`-modules
+    Hⁿ_gr(t𝔤[t], k) ≅ ⊕_{w ∈ W^aff_0, ℓ(w) = n} L(w·0),
 
-    Hⁿ(t𝔤[t], k) ≅ ⊕_{w ∈ W^aff_0, ℓ(w) = n} L(w·0),
+the summand of `w` having weight `−⟨w·0, d⟩` (Convention 5) and `𝔤`-highest weight the finite part
+of `w·0`, `K` acting by `0` (Garland 1975, Theorem 3.2; Garland and Lepowsky 1976, Theorem 8.5 for
+this parabolic and trivial coefficients). For `𝔤` semisimple over `k`, extend scalars weightwise
+to a field over which `𝔤` is split (ALS.F.5's base change); a split semisimple `𝔤` is a product of
+split simple factors, and the graded cochain complex of `t𝔤[t]` for a product is, weight by
+weight, the tensor product of the complexes of the factors.
 
-the summand of `w` having the weight `−⟨w·0, d⟩` of Convention 8 and `𝔤`-highest weight the finite
-part of `w·0` (Garland and Lepowsky 1976; Kumar 2002, §3.2, for the homology of nilradicals of
-parabolic subalgebras of Kac–Moody algebras, dualized here). Route,
-following Kumar: work in the untwisted affine algebra `ĝ = 𝔤[t, t⁻¹] ⊕ kK ⊕ kd` (KacMoody 1.5) with
-its parabolic `𝔭 = 𝔤[t] ⊕ kK ⊕ kd` and nilradical `t𝔤[t]`; apply Kostant's Laplacian argument with
-the generalized Casimir operator `Ω` of KacMoody 3.3 on the weight-graded complex
-`Λ(t𝔤[t])^*`, whose harmonic part in each weight is finite-dimensional, and identify the
-`𝔥`-weights of harmonic cochains with the `w·0` by the inversion-set description of KacMoody 2.2.
-Over a non-closed `k`, reduce to the split case by base change weightwise (ALS.F.5's base-change
-isomorphism, on finite-dimensional weight pieces).
+Prove the corollaries, for every finite-dimensional semisimple `𝔤` over a field of characteristic
+zero:
 
-Corollaries, for every finite-dimensional semisimple `𝔤` over a field of characteristic zero:
-
-- `Hⁿ(t𝔤[t], k)^𝔤 = 0` for `n > 0`: a summand with zero finite part would have `w·0 = −mδ`,
-  `m > 0`, and then `|w·0 + ρ̂|² − |ρ̂|² = −2m h^∨ ≠ 0`, contradicting the Casimir eigenvalue `0`
-  of `L(w·0)`. This direct route needs only the Casimir step, not the full identification. For
-  `𝔤 = 𝔰𝔩₂` this corollary is 4.4, proved there without Kac–Moody theory.
-- `H^*(𝔤[t], 𝔤; k) = k`, `H^*_cont(𝔤⟦t⟧, 𝔤; k) = k` (4.2, 4.3), and restriction to constants is an
-  isomorphism `H^*(𝔤[t], k) ≅ H^*(𝔤, k)` (3.1's product theorem); also in the graded and continuous
-  models.
-- for `𝔤 = 𝔰𝔩₂`: `Hⁿ(t𝔰𝔩₂[t], k) ≅ L(2n)`, in weight `n(n+1)/2`. Here `W^aff_0` has one element
-  of each length, `s₀`, `s₀s₁`, `s₀s₁s₀`, … (no reduced word begins with `s₁`); for `n = 2`,
-  `s₀s₁·0 = 2α − 3δ`.
+- `Hⁿ_gr(t𝔤[t], k)^𝔤 = 0` for `n > 0`. Directly from Kumar's formula of 4.4 (step 3), without
+  step 4: with `ρ̂ = ρ + h^∨Λ₀` and `ξ = μ − wδ` (finite part `μ`, weight `w`),
+  `½(|ρ̂|² − |ρ̂ + ξ|²) = h^∨w − ½c(μ)`, `c(μ) = |μ + ρ|² − |ρ|²` the eigenvalue of the Casimir of
+  `𝔤` on `L(μ)`, for the form with long roots of squared length `2`; on invariants `μ = 0` and the
+  Laplacian is `h^∨w > 0` for `w > 0`.
+- `H^*_gr(𝔤[t], 𝔤; k) = k`, `H^*_cont(𝔤⟦t⟧, 𝔤; k) = k` (4.2, 4.3), and in the model with all
+  cochains (a product over weights) `H^*(𝔤[t], 𝔤; k) = k`; restriction to constants is an
+  isomorphism `H^*(𝔤[t], k) ≅ H^*(𝔤, k)` (3.1's product theorem), also in the graded and
+  continuous models.
+- *Localization.* The weight-`w` part of `H^*(t𝔤[t], k)` is a sum of modules `L(μ)` with
+  `c(μ) = 2h^∨w`.
+- *`𝔰𝔩₂`.* `Hⁿ(t𝔰𝔩₂[t], k) ≅ L(2n)`, in weight `n(n + 1)/2`, and `H^*(𝔰𝔩₂[t], k) = k ⊕ k[−3]`.
+  Here `W^aff_0` has one element of each length, `s₀`, `s₀s₁`, `s₀s₁s₀`, … (no reduced word begins
+  with `s₁`); for `n = 2`, `s₀s₁·0 = −3α₀ − α₁ = 2α − 3δ`, with `α = α₁`, `δ = α₀ + α₁`. For the
+  trace form, `h^∨ = 2` and `c(mω) = m(m + 2)/2`, so Kumar's formula reads `□ = 2w − m(m + 2)/4` on
+  the `L(m)`-isotypic part of weight `w`: the Laplacian identity `d∂ + ∂d = 2w − ½Ω` on
+  `C^•(t𝔰𝔩₂[t], k)` up to the normalization of the codifferential, `Ω` the Casimir of the constant
+  `𝔰𝔩₂`.
 
 `Suggested.lean` states the isomorphism `Hⁿ(𝔤[t], k) ≅ Hⁿ(𝔤, k)` as
-`nonempty_lieCohomology_currentAlgebra_iso` (its target only) and the dimension `2n + 1` of
+`nonempty_lieCohomology_currentAlgebra_iso` (its target only), its instance for `𝔰𝔩₂` as
+`nonempty_lieCohomology_currentAlgebra_sl₂_iso`, and the dimension `2n + 1` of
 `Hⁿ(t𝔰𝔩₂[t], k)` as `finrank_lieCohomology_positiveCurrents_sl₂`. There `lieCohomology` is
 `Extⁿ_{U(𝔤)}(k, k)`, with `k` the module `trivialEnvelopingModule` over the enveloping algebra
 through the augmentation, which the Chevalley–Eilenberg resolution identifies with the cohomology
@@ -869,27 +896,33 @@ of Convention 3; `currentAlgebra` is `𝔤[t]` and `positiveCurrents` is `t𝔤[
 
 **Checks.**
 
-- `n = 1`: `W^aff_0 ∋ s₀` and `s₀·0 = −α₀ = α − δ`, giving `L(2) ≅ 𝔤^*` in weight one,
-  matching 4.3.
-- `n = 2`, `𝔤 = 𝔰𝔩₂`: `L(4)` in weight `3`, matching 4.3's Euler characteristic count.
-- For `𝔤 = 𝔰𝔩₂` the weights `n(n + 1)/2` of `L(2n)` are those allowed by 4.4's localization:
+- `n = 1`: `W^aff_0 ∋ s₀` and `s₀·0 = −α₀ = α − δ`, giving `L(2) ≅ 𝔤^*` in weight one, matching
+  4.3. Kumar's scalar on it is `2 · 1 − 2 = 0`.
+- *Degree one fixes the normalizations.* On the weight-`m` one-cochains `(t^m 𝔰𝔩₂)^* ≅ L(2)` the
+  scalar is `2m − 2 = 2(m − 1)`, zero only for `m = 1`; on `C²_2 = Λ²(t𝔰𝔩₂)^* ≅ L(2)` (as
+  `[−,−] : Λ²𝔰𝔩₂ → 𝔰𝔩₂` is an isomorphism) it is `4 − 2 = 2`, so `H^*(t𝔰𝔩₂[t], k)_2 = 0`,
+  agreeing with 4.3.
+- `n = 2`, `𝔤 = 𝔰𝔩₂`: `L(4)` in weight `3`, matching 4.3's Euler characteristic count; the
+  localization `8w = m(m + 2)` allows only `L(4)` in weight `3`, and `C³_3 = Λ³(t𝔰𝔩₂)^* = k` has
+  scalar `6 ≠ 0`, so `H³_3 = 0`.
+- For `𝔤 = 𝔰𝔩₂` the weights `n(n + 1)/2` of `L(2n)` are those allowed by localization:
   `m = 2n` gives `m(m + 2)/8 = n(n + 1)/2`.
 - Semisimplicity is needed: for `𝔤 = k`, `H¹(tk[t], k)` is nonzero in every weight `m ≥ 1`, and
   `H^*(k[t], k; k)` is an exterior algebra on infinitely many generators.
 
-*Needs:* 4.1–4.3, 3.1; KacMoody Layers 0–3 (affine realization 1.5, invariant form 1.3, Weyl group
-and minimal coset representatives 2.1–2.3, Casimir 3.3); ALS.F.5 base change.
+*Needs:* 4.1–4.4, 3.1; KacMoody 1.5 (affine realization); ALS.F.5 base change.
 
 ### Examples
 
 For `𝔤 = 𝔰𝔩₂`, the first three groups are `L(2)` (weight 1), `L(4)` (weight 3) and `L(6)`
-(weight 6) (4.5); their `𝔤`-invariants vanish, which 4.4 proves directly, so
-`H^*(𝔰𝔩₂[t], 𝔰𝔩₂; k) = k` and `H^*(𝔰𝔩₂[t], k) = k ⊕ k[−3]`.
+(weight 6) (4.5); their `𝔤`-invariants vanish, so `H^*(𝔰𝔩₂[t], 𝔰𝔩₂; k) = k` and
+`H^*(𝔰𝔩₂[t], k) = k ⊕ k[−3]`. For a finite-type `A`, 4.4 is Kostant's theorem; for an affine `A`
+and `J = ∅` it computes the homology of the full nilpotent subalgebra `𝔫⁻` of `𝔤̂`.
 
 ### Dependencies
 
 Layer 3; Mathlib Lie algebras and scalar extension; Tau Ceti currents and continuous cochains;
-AffineLieAlgebras A1.1–A1.2; KacMoody Layers 0–3 (for 4.5 only); ALS.F.5.
+AffineLieAlgebras A1.1–A1.2; KacMoody Layers 0–3; ALS.F.5.
 
 ## Layer 5: jet groups and arc groups in characteristic zero
 
@@ -987,23 +1020,21 @@ rational `L⁺G`-module is a filtered union of such `M` (1.1), and 1.3 extends t
 
 ### 5.4 The arc-group theorem
 
-Over a field of characteristic zero, prove `Hⁿ(L⁺G, k) = 0` for `n > 0`, that is
-`H^*(L⁺G, k) = k`: rational cohomology of the group scheme `L⁺G`, not cohomology of the abstract
-group `G(k⟦t⟧)`.
+Over a field of characteristic zero and for `G` connected semisimple, prove `Hⁿ(L⁺G, k) = 0` for
+`n > 0`, that is `H^*(L⁺G, k) = k`: rational cohomology of the group scheme `L⁺G`, not cohomology
+of the abstract group `G(k⟦t⟧)`. By 5.3, `Hⁿ(L⁺G, k) ≅ Hⁿ_gr(𝔤[t], 𝔤; k)`, which vanishes for
+`n > 0` by 4.5's first corollary, `Hⁿ(t𝔤[t], k)^𝔤 = 0`. Unwound, the inputs are:
+`J_N G = (K₁/K_N) ⋊ G` with `G` linearly reductive, so `Hⁿ(J_N G, k) ≅ Hⁿ(K₁/K_N, k)^G` (2.6);
+`Hⁿ(K₁/K_N, k) ≅ Hⁿ(t𝔤[t]/t^N, k)`, `G`- and `𝔾_m`-equivariantly (3.3 with its equivariance
+clause); the weight-`w` cochains of `t𝔤[t]/t^N` and `t𝔤[t]` agree for `N > w`; the colimit over
+`N` (1.3); and `G`-invariants equal `𝔤`-invariants for connected `G` (FormalConnectionsOpers F4.3).
 
-- *Rank one.* For `G = SL₂` and `G = PGL₂`, with `O(SL₂)` and `O(PGL₂)` Tau Ceti's
-  `TauCeti.SpecialLinear.coordinateHopfAlgebra k 2` and
-  `TauCeti.ProjectiveGeneralLinear.coordinateHopfAlgebra k 2`. By 5.3,
-  `Hⁿ(L⁺G, k) ≅ Hⁿ_gr(𝔰𝔩₂[t], 𝔰𝔩₂; k)`, which vanishes for `n > 0` by 4.4. Unwound, the inputs
-  are: `J_N G = (K₁/K_N) ⋊ G` with `G` linearly reductive, so `Hⁿ(J_N G, k) ≅ Hⁿ(K₁/K_N, k)^G`
-  (2.6); `Hⁿ(K₁/K_N, k) ≅ Hⁿ(t𝔰𝔩₂[t]/t^N, k)`, `G`- and `𝔾_m`-equivariantly (3.3 with its
-  equivariance clause); the weight-`w` cochains of `t𝔰𝔩₂[t]/t^N` and `t𝔰𝔩₂[t]` agree for
-  `N > w`; and the colimit over `N` (1.3). This case uses neither 4.5 nor KacMoody. Prove also
-  that the central isogeny `SL₂ → PGL₂` induces an isomorphism on `K₁` (both have Lie algebra
-  `t𝔰𝔩₂⟦t⟧` and are pro-unipotent; use `exp_N` of FormalConnectionsOpers F3.1), so the two
-  computations agree through `H^*(K₁, k)^{𝔰𝔩₂}`.
-- *General case.* For `G` connected semisimple, the same route with 4.5's first corollary,
-  `Hⁿ(t𝔤[t], k)^𝔤 = 0` for `n > 0`, in place of 4.4.
+*Rank one.* For `G = SL₂` and `G = PGL₂`, with `O(SL₂)` and `O(PGL₂)` Tau Ceti's
+`TauCeti.SpecialLinear.coordinateHopfAlgebra k 2` and
+`TauCeti.ProjectiveGeneralLinear.coordinateHopfAlgebra k 2`, the theorem is the instance
+`𝔤 = 𝔰𝔩₂`. Prove also that the central isogeny `SL₂ → PGL₂` induces an isomorphism on `K₁` (both
+have Lie algebra `t𝔰𝔩₂⟦t⟧` and are pro-unipotent; use `exp_N` of FormalConnectionsOpers F3.1), so
+the two computations agree through `H^*(K₁, k)^{𝔰𝔩₂}`.
 
 *Kernels of quotients of the arc group.* Let `K ⊆ K₁` be a closed subgroup scheme normal in
 `L⁺G` and `Q = L⁺G/K` the quotient of 2.1. Prove: `K` is pro-unipotent (unipotence passes to
@@ -1011,8 +1042,8 @@ closed subgroups); the five-term sequence of 2.5 together with `H¹(L⁺G, k) = 
 gives `H¹(K, k)^Q ≅ H²(Q, k)` through the transgression; hence if `Q` acts trivially on
 `H¹(K, k)` and `H²(Q, k) = 0`, then `H¹(K, k) = 0` and `K = 1` by 1.4.
 
-*Needs:* 5.1–5.3, 2.6, 3.3, 4.4 (rank one), 4.5 (general case), 2.5 and 1.4 (kernels of
-quotients); Tau Ceti `SpecialLinear.coordinateHopfAlgebra`,
+*Needs:* 5.1–5.3, 2.6, 3.3, 4.5, 2.5 and 1.4 (kernels of quotients); FormalConnectionsOpers
+F3.1 and F4.3; Tau Ceti `SpecialLinear.coordinateHopfAlgebra`,
 `ProjectiveGeneralLinear.coordinateHopfAlgebra`.
 
 **Checks.**
@@ -1072,9 +1103,12 @@ This roadmap owns:
   cohomology used here, the comparison map from rational to Lie algebra cohomology, Hochschild's
   theorems for unipotent and connected groups in characteristic zero, with their equivariance
   (Layer 3);
-- truncated, graded and continuous cohomology of current algebras, low-weight computations, the
-  cobracket and codifferential of `t𝔰𝔩₂[t]` with the Laplacian identity and the vanishing of
-  `H^{>0}(t𝔰𝔩₂[t], k)^{𝔰𝔩₂}`, and the Garland–Lepowsky theorem with its corollaries (Layer 4);
+- truncated, graded and continuous cohomology of current algebras and low-weight computations;
+  the parabolic subalgebras, Levi subalgebras and nilradicals of symmetrizable Kac–Moody algebras
+  and the Garland–Lepowsky theorem for `H_•(𝔲_J⁻, L(λ))` for every `J` and every dominant integral
+  `λ`, with Kostant's Laplacian, Kumar's eigenvalue formula and the cohomological form with
+  trivial coefficients; Garland's theorem for currents and its corollaries, including the `𝔰𝔩₂`
+  case and its Laplacian identity (Layer 4);
 - Lie algebras of Weil restrictions and jet groups; for an affine group over a field of
   characteristic zero, the splittings `J_N G = G ⋉ (K₁/K_N)` and `L⁺G = G ⋉ K₁`, the unipotence of
   `K₁/K_N` and the Levi complements of jet groups; and the cohomology of jet groups and arc groups
@@ -1103,8 +1137,11 @@ It leaves to their owners:
 - elementary generation of the groups of points `SLₙ(k[t]/t^N)` and `SLₙ(k⟦t⟧)` as matrix groups:
   the ElementarySubgroupsOfChevalleyGroups roadmap (Layer 4, for every Chevalley group); the arguments here are
   scheme-theoretic and do not use it;
-- Kac–Moody algebras, Weyl groups, minimal coset representatives and the Casimir operator:
-  KacMoody; Tannakian presentations of pro-algebraic groups: MotivesAndAlgebraicCycles 6.3; the
+- Kac–Moody algebras, Levi data, Weyl groups, minimal coset representatives, integrable
+  highest-weight modules, category `O` with its complete reducibility, contravariant forms and the
+  Casimir operator: KacMoody (the quantum theory of KacMoodyPartII is not used); Kostant's theorem
+  for split reductive groups over a field of characteristic zero, the finite-type case of 4.4:
+  ArithmeticLocallySymmetricSpaces ALS.4.5; Tannakian presentations of pro-algebraic groups: MotivesAndAlgebraicCycles 6.3; the
   polynomial Poincaré lemma: RationalHomotopyModels 4.2.
 
 The roadmap is a characteristic-zero theory: Layers 1 and 2 are characteristic-free, and all
@@ -1127,7 +1164,8 @@ colimit over `N` (5.3).
 - `LieAlgebra.ExtendScalars` with `instLieAlgebra`, `instBaseLieAlgebra` and
   `LieAlgebra.ExtendScalars.map` (`Mathlib/Algebra/Lie/BaseChange.lean`): current algebras and
   the maps between them.
-- `LieAlgebra.SpecialLinear.sl` (`Mathlib/Algebra/Lie/Classical.lean`); `LieAlgebra.IsSemisimple`;
+- `LieAlgebra.SpecialLinear.sl` (`Mathlib/Algebra/Lie/Classical.lean`); `LieAlgebra.IsSemisimple`,
+  `LieAlgebra.HasTrivialRadical`;
   `killingForm`.
 - `UniversalEnvelopingAlgebra` and `UniversalEnvelopingAlgebra.lift`
   (`Mathlib/Algebra/Lie/UniversalEnveloping.lean`); `CategoryTheory.Abelian.Ext`
@@ -1144,8 +1182,6 @@ colimit over `N` (5.3).
   `k[t]/(t^N)` and the jet group `J_N SL₂` of `Suggested.lean`.
 - `LieModule.Cohomology.d₁₂`, `twoCocycle` (`Mathlib/Algebra/Lie/Cochain.lean`): low-degree
   cochains, agreeing with Tau Ceti's complex in degrees `≤ 2`.
-- `AlternatingMap.curryLeft` (`Mathlib/LinearAlgebra/Alternating/Curry.lean`): the interior
-  products by which 4.4 defines the codifferential.
 - `Polynomial`, `PowerSeries`, `Ideal.Quotient`; filtered colimits in `ModuleCat` and their
   exactness; `CategoryTheory.Functor.rightDerived`, `InjectiveResolution`.
 
@@ -1176,6 +1212,9 @@ colimit over `N` (5.3).
 - `TauCeti.exists_isCompl_of_isKilling`; Whitehead's lemmas
   `LieModule.Cohomology.exists_d₁₂_eq`, `LieDerivation.IsKilling.exists_eq_inner`
   (`Algebra/Lie/Whitehead`); `TauCeti.CurrentAlgebra` (`Algebra/Lie/Current/Basic`).
+- `TauCeti.SpecialLinear.instHasTrivialRadicalSl` (`Algebra/Lie/GeneralLinear/Radical`) and the
+  `Module.Finite` instance on `sl n` (`Algebra/Lie/GeneralLinear/Finrank`): `𝔰𝔩₂` as an instance of
+  `Suggested.lean`'s general current-algebra statement.
 
 ### From Tau Ceti (later than the pinned revision)
 
@@ -1220,7 +1259,9 @@ naturality in the functors).
 ### From ArithmeticLocallySymmetricSpaces
 
 §ALS.F.5: the Chevalley–Eilenberg complex over a field of characteristic zero, agreeing with
-Mathlib in degrees `≤ 2`, its relative version and extension of scalars.
+Mathlib in degrees `≤ 2`, its relative version and extension of scalars. §ALS.4.5 (Kostant's
+theorem over a splitting field): cited in 4.4 as the finite-type case, in its cohomological form;
+nothing here depends on it.
 
 ### From AffineLieAlgebras
 
@@ -1235,10 +1276,19 @@ Lie algebra invariants for connected groups).
 
 ### From KacMoody
 
-Layer 0 (realizations), §1.3 (invariant form), §1.5 (the untwisted affine algebra as loops plus a
-degree derivation), §§2.1–2.3 (Weyl group, inversion sets, minimal coset representatives), §3.3
-(generalized Casimir operator). Used by 4.5 and the general case of 5.4 only; 4.4 and the
-rank-one case of 5.4 do not use KacMoody.
+§0.1 (symmetrizable data and the Levi datum `A_J`), §0.2 (rational realizations and central
+enlargements), §1.1 (the presented algebra on the full realization, Levi embeddings, change of
+realization), §1.2 (root spaces, finite multiplicities, real roots), §1.3 (invariant form, `ν`,
+the form on `H*`), §1.4 (Chevalley involution and anti-involution), §1.5 (the untwisted affine
+algebra as loops plus a degree derivation), §§2.1–2.3 (Weyl group, inversion sets
+`|Φ_w| = ℓ(w)`, minimal coset representatives `W^J`), §3.1 (Verma and simple highest-weight
+modules, for `A` and for each Levi datum), §3.2 (integrability of `L(λ)` for dominant integral `λ`,
+extremal weight vectors), §3.3 (category `O`, complete reducibility of its integrable part, the
+generalized Casimir acting on `L(λ)` by `(λ + 2ρ, λ)`, change of coefficient field), §3.4
+(restricted duals and the contravariant form, nondegenerate on `L(λ)`); §4.4 (the Weyl–Kac
+formula), used only as a Check in 4.4. Used by Layer 4 (4.4, 4.5) and through it by 5.4 and 5.5.
+Positive definiteness of the forms over `ℚ` (Kac, Theorem 11.7) is not stated in KacMoody and is
+proved in 4.4.
 
 ### From MotivesAndAlgebraicCycles
 
@@ -1256,8 +1306,12 @@ transition maps, coordinate algebra the union of finitely generated Hopf subalge
 - J. Fishel, I. Grojnowski and C. Teleman, *The strong Macdonald conjecture and Hodge theory on
   the loop Grassmannian*, Ann. of Math. 168 (2008), 175–220 (arXiv:math/0411355); Theorem A
   (§1): the cohomology of `𝔤[z]/z^n`.
+- H. Garland, *Dedekind's η-function and the cohomology of infinite dimensional Lie algebras*,
+  Proc. Nat. Acad. Sci. USA 72 (1975), 2493–2495; Theorem 3.2 (the homology of `t⁻¹𝔤[t⁻¹]`).
 - H. Garland and J. Lepowsky, *Lie algebra homology and the Macdonald–Kac formulas*, Invent. Math.
-  34 (1976), 37–76.
+  34 (1976), 37–76; Theorem 8.5 (the homology of `𝔲_J⁻` with coefficients in `L(λ)`).
+- V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, Cambridge (1990); Theorem 11.7
+  (positive definiteness of the Hermitian forms on `𝔫₊ ⊕ 𝔫₋` and on `L(λ)`).
 - G. Hochschild, *Cohomology of algebraic linear groups*, Illinois J. Math. 5 (1961), 492–519.
 - G. Hochschild and J.-P. Serre, *Cohomology of Lie algebras*, Ann. of Math. 57 (1953), 591–603.
 - J. C. Jantzen, *Representations of Algebraic Groups*, Academic Press (1987), Part I: §2.11
@@ -1266,9 +1320,13 @@ transition maps, coordinate algebra the union of finitely generated Hopf subalge
   rational cohomology), §4.17 (directed colimits of coefficients), §4.27 (`H^•(𝔾_a, k)` in
   characteristic `p`), §6.6(3) (the Lyndon–Hochschild–Serre spectral sequence).
 - B. Kostant, *Lie algebra cohomology and the generalized Borel–Weil theorem*, Ann. of Math. 74
-  (1961), 329–387.
-- S. Kumar, *Kac–Moody Groups, their Flag Varieties and Representation Theory*, Birkhäuser
-  (2002), Chapter III.
+  (1961), 329–387; Theorem 5.7 (the Laplacian), Lemma 5.12 and Theorem 5.14 (the harmonic
+  weights).
+- S. Kumar, *Geometry of Schubert cells and cohomology of Kac–Moody Lie-algebras*, J.
+  Differential Geom. 20 (1984), 389–431 (the Laplacian eigenvalue formula).
+- S. Kumar, *Kac–Moody Groups, their Flag Varieties and Representation Theory*, Progress in Math.
+  204, Birkhäuser (2002), Chapter 3: §3.2 (Lemma 3.2.6 and Theorem 3.2.7, the Garland–Lepowsky
+  theorem) and Theorem 3.4.2 (the Laplacian eigenvalue formula).
 - J. S. Milne, *Algebraic Groups*, Cambridge (2017).
 - M. Takeuchi, *A correspondence between Hopf ideals and sub-Hopf algebras*, Manuscripta Math. 7
   (1972), 251–270.
