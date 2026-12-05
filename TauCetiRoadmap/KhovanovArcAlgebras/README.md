@@ -1,0 +1,1013 @@
+# Roadmap: Khovanov's arc algebras, Brundan–Stroppel algebras and their Hochschild homology
+
+**Summary.** Khovanov's arc algebra `Hⁿ` is the algebraic shadow of Khovanov homology for tangles.
+Its idempotents are the crossingless matchings of `2n` points, of which there are `catalan n`. For
+two matchings `a`, `b`, the summand `1_b Hⁿ 1_a` is `A^{⊗c(a,b)}`, one copy of the Frobenius
+algebra `A = R[X]/(X²)` for each circle of the closed diagram obtained by reflecting `b` and
+gluing it on top of `a`. Multiplication is the two-dimensional TQFT of `A` applied to the
+cobordism that contracts `b` against its reflection. With `X` in degree `2` and the summand shifted
+up by `n − c(a,b)`, `Hⁿ` is a nonnegatively graded, finite free, symmetric algebra over every
+commutative ring `R`, whose degree-zero part is `R^{catalan n}`. Khovanov proved that its centre is
+`ℤ[X₁,…,X₂ₙ]/(X_i², e_1,…,e_{2n})`, free of rank `binomial(2n, n)`, which is the cohomology ring
+of the `(n,n)` Springer fibre. To a flat `(m,n)`-tangle he attached a graded `(H^m, Hⁿ)`-bimodule,
+projective on each side, and to a tangle diagram a complex of such bimodules whose chain
+homotopy type is an invariant of the tangle; composition of tangles is tensor product over the
+middle arc algebra.
+
+Brundan and Stroppel embedded `Hⁿ` in a family `K_Λ` indexed by blocks `Λ` of `∨∧`-sequences, with
+bases of oriented circle diagrams. For a finite block, `K_Λ` is a graded cellular algebra over
+every commutative ring, a quasi-hereditary algebra over every field with standard modules the cell
+modules and Cartan matrix `C(q) = D(q) D(q)ᵀ` for the explicit `q`-decomposition matrix `D(q)`, and
+a Koszul algebra. The idempotent truncation of `K_Λ` at the closed weights is the generalized
+Khovanov algebra `H_Λ`, and `K_Λ` is recovered from it as the endomorphism algebra of the
+truncated projectives (the double centralizer property). For `n > 0`, `Hⁿ` itself has infinite
+global dimension.
+
+The roadmap also builds bigraded Hochschild homology for internally graded algebras: Hochschild
+degree `n` and internal degree `q`. Over every commutative ring `k`, it computes the Hochschild
+homology and cohomology of `k[X]/(X²)` with `X` in degree `2` explicitly. Over a field of
+characteristic other than `2` the homology classes sit at `(n, q) = (0,0), (0,2)` and, for each
+`n ≥ 1`, at `(n, 2n)` for odd `n` and `(n, 2n+2)` for even `n`. In the diagonal grading
+`δ = q − n` these are `(δ, q) = (0,0), (2,2), (1,2), (4,6), (3,6), (6,10), (5,10), …`. For the arc
+algebras it proves that Hochschild homology in internal degree `0` is `R^{catalan n}` in
+Hochschild degree `0`, that it vanishes in every odd internal degree, and that the internal-degree
+`2` complex has Euler characteristic zero, with an explicit computation for `H²`.
+
+Finally, it compares the arc algebra with foams. In the gl(2) foam disk category of the Foams
+roadmap, consider the vertex-free webs `z_a` drawn by the crossingless matchings `a` on an
+alternating boundary of `2m` points of label `1`. Then `Hom(z_a, z_b) ≅ A^{⊗c(a,b)}{m − c(a,b)}`
+for the circle algebra `A = Λ₂[x]/(x² − e₁x + e₂)`, and the graded endomorphism algebra of
+`⊕_a z_a` is the arc algebra `H^m` built from that Frobenius algebra. The same holds in the
+Bar-Natan 2-category of any finite free commutative Frobenius algebra.
+
+The roadmap rests on Tau Ceti's planar matchings, Khovanov circle tensors, cellular bases, graded
+module categories and Hochschild complexes. It builds most directly on four neighbours.
+**TemperleyLieb** (Layer 1) supplies the planar matchings and their Catalan count. **Foams**
+supplies the Frobenius-algebra foundations of its §0.8 and, in Layer 7, the Bar-Natan and gl(2)
+foam categories that are compared with the arc algebra. **KhovanovHomology** supplies the formal
+surface category and the local Reidemeister homotopies from which the tangle invariant of Layer 5
+is obtained. **HochschildHomologyAndHKR** supplies the ungraded Hochschild complexes to which
+Layer 6 adds internal gradings.
+
+Layer 1 is the combinatorics of cup diagrams, circle diagrams and weights. Layer 2 builds `Hⁿ`
+from an arbitrary commutative Frobenius algebra and proves its basic structure and its centre.
+Layer 3 builds the Brundan–Stroppel algebras, their cellular bases and their quasi-hereditary
+structure. Layer 4 adds the geometric bimodules of Brundan–Stroppel, the double centralizer
+property and Koszulity. Layer 5 is Khovanov's tangle bimodules and tangle invariant. Layer 6 is
+bigraded Hochschild homology with the computations above. Layer 7 is the comparison with foams.
+
+## Conventions
+
+| Item | Convention |
+| --- | --- |
+| Coefficients | `R` is a commutative ring, `k` a field where a field is required; every statement names its hypothesis |
+| Points | The `2n` points of a cup diagram are `Fin (2 * n)`, numbered `0, …, 2n − 1` from left to right on a horizontal line |
+| Matchings | `Bⁿ := TauCeti.PlanarMatching (2 * n)`; `a ∈ Bⁿ` is drawn as a cup diagram below the line |
+| Reflection | `W(b)` is the cap diagram obtained by reflecting `b` in the line (Khovanov's `W(b)`, Brundan–Stroppel's `b*`) |
+| Circles | The circles of `W(b)a` are the connected components of the graph on `Fin (2 * n)` with an edge `{i, a i}` and an edge `{i, b i}` for every `i`; `c(a,b)` is their number |
+| Arc algebra order | Khovanov's: `1_b Hⁿ 1_a = F(W(b)a){n}` contains the maps from `a` to `b`, and `(1_c Hⁿ 1_b)(1_b Hⁿ 1_a) ⊆ 1_c Hⁿ 1_a` |
+| Brundan–Stroppel order | `e_λ K_Λ e_μ` has the cup diagram of `λ` at the bottom and the cap diagram of `μ` on top; Layer 3 proves `H_Λ ≅ (Hⁿ)ᵐᵒᵖ` on Khovanov blocks |
+| Frobenius algebra | A commutative `R`-algebra `A` with Mathlib's `Coalgebra R A`, `Coalgebra.IsFrobenius R A` and `Coalgebra.IsCocomm R A`, finite free over `R`, counit `ε`, comultiplication `Δ` |
+| Rank-two default | `A = R[ε]` (Mathlib's `DualNumber R`, `X = ε`) with Tau Ceti's scoped `TauCeti.Khovanov.coalgebra`: `Δ(1) = 1⊗X + X⊗1`, `Δ(X) = X⊗X`, `ε(1) = 0`, `ε(X) = 1` |
+| Labels | A circle labelled `1` is anticlockwise, labelled `X` clockwise (Brundan–Stroppel's types `1` and `x`) |
+| Internal degree | `deg 1 = 0`, `deg X = 2` on `A`; `1_b Hⁿ 1_a = A^{⊗c(a,b)}{n − c(a,b)}`, so a labelling with `j` copies of `X` has degree `n − c(a,b) + 2j` |
+| Shift | Tau Ceti's: `(M{s})_d = M_{d−s}`, so `{s}` raises degrees by `s`; it agrees with Khovanov's `{s}` in *A functor-valued invariant of tangles* and with Brundan–Stroppel's `⟨s⟩` |
+| Grading of `A` versus Khovanov homology | The KhovanovHomology roadmap gives `X` degree `−1` and `1` degree `+1`; the arc grading here is the negative of that one up to the shift, and every comparison states the dictionary |
+| Bruhat order | Generated by `∨∧ ↦ ∧∨` at any two positions: moving a `∨` to the right makes a weight bigger |
+| Cellular order | Brundan–Stroppel's cellular ideals are spanned by *higher* cells; Tau Ceti's `TauCeti.CellularBasis` uses `lowerSpan`, the span of *lower* cells; the cell poset of Layer 3 is therefore `OrderDual` of the Bruhat order |
+| Complexes | Cochain complexes, `ComplexShape.up ℤ`, differentials of cohomological degree `+1`; Khovanov's `[s]` is the native shift by `s` |
+| Hochschild bidegree | `HH_{n,q}`: Hochschild degree `n`, internal degree `q`; the diagonal degree is `δ = q − n`. A cochain of internal degree `j` sends `A_{j₁} ⊗ ⋯ ⊗ A_{jₙ}` into `M_{j₁+⋯+jₙ+j}` |
+| Graded objects | Internal gradings are `TauCeti.InternalGrading`; graded modules and bimodules are objects of `TauCeti.GradedModuleCat` and `TauCeti.GradedBimoduleCat` |
+| Names | A backticked name without a library prefix is declared in `Suggested.lean`, namespace `TauCetiRoadmap.KhovanovArcAlgebras`; other targets are described in prose |
+
+## Layer 1: cup diagrams, circle diagrams and weights
+
+### 1.1 Crossingless matchings and closed circle diagrams
+
+The carrier of crossingless matchings is Tau Ceti's `TauCeti.PlanarMatching (2 * n)`, which the
+TemperleyLieb roadmap (Layer 1) identifies with noncrossing pair partitions and counts by
+`catalan n` (`TauCeti.PlanarMatching.card_planarMatching`). The noncrossing condition in the
+cyclic order of `TauCeti.PlanarMatching` is the condition that the arcs can be drawn as disjoint
+cups below a line, since it is invariant under rotation.
+
+For `a b : Bⁿ`, define `circleGraph a b`, the simple graph on `Fin (2 * n)` built by Mathlib's
+`SimpleGraph.fromRel` from the relation `a i = j ∨ b i = j`, and the circle type of `W(b)a` as its
+`SimpleGraph.ConnectedComponent`. Define `circleCount a b`, written `c(a,b)`, as the number of
+components. Prove:
+
+- every component is a cycle alternating between arcs of `a` and arcs of `b`, and contains an even
+  number of points;
+- `c(a,b) = c(b,a)`, `c(a,a) = n`, and `c(a,b) ≤ n` with equality exactly when `a = b`;
+- `c` is invariant under simultaneous rotation and simultaneous reflection of `a` and `b`
+  (`TauCeti.PlanarMatching.rotate`, `TauCeti.PlanarMatching.reflect`);
+- under the TemperleyLieb diagram category of its §2.1, viewing `a` as a diagram `0 → 2n` and
+  `W(b)` as a diagram `2n → 0`, the composite `W(b) ∘ a` is the empty diagram with `c(a,b)`
+  circles.
+
+*Needs:* Tau Ceti `TauCeti.PlanarMatching`, `TauCeti.PlanarMatching.card_planarMatching`,
+`TauCeti.PlanarMatching.rotate`, `TauCeti.PlanarMatching.reflect`; Mathlib
+`SimpleGraph.fromRel`, `SimpleGraph.ConnectedComponent`; TemperleyLieb §2.1 for the last item.
+
+**Checks.**
+
+- For `n = 2`, with `a = {0,1},{2,3}` and `b = {0,3},{1,2}`: `c(a,a) = c(b,b) = 2` and
+  `c(a,b) = 1`.
+- A component count that used only the arcs of `a` would give `n` for every pair, and could not
+  distinguish `a` from `b`.
+
+### 1.2 The circle-count calculus
+
+Prove, for all `a b c : Bⁿ`:
+
+- the **triangle inequality** `c(a,b) + c(b,c) ≤ n + c(a,c)`;
+- the **parity rule** `c(a,b) + c(b,c) ≡ n + c(a,c) (mod 2)`.
+
+Together they say that `s(a,b,c) := (n + c(a,c) − c(a,b) − c(b,c)) / 2` is a natural number. It is
+the number of splits, and `n − s` the number of merges, in the multiplication cobordism of §2.3.
+Route: contracting `b` against `W(b)` is a sequence of `n` saddles, each of which changes the number
+of circles by exactly one, starting from `c(a,b) + c(b,c)` circles and ending with `c(a,c)`.
+Consequences:
+
+- `d(a,b) := n − c(a,b)` is a metric on `Bⁿ`;
+- there is a function `p : Bⁿ → ZMod 2` with `n − c(a,b) ≡ p(a) + p(b)`; one choice is
+  `p(a) = n − c(a,a₀)` for a fixed `a₀`.
+
+Define a **flip** `a → b` (Khovanov, *Crossingless matchings*, §3): for `i < j < k < l`, the arcs
+`{i,j}` and `{k,l}` of `a` are replaced by `{i,l}` and `{j,k}`, the other arcs being kept. Prove
+that `c(a,b) = n − 1` exactly when `a` and `b` differ by a flip in one direction or the other, and
+that `d` is the path metric of the flip graph (Khovanov, *Crossingless matchings*, §3, the
+interpretation of the distance there).
+
+*Needs:* §1.1.
+
+**Checks.**
+
+- For `n = 3`, `a = {0,1},{2,3},{4,5}` and `b = {0,5},{1,4},{2,3}`: `c(a,b) = 2`, so `a` and `b` are
+  related by a flip, on the outer arcs `{0,1}` and `{4,5}`. The other two flips from `a`, on
+  `{0,1},{2,3}` and on `{2,3},{4,5}`, also give circle count `2`: any two arcs of `a` can be
+  flipped, since no arc of `a` encloses another.
+- With `n = 2`, `a = b = c` gives `s = (2 + 2 − 2 − 2)/2 = 0`; with `a = c ≠ b` it gives
+  `(2 + 2 − 1 − 1)/2 = 1`: the product `(1_a H² 1_b)(1_b H² 1_a)` involves one merge and one split.
+
+### 1.3 Weights, blocks and the Bruhat order
+
+A **weight** on `N` vertices is a function `Fin N → Bool`, `false` read as `∨` and `true` as `∧`.
+For `m p : ℕ`, the **block** `Λ(m, p)` is the finite set of weights on `m + p` vertices with `m`
+symbols `∨` and `p` symbols `∧`; its **defect** is `min m p`. The Khovanov block is `Λ(n, n)`.
+Brundan–Stroppel's labels `◦` and `×` and their unbounded blocks are not used in this roadmap.
+
+Define the **Bruhat order** on a block as the reflexive transitive closure of `λ ≤ μ` when `μ` is
+obtained from `λ` by exchanging a `∨` at position `i` with an `∧` at position `j > i`. Prove it is a
+partial order, that `Λ(m, p)` has a least element `∨^m ∧^p` and a greatest element `∧^p ∨^m`, and
+that reversing and exchanging the symbols (Brundan–Stroppel's `λ ↦ λ*` composed with rotation) is
+an order-reversing involution of `Λ(m,p)` onto `Λ(p,m)`.
+
+The subset `Λ°(n,n)` of **closed** weights consists of those whose every prefix has at least as
+many `∨` as `∧`. Prove that reading `∨` as an up step and `∧` as a down step identifies `Λ°(n,n)`
+with the Dyck words of semilength `n`, hence (through `TauCeti.PlanarMatching.dyckWordEquiv`) with
+`Bⁿ`; the composite sends a closed weight to its cup diagram of §1.4.
+
+*Needs:* Mathlib `DyckWord`, `catalan`; Tau Ceti `TauCeti.PlanarMatching.dyckWordEquiv`.
+
+**Checks.**
+
+- `Λ(2,2)` has six weights; in Brundan–Stroppel's notation they are `∨∨∧∧ < ∨∧∨∧ < ∧∨∨∧, ∨∧∧∨ <
+  ∧∨∧∨ < ∧∧∨∨`, with `∧∨∨∧` and `∨∧∧∨` incomparable. Exactly two of them, `∨∨∧∧` and `∨∧∨∧`, are
+  closed, matching `catalan 2 = 2`.
+
+### 1.4 Cup diagrams of weights, oriented diagrams and degree
+
+A **cup diagram** on `N` vertices is a set of noncrossing cups (pairs of vertices) together with a
+ray down to infinity at each remaining vertex, no cup enclosing a ray. Cap diagrams are their
+reflections. For a weight `λ`, the cup diagram `λ̲` is obtained by repeatedly joining a `∨` and the
+next `∧` to its right that has only already-joined vertices between them, then drawing rays at the
+remaining vertices (Brundan–Stroppel I, §2, the cup diagram associated to a weight). `λ̄` is its
+reflection.
+
+For a cup diagram `a` and a weight `λ`, `aλ` is **oriented** when each cup has one end `∨` and one
+`∧`, and no two rays carry `∨∧` in that order from left to right. A cup is **anticlockwise** when
+its left end is `∨`, **clockwise** otherwise. Oriented cap diagrams and oriented circle diagrams
+`aλb` are defined by reflection and gluing. The **degree** of `aλ` is its number of clockwise cups,
+and `deg(aλb) = deg(aλ) + deg(λb)`. Write `μ ⊂ λ` when `μ` and `λ` lie in one block and `μ̲λ` is
+oriented. Prove (Brundan–Stroppel I, Lemmas 2.1–2.4):
+
+- an anticlockwise circle with `r` caps has degree `r − 1`, a clockwise one `r + 1`; hence a closed
+  oriented circle diagram `aλb` on `2n` vertices has degree `n − c + 2x`, with `c` its number of
+  circles and `x` its number of clockwise circles;
+- if `aλ` is oriented then `a = α̲` for a unique `α ⊂ λ`; similarly for cap and circle diagrams;
+- `μ ⊂ λ` implies `μ ≤ λ`, and the transitive closure of `⊂` is the Bruhat order;
+- the number of `μ` with `λ ⊂ μ` is `2^{def(λ)}`, where `def(λ)` is the number of cups of `λ̲`.
+
+For a closed oriented circle diagram with closed weights `α, β`, the orientations `λ` with
+`α ⊂ λ ⊃ β` are in bijection with the labellings of the circles of `W(β̲)α̲` by `1` and `X`.
+
+*Needs:* §§1.1, 1.3.
+
+**Checks.**
+
+- The two orientations of the small circle on two vertices are `∨∧` (anticlockwise, degree `0`) and
+  `∧∨` (clockwise, degree `2`).
+- For `λ = ∧∨` the cup diagram `λ̲` has two rays and no cups, so `def(λ) = 0`; for `λ = ∨∧` it is a
+  single cup and the two `μ` with `λ ⊂ μ` are `∨∧` and `∧∨`.
+
+## Layer 2: Khovanov's arc algebra
+
+### 2.1 Circle tensors for a commutative Frobenius algebra
+
+For a Frobenius algebra `A` (Conventions) and a finite type `ι` of circles, the circle tensor is
+`⨂[R] _ : ι, A`. Multiplication along a map `f : σ → τ` of circle types is Tau Ceti's
+`PiTensorProduct.fiberwiseMul`, functorial by `PiTensorProduct.fiberwiseMul_comp`. Construct
+`fiberwiseComul f`, the comultiplication along the fibres of `f`, directly from `Δ` and the unit
+(empty fibres use `ε`), for every Frobenius algebra. Prove: functoriality in `f`; the Frobenius
+relation between `fiberwiseMul` and `fiberwiseComul` along a pushout square of finite types; the
+adjunction for the Frobenius pairings; reindexing along equivalences; and base change along
+`R → S`. For `A = R[ε]`, prove that `fiberwiseComul` is Tau Ceti's
+`TauCeti.Khovanov.fiberwiseSplit`, so that `TauCeti.Khovanov.fiberwiseSplit_comp` and
+`TauCeti.Khovanov.fiberwiseSplit_fiberwiseMul_mul` are its specializations.
+
+The rank-two equivariant algebra `A_{h,t} = R[h,t][X]/(X² − hX − t)` with `ε(1) = 0`, `ε(X) = 1` is
+the EquivariantKhovanovHomology roadmap's carrier; its comultiplication is the one supplied by
+Foams §0.8 for a perfect trace, and the formulas below are Checks of that construction.
+
+*Needs:* Mathlib `PiTensorProduct`, `Coalgebra.IsFrobenius`, `Coalgebra.IsCocomm`; Tau Ceti
+`PiTensorProduct.fiberwiseMul`, `PiTensorProduct.fiberwiseMul_comp`,
+`TauCeti.Khovanov.fiberwiseSplit`, `TauCeti.Khovanov.coalgebra`; Foams §0.8.
+
+**Checks.**
+
+- For `A_{h,t}`: `Δ(1) = 1⊗X + X⊗1 − h·1⊗1` and `Δ(X) = X⊗X + t·1⊗1`; the pairing matrix in the
+  basis `1, X` is `[[0,1],[1,h]]`, of determinant `−1`, so the pairing is perfect over every `R`.
+- The handle element `m(Δ(1))` is `2X` for `R[ε]` and `2X − h` for `A_{h,t}`.
+
+### 2.2 Surgery sequences and their normal form
+
+A **surgery sequence** on a finite type of circles is a finite list of saddles, each a merge of two
+circles into one or a split of one circle into two, recorded as maps of finite types. Its value on
+circle tensors is the composite of the corresponding `fiberwiseMul` and `fiberwiseComul` maps.
+Attach to a sequence its **cobordism graph**: vertices are the initial and final circles, and the
+saddles join them; a connected component with `p` initial circles, `q` final circles and `s`
+saddles has genus `g = (2 + s − p − q)/2`. Prove that `g` is a natural number and the **normal form
+theorem**: the value of the sequence is the tensor product over components of
+`Δ_q ∘ (m ∘ Δ)^g ∘ m_p`, where `m_p` multiplies `p` factors (`m₀ = η`) and `Δ_q` comultiplies into
+`q` factors (`Δ₀ = ε`). In particular two sequences with the same initial and final circles, the
+same components and the same genera have the same value.
+
+This is the commutative Frobenius normal form that KhovanovHomology §3.7 proves for the
+dual-number Frobenius object on closed formal surfaces; prove it here for every Frobenius algebra
+and for these saddle sequences, by the same spanning-tree contraction.
+
+*Needs:* §2.1; KhovanovHomology §3.7 (as the model of the argument).
+
+**Checks.**
+
+- A split followed by the merge of the same two circles has one component with `p = q = 1`,
+  `s = 2`, hence `g = 1`, and value multiplication by the handle element; for `R[ε]` it sends `1`
+  to `2X` and `X` to `0`.
+
+### 2.3 The algebra `Hⁿ(A)`
+
+Define the free `R`-module `Hⁿ(A) = ⨁_{a,b ∈ Bⁿ} 1_b Hⁿ 1_a` with `1_b Hⁿ 1_a` the circle tensor on
+the circles of `W(b)a`. For `a, b, c ∈ Bⁿ` define `1_c Hⁿ 1_b ⊗ 1_b Hⁿ 1_a → 1_c Hⁿ 1_a` as the
+value of the surgery sequence contracting `b` against `W(b)` inside `W(c) b W(b) a`: one saddle for
+each arc of `b`, taken in increasing order of the left endpoint (Khovanov, *A functor-valued
+invariant of tangles*, §2.4; Brundan–Stroppel I, §3, the surgery procedure). Products of summands
+with mismatched middle indices are zero. Prove:
+
+- by §2.2, the product does not depend on the order of the saddles;
+- associativity, by comparing the cobordism graphs of the two bracketings;
+- the elements `1_a`, the all-`1` labelling of `W(a)a`, are orthogonal idempotents summing to the
+  unit;
+- for `A = R[ε]`, on labellings the product is the Brundan–Stroppel rule: merges `1⊗1 ↦ 1`,
+  `1⊗X ↦ X`, `X⊗X ↦ 0`, splits `1 ↦ 1⊗X + X⊗1`, `X ↦ X⊗X`, with structure constants in `{0, 1}`;
+- `Hⁿ(A)` is free of rank `∑_{a,b} (rank A)^{c(a,b)}`;
+- base change: `S ⊗_R Hⁿ(A) ≅ Hⁿ(S ⊗_R A)` as `S`-algebras;
+- a trace-preserving isomorphism of Frobenius algebras induces an isomorphism of arc algebras;
+  rescaling the counit by a unit `u` (`ε ↦ uε`) changes `Hⁿ` only up to the isomorphism induced by
+  the algebra isomorphism `A_{h,t} ≅ A_{u⁻¹h, u⁻²t}`, `X ↦ uX`, in the rank-two case.
+
+Write `Hⁿ := Hⁿ(R[ε])`.
+
+*Needs:* §§1.1–1.2, 2.1–2.2.
+
+**Checks.**
+
+- `H⁰ = R`, and `H¹ ≅ R[ε]` as algebras.
+- The rank of `Hⁿ` over `R` is `1, 2, 12, 104, 1092` for `n = 0, 1, 2, 3, 4`; for `n = 2` it is
+  `4 + 2 + 2 + 4`.
+- For `n = 2`, with `a`, `b` as in §1.1, the product of the all-`1` labellings
+  `(1_a H² 1_b)(1_b H² 1_a)` is `X₁ + X₂`, the sum of the two labellings of `W(a)a` with one `X`
+  (Khovanov's `Δ ∘ m`): one merge `1 ⊗ 1 ↦ 1` followed by one split `1 ↦ 1 ⊗ X + X ⊗ 1`.
+
+### 2.4 Grading and the opposite algebra
+
+Give `1_b Hⁿ 1_a` the internal grading of `A^{⊗c(a,b)}{n − c(a,b)}` (Conventions), for `A` an
+internally graded Frobenius algebra over `R` in degree zero with `deg m = deg η = 0`,
+`deg Δ = −deg ε = 2`, supported in even degrees (Foams §0.8, graded version, with `c = 1`). Prove,
+using §1.2 for the degree count `n − s` merges and `s` splits:
+
+- multiplication preserves degree, so `Hⁿ` is a graded algebra (`TauCeti.InternalGrading`);
+- it is nonnegatively graded, with degree-zero part spanned by the `1_a`, free of rank
+  `catalan n`, and `1_b Hⁿ 1_a` vanishes below degree `n − c(a,b)`, which is positive for `a ≠ b`;
+- the degree of the labelling of `W(b)a` with orientation `λ` is the degree `deg(a λ W(b))` of the
+  oriented circle diagram of §1.4;
+- the parity of every homogeneous element of `1_b Hⁿ 1_a` is `p(a) + p(b)`, with `p` from §1.2.
+
+For the graded equivariant algebra `A_{h,t}` over `R[h,t]` with `deg h = 2`, `deg t = 4`, the same
+statements hold over a graded base, using the balanced graded tensor products of Foams §0.10.
+
+The reflection `W` gives an anti-involution `ω` of `Hⁿ` sending `1_b Hⁿ 1_a` to `1_a Hⁿ 1_b` by the
+identity on labellings (the circles of `W(b)a` and `W(a)b` correspond by reflection). Prove that `ω`
+is an anti-automorphism of graded algebras.
+
+*Needs:* §§1.2, 1.4, 2.3; Tau Ceti `TauCeti.InternalGrading`; Foams §§0.8, 0.10.
+
+**Checks.**
+
+- The graded rank of `H²` is `2(1 + q²)² + 2q(1 + q²) = 2 + 2q + 4q² + 2q³ + 2q⁴`.
+- With `deg X = −2` instead, `H¹` would have degrees `0, −2` and `Hⁿ` would not be nonnegatively
+  graded.
+
+### 2.5 The symmetric form, projectives and homological dimension
+
+Define `τ : Hⁿ → R` as the coefficient of the top-degree labellings: `τ` is `1` on the all-`X`
+labelling of each `W(a)a`, which has degree `2n`, and `0` on every other basis vector. Prove
+(Khovanov, *A functor-valued invariant of tangles*, Proposition 32; Brundan–Stroppel I,
+Theorem 6.3):
+
+- `τ(xy) = τ(yx)`, and the pairing `(x, y) ↦ τ(xy)` is perfect over every `R`; on basis vectors it
+  pairs a labelling of `W(b)a` with the labelling of `W(a)b` reversing every circle's label, and
+  nothing else;
+- so `Hⁿ` is a symmetric algebra, finite free over `R`.
+
+The projectives `P_a = Hⁿ 1_a` and the right projectives `1_a Hⁿ` decompose `Hⁿ`. Over a field `k`
+prove:
+
+- **graded projectives** (Khovanov, *A functor-valued invariant of tangles*, Proposition 2 and its
+  Lemma 1): for a nonnegatively graded ring whose degree-zero part is a finite product of copies
+  of `k`, every indecomposable graded projective module is `P_a{s}` for a unique `a` and `s`;
+- `End(P_a) ≅ (1_a Hⁿ 1_a)ᵐᵒᵖ ≅ A^{⊗n}`, which is local, so `P_a` is indecomposable;
+- **infinite global dimension** (Khovanov, *loc. cit.*, Proposition 33; Brundan–Stroppel I,
+  Remark 3.5): for `n > 0`, `TauCeti.globalDimension (Hⁿ) = ⊤`; route: a self-injective algebra of
+  finite global dimension is semisimple, and `Hⁿ` is not, since its positive-degree part is a
+  nonzero nilpotent two-sided ideal.
+
+*Needs:* §§2.3–2.4; Tau Ceti `TauCeti.globalDimension`, `LinearMap.IsFrobeniusFunctional`; Mathlib
+`IsSemisimpleRing`, `Module.Projective`.
+
+**Checks.**
+
+- For `n = 1`, `τ` is `ε` on `R[ε]`, and the pairing matrix in the basis `1, X` is `[[0,1],[1,0]]`.
+
+### 2.6 The centre
+
+Let `x_{a,i} ∈ 1_a Hⁿ 1_a` be the labelling of `W(a)a` with `X` on the circle through point `i` and
+`1` elsewhere. Define `ζ : ℤ[X₀,…,X_{2n−1}] → Hⁿ` over `R = ℤ` by `X_i ↦ (−1)^{i+1} ∑_a x_{a,i}`
+(Khovanov's sign `(−1)^i` for points numbered from `1`). Prove (Khovanov, *Crossingless matchings
+and the cohomology of (n,n) Springer varieties*, Theorems 1, 3, 4 and Corollary 1):
+
+- `ζ` lands in the centre `Subalgebra.center ℤ Hⁿ` and is surjective onto it;
+- its kernel is generated by the `X_i²` and the elementary symmetric polynomials
+  `MvPolynomial.esymm _ ℤ k`, `1 ≤ k ≤ 2n`;
+- the centre is free of rank `binomial(2n, n)`, with basis the monomials `X_I` over the admissible
+  subsets `I`, those with `|I ∩ {0,…,r−1}| ≤ r/2` for every `r`;
+- the centre is graded, `ζ` doubling the polynomial degree;
+- for `R` flat over `ℤ` (Mathlib `Module.Flat ℤ R`), `R ⊗ Z(Hⁿ_ℤ) → Z(Hⁿ_R)` is an isomorphism,
+  since the centre is the kernel of a map of free modules.
+
+Route: Khovanov's equalizer description. A central element is diagonal, `z = ∑_a z_a`, and is
+central exactly when `z_a 1_a h 1_b = 1_a h 1_b z_b` in every `1_a Hⁿ 1_b`; this identifies the
+centre with an equalizer of ring maps `∏_a A^{⊗n} → ∏_{a≠b} A^{⊗c(a,b)}`. The rank count uses the
+filtration of the equalizer along a total order refining the flip order; independence of the
+admissible monomials is Khovanov's Lemma 9. The Springer fibre and the space `S̃` of Khovanov's
+paper are not formalized: the theorem is stated for the presentation.
+
+*Needs:* §§1.2, 2.3–2.4; Mathlib `Subalgebra.center`, `MvPolynomial.esymm`, `Ideal.span`,
+`Module.Flat`.
+
+**Checks.**
+
+- For `n = 1`: `Z(H¹) = H¹ = ℤ[ε]`, and `ℤ[X₀,X₁]/(X₀², X₁², X₀+X₁, X₀X₁)` is free on `1, X₁`,
+  of rank `2 = binomial(2,1)`; under `ζ`, `X₁ ↦ X` and `X₀ ↦ −X`.
+- For `n = 2` the rank is `6`. The two endpoints of every arc have opposite parity, so with the
+  sign `(−1)^{i+1}` their contributions to `ζ(e₁)` cancel and `ζ(e₁) = 0`; without the sign,
+  `ζ(e₁)` would be twice the sum over `a` and over the arcs of `a` of the labellings with one `X`,
+  which is nonzero over `ℤ`.
+
+## Layer 3: Brundan–Stroppel algebras, cellularity and quasi-heredity
+
+### 3.1 The algebras `K_Λ` and `H_Λ`
+
+For a block `Λ = Λ(m, p)` define the free `R`-module `K_Λ` with basis the oriented circle diagrams
+`(αλβ)` with `α ⊂ λ ⊃ β`, `α, λ, β ∈ Λ` (Brundan–Stroppel I, (4.1)), graded by `deg(α̲ λ β̄)`, and
+`H_Λ` the span of the closed ones, those whose cup and cap diagrams have no rays (Brundan–Stroppel
+I, §6; for a Khovanov block, its §3).
+
+Define the multiplication by the **closure construction** (Brundan–Stroppel I, §4, bounded case):
+the closure `cl(λ)` adds `p` vertices labelled `∨` on the left and `m` labelled `∧` on the right,
+giving an injection `cl : Λ → Δ°` into the closed weights of the Khovanov block
+`Δ = Λ(m+p, m+p)`. Prove that `cl` extends to a degree-preserving bijection from the basis of `K_Λ`
+onto a basis of `H_Δ / I_Λ`, where `I_Λ` is the span of the basis vectors `(aνb)` of `H_Δ` with
+`ν ∉ cl(Λ)`, that `I_Λ` is a two-sided ideal (its weights form an upper set by Brundan–Stroppel I,
+Lemma 4.1), and define the multiplication of `K_Λ` by transport. Here `H_Δ` is identified with the
+arc algebra by the dictionary below.
+
+**Dictionary.** For the Khovanov block `Λ(n,n)`, identify `Λ°(n,n)` with `Bⁿ` (§1.3). The map
+sending `(αλβ) ∈ e_α H_Λ e_β` to the labelling of `W(β̲)α̲` with orientation `λ` in `1_β Hⁿ 1_α` is
+an isomorphism of graded algebras `H_Λ ≅ (Hⁿ)ᵐᵒᵖ` (Brundan–Stroppel I, §3, Khovanov's definition
+via TQFTs); composed with `ω` of §2.4 it is an isomorphism `H_Λ ≅ Hⁿ`.
+
+Prove: `K_Λ` is a graded associative unital algebra with orthogonal idempotents
+`e_λ = (λλλ)` summing to `1`, nonnegatively graded with degree-zero part spanned by the `e_λ`;
+`H_Λ = e K_Λ e` for `e = ∑_{λ ∈ Λ°} e_λ`, the sum over weights whose cup diagram has the maximal
+number `def(Λ)` of cups; and `(aλb)* = (b* λ a*)` is a graded anti-automorphism
+(Brundan–Stroppel I, (4.14) and (6.12)). Every construction is over an arbitrary `R`: the
+structure constants are integers.
+
+*Needs:* §§1.3–1.4, 2.3–2.4.
+
+**Checks.**
+
+- `K_{Λ(1,1)}` has rank `5`: the weight `∨∧` contributes `1²` basis vectors and `∧∨` contributes
+  `2²`. Its multiplication table is Brundan–Stroppel I, Table 1. `H_{Λ(1,1)}` is `e_{∨∧} K e_{∨∧}`,
+  of rank `2`, isomorphic to `R[ε]`.
+- For `Λ(n,n)`, `rank K_Λ ≥ rank Hⁿ`, with equality only for `n = 0`.
+
+### 3.2 Generalized surgery and triangularity
+
+Prove the generalized surgery procedure (Brundan–Stroppel I, Theorem 6.1): the product
+`(aλb)(b* μ d)` is computed by stacking, stitching rays, and performing surgeries in any order with
+the rules of §2.3 for circles and the line rules `1⊗y ↦ y`, `X⊗y ↦ 0`, `y ↦ X⊗y`, and
+`y⊗y ↦ y⊗y` when one line has both rays `∧` and the other both rays `∨`, `0` otherwise
+(Brundan–Stroppel I, (6.1)–(6.2)). Prove the triangularity theorem (Brundan–Stroppel I,
+Theorems 3.1 and 4.4): `(aλb)(cμd) = 0` unless `b = c*`; if `b = c*` and `aμ` is oriented it is
+`s_{aλb}(μ)(aμd) + (†)`, otherwise `(†)`, where `(†)` is a combination of `(aνd)` with `ν > μ`,
+`s_{aλb}(μ) ∈ {0,1}` does not depend on `d`, and `s = 1` when `b = λ̄`. Deduce that the product is
+a combination of `(aνd)` with `λ ≤ ν ≥ μ` (Corollaries 3.2 and 4.5).
+
+*Needs:* §3.1.
+
+**Checks.**
+
+- In `K_{Λ(1,1)}`, the product of the two degree-one basis vectors in the two orders gives the
+  degree-two basis vector `(∨∧ ∧∨ ∨∧)` of `e_{∨∧} K e_{∨∧}` in one order and `0` in the other,
+  since `e_{∧∨} K e_{∧∨}` is spanned by `e_{∧∨}` (Brundan–Stroppel I, Table 1).
+
+### 3.3 Cellular bases
+
+Construct `TauCeti.CellularBasis` structures over every commutative `R`:
+
+- on `K_Λ`, with cell poset `OrderDual Λ` (Conventions), index sets `M(λ) = {α ∈ Λ | α ⊂ λ}`,
+  basis `C^λ_{α,β} = (αλβ)` and anti-involution `*` (Brundan–Stroppel I, Corollary 4.6);
+- on `H_Λ`, with `M(λ) = {α ∈ Λ° | α ⊂ λ}` (Brundan–Stroppel I, Corollary 3.3 and Theorem 6.2).
+
+The cellular axiom is the triangularity of §3.2: Tau Ceti's `TauCeti.CellularBasis.lowerSpan` for
+`OrderDual` is the span of the cells strictly above in the Bruhat order. Prove the graded refinement
+(Brundan–Stroppel I, Remark 3.4): `C^λ_{α,β}` has degree `deg(α̲λ) + deg(λβ̄)`. Compute the Gram
+matrices `TauCeti.CellularBasis.gramMatrix`: for `K_Λ` the Gram matrix of the cell `λ` has entry
+`s_{αλλ̄}(λ)` at `(α, β)` read as in §3.2, and over a field it is nonzero exactly at `(λ, λ)` among
+degree-zero pairs.
+
+*Needs:* §3.2; Tau Ceti `TauCeti.CellularBasis`, `TauCeti.CellularBasis.lowerSpan`,
+`TauCeti.CellularBasis.gramMatrix`; TemperleyLieb §5.1 (cell modules, forms and the classification
+of simples over a field).
+
+**Checks.**
+
+- `∑_{λ ∈ Λ(n,n)} |{α ∈ Λ° | α ⊂ λ}|²` equals the rank of `Hⁿ`: `2` for `n = 1`, `12` for `n = 2`.
+- With the Bruhat order itself as the cell poset the axiom fails in `K_{Λ(1,1)}`: the cell of
+  `∨∧` is `{e_{∨∧}}`, nothing lies below it, and `e_{∨∧} · (∨∧ ∧∨ ∧∨) = (∨∧ ∧∨ ∧∨)` lies in the
+  cell of `∧∨`.
+
+### 3.4 Cell modules, `q`-decomposition numbers and the Cartan matrix
+
+Over a field `k`, define the graded cell modules `V(μ)` with basis `(cμ|` for oriented cup diagrams
+`cμ` (Brundan–Stroppel I, (5.10)–(5.11)), the simple modules `L(λ) = k` in degree `0`, and the
+projectives `P(λ) = K_Λ e_λ`. Identify `V(μ)` with the cell module of §3.3 (TemperleyLieb §5.1).
+Prove:
+
+- `P(λ)` has a filtration with sections `V(μ){deg(μ̲λ)}` over the `μ ⊃ λ`, ordered compatibly with
+  the Bruhat order, `V(λ)` on top (Brundan–Stroppel I, Theorem 5.1);
+- the radical filtration of `V(μ)` by degree has sections `⊕_{λ ⊂ μ, deg(λ̲μ) = j} L(λ){j}`
+  (Brundan–Stroppel I, Theorem 5.2);
+- with `d_{λμ}(q) = q^{deg(λ̲μ)}` if `λ ⊂ μ` and `0` otherwise, and the graded Cartan matrix
+  `c_{λμ}(q) = ∑_j q^j dim (e_λ K_Λ e_μ)_j`, the factorization `C_Λ(q) = D_Λ(q) D_Λ(q)ᵀ`
+  (Brundan–Stroppel I, (5.9), (5.12) and (5.17)); `D_Λ(q)` is unitriangular for any linear order
+  refining the Bruhat order.
+
+State the Grothendieck-group form with the graded Cartan maps of Tau Ceti's
+`GradedModuleCat` (GrothendieckEulerForms).
+
+*Needs:* §3.3; Tau Ceti `TauCeti.GradedModuleCat`; GrothendieckEulerForms (graded Cartan
+matrices).
+
+**Checks.**
+
+- For `Λ(1,1)` with rows and columns `(∨∧, ∧∨)`: `D = [[1, q], [0, 1]]` and
+  `C = [[1 + q², q], [q, 1]]`; `dim e_{∨∧} K e_{∨∧} = 2`, in degrees `0` and `2`.
+- For `Λ(2,2)` the matrix `D` is Brundan–Stroppel I, (5.16).
+
+### 3.5 Quasi-heredity
+
+Over a field `k`, prove that `K_Λ` is quasi-hereditary for the Bruhat order, with standard modules
+`V(λ)`, in the sense of the StratifiedAlgebras roadmap's `IsQuasihereditary` (Brundan–Stroppel I,
+Theorem 5.3 and Corollary 5.4): the labelled covers are `P(λ) → L(λ)`, each standard is `V(λ)`, its
+endomorphism ring is `k`, and the kernel of `P(λ) → V(λ)` is filtered by `V(μ){j}` with `μ > λ`
+(§3.4). Deduce from that roadmap's `globalDimension_le_of_isQuasihereditary` that
+`TauCeti.globalDimension K_Λ ≤ 2|Λ| − 2`, and BGG reciprocity `(P(λ) : V(μ)) = [V(μ) : L(λ)]` in
+the graded form `d_{λμ}(q)`. Contrast: §2.5 gives infinite global dimension for `Hⁿ ≅ H_{Λ(n,n)}`,
+`n > 0`.
+
+*Needs:* §3.4; StratifiedAlgebras (open PR 3393, its Layer 2: `IsQuasihereditary` and the global
+dimension bound); Tau Ceti `TauCeti.globalDimension`.
+
+**Checks.**
+
+- `K_{Λ(1,1)}` has global dimension `2 = 2·2 − 2`: `P(∨∧)` has composition factors `L(∨∧)`,
+  `L(∧∨){1}`, `L(∨∧){2}` and `P(∧∨) = V(∧∨)` has `L(∧∨)`, `L(∨∧){1}`; so `L(∨∧)` has the
+  resolution `0 → P(∧∨){1} → P(∨∧) → L(∨∧) → 0` and `L(∧∨)` has
+  `0 → P(∧∨){2} → P(∨∧){1} → P(∧∨) → L(∧∨) → 0`, of length `2`.
+
+## Layer 4: geometric bimodules, the double centralizer property and Koszulity
+
+### 4.1 Geometric bimodules
+
+For blocks `Λ`, `Γ` and a crossingless `ΛΓ`-matching `t` (Brundan–Stroppel II, §2), define the
+graded `(K_Λ, K_Γ)`-bimodule `K^t_{ΛΓ}` with basis the oriented circle diagrams `a(λ t γ)b`, and its
+multiplication by the generalized surgery procedure applied through the middle (Brundan–Stroppel II,
+§3, Theorems 3.1, 3.3 and 3.5, with the associativity of Theorem 3.6). Prove:
+
+- `K^t_{ΛΓ}` is projective as a left `K_Λ`-module and as a right `K_Γ`-module (Corollary 4.3);
+- the **projective functor** `G^t_{ΛΓ} = K^t_{ΛΓ} ⊗_{K_Γ} −` is exact and sends projectives to
+  projectives (Corollary 4.4), with the explicit images `G^t_{ΛΓ} P(γ)` of Theorem 4.2 and the
+  graded adjunction of Theorem 4.7 and Corollaries 4.8–4.9;
+- composition: `K^u_{ΩΛ} ⊗_{K_Λ} K^t_{ΛΓ}` is a direct sum of `2^r` shifted copies of
+  `K^{ut}_{ΩΓ}`, with graded multiplicity `(q + q⁻¹)^r`, where `r` is the number of internal
+  circles created by stacking `u` on `t` (Brundan–Stroppel II, Theorem 3.5 and §4).
+
+Use the graded bimodule category `TauCeti.GradedBimoduleCat` and its balanced tensor
+`TauCeti.GradedModuleCat.bimoduleTensor`.
+
+*Needs:* §§3.1–3.4; Tau Ceti `TauCeti.GradedBimoduleCat`, `TauCeti.GradedModuleCat.bimoduleTensor`.
+
+### 4.2 Truncation and the double centralizer property
+
+Over a field, prove (Brundan–Stroppel II, Theorem 6.2 and Corollaries 6.3–6.4):
+
+- the truncation functor `M ↦ eM` from graded `K_Λ`-modules to graded `H_Λ`-modules,
+  `e = ∑_{λ ∈ Λ°} e_λ`, is fully faithful on projectives;
+- hence `K_Λ ≅ ⊕_{λ,μ} Hom_{H_Λ}(eP(λ), eP(μ))` as graded algebras: `K_Λ` is the endomorphism
+  algebra of the Young modules `eP(λ)`, and `H_Λ = eK_Λe` with `K_Λ` a quasi-hereditary cover of it;
+- the route: every `P(λ)` has a copresentation `0 → P(λ) → Q₀ → Q₁` by prinjective modules
+  `P(μ)`, `μ ∈ Λ°`, built with projective functors from the maximal weight of a smaller block.
+
+*Needs:* §§3.5, 4.1.
+
+### 4.3 Koszulity
+
+Koszulity is the notion of GrothendieckEulerForms §3.7: the degree-zero part is semisimple and the
+degree-zero quotient has a linear graded projective resolution
+(`TauCeti.GradedProjectiveResolution.IsLinear`). Over a field, for a finite block `Λ`, prove
+(Brundan–Stroppel II, Theorems 5.3 and 5.6, Corollaries 5.4, 5.5, 5.7 and 5.9):
+
+- each standard module `V(λ)` has a linear projective resolution, built with projective functors;
+  the multiplicity of `P(μ){i}` in its `i`-th term is the coefficient `p^{(i)}_{λμ}` of the
+  Kazhdan–Lusztig polynomial `p_{λμ}(q)`;
+- `P_Λ(−q)` is the inverse of `D_Λ(q)`, and
+  `p_{λμ}(q) = ∑_i q^i dim Ext^i(V(λ), L(μ))`;
+- `K_Λ` is Koszul and quadratic, and its Koszul dual has graded Cartan matrix
+  `C_Λ(−q)⁻¹ = P_Λ(q)ᵀ P_Λ(q)`.
+
+Route: a quasi-hereditary algebra whose left and right standard modules have linear projective
+resolutions is Koszul (Ágoston–Dlab–Lukács, Theorem 1), with the right standard modules obtained
+through `*`.
+
+*Needs:* §§3.5, 4.1; GrothendieckEulerForms §3.7 (`TauCeti.GradedProjectiveResolution`,
+`TauCeti.GradedProjectiveResolution.IsLinear`); StratifiedAlgebras.
+
+**Checks.**
+
+- For `Λ(1,1)`: `P_Λ(q) = [[1, q], [0, 1]]` read as polynomials, `D⁻¹ = [[1, −q], [0, 1]]`, and the
+  resolutions in the Check of §3.5 are linear: their `i`-th terms are generated in degree `i`.
+
+## Layer 5: tangle bimodules and Khovanov's tangle invariant
+
+### 5.1 Flat tangles and their bimodules
+
+A **flat `(m,n)`-tangle** is a crossingless diagram in a strip with `2n` endpoints on the bottom
+and `2m` on the top, possibly with closed circles: an object of the formal local cobordism category
+of KhovanovHomology §2.5 for the boundary consisting of the `2n` bottom and `2m` top ports, the
+base point at the bottom left. For such `t`, define the graded `(H^m, Hⁿ)`-bimodule
+`F(t) = ⨁_{b ∈ Bⁿ, c ∈ B^m} F(W(c) t b){n}`, with `F` of a closed diagram the circle tensor of its
+circles, and the actions by the surgery maps of §2.3 (Khovanov, *A functor-valued invariant of
+tangles*, §2.7). Prove (*loc. cit.*):
+
+- `F(id_{2n}) ≅ Hⁿ` as bimodules, `F(a) ≅ P_a{−n}` for `a ∈ Bⁿ` viewed as an `(n,0)`-tangle, and
+  adding a circle to `t` gives `F(t ⊔ O) ≅ F(t){1} ⊕ F(t){−1}` (§2.7);
+- `F(t)` is projective and finitely generated as a left `H^m`-module and as a right `Hⁿ`-module
+  (Lemma 2 and Proposition 3);
+- an isotopy of flat tangles induces an isomorphism of bimodules, determined by the induced
+  bijection of circles (Proposition 4);
+- for `t` without closed circles and with `m + n > 0`, `F(t)` is indecomposable (Proposition 8).
+
+*Needs:* §§2.3–2.4; KhovanovHomology §§1.8, 2.5; Tau Ceti `TauCeti.GradedBimoduleCat`.
+
+### 5.2 Composition is tensor product
+
+For a flat `(k,m)`-tangle `s` and a flat `(m,n)`-tangle `t`, construct the canonical isomorphism of
+graded `(H^k, Hⁿ)`-bimodules `F(s) ⊗_{H^m} F(t) ≅ F(st)` (Khovanov, *A functor-valued invariant of
+tangles*, Theorem 1), using `TauCeti.GradedModuleCat.bimoduleTensor`. Prove its associativity and
+unit coherence with the isomorphisms `F(id) ≅ H`.
+
+*Needs:* §5.1; Tau Ceti `TauCeti.GradedModuleCat.bimoduleTensor`.
+
+**Checks.**
+
+- For `a ∈ Bⁿ` as an `(n,0)`-tangle and `W(b)` as a `(0,n)`-tangle,
+  `F(W(b)) ⊗_{Hⁿ} F(a) ≅ F(W(b)a)`, the circle tensor of `c(a,b)` circles with the shifts of the
+  conventions: this recovers `1_b Hⁿ 1_a` up to the shift `{n}`.
+
+### 5.3 Surfaces act by bimodule maps
+
+Construct the functor `𝓕` from KhovanovHomology's formal surface category modulo `S`, `T` and
+`4Tu` (§2.7), for the boundary of §5.1, to graded `(H^m, Hⁿ)`-bimodules and homogeneous bimodule
+maps: on a surface presentation `Σ : t → t'`, the component `F(W(c) t b) → F(W(c) t' b)` is the
+closed evaluation of KhovanovHomology §3.7 of `W(c) Σ b` glued with the identity surfaces of `b` and
+`W(c)`, transported to the arc grading by the dictionary of the conventions. Prove that it is a
+bimodule map of degree `m + n − χ(Σ)` (so that identity surfaces have degree `0`), that it kills `S`, `T` and `4Tu`, that it is compatible with
+composition and with the planar insertion that stacks tangles, and that it is the 2-functor of
+Khovanov's Proposition 9 on the Temperley–Lieb 2-category. Extend to the additive envelopes
+(KhovanovHomology §2.8, `CategoryTheory.Mat_.lift`) and to bounded cochain complexes.
+
+*Needs:* §§5.1–5.2; KhovanovHomology §§2.5–2.8, 3.7; Mathlib `CategoryTheory.Mat_.lift`.
+
+**Checks.**
+
+- The saddle between the two flat `(2,0)`-tangles `a`, `b ∈ B²` is a disc, of degree
+  `2 + 0 − 1 = 1`, and is sent to a bimodule map `P_a{−2} → P_b{−2}` of degree `1`: right
+  multiplication by the degree-one generator of `1_a H² 1_b`.
+
+### 5.4 Tangle complexes and invariance
+
+For an oriented tangle diagram `T` with `2n` bottom and `2m` top endpoints, an open diagram of
+KhovanovHomology §3.6, define `𝓕(T)` as the image under §5.3 of its formal complex: a bounded
+cochain complex of graded `(H^m, Hⁿ)`-bimodules, projective on each side. Prove:
+
+- **invariance** (Khovanov, *A functor-valued invariant of tangles*, Theorem 2): if `T` and `T'`
+  are related by a planar insertion (KhovanovHomology §3.6) of one of the local moves of
+  KhovanovHomology §4.1 into the same exterior, then `𝓕(T)` and `𝓕(T')` are chain homotopy
+  equivalent (Mathlib `HomotopyEquiv`) as complexes of graded bimodules, through degree-zero maps;
+  the homotopy equivalence is the image under §5.3 of the formal one;
+- **composition**: `𝓕(T₁ T₂) ≅ Tot(𝓕(T₁) ⊗_{H^m} 𝓕(T₂))` with the totalization signs of
+  KhovanovHomology §3.6;
+- **closure**: for a link diagram `L` viewed as a `(0,0)`-tangle, `𝓕(L)` is the complex of
+  `TauCeti.OrientedPDCode.khovanovComplex` with the quantum grading negated, through the comparison
+  of KhovanovHomology §3.7;
+- for a tangle `T` from `2n` to `0` points and `a ∈ Bⁿ`, `𝓕(T) ⊗_{Hⁿ} P_a` computes the Khovanov
+  complex of the closure of `T` by `a`, up to the shift.
+
+*Needs:* §§5.2–5.3; KhovanovHomology §§3.6, 4.1, 4.4; Mathlib `HomotopyEquiv`,
+`HomologicalComplex₂.total`.
+
+### 5.5 Grothendieck groups and the Kauffman bracket
+
+Over a field, prove that the classes `[P_a]`, `a ∈ Bⁿ`, form a `ℤ[q, q⁻¹]`-basis of the graded
+Grothendieck group of finitely generated graded projective `Hⁿ`-modules, and that `[F(t)]` for
+flat `t` acts by the corresponding Temperley–Lieb diagram at loop value `q + q⁻¹`, so that `[𝓕(T)]`
+is the Kauffman bracket of `T` (Khovanov, *A functor-valued invariant of tangles*, Propositions
+20–24). Use TemperleyLieb Layer 3 for the linear Temperley–Lieb category and Tau Ceti's graded
+Cartan maps for the Grothendieck groups.
+
+*Needs:* §§2.5, 5.4; TemperleyLieb Layer 3; GrothendieckEulerForms (graded Grothendieck groups).
+
+## Layer 6: bigraded Hochschild homology of internally graded algebras
+
+### 6.1 Internal gradings on Hochschild complexes
+
+Let `A` be a `k`-algebra with an internal grading `Γ : TauCeti.InternalGrading k A` making it a
+graded algebra, and `M` a graded `A`-bimodule (an object of `TauCeti.GradedBimoduleCat k Γ`). Grade
+the chains `C_n(A,M) = M ⊗ A^{⊗n}` of HochschildHomologyAndHKR §1.1 by total internal degree
+(`TauCeti.InternalGrading.tensorProduct`, iterated), and prove that the Hochschild boundary is
+homogeneous of degree `0`. Define `HH_{n,q}(A,M)` as the degree-`q` piece of the homology and prove
+`HH_n(A,M) ≅ ⨁_q HH_{n,q}(A,M)`. Do the same for the normalized chains of HochschildHomologyAndHKR
+§2.1 and Tau Ceti's `TauCeti.normalizedHochschildChains.chainComplex`, and prove the normalization
+theorem preserves the internal grading.
+
+For cochains, define the graded cochains of internal degree `j` (Conventions) and
+`HH^{n,j}(A,M)`; prove the coboundary of HochschildHomologyAndHKR §1.2
+(`TauCeti.hochschildBimoduleCoboundary`) preserves internal degree, and that the natural map
+`⨁_j HH^{n,j}(A,M) → HH^n(A,M)` is an isomorphism when `A` is finite free over `k` and `A` and `M`
+are supported in finitely many degrees. The cup product of HochschildHomologyAndHKR Layer 5 adds
+internal degrees.
+
+*Needs:* HochschildHomologyAndHKR §§1.1–1.2, 2.1–2.2, Layer 5; Tau Ceti
+`TauCeti.InternalGrading`, `TauCeti.InternalGrading.tensorProduct`, `TauCeti.GradedBimoduleCat`,
+`TauCeti.normalizedHochschildChains.chainComplex`, `TauCeti.hochschildBimoduleCoboundary`.
+
+**Checks.**
+
+- For `A = M = k` in degree `0`, `HH_{0,0} = k` and every other `HH_{n,q}` vanishes.
+- The class of `1 ⊗ X` in `HH_1(k[X])` has bidegree `(1, 2)` when `deg X = 2`.
+
+### 6.2 Normalized chains relative to a separable degree-zero part
+
+Let `A` be nonnegatively graded, finite free over `k`, with `A₀ = ⨁_{i ∈ I} k e_i` for a finite
+family of orthogonal idempotents summing to `1`, and `Ā = A_{>0}`. Define the **relative normalized
+complex** `C̄_n = A ⊗_{A₀ᵉ} Ā^{⊗_{A₀} n}`, with the Hochschild boundary, concretely the span of the
+cyclic words `a₀ ⊗ a₁ ⊗ ⋯ ⊗ aₙ` with `a₀ ∈ e_{i₀} A e_{i₁}`, `a_r ∈ e_{i_r} Ā e_{i_{r+1}}` and
+`i_{n+1} = i₀`. Prove that the quotient map from normalized chains to `C̄` is a quasi-isomorphism
+preserving internal degree (Gerstenhaber–Schack, relative Hochschild cohomology for a separable
+subalgebra; Loday, *Cyclic homology*, §1.2). Route: `A₀` is separable over `k` with separability
+idempotent `∑ e_i ⊗ e_i`, which gives a contracting homotopy of the kernel.
+
+Prove the **weight bound**: if `Ā` is concentrated in degrees `≥ d > 0`, then `C̄_n` vanishes in
+internal degrees `< nd`. Consequently `HH_{n,q}(A) = 0` for `n > q/d`, `HH_{•,0}(A) = k^I` in
+Hochschild degree `0`, and the internal-degree-`q` part of `HH_•(A)` is the homology of a finite
+complex of length at most `q/d`.
+
+*Needs:* §6.1.
+
+**Checks.**
+
+- For `A = k[X]/(X²)`, `I` is a single point and `C̄_n` is free on `1 ⊗ X^{⊗n}` and `X ⊗ X^{⊗n}`,
+  of internal degrees `2n` and `2n + 2`.
+
+### 6.3 The dual numbers
+
+Let `A = k[X]/(X²)` (`DualNumber k`) with `deg X = 2`, `k` any commutative ring, and write `k[2]`
+for `{c ∈ k | 2c = 0}`. Prove:
+
+- **homology**: `HH_{0,0} = k` (class of `1`) and `HH_{0,2} = k` (class of `X`); for odd `n`,
+  `HH_{n,2n} = k` (class of `1 ⊗ X^{⊗n}`) and `HH_{n,2n+2} = k/2k` (class of `X ⊗ X^{⊗n}`); for
+  even `n ≥ 2`, `HH_{n,2n} = k[2]` and `HH_{n,2n+2} = k`; all other `HH_{n,q}` vanish. Route: on
+  `C̄`, `b(1 ⊗ X^{⊗n}) = (1 + (−1)ⁿ) X ⊗ X^{⊗(n−1)}` and `b(X ⊗ X^{⊗n}) = 0`.
+- **cohomology** with coefficients in `A`: `HH^0 = A`, in internal degrees `0` and `2`; for odd
+  `n`, `HH^{n,−2n} = k[2]` (the cochain `X^{⊗n} ↦ 1`) and `HH^{n,2−2n} = k` (the cochain
+  `X^{⊗n} ↦ X`); for even `n ≥ 2`, `HH^{n,−2n} = k` and `HH^{n,2−2n} = k/2k`. In particular
+  `HH^{1,0} = k`, spanned by the Euler derivation `X ↦ X`. Route: on normalized cochains,
+  `δf_1 = (1 + (−1)^{n+1}) f_X` for the cochains `f_1, f_X` with values `1`, `X`.
+- **diagonal grading**: over a field of characteristic other than `2`, the classes lie at
+  `(δ, q) = (q − n, q)` equal to `(0,0), (2,2)` and, for `n ≥ 1`, `(n, 2n)` for odd `n` and
+  `(n + 2, 2n + 2)` for even `n`: the list `(0,0), (1,2), (2,2), (3,6), (4,6), (5,10), (6,10), …`.
+- In characteristic `2`, `HH_{n,2n} = HH_{n,2n+2} = k` for every `n ≥ 0`.
+
+Compare with the native complex: `TauCeti.normalizedHochschildChains.chainComplex k k[ε]` has
+homology of rank `2` in degree `0` and `1` in every positive degree over a field of characteristic
+other than `2`.
+
+*Needs:* §§6.1–6.2; Mathlib `DualNumber`.
+
+**Checks.**
+
+- Over `ℤ`: `HH_1 = ℤ ⊕ ℤ/2`, in internal degrees `2` and `4`; `HH_2 = ℤ`, in internal degree `6`;
+  `b(1 ⊗ X ⊗ X) = 2 X ⊗ X`, which is the `ℤ/2` in `HH_1`.
+- A convention with `deg X = −2` would place the class of `1 ⊗ X` at internal degree `−2`, and the
+  diagonal degrees above would all change sign.
+
+### 6.4 Arc algebras in low internal degree
+
+Apply §6.2 to `Hⁿ` (`I = Bⁿ`, `d = 1`) over any commutative `R`. Prove:
+
+- `HH_{•,0}(Hⁿ) = R^{catalan n}`, in Hochschild degree `0`;
+- `HH_{•,q}(Hⁿ) = 0` for every odd `q`: by §2.4 the homogeneous elements of `1_b Hⁿ 1_a` have
+  parity `p(a) + p(b)`, so every cyclic word of `C̄` has even internal degree;
+- in internal degree `2`, `C̄` is the three-term complex of free modules
+  `C̄₂ → C̄₁ → C̄₀` of ranks `2f`, `n·catalan n + 2f` and `n·catalan n`, where `f` is the number of
+  unordered flip pairs (§1.2); its Euler characteristic is zero. The bases are: `e_a ⊗ x_{ab} ⊗ x_{ba}`
+  for ordered flip pairs, then `e_a ⊗ X^a_i` and `x_{ab} ⊗ x_{ba}`, then `X^a_i`, with `x_{ab}`
+  the degree-one generator of `1_a Hⁿ 1_b` and `X^a_i` the labelling of `W(a)a` with one `X`. The
+  differentials are given by `x_{ab} x_{ba} = X^a_i + X^a_j`, where `i`, `j` are the two arcs of `a`
+  changed by the flip.
+- for `n = 2`: `HH_{0,2}(H²) ≅ R³`, `HH_{1,2}(H²) ≅ R³` and `HH_{2,2}(H²) = 0`, over every `R`.
+
+The interpretation of `HH_•(Hⁿ)` through Khovanov homology of links in `S² × S¹` (Rozansky; Willis)
+is cited only for orientation and is not a target.
+
+*Needs:* §§1.2, 2.3–2.4, 6.1–6.2.
+
+**Checks.**
+
+- `H¹ = R[ε]` gives `HH_{0,2} = HH_{1,2} = R`, as in §6.3.
+- For `n = 2`, `f = 1`, and the ranks are `2, 6, 4`. In `C̄₁`, the cycle
+  `x_{ab} ⊗ x_{ba} + x_{ba} ⊗ x_{ab}` is homologous to `e_a ⊗ (X^a_1 + X^a_2)`, since
+  `b(e_a ⊗ x_{ab} ⊗ x_{ba}) = x_{ab} ⊗ x_{ba} + x_{ba} ⊗ x_{ab} − e_a ⊗ (X^a_1 + X^a_2)`.
+
+## Layer 7: comparison with foams
+
+### 7.1 The Bar-Natan 2-category
+
+Let `A` be a finite free commutative Frobenius algebra over `R` as in Foams §0.8, graded with
+`deg X = 2` and `c = 1` in the rank-two case. In the unoriented Bar-Natan 2-category `BN_A` of
+Foams §4.2, the 1-morphisms from the empty word to the word of `2n` points include the cup words
+`cup_a`, `a ∈ Bⁿ`. Prove:
+
+- `Hom^•(cup_a, cup_b) ≅ A^{⊗c(a,b)}{n − c(a,b)}`, through the closure of `cup_a` and `cup_b`, which
+  is `W(b)a`, and the closure shift `δ = n` of Foams §4.2;
+- vertical composition of 2-morphisms corresponds to the multiplication of `Hⁿ(A)` in Khovanov's
+  order, so that `End^•(⊕_a cup_a) ≅ Hⁿ(A)` as graded `R`-algebras, the decorated-disk basis of
+  Foams §2.12 going to the labelling basis;
+- for every crossingless 1-morphism `w : ∅ → 2n` with closed circles, `w ≅ ⨁ cup_a{s}` in the
+  additive envelope with shifts, by the circle decompositions of Foams §2.12.
+
+*Needs:* §§2.3–2.4; Foams §§0.8, 2.12, 4.2.
+
+**Checks.**
+
+- For `n = 1`, `End^•(cup)` is the state space of one circle shifted by `{1 − 1}`: `A` itself, with
+  identity `1` in degree `0`.
+
+### 7.2 Matching webs in the gl(2) foam disk category
+
+Fix `N = 2`, the default normalization `σ = 1` or a unit `σ`, and the boundary profile
+`b_m = (+1, −1, +1, −1, …)` of length `2m` in the disk categories `Can(b)` of Foams §7.2. For
+`a ∈ B^m`, the **matching web** `z_a` is the vertex-free web with one arc of label `1` from `i` to
+`a i` for each arc of `a`, oriented by the profile; the alternation is compatible because every arc
+of a noncrossing matching joins points of opposite parity. Let `A_σ = A_{(1,2)}` with trace `ε_σ`,
+the circle algebra `Λ₂[x]/(x² − e₁x + e₂)` of Foams §2.11. Prove:
+
+- `Hom^•(z_a, z_b) ≅ A_σ^{⊗c(a,b)}{m − c(a,b)}` as graded `Λ₂`-modules, the closure
+  `Cl(z_a, z_b)` being `c(a,b)` circles of label `1` with circle shift `{−1}` each and closure shift
+  `δ = m` (Foams §§2.10–2.11, 4.1);
+- composition corresponds to the multiplication of `H^m(A_σ)` in Khovanov's order, with **no sign
+  twist**: the composition foams between matching webs are seamless surfaces of label `1`, whose
+  gl(2) evaluation (Foams §§1.1–1.2) has no seam signs and does not depend on facet orientations, and
+  is therefore the Frobenius TQFT of `(A_σ, ε_σ)` by the neck-cutting of Foams §2.11; hence
+  `End^•(⊕_a z_a) ≅ H^m(A_σ)` as graded `Λ₂`-algebras;
+- every vertex-free web with profile `b_m` (label-`1` arcs and circles) is isomorphic in the
+  additive envelope with shifts to a finite direct sum of shifted matching webs;
+- under a coefficient map `Λ₂ → S` and unit `σ`, the comparison specializes, compatibly with
+  Foams §2.9.
+
+For upward-oriented webs with 2-labelled edges, the gl(2) web algebras of Ehrig–Stroppel–Tubbenhauer
+are isomorphic to arc algebras only after the explicit sign twist of their Theorem 3.7 and
+Proposition 3.15; that comparison, and split generation of `Can(b_m)` by matching webs when webs
+have trivalent vertices, are not part of this roadmap.
+
+*Needs:* §§2.3–2.4, 7.1; Foams §§1.1–1.2, 2.9–2.11, 4.1, 7.2.
+
+**Checks.**
+
+- For `m = 1`, `End^•(z)` is `A_σ` with `x` in degree `2`; its trace pairing is
+  `[[0, σ], [σ, σe₁]]` (Foams §2.11), and `H¹(A_σ) ≅ A_σ`.
+- For `m = 2`, the product of the degree-one generators of `Hom(z_b, z_a)` and `Hom(z_a, z_b)` is
+  `Δ(1) = σ⁻¹(x₁ + x₂ − e₁)` in `End(z_a)`, computed from the inverse
+  `[[−σ⁻¹e₁, σ⁻¹], [σ⁻¹, 0]]` of the trace pairing; at `e₁ = 0`, `σ = 1` it is the `X₁ + X₂` of
+  §2.3.
+
+### 7.3 The specialization `x² = T`
+
+Let `S = R[T]` with `deg T = 4`, and specialize `Λ₂ → S` by `e₁ ↦ 0`, `e₂ ↦ −T`, with `σ = 1`.
+Then `A_σ ⊗ S = S[x]/(x² − T)`. Prove:
+
+- `Hom^•(z_a, z_b) ≅ (S[x]/(x² − T))^{⊗c(a,b)}{m − c(a,b)}`, free over `S` on generators of degrees
+  `m − c(a,b) + 2j`, `0 ≤ j ≤ c(a,b)`;
+- `Hom^•(z_a, z_b)` vanishes in negative degrees, and its degree-zero part is `R·id` if `a = b`
+  and `0` otherwise;
+- `T = 0` recovers `H^m` over `R` and `T = 1` (ungraded) gives the arc algebra of the Lee Frobenius
+  algebra `R[x]/(x² − 1)`.
+
+*Needs:* §7.2.
+
+**Checks.**
+
+- At `T = 0`, `m = 2`: `End^•(⊕ z_a) ≅ H²`, of graded rank `2 + 2q + 4q² + 2q³ + 2q⁴` over `R`.
+
+## Scope and ownership
+
+**This roadmap owns:** the circle-count calculus of crossingless matchings, weights, blocks, the
+Bruhat order and oriented circle diagrams (Layer 1); circle tensors and saddle maps for an
+arbitrary commutative Frobenius algebra and their normal form for saddle sequences; Khovanov's arc
+algebras `Hⁿ(A)`, their grading, symmetric form, graded projectives, homological dimension and
+centre (Layer 2); the Brundan–Stroppel algebras `K_Λ` and `H_Λ` for finite blocks, their cellular
+bases, cell modules, `q`-decomposition and Cartan matrices and quasi-hereditary structure
+(Layer 3); their geometric bimodules, projective functors, the double centralizer property and
+Koszulity (Layer 4); Khovanov's flat-tangle bimodules, the functor from the formal surface category,
+the tangle complexes and their invariance, composition and closure properties, and the Kauffman
+bracket on Grothendieck groups (Layer 5); internal gradings on Hochschild complexes, relative
+normalized complexes over separable degree-zero parts, the computations for `k[X]/(X²)` and for arc
+algebras in low internal degree (Layer 6); and the comparison of arc algebras with the Bar-Natan
+and gl(2) foam categories on vertex-free webs (Layer 7).
+
+**Owned elsewhere.**
+
+- TemperleyLieb: planar matchings, noncrossing pair partitions, Dyck words and the Catalan count
+  (Layer 1), the diagram category (§2.1), the linear category (Layer 3) and cellular-algebra cell
+  modules and forms (§5.1).
+- Foams: Frobenius algebras from perfect traces (§0.8), graded coefficient tensors (§0.10), gl(N)
+  evaluation (Layer 1), circle state spaces (§§2.10–2.12), the foam and Bar-Natan 2-categories
+  (Layer 4) and disk categories (§7.2). This roadmap only proves the identification of the
+  matching-web endomorphism algebras.
+- KhovanovHomology: the formal surface category and its relations (§§2.5–2.8), formal tangle
+  complexes and planar insertion (§3.6), closed evaluation and the Frobenius normal form for the
+  dual numbers (§3.7), and local Reidemeister homotopies (Layer 4).
+- EquivariantKhovanovHomology: the rank-two algebra `A_{h,t}` and its link homology.
+- HochschildHomologyAndHKR: the ungraded Hochschild complexes, normalization, cup product and
+  their theory; DGAInfinity: Hochschild theory of DG algebras and categories.
+- ZigzagPreprojective: zigzag algebras, Khovanov–Seidel braid actions and bigraded Hochschild
+  cohomology of zigzag and Ginzburg algebras. The bigraded conventions of Layer 6 here are those of
+  internally graded ordinary algebras; ZigzagPreprojective's Adams-graded DG conventions are
+  separate.
+- StratifiedAlgebras (open PR 3393): quasi-hereditary algebras, standard modules and their
+  homological theory. GrothendieckEulerForms: linear resolutions, Koszulity and graded Cartan
+  matrices.
+
+**Not part of this roadmap:** the geometry of Springer fibres and of perverse sheaves on
+Grassmannians, the equivalences of `K_Λ`-modules with parabolic category `O` and with blocks of
+`GL(m|n)` (Brundan–Stroppel III and IV), the infinite and locally unital limits `K^∞_m`, blocks with
+`◦` and `×` labels, the Blanchet–Khovanov algebras, Hochschild homology of algebras of finite global
+dimension in general, functoriality of the tangle invariant under tangle cobordisms, and the link
+homology of `S² × S¹`.
+
+Suggested homes: `TauCeti/Combinatorics/PlanarMatching/` for Layer 1,
+`TauCeti/RepresentationTheory/ArcAlgebra/` for Layers 2–4, `TauCeti/KnotTheory/Khovanov/Tangle/`
+for Layer 5, `TauCeti/RingTheory/HochschildHomology/Graded/` for Layer 6 and
+`TauCeti/KnotTheory/Foam/` for Layer 7.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- `SimpleGraph.fromRel`, `SimpleGraph.ConnectedComponent` for circles; `DyckWord`, `catalan`.
+- `DualNumber`, `PiTensorProduct`, `Coalgebra`, `Coalgebra.IsFrobenius`, `Coalgebra.IsCocomm`,
+  `MulOpposite`, `Subalgebra.center`, `MvPolynomial.esymm`, `Ideal.span`, `Module.Flat`,
+  `Module.Free`, `Module.finrank`.
+- `CochainComplex`, `HomotopyEquiv`, `HomologicalComplex₂.total`, `HomologicalComplex.homology`,
+  `CategoryTheory.Mat_`, `IsSemisimpleRing`, `Module.Projective`.
+
+### From Tau Ceti
+
+- `TauCeti.PlanarMatching`, `TauCeti.PlanarMatching.card_planarMatching`,
+  `TauCeti.PlanarMatching.dyckWordEquiv`, `TauCeti.PlanarMatching.rotate`,
+  `TauCeti.PlanarMatching.reflect`.
+- `TauCeti.Khovanov.CircleTensor`, `TauCeti.Khovanov.circleBasis`, `PiTensorProduct.fiberwiseMul`,
+  `PiTensorProduct.fiberwiseMul_comp`, `TauCeti.Khovanov.fiberwiseSplit`,
+  `TauCeti.Khovanov.fiberwiseSplit_comp`, `TauCeti.Khovanov.fiberwiseSplit_fiberwiseMul_mul`,
+  `TauCeti.Khovanov.circleBaseChange`, `TauCeti.Khovanov.coalgebra`.
+- `TauCeti.CellularBasis`, `TauCeti.CellularBasis.lowerSpan`, `TauCeti.CellularBasis.cellRep`,
+  `TauCeti.CellularBasis.gramMatrix`.
+- `TauCeti.InternalGrading`, `TauCeti.InternalGrading.tensorProduct`, `TauCeti.GradedModuleCat`,
+  `TauCeti.GradedBimoduleCat`, `TauCeti.GradedModuleCat.bimoduleTensor`,
+  `TauCeti.GradedProjectiveResolution`, `TauCeti.GradedProjectiveResolution.IsLinear`,
+  `TauCeti.globalDimension`, `LinearMap.IsFrobeniusFunctional`.
+- `TauCeti.normalizedHochschildChains`, `TauCeti.normalizedHochschildChains.chainComplex`,
+  `TauCeti.hochschildBimoduleCoboundary`; `TauCeti.OrientedPDCode.khovanovComplex`.
+
+### From other roadmaps
+
+| Supplier and section | Contract consumed | Used in |
+| --- | --- | --- |
+| TemperleyLieb, Layer 1, §2.1, Layer 3, §5.1 | Planar matchings and counts; the diagram category and circle counts of composites; the linear category; cell modules, forms, simples over a field | §§1.1, 1.3, 3.3–3.4, 5.5 |
+| Foams, §0.8 | Coalgebra of a finite free commutative algebra with perfect trace; graded version | §§2.1, 2.4, 7.1 |
+| Foams, §0.10 | Graded balanced tensors over a graded base ring | §2.4 |
+| Foams, §§1.1–1.2, 2.9–2.12 | gl(N) evaluation, scalar change, circle algebras `A_{(a,N)}` with trace `ε_σ`, nilvalent circle decompositions | §§7.1–7.2 |
+| Foams, §§4.1–4.2, 7.2 | gl(N) and Bar-Natan 2-categories with closure-state 2-homs and shifts; disk categories `Can(b)` | §§7.1–7.3 |
+| KhovanovHomology, §§1.8, 2.5–2.8 | Planar calculus with boundary, formal surface category modulo `S`, `T`, `4Tu`, grading, additive envelope | §§5.1, 5.3 |
+| KhovanovHomology, §§3.6–3.7, 4.1, 4.4 | Formal complexes of open diagrams with planar insertion; closed evaluation and Frobenius normal form; local Reidemeister homotopies and cancellations | §§2.2, 5.3–5.4 |
+| HochschildHomologyAndHKR, §§1.1–1.2, 2.1–2.2, Layer 5 | Hochschild chains and cochains with bimodule coefficients, normalization, cup product | §6.1 |
+| GrothendieckEulerForms, §3.7 and its graded Cartan matrices | Linear resolutions, Koszulity, graded Grothendieck groups and Cartan matrices | §§3.4, 4.3, 5.5 |
+| StratifiedAlgebras (open PR 3393), Layer 2 | `IsQuasihereditary`, standard filtrations, `globalDimension_le_of_isQuasihereditary`, BGG reciprocity | §§3.5, 4.2–4.3 |
+| EquivariantKhovanovHomology | The Frobenius algebra `A_{h,t}` | §§2.1, 2.4 |
+
+## References
+
+- M. Khovanov, *A functor-valued invariant of tangles*, Algebr. Geom. Topol. 2 (2002), 665–741,
+  arXiv:math/0103190. §§2.1, 2.4–2.9, 3.5, 5.2, 6.7; Theorems 1–2; Propositions 1–4, 8, 9, 20–24,
+  32, 33.
+- M. Khovanov, *Crossingless matchings and the cohomology of (n,n) Springer varieties*, Commun.
+  Contemp. Math. 6 (2004), 561–577, arXiv:math/0202110. Theorems 1–4, Corollary 1, §3.
+- M. Khovanov, *Link homology and Frobenius extensions*, Fund. Math. 190 (2006), 179–190,
+  arXiv:math/0411447. The rank-two Frobenius algebras `A_{h,t}`.
+- J. Brundan and C. Stroppel, *Highest weight categories arising from Khovanov's diagram algebra I:
+  cellularity*, Mosc. Math. J. 11 (2011), 685–722, arXiv:0806.1532. §§2–6; Lemmas 2.1–2.4,
+  4.1–4.2; Theorems 3.1, 4.4, 5.1–5.3, 6.1–6.3; Corollaries 3.2, 3.3, 4.5, 4.6, 5.4; Remark 3.5.
+- J. Brundan and C. Stroppel, *Highest weight categories arising from Khovanov's diagram algebra
+  II: Koszulity*, Transform. Groups 15 (2010), 1–45, arXiv:0806.3472. Theorems 3.1–3.6, 4.2, 4.7,
+  5.3, 5.6, 6.2; Corollaries 4.3, 4.4, 4.8, 4.9, 5.4, 5.5, 5.7, 5.9, 6.3, 6.4.
+- Y. Chen and M. Khovanov, *An invariant of tangle cobordisms via subquotients of arc rings*, Fund.
+  Math. 225 (2014), 23–44, arXiv:math/0610054.
+- C. Stroppel, *Parabolic category O, perverse sheaves on Grassmannians, Springer fibres and
+  Khovanov homology*, Compos. Math. 145 (2009), 954–992, arXiv:math/0608234.
+- M. Ehrig, C. Stroppel and D. Tubbenhauer, *The Blanchet–Khovanov algebras*, in Categorification
+  and higher representation theory, Contemp. Math. 683 (2017), 183–226, arXiv:1510.04884.
+  Theorem 4.18.
+- M. Ehrig, C. Stroppel and D. Tubbenhauer, *Generic gl2-foams, web and arc algebras*,
+  arXiv:1601.08010. Theorems 3.1, 3.2, 3.7; Proposition 3.15.
+- A. Beliakova, M. Hogancamp, K. Putyra and S. Wehrli, *On the functoriality of sl(2) tangle
+  homology*, arXiv:1903.12194.
+- C. Blanchet, *An oriented model for Khovanov homology*, J. Knot Theory Ramifications 19 (2010),
+  291–312, arXiv:1405.7246.
+- D. Bar-Natan, *Khovanov's homology for tangles and cobordisms*, Geom. Topol. 9 (2005),
+  1443–1499.
+- J. J. Graham and G. I. Lehrer, *Cellular algebras*, Invent. Math. 123 (1996), 1–34.
+- E. Cline, B. Parshall and L. Scott, *Finite dimensional algebras and highest weight categories*,
+  J. Reine Angew. Math. 391 (1988), 85–99.
+- A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+  J. Amer. Math. Soc. 9 (1996), 473–527.
+- I. Ágoston, V. Dlab and E. Lukács, *Quasi-hereditary extension algebras*, Algebr. Represent.
+  Theory 6 (2003), 97–117. Theorem 1.
+- M. Gerstenhaber and S. D. Schack, *Relative Hochschild cohomology, rigid algebras, and the
+  Bockstein*, J. Pure Appl. Algebra 43 (1986), 53–74.
+- J.-L. Loday, *Cyclic homology*, 2nd ed., Grundlehren 301, Springer, 1998. §1.1–1.2.
+- L. Rozansky, *A categorification of the stable SU(2) Witten–Reshetikhin–Turaev invariant of links
+  in S² × S¹*, arXiv:1011.1958.
+- M. Willis, *Khovanov homology for links in #^r(S² × S¹)*, Michigan Math. J. 70 (2021), 675–748,
+  arXiv:1812.04898.
