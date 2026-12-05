@@ -1,8 +1,5 @@
 module
 
-public import Mathlib.GroupTheory.FreeGroup.Basic
-public import Mathlib.GroupTheory.PresentedGroup
-public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import TauCeti.AlgebraicTopology.UniversalCover.LensSpace.Basic
@@ -18,9 +15,6 @@ public import TauCeti.Geometry.Manifold.LocallyFlat.Basic
 and these declarations are suggested forms, not a checklist. They state, against the pinned
 Mathlib and Tau Ceti, the parts of the roadmap's headline theorems that the pins can express:
 
-* the Riley matrices `rileyA`, `rileyB` and the double twist knot groups `doubleTwistGroup k n`
-  of `J(k, 2n)` in the Hoste–Shanahan presentation (README, Layer 7), with Riley's criterion for
-  a nonabelian representation in normal form (`exists_rileyRep_iff`);
 * Thurston's hyperbolic Dehn surgery theorem for a knot in `S³` with hyperbolic complement
   (README, Layer 4; `hyperbolic_dehn_surgery`);
 * the necessity half of the classification of lens spaces (README, Layer 10;
@@ -38,7 +32,10 @@ foliation (Layer 11), which need real homology classes represented by embedded s
 four-dimensional plumbings (Layer 12), which need disc bundles over surfaces. The cyclic surgery
 theorem, the Gordon–Luecke theorem and the closed JSJ theorem, whose proofs are targets here, are
 stated in GeometricTopology's `Suggested.lean` (`cyclic_surgery_theorem`, `gordon_luecke_theorem`,
-`gordon_luecke`, `jsj_theorem`) and are not restated.
+`gordon_luecke`, `jsj_theorem`) and are not restated. Riley's matrices, the double twist knot
+groups and Riley's criterion, which Layer 7 consumes, are owned by the TanglesLongKnotsAndSatellites
+roadmap (open PR 3779) and stated in its `Suggested.lean` (`rileyA`, `rileyB`, `DoubleTwistGroup`,
+`exists_lift_doubleTwist_iff`).
 -/
 
 @[expose] public section
@@ -46,82 +43,11 @@ stated in GeometricTopology's `Suggested.lean` (`cyclic_surgery_theorem`, `gordo
 namespace TauCetiRoadmap.GeometricTopologyPartII
 
 open Metric Set
-open scoped Manifold ContDiff MatrixGroups
+open scoped Manifold ContDiff
 
 universe u
 
 noncomputable section
-
-/-! ## Layer 7: two-bridge knots, double twist knots and Riley's representations -/
-
-/-- Riley's meridian matrix `A(m) = [[m, 1], [0, m⁻¹]]` (Macasieb–Petersen–van Luijk, §2.2.2),
-for a unit `m` of `ℂ`, the eigenvalue of the image of the meridian `a`. -/
-def rileyA (m : ℂˣ) : SL(2, ℂ) :=
-  ⟨!![(m : ℂ), 1; 0, ((m⁻¹ : ℂˣ) : ℂ)], by
-    simp [Matrix.det_fin_two_of]⟩
-
-/-- Riley's second matrix `B(m, r) = [[m, 0], [2 − r, m⁻¹]]` (Macasieb–Petersen–van Luijk,
-§2.2.2), chosen so that `A(m) B(m, r)⁻¹` has trace `r`. -/
-def rileyB (m : ℂˣ) (r : ℂ) : SL(2, ℂ) :=
-  ⟨!![(m : ℂ), 0; 2 - r, ((m⁻¹ : ℂˣ) : ℂ)], by
-    simp [Matrix.det_fin_two_of]⟩
-
-/-- The two generators `a = 0` and `b = 1` of the free group on `Fin 2`. -/
-abbrev genA : FreeGroup (Fin 2) := FreeGroup.of 0
-
-/-- The second generator. -/
-abbrev genB : FreeGroup (Fin 2) := FreeGroup.of 1
-
-/-- The Hoste–Shanahan word `w_k` (Macasieb–Petersen–van Luijk, §2.3, equation (5)): with
-`j = ⌊k / 2⌋`, `w_k = (a b⁻¹)^j (a⁻¹ b)^j` for `k = 2j` and `w_k = (a b⁻¹)^j a b (a⁻¹ b)^j` for
-`k = 2j + 1`. Integer division and remainder are Mathlib's Euclidean ones, so `k / 2` is the
-floor and `k % 2 ∈ {0, 1}`. -/
-def doubleTwistWord (k : ℤ) : FreeGroup (Fin 2) :=
-  if k % 2 = 0 then (genA * genB⁻¹) ^ (k / 2) * (genA⁻¹ * genB) ^ (k / 2)
-  else (genA * genB⁻¹) ^ (k / 2) * genA * genB * (genA⁻¹ * genB) ^ (k / 2)
-
-/-- The group `⟨a, b | a w_k^n = w_k^n b⟩`, which is the knot group of the double twist knot
-`J(k, 2n)` (Hoste–Shanahan, *A formula for the A-polynomial of twist knots*, Proposition 1;
-Macasieb–Petersen–van Luijk, §2.3, equation (4)). The relator is `a w^n b⁻¹ w^{-n}`. -/
-def doubleTwistGroup (k n : ℤ) : Type :=
-  PresentedGroup ({genA * doubleTwistWord k ^ n * genB⁻¹ * (doubleTwistWord k ^ n)⁻¹} :
-    Set (FreeGroup (Fin 2)))
-
-instance (k n : ℤ) : Group (doubleTwistGroup k n) :=
-  inferInstanceAs (Group (PresentedGroup _))
-
-/-- The image `W(m, r)` of `w_k^n` under `a ↦ A(m)`, `b ↦ B(m, r)`. -/
-def rileyWordMatrix (k n : ℤ) (m : ℂˣ) (r : ℂ) : SL(2, ℂ) :=
-  FreeGroup.lift (![rileyA m, rileyB m r]) (doubleTwistWord k ^ n)
-
-/-- The Riley polynomial of `J(k, 2n)` in normal form: the `(1, 2)` entry `W₂₂ + (m − m⁻¹) W₁₂`
-of `A W − W B`. Every entry of `A W − W B` is a multiple of it (README, Layer 7.2). -/
-def rileyPoly (k n : ℤ) (m : ℂˣ) (r : ℂ) : ℂ :=
-  let W := (rileyWordMatrix k n m r : Matrix (Fin 2) (Fin 2) ℂ)
-  W 1 1 + ((m : ℂ) - ((m⁻¹ : ℂˣ) : ℂ)) * W 0 1
-
-/-- Riley's criterion for `J(k, 2n)` (Riley, *Nonabelian representations of 2-bridge knot
-groups*, Theorem 1, in the presentation of Macasieb–Petersen–van Luijk, §2.3): the assignment
-`a ↦ A(m)`, `b ↦ B(m, r)` extends to a representation of the knot group exactly when the Riley
-polynomial vanishes. -/
-theorem exists_rileyRep_iff (k n : ℤ) (m : ℂˣ) (r : ℂ) :
-    (∃ ρ : doubleTwistGroup k n →* SL(2, ℂ),
-        ρ (PresentedGroup.of 0) = rileyA m ∧ ρ (PresentedGroup.of 1) = rileyB m r) ↔
-      rileyPoly k n m r = 0 := by
-  sorry
-
-/-- Check (README, Layer 7.2): for the trefoil `J(2, 2)` the Riley polynomial is
-`−m⁻²(m⁴ − (r − 1) m² + 1)`, so it vanishes exactly on the curve `y = r − 1`, `y = m² + m⁻²`. -/
-theorem rileyPoly_trefoil (m : ℂˣ) (r : ℂ) :
-    rileyPoly 2 1 m r = 0 ↔ (m : ℂ) ^ 2 + ((m⁻¹ : ℂˣ) : ℂ) ^ 2 = r - 1 := by
-  sorry
-
-/-- Check (README, Layer 7.2): for the figure-eight knot `J(2, −2)` the Riley polynomial vanishes
-exactly on the curve `(1 − r) y + r² − r + 1 = 0`, `y = m² + m⁻²`. -/
-theorem rileyPoly_figureEight (m : ℂˣ) (r : ℂ) :
-    rileyPoly 2 (-1) m r = 0 ↔
-      (1 - r) * ((m : ℂ) ^ 2 + ((m⁻¹ : ℂˣ) : ℂ) ^ 2) + r ^ 2 - r + 1 = 0 := by
-  sorry
 
 /-! ## Layer 4: Thurston's hyperbolic Dehn surgery theorem -/
 
