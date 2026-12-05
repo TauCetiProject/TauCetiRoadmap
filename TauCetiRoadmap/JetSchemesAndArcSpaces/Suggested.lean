@@ -22,13 +22,13 @@ Conventions (README, Conventions): `R` is the base ring, `A` an `R`-algebra, `T`
 `m` the jet order; jets of order `m` take values in `T[u]/(u ^ (m + 1))`, written
 `AdjoinRoot (X ^ (m + 1) : T[X])` as in Tau Ceti's `PowerSeries.jet` and `AdjoinRoot.tensorXPowAlgEquiv`.
 The jet algebra of order `m` is Tau Ceti's level-`(m + 1)` jet algebra: for a Hopf algebra `H`,
-`jetAlgebra R H m` is the algebra underlying Tau Ceti's `jetHopfAlgebra R H (m + 1)`.
+`jetAlgebra R H m` is the algebra of Tau Ceti's `jetHopfAlgebra R H (m + 1)`.
 
-The jet algebra and the arc algebra are given by their explicit Hasse–Schmidt presentations
-(Layer 1.1), so they are genuine definitions here; everything else is `sorry`.
+The jet algebra is Tau Ceti's Weil restriction and the Hasse–Schmidt algebras are explicit
+quotients, so these are genuine definitions here; everything else is `sorry`.
 
-Stated below: the universal properties of the jet and arc algebras (1.1, 1.5), the comparison with
-Tau Ceti's Weil restriction (1.2), the triangular form of jet coordinates in a polynomial ring
+Stated below: the universal properties of the jet and arc algebras and the Hasse–Schmidt
+presentation (1.1, 1.5), the triangular form of jet coordinates in a polynomial ring
 (2.2), the identification of first-order jets with the symmetric algebra of Kähler differentials
 (2.1), standard smoothness of jet algebras and of the truncations with local triviality (3.3),
 the scheme-level jet scheme with its smoothness and surjectivity (4.1, 4.3), and the
@@ -76,9 +76,29 @@ end HasseSchmidt
 
 /-! ## Layer 1: jet algebras and arc algebras of affine schemes -/
 
+/-- `R[u]/(u ^ N)` is finite over `R`. Tau Ceti `main` provides this as `AdjoinRoot.finite_X_pow`;
+the pinned Tau Ceti does not yet, so it is assumed here. -/
+instance finite_X_pow (R : Type u) [CommRing R] (N : ℕ) :
+    Module.Finite R (AdjoinRoot (X ^ N : R[X])) :=
+  sorry
+
+/-- `R[u]/(u ^ N)` is projective (indeed free) over `R`; Tau Ceti `main`: `AdjoinRoot.free_X_pow`. -/
+instance projective_X_pow (R : Type u) [CommRing R] (N : ℕ) :
+    Module.Projective R (AdjoinRoot (X ^ N : R[X])) :=
+  sorry
+
 section JetAlgebra
 
 variable (R : Type u) (A : Type v) [CommRing R] [CommRing A] [Algebra R A]
+
+/-- **The jet algebra of order `m`** (README 1.1): the coordinate ring of `J_m(Spec A)`, Tau Ceti's
+Weil restriction of `R[u]/(u ^ (m + 1)) ⊗[R] A` along `R[u]/(u ^ (m + 1))`. For a Hopf algebra `H`
+it is Tau Ceti's `jetHopfAlgebra R H (m + 1)`. The pinned Tau Ceti's `WeilRestriction` requires a
+finitely presented algebra, hence the hypothesis; in Tau Ceti `main` it takes every algebra and the
+README's definition has no finiteness hypothesis. -/
+abbrev jetAlgebra [Algebra.FinitePresentation R A] (m : ℕ) : Type _ :=
+  TauCeti.Algebra.WeilRestriction R (AdjoinRoot (X ^ (m + 1) : R[X]))
+    (AdjoinRoot (X ^ (m + 1) : R[X]) ⊗[R] A)
 
 /-- The Hasse–Schmidt relations on the variables `X (a, k)`, standing for the `k`-th
 Hasse–Schmidt component of `a` (README 1.1): additivity, `X (r, 0) = r` and `X (r, k) = 0` for
@@ -91,38 +111,43 @@ def hasseSchmidtRelations : Set (MvPolynomial (A × ℕ) R) :=
     (∃ a b : A, ∃ k : ℕ, p = MvPolynomial.X (a * b, k) -
       ∑ q ∈ Finset.antidiagonal k, MvPolynomial.X (a, q.1) * MvPolynomial.X (b, q.2))}
 
-/-- **The jet algebra of order `m`** (README 1.1): the coordinate ring of `J_m(Spec A)`, the
-quotient of the polynomial ring on `X (a, k)` by the Hasse–Schmidt relations and by
-`X (a, k) = 0` for `k > m`. -/
-abbrev jetAlgebra (m : ℕ) : Type _ :=
+/-- **Vojta's algebra of Hasse–Schmidt derivations of order `m`** (README 1.1): the quotient of the
+polynomial ring on `X (a, k)` by the Hasse–Schmidt relations and by `X (a, k) = 0` for `k > m`. -/
+abbrev hasseSchmidtAlgebra (m : ℕ) : Type _ :=
   MvPolynomial (A × ℕ) R ⧸ Ideal.span (hasseSchmidtRelations R A ∪
     {p | ∃ a : A, ∃ k : ℕ, m < k ∧ p = MvPolynomial.X (a, k)})
 
-/-- **The arc algebra** (README 1.5): the coordinate ring of `J_∞(Spec A)`, the quotient of the
+/-- **The Hasse–Schmidt presentation of the arc algebra** (README 1.5): the quotient of the
 polynomial ring on `X (a, k)` by the Hasse–Schmidt relations alone. -/
-abbrev arcAlgebra : Type _ :=
+abbrev hasseSchmidtArcAlgebra : Type _ :=
   MvPolynomial (A × ℕ) R ⧸ Ideal.span (hasseSchmidtRelations R A)
 
-variable {R A}
-
-/-- The jet coordinate `f⁽ᵏ⁾` of `f : A` on `J_m(Spec A)` (README 2.2). -/
-def jetCoord (m : ℕ) (f : A) (k : ℕ) : jetAlgebra R A m :=
-  Ideal.Quotient.mk _ (MvPolynomial.X (f, k))
-
-variable (R A)
-
 /-- **The universal property of the jet algebra** (README 1.1): `R`-algebra maps
-`jetAlgebra R A m → T` are the `T[u]/(u ^ (m + 1))`-points of `Spec A`, the map sending `g` to
-`a ↦ ∑ₖ g (a⁽ᵏ⁾) u ^ k`. -/
-def jetAlgebra.homEquiv (m : ℕ) (T : Type*) [CommRing T] [Algebra R T] :
+`jetAlgebra R A m → T` are the `T[u]/(u ^ (m + 1))`-points of `Spec A`. -/
+def jetAlgebra.homEquiv [Algebra.FinitePresentation R A] (m : ℕ) (T : Type*) [CommRing T]
+    [Algebra R T] :
     (jetAlgebra R A m →ₐ[R] T) ≃ (A →ₐ[R] AdjoinRoot (X ^ (m + 1) : T[X])) :=
+  sorry
+
+/-- **The Hasse–Schmidt presentation of the jet algebra** (README 1.1), sending `X (a, k)` to the
+`k`-th coefficient of the universal jet at `a`. -/
+def jetAlgebra.hasseSchmidtAlgEquiv [Algebra.FinitePresentation R A] (m : ℕ) :
+    hasseSchmidtAlgebra R A m ≃ₐ[R] jetAlgebra R A m :=
   sorry
 
 /-- **The universal property of the arc algebra** (README 1.5): its `T`-points are the
 `T⟦u⟧`-points of `Spec A`, for every `R`-algebra `T`. -/
-def arcAlgebra.homEquiv (T : Type*) [CommRing T] [Algebra R T] :
-    (arcAlgebra R A →ₐ[R] T) ≃ (A →ₐ[R] PowerSeries T) :=
+def hasseSchmidtArcAlgebra.homEquiv (T : Type*) [CommRing T] [Algebra R T] :
+    (hasseSchmidtArcAlgebra R A →ₐ[R] T) ≃ (A →ₐ[R] PowerSeries T) :=
   sorry
+
+variable {R A} [Algebra.FinitePresentation R A]
+
+/-- The jet coordinate `f⁽ᵏ⁾` of `f : A` on `J_m(Spec A)` (README 1.1, 2.2). -/
+def jetCoord (m : ℕ) (f : A) (k : ℕ) : jetAlgebra R A m :=
+  jetAlgebra.hasseSchmidtAlgEquiv R A m (Ideal.Quotient.mk _ (MvPolynomial.X (f, k)))
+
+variable (R A)
 
 /-- The projection `J_m X → X`, dual to `a ↦ a⁽⁰⁾` (README 1.4). -/
 def jetAlgebra.ofBase (m : ℕ) : A →ₐ[R] jetAlgebra R A m :=
@@ -132,18 +157,6 @@ def jetAlgebra.ofBase (m : ℕ) : A →ₐ[R] jetAlgebra R A m :=
 def jetAlgebra.truncation (m : ℕ) : jetAlgebra R A m →ₐ[R] jetAlgebra R A (m + 1) :=
   sorry
 
-/-- **Comparison with Tau Ceti's Weil restriction** (README 1.2): for `A` of finite presentation,
-the jet algebra of order `m` is the Weil restriction of `R[u]/(u ^ (m + 1)) ⊗[R] A` along the
-finite free `R`-algebra `R[u]/(u ^ (m + 1))`. -/
-def jetAlgebra.weilRestrictionAlgEquiv [Algebra.FinitePresentation R A] (m : ℕ)
-    [Module.Finite R (AdjoinRoot (X ^ (m + 1) : R[X]))]
-    [Module.Projective R (AdjoinRoot (X ^ (m + 1) : R[X]))]
-    [Algebra.FinitePresentation (AdjoinRoot (X ^ (m + 1) : R[X]))
-      (AdjoinRoot (X ^ (m + 1) : R[X]) ⊗[R] A)] :
-    jetAlgebra R A m ≃ₐ[R] TauCeti.Algebra.WeilRestriction R (AdjoinRoot (X ^ (m + 1) : R[X]))
-      (AdjoinRoot (X ^ (m + 1) : R[X]) ⊗[R] A) :=
-  sorry
-
 end JetAlgebra
 
 /-! ## Layer 2: first-order jets and jet coordinates -/
@@ -151,6 +164,7 @@ end JetAlgebra
 section Differentials
 
 variable (R : Type u) (A : Type u) [CommRing R] [CommRing A] [Algebra R A]
+  [Algebra.FinitePresentation R A]
 
 /-- **First-order jets are tangent vectors** (README 2.1): `J_1(Spec A) = Spec Sym_A Ω_{A/R}`, the
 equivalence sending `f⁽⁰⁾` to `f` and `f⁽¹⁾` to `df`. -/
@@ -162,7 +176,7 @@ theorem jetAlgebra_one_equiv_symmetricAlgebra :
 
 /-- **Jets of a polynomial ring** (README 3.1): `J_m(𝔸^σ) = 𝔸^(σ × {0, …, m})`, the coordinate
 `X (i, k)` being the jet coordinate `X i⁽ᵏ⁾`. -/
-def jetAlgebraMvPolynomialEquiv (σ : Type u) (m : ℕ) :
+def jetAlgebraMvPolynomialEquiv (σ : Type u) [Finite σ] (m : ℕ) :
     jetAlgebra R (MvPolynomial σ R) m ≃ₐ[R] MvPolynomial (σ × Fin (m + 1)) R :=
   sorry
 
@@ -184,6 +198,7 @@ end Differentials
 section Smooth
 
 variable (R : Type u) (A : Type u) [CommRing R] [CommRing A] [Algebra R A]
+  [Algebra.FinitePresentation R A]
 
 /-- **Jets of a standard smooth algebra** (README 3.3): if `A` is standard smooth of relative
 dimension `d` over `R`, then `J_m` is standard smooth of relative dimension `d * (m + 1)`. -/
