@@ -442,8 +442,8 @@ movie presenting `Σ` is `χ(Σ) − |E|/2`, by §2.3.
 
 The unoriented form is not a separate theorem: the local schemata and the two-parameter analysis
 never use an orientation of `Σ`, and the published movie theorem is stated for every closed
-surface, with no orientability hypothesis and with unoriented diagrams (Carter–Rieger–Saito,
-§3.1.1 and Theorem 3.3.3, citing Carter–Saito), as is Roseman's theorem (Roseman, §1 and §2, Theorem 1). The
+surface, with no orientability hypothesis and with unoriented diagrams (Carter–Saito 1993,
+as restated in Graham, *Grid movies*, §1 and Theorem 1.7), as is Roseman's theorem (Roseman, §1 and §2, Theorem 1). The
 oriented form follows by Convention 7.
 
 *Needs:* §§2.3–2.4, 3.2, 4.1; KhovanovHomology §§7.5, 8.4–8.5; GeometricTopology §§1.7, 3.1, 3.3.
@@ -641,17 +641,18 @@ families relative to fixed germs). Used in §3.2.
 - J. S. Carter, M. Saito,
   [Reidemeister moves for surface isotopies and their interpretation as moves to movies](https://doi.org/10.1142/S0218216593000167),
   J. Knot Theory Ramifications 2 (1993), 251–284: the movie moves, obtained by slicing Roseman's
-  moves (restated as Theorem 3.3.3 of Carter–Rieger–Saito below, for embeddings in `ℝ⁴` of an
-  arbitrary closed 2-manifold).
+  moves (restated as Theorem 1.7 of Graham below, for knotted surfaces, embeddings in `ℝ⁴` of an
+  arbitrary closed surface).
 - J. S. Carter, M. Saito, *Knotted surfaces and their diagrams*, Math. Surveys Monogr. 55, Amer.
   Math. Soc. (1998): broken surface diagrams, Roseman moves and movie moves.
 - J. S. Carter, J. H. Rieger, M. Saito,
   [A combinatorial description of knotted surfaces and their isotopies](https://doi.org/10.1006/aima.1997.1618),
-  Adv. Math. 127 (1997), 1–51: §3.1.1 (knotted surfaces are embeddings of an arbitrary closed
-  2-manifold `F` in `ℝ⁴`), Theorem 3.3.3 (the movie move theorem of Carter–Saito, for such
-  surfaces), and the word presentation of knotted surfaces and their isotopies (Theorems 3.5.4
-  and 3.5.5, as cited in Baez–Langford, *Higher-dimensional algebra IV: 2-tangles*, Adv. Math.
-  180 (2003), §3.3).
+  Adv. Math. 127 (1997), 1–51: the word presentation of knotted surfaces and their isotopies
+  (Theorems 3.5.4 and 3.5.5, as cited in Baez–Langford, *Higher-dimensional algebra IV:
+  2-tangles*, Adv. Math. 180 (2003), 705–764, §3.3).
+- M. Graham, [Grid movies](https://arxiv.org/abs/1303.1831), arXiv 1303.1831: §1 (knotted
+  surfaces are embeddings in `ℝ⁴` of a possibly disconnected closed surface), Theorem 1.7 (the
+  movie move theorem of Carter–Saito 1993).
 - D. Roseman,
   [Reidemeister-type moves for surfaces in four-dimensional space](https://doi.org/10.4064/-42-1-347-380),
   in Knot theory (Warsaw, 1995), Banach Center Publ. 42 (1998), 347–380: §1 (closed manifolds,
@@ -666,15 +667,16 @@ families relative to fixed germs). Used in §3.2.
   Types I–III).
 - H. Queffelec, P. Wedrich,
   [Khovanov homology and categorification of skein modules](https://arxiv.org/abs/1806.03416),
-  Quantum Topol. 12 (2021): Definition 4.1 and Lemma 4.2 (movies of link cobordisms in
+  Quantum Topol. 12 (2021) (locators to arXiv v1): Definition 4.1 and Lemma 4.2 (movies of link cobordisms in
   `Σ × [0, 1]²` and movie moves supported over discs).
 - M. Ehrig, D. Tubbenhauer, P. Wedrich,
   [Functoriality of colored link homologies](https://arxiv.org/abs/1703.06691),
-  Proc. Lond. Math. Soc. 117 (2018): §4.1, Definitions 4.1–4.2 and Proposition 4.3 (the canopolis
+  Proc. Lond. Math. Soc. 117 (2018), 996–1040 (locators to arXiv v2): §4.1, Definitions 4.1–4.2 and Proposition 4.3 (the canopolis
   of tangle diagrams and movies, and its movie moves).
 - M. Hughes, S. Kim, M. Miller,
   [Isotopies of surfaces in 4-manifolds via banded unlink diagrams](https://arxiv.org/abs/1804.09169),
-  Geom. Topol. 24 (2020), 1519–1569: §4, Theorems 4.1 and 4.2 and their proof by Cerf theory.
+  Geom. Topol. 24 (2020), 1519–1569: §4, Theorems 4.1 and 4.3, and the proof of Theorem 4.3 through generic surfaces and
+  their isotopies (Lemmas 4.9–4.14).
 - S. Smale, Diffeomorphisms of the 2-sphere, Proc. Amer. Math. Soc. 10 (1959), 621–626.
 - F. J. Swenton, On a calculus for 2-knots and surfaces in 4-space, J. Knot Theory Ramifications
   10 (2001), 1133–1141.
