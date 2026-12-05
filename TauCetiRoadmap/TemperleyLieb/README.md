@@ -37,7 +37,7 @@ with the representations of `SL₂`, `GL₂` and `PGL₂` (Layer 8). The headlin
   Jones–Wenzl projection on `ℓ − 1` strands (Goodman–Wenzl, over `ℂ`). Over an algebraically
   closed such field, the quotient of the Karoubi envelope by it is a fusion category with simple
   objects `X_0, …, X_(ℓ−2)` and truncated Clebsch–Gordan fusion rules.
-- As corollaries of the comparison `Karoubi (Mat_ TL(K, −[2]_q)) ≌ Tilt_q(sl₂)` of
+- As corollaries of the comparison `Karoubi (Mat_ TL(K, −[2]_q)) ≌ Tilt_q(SL₂)` of
   QuantumGroupsAtRootsOfUnity at `q = ±1`, with the identification of type-1 modules at `q = 1`
   with representations of `SL₂` (ReductiveGroups): over every field the planar matchings are a
   basis of the invariant maps `V^⊗n → V^⊗m` of the standard representation of `SL₂`
@@ -46,8 +46,14 @@ with the representations of `SL₂`, `GL₂` and `PGL₂` (Layer 8). The headlin
   equivalent to the category of finite-dimensional representations of `SL₂`, the generator going
   to `V` with its determinant form, the Jones–Wenzl projections to the symmetrizers onto `Sym^n V`,
   and the fusion rules to Clebsch–Gordan. At `δ = +2` the same holds with the associator of
-  `Rep(SL₂)` twisted by the sign 3-cocycle of its centre; a determinant grading gives `Rep(GL₂)`,
-  and the even part gives `Rep(PGL₂)`.
+  `Rep(SL₂)` twisted by the sign 3-cocycle of its centre.
+- For every field `K` and every `q ∈ Kˣ`, the Karoubi envelope of the determinant-graded
+  Temperley–Lieb category at `δ = −[2]_q` (objects `(n, a)`, caps landing in an invertible
+  determinant object) is the category of tilting modules for `U_q(GL₂)`, and that of the even part
+  of `TL(K, −[2]_q)` is the category of tilting modules for `U_q(PGL₂)`: corollaries of
+  QuantumGroupsAtRootsOfUnity 10.2–10.3 for the root data of `GL₂` and `PGL₂`. At `q = 1` they are
+  the tilting modules of the algebraic groups `GL₂` and `PGL₂` over every field, and in
+  characteristic zero all of `Rep(GL₂)` and `Rep(PGL₂)`.
 
 The roadmap builds on Tau Ceti's presented Temperley–Lieb algebra, with its Jones–Wenzl projections
 and the uniqueness of its Markov trace, and on Tau Ceti's quantum integers, planar matchings and
@@ -63,8 +69,9 @@ the negligible ideal and the envelope from here. The comparison of Temperley–L
 representations of `SL₂`, uniformly in `q` through tilting modules for `U_q(sl₂)` at every
 `q ∈ Kˣ` including `q = ±1`, is QuantumGroupsAtRootsOfUnity's (its 10.2); Layer 8 derives the
 classical cases from it, with ReductiveGroups' identification of type-1 modules at `q = 1` with
-representations of `SL₂`, and Tau Ceti's algebraic-group library supplies the comodule categories
-of `SL₂`, `GL₂` and `PGL₂` with complete reducibility in characteristic zero.
+representations of `SL₂` (and of `GL₂` and `PGL₂`, for their root data), and Tau Ceti's
+algebraic-group library supplies the comodule categories of `SL₂`, `GL₂` and `PGL₂` with complete
+reducibility in characteristic zero.
 
 ## How to read the build
 
@@ -1383,19 +1390,24 @@ fusion results; Mathlib's abelian, linear and idempotent-complete categories.
 
 The comparison of Temperley–Lieb with representations of `SL₂` is made once, uniformly in `q`, by
 QuantumGroupsAtRootsOfUnity (PR 3300) 10.2: for every field `K` and every `q ∈ Kˣ`, including
-`q = ±1`, `Karoubi (Mat_ TL(K, −[2]_q)) ≌ Tilt_q(sl₂)`, the tilting modules for Lusztig's
+`q = ±1`, `Karoubi (Mat_ TL(K, −[2]_q)) ≌ Tilt_q(SL₂)`, the tilting modules for Lusztig's
 divided-power `U_q(sl₂)`. At `q = 1` (`δ = −2`) the type-1 modules over the specialization of
 Lusztig's integral form are the representations of the algebraic group `SL₂` (ReductiveGroups
 §10A.2, item 4, the ReductiveGroups extension of PR 3917), so the Karoubi envelope at `δ = −2` is
 the category of tilting `SL₂`-modules over every field, and in characteristic zero, where every
-module is tilting (QuantumGroupsAtRootsOfUnity 3.2), it is all of `Rep(SL₂)`. This layer owns the
+module is tilting (QuantumGroupsAtRootsOfUnity 3.2), it is all of `Rep(SL₂)`. QuantumGroupsAtRootsOfUnity
+works with an arbitrary root datum, and its 10.3 describes `Tilt_q(PGL₂)` as the even part of
+`Tilt_q(SL₂)` and `Tilt_q(GL₂)` by `Tilt_q(SL₂)` and the determinant; with ReductiveGroups §10A.2
+for the root data of `PGL₂` and `GL₂`, this gives `GL₂` and `PGL₂` uniformly in `q` and in every
+characteristic (§§8.10, 8.11). This layer owns the
 infrastructure that the classical statements need (§§8.1–8.3: the monoidal extension along `Mat_`
 and `Karoubi`, comodule categories as linear monoidal targets for every bialgebra, the twist by a
 monoidal involution), the explicit evaluation functor (§8.4), and derives the classical
 consequences as corollaries: the Rumer–Teller–Weyl basis of invariants in every characteristic
 (§8.5), `Rep(SL₂)` at `δ = −2` in characteristic zero (§§8.6–8.7), the symmetrizers and
-Clebsch–Gordan (§8.8), the twisted case `δ = +2` and the braidings (§8.9), and `Rep(GL₂)` and
-`Rep(PGL₂)` (§§8.10, 8.11). The case `δ = +2` is `q = −1` of the same comparison; as a monoidal
+Clebsch–Gordan (§8.8), the twisted case `δ = +2` and the braidings (§8.9), and the tilting
+modules of `U_q(GL₂)` and `U_q(PGL₂)` at every `q`, with `Rep(GL₂)` and `Rep(PGL₂)` in
+characteristic zero (§§8.10, 8.11). The case `δ = +2` is `q = −1` of the same comparison; as a monoidal
 category it is not `Rep(SL₂)` but its twist by the sign 3-cocycle of the centre (§§8.3, 8.9).
 
 Throughout this layer, `Rep(G)` for `G = SL₂, GL₂, PGL₂` is Tau Ceti's category of
@@ -1542,8 +1554,8 @@ the symmetric braiding of `TauCeti.FGComoduleCat`: `Γ(A • 𝟙 + A⁻¹ • (
 Over every field `K`, prove that the extension `Γ̃ : TLKar K (−2) ⥤ Rep(SL₂)` of `Γ` along §8.1
 is a fully faithful `K`-linear monoidal functor whose essential image is the full subcategory of
 tilting `SL₂`-modules. *Route.* QuantumGroupsAtRootsOfUnity 10.2 at `q = 1` gives the equivalence
-`Karoubi (Mat_ TL(K, −2)) ≌ Tilt_1(sl₂)`, and ReductiveGroups §10A.2, item 4, identifies
-`Rep_1(sl₂)` with `Rep(SL₂)` as `K`-linear monoidal categories, sending `Δ(1)` to `V` with
+`Karoubi (Mat_ TL(K, −2)) ≌ Tilt_1(SL₂)`, and ReductiveGroups §10A.2, item 4, identifies
+`Rep_1(SL₂)` with `Rep(SL₂)` as `K`-linear monoidal categories, sending `Δ(1)` to `V` with
 `v₀ ↦ e₀`, `Fv₀ ↦ e₁`; tilting objects correspond (Weyl and good filtrations are defined by the
 same highest-weight data on both sides, QuantumGroupsAtRootsOfUnity 8.2). The composite sends the
 generator to `V`, the cup to `−η` and the cap to `−ω` (QuantumGroupsAtRootsOfUnity 10.2, Checks),
@@ -1602,7 +1614,8 @@ QuantumGroupsAtRootsOfUnity 3.2 at `q = 1` (`ℓ = ∞`), transported along Redu
 equivalently the linear reductivity of `SL₂`
 (`TauCeti.SpecialLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`). Hence, by
 §8.5, every object `W` of `Rep(SL₂)` is a direct summand of a finite biproduct of tensor powers
-`V^⊗n`; the same holds for `GL₂` with the determinant powers `D_a` of §8.10. *Needs:* §8.5;
+`V^⊗n`. The same holds for `GL₂` and `PGL₂`, by QuantumGroupsAtRootsOfUnity 3.2 for their root data
+(§§8.10, 8.11). *Needs:* §8.5;
 QuantumGroupsAtRootsOfUnity 3.2; Tau Ceti
 `TauCeti.SpecialLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`.
 
@@ -1674,7 +1687,7 @@ characteristic zero, a `K`-linear monoidal equivalence `TLKar K 2 ≌ Rep(SL₂)
 of the planar matchings are `±` those of §8.5, so they are again a basis of
 `Hom_SL₂(V^⊗n, V^⊗m)` (the hom-spaces of the twisted category are those of `Rep(SL₂)`). This is
 QuantumGroupsAtRootsOfUnity 10.2 at `q = −1` (`δ = −[2]_(−1) = 2`), which identifies
-`TLKar K 2` with `Tilt_(−1)(sl₂)`; that roadmap's sign comparison (its 1.6) gives the same
+`TLKar K 2` with `Tilt_(−1)(SL₂)`; that roadmap's sign comparison (its 1.6) gives the same
 underlying `K`-linear category as at `q = 1`, and the twist `^z` is the difference of the monoidal
 structures.
 If `K` contains `i` with `i² = −1`, prove that the Kauffman braiding (§3.5) of `TL(K, 2)` at `A = i`
@@ -1704,75 +1717,122 @@ the conjugated action `g ↦ J_n g^⊗n J_n` of `SL₂(K)`. *Needs:* §§3.5, 3.
 
 ### 8.10 `GL₂` and the determinant
 
-Define the determinant-graded Temperley–Lieb category, which we call TLDetCat K: objects
-`(n, a) ∈ ℕ × ℤ` (a one-field structure), `Hom((n, a), (m, b))` equal to `TL(K, −2)(of n, of m)` when
-`n + 2a = m + 2b` and to `0` otherwise, composition and juxtaposition `(n, a) ⊗ (m, b) =
-(n + m, a + b)` those of `TL(K, −2)`, with its `Preadditive`, `Linear K`, `MonoidalPreadditive` and
-`MonoidalLinear K` instances. Here a cap `(2, a) → (0, a + 1)` lands in the determinant line. In `Rep(GL₂)` let `D_a` be the one-dimensional comodule
-of the group-like element `detᵃ` (Tau Ceti's `TauCeti.Comodule.ofGroupLike` with
-`TauCeti.GeneralLinear.determinantGroupLike`), so `D_a ⊗ D_b ≅ D_(a+b)`. Prove,
-over a field `K` of characteristic zero: restriction to `SL₂` (corestriction along
+For a commutative ring `R` and `δ ∈ R`, define the determinant-graded Temperley–Lieb category,
+which we call TLDetCat R δ: objects `(n, a) ∈ ℕ × ℤ` (a one-field structure),
+`Hom((n, a), (m, b))` equal to `TL(R, δ)(of n, of m)` when `n + 2a = m + 2b` and to `0` otherwise,
+composition and juxtaposition `(n, a) ⊗ (m, b) = (n + m, a + b)` those of `TL(R, δ)`, with its
+`Preadditive`, `Linear R`, `MonoidalPreadditive` and `MonoidalLinear R` instances. A cap
+`(2, a) → (0, a + 1)` lands in the determinant line; `(0, 1)` is invertible with inverse `(0, −1)`,
+its endomorphisms are `R`, and a closed circle on any `(n, a)` still evaluates to `δ`: the grading
+records where caps and cups end, not the value of a loop. The functor `of n ↦ (n, 0)` is faithful
+but not full (it misses the caps).
+
+**Every `q`.** Over every field `K` and for every `q ∈ Kˣ`, including `q = ±1`, prove that
+`Karoubi (Mat_ (TLDetCat K (−[2]_q))) ≌ Tilt_q(GL₂)` as `K`-linear monoidal categories, sending
+`(n, a)` to `V^⊗n ⊗ D^⊗a`, where `V = Δ(ε₁)` and `D = Δ(ε₁ + ε₂)` is the invertible determinant
+module. *Route.* QuantumGroupsAtRootsOfUnity 10.3 identifies `Tilt_q(GL₂)` with the
+parity-matched `ℤ`-graded objects of `Tilt_q(SL₂)`, `V` being `Δ(ω)` in degree `1` and `D` the unit
+in degree `2`, so that `Hom(V^⊗n ⊗ D^⊗a, V^⊗m ⊗ D^⊗b)` is `Hom_(SL₂)(Δ(ω)^⊗n, Δ(ω)^⊗m)` when
+`n + 2a = m + 2b` and `0` otherwise, with the cup and cap of its 10.2 becoming `D → V ⊗ V` and
+`V ⊗ V → D`. The functor is defined on diagrams by 10.2's functor, with the determinant lines
+inserted (TLDetCat is graded exactly as these Hom spaces are), it is fully faithful by 10.2, and
+every indecomposable tilting `GL₂`-module `T(a, b)` is a summand of `V^⊗(a−b) ⊗ D^⊗b` (10.3), so
+§8.1's recognition criterion applies.
+
+**`q = 1`, every field.** In `Rep(GL₂)` let `D_a` be the one-dimensional comodule of the
+group-like element `detᵃ` (Tau Ceti's `TauCeti.Comodule.ofGroupLike` with
+`TauCeti.GeneralLinear.determinantGroupLike`), so `D_a ⊗ D_b ≅ D_(a+b)`. Over every commutative
+ring `R`, `ω : V ⊗ V → D_1` and `η : D_1 → V ⊗ V` (§8.4's pair, for the standard comodule of `GL₂`)
+are `GL₂`-maps, since `ω` is `det`-equivariant. Define `Ψ : TLDetCat R (−2) ⥤ Rep(GL₂)`,
+`(n, a) ↦ V^⊗n ⊗ D_a`, sending a diagram to `Γ` of it with each cap read as `ω` into `D_1` and each
+cup as `η` out of `D_1`, the determinant lines combined by `D_a ⊗ D_b ≅ D_(a+b)`; it is `R`-linear
+and strong monoidal, and its composite with restriction to `SL₂` (corestriction along
 `TauCeti.SpecialLinear.coordinateMap K 2` by `TauCeti.FGComoduleCat.corestrict`, under which every
-`D_a` becomes `𝟙`) gives a linear isomorphism
-`Hom_GL₂(V^⊗n ⊗ D_a, V^⊗m ⊗ D_b) ≃ Hom_SL₂(V^⊗n, V^⊗m)` when `n + 2a = m + 2b`, and the left side is
-`0` otherwise (the scalar point `t · 1` acts by `t^(n+2a)` and `t^(m+2b)`, and `K` is infinite).
-More generally, a linear map between `GL₂`-comodules on which the scalar points act by the same
-character `t ↦ t^c` is a `GL₂`-map as soon as it is an `SL₂`-map: over `K̄`,
-`GL₂(K̄) = SL₂(K̄) · K̄ˣ`, the points of `GL₂` separate `O(GL₂)`
-(`TauCeti.GeneralLinear.eq_of_forall_generalLinearToPoint_apply_eq`), and the comodule condition
-descends along `K → K̄`.
-Surjectivity: `ω : V ⊗ V → D_1` and `η : D_1 → V ⊗ V` are `GL₂`-maps, so each diagram has a
-`GL₂`-equivariant form restricting to `Γ` of it. Define `Ψ : TLDetCat K ⥤ Rep(GL₂)`,
-`(n, a) ↦ V^⊗n ⊗ D_a`, sending a diagram to the unique `GL₂`-map restricting to its image under
-`Γ`; it is monoidal and fully faithful because restriction is faithful and monoidal (§8.2) and by
-§8.5, and the Hom statements hold over every infinite field. Essential surjectivity, in
-characteristic zero: split an object `W` of `Rep(GL₂)` by the characters `t ↦ t^c` of the scalar
-points; on the summand `W_c`, the restriction to `SL₂` is a summand of a biproduct of `V^⊗n` with
-`n ≡ c (mod 2)` (§8.6, and §8.2's parity: `z` acts on `W_c` by `(−1)^c`), and by the previous
-paragraph its inclusion and projection maps are `GL₂`-maps between `W_c` and the corresponding
-biproduct of the `V^⊗n ⊗ D_((c−n)/2)`. With §8.1, `Ψ` extends to a `K`-linear monoidal equivalence
-`Karoubi (Mat_ (TLDetCat K)) ≌ Rep(GL₂)`. *Needs:* §§8.1, 8.2, 8.5, 8.6; Tau Ceti
-`TauCeti.GeneralLinear.eq_of_forall_generalLinearToPoint_apply_eq`,
-`TauCeti.GeneralLinear.standardComodule`, `TauCeti.GeneralLinear.determinantGroupLike`,
-`TauCeti.Comodule.ofGroupLike`, `TauCeti.SpecialLinear.coordinateMap`,
-`TauCeti.FGComoduleCat.corestrict`,
+`D_a` becomes `𝟙`) is `Γ` on each graded piece. Over every field `K`, prove that the extension
+`Ψ̃ : Karoubi (Mat_ (TLDetCat K (−2))) ⥤ Rep(GL₂)` along §8.1 is fully faithful with essential image
+the tilting `GL₂`-modules. *Route.* ReductiveGroups §10A.2, item 4, for the root datum of `GL₂`
+identifies `Tilt_1(GL₂)` with the tilting `GL₂`-modules, `V` with the standard comodule and `D` with
+`D_1`; composed with the previous paragraph at `q = 1` this is `Ψ̃` precomposed with the
+automorphism `(cup, cap) ↦ (−cup, −cap)`, as in §8.5.
+
+Corollaries, over every field `K`:
+
+- **Rumer–Teller–Weyl for `GL₂`.** The images of the planar matchings of `n + m` points are a basis
+  of `Hom_GL₂(V^⊗n ⊗ D_a, V^⊗m ⊗ D_b)` when `n + 2a = m + 2b`, and this space is `0` otherwise.
+- In characteristic zero every `GL₂`-module is tilting (QuantumGroupsAtRootsOfUnity 3.2 for the
+  root datum of `GL₂`, equivalently
+  `TauCeti.GeneralLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`), so `Ψ̃` is a
+  `K`-linear monoidal equivalence `Karoubi (Mat_ (TLDetCat K (−2))) ≌ Rep(GL₂)`, and the simple
+  objects are the `Sym^k V ⊗ D_a`.
+- At `δ = +2` (`q = −1`), TLDetCat K 2 is isomorphic to the twist of TLDetCat K (−2) by the parity
+  of `n` (§8.3, which applies verbatim to the graded category), and its envelope is
+  `Tilt_(−1)(GL₂)` (the first paragraph at `q = −1`).
+
+*Needs:* §§3.1a, 8.1, 8.2, 8.3, 8.4, 8.5; QuantumGroupsAtRootsOfUnity 3.2, 10.2 and 10.3;
+ReductiveGroups §10A.2; Tau Ceti `TauCeti.GeneralLinear.standardComodule`,
+`TauCeti.GeneralLinear.determinantGroupLike`, `TauCeti.Comodule.ofGroupLike`,
+`TauCeti.SpecialLinear.coordinateMap`, `TauCeti.FGComoduleCat.corestrict`,
 `TauCeti.GeneralLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`.
 
 **Checks.**
 
-- `Hom((2, 0), (0, 0)) = 0` in TLDetCat K, matching `Hom_GL₂(V ⊗ V, 𝟙) = 0` (`ω` is
+- `Hom((2, 0), (0, 0)) = 0` in TLDetCat K δ, matching `Hom_GL₂(V ⊗ V, 𝟙) = 0` (`ω` is
   `det`-equivariant, not invariant), while `Hom((2, 0), (0, 1))` is spanned by the cap.
-- The simple objects are `Sym^k V ⊗ D_a`, `k ∈ ℕ`, `a ∈ ℤ`, and `Sym^k V ⊗ D_a` and
-  `Sym^k V ⊗ D_b` restrict to the same `SL₂`-module: restriction is not injective on objects, which
-  is why the grading by `a` is kept in the objects.
+- The simple objects in characteristic zero are `Sym^k V ⊗ D_a`, `k ∈ ℕ`, `a ∈ ℤ`, and
+  `Sym^k V ⊗ D_a` and `Sym^k V ⊗ D_b` restrict to the same `SL₂`-module: restriction is not
+  injective on objects, which is why the grading by `a` is kept in the objects.
+- In characteristic `2`, `V ⊗ V` is the indecomposable tilting `GL₂`-module `T(1, 0)^⊗2 = T(2, 0)`,
+  with `Hom(V ⊗ V, V ⊗ V)` two-dimensional (§8.5's Check, in degree `2`), and it is not
+  `Sym² V ⊞ D_1`.
 
 ### 8.11 `PGL₂` and the even part
 
 Let `TL(K, δ)_even` be the full subcategory (Mathlib's `ObjectProperty.FullSubcategory`) of
-`TL(K, δ)` on the objects `of n` with `n` even, a monoidal subcategory. Over a field `K` of
-characteristic zero, prove `Karoubi (Mat_ (TL(K, −2)_even)) ≌ Rep(PGL₂)` as `K`-linear monoidal
-categories, and the same for `δ = 2` through the isomorphism of even parts of §8.9. *Route.*
-Restriction along `TauCeti.SpecialLinear.conjugationMap 2 K : O(PGL₂) → O(SL₂)`
-(`TauCeti.FGComoduleCat.corestrict`) is fully faithful and monoidal (§8.2), because the map is injective
-(`TauCeti.SpecialLinear.injective_conjugationMap`) and `K` is a field. Its essential image contains
-`V^⊗2k`: the image of `conjugationMap` contains all products of two matrix coefficients of `V` (the
-coordinates of `g ⊗ (g⁻¹)ᵀ`, with the antipode of `SL₂` permuting the coefficients up to sign), and
-these are the matrix coefficients of `V ⊗ V`. On every restricted object `z = 1` (the point `−1`
-maps to the identity of `PGL₂`), so by §§8.2 and 8.6 the restriction of every object of `Rep(PGL₂)` is a
-summand of a biproduct of even tensor powers `V^⊗2k`. Choosing preimages of the `V^⊗2k`, the
-restriction of `Γ` to `TL(K, −2)_even` factors through restriction as a fully faithful monoidal
-functor `TL(K, −2)_even ⥤ Rep(PGL₂)` (§8.5), and §8.1 applies. *Needs:* §§8.1, 8.2,
-8.5, 8.6, 8.9; Tau Ceti `TauCeti.SpecialLinear.conjugationMap`,
-`TauCeti.SpecialLinear.injective_conjugationMap`, `TauCeti.FGComoduleCat.corestrict`,
+`TL(K, δ)` on the objects `of n` with `n` even, a monoidal subcategory.
+
+**Every `q`.** Over every field `K` and for every `q ∈ Kˣ`,
+`Karoubi (Mat_ (TL(K, −[2]_q)_even)) ≌ Tilt_q(PGL₂)` as `K`-linear monoidal categories: this is
+QuantumGroupsAtRootsOfUnity 10.3 (the restriction of its 10.2 to even objects, `Rep_q(PGL₂)` being
+the modules of `Rep_q(SL₂)` with even weights), consumed as stated.
+
+**`q = 1`, every field.** Prove that the restriction of `Γ` to `TL(K, −2)_even` factors, up to
+isomorphism, through restriction along `TauCeti.SpecialLinear.conjugationMap 2 K : O(PGL₂) → O(SL₂)`
+as a fully faithful monoidal functor `TL(K, −2)_even ⥤ Rep(PGL₂)`, whose extension along §8.1 has
+essential image the tilting `PGL₂`-modules. *Route.* Restriction along `conjugationMap`
+(`TauCeti.FGComoduleCat.corestrict`) is fully faithful and monoidal (§8.2), because the map is
+injective (`TauCeti.SpecialLinear.injective_conjugationMap`) and `K` is a field. Its essential
+image contains `V^⊗2k`: the image of `conjugationMap` contains all products of two matrix
+coefficients of `V` (the coordinates of `g ⊗ (g⁻¹)ᵀ`, with the antipode of `SL₂` permuting the
+coefficients up to sign), and these are the matrix coefficients of `V ⊗ V`. Choosing preimages of
+the `V^⊗2k`, the restriction of `Γ` factors as claimed, fully faithfully by §8.5. Its essential
+image is identified by ReductiveGroups §10A.2, item 4, for the root datum of `PGL₂`, with the
+previous paragraph at `q = 1`: both are the identity on `X`-graded vector spaces and divided-power
+actions, so the tilting `PGL₂`-modules are the summands of biproducts of the `V^⊗2k`.
+
+Corollaries, over every field `K`: the planar matchings of `2j + 2k` points are a basis of
+`Hom_PGL₂(V^⊗2j, V^⊗2k)`; and in characteristic zero, where every `PGL₂`-module is tilting
+(QuantumGroupsAtRootsOfUnity 3.2 for the root datum of `PGL₂`, equivalently
+`TauCeti.ProjectiveGeneralLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`),
+`Karoubi (Mat_ (TL(K, −2)_even)) ≌ Rep(PGL₂)` as `K`-linear monoidal categories. The same holds for
+`δ = 2` through the isomorphism of even parts of §8.9, which is also `q = −1` of the first
+paragraph.
+
+*Needs:* §§8.1, 8.2, 8.5, 8.9; QuantumGroupsAtRootsOfUnity 3.2 and 10.3; ReductiveGroups §10A.2;
+Tau Ceti `TauCeti.SpecialLinear.conjugationMap`, `TauCeti.SpecialLinear.injective_conjugationMap`,
+`TauCeti.FGComoduleCat.corestrict`,
 `TauCeti.ProjectiveGeneralLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`;
 Mathlib `ObjectProperty.FullSubcategory`.
 
 **Checks.**
 
-- The simple objects of `Rep(PGL₂)` are the `Sym^(2k) V`, of odd dimension `2k + 1`: the
-  adjoint representation is `Sym² V`, and `V` itself is not a `PGL₂`-representation (`z_V = −1`).
+- The simple objects of `Rep(PGL₂)` in characteristic zero are the `Sym^(2k) V`, of odd dimension
+  `2k + 1`: the adjoint representation is `Sym² V`, and `V` itself is not a `PGL₂`-representation
+  (`z_V = −1`).
 - The even part of `TL(K, −2)` contains no diagram with an odd number of boundary points, and its
   envelope contains `X_(2k)` only: `X_1` is not an object of `Karoubi (Mat_ (TL(K, −2)_even))`.
+- In characteristic `2` the `PGL₂`-module `V ⊗ V` is the indecomposable tilting module `T(2)`, not
+  simple, and the binary quadratic forms, a `PGL₂`-module (even weights), are `∇(2)` and not
+  tilting (§8.5's Checks), so they are not in the essential image.
 
 ### Examples
 
@@ -1783,11 +1843,12 @@ Mathlib `ObjectProperty.FullSubcategory`.
 ### Dependencies
 
 Layers 3–7 (§§3.1a, 3.4–3.6, 4.2, 7.1, 7.4 in particular); TemperleyLiebOperatorAlgebras §2.1;
-QuantumGroupsAtRootsOfUnity (PR 3300) 3.2, 8.2 and 10.2 at `q = ±1`, with its 1.6; ReductiveGroups
-§10A.2 (PR 3917); Tau Ceti's comodule categories, the coordinate Hopf algebras of `SL₂`, `GL₂` and
-`PGL₂` with their standard comodules, linear reductivity in characteristic zero, binary forms,
-`GL_n` point separation and the spin model; Mathlib's `Mat_`, `Karoubi`, algebraic closures and
-special linear groups.
+QuantumGroupsAtRootsOfUnity (PR 3300) 3.2, 8.2 and 10.2 at `q = ±1`, with its 1.6, and 10.3 at
+every `q` for the root data of `GL₂` and `PGL₂`; ReductiveGroups §10A.2 (PR 3917) for the root data
+of `SL₂`, `GL₂` and `PGL₂`; Tau Ceti's comodule categories, the coordinate Hopf algebras of `SL₂`,
+`GL₂` and `PGL₂` with their standard comodules, linear reductivity in characteristic zero, binary
+forms, `GL_n` point separation and the spin model; Mathlib's `Mat_`, `Karoubi` and special linear
+groups.
 
 ## Downstream consumers
 
@@ -1839,12 +1900,16 @@ along `Mat_` and `Karoubi` and the twist by a monoidal involution (§§8.1, 8.3,
 `R`-linear monoidal structure on Tau Ceti's comodule categories, the strong monoidal structures on
 their forgetful functor to `ModuleCat R` and on corestriction along bialgebra maps (for every
 bialgebra, commutative or not), and the central involution of `Rep(SL₂)` (§8.2), the evaluation
-functor into `Rep(SL₂)` (§8.4), and the classical corollaries of QuantumGroupsAtRootsOfUnity 10.2 at
-`q = ±1`: the Rumer–Teller–Weyl basis in every characteristic, the equivalence with tilting
-`SL₂`-modules, and, in characteristic zero, the equivalences with `Rep(SL₂)`, its twist,
-`Rep(GL₂)` and `Rep(PGL₂)`, the symmetrizers and Clebsch–Gordan. The comparison itself, at every
-`q`, is QuantumGroupsAtRootsOfUnity's, and the identification of type-1 modules at `q = 1` with
-representations of `SL₂` is ReductiveGroups'. Suggested homes: the Temperley–Lieb-specific material beside Tau
+functor into `Rep(SL₂)` (§8.4), the determinant-graded Temperley–Lieb category (§8.10), and the
+corollaries of QuantumGroupsAtRootsOfUnity 10.2 and 10.3: the Rumer–Teller–Weyl basis in every
+characteristic, for `SL₂`, `GL₂` and `PGL₂`; the equivalences of the Karoubi envelopes of the
+determinant-graded category and of the even part with the tilting modules of `U_q(GL₂)` and
+`U_q(PGL₂)` at every `q ∈ Kˣ`; the equivalences with tilting `SL₂`-, `GL₂`- and `PGL₂`-modules over
+every field; and, in characteristic zero, the equivalences with `Rep(SL₂)`, its twist, `Rep(GL₂)`
+and `Rep(PGL₂)`, the symmetrizers and Clebsch–Gordan. The comparisons themselves, at every `q`
+and for every root datum, are QuantumGroupsAtRootsOfUnity's, and the identification of type-1
+modules at `q = 1` with representations of the split reductive group of the root datum is
+ReductiveGroups'. Suggested homes: the Temperley–Lieb-specific material beside Tau
 Ceti's `TauCeti/Combinatorics/PlanarMatching/` and `TauCeti/Algebra/TemperleyLieb/`, with the
 categories under `TauCeti/TemperleyLieb/` (`Category/`, `Algebra/`, `Cell/`, `JonesWenzl/`,
 `Karoubi/`); the reusable infrastructure in `TauCeti/CategoryTheory/Monoidal/Presentation/`,
@@ -1921,8 +1986,9 @@ the linear category it is about.
   [TemperleyLiebOperatorAlgebras](../TemperleyLiebOperatorAlgebras/README.md).
 - **Tilting modules.** The equivalence of `Karoubi (Mat_ TL(k, −[2]_q))` with tilting modules for
   `U_q(sl₂)`, over every field and at every `q ∈ kˣ` including `q = ±1`, is
-  QuantumGroupsAtRootsOfUnity's (its 10.2), which consumes Layers 3 and 7 here; at `q = 1` in
-  characteristic `p` it is the category of tilting modules for the algebraic group `SL₂`. Layer 8
+  QuantumGroupsAtRootsOfUnity's (its 10.2, with the `PGL₂` and `GL₂` descriptions of its 10.3),
+  which consumes Layers 3 and 7 here; at `q = 1` in characteristic `p` it is the category of
+  tilting modules for the algebraic group `SL₂`. Layer 8
   records the classical corollaries; the structure of the tilting modules in characteristic `p`
   (their characters, Donkin's tensor product theorem, the multiplicities in `V^⊗n`) belongs to the
   modular theory above.
@@ -1957,7 +2023,7 @@ the linear category it is about.
 - `IsSemisimpleRing`, `IsSimpleModule`, `TwoSidedIdeal`, `LinearMap.BilinForm` with its
   nondegeneracy API, `StarRing`, `Module.Basis`, `Module.finrank` (with
   `Module.finrank_subsingleton`), `Matrix.det`, `SimpleGraph`, `IsLocalRing`, `Module.Free`,
-  `Subalgebra.centralizer`, `Matrix.SpecialLinearGroup`, `AlgebraicClosure`.
+  `Subalgebra.centralizer`, `Matrix.SpecialLinearGroup`.
 
 Each is used as Mathlib states it; nothing further is assumed.
 
@@ -2100,21 +2166,32 @@ All of the following are proved at the pin. Paths are under `TauCeti/`.
 
 ### From QuantumGroupsAtRootsOfUnity (PR 3300)
 
+That roadmap works with an arbitrary root datum of finite type; `Rep_q(G)` and `Tilt_q(G)` below
+are its categories for the root data of `G = SL₂, GL₂, PGL₂`.
+
 - 10.2: for every field `k` and every `q ∈ kˣ`, including `q = ±1`, the `k`-linear monoidal
-  functor `TL(k, −[2]_q) ⥤ Tilt_q(sl₂)` sending the generator to `Δ(1)`, the cup to
+  functor `TL(k, −[2]_q) ⥤ Tilt_q(SL₂)` sending the generator to `Δ(1)`, the cup to
   `v₀ ⊗ v₁ − q v₁ ⊗ v₀` and the cap to `v₀ ⊗ v₁ ↦ −q⁻¹`, `v₁ ⊗ v₀ ↦ 1`, and its extension to a
-  monoidal equivalence `Karoubi (Mat_ TL(k, −[2]_q)) ≌ Tilt_q(sl₂)`. Consumed at `q = 1` in §8.5
-  and at `q = −1` in §8.9.
-- 3.2 and 8.3: at `q = ±1` in characteristic zero, `Rep_q(sl₂)` is semisimple and every object is
-  tilting (§8.6). 8.2: tilting modules at `q = 1` are the tilting modules of `SL₂` (§8.5).
-- 1.6: the sign comparison `Rep_(−q)(g) ≌ Rep_q(g)` as `k`-linear categories (§8.9).
+  monoidal equivalence `Karoubi (Mat_ TL(k, −[2]_q)) ≌ Tilt_q(SL₂)`. Consumed at `q = 1` in §8.5,
+  at `q = −1` in §8.9, and at every `q` in §8.10.
+- 10.3: for every field `k` and every `q ∈ kˣ`, `Karoubi (Mat_ TL(k, −[2]_q)_even) ≌ Tilt_q(PGL₂)`
+  (§8.11); and `Tilt_q(GL₂)` is the category of parity-matched `ℤ`-graded objects of `Tilt_q(SL₂)`,
+  with `V = Δ(ε₁)` the standard module in degree `1` and the invertible determinant `D` in degree
+  `2`, so that `Hom(V^⊗n ⊗ D^⊗a, V^⊗m ⊗ D^⊗b)` is `Hom_(SL₂)(Δ(1)^⊗n, Δ(1)^⊗m)` when
+  `n + 2a = m + 2b` and `0` otherwise, the cup and cap becoming `D → V ⊗ V` and `V ⊗ V → D`, and
+  every indecomposable tilting module is a summand of some `V^⊗n ⊗ D^⊗a` (§8.10).
+- 3.2 and 8.3: at `q = ±1` in characteristic zero, `Rep_q(G)` is semisimple and every object is
+  tilting, for each of the three root data (§§8.6, 8.10, 8.11). 8.2: tilting modules at `q = 1`
+  are the tilting modules of the algebraic group (§8.5).
+- 1.6: the sign comparison `Rep_(−q)(G) ≌ Rep_q(G)` as `k`-linear categories (§8.9).
 
 ### From ReductiveGroups extension (PR 3917)
 
-- §10A.2, item 4: for split simply connected `G` over a field `k`, the finite-dimensional type-1
-  modules over `k ⊗_(A, v↦1) U_A` form a category equivalent, as a `k`-linear monoidal category
-  compatible with the forgetful functors and duals, to `TauCeti.FGComoduleCat k O(G)`; for
-  `G = SL₂` it sends `Δ(1)` to the standard comodule `V`. Consumed in §8.5.
+- §10A.2, item 4: for the split connected reductive group `G` of any root datum over a field `k`,
+  the finite-dimensional type-1 modules over `k ⊗_(A, v↦1) U_A` form a category equivalent, as a
+  `k`-linear, rigid, symmetric monoidal category compatible with the forgetful functors and duals,
+  to `TauCeti.FGComoduleCat k O(G)`. For `G = SL₂` it sends `Δ(1)` to the standard comodule `V`;
+  for `GL₂` it sends `Δ(ε₁)` to `V` and `Δ(ε₁ + ε₂)` to `D_1`. Consumed in §§8.5, 8.10 and 8.11.
 
 ### From TauCetiRoadmap.PivotalSpherical
 

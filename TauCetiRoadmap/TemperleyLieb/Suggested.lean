@@ -50,12 +50,13 @@ Headline theorems of the README that are not statable at the pins, with the miss
   fusion quotients (Layer 7): no linear Temperley–Lieb category, hence no envelope of it, and no
   rigid structure on Tau Ceti's quotient `TauCeti.MonoidalQuotient`;
 * the monoidal equivalences of the Karoubi envelope at `δ = −2` with tilting `SL₂`-modules (and,
-  in characteristic zero, with `Rep(SL₂)`), at `δ = +2` with the twisted `Rep(SL₂)`, of the
-  determinant-graded category with `Rep(GL₂)` and of the even part with `Rep(PGL₂)` (Layer 8):
-  no linear Temperley–Lieb category, no `Linear` instance on Tau Ceti's comodule categories
-  `TauCeti.FGComoduleCat`, no monoidal extension of functors along `Mat_` and `Karoubi`, and no
-  divided-power quantum group `U_q(sl₂)` for the comparison of QuantumGroupsAtRootsOfUnity 10.2
-  from which they are derived.
+  in characteristic zero, with `Rep(SL₂)`), at `δ = +2` with the twisted `Rep(SL₂)`, and, at every
+  `q`, of the determinant-graded category with tilting `U_q(GL₂)`-modules and of the even part with
+  tilting `U_q(PGL₂)`-modules, with their `q = 1` forms for the algebraic groups `GL₂` and `PGL₂`
+  (Layer 8): no linear Temperley–Lieb category, no `Linear` instance on Tau Ceti's comodule
+  categories `TauCeti.FGComoduleCat`, no monoidal extension of functors along `Mat_` and
+  `Karoubi`, and no divided-power quantum group of a root datum for the comparisons of
+  QuantumGroupsAtRootsOfUnity 10.2–10.3 from which they are derived.
 
 The Layer 8 statements below are stated on Tau Ceti's spin model
 `TauCeti.TemperleyLieb.spinRep` at `q = 1`, which is the evaluation representation at `δ = −2` on
