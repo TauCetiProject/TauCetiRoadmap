@@ -54,7 +54,8 @@ The headline theorems are these.
   `q γ + q⁻¹ γ⁻¹`, and for the annulus it is `AKh`. Cobordisms in `(F × I) × I`, relative to
   `∂F`, are presented by movies of diagrams on `F`, and two movies present isotopic cobordisms
   exactly when they are related by the Carter–Saito movie moves in discs of `F`, distant
-  interchanges and homotopies of isotopies of `F`.
+  interchanges and homotopies of isotopies of `F`; this is the relative movie theorem of the
+  KnottedSurfaceMovies roadmap, recorded here for the surfaces on which the theory lives.
 - *Links in `S¹ × S²`* (Rozansky, Willis). If a link `L ⊂ S¹ × S²` meets a sphere `pt × S²` in `2n`
   points, the Khovanov homologies of the closures in `S³` of `T Δ^(2k)`, where `T` is the cut-open
   tangle and `Δ²` the positive full twist on `2n` strands, normalized by the crossings of `T` only,
@@ -75,7 +76,8 @@ Temperley–Lieb evaluation representation and the affine diagrams that the esse
 calculus realizes. The KhovanovArcAlgebras roadmap supplies the arc algebras `Hⁿ`, the tangle
 bimodules and their Hochschild homology, consumed in the `S¹ × S²` layer and in the derived trace.
 The Gl2LinkHomologyFunctoriality roadmap supplies the tangle diagrams with labelled components on
-which the annular closure is defined. The LocalizationOfDGCategories roadmap supplies the two-sided
+which the annular closure is defined, and the KnottedSurfaceMovies roadmap diagrams on surfaces,
+the Reidemeister theorem in `F × I` and the movie theorem for cobordisms in `(F × I) × I`. The LocalizationOfDGCategories roadmap supplies the two-sided
 bar constructions from which the derived traces are built.
 
 Layer 1 defines annular diagrams as annular closures of tangle diagrams, with their essential
@@ -84,8 +86,8 @@ the annular filtration, the annular complex and its homology, and proves invaria
 sequence, the Euler characteristic and the braid computations. Layer 4 constructs the `sl₂` action
 and the Schur–Weyl comparison. Layer 5 develops horizontal traces and their derived versions, the
 annular Bar-Natan category, the quantum annular invariant and the Hochschild comparison for
-Khovanov–Seidel complexes. Layer 6 treats links in thickened surfaces and the movie presentation of
-cobordisms between them, and Layer 7 links in `S¹ × S²` and `#^r(S¹ × S²)`.
+Khovanov–Seidel complexes. Layer 6 treats links in thickened surfaces and records the movie
+presentation of cobordisms between them, and Layer 7 links in `S¹ × S²` and `#^r(S¹ × S²)`.
 
 ## How to read the build
 
@@ -96,8 +98,8 @@ Layer 3, Foams Layers 3–4 and 7, and for its last section ZigzagPreprojective 
 needs only §5.1 for the general theory, LocalizationOfDGCategories Layer 6, and, for the
 comparison with arc algebras, Foams Layer 5 and KhovanovArcAlgebras Layers 6–7. Layer 6
 generalizes Layers 1–3 from the annulus to an arbitrary compact oriented surface; it is placed
-after them because its proofs reuse theirs. Its §6.4 needs in addition KhovanovHomology Layer 7
-and the movie theorems of Gl2LinkHomologyFunctoriality and SurfacesInFourManifolds. Layer 7 needs Layers 1–3 and, for its Hochschild
+after them because its proofs reuse theirs. Its diagrams, Reidemeister theorem and movie theorem (§§6.1, 6.3,
+6.4) are those of the KnottedSurfaceMovies roadmap. Layer 7 needs Layers 1–3 and, for its Hochschild
 description, the KhovanovArcAlgebras roadmap. Each subsection's *Needs:* line lists its inputs.
 
 ## Conventions
@@ -958,12 +960,13 @@ Throughout, `F` is a compact connected oriented smooth surface, possibly with bo
 
 ### 6.1 Diagrams on surfaces and their resolution circles
 
-A *diagram on `F`* is a generic smooth immersion of a finite oriented family of circles into the
-interior of `F` with transverse double points carrying over/under data, realized by a finite
-polygonal model in charts as in KhovanovHomology §§1.6 and 8.1. Construct its PD-code: crossings,
-arcs and the cyclic order at each crossing given by the orientation of `F`. This PD-code need not be
-planar: its ribbon surface (the surface of `TauCeti.PDCode.toPermutationTriple`) maps to a regular
-neighbourhood of the diagram in `F`. Construct the resolution circles of a state as embedded closed
+A *diagram on `F`* is a diagram on `F` rel `∅` in the sense of KnottedSurfaceMovies §3.1: a
+generic smooth immersion of a finite oriented family of circles into the interior of `F` with
+transverse double points carrying over/under data, with its PD-code (the cyclic order at each
+crossing given by the orientation of `F`) and its lift to a link in `F × I`. This PD-code need not
+be planar: its ribbon surface (the surface of `TauCeti.PDCode.toPermutationTriple`) maps to a
+regular neighbourhood of the diagram in `F` (KnottedSurfaceMovies §3.1). Construct the resolution
+circles of a state as embedded closed
 curves in `F` and compare them with `TauCeti.PDCode.ResolvedCircle` of the PD-code. Classify each
 circle as *trivial* (bounding a disc in `F`) or *essential*, and attach to an essential circle its
 unoriented free homotopy class: a nontrivial conjugacy class of `π₁(F)` up to inversion. Prove that
@@ -972,7 +975,7 @@ which a single circle is changed into a single circle, which occur exactly when 
 nonplanar at that crossing (KhovanovHomology §1.5, first Check), and prove the analogue of the
 table of §1.3 for merges and splits of essential circles of given classes.
 
-*Needs:* §1.3; KhovanovHomology §§1.5–1.6, 8.1–8.2; GeometricTopology §1.7 (compact surfaces);
+*Needs:* §1.3; KnottedSurfaceMovies §3.1; KhovanovHomology §1.5; GeometricTopology §1.7 (compact surfaces);
 AlgebraicTopology Layer 1 (fundamental groups); Tau Ceti `TauCeti.PDCode.toPermutationTriple`,
 `TauCeti.PDCode.ResolvedCircle`; Mathlib `FundamentalGroup`, `ConjClasses`.
 
@@ -1000,10 +1003,9 @@ the annular complex of §3.3 under `G(A) = ℤ`, and for `F` a disc it is the Kh
 
 ### 6.3 Invariance and the Euler characteristic
 
-Prove the Reidemeister theorem for links in `F × I`: two generic diagrams on `F` present links isotopic
-in `F × I` if and only if they are related by planar isotopy in `F` and Reidemeister moves in discs
-of `F`, by localizing KhovanovHomology §§8.4–8.6 to coordinate discs of `F` with a finite cover and
-the relative ambient extension of KhovanovHomology §8.5. Prove that the APS complexes of related
+Two generic diagrams on `F` present links isotopic in `F × I` if and only if they are related by
+planar isotopy in `F` and Reidemeister moves in discs of `F`: this is the relative Reidemeister
+theorem of KnottedSurfaceMovies §3.2 with `E = ∅`. Prove that the APS complexes of related
 diagrams are homotopy equivalent, by the local argument of §3.5 (the Reidemeister equivalences are
 supported in discs, where all circles created and destroyed are trivial), and define `H(L; R)`
 graded by `(h, q, s)` (Asaeda–Przytycki–Sikora, Theorem 6.2). Prove that its graded Euler
@@ -1015,101 +1017,32 @@ diagrams with no trivial component, and not on all multisets of essential classe
 because `F` is orientable (Asaeda–Przytycki–Sikora, Theorems 2.1 and 8.1, Corollary 8.2). Prove
 that for a link in a disc of `F` the homology is Khovanov homology.
 
-*Needs:* §§3.4–3.5, 6.1–6.2; KhovanovHomology §§4.1–4.5, 8.4–8.6; GeometricTopology §§1.5, 1.7.
+*Needs:* §§3.4–3.5, 6.1–6.2; KnottedSurfaceMovies §3.2; KhovanovHomology §§4.1–4.5; GeometricTopology
+§1.7.
 
 ### 6.4 Movies of cobordisms in `(F × I) × I`
 
-Fix a collar `c : ∂F × [0, 1) → F` of the boundary of `F` and a finite set `E ⊂ ∂F × (0, 1)` of
-points with pairwise distinct projections to `∂F`. A *tangle in `F × I` rel `E`* is a compact
-oriented 1-manifold neatly embedded in `F × I`, with boundary `E`, that agrees on the collar with
-the product `{(c(x, u), s) : (x, s) ∈ E, u ∈ [0, 1)}`. For `E = ∅` these are the links of §6.3.
-A *diagram on `F` rel `E`* is a diagram on `F` as in §6.1 made of immersed circles and arcs, whose
-arc endpoints are the projections of `E`, radial on the collar and free of crossings there, with
-the heights of the points of `E` recorded. Extend §§6.1 and 6.3 to such diagrams. Their PD-codes
-have boundary ports in the cyclic order of `∂F`. Two diagrams present tangles isotopic rel the
-collar if and only if they are related by isotopies of `F` fixing the collar and Reidemeister moves
-in discs of the interior of `F`.
+Tangles in `F × I` relative to boundary points `E ⊂ ∂F × (0, 1)`, diagrams on `F` rel `E`, tangle
+cobordisms in `(F × I) × [0, 1]` relative to the boundary and diagram movies on `F` are those of
+KnottedSurfaceMovies Layers 1, 3 and 4 for `M = F × I`; for `E = ∅` the tangles are the links of
+§6.3 and the diagrams those of §6.1. The relative movie theorem, KnottedSurfaceMovies §4.2, with
+its Roseman form (§4.3) and the Euler count `χ(Σ) − |E|/2` of its §2.3, then reads, as a corollary:
+every such cobordism is the realization of a movie of diagrams on `F` rel `E`, whose events are
+Reidemeister moves, births, deaths and saddles in discs of the interior of `F`, between isotopies
+of `F` fixing a collar of `∂F`; and two movies realize equivalent cobordisms if and only if they are
+related by the fifteen Carter–Saito movie moves in discs of the interior of `F`, interchanges of
+distant events, and the planar-isotopy relations, with paths of diffeomorphisms of `F` fixing the
+collar identified up to homotopy rel endpoints (Queffelec–Wedrich, Lemma 4.2, for `E = ∅`). For the
+annulus, annular closures of tangle cobordisms in a ball are the gluing functors of
+KnottedSurfaceMovies §4.4, and for `F` a disc the theorem is the movie theorem for tangles in a
+ball (KnottedSurfaceMovies §4.5).
 
-For tangles `T₀`, `T₁` rel `E`, a *tangle cobordism in `(F × I) × [0, 1]`* is a compact oriented
-surface `Σ` neatly embedded in `(F × I) × [0, 1]`, whose boundary is `−T₀ × {0} ∪ E × [0, 1] ∪
-T₁ × {1}` (the outward-normal-first convention of KhovanovHomology §7.1). It is the product with
-`[0, 1]` over the collar of `∂F × I`, and product-collared at the two ends. Two such cobordisms are
-equivalent when they are isotopic rel boundary through such surfaces. This is the relation of
-KhovanovHomology §7.1 and of SurfacesInFourManifolds §5.1, with the collar
-of `∂F × I × [0, 1]` fixed as well. Construct the category of these cobordisms under stacking in
-the `[0, 1]` factor, by SurfacesInFourManifolds §1.1's stacking for the product with an interval.
-For `F` a disc it is the category of tangle cobordisms in `D² × [0, 1] × [0, 1]` of
-Gl2LinkHomologyFunctoriality §6.1. For `E = ∅` and `F` a disc in the plane
-it is the category of link cobordisms of KhovanovHomology §7.3, restricted to links in the
-thickened disc.
-
-Let `π : (F × I) × [0, 1] → F × [0, 1]` forget the depth coordinate in `I`, and let `t` be the
-last coordinate. Call `Σ` *generic* when the following hold:
-- `π|_Σ` is a generic map of a surface to a 3-manifold away from the collar: an immersion with
-  transverse double curves and triple points, except at isolated branch points;
-- `t` is a Morse function on `Σ` and on the double curves, with pairwise distinct critical values,
-  none of them equal to the times of the branch and triple points, which are also distinct.
-These are the broken surface diagrams of Carter–Saito, *Knotted surfaces and their diagrams*, in
-`F × [0, 1]`, together with a generic time function. Prove the movie theorem in this setting:
-- *(presentation)* every tangle cobordism is equivalent to a generic one. Every generic one is the
-  realization of a finite movie of diagrams on `F` rel `E`: away from finitely many times the
-  slices are diagrams, and at each of those times a single local event of KhovanovHomology §7.4
-  (a Reidemeister move, birth, death or saddle) occurs in a disc in the interior of `F`, between
-  isotopies of `F` fixing the collar;
-- *(completeness)* two movies realize equivalent cobordisms if and only if they are related by a
-  finite sequence of: the fifteen Carter–Saito movie moves of KhovanovHomology §7.5, with all their
-  variants, each supported in a disc in the interior of `F` and transported there by an
-  orientation-preserving coordinate chart; interchanges of distant events; and the planar-isotopy
-  relations of KhovanovHomology §7.5. In those relations "planar isotopy" now means a path of
-  diffeomorphisms of `F` fixing the collar, and paths are identified only up to homotopy relative
-  to their endpoints (Queffelec–Wedrich, Lemma 4.2, for links, citing Carter–Saito);
-- *(Roseman form)* equivalently, the broken surface diagrams in `F × [0, 1]` of equivalent generic
-  cobordisms are related by Roseman's moves, in balls of the interior of `F × (0, 1)`, and by
-  isotopies of `F × [0, 1]` fixing the collar and the ends;
-- the movie Euler count of KhovanovHomology §7.6 is `χ(Σ)`.
-The route has three steps. First, Morse position for `t` comes from the argument of
-SurfacesInFourManifolds §7.1, which uses only the product with `[0, 1]`, applied away from the
-collar where `Σ` is already a product. Second, every bad stratum of the presentation and
-completeness theorems is defined by finitely many jets of `π|_Σ` and `t` at finitely many points
-of `Σ`, so it lies over a disc of `F`. Cover the compact part of `F` outside the collar by finitely
-many coordinate discs. In each disc apply the relative finite-jet, transversality and codimension
-analysis of KhovanovHomology §§7.5 and 8.4, and its normal forms, which are those of the `ℝ²`
-case. Make the small perturbations by the relative ambient extension of KhovanovHomology §8.5 and
-GeometricTopology §3.3, fixed on the collar of `∂F × I × [0, 1]` and on the end collars. Third,
-the one-parameter comparison of the completeness proof is the Reidemeister theorem rel `E` above,
-in place of KhovanovHomology §8.6.
-
-The `ℝ³ × [0, 1]` and `S³ × [0, 1]` theorems are KhovanovHomology §§7.4–7.6 and
-SurfacesInFourManifolds Layer 7, and the `D² × [0, 1] × [0, 1]` theorem is
-Gl2LinkHomologyFunctoriality §6.1. This roadmap does not rebuild their local analysis. It owns the
-passage to an arbitrary compact oriented `F`, relative to `∂F`: the global data of diagrams on `F`,
-isotopies of `F` fixing the collar, the localization of moves to discs, and the homotopy relation on
-paths of diffeomorphisms of `F`.
-
-*Needs:* §§6.1, 6.3; KhovanovHomology §§7.1, 7.4–7.6, 8.4–8.5; Gl2LinkHomologyFunctoriality §6.1;
-SurfacesInFourManifolds §§1.1, 5.1, 7.1; GeometricTopology §§1.3, 1.7, 3.3; Tau Ceti
-`TauCeti.Diffeotopy`.
-
-**Checks.**
-- *Loops of isotopies are not trivial.* On the torus `F = T²`, let `K` be a knot in a small ball of
-  `T² × I`, and let `φ_t` be the loop of translations of `T²` along a nonseparating curve `γ`. The
-  trace `⋃_t φ_t(K) × {t}` is a cobordism from `K` to `K`. Its movie is a closed path of
-  diffeomorphisms of `F` with no events. Join a point of `K × {0}` to the same point of `K × {1}`
-  by an arc in the trace. That arc represents the class of `γ` in
-  `π₁((T² × I) × [0, 1]) = ℤ²`, and an isotopy rel boundary keeps this class, so the trace is not
-  equivalent to the product `K × [0, 1]`. Hence the movie relations identify paths of
-  diffeomorphisms of `F` only up to homotopy rel endpoints, not as soon as they have the same
-  endpoints.
-- *Events stay off the collar.* For `F` the annulus and `E` two points on the outer boundary,
-  joined by an arc, a saddle between that arc and an essential circle is a legal event in the
-  interior of `F`. The same saddle performed inside the collar is not, because there the surface
-  must be the product `E × [0, 1]`.
+*Needs:* §§6.1, 6.3; KnottedSurfaceMovies §§2.3, 4.2–4.5.
 
 ### Dependencies
 
-Layers 1 and 3. KhovanovHomology Layers 1, 3–4, 7 and 8; Gl2LinkHomologyFunctoriality §6.1;
-SurfacesInFourManifolds §§1.1, 5.1, 7.1; GeometricTopology §§1.3, 1.5, 1.7, 3.3; AlgebraicTopology
-Layer 1. Mathlib: fundamental groups and conjugacy classes.
+Layers 1 and 3. KnottedSurfaceMovies Layers 3–4 and §2.3; KhovanovHomology Layers 1 and 3–4;
+GeometricTopology §1.7; AlgebraicTopology Layer 1. Mathlib: fundamental groups and conjugacy classes.
 
 ## Layer 7: links in `S¹ × S²` and `#^r(S¹ × S²)`
 
@@ -1246,8 +1179,8 @@ trace and the arc-algebra and solid-torus comparisons for the Bar-Natan 2-catego
 Bar-Natan category, the annular evaluation, the quantum annular trace class, Hochschild homology of complexes of
 bimodules, the Khovanov–Seidel algebras `A_m` with their braid complexes, and the
 Auroux–Grigsby–Wehrli comparison (Layer 5); the Asaeda–Przytycki–Sikora theory of
-links in thickened oriented surfaces with its Reidemeister theorem, tangles in `F × I` relative to
-`∂F × I`, and the movie theorem for cobordisms in `(F × I) × I` relative to `∂F` (Layer 6); and the Rozansky–Willis
+links in thickened oriented surfaces, its invariance and Euler characteristic (Layer 6), whose
+diagrams, Reidemeister theorem and movie theorem are KnottedSurfaceMovies'; and the Rozansky–Willis
 homology of links in `S¹ × S²` and `#^r(S¹ × S²)`, with its presentation by annular closures and sphere
 moves, stabilization and Hochschild description (Layer 7).
 
@@ -1269,8 +1202,7 @@ Each of these is a natural roadmap of its own, built on the material here.
   Reidemeister invariance (Layer 4), mirror duality (§5.4), the `T(2, m)` computations (§6.4), link
   cobordisms and the movie theorem in `ℝ³ × [0, 1]` (Layer 7) and the plane geometry (Layer 8). Every annular statement here specializes to it.
 - [Gl2LinkHomologyFunctoriality](../Gl2LinkHomologyFunctoriality/README.md)
-  owns labelled tangle diagrams (§2.1), the movie theorem for tangle cobordisms in
-  `D² × [0, 1] × [0, 1]` (§6.1), their Reidemeister moves (§3.1), bounded complexes over disk
+  owns labelled tangle diagrams (§2.1), their Reidemeister moves (§3.1), bounded complexes over disk
   categories and Gaussian elimination (§§1.2–1.3). The sign-fixed functoriality of link homology is
   its; annular functoriality is outside this roadmap.
 - [Foams](../Foams/README.md) owns the Bar-Natan monoidal 2-categories (§4.2), semistrict
@@ -1296,11 +1228,10 @@ Each of these is a natural roadmap of its own, built on the material here.
   tangle complexes (§§5.1–5.4), bigraded Hochschild homology of graded algebras with bimodule
   coefficients, its relative normalization and its low-degree computations (§§6.1–6.4), and the
   comparison of `Hⁿ` with the Bar-Natan 2-category (§7.1).
-- [SurfacesInFourManifolds](../SurfacesInFourManifolds/README.md) owns
-  products with an interval and stacking (§1.1), isotopy rel boundary (§5.1) and Morse position and
-  movies in `S³ × [0, 1]` (Layer 7). Together with KhovanovHomology Layer 7 and
-  Gl2LinkHomologyFunctoriality §6.1 (the movie theorem in `D² × [0, 1] × [0, 1]`), it supplies the
-  local movie theory that §6.4 globalizes over a surface.
+- The KnottedSurfaceMovies roadmap owns tangles in 3-manifolds relative to boundary points,
+  cobordisms in products with an interval, diagrams on surfaces rel boundary points, the relative
+  Reidemeister theorem in `F × I`, the Morse and diagrammatic movie theorems relative to the
+  boundary and their gluing (Layers 1–4).
 - [GeometricTopology](../GeometricTopology/README.md) owns collars, gluing, connected sum, tubular
   neighbourhoods, compact surfaces and isotopy extension (§§1.3–1.5, 1.7, 3.3) and braid closures
   (§4.2); [DiagrammaticCoherence](../DiagrammaticCoherence/README.md) owns Morse words of tangles
@@ -1351,9 +1282,7 @@ Each of these is a natural roadmap of its own, built on the material here.
 (the Frobenius algebra and the formal surface category), §§3.1–3.3, 3.6–3.7 (cubes, formal complexes and
 closed evaluation), §§4.1–4.5 (Reidemeister invariance), §5.4 (mirror), §6.4 (torus links `T(2, m)`) and
 §§8.1–8.2, 8.4–8.7 (plane realizations, nesting, general position, ambient extension, the Reidemeister
-theorem, braid closures), consumed in Layers 1–3, 6 and 7; §§7.1, 7.4–7.6 (link cobordisms, local
-events and movies, the movie presentation theorem with the Carter–Saito movie moves, the movie Euler
-count), consumed in §6.4.
+theorem, braid closures), consumed in Layers 1–3, 6 and 7.
 
 ### From TauCetiRoadmap.Gl2LinkHomologyFunctoriality
 
@@ -1362,9 +1291,15 @@ complexes over disk categories, Gaussian elimination), consumed in §§1.1, 1.4 
 view from behind `r(x, y) = (−x, y)` and the twisted mirror `m`, whose sign is trivial on
 `1`-labelled foams) and §2.4 (the view from behind on tangle diagrams and the isomorphisms `θ_D`),
 consumed in §5.2 to identify the reflection `ρ` of `BN` and to record where the two sign
-conventions differ; §6.1 (tangle
-cobordisms in `D² × [0, 1] × [0, 1]` and their relative movie presentation), consumed in §6.4 as the
-case of a disc.
+conventions differ.
+
+### From TauCetiRoadmap.KnottedSurfaceMovies
+
+The KnottedSurfaceMovies roadmap (open as TauCetiRoadmap PR 3921): §3.1 (diagrams on surfaces rel
+boundary points, their PD-codes and lifts), consumed in §6.1; §3.2 (the relative Reidemeister
+theorem in `F × I`), consumed in §6.3; §2.3 (the Morse Euler count), §§4.1–4.3 (diagram movies,
+movie relations, the relative movie theorem and its Roseman form), §4.4 (gluing and closures) and
+§4.5 (specializations), consumed in §6.4.
 
 ### From TauCetiRoadmap.Foams
 
@@ -1386,7 +1321,7 @@ representation and its faithfulness); TemperleyLiebOperatorAlgebras §2.1 (the s
 - ZigzagPreprojective §8.1, consumed in §5.6.
 - RepresentationTheory/SchurWeyl Layer 8, consumed in §4.4.
 - DiagrammaticCoherence §1.5, consumed in §2.2.
-- GeometricTopology §§1.3–1.5, 1.7, 3.3, 4.2, consumed in Layers 2, 6 and 7, including §6.4.
+- GeometricTopology §§1.3–1.5, 1.7, 3.3, 4.2, consumed in Layers 2, 6 and 7.
 - AlgebraicTopology Layer 1, consumed in §6.1.
 - KhovanovArcAlgebras §2.3 (the arc algebras `Hⁿ`), §§5.1–5.4 (Khovanov's
   tangle bimodules, composition, tangle complexes and their invariance) and §6.1 (bigraded
@@ -1400,9 +1335,6 @@ representation and its faithfulness); TemperleyLiebOperatorAlgebras §2.1 (the s
   resolution, the comparison with the derived tensor product for homotopically flat categories),
   consumed in §5.2.
 - DGAInfinity §5.4 (the pretriangulated envelope), consumed in §5.2.
-- SurfacesInFourManifolds §1.1 (products with an interval and stacking),
-  §5.1 (isotopy and ambient isotopy rel boundary) and §7.1 (Morse position of the time function),
-  consumed in §6.4.
 
 ## References
 
@@ -1460,7 +1392,3 @@ Locators of works with an arXiv link follow the numbering of the arXiv version.
   [Khovanov homology and categorification of skein modules](https://arxiv.org/abs/1806.03416),
   Quantum Topol. 12 (2021): Definition 4.1 and Lemma 4.2 (movies of link cobordisms in
   `S × [0, 1]²` and their movie moves supported over discs).
-- J. S. Carter, M. Saito, *Knotted surfaces and their diagrams*, Math. Surveys Monogr. 55, Amer.
-  Math. Soc. (1998): broken surface diagrams, Roseman moves and movie moves.
-- D. Roseman, *Reidemeister-type moves for surfaces in four-dimensional space*, in Knot theory
-  (Warsaw, 1995), Banach Center Publ. 42 (1998), 347–380: the moves of broken surface diagrams.

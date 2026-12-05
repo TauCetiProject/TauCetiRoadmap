@@ -36,8 +36,8 @@ Not statable at the pins, with the carrier each lacks:
   complex;
 - the homology of links in thickened surfaces, its invariance and its Euler characteristic
   (Layer 6): diagrams on surfaces and their resolution circles (§6.1); the movie theorem for
-  cobordisms in `(F × I) × I` (§6.4): in addition, smooth tangles and surfaces in thickened
-  surfaces and movies of diagrams on surfaces;
+  cobordisms in `(F × I) × I` (§6.4), a corollary of the KnottedSurfaceMovies roadmap: in
+  addition, its tangles, surfaces and diagram movies in thickened surfaces;
 - Morton's theorem for annular braid closures (§2.2): smooth realizations of annular closures
   (§2.1);
 - Rozansky's Hochschild description of the stable limit (§7.3): Khovanov's arc algebras `Hⁿ`
