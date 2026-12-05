@@ -9,9 +9,9 @@ import TauCeti.Algebra.Coalgebra.Comodule.Finite.RightRigid
 /-!
 # Nonsymmetric Tannaka reconstruction: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the one
-definition they need, `CoquasitriangularStructure`.
+**This file is not the roadmap and is not exhaustive.** The definitive document is README.md.
+This file states the roadmap's headline theorems against the pinned Mathlib and Tau Ceti, each
+with `sorry`, together with the one definition they need, `CoquasitriangularStructure`.
 
 Conventions (README, Conventions). A *fiber functor* on an essentially small `k`-linear
 abelian category `C` is a `k`-linear functor `ω : C ⥤ FGModuleCat k` that is faithful and

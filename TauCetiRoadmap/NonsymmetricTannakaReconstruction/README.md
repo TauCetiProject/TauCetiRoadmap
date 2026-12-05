@@ -57,9 +57,9 @@ bicharacter-braided graded ambient and bosonization used in §5.4, and **Pivotal
 **PresentationsOfMonoidalCategories** §3.4 supply the twisted categories `Vec^ω_G` used as
 non-examples.
 
-Layer 0 completes the comodule API that the reconstruction lands in (monoidal forgetful functor,
-left duals from a bijective antipode, coefficient subcoalgebras of subcategories). Layer 1 is the
-abelian theory: the coend, its uniqueness and functoriality, the pro-finite dual and the
+Layer 0 completes the comodule API that the reconstruction lands in (the monoidal forgetful functor
+and monoidal corestriction, taken from the TemperleyLieb roadmap; left duals from a bijective
+antipode; coefficient subcoalgebras of subcategories). Layer 1 is the abelian theory: the coend, its uniqueness and functoriality, the pro-finite dual and the
 ind-completion. Layer 2 is the monoidal theory: bialgebras, antipodes, both duals, and tensor
 automorphisms. Layer 3 adds braidings. Layer 4 studies symmetric categories with nonsymmetric fiber
 functors, twisting, and the comparisons with MotivesAndAlgebraicCycles and QuantumGroups. Layer 5
@@ -159,16 +159,19 @@ For a bialgebra `H` over `k`, not necessarily commutative, the forgetful functor
 maps: the monoidal structure of `FGComoduleCat` is induced along it by `Monoidal.induced`, and
 Mathlib's instance `Monoidal.fromInducedMonoidal` makes the inducing functor monoidal. Its
 exactness, for `forget₂ (FGComoduleCat k H) (ModuleCat k)`, is the pair of `PreservesFiniteLimits`
-and `PreservesFiniteColimits` instances of Tau Ceti's `Finite/Abelian`. Construct the strong
-monoidal structure on `forget₂ (FGComoduleCat k H) (ModuleCat k)`, with identity structure maps,
-compatible with the one above through `ModuleCat.equivalenceSemimoduleCat`. Make corestriction
-`FGComoduleCat.corestrict f` along a bialgebra map `f : H →ₐc[k] H'` strong monoidal, with identity
-structure maps, compatibly with the forgetful functors and with composition of bialgebra maps.
-Prove that the forgetful functor reflects isomorphisms.
+and `PreservesFiniteColimits` instances of Tau Ceti's `Finite/Abelian`. The TemperleyLieb roadmap,
+§8.2, owns, for every bialgebra over a commutative ring: the strong monoidal structure on
+`forget₂ (FGComoduleCat k H) (ModuleCat k)` with identity structure maps, compatible with the one
+above through `ModuleCat.equivalenceSemimoduleCat`, and its faithfulness; and the strong monoidal
+structure, with identity structure maps, on `TauCeti.FGComoduleCat.corestrict f` along a bialgebra
+map `f : H →ₐc[k] H'`, compatible with the forgetful functors and with composition of bialgebra maps.
+This roadmap uses both throughout and does not build them again. This subsection adds: the
+forgetful functor `forget₂ (FGComoduleCat k H) (ModuleCat k)` reflects isomorphisms (over a field,
+a comodule map that is bijective on underlying spaces has a colinear inverse).
 
-*Needs:* Tau Ceti `FGComoduleCat` (`Finite/Monoidal`, `Finite/Corestrict`, `Finite/Abelian`);
-Mathlib `Monoidal.induced`, `Monoidal.fromInducedMonoidal`, `Functor.Monoidal`,
-`ModuleCat.equivalenceSemimoduleCat`.
+*Needs:* TemperleyLieb §8.2; Tau Ceti `FGComoduleCat` (`Finite/Monoidal`, `Finite/Corestrict`,
+`Finite/Abelian`); Mathlib `Monoidal.induced`, `Monoidal.fromInducedMonoidal`, `Functor.Monoidal`,
+`Functor.ReflectsIsomorphisms`, `ModuleCat.equivalenceSemimoduleCat`.
 
 **Checks.**
 
@@ -701,7 +704,7 @@ A *`Γ`-graded fiber functor* on a monoidal `C` is a strong monoidal functor
 `ω : C ⥤ FGComoduleCat k (MonoidAlgebra k Γ)` whose composite `ω̄` with the forgetful functor is a
 fiber functor (in particular `k`-linear). Prove `graded_bialgebra_reconstruction`: there are a
 bialgebra map `π : Coend(ω̄) →ₐc[k] MonoidAlgebra k Γ` and a monoidal isomorphism
-`ω ≅ corestrict π ∘ ω̃`. Since corestriction is monoidal with identity structure maps (§0.1),
+`ω ≅ corestrict π ∘ ω̃`. Since corestriction is monoidal with identity structure maps (§0.1, from TemperleyLieb §8.2),
 this is a monoidal isomorphism of the underlying functors to `SemimoduleCat k` whose components
 are morphisms of graded spaces, which is how `Suggested.lean` states it. Prove that `Γ`-gradings
 of a monoidal fiber functor `ω̄` correspond bijectively to bialgebra maps
@@ -998,7 +1001,7 @@ group algebras of abelian groups; the dictionary between subcategories, quotient
 sub-bialgebras, Hopf subalgebras and quotient Hopf algebras for arbitrary Hopf algebras over a
 field, finite generation and the pro-finite structure; bi-Galois objects of pairs of fiber
 functors, Ulbrich's theorem and Schauenburg's monoidal Morita theory. It also owns the comodule API
-of Layer 0 not yet in Tau Ceti.
+of Layer 0 not yet in Tau Ceti, except what TemperleyLieb §8.2 owns (below).
 
 It does not own:
 
@@ -1020,6 +1023,9 @@ It does not own:
   bicharacter-braided category of graded vector spaces, Nichols algebras and the Radford–Majid
   bosonization in that ambient; §5.4 here owns the projection theorem and Yetter–Drinfeld modules
   over group algebras of abelian groups with arbitrary grading-preserving action.
+- **Monoidal forgetful functor and monoidal corestriction.** TemperleyLieb §8.2 owns the strong
+  monoidal structure on `forget₂ (FGComoduleCat R H) (ModuleCat R)` and on
+  `TauCeti.FGComoduleCat.corestrict` along bialgebra maps, for every bialgebra; §0.1 here uses them.
 - **Fusion data.** PivotalSpherical §8.1 owns `VecTwisted` (`Vec^ω_G`), and
   PresentationsOfMonoidalCategories owns presentations of semisimple monoidal categories by
   F-symbols.
@@ -1118,6 +1124,16 @@ Mathlib at the pin of this repository's Lake manifest.
 
 - §7.3: the bicharacter-braided category of `Γ`-graded vector spaces, Hopf algebras in it, and the
   Radford–Majid bosonization; used in §§3.1 and 5.4.
+
+### From TemperleyLieb
+
+- §8.2: for every bialgebra `H` over a commutative ring `R`, the strong monoidal structure with
+  identity structure maps on `forget₂ (FGComoduleCat R H) (ModuleCat R)`, compatible through
+  `ModuleCat.equivalenceSemimoduleCat` with `Monoidal.fromInducedMonoidal` on
+  `forget₂ (FGComoduleCat R H) (SemimoduleCat R)`, and its faithfulness; for a bialgebra map
+  `f : H →ₐc[R] H'`, the strong monoidal structure with identity structure maps on
+  `TauCeti.FGComoduleCat.corestrict f`, compatible with the forgetful functors and with composition.
+  Used in §0.1 and from there in Layers 2, 5 and 6 at `R = k`.
 
 ### From PivotalSpherical and PresentationsOfMonoidalCategories
 
