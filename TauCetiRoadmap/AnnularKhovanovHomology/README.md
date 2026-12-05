@@ -19,8 +19,9 @@ The headline theorems are these.
 - *Invariance and the spectral sequence.* For links in `A × I` presented as annular closures of
   tangle diagrams, `AKh(L; R)` is an invariant of the annular isotopy class. There is a spectral
   sequence from `AKh(L; R)` to `Kh(L; R)`, so over a field `dim AKh(L) ≥ dim Kh(L)`. Its graded
-  Euler characteristic in `(q, k)` is the image of `L` in the Kauffman bracket skein module of the
-  annulus, written as a polynomial in `q` and the core variable.
+  Euler characteristic, a Laurent polynomial in `q` and a variable `s` recording `k`, is up to
+  normalization the image of `L` in the Kauffman bracket skein module of the annulus under the map
+  sending the core to `q s + q⁻¹ s⁻¹`.
 - *Braid closures.* The closure of the trivial braid on `m` strands has `AKh = V^{⊗m}`, with
   `V = R⟨v₊, v₋⟩` in bidegrees `(q, k) = (1, 1)` and `(−1, −1)`. For every braid word `β` on `m`
   strands with exponent sum `w`, the summand of `AKh` of its closure in annular degree `k = m` is a
@@ -36,19 +37,23 @@ The headline theorems are these.
   flat tangles and cobordisms; the annular closure of a tangle complex is its trace class, and
   annular homology is the evaluation of that class. The `q`-twisted trace of
   Beliakova–Putyra–Wehrli gives a quantum annular invariant specializing to it at `q = 1`. Over
-  `𝔽₂`, the Hochschild homology of the Khovanov–Seidel complex of a braid `σ ∈ B_(m+1)` is the
-  next-to-top annular summand `AKh(·; k = m − 1)` of the mirror of its closure
-  (Auroux–Grigsby–Wehrli).
+  `𝔽₂`, the Hochschild homology of the Khovanov–Seidel complex of a braid `σ ∈ B_(m+1)`, over the
+  Khovanov–Seidel algebra on `m + 1` vertices, is the next-to-top annular summand
+  `AKh(·; k = m − 1)` of the mirror of its closure (Auroux–Grigsby–Wehrli).
 - *Thickened surfaces.* For a compact oriented surface `F`, links in `F × I` have a triply graded
   homology whose third grading takes values in the free abelian group on free homotopy classes of
-  essential curves; it is an invariant of isotopy in `F × I`, its Euler characteristic is the
-  image in Przytycki's skein module of `F × I`, and for the annulus it is `AKh`.
+  essential curves; it is an invariant of isotopy in `F × I`, its graded Euler characteristic is,
+  up to normalization, the image of the link's class in Przytycki's skein module of `F × I` (free
+  on the multicurves of `F`) under an injective map sending an essential curve of class `γ` to
+  `q γ + q⁻¹ γ⁻¹`, and for the annulus it is `AKh`.
 - *Links in `S¹ × S²`* (Rozansky, Willis). If a link `L ⊂ S¹ × S²` meets a sphere `pt × S²` in `2n`
   points, the Khovanov homologies of the closures in `S³` of `T Δ^(2k)`, where `T` is the cut-open
-  tangle and `Δ²` the positive full twist on `2n` strands, stabilize in each bidegree as `k → ∞`.
-  The limit is the Hochschild homology of Khovanov's bimodule complex of `T` over the arc algebra
-  `Hⁿ`, and it depends only on the isotopy class of `L` in `S¹ × S²`. The same construction, with
-  one full-twist site for each `S¹ × S²` summand, gives an invariant of links in `#^r(S¹ × S²)`.
+  tangle and `Δ²` the positive full twist on `2n` strands, normalized by the crossings of `T` only,
+  stabilize in each bidegree as `k → ∞`. Over `ℚ` the limit is the Hochschild homology of
+  Khovanov's bimodule complex of `T` over the arc algebra `Hⁿ`. Up to an overall shift of the
+  bigrading the limit depends only on the isotopy class of `L` in `S¹ × S²`, and the same
+  construction, with one full-twist site for each `S¹ × S²` summand, gives an invariant of links in
+  `#^r(S¹ × S²)`.
 
 [KhovanovHomology](../KhovanovHomology/README.md) supplies the Khovanov complex, the local planar
 calculus and open models, the formal surface category, Reidemeister invariance and the plane
@@ -58,9 +63,10 @@ by forgetting the puncture. [Foams](../Foams/README.md) supplies the Bar-Natan m
 [TemperleyLieb](../TemperleyLieb/README.md) and the affine layer of
 [TemperleyLiebOperatorAlgebras](../TemperleyLiebOperatorAlgebras/README.md) supply the
 Temperley–Lieb evaluation representation and the affine diagrams that the essential-circle
-calculus realizes. The KhovanovArcAlgebras roadmap (open PR 3776) supplies the arc algebras `Hⁿ`,
-the tangle bimodules and their Hochschild homology, consumed in the `S¹ × S²` layer, and the
-Gl2LinkHomologyFunctoriality roadmap (open PR 3771) supplies the tangle diagrams with labelled components on which the annular closure is defined.
+calculus realizes. The KhovanovArcAlgebras roadmap supplies the arc algebras `Hⁿ`, the tangle
+bimodules and their Hochschild homology, consumed in the `S¹ × S²` layer, and the
+Gl2LinkHomologyFunctoriality roadmap supplies the tangle diagrams with labelled components on which
+the annular closure is defined.
 
 Layer 1 defines annular diagrams as annular closures of tangle diagrams, with their essential
 circles, nesting and moves. Layer 2 relates them to smooth links in a solid torus. Layer 3 builds
@@ -78,8 +84,7 @@ statement about smooth links in §3.6. Layer 4 needs Layer 3 and TemperleyLieb. 
 Layer 3, Foams Layers 3–4 and 7, and for its last section ZigzagPreprojective Layer 8. Layer 6
 generalizes Layers 1–3 from the annulus to an arbitrary compact oriented surface; it is placed
 after them because its proofs reuse theirs. Layer 7 needs Layers 1–3 and, for its Hochschild
-description, the KhovanovArcAlgebras roadmap (open PR 3776). Each subsection's *Needs:* line lists its
-inputs.
+description, the KhovanovArcAlgebras roadmap. Each subsection's *Needs:* line lists its inputs.
 
 ## Conventions
 
@@ -116,10 +121,12 @@ inputs.
    vector of `v₊`, so both labels keep their weight.
 5. **Coefficients.** The annular complex is constructed over `ℤ` and extended to every
    commutative ring `R`, with the universe conventions of KhovanovHomology, Convention 5. Layer 4's
-   Schur–Weyl comparison is over a field of characteristic zero; §5.5 is over `𝔽₂`, the
-   coefficients of Auroux–Grigsby–Wehrli; every other statement is over every commutative ring.
+   Schur–Weyl comparison is over a field of characteristic zero; §5.4 is over a field; §5.5 is over
+   `𝔽₂`, the coefficients of Auroux–Grigsby–Wehrli; the Hochschild description of §7.3 is over `ℚ`,
+   the coefficients of Rozansky; every other statement is over every commutative ring unless it
+   names a field.
 6. **Torus braids.** `Δ²_m` is the positive full twist on `m` strands, the braid word
-   `(σ₁σ₂⋯σ_(m−1))^m` in Tau Ceti's `TauCeti.BraidWord m`.
+   `(σ₁σ₂⋯σ_(m−1))^m` in Tau Ceti's `TauCeti.BraidWord m` (`fullTwist m`).
 7. **Names.** A backticked name without a library prefix is declared in `Suggested.lean`, in the
    namespace `TauCetiRoadmap.AnnularKhovanovHomology`; every other target is described in prose.
    Suggested homes: `TauCeti/KnotTheory/Annular/` for Layers 1, 3 and 4, `TauCeti/KnotTheory/Surface/`
@@ -130,7 +137,7 @@ inputs.
 
 ### 1.1 Annular closures of tangle diagrams
 
-A *balanced tangle diagram* on `m` strands is a tangle diagram of Gl2LinkHomologyFunctoriality (PR 3771) §2.1,
+A *balanced tangle diagram* on `m` strands is a tangle diagram of Gl2LinkHomologyFunctoriality §2.1,
 all labels `1`, that is an open model of KhovanovHomology §1.6 in the square, with `m` boundary ports
 on the bottom edge and `m` on the top edge in the positions of Convention 2 and no ports on the
 vertical edges. Construct the annular closure `T̂` as a closed open model in `ℝ² ∖ {0}` by gluing the
@@ -146,10 +153,10 @@ Construct, for every braid word `β : TauCeti.BraidWord m`, its tangle diagram (
 crossing of the letter `(i, ε)` between positions `i` and `i + 1`, as in the module docstring of
 `TauCeti.BraidWord.closure`), and prove that the underlying PD-code of its annular closure is
 `TauCeti.BraidWord.closure β`, up to the relabelling of half-edges of a
-`TauCeti.PDCode.SmoothingEquiv`; in particular `TauCeti.BraidWord.closure β` is planar, which Tau
-Ceti does not yet state.
+`TauCeti.PDCode.SmoothingEquiv`; in particular `TauCeti.BraidWord.closure β` is planar
+(`isPlanar_closure`).
 
-*Needs:* KhovanovHomology §§1.6, 1.8, 8.7; Gl2LinkHomologyFunctoriality (PR 3771) §2.1; Foams §7.2; Tau Ceti
+*Needs:* KhovanovHomology §§1.6, 1.8, 8.7; Gl2LinkHomologyFunctoriality §2.1; Foams §7.2; Tau Ceti
 `TauCeti.BraidWord`, `TauCeti.BraidWord.closure`, `TauCeti.BraidWord.closure_nil`,
 `TauCeti.PDCode.IsPlanar`, `TauCeti.PDCode.SmoothingEquiv`.
 
@@ -168,12 +175,12 @@ An *annular PD-code* is the PD-level record of an annular closure: a planar orie
 together with its *seam*, the list of the arcs or crossing-free components met by the seam in
 positions `1, …, m`. An arc is named by one of its half-edges (`Fin (4 * n)`) up to `D.edgePair`,
 and a crossing-free component by its label in `Fin D.crossinglessComponentCount`. The list may
-repeat an arc, since one arc of `D` can pass through several return arcs. Define `AnnularPDCode`
-as this structure (Suggested.lean), the map `T ↦ (toPDCode T̂, seam)` from balanced tangle
-diagrams, and the predicate *realizable*: being in the image of this map. All later constructions
-are stated for realizable annular PD-codes, and the instance for braid words is
-`braidClosure β`, whose seam meets position `p` on the arc leaving the topmost crossing involving
-`p` (or on the crossing-free circle at `p`, by `TauCeti.BraidWord.crossinglessPosition`).
+repeat an arc, since one arc of `D` can pass through several return arcs. Define annular PD-codes
+as this structure, the map `T ↦ (toPDCode T̂, seam)` from balanced tangle diagrams, and the
+predicate *realizable*: being in the image of this map. All later constructions are stated for
+realizable annular PD-codes, and the instance for braid words is the annular closure of `β`, whose
+seam meets position `p` on the arc leaving the topmost crossing involving `p` (or on the
+crossing-free circle at `p`, by `TauCeti.BraidWord.crossinglessPosition`).
 
 Prove that the seam parity is an invariant of an arc: the *seam count* of a half-edge is the number
 of occurrences of its arc in the seam, and it is invariant under `D.edgePair`. Prove that the
@@ -231,7 +238,7 @@ Define the *annular moves* on balanced tangle diagrams, with explicit data in th
 KhovanovHomology §1.3 move words:
 
 - planar equivalence of tangle diagrams fixing the boundary, and the Reidemeister moves of
-  Gl2LinkHomologyFunctoriality (PR 3771) §3.1 inside the square;
+  Gl2LinkHomologyFunctoriality §3.1 inside the square;
 - *conjugation*: for tangle diagrams `T₁` from `m` to `m′` endpoints and `T₂` from `m′` to `m`, the
   closures of `T₂ ∘ T₁` and `T₁ ∘ T₂` are related.
 
@@ -247,7 +254,7 @@ that the Markov stabilization `β ↦ β σ_m` on `m + 1` strands is not an annu
 closure of the trivial word on one strand and of `σ₁` on two strands have annular homology of
 different ranks (§3.8).
 
-*Needs:* §§1.1–1.3; KhovanovHomology §1.3; Gl2LinkHomologyFunctoriality (PR 3771) §3.1; Tau Ceti
+*Needs:* §§1.1–1.3; KhovanovHomology §1.3; Gl2LinkHomologyFunctoriality §3.1; Tau Ceti
 `TauCeti.OrientedPDCode.ReidemeisterEquiv`.
 
 ### Examples
@@ -258,7 +265,7 @@ different ranks (§3.8).
 
 ### Dependencies
 
-KhovanovHomology Layer 1 and §8.7; Gl2LinkHomologyFunctoriality (PR 3771) §§2.1, 3.1; Foams §7.2. Tau Ceti:
+KhovanovHomology Layer 1 and §8.7; Gl2LinkHomologyFunctoriality §§2.1, 3.1; Foams §7.2. Tau Ceti:
 PD-codes, planarity, resolution circles and their transports, braid words and their closures.
 
 ## Layer 2: links in the solid torus
@@ -314,14 +321,14 @@ smooth links, their ambient isotopy and diffeotopies, braid words and braid grou
 
 This section is reusable homological algebra. For a preadditive category `C` with finite
 biproducts, a *lower-triangular map* `f : X → Y` between `ℤ`-graded objects with finite support is
-a family of components `f_(k′,k) : X_k → Y_(k′)` vanishing when `k′ > k`. Construct the category
-`LowerTriangular C` of finitely supported graded objects and lower-triangular maps, with
-composition by matrix multiplication, the *diagonal* functor `LowerTriangular C ⥤ GradedObject ℤ C`
+a family of components `f_(k′,k) : X_k → Y_(k′)` vanishing when `k′ > k`. Construct the
+*lower-triangular category* of `C`, of finitely supported graded objects and lower-triangular maps,
+with composition by matrix multiplication, the *diagonal* functor from it to `GradedObject ℤ C`
 keeping the components with `k′ = k`, and the forgetful functor to `C` taking the biproduct of the
 components. Prove that the diagonal of a composite is the composite of the diagonals, so that the
 diagonal functor is additive. Deduce that chain complexes, chain maps, homotopies and homotopy
-equivalences in `LowerTriangular C` have diagonals which are again chain complexes, chain maps,
-homotopies and homotopy equivalences. For a lower-triangular complex define the increasing
+equivalences in the lower-triangular category have diagonals which are again chain complexes, chain
+maps, homotopies and homotopy equivalences. For a lower-triangular complex define the increasing
 filtration by the subcomplexes `F_k = ⊕_(k′ ≤ k)` and identify its associated graded complex with
 the diagonal.
 
@@ -352,8 +359,8 @@ degree `0` and `−2` only, by the six cases of §1.3:
 | trivial to two essential | `w₊ ↦ v₊ ⊗ v₋ + v₋ ⊗ v₊`, `w₋ ↦ 0` | `w₋ ↦ v₋ ⊗ v₋` |
 
 Deduce that the normalized complex `TauCeti.OrientedPDCode.khovanovComplex` in each quantum degree
-is a complex in `LowerTriangular (ModuleCat R)`, its differential splitting as `d = d₀ + d₋` with
-`d₀` of annular degree `0` and `d₋` of annular degree `−2`, and `d₀² = 0`.
+is a complex in the lower-triangular category of `ModuleCat R`, its differential splitting as
+`d = d₀ + d₋` with `d₀` of annular degree `0` and `d₋` of annular degree `−2`, and `d₀² = 0`.
 
 *Needs:* §§1.3, 3.1; Tau Ceti `TauCeti.PDCode.EnhancedState`, `TauCeti.Khovanov.CircleTensor`,
 `TauCeti.Khovanov.circleBasis`, `TauCeti.PDCode.resolutionEdgeMap`,
@@ -368,9 +375,10 @@ is a complex in `LowerTriangular (ModuleCat R)`, its differential splitting as `
 
 ### 3.3 The annular complex and annular Khovanov homology
 
-Define `annularKhovanovComplex D R`, an object of
+Define the *annular complex* of `D` over `R`, an object of
 `GradedObject (ℤ × ℤ) (CochainComplex (ModuleCat R) ℤ)` indexed by `(q, k)`, as the diagonal of
-the lower-triangular complex of §3.2, and `annularKhovanovHomology D R (q, k) h` as its cohomology.
+the lower-triangular complex of §3.2, and *annular Khovanov homology* `AKh^{h,q,k}(D; R)` as its
+cohomology in cochain degree `h` (Roberts, §2).
 Prove: base change along ring maps (from `TauCeti.PDCode.resolutionCubeBaseChangeIso`), finiteness
 of the support in `(h, q, k)`, freeness of the chain modules, the parity statement that `q`, `k` and
 the number of components have the parities of Tau Ceti's
@@ -399,14 +407,14 @@ exterior.
 ### 3.5 Invariance under annular moves
 
 Prove that annularly equivalent realizable annular PD-codes (§1.4) have homotopy equivalent annular
-complexes, in each `(q, k)`, by equivalences assigned to annular move words. For moves inside the
+complexes, in each `(q, k)`, by equivalences assigned to annular move words (Asaeda–Przytycki–Sikora,
+Theorem 6.2, for `F` the annulus). For moves inside the
 square, the Reidemeister homotopy equivalences of KhovanovHomology §§4.1–4.5 are evaluations of
 local formal maps and homotopies supported in a disc of the square, which avoids the seam; by §3.4
 they are lower-triangular, and by §3.1 their diagonals are homotopy equivalences of annular
 complexes. Conjugation is an isomorphism of annular PD-codes up to relabelling and a rotation of the
 seam, and induces an isomorphism of annular complexes preserving all three gradings. State the
-result for braid words: closures of `β₁ ++ β₂` and `β₂ ++ β₁` have isomorphic annular homology
-(`annularKhovanovHomology_braidClosure_append_comm`).
+result for braid words: closures of `β₁ ++ β₂` and `β₂ ++ β₁` have isomorphic annular homology.
 
 *Needs:* §§1.4, 3.1–3.4; KhovanovHomology §§4.1–4.5.
 
@@ -414,7 +422,8 @@ result for braid words: closures of `β₁ ++ β₂` and `β₂ ++ β₁` have i
 
 Define `AKh(L; R)` for an annular link `L` (§2.1) as the annular homology of any annular closure
 realizing it, with the comparison isomorphisms of §3.5 along the move words of §2.2, and prove
-independence of the choices up to the isomorphisms assigned to move words.
+independence of the choices up to the isomorphisms assigned to move words (Grigsby–Licata–Wehrli,
+Proposition 3).
 
 *Needs:* §§2.2, 3.5.
 
@@ -426,16 +435,18 @@ reindexing `F^p = F_(−p)`. Prove that its first page is the annular homology, 
 strongly to Khovanov homology with the induced filtration (§5.3 of that roadmap, degreewise finite
 filtrations), that `d₁ = 0` (the differential has no component of odd annular degree), and that the
 pages from the first on are invariants of annular links, by §3.5 and the functoriality of the
-spectral sequence in filtered homotopy equivalences. Deduce, over a field, that
+spectral sequence in filtered homotopy equivalences (Roberts, Lemma 1). Deduce, over a field, that
 `dim AKh^{h,q,*}(L) ≥ dim Kh^{h,q}(L)` for every `(h, q)`.
 
-Define the *annular state sum* `annularStateSum D ∈ ℤ[q^±, s^±]` as the sum over enhanced states of
+Define the *annular state sum* of `D`, in `ℤ[q^±, s^±]`, as the sum over enhanced states of
 `(−1)^h q^q s^k`, and prove that it is the graded Euler characteristic of `AKh` and of the filtered
 Khovanov complex, that at `s = 1` it is Tau Ceti's `TauCeti.OrientedPDCode.enhancedStateSum`, and
 the state-sum formula: up to the normalization `(−1)^(n₋) q^(n₊ − 2n₋)`, it is the sum over states of
-`(−q)^|S| (q + q⁻¹)^(trivial circles) (s + s⁻¹)^(essential circles)`, the image of the diagram in the
-Kauffman bracket skein module of the annulus at `A = −q^(−1/2)` with the core sent to `s + s⁻¹`
-(Asaeda–Przytycki–Sikora, §4; Przytycki for the skein module).
+`(−q)^|S| (q + q⁻¹)^(trivial circles) (q s + q⁻¹ s⁻¹)^(essential circles)`. Writing `q = −A^(−2)`,
+this sum is `A^(−n)` times the image of the diagram, with `n` crossings, in the Kauffman bracket
+skein module of the annulus, a polynomial ring over `ℤ[A^±]` on the core, under the map sending the
+core to `q s + q⁻¹ s⁻¹` (Roberts, §2; Asaeda–Przytycki–Sikora, Theorem 8.1; Przytycki for the
+skein module).
 
 *Needs:* §§3.3, 3.5; SpectralSequencesAndConvergence §§5.1, 5.3; Tau Ceti
 `TauCeti.OrientedPDCode.enhancedStateSum`, `TauCeti.OrientedPDCode.khovanovEulerChar_eq_enhancedStateSum`;
@@ -445,13 +456,15 @@ Mathlib `LaurentPolynomial`.
 - For the closure of `σ₁` on two strands (§3.8) the enhanced states are `v₊ ⊗ v₊`, `v₊ ⊗ v₋`,
   `v₋ ⊗ v₊`, `v₋ ⊗ v₋` at `h = 0` with quantum shift `1`, and `w₊`, `w₋` at `h = 1` with shift `2`,
   so the annular state sum is `q³s² + 2q + q⁻¹s⁻² − q³ − q = q³s² + q + q⁻¹s⁻² − q³`. At `s = 1` it
-  is `q + q⁻¹`, the Euler characteristic of Khovanov homology of the unknot.
+  is `q + q⁻¹`, the Euler characteristic of Khovanov homology of the unknot. The state-sum formula
+  gives the same value, `q((q s + q⁻¹ s⁻¹)² − q(q + q⁻¹))`; weighting an essential circle by
+  `s + s⁻¹` instead would give `q s² + q + q s⁻² − q³`, which is `3q − q³` at `s = 1`.
 
 ### 3.8 Computations
 
 - *Trivial braids.* For the closure of the empty word on `m` strands, every circle is essential,
   the complex is concentrated in cochain degree `0`, and `AKh ≅ V^{⊗m}` with the gradings of the
-  conventions (`annularKhovanovHomology_braidClosure_nil`).
+  conventions.
 - *The unknot going twice around.* For the closure of `σ₁` on two strands, the `A`-state has two
   essential circles in `h = 0` with quantum shift `1`, the `B`-state one trivial circle in `h = 1`
   with shift `2`, and `d₀` sends `v₊ ⊗ v₋` and `v₋ ⊗ v₊` to `w₋` and kills `v₊ ⊗ v₊` and
@@ -462,9 +475,9 @@ Mathlib `LaurentPolynomial`.
 - *The top annular degree of a braid closure.* For every braid word `β` on `m` strands with exponent
   sum `w`, the annular complex in annular degree `k = m` is the single generator `v₊^{⊗m}` of the
   oriented state, in cochain degree `0` and quantum degree `m + w`, so
-  `AKh^{0, m+w, m}(β̂) ≅ R` and `AKh^{h,q,m}(β̂) = 0` otherwise
-  (`annularKhovanovHomology_braidClosure_top`). The proof uses §1.3: only the oriented state has
-  `m` essential circles.
+  `AKh^{0, m+w, m}(β̂) ≅ R` and `AKh^{h,q,m}(β̂) = 0` otherwise (over `𝔽₂`, Grigsby–Ni,
+  Propositions 2.4 and 2.5). The proof uses §1.3: only the oriented state has `m` essential
+  circles.
 - *Mirror symmetry.* Prove `AKh^{h,q,k}(L̄; 𝕜) ≅ AKh^{−h,−q,−k}(L; 𝕜)` over a field, from the duality of
   the circle tensors and the comparison of the cubes of a code and its mirror
   (`TauCeti.PDCode.mirrorKhovanovBracketIso`), and over `ℤ` the universal coefficient form, as in
@@ -554,8 +567,8 @@ annular saddles (a cap is a merge of two adjacent essential circles followed by 
 birth followed by a split), and prove that under `AKh(Cᵢ) ≅ (R²)^{⊗i}` (labels `v₊ ↦ e₁`,
 `v₋ ↦ e₂`) it is the TemperleyLieb §3.6 evaluation functor at `q = 1`, with cap matrix
 `B = [[0, 1], [1, 0]]`, circle value `2`. Prove that these maps are `sl₂`-equivariant and define a
-monoidal-in-the-radial-direction functor `rotationFunctor` from the Temperley–Lieb category at
-`δ = 2` to graded `sl₂`-modules.
+monoidal-in-the-radial-direction functor, which we call the *rotation functor*, from the
+Temperley–Lieb category at `δ = 2` to graded `sl₂`-modules.
 
 *Needs:* §§3.4, 4.2; TemperleyLieb §§2.1, 3.1a, 3.6.
 
@@ -566,23 +579,29 @@ monoidal-in-the-radial-direction functor `rotationFunctor` from the Temperley–
 
 ### 4.4 Schur–Weyl duality
 
-Over a field `𝕜` of characteristic zero prove that the image of `TL_n(𝕜, 2)` under
-`rotationFunctor` is exactly the commutant of `sl₂` in `End_𝕜(V^{⊗n})`. The route: the image commutes
+Over a field `𝕜` of characteristic zero prove that the image of `TL_n(𝕜, 2)` under the
+rotation functor is exactly the commutant of `sl₂` in `End_𝕜(V^{⊗n})`. The route: the image commutes
 with `sl₂` by §4.3; it is faithful by TemperleyLieb §5.6 (at `δ = 2`, with `A ∈ 𝕜(i)`, `A² = −1`, the
 quantum integers `[k] = k` being nonzero), so has dimension the Catalan number `C_n`; and the
 commutant has dimension `C_n`, by the Clebsch–Gordan decomposition
 `V ⊗ V_(r) ≅ V_(r+1) ⊕ V_(r−1)` of `sl₂`-modules, proved here from Mathlib's primitive vectors, and
 the ballot-number multiplicities of `V^{⊗n}`. Compare with the general-linear Schur–Weyl theorem of
 Tau Ceti (`TauCeti.centralizer_range_tensorPowerRep_eq_range_permTensorActionAlgHom`) through the
-sign isomorphism `TL_n(δ) ≅ TL_n(−δ)` of TemperleyLiebOperatorAlgebras §2.1, under which `e_i` at
-`δ = −2` acts as `1 − sᵢ` with `sᵢ` the transposition of factors `i`, `i + 1` (Grigsby–Licata–Wehrli,
-§9.1, for the classical duality as the case of the Seifert-framed unknot).
+sign isomorphism `TL_n(δ) ≅ TL_n(−δ)`, `e_i ↦ −e_i`, of TemperleyLiebOperatorAlgebras §2.1, under
+which `e_i` at `δ = −2` acts as `sᵢ − 1` (equivalently, `e_i` at `δ = 2` acts as `1 − sᵢ`). Here
+`sᵢ` is the transposition of the factors `i`, `i + 1` transported through the `sl₂`-equivariant
+isomorphism `V ≅ V*`, `v₊ ↦ v₋*`, `v₋ ↦ −v₊*`: in the labels of Convention 4 it fixes a basis
+tensor whose `i`-th and `(i + 1)`-st labels agree, and otherwise exchanges the two labels and
+changes the sign (Grigsby–Licata–Wehrli, Proposition 9, and §9.1, Remark 11 and Proposition 13, for
+the classical duality as the case of the `0`-framed unknot).
 
-Prove the affine refinement: the rotation by one position on `Cₙ` (the annular isotopy of
-TemperleyLiebOperatorAlgebras §4.1's rotation `τ`) acts on `AKh(Cₙ)` by the cyclic permutation of
-factors composed with the `V ≅ V*` identifications of Convention 4, and together with the image of
-`TL_n` this is a representation of the affine Temperley–Lieb algebra `ATL_n(2)` of
-TemperleyLiebOperatorAlgebras §4.1 at `v = −1` in which `τ^n` acts by the identity.
+Prove the affine refinement: the rotation `τ` of TemperleyLiebOperatorAlgebras §4.1 acts on
+`AKh(Cₙ)` by the map of the annular isotopy that lifts the outermost circle in the `I`-direction,
+carries it over the others and lowers it as the innermost one, so that `τ e_i τ⁻¹ = e_(i+1)`. This
+map is the cyclic permutation of the factors composed with the `sl₂`-equivariant isomorphisms
+`V ≅ V*` above, and together with the image of `TL_n` this is a representation of the affine
+Temperley–Lieb algebra `ATL_n(2)` of TemperleyLiebOperatorAlgebras §4.1 at `v = −1` in which `τ^n`
+acts by the identity.
 
 *Needs:* §4.3; TemperleyLieb §§3.6, 5.6; TemperleyLiebOperatorAlgebras §§2.1, 4.1; SchurWeyl
 Layer 8 of [RepresentationTheory](../RepresentationTheory/SchurWeyl/README.md); Tau Ceti
@@ -594,10 +613,12 @@ Layer 8 of [RepresentationTheory](../RepresentationTheory/SchurWeyl/README.md); 
   dimension `2`. `n = 3`: `C_3 = 5 = 1² + 2²`, from `V^{⊗3} ≅ V_(3) ⊕ V_(1)^{⊕2}`.
 - `τ^n` acts by the identity on `AKh(Cₙ)` although `τ^n ≠ 1` in `ATL_n(2)`
   (TemperleyLiebOperatorAlgebras §4.1, Checks): the representation is not faithful on the winding.
-- Consistency with the TemperleyLieb extension (open PR 3796), §8.9: the images of planar matchings
-  under the evaluation at `q = 1` of §4.3 are `± J_m Φ(D) J_n`, with `Φ` the `SL₂`-equivariant
-  evaluation and `J_n` the sign `diag(1, −1)` on the tensor factors in odd positions; so the
-  planar matchings act linearly independently, as the dimension count of this section requires.
+- The images of planar matchings under the evaluation at `q = 1` of §4.3 are `± J_m Φ(D) J_n`, with
+  `Φ` the `SL₂`-equivariant evaluation, whose cap sends `v₊ ⊗ v₋` to `1` and `v₋ ⊗ v₊` to `−1`, and
+  `J_n` the sign `diag(1, −1)` on the tensor factors in odd positions: every arc of a planar
+  matching joins positions of opposite parity, so exactly one end of each cup or cap, and both or
+  neither end of each through strand, carries a `J`; so the planar matchings act linearly
+  independently, as the dimension count of this section requires.
 
 ### Examples
 
@@ -616,7 +637,7 @@ vectors and Lie modules.
 ### 5.1 Horizontal traces of linear bicategories
 
 Define, for an `R`-linear bicategory `𝒞` and an endobifunctor `Σ` of it, the horizontal trace
-`hTr(𝒞, Σ)` (Beliakova–Putyra–Wehrli, §§3–4; Queffelec–Rose–Sartori, §2): objects are pairs
+`hTr(𝒞, Σ)` (Beliakova–Putyra–Wehrli, §§3–4; Queffelec–Rose–Sartori, §4.3): objects are pairs
 `(a, X)` of an object `a` and a 1-morphism `X : a → Σa`; a morphism `(a, X) → (b, Y)` is a class of
 pairs `(Z : a → b, φ : Σ(Z) ∘ X ⇒ Y ∘ Z)`, modulo the relation sliding a 2-morphism `Z ⇒ Z′` from one
 side of `φ` to the other. Prove that composition is well defined, `R`-linear and associative, and
@@ -628,15 +649,19 @@ class in `CochainComplex (hTr(𝒞, Σ))`, homotopy equivalences go to homotopy 
 cyclicity isomorphisms are chain isomorphisms with the Koszul signs of the conventions of
 KhovanovHomology §3.6. For a graded linear bicategory and a unit `q ∈ R` define the twist
 `Σ_q`, the identity on objects and 1-morphisms and `q^(−deg α) α` on a 2-morphism `α` of degree
-`deg α` (Beliakova–Putyra–Wehrli, §5).
+`deg α` (Beliakova–Putyra–Wehrli, §3.7, equation (3.30)).
 
 *Needs:* Mathlib `CategoryTheory.Bicategory`, `CategoryTheory.Preadditive`, `CochainComplex`; Foams
 Layer 3 (semistrict monoidal 2-categories and their linear and graded instances).
 
 **Checks.**
-- For a linear category viewed as a bicategory with one object and identity 1-morphisms only, the
-  trace with `Σ = id` has one object and endomorphism module the zeroth Hochschild homology
-  `⊕_x End(x) / [f, g]` of the category.
+- For a monoidal linear category `M` viewed as a bicategory with one object `⋆`, whose 1-morphisms
+  are the objects of `M`, the trace with `Σ = id` has the pairs `(⋆, x)` as objects, and the
+  endomorphism module of `(⋆, 𝟙)` is the zeroth Hochschild homology `⊕_x End(x) / [f, g]` of `M`:
+  a morphism is a class of pairs `(x, φ : x → x)`, and sliding identifies `(x, g ∘ f)` with
+  `(y, f ∘ g)` for `f : x → y` and `g : y → x`. A bicategory with one object and the identity
+  1-morphism only has a trace with one object, whose endomorphisms are the 2-morphisms of that
+  identity.
 
 ### 5.2 The annular Bar-Natan category
 
@@ -649,13 +674,14 @@ of `CochainComplex (End_BN(m))`, and its trace class `[⟦T⟧]`. Prove that ann
 diagrams have homotopy equivalent trace classes: moves in the square by functoriality of `[−]`, and
 conjugation by cyclicity.
 
-Construct the *annular evaluation* functor from `hTr(BN, id)` to `LowerTriangular` graded modules
-with an `sl₂` action: an object `(m, X)` goes to the circle tensor of the annular closure of the flat
-tangle `X` with the assignment of Convention 4, and a morphism `(Z, φ)` to the lower-triangular map
-of the annular cobordism it represents, as in §3.4. Prove that the relations of `hTr` are respected
-and that the composite of the diagonal functor with this evaluation, applied to `[⟦T⟧]`, is the
-annular complex of §3.3, compatibly with the equivalences of §3.5 and the `sl₂` action of §4.2
-(Queffelec–Rose–Sartori, §§4–5, for the annular evaluation; Grigsby–Licata–Wehrli, Proposition 1).
+Construct the *annular evaluation* functor from `hTr(BN, id)` to the lower-triangular category of
+graded modules with an `sl₂` action: an object `(m, X)` goes to the circle tensor of the annular
+closure of the flat tangle `X` with the assignment of Convention 4, and a morphism `(Z, φ)` to the
+lower-triangular map of the annular cobordism it represents, as in §3.4. Prove that the relations of
+`hTr` are respected and that the composite of the diagonal functor with this evaluation, applied to
+`[⟦T⟧]`, is the annular complex of §3.3, compatibly with the equivalences of §3.5 and the `sl₂`
+action of §4.2 (Queffelec–Rose–Sartori, §§4–5, for the annular evaluation; Grigsby–Licata–Wehrli,
+Proposition 1).
 
 *Needs:* §§3.3–3.5, 4.2, 5.1; Foams §§4.2, 7.2–7.4; KhovanovHomology §§2.5–2.8, 3.6–3.7, 4.1–4.5.
 
@@ -691,21 +717,36 @@ property `HH(A, M ⊗_A N) ≅ HH(B, N ⊗_B M)` for complexes of bimodules proj
 
 ### 5.5 The Khovanov–Seidel comparison
 
-Over `𝔽₂`, let `A_m` be the zigzag algebra of type `A_m` (Tau Ceti `TauCeti.zigzagAlgebra` on the path
-graph with `m` vertices) and `M_σ` the Khovanov–Seidel complex of bimodules of `σ ∈ B_(m+1)`, the
-tensor product of the complexes `TauCeti.zigzagBraidComplex` and `TauCeti.zigzagBraidInverseComplex`
-of its letters (ZigzagPreprojective §8.1). Prove the theorem of Auroux–Grigsby–Wehrli: for the
-mirror `m(σ̂)` of the annular closure of `σ`,
-`AKh(m(σ̂); k = m − 1) ≅ HH(A_m, M_σ)[n₋]{(m − 1) + n₊ − 2n₋}` as bigraded vector spaces, with
-their shift conventions translated to ours. Follow their proof: identify the annular complex in
-annular degree `m − 1` with the complex of "one moving strand" states, and identify that complex
-with the Hochschild complex of `M_σ` computed through the projective bimodule resolution of `A_m`.
-Deduce that `HH(A_m, M_σ)` is an invariant of the conjugacy class of `σ` and, with §3.8, that
+Over `𝔽₂`, let `A_m` be the Khovanov–Seidel algebra: the quotient of the zigzag algebra of the path
+with vertices `0, …, m` (Tau Ceti `TauCeti.zigzagAlgebra`) by the ideal spanned by the loop
+`(0|1|0)` at the end vertex `0`, free of rank `4m + 1` (Khovanov–Seidel, §1b; Auroux–Grigsby–Wehrli,
+§4.2). It is not the zigzag algebra of the path with `m` vertices, which has rank `4m − 2`. For
+`σ ∈ B_(m+1)` let `M_σ` be the Khovanov–Seidel complex of graded `A_m`-bimodules: the tensor product
+over `A_m` of the two-term complexes `P_i ⊗ ᵢP → A_m` and `A_m → P_i ⊗ ᵢP` of its letters
+`σ_i^{±1}`, `1 ≤ i ≤ m` (Khovanov–Seidel, §2d). Construct both here. Up to grading conventions these
+complexes are the images of `TauCeti.zigzagBraidComplex` and `TauCeti.zigzagBraidInverseComplex` at
+the vertices `1, …, m` (ZigzagPreprojective §8.1) under extension of scalars along the quotient map,
+which is compatible with their tensor products because the quotient changes no corner `e_i Z e_j`
+with `i, j ≥ 1`. Prove the theorem of Auroux–Grigsby–Wehrli: for the mirror `m(σ̂)` of the annular
+closure of `σ`, `AKh(m(σ̂); k = m − 1) ≅ HH(A_m, M_σ)[n₋]{(m − 1) + n₊ − 2n₋}` as bigraded vector
+spaces, with their shift conventions translated to ours. Follow their proof: identify the annular
+complex in annular degree `m − 1` with the complex of "one moving strand" states, and identify that
+complex with the Hochschild complex of `M_σ` computed through the projective bimodule resolution of
+`A_m`. Deduce that `HH(A_m, M_σ)` is an invariant of the conjugacy class of `σ` and, with §3.8, that
 annular homology of the closure in degree `k = m − 1` is a direct summand of `AKh` determined by the
 Khovanov–Seidel action.
 
 *Needs:* §§3.3, 3.5, 5.4; ZigzagPreprojective §8.1; Tau Ceti `TauCeti.zigzagAlgebra`,
-`TauCeti.zigzagBraidComplex`, `TauCeti.zigzagBraidInverseComplex`.
+`TauCeti.zigzagBraidComplex`, `TauCeti.zigzagBraidInverseComplex`; Mathlib `RingQuot`.
+
+**Checks.**
+- `m = 1`, `σ` the trivial braid on two strands: the left side is `AKh` of two concentric essential
+  circles in `k = 0`, spanned by `v₊ ⊗ v₋` and `v₋ ⊗ v₊` in cochain degree `0`. With `A₁` replaced by
+  the zigzag algebra of one vertex, `𝔽₂[x]/(x²)`, and `M = A₁`, both maps of the periodic bimodule
+  resolution become `0` after `A₁ ⊗_(A₁ᵉ) −` in characteristic `2`, so `HH_n(A₁, A₁) ≅ A₁` for every
+  `n ≥ 0`, of infinite total rank. For the Khovanov–Seidel `A₁`, on the vertices `0, 1`, the
+  commutators span the two arrows and the loop `(1|0|1)`, so `HH₀(A₁, A₁)` is spanned by the two
+  idempotents, of rank `2`.
 
 ### Dependencies
 
@@ -751,9 +792,9 @@ Let `G(F)` be the free abelian group on the unoriented free homotopy classes of 
 Grade the enhanced states by `(h, q, s)` with `s ∈ G(F)` the sum over essential circles of `±` their
 classes, `+` for the label `1` and `−` for `X`. Define the APS differential on the cube of
 resolutions: on merges and splits, the component of the Khovanov edge map preserving `s`; on
-one-to-one edges, zero; with the cube signs of KhovanovHomology. Prove `d² = 0`, including the
-faces with one-to-one edges (Asaeda–Przytycki–Sikora, §2), and that for `F` the annulus this is the
-annular complex of §3.3 under `G(A) = ℤ`, and for `F` a disc it is the Khovanov complex.
+one-to-one edges, zero; with the cube signs of KhovanovHomology. Prove `d² = 0`, including the faces
+with one-to-one edges (Asaeda–Przytycki–Sikora, Theorem 5.1), and that for `F` the annulus this is
+the annular complex of §3.3 under `G(A) = ℤ`, and for `F` a disc it is the Khovanov complex.
 
 *Needs:* §§3.2–3.3, 6.1; KhovanovHomology §§3.1–3.3.
 
@@ -768,9 +809,14 @@ of `F`, by localizing KhovanovHomology §§8.4–8.6 to coordinate discs of `F` 
 the relative ambient extension of KhovanovHomology §8.5. Prove that the APS complexes of related
 diagrams are homotopy equivalent, by the local argument of §3.5 (the Reidemeister equivalences are
 supported in discs, where all circles created and destroyed are trivial), and define `H(L; R)`
-graded by `(h, q, s)`. Prove that its graded Euler characteristic is the image of `L` in Przytycki's
-Kauffman bracket skein module of `F × I`, which is the free module over `ℤ[q^±]` on multisets of
-essential classes, and that for a link in a disc of `F` it is Khovanov homology.
+graded by `(h, q, s)` (Asaeda–Przytycki–Sikora, Theorem 6.2). Prove that its graded Euler
+characteristic, an element of `ℤ[q^±][G(F)]` with `G(F)` written multiplicatively, is, up to the
+normalization of §3.7, the image `φ([L])` of the class of `L` in Przytycki's Kauffman bracket skein
+module of `F × I`. That module is free over `ℤ[A^±]` on the multicurves of `F`, the crossingless
+diagrams with no trivial component, and not on all multisets of essential classes; `φ` sets
+`q = −A^(−2)` and sends an essential curve of class `γ` to `q γ + q⁻¹ γ⁻¹`, and it is injective
+because `F` is orientable (Asaeda–Przytycki–Sikora, Theorems 2.1 and 8.1, Corollary 8.2). Prove
+that for a link in a disc of `F` the homology is Khovanov homology.
 
 *Needs:* §§3.4–3.5, 6.1–6.2; KhovanovHomology §§4.1–4.5, 8.4–8.6; GeometricTopology §§1.5, 1.7.
 
@@ -783,17 +829,18 @@ Layer 1. Mathlib: fundamental groups and conjugacy classes.
 
 ### 7.1 Links in `S¹ × S²` from annular closures
 
-`S¹ × S²` is the result of `0`-surgery on the axis of Convention 1: the complement of an open tubular
-neighbourhood of the axis is a closed solid torus containing `V`, and the surgery glues a solid torus
-whose meridian is the `0`-framed longitude of the axis. Construct this smooth manifold and the
-inclusion of `V` into it (GeometricTopology §1.3, gluing along the boundary), so that every annular
-link gives a link in `S¹ × S²`. A *sphere move* on a balanced tangle diagram on `m` strands composes
-it with the braid word `γ_m = σ₁σ₂⋯σ_(m−1)σ_(m−1)⋯σ₂σ₁`, in which the first strand goes once around all
-the others; in `S¹ × S²` the loop of the first strand around the others bounds a disc through the
-glued solid torus. Prove that two annular closures present isotopic links in `S¹ × S²` if and only if
-their tangle diagrams are related by annular moves (§1.4) and sphere moves, extending §2.2: an isotopy
-in `S¹ × S²` is made disjoint from the core of the glued solid torus except at finitely many times,
-at each of which a strand passes across it, and each passage is a sphere move.
+`S¹ × S²` is the result of `0`-surgery on the axis of Convention 1: the complement of an open
+tubular neighbourhood of the axis is a closed solid torus containing `V`, and the surgery glues a
+solid torus whose meridian is the `0`-framed longitude of the axis. Construct this smooth manifold
+and the inclusion of `V` into it (GeometricTopology §1.3, gluing along the boundary), so that every
+annular link gives a link in `S¹ × S²`. A *sphere move* on a balanced tangle diagram on `m` strands
+composes it with the braid word `γ_m = σ₁σ₂⋯σ_(m−1)σ_(m−1)⋯σ₂σ₁`, in which the first strand goes
+once around all the others; in `S¹ × S²` the loop of the first strand around the others bounds a
+disc through the glued solid torus. Prove that two annular closures present isotopic links in
+`S¹ × S²` if and only if their tangle diagrams are related by annular moves (§1.4) and sphere moves
+(Rozansky, *A categorification of the stable SU(2) WRT invariant*, Theorems 2.2 and 2.4), extending
+§2.2: an isotopy in `S¹ × S²` is made disjoint from the core of the glued solid torus except at
+finitely many times, at each of which a strand passes across it, and each passage is a sphere move.
 
 The links of this layer are those meeting a sphere `pt × S²` in an even number `2n` of points, that is,
 annular closures with an even number of seam positions; the parity is an isotopy invariant, being
@@ -811,20 +858,25 @@ the class in `H₁(S¹ × S²; ℤ/2)`.
 
 For a balanced tangle diagram `T` on `2n` strands and `k ≥ 0`, let `L_k(T)` be the planar PD-code of
 the annular closure of `T ∘ Δ²_(2n)^k`, with the puncture forgotten (§1.2). Define the projection
-`π_k : ⟦L_(k+1)(T)⟧ → ⟦L_k(T)⟧` of unnormalized complexes (Tau Ceti `TauCeti.PDCode.khovanovBracket`)
-onto the face of the cube on which every crossing of the last full twist is `A`-smoothed; this face
-is the cube of `L_k(T)` with the identity braid in place of the last full twist, and it is a quotient
-complex because the differential only adds `B`-smoothings. Prove Rozansky's stabilization theorem:
-for every cochain degree `i` there is `K` such that `π_k` induces isomorphisms on the cohomology in
-degree `i`, in every quantum degree, for all `k ≥ K`. The route: the kernel of `π_k` is filtered by
-the cubes in which some crossing of the last twist is `B`-smoothed, and Rozansky's estimate (or the
-Gaussian elimination of Gl2LinkHomologyFunctoriality (PR 3771) §1.3 applied to the torus braid, as in Rozansky,
-§§3–4) shows that its cohomology vanishes in degrees below a bound growing linearly in `k`. Define
-`khR(T; R)` in each bidegree as the stable value, with the normalization by the crossings of `T`
-only: cochain shift `n₋(T)` and quantum shift `n₊(T) − 2n₋(T)`, the crossings of the twists entering
-unoriented (`A`-smoothing first, as the bracket does).
+`π_k : ⟦L_(k+1)(T)⟧ → ⟦L_k(T)⟧` of unnormalized complexes (Tau Ceti
+`TauCeti.PDCode.khovanovBracket`) onto the face of the cube on which every crossing of the last full
+twist is `A`-smoothed; this face is the cube of `L_k(T)` with the identity braid in place of the
+last full twist, and it is a quotient complex because the differential only adds `B`-smoothings.
+Prove Rozansky's stabilization theorem: for every cochain degree `i` there is `K` such that `π_k`
+induces isomorphisms on the cohomology in degree `i`, in every quantum degree, for all `k ≥ K`. The
+route: the kernel of `π_k` is filtered by the cubes in which some crossing of the last twist is
+`B`-smoothed, and Rozansky's estimate (or the Gaussian elimination of Gl2LinkHomologyFunctoriality
+§1.3 applied to the torus braid, as in Rozansky, *An infinite torus braid yields a categorified
+Jones–Wenzl projector*, §§3–4) shows that its cohomology vanishes in degrees below a bound growing
+linearly in `k`. The same holds for braid words on any number `m` of strands, with `Δ²_m` in place
+of `Δ²_(2n)` (Rozansky, *An infinite torus braid*, §2.2.3); for a braid word `β`, with
+`appendFullTwists β k` the word `β Δ²_m^k`, the existence of such isomorphisms, without naming
+`π_k`, is `khovanovBracket_homology_appendFullTwists_stable`. Define `khR(T; R)` in each bidegree as
+the stable value, with the normalization by the crossings of `T` only: cochain shift `n₋(T)` and
+quantum shift `n₊(T) − 2n₋(T)`, the crossings of the twists entering unoriented (`A`-smoothing
+first, as the bracket does).
 
-*Needs:* §1.2; Gl2LinkHomologyFunctoriality (PR 3771) §§1.2–1.3; KhovanovHomology §§3.1–3.2, 6.4; Tau Ceti
+*Needs:* §1.2; Gl2LinkHomologyFunctoriality §§1.2–1.3; KhovanovHomology §§3.1–3.2, 6.4; Tau Ceti
 `TauCeti.PDCode.khovanovBracket`, `TauCeti.BraidWord`.
 
 **Checks.**
@@ -836,22 +888,32 @@ unoriented (`A`-smoothing first, as the bracket does).
 
 ### 7.3 The Hochschild description and invariance
 
-Prove Rozansky's theorem: `khR(T; R)` is isomorphic, with explicit shifts, to the Hochschild homology
-`HH(Hⁿ, 𝒦(T))` of Khovanov's complex of `Hⁿ`-bimodules of `T` (KhovanovArcAlgebras, PR 3776,
-§5.4), viewing `T` as a
-tangle from `2n` to `2n` points. The route: the stable complex is the closure of `T` with Rozansky's
-infinite twist inserted, the infinite twist is a projective resolution of the identity bimodule
-(the categorified Jones–Wenzl projector), and closing up a bimodule complex against a projective
-resolution of the identity bimodule computes Hochschild homology (§5.4). Deduce invariance: `khR` is
-invariant under annular moves (conjugation by the trace property of §5.4, moves inside the square by
-invariance of `𝒦(T)`) and under sphere moves (the infinite twist absorbs `γ_(2n)`), hence by §7.1 an
-invariant `Kh(L; R)` of links in `S¹ × S²` meeting a sphere in `2n` points. Prove that for `n = 0` it is
-Khovanov homology of a link in a ball, and that its graded Euler characteristic is the stable
-evaluation of Rozansky, a power series in `q` (Rozansky, §§1, 6).
+Over `ℚ`, prove Rozansky's theorem: `khR(T; ℚ)` is isomorphic, with explicit shifts, to the
+Hochschild homology `HH(Hⁿ, 𝒦(T))` of Khovanov's complex of `Hⁿ`-bimodules of `T`
+(KhovanovArcAlgebras §5.4), viewing `T` as a tangle from `2n` to `2n` points (Rozansky, *A
+categorification of the stable SU(2) WRT invariant*, Theorems 6.3 and 6.8). The route: the stable
+complex is the closure of `T` with Rozansky's infinite twist inserted, the infinite twist is a
+projective resolution of the identity bimodule (the categorified Jones–Wenzl projector), and closing
+up a bimodule complex against a projective resolution of the identity bimodule computes Hochschild
+homology (§5.4). Deduce invariance up to an overall shift of the bigrading: `khR` is invariant under
+annular moves (conjugation by the trace property of §5.4, moves inside the square by invariance of
+`𝒦(T)`), and a sphere move changes it by such a shift (the infinite twist absorbs `γ_(2n)` up to a
+shift, while the normalization counts the crossings of `γ_(2n)`). Hence by §7.1 `khR` is an
+invariant `Kh(L; ℚ)` of links in `S¹ × S²` meeting a sphere in `2n` points, well defined up to an
+overall shift of the bigrading; over every commutative ring this invariance is the case `r = 1` of
+§7.4. Prove that for `n = 0` it is Khovanov homology of a link in a ball, and that its graded Euler
+characteristic is the stable evaluation of Rozansky, a power series in `q` (Rozansky, §§1, 6).
 
-*Needs:* §§5.4, 7.1–7.2; KhovanovArcAlgebras (PR 3776, §2.3 the algebras `Hⁿ`, §§5.1–5.4 tangle
-bimodules, their composition and the invariance of tangle complexes, §6.1 bigraded Hochschild
-homology with bimodule coefficients); KhovanovHomology §4.5.
+*Needs:* §§5.4, 7.1–7.2; KhovanovArcAlgebras (§2.3 the algebras `Hⁿ`, §§5.1–5.4 tangle bimodules,
+their composition and the invariance of tangle complexes, §6.1 bigraded Hochschild homology with
+bimodule coefficients); KhovanovHomology §4.5.
+
+**Checks.**
+- On two upward strands the sphere move takes the trivial tangle `T` to `T′ = σ₁²`, and
+  `T′ Δ^(2k) = T Δ^(2k+2)`, so the two unnormalized stable values agree. But `T′` has two positive
+  crossings, so `khR(T′)` is `khR(T)` with the quantum degree raised by `2`: in cochain degree `0`
+  it is `R` in quantum degrees `2` and `0`, against `0` and `−2` for `khR(T)` (§7.2, Checks).
+  Invariance under sphere moves holds only up to an overall shift.
 
 ### 7.4 Links in `#^r(S¹ × S²)`
 
@@ -861,26 +923,23 @@ unknot (the `r`-component unlink of axes). Define the sphere move at each site a
 moves, and prove, as in §7.1, that they present isotopy of links in `#^r(S¹ × S²)`, constructed by
 `0`-surgery on the `r`-component unlink (GeometricTopology §1.3). Insert `Δ²` at every site
 simultaneously, prove stabilization in each bidegree along the multi-index `(k₁, …, k_r)` as all
-`k_i → ∞`, and prove invariance under handle slides between sites and under sphere moves (Willis, *Khovanov
-homology for links in #^r(S²×S¹)*, Michigan Math. J. 70 (2021), main theorem). For `r = 1` this is
-§7.3.
+`k_i → ∞`, and prove invariance, up to an overall shift of the bigrading, under handle slides
+between sites and under sphere moves (Willis, *Khovanov homology for links in #^r(S²×S¹)*,
+Theorems 1.1 and 3.9). The argument stays in Bar-Natan's category and works over every commutative
+ring; for `r = 1` it gives the invariance of §7.3 over every commutative ring.
 
-*Needs:* §§7.1–7.3; GeometricTopology §§1.3–1.4 (gluing and connected sum).
+*Needs:* §§7.1–7.2; GeometricTopology §§1.3–1.4 (gluing and connected sum).
 
 ### Dependencies
 
-Layers 1–3 and §5.4. Gl2LinkHomologyFunctoriality (PR 3771) Layer 1; KhovanovArcAlgebras (PR 3776)
-§§2.3, 5.1–5.4, 6.1; GeometricTopology
-§§1.3–1.5, 3.3. Tau Ceti: the unnormalized Khovanov complex and braid words.
+Layers 1–3 and §5.4. Gl2LinkHomologyFunctoriality Layer 1; KhovanovArcAlgebras §§2.3, 5.1–5.4, 6.1;
+GeometricTopology §§1.3–1.5, 3.3. Tau Ceti: the unnormalized Khovanov complex and braid words.
 
 ## Downstream consumers
 
-- The TemperleyLieb extension (open PR 3796) records, in its §8.9, how the evaluation at `q = 1`
-  used in §4.3 here relates to the `SL₂`-equivariant evaluation functor; nothing there depends on
-  this roadmap.
-- The SkeinLasagnaModules roadmap (open PR 3777) treats one-handles through its own coinvariants
-  (its §5.4) and does not consume Layer 7; a comparison of skein lasagna modules of `S¹ × B³` with
-  the `S¹ × S²` homology of §§7.3–7.4 is not a target of either roadmap.
+- The SkeinLasagnaModules roadmap treats one-handles through its own coinvariants (its §5.4) and
+  does not consume Layer 7; a comparison of skein lasagna modules of `S¹ × B³` with the `S¹ × S²`
+  homology of §§7.3–7.4 is not a target of either roadmap.
 
 ## Scope and ownership
 
@@ -892,7 +951,8 @@ homology, their invariance, the spectral sequence to Khovanov homology, the annu
 braid computations (Layer 3); the `sl₂` action, its invariance and the Schur–Weyl and affine
 Temperley–Lieb comparisons (Layer 4); horizontal traces of linear bicategories, the annular Bar-Natan
 category, the annular evaluation, the quantum annular trace class, Hochschild homology of complexes of
-bimodules and the Auroux–Grigsby–Wehrli comparison (Layer 5); the Asaeda–Przytycki–Sikora theory of
+bimodules, the Khovanov–Seidel algebras `A_m` with their braid complexes, and the
+Auroux–Grigsby–Wehrli comparison (Layer 5); the Asaeda–Przytycki–Sikora theory of
 links in thickened oriented surfaces with its Reidemeister theorem (Layer 6); and the Rozansky–Willis
 homology of links in `S¹ × S²` and `#^r(S¹ × S²)`, with its presentation by annular closures and sphere
 moves, stabilization and Hochschild description (Layer 7).
@@ -900,10 +960,10 @@ moves, stabilization and Hochschild description (Layer 7).
 **Outside this roadmap.** The action of the exterior current algebra `sl₂ ⊗ Λ[ξ]` and the symmetric
 group actions on cables of Grigsby–Licata–Wehrli (Theorems 1–2 beyond the `sl₂` part); the
 `U_q(sl₂)` action on evaluated quantum annular homology through Chen–Khovanov bimodules
-(Beliakova–Putyra–Wehrli, §§7–8); the `sl_N` and HOMFLYPT annular theories of Queffelec–Rose and
-Queffelec–Rose–Sartori; I-bundles over non-orientable surfaces; links in `S¹ × S²` meeting a sphere an
-odd number of times; functoriality of these theories under cobordisms. Each of these is a natural
-roadmap of its own, built on the material here.
+(Beliakova–Putyra–Wehrli, Theorem B, §6.3); the `sl_N` and HOMFLYPT annular theories of
+Queffelec–Rose and Queffelec–Rose–Sartori; I-bundles over non-orientable surfaces; links in
+`S¹ × S²` meeting a sphere an odd number of times; functoriality of these theories under cobordisms.
+Each of these is a natural roadmap of its own, built on the material here.
 
 **Owned elsewhere and consumed.**
 
@@ -911,9 +971,8 @@ roadmap of its own, built on the material here.
   planar calculus (§§1.6, 1.8), the formal surface category and its evaluation (§§2.5–2.8, 3.6–3.7),
   Reidemeister invariance (Layer 4), mirror duality (§5.4), the `T(2, m)` computations (§6.4) and the
   plane geometry (Layer 8). Every annular statement here specializes to it.
-- [Gl2LinkHomologyFunctoriality](https://github.com/TauCetiProject/TauCetiRoadmap/pull/3771) (open
-  PR 3771) owns
-  labelled tangle diagrams (§2.1), their Reidemeister moves (§3.1), bounded complexes over disk
+- [Gl2LinkHomologyFunctoriality](../Gl2LinkHomologyFunctoriality/README.md) owns labelled tangle
+  diagrams (§2.1), their Reidemeister moves (§3.1), bounded complexes over disk
   categories and Gaussian elimination (§§1.2–1.3). The sign-fixed functoriality of link homology is
   its; annular functoriality is outside this roadmap.
 - [Foams](../Foams/README.md) owns the Bar-Natan monoidal 2-categories (§4.2), semistrict
@@ -925,11 +984,12 @@ roadmap of its own, built on the material here.
   sequences of filtered complexes and their convergence (Layer 5).
 - [HochschildHomologyAndHKR](../HochschildHomologyAndHKR/README.md) owns Hochschild complexes of
   algebras with bimodule coefficients (§1.1) and the Tor comparison (§4.5).
-- [ZigzagPreprojective](../ZigzagPreprojective/README.md) owns zigzag algebras and the
-  Khovanov–Seidel braid complexes (§8.1).
-- The KhovanovArcAlgebras roadmap (open PR 3776) owns the arc algebras `Hⁿ` (§2.3), Khovanov's tangle
-  bimodules and the invariance of tangle complexes (§§5.1–5.4), and bigraded Hochschild homology of
-  graded algebras with bimodule coefficients (§6.1).
+- [ZigzagPreprojective](../ZigzagPreprojective/README.md) owns zigzag algebras and their braid
+  complexes (§8.1). The Khovanov–Seidel algebra `A_m`, the quotient of the zigzag algebra of a path
+  by the loop at an end vertex, and its braid complexes are owned here (§5.5).
+- [KhovanovArcAlgebras](../KhovanovArcAlgebras/README.md) owns the arc algebras `Hⁿ` (§2.3),
+  Khovanov's tangle bimodules and the invariance of tangle complexes (§§5.1–5.4), and bigraded
+  Hochschild homology of graded algebras with bimodule coefficients (§6.1).
 - [GeometricTopology](../GeometricTopology/README.md) owns collars, gluing, connected sum, tubular
   neighbourhoods, compact surfaces and isotopy extension (§§1.3–1.5, 1.7, 3.3) and braid closures
   (§4.2); [DiagrammaticCoherence](../DiagrammaticCoherence/README.md) owns Morse words of tangles
@@ -979,7 +1039,7 @@ closed evaluation), §§4.1–4.5 (Reidemeister invariance), §5.4 (mirror), §6
 §§8.1–8.2, 8.4–8.7 (plane realizations, nesting, general position, ambient extension, the Reidemeister
 theorem, braid closures), consumed in Layers 1–3, 6 and 7.
 
-### From TauCetiRoadmap.Gl2LinkHomologyFunctoriality (open PR 3771)
+### From TauCetiRoadmap.Gl2LinkHomologyFunctoriality
 
 §2.1 (labelled oriented tangle diagrams), §3.1 (local Reidemeister moves) and §§1.2–1.3 (bounded
 complexes over disk categories, Gaussian elimination), consumed in §§1.1, 1.4 and 7.2.
@@ -1005,46 +1065,55 @@ representation and its faithfulness); TemperleyLiebOperatorAlgebras §2.1 (the s
 - DiagrammaticCoherence §1.5, consumed in §2.2.
 - GeometricTopology §§1.3–1.5, 1.7, 3.3, 4.2, consumed in Layers 2, 6 and 7.
 - AlgebraicTopology Layer 1, consumed in §6.1.
-- KhovanovArcAlgebras (open PR 3776) §2.3 (the arc algebras `Hⁿ`), §§5.1–5.4 (Khovanov's tangle
+- KhovanovArcAlgebras §2.3 (the arc algebras `Hⁿ`), §§5.1–5.4 (Khovanov's tangle
   bimodules, composition, tangle complexes and their invariance) and §6.1 (bigraded Hochschild
   homology with bimodule coefficients), consumed in §7.3.
 
 ## References
 
+Locators of works with an arXiv link follow the numbering of the arXiv version.
+
 - M. M. Asaeda, J. H. Przytycki, A. S. Sikora,
   [Categorification of the Kauffman bracket skein module of I-bundles over surfaces](https://arxiv.org/abs/math/0409414),
-  Algebr. Geom. Topol. 4 (2004), 1177–1210: §2 (the complex and `d² = 0`), §4 (invariance and the
+  Algebr. Geom. Topol. 4 (2004), 1177–1210: Theorem 2.1 (the skein module and its basis of
+  multicurves), Theorem 5.1 (`d² = 0`), Theorem 6.2 (invariance), Theorem 8.1 and Corollary 8.2 (the
   Euler characteristic).
 - L. P. Roberts, [On knot Floer homology in double branched covers](https://arxiv.org/abs/0706.0741),
-  Geom. Topol. 17 (2013): the sutured annular complex and its filtration.
+  Geom. Topol. 17 (2013): §2 (the sutured annular complex and the image of the core), Lemma 1 (the
+  spectral sequence to Khovanov homology).
 - J. E. Grigsby, A. M. Licata, S. M. Wehrli,
   [Annular Khovanov homology and knotted Schur–Weyl representations](https://arxiv.org/abs/1505.04386),
-  Compos. Math. 154 (2018): §4.2.1 (the `V`/`V*` assignment), Propositions 1–2, §9.1 (classical
-  Schur–Weyl duality).
+  Compos. Math. 154 (2018): §4.2.1 (the `V`/`V*` assignment), Propositions 1–3 and 9, §9.1 with
+  Remark 11 and Proposition 13 (classical Schur–Weyl duality).
 - D. Auroux, J. E. Grigsby, S. M. Wehrli,
   [Sutured Khovanov homology, Hochschild homology, and the Ozsváth–Szabó spectral sequence](https://arxiv.org/abs/1303.1986),
-  Trans. Amer. Math. Soc. 367 (2015): Theorem 5.1.
+  Trans. Amer. Math. Soc. 367 (2015): §4.2 (the algebras `A_m` and their bimodules), Theorem 5.1.
 - A. Beliakova, K. Putyra, S. M. Wehrli,
   [Quantum link homology via trace functor I](https://arxiv.org/abs/1605.03523), Invent. Math. 215
-  (2019): horizontal traces of endobicategories, the twist `Σ_q`, quantum annular homology.
+  (2019): §§3–4 (horizontal traces of endobicategories), §3.7, equation (3.30) (the twist `Σ_q`),
+  Theorem B and §6.3 (quantum annular homology).
 - H. Queffelec, D. E. V. Rose, A. Sartori,
-  [Annular evaluation and link homology](https://arxiv.org/abs/1802.04131): categorical traces and the
-  annular evaluation functor.
+  [Annular evaluation and link homology](https://arxiv.org/abs/1802.04131): §4.3 (horizontal traces),
+  §§4–5 (the annular evaluation functor).
 - L. Rozansky,
   [A categorification of the stable SU(2) Witten–Reshetikhin–Turaev invariant of links in S²×S¹](https://arxiv.org/abs/1011.1958):
-  the stable limit and the Hochschild description.
-- L. Rozansky, *An infinite torus braid yields a categorified Jones–Wenzl projector*, Fund. Math. 225
-  (2014): the infinite twist.
-- M. Willis, *Khovanov homology for links in #^r(S²×S¹)*, Michigan Math. J. 70 (2021).
+  Theorems 2.2 and 2.4 (links in `S² × S¹` as closures of tangles), Theorems 6.3 and 6.8 (the stable
+  limit and the Hochschild description, over `ℚ`).
+- L. Rozansky,
+  [An infinite torus braid yields a categorified Jones–Wenzl projector](https://arxiv.org/abs/1005.3266),
+  Fund. Math. 225 (2014): §2.2.3 (stabilization of torus braid complexes on any number of strands),
+  §§3–4 (the infinite twist).
+- M. Willis, [Khovanov homology for links in #^r(S²×S¹)](https://arxiv.org/abs/1812.06584), Michigan
+  Math. J. 70 (2021): Theorems 1.1 and 3.9 (invariance up to overall grading shifts).
 - M. Willis, [Stabilization of the Khovanov homotopy type of torus links](https://arxiv.org/abs/1511.02742),
   Int. Math. Res. Not. (2017); M. Stošić,
   [Homological thickness and stability of torus knots](https://arxiv.org/abs/math/0511532), Algebr.
   Geom. Topol. 7 (2007): stabilization of torus link homology.
 - J. E. Grigsby, Y. Ni, [Sutured Khovanov homology distinguishes braids from other tangles](https://arxiv.org/abs/1305.2183),
-  Math. Res. Lett. 21 (2014): the top annular grading.
+  Math. Res. Lett. 21 (2014): Propositions 2.4–2.5 (the top annular grading).
 - H. R. Morton, *Threading knot diagrams*, Math. Proc. Cambridge Philos. Soc. 99 (1986): closed braids
   in the solid torus.
 - J. H. Przytycki, *Fundamentals of Kauffman bracket skein modules*, Kobe J. Math. 16 (1999): the skein
   module of `F × I`.
-- M. Khovanov, P. Seidel, *Quivers, Floer cohomology, and braid group actions*, J. Amer. Math. Soc. 15
-  (2002).
+- M. Khovanov, P. Seidel, [Quivers, Floer cohomology, and braid group actions](https://arxiv.org/abs/math/0006056),
+  J. Amer. Math. Soc. 15 (2002): §1b (the algebras `A_m`), §2d (the braid complexes).
