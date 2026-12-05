@@ -286,13 +286,12 @@ this roadmap's own. Mathlib derives no pentagon from other pentagons: its cohere
     `n`, through the face `Pent a b c (d ⊗ v)`. Lean: `PreFSymbols.pentagonAt_of_generators`.
   - *First slot (mirror):* if `PentagonAt P v b c d e` holds for all `b c d e` and `v ∈ G`, then
     it holds at `(a, b, c, d, e)` for all `a ∈ S(G)`, through the face `Pent (a ⊗ v) b c d`: the
-    other five faces of `K₅` on `(a, v, b, c, d)` have first object `a` or `v`. Lean (proposed
-    name): `PreFSymbols.pentagonAt_of_generators'`.
+    other five faces of `K₅` on `(a, v, b, c, d)` have first object `a` or `v`. Lean: the
+    first-slot analogue of `PreFSymbols.pentagonAt_of_generators`, not stated in `Suggested.lean`.
   - Only the invertibility of `F` is used, not the triangle.
 - **Constructors.** `FSymbols.ofGenerators G` builds an `FSymbols` from a `PreFSymbols` and the
-  fourth-slot pentagons for `v ∈ G`, when `S(G) ∪ {u} = ι`. `FSymbols.ofGenerators'` (proposed
-  name) does the same from the first-slot pentagons. `Suggested.lean` states the case
-  `S(G) = ι` only.
+  fourth-slot pentagons for `v ∈ G`, when `S(G) ∪ {u} = ι`. An analogous constructor does the
+  same from the first-slot pentagons. `Suggested.lean` states the case `S(G) = ι` only.
   - If `u ∉ S(G)`, they also take `F^{abu}_d = 1` (respectively `F^{ubc}_d = 1`), the identity
     of the canonical identification of `Left a b u d` with `Right a b u d`, under which the
     remaining pentagons hold identically.
@@ -490,7 +489,7 @@ The analogue of 1.4. The statements and proofs are this roadmap's own.
     the generator in the second slot. Lean: `PreRSymbols.hexagonReverseAt_of_generators`.
   - The indices `d` and `g` of the Conventions are always arbitrary.
   - If `u ∉ S(G)`, the unit instances also need `R^{au}_a = R^{ua}_a = 1`.
-  - `RSymbols.ofGenerators G` (proposed name) packages this.
+  - A constructor of `RSymbols`, analogous to `FSymbols.ofGenerators G`, packages this.
 
 *Needs:* 4.1, 1.4; Mathlib `BraidedCategory`.
 
