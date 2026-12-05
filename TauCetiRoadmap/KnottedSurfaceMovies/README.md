@@ -47,7 +47,7 @@ arbitrary compact surface and does not rebuild it. The CerfTheory roadmap suppli
 one-parameter theorem on cornered triads, which drives the Morse movie theorem, and the
 SurfacesInFourManifolds roadmap the neat surfaces, isotopies rel boundary and Morse position in
 products. [GeometricTopology](../GeometricTopology/README.md) supplies collars, gluing, compact
-surfaces, isotopy extension and diffeomorphism groups. The Gl2LinkHomologyFunctoriality and
+surfaces, isotopy extension and diffeomorphism groups. The GlNLinkHomologyFunctoriality and
 AnnularKhovanovHomology roadmaps consume the movie theorems for discs and for arbitrary surfaces.
 
 Layer 1 builds tangles in 3-manifolds rel boundary, the cornered products `M × [0, 1]`, tangle
@@ -508,7 +508,7 @@ relations.
 
 ## Downstream consumers
 
-- The Gl2LinkHomologyFunctoriality roadmap consumes §§3.1–3.2 and 4.1–4.5 for `F` a disc: its
+- The GlNLinkHomologyFunctoriality roadmap consumes §§3.1–3.2 and 4.1–4.5 for `F` a disc: its
   diagram movies are those of §4.1, its relations those of §4.1 in Bar-Natan's numbering, its
   geometric tangle cobordisms those of §4.5, and its canopolis structure that of §4.4.
 - The AnnularKhovanovHomology roadmap consumes §§3.1–3.2 and 4.1–4.4 for arbitrary `F`: diagrams
@@ -536,7 +536,7 @@ diagrams with coupons (DiagrammaticCoherence §1.3); collars, gluing, compact su
 diffeomorphism groups and isotopy extension (GeometricTopology Layers 1 and 3).
 
 Outside this roadmap: link homology and its functoriality (KhovanovHomology,
-Gl2LinkHomologyFunctoriality, AnnularKhovanovHomology); surfaces in 4-manifolds that are not
+GlNLinkHomologyFunctoriality, AnnularKhovanovHomology); surfaces in 4-manifolds that are not
 products with an interval, banded unlink diagrams in Kirby diagrams and the classification of
 knotted surfaces; framed, decorated or foam-valued surfaces (knotted foams and their movie moves);
 non-orientable surfaces; immersed surfaces; and diagrammatic presentations of tangles in
