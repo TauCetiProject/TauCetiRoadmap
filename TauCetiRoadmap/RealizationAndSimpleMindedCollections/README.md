@@ -117,7 +117,7 @@ These choices are part of the specification.
 6. **Bounded derived categories.** For an abelian category `A`, `Dᵇ(A)` in Layers 0–4 is Mathlib's
    `DerivedCategory.Bounded A`, with the t-structure `(DerivedCategory.TStructure.t).onBounded`, and
    `A` sits in its heart through `DerivedCategory.singleFunctor A 0`. The homotopy category of
-   bounded complexes is Tau Ceti's `HomotopyCategory.Bounded`, with localization functor
+   bounded complexes is Tau Ceti's `TauCeti.HomotopyCategory.Bounded`, with localization functor
    `TauCeti.DerivedCategory.Bounded.Qh`. In Layers 5–6 `Dᵇ(A)` means the stable ∞-category of §5.1,
    whose homotopy category is identified with Mathlib's there.
 7. **Filtered triangulated categories.** These follow Beilinson's Appendix with decreasing
@@ -328,7 +328,7 @@ isomorphisms) carries a bounded t-structure, then `E` is closed under retracts i
 idempotent of an object of `E` splits in `E` and its image in `C` is unique up to isomorphism.
 
 *Needs:* Mathlib `IsIdempotentComplete`, `ObjectProperty.IsStableUnderRetracts`,
-`ObjectProperty.IsTriangulated`; BridgelandStability §1.1.
+`ObjectProperty.IsTriangulated`.
 
 ### 1.4 From a simple-minded collection to a t-structure
 
@@ -382,8 +382,9 @@ Let `Λ` be a finite-dimensional algebra over `k` (Convention 11) with simple mo
 - *Count* (`card_eq_of_isSimpleMinded` in `Suggested.lean`): every simple-minded collection in
   `Dᵇ(mod Λ)` has exactly `n` members. The route: its heart `A` has `AbelianK0 A ≅ ℤ^{#S}` when `S`
   is finite (BridgelandStability §8.2), `AbelianK0 A ≅ TriangulatedK0 (Dᵇ(mod Λ)) ≅ AbelianK0 (mod Λ)
-  ≅ ℤⁿ` (BridgelandStability §1.1); for infinite `S`, the classes `[Sᵢ]` are linearly independent in
-  `K₀ ≅ ℤⁿ` (§0.4), which is impossible.
+  ≅ ℤⁿ` (BridgelandStability §1.1); if `S` had `n + 1` distinct members, their classes would be
+  linearly independent in `K₀ ≅ ℤⁿ`, as the Jordan–Hölder multiplicities `[− : Sᵢ]` of the heart
+  (BridgelandStability §3.3) are additive on short exact sequences and separate them.
 - Every member of a simple-minded collection has `End(Sᵢ)` a division algebra finite over `k`.
 
 *Needs:* Layer 1; §0.4; BridgelandStability §§1.1, 8.2; Mathlib `FGModuleCat`, its abelian
@@ -523,7 +524,7 @@ cochain complexes in `A` (Beilinson, Appendix; BBD, §3.1).
 Let `t` be bounded on `D` with heart `A` (identified through `e : A ≌ t.heart.FullSubcategory`) and
 let `D` have a filtered enhancement. Define `real` as the composite of the equivalence of §4.3 with
 the inclusion of the heart and `ω`, on bounded complexes; prove that it factors through
-`HomotopyCategory.Bounded A` and then through `Qh` to a functor `real : Dᵇ(A) → D`. Prove
+`TauCeti.HomotopyCategory.Bounded A` and then through `Qh` to a functor `real : Dᵇ(A) → D`. Prove
 (`exists_realization` in `Suggested.lean`; BBD, §3.1, the construction of `real` and its
 exactness):
 
@@ -533,7 +534,7 @@ exactness):
   `i ≤ 1` and injective for `i = 2` (BBD, Remark 3.1.17);
 - for the enhancement `DFᵇ(A)` of §4.2 and `D = Dᵇ(A)`, `real ≅ 𝟭`.
 
-*Needs:* §§4.1–4.3; Tau Ceti `HomotopyCategory.Bounded`, `TauCeti.DerivedCategory.Bounded.Qh`;
+*Needs:* §§4.1–4.3; Tau Ceti `TauCeti.HomotopyCategory.Bounded`, `TauCeti.DerivedCategory.Bounded.Qh`;
 Mathlib `DerivedCategory.Bounded`, `DerivedCategory.singleFunctor`, `Functor.TExact`,
 `TStructure.onBounded`, `Abelian.Ext`.
 
@@ -925,7 +926,7 @@ under `CategoryTheory/Triangulated/TStructure/` do not exist; they are on `main`
   `TauCeti.finiteModulesExactStructure_eq_abelian`.
 - *Bounded homotopy and derived categories*
   (`Algebra/Homology/HomotopyCategory/Bounded/Basic.lean`,
-  `Algebra/Homology/DerivedCategory/Bounded/`): `HomotopyCategory.Bounded`,
+  `Algebra/Homology/DerivedCategory/Bounded/`): `TauCeti.HomotopyCategory.Bounded`,
   `TauCeti.DerivedCategory.Bounded.Qh`, `CategoryTheory.Functor.mapBoundedDerivedCategory`.
 - *DG categories and the dg nerve*: `TauCeti.linearHomComplexEnrichedCategory`,
   `TauCeti.DGFullSubcategory`, `TauCeti.dgNerve`, `TauCeti.dgNerve.quasicategory`,
