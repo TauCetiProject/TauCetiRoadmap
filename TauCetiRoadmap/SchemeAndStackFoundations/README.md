@@ -1579,15 +1579,17 @@ points (any infinite set of closed points of an irreducible curve) gives countab
 `Φ(C_t)` with dense union; for `X` a surface and `Φ(C_t)` of dimension one they are infinitely
 many distinct curves unless `Φ` contracts the family, and `dense_iUnion_curves` applies directly.
 This is the density step of a spread-out family of rational curves `Φ : ℙ¹ × T → S` on a surface,
-as in EllipticSurfacesAndUniruledness §2.4 (https://github.com/TauCetiProject/TauCetiRoadmap/pull/3789).
+as in the EllipticSurfacesAndUniruledness roadmap (open PR
+https://github.com/TauCetiProject/TauCetiRoadmap/pull/3789), §2.4, which cites
+`dense_iUnion_image_fiber` and `dense_iUnion_curves` here.
 
 Specialization. A nonempty Zariski open condition on a parameter space is met by some member of
 any Zariski-dense family of points: this is `Dense.inter_open_nonempty` in Mathlib and is not
 restated. Any infinite set of closed points of an irreducible curve is dense, since the proper
 closed subsets of a curve are finite; for instance an infinite set of characters on the canonical
-curve of a one-cusped hyperbolic knot complement (GeometricTopologyPartII Layer 3,
-https://github.com/TauCetiProject/TauCetiRoadmap/pull/3784) meets every nonempty open condition,
-such as the nonvanishing of a nonconstant peripheral trace function (its §7.5). Prove
+curve of a one-cusped hyperbolic knot complement (the GeometricTopologyPartII roadmap, open PR
+https://github.com/TauCetiProject/TauCetiRoadmap/pull/3784, Layer 3) meets every nonempty open
+condition, such as the nonvanishing of a nonconstant peripheral trace function (its §§4.6, 7.5). Prove
 `infinite_setOf_inter_nonempty`: if `S_i ⊆ X` is a family of sets, indexed for
 example by primes, such that for every finite set `F` of indices `⋃_{i ∉ F} S_i` is dense, then
 every nonempty open `U` meets `S_i` for infinitely many `i` (otherwise the union over the
