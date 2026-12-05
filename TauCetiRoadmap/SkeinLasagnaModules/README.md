@@ -70,7 +70,7 @@ is the Lee module and the lasagna `s`-invariants, and Layer 8 the blob complex.
    `TauCeti.Manifold.Orientation I W (Fin 4)` as data. Boundaries carry Tau Ceti's boundary
    charts (`TauCeti.boundaryChartedSpace`) and the outward-normal-first boundary orientation of
    DifferentialGeometry Layer 5. Corners arising from gluing along parts of the boundary are
-   handled by GeometricTopology §1.3. `−W` is `W` with the opposite orientation.
+   handled by GeometricTopology §1.3; surfaces meeting such corners are §3.4's tangle gluing. `−W` is `W` with the opposite orientation.
 2. **Abstract spheres and balls.** An *abstract 3-sphere* is a closed oriented three-manifold
    admitting an orientation-preserving diffeomorphism to the round `S³`, the diffeomorphism not
    chosen; an *abstract 4-ball* is an oriented four-manifold with boundary admitting an
@@ -362,32 +362,37 @@ Prove:
   `Ψ : S₀²(W; L ∪ L₀) ⊗ S₀²(Z; L̄ ∪ L₁) → S₀²(W ∪_Y Z; L₀ ∪ L₁)` is well defined, associative and
   natural; for a fixed filling `G` of `Z` the cobordism maps `Ψ_{Z;G}` compose
   (Manolescu–Walker–Wedrich, (3)–(6)). For a surface `S ⊂ Z` with `n` dots, `Ψ_{Z;S(n•)}` is the
-  map of the filling with `n` extra input balls meeting `S` in unknots labelled `X`. Gluing along a
-  three-manifold with boundary, meeting the link in points, is Ren–Willis, Proposition 2.5:
-  the sum of the gluing maps over all tangles is surjective.
+  map of the filling with `n` extra input balls meeting `S` in unknots labelled `X`.
+- *Tangle gluing.* Let `W = W₁ ∪_P W₂` be cut along a compact three-manifold `P ⊂ W` with
+  `∂P ⊂ ∂W` transverse to `L`, so that `W₁`, `W₂` have corners along `∂P` and `L` meets `P` in a
+  finite set of points. Build here what this needs, as SurfacesInFourManifolds (PR 3781) excludes
+  it: surfaces in `Wᵢ` whose boundary is a framed tangle in `∂Wᵢ`, meeting the corner `∂P`
+  transversally in those points, with collars compatible with the corner; their isotopy rel
+  boundary; and gluing along `P` with corners rounded by GeometricTopology §1.3, extending the
+  framings along the collars. Prove Ren–Willis, Proposition 2.5: the sum of the gluing maps over
+  all framed tangles in `P` with the given endpoints is surjective onto `S₀²(W; L)`, by isotoping
+  a filling transverse to `P` with input balls off `P`. §5.4 uses this along belt spheres.
 - *Inclusions.* An inclusion `W ⊂ int W'` with `L = ∅` induces `i_*` by gluing the empty filling
   of `W' ∖ int W`, sending `[∅]` to `[∅]`.
 - *Disjoint union.* For every `R`,
   `S₀²(W₁ ⊔ W₂; L₁ ⊔ L₂) ≅ S₀²(W₁; L₁) ⊗_R S₀²(W₂; L₂)`, since every ball lies in one component.
 
-*Needs:* §§3.2–3.3; GeometricTopology §§1.1, 1.3, 3.3.
+*Needs:* §§3.2–3.3; GeometricTopology §§1.1, 1.3, 3.3; SurfacesInFourManifolds (PR 3781, §§1.3, 6.3 collars and gluing along links).
 
 ### 3.5 The space of skeins
 
 Define `Ω(W; L)`, the set of skeins rel `L` modulo isotopy rel boundary and enclosing balls (the
 connected components of the skein category of §3.2), and prove Ren–Willis, Theorem 2.13: taking
-the homology class is a bijection `Ω(W; L) ≅ H₂^L(W)`. Surjectivity: prove here that every class
-of `H₂^L(W)` is the relative class of a properly embedded oriented surface bounded by `L`
-(Poincaré–Lefschetz duality and a transverse preimage, as in Ren–Willis's proof), and remove small
+the homology class is a bijection `Ω(W; L) ≅ H₂^L(W)`. Surjectivity: represent a class by a
+surface bounded by `L` (SurfacesInFourManifolds, PR 3781, §6.1, representability), and remove small
 balls to kill the framing obstruction in `H²(Σ, L)`.
 Injectivity: framed cobordism of skeins (their Lemma 2.14, by the elementary moves (i)–(v)), and
 an immersed three-manifold in `W° × [0, 1]` cobounding the two skeins, made embedded and framed by
 removing neighbourhoods of one-complexes. Deduce that `S₀²(W; L; α)` is a quotient of
 `⊗ᵢ KhR₂(∂Bᵢ, Lᵢ)` for any single skein in class `α`, summed over its own replacements.
 
-*Needs:* §§3.2–3.3; SurfacesInFourManifolds (PR 3781, §3.3 relative classes of surfaces, §2.4
-framings); AlgebraicTopology §6.4 (duality, for the representability of relative classes);
-DeRhamCohomologyAndDuality Layer 5.
+*Needs:* §§3.2–3.3; SurfacesInFourManifolds (PR 3781, §6.1 representability of relative classes,
+§3.3 relative classes of surfaces, §2.4 framings); DeRhamCohomologyAndDuality Layer 5.
 
 ### 3.6 Neck cutting
 
@@ -540,7 +545,7 @@ Definition 4.9). Prove their Theorem 3.10: for a handle decomposition
 `W₁ ⊆ W₂ ⊆ W₃ ⊆ W₄`, `S₀²(W₄; L)` is the quotient of the cabled module of `W₁` by the three-handle
 coequalizers.
 
-*Needs:* §§3.6, 4.4–4.5, 5.2–5.3.
+*Needs:* §§3.4, 3.6, 4.4–4.5, 5.2–5.3.
 
 ## Layer 6: the gl(2) module
 
@@ -698,7 +703,7 @@ a future roadmap. Contributors should not attempt them from this roadmap.
 **This roadmap owns** the framed normalization `KhR₂` of gl(2) link homology and its framing
 number, relative self-intersection, duality and copairing (Layer 1); the lasagna operad and the
 lasagna algebra structure on `KhR₂` (Layer 2); lasagna fillings, the skein lasagna module, its
-presentations, gradings, functoriality, gluing, the space of skeins and neck cutting (Layer 3); the
+presentations, gradings, functoriality, gluing (including surfaces with tangle boundary at the corners of a cut), the space of skeins and neck cutting (Layer 3); the
 ball, three- and four-handle, four-sphere, empty-filling, connected-sum and one-handle results
 (Layer 4); the cabled modules and the two-, three- and one-handle formulas (Layer 5); the gl(2)
 framing and orientation changes, the symmetric group action on cables and `S² × D²` (Layer 6); the
@@ -779,8 +784,10 @@ Manolescu–Walker–Wedrich, Theorem 1.5(b)–(c) and Theorem 4.23 (infinite di
   boundary and ambient isotopy extension), §§6.1–6.3 (surfaces bounded by links, link cobordisms
   in `S³ × [0, 1]` and surfaces in `B⁴`, gluing along boundary links), §7.2 (surfaces in the
   four-ball as capped link cobordisms).
-- The representation of relative classes in `H₂(W, L)` by embedded surfaces is not there; §3.5
-  proves it here.
+- §6.1 also supplies the representability of classes of `H₂(W, L)` with boundary `[L]` by
+  surfaces bounded by `L`, used in §3.5.
+- Surfaces with tangle boundary meeting the corners of a cut are excluded there; the *tangle
+  gluing* target of §3.4 builds them here.
 
 ### From FourManifolds
 
