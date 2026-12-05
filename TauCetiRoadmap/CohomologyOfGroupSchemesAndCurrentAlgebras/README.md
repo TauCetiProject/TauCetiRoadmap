@@ -38,7 +38,9 @@ cohomology for linearly reductive groups is ReductiveGroups Layer 6A, already im
 Ceti. The composite-functor spectral sequence is SpectralSequencesAndConvergencePartII Layer 3.
 The Chevalley–Eilenberg complex is ArithmeticLocallySymmetricSpaces ALS.F.5, implemented in Tau
 Ceti with its relative subcomplex. Jet groups, the positive loop group and its congruence
-subgroups come from Tau Ceti's loop-group files and FormalConnectionsOpers F3.1. AffineLieAlgebras
+subgroups come from Tau Ceti's loop-group files and FormalConnectionsOpers F3.1, and the structure
+of jet group schemes (constant-jet splitting, truncation kernels) from the JetSchemesAndArcSpaces
+roadmap (open PR 3792) Layer 5. AffineLieAlgebras
 A1 owns the continuous degree-two cohomology of `𝔤((t))`, and this roadmap supplies it the
 all-degree cohomology of the positive part `𝔤⟦t⟧`.
 
@@ -618,7 +620,11 @@ Consume Tau Ceti's jet groups `J_N G` (`TauCeti.HopfAlgebra.jetHopfAlgebra k O(G
 `L⁺G = G(k⟦t⟧)` with coordinate Hopf algebra `positiveLoopHopfAlgebra k O(G)`, the directed
 colimit of the jet Hopf algebras (`positiveLoopPointsMulEquiv`, `positiveLoopJetLimitMulEquiv`).
 From FormalConnectionsOpers F3.1 consume the congruence subgroups `K_N`, their normality, and the
-BCH isomorphisms `exp_N`. Prove:
+BCH isomorphisms `exp_N`. From the JetSchemesAndArcSpaces roadmap (open PR 3792) consume its 5.1
+(jet group schemes, whose Hopf algebras are Tau Ceti's `jetHopfAlgebra`, and the constant-jet
+splitting `J_m G ≅ G ⋉ K_m`) and its 5.2 (the kernels of `J_{m+1} G → J_m G` are vector groups on
+`Lie G`, so `K_m` is smooth connected unipotent for smooth `G` over a field); its `J_m` is this
+roadmap's `J_{m+1}`. Prove:
 
 - `Lie(J_N G) ≅ 𝔤[t]/t^N` as Lie algebras, naturally in `G`, and compatibly with truncation; more
   generally `Lie(Res_{B/k} G_B) ≅ B ⊗ 𝔤` for a finite free `k`-algebra `B`, computed on
@@ -633,7 +639,7 @@ BCH isomorphisms `exp_N`. Prove:
   its differential is the weight grading of Convention 5.
 
 *Needs:* Tau Ceti `LoopGroup/Jet`, `LoopGroup/Basic`, `WeilRestriction`; FormalConnectionsOpers
-F3.1; ReductiveGroups 6A; 1.4.
+F3.1; JetSchemesAndArcSpaces (open PR 3792) 5.1–5.2; ReductiveGroups 6A; 1.4.
 
 ### 5.2 Cohomology of jet groups
 
@@ -731,7 +737,7 @@ For `G = SL₂`: `H⁰(J₂G, k) = k`, `H³(J₂G, k) = k` (weight 3), and the c
 ### Dependencies
 
 Layers 1–4; Tau Ceti loop-group and Weil-restriction files; FormalConnectionsOpers F3.1;
-ReductiveGroups 6A.
+JetSchemesAndArcSpaces (open PR 3792) Layer 5; ReductiveGroups 6A.
 
 ## Scope and ownership
 
@@ -765,6 +771,11 @@ It leaves to their owners:
   `𝔤((t))`: AffineLieAlgebras A1;
 - formal loop groups, congruence subgroups and the BCH exponential: FormalConnectionsOpers F3.1;
   group versus Lie algebra invariants: FormalConnectionsOpers F4.3;
+- jet schemes and jet group schemes over arbitrary bases, the constant-jet splitting and the
+  truncation kernels as vector groups: the JetSchemesAndArcSpaces roadmap (open PR 3792) Layer 5;
+- elementary generation of the groups of points `SLₙ(k[t]/t^N)` and `SLₙ(k⟦t⟧)` as matrix groups:
+  the ElementaryGenerationOverLocalRings roadmap (open PR 3795); the arguments here are
+  scheme-theoretic and do not use it;
 - Kac–Moody algebras, Weyl groups, minimal coset representatives and the Casimir operator:
   KacMoody; Tannakian presentations of pro-algebraic groups: MotivesAndAlgebraicCycles 6.3; the
   polynomial Poincaré lemma: RationalHomotopyModels 4.2.
@@ -869,6 +880,13 @@ Lie algebra invariants for connected groups).
 Layer 0 (realizations), §1.3 (invariant form), §1.5 (the untwisted affine algebra as loops plus a
 degree derivation), §§2.1–2.3 (Weyl group, inversion sets, minimal coset representatives), §3.3
 (generalized Casimir operator).
+
+### From JetSchemesAndArcSpaces (open PR 3792)
+
+§5.1 (jet group schemes as group objects, their Hopf algebras `jetHopfAlgebra`, the constant-jet
+splitting `J_m G ≅ G ⋉ K_m`) and §5.2 (the truncation kernels are the vector group on `Lie G`; for
+smooth `G` over a field, `K_m` is smooth, connected and unipotent), used in 5.1. Its `J_m G` has
+points `G(T[u]/u^{m+1})` and is this roadmap's `J_{m+1} G`.
 
 ### From MotivesAndAlgebraicCycles
 
