@@ -24,14 +24,16 @@ Headline theorems stated here: the mate correspondence of 2.3
 `iterated_mateEquiv_conjugateEquiv`), Frobenius against exponentials of 2.5
 (`CoproductAlong.isFrobenius_iff_isIso_expComparison`, which is Mathlib's
 `frobeniusMorphism_iso_of_expComparison_iso` and `expComparison_iso_of_frobeniusMorphism_iso`
-for a reindexing functor), and the recognition theorem of 4.2 in its three parts.
+for a reindexing functor), Lawvere's theorem of 3.3 (`nonempty_coproductAlong`,
+`isFrobenius_coproductAlong` and `nonempty_lawvereFormula_adj`, the last for the formula with the
+factors of the base product exchanged), and the recognition theorem of 4.2 in its three parts.
+
+The reindexing functors and their identity and composition isomorphisms are targets of the roadmap
+FunctorOfPoints (1.1); they are given bodies here, in the form for an arbitrary `HasFibers`
+instance, because the headline statements need them.
 
 Headline theorems not stated here, with the carrier each one lacks:
 
-* Lawvere's formula of 3.3: it needs the equality predicate `Eq(J)` of 3.2, an object of the
-  fibre over `J ⊗ J` obtained by transport along `𝟙_ _ ⊗ J ≅ J`, and the simple coproduct along
-  `snd I J` obtained from the one along `fst J I` by the symmetry; neither transport is
-  constructed here.
 * The examples of Layer 5: they need the fibration `∫ P` of an indexed preorder `P` of 5.1 and
   the comparison of its reindexing with `P.map`. The Beck–Chevalley identity for
   `Subobject.exists` and `Subobject.pullback` in a regular category, which 5.3 uses, is a target
@@ -380,6 +382,35 @@ theorem isFirstOrderFibration_of_coproductAlong [∀ I : 𝒮, MonoidalClosed (H
     IsFirstOrderFibration p ∧
       ∀ {K I L J : 𝒮} {r : K ⟶ I} {v : K ⟶ L} {u : I ⟶ J} {s : L ⟶ J}
         (sq : IsPullback r v u s), SatisfiesBeckChevalleyProduct p sq.w :=
+  sorry
+
+/-- Layer 3.3: a regular fibration has a coproduct along every map. -/
+theorem nonempty_coproductAlong [IsRegularFibration p] {I J : 𝒮} (u : I ⟶ J) :
+    Nonempty (CoproductAlong p u) :=
+  sorry
+
+/-- Layer 3.3: in a regular fibration every coproduct along a map satisfies Frobenius. -/
+theorem isFrobenius_coproductAlong [IsRegularFibration p] {I J : 𝒮} {u : I ⟶ J}
+    (c : CoproductAlong p u) : c.IsFrobenius :=
+  sorry
+
+/-- Layer 3.3: Lawvere's formula `X ↦ ∐_{(J,I)} ((snd J I)^* X ∧ Eq(u(i), j))` for `u : I ⟶ J`,
+the form of 3.3 with the factors of `J ⊗ I` exchanged, so that the coproduct `c` is along the
+projection `fst J I` and no transport along the symmetry is needed. The predicate `Eq(u(i), j)`
+over `J ⊗ I` is the reindexing of `Eq_{𝟙_, J} ⊤` (the coproduct `e` along `δ_{𝟙_, J}` applied to
+the terminal object) along `J ⊗ I ⟶ (𝟙_ ⊗ J) ⊗ J`, `(j, i) ↦ ((⋆, u i), j)`, so that no
+transport along `𝟙_ ⊗ J ≅ J` is needed either. -/
+noncomputable def lawvereFormula {I J : 𝒮} (u : I ⟶ J) (c : CoproductAlong p (fst J I))
+    (e : CoproductAlong p (paramDiag (𝟙_ 𝒮) J)) : HasFibers.Fib p I ⥤ HasFibers.Fib p J :=
+  reindex p (snd J I) ⋙
+    tensorRight ((reindex p (lift (lift (toUnit _) (snd J I ≫ u)) (fst J I))).obj
+      (e.functor.obj (𝟙_ _))) ⋙ c.functor
+
+/-- Layer 3.3, Lawvere's theorem: in a regular fibration the formula is left adjoint to `u^*`,
+whatever coproducts `c` and `e` are chosen. -/
+theorem nonempty_lawvereFormula_adj [IsRegularFibration p] {I J : 𝒮} (u : I ⟶ J)
+    (c : CoproductAlong p (fst J I)) (e : CoproductAlong p (paramDiag (𝟙_ 𝒮) J)) :
+    Nonempty (lawvereFormula u c e ⊣ reindex p u) :=
   sorry
 
 end Frobenius

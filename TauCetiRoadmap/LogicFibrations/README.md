@@ -17,14 +17,16 @@ along an arbitrary map (3.3); the recognition of the three classes from coproduc
 regular, coherent and intuitionistic first-order logic (6.5).
 
 The roadmap builds on Mathlib's fibered categories (`Functor.IsFibered`, `HasFibers`, cartesian
-morphisms), which supply the fibrations and their fibres but no reindexing functors; on Mathlib's
-mate calculus for adjunctions; and on Mathlib's regular categories and subobject lattices, which
-supply images, pullback of subobjects and Frobenius reciprocity for the main example. The
-Beck–Chevalley identity for images in a regular category and the regularity of `Type u`, used in
-5.3, are targets of the roadmap BicategoriesOfRelations (its 4.1 and 4.4) and are cited from it.
-This roadmap feeds the roadmap DoubleCategoricalQuantification, which proves that the
-source–target fibration of a suitably structured double category of relations is a regular, a
-coherent and a first-order fibration.
+morphisms), which supply the fibrations and their fibres; on the roadmap FunctorOfPoints (its 1.1
+and 1.2), whose targets are the reindexing functors of a choice of cartesian lifts, their identity
+and composition isomorphisms with the coherence laws, cartesian functors over a fixed base and the
+pseudofunctor of fibres, and which Layer 0 cites; on Mathlib's mate calculus for adjunctions; and
+on Mathlib's regular categories and subobject lattices, which supply images, pullback of subobjects
+and Frobenius reciprocity for the main example. The Beck–Chevalley identity for images in a regular
+category and the regularity of `Type u`, used in 5.3, are targets of the roadmap
+BicategoriesOfRelations (its 4.1 and 4.4) and are cited from it. This roadmap feeds the roadmap
+DoubleCategoricalQuantification, which proves that the source–target fibration of a suitably
+structured double category of relations is a regular, a coherent and a first-order fibration.
 
 ## Conventions
 
@@ -103,12 +105,17 @@ live in one further universe.
 
 ### 0.1 Reindexing functors
 
-For a fibration `p` with `[HasFibers p]` and `u : I ⟶ J`, define `reindex p u : E_J ⥤ E_I`. On an
-object `Y` it is the domain of a chosen cartesian lift of `u` with codomain `Y`, taken in the fibre
-over `I` (Mathlib's `HasFibers.mkPullback` and `HasFibers.pullbackMap`). On a morphism it is the
-unique vertical map induced by the universal property of the lift (`HasFibers.inducedMap`). Write
+The pullback functors of a fibration, built from a choice of cartesian lifts, and their
+independence of that choice up to coherent isomorphism are targets of FunctorOfPoints 1.1 and are
+cited from it. This section states them in the form used below, for an arbitrary `HasFibers`
+instance. For a fibration `p` with `[HasFibers p]` and `u : I ⟶ J`, `reindex p u : E_J ⥤ E_I` is
+the pullback functor of the cartesian lifts chosen by the instance: on an object `Y` it is the
+domain of the lift of `u` with codomain `Y`, taken in the fibre over `I` (Mathlib's
+`HasFibers.mkPullback` and `HasFibers.pullbackMap`); on a morphism it is the unique vertical map
+induced by the universal property of the lift (`HasFibers.inducedMap`). Write
 `u̅_Y : u^* Y ⟶ Y` for the chosen cartesian lift (`reindexLift p u Y`), a morphism of `E` over
-`u`, natural in `Y`.
+`u`, natural in `Y`. Prove that, under the comparison of fibres given by `HasFibers.canonical p`,
+`reindex p u` is isomorphic to the pullback functor of FunctorOfPoints 1.1.
 
 Prove the universal property in the form used everywhere below: for `X` over `I` and `Y` over `J`,
 composition with `u̅_Y` is a bijection between morphisms `X ⟶ u^* Y` of `E_I` and morphisms
@@ -119,8 +126,8 @@ composition with `u̅_Y` is a bijection between morphisms `X ⟶ u^* Y` of `E_I`
 - `reindex p u` with its action on objects and morphisms, and `u̅_Y` with its `IsCartesian` (hence
   `IsStronglyCartesian`) instance and naturality in `Y`.
 - The hom-set bijection, with both directions named, and its naturality squares.
-- Uniqueness: any functor `G : E_J ⥤ E_I` with a natural family of cartesian morphisms
-  `G Y ⟶ Y` over `u` is canonically isomorphic to `reindex p u`, compatibly with the families.
+- The comparison with the pullback functor of FunctorOfPoints 1.1, whose independence of the
+  choice of lifts is cited from there.
 - Independence of the `HasFibers` instance: for two instances, reindexing commutes with the
   comparison equivalences of fibres up to a canonical isomorphism.
 - `reindex p u` is an equivalence when `u` is an isomorphism.
@@ -137,12 +144,16 @@ composition with `u̅_Y` is a bijection between morphisms `X ⟶ u^* Y` of `E_I`
 *Needs:* Mathlib `Functor.IsFibered`, `Functor.IsCartesian`, `Functor.IsStronglyCartesian`,
 `HasFibers`, `HasFibers.mkPullback`, `HasFibers.pullbackMap`, `HasFibers.inducedMap`,
 `HasFibers.Fib.hom_ext`, `HasFibers.Fib.isoMk`, `IsCartesian.ext`,
-`IsStronglyCartesian.isIso_of_base_isIso`, `Functor.Fiber`.
+`IsStronglyCartesian.isIso_of_base_isIso`, `Functor.Fiber`; FunctorOfPoints 1.1.
 *Reference:* Jacobs, §1.4 (cloven fibrations and reindexing).
 
 ### 0.2 Pseudofunctoriality
 
-Construct the coherence isomorphisms
+The identity and composition isomorphisms of the pullback functors with their unit and
+associativity laws are targets of FunctorOfPoints 1.1, and the pseudofunctor
+`LocallyDiscrete Bᵒᵖ ⥤ᵖ Cat` of fibres with its equivalence over `B` to the forgetful functor of
+Mathlib's `Pseudofunctor.CoGrothendieck` is a target of FunctorOfPoints 1.2; all are cited from
+there. Here they are named for an arbitrary `HasFibers` instance,
 
 ```text
 reindexId p I       : (𝟙 I)^* ≅ 𝟭 E_I
@@ -151,10 +162,8 @@ reindexComp p u v   : (u ≫ v)^* ≅ v^* ⋙ u^*        for u : I ⟶ J, v : J 
 
 each characterised by compatibility with the cartesian lifts: the composite
 `u^* v^* Z ⟶ v^* Z ⟶ Z` of cartesian lifts equals `reindexComp` followed by the cartesian lift of
-`u ≫ v`. Prove the unit and associativity coherence laws, and package the result as a pseudofunctor
-`LocallyDiscrete Bᵒᵖ ⥤ᵖ Cat` sending `I` to `E_I`. Prove that `p` is equivalent, over `B`, to the
-forgetful functor of Mathlib's `Pseudofunctor.CoGrothendieck` of this pseudofunctor, by an
-equivalence that preserves cartesian morphisms.
+`u ≫ v`. Under the comparison of 0.1 they correspond to the isomorphisms of FunctorOfPoints 1.1,
+from which their coherence laws follow.
 
 For an equality `h : u = u'` of base maps give `reindexCongr h : u^* ≅ u'^*` and its compatibility
 with `reindexComp`, so that a commuting square `r ≫ u = v ≫ s` yields the isomorphism
@@ -168,8 +177,8 @@ which is the input to every Beck–Chevalley comparison.
 **API.**
 
 - `reindexId`, `reindexComp`, `reindexCongr`, `reindexSquare`, each with its characterisation by
-  cartesian lifts, and the pentagon and triangle laws.
-- The pseudofunctor of fibres and the comparison equivalence with its `CoGrothendieck`.
+  cartesian lifts, and the correspondence of `reindexId` and `reindexComp` with the isomorphisms
+  of FunctorOfPoints 1.1.
 - Pasting: `reindexSquare` of a horizontal or vertical pasting of two commuting squares is the
   corresponding pasting of the two `reindexSquare` isomorphisms.
 
@@ -181,8 +190,8 @@ which is the input to every Beck–Chevalley comparison.
   `(F.map u.op.toLoc).toFunctor`, and `reindexComp` corresponds to `F.mapComp` (5.1 proves the
   full comparison).
 
-*Needs:* 0.1; Mathlib `Pseudofunctor`, `LocallyDiscrete`, `Pseudofunctor.CoGrothendieck`,
-`Pseudofunctor.CoGrothendieck.forget`.
+*Needs:* 0.1; FunctorOfPoints 1.1 and 1.2; Mathlib `Pseudofunctor`, `LocallyDiscrete`,
+`Pseudofunctor.CoGrothendieck`, `Pseudofunctor.CoGrothendieck.forget`.
 *Reference:* Jacobs, §1.4 and §1.10 (indexed categories and the Grothendieck construction).
 
 ### 0.3 Preorder fibrations
@@ -226,8 +235,8 @@ H_J ⋙ (K u)^* ≅ u^* ⋙ H_I        for u : I ⟶ J
 ```
 
 compatible with `reindexId` and `reindexComp`. Define identity and composite morphisms. Over a
-fixed base with `K = 𝟭 B`, compare with Mathlib's `BasedFunctor`: a morphism of fibrations over
-`B` is a based functor preserving cartesian morphisms.
+fixed base with `K = 𝟭 B`, a morphism of fibrations is a cartesian functor over `B`, a target of
+FunctorOfPoints 1.1 cited from there; this section adds the varying base.
 
 Define change of base: for a fibration `p : E ⥤ B` and a functor `K : A ⥤ B`, the pullback
 `K^* p` is a fibration over `A` whose fibre over `a` is `E_{K a}` and whose reindexing along `f` is
@@ -244,11 +253,11 @@ reindexing along `K f`; the projection `K^* E ⥤ E` is a morphism of fibrations
 
 **Checks.**
 
-- The comparison equivalence of 0.2 between `p` and the `CoGrothendieck` of its fibres is a
-  morphism of fibrations over `𝟭 B` in both directions.
+- For `K = 𝟭 B`, the fibre functors `H_I` of a morphism of fibrations are the functors on fibres
+  of the cartesian functor of FunctorOfPoints 1.1, under the comparison of 0.1.
 - Change of base of a preorder fibration is a preorder fibration.
 
-*Needs:* 0.1–0.3; Mathlib `BasedCategory`, `BasedFunctor`.
+*Needs:* 0.1–0.3; FunctorOfPoints 1.1; Mathlib `BasedCategory`, `BasedFunctor`.
 *Reference:* Jacobs, §1.5 (change of base) and §1.7 (categories of fibrations).
 
 ### Examples
@@ -258,8 +267,9 @@ reindexing along `K f`; the projection `K^* E ⥤ E` is a morphism of fibrations
 
 ### Dependencies
 
-Mathlib's `CategoryTheory/FiberedCategory/` and `CategoryTheory/Bicategory/Grothendieck.lean`,
-`Order/Antisymmetrization.lean`, `Order/Category/PartOrd.lean`.
+FunctorOfPoints 1.1 and 1.2; Mathlib's `CategoryTheory/FiberedCategory/` and
+`CategoryTheory/Bicategory/Grothendieck.lean`, `Order/Antisymmetrization.lean`,
+`Order/Category/PartOrd.lean`.
 
 ## Layer 1: fibrewise propositional structure
 
@@ -417,8 +427,9 @@ For a commuting square `r ≫ u = v ≫ s` with coproducts `∐_r` and `∐_s`, 
 bc_∐ : v^* ⋙ ∐_r ⟶ ∐_s ⋙ u^*        (functors E_L ⥤ E_I; on objects ∐_r v^* X ⟶ u^* ∐_s X)
 ```
 
-as the mate of `reindexSquare` under `∐_r ⊣ r^*` and `∐_s ⊣ s^*`: on `X` over `L` it is the
-transpose of `v^* X ⟶ v^* s^* ∐_s X ≅ r^* u^* ∐_s X`, where the first map is `v^*` of the unit.
+as the mate of the inverse of `reindexSquare` under `∐_r ⊣ r^*` and `∐_s ⊣ s^*`: on `X` over `L`
+it is the transpose of `v^* X ⟶ v^* s^* ∐_s X ≅ r^* u^* ∐_s X`, where the first map is `v^*` of
+the unit.
 With products `∏_u` and `∏_v`, define likewise
 
 ```text
@@ -700,7 +711,10 @@ satisfying Frobenius, define for `u : I ⟶ J` and `X` over `I`
 where `∐_{snd}` is the simple coproduct along `snd I J : I ⊗ J ⟶ J` (2.6). Prove `∃_u ⊣ u^*`, so
 that `p` has coproducts along every map, and that these coproducts satisfy Frobenius. On the
 projections and parametrised diagonals they agree with the given structure, hence satisfy
-Beck–Chevalley for the projection squares and the diagonal squares. Beck–Chevalley for all
+Beck–Chevalley for the projection squares and the diagonal squares. Exchanging the factors of
+the base product gives the equivalent form
+`∃_u X ≈ ∐_{(J,I)} ( (snd J I)^* X ∧ (lift (snd J I ≫ u) (fst J I))^* Eq(J) )`, a simple
+coproduct along `fst J I`, which is the form stated in `Suggested.lean`. Beck–Chevalley for all
 pullback squares is not asserted here: it is a separate hypothesis in 4.2 and is proved
 separately for each example of Layer 5.
 
@@ -1066,8 +1080,8 @@ substitution.
 
 **API.**
 
-- `Signature`, `Term`, `Formula`, `Formula.IsRegular`, `Formula.IsCoherent`,
-  `Formula.IsRegular.isCoherent`.
+- `Signature`, `Term`, `Formula`, `Formula.IsRegular`, `Formula.IsCoherent`, and the
+  implication from regular to coherent.
 - Renaming and substitution with their functor laws; closure of the fragments.
 - Derived connectives `¬ φ = φ ⇒ ⊥` and `φ ⇔ ψ`.
 
@@ -1251,8 +1265,9 @@ The implementation belongs in `TauCeti/CategoryTheory/FiberedCategory/`, with th
 in `TauCeti/CategoryTheory/FiberedCategory/Logic/` and the examples next to the structures they
 instantiate. Names in `Suggested.lean` illustrate interfaces, not mandated spellings.
 
-This roadmap owns everything specified in Layers 0–6, including the classes `IsCoherentCategory`
-and `IsHeytingCategory` and the `CartesianMonoidalCategory` instance on a product category.
+This roadmap owns everything specified in Layers 0–6 except what is cited from FunctorOfPoints
+and BicategoriesOfRelations, including the classes `IsCoherentCategory` and `IsHeytingCategory`
+and the `CartesianMonoidalCategory` instance on a product category.
 
 It does not own:
 
@@ -1265,6 +1280,10 @@ It does not own:
 - Opfibrations and bifibrations as a subject: cocartesian lifts appear only in 2.1's comparison.
 - The fibrations of algebraic topology. Hurewicz, Serre and Kan fibrations are a different
   notion and share no declarations with this roadmap.
+- The pullback functors of a fibration, their identity and composition isomorphisms with the
+  coherence laws, their independence of the choice of lifts, cartesian functors over a fixed base,
+  and the pseudofunctor of fibres with its comparison with `Pseudofunctor.CoGrothendieck`. These
+  are targets of FunctorOfPoints (1.1 and 1.2); 0.1, 0.2 and 0.4 cite them.
 - The Beck–Chevalley equality for `Subobject.exists` and `Subobject.pullback` along a pullback
   square of a regular category, and the instance `Regular (Type u)`. Both are targets of
   BicategoriesOfRelations (4.1 and 4.4); 5.3 cites them.
@@ -1285,7 +1304,8 @@ proves fibered, and not the covariant `Grothendieck F` of a functor `F : D ⥤ C
   `Functor.IsStronglyCocartesian`.
 - `Mathlib/CategoryTheory/FiberedCategory/Fibered.lean` supplies `Functor.IsPreFibered`,
   `Functor.IsFibered`, `IsPreFibered.pullbackObj`, `IsPreFibered.pullbackMap` and
-  `IsFibered.pullbackPullbackIso`. It supplies no reindexing functor; 0.1 builds it.
+  `IsFibered.pullbackPullbackIso`. It supplies no reindexing functor; FunctorOfPoints 1.1
+  builds one, and 0.1 states it for an arbitrary `HasFibers` instance.
 - `Mathlib/CategoryTheory/FiberedCategory/Fiber.lean` supplies `Functor.Fiber`,
   `Fiber.fiberInclusion`, `Fiber.homMk` and `Fiber.inducedFunctor`. `HasFibers.lean` supplies
   the class `HasFibers` with `Fib`, `ι`, `comp_const`, the instance `HasFibers.canonical`,
@@ -1329,8 +1349,10 @@ proves fibered, and not the covariant `Grothendieck F` of a functor `F : D ⥤ C
   `Regular.exists_inf_pullback_eq_exists_inf`. It has no Beck–Chevalley equality for
   `Subobject.exists`, no instance `Regular (Type u)` and no interpretation of regular logic; the
   first two come from BicategoriesOfRelations, and 5.3 and 6.5 provide the third.
-- `Mathlib/CategoryTheory/Comma/Arrow.lean` and `Mathlib/CategoryTheory/Comma/Over/Pullback.lean`
-  supply `Arrow`, `Arrow.rightFunc`, `Over.map`, `Over.pullback`, `Over.mapPullbackAdj`;
+- `Mathlib/CategoryTheory/Comma/Arrow.lean` supplies `Arrow` and `Arrow.rightFunc`;
+  `Mathlib/CategoryTheory/Comma/Over/Basic.lean` supplies `Over.map`;
+  `Mathlib/CategoryTheory/Comma/Over/Pullback.lean` supplies `Over.pullback` and
+  `Over.mapPullbackAdj`;
   `Mathlib/CategoryTheory/LocallyCartesianClosed/ExponentiableMorphism.lean` supplies
   `ExponentiableMorphism`, a class over `ChosenPullbacksAlong`.
 - `Mathlib/Data/Set/Operations.lean` supplies `Set.image`, `Set.preimage`, `Set.kernImage`;
@@ -1356,8 +1378,19 @@ category, use Mathlib's and do not duplicate it.
   bijections) and `app_comp_map_hom_app_of_mateEquiv`, `app_comp_map_inv_app_of_mateEquiv`, used
   for the pasting statements of 2.2.
 
-Tau Ceti has no directory `TauCeti/CategoryTheory/FiberedCategory/`; every statement about
-fibres and reindexing in Layer 0 is a target of this roadmap.
+Tau Ceti has no directory `TauCeti/CategoryTheory/FiberedCategory/`. The statements about
+fibres and reindexing in Layer 0 are targets of this roadmap, except those cited from
+FunctorOfPoints below.
+
+### From FunctorOfPoints
+
+- 1.1: for a functor with `Functor.IsFibered`, the pullback functors between fibres supplied by a
+  choice of cartesian lifts, their identity and composition isomorphisms with the coherence laws,
+  independence of the choice of lifts up to coherent isomorphism, and cartesian functors over the
+  base. Used in 0.1, 0.2 and 0.4.
+- 1.2: the category-valued pseudofunctor on `Bᵒᵖ` (Mathlib's `LocallyDiscrete Bᵒᵖ ⥤ᵖ Cat`) given
+  by a choice of cartesian lifts, and its equivalence over the base with the forgetful functor of `Pseudofunctor.CoGrothendieck`,
+  compatible with cartesian functors. Cited in 0.2; Layers 1–6 do not depend on it.
 
 ### From BicategoriesOfRelations
 
