@@ -36,6 +36,13 @@ The file carries no target-list marker, so the worker refuses it as a target lis
 to be read and checked, not yet to be worked from. An item's mark and the clauses the generator
 does not write are kept by slug when the file is regenerated, as for an umbrella's target list.
 
+Each item carries `fp:`, the first 12 hex digits of its fingerprint under the rule a file-level
+`<!-- fingerprint-rule: 1 -->` line names (`Fingerprints`): a hash of the section's own text, its
+roadmap's opening material, its layer's introduction and Dependencies subsection, and the signatures of
+the `Suggested.lean` declarations its text names in code font. `--changed BASE` lists, for the roadmaps
+whose files differ from the commit BASE, the ids whose fingerprint changed (and which part), the ids
+removed and the ids reassigned to a section of another title.
+
 A section has one state and one key across every published list, the umbrellas' target lists and the
 goals' items files (`shared_state`). What one list records for a section (`[x]`, `[~]`,
 `partial: #17`) is carried into every other list that contains it, the umbrellas' included; two
@@ -48,22 +55,30 @@ one goal and `Aα1` in another.
     python3 .github/scripts/gen_goals.py --fix     # write the items files
     python3 .github/scripts/gen_goals.py --stats   # counts and problems; writes nothing
     python3 .github/scripts/gen_goals.py --graph FILE   # the stated graph of every roadmap, as JSON
+    python3 .github/scripts/gen_goals.py --changed BASE # sections changed since the commit BASE
     python3 .github/scripts/gen_goals.py --items FILE   # the items file of the goal file FILE, which
                                                         # may be anywhere, on standard output
 
 The pieces, for other tools: `stated_graph` reads the dependencies of every unit of the checkout,
 `members` cuts a goal's units from such a graph, `Closure` is a goal's units with the needs that
-order them, and `items_text` renders a closure as an items file.
+order them, `items_text` renders a closure as an items file, `Fingerprints` fingerprints a unit and
+`changed_sections` compares two checkouts.
 
-It reads only this checkout and needs Python 3.11 or later, for `tomllib`.
+It reads only this checkout (with `--changed`, also the local repository's history) and needs Python
+3.11 or later, for `tomllib`.
 """
 
 from __future__ import annotations
 
 import collections
+import difflib
+import hashlib
 import json
 import pathlib
+import re
+import subprocess
 import sys
+import tempfile
 import textwrap
 import tomllib
 
@@ -78,7 +93,7 @@ ITEMS_SUFFIX = "-items.md"
 GOAL_KEYS = {"description", "owner", "exclude", "root"}
 ROOT_KEYS = {"roadmap", "sections"}
 EXCLUDE_KEYS = {"roadmap", "layer"}
-OWN_CLAUSES = ("archived",)        # written by this generator besides `serves`, `held` and `needs`
+OWN_CLAUSES = ("archived", "fp")    # written by this generator besides `serves`, `held` and `needs`
 EXCEPTIONS = "cycle-exceptions.toml"
 DIAGNOSTICS = "DIAGNOSTICS.md"
 EXCEPTION_KEYS = {"unit", "needs"}
@@ -90,16 +105,18 @@ class GoalError(Exception):
 
 class GoalTree(Tree):
     """The roadmaps of a checkout with their ids. The units of an archived roadmap need nothing:
-    it is done by declaration, so nothing its README cites is followed."""
+    it is done by declaration, so nothing its README cites is followed. With `strict` off, ids that
+    `roadmap_ids.py` would refuse are kept as they are, to read an older commit (`--changed`)."""
 
-    def __init__(self, root: pathlib.Path):
+    def __init__(self, root: pathlib.Path, strict: bool = True):
         super().__init__(root)
         self.ids = Ids(root)
-        if self.ids.problems:
+        if self.ids.problems and strict:
             raise GoalError("roadmap ids are not usable (roadmap_ids.py): " + "; ".join(self.ids.problems))
         every = list(self.roadmaps.values()) + list(self.shadowed.values())
         self.by_rel: dict[str, Roadmap] = {rm.rel: rm for rm in every}
         self.id_of: dict[Roadmap, str] = {rm: self.ids.by_rel[rm.rel].id for rm in every}
+        self.fingerprint = Fingerprints(root)
 
     def refs(self, rm: Roadmap):
         if not rm.completed:
@@ -250,14 +267,19 @@ class Closure(gu.Goal):
         return f"{gu.COMPLETED_DIR}/{rm.area}" if rm.completed else rm.area
 
     def item(self, u: Unit) -> str:
-        if not u.roadmap.completed:
-            return super().item(u)
-        kind, ident = self.name[u]
-        label = gu.label_of(kind, ident)
-        if self.aliases[u]:
-            label += " [" + ", ".join(self.aliases[u]) + "]"
-        desc = gu.description(label, self.title(u), ": " if kind == "layer" else " ")
-        return f"- [x] `{self.slug[u]}` — {desc} (archived: {u.roadmap.rel}; needs: none)"
+        """The item line of `gen_umbrella.Goal.item` with the unit's fingerprint (`Fingerprints`) as an
+        `fp:` clause just before `needs:`, which is always the last clause."""
+        fp = f"fp: {self.tree.fingerprint(u)[:FP_SHOWN]}; "
+        if u.roadmap.completed:
+            kind, ident = self.name[u]
+            label = gu.label_of(kind, ident)
+            if self.aliases[u]:
+                label += " [" + ", ".join(self.aliases[u]) + "]"
+            desc = gu.description(label, self.title(u), ": " if kind == "layer" else " ")
+            return f"- [x] `{self.slug[u]}` — {desc} (archived: {u.roadmap.rel}; {fp}needs: none)"
+        line = super().item(u)
+        at = line.rindex("needs: ")
+        return line[:at] + fp + line[at:]
 
 
 def cycle_in(start: Unit, comp: set, edges: dict) -> list[Unit]:
@@ -277,6 +299,311 @@ def cycle_in(start: Unit, comp: set, edges: dict) -> list[Unit]:
                     nxt.append(v)
         frontier = nxt
     return []
+
+
+# --- section fingerprints -------------------------------------------------------------------------
+
+FP_RULE = 1
+FP_RULE_LINE = f"<!-- fingerprint-rule: {FP_RULE} -->"
+FP_SHOWN = 12          # hex digits of the `fp:` clause
+FP_SEP = "\n\x1e\n"    # between the parts hashed; it occurs in no README
+LEAN_DECL = re.compile(
+    r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*\n?[ \t]*)*(?:(?:private|protected|noncomputable|partial|unsafe|nonrec)[ \t]+)*"
+    r"(?P<kw>theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom)\b"
+    r"(?:[ \t]+(?P<name>[^\s(\[{⦃:]+))?", re.M)
+LEAN_SCOPE = re.compile(r"^[ \t]*(?P<kw>namespace|section|end)\b[ \t]*(?P<name>[^\s-]*)", re.M)
+LEAN_OPEN = "([{⦃"
+LEAN_CLOSE = ")]}⦄"
+CODE_SPAN = re.compile(r"`([^`\n]+)`")
+
+
+def normalized(text: str) -> str:
+    """Line endings as `\\n`, no white space at the end of a line, no blank line at either end."""
+    lines = [line.rstrip() for line in text.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
+    return "\n".join(lines).strip("\n")
+
+
+def lean_blanked(src: str) -> str:
+    """`src` with comments, docstrings included, and string literals replaced by spaces, offsets
+    kept, so that a declaration's keyword and its `:=` are found only in code."""
+    out, i, depth, n = list(src), 0, 0, len(src)
+    while i < n:
+        if src.startswith("/-", i):
+            depth += 1
+            out[i] = out[i + 1] = " "
+            i += 2
+        elif depth and src.startswith("-/", i):
+            depth -= 1
+            out[i] = out[i + 1] = " "
+            i += 2
+        elif depth:
+            out[i] = out[i] if src[i] == "\n" else " "
+            i += 1
+        elif src.startswith("--", i):
+            while i < n and src[i] != "\n":
+                out[i] = " "
+                i += 1
+        elif src[i] == '"':
+            out[i] = " "
+            i += 1
+            while i < n and src[i] != '"' and src[i] != "\n":
+                if src[i] == "\\":
+                    out[i] = " "
+                    i += 1
+                if i < n:
+                    out[i] = " "
+                    i += 1
+            if i < n and src[i] == '"':
+                out[i] = " "
+                i += 1
+        else:
+            i += 1
+    return "".join(out)
+
+
+def lean_signatures(src: str) -> dict[str, tuple[str, int]]:
+    """Full name -> (source text of its signature, how many components of the full name its declaration
+    writes) of each named declaration of a Lean file. The signature runs from its keyword to its `:=`,
+    `where` or first `|` outside brackets, normalized (`normalized`)."""
+    code = lean_blanked(src)
+    scopes: list[tuple[int, list[str]]] = []
+    for m in LEAN_SCOPE.finditer(code):
+        scopes.append((m.start(), [m.group("kw"), m.group("name")]))
+    decls = list(LEAN_DECL.finditer(code))
+    starts = sorted([m.start() for m in decls] + [p for p, _s in scopes])
+    out: dict[str, str] = {}
+    ns: list[tuple[str, list[str]]] = []
+    si = 0
+    for m in decls:
+        while si < len(scopes) and scopes[si][0] < m.start():
+            kw, name = scopes[si][1]
+            if kw == "namespace":
+                ns.append(("namespace", name.split(".")))
+            elif kw == "section":
+                ns.append(("section", []))
+            elif ns:
+                ns.pop()
+            si += 1
+        name = (m.group("name") or "").rstrip(".")
+        if not name:
+            continue
+        nxt = next((s for s in starts if s > m.start()), len(code))
+        depth, i, stop = 0, m.end(), nxt
+        while i < nxt:
+            c = code[i]
+            if c in LEAN_OPEN:
+                depth += 1
+            elif c in LEAN_CLOSE:
+                depth = max(0, depth - 1)
+            elif depth == 0 and (code.startswith(":=", i) or (c == "|" and not code[code.rfind("\n", 0, i) + 1:i].strip())
+                                 or (code.startswith("where", i) and not (code[i - 1:i].isalnum() or
+                                                                           code[i + 5:i + 6].isalnum()))):
+                stop = i
+                break
+            i += 1
+        full = name[len("_root_."):] if name.startswith("_root_.") else \
+            ".".join([p for _k, parts in ns for p in parts] + [name])
+        out.setdefault(full, (normalized(src[m.start():stop]), len(name.split("."))))
+    return out
+
+
+class Fingerprints:
+    """Section fingerprints under rule 1: SHA-256 of, in order and joined by `FP_SEP`, the rule number; the
+    roadmap's opening material (its README before the first layer heading, or before its first unit when
+    it has no layer); the introduction of the unit's layer (the layer's text before its first section or
+    nested layer) and that layer's `Dependencies` subsections; the unit's own text (its lines that no unit
+    nested in it owns; a layer that is an item is such a unit); and the signature (`lean_signatures`) of
+    each declaration of the roadmap's `Suggested.lean` that the unit's own text names in code font, by
+    its full name or a dot-separated tail of it, in the file's order. Each part is `normalized` first, so
+    only line endings and white space at the end of lines or parts are ignored."""
+
+    def __init__(self, root: pathlib.Path):
+        self.root = root
+        self._opening: dict[Roadmap, str] = {}
+        self._lean: dict[Roadmap, tuple[dict[str, str], dict[str, list[str]]]] = {}
+
+    def opening(self, rm: Roadmap) -> str:
+        if rm not in self._opening:
+            units = sorted(rm.units().values(), key=lambda u: u.line)
+            first = next((u.line for u in units if u.kind == "layer"), units[0].line if units else None)
+            lines = rm.readme.lines if first is None else rm.readme.lines[:first - 1]
+            self._opening[rm] = normalized("\n".join(lines))
+        return self._opening[rm]
+
+    def lean(self, rm: Roadmap) -> tuple[dict[str, str], dict[str, list[str]]]:
+        """The roadmap's `Suggested.lean` signatures by full name, and the full names each name in code
+        font can mean: a dot-separated tail of the full name that holds at least the name as declared,
+        so `X` does not name `tateSeries.X`."""
+        if rm not in self._lean:
+            path = self.root / rm.rel / "Suggested.lean"
+            try:
+                sigs = lean_signatures(path.read_text(encoding="utf-8")) if path.is_file() else {}
+            except UnicodeDecodeError:
+                sigs = {}
+            tails: dict[str, list[str]] = collections.defaultdict(list)
+            for full, (_sig, written) in sigs.items():
+                parts = full.split(".")
+                for k in range(len(parts) - written + 1):
+                    tails[".".join(parts[k:])].append(full)
+            self._lean[rm] = ({full: sig for full, (sig, _w) in sigs.items()}, tails)
+        return self._lean[rm]
+
+    @staticmethod
+    def own_text(u: Unit) -> str:
+        rm, lines = u.roadmap, u.roadmap.readme.lines
+        rm.units()
+        rows = range(u.line, u.end + 1)
+        if u.structural:
+            rows = [no for no in rows if rm.owner[no] is u]
+        return normalized("\n".join(lines[no - 1] for no in rows))
+
+    @staticmethod
+    def layer_text(u: Unit) -> str:
+        rm = u.roadmap
+        layer = rm.layer_of(u)
+        if layer is None:
+            return ""
+        lines = rm.readme.lines
+        first = min((c.line for c in layer.children), default=layer.end + 1)
+        parts = [normalized("\n".join(lines[layer.line - 1:first - 1]))]
+        for no, _lvl, a, b in rm.dependency_subsections():
+            if rm.owner[no] is layer:
+                parts.append(normalized(rm.readme.text[rm.readme.starts[no - 1]:b]))
+        return "\n\n".join(parts)
+
+    def signatures(self, u: Unit) -> list[str]:
+        """The full names of the `Suggested.lean` declarations the unit's own text names, in the file's order."""
+        sigs, tails = self.lean(u.roadmap)
+        named = {full for m in CODE_SPAN.finditer(self.own_text(u)) for full in tails.get(m.group(1).strip(), ())}
+        return [full for full in sigs if full in named]
+
+    def parts(self, u: Unit) -> tuple[str, str, str, str]:
+        """(opening material, layer text, own text, signatures), the parts hashed after the rule number."""
+        sigs = self.lean(u.roadmap)[0]
+        return (self.opening(u.roadmap), self.layer_text(u), self.own_text(u),
+                FP_SEP.join(sigs[f] for f in self.signatures(u)))
+
+    def __call__(self, u: Unit) -> str:
+        *text, lean = self.parts(u)
+        text = FP_SEP.join([str(FP_RULE), *text] + ([lean] if lean else []))
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+TITLE_WORD = re.compile(r"\w+")
+TITLE_GLUE = frozenset(("a", "an", "and", "the", "of", "on", "in", "for", "to", "with", "its", "their"))
+FP_FILES = ("README.md", "Suggested.lean", "metadata.toml")
+
+
+def unit_titles(rm: Roadmap) -> dict[str, tuple[Unit, str]]:
+    """id as in a slug (`gen_umbrella.make_slug` without the roadmap) -> (unit, title) of each structural
+    unit of `rm` that its README names, the first unit of a name winning."""
+    out: dict[str, tuple[Unit, str]] = {}
+    for u in sorted(rm.units().values(), key=lambda u: u.line):
+        key, _how, _aliases = rm.unit_name(u)
+        if key is None:
+            continue
+        ident = gu.make_slug("X", *key)[2:]
+        d = rm.readme.find_definition(key[1], key[0] == "layer")
+        title = d[2] if d is not None and d[0] == u.line else rm.row(u.line)[1]
+        out.setdefault(ident, (u, " ".join(title.split())))
+    return out
+
+
+def similar_titles(a: str, b: str) -> bool:
+    """Whether two titles are one title edited: at least half the words of the shorter one, lower-cased and
+    without the words of `TITLE_GLUE`, are kept in order in the other. A missing title is never reassigned."""
+    wa, wb = ([w for w in TITLE_WORD.findall(t.lower()) if w not in TITLE_GLUE] for t in (a, b))
+    if not wa or not wb:
+        return True
+    kept = sum(m.size for m in difflib.SequenceMatcher(None, wa, wb, autojunk=False).get_matching_blocks())
+    return 2 * kept >= min(len(wa), len(wb))
+
+
+def checkout_at(root: pathlib.Path, base: str, into: pathlib.Path) -> None:
+    """The READMEs, `Suggested.lean` and `metadata.toml` files of the roadmaps at commit `base`, written under
+    `into` at their paths. Reads the local repository only."""
+    git = ["git", "-C", str(root)]
+    try:
+        listing = subprocess.run(git + ["ls-tree", "-r", "-z", base, "--", gu.ROADMAP_DIR, gu.COMPLETED_DIR],
+                                 check=True, capture_output=True).stdout
+    except subprocess.CalledProcessError as e:
+        raise GoalError(f"--changed {base}: {e.stderr.decode(errors='replace').strip()}") from None
+    wanted = []
+    for entry in filter(None, listing.split(b"\0")):
+        meta, _tab, path = entry.partition(b"\t")
+        _mode, kind, sha = meta.split()
+        if kind == b"blob" and path.rsplit(b"/", 1)[-1].decode() in FP_FILES:
+            wanted.append((sha.decode(), path.decode()))
+    if not wanted:
+        return
+    out = subprocess.run(git + ["cat-file", "--batch"], check=True, capture_output=True,
+                         input="".join(sha + "\n" for sha, _p in wanted).encode()).stdout
+    at = 0
+    for _sha, path in wanted:
+        nl = out.index(b"\n", at)
+        size = int(out[at:nl].split()[2])
+        dest = into / path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(out[nl + 1:nl + 1 + size])
+        at = nl + 1 + size + 1
+
+
+def changed_sections(old: GoalTree, new: GoalTree) -> list[str]:
+    """What changed in the roadmaps between two checkouts, unit by unit: ids whose fingerprint changed,
+    with the parts that changed and whether the title did; ids removed; ids whose title changed beyond
+    editing (`similar_titles`), reported as reassigned. A roadmap is matched by its path, or else by its
+    id, which an archived roadmap keeps; only roadmaps whose files differ are read."""
+    def files(tree: GoalTree, rm: Roadmap) -> list[bytes | None]:
+        return [(tree.root / rm.rel / f).read_bytes() if (tree.root / rm.rel / f).is_file() else None
+                for f in FP_FILES]
+
+    old_all = sorted(list(old.roadmaps.values()) + list(old.shadowed.values()), key=lambda r: r.rel)
+    new_all = sorted(list(new.roadmaps.values()) + list(new.shadowed.values()), key=lambda r: r.rel)
+    old_by_rel = {rm.rel: rm for rm in old_all}
+    paired = {rm: old_by_rel[rm.rel] for rm in new_all if rm.rel in old_by_rel}
+    taken = set(paired.values())
+    for rm in new_all:
+        if rm not in paired:
+            same = [o for o in old_all if o not in taken and old.id_of[o] == new.id_of[rm]]
+            if len(same) == 1:
+                paired[rm] = same[0]
+                taken.add(same[0])
+    out = [f"- {o.rel}: the roadmap is removed" for o in old_all if o not in taken]
+    labels = ("layer introduction or Dependencies", "own text", "Lean signatures")
+    for rm in new_all:
+        o = paired.get(rm)
+        if o is None or files(old, o) == files(new, rm):
+            continue
+        rid = new.id_of[rm]
+        before, after = unit_titles(o), unit_titles(rm)
+        by_title = collections.defaultdict(list)
+        for ident, (u, title) in after.items():
+            by_title[(u.kind, title.lower())].append(ident)
+        lines = []
+        opening = old.fingerprint.opening(o) != new.fingerprint.opening(rm)
+        if opening:
+            lines.append(f"  - the opening material changed: every fingerprint of {rid} changes")
+        for ident, (ou, otitle) in before.items():
+            if ident not in after:
+                lines.append(f"  - `{rid}.{ident}` ({o.rel}/README.md:{ou.line}): removed (was “{otitle}”)")
+                continue
+            nu, ntitle = after[ident]
+            where = f"{rm.rel}/README.md:{nu.line}"
+            if not similar_titles(otitle, ntitle):
+                moved = [f"`{rid}.{i}`" for i in by_title.get((ou.kind, otitle.lower()), []) if i != ident]
+                lines.append(f"  - `{rid}.{ident}` ({where}): reassigned, “{otitle}” → “{ntitle}”"
+                             + (f"; that title is now {', '.join(moved)}" if moved else ""))
+                continue
+            was, now = old.fingerprint.parts(ou)[1:], new.fingerprint.parts(nu)[1:]
+            if was == now:
+                continue
+            what = [label for label, a, b in zip(labels, was, now) if a != b]
+            lines.append(f"  - `{rid}.{ident}` ({where}): fp {old.fingerprint(ou)[:FP_SHOWN]} → "
+                         f"{new.fingerprint(nu)[:FP_SHOWN]}, changed: {', '.join(what)}"
+                         + (f"; title “{otitle}” → “{ntitle}”" if otitle != ntitle else ""))
+        if lines[opening:] or opening:
+            out += [f"- {rm.rel}" + (f" (was {o.rel})" if o.rel != rm.rel else "")] + lines
+    return out
 
 
 def stated_graph(tree: GoalTree, exclude: list[tuple[Roadmap, str]] = (),
@@ -427,6 +754,10 @@ def items_text(closure: Closure, name: str, config: dict) -> str:
         "line offers a choice of route (`A or B`, none of which is a need until the README chooses), or a "
         "sentence of its layer's Dependencies subsection names the layer's sections in more than one place. "
         "A recorded `[x]` outranks a hold.",
+        "`fp:` is the start of the item's fingerprint under the rule the `fingerprint-rule` line names: a "
+        "SHA-256 of the item's own text, its roadmap's opening material, its layer's introduction and "
+        "Dependencies subsection, and the signatures of the `Suggested.lean` declarations its text names. It "
+        "changes when what the item asks for may have changed, and not when another section is edited.",
         f"This file is generated by `{SCRIPT}` from `{GOAL_DIR}/{name}.toml` and the roadmaps' READMEs. "
         "Everything is regenerated except an item's mark and the clauses the generator does not write, which "
         "are kept by slug and shared with every other list that has the item, umbrellas' target lists "
@@ -434,7 +765,7 @@ def items_text(closure: Closure, name: str, config: dict) -> str:
         f"aside to order the work; the item it names stays in the goal. `{GOAL_DIR}/{DIAGNOSTICS}` lists "
         "what the reader could not settle.",
     ]
-    out = [f"# {name}: items"]
+    out = [f"# {name}: items", FP_RULE_LINE]
     for p in paragraphs:
         out += [""] + textwrap.wrap(p, gu.WRAP, break_long_words=False, break_on_hyphens=False)
     by_area: dict[str, list[Unit]] = collections.defaultdict(list)
@@ -511,7 +842,7 @@ def graph_json(tree: GoalTree, graph: Closure) -> dict:
     slug = graph.slug
     return {
         "units": [{"slug": slug[u], "roadmap": tree.id_of[u.roadmap], "file": f"{u.roadmap.rel}/README.md",
-                   "line": u.line, "kind": u.kind, "title": graph.title(u)}
+                   "line": u.line, "kind": u.kind, "title": graph.title(u), "fp": tree.fingerprint(u)}
                   for u in sorted(graph.units, key=graph.file_order)],
         "edges": [{"unit": slug[u], "needs": slug[v], "rank": graph.edge_rank[(u, v)],
                    "at": [located(tree, w) for w in graph.edge_where[(u, v)]]}
@@ -598,15 +929,27 @@ def shared_state(lists: list[tuple[str, gu.Goal, object]]) -> list[str]:
 
 def main(argv: list[str]) -> int:
     graph_file = extra = None
-    if argv[:1] == ["--graph"] and len(argv) == 2:
-        mode, graph_file = "--graph", pathlib.Path(argv[1])
+    if argv[:1] in (["--graph"], ["--changed"]) and len(argv) == 2:
+        mode, graph_file = argv
     elif argv[:1] == ["--items"] and len(argv) == 2:
         mode, extra = argv[0], pathlib.Path(argv[1]).resolve()
     elif len(argv) > 1 or (argv and argv[0] not in ("--fix", "--stats")):
-        print(f"usage: python3 {SCRIPT} [--fix | --stats | --graph FILE | --items FILE]", file=sys.stderr)
+        print(f"usage: python3 {SCRIPT} [--fix | --stats | --graph FILE | --changed BASE | --items FILE]", file=sys.stderr)
         return 2
     else:
         mode = argv[0] if argv else "check"
+    if mode == "--changed":
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                checkout_at(ROOT, graph_file, pathlib.Path(tmp))
+                found = changed_sections(GoalTree(pathlib.Path(tmp), strict=False), GoalTree(ROOT, strict=False))
+        except GoalError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
+        print(f"Sections changed since {graph_file}" + (":\n" if found else ": none."))
+        for line in found:
+            print(line)
+        return 0
     problems: list[str] = []
     goals: list[GoalFile] = []
     try:
@@ -616,6 +959,7 @@ def main(argv: list[str]) -> int:
         print(f"error: {e}", file=sys.stderr)
         return 1
     if mode == "--graph":
+        graph_file = pathlib.Path(graph_file)
         graph = stated_graph(tree, exceptions=exceptions)
         data = graph_json(tree, graph)
         graph_file.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

@@ -51,6 +51,27 @@ clause naming why (a choice of route, or a Dependencies sentence that names its 
 more than one place); a recorded `[x]` outranks it. Membership is computed on the stated
 dependencies.
 
+Each item carries `fp:`, the first 12 hex digits of its section's fingerprint, and the file names
+the rule in a line `<!-- fingerprint-rule: 1 -->`. A section id says which section; the fingerprint
+says what it asks for. Rule 1 is a SHA-256 over, in order and separated, the rule number; the
+roadmap's opening material (its README before the first layer heading); the introduction of the
+section's layer (its text before its first section or nested layer) and the layer's Dependencies
+subsection; the section's own text, heading included, without the units nested in it; and the
+signatures, up to `:=`, of the declarations of the roadmap's `Suggested.lean` that the section names in
+code font, by full name or a tail of it at least as long as the name the declaration writes. For a
+layer that is itself an item, its own text takes the section's place and the layer around it gives
+the introduction. Only line endings and white space at the end of a line or a part are ignored, so
+editing one section changes its fingerprint alone and editing a roadmap's conventions changes all of
+its. A later rule gets a new number; a fingerprint is compared only with one of the same rule.
+
+`python3 .github/scripts/gen_goals.py --changed BASE`, `BASE` a commit, reads the roadmaps at `BASE`
+from the local repository and lists, for each roadmap whose files differ: the ids whose fingerprint
+changed, with the part that changed (opening material, layer introduction or Dependencies, own text,
+Lean signatures) and the title if it changed; the ids removed; and the ids reassigned, whose title
+changed beyond editing: fewer than half the words of the shorter title, lower-cased and leaving out
+short words such as "the" and "of", kept in order in the other. It is meant for
+reading on a pull request that edits READMEs; it always exits zero.
+
 `goals/cycle-exceptions.toml`, written by hand and reviewed, lists the dependencies set aside to
 order the work, each an `[[edge]]` with the `unit` and the unit it `needs`, by slug. The same edge is
 set aside in every goal that contains it; the item it names stays in the goal, and the items file
@@ -89,6 +110,7 @@ follows the roadmap's README, so today's may differ):
 
 ```markdown
 # RestrictedPowerSeriesPrinciples: items
+<!-- fingerprint-rule: 1 -->
 
 Goal: Analytic substitution and the identity and maximum principles for restricted power series,
 with everything they rest on.
@@ -100,19 +122,19 @@ publishes what the goal contains and in what order its items depend on each othe
 …
 
 ## RestrictedPowerSeries
-- [ ] `RestrictedPowerSeries.0.1` — §0.1 Native restricted-series algebra (needs: none)
-- [ ] `RestrictedPowerSeries.0.2` — §0.2 Maps of coefficients (needs: RestrictedPowerSeries.0.1)
+- [ ] `RestrictedPowerSeries.0.1` — §0.1 Native restricted-series algebra (fp: a6c7601b12f6; needs: none)
+- [ ] `RestrictedPowerSeries.0.2` — §0.2 Maps of coefficients (fp: 19ca12bcf320; needs: RestrictedPowerSeries.0.1)
 …
-- [ ] `RestrictedPowerSeries.2.2` — §2.2 Analytic substitution and translation (needs: RestrictedPowerSeries.0.1, RestrictedPowerSeries.0.2, RestrictedPowerSeries.0.3, RestrictedPowerSeries.1.1, RestrictedPowerSeries.1.2, RestrictedPowerSeries.1.3)
-- [ ] `RestrictedPowerSeries.2.4` — §2.4 Identity and maximum principles (needs: RestrictedPowerSeries.2.1, RestrictedPowerSeries.3.3)
-- [ ] `RestrictedPowerSeries.3.3` — §3.3 Integral structure at unit radii (needs: RestrictedPowerSeries.0.2, RestrictedPowerSeries.2.1)
+- [ ] `RestrictedPowerSeries.2.2` — §2.2 Analytic substitution and translation (fp: 302be7b1582b; needs: RestrictedPowerSeries.0.1, RestrictedPowerSeries.0.2, RestrictedPowerSeries.0.3, RestrictedPowerSeries.1.1, RestrictedPowerSeries.1.2, RestrictedPowerSeries.1.3)
+- [ ] `RestrictedPowerSeries.2.4` — §2.4 Identity and maximum principles (fp: 0fbe31c9bfa8; needs: RestrictedPowerSeries.2.1, RestrictedPowerSeries.3.3)
+- [ ] `RestrictedPowerSeries.3.3` — §3.3 Integral structure at unit radii (fp: e2d8f99beda8; needs: RestrictedPowerSeries.0.2, RestrictedPowerSeries.2.1)
 ```
 
 An item the README does not settle is held. In a goal that contains §3.2 of `ModularCurves`, whose
 *Needs:* line offers a choice of route, it reads
 
 ```markdown
-- [~] `ModularCurves.3.2` — §3.2 Naive level structures (held: route choice ModularCurves §0.8 or ModularCurves Layer 4; needs: ModularCurves.0.3, ModularCurves.0.4, ModularCurves.0.7, ModularCurves.2.1)
+- [~] `ModularCurves.3.2` — §3.2 Naive level structures (held: route choice ModularCurves §0.8 or ModularCurves Layer 4; fp: 2dc3f6f72f94; needs: ModularCurves.0.3, ModularCurves.0.4, ModularCurves.0.7, ModularCurves.2.1)
 ```
 
 and `goals/DIAGNOSTICS.md` lists it under "Held items", where the README states the choice:

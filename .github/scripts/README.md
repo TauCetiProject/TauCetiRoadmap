@@ -121,6 +121,13 @@ the goals' items files: what one list records for it (`[x]`, `partial: #17`)
 is carried into the others, and an item's area heading and slug name one
 section in all of them.
 
+Each item of an items file carries `fp:`, its section's fingerprint under
+`fingerprint-rule: 1`: a SHA-256 of the section's own text, its roadmap's
+opening material, its layer's introduction and Dependencies subsection, and the
+signatures of the `Suggested.lean` declarations the section names in code font.
+Editing one section changes its fingerprint only; editing a roadmap's
+conventions changes all of that roadmap's.
+
 - `python3 .github/scripts/gen_goals.py` exits non-zero if a goal does not
   resolve, a cycle among a goal's items is not set aside, an exception is not
   a stated dependency, two lists record different state for a section, a
@@ -129,6 +136,11 @@ section in all of them.
   `--fix` writes them; `--stats` prints counts; `--graph FILE` writes the
   stated graph of every roadmap as JSON (units, edges with their places,
   holds, edges set aside, the cycles left, unresolved references);
+  `--changed BASE` lists, for the roadmaps whose files differ from the commit
+  `BASE`, the section ids whose fingerprint changed and which part did, the ids
+  removed, and the ids reassigned to a section of another title (fewer than half
+  the shorter title's words kept in order in the other). It reads `BASE` from the local repository
+  and always exits zero: it is for a reviewer to read.
   `--items FILE` prints the items file of a goal file kept anywhere, such as
   the example in `goals/README.md`, and writes nothing.
 
@@ -136,7 +148,7 @@ section in all of them.
 pull requests that touch them and uploads the graph as an artifact, and
 `sync-main.yml` regenerates the goals' files on `main` with the umbrellas. The
 check reads the umbrellas too, about twenty seconds with `GRH`; `stated_graph`, the dependencies
-of every unit of the checkout, about forty-five.
+of every unit of the checkout, about fifty.
 
 ## `gen_umbrella.py`
 

@@ -54,6 +54,66 @@ LATTICES_NEW = "# Roadmap: integral quadratic forms\n\n## Layer 1: finite quadra
                "### 1.1 Finite quadratic forms\n\n### 1.2 Signature mod 8\n\n*Needs:* 1.1; Alpha §1.2.\n"
 
 
+FINGERPRINTED = """# Roadmap: fingerprints
+
+## Conventions
+
+Rings are commutative.
+
+## Layer 1: units
+
+Units first.
+
+### 1.1 The ring
+
+A ring.
+
+### 1.2 Units
+
+A unit of the ring.
+
+### Dependencies
+
+None.
+
+## Layer 2: norms
+
+### 2.1 Norms
+
+`unit_eq` holds.
+
+### 2.2 Norms of units
+
+Norms.
+
+### Dependencies
+
+Layer 1 throughout.
+"""
+SUGGESTED = """import Mathlib
+
+/-! The targets. A docstring that says theorem fake : False := sorry. -/
+
+namespace Fp
+
+/-- Every unit is itself. -/
+theorem unit_eq {R : Type} [CommRing R] (u : R) : u = u := rfl
+
+def norm (x : ℕ) (k : ℕ := 2) : ℕ := x ^ k
+
+structure Wrapped (R : Type) where
+  val : R
+
+lemma Unit.self_eq : True := trivial
+
+theorem _root_.TopLevel.tail : True := trivial
+
+instance : Inhabited (Wrapped ℕ) := ⟨⟨0⟩⟩
+
+end Fp
+"""
+
+
 def goal(*roots: tuple[str, list[str] | None], exclude=(), description="A goal.", owner="someone") -> str:
     out = [f'description = "{description}"', f'owner = "{owner}"']
     if exclude:
@@ -98,7 +158,7 @@ class GenGoalsTest(unittest.TestCase):
                 clauses = dict(c.split(": ", 1) for c in m.group("clauses").split("; "))
                 needs = [] if clauses["needs"] == "none" else clauses["needs"].split(", ")
                 out[m.group("slug")] = {"area": area, "mark": m.group("mark"), "needs": needs, "clauses": clauses,
-                                        "desc": m.group("desc")}
+                                        "desc": m.group("desc"), "fp": clauses.pop("fp", None)}
         return out
 
     def generate(self, root: pathlib.Path, stem: str) -> str:
@@ -116,7 +176,8 @@ class GenGoalsTest(unittest.TestCase):
         root = self.tree("roots", {**SUPPLIERS, "Client": client}, goals={
             "Pick": goal(("Client", ["1.1", "1.3"]), ("Gamma", None))})
         text = self.generate(root, "Pick")
-        self.assertNotIn("<!--", text)
+        self.assertNotIn("tauceti-targets", text)
+        self.assertIn("\n<!-- fingerprint-rule: 1 -->\n", text)
         self.assertIn("not yet a work list", text)
         items = self.items(text)
         self.assertEqual({s: i["needs"] for s, i in items.items()}, {
@@ -155,6 +216,8 @@ class GenGoalsTest(unittest.TestCase):
         root = self.tree("archived", {**SUPPLIERS, "Lattices": LATTICES_NEW}, {"Lattices": LATTICES_OLD}, goals,
                          {"Completed/Lattices": 'topic = "math.NT"\nid = "LatticesWithForms"\n'})
         old = self.items(self.generate(root, "Old"))
+        for i in old.values():
+            self.assertRegex(i.pop("fp"), r"^[0-9a-f]{12}$")
         self.assertEqual(old, {
             "LatticesWithForms.1.1": {"area": "Completed/Lattices", "mark": "x", "needs": [],
                                       "clauses": {"archived": "Completed/Lattices", "needs": "none"},
@@ -383,7 +446,7 @@ substitution; Alpha §1.2 for the topology.
         for path in ("goals/B-items.md", "umbrellas/U-targets.md"):
             item = next(line for line in (root / path).read_text(encoding="utf-8").splitlines()
                         if line.startswith("- [ ] `Alpha.1.1`"))
-            self.assertIn("(partial: #17; needs: none)", item, path)
+            self.assertRegex(item, r"\(partial: #17; (fp: [0-9a-f]{12}; )?needs: none\)$", path)
         code, output = run()
         self.assertEqual(code, 0, output)
         b = root / "goals" / "B-items.md"
@@ -399,8 +462,8 @@ substitution; Alpha §1.2 for the topology.
         u.write_text(u.read_text(encoding="utf-8").replace("- [ ] `Alpha.1.1`", "- [x] `Alpha.1.1`"), encoding="utf-8")
         code, output = run("--fix")
         self.assertEqual(code, 0, output)
-        self.assertIn("- [x] `Alpha.1.1` — §1.1 First (partial: #17; needs: none)",
-                      b.read_text(encoding="utf-8"))
+        self.assertRegex(b.read_text(encoding="utf-8"),
+                         r"\n- \[x\] `Alpha\.1\.1` — §1\.1 First \(partial: #17; fp: [0-9a-f]{12}; needs: none\)\n")
 
     def test_command(self) -> None:
         root = self.tree("command", SUPPLIERS, goals={"Small": goal(("Alpha", ["1.2"]))})
@@ -486,12 +549,119 @@ substitution; Alpha §1.2 for the topology.
         g = gg.GoalFile(gg.GoalTree(gg.ROOT), path)
         self.assertTrue(g.closure.root_units)
         self.assertEqual(g.closure.unread, [])
+    def fingerprints(self, root: pathlib.Path, stem: str) -> dict[str, str]:
+        return {slug: i["fp"] for slug, i in self.items(self.generate(root, stem)).items()}
+
+    def test_fingerprints(self) -> None:
+        readme = FINGERPRINTED
+        root = self.tree("fp", {"Fp": readme}, goals={"All": goal(("Fp", None))})
+        lean = root / "TauCetiRoadmap" / "Fp" / "Suggested.lean"
+        lean.write_text(SUGGESTED, encoding="utf-8")
+        path = root / "TauCetiRoadmap" / "Fp" / "README.md"
+        first = self.fingerprints(root, "All")
+        self.assertEqual(sorted(first), ["Fp.1.1", "Fp.1.2", "Fp.2.1", "Fp.2.2"])
+        self.assertTrue(all(re.fullmatch(r"[0-9a-f]{12}", v) for v in first.values()), first)
+        self.assertEqual(len(set(first.values())), 4)
+
+        def after(old: str, new: str, text: str = readme) -> dict[str, str]:
+            self.assertIn(old, text)
+            path.write_text(text.replace(old, new), encoding="utf-8")
+            try:
+                return self.fingerprints(root, "All")
+            finally:
+                path.write_text(readme, encoding="utf-8")
+
+        def changed(fps: dict[str, str]) -> list[str]:
+            return sorted(s for s in first if fps[s] != first[s])
+
+        # one section's text: its fingerprint alone
+        self.assertEqual(changed(after("A unit of the ring.", "A unit of the ring, nonzero.")), ["Fp.1.2"])
+        # the conventions: every one
+        self.assertEqual(changed(after("Rings are commutative.", "Rings are commutative and noetherian.")),
+                         sorted(first))
+        # a layer's introduction or Dependencies: its sections
+        self.assertEqual(changed(after("Units first.", "Units first, then norms.")), ["Fp.1.1", "Fp.1.2"])
+        self.assertEqual(changed(after("Layer 1 throughout.", "Layer 1 throughout, §1.2 above all.")),
+                         ["Fp.2.1", "Fp.2.2"])
+        # line endings and white space at the end of lines do not count
+        self.assertEqual(changed(after("\n", "  \r\n")), [])
+        # the signature of a declaration a section names in code font
+        lean.write_text(SUGGESTED.replace("(u : R) : u = u", "(u : R) (h : u ≠ 0) : u = u"), encoding="utf-8")
+        self.assertEqual(changed(self.fingerprints(root, "All")), ["Fp.2.1"])
+        lean.write_text(SUGGESTED.replace("rfl", "by rfl"), encoding="utf-8")
+        self.assertEqual(changed(self.fingerprints(root, "All")), [])
+        # fp is the generator's: it is not read back as a recorded clause
+        items = root / "goals" / "All-items.md"
+        items.write_text(self.generate(root, "All"), encoding="utf-8")
+        self.assertEqual(gg.read_state(items)["Fp.1.1"], (" ", []))
+
+    def test_lean_signatures(self) -> None:
+        sigs = gg.lean_signatures(SUGGESTED)
+        self.assertEqual(sorted(sigs), ["Fp.Unit.self_eq", "Fp.Wrapped", "Fp.norm", "Fp.unit_eq",
+                                        "TopLevel.tail"])
+        self.assertEqual(sigs["Fp.unit_eq"], ("theorem unit_eq {R : Type} [CommRing R] (u : R) : u = u", 1))
+        self.assertEqual(sigs["Fp.norm"][0], "def norm (x : ℕ) (k : ℕ := 2) : ℕ")
+        self.assertEqual(sigs["Fp.Wrapped"][0], "structure Wrapped (R : Type)")
+        self.assertEqual(sigs["Fp.Unit.self_eq"][0], "lemma Unit.self_eq : True")
+        self.assertEqual(sigs["TopLevel.tail"][0], "theorem _root_.TopLevel.tail : True")
+        # a name in code font names a declaration by a tail at least as long as the name it declares
+        (self.base / "Fp").mkdir()
+        (self.base / "Fp" / "Suggested.lean").write_text(SUGGESTED, encoding="utf-8")
+
+        class Stub:
+            rel = "Fp"
+        _sigs, tails = gg.Fingerprints(self.base).lean(Stub())
+        self.assertEqual(tails["Unit.self_eq"], ["Fp.Unit.self_eq"])
+        self.assertEqual(tails["Fp.unit_eq"], tails["unit_eq"])
+        self.assertNotIn("self_eq", tails)
+        self.assertNotIn("tail", tails)
+
+    def test_changed(self) -> None:
+        root = self.tree("changed", {"Fp": FINGERPRINTED, "Alpha": SUPPLIERS["Alpha"]}, goals={})
+        (root / "TauCetiRoadmap" / "Fp" / "Suggested.lean").write_text(SUGGESTED, encoding="utf-8")
+        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "base"], check=True)
+        path = root / "TauCetiRoadmap" / "Fp" / "README.md"
+        # §1.2 renumbered to §1.3 under a new §1.2; §2.2 removed; §2.1 edited
+        path.write_text(FINGERPRINTED.replace("### 1.2 Units\n", "### 1.2 Ideals of the ring\n\nIdeals.\n\n"
+                                              "### 1.3 Units\n")
+                        .replace("### 2.2 Norms of units\n\nNorms.\n", "")
+                        .replace("`unit_eq` holds.", "`unit_eq` holds, and more."), encoding="utf-8")
+        found = gg.changed_sections(*(gg.GoalTree(r, strict=False) for r in (self.checkout(root), root)))
+        text = "\n".join(found)
+        self.assertEqual(found[0], "- TauCetiRoadmap/Fp")
+        self.assertIn("`Fp.1.2` (TauCetiRoadmap/Fp/README.md:15): reassigned, “Units” → “Ideals of the ring”; "
+                      "that title is now `Fp.1.3`", text)
+        self.assertIn("`Fp.2.2` (TauCetiRoadmap/Fp/README.md:", text)
+        self.assertIn("removed (was “Norms of units”)", text)
+        self.assertRegex(text, r"`Fp\.2\.1` \(TauCetiRoadmap/Fp/README\.md:\d+\): fp [0-9a-f]{12} → [0-9a-f]{12}, "
+                               r"changed: own text\n")
+        self.assertNotIn("Alpha", text)
+        self.assertNotIn("Fp.1.1", text)
+        # the command reads BASE from the repository; a title edited, not replaced, is a change, not a reassignment
+        path.write_text(FINGERPRINTED.replace("### 1.2 Units", "### 1.2 Units of the ring")
+                        .replace("Rings are commutative.", "Rings are commutative and reduced."), encoding="utf-8")
+        run = self.command(root)
+        code, output = run("--changed", "HEAD")
+        self.assertEqual(code, 0, output)
+        self.assertIn("  - the opening material changed: every fingerprint of Fp changes\n", output)
+        self.assertIn("changed: own text; title “Units” → “Units of the ring”", output)
+        self.assertNotIn("reassigned", output)
+        code, output = run("--changed", "no-such-commit")
+        self.assertEqual(code, 1, output)
+
+    def checkout(self, root: pathlib.Path) -> pathlib.Path:
+        out = self.base / "at-head"
+        gg.checkout_at(root, "HEAD", out)
+        return out
 
     def test_this_repository(self) -> None:
         tree = gg.GoalTree(gg.ROOT)
         for path in gg.goal_paths(gg.ROOT):
             g = gg.GoalFile(tree, path)
-            self.assertNotIn("<!--", g.text(), path.name)
+            self.assertNotIn("tauceti-targets", g.text(), path.name)
 
 
 if __name__ == "__main__":
