@@ -23,9 +23,9 @@ theorem:
 * birth–death points (README §2.1) and generic paths of functions (README §2.4), stated in the
   preferred extended charts, and Cerf's one-parameter theorem: every path of triad functions with
   excellent ends is approximated, with the same ends, by a generic path (README §2.5);
-* the function lemma on `S² × ℝ` (README §5.2): a function without critical points equal to the
+* the function lemma on `S² × ℝ` (README §5.1): a function without critical points equal to the
   height outside `S² × [0, 1]` is joined to the height through such functions;
-* `π₀ Diff(D³, ∂) = 0` (README §5.1) and Cerf's theorem `TauCeti.CerfTheorem` (README §5.3).
+* `π₀ Diff(D³, ∂) = 0` (README §5.2) and Cerf's theorem `TauCeti.CerfTheorem` (README §5.3).
 
 A path of functions is a function `F : ℝ → W → ℝ`, jointly smooth on `ℝ × W`, constant in `t` for
 `t ≤ 0` and for `t ≥ 1` (README, Conventions). Its time derivative at a point is the derivative of
@@ -70,10 +70,10 @@ section Excellent
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   [TopologicalSpace M] [ChartedSpace H M]
 
-/-- A function is **excellent** (README §1.1) when it is Morse and takes pairwise distinct values
-at its critical points. -/
+/-- A function is **excellent** (README §1.1) when it is Morse on the interior and takes pairwise
+distinct values at its critical points. -/
 def IsExcellent (I : ModelWithCorners ℝ E H) (f : M → ℝ) : Prop :=
-  TauCeti.IsMorse I f ∧ InjOn f (TauCeti.criticalPoints I f)
+  TauCeti.IsMorseOn I f (I.interior M) ∧ InjOn f (TauCeti.criticalPoints I f)
 
 /-! ## Layer 2: birth–death points and generic paths -/
 
@@ -164,7 +164,7 @@ end CerfOneParameter
 /-- The product `S² × ℝ`, on which the function lemma is stated. -/
 abbrev SphereTimesLine : Type := sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ
 
-/-- **The function lemma** (README §5.2). A smooth function on `S² × ℝ` without critical points,
+/-- **The function lemma** (README §5.1). A smooth function on `S² × ℝ` without critical points,
 equal to the height `(x, z) ↦ z` outside `S² × [0, 1]`, is joined to the height by a path of
 such functions: a jointly smooth family `L` on `ℝ × (S² × ℝ)`, equal to the height at times
 `t ≤ 0`, to the given function at times `t ≥ 1`, and to the height outside `S² × [0, 1]` at every
@@ -179,7 +179,7 @@ theorem exists_path_height (ℓ : C^∞⟮(𝓡 2).prod 𝓘(ℝ), SphereTimesLi
       (∀ t ≥ 1, ∀ p, L (t, p) = ℓ p) := by
   sorry
 
-/-- **`π₀ Diff(D³, ∂) = 0`** (README §5.1): the diffeomorphisms of the closed three-ball fixing
+/-- **`π₀ Diff(D³, ∂) = 0`** (README §5.2): the diffeomorphisms of the closed three-ball fixing
 its boundary sphere pointwise form a path-connected space in the weak Whitney topology. -/
 theorem pathConnectedSpace_discDiff_three : PathConnectedSpace (TauCeti.DiscDiff 3) := by
   sorry

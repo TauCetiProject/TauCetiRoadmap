@@ -49,12 +49,12 @@ parametrized birth–death normal form on closed manifolds. The handle-move theo
 (open PR 3777) and every invariant defined from handle decompositions.
 
 Layer 1 sets up triads, their function spaces, paths of functions and the relative and cornered
-versions. Layer 2 treats the codimension-one singularities and proves Cerf's one-parameter theorem
-with the graphic of a generic path. Layer 3 adds gradient-like vector fields, Morse–Smale data and
-handle slides, and proves the handle-move theorem. Layer 4 lifts paths of functions without
-critical points to isotopies and treats level-preserving diffeomorphisms of products and twists of
-the three-ball. Layer 5 proves the function lemma and Cerf's theorem. Layer 6 draws the
-four-dimensional consequences for handles of index three and four.
+versions. Layer 2 treats the codimension-one singularities, proves Cerf's one-parameter theorem
+with the graphic of a generic path, and lifts paths of functions without critical points, or inside
+one stratum, to isotopies. Layer 3 adds gradient-like vector fields, Morse–Smale data and handle
+slides, and proves the handle-move theorem. Layer 4 treats level-preserving diffeomorphisms of
+products and twists of the three-ball. Layer 5 proves the function lemma and Cerf's theorem. Layer
+6 draws the four-dimensional consequences for handles of index three and four.
 
 ## Conventions
 
@@ -78,8 +78,10 @@ four-dimensional consequences for handles of index three and four.
    `[0, 1]`, `f⁻¹(0) = V₀`, `f⁻¹(1) = V₁` and no critical point on `∂W` (`IsTriadFunction` in
    `Suggested.lean`); GeometricTopology §1.3.1's condition "no critical point on a neighbourhood of
    `∂W`" is equivalent, since the critical set of a `C¹` function is closed. A function is
-   excellent when it is Morse (`TauCeti.IsMorse`, at interior points through the boundaryless
-   interior) and injective on its critical set.
+   excellent when it is Morse on the interior (`TauCeti.IsMorseOn I f (I.interior W)`, as in
+   GeometricTopology §1.3.1) and injective on its critical set. `TauCeti.IsMorse` on all of W is
+   not used: at a boundary point it reads the unconstrained derivative of the chart expression,
+   which carries no meaning there.
 5. **Paths and families.** A path of functions is a jointly smooth `F : ℝ × W → ℝ`, an element of
    `C^∞⟮𝓘(ℝ).prod I, ℝ × W; 𝓘(ℝ), ℝ⟯`, constant in `t` for `t ≤ 0` and for `t ≥ 1`; `f_t` is
    `F(t, ·)` and the ends are `f₀`, `f₁`. Paths carry the weak Whitney topology of that space.
@@ -104,7 +106,7 @@ four-dimensional consequences for handles of index three and four.
 8. **Gradient-like vector fields.** Vector fields point upward. A gradient-like vector field for a
    function f is a smooth vector field ξ with `df(ξ) > 0` off the critical set and equal, on a
    neighbourhood of the critical set, to the gradient of f for some smooth Riemannian metric
-   (Smale's convention, which survives births and deaths). It is Milnor-normalized when near each
+   (a convention that survives births and deaths). It is Milnor-normalized when near each
    nondegenerate critical point there is a normalized Morse chart in which
    `ξ = (−y₁, …, −y_λ, y_(λ+1), …, y_m)` (Milnor, *Lectures on the h-cobordism theorem*, §3);
    that ξ is the gradient of f for the metric `2Σ dy_i²`. In the coordinates `z = √2·y`,
@@ -202,7 +204,7 @@ absolute triad is the case `U = ∅`; the region U is frozen.
   in `ℝ × K`.
 - The examples used later are relative triads: the absolute triad with a fixed collar germ
   (U a collar neighbourhood of `∂W`, f₀ the collar coordinate there), `S² × [0, 1]` with U a
-  neighbourhood of `S² × {0, 1}` and f₀ the height (§5.2), and the cornered triads of §1.3.
+  neighbourhood of `S² × {0, 1}` and f₀ the height (§5.1), and the cornered triads of §1.3.
 
 *Needs:* §1.1; DifferentialGeometry §5.5b only for the cornered instances of §1.3.
 
@@ -279,14 +281,14 @@ Define `IsBirthDeathPoint` as in `Suggested.lean`. Prove:
   of index k, if `δ(g) = 0`, and two nondegenerate ones, of indices k and k+1, if `δ(g) < 0`.
 
 *Needs:* Tau Ceti `TauCeti.exists_parametric_morse_normal_form`; Mathlib's implicit function
-theorem (`HasStrictFDerivAt.implicitFunction`) and `iteratedFDeriv`; MorseTheory §1.2 (Hessian,
+theorem (`ContDiffAt.implicitFunction`) and `iteratedFDeriv`; MorseTheory §1.2 (Hessian,
 index).
 
 **Checks.**
 - `x³` on ℝ is a birth–death point of index 0; `x³ − y²` on ℝ² one of index 1, with Hessian
   `diag(0, −2)`, kernel spanned by `e₁` and `D³f(e₁, e₁, e₁) = 6`.
 - `x⁴` on ℝ has a one-dimensional kernel and vanishing third derivative: it is not a birth–death
-  point (it is the cusp of §5.2).
+  point (it is the cusp of §5.1).
 - `x³ + y³` on ℝ² has zero Hessian, a two-dimensional kernel: not a birth–death point.
 - For `g = x³ + σx`, `r_g = g`, `z(g) = 0` and `δ(g) = σ`: two critical points exactly when
   `σ < 0`.
@@ -417,7 +419,26 @@ degeneracies); DifferentialGeometry §10.2 (Sard).
 - Joining `x` to itself on `([0, 1]; {0}, {1})`, the constant path is generic with no exceptional
   time.
 
-### 2.6 Paths inside one stratum
+### 2.6 Lifting paths of functions without critical points
+
+Let `(W; V₀, V₁; U, f₀)` be a relative triad with `I.boundary W ⊆ U` and F a path in its function
+space with no `f_t` having a critical point. Prove that there is a diffeotopy `Φ` of W
+(`TauCeti.Diffeotopy`), with every `Φ_t` the identity on U, such that `f_t ∘ Φ_t = f₀`. Route:
+choose a Riemannian metric and put `X_t = −(∂_t f_t) grad f_t / |grad f_t|²`, a smooth
+time-dependent field vanishing on U and supported in a compact subset of the interior; its flow
+(DifferentialGeometry Layer 3, on the boundaryless interior) satisfies
+`(d/dt) f_t(Φ_t x) = ∂_t f_t + df_t(X_t) = 0`. As a consequence, the map
+`Diff(W rel U) → {critical-point-free f in the space}`, `φ ↦ f₀ ∘ φ`, has the path-lifting
+property for paths.
+
+*Needs:* §1.2; DifferentialGeometry Layer 3 (flows of compactly supported time-dependent fields);
+Tau Ceti `TauCeti.Diffeotopy`.
+
+**Checks.**
+- On `[0, 1]` relative to neighbourhoods of the ends, `f_t(x) = x + t·b(x)` with b supported
+  inside and `|b′| < 1` lifts to `Φ_t = (x ↦ x + t b(x))⁻¹`.
+
+### 2.7 Paths inside one stratum
 
 Prove Cerf's isotopy lemma for excellent paths: if every `f_t`, `t ∈ [0, 1]`, is excellent, there
 are a diffeotopy `Φ` of W (`TauCeti.Diffeotopy`), the identity on a neighbourhood of
@@ -427,9 +448,9 @@ are a diffeotopy `Φ` of W (`TauCeti.Diffeotopy`), the identity on a neighbourho
 diffeotopy (GeometricTopology §3.3, isotopy extension of finitely many points); make the functions
 agree near the critical points by a family of Morse charts (the pinned
 `TauCeti.exists_parametric_morse_chart`); then lift the remaining path of functions without
-critical points on the complement by §4.1's construction.
+critical points on the complement by §2.6.
 
-*Needs:* §2.4; §4.1's flow construction; GeometricTopology §3.3; Tau Ceti
+*Needs:* §§2.4, 2.6; GeometricTopology §3.3; Tau Ceti
 `TauCeti.exists_parametric_morse_chart`, `TauCeti.Diffeotopy`.
 
 **Checks.**
@@ -531,7 +552,7 @@ manifolds).
 Prove, for a generic path of Morse data:
 
 - **No event.** On an interval of times without non-excellent or slide times, the handle
-  decompositions of `(f_t, ξ_t)` are isotopic (§Conventions 10). Route: §2.6, together with a path
+  decompositions of `(f_t, ξ_t)` are isotopic (§Conventions 10). Route: §2.7, together with a path
   of gradient-like fields for a fixed function (§3.1), which carries attaching embeddings by
   isotopies; isotopic attaching maps give diffeomorphic attachments (GeometricTopology §1.3).
 - **Crossing.** Across a crossing time the decomposition changes by reordering two handles
@@ -543,7 +564,7 @@ Prove, for a generic path of Morse data:
 - **Slide.** Across a slide time the attaching sphere of q moves across the belt sphere of p, and
   the decomposition changes by a handle slide of q over p (HomotopySpheres §1.2).
 
-*Needs:* §§2.6, 3.1–3.3; HomotopySpheres §1.2 (ordered handle decomposition, reordering,
+*Needs:* §§2.7, 3.1–3.3; HomotopySpheres §1.2 (ordered handle decomposition, reordering,
 creation and cancellation of a pair, handle slides); GeometricTopology §1.3.
 
 **Checks.**
@@ -585,28 +606,9 @@ Prove:
 - In the indefinite form the hypothesis `V₀ ≠ ∅` is needed: a closed manifold has a handle of
   index `0` in every decomposition.
 
-## Layer 4: functions without critical points and level-preserving diffeomorphisms
+## Layer 4: level-preserving diffeomorphisms and twists of the three-ball
 
-### 4.1 Lifting paths of functions without critical points
-
-Let `(W; V₀, V₁; U, f₀)` be a relative triad with `I.boundary W ⊆ U` and F a path in its function
-space with no `f_t` having a critical point. Prove that there is a diffeotopy `Φ` of W
-(`TauCeti.Diffeotopy`), with every `Φ_t` the identity on U, such that `f_t ∘ Φ_t = f₀`. Route:
-choose a Riemannian metric and put `X_t = −(∂_t f_t) grad f_t / |grad f_t|²`, a smooth
-time-dependent field vanishing on U and supported in a compact subset of the interior; its flow
-(DifferentialGeometry Layer 3, on the boundaryless interior) satisfies
-`(d/dt) f_t(Φ_t x) = ∂_t f_t + df_t(X_t) = 0`. As a consequence, the map
-`Diff(W rel U) → {critical-point-free f in the space}`, `φ ↦ f₀ ∘ φ`, has the path-lifting
-property for paths.
-
-*Needs:* §1.2; DifferentialGeometry Layer 3 (flows of compactly supported time-dependent fields);
-Tau Ceti `TauCeti.Diffeotopy`.
-
-**Checks.**
-- On `[0, 1]` relative to neighbourhoods of the ends, `f_t(x) = x + t·b(x)` with b supported
-  inside and `|b′| < 1` lifts to `Φ_t = (x ↦ x + t b(x))⁻¹`.
-
-### 4.2 Level-preserving diffeomorphisms of products
+### 4.1 Level-preserving diffeomorphisms of products
 
 For a closed manifold Σ, `W = Σ × [0, 1]`, U a neighbourhood of `Σ × {0, 1}` and f₀ the height,
 prove that the diffeomorphisms of W equal to the identity on U and preserving the height are
@@ -620,7 +622,7 @@ maps are smooth two-parameter families of the `ψ`.
 - For `Σ = S¹` and `ψ_z` the rotation by `2πρ(z)`, ρ as in §1.1, the map is the Dehn twist of the
   annulus, level-preserving and the identity near the boundary.
 
-### 4.3 Rotation twists and the three-ball
+### 4.2 Rotation twists and the three-ball
 
 Identify `S² × [1/2, 1]` with the shell `1/2 ≤ |x| ≤ 1` in `D³` by `(x, z) ↦ z·x`. Prove:
 
@@ -640,7 +642,7 @@ Identify `S² × [1/2, 1]` with the shell `1/2 ≤ |x| ≤ 1` in `D³` by `(x, z
 - **Corollary.** Every diffeomorphism of `D³` that is the identity near `∂D³` and near the centre
   and preserves `|x|` on the shell is joined to the identity in `TauCeti.DiscDiff 3`.
 
-*Needs:* §4.2; GeometricTopology §3.4 (Smale's theorem for `Diff(S²)`), §3.2; Tau Ceti
+*Needs:* §4.1; GeometricTopology §3.4 (Smale's theorem for `Diff(S²)`), §3.2; Tau Ceti
 `TauCeti.DiscDiff`, `TauCeti.Diffeotopy`.
 
 **Checks.**
@@ -652,44 +654,11 @@ Identify `S² × [1/2, 1]` with the shell `1/2 ≤ |x| ≤ 1` in `D³` by `(x, z
 
 ## Layer 5: the function lemma and Cerf's theorem
 
-### 5.1 Reductions
-
-Prove:
-
-- **Boundary straightening.** Every element of `TauCeti.DiscDiff 3` is joined in
-  `TauCeti.DiscDiff 3` to one equal to the identity on a neighbourhood of `∂D³`. Route: `g ∘ c` is
-  a second collar of `∂D³` for a collar c; the uniqueness of collars as a diffeotopy relative to
-  the boundary (GeometricTopology §1.1) gives `Φ` with `Φ₁ ∘ c = g ∘ c` near `∂D³`, and
-  `Φ_t⁻¹ ∘ g` is the path.
-- **Centre straightening.** An element equal to the identity near `∂D³` is joined, through such
-  elements, to one also equal to the identity on a ball about the centre (GeometricTopology §3.3,
-  the disc theorem with compact support; its derivative has positive determinant, the map being
-  the identity near the boundary of the connected `D³`).
-- **Shell.** For such an element g, `ℓ = |·| ∘ g` restricted to the shell `ε ≤ |x| ≤ 1` is, in
-  the coordinates `S² × [ε, 1]`, a function without critical points equal to the height near the
-  boundary. If ℓ is joined to the height by a path of such functions (§5.2), §4.1 gives a
-  diffeotopy Ψ relative to a neighbourhood of the boundary with `ℓ ∘ Ψ₁ = height`, so `g ∘ Ψ₁`
-  preserves `|x|`, and §4.3 joins it to the identity.
-- **`π₀ Diff(D³, ∂) = 0`** (`pathConnectedSpace_discDiff_three`): the three steps, with §5.2.
-- **From the ball to the sphere.** Given `f ∈ Diff(S³)`, choose an orthogonal A with `A ∘ f`
-  orientation-preserving (GeometricTopology §3.1, the degree); by homogeneity and the disc theorem
-  (GeometricTopology §3.3) `A ∘ f` is isotopic to a diffeomorphism equal to the identity on a
-  closed ball B about the north pole; the complement of the interior of B is a three-ball
-  (GeometricTopology §1.2), on which the restriction is joined to the identity by
-  `π₀ Diff(D³, ∂) = 0`, extended by the identity on B. Hence `f` is joined to `A⁻¹`.
-
-*Needs:* §§4.1, 4.3, 5.2; GeometricTopology §§1.1, 1.2, 3.1, 3.3; Tau Ceti `TauCeti.DiscDiff`,
-`TauCeti.Diffeotopy.toPath`, `TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_det_chartAt_mul_pos`.
-
-**Checks.**
-- The reflection `(x₀, x₁, x₂, x₃) ↦ (x₀, x₁, x₂, −x₃)` of `S³` has degree −1; the route takes
-  `A` to be that reflection, and `A ∘ f` is the identity.
-
-### 5.2 The function lemma
+### 5.1 The function lemma
 
 **Function lemma** (`exists_path_height`). On `S² × ℝ`, a smooth function ℓ without critical
 points, equal to the height `(x, z) ↦ z` outside `S² × [0, 1]`, is joined to the height by a path
-of such functions, all equal to the height outside `S² × [0, 1]`. Equivalently, by §4.1, ℓ is the
+of such functions, all equal to the height outside `S² × [0, 1]`. Equivalently, by §2.6, ℓ is the
 height composed with a diffeomorphism isotopic to the identity relative to the complement of
 `S² × [δ, 1 − δ]` for some `δ > 0`. This is the form in which Cerf proves `Γ₄ = 0` (Cerf,
 *Sur les difféomorphismes de la sphère de dimension trois (Γ₄ = 0)*); the route below follows
@@ -731,10 +700,10 @@ which treats the pair `(f, ℓ) = (height, ℓ)` through the contact locus of �
   `κ⁻` by an isotopy in `{0 < f < 1/2}` while `μ > 0` (Proposition 5.7). When both complexities
   vanish there are no negative contacts and the Moser step concludes.
 - **Pair form to function form.** Laudenbach's conclusion is an isotopy ψ with `ψ*dℓ = dz`
-  relative to `S² × {0}`; Cerf's fibration theorems (Cerf, *Γ₄ = 0*, Appendice) and §4.1 make it
+  relative to `S² × {0}`; Cerf's fibration theorems (Cerf, *Γ₄ = 0*, Appendice) and §2.6 make it
   relative to a neighbourhood of the boundary, and then `ℓ ∘ ψ_t` is the required path.
 
-*Needs:* §§2.2, 2.4, 2.5, 4.1; GeometricTopology §3.4 (Smale's disc theorem), §3.3; Mathlib's
+*Needs:* §§2.2, 2.4–2.6; GeometricTopology §3.4 (Smale's disc theorem), §3.3; Mathlib's
 `HasStrictFDerivAt` and `iteratedFDeriv`; Laudenbach (arXiv:2306.12837), §§1–5.
 
 **Checks.**
@@ -743,21 +712,55 @@ which treats the pair `(f, ℓ) = (height, ℓ)` through the contact locus of �
 - If ℓ has a negative contact q, `dℓ_q = −c·dz_q` with `c > 0`, the segment
   `(1 − s)·height + s·ℓ` has a critical point at q for `s = 1/(1 + c)`: the reduction to
   `C₋ = ∅` is necessary.
-- The function lemma with `S¹` in place of `S²` is Smale's theorem for `D²` in the same form, a
-  case of GeometricTopology §3.4.
+
+### 5.2 Reductions
+
+Prove:
+
+- **Boundary straightening.** Every element of `TauCeti.DiscDiff 3` is joined in
+  `TauCeti.DiscDiff 3` to one equal to the identity on a neighbourhood of `∂D³`. Route: `g ∘ c` is
+  a second collar of `∂D³` for a collar c; the uniqueness of collars as a diffeotopy relative to
+  the boundary (GeometricTopology §1.1) gives `Φ` with `Φ₁ ∘ c = g ∘ c` near `∂D³`, and
+  `Φ_t⁻¹ ∘ g` is the path.
+- **Centre straightening.** An element equal to the identity near `∂D³` is joined, through such
+  elements, to one also equal to the identity on a ball about the centre (GeometricTopology §3.3,
+  the disc theorem with compact support; its derivative has positive determinant, the map being
+  the identity near the boundary of the connected `D³`).
+- **Shell.** For such an element g, `ℓ = |·| ∘ g` restricted to the shell `ε ≤ |x| ≤ 1` is, in
+  the coordinates `S² × [ε, 1]`, a function without critical points equal to the height near the
+  boundary. If ℓ is joined to the height by a path of such functions (§5.1), §2.6 gives a
+  diffeotopy Ψ relative to a neighbourhood of the boundary with `ℓ ∘ Ψ₁ = height`, so `g ∘ Ψ₁`
+  preserves `|x|`, and §4.2 joins it to the identity.
+- **`π₀ Diff(D³, ∂) = 0`** (`pathConnectedSpace_discDiff_three`): the three steps, with §5.1.
+  The last two give the stronger statement that a diffeomorphism of `D³` equal to the identity
+  near `∂D³` is joined to the identity through such diffeomorphisms.
+- **From the ball to the sphere.** Given `f ∈ Diff(S³)`, choose an orthogonal A with `A ∘ f`
+  orientation-preserving (GeometricTopology §3.1, the degree); by homogeneity and the disc theorem
+  (GeometricTopology §3.3) `A ∘ f` is isotopic to a diffeomorphism equal to the identity on a
+  closed ball B about the north pole; the complement of the interior of B is a three-ball
+  (GeometricTopology §1.2), on which the restriction is the identity near the boundary and is
+  joined to the identity through such diffeomorphisms by the stronger statement above; these
+  extend by the identity on B. Hence `f` is joined to `A⁻¹`.
+
+*Needs:* §§2.6, 4.2, 5.1; GeometricTopology §§1.1, 1.2, 3.1, 3.3; Tau Ceti `TauCeti.DiscDiff`,
+`TauCeti.Diffeotopy.toPath`, `TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_det_chartAt_mul_pos`.
+
+**Checks.**
+- The reflection `(x₀, x₁, x₂, x₃) ↦ (x₀, x₁, x₂, −x₃)` of `S³` has degree −1; the route takes
+  `A` to be that reflection, and `A ∘ f` is the identity.
 
 ### 5.3 Cerf's theorem
 
 Prove `TauCeti.CerfTheorem` (`cerfTheorem`): every diffeomorphism of `S³` is joined in the weak
 Whitney topology to one induced by an orthogonal transformation (Cerf, *Γ₄ = 0*, Théorème 1),
-from §5.1. With it, GeometricTopology §3.4's derived statements hold: `π₀ Diff⁺(S³) = 0`, that
+from §5.2. With it, GeometricTopology §3.4's derived statements hold: `π₀ Diff⁺(S³) = 0`, that
 `Diff(S³)` has two path components (the pinned
 `TauCeti.cerfTheorem_iff_natCard_zerothHomotopy_eq_two`), and `Γ₄ = 0`, every diffeomorphism of
 `S³` extending over `D⁴` (Cerf, Corollaire 1). The stronger Smale conjecture `Diff(S³) ≃ O(4)`
 (Hatcher, *A proof of the Smale conjecture*) is stated in GeometricTopology §3.4 and is not
 proved here; this route does not use it.
 
-*Needs:* §5.1; Tau Ceti `TauCeti.CerfTheorem`, `TauCeti.joined_orthogonalToDiffSphere_iff`,
+*Needs:* §5.2; Tau Ceti `TauCeti.CerfTheorem`, `TauCeti.joined_orthogonalToDiffSphere_iff`,
 `TauCeti.orthogonalToDiffSphere`.
 
 **Checks.**
@@ -791,7 +794,7 @@ Let `M_k = #ₖ(S¹ × S²)` (GeometricTopology §1.4, with `M₀ = S³`) and `H
 boundary connected sum, with `∂H_k = M_k`. Prove:
 
 - **Twists.** For an embedded sphere `S ⊂ M_k` with a product neighbourhood `S × [0, 1]`, the
-  sphere twist along S is the twist of §4.3 on that neighbourhood. A sphere twist along
+  sphere twist along S is the twist of §4.2 on that neighbourhood. A sphere twist along
   `{pt} × S²` in one summand extends over `H_k`, as `(θ, y) ↦ (θ, γ(θ)·y)` on `S¹ × D³` for the
   loop γ of `SO(3)`.
 - **Nielsen moves extend.** For a free basis of `π₁(M_k) = F_k` given by the cores of the
@@ -806,7 +809,7 @@ boundary connected sum, with `∂H_k = M_k`. Prove:
   (GeometricTopology §8.2's sphere systems and §8.1's sphere theorem) is homotopic to its image,
   homotopic sphere systems in `M_k` are isotopic, and after the isotopy the diffeomorphism
   preserves the system and the complementary punctured three-spheres, where it is a product of
-  sphere twists by Cerf's theorem (§5.3) on each piece and §4.3.
+  sphere twists by Cerf's theorem (§5.3) on each piece and §4.2.
 - **Laudenbach–Poénaru theorem.** Every diffeomorphism of `M_k` extends to a diffeomorphism of
   `H_k` (Laudenbach and Poénaru, *A note on 4-dimensional handlebodies*, Bull. Soc. Math. France
   100 (1972)). Route: compose with extendable Nielsen moves (Nielsen's generation theorem,
@@ -819,7 +822,7 @@ boundary connected sum, with `∂H_k = M_k`. Prove:
   so a closed 4-manifold is determined by the union of its handles of index at most two (Gompf and
   Stipsicz, §4.4).
 
-*Needs:* §§4.3, 5.3, 6.1; GeometricTopology §§1.3, 1.4, 3.3, 8.1, 8.2; AutomorphismsOfFreeGroups
+*Needs:* §§4.2, 5.3, 6.1; GeometricTopology §§1.3, 1.4, 3.3, 8.1, 8.2; AutomorphismsOfFreeGroups
 §§1.2, 1.4.
 
 **Checks.**
@@ -845,11 +848,11 @@ GeometricTopology §3.4's `Γ₄ = 0` and its comparison with the classical form
 
 This roadmap owns one-parameter Cerf theory on compact triads, relative triads and cornered
 triads: the triad function spaces and paths (Layer 1), the birth–death and crossing strata, their
-local defining functions, generic paths and the graphic (Layer 2), gradient-like fields on triads,
+local defining functions, generic paths and the graphic, the lifting of paths of
+critical-point-free functions to isotopies and Cerf's isotopy lemma (Layer 2), gradient-like fields on triads,
 Morse–Smale data, generic paths of Morse data, the event-by-event comparison of handle
 decompositions and the handle-move theorem with its realization and indefinite forms (Layer 3),
-the lifting of paths of critical-point-free functions and the twist and product statements of
-Layer 4, the function lemma and the proof of `TauCeti.CerfTheorem` (Layer 5), and the uniqueness of
+the level-preserving product and twist statements of Layer 4, the function lemma and the proof of `TauCeti.CerfTheorem` (Layer 5), and the uniqueness of
 4-handles and 3-handles in dimension four, with Laudenbach's theorem and the Laudenbach–Poénaru
 theorem (Layer 6).
 
@@ -877,7 +880,7 @@ and Layer 6, the oriented bordism group in dimension four, which no layer here s
 `ModelWithCorners`, `modelWithCornersEuclideanHalfSpace` (`𝓡∂ m`),
 `modelWithCornersEuclideanQuadrant`, `ModelWithCorners.boundary`, `ModelWithCorners.interior`,
 `ContMDiffMap` (`C^∞⟮I, M; J, N⟯`), `mvfderiv`, `extChartAt`, `fderiv`, `iteratedFDeriv`,
-`LinearMap.ker`, `Module.finrank`, `HasStrictFDerivAt.implicitFunction`,
+`LinearMap.ker`, `Module.finrank`, `ContDiffAt.implicitFunction`,
 `SmoothPartitionOfUnity`, `Matrix.orthogonalGroup`, `Metric.sphere`, `Metric.closedBall`,
 `Joined`, `PathConnectedSpace`, `ZerothHomotopy`, the product model `ModelWithCorners.prod` and the
 manifold structure on `Set.Icc (0 : ℝ) 1`.
@@ -947,10 +950,10 @@ Layer 3 (flows of time-dependent compactly supported vector fields on boundaryle
   paths of gradient-like fields (§3.3).
 - J. Cerf, *Sur les difféomorphismes de la sphère de dimension trois (Γ₄ = 0)*, Lecture Notes in
   Math. 53, Springer (1968): Théorème 1 and Corollaire 1 (§5.3); Appendice (fibration theorems,
-  §5.2).
+  §5.1).
 - F. Laudenbach, [*About the diffeomorphisms of the 3-sphere and a famous theorem of Cerf
   (Γ₄ = 0)*](https://arxiv.org/abs/2306.12837), arXiv:2306.12837v1 (2023), also published as a
-  chapter, DOI 10.1007/978-3-031-81414-3_9 (2025): statement (A′), §§1–5, for §5.2; numbering
+  chapter, DOI 10.1007/978-3-031-81414-3_9 (2025): statement (A′), §§1–5, for §5.1; numbering
   refers to the arXiv version.
 - F. Laudenbach, *Sur les 2-sphères d'une variété de dimension 3*, Ann. of Math. 97 (1973) 57–81;
   *Topologie de la dimension trois: homotopie et isotopie*, Astérisque 12 (1974), for §6.2.
