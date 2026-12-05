@@ -36,8 +36,9 @@ of SK₁ for semilocal rings. ChevalleyGroups supplies the Chevalley groups over
 Bruhat decomposition, of which the rank-two loop calculations here are the type-A case over rings.
 The loop-group roadmaps FormalConnectionsOpers and ReductiveGroupsPartII own the Iwahori–Bruhat and
 Cartan decompositions over Laurent series fields; this roadmap owns the generation statements over
-arbitrary coefficient rings that the jet-group arguments of CohomologyOfGroupSchemesAndCurrentAlgebras
-use.
+arbitrary coefficient rings for the groups of points of the jet groups whose rational cohomology the
+CohomologyOfGroupSchemesAndCurrentAlgebras roadmap (open roadmap PR
+[3783](https://github.com/TauCetiProject/TauCetiRoadmap/pull/3783)) computes.
 
 Layer 0 names the elementary subgroup inside SLₙ(R) and develops the Weyl and torus elements, the
 relative elementary subgroups and the LDU decomposition. Layer 1 is Jacobson-radical descent.
@@ -814,8 +815,9 @@ Layers 4–5; Tau Ceti `MvPolynomial.zariskiClosure`; Mathlib `IsAlgClosed`, `Ad
 
 CohomologyOfGroupSchemesAndCurrentAlgebras (open roadmap PR
 [3783](https://github.com/TauCetiProject/TauCetiRoadmap/pull/3783)), Layer 5 (jet groups and arc
-groups of SL₂ and PGL₂), uses the generation and surjectivity statements of 4.1, 4.2 and 5.3 for the
-abstract groups of points of jet groups. AlgebraicKTheory may cite 2.4 for K₁ of semilocal rings
+groups of SL₂ and PGL₂), treats the same jet groups as affine group schemes; 4.1, 4.2 and 5.3 here
+are the generation and surjectivity statements for their abstract groups of points, available to
+it although its scheme-theoretic arguments do not cite them. AlgebraicKTheory may cite 2.4 for K₁ of semilocal rings
 beyond its fields, division rings and ℤ. HomologicalStabilityOfGeneralLinearGroups may cite 2.1 and
 2.4 for local rings, where Eₙ = SLₙ.
 
@@ -853,7 +855,8 @@ arbitrary R, which they do not treat. The jet schemes Jₙ(X) of general schemes
 JetSchemesAndArcSpaces roadmap's (open roadmap PR
 [3792](https://github.com/TauCetiProject/TauCetiRoadmap/pull/3792), its Layer 5); this roadmap
 works only with their groups of points SLₙ(k[u]/(uᴺ)) = (J_{N−1} SLₙ)(k) as matrix groups.
-The rational cohomology of jet groups is CohomologyOfGroupSchemesAndCurrentAlgebras'.
+The rational cohomology of jet groups is the CohomologyOfGroupSchemesAndCurrentAlgebras roadmap's
+(open roadmap PR [3783](https://github.com/TauCetiProject/TauCetiRoadmap/pull/3783), its Layer 5).
 
 ## Exact supplier contracts
 
@@ -932,8 +935,8 @@ nothing in this roadmap depends on it.
 
 ### From CohomologyOfGroupSchemesAndCurrentAlgebras
 
-Open roadmap PR [3783](https://github.com/TauCetiProject/TauCetiRoadmap/pull/3783), a consumer;
-nothing is taken from it.
+Open roadmap PR [3783](https://github.com/TauCetiProject/TauCetiRoadmap/pull/3783), cited for the
+boundary only (rational cohomology of jet groups, its Layer 5); nothing is taken from it.
 
 ## References
 
