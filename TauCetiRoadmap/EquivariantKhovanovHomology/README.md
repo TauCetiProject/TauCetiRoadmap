@@ -47,9 +47,20 @@ categories supply the Frobenius structure of `A_{h,t}` and the local theory over
 [SpectralSequencesAndConvergence](../SpectralSequencesAndConvergence/README.md), which supplies
 the spectral sequence of a filtered complex and its convergence; and on
 [GeometricTopology](../GeometricTopology/README.md), whose concordance group, slice genus and
-torus knots receive the four-dimensional applications. The slice genus bound for `τ` and a
-second proof of the Milnor conjecture are
-[CombinatorialHeegaardFloer](../CombinatorialHeegaardFloer/README.md)'s.
+torus knots receive the four-dimensional applications.
+
+This roadmap is the rank-two layer of the EquivariantGlNLinkHomology roadmap, which builds colored
+gl(N) link homology for every `N` over `Λ_N = ℤ[e₁, …, e_N]` and obtains every theory by
+specializing along a monic polynomial; under `Λ₂ ≅ ℤ[h, t]`, `e₁ ↦ h`, `e₂ ↦ −t`, its universal
+theory at `N = 2` is the one here, compared with Khovanov's cube through the Gl2LinkHomologyFunctoriality
+roadmap's equivalence of Bar-Natan's category with the gl(2) foam category. Lee's theorem here is
+the case `N = 2` of its generalized Lee theorem, the Lee spectral sequence the case `N = 2` of its
+Lee–Gornik spectral sequence, and `s^ℚ` its invariant `s₂`. What is particular to rank two stays
+here: the classification of rank-two Frobenius extensions and their twists, Khovanov's cube over a
+general commutative Frobenius algebra, Rasmussen's invariant over every field, including fields of
+characteristic two, and Lee's thinness theorem. The Milnor conjecture has three proofs in the
+library: through `τ` ([CombinatorialHeegaardFloer](../CombinatorialHeegaardFloer/README.md)),
+through every `s_N` (EquivariantGlNLinkHomology) and through `s^F` over every field (§7.5 here).
 
 Layer 1 is the algebra of rank-two Frobenius extensions: their identification with Foams'
 equivariant circle algebra, the universal pair, base change, specializations, changes of variable,
@@ -94,7 +105,10 @@ its applications.
    counit `+1`. This is Foams' convention `c = −1` (Foams, Conventions, "Ordinary Khovanov
    specialization"). Foams' equivariant rank-two circle algebra `Λ₂[x]/(x² − e₁x + e₂)`, with
    `deg x = 2`, corresponds to `A_U` under `h ↦ e₁`, `t ↦ −e₂` and the degree reversal of Foams
-   §1.4.
+   §1.4. The gl(N) analogue (EquivariantGlNLinkHomology, Conventions 2) puts the dot `x` in quantum
+   degree `−2` and `e_i ∈ Λ_N` in quantum degree `−2i`, so that the circle polynomial
+   `xᴺ − e₁xᴺ⁻¹ + ⋯ + (−1)ᴺe_N` is homogeneous of quantum degree `−2N`; at `N = 2`, with `h = e₁`
+   and `t = −e₂`, this is `X`, `h`, `t` in degrees `−2`, `−2`, `−4`.
 5. **Graded parameter rings.** A graded parameter ring is a commutative ring `R` with a grading
    `𝒜 : ℤ → AddSubgroup R` making it a Mathlib `GradedRing 𝒜`, together with `h ∈ 𝒜 (−2)` and
    `t ∈ 𝒜 (−4)`. A quantum grading of an `R`-module `M` is a Tau Ceti
@@ -199,6 +213,25 @@ before formula (5)).
   which is a unit exactly when `u` is.
 
 ### 1.3 Specializations and changes of variable
+
+Every named theory is the base change of `A_U` along one ring map `ℤ[h, t] → R`, recorded by the
+images of `h` and `t`, and its Frobenius structure, grading and complexes are the base changes of
+the universal ones (§§1.2, 2.6); equivalently, through `Λ₂ ≅ ℤ[h, t]`, it is the specialization of
+EquivariantGlNLinkHomology §1.1 along `P = X² − hX − t`. No theory below is constructed separately.
+
+| Theory | `R` | `h` | `t` | Graded |
+| --- | --- | --- | --- | --- |
+| universal (`U(2)`-equivariant) | `ℤ[h, t]` | `h` | `t` | yes |
+| `U(1) × U(1)`-equivariant | `ℤ[α, β]` | `α + β` | `−αβ` | yes |
+| ordinary (Khovanov) | `ℤ` | `0` | `0` | yes |
+| Lee | `ℤ` | `0` | `1` | no |
+| Bar-Natan | `ℤ` | `1` | `0` | no |
+| graded Lee | `F[t]` | `0` | `t` | yes |
+| graded Bar-Natan | `F[h]` | `h` | `0` | yes |
+
+Khovanov's original coefficient ring `ℤ[c]` is the ordinary theory over `ℤ[c]` twisted by the unit
+`1 − cX` (§1.4), and the changes of variable below are the case `N = 2` of
+EquivariantGlNLinkHomology §1.2.
 
 - *The ordinary theory.* Construct the trace-preserving algebra isomorphism
   `A_{0,0} ≅ DualNumber R` sending `X` to `ε`; by transport (Foams §0.8) and Foams' comparison of
@@ -623,12 +656,16 @@ For a tangle diagram `T` in a disc with boundary `B`, consider the image of its 
 equivalent to a complex with zero differential having one coloured smoothing for each orientation
 of `T`: the oriented smoothing of that orientation, coloured so that the two arcs at every crossing
 receive different colours by the checkerboard rule of §5.3, placed in the cochain degree of the
-oriented smoothing; this is proved crossing by crossing by Gaussian elimination of the
-isomorphisms of §5.1 and planar insertion (Bar-Natan–Morrison, §4, Theorem 1.2). Prove
-compatibility of the
-homotopy equivalences with planar insertion.
+oriented smoothing (Bar-Natan–Morrison, §4, Theorem 1.2). Obtain it as the case `N = 2` of
+EquivariantGlNLinkHomology §5.2, base changed along `ℤ[h, t] → R`, through the equivalence of
+Bar-Natan's category with the gl(2) foam category over `Λ₂` (Gl2LinkHomologyFunctoriality §7.1),
+which extends to Karoubi envelopes and carries the idempotents `e_α`, `e_β` of §1.6 to the
+idempotent colourings of EquivariantGlNLinkHomology §5.1 and the coloured smoothings of §5.1 to its
+coloured webs. At `N = 2` the proof there is Bar-Natan and Morrison's crossing-by-crossing Gaussian
+elimination. Prove compatibility of the homotopy equivalences with planar insertion.
 
-*Needs:* §5.1; KhovanovHomology §3.6; Mathlib `HomotopyEquiv`, `CochainComplex.mappingCone`.
+*Needs:* §5.1; KhovanovHomology §3.6; EquivariantGlNLinkHomology §§5.1–5.2;
+Gl2LinkHomologyFunctoriality §7.1; Mathlib `HomotopyEquiv`, `CochainComplex.mappingCone`.
 
 **Checks.**
 - The closed positive Hopf link has four orientations; the complex is homotopy equivalent to four
@@ -659,7 +696,10 @@ a basis, and these pairs are equinumerous with the orientations (Lee, *An endomo
 Khovanov invariant*, §4.4.3, Theorem 4.2 and Proposition 4.3; Rasmussen, §2.4, Theorem 2.2;
 Mackaay–Turner–Vaz, *A remark on Rasmussen's invariant of knots*, Proposition 2.3, for split
 separable parameters over `ℚ` and `F_p`). Prove `s_ō` is
-`s_o` with the colours exchanged.
+`s_o` with the colours exchanged. Under the comparison of §5.2 this is the case `N = 2` of the
+generalized Lee theorem (EquivariantGlNLinkHomology §5.3), the orientation reversing `E`
+corresponding to the colouring of the components by roots that gives the components of `E` the
+root `β`.
 
 *Needs:* §§5.2, 3.4; KhovanovHomology §§5.5, 8.2–8.3; Tau Ceti
 `TauCeti.OrientedPDCode.seifertState`, `TauCeti.OrientedPDCode.Component`.
@@ -691,7 +731,8 @@ circles from §1.6.
 
 ### Dependencies
 
-Layers 1, 3 and 4. KhovanovHomology §§3.6, 5.5, 8.2–8.3. Foams §§2.12, 4.2. Mathlib: Karoubi
+Layers 1, 3 and 4. KhovanovHomology §§3.6, 5.5, 8.2–8.3. Foams §§2.12, 4.2.
+EquivariantGlNLinkHomology §§5.1–5.3. Gl2LinkHomologyFunctoriality §7.1. Mathlib: Karoubi
 envelopes, additive envelopes, homotopy equivalences and mapping cones.
 
 ## Layer 6: filtrations and the Lee spectral sequence
@@ -725,6 +766,8 @@ page. The spectral sequence from the second page on is a link invariant (filtere
 equivalences induce isomorphisms from `E₁`, SpectralSequencesAndConvergence §5.1). This is Lee's
 spectral sequence (implicit in Lee, §4, and stated as Rasmussen, Theorem 2.1; Turner, *Calculating
 Bar-Natan's characteristic two Khovanov homology*, Theorem 3.2, for `(h, t) = (1, 0)` over `F₂`).
+It is the case `N = 2` of the Lee–Gornik spectral sequence of EquivariantGlNLinkHomology §6.2,
+stated here on Khovanov's cube over every commutative ring `k`.
 
 *Needs:* §6.1; SpectralSequencesAndConvergence §§3.4, 5.1, 5.3; Tau Ceti
 `CochainComplex.filtrationFunctor`, `CochainComplex.spectralSequence`.
@@ -807,13 +850,19 @@ Prove:
   `X ↦ X − β` onto `A_{α−β, 0}`, the filtered rescaling `X ↦ X/(α − β)` and the scalar twist
   (§§1.3, 1.4, 2.6); in particular for `char F ≠ 2` it is Rasmussen's definition through Lee's
   theory (Mackaay–Turner–Vaz, Proposition 3.1);
-- `s^F(D)` is even.
+- `s^F(D)` is even;
+- for `F = ℚ`, `s^ℚ` is the invariant `s₂` of EquivariantGlNLinkHomology §7.2, and for every
+  separable quadratic over `ℂ` the filtration degrees of EquivariantGlNLinkHomology §7.1 are
+  `s^ℚ − 1` and `s^ℚ + 1` (EquivariantGlNLinkHomology §7.3; Lewark–Lobb, *New quantum obstructions
+  to sliceness*, Theorem 1.2; Lewark, *Rasmussen's spectral sequences and the sl_N-concordance
+  invariants*, Proposition 2.6).
 
 Every comparison here is within one field: the roadmap claims no relation between `s^F` for fields
 of different characteristics (the proof in Mackaay–Turner–Vaz, Theorem 4.2, that the invariants
 over `ℚ` and over `F_p` agree is withdrawn in their erratum).
 
-*Needs:* §§5.3, 6.1, 6.4; Tau Ceti `TauCeti.InternalGrading.supNonTorsionDegree`.
+*Needs:* §§5.3, 6.1, 6.4; EquivariantGlNLinkHomology §§7.1–7.3; Tau Ceti
+`TauCeti.InternalGrading.supNonTorsionDegree`.
 
 **Checks.**
 - The crossing-free unknot: `H = A_{1,0}` with classes `X` and `1 − X` of filtration degree `−1`
@@ -886,7 +935,9 @@ presentation of `T(p, q)`, `p, q ≥ 2` coprime, as the closure of `(σ₁ ⋯ �
 `TauCeti.BraidWord.closure`), prove `s^F(T(p, q)) = (p − 1)(q − 1)` and the Milnor conjecture
 `sliceGenus_torusKnot`,
 `g_s(T(p, q)) = (p − 1)(q − 1)/2` (Rasmussen, Corollary 1; first proved by gauge theory in
-Kronheimer–Mrowka, *Gauge theory for embedded surfaces I*).
+Kronheimer–Mrowka, *Gauge theory for embedded surfaces I*). The library also proves it through `τ`
+(CombinatorialHeegaardFloer §§3.7, 3.10) and through every `s_N` (EquivariantGlNLinkHomology
+§7.2); the proof here holds over every field `F`.
 
 *Needs:* §§7.1–7.4; GeometricTopology §§4.3, 4.11, 6.1; Tau Ceti `TauCeti.torusKnot`,
 `TauCeti.BraidWord.closure`, `TauCeti.OrientedPDCode.seifertState`.
@@ -938,7 +989,8 @@ cubes and complexes over a general commutative Frobenius algebra (Layer 2); the 
 KhovanovHomology's formal complexes by such an algebra, the decorated local category, equivariant
 Reidemeister invariance and the equivariant skein, duality, orientation, disjoint-union and
 connected-sum theorems (Layer 3); equivariant movie maps and the projective cobordism functor
-(Layer 4); the Karoubi-envelope degeneration, Lee's theorem and Lee generators (Layer 5); the
+(Layer 4); Lee's theorem and Lee generators on Khovanov's cube, with the Karoubi-envelope
+degeneration transported from the case `N = 2` of EquivariantGlNLinkHomology (Layer 5); the
 quantum filtration, the Lee spectral sequence and the graded structure of the equivariant homology
 (Layer 6); and Rasmussen's invariant over every field with its invariance, symmetries, additivity,
 cobordism and slice-genus bounds, the positive-knot formula, the Milnor conjecture through `s`,
@@ -947,8 +999,8 @@ and Lee's thinness theorem for alternating diagrams (Layer 7).
 GeometricTopology assigns "the Lee deformation of Khovanov homology and Rasmussen's invariant" to
 "GeometricTopology, Part II" (GeometricTopology, Scope and ownership, the bullet on
 GeometricTopology, Part II; and §6.3, "its proof consumes the Rasmussen invariant, which is
-GeometricTopology, Part II's, built on KhovanovHomology"). The GeometricTopologyPartII roadmap
-leaves that material here; this roadmap owns Lee homology and Rasmussen's invariant, and supplies
+GeometricTopology, Part II's, built on KhovanovHomology"). The GeometricTopologyPartII roadmap,
+in its table of the material GeometricTopology assigns to it, places that material here; this roadmap owns Lee homology and Rasmussen's invariant, and supplies
 GeometricTopology §6.3 the invariant `s^ℚ` with its slice-genus bound. The
 applications named in the same passage, the Conway knot (Piccirillo, *The Conway knot is not
 slice*, Proposition 1.4 and Theorem 1.5) and the zero-shake-genus examples, combine `s` with the
@@ -981,8 +1033,15 @@ knot cobordisms with the cobordism distance, concordance and the slice genus.
   arbitrary `(R, h, t)`, the classification of rank-two systems, the changes of variable, twists by
   units of `A`, the split separable case and the local-relations criterion; §3.2 here takes hom-categories of `BN_A` and builds the functor
   from KhovanovHomology's formal category into them.
-- The Gl2LinkHomologyFunctoriality roadmap owns sign-fixed `gl₂` functoriality and
-  the `gl₂` theory with its `T`-family over `R[T]`; Layer 4 here is the projective functor only.
+- The EquivariantGlNLinkHomology roadmap owns gl(N) link homology over `Λ_N` for every rank, its
+  split deformation theorem and generalized Lee theorem (of which §§5.2–5.3 here are the case
+  `N = 2`), the Lee–Gornik spectral sequences and the `sl(N)` concordance invariants `s_N`, with
+  the comparison `s₂ = s^ℚ` (its §7.3). Rasmussen's invariant over fields of positive
+  characteristic, Lee's thinness theorem and everything on Khovanov's cube are owned here.
+- The Gl2LinkHomologyFunctoriality roadmap owns sign-fixed `gl₂` functoriality,
+  the `gl₂` theory with its `T`-family over `R[T]`, and the equivalence of Bar-Natan's category with
+  the gl(2) foam category (its §7.1) through which §5.2 here is transported; Layer 4 here is the
+  projective functor only.
 - [SpectralSequencesAndConvergence](../SpectralSequencesAndConvergence/README.md) owns the spectral
   sequence of a filtered complex and its convergence (Layers 3 and 5).
 - [GeometricTopology](../GeometricTopology/README.md) owns the concordance group, the slice genus
@@ -991,7 +1050,8 @@ knot cobordisms with the cobordism distance, concordance and the slice genus.
   of `δ(D)` in §7.6 with minus the signature is not a target here.
 - [CombinatorialHeegaardFloer](../CombinatorialHeegaardFloer/README.md) owns `τ`, its slice genus
   bound and its proof of the Milnor conjecture (§§3.7, 3.10), which GeometricTopology §4.8.3
-  consumes; §7.5 here is an independent proof through `s`.
+  consumes; §7.5 here is an independent proof through `s^F`, and EquivariantGlNLinkHomology §7.2
+  one through `s_N`.
 - The identification of `ℤ[h, t]` and `A_U` with the `U(2)`-equivariant cohomology of a point and of
   `CP¹` is equivariant topology and is not a target here; the roadmap uses the algebraic objects.
 
@@ -1082,6 +1142,18 @@ maps and coefficient changes), §2.12 (Bar-Natan state spaces), §4.2 (the Bar-N
 §3.4 (finite filtrations), §5.1 (the spectral sequence of a decreasingly filtered complex and its
 functoriality), §5.3 (convergence under cohomological boundedness).
 
+### From EquivariantGlNLinkHomology
+
+Conventions 2 (the gl(N) grading convention); §1.1 (specializations of `Λ_N`, for the table of
+§1.3); §1.2 (changes of variable); §§5.1–5.3 (idempotent colourings, the splitting of complexes and
+the generalized Lee theorem, for §§5.2–5.3); §6.2 (the Lee–Gornik spectral sequence); §§7.1–7.3
+(the filtration degrees `j_r`, the invariants `s_N` and the comparison `s₂ = s^ℚ`, for §7.1).
+
+### From Gl2LinkHomologyFunctoriality
+
+§7.1 (the equivalence of Bar-Natan's category over `ℤ[h, t]` with the gl(2) foam category over
+`Λ₂`, `h = e₁`, `t = −e₂`, for §5.2).
+
 ### From GeometricTopology
 
 Layer 6.1 (the concordance group, slice genus, `g_s ≤ g`), §4.3 (Seifert's algorithm and the genus
@@ -1103,6 +1175,10 @@ of its surface), §4.11 (the braid presentation of `T(p, q)`).
 - E. S. Lee, *An endomorphism of the Khovanov invariant*, Adv. Math. 197 (2005), 554–586: cited in
   the numbering of arXiv:math/0210213v3: §§3.4, 4, 4.4.3, Theorems 1.2, 3.12, 3.13, 4.2,
   Proposition 4.3, Definition 4.1, Lemma 3.6, Corollary 2.7.
+- L. Lewark, *Rasmussen's spectral sequences and the sl_N-concordance invariants*, Adv. Math. 260
+  (2014), 59–83: Proposition 2.6, in the numbering of arXiv:1310.3100.
+- L. Lewark, A. Lobb, *New quantum obstructions to sliceness*, Proc. Lond. Math. Soc. 112 (2016),
+  81–114: Theorem 1.2, in the numbering of arXiv:1501.07138.
 - M. Mackaay, P. Turner, P. Vaz, *A remark on Rasmussen's invariant of knots*, J. Knot Theory
   Ramifications 16 (2007), 333–344: Propositions 2.3, 3.1, Theorem 4.2 and the erratum of
   arXiv:math/0509692v2.
