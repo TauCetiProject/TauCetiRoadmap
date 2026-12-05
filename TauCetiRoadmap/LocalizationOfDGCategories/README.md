@@ -1084,7 +1084,7 @@ Verdier quotient by a thick subcategory), localizing closures, and the graded lo
   general `k`, for categories and for a weight grading, and §6.6 the Morita invariance of derived
   ends with arbitrary bimodule coefficients.
 - *Realization of hearts in stable ∞-categories*, the ∞-categorical counterpart of §6.8 item 3:
-  the RealizationAndSimpleMindedCollections roadmap (open PR 3787), Layers 5–6. This roadmap
+  the RealizationAndSimpleMindedCollections roadmap, Layers 5–6. This roadmap
   stays at the DG level.
 - *Hochschild cohomology*: DGAInfinity Layer 8. Layer 5 takes elements of the graded centre of
   `H*(C)` as given, whatever their source, and constructs no map from Hochschild cohomology.
@@ -1175,10 +1175,7 @@ Cited only in Scope and ownership, to draw the boundary: Part AdjunctionsAndLoca
   dg-catégories*, C. R. Acad. Sci. Paris **340** (2005), 15–19.
 - V. Drinfeld, *DG quotients of DG categories*, J. Algebra **272** (2004), 643–691,
   arXiv:math/0210114.
-- B. Keller, *Deriving DG categories*, Ann. Sci. École Norm. Sup. (4) **27** (1994), 63–102.
 - B. Keller, *Derived invariance of higher structures on the Hochschild complex*, preprint (2003).
-- B. Keller, *On differential graded categories*, International Congress of Mathematicians, Vol.
-  II, Eur. Math. Soc. (2006), 151–190.
 - P. Balmer, *Spectra, spectra, spectra – tensor triangular spectra versus Zariski spectra of
   endomorphism rings*, Algebr. Geom. Topol. **10** (2010), 1521–1563.
 - D. Benson, S. Iyengar and H. Krause, *Local cohomology and support for triangulated
