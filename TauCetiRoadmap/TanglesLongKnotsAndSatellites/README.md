@@ -188,8 +188,8 @@ faces. The **exterior** `E_T` is `C` minus the interior of a tube. Prove:
 
 - `E_T` is a compact smooth 3-manifold with corners, independent of the tube up to a
   diffeomorphism fixed near the side wall, and relatively isotopic tangles have diffeomorphic
-  exteriors by diffeomorphisms fixed near the side wall; the interior of `E_T` is diffeomorphic to
-  `C ∖ T` minus its boundary, and `E_T` is a deformation retract of `C ∖ T`;
+  exteriors by diffeomorphisms fixed near the side wall; the interior of `E_T` is diffeomorphic to the
+  interior of `C` minus `T`, and `E_T` is a deformation retract of `C ∖ T`;
 - `E_T` is path connected, and `∂E_T` is the union of the side wall, the faces minus small discs,
   one annulus `∂D² × [0, 1]` for each arc and one torus for each closed component;
 - **homology**: `H₁(E_T; ℤ)` is free abelian on the classes of the positive meridians, one per
@@ -312,7 +312,8 @@ from `pᵢ × {0}` to `pᵢ × {1}`, oriented upward (Habegger–Lin). Prove:
   (`P₃` is not abelian and `A_(1,2)`, `A_(2,3)` do not commute), so they are distinct string links
   with the same closure.
 
-*Needs:* §1.1, §1.3; GeometricTopology 4.2.8 (`TauCeti.BraidGroup.pureSubgroup`, Artin.T).
+*Needs:* §1.1, §1.3; GeometricTopology 4.2.8 (`TauCeti.BraidGroup.pureSubgroup`, Artin.T), 4.12.1
+(the pure braids `A_(i,j)`).
 
 ## Layer 3: fundamental groups of tangle exteriors
 
@@ -595,8 +596,11 @@ Prove:
   surfaces of `J` (in number at least `|w|`, with signs summing to `w`) and `F ∩ h(V)` is a
   relative Seifert surface after tubing off oppositely oriented pairs;
 - **cables**: `g(C_{p,q}(J)) = q g(J) + (|p| − 1)(q − 1)/2` for nontrivial `J`, the cable pattern
-  having relative genus `(|p| − 1)(q − 1)/2`: the upper bound is the horizontal surface of the cable
-  space (GraphManifolds 2.8 and 3.2), and the lower bound is the case `J = T(2, 3)` of the theorem
+  having relative genus `(|p| − 1)(q − 1)/2`: for the upper bound, the pattern is the closure in
+  `V` of the `q`-strand braid `(σ₁ ⋯ σ_{q−1})^p`, and Seifert's algorithm in `V`, with each of the
+  `q` Seifert circles joined to a copy of `λ_V` on `∂V` by a radial annulus and `|p|(q − 1)` bands
+  at the crossings, gives a relative Seifert surface of Euler characteristic `−|p|(q − 1)` with
+  `q + 1` boundary components, of genus `(|p| − 1)(q − 1)/2`; the lower bound is the case `J = T(2, 3)` of the theorem
   compared with the torus-knot genus of GeometricTopology 4.11 through 5.4's Alexander polynomial
   breadth;
 - **Whitehead doubles**: `g(W_(ε,m)(J)) = 1` for nontrivial `J`, the Whitehead pattern having
