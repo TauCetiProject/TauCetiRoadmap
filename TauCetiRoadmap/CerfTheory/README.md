@@ -44,10 +44,13 @@ functions on triads (§1.3.1), isotopy extension (§3.3) and the statement `TauC
 (§3.4) whose proof is owned here. [HomotopySpheres](../HomotopySpheres/README.md) §1.2 supplies the
 ordered handle decomposition of a Morse function and the effect of each single handle move, and
 [HeegaardFloer](../HeegaardFloer/README.md) §1.5 (M.5) the jet transversality and the
-parametrized birth–death normal form on closed manifolds. The handle-move theorem feeds
-[FourManifolds](../FourManifolds/README.md) §1.4's Kirby moves and every invariant defined from
-handle decompositions, and Cerf's theorem feeds the GeometricTopologyPartII roadmap (open PR 3784)
-§8.3.
+parametrized birth–death normal form on closed manifolds.
+[GaugeQuiltFieldTheory](../GaugeQuiltFieldTheory/README.md) §3.1 owns the one-parameter theorem for
+absolute triads (excellent functions open and dense, the codimension-one strata, density of generic
+paths); this roadmap extends it to relative and cornered triads, in the form with fixed ends that
+Layers 3 and 5 use. The handle-move theorem feeds [FourManifolds](../FourManifolds/README.md)
+§1.4's Kirby moves and every invariant defined from handle decompositions, and Cerf's theorem feeds
+the GeometricTopologyPartII roadmap, §8.3.
 
 Layer 1 sets up triads, their function spaces, paths of functions and the relative and cornered
 versions. Layer 2 treats the codimension-one singularities, proves Cerf's one-parameter theorem
@@ -155,20 +158,23 @@ Define `IsTriadFunction` and `IsExcellent` as in `Suggested.lean` and the triad 
 - **Existence.** `ℱ(W; V₀, V₁)` contains an excellent function (GeometricTopology §1.3.1,
   existence).
 - **Excellent functions are open and dense** in `ℱ(W; V₀, V₁)`
-  (`isOpen_and_dense_excellent`). Route: openness from the pinned
+  (`isOpen_and_dense_excellent`). This is the first statement of GaugeQuiltFieldTheory §3.1's
+  one-parameter Cerf theory, which owns it; it is restated here in local notation, and the target
+  of this roadmap is its relative form in §1.2, whose proof is this one with supports kept away
+  from U. Route: openness from Tau Ceti's
   `TauCeti.isOpen_setOf_isMorseOn` on a compact neighbourhood K of the critical set in the
-  interior, the absence of critical points off K for nearby functions, and the pinned continuation
+  interior, the absence of critical points off K for nearby functions, and Tau Ceti's continuation
   `TauCeti.IsManifoldNondegenerateCriticalPoint.exists_contMDiffAt_criticalPoint_continuation`
   for the separation of critical values; density from
   `ContMDiffMap.exists_isMorseOn_hasCompactSupport_sub_compl` on K followed by bump perturbations
   near individual critical points, each adding a small constant near one critical point and too
   small in `C¹` to create critical points.
-- **Finiteness.** An excellent triad function has finitely many critical points (the pinned
+- **Finiteness.** An excellent triad function has finitely many critical points (Tau Ceti's
   `TauCeti.IsMorse.finite_criticalPoints_inter` on the compact critical set, read in the
   boundaryless interior).
 
 *Needs:* GeometricTopology §1.1 (collars, the boundaryless interior) and §1.3.1 (triads, existence
-of Morse functions); MorseTheory §1.1 (model transport) and §1.3 (persistence and continuation);
+of Morse functions); GaugeQuiltFieldTheory §3.1 (one-parameter Cerf theory on absolute triads); MorseTheory §1.1 (model transport) and §1.3 (persistence and continuation);
 Tau Ceti `TauCeti.criticalPoints`, `TauCeti.IsMorse`, `TauCeti.isOpen_setOf_isMorseOn`,
 `ContMDiffMap.exists_isMorseOn_hasCompactSupport_sub_compl`,
 `ContMDiffMap.manifoldWeakWhitneyTopology`.
@@ -267,7 +273,7 @@ Define `IsBirthDeathPoint` as in `Suggested.lean`. Prove:
 - **Normal form.** At a birth–death point of index k there is a chart in which
   `f = f(p) + x₁³ − Σ_(i=2)^(k+1) x_i² + Σ_(i=k+2)^m x_i²`. Route: split `E = ℝv ⊕ E′` with E′ a
   complement of the kernel; by the implicit function theorem the equation `∂_(x′) f = 0` has a
-  smooth solution `x′ = s(x₁)`; the pinned `TauCeti.exists_parametric_morse_normal_form` with
+  smooth solution `x′ = s(x₁)`; Tau Ceti's `TauCeti.exists_parametric_morse_normal_form` with
   parameter `x₁` brings f to `r(x₁) + ½ H_(x₁)(x′, x′)` with H the vertical Hessian; diagonalize
   `H_(x₁)` smoothly near `x₁ = 0` by Gram–Schmidt for the indefinite form; the reduced function r
   has `r(0) = f(p)`, `r′(0) = r″(0) = 0`, `r‴(0) ≠ 0`, so `r − f(p) = x₁³ h(x₁)` with `h(0) ≠ 0`
@@ -325,7 +331,9 @@ Within a relative triad space define the strata: `ℱ⁰` the excellent function
 birth–death functions, with exactly one degenerate critical point, which is a birth–death point,
 the other critical points nondegenerate and all critical values pairwise distinct; `ℱ¹_β` the
 crossing functions, Morse, with exactly one pair of distinct critical points sharing a value and
-all other values distinct; `ℱ¹ = ℱ¹_α ∪ ℱ¹_β` and `ℱ^(≤1) = ℱ⁰ ∪ ℱ¹`. Prove (Cerf,
+all other values distinct; `ℱ¹ = ℱ¹_α ∪ ℱ¹_β` and `ℱ^(≤1) = ℱ⁰ ∪ ℱ¹`. For absolute triads, GaugeQuiltFieldTheory §3.1 owns
+the statement that `ℱ¹` is a submanifold of codimension one of `ℱ^(≤1)`; here the relative triad
+spaces carry the explicit local defining functions that §§2.4, 2.5 and 3.3 use. Prove (Cerf,
 *La stratification naturelle*, Chapter I, §3.1, properties 1° and 2°, p. 24):
 
 - `ℱ^(≤1)` is open.
@@ -340,7 +348,7 @@ all other values distinct; `ℱ¹ = ℱ¹_α ∪ ℱ¹_β` and `ℱ^(≤1) = ℱ
   the spatial derivative vanishing there); at a birth–death point the condition of §2.2 holds.
 
 *Needs:* §§1.2, 2.1, 2.2; MorseTheory §1.3 (persistence and continuation of nondegenerate critical
-points).
+points); GaugeQuiltFieldTheory §3.1 (the absolute statement).
 
 **Checks.**
 - On two copies of `[−1, 1]`, let `f_t` be a fixed h with critical values `a < b` on the first
@@ -389,7 +397,10 @@ MorseTheory §1.3.
 
 ### 2.5 Cerf's one-parameter theorem
 
-Prove, for absolute and relative triads:
+For absolute triads the density of generic paths and the joining of excellent functions are
+GaugeQuiltFieldTheory §3.1's, and for closed manifolds HeegaardFloer M.5's. Prove the relative
+form, with fixed ends and a frozen region; with `U = ∅` it restates the absolute theorem in the
+weak Whitney topology with fixed ends:
 
 - **Generic approximation** (`exists_isGenericPath_mem_nhds`). Let F be a path of triad functions
   with excellent ends. Every neighbourhood of F contains a generic path G of triad functions with
@@ -408,11 +419,12 @@ Prove, for absolute and relative triads:
 - **Openness.** Generic paths with given ends form an open subset of the paths with those ends.
   Route: transverse crossings of `ℱ¹` persist (the δ of §2.3), and compactness of `[0, 1]`
   excludes new ones nearby.
-- **Joining.** Any two excellent triad functions are joined by a generic path: approximate the
-  straight segment of §1.1.
+- **Joining.** Any two excellent functions of a relative triad space are joined by a generic path
+  fixed on U: approximate the straight segment of §1.2.
 
 *Needs:* §§1.2, 2.3, 2.4; HeegaardFloer §1.5 (M.5: jet transversality and isolated birth–death
-degeneracies); DifferentialGeometry §10.2 (Sard).
+degeneracies); GaugeQuiltFieldTheory §3.1 (the absolute theorem); DifferentialGeometry §10.2
+(Sard).
 
 **Checks.**
 - The path of the first Check of §2.4 is already generic, and the theorem returns paths near it
@@ -447,7 +459,7 @@ are a diffeotopy `Φ` of W (`TauCeti.Diffeotopy`), the identity on a neighbourho
 `f_t = h_t ∘ f₀ ∘ Φ_t⁻¹`. Route: choose `h_t` carrying the critical values of f₀ to those of `f_t`
 (continuation, §2.4); move the critical points of `h_t⁻¹ ∘ f_t` back to those of f₀ by a
 diffeotopy (GeometricTopology §3.3, isotopy extension of finitely many points); make the functions
-agree near the critical points by a family of Morse charts (the pinned
+agree near the critical points by a family of Morse charts (Tau Ceti's
 `TauCeti.exists_parametric_morse_chart`); then lift the remaining path of functions without
 critical points on the complement by §2.6.
 
@@ -584,21 +596,22 @@ Prove:
   between handles use the product structure of the collars.
 - **Handle-move theorem.** Any two handle decompositions of a compact triad, relative to V₀, are
   related by a finite sequence of isotopies, reorderings of handles attached on disjoint levels,
-  handle slides, and creations and cancellations of cancelling pairs (Cerf,
-  *La stratification naturelle*; Gompf and Stipsicz, *4-Manifolds and Kirby Calculus*, §4.2,
+  handle slides, and creations and cancellations of cancelling pairs (Gompf and Stipsicz, *4-Manifolds and Kirby Calculus*, §4.2,
   Theorem 4.2.12, p. 109, stated there for decompositions ordered by increasing index, where
   reorderings are isotopies within levels). The same holds for relative triads, with every handle and every isotopy away
   from U, and for cornered triads, with handles away from the vertical boundary. Route:
   realization, then a generic path of Morse data between the two data (§§2.5, 3.3), then §3.4 at
   each event.
-- **Indefinite form.** If W is connected, V₀ and V₁ are nonempty, `m ≥ 3`, and the two
-  decompositions have no handles of index `0` or `m`, the sequence can be chosen through
+- **Indefinite form.** If W is connected and oriented, V₀ and V₁ are nonempty, `m ≥ 3`, and the
+  two decompositions have no handles of index `0` or `m`, the sequence can be chosen through
   decompositions with no handles of index `0` or `m` (Gay and Kirby, *Indefinite Morse
-  2-functions*, Lemma 4.10 and Theorem 4.5, in the case of maps to `[0, 1]`). Route: deform each
-  Morse function, without local extrema, to an ordered one, then join the two by an ordered
-  indefinite generic homotopy.
+  2-functions*, Theorem 4.5, with indefinite and ordered as in their Definitions 2.11 and 2.12).
+  Route: deform each Morse function, without local extrema, to an ordered one by Milnor's
+  rearrangement (*h-cobordism*, §4), which keeps the indices, then join the two by Gay and Kirby's
+  ordered indefinite generic homotopy. The refinement keeping every level set connected is
+  GaugeQuiltFieldTheory §3.1's second theorem and is not repeated here.
 
-*Needs:* §§2.5, 3.3, 3.4; GeometricTopology §1.3; HomotopySpheres §1.2.
+*Needs:* §§2.5, 3.3, 3.4; GeometricTopology §1.3; HomotopySpheres §1.2; Milnor, *h-cobordism*, §4.
 
 **Checks.**
 - On `S²` relative to the empty set, the decomposition from the height (one 0-handle, one
@@ -755,7 +768,7 @@ Prove:
 Prove `TauCeti.CerfTheorem` (`cerfTheorem`): every diffeomorphism of `S³` is joined in the weak
 Whitney topology to one induced by an orthogonal transformation (Cerf, *Γ₄ = 0*, Théorème 1),
 from §5.2. With it, GeometricTopology §3.4's derived statements hold: `π₀ Diff⁺(S³) = 0`, that
-`Diff(S³)` has two path components (the pinned
+`Diff(S³)` has two path components (Tau Ceti's
 `TauCeti.cerfTheorem_iff_natCard_zerothHomotopy_eq_two`), and `Γ₄ = 0`, every diffeomorphism of
 `S³` extending over `D⁴` (Cerf, Corollaire 1). The stronger Smale conjecture `Diff(S³) ≃ O(4)`
 (Hatcher, *A proof of the Smale conjecture*) is stated in GeometricTopology §3.4 and is not
@@ -836,19 +849,19 @@ boundary connected sum, with `∂H_k = M_k`. Prove:
 
 FourManifolds §1.4 realizes handle slides and blow-ups on framed links; the handle-move theorem
 (§3.5) and Layer 6 are the facts that make its Kirby moves complete for 2-handlebodies built from
-handle decompositions. The GeometricTopologyPartII roadmap (open PR 3784) consumes Cerf's theorem
+handle decompositions. The GeometricTopologyPartII roadmap consumes Cerf's theorem
 `π₀ Diff⁺(S³) = 0` and `Γ₄ = 0` (§5.3) in its §8.3, to pass from isotopy classes of homeomorphisms
-of Haken manifolds to diffeotopy classes. GaugeQuiltFieldTheory §3.1 states the one-parameter theorem on triads and the
-indefinite theorem for its connected decorated bordisms; they are §2.5 and §3.5's indefinite form
-here, specialized. CombinatorialHeegaardFloer §5.5 proves the Reidemeister–Singer theorem with
-basepoints from Morse and Cerf moves on three-manifolds, which §§2.5 and 3.5 supply.
+of Haken manifolds to diffeotopy classes. CombinatorialHeegaardFloer §5.5 builds the Cerf moves of
+pointed Heegaard diagrams that its Reidemeister–Singer theorem needs; the handle-move theorem
+(§3.5) is the general statement of which those moves are the three-dimensional case, and the
+Heegaard-diagram moves stay there.
 GeometricTopology §3.4's `Γ₄ = 0` and its comparison with the classical form become theorems once
 §5.3 discharges `TauCeti.CerfTheorem`.
 
 ## Scope and ownership
 
-This roadmap owns one-parameter Cerf theory on compact triads, relative triads and cornered
-triads: the triad function spaces and paths (Layer 1), the birth–death and crossing strata, their
+This roadmap owns one-parameter Cerf theory on relative triads and cornered triads, building on
+the absolute case owned by GaugeQuiltFieldTheory §3.1: the triad function spaces and paths (Layer 1), the birth–death and crossing strata, their
 local defining functions, generic paths and the graphic, the lifting of paths of
 critical-point-free functions to isotopies and Cerf's isotopy lemma (Layer 2), gradient-like fields on triads,
 Morse–Smale data, generic paths of Morse data, the event-by-event comparison of handle
@@ -857,7 +870,12 @@ the level-preserving product and twist statements of Layer 4, the function lemma
 4-handles and 3-handles in dimension four, with Laudenbach's theorem and the Laudenbach–Poénaru
 theorem (Layer 6).
 
-It does not own: single Morse functions, Hessians, normal forms and handle attachment
+It does not own: for absolute triads, the openness and density of excellent functions, the
+codimension-one stratification, the density of generic paths and the theorem on paths with
+connected level sets (GaugeQuiltFieldTheory §3.1); the one-parameter theorem on closed manifolds
+(HeegaardFloer M.5); the moves of pointed Heegaard diagrams and the Reidemeister–Singer theorem
+(CombinatorialHeegaardFloer §5.5); the two-parameter nested-eye Cerf families of stable
+pseudo-isotopy (FourManifolds); single Morse functions, Hessians, normal forms and handle attachment
 (MorseTheory); collars, gluing, handle attachment, Morse functions on triads, isotopy extension,
 the diffeomorphism-group topology, Smale's theorems for `S²` and `D²`, and the statements of
 Cerf's theorem, `Γ₄ = 0` and the Smale conjecture (GeometricTopology); the ordered handle
@@ -866,7 +884,7 @@ jet transversality, isolated birth–death degeneracies and the parametrized nor
 manifolds, stable and unstable manifolds, Morse homology and continuation maps (HeegaardFloer
 Lane M, §§1.0a and 1.5); the framed-link Kirby moves (FourManifolds §1.4). GeometricTopology §3.4
 assigns the proof of the Smale conjecture, by Hatcher's route, to "GeometricTopology, Part II";
-the GeometricTopologyPartII roadmap (open PR 3784) lists Hatcher's proof as outside its scope, and
+the GeometricTopologyPartII roadmap lists Hatcher's proof as outside its scope, and
 it is not a target here either. GeometricTopology §3.4 names Part II for Cerf's theorem as well,
 and the proof here, by Cerf's route, discharges it without the Smale conjecture. Morse words of planar diagrams are DiagrammaticCoherence §1.5's.
 
@@ -935,6 +953,13 @@ three for smooth families fixed in endpoint germs, the exclusion of degeneracies
 isolated birth–death points, and the parametrized birth–death normal form, all local and applied
 here in the interior of W.
 
+### From TauCetiRoadmap.GaugeQuiltFieldTheory
+
+§3.1, first theorem (one-parameter Cerf theory on absolute triads: excellent functions open and
+dense, the codimension-one strata, density of generic paths and the joining of excellent
+functions), extended here to relative and cornered triads; its second theorem (paths with
+connected level sets) is cited in §3.5 for the boundary.
+
 ### From TauCetiRoadmap.DifferentialGeometry
 
 Layer 3 (flows of time-dependent compactly supported vector fields on boundaryless manifolds),
@@ -948,8 +973,8 @@ Layer 3 (flows of time-dependent compactly supported vector fields on boundaryle
 
 - J. Cerf, [*La stratification naturelle des espaces de fonctions différentiables réelles et le
   théorème de la pseudo-isotopie*](http://www.numdam.org/item/PMIHES_1970__39__5_0/), Publ. Math.
-  IHÉS 39 (1970) 5–173: Chapter I, §3.1, properties 1° and 2°, p. 24, for §§2.3–2.5; Chapter II for
-  paths of gradient-like fields (§3.3).
+  IHÉS 39 (1970) 5–173: Chapter I, §3.1, properties 1° and 2°, p. 24, for §§2.3 and 2.5; Chapter II
+  for paths of gradient-like fields (§3.3).
 - J. Cerf, *Sur les difféomorphismes de la sphère de dimension trois (Γ₄ = 0)*, Lecture Notes in
   Math. 53, Springer (1968): Théorème 1 and Corollaire 1 (§5.3); Appendice (fibration theorems,
   §5.1).
@@ -962,21 +987,21 @@ Layer 3 (flows of time-dependent compactly supported vector fields on boundaryle
 - F. Laudenbach and V. Poénaru, *A note on 4-dimensional handlebodies*, Bull. Soc. Math. France
   100 (1972) 337–344, for §6.2.
 - J. Milnor, *Lectures on the h-cobordism theorem*, Princeton (1965): §3 (gradient-like vector
-  fields), §§4–5 (rearrangement, Morse–Smale modification, Theorem 5.4 on cancellation).
-- R. Kirby, *A calculus for framed links in S³*, Invent. Math. 45 (1978) 35–56, for the use of
-  Cerf theory in four-dimensional handle calculus (§§3.5, 6.1–6.2).
+  fields; Conventions 8, §3.1), §4 (rearrangement; §3.5's indefinite form), §§4–5 (Morse–Smale
+  modification, §3.2) and Theorem 5.4 (cancellation, §3.4).
 - D. Gay and R. Kirby, [*Indefinite Morse 2-functions; broken fibrations and
   generalizations*](https://arxiv.org/abs/1102.0750), Geom. Topol. 19 (2015) 2465–2534:
-  Definition 2.3 (local models), Lemma 4.10 and Theorem 4.5, for §3.5's indefinite form.
+  Definitions 2.11 and 2.12 and Theorem 4.5, for §3.5's indefinite form.
 - R. Gompf and A. Stipsicz, *4-Manifolds and Kirby Calculus*, Graduate Studies in Math. 20, AMS
   (1999): §4.2 (Theorem 4.2.12) for §3.5 and §4.4 for §6.2.
 - A. Hatcher and J. Wagoner, *Pseudo-isotopies of compact manifolds*, Astérisque 6 (1973), Part I,
   for one-parameter families of gradient-like fields (§3.3).
-- M. Hirsch, *Differential Topology*, Springer (1976): Chapter 2 (function-space topologies,
-  openness of diffeomorphisms), Chapter 3 (transversality), Chapter 8 (isotopy).
+- M. Hirsch, *Differential Topology*, Springer (1976): Chapter 2 (openness of diffeomorphisms of
+  a compact manifold, for §4.2), Chapter 3 (transversality, for §§3.2–3.3).
 - H. Gluck, *The embedding of two-spheres in the four-sphere*, Trans. Amer. Math. Soc. 104 (1962)
   308–333, for the twist of `S¹ × S²` in §6.2's Checks.
-- S. Smale, *Diffeomorphisms of the 2-sphere*, Proc. Amer. Math. Soc. 10 (1959) 621–626, consumed
-  through GeometricTopology §3.4.
+- S. Smale, *Diffeomorphisms of the 2-sphere*, Proc. Amer. Math. Soc. 10 (1959) 621–626: the
+  theorem that the diffeomorphisms of `D²` fixing the boundary form a contractible space, consumed
+  through GeometricTopology §3.4 (§5.1).
 - A. Hatcher, *A proof of the Smale conjecture, Diff(S³) ≃ O(4)*, Ann. of Math. 117 (1983)
-  553–607, for the stronger statement only.
+  553–607: the main theorem, `Diff(S³) ≃ O(4)`, named in §5.3 for the stronger statement only.
