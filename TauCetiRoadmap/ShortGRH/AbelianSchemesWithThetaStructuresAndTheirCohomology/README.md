@@ -17,9 +17,8 @@ dense complex points, its smoothness comes from an upper bound for first-order d
 an analytic multiplicativity property of theta functions at torsion points. PELModuli builds the moduli problem of
 unitary PEL data and its smooth models; the route does not use it, and 3.2, 6.1, 7.4, 7.5, 8.1, 8.2 and Layer 10
 say how their objects relate to those of PELModuli; the base of the universal theta family is not compared with a PEL
-moduli space (7.4). The cohomology is the theory of CohomologyOfFunctorsOnTestRings, which that roadmap compares with
-ℓ-adic étale
-cohomology.
+moduli space (7.4). The cohomology is the `ℓ`-adic cohomology on test rings of CohomologyOfFunctorsOnTestRings, which
+that roadmap compares with ℓ-adic étale cohomology.
 
 The standard theory is the reference for the objects of the route, and Layer 10 states the results on the standard
 objects: PEL data give unitary PEL data, moduli points up to isomorphism correspond to open and closed parts of the
@@ -114,8 +113,8 @@ the standard objects.
   second variable; it need not be hermitian. `e(t) = exp(2πit)`. AbelianSchemesAndArithmeticModuli §§A5.2–A5.3 write
   the line bundle of a hermitian form `H` (linear in the first variable) and a semicharacter `α` through the factor of
   automorphy `α(λ)·exp(π H(z, λ) + π H(λ, λ)/2)`, with Riemann form `E = Im H`; the same bundle has here the type
-  `(B, χ)` with `B(u, v) = π H(v, u)` and `χ = α`, so that `E_B = −E`. Thus `E_B` (1.1) is the first Chern class, which
-  §A5.3 identifies with `−E`, and positivity of `E_B` (1.1) is positivity of `H`.
+  `(B, χ)` with `B(u, v) = π H(v, u)` and `χ` equal to `α` on `L`, so that `E_B = −E`. Thus `E_B` (1.1) is the first
+  Chern class, which §A5.3 identifies with `−E`, and positivity of `E_B` (1.1) is positivity of `H`.
 - *The CM field.* `E` is a CM field with complex conjugation `a ↦ ā`, together with a CM type `Φ` (an embedding
   `Φ_v : E → ℂ` for each infinite place `v`) and a base infinite place `v₀`; `E` has at least two infinite places, and
   `f` is their number. Where a section says so, `E` contains an imaginary quadratic field `K₀ = ℚ(√−d₀)` with
@@ -126,11 +125,12 @@ the standard objects.
   ring of integral finite adeles of `ℚ`. [ShortProof] uses its own model of the adeles; this is an encoding, and the
   statements are made on the standard object.
 - *Cohomology.* For a prime `ℓ`, an algebraic closure `Ω` of `ℚ` and a scheme `Y` of finite type over a subring of `Ω`,
-  `Vⁿ(Y) = ℚ_ℓ ⊗ Hⁿ(Y_Ω, ℤ_ℓ)` is the `ℓ`-adic cohomology of CohomologyOfFunctorsOnTestRings §§1.3, 3.4 (for
-  `Ω′ = Ω`), with its action of the automorphisms of `Ω` over the base and its pull-backs. "ℓ-adic cohomology" names
-  this theory here; in the literature the name means ℓ-adic étale cohomology `Hⁿ_ét(Y_Ω, ℚ_ℓ)`. The route uses no
-  comparison between the two; for proper `Y` they agree through CohomologyOfFunctorsOnTestRings Layer 8 (Comparison
-  with the standard theory), and 10.10–10.12 state the results of Layer 9 on étale cohomology.
+  `Vⁿ(Y) = ℚ_ℓ ⊗ Hⁿ(Y_Ω|_Test, ℤ_ℓ)` is the *`ℓ`-adic cohomology on test rings* of CohomologyOfFunctorsOnTestRings
+  §§1.3, 3.4 (for `Ω′ = Ω`), with its action of the automorphisms of `Ω` over the base and its pull-backs: `ℚ_ℓ`
+  tensored with an Ext group of functors on test rings. For proper `Y` it is the ℓ-adic étale cohomology
+  `Hⁿ_ét(Y_Ω, ℚ_ℓ)`, naturally in `Y` and compatibly with the automorphisms of `Ω` (CohomologyOfFunctorsOnTestRings
+  §8.3 (b), in the comparison layer of that roadmap). The route uses no comparison between the two theories, and
+  10.10–10.12 state the results of Layer 9 on ℓ-adic étale cohomology.
   "Crystalline" means the comparison-map predicate imported from PadicPeriodRings §4.3, using the pulled-back
   period action and invariants of the group
   over `G_ℓ` in question. It applies directly to the `ℚ̄_ℓ`-representations of 9.7 and 9.8, without requiring finite
@@ -161,7 +161,7 @@ the standard objects.
 | `𝒰` | a universal family | 7.4 |
 | `τ_{w,j}, 𝓗(𝔑)` | the Hecke elements at a safe place, the Hecke algebra of `K(𝔑)` | 8.1 |
 | `𝓜 = (Z, W_i, p_g, Δ_i, m_α)` | a Kuga–Sato model | 8.2 |
-| `Vⁿ(Y)` | the `ℓ`-adic cohomology of CohomologyOfFunctorsOnTestRings §3.4 | Conventions |
+| `Vⁿ(Y)` | the `ℓ`-adic cohomology on test rings of CohomologyOfFunctorsOnTestRings §3.4 | Conventions |
 | `H_β, ψ_β, L_x, G_β, h_J` | the hermitian and the alternating form of a matrix with a frame `x`, its lattice, its similitude group, the `h` of a reflection | 10.1 |
 | `GU¹, U_β, X_β` | the similitudes with multiplier in `Ẑ^×`, the unitary group of `β`, the reflections positive for `β` | 10.2 |
 
@@ -1035,13 +1035,13 @@ projective embedding of `A` with finitely many coordinates whose class satisfies
 are a form `B` with positive Riemann form, `χ`, and `θ` such that `(B, χ)` are Appell–Humbert data for `L` and `N` has
 theta coordinates `θ` of type `(B, χ)` along `e`.
 
-*Needs:* 1.1, 4.1, 5.1.
+**In standard terms.** For an abelian scheme over `ℂ` and every projective embedding, the Appell–Humbert
+classification of AbelianSchemesAndArithmeticModuli §A5.3 gives this conclusion along the exponential of §A5.1, with
+`B(u, v) = π H(v, u)` and `χ` equal to `α` on the lattice for the datum `(H, α)` of the analytic line bundle, and
+along every uniformisation by a linear change of variables, without the hypothesis of the parallelogram law, which the
+route needs to build the factor of automorphy on complex points without analytification: this is 10.4 (c).
 
-Relation to AbelianSchemesAndArithmeticModuli §A5.3 (the Appell–Humbert classification): once `V/L` is identified with
-`A^an` (§A5.1, as in 5.2) and `N` with a holomorphic line bundle on it, §A5.3 gives `N ≅ L(H, α)` with `H` positive, and
-the coordinates of `N` become theta functions of type `(B, χ)` with `B(u, v) = π H(v, u)` and `χ = α` (Conventions, so
-`E_B = −E`). Thus §A5.3 implies this statement without the hypothesis of the parallelogram law, which the route needs to
-build the factor of automorphy on complex points without analytification.
+*Needs:* 1.1, 4.1, 5.1.
 
 [ShortProof], `Lib/Shimura/Uniformisation/AppellHumbert` (`New.Uniformisation.appell_humbert`,
 `New.exists_analyticAt_double_eq`, `New.exists_extension_double`, `New.induction_on_double`)
@@ -1845,20 +1845,21 @@ local properties (9.7, 9.8).
 
 ### 9.1 The congruence relation in cohomology, and unramified cohomology
 
-*Origin:* adapted from the theorems that smooth proper reduction makes ℓ-adic cohomology unramified and that Frobenius
-relations pass to cohomology in the Eichler–Shimura argument (the Stacks project, Tags 0GKD (SGA4 XVI 2.2) and 03SN
-(SGA5 XV); Deligne, *Formes modulaires et représentations ℓ-adiques*, Sém. Bourbaki 355 (1969)): here the cohomology
-is `Vⁿ` of CohomologyOfFunctorsOnTestRings, the base is a valuation ring of `Ω`, and the relation on points to be carried
-to cohomology is a congruence relation in the sense of 8.2.
+*Origin:* adapted from the theorems that smooth proper reduction makes ℓ-adic étale cohomology unramified and that
+Frobenius relations pass to cohomology in the Eichler–Shimura argument (the Stacks project, Tags 0GKD (SGA4 XVI 2.2)
+and 03SN (SGA5 XV); Deligne, *Formes modulaires et représentations ℓ-adiques*, Sém. Bourbaki 355 (1969)): here the
+cohomology is the `ℓ`-adic cohomology on test rings `Vⁿ` of CohomologyOfFunctorsOnTestRings (Conventions), the base is
+a valuation ring of `Ω`, and the relation on points to be carried to cohomology is a congruence relation in the sense
+of 8.2.
 
 *Method of the formal proof:* a class on `Y_Ω` extends to `Y_A` by smooth base change and restricts to the special
 fibre; on the special fibre the absolute Frobenius acts trivially (c), and a formal combination of morphisms that cancels
 at every geometric point acts as `0`; proper base change for `W` gives injectivity on the special fibre.
 
 Let `ℓ` be a prime, `Ω` an algebraic closure of `ℚ`, `R → Ω` a ring map, `Γ` a group acting on `Ω` by `R`-algebra
-automorphisms (so on `Vⁿ(Y)` for `R`-schemes `Y`), and `A ⊂ Ω` a valuation ring containing the image of `R`, with a
-prime `p` in its maximal ideal and `ℓ` a unit in `A`. Let `R` be Noetherian, and `W`, `Y` proper over `R`, with `Y`
-smooth of relative dimension `d` over `R`.
+automorphisms (so on `Vⁿ(Y)` for `R`-schemes `Y`), and `A ⊂ Ω` a valuation ring of `Ω` (its fraction field is `Ω`)
+containing the image of `R`, with a prime `p` in its maximal ideal and `ℓ` a unit in `A`. Let `R` be Noetherian, and
+`W`, `Y` proper over `R`, with `Y` smooth of relative dimension `d` over `R`.
 (a) Let `g ∈ Γ` be a Frobenius for `p^f` at `A` (it stabilises `A` and acts as `x ↦ x^{p^f}` modulo its maximal ideal),
 and `u_i : W → Y`, `m_i ∈ ℤ`, `e_i ∈ ℕ` satisfy the congruence relation (8.2) with Frobenius exponents `e_i f` modulo
 the preimage in `R` of the maximal ideal of `A`. Then `Σ_i m_i·u_i^*(g^{−e_i}x) = 0` in `Vⁿ(W)` for every
@@ -1866,6 +1867,10 @@ the preimage in `R` of the maximal ideal of `A`. Then `Σ_i m_i·u_i^*(g^{−e_i
 (b) The inertia group of `A` in `Γ` acts trivially on `Vⁿ(Y)`.
 (c) For a functor `U` on rings that has points only in rings where `p = 0`, the endomorphism `x ↦ x∘(b ↦ b^{p^j})`
 acts as the identity on `Vⁿ(U)`.
+
+**In standard terms.** For `W`, `Y` as above, (a) and (b) hold on ℓ-adic étale cohomology `Hⁿ_ét(·_Ω, ℚ_ℓ)` by
+10.10 (b), and the triviality of inertia on `Hⁿ_ét(Y_Ω, ℚ_ℓ)` also follows from proper and smooth base change alone,
+by 10.10 (c).
 
 *Needs:* 8.2; CohomologyOfFunctorsOnTestRings §§1.3, 1.5, 3.4, 4.3, 5.6 (`Vⁿ`, functoriality, charting, base changes).
 
@@ -2129,8 +2134,8 @@ is a finite combination `c = Σ_L c_L L` of words in the `s` with `Σ_L c_L Π_{
 `Σ_L c_L T_i(L)` kills every element of `ℂ_ℓ ⊗ V_i` of Hodge–Tate weight `u`, for every `i`.
 
 *Needs:* CrystallineRepresentationsAndKisinModules §3.1 (crystallinity, linear Frobenius, Hodge–Tate jumps),
-§7.2(g) (the auxiliary `B_max` criterion); PadicPeriodRings §§4.2–4.3 (invariants and the crystalline
-comparison-map predicate).
+§3.7 (powers of the linear Frobenius and its compatibility with equivariant maps), §7.2(g) (the auxiliary `B_max`
+criterion); PadicPeriodRings §§4.2–4.3 (invariants and the crystalline comparison-map predicate).
 
 [ShortProof], `Lib/Shimura/Eigenspace` (`New.Variety.IsEigenQuotient`, `New.Variety.exists_isEigenQuotient`,
 `New.Variety.IsEigenQuotient.isCrystalline`, `New.Variety.IsEigenQuotient.isKilledBy`,
@@ -2202,10 +2207,11 @@ statement itself asserts only that a representation with (a)–(c) exists.
 This layer relates the objects of the route to the standard objects owned by the general roadmaps of the library, and
 states on the standard objects the results of the route that other roadmaps use: unitary PEL data (10.1), the double
 cosets that describe the complex points of PEL moduli spaces (10.2), theta groups and Tate trivialisations (10.3), the
-analytification and the exponential of a complex abelian variety (10.4), the double-coset ring (10.5), neat subgroups
-(10.6), correspondences on the special fibre (10.7), types of supercuspidal representations (10.8), algebraic modular
-forms on definite unitary groups (10.9), ℓ-adic étale cohomology (10.10), Fontaine's crystalline representations and
-Hodge–Tate weights (10.11), and the eigenquotient of étale cohomology as the representation of 9.8 (10.12).
+analytification, the exponential and the Appell–Humbert classification of a complex abelian variety (10.4), the
+double-coset ring (10.5), neat subgroups (10.6), correspondences on the special fibre (10.7), types of supercuspidal
+representations (10.8), algebraic modular forms on definite unitary groups (10.9), ℓ-adic étale cohomology with
+proper and smooth base change (10.10), Fontaine's crystalline representations and Hodge–Tate weights (10.11), and the
+eigenquotient of étale cohomology as the representation of 9.8 (10.12).
 [ShortProof] proves none of these statements; each section gives a `*Proof route:*` in place of the method of the
 formal proof.
 
@@ -2372,11 +2378,12 @@ AbelianSchemesAndArithmeticModuli §A3.7 (Polarized Weil pairings); AbelianSchem
 integral Tate module); PELModuli §M1.2 (PEL-type abelian schemes); PELModuli §M1.4 (The pro-system of symplectic Tate
 trivializations).
 
-### 10.4 Holomorphic families, the analytification and the exponential
+### 10.4 Holomorphic families, the analytification, the exponential and theta coordinates
 
 *Origin:* particular to this roadmap: the comparison of the calculus of 5.1 with the analytification of schemes
-locally of finite type over `ℂ` (ComplexComparisonPartII §C-1.1), and of the uniformisations of 5.1 with the lattice
-uniformisation of AbelianSchemesAndArithmeticModuli §A5.1.
+locally of finite type over `ℂ` (ComplexComparisonPartII §C-1.1), of the uniformisations of 5.1 with the lattice
+uniformisation of AbelianSchemesAndArithmeticModuli §A5.1, and of the theta coordinates of 5.1 along that
+uniformisation with the Appell–Humbert classification of AbelianSchemesAndArithmeticModuli §A5.3.
 
 *Proof route:* (a) For an affine open `U = Spec C` of `X` containing the point `φ(w)`, `C ⊗_O ℂ` is generated over `ℂ`
 by finitely many `b_1, …, b_N ∈ C`; the opens `U_ℂ` of this kind form a basis of the topology of `X_ℂ`, and the
@@ -2390,7 +2397,26 @@ jet of `φ` at `w` in the direction `v` is the constant point exactly when `d(b_
 sense of 5.1. If `γ : W → A(ℂ)` is additive and holomorphic at `0` in the sense of 5.1, then by (a) and translation it
 is holomorphic on `W`; as `W` is simply connected and `exp` is a covering map, `γ` lifts to a continuous `γ̃ : W → V`
 with `γ̃(0) = 0`, and `γ̃(u + v) − γ̃(u) − γ̃(v)` is a continuous map to the discrete `Λ` that vanishes at `0`, so
-`γ̃` is additive, hence `ℝ`-linear, and holomorphic, hence `ℂ`-linear. Choosing a basis of `V` gives 5.2 (d).
+`γ̃` is additive, hence `ℝ`-linear, and holomorphic, hence `ℂ`-linear. Choosing a basis of `V` gives 5.2 (d). For
+statement (c), statement (b) makes `exp` a uniformisation with lattice `Λ`, and §A5.1 identifies `V/Λ` with `A^an`.
+Let `j : A → ℙ^ι` be the closed immersion given by the coordinates `s_i` of `N`, so that `N` is ample. Let `N^an` be
+the analytification of `N` on `A^an` (ComplexComparisonPartII §C0.4), with the sections `s_i^an`; they generate
+`N^an`, as the `s_i` generate `N` and analytification is right exact. Its pull-back along `V/Λ ≅ A^an` is a
+holomorphic line bundle `M` on `V/Λ` (ComplexComparisonPartII §C0.3) with sections `σ_i` without common zero. By
+§A5.3, `M ≅ L(H, α)` for a hermitian form `H` with `E = Im H` integral on `Λ` and a semicharacter `α : Λ → U(1)`,
+`α(λ + μ) = (−1)^{E(λ, μ)}α(λ)α(μ)`, and `H` is positive because `N` is ample (§A5.3). The sections of `L(H, α)` are
+the holomorphic `f` on `V` with `f(z + λ) = α(λ)·exp(π H(z, λ) + π H(λ, λ)/2)·f(z)`; let `θ_i` be the function of
+`σ_i`. With `B(u, v) = π H(v, u)`, `ℝ`-linear in `u` and `ℂ`-linear in `v`, and `χ` any function on `V` equal to `α`
+on `Λ`, this is the functional equation of 1.1, so `θ_i ∈ Θ(B, χ)`. `Re B` is symmetric because `H` is hermitian,
+`|χ| = 1` on `Λ`, and `E_B = −E` (Conventions) is integral on `Λ`, so `exp(πi E_B(μ, λ)) = (−1)^{E(λ, μ)}` and the
+rule for `α` is that of 1.1: `(B, χ)` are Appell–Humbert data for `Λ`, with positive Riemann form, as
+`E_B(u, √−1·u) = H(u, u)`. Finally the factor of automorphy trivialises the pull-back of `M` to `V`, and in this frame
+`σ_i` is `θ_i`; so `(θ_i(z))_i` is a vector of homogeneous coordinates of `exp(z)` for `N`, which is the condition of
+5.1. For a uniformisation `e : V′ → A(ℂ)` with lattice `L`, the factorisation property of 5.1, applied to `exp`
+through `e` and to `e` through `exp`, gives `ℂ`-linear maps `G`, `F` with `exp = e∘G` and `e = exp∘F`; then
+`G∘F − 1` and `F∘G − 1` are linear maps into the discrete groups `L` and `Λ`, so they vanish, `F` is an isomorphism
+with `F(L) = Λ`, and by 5.1 (d) the `θ_i∘F` are theta coordinates of `N` along `e` of type `(B(F·, F·), χ∘F)`,
+Appell–Humbert data for `L` with positive Riemann form.
 
 Let `O` be a valuative arc, `X` an `O`-scheme locally of finite type, `X_ℂ` its generic fibre and `X_ℂ^an` the
 analytification of ComplexComparisonPartII §C-1.1, whose points are the complex points of `X`.
@@ -2402,9 +2428,21 @@ at `w` kills `v`, and `φ` is a holomorphic immersion at `w` exactly when that d
 AbelianSchemesAndArithmeticModuli §A0.1, and `exp : V → A^an` the exponential of AbelianSchemesAndArithmeticModuli
 §A5.1, `V = T₀(A^an)`, with kernel `Λ`. Then `exp`, read as a map `V → A(ℂ)`, is a uniformisation of `A` by `V` with
 lattice `Λ` in the sense of 5.1. In particular §A5.1 implies 5.2 (d).
+(c) Let `A`, `exp` and `Λ` be as in (b), `N` a projective embedding of `A` (Conventions) with coordinates `s_i`,
+`i ∈ ι`, and `(H, α)` the datum of AbelianSchemesAndArithmeticModuli §A5.3 of the pull-back to `V/Λ ≅ A^an` of the
+analytification of `N`. Then `H` is positive, `(B, χ)` with `B(u, v) = π H(v, u)` and `χ` any function on `V` equal
+to `α` on `Λ` are Appell–Humbert data for `Λ` with positive Riemann form (1.1), and `N` has theta coordinates of type
+`(B, χ)` along `exp` (5.1). Every uniformisation `e` of `A` (5.1) is `exp∘F` for a `ℂ`-linear isomorphism `F`, and
+`N` has theta coordinates along `e` of type `(B(F·, F·), χ∘F)`. So for an abelian scheme over `ℂ`, every
+uniformisation of it and every projective embedding, the conclusion of 5.3 holds, with no hypothesis on the class of
+the embedding.
 
-*Needs:* 4.1, 5.1, 5.2; AbelianSchemesAndArithmeticModuli §A0.1 (Abelian schemes); AbelianSchemesAndArithmeticModuli
-§A5.1 (Lattice uniformization); ComplexComparisonPartII §C-1.1 (Analytic local models and scheme analytification).
+*Needs:* 1.1, 4.1, 5.1, 5.2; AbelianSchemesAndArithmeticModuli §A0.1 (Abelian schemes);
+AbelianSchemesAndArithmeticModuli §A5.1 (Lattice uniformization);
+AbelianSchemesAndArithmeticModuli §A5.3 (The Appell–Humbert theorem and algebraicity);
+ComplexComparisonPartII §C-1.1 (Analytic local models and scheme analytification);
+ComplexComparisonPartII §C0.3 (Holomorphic vector bundles and locally free modules);
+ComplexComparisonPartII §C0.4 (Coherent analytification).
 
 ### 10.5 The Hecke algebra and the double-coset ring
 
@@ -2581,14 +2619,28 @@ action).
 
 *Origin:* particular to this roadmap: the consequences, for the model and for 9.1, of the comparison of
 CohomologyOfFunctorsOnTestRings Layer 8 (Comparison with the standard theory) between `Vⁿ` and ℓ-adic étale
-cohomology.
+cohomology; and, for proper smooth schemes, the triviality of inertia of 9.1 (b) on ℓ-adic étale cohomology as a
+consequence of proper and smooth base change, read as in CohomologyOfFunctorsOnTestRings §§8.5 (d), 8.6 (c).
 
 *Proof route:* the descent hypothesis of 8.2 for `Vⁿ` is CohomologyOfFunctorsOnTestRings §3.5 (b) for the Galois
 coverings `π_i` of the model; it passes to étale cohomology through the identification, which is natural for the legs
 and the deck transformations. As `F(π_{I(w)})` is injective, `t(w, j)` is determined by `F(π_{I(w)})∘t(w, j)`, the sum
 of the pull-backs along the legs over `τ_{w,j}`, so the two families of operators correspond; they commute with the
 automorphisms of `Ω`, which commute with all pull-backs. (b) is 9.1 transported through the identification, natural
-for the `u_i` and equivariant for `Γ`.
+for the `u_i` and equivariant for `Γ`. For (c): `A` is a valuation ring of the algebraically closed field `Ω`, so every
+monic polynomial over `A` has its roots in `A`, these being integral over `A`; thus `A` is an absolutely integrally
+closed local domain in which of any two elements one divides the other, `ℓ` is invertible in `A` and its maximal ideal
+contains `p`. `Y ×_R Spec A` is proper over `A`, and `Y` is smooth, quasi-compact and quasi-separated over `R`. So
+CohomologyOfFunctorsOnTestRings §8.5 (d) (i), proper base change (EtaleCohomologyFoundations §F.2.1), and §8.6 (c),
+smooth base change (EtaleCohomologyFoundations §F.2.2), give the two bijections for the coefficients `ℤ/ℓ`; both maps
+are compatible with the long exact sequences of `0 → ℤ/ℓ → ℤ/ℓ^{m+1} → ℤ/ℓ^m → 0` (EtaleCohomologyFoundations §F.1,
+finite-coefficient cohomology), and the five lemma gives them for every `m`. An element `g` of the inertia group
+stabilises `A` and induces the identity of `k`, so `Spec g` induces automorphisms of `Y ×_R Spec A` and of
+`Y ×_R Spec Ω` compatible with the pull-back between them, and the identity of `Y ×_R Spec k`, compatibly with the
+restriction. Hence `g^*` is the identity on the cohomology of `Y ×_R Spec A`, and so on that of `Y ×_R Spec Ω`, with
+coefficients `ℤ/ℓ^m` for every `m`. As `g` acts on `Hⁿ_ét(Y_Ω, ℚ_ℓ)` through these groups (EtaleCohomologyFoundations
+§F.4.5, as in CohomologyOfFunctorsOnTestRings §8.3 (b)), it acts trivially there, and, `ι_Y` being compatible with the
+automorphisms of `Ω`, on `Vⁿ(Y)`. Neither 9.1 nor `ι_Y` enters this argument before its last step.
 
 Let `R` be a Noetherian ring with a map to `Ω`, `ℓ` a prime, `Γ` a group acting on `Ω` by `R`-algebra automorphisms,
 and, for proper `R`-schemes `Y`, `ι_Y : Vⁿ(Y) ≅ Hⁿ_ét(Y_Ω, ℚ_ℓ)` the identification of CohomologyOfFunctorsOnTestRings
@@ -2602,12 +2654,20 @@ commute with `Γ`.
 (b) In the setting of 9.1, with `W`, `Y` proper over `R` and `Y` smooth of relative dimension `d`: under the
 hypotheses of 9.1 (a), `Σ_i m_i·u_i^*(g^{−e_i}x) = 0` in `Hⁿ_ét(W_Ω, ℚ_ℓ)` for every `x ∈ Hⁿ_ét(Y_Ω, ℚ_ℓ)`; and the
 inertia group of `A` in `Γ` acts trivially on `Hⁿ_ét(Y_Ω, ℚ_ℓ)`, which is the statement that smooth proper reduction
-makes ℓ-adic cohomology unramified (9.1, Origin).
+makes ℓ-adic étale cohomology unramified (9.1, Origin).
+(c) In the setting of 9.1, let `Y` be proper and smooth over `R`, and `k` the residue field of `A`. For all `n` and
+`m ≥ 1`, restriction to the closed fibre `Hⁿ((Y ×_R Spec A)_ét, ℤ/ℓ^m) → Hⁿ((Y ×_R Spec k)_ét, ℤ/ℓ^m)` and pull-back
+`Hⁿ((Y ×_R Spec A)_ét, ℤ/ℓ^m) → Hⁿ((Y ×_R Spec Ω)_ét, ℤ/ℓ^m)` are bijective, and the inertia group of `A` in `Γ` acts
+trivially on `Hⁿ_ét(Y_Ω, ℚ_ℓ)`. This follows from proper and smooth base change in étale cohomology, independently of
+9.1; through `ι_Y` it gives 9.1 (b) for this `Y`.
 
 *Needs:* 8.2, 9.1; CohomologyOfFunctorsOnTestRings §§3.4, 3.5 (`Vⁿ`, transfer for Galois coverings);
-CohomologyOfFunctorsOnTestRings §8.3 (`ℓ`-adic cohomology and `ℓ`-adic étale cohomology); EtaleCohomologyFoundations
-§F.4.5 (Rational realization and finite-dimensional cohomology); EtaleCohomologyFoundations §F.4.6 (Continuous actions
-and finite-level operation comparison).
+CohomologyOfFunctorsOnTestRings §8.3 (`ℓ`-adic cohomology on test rings and `ℓ`-adic étale cohomology);
+CohomologyOfFunctorsOnTestRings §8.5 (proper base change for proper schemes);
+CohomologyOfFunctorsOnTestRings §8.6 (smooth base change for smooth schemes);
+EtaleCohomologyFoundations §F.1 (Derived sheaves and coherent diagrams);
+EtaleCohomologyFoundations §F.4.5 (Rational realization and finite-dimensional cohomology);
+EtaleCohomologyFoundations §F.4.6 (Continuous actions and finite-level operation comparison).
 
 ### 10.11 Crystallinity, the linear Frobenius and Hodge–Tate jumps in Fontaine's terms
 
@@ -2752,13 +2812,14 @@ finite type (in 5.4), `AlgebraicGeometry.Scheme.Hom.existsUnique_section_of_valu
 ## Results taken from other roadmaps
 
 - Tangent polynomials of a pair of maps at a point (8.2): CohomologyOfFunctorsOnTestRings §6.6.
-- The cohomology `Vⁿ` with its Galois action and functoriality, smooth and proper base change, transfer for Galois
-  coverings, the fixed point formula of Woods Hole type, and the charting of smooth proper schemes over a Noetherian
-  ring (9.1, 9.8): CohomologyOfFunctorsOnTestRings §§1.3, 1.5, 3.4, 3.5, 4.3, 5.6, 7.5.
+- The `ℓ`-adic cohomology on test rings `Vⁿ` with its Galois action and functoriality, smooth and proper base change,
+  transfer for Galois coverings, the fixed point formula of Woods Hole type, and the charting of smooth proper schemes
+  over a Noetherian ring (9.1, 9.8): CohomologyOfFunctorsOnTestRings §§1.3, 1.5, 3.4, 3.5, 4.3, 5.6, 7.5.
 - Crystallinity of the cohomology with its linear Frobenius, and Hodge–Tate classes of a given weight (9.8):
   PadicComparisonForFunctorCohomology §§6.5, 7.6.
 - Crystalline representations through `B_max`, linear Frobenius and Hodge–Tate jumps (Conventions, 9.7, 9.8):
-  CrystallineRepresentationsAndKisinModules §3.1.
+  CrystallineRepresentationsAndKisinModules §3.1; powers of the linear Frobenius and its compatibility with
+  equivariant maps (9.7): its §3.7.
 - Hecke polynomials, local data and weights with their jumps (9.6, 9.8, 10.11):
   GaloisRepresentationsOfUnitaryEigenforms §§1.1, 1.3.
 - Adeles, Hecke operators of `GL_n` at a place, and the change of signs of elliptic similitudes (3.1, 8.1, 9.4):
@@ -2771,11 +2832,16 @@ finite type (in 5.4), `AlgebraicGeometry.Scheme.Hom.existsUnique_section_of_valu
 - Abelian schemes and base change, commutativity, and the multiplication isogenies used in the equivalent
   divisibility criterion (4.1): AbelianSchemesAndArithmeticModuli §A0.1, §A1.2 (2), §A3.2 (1).
 - Isogenies over a base and the factorisation through an isogeny (4.3, 7.3): AbelianSchemesAndArithmeticModuli §A3.1.
-- The Appell–Humbert classification, which implies 5.3: AbelianSchemesAndArithmeticModuli §A5.3.
-- The comparison of `Vⁿ` with ℓ-adic étale cohomology (Conventions, 10.10, 10.12): CohomologyOfFunctorsOnTestRings
-  §8.3 (`ℓ`-adic cohomology and `ℓ`-adic étale cohomology); ℓ-adic étale cohomology, its finite dimensionality and its
-  continuous Galois action (10.10): EtaleCohomologyFoundations §F.4.5 (Rational realization and finite-dimensional
-  cohomology), §F.4.6 (Continuous actions and finite-level operation comparison).
+- The Appell–Humbert classification, which gives the conclusion of 5.3 for complex abelian varieties (10.4 (c)):
+  AbelianSchemesAndArithmeticModuli §A5.3.
+- The comparison of `Vⁿ` with ℓ-adic étale cohomology (Conventions, 10.10, 10.12): CohomologyOfFunctorsOnTestRings §8.3
+  (`ℓ`-adic cohomology on test rings and `ℓ`-adic étale cohomology); ℓ-adic étale cohomology, its finite dimensionality
+  and its continuous Galois action (10.10): EtaleCohomologyFoundations §F.4.5 (Rational realization and
+  finite-dimensional cohomology), §F.4.6 (Continuous actions and finite-level operation comparison).
+- Proper base change over an absolutely integrally closed valuation ring and smooth base change from a valuation ring
+  of `Ω` to `Ω`, in étale cohomology (10.10 (c)): CohomologyOfFunctorsOnTestRings §8.5 (d), §8.6 (c), from
+  EtaleCohomologyFoundations §F.2.1 (Proper base change for arbitrary torsion), §F.2.2 (Smooth base change in the
+  rotated square).
 - The crystalline comparison-map predicate, including its general coefficient domain (Conventions, 9.7, 9.8,
   10.11): PadicPeriodRings §§4.2–4.3.
 - The comparison of crystallinity through `B_max`, the linear Frobenius and Hodge–Tate jumps with Fontaine's theory
@@ -2792,8 +2858,9 @@ finite type (in 5.4), `AlgebraicGeometry.Scheme.Hom.existsUnique_section_of_valu
   (Abelian schemes), §A2.4 (Ample cohomology, Riemann–Roch and the degree of `φ_L`), §A3.6 (Theta groups and polarized
   descent), §A3.7 (Polarized Weil pairings), §A3.8 (Full level structures), §A4.1 (The integral Tate module), §A5.1
   (Lattice uniformization).
-- The analytification of schemes locally of finite type over `ℂ` (10.4): ComplexComparisonPartII §C-1.1 (Analytic
-  local models and scheme analytification).
+- The analytification of schemes locally of finite type over `ℂ` and of their coherent modules, and holomorphic line
+  bundles as invertible analytic modules (10.4): ComplexComparisonPartII §C-1.1 (Analytic local models and scheme
+  analytification), §C0.3 (Holomorphic vector bundles and locally free modules), §C0.4 (Coherent analytification).
 - The double-coset ring of a Hecke pair with its action on invariants, and algebraic modular forms in the rational
   coefficient model (8.1, 9.3, 10.5, 10.9): AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants),
   §7.4 (Algebraic modular forms with their actual coefficient action).

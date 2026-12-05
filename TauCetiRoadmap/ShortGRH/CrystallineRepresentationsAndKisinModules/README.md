@@ -1,4 +1,4 @@
-# Crystalline representations and value-field modules over Kummer charts
+# Crystalline representations and Breuil–Kisin modules over Kummer charts
 
 The argument proves the Riemann hypothesis for Dirichlet L-functions through a one-sided bound for a sum over primes:
 such a bound at arbitrarily large scales gives a zero-free half-plane. At each scale the bound comes from comparing an
@@ -12,20 +12,22 @@ to limits of traces.
 This roadmap states the `p`-adic Hodge theory the route uses. The reference is the standard theory of the general
 roadmaps: Fontaine's period rings `B_cris ⊂ B_dR` and his crystalline representations (PadicPeriodRings,
 PadicHodgeTheory), the Weil–Deligne representation of `D_pst` given by Fontaine's recipe (PadicHodgeTheory), the
-Bloch–Kato condition `H¹_f` (SelmerIwasawaCohomology, PadicHodgeRegulators), labelled Hodge–Tate weights and the
-Breuil–Kisin embedding `W(k)⟦u⟧ → A_inf` (FiniteFlatGroupsAndIntegralPadicHodgeTheory). Layers 1–6 state this theory
+Bloch–Kato condition `H¹_f` (SelmerIwasawaCohomology, PadicHodgeRegulators), labelled Hodge–Tate weights, the
+Kummer frames `W(k)⟦u⟧ → A_inf` and Breuil–Kisin modules (FiniteFlatGroupsAndIntegralPadicHodgeTheory), and
+Breuil–Kisin–Fargues modules (AInfCohomology). Layers 1–6 state this theory
 in the forms in which the route proves and uses it. All their statements are over `ℂ_p` and concern groups `Γ` mapping
 to `G_p = Gal(ℚ̄_p/ℚ_p)` with open image. Crystalline representations use the predicate of PadicPeriodRings §4.3,
 defined with `B_cris`; potentially crystalline means crystalline after a finite extension. The route's spanning
 conditions over Colmez's `B_max` are auxiliary admissibility predicates, not alternative definitions of these
 standard notions. Section 7.2 proves their equivalence on continuous Galois representations and their lattices,
-including the coefficient and descent adapters needed here. Three further objects of the route take the place of
+including the coefficient and descent adapters needed here. Two further objects of the route take the place of
 standard ones:
 `B_max`-linear operators `β_{s,m}`, one for each Weil element, of which only the annihilating polynomials are
-recorded, in place of the Weil–Deligne representation of `D_pst`; the module `Z_f(T)` of crystalline cocycles of a
-lattice in place of the Bloch–Kato group `H¹_f`; and "Kummer charts" `Λ⟦z⟧ ⊂ A_inf`, with an existence theorem for
-frames of crystalline lattices with explicit clauses on periods, Frobenius and the Galois action, in place of Kisin's
-equivalence of categories.
+recorded, in place of the Weil–Deligne representation of `D_pst`; and the module `Z_f(T)` of crystalline cocycles of
+a lattice in place of the Bloch–Kato group `H¹_f`. Over a Kummer frame `Λ⟦z⟧ ⊂ A_inf`, which the route calls a chart
+(a Kummer chart, with the subgroup of a group over `G_p` that fixes it), the route proves the existence of the
+Breuil–Kisin module of a crystalline lattice through a frame theorem with explicit clauses on periods, Frobenius and the
+Galois action, and describes that module by the values of equivariant maps to `B_dR`, in place of Kisin's theorem.
 
 Layer 7 relates these objects to the standard ones. Inside `B_dR`, `φ(B_max) ⊆ B_cris ⊆ B_max`, so that for `Γ = G_K`,
 `K/ℚ_p` finite, and lattices in continuous representations the invariants for `B_max` and for `B_cris` are the same
@@ -37,20 +39,23 @@ embedding of a uniformiser is a Kummer chart. A potentially crystalline action i
 free `ℤ_p`-module is always continuous and acts through the Galois group, so the notion is not wider than Fontaine's
 there. The sections whose statements Layer 7 translates carry a paragraph **In standard terms**, which states their
 result on the standard objects through Layer 7; the objects of Layers 1–6 are one way to prove these results and are
-the objects that the route's proofs use. The value-field modules `N(L)` of Layer 5 are not identified with
-Breuil–Kisin modules.
+the objects that the route's proofs use. The module `N(L)` of Layer 5 is itself a standard object: the Breuil–Kisin
+module of a crystalline lattice for the Kummer frame of the chart, placed in `W(C♭) ⊗ L` through the embedding without
+Frobenius twist (7.6 (d)). Its base change `M(L)` to `A_inf` becomes the Breuil–Kisin–Fargues module after one
+application of Frobenius, and the identification of Kisin's functor, made through the embedding twisted by Frobenius,
+carries the Breuil–Kisin module onto `φ(N(L))`.
 
-Layer 1 uses the supplied period rings `A_inf`, `A_max`, `B⁺`, `B_max` and Mathlib's `B_dR⁺` and `B_dR`, proves
-the presentations needed by this route, and constructs the period `t`, the fundamental exact sequence for `B_max`,
-and Tate's vanishing theorem with its consequences. Layer 2 studies charts in `A_inf` and
-their rings, the extension of linear maps to `B⁺`, the existence of Kummer charts, and ratios of periods fixed near `1`.
-Layer 3 imports the crystalline predicate and defines auxiliary `B_max`-admissibility, Hodge–Tate jumps and the linear
-Frobenius, and proves the parts of Fontaine's theory the route needs. Layer 4 treats the local conditions: the rank of
-the crystalline cocycles, the Artin–Schreier sequence over the tilt, characters trivial on inertia near `1`, and twists.
-Layer 5 is the theory of period matrices, frames and value-field modules over a Kummer chart, with the radius lemma.
-Layer 6 proves that crystallinity, Hodge–Tate jumps and killing polynomials pass to limits of traces. Layer 7 compares
-the period rings, crystalline representations, Hodge–Tate jumps, the linear Frobenius, crystalline cocycles and Kummer
-charts with the objects of the general roadmaps.
+Layer 1 uses the supplied period rings `A_inf`, `A_max`, `B⁺`, `B_max` and Mathlib's `B_dR⁺` and `B_dR`, proves the
+presentations needed by this route, constructs the period `t`, derives the fundamental exact sequence for `B_max` and
+Tate's vanishing theorem from the general roadmaps, and proves the consequences of the latter. Layer 2 studies charts in
+`A_inf` and their rings, the extension of linear maps to `B⁺`, the existence of Kummer charts, and ratios of periods
+fixed near `1`. Layer 3 imports the crystalline predicate and defines auxiliary `B_max`-admissibility, Hodge–Tate jumps
+and the linear Frobenius, and proves the parts of Fontaine's theory the route needs. Layer 4 treats the local
+conditions: the rank of the crystalline cocycles, the Artin–Schreier sequence over the tilt, characters trivial on
+inertia near `1`, and twists. Layer 5 is the theory of period matrices, frames and Breuil–Kisin modules over a Kummer
+chart, with the radius lemma. Layer 6 proves that crystallinity, Hodge–Tate jumps and killing polynomials pass to limits
+of traces. Layer 7 compares the period rings, crystalline representations, Hodge–Tate jumps, the linear Frobenius,
+crystalline cocycles, Kummer charts and Breuil–Kisin modules with the objects of the general roadmaps.
 
 ## Conventions and notation
 
@@ -88,20 +93,22 @@ and `G_ℓ`, `ℚ̄_ℓ`, `ℂ_ℓ` are `G_p`, `ℚ̄_p`, `ℂ_p` for `p = ℓ`.
 | `(Γ, j), K_Γ` | a group over `G_p` and its field | above |
 | `M_e(ρ(g))` | the matrix of `ρ(g)` in a basis `e` | above |
 | Frobenius for `q`, Weil pair `(s, m)` | `g(x) ≡ x^q` on the integers of `ℚ̄_p`; `s^{−1}` a Frobenius for `p^m` | 1.1, 3.1 |
-| `f, 𝔽_{p^f}, Λ, z, e, E, S` | the data of a chart: `Λ = W(𝔽_{p^f}) ⊂ A_inf`, `z = [ϖ♭]`, `E = z^e A(z) + p`, `S = Λ⟦z⟧` | 2.1 |
+| `f, 𝔽_{p^f}, Λ, z, e, E, S` | the data of a chart, a Kummer frame: `Λ = W(𝔽_{p^f}) ⊂ A_inf`, `z = [ϖ♭]`, `E = z^e A(z) + p`, `S = Λ⟦z⟧` the image of `𝔖` | 2.1 |
 | `S_B` | the closure of `S[E/p]` in `B⁺`, with `p` inverted | 2.1 |
-| `Γ', d` | the subgroup of a Kummer chart; its different bound | 2.1 |
+| `K', Γ', d` | the field of a chart; the subgroup of a Kummer chart; its different bound | 2.1 |
 | `Fix_F(B ⊗ T), D_pcris(T), Z_f(T)` | periods fixed along a filter `F`; along "near `1`"; crystalline cocycles | 3.1 |
 | `HT_γ(T, u), jump_γ(T, u)` | Hodge–Tate maps of weight `u` at `γ` and their number | 3.1 |
 | `β_{s,m}` | the linear Frobenius of a Weil pair | 3.1 |
 | `ι_a, 𝒦_a` | `r ↦ φ^{−a}(r)` from `A_inf` to `B_dR`; the value field of a Kummer chart | 5.1 |
-| `(O, ζ), L, M(L), N(L), a(L)` | coefficients, a jump lattice, its `A_inf`-module and value-field module, its jump bound | 5.6 |
+| `𝒪_ℰ, 𝒪̂_{ℰ^ur}, Γ'_∞` | the coefficient rings of the frame of a chart; the elements of `Γ'` fixing `z` | 5.6 |
+| `(O, ζ), L, M(L), N(L), a(L)` | coefficients, a jump lattice, its `A_inf`-module and Breuil–Kisin module, its jump bound | 5.6 |
 | `A_cris, B_cris⁺, B_cris, D_cris(V)` | Fontaine's crystalline periods and invariants (PadicPeriodRings §§4.1, 4.2) | 7.1, 7.2 |
 | `ι, D_max(V)` | the inclusion of `B_cris` in `B_max`; `(B_max ⊗ V)^{G_K}` | 7.1, 7.2 |
 | `W_γ, W{q}` | `ℂ_p ⊗_{E,γ} V`; `W(q)^{G_L}` | 7.3 |
 | `D_pst(V), r_D(w), α(w)` | potentially semistable periods, Fontaine's operator `w̄∘φ^{−α(w)}`, the exponent of arithmetic Frobenius (PadicHodgeTheory §5.3) | 7.4 |
 | `H¹_f(K, V), H¹_f(K, T)` | the Bloch–Kato condition and its preimage on a lattice | 7.5 |
-| `𝔖, π♭, E(u)` | `W(k)⟦u⟧`; compatible `p`-power roots of a uniformiser `π`; its Eisenstein polynomial | 7.6 |
+| `𝔖, π♭, E(u), ι₀, ι₁` | `W(k)⟦u⟧`; `p`-power roots of a uniformiser `π`; its Eisenstein polynomial; the embeddings `u ↦ [π♭]` and `φ∘ι₀` of `𝔖` in `A_inf` | 2.1, 7.6 |
+| `𝔐` | Kisin's Breuil–Kisin module of `L` restricted to `Γ'` | 7.6 |
 
 Some objects are defined after a choice; only the properties stated are used. The data of the shorter proof's
 argument (fields, places, sizes) do not occur in this roadmap: its statements are local, apart from the global forms
@@ -114,6 +121,9 @@ declaration of that proof. A contribution may state a result more generally or p
 
 The sections of Layer 7 state comparisons that the formal proof does not contain. They carry `*Origin:*` and
 `*Proof route:*`, a route through sections of this roadmap and of the general roadmaps, and no `[ShortProof]` line.
+A section of Layers 1–6 carries a `*Proof route:*` as well for each statement that it derives from a theorem of a
+general roadmap, named in its `*Origin:*`, and 5.8 for its first statement, that `N(L)` is a Breuil–Kisin module (5.6).
+Derivations from the general roadmaps that pass through an identification made in Layer 7 are statements of Layer 7.
 
 ## Layer 1: Period rings over `ℂ_p`
 
@@ -205,8 +215,8 @@ pinned here, has the kernel of `θ` for the integers of a complete algebraically
 
 ### 1.3 The supplied period rings and their presentation
 
-*Origin:* the canonical carriers of Mathlib, PadicPeriodRings and PadicHodgeTheory, with the presentation used by
-[ShortProof] expressed as theorems on those carriers.
+*Origin:* this roadmap's own formulation: the canonical carriers of Mathlib, PadicPeriodRings and PadicHodgeTheory,
+with the presentation used by [ShortProof] expressed as theorems on those carriers.
 
 - Use `A_max`, `B_max⁺ = A_max[1/p]` and `B_max = B_max⁺[1/log[ε]]` supplied by PadicPeriodRings §4.1 for
   `C = ℂ_p`; `B⁺` is notation for this `B_max⁺`. Their Frobenius, Galois actions and maps are the supplied ones.
@@ -222,6 +232,11 @@ pinned here, has the kernel of `θ` for the integers of a complete algebraically
   Use the supplied `G_p`-action on Mathlib's de Rham rings; no Frobenius endomorphism of `B_dR⁺` is asserted.
 - Use the supplied maps `θ : A_max → O_C`, `θ : B⁺ → ℂ_p` and `θ : B_dR⁺ → ℂ_p`, with `ξ/p ↦ 0`.
   Prove that the maps out of the quotient and completion presentation agree with these maps.
+
+The integral statements of Layers 2, 5 and 6 are made in `B⁺` and `A_max`, not in Fontaine's `B_cris⁺` and `A_cris`:
+they divide by powers of `ξ` and of `E` in `B⁺` (1.4 (c), 2.3, 5.2–5.4, 5.8 (e), 5.9 (b)), and they use that `p^n`
+divides in `A_max` every element of `(p, ξ)^n` (1.4 (a), 2.3). Neither holds for the crystalline rings: the kernel of
+`θ` on `B_cris⁺` is not `ξB_cris⁺`, and `p` does not divide `ξ` in `A_cris`.
 
 The route also uses the presentation `B_max = B⁺[1/μ]`. Establish it here, before 1.4–1.5, by proving
 `log[ε]=μ·u` with `u∈A_maxˣ`, rather than by invoking the fundamental sequence of 1.5(c).
@@ -257,13 +272,12 @@ and a contraction principle for Frobenius-stable subsets of `B⁺`.
 
 *Method of the formal proof:* (b) splits `ξ` into a Teichmüller part and `p` times a unit; the Teichmüller part lies in
 `pA_max`, so after Frobenius it contributes a multiple of `p^p`, and `φ(ξ)` is `p` times a unit. (c) is reduced to
-divisibility in `A_inf` (for the kernel of `θ`, to 1.2 (b)): after scaling by a power of `p`, an element of `B⁺`
-agrees with an element of `A_inf` up to a term in `p^n μ A_max`, and `μ` is annihilated by all the maps `θ∘φ^j`.
-(d) uses that `B_dR⁺` is complete for the `ξ`-adic topology with residue field `ℂ_p`: an element with `θ(x) ≠ 0` is
-therefore invertible, so that dividing out the largest power of `ξ` leaves a unit. (e) is an iteration: the
-hypothesis on `V` lets each application of Frobenius gain one power of `p` in the approximation of `p^{n+1}v` by
-elements of `A_inf`, up to an error in `τ^{n+1}p^k A_max`, and the approximations converge for the `(p, ξ)`-adic
-topology of 1.2 (d).
+divisibility in `A_inf` (for the kernel of `θ`, to 1.2 (b)): after scaling by a power of `p`, an element of `B⁺` agrees
+with an element of `A_inf` up to a term in `p^n μ A_max`, and `μ` is annihilated by all the maps `θ∘φ^j`. (d) uses that
+`B_dR⁺` is complete for the `ξ`-adic topology with residue field `ℂ_p`: an element with `θ(x) ≠ 0` is therefore
+invertible, so that dividing out the largest power of `ξ` leaves a unit. (e) is an iteration: the hypothesis on `V` lets
+each application of Frobenius gain one power of `p` in the approximation of `p^{n+1}v` by elements of `A_inf`, up to an
+error in `τ^{n+1}p^k A_max`, and the approximations converge for the `(p, ξ)`-adic topology of 1.2 (d).
 
 (a) `p` is a non-zero-divisor on `A_max`, which is `p`-adically complete; the maps `A_max → B⁺ → B_max` and
 `B⁺ → B_dR⁺` are injective, and `A_max`, `B⁺`, `B_max`, `B_dR⁺` are domains of characteristic `0`. A ring map
@@ -301,12 +315,14 @@ divides `μ` and `e^n y` lies in the image of `A_max` (`y ∈ B⁺`), then so do
 
 ### 1.5 The period `t`, the field `B_dR` and the fundamental exact sequence for `B_max`
 
-*Origin:* adapted from Fontaine, *Le corps des périodes p-adiques* (1994), Colmez, *Théorie d'Iwasawa des
-représentations de de Rham d'un corps local* (1998), and Caruso, *An introduction to p-adic period rings* (2019), on the
-period `t`, the field `B_dR` and the exact sequence linking the `φ`-fixed crystalline periods to `B_dR/B_dR⁺`: here for
-`B_max` instead of `B_cris`, over `ℂ_p`, with `t` obtained by solving a Frobenius equation rather than as a logarithm,
-with `y ↦ (φ(y) − y, y mod B_dR⁺)` mapping all of `B_max` onto `B_max × B_dR/B_dR⁺`, and with a bound for the power of
-`μ` that clears the poles of an element whose Frobenius translates have bounded poles.
+*Origin:* (a), (b) and (d): adapted from Fontaine, *Le corps des périodes p-adiques* (1994), Colmez, *Théorie
+d'Iwasawa des représentations de de Rham d'un corps local* (1998), and Caruso, *An introduction to p-adic period
+rings* (2019), on the period `t` and the field `B_dR`: here over `ℂ_p`, with `t` obtained by solving a Frobenius
+equation rather than as a logarithm, and with a bound for the power of `μ` that clears the poles of an element whose
+Frobenius translates have bounded poles. (c): a consequence of the fundamental exact sequence of PadicPeriodRings §4.3
+and of the companion sequence of NoncommutativeAndEquivariantIwasawa §F.6, both for `B_cris`, carried to `B_max` by the
+inclusions `φ(B_max) ⊆ B_cris ⊆ B_max` of PadicPeriodRings §4.1; in this form `y ↦ (φ(y) − y, y mod B_dR⁺)` maps all
+of `B_max` onto `B_max × B_dR/B_dR⁺`.
 
 *Method of the formal proof:* (a) looks for `t` of the form `μ(p + μc)` with `c ∈ A_max`. By 1.4 (b) the condition
 `φ(t) = pt` becomes a linear equation `c − (unit)·p·φ(c) = (known element)`, which `p`-adic completeness of `A_max`
@@ -318,6 +334,13 @@ equation over `A_inf`, solved by 1.2 (e), and an equation over `A_max`, solved b
 of the solution, powers of `p` and `τ`, are units of `B_dR⁺`. For the second statement of (c), a `φ`-fixed element of
 `B_max ∩ B_dR⁺` lies in `B⁺`, and a multiple of it in the image of `A_max`; contraction (1.4 (e)) then moves a `p`-power
 multiple of it into `A_inf`, where `φ` fixes only `ℤ_p`.
+
+*Proof route:* (c) Inside `B_dR`, `φ(B_max) ⊆ B_cris ⊆ B_max` (PadicPeriodRings §4.1). Given `a ∈ B_max` and
+`β ∈ B_dR`, the companion sequence `0 → ℚ_p → B_cris ⊕ B_dR⁺ → B_cris ⊕ B_dR → 0` of
+NoncommutativeAndEquivariantIwasawa §F.6, with last map `(x, z) ↦ ((1 − φ)x, x − z)`, gives `y' ∈ B_cris` with
+`φ(y') − y' = φ(a)` and `y' − β − a ∈ B_dR⁺`; then `y = y' − a` has `φ(y) − y = a` and `y − β ∈ B_dR⁺`. If
+`y ∈ B_max ∩ B_dR⁺` and `φ(y) = y`, then `y = φ(y)` lies in `B_cris^{φ=1}` and maps to `0` in `B_dR/B_dR⁺`, so `y ∈ ℚ_p`
+by the exactness of `0 → ℚ_p → B_cris^{φ=1} → B_dR/B_dR⁺ → 0` (PadicPeriodRings §4.3).
 
 (a) There is `t ∈ A_max`, a unit multiple of `pμ`, with `φ(t) = pt` and `g(t) = χ(g)t` for all `g ∈ G_p`. In `B_dR⁺`, `t` is
 a unit multiple of `ξ`, hence a uniformiser.
@@ -335,15 +358,18 @@ element of `ℚ̄_p` lies in `Fil^0` and not in `Fil^1`.
 (d) (*bounded poles*) If `y ∈ B_max`, `a ≥ 0` and `φ^n(y) ∈ Fil^{−a}` for every `n ≥ 0`, then `ν^a y ∈ B⁺` for every `ν ∈ A_inf`
 divisible by `μ`.
 
-PadicPeriodRings §4.3 states the sequence `0 → ℚ_p → B_cris^{φ=1} → B_dR/Fil⁰ → 0` for `B_cris`; the surjectivity of
-`φ − 1` contained in (c) is not part of it.
+The surjectivity of `φ − 1` contained in (c) is not part of the sequence `0 → ℚ_p → B_cris^{φ=1} → B_dR/Fil⁰ → 0` of
+PadicPeriodRings §4.3; it is the surjectivity of the last map of the companion sequence of
+NoncommutativeAndEquivariantIwasawa §F.6.
 
 **In standard terms.** Here `B_dR` is Mathlib's `BDeRham` throughout. By 7.1, `B_max^{φ=1} = B_cris^{φ=1}`, and
 the period `t` of (a) is an element of `ℚ_p^×` times Fontaine's `log[ε]`; the second statement of (c) together with
 its first statement for `a = 0` is the exactness of `0 → ℚ_p → B_cris^{φ=1} → B_dR/B_dR⁺ → 0` of PadicPeriodRings §4.3
 (7.1 (g)).
 
-*Needs:* 1.2, 1.4
+*Needs:* 1.2, 1.4; PadicPeriodRings §4.1 (Period carriers and their structure maps), §4.3 (Fixed fields, regularity
+and the fundamental period identity); NoncommutativeAndEquivariantIwasawa §F.6 (De Rham cohomology comparison and
+Weil–Deligne realization)
 
 [ShortProof], `Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean` (`New.Period.exists_tPeriod`, `New.Period.tPeriod`,
 `New.Period.BdRPlus.associated_xi_tPeriod`, `New.Period.BdR`, `New.Period.thetaBdR_algebraMap_padicAlgCl`,
@@ -357,7 +383,10 @@ its first statement for `a = 0` is the exactness of `0 → ℚ_p → B_cris^{φ=
 
 *Origin:* adapted from Tate, *p-divisible groups* (1967), §3, `H⁰(K, ℂ_p(j)) = 0` for `j ≠ 0`: here for every open
 subgroup of `G_p`, with an elimination lemma for subspaces of `ℂ_p^ι` stable under a twisted action, and the invariants
-of `B_dR` modulo a `B_dR⁺`-submodule.
+of `B_dR` modulo a `B_dR⁺`-submodule. (a) is a consequence of Tate's bounded normalised traces and his computation of
+`H⁰(G_K, ℂ_p(i))` (PadicPeriodRings §§1.3, 1.4), and (c) follows from (a) and Ax–Sen–Tate (PadicPeriodRings §1.2).
+Statement (b) is, in coordinates, the Hodge–Tate property of sub-objects of a Hodge–Tate semilinear representation
+(PadicHodgeTheory §3.3); it is proved here from (a) and Ax–Sen–Tate.
 
 *Method of the formal proof:* (a) starts from the boundedness of the normalised trace on `ℚ_p(μ_{p^∞})`, obtained by
 expanding an element of `ℚ_p(ζ)` in powers of the uniformiser `ζ − 1` and bounding the trace of each power through the
@@ -368,6 +397,14 @@ forces its coordinates to be invariant near `1` up to the twist, hence algebraic
 the weights differ. (c) argues by contradiction: if no `x − a` with `a ∈ K_Γ` lay in `S`, the leading coefficient of
 `x − a` in powers of `t` would be invariant, hence in `K_Γ`, and a second choice of `a` that cancels it gives the
 contradiction.
+
+*Proof route:* (a) The trace bound is the uniform bound for Tate's normalised traces `R_n` of PadicPeriodRings §1.3,
+for `K = ℚ_p`, composed with the normalised trace of the finite extension `ℚ_p(μ_{p^n})`. An open subgroup of `G_p`
+contains some `G_L`, `L/ℚ_p` finite, and an `x` as in (a) lies in `H⁰(G_L, ℂ_p(u − v)) = 0` (PadicPeriodRings §1.4).
+Statement (c) is the leading-coefficient argument of the method, `j(Γ)` being `G_{K_Γ}`: with `gr^m B_dR = ℂ_p(m)`
+(1.5 (a), (b)), an invariant leading coefficient is `0` in degree `m ≠ 0` by (a) and lies in `K_Γ` in degree `0` by
+Ax–Sen–Tate (PadicPeriodRings §1.2); for `S = 0` the orders of the `x − a`, `a ∈ K_Γ`, are bounded unless `x ∈ K_Γ`,
+a nonzero element of `K_Γ` not lying in `Fil^1` (1.5 (b)).
 
 (a) (*Tate*) There is `C` with `|Tr(z)| ≤ C·|z|` for every `z ∈ ℚ_p(μ_{p^∞})`, `Tr` the normalised trace to `ℚ_p`. If `u ≠ v` are
 integers and `x ∈ ℂ_p` satisfies `χ(g)^u·g(x) = χ(g)^v·x` for every `g` in some open subgroup of `G_p`, then `x = 0`.
@@ -381,11 +418,11 @@ that for every `a ∈ W` the vector `(χ(g)^{u_i}·g(a_i))_i` lies in `W` for `F
 (c) Let `(Γ, j)` be a group over `G_p`, `S ⊆ B_dR` a `B_dR⁺`-submodule and `x ∈ B_dR` with `j(g)(x) − x ∈ S` for every
 `g ∈ Γ`. Then `x − a ∈ S` for some `a ∈ K_Γ`. In particular the elements of `B_dR` fixed by `j(Γ)` are those of `K_Γ`.
 
-PadicPeriodRings §1.3 (`tate_normalizedTrace`, the bounded normalised traces of the cyclotomic tower) and §1.4
-(`tateSen_H0`, `tateSen_H1`) also imply (a): §1.4 computes `H⁰` and `H¹` of `ℂ_p(i)` for `G_K`, `K/ℚ_p` finite, through
-these traces; the route uses only the vanishing of `H⁰` for `i ≠ 0`.
+In (a) the route uses, of Tate's computation of PadicPeriodRings §1.4 (`tateSen_H0`, `tateSen_H1`), only the vanishing
+of `H⁰` for `i ≠ 0`, and of §1.3 only the bound for the normalised traces (`tate_normalizedTrace`).
 
-*Needs:* 1.5; PadicPeriodRings §1.2
+*Needs:* 1.5; PadicPeriodRings §1.2 (Ax–Sen–Tate fixed points), §1.3 (Normalized cyclotomic traces and almost trace
+surjectivity), §1.4 (Tate cohomology and the cyclotomic Banach calculation)
 
 [ShortProof], `Lib/PadicHodge/TateSen.lean` (`New.Period.exists_norm_normalizedTrace_le`,
 `New.Period.eq_zero_of_smul_eq_cyclotomicGp_zpow_smul`, `New.Period.tate_eq_zero_of_cyclotomicGp_twist`,
@@ -395,29 +432,52 @@ these traces; the route uses only the vanishing of `H⁰` for `i ≠ 0`.
 
 ### 2.1 Charts, Kummer charts and the ring `S_B`
 
-*Origin:* definitions and conventions.
+*Origin:* this roadmap's own formulation: the Kummer frames of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1,
+with the presentation used by [ShortProof] expressed as a theorem on those frames; the ring `S_B` and Kummer charts:
+definitions and conventions.
 
-A Kummer chart generalises the embedding `W(k)⟦u⟧ → A_inf`, `u ↦ [π♭]`, attached to a uniformiser `π` of a `p`-adic
-field and compatible `p`-power roots of it; here `θ(z)` is a uniformiser of the field of the chart (2.4). By 7.6 that
-embedding, for a finite extension `K` of `ℚ_p`, is a Kummer chart for `G_K`; the route's proofs use only the
-properties listed below.
+A chart is the Kummer frame of a uniformiser `π` of a `p`-adic field with compatible `p`-power roots of it, that is, the
+embedding `W(k)⟦u⟧ → A_inf`, `u ↦ [π♭]`, together with a normalised generator `E` of the kernel of `θ` on its image.
+[ShortProof] defines charts by the presentation below, and the route's proofs use only the properties listed here.
 
 - **Constants.** For `f ≥ 1`, `𝔽_{p^f} ⊆ O♭` is the set of fixed points of `x ↦ x^{p^f}`, a field with `p^f` elements, and
   `Λ = W(𝔽_{p^f}) ⊆ A_inf`.
-- **Charts.** A *chart* consists of `f ≥ 1`, a `Λ`-algebra map `Λ⟦X⟧ → A_inf`, an element `ϖ♭ ∈ O♭` and an integer `e ≥ 0`,
-  and a unit `A(X)` of `Λ⟦X⟧`, such that `X ↦ z = [ϖ♭]`, `z` is not a unit of `A_inf`, and `X^e A(X) + p` is sent to a unit
-  multiple of `ξ`. Its ring `S ⊆ A_inf` is the image of `Λ⟦X⟧`, and `E = z^e A(z) + p ∈ S`. An element `g ∈ G_p` *fixes the
-  chart* if it fixes `Λ` pointwise and fixes `θ(z)`. The chart *belongs to* `j : Γ → G_p` if every element of `G_p` fixing
-  the chart lies in `j(Γ)`.
+- **Charts.** Use the Kummer frames of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1. A *chart* consists of a
+  finite extension `K' ⊂ ℚ̄_p` of `ℚ_p`, its *field*, with residue field of `p^f` elements (`f ≥ 1`) and ramification
+  index `e`; a uniformiser `π` of `K'`; an element `ϖ♭ ∈ O♭` with `(ϖ♭)^♯ = π`, that is, a
+  compatible system of `p`-power roots of `π` (`π̃` in §R07.4.1); and a unit `A(X)` of `Λ⟦X⟧` with
+  `θ(A(z)) = −p/π^e`, where `z = [ϖ♭]`. Its ring `S ⊆ A_inf` is the image of the embedding `𝔖 = Λ⟦u⟧ → A_inf`,
+  `u ↦ z`, of §R07.4.1 for this frame, `Λ` being its ring `W(k)` for `k = 𝔽_{p^f}`; this is the embedding without
+  Frobenius twist, `ι₀` of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.16. Put `E = z^e A(z) + p ∈ S`; it is a
+  unit multiple of the image of the Eisenstein polynomial `E(u)` of `π`. An element `g ∈ G_p` *fixes the chart* if it
+  fixes `Λ` pointwise and fixes `θ(z)`. The chart *belongs to* `j : Γ → G_p` if every element of `G_p` fixing the
+  chart lies in `j(Γ)`.
+- **Presentation of charts.** Prove that the charts are exactly the data that [ShortProof] takes as their
+  definition: `f ≥ 1`, a `Λ`-algebra map `Λ⟦X⟧ → A_inf`, an element `ϖ♭ ∈ O♭`, an integer `e ≥ 0` and a unit `A(X)`
+  of `Λ⟦X⟧`, such that `X ↦ z = [ϖ♭]`, `z` is not a unit of `A_inf`, and `X^e A(X) + p` is sent to a unit multiple
+  of `ξ`. A chart gives these data: `z` is not a unit, and `E` lies in the kernel of `θ` and has image of valuation `1`
+  in `O♭`, that of `ξ`, so it is a unit multiple of `ξ` (1.2 (b)). Conversely, a ring map `Λ⟦X⟧ → A_inf` with
+  `X ↦ z` is evaluation at `z`, `A_inf` being `z`-adically separated (1.2 (d)). Weierstrass preparation writes
+  `X^e A(X) + p` as a unit times a monic polynomial `P` of degree `e` with `P ≡ X^e` modulo `p`, whose image `θ` kills;
+  so `e ≥ 1`, `P(0) ∈ pΛ^×` (constant terms), and `P` is an Eisenstein polynomial over `Λ`, which `θ` maps
+  isomorphically onto the integers of the unramified extension of degree `f` of `ℚ_p` in `ℚ̄_p` (2.4 (a)). So
+  `π = θ(z)` is a root of the image of `P`, the field `K'` generated by `π` over that unramified extension is totally
+  ramified of degree `e` over it with uniformiser `π`, and `ϖ♭` is a compatible system of `p`-power roots of `π`. This
+  presentation is a theorem, not the definition of a second object.
 - **The ring `S_B`.** `S[E/p]` is the `S`-subalgebra of `B⁺` generated by `E/p`, and `S_B` is the set of `y ∈ B⁺` for which
   some `m` has the following property: for every `n`, `p^m y` is an element of `S[E/p]` plus `p^n` times an element of the
   image of `A_max`.
 - **Kummer charts.** For a group `(Γ, j)` over `G_p`, a *Kummer chart for `Γ`* is a chart together with a subgroup
   `Γ' ⊆ Γ` of index prime to `p` such that: `j(Γ')` fixes the chart; every element of `G_p` fixing the chart lies in
   `j(Γ')`; `Γ'` contains every `g` near `1`; and for every `l ≥ 0` some `g ∈ Γ'` has `j(g)(z) = [ε]^l z`. It is *unramified*
-  if `E = z + p` and `e = 1`. Its *different bound* is `d = 0` if `e = 1` and `d = v_p(e) + 1` otherwise.
+  if `E = z + p` and `e = 1`. Its *different bound* is `d = 0` if `e = 1` and `d = v_p(e) + 1` otherwise. An element
+  of `G_p` fixes `Λ` pointwise exactly when it fixes the unramified extension of degree `f` of `ℚ_p` (2.4 (a), which
+  does not use charts), and `K'` is generated over that field by `π = θ(z)`; so the elements of `G_p` fixing a chart
+  form the group `G_{K'}` of its field, and for a Kummer chart `j(Γ') = G_{K'}`, the field `K'` is the field `K_{Γ'}`
+  of `(Γ', j)`, it contains `K_Γ`, and `[K' : K_Γ]` is prime to `p`.
 
-*Needs:* 1.1, 1.3
+*Needs:* 1.1, 1.2, 1.3; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1 (The Breuil–Kisin coefficient rings
+`𝔖, 𝒪_ℰ, 𝔖^ur, 𝒪` and `S`)
 
 [ShortProof], `Lib/PadicHodge/Kisin/Charts.lean` (`New.Lift.flatFq`, `New.Lift.WittFq`, `New.Lift.Chart`,
 `New.Lift.Chart.S`, `New.Lift.Chart.z`, `New.Lift.Chart.E`, `New.Lift.Chart.FixesThetaZ`, `New.Lift.Chart.IsChartOf`);
@@ -499,9 +559,9 @@ power of `z` is `0`.
 
 (f) For `a ∈ A_inf` and `m ≥ 0`: `E^h a = τ^m y` in `B⁺` for some `h` and some `y ∈ S_B` if and only if `a = τ^m s` with `s ∈ S`.
 
-**In standard terms.** For the Kummer chart of a uniformiser of a finite extension `K` of `ℚ_p` (7.6), `S` is the
-image of the Breuil–Kisin ring `𝔖 = W(k)⟦u⟧` of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1 and `E` is a unit
-multiple of the image of the Eisenstein polynomial, so (a)–(f) are statements on `𝔖` inside `A_inf` and `B⁺`.
+**In standard terms.** For every chart, `S` is the image of the Breuil–Kisin ring `𝔖 = W(k)⟦u⟧` of its frame
+(FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1; 2.1) and `E` is a unit multiple of the image of the Eisenstein
+polynomial, so (a)–(f) are statements on `𝔖` inside `A_inf` and `B⁺`.
 
 *Needs:* 1.4, 2.2
 
@@ -547,15 +607,24 @@ unramified), is a chart as in (b), with `Γ' = G_K`, `e` and `f` the ramificatio
 
 ### 2.5 Ratios of periods fixed near `1`
 
-*Origin:* adapted from Fontaine, *Représentations p-adiques semi-stables* (1994), and Brinon–Conrad, *CMI Summer School
-notes on p-adic Hodge theory* (2009), where the Galois invariants of `Frac(B_cris)` are found (their statement is in
-PadicHodgeTheory §0.5): here for `B_max` and without forming fractions: a ratio `a/b` invariant near `1` becomes, after
-multiplication by a power of `p`, a Witt vector over a finite field whose size is not controlled.
+*Origin:* (a) and the first statement of (b): a consequence of the identity `Frac(B_cris)^{G_L} = L_0` of Fontaine,
+*Représentations p-adiques semi-stables* (1994), and Brinon–Conrad, *CMI Summer School notes on p-adic Hodge theory*
+(2009), which PadicPeriodRings §4.3 states for every `L` (`Frac(B_cris)^{G_L} = B_cris^{G_L} = L_0`), carried to
+`B_max` by the injective Frobenius of `B_max` and `φ(B_max) ⊆ B_cris` (PadicPeriodRings §4.1): here without forming
+fractions: a ratio `a/b` invariant near `1` becomes, after multiplication by a power of `p`, a Witt vector over a
+finite field whose size is not controlled. The second statement of (b): particular to this proof.
 
 *Method of the formal proof:* in (b) the ratio `b/b'`, formed in the field `B_dR`, is invariant under `j(Γ)` and is
 therefore an element of `K_Γ` by 1.6 (c). Applying the extended coordinate maps of the chart (2.3 (a)) to the relation
 between `b` and `b'` gives a relation over `S_B`, and its constant term modulo `z` (2.3 (d)) is the element `w` of `Λ`.
 Part (a) is (b) for an open subgroup on which the invariance holds, with the Kummer chart of 2.4.
+
+*Proof route:* (a) `B_max` is a domain (1.4 (a)), and `a/b` is fixed by some `G_L`, `L/ℚ_p` finite, inside the
+neighbourhood of `1` of the hypothesis. So `φ(a)/φ(b)`, with `φ(b) ≠ 0` by injectivity, lies in
+`Frac(B_cris)^{G_L} = L_0` (PadicPeriodRings §4.3). As `φ` is injective on `B_max` and `σ`-semilinear, and `σ` is
+bijective on `L_0`, `a = c·b` with `c ∈ L_0 = W(k_L)[1/p]`, `k_L` the residue field of `L`; this is (a). (b), first
+statement: the same argument for `j(Γ) = G_{K_Γ}` gives `b = c·b'` with `c ∈ W(k_Γ)[1/p]`, `k_Γ` the residue field of
+`K_Γ`; as the chart belongs to `j`, `G_{K'} ⊆ G_{K_Γ}` for its field `K'` (2.1), so `K_Γ ⊆ K'` and `c ∈ Λ[1/p]`.
 
 (a) Let `a, b ∈ B_max` with `b ≠ 0` and `b·g(a) = g(b)·a` for all `g` near `1` in `G_p`. Then `p^n a = w·b` for some `n ≥ 0`,
 `f ≥ 1` and `w ∈ W(𝔽_{p^f})`.
@@ -565,7 +634,8 @@ Part (a) is (b) for an open subgroup on which the invariance holds, with the Kum
 `F` is the extension (2.3 (a)) of an `S`-linear endomorphism of `A_inf`, then `Σ_l a_l y_l` divides `Σ_l a_l F(y_l)` in
 `B_dR⁺`.
 
-*Needs:* 1.6, 2.3, 2.4
+*Needs:* 1.4, 1.6, 2.1, 2.3, 2.4; PadicPeriodRings §4.1 (Period carriers and their structure maps), §4.3 (Fixed
+fields, regularity and the fundamental period identity)
 
 [ShortProof], `Lib/PadicHodge/Crystalline/FixedRatios.lean` (`New.Lift.Chart.IsChartOf.dvd_extendToBPlus`,
 `New.Period.exists_pow_mul_eq_wittFq_mul_of_isChartOf`, `New.Period.Bmax.exists_witt_ratio`)
@@ -649,6 +719,7 @@ whose classes lie in the Bloch–Kato group `H¹_f(K, V)` (7.5). The same holds 
 in `ℚ̄_p` (7.2 (f), 7.3 (c), 7.4 (e)).
 
 *Needs:* 1.5; PadicPeriodRings §§4.2–4.3 (the invariant functor and canonical crystalline predicate).
+
 The equivalence with the auxiliary criterion is a theorem of §7.2, not a definition or a prerequisite of the
 auxiliary development in Layers 3–6.
 
@@ -803,15 +874,19 @@ the injectivity of the Hodge–Tate comparison map of PadicHodgeTheory §3.3, re
 
 ### 3.5 Regularity of `B_max` and bases of fixed periods
 
-*Origin:* adapted from Fontaine, *Représentations p-adiques semi-stables* (1994), and Brinon–Conrad (2009), on regular
-period rings: here for `B_max`, for invariants along a filter, and only the part of regularity the route uses (a fixed
-fraction lies in `B_max`).
+*Origin:* (a): a consequence of 2.5 (a), that is, of the identity `Frac(B_cris)^{G_L} = L_0` of PadicPeriodRings §4.3
+carried to `B_max` (PadicPeriodRings §4.1), for invariants along a filter. (b): adapted from Fontaine, *Représentations
+p-adiques semi-stables* (1994), and Brinon–Conrad (2009), on regular period rings: here for `B_max`, along a filter and
+for arbitrary modules, deduced from (a).
 
 *Method of the formal proof:* for (a), 2.5 (a) applied to each coordinate of `w` against `b` shows that `b` divides it,
 `p` being a unit of `B_max`; the quotient is then fixed. For (b), a family of fixed elements that is maximal among the
 `B_max`-independent ones already spans: one more fixed element enters a dependence relation whose coefficients, taken
 relative to the coefficient of that element, form a fraction invariant in the sense of (a), and (a) turns the relation
 into an expression of the element over `B_max`. Admissibility then gives all of `B_max ⊗ T`.
+
+*Proof route:* (a) is 2.5 (a) applied to each coordinate of `w` against `b`, as in the method: `F`-almost all `g` form a
+set containing every `g` near `1`.
 
 Let `F` be a filter on `Γ` each of whose members contains every `g` near `1` (for instance `{Γ}`, or "near `1`").
 
@@ -820,12 +895,14 @@ Let `F` be a filter on `Γ` each of whose members contains every `g` near `1` (f
 
 (b) If `ρ` is admissible along `F`, then `B_max ⊗ T` has a `B_max`-basis consisting of elements of `Fix_F(B_max ⊗ T)`.
 
-With `B_cris` in place of `B_max`, PadicHodgeTheory §3.1 (Fontaine's formalism for a regular period ring) together with
-PadicPeriodRings §4.3 (regularity of `B_cris`) implies (a) and (b); the route proves only this part, for `B_max`.
+For finite-dimensional representations and `B_cris` in place of `B_max`, (b) is part of Fontaine's formalism for a
+regular period ring (PadicHodgeTheory §3.1) with the regularity of `B_cris` (PadicPeriodRings §4.3). Statement (b)
+holds for arbitrary modules and filters, as 3.6 and 3.7 need (3.7 for 4.4 (c)), and is deduced from (a) as in the
+method.
 
 **In standard terms.** For `Γ = G_K`, `K/ℚ_p` finite, and `F = {Γ}`: the elements of `B_max` fixed by `G_K` are those
 of `K_0` (7.1 (f)), so (a) says that a fraction of elements of `B_max` fixed by `G_K` lies in `K_0`, which is the
-identity `Frac(B_cris)^{G_K} = K_0` of PadicHodgeTheory §0.5 carried to `B_max` by the injective Frobenius of 7.1 (d),
+identity `Frac(B_cris)^{G_K} = K_0` of PadicPeriodRings §4.3 carried to `B_max` by the injective Frobenius of 7.1 (d),
 (e); and (b), for a lattice in a continuous crystalline representation `V`, says that a `K_0`-basis of `D_cris(V)` is
 a `B_max`-basis of `B_max ⊗ V` (7.2 (a), (b)): the comparison isomorphism of PadicPeriodRings §4.3 after extension of
 scalars to `B_max`.
@@ -915,11 +992,11 @@ the route proves (a)–(f) directly and uses nothing more.
 
 **In standard terms.** For `Γ = G_K`, `K/ℚ_p` finite, and `T` a lattice in a continuous potentially crystalline
 representation `V`, 7.4 identifies `D_pcris(T)` with `D_pst(V)` and `β_{s,m}` with the `B_max`-linear extension of
-Fontaine's operator `r_D(s) = s̄∘φ^m` of PadicHodgeTheory §5.3, `s` being an element of the Weil group with
-`α(s) = −m`. Through it, (a) is the existence of `r_D(s)`; (b) is the multiplicativity of `r_D` and its linearity over
-the coefficients; (c) is the functoriality of `r_D`, its compatibility with tensor products, and the value `p^{md}` at
-`s` of the parameter of `ℚ_p(−d)`, the parameter `ω` of `ℚ_p(1)` taking the value `p^{α(s)} = p^{−m}` there; (d) and
-(e) are its compatibility with subrepresentations and duals; and (f) is the criterion of PadicHodgeTheory §5.3 that a
+Fontaine's operator `r_D(s) = s̄∘φ^m` of PadicHodgeTheory §5.3, `s` being an element of the Weil group with `α(s) = −m`.
+Through it, (a) is the existence of `r_D(s)`; (b) is the multiplicativity of `r_D` and its linearity over the
+coefficients; (c) is the functoriality of `r_D`, its compatibility with tensor products, and the value `p^{md}` at `s`
+of the parameter of `ℚ_p(−d)`, the parameter `ω` of `ℚ_p(1)` taking the value `p^{α(s)} = p^{−m}` there; (d) and (e) are
+its compatibility with subrepresentations and duals; and (f) is the criterion of PadicHodgeTheory §5.3 that a
 potentially crystalline representation is crystalline exactly when inertia acts trivially on `D_pst`.
 
 *Needs:* 1.2, 2.5, 3.2, 3.5, 3.6
@@ -974,8 +1051,8 @@ functions `Γ/U → V` whose sum over `Γ/U` is `q∘c` for some `c ∈ Z_f(T)`:
 **In standard terms.** For `Γ = G_K`, `K/ℚ_p` finite, and `T` a lattice in a continuous potentially crystalline
 representation `V`, `Z_f(T)` is the module of continuous cocycles whose classes lie in the Bloch–Kato group
 `H¹_f(K, V)`, and its quotient by the coboundaries is `H¹_f(K, T)` (7.5). Through it, (a) is the containment of the
-coboundaries, the saturation of a preimage of a subspace and the functoriality of `H¹_f` (PadicHodgeRegulators §1.1);
-(b) is a Hodge basis of the de Rham periods (7.3); (c) says that the extension defined by classes of `H¹_f` is
+coboundaries, the saturation of a preimage of a subspace and the functoriality of `H¹_f` (PadicHodgeRegulators
+§1.1); (b) is a Hodge basis of the de Rham periods (7.3); (c) says that the extension defined by classes of `H¹_f` is
 crystalline, or potentially crystalline, with `V`; and (d) describes the image of `H¹_f(K, T)` modulo `p^m` and its
 stability under corestriction (PadicHodgeRegulators §1.1).
 
@@ -1026,7 +1103,7 @@ route proves only this count. SelmerIwasawaCohomology §4.9 defines `H¹_f(K, V)
 `dim H¹_f(K, V) = n·dim_K D_dR(V)/Fil⁰ + dim H⁰(K, V)`, which PadicHodgeRegulators §1.5 states for every de Rham `V`
 (7.5 (c)); (b) is the case of that formula in which every Hodge–Tate weight of `V` is negative, where `D_dR(V)/Fil⁰`,
 `H⁰(K, V)` and therefore `H¹_f(K, V)` vanish; and (c) follows from the description of `H¹_f` for `ℚ_p(−a)`, `a ≥ 0`,
-in PadicHodgeRegulators §1.8.
+in PadicHodgeRegulators §1.8; 7.5 (d) derives (a), (b) and (c) from PadicHodgeRegulators §1.5.
 
 *Needs:* 1.5, 1.6, 2.5, 3.4, 4.1
 
@@ -1103,11 +1180,11 @@ PadicHodgeTheory §3.3 states that representations with finite image on inertia 
 Weil pairs in (c), which the route uses for `ℚ̄_p`-valued characters, is not part of it.
 
 **In standard terms.** For `Γ = G_K`, `K/ℚ_p` finite, `ν` with values in a finite extension `E ⊂ ℚ̄_p` of `ℚ_p`, and
-`T = ℚ̄_p = E(ν) ⊗_E ℚ̄_p`, `ν` is a continuous character with finite image on inertia, and through 7.2 (f), 7.3 (c),
-(d) and 7.4 (e) clause (c) says: `E(ν)` is potentially crystalline with every Hodge–Tate weight `0` (PadicHodgeTheory
-§3.3), and Fontaine's operator `r_D(s)` on `D_pst(E(ν))` is multiplication by `ν(s)` for every `s` in the Weil group
-with `α(s) ≤ 0`; for `ℚ_p`-valued `ν` this is the parameter `ν|_{W_K}` given by PadicHodgeTheory §5.4 for a character
-finite on inertia.
+`T = ℚ̄_p = E(ν) ⊗_E ℚ̄_p`, `ν` is a continuous character with finite image on inertia, and through 7.2 (f),
+7.3 (c), (d) and 7.4 (e) clause (c) says: `E(ν)` is potentially crystalline with every Hodge–Tate weight `0`
+(PadicHodgeTheory §3.3), and Fontaine's operator `r_D(s)` on `D_pst(E(ν))` is multiplication by `ν(s)` for every `s` in
+the Weil group with `α(s) ≤ 0`; for `ℚ_p`-valued `ν` this is the parameter `ν|_{W_K}` given by PadicHodgeTheory §5.4 for
+a character finite on inertia.
 
 *Needs:* 1.2, 3.1, 3.4, 3.7
 
@@ -1142,8 +1219,8 @@ of that proof. The statements above follow by the same argument, since 3.4 (d),
 3.6 (b) and 3.7 (c) hold for every group over `G_ℓ` and the argument for (c) uses one Weil pair at a time.
 
 **In standard terms.** For `Γ = G_K` with `K/ℚ_ℓ` finite, or a decomposition group read in `G_ℓ` through an embedding
-(7.2 (d)), and continuous `r` and `ν`, through 7.2–7.4, with 7.2 (f), 7.3 (c) and 7.4 (e) for the coefficients `ℚ̄_ℓ`:
-(a) is the stability of crystalline, and of potentially crystalline, representations under tensor products
+(7.2 (d)), and continuous `r` and `ν`, through 7.2–7.4, with 7.2 (f), 7.3 (c) and 7.4 (e) for the coefficients
+`ℚ̄_ℓ`: (a) is the stability of crystalline, and of potentially crystalline, representations under tensor products
 (PadicHodgeTheory §3.1); (b) is, for Hodge–Tate `r`, the shift of labelled Hodge–Tate weights under a twist by a
 character (FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.2); and (c) is the multiplicativity of Fontaine's
 Weil–Deligne operators under twisting, `r_D(s)` for `ν·r` being `ν`'s operator at `s` times that of `r`
@@ -1154,12 +1231,12 @@ Weil–Deligne operators under twisting, `r_D(s)` for `ν·r` being `ν`'s opera
 [ShortProof], `Lib/PadicHodge/Characters.lean` (`New.GaloisRep.twistPairing_decompRep`, `New.GaloisRep.isAdmissible_twist`,
 `New.GaloisRep.jump_twist`, `New.GaloisRep.PolyKillsAt.twist`, `New.GaloisRep.localConditions_twist`)
 
-## Layer 5: Period matrices, frames and value-field modules over Kummer charts
+## Layer 5: Period matrices, frames and Breuil–Kisin modules over Kummer charts
 
 ### 5.1 The different and the value fields of a Kummer chart
 
 *Origin:* particular to this proof: a bound for the different of a Kummer chart, the maps `φ^{−a} : A_inf → B_dR` and the
-subfields `𝒦_a` of `B_dR` in which the values of forms on value-field modules lie, with the transfer of linear
+subfields `𝒦_a` of `B_dR` in which the values of forms on Breuil–Kisin modules lie, with the transfer of linear
 relations along `S`-linear maps.
 
 *Method of the formal proof:* for (a), Weierstrass division (2.2 (c)) gives a monic `P` of degree `e` with `E | P(z)`;
@@ -1185,6 +1262,11 @@ the images of `S_B` and of `ι_a(S)`, and `𝒦_0 ⊆ 𝒦_a`.
 
 (e) Let `g, t_1, …, t_n ∈ Γ'`, and `x ∈ 𝒦_a ∩ Fil^0`. If `φ^a(E)` divides `g(Σ_l t_l(s)) − Σ_l t_l(s)` in `A_inf` for every `s ∈ S`,
 then `g(Σ_l t_l(x)) − Σ_l t_l(x) ∈ Fil^1`.
+
+**In standard terms.** With `P` the Eisenstein polynomial of `π = θ(z)`, (a) says that `p^d` lies in the different of
+the integers of `K'` over `θ(Λ)` (Mathlib `differentIdeal`, generated by `P'(π)`: `conductor_mul_differentIdeal`); the
+bound `e − 1 + v_{K'}(e)` for its exponent is Tau Ceti's
+`TauCeti.differentExponent_le_ramificationIndex_sub_one_add_natCastValuation`.
 
 *Needs:* 1.5, 2.2, 2.3, 2.4
 
@@ -1273,8 +1355,8 @@ Let `U` be a period matrix of height `h` with Frobenius factor `v`. There are `Q
 the chart, `g(Z) = Z·G` for some `G ∈ M_d(A_inf)`.
 
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.16 states Kisin's fully faithful functor on crystalline lattices; it does
-not give the clauses above on `S_B`, on the divisibility by `E^h` and on the Galois action, and the route does not use full
-faithfulness or finite height.
+not give the clauses above on `S_B`, on the divisibility by `E^h` and on the Galois action, and this section uses
+neither full faithfulness nor finite height.
 
 *Needs:* 5.2
 
@@ -1307,17 +1389,19 @@ Let `c` be a chart and `t ∈ G_p` fix the chart with `t(z) = [ε]z`. Let `Z ∈
 `New.Lift.Chart.pow_smul_mem_span_of_unit`, `New.Lift.Chart.exists_ev_eq_frobEnd_pow`, `New.Lift.Chart.IsRadiusFactorization`,
 `New.Lift.Chart.radius_lemma`)
 
-### 5.6 Jump lattices, forms and value-field modules
+### 5.6 Jump lattices, forms and Breuil–Kisin modules
 
-*Origin:* definitions and conventions.
+*Origin:* definitions and conventions; for `N(L)`, a Breuil–Kisin module in the sense of
+FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.4 for the Kummer frame of the chart, with the description used by
+[ShortProof] expressed as a theorem on that module.
 
-The modules `M(L)` and `N(L)` below play the part of the Breuil–Kisin–Fargues module and the Breuil–Kisin module of a
-crystalline lattice. The value-field module `N(L)` is the `S`-module of the elements of `M(L)` on which every form
-takes values in the value field `𝒦_0` of the Kummer chart (5.1 (c)); [ShortProof] calls it the Kisin module
-(`New.Lift.KummerChart.JumpLattice.kisinModule`). In the literature (FiniteFlatGroupsAndIntegralPadicHodgeTheory
-§R07.4.2) a Kisin module is a finite free `𝔖`-module with a Frobenius whose linearisation has cokernel killed by a
-power of `E(u)`. No section of this roadmap identifies `N(L)` or `M(L)` with these modules, and the route's proofs use
-no such identification. Let `Γ` be a group over `G_p` and `k` a Kummer chart for `Γ` with subgroup `Γ'`.
+The module `N(L)` below is a covariant Breuil–Kisin module of the lattice `L` restricted to `Γ'`, the only one by
+7.6 (d), for the Kummer frame of the chart (2.1), placed in `W(C♭) ⊗ L` through the embedding of 2.1, without
+Frobenius twist;
+`M(L)` is its base change to `A_inf`. [ShortProof] defines `N(L)` as the `S`-module of the elements of `M(L)` on which
+every form takes values in the value field `𝒦_0` of the chart (5.1 (c)), and calls it the Kisin module
+(`New.Lift.KummerChart.JumpLattice.kisinModule`); that description is the characterisation below. Let `Γ` be a group
+over `G_p` and `k` a Kummer chart for `Γ` with subgroup `Γ'` and field `K'` (2.1).
 
 - **Letters.** A *letter* is a unit `i` of `𝔽_{p^f}`; `[i] ∈ S` is its Teichmüller lift; there are `p^f − 1` letters, permuted by
   `i ↦ i^p`.
@@ -1334,19 +1418,53 @@ no such identification. Let `Γ` be a group over `G_p` and `k` a Kummer chart fo
   *crystalline* if its restriction to the vectors `1 ⊗ x` comes from a `ℤ_p`-linear map `L → B_max`.
 - **The modules.** `M(L)` is the `A_inf`-module of the `x` with `τ^N x ∈ A_inf ⊗ L` for some `N` and `λ(φ^{n+1}x) ∈ B_dR⁺` for all `n ≥ 0`
   and all forms `λ`. For an `A_inf`-submodule `Q`, `Q^𝒦` is the `S`-module of the `x ∈ Q` with `λ(x) ∈ 𝒦_0` for every form `λ`
-  (5.1 (c)). The *value-field module* is `N(L) = M(L)^𝒦`. `φ^l M(L)` is the set of `x` with `φ^{−l}x ∈ M(L)`.
+  (5.1 (c)). `φ^l M(L)` is the set of `x` with `φ^{−l}x ∈ M(L)`.
+- **Breuil–Kisin modules.** Let `𝒪_ℰ ⊂ 𝒪̂_{ℰ^ur} ⊂ W(C♭)` be the coefficient rings of
+  FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1 for the Kummer frame of the chart, `𝒪_ℰ` being the `p`-adic
+  completion of `S[1/z]`, in which `E` is a unit, and let `Γ'_∞` be the set of `g ∈ Γ'` with `j(g)(z) = z`, the
+  inverse image of the Galois group of the Kummer tower `K'(π^{1/p^∞})`. A *Breuil–Kisin module of `L` restricted to
+  `Γ'`* is the `S`-span `N` of an `𝒪_ℰ`-basis of the `φ`-stable `𝒪_ℰ`-module `(𝒪̂_{ℰ^ur} ⊗ L)^{Γ'_∞}` on which `φ ⊗ 1`
+  has finite `E`-height: `E^b φ(N) ⊆ N` and `E^b N ⊆ S·φ(N)` for some `b ≥ 0`, so that `N` with the Frobenius
+  `E^bφ ⊗ 1` is a Kisin module of `E`-height at most `2b` (§R07.4.2). Its Frobenius is thus defined after inverting
+  `E`, and no sign is imposed on the Hodge–Tate weights of `L`. Such an `N` makes `(𝒪̂_{ℰ^ur} ⊗ L)^{Γ'_∞}` free with
+  linearised Frobenius an isomorphism, an étale `φ`-module in the sense of §R07.4.5; step (3) of the route of 5.8 shows
+  that the action of `Γ'_∞` on `L` is then continuous and factors through `j`, and that this is the étale `φ`-module of
+  `L` restricted to the Kummer tower.
+- **The Breuil–Kisin module `N(L)`.** `N(L) = M(L)^𝒦`. It is a Breuil–Kisin module of `L` restricted to `Γ'`, for
+  every jump lattice, every `p` and every ramification of `K'` (first statement of 5.8, which gives its properties),
+  and the only one (7.6 (d)); 7.6 (d) also shows that it is the module of Kisin's functor of
+  FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.16 read through the embedding of 2.1.
+- **`M(L)` and the Breuil–Kisin–Fargues module.** `M(L)` is the base change `A_inf ⊗_S N(L)` of `N(L)` along the
+  embedding of 2.1, without Frobenius twist (5.8 (c), (i)). In the convention of AInfCohomology §AI.2.2 the linearised
+  Frobenius of a Breuil–Kisin–Fargues module becomes an isomorphism after inverting `φ(ξ)`; that of `M(L)` does so after
+  inverting `ξ`. The Frobenius twist `φ^1 M(L) = φ(M(L))` is the Breuil–Kisin–Fargues module of `L` in that
+  convention, the one of the pair `(L, B_dR⁺ ⊗_{K'} D_dR(L[1/p]))`; `M(L)` itself is one exactly when
+  `φ(M(L)) = M(L)`, as for `L = ℤ_p`, and it is not one for `L = ℤ_p(1)` (7.6 (d)).
 - **Letter projectors and types.** `e_i = (p^f − 1)^{−1} Σ_{0≤n<p^f−1} ([i]^{−1}ζ)^n` on `W(C♭) ⊗ L` (`ζ` acting through `L`). A form `λ`
   has *type `u` at `i`* if `λ(e_i(1 ⊗ x)) ∈ Fil^{−u}` for every `x ∈ L`. The *jump multiplicity* of `u` at `i` is
   `Σ_{γ(ζ)=θ([i])} jump_γ(L, u)`.
 - **Jump bound.** `a(L)` is the least `a ≥ 0` such that every jump of `L` as a `ℤ_p`-representation of `Γ'` at `ℤ_p ⊂ ℂ_p` lies in
   `[−a, a]`.
 
+**Characterisation of `N(L)`.** [ShortProof] defines `N(L)` as `M(L)^𝒦`, the `S`-module of the `x ∈ M(L)` on which
+every form takes values in `𝒦_0`. Prove that for every jump lattice `L` this `S`-module is a Breuil–Kisin module of `L`
+restricted to `Γ'`: this is the characterisation through which `N(L)` is given above, a theorem and not the definition
+of a second module. 5.8 proves it, from the frame theorem for `M(L)^𝒦`, the finite height of its Frobenius, its
+invariance under `Γ'_∞`, and the identification of its `𝒪_ℰ`-span with `(𝒪̂_{ℰ^ur} ⊗ L)^{Γ'_∞}` as a submodule of
+`W(C♭) ⊗ L`; 7.6 (d) adds that `L` has no other Breuil–Kisin module restricted to `Γ'`.
+
 **In standard terms.** For `Γ = G_K`, `K/ℚ_p` finite, the Kummer chart of a uniformiser of 7.6 (with `Γ' = G_K`), and
 `L` with a continuous action, `O` is the ring of integers of a finite extension `E` of `ℚ_p` and a jump lattice is a
 `G_K`-stable `O`-lattice in a crystalline `E`-representation (7.2) whose Hodge–Tate weights at each `γ` lie in `−U_γ`
-(7.3); `a(L)` is the least `a` such that all Hodge–Tate weights of `L ⊗ ℚ_p` lie in `[−a, a]`.
+(7.3); `a(L)` is the least `a` such that all Hodge–Tate weights of `L ⊗ ℚ_p` lie in `[−a, a]`. The Breuil–Kisin
+module that FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.16 attaches to `L` is placed there in `L ⊗ W(C♭)`
+through `ι₁ = φ∘ι₀`, one application of Frobenius away from the embedding of 2.1; so that identification carries it
+onto `φ(N(L))`, not onto `N(L)` (7.6 (d)).
 
-*Needs:* 2.1, 3.1, 5.1; IdelicReciprocityCountsAndCyclotomicClassGroups §5.1
+*Needs:* 2.1, 3.1, 5.1; IdelicReciprocityCountsAndCyclotomicClassGroups §5.1;
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1 (The Breuil–Kisin coefficient rings `𝔖, 𝒪_ℰ, 𝔖^ur, 𝒪` and `S`),
+§R07.4.2 (Kisin modules of finite `E`-height and their torsion versions), §R07.4.5 (Étale `φ`-modules over `𝒪_ℰ` and
+representations of `G_{K∞}`)
 
 [ShortProof], `Lib/PadicHodge/Kisin/Modules.lean` (`New.Lift.KummerChart.Letter`, `New.Lift.KummerChart.letterTeich`,
 `New.Lift.KummerChart.Coeffs`, `New.Lift.KummerChart.JumpLattice`, `New.Lift.KummerChart.JumpLattice.ainfLattice`,
@@ -1359,7 +1477,7 @@ no such identification. Let `Γ` be a group over `G_p` and `k` a Kummer chart fo
 ### 5.7 Letter projectors and forms of given type
 
 *Origin:* adapted from Berger, *Limites de représentations cristallines* (2004), and Wach, *Représentations p-adiques
-potentiellement cristallines* (1996), the heights of Wach lattices labelled by embeddings: here for the value-field
+potentiellement cristallines* (1996), the heights of Wach lattices labelled by embeddings: here for the Breuil–Kisin
 module of a Kummer chart inside `A_inf` in place of the Wach lattice over the cyclotomic tower, with upper bounds,
 letter by letter, on the spaces of `B_dR`-valued forms of a given type by the jump multiplicities.
 
@@ -1383,6 +1501,10 @@ that every form of type `u` at `i` is a `ℚ̄_p`-linear combination of the `ν_
 
 (d) If `n ∉ J_i`, every form of type `n` at `i` has type `n − 1` at `i`.
 
+**In standard terms.** Restricted to `L`, the forms of type `u` at `i` modulo those of type `u − 1` are the graded
+piece of degree `−u` of the Hodge filtration of the part of `D_dR` of the dual of `L[1/p]` on which `ζ` acts as
+`θ([i])`; 7.6 (f) derives (c), with equality, and (d) from the comparison `gr D_dR ≅ D_HT` of PadicHodgeTheory §3.3.
+
 *Needs:* 1.6, 3.4, 5.6; PadicPeriodRings §1.2
 
 [ShortProof], `Lib/PadicHodge/Kisin/Modules.lean` (`New.Lift.KummerChart.JumpLattice.Hom.comp_wittMap_mem_forms`,
@@ -1393,19 +1515,46 @@ that every form of type `u` at `i` is a `ℚ̄_p`-linear combination of the `ν_
 `New.Lift.KummerChart.JumpLattice.exists_span_formsOfType_mod_pred`,
 `New.Lift.KummerChart.JumpLattice.formsOfType_subset_pred_of_notMem`)
 
-### 5.8 The frame theorem for value-field modules
+### 5.8 The frame theorem for Breuil–Kisin modules
 
-*Origin:* particular to this proof: nine properties of `M(L)` and `N(L)` for a jump lattice over a Kummer chart; the nearest
-published results are the theorem of Kisin (2006) on the Breuil–Kisin module of a crystalline lattice and the comparison
-of Breuil–Kisin–Fargues modules over `A_inf[1/μ]` in Bhatt–Morrow–Scholze (2018), of which (c), (f)–(i) are a part;
-this section states neither finite height, the inclusion `E^n N(L) ⊆ S·φ(N(L))`, nor an equivalence of categories.
+*Origin:* particular to this proof: the existence of a Breuil–Kisin module of a jump lattice over a Kummer chart
+through its description by forms, and nine properties of `M(L)` and `N(L)`; the nearest published results are the
+theorem of Kisin (2006) on the Breuil–Kisin module of a crystalline lattice and the comparison of
+Breuil–Kisin–Fargues modules over `A_inf[1/μ]` in Bhatt–Morrow–Scholze (2018), of which the existence, (c) and (f)–(i)
+are a part; this section states finite height in (h), and no equivalence of categories.
 
-*Method of the formal proof:* a frame of `L`: the period matrix of 5.3 for jumps in `[−a, a]` over the Kummer chart, its frame
-(5.4), and the columns `n_i` of `τ^{−a}Q` in `W(C♭) ⊗ L`. The `n_i` span `M(L)` over `A_inf` and `N(L)` over `S`, and the `φ^l n_i` span
-`φ^l M(L)^𝒦` over `S`; (a) uses 5.1 (d), (b) the radius lemma (5.5), (d) the matrix `Z` over `S_B`, (e) the divisibility clause
-of 5.2 (b), (h) the Frobenius matrix `B` over `S` with `φ(τ) = Eτv`.
+*Method of the formal proof:* a frame of `L`: the period matrix of 5.3 for jumps in `[−a, a]` over the Kummer chart, its
+frame (5.4), and the columns `n_i` of `τ^{−a}Q` in `W(C♭) ⊗ L`. The `n_i` span `M(L)` over `A_inf` and `M(L)^𝒦` over
+`S`, and the `φ^l n_i` span `φ^l M(L)^𝒦` over `S`; (a) uses 5.1 (d), (b) the radius lemma (5.5), (d) the matrix `Z` over
+`S_B`, (e) the divisibility clause of 5.2 (b), (h) the Frobenius matrix `B` over `S` with `φ(τ) = Eτv`. The formal proof
+proves (a)–(i), apart from the second inclusion of (h); it does not contain the first statement.
 
-Let `L` be a jump lattice over the Kummer chart `k`, `a = a(L)`.
+*Proof route:* for the first statement, write `N = N(L) = M(L)^𝒦`, for which the frame gives (c), (e), (f), (g), (i)
+and the first inclusion of (h); three steps show that `N` is a Breuil–Kisin module of `L` restricted to `Γ'` (5.6).
+
+- (1) *Finite height.* Every form maps the vectors `1 ⊗ x` into `Fil^{−a}`, the jumps of `L` lying in `[−a, a]`
+  (4.1 (b) for `(Γ', j)`; the values of a form on its invariant columns lie in `K'`, 1.6 (c)). With (f), `τ` being a
+  unit of `B_dR⁺`, this gives `E^a λ(x) ∈ B_dR⁺` for `x ∈ M(L)` and every form `λ`; so `φ^{−1}(E^a x) ∈ M(L)`
+  (`φ^{−1}(τ)` divides `τ`), that is, `E^a M(L) ⊆ φ^1 M(L)`. For `x ∈ N` the values of the forms on `E^a x` lie in
+  `𝒦_0`, and the clause of (i) on `(φ^l M(L))^𝒦`, for `l = 1`, gives `E^a N ⊆ S·φ(N)`. Step (1) also proves the
+  second inclusion of (h).
+- (2) *Invariance under the Kummer tower.* If `g ∈ Γ'_∞`, then `j(g)` fixes `K'`, `S` (2.2 (e) with `δ = 0`) and `S_B`
+  (by its definition in 2.1, `A_max` being `p`-adically separated, 1.4 (a)), hence `𝒦_0`. For `x ∈ N`, `g·x − x` lies
+  in `M(L)` (`g(τ)` is a unit multiple of `τ`, 1.2 (b), and forms are `Γ'`-equivariant), and
+  `λ(g·x) = j(g)(λ(x)) = λ(x)` for every form `λ`; so every form vanishes on `g·x − x`, and `g·x = x` by (e) with
+  `δ = 0`.
+- (3) *The étale `φ`-module as a submodule.* By (f), (g) and (i) the `n_i` are a `W(C♭)`-basis of `W(C♭) ⊗ L`, `τ`
+  being a unit of `W(C♭)`; so `D = 𝒪_ℰ·N` is free on them and, by (h) and (1), an étale `φ`-module, `E` being a unit of
+  `𝒪_ℰ`. Fontaine's equivalence (FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.5) gives
+  `T_D = (𝒪̂_{ℰ^ur} ⊗_{𝒪_ℰ} D)^{φ=1}` and an isomorphism `W(C♭) ⊗ T_D ≅ W(C♭) ⊗_{𝒪_ℰ} D = W(C♭) ⊗ L`. It commutes
+  with `φ`, which fixes only `ℤ_p` in `W(C♭)`, so it is `1 ⊗ q` for an isomorphism `q : T_D → L`, which is
+  `Γ'_∞`-equivariant by (2). Hence `1 ⊗ q` carries `D = (𝒪̂_{ℰ^ur} ⊗ T_D)^{Γ'_∞}` onto `(𝒪̂_{ℰ^ur} ⊗ L)^{Γ'_∞}`: the two
+  are equal as submodules of `W(C♭) ⊗ L`, and not only isomorphic.
+
+By (1)–(3), `N` is the `S`-span of an `𝒪_ℰ`-basis of `(𝒪̂_{ℰ^ur} ⊗ L)^{Γ'_∞}` on which `φ ⊗ 1` has finite `E`-height.
+
+Let `L` be a jump lattice over the Kummer chart `k`, `a = a(L)`. Then `N(L) = M(L)^𝒦` is a Breuil–Kisin module of `L`
+restricted to `Γ'` (5.6), and:
 
 (a) If `h : A_inf → S` is `S`-linear and `Σ_l c_l v_l = 0` with `c_l ∈ A_inf` and `v_l ∈ ((A_inf ⊗ L)^sat)^𝒦`, then `Σ_l h(c_l) v_l = 0`.
 
@@ -1421,16 +1570,23 @@ Let `L` be a jump lattice over the Kummer chart `k`, `a = a(L)`.
 
 (f) `τ^a M(L) ⊆ A_inf ⊗ L` and (g) `τ^a (A_inf ⊗ L) ⊆ M(L)`.
 
-(h) `E^a φ(N(L)) ⊆ N(L)`, `E` acting as a unit of `W(C♭)`.
+(h) `E^a φ(N(L)) ⊆ N(L)` and `E^a N(L) ⊆ S·φ(N(L))`, `E` acting as a unit of `W(C♭)`.
 
 (i) There are `rk_{ℤ_p} L` vectors that span `N(L)` over `S` and `M(L)` over `A_inf` and are linearly independent over `A_inf`. Hence
 `N(L)` is free over `S` of rank `rk_{ℤ_p} L`; `(φ^l M(L))^𝒦` is the `S`-span of `φ^l(N(L))`; and the saturations of `A_inf·N(L)` and of
 `A_inf ⊗ L` under the powers of `τ` coincide.
 
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.16 and PrismaticCohomologyPartIII §7.21 state stronger theorems in other
-terms (a fully faithful functor, the prismatic `F`-crystal of a crystalline lattice); they do not give (a), (b), (d) and (e).
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.16 and PrismaticCohomologyPartIII §7.21 state stronger theorems
+in other terms (a fully faithful functor, the prismatic `F`-crystal of a crystalline lattice); they do not give (a),
+(b), (d) and (e), which concern the values of forms in `S_B` and `𝒦_0`.
 
-*Needs:* 2.3, 5.1, 5.3, 5.4, 5.5, 5.6
+**In standard terms.** `N(L)` is the module of Kisin's functor of §R07.4.16, read through the embedding of 2.1
+(7.6 (d), which uses the first statement above). For that module, 7.6 (e) proves (c), (f), (g), (h) and (i), apart
+from the clause of (i) on `(φ^l M(L))^𝒦`, from the comparisons of §R07.4.16 over `A_inf[1/μ]` and `B_cris⁺`, without
+the frame.
+
+*Needs:* 1.2, 1.4, 1.6, 2.1, 2.2, 2.3, 4.1, 5.1, 5.3, 5.4, 5.5, 5.6; FiniteFlatGroupsAndIntegralPadicHodgeTheory
+§R07.4.5 (Étale `φ`-modules over `𝒪_ℰ` and representations of `G_{K∞}`)
 
 [ShortProof], `Lib/PadicHodge/Kisin/FrameTheorem.lean` (`New.Lift.KummerChart.JumpLattice.FrameProperties`,
 `New.Lift.KummerChart.JumpLattice.frame_theorem`, `New.Lift.KummerChart.JumpLattice.kisinAinf_eq_span_kisinModule`,
@@ -1438,7 +1594,7 @@ terms (a fully faithful functor, the prismatic `F`-crystal of a crystalline latt
 `New.Lift.KummerChart.JumpLattice.free_kisinModule`, `New.Lift.KummerChart.JumpLattice.valueFieldPoints_frobKisinAinf_eq_span`,
 `New.Lift.KummerChart.JumpLattice.saturateBy_tau_span_kisinModule`)
 
-### 5.9 Value-field modules through crystalline forms, and normalising elements
+### 5.9 Breuil–Kisin modules through crystalline forms, and normalising elements
 
 *Origin:* particular to this proof: membership in `M(L)` and in `N(L)` tested by crystalline forms, and stability of `M(L)` under
 the elements of `Γ` that normalise `Γ'`.
@@ -1448,7 +1604,10 @@ them, and the values of crystalline forms on each vector are bounded. In the oth
 are replaced by their coordinates at `1` for the retraction of 2.2 (b); the difference is annihilated by every
 crystalline form, hence `0` by the divisibility clause 5.8 (e) with `δ = 0`; for `M(L)`, a power of `τ` brings `x` into
 `M(L)`, and the values of the crystalline forms allow that power to be divided out there (5.8 (e)). For (c), an element
-normalising `Γ'` carries `Γ'`-equivariant forms to `Γ'`-equivariant forms, and it moves `τ` by a unit factor.
+normalising `Γ'` carries `Γ'`-equivariant forms to `Γ'`-equivariant forms: `λ^g : y ↦ j(g)^{−1}λ(g·y)` is
+`A_inf`-linear, and `λ^g(1 ⊗ ρ(h)x) = j(h)(λ^g(1 ⊗ x))` for `h ∈ Γ'`, as `ghg^{−1} ∈ Γ'`. It moves `τ` by a unit factor
+(1.2 (b)); so for `x ∈ M(L)`, `τ^N(g·x) ∈ A_inf ⊗ L`, and `λ(φ^{n+1}(g·x)) = j(g)(λ^g(φ^{n+1}x)) ∈ B_dR⁺` for every
+form `λ` and `n ≥ 0`, that is, `g·x ∈ M(L)`.
 
 (a) Every `ℤ_p`-linear map `L → B_dR` is the restriction to the vectors `1 ⊗ x` of an `A_inf`-linear map `W(C♭) ⊗ L → B_dR`.
 
@@ -1458,7 +1617,7 @@ an element of `S_B` for every crystalline form `λ`.
 
 (c) If `g ∈ Γ` satisfies `gΓ'g^{−1} ⊆ Γ'`, then `y ↦ j(g)^{−1}λ(g·y)` is a form for every form `λ`, and `g` maps `M(L)` into itself.
 
-*Needs:* 2.2, 5.8
+*Needs:* 1.2, 2.2, 5.8
 
 [ShortProof], `Lib/PadicHodge/Kisin/FrameTheorem.lean` (`New.Lift.KummerChart.JumpLattice.exists_functional_extend`,
 `New.Lift.KummerChart.JumpLattice.equivariant_iff_basisValues`, `New.Lift.KummerChart.JumpLattice.mem_kisinAinf_iff_crysForms`,
@@ -1522,13 +1681,12 @@ LocalGaloisDeformationRings §3.5 (potentially semistable quotients of a family 
 this limit theorem.
 
 **In standard terms.** For `Δ = G_K`, `K/ℚ_p` finite, and representations `σ∘w` that are continuous, "crystalline with
-jumps in `[0, h]`" is Fontaine's "crystalline with Hodge–Tate weights in `[−h, 0]`" (7.2 (b), (f), 7.3 (c), (d)), so
-(a) and (c) are statements on Fontaine's crystalline representations. The method above reduces (c), through (a) and
-(b), to the case in which every `T/p^kT` is a quotient of a `G_K`-stable lattice in such a representation; limits of
-this kind are the subject of the theorems of Berger (2004) and Liu (2007) cited in the Origin, under their own
-hypotheses on `K` and `p`, and (c) is proved by the method above and uses neither. LocalGaloisDeformationRings §6.11
-defines the torsion crystalline condition, for `K/ℚ_p` unramified, and records that its definition does not give this
-converse.
+jumps in `[0, h]`" is Fontaine's "crystalline with Hodge–Tate weights in `[−h, 0]`" (7.2 (b), (f), 7.3 (c), (d)), so (a)
+and (c) are statements on Fontaine's crystalline representations. The method above reduces (c), through (a) and (b), to
+the case in which every `T/p^kT` is a quotient of a `G_K`-stable lattice in such a representation; limits of this kind
+are the subject of the theorems of Berger (2004) and Liu (2007) cited in the Origin, under their own hypotheses on `K`
+and `p`, and (c) is proved by the method above and uses neither. LocalGaloisDeformationRings §6.11 defines the torsion
+crystalline condition, for `K/ℚ_p` unramified, and records that its definition does not give this converse.
 
 *Needs:* 2.4, 3.4, 3.6, 6.1
 
@@ -1643,22 +1801,20 @@ integers of `E`.
 PadicPeriodRings §§1.5, 4.1, the inclusions `φ(B_max) ⊆ B_cris ⊆ B_max` inside `B_dR`, the injectivity of `φ` on
 `B_max`, and their consequences for invariants and for the fundamental exact sequence.
 
-*Proof route:* (a) Use the quotient presentation proved in 1.3; uniqueness on the dense subalgebra
-`A_inf[ξ/p]` gives compatibility with the supplied maps and actions. (b) Use the quotient and completion
-presentations proved in 1.4(d). Mathlib's de Rham carriers, their action, topology and filtration are already the
-ones in use, rather than objects to be identified with newly defined rings. The lift of `ℚ̄_p` is the supplied
-one of PadicHodgeTheory §0.3, whose uniqueness gives the compatibility with 1.5(b).
-The presentation formulas `ξ^n/n! = (p^n/n!)(ξ/p)^n` and `φ(ξ) ∈ (p,ξ^p)` identify the maps in (c) with the
-supplied ones of PadicPeriodRings §4.1; their basic injectivity and Frobenius-image inclusions are supplier
-results. For (d), 1.3 has already proved directly that `log[ε]` is a unit multiple of `μ`, so the
-localization presentation and the invertibility used in 1.4–1.5 are available independently of this step.
-Both `log[ε]` and the route's period `t` are units of the supplied `B_max` and uniformisers
-of Mathlib's `B_dR⁺`, killed by `θ` and multiplied by `p` under `φ`. Their ratio lies in
-`B_max∩B_dR⁺`, is fixed by `φ`, and 1.5(c) identifies it as a nonzero element of `ℚ_p`.
-This proves only the normalization comparison `t=c·log[ε]`; it does not establish the earlier localization. Part (e) checks that the supplied injective Frobenius has the same
-formula on the presentations; it does not reconstruct the operator.
-(f) An `x ∈ B_max` with `φ(x) = x` lies in `φ(B_max) ⊆ ι(B_cris)`. The ring `B_max^{G_K}` contains
-`ι(B_cris^{G_K}) = K_0` (PadicPeriodRings §4.3), and `φ` maps it injectively and `σ`-semilinearly into
+*Proof route:* (a) Use the quotient presentation proved in 1.3; uniqueness on the dense subalgebra `A_inf[ξ/p]` gives
+compatibility with the supplied maps and actions. (b) Use the quotient and completion presentations proved in 1.4(d).
+Mathlib's de Rham carriers, their action, topology and filtration are already the ones in use, rather than objects to be
+identified with newly defined rings. The lift of `ℚ̄_p` is the supplied one of PadicHodgeTheory §0.3, whose uniqueness
+gives the compatibility with 1.5(b). The presentation formulas `ξ^n/n! = (p^n/n!)(ξ/p)^n` and `φ(ξ) ∈ (p,ξ^p)` identify
+the maps in (c) with the supplied ones of PadicPeriodRings §4.1; their basic injectivity and Frobenius-image inclusions
+are supplier results. For (d), 1.3 has already proved directly that `log[ε]` is a unit multiple of `μ`, so the
+localization presentation and the invertibility used in 1.4–1.5 are available independently of this step. Both `log[ε]`
+and the route's period `t` are units of the supplied `B_max` and uniformisers of Mathlib's `B_dR⁺`, killed by `θ` and
+multiplied by `p` under `φ`. Their ratio lies in `B_max∩B_dR⁺`, is fixed by `φ`, and 1.5(c) identifies it as a nonzero
+element of `ℚ_p`. This proves only the normalization comparison `t=c·log[ε]`; it does not establish the earlier
+localization. Part (e) checks that the supplied injective Frobenius has the same formula on the presentations; it does
+not reconstruct the operator. (f) An `x ∈ B_max` with `φ(x) = x` lies in `φ(B_max) ⊆ ι(B_cris)`. The ring `B_max^{G_K}`
+contains `ι(B_cris^{G_K}) = K_0` (PadicPeriodRings §4.3), and `φ` maps it injectively and `σ`-semilinearly into
 `ι(B_cris^{G_K}) = K_0`, so it is `K_0`. (g) follows from (b), (d) and (f).
 
 Let `A_cris → A_max` be the map of PadicPeriodRings §4.1, which sends `γ_n(ξ)` to `(p^n/n!)(ξ/p)^n`, and write `ι` for
@@ -1690,8 +1846,8 @@ reuse its injectivity from PadicPeriodRings §4.1.
 
 (g) (*the fundamental exact sequence*) Through (b), (d) and (f), the second statement of 1.5 (c), together with its
 first statement for `a = 0`, is the exactness of the `G_p`-equivariant sequence
-`0 → ℚ_p → B_cris^{φ=1} → B_dR/B_dR⁺ → 0` of PadicPeriodRings §4.3; each implies the other. The first statement of 1.5
-(c) for `a ≠ 0`, the surjectivity of `φ − 1` on `B_max` with a prescribed class modulo `B_dR⁺`, is not part of that
+`0 → ℚ_p → B_cris^{φ=1} → B_dR/B_dR⁺ → 0` of PadicPeriodRings §4.3; each implies the other. The first statement of
+1.5 (c) for `a ≠ 0`, the surjectivity of `φ − 1` on `B_max` with a prescribed class modulo `B_dR⁺`, is not part of that
 sequence.
 
 *Needs:* 1.2, 1.3, 1.4, 1.5; PadicHodgeTheory §0.3 (Natural topologies and Fontaine's t); PadicPeriodRings §1.5 (The topological de Rham period rings), §3 (The principal
@@ -1919,10 +2075,27 @@ image vanishes, `1 ⊗ c` is the coboundary of some `y ∈ B_cris ⊗_{ℚ_p} V`
 which lie in `Z_f(T)` (4.1 (a)). When `R` preserves `T`, every `r ∈ R` acts on `T`, on `V` and on
 `B_cris ⊗_{ℚ_p} V` commuting with `G_K`, so it preserves the cocycles and the coboundaries, `Z_f(T)` (if
 `1 ⊗ c(g) = g(y) − y` for all `g`, then `1 ⊗ rc(g) = g((1 ⊗ r)y) − (1 ⊗ r)y`) and `H¹_f(K, V)`, the kernel of an
-`R`-linear map, hence `H¹_f(K, T)`; and `c ↦ [c]` is `R`-linear. `Z_f(T)` is finitely generated (4.2 (a)), and
-`Z_f(T) ⊗ ℚ_p` is the preimage of `H¹_f(K, V)` among the continuous cocycles with values in `V`, every such cocycle
-having bounded image, so its dimension is `dim V − dim H⁰(K, V) + dim H¹_f(K, V)`. In (c), `D_dR(V)/Fil⁰` is the sum
+`R`-linear map, hence `H¹_f(K, T)`; and `c ↦ [c]` is `R`-linear. The rank of `Z_f(T)` is the dimension of
+`Z_f(T) ⊗ ℚ_p`, the preimage of `H¹_f(K, V)` among the continuous cocycles with values in `V`, every such cocycle
+having bounded image; so it is `dim V − dim H⁰(K, V) + dim H¹_f(K, V)`. In (c), `D_dR(V)/Fil⁰` is the sum
 of the `gr^u D_dR(V)` with `u < 0`, of dimensions `jump(T, u)` over `K` (7.3 (b), (d)).
+
+In (d), by 7.2 (e), `ρ = ρ'∘j` for a continuous representation `ρ'` of `G_K`, `K = K_Γ`, on `V = T ⊗ ℚ_p`,
+crystalline over a finite extension of `K`, and `Z_f(T)` consists of the `c∘j` with `c` in `Z_f(T)` for `ρ'` (7.2 (d));
+`n = [K : ℚ_p]`. 4.2 (a): by (b), `rk Z_f(T) = rk T − dim H⁰(K, V) + dim H¹_f(K, V)`; PadicHodgeRegulators §1.5 gives
+`dim H¹_f(K, V) = n·dim_K D_dR(V)/Fil⁰ + dim H⁰(K, V)`, `V` being de Rham (7.3 (d)); and the number of negative jumps
+is `dim_K D_dR(V)/Fil⁰` (c). `Z_f(T)` is a `ℤ_p`-submodule of the maps `Γ → T`, which form a torsion-free and
+`p`-adically separated module, and has finite rank; such a module over the complete discrete valuation ring `ℤ_p` is
+free of finite rank, so `Z_f(T)` is finitely generated, also over `R`. 4.2 (b): if every jump is positive,
+`D_dR(V)/Fil⁰ = 0` (c) and `H⁰(K, V) = 0`, a nonzero invariant vector giving the jump `0` (7.3 (b)); so
+`H¹_f(K, V) = 0` (§1.5), the class of `c` in `H¹(K, V)` vanishes (a), `c(g) = ρ(g)v − v` for some `v ∈ V`, and
+`a·v ∈ T` for some nonzero `a ∈ ℤ_p`. 4.2 (c): for `a ≥ 1` the only jump of `T` is `a > 0` (3.4 (d)), and 4.2 (b),
+just derived, gives `a'·c(g) = ρ(g)x − x` with `a' ∈ ℤ_p ∖ {0}`, `x ∈ T`, which vanishes at `s`; `T` is torsion-free.
+For `a = 0`, `V` is a sum of copies of the trivial representation and `dim H¹_f(K, ℚ_p) = 1` (§1.5). The unramified
+homomorphism `G_K → ℤ_p` with value `x` at the arithmetic Frobenius of `K` is `g ↦ g(y) − y` for
+`y = y_1/f ∈ W(𝔽̄_p)[1/p] ⊆ B_max`, where `f` is the residue degree of `K` and `σ(y_1) − y_1 = x` (1.2 (e)); so it lies
+in `Z_f(ℤ_p)`, and its class in `H¹_f(K, ℚ_p)` (a). Hence `H¹_f(K, V)` consists of the unramified classes, and the
+homomorphism `c` is trivial on inertia, to which `j(s)` belongs when `(s, 0)` is a Weil pair (3.1).
 
 Let `T` be a lattice in a representation `V` of `G_K`, with `R` as in 7.2, `Z¹(G_K, T)` the continuous `1`-cocycles,
 `B¹(G_K, T)` the coboundaries, `H¹_f(K, V) = ker(H¹(K, V) → H¹(K, B_cris ⊗_{ℚ_p} V))` the Bloch–Kato condition and
@@ -1942,21 +2115,28 @@ multiplicity, is `dim_K D_dR(V)/Fil⁰`; so, given (b), the rank formula 4.2 (a)
 `dim H¹_f(K, V) = [K : ℚ_p]·dim_K D_dR(V)/Fil⁰ + dim H⁰(K, V)` for this `V`; PadicHodgeRegulators §1.5 states that
 formula for every de Rham `V`, and 4.2 (a) is its case of potentially crystalline `V`.
 
+(d) Let `(Γ, j)` be a group over `G_p` and `T` free of finite rank over `ℤ_p` with a potentially crystalline action.
+Through 7.2 (d), (e) and (a)–(c), 4.2 (a), with the finite generation of `Z_f(T)`, and 4.2 (b), (c) are consequences
+of the formula of PadicHodgeRegulators §1.5.
+
 `Z_f(T)` records the cocycles and not only their classes: its quotient by the coboundaries is `H¹_f(K, T)`. The
 sequence of (b) is one of `ℤ_p`-modules: for `R = ℚ_p`, `V = ℚ_p(1)` and `T = ℤ_p(1)`, its first term
 `B¹(G_K, T) ≅ T/T^{G_K} = T` is not a `ℚ_p`-module. By 7.2 (e), every potentially crystalline action of a group over
 `G_p` on a finite free `ℤ_p`-module is of the kind treated in 7.2 (d), with a continuous `ρ'`; so (a)–(c) cover every
-potentially crystalline lattice, with `K = K_Γ` and the cocycles `c∘j`. For actions that do not factor through `j`,
-`Z_f(T)` has no counterpart in the general roadmaps.
+potentially crystalline lattice, with `K = K_Γ` and the cocycles `c∘j`, and (d) derives all of 4.2 from the general
+roadmaps. For actions that do not factor through `j`, `Z_f(T)` has no counterpart in the general roadmaps.
 
-*Needs:* 4.1, 4.2, 7.1, 7.2, 7.3; SelmerIwasawaCohomology §4.9 (The Bloch–Kato local condition on `T` and `W`);
-PadicHodgeRegulators §1.1 (The Bloch–Kato local conditions H¹_e, H¹_f, H¹_g), §1.5 (Dimensions of the Bloch–Kato
-subspaces)
+*Needs:* 1.2, 3.1, 3.4, 4.1, 7.1, 7.2, 7.3; SelmerIwasawaCohomology §4.9 (The Bloch–Kato local condition on `T` and
+`W`); PadicHodgeRegulators §1.1 (The Bloch–Kato local conditions H¹_e, H¹_f, H¹_g), §1.5 (Dimensions of the
+Bloch–Kato subspaces)
 
-### 7.6 Kummer charts and the Breuil–Kisin embedding
+### 7.6 Kummer charts, the Breuil–Kisin embedding and Kisin's functor
 
 *Origin:* this roadmap's own formulation: the embedding `𝔖 → A_inf` of FiniteFlatGroupsAndIntegralPadicHodgeTheory
-§R07.4.1 read as a chart in the sense of 2.1.
+§R07.4.1 read as a chart in the sense of 2.1, and the Breuil–Kisin module of a jump lattice (5.6) compared with
+Kisin's functor of §R07.4.16, which uses the embedding twisted by Frobenius, and with the Breuil–Kisin–Fargues modules
+of AInfCohomology §AI.2.2; for the module of Kisin's functor, the clauses of 5.8 that the comparisons of §R07.4.16
+give; and 5.7 (c), (d) from the comparison `gr D_dR ≅ D_HT`.
 
 *Proof route:* A ring map `W(k) → W(O♭)` is the Witt functoriality of a map `k → O♭`, whose image consists of fixed
 points of `x ↦ x^{p^f}` and so lies in `𝔽_{p^f}`; this gives (a). In `O_K`, `p = π^e w` with `w` a unit; take
@@ -1969,6 +2149,68 @@ transitively on the `p^n`-th roots of `π`, and, by compactness, on the compatib
 `ε^lπ♭` is such a system, so some `g ∈ G_K` has `g([π♭]) = [ε]^l[π♭]`. For `K/ℚ_p` unramified and `π = −p`,
 `E(u) = u + p`, `w = −1` and `A = 1`.
 
+For (d), (e) and (f), with `a = a(L)` and `V = L[1/p]`, which by 7.2 (e) is a crystalline representation of `G_{K'}`
+on which `Γ'` acts through `j(Γ') = G_{K'}`, continuously:
+
+- *Uniqueness.* Two Breuil–Kisin modules `N`, `N'` of `L` restricted to `Γ'` span the same `𝒪_ℰ`-module
+  `(𝒪̂_{ℰ^ur} ⊗ L)^{Γ'_∞}`. For `b` large, multiplying the Frobenius by `E^b` gives another étale `φ`-module on that
+  `𝒪_ℰ`-module (`E` is a unit of `𝒪_ℰ`, and `E^bφ` is semilinear for the same `φ`), in which both are `φ`-stable
+  `S`-lattices whose linearised Frobenius has cokernel killed by `E^{2b}`; §R07.4.12 (1) gives `N = N'`. By 5.8,
+  `N(L)` is one.
+- *Kisin's functor.* `c` is `φ`- and `G_{K'_∞}`-equivariant (§R07.4.16), so `N' = φ^{−1}(c(𝔐 ⊗ 1))` is an `S`-module,
+  as `φ^{−1}∘ι₁ = ι₀`, free on a `W(C♭)`-basis of `W(C♭) ⊗ L`, fixed by `Γ'_∞`, on which `φ ⊗ 1` has finite
+  `E`-height, as `φ^{−1}(ι₁(E(u))) = ι₀(E(u))`. Its `𝒪_ℰ`-span `D'` and `D = 𝒪_ℰ·N(L) = (𝒪̂_{ℰ^ur} ⊗ L)^{Γ'_∞}` (5.8)
+  are étale `φ`-modules inside `W(C♭) ⊗ L`, fixed by `Γ'_∞` and spanning it over `W(C♭)`. By Fontaine's equivalence
+  (§R07.4.5) each is `(𝒪̂_{ℰ^ur} ⊗ T)^{Γ'_∞}` for `T` its module of `φ`-fixed vectors, which lies in `L`, `φ` fixing
+  only `ℤ_p` in `W(C♭)`, and is `L`, as it spans `W(C♭) ⊗ L`; `Γ'_∞` acts on it as on `L`, the module being fixed
+  pointwise. So `D' = D`, `N'` is a Breuil–Kisin module of `L` restricted to `Γ'`, and `N' = N(L)` by uniqueness; the
+  same holds for every identification `c`. The two base changes follow from 5.8 (c), (i).
+- *Breuil–Kisin–Fargues modules.* `φ(M(L))` is finite free (5.8 (i)). By 5.8 (h), `E` being a unit multiple of `ξ`
+  (2.1), the linearised Frobenius of `M(L)` is an isomorphism after inverting `ξ`, so that of `φ(M(L))` is one after
+  inverting `φ(ξ)`, as §AI.2.2 asks. If that of `M(L)` is one after inverting `φ(ξ)` as well, its matrix and the
+  inverse lie over `A_inf[1/ξ] ∩ A_inf[1/φ(ξ)] = A_inf` (`ξ` is prime and does not divide `φ(ξ)`, 1.2 (b), (d)), so
+  `φ(M(L)) = M(L)`; the converse is clear. By 5.8 (f), (g), `φ(M(L))` and `L` span the same `W(C♭)`-module, so the
+  étale realisation of `φ(M(L))` is `L`.
+- *The lattice `Ξ`.* Let `Ξ` be the set of `y ∈ B_dR ⊗ L` on which the `B_dR`-linear extension of the restriction to
+  `L` of every form takes values in `B_dR⁺`. The restrictions to `L` of the forms are the `Γ'`-equivariant maps
+  `L → B_dR` (5.9 (a)). So, for a `B_dR`-basis `(p_i)` of `B_dR ⊗ L` made of `Γ'`-invariant elements, the extended
+  forms take values in `B_dR^{G_{K'}} = K'` on the `p_i` (1.6 (c)), every choice of these values occurs (it defines a
+  map whose restriction to `L` is equivariant), and `Ξ` is the `B_dR⁺`-span of the `p_i`. An invariant element
+  `Σ_i b_i p_i` has its `b_i` in `K'`, so `D_dR(V) = ⊕_i K'p_i` and `Ξ = B_dR⁺ ⊗_{K'} D_dR(V)`.
+- *The clauses of the frame theorem for Kisin's module*, for (e), with `N = φ^{−1}(c(𝔐 ⊗ 1))` and
+  `n_i = φ^{−1}(c(m_i ⊗ 1))` for an `𝔖`-basis `(m_i)` of `𝔐`. The identification `c` restricts to the comparison of
+  §R07.4.16 over `A_inf[1/μ]`; transported by `φ^{−1}`, it gives `A_inf[1/τ]·N = A_inf[1/τ] ⊗ L`. The comparison of
+  §R07.4.16 over `B_cris⁺` gives `B_cris⁺·φ(N) = B_cris⁺ ⊗_{K'_0} D_cris(V)` inside `B_cris ⊗ L`; a `K'_0`-basis of
+  `D_cris(V)` is a `B_cris`-basis of `B_cris ⊗ L` (PadicPeriodRings §4.3), hence a `B_dR`-basis of `B_dR ⊗ L` made of
+  invariant elements, so `Ξ` is the `B_dR⁺`-span of `D_cris(V)`, that is, of `φ(N)`. It is also the span of each
+  `φ^{n+1}(N)`, `n ≥ 0`, as the matrix of `φ` on the `n_i` is invertible over `S[1/E]` (§R07.4.15, §R07.4.16) and the
+  `φ^{n+1}(E)` are units of `B_dR⁺` (5.1 (b)). Hence `x = Σ_i a_i n_i`, `a_i ∈ A_inf[1/τ]`, lies in `M(L)` exactly when
+  every `φ^{n+1}(a_i)`, `n ≥ 0`, lies in `B_dR⁺`, that is, `φ^{n+1}(τ)` being `t` times a unit of `B_dR⁺`, when every
+  `a_i` lies in `A_inf` (1.2 (c)): so `M(L)` is free over `A_inf` on the `n_i`. By 4.1 (b) for `(Γ', j)`, with the jumps
+  `k_i ∈ [−a, a]` of `L` and a matrix `W` invertible over `B_dR⁺`, the columns of `W·diag(t^{k_i})` are the coordinates,
+  in a basis of `L`, of a `B_dR`-basis of invariant elements; so `Ξ` is their `B_dR⁺`-span, and
+  `t^a(B_dR⁺ ⊗ L) ⊆ Ξ ⊆ t^{−a}(B_dR⁺ ⊗ L)`. With 1.2 (c), applied at the maps `θ∘φ^{n+1}`, the definition of `M(L)`
+  gives `τ^a M(L) ⊆ A_inf ⊗ L` and `τ^a(A_inf ⊗ L) ⊆ M(L)`, hence the equality of the saturations. By the first
+  inclusion and `t^a(B_dR⁺ ⊗ L) ⊆ Ξ`, `E^a λ(x) ∈ B_dR⁺` for `x ∈ M(L)` and every form `λ`, so `φ^{−1}(E^a x) ∈ M(L)`
+  (`φ^{−1}(τ)` divides `τ`); and `E^a φ(x) ∈ M(L)`, as `φ(τ)` is `Eτ` times a unit (1.2 (b), 5.2 (a)) and
+  `φ(τ^a x) ∈ A_inf ⊗ L`. So `E^a M(L) ⊆ φ(M(L))` and `E^a φ(M(L)) ⊆ M(L)`, and the matrix `F` of `φ` on the `n_i`, over
+  `S[1/E]`, has `E^a F` and `E^a F^{−1}` over `A_inf ∩ S[1/E] = S` (the retraction of 2.2 (b)). None of this uses the
+  frame of 5.8.
+- *Forms of given type*, for (f). The restrictions of the forms to `L` are the elements of the `K'`-space
+  `D_dR(V^∨) = Hom_{G_{K'}}(V, B_dR)` (1.6 (c), 5.9 (a)), and a form has type `u` at `i` exactly when the projection of
+  its restriction to `D_i` lies in `Fil^{−u}` (5.7 (b)). `V` is de Rham (7.3 (d)), and so is `V^∨` (PadicHodgeTheory
+  §3.3). The comparison `gr D_dR ≅ D_HT` of PadicHodgeTheory §3.3 is `K'`-linear and commutes with `ζ`, so it
+  identifies `gr^{−u} D_i` with the `{−u}`-part, in the notation of 7.3, of the part of `ℂ_p ⊗ V^∨` on which `ζ` acts
+  as `θ([i])`; over a finite Galois extension of `K'` containing the `γ(O)`, that part is the sum of the `W_γ^∨` of
+  7.3 over the `γ : O → ℂ_p` with `γ(ζ) = θ([i])`, and 7.3 (a), with Galois descent from that extension to `K'`, gives
+  `dim_{K'} gr^{−u} D_i = Σ_{γ(ζ)=θ([i])} jump_γ(L, u)`. Forms whose restrictions lie in `Fil^{−u} D_i` and lift a
+  `K'`-basis of `gr^{−u} D_i` are forms `ν_l` as in 5.7 (c), as many as that multiplicity. For `n ∉ J_i` the jump
+  multiplicity of `n` at `i` is `0`, `J_i` containing the jumps of `L` at the `γ` with `γ(ζ) = θ([i])`.
+- *Examples.* For `L = ℤ_p(1)` the forms take values in `K't` on `1 ⊗ e`, so `b ⊗ e`, `b ∈ A_inf[1/τ]`, lies in
+  `M(L)` exactly when every `φ^{n+1}(b)`, `n ≥ 0`, has at most a simple pole at the kernel of `θ`, and 1.2 (c) gives
+  `M(L) = τ^{−1}A_inf·(1 ⊗ e)`; its linearised Frobenius is multiplication by `ξ^{−1}`. For `L = ℤ_p` with trivial
+  action the forms take values in `K'` on `1 ⊗ 1`, and 1.2 (c) gives `M(L) = A_inf·(1 ⊗ 1) = φ(M(L))`.
+
 Let `π` be a uniformiser of `K`, `e` and `f` the ramification index and residue degree of `K`, so that `k = 𝔽_{p^f}`,
 `π♭ ∈ O♭` an element with `(π♭)^♯ = π`, and `E(u) ∈ W(k)[u]` the Eisenstein polynomial of `π`. Let
 `𝔖 = W(k)⟦u⟧ → A_inf`, `u ↦ [π♭]`, be the embedding of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1, which
@@ -1978,21 +2220,58 @@ commutes with `φ` and has `θ(u) = π`.
 `Λ⟦X⟧ → A_inf` with `X ↦ z = [π♭]`.
 
 (b) There are units `A(X)`, `c(X)` of `Λ⟦X⟧` with `X^e A(X) + p = c(X)·E(X)`, and `A(π) = −p/π^e`. With `ϖ♭ = π♭` and
-these `f`, `e`, `A`, the embedding is a chart; its ring `S` is the image of `𝔖`, and its element `E = z^e A(z) + p` is
-a unit multiple of the image of `E(u)`.
+these `f`, `e`, `A`, the Kummer frame `(K, π, π♭)` is a chart (2.1), whose element `E = z^e A(z) + p` is `c(z)` times
+the image of `E(u)`.
 
 (c) An element of `G_p` fixes this chart exactly when it lies in `G_K`. With `Γ' = G_K` the chart is a Kummer chart
 for `G_K`, `j` being the inclusion, every element of `G_K` fixes it, `ef = [G_p : G_K]`, and `G_K` contains a
 Frobenius for `p^f`; it is unramified when `K/ℚ_p` is unramified and `π = −p`. So, with `π = −p` when `K/ℚ_p` is
 unramified, it has all the properties of 2.4 (b) for `Γ = G_K`.
 
-The relation is one of special case: a Kummer chart for `G_K` need not be of this form, the definition of 2.1 asking
-only for the properties listed there, and the chart of 2.4 (b) is not required to be this one. Over this chart, the
-frame theorems of 5.4 and 5.8 are not identified with Kisin's theorem (FiniteFlatGroupsAndIntegralPadicHodgeTheory
-§R07.4.16), nor `N(L)` with the Breuil–Kisin module of `L` (5.6).
+By 2.1 every chart is of this form for its own field `K'`. A Kummer chart for `G_K` is the Kummer frame of a field
+`K' ⊇ K` with `[K' : K]` prime to `p`, and `K' = K` need not hold; the chart of 2.4 (b) is not required to be the one
+of (b). Over every Kummer chart, `N(L)` is a Breuil–Kisin module of `L` restricted to `Γ'` (5.6, 5.8); (d) shows that
+it is the only one and relates it to Kisin's functor and to Breuil–Kisin–Fargues modules; (e) proves (c) and (f)–(i)
+of 5.8 for the module of Kisin's functor from its comparisons, without the frame; and (f) derives 5.7 (c), (d) from
+the comparison `gr D_dR ≅ D_HT`.
 
-*Needs:* 1.2, 2.1, 2.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1 (The Breuil–Kisin coefficient rings
-`𝔖, 𝒪_ℰ, 𝔖^ur, 𝒪` and `S`)
+(d) (*Breuil–Kisin modules*) Let `k` be a Kummer chart for a group `(Γ, j)` over `G_p`, with field `K'`, uniformiser
+`π = θ(z)` and roots `ϖ♭` (2.1), and `L` a jump lattice over `k` (5.6). Then `N(L)` is the only Breuil–Kisin module
+of `L` restricted to `Γ'` (5.6). By 7.2 (e), `Γ'` acts on `L` through `j(Γ') = G_{K'}`, continuously, and `L` is a
+lattice in a crystalline representation of `G_{K'}`. Let `𝔐` be its Breuil–Kisin module given by
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.16 for the Kummer frame `(K', π, ϖ♭)`, with a `φ`- and
+`G_{K'_∞}`-equivariant identification `c : 𝔐 ⊗_{𝔖,ι₁} W(C♭) ≅ L ⊗ W(C♭)` as there, where `ι₁ = φ∘ι₀` and
+`ι₀ : u ↦ z` is the embedding of 2.1. Then `c(𝔐 ⊗ 1) = φ(N(L))`, whichever such `c` is chosen: the map
+`m ↦ φ^{−1}(c(m ⊗ 1))`, `φ^{−1}` acting on `W(C♭)`, is a bijection from `𝔐` onto `N(L)`, semilinear along
+`ι₀ : 𝔖 ≅ S` and compatible with the Frobenii. Hence `M(L) = 𝔐 ⊗_{𝔖,ι₀} A_inf` and
+`φ(M(L)) = 𝔐 ⊗_{𝔖,ι₁} A_inf` inside `W(C♭) ⊗ L`. The module `φ(M(L))` is a Breuil–Kisin–Fargues module in the
+convention of AInfCohomology §AI.2.2, with étale realisation `L` and de Rham lattice
+`B_dR⁺ ⊗_{K'} D_dR(L[1/p])`; `M(L)` is one in that convention exactly when `φ(M(L)) = M(L)`, as for `L = ℤ_p`. For
+`L = ℤ_p(1)` with basis `e`, `M(L) = τ^{−1}A_inf·(1 ⊗ e)` and `φ(M(L)) = μ^{−1}A_inf·(1 ⊗ e)`, the lattice of the
+Checks of §R07.4.16.
+
+(e) (*the clauses of the frame theorem for Kisin's module*) In the situation of (d), let `c` be the identification
+for which §R07.4.16 states its comparisons, `N = φ^{−1}(c(𝔐 ⊗ 1))` and `a = a(L)`. The comparisons of §R07.4.16 over
+`A_inf[1/μ]` and over `B_cris⁺`, with the definition of `M(L)` by forms (5.6) and no clause of 5.8, give: an `S`-basis
+of `N` is an `A_inf`-basis of `M(L)`, so that `M(L) = 𝔐 ⊗_{𝔖,ι₀} A_inf`; `τ^a M(L) ⊆ A_inf ⊗ L` and
+`τ^a (A_inf ⊗ L) ⊆ M(L)`; `E^a φ(N) ⊆ N` and `E^a N ⊆ S·φ(N)`; and the `B_dR⁺`-span of `φ(N)` is
+`B_dR⁺ ⊗_{K'_0} D_cris(L[1/p])`. These are 5.8 (c), (f), (g), (h) and (i), apart from its clause on `(φ^l M(L))^𝒦`,
+with `N` in place of `N(L)`; 5.8 (f) and (g) do not involve `N`. The equality `N = N(L)` is (d), and it rests on the
+first statement of 5.8.
+
+(f) (*forms of given type*) Let `L` be a jump lattice over a Kummer chart, `V = L[1/p]`, and `D_i` the part of
+`D_dR(V^∨)` on which `ζ` acts as `θ([i])`, for a letter `i`. The projections to `D_i` of the restrictions to `L` of the
+forms of type `u` at `i` are the elements of `Fil^{−u} D_i`, and `dim_{K'} gr^{−u} D_i` is the jump multiplicity of `u`
+at `i`. So 5.7 (c) holds with equality in the bound, and 5.7 (d) follows.
+
+*Needs:* 1.2, 1.6, 2.1, 2.2, 2.4, 4.1, 5.1, 5.2, 5.6, 5.7, 5.8, 5.9, 7.2, 7.3;
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1 (The Breuil–Kisin coefficient rings `𝔖, 𝒪_ℰ, 𝔖^ur, 𝒪` and `S`),
+§R07.4.5 (Étale `φ`-modules over `𝒪_ℰ` and representations of `G_{K∞}`), §R07.4.12 (`𝔖`-lattices of finite `E`-height:
+uniqueness, existence and all `G_{K∞}`-stable lattices), §R07.4.15 (Breuil–Kisin modules with torsion and their
+structure), §R07.4.16 (Kisin's functor on crystalline lattices of all weights); AInfCohomology §AI.2.2
+(Breuil–Kisin–Fargues modules and lattice pairs); PadicPeriodRings §4.1 (Period carriers and their structure maps), §4.2
+(The general-base invariant functors), §4.3 (Fixed fields, regularity and the fundamental period identity);
+PadicHodgeTheory §3.3 (Fontaine's functors and Hodge–Tate descent)
 
 ## What the library already provides
 
@@ -2000,6 +2279,8 @@ frame theorems of 5.4 and 5.8 are not identified with Kisin's theorem (FiniteFla
 - The de Rham carriers used throughout: Mathlib `BDeRhamPlus` and `BDeRham`, the completion of
   `W(O♭)[1/p]` along the kernel of `θ` and its localization. Their canonical structures are developed by
   PadicPeriodRings §§1.5, 4.1; the presentations and additional results of 1.4–1.5 are theorems on these carriers.
+- The different and its exponent (5.1 (a)): Mathlib `differentIdeal` and `conductor_mul_differentIdeal`; Tau Ceti's
+  `TauCeti.differentExponent` and `TauCeti.differentExponent_le_ramificationIndex_sub_one_add_natCastValuation`.
 
 On Tau Ceti's main branch, later than the revision pinned here:
 
@@ -2020,6 +2301,8 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - Ax–Sen–Tate: the elements of `ℂ_p` fixed by a closed subgroup `H ⊆ G_p` form the closure of the fixed field of `H` in `ℚ̄_p`, and those
   fixed by `G_K`, `K/ℚ_p` finite, are the elements of `K`; hence an element fixed by an open subgroup, or by `j(Γ)` for a group over `G_p`,
   is algebraic, and lies in `K_Γ` in the second case: PadicPeriodRings §1.2 (used in 1.6, 2.2 (f), 3.4 (a), 5.7, 7.3).
+- Tate's bounded normalised traces and his computation of `H⁰(G_K, ℂ_p(i))`: PadicPeriodRings §§1.3, 1.4 (used in
+  1.6).
 - The continuous action of `G_p` on `ℂ_p` by isometric automorphisms: PadicPeriodRings §1.1 (used in 1.1, 7.2).
 - Corestriction and Shapiro's lemma for continuous cohomology of profinite groups: ProfiniteCohomology §§6.2, 7.2 (used in
   4.1 (d)).
@@ -2027,25 +2310,34 @@ On Tau Ceti's main branch, later than the revision pinned here:
   with `θ`, the Galois action and the canonical topology: PadicPeriodRings §§1.5, 4.1 (used from 1.3 onward).
 - Fontaine's divided-power envelope and the rings `A_cris`, `B_cris⁺`, `B_cris` with `φ`, the estimate
   `φ(ξ) ∈ (p, ξ^p)`, the period `log[ε]` and the injective map to `B_dR`; the functor `D_cris`; the fixed fields
-  `B_cris^{G_K} = K_0`, regularity, the crystalline predicate and the fundamental exact sequence: PadicPeriodRings
-  §§3, 4.1–4.3 (used in 7.1, 7.2, 7.4).
+  `B_cris^{G_K} = K_0` and `Frac(B_cris)^{G_K} = K_0`, regularity, the crystalline predicate and the fundamental exact
+  sequence: PadicPeriodRings §§3, 4.1–4.3 (used in 1.5, 2.5, 3.1, 3.2, 7.1, 7.2, 7.4, 7.6); the companion sequence
+  `0 → ℚ_p → B_cris ⊕ B_dR⁺ → B_cris ⊕ B_dR → 0`: NoncommutativeAndEquivariantIwasawa §F.6 (used in 1.5).
 - Colmez's rings `A_max`, `B_max⁺`, `B_max`, with their actions, Frobenius and the maps from `A_cris` and into
-  Mathlib's de Rham rings: PadicPeriodRings §4.1 (used from 1.3 onward). The lift of `ℚ̄_p` to `B_dR⁺` is
-  supplied by PadicHodgeTheory §0.3.
-- Semilinear descent, Hodge–Tate representations and their fixed spaces, semistable representations, `D_pst` and
-  Fontaine's recipe for the Weil–Deligne representation: PadicHodgeTheory §§0.1, 3.3, 3.5, 5.3 (used in 7.3, 7.4).
+  Mathlib's de Rham rings, `φ(B_max) ⊆ B_cris ⊆ B_max` and the injectivity of Frobenius on `B_max`: PadicPeriodRings
+  §4.1 (used from 1.3 onward). The lift of `ℚ̄_p` to `B_dR⁺` is supplied by PadicHodgeTheory §0.3.
+- Semilinear descent, Hodge–Tate representations and their fixed spaces, the de Rham comparison `gr D_dR ≅ D_HT`,
+  semistable representations, `D_pst` and Fontaine's recipe for the Weil–Deligne representation: PadicHodgeTheory
+  §§0.1, 3.3, 3.5, 5.3 (used in 7.3, 7.4, 7.6).
 - Labelled Hodge–Tate weights and their labels: FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1, R07.P7.2 (used
-  in 7.3); descent of `ℚ̄_p`-representations to a finite coefficient field: ArithmeticGaloisRepresentations §1.5 (used
-  in 7.2, 7.3).
+  in 7.3); descent of `ℚ̄_p`-representations to a finite coefficient field: ArithmeticGaloisRepresentations §1.5
+  (used in 7.2, 7.3).
 - The Bloch–Kato condition `H¹_f` on `V` and on a lattice, and its dimension: SelmerIwasawaCohomology §4.9;
   PadicHodgeRegulators §§1.1, 1.5 (used in 7.5).
-- The Breuil–Kisin embedding `𝔖 = W(k)⟦u⟧ → A_inf`, `u ↦ [π♭]`: FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1
+- The Kummer frames, with the embedding `𝔖 = W(k)⟦u⟧ → A_inf`, `u ↦ [π♭]`, and the rings `𝒪_ℰ`, `𝒪̂_{ℰ^ur}`:
+  FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1 (used in 2.1, 5.6, 7.6).
+- Kisin modules of finite `E`-height, and Fontaine's equivalence for the étale `φ`-modules of the Kummer tower:
+  FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.2, R07.4.5 (used in 5.6, 5.8, 7.6); the uniqueness of an
+  `𝔖`-lattice of finite `E`-height in an étale `φ`-module: §R07.4.12 (used in 7.6).
+- Kisin's functor on crystalline lattices of all weights, with its identification through `ι₁ = φ∘ι₀` and its
+  comparisons over `A_inf[1/μ]` and `B_cris⁺`: FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.15, R07.4.16 (used
+  in 7.6); Breuil–Kisin–Fargues modules, their étale realisation and their lattice pairs: AInfCohomology §AI.2.2
   (used in 7.6).
 
 ## Downstream consumers
 
 - SelmerBoundsForAnticyclotomicTwists uses the rank of the crystalline cocycles (4.2), the Artin–Schreier sequence (4.3)
-  and the frame theorem for value-field modules with its stability under normalising elements (5.8, 5.9) for the local
+  and the frame theorem for Breuil–Kisin modules with its stability under normalising elements (5.8, 5.9) for the local
   loss and the lifting of crystalline extension classes in large weight.
 - GaloisRepresentationsOfUnitaryEigenforms uses the closure properties, jumps and linear Frobenius (3.2–3.7), the
   characters of 4.4, the twists of 4.5 and the limit theorems of Layer 6 for the local behaviour above `ℓ` of the Galois
@@ -2054,8 +2346,8 @@ On Tau Ceti's main branch, later than the revision pinned here:
   for the `ℓ`-adic avatars of algebraic Hecke characters at places above `ℓ` where the infinity type vanishes.
 - PadicComparisonForFunctorCohomology uses the period rings of Layer 1, the module `W(C♭)` of 4.3, and the crystalline
   representations and linear Frobenius of 3.1 and 3.7.
-- AbelianSchemesWithThetaStructuresAndTheirCohomology uses 3.1 and 3.7 for the Galois representations cut out of
-  cohomology by an eigensystem.
+- AbelianSchemesWithThetaStructuresAndTheirCohomology uses 3.1, 3.7 and the comparison criterion 7.2 (g) for the Galois
+  representations cut out of cohomology by an eigensystem.
 - CongruencesOfTwistedThetaLifts uses 4.2 (c) for the cocycles of Tate twists.
 - For each of these roadmaps, Layer 7 states "crystalline", the period rings, the Hodge–Tate jumps, the linear
   Frobenius and the crystalline cocycles in the terms of the general roadmaps.
@@ -2064,22 +2356,27 @@ On Tau Ceti's main branch, later than the revision pinned here:
 
 ### Owned here
 
-- the construction over `ℂ_p` of `A_max`, `B⁺`, `B_max`, `B_dR⁺` and `B_dR` from `A_inf`, the structure of `A_inf` and of
-  these rings, the period `t`, the fundamental exact sequence for `B_max`, Tate's vanishing of `H⁰(U, ℂ_p(i))`,
-  Hodge–Tate elimination and the invariants of `B_dR` (Layer 1); the rings themselves are the Witt vectors `W(O♭)` of
-  Mathlib's `PreTilt` (1.1), Mathlib's `BDeRhamPlus` and `BDeRham` of `O_C`, and the rings `A_max`, `B_max⁺`, `B_max`
-  supplied by PadicPeriodRings §4.1 (7.1);
-- charts and Kummer charts in `A_inf`, the ring `S_B`, and ratios of periods (Layer 2);
+- the presentations over `ℂ_p` that the route uses of the supplied rings (`A_max` as the `p`-adic completion of
+  `A_inf[X]/(pX − ξ)` and `B_max = B⁺[1/μ]` in 1.3, `B_dR⁺` as a completion of `B⁺` in 1.4 (d), `B_dR` as its
+  fraction field in 1.5 (b)), the structure of `A_inf` and of these rings, the period `t`, the fundamental exact
+  sequence for `B_max` and Tate's vanishing of `H⁰(U, ℂ_p(i))` in the forms used here (both derived from the general
+  roadmaps), Hodge–Tate elimination and the invariants of `B_dR` (Layer 1). These rings are not constructed here:
+  they are the Witt vectors `W(O♭)` of Mathlib's `PreTilt` (1.1), Mathlib's `BDeRhamPlus` and `BDeRham` of `O_C`,
+  and the rings `A_max`, `B_max⁺`, `B_max` of PadicPeriodRings §4.1 (1.3, 7.1);
+- the presentation of Kummer frames as charts in `A_inf`, Kummer charts of a group over `G_p`, the ring `S_B`,
+  and ratios of periods (Layer 2);
 - `B_max`-admissibility, crystalline and potentially crystalline representations, Hodge–Tate jumps, the linear Frobenius,
   and their properties (Layer 3);
 - crystalline cocycles and their rank, the Artin–Schreier sequence over the tilt, characters trivial on inertia near `1`,
   and twists by characters in local form (Layer 4);
-- period matrices, frames, the radius lemma, jump lattices and value-field modules of Kummer charts (Layer 5);
+- period matrices, frames, the radius lemma, jump lattices, and the frame theorem for the Breuil–Kisin modules of jump
+  lattices over Kummer charts with their description by forms (Layer 5);
 - the uniform period bound and the passage of crystallinity, jumps and killing polynomials to limits of traces (Layer
   6);
 - the comparison of these objects with those of the general roadmaps: `B_max` with `B_cris` and `B_dR⁺` with Mathlib's
-  `BDeRhamPlus`, crystalline representations, Hodge–Tate jumps, the linear Frobenius, crystalline cocycles and Kummer
-  charts (Layer 7).
+  `BDeRhamPlus`, crystalline representations, Hodge–Tate jumps, the linear Frobenius, crystalline cocycles, Kummer
+  charts, and the Breuil–Kisin modules of jump lattices with Kisin's functor, with the clauses of the frame theorem
+  that it gives (Layer 7).
 
 ### Not owned here
 
@@ -2091,11 +2388,17 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - the comparison of the route's cohomology with `B_max`-crystalline representations: PadicComparisonForFunctorCohomology
   §§5.5, 7.6;
 - Ax–Sen–Tate (PadicPeriodRings §1.2);
-- Fontaine's rings and functors, `D_pst` and its Weil–Deligne representation, the Bloch–Kato conditions, labelled
-  Hodge–Tate weights and the Breuil–Kisin embedding, which Layer 7 takes from the general roadmaps listed in "Results
-  taken from other roadmaps"; and Breuil–Kisin modules and Kisin's functor
-  (FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.2, R07.4.16), with which no section of this roadmap compares
-  `N(L)`.
+- Colmez's rings `A_max`, `B_max⁺` and `B_max`, with their Frobenius, Galois action, `θ`, topology and the maps from
+  `A_cris` and into `B_dR` (PadicPeriodRings §4.1), which 1.3 uses from Layer 1 on and Layer 7 compares with
+  Fontaine's rings;
+- Fontaine's rings and functors, `D_pst` and its Weil–Deligne representation, the Bloch–Kato conditions and their
+  dimension formula, Tate's theorem, labelled Hodge–Tate weights and the Breuil–Kisin embedding, which this roadmap
+  takes from the general roadmaps listed in "Results taken from other roadmaps";
+- Kummer frames, Kisin modules of finite `E`-height, the étale `φ`-modules of the Kummer tower, the uniqueness of
+  lattices of finite `E`-height and Kisin's functor (FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.1, R07.4.2,
+  R07.4.5, R07.4.12, R07.4.16), and Breuil–Kisin–Fargues modules (AInfCohomology §AI.2.2). The module `N(L)` of a jump
+  lattice is a Breuil–Kisin module (5.6, proved in 5.8); 7.6 (d) proves that it is the only one and compares it with
+  Kisin's functor.
 
 ## References
 

@@ -25,6 +25,12 @@ all losses). The gains come from Plancherel's formula on quadrics: a frequency, 
 vector, one that is long from both points, each save a power. Positions are cut into shells by their height, and the
 gain of a deep vector pays for the loss on the high shells.
 
+In standard terms (Conventions, 2.1, 2.2, 3.2), over a field the frame and the floor groups are the Bessel datum of a
+relevant pair and subgroups of the parabolic subgroups of its isotropic flag, the spaces `V_l` of the floors belong to
+one Witt tower, the measure of the group is written in the Bruhat coordinates of the floors, and a Bessel function is a
+function in the space induced from the character of the Bessel unipotent group, attached to no representation. Sizes,
+gauges, place data, depth and shells are notions particular to this proof.
+
 The roadmap covers the folder `New/Spanning/Frames` of `[ShortProof]` (22 files) in Layers 1 to 7, and in Layer 8, a
 supplement independent of the others, the folder `New/Appendix/DiscreteSeries` (9 files): steep parameters and
 lower bounds for periods of discrete series coefficients with a large gap by Laplace's method. It builds on
@@ -44,7 +50,9 @@ is the supplement on discrete series.
 ## Conventions and notation
 
 **Roadmaps and sources.** A roadmap name of the family `ShortGRH` refers to that roadmap; every other roadmap name
-refers to the roadmap of that name in the family `RiemannHypothesisForDirichletLFunctions`, unless an area is named.
+refers to the roadmap of that name in the family `RiemannHypothesisForDirichletLFunctions` when that family has one,
+and otherwise to the general roadmap of the library of that name (`GanGrossPrasadUnitaryGroups`,
+`AutomorphicFormsOnReductiveGroups`, `AnalyticNumberTheoryPartII`), unless an area is named.
 Citations are by section number, `Name §k.n`; bare numbers are sections of this roadmap. `ShortGRH background (…)` names
 a result that the family uses and that no roadmap section states; it is given in the form used, with the file and
 declaration of `[ShortProof]` that proves it. `[ShortProof]` is the formal proof that the family follows; the pointer
@@ -76,6 +84,22 @@ entries of `g` just above the diagonal on the frame. `Y^(l)` is the quotient of 
 l`, by
 the span of these `e_b`.
 
+**In standard terms.** Over a quadratic étale algebra over a field of characteristic different from `2` (the place `ℂ`
+over `ℝ`, and the rings `E_T` of 7.1 factor by factor, the factors being the algebras `E ⊗_{E⁺} E⁺_v` over `E⁺_v`,
+`v` a place of the totally real subfield `E⁺` below `T`) these are the standard subgroups attached to the isotropic
+flag of the frame. For `l ≤ ϱ`, `V_l` is the orthogonal complement of the hyperbolic planes `⟨e_a, e*_a⟩`, `a < l`,
+so that the `V_l` belong to one Witt tower, and `G^(l)` is the unitary group of `V_l`, acting trivially on these
+planes; `U_(<l)` is the unipotent radical of the stabiliser of the flag `⟨e₀⟩ ⊂ ⋯ ⊂ ⟨e₀, …, e_{l−1}⟩`; and, for
+`l < ϱ`, `N_l` is the unipotent radical of the stabiliser in `G^(l)` of the isotropic line `⟨e_l⟩`, a Heisenberg
+group (2.1 (b)). When `⟨z, z⟩` is a unit, the basis `e_a`, `e*_a`, `z` frames the relevant pair formed by the whole
+space and the orthogonal complement of the `e_a`, `e*_a` and `z`, in the sense of GanGrossPrasadUnitaryGroups §1.1,
+and the frame `f` keeps its isotropic vectors and the generator `z` of its line; `𝖴` is the unipotent radical of the
+flag parabolic subgroup of GanGrossPrasadUnitaryGroups §1.2, `H` is the unitary group of that orthogonal complement,
+`R^(ϱ+1) = 𝖴H` is the Bessel subgroup (HolomorphicDiscreteSeriesOfUnitaryGroups §2.3 (d)), and on `𝖴` the sum `σ₀`
+is the additive map `b` of GanGrossPrasadUnitaryGroups §1.2 for the form `(x, y) ↦ ⟨y, x⟩`, which is linear in the
+first variable; at `ℂ` this is the match of SecondMomentsOfPoincareSeries §3.1 (*Relation to the library*). The
+matrix conditions above present these groups in the basis that the estimates use.
+
 **Measures.** Integrals of nonnegative functions take values in `[0, ∞]`. `μ ∗ ν` is the convolution of measures on
 `G`, the image of `μ × ν` under multiplication. A family of measures `(μ_β)` disintegrates a measure `μ` along a map `q`
 if
@@ -91,7 +115,7 @@ if
 | `A_(i)`, size, `L` | numbers of size `i`, the scale | 1.1 |
 | `w_p`, head | Weyl element of a sequence of units, adapted sequence | 1.2 |
 | `A, τ, δ, ψ, c_P, O` | a place: ring, trace-one element, skew unit, character, Plancherel constant; integers | 2.1 |
-| `ν(v, β), η_l` | Heisenberg element and measure | 2.1 |
+| `ν(v, β), η_l` | Heisenberg element (an Eichler transformation), Haar measure of `N_l` | 2.1 |
 | `F, M, K, θ_l, μ_H, 𝖬, 𝗆_j, θ_{≥l}` | place datum, level, box, floor measures, measure of `H`, of the group, of the floors below `j`, from `l` on | 2.2 |
 | near, stable, `𝔡_a`, depth, `p, X′, s, r_l` | nearness, stability, product sets, depth, block rank, free part, volume exponent, Heisenberg rank | 2.2 |
 | `Γ, Λ`, position ball | gauge, its loss, close positions | 2.3 |
@@ -181,6 +205,19 @@ with a lift of its class in `Y^(l)` read at `g′`. The vector `e_a` has a short
 `ρ` if some dual `ζ` of `e_a` (a vector orthogonal below `a` with `⟨e_a, ζ⟩ = 1`) has length at most `L^i` at `g` and,
 read at `g`, agrees modulo `ρ` up to size `i` with a lift of its class in `Y^(a)` read at `g′`.
 
+**In standard terms.** In the two cases of 1.1, `y` has length at most `L^i` at `g` exactly when the coordinates of
+`g⁻¹y` have absolute value at most `L^i` (at a real place), and exactly when `y` lies in the lattice `α^{−i}·gO^r`,
+`O^r` the lattice of the integral vectors (at the finite places); there the lengths at `g` depend on `g` only through
+the lattice `gO^r`, and the induced length on `Y^(l)` is read on the image of the vectors of that lattice orthogonal
+below `l`. The Weyl element `w_p` of (c) is that of HolomorphicDiscreteSeriesOfUnitaryGroups §2.1 (e), `p` is the
+coordinate of the big cell of its §2.4, and the products `p₀⋯p_{l−1}` are the leading minors of the matrix
+`(⟨f_a, w_p f_b⟩)_{a,b}` (its §2.2 (c)); a head asks that these minors have inverses of size `1`. The comparison in
+statement (d) is not the relative position of the lattices `gO^r` and `g′O^r` by elementary divisors, in the sense of
+HermitianFormsAndLattices §4.7: it is read on each quotient `Y^(l)` and carries the modulus `ρ`, and with `ρ = M` it
+bounds the denominators of `(x − 1)/M` (1.3 (c)), as 3.1 (d) and 5.3 (c) use. These denominators are not determined
+by the elementary divisors of `x`: for a lattice datum (5.1) every `x ∈ K` has trivial elementary divisors, while
+`(x − 1)/M` is integral exactly on `K(M)`.
+
 *Needs:* 1.1; SecondMomentsOfPoincareSeries §3.1.
 
 [ShortProof], `New/Spanning/Frames/Lengths.lean` (`New.Floors.weylRatio`, `New.Floors.coe_weylRatio`,
@@ -264,15 +301,15 @@ multiplicative measurable modulus `|·| : A → [0, ∞]`, a continuous additive
 
 
 
-A finite place is a place `A` that is a finite product of non-archimedean local fields, in the following form: `A` has
-a compact open subring `O` (the integers) of volume `1` that is stable under conjugation, is locally a valuation ring
-(for `a, b ∈ A` some idempotent `e ∈ O` makes `a` and `b` multiples by `O` of `(1 − e)a + eb`), contains an element
-that is invertible in `A` and topologically nilpotent, and contains some `c` with `c̄c = −1` and a skew `i` with
-`i² = −1`; moreover `O` contains `τ`, `δ` and `δ⁻¹`, is self-dual for `ψ` (`ψ(ra) = 1` for all `r ∈ O` exactly when
-`a ∈ O`), has skew part of measure `1`, `c_P = 1`, and the modulus is given by the generalised index: for a unit `x`,
-`|x|` is
-the factor by which multiplication by `x` scales the volume (so `|x|⁻¹ = [O : xO]` for a unit `x ∈ O`), and
-`|x| = ∞` for a non-unit.
+A finite place is a place `A` with the following structure (the instance in view is the ring `E_T` of 7.1, a finite
+product of non-archimedean local fields; the conditions do not include that the units of `A` are open, which 6.3
+assumes where it is needed): `A` has a compact open subring `O` (the integers) of volume `1` that is
+stable under conjugation, is locally a valuation ring (for `a, b ∈ A` some idempotent `e ∈ O` makes `a` and `b`
+multiples by `O` of `(1 − e)a + eb`), contains an element that is invertible in `A` and topologically nilpotent, and
+contains some `c` with `c̄c = −1` and a skew `i` with `i² = −1`; moreover `O` contains `τ`, `δ` and `δ⁻¹`, is
+self-dual for `ψ` (`ψ(ra) = 1` for all `r ∈ O` exactly when `a ∈ O`), has skew part of measure `1`, `c_P = 1`, and the
+modulus is given by the generalised index: for a unit `x`, `|x|` is the factor by which multiplication by `x` scales
+the volume (so `|x|⁻¹ = [O : xO]` for a unit `x ∈ O`), and `|x| = ∞` for a non-unit.
 
 (b) Let `G` be the unitary group of the split form of a shape over a place `A` (Conventions), with basis `e_a`, the
 middle block, `e*_a` (`a < ϱ`) and frame `f = (e_0, …, e_{ϱ−1}, z)`. `V_l` is the span of the basis vectors of floor at
@@ -291,6 +328,23 @@ measures indexed by the skew
 elements disintegrates a measure `μ` along the form if `∫ f dl_β` is finite and continuous in `β` for every continuous
 `f ≥ 0` of compact support, and `∫ f(⟨y, y⟩, y) dμ(y) = ∬ f(δ⁻¹β, y) dl_β(y) dβ` for measurable `f ≥ 0`; the quadric
 of `c` carries `l_{δc}`, and the continuity makes the family unique at every `β`.
+
+**In standard terms.** The places in view are `ℂ` (4.1) and the rings `E_T` of 7.1, and the statements for a place are
+applied to these two standard objects only. By the first condition of (a) with `n = 1`, on the units the modulus is the
+module of `A`: `vol(uS) = |u|·vol(S)`, that is `|u| = MeasureTheory.distribHaarChar A u` (Mathlib) for the group of
+units acting by multiplication. In both instances `c_P` (`π²` at `ℂ`; `1` at a finite place, whose volume is self-dual
+for `ψ`) is the constant of Plancherel's theorem for the transform `f ↦ (z ↦ ∫ f(v)ψ(v̄z) dv)`, so that Plancherel's
+inequality at a place (HolomorphicDiscreteSeriesOfUnitaryGroups §3.4 (a)) holds there with equality. The elements
+`ν(v, β)` of (b) are the Eichler transformations of HolomorphicDiscreteSeriesOfUnitaryGroups §2.3, and `η_l` is
+invariant under left and right translation by `N_l` (its §3.5 (a)): a Haar measure of the Heisenberg group `N_l`. A
+hyperbolic basis presents `V_ϱ` as the orthogonal sum of `m + 1` hyperbolic planes (HermitianFormsAndLattices §1.2)
+and of the unit form on `ι`; over a field this is a Witt decomposition exactly when that unit form is anisotropic, as
+it is at `ℂ` (4.1 (a)) and as it need not be at a factor of `E_T`. The quadric measures are the fibre measures of the
+form `y ↦ ⟨y, y⟩` on `V_b`. Those of HermitianFormsAndLattices §6.1 (f) live on the vectors `y` that span a free
+line, that is `y ≠ 0` when the algebra is a field, where this map is a submersion, over one local field of
+characteristic zero and over the real places of a global space; the definition of the quadric measures asks for them
+at every level, the isotropic cone `⟨y, y⟩ = ⟨e_b, e_b⟩ = 0` of the floors `b < ϱ` included, with continuity in the
+level for test functions that do not vanish at `0`, and at every place of (a), the products `E_T` included.
 
 *Needs:* SecondMomentsOfPoincareSeries §3.1, §4.1; HolomorphicDiscreteSeriesOfUnitaryGroups §§2.3, 3.4, 3.5 (for the
 floor groups of the Conventions over a place: every element of `N_a` is some `ν(v, β)`, and `u ↦ ue*_a` maps `N_a`
@@ -348,6 +402,19 @@ length `j` at `(x, xy)` is `∏_{a<j} depth_a(x, y)^{−s}`. The floor modulus i
 number `B`, "the mass of `c` on floor `j` is at most `B`" means that for every `g` the integral of `c(σg)` for `θ_j`,
 over the
 `σ` with `σg` near at `j + 1`, is at most `B`.
+
+**In standard terms.** For `l < ϱ`, `η_l∗θ_l` is carried by the sets `N_l w_l(c)⁻¹N_l`, `c` a unit, which together
+with `G^(l+1)` make up the big cell of the Bruhat decomposition of `G^(l)` for the stabiliser of the isotropic line
+`⟨e_l⟩` (over a field, as in the Conventions): its Levi subgroup is the product of the diagonal torus of the plane
+`⟨e_l, e*_l⟩` and of `G^(l+1)`, and the `w_l(c)` are one Weyl element times that torus. So `𝖬` is a measure on `G`
+written in the Bruhat coordinates of the floors, and 4.1 (c) and 5.1 (d) prove that it is a multiple of Haar measure at
+`ℂ` and a Haar measure for large lattice data. For large lattice data, `l < ϱ` and an integral unit `g` with `ḡ = g`,
+the floor modulus `|g|^{r_l+1/2}` is the volume of `N_l ∩ K(g)` for `η_l` (5.1 (d)). At the finite places the depth is
+not an invariant of the relative position of the lattices `xO^r` and `xyO^r` by elementary divisors, in the sense of
+HermitianFormsAndLattices §4.7: it depends on `x` and not only on `y`, it is read on the quotient `Y^(a)` of the flag,
+one number for each `e_a`, and it sees the congruence modulo `M` of close pairs; 3.1 (d) and 5.3 (c) use that
+congruence, and 3.1 (a)–(c) integrate the depth over `x` and over the translates of the second point along the
+Heisenberg groups.
 
 *Needs:* 1.2, 2.1.
 
@@ -623,6 +690,17 @@ with the entry at `a` replaced by `c`. Then `c ↦ φ(c)·t·𝓘_{a+1}((p, c), 
 and its
 integral is `t·𝓘_a(p, q; x ↦ φ(⟨f_a, x f_a⟩))`. In particular this holds for `φ(c) = ψ(ηc)`, `η ∈ A`.
 
+**In standard terms.** A Bessel function of frequency `η` is a bounded measurable function in the space induced from
+the character `u ↦ ψ(ησ₀(u))` of `𝖴`, attached to no representation of `G`, as are the Bessel functions of a type of
+SecondMomentsOfPoincareSeries §3.3; a cut one is supported in `𝖴K`, so that its support is compact modulo `𝖴`. The
+tensor `J(γ)` of (d) is a relative orbital integral of `W` at `γ` for `𝖴` on both sides with the character
+`u ↦ ψ(σ₀(u)/M)`: `J(uγu′) = ψ(σ₀(u)/M)·ψ(σ₀(u′)/M)·J(γ)` for `u, u′ ∈ 𝖴`. It is the integral over `G`, for the Haar
+measure `μ`, that BesselPoincareSeriesAndGramBounds §5.15a writes `O(γ)`, with `S = S′ = 𝖴` and `W′ = W`; that
+section takes it under hypotheses on `W` that a cut Bessel function does not satisfy, so only the shape and the
+equivariance are shared, not its theorem. It is the Kloosterman integral of the *Origin* line. The head
+density `κ_j(p, q)` is the square root of the product of the densities `|p_a|^{d_a}` and `|q_a|^{d_a}` that the floor
+measures `θ_a` (2.2 (b)) give to the torus coordinates of the two heads.
+
 *Needs:* 2.1, 2.2, 2.3; SecondMomentsOfPoincareSeries §3.1, §3.3.
 
 [ShortProof], `New/Spanning/Frames/Densities.lean` (`New.Floors.PlaceData.headDensity`,
@@ -890,6 +968,11 @@ sequences with a common last entry.
 
 This is the statement that SecondMomentsOfPoincareSeries §3.14 uses for the cut of the normalised Bessel average.
 
+**In standard terms.** For the correlation `k` of `W♭` with twist `1`, 4.1 (c) gives `k_0(1, z) = c_𝖬·⟨W♭, R(z)W♭⟩`
+in `L²(𝖴\G₁)`, so the mass of `W♭` (3.2 (c)) is `c_𝖬³·∫_{G₁} |⟨W♭, R(z)W♭⟩|² dz`: up to the factor `c_𝖬³`, the
+squared `L²` norm on `G₁` of the matrix coefficient of `W♭` for right translation. The bound of (c) comes through the
+hypothesis on the matrix coefficient of `W`.
+
 *Needs:* 3.2, 3.4, 4.1, 4.2; SecondMomentsOfPoincareSeries §3.1, §3.3; RemainingAndMainTermsOfSecondMoments §6.1.
 
 [ShortProof], `New/Spanning/Frames/RealBandLimits.lean` (`New.Floors.quotientPairing`,
@@ -940,6 +1023,12 @@ and `⟨z, z⟩ = −N`, written in the lattice basis of SecondMomentsOfPoincare
 `η_a(S·K(g)) = |g|^{r_a+1/2}`; `𝖬` is a Haar measure of `G`; `𝖬(K) ≤ 1 + 2^{−n}`; and if `B ≥ 2` and the non-units of
 `O` have
 volume at most `1/B`, then `𝖬(K) ≥ 2^{−n}`.
+
+**In standard terms.** For a lattice datum, `K` is the stabiliser in `G` of the lattice `O^r` of the integral vectors,
+and `K(g)` is its principal congruence subgroup of level `g` (the group `K_𝒪(g)` of
+HolomorphicDiscreteSeriesOfUnitaryGroups §2.1 (f), for `𝒪 = O`). For the rings `E_T` of 7.1, `O = O_T` is the product
+of the discrete valuation rings `O_w`, `w ∈ T`, and `ζ_O(m) = ∏_{w∈T}(1 − q_w^{−m})^{−1}`, `q_w` the order of the
+residue field of `E_w`: the product of the Euler factors at `T` of the Dedekind zeta function of `E` at `m`.
 
 *Needs:* 2.1, 2.2, 2.3; SecondMomentsOfPoincareSeries §4.1, §4.3; ShortGRH background (at a finite place `A` (2.1 (a))
 with integers `O`: for a unit `u`, `vol{x : ux ∈ O} = |u|⁻¹`, and `|u| ≤ 1` if `u ∈ O`; the integral vectors of `A^ι`
@@ -1000,6 +1089,13 @@ squared
 `L²` norm of the correlation of `W_Z` (3.2 (b)).
 
 (e) Prove: for a unit `u` of `A`, `1/|u|` is the generalised index of `uO` in `O`.
+
+**In standard terms.** By (a), `χ_M` is the function of the space induced from the character `u ↦ ψ(σ₀(u)/M)` of `𝖴`
+that is supported on `𝖴K(M)`, right invariant under `K(M)` and equal to `1` at `1`; it is attached to no
+representation of `G`, and *Bessel function* is meant in the sense of 3.2 (a). `W_Z` collects its right translates
+`y ↦ χ_M(ya⁻¹)` by representatives `a` of the cosets `K(M)a` of `K(M)` in `Z`. By the second identity of (d),
+`|∫_Z χ_M(yxy⁻¹) d𝖬(y)| = fl·|k_0(1, x)|` for the correlation `k` of `W_Z` with twist `1`, so the mass integral is
+`ϰ(Z) = fl²·∫ |k_0(1, x)|² d𝖬(x)`, `fl²` times the mass of `W_Z` (3.2 (c)).
 
 *Needs:* 2.2, 3.2, 5.1; SecondMomentsOfPoincareSeries §4.3.
 
@@ -1174,6 +1270,10 @@ compactly supported function `Φ` with `Φ(x + v) = Φ(x)` for all `x` and all `
 `k ∈ H`. And for a complex matrix `R` and integrable functions `f_{ab}`: if `Σ_{a,b} R_{ab}·f_{ab}(x)` is a nonnegative
 real for every `x`, then so is `Σ_{a,b} R_{ab}·∫ f_{ab}`.
 
+**In standard terms.** In (d), a compactly supported `Φ` with `Φ(x + v) = Φ(x)` for all `x` and all `v` near `0` is
+the same as a locally constant function of compact support on `Aⁿ`, a Schwartz–Bruhat function (for the rings `E_T` of
+7.1, the tensor product over `w ∈ T` of the spaces `S(E_wⁿ)` of AnalyticNumberTheoryPartII §5.3g).
+
 RemainingAndMainTermsOfSecondMoments §7.3 uses `𝒪_Z` and the head density `κ_ϱ` (3.2 (b)).
 
 *Needs:* 3.2, 5.1, 5.2.
@@ -1319,9 +1419,11 @@ of two coefficients in DeterminantsOfThetaLiftChains §5.5.
 Throughout, `ε : n → {±1}` are signs on a finite index set, `U(ε)` the unitary group of `diag ε`, `K_ε` its subgroup
 of unitary matrices, `l = 2λ` a doubled Harish-Chandra parameter for `ε`, `c_l` the discrete series coefficient of `λ`
 (SecondMomentsOfPoincareSeries §3.1), and `μ_l = λ + ρ − 2ρ_c` the highest weight of its lowest `K`-type, read as a
-diagonal matrix. `l` has large gap `h` if its entries are distinct, of the parity of `#n − 1`, and entries of `λ` at
-coordinates of different sign are at least `500(#n)³ + h` apart. Norms of matrices are Frobenius norms unless the
-operator norm is named.
+diagonal matrix; for a parameter with a gap in the sense of HolomorphicDiscreteSeriesOfUnitaryGroups §4.1 (c) this is
+the weight `Λ = λ + ρ_n − ρ_c` of that section, the highest weight that AutomorphicFormsOnReductiveGroups §2.4 gives
+to the lowest compact type of the discrete series of parameter `λ`. `l` has large gap `h` if its entries are distinct,
+of the parity of `#n − 1`, and entries of `λ` at coordinates of different sign are at least `500(#n)³ + h` apart.
+Norms of matrices are Frobenius norms unless the operator norm is named.
 
 ### 8.1 Steep parameters and Laplace data
 
@@ -1548,6 +1650,15 @@ for the Haar measure of `U(ε)` in the normalisation of SecondMomentsOfPoincareS
 
 SecondMomentsOfPoincareSeries §3.9 uses (b) and 8.5 (c); DeterminantsOfThetaLiftChains §5.4 uses 8.1 (a), and its §5.5
 uses (c).
+
+**In standard terms.** For a position `(v, i₀)`, the image `W` of `i₀` and `ℂⁿ` form a relevant pair in the sense of
+GanGrossPrasadUnitaryGroups §1.1, with `r = d`, the isotropic flag `⟨v₁⟩ ⊂ ⋯ ⊂ ⟨v₁, …, v_d⟩` (empty for `d = 0`) and
+the line `⟨v_{d+1}⟩`; a position omits the dual vectors `v_j^*` of a frame. `R_v` is the stabiliser of that flag acting
+trivially on its steps and fixing `v_{d+1}` modulo it, that is the Bessel subgroup `N ⋊ U(W)` of
+GanGrossPrasadUnitaryGroups §1.2, mapped to `U(W) ≅ U(η)` by `g ↦ g′`; and `σ(g)`, the sum of the coefficients of `v_j`
+in `gv_{j+1}`, is its additive map `b`, the form of `diag ε` being taken linear in the first variable as there. With
+`ψ(x) = exp(x − x̄)`, the factor `exp(conj σ(g) − σ(g))` of (a) is `ψ(σ(g))⁻¹`, the inverse of the character `ψ ∘ b`,
+against which that roadmap integrates its Bessel periods.
 
 *Needs:* 8.1, 8.4, 8.5; SecondMomentsOfPoincareSeries §3.1.
 

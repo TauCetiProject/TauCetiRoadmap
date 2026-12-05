@@ -49,12 +49,14 @@ and shows that short forms span.
 The colength in which (1) is stated is a condition on determinants (Conventions), which the route uses because the
 rings `𝒪_ι` of `ι`-integral complex numbers are valuation rings that are not discrete. The standard notions are the
 reference: over a discrete valuation ring, the length of the quotient, which the literature calls the colength; over
-any valuation domain, the elementary divisors of a submodule of a free module. The comparison with both is
-`OneSidedPrimeSumBoundsAndAdmissibleData` §7.3 (d) and (b), in the roadmap that defines the colength: over a valuation
-domain, for a submodule of a free module of finite rank, a colength dividing `z` means containing a sublattice whose
-elementary divisors have product dividing `z`, and over a discrete valuation ring a colength dividing `z` is a length
-of the quotient at most the valuation of `z`. Layer 6 reads 4.8 and 4.9 through this comparison and states (1) in
-terms of elementary divisors; the colength is the form in which the route proves it.
+any valuation domain, the elementary divisors of a submodule of a free module and, for a finitely generated module,
+the zeroth Fitting ideal of the quotient. The comparison with all three is `OneSidedPrimeSumBoundsAndAdmissibleData`
+§7.3 (d), (b) and (e), in the roadmap that defines the colength: over a valuation domain, for a submodule of a free
+module of finite rank, a colength dividing `z` means containing a sublattice whose elementary divisors have product
+dividing `z`; over a discrete valuation ring a colength dividing `z` is a length of the quotient at most the valuation
+of `z`; and over a valuation domain and for a finitely generated module, a colength dividing `z` means that `z` lies in
+the zeroth Fitting ideal of the quotient. Layer 6 reads the colength bounds through these comparisons and
+states (1) in terms of elementary divisors and of Fitting ideals; the colength is the form in which the route proves it.
 
 ## Conventions and notation
 
@@ -72,8 +74,10 @@ between the scales of the data stated in OneSidedPrimeSumBoundsAndAdmissibleData
 follow from them for products and sums of the parameters; statements below that say "by the size
 inequalities" use only these.
 
-**Gauges and integrality.** Fix a prime `p` and a ring homomorphism `ι : ℂ → ℂ_p`; `𝒪_ι` is the ring of
-complex numbers `z` with `|ι(z)|_p ≤ 1`. An algebraic form `φ` on the finite adelic points `G_f` of a definite
+**Gauges and integrality.** Fix a prime `p` and a ring homomorphism `ι : ℂ → ℂ_p`; `𝒪_ι` is the valuation subring
+of `ℂ` obtained by pulling back the ring of integers of `ℂ_p` along `ι` (Mathlib `ValuationSubring.comap` applied to
+`PadicComplexInt p` and `ι`): the complex numbers `z` with `|ι(z)|_p ≤ 1`. It is a valuation ring that is not
+discrete (Layer 6). An algebraic form `φ` on the finite adelic points `G_f` of a definite
 unitary group takes values in a Weyl module with its standard integral basis. The *gauge* of a value `v` at a
 point `g` is the largest `p`-adic absolute value of a coordinate of `g⁻¹·ι(v)`, where `g⁻¹` acts on the Weyl
 module, at the infinite place `τ`, through the `p`-adic embedding `x ↦ ι(τ(x̄))` (so through the component of
@@ -98,10 +102,12 @@ products of endomorphisms (the bounds add), are those of OneSidedPrimeSumBoundsA
 submodule `M′ ⊆ M` is the length of `M/M′`. For a submodule `M′` of a free module `M` of finite rank, the condition
 says, over a valuation domain, that `M′` contains `α_1ε′_1, …, α_nε′_n` for a basis `(ε′_i)` of `M` and elements with
 `α_1⋯α_n | z` (6.1 (a)), and over a discrete valuation ring with normalised valuation `v_O`, that `z = 0` or the
-length of `M/M′` is at most `v_O(z)` (OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (b)).
+length of `M/M′` is at most `v_O(z)` (OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (b)). Over a valuation domain and
+for `M` finitely generated, it says that `z` lies in the zeroth Fitting ideal of `M/(M ∩ M′)` (§7.3 (e) there).
 
-**Valuation rings.** "Valuation domain" means an integral domain whose ideals are totally ordered; a matrix
-over it has a Smith normal form.
+**Valuation rings.** "Valuation domain" means an integral domain whose ideals are totally ordered (Mathlib
+`ValuationRing`, stated there as: of any two elements one divides the other); a matrix over it has a Smith normal
+form.
 
 ### Table of symbols
 
@@ -129,7 +135,7 @@ over it has a Smith normal form.
 | `t_x(j)` | the integral vacuum of `Hom(X_j, X_{j+1})` translated by the `j`-th entry of a tuple `x` of translations (there `v_j(x)`) | ThetaLiftChainsAndTheSeesawIdentity §2.12 |
 | `Ψ, R_ϑ^Ψ, B_ϑ^Ψ` | chain data and weak chain data; the restricted chain (the combination `Ψ` of chains of `m` lifts with data `t_x(j)`, restricted to `Y_m`); the composite lift (there `comp_ϑ(Ψ)`) | ThetaLiftChainsAndTheSeesawIdentity §2.12 |
 | `𝖦, e₀, Θ_ϑ` | the group `∏_w GL_r(𝔽_w)` over the chosen places, the good idempotent, the lower chain | ThetaLiftChainsAndTheSeesawIdentity §2.5, §2.15 |
-| `p, ι, 𝒪_ι` | a prime, an embedding `ℂ → ℂ_p`, the `ι`-integral complex numbers | Conventions |
+| `p, ι, 𝒪_ι` | a prime, an embedding `ℂ → ℂ_p`, the `ι`-integral complex numbers (a valuation subring of `ℂ`) | Conventions |
 | `𝓜_ι` | the integral source forms at `ι` | 2.4 |
 | `I_p, v(π_p), γ_p` | exponents and constants of a prime `p` | DivisibilityOfThetaDerivatives §2.1 |
 | `s_p(y, σ), F(p), gain(p), loss(p), err` | local prime sums and their total (OneSidedPrimeSumBoundsAndAdmissibleData §4.1, where `F(p)` is written `S_p`), the gain, the loss, the allowed loss | 2.1 |
@@ -171,7 +177,9 @@ and `s + 1` of opposite parity, and `w ∈ R` with `w² = p`, such that the resi
 `R[x]` by the `R`-algebra map `x_{c,s} ↦ Σ_b (g_s)_{bc}·x_{b,s}`. Let `Exp(N, k, n)` be the set of families
 `β = (β_s)_{s∈ℤ/N}` of monomials of degree `n` in the `k` variables of each letter; a *form of degree `n` in
 each letter* is a vector `F ∈ R^{Exp(N,k,n)}`, read as `Σ_β F_β x^β`, and `ρ_n(g)`, the Kronecker product over
-`s` of the `n`-th symmetric powers of the `g_s`, is the matrix of the action of `g` on such forms.
+`s` of the `n`-th symmetric powers of the `g_s`, is the matrix of the action of `g` on such forms. So `ρ_n` is the
+representation `⊗_{s even} Sym^n(St_s) ⊗ ⊗_{s odd} Sym^n(St_s^∨)` of `GL_k(W)`, `St_s` the standard representation
+on `R^k` through `ι_s`, written in its basis of monomials (symmetric powers, not divided powers).
 (c) *Depth.* For `r ≤ k`, the variable `x_{b,s}` is *deep* if `s` is even and `b ≥ r`, or `s` is odd and
 `b < r`; `depth_r(β)` is the degree of `x^β` in the deep variables.
 (d) *Defect.* For indices `a ≠ a′` and a letter `i`, put `u_s := x_{a′,s}` and `ū_s := x_{a,s}` for even
@@ -209,7 +217,9 @@ Let `W` be a local ring whose residue field is finite with `q` elements, `ι : W
 commutative ring, `E ∈ ℕ` and `Φ ∈ R[X]` non-zero. If `X^E` divides `Φ(X + ι(y))` for every `y ∈ W`, then
 `E·q ≤ deg Φ`.
 
-*Needs:* Mathlib (polynomials over a commutative ring).
+*Needs:* Mathlib (polynomials over a commutative ring; `Polynomial.isCoprime_X_sub_C_of_isUnit_sub`, `IsCoprime.pow`
+and `Finset.prod_dvd_of_coprime`: linear factors at points with unit differences are coprime, and so are their powers,
+and a product of pairwise coprime divisors divides).
 
 [ShortProof], `New/UpperBound/ElementaryDivisors/RootLemma.lean` (`New.stepanov_count`)
 
@@ -229,7 +239,10 @@ order less the pole order divided by `q`, all divided by `q − 1`.
 Let `T` be a Frobenius cycle (1.1) with `w² = p`. For `a ≠ a′` let `SL₂^{a,a′}(W)` be the group of the
 `g ∈ GL_k(W)` of determinant `1` that agree with the identity matrix outside the rows and columns `a, a′`.
 For real weights `c` of the variables and `t ∈ ℝ`, the *Gauss level `t`* consists of the polynomials `f` whose
-coefficient at each `x^γ` is divisible by `w^{⌈t − c·γ⌉₊}` (`⌈·⌉₊` the ceiling, truncated at `0`).
+coefficient at each `x^γ` is divisible by `w^{⌈t − c·γ⌉₊}` (`⌈·⌉₊` the ceiling, truncated at `0`). These are the
+closed balls of the weighted Gauss norm of the `w`-adic order: for any `0 < ρ < 1`, `f` lies in Gauss level `t`
+exactly when Mathlib's `MvPowerSeries.gaussNorm v c′ f ≤ ρ^t` (`f` read as a power series), where `v(a) = ρ^m` for
+the largest `m` with `w^m | a`, `v(a) = 0` if every power of `w` divides `a`, and `c′(x) = ρ^{c(x)}`.
 (a) For `g ∈ P_τ(W)`, `p` divides `(g_s)_{ij}` if `s` is even and `τ(i) < τ(j)`, or `s` is odd and
 `τ(j) < τ(i)`. The weight of `u_s` minus that of `ū_s` lies in `[0, 3/2]`, and an exponent of degree at most
 `d` in each letter has defect of absolute value at most `2d`.
@@ -245,7 +258,7 @@ of its defect.
 every term of every translate of `f` by `SL₂^{a,a′}(W)` has `δ`-weight at least `δ·α`, then the defect of `α`
 at `i` along `(a, a′)` is at most `0`.
 
-*Needs:* 1.1, 1.2.
+*Needs:* 1.1, 1.2; Mathlib `MvPowerSeries.gaussNorm` (the weighted Gauss norm).
 
 [ShortProof], `New/UpperBound/ElementaryDivisors/RootLemma.lean`
 (`New.FrobeniusCycle.defect_nonpos_of_extreme_term`, `New.FrobeniusCycle.mem_gaussFiltration_sub_defect_div_three`,
@@ -298,7 +311,9 @@ Let `O` be a valuation domain of characteristic `0` in which the prime `p` is no
 (a) For a finite set `σ` of variables and `f ∈ ℕ` there are weights `η(γ) ∈ O` of the monomials `γ` in `σ`
 with `p^{#σ·f} = multinomial(γ)·η(γ)` whenever `deg γ < p^f`, such that for every matrix `A` over `O` the
 substitutions by `A` and by `Aᵀ` are adjoint for the symmetric form with `⟨x^γ, x^γ⟩ = η(γ)` and distinct
-monomials orthogonal.
+monomials orthogonal. On the forms of degree `n < p^f` this form is `p^{#σ·f}/n!` times the Fock pairing
+(IntegralRepresentationsOfGeneralLinearGroups §1.1 (i)), as `η(γ) = p^{#σ·f}·γ!/n!`; (a) says that this multiple
+of the Fock pairing has its values in `O`.
 (b) Let `W` be a local ring whose residue field is finite with at least `n + e` elements, `ι : W → O` a ring
 homomorphism (here `O` may be any commutative ring), and `g` a polynomial over `W` in variables `σ`,
 homogeneous of degree `e`, with a unit value at some point. Then the vectors `(ι(y^γ))_γ`, `γ` running over
@@ -381,6 +396,10 @@ ParahoricCosets(k, r))` is injective).
 (f) *The edge Hecke operator.* For a bijection `J : I ≅ Exp(N, k, n) × H`, the operator `A` on functions
 `F : X → O^I` is `(AF)(x) := Σ_b ((ρ_n(g_o(x, b))·diag(p^{depth_r(β)})·ρ_n(g_t(b)))ᵀ ⊗ μ(x, b)) F(origin(x, b))`,
 read through `J`.
+These are coordinates for a Hecke operator: in their one use (4.1 (b)), `X` is a set of representatives of the
+classes of a level with trivial stabilisers, and `A` is the matrix of the scaled Hecke operator `Y_𝔩`, a multiple of
+the operator of a double coset (AutomorphicFormsOnReductiveGroups §7.4), in the coordinates given by evaluation at the
+representatives (§7.5 there). The definition asks only for the injectivity in (e), and no group.
 
 *Needs:* 1.1.
 
@@ -689,13 +708,19 @@ For every finite set `U` of natural numbers, `Σ_{p∈U} err₀(p)·log p ≤ u_
 
 Fix a prime `p` and `ι : ℂ → ℂ_p`.
 (a) For `σ ∈ Φ`, read as an embedding `E → ℂ`, the *induced prime* `w_σ` is the prime of `E` above `p` at
-which the embedding `ι∘σ : E → ℂ_p` is integral (the centre of `{y ∈ E : |ι(σ(y))| ≤ 1}`).
+which the embedding `ι∘σ : E → ℂ_p` is integral: the centre of the valuation subring `{y ∈ E : |ι(σ(y))| ≤ 1}`, the
+pull-back of `PadicComplexInt p` along `ι∘σ` (Mathlib `ValuationSubring.comap`).
 (b) A finite set `Λ` of primes of `E` is *marked* if `p` is exceptional and small non-split, `Λ` is disjoint
 from its set of complex conjugates, and every `𝔩 ∈ Λ` is `w_τ` for some `τ ∈ Φ_a`. It is a *full mark* if
 moreover, for every `τ ∈ Φ_a`, `w_τ ∈ Λ` or `w̄_τ ∈ Λ`.
 (c) `Φ(Λ) := {σ ∈ Φ : w_σ ∈ Λ}`, and `A_𝔩 := a·#{τ ∈ Φ_a : w_τ = 𝔩}`.
 (d) The *integral source forms* `𝓜_ι` are the source forms of gauge at most `1` at the base point `1`; they
 form an `𝒪_ι`-module.
+
+**In standard terms.** `𝓜_ι` is the lattice of source forms with integral coefficients at `ι`: the `φ ∈ 𝒮` whose
+form with `p`-adic coefficient action lies in the module `S(K₀, 𝒪_{ℂ_p} ⊗ W_ℤ)` of AutomorphicFormsOnReductiveGroups
+§7.4, `W_ℤ` the `ℤ`-span of the integral basis of the source weight (AdelicUnitaryGroupsAndAlgebraicModularForms
+§8.6 (a), (b)); this remark is not used by the route.
 
 *Needs:* 2.1; OneSidedPrimeSumBoundsAndAdmissibleData §2.2 (the infinite places as embeddings of `E`), §3.2 (the
 a-places and the scale `a`); ThetaLiftChainsAndTheSeesawIdentity §2.8 (source forms).
@@ -1329,7 +1354,8 @@ with `p ∤ q(ϑ)`, every chain datum `Ψ` for `ϑ` and every `φ ∈ S`, `B_ϑ^
 `𝓜_ι ∩ 𝒮^ram` is a free `𝒪_ι`-module of rank `dim_ℂ 𝒮^ram`, and (d) says that it has a basis `ε′_1, …, ε′_n` with
 elements `α_1, …, α_n ∈ 𝒪_ι` such that `Σ_i v_p(ι(α_i)) ≤ l ≤ err(p)·D_X` and every `α_iε′_i` lies in `S`, `v_p` being
 the valuation of `ℂ_p` with `v_p(p) = 1`: `S` contains a sublattice of `𝓜_ι ∩ 𝒮^ram` whose elementary divisors have
-total valuation at most `err(p)·D_X`. Over `𝒪_ι`, which is not discrete, a quotient such as `𝒪_ι/p𝒪_ι` has infinite
+total valuation at most `err(p)·D_X`. Equivalently (6.1 (c)), `p^l` lies in the zeroth Fitting ideal of the finitely
+generated module `(𝓜_ι ∩ 𝒮^ram)/S`. Over `𝒪_ι`, which is not discrete, a quotient such as `𝒪_ι/p𝒪_ι` has infinite
 length, and (d) asks for no length; over a discrete valuation ring with normalised valuation `v_O` in which `p ≠ 0`,
 and for a submodule of a finitely generated module, a colength dividing `p^l` is a length of the quotient at most
 `l·v_O(p)` (OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (b)).
@@ -1360,13 +1386,15 @@ absolute value at least `1`.
 and `c := 6N(fn)²`. Then the number of classes `Γ\G_f/K°` of the standard definite hermitian space of rank
 `n` over `E` (`K°` the stabiliser of the standard lattice in `G_f`, as in
 ThetaLiftChainsAndTheSeesawIdentity, Conventions; not the level `K₀` of the source forms) is at most `(1 + 2c³)^{4fn²}`.
+By HermitianFormsAndLattices §5.1 this number is the cardinality of the class set of the standard lattice: the
+number of classes of lattices in its genus.
 
-*Needs:* HermitianFormsAndLattices §4.12 (a) (with `q = 1`: a lattice `L` in the genus of the standard lattice of
-rank `n` is unimodular, so it contains `n` vectors `y`, linearly independent over `E`, with
-`Tr_{E/ℚ}⟨y, y⟩ ≤ 2f·n²·rd_E²`; every entry of such a `y` has absolute value at most `√f·n·rd_E` at every complex
-embedding, and `rd_E ≤ N` because `N` lies in the different of `E`, so the entries are at most `6N(fn)²`, the form
-used; [ShortProof] `Lib/Adelic/Reduction/FirstMinimumShortBases.lean` (`New.Space.exists_short_basis_stdSpace`,
-`New.Space.shortBasisConst`)).
+*Needs:* HermitianFormsAndLattices §5.1 (the class set of a genus as a double coset space), §4.12 (a) (with `q = 1`:
+a lattice `L` in the genus of the standard lattice of rank `n` is unimodular, so it contains `n` vectors `y`,
+linearly independent over `E`, with `Tr_{E/ℚ}⟨y, y⟩ ≤ 2f·n²·rd_E²`; every entry of such a `y` has absolute value at
+most `√f·n·rd_E` at every complex embedding, and `rd_E ≤ N` because `N` lies in the different of `E`, so the
+entries are at most `6N(fn)²`, the form used; [ShortProof] `Lib/Adelic/Reduction/FirstMinimumShortBases.lean`
+(`New.Space.exists_short_basis_stdSpace`, `New.Space.shortBasisConst`)).
 
 [ShortProof], `New/UpperBound/Size/ClassCount.lean` (`New.Space.card_stdClasses_le`, `New.Space.stdClasses_eq_of_gram_eq`,
 `New.Space.norm_gram_apply_le_cube`); for (a), `New/Spanning/RemainingTerms/Box.lean`
@@ -1493,11 +1521,15 @@ sum of its delta forms at the representatives.
 
 Let `E` be a CM field with `f` infinite places, `X` the standard definite hermitian space of rank `n ≥ 1` over
 `E`, `K°` the stabiliser of the standard lattice in `G_f`, `K ⊆ K°` an open subgroup that is free
-(`Γ ∩ gKg⁻¹ = 1` for all `g`), and `(κ, e)` a weight.
+(`Γ ∩ gKg⁻¹ = 1` for all `g`: the stabilisers `Γ_i` of AutomorphicFormsOnReductiveGroups §7.5 are all trivial), and
+`(κ, e)` a weight.
 (a) If `φ` is `B`-short and `g ∈ K°`, then `φ − g·φ` is `4B`-short.
 (b) The delta form at `y` made from `v` (supported on `ΓyK`, with value `Σ γ⁻¹·v` at `g` over the rational
 `γ` with `y⁻¹γg ∈ K`) is `B`-short if `v` has gauge at most `1` at `y` for every prime and every `ι`, and every
-conjugate of `v` has squared norm at most `B`.
+conjugate of `v` has squared norm at most `B`. (As `K` is free, the delta form is the form with value `v` at `y` and
+`0` on the other classes: the inverse image, under the evaluation at representatives of the classes of
+AutomorphicFormsOnReductiveGroups §7.5, of the family that is `v` at the class of `y`, represented by `y`, and `0`
+elsewhere.)
 (c) Let `N ≥ 1` lie in the different of `E`, `M ≥ n·f + (number of boxes of κ in columns of height below n)`
 and `B ≥ (6N(fn)²)^{6M}`. Then the forms of level `K` and weight `(κ, e)` are spanned by `B`-short forms.
 
@@ -1542,23 +1574,28 @@ that asks for no inclusion and no length, because it works over the rings `𝒪_
 are valuation rings that are not discrete (`v_p(ι(p^{1/k})) = 1/k` for every `k ≥ 1`, `v_p` the valuation of `ℂ_p`
 with `v_p(p) = 1`), and a quotient such as `𝒪_ι/p𝒪_ι` has infinite length. The standard notions are the length of the
 quotient over a discrete valuation ring and, over any valuation domain, the elementary divisors of a submodule of a
-free module of finite rank. The colength is defined in OneSidedPrimeSumBoundsAndAdmissibleData §1.1, and
-OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (Colength, elementary divisors and length) compares it with these
-notions: by its (d), for a submodule of a free module of finite rank over a valuation domain, a colength dividing `z`
-is equivalent to containing a submodule with elementary divisors whose product divides `z`, and by its (b), over a
-discrete valuation ring and for a finitely generated module, a colength dividing `z` is a length of the quotient at
-most the valuation of `z`. 4.8 and 4.9 are stated over `𝒪_ι`, and 6.1 reads them through this comparison; the
-paragraph *In standard terms* of 4.9 states the divisibility at each prime on the standard objects. The Hecke
-operators `T_{𝔩,i}` of 2.6 are the standard double-coset operators, and the paragraph *In standard terms* of 3.5 reads
-its identity of Hecke polynomial operators on Hecke eigenforms. The route does not use this layer.
+free module of finite rank and the zeroth Fitting ideal of a finitely generated quotient (Tau Ceti
+`TauCeti.fittingIdeal`). The colength is defined in OneSidedPrimeSumBoundsAndAdmissibleData §1.1, and
+OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (Colength, elementary divisors and length) compares it with all three: by
+its (d), for a submodule of a free module of finite rank over a valuation domain, a colength dividing `z` is equivalent
+to containing a submodule with elementary divisors whose product divides `z`; by its (b), over a discrete valuation ring
+and for a finitely generated module, a colength dividing `z` is a length of the quotient at most the valuation of `z`;
+and by its (e), for a finitely generated module over a valuation domain, a colength dividing `z` is equivalent to `z`
+lying in the zeroth Fitting ideal of the quotient. 4.8 and 4.9 are stated over `𝒪_ι`, and 6.1 reads them, and the other
+colength bounds of Layers 1 and 4, through these comparisons; the paragraph *In standard terms* of 4.9 states the
+divisibility at each prime on the standard objects. The Hecke operators `T_{𝔩,i}` of 2.6 are the standard double-coset
+operators, and the paragraph *In standard terms* of 3.5 reads its identity of Hecke polynomial operators on Hecke
+eigenforms. The route does not use this layer.
 
-### 6.1 The divisibility at each prime in terms of elementary divisors
+### 6.1 The colength bounds in terms of elementary divisors and Fitting ideals
 
-*Origin:* the reading of 4.8 and 4.9 (d) on the standard notions; not part of the formal proof. The colength is
-defined in OneSidedPrimeSumBoundsAndAdmissibleData §1.1, and its comparison with elementary divisors and with the
-length of a quotient is (d) and (b) of OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (Colength, elementary divisors and
-length). The rings `𝒪_ι`, over which 4.8 and 4.9 are stated, are valuation rings that are not discrete, and 6.1 reads
-4.8 and 4.9 through the comparison with elementary divisors, recalled in (a). [ShortProof] proves the implication of
+*Origin:* the reading of 4.8 and 4.9 (d), and of the colength bounds of 1.8 (c), 1.13 (b), 1.14, 4.1 (b), 4.3 and
+4.7, on the standard notions; not part of the formal proof. The colength is defined in
+OneSidedPrimeSumBoundsAndAdmissibleData §1.1, and its comparison with elementary divisors, with the length of a quotient
+and with the zeroth Fitting ideal is (d), (b) and (e) of OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (Colength,
+elementary divisors and length). The rings `𝒪_ι`, over which 4.8 and 4.9 are stated, are valuation rings that are not
+discrete, and 6.1 reads 4.8 and 4.9 through the comparison with elementary divisors, recalled in (a), and the colength
+bounds through the zeroth Fitting ideal, in (c) and (d). [ShortProof] proves the implication of
 OneSidedPrimeSumBoundsAndAdmissibleData §1.1 (f), on which §7.3 (d) of that roadmap rests, and states no equivalence.
 
 *Method:* (a) is OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (d) for the basis `ε_1, …, ε_n` of `M`. (b) By
@@ -1581,11 +1618,21 @@ invertible over `𝒪_ι`. The columns of `U₁` at the indices `i` with `β_i �
 `𝓜_ι` is `U₁` applied to an integral coordinate vector, and it lies in `𝒮^ram` exactly when that vector vanishes at
 the other indices, so these columns form a basis of `𝓜_ι ∩ 𝒮^ram`. Then (a), over the valuation ring `𝒪_ι`, for
 `M = 𝓜_ι ∩ 𝒮^ram` and `M′ = S` in 4.9 (d), and for `M = 𝓜_ι` and `M′ = S ∩ 𝓜_ι` in 4.8, gives the stated form: an
-element of `𝒪_ι` divides `p^l` exactly when the valuation of its image under `ι` is at most `l`.
+element of `𝒪_ι` divides `p^l` exactly when the valuation of its image under `ι` is at most `l`. (c) The general
+statements are those of OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (e), for `N = M′` and for the endomorphism `Y`. In
+1.14 the module `L` is the image of a free module of finite rank; in 4.1 (b), 4.3, 4.7, 4.8 and 4.9 (d) the module `M`
+is `𝓜_ι` or `𝓜_ι ∩ 𝒮^ram`, finitely generated by (b). For an endomorphism `Y` with `Y(L) ⊆ L`,
+`L ∩ (Y(L) + p^jL) = Y(L) + p^jL`. (d) As `RQ = 1`, `Q` is injective and `QR` is a projection; by 1.8 (c), `Qφ` is an
+origin function for every `φ` and `QRψ = ψ` for every origin function `ψ`, so the origin functions are the image of `Q`
+and a direct summand. `Q` carries the image of `d` onto the image of the edge restriction `Qd`, so it induces an
+isomorphism from the cokernel of `d` onto the quotient of the origin functions by the image of the edge restriction; Tau
+Ceti `Matrix.fittingIdeal_coker_zero_eq_span_det` gives the Fitting ideal of that cokernel.
 
 Let `O` be a commutative ring, `M` a free `O`-module with a basis `ε_1, …, ε_n`, `M′ ⊆ M` a submodule and `z ∈ O`.
 (For a submodule `M′` of a module that contains `M`, the colength of `M′` in `M` divides `z` exactly when that of
 `M ∩ M′` does, since the combinations in the definition lie in `M`; the statements below then apply to `M ∩ M′`.)
+In (c), `M` need only be finitely generated, and `Fitt_0` denotes the zeroth Fitting ideal of a finitely generated
+`O`-module (Tau Ceti `TauCeti.fittingIdeal` with index `0`).
 
 - (a) *Elementary divisors.* By OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (d), if `O` is a valuation domain, the
   colength of `M′` in `M` divides `z` exactly when there are a basis `ε′_1, …, ε′_n` of `M` and `α_1, …, α_n ∈ O` with
@@ -1597,6 +1644,22 @@ Let `O` be a commutative ring, `M` a free `O`-module with a basis `ε_1, …, ε
   `p^l` exactly when there are a basis `ε′_1, …, ε′_n` of `𝓜_ι ∩ 𝒮^ram` and `α_1, …, α_n ∈ 𝒪_ι` with
   `Σ_i v_p(ι(α_i)) ≤ l` and every `α_iε′_i` in `S`; in 4.8 the same holds with `𝓜_ι` in place of `𝓜_ι ∩ 𝒮^ram` and
   `S ∩ 𝓜_ι` in place of `S`.
+- (c) *Fitting ideals.* Let `M` be finitely generated. If the colength of `M′` in `M` divides `z`, then
+  `z ∈ Fitt_0(M/(M ∩ M′))`; if `O` is a valuation domain, the converse holds. Over `𝒪_ι`, therefore: in 4.9 (d),
+  `p^l ∈ Fitt_0((𝓜_ι ∩ 𝒮^ram)/S)`, and in 4.8, `p^l ∈ Fitt_0(𝓜_ι/(𝓜_ι ∩ S))`; in 4.1 (b) and 4.3, `Y` is onto
+  `𝓜_ι` modulo `p^j` up to colength `c` exactly when `Y(𝓜_ι) ⊆ 𝓜_ι` and `p^l ∈ Fitt_0(𝓜_ι/(Y(𝓜_ι) + p^j𝓜_ι))` for
+  an integer `0 ≤ l ≤ c`, and over every valuation domain the same holds in 1.14 for the image `L` of `f`; in the
+  last statement of 4.7 (b) and in 4.7 (c), `N^{ℓ(i+1)}`, respectively `N^e`, lies in `Fitt_0` of the quotient of the
+  source forms integral at `1` by their intersection with the preimage under `Up^i` of the forms integral at `δ₀`,
+  respectively with `𝒜′`. 4.8 and 4.9 (d) are stated in the colength form, and that is the form which
+  OneSidedPrimeSumBoundsAndAdmissibleData §5.3 (b) uses; from the Fitting form it is recovered by the converse, over
+  the valuation domain `𝒪_ι`.
+- (d) *The edge restriction.* In 1.8 (c) and 1.13 (b), the origin functions are the image of `Q`, a direct summand
+  of the functions on edges, and the quotient of the origin functions by the image of the edge restriction is
+  isomorphic to the cokernel of the square matrix `d`. Its zeroth Fitting ideal is generated by `det d`, so it
+  contains the power `w^l` of `w` that `det d` divides there: in the basis of the origin functions given by the
+  columns of `Q`, the image of the edge restriction is spanned by the columns of `d`, a square matrix whose
+  determinant divides `w^l`.
 
 Over a discrete valuation ring `O` with normalised valuation `v_O`, for a finitely generated module `M` and a
 submodule `M′ ⊆ M`, the colength of `M′` in `M` divides `z` exactly when the length of `M/M′` is at most the length of
@@ -1604,18 +1667,23 @@ submodule `M′ ⊆ M`, the colength of `M′` in `M` divides `z` exactly when t
 not record: over a valuation domain it sees `M′` only through the submodules spanned by families `α_1ε′_1, …, α_nε′_n`
 as in (a) that `M′` contains, and of their elementary divisors only the product.
 
-*Needs:* 2.4, 4.8, 4.9; OneSidedPrimeSumBoundsAndAdmissibleData §1.1 (colength of modules);
-OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (b), (d) (over a discrete valuation ring and for a finitely generated
-module `M`, the colength of `N` in `M` divides `z` exactly when the length of `M/(M ∩ N)` is at most that of `O/(z)`;
-over a valuation domain and for `M` free of finite rank, exactly when `M ∩ N` contains a submodule of `M` with
-elementary divisors whose product divides `z`); AdelicUnitaryGroupsAndAlgebraicModularForms §6.6 (a), (b) (the gauge
-is unchanged under rational points and under the points integral above `p`, at which it is at most `1` exactly when
-the coordinates lie in `𝒪_ι`; a rational point moves every point of a definite space into the points integral above
-`p`); ThetaLiftChainsAndTheSeesawIdentity §2.10 (a) (the level `K₀` has trivial stabilisers);
+*Needs:* 1.8, 1.13, 1.14, 2.4, 4.1, 4.3, 4.7, 4.8, 4.9; OneSidedPrimeSumBoundsAndAdmissibleData §1.1 (colength of
+modules); OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (b), (d), (e) (over a discrete valuation ring and for a finitely
+generated module `M`, the colength of `N` in `M` divides `z` exactly when the length of `M/(M ∩ N)` is at most that of
+`O/(z)`; for generators `Φ_1, …, Φ_n` of `M`, a colength dividing `z` gives an `n × n` matrix `A` with `det A | z` and
+every `Σ_k A_{ik}Φ_k` in `N`, and over a valuation domain conversely; over a valuation domain and for `M` free of finite
+rank, the colength divides `z` exactly when `M ∩ N` contains a submodule of `M` with elementary divisors whose product
+divides `z`; for `M` finitely generated, a colength dividing `z` puts `z` in the zeroth Fitting ideal of `M/(M ∩ N)`,
+and over a valuation domain conversely); AdelicUnitaryGroupsAndAlgebraicModularForms §6.6 (a), (b) (the gauge is
+unchanged under rational points and under the points integral above `p`, at which it is at most `1` exactly when the
+coordinates lie in `𝒪_ι`; a rational point moves every point of a definite space into the points integral above `p`);
+ThetaLiftChainsAndTheSeesawIdentity §2.10 (a) (the level `K₀` has trivial stabilisers);
 AutomorphicFormsOnReductiveGroups §7.5 (at a level with trivial stabilisers a form is the family of its values at
-representatives of the classes); ShortGRH background (over a valuation domain a square matrix is a product of an
-invertible matrix, a diagonal matrix and an invertible matrix; [ShortProof]
-`Lib/General/LinearAlgebra/IntegralLattices.lean` (`New.IsValuationPair.smith_normal_form`)).
+representatives of the classes); Tau Ceti `TauCeti.fittingIdeal`, `Matrix.fittingIdeal_coker_zero_eq_span_det` (the
+zeroth Fitting ideal of a finite module, and that of the cokernel of a square matrix); ShortGRH
+background (over a valuation domain a square matrix is a product of an invertible matrix, a diagonal matrix and an
+invertible matrix; [ShortProof] `Lib/General/LinearAlgebra/IntegralLattices.lean`
+(`New.IsValuationPair.smith_normal_form`)).
 
 ## Downstream consumers
 
@@ -1639,18 +1707,24 @@ invertible matrix, a diagonal matrix and an invertible matrix; [ShortProof]
   composite lift (Layers 3 and 4).
 - The explicit class count of the genus of the standard lattice, the size of the composite lift, the passage to
   target forms and the spanning by short forms (Layer 5).
-- The divisibility at each prime read in terms of elementary divisors (Layer 6).
+- The divisibility at each prime and the other colength bounds read in terms of elementary divisors and of Fitting
+  ideals (Layer 6).
 
 ### Not owned here
 
-- The data, colength of modules with its comparison with elementary divisors and with the length of a quotient (its
-  §7.3 (b), (d)), the local prime sums `s_p(y, σ)` with their total (its §4.1, used in 2.1 (b)), the
-  prime sums `s_fin` and Theorem A: OneSidedPrimeSumBoundsAndAdmissibleData.
+- The data, colength of modules with its comparison with elementary divisors, with the length of a quotient and with
+  the zeroth Fitting ideal (its §7.3 (b), (d), (e)), the local prime sums `s_p(y, σ)` with their total (its §4.1, used
+  in 2.1 (b)), the prime sums `s_fin` and Theorem A: OneSidedPrimeSumBoundsAndAdmissibleData.
 - The spaces, weights, theta kernels and their gauges, source forms and ramified source forms, chain data, the
   composite lift, the operator `Up`, the lower chain and the chain identity:
   ThetaLiftChainsAndTheSeesawIdentity.
 - The numbers `I_p`, `v(π_p)`, `γ_p`, the predicted divisibility of a family of Young diagrams and the standard
   data: DivisibilityOfThetaDerivatives.
+- The lattice of algebraic forms with integral coefficients, with which the remark of 2.4 identifies `𝓜_ι`:
+  AdelicUnitaryGroupsAndAlgebraicModularForms §8.6 and AutomorphicFormsOnReductiveGroups §7.4. The rings `𝒪_ι` and
+  the valuation rings of `E` at the induced primes (Conventions, 2.4 (a)) are pull-backs of the ring of integers of
+  `ℂ_p` (Mathlib `PadicComplexInt`, `ValuationSubring.comap`); Fitting ideals (6.1): Tau Ceti
+  `TauCeti.fittingIdeal`.
 - ThetaLiftsForDefiniteUnitaryGroups §2.2 states the Hecke equivariance of a theta lift at a split place in Satake
   form, in every residue characteristic and for every conductor, through the type-II models of the metaplectic
   theory. Section 3.5 uses only the case of the vacuum datum with unramified characters, in the form of an
@@ -1667,13 +1741,15 @@ invertible matrix, a diagonal matrix and an invertible matrix; [ShortProof]
 
 ### From OneSidedPrimeSumBoundsAndAdmissibleData
 
-§1.1 (colength of modules and its behaviour under images, preimages and products), §7.3 (b), (d) (over a discrete
+§1.1 (colength of modules and its behaviour under images, preimages and products), §7.3 (b), (d), (e) (over a discrete
 valuation ring the colength predicate is the bound for the length of the quotient, and over a valuation domain, for a
 free module `M` of finite rank, it says that `M ∩ N` contains a submodule of `M` whose elementary divisors have
-product dividing `z`; cited in Layer 6); §2.1, §2.2 (the parameters,
-`χ_K`, the infinite places and the place of an integer); §3.1 to §3.4 (the window for `log N`, admissible data,
-the size inequalities, twists); §4.1 (the prime sums `s_fin`, `s_∞`, `s_main`, `h_main`, `rem` and the error unit
-`u_E`).
+product dividing `z`, and for generators `Φ_1, …, Φ_n` of any `M` it gives an `n × n` matrix `A` with `det A | z` and
+every `Σ_k A_{ik}Φ_k` in `N`, with the converse over a valuation domain; for `M` finitely generated it puts `z` in the
+zeroth Fitting ideal of `M/(M ∩ N)`, with the converse over a valuation domain; cited in Layer 6); §2.1, §2.2 (the
+parameters, `χ_K`, the infinite places and the place of an integer); §3.1 to §3.4 (the window for `log N`,
+admissible data, the size inequalities, twists); §4.1 (the prime sums `s_fin`, `s_∞`, `s_main`, `h_main`, `rem` and
+the error unit `u_E`).
 
 ### From ThetaLiftChainsAndTheSeesawIdentity
 
@@ -1694,12 +1770,13 @@ data at `p`); §4.11 (d) (divisibility of Schur entries of jets with charges).
 
 AdelicUnitaryGroupsAndAlgebraicModularForms §6.6 (a), (b) (the gauge at the points integral above `p`, and
 representatives integral above `p`, for Layer 6); AutomorphicFormsOnReductiveGroups §7.4, §7.5 (algebraic forms of a
-level, Hecke operators of double cosets, levels
-with trivial stabilisers); AuxiliaryAlgebraAndAnalysisForThetaLifts §1.3 (the weighted combinatorial
-Nullstellensatz with multiplicity); HermitianFormsAndLattices §4.12 (a) (short vectors, linearly independent over
-`E`, in a lattice of the genus of the standard lattice); IntegralRepresentationsOfGeneralLinearGroups §1.1 (i) (the
-Fock pairing); ThetaLiftsForDefiniteUnitaryGroups §1.2 (the lift between definite groups as a class sum);
-WeilRepresentationsOnBanachSpacesOfData §9.3 (Hecke polynomials pass through a theta lift at a split place).
+level, Hecke operators of double cosets, levels with trivial stabilisers);
+AuxiliaryAlgebraAndAnalysisForThetaLifts §1.3 (the weighted combinatorial Nullstellensatz with multiplicity);
+HermitianFormsAndLattices §4.12 (a) (short vectors, linearly independent over `E`, in a lattice of the genus of the
+standard lattice), §5.1 (the class set of a genus as a double coset space, for 5.1 (b));
+IntegralRepresentationsOfGeneralLinearGroups §1.1 (i) (the Fock pairing); ThetaLiftsForDefiniteUnitaryGroups §1.2
+(the lift between definite groups as a class sum); WeilRepresentationsOnBanachSpacesOfData §9.3 (Hecke polynomials
+pass through a theta lift at a split place).
 
 ## References
 
