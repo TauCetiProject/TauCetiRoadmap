@@ -25,9 +25,17 @@ at every jet over `x`, and they form a regular sequence in the local ring at eve
 lies on `J_m(V(f))`. For `X = V(f₁, …, f_r) ⊂ 𝔸^N` of dimension `N − r` over a field, the jets of
 order `≤ m` form a regular sequence in the local ring of `J_m(𝔸^N)` at every point of `J_m(X)`,
 equivalently have vanishing first Koszul homology, exactly when `J_m(X)` has the expected dimension
-`(m+1)(N − r)`. (5) (Mustaţă) For a local complete intersection variety `X` over an algebraically
-closed field of characteristic zero, `J_m(X)` is irreducible for every `m ≥ 1` if and only if `X`
-has canonical singularities, if and only if `X` has rational singularities.
+`(m+1)(N − r)`. (5) Over an algebraically closed field of characteristic zero, minimal log
+discrepancies and log canonical thresholds of pairs `(X, 𝔞^c)` on a smooth variety are computed by
+codimensions of contact loci in the arc space (Mustaţă 2002; Ein–Mustaţă–Yasuda 2003), and for an
+arbitrary variety `X` of dimension `n`, with no normality or Gorenstein hypothesis, the
+Mather–Jacobian minimal log discrepancy along a closed `W` is
+`mld_MJ(W; X) = inf_m ((m+1)n − dim π_{m,0}^{-1}(W))`, by inversion of adjunction
+`mld_MJ(W; X, 𝔞^c) = mld(W; A, 𝔞̃^c I_X^e)` for `X ⊂ A` of codimension `e` (de Fernex–Docampo 2014;
+Ishii 2013; Ein–Ishii). For normal local complete intersections `mld_MJ = mld`. (6) (Mustaţă) For a
+local complete intersection variety `X` over an algebraically closed field of characteristic zero,
+`J_m(X)` is irreducible for every `m ≥ 1` if and only if `X` has canonical singularities, if and
+only if `X` has rational singularities; this is the case `W = X_sing` of (5).
 
 The roadmap builds on Tau Ceti's algebraic Weil restriction (`TauCeti.Algebra.WeilRestriction`,
 its smoothness instances and its Hopf structure): the jet algebra of a finitely presented algebra
@@ -35,8 +43,9 @@ is its Weil restriction along `R[u]/(u^{m+1})`, and inherits these structures fr
 FunctorOfPoints supplies the Weil restriction of functors and the tangent-bundle functor.
 SchemeAndStackFoundations supplies limits of schemes, Cohen–Macaulay rings and duality;
 ResolutionOfSingularitiesCharacteristicZero supplies the log resolutions of Layer 7, and
-MultiplierIdealsOfPairsAndPointSeparation the discrepancies of divisors over a normal variety, on
-which Layer 7 defines canonical singularities and minimal log discrepancies.
+MultiplierIdealsOfPairsAndPointSeparation the divisors over a variety and the discrepancies of
+divisors over a normal variety, on which Layer 7 defines pairs with ideals, log canonical
+thresholds, minimal log discrepancies, Mather–Jacobian discrepancies and canonical singularities.
 
 Layer 0 sets up the truncated polynomial rings and Hasse–Schmidt derivations. Layer 1 constructs
 the jet algebras of an arbitrary algebra by their Hasse–Schmidt presentation, identifies them with
@@ -46,8 +55,11 @@ treats differentials: first-order jets, jet coordinates and their triangular for
 truncation, and the canonical Hasse–Schmidt derivation of the arc algebra. Layer 3 proves the
 smoothness theorems for algebras. Layer 4 globalizes to schemes: the jet scheme by gluing, the arc
 space as a limit, functoriality and smoothness. Layer 5 treats jets of group schemes. Layer 6
-treats regular sequences, complete intersections and Koszul criteria for jet rings. Layer 7
-proves Mustaţă's theorem over an algebraically closed field of characteristic zero.
+treats regular sequences, complete intersections and Koszul criteria for jet rings. Layer 7, over an
+algebraically closed field of characteristic zero, builds cylinders and contact loci, the
+Denef–Loeser fibre lemma, discrepancies of pairs and Mather–Jacobian discrepancies, computes
+minimal log discrepancies and log canonical thresholds by contact loci on smooth varieties and by
+jets on arbitrary varieties, and derives Mustaţă's theorem as the lci case.
 
 ## Conventions
 
@@ -777,7 +789,7 @@ over a field), §0.17–0.18 (Cohen–Macaulay schemes, Serre's criterion); Math
   integral local complete intersection of dimension `0` with no smooth point; `J_1(X) = X × 𝔸¹` is
   irreducible although `dim π_{1,0}^{-1}(X_sing) = 1` is not `< 0`.
 
-## Layer 7: contact loci and Mustaţă's theorem in characteristic zero
+## Layer 7: contact loci, minimal log discrepancies and Mustaţă's theorem in characteristic zero
 
 Throughout, `k` is an algebraically closed field of characteristic zero.
 
@@ -789,7 +801,24 @@ For `Y` smooth of dimension `n` over `k`, a cylinder is `C = π_m^{-1}(B)` with
 4.3), that cylinders form a Boolean algebra, and that `codim` of a finite union is the minimum
 (Ein–Lazarsfeld–Mustaţă 2004, §1).
 
-*Needs:* 4.3, 4.4; Mathlib `IsConstructible` (constructible sets), SchemeAndStackFoundations §0.7.
+For an arbitrary variety `X` of dimension `n`, a cylinder is `C = π_m^{-1}(B) ⊆ J_∞(X)` with
+`B ⊂ J_m(X)` constructible. For `e ≥ 0` let `J_∞(X)^{(e)} = Cont^e(Jac_X)` (7.2's notation, with
+`Jac_X = Fitt_n(Ω_X)`). Prove that there is `c ≥ 1` such that for `m ≥ ce` the truncation
+`π_{m+1}(J_∞(X)) → π_m(J_∞(X))` is a piecewise trivial fibration with fibre `𝔸^n` over
+`π_m(J_∞(X)^{(e)})` (Denef–Loeser, Lemma 4.1), and define
+`codim C = min_e ((m+1)n − dim π_m(C ∩ J_∞(X)^{(e)}))`, each term computed for `m ≥ ce`, with
+`codim C = ∞` iff `C ⊆ J_∞(X_sing)` (Ein–Mustaţă–Yasuda, §2). For smooth `X` this is the first
+definition.
+
+*Needs:* 4.3, 4.4, 2.2; Mathlib `IsConstructible` (constructible sets), SchemeAndStackFoundations
+§0.7; Tau Ceti `TauCeti.fittingIdeal`.
+
+**Checks.**
+
+- For `X` smooth, `Jac_X = 𝒪_X`, so only `e = 0` contributes.
+- For the cusp `X = V(y² − x³) ⊂ 𝔸²`, `J_∞(X_sing)` is the single constant arc at the origin and
+  has codimension `∞`, while `π_0^{-1}(0)` has codimension `2`: its arcs of `Jac_X = (y, x²)`-order
+  `3` are `t ↦ (s(t)², s(t)³)` with `ord s = 1`, whose `m`-jets form a family of dimension `m − 1`.
 
 ### 7.2 Contact loci of divisors with simple normal crossings
 
@@ -843,30 +872,62 @@ Mathlib `PowerSeries`.
   these `m`-jets maps to an arc of order `e′ ≥ m + 1` along `Jac_X`, which is `(x, y)` near the node,
   so `m ≥ e + e′` fails.
 
-### 7.4 Discrepancies, canonical and rational singularities
+### 7.4 Discrepancies of pairs; Mather and Mather–Jacobian discrepancies
 
-For a normal variety `X` whose canonical sheaf `ω_X` is invertible (normal Gorenstein; in
-particular normal local complete intersections, `ω_X` being invertible for a local complete
-intersection by SchemeAndStackFoundations §2.19, `upperShriek_lci`), the canonical divisor `K_X` is
-Cartier, and the discrepancy `a(E; X)` of a prime divisor `E` over `X` is
-MultiplierIdealsOfPairsAndPointSeparation §9.10a's `a(E; X, 0)`, which does not depend on the model
-on which `E` appears. For a resolution `g : Y → X` (`Y` smooth, `g` proper birational, from
-ResolutionOfSingularitiesCharacteristicZero §5.2), the relative canonical divisor
-`K_{Y/X} = ∑_E a(E; X) E` is the unique divisor supported on the exceptional locus with
-`ω_Y ≅ g^*ω_X ⊗ 𝒪_Y(K_{Y/X})` extending the identity off the exceptional locus. Define:
+**Pairs.** A pair `(X, 𝔞^c)` is a variety `X` with a formal product `𝔞^c = ∏ᵢ 𝔞ᵢ^{cᵢ}` of nonzero
+ideal sheaves with real exponents `cᵢ ≥ 0`; `ord_E(𝔞^c) = ∑ᵢ cᵢ ord_E(𝔞ᵢ)` for a prime divisor `E`
+over `X`. Prime divisors over `X` are MultiplierIdealsOfPairsAndPointSeparation §9.10a's divisors
+over `X` (divisorial valuations of `k(X)`, with no model among the data), and their centres
+`c_X(E)` are as there. For `X` normal with `K_X` `ℚ`-Cartier, the log discrepancy is
+`a(E; X, 𝔞^c) = a(E; X, 0) + 1 − ord_E(𝔞^c)`, with `a(E; X, 0)` the discrepancy of §9.10a there;
+for `𝔞 = 𝒪_X(−D)` with `D` an effective Cartier divisor, `a(E; X, 𝔞^c) = a(E; X, cD) + 1`, so the
+notions below extend §9.10a's klt and lc pairs. Define the **log canonical threshold**
+`lct(X, 𝔞) = sup {c ≥ 0 : a(E; X, 𝔞^c) ≥ 0 for all E}` and, for a closed `W ⊊ X`, the **minimal
+log discrepancy** `mld(W; X, 𝔞^c) = inf {a(E; X, 𝔞^c) : c_X(E) ⊆ W}`, with the convention
+`mld = −∞` when some value is negative and `dim X ≥ 2` (Ein–Mustaţă–Yasuda, Definition 1.1;
+Ishii 2013, Definition 3.1). Prove that both are computed on a log resolution of `(X, 𝔞 · I_W)`
+(ResolutionOfSingularitiesCharacteristicZero §§5.1–5.2), through §9.10a (b) there.
+
+**Mather and Mather–Jacobian discrepancies.** For an arbitrary variety `X` of dimension `n` and a
+resolution `g : Y → X` (`Y` smooth, `g` proper birational), the **Mather discrepancy** of a prime
+divisor `E ⊂ Y` is `k̂_E(X) = ord_E(Jac_g)`, `Jac_g = Fitt_0(Ω_{Y/X})`; equivalently, when `g`
+factors through the Nash blowup, the image of `g^*Ω^n_X → Ω^n_Y` is `𝒪_Y(−K̂_{Y/X}) ⊗ Ω^n_Y` with
+`K̂_{Y/X} = ∑_E k̂_E E` (de Fernex–Docampo, Definition 3.1 and Remark 3.2; Ein–Ishii,
+Definition 2.1). The **Mather–Jacobian log discrepancy** of `(X, 𝔞^c)` is
+`a_MJ(E; X, 𝔞^c) = k̂_E(X) − ord_E(Jac_X) + 1 − ord_E(𝔞^c)` (de Fernex–Docampo's log Jacobian
+discrepancy, Definition 4.1; Ein–Ishii, Definition 2.3 and Remark 2.4 for mixed ideals), and the
+**Mather log discrepancy** is `â(E; X, 𝔞^c) = k̂_E(X) + 1 − ord_E(𝔞^c)`, so that
+`a_MJ(E; X, 𝔞^c) = â(E; X, 𝔞^c · Jac_X)` (de Fernex–Docampo, Remark 4.2). Prove that they depend
+only on the divisorial valuation of `E`, by the transformation rule `K̂_{Y′/X} = K_{Y′/Y} + h^*K̂_{Y/X}`
+for `h : Y′ → Y` over a resolution through the blowup of `Jac_X` (de Fernex–Docampo,
+Proposition 3.3). Define `lct_MJ`, `mld_MJ(W; X, 𝔞^c)` and the Mather invariants `lct̂`, `mld̂` from
+these as above (de Fernex–Docampo, Definition 4.3; Ein–Ishii, Definition 2.7; Ishii 2013,
+Definition 3.3), and `X` is **MJ-canonical** when `a_MJ(E; X) ≥ 1` for every exceptional `E`.
+No normality, `ℚ`-Gorenstein or lci hypothesis is imposed.
+
+**Comparison.** For `X` normal and `ℚ`-Gorenstein, with `rK_X` Cartier, prove
+`k̂_E(X) = a(E; X, 0) + (1/r) ord_E(𝔫_{r,X})` and
+`k̂_E(X) − ord_E(Jac_X) = a(E; X, 0) − (1/r) ord_E(𝔡_{r,X})`, with the Nash ideal `𝔫_{r,X}` (the
+ideal with image `𝔫_{r,X} ⊗ 𝒪(rK_X)` of `(Ω^n_X)^{⊗r} → 𝒪(rK_X)`) and the lci-defect ideal
+`𝔡_{r,X}`, which is `𝒪_X` iff `X` is a local complete intersection (de Fernex–Docampo,
+Proposition 3.4). In particular, for `X` a normal local complete intersection, the image of
+`Ω^n_X → ω_X` is `Jac_X ω_X`, so `Jac_g = Jac_X 𝒪_Y · 𝒪_Y(−K_{Y/X})` on a resolution on which
+`Jac_X 𝒪_Y` is invertible, and `a_MJ(E; X, 𝔞^c) = a(E; X, 𝔞^c)`, `mld_MJ = mld`, `lct_MJ = lct`
+(Ein–Mustaţă 2009, Corollary 9.3 and Remark 9.6; de Fernex–Docampo, Corollary 3.5 and Remark 4.4;
+Ein–Ishii, Remark 2.5).
+
+**Canonical and rational singularities.** For `X` normal with `ω_X` invertible (normal
+Gorenstein; in particular normal local complete intersections, `ω_X` being invertible for a local
+complete intersection by SchemeAndStackFoundations §2.19, `upperShriek_lci`), `K_X` is Cartier and,
+for a resolution `g : Y → X`, the relative canonical divisor `K_{Y/X} = ∑_E a(E; X, 0) E` is the
+unique divisor supported on the exceptional locus with `ω_Y ≅ g^*ω_X ⊗ 𝒪_Y(K_{Y/X})` extending the
+identity off the exceptional locus. Define:
 
 - `X` has **canonical singularities** if `K_{Y/X} ≥ 0` for one resolution, equivalently every
   resolution;
-- the **minimal log discrepancy** `mld(W; X) = inf {a(E; X) + 1 : c_X(E) ⊆ W}` for closed `W ⊂ X`
-  (Ein–Mustaţă 2009, §7, there for pairs);
 - `X` has **rational singularities** if `X` is normal and `R^i g_* 𝒪_Y = 0` for `i > 0` for one
   resolution, equivalently every resolution (through a common resolution and the vanishing
   `R^i h_*𝒪 = 0` for proper birational `h` between smooth varieties).
-
-Prove, for `X` normal local complete intersection and a log resolution `g` on which `Jac_X 𝒪_Y`
-is invertible: `Jac_g = Jac_X 𝒪_Y · 𝒪_Y(−K_{Y/X})`, from the identification of the image of
-`Ω^n_X → ω_X` with `Jac_X ω_X` for local complete intersections (Ein–Mustaţă 2009, Corollary 9.3 and
-Remark 9.6).
 
 Prove **Grauert–Riemenschneider vanishing**: `R^i g_* ω_Y = 0` for `i > 0` and `g` a projective
 resolution, by compactifying and applying AlgebraicModuliForArithmeticGeometry §9.10
@@ -878,52 +939,130 @@ singularities iff it has canonical singularities (Kollár–Mori, Corollary 5.24
 duality on the Cohen–Macaulay `X` gives `Rg_*𝒪_Y = 𝒪_X`. Under Grauert–Riemenschneider vanishing,
 this definition agrees with the one stated in CrystallineCohomologyPartII §5.9.
 
-*Needs:* MultiplierIdealsOfPairsAndPointSeparation §9.10a (discrepancies);
-ResolutionOfSingularitiesCharacteristicZero §5.1–5.2 (principalization and embedded
+*Needs:* MultiplierIdealsOfPairsAndPointSeparation §9.10a (divisors over `X`, discrepancies, log
+resolutions); ResolutionOfSingularitiesCharacteristicZero §5.1–5.2 (principalization and embedded
 resolution); SchemeAndStackFoundations §2.6 (coherent cohomology, higher direct images), §2.19
 (`upperShriek_lci`), §2.20 (relative dualising sheaves, Serre and Grothendieck duality), §4.11
 (modifications), §4.17 (SNC divisors), §0.17–0.18; AlgebraicModuliForArithmeticGeometry §9.10
-(`algebraicAdjointVanishing`).
+(`algebraicAdjointVanishing`); Tau Ceti `TauCeti.fittingIdeal`.
 
 **Checks.**
 
 - The `A_1` surface singularity: its minimal resolution has `K_{Y/X} = 0`: canonical and rational.
 - The cone over a smooth plane cubic: blowing up the vertex gives `K_{Y/X} = −E`; it is not
   canonical, and `R¹g_*𝒪_Y = H¹(E, 𝒪_E) ≠ 0`, not rational.
-- The cone over a smooth plane curve of degree `d` has `a(E; X) = 2 − d` for the exceptional curve
-  of the blowup of the vertex: canonical exactly for `d ≤ 2`.
+- The cone over a smooth plane curve of degree `d` has `a(E; X, 0) = 2 − d` for the exceptional
+  curve of the blowup of the vertex: canonical exactly for `d ≤ 2`.
+- `X = 𝔸²`, `𝔞 = (y² − x³)`: `lct = 5/6`, matching MultiplierIdealsOfPairsAndPointSeparation
+  §9.10a's klt threshold for the cusp.
+- The cusp curve `X = V(y² − x³)` is not normal, so `a(E; X, 0)` is undefined, while the
+  normalization `g : t ↦ (t², t³)` gives `k̂_E = ord_t(t) = 1` (`dx = 2t dt`, `dy = 3t² dt`),
+  `ord_E(Jac_X) = ord_t(y, x²) = 3`, and `a_MJ(E; X) = 1 − 3 + 1 = −1`.
 
-### 7.5 Mustaţă's theorem
+### 7.5 Contact loci and singularities of pairs on smooth varieties
 
-Prove the jet formula for minimal log discrepancies of local complete intersections: for `X` a
-normal local complete intersection variety of dimension `n` and `W ⊊ X` closed,
-`mld(W; X) = inf_m ((m+1)n − dim π_{m,0}^{-1}(W))` (Ein–Mustaţă 2004, Corollary 3.2, which reduces it
-to a smooth ambient variety, with the smooth case in Ein–Mustaţă 2009, Theorem 7.4; Ein–Mustaţă
-2009, Theorem 7.9, gives it on `X` directly; both are stated for uncountable `k`, and both sides of
-the formula are unchanged by an extension of the algebraically closed base field). The
-proof applies 7.2 and 7.3 to a log resolution on which `Jac_X` and the ideal of `W` become
-invertible, 7.4's Jacobian identity to convert the fibre dimension `ord(Jac_g)` into the
-discrepancy plus the order of `Jac_X`, and the lci dimension bound of 6.3 for the fibres of
-`π_{m',m}` to compare `π_{m,0}^{-1}(W)` with the images of arcs. Then prove:
+Let `Y` be smooth of dimension `n`, `𝔞^c = ∏ᵢ 𝔞ᵢ^{cᵢ}` and `W ⊊ Y` closed. Prove:
+
+- **Minimal log discrepancies** (Ein–Mustaţă–Yasuda, Theorem 2.6 (i) ⇔ (iii), with `X` smooth so
+  that `Z = ∅` and `e = 0`; Ein–Mustaţă 2009, Theorem 7.4):
+  `mld(W; Y, 𝔞^c) = inf_{m ∈ ℕ^r} (codim(⋂ᵢ Cont^{≥mᵢ}(𝔞ᵢ) ∩ Cont^{≥1}(I_W)) − ∑ᵢ cᵢ mᵢ)`, the
+  infimum being attained on finitely many `m` read off a log resolution.
+- **Log canonical thresholds** (Mustaţă 2002, Corollary 0.2 and Corollary 3.4; Ishii 2013,
+  Corollary 3.6): for `Z = V(𝔞)`,
+  `lct(Y, 𝔞) = min_{m ≥ 1} codim(Cont^{≥m}(𝔞))/m = n − sup_{m ≥ 0} dim J_m(Z)/(m + 1)`, and
+  `(Y, 𝔞^c)` is log canonical (klt) iff `dim J_m(Z) ≤ (m+1)(n − c)` (`<`) for every `m`
+  (Mustaţă 2002, Theorem 0.1); the local version at `W` replaces `dim` by `dim` over `W`.
+
+The route: on a log resolution `g : Y′ → Y` of `(Y, 𝔞 · I_W)` with SNC divisor `∑_j E_j`,
+`J_∞(g)` identifies the contact loci, off a set of codimension `∞`, with unions of the loci
+`Cont^ν(E)` of 7.2, and the change of variables of 7.3 (with `Jac_g = 𝒪(−K_{Y′/Y})`) shifts
+codimensions by `ord(K_{Y′/Y})`, giving
+`codim(⋂ᵢ Cont^{≥mᵢ}(𝔞ᵢ) ∩ π_0^{-1}(W)) = min_ν ∑_j (k_j + 1)ν_j` over the admissible `ν`
+(Ein–Mustaţă–Yasuda, Corollary 2.5 and its proof, here without motivic integration).
+
+*Needs:* 7.1–7.4.
+
+**Checks.**
+
+- `Y = 𝔸^n`, `𝔞 = (x₁, …, x_n)`: `Cont^{≥m}(𝔞)` has codimension `mn`, so `lct = n`; `J_m(0)` is a
+  point.
+- `Y = 𝔸²`, `𝔞 = (y² − x³)`: `dim J_m(Z) ≤ (m+1)(2 − 5/6)` for all `m` with equality for
+  `m + 1 ∈ 6ℕ`, giving `lct = 5/6`.
+- Monomial ideals: `lct` of `(x^a, y^b)` on `𝔸²` is `1/a + 1/b` (Mustaţă 2002, last section).
+
+### 7.6 Mather–Jacobian discrepancies of arbitrary varieties via arcs
+
+Let `X` be an arbitrary variety of dimension `n`, `𝔞^c` as in 7.4 with each `𝔞ᵢ` nonzero on `X`,
+and `W ⊊ X` closed. Prove:
+
+- **Mather invariants on `J_∞(X)`** (Ishii 2013, Propositions 3.5 and 3.7):
+  `lct̂(X, 𝔞) = min_{m ≥ 1} codim(Cont^{≥m}(𝔞))/m` and
+  `mld̂(W; X, 𝔞) = inf_m (codim(Cont^{≥m}(𝔞) ∩ Cont^{≥1}(I_W)) − m)`, with the codimension of 7.1.
+  The key input: for a divisorial valuation `q·val_E` over `X`, the closure of the arcs with that
+  valuation is an irreducible cylinder of codimension `q(k̂_E + 1)` (Ishii 2013, Proposition 2.13,
+  from de Fernex–Ein–Ishii), proved from 7.3 by the triangular form of jets.
+- **Inversion of adjunction** (de Fernex–Docampo, Theorem 4.10; Ishii 2013, Proposition 3.10;
+  Ein–Ishii, Proposition 2.9): if `X ⊂ A` is a closed subvariety of codimension `e` of a smooth
+  variety `A`, `𝔞̃` an ideal on `A` with `𝔞 = 𝔞̃ 𝒪_X` nonzero, and `W ⊊ X` closed, then
+  `mld_MJ(W; X, 𝔞^c) = mld(W; A, 𝔞̃^c · I_X^e)`.
+- **Jet formula** (Ein–Ishii, Proposition 2.13): with `N = dim A` and `M = max(m, l)`,
+  `mld_MJ(W; X, 𝔞^c) = inf_{m,l ≥ 0} ((M+1)N − (m+1)c − (l+1)e − dim(π_M^{-1}J_m(V(𝔞̃)) ∩
+  π_M^{-1}J_l(X) ∩ π_{M,0}^{-1}(W)))` in `J_M(A)`, and in particular
+  `mld_MJ(W; X) = inf_m ((m+1)n − dim π_{m,0}^{-1}(W))` with `π_{m,0} : J_m(X) → X`
+  (Ein–Ishii, Proposition 2.13, formula (2)).
+
+The route: 7.5 on `A` for the mixed pair `(A, 𝔞̃^c I_X^e)`, shifted from contact loci to jets,
+gives the jet formula after inversion of adjunction. For inversion of adjunction, `≥` is a
+comparison on a factorizing embedded log resolution `N → A` with induced `Y → X`, where
+`∑_E (k̂_E(X) − ord_E Jac_X) E = (K_{N/A} − eG)|_Y` for `I_X 𝒪_N = I_Y 𝒪_N(−G)` (de Fernex–Docampo,
+Proposition 4.9). For `≤`, a prime divisor `F` over `A` with centre in `X` has
+maximal divisorial set `W¹(F) ⊂ J_∞(A)`, an irreducible cylinder of codimension `a(F; A, 0) + 1`
+(Ein–Lazarsfeld–Mustaţă 2004); a component of `W¹(F) ∩ J_∞(X)` not contained in `J_∞(X_sing)` lies
+in a maximal divisorial set of `q·val_E` for a divisor `E` over `X`, of codimension `q(k̂_E + 1)`,
+and comparing codimensions gives `q · a_MJ(E; X, 𝔞^c) ≤ a(F; A, 𝔞̃^c I_X^e)` (de Fernex–Docampo,
+proof of Theorem 4.10, Claim 4.11, using Ein–Mustaţă 2009, Lemmas 8.3 and 8.4).
+
+**Corollary (local complete intersections).** For `X` a normal local complete intersection variety
+of dimension `n` and `W ⊊ X` closed, `mld(W; X) = inf_m ((m+1)n − dim π_{m,0}^{-1}(W))`, since
+`mld = mld_MJ` by 7.4 (Ein–Mustaţă 2004, Corollary 3.2; Ein–Mustaţă 2009, Theorems 7.4 and 7.9; both
+stated for uncountable `k`, and both sides of the formula are unchanged by an extension of the
+algebraically closed base field).
+
+*Needs:* 6.3, 7.1–7.5.
+
+**Checks.**
+
+- For smooth `X`, `mld_MJ(W; X) = codim W`, and `π_{m,0}^{-1}(W)` has dimension
+  `(m+1)n − codim W`.
+- The cusp curve `V(y² − x³)` at `W = {0}`: `mld_MJ = −∞`, since `dim X = 1` and 7.4's value
+  `a_MJ(E; X) = −1` is negative. On jets, for `m = 5` the equations force
+  `x⁽¹⁾ = y⁽¹⁾ = y⁽²⁾ = 0` and leave `x⁽²⁾, …, x⁽⁵⁾, y⁽³⁾, y⁽⁴⁾, y⁽⁵⁾` free, so
+  `(m+1)n − dim π_{5,0}^{-1}(0) = 6 − 7 = −1 < 0`, as in the worked example of the cusp.
+- For `X` lci but not normal, such as the nodal cubic, `a_MJ` is defined although `a(E; X, 0)` is not.
+
+### 7.7 Mustaţă's theorem
 
 **Mustaţă's theorem.** For a local complete intersection variety `X` over `k`, `J_m(X)` is
 irreducible for every `m ≥ 1` if and only if `X` is normal with canonical singularities (Mustaţă
 2001, Theorem 3.3; Ein–Mustaţă 2004, Theorem 1.3 with Remark 3.3). With 7.4, equivalently, iff `X`
-has rational singularities (Mustaţă 2001, Theorem 0.1).
+has rational singularities (Mustaţă 2001, Theorem 0.1). In Mather–Jacobian terms: an lci variety
+has all `J_m(X)` irreducible iff it is MJ-canonical, since MJ-canonical varieties are normal with
+rational singularities (Ein–Ishii, Proposition 3.1) and `a_MJ = a` on normal local complete
+intersections (7.4).
 
 The route: by 6.3, irreducibility for all `m` is `dim π_{m,0}^{-1}(X_sing) < (m+1)n` for all `m`,
-and forces normality. By the jet formula this is `mld(X_sing; X) > 0`, that is
+and forces normality. By 7.6's corollary this is `mld(X_sing; X) > 0`, that is
 `mld(X_sing; X) ≥ 1`, discrepancies of a Gorenstein variety being integers. A divisor over `X` with
-centre meeting `X_sm` has `a(E; X) ≥ 0` (it is exceptional over a smooth variety or a divisor of
+centre meeting `X_sm` has `a(E; X, 0) ≥ 0` (it is exceptional over a smooth variety or a divisor of
 `X`), and since `X` is normal no divisor of `X` lies in `X_sing`; so `mld(X_sing; X) ≥ 1` says
-`a(E; X) ≥ 0` for every exceptional `E`: canonical singularities.
+`a(E; X, 0) ≥ 0` for every exceptional `E`: canonical singularities.
 
-*Needs:* 6.3, 7.1–7.4.
+*Needs:* 6.3, 7.4, 7.6.
 
 **Checks.**
 
 - The `A_1` surface singularity: `J_m` irreducible for every `m`.
-- The cone over a smooth plane cubic: `J_2` reducible (6.3 Check), consistent with `a(E; X) = −1`.
+- The cone over a smooth plane cubic: `J_2` reducible (6.3 Check), consistent with `a(E; X, 0) = −1`.
 - The nodal cubic `y² = x²(x + 1)` (not normal): the fibre of `J_1` over the node is the Zariski
   tangent space `𝔸²`, of dimension `2 = (1 + 1) · 1`, so `J_1` is reducible (6.3).
 
@@ -947,10 +1086,13 @@ arbitrary algebras over arbitrary rings; the jet schemes and arc spaces of arbit
 arbitrary bases; their functoriality, base change, smoothness, fibres and local triviality; jets
 of group schemes over arbitrary bases (group structure, truncation kernels, constant-jet
 splitting); the regular-sequence, complete-intersection and Koszul criteria for jet rings;
-cylinders and contact loci in arc spaces of smooth varieties; the Denef–Loeser fibre lemma;
-canonical singularities and minimal log discrepancies of normal Gorenstein varieties, rational
-singularities, Grauert–Riemenschneider vanishing and Elkik's theorem as needed for Mustaţă's
-theorem; and Mustaţă's theorem.
+cylinders and their codimension in arc spaces of arbitrary varieties, contact loci; the
+Denef–Loeser fibre lemma; pairs `(X, 𝔞^c)` with ideals, their log canonical thresholds and minimal
+log discrepancies, Mather and Mather–Jacobian discrepancies of arbitrary varieties and their
+comparison with ordinary discrepancies; the contact-locus formulas for minimal log discrepancies and
+log canonical thresholds on smooth varieties; inversion of adjunction and the jet formula for
+Mather–Jacobian minimal log discrepancies; canonical and rational singularities,
+Grauert–Riemenschneider vanishing and Elkik's theorem; and Mustaţă's theorem as the lci case.
 
 Not owned here:
 
@@ -969,9 +1111,10 @@ Not owned here:
   over every base.
 - Elementary generation of the groups of points `SL_n(k[u]/(u^N)) = (J_{N−1} SL_n)(k)` as matrix
   groups (ElementarySubgroupsOfChevalleyGroups, Layer 4, for every Chevalley group).
-- Discrepancies of divisors over a normal variety, of pairs, klt and lc pairs, and multiplier ideals
-  of pairs (MultiplierIdealsOfPairsAndPointSeparation §§9.10a–9.10b); 7.4 builds its Gorenstein
-  vocabulary on §9.10a.
+- Divisors over a variety, discrepancies of divisorial pairs `(X, Δ)`, klt and lc pairs, and
+  multiplier ideals of pairs (MultiplierIdealsOfPairsAndPointSeparation §§9.10a–9.10b); 7.4 builds
+  its pairs with ideals, Mather–Jacobian and Gorenstein vocabulary on §9.10a. Mather and
+  Mather–Jacobian multiplier ideals, and Du Bois singularities, are not treated.
 - Inversion of adjunction, motivic integration with values in a Grothendieck ring of varieties, and
   Greenberg's and Denef–Loeser's rationality theorems: these lie outside this roadmap.
 - Resolution of singularities (ResolutionOfSingularitiesCharacteristicZero), duality and coherent
@@ -1042,9 +1185,11 @@ Not owned here:
 
 ### From MultiplierIdealsOfPairsAndPointSeparation
 
-- §9.10a: the discrepancy `a(E; X, Δ)` of a prime divisor over a normal variety over a field of
-  characteristic zero with `K_X + Δ` `ℚ`-Cartier, its independence of the model, and its computation
-  on a log resolution; 7.4 uses `a(E; X) = a(E; X, 0)` for normal `X` with `K_X` Cartier.
+- §9.10a: prime divisors over a variety as divisorial valuations, with no model among the data;
+  the discrepancy `a(E; X, Δ)` of a prime divisor over a normal variety over a field of
+  characteristic zero with `K_X + Δ` `ℚ`-Cartier, its independence of the model, klt and lc pairs,
+  and their computation on a log resolution; 7.4 uses `a(E; X, 0)` for normal `X` with `K_X`
+  `ℚ`-Cartier and extends it to pairs with ideals.
 
 ### From SchemeAndStackFoundations
 
@@ -1059,7 +1204,7 @@ Not owned here:
 ### From ResolutionOfSingularitiesCharacteristicZero
 
 - §5.1 principalization and §5.2 embedded resolution, giving log resolutions on which prescribed
-  ideals become invertible with SNC support (7.4, 7.5).
+  ideals become invertible with SNC support (7.4–7.6).
 
 ### From AlgebraicModuliForArithmeticGeometry
 
@@ -1083,21 +1228,44 @@ Not owned here:
 - M. Mustaţă, *Jet schemes of locally complete intersection canonical singularities*, with an
   appendix by D. Eisenbud and E. Frenkel, Invent. Math. 145 (2001), 397–424; arXiv:math/0008002,
   numbered as in its version 5. Lemma 1.2 (2.3); Propositions 1.4–1.7, dimension criteria for jet
-  schemes of lci varieties (6.3); Theorems 0.1 and 3.3 (7.5).
+  schemes of lci varieties (6.3); Theorems 0.1 and 3.3 (7.7).
+- M. Mustaţă, *Singularities of pairs via jet schemes*, J. Amer. Math. Soc. 15 (2002), 599–615;
+  arXiv:math/0102201, numbered as in its version 1. Theorem 0.1, Corollary 0.2, Theorem 3.1 and
+  Corollary 3.4: log canonical and klt pairs and log canonical thresholds on smooth varieties via
+  dimensions of jet schemes (7.5).
+- L. Ein, M. Mustaţă, T. Yasuda, *Jet schemes, log discrepancies and inversion of adjunction*,
+  Invent. Math. 153 (2003), 519–535; arXiv:math/0209392, numbered as in its version 3.
+  Definition 1.1 (7.4); §2, codimension of cylinders on singular varieties (7.1); Corollary 2.5 and
+  Theorem 2.6, minimal log discrepancies via contact loci (7.5).
+- T. de Fernex, R. Docampo, *Jacobian discrepancies and rational singularities*, J. Eur. Math. Soc.
+  16 (2014), 165–199; arXiv:1106.2172, numbered as in its version 5. Definition 3.1, Remark 3.2,
+  Propositions 3.3–3.4 and Corollary 3.5, Mather and Jacobian discrepancies (7.4); Definitions 4.1
+  and 4.3, Remarks 4.2 and 4.4 (7.4); Proposition 4.9 and Theorem 4.10 with Claim 4.11, inversion of
+  adjunction (7.6).
+- S. Ishii, *Mather discrepancy and the arc spaces*, Ann. Inst. Fourier 63 (2013), 89–111;
+  arXiv:1106.0345, numbered as in its version 2. Definitions 3.1 and 3.3 (7.4); Proposition 2.13
+  (7.6); Propositions 3.5 and 3.7, Mather invariants via contact loci (7.6); Corollary 3.6 (7.5);
+  Proposition 3.10, inversion of adjunction (7.6).
+- L. Ein, S. Ishii, *Singularities with respect to Mather–Jacobian discrepancies*, in Commutative
+  Algebra and Noncommutative Algebraic Geometry II, MSRI Publ. 68, Cambridge Univ. Press (2015),
+  125–168; arXiv:1310.6882, numbered as in its version 1. Definitions 2.1, 2.3, 2.7 and Remarks 2.4,
+  2.5 (7.4); Propositions 2.9 and 2.13, inversion of adjunction and the jet formula (7.6);
+  Proposition 3.1 (7.7).
 - L. Ein, M. Mustaţă, *Inversion of adjunction for local complete intersection varieties*, Amer. J.
   Math. 126 (2004), 1355–1365; arXiv:math/0301164, numbered as in its version 2. Corollary 3.2,
-  reducing minimal log discrepancies of lci varieties to a smooth ambient variety; Theorem 1.3 and
-  Remark 3.3 (7.5).
+  reducing minimal log discrepancies of lci varieties to a smooth ambient variety (7.6); Theorem 1.3
+  and Remark 3.3 (7.7).
 - L. Ein, M. Mustaţă, *Jet schemes and singularities*, in Algebraic Geometry Seattle 2005, Proc.
   Sympos. Pure Math. 80.2, AMS (2009), 505–546; arXiv:math/0612862, numbered as in its version 2.
   Survey over an algebraically closed field: Corollary 2.11 (4.3), (3.1) (4.4), Lemma 6.1 and
-  Theorem 6.2 (7.3), §7 with Theorems 7.4 and 7.9 (7.4, 7.5), Corollary 9.3 and Remark 9.6 (7.4).
+  Theorem 6.2 (7.3), §7 with Theorems 7.4 and 7.9 (7.5, 7.6), Corollary 9.3 and Remark 9.6 (7.4),
+  Lemmas 8.3 and 8.4 (7.6).
 - L. Ein, R. Lazarsfeld, M. Mustaţă, *Contact loci in arc spaces*, Compos. Math. 140 (2004),
   1229–1244; arXiv:math/0303268, numbered as in its version 4. §1, cylinders (7.1); Introduction
-  and §2, contact loci of SNC divisors (7.2).
+  and §2, contact loci of SNC divisors (7.2); maximal divisorial sets and their codimension (7.6).
 - J. Denef, F. Loeser, *Germs of arcs on singular algebraic varieties and motivic integration*,
   Invent. Math. 135 (1999), 201–232; arXiv:math/9803039, numbered as in its version 1. Lemma 3.4,
-  the fibre lemma (7.3).
+  the fibre lemma (7.3); Lemma 4.1, the stable fibration of truncations over `Cont^e(Jac_X)` (7.1).
 - J. Kollár, S. Mori, *Birational Geometry of Algebraic Varieties*, Cambridge Tracts in Math. 134
   (1998). Corollary 5.24: a normal Gorenstein variety has rational singularities iff it has canonical
   singularities (7.4).

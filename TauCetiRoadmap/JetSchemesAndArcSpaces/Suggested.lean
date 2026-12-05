@@ -33,9 +33,12 @@ Not statable at the pins:
   group scheme. For affine `G = Spec H` with `H` finitely presented they are statements about Tau
   Ceti's Hopf algebra `WeilRestriction.instHopfAlgebra` and its points, which Tau Ceti already
   provides, transported along `jetAlgebra.exists_algEquiv_weilRestriction`;
-* Mustaţă's theorem (7.5) and the jet formula for minimal log discrepancies: they need
-  canonical singularities and minimal log discrepancies, which have no carrier at the pins, and
-  the jet scheme of a non-affine variety.
+* the statements of Layer 7: the contact-locus formulas for minimal log discrepancies and log
+  canonical thresholds of pairs `(X, 𝔞^c)` (7.5), Mather–Jacobian discrepancies, inversion of
+  adjunction and the jet formula for `mld_MJ` of an arbitrary variety (7.4, 7.6), and Mustaţă's
+  theorem as its lci case (7.7): they need divisors over a variety, discrepancies, log
+  resolutions and minimal log discrepancies, which have no carrier at the pins, and the jet scheme
+  of a non-affine variety.
 -/
 
 universe u v
