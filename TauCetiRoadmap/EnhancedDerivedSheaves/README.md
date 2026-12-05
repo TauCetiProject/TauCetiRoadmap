@@ -27,7 +27,7 @@ The layer labels are identifiers that other roadmaps cite; the build order diffe
 | [E1](#layer-e1-unbounded-derived-sheaves-and-presentability) | The enhanced derived category `D∞(O)` | Supplied replacement, tensor–Hom and dg comparisons, point-site derived `Hom, Lf^∗ ⊣ Rf_∗`, Koszul reindexing, perfect `𝔽_p`-algebras, Dqc, affine tensor comparison, perfect base change and perfect proper-support pushforward |
 | [E3](#layer-e3-coherent-diagrams-kan-extensions-and-adjoints) | Kan extensions and adjoints | Relative left Kan extension, representability, the adjoint functor theorem, localizations, presentable limits, compact generation, ringed diagrams, mates |
 | [E2:towers, additive](#layer-e2towers-coherent-towers-and-pro-towers) | Towers | `Rlim = fib(1 − s)`, ordinary and stable pro-zero towers |
-| [E5:abstract](#layer-e5abstract-the-monoidal-stable-categorical-baseline) | Extensions of the supplied monoidal framework | Operadic algebras and scalar extension, derived families, the symmetric monoidal `D∞(O)`, idempotent completion, Barr–Beck–Lurie |
+| [E5:abstract](#layer-e5abstract-the-monoidal-stable-categorical-baseline) | Extensions of the supplied monoidal framework | Operadic algebras and scalar extension, derived families, the symmetric monoidal `D∞(O)`, idempotent completion, Barr–Beck–Lurie, bar and cobar resolutions of an adjunction |
 | [E2:towers, multiplicative](#layer-e2towers-coherent-towers-and-pro-towers) | Multiplicative towers | Products of `lim¹` classes and derived-limit filtrations, using E5:abstract |
 | [E5:presentability](#layer-e5presentability-presentable-categories-ind-completion-and-their-extensions) | Large categories | Ind comparisons, *PrL* and its limits, `Sp, ⊗` of presentable categories, group actions, dualizable and rigid categories |
 | [E5:descent](#layer-e5descent-descendable-algebras-and-module-descent) | Descendability | Finite index, module descent, uniform index along colimits |
@@ -1405,7 +1405,7 @@ Layers E0 and E1 for additive towers; E5:abstract.1–E5:abstract.2 for the mult
 
 ## Layer E5:abstract: The monoidal stable categorical baseline
 
-This layer uses the symmetric monoidal, operadic, localization and module framework supplied by BordismFormalGroups F6.5. It extends that framework to O-monoidal categories and general operadic algebras, scalar extension and relative tensor, left-derivable families, the monoidal sheaf realization, exact monoidal comparisons, idempotent completion, thick tensor closure and Barr–Beck–Lurie. The stable categories use E0.4's supplied definition. The layer follows E0, E1 and E3.
+This layer uses the symmetric monoidal, operadic, localization and module framework supplied by BordismFormalGroups F6.5. It extends that framework to O-monoidal categories and general operadic algebras, scalar extension and relative tensor, left-derivable families, the monoidal sheaf realization, exact monoidal comparisons, idempotent completion, thick tensor closure, Barr–Beck–Lurie and the bar and cobar resolutions of an adjunction with their layers in the stable case. The stable categories use E0.4's supplied definition. The layer follows E0, E1 and E3.
 
 ### E5:abstract.1 Symmetric monoidal ∞-categories and ∞-operads
 
@@ -1551,6 +1551,25 @@ Supplied by `BordismFormalGroups` F6.5, the quotient/Ind sub-lane: the stable qu
 
 *Needs:* *adjointFunctorTheorem*; *operadicAlgebras*; Tau Ceti `SSet.slice`; Mathlib `CategoryTheory.Functor.ReflectsIsomorphisms`.
 
+### E5:abstract.6 Bar and cobar resolutions of an adjunction
+
+**The counit bar resolution** (*counitBarResolution*). Let `F : C ⇄ D : G` be an adjunction of ∞-categories (Layer E3), `F ⊣ G`, with unit `η : id_C → GF` and counit `ε : FG → id_D`. For D in D construct the augmented simplicial object `Bar_•(D) → D` with `Bar_n(D) = (FG)^{n+1} D`, faces induced by ε, degeneracies induced by η and augmentation `ε_D`, functorially in D. Prove that `G(Bar_•(D)) → G(D)` is split in the sense of HA Definition 4.7.2.2 (it extends along `Δ_+ ⊆ Δ_{−∞}`, the extra degeneracies being induced by η), hence a colimit diagram in C preserved by every functor out of C. Prove: if G is conservative, and D admits geometric realizations of G-split simplicial objects and G preserves them, then `|Bar_•(D)| → D` is an equivalence, naturally in D. In particular this holds when D admits geometric realizations and G is conservative and preserves them. (HA Definition 4.7.2.2 and Remarks 4.7.2.3–4.7.2.4, p. 677; Proposition 4.7.3.14 and Remark 4.7.3.15, p. 689; for modules over an algebra, Example 4.7.2.7, pp. 678–679.)
+
+**Layers in the stable case** (*counitBarResolution_layers*). If moreover C and D are stable and F and G are exact, put `d = cofib(η : id_C → GF)`, an exact endofunctor of C. Prove that the skeletal filtration of `|Bar_•(D)|` has `gr₀ = FG(D)` and, for every `n ≥ 0`, `gr_n ≃ F dⁿ G(D)[n]`, naturally in D. Route: by HA Remark 1.2.4.3 (p. 67) `gr_n` is `cofib(L_n → Bar_n)[n]` for the latching object `L_n`; in `Bar_n = F(GF)ⁿG(D)` the latching map is the punctured n-cube of unit maps `id_C → GF` inserted in the n inner slots, and its total cofibre, computed one slot at a time by exactness of F, G and GF, is `F dⁿ G(D)`.
+
+**The cobar resolution** (*unitCobarResolution*). Dually, for C in C the augmented cosimplicial object `C → (GF)^{•+1} C`, with cofaces from η and codegeneracies from ε, becomes split after applying F. If F is conservative, and C admits totalizations of F-split cosimplicial objects and F preserves them, then `C → Tot (GF)^{•+1} C` is an equivalence. In the stable case, with `e = fib(ε : FG → id_D)`, the coskeletal tower has layers `G eⁿ F(C)[−n]`. Prove this by applying the two previous targets to the opposite adjunction `Gᵒᵖ ⊣ Fᵒᵖ`. The descent form for an augmented cosimplicial ∞-category with left adjointable squares is HA Corollary 4.7.5.3 (p. 705), used in Layer E5:descent.
+
+**The dg case** (*dgAdjunction_barResolution*). For a dg adjunction `F ⊣ G` between pretriangulated dg categories over a commutative ring (dg functors with a natural isomorphism of Hom complexes `Hom(FX, Y) ≅ Hom(X, GY)`), prove that `TauCeti.dgNerve` carries it to an adjunction of stable ∞-categories, using `TauCeti.dgNerve.rightMappingSpaceIso` for the mapping-space equivalence and *dgNerve_shift_cone_comparison* for stability and exactness. Deduce the counit bar resolution and its layers in the homotopy category of the dg category, whenever the conservativity and realization hypotheses hold on the dg nerves.
+
+**Checks.**
+
+- For the identity adjunction, `d = 0`, the bar resolution of D is the constant simplicial object, and all layers above degree zero vanish.
+- For an algebra A in a stable monoidal ∞-category C and the free–forgetful adjunction `C ⇄ LMod_A(C)`, `Bar_•(M)` is `Bar_A(A, M)_•` of HA Construction 4.4.2.7 (p. 576) and `d = cofib(1 → A) ⊗ −`, so the layers are `A ⊗ cofib(1 → A)^{⊗n} ⊗ M[n]`: the normalized bar resolution with the reduced algebra `Ā` (Example 4.7.2.7).
+- Conservativity cannot be dropped: for `G = pr₁ : C × C → C` with left adjoint `(id, 0)`, the realization of `Bar_•(Y₁, Y₂)` is `(Y₁, 0)`, not `(Y₁, Y₂)`.
+- For a dg category C over k, the restriction functor from right C-modules to families of k-complexes indexed by the objects of C is conservative, preserves all colimits and has the left adjoint `N ↦ ⊕_X N(X) ⊗ C(−, X)`; its bar resolution is the two-sided bar resolution `B(C, C, N) → N`, and the layers `F dⁿ G(N)[n]` are the summands of its normalized form, with the reduced Hom complexes `C(X, X)/k·id` in the inner slots.
+
+*Needs:* E5:abstract.5; Layer E3 (adjunctions, unit and counit, Kan extensions); E0.4 (stable fibre/cofibre calculus, geometric realizations); E0.6 (`TauCeti.dgNerve`, `TauCeti.dgNerve.rightMappingSpaceIso`, *dgNerve_shift_cone_comparison*); E3.3 (stable colimits and the skeletal filtration of a realization); Mathlib `CategoryTheory.Functor.ReflectsIsomorphisms`.
+
 ### Examples
 
 - For a commutative ring `R, D∞(R)` is a symmetric monoidal stable ∞-category with unit `R[0]`; `CAlg(D∞(R))` contains the ordinary commutative R-algebras, and `Mod_A(D∞(R))` for such an A is `D∞(A)`.
@@ -1558,7 +1577,7 @@ Supplied by `BordismFormalGroups` F6.5, the quotient/Ind sub-lane: the stable qu
 
 ### Dependencies
 
-Layers E0, E1 and E3; `BordismFormalGroups` F6.5 (operadic, localization, LM, quotient and Ind sub-lanes). Mathlib (symmetric monoidal categories, the Grothendieck construction, Karoubi envelopes, homotopy categories of simplicial sets, object properties, conservative functors).
+Layers E0 (including the dg nerve of E0.6), E1 and E3; `BordismFormalGroups` F6.5 (operadic, localization, LM, quotient and Ind sub-lanes). Mathlib (symmetric monoidal categories, the Grothendieck construction, Karoubi envelopes, homotopy categories of simplicial sets, object properties, conservative functors).
 
 ## Layer E5:presentability: Presentable categories, Ind-completion and their extensions
 
@@ -2920,6 +2939,7 @@ All earlier layers.
 - Layer E3 (Kan extensions, adjoints, localizations, mates): `AdicCoefficientsAndComparisons`, `DerivedDeRhamCohomology`, `DiamondEtaleCohomology`, `DiamondSixOperations`, `EtaleDualityAndPerverseSheaves`, `PerfectoidQuotients`, `GeometricSatakeAndFusion`, `HabiroRings`, `PrismaticCohomology`, `RefinedTraceMethods`, `VStackSheavesAndLisseCategories`.
 - Layer E4 (derived completion and reconstruction): `AdicCoefficientsAndComparisons`, `PerfectoidQuotients`, `VStackSheavesAndLisseCategories`, `AInfCohomology`, `CohomologyComparisons`, `EtaleDualityAndPerverseSheaves`, `LefschetzPencilsAndVanishingCycles`, `HabiroCohomologyFoundations`.
 - Layers E5:abstract, E5:presentability and E5:descent (higher algebra, large categories, descent): `GeneralAlgebraicKTheory`, `GeometricSatakeAndFusion`, `HabiroRings`, `HabiroCohomologyFoundations`, `HeckeStacksAndLocalShtukas`, `LanglandsParameterStacks`, `MotivicEtaleKTheory`, `RefinedTraceMethods`, `StableHomotopyKTheory`, `VStackSheavesAndLisseCategories`, `PrismaticCohomology`, `AInfCohomology`.
+- Section E5:abstract.6 (bar and cobar resolutions of an adjunction and their stable layers): `LocalizationOfDGCategories` (two-sided bar resolutions of dg modules).
 - Layer E5:animation (animated rings): `DerivedDeRhamCohomology`, `LanglandsParameterStacks`, `PerfectoidQuotients`, `PrismaticCohomology`, `HabiroCohomologyFoundations`, `RefinedTraceMethods`.
 - Layers E5:cotangent-export and E5:spectra-comparison (animated refinements of the supplied cotangent models): `PrismaticCohomology`, `HabiroRings`, `MotivicEtaleKTheory`, `RefinedTraceMethods`, `StableHomotopyKTheory`.
 
@@ -2934,7 +2954,7 @@ This roadmap owns the dg and quasicategorical comparisons for enhanced sheaves a
 - relative Kan-extension lifting, finality, presentable-category representability and adjoint criteria, accessible localizations of presentable categories, limits of presentable categories, compact generation, ringed diagrams and coherent mates (Layer E3);
 - derived limits of towers and multiplicative derived-limit filtrations, on Tau Ceti's pro-zero towers and pro-isomorphisms (Layer E2:towers), the inverse-limit theory of replete topoi (slices and covers, relative epimorphisms, countable products, the amplitude of Rlim, the Milnor sequence and pro-zero errors), Postnikov completion and convergence, compact generation of the derived category of a locally weakly contractible topos, hypercover descent, sheaves of spaces, and h-descent on perfect schemes with the descendability results for schemes that it needs (Layer E2);
 - derived completion of sheaves, the completed tensor product, Koszul models, regular ideals and coefficient-system reconstruction (Layer E4); its point-topos case is compared with the module completion supplied by DerivedModuleAlgebra §§1.2–1.5;
-- operadic algebra and scalar-extension theory on the supplied monoidal and module framework, derived families, the monoidal sheaf comparison, idempotent completion and Barr–Beck–Lurie (Layer E5:abstract); compact-object and ordinary Ind comparisons, presentable categories, spectra, the tensor product of presentable categories, group actions, dualizable and rigid categories (Layer E5:presentability); descendable algebras and module descent (Layer E5:descent); animation, animated rings, Frobenius and Witt vectors on animated `𝔽_p`-algebras (Layer E5:animation); the coherent animated refinement of the supplied cotangent complex and derived powers, and the comparison of animated rings with commutative algebra objects (Layer E5:cotangent-export); Eilenberg–Mac Lane rings and the module comparison (Layer E5:spectra-comparison).
+- operadic algebra and scalar-extension theory on the supplied monoidal and module framework, derived families, the monoidal sheaf comparison, idempotent completion, Barr–Beck–Lurie and the bar and cobar resolutions of an adjunction between ∞-categories or dg categories, with their stable layers `F dⁿ G[n]` (Layer E5:abstract); compact-object and ordinary Ind comparisons, presentable categories, spectra, the tensor product of presentable categories, group actions, dualizable and rigid categories (Layer E5:presentability); descendable algebras and module descent (Layer E5:descent); animation, animated rings, Frobenius and Witt vectors on animated `𝔽_p`-algebras (Layer E5:animation); the coherent animated refinement of the supplied cotangent complex and derived powers, and the comparison of animated rings with commutative algebra objects (Layer E5:cotangent-export); Eilenberg–Mac Lane rings and the module comparison (Layer E5:spectra-comparison).
 
 The boundaries are as follows.
 
