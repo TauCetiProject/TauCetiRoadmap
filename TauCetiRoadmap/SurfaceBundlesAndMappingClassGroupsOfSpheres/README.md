@@ -39,8 +39,11 @@ MappingClassGroupsAndCanonicalRepresentations Layer 0. It takes the algebraic Ar
 `B_n` on `F_n` and its faithfulness from GeometricTopology §4.2.8, and builds on Tau Ceti's
 `TauCeti.BraidGroup`, `TauCeti.MappingTorus`, `TauCeti.SmoothMappingTorus` and
 `TauCeti.ContMDiffFiberBundle`. The fibration homotopy sequence and the Wang sequence come from
-AlgebraicTopology §§5.2 and 5.5. Downstream, the GraphManifolds roadmap takes its torus bundles
-and torus mapping classes from Layer 4.
+AlgebraicTopology §§5.2 and 5.5. Bundles over graphs live over the realization of a graph built
+in the GraphsOfSpaces roadmap (open PR 3773). Downstream, the GraphManifolds roadmap (open PR 3772)
+takes its torus bundles and torus mapping classes from Layer 4, and the FourDimensionalTorusSurgery
+roadmap (open PR 3780) its torus conventions, linear representatives, gluings along tori and torus
+bundles.
 
 Layer 1 sets up marked and holed discs and spheres, half twists and the capping maps. Layer 2
 proves Artin's theorem and the free-group action, and the framed version for holed discs. Layer 3
@@ -658,8 +661,8 @@ For a finite connected `TauCeti.SerreGraph` `Γ` and an edge labelling `φ : Γ.
 `φ (Γ.rev e) = (φ e)⁻¹`, define the total space `E(Γ, φ)`: one copy of `F × [0, 1]` per geometric
 dart `e`, glued to one copy `F × {v}` per vertex by `(x, 0)_e ∼ (x, Γ.src e)` and
 `(x, 1)_e ∼ (φ e x, Γ.tgt e)`, and with the copy of `Γ.rev e` identified with that of `e` by
-`(x, s)_e ∼ (φ e x, 1 − s)_{Γ.rev e}`. It lies over the realization `|Γ|` of the GraphsOfSpaces
-roadmap, and transport along `e` from `Γ.src e` to `Γ.tgt e` is `φ e`. Prove that `E(Γ, φ) → |Γ|` is a fibre bundle with fibre `F`, that its
+`(x, s)_e ∼ (φ e x, 1 − s)_{Γ.rev e}`. It lies over the realization `|Γ|`, the total space of the
+graph of points `GraphOfSpaces.points Γ` of the GraphsOfSpaces roadmap (open PR 3773, §2.2), and transport along `e` from `Γ.src e` to `Γ.tgt e` is `φ e`. Prove that `E(Γ, φ) → |Γ|` is a fibre bundle with fibre `F`, that its
 monodromy along an edge path `e_1 ⋯ e_k` (traversed in that order) is `[φ e_k] ⋯ [φ e_1]` in the
 convention of §5.2, that relabelling by isotopic homeomorphisms or changing `φ` by a vertex
 cochain gives isomorphic bundles, and the classification: every bundle over `|Γ|` with fibre `F`
@@ -670,8 +673,8 @@ the edges off the tree (FreeGroupsAndLimitGroups §2.2). If every `φ e` fixes `
 `v ↦ (x₀, v)` is a section and `π₁(E(Γ, φ)) ≅ π₁(F, x₀) ⋊ π₁(Γ, v₀)`, the edge `e` off the tree
 acting by `(φ e)_*` (§5.4, `|Γ|` being aspherical). The smooth version uses diffeomorphism labels.
 
-*Needs:* §§5.1, 5.2, 5.4; GraphsOfSpaces (realization of a Serre graph, its asphericity and its
-fundamental group); FreeGroupsAndLimitGroups §2.2; Tau Ceti `TauCeti.SerreGraph`.
+*Needs:* §§5.1, 5.2, 5.4; GraphsOfSpaces (open PR 3773) §§2.2, 3.3, 5.4 (realization of a Serre
+graph, its fundamental group and its asphericity); FreeGroupsAndLimitGroups §2.2; Tau Ceti `TauCeti.SerreGraph`.
 
 **Checks.**
 - The rose with one loop recovers the mapping torus of §5.3, with monodromy `[φ e]` along the
@@ -771,14 +774,23 @@ Not in scope, with owners:
   Ceti `TauCeti.BraidGroup`. The algebraic Artin action and its faithfulness: GeometricTopology
   §4.2.8. Configuration spaces: ReductiveGroups 11A.
 - Seifert fibrations of mapping tori and graph manifolds: GeometricTopology §8.4 and the
-  GraphManifolds roadmap (draft PR 3772), which consumes Layer 4.
+  GraphManifolds roadmap (open PR 3772).
 - Surgery on tori in four-manifolds and gluings along `T² × S¹`: the FourDimensionalTorusSurgery
-  roadmap.
-- Fundamental groups of graphs of spaces in general: GraphsOfSpaces. Here only bundles over graphs.
+  roadmap (open PR 3780).
+- Fundamental groups of graphs of spaces in general: the GraphsOfSpaces roadmap (open PR 3773).
+  Here only bundles over graphs.
 - The Wang sequence and the fibration homotopy sequence: AlgebraicTopology §§5.2, 5.5.
 - Classification of surface bundles over closed bases (Earle–Eells), the Birman–Hilden theory
   beyond the four-punctured sphere, curve complexes, Nielsen–Thurston classification and
   pseudo-Anosov theory are not in this roadmap.
+
+Downstream consumers:
+
+- The GraphManifolds roadmap (open PR 3772) consumes §4.1 (linear representatives of torus mapping
+  classes) and §4.4 (classification of torus bundles) in its §3.4.
+- The FourDimensionalTorusSurgery roadmap (open PR 3780) consumes the torus and fundamental-group
+  conventions, §4.1, §4.2 (gluing along tori), §4.3 (torus bundles and their homology), §4.4, and
+  §§5.3, 6.2 for the fibred case of knot surgery.
 
 ## Exact supplier contracts
 
@@ -840,10 +852,12 @@ configuration-space description of `TauCeti.BraidGroup n` with counterclockwise 
 
 §2.2 (maximal trees; the fundamental group of a Serre graph is free on the edges off a tree).
 
-### From GraphsOfSpaces
+### From GraphsOfSpaces (open PR 3773)
 
-The realization `|Γ|` of a finite `TauCeti.SerreGraph`, its asphericity and the identification of
-`π₁(|Γ|, v₀)` with the combinatorial fundamental group.
+§2.2 (the realization `|Γ|` of a finite `TauCeti.SerreGraph` as the total space of
+`GraphOfSpaces.points Γ`), §3.3 (with §1.3, the identification of `π₁(|Γ|, v₀)` with the
+combinatorial fundamental group, free on the edges off a spanning tree) and §5.4 (its
+asphericity); used in §6.1.
 
 ### From SurfaceTopology (open roadmap PR 271)
 
