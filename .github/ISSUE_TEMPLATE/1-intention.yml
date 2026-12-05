@@ -369,6 +369,7 @@ body:
         - GibbsMeasuresAndTheIsingModel
         - GibbsSpecificationsGeneralSpinAndPseudolikelihood
         - GlaubermanZStar
+        - GlobalFields
         - GlobalGaloisDeformations
         - GlobalGaloisDeformationsPartII
         - GlobalHolomorphicFunctions
