@@ -22,8 +22,12 @@ coresolutions, and S6.3–S6.4 relate the projective dimensions of standards to 
 chains of projectives. The bounded recollement (S7.3) needs the six functors of a heredity
 step. Strict fullness (S7.4) uses the functor on bounded derived categories
 induced by the inclusion of the exact category of filtered objects. Recognition in S8.1
-and S8.2 needs labeled projective covers with Verma flags in a central-character summand
-and Weyl flags for modules over the native Schur algebra, respectively.
+needs labeled projective covers with Verma flags in a central-character summand.
+The dominance-labelled Schur quasiheredity theorem in S8.2 needs the partition-indexed
+Weyl modules and transpose duality supplied through ModularSchurWeyl and ReductiveGroups,
+and the comparison of S8.2's constructed projective Weyl flags with `LabelledCovers`.
+These Weyl-module interfaces are not yet available at the pin; S8.2 constructs the flags
+as part of its proof, rather than assuming them in the theorem.
 -/
 
 namespace TauCetiRoadmap.RepresentationTheory.StratifiedAlgebras

@@ -131,8 +131,9 @@ summed over all infinite places, appears in both bounds and cancels. Here
 
 The source forms are algebraic modular forms on the unitary group of a definite Hermitian space
 `X₀` of rank `k`, of large weight at the `a`-places. A Poincaré series carries them to forms on
-`U(Y₀)`, and the idempotent, after a translate by an element of `Ḡ`, to target forms. An iterated
-seesaw identity shows that the chain `Θ_ϑ` applied to the Poincaré series of a ramified source form
+`U(Y₀)`, and the idempotent, after a translate by an element of `Ḡ`, to target forms. The chain
+identity says that the chain `Θ_ϑ` applied to the image of a ramified source form under the
+Poincaré map (the orthogonal projection of a Poincaré series to the forms of principal level)
 is a nonzero constant, the same for all twists, times a composite lift: a finite combination of
 chains of `m` theta lifts between definite spaces `X₀, …, X_m`, restricted to a definite subspace
 `Y_m` of `X_m`. Through the theta kernels these chains are written with derivatives at the origin of
@@ -274,7 +275,7 @@ lower bound.
   which counts primes; the integral vacuum vector; and the sharpness of the bound.
 - [**Theta lift chains and the seesaw identity**](ThetaLiftChainsAndTheSeesawIdentity/README.md):
   the first half of the upper bound: theta kernels between definite spaces; the main objects of
-  the argument, source forms, target forms and chains of theta lifts; and the seesaw identity.
+  the argument, source forms, target forms and chains of theta lifts; and the chain identity.
 - [**Composite theta lifts and short forms**](CompositeThetaLiftsAndShortForms/README.md):
   the second half of the upper bound, Theorem A: elementary divisors of a Hecke operator, the
   divisibility of the composite lift at each prime, its size, and the short source forms.
@@ -322,10 +323,10 @@ library and from other roadmaps.
   modulus, zero symmetry for all characters, the theta series of a character, zero density for
   quadratic twists and a prime twist without zeros in a box.
 - [**Theta functions and units of CM lattices**](ThetaFunctionsAndUnitsOfCMLattices/README.md):
-  complex multiplication as used: CM lattices and their classes, the sigma and theta functions of a
-  CM lattice, the Galois action on their Taylor coefficients, the formal group and its Lubin–Tate
-  property at every prime, duplication formulas, the Kronecker limit formula and the Chowla–Selberg
-  class mean, integrality and unit properties.
+  complex multiplication as used: CM lattices and their classes, the reduced theta function and the
+  theta function of a CM lattice, the Galois action on their Taylor coefficients, the formal group
+  and its Lubin–Tate property at every prime, duplication formulas, the Kronecker limit formula and
+  the Chowla–Selberg class mean, integrality and unit properties.
 - [**Roadmap: idelic reciprocity, cocycle counts and cyclotomic class groups**](IdelicReciprocityCountsAndCyclotomicClassGroups/README.md):
   what the route needs beyond the class field theory already in the library: the link between
   places of a fixed algebraic closure and completions, the cocycle counts replacing duality and the
@@ -359,9 +360,10 @@ library and from other roadmaps.
 - [**p-adic comparison for the cohomology of functors on test rings**](PadicComparisonForFunctorCohomology/README.md):
   the p-adic comparison statements that the route proves for its own cohomology in place of the
   primitive, crystalline and Hodge–Tate comparison theorems.
-- [**Crystalline representations and Kisin modules**](CrystallineRepresentationsAndKisinModules/README.md):
-  the p-adic Hodge theory used: crystalline representations defined through B_max, period rings as
-  used, Kisin modules over Kummer charts and frames, the limit theorem for crystalline
+- [**Crystalline representations and value-field modules over Kummer charts**](CrystallineRepresentationsAndKisinModules/README.md):
+  the p-adic Hodge theory used: the crystalline predicate of PadicPeriodRings and its B_max
+  criterion, Mathlib's de Rham rings and the maximal period rings supplied by PadicPeriodRings,
+  value-field modules over Kummer charts and frames, the limit theorem for crystalline
   representations, Bloch–Kato-type local conditions, Hodge–Tate cocharacters.
 - [**Abelian schemes with theta structures and their cohomology**](AbelianSchemesWithThetaStructuresAndTheirCohomology/README.md):
   moduli of abelian varieties as used: abelian schemes and isogenies, line bundles and theta

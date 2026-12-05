@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"IntegralHeckeAndGaloisDeterminants","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"general Amitsur formula, trace is a pseudocharacter, scalar extension, determinant kernel, Cayley-Hamilton, continuity, coordinate ring and Vaccarino, 0.6, 0.7","state":"partial"},{"id":"Layer 3a","remaining":"GSp4 dual-spin polynomial, its geometric-Frobenius conversion, and the full similitude multiplier identity","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3b","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"}],"readme_sha":"16a25a52b7a865ecf40c70120c6e374db557155fe6825cef34aa7afeb4576d57","roadmap":"IntegralHeckeAndGaloisDeterminants","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+# Status: IntegralHeckeAndGaloisDeterminants
+
+This file documents the status of the IntegralHeckeAndGaloisDeterminants roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Two layers are under way. Layer 0 has the determinant itself, its characteristic polynomial and trace, and the first comparison theorems, but not the representability, continuity or duality results. Layer 3a has most of the `GLₙ` Hecke polynomial conventions, but none of the `GSp₄` material. Layers 1, 2, 3b, 4, 5 and 6, from reconstruction through to the Ribet modules, have not begun.
+
+### Named results
+
+- **Coefficient reconstruction from group words** — over any commutative ring, a determinant on a monoid algebra is determined by its characteristic polynomials at the monoid elements, with no invertibility hypothesis ([`Determinant.eq_of_charpoly_eq`](https://taucetiproject.org/docs/TauCeti/RingTheory/PolynomialLaw/Determinant/Reconstruction.html#TauCeti.Determinant.eq_of_charpoly_eq)).
+- **The integral Newton identities** — `k·Λₖ(x)` equals an alternating sum of the products `Λₖ₋ⱼ₋₁(x)·Tr(xʲ⁺¹)`, for any determinant ([`Determinant.mul_charCoeff_eq_sum_trace_pow`](https://taucetiproject.org/docs/TauCeti/RingTheory/PolynomialLaw/Determinant/Newton.html#TauCeti.Determinant.mul_charCoeff_eq_sum_trace_pow)).
+- **A determinant is determined by its trace when `d!` is invertible** — this holds more generally whenever multiplication by `d!` is injective ([`Determinant.injective_trace`](https://taucetiproject.org/docs/TauCeti/RingTheory/PolynomialLaw/Determinant/Reconstruction.html#TauCeti.Determinant.injective_trace)).
+- **`D(1 + rr′) = D(1 + r′r)`** — Chenevier's Lemma 1.12(i), here over additively cancellative coefficients ([`Determinant.map_one_add_mul_comm`](https://taucetiproject.org/docs/TauCeti/RingTheory/PolynomialLaw/Determinant.html#TauCeti.Determinant.map_one_add_mul_comm)).
+- **Classical and cohomological `GL₂` Hecke polynomials agree** — for a newform, `X² − T₁X + pT₂` is the classical polynomial when `T₁ = aₚ` and `T₂ = χ(p)p^{k−2}`. At geometric Frobenius, the characteristic polynomial factors through the Satake parameters ([`glnHeckePolynomial_glnHeckeEigenvalues`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Newforms/HeckePolynomial.html#HeckeRing.GL2.Newform.glnHeckePolynomial_glnHeckeEigenvalues), [`charpoly_inv_eq_prod_satakeParameters`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Newforms/HeckePolynomial.html#HeckeRing.GL2.Newform.charpoly_inv_eq_prod_satakeParameters)).
+
+### Notable definitions and infrastructure
+
+- **Chenevier determinants** ([`Determinant`](https://taucetiproject.org/docs/TauCeti/RingTheory/PolynomialLaw/Determinant.html#TauCeti.Determinant)) are the roadmap's central object, along with their [characteristic polynomial](https://taucetiproject.org/docs/TauCeti/RingTheory/PolynomialLaw/Determinant.html#TauCeti.Determinant.charpoly). They are closed under [products](https://taucetiproject.org/docs/TauCeti/RingTheory/PolynomialLaw/Determinant/Mul.html#TauCeti.Determinant.mul), [restriction](https://taucetiproject.org/docs/TauCeti/RingTheory/PolynomialLaw/Determinant/Comap.html#TauCeti.Determinant.comap) and [character twists](https://taucetiproject.org/docs/TauCeti/RingTheory/PolynomialLaw/Determinant/Comap.html#TauCeti.Determinant.twist), so the Hecke-polynomial and Frobenius statements can be made for arbitrary determinants.
+- **The kernel of a polynomial law** ([`PolynomialLaw.ker`](https://taucetiproject.org/docs/TauCeti/RingTheory/PolynomialLaw/Kernel.html#PolynomialLaw.ker)) is the largest submodule through which the law factors, and the [induced law is faithful](https://taucetiproject.org/docs/TauCeti/RingTheory/PolynomialLaw/Kernel.html#PolynomialLaw.isFaithful_liftQ_ker). It is the starting point for the kernel of a determinant and for Cayley–Hamilton quotients.
+- **Pseudocharacters** ([`IsPseudocharacter`](https://taucetiproject.org/docs/TauCeti/RingTheory/Pseudocharacter/Basic.html#TauCeti.IsPseudocharacter)) are defined over an arbitrary commutative ring through [cycle terms](https://taucetiproject.org/docs/TauCeti/GroupTheory/Perm/Cycle/Product.html#TauCeti.cycleTerm), with no hypothesis on `d!`.
+
+### Roadmap coverage
+
+Layer 0 is partial. Done in §0.2: determinants and their characteristic polynomial and trace, the determinant of a matrix representation, block sums, products and restriction, and `D(1 + rr′) = D(1 + r′r)`. Still missing from §0.2: the scalar-extended determinant on `S ⊗ R` and the two-dimensional classification by `(T, D)`. The pseudocharacter definition is there. §0.3 has the kernel, the factorization through it and faithfulness. §0.5 has the integral Newton identities, reconstruction from group words and trace injectivity. Not yet there are the general Amitsur formula (only its order-two and truncated forms exist), the trace-is-pseudocharacter theorem, the `(2d)!` comparison, the determinant kernel, Cayley–Hamilton and continuity. §0.4 (the coordinate ring and Vaccarino), §0.6 and §0.7 are untouched. Layer 3a is partial. Its `GLₙ` half has the Hecke polynomial and its Satake factorization, the determinant coefficient, twist and reciprocal identities, Frobenius conversion in ranks one and two, and the newform normalization. The `GSp₄` dual-spin polynomial and the similitude identity are untouched. Layers 1, 2, 3b, 4, 5 and 6 are untouched.
+
+## The frontier
+
+- **The trace of a determinant is a pseudocharacter** (`Determinant.isPseudocharacter_trace`). The definitions are in place, and what remains is the `S_{d+1}` identity for `Tr`. The natural route goes through the general Amitsur formula.
+- **Amitsur's formula for determinants** needs the general Lyndon-word product. Only the order-two identity and the truncated-factorization lemma exist. Coefficient descent and several later targets cite it.
+- **Kernel of a determinant and the Cayley–Hamilton identity** need the determinant kernel as a two-sided ideal, and then the characteristic polynomial law `χ : R → R` with its Cayley–Hamilton identity. These open Layer 1.
+- **Scalar extension and continuity** need `D ⊗ S` as a determinant on `S ⊗ R`, and continuous determinants with density uniqueness. Both are prerequisites for the coordinate ring and for Layer 4.
+- **The determinant coordinate ring and Vaccarino's theorem** (`Determinant.exists_vaccarino`). Nothing has been built on Tau Ceti's Roby algebra yet.

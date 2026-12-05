@@ -818,6 +818,37 @@ embedding into ℂ is not assumed to preserve a real angle.
 
 *Needs:* native newforms and coefficient fields; §8.2; Mathlib polynomial roots and real cosine.
 
+#### Real Fourier expansions and self-duality of modular forms
+
+For a holomorphic modular form $f$ of integral weight $k$ on a subgroup $\Gamma$ of $\mathrm{GL}_2(\mathbb R)$, put
+$f^\rho(z)=\overline{f(-\bar z)}$. Call $f$ fixed if $f^\rho=f$ as functions on the upper
+half-plane. This comparison makes sense even when reflection changes the group. Prove that
+restriction to a subgroup preserves and reflects the condition, and that on normalized
+newforms it agrees with literal self-duality above. For a nonzero form of nebentypus
+$\chi$ on $\Gamma_1(N)$, fixedness forces $\chi=\chi^{-1}$.
+
+- **Fourier criterion.** For each positive strict period $h$ at infinity, prove that $f$ is
+  fixed exactly when every coefficient of its expansion in $q_h=\exp(2\pi i z/h)$ is real,
+  including the constant term. Equivalently, the expansion comes from a real power series.
+  Rankin (p. 257) calls the fixed forms at full level *real modular forms*. Booker uses
+  *self-dual* for real-coefficient cusp forms in the new subspace (abstract and Theorem 1.1).
+- **Sturm criterion.** Suppose $J=\mathrm{diag}(-1,1)$ normalizes $\Gamma$, its strict
+  periods are discrete, and $d=[\mathrm{SL}_2(\mathbb Z):\mathrm{SL}_2(\mathbb Z)\cap\Gamma]$
+  is finite. In the expansion at the strict width of infinity, prove that fixedness is
+  equivalent to reality of the coefficients with $0\le n\le\lfloor\max(0,kd)/12\rfloor$.
+  Apply the bound in `ModularForms/SturmBound.lean` to $f$ and $f^\rho$ at the same level.
+  At $\Gamma_1(N)$ use the period-one expansion (Sturm 1987 for the classical bound).
+- **Imaginary-axis criterion.** At every level, prove that $f$ is fixed exactly when
+  $f(iy)\in\mathbb R$ for every $y>0$. Indeed $f^\rho(iy)=\overline{f(iy)}$, and equality
+  on the positive imaginary axis determines a holomorphic function on the upper half-plane
+  by the [identity theorem](https://assets.press.princeton.edu/chapters/s02_7563.pdf#page=22)
+  (Stein–Shakarchi, *Complex Analysis*, Ch. 2, Theorem 4.8).
+
+**Checks.** At full level the normalized Eisenstein series $E_k$ is fixed for every even
+$k\ge4$. The constant terms of $E_4$ and $iE_4$ are $1$ and $i$, respectively, so the
+weight-four Sturm test distinguishes them at $n=0$. In weight twelve $i\Delta$ has
+$a_0=0$ and $a_1=i$, so the upper endpoint $n=1$ is needed.
+
 ### 9.2 Character twists and inner twists
 
 For a Dirichlet character ψ of specified positive modulus m, `existsCoefficientTwist`
@@ -1666,7 +1697,13 @@ into the modular-forms targets.
   arXiv:1711.00327v2, Theorem 1, §2 Corollary 1 and Proposition 2; §§3–4; published in J. Reine Angew. Math. 762 (2020), 105–122.
 - W. Stein, [*Modular Forms: A Computational Approach*](https://wstein.org/books/modform/stein-modform.pdf),
   2007, Chapters 5–6 for Eisenstein series and the dimension examples.
+- R. A. Rankin, [*The zeros of certain Poincaré series*](https://www.numdam.org/item/CM_1982__46_3_255_0.pdf#page=4),
+  Compositio Math. 46 (1982), p. 257, for the real Fourier coefficient criterion at full level.
+- A. R. Booker, [*Sign patterns of Fourier coefficients of modular forms*](https://arxiv.org/html/2512.05945v1#S1),
+  Theorem 1.1 and Remark 1.2(4), for real linear combinations of newforms.
 - J. Sturm, *On the congruence of modular forms*, LNM 1240 (1987), 275–280.
+- AINTLIB, [Issue55.lean](https://github.com/SmwYin/AINTLIB/blob/84c6fc6689f6291e63f03e69b661effadc066a0c/projects/LeanModularForms/LeanModularForms/Issues/Issue55.lean),
+  for a Lean formulation of the fixed-point condition and the real Fourier coefficient criterion.
 - LeanBridge, revision f0afa3e2d05622ada4221ec267350fc54026c76d,
   `LeanBridge/LMFDB/ModularForms/LevelOne/Weight_60.lean`, polynomial and uniqueness theorem
   (leanbridge lines 39–45 and 698–718).
