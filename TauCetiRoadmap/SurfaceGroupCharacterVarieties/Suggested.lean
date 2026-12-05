@@ -151,10 +151,10 @@ noncomputable def frickeKlein (R : Type*) [CommRing R] : MvPolynomial (Fin 7) R 
     (x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 + x 4 ^ 2 + x 5 ^ 2 - x 0 * x 1 * x 3 -
       x 1 * x 2 * x 5 - x 0 * x 2 * x 4 + x 3 * x 4 * x 5 - 4)
 
-/-- **The seven traces generate the invariants of triples** (Layer 0.3; Goldman2009, §5.1, over
-`ℂ`): over a field `K` of characteristic zero, a polynomial in the twelve entries of a triple of
-`2 × 2` matrices whose values on `SL₂(K)³` are invariant under simultaneous conjugation by `SL₂(K)`
-agrees on `SL₂(K)³` with a polynomial in the seven trace coordinates. -/
+/-- **The seven traces generate the invariants of triples** (Layer 0.3; over `ℂ`,
+Goldman2009, §1 and §5.1): over a field `K` of characteristic zero, a polynomial in the twelve
+entries of a triple of `2 × 2` matrices whose values on `SL₂(K)³` are invariant under simultaneous
+conjugation by `SL₂(K)` agrees on `SL₂(K)³` with a polynomial in the seven trace coordinates. -/
 theorem exists_eval_eq_eval_tripleTraceCoords {K : Type*} [Field K] [CharZero K]
     (f : MvPolynomial (Fin 3 × Fin 2 × Fin 2) K)
     (hf : ∀ (g : SL(2, K)) (A : Fin 3 → SL(2, K)),
@@ -167,7 +167,7 @@ theorem exists_eval_eq_eval_tripleTraceCoords {K : Type*} [Field K] [CharZero K]
   sorry
 
 /-- **The Fricke–Klein relation generates the relations among the seven traces** (Layer 0.3;
-Goldman2009, §5.1, over `ℂ`): over a field `K` of characteristic zero, a polynomial in seven
+over `ℂ`, Goldman2009, §1 and §5.1): over a field `K` of characteristic zero, a polynomial in seven
 variables vanishes at the trace coordinates of every triple in `SL₂(K)` exactly when the
 Fricke–Klein polynomial divides it. -/
 theorem frickeKlein_dvd_iff {K : Type*} [Field K] [CharZero K] (P : MvPolynomial (Fin 7) K) :
