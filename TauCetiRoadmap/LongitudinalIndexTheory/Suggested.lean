@@ -214,12 +214,6 @@ theorem indexIdempotent_sub_mem (D Q : R) (J : TwoSidedIdeal R) (h₀ : 1 - Q * 
   · rw [sub_zero]; exact J.mul_mem_right _ _ h₀
   · rw [sub_zero]; exact hS₀
 
-/-- **An invertible operator has index zero** (README, Lo3.3, Checks): if `Q` is a two-sided
-inverse of `D`, the index idempotent is `diag(1, 0)`. -/
-theorem indexIdempotent_of_inverse {D Q : R} (h₁ : Q * D = 1) (h₂ : D * Q = 1) :
-    indexIdempotent D Q = !![1, 0; 0, 0] := by
-  simp [indexIdempotent, h₁, h₂]
-
 end IndexIdempotent
 
 /-! ## Layer Lo4: the Hadamard lemma of the deformation to the normal cone -/

@@ -90,9 +90,12 @@ and its dependencies.
   `Unitization ℂ J` through A3.4's comparison isomorphism.
 - **Complex structures and Bott classes.** IndexTheory's: on `V ⊕ V*` for a Euclidean real vector
   space `V`, with position `w ∈ V` and covector `η ∈ V*`, `z = η♯ − iw` (its `z = v − ix`), and
-  Thom classes are wedge classes `w_E`. `β ∈ K⁰_c(ℝ^{2k})` is a fixed generator, used both in
-  OperatorKTheory K3.1's Bott map `B` and in the product `· ⊠ β` of symbol classes; Lo6's
-  topological index does not depend on the choice.
+  Thom classes are wedge classes `w_E`. `β ∈ K⁰_c(ℝ^{2k})` is a fixed generator: for `k = 1`,
+  OperatorKTheory K3.1's class `β` or its negative, and in general a product of `k` such classes
+  (OperatorKTheory K3.4). For a C*-algebra `A`, the Bott map `B : K_j(A) → K_j(A ⊗ C₀(ℝ^{2k}))` is
+  `B(x) = x ⊠ β`, with OperatorKTheory K3.4's external product; it is an isomorphism by K3.1's
+  periodicity and K3.4's compatibility with Bott maps. The same `β` is used in `B` and in the
+  product `· ⊠ β` of symbol classes; Lo6's topological index does not depend on the choice.
 - **Foliations.** Those of FoliationCStarAlgebras: `M` foliated by `F : TauCeti.Foliation` of rank
   `p`, whose distribution is also written `F`; `Hol = Hol(M,F)` is its holonomy groupoid (Fo2.2),
   with `A(Hol) = F`, and `C*_r(Hol)` is Fo4.2's `C*_r(V,F)`.
@@ -156,16 +159,17 @@ compactly supported smooth sections of `W*` on `V` multiplied by densities on `X
 - for `m < −p`, `P_a` is the continuous section `k(x, u) = (2π)^{−p} ∫ e^{i⟨u, ξ⟩} a(x, ξ) dξ`
   (`exists_continuous_kernel`);
 - for a polynomial symbol, `P_{(iξ)^α}` is `f ↦ (−1)^{|α|} ∂_u^α f(x, 0)`, supported on the zero
-  section.
+  section;
+- the three Checks below hold for Mathlib's form `conormalPairing` of the pairing (Conventions)
+  (`conormalPairing_one`, `conormalPairing_I_mul`, `conormalPairing_inv_one_add_sq`); together they
+  pin the Fourier convention against Mathlib's.
 
 **Checks.**
 
-- *Normalization.* `⟨P_1, f⟩ = ∫_X f(x, 0) dx` (`conormalPairing_one`).
-- *Sign.* `P_{iξ}` is `f ↦ −∂_u f(x, 0)` (`conormalPairing_I_mul`), the witness of the
-  Conventions.
+- *Normalization.* `⟨P_1, f⟩ = ∫_X f(x, 0) dx`.
+- *Sign.* `P_{iξ}` is `f ↦ −∂_u f(x, 0)`, the witness of the Conventions.
 - *A computed kernel.* For `p = 1`, `a = (1 + ξ²)⁻¹` has order `−2 < −1` and `P_a` is the
-  continuous function `e^{−|u|}/2` (`conormalPairing_inv_one_add_sq`), which is not
-  differentiable at `u = 0`.
+  continuous function `e^{−|u|}/2`, which is not differentiable at `u = 0`.
 
 *Needs:* Lo1.1; PseudodifferentialOperators P3.1, P4.2; Mathlib `FourierTransformInv` (`𝓕⁻`),
 `Real.fourierInv_eq`, `Continuous.fourier_fourierInv_eq`, `SchwartzMap`.
@@ -188,16 +192,18 @@ section. Prove (Debord–Skandalis, pp. 14–16):
   the sequence `0 → I^{m−1}_c → I^m_c → C^∞_{m,c}(N* ∖ 0; W|_Z) → 0` is exact, the subscript `c`
   meaning compact support in `Z`; `⋂_m I^m_c(Y, Z; W)` is the space of compactly supported smooth
   sections, and elements of order `< −codim Z` are continuous;
-- pushforward: for a submersion `μ : Y → Y′` restricting to a diffeomorphism `Z → Y′`, `μ_* P` is
-  smooth for `P ∈ I^m_c(Y, Z)`, and in the vector bundle model `μ_* P_a` is `x ↦ a(x, 0)` (p. 15);
-- pullback: for a submersion `q : Y″ → Y`, `q^! P ∈ I^m(Y″, q⁻¹(Z))` with
-  `σ_m(q^! P) = σ_m(P) ∘ q` under the identification of the normal bundle of `q⁻¹(Z)` with `q*N`
-  (Proposition 3.3, p. 15);
-- transverse products: if `T_yZ₁ + T_yZ₂ = T_yY` at every `y ∈ Z₁ ∩ Z₂`, the product `Q₁ · Q₂` of
-  `Q_i ∈ I^{m_i}(Y, Z_i)` is defined; if it has compact support and a submersion `μ : Y → Y′`
-  restricts to diffeomorphisms `Z_i → Y′`, then `μ_*(Q₁ · Q₂) ∈ I^{m₁+m₂}_c(Y′, μ(Z₁ ∩ Z₂))`, with
-  principal symbol the product of the principal symbols under the identifications of normal
-  bundles of p. 16.
+- pushforward: for a submersion `μ : Y → Y′` restricting to a diffeomorphism `Z → Y′`, the
+  pushforward `μ_* P` of PseudodifferentialOperators 9.2 (layer P8) is smooth for
+  `P ∈ I^m_c(Y, Z)`, and in the vector bundle model `μ_* P_a` is `x ↦ a(x, 0)` (p. 15);
+- pullback: for a submersion `q : Y″ → Y`, which pulls back every distribution
+  (PseudodifferentialOperators 9.2), `q^! P ∈ I^m(Y″, q⁻¹(Z))` with `σ_m(q^! P) = σ_m(P) ∘ q` under
+  the identification of the normal bundle of `q⁻¹(Z)` with `q*N` (Proposition 3.3, p. 15);
+- transverse products: if `T_yZ₁ + T_yZ₂ = T_yY` at every `y ∈ Z₁ ∩ Z₂`, then
+  `N*_yZ₁ ∩ N*_yZ₂ = (T_yZ₁ + T_yZ₂)^⊥ = 0`, so PseudodifferentialOperators 9.2's product
+  `Q₁ · Q₂` of `Q_i ∈ I^{m_i}(Y, Z_i)` is defined; if it has compact support and a submersion
+  `μ : Y → Y′` restricts to diffeomorphisms `Z_i → Y′`, then
+  `μ_*(Q₁ · Q₂) ∈ I^{m₁+m₂}_c(Y′, μ(Z₁ ∩ Z₂))`, with principal symbol the product of the principal
+  symbols under the identifications of normal bundles of p. 16.
 
 **Checks.**
 
@@ -208,7 +214,8 @@ section. Prove (Debord–Skandalis, pp. 14–16):
 - *Transversality matters.* `δ_{ℝ×0} · δ_{0×ℝ} = δ_{(0,0)}`, while `δ_{ℝ×0} · δ_{ℝ×0}` is not
   defined.
 
-*Needs:* Lo1.1–Lo1.2; ComplexKahlerGeometry K5a; Tau Ceti tubular neighbourhoods.
+*Needs:* Lo1.1–Lo1.2; PseudodifferentialOperators 9.2; ComplexKahlerGeometry K5a; Tau Ceti
+tubular neighbourhoods.
 
 ### Examples
 
@@ -217,7 +224,7 @@ multipliers along the fibres of a vector bundle.
 
 ### Dependencies
 
-PseudodifferentialOperators P2–P4; ComplexKahlerGeometry K5a; Tau Ceti tubular neighbourhoods;
+PseudodifferentialOperators P2–P4, 9.2; ComplexKahlerGeometry K5a; Tau Ceti tubular neighbourhoods;
 Mathlib's Fourier transform and Schwartz space.
 
 ## Layer Lo2: pseudodifferential operators on a Lie groupoid
@@ -268,7 +275,7 @@ curves.
 
 ### 2.2 Convolution, adjoints and the source fibres (Lo2.2)
 
-Prove (Debord–Skandalis, pp. 15–16; Nistor–Weinstein–Xu, pp. 7–12, and Theorem 7, p. 24):
+Prove (Debord–Skandalis, pp. 15–16; Nistor–Weinstein–Xu, pp. 7–12, and Theorem 7, pp. 24–25):
 
 - `P * f` and `f * P` lie in `C_c^∞(G, Ω^{1/2})`, with coefficients, for `P ∈ Ψ^m_c` and `f` in
   `C_c^∞(G, Ω^{1/2})` (p. 15);
@@ -288,7 +295,7 @@ Prove (Debord–Skandalis, pp. 15–16; Nistor–Weinstein–Xu, pp. 7–12, and
   right-invariant and differentiable (Nistor–Weinstein–Xu, Definitions 6–7, p. 7),
   `(P₁ * P₂)_x = P_{1,x} P_{2,x}`, and `(P*)_x` is the formal adjoint of `P_x` on the half densities
   of `G_x`; conversely every right-invariant differentiable family with compactly supported
-  reduced kernel is `(P_x)` for a unique `P` (Theorem 7, p. 24).
+  reduced kernel is `(P_x)` for a unique `P` (Theorem 7 (iv), p. 25).
 
 **Checks.**
 
@@ -310,7 +317,7 @@ Prove:
   operators on the source fibres; without bundles they form the compactly supported part of the
   enveloping algebra `U(A)` of the Lie algebroid, generated by `C_c^∞(M)` and the sections `X` of
   `A` acting as the right-invariant vector fields `X^R` of LieGroupoidsPoisson §G2.1
-  (Nistor–Weinstein–Xu, §3, pp. 13–16, with the Poincaré–Birkhoff–Witt Theorem 3, p. 15), and
+  (Nistor–Weinstein–Xu, §3, pp. 13–16, with the Poincaré–Birkhoff–Witt Theorem 3, p. 16), and
   `σ_1(X)(x, ξ) = i⟨ξ, X(x)⟩`;
 - for compact `M`, `P ∈ Ψ^m_c(G; E₁, E₂)` is *elliptic* if `σ_m(P)` is invertible on `A* ∖ 0`;
   for `p ≥ 1` this forces `rank E₁ = rank E₂`, as in PseudodifferentialOperators P6.1, and an
@@ -411,7 +418,8 @@ for `c ∈ C*_r(G)`; and `ψ̃(f, g) = (ψ(f), g)`. Prove:
   `m = 0` it is OperatorKTheory K4.2's index of `P : ℰ_{E₁} → ℰ_{E₂}`, an adjointable operator
   invertible modulo compact operators, where `ℰ_E` is the Hilbert `C*_r(G)`-module completion of
   `C_c^∞(G, t*E ⊗ Ω^{1/2})` with `⟨ξ, η⟩ = ξ* * η` (Connes–Skandalis, p. 1167; HilbertModules
-  H1–H2), finitely generated and projective since `M` is compact;
+  H1–H2), a countably generated module, which is all K4.2 uses; for `E = M × ℂ` it is `C*_r(G)`
+  itself, finitely generated and projective only when `G` is étale (Lo3.1, Checks);
 - for noncompact `M` and an elliptic `P = 1 + A₀` of Lo2.3, the class `[σ(P)]` of
   `(π*ℂ^n, π*ℂ^n, σ₀(P))` lies in `K⁰_c(A*)`, since `σ₀(P) = 1` over the complement of a compact
   subset of `M`, and `ind_a([σ(P)])` is the class of Lo3.3's index idempotent built from `P` and a
@@ -438,7 +446,7 @@ Let `M` be compact, `J = C_c^∞(G, Ω^{1/2})` and `𝒜 = Ψ^∞_c(G)` (Lo2.2),
 containing `J` as a two-sided ideal. A bundle `E = e(M × ℂ^N)` induces the finitely generated
 projective `𝒜`-module `e𝒜^N`. An elliptic `P` from `E₁` to `E₂` is invertible modulo `J`
 (Lo2.3), so it defines a quasi-isomorphism over `J ⊂ 𝒜` (Connes 1994, Chapter II, §9.α,
-Definition 1 and Proposition 3, pp. 135–136): an element of AlgebraicKTheory A3.3's relative group
+Definition 1 and Proposition 3, pp. 135–136): an element of AlgebraicKTheory A3.2's relative group
 of the base change `Proj(𝒜) → Proj(𝒜/J)`. Prove:
 
 - **excision for `K₀`** (Connes 1994, Proposition 2, p. 136): for every unital complex algebra `𝒜`
@@ -446,7 +454,7 @@ of the base change `Proj(𝒜) → Proj(𝒜/J)`. Prove:
   inclusion, the map sending a finitely generated projective module `E` over `Unitization ℂ J` to
   the triple `(E, (r ∘ ε)_* E, id)`, followed by the extension of scalars along
   `α : Unitization ℂ J → 𝒜`, `α(a, λ) = a + λ`, is an isomorphism from the reduced `K₀(J)`
-  (AlgebraicKTheory A3.4) onto A3.3's relative group; route through A3.3's exact sequence and the
+  (AlgebraicKTheory A3.4) onto A3.2's relative group; route through A3.3's exact sequence and the
   fibred product `{(a₁, a₂) ∈ 𝒜 × 𝒜 : a₁ − a₂ ∈ J}`;
 - **definition**: `Ind_c(P) ∈ K₀(J)` is the class of the quasi-isomorphism of `P`; it does not
   depend on the parametrix, `Ind_c(P + κ) = Ind_c(P)` for `κ` with coefficients in `J`, and
@@ -468,15 +476,14 @@ of the base change `Proj(𝒜) → Proj(𝒜/J)`. Prove:
 
 **Checks.**
 
-- *Invertible operators.* If `Q * P = 1 = P * Q`, then `e = diag(1, 0)` and `Ind_c(P) = 0`
-  (`indexIdempotent_of_inverse`).
+- *Invertible operators.* If `Q * P = 1 = P * Q`, then `e = diag(1, 0)` and `Ind_c(P) = 0`.
 - *The point.* For `G = pt`, `J = 𝒜 = ℂ` and any matrix `P : ℂ^a → ℂ^b` with the parametrix
   `Q = 0`: `S₀ = 1_a`, `S₁ = 1_b`, `e = [[0, 2P], [0, 1_a]]` has rank `a`, and `Ind_c(P) = a − b`.
 - *The corner coefficient.* For the scalars `P = 1`, `Q = 1/2`, `e = [[3/4, 3/4], [1/4, 1/4]]` is
   idempotent of trace `1`, while `[[3/4, 1/2], [1/4, 1/4]]`, with `S₁P` in the corner, is not: the
   upper left entry of its square is `11/16`.
 
-*Needs:* Lo2.2–Lo2.3, Lo3.2; AlgebraicKTheory A0.3–A0.4, A3.3–A3.4; OperatorKTheory K1.3–K1.4;
+*Needs:* Lo2.2–Lo2.3, Lo3.2; AlgebraicKTheory A0.3–A0.4, A3.2–A3.4; OperatorKTheory K1.3–K1.4;
 Mathlib `Unitization`, `TwoSidedIdeal`, `IsIdempotentElem`, `Matrix.mul_fin_two`.
 
 ### 3.4 Naturality and basic examples (Lo3.4)
@@ -505,8 +512,10 @@ Prove, for the reduced algebras and, when `G` is Hausdorff, for the full ones:
 - **(d) vector bundles** (Theorem 3.7 b), p. 19): a vector bundle `V → X` regarded as a groupoid,
   with `s = t` the projection and fibrewise addition, has `A = V`, and `Ω^{1/2}` is canonically the
   bundle of fibre densities; `C*(V) = C*_r(V) ≅ C₀(V*)` through
-  `ℱf(x, ξ) = ∫_{V_x} e^{−i⟨u, ξ⟩} f(x, u)` (OperatorAlgebraDynamics D4.Harmonic fibrewise, with
-  D5's disintegration for the full algebra), and `ind_{a,V}` is the identity through `ℱ`;
+  `ℱf(x, ξ) = ∫_{V_x} e^{−i⟨u, ξ⟩} f(x, u)` (OperatorAlgebraDynamics D4.Harmonic fibrewise, whose
+  transform `f̂(χ) = ∫ f χ` has no conjugation, after identifying `V*_x` with the dual group of
+  `V_x` by `ξ ↦ (u ↦ e^{−i⟨u, ξ⟩})`; with D5's disintegration for the full algebra), and
+  `ind_{a,V}` is the identity through `ℱ`;
 - **(e) pair groupoids**: for a closed `M`, `C*_r(M × M) = K(L²(M))` (Fo4.2), `Ψ*_r(M × M)` is
   IndexTheory I2.6's closure, and `ind_a : K⁰_c(T*M) → K₀(K) = ℤ` is IndexTheory I2.3's analytic
   index;
@@ -535,7 +544,7 @@ spheres; the transversal groupoid `ℤ ⋉ ℝ/ℤ` of the Kronecker foliation.
 
 Lo2; FoliationCStarAlgebras Fo4.2–Fo4.3; CStarAlgebras C1.3, C1.7, C5.1–C5.2; HilbertModules
 H1–H2; OperatorKTheory K1.3–K1.4, K1.6, K2.3, K3.1, K3.2, K3.4, K4.2; TopologicalKTheory T3;
-IndexTheory I2.1, I2.3, I2.6; AlgebraicKTheory A0.3–A0.4, A3.3–A3.4; OperatorAlgebraDynamics
+IndexTheory I2.1, I2.3, I2.6; AlgebraicKTheory A0.3–A0.4, A3.2–A3.4; OperatorAlgebraDynamics
 D4.Harmonic, D5.
 
 ## Layer Lo4: deformation to the normal cone and the adiabatic groupoid
@@ -612,7 +621,8 @@ Let `G` be Hausdorff. Prove:
   `0 → C*(H_U) → C*(H) → C*(H_Z) → 0`; route: a representation of `C*(H)` that vanishes on
   `C*(H_U)` disintegrates (D5) over a quasi-invariant measure carried by `Z`, hence factors
   through `C*(H_Z)`. The sequence of reduced algebras is exact when `C*(H_Z) → C*_r(H_Z)` is
-  injective;
+  injective. OperatorAlgebraDynamics D6 has the étale case; this is the case of a general Haar
+  system, by D5's disintegration;
 - for `H = G_ad^{[0,1]}`: `C*(G × (0, 1]) ≅ C₀((0, 1]) ⊗ C*(G)`, and likewise for the reduced
   algebras, through the factor `|λ|^{−p}` of Lo4.2; these algebras are contractible;
   `C*(A) = C*_r(A) ≅ C₀(A*)` (Lo3.4 (d)); hence
@@ -727,8 +737,9 @@ on `F* ∖ 0`. Prove:
 - *One leaf.* For a connected closed `M` foliated by itself, `Hol` is the pair groupoid (Fo2.2),
   and `ind_a` is IndexTheory's analytic index (Lo3.4 (e)).
 - *Two integrations.* For the circles `S¹ × {y}` in `S¹ × ℝ`, `Mon` has source fibres `ℝ` and `Hol`
-  has source fibres `S¹` (Fo3.3): `∂_θ` defines elements of `Ψ¹_c(Mon)` and of `Ψ¹_c(Hol)`, acting
-  on functions on `ℝ` and on `S¹`, and only the second has a nonzero kernel on its source fibres.
+  has source fibres `S¹` (Fo3.3): for `h ∈ C_c^∞(ℝ)` with `h(y₀) ≠ 0`, `h(y)∂_θ` defines elements
+  of `Ψ¹_c(Mon)` and of `Ψ¹_c(Hol)`, acting on the source fibres over `y₀` as `h(y₀)∂_θ` on
+  functions on `ℝ` and on `S¹`, and only the second has a nonzero kernel there.
 
 *Needs:* Lo2–Lo3; FoliationCStarAlgebras Fo2.1–Fo2.2, Fo3.3, Fo4.2.
 
@@ -866,8 +877,10 @@ p. 25; Debord–Lescure–Nistor, Theorem 6.2):
 
 **Checks.**
 
-- *The conjugate structure.* With `z̄ = η♯ + iw` in place of `z` the composite is `(−1)^p`; for
-  `p = 1`, conjugation acts by `−1` on `K⁰_c(ℂ)`.
+- *The conjugate structure.* With `z̄ = η♯ + iw` in place of `z` the composite is multiplication
+  by `(−1)^p [Λ^p N ⊗ ℂ]`, the determinant twist of IndexTheory's Conventions, which is `(−1)^p`
+  when `N` is orientable; for `p = 1` over a point, conjugation acts by `−1` on `K⁰_c(ℂ)`, while for
+  the tautological line bundle `L` over `ℝP²` the composite is `−[L ⊗ ℂ] ≠ −1` in `K⁰(ℝP²)`.
 - *Rank zero.* For `p = 0`, `H = T`, and `Θ_N` and `M_T` are identities.
 
 *Needs:* Lo3.4, Lo4.3, Lo6.1; FoliationCStarAlgebras Fo6.1; TopologicalKTheory T5; IndexTheory,
@@ -896,9 +909,9 @@ Theorem 4.14, p. 1172). Prove:
   the identity, followed by the linearization of `P` along the zero section, an isotopy of open
   embeddings as in Lo4.1;
 - **definition**: `Φ = (𝔢 ∘ Θ_N)⁻¹ ∘ (· ⊠ β) : K⁰_c(F*) → K⁰_c(T)` and
-  `ind_t = B⁻¹ ∘ e_T ∘ Φ : K⁰_c(F*) → K₀(C*_r(Hol))`, where `B` is OperatorKTheory K3.1's Bott
-  isomorphism `K₀(C*_r(Hol)) → K₀(C*_r(Hol) ⊗ C₀(ℝ^{2m})) = K₀(C*_r(Hol(M′)))` (Lo6.1) and `β` is
-  the same generator in `B` and in `· ⊠ β`; by the previous item,
+  `ind_t = B⁻¹ ∘ e_T ∘ Φ : K⁰_c(F*) → K₀(C*_r(Hol))`, where `B` is the Bott isomorphism
+  `x ↦ x ⊠ β` of the Conventions, `K₀(C*_r(Hol)) → K₀(C*_r(Hol) ⊗ C₀(ℝ^{2m})) = K₀(C*_r(Hol(M′)))`
+  (Lo6.1), with the same generator `β` as in `· ⊠ β`; by the previous item,
   `Φ = Θ_ν⁻¹ ∘ m_*⁻¹ ∘ (· ⊠ β)`.
 
 **Checks.**
@@ -910,7 +923,7 @@ Theorem 4.14, p. 1172). Prove:
 - *Independence of `β`.* Replacing `β` by `−β` multiplies `B` and `Φ` by `−1` and leaves `ind_t`
   unchanged.
 
-*Needs:* Lo4.1, Lo6.1–Lo6.2; OperatorKTheory K3.1; TopologicalKTheory T4–T5; Mathlib
+*Needs:* Lo4.1, Lo6.1–Lo6.2; OperatorKTheory K3.1, K3.4; TopologicalKTheory T4–T5; Mathlib
 `exists_embedding_euclidean_of_compact`.
 
 ### 6.4 The longitudinal index theorem (Lo6.4)
@@ -944,7 +957,7 @@ simple foliations.
 
 ### Dependencies
 
-Lo3–Lo5; FoliationCStarAlgebras Fo3.1, Fo4.1–Fo4.2, Fo6.1; OperatorKTheory K3.1;
+Lo3–Lo5; FoliationCStarAlgebras Fo3.1, Fo4.1–Fo4.2, Fo6.1; OperatorKTheory K3.1, K3.4;
 TopologicalKTheory T4–T5; IndexTheory, Conventions, I2.5, I3.3, I5.3–I5.5.
 
 ## Downstream consumers
@@ -965,8 +978,8 @@ roadmaps whose objects reappear here, and which can consume it.
 This roadmap owns, in six layers cited as Lo1–Lo6 (subsection `k.n` of layer Lo`k` is Lo`k.n`):
 
 - Lo1: classical symbols on the dual of a vector bundle with their homogeneous model; conormal
-  distributions of vector bundles and of closed submanifolds, with principal symbols,
-  pushforwards, pullbacks and transverse products.
+  distributions of vector bundles and of closed submanifolds, with principal symbols, and the
+  conormal classes and principal symbols of their pushforwards, pullbacks and transverse products.
 - Lo2: s-fibre exponentials and Hausdorff tubular neighbourhoods of the units; the classes
   `Ψ^m_c(G; E₁, E₂)` of a Lie groupoid whose arrows need not be Hausdorff, with convolution,
   adjoints and principal symbols; the identification with right-invariant families; `G`-differential
@@ -979,9 +992,9 @@ This roadmap owns, in six layers cited as Lo1–Lo6 (subsection `k.n` of layer L
   étale groupoids.
 - Lo4: deformations to the normal cone with the zooming action and their products; adiabatic
   groupoids and their Haar systems; the restriction sequences of locally compact Hausdorff
-  groupoids; the adiabatic index of a Hausdorff Lie groupoid; the reduced algebras of products of
-  locally compact groupoids, and the multiplicativity of the analytic index for products of
-  Hausdorff Lie groupoids.
+  groupoids with Haar systems, beyond OperatorAlgebraDynamics D6's étale case; the adiabatic index
+  of a Hausdorff Lie groupoid; the reduced algebras of products of locally compact groupoids, and
+  the multiplicativity of the analytic index for products of Hausdorff Lie groupoids.
 - Lo5: longitudinal operators, and the indices of fibrations, suspensions, gauge groupoids of
   coverings and flows.
 - Lo6: products and flow boxes, the Thom groupoid lemma, the Connes–Skandalis topological index and
@@ -998,12 +1011,12 @@ It leaves the following to the named owners and consumes them by section.
   Haar systems of Lie groupoids (Fo4), transversal modules (Fo5), and simple foliations, Kronecker
   foliations and suspensions, among them that of the flat shift (Fo6).
 - **PseudodifferentialOperators** owns symbols and classical expansions on `ℝⁿ` (P2), oscillatory
-  integrals and kernels (P3), the calculus on manifolds with symbol recovery (P4) and parametrices
-  (P6).
+  integrals and kernels (P3), the calculus on manifolds with symbol recovery (P4), parametrices
+  (P6), and the pullback, products and proper pushforward of distributions (9.2, in layer P8).
 - **OperatorAlgebraDynamics** owns crossed products by `ℝ` and amenability (D2), the Fourier
-  isomorphism of abelian group C*-algebras (D4.Harmonic), and Haar systems, full and reduced
+  isomorphism of abelian group C*-algebras (D4.Harmonic), Haar systems, full and reduced
   algebras, disintegration and transformation groupoids of locally compact Hausdorff groupoids
-  (D5).
+  (D5), and the restriction sequences of étale groupoids (D6).
 - **CStarAlgebras** owns ideals and quotients (C1.3), multiplier algebras (C1.7) and tensor
   products (C5.1–C5.2); **HilbertModules** owns Hilbert modules and their operators (H1–H2) and
   continuous fields of Hilbert spaces (H5).
@@ -1015,7 +1028,7 @@ It leaves the following to the named owners and consumes them by section.
   topological indices of closed manifolds, excision and the Bott normalization (I2.1, I2.3, I2.5,
   I2.6, I3.3, I5.3–I5.5), and the conventions for complex structures and wedge classes.
   **AlgebraicKTheory** owns `K₀` of rings, idempotents, relative groups and the reduced groups of
-  unitizations (A0.3–A0.4, A3.3–A3.4).
+  unitizations (A0.3–A0.4, A3.2–A3.4).
 - **ComplexKahlerGeometry** owns distributions and density bundles on manifolds (K5a), and Tau
   Ceti owns tubular neighbourhoods.
 
@@ -1083,12 +1096,16 @@ distinguish its tangent groupoid).
 
 P2.1–P2.2 (symbols, classical expansions, `exists_asymptoticSum`, principal symbols), P3.1
 (oscillatory integrals, kernels and the Fourier convention), P4.1–P4.2 (composition, adjoints,
-global classes and symbol recovery), P6.1 (ellipticity and parametrices).
+global classes and symbol recovery), P6.1 (ellipticity and parametrices), 9.2 in layer P8
+(pullback by submersions, products under the wave front condition, proper pushforward of
+densities).
 
 ### From TauCetiRoadmap.OperatorAlgebraDynamics
 
 D2 (reduced crossed products and amenability of `ℝ`), D4.Harmonic (`C*(G) ≅ C₀(Ĝ)` for abelian
-`G`), D5 (Haar systems, full and reduced algebras, disintegration, transformation groupoids).
+`G`, with no conjugation in the transform), D5 (Haar systems, full and reduced algebras,
+disintegration, transformation groupoids), D6 (named only for the étale case of Lo4.3's
+restriction sequences).
 
 ### From TauCetiRoadmap.CStarAlgebras
 
@@ -1104,8 +1121,9 @@ spaces).
 
 K1.3 (`K₀` of nonunital algebras), K1.4 (comparison with algebraic `K₀`), K1.6 (commutative
 algebras and vector bundles), K2.2–K2.3 (stability, Morita invariance, suspension and cone
-sequences), K3.1 (the Bott map), K3.2 (six-term sequences), K3.4 (external products, natural and
-graded commutative), K4.2 (the module index), 7.4 (`K₀(A_θ)`), K7.7 (the Connes–Thom isomorphism).
+sequences), K3.1 (the Bott map, periodicity and the class `β`), K3.2 (six-term sequences), K3.4
+(external products, natural, graded commutative and compatible with Bott maps), K4.2 (the module
+index), 7.4 (`K₀(A_θ)`), K7.7 (the Connes–Thom isomorphism).
 
 ### From TauCetiRoadmap.TopologicalKTheory
 
@@ -1120,8 +1138,9 @@ I5.3–I5.5 (the Bott normalization and the Atiyah–Singer theorem).
 
 ### From TauCetiRoadmap.AlgebraicKTheory
 
-A0.3 (`K₀` of rings), A0.4 (idempotents), A3.3 (relative groups and their exact sequences), A3.4
-(reduced groups of unitizations and the comparison of `Unitization ℤ` with `Unitization ℂ`).
+A0.3 (`K₀` of rings), A0.4 (idempotents), A3.2 (the relative triple group), A3.3 (its boundary and
+exact sequences), A3.4 (reduced groups of unitizations and the comparison of `Unitization ℤ` with
+`Unitization ℂ`).
 
 ### From TauCetiRoadmap.ComplexKahlerGeometry
 
@@ -1143,5 +1162,5 @@ K5a (densities, bundle tests and distributions on manifolds).
   Advances in Noncommutative Geometry, Springer, 2019, doi:10.1007/978-3-030-29597-4_4;
   arXiv:1907.05258v1, to whose page numbers the locators above refer.
 - V. Nistor, A. Weinstein, P. Xu, *Pseudodifferential operators on differential groupoids*,
-  Pacific J. Math. 189 (1999), 117–152; arXiv:funct-an/9702002, to whose page numbers the locators
+  Pacific J. Math. 189 (1999), 117–152; arXiv:funct-an/9702004, to whose page numbers the locators
   above refer.
