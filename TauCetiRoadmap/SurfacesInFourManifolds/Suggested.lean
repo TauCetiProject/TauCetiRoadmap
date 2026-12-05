@@ -20,14 +20,15 @@ Conventions follow the README. A neat embedding is a smooth embedding of a manif
 own boundary. Mathlib's immersions are defined by normal forms in charts of the maximal atlas, so
 transversality to the boundary is a consequence (`IsNeatEmbedding.mfderiv_boundaryCoord_ne_zero`),
 phrased through the first coordinate of a half-space chart, the boundary-defining coordinate of
-`EuclideanHalfSpace`. Surfaces are the case `k = 1`, four-manifolds the case `n = 3`. Closed
-surfaces in boundaryless four-manifolds are stated over arbitrary boundaryless models. Framings
-are data: a framed closed surface is an embedding of `S × ℝ²` whose restriction to `S × {0}` is
-the surface.
+`EuclideanHalfSpace`. Surfaces are the case `k = 1`, four-manifolds the case `n = 3`; neat
+isotopies and their extension (README §§5.1–5.2) are stated for all `k` and `n`. Closed
+submanifolds of boundaryless manifolds are stated over arbitrary boundaryless models. Framings
+are data: a framed closed codimension-two submanifold (in particular a framed closed surface) is
+an embedding of `S × ℝ²` whose restriction to `S × {0}` is the submanifold.
 
 Headline results of the README not stated here, and why:
-- the neat tube and the framings of a neat surface relative to a boundary framing, with their
-  `H¹`-torsor classification: they need the normal bundle of a neat embedding (README §2.1) and
+- the neat tube and the framings of a codimension-two neat submanifold relative to a boundary
+  framing, with their `H¹`-torsor classification and the Euler-class obstruction: they need the normal bundle of a neat embedding (README §2.1) and
   homotopy classes of bundle framings (§2.4), neither of which has a carrier at the pins (Tau
   Ceti's `TauCeti.SmoothEmbedding.normalSpaceFiberBundle` is for boundaryless models);
 - the relative normal Euler number and its linking-number formula (§3.2), which need the same
@@ -38,8 +39,8 @@ Headline results of the README not stated here, and why:
   `TauCeti.HomologicalOrientation` at the pins;
 - gluing and cutting of pairs (§§6.3–6.4), which need GeometricTopology 1.3's smooth structure on
   a manifold glued along boundary components;
-- Morse position in `S³ × [0, 1]` and in `D⁴` (§§7.1–7.2), whose ambient smooth structure over
-  `𝓡∂ 4` is itself a README target (§1.1).
+- Morse position in `Y × [0, 1]` and in `D⁴` (§§7.1–7.2), whose ambient smooth structure over
+  `𝓡∂ (n + 1)` is itself a README target (§1.1).
 -/
 
 namespace TauCetiRoadmap.SurfacesInFourManifolds
@@ -152,9 +153,10 @@ variable {E H E' H' : Type*}
   {J : ModelWithCorners ℝ E' H'}
   {S W : Type*} [TopologicalSpace S] [ChartedSpace H S] [TopologicalSpace W] [ChartedSpace H' W]
 
-/-- A **framed closed surface** (README §2.4): a smooth embedding of `S × ℝ²` into `W`. Its core
-`x ↦ tube (x, 0)` is the surface, and the two coordinate directions of `ℝ²` at the core are
-the framing of its normal bundle. -/
+/-- A **framed closed codimension-two submanifold** (README §2.4), in particular a framed closed
+surface in a four-manifold: a smooth embedding of `S × ℝ²` into `W`, over arbitrary models. Its
+core `x ↦ tube (x, 0)` is the submanifold, and the two coordinate directions of `ℝ²` at the core
+are the framing of its normal bundle. -/
 structure FramedSurface (I : ModelWithCorners ℝ E H) (J : ModelWithCorners ℝ E' H')
     (S W : Type*) [TopologicalSpace S] [ChartedSpace H S] [TopologicalSpace W]
     [ChartedSpace H' W] where
