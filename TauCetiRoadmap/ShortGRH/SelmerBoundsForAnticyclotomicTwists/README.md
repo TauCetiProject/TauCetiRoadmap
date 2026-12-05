@@ -85,10 +85,16 @@ extension of `ℚ_ℓ` inside `ℚ̄_ℓ`, with residue field `k_O`. "For all la
 given one. `len_O` is the length over `O`, possibly infinite. `len_ℓ = len_O / len_O(O/ℓ)` is the normalised length, so
 that `O/ℓ` has length `1`. `len(X/Y)` for submodules `X, Y` means `len(X/(X ∩ Y))`. `v_O` is the normalised valuation of
 `O`. For a prime `p`, `ℚ̄_p` is an algebraic closure of `ℚ_p`, `ℂ_p` its completion and `G_{ℚ_p} = Gal(ℚ̄_p/ℚ_p)`;
-`G_ℓ = G_{ℚ_ℓ}`. `|·|` on `ℚ̄_ℓ` is the absolute value that extends that of `ℚ_ℓ`, with `|ℓ| = 1/ℓ` (on `ℂ`, `|·|` is the
-usual absolute value). `v` on `ℚ̄_ℓ` is `max(−log_ℓ |x|, 0)`, so `v(ℓ) = 1`, `v(0) = ∞`, and `v` is cut off at `0`.
-`ℤ̄_ℓ` is the ring of integral elements of `ℚ̄_ℓ`. `ι : ℂ ≅ ℚ̄_ℓ` is a fixed isomorphism when `ℓ`-adic avatars or `ℓ`-adic
-sizes of complex numbers occur.
+`G_ℓ = G_{ℚ_ℓ}`. `|·|` on `ℚ̄_ℓ` is the absolute value that extends that of `ℚ_ℓ`, with `|ℓ| = 1/ℓ`: the norm of
+Mathlib's `PadicAlgCl ℓ` (`PadicAlgCl.norm_extends`); on `ℂ`, `|·|` is the usual absolute value. `v` on `ℚ̄_ℓ` is the
+`ℓ`-adic valuation `v(x) = −log_ℓ |x|`, so `v(ℓ) = 1` and `v(0) = ∞`. `ℤ̄_ℓ` is the ring of integral elements of
+`ℚ̄_ℓ`. [ShortProof] uses `max(v, 0)`, which agrees with `v` on `ℤ̄_ℓ`; every statement here applies `v` to elements
+of `ℤ̄_ℓ`, bounds it above by a nonnegative number or bounds it below by a positive number, and in each of these cases
+the two valuations give the same statement. For rational `ρ ≥ 0` the *Gauss valuation* of a polynomial
+`g = Σ_i y_i Y^i` over `ℤ̄_ℓ` is `v_ρ(g) = −log_ℓ` of its Gauss norm at `c = ℓ^{−ρ}`, the largest `|y_i|·c^i`
+(Mathlib's `Polynomial.gaussNorm` for `|·|` and `c`), with `v_ρ(0) = ∞`; so `v_ρ(g) = min_i (v(y_i) + ρi)`, and
+`v_ρ` is additive on products (`Polynomial.gaussNorm_mul`, for a nonarchimedean absolute value and `c > 0`).
+`ι : ℂ ≅ ℚ̄_ℓ` is a fixed isomorphism when `ℓ`-adic avatars or `ℓ`-adic sizes of complex numbers occur.
 
 | Symbol | Meaning |
 |---|---|
@@ -102,7 +108,7 @@ sizes of complex numbers occur.
 | `ψ_X`, `Sel(x)` | the polynomial twist `∏_j(1 + X_j)^{h_j}` and the Selmer module of the twist at a point `x` (2.1) |
 | `Θ_Q`, `ϑ`, `β_Y` | the elements, the character and the number of a Stickelberger system `Y` (2.3) |
 | `Cl_Q` | norm-one finite ideles modulo `E^×` and the units `≡ 1` at `Q` (2.3) |
-| `v_ρ` | Gauss valuation `v_ρ(Σ_i y_i Y^i) = min_i (v(y_i) + ρ i)` |
+| `v_ρ` | Gauss valuation `v_ρ(Σ_i y_i Y^i) = min_i (v(y_i) + ρ i)`, from Mathlib's `Polynomial.gaussNorm` |
 | `Γ`, `j` | a group with a homomorphism `j : Γ → G_{ℚ_p}` of open image (Layer 3) |
 | `Z_f(L)` | crystalline cocycles of a lattice `L` (3.1) |
 | `H¹_f(K_Γ, X)`, `H¹_f(K_Γ, X_B)` | the Bloch–Kato condition on a lattice `X` and on `X ⊗ O/a`, `X ⊗ Frac(O)/O` (Layer 6) |
@@ -480,10 +486,10 @@ conditions, any `W`) at level `N`. Let `P = ψ_X(Θ_J) ∈ ℤ̄_ℓ[X_v : v ∈
    there is `y ∈ ℤ̄_ℓ^J` with `v(y_v) ≥ ρ` for all `v` and `v(P(y)) ≤ β_Y + s₀ρ`.
 
 *Needs:* 1.1, 2.1, 2.3; ShortGRH background (the Gauss valuation `v_ρ` of a polynomial over `ℤ̄_ℓ`: `v(g(y)) ≥ v_ρ(g)`
-if `v(y) ≥ ρ`, with equality at one point for finitely many polynomials at once; `v_ρ` is additive on products and is
-given by `v₀(g)` and the valuations of the integral roots; [ShortProof] `Lib/General/NumberTheory/GaussValuation.lean`
-(`New.Selmer.gaussVal`, `New.Selmer.gaussVal_le_eval`, `New.Selmer.exists_forall_ellVal_eval_eq_gaussVal`,
-`New.Selmer.gaussVal_eq_add_sum_roots`)).
+for `y ∈ ℤ̄_ℓ` with `v(y) ≥ ρ`, with equality at one such point for finitely many polynomials at once; `v_ρ` is
+additive on products (Conventions) and is given by `v₀(g)` and the valuations of the integral roots; [ShortProof]
+`Lib/General/NumberTheory/GaussValuation.lean` (`New.Selmer.gaussVal`, `New.Selmer.gaussVal_le_eval`,
+`New.Selmer.exists_forall_ellVal_eval_eq_gaussVal`, `New.Selmer.gaussVal_eq_add_sum_roots`)).
 
 [ShortProof], `New/Congruences/Selmer/StickelbergerLine.lean`
 (`New.Selmer.StickelbergerSystem.exists_point_ellVal_universalChar_le`,
@@ -559,11 +565,11 @@ Let `ρ_h = 1/φ(ℓ^h)` and `v_ρ` the Gauss valuation. Prove:
    least `ρ` and `Σ_i v(P_i(x_i)) ≤ β`, there are `ζ_1, …, ζ_s` with `ζ_j^{ℓ^{h₀}} = 1`, `v(ζ_j − 1) ≤ ρ` and
    `v(P_i((ζ_j − 1)_j)) ≤ v(P_i(x_i)) + ε` for every `i`.
 
-*Needs:* ShortGRH background (the Gauss valuation `v_ρ` of a polynomial over `ℤ̄_ℓ`: `v(g(y)) ≥ v_ρ(g)` if `v(y) ≥ ρ`,
-with equality at one point for finitely many polynomials at once; `v_ρ` is additive on products and is given by `v₀(g)`
-and the valuations of the integral roots; [ShortProof] `Lib/General/NumberTheory/GaussValuation.lean`
-(`New.Selmer.gaussVal`, `New.Selmer.gaussVal_le_eval`, `New.Selmer.exists_forall_ellVal_eval_eq_gaussVal`,
-`New.Selmer.gaussVal_eq_add_sum_roots`)).
+*Needs:* ShortGRH background (the Gauss valuation `v_ρ` of a polynomial over `ℤ̄_ℓ`: `v(g(y)) ≥ v_ρ(g)` for
+`y ∈ ℤ̄_ℓ` with `v(y) ≥ ρ`, with equality at one such point for finitely many polynomials at once; `v_ρ` is additive
+on products (Conventions) and is given by `v₀(g)` and the valuations of the integral roots; [ShortProof]
+`Lib/General/NumberTheory/GaussValuation.lean` (`New.Selmer.gaussVal`, `New.Selmer.gaussVal_le_eval`,
+`New.Selmer.exists_forall_ellVal_eval_eq_gaussVal`, `New.Selmer.gaussVal_eq_add_sum_roots`)).
 
 [ShortProof], `New/Congruences/Selmer/RootsOfUnity.lean` (`New.Selmer.exists_rootsOfUnity_ellVal_eval_le_add`,
 `New.Selmer.exists_rootOfUnity_eval_le_gaussVal_add`)
@@ -633,7 +639,11 @@ Colmez's period ring, and `Γ` acts on `B_max ⊗_{ℤ_p} L` diagonally, through
   tame inertial types of 3.7 are classes of lattices given by such properties; in the literature a tame inertial type
   is the isomorphism class of a representation of the inertia group, with open kernel and extending to the Weil group,
   that is trivial on wild inertia, and the tame inertial type of a potentially crystalline representation gives a tame
-  type in the sense here (6.3 (c)).
+  type in the sense here (6.3 (c)). The set of lattices of one tame inertial type does not serve in place of such a
+  class, because one class is used for lattices whose ranks and inertial types need not agree: the lattices of all
+  the `u_x ∘ η` and of `ρ ∘ η` in 4.7, the lattices `L_∗` and `L_c` of 4.6 in its tame case, and all the `u_x` with
+  the summands of a block-diagonal lattice in CongruencesOfTwistedThetaLifts §6.2 (c). On inertia a class asks only
+  that the polynomials allowed by `K` kill each inertia element on the periods of each member.
 - `L^∨(1) = Hom_O(L, O(1))` is the Tate dual, and `Y ⊗ L = Y ⊗_O L` with the diagonal action.
 - A *pairing* `P` of `Y` and `L` modulo `p^m` is the following: an exponent `m`, an element `ψ ∈ (Y ⊗ L)^∨(1)`, a
   `ℤ_p`-linear `f : O → ℤ_p`, and a crystalline cocycle `c` of `(Y ⊗ L)^∨(1)` with `gψ − ψ = p^m c(g)` for all `g`. Its
@@ -1783,7 +1793,8 @@ Fontaine's recipe); ArithmeticGaloisRepresentations §2.3 (Characters of inertia
   Brauer group (ProfiniteCohomology, ClassFieldTheory), continuous cohomology with lattice and limit coefficients
   (ArithmeticGaloisDuality) and the tame inertia group (ArithmeticGaloisRepresentations).
 - The results named `ShortGRH background` on the *Needs:* lines: lengths of kernels by maximal minors, Gauss
-  valuations, and Teichmüller lifts in the Witt vectors of a finite field with the rank of those Witt vectors. Each
+  valuations (apart from their definition and their additivity on products, which are Mathlib's, see the
+  Conventions), and Teichmüller lifts in the Witt vectors of a finite field with the rank of those Witt vectors. Each
   entry names the form used and where `[ShortProof]` proves it.
 - Twist selection and the local bounds in the forms of SelmerLengthBoundsAndLocalLifting, which owns them for the route
   of RiemannHypothesisForDirichletLFunctions. That roadmap states results with the same purpose as four sections here,
