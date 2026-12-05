@@ -306,7 +306,9 @@ extension `L/K` there is an L-isomorphism `ψ : C_L → E_L` with `ψ^* ω_E = �
 
 - For `σ ∈ Gal(L/K)`, `ξ_σ := σ(ψ) ∘ ψ⁻¹` is the translation by a point `P_σ ∈ E(L)`, and
   `σ ↦ P_σ` is a 1-cocycle; its class `[C] ∈ H¹(Gal(L/K), E(L))`, inflated to the Weil–Châtelet
-  group `WC(E/K)` of EllipticCurves Layer 7, does not depend on ψ.
+  group `WC(E/K)` of EllipticCurves Layer 7, does not depend on ψ, and it is the class that
+  HeightsRationalPointsAndObstructions §3.17 (`genusOne_torsor_equiv_weilChatelet`) attaches to C
+  marked by the isomorphism `Pic⁰(C) ≅ E` below.
 - The action `μ : E × C → C`, `μ(P, Q) = ψ⁻¹(P + ψ(Q))`, is independent of ψ, descends to K, and
   makes C a torsor under E.
 - `Pic⁰` is computed by ψ: the map `Pic⁰(C_L) → E(L)`, `[Σ n_i Q_i] ↦ Σ n_i ψ(Q_i)`, is a
@@ -314,7 +316,8 @@ extension `L/K` there is an L-isomorphism `ψ : C_L → E_L` with `ψ^* ω_E = �
 - E is the Jacobian of C: there is an isomorphism of abelian varieties
   `jacobian C ≅ E` over K (SchemeAndStackFoundations §3.6 `jacobian`, with E read as an abelian
   variety by Tau Ceti's `WeierstrassCurve.toAbelianVariety`), inducing the map above on L-points.
-- `[C] = 0` iff `C(K) ≠ ∅` iff C is K-isomorphic to E.
+- `[C] = 0` iff `C(K) ≠ ∅` iff C is K-isomorphic to E. This restates, for the cocycle above,
+  the vanishing criterion of HeightsRationalPointsAndObstructions §3.17, which owns it.
 
 For the proof, σ(ψ) also pulls `ω_E` back to `ω_C` since both are K-rational, so `ξ_σ` preserves `ω_E`
 and §2.1 makes it a translation. Translations commute with each other, which gives independence of
@@ -325,13 +328,15 @@ descend along finite Galois extensions). Translations act trivially on degree-ze
 The comparison with `jacobian C` uses that `Pic⁰_{C/K}` represents degree-zero classes over every
 extension where C has a point (SchemeAndStackFoundations §3.6, `picardComponent_zero`), the
 isomorphism `Pic⁰_{E} ≅ E` (§3.6 Checks), and descent of the resulting `Gal(L/K)`-equivariant
-isomorphism. A K-point Q gives `P_σ = σ(ψ(Q)) − ψ(Q)`, a coboundary.
+isomorphism. A K-point Q gives `P_σ = σ(ψ(Q)) − ψ(Q)`, a coboundary. The comparison with
+HeightsRationalPointsAndObstructions §3.17 is the standard identification of the cocycle of a
+trivialization with the class of the torsor ([Si], X.3, Theorem 3.6).
 
 *Needs:* §2.1; SchemeAndStackFoundations §0.11 (`field_extension_descent`) and §3.6
 (`jacobian`, `picardComponent_zero`, `picardComponent_torsor`); Tau Ceti
 `WeierstrassCurve.toAbelianVariety`, `WeierstrassCurve.pointAddEquivPicZero`,
 `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.degreeOneEquivPicZero`; EllipticCurves Layer 7
-(`WC(E/K)`).
+(`WC(E/K)`); HeightsRationalPointsAndObstructions §3.17 (marked genus-one torsors).
 
 ([Fi], Lemma 2.5, pp. 4–5; [Si], X.3, Theorem 3.6, pp. 321–323.)
 
@@ -680,21 +685,23 @@ fibre `C_{g(t₀)}` is a smooth genus-one curve over k with `j = j_g(t₀)`.
 
 ### 5.3 Degree of a j-map
 
-For `f ∈ k(t)` nonconstant, `deg f` (convention 11) equals the number of poles of f on `ℙ¹_{k̄}`
-counted with multiplicity and residue degree, the point at infinity included:
+For `f ∈ k(t)` nonconstant, `deg f` (convention 11) is the degree of the pole divisor of f,
 `deg f = Σ_{p} deg(p)·max(0, −v_p(f)) + max(0, −v_∞(f))`, with p over monic irreducible polynomials
-and `v_∞(f) = deg(f.denom) − deg(f.num)` (Mathlib's `RatFunc.intDegree` with sign `−v_∞`). For any
-representation `f = N/D` with `N, D ∈ k[t]`, `D ≠ 0`, `deg f = max(deg N, deg D) − deg gcd(N, D)`.
-Moreover `deg(f ∘ h) = deg f · deg h` for `h ∈ k(t)` nonconstant, and `deg(1/f) = deg f`,
+and `v_∞(f) = deg(f.denom) − deg(f.num)` (Mathlib's `RatFunc.intDegree` with sign `−v_∞`); it is
+`Height.logHeight₁ f`, and `deg(f ∘ h) = deg f · deg h` for `h ∈ k(t)` nonconstant. In local
+notation these restate AlgebraicCurves §3.5 (degree of the pole divisor) and ArithmeticDynamics
+§0.27b (`Height.logHeight₁` on `RatFunc k` and its multiplicativity under composition), which own
+them. Owned here: for any representation `f = N/D` with `N, D ∈ k[t]`, `D ≠ 0`,
+`deg f = max(deg N, deg D) − deg gcd(N, D)`; and `deg(1/f) = deg f`,
 `deg((af + b)/(cf + d)) = deg f` for `ad − bc ≠ 0`.
 
 For the proof, Mathlib's `RatFunc.num`, `RatFunc.denom` are coprime with monic denominator;
-dividing N and D by their gcd gives a scalar multiple of `(num, denom)`. The tower law gives
-multiplicativity under composition through `RatFunc.finrank_eq_max_natDegree`.
+dividing N and D by their gcd gives a scalar multiple of `(num, denom)`. The Möbius invariance is
+the composition rule of ArithmeticDynamics §0.27b with `h = (at + b)/(ct + d)` of degree 1.
 
-*Needs:* Mathlib `RatFunc.num`, `RatFunc.denom`, `RatFunc.num_div_denom`,
-`RatFunc.finrank_eq_max_natDegree`, `RatFunc.intDegree`, `EuclideanDomain.gcd`,
-`Module.finrank_mul_finrank`.
+*Needs:* AlgebraicCurves §3.5; ArithmeticDynamics §0.27b; Mathlib `RatFunc.num`, `RatFunc.denom`,
+`RatFunc.num_div_denom`, `RatFunc.finrank_eq_max_natDegree`, `RatFunc.intDegree`,
+`EuclideanDomain.gcd`.
 
 **Checks.**
 
@@ -887,8 +894,8 @@ Owned here: the curve `C_g` of a binary quartic as a genus-one curve (as opposed
 general model), its isomorphisms under `PGL₂` and scaling, its invariant differential; the twisting
 lemma and Weil's theorem for binary quartics, plane cubics and quadric intersections, with the
 geometric reading of their classes in `WC(E/K)`; the covering map `π_g` and its relation to `[2]` and
-to the cubic invariant; the API of `ratFuncMapDegree` (pole count, gcd formula, composition), degrees
-of j-maps of quartic families with certificates and specialization; the minimalization of a short
+to the cubic invariant; the gcd formula for `ratFuncMapDegree` and its invariance under inversion
+and Möbius maps, degrees of j-maps of quartic families with certificates and specialization; the minimalization of a short
 curve over `k(t)` to Weierstrass data on `ℙ¹`, the index of a quartic family, and the identification
 of the Jacobian fibration of a quartic family.
 
@@ -898,7 +905,16 @@ Not owned here, with owners:
   Covariants, syzygy, `PGL₂`-orbits, cubic invariant, `E(K)/2E(K)` and 2-Selmer parametrizations,
   ternary cubic invariants and projections: ArithmeticStatisticsPartII §§1.5–1.7, which this
   roadmap consumes, adding only the geometry. Genus-one stabilizer group schemes:
-  ArithmeticStatisticsPartII §1.14.
+  ArithmeticStatisticsPartII §1.14. Orbit bijections of genus-one models of degrees 3, 4 and 5
+  with `E(K)/nE(K)` and `Sel_n(E)`, their stabilizers and `E[n]`-coverings: ArithmeticStatisticsPartII
+  §1.7 (degree-three, four and five descent); this roadmap supplies only the identification of the
+  Jacobian of a single model (§§4.2, 4.4).
+- The correspondence between marked genus-one torsors and `H¹(K, E)`, and the vanishing of the class
+  exactly when there is a rational point: HeightsRationalPointsAndObstructions §3.17. This roadmap
+  computes the class by the cocycle of a differential-preserving trivialization (§2.2).
+- The pole-divisor degree of a rational function and its equality with `[k(t) : k(f)]`:
+  AlgebraicCurves §3.5. The height `Height.logHeight₁` on `RatFunc k` and its multiplicativity under
+  composition: ArithmeticDynamics §0.27b.
 - The general double-cover model, its discriminant, smoothness and function field:
   HyperellipticCurves Layer 0.
 - Picard schemes, `jacobian X`, Picard torsors, the Picard–Brauer obstruction:
@@ -928,12 +944,13 @@ from equal j), `IsMinimal`; `WeierstrassCurve.Affine.Point`, `slope`, `addX`, `a
 
 From `TauCeti.AlgebraicGeometry.EllipticCurve.ShortWeierstrass`: `WeierstrassCurve.shortCurve`,
 `WeierstrassCurve.smul_shortCurve`, `WeierstrassCurve.ofCInvariants`. From
-`TauCeti.AlgebraicGeometry.EllipticCurve.Scheme`: `WeierstrassCurve.projModel`,
+the `TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.*` modules: `WeierstrassCurve.projModel`,
 `WeierstrassCurve.projModelPoint`, `WeierstrassCurve.toEllipticCurveGeom`,
-`WeierstrassCurve.pointAddEquivPicZero`. From `TauCeti.AlgebraicGeometry.EllipticCurve.Affine`:
+`WeierstrassCurve.pointAddEquivPicZero`. From the `TauCeti.AlgebraicGeometry.EllipticCurve.Affine.*`
+modules:
 `WeierstrassCurve.Affine.invariantDifferential`,
 `WeierstrassCurve.Affine.mapSemilinear_translation_invariantDifferential`,
-`WeierstrassCurve.Affine.genus_functionField`. From `TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny`:
+`WeierstrassCurve.Affine.genus_functionField`. From the `TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.*` modules:
 `TauCeti.Isogeny.pullbackDifferential`,
 `TauCeti.Isogeny.pullbackDifferential_mulByIntIsogeny_invariantDifferential`. From
 `TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT`: `WeierstrassCurve.Affine.A`,
@@ -991,7 +1008,18 @@ equality of functional j-invariants for a fibration without a section).
 
 ### From AlgebraicCurves
 
-AlgebraicCurves §§9.1–9.3 (differentials and their divisors) and §10.5 (smooth plane curves).
+AlgebraicCurves §3.5 (degree of the pole divisor of a rational function), §§9.1–9.3 (differentials
+and their divisors) and §10.5 (smooth plane curves).
+
+### From ArithmeticDynamics
+
+§0.27b: `Height.logHeight₁ f = max(deg f.num, deg f.denom)` on `RatFunc k` and
+`h(f ∘ u) = h(f)·h(u)` for nonconstant f, u.
+
+### From HeightsRationalPointsAndObstructions
+
+§3.17: `genusOne_torsor_equiv_weilChatelet`, the correspondence between genus-one curves marked by
+`Pic⁰ ≅ E` and `H¹(K, E)`, with class zero iff the curve has a K-point.
 
 ## References
 

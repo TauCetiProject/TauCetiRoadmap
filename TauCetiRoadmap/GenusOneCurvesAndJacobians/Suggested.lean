@@ -5,9 +5,11 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT
 /-!
 # Genus-one curves and their Jacobians: target signatures
 
-**This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
-few definitions they need.
+**This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`.
+These statements suggest Lean forms for headline theorems; discharging them finishes neither
+all the targets of a layer nor the roadmap. Section references are to `README.md`. The headlines
+are stated against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
+definitions they need.
 
 Binary quartics are coefficient vectors `Fin 5 → R` in descending `x`-degree, as in
 ArithmeticStatisticsPartI §0.3; the invariants, the covariants `g₄`, `g₆`, the irrational covariant
