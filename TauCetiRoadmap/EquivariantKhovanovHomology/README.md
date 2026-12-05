@@ -113,7 +113,10 @@ its applications.
 8. **Orientation data.** An orientation of the link of `D` is recorded by the set `E` of components
    whose orientation it reverses, a function `D.Component → Bool`. The linking number of disjoint
    unions of components is half the signed count of the crossings between them, with the crossing
-   signs of `D` (KhovanovHomology §5.5).
+   signs of `D` (KhovanovHomology §5.5). In `Suggested.lean`, `strandComponent D i s` is the
+   component of the strand through slots `s` and `s + 2` of crossing `i`, and
+   `twiceLinkingNumber D E` is `2·lk(E, L ∖ E)`, the sum of `TauCeti.OrientedPDCode.crossingSign`
+   over the crossings whose two strands lie on different sides of `E`.
 9. **Knots in `S³`.** Knots are Tau Ceti's
    `SmoothCircleEmbedding (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)`, the type on
    which `TauCeti.sliceGenus`, `TauCeti.cobordismDistance`, `TauCeti.torusKnot`,
@@ -739,7 +742,8 @@ Bar-Natan's characteristic two Khovanov homology*, Theorem 3.2, for `(h, t) = (1
 
 For split separable constants over a field `F`, deduce: `dim_F Kh(L; F) ≥ 2^c`; the
 dimension of `⊕ⱼ Kh^{i,j}(L; F)` is at least the number of orientations whose generator lies in
-cochain degree `i` (§5.3); and for a knot, `Kh^{0,*}(K; F) ≠ 0`. Prove that the linking numbers
+cochain degree `i` (§5.3), which is `card_le_rank_khovanovHomology`, stated with
+`twiceLinkingNumber` (Conventions 8); and for a knot, `Kh^{0,*}(K; F) ≠ 0`. Prove that the linking numbers
 `lk(E, L ∖ E)` are determined by Lee homology. Bar-Natan's constants `(1, 0)` being split separable
 over every field, and the orientation of `D` and its reverse both having their generator in cochain
 degree `0`, this gives `two_le_rank_khovanovHomology_zero`: for every field `F` and every planar
@@ -749,7 +753,8 @@ has dimension at least two. The first bound alone also follows from the value `2
 characteristic at `q = 1` (KhovanovHomology §5.6); the degree-wise bounds do not.
 
 *Needs:* §§5.3, 6.2; Tau Ceti `TauCeti.OrientedPDCode.khovanovHomology`,
-`TauCeti.PDCode.componentCount`.
+`TauCeti.PDCode.componentCount`, `TauCeti.OrientedPDCode.Component`,
+`TauCeti.OrientedPDCode.componentOfOutgoing`, `TauCeti.OrientedPDCode.crossingSign`.
 
 ### 6.4 The graded structure of the universal theory
 
@@ -880,7 +885,8 @@ surface, of genus `(n − O + 1)/2`, and GeometricTopology §6.1's `g_s ≤ g`, 
 presentation of `T(p, q)`, `p, q ≥ 2` coprime, as the closure of `(σ₁ ⋯ σ_{p−1})^q` (Tau Ceti's
 `TauCeti.BraidWord.closure`), prove `s^F(T(p, q)) = (p − 1)(q − 1)` and the Milnor conjecture
 `sliceGenus_torusKnot`,
-`g_s(T(p, q)) = (p − 1)(q − 1)/2` (Rasmussen, Corollary 1).
+`g_s(T(p, q)) = (p − 1)(q − 1)/2` (Rasmussen, Corollary 1; first proved by gauge theory in
+Kronheimer–Mrowka, *Gauge theory for embedded surfaces I*).
 
 *Needs:* §§7.1–7.4; GeometricTopology §§4.3, 4.11, 6.1; Tau Ceti `TauCeti.torusKnot`,
 `TauCeti.BraidWord.closure`, `TauCeti.OrientedPDCode.seifertState`.
@@ -1029,7 +1035,8 @@ knot cobordisms with the cobordism distance, concordance and the slice genus.
   `TauCeti.PDCode.resolutionEdgeMap`, `TauCeti.PDCode.resolutionEdgeMap_comp_resolutionEdgeMap_comm`,
   `TauCeti.PDCode.resolveCrossing`, `TauCeti.PDCode.ResolvedCircle`,
   `TauCeti.OrientedPDCode.seifertState`, `TauCeti.OrientedPDCode.crossingSign`,
-  `TauCeti.OrientedPDCode.Component`, `TauCeti.PDCode.componentCount`,
+  `TauCeti.OrientedPDCode.Component`, `TauCeti.OrientedPDCode.componentOfOutgoing`,
+  `TauCeti.PDCode.componentCount`,
   `TauCeti.OrientedPDCode.ReidemeisterEquiv`,
   `CategoryTheory.Functor.cubeComplex`, `CategoryTheory.Functor.dualCube`,
   `TauCeti.OrientedPDCode.khovanovComplex`, `TauCeti.OrientedPDCode.khovanovComplexShiftIso`,
