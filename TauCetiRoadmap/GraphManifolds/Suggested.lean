@@ -9,6 +9,7 @@ import Mathlib.Geometry.Manifold.Instances.Real
 import TauCeti.Combinatorics.Graph.Serre.Basic
 import TauCeti.Geometry.Manifold.Basic
 import TauCeti.LowDimTopology.SeifertFibration
+import TauCeti.LowDimTopology.JSJDecomposition
 import TauCeti.LowDimTopology.DehnSurgery.Slope
 import TauCeti.LowDimTopology.Plumbing.IntersectionForm
 import TauCeti.LowDimTopology.Plumbing.E8
@@ -27,11 +28,18 @@ The carriers are Tau Ceti's Seifert fibrations `TauCeti.IsSeifertFibration` and
 `TauCeti.PlumbingGraph`.
 
 The combinatorial objects stated here are Neumann's unnormalized Seifert invariant
-(README §2.6) with its Euler number `e = -Σ βᵢ / αᵢ`, the change of section (§2.4), the order of
-the first homology of a closed Seifert manifold over `S²` (§2.7), Neumann's plumbing graphs with
-their intersection matrix (§5.1, §5.3), and the comparison with Tau Ceti's plumbing graphs. The
-topological objects are the internal graph-manifold decomposition (§4.1) and the relative Euler
+(README §2.6) with its Euler number `e = -Σ βᵢ / αᵢ`, the change of section in invariant form
+(§2.4: a change of boundary section by `n` fibres adds a pair `(1, -n)`), the trefoil exterior
+(§3.3), the order of the first homology of a closed Seifert manifold over `S²` (§2.7), Neumann's
+plumbing graphs with their intersection matrix (§5.1, §5.3), and the comparison with Tau Ceti's
+plumbing graphs. The topological objects are the internal graph-manifold decomposition (§4.1),
+the characterization of closed graph manifolds by their JSJ pieces (§6.1), and the relative Euler
 number, whose definition is a target of §2.4 and is recorded here only by its type.
+
+The remaining headline theorems (the `H₁` and `π₁` computations of Layer 4, Waldhausen's
+classification, and the plumbing statements of Layers 5 and 6) are about the gluing of §1.3 and
+the plumbed manifold `M(Γ)` of §5.2, whose constructions are targets of the README; their
+signatures follow those constructions.
 -/
 
 universe u
@@ -39,7 +47,7 @@ universe u
 namespace TauCetiRoadmap.GraphManifolds
 
 open TauCeti Set
-open scoped Manifold
+open scoped Manifold ContDiff
 
 /-! ## Layer 1: intersection numbers in framed coordinates -/
 
@@ -104,6 +112,25 @@ def poincare : SeifertInvariant where
   pairs := {regular (-1), ⟨2, 1, by norm_num, by decide⟩, ⟨3, 1, by norm_num, by decide⟩,
     ⟨5, 1, by norm_num, by decide⟩}
 
+/-- Change of section (README §2.4): changing the boundary section on one boundary torus by `n`
+fibres adds the pair `(1, -n)` to the invariant and adds `n` to the relative Euler number. -/
+theorem eulerNumber_cons_regular (S : SeifertInvariant) (n : ℤ) :
+    ({ S with pairs := regular (-n) ::ₘ S.pairs } : SeifertInvariant).eulerNumber =
+      S.eulerNumber + n := by
+  simp [eulerNumber, regular, SeifertPair.ratio]
+
+/-- The exterior of the right-handed trefoil relative to its meridian (README §3.3, Checks):
+`M(0; 1; (2, 1), (3, -1))`. -/
+def trefoilExterior : SeifertInvariant where
+  genus := 0
+  numBoundary := 1
+  pairs := {⟨2, 1, by norm_num, by decide⟩, ⟨3, -1, by norm_num, by decide⟩}
+
+/-- Check: the trefoil exterior with its meridian as boundary section has `e = -1/6`. -/
+theorem eulerNumber_trefoilExterior : trefoilExterior.eulerNumber = -1 / 6 := by
+  simp [trefoilExterior, eulerNumber, SeifertPair.ratio]
+  norm_num
+
 /-- Check: `e(Σ(2, 3, 5)) = -1/30`. -/
 theorem eulerNumber_poincare : poincare.eulerNumber = -1 / 30 := by
   simp [poincare, eulerNumber, regular, SeifertPair.ratio]
@@ -162,6 +189,17 @@ theorem isGraphManifold_of_isSeifertFibered (M : Type u) [TopologicalSpace M]
 /-- Being a graph manifold is invariant under homeomorphism. -/
 theorem _root_.Homeomorph.isGraphManifold_iff {M N : Type u} [TopologicalSpace M]
     [TopologicalSpace N] (φ : M ≃ₜ N) : IsGraphManifold M ↔ IsGraphManifold N := by
+  sorry
+
+/-- A closed orientable irreducible `3`-manifold is a graph manifold exactly when every piece of
+its JSJ decomposition is Seifert fibred (README §6.1). The pieces are the connected components of
+the complement of the JSJ tori, as in `TauCeti.IsTorusDecomposition`. -/
+theorem isGraphManifold_iff_of_isJSJDecomposition (M : Type u) [MetricSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [CompactSpace M]
+    [ConnectedSpace M] [Orientable (𝓡 3) M] (hM : IsSphereBoundsBall M) {n : ℕ}
+    {T : Fin n → C(Circle × Circle, M)} (hT : IsJSJDecomposition T) :
+    IsGraphManifold M ↔ ∀ x ∉ ⋃ i, range (T i), ∀ U : TopologicalSpace.Opens M,
+      (U : Set M) = connectedComponentIn (⋃ i, range (T i))ᶜ x → IsSeifertFibered U := by
   sorry
 
 /-! ## Layer 2: the relative Euler number
