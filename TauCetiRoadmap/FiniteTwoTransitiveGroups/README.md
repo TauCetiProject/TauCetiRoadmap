@@ -505,7 +505,8 @@ The matrices over `ZMod 3` for the field with nine elements:
 In every item of this section the orbit statements hold both for the action on column vectors
 by `Matrix.mulVec` and for the action on row vectors by `Matrix.vecMul`: a finite group of
 matrices has the same number of orbits on the two, and the orbit sizes stated here are the same
-for both. *Needs:* Mathlib `QuaternionGroup`, `Matrix.GeneralLinearGroup`,
+for both. *Needs:* §3.3 for the item on `PSU₃(3)`; SporadicOrders Layer 0 for the
+isomorphisms; Mathlib `QuaternionGroup`, `Matrix.GeneralLinearGroup`,
 `Matrix.SpecialLinearGroup`, `Matrix.kroneckerMap`, `alternatingGroup`; Tau Ceti
 `TauCeti.nonzeroVectors`.
 
@@ -587,8 +588,8 @@ extraspecial group `R` and its normalizer, and with `H` normalizing `SL₂(5)`.
 
 ### Dependencies
 
-Layer 1; §3.3 for the last items of §§2.4 and 2.5; PrimitiveGroupSocles Layers 1, 3 and 5; Tau
-Ceti's linear and symplectic groups.
+Layer 1; §3.3 for the last items of §§2.4 and 2.5; PrimitiveGroupSocles Layers 1, 3 and 5;
+SporadicOrders Layer 0; Tau Ceti's linear and symplectic groups.
 
 ## Layer 3: the infinite families of almost simple 2-transitive groups
 
@@ -1141,9 +1142,10 @@ and `36` points are the smallest members of their families. Degree `28` is share
 ### Dependencies
 
 Layer 1 and §§2.1 to 2.3; Mathlib's alternating and projective groups; Tau Ceti's symplectic,
-unitary and Suzuki groups and its short-root carrier of type `G₂`; CFSGBasicProperties T2 and
-§5.1; and, as an alternative to steps 5 to 7 of the route of §3.5 identifying `reeGroup m` with
-the group of the index, ReductiveGroups Layer 7.
+unitary and Suzuki groups and its short-root carrier of type `G₂`; PrimitiveGroupSocles §1.4;
+PotentialAutomorphyDworkMotivesPartII §§0.5 and 0.7; QuadraticFormInvariantsPartII §0.3;
+CFSGBasicProperties T2 and §5.1; and, as an alternative to steps 5 to 7 of the route of §3.5
+identifying `reeGroup m` with the group of the index, ReductiveGroups Layer 7.
 
 ## Layer 4: the eleven further almost simple cases
 
@@ -1561,7 +1563,7 @@ Prove, assuming `AffineStatement`:
 - If `V ⋊ H` is 3-transitive on a set `V` of at least four points, then `V` has `2^d` elements,
   and `H = ⊤` or `d = 4` and `H` is isomorphic to `alternatingGroup (Fin 7)`.
 
-*Needs:* §§2.5, 5.1 to 5.3; PrimitiveGroupSocles §§1.4, 5.2.
+*Needs:* §§2.5, 5.1 to 5.3; PrimitiveGroupSocles §§1.4, 5.2; FiniteGroupInvariants §0.7.
 
 **Checks.**
 
@@ -1580,7 +1582,8 @@ alternatives of §5.4: the first with `V` of order `4`, the second with the row 
 
 ### Dependencies
 
-Layers 1 to 4; PrimitiveGroupSocles Layers 1, 3 and 5; CFSGStatement for the index.
+Layers 1 to 4; PrimitiveGroupSocles Layers 1, 3 and 5; CFSGStatement for the index;
+CFSGBasicProperties T2, T3 and P1; FiniteGroupInvariants §0.7.
 
 ## Downstream consumers
 
