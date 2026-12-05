@@ -56,27 +56,22 @@ representation schemes and affine quotients are the carriers of the character va
 [KleinianGroups](../KleinianGroups/README.md) for the action of `PSL₂(ℂ)` on hyperbolic space; on
 [AlgebraicCurves](../AlgebraicCurves/README.md) for places, degrees and genera of function fields;
 and on the GraphManifolds roadmap (TauCetiRoadmap PR 3772) for plumbed three-manifolds. The
-FourDimensionalTorusSurgery roadmap (TauCetiRoadmap PR 3780) consumes Layer 9's theorem on the
+FourDimensionalTorusSurgery roadmap (TauCetiRoadmap PR 3780) consumes Layer 8's theorem on the
 mapping classes of `T³`.
-
-## How to read the build
 
 Layer 1 sets up hyperbolic structures on compact cores, their holonomy, the Ehresmann–Thurston
 principle and the cusp invariants. Layer 2 builds the `SL₂(ℂ)` and `PSL₂(ℂ)` character varieties of
 finitely generated groups, specialized to `3`-manifold and knot groups. Layer 3 proves Thurston's
 dimension theorem and the properties of the canonical component. Layer 4 proves the hyperbolic
-Dehn surgery theorem, the Neumann–Zagier lemma and the volume statements. Layer 5 is Culler–Shalen
-theory and the cyclic surgery theorem, and Layer 6 the A-polynomial. Layer 7 works out two-bridge
-and double twist knots. These seven layers form one development, in this order, except that the
-cyclic surgery theorem of Layer 5.5 also uses the JSJ theorem of Layer 9 for non-hyperbolic
-exteriors.
-
-Layers 8 to 12 are independent of Layers 1–4. Layer 8 (Gordon–Luecke) needs Layer 5.5. Layer 9
-(JSJ and Waldhausen's isotopy theorem) needs only GeometricTopology Layers 8 and 11. Layer 10
-(lens spaces) needs GeometricTopology 5.4.2 and MorseNovikov's torsion. Layer 11 (Thurston norm and
-foliations) needs GeometricTopology Layers 5.4.1 and 10 and CharacteristicClasses C2. Layer 12
-(plumbing and traces) needs the GraphManifolds roadmap, FourManifolds 1.4 and, for its trace
-application, the EquivariantKhovanovHomology roadmap.
+Dehn surgery theorem, the Neumann–Zagier lemma, the volume statements and the nonconstancy of
+peripheral trace functions. Layer 5 is Culler–Shalen theory, Layer 6 the A-polynomial, and Layer 7
+works out two-bridge and double twist knots. These seven layers form one development, in this
+order. Layer 8 (the JSJ theorems and Waldhausen's isotopy theorem) needs only GeometricTopology
+Layers 8 and 11. Layer 9 (the cyclic surgery theorem and the Gordon–Luecke theorem) needs Layers 5
+and 8. Layer 10 (lens spaces) needs GeometricTopology 5.4.2 and MorseNovikov's torsion. Layer 11
+(Thurston norm and foliations) needs GeometricTopology 5.4.1 and Layer 10 there, and
+CharacteristicClasses C2. Layer 12 (plumbing and traces) needs the GraphManifolds roadmap,
+FourManifolds 1.4 and, for its trace application, the EquivariantKhovanovHomology roadmap.
 
 ## Conventions
 
@@ -379,7 +374,7 @@ kills `α`; in particular it lies in `{I_α = 2}`.
 **Checks.**
 - *Cyclic fillings.* If `π₁ M̄(α)` is cyclic then every character of `X(π₁ M̄(α))` is reducible, so
   the irreducible characters of `X(π₁ M̄)` on which `ρ(α) = 1` are absent; this is the input of
-  the cyclic surgery theorem (Layer 5.5).
+  the cyclic surgery theorem (Layer 9.1).
 
 *Needs:* §§2.1–2.3; GeometricTopology 5.2 and Tau Ceti's van Kampen theorem.
 
@@ -464,25 +459,7 @@ gives local coordinates on a branched double cover (§4.1).
 *Needs:* §§1.5, 3.2; AlgebraicTopology's cohomology with local coefficients and Poincaré–Lefschetz
 duality (AlgebraicTopology 6.4); Mathlib `killingForm`.
 
-### 3.4 Peripheral trace functions are nonconstant
-
-Prove: for cusped hyperbolic `M` with one cusp and every nontrivial `γ ∈ P₁`, `I_γ` is nonconstant
-on `X₀`; more generally, for `k` cusps and each `i`, `I_γ` for `1 ≠ γ ∈ P_i` is nonconstant on
-`X₀` (Culler–Gordon–Luecke–Shalen, *Dehn surgery on knots*, Ann. of Math. 125 (1987),
-Proposition 1.1.1). Route: write `γ = μ^p λ^q`; near `χ₀`, `I_γ = ±2 cosh((p u + q v)/2)` with
-`v = τ u + O(|u|³)` (§4.3), and `p + q τ ≠ 0` because `Im τ ≠ 0`, so `I_γ ∓ 2` vanishes to order
-exactly two in `u` and is not constant.
-
-- `f_γ = I_γ² − 4` is a nonconstant regular function on `X₀` for every nontrivial peripheral `γ`.
-
-**Checks.**
-- *A constant peripheral trace off the canonical component.* On the line of abelian characters of
-  a knot group `I_λ = 2` is constant, since the longitude lies in the commutator subgroup:
-  nonconstancy is a property of `X₀`, not of every component.
-
-*Needs:* §§3.2–3.3; §4.3 (the Neumann–Zagier expansion, which uses only Layer 3.3 and §4.1).
-
-### 3.5 The `PSL(2, ℂ)` canonical component
+### 3.4 The `PSL(2, ℂ)` canonical component
 
 For a knot complement, define `Y₀` as the image of `X₀` in `Y(π₁ M̄)` (§2.3) and prove that it is an
 irreducible component of dimension one containing the character of the holonomy itself, and that
@@ -629,13 +606,31 @@ as in Neumann–Zagier, §4).
 *Needs:* §§1.3, 4.2–4.4; GeometricTopology 7.2–7.3 (simplicial volume, measure homology,
 proportionality); DifferentialGeometry for the Schläfli formula's variation of volume.
 
+### 4.6 Peripheral trace functions are nonconstant
+
+Prove: for cusped hyperbolic `M` with one cusp and every nontrivial `γ ∈ P₁`, `I_γ` is nonconstant
+on `X₀`; more generally, for `k` cusps and each `i`, `I_γ` for `1 ≠ γ ∈ P_i` is nonconstant on
+`X₀` (Culler–Gordon–Luecke–Shalen, *Dehn surgery on knots*, Ann. of Math. 125 (1987),
+Proposition 1.1.1). Route: write `γ = μ^p λ^q`; near `χ₀`, `I_γ = ±2 cosh((p u + q v)/2)` with
+`v = τ u + O(|u|³)` (§4.3), and `p + q τ ≠ 0` because `Im τ ≠ 0`, so `I_γ ∓ 2` vanishes to order
+exactly two in `u` and is not constant.
+
+- `f_γ = I_γ² − 4` is a nonconstant regular function on `X₀` for every nontrivial peripheral `γ`.
+
+**Checks.**
+- *A constant peripheral trace off the canonical component.* On the line of abelian characters of
+  a knot group `I_λ = 2` is constant, since the longitude lies in the commutator subgroup:
+  nonconstancy is a property of `X₀`, not of every component.
+
+*Needs:* §§3.2–3.3, 4.3.
+
 **Examples.** The figure-eight knot (exceptional slopes, cusp shape, `Q`), the Whitehead link and the Weeks
 manifold.
 
 **Dependencies.** Layers 1–3; GeometricTopology 5.2, 7.2–7.4. Layer 4 supplies GeometricTopology 7.3 (the proof of the
 stated theorem) and Layer 7.5 here.
 
-## Layer 5: Culler–Shalen theory and the cyclic surgery theorem
+## Layer 5: Culler–Shalen theory
 
 ### 5.1 The tree of `SL(2)` over a discretely valued field
 
@@ -720,7 +715,7 @@ at nonideal points a zero of `f_α` for a cyclic filling slope comes only from r
 which every `f_γ` shares; linearity of `γ ↦ Z_x(f_γ)` on the cone of slopes with
 `Z_x(f_α) = min` gives the norm.
 
-- For cusped hyperbolic `M` with one cusp, `X₀` is a norm curve (§3.4).
+- For cusped hyperbolic `M` with one cusp, `X₀` is a norm curve (§4.6).
 
 **Checks.**
 - *Figure-eight knot.* The boundary slopes of the figure-eight knot are `0` and `±4`, and only
@@ -729,39 +724,13 @@ which every `f_γ` shares; linearity of `γ ↦ Z_x(f_γ)` on the cone of slopes
   amphichirality symmetry `λ ↦ −λ`, and `‖μ‖ = s` is the minimum, attained on the meridian, a
   cyclic filling slope that is not a boundary slope.
 
-*Needs:* §§3.4, 5.3; AlgebraicCurves Layers 0–3 (places, divisors, degrees).
+*Needs:* §§4.6, 5.3; AlgebraicCurves Layers 0–3 (places, divisors, degrees).
 
-### 5.5 The cyclic surgery theorem
-
-Prove the **cyclic surgery theorem**: if `M̄` is a compact connected orientable irreducible
-`3`-manifold with torus boundary that is not Seifert fibred, and `π₁ M̄(α)` and `π₁ M̄(β)` are
-cyclic, then `Δ(α, β) ≤ 1` (Culler–Gordon–Luecke–Shalen, Theorem 2.0.1). Route: when `M̄` contains
-no closed essential surface and `X(π₁ M̄)` has a norm curve, by §5.4 cyclic slopes that are not
-boundary slopes have norm `s`, and the norm of a slope at distance `≥ 2` from another of norm `s`
-exceeds `s` unless both lie on one side of the unit polygon; the boundary-slope case is handled by
-the incompressible surfaces of §5.3 and their intersection with the filling solid tori; for
-`M̄` toroidal, the JSJ decomposition (Layer 9) reduces to the outermost piece, which is a cable space
-or a hyperbolic piece, and cyclic fillings of cable spaces are classified (CGLS, Chapter 2, and
-the reductions preceding Theorem 2.0.1). State it for knot exteriors in `S³` in GeometricTopology
-5.4's form (`cyclic_surgery_theorem` in GeometricTopology's `Suggested.lean`): every cyclic filling of
-a knot exterior that is not Seifert fibred is along the meridian or an integral slope.
-
-**Checks.**
-- *Seifert fibred exteriors are excluded.* The exterior of `T(2, 3)` has cyclic fillings along
-  `∞`, `5` and `7` (lens spaces `L(5, 4)` and `L(7, 4)` up to orientation; Moser), at distances
-  `1` from `∞` but `2` from each other: the hypothesis is needed.
-- *Distance one is attained.* Berge knots have lens space fillings along integral slopes, at
-  distance `1` from the meridian.
-
-*Needs:* §§5.3–5.4; Layer 9 (JSJ); GeometricTopology 5.2, 5.4, 8.4 (Seifert fibred spaces, Moser's
-fillings of torus knots, GeometricTopology 8.4 and the GraphManifolds roadmap §3.3).
-
-**Examples.** The figure-eight knot (norm, boundary slopes); torus knots (cyclic fillings at distance two); the
+**Examples.** The figure-eight knot (norm, boundary slopes); the
 tree of `SL₂(ℂ((t)))`.
 
-**Dependencies.** Layers 2–4 and 9; AlgebraicCurves Layers 0–3, 6; FreeGroupsAndLimitGroups Layer 4; ReductiveGroupsPartII
-RG2.2.4; GeometricTopology 5.2, 5.4, 8.1–8.4. Layer 5 supplies GeometricTopology 5.4 and Layers 6
-and 8.
+**Dependencies.** Layers 2–4; AlgebraicCurves Layers 0–3, 6; FreeGroupsAndLimitGroups Layer 4; ReductiveGroupsPartII
+RG2.2.4; GeometricTopology 5.2, 5.4, 8.1–8.4. Layer 5 supplies Layers 6, 7 and 9.
 
 ## Layer 6: the A-polynomial
 
@@ -774,7 +743,7 @@ polynomials, normalized to coprime integer coefficients and defined up to sign a
 and `M` (Cooper–Culler–Gillet–Long–Shalen, §2). Prove: `A_M` is well defined up to that
 normalization and can be chosen with integer coefficients; it involves only even powers of `M`
 for knots in `S³`; it is nontrivial (not a unit) for every hyperbolic knot exterior (its
-canonical component maps to a curve, §3.4); the slopes of the sides of the Newton polygon of `A_M`
+canonical component maps to a curve, §4.6); the slopes of the sides of the Newton polygon of `A_M`
 are boundary slopes of `M̄` (CCGLS, Theorem 3.4); and `A_M(L⁻¹, M⁻¹)` equals `A_M(L, M)` up to
 units of `ℤ[L^{±1}, M^{±1}]`, from the symmetry `(m, ℓ) ↦ (m⁻¹, ℓ⁻¹)` of the eigenvalue variety.
 
@@ -891,7 +860,7 @@ irreducibility (irreducible over `ℂ`). In particular for `k = 4`, `l = 2n`, `n
 
 For `J(k, 2n)` with hyperbolic complement and canonical component `X₀`, prove that the trace of the
 preferred longitude `I_λ` is nonconstant on `X₀` and that `h = (I_λ² − 4)/(I_μ² − 4)` is a regular
-function on a dense open subset of `X₀` not identically zero (§3.4; the preferred longitude in the
+function on a dense open subset of `X₀` not identically zero (§4.6; the preferred longitude in the
 Hoste–Shanahan presentation is Hoste–Shanahan's, Proposition 1). For `J(4, 2n)` with `n ≠ 0, 1, 2`,
 `X₀ = X(4, 2n)` by §7.4, so `I_λ` and `h` are nonconstant on the whole nonabelian character curve.
 
@@ -899,44 +868,15 @@ Hoste–Shanahan presentation is Hoste–Shanahan's, Proposition 1). For `J(4, 2
 - *Figure-eight knot.* At the complete structure `I_μ = ±2`, `I_λ = −2` (§1.4's longitude sign), and
   near it `h → τ² = −12`, the square of the cusp shape (§4.3: `I_γ ∓ 2 ∼ ± (u_γ)²/4`).
 
-*Needs:* §§3.4, 4.3, 7.3–7.4.
+*Needs:* §§4.3, 4.6, 7.3–7.4.
 
 **Examples.** The trefoil, the figure-eight knot, `J(4, ±2)`, `J(4, 4)`.
 
 **Dependencies.** Layers 2–5; TanglesLongKnotsAndSatellites; GeometricTopology 4.4.8, 4.10; AlgebraicCurves.
 
-## Layer 8: the Gordon–Luecke theorem
+## Layer 8: the JSJ theorem and isotopy of homeomorphisms
 
-Prove the **Gordon–Luecke theorem** in GeometricTopology 5.3's filling form: for a nontrivial tame
-knot `K ⊂ S³` and a slope `r` on its exterior `X_K`, `X_K(r) ≅ S³` implies `r = μ_K`
-(Gordon–Luecke, *Knots are determined by their complements*, J. Amer. Math. Soc. 2 (1989),
-Theorem 1). Route: by Layer 5.5 a nontrivial `S³` filling has integral slope; put `K` in thin
-position (Gabai, *Foliations and the topology of 3-manifolds III*, §4) and the core of the filling
-solid torus in thin position in `X_K(r) = S³`; the intersections of thick level spheres with `X_K`
-give planar surfaces `P ⊂ X_K` and `Q ⊂ X_K(r)` whose arcs of intersection form the labelled
-intersection graphs `G_P`, `G_Q`; prove the existence of a great web or of a Scharlemann cycle in
-one of them, and derive a contradiction from each (a Scharlemann cycle gives a lens-space summand of
-`S³`; a great web gives an essential torus or a reduction of thin position) (Gordon–Luecke, §§2–4;
-Gordon, *Combinatorial methods in Dehn surgery*, for the graph-theoretic lemmas). Deduce
-GeometricTopology 8.1's statements: the meridian uniqueness and the theorem on complements
-(`gordon_luecke_theorem` and `gordon_luecke` in GeometricTopology's `Suggested.lean`).
-
-- The intersection-graph lemmas (parity rule, Scharlemann cycles bound lens summands, great webs)
-  are stated for graphs on a sphere with a vertex labelling and are reusable for other filling
-  problems.
-
-**Checks.**
-- *Nontriviality is needed.* The unknot has `S³` fillings along every slope `1/n`.
-- *Homology does not suffice.* For every knot the filling along a slope of value `±1` is a homology
-  sphere, so the theorem is not a homological statement; for the trefoil the `+1` filling is the
-  Poincaré sphere (for one chirality), with finite nontrivial `π₁`.
-
-*Needs:* Layer 5.5; GeometricTopology 4.1, 5.1–5.3, 8.1 (Dehn's lemma, loop theorem, Alexander's
-theorem), 11.2.
-
-## Layer 9: the JSJ theorem and isotopy of homeomorphisms
-
-### 9.1 The JSJ theorem
+### 8.1 The JSJ theorem
 
 Prove `TauCeti.JSJTheorem` (GeometricTopology 8.5, `jsj_theorem` in its `Suggested.lean`): every
 closed orientable irreducible `3`-manifold has a minimal family of disjoint locally flat
@@ -958,14 +898,14 @@ manifolds are vertical or horizontal) give the uniqueness of the minimal family.
 *Needs:* GeometricTopology 8.1–8.4, 11.2; Tau Ceti `TauCeti.JSJTheorem`, `TauCeti.IsJSJDecomposition`,
 `TauCeti.IsTorusDecomposition`, `TauCeti.IsAtoroidal`, `TauCeti.IsSeifertFibered`.
 
-### 9.2 The relative JSJ theorem
+### 8.2 The relative JSJ theorem
 
 Prove GeometricTopology 8.5.1's relative form: for a compact orientable irreducible `3`-manifold
 with incompressible torus boundary, the characteristic torus family exists, is unique up to ambient
 isotopy relative to the boundary, and every homeomorphism carries it to itself up to such isotopy
 (Hatcher, Theorem 1.9 with boundary). Prove that `TauCeti.IsPeripheralTorus` and
 `TauCeti.IsAtoroidal` on the interior agree with boundary parallelism and atoroidality of the
-compact core, the equivalence GeometricTopology 8.5.1 asks for. Route: the closed argument of §9.1
+compact core, the equivalence GeometricTopology 8.5.1 asks for. Route: the closed argument of §8.1
 with Kneser–Haken finiteness relative to the boundary and the annulus lemmas for boundary
 collars.
 
@@ -973,9 +913,9 @@ collars.
 - *Cable spaces.* A cable space is Seifert fibred with two boundary tori, so its characteristic
   family is empty; the GraphManifolds roadmap §3.2's cable spaces test this.
 
-*Needs:* §9.1; GeometricTopology 8.5.1; Tau Ceti `TauCeti.IsPeripheralTorus`.
+*Needs:* §8.1; GeometricTopology 8.5.1; Tau Ceti `TauCeti.IsPeripheralTorus`.
 
-### 9.3 Waldhausen's isotopy theorem and the mapping classes of `T³`
+### 8.3 Waldhausen's isotopy theorem and the mapping classes of `T³`
 
 Prove **Waldhausen's isotopy theorem**: two homeomorphisms of a closed orientable Haken
 `3`-manifold that are homotopic are isotopic, and the same relative to the boundary for compact
@@ -1008,6 +948,62 @@ gluings of `D² × T²` by diffeomorphisms of `T³` that are not given in linear
 
 *Needs:* GeometricTopology 1.7.2, 8.1, 8.3, 11.2; the CerfTheory roadmap (Cerf's theorem); Tau Ceti
 `TauCeti.Diffeotopy`, `TauCeti.IsAspherical`; Mathlib `Matrix.GeneralLinearGroup`.
+
+## Layer 9: cyclic surgery and the Gordon–Luecke theorem
+
+### 9.1 The cyclic surgery theorem
+
+Prove the **cyclic surgery theorem**: if `M̄` is a compact connected orientable irreducible
+`3`-manifold with torus boundary that is not Seifert fibred, and `π₁ M̄(α)` and `π₁ M̄(β)` are
+cyclic, then `Δ(α, β) ≤ 1` (Culler–Gordon–Luecke–Shalen, Theorem 2.0.1). Route: when `M̄` contains
+no closed essential surface and `X(π₁ M̄)` has a norm curve, by §5.4 cyclic slopes that are not
+boundary slopes have norm `s`, and the norm of a slope at distance `≥ 2` from another of norm `s`
+exceeds `s` unless both lie on one side of the unit polygon; the boundary-slope case is handled by
+the incompressible surfaces of §5.3 and their intersection with the filling solid tori; for
+`M̄` toroidal, the JSJ decomposition (Layer 8) reduces to the outermost piece, which is a cable space
+or a hyperbolic piece, and cyclic fillings of cable spaces are classified (CGLS, Chapter 2, and
+the reductions preceding Theorem 2.0.1). State it for knot exteriors in `S³` in GeometricTopology
+5.4's form (`cyclic_surgery_theorem` in GeometricTopology's `Suggested.lean`): every cyclic filling of
+a knot exterior that is not Seifert fibred is along the meridian or an integral slope.
+
+**Checks.**
+- *Seifert fibred exteriors are excluded.* The exterior of `T(2, 3)` has cyclic fillings along
+  `∞`, `5` and `7` (lens spaces `L(5, 4)` and `L(7, 4)` up to orientation; Moser), at distances
+  `1` from `∞` but `2` from each other: the hypothesis is needed.
+- *Distance one is attained.* Berge knots have lens space fillings along integral slopes, at
+  distance `1` from the meridian.
+
+*Needs:* §§5.3–5.4; Layer 8 (JSJ); GeometricTopology 5.2, 5.4, 8.4 (Seifert fibred spaces, Moser's
+fillings of torus knots, GeometricTopology 8.4 and the GraphManifolds roadmap §3.3).
+
+### 9.2 The Gordon–Luecke theorem
+
+Prove the **Gordon–Luecke theorem** in GeometricTopology 5.3's filling form: for a nontrivial tame
+knot `K ⊂ S³` and a slope `r` on its exterior `X_K`, `X_K(r) ≅ S³` implies `r = μ_K`
+(Gordon–Luecke, *Knots are determined by their complements*, J. Amer. Math. Soc. 2 (1989),
+Theorem 1). Route: by §9.1 a nontrivial `S³` filling has integral slope; put `K` in thin
+position (Gabai, *Foliations and the topology of 3-manifolds III*, §4) and the core of the filling
+solid torus in thin position in `X_K(r) = S³`; the intersections of thick level spheres with `X_K`
+give planar surfaces `P ⊂ X_K` and `Q ⊂ X_K(r)` whose arcs of intersection form the labelled
+intersection graphs `G_P`, `G_Q`; prove the existence of a great web or of a Scharlemann cycle in
+one of them, and derive a contradiction from each (a Scharlemann cycle gives a lens-space summand of
+`S³`; a great web gives an essential torus or a reduction of thin position) (Gordon–Luecke, §§2–4;
+Gordon, *Combinatorial methods in Dehn surgery*, for the graph-theoretic lemmas). Deduce
+GeometricTopology 8.1's statements: the meridian uniqueness and the theorem on complements
+(`gordon_luecke_theorem` and `gordon_luecke` in GeometricTopology's `Suggested.lean`).
+
+- The intersection-graph lemmas (parity rule, Scharlemann cycles bound lens summands, great webs)
+  are stated for graphs on a sphere with a vertex labelling and are reusable for other filling
+  problems.
+
+**Checks.**
+- *Nontriviality is needed.* The unknot has `S³` fillings along every slope `1/n`.
+- *Homology does not suffice.* For every knot the filling along a slope of value `±1` is a homology
+  sphere, so the theorem is not a homological statement; for the trefoil the `+1` filling is the
+  Poincaré sphere (for one chirality), with finite nontrivial `π₁`.
+
+*Needs:* §9.1; GeometricTopology 4.1, 5.1–5.3, 8.1 (Dehn's lemma, loop theorem, Alexander's
+theorem), 11.2.
 
 ## Layer 10: the classification of lens spaces
 
@@ -1205,22 +1201,6 @@ knot.
 **Dependencies.** GeometricTopology 1.3, 1.7, 6.1, 6.3; CharacteristicClasses C2; SmoothBundlesConnections B2.1;
 the GraphManifolds roadmap; FourManifolds §§1.4, 1.6; the EquivariantKhovanovHomology roadmap.
 
-## Downstream consumers
-
-- **GeometricTopology** consumes as stated the proofs of the hyperbolic Dehn surgery theorem with its
-  volume statements (7.3, from Layer 4), the cyclic surgery theorem (5.4, from Layer 5.5), the
-  Gordon–Luecke theorem (5.3 and 8.1, from Layer 8), the JSJ theorem in both forms (8.5 and 8.5.1,
-  from Layer 9), the lens space classification (5.4.2, from Layer 10), the Thurston norm and
-  Thurston's inequality (5.4.1, 10.2, 10.3, from Layer 11), and the Conway knot input of 6.3 (from
-  Layer 12.3).
-- **The GraphManifolds roadmap** (TauCetiRoadmap PR 3772) consumes Layer 9's JSJ theorems and names
-  this roadmap as the owner of four-dimensional plumbings and of the identification of `M(Γ)` as
-  their boundary (Layer 12.2).
-- **The FourDimensionalTorusSurgery roadmap** (TauCetiRoadmap PR 3780) consumes Layer 9.3's
-  `π₀ Diff(T³) = GL₃(ℤ)`.
-- **CombinatorialHeegaardFloer** and **HeegaardFloer** use the Thurston norm of Layer 11.1 for their
-  detection theorems.
-
 ## Scope and ownership
 
 This roadmap owns: hyperbolic structures on compact cores, holonomy, lifting, the Ehresmann–Thurston
@@ -1229,10 +1209,10 @@ group and `PSL(2, ℂ)` character varieties, peripheral restriction (Layer 2); T
 bound, the canonical component and its rigidity, smoothness and peripheral traces (Layer 3); the
 deformation space, completion, the Neumann–Zagier lemma, hyperbolic Dehn surgery and volumes of
 fillings (Layer 4); the tree of `SL₂` over a discretely valued field, ideal points, dual essential
-surfaces, the Culler–Shalen seminorm and the cyclic surgery theorem (Layer 5); the A-polynomial
+surfaces and the Culler–Shalen seminorm (Layer 5); the A-polynomial
 (Layer 6); Riley's normal form and polynomial, the double twist knots' character curves and the
-theorems of Macasieb, Petersen and van Luijk (Layer 7); the Gordon–Luecke theorem (Layer 8); the JSJ
-theorems, Waldhausen's isotopy theorem and `π₀ Diff(T³)` (Layer 9); the lens space classification
+theorems of Macasieb, Petersen and van Luijk (Layer 7); the cyclic surgery and Gordon–Luecke theorems (Layer 9); the JSJ
+theorems, Waldhausen's isotopy theorem and `π₀ Diff(T³)` (Layer 8); the lens space classification
 (Layer 10); the Thurston norm, fibred faces, Euler classes of plane fields and Thurston's inequality
 (Layer 11); disc bundles over surfaces, plumbing, knot traces and Piccirillo's theorems (Layer 12).
 
@@ -1245,6 +1225,22 @@ three-manifolds and Neumann's calculus (the GraphManifolds roadmap, PR 3772); Ce
 `π₀ Diff⁺(S³) = 0` and `Γ₄ = 0` (the CerfTheory roadmap); double twist knots as knots (the
 TanglesLongKnotsAndSatellites roadmap); lattice homology of plumbings (CombinatorialHeegaardFloer).
 
+**Downstream consumers.**
+
+- **GeometricTopology** consumes as stated the proofs of the hyperbolic Dehn surgery theorem with its
+  volume statements (7.3, from Layer 4), the cyclic surgery theorem (5.4, from Layer 9.1), the
+  Gordon–Luecke theorem (5.3 and 8.1, from Layer 9.2), the JSJ theorem in both forms (8.5 and 8.5.1,
+  from Layer 8), the lens space classification (5.4.2, from Layer 10), the Thurston norm and
+  Thurston's inequality (5.4.1, 10.2, 10.3, from Layer 11), and the Conway knot input of 6.3 (from
+  Layer 12.3).
+- **The GraphManifolds roadmap** (TauCetiRoadmap PR 3772) consumes Layer 8's JSJ theorems and names
+  this roadmap as the owner of four-dimensional plumbings and of the identification of `M(Γ)` as
+  their boundary (Layer 12.2).
+- **The FourDimensionalTorusSurgery roadmap** (TauCetiRoadmap PR 3780) consumes Layer 8.3's
+  `π₀ Diff(T³) = GL₃(ℤ)`.
+- **CombinatorialHeegaardFloer** and **HeegaardFloer** use the Thurston norm of Layer 11.1 for their
+  detection theorems.
+
 **Disposition of GeometricTopology's deferrals.** GeometricTopology assigns to "GeometricTopology,
 Part II" the items in the left column; this roadmap is that Part II for the items it proves, and
 names the owner of the others.
@@ -1252,9 +1248,9 @@ names the owner of the others.
 | GeometricTopology location | Item | Owner |
 |---|---|---|
 | 7.3 | Thurston's hyperbolic Dehn surgery theorem, volume decrease and convergence | here, Layer 4 |
-| 5.4, 8.5.2, Scope | cyclic surgery theorem, through Culler–Shalen theory | here, Layer 5.5 |
-| 5.3, 8.1, 8.5.2 | Gordon–Luecke theorem (filling form, complements, `S³` corollary) | here, Layer 8 |
-| 8.5, 8.5.1, 8.5.2 | JSJ theorem, closed and relative | here, Layer 9 |
+| 5.4, 8.5.2, Scope | cyclic surgery theorem, through Culler–Shalen theory | here, Layer 9.1 |
+| 5.3, 8.1, 8.5.2 | Gordon–Luecke theorem (filling form, complements, `S³` corollary) | here, Layer 9.2 |
+| 8.5, 8.5.1, 8.5.2 | JSJ theorem, closed and relative | here, Layer 8 |
 | 5.4.1, 5.4.2 | necessity of the lens space classification | here, Layer 10 |
 | 5.4.1, 10.2, 10.3, Scope | Thurston norm beyond the integral minimum, its dual norm and polyhedrality; Euler class of a foliation; parity of Euler classes of plane fields; Thurston's inequality on irreducible manifolds and its equality case | here, Layer 11 |
 | Scope | disc bundles, clutching, plumbing and intersection forms | here, Layer 12 |
@@ -1377,7 +1373,7 @@ DifferentialGeometry Layer 5 (flat bundles, transversality); SmoothBundlesConnec
 
 §5.1 (Neumann plumbing graphs and the embedding of `TauCeti.PlumbingGraph`); §5.2 (the plumbed
 manifold `M(Γ)`, Convention 9); §5.3 (the intersection matrix); §5.4 (star-shaped plumbings and
-Seifert manifolds); §5.6 (the moves); §3.2 (cable spaces, for Layers 5.5 and 9.2).
+Seifert manifolds); §5.6 (the moves); §3.2 (cable spaces, for Layers 8.2 and 9.1).
 
 ### From the EquivariantKhovanovHomology roadmap (TauCetiRoadmap PR 3774)
 
@@ -1386,7 +1382,7 @@ Seifert manifolds); §5.6 (the moves); §3.2 (cable spaces, for Layers 5.5 and 9
 ### From the CerfTheory roadmap
 
 Cerf's theorem `π₀ Diff⁺(S³) = 0` and `Γ₄ = 0` (Tau Ceti `TauCeti.CerfTheorem`), for the comparison of
-isotopy classes of homeomorphisms and diffeomorphisms in Layer 9.3.
+isotopy classes of homeomorphisms and diffeomorphisms in Layer 8.3.
 
 ### From the TanglesLongKnotsAndSatellites roadmap
 
