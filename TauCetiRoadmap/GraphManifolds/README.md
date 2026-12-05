@@ -35,8 +35,11 @@ fibred spaces with their base orbifolds and classification (Layer 8.4), knot ext
 filling (Layers 5.1–5.2), torus knots (Layer 4.11), the JSJ theorem (Layers 8.5, 8.5.1) and
 Waldhausen's theorem on Haken manifolds (Layer 8.3). [FreeGroupsAndLimitGroups](../FreeGroupsAndLimitGroups/README.md)
 Layer 4 and Tau Ceti's `TauCeti.GraphOfGroups` supply graphs of groups and their fundamental
-groups. The GraphsOfSpaces roadmap supplies van Kampen's theorem for graphs of spaces, which turns
-a graph-manifold decomposition into a graph of groups. [AlgebraicTopology](../AlgebraicTopology/README.md)
+groups. The GraphsOfSpaces roadmap (open PR 3773) supplies van Kampen's theorem for graphs of
+spaces and for gluing along collared boundary pieces (its §§3.3, 6.2), which turns a
+graph-manifold decomposition into a graph of groups. The GeometricTopologyPartII roadmap (open PR
+3784) proves the JSJ theorems that GeometricTopology states (its Layer 8) and owns
+four-dimensional plumbing (its §12.2). [AlgebraicTopology](../AlgebraicTopology/README.md)
 supplies van Kampen for two open sets, Mayer–Vietoris, torus homology and homological
 orientations. Downstream, [CombinatorialHeegaardFloer](../CombinatorialHeegaardFloer/README.md)
 uses the identification of a plumbing graph's manifold with a Seifert manifold (§5.4 here).
@@ -168,12 +171,15 @@ Given compact 3-manifolds `M`, `N`, boundary tori `T ⊆ ∂M`, `T' ⊆ ∂N` an
 `φ : T → T'`, define `M ∪_φ N` as the quotient of `M ⊔ N` by `x ∼ φ x`; given two distinct
 boundary tori `T, T' ⊆ ∂M` and `φ : T → T'`, define the self-gluing `M / φ`. Prove: both are
 compact 3-manifolds with boundary `∂M ∖ T ⊔ ∂N ∖ T'` (respectively `∂M ∖ (T ∪ T')`), using
-Brown's collars `TauCeti.IsLocallyCollared.isCollared` on each side to build charts along the seam;
+Brown's collars `TauCeti.IsLocallyCollared.isCollared` on each side to build charts along the seam,
+which is therefore bicollared;
 the inclusions of `M` and `N` are closed embeddings meeting in the seam; the result depends on `φ`
 only up to isotopy (isotopy extension in a collar); when `M` and `N` are oriented and `φ` reverses
 the boundary orientations, the result is oriented compatibly with both. Prove the Mayer–Vietoris
-sequence and van Kampen's theorem for `M ∪_φ N` (an amalgam over `π₁ T`) and for `M / φ` (an HNN
-extension over `π₁ T`) by thickening the seam with the collars. Iterated gluings of finitely many
+sequence for `M ∪_φ N` and `M / φ` by thickening the seam with the collars, and deduce van Kampen's
+theorem for `M ∪_φ N` (an amalgam over `π₁ T`) and for `M / φ` (an HNN extension over `π₁ T` when
+both sides are `π₁`-injective) from the GraphsOfSpaces roadmap (open PR 3773) §6.2, whose
+`glueAlong` and `selfGlue` are these quotients. Iterated gluings of finitely many
 pieces along finitely many pairs of tori are associative and commutative up to homeomorphism.
 
 **Checks.**
@@ -183,9 +189,9 @@ pieces along finitely many pairs of tori are associative and commutative up to h
   both boundary orientations, gives `S² × S¹` with no orientation compatible with both pieces.
 
 *Needs:* §1.2; Tau Ceti `TauCeti.IsLocallyCollared.isCollared`, `TauCeti.IsCollar`; Mathlib
-quotient topology; AlgebraicTopology 1.4 (two-open van Kampen), 3.4 (Mayer–Vietoris); Mathlib
-`Monoid.PushoutI`, `HNNExtension`. The smooth gluing is GeometricTopology 1.3's; this subsection
-owns the topological gluing along tori only.
+quotient topology; AlgebraicTopology 1.4 (two-open van Kampen), 3.4 (Mayer–Vietoris);
+GraphsOfSpaces (open PR 3773) §6.2; Mathlib `Monoid.PushoutI`, `HNNExtension`. The smooth gluing
+is GeometricTopology 1.3's; this subsection owns the topological gluing along tori only.
 
 ### 1.4 Dehn filling as gluing
 
@@ -424,14 +430,15 @@ nontrivial stabilizer; for a torus homeomorphism isotopic to `A ∈ SL₂(ℤ)`,
 when `|tr A| ≤ 2` and, when `|tr A| > 2`, a graph manifold (one torus, the fibre, cutting it into
 `T² × [0, 1]`) that is not Seifert fibred, since its `π₁` has no infinite cyclic normal subgroup.
 The classification of torus bundles by `GL₂(ℤ)` conjugacy is the SurfaceBundlesAndMappingClassGroupsOfSpheres
-roadmap's.
+roadmap's (open PR 3775, §4.4).
 
 **Checks.**
 - `T_{−I}` is Seifert fibred over the sphere with four cone points of order `2`.
 - `T_A` for `A = [[1, n], [0, 1]]` is the circle bundle over `T²` with Euler number `±n`.
 
 *Needs:* §§2.1, 2.7, 4.1; Tau Ceti `TauCeti.MappingTorus`, `TauCeti.MappingTorus.proj`;
-SurfaceBundlesAndMappingClassGroupsOfSpheres (torus mapping classes).
+SurfaceBundlesAndMappingClassGroupsOfSpheres (open PR 3775) §§4.1, 4.4 (linear representatives of
+torus mapping classes, classification of torus bundles).
 
 ## Layer 4: graph manifolds
 
@@ -509,7 +516,8 @@ For a decomposition in which no piece is a solid torus, prove: every edge torus 
 both sides (§2.7); the graph of groups `𝔾` (`TauCeti.GraphOfGroups`) over the decomposition graph
 with vertex groups `π₁(N_v)`, edge groups `π₁(T_e) ≅ ℤ²` and monomorphisms induced by inclusions
 along chosen base paths satisfies `π₁(M) ≃* TauCeti.GraphOfGroups.π₁Tree 𝔾 T` for a spanning tree
-`T`, by the GraphsOfSpaces roadmap's van Kampen theorem for graphs of spaces. Consequences: the
+`T`, by the GraphsOfSpaces roadmap's (open PR 3773) van Kampen theorem for graphs of spaces (its
+§3.3, with §5.1 for injectivity of the vertex groups). Consequences: the
 pieces' groups inject (FreeGroupsAndLimitGroups 4.3) and `π₁(M)` acts on the Bass–Serre tree with
 the pieces' groups as vertex stabilizers and the edge groups `ℤ²` as edge stabilizers. When a
 piece is a
@@ -524,8 +532,8 @@ solid torus, `π₁(M)` is still the colimit of the diagram of groups, presented
   4.5).
 
 *Needs:* §§2.7, 4.2; Tau Ceti `TauCeti.GraphOfGroups`, `TauCeti.GraphOfGroups.π₁Tree`,
-`TauCeti.GraphOfGroups.π₁TreeCover`; FreeGroupsAndLimitGroups 4.1–4.5; GraphsOfSpaces (van Kampen
-for graphs of spaces).
+`TauCeti.GraphOfGroups.π₁TreeCover`; FreeGroupsAndLimitGroups 4.1–4.5; GraphsOfSpaces (open PR
+3773) §§3.3, 5.1 (van Kampen for graphs of spaces, injectivity).
 
 ## Layer 5: plumbing graphs and Neumann's calculus
 
@@ -623,14 +631,16 @@ vertex (`ε = ±1`, genus `0`) of valence one or two in a tree, the neighbours' 
 Prove: a compact orientable irreducible 3-manifold with incompressible (possibly empty) torus
 boundary is a graph manifold exactly when every piece of its JSJ decomposition is Seifert fibred.
 For closed `M` this consumes `TauCeti.JSJTheorem` (GeometricTopology 8.5); with boundary, the
-relative JSJ theorem of GeometricTopology 8.5.1. The JSJ theorem itself is GeometricTopology's.
+relative JSJ theorem of GeometricTopology 8.5.1. The JSJ theorems are stated in GeometricTopology
+and proved in the GeometricTopologyPartII roadmap (open PR 3784) §§8.1–8.2.
 
 **Checks.**
 - *Glued trefoil exteriors* (GeometricTopology 8.5's Check): a graph manifold with one JSJ torus.
 - *Hyperbolic.* A closed hyperbolic manifold is not a graph manifold.
 
 *Needs:* §§4.1, 4.3; Tau Ceti `TauCeti.JSJTheorem`, `TauCeti.IsJSJDecomposition`,
-`TauCeti.IsTorusDecomposition`; GeometricTopology 8.5, 8.5.1.
+`TauCeti.IsTorusDecomposition`; GeometricTopology 8.5, 8.5.1; GeometricTopologyPartII (open PR 3784)
+§§8.1–8.2.
 
 ### 6.2 Uniqueness of the minimal decomposition
 
@@ -681,12 +691,25 @@ Neumann's theorem (Layer 6).
 
 It does not own: the base orbifold, closed classification and uniqueness of fibrations
 (GeometricTopology 8.4); torus knots, satellites and the exterior (GeometricTopology 4.11, 5.1);
-the JSJ theorem and Waldhausen's theorem on Haken manifolds (GeometricTopology 8.3, 8.5, 8.5.1);
+the JSJ theorem and Waldhausen's theorem on Haken manifolds (statements GeometricTopology 8.3, 8.5,
+8.5.1; proofs of the JSJ theorems, the GeometricTopologyPartII roadmap, open PR 3784, Layer 8);
 smooth gluing (GeometricTopology 1.3); graphs of groups (FreeGroupsAndLimitGroups Layer 4); van
-Kampen for graphs of spaces (GraphsOfSpaces); torus bundles and their monodromy classification
-(SurfaceBundlesAndMappingClassGroupsOfSpheres); four-dimensional plumbings and the identification
-of `M(Γ)` as their boundary (GeometricTopology, Part II); lattice homology of plumbings
+Kampen for graphs of spaces and for gluing along collared boundary pieces (the GraphsOfSpaces
+roadmap, open PR 3773); linear representatives of torus mapping classes, torus bundles and their
+monodromy classification (the SurfaceBundlesAndMappingClassGroupsOfSpheres roadmap, open PR 3775,
+Layer 4); four-dimensional plumbings and the identification of `M(Γ)` as their boundary (the
+GeometricTopologyPartII roadmap, open PR 3784, §12.2); lattice homology of plumbings
 (CombinatorialHeegaardFloer).
+
+**Downstream consumers.**
+
+- The TanglesLongKnotsAndSatellites roadmap (open PR 3779) consumes §1.3 (gluing along boundary
+  tori), §2.7 (presentation of `π₁` of a Seifert piece), §3.2 (cable spaces and cable exteriors)
+  and §3.3 (torus-knot exteriors and their fibre slope).
+- The GeometricTopologyPartII roadmap (open PR 3784) consumes §§5.1–5.6 (plumbing graphs, `M(Γ)`,
+  the intersection matrix, star-shaped plumbings and the moves) for its four-dimensional plumbing
+  (its Layer 12), and §§3.2–3.3 as Checks in its Layers 8 and 9.
+- CombinatorialHeegaardFloer consumes §5.4 in its §4.7.
 
 ## Exact supplier contracts
 
@@ -732,15 +755,23 @@ without sections, horizontal and vertical surfaces, uniqueness of fibrations), 8
 4.1 (`GraphOfGroups`, `segment`, `loop`), 4.2 (`π₁` via a maximal tree), 4.3 (normal form,
 injectivity of vertex groups), 4.5 (amalgams and HNN extensions).
 
-### From GraphsOfSpaces
+### From GraphsOfSpaces (open PR 3773)
 
-Van Kampen for graphs of spaces: for a graph of spaces with `π₁`-injective edge spaces, its
-fundamental group is that of the associated graph of groups. Used in §4.5.
+§3.3 (van Kampen for graphs of spaces: the fundamental group of the total space is that of the
+induced graph of groups, with no injectivity hypothesis), §5.1 (with `π₁`-injective edge maps the
+vertex groups inject), used in §4.5; §6.2 (`π₁` of a gluing along collared boundary pieces is the
+`Monoid.PushoutI`, of a self-gluing the generalized HNN group), used in §1.3.
 
-### From SurfaceBundlesAndMappingClassGroupsOfSpheres
+### From SurfaceBundlesAndMappingClassGroupsOfSpheres (open PR 3775)
 
-Torus bundles over the circle and their classification by monodromy; torus homeomorphisms isotopic
-to linear maps. Used in §3.4.
+§4.1 (torus homeomorphisms are isotopic to linear maps), §4.4 (torus bundles over the circle and
+their classification by monodromy up to conjugacy and inversion). Used in §3.4.
+
+### From GeometricTopologyPartII (open PR 3784)
+
+§§8.1–8.2 (proofs of the closed and relative JSJ theorems that GeometricTopology 8.5 and 8.5.1
+state), behind §§6.1–6.2. §12.2 (four-dimensional plumbing along a graph, with boundary `M(Γ)`) is
+named in *Scope and ownership* as the owner of four-dimensional plumbings; nothing here consumes it.
 
 ### From CombinatorialHeegaardFloer
 
