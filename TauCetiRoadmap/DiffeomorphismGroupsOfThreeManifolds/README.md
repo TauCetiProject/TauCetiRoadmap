@@ -139,7 +139,7 @@ applies it to diffeomorphism groups.
   and every open subset of a convex subset, is a metric ANR.
 - **Hanner's theorem.** A metrizable space that is a union of open subsets each of which is a
   metric ANR is a metric ANR (Hanner, *Some theorems on absolute neighborhood retracts*, Ark. Mat.
-  1 (1951), Theorem 3.3; uncertified, cited by locator). Hence every metrizable topological
+  1 (1951)). Hence every metrizable topological
   manifold modelled on a metrizable locally convex space, in particular every finite-dimensional
   manifold and every compact Lie group, is a metric ANR and has CW type.
 - **Mapping spaces.** For compact `M`, possibly with boundary, the space `C^∞(M, ℝᴺ)` with the
@@ -150,7 +150,7 @@ applies it to diffeomorphism groups.
   neighbourhood (GeometricTopology §1.5); then `C^∞(M, U)` is open in `C^∞(M, ℝᴺ)` and composition
   with `r` retracts it onto `C^∞(M, M)`, so `C^∞(M, M)` is a metric ANR.
 - **`Diff(M)` has CW type** (`cwType_diff`). For closed `M`, `Diff(M)` is open in `C^∞(M, M)`
-  (Hirsch, *Differential Topology*, Chapter 2, Theorem 1.6), hence a metric ANR, hence of CW type.
+  (Hirsch, *Differential Topology*, Chapter 2, Theorem 1.7), hence a metric ANR, hence of CW type.
   The same holds for each relative group `Diff(M, A)` with `A` a closed submanifold, as an open
   subset of the closed affine subspace of maps equal to the identity on `A` (in the Whitney
   embedding, maps into `U` agreeing with the inclusion on `A`, retracted by `r`).
@@ -319,8 +319,8 @@ metrics in `Met_κ(M)` are isometric, so `Met_κ(M)` is a single `Diff(M)`-orbit
   orthogonal representations of the finite group `π₁(M)`, and the identity of `M` lifts to a
   `π₁`-equivariant diffeomorphism `Sⁿ → Sⁿ` intertwining them. Prove that `ρ₀` and `ρ₁` are
   conjugate in `O(n + 1)` (de Rham, *Complexes à automorphismes et homéomorphie différentiable*,
-  Ann. Inst. Fourier 2 (1950); Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966),
-  §12). Route: for even `n` the group has order at most two and the claim is direct. For odd `n`
+  Ann. Inst. Fourier 2 (1950), §8; Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72
+  (1966)). Route: for even `n` the group has order at most two and the claim is direct. For odd `n`
   and each cyclic subgroup `C = ⟨γ⟩`, the covers `Sⁿ/ρ_i(C)` are lens spaces with a diffeomorphism
   inducing the identity on `C`; GeometricTopologyPartII Layer 10's torsion classification, in the
   form with the generator fixed (its step 5 with `b = 1`), gives equal rotation numbers up to signs
@@ -362,10 +362,11 @@ For `g₀ ∈ Met_κ(M)`, `κ ≠ 0` (`dim M ≥ 3` when `κ < 0`), prove that t
   representations of a finite group into a compact Lie group near `ρ₀` are conjugate to `ρ₀` by an
   element depending continuously on the representation (the averaging argument: the centre of mass
   of `γ ↦ ρ(γ)ρ₀(γ)⁻¹` in a convex neighbourhood of the identity; Grove and Karcher, *How to conjugate
-  C¹-close group actions*, Math. Z. 132 (1973); uncertified). For `κ < 0`, Weil's local rigidity
+  C¹-close group actions*, Math. Z. 132 (1973)). For `κ < 0`, Weil's local rigidity
   of cocompact lattices of `O⁺(n, 1)`, `n ≥ 3` (`H¹(π₁M; 𝔬(n, 1)_{Ad ρ₀}) = 0`, Weil, *Remarks on the
   cohomology of groups*, Ann. of Math. 80 (1964); Raghunathan, *Discrete subgroups of Lie groups*,
-  Chapter VII; uncertified), makes the orbit map `Isom(X_κ) → Hom(π₁M, Isom(X_κ))` a submersion at
+  Chapter VII, §5, Weil's rigidity theorem), makes the orbit map
+  `Isom(X_κ) → Hom(π₁M, Isom(X_κ))` a submersion at
   the identity onto a neighbourhood of `ρ₀`, which has a continuous local section by the implicit
   function theorem.
 - **The section.** `c(g)⁻¹ ∘ D_g` is `ρ₀`-equivariant and descends to a diffeomorphism
@@ -419,16 +420,17 @@ Layer 1; PositiveScalarCurvature Layers 1–2; GeometricTopology §7.2; Geometri
 
 ## Layer 3: Hatcher's theorem
 
-Hatcher's paper is divided into Part I, *Reduction to primitives*, and Part II, *Primitive
-spheres*, with an appendix of equivalent forms (Hatcher 1983, uncertified, cited by locator with
-section titles). Its main theorem reads: a smooth family of `C^∞` embeddings `g_t : S² → ℝ³`,
-`t ∈ Sᵏ`, extends to a smooth family of `C^∞` embeddings `g_t : D³ → ℝ³`, `t ∈ Dᵏ⁺¹`, for every
-`k ≥ 0`; the case "`k = −1`" is Alexander's smooth Schoenflies theorem and `k = 0` is Cerf's
-theorem.
+Hatcher's paper (Hatcher 1983) is divided into Part I, *Reduction to primitives* (§§1–4), and
+Part II, *Primitive spheres* (§§5–13), with an appendix, *Some equivalent forms of the Smale
+Conjecture*. Its main theorem reads: a smooth family of `C^∞` embeddings `g_t : S² → ℝ³`,
+`t ∈ Sᵏ`, extends to a smooth family of `C^∞` embeddings `ḡ_t : D³ → ℝ³`, `t ∈ Sᵏ`, for every
+`k ≥ 0`; the case `k = 0` is a strong form of Alexander's smooth Schoenflies theorem and `k = 1` is
+Cerf's theorem `π₀ Diff(S³) ≅ π₀ O(4)`.
 
 ### 3.1 Equivalent forms
 
-Prove the equivalence of the following statements (Hatcher 1983, Appendix):
+Prove the equivalence of the following statements (Hatcher 1983, Appendix, where items 1, 3, 4
+and 5 below are its forms (1), (4), (6) and (7)):
 
 1. `Diff(D³, ∂)` is contractible;
 2. the restriction `p : Emb(D³, ℝ³) → Emb(S², ℝ³)` is surjective on `π_k` at every base point for
@@ -459,7 +461,7 @@ embeddings of a solid tube and of its core rel boundary; (4) ⇔ (5) through
 ### 3.2 Normalization and factorization into primitives
 
 Given a family `g_t : S² → ℝ³`, `t ∈ Sᵏ`, with images `M_t`, prove (Hatcher 1983, Part I,
-*Preliminary normalization* and *Factorization into primitives*):
+§1 *Preliminary normalization* and §2 *Factorization into primitives*):
 
 - **Normalization.** After a deformation, the height function `z` restricted to `M_t` has, for all
   `t`, only singularities of the types occurring generically in `k`-parameter families, and there
@@ -475,9 +477,9 @@ Given a family `g_t : S² → ℝ³`, `t ∈ Sᵏ`, with images `M_t`, prove (Ha
   bump functions. The result is a family, over `Sᵏ`, of finite systems of disjoint spheres, each
   meeting every relevant plane in no circles: the **primitive spheres**, each lying in a slab
   between consecutive planes.
-- **Reassembly.** Extensions of the families of primitive spheres to families of balls over
-  `Dᵏ⁺¹`, compatible with the surgery relations (*Spherical models*, *Extending to `g_t`*), assemble
-  into an extension of the original family.
+- **Reassembly.** Extensions of the families of primitive spheres to families of balls, over the
+  same parameter sphere `Sᵏ` and compatible with the surgery relations (§3 *Spherical models*, §4
+  *Extending to `ḡ_t`*), assemble into an extension of the original family.
 
 **Checks.**
 - *One sphere, one plane.* A round sphere cut by its equatorial plane surgers into two spheres,
@@ -493,12 +495,13 @@ GeometricTopology §§1.1, 1.5, 3.3.
 
 Prove that families of primitive spheres extend to families of balls (Hatcher 1983, Part II).
 Route: project a primitive sphere onto a horizontal plane instead of onto the vertical line; its
-**contours** (*Contours*), the images of the folds of the projection, organize it; *Shrinking*
-deforms the family so that the contours shrink, with *An example* showing the obstruction to doing
-so discretely; *Large factors* and *Tongue patterns* treat the pieces that cannot be shrunk
-directly, and *Shrinking tongue patterns* removes them; *The main construction: local form* and
-*global form* make the necessary choices continuously in the parameter, and the final section
-constructs the extension over `Dᵏ⁺¹`. The two-dimensional input, at the end of the induction, is
+**contours** (§5 *Contours*), the images of the folds of the projection, organize it; §6
+*Shrinking* deforms the family so that the contours shrink, with §7 *An example* showing the
+obstruction to doing so discretely; §8 *Large factors* and §9 *Tongue patterns* treat the pieces
+that cannot be shrunk directly, and §10 *Shrinking tongue patterns* removes them; §11 *The main
+construction: Local form* and §12 *Global form* make the necessary choices continuously in the
+parameter, and §13 constructs the extension of the primitive spheres to balls, for all `t ∈ Sᵏ`.
+The two-dimensional input, at the end of the induction, is
 Smale's `Diff(D², ∂) ≃ ∗` (GeometricTopology §3.4), applied in the horizontal slices.
 
 **Checks.**
@@ -564,7 +567,7 @@ space of embeddings `S → M` equal to the given one on `∂S` and isotopic to i
   circle or torus of rotations of `S` (when `S` is a torus) is added as in Hatcher 1999, the
   paragraph before Theorem 2.
 
-Route (Hatcher 1999, proof of Theorem 1, Steps 1–5): given `f_t`, `t ∈ Dⁱ`, choose finitely many
+Route (Hatcher 1999, proof of Theorem 1, Steps 1–7): given `f_t`, `t ∈ Dⁱ`, choose finitely many
 parallel slices `S_j` of a collar of `S` and an open cover `U_j` of `Dⁱ` with `f_t(S)` transverse
 to `S_j` for `t ∈ U_j`; Step 1 eliminates the circles of `f_t(S) ∩ S_j` that are nullhomotopic in
 `M`, ordered by an area function made injective by perturbing to `2i + 1` nearby slices, by
@@ -650,8 +653,9 @@ remaining manifolds have base orbifold a sphere with three cone points and finit
 
 ### 5.1 Fibre-preserving diffeomorphisms
 
-Prove, for a Haken Seifert fibred `M` (possibly with boundary), that the inclusion of the
-fibre-preserving diffeomorphisms `Diff_f(M)` into `Diff(M)` is a homotopy equivalence, and that
+Prove, for a Haken Seifert fibred `M` (possibly with boundary), that the inclusion of the identity
+component of the fibre-preserving diffeomorphisms `Diff_f(M)` into the identity component of
+`Diff(M)` is a homotopy equivalence, and that
 each path component of the space of Seifert fiberings `𝒮ℱ(M) = Diff(M)/Diff_f(M)` is
 contractible (Hong–Kalliongis–McCullough–Rubinstein, *Diffeomorphisms of Elliptic 3-Manifolds*,
 Lecture Notes in Math. 2055 (2012), Chapter 3: §3.1 the Palais–Cerf restriction theorem, §§3.3–3.4
@@ -664,8 +668,8 @@ restriction to fibres) and Layer 4.
 ### 5.2 McCullough and Soma's theorem
 
 Prove (McCullough and Soma, *The Smale conjecture for Seifert fibered spaces with hyperbolic base
-orbifold*, J. Differential Geom. 93 (2013), arXiv:1005.5061, Main Theorem and the Smale theorem of
-the introduction):
+orbifold*, J. Differential Geom. 93 (2013), arXiv:1005.5061, Main Theorem, Theorem 9.3 and
+Corollary 9.2):
 
 - `Diff₀(M)` is contractible if the centre of `π₁M` is trivial and homotopy equivalent to the
   rotation circle if it is infinite cyclic;
@@ -673,13 +677,14 @@ the introduction):
   `Isom(M) → Diff(M)` is a homotopy equivalence;
 - `𝒮ℱ(M)` is contractible.
 
-Route (McCullough–Soma, §§2–6): for any metric `ν`, least-area annuli of bounded deviation (their
-§3) locate a canonical open solid torus around the preimage of a cone point (§4), with limiting
+Route (McCullough–Soma, §§2–5): for any metric `ν`, least-area annuli of bounded deviation (their
+§2) locate a canonical open solid torus around the preimage of a cone point (§3), with limiting
 properties as `ν` varies; for `f : Sⁿ → Diff(M)`, push the standard metric forward, extend over
 `Bⁿ⁺¹` in the contractible `Met(M)` (§2.1), and build nested canonical solid tori over a cell
-decomposition (§5, after Gabai's coarse torus isotopy theorem); a maximal-tree argument reduces to
-`π₁ Diff₀ = π₁ S¹` and extends `f` (§6). Their §§7–10 deform homotopy equivalences to
-diffeomorphisms and compare with isometries and fibre-preserving maps.
+decomposition (§4, Lemma 4.1, after Gabai's coarse torus isotopy theorem); a maximal-tree argument
+reduces to `π₁ Diff₀ = π₁ S¹` and extends `f` (§5). Their §§6–9 deform homotopy equivalences to
+diffeomorphisms, compare with isometries and fibre-preserving maps, and treat the space of Seifert
+fiberings and the Smale conjecture (§9).
 
 **Checks.**
 - *Brieskorn spheres.* The Brieskorn sphere `Σ(2, 3, 7)` has geometry `SL₂~`, base orbifold a
@@ -719,8 +724,10 @@ singular Ricci flows*:
 - the structure theorem: a time slice has at most one component that is not a punctured sphere,
   and the convergence of singular flows (Bamler–Kleiner 2017, Theorems 2.14–2.16); for hyperbolic
   initial manifolds, the long-time convergence of the thick part to the hyperbolic metric
-  (Bamler–Kleiner 2017, §6, Lemma 6.1 and its inputs); for Nil manifolds, the stability of Nil
-  metrics (Bamler–Kleiner 2023, Theorem 2.6 and Theorem 2.8, after Guzhvina).
+  (Bamler–Kleiner 2017, §6, Lemma 6.1 and its inputs); for Nil
+  initial data, the structure theorem for singular Ricci flows (Bamler–Kleiner 2023, Theorem 2.6)
+  and the immortality and almost-flatness of Ricci flow from almost-flat initial data (Theorem 2.8,
+  Guzhvina's theorem).
 
 ### 6.2 Continuous families
 
@@ -751,7 +758,8 @@ connected sum of spherical space forms and copies of `S² × S¹`:
 - the rounding process (§5, Theorem 5.12): a continuous family of singular Ricci flows admits a
   continuous family of `ℛ`-structures, making the metric exactly round on the neck and cap regions
   of high curvature, using Bryant soliton models;
-- extension results for round and symmetric structures (§6, Propositions 6.15 and 6.18, Lemmas 6.16 and 6.20);
+- extension results for round and symmetric structures (§6, Propositions 6.15 and 6.18, Lemma
+  6.16), with the conformal exponential map (Lemma 6.20, Definition 6.21);
 - **partial homotopies** (§7, Definition 7.4): hybrids of a homotopy in `Met(M)` and a family of
   singular flows that neglect the singular part; their comparison with honest homotopies
   (Proposition 7.5) and their extension (Proposition 7.9);
@@ -821,7 +829,8 @@ closed part of `Met_CC(M)`, contractible by §7.2 (Bamler–Kleiner 2019, Theore
 - *`S³`.* For `M = S³` this recovers `TauCeti.SmaleConjecture` (§3.4) by an argument independent of
   Layer 3; both routes are kept, Layer 3 because Layers 4, 5 and 7.3 consume it.
 - *Lens spaces.* For `L(p, q)`, `p ≥ 3`, `Isom(L(p, q))` has identity component a torus (`T²`) or a
-  circle times `SO(3)` quotient as listed in Hong–Kalliongis–McCullough–Rubinstein, Chapter 1, and
+  circle times `SO(3)` quotient as listed in Hong–Kalliongis–McCullough–Rubinstein, §1.1,
+  Table 2, and
   `Diff(L(p, q))` has the same homotopy type (their Theorem 1.2.3, the topological proof of these
   cases).
 - *`π₀` part.* The bijection `π₀ Isom(M) → π₀ Diff(M)` for elliptic `M` (Hong–Kalliongis–McCullough–
@@ -875,7 +884,9 @@ arXiv:2108.03302, Theorem 1.1): for a closed connected three-manifold `M` with
 `TauCeti.HasGeometricStructure M .nil` and a Nil metric `g₀`, `Isom(M, g₀) → Diff(M)` is a homotopy
 equivalence. Route (Bamler–Kleiner 2023, §§2–3): the unit-volume Nil metrics on `M` are unique up
 to isometry and scaling (Lemma 2.4), the metric form of §2.4 holds (Lemma 2.5), large-diameter
-behaviour is excluded (Lemma 2.7), Nil metrics are stable (Lemma 2.9), rounding (Lemma 2.13), and
+behaviour is excluded (Lemma 2.7), curvature and time estimates for Ricci flow from almost-flat
+initial data (Lemma 2.9), a continuous projection of almost-flat metrics onto Nil metrics fixing
+Ricci flows of Nil metrics (Lemma 2.13), and
 extension over balls (Lemmas 3.1–3.2), following §7.3.
 
 *Needs:* Layer 6; Layers 2, 3; §7.3; GeometricTopology §8.6.
@@ -1041,7 +1052,8 @@ Bamler–Kleiner 2019, Definitions 3.1, 3.9, 3.12–3.15, 3.18, 3.22 and Theorem
 3.17, 3.28, 3.30, 3.31; Bamler–Kleiner 2022 (Acta), Theorem 1.3, Corollary 1.4, Theorems 1.5 and
 1.7, Corollary 1.6; Kleiner–Lott 2017 (existence and the structure of singular Ricci flows);
 Bamler–Kleiner 2017, Theorems 2.14–2.16 and the inputs of Lemma 6.1 on long-time behaviour of
-hyperbolic initial data; Bamler–Kleiner 2023, Theorems 2.6 and 2.8. No such roadmap exists yet;
+hyperbolic initial data; Bamler–Kleiner 2023, Theorem 2.6 (structure) and Theorem 2.8 (Guzhvina's
+almost-flat stability). No such roadmap exists yet;
 these statements are the boundary.
 
 ### From TauCetiRoadmap.RiemannianGeometry, DifferentialGeometry, DeRhamCohomologyAndDuality
@@ -1054,12 +1066,12 @@ DeRhamCohomologyAndDuality Layers 1–5 (finite-parameter relative transversalit
 
 - A. Hatcher, *A proof of the Smale conjecture, Diff(S³) ≃ O(4)*, Ann. of Math. 117 (1983),
   553–607; scanned copy on the author's web page (cited as Hatcher 1983: the main Theorem, Part I
-  *Reduction to primitives*, Part II *Primitive spheres*, by section titles, and the Appendix
-  *Some equivalent forms of the Smale conjecture*).
+  *Reduction to primitives* (§§1–4), Part II *Primitive spheres* (§§5–13), and the Appendix
+  *Some equivalent forms of the Smale Conjecture*, forms (1)–(7)).
 - A. Hatcher, *Spaces of incompressible surfaces*, [arXiv:math/9906074](https://arxiv.org/abs/math/9906074)
   (1999), a revision of *Homeomorphisms of sufficiently large P²-irreducible 3-manifolds*,
-  Topology 15 (1976), 343–347 (cited as Hatcher 1999: Theorems 1 and 2 and the Steps of the proof
-  of Theorem 1).
+  Topology 15 (1976), 343–347 (cited as Hatcher 1999: Theorems 1 and 2, Steps 1–7 of the proof of
+  Theorem 1 and cases (i)–(iii) of the proof of Theorem 2).
 - A. Hatcher, *On the diffeomorphism group of S¹ × S²*, Proc. Amer. Math. Soc. 83 (1981), 427–430,
   revised version of December 2003 on the author's web page (cited as Hatcher 2003: the Theorem
   and conditions (1)–(5) of its proof).
@@ -1067,17 +1079,17 @@ DeRhamCohomologyAndDuality Layers 1–5 (finite-parameter relative transversalit
   (for the low-dimensional summary).
 - N. V. Ivanov, *Diffeomorphism groups of Waldhausen manifolds*, J. Soviet Math. 12 (1979),
   115–118; *Homotopy of spaces of diffeomorphisms of some three-dimensional manifolds*, J. Soviet
-  Math. 26 (1984), 1646–1664; uncertified, cited by locator.
+  Math. 26 (1984), 1646–1664.
 - D. Gabai, *The Smale conjecture for hyperbolic 3-manifolds: Isom(M³) ≃ Diff(M³)*, J. Differential
-  Geom. 58 (2001), 113–149; uncertified, cited by locator.
+  Geom. 58 (2001), 113–149.
 - S. Hong, J. Kalliongis, D. McCullough and J. H. Rubinstein, *Diffeomorphisms of Elliptic
   3-Manifolds*, Lecture Notes in Math. 2055, Springer (2012);
-  [arXiv:1110.4996](https://arxiv.org/abs/1110.4996) (Theorems 1.2.1–1.2.3, Chapter 3, Theorems
-  3.9.1–3.9.2, with the arXiv numbering).
+  [arXiv:1110.4996](https://arxiv.org/abs/1110.4996) (Theorems 1.2.1–1.2.3, §1.1 Table 2,
+  Chapter 3, Theorems 3.9.1–3.9.2, with the arXiv numbering).
 - D. McCullough and T. Soma, *The Smale conjecture for Seifert fibered spaces with hyperbolic base
   orbifold*, J. Differential Geom. 93 (2013), 327–353;
-  [arXiv:1005.5061](https://arxiv.org/abs/1005.5061) (Main Theorem, the Smale theorem of the
-  introduction, §§2–10).
+  [arXiv:1005.5061](https://arxiv.org/abs/1005.5061) (Main Theorem, Corollary 9.2, Theorem 9.3,
+  Lemma 4.1, §§2–9).
 - R. H. Bamler and B. Kleiner, *Ricci flow and diffeomorphism groups of 3-manifolds*, J. Amer. Math.
   Soc. 36 (2023), 563–589; [arXiv:1712.06197](https://arxiv.org/abs/1712.06197) (cited as
   Bamler–Kleiner 2017, arXiv v1 numbering: Conjecture 1.1, Theorem 1.2, Lemmas 2.1–2.2, Definition
@@ -1086,11 +1098,11 @@ DeRhamCohomologyAndDuality Layers 1–5 (finite-parameter relative transversalit
   [arXiv:1909.08710](https://arxiv.org/abs/1909.08710) (2019) (cited as Bamler–Kleiner 2019, arXiv
   v1 numbering: Theorems 1.1–1.6, Definitions 3.15, 4.4, 4.16, 4.19, 4.30, 7.4, Theorems 3.2, 3.3,
   3.16, 3.17, 3.28, 3.30, 3.31, 4.1–4.3, 5.12, 8.1, 9.1, Propositions 6.15, 6.18, 7.5, 7.9, Lemmas
-  4.20, 6.16, 6.20, 8.5, Corollary 4.24).
+  4.20, 4.33–4.35, 6.16, 6.20, 8.5, Corollary 4.24).
 - R. H. Bamler and B. Kleiner, *Diffeomorphism groups of prime 3-manifolds*, J. reine angew. Math.
-  (2024), doi:10.1515/crelle-2023-0069; [arXiv:2108.03302](https://arxiv.org/abs/2108.03302)
+  (published online 2023), doi:10.1515/crelle-2023-0069; [arXiv:2108.03302](https://arxiv.org/abs/2108.03302)
   (cited as Bamler–Kleiner 2023, arXiv numbering: Theorem 1.1, Lemmas 2.4, 2.5, 2.7, 2.9, 2.13,
-  Theorems 2.6, 2.8, Lemmas 3.1–3.2).
+  Theorems 2.6, 2.8, Lemmas 3.1–3.2, arXiv v2).
 - R. H. Bamler and B. Kleiner, *Uniqueness and stability of Ricci flow through singularities*, Acta
   Math. 228 (2022), 1–215; [arXiv:1709.04122](https://arxiv.org/abs/1709.04122) (Theorem 1.3,
   Corollaries 1.4 and 1.6, Theorems 1.5 and 1.7).
@@ -1102,14 +1114,14 @@ DeRhamCohomologyAndDuality Layers 1–5 (finite-parameter relative transversalit
 - T. Watanabe, *Some exotic nontrivial elements of the rational homotopy groups of Diff(S⁴)*,
   [arXiv:1812.02448](https://arxiv.org/abs/1812.02448).
 - J. Dugundji, *An extension of Tietze's theorem*, Pacific J. Math. 1 (1951), 353–367 (Theorem 4.1).
-- O. Hanner, *Some theorems on absolute neighborhood retracts*, Ark. Mat. 1 (1951), 389–408;
-  uncertified, cited by locator.
+- O. Hanner, *Some theorems on absolute neighborhood retracts*, Ark. Mat. 1 (1951), 389–408.
 - R. S. Palais, *Homotopy theory of infinite dimensional manifolds*, Topology 5 (1966), 1–16
-  (CW type of Fréchet manifolds; uncertified, cited by locator).
+  (CW type of Fréchet manifolds).
 - G. de Rham, *Complexes à automorphismes et homéomorphie différentiable*, Ann. Inst. Fourier 2
-  (1950), 51–67; J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), 358–426, §12.
+  (1950), 51–67 (§8, spherical space forms); J. Milnor, *Whitehead torsion*, Bull. Amer. Math.
+  Soc. 72 (1966), 358–426.
 - A. Weil, *Remarks on the cohomology of groups*, Ann. of Math. 80 (1964), 149–157; M. S.
-  Raghunathan, *Discrete subgroups of Lie groups*, Springer (1972), Chapter VII; uncertified.
-- K. Grove and H. Karcher, *How to conjugate C¹-close group actions*, Math. Z. 132 (1973), 11–20;
-  uncertified.
-- M. Hirsch, *Differential Topology*, Graduate Texts in Math. 33, Springer (1976), Chapter 2.
+  Raghunathan, *Discrete subgroups of Lie groups*, Springer (1972), Chapter VII, §5.
+- K. Grove and H. Karcher, *How to conjugate C¹-close group actions*, Math. Z. 132 (1973), 11–20.
+- M. Hirsch, *Differential Topology*, Graduate Texts in Math. 33, Springer (1976), Chapter 2,
+  Theorem 1.7.
