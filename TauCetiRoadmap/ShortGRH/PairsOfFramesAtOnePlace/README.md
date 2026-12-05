@@ -64,8 +64,8 @@ line of a section names the file under its directory `src/` and the declarations
 `k`
 elements and `k₀ ∈ κ`; `n = ϱ + 1` and `r = k + 2ϱ + 1`. For a commutative ring `A` with involution `x ↦ x̄`, the split
 form
-has the basis `e_a` (`a < ϱ`), the middle block (the `x_i`, `i ∈ κ`, and `z`), `e*_a` (`a < ϱ`), with `⟨e_a, e*_b⟩ =
-δ_{ab}`, a
+has the basis `e_a` (`a < ϱ`), the middle block (the `x_i`, `i ∈ κ`, and `z`), `e*_a` (`a < ϱ`), with
+`⟨e_a, e*_b⟩ = δ_{ab}`, a
 hermitian Gram matrix on the middle block, and all other products of basis vectors `0`; `J` is its Gram matrix, which
 is assumed invertible; the form is `⟨v, w⟩ = v^*Jw`, conjugate linear in `v`; and `G` is its unitary group over `A`,
 written in this basis. In Layers 4 to 7 the middle block is the one of
@@ -76,8 +76,8 @@ floor `ϱ + 1` otherwise; `V_l` is the span of the basis vectors of floor at lea
 
 **Floor groups.** `G^(l)` is the fixer in `G` of the basis vectors of floor below `l` (so `G^(0) = G`, and `G^(l)` is
 trivial
-for `l ≥ ϱ + 2`). `U_(<l)` is the group of the isometries that are unitriangular for the flag `⟨e₀⟩ ⊂ ⋯ ⊂ ⟨e₀, …,
-e_{l−1}⟩` and
+for `l ≥ ϱ + 2`). `U_(<l)` is the group of the isometries that are unitriangular for the flag
+`⟨e₀⟩ ⊂ ⋯ ⊂ ⟨e₀, …, e_{l−1}⟩` and
 act trivially on `V_l` modulo that flag; `N_l = G^(l) ∩ U_(<l+1)`; `R^(l)` is the group of the isometries `g` such that
 `g f_a − f_a` lies in the span of `f₀, …, f_{a−1}` for `a < l` (`l ≤ ϱ + 1`). `𝖴 = U_(<ϱ)` is the unipotent group of
 SecondMomentsOfPoincareSeries §3.1 and `H` the fixer of the basis vectors outside `κ`. `σ₀(g)` is the sum of the
@@ -381,8 +381,8 @@ and a measurable set of positions in `G`.
 `e_l ↦ c e*_l`, `e*_l ↦ c̄⁻¹e_l`, fixing the other basis vectors; `θ_l` is the image of the product of the measure
 `|c|^{d_l} dc` on `A`, `d_l = k + 1 + 2(ϱ − (l + 1))`, and `η_l`, under `(c, n) ↦ w_l(c)⁻¹n` (the non-units have measure
 `0`). Further `θ_ϱ = θ_top` and `θ_{ϱ+1} = μ_H`, and higher floors carry the unit mass at `1`. Prove: for `l ≤ ϱ` the
-image of `θ_l` under `σ ↦ σ⁻¹f_l` is the quadric measure of floor `l`. The measure of the group is `𝖬 =
-(η_{ϱ+1}∗θ_{ϱ+1})∗⋯∗(η₀∗θ₀)`; `𝗆_j` is the convolution of the factors
+image of `θ_l` under `σ ↦ σ⁻¹f_l` is the quadric measure of floor `l`. The measure of the group is
+`𝖬 = (η_{ϱ+1}∗θ_{ϱ+1})∗⋯∗(η₀∗θ₀)`; `𝗆_j` is the convolution of the factors
 of the floors below `j`; and `θ_{≥l} = θ_{ϱ+1}∗⋯∗θ_l` integrates functions on `G^(l)` that are left invariant under
 `𝖴 ∩ G^(l)`. Prove: the convolution of the factors of the floors from `l` on is invariant under right translation by
 `G^(l)`.
@@ -410,7 +410,8 @@ of the isotropic line `⟨e_l⟩` (over a quadratic étale algebra over a field,
 is the product of the diagonal torus of the plane `⟨e_l, e*_l⟩` and of `G^(l+1)`, and the `w_l(c)` are one Weyl
 element times that torus. So `𝖬` is a measure on `G` written in the Bruhat coordinates of the floors, and 4.1 (c) and
 5.1 (d) prove that it is a multiple of Haar measure at `ℂ` and a Haar measure for large lattice data. For large
-lattice data, `l < ϱ` and an integral unit `g` with `ḡ = g`, the floor modulus `|g|^{r_l+1/2}` is the volume of `N_l ∩ K(g)` for `η_l` (5.1 (d)). At the finite places the depth is
+lattice data, `l < ϱ` and an integral unit `g` with `ḡ = g`, the floor modulus `|g|^{r_l+1/2}` is the volume of
+`N_l ∩ K(g)` for `η_l` (5.1 (d)). At the finite places the depth is
 not an invariant of the relative position of the lattices `xO^r` and `xyO^r` by elementary divisors, in the sense of
 HermitianFormsAndLattices §4.7: it depends on `x` and not only on `y`, it is read on the quotient `Y^(a)` of the flag,
 one number for each `e_a`, and it sees the congruence modulo `M` of close pairs; 3.1 (d) and 5.3 (c) use that
@@ -472,8 +473,9 @@ particular for `w = 1`).
 
 (d) Prove: if `g` is near at `j`, then every `e_a` with `a < j` is balanced at `g` with bound `L^5` for the size of `Γ`.
 
-(e) For a kernel `k`, a position `x` and `j ≤ ϱ`: the weighted square is `a_j(g) = (depth weight of length j at
-(g, gx))·|k_{j+1}(g, gx)|²`; `b_j(g) = ∫ (a_j + b_{j+1})(σg) dθ_j(σ)` for `j < n` and `b_j = 0` for `j ≥ n`; the second
+(e) For a kernel `k`, a position `x` and `j ≤ ϱ`: the weighted square is
+`a_j(g) = (depth weight of length j at (g, gx))·|k_{j+1}(g, gx)|²`;
+`b_j(g) = ∫ (a_j + b_{j+1})(σg) dθ_j(σ)` for `j < n` and `b_j = 0` for `j ≥ n`; the second
 moment
 of one frame at `x` from floor `j` is the integral of `b_j` for the convolution `θ_{j−1}∗⋯∗θ₀` of the floor measures
 of the floors below `j` (the floor measures only, without the Heisenberg measures of `𝗆_j`).
@@ -736,8 +738,8 @@ each variable;
 and `S` a subset of the position ball of a gauge `Γ′` with loss `Λ′`. Say that `f ≥ 0` has the gain `e` at `x` if
 `f(x)² ≤ e²·Π_j(p, q; x)`, where `Π_j(p, q; x)` is the product of the second moment at `x` from floor `0` (2.3 (e)) of
 the correlation of `W` with
-twist `1` and the second moment at `x` from floor `j` of its correlation with twist `w_q⁻¹w_p`, times `(∏_{a<j}
-|p_a⁻¹|^{r_a+1/2})²·(Λ^{10⁶n³})³`. If `f` has the gain `e` on `S`, then
+twist `1` and the second moment at `x` from floor `j` of its correlation with twist `w_q⁻¹w_p`, times
+`(∏_{a<j} |p_a⁻¹|^{r_a+1/2})²·(Λ^{10⁶n³})³`. If `f` has the gain `e` on `S`, then
 `κ_j(p, q)·∫_S f d𝖬 ≤ e·‖k‖²·∏_{l<ϱ}|M|^{r_l+1/2}·c_P^{dim X′·ϱ}·Λ^{1500000n³+1}·Λ′^{25000n²}`.
 
 *Needs:* 2.3, 2.5, 3.1, 3.2.
@@ -776,8 +778,8 @@ at `j`, `C ∈ [0, ∞]` a constant, and `f ≥ 0` with `f(g)² ≤ C·B(g)/wgt(
 (b) (a frequency) if `η ∈ A`, `ξ` is a unit and `ψ(ηz) = ψ(ξz)` for all `z` of size `200n²`, then
 `𝖥_j(x; ψ(η⟨f_j, ·f_j⟩))² ≤ (c_P/|ξ|)^{dim X′}·Π_j(p, q; x)`;
 
-(c) (two heads) if `j = i + 1` and `ξ = (1/p_i − 1/q_i)/M` is a unit, then `𝖥_j(x; 1)² ≤ (c_P/|ξ|)^{dim X′}·Π_j(p, q;
-x)`;
+(c) (two heads) if `j = i + 1` and `ξ = (1/p_i − 1/q_i)/M` is a unit, then
+`𝖥_j(x; 1)² ≤ (c_P/|ξ|)^{dim X′}·Π_j(p, q; x)`;
 
 (d) (a deep vector) let `V ≥ 1` bound the mass of floor `j` (for every `g`, `θ_j{τ : τg near at j + 1} ≤ V`), and
 suppose
