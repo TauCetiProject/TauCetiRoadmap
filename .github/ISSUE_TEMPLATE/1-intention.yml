@@ -113,6 +113,7 @@ body:
         - BernoulliPercolation
         - BestArmIdentification
         - BianchiModularForms
+        - BienaymeGaltonWatsonTrees
         - BilinearComplexityAndBorderRank
         - BochnerSpaces
         - BooleanFunctionAnalysis
@@ -526,6 +527,7 @@ body:
         - MaassForms
         - MalliavinSteinAndFourthMoment
         - MappingClassGroupsAndCanonicalRepresentations
+        - MarcinkiewiczSpaces
         - MarkovChainMixing
         - MarkovChainsAndRenewal
         - MarkovDecisionProcesses
