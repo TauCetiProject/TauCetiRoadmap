@@ -349,7 +349,7 @@ when (2d)! is invertible*, case `d = 2`, proposed name `Determinant.exists_uniqu
 identifies `2`-dimensional determinants on `k[Γ]` with `2`-dimensional pseudocharacters, so set 4
 is also the set of `2`-dimensional `k`-valued pseudocharacters `T` on `k[Γ]` with
 `T(γ)² − T(γ²) = 2` for `γ ∈ Γ`; in characteristic zero this is Procesi's theorem that
-pseudocharacters are traces of representations (Procesi 1987; Taylor 1991, Theorem 1). In characteristic `2`
+pseudocharacters are traces of representations (Procesi 1987; Taylor 1991). In characteristic `2`
 that condition is vacuous and the determinant must be carried separately, as in set 4.
 
 Universal form. Let `T(Γ)` be the universal determinant-one trace algebra,
