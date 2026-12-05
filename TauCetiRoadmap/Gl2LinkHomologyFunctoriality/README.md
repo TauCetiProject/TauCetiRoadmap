@@ -208,6 +208,11 @@ and spheres), item 3 of their decoration migration relation (2-13), and item 4 o
 
 ## Layer 1: complexes over the foam disk categories
 
+Every construction of this layer uses only Foams' disk categories, planar insertion and the
+coefficient ring. It is stated and proved for Foams' rank-`N` instance for every `N ≥ 1`, with
+`Λ_N` and specializations `φ : Λ_N → R` in place of `Λ₂`; the EquivariantGlNLinkHomology roadmap
+uses it at every rank, and the rest of this roadmap at `N = 2`.
+
 ### 1.1 Shifted additive envelopes and their canopolis
 
 For each profile `b` let `Can(b)⁰` be the degree-zero category of formal shifts of webs (Foams
@@ -990,7 +995,10 @@ the comparison with Khovanov homology (Layer 7); and the functor on links in abs
 3-spheres with the sweep-around move (Layer 8).
 
 Outside this roadmap: the reflection of the time direction (Foams' spatial duality), which reverses
-composition; gl(N) for `N ≥ 3`, colored theories with labels above `2`, and knotted webs and
+composition; gl(N) link homology for `N ≥ 3` and colored theories with labels above `2`, whose
+crossing complexes, Reidemeister equivalences and Lee splitting have those of Layers 2–4 here as
+their case `N = 2` (the EquivariantGlNLinkHomology roadmap, which uses Layer 1 here at every rank;
+sign-fixed functoriality for `N ≥ 3` is not a target there); knotted webs and
 foams embedded in four-space; homotopy-coherent refinements of the functor; Lee homology of links,
 its spectral sequence, the Rasmussen invariant and the rank-two Frobenius extensions `A_{h,t}` in
 general, with their split separable case (the EquivariantKhovanovHomology roadmap, built on
