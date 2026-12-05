@@ -148,7 +148,7 @@ close the specification.
 
 ## Layer 0: graded Ore localization and graded centres
 
-Stenström, Chapter II, and Năstăsescu–Van Oystaeyen, Chapter A, supply Ore localization and its
+Stenström, Chapter II, and Năstăsescu–Van Oystaeyen, Chapter 8, supply Ore localization and its
 graded form; BCL, Section 5.2, supplies the graded right Ore condition used for DG algebras;
 Benson–Iyengar–Krause, Section 4, supplies central actions on triangulated categories.
 
@@ -255,10 +255,11 @@ Mathlib Ore localization, graded rings, `HomogeneousLocalization`, `CatCenter`; 
 
 ## Layer 1: homotopy theory of DG algebras and DG categories
 
-Hovey, Theorem 2.3.11, supplies the projective model structure on complexes; Schwede–Shipley,
-Theorem 4.1(3), its transfer to DG algebras; BCL, Section 2, the derived under-categories and
-derived free products; Tabuada the model structure on DG categories; Toën, Sections 2 and 4, its
-basic properties and the description of `Hqe` by quasi-representable bimodules.
+Hovey, Theorem 2.3.11 (as cited in BCL, Section 2), supplies the projective model structure on
+complexes; Schwede–Shipley, Theorem 4.1(3), its transfer to DG algebras; BCL, Section 2, the
+derived under-categories and derived free products; Tabuada the model structure on DG categories;
+Toën, Sections 2 and 4, its basic properties and the description of `Hqe` by quasi-representable
+bimodules.
 
 ### 1.1 The projective model structure on complexes of `k`-modules
 
@@ -268,7 +269,7 @@ spheres into the disks, as a Mathlib `HomotopicalAlgebra.ModelCategory` (a scope
 form Mathlib gives its injective model structure on the bounded-below complexes
 `CochainComplex.Plus C`). Prove that it is cofibrantly generated and combinatorial in the sense of
 ModelCategoryTheory Part ModelCategories §6.1, and that cofibrant complexes are degreewise
-projective and homotopically flat (Hovey, Lemma 2.3.8 and Theorem 2.3.11).
+projective and homotopically flat (Hovey, Section 2.3).
 *Needs:* ModelCategoryTheory Part ModelCategories §§1.4, 6.1; Mathlib
 `HomotopicalAlgebra.ModelCategory`, `HomologicalComplex.monoidalCategory`.
 
@@ -285,7 +286,7 @@ graded set of cocycles, free products `B ∗_A C` (pushouts), and the algebras `
 the projective model structure along the free–forgetful adjunction (ModelCategoryTheory Part
 ModelCategories §6.4; Schwede–Shipley, Theorem 4.1(3)): weak equivalences quasi-isomorphisms
 (maps whose `TauCeti.DGAlgHom.cohomologyMap` is bijective), fibrations surjections. Prove that
-cofibrant DG algebras are homotopically flat over `k` (BCL, Definition 2.12 and the remark after
+cofibrant DG algebras are homotopically flat over `k` (BCL, Definition 2.12 and the sentence after
 it), that `Ho(dgAlg)` of Convention 9 is the homotopy category of this model structure, and that
 `H` descends to a functor from `Ho(dgAlg)` to graded algebras.
 
@@ -607,8 +608,9 @@ ModelCategories §3.5.
 
 Balmer, *Spectra, spectra, spectra*, Theorem 3.6, Proposition 3.7 and Lemma 3.8, supplies the
 fraction theorem for tensor triangulated categories, whose proof uses only the central action;
-Hovey–Palmieri–Strickland, Theorem 3.3.7, and Benson–Iyengar–Krause, Section 4, give the
-compactly generated forms; BCL, Theorem 5.3, the one-object DG case.
+Hovey–Palmieri–Strickland, Theorem 3.3.7 (as cited in Balmer, Construction 3.5), and
+Benson–Iyengar–Krause, Section 4, give the compactly generated forms; BCL, Theorem 5.3, the
+one-object DG case.
 
 ### 5.1 Central localization of triangulated categories
 
