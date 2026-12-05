@@ -29,11 +29,11 @@ Headline theorems stated here:
   trace of the surface-group commutator, the three-generator Fricke relation, `Aⁿ` and `tr Aⁿ`
   through Mathlib's Chebyshev polynomials `S`, `C` and `T`, the trace polynomials of words
   (Fricke–Vogt, Horowitz), the adjoint trace on `𝔰𝔩₂` and the squared trace on `PGL₂`, the
-  double-twist identities, and commutator traces in centralizers (Layer 0); the `n = 2` cases of
-  the general theory (the trace of the adjoint action on `M₂`, the centralizer of a matrix with
-  invertible discriminant) are SchurWeyl's and are not restated, and the presentation of the
-  invariants of triples (Layer 0.3) needs the generic triple, a SchurWeyl carrier, and is not
-  stated; the Fricke identity itself is Tau Ceti's
+  double-twist identities, and commutator traces in centralizers; and over a field of
+  characteristic zero the Fricke–Klein presentation of the invariants of triples, read on the
+  points of `SL₂³` (Layer 0); the `n = 2` cases of the general theory (the trace of the adjoint
+  action on `M₂`, the centralizer of a matrix with invertible discriminant) are SchurWeyl's and
+  are not restated; the Fricke identity itself is Tau Ceti's
   `Matrix.SpecialLinearGroup.trace_commutatorElement_fin_two`, and Cayley–Hamilton
   `A + A⁻¹ = tr A · 1` in `SL₂` with its consequences `tr A⁻¹ = tr A` and
   `tr(AB) + tr(A⁻¹B) = tr A tr B` are immediate from Tau Ceti's
@@ -134,6 +134,45 @@ theorem trSL_mul_mul_mul_trSL_mul_mul (A B C : SL(2, R)) :
           trSL (A * C) ^ 2 - trSL A * trSL B * trSL (A * B) -
           trSL B * trSL C * trSL (B * C) - trSL A * trSL C * trSL (A * C) +
           trSL (A * B) * trSL (B * C) * trSL (A * C) - 4 := by
+  sorry
+
+/-- The seven trace coordinates `(x₁, x₂, x₃, x₁₂, x₁₃, x₂₃, x₁₂₃) =
+(tr A, tr B, tr C, tr AB, tr AC, tr BC, tr ABC)` of a triple in `SL₂` (Layer 0.3). -/
+def tripleTraceCoords (A B C : SL(2, R)) : Fin 7 → R :=
+  ![trSL A, trSL B, trSL C, trSL (A * B), trSL (A * C), trSL (B * C), trSL (A * B * C)]
+
+/-- The Fricke–Klein polynomial `x₁₂₃² − P x₁₂₃ + Q` in the seven coordinates, in the order of
+`tripleTraceCoords`, with `P = x₁ x₂₃ + x₂ x₁₃ + x₃ x₁₂ − x₁ x₂ x₃` and
+`Q = x₁² + x₂² + x₃² + x₁₂² + x₁₃² + x₂₃² − x₁ x₂ x₁₂ − x₂ x₃ x₂₃ − x₁ x₃ x₁₃ + x₁₂ x₁₃ x₂₃ − 4`
+(Layer 0.3). -/
+noncomputable def frickeKlein (R : Type*) [CommRing R] : MvPolynomial (Fin 7) R :=
+  let x : Fin 7 → MvPolynomial (Fin 7) R := MvPolynomial.X
+  x 6 ^ 2 - (x 0 * x 5 + x 1 * x 4 + x 2 * x 3 - x 0 * x 1 * x 2) * x 6 +
+    (x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 + x 4 ^ 2 + x 5 ^ 2 - x 0 * x 1 * x 3 -
+      x 1 * x 2 * x 5 - x 0 * x 2 * x 4 + x 3 * x 4 * x 5 - 4)
+
+/-- **The seven traces generate the invariants of triples** (Layer 0.3; Goldman2009, §5.1, over
+`ℂ`): over a field `K` of characteristic zero, a polynomial in the twelve entries of a triple of
+`2 × 2` matrices whose values on `SL₂(K)³` are invariant under simultaneous conjugation by `SL₂(K)`
+agrees on `SL₂(K)³` with a polynomial in the seven trace coordinates. -/
+theorem exists_eval_eq_eval_tripleTraceCoords {K : Type*} [Field K] [CharZero K]
+    (f : MvPolynomial (Fin 3 × Fin 2 × Fin 2) K)
+    (hf : ∀ (g : SL(2, K)) (A : Fin 3 → SL(2, K)),
+      MvPolynomial.eval
+          (fun p => ((g * A p.1 * g⁻¹ : SL(2, K)) : Matrix (Fin 2) (Fin 2) K) p.2.1 p.2.2) f =
+        MvPolynomial.eval (fun p => (A p.1 : Matrix (Fin 2) (Fin 2) K) p.2.1 p.2.2) f) :
+    ∃ P : MvPolynomial (Fin 7) K, ∀ A : Fin 3 → SL(2, K),
+      MvPolynomial.eval (fun p => (A p.1 : Matrix (Fin 2) (Fin 2) K) p.2.1 p.2.2) f =
+        MvPolynomial.eval (tripleTraceCoords (A 0) (A 1) (A 2)) P := by
+  sorry
+
+/-- **The Fricke–Klein relation generates the relations among the seven traces** (Layer 0.3;
+Goldman2009, §5.1, over `ℂ`): over a field `K` of characteristic zero, a polynomial in seven
+variables vanishes at the trace coordinates of every triple in `SL₂(K)` exactly when the
+Fricke–Klein polynomial divides it. -/
+theorem frickeKlein_dvd_iff {K : Type*} [Field K] [CharZero K] (P : MvPolynomial (Fin 7) K) :
+    frickeKlein K ∣ P ↔
+      ∀ A B C : SL(2, K), MvPolynomial.eval (tripleTraceCoords A B C) P = 0 := by
   sorry
 
 /-- **Powers through Chebyshev polynomials** (Layer 0.4): for every `n : ℤ`,
