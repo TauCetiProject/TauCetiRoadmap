@@ -11,14 +11,16 @@ modules over Lusztig's divided-power quantum group `U_q(G)` form a braided, pivo
 inside it, the tilting modules: the modules with both a Weyl and a dual Weyl filtration. They are
 closed under tensor product. The quotient of the tilting modules by the negligible morphisms is a
 spherical braided semisimple category `C(G, q, s)`, where `s` is a chosen root of `q` used to
-define the braiding. When `k` has characteristic zero and the order of `q²` satisfies Sawin's
-bound on each simple factor (below), and when `q = ±1` and the characteristic of `k` is at least
-the Coxeter number of each simple factor, it is a fusion category exactly when `G` is semisimple.
+define the braiding. When the order of `q²` satisfies Sawin's bound on each simple factor (below)
+and either `k` has characteristic zero or `q² ≠ 1` in characteristic `p` (the mixed case), and
+when `q = ±1` and the characteristic of `k` is at least the Coxeter number of each simple factor,
+it is a fusion category exactly when `G` is semisimple.
 
 The headline theorems are these. For every root of unity, the simple objects of `C(G, q, s)` are
-the indecomposable tilting modules of nonzero quantum dimension. In characteristic zero, and when
-the order of `q²` is at least the bound of Sawin on each simple factor (equivalently, when `0`
-lies in the level-`ℓ` alcove), they are indexed by the dominant weights in that alcove. On each
+the indecomposable tilting modules of nonzero quantum dimension. When the order of `q²` is at
+least the bound of Sawin on each simple factor (equivalently, when `0` lies in the level-`ℓ`
+alcove), they are indexed by the dominant weights in that alcove, in characteristic zero and in
+the mixed case alike; in the mixed case the argument follows Andersen's sketch. On each
 simple factor the alcove is cut out by the highest root or by the highest short root, according to
 whether the lacing number divides `ℓ`; the central directions of `X` are unconstrained, so for
 `GL_n` the alcove is `{λ₁ ≥ ⋯ ≥ λ_n, λ₁ − λ_n ≤ ℓ − n}`. Their quantum dimensions are the values of
@@ -1077,14 +1079,37 @@ objects are the `T(λ)` with `quantumDim T(λ) ≠ 0`, for every `ℓ` and every
   in its quantum form as Andersen–Stroppel, Theorem 2.1 (arXiv numbering), citing
   Andersen–Paradowski and Georgiev–Mathieu, and with Brauer–Klimyk it gives the fusion rule
   (their Corollary 2.2). The proof is the same at `q = ±1` in characteristic `p`.
+- **The mixed case** (`char k = p > 0`, `q² ≠ 1` a root of unity, so that `ℓ = ord(q²)` is prime to
+  `p`; Sawin's bound in its `q² ≠ 1` form). The same holds: `T(λ)` is non-negligible if and only if
+  `λ ∈ C_ℓ`, with `quantumDim T(λ) = d_λ(q)`, and the alternating-sum formula and fusion rule of
+  the previous item hold with this `ℓ`. The argument follows Andersen's sketch: Andersen,
+  arXiv:1802.08706v3, §6 (where `k` is an arbitrary field and `q` a root of unity) and §6.1,
+  Theorem 6.1, whose proof is "the exact same arguments as in the modular case", namely the proof
+  of its Theorem 3.3. This roadmap makes that sketch a target, in these steps:
+  - for `λ ∈ C_ℓ`, `T(λ) = Δ(λ) = L(λ)` (7.3, valid for every field and every finite `ℓ`), and
+    `d_λ(q) ≠ 0` in `k`: the evaluation of 0.4 at `q` is the same over every field, its
+    denominators are units under Sawin's bound, and a numerator `[m]_(q_β)` with `0 < m < ℓ_β`
+    vanishes only if `q_β^(2m) = 1`, which needs `ℓ_β ∣ m`;
+  - for `λ` on a wall of `W_ℓ`, `T(λ)` lies in a wall block and has quantum dimension `0` (7.3);
+  - for `λ ∉ C_ℓ` regular, `T(λ)` is a summand of the translation, onto the orbit of `λ`, of a
+    tilting module in a wall block (Andersen 1992, §5, the argument cited in the proof of
+    Andersen's Theorem 3.3); translation is `pr ∘ (− ⊗ Δ(ν))` on tilting modules (7.2, 8.2), and
+    negligible modules form a thick tensor ideal (9.1), so `T(λ)` is negligible.
+  Andersen states the alcove for simple `𝔤` according to the parity of `ord(q)`; the alcove here is
+  the `C_ℓ` of 0.3, which agrees with it for odd `ord(q)` (prime to `3` in type `G₂`), and every
+  root datum reduces to simply connected simple factors by 1.7, factor by factor as in 9.5. The
+  modular case of the same argument is Andersen's Theorem 3.3 with Remark 1, the statement at
+  `q = 1` above.
 
-*Needs:* 9.2, 7.2, 7.3, 8.3.
+*Needs:* 9.2, 7.2, 7.3, 8.3, 0.4, 1.7.
 
 ### 9.4 The fusion hypotheses
 
-(`char k = 0`, Sawin's bound.) `C(G, q)` satisfies the instance hypotheses carried by
-PivotalSpherical's fusion-level statements (PivotalSpherical has no bundled fusion-category
-class; it takes `IsFiniteSemisimpleCategory`, `SimpleClasses` and `fusionCoeff` from Tau Ceti):
+(Sawin's bound, and one of: `char k = 0`; `char k = p > 0` with `q² ≠ 1` (the mixed case, through
+9.3's mixed-case item); `q = ±1` with `p ≥ h_c` for every `c`.) `C(G, q)` satisfies the instance
+hypotheses carried by PivotalSpherical's fusion-level statements (PivotalSpherical has no bundled
+fusion-category class; it takes `IsFiniteSemisimpleCategory`, `SimpleClasses` and `fusionCoeff` from
+Tau Ceti):
 
 - `[Abelian]`, `[Linear k]`, `[MonoidalLinear k]`;
 - `IsFiniteSemisimpleCategory`, `Simple (𝟙_)`, Hom-finiteness;
@@ -1112,6 +1137,9 @@ them.
   external tensor products and the formula holds factor by factor; for every `G` it then follows
   from `G_sc` by 1.7.
 - Corollary: `C(G, q)` and `C(G, q')` have the same fusion rules whenever `q² = q'²`.
+- In the mixed case and at `q = ±1` in characteristic `p`, the fusion rules are the alternating
+  sums of 9.3 with the same `W_ℓ`, so they coincide with those of characteristic `0` for any `q'`
+  with `ord(q'²) = ord(q²)`.
 
 *Needs:* 9.4, 3.3, 3.4, 1.7; QuantumEnvelopingAlgebras 5.3; Tau Ceti `TauCeti.fusionCoeff`.
 
@@ -1270,8 +1298,9 @@ Layers 0–4 and 7–9, with 1.7; TemperleyLieb Layers 3 and 7; ReductiveGroups 
   - All `ℓ` are covered: `q` of order `ℓ` or `2ℓ`, with the lacing number dividing `ℓ` or not,
     and `q = ±1` in every characteristic. Strong linkage (Layer 7) is proved for every field and
     every root of unity, including the mixed case `q² ≠ 1` in characteristic `p`. The alcove
-    description (9.3) is proved in characteristic `0` and at `q = ±1` in characteristic `p`; in
-    the mixed case Layers 1, 2, 4–8, 9.1–9.2 and 10.1–10.3 apply, and 9.3 is not treated.
+    description (9.3) and the fusion hypotheses (9.4) are targets in characteristic `0`, at
+    `q = ±1` in characteristic `p`, and in the mixed case, where the argument follows Andersen's
+    sketch (arXiv:1802.08706, Theorem 6.1).
   - Weyl filtrations of tensor products are proved over `ℤ[v, v⁻¹]` for every based module
     (6.3), and every statement over a field or at a value of `q` is its base change (6.4).
   - A characteristic-zero hypothesis appears only on the targets that use it, and is stated there.
@@ -1514,8 +1543,10 @@ In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
   arXiv:1603.05699. Numbering as in the arXiv source.
 - S. Ryom-Hansen, *A q-analogue of Kempf's vanishing theorem*, Mosc. Math. J. 3 (2003), 173–187,
   arXiv:0905.0236. Numbering as in the arXiv source.
-- H. H. Andersen, *Higher Jones algebras and their simple modules*, arXiv:1802.08706. Numbering as
-  in the arXiv source.
+- H. H. Andersen, *Higher Jones algebras and their simple modules*, arXiv:1802.08706v3. Numbering
+  as in the arXiv v3 PDF: Remark 1, p. 4 (the bottom alcove in the modular case); Theorem 3.3 and
+  its proof, pp. 7–8; §6, opening, p. 20 (the quantum group over an arbitrary field at a root of
+  unity); §6.1 and Theorem 6.1, p. 21.
 - H. Bao, W. Wang, *Canonical bases in tensor products revisited*, Amer. J. Math. 138 (2016),
   1731–1738, arXiv:1403.0039. Numbering as in the arXiv source.
 - H. Bao, J. Song, *Coordinate rings on symmetric spaces*, arXiv:2402.08258. Numbering as in the

@@ -294,7 +294,8 @@ def kacWalton [Fintype P.weylGroup] (ℓ : ℕ) (x y z : M) : ℤ :=
 
 /-- **The fusion category of `G` at `q`** (README 9.3–9.5, with the twist of 2.3), in existential
 form, for the simple datum with weight lattice `X`. Over an algebraically closed field of
-characteristic `0`, for `q` satisfying Sawin's bound and `s` with `s^L = q`, there is a braided
+characteristic `0`, or of characteristic `p` with `q² ≠ 1` (the mixed case, README 9.3, following
+Andersen's sketch), for `q` satisfying Sawin's bound and `s` with `s^L = q`, there is a braided
 spherical fusion category whose simple classes are indexed by `C_ℓ ∩ X`, with
 `quantumDim T(λ) = d_λ(q)`, twist `q^((λ, λ+2ρ))` on `T(λ)` for the twist
 `TauCeti.balancedOfBraidedPivotal` of its braiding and pivotal structure, and fusion coefficients
@@ -302,7 +303,8 @@ given by the Kac–Walton formula. The README's `C(G, q, s)` is the intended wit
 theorem exists_fusionCategory_alcove [Fintype P.weylGroup] (X : Submodule ℤ M)
     (hroot : ∀ i, P.root i ∈ X) (hX : ∀ x ∈ X, IsIntegralWeight b x)
     (k : Type) [Field k] [IsAlgClosed k]
-    [CharZero k] (q s : kˣ) (hs : s ^ formDenominator b X = q) (hq : SawinBound b (level q)) :
+    (q s : kˣ) (hchar : CharZero k ∨ q ^ 2 ≠ 1) (hs : s ^ formDenominator b X = q)
+    (hq : SawinBound b (level q)) :
     ∃ (C : Type) (_ : Category.{0} C) (_ : Abelian C) (_ : Linear k C) (_ : MonoidalCategory C)
       (_ : MonoidalPreadditive C) (_ : MonoidalLinear k C) (_ : BraidedCategory C)
       (_ : RigidCategory C) (_ : PivotalCategory C) (_ : SphericalCategory C),
