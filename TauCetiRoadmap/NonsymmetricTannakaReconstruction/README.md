@@ -29,6 +29,15 @@ endomorphisms of `ω ⊗ A`, for a commutative `k`-algebra `A`, are the algebra 
 and the group scheme of tensor automorphisms of `ω` is the spectrum of the largest commutative
 quotient of `Coend(ω)`.
 
+The worked example is the quantum group `B(E)` of a nondegenerate bilinear form `E ∈ GL_n(k)`
+(Dubois-Violette–Launer): it is the coend of the fiber functor on the Temperley–Lieb category
+`TL(k, δ)` sending the generator to `kⁿ` with cap `E`, where `δ = tr(Eᵗ E⁻¹)`. For the standard
+`E_q` this is `O(SL_q(2))`, which is therefore the Hopf algebra reconstructed from the forgetful
+functor on tilting modules for `U_q(sl₂)`, for every field and every `q ∈ kˣ`, through the
+comparison of QuantumGroupsAtRootsOfUnity §10.2; and Bichon's theorem, that `B(E)` and
+`O(SL_q(2))` have monoidally equivalent comodule categories whenever `δ = −[2]_q`, is an instance of
+the bi-Galois theory of the last layer.
+
 The roadmap then treats the situations in which symmetry fails in a controlled way: a symmetric
 category with a fiber functor that is monoidal but not symmetric (super vector spaces with the
 parity-forgetting fiber; a representation category of a finite group with a twisted fiber functor,
@@ -55,16 +64,18 @@ from unitary fiber functors on C*-tensor categories; §4.4 here identifies the u
 of that reconstruction with the algebraic coend. **HopfologicalAlgebra** §7.3 supplies the
 bicharacter-braided graded ambient and bosonization used in §5.4, and **PivotalSpherical** §8.1 and
 **PresentationsOfMonoidalCategories** §3.4 supply the twisted categories `Vec^ω_G` used as
-non-examples.
+non-examples. **TemperleyLieb** supplies the Temperley–Lieb category and its universal property for
+the example of §§2.6 and 7.3, and **QuantumGroupsAtRootsOfUnity** §10.2 its comparison with
+`U_q(sl₂)`.
 
 Layer 0 completes the comodule API that the reconstruction lands in (the monoidal forgetful functor
 and monoidal corestriction, taken from the TemperleyLieb roadmap; left duals from a bijective
 antipode; coefficient subcoalgebras of subcategories). Layer 1 is the abelian theory: the coend, its uniqueness and functoriality, the pro-finite dual and the
-ind-completion. Layer 2 is the monoidal theory: bialgebras, antipodes, both duals, and tensor
-automorphisms. Layer 3 adds braidings. Layer 4 studies symmetric categories with nonsymmetric fiber
+ind-completion. Layer 2 is the monoidal theory: bialgebras, antipodes, both duals, tensor
+automorphisms, and the example `B(E)`. Layer 3 adds braidings. Layer 4 studies symmetric categories with nonsymmetric fiber
 functors, twisting, and the comparisons with MotivesAndAlgebraicCycles and QuantumGroups. Layer 5
 treats gradings. Layer 6 is the subcategory and quotient dictionary, finite generation and the
-pro-finite structure. Layer 7 treats change of fiber functor.
+pro-finite structure. Layer 7 treats change of fiber functor, with Bichon's theorem as its example.
 
 ## Conventions
 
@@ -513,10 +524,71 @@ Joyal–Street, §8, Proposition 3.
   are `G`-graded vector spaces), `H_ab = k[G_ab]`: tensor automorphisms of the forgetful functor of
   `Vec_G` form the diagonalizable group with character group `G_ab`, not `G`.
 
+### 2.6 Example: the quantum group of a bilinear form as the coend of a Temperley–Lieb fiber functor
+
+The coend of the Conventions, its product (§2.1) and its antipode (§2.3) are defined by the same
+formulas for any `k`-linear strong monoidal functor `ω` from a `k`-linear monoidal category with
+right duals to `FGModuleCat k`; exactness is used only in the reconstruction equivalences. Construct
+them in that generality, with the functoriality of §1.2 for monoidal natural isomorphisms, and prove
+that the coend does not change under the extension of `ω` along `Mat_` and `Karoubi`: the
+coefficients of a summand of a finite biproduct of objects `X` are combinations of coefficients of
+the `X`.
+
+For `n ≥ 1` and `E ∈ GL_n(k)`, let `B(E)` be the algebra with generators `a_ij`, `1 ≤ i, j ≤ n`,
+and relations `E⁻¹ aᵗ E a = I = a E⁻¹ aᵗ E` for the matrix `a = (a_ij)`, with the Hopf structure
+`Δ(a_ij) = Σ_l a_il ⊗ a_lj`, `ε(a_ij) = δ_ij`, `S(a) = E⁻¹ aᵗ E` (Dubois-Violette–Launer; Bichon
+2003, §1 and Proposition 2.1). Its standard comodule is `V = kⁿ` with `e_j ↦ Σ_i e_i ⊗ a_ij`, and
+`β : V ⊗ V → k`, `β(e_i ⊗ e_j) = E_ij`, is a comodule map (Bichon 2003, Proposition 2.2(i)). With
+the coevaluation `1 ↦ Σ_ij (E⁻¹)_ij e_i ⊗ e_j` it is an `ExactPairing V V` in
+`FGComoduleCat k B(E)`, with circle value `δ_E := Σ_ij E_ij (E⁻¹)_ij = tr(Eᵗ E⁻¹)`. TemperleyLieb
+§3.1a (TLCat.lift) gives a `k`-linear strong monoidal functor
+`ω̃_E : TL(k, δ_E) ⥤ FGComoduleCat k B(E)`, `of 1 ↦ V`, cup and cap to this pairing; write
+`ω_E` for its composite with the forgetful functor.
+
+Prove `Coend(ω_E) ≅ B(E)` as Hopf algebras, `[e_i^∨ | e_j] ↦ a_ij`. *Route.* The lift `ω̃_E` and
+`Coend(forget) ≅ B(E)` (§§1.1, 2.2) give a bialgebra map `Coend(ω_E) → B(E)`. Conversely,
+`ω_E(of 1)` is a `Coend(ω_E)`-comodule on which `ω_E(cap)` is a comodule map with matrix `E`, so the
+universal property of `B(E)` (Bichon 2003, Proposition 2.2(ii)) gives a Hopf algebra map
+`B(E) → Coend(ω_E)`. Both are the identity on generators: the `[e_i^∨ | e_j]` generate
+`Coend(ω_E)`, since every object of `TL(k, δ_E)` is a tensor power of `of 1` with identity
+structure maps. Hence `Coend(ω_E)` is presented by the coefficients of the generating object,
+subject to the two matrix relations coming from the cup and the cap, which generate all morphisms
+by the presentation theorem (TemperleyLieb §2.6). This is the nonsymmetric reconstruction of the
+quantum group of the bilinear form `E` from the single self-duality it preserves, with no
+semisimplicity hypothesis.
+
+Comparison with `U_q(sl₂)`. For a field `k` and `q ∈ kˣ`, including `q = ±1`, the functor
+`TL(k, −[2]_q) ⥤ Tilt_q(sl₂)` of QuantumGroupsAtRootsOfUnity §10.2, followed by the forgetful
+functor, is `ω_(E′)` for the matrix `E′ = [[0, −q⁻¹], [1, 0]]` of that section's cap in the basis
+`v₀, v₁ = F v₀` of `Δ(1)` (its cup `v₀ ⊗ v₁ − q v₁ ⊗ v₀` is the coevaluation above, and
+`δ_(E′) = −q⁻¹ − q = −[2]_q`). Reversing the basis, `PᵗE′P = E_q := [[0, 1], [−q⁻¹, 0]]` for
+`P = [[0, 1], [1, 0]]`, and `B(E_q) = O(SL_q(2))` in Kassel's presentation (Bichon 2003, end of §2).
+Since §10.2 extends this functor to a monoidal equivalence `Karoubi (Mat_ TL(k, −[2]_q)) ≌
+Tilt_q(sl₂)` compatible with the fiber functors, prove: the Hopf algebra reconstructed from the
+forgetful functor on `Tilt_q(sl₂)` is `O(SL_q(2))`, for every field and every `q ∈ kˣ`.
+
+*Needs:* §§1.1, 1.2, 2.1–2.3; TemperleyLieb §§2.6, 3.1a, 8.2; QuantumGroupsAtRootsOfUnity §10.2;
+Mathlib `FreeAlgebra`, `RingQuot`, `Mat_`, `Karoubi`. Dubois-Violette–Launer 1990; Bichon 2003,
+§§1–2.
+
+**Checks.**
+
+- `E_q = [[0, 1], [−q⁻¹, 0]]` has `E_q⁻¹ = [[0, −q], [1, 0]]` and `δ_(E_q) = 1 · (−q) + (−q⁻¹) · 1 =
+  −[2]_q`, matching the loop value of QuantumGroupsAtRootsOfUnity §10.2; at `q = 1` this is `−2`
+  and `B(E_1) = O(SL₂)`, the case `δ = −2` of TemperleyLieb Layer 8. For `E = [[0, 1], [1, 0]]`
+  (`q = −1`) the loop value is `+2`.
+- With `a = [[a, b], [c, d]]`, the relation `E_q⁻¹ aᵗ E_q a = I` reads `da − q bc = 1`,
+  `ad − q⁻¹ cb = 1`, `db = q bd`, `ca = q ac`. These are the relations of §2.5's Check with `q`
+  replaced by `q⁻¹`; the two presentations differ by `q ↔ q⁻¹`, which does not change `δ`.
+- `E = I_n`: `B(I_n)` has relations `aᵗ a = I = a aᵗ`, loop value `n`, and abelianization (§2.5)
+  `O(O_n)`. A congruent matrix `PᵗEP` gives a monoidally isomorphic functor (`P` intertwines the two
+  forms), hence an isomorphic coend, matching `B(PᵗEP) ≅ B(E)` (Bichon 2003, Proposition 2.3).
+
 ### Dependencies
 
 Layers 0–1; Tau Ceti `Finite/Monoidal`, `Finite/RightRigid`, `Representation/Tannaka`,
-`HopfIdeal`; Mathlib `Bialgebra`, `HopfAlgebra`, `Ideal.IsHopfIdeal`.
+`HopfIdeal`; Mathlib `Bialgebra`, `HopfAlgebra`, `Ideal.IsHopfIdeal`; TemperleyLieb §§2.6, 3.1a and
+QuantumGroupsAtRootsOfUnity §10.2 for the example of §2.6.
 
 ## Layer 3: braidings and coquasitriangular structures
 
@@ -982,9 +1054,36 @@ Ceti `TauCeti.Comodule.induced` (`Comodule/Induced`).
   `k_α[Γ]`; the resulting monoidal autoequivalence of `Vec_Γ` is the identity on objects, with
   monoidal structure `α⁻¹`, and is isomorphic to the identity exactly when `α` is a coboundary.
 
+### 7.3 Example: comodules over `B(E)` and over `O(SL_q(2))`
+
+For `E ∈ GL_m(k)` and `F ∈ GL_n(k)` let `B(E, F)` be the algebra with generators `z_ij`
+(`1 ≤ i ≤ m`, `1 ≤ j ≤ n`) and relations `F⁻¹ zᵗ E z = I_n`, `z F⁻¹ zᵗ E = I_m`, so that
+`B(E, E) = B(E)` (Bichon 2003, Definition 3.1). With the generalized coend of §2.6, prove that
+`Coend(ω_F, ω_E)`, for the two fiber functors of §2.6 on `TL(k, δ)` with `δ = δ_E = δ_F`, is
+isomorphic to `B(E, F)` by `[e_i^∨ | f_j] ↦ z_ij`, compatibly with the left `B(E)`- and right
+`B(F)`-coactions (the cap relation for `Coend(ω_F, ω_E)` is `zᵗ E z = F`). By §7.1 (whose
+bi-Galois statement uses only the duals of `TL(k, δ)`), it is a `B(E)`-`B(F)`-bi-Galois object as
+soon as it is nonzero; this is Bichon 2003, Proposition 3.3. Bichon proves that `B(E, F) ≠ 0` when
+`tr(Eᵗ E⁻¹) = tr(Fᵗ F⁻¹)` (Proposition 3.4 for `E = E_q`, and the Remark at the end of his §3, proved
+at the end of his §4, in general) by the diamond lemma; this nonvanishing is a target here. With
+§7.2 this gives Bichon's theorem (Bichon 2003, Theorem 1.1, over an algebraically closed field): for
+`E ∈ GL_n(k)`, `n ≥ 2`, and `q ∈ kˣ` with `q² + tr(Eᵗ E⁻¹) q + 1 = 0`, that is `δ_E = −[2]_q`,
+`FGComoduleCat k B(E) ≌ FGComoduleCat k O(SL_q(2))` as monoidal categories. The theorem is
+characteristic-free and makes no cosemisimplicity hypothesis: it holds at roots of unity. The
+equivalence does not preserve dimensions when `n ≠ 2`, so `B(E_q, E)` is then a non-cleft Galois
+object.
+
+*Needs:* §§2.6, 7.1, 7.2. Bichon 2003, Definition 3.1, Propositions 3.3–3.4 and Theorem 1.1.
+
+**Checks.**
+
+- `n = 3`, `E = I₃`, `δ = 3`: `q² + 3q + 1 = 0`, and `B(I₃)`, whose standard comodule has dimension
+  `3`, has comodule category monoidally equivalent to that of `O(SL_q(2))`, whose standard comodule
+  has dimension `2`: a monoidal equivalence that is not compatible with any fiber functors.
+
 ### Dependencies
 
-Layers 2 and 4; MotivesAndAlgebraicCycles §§6.5, 6.6, 6.8.
+Layers 2 and 4; MotivesAndAlgebraicCycles §§6.5, 6.6, 6.8; for §7.3, §2.6 and Bichon 2003.
 
 ## Scope and ownership
 
@@ -1000,7 +1099,10 @@ functors, gradings of monoidal categories, invertible objects and Radford's proj
 group algebras of abelian groups; the dictionary between subcategories, quotient categories,
 sub-bialgebras, Hopf subalgebras and quotient Hopf algebras for arbitrary Hopf algebras over a
 field, finite generation and the pro-finite structure; bi-Galois objects of pairs of fiber
-functors, Ulbrich's theorem and Schauenburg's monoidal Morita theory. It also owns the comodule API
+functors, Ulbrich's theorem and Schauenburg's monoidal Morita theory; the coend for monoidal
+functors from non-abelian rigid categories, the Hopf algebras `B(E)` and `B(E, F)` as coends of
+Temperley–Lieb fiber functors, the identification of the Hopf algebra reconstructed from tilting
+modules for `U_q(sl₂)` with `O(SL_q(2))`, and Bichon's monoidal equivalences. It also owns the comodule API
 of Layer 0 not yet in Tau Ceti, except what TemperleyLieb §8.2 owns (below).
 
 It does not own:
@@ -1026,6 +1128,9 @@ It does not own:
 - **Monoidal forgetful functor and monoidal corestriction.** TemperleyLieb §8.2 owns the strong
   monoidal structure on `forget₂ (FGComoduleCat R H) (ModuleCat R)` and on
   `TauCeti.FGComoduleCat.corestrict` along bialgebra maps, for every bialgebra; §0.1 here uses them.
+- **Temperley–Lieb categories and tilting modules.** TemperleyLieb owns `TL(k, δ)`, its
+  presentation and its universal property; QuantumGroupsAtRootsOfUnity owns `Tilt_q(sl₂)` and its
+  equivalence with the Karoubi envelope of `TL(k, −[2]_q)`. §§2.6 and 7.3 consume them.
 - **Fusion data.** PivotalSpherical §8.1 owns `VecTwisted` (`Vec^ω_G`), and
   PresentationsOfMonoidalCategories owns presentations of semisimple monoidal categories by
   F-symbols.
@@ -1134,6 +1239,18 @@ Mathlib at the pin of this repository's Lake manifest.
   `f : H →ₐc[R] H'`, the strong monoidal structure with identity structure maps on
   `TauCeti.FGComoduleCat.corestrict f`, compatible with the forgetful functors and with composition.
   Used in §0.1 and from there in Layers 2, 5 and 6 at `R = k`.
+- §2.6: the presentation theorem (the Temperley–Lieb category is generated as a monoidal category by
+  the cup and the cap, subject to the snake and circle relations); §3.1a: TLCat.lift, the `R`-linear
+  strong monoidal functor `TL(R, δ) ⥤ C` determined by a self-duality `ExactPairing V V` with
+  circle value `δ`. Used in §§2.6 and 7.3.
+
+### From QuantumGroupsAtRootsOfUnity
+
+- §10.2: for every field `k` and every `q ∈ kˣ`, including `q = ±1`, the `k`-linear monoidal
+  functor `TL(k, −[2]_q) ⥤ Tilt_q(sl₂)` sending the generator to `Δ(1)` (basis `v₀`, `v₁ = F v₀`),
+  the cup to `1 ↦ v₀ ⊗ v₁ − q v₁ ⊗ v₀` and the cap to the functional with `v₀ ⊗ v₁ ↦ −q⁻¹`,
+  `v₁ ⊗ v₀ ↦ 1`, and its extension to a monoidal equivalence
+  `Karoubi (Mat_ TL(k, −[2]_q)) ≌ Tilt_q(sl₂)`. Used in §2.6.
 
 ### From PivotalSpherical and PresentationsOfMonoidalCategories
 
@@ -1163,5 +1280,10 @@ Mathlib at the pin of this repository's Lake manifest.
 - [Kas] C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Springer (1995). §VIII.5.
 - [Maj] S. Majid, *Foundations of Quantum Group Theory*, Cambridge University Press (1995). §2.2.
 - [KS] A. Klimyk, K. Schmüdgen, *Quantum Groups and Their Representations*, Springer (1997). §4.1.
+- [DVL] M. Dubois-Violette, G. Launer, *The quantum group of a non-degenerate bilinear form*,
+  Physics Letters B 245 (1990), 175–177.
+- [Bic] J. Bichon, *The representation category of the quantum group of a non-degenerate bilinear
+  form*, Communications in Algebra 31 (2003), 4831–4851, arXiv:math/0111114. §§1–2 (Theorem 1.1,
+  Propositions 2.1–2.3, the matrix `E_q`), Definition 3.1, Propositions 3.3–3.4, the Remark ending §3.
 - [BB] F. Bien, A. Borel, *Sous-groupes épimorphiques de groupes linéaires algébriques I*, Comptes
   Rendus de l'Académie des Sciences Paris 315 (1992), 649–653.
