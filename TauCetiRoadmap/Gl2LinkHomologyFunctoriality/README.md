@@ -881,9 +881,10 @@ Prove that for every link cobordism `Σ` between diagrams `D₀`, `D₁`,
 `Φ_D₁ ∘ Kh_gl2(Σ; R) = ± Kh(Σ; R) ∘ Φ_D₀`, where `Kh(Σ; R)` is any representative of the projective
 cobordism map of KhovanovHomology §7.8. Deduce that the gl(2) maps transported through `Φ` give a
 sign-coherent choice of Khovanov's cobordism maps, an honest functor lifting the projective one, and
-that in characteristic `2` the two agree. Compare with the twisted Khovanov theories of Vogel and of
-Ehrig–Stroppel–Tubbenhauer and with Clark–Morrison–Walker and Caprau only by citation: their theories
-are not constructed here.
+that in characteristic `2` the two agree. The other sign-fixed theories, of Clark–Morrison–Walker
+(their Theorems 1.1 and 1.2, with disorientations), Caprau (her Theorem 3, with singular cobordisms)
+and Vogel (his Theorems A and B, Khovanov functors of a given weight), are cited for comparison
+only and not constructed here.
 
 *Needs:* §§6.2, 7.2; KhovanovHomology §7.8.
 
@@ -1001,7 +1002,10 @@ roadmap).
   monoidality of §§8.1–8.3.
 - The AnnularKhovanovHomology roadmap consumes the complexes, homotopy canopolis and
   Gaussian elimination of §§1.2–1.3, the labelled tangle diagrams of §2.1 and the local
-  Reidemeister equivalences of §3.1.
+  Reidemeister equivalences of §3.1. Its reflection of the Bar-Natan 2-category (its §5.2) is the
+  view from behind of §1.5 on foams whose facets are all `1`-labelled, where the twisted mirror
+  carries no sign, and its reflected tangle diagrams are those of §2.4 with all labels `1`; it needs
+  no isomorphisms `θ_D`, because its differentials are saddles rather than zip and unzip foams.
 
 **Owned elsewhere and consumed.** Foams owns the gl(N) foam evaluation, state modules, the circle
 algebras with their Frobenius structure and coefficient change, the monoidal 2-categories and their
@@ -1078,9 +1082,6 @@ diffeomorphism groups, isotopy extension, braid closures and the Wirtinger prese
 - [Jacobsson, *An invariant of link cobordisms from Khovanov homology*, Algebr. Geom. Topol. 4 (2004), arXiv:math/0206303][jac].
 - [Mackaay–Stošić–Vaz, *sl(N)-link homology (N ≥ 4) using foams and the Kapustin–Li formula*, Geom. Topol. 13 (2009), arXiv:0708.2228][msv].
 - [Queffelec–Rose, *The sl_n foam 2-category*, Adv. Math. 302 (2016), arXiv:1405.5920v1][qr]; cited in the arXiv numbering.
-- [Bar-Natan–Morrison, *The Karoubi envelope and Lee's degeneration of Khovanov homology*, Algebr. Geom. Topol. 6 (2006), arXiv:math/0606542][bnm].
-- [Lee, *An endomorphism of the Khovanov invariant*, Adv. Math. 197 (2005), arXiv:math/0210213][lee].
-- [Carter–Saito, *Knotted surfaces and their diagrams*, AMS Math. Surveys and Monographs 55 (1998)][cs].
 - [Robert–Wagner, *A closed formula for the evaluation of foams*, Quantum Topol. 11 (2020), arXiv:1702.04140v3][rw].
 - Bondal–Kapranov, *Enhanced triangulated categories*, Math. USSR Sb. 70 (1991), 93–107.
 - [Keller, *Deriving DG categories*, Ann. Sci. ÉNS 27 (1994), 63–102][kel].
@@ -1097,8 +1098,5 @@ diffeomorphism groups, isotopy extension, braid closures and the Wirtinger prese
 [jac]: https://arxiv.org/abs/math/0206303
 [msv]: https://arxiv.org/abs/0708.2228
 [qr]: https://arxiv.org/abs/1405.5920v1
-[bnm]: https://arxiv.org/abs/math/0606542
-[lee]: https://arxiv.org/abs/math/0210213
-[cs]: https://bookstore.ams.org/surv-55
 [rw]: https://arxiv.org/abs/1702.04140v3
 [kel]: http://www.numdam.org/item/ASENS_1994_4_27_1_63_0/

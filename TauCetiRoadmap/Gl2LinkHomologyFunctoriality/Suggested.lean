@@ -21,7 +21,7 @@ stated in their place.
   the DG vocabulary exists in Tau Ceti, but the disk categories (Foams, Layer 7) do not.
 * The tangle complexes, Reidemeister equivalences and the movie functor (Layers 2–6) need the
   gl(N) foam disk categories and monoidal 2-category of the Foams roadmap (its Layers 4 and 7),
-  which are not yet in Tau Ceti, together with the bounded homotopy categories of their additive
+  which are not in Tau Ceti at the pin, together with the bounded homotopy categories of their additive
   envelopes constructed in Layer 1.
 * The comparison with ordinary Khovanov homology (Layer 7) additionally needs the formal
   complexes of diagrams with boundary of KhovanovHomology §3.6 and the equivalence of Bar-Natan
