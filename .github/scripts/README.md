@@ -82,6 +82,24 @@ because the progress tooling identifies the specification a coverage assessment
 was made against by a hash of the README (`readme_sha`); a README edit that only
 changed the topic would mark that assessment as out of date.
 
+## `roadmap_ids.py`
+
+A roadmap's id is the `id` of its `metadata.toml`, or else its directory's name,
+and it stays the same when the roadmap is archived to `Completed/`. Ids are
+unique across `TauCetiRoadmap/` and `Completed/`, so a new roadmap cannot take
+the id of an archived one. The module resolves a reference to a roadmap (an id,
+a directory name, or a path such as `Completed/IntegralLattices`) to the one
+roadmap it names, and reports a bare word that names two roadmaps, such as an
+active roadmap's id that is also an archived roadmap's directory name, as
+ambiguous. `gen_goals.py` resolves the roots of goal files with it.
+
+- `python3 .github/scripts/roadmap_ids.py` exits non-zero, listing every
+  problem, if two roadmaps share an id or an `id` is not a letter followed by
+  letters and digits.
+
+It runs in the `build` job of [`ci.yml`](../workflows/ci.yml), after
+`test_roadmap_ids.py`.
+
 ## `gen_umbrella.py`
 
 An umbrella `umbrellas/NAME.toml` names the roadmap areas that one goal needs; the
