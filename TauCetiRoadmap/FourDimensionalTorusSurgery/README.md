@@ -174,7 +174,7 @@ Define `meridianVec = e₀`, the subgroup `meridianStabilizer ≤ GL₃(ℤ)` of
 - `(2, 3, 0)` is primitive and is the first column of `[[2, 1, 0], [3, 2, 0], [0, 0, 1]] ∈ SL₃(ℤ)`;
   `(2, 4, 0)` is not primitive and names no slope.
 - `diag(−1, 1, 1) ∈ meridianStabilizer` has determinant `−1`, so `SL₃(ℤ)` already realizes every
-  slope and orientation can always be arranged (Layer 2.4).
+  slope and orientation can always be arranged (§2.2).
 
 ### 0.3 Cones and their extension over the core
 
@@ -231,8 +231,9 @@ compact; the relation `Rel Φ g` identifying the cap point `(r e(θ), y)`, `r > 
   (`Regluing.lift`, `Regluing.hom_ext`).
 - **Compactness and connectedness.** The regluing is compact when `X` is: it is the union of the
   images of the compact sets `X ∖ Φ(ball 0 1 × F)` and `closedBall 0 1 × F`. It is connected when
-  `X` and `F` are connected and `dim X ≥ 3` (removing a closed codimension-two submanifold does not
-  disconnect a connected manifold), and second countable when `X` and `F` are.
+  `X` is a connected manifold (removing a closed submanifold of codimension two does not
+  disconnect it, and every component of the cap meets the punctured tube), and second countable
+  when `X` and `F` are.
 - **Trivial regluing.** `Regluing Φ id ≃ₜ X` by `inl x ↦ x`, `inr c ↦ Φ c`
   (`Regluing.homeomorphOfId`).
 
@@ -428,7 +429,7 @@ change of framing acts on slopes by `s ↦ B s`. In particular:
   sending `p μ + q α + r β` to `(p + c₁q + c₂r) μ + q α + r β`;
 - reversing the orientation of the normal disc acts by `diag(−1, 1, 1)`.
 
-Hence the multiplicity `|p|` of a slope depends on the normal framing, while the class
+Hence the multiplicity `|p|` of a slope can change with the normal framing, while the class
 `±(q, r) ∈ ℤ²` of the slope in `H₁(T)`, and whether the slope is `μ`, do not.
 
 *Needs:* §§1.4, 2.1.
