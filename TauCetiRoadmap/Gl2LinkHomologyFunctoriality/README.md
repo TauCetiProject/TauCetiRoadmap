@@ -45,9 +45,11 @@ the ordinary Khovanov complexes it is compared with, the category of collared li
 its movie presentation theorem. [DiagrammaticCoherence](../DiagrammaticCoherence/README.md)
 supplies geometric tangles, their generic one-parameter families and the pinned crossing
 convention, and [GeometricTopology](../GeometricTopology/README.md) collars, tubular
-neighbourhoods and isotopy extension. The functor built here is the input of the sibling
-SkeinLasagnaModules roadmap, and its `T`-family is the coefficient system of the sibling
-EquivariantKhovanovHomology roadmap.
+neighbourhoods and isotopy extension. The functor built here is the input of the
+SkeinLasagnaModules roadmap (open PR 3777), and its complexes and Gaussian elimination are used by
+the AnnularKhovanovHomology roadmap (open PR 3778). Its `T`-family is the sign-fixed gl(2) form of
+the graded Lee theory `F[t]`, `h = 0`, of the EquivariantKhovanovHomology roadmap (open PR 3774),
+which owns Lee's theorem and Rasmussen's invariant.
 
 Layer 0 fixes the coefficients and the gl(2) foam input; Layer 1 builds complexes over the foam
 disk categories. Layer 2 defines the tangle complexes and Layer 3 proves Reidemeister invariance.
@@ -665,11 +667,22 @@ functor on links in abstract 3-balls and 3-spheres with the sweep-around move (L
 
 Outside this roadmap: gl(N) for `N ≥ 3`, colored theories with labels above `2`, and knotted webs and
 foams embedded in four-space; homotopy-coherent refinements of the functor; Lee homology of links,
-its spectral sequence and the Rasmussen invariant (the sibling EquivariantKhovanovHomology roadmap,
-which consumes the `T`-family functor of §6.2); arc algebras and tangle bimodules (the sibling
-KhovanovArcAlgebras roadmap); annular theories (the sibling AnnularKhovanovHomology roadmap); and
-skein lasagna modules (the sibling SkeinLasagnaModules roadmap, which consumes §8.3 and the
-monoidality of §§6.2 and 8.3).
+its spectral sequence and the Rasmussen invariant (the EquivariantKhovanovHomology roadmap, open
+PR 3774, built on KhovanovHomology's formal complexes, which cites Layers 5, 6 and 8 here only for
+the boundary of its projective functor); arc algebras and tangle bimodules (the KhovanovArcAlgebras
+roadmap, open PR 3776); annular theories (the AnnularKhovanovHomology roadmap, open PR 3778); and
+skein lasagna modules (the SkeinLasagnaModules roadmap, open PR 3777).
+
+**Downstream consumers.**
+
+- The SkeinLasagnaModules roadmap (open PR 3777) consumes the circle algebras of §0.2 (with the
+  `T`-family of §0.1), the simple resolutions of §4.3, the functor, `T`-family and monoidality of
+  §6.2, the closed-surface values of §6.3, the comparison with Khovanov homology of §§7.1–7.3, and
+  the functor on links in abstract 3-balls and 3-spheres with the sweep-around move and the
+  monoidality of §§8.1–8.3.
+- The AnnularKhovanovHomology roadmap (open PR 3778) consumes the complexes, homotopy canopolis and
+  Gaussian elimination of §§1.2–1.3, the labelled tangle diagrams of §2.1 and the local
+  Reidemeister equivalences of §3.1.
 
 **Owned elsewhere and consumed.** Foams owns the gl(N) foam evaluation, state modules, the monoidal
 2-categories and their duality, the compiler and the canopolis, the Bar-Natan categories and KH4.
