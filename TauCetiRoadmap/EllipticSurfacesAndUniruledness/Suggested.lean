@@ -235,7 +235,7 @@ def IsUniruled (X : Scheme.{u}) [X.Over (Spec (.of k))] : Prop :=
 
 /-- `X` is **separably uniruled** over `k`: as in `IsUniruled`, with a representative whose
 underlying morphism is moreover smooth, equivalently whose function-field extension is
-separable (README §2.1; Kollár, Definition IV.1.1 and Proposition IV.1.3). -/
+separable (README §2.1; Kollár, Definition IV.1.1). -/
 def IsSeparablyUniruled (X : Scheme.{u}) [X.Over (Spec (.of k))] : Prop :=
   ∃ (Y : Scheme.{u}) (_ : Y.Over (Spec (.of k))),
     IsIntegral Y ∧ LocallyOfFiniteType (Y ↘ Spec (.of k)) ∧

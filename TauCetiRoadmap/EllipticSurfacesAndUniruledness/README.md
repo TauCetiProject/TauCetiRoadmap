@@ -111,8 +111,8 @@ NeronModelsAndSemistableAbelianVarietiesPartII §2.1 and are specified in this R
 4. **Invariants.** All dimensions are over k of Tau Ceti's `Scheme.Modules.Cohomology`:
    P_m = h⁰(ω^(⊗m)) for m ≥ 0 (so P_0 = 1) and h^(p,0) = h⁰(Ω^p). For a surface S, p_g = P_1,
    q = h¹(O_S), h^(1,0) = h⁰(Ω¹_S), and χ(O_S) = h⁰(O) − h¹(O) + h²(O), Tau Ceti's
-   `Scheme.Modules.eulerCharBelow k S O_S 3`. The letter q always means h¹(O_S), as in Hartshorne
-   V.1 and Bombieri–Mumford. In positive characteristic h^(1,0) and q are distinct invariants and
+   `Scheme.Modules.eulerCharBelow k S O_S 3`. The letter q always means h¹(O_S), as in Hartshorne,
+   Remark III.7.12.3, and Bombieri–Mumford. In positive characteristic h^(1,0) and q are distinct invariants and
    no relation between them is asserted; in characteristic zero they agree (§0.3).
 5. **Birational maps.** Rational and partial maps are Mathlib's `Scheme.RationalMap` and
    `Scheme.PartialMap`; dominance is `RationalMap.IsDominant`. A birational map over k between
@@ -313,7 +313,8 @@ Let X be a smooth integral scheme of finite type over k, Z proper over k, and φ
 rational map over k. Prove that φ is defined on an open U ⊆ X whose complement has codimension at
 least two: the local ring of X at each codimension-one point is a discrete valuation ring and Z is
 proper (Mathlib's valuative criterion `UniversallyClosed.eq_valuativeCriterion`; Hartshorne,
-Lemma V.5.1 for surfaces, and the proof of Theorem II.8.19 in every dimension). Prove that
+Lemma V.5.1 for birational maps from normal projective varieties, and the proof of Theorem II.8.19
+in every dimension). Prove that
 restriction H⁰(X, F) → H⁰(U, F) is an isomorphism for every locally free F on X
 (SchemeAndStackFoundations §0.6 `reflexive_extension_of_depth`, since a regular local ring of
 dimension at least two has depth at least two).
@@ -700,7 +701,8 @@ Weierstrass data on C:
 
 - (Surface to data.) For a Jacobian elliptic surface (f, O) with fundamental line bundle 𝕃,
   Eₙ := f_*O_S(nO) is locally free of rank n for n ≥ 1, E₁ = O_C, and Eₙ₊₁/Eₙ ≅ 𝕃^(⊗−(n+1))
-  (Cossec–Dolgachev–Liedtke, Lemma 4.4.1, whose L is our 𝕃⁻¹). Locally on C, sections x, y of
+  (Cossec–Dolgachev–Liedtke, Lemma 4.4.1, whose L is our 𝕃⁻¹ and whose part 5 prints the
+  exponent of the quotient as n where the computation gives n + 1; Miranda, Lemma II.4.2). Locally on C, sections x, y of
   E₂ ⊗ 𝕃² and E₃ ⊗ 𝕃³ lifting the unit sections of the quotients satisfy a Weierstrass equation
   with coefficients local sections of 𝕃^(⊗i), the lifts are unique up to x ↦ x + r and
   y ↦ y + sx + t, and the local equations form Weierstrass data in the sense of Convention 9,
@@ -792,7 +794,7 @@ assigns its `ReductionSymbol`, and NeronModelsAndSemistableAbelianVarietiesPartI
 the algorithm's symbol with the geometric fibre type, in every residue characteristic. When
 char k > 0, NeronModelsAndSemistableAbelianVarieties §5.3e gives v(Δ_min) = f(E) + m − 1 with
 f(E) = ε(E) + δ(E) (§5.3a there) and m the number of geometric components (§5.3b there), so
-v(Δ_min) = (m − 1 + ε) + δ = e(F_p) + δ_p by Convention 11 (Ogg 1967; T. Saito 1988, Theorem 1).
+v(Δ_min) = (m − 1 + ε) + δ = e(F_p) + δ_p by Convention 11 (Ogg 1967; T. Saito 1988).
 When char k = 0, or more generally when char k ≥ 5, v(Δ) = e(symbol) for every symbol by Silverman,
 *Advanced Topics*, IV.9, Table 4.1.
 
@@ -1138,8 +1140,9 @@ field of characteristic zero is smooth on a dense open subset of the source.
   §§3.2–3.3); (4.4.32) and Corollary 4.4.10, pp. 411–412 (Ogg's formula and deg Δ = e(J); §3.5).
 - Robin Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977. Theorem II.8.19 and
   Exercise II.8.8 (birational invariance of p_g, of the plurigenera and of h^(p,0); §§1.1–1.2),
-  §III.10 (generic smoothness; §2.2), Lemma V.5.1 (rational maps from surfaces; §1.1), Chapter V
-  §1 (q, p_g, χ; Convention 4).
+  §III.10 (generic smoothness; §2.2), Lemma V.5.1 (the fundamental points of a birational map from a
+  normal projective variety have codimension at least two; §1.1), Remark III.7.12.3 (q = h¹(O_S)
+  for a surface; Convention 4).
 - Steven L. Kleiman, *The Picard scheme*, in Fundamental Algebraic Geometry, Mathematical Surveys
   and Monographs 123, AMS, 2005; [arXiv:math/0504020v1](https://arxiv.org/abs/math/0504020v1).
   Theorem 5.4, p. 37 (Pic⁰ projective for normal X), Theorem 5.11, p. 42 (T₀Pic = H¹(O)),
@@ -1157,12 +1160,12 @@ field of characteristic zero is smooth on a dense open subset of the source.
 - Rick Miranda, *The Basic Theory of Elliptic Surfaces*, Dottorato di Ricerca in Matematica, ETS
   Editrice, Pisa, 1989. Lectures II–IV (Weierstrass fibrations and data, the fundamental line
   bundle, the canonical bundle formula, singular fibres and the j-map, in characteristic zero;
-  Conventions 8 and 10, §§3.1, 3.3, 3.6).
+  Conventions 8 and 10, §§3.1, 3.3, 3.6); Lemma II.4.2 (f_*O(nO)/f_*O((n − 1)O) ≅ 𝕃^(⊗−n); §3.3),
+  Table IV.3.1 (pole order of J at Iₙ and Iₙ*; §3.6).
 - Andrew P. Ogg, *Elliptic curves and wild ramification*, American Journal of Mathematics 89
   (1967), 1–21 (v(Δ) = f + m − 1; §3.5).
 - Takeshi Saito, *Conductor, discriminant, and the Noether formula of arithmetic surfaces*, Duke
-  Mathematical Journal 57 (1988), 151–173. Theorem 1 (Ogg's formula in every residue
-  characteristic; §3.5).
+  Mathematical Journal 57 (1988), 151–173 (Ogg's formula in every residue characteristic; §3.5).
 - Joseph H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd edition, GTM 106, Springer, 2009.
   Proposition VII.5.5 (potential good reduction iff j is integral; §3.6).
 - Joseph H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, Springer,
