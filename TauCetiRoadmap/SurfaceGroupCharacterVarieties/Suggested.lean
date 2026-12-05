@@ -28,8 +28,12 @@ Headline theorems stated here:
 * the `SL₂` trace identities over every commutative ring: `tr A⁻¹ = (det A)⁻¹ tr A` in `GL₂`, the
   trace of the surface-group commutator, the three-generator Fricke relation, `Aⁿ` and `tr Aⁿ`
   through Mathlib's Chebyshev polynomials `S`, `C` and `T`, the trace polynomials of words
-  (Fricke–Vogt, Horowitz), the adjoint trace on `𝔰𝔩₂` and the squared trace on `PGL₂`, and the
-  double-twist identities (Layer 0); the Fricke identity itself is Tau Ceti's
+  (Fricke–Vogt, Horowitz), the adjoint trace on `𝔰𝔩₂` and the squared trace on `PGL₂`, the
+  double-twist identities, and commutator traces in centralizers (Layer 0); the `n = 2` cases of
+  the general theory (the trace of the adjoint action on `M₂`, the centralizer of a matrix with
+  invertible discriminant) are SchurWeyl's and are not restated, and the presentation of the
+  invariants of triples (Layer 0.3) needs the generic triple, a SchurWeyl carrier, and is not
+  stated; the Fricke identity itself is Tau Ceti's
   `Matrix.SpecialLinearGroup.trace_commutatorElement_fin_two`, and Cayley–Hamilton
   `A + A⁻¹ = tr A · 1` in `SL₂` with its consequences `tr A⁻¹ = tr A` and
   `tr(AB) + tr(A⁻¹B) = tr A tr B` are immediate from Tau Ceti's
@@ -185,13 +189,6 @@ def conjLinear (A : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R →ₗ[R] Matrix (F
   LinearMap.mulLeft R (A : Matrix (Fin 2) (Fin 2) R) ∘ₗ
     LinearMap.mulRight R ((A⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R)
 
-/-- Layer 0.6: the trace of conjugation by `A` on `M₂(R)` is `tr A · tr A⁻¹`. -/
-theorem trace_conjLinear (A : GL (Fin 2) R) :
-    LinearMap.trace R _ (conjLinear A) =
-      (A : Matrix (Fin 2) (Fin 2) R).trace *
-        ((A⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).trace := by
-  sorry
-
 /-- **The adjoint trace** (Layer 0.6): conjugation by `A ∈ GL₂(R)` preserves
 `𝔰𝔩₂(R) = ker tr`, and its trace there is `tr(A)² (det A)⁻¹ − 1`. -/
 theorem exists_trace_conjLinear_sl (A : GL (Fin 2) R) :
@@ -209,6 +206,16 @@ theorem exists_squaredTrace_PGL :
     ∃ τ : PGL(2, R) → R, ∀ A : GL (Fin 2) R,
       τ (Matrix.ProjGenLinGroup.mk A) =
         (A : Matrix (Fin 2) (Fin 2) R).trace ^ 2 * ((Matrix.GeneralLinearGroup.det A)⁻¹ : Rˣ) := by
+  sorry
+
+/-- **Commutator traces in a centralizer** (Layer 0.8): for `a, g, l ∈ SL₂(R)` with
+`l = α + β g`, `tr⁅a, l⁆ = 2 + β² (x² + y² + c² − c x y − 4)`, where `x = tr a`, `y = tr(a g)` and
+`c = tr g`. When `tr(g)² − 4` is a unit, every `l` commuting with `g` has this form (SchurWeyl
+§10.11). -/
+theorem trSL_commutatorElement_of_eq_add_smul (a g l : SL(2, R)) (α β : R)
+    (h : (l : Matrix (Fin 2) (Fin 2) R) = α • 1 + β • (g : Matrix (Fin 2) (Fin 2) R)) :
+    trSL ⁅a, l⁆ = 2 + β ^ 2 * (trSL a ^ 2 + trSL (a * g) ^ 2 + trSL g ^ 2 -
+      trSL g * trSL a * trSL (a * g) - 4) := by
   sorry
 
 /-- The double-twist element `W_k`: with `m = ⌊k/2⌋` (Lean's `k / 2`), `(v u⁻¹)ᵐ (v⁻¹ u)ᵐ` for even

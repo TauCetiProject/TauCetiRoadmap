@@ -42,18 +42,24 @@ by conjugation. Finally, `Out(Γ)` acts on `𝒳(Γ, G^ℝ)` by homeomorphisms, 
 group of a closed oriented surface with `n` punctures so does its mapping class group, through
 `Ψ_x`.
 
-Computations in `SL₂` coordinates rest on the trace identities of Layer 0, proved over every
-commutative ring. For `A, B, C ∈ SL₂(R)`: `tr A⁻¹ = tr A` and `tr(AB) + tr(A⁻¹B) = tr A · tr B`;
+Computations in `SL₂` coordinates rest on Layer 0: the rank-two case of the invariant theory of
+tuples of matrices, whose general form (Procesi, Razmyslov, Donkin, Zubkov, trace polynomials of
+words in `SL_n`, centralizers) is SchurWeyl Layer 10, made explicit over every commutative ring. For `A, B, C ∈ SL₂(R)`: `tr A⁻¹ = tr A` and `tr(AB) + tr(A⁻¹B) = tr A · tr B`;
 Tau Ceti's Fricke identity `tr⁅A, B⁆ = κ(tr A, tr B, tr AB)` with
 `κ(x, y, z) = x² + y² + z² − x y z − 2`, and `tr⁅A, B⁆ − 2 = −det(AB − BA)`; `tr ABC` and `tr ACB`
 are the two roots of an explicit monic quadratic over the traces of `A, B, C` and of their pairwise
-products; `Aⁿ = S_{n−1}(tr A) A − S_{n−2}(tr A) · 1` for all `n ∈ ℤ`, with Mathlib's rescaled
+products, and in characteristic zero this Fricke–Klein relation generates all relations among the
+seven traces of a triple; `Aⁿ = S_{n−1}(tr A) A − S_{n−2}(tr A) · 1` for all `n ∈ ℤ`, with Mathlib's rescaled
 Chebyshev polynomials `S_n(2 cos θ) sin θ = sin (n + 1)θ`, so `tr Aⁿ = C_n(tr A)`, which is
 `2 T_n(tr A / 2)` when `2` is a unit. The trace of every word in two elements of `SL₂(R)` is a unique
 integer polynomial in `tr A`, `tr B`, `tr AB`, and in `n` elements an integer polynomial in the
-traces of the products of distinct generators in increasing order, of which the products of at most
-three generate once `2` is inverted (Fricke–Vogt, Horowitz). The trace of `X ↦ A X A⁻¹` on `𝔰𝔩₂` is
-`tr A · tr A⁻¹ − 1 = tr(A)²/det A − 1`, a function of the class of `A` in `PGL₂(R)`. Finally, for
+traces of the products of distinct generators in increasing order (Fricke–Vogt, Horowitz); `2^k`
+times it is an integer polynomial in the products of at most three generators, which therefore
+generate over every ring in which `2` is invertible. The trace of `X ↦ A X A⁻¹` on `𝔰𝔩₂` is
+`tr A · tr A⁻¹ − 1 = tr(A)²/det A − 1`, a function of the class of `A` in `PGL₂(R)`. If `g ∈ SL₂(R)`
+has `tr(g)² − 4 ∈ Rˣ`, its centralizer is `(R + R g) ∩ SL₂(R)`, and for `a ∈ SL₂(R)` and
+`λ = α + β g` in it, `tr⁅a, λ⁆ = 2 + β² (x² + y² + c² − c x y − 4)` with `x = tr a`, `y = tr(a g)`,
+`c = tr g`. Finally, for
 `u, v ∈ SL₂(R)` with `tr u = tr v = c`, `t = tr(u v⁻¹)` and `w = (v u⁻¹)² (v⁻¹ u)²`,
 `tr w = 2 + t² (t − 2)(t + 2 − c²)` and `w u − v w = (1 − t (t − 1)(t + 2 − c²)) (u − v)`, the case
 `k = 4` of the coordinate-free form of Riley's equation for the double twist knots `J(k, 2n)` that
@@ -65,9 +71,11 @@ class groups, whose action on finite coverings it recovers through `Ψ_x`. Conne
 come from Tau Ceti's library of affine groups, and quotients by them from
 ArithmeticGaloisRepresentations and LanglandsParameterStacks. GeometricTopologyPartII uses the
 representation scheme and the complex comparison for Culler–Shalen theory, and with
-TanglesLongKnotsAndSatellites the trace identities of Layer 0.
+TanglesLongKnotsAndSatellites the trace identities of Layer 0, whose general form, the invariant
+theory of tuples of matrices, is SchurWeyl Layer 10.
 
-Layer 0 proves the `SL₂` trace identities. Layers 1–3 treat conjugacy classes and outer automorphisms, isotopy classes and punctures, and
+Layer 0 proves the `SL₂` trace identities, as corollaries of SchurWeyl Layer 10 at `n = 2` where
+they are specializations and by explicit computation where they are genuinely rank two. Layers 1–3 treat conjugacy classes and outer automorphisms, isotopy classes and punctures, and
 `Ψ_x`. Layers 4–6 build the representation scheme, real reductive groups with the Kempf–Ness
 theorem, and reductive representations. The two halves are independent, and Layer 7 uses both;
 Layer 0 is independent of all of them and is used in §7.5.
@@ -77,9 +85,11 @@ module docstring names the others and what each lacks.
 ## How to read the build
 
 Layer 0 is matrix algebra over a commutative ring: the trace identities of `SL₂` and `GL₂`, the
-three-generator Fricke relation, powers through Chebyshev polynomials, trace polynomials of words,
-the adjoint and squared traces, and the double-twist identities; it uses no other layer, and §7.5
-and the knot-theoretic consumers use it. Layer 1 is pure group theory: inner automorphisms and the transport of TeichmullerGeometry's
+three-generator Fricke relation and the presentation of the invariants of triples, powers through
+Chebyshev polynomials, trace polynomials of words, the adjoint and squared traces, the double-twist
+identities, and centralizers with their commutator traces; it uses no other layer, takes the
+general theory of SchurWeyl Layer 10 at `n = 2`, and §7.5 and the knot-theoretic consumers use
+it. Layer 1 is pure group theory: inner automorphisms and the transport of TeichmullerGeometry's
 `Out(Γ)` along isomorphisms, conjugacy classes of homomorphisms, and the outer action on them. Layer
 2 completes the punctured-surface mapping class group of MordellLawrenceVenkatesh: the group of
 isotopy classes for any space, punctures versus marked points, the permutation map that defines
@@ -219,11 +229,19 @@ item by item.
 ## Layer 0: SL₂ trace identities
 
 This layer is matrix algebra over an arbitrary commutative ring `R`: identities between traces of
-words in elements of `SL₂(R)` and `GL₂(R)`, proved once here so that the character-variety
+words in elements of `SL₂(R)` and `GL₂(R)`, stated once here so that the character-variety
 computations of §7.5 and of the knot-theoretic consumers (GeometricTopologyPartII §§2.1, 7.2;
-TanglesLongKnotsAndSatellites §6.4) cite one source. Nothing in this layer uses Layers 1–7, and
-nothing divides by `2` unless stated: every identity is an identity in `ℤ[entries]` and so holds
-over every commutative ring, `𝔽₂` included. Traces and Chebyshev polynomials follow the Conventions.
+TanglesLongKnotsAndSatellites §6.4) cite one source. The general theory is SchurWeyl Layer 10:
+Cayley–Hamilton and its multilinear form (§10.9), generation of the invariants of matrix tuples by
+traces in characteristic zero (§§10.3–10.6) with Razmyslov's and Sibirskii's degree bounds
+(§10.7), Donkin's theorem over every ring (§§10.8, 10.10), trace polynomials of words in `SL_n`
+(§10.9) and centralizers and the adjoint trace (§10.11). Where an item below is the case `n = 2`
+of one of these, it is stated as a corollary and cited; what is proved here is genuinely rank
+two: explicit polynomials (Fricke–Vogt, the Fricke–Klein relation for triples, Horowitz's
+reduction, Chebyshev powers, the double-twist identities, commutator traces in centralizers).
+Nothing in this layer uses Layers 1–7, and nothing divides by `2` unless stated: every identity is
+an identity in `ℤ[entries]` and so holds over every commutative ring, `𝔽₂` included. Traces and
+Chebyshev polynomials follow the Conventions.
 
 ### 0.1 Cayley–Hamilton and the basic trace identities
 
@@ -238,6 +256,8 @@ classical (Goldman2009, §2.2, equations (2.2.1)–(2.2.5) and Theorem 2.2.1; Vo
 formula (2)). `A + A⁻¹ = tr A · 1`, `tr A⁻¹ = tr A` and `tr(AB) + tr(A⁻¹B) = tr A · tr B` are
 immediate from Tau Ceti's `Matrix.adjugate_fin_two_eq_trace_smul_one_sub` and Mathlib's
 `Matrix.SpecialLinearGroup.coe_inv`; `Suggested.lean` states the `GL₂` form, as `trace_inv_GL`.
+They are the case `n = 2` of SchurWeyl §10.9 item 1, whose multilinear form (§10.9 item 2) at
+`n = 2` is `AB + BA = tr B · A + tr A · B + (tr AB − tr A tr B) · 1` for all `A, B ∈ M₂(R)`.
 
 *Proof sketch.* For `A ∈ SL₂(R)`, `A⁻¹` is the adjugate (Mathlib
 `Matrix.SpecialLinearGroup.coe_inv`, `Matrix.adjugate_fin_two`), and `A + adj A = tr A · 1` entrywise
@@ -256,9 +276,10 @@ traces. Replace `B` by `B⁻¹` and use `tr(XY) = tr(YX)` (Mathlib `Matrix.trace
   `tr(AB) = tr(A⁻¹B)`: for `A = B = [[1,1],[1,0]]` (determinant `−1 = 1`, trace `1`),
   `tr(AB) = tr(A²) = 1`, `tr(A⁻¹B) = tr 1 = 0` and `tr A · tr B = 1`.
 
-*Needs:* Mathlib `Matrix.SpecialLinearGroup`, `Matrix.SpecialLinearGroup.coe_inv`,
-`Matrix.adjugate_fin_two`, `Matrix.mul_adjugate`, `Matrix.trace_mul_comm`,
-`Matrix.GeneralLinearGroup`; Tau Ceti `Matrix.adjugate_fin_two_eq_trace_smul_one_sub`.
+*Needs:* SchurWeyl §10.9 (items 1–2, at `n = 2`); Mathlib `Matrix.SpecialLinearGroup`,
+`Matrix.SpecialLinearGroup.coe_inv`, `Matrix.adjugate_fin_two`, `Matrix.mul_adjugate`,
+`Matrix.trace_mul_comm`, `Matrix.GeneralLinearGroup`; Tau Ceti
+`Matrix.adjugate_fin_two_eq_trace_smul_one_sub`.
 
 ### 0.2 Commutator traces
 
@@ -307,11 +328,38 @@ over `ℤ[x, y, z, u, v, w]` (Goldman2009, §5.1, the Sum and Product Relations 
 Vogt1889, n° 1, formula (1), and n° 3, equation (11)). `Suggested.lean` states the two identities
 as `trSL_mul_mul_add_trSL_mul_mul` and `trSL_mul_mul_mul_trSL_mul_mul`.
 
-*Proof sketch.* The sum: `t + t' = tr(A(BC + CB))`, and polarizing Cayley–Hamilton
-(`X² = tr X · X − det X · 1` at `X = B + C`) gives
+**The invariants of triples** (Fricke–Klein). Let `K` be a field of characteristic zero. Prove
+that the `SL₂`-invariants of `O(SL₂³)`, that is `K[M₂³]/(det X_i − 1)` with `GL₂` acting by
+simultaneous conjugation, are generated by the seven coordinates
+`x_1 = tr A, x_2 = tr B, x_3 = tr C, x_12 = tr AB, x_13 = tr AC, x_23 = tr BC, x_123 = tr ABC` of
+the generic triple, and that the ideal of relations among them is generated by the single
+polynomial `x_123² − P x_123 + Q` (the **Fricke–Klein relation**), where `P` and `Q` are the
+coefficients above (`P = x_1 x_23 + x_2 x_13 + x_3 x_12 − x_1 x_2 x_3`, and `Q` with
+`(u, v, w) = (x_12, x_23, x_13)`). For the full `GL₂`-invariants of `M₂³` the generators are the
+three traces, the three determinants, the three pair traces and `tr ABC`, with the single
+relation obtained in the same way from
+`tr ABC · tr ACB = det A x_23² + det B x_13² + det C x_12² + x_1² det B det C + x_2² det A det C +
+x_3² det A det B − x_1 x_2 x_12 det C − x_1 x_3 x_13 det B − x_2 x_3 x_23 det A + x_12 x_13 x_23 −
+4 det A det B det C` and the same sum formula (Horowitz1972; Magnus1980; Goldman2009, §5.1, (5.1.1)–(5.1.2)).
+
+*Proof sketch.* The sum: `t + t' = tr(A(BC + CB))`, and the multilinear Cayley–Hamilton identity at
+`n = 2` (§0.1; SchurWeyl §10.9 item 2) gives
 `BC + CB = tr C · B + tr B · C + (tr BC − tr B · tr C) · 1`; take the trace after multiplying by
 `A`. The product: a polynomial identity in the twelve entries modulo the three determinant
-relations, certified by `linear_combination` as for Tau Ceti's Fricke identity.
+relations, certified by `linear_combination` as for Tau Ceti's Fricke identity. The invariants of triples: by
+SchurWeyl §10.6 the invariants of `SL₂³` are generated by traces of words; by SchurWeyl §10.7 at
+`n = 2` (Sibirskii: `tr X_i`, `tr X_i²`, `tr X_i X_j` for `i < j`, and `tr X_1 X_2 X_3`) and
+`tr X² = tr(X)² − 2` on `SL₂`, the seven coordinates generate; `tr ACB = P − tr ABC` is the other
+root. The Fricke–Klein polynomial vanishes on `SL₂³` by the two root
+identities. For the relations: the invariant ring is a domain of dimension `3 · 3 − 3 = 6` (the
+generic stabilizer of a triple is the centre `±1`), so the kernel of `K[x_1, …, x_123] → O(SL₂³)^(SL₂)`
+is a prime of height one; it contains the Fricke–Klein polynomial, which is irreducible: it is
+monic of degree two in `x_123`, so it factors only if its discriminant `P² − 4Q` is a square in
+`K[x_1, …, x_23]`; the part of top degree of `P² − 4Q` is `(x_1 x_2 x_3)²`, so a square root over
+any field containing `ℚ` has leading coefficient `±1` for a graded monomial order, comparing
+coefficients makes all its coefficients rational, and `P² − 4Q` is negative at a rational point
+(see the Checks). In the factorial ring `K[x_1, …, x_123]` a height-one prime containing an
+irreducible element is generated by it.
 
 **Checks.**
 
@@ -325,8 +373,13 @@ relations, certified by `linear_combination` as for Tau Ceti's Fricke identity.
   GeometricTopologyPartII §2.1's Check on `X(F₃)`.
 - Taking `C = 1` (so `z = 2`, `v = y`, `w = x`) gives `t = t' = u`: the linear coefficient is
   `x y + y x + 2u − 2 x y = 2u` and the constant term is `u²`, so the quadratic is `(T − u)²`.
+- At `(x_1, …, x_23) = (0, 0, 0, 2, 2, 2)`, `P = 0` and `Q = 16`, so the discriminant
+  `P² − 4Q = −64` is not a square in `ℚ`: the Fricke–Klein polynomial does not factor over `ℚ`.
+- The relation is not a consequence of the pair theory: without it `K[x_1, …, x_123]` would have
+  dimension `7`, larger than `dim SL₂³//SL₂ = 6`.
 
-*Needs:* §0.1.
+*Needs:* §0.1; SchurWeyl §§10.6, 10.7 (at `n = 2`), 10.9 (item 2 at `n = 2`); Mathlib
+`AlgebraicIndependent`, `Ideal.Quotient.mkₐ`.
 
 ### 0.4 Powers and Chebyshev polynomials
 
@@ -378,7 +431,12 @@ and, for `n = 2`, Goldman2009, equation (2.1.1).) `Suggested.lean` states the th
 
 Let `F_n` be free on `γ_1, …, γ_n` (Mathlib `FreeGroup (Fin n)`) and, for a commutative ring `R` and
 `A ∈ SL₂(R)ⁿ`, let `ρ_A : F_n → SL₂(R)` be `FreeGroup.lift A`. For a finite set
-`I = {i_1 < ⋯ < i_k} ⊆ {1, …, n}` write `γ_I = γ_{i_1} ⋯ γ_{i_k}` (`γ_∅ = 1`, of trace `2`; `orderedProd` in `Suggested.lean`). Prove:
+`I = {i_1 < ⋯ < i_k} ⊆ {1, …, n}` write `γ_I = γ_{i_1} ⋯ γ_{i_k}` (`γ_∅ = 1`, of trace `2`; `orderedProd` in `Suggested.lean`).
+That `tr ρ_A(w)` is an integer polynomial, independent of `R`, in the traces of the positive words
+in `A_1, …, A_n` is SchurWeyl §10.9 item 3 at rank two, where `σ_2 = det = 1`; in characteristic
+zero the positive words of length at most `3` suffice (SchurWeyl §10.7, `N(2) = 3`). The rank-two
+content proved here is the reduction to products of distinct generators in increasing order, with
+integer coefficients, and the explicit two-generator polynomials. Prove:
 
 1. **Two generators** (Fricke–Vogt). For every `w ∈ F₂` there is a unique `P_w ∈ ℤ[x, y, z]` with
    `tr ρ_{(A,B)}(w) = P_w(tr A, tr B, tr AB)` for every commutative ring `R` and all
@@ -393,7 +451,9 @@ Let `F_n` be free on `γ_1, …, γ_n` (Mathlib `FreeGroup (Fin n)`) and, for a 
    over every ring in which `2` is invertible the traces of products of at most three distinct
    generators, in increasing order, generate (Vogt1889, n° 4; Goldman2009, §5.7).
    For `n ≤ 3`, items 2 and 3 coincide and `k = 0`. `Suggested.lean`:
-   `exists_two_pow_mul_tracePolynomial_three`.
+   `exists_two_pow_mul_tracePolynomial_three`. No integral statement in products of at most three
+   generators is made for `n ≥ 4`: over `ℤ` the integral statement is item 2, with products of
+   every length, and item 3 keeps the factor `2^k`.
 
 The places cited state items 1–3 over `ℂ`; their integral form over every commutative ring is what
 the reduction of the proof sketch gives, each of its steps being an identity with integer
@@ -404,7 +464,8 @@ also follows from §5.1, since the trace of a word at the universal pair is an i
 so lies in the image of `integralTraceMap`. For `n ≥ 3` there is no uniqueness: §0.3's relation is a
 nonzero polynomial in the seven traces of `F₃` vanishing identically.
 
-*Proof sketch.* Item 1: induction on the length of a reduced word, cyclically reduced up to
+*Proof sketch.* Existence in every item starts from SchurWeyl §10.9 item 3 (the trace of `w` is an
+integer polynomial in the traces of positive words). Item 1: induction on the length of a reduced word, cyclically reduced up to
 conjugation (which preserves traces); `tr(XY) = tr X tr Y − tr(X⁻¹Y)` (§0.1) lowers the number of
 syllables, and §0.4 reduces `γᵐ` to `γ` and `1` with integer coefficients. Item 2: the same
 reduction with `tr(UγVγ) = tr(Uγ) tr(Vγ) − tr(UV⁻¹)` (§0.1 with `X = Uγ`, `Y = Vγ`) rearranges any
@@ -426,8 +487,8 @@ at most three of them (Vogt1889, n° 4; Goldman2009, §5.7, whose term printed `
   of products of at most three of `A, B, C, D` in all cyclic orders (a rank computation at random
   points of `SL₂(𝔽_{2^16})⁴`).
 
-*Needs:* §§0.1, 0.3, 0.4; NonabelianLevelStructures §5.1 (uniqueness in item 1); Mathlib
-`FreeGroup`, `FreeGroup.lift`, `FreeGroup.Red`, `MvPolynomial.aeval`, `Finset.sort`.
+*Needs:* §§0.1, 0.3, 0.4; SchurWeyl §§10.7, 10.9 (at `n = 2`); NonabelianLevelStructures §5.1
+(uniqueness in item 1); Mathlib `FreeGroup`, `FreeGroup.lift`, `FreeGroup.Red`, `MvPolynomial.aeval`, `Finset.sort`.
 
 ### 0.6 The adjoint trace and the squared trace
 
@@ -435,8 +496,9 @@ For `A ∈ GL₂(R)` let `c_A : M₂(R) → M₂(R)`, `X ↦ A X A⁻¹`, an `R`
 `𝔰𝔩₂(R) = ker tr`, the carrier of Mathlib's `LieAlgebra.SpecialLinear.sl (Fin 2) R`, which is free
 with basis `e = [[0,1],[0,0]]`, `f = [[0,0],[1,0]]`, `h = [[1,0],[0,−1]]` over every `R`. Prove:
 
-- `LinearMap.trace R M₂(R) c_A = tr A · tr A⁻¹`, and the trace of `c_A` on `𝔰𝔩₂(R)` is
-  `tr A · tr A⁻¹ − 1 = tr(A)² (det A)⁻¹ − 1`; for `A ∈ SL₂(R)` it is `tr(A)² − 1`;
+- the trace of `c_A` on `𝔰𝔩₂(R)` is `tr A · tr A⁻¹ − 1 = tr(A)² (det A)⁻¹ − 1`, and for
+  `A ∈ SL₂(R)` it is `tr(A)² − 1`: the case `n = 2` of SchurWeyl §10.11 item 2 (the trace of `c_A`
+  on `M_n(R)` is `tr A · tr A⁻¹`, on `𝔰𝔩_n(R)` one less), with §0.1's `tr A⁻¹ = (det A)⁻¹ tr A`;
 - the **squared trace** `τ(A) = tr(A)² (det A)⁻¹` satisfies `τ(λA) = τ(A)` for `λ ∈ Rˣ`, so it is a
   well-defined function on `PGL₂(R) = Matrix.ProjGenLinGroup (Fin 2) R`, whose kernel of
   `GL₂(R) → PGL₂(R)` is the scalars (Mathlib
@@ -444,15 +506,12 @@ with basis `e = [[0,1],[0,0]]`, `f = [[0,0],[1,0]]`, `h = [[1,0],[0,−1]]` over
   it; on `PSL₂`, where only `± tr A` is defined, `τ = tr(A)²` is one of the even trace
   functions of GeometricTopologyPartII §2.3.
 
-`Suggested.lean` states these as `trace_conjLinear`, `exists_trace_conjLinear_sl` and
-`exists_squaredTrace_PGL`.
+`Suggested.lean` states these as `exists_trace_conjLinear_sl` and `exists_squaredTrace_PGL`.
 
-*Proof sketch.* `c_A` is `LinearMap.mulLeft R A ∘ₗ LinearMap.mulRight R A⁻¹`, whose matrix in the
-basis of matrix units is a Kronecker product of `A` and `(A⁻¹)ᵀ`, of trace `tr A · tr A⁻¹` (Mathlib
-`Matrix.trace_kronecker`). The matrix unit `E₁₁` spans a complement of `𝔰𝔩₂(R)` over every `R`
-(`tr E₁₁ = 1`), and `c_A` acts trivially on `M₂(R)/𝔰𝔩₂(R) ≅ R` because `tr(A X A⁻¹) = tr X`; so in the
-basis `e, f, h, E₁₁` its matrix is block upper triangular and the trace on `𝔰𝔩₂(R)` is the trace on
-`M₂(R)` minus `1`. Then §0.1's `tr A⁻¹ = (det A)⁻¹ tr A`.
+*Proof sketch.* The first item is SchurWeyl §10.11 item 2 at `n = 2` followed by §0.1's
+`tr A⁻¹ = (det A)⁻¹ tr A`; in the basis `e, f, h, E₁₁` the matrix of `c_A` is block upper
+triangular. The second: `tr(λA)² det(λA)⁻¹ = λ² tr(A)² λ⁻² (det A)⁻¹`, and a function on `GL₂(R)`
+constant on the cosets of the scalars descends to the quotient `PGL₂(R)`.
 
 **Checks.**
 
@@ -462,11 +521,10 @@ basis `e, f, h, E₁₁` its matrix is block upper triangular and the trace on `
 - Over `𝔽₂`, `h = 1` lies in `𝔰𝔩₂`, so `R · 1` is not a complement (a proof splitting off the
   scalars fails), while `R · E₁₁` is; `e, f, h` is still a basis of `𝔰𝔩₂(𝔽₂)`, and for `A = [[1,1],[0,1]]` the trace on `𝔰𝔩₂` is `tr(A)² − 1 = −1 = 1`.
 
-*Needs:* §0.1; Mathlib `Matrix.GeneralLinearGroup`, `Matrix.GeneralLinearGroup.det`,
-`Matrix.ProjGenLinGroup`, `Matrix.ProjGenLinGroup.mk`,
+*Needs:* §0.1; SchurWeyl §10.11 (item 2 at `n = 2`); Mathlib `Matrix.GeneralLinearGroup`,
+`Matrix.GeneralLinearGroup.det`, `Matrix.ProjGenLinGroup`, `Matrix.ProjGenLinGroup.mk`,
 `Matrix.GeneralLinearGroup.center_eq_range_scalar`, `LieAlgebra.SpecialLinear.sl`,
-`Matrix.traceLinearMap`, `LinearMap.trace`, `LinearMap.mulLeft`, `LinearMap.mulRight`,
-`Matrix.trace_kronecker`.
+`Matrix.traceLinearMap`, `LinearMap.trace`, `LinearMap.mulLeft`, `LinearMap.mulRight`.
 
 ### 0.7 Double-twist identities
 
@@ -526,17 +584,55 @@ combine to `q_k` by `S_{m−1}² − S_m S_{m−2} = 1`. The third item follows 
 
 *Needs:* §§0.1, 0.4; Mathlib `Matrix.SpecialLinearGroup`, `Polynomial.Chebyshev.S`.
 
+### 0.8 Centralizers and commutator traces
+
+Let `g ∈ SL₂(R)` with `tr(g)² − 4 ∈ Rˣ`; `tr(g)² − 4` is `Matrix.discr g` (Mathlib
+`Matrix.discr_fin_two`). By SchurWeyl §10.11 item 1 at `n = 2`, the matrices commuting with `g` are
+`R · 1 + R · g`, free on `1, g`, so the centralizer of `g` in `SL₂(R)` is
+`{α + β g : α, β ∈ R, α² + α β c + β² = 1}` with `c = tr g`, the determinant of `α + β g` being
+`α² + α β c + β²`; this is cited, not reproved. Prove, for `a ∈ SL₂(R)`, `x = tr a`, `y = tr(a g)`
+and every `λ = α + β g ∈ SL₂(R)` (no hypothesis on the discriminant is needed here):
+
+- `tr⁅a, λ⁆ = 2 + β² (x² + y² + c² − c x y − 4)`, that is `tr⁅a, λ⁆ − 2 = β² (tr⁅a, g⁆ − 2)`;
+
+so for `g` with `tr(g)² − 4` a unit this holds for every `λ` in the centralizer of `g` in `SL₂(R)`.
+`Suggested.lean` states it as `trSL_commutatorElement_of_eq_add_smul`.
+
+*Proof sketch.* Tau Ceti's `Matrix.SpecialLinearGroup.trace_commutatorElement_sub_two_fin_two`
+gives `tr⁅a, λ⁆ − 2 = −det(aλ − λa)`; `aλ − λa = β (a g − g a)` and `det(β M) = β² det M` for
+`2 × 2` matrices; and `−det(a g − g a) = tr⁅a, g⁆ − 2 = κ(x, c, y) − 2` by the same theorem and Tau
+Ceti's Fricke identity.
+
+**Checks.**
+
+- `a = [[1,1],[0,1]]`, `g = [[2,1],[1,1]]` over `ℤ` (`c = 3`, `tr(g)² − 4 = 5`): `λ = g − 3 · 1 =
+  [[−1,1],[1,−2]]` has `α = −3`, `β = 1`, determinant `9 − 9 + 1 = 1`; `x = 2`, `a g = [[3,2],[1,1]]`,
+  `y = 4`, and the formula gives `2 + (4 + 16 + 9 − 24 − 4) = 3`, which is `κ(tr a, tr λ, tr aλ) =
+  κ(2, −3, −2) = 4 + 9 + 4 − 12 − 2 = 3` (`aλ = [[0,−1],[1,−2]]`).
+- `β = 0`: `λ = α · 1` with `α² = 1`, central, and `tr⁅a, λ⁆ = 2`.
+- The unit hypothesis is what makes every commuting `λ` of the form `α + β g`: for
+  `g = diag(1, 1) = 1` (`tr(g)² − 4 = 0`) every `λ ∈ SL₂(R)` commutes with `g`, while
+  `R + R g = R · 1`. Over `ℤ`, `g = [[1,1],[0,1]]` has `tr(g)² − 4 = 0` and its centralizer
+  `±[[1,n],[0,1]]` is still in `ℤ + ℤ g`, so the hypothesis is sufficient, not necessary.
+
+*Needs:* §0.2; SchurWeyl §10.11 (item 1 at `n = 2`); Tau Ceti
+`Matrix.SpecialLinearGroup.trace_commutatorElement_fin_two`,
+`Matrix.SpecialLinearGroup.trace_commutatorElement_sub_two_fin_two`; Mathlib `Matrix.discr_fin_two`,
+`commutatorElement`.
+
 ### Examples
 
 - The trace coordinates `(x, y, z) = (tr A, tr B, tr AB)` of a pair, with `tr ⁅A, B⁆ = κ(x, y, z)`
-  and the polynomials `P_w` of §0.5; the seven traces of a triple with §0.3's quadratic; the powers
-  of `[[2,1],[1,1]]` through `S_n(3)` and `C_n(3)`.
+  and the polynomials `P_w` of §0.5; the seven traces of a triple with §0.3's quadratic, the
+  Fricke–Klein hypersurface in `𝔸⁷`; the powers of `[[2,1],[1,1]]` through `S_n(3)` and `C_n(3)`;
+  the centralizer `(ℤ + ℤ g) ∩ SL₂(ℤ)` of `g = [[2,1],[1,1]]` with §0.8's commutator traces.
 
 ### Dependencies
 
 Mathlib's matrices, special and general linear groups, free groups and Chebyshev polynomials; Tau
 Ceti's `2 × 2` trace identities (`TauCeti/LinearAlgebra/Matrix/Trace/FinTwo.lean`);
-NonabelianLevelStructures §5.1 for the uniqueness in §0.5. Layer 0 supplies §7.5; its consumers
+SchurWeyl §§10.6, 10.7, 10.9 and 10.11 at `n = 2`, of which §§0.1, 0.3, 0.5, 0.6 and 0.8 state
+the rank-two cases as corollaries; NonabelianLevelStructures §5.1 for the uniqueness in §0.5. Layer 0 supplies §7.5; its consumers
 outside this roadmap are listed under *Downstream consumers*.
 
 ## Layer 1: Outer automorphisms and conjugacy classes of homomorphisms
@@ -2206,19 +2302,21 @@ comodules; Tau Ceti `TauCeti.ComoduleAlgebra.coinvariants`,
 - Layer 0 is consumed by GeometricTopologyPartII, whose §2.1 lists the trace identities of §§0.1
   and 0.4 and the three-generator Check of §0.3, and whose §7.2 uses §§0.4 and 0.7 for `J(4, 2n)`;
   by TanglesLongKnotsAndSatellites §6.4, whose Chebyshev recursion is §0.4 applied to `ρ(w_k)` and,
-  for `k = 4`, §0.7; and by SchurWeyl, whose Fricke presentation of `O(SL_2³)^(SL_2)` takes the two
-  root identities of §0.3 and the word reduction of §0.5.
+  for `k = 4`, §0.7.
 
 ## Scope and ownership
 
 This roadmap owns:
 
-- the `SL₂` and `GL₂` trace identities over every commutative ring: Cayley–Hamilton in the form
-  `A + A⁻¹ = tr A · 1`, `tr A⁻¹ = tr A`, `tr(AB) + tr(A⁻¹B) = tr A tr B`, the trace of the
-  surface-group commutator, the three-generator Fricke relation, the Chebyshev formulas for `Aⁿ`
-  and `tr Aⁿ` for all `n ∈ ℤ`, the existence of trace polynomials of words (unique for two
-  generators, the uniqueness from NonabelianLevelStructures §5.1), the adjoint trace on `𝔰𝔩₂`
-  and the squared trace on `PGL₂`, and the double-twist identities with their powers (Layer 0);
+- the explicit rank-two consequences of the invariant theory of matrix tuples, over every
+  commutative ring: the `SL₂` and `GL₂` trace identities `A + A⁻¹ = tr A · 1`, `tr A⁻¹ = tr A`,
+  `tr(AB) + tr(A⁻¹B) = tr A tr B`, the trace of the surface-group commutator, the three-generator
+  Fricke relation and, in characteristic zero, the Fricke–Klein presentation of the invariants of
+  triples, the Chebyshev formulas for `Aⁿ` and `tr Aⁿ` for all `n ∈ ℤ`, the reduction of traces of
+  words to products of distinct generators (Fricke–Vogt, Horowitz, Vogt; unique for two
+  generators, the uniqueness from NonabelianLevelStructures §5.1), the adjoint trace on `𝔰𝔩₂` in
+  the form `tr(A)²/det A − 1` and the squared trace on `PGL₂`, the double-twist identities with
+  their powers, and commutator traces in centralizers (Layer 0);
 - for an arbitrary group `Γ`, the identification `Inn(Γ) ≃* Γ ⧸ Z(Γ)` and the transport of
   TeichmullerGeometry §4.2's `Out(Γ)` along isomorphisms `Γ ≃* Γ'`, the set
   `Rep(Γ, H) = Hom(Γ, H)/H` of conjugacy classes of homomorphisms into a group `H`, and the left
@@ -2415,9 +2513,14 @@ on `Mod_{g,n}` for `n ≥ 1` and the description of its image), which no target 
 Teichmüller space and its mapping class action (TeichmullerGeometry Layers 1–3, 7–8); the
 nonabelian Hodge correspondence, Higgs bundles, Hitchin and `Θ`-positive components; Goldman's symplectic form and
 the tangent-space theory of character varieties; the Kirwan–Ness stratification of the null cone;
-the first and second fundamental theorems for tuples of matrices, including the generation of the
-invariants of `SL₂`-tuples by traces and the Fricke presentation of the triple invariants, for which
-§§0.3 and 0.5 supply identities.
+the invariant theory of tuples of matrices for general `n`: the first and second fundamental
+theorems, the Nagata–Higman degree bounds, Donkin's and Zubkov's theorems over every ring,
+Cayley–Hamilton and its multilinear form, the existence and integrality of trace polynomials of
+words in `GL_n` and `SL_n`, centralizers of matrices with invertible discriminant and the trace
+of the adjoint action, all in SchurWeyl Layer 10, of which Layer 0 here states the rank-two cases
+as corollaries; and the representation-reconstruction side (determinant laws, pseudocharacters
+and their realization by semisimple representations), IntegralHeckeAndGaloisDeterminants Layers
+0–1.
 
 ## Exact supplier contracts
 
@@ -2449,7 +2552,8 @@ inverse as the adjugate), `Matrix.adjugate_fin_two`, `Matrix.mul_adjugate`, `Mat
 `Matrix.GeneralLinearGroup.det`, `Matrix.GeneralLinearGroup.center_eq_range_scalar` (the centre of
 `GL_n(R)` is the scalars), `Matrix.ProjGenLinGroup` and `Matrix.ProjGenLinGroup.mk` (`PGL_n(R)`,
 the quotient of `GL_n(R)` by its centre), `LieAlgebra.SpecialLinear.sl`, `LinearMap.trace`,
-`LinearMap.mulLeft`, `LinearMap.mulRight`, `FreeGroup.Red`, `MvPolynomial.aeval`, `Finset.sort`;
+`LinearMap.mulLeft`, `LinearMap.mulRight`, `FreeGroup.Red`, `MvPolynomial.aeval`, `Finset.sort`,
+`Matrix.discr_fin_two`, `AlgebraicIndependent`, `Ideal.Quotient.mkₐ`;
 the Chebyshev families `Polynomial.Chebyshev.T`, `.U`, `.C`, `.S` indexed by `ℤ`, with
 `Polynomial.Chebyshev.induct`, `S_add_two`, `C_eq_S_sub_X_mul_S`, `C_comp_two_mul_X`,
 `S_comp_two_mul_X`, `C_eq_two_mul_T_comp_half_mul_X`, `S_eq_U_comp_half_mul_X`, `S_eval_two`,
@@ -2645,6 +2749,20 @@ in the image of the based action of `PMod(g, n + 1)`). §1.4 is used in §§4.1 
 `Mod(Σ_{g,0,n}) = Mod_{g,n}`. Assumed: the permutation action of §0.2 is the action on the punctures of homeomorphisms of `Σ_g ∖ P`, read on the ends of
 `Σ_g ∖ P` or on `P` through homeomorphisms of `Σ_g` preserving `P`; §§2.2–2.3 show that the two
 readings agree.
+
+### From TauCetiRoadmap.RepresentationTheory/SchurWeyl
+
+Layer 10, added by that roadmap's open revision, which merges first: §10.6 (the invariants of
+`SL_n^g` under conjugation are generated by traces of words in characteristic zero), §10.7 at
+`n = 2` (Sibirskii: `tr X_i`, `tr X_i²`, `tr X_i X_j` for `i < j` and `tr X_i X_j X_k` for
+`i < j < k` generate the invariants of `2 × 2` matrices in characteristic zero), §10.9 (items 1–2:
+Cayley–Hamilton and its multilinear form over every commutative ring; item 3: the trace of every
+word in `SL_n(R)^m` is an integer polynomial, independent of `R`, in the traces of positive words
+and the characteristic coefficients of the generators), §10.11 (item 1: over every commutative
+ring the centralizer of a matrix whose characteristic polynomial has invertible discriminant is
+the algebra of polynomials in it; item 2: the trace of `X ↦ A X A⁻¹` on `M_n(R)` is
+`tr A · tr A⁻¹`, and on `𝔰𝔩_n(R)` one less). Used in §§0.1, 0.3, 0.5, 0.6 and 0.8, each time at
+`n = 2`.
 
 ### From TauCetiRoadmap.NonabelianLevelStructures
 
@@ -2849,6 +2967,10 @@ Used only in a Check.
 - **Goldman2009.** W. M. Goldman, *Trace coordinates on Fricke spaces of some simple hyperbolic
   surfaces*, in *Handbook of Teichmüller theory, Vol. II*, EMS (2009), 611–684; arXiv:0901.1404v1,
   whose section, theorem and equation numbers are cited.
+- **Horowitz1972.** R. D. Horowitz, *Characters of free groups represented in the two-dimensional
+  special linear group*, Comm. Pure Appl. Math. 25 (1972), 635–649.
+- **Magnus1980.** W. Magnus, *Rings of Fricke characters and automorphism groups of free groups*,
+  Math. Z. 170 (1980), 91–103.
 - **MacasiebPetersenVanLuijk2011.** M. L. Macasieb, K. L. Petersen, R. M. van Luijk, *On character
   varieties of two-bridge knot groups*, Proc. London Math. Soc. (3) 103 (2011), 473–507;
   arXiv:0902.2195v1, whose section, definition, lemma, proposition and equation numbers are cited.
