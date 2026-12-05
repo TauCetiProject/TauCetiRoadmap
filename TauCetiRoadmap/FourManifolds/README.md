@@ -3254,7 +3254,8 @@ is §3.10's `nonempty_homeomorph_sphere_four`. The definition of an exotic
 four-sphere and its relation to Mathlib's smooth statement
 `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere` are §8.4's; neither
 the smooth four-dimensional Poincaré conjecture nor its negation is a
-target. The van Kampen theorem for unions is the GraphsOfSpaces roadmap's.
+target. The van Kampen theorem for unions is the GraphsOfSpaces
+roadmap's (open PR 3773, §6.2).
 
 ## Exact supplier contracts
 
