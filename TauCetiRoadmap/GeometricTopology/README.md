@@ -110,10 +110,10 @@ Akbulut–Kirby statement of Layer 5.3. Layer 9 also needs the bicollars of Laye
 Layer 9, Haken's lemma of Layer 9.2 precedes the ∂-reduction lemma of 9.1.1 and the standardness
 and Reidemeister–Singer theorems of 9.1.3, which the Reidemeister–Singer bullet of 9.1 consumes;
 the pants decompositions of Layer 9.3 need only Layers 1.7, 1.7.2, 5.1 and 11.2.1 and precede
-9.4. Layer 9.1.2 consumes GraphsOfSpaces §6.1, which rests on Tau Ceti alone (GraphsOfSpaces
-consumes this roadmap only in its §6.2), so the graph of targets stays acyclic. Layer 10.3
-needs in addition the pinned Euler classes of foliations and Euler class inequalities, and the
-irreducibility of closed hyperbolic `3`-manifolds of Layer 7.3.
+9.4. Layer 9.1.2 consumes GraphsOfSpaces (open PR 3773) §6.1, which rests on Tau Ceti alone
+(GraphsOfSpaces consumes this roadmap only in its §6.2), so the graph of targets stays acyclic.
+Layer 10.3 needs in addition the pinned Euler classes of foliations and Euler class inequalities,
+and the irreducibility of closed hyperbolic `3`-manifolds of Layer 7.3.
 
 Section anchors that other roadmaps link to resolve as follows:
 
@@ -9048,9 +9048,9 @@ of genus `g` is **minimal** when it has `g` discs. Prove:
    system (van Kampen, `TauCeti.isPushout_fundamentalGroup`, across the attached `2`-handles of
    9.1.1 item 3).
 5. **The graph of groups of a disc system.** Each disc of `Δ` is bicollared in `C` by its
-   thickening, reparametrized along `(−1, 1) ≃ ℝ` (`TauCeti.IsBicollar`), so GraphsOfSpaces §6.1
-   applies: for any basing, `π₁(C, x)` is isomorphic to the fundamental group `π₁(𝔸, T)` of the
-   graph of groups over `Γ_Δ` whose vertex groups are the `π₁(C_v)` and whose edge groups are
+   thickening, reparametrized along `(−1, 1) ≃ ℝ` (`TauCeti.IsBicollar`), so GraphsOfSpaces (open PR
+   3773) §6.1 applies: for any basing, `π₁(C, x)` is isomorphic to the fundamental group `π₁(𝔸, T)`
+   of the graph of groups over `Γ_Δ` whose vertex groups are the `π₁(C_v)` and whose edge groups are
    trivial (`bicollarFundamentalGroupEquiv`), that is to the free product of the `π₁(C_v)` with a
    free group of rank `b₁(Γ_Δ)`. For a handlebody every vertex group is free (9.1, item 2 of
    9.1.1).
@@ -9082,8 +9082,8 @@ of genus `g` is **minimal** when it has `g` discs. Prove:
   the solid torus such a disc cuts off a ball, and it does not lower the genus.
 
 *Needs:* Layer 9.1.1, Layer 9.1, Layer 1.1, Layer 1.5, Layer 8.1 (Dehn's lemma); GraphsOfSpaces
-§6.1 (and through it §§3.3 and 5.1); FreeGroupsAndLimitGroups §4.7; Tau Ceti `TauCeti.IsBicollar`,
-`TauCeti.planarSurface`, `TauCeti.handlebody`, `TauCeti.GraphOfGroups`,
+(open PR 3773) §6.1 (and through it §§3.3 and 5.1); FreeGroupsAndLimitGroups §4.7; Tau Ceti
+`TauCeti.IsBicollar`, `TauCeti.planarSurface`, `TauCeti.handlebody`, `TauCeti.GraphOfGroups`,
 `TauCeti.isPushout_fundamentalGroup`,
 `TauCeti.nonempty_fundamentalGroup_handlebody_mulEquiv_freeGroup`.
 
@@ -9387,8 +9387,8 @@ curve of each class of the boundaries of the discs of `Δ` under cobounding an a
   `2h − 2` pants to `3h` and `2h`, as item 3 adds three cuffs and replaces one pants by three.
 
 *Needs:* Layer 9.1.1, Layer 9.1.2, Layer 9.1.3, Layer 9.3, Layer 8.1 (Alexander's theorem and
-Dehn's lemma); GraphsOfSpaces §6.1; FreeGroupsAndLimitGroups §4.7; Tau Ceti `TauCeti.handlebody`,
-`TauCeti.planarSurface`.
+Dehn's lemma); GraphsOfSpaces (open PR 3773) §6.1; FreeGroupsAndLimitGroups §4.7; Tau Ceti
+`TauCeti.handlebody`, `TauCeti.planarSurface`.
 
 `Suggested.lean` states the stabilization statement of 9.1 for the pinned splittings as
 `exists_heegaardSplitting_genus_eq` and the meridional pants decomposition of item 1 for the
@@ -9418,7 +9418,7 @@ the native splitting of `S¹ × S²`), Layer 7.2 (hyperbolic manifolds for Li's 
 Tau Ceti's van Kampen theorem; the native handlebodies, splittings, genus, rank inequality
 and rank-versus-genus declarations of the supplier contracts.
 Layers 9.1.1–9.1.3 and 9.4 also need Layer 3.3 (isotopy extension and the disc theorem), Layer 8.1
-(Dehn's lemma and Alexander's theorem), Layer 11.2.1, GraphsOfSpaces §6.1 and
+(Dehn's lemma and Alexander's theorem), Layer 11.2.1, GraphsOfSpaces (open PR 3773) §6.1 and
 FreeGroupsAndLimitGroups §4.7; Layer 9.3 needs only Layers 1.7, 1.7.2, 5.1 and 11.2.1 and
 SurfaceTopology Layer 9.
 
@@ -10591,10 +10591,11 @@ This roadmap leaves the following to other roadmaps.
   circles of complete disc systems on both sides), their handleslide, isotopy and stabilization
   moves and the connectivity of disc systems under slides are HeegaardFloer's (its §6.1) and
   CombinatorialHeegaardFloer's, which consume Layer 9; the van Kampen theorem for graphs of spaces
-  and bicollared splittings is GraphsOfSpaces' (its §6.1, consumed by Layer 9.1.2), and Bass–Serre
-  theory is FreeGroupsAndLimitGroups' (its Layer 4); the PL and topological theory of curves,
-  cutting and mapping classes of surfaces is SurfaceTopology's (its Layer 9); Fenchel–Nielsen
-  coordinates and the hyperbolic geometry of pants are TeichmullerGeometry's (its Layer 7).
+  and bicollared splittings is GraphsOfSpaces' (open PR 3773, its §6.1, consumed by Layer 9.1.2),
+  and Bass–Serre theory is FreeGroupsAndLimitGroups' (its Layer 4); the PL and topological theory of
+  curves, cutting and mapping classes of surfaces is SurfaceTopology's (its Layer 9);
+  Fenchel–Nielsen coordinates and the hyperbolic geometry of pants are TeichmullerGeometry's (its
+  Layer 7).
 - **Knot tables and computation.** Tabulated volumes, knot tables and finite enumerations are
   not targets. Small computed values appear only as Checks on the definitions they test.
 - **Recorded at the pin, not targets.** Yasui's theorem `TauCeti.YasuiTheorem`, the negation of
