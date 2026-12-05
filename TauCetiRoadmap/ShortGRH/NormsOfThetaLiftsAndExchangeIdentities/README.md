@@ -19,7 +19,9 @@ exchange identity of DeterminantsOfThetaLiftChains (an identity particular to th
 of the regularised Siegel–Weil formula) turn the twist of a theta series on `U(W_j)` into a number `c′_ϑ`,
 whose squared modulus is a constant divided by a product `Γ_j(ϑ)` of Hecke L-values (Layer 4). Gluing the forms that
 carry that series to arbitrary forms on a complementary block `V°` gives a map `glue_ϑ` into `𝒜(V_j)` with
-`c′_ϑ·glue_ϑ^*·Θ_{j,ϑ} = Θ°`, a twist-free map that is injective because products of theta series span (Layers 3, 4, 7).
+`c′_ϑ·glue_ϑ^*·Θ_{j,ϑ} = Θ°` (in standard terms the seesaw identity for `U(V″) × U(V°) ⊂ U(V_j)`, written with class
+sums, composed with the third exchange), a twist-free map that is injective because products of theta series span
+(Layers 3, 4, 7).
 The
 glued forms are integral away from the twist, short at the trivial twist, and orthogonal to the false lifts, the forms
 that look like lifts at one Hecke operator and are orthogonal to the lifts (Layers 1, 5). The projection to the lifts
@@ -53,14 +55,16 @@ that products span. Layer 5 proves that periods of false lifts vanish. Layer 6 b
 values. Layer 7 builds the comparison operator and proves the cost of one lift. Layer 8 compares these objects with
 the standard theory, which is the reference: the denominator of a projection with the congruence module, and the
 algebraic part with the partial Hecke L-value; the sections that other roadmaps use state these readings in paragraphs
-headed *In standard terms*, and the proofs of Layers 1 to 7 are stated on the objects of the route.
+headed *In standard terms*. Layers 1 to 7 use the standard object where a supplier states it in the generality needed
+(the Hecke polynomials of 1.2, the model function of 4.5, the group rings of 6.1), and the objects of the route
+elsewhere; 8.1 takes the congruence module of PadicFamilies §1.7.
 
 ## Conventions and notation
 
 **Roadmaps and sources.** A roadmap name of the family `ShortGRH` refers to that roadmap; every other roadmap name
 refers to the roadmap of that name in the family `RiemannHypothesisForDirichletLFunctions` when that family has one,
 and otherwise to the general roadmap of the library of that name (`PadicFamilies`,
-`AutomorphicPadicLFunctionsPartII`), unless an area is named.
+`AutomorphicPadicLFunctionsPartII`, `MetaplecticAutomorphicForms`), unless an area is named.
 Citations are by section number, `Name §k.n`; bare numbers are sections of this roadmap. `ShortGRH background (…)` names
 a result that the family uses and that no roadmap section states; it is given in the form used, with the file and
 declaration of `[ShortProof]` that proves it. `[ShortProof]` is the formal proof that the family follows; the pointer
@@ -141,14 +145,14 @@ indexed by the `ι` are those of OneSidedPrimeSumBoundsAndAdmissibleData §1.2.
 | `ζ, Ψ^add, Υ_{ϑ,i}, c″, φ″_{ϑ,i}` | polynomial map, added datum, series, scale, first factor | 3.5, 3.6 |
 | `z_±, z_*, p_±, p_*, Γ_j(ϑ)` | points and pairs of the exchanges, product of Hecke values | 4.1 |
 | `Ξ^ex_{ϑ,i}, Ξ_{ϑ,i}, c′_ϑ` | left side of the third exchange, theta series of the first factor (`Ξ_{ϑ,i} = c″·Ξ^ex_{ϑ,i}`), twist factor | 4.3, 7.1 |
-| `n_*, m_u`, peak | `2f·t³`, basic holomorphic function, point of modulus above half the supremum | 4.5 |
+| `n_*, m_u`, peak | `2f·t³`, basic holomorphic function (the model function `m^hol_u`), point of modulus above half the supremum | 4.5 |
 | `S_O`, hyperplane sums | level places and conjugates; products of character sums over `1 + vλ` | 5.1 |
-| integral measure | function of tame characters given by an integral group-ring element | 6.1 |
+| `Cl_Q, R_Q`, integral measure | class group of `U(1)` at the tame level `Q`, numbers integral away from `Nm Q`, function of tame characters given by an element of `R_Q[Cl_Q]` | 6.1 |
 | `T_z, h_X` | twisted central translation, class number of `U(1)` at the level | 6.3 |
 | `𝒜^⊕, glue_ϑ, Θ°, hk` | tuples of forms on `V°`, gluing map, period map, hook number of `μ⁻` | 7.1, 7.2, 7.3 |
 | `U_ϑ, pr U_ϑ` | comparison operator and its compression to the lifts | 7.4, 7.5 |
 | `𝔬_ι, 𝒜(O)_ι, len_ι, 𝒴_ι(Z, e)` | valuation ring of `ι`, forms integral at `ι`, normalised length, integral forms orthogonal to the false lifts | 8.1 |
-| `Cong_ι(Z), Den_ι(Z, e), n_O` | congruence module of `Z`, its part from the forms of `𝒴_ι(Z, e)`, common multiple of the stabiliser orders | 8.1 |
+| `ℋ_Z, aug_Z, Cong_ι(Z), Den_ι(Z, e), n_O` | algebra and augmentation attached to `Z`, congruence module of `Z` (PadicFamilies §1.7), its part from the forms of `𝒴_ι(Z, e)`, common multiple of the stabiliser orders | 8.1 |
 | `A_p` | the constant of 2.5 (b) for the pair `p` | 8.2 |
 
 ## Layer 1: Tested forms, Hecke adjoints, false lifts and denominators
@@ -176,7 +180,8 @@ of the pair, with the class-sum inner product, and `U(V)(𝔸_f)` for the finite
 
 (a) For `h ∈ U(V)(𝔸_f)` and a vector `v` of `ρ_O`, the class form `δ_h(v) ∈ 𝒜(O)` is
 `y ↦ Σ_γ χ_O(h⁻¹γy)·ρ_O(γ)⁻¹v`, the sum over the rational points `γ` of `U(V)` with `h⁻¹γy ∈ K_O`; `v ↦ δ_h(v)` is
-linear. Prove: `⟨δ_h(v), φ⟩ = ⟨v, φ(h)⟩_ρ` for every `φ ∈ 𝒜(O)`.
+linear. Prove: `⟨δ_h(v), φ⟩ = ⟨v, φ(h)⟩_ρ` for every `φ ∈ 𝒜(O)`. So `δ_h(v)` is the reproducing kernel, for the
+class-sum inner product, of the evaluation `φ ↦ ⟨v, φ(h)⟩_ρ` at `h`; it is supported on the class of `h`.
 
 (b) Prove: the normalised descent of `δ_h(v)` at a point `g` of `U(W)(𝔸)` is the complex conjugate of the theta kernel
 of `(W, V)` with the characters of the pair at `(g, h)`, formed with the Fock polynomial of `v̄` at the infinite places
@@ -218,7 +223,8 @@ Let `O` be a descent pair. For an automorphism `σ` of `ℂ` and `φ, φ′ ∈ 
 is the form with values `σ(φ(g))` in the integral coordinates of `ρ_O`, and `‖φ‖²_σ = ⟨φ^σ, φ^σ⟩`. A split place `w ≠
 w̄`
 is off the level if neither `w` nor `w̄` is a level place of `O` or the conjugate of one. For such `w`, of norm `q`, and
-`X ∈ ℂ`, `H_w(X) = Σ_{i=0}^{n} (−X)^i q^{i(i−1)/2} T_{w,i}` on `𝒜(O)`, with `T_{w,i}` the Hecke operator of
+`X ∈ ℂ`, `H_w(X)` is the Hecke polynomial `P_w(X) = Σ_{i=0}^{n} (−X)^i q^{i(i−1)/2} T_{w,i}` of
+WeilRepresentationsOnBanachSpacesOfData §9.2 acting on `𝒜(O)`, with `T_{w,i}` the Hecke operator of
 `diag(ϖ_w 1_i, 1_{n−i})`. The group `G_O = ∏_{w ∈ 𝒞_O} GL_r(k_w)` acts on `𝒜(O)`, and so does its group algebra.
 
 Prove, for split places `w`, `u` off the level, `X, Y ∈ ℂ` and `φ, φ′ ∈ 𝒜(O)`:
@@ -232,18 +238,18 @@ with the action of `G_O` preserves the image of every element of `ℂ[G_O]`;
 
 (d) for `g ∈ G_O` the number `∏_{w ∈ 𝒞_O} ψ_w(det g_w)` is a root of unity.
 
-*Needs:* ThetaLiftChainsAndTheSeesawIdentity §2.16; OneSidedPrimeSumBoundsAndAdmissibleData §1.3; ShortGRH background
-(the conjugated pairings of the algebraic forms of a level and the Hecke operators at split places: for an automorphism
-`σ` of `ℂ`, `⟨φ, φ′⟩_σ` is `σ⁻¹` of the class sum at the level of the Gram form of `σ∘φ` and `σ∘φ′`, linear in `φ′`,
-semilinear for `σ⁻¹∘conj∘σ` in `φ`, Hermitian for that conjugation and definite, and `‖φ‖²_σ` is the class sum of the
-squared Gram norms of `σ∘φ`; for a split place `w`, a pairing `B` of two representations of the finite adelic group
-that is invariant and semilinear for a ring homomorphism `ς` of `ℂ` in the first variable has
-`B(H_w(X)y, z) = B(y, H_{w̄}(ςX)z)` on vectors spherical at `w`; and the Hecke operators at two split places, equal,
-conjugate or neither, commute on a vector spherical at both; [ShortProof]
+*Needs:* ThetaLiftChainsAndTheSeesawIdentity §2.16; OneSidedPrimeSumBoundsAndAdmissibleData §1.3;
+WeilRepresentationsOnBanachSpacesOfData §9.2 (a), (c) (the Hecke polynomial `P_w(X)` at a split place; for a pairing
+`B` invariant under the finite adelic group and semilinear for a ring homomorphism `ς` of `ℂ` in the first variable,
+`B(P_w(X)y, z) = B(y, P_{w̄}(ςX)z)` for `y`, `z` spherical at `w`; and the Hecke operators at two split places, equal,
+conjugate or neither, commute on a vector spherical at both); ShortGRH
+background (the conjugated pairings of the algebraic forms of a level: for an automorphism `σ` of `ℂ`, `⟨φ, φ′⟩_σ` is
+`σ⁻¹` of the class sum at the level of the Gram form of `σ∘φ` and `σ∘φ′`, linear in `φ′`, semilinear for
+`σ⁻¹∘conj∘σ` in `φ`, Hermitian for that conjugation and definite, and `‖φ‖²_σ` is the class sum of the squared Gram
+norms of `σ∘φ`; [ShortProof]
 `Lib/Adelic/AutomorphicForms/PAdicGauge.lean` (`New.LevelPlaces.LevelForm.innerAt`,
 `New.LevelPlaces.LevelForm.innerAt_eq_stdClassSum`, `New.LevelPlaces.LevelForm.conj_innerAt`,
-`New.LevelPlaces.LevelForm.eq_zero_of_innerAt_self`, `New.LevelPlaces.LevelForm.normSqAt`),
-`Lib/Weil/Unramified/SplitHecke.lean` (`New.heckePolyOp_adjoint`, `New.heckeSplit_comm`)).
+`New.LevelPlaces.LevelForm.eq_zero_of_innerAt_self`, `New.LevelPlaces.LevelForm.normSqAt`)).
 
 [ShortProof], `New/OneLift/TestedForms.lean` (`New.LevelPlaces.LevelForm.innerAt_heckePolyOnForms`,
 `New.DescentPair.heckePolyOnForms_comm`, `New.DescentPair.groupAlgAction`, `New.DescentPair.innerAt_groupAlgAction`,
@@ -309,8 +315,9 @@ related to the congruence module.
 **In standard terms.** In the notation of 8.1 (`𝒜(O)_ι` the forms integral at `ι`, `𝒴_ι(Z, e)` those of them
 orthogonal to the false lifts for `e` and `Z^⊥`), the condition without its clause on the pairings `⟨y′, ·⟩` holds
 exactly when the normalised length of `Den_ι(Z, e) = pr_Z(𝒴_ι(Z, e))/(𝒜(O)_ι ∩ Z)` is at most `dim Z·r·β/log ℓ` (8.1
-(b)); `Den_ι(Z, e)` is a submodule of the congruence module `Cong_ι(Z) = pr_Z(𝒜(O)_ι)/(𝒜(O)_ι ∩ Z)`, which `pr_Z`
-identifies with `𝒜(O)_ι/((𝒜(O)_ι ∩ Z) ⊕ (𝒜(O)_ι ∩ Z^⊥))` (8.1 (a)). A bound for the congruence module gives the whole
+(b)); `Den_ι(Z, e)` is a submodule of `pr_Z(𝒜(O)_ι)/(𝒜(O)_ι ∩ Z)`, the presentation of the congruence module
+`Cong_ι(Z)` of PadicFamilies §1.7 for an augmentation attached to `Z`, which `pr_Z` identifies with
+`𝒜(O)_ι/((𝒜(O)_ι ∩ Z) ⊕ (𝒜(O)_ι ∩ Z^⊥))` (8.1 (a), (d)). A bound for the congruence module gives the whole
 condition: if `(len_ι(Cong_ι(Z)) + dim Z·v_ℓ(n_O))·log ℓ ≤ dim Z·r·β`, with `n_O` a common multiple of the orders
 `#Aut(h)` at the level of `O`, the projection to `Z` has denominator at most `β` at `ι` (8.1 (c)). When `Z` is the
 joint eigenspace of a character of a commutative algebra of endomorphisms of `𝒜(O)_ι` whose complex span is stable
@@ -380,7 +387,9 @@ forms on `V` has the single row `ρ(τ)` at each `τ`.
 (b) For a finite adelic point `g` of `U(1)`, the kernel form `K_X(g) ∈ 𝒜(O_X)` is `h ↦` the vector of the jets, for the
 one-row weight and with variables scaled by `1`, of the theta function of `ω(g, h)(Ψ_bl ⊗ vac)`, with `Ψ_bl ⊗ vac` the
 block datum of `O_X`. The lift of `μ_X` is `φ_X = Σ_g K_X(g)/#Aut(g)`, the class sum over
-`U(1)(E)\U(1)(𝔸_f)/J_X`, with `J_X` the integral points that reduce to `1` at the chosen places.
+`U(1)(E)\U(1)(𝔸_f)/J_X`, with `J_X` the integral points that reduce to `1` at the chosen places. By 2.2 (c), which
+proves that the parameter `0` fits `O_X`, `φ_X` is `[U(1)(Ô) : J_X]` times the theta lift of the constant function `1`
+on `[U(1)]` by the pair `O_X`.
 
 (c) Prove: `g ↦ K_X(g)` is invariant under rational points on the left and under `J_X` on the right; for every finite
 point `z` of `U(1)`, `φ_X` is also the class sum of `g ↦ K_X(gz)`; and if `ρ = 0`, every coordinate of `K_X(g)(h)` is
@@ -644,6 +653,12 @@ of `ψ` and `K°` the stabiliser of the standard lattice. Prove:
 (c) if the primes of `𝔪′` are those of `𝔪` and one further prime `v`, of norm `q`, then
 `P(𝔪′) = ∏_{l=0}^{#n−1}(1 − q^l·α_n(v)⁻¹)·P(𝔪)`, where `α_n(v)` is the Frobenius value at `v` of `α` in rank `#n`.
 
+`P(𝔪)` is the value at `g = 1` of the class sum over `h` of the kernel at `(g, h)`: the theta lift of the constant
+function `1` by the pair `(I_n, I_n)` with the datum `χ∘det`, evaluated at the identity. Its size is stated in 4.2 (a),
+which does not use this section: when `#n = 2e` is even and `α` is tame for `(𝔪, χ)` (DeterminantsOfThetaLiftChains,
+Conventions), the class sum of 4.2 (a) at `g = 1` for the exponents `k = c` is `P(𝔪)`, so that 4.2 (a) says `γ·P(𝔪) = 1`
+and `|P(𝔪)|² = L_*(places of 𝔪, α⁻¹υ₁^e, e)/C`, with `γ` and `C` as there. Statements (a)–(c) do not use this.
+
 [ShortProof] uses the period in rank two, for the L-value at `z = 1`
 (SelmerBoundsForAnticyclotomicTwists §5.2).
 
@@ -838,7 +853,7 @@ space of rank `m`, with characters `υ₁^m` and `1`, trivial modulus and the po
 m`
 blocks of variables of sign `−1`. For a character `c` of `[U(1)]`, `𝖺_c(h)` on `U(I_{3m})(𝔸_f)` is the class sum over
 `U(I_m)` at full level of the theta kernel of `(I_m, I_{3m})` with characters `(c, 1)`, trivial modulus and polynomial
-`1`.
+`1`, that is, the theta lift of the constant function `1` on `U(I_m)` to `U(I_{3m})`.
 A choice `i` is a pair of a `3m × rk V″` matrix `Λ_i` modulo `ϖ²` and a class of `U(W♭)` at level `ϖ²` with a selection
 of rows of a short basis of its lattice: for each infinite place `τ`, `Δ′` lists of `2m` of its `6m + 1` rows, where
 `Δ′ = Δ/2 − (t + 1)/2`. For a choice `i`,
@@ -1127,9 +1142,10 @@ functions of weight `u` writes `F(x)·K(1)` as the weighted integral, which vani
 
 Let `D` be the data, `n_* = 2f·t³`, `s` signs on `n` indices with `1 ≤ n ≤ t`, and an order that puts the signs `+1`
 first. A weight `u = (u_τ)` is admissible here if each `u_τ` is dominant within each sign block and its entries at the
-signs `−1` exceed those at the signs `+1` by at least `300n_*`. `m_u(h) = ∏_τ (quotient of principal minors of weight
-u_τ)(h_τ)` is the basic holomorphic function on the real group `G_∞ = ∏_τ U(diag s)`, `‖h‖` the largest operator norm
-at a place, and a bounded function `F` has a peak at `g` if `|F(g)| > sup|F|/2`.
+signs `−1` exceed those at the signs `+1` by at least `300n_*`. The basic holomorphic function on the real group
+`G_∞ = ∏_τ U(diag s)` is the model function `m_u = m^hol_u` of HolomorphicDiscreteSeriesOfUnitaryGroups §6.3 for that
+order, `m_u(h) = ∏_τ m^hol_{u_τ}(h_τ)`, each factor a quotient of principal minors of weight `u_τ`; `‖h‖` is the
+largest operator norm at a place, and a bounded function `F` has a peak at `g` if `|F(g)| > sup|F|/2`.
 
 (a) Prove: for admissible `u`, `u′` with `|u_τ(i)| ≤ 5b`: `∫_{G_∞}|m_u|² > 0`, the function `|m_{u′}(h)|·‖h‖^{6n_*}` is
 integrable, and `∫_{G_∞}|m_{u′}(h)|·‖h‖^{6n_*} dh ≤ b^{n_*}·∫_{G_∞}|m_u|²`.
@@ -1274,7 +1290,9 @@ vanish for the data `v_P ⊗ Ψ ⊗ vac`, obtained from the vacuum by the Schrö
 
 *Origin:* adapted from the tower property of theta lifts (Rallis (1984a); for unitary groups C. Wu (2021); Ginzburg,
 Jiang and Soudry (2009); Jiang and Wu (2016)): here the step from `W` to `W ⊕ ℍ^l` for a function on a definite group of
-large rank killed by a Hecke polynomial at a small point.
+large rank killed by a Hecke polynomial at a small point. (b) follows from the trivial bound for the Hecke operators on
+bounded functions, `T_{w,i}` being a sum of as many translations as its double coset has single cosets
+(WeilRepresentationsOnBanachSpacesOfData §9.1 (b)).
 
 *Method of the formal proof:* the constant term of the descent to `W ⊕ ℍ^l` along the Siegel parabolic of the planes
 is a descent to `W`, which vanishes, so the zero term contributes nothing; the rest is bounded (the bound for the theta
@@ -1396,27 +1414,43 @@ Layer 4 is a product of such ratios.
 
 *Origin:* adapted from the integral group-ring elements that interpolate twisted Hecke L-values
 (Katz (1978); as theta elements, Bertolini and Darmon (1996), Chida and Hsieh (2018)): here only the side of the squared
-norms of theta lifts from `U(1)`.
+norms of theta lifts from `U(1)`. The integral measures of (a) are given by elements of the group ring (Mathlib's
+`MonoidAlgebra`) over the class group of `U(1)` at the tame level, with the presentation by points of `U(1)(𝔸)` used by
+[ShortProof] expressed as a theorem on them.
 
 *Method of the formal proof:* the lift is a finite sum of values of the theta kernel of a point datum, whose jets are
 integral away from the modulus after multiplication by `n_ν` (ThetaLiftChainsAndTheSeesawIdentity §1.5). Expanding
 `‖φ‖²` over the classes of `U(1)` and the units at the modulus gives a double sum of values of the tame character times
 pairings that depend on the modulus only; the stabiliser orders divide `n_GL`.
 
+*Proof route:* (a) A point `u ∈ U(1)(𝔸)` has a class `[u] ∈ Cl_Q`, and `ϑ′(u) = ϑ′([u])` for every tame `ϑ′` with
+`Q(ϑ′) = Q`. By `MonoidAlgebra.lift_single` and additivity, `Σ_a c_a·ϑ′(u_a) = ϑ′(Σ_a c_a[u_a])`, so a presentation
+by points gives `Θ = Σ_a c_a[u_a] ∈ R_Q[Cl_Q]`; conversely `Θ = Σ_g a_g[g]` is presented by points `u_g` in the classes
+`g` with the coefficients `a_g`.
+
 Let `D` be the data, `p = (ν, z)` a critical pair with `z ≥ 2`, `ϑ` a tame character, and the notation of 2.5.
 
-(a) A function `F` of the tame characters is an integral measure at the modulus `Q = Q(ϑ)` if there are finitely many
-points `u_a ∈ U(1)(𝔸)` and numbers `c_a ∈ ℂ` with `|j(c_a)| ≤ 1` for every prime `l` not dividing `Nm Q` and every ring
-homomorphism `j : ℂ → ℂ_l`, such that `F(ϑ′) = Σ_a c_a·ϑ′(u_a)` for every tame character `ϑ′` with `Q(ϑ′) = Q`. Prove:
-if `F`
-is an integral measure at `Q`, so is `ϑ′ ↦ |F(ϑ′)|²`.
+(a) Let `Q = Q(ϑ)`. The class group of `U(1)` at the tame level `Q` is the quotient `Cl_Q` of `[U(1)]` by the image of
+the norm-one ideles that are integral at every finite place and `≡ 1` modulo every place of `Q`; it is a finite abelian
+group, `[U(1)]` being compact and that image open (the group `Cl_Q` of SelmerBoundsForAnticyclotomicTwists §2.3,
+written there with finite ideles). A tame character `ϑ′` with `Q(ϑ′) = Q` has weight `0` and tame part trivial off `Q`
+(OneSidedPrimeSumBoundsAndAdmissibleData §3.4), so it factors through `Cl_Q`. `R_Q` is the ring of the
+`c ∈ ℂ` with `|j(c)| ≤ 1` for every prime `l` not dividing `Nm Q` and every ring homomorphism `j : ℂ → ℂ_l`, and
+`R_Q[Cl_Q]` is its group ring over `Cl_Q` (Mathlib `MonoidAlgebra R_Q Cl_Q`), on which a character `ϑ′` of `Cl_Q` is
+evaluated by its `R_Q`-linear extension, `ϑ′(Σ_g a_g[g]) = Σ_g a_g·ϑ′(g)` (Mathlib `MonoidAlgebra.lift`). A function
+`F` of the tame characters is an *integral measure at the modulus `Q`* if there is `Θ ∈ R_Q[Cl_Q]` with `F(ϑ′) = ϑ′(Θ)`
+for every tame character `ϑ′` with `Q(ϑ′) = Q`. Prove the presentation: `F` is an integral measure at `Q` exactly when
+there are finitely many points `u_a ∈ U(1)(𝔸)` and numbers `c_a ∈ R_Q` such that `F(ϑ′) = Σ_a c_a·ϑ′(u_a)` for every
+tame character `ϑ′` with `Q(ϑ′) = Q`. This presentation is a theorem, not a second definition. Prove: if `F` is an
+integral measure at `Q`, so is `ϑ′ ↦ |F(ϑ′)|²`.
 
-The name *integral measure* is this roadmap's: it is a finite combination of evaluations at points of `U(1)(𝔸)`, on
-the tame characters with one set of places `Q`, with coefficients integral at the primes not dividing `Nm Q`, and no
-compatibility between different `Q` is asked. It is not a `p`-adic measure in the sense of Katz (1978), a bounded
-measure on a Galois group of conductor `p^∞` times a fixed ideal that interpolates critical Hecke L-values
-(AutomorphicPadicLFunctionsPartII §8.5 (Critical Hecke-value interpolation over totally imaginary fields)), and no
-comparison with such a measure is stated.
+The name *integral measure* is this roadmap's: it is a measure on the finite group `Cl_Q` with values in `R_Q`, read on
+the tame characters with one set of places `Q`. These are all the characters of `Cl_Q`, the set `Q` being part of the
+datum of a tame character, and the characters of a finite abelian group separate the elements of its complex group ring,
+so `Θ` is determined by `F`; no compatibility between different `Q` is asked. It is not a `p`-adic measure in the sense
+of Katz (1978), a bounded measure on a Galois group of conductor `p^∞` times a fixed ideal that interpolates critical
+Hecke L-values (AutomorphicPadicLFunctionsPartII §8.5 (Critical Hecke-value interpolation over totally imaginary
+fields)), and no comparison with such a measure is stated.
 
 (b) Prove: `φ_{p,ϑ}(h) = Σ_c k_{p,ϑ}(g_c, h)`, where `k_{p,ϑ}(g, h)` is the vector of the jets, with variables scaled by
 `π_M·t₀`, of the theta function at `(g, h)` of the point datum (the vacuum scaled by `v₀^{2z}` off the level places; at
@@ -1428,7 +1462,9 @@ units of the residue fields at `Q(ϑ)`, with `g_c` the representative times an i
 integral algebraic part `n_L·L^alg(p, 1)` at the trivial twist is integral at every `ι`; and
 `ϑ′ ↦ n_L·L^alg(p, ϑ′)` is an integral measure at `Q(ϑ)` for every `ϑ`.
 
-*Needs:* 2.1, 2.5; ThetaLiftChainsAndTheSeesawIdentity §1.5, §1.7, §2.10; DivisibilityOfThetaDerivatives §4.6, §4.10.
+*Needs:* 2.1, 2.5; ThetaLiftChainsAndTheSeesawIdentity §1.5, §1.7, §2.10; DivisibilityOfThetaDerivatives §4.6, §4.10;
+OneSidedPrimeSumBoundsAndAdmissibleData §3.4 (tame characters); Mathlib (`MonoidAlgebra`, `MonoidAlgebra.lift`,
+`MonoidAlgebra.lift_single`).
 
 [ShortProof], `New/OneLift/HeckeValues/AlgebraicPartIntegrality.lean` (`New.Data.TameChar.IsIntegralMeasure`,
 `New.Data.TameChar.IsIntegralMeasure.norm_sq`, `New.Data.CriticalPair.pointDatum`,
@@ -1496,16 +1532,15 @@ integral; the mean over the classes of `U(1)` costs the `ℓ`-part of the class 
 Let `X` be lift data over the field `E` of the data, with lift `φ = φ_X` and `O = O_X`.
 
 (a) For a finite point `z` of `U(1)`, `T_z` is right translation of forms on `V` by the scalar matrix of `z`, multiplied
-by
-the value at `z` of the character of `V`. Prove: `⟨x, T_z y⟩ = ⟨T_{z⁻¹}x, y⟩`; `T_{z⁻¹}K_X(g) = K_X(gz)`; and `T_z φ =
-φ`.
+by the value at `z` of the character of `V`: the action of the centre of `U(V)` normalised by that character. Prove:
+`⟨x, T_z y⟩ = ⟨T_{z⁻¹}x, y⟩`; `T_{z⁻¹}K_X(g) = K_X(gz)`; and `T_z φ = φ`.
 
 (b) Prove: let `ℓ` be a prime, `ι : ℂ ≃ ℚ̄_ℓ` and `β` real. Suppose that the projection to the line `ℂφ` has denominator
 at
 most `β` at `ι` for `O` and the idempotent `e_1` of 1.3 (c), and that all stabilisers of the classes of
 `U(1)(E)\U(1)(𝔸_f)/J_X` are trivial. Then for all test forms `Ξ`, `Ξ′` of `O` at `ℓ`,
 `|ι⟨pr Ξ, pr Ξ′⟩| ≤ exp(β)·ℓ^{v_ℓ(h_X)}`, where `pr` is the orthogonal projection to `ℂφ` and `h_X` the number of those
-classes.
+classes, the class number of `U(1)` at the level `J_X`.
 
 CongruencesOfTwistedThetaLifts §7.2 (e) applies (b) to the line of the lift of a main pair, which gives the second
 clause of DeterminantsOfThetaLiftChains §1.3 (b).
@@ -1636,7 +1671,9 @@ height of `Γ_j` from Layer 6, give the cost of one lift.
 ### 7.1 Tuples of forms on `V°`, the gluing map and the slices of lifts
 
 *Origin:* particular to this proof: forms on `V_j` built from the first factors and arbitrary forms on the
-complementary block, whose pairing with a lift is the pairing of `y·𝖥_i` with the theta kernel of the block.
+complementary block, whose pairing with a lift is the pairing of `y·𝖥_i` with the theta kernel of the block. (e) is
+the global seesaw identity for the seesaw pair of `U(V″) × U(V°) ⊂ U(V_j)` and `U(W_j) ⊂ U(W_j) × U(W_j)`, in the form
+it takes for the definite group `U(V″) × U(V°)` (paragraph *In standard terms* below).
 
 *Method of the formal proof:* the splitting `V_j = V″ ⊕ V°` is a divided splitting of every descent pair `O_j(ϑ)`, and
 for
@@ -1644,6 +1681,20 @@ each choice `i` a lattice glued for `Λ_i` exists (3.2), the same for all twists
 form is the integral of `y` against the descent of the glued form, which by 3.3 (b) is a sum over the congruence group
 of products `Ξ_{ϑ,i}·θ°`; a good form is invariant under the congruence group, and 4.3 replaces `Ξ_{ϑ,i}` by
 `𝖥_i/c′_ϑ` up to the scale `c″`.
+
+*Proof route:* (e) By the definition of the adjoint and DeterminantsOfThetaLiftChains §2.1 (b),
+`⟨ζ, glue_ϑ^* Θ_{j,ϑ} y⟩ = ⟨glue_ϑ ζ, Θ_{j,ϑ} y⟩ = ∫_{[U(W_j)]} conj(D(g))·y(g) dg`, with `D` the normalised
+descent of `glue_ϑ ζ`; the integral converges absolutely, `y` being rapidly decreasing
+(ThetaLiftChainsAndTheSeesawIdentity §2.7) and theta kernels of moderate growth
+(WeilRepresentationsOnBanachSpacesOfData §6.4 (a)). The descent is linear, and `glue_ϑ ζ` is `M^{l₁}` times the sum,
+over the choices `i` and the classes `c` of `U(V°)`, of the class sums of product forms of 3.3 (b) for `γ = γ_i`,
+`s = Λ_i`, `φ = φ″_{ϑ,i}`, `η = ζ_i(c)` and `h° = h°_c`, with the characters `b = ν″` (4.3 (b)) and
+`b′ = υ₁^{m/2−j}` (4.6), whose product is the character of `V_j`. So by 3.3 (b), 7.1 (d) and the definition of
+`⟨ζ_i, θ°(g, ·)⟩` (4.6), `conj(D(g)) = M^{l₁}·Σ_i c_{γ_i}·Σ_{Y ∈ Γ} Ξ_{ϑ,i}(gỸ)·⟨ζ_i, θ°(gỸ, ·)⟩`, a finite sum,
+which is exchanged with the integral. `y` is fixed by `J_M` (ThetaLiftChainsAndTheSeesawIdentity §2.7), which
+contains the integral lifts `Ỹ` of the elements of `Γ`, these being `≡ 1` modulo `ϖ`; the substitution `g ↦ gỸ⁻¹`
+makes the `#Γ` terms equal. The integrands are rapidly decreasing because `y` is and the other factors have moderate
+growth.
 
 Let `D` be the data, `1 ≤ j ≤ m`, `ϑ` a twist, `O_j(ϑ)` the `j`-th descent pair
 (ThetaLiftChainsAndTheSeesawIdentity §2.18), and the notation of 3.4.
@@ -1679,8 +1730,18 @@ that is, of `c″·Υ_{ϑ,i}(h)`. Prove: `Ξ_{ϑ,i} = c″·Ξ^ex_{ϑ,i}`, with 
 (3.3) and `Γ` the
 congruence group (3.2), both independent of `ϑ`; the integrands are rapidly decreasing.
 
+**In standard terms.** (e) is the global seesaw identity (MetaplecticAutomorphicForms §6.15 (Global see-saw and
+spectral projection)) for the seesaw pair of `U(V″) × U(V°) ⊂ U(V_j)` and `U(W_j) ⊂ U(W_j) × U(W_j)`, with the
+compatible characters `b·b′ = ν_V` (WeilRepresentationsOnBanachSpacesOfData §6.3 (b)), for the datum of 3.3 (a), a sum
+over `Γ` of pure tensors. As `U(V″) × U(V°)` is definite, the pairings over it are, up to the factors `d·[K₀ : K]` of
+AdelicUnitaryGroupsAndAlgebraicModularForms §6.4 (b), (c), `d` the dimension of the weight and `K` the level, finite
+class sums of algebraic forms, and the identity reduces to the exchange of these sums with the integral over
+`[U(W_j)]`. The data are images of Schwartz–Bruhat functions, on which the kernels are constant multiples of those of
+MetaplecticAutomorphicForms §5.1, and a lift by such a kernel is a constant multiple of the global theta lift of the
+complex conjugate function (WeilRepresentationsOnBanachSpacesOfData §10.4 (b), §10.7 (e)).
+
 *Needs:* 1.1, 3.2, 3.3, 3.4, 3.5, 3.6, 4.3, 4.6; ThetaLiftChainsAndTheSeesawIdentity §2.7, §2.10, §2.17, §2.18;
-DeterminantsOfThetaLiftChains §2.1.
+DeterminantsOfThetaLiftChains §2.1; WeilRepresentationsOnBanachSpacesOfData §6.4.
 
 [ShortProof], `New/OneLift/ComparisonOperator/GluingMaps.lean` (`New.Rows.hookNumberMinus`, `New.Data.FormTuples`,
 `New.Rows.IsIntegralFormTuple`, `New.Rows.formTupleNormSq`, `New.Rows.splittingV`, `New.Rows.gluingLevel`,
@@ -1720,7 +1781,9 @@ Prove, for `1 ≤ j ≤ m` and a twist `ϑ`:
 
 *Origin:* adapted from the published use of seesaw identities to pair a lift with an integral form built from theta
 series of the factors of a subgroup (Böcherer, Dummigan and Schulze-Pillot (2012); Prasanna (2006)): here for the lift
-`W_j → V_j` and the subgroup `U(V″) × U(V°)`, with the twist confined to one number.
+`W_j → V_j` and the subgroup `U(V″) × U(V°)`, with the twist confined to one number. (a) is the global seesaw identity
+for the definite group `U(V″) × U(V°)`, written with class sums as 7.1 (e) (paragraph *In standard terms* of 7.1),
+composed with the third exchange 4.3 (a) in the form 7.1 (d).
 
 *Method of the formal proof:* (a) is 7.1 (d), (e). For (b), a false lift is killed by the hyperplane sums at the chosen
 places (as every form in the image of `e₀` is), by the descent (it is orthogonal to the lifts, and the descent is the
@@ -1846,22 +1909,26 @@ OneSidedPrimeSumBoundsAndAdmissibleData §1.2, §3.3, §4.1, §4.2; SecondMoment
 
 The standard theory is the reference for the objects of the route that have a standard counterpart, and this layer
 states how they are related. The denominator of a projection (1.4) is compared in 8.1 with the congruence module of a
-subspace in the lattice of the forms integral at a prime, which, for the eigenspace of an augmentation of a
-commutative algebra of integral endomorphisms whose complex span is stable under adjoints, is the congruence module of
-that augmentation, PadicFamilies §1.7 (The congruence module of an augmentation). The algebraic part of a pair (2.5)
-is compared in 8.2 with the partial Hecke L-value of the twisted character. Two further comparisons are stated in
-other places: the norm identity 2.3 (b) is a rank-one case of the Rallis inner product formula, and the formula for
-sharp data on which it rests is compared with that formula in SiegelWeilAndRallisFormulasOnUnitaryGroups §7.2 (d), (e)
-(paragraph *In standard terms* of 2.3); the class-sum inner product of algebraic forms is a positive multiple of the
-Petersson product (Conventions). The exchange identity of DeterminantsOfThetaLiftChains §3.10, which Layers 3 and 4
-apply, is particular to the route: it is not the first term identity of the regularised Siegel–Weil formula, and no
-comparison with that identity is stated. Layers 1 to 7 do not use this layer.
+subspace in the lattice of the forms integral at a prime, the congruence module of PadicFamilies §1.7 (The congruence
+module of an augmentation) for an augmentation attached to the subspace, which is also that of every augmentation of a
+commutative algebra of integral endomorphisms, with complex span stable under adjoints, whose eigenspace the subspace
+is. The algebraic part of a pair (2.5) is compared in 8.2 with the partial Hecke L-value of the twisted character. Two
+further comparisons are stated in other places: the norm identity 2.3 (b) is a rank-one case of the Rallis inner product
+formula, and the formula for sharp data on which it rests is compared with that formula in
+SiegelWeilAndRallisFormulasOnUnitaryGroups §7.2 (d), (e) (paragraph *In standard terms* of 2.3); the class-sum inner
+product of algebraic forms is a positive multiple of the Petersson product (Conventions). Where a supplier states the
+standard object in the generality needed, it is used where it is introduced, and no comparison is needed here: the Hecke
+polynomials (1.2), the group rings of the integral measures (6.1) and the model function (4.5); and 7.1 (e), with the
+gluing identity 7.3 (a), is read as the seesaw identity in the paragraph *In standard terms* of 7.1. The exchange
+identity of DeterminantsOfThetaLiftChains §3.10, which Layers 3 and 4 apply, is particular to the route: it is not the
+first term identity of the regularised Siegel–Weil formula, and no comparison with that identity is stated. Layers 1 to
+7 do not use this layer.
 
 ### 8.1 The denominator of a projection and the congruence module
 
-*Origin:* this roadmap's own formulation: the denominator of 1.4 read through the congruence module of a subspace in
-the lattice of the forms integral at `ι`, and that module identified, for an eigenspace, with the congruence module of
-an augmentation of PadicFamilies §1.7 (The congruence module of an augmentation). [ShortProof] states no such
+*Origin:* the canonical congruence module of PadicFamilies §1.7 (The congruence module of an augmentation), taken for
+an augmentation attached to a subspace of forms, with its presentation as a quotient of projections expressed as a
+theorem; this roadmap's own formulation reads the denominator of 1.4 through it. [ShortProof] states no such
 comparison.
 
 *Proof route:* (a) Every class of `U(V)(E)\U(V)(𝔸_f)/K_O` has a representative whose components above `ℓ` are integral
@@ -1904,7 +1971,13 @@ these characters, is the algebra of all such operators. As `ℂ` is flat over `�
 complex span of `ℋ`, so some nonzero multiple of `pr_Z` by an element of `𝔬_ι` lies in `ℋ`, and it annihilates `𝔭`,
 which acts by `0` on `Z`; so the subspace killed by `Ann_ℋ(𝔭)` lies in `ker pr_Z = Z^⊥`. Conversely, for `χ ≠ aug`
 there is `h ∈ 𝔭` with `χ(h) ≠ 0`, and every `h′ ∈ Ann_ℋ(𝔭)` has `χ(h)·h′y = h′hy = 0` for `y ∈ Z_χ`; so `Z^⊥`, the sum
-of the `Z_χ` with `χ ≠ aug`, is killed by `Ann_ℋ(𝔭)`. Then (a) gives the identification.
+of the `Z_χ` with `χ ≠ aug`, is killed by `Ann_ℋ(𝔭)`. So the congruence module of PadicFamilies §1.7 is
+`𝒜(O)_ι/((𝒜(O)_ι ∩ Z) ⊕ (𝒜(O)_ι ∩ Z^⊥))`, the sum being direct. For `Z ≠ 0`, `ℋ_Z` satisfies these hypotheses: it is
+commutative and contains `1`, and `aug_Z` is surjective; by (a), `pr_Z(𝒜(O)_ι)` is finitely generated and
+`𝒜(O)_ι ∩ Z` spans `Z`, so `δ·pr_Z` and `δ·(1 − pr_Z)` lie in `ℋ_Z` for some nonzero `δ ∈ 𝔬_ι`; hence the complex
+span of `ℋ_Z` is that of `pr_Z` and `1 − pr_Z`, stable under adjoints as `pr_Z` is self-adjoint, and the space on
+which every `h` acts by `aug_Z(h)` is the kernel of `δ·(1 − pr_Z)`, which is `Z`. So (d) with `ℋ = ℋ_Z` gives
+`Cong_ι(Z) = 𝒜(O)_ι/((𝒜(O)_ι ∩ Z) ⊕ (𝒜(O)_ι ∩ Z^⊥))`, and the isomorphism of (a) gives its presentation.
 
 Let `O` be a descent pair with `W` of rank `r`, `ℓ` a prime, `ι : ℂ ≃ ℚ̄_ℓ` as in 1.4, and `𝔬_ι` the ring of the
 complex numbers whose image under `ι` has absolute value at most `1`, a valuation ring of `ℂ` with value group `ℓ^ℚ`,
@@ -1917,14 +1990,20 @@ finite rank, the *normalised length* `len_ι(𝔑/𝔐)` is `−log_ℓ` of the 
 the matrix that expresses a basis of `𝔐` in a basis of `𝔑`; it does not depend on the bases, and it is the sum of the
 `−log_ℓ|ι(δ)|` over the elementary divisors `δ` of `𝔐` in `𝔑`. For `e ∈ ℂ[G_O]` and a subspace `Z ⊂ 𝒜(O)` with
 orthogonal projection `pr_Z`, `𝒴_ι(Z, e)` is the module of the forms of `𝒜(O)_ι` orthogonal to the false lifts for `e`
-and `Z^⊥` (1.3 (b)); the *congruence module* of `Z` is `Cong_ι(Z) = pr_Z(𝒜(O)_ι)/(𝒜(O)_ι ∩ Z)`, and
-`Den_ι(Z, e) = pr_Z(𝒴_ι(Z, e))/(𝒜(O)_ι ∩ Z)` is its submodule formed by the projections of the forms of `𝒴_ι(Z, e)`.
+and `Z^⊥` (1.3 (b)). For `Z ≠ 0`, `ℋ_Z` is the `𝔬_ι`-algebra of the endomorphisms `a·pr_Z + b·(1 − pr_Z)` of `𝒜(O)`,
+`a, b ∈ 𝔬_ι`, that preserve `𝒜(O)_ι`, and `aug_Z(a·pr_Z + b·(1 − pr_Z)) = a`. The *congruence module* of `Z` is
+`Cong_ι(Z) = Ψ_{aug_Z}(𝒜(O)_ι)`, the congruence module of PadicFamilies §1.7 (The congruence module of an augmentation)
+of the `ℋ_Z`-module `𝒜(O)_ι` at `aug_Z`, and `Cong_ι(0) = 0`. Its presentation
+`Cong_ι(Z) ≅ pr_Z(𝒜(O)_ι)/(𝒜(O)_ι ∩ Z)`, induced by `pr_Z`, is part of (a) below: a theorem, not a second definition;
+`len_ι(Cong_ι(Z))` is the normalised length of `pr_Z(𝒜(O)_ι)/(𝒜(O)_ι ∩ Z)`. `Den_ι(Z, e) = pr_Z(𝒴_ι(Z, e))/(𝒜(O)_ι ∩ Z)`
+is the submodule of that quotient formed by the projections of the forms of `𝒴_ι(Z, e)`.
 `n_O` is a positive common multiple of the orders `#Aut(h)` of the stabilisers of the classes at the level of `O`, and
 `v_ℓ` is the `ℓ`-adic valuation of integers. Prove:
 
 (a) `𝒜(O)_ι` is a free `𝔬_ι`-module of rank `dim 𝒜(O)` that spans `𝒜(O)`;
 `𝒜(O)_ι ∩ Z ⊆ pr_Z(𝒴_ι(Z, e)) ⊆ pr_Z(𝒜(O)_ι)` are free of rank `dim Z`; `pr_Z` induces an isomorphism
-`𝒜(O)_ι/((𝒜(O)_ι ∩ Z) ⊕ (𝒜(O)_ι ∩ Z^⊥)) ≅ Cong_ι(Z)`; and `len_ι(Den_ι(Z, e)) ≤ len_ι(Cong_ι(Z))`.
+`𝒜(O)_ι/((𝒜(O)_ι ∩ Z) ⊕ (𝒜(O)_ι ∩ Z^⊥)) ≅ pr_Z(𝒜(O)_ι)/(𝒜(O)_ι ∩ Z)`, and with (d) for `ℋ_Z` the presentation
+`Cong_ι(Z) ≅ pr_Z(𝒜(O)_ι)/(𝒜(O)_ι ∩ Z)`; and `len_ι(Den_ι(Z, e)) ≤ len_ι(Cong_ι(Z))`.
 
 (b) For a real `β`, these are equivalent: there is an endomorphism `Λ` of `Z` with `|ι(det Λ)| ≥ exp(−dim Z·r·β)` such
 that `Λ(pr_Z y)` is integral at `ι` for every `y ∈ 𝒴_ι(Z, e)`; and `len_ι(Den_ι(Z, e))·log ℓ ≤ dim Z·r·β`. In
@@ -1941,7 +2020,8 @@ let `aug : ℋ → 𝔬_ι` be a surjective homomorphism of `𝔬_ι`-algebras w
 of the `y ∈ 𝒜(O)` with `hy = aug(h)y` for every `h ∈ ℋ`. Then the elements of `𝒜(O)_ι` killed by `𝔭` are those of
 `𝒜(O)_ι ∩ Z`, those killed by `Ann_ℋ(𝔭)` are those of `𝒜(O)_ι ∩ Z^⊥`, and `Cong_ι(Z)` is the congruence module of
 PadicFamilies §1.7 (The congruence module of an augmentation) of the `ℋ`-module `𝒜(O)_ι` at `aug`, the quotient of
-`𝒜(O)_ι` by the sum of its submodules killed by `𝔭` and by `Ann_ℋ(𝔭)`.
+`𝒜(O)_ι` by the sum of its submodules killed by `𝔭` and by `Ann_ℋ(𝔭)`; for `Z ≠ 0`, `ℋ_Z` and `aug_Z` satisfy these
+hypotheses, so every such augmentation gives the module `Cong_ι(Z)` defined with `ℋ_Z`.
 
 The hypothesis of (d) bears on the complex span of `ℋ`, and not on `ℋ`, which contains `𝔬_ι·1`: for `ℓ = 5` and `ι`
 with `|ι(2 + i)| < 1`, `a = (2 + i)/(2 − i)` lies in `𝔬_ι` and its complex conjugate `a⁻¹` does not, so the adjoint
@@ -1952,6 +2032,18 @@ DeterminantsOfThetaLiftChains §1.3 (b), the clause that 7.5 (b) uses. The denom
 the integral forms orthogonal to the false lifts, and the pairings of their images with the forms integral at every
 embedding: it bounds `Den_ι(Z, e)`, and the implication stated here goes from a bound for `Cong_ι(Z)` to a bound for
 the denominator.
+
+The lengths that are attached to a congruence module over a discrete valuation ring (the finite-length statement of
+PadicFamilies §1.7; LengthBoundsInPadicFamilies §1.7a) do not serve here, for two reasons. The base is `𝔬_ι`: as an
+`𝔬_ι`-module `𝔬_ι/ℓ𝔬_ι` has infinite length, the ideals generated by the `ℓ^{1/k}` forming an infinite chain, so these
+lengths are not defined; and to descend to a subfield of `ℂ` on which `ι` induces a discrete valuation, `Z` would have
+to be defined over that subfield, which is not established for the range of `Θ_{j,ϑ}`, to which 7.5 (b) applies the
+definition. The lattice is `𝒴_ι(Z, e)` and not `𝒜(O)_ι`: for `Z` a Hecke-stable space spanned by lifts, the
+denominators are bounded with Hecke operators (CongruencesOfTwistedThetaLifts §6.8, §6.9), which act by one scalar on
+each joint eigenspace of the Hecke polynomial operators, so they do not separate `Z` from `Z^⊥` inside an eigenspace
+that meets both, and the bound of CongruencesOfTwistedThetaLifts §6.9 does not concern that part of `Cong_ι(Z)`. The
+forms of `e𝒜(O) ∩ Z^⊥` in such an eigenspace have the Hecke polynomials of a lift, so they are false lifts (2.2 (e)),
+and a form orthogonal to the false lifts has no component along them.
 
 Check: in `ℂ²` with the standard inner product and the lattice `𝔬_ι²`, the line `Z = ℂ·(1, 1)` has
 `pr_Z(𝔬_ι²) = 𝔬_ι·(1/2, 1/2)`, and `pr_Z(𝔬_ι²)/(𝔬_ι² ∩ Z) ≅ 𝔬_ι/2𝔬_ι` has normalised length `1` if `ℓ = 2` and `0`
@@ -1971,20 +2063,20 @@ no such comparison.
 
 *Proof route:* (a) The lift data `X` of `(p, ϑ)` (2.5 (a)) have `#n = 2z`, the chosen places `𝒞`, the twist places
 `Q(ϑ)`, the row lengths `c(τ) − z` and the character `νϑ`, so 2.3 (b) with `k = z` gives
-`‖φ_X‖² = C·∏_{w∈𝒞}(q_w − 1)·∏_τ (c(τ) − z)!·dim ρ_{O_{p,ϑ}}·L^{𝒞∪Q(ϑ)}(z, (νϑ)⁻¹)·Nm Q(ϑ)^{2z−1}`, `Nm Q(ϑ)` being
-the product of the norms of the places of `Q(ϑ)` (DeterminantsOfThetaLiftChains, Conventions). Multiplying by
-`|v₀^{2z}·(π_M·t₀)^j|²` and dividing by `Nm Q(ϑ)^{2z−1}` gives (a); no factor other than the L-value depends on `ϑ`.
-As the L-value is not `0` (2.5 (b)), the number `A` of 2.5 (b) is determined, and it is `A_p`. (b) By 6.1 (c),
-`n_L·L^alg(p, ϑ) = Σ_a c_a·ϑ(u_a)` with finitely many `u_a ∈ U(1)(𝔸)` and coefficients `c_a` such that `|ι′(c_a)| ≤ 1`
-for every prime `l` not dividing `Nm Q(ϑ)` and every ring homomorphism `ι′ : ℂ → ℂ_l` (the homomorphisms written `j`
-in 6.1; here `j` is the sum of the row lengths). A transcendental number has, for every prime `l`, a ring homomorphism
-`ι′ : ℂ → ℂ_l` that sends it to an element of absolute value above `1`: send it to a transcendental element of `ℂ_l`
-of absolute value above `1` and extend along a transcendence basis, `ℂ_l` being algebraically closed of the same
-transcendence degree as `ℂ`. So every `c_a` is algebraic. A tame character has weight `0` and a tame part supported on
-`Q(ϑ)`, so it is trivial on an open subgroup of the compact group `[U(1)]`, which has finite index, and its values are
-roots of unity. Hence `n_L·L^alg(p, ϑ)` is algebraic, and it is positive by 2.5 (b). At `ϑ = 1` it is integral at
-every `ι` (6.1 (c)); every embedding of a number field into `ℚ̄_ℓ` extends to an isomorphism `ℂ ≃ ℚ̄_ℓ`, so it is an
-algebraic integer. By 2.5 (b) the ratio is the quotient of the values at `ϑ` and at `1`.
+`‖φ_X‖² = C·∏_{w∈𝒞}(q_w − 1)·∏_τ (c(τ) − z)!·dim ρ_{O_{p,ϑ}}·L^{𝒞∪Q(ϑ)}(z, (νϑ)⁻¹)·Nm Q(ϑ)^{2z−1}`, `Nm Q(ϑ)` being the
+product of the norms of the places of `Q(ϑ)` (DeterminantsOfThetaLiftChains, Conventions). Multiplying by
+`|v₀^{2z}·(π_M·t₀)^j|²` and dividing by `Nm Q(ϑ)^{2z−1}` gives (a); no factor other than the L-value depends on `ϑ`. As
+the L-value is not `0` (2.5 (b)), the number `A` of 2.5 (b) is determined, and it is `A_p`. (b) By 6.1 (c) and the
+presentation of 6.1 (a), `n_L·L^alg(p, ϑ) = Σ_a c_a·ϑ(u_a)` with finitely many `u_a ∈ U(1)(𝔸)` and coefficients `c_a`
+such that `|ι′(c_a)| ≤ 1` for every prime `l` not dividing `Nm Q(ϑ)` and every ring homomorphism `ι′ : ℂ → ℂ_l` (the
+homomorphisms written `j` in 6.1; here `j` is the sum of the row lengths). A transcendental number has, for every prime
+`l`, a ring homomorphism `ι′ : ℂ → ℂ_l` that sends it to an element of absolute value above `1`: send it to a
+transcendental element of `ℂ_l` of absolute value above `1` and extend along a transcendence basis, `ℂ_l` being
+algebraically closed of the same transcendence degree as `ℂ`. So every `c_a` is algebraic. A tame character has weight
+`0` and a tame part supported on `Q(ϑ)`, so it is trivial on an open subgroup of the compact group `[U(1)]`, which has
+finite index, and its values are roots of unity. Hence `n_L·L^alg(p, ϑ)` is algebraic, and it is positive by 2.5 (b). At
+`ϑ = 1` it is integral at every `ι` (6.1 (c)); every embedding of a number field into `ℚ̄_ℓ` extends to an isomorphism
+`ℂ ≃ ℚ̄_ℓ`, so it is an algebraic integer. By 2.5 (b) the ratio is the quotient of the values at `ϑ` and at `1`.
 
 Let `D` be the data and `p = (ν, z)` a critical pair with `z ≥ 2`, `ν` of weight `−c`, with the notation of 2.5
 (`j = Σ_τ (c(τ) − z)`, `v₀`, `t₀`, `n_L`). The weight representation `ρ_{O_{p,ϑ}}` has the single row `c(τ) − z` at
@@ -2000,7 +2092,11 @@ for `ϑ = 1`; hence `ratio(p, ϑ, +1)` (DeterminantsOfThetaLiftChains §1.1) is 
 The constant `A_p` is not compared here with the period by which the literature forms the algebraic part of a critical
 Hecke L-value, a power of `2πi` times a product of CM periods (AutomorphicPadicLFunctionsPartII §5.8 (Katz–Shimura
 algebraicity for totally imaginary extensions)): whether `A_p` times such a period is algebraic is not stated. The
-ratios `ratio(p, ϑ, s)` do not involve `A_p`.
+normalisation by such periods would not serve the uses of `n_L·L^alg(p, ϑ) = A_p·L^{𝒞∪Q(ϑ)}(z, (νϑ)⁻¹)` in 6.1 (c)
+and 6.2, which need integrality at every `ι` and bounds for every conjugate under `Aut(ℂ)`: for that normalisation,
+integrality is known for regularised values after inverting finitely many primes (AutomorphicPadicLFunctionsPartII
+§5.7), and boundedness at the primes ordinary for the type (its §8.5); neither gives every `ι` or a bound for the
+conjugates. The ratios `ratio(p, ϑ, s)` do not involve `A_p`.
 
 *Needs:* 2.3, 2.5, 6.1; DeterminantsOfThetaLiftChains, Conventions (tame characters, `Nm Q(ϑ)`), §1.1 (the ratio of a
 pair).
@@ -2044,6 +2140,11 @@ pair).
   SiegelWeilAndRallisFormulasOnUnitaryGroups §7.2.
 - The comparison of algebraic forms and class sums with automorphic forms and Petersson products:
   AdelicUnitaryGroupsAndAlgebraicModularForms §8.1, §8.5, §8.6.
+- The Hecke polynomials at split places, their adjoints and their commutation (1.2):
+  WeilRepresentationsOnBanachSpacesOfData §9.2.
+- The global seesaw identity, of which 7.1 (e) is the form for a definite subgroup (paragraph *In standard terms* of
+  7.1): MetaplecticAutomorphicForms §6.15.
+- Group rings and the evaluation of characters on them (6.1): Mathlib (`MonoidAlgebra`, `MonoidAlgebra.lift`).
 
 ## Exact supplier contracts
 
@@ -2080,22 +2181,29 @@ SecondMomentsOfPoincareSeries §2.3 (`dim 𝒢(W_j) = dim 𝒯`), §5.7 (c) (`d_
 Petersson product); SiegelWeilAndRallisFormulasOnUnitaryGroups §1.5 (c), §4.5 (the vacuum sum in rank one as an
 L-value, the inner product formula for sharp data), and its §7.2 (d), (e) for their comparison with the Rallis inner
 product formula; HolomorphicDiscreteSeriesOfUnitaryGroups §4.1, §5.4, §5.5, §6.3,
-§6.4 (products of principal minors, bounds for `c_λ`, peaks of holomorphic forms);
-WeilRepresentationsOnBanachSpacesOfData §5.3, §5.4, §6.9, §8.10, §9.3 (data above a set of places, mixed models,
-vanishing of descents, Hecke polynomials through theta lifts); AdelicUnitaryGroupsAndAlgebraicModularForms §3.6 (the
-Iwasawa decomposition), §3.9 (c), §4.4 (b), §6.3 (a), §6.4 (c), §6.6 (a), (b), (f) (levels given by reductions at
-finitely many places, finiteness of classes, class sums as Petersson products, the `p`-adic gauge and the integrality
-of class-sum pairings), and its §8.1 (b), §8.5 (c), §8.6 (a), (b) (the Petersson product as the inner product of `L²`
-for the quotient measure, forms of a parameter as cusp forms, algebraic forms and their gauge as algebraic modular
-forms with `p`-adic coefficients and their lattice).
+§6.4 (products of principal minors and the model function, bounds for `c_λ`, peaks of holomorphic forms);
+WeilRepresentationsOnBanachSpacesOfData §5.3, §5.4, §6.4, §6.9, §8.10, §9.2, §9.3 (data above a set of places, growth
+of theta kernels, mixed models, vanishing of descents, Hecke polynomials at split places and through theta lifts);
+AdelicUnitaryGroupsAndAlgebraicModularForms §3.6 (the Iwasawa decomposition), §3.9 (c), §4.4 (b), §6.3 (a), §6.4 (c),
+§6.6 (a), (b), (f) (levels given by reductions at finitely many places, finiteness of classes, class sums as Petersson
+products, the `p`-adic gauge and the integrality of class-sum pairings), and its §8.1 (b), §8.5 (c), §8.6 (a), (b)
+(the Petersson product as the inner product of `L²` for the quotient measure, forms of a parameter as cusp forms,
+algebraic forms and their gauge as algebraic modular forms with `p`-adic coefficients and their lattice).
+LengthBoundsInPadicFamilies §1.7a, named in 8.1 for the lengths over a discrete valuation ring that do not serve
+there; no statement of this roadmap rests on it.
 
 ### From general roadmaps of the library
 
-PadicFamilies §1.7 (The congruence module of an augmentation), for 8.1 (d) and the reading of 1.4; PadicFamilies §1.8
-(The congruence ideal of an augmentation), named in 1.4 for what a congruence ideal is.
-AutomorphicPadicLFunctionsPartII §5.8 (Katz–Shimura algebraicity for totally imaginary extensions) and §8.5 (Critical
-Hecke-value interpolation over totally imaginary fields), named in 2.5, 6.1 and 8.2 for what the algebraic part of a
-critical Hecke L-value and a `p`-adic measure are in the literature; no statement of this roadmap rests on them.
+PadicFamilies §1.7 (The congruence module of an augmentation), for the definition of `Cong_ι(Z)` and 8.1 (d), and the
+reading of 1.4; PadicFamilies §1.8 (The congruence ideal of an augmentation), named in 1.4 for what a congruence
+ideal is.
+MetaplecticAutomorphicForms §6.15 (Global see-saw and spectral projection), with its §5.1, named in 7.1 and 7.3 for
+what the seesaw identity is; no statement of this roadmap rests on it.
+AutomorphicPadicLFunctionsPartII §5.7 (Regularized integrality and algebraicity), §5.8 (Katz–Shimura algebraicity for
+totally imaginary extensions) and §8.5 (Critical Hecke-value interpolation over totally imaginary fields), named in
+2.5, 6.1 and 8.2 for what the algebraic part of a critical Hecke L-value and a `p`-adic measure are in the literature
+and why that normalisation is not used; no statement of this roadmap rests on them.
+Mathlib: `MonoidAlgebra`, `MonoidAlgebra.lift` and `MonoidAlgebra.lift_single`, for the integral measures of 6.1.
 
 ## References
 
