@@ -138,8 +138,8 @@ Alexander polynomial and Riley's polynomial.
   `[[λ, 1], [0, λ⁻¹]]` and `B(λ, u)` is `[[λ, 0], [−u, λ⁻¹]]` in `Matrix.SpecialLinearGroup (Fin 2) R`
   (`rileyA`, `rileyB`), so that `tr(A B⁻¹) = 2 + u` and `tr A = tr B = λ + λ⁻¹`. Write
   `y = λ² + λ⁻²`. This is the normalization of Macasieb–Petersen–van Luijk, §2.2.2, with their
-  `r = 2 + u`. Riley's paper normalizes the lower left entry differently; only the normalization
-  pinned here is used.
+  `r = 2 + u`. Other sign and scaling conventions for the lower left entry occur in the
+  literature; only the normalization pinned here is used.
 
 ## Layer 1: tangles, their exteriors and their closures
 
@@ -310,7 +310,7 @@ from `pᵢ × {0}` to `pᵢ × {1}`, oriented upward (Habegger–Lin). Prove:
   units (§1.1 and GeometricTopology 4.2.8);
 - the closure `σ̂` of 1.3 is an ordered oriented `n`-component link, and every ordered oriented
   link is the closure of a string link (comb the link into a cylinder along a choice of one point
-  per component, Habegger–Lin §1);
+  per component, as in Habegger–Lin);
 - for `n = 1` this is Layer 2.1's cylinder form of long knots.
 
 **Checks.**
@@ -439,7 +439,7 @@ point on the torus off the knot. Prove:
 - **meridian**: for any integers `c, d` with `pc + qd = 1`, a positive meridian is conjugate to
   `v^c u^d`; the conjugacy class does not depend on `(c, d)`, since changing `(c, d)` to
   `(c + kq, d − kp)` multiplies by the central `v^{kq} u^{−kp} = 1`, and it is the one whose
-  image in `H₁` is `1` among the classes `v^c u^d` (Burde–Zieschang, Proposition 3.28);
+  image in `H₁` is `1` among the classes `v^c u^d` (Burde–Zieschang, Proposition 3.28(b));
 - **longitude and fibre**: `h = uᵖ = v^q` is central and is the class of a regular fibre of the
   Seifert fibration of GraphManifolds §3.3; the preferred longitude is
   `λ = h μ^{−pq}`, so the fibre slope is `pq μ + λ`, matching that section; the peripheral subgroup is
@@ -595,7 +595,7 @@ Prove:
   surfaces exist (the class of `P` minus `w λ_V` vanishes in `H₁(V ∖ P, ∂V)`, and GeometricTopology
   4.3's construction of Seifert surfaces applies relatively); `g(V, P)` is the least genus;
 - **Schubert's theorem**: for nontrivial `J` and `w_geom(P) ≥ 1`,
-  `g(P(J)) = g(V, P) + |w(P)| g(J)` (Schubert 1953, Kapitel II; Schultens, Theorem 2). The
+  `g(P(J)) = g(V, P) + |w(P)| g(J)` (Schubert 1953; Schultens, Theorem 2). The
   inequality `≤` glues a minimal relative Seifert surface to `|w|` parallel copies of a minimal
   Seifert surface of `J`. For `≥`, put a minimal Seifert surface `F` of `P(J)` transverse to the
   companion torus `T`, remove inessential intersection curves by compressions and isotopies (`F`
@@ -629,7 +629,7 @@ Prove:
 
 ### 5.4 Seifert's formula for the Alexander polynomial
 
-Prove `Δ_{P(J)}(t) ≐ Δ_{P(U)}(t) · Δ_J(t^{w(P)})` (Seifert 1950; Lickorish, Theorem 6.15), with `≐`
+Prove `Δ_{P(J)}(t) ≐ Δ_{P(U)}(t) · Δ_J(t^{w(P)})` (Seifert 1950; Lickorish, Theorem 6.15, as restated in McConkey–Seaton, Introduction, equation (1)), with `≐`
 equality up to the units `±tᵏ` of `ℤ[t^{±1}]`, and with GeometricTopology 4.4's Conway
 normalization equality on the nose. Route: the infinite cyclic cover of `X_{P(J)}` restricted to
 `X_J` is `gcd`-many copies (`|w|` sheets glued cyclically) of the `w`-fold cyclic cover of the
@@ -716,7 +716,7 @@ Prove, with `a`, `b` the positive meridians of the two bridges of the diagram (M
   in Rolfsen, §3.D, and MPvL §2.3, Figure 4);
 - **even `l = 2n`**: `π₁(X_{J(k, 2n)}) ≅ ⟨a, b | a wₖⁿ = wₖⁿ b⟩` with `wₖ = (ab⁻¹)ᵐ(a⁻¹b)ᵐ` for
   `k = 2m` and `wₖ = (ab⁻¹)ᵐ ab (a⁻¹b)ᵐ` for `k = 2m + 1` (`doubleTwistWord`, `DoubleTwistGroup`;
-  MPvL §2.3, equations (4)–(5); Hoste–Shanahan, Proposition 1), by Tietze moves from the Wirtinger presentation:
+  MPvL §2.3, equations (4)–(5), citing Hoste–Shanahan, Proposition 1), by Tietze moves from the Wirtinger presentation:
   the meridians of each twist box are expressed as conjugates of `a` and `b` by powers of the box
   word, and one closing relation is redundant (GeometricTopology 4.4.8's argument);
 - **odd `l = 2n + 1`**: `π₁(X_{J(k, 2n + 1)}) ≅ ⟨a, b | a wₖⁿ b = wₖⁿ⁺¹⟩` (MPvL §2.3, equation (6)) for `k` even;
@@ -747,8 +747,9 @@ twists and one with `n` full twists. Prove:
   agrees, through the dictionary of 6.1, with the polynomial that GeometricTopology 4.4.8 item 3
   computes for every two-bridge knot, which is the comparison to prove;
 - `J(2m, 2n)` is fibred iff `|mn| = 1` (an alternating knot is fibred iff its Alexander polynomial
-  is monic, Burde–Zieschang, Proposition 13.26; every two-bridge knot has an alternating diagram,
-  its 4-plat with continued fraction entries of one sign, Burde–Zieschang, Chapter 12), so the
+  is monic, Burde–Zieschang, Proposition 13.26(c); every two-bridge knot has an alternating diagram,
+  its 4-plat with continued fraction entries of one sign, Burde–Zieschang, Propositions 12.13 and
+  12.15), so the
   fibred ones among them are the trefoils and the figure-eight (compare MPvL §7, after Lemma 7.3).
 
 **Checks.**
@@ -773,8 +774,8 @@ For a word `v ∈ F(a, b)` and a commutative ring `R`, let `ρ_{λ,u}` be the ho
 2. **Riley's criterion.** For the two-bridge word `v` of a relation `v a = b v` in which the
    exponents of `v` are palindromic (in particular `v = wₖ⁻ⁿ` for `J(k, 2n)`), the four entries of
    `ρ(v) A − B ρ(v)` generate the ideal `(F_v)` of `ℚ[λ^{±1}, u]`, and the `(1, 2)` entry of
-   `A ρ(v)⁻¹ − ρ(v)⁻¹ B` is a unit `±λ^{2j}` times `F_v` (Riley 1984, Theorem 1; MPvL Proposition
-   2.2). Hence over a field of characteristic zero, `ρ_{λ,u}` factors through `⟨a, b | va = bv⟩` iff
+   `A ρ(v)⁻¹ − ρ(v)⁻¹ B` is a unit `±λ^{2j}` times `F_v` (MPvL Proposition 2.2, whose proof cites
+   Riley 1984, Theorem 1). Hence over a field of characteristic zero, `ρ_{λ,u}` factors through `⟨a, b | va = bv⟩` iff
    `F_v(λ, u) = 0` (`exists_lift_doubleTwist_iff`).
 3. **Integrality and symmetry.** `F_v ∈ ℤ[u, y]` with `y = λ² + λ⁻²`
    (`exists_mvPolynomial_rileyValue_doubleTwist` for `v = wₖ⁻ⁿ`; MPvL Proposition 2.2 gives
@@ -954,14 +955,18 @@ of pairs in `SL₂` and the Fricke identity), for the trace readings of §6.4.
 - R. Budney, *Little cubes and long knots*, Topology 46 (2007), 1–27, arXiv math/0309427, §2 and
   Figure 2 (commutativity of concatenation of long knots).
 - G. Burde and H. Zieschang, *Knots*, de Gruyter Studies in Mathematics 5, 2nd ed. (2003),
-  Proposition 3.28 (torus-knot groups and their peripheral systems), Chapter 12 (two-bridge
-  knots), Proposition 13.26 (fibred alternating knots).
+  Proposition 3.28 (torus-knot groups and their peripheral systems), Chapter 12 (Montesinos links;
+  Proposition 12.13, the 4-plat normal form of two-bridge knots, and Proposition 12.15, two-bridge
+  knots are alternating), Proposition 13.26 (genus and fibredness of alternating knots).
 - N. Habegger and X.-S. Lin, *The classification of links up to link-homotopy*, J. Amer. Math. Soc.
-  3 (1990), 389–419, §1 (string links).
+  3 (1990), 389–419 (string links).
 - A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), Example 1.24 (torus-knot
   groups).
 - J. Hoste and P. D. Shanahan, *A formula for the A-polynomial of twist knots*, J. Knot Theory
-  Ramifications 13 (2004), 193–209, Proposition 1 (the presentation of `J(k, 2n)`).
+  Ramifications 13 (2004), 193–209, Proposition 1 (the presentation of `J(k, 2n)`; locator as cited
+  in Macasieb–Petersen–van Luijk, §2.3).
+- R. McConkey and L. J. Seaton, *Satellite operations and θ*, arXiv 2509.22939 (2025),
+  Introduction, equation (1) (restating Lickorish, Theorem 6.15).
 - W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Theorem 6.15
   (Alexander polynomial of satellites).
 - M. L. Macasieb, K. L. Petersen and R. M. van Luijk, *On character varieties of two-bridge knot
@@ -969,12 +974,13 @@ of pairs in `SL₂` and the Fricke identity), for the trace readings of §6.4.
   version): §1 and Figure 1 (the knots `J(k, l)`), §2.2 (Propositions 2.1, 2.2, Remark 2.3), §2.3
   (equations (4)–(6), Figure 4 and the 4-plat table), Lemma 7.3 (Alexander polynomials).
 - R. Riley, *Nonabelian representations of 2-bridge knot groups*, Quart. J. Math. Oxford 35 (1984),
-  191–208, Theorem 1.
+  191–208, Theorem 1 (locator as cited in the proof of
+  Macasieb–Petersen–van Luijk, Proposition 2.2).
 - D. Rolfsen, *Knots and Links*, Publish or Perish (1976), §3.C (torus-knot groups), §3.D (Wirtinger
   presentation).
-- H. Schubert, *Knoten und Vollringe*, Acta Math. 90 (1953), 131–286, Kapitel II (companions and
-  the genus formula).
+- H. Schubert, *Knoten und Vollringe*, Acta Math. 90 (1953), 131–286 (companions and the genus
+  formula).
 - J. Schultens, *Satellite knots*, in *Encyclopedia of Knot Theory*, CRC Press (2021), Theorem 2
-  (Schubert's genus formula).
+  (Schubert's genus formula; locator to the author's preprint of March 2018).
 - H. Seifert, *On the homology invariants of knots*, Quart. J. Math. Oxford 1 (1950), 23–32
   (Alexander polynomial of satellites).
