@@ -1211,15 +1211,19 @@ with
 `i` and
 every `ζ`, then `y = 0`.
 
-*Needs:* 3.4, 4.2, 4.4, 4.5; ThetaLiftChainsAndTheSeesawIdentity §2.7, §3.5; HolomorphicDiscreteSeriesOfUnitaryGroups §6.4 (a bounded nonzero function, in
-particular a nonzero rapidly decreasing form of a level, has a peak, a point where its absolute value exceeds half its
-supremum; let `F` be a function on the adelic unitary group of a hermitian space of signs `s` that is left invariant
-under the rational points, right invariant under the principal level of an integer `p` of `E` with `p̄ = −p` whose
-imaginary part at every infinite place is positive and at most `A′`, `A′ ≥ 1`, and holomorphic at every adelic
-translate, for an order that puts the signs `+1` first, of a weight `u` with `u_τ(i) + 1 ≤ u_τ(j)` whenever `s_i = +1`
-and `s_j = −1` and with entries of absolute value at most `A`, `A ≥ 2`; then at every peak `g` of `F` the first minimum
-of the lattice moved by `g`, the length of its shortest nonzero vector cut off at `1`, is at least `(A·A′)^{−1/2}`, so
-the peaks are not deep in a cusp).
+*Needs:* 3.4, 4.2, 4.4, 4.5; ThetaLiftChainsAndTheSeesawIdentity §2.7, §3.5;
+SiegelWeilAndRallisFormulasOnUnitaryGroups §4.6 (the reproducing formula: at each point, the integral over the real
+group of a rapidly decreasing automorphic function of a level against a holomorphic discrete series coefficient is a
+combination, with coefficients that do not depend on the function, of its integrals against theta kernels to a definite
+space of rank more than twice the source rank); HolomorphicDiscreteSeriesOfUnitaryGroups §6.4 (a bounded nonzero
+function, in particular a nonzero rapidly decreasing form of a level, has a peak, a point where its absolute value
+exceeds half its supremum; let `F` be a function on the adelic unitary group of a hermitian space of signs `s` that is
+left invariant under the rational points, right invariant under the principal level of an integer `p` of `E` with
+`p̄ = −p` whose imaginary part at every infinite place is positive and at most `A′`, `A′ ≥ 1`, and holomorphic at every
+adelic translate, for an order that puts the signs `+1` first, of a weight `u` with `u_τ(i) + 1 ≤ u_τ(j)` whenever
+`s_i = +1` and `s_j = −1` and with entries of absolute value at most `A`, `A ≥ 2`; then at every peak `g` of `F` the
+first minimum of the lattice moved by `g`, the length of its shortest nonzero vector cut off at `1`, is at least
+`(A·A′)^{−1/2}`, so the peaks are not deep in a cusp).
 
 [ShortProof], `New/OneLift/ComparisonOperator/ProductsSpan.lean` (`New.Data.exists_isPeak_carrierForm`,
 `New.Data.exists_sum_choiceFn_eq_integral`, `New.Data.integral_mul_sum_choiceFn_eq_zero`,
@@ -2109,7 +2113,7 @@ pair).
   use the false lifts (1.3) and the denominator of a projection (1.4); its §7.2 uses the step from a denominator bound
   on the line of a lift to the inner products of projected test forms (6.3 (b)).
 - SelmerBoundsForAnticyclotomicTwists §5.2 uses the integral algebraic part as an L-value and as an integral measure
-  (2.5, 6.1) and the period of the determinant kernel with its Euler factors (2.7).
+  (2.5, 6.1) and the period of the determinant kernel with its Euler factors (2.7) and its size (4.2 (a)).
 - Theorem C (DeterminantsOfThetaLiftChains §6.3) uses 7.5 (d) through DeterminantsOfThetaLiftChains §6.2.
 
 ## Scope and ownership
@@ -2178,9 +2182,10 @@ with determinant data).
 CompositeThetaLiftsAndShortForms §2.1, §2.2 (the numbers at a prime, and the prime sums grouped by primes);
 SecondMomentsOfPoincareSeries §2.3 (`dim 𝒢(W_j) = dim 𝒯`), §5.7 (c) (`d_T > 0`); FiniteReductiveGroups §5.7
 (idempotents of labels); DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5a (class-set inner products and the
-Petersson product); SiegelWeilAndRallisFormulasOnUnitaryGroups §1.5 (c), §4.5 (the vacuum sum in rank one as an
-L-value, the inner product formula for sharp data), and its §7.2 (d), (e) for their comparison with the Rallis inner
-product formula; HolomorphicDiscreteSeriesOfUnitaryGroups §4.1, §5.4, §5.5, §6.3,
+Petersson product); SiegelWeilAndRallisFormulasOnUnitaryGroups §1.5 (c), §4.5, §4.6 (the vacuum sum in rank one as an
+L-value, the inner product formula for sharp data, the reproducing formula by theta lifts to a large definite group),
+and its §7.2 (d), (e) for the comparison of the first two with the Rallis inner product formula;
+HolomorphicDiscreteSeriesOfUnitaryGroups §4.1, §5.4, §5.5, §6.3,
 §6.4 (products of principal minors and the model function, bounds for `c_λ`, peaks of holomorphic forms);
 WeilRepresentationsOnBanachSpacesOfData §5.3, §5.4, §6.4, §6.9, §8.10, §9.2, §9.3 (data above a set of places, growth
 of theta kernels, mixed models, vanishing of descents, Hecke polynomials at split places and through theta lifts);

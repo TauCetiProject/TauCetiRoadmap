@@ -50,12 +50,12 @@ The colength in which (1) is stated is a condition on determinants (Conventions)
 rings `𝒪_ι` of `ι`-integral complex numbers are valuation rings that are not discrete. The standard notions are the
 reference: over a discrete valuation ring, the length of the quotient, which the literature calls the colength; over
 any valuation domain, the elementary divisors of a submodule of a free module and, for a finitely generated module,
-the zeroth Fitting ideal of the quotient. The comparison with the first two is `OneSidedPrimeSumBoundsAndAdmissibleData`
-§7.3 (d) and (b), in the roadmap that defines the colength: over a valuation domain, for a submodule of a free module
-of finite rank, a colength dividing `z` means containing a sublattice whose elementary divisors have product dividing
-`z`, and over a discrete valuation ring a colength dividing `z` is a length of the quotient at most the valuation of
-`z`; over a valuation domain and for a finitely generated module, a colength dividing `z` means that `z` lies in the
-zeroth Fitting ideal of the quotient (6.1 (c)). Layer 6 reads the colength bounds through these comparisons and
+the zeroth Fitting ideal of the quotient. The comparison with all three is `OneSidedPrimeSumBoundsAndAdmissibleData`
+§7.3 (d), (b) and (e), in the roadmap that defines the colength: over a valuation domain, for a submodule of a free
+module of finite rank, a colength dividing `z` means containing a sublattice whose elementary divisors have product
+dividing `z`; over a discrete valuation ring a colength dividing `z` is a length of the quotient at most the valuation
+of `z`; and over a valuation domain and for a finitely generated module, a colength dividing `z` means that `z` lies in
+the zeroth Fitting ideal of the quotient. Layer 6 reads the colength bounds through these comparisons and
 states (1) in terms of elementary divisors and of Fitting ideals; the colength is the form in which the route proves it.
 
 ## Conventions and notation
@@ -103,7 +103,7 @@ submodule `M′ ⊆ M` is the length of `M/M′`. For a submodule `M′` of a fr
 says, over a valuation domain, that `M′` contains `α_1ε′_1, …, α_nε′_n` for a basis `(ε′_i)` of `M` and elements with
 `α_1⋯α_n | z` (6.1 (a)), and over a discrete valuation ring with normalised valuation `v_O`, that `z = 0` or the
 length of `M/M′` is at most `v_O(z)` (OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (b)). Over a valuation domain and
-for `M` finitely generated, it says that `z` lies in the zeroth Fitting ideal of `M/(M ∩ M′)` (6.1 (c)).
+for `M` finitely generated, it says that `z` lies in the zeroth Fitting ideal of `M/(M ∩ M′)` (§7.3 (e) there).
 
 **Valuation rings.** "Valuation domain" means an integral domain whose ideals are totally ordered (Mathlib
 `ValuationRing`, stated there as: of any two elements one divides the other); a matrix over it has a Smith normal
@@ -1576,26 +1576,27 @@ with `v_p(p) = 1`), and a quotient such as `𝒪_ι/p𝒪_ι` has infinite lengt
 quotient over a discrete valuation ring and, over any valuation domain, the elementary divisors of a submodule of a
 free module of finite rank and the zeroth Fitting ideal of a finitely generated quotient (Tau Ceti
 `TauCeti.fittingIdeal`). The colength is defined in OneSidedPrimeSumBoundsAndAdmissibleData §1.1, and
-OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (Colength, elementary divisors and length) compares it with the first
-two: by its (d), for a submodule of a free module of finite rank over a valuation domain, a colength dividing `z`
-is equivalent to containing a submodule with elementary divisors whose product divides `z`, and by its (b), over a
-discrete valuation ring and for a finitely generated module, a colength dividing `z` is a length of the quotient at
-most the valuation of `z`. 6.1 (c) derives from its (d) the comparison with the Fitting ideal. 4.8 and 4.9 are stated
-over `𝒪_ι`, and 6.1 reads them, and the other colength bounds of Layers 1 and 4, through these comparisons; the
-paragraph *In standard terms* of 4.9 states the divisibility at each prime on the standard objects. The Hecke
-operators `T_{𝔩,i}` of 2.6 are the standard double-coset operators, and the paragraph *In standard terms* of 3.5 reads
-its identity of Hecke polynomial operators on Hecke eigenforms. The route does not use this layer.
+OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (Colength, elementary divisors and length) compares it with all three: by
+its (d), for a submodule of a free module of finite rank over a valuation domain, a colength dividing `z` is equivalent
+to containing a submodule with elementary divisors whose product divides `z`; by its (b), over a discrete valuation ring
+and for a finitely generated module, a colength dividing `z` is a length of the quotient at most the valuation of `z`;
+and by its (e), for a finitely generated module over a valuation domain, a colength dividing `z` is equivalent to `z`
+lying in the zeroth Fitting ideal of the quotient. 4.8 and 4.9 are stated over `𝒪_ι`, and 6.1 reads them, and the other
+colength bounds of Layers 1 and 4, through these comparisons; the paragraph *In standard terms* of 4.9 states the
+divisibility at each prime on the standard objects. The Hecke operators `T_{𝔩,i}` of 2.6 are the standard double-coset
+operators, and the paragraph *In standard terms* of 3.5 reads its identity of Hecke polynomial operators on Hecke
+eigenforms. The route does not use this layer.
 
 ### 6.1 The colength bounds in terms of elementary divisors and Fitting ideals
 
 *Origin:* the reading of 4.8 and 4.9 (d), and of the colength bounds of 1.8 (c), 1.13 (b), 1.14, 4.1 (b), 4.3 and
 4.7, on the standard notions; not part of the formal proof. The colength is defined in
-OneSidedPrimeSumBoundsAndAdmissibleData §1.1, and its comparison with elementary divisors and with the length of a
-quotient is (d) and (b) of OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (Colength, elementary divisors and length).
-The rings `𝒪_ι`, over which 4.8 and 4.9 are stated, are valuation rings that are not discrete, and 6.1 reads 4.8 and
-4.9 through the comparison with elementary divisors, recalled in (a), and the colength bounds through the zeroth
-Fitting ideal, in (c) and (d). [ShortProof] proves the implication of OneSidedPrimeSumBoundsAndAdmissibleData §1.1 (f),
-on which §7.3 (d) of that roadmap rests, and states no equivalence.
+OneSidedPrimeSumBoundsAndAdmissibleData §1.1, and its comparison with elementary divisors, with the length of a quotient
+and with the zeroth Fitting ideal is (d), (b) and (e) of OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (Colength,
+elementary divisors and length). The rings `𝒪_ι`, over which 4.8 and 4.9 are stated, are valuation rings that are not
+discrete, and 6.1 reads 4.8 and 4.9 through the comparison with elementary divisors, recalled in (a), and the colength
+bounds through the zeroth Fitting ideal, in (c) and (d). [ShortProof] proves the implication of
+OneSidedPrimeSumBoundsAndAdmissibleData §1.1 (f), on which §7.3 (d) of that roadmap rests, and states no equivalence.
 
 *Method:* (a) is OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (d) for the basis `ε_1, …, ε_n` of `M`. (b) By
 AdelicUnitaryGroupsAndAlgebraicModularForms §6.6 (b), every class of the level `K₀` of the source forms has a
@@ -1617,22 +1618,15 @@ invertible over `𝒪_ι`. The columns of `U₁` at the indices `i` with `β_i �
 `𝓜_ι` is `U₁` applied to an integral coordinate vector, and it lies in `𝒮^ram` exactly when that vector vanishes at
 the other indices, so these columns form a basis of `𝓜_ι ∩ 𝒮^ram`. Then (a), over the valuation ring `𝒪_ι`, for
 `M = 𝓜_ι ∩ 𝒮^ram` and `M′ = S` in 4.9 (d), and for `M = 𝓜_ι` and `M′ = S ∩ 𝓜_ι` in 4.8, gives the stated form: an
-element of `𝒪_ι` divides `p^l` exactly when the valuation of its image under `ι` is at most `l`. (c) Let
-`Φ_1, …, Φ_n` generate `M`, and let `𝒦 ⊆ O^n` be the kernel of the surjection `O^n → M/(M ∩ M′)` that sends the
-`k`-th basis vector to the class of `Φ_k`: its elements are the vectors `a` with `Σ_k a_kΦ_k ∈ M′`. By Tau Ceti
-`TauCeti.fittingIdeal_eq_minorsIdeal_ker` and `Submodule.minorsIdeal_eq_span_det` (for the standard basis of `O^n`),
-`Fitt_0(M/(M ∩ M′))` is the ideal generated by the determinants of the `n × n` matrices whose rows lie in `𝒦`. If
-the colength of `M′` in `M` divides `z`, OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (d) gives such a matrix whose
-determinant divides `z`, so `z` lies in that ideal. Conversely, let `O` be a valuation domain and `z` in that ideal:
-`z` is a combination of the determinants of finitely many such matrices, and of these determinants one, `det A`,
-divides the others, as of any two elements of `O` one divides the other; so `det A | z`, and the converse in §7.3 (d)
-gives the colength. In 1.14 the module `L` is the image of a free module of finite rank; in 4.1 (b), 4.3, 4.7, 4.8 and
-4.9 (d) the module `M` is `𝓜_ι` or `𝓜_ι ∩ 𝒮^ram`, finitely generated by (b). For an endomorphism `Y` with
-`Y(L) ⊆ L`, `L ∩ (Y(L) + p^jL) = Y(L) + p^jL`. (d) As `RQ = 1`, `Q` is injective and `QR` is a projection; by 1.8 (c),
-`Qφ` is an origin function for every `φ` and `QRψ = ψ` for every origin function `ψ`, so the origin functions are
-the image of `Q` and a direct summand. `Q` carries the image of `d` onto the image of the edge restriction `Qd`, so
-it induces an isomorphism from the cokernel of `d` onto the quotient of the origin functions by the image of the edge
-restriction; Tau Ceti `Matrix.fittingIdeal_coker_zero_eq_span_det` gives the Fitting ideal of that cokernel.
+element of `𝒪_ι` divides `p^l` exactly when the valuation of its image under `ι` is at most `l`. (c) The general
+statements are those of OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (e), for `N = M′` and for the endomorphism `Y`. In
+1.14 the module `L` is the image of a free module of finite rank; in 4.1 (b), 4.3, 4.7, 4.8 and 4.9 (d) the module `M`
+is `𝓜_ι` or `𝓜_ι ∩ 𝒮^ram`, finitely generated by (b). For an endomorphism `Y` with `Y(L) ⊆ L`,
+`L ∩ (Y(L) + p^jL) = Y(L) + p^jL`. (d) As `RQ = 1`, `Q` is injective and `QR` is a projection; by 1.8 (c), `Qφ` is an
+origin function for every `φ` and `QRψ = ψ` for every origin function `ψ`, so the origin functions are the image of `Q`
+and a direct summand. `Q` carries the image of `d` onto the image of the edge restriction `Qd`, so it induces an
+isomorphism from the cokernel of `d` onto the quotient of the origin functions by the image of the edge restriction; Tau
+Ceti `Matrix.fittingIdeal_coker_zero_eq_span_det` gives the Fitting ideal of that cokernel.
 
 Let `O` be a commutative ring, `M` a free `O`-module with a basis `ε_1, …, ε_n`, `M′ ⊆ M` a submodule and `z ∈ O`.
 (For a submodule `M′` of a module that contains `M`, the colength of `M′` in `M` divides `z` exactly when that of
@@ -1674,20 +1668,19 @@ not record: over a valuation domain it sees `M′` only through the submodules s
 as in (a) that `M′` contains, and of their elementary divisors only the product.
 
 *Needs:* 1.8, 1.13, 1.14, 2.4, 4.1, 4.3, 4.7, 4.8, 4.9; OneSidedPrimeSumBoundsAndAdmissibleData §1.1 (colength of
-modules); OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (b), (d) (over a discrete valuation ring and for a finitely
-generated module `M`, the colength of `N` in `M` divides `z` exactly when the length of `M/(M ∩ N)` is at most that
-of `O/(z)`; for generators `Φ_1, …, Φ_n` of `M`, a colength dividing `z` gives an `n × n` matrix `A` with `det A | z`
-and every `Σ_k A_{ik}Φ_k` in `N`, and over a valuation domain conversely; over a valuation domain and for `M` free of
-finite rank, the colength divides `z` exactly when `M ∩ N` contains a submodule of `M` with elementary divisors whose
-product divides `z`); AdelicUnitaryGroupsAndAlgebraicModularForms §6.6 (a), (b) (the gauge is unchanged under
-rational points and under the points integral above `p`, at which it is at most `1` exactly when the coordinates lie
-in `𝒪_ι`; a rational point moves every point of a definite space into the points integral above `p`);
+modules); OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (b), (d), (e) (over a discrete valuation ring and for a finitely
+generated module `M`, the colength of `N` in `M` divides `z` exactly when the length of `M/(M ∩ N)` is at most that of
+`O/(z)`; for generators `Φ_1, …, Φ_n` of `M`, a colength dividing `z` gives an `n × n` matrix `A` with `det A | z` and
+every `Σ_k A_{ik}Φ_k` in `N`, and over a valuation domain conversely; over a valuation domain and for `M` free of finite
+rank, the colength divides `z` exactly when `M ∩ N` contains a submodule of `M` with elementary divisors whose product
+divides `z`; for `M` finitely generated, a colength dividing `z` puts `z` in the zeroth Fitting ideal of `M/(M ∩ N)`,
+and over a valuation domain conversely); AdelicUnitaryGroupsAndAlgebraicModularForms §6.6 (a), (b) (the gauge is
+unchanged under rational points and under the points integral above `p`, at which it is at most `1` exactly when the
+coordinates lie in `𝒪_ι`; a rational point moves every point of a definite space into the points integral above `p`);
 ThetaLiftChainsAndTheSeesawIdentity §2.10 (a) (the level `K₀` has trivial stabilisers);
 AutomorphicFormsOnReductiveGroups §7.5 (at a level with trivial stabilisers a form is the family of its values at
-representatives of the classes); Tau Ceti `TauCeti.fittingIdeal`, `TauCeti.fittingIdeal_eq_minorsIdeal_ker`,
-`Submodule.minorsIdeal_eq_span_det`, `Matrix.fittingIdeal_coker_zero_eq_span_det` (the Fitting ideals of a finite
-module, computed from any presentation by a free module of finite rank, the maximal minors of a submodule as the
-determinants of its families in a basis, and the zeroth Fitting ideal of the cokernel of a square matrix); ShortGRH
+representatives of the classes); Tau Ceti `TauCeti.fittingIdeal`, `Matrix.fittingIdeal_coker_zero_eq_span_det` (the
+zeroth Fitting ideal of a finite module, and that of the cokernel of a square matrix); ShortGRH
 background (over a valuation domain a square matrix is a product of an invertible matrix, a diagonal matrix and an
 invertible matrix; [ShortProof] `Lib/General/LinearAlgebra/IntegralLattices.lean`
 (`New.IsValuationPair.smith_normal_form`)).
@@ -1719,9 +1712,9 @@ invertible matrix; [ShortProof] `Lib/General/LinearAlgebra/IntegralLattices.lean
 
 ### Not owned here
 
-- The data, colength of modules with its comparison with elementary divisors and with the length of a quotient (its
-  §7.3 (b), (d)), the local prime sums `s_p(y, σ)` with their total (its §4.1, used in 2.1 (b)), the
-  prime sums `s_fin` and Theorem A: OneSidedPrimeSumBoundsAndAdmissibleData.
+- The data, colength of modules with its comparison with elementary divisors, with the length of a quotient and with
+  the zeroth Fitting ideal (its §7.3 (b), (d), (e)), the local prime sums `s_p(y, σ)` with their total (its §4.1, used
+  in 2.1 (b)), the prime sums `s_fin` and Theorem A: OneSidedPrimeSumBoundsAndAdmissibleData.
 - The spaces, weights, theta kernels and their gauges, source forms and ramified source forms, chain data, the
   composite lift, the operator `Up`, the lower chain and the chain identity:
   ThetaLiftChainsAndTheSeesawIdentity.
@@ -1748,11 +1741,12 @@ invertible matrix; [ShortProof] `Lib/General/LinearAlgebra/IntegralLattices.lean
 
 ### From OneSidedPrimeSumBoundsAndAdmissibleData
 
-§1.1 (colength of modules and its behaviour under images, preimages and products), §7.3 (b), (d) (over a discrete
+§1.1 (colength of modules and its behaviour under images, preimages and products), §7.3 (b), (d), (e) (over a discrete
 valuation ring the colength predicate is the bound for the length of the quotient, and over a valuation domain, for a
 free module `M` of finite rank, it says that `M ∩ N` contains a submodule of `M` whose elementary divisors have
 product dividing `z`, and for generators `Φ_1, …, Φ_n` of any `M` it gives an `n × n` matrix `A` with `det A | z` and
-every `Σ_k A_{ik}Φ_k` in `N`, with the converse over a valuation domain; cited in Layer 6); §2.1, §2.2 (the
+every `Σ_k A_{ik}Φ_k` in `N`, with the converse over a valuation domain; for `M` finitely generated it puts `z` in the
+zeroth Fitting ideal of `M/(M ∩ N)`, with the converse over a valuation domain; cited in Layer 6); §2.1, §2.2 (the
 parameters, `χ_K`, the infinite places and the place of an integer); §3.1 to §3.4 (the window for `log N`,
 admissible data, the size inequalities, twists); §4.1 (the prime sums `s_fin`, `s_∞`, `s_main`, `h_main`, `rem` and
 the error unit `u_E`).

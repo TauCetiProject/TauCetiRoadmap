@@ -89,7 +89,7 @@ proof that other roadmaps state, and those that the library already provides.
 
 ### 1.1 Characteristic polynomials over the base ring: the adjugate and Amitsur's formula
 
-*Origin:* (a) is the corollary of the Cayley–Hamilton theorem that the adjugate of a matrix is a polynomial in the
+*Origin:* (a) is a consequence of the Cayley–Hamilton theorem: the adjugate of a matrix is a polynomial in the
 matrix whose coefficients are, up to sign, those of its characteristic polynomial, read through a homomorphism to
 matrices. (b) is a consequence of Amitsur's formula for determinants, IntegralHeckeAndGaloisDeterminants §0.5
 (Amitsur, *On the characteristic polynomial of a sum of matrices*, 1980; Chenevier, *The p-adic analytic space of

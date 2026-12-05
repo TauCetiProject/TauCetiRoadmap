@@ -37,14 +37,14 @@ constant term along an isotropic line of the theta integral of a split tame char
 L-function of such a character to a real half-line, with a functional equation in absolute values, is a consequence of
 Hecke's continuation and functional equation for the base change of the character (6.9).
 
-The users are these. The second moment of Poincaré series uses Siegel's formula, the mass ratio and the ideal
-zeta bounds (`SecondMomentsOfPoincareSeries`, `RemainingAndMainTermsOfSecondMoments`); the local theory of two
-frames uses the local density bounds (`PairsOfFramesAtOnePlace`); the norms of theta lifts and the comparison
+The users are these. The second moment of Poincaré series uses Siegel's formula, the density at a finite set of
+places and the ideal zeta bounds (`RemainingAndMainTermsOfSecondMoments`); the norms of theta lifts and the comparison
 operator use the inner product formula for sharp data, the rank-one vacuum sum and the reproducing formula
 (`NormsOfThetaLiftsAndExchangeIdentities`); the lower bound for chains of lifts uses the inner product formula,
 and its exchange identity uses the constancy theorem, the singular forms, the constant terms along a line, the
 products of L-values and the functional equation (`DeterminantsOfThetaLiftChains`); the Galois representations
-of eigenforms use the inner product formula for sharp data (`GaloisRepresentationsOfUnitaryEigenforms`).
+of eigenforms use the inner product formula for sharp data (`GaloisRepresentationsOfUnitaryEigenforms`); the zero
+terms at the real places along an isotropic line use the line terms (`WeilRepresentationsOnBanachSpacesOfData`).
 
 Everything is over a CM field `E` with the Weil data of `WeilRepresentationsOnBanachSpacesOfData §3.1`, in particular
 with a primitive root of unity of order `5040`, so that `E` is unramified over its maximal real subfield at every

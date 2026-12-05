@@ -705,11 +705,12 @@ line of `W′`, at `(u, g)`, of the theta integral of `(W′, V′)` on the datu
 `x ≥ 1`, `𝒵(x) = ε₊·|κ|^x·∏_{w∈S} q_w^{x−1/2}·L^S(x, ν)·I₊(x)` and
 `𝒵(1 − x) = ε₋·|κ|^x·∏_{w∈S} q_w^{x−1/2}·L^S(x, ν)·I₋(x)`, where `κ` is the idele of the Weil data and `I_±(x)` is the
 theta integral `I_large` of `(W, V)` at `g` on the standard row datum of `y` with real part the cone integral of `v`
-with exponent `x`, taken on one or the other side of Poisson's formula. The functional equation in absolute values, a
-case of the main theorem of Tate's thesis: for an integer `k₀ ≥ 0` with `k₀ ≤ μ(τ)` at every `τ`, there is a function
-`C`, positive on `1 ≤ z < k₀ + 1` and free of the character, such that for every split tame `(ν, S)` of weight `μ` the
-function `L^S(x, ν)` of `x ≥ 1` extends to an analytic function of real `x > −k₀`, with no zero at the integers
-`j > −k₀`, and `|L^S(1 − z, ν)|·∏_{w∈S} q_w^{1/2−z} = C(z)·|L^S(z, ν)|·∏_{w∈S} q_w^{z−1/2}` for real `1 ≤ z < k₀ + 1`;
+with exponent `x`, taken on one or the other side of Poisson's formula. The functional equation in absolute
+values, a consequence at real points of Hecke's functional equation for the base change of the character:
+for an integer `k₀ ≥ 0` with `k₀ ≤ μ(τ)` at every `τ`, there is a function `C`, positive on `1 ≤ z < k₀ + 1`
+and free of the character, such that for every split tame `(ν, S)` of weight `μ` the function `L^S(x, ν)`
+of `x ≥ 1` extends to an analytic function of real `x > −k₀`, with no zero at the integers `j > −k₀`, and
+`|L^S(1 − z, ν)|·∏_{w∈S} q_w^{1/2−z} = C(z)·|L^S(z, ν)|·∏_{w∈S} q_w^{z−1/2}` for real `1 ≤ z < k₀ + 1`;
 [ShortProof] `Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean` (`New.Exchange.exists_zetaIntegral`, with the unfolding
 `New.Exchange.exists_planeConstantTerm_eq_integral`), `Lib/SiegelWeil/Tower/FunctionalEquation.lean`
 (`New.Exchange.exists_analytic_extension_functional_equation`, `New.Exchange.exists_analytic_extension_ne_zero`));

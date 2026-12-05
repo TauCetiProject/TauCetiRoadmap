@@ -215,8 +215,8 @@ pinned here, has the kernel of `θ` for the integers of a complete algebraically
 
 ### 1.3 The supplied period rings and their presentation
 
-*Origin:* the canonical carriers of Mathlib, PadicPeriodRings and PadicHodgeTheory, with the presentation used by
-[ShortProof] expressed as theorems on those carriers.
+*Origin:* this roadmap's own formulation: the canonical carriers of Mathlib, PadicPeriodRings and PadicHodgeTheory,
+with the presentation used by [ShortProof] expressed as theorems on those carriers.
 
 - Use `A_max`, `B_max⁺ = A_max[1/p]` and `B_max = B_max⁺[1/log[ε]]` supplied by PadicPeriodRings §4.1 for
   `C = ℂ_p`; `B⁺` is notation for this `B_max⁺`. Their Frobenius, Galois actions and maps are the supplied ones.
@@ -432,8 +432,9 @@ surjectivity), §1.4 (Tate cohomology and the cyclotomic Banach calculation)
 
 ### 2.1 Charts, Kummer charts and the ring `S_B`
 
-*Origin:* the Kummer frames of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1, with the presentation used by
-[ShortProof] expressed as a theorem on those frames; the ring `S_B` and Kummer charts: definitions and conventions.
+*Origin:* this roadmap's own formulation: the Kummer frames of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1,
+with the presentation used by [ShortProof] expressed as a theorem on those frames; the ring `S_B` and Kummer charts:
+definitions and conventions.
 
 A chart is the Kummer frame of a uniformiser `π` of a `p`-adic field with compatible `p`-power roots of it, that is, the
 embedding `W(k)⟦u⟧ → A_inf`, `u ↦ [π♭]`, together with a normalised generator `E` of the kernel of `θ` on its image.
@@ -718,6 +719,7 @@ whose classes lie in the Bloch–Kato group `H¹_f(K, V)` (7.5). The same holds 
 in `ℚ̄_p` (7.2 (f), 7.3 (c), 7.4 (e)).
 
 *Needs:* 1.5; PadicPeriodRings §§4.2–4.3 (the invariant functor and canonical crystalline predicate).
+
 The equivalence with the auxiliary criterion is a theorem of §7.2, not a definition or a prerequisite of the
 auxiliary development in Layers 3–6.
 
@@ -2344,8 +2346,8 @@ On Tau Ceti's main branch, later than the revision pinned here:
   for the `ℓ`-adic avatars of algebraic Hecke characters at places above `ℓ` where the infinity type vanishes.
 - PadicComparisonForFunctorCohomology uses the period rings of Layer 1, the module `W(C♭)` of 4.3, and the crystalline
   representations and linear Frobenius of 3.1 and 3.7.
-- AbelianSchemesWithThetaStructuresAndTheirCohomology uses 3.1 and 3.7 for the Galois representations cut out of
-  cohomology by an eigensystem.
+- AbelianSchemesWithThetaStructuresAndTheirCohomology uses 3.1, 3.7 and the comparison criterion 7.2 (g) for the Galois
+  representations cut out of cohomology by an eigensystem.
 - CongruencesOfTwistedThetaLifts uses 4.2 (c) for the cocycles of Tate twists.
 - For each of these roadmaps, Layer 7 states "crystalline", the period rings, the Hodge–Tate jumps, the linear
   Frobenius and the crystalline cocycles in the terms of the general roadmaps.

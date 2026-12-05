@@ -28,9 +28,10 @@ The theory is defined here, not borrowed. A *test ring* is a reduced ring in whi
 degree has a root and in which any two elements become comparable for divisibility once the ring is split along a
 suitable idempotent; its local rings are valuation rings of algebraically closed fields. For a functor `Y` from rings
 to sets and an abelian group `Λ`, the cohomology `Hⁿ_Λ(Y)` is `Extⁿ(ℤ[Y], LC_Λ)` in the category of functors from test
-rings to abelian groups, where `LC_Λ(A)` is the group of locally constant functions `Spec A → Λ`; `ℓ`-adic cohomology
-takes the Witt vectors of `LC_{𝔽_ℓ}` as coefficients. The Hodge cohomology of a functor `X` on `k`-algebras is `Ext^q`
-from `(A, M) ↦ ℤ[X(A ⊕ M)]` to `(A, M) ↦ ⋀_A M` in functors on pairs of a `k`-algebra and a finite free module.
+rings to abelian groups, where `LC_Λ(A)` is the group of locally constant functions `Spec A → Λ`; the `ℓ`-adic
+cohomology on test rings takes the Witt vectors of `LC_{𝔽_ℓ}` as coefficients. The Hodge cohomology of a functor `X` on
+`k`-algebras is `Ext^q` from `(A, M) ↦ ℤ[X(A ⊕ M)]` to `(A, M) ↦ ⋀_A M` in functors on pairs of a `k`-algebra and a
+finite free module.
 
 What this roadmap claims, and what it does not. It states the cohomology theories that [ShortProof] defines, and the
 properties of them that the route uses. In the argument these groups do the work of étale cohomology with coefficients
@@ -102,16 +103,16 @@ functors and charts, and shows that proper schemes, and smooth proper ones, give
 tools for Ext groups of functors: dévissage and the Leray–Hirsch map, products, Čech descent, dense subfunctors and
 Mayer–Vietoris, excision and transfer, tensoring a degree-two class, and `ℓ`-torsion coefficients with closed loci.
 Layer 3 holds the results particular to test rings: acyclicity, continuity along limits, the local-to-global principle
-and density criteria, `ℓ`-adic cohomology with its Galois action, and the transfer for Galois coverings. Layer 4 proves
-proper base change through spaces of places of a field. Layer 5 builds the first Chern class of `O(1)`, proves the
-projective line formula and deduces smooth base change. Layer 6 is Hodge cohomology up to the fixed point formula. Layer
-7 proves that distinct point classes have linearly independent images under the Hodge–Tate map and deduces the Woods
-Hole formula. Layer 8 compares the theories with the standard ones: the étale cohomology of test rings, the
-identification with étale and with `ℓ`-adic étale cohomology, the Hodge cohomology of smooth separated schemes, and the
-standard forms of properness, atlases, Galois coverings, the projective line with its class `η`, and the local terms of
-Layer 7; it also derives proper base change for proper schemes and smooth base change for smooth schemes from the
-standard theorems, and the projective line formula for `ℤ/ℓ` from the projective bundle formula and the tilted theory
-of 5.4.
+and density criteria, the `ℓ`-adic cohomology on test rings with its Galois action, and the transfer for Galois
+coverings. Layer 4 proves proper base change through spaces of places of a field. Layer 5 builds the first Chern class
+of `O(1)`, proves the projective line formula and deduces smooth base change. Layer 6 is Hodge cohomology up to the
+fixed point formula. Layer 7 proves that distinct point classes have linearly independent images under the Hodge–Tate
+map and deduces the Woods Hole formula. Layer 8 compares the theories with the standard ones: the étale cohomology of
+test rings, the identification with étale and with `ℓ`-adic étale cohomology, the Hodge cohomology of smooth separated
+schemes, and the standard forms of properness, atlases, Galois coverings, the projective line with its class `η`, and
+the local terms of Layer 7; it also derives proper base change for proper schemes and smooth base change for smooth
+schemes from the standard theorems, and the projective line formula for `ℤ/ℓ` from the projective bundle formula and the
+tilted theory of 5.4.
 
 ## Conventions and notation
 
@@ -638,9 +639,9 @@ has Zariski descent for the rings `g(φ(c′))`. Moreover the quotient of a theo
 This layer proves what is particular to test rings: representable functors of test rings have no higher cohomology and
 continuity holds along filtered colimits (3.1); continuity along cofiltered limits of affine maps, and its descent
 along covers (3.2); the local-to-global principle and the density criteria that proper base change uses (3.3);
-`ℓ`-adic cohomology with its Galois action (3.4); and the transfer for Galois coverings (3.5). With Layer 2 they give
-the cohomology of 1.3 the descent, excision, transfer and continuity properties that the published theory proves for
-torsion étale cohomology through v-covers.
+the `ℓ`-adic cohomology on test rings with its Galois action (3.4); and the transfer for Galois coverings (3.5). With
+Layer 2 they give the cohomology of 1.3 the descent, excision, transfer and continuity properties that the published
+theory proves for torsion étale cohomology through v-covers.
 
 ### 3.1 Test rings are acyclic, continuity along their colimits, and envelopes
 
@@ -765,7 +766,7 @@ with values in valuation rings of algebraically closed fields is a v-cover (Pris
 `New.Variety.IsCohomDense.of_affine_cover`, `New.Variety.IsProperOver.hasCohomDenseImage_of_surjective`,
 `New.Variety.IsProperOver.isCohomDense_of_coincidences`)
 
-### 3.4 `ℓ`-adic cohomology with its Galois action
+### 3.4 `ℓ`-adic cohomology on test rings with its Galois action
 
 *Origin:* adapted from the published theory of `ℓ`-adic cohomology as the limit of torsion cohomology: here, defined
 with the coefficients `W(LC_{𝔽_ℓ})` on test rings, with finiteness and bijectivity read off from coefficients `𝔽_ℓ`.
@@ -780,9 +781,9 @@ The coefficient *`ℤ_ℓ`* on test rings sends `A` to the ring of `ℓ`-typical
 `ℤ_ℓ`-module. For a ring `R`, an `R`-algebra `Ω′` and a scheme `X` over `R`, put `Vⁿ(X) := ℚ_ℓ ⊗_{ℤ_ℓ} Hⁿ(X_{Ω′}|_Test, ℤ_ℓ)`;
 `X ↦ Vⁿ(X)` is a contravariant functor to `ℚ_ℓ`-vector spaces, and a group `Γ` acting on `Ω′` by `R`-algebra
 automorphisms acts on each `Vⁿ(X)` through the maps `X_{Ω′} → X_{Ω′}` (1.3), commuting with pull-back along maps of
-`R`-schemes. Here *`ℓ`-adic cohomology* means `ℚ_ℓ` tensored with this one Ext group; in the literature it means
-`ℚ_ℓ ⊗ lim_k Hⁿ_ét(−, ℤ/ℓ^k)`, and the two agree when the groups modulo `ℓ` are finite (8.3). A module over a ring
-with an element `π` is *derived `π`-complete* as in
+`R`-schemes. Here the *`ℓ`-adic cohomology on test rings* `Vⁿ` is `ℚ_ℓ` tensored with this one Ext group; `ℓ`-adic
+cohomology in the literature is `ℚ_ℓ ⊗ lim_k Hⁿ_ét(−, ℤ/ℓ^k)`, and the two agree when the groups modulo `ℓ` are
+finite (8.3). A module over a ring with an element `π` is *derived `π`-complete* as in
 PadicComparisonForFunctorCohomology §3.1.
 (a) For every `k ≥ 1` there is a short exact sequence of coefficients `0 → ℤ_ℓ → ℤ_ℓ → LC_{W_k(𝔽_ℓ)} → 0` whose first map
 is multiplication by `ℓ^k`; for `k = 1` the last term is `LC_{𝔽_ℓ}`.
@@ -812,7 +813,8 @@ on Ext groups are in neither.
 ### 3.5 Transfer for Galois coverings
 
 *Origin:* adapted from the published theory of the transfer for finite Galois coverings in étale cohomology: here, for
-the `ℓ`-adic cohomology of 3.4 and coverings that are simply transitive on points over fields of characteristic `0`.
+the `ℓ`-adic cohomology on test rings of 3.4 and coverings that are simply transitive on points over fields of
+characteristic `0`.
 
 *Method of the formal proof:* (a) is the coincidence criterion 3.3 (e), for the proper `W` and the maps
 `W ×_Y W → W` that follow a projection by some `a(δ)`: at a point over an algebraically closed field the two
@@ -827,8 +829,7 @@ acts simply transitively on the fibres of `W(K) → Y(K)` (a *Galois covering* w
 is this condition on points: two points of `W(K)` with the same image in `Y(K)` differ by exactly one element of `Δ`,
 and a fibre of `W(K) → Y(K)` may be empty; in the literature a Galois covering with group `Δ` is a finite étale
 morphism making `W` a `Δ`-torsor over `Y`, which is a Galois covering in the present sense (8.7). Let `ℓ` be a prime
-and
-`Vⁿ` the `ℓ`-adic cohomology of 3.4 for `Ω′ = Ω`.
+and `Vⁿ` the `ℓ`-adic cohomology on test rings of 3.4 for `Ω′ = Ω`.
 (a) The pairs of points of `W` over test rings, lying over one point of `Y`, whose tuples `(a(δ)(w))_δ` and
 `(a(δ)(w′))_δ` agree up to a permutation of `Δ` form a dense subfunctor of `W_Ω ×_{Y_Ω} W_Ω` for `LC_Λ`, for every `Λ`.
 (b) Pull-back `c* : Vⁿ(Y) → Vⁿ(W)` is injective for every `n`, and every class of `Vⁿ(W)` fixed by all `a(δ)*` lies in
@@ -1624,24 +1625,23 @@ hypothesis fails.
 
 This layer states the results of the roadmap on the standard objects; Layers 1–7 do not use it. 8.1 computes the étale
 cohomology of test rings, and 8.2 identifies the cohomology of 1.3 with étale cohomology for quasi-compact
-quasi-separated schemes and torsion coefficients. 8.3 identifies the `ℓ`-adic cohomology of 3.4 with `ℓ`-adic étale
-cohomology when the groups modulo `ℓ` are finite, and 8.4 the Hodge cohomology of 6.1 with `⊕_p H^q(X, Ω^p)` for
-separated smooth schemes of finite type over a field. 8.5–8.9 relate proper functors, atlases and charted schemes,
-Galois coverings, the projective line with its class `η`, and the local terms of the Woods Hole formula to proper and
-smooth morphisms, finite étale Galois coverings, the projective bundle formula and the holomorphic Lefschetz formula.
-8.5 (d), (e) derive 4.3 for the functors of points of proper schemes and 4.4 for products of projective lines from
-proper base change, and 8.6 (c) derives 5.6 (b) for smooth quasi-compact quasi-separated schemes from smooth base
-change, in étale cohomology through 8.1 and 8.2. 8.8 (e) derives 5.5 (c) from the projective bundle formula and from
-the non-vanishing of `η`, which 8.8 (c) takes from the tilted theory (5.4 (c)). Of Layers 4 and 5 these derivations
-use the definitions of 4.4 and 5.1 and the statements 5.1 (b), 5.4 (c) and 5.6 (a), the last a consequence of 2.3 (d)
-alone; they do not use 4.3, the criterion of 4.4, 5.2, 5.5 or 5.6 (b). For a scheme `X`, `h_X` is its functor of
-points on rings,
-`B ↦ Hom(Spec B, X)`, which for a scheme over a ring `R` is the functor of points on rings of the Conventions; for a
-`k`-scheme, `h_X` also denotes its functor of points on `k`-algebras.
+quasi-separated schemes and torsion coefficients. 8.3 identifies the `ℓ`-adic cohomology on test rings of 3.4 with
+`ℓ`-adic étale cohomology when the groups modulo `ℓ` are finite, and 8.4 the Hodge cohomology of 6.1 with
+`⊕_p H^q(X, Ω^p)` for separated smooth schemes of finite type over a field. 8.5–8.9 relate proper functors, atlases and
+charted schemes, Galois coverings, the projective line with its class `η`, and the local terms of the Woods Hole formula
+to proper and smooth morphisms, finite étale Galois coverings, the projective bundle formula and the holomorphic
+Lefschetz formula. 8.5 (d), (e) derive 4.3 for the functors of points of proper schemes and 4.4 for products of
+projective lines from proper base change, and 8.6 (c) derives 5.6 (b) for smooth quasi-compact quasi-separated schemes
+from smooth base change, in étale cohomology through 8.1 and 8.2. 8.8 (e) derives 5.5 (c) from the projective bundle
+formula and from the non-vanishing of `η`, which 8.8 (c) takes from the tilted theory (5.4 (c)). Of Layers 4 and 5 these
+derivations use the definitions of 4.4 and 5.1 and the statements 5.1 (b), 5.4 (c) and 5.6 (a), the last a consequence
+of 2.3 (d) alone; they do not use 4.3, the criterion of 4.4, 5.2, 5.5 or 5.6 (b). For a scheme `X`, `h_X` is its functor
+of points on rings, `B ↦ Hom(Spec B, X)`, which for a scheme over a ring `R` is the functor of points on rings of the
+Conventions; for a `k`-scheme, `h_X` also denotes its functor of points on `k`-algebras.
 
 ### 8.1 Étale cohomology of test rings
 
-*Origin:* particular to this comparison: the local rings of a test ring are strictly henselian valuation rings, and
+*Origin:* particular to this roadmap: the local rings of a test ring are strictly henselian valuation rings, and
 its covers by basic open sets split along idempotents, so its spectrum has no higher étale cohomology.
 
 *Proof route:* (a) For a prime `𝔭` of `A`, the local ring `A_𝔭` is a valuation ring of an algebraically closed field
@@ -1737,7 +1737,7 @@ the base change `Y_B` and the locus `Y_{I=0}` of 1.3 are the functors of points 
 *Needs:* 1.1, 1.3, 2.3, 2.6, 8.1; PrismaticCohomology §2.0 (Arc descent for the comparisons);
 EtaleCohomologyFoundations §F.1 (Derived sheaves and coherent diagrams).
 
-### 8.3 `ℓ`-adic cohomology and `ℓ`-adic étale cohomology
+### 8.3 `ℓ`-adic cohomology on test rings and `ℓ`-adic étale cohomology
 
 *Origin:* adapted from the published theory of `ℓ`-adic cohomology as the limit of torsion cohomology: here, the
 comparison of the Witt-vector coefficient of 3.4 with the coefficients `ℤ/ℓ^k` through 8.2.

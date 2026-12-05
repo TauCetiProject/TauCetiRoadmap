@@ -1223,7 +1223,9 @@ unramified outside `ℓ` and the `w_j, w̄_j`, such that `(χ(g₀)^e − 1)` ki
 `Sha_e(O, ν)`, is at most `b`, then `Z` has triangle cost `({ty(j) = e}, ℓ^h, b)` for `τ, τ′, φ, φ′`, with
 `τ′_j = (τ_j^c)⁻¹` and `φ′_j = (φ_j^c)⁻¹`.
 
-*Needs:* 3.1, 4.1; GaloisRepresentationsOfUnitaryEigenforms §9.2, IdelicReciprocityCountsAndCyclotomicClassGroups
+*Needs:* 3.1, 4.1; CrystallineRepresentationsAndKisinModules §4.2 (c) (a crystalline cocycle of a twist `O(−e)`,
+`e ≥ 0`, vanishes at every element that acts trivially on it and, if `e = 0`, lies in inertia);
+GaloisRepresentationsOfUnitaryEigenforms §9.2, IdelicReciprocityCountsAndCyclotomicClassGroups
 §§10.1, 10.7 (odd cocycles over cyclotomic fields: the module of odd cocycles in the Tate twist `(O/ℓ^ν)(−e)` consists
 of the continuous cocycles of `G_E`, not taken modulo coboundaries, that are unramified outside `ℓ`, vanish on the
 local set above `ℓ`, which is the inertia groups above `ℓ` if `e = 0` and the elements of the decomposition groups
@@ -2364,7 +2366,9 @@ table of symbols); OneSidedPrimeSumBoundsAndAdmissibleData §§1.2, 2.1, 2.2, 2.
 and 4.1 the parameters, the field with its infinite places and the unit of the errors, as notation);
 DivisibilityOfThetaDerivatives §1.4 (c) (the splitting character `υ`), §1.5 (the chosen places and the residue
 characters `ω`); SecondMomentsOfPoincareSeries §2.3; CompositeThetaLiftsAndShortForms §5.2 (a);
-LengthBoundsInPadicFamilies §1.8b; IntegralHeckeAndGaloisDeterminants §0.5; FiniteReductiveGroups §5.7.
+LengthBoundsInPadicFamilies §1.8b; IntegralHeckeAndGaloisDeterminants §0.5; FiniteReductiveGroups §5.7;
+CrystallineRepresentationsAndKisinModules §4.2 (c) (crystalline cocycles of a twist `O(−e)` vanish at the elements
+that act trivially on it, in inertia if `e = 0`).
 
 For attachment in 1.1, the criteria on traces of 1.2 (1) and 1.3 (3), and 6.2, 6.5:
 GaloisRepresentationsOfUnitaryEigenforms §2.1 (Semisimple representations: conjugacy, continuity, twists and

@@ -74,11 +74,13 @@ so where it matters. The `ℓ`-adic cyclotomic character is written `χ` here (1
 semilinear maps `f` with `f(gx) = χ(g)^{−u}·g(f(x))`, so the cyclotomic character has the jump `−1` and its inverse the
 jump `1`. Both roadmaps use this sign.
 
-**Characters for a modulus.** For sets `S`, `Q` of finite places of `E`, a homomorphism `χ` from `G_E` to a commutative
-monoid is a *character for `Q` relative to `S`* if it is locally constant and `χ(Art x) = η(x/x̄)` for a character `η` of
-the finite ideles that is trivial on `E^×` and on the ideles that are units off `S ∪ S̄` and `≡ 1` at the places of
-`Q ∖ (S ∪ S̄)`. Such a `χ` is anticyclotomic, unramified outside `Q ∪ Q̄`, and trivial on the decomposition groups above
-`S`. "A character for `Q`" means relative to the places above `ℓ`.
+**Characters for a modulus.** For sets `S`, `Q` of finite places of `E`, a homomorphism `χ` from `G_E` to a
+commutative monoid is a *character for `Q` relative to `S`* if it is locally constant and `χ(Art x) = η(x/x̄)` for a
+character `η` of the finite ideles that is trivial on `E^×` and on the ideles that are units off `S ∪ S̄` and `≡ 1`
+at the places of `Q ∖ (S ∪ S̄)`: the condition *comes from `U(1)`* of GaloisRepresentationsOfUnitaryEigenforms §9.2
+for `S` and `I = Q`. Such a `χ` is anticyclotomic, unramified outside `Q ∪ Q̄`, and trivial on the decomposition
+groups above `S` (IdelicReciprocityCountsAndCyclotomicClassGroups §7.4 (a)–(c)). "A character for `Q`" means
+relative to the places above `ℓ`.
 
 **Coefficients, lengths, valuations.** `ℓ` is a prime. A *coefficient ring* is the ring of integers `O` of a finite Galois
 extension of `ℚ_ℓ` inside `ℚ̄_ℓ`, with residue field `k_O`. "For all large `O`" means for all coefficient rings containing a
@@ -912,10 +914,14 @@ Let `S`, `S′` be sides of `k` over `(O, ζ)` with a pairing `P`, and `c ∈ C`
    unramified and every `U_{S′}(i)` lies in `[−η, 0]`. Then the pairing gives a scaled cup coboundary of exponent `H` at
    `(c, c′)` for every `H ≥ 3(κ + (48(a + η + W) + 4)d)`.
 
-*Needs:* 3.1, 3.2; CrystallineRepresentationsAndKisinModules §§2.3, 5.6, 5.7, 5.8, 5.9 (Breuil–Kisin modules of a
-lattice `L` that is crystalline over `Γ′`, over a Kummer
-chart with ring `Λ[[z]]`, in the notation of 3.3a. Let `a ≥ 0` be least such that the jumps of `L` over `Γ′` lie in
-`[−a, a]`; let `N_A(L)` be the `A_inf`-module of the `x ∈ M(L)` that a power of `τ` multiplies into `A_inf ⊗ L` and with
+*Needs:* 3.1, 3.2; CrystallineRepresentationsAndKisinModules §4.3 (the Artin–Schreier sequence over the
+tilt: on `M = W(C♭) ⊗ ℤ/p^m(1)`, `φ − 1` is onto and `p^m M = 0`; modulo `S_m = W(𝔪♭)·(1 ⊗ 1)`, an `x` with
+`φ(x) − x ∈ S_m` is a constant `1 ⊗ k`, which lies in `S_m` only for `k = 0`; and for an action that is
+trivial modulo `p^m` near `1`, a `W(C♭)`-linear map to `M` carries `g·v − v` into `S_m` for `g` near `1`);
+CrystallineRepresentationsAndKisinModules §§2.3, 5.6, 5.7, 5.8, 5.9 (Breuil–Kisin modules of a
+lattice `L` that is crystalline over `Γ′`, over a Kummer chart with ring `Λ[[z]]`, in the notation
+of 3.3a. Let `a ≥ 0` be least such that the jumps of `L` over `Γ′` lie in `[−a, a]`; let `N_A(L)`
+be the `A_inf`-module of the `x ∈ M(L)` that a power of `τ` multiplies into `A_inf ⊗ L` and with
 `μ(φ^n x) ∈ B_dR^+` for all `n ≥ 1` and all forms `μ`, and `N(L)` the `Λ[[z]]`-module of the `x ∈ N_A(L)` with
 `μ(x) ∈ 𝒦₀` for all forms `μ`, so that `𝒩_A(L)` and `𝒩(L)` are obtained from them by allowing a product of elements
 `φ^b(E)`; a form is *crystalline* if its restriction to `1 ⊗ L` comes from a `ℤ_p`-linear map `L → B_max`; and `𝔅 ⊂ B^+`
@@ -1420,13 +1426,14 @@ Let `D` be the data and `(ν, z)` a ramified pair. Prove:
 2. (b) for an auxiliary set `Q` for the bad places, every character `ψ : G_E → ℚ̄_ℓ` for `Q` is, for some tame
    character `τ` of modulus `Q`, the `ℓ`-adic avatar of the base change of `τ^{−1}` to `E`.
 
-*Needs:* NormsOfThetaLiftsAndExchangeIdentities §§2.5, 2.7, 6.1 (Hecke `L`-values as squared norms: from §2.5 the
-integral algebraic part, from §2.7 the determinant theta period at `z = 1`, from §6.1 integral measures);
+*Needs:* NormsOfThetaLiftsAndExchangeIdentities §§2.5, 2.7, 4.2, 6.1 (Hecke `L`-values as squared norms: from
+§2.5 the integral algebraic part, from §2.7 the determinant theta period at `z = 1` and from §4.2 its size, from
+§6.1 integral measures);
 DivisibilityOfThetaDerivatives §1.6 (pairs); DeterminantsOfThetaLiftChains §1.1 (ramified pairs and the ratio of a
-pair); OneSidedPrimeSumBoundsAndAdmissibleData §3.4 (tame characters and twists); IdelicReciprocityCountsAndCyclotomicClassGroups §9.1 (the `ℓ`-adic
-avatar of an algebraic Hecke character: a continuous character of `G_E` whose value at most geometric Frobenius elements
-is `ι` of the value of the Hecke character at a uniformiser, and which is given on the image of the Artin map by the
-Hecke character).
+pair); OneSidedPrimeSumBoundsAndAdmissibleData §3.4 (tame characters and twists);
+IdelicReciprocityCountsAndCyclotomicClassGroups §9.1 (the `ℓ`-adic avatar of an algebraic Hecke character:
+a continuous character of `G_E` whose value at most geometric Frobenius elements is `ι` of the value of the
+Hecke character at a uniformiser, and which is given on the image of the Artin map by the Hecke character).
 
 [ShortProof], `New/Congruences/Selmer/ClassSums.lean` (`New.Data.CriticalPair.exists_isTwistMeasure`,
 `New.Data.CriticalPair.IsTwistMeasure`, `New.Selmer.exists_tameChar_invAvatar_eq`)
@@ -1774,16 +1781,17 @@ Fontaine's recipe); ArithmeticGaloisRepresentations §2.3 (Characters of inertia
 - The data, their sizes, tame characters and twists: OneSidedPrimeSumBoundsAndAdmissibleData.
 - Pairs, the chosen places, ramified pairs and their ratios: DivisibilityOfThetaDerivatives §§1.5, 1.6 and
   DeterminantsOfThetaLiftChains §1.1.
-- Hecke `L`-values as squared norms of lifts from `U(1)`: NormsOfThetaLiftsAndExchangeIdentities §§2.5, 2.7, 6.1.
+- Hecke `L`-values as squared norms of lifts from `U(1)`: NormsOfThetaLiftsAndExchangeIdentities §§2.5, 2.7, 4.2, 6.1.
 - Conjugate self-dual representations of a level, main summands, Ribet cocycles, twisted lattices and Selmer lengths
   with divisible coefficients, and the use of the bounds of this roadmap in Ribet's method:
   CongruencesOfTwistedThetaLifts.
 - The background results cited on the *Needs:* lines: places of `Ω`, Frobenius elements, tame generators, the Artin
   map and the existence theorem, global duality with relations at split primes, local Tate duality for crystalline
   cocycles and avatars (IdelicReciprocityCountsAndCyclotomicClassGroups); Selmer modules and Hilbert's Theorem 90 for
-  finite ideles (GaloisRepresentationsOfUnitaryEigenforms); the period ring `B_max` and crystalline cocycles, Kummer
-  charts and Breuil–Kisin modules, and the rank formula (CrystallineRepresentationsAndKisinModules); Chebotarev's
-  theorem (ArithmeticGaloisRepresentations §5.1, with the density of the places of prime norm from Tau Ceti).
+  finite ideles (GaloisRepresentationsOfUnitaryEigenforms); the period ring `B_max` and crystalline cocycles, the
+  Artin–Schreier sequence over the tilt, Kummer charts and Breuil–Kisin modules, and the rank formula
+  (CrystallineRepresentationsAndKisinModules); Chebotarev's theorem (ArithmeticGaloisRepresentations §5.1, with the
+  density of the places of prime norm from Tau Ceti).
 - The comparisons on which Layer 6 rests: crystalline and potentially crystalline lattices, crystalline cocycles,
   Hodge–Tate jumps and the linear Frobenius against Fontaine's theory (CrystallineRepresentationsAndKisinModules Layer
   7 (Comparison with the standard theory)), and Selmer modules of cocycles against Selmer groups of classes
@@ -1837,17 +1845,18 @@ data and their sizes); §3.4 (tame characters, twists and `m`-fold twists).
 ### From other roadmaps
 
 DivisibilityOfThetaDerivatives §1.5 (the chosen places), §1.6 (pairs); DeterminantsOfThetaLiftChains §1.1 (ramified
-pairs and ratios); NormsOfThetaLiftsAndExchangeIdentities §§2.5, 2.7, 6.1 (`L`-values as squared norms and integral
-measures); ThetaLiftChainsAndTheSeesawIdentity §2.10 (the order `n_GL`);
+pairs and ratios); NormsOfThetaLiftsAndExchangeIdentities §§2.5, 2.7, 4.2, 6.1 (`L`-values as squared norms and
+integral measures, the size of the determinant period); ThetaLiftChainsAndTheSeesawIdentity §2.10 (the order `n_GL`);
 IdelicReciprocityCountsAndCyclotomicClassGroups §§1.1, 1.4, 2.1, 2.2 (places of `Ω`, Frobenius elements, tame
 generators, the Artin map), §1.3 (decomposition groups as absolute Galois groups of completions), §2.3 (the existence
 theorem), §4.5 (global duality with relations at split primes), §5.2 (local Tate duality for crystalline cocycles),
-§9.1 (the `ℓ`-adic avatar); GaloisRepresentationsOfUnitaryEigenforms §5.3 (Hilbert's Theorem 90 for finite ideles),
-§9.2 (Selmer modules), Layer 10 (Comparison with the standard theory); CrystallineRepresentationsAndKisinModules §1.3
-(the period rings), §§2.3, 2.4 (the ring `S_B` as a commutant, Kummer charts, the Witt vectors of a finite field in
-`ℚ̄_ℓ`), §§3.1, 3.4, 3.7 (admissibility, jumps, the linear Frobenius), §3.6 (admissibility of twisted duals), §4.1
-(crystalline cocycles: coboundaries, saturation, reduction modulo `p^m`), §4.2 (the rank of crystalline cocycles),
-§§5.6, 5.7, 5.8, 5.9 (Breuil–Kisin modules), Layer 7 (Comparison with the standard theory);
+§7.4 (characters coming from `U(1)`), §9.1 (the `ℓ`-adic avatar); GaloisRepresentationsOfUnitaryEigenforms §5.3
+(Hilbert's Theorem 90 for finite ideles), §9.2 (Selmer modules, characters coming from `U(1)`), Layer 10 (Comparison
+with the standard theory); CrystallineRepresentationsAndKisinModules §1.3 (the period rings), §§2.3, 2.4 (the ring
+`S_B` as a commutant, Kummer charts, the Witt vectors of a finite field in `ℚ̄_ℓ`), §§3.1, 3.4, 3.7 (admissibility,
+jumps, the linear Frobenius), §3.6 (admissibility of twisted duals), §4.1 (crystalline cocycles: coboundaries,
+saturation, reduction modulo `p^m`), §4.2 (the rank of crystalline cocycles), §4.3 (the Artin–Schreier sequence
+over the tilt), §§5.6, 5.7, 5.8, 5.9 (Breuil–Kisin modules), Layer 7 (Comparison with the standard theory);
 ArithmeticGaloisRepresentations
 §5.1 (Chebotarev's density theorem), §2.3 (characters of inertia: arithmetic Frobenius acts on the tame inertia group
 by `u ↦ u^q`); SelmerIwasawaCohomology §2.1 (Selmer data), §2.5 (propagating local conditions), §2.9 (Galois Selmer

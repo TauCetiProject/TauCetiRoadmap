@@ -5,7 +5,7 @@ free of zeros of Dirichlet L-functions, and the one-sided bound comes from compa
 the covolume of a lattice of theta lifts (OneSidedPrimeSumBoundsAndAdmissibleData). The lower bound needs congruences
 between twisted theta lifts and Galois representations attached to eigenforms on definite unitary groups
 (CongruencesOfTwistedThetaLifts, GaloisRepresentationsOfUnitaryEigenforms). The route cuts these Galois
-representations out of the `p`-adic cohomology of integral models of Kuga–Sato type that it builds itself
+representations out of the `p`-adic cohomology on test rings of the Kuga–Sato models that it builds itself
 (AbelianSchemesWithThetaStructuresAndTheirCohomology). The reference for that cohomology is `p`-adic étale cohomology
 `Hⁿ_ét(Y_Ω, ℚ_p)` with its Galois action, and what the construction needs about it at a prime `p` is what the
 primitive, crystalline and Hodge–Tate comparison theorems of `p`-adic Hodge theory give: that it is finite-dimensional
@@ -672,7 +672,7 @@ tilted and `ℤ/ℓ`); CohomologyOfFunctorsOnTestRings §5.6 (cohomology on test
 `New.Variety.hasFlatBaseChange_algPointsOf`, `New.Variety.hasFlatBaseChange_geomPoints`,
 `New.Variety.tiltReprIsoGenericRepr`, `New.Variety.finite_and_primitive_comparison`)
 
-### 5.3 Finiteness and continuity of `p`-adic cohomology
+### 5.3 Finiteness and continuity of `p`-adic cohomology on test rings
 
 *Origin:* adapted from the published theory of the finiteness of the `p`-adic étale cohomology of proper varieties
 and of the continuity of the Galois action on it (SGA 4, Exposé XIV (Artin), finiteness for proper morphisms;
@@ -690,9 +690,9 @@ Let `R` be a ring with a map to `Ω` and `Y` a proper `R`-scheme charted over `�
 (b) Let `K` be a field with `R → K → Ω` and `Ω/K` Galois. For every `x ∈ Vⁿ(Y)`, every `N` and every `ℚ_p`-linear
 `l : Vⁿ(Y) → ℚ̄_p^N`, the map `Gal(Ω/K) → ℚ̄_p^N`, `g ↦ l(g x)`, is continuous for the Krull topology on `Gal(Ω/K)`.
 
-**In standard terms.** Here *`p`-adic cohomology* is `Vⁿ(Y)`, a cohomology of functors on test rings; in the
-literature the name refers to `p`-adic étale cohomology `Hⁿ_ét(Y_Ω, ℚ_p)`, with which CohomologyOfFunctorsOnTestRings
-§8.3 identifies `Vⁿ(Y)`, compatibly with the Galois action. Through it, (a) says that `Hⁿ_ét(Y_Ω, ℚ_p)` is
+**In standard terms.** Here the *`p`-adic cohomology on test rings* is `Vⁿ(Y)`; its standard counterpart is `p`-adic
+étale cohomology `Hⁿ_ét(Y_Ω, ℚ_p)`, with which CohomologyOfFunctorsOnTestRings §8.3 identifies `Vⁿ(Y)`, compatibly
+with the Galois action. Through it, (a) says that `Hⁿ_ét(Y_Ω, ℚ_p)` is
 finite-dimensional and (b) that `Gal(Ω/K)` acts on it continuously (8.1 (a)).
 
 For étale cohomology the corresponding statements are EtaleCohomologyFoundations §F.4.4 and §F.4.6; the proofs of (a)
@@ -1292,7 +1292,7 @@ do not use it. In the other direction, 8.1 (e) derives 5.2 (b) and 5.3 for every
 theorem and the continuity of the Galois action in étale cohomology, and 8.3 (d) derives 7.6 (a) for smooth `Y` from
 the crystalline comparison theorem. As in the Conventions, `Ω` is the fixed algebraic closure of `ℚ`.
 
-### 8.1 `p`-adic cohomology as `p`-adic étale cohomology
+### 8.1 `p`-adic cohomology on test rings as `p`-adic étale cohomology
 
 *Origin:* comparison with the standard theory: the statements of 5.3, 5.5, 6.5 and 7.6, read in `p`-adic étale
 cohomology through the comparison of CohomologyOfFunctorsOnTestRings Layer 8 (Comparison with the standard theory);

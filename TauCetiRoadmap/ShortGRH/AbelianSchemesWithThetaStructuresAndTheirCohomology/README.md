@@ -2134,8 +2134,8 @@ is a finite combination `c = Σ_L c_L L` of words in the `s` with `Σ_L c_L Π_{
 `Σ_L c_L T_i(L)` kills every element of `ℂ_ℓ ⊗ V_i` of Hodge–Tate weight `u`, for every `i`.
 
 *Needs:* CrystallineRepresentationsAndKisinModules §3.1 (crystallinity, linear Frobenius, Hodge–Tate jumps),
-§7.2(g) (the auxiliary `B_max` criterion); PadicPeriodRings §§4.2–4.3 (invariants and the crystalline
-comparison-map predicate).
+§3.7 (powers of the linear Frobenius and its compatibility with equivariant maps), §7.2(g) (the auxiliary `B_max`
+criterion); PadicPeriodRings §§4.2–4.3 (invariants and the crystalline comparison-map predicate).
 
 [ShortProof], `Lib/Shimura/Eigenspace` (`New.Variety.IsEigenQuotient`, `New.Variety.exists_isEigenQuotient`,
 `New.Variety.IsEigenQuotient.isCrystalline`, `New.Variety.IsEigenQuotient.isKilledBy`,
@@ -2662,7 +2662,7 @@ trivially on `Hⁿ_ét(Y_Ω, ℚ_ℓ)`. This follows from proper and smooth base
 9.1; through `ι_Y` it gives 9.1 (b) for this `Y`.
 
 *Needs:* 8.2, 9.1; CohomologyOfFunctorsOnTestRings §§3.4, 3.5 (`Vⁿ`, transfer for Galois coverings);
-CohomologyOfFunctorsOnTestRings §8.3 (`ℓ`-adic cohomology and `ℓ`-adic étale cohomology);
+CohomologyOfFunctorsOnTestRings §8.3 (`ℓ`-adic cohomology on test rings and `ℓ`-adic étale cohomology);
 CohomologyOfFunctorsOnTestRings §8.5 (proper base change for proper schemes);
 CohomologyOfFunctorsOnTestRings §8.6 (smooth base change for smooth schemes);
 EtaleCohomologyFoundations §F.1 (Derived sheaves and coherent diagrams);
@@ -2818,7 +2818,8 @@ finite type (in 5.4), `AlgebraicGeometry.Scheme.Hom.existsUnique_section_of_valu
 - Crystallinity of the cohomology with its linear Frobenius, and Hodge–Tate classes of a given weight (9.8):
   PadicComparisonForFunctorCohomology §§6.5, 7.6.
 - Crystalline representations through `B_max`, linear Frobenius and Hodge–Tate jumps (Conventions, 9.7, 9.8):
-  CrystallineRepresentationsAndKisinModules §3.1.
+  CrystallineRepresentationsAndKisinModules §3.1; powers of the linear Frobenius and its compatibility with
+  equivariant maps (9.7): its §3.7.
 - Hecke polynomials, local data and weights with their jumps (9.6, 9.8, 10.11):
   GaloisRepresentationsOfUnitaryEigenforms §§1.1, 1.3.
 - Adeles, Hecke operators of `GL_n` at a place, and the change of signs of elliptic similitudes (3.1, 8.1, 9.4):
@@ -2833,10 +2834,10 @@ finite type (in 5.4), `AlgebraicGeometry.Scheme.Hom.existsUnique_section_of_valu
 - Isogenies over a base and the factorisation through an isogeny (4.3, 7.3): AbelianSchemesAndArithmeticModuli §A3.1.
 - The Appell–Humbert classification, which gives the conclusion of 5.3 for complex abelian varieties (10.4 (c)):
   AbelianSchemesAndArithmeticModuli §A5.3.
-- The comparison of `Vⁿ` with ℓ-adic étale cohomology (Conventions, 10.10, 10.12): CohomologyOfFunctorsOnTestRings
-  §8.3 (`ℓ`-adic cohomology and `ℓ`-adic étale cohomology); ℓ-adic étale cohomology, its finite dimensionality and its
-  continuous Galois action (10.10): EtaleCohomologyFoundations §F.4.5 (Rational realization and finite-dimensional
-  cohomology), §F.4.6 (Continuous actions and finite-level operation comparison).
+- The comparison of `Vⁿ` with ℓ-adic étale cohomology (Conventions, 10.10, 10.12): CohomologyOfFunctorsOnTestRings §8.3
+  (`ℓ`-adic cohomology on test rings and `ℓ`-adic étale cohomology); ℓ-adic étale cohomology, its finite dimensionality
+  and its continuous Galois action (10.10): EtaleCohomologyFoundations §F.4.5 (Rational realization and
+  finite-dimensional cohomology), §F.4.6 (Continuous actions and finite-level operation comparison).
 - Proper base change over an absolutely integrally closed valuation ring and smooth base change from a valuation ring
   of `Ω` to `Ω`, in étale cohomology (10.10 (c)): CohomologyOfFunctorsOnTestRings §8.5 (d), §8.6 (c), from
   EtaleCohomologyFoundations §F.2.1 (Proper base change for arbitrary torsion), §F.2.2 (Smooth base change in the
