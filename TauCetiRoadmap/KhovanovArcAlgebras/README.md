@@ -225,9 +225,10 @@ adjunction for the Frobenius pairings; reindexing along equivalences; and base c
 `TauCeti.Khovanov.fiberwiseSplit`, so that `TauCeti.Khovanov.fiberwiseSplit_comp` and
 `TauCeti.Khovanov.fiberwiseSplit_fiberwiseMul_mul` are its specializations.
 
-The rank-two equivariant algebra `A_{h,t} = R[h,t][X]/(X² − hX − t)` with `ε(1) = 0`, `ε(X) = 1` is
-the EquivariantKhovanovHomology roadmap's carrier; its comultiplication is the one supplied by
-Foams §0.8 for a perfect trace, and the formulas below are Checks of that construction.
+The rank-two equivariant algebra `A_{h,t} = R[h,t][X]/(X² − hX − t)` with `ε(1) = 0`, `ε(X) = 1`
+(Khovanov, *Link homology and Frobenius extensions*) is the main instance besides `R[ε]`: its
+coalgebra is constructed from the perfect trace by Foams §0.8, and the formulas below are Checks of
+that construction.
 
 *Needs:* Mathlib `PiTensorProduct`, `Coalgebra.IsFrobenius`, `Coalgebra.IsCocomm`; Tau Ceti
 `PiTensorProduct.fiberwiseMul`, `PiTensorProduct.fiberwiseMul_comp`,
@@ -280,7 +281,8 @@ with mismatched middle indices are zero. Prove:
 - for `A = R[ε]`, on labellings the product is the Brundan–Stroppel rule: merges `1⊗1 ↦ 1`,
   `1⊗X ↦ X`, `X⊗X ↦ 0`, splits `1 ↦ 1⊗X + X⊗1`, `X ↦ X⊗X`, with structure constants in `{0, 1}`;
 - `Hⁿ(A)` is free of rank `∑_{a,b} (rank A)^{c(a,b)}`;
-- base change: `S ⊗_R Hⁿ(A) ≅ Hⁿ(S ⊗_R A)` as `S`-algebras;
+- base change: `S ⊗_R Hⁿ(A) ≅ Hⁿ(S ⊗_R A)` as `S`-algebras, given on each summand for `A = R[ε]` by
+  Tau Ceti's `TauCeti.Khovanov.circleBaseChange`;
 - a trace-preserving isomorphism of Frobenius algebras induces an isomorphism of arc algebras;
   rescaling the counit by a unit `u` (`ε ↦ uε`) changes `Hⁿ` only up to the isomorphism induced by
   the algebra isomorphism `A_{h,t} ≅ A_{u⁻¹h, u⁻²t}`, `X ↦ uX`, in the rank-two case.
@@ -495,10 +497,10 @@ Prove:
   refining the Bruhat order.
 
 State the Grothendieck-group form with the graded Cartan maps of Tau Ceti's
-`GradedModuleCat` (GrothendieckEulerForms).
+`GradedModuleCat` (GrothendieckEulerForms §4.5).
 
-*Needs:* §3.3; Tau Ceti `TauCeti.GradedModuleCat`; GrothendieckEulerForms (graded Cartan
-matrices).
+*Needs:* §3.3; Tau Ceti `TauCeti.GradedModuleCat`; GrothendieckEulerForms §4.5 (the graded
+Cartan map).
 
 **Checks.**
 
@@ -677,7 +679,7 @@ is the Kauffman bracket of `T` (Khovanov, *A functor-valued invariant of tangles
 20–24). Use TemperleyLieb Layer 3 for the linear Temperley–Lieb category and Tau Ceti's graded
 Cartan maps for the Grothendieck groups.
 
-*Needs:* §§2.5, 5.4; TemperleyLieb Layer 3; GrothendieckEulerForms (graded Grothendieck groups).
+*Needs:* §§2.5, 5.4; TemperleyLieb Layer 3; GrothendieckEulerForms §§2.6, 4.5 (graded Grothendieck groups and Cartan maps).
 
 ## Layer 6: bigraded Hochschild homology of internally graded algebras
 
@@ -899,7 +901,6 @@ and gl(2) foam categories on vertex-free webs (Layer 7).
 - KhovanovHomology: the formal surface category and its relations (§§2.5–2.8), formal tangle
   complexes and planar insertion (§3.6), closed evaluation and the Frobenius normal form for the
   dual numbers (§3.7), and local Reidemeister homotopies (Layer 4).
-- EquivariantKhovanovHomology: the rank-two algebra `A_{h,t}` and its link homology.
 - HochschildHomologyAndHKR: the ungraded Hochschild complexes, normalization, cup product and
   their theory; DGAInfinity: Hochschild theory of DG algebras and categories.
 - ZigzagPreprojective: zigzag algebras, Khovanov–Seidel braid actions and bigraded Hochschild
@@ -963,9 +964,8 @@ for Layer 5, `TauCeti/RingTheory/HochschildHomology/Graded/` for Layer 6 and
 | KhovanovHomology, §§1.8, 2.5–2.8 | Planar calculus with boundary, formal surface category modulo `S`, `T`, `4Tu`, grading, additive envelope | §§5.1, 5.3 |
 | KhovanovHomology, §§3.6–3.7, 4.1, 4.4 | Formal complexes of open diagrams with planar insertion; closed evaluation and Frobenius normal form; local Reidemeister homotopies and cancellations | §§2.2, 5.3–5.4 |
 | HochschildHomologyAndHKR, §§1.1–1.2, 2.1–2.2, Layer 5 | Hochschild chains and cochains with bimodule coefficients, normalization, cup product | §6.1 |
-| GrothendieckEulerForms, §3.7 and its graded Cartan matrices | Linear resolutions, Koszulity, graded Grothendieck groups and Cartan matrices | §§3.4, 4.3, 5.5 |
+| GrothendieckEulerForms, §§2.6, 3.7, 4.5 | Linear resolutions, Koszulity, graded Grothendieck groups and Cartan matrices | §§3.4, 4.3, 5.5 |
 | StratifiedAlgebras (open PR 3393), Layer 2 | `IsQuasihereditary`, standard filtrations, `globalDimension_le_of_isQuasihereditary`, BGG reciprocity | §§3.5, 4.2–4.3 |
-| EquivariantKhovanovHomology | The Frobenius algebra `A_{h,t}` | §§2.1, 2.4 |
 
 ## References
 
@@ -1010,4 +1010,9 @@ for Layer 5, `TauCeti/RingTheory/HochschildHomology/Graded/` for Layer 6 and
 - L. Rozansky, *A categorification of the stable SU(2) Witten–Reshetikhin–Turaev invariant of links
   in S² × S¹*, arXiv:1011.1958.
 - M. Willis, *Khovanov homology for links in #^r(S² × S¹)*, Michigan Math. J. 70 (2021), 675–748,
-  arXiv:1812.04898.
+  arXiv:1812.04898.The rank-two equivariant algebra `A_{h,t} = R[h,t][X]/(X² − hX − t)` with `ε(1) = 0`, `ε(X) = 1`
+(Khovanov, *Link homology and Frobenius extensions*) is the main instance besides `R[ε]`: construct
+its coalgebra from the perfect trace by Foams §0.8; the formulas below are Checks of that
+construction.
+
+
