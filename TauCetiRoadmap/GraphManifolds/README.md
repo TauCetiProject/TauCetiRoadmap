@@ -26,9 +26,9 @@ with incompressible torus boundary is a graph manifold exactly when all its JSJ 
 fibred; Waldhausen's uniqueness of the minimal decomposition up to isotopy and his classification
 of graph manifolds by their decorated decomposition graphs; and, for Neumann's plumbing graphs,
 that every graph manifold is plumbed, that `H₁` is the cokernel of the intersection matrix plus
-free parts, that the moves R0–R8 preserve the plumbed manifold, and Neumann's theorem that two
-plumbing graphs give orientation-preservingly homeomorphic manifolds exactly when they are related
-by these moves, with a unique normal form.
+free parts, that the moves of Neumann's oriented plumbing calculus preserve the plumbed manifold,
+and Neumann's theorem that two plumbing graphs give orientation-preservingly homeomorphic manifolds
+exactly when they are related by these moves, with a unique normal form.
 
 Four neighbours matter most. [GeometricTopology](../GeometricTopology/README.md) supplies Seifert
 fibred spaces with their base orbifolds and classification (Layer 8.4), knot exteriors and Dehn
@@ -326,8 +326,8 @@ and that two oriented Seifert fibred spaces with boundary sections are fibre- an
 orientation-preservingly homeomorphic by a map carrying sections to sections exactly when their
 invariants are related by these moves and a bijection of boundary tori, equivalently when they
 have the same genus, the same `r`, the same multiset of local invariants `βᵢ/αᵢ mod 1` of the
-exceptional fibres, and the same `e(M; σ)` (Neumann–Raymond [NR78], §1; Jankins–Neumann [JN83],
-§1; without sections, Hatcher [Hat], Proposition 2.1, whose proof changes the section across a
+exceptional fibres, and the same `e(M; σ)` (Neumann–Raymond [NR78]; Jankins–Neumann [JN83],
+§1, Theorem 1.5, for closed `M` over an oriented base; without sections, Hatcher [Hat], Proposition 2.1, whose proof changes the section across a
 vertical annulus exactly as in the moves above). Define the normal form and prove its uniqueness. Prove the dictionary with GeometricTopology
 8.4's Hatcher invariants `M(±g, b; α₁/β₁, …)`: Hatcher's denominator is Neumann's multiplicity,
 and Neumann's `β` is Hatcher's numerator up to one universal sign, determined by computing both
@@ -355,7 +355,7 @@ is closed with finite `π₁`; when `∂M ≠ ∅` each boundary torus is `π₁
 solid torus; for closed `M` with base `S²`, `H₁(M)` is finite exactly when `e(M) ≠ 0`, and then
 `|H₁(M; ℤ)| = |e(M)| · Πᵢ αᵢ` (`SeifertInvariant.homologyOrder`). For a finite fibre-preserving
 covering `M̃ → M` of degree `l` on fibres and `m` on bases, `e(M̃) = (m / l) e(M)` (Scott [Sco83],
-§3).
+§3, Theorem 3.6, for closed base orbifolds, attributed there to Neumann–Raymond [NR78]).
 
 **Checks.**
 - *Homology spheres.* `|H₁(Σ(2, 3, 5))| = (1/30) · 2 · 3 · 5 = 1`.
@@ -567,7 +567,7 @@ and sections chosen on the new tori so that the relative Euler number is `e_v`; 
 edge by Convention 9; the `b_v` arrows remain boundary tori with their sections. For a disconnected
 graph, `M(Γ)` is the connected sum of the components' manifolds. Prove that `M(Γ)` is well defined
 up to orientation-preserving homeomorphism and is a graph manifold, and that for a tree with all
-signs `+` and `g = 0` it agrees with Neumann's construction [Neu81, §1].
+signs `+` and `g = 0` it agrees with Neumann's construction [Neu81].
 
 **Checks.**
 - *One vertex.* A single vertex of genus `0` and weight `k` gives the circle bundle of Euler number
@@ -615,17 +615,21 @@ combinatorial side is CombinatorialHeegaardFloer §4.7.
 Prove: an edge with gluing matrix of fibre intersection number `p ≥ 1` is realized by a chain of
 genus-zero vertices given by a continued fraction of the matrix entries; exceptional fibres become
 legs (§5.4); hence every oriented graph manifold, closed or with boundary sections, is `M(Γ)` for a
-plumbing graph with arrows (Neumann [Neu81], §§1–2 for the closed case; the arrows carry the
+plumbing graph with arrows (Neumann [Neu81] for the closed case; the arrows carry the
 boundary sections).
 
 *Needs:* §§4.3, 5.2, 5.4.
 
 ### 5.6 The moves
 
-Prove that each of Neumann's moves R0–R8, exactly as listed in [Neu81, §2] (sign changes at a
-vertex, blowing up and down `±1` vertices of genus `0` and valence at most two, absorption of
-`0`-chains, oriented and unoriented handle absorption, splitting, `ℝP²`-absorption and annulus
-absorption), preserves `M(Γ)` up to orientation-preserving homeomorphism. For blowing down a `ε`
+Neumann's full list of moves R0–R8 ([Neu81], Proposition 2.1, as cited in Shirane [Shi24], §2.2)
+also covers orientation-reversing operations and non-orientable plumbed manifolds. Prove that each
+move of the oriented calculus, as selected from it in Némethi–Szilárd [NS12], §4.2.1, preserves
+`M(Γ)` up to orientation-preserving homeomorphism: R0(a) (reverse the signs of the non-loop edges
+at a vertex), R0(b)′, R1 (blowing down a `±1` vertex of genus `0` and valence at most two), R3
+(`0`-chain absorption), R5 (oriented handle absorption), R6 (splitting), R7 (Seifert graph
+exchange) and R2/4 (unoriented handle absorption followed by two `ℝP²`-extrusions), together with
+R8 (annulus absorption) and the arrow rules of [NS12], §4.2.8, for graphs with arrows. For blowing down a `ε`
 vertex (`ε = ±1`, genus `0`) of valence one or two in a tree, the neighbours' weights change by `−ε`.
 
 **Checks.**
@@ -654,7 +658,7 @@ case as `isGraphManifold_iff_of_isJSJDecomposition`.
 
 ### 6.2 Uniqueness of the minimal decomposition
 
-Prove Waldhausen's theorem [Wal67, II]: if `M` is a compact orientable irreducible graph manifold
+Prove Waldhausen's theorem [Wal67, II, (8.1) Satz]: if `M` is a compact orientable irreducible graph manifold
 with incompressible boundary and is not Seifert fibred, any two minimal graph-manifold
 decompositions are isotopic, and a minimal decomposition is reduced (§4.3) and its tori are the
 JSJ tori. Every homeomorphism between two such manifolds is isotopic to one carrying minimal
@@ -667,7 +671,7 @@ decomposition to minimal decomposition and fibre-preserving on every piece other
 
 Define the decorated graph of a reduced decomposition with chosen sections: the decomposition graph,
 the normalized Seifert invariants of the pieces relative to the sections (§2.6), and the gluing
-matrices (§4.3). Prove Waldhausen's classification: two such manifolds are orientation-preservingly
+matrices (§4.3). Prove Waldhausen's classification ([Wal67, II, (9.4) Satz]): two such manifolds are orientation-preservingly
 homeomorphic exactly when their decorated graphs are related by an isomorphism of graphs, changes
 of sections (§4.3), reversal of the fibre orientation of a piece, and, on a twisted `I`-bundle over
 the Klein bottle, exchange of its two Seifert fibrations. As a corollary of GeometricTopology 8.3's
@@ -679,10 +683,12 @@ determined by their fundamental groups.
 ### 6.4 Neumann's theorem and the normal form
 
 Prove Neumann's theorem [Neu81]: closed plumbed manifolds `M(Γ)`, `M(Γ')` are orientation-
-preservingly homeomorphic exactly when `Γ` and `Γ'` are related by the moves R0–R8; every plumbing
-graph reduces to a normal form, unique up to isomorphism except for the explicitly listed
-exceptions of [Neu81] (lens spaces and the other manifolds with several normal forms). The proof
-consumes Waldhausen's classification (§6.3) through §5.5.
+preservingly homeomorphic exactly when `Γ` and `Γ'` are related by the moves of §5.6 and their
+inverses ([Neu81], (3.2)(i), as cited in [NS12], §4.2.1); every plumbing graph reduces to
+Neumann's normal form ([Neu81], §4 and Theorem 4.1), and two graphs in normal form give
+homeomorphic manifolds exactly when they are isomorphic ([Neu81], Theorem 4.2), as restated in
+Van Why [VW25], Definition 2.14, Lemma 2.16 and Theorem 2.17. The proof consumes Waldhausen's
+classification (§6.3) through §5.5.
 
 *Needs:* §§5.5, 5.6, 6.2, 6.3.
 
@@ -800,15 +806,28 @@ identifies.
 
 ## References
 
-- [Hat] A. Hatcher, *Notes on Basic 3-Manifold Topology*, §2.1: Proposition 2.1 (§2.6),
-  Proposition 2.2 (§2.8), Theorem 2.3 (§4.3), Theorem 2.6 (§3.4).
-- [JN83] M. Jankins, W. D. Neumann, *Lectures on Seifert manifolds*, Brandeis Lecture Notes 2, 1983.
-- [Mos71] L. Moser, *Elementary surgery along a torus knot*, Pacific J. Math. 38 (1971), 737–745.
+- [Hat] A. Hatcher, *Notes on Basic 3-Manifold Topology*: §2.1, Proposition 2.1 (§2.6),
+  Proposition 2.2 (§2.8), Theorem 2.3 (§4.3); §2.2, Theorem 2.6 (§3.4).
+- [JN83] M. Jankins, W. D. Neumann, *Lectures on Seifert manifolds*, Brandeis Lecture Notes 2, 1983:
+  §1, Theorem 1.5 (§2.6).
+- [Mos71] L. Moser, *Elementary surgery along a torus knot*, Pacific J. Math. 38 (1971), 737–745:
+  Propositions 3.1, 3.2 and 4 (§3.3).
+- [NS12] A. Némethi, Á. Szilárd, *Milnor fiber boundary of a non-isolated surface singularity*,
+  Lecture Notes in Math. 2037, Springer, 2012; arXiv:0909.0354 (section numbering of the arXiv
+  version): §4.2.1 (the oriented plumbing calculus and its sufficiency), §4.2.8 (arrows) (§§5.6,
+  6.4).
 - [Neu81] W. D. Neumann, *A calculus for plumbing applied to the topology of complex surface
   singularities and degenerating complex curves*, Trans. Amer. Math. Soc. 268 (1981), 299–344.
 - [NR78] W. D. Neumann, F. Raymond, *Seifert manifolds, plumbing, μ-invariant and orientation
   reversing maps*, in Algebraic and Geometric Topology, Lecture Notes in Math. 664, Springer, 1978,
   163–196.
-- [Sco83] P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983), 401–487.
+- [Sco83] P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983), 401–487:
+  §3, Theorem 3.6 (§2.7).
+- [Shi24] T. Shirane, *A note on combinatorial type and splitting invariants of plane curves*,
+  arXiv:2409.07915: §2.2, citing [Neu81], Proposition 2.1, for the moves R0–R8 (§5.6).
+- [VW25] R. R. Van Why, *Non-affine Stein manifolds and normal crossing divisors*,
+  arXiv:2507.22290: Definition 2.14, Lemma 2.16, Theorems 2.9 and 2.17, restating [Neu81], §4,
+  Theorems 3.1, 4.1 and 4.2 (§6.4).
 - [Wal67] F. Waldhausen, *Eine Klasse von 3-dimensionalen Mannigfaltigkeiten I, II*, Invent. Math.
-  3 (1967), 308–333; 4 (1967), 87–117.
+  3 (1967), 308–333; 4 (1967), 87–117: the definition (I, introduction), II, (8.1) Satz
+  (§6.2), II, (9.4) Satz (§6.3).
