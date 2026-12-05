@@ -38,16 +38,16 @@ is a comparison theorem.
 This roadmap builds on **GeometricTopology** Layer 1 (collars, gluing along boundaries,
 tubular neighbourhoods, torus mapping classes), whose Tau Ceti pins supply the open-gluing atlas,
 the solid-torus Dehn filling carrier and the van Kampen and Euler-characteristic formulas;
-on the **SurfaceBundlesAndMappingClassGroupsOfSpheres** roadmap (open PR 3775) for linear
+on the **SurfaceBundlesAndMappingClassGroupsOfSpheres** roadmap for linear
 representatives of torus diffeomorphisms and torus bundles over the circle; on the
-**GraphsOfSpaces** roadmap (open PR 3773) for the fundamental group of a manifold glued along
-bicollared pieces; on the **SurfacesInFourManifolds** roadmap (open PR 3781) for normal Euler
-numbers and framings of embedded tori; on the **GeometricTopologyPartII** roadmap (open PR 3784)
+**GraphsOfSpaces** roadmap for the fundamental group of a manifold glued along
+bicollared pieces; on the **SurfacesInFourManifolds** roadmap for normal Euler
+numbers and framings of embedded tori; on the **GeometricTopologyPartII** roadmap
 for the theorem that every diffeomorphism of `T³` is diffeotopic to a linear one; and on
 **FourManifolds** for the intersection form and signature of closed oriented four-manifolds. It
 feeds four-manifold constructions that cut along tori and reglue, such as products of the circle
 with Seifert-fibred or graph-manifold pieces (the three-dimensional pieces being the
-**GraphManifolds** roadmap's, open PR 3772).
+**GraphManifolds** roadmap's).
 
 Layer 0 fixes the tori, the cap and the integral linear maps. Layer 1 builds the regluing of a
 manifold along a framed codimension-two submanifold `Φ : ℂ × F → X` by a homeomorphism of
@@ -69,7 +69,7 @@ standard families and examples.
 - **Circles and tori.** The circle in angle form is Mathlib's `UnitAddCircle = ℝ/ℤ` with Tau
   Ceti's analytic structure `AddCircle.instChartedSpace`; `e(θ) = AddCircle.toCircle θ ∈ Circle ⊂ ℂ`
   is `exp(2πiθ)`. `T² = UnitAddCircle × UnitAddCircle`, matching
-  SurfaceBundlesAndMappingClassGroupsOfSpheres (open PR 3775) (*Conventions*, "The torus"), with
+  SurfaceBundlesAndMappingClassGroupsOfSpheres (*Conventions*, "The torus"), with
   standard circles `α = (ℝ/ℤ) × {0}` and `β = {0} × (ℝ/ℤ)`. `T³ = UnitAddCircle × T²`, with
   coordinates `(θ, y₁, y₂)`; coordinate `0` is the **meridian** coordinate. `torus3EquivPi`
   identifies `T³` with `Fin 3 → UnitAddCircle`, the carrier of Tau Ceti's
@@ -80,7 +80,7 @@ standard families and examples.
   `H₁(T³) = ℤ³` by `A` on column vectors, columns the images, and `L_{AB} = L_A ∘ L_B`. For
   `A ∈ GL₃(ℤ)` (Mathlib's `Matrix.GeneralLinearGroup`), `L_A` is the analytic diffeomorphism
   `torus3Diffeomorph A`. For `T²` the convention is that of
-  SurfaceBundlesAndMappingClassGroupsOfSpheres (open PR 3775), `L_A`, `A ∈ GL₂(ℤ)`.
+  SurfaceBundlesAndMappingClassGroupsOfSpheres, `L_A`, `A ∈ GL₂(ℤ)`.
 - **The cap.** The open cap is `ℂ × T²` with the product model `𝓘(ℝ, ℂ).prod (𝓘(ℝ).prod 𝓘(ℝ))`
   (`capModel`); its *core* is `{0} × T²`. The closed cap is `D² × T²`, `D² =
   Metric.closedBall (0 : ℂ) 1` with Tau Ceti's half-space charts
@@ -112,7 +112,7 @@ standard families and examples.
   oriented `X` and oriented `Φ`, `X_A` carries an orientation agreeing with that of `X ∖ T` and
   with that of the new cap exactly when `det A = 1`.
 - **Fundamental groups.** Mathlib's `FundamentalGroup`, with `p * q` traversing `q` first, as in
-  SurfaceBundlesAndMappingClassGroupsOfSpheres (open PR 3775). Base points on the punctured manifold
+  SurfaceBundlesAndMappingClassGroupsOfSpheres. Base points on the punctured manifold
   are taken on the boundary of the unit tube, `Φ(1, 0)`, unless stated.
 - **Euler characteristic and signature.** `χ` is Tau Ceti's `TauCeti.eulerChar` of a space of
   finite CW type (`TauCeti.FiniteCWType`); compact smooth manifolds have finite CW type by
@@ -238,7 +238,7 @@ compact; the relation `Rel Φ g` identifying the cap point `(r e(θ), y)`, `r > 
   disconnect it, and every component of the cap meets the punctured tube), and second countable
   when `X` and `F` are.
 - **Trivial regluing.** `Regluing Φ id ≃ₜ X` by `inl x ↦ x`, `inr c ↦ Φ c`
-  (`Regluing.homeomorphOfId`).
+  (`Regluing.exists_homeomorph_of_id`).
 
 *Needs:* Mathlib `Quot`, `IsOpenEmbedding`, `IsLocalHomeomorph`; the pattern of
 `TauCeti.ConnectedSum` (*From Tau Ceti*).
@@ -262,7 +262,7 @@ For `F = UnitAddCircle`, the restriction of `Φ` to `D² × S¹`, read through
 `TauCeti.knotExterior` embeds through `inl` and `Φ` (the part `Φ(|z| ≥ 1)` going to the cap points
 `|c| ≥ 1`), the closed solid torus embeds through `inr`, and the two images meet in
 `{|c| = 1}`. Consequently every theorem about `TauCeti.DehnFilling` applies to regluings of knots
-(`Regluing.toDehnFilling`), and Tau Ceti's existence theorem
+(proposed name `Regluing.toDehnFilling`), and Tau Ceti's existence theorem
 `TauCeti.IsSolidTorusNeighborhood.exists_dehnFilling` has the regluing as an explicit witness.
 
 *Needs:* §1.1; Tau Ceti `TauCeti.DehnFilling`, `TauCeti.IsSolidTorusNeighborhood`,
@@ -316,7 +316,8 @@ Prove, in the smooth setting of §1.3 (and verbatim with homeomorphisms in the t
   after identifying `puncture (Φ ∘ ψ_h)` with `puncture Φ`.
 - **Products.** For a manifold `P` set `Φ_P(z, (p, y)) = (p, Φ(z, y))` and
   `g_P(θ, (p, y)) = (θ', (p, y'))` with `(θ', y') = g(θ, y)`. Then
-  `Regluing Φ_P g_P ≃ P × Regluing Φ g`, for `P` compact (so that the core `P × F` is compact).
+  `Regluing Φ_P g_P ≃ P × Regluing Φ g`, for `P` compact (so that the core `P × F` is compact);
+  the underlying homeomorphism is `Regluing.nonempty_homeomorph_prod`.
 - **Inverse regluing.** The cap of `Y = Regluing Φ g` is a framed codimension-two submanifold
   `Φ' = inr` of `Y`, and `Regluing Φ' g⁻¹ ≃ X`. More generally
   `Regluing Φ' h ≃ Regluing Φ (g ∘ h)`: regluing twice along the same core composes the gluings.
@@ -365,7 +366,7 @@ GeometricTopology 1.5) determines, through Tau Ceti's tubular neighbourhood theo
 oriented embedded torus in an oriented four-manifold is trivial iff its normal Euler number,
 equivalently its self-intersection `[T]·[T]`, vanishes, and the framings of a fixed
 trivializable normal bundle form a torsor under `[T², S¹] ≅ H¹(T²; ℤ) ≅ ℤ²`; these statements are
-the SurfacesInFourManifolds roadmap's (open PR 3781: §2.4 for framings as data, their torsor
+the SurfacesInFourManifolds roadmap's (§2.4 for framings as data, their torsor
 structure and their existence exactly when the normal Euler number vanishes, §§3.1 and 3.3 for the
 normal Euler number and its equality with the self-intersection). A change of
 framing by the class `(c₁, c₂) ∈ ℤ²` is the reframing `Φ ∘ ψ_B` with `B = 1 + c₁E₀₁ + c₂E₀₂`, and
@@ -373,7 +374,7 @@ it acts on slopes by `B`, computed in §2.3.
 
 *Needs:* §1.4; Tau Ceti `TauCeti.SmoothEmbedding`, `TauCeti.SmoothEmbedding.NormalSpace`,
 `TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_subset`; GeometricTopology 1.5;
-SurfacesInFourManifolds (open PR 3781) §§2.4, 3.1, 3.3 (framings, normal Euler number).
+SurfacesInFourManifolds §§2.4, 3.1, 3.3 (framings, normal Euler number).
 
 ## Layer 2: torus surgery and its dependence on the slope
 
@@ -386,7 +387,7 @@ Throughout, `X` is a boundaryless smooth four-manifold, Hausdorff and second cou
 Prove:
 
 - **Slope theorem.** If `surgerySlope A = surgerySlope A'` then `X_A ≃ X_{A'}`
-  (`TorusSurgery.nonempty_diffeomorph_of_surgerySlope_eq`): `A' = A B` with
+  (`TorusSurgery.nonempty_diffeomorph_of_surgerySlope_eq`; Gompf–Stipsicz, Section 8.3): `A' = A B` with
   `B ∈ meridianStabilizer` (§0.2), and `L_B` extends over the cap (§0.3), so §1.4's cap
   automorphism applies. Define `TorusSurgery Φ s` for a slope `s` as `X_A` for a chosen
   `A ∈ SL₃(ℤ)` with `surgerySlope A = s` (§0.2); the choice changes it only up to diffeomorphism.
@@ -395,7 +396,7 @@ Prove:
 - **Gluings diffeotopic to linear ones.** If a diffeomorphism `g` of `T³` is diffeotopic to `L_A`,
   then `Regluing Φ g ≃ X_A` (§1.5). Every diffeomorphism `g` of `T³` is diffeotopic to `L_A` for
   the matrix `A` of `g_*` on `H₁` (Waldhausen's theorem for the Haken manifold `T³`, proved in
-  the GeometricTopologyPartII roadmap, open PR 3784, §8.3), so every regluing by a diffeomorphism
+  the GeometricTopologyPartII roadmap, §8.3), so every regluing by a diffeomorphism
   of `T³` is some `X_A`. The constructions are stated in linear form, as they are throughout the
   literature cited below, and §8.3 there is used only for this corollary.
 - **Homotopy is enough for homotopy invariants.** For every homeomorphism `g` of `T³`,
@@ -403,7 +404,7 @@ Prove:
   from the matrix `A` of `g_*` on `H₁` (§0.1), since these computations depend on `g` only up to
   homotopy.
 
-*Needs:* §§0.1–0.3, 1.3–1.5; GeometricTopologyPartII (open PR 3784) §8.3 for the corollary on
+*Needs:* §§0.1–0.3, 1.3–1.5; GeometricTopologyPartII §8.3 for the corollary on
 arbitrary diffeomorphisms of `T³`.
 
 **Checks.**
@@ -421,7 +422,8 @@ Prove, for `Y = X_A` with framed torus `Φ' = inr` (the *dual torus*, the new co
 - The surgery on the dual torus that returns `X` has slope `±A⁻¹ e₀` in the dual framing.
 - For oriented `X` and an oriented framing, `Y` has an orientation restricting to that of
   `puncture Φ` and to the product orientation of the cap iff `det A = 1`; since every slope is
-  realized in `SL₃(ℤ)` (§0.2), every torus surgery on an oriented manifold is oriented. Express
+  realized in `SL₃(ℤ)` (§0.2), every torus surgery on an oriented manifold is oriented
+  (`TorusSurgery.orientable`). Express
   the orientation through Tau Ceti's `TauCeti.Manifold.Orientation` and `TauCeti.Orientable`.
 
 *Needs:* §§1.4, 2.1; Tau Ceti `TauCeti.Manifold.Orientation`, `TauCeti.Orientable`.
@@ -456,7 +458,10 @@ and that `(Φ, γ, 1/k)` followed by `(Φ', γ, 1/l)` on the dual torus is `(Φ,
 in `SL₃(ℤ)` sending `e₀ ↦ e₀ + k(q e₁ + r e₂)` and fixing `e₁`, `e₂`.
 
 In Luttinger's setting `T` is a Lagrangian torus in a symplectic four-manifold and `Φ` is the
-Lagrangian framing; that the result carries a symplectic form is Luttinger's theorem and is not
+Lagrangian framing (Auroux–Donaldson–Katzarkov, §2.1, the definition of `X(T, γ, k)` and the
+paragraph after it, which describe the surgery as the gluing sending `[μ]` to `[μ] + k[γ]` and
+acting trivially on `H₁(T)`); that the result carries a symplectic form is Luttinger's theorem
+(the proposition of Auroux–Donaldson–Katzarkov, §2.1) and is not
 part of this roadmap (no roadmap here owns Weinstein's Lagrangian neighbourhood theorem). The
 definition above is the topological content and takes the framing as input.
 
@@ -550,11 +555,11 @@ carrying `T² × {(0, 0)}` onto it and `T² × ([0, ε) × {0} ∪ {0} × [0, ε
   whose torus corners are those of `W₁` and `W₂` away from the strips, the ends of the strips
   becoming points of depth one after rounding. Also the self-gluing of two disjoint strips of one
   `W`. Prove that the strip gluing depends on `D` only (not on a diffeomorphism of `T²`
-  diffeotopic to `L_D`), by SurfaceBundlesAndMappingClassGroupsOfSpheres (open PR 3775) §4.1 and the
+  diffeotopic to `L_D`), by SurfaceBundlesAndMappingClassGroupsOfSpheres §4.1 and the
   diffeotopy invariance of the face gluing.
 
 *Needs:* §3.3; DifferentialGeometry 5.5b; GeometricTopology 1.3 (face gluing); TangentialBordism
-§2.1 (corner rounding); SurfaceBundlesAndMappingClassGroupsOfSpheres (open PR 3775) §4.1; Tau Ceti
+§2.1 (corner rounding); SurfaceBundlesAndMappingClassGroupsOfSpheres §4.1; Tau Ceti
 `ModelWithCorners.depth`, `ModelWithCorners.depth_prod_eq_two_iff`, `IsLocalDiffeomorphAt.depth_eq`.
 
 **Checks.**
@@ -574,13 +579,13 @@ components of `∂W` as a set. Define the **return map** `R = A_{k−1} ⋯ A₁
   Ceti's smooth mapping torus `TauCeti.SmoothMappingTorus L_R` (with `[t + 1, x] = [t, L_R x]`),
   by `[t, x] ↦ σᵢ(L_{Bᵢ} x, kt − i)` for `t ∈ [i/k, (i + 1)/k]`, where `B₀ = 1` and
   `Bᵢ₊₁ = Aᵢ Bᵢ`.
-- Hence `C ≃ T³` iff `R = 1` (SurfaceBundlesAndMappingClassGroupsOfSpheres (open PR 3775) §4.3:
+- Hence `C ≃ T³` iff `R = 1` (SurfaceBundlesAndMappingClassGroupsOfSpheres §4.3:
   `H₁(M_R) ≅ ℤ ⊕ coker(R − 1)`, of rank three iff `R = 1`), and when `R = 1` the formula above
   defines a framing `ζ_C : T³ ≃ C`, `ζ_C(t, x) = [t, x]`, whose meridian coordinate runs once
   around the circuit.
 - Changing `σ₀` by `σ₀ ∘ (L_P × id)` conjugates `R` to `P⁻¹ R P`; cyclically relabelling the
   circuit conjugates `R`; so the conjugacy class of `R` is an invariant of `C`, and `C` determines
-  `R` up to conjugacy and inversion (SurfaceBundlesAndMappingClassGroupsOfSpheres (open PR 3775)
+  `R` up to conjugacy and inversion (SurfaceBundlesAndMappingClassGroupsOfSpheres
   §4.4).
 - Strip gluings (§3.4) concatenate circuits: gluing a strip of a circuit of `W₁` to a strip of a
   circuit of `W₂` by `D` merges them into one circuit whose return map is the product of the two
@@ -589,7 +594,7 @@ components of `∂W` as a set. Define the **return map** `R = A_{k−1} ⋯ A₁
   `A = 1` is the polygonal cap `T² × P_k` of §3.4 glued strip by strip.
 
 *Needs:* §§3.3, 3.4; Tau Ceti `TauCeti.SmoothMappingTorus`, `TauCeti.SmoothMappingTorus.mk`;
-SurfaceBundlesAndMappingClassGroupsOfSpheres (open PR 3775) §§4.1, 4.3, 4.4.
+SurfaceBundlesAndMappingClassGroupsOfSpheres §§4.1, 4.3, 4.4.
 
 **Checks.**
 - With `T(k) = [[k, 1], [−1, 0]]`, the circuits with matrices `(T(1), T(1), T(1))` and
@@ -613,7 +618,8 @@ Prove:
 - **Van Kampen for torus surgery.** For the base point `x₀ = Φ(1, 0)` and the loop
   `γ_A(t) = Φ(e((L_A(t, 0))₀), (L_A(t, 0))₁)` in `puncture Φ`,
   `π₁(X_A, inl x₀) ≅ π₁(X ∖ T, x₀)/⟨⟨[γ_A]⟩⟩`, the isomorphism induced by `inl`
-  (`TorusSurgery.fundamentalGroup_mulEquiv`). Route: Tau Ceti's based van Kampen theorem
+  (`TorusSurgery.fundamentalGroup_mulEquiv`; for Luttinger slopes this is Baldridge–Kirk,
+  Section 2, Lemma 4). Route: Tau Ceti's based van Kampen theorem
   `TauCeti.isPushout_fundamentalGroup` for the open cover by `range inl` and `range inr`, whose
   intersection `Φ(ℂˣ × T²) ≃ (0, ∞) × T³` is path connected; `π₁(T³) → π₁(ℂ × T²)` is surjective
   with kernel generated by the cap meridian, which `inl` sees as `γ_A`; the pushout of a
@@ -621,10 +627,10 @@ Prove:
 - `π₁(X ∖ T) ≅ π₁(X₀)` through §3.1, and `π₁(X) ≅ π₁(X ∖ T)/⟨⟨μ⟩⟩` (the case `A = 1`).
 - **Several tori and caps.** For `cap(W; A₁, …, Aₘ)` with `W` connected, `π₁` is `π₁(W)` modulo
   the normal closure of the loops `ζⱼ ∘ L_{Aⱼ}` of the meridians, joined to a base point by chosen
-  paths; independent of the paths. Route: GraphsOfSpaces (open PR 3773) §6.2 (gluing along collared
+  paths; independent of the paths. Route: GraphsOfSpaces §6.2 (gluing along collared
   boundary pieces, amalgam formula) applied once per cap.
 - **Generalized surgery.** `π₁(X₀ ∪_g Z)` is the amalgam `π₁(X₀) ∗_{π₁(T³)} π₁(Z)` of the maps
-  induced by `Φ ∘ g` and `η` (GraphsOfSpaces (open PR 3773) §6.2), and for a self-gluing of two
+  induced by `Φ ∘ g` and `η` (GraphsOfSpaces §6.2), and for a self-gluing of two
   framed three-torus boundary components of a connected `W` it is the generalized HNN group of
   GraphsOfSpaces §6.2.
 - For every homeomorphism `g` of `T³` with `g_* = A` on `H₁`, the same formula holds for
@@ -632,7 +638,7 @@ Prove:
   boundary torus to `γ_A` (§0.1).
 
 *Needs:* §§1.1, 3.1, 3.3, 0.1; Tau Ceti `TauCeti.isPushout_fundamentalGroup`,
-`TauCeti.vanKampenQuotientEquiv`; GraphsOfSpaces (open PR 3773) §§6.1, 6.2; Mathlib
+`TauCeti.vanKampenQuotientEquiv`; GraphsOfSpaces §§6.1, 6.2; Mathlib
 `Subgroup.normalClosure`, `FundamentalGroup`.
 
 ### 4.2 Homology
@@ -644,7 +650,8 @@ Prove, with integral singular homology (Mathlib/Tau Ceti `singularHomologyFuncto
   the sequence), with `H_*(T³) = ⋀^* ℤ³` (Tau Ceti `TauCeti.torusExteriorPowerEquiv`) and
   `H_*(ℂ × T²) = ⋀^* ℤ²`, the map induced by the cap being `⋀^*` of the projection `ℤ³ → ℤ²`
   forgetting `e₀`.
-- `H₁(X_A) ≅ H₁(X ∖ T)/⟨[γ_A]⟩`, the abelianization of §4.1; the class `[γ_A]` is
+- `H₁(X_A) ≅ H₁(X ∖ T)/⟨[γ_A]⟩`, the abelianization of §4.1
+  (`TorusSurgery.abelianization_mulEquiv` on fundamental groups); the class `[γ_A]` is
   `p[μ] + q[α] + r[β]` for the slope `±(p, q, r)`.
 - **Betti numbers.** Over a field `k`, `b₁(X_A) = b₁(X ∖ T) − 1` if `[γ_A] ≠ 0` in
   `H₁(X ∖ T; k)` and `b₁(X ∖ T)` otherwise, and `b₂(X_A)` is determined by `χ(X_A) = χ(X)` (§4.3)
@@ -683,8 +690,7 @@ with FourManifolds 1.1's signed signature. Prove:
 
 - **Novikov additivity in dimension four.** If a closed oriented four-manifold `X` is the union of
   compact oriented `W₁`, `W₂` glued along a union of boundary components `Y = ∂W₁ = −∂W₂`
-  (GeometricTopology 1.3), then `σ(X) = σ(W₁) + σ(W₂)` (Kirby, *The Topology of 4-Manifolds*,
-  Chapter II; Atiyah–Singer III, Proposition 7.1). Route: the image of `H₂(W₁) ⊕ H₂(W₂)` in
+  (GeometricTopology 1.3), then `σ(X) = σ(W₁) + σ(W₂)` (Atiyah–Singer III, Proposition 7.1). Route: the image of `H₂(W₁) ⊕ H₂(W₂)` in
   `H₂(X; ℚ)` and its orthogonal complement, the latter carrying a form with a half-rank
   isotropic subspace coming from `H₂(Y) → H₂(X)` and `H₃(X, Y)`.
 - `σ(D² × T²) = 0` and `σ(S¹ × N) = 0` for every compact oriented three-manifold `N`, the form
@@ -711,7 +717,8 @@ With `P = UnitAddCircle` in §1.4's product theorem, `Φ_P` is a framed torus in
 
 - For `A = [[a, 0, b], [0, 1, 0], [c, 0, d]]`, `ad − bc = ±1`, the surgery `(S¹ × M)_A` is
   diffeomorphic to `S¹ × Regluing ν g₂`, with `g₂ = L_{[[a, b], [c, d]]}` on `UnitAddCircle²`; so
-  it is `S¹ ×` the Dehn filling of slope `a μ + c λ` (§1.2, Tau Ceti `TauCeti.DehnFilling`).
+  it is `S¹ ×` the Dehn filling of slope `a μ + c λ` (§1.2, Tau Ceti `TauCeti.DehnFilling`); the
+  underlying homeomorphism is `TorusSurgery.nonempty_homeomorph_circle_prod`.
 - Consequently, for a knot `K ⊂ S³` with the preferred framing, the slope `a μ + c β` on
   `S¹ × K ⊂ S¹ × S³` gives `S¹ × S³_{a/c}(K)`.
 
@@ -736,7 +743,8 @@ three-manifold with torus boundary), framed by its meridian `m` and preferred lo
 that `∂(S¹ × E(K)) = S¹ × ∂E(K)` is framed by `η_K : T³ ≃ S¹ × ∂E(K)`,
 `η_K(θ, (y₁, y₂)) = (y₁, (y₂ as m, θ as l))`: the meridian coordinate of `T³` is the longitude of
 `K`, `α` is the `S¹` factor and `β` the meridian of `K`. Define the **knot surgery**
-`X_K = X₀ ∪_{1} (S¹ × E(K))` (§3.3, `g = id`), the Fintushel–Stern construction with the gluing
+`X_K = X₀ ∪_{1} (S¹ × E(K))` (§3.3, `g = id`), the Fintushel–Stern construction (Fintushel–Stern,
+Section 1, the definition of `X_K` and the paragraph after it) with the gluing
 `[l] ↦ [μ_T]`. Prove:
 
 - For the unknot `U`, `S¹ × E(U) ≃ D² × T²` by a diffeomorphism restricting to `η_U` on the
@@ -753,10 +761,10 @@ that `∂(S¹ × E(K)) = S¹ × ∂E(K)` is framed by `η_K : T³ ≃ S¹ × ∂
   and `S¹ × E(K)` is the total space of a `Σ`-bundle over `T²` with monodromy `(1, [h])`, whose
   boundary is the trivial `∂Σ`-bundle; so for `X` itself fibred over a surface with `T` a fibre,
   `X_K` is described as a fibre-sum-type gluing of surface bundles
-  (SurfaceBundlesAndMappingClassGroupsOfSpheres (open PR 3775) Layers 5–6).
+  (SurfaceBundlesAndMappingClassGroupsOfSpheres Layers 5–6).
 
 *Needs:* §§3.3, 4.1–4.4; GeometricTopology 5.1 (smooth knot exteriors), 4.4 (knot groups);
-SurfaceBundlesAndMappingClassGroupsOfSpheres (open PR 3775) §§5.3, 6.2; Tau Ceti
+SurfaceBundlesAndMappingClassGroupsOfSpheres §§5.3, 6.2; Tau Ceti
 `TauCeti.SmoothMappingTorus`.
 
 **Checks.**
@@ -796,12 +804,16 @@ Not owned here, and supplied as stated in the contracts: collars, complements of
 along boundaries and faces, tubular neighbourhoods, isotopy extension, smooth knot exteriors
 (GeometricTopology); linear representatives of torus diffeomorphisms, gluing along tori in
 dimension three and torus bundles over the circle (the SurfaceBundlesAndMappingClassGroupsOfSpheres
-roadmap, open PR 3775); the fundamental group of glued and self-glued spaces (the GraphsOfSpaces
-roadmap, open PR 3773); normal Euler numbers and framings of surfaces in four-manifolds (the
-SurfacesInFourManifolds roadmap, open PR 3781); the classification of diffeomorphisms of `T³` up
-to diffeotopy (the GeometricTopologyPartII roadmap, open PR 3784, §8.3); the intersection form and
+roadmap); the fundamental group of glued and self-glued spaces (the GraphsOfSpaces
+roadmap); normal Euler numbers and framings of surfaces in four-manifolds (the
+SurfacesInFourManifolds roadmap); the classification of diffeomorphisms of `T³` up
+to diffeotopy (the GeometricTopologyPartII roadmap, §8.3); the intersection form and
 signature of closed oriented four-manifolds (FourManifolds); corner rounding for products
 (TangentialBordism); faces of manifolds with corners (DifferentialGeometry 5.5b).
+
+The complex-analytic logarithmic transforms of elliptic fibrations, built from cyclic quotients and
+holomorphic gauges, are the ComplexTori roadmap's (Milestones 5 and 6); this roadmap treats the
+smooth operation with integral linear gluings and takes nothing from them.
 
 Outside this roadmap: symplectic structures on Luttinger surgeries; gauge-theoretic invariants of the results (the
 Seiberg–Witten knot surgery formula belongs to SeibergWittenTheory); Kirby-calculus pictures of
@@ -858,7 +870,7 @@ compatibility with diffeomorphisms of pairs), §1.5 (tubular neighbourhoods), §
 GL₂(ℤ)`), §3.3 (isotopy extension), §4.4 (knot groups), §5.1 (smooth knot exteriors with meridian
 and preferred longitude).
 
-### From SurfaceBundlesAndMappingClassGroupsOfSpheres (open PR 3775)
+### From SurfaceBundlesAndMappingClassGroupsOfSpheres
 
 §4.1 (every diffeomorphism of `T²` is diffeotopic to a unique `L_A`; the convention for `T²` and
 `L_A`), §4.2 (gluing three-manifolds along tori depends only on the matrix), §4.3 (torus bundles
@@ -866,13 +878,13 @@ and preferred longitude).
 (classification of torus bundles), §§5.3, 6.2 (surface bundles over the circle and over
 surfaces, for §5.2's fibred case).
 
-### From GraphsOfSpaces (open PR 3773)
+### From GraphsOfSpaces
 
 §6.1 (splitting along a bicollared subspace) and §6.2 (gluing along collared boundary pieces:
 the amalgam formula for `π₁(M ∪_f N)` with no injectivity hypothesis, and the generalized HNN
 formula for self-gluings).
 
-### From SurfacesInFourManifolds (open PR 3781)
+### From SurfacesInFourManifolds
 
 §3.1 (the normal Euler number of an embedded oriented surface in an oriented four-manifold), §3.3
 (its equality with the self-intersection number), §2.4 (framings of normal bundles as data, their
@@ -880,7 +892,7 @@ existence exactly when the normal Euler number vanishes, and their `H¹(Σ; ℤ)
 §4.3 (product framings of `T² × {0}` in `T² × D²` and their change by maps to the circle); used in
 §1.6.
 
-### From GeometricTopologyPartII (open PR 3784)
+### From GeometricTopologyPartII
 
 §8.3 (every diffeomorphism of `T³` is diffeotopic to the linear map of its action on `H₁`), used
 in §2.1 only for the corollary that every regluing by a diffeomorphism of `T³` is a linear torus
@@ -909,25 +921,17 @@ Rational symmetric forms and their signature (§4.4).
 ## References
 
 - R. E. Gompf and A. I. Stipsicz, *4-Manifolds and Kirby Calculus*, Graduate Studies in
-  Mathematics 20, AMS, 1999, Section 8.3 (logarithmic transforms and torus surgery; dependence on
-  the image of the meridian) and Section 3.3 (knot surgery).
+  Mathematics 20, AMS, 1999, Section 8.3 (logarithmic transforms; dependence on the image of the
+  meridian), cited in §2.1.
 - R. Fintushel and R. J. Stern, *Knots, links, and 4-manifolds*, Invent. Math. 134 (1998),
-  363–400, Section 1 (knot surgery, its homology and fundamental group).
-- K. M. Luttinger, *Lagrangian tori in R⁴*, J. Differential Geom. 42 (1995), 220–228.
+  363–400, Section 1 (the definition of knot surgery `X_K` and the paragraph after it: homology,
+  intersection pairing and simple connectivity), cited in §5.2.
 - D. Auroux, S. K. Donaldson and L. Katzarkov, *Luttinger surgery along Lagrangian tori and
-  non-isotopy for singular symplectic plane curves*, Math. Ann. 326 (2003), 185–203, Section 2
-  (the surgery coefficients `(T, γ, 1/k)`).
+  non-isotopy for singular symplectic plane curves*, Math. Ann. 326 (2003), 185–203, §2.1 (the
+  definition of `X(T, γ, k)`, its topological description as the gluing `[μ] ↦ [μ] + k[γ]`, and
+  the proposition on the symplectic form), cited in §2.4.
 - S. Baldridge and P. Kirk, *A symplectic manifold homeomorphic but not diffeomorphic to
-  CP² # 3(−CP²)*, Geom. Topol. 12 (2008), 919–940, Section 2 (fundamental groups after
-  Luttinger surgeries via van Kampen).
-- A. Akhmedov, *Small exotic 4-manifolds*, Algebr. Geom. Topol. 8 (2008), 1781–1794.
-- M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
-  Chapter 8, Section 2 (gluing manifolds along boundaries).
-- R. C. Kirby, *The Topology of 4-Manifolds*, Lecture Notes in Mathematics 1374, Springer, 1989,
-  Chapter II (Novikov additivity).
+  CP² # 3(−CP²)*, Geom. Topol. 12 (2008), 919–940, Section 2, Lemma 4 (the fundamental group
+  after `1/k` Luttinger surgery), cited in §4.1.
 - M. F. Atiyah and I. M. Singer, *The index of elliptic operators: III*, Ann. of Math. 87 (1968),
-  546–604, Proposition 7.1 (Novikov additivity).
-- A. Kosinski, *Differential Manifolds*, Academic Press, 1993, Chapter VI, Section 1 (open
-  gluing in the connected sum).
-- F. Waldhausen, *On irreducible 3-manifolds which are sufficiently large*, Ann. of Math. 87
-  (1968), 56–88 (homotopic homeomorphisms of Haken manifolds are isotopic; cited for scope only).
+  546–604, Proposition 7.1 (Novikov additivity), cited in §4.4.

@@ -10,6 +10,8 @@ import TauCeti.LowDimTopology.DehnSurgery.Filling
 import TauCeti.LowDimTopology.DehnSurgery.Slope
 import TauCeti.Topology.Algebra.Module.Matrix
 import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
+import TauCeti.Geometry.Manifold.Orientation.Basic
+import Mathlib.GroupTheory.Abelianization.Defs
 
 /-!
 # Torus surgery on smooth four-manifolds: suggested forms
@@ -24,6 +26,22 @@ submanifold is an open embedding `Φ : ℂ × F → X`; its core `Φ ({0} × F)`
 copy of `ℂ × F` is glued to the punctured tube by the cone of a homeomorphism `g` of `S¹ × F`,
 the cap point `(r e^{2πiθ}, y)`, `r > 0`, being identified with `Φ (r e^{2πiθ'}, y')` where
 `(θ', y') = g (θ, y)`. Torus surgery is the case `F = T²`.
+
+The headline theorems of the Summary stated below are: the dependence on the slope
+(`TorusSurgery.nonempty_diffeomorph_of_surgerySlope_eq`), the realization of every slope in
+`SL₃(ℤ)` (`exists_surgerySlope_eq`), the trivial slope
+(`TorusSurgery.nonempty_diffeomorph_of_surgerySlope_eq_one`), diffeotopy invariance
+(`Regluing.nonempty_diffeomorph_of_diffeotopy`), orientability
+(`TorusSurgery.orientable`), van Kampen and its abelianization
+(`TorusSurgery.fundamentalGroup_mulEquiv`, `TorusSurgery.abelianization_mulEquiv`), the Euler
+characteristic (`TorusSurgery.eulerChar_eq`), and surgery on `S¹ × K` as `S¹ ×` a regluing of the
+knot (`Regluing.nonempty_homeomorph_prod`, `TorusSurgery.nonempty_homeomorph_circle_prod`).
+
+Not statable at the pins, for want of a carrier: the signature formula and Novikov additivity
+(no signature of a compact oriented four-manifold, closed or with boundary: FourManifolds 1.1 and
+README §4.4); caps on three-torus boundary components, generalized torus surgery and knot surgery
+(no gluing of manifolds with boundary along boundary components: GeometricTopology 1.3); circuits
+of torus strips (no face structure on manifolds with corners: DifferentialGeometry 5.5b).
 -/
 
 namespace TauCetiRoadmap.FourDimensionalTorusSurgery
@@ -36,7 +54,7 @@ noncomputable section
 /-! ## Layer 0: tori, caps and linear maps -/
 
 /-- The two-torus `T² = (ℝ/ℤ)²`, in the convention of the SurfaceBundlesAndMappingClassGroupsOfSpheres
-roadmap (open PR 3775). -/
+roadmap. -/
 abbrev Torus2 : Type := UnitAddCircle × UnitAddCircle
 
 /-- The three-torus `T³ = S¹ × T²`; the first factor is the meridian circle of the cap. -/
@@ -48,7 +66,7 @@ def torus3EquivPi : Torus3 ≃ₜ (Fin 3 → UnitAddCircle) where
   invFun v := (v 0, (v 1, v 2))
   left_inv x := by simp
   right_inv v := by ext i; fin_cases i <;> rfl
-  continuous_toFun := by sorry
+  continuous_toFun := continuous_pi fun i ↦ by fin_cases i <;> simp <;> fun_prop
   continuous_invFun := by fun_prop
 
 /-- The linear self-map of `T³` induced by an integral `3 × 3` matrix, read through
@@ -56,25 +74,41 @@ def torus3EquivPi : Torus3 ≃ₜ (Fin 3 → UnitAddCircle) where
 def torus3Map (A : Matrix (Fin 3) (Fin 3) ℤ) (x : Torus3) : Torus3 :=
   torus3EquivPi.symm (A.smulVecHom UnitAddCircle (torus3EquivPi x))
 
+theorem torus3Map_one (x : Torus3) : torus3Map 1 x = x := by
+  simp [torus3Map]
+
+theorem torus3Map_mul (A B : Matrix (Fin 3) (Fin 3) ℤ) (x : Torus3) :
+    torus3Map (A * B) x = torus3Map A (torus3Map B x) := by
+  simp [torus3Map, smulVecHom_mul]
+
+theorem continuous_torus3Map (A : Matrix (Fin 3) (Fin 3) ℤ) : Continuous (torus3Map A) :=
+  torus3EquivPi.symm.continuous.comp
+    ((A.smulVecHom UnitAddCircle).continuous.comp torus3EquivPi.continuous)
+
 /-- The linear homeomorphism `L_A` of `T³` for `A ∈ GL₃(ℤ)`. -/
 def torus3Homeomorph (A : GL (Fin 3) ℤ) : Torus3 ≃ₜ Torus3 where
   toFun := torus3Map A
   invFun := torus3Map (A⁻¹ : GL (Fin 3) ℤ)
-  left_inv := sorry
-  right_inv := sorry
-  continuous_toFun := sorry
-  continuous_invFun := sorry
+  left_inv x := by rw [← torus3Map_mul, Units.inv_mul, torus3Map_one]
+  right_inv x := by rw [← torus3Map_mul, Units.mul_inv, torus3Map_one]
+  continuous_toFun := continuous_torus3Map _
+  continuous_invFun := continuous_torus3Map _
 
 /-- The model of `T³`. -/
 abbrev torus3Model : ModelWithCorners ℝ (ℝ × ℝ × ℝ) (ModelProd ℝ (ModelProd ℝ ℝ)) :=
   𝓘(ℝ).prod (𝓘(ℝ).prod 𝓘(ℝ))
 
+/-- The linear map `L_A` of `T³` is analytic for every integral matrix `A`. -/
+theorem contMDiff_torus3Map (A : Matrix (Fin 3) (Fin 3) ℤ) :
+    ContMDiff torus3Model torus3Model ω (torus3Map A) :=
+  sorry
+
 /-- `L_A` as an analytic diffeomorphism of `T³`. -/
 def torus3Diffeomorph (A : GL (Fin 3) ℤ) : Diffeomorph torus3Model torus3Model Torus3 Torus3 ω
     where
   toEquiv := (torus3Homeomorph A).toEquiv
-  contMDiff_toFun := sorry
-  contMDiff_invFun := sorry
+  contMDiff_toFun := contMDiff_torus3Map _
+  contMDiff_invFun := contMDiff_torus3Map _
 
 /-- The meridian class `e₀ ∈ ℤ³ = H₁(T³; ℤ)`. -/
 def meridianVec : Fin 3 → ℤ := Pi.single 0 1
@@ -84,9 +118,19 @@ extends over the cap `D² × T²`. -/
 def meridianStabilizer : Subgroup (GL (Fin 3) ℤ) where
   carrier := {B | (B : Matrix (Fin 3) (Fin 3) ℤ) *ᵥ meridianVec = meridianVec ∨
     (B : Matrix (Fin 3) (Fin 3) ℤ) *ᵥ meridianVec = -meridianVec}
-  mul_mem' := sorry
+  mul_mem' {B C} hB hC := by
+    simp only [Set.mem_ofPred_eq, Units.val_mul, ← mulVec_mulVec] at *
+    rcases hC with hC | hC <;> rcases hB with hB | hB <;> simp [hC, hB, mulVec_neg]
   one_mem' := Or.inl (by simp)
-  inv_mem' := sorry
+  inv_mem' {B} hB := by
+    have key : ((B⁻¹ : GL (Fin 3) ℤ) : Matrix (Fin 3) (Fin 3) ℤ) *ᵥ
+        ((B : Matrix (Fin 3) (Fin 3) ℤ) *ᵥ meridianVec) = meridianVec := by
+      rw [mulVec_mulVec, Units.inv_mul, one_mulVec]
+    simp only [Set.mem_ofPred_eq] at *
+    rcases hB with hB | hB <;> rw [hB] at key
+    · exact Or.inl key
+    · rw [mulVec_neg] at key
+      exact Or.inr (neg_eq_iff_eq_neg.mp key)
 
 /-- The first column of an invertible integral matrix is primitive. -/
 theorem isPrimitive_mulVec_meridianVec (A : GL (Fin 3) ℤ) :
@@ -158,11 +202,54 @@ theorem t2Space [T2Space X] [T2Space F] [CompactSpace F] (hΦ : IsOpenEmbedding 
     (g : UnitAddCircle × F ≃ₜ UnitAddCircle × F) : T2Space (Regluing Φ g) :=
   sorry
 
-/-- Regluing by the identity gives back `X`. -/
-def homeomorphOfId [T2Space X] (hΦ : IsOpenEmbedding Φ) : Regluing Φ id ≃ₜ X :=
+/-- **Universal property**: maps out of the regluing are pairs of maps compatible with the
+gluing relation. -/
+def lift {Z : Type*} [TopologicalSpace Z] (f : C(puncture Φ, Z)) (h : C(ℂ × F, Z))
+    (hfh : ∀ a b, Rel Φ g a b → Sum.elim f h a = Sum.elim f h b) : C(Regluing Φ g, Z) where
+  toFun := Quot.lift (Sum.elim f h) hfh
+  continuous_toFun := continuous_quot_lift _ (f.continuous.sumElim h.continuous)
+
+@[simp] theorem lift_inl {Z : Type*} [TopologicalSpace Z] (f : C(puncture Φ, Z)) (h : C(ℂ × F, Z))
+    (hfh : ∀ a b, Rel Φ g a b → Sum.elim f h a = Sum.elim f h b) (x : puncture Φ) :
+    lift f h hfh (inl x) = f x :=
+  rfl
+
+@[simp] theorem lift_inr {Z : Type*} [TopologicalSpace Z] (f : C(puncture Φ, Z)) (h : C(ℂ × F, Z))
+    (hfh : ∀ a b, Rel Φ g a b → Sum.elim f h a = Sum.elim f h b) (c : ℂ × F) :
+    lift f h hfh (inr c) = h c :=
+  rfl
+
+omit [TopologicalSpace X] [TopologicalSpace F] in
+/-- A map out of the regluing is determined by its composites with `inl` and `inr`. -/
+theorem hom_ext {Z : Type*} {f f' : Regluing Φ g → Z} (h₁ : f ∘ inl = f' ∘ inl)
+    (h₂ : f ∘ inr = f' ∘ inr) : f = f' := by
+  funext q
+  obtain ⟨a, rfl⟩ := Quot.exists_rep q
+  cases a with
+  | inl x => exact congrFun h₁ x
+  | inr c => exact congrFun h₂ c
+
+/-- **Trivial regluing**: regluing by the identity gives back `X`, by `inl x ↦ x` and
+`inr c ↦ Φ c`. -/
+theorem exists_homeomorph_of_id [T2Space X] (hΦ : IsOpenEmbedding Φ) :
+    ∃ e : Regluing Φ id ≃ₜ X, (∀ x, e (inl x) = x) ∧ ∀ c, e (inr c) = Φ c :=
+  sorry
+
+/-- **Products**: regluing `P × X` along `P × Φ` by the gluing that is the identity on `P` is
+`P ×` the regluing of `X`, for compact `P`. -/
+theorem nonempty_homeomorph_prod [T2Space X] [T2Space F] [CompactSpace F] (hΦ : IsOpenEmbedding Φ)
+    (hg : Continuous g) (P : Type*) [TopologicalSpace P] [T2Space P] [CompactSpace P] :
+    Nonempty (Regluing (fun c : ℂ × (P × F) ↦ (c.2.1, Φ (c.1, c.2.2)))
+        (fun x : UnitAddCircle × (P × F) ↦ ((g (x.1, x.2.2)).1, (x.2.1, (g (x.1, x.2.2)).2))) ≃ₜ
+      P × Regluing Φ g) :=
   sorry
 
 end Regluing
+
+/-- The punctured manifold is open, the core being compact. -/
+theorem isOpen_puncture [T2Space X] [CompactSpace F] {Φ : ℂ × F → X} (hΦ : Continuous Φ) :
+    IsOpen (puncture Φ) :=
+  (isCompact_range (by fun_prop : Continuous fun y : F ↦ Φ (0, y))).isClosed.isOpen_compl
 
 end Regluing
 
@@ -170,15 +257,48 @@ end Regluing
 
 section Charts
 
-variable {H : Type*} [TopologicalSpace H] {X : Type*} [TopologicalSpace X] [ChartedSpace H X]
-  {F : Type*} [TopologicalSpace F]
+variable {H : Type*} [TopologicalSpace H] {X : Type*} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace H X] {F : Type*} [TopologicalSpace F] [CompactSpace F]
+
+/-- The two pieces covering the regluing, as open subsets of `X`: the punctured manifold, and the
+tube `range Φ`, which `Φ⁻¹` followed by `inr` embeds as the cap. -/
+def Regluing.pieces {Φ : ℂ × F → X} (hΦ : IsOpenEmbedding Φ) : Bool → TopologicalSpace.Opens X
+  | true => ⟨puncture Φ, isOpen_puncture hΦ.continuous⟩
+  | false => ⟨range Φ, hΦ.isOpen_range⟩
+
+/-- The embeddings of the two pieces into the regluing. -/
+def Regluing.pieceMap {Φ : ℂ × F → X} (hΦ : IsOpenEmbedding Φ)
+    (g : UnitAddCircle × F ≃ₜ UnitAddCircle × F) :
+    ∀ j, Regluing.pieces hΦ j → Regluing Φ g
+  | true => fun x ↦ Regluing.inl ⟨x.1, x.2⟩
+  | false => fun y ↦ Regluing.inr (hΦ.isEmbedding.toHomeomorph.symm ⟨y.1, y.2⟩)
+
+theorem Regluing.isOpenEmbedding_pieceMap {Φ : ℂ × F → X} (hΦ : IsOpenEmbedding Φ)
+    (g : UnitAddCircle × F ≃ₜ UnitAddCircle × F) (j : Bool) :
+    IsOpenEmbedding (Regluing.pieceMap hΦ g j) := by
+  cases j
+  · exact (Regluing.isOpenEmbedding_inr hΦ g).comp
+      hΦ.isEmbedding.toHomeomorph.symm.isOpenEmbedding
+  · exact Regluing.isOpenEmbedding_inl hΦ g.continuous
+
+theorem Regluing.exists_pieceMap_eq {Φ : ℂ × F → X} (hΦ : IsOpenEmbedding Φ)
+    (g : UnitAddCircle × F ≃ₜ UnitAddCircle × F) (q : Regluing Φ g) :
+    ∃ j y, Regluing.pieceMap hΦ g j y = q := by
+  obtain ⟨a, rfl⟩ := Quot.exists_rep q
+  cases a with
+  | inl x => exact ⟨true, ⟨x.1, x.2⟩, rfl⟩
+  | inr c =>
+    refine ⟨false, ⟨Φ c, c, rfl⟩, ?_⟩
+    change Regluing.inr _ = Regluing.inr c
+    rw [hΦ.isEmbedding.toHomeomorph_symm_apply]
 
 /-- The charts of the regluing: those of `X` on the punctured manifold and those of `X`
-transported through `Φ` on the cap. -/
+transported through `Φ` on the cap (the chart at `inr c` is `chartAt H (Φ c) ∘ Φ ∘ inr⁻¹`). -/
 @[instance_reducible]
 def Regluing.chartedSpace {Φ : ℂ × F → X} (hΦ : IsOpenEmbedding Φ)
     (g : UnitAddCircle × F ≃ₜ UnitAddCircle × F) : ChartedSpace H (Regluing Φ g) :=
-  sorry
+  chartedSpaceOfIsOpenEmbedding (H := H) (Regluing.isOpenEmbedding_pieceMap hΦ g)
+    (Regluing.exists_pieceMap_eq hΦ g)
 
 end Charts
 
@@ -252,6 +372,15 @@ theorem TorusSurgery.nonempty_diffeomorph_of_surgerySlope_eq_one {Φ : ℂ × To
     Nonempty (Diffeomorph I I (TorusSurgery Φ A) X ∞) :=
   sorry
 
+/-- **Torus surgery on an orientable manifold is orientable.** (For an oriented framing and
+`det A = 1` the orientation restricts to those of `X ∖ T` and of the cap, README §2.2.) -/
+theorem TorusSurgery.orientable [FiniteDimensional ℝ E] {Φ : ℂ × Torus2 → X}
+    (hΦ : IsOpenEmbedding Φ) (dΦ : IsLocalDiffeomorph capModel I ∞ Φ) (A : GL (Fin 3) ℤ)
+    [Orientable I X] :
+    letI := Regluing.chartedSpace (H := H) hΦ (torus3Homeomorph A)
+    Orientable I (TorusSurgery Φ A) :=
+  sorry
+
 end TorusSurgery
 
 /-! ## Layer 4: invariants -/
@@ -273,6 +402,19 @@ theorem TorusSurgery.fundamentalGroup_mulEquiv {Φ : ℂ × Torus2 → X} (hΦ :
         Subgroup.normalClosure {FundamentalGroup.fromPath ⟦γ⟧}) :=
   sorry
 
+/-- **First homology after torus surgery**, in the abelianized form of van Kampen: the
+abelianization of `π₁(X_A)` is that of `π₁(X ∖ T)` modulo the class of `γ_A` (by Hurewicz, the
+statement `H₁(X_A) ≅ H₁(X ∖ T)/⟨[γ_A]⟩` of README §4.2). -/
+theorem TorusSurgery.abelianization_mulEquiv {Φ : ℂ × Torus2 → X} (hΦ : IsOpenEmbedding Φ)
+    (A : GL (Fin 3) ℤ) [ConnectedSpace X] (x₀ : puncture Φ) (hx₀ : (x₀ : X) = Φ (1, 0))
+    (γ : Path x₀ x₀)
+    (hγ : ∀ t : unitInterval, (γ t : X) =
+      Φ ((AddCircle.toCircle (torus3Map A ((t : ℝ), 0)).1 : ℂ), (torus3Map A ((t : ℝ), 0)).2)) :
+    Nonempty (Abelianization (FundamentalGroup (TorusSurgery Φ A) (Regluing.inl x₀)) ≃*
+      Abelianization (FundamentalGroup (puncture Φ) x₀) ⧸
+        Subgroup.zpowers (Abelianization.of (FundamentalGroup.fromPath ⟦γ⟧))) :=
+  sorry
+
 /-- **Torus surgery does not change the Euler characteristic.** -/
 theorem TorusSurgery.eulerChar_eq {Φ : ℂ × Torus2 → X} (hΦ : IsOpenEmbedding Φ)
     (A : GL (Fin 3) ℤ) [CompactSpace X] [FiniteCWType X] [FiniteCWType (TorusSurgery Φ A)] :
@@ -280,6 +422,19 @@ theorem TorusSurgery.eulerChar_eq {Φ : ℂ × Torus2 → X} (hΦ : IsOpenEmbedd
   sorry
 
 end Invariants
+
+/-! ## Layer 5: families -/
+
+/-- **Surgery on `S¹ × K`.** For a framed knot `ν : ℂ × S¹ → M` and a gluing that is the identity
+on the `S¹` factor `α`, torus surgery on `S¹ × K ⊂ S¹ × M` is `S¹ ×` the regluing of `M` along
+`ν` by `L_{[[a, b], [c, d]]}`, a Dehn filling of slope `a μ + c λ` (README §§1.2, 5.1). -/
+theorem TorusSurgery.nonempty_homeomorph_circle_prod {M : Type*} [TopologicalSpace M] [T2Space M]
+    {ν : ℂ × UnitAddCircle → M} (hν : IsOpenEmbedding ν) (A : GL (Fin 3) ℤ) (a b c d : ℤ)
+    (hA : (A : Matrix (Fin 3) (Fin 3) ℤ) = !![a, 0, b; 0, 1, 0; c, 0, d]) :
+    Nonempty (TorusSurgery (fun z : ℂ × Torus2 ↦ (z.2.1, ν (z.1, z.2.2))) A ≃ₜ
+      UnitAddCircle × Regluing ν
+        (fun x : UnitAddCircle × UnitAddCircle ↦ (a • x.1 + b • x.2, c • x.1 + d • x.2))) :=
+  sorry
 
 end
 
