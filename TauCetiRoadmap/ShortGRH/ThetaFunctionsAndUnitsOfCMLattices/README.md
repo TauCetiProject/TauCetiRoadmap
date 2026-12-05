@@ -153,6 +153,10 @@ Let `Λ ⊂ ℂ` be a lattice of area `A`. Put `H(l, z) := (π/A)·l̄·z` (real
 - For lattices `Λ`, `Λ′` and `a ∈ ℂ`, multiplication by `a` is an *isogeny of degree `N`* (`N ∈ ℕ`) from `Λ` to `Λ′` if
   `aΛ ⊂ Λ′` and `|a|²·area(Λ) = N·area(Λ′)`.
 
+**In standard terms.** For `a ≠ 0` with `aΛ ⊂ Λ′`, multiplication by `a` induces the homomorphism `ℂ/Λ → ℂ/Λ′` of
+ModularCurvesPartII §1.3, whose degree is the index `[Λ′ : aΛ] = |a|²·area(Λ)/area(Λ′)`: an isogeny of degree `N` with
+`a ≠ 0` is that homomorphism, of degree `N`, and the case `a = 0`, `N = 0`, is admitted as a convention.
+
 *Needs:* AbelianSchemesWithThetaStructuresAndTheirCohomology §1.1 (Appell–Humbert data, theta spaces, translations);
 Mathlib `PeriodPair`, Mathlib `PeriodPair.weierstrassP`.
 
@@ -383,12 +387,16 @@ Let `C = (Λ, t, a₁)` be a normalised pointed lattice, and `c₀ := (T¹_tσ)(
 (b) `θ(2z) = θ(z)⁴ − σ(z)⁴` for all `z`.
 (c) `σ(2z) = x′(z)·θ(z)⁴` for `z ∉ t + Λ`.
 (d) `σ(2z)² = θ(z)²σ(z)²·(4θ(z)⁴ + a₁²θ(z)²σ(z)² + 4σ(z)⁴)` for all `z`.
-For a commutative ring `R` and `c ∈ R`, the *quartic forms of doubling* are
-`F_c(w₀, w₁) := ((w₀² − w₁²)², w₀w₁·(4w₀² + c²w₀w₁ + 4w₁²))`; by (b), (d), `F_{a₁}` maps `(θ(z)², σ(z)²)` to
-`(θ(2z)², σ(2z)²)`. They are the homogenised division polynomials `(Φ₂, ΨSq₂)` of the curve `y² + cxy = x³ + x`, whose
-discriminant is `c⁴ − 64`.
+For a commutative ring `R` and `c ∈ R`, let `Φ₂`, `ΨSq₂` be the univariate polynomials `Φ 2` and `ΨSq 2`, congruent
+to `φ₂` and `ψ₂²` (Mathlib `WeierstrassCurve.Φ`, `WeierstrassCurve.ΨSq`, with `WeierstrassCurve.Φ_two` and
+`WeierstrassCurve.ΨSq_two`), of the Weierstrass curve `y² + cxy = x³ + x` over `R`, with
+`(a₁, a₂, a₃, a₄, a₆) = (c, 0, 0, 1, 0)` and discriminant `c⁴ − 64`. The *quartic forms of doubling* are their
+homogenisations `F_c(w₀, w₁) := (w₀⁴·Φ₂(w₁/w₀), w₀⁴·ΨSq₂(w₁/w₀))`. As `b₂ = c²`, `b₄ = 2`, `b₆ = 0` and `b₈ = −1`,
+`Φ₂ = (X² − 1)²` and `ΨSq₂ = X·(4X² + c²X + 4)`, so
+`F_c(w₀, w₁) = ((w₀² − w₁²)², w₀w₁·(4w₀² + c²w₀w₁ + 4w₁²))`; by (b), (d), `F_{a₁}` maps `(θ(z)², σ(z)²)` to
+`(θ(2z)², σ(2z)²)`.
 
-*Needs:* 1.2, 1.4.
+*Needs:* 1.2, 1.4; Mathlib `WeierstrassCurve.Φ`, Mathlib `WeierstrassCurve.ΨSq` (congruent to `φ_n`, `ψ_n²`).
 
 [ShortProof], `Lib/CM/Integrality/Doubling` (`New.CMLattice.isIsogeny_two`,
 `New.CMLattice.twistedTranslate_t_sigma_zero_pow_four`, `New.CMLattice.sigma_add_t`, `New.CMLattice.theta_add_t`,
@@ -589,8 +597,10 @@ with `r ∈ ℚ²`; for a CM lattice, `τ` is a CM point and, the discriminant b
 of ImaginaryQuadraticClassNumber §3.2. So (c) says that the values `g_r(τ)` are integral at every `ι`, and that for
 every `r ∈ ℚ²` with `r, r + r° ∉ ℤ²` the two values `g_r(τ)`, `g_{r+r°}(τ)` are not both non-units at `ι`; and (e)
 gives units among the values at the points `t_i`. The integrality in (c) is also a consequence of the integrality of
-the values of Siegel functions at CM points (6.3 (e)); the unit statements of (c) and (e) are particular to this
-roadmap.
+the values of Siegel functions at CM points (6.3 (e)). The unit statements of (c) and (e) do not follow from it; they
+belong to the theory of Siegel units of the *Origin* (a value is a unit when two distinct primes divide the annihilator
+of the point: the annihilators `(2^{i+1})` of `t_i` and `(2^{i+2})` of `t_{i+1} + t` are divisible by the two primes of
+`K` above `2`), and are proved here by doubling.
 
 *Needs:* 1.4, 1.5, 1.6, 2.2; ArithmeticDynamics §6.3 (the resultant of `(Φ₂, ΨSq₂)` is `Δ(E)²`) and ArithmeticDynamics
 §2.32 (`‖F(x)‖ = ‖x‖^d` for a lift with good reduction): with 1.6 and 2.2 (d), `|F_{ι(a₁)}(w)| = |w|⁴` for all
@@ -745,7 +755,9 @@ the closure of `{(ι(α), ι(αᾱ)) : α ∈ 𝒪_K}`: `y(δz) ∈ 𝒪[[y]]` a
 
 **In standard terms.** By 6.1 (c) and 6.2 (a), the complex function `−log θ` has second derivative `℘(z + t) + s₂(Λ)`,
 so (a) is the classical identity `(σ_W′/σ_W)′ = −℘` at `z + t`, read as an identity of series over `ℂ_p`; and
-`g″(0) = ℘(t) + s₂(Λ)`.
+`g″(0) = ℘(t) + s₂(Λ)`. The closure in (b) is the set of pairs `(δ, N(δ))` with `δ` in the closure of `ι(𝒪_K)`
+and `N` the norm of the completion of `K` at the prime that `ι` selects, when `p` does not split in `K`, and the set of
+pairs `(a, ab)` with `a, b ∈ ℤ_p`, when `p` splits.
 
 On Tau Ceti's main branch, later than the revision pinned here: the classical `(σ′/σ)′ = −℘` for the Weierstrass
 product (`PeriodPair.hasDerivAt_logDeriv_weierstrassSigma`). (a) is stated for the `σ` of 1.2 and as an identity of
@@ -839,6 +851,12 @@ Facts:
 (d) `π_p ∈ 𝒪_K`, `π_p ≠ 0`; if `p` does not split in `K`, `π_p·π̄_p = q_p`. Under every ring homomorphism `ι : ℂ → ℂ_p`,
 `|ι(π_p)| = p^{−v(π_p)} < 1`, and `v(π_p) = (q_p − 1)·ρ_p`.
 
+**In standard terms.** For a prime `𝔭` of `K` above `p`, `π_p` is a uniformiser of the completion `K_𝔭` (`p` is one
+for `p ≠ d`, as `d` is the only prime that ramifies in `K`), `v(π_p) = 1/e` for the ramification index `e` of `𝔭`, and
+`q_p` is the cardinality of the residue field of `K_𝔭`; `ρ_p` is the valuation of the nonzero roots of
+`π_pX + X^{q_p}`, the nonzero `π_p`-torsion points of the Lubin–Tate formal group over the integers of `K_𝔭` with
+this series as multiplication by `π_p`.
+
 *Needs:* 1.3; Tau Ceti `NumberField.ncard_primesOver_quadratic_iff`, Tau Ceti
 `NumberField.exists_isPrime_and_absNorm_eq_of_legendreSym_eq_one` (splitting of primes in `K`).
 
@@ -885,7 +903,8 @@ one. By 6.4 (c), `o(α)` is the order of the reduction modulo `𝔪` of the endo
 `W_C` over `𝒪`, the multiplication by `α`; with 4.3 (d), (d) gives `o(p) = p` if `p` splits in `K` and `o(p) = p²`
 otherwise: the formal group of the reduction of `W_C` has height one or two, and the reduction is supersingular
 exactly when `p` does not split, which is Deuring's criterion (ComplexMultiplicationAndExplicitReciprocity §5.1) for
-it (6.4 (d)).
+it (6.4 (d)). Conversely, by 6.4 (f), `o(p) = p^h` for the height `h` of that formal group, `1` or `2` as the
+reduction is ordinary or supersingular, and Deuring's criterion then gives `o(π_p) = q_p`, which is (d) with equality.
 
 The library has, over a field, the inseparable degree of an isogeny (`TauCeti.Isogeny.inseparableDegree`, with
 `TauCeti.Isogeny.separableDegree_mul_inseparableDegree`), but no formal series of an isogeny and no reduction of
@@ -1095,7 +1114,9 @@ gives the action of `σ` through some adele `β`, and is proved without the reci
 that theorem (ShimuraVarieties §5.10; ComplexMultiplicationAndExplicitReciprocity §2.2), every `β` as in (b) is a
 finite idele, `β^{−1}` has Artin symbol `σ` on the maximal abelian extension of `K` (Artin map in the arithmetic
 normalisation), and the fractional ideal of `β` is `𝔠²/N(𝔠)`; by 6.5 (c), for every finite idele `κ` with this Artin
-symbol the last clause of (b) holds with `β = κ^{−1}` and the scale `Ω_κ` of 6.5 (a) in place of `Ω′`.
+symbol the last clause of (b) holds with `β = κ^{−1}` and the scale `Ω_κ` of 6.5 (a) in place of `Ω′`. By 6.5 (d),
+that theorem and (a) give (b) directly, with `β = (ϱκ)^{−1}` for some `ϱ ∈ K^×` and, for `x ∈ K` and `n ≥ 1` with
+`nx ∈ 𝒪_K`, the neighbourhood `ϱ^{−1}·(κ^{−1}x + 2n·κ^{−1}Ô)` of `βx`.
 
 The main theorem of complex multiplication (ShimuraVarieties §5.10; ComplexMultiplicationAndExplicitReciprocity §2.2)
 describes the action of `σ` on torsion points and the conjugate lattice through the Artin map; it does not state the
@@ -1139,8 +1160,7 @@ depend only on the homothety class. (b) is the case `D = d` of
 ArithmeticVolumesAndIntegralFormsOnUnitaryShimuraVarieties §8.5 (a): the summand `log(A_𝒞/π) + (1/6)·log|Δ(Λ_𝒞)|` is
 the logarithmic period `Per(Λ_𝒞)` of that section and the right side is its `log Ω_K`. That section states it for
 every imaginary quadratic field of discriminant `−D`, `D > 4`, and its route goes through the Faltings height of a CM
-elliptic curve; the route here is through (a) and Kronecker's formula 5.1, and (a) is not stated there. It is kept as
-a target with this route so that the family does not depend on the heights of that section.
+elliptic curve; the route here is through (a) and Kronecker's formula 5.1 and uses no heights.
 
 *Needs:* 1.4 (c), 2.1, 5.1; Tau Ceti `TauCeti.NumberField.dedekindZeta_eq_riemannZeta_mul_LFunction`
 (`ζ_K = ζ·L(s, χ_K)`); Tau Ceti `TauCeti.LFunctions.sum_LSeries_rayClassCoeff_one` (class Dirichlet series sum to
@@ -1405,7 +1425,21 @@ over the number field `K(a₁)` with complex multiplication by `𝒪_K` and good
 and the last clause is the dichotomy between split and non-split primes of ComplexMultiplicationAndExplicitReciprocity
 §5.1 for it. (e) `T ∈ 𝒪[[y]]` (4.3 (d)) gives `𝔱_p ∈ 𝒪[[Z]]`, with linear coefficient `1` as `T` and `y` are both
 `z + O(z²)`; then `g_p(T) = T(π_pz) = 𝔱_p([π_p]_C(y))`, and the injectivity in 3.2 (a) gives
-`g_p = 𝔱_p∘[π_p]_C∘𝔱_p^{−1}`.
+`g_p = 𝔱_p∘[π_p]_C∘𝔱_p^{−1}`. (f) By (c), `o(p)` is the order of the reduction of `[p]_C`, which is the
+multiplication by `p` of `Ê^y_C`, since `α ↦ [α]_C` is a ring homomorphism with `[1]_C = Z`. By (d) its reduction is
+the multiplication by `p` of the formal group law of `W̃_C` in the parameter `y`, which the reduction of `𝔶_C` makes
+strictly isomorphic over `k` to the law of `W̃_C` in the parameter `ξ` (EllipticCurves Layer 1, item (i)). A change of
+parameter `Z ↦ Z + O(Z²)` does not change the order of a series (Tau Ceti `PowerSeries.order_subst`), so `o(p) = p^h`
+for the height `h` of the formal group of `W̃_C`. By EllipticCohomology Layer 1 (the formal group has height one on the
+ordinary stratum and height two on the supersingular one, `p = 2, 3` included; at its supersingular points the
+`p`-divisible group of the curve is connected, so they are the supersingular curves of EllipticCurves Layer 3), `h` is
+one if `W̃_C` is ordinary and two if it is supersingular. By the last step of (d), which does not use 4.3, `W_C` is
+a curve over the number field `K(a₁)` with endomorphism ring `𝒪_K` over `ℂ` (6.2 (d)) and good reduction at the place
+`v` that `ι` defines, and `W̃_C` is the base change to `k` of its reduction at `v`. By
+ComplexMultiplicationAndExplicitReciprocity §5.1 that reduction is ordinary if `p` splits in `K` and supersingular if
+`p` is inert or ramified, and supersingularity does not change under base change (EllipticCurves Layer 3). As `d` is
+the only prime that ramifies in `K`, this gives `o(π_p) = o(p) = q_p` for `p ≠ d`; for `p = d`, `π_d² = −d` and
+`o(−1) = 1`, so 4.2 (a) gives `o(π_d)² = o(d) = d²` and `o(π_d) = d = q_d`. The route uses neither 4.2 (b)–(d) nor 4.3.
 
 Let `C = (Λ, t, a₁)` be a normalised pointed lattice, and `W_C`, `P_C`, `φ_C` as in 6.2. Let `ξ := −x/y`, the
 parameter of `W_C` at `O`; `λ_C(ξ) ∈ ξ³ + ξ⁴ℤ[a₁][[ξ]]` the expansion of `−1/y` in `ξ`; and
@@ -1435,15 +1469,22 @@ multiplication by `p` has order `p^h`), and `W̃_C` is supersingular exactly whe
 criterion (4.2; ComplexMultiplicationAndExplicitReciprocity §5.1) for `W_C` at the place that `ι` defines.
 (e) In the notation of 4.3, `T = 𝔱_p(y)` for one `𝔱_p ∈ Z + Z²𝒪[[Z]]`, so `T` is another parameter of the same formal
 group, and `g_p = 𝔱_p∘[π_p]_C∘𝔱_p^{−1}`: the multiplication by `π_p` written in the parameter `T`.
+(f) Let `C` be a CM lattice and `p` a prime. Then `o(p) = p^h`, where `h` is the height of the formal group of `W̃_C`:
+`h = 1` if `W̃_C` is ordinary and `h = 2` if it is supersingular, in the sense of EllipticCurves Layer 3. By Deuring's
+criterion for `W_C` at the place that `ι` defines (ComplexMultiplicationAndExplicitReciprocity §5.1), `W̃_C` is
+ordinary exactly when `p` splits in `K`, and `o(π_p) = q_p`: 4.2 (d) holds with equality. This uses 4.2 (a) and
+neither 4.2 (b)–(d) nor 4.3.
 
 The expansion `𝔶_C(ξ) = ξ + ξ⁵ + 2a₁ξ⁶ + 3a₁²ξ⁷ + O(ξ⁸)` shows that the Taylor series of `y` and `ξ̂` agree up to
 degree four.
 
-*Needs:* 1.4, 2.2, 2.3, 3.2, 3.4, 4.2, 4.3, 5.2, 6.2; EllipticCurves Layer 1 (isogenies, the dual, the invariant
-differential, and formal groups (AEC II.2, III.4–6, IV)); EllipticCurves Layer 3 (elliptic curves over finite fields —
-the Hasse bound (AEC V.1)); ComplexMultiplicationAndExplicitReciprocity §5.1 (Deuring classification, specialization
-and lifting); ModularCurvesPartII §1.1 (The normalized lattice Weierstrass model); Tau Ceti
-`WeierstrassCurve.formalGroup`; Tau Ceti `PowerSeries.order_subst`.
+*Needs:* 1.4, 2.2, 2.3, 3.2, 3.4, 4.2, 4.3, 5.2, 6.2;
+EllipticCurves Layer 1 (isogenies, the dual, the invariant differential, and formal groups (AEC II.2, III.4–6, IV));
+EllipticCurves Layer 3 (elliptic curves over finite fields — the Hasse bound (AEC V.1));
+EllipticCohomology Layer 1 (the height strata of elliptic formal groups);
+ComplexMultiplicationAndExplicitReciprocity §5.1 (Deuring classification, specialization and lifting);
+ModularCurvesPartII §1.1 (The normalized lattice Weierstrass model); Tau Ceti `WeierstrassCurve.formalGroup`; Tau Ceti
+`PowerSeries.order_subst`.
 
 ### 6.5 Complex multiplication and the Artin map
 
@@ -1487,7 +1528,27 @@ in `K ∩ U` (`K` is dense in `𝔸_{K,f}`), and as `κ^{−1}x + κ^{−1}Ô` i
 `x ∈ K`; taking `x = 1/N` for all `N ≥ 1` gives `ϱβ = κ^{−1}`. The Artin map is trivial on `K^×`, so
 `art_K(β^{−1}) = art_K(ϱκ) = σ|_{K^ab}`, and `β𝒪_K = ϱ^{−1}κ^{−1}𝒪_K = Ω′^{−1}Λ_{C^σ} = 𝔠²/N(𝔠)`. (c) Take `Ω′`, `𝔠`,
 `β` from 5.3 (b) and, for `x`, the neighbourhood `U` of `βx` there; by (b), `ϱU` is a neighbourhood of
-`ϱβx = κ^{−1}x`, and for `x″ ∈ K ∩ ϱU`, `x′ := x″/ϱ` lies in `K ∩ U` and `x′Ω′ = x″Ω_κ`.
+`ϱβx = κ^{−1}x`, and for `x″ ∈ K ∩ ϱU`, `x′ := x″/ϱ` lies in `K ∩ U` and `x′Ω′ = x″Ω_κ`. (d) Put `D := C^σ`, a CM
+lattice with `a₁(D) = σ(a₁(C))` (5.2 (c)), and `M := 2n²`. By 5.3 (a) for `S := {x, 1/M}` there is `v ∈ Λ_D` such
+that, for `s ∈ S`, `σ` applied to the coefficients of the Taylor series of `T¹_{sΩ₀}θ_C` gives that of `T¹_{sv}θ_D`;
+by (a), `v = w₀Ω_κ` with `w₀ ∈ κ^{−1}𝒪_K`. Let `s ∈ S` and `m ≥ 1` with `ms ∈ 𝒪_K`. By 1.5 (d),
+`(T¹_{sΩ₀}θ_C)(mz)` lies in `Sect_{m²}(C)`; its transport by 5.2 (b), with `Q = 1` (5.2 (e)), is an entire function
+with the Taylor series of `(T¹_{sv}θ_D)(mz)`, hence equal to it. The argument of (b), with `m`, `s` and `sv` in place
+of `n`, `x` and `x′Ω′`, gives `sv ≡ σ_*(sΩ₀)` modulo `Λ_D`, and by (a) `σ_*(sΩ₀) ≡ s″Ω_κ` for every `s″ ∈ K` with
+`s″ − κ^{−1}s ∈ κ^{−1}Ô` (such `s″` exist, `K` being dense in `𝔸_{K,f}`). So `sw₀ − s″ ∈ κ^{−1}𝒪_K`, hence
+`sw₀ − κ^{−1}s ∈ κ^{−1}Ô`. For `s = 1/M` this gives `w₀ − κ^{−1} ∈ M·κ^{−1}Ô`, and as `x·Ô ⊂ n^{−1}·Ô`,
+`xw₀ − κ^{−1}x ∈ 2n·κ^{−1}Ô`. For `x′ ∈ K` with `x′ − κ^{−1}x ∈ 2n·κ^{−1}Ô` it follows that
+`x′ − xw₀ ∈ K ∩ 2n·κ^{−1}Ô = 2n·κ^{−1}𝒪_K`, so `l := x′Ω_κ − xv` lies in `2nΛ_D`, while `u := xv` lies in `n^{−1}Λ_D`.
+With `A` the area of `Λ_D`, the formula `(T¹_yf)(z) = f(z + y)·exp(−(π/A)zȳ − (π/(2A))|y|²)` (1.1) and
+`T¹_lθ_D = χ_D(l)·θ_D` (1.4 (a)) give `T¹_{u+l}θ_D = χ_D(l)·exp(πi·E(l, u))·T¹_uθ_D`. Here `χ_D = 1` on `2Λ_D` by
+1.5 (b), and `E(l, u) = 2E(l/(2n), nu)` is an even integer (1.1), so `T¹_{x′Ω_κ}θ_D = T¹_{xv}θ_D`, and 5.3 (a) for
+`s = x` gives the first clause. For the second, `Ω_κ^{−1}Λ_D` is `κ^{−1}𝒪_K` by (a) and `(ϱ/N(𝔠))·𝔠²` by the choice
+of `w`, so `ϱa/N(𝔠) ∈ K` for a nonzero `a ∈ 𝔠²`, and `ϱ ∈ K^×`. Then `Λ_D = {Ω′a/N(𝔠) : a ∈ 𝔠²}`,
+`area(ℂ/Λ_D) = |w|²·N(𝔠)²·√d/2 = |Ω′|²·√d/2` by 2.1 (c), and `N(𝔠)·Ω′ ∈ Λ_D` because `N(𝔠)² ∈ 𝔠²` (`𝔠𝔠̄ = N(𝔠)𝒪_K`).
+Multiplication by `ϱ^{−1}` is a homeomorphism of `𝔸_{K,f}`, so `U := ϱ^{−1}·(κ^{−1}x + 2n·κ^{−1}Ô)` is an open
+neighbourhood of `βx = ϱ^{−1}κ^{−1}x`. For `x′ ∈ K ∩ U`, `ϱx′ ∈ K` and `ϱx′ − κ^{−1}x ∈ 2n·κ^{−1}Ô`, so the first
+clause for `ϱx′` gives the Taylor series of `T¹_{ϱx′Ω_κ}θ_D = T¹_{x′Ω′}θ_D`. The route uses 5.3 (a) and (a), and not
+the compactness argument of 5.3 (b).
 
 Let `C` be a CM lattice with `Λ_C = Ω₀𝒪_K`, `σ` an automorphism of `ℂ` over `K`, and `C^σ` as in 5.2 (c). Let
 `art_K : 𝔸_{K,f}^× → Gal(K^ab/K)` be the Artin map on the finite ideles, normalised so that a uniformiser at a prime
@@ -1502,13 +1563,19 @@ idele, `art_K(β^{−1}) = σ|_{K^ab}`, and the fractional ideal of `β` is `�
 (c) For every `x ∈ K` there is a neighbourhood `U` of `κ^{−1}x` in `𝔸_{K,f}` such that for every `x′ ∈ K ∩ U`,
 applying `σ` to the coefficients of the Taylor series at `0` of `T¹_{xΩ₀}θ_C` gives the Taylor series of
 `T¹_{x′Ω_κ}θ_{C^σ}`: the last clause of 5.3 (b) holds with `β = κ^{−1}` and `Ω_κ` in place of `Ω′`.
+(d) Let `x ∈ K` and let `n ≥ 1` be an integer with `nx ∈ 𝒪_K`. For every `x′ ∈ K` with `x′ − κ^{−1}x ∈ 2n·κ^{−1}Ô`,
+applying `σ` to the coefficients of the Taylor series at `0` of `T¹_{xΩ₀}θ_C` gives the Taylor series of
+`T¹_{x′Ω_κ}θ_{C^σ}`. Let moreover `w ∈ ℂ^×` and a nonzero integral ideal `𝔠` satisfy `Λ_{C^σ} = w𝔠²` (2.1 (d)), and
+put `Ω′ := wN(𝔠)`. Then `ϱ := Ω′/Ω_κ` lies in `K^×`, and `Ω′`, `𝔠` and `β := (ϱκ)^{−1}` satisfy every clause of
+5.3 (b), the neighbourhood of `βx` in its last clause being `ϱ^{−1}·(κ^{−1}x + 2n·κ^{−1}Ô)`.
 
 5.3 (b) does not record the relation between `β` and `σ` given by the Artin map, which is the content of the
 reciprocity law; the route of 5.3 does not use it.
 
-*Needs:* 1.4, 1.5, 5.2, 5.3, 6.2; ShimuraVarieties §5.10 (Main theorem of complex multiplication);
-ComplexMultiplicationAndExplicitReciprocity §2.2 (Reflex ideals, torsion and polarization); ModularCurvesPartII §1.2
-(Pointed elliptic uniformization); Mathlib `IsDedekindDomain.FiniteAdeleRing` (finite adeles of `K`).
+*Needs:* 1.1, 1.4, 1.5, 2.1, 5.2, 5.3, 6.2; ShimuraVarieties §5.10 (Main theorem of complex multiplication);
+ComplexMultiplicationAndExplicitReciprocity §2.2 (Reflex ideals, torsion and polarization);
+ModularCurvesPartII §1.2 (Pointed elliptic uniformization);
+Mathlib `IsDedekindDomain.FiniteAdeleRing` (finite adeles of `K`).
 
 ### 6.6 Kronecker's limit formula and the Chowla–Selberg formula
 
@@ -1628,6 +1695,9 @@ On Tau Ceti's main branch, later than the revision pinned here:
   complex multiplication (ordinary exactly at the primes that split). EllipticCurves Layer 3 (elliptic curves over
   finite fields — the Hasse bound (AEC V.1)) and ComplexMultiplicationAndExplicitReciprocity §5.1 (Deuring
   classification, specialization and lifting); used in 6.4.
+- The heights of the formal groups of elliptic curves in characteristic `p`: one for an ordinary curve and two for a
+  supersingular one, `p = 2, 3` included. EllipticCohomology Layer 1 (the ordinary and supersingular height strata);
+  used in 6.4 (f).
 
 ## References
 
