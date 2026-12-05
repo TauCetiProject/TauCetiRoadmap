@@ -1,4 +1,6 @@
 import Mathlib.Data.Rat.Defs
+import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Multiset
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -104,7 +106,8 @@ def poincare : SeifertInvariant where
 
 /-- Check: `e(Σ(2, 3, 5)) = -1/30`. -/
 theorem eulerNumber_poincare : poincare.eulerNumber = -1 / 30 := by
-  sorry
+  simp [poincare, eulerNumber, regular, SeifertPair.ratio]
+  norm_num
 
 /-- The order of the first homology of a closed Seifert manifold with base `S²` (README §2.7):
 `|H₁(M; ℤ)| = |e| · Π αᵢ` when `e ≠ 0`, and `H₁` is infinite when `e = 0`. -/
@@ -113,7 +116,9 @@ def homologyOrder (S : SeifertInvariant) : ℚ :=
 
 /-- Check: the Poincaré sphere is a homology sphere. -/
 theorem homologyOrder_poincare : poincare.homologyOrder = 1 := by
-  sorry
+  rw [homologyOrder, eulerNumber_poincare]
+  simp [poincare, regular]
+  norm_num
 
 end SeifertInvariant
 

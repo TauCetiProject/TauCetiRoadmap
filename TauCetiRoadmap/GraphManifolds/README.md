@@ -45,8 +45,9 @@ Layer 1 fixes oriented tori, intersection numbers and topological gluing along b
 Layer 2 is the theory of a single Seifert piece with boundary: boundary structure, fibred solid
 tori, sections, the relative Euler number and its additivity, the classification relative to
 boundary sections, `π₁` and `H₁`, and horizontal surfaces. Layer 3 works out the examples.
-Layer 4 defines graph manifolds, gluing matrices, `H₁` and `π₁`. Layer 5 is Neumann's plumbing
-calculus. Layer 6 is Waldhausen's classification and the comparison with the JSJ decomposition.
+Layer 4 defines graph manifolds, gluing matrices, `H₁` and `π₁`. Layer 5 builds Neumann's plumbing
+graphs, their manifolds and moves. Layer 6 is Waldhausen's classification, the comparison with the
+JSJ decomposition and Neumann's theorem.
 
 ## Conventions
 
@@ -615,16 +616,6 @@ vertex (`ε = ±1`, genus `0`) of valence one or two in a tree, the neighbours' 
 
 *Needs:* §§5.2, 2.5, 1.4.
 
-### 5.7 Neumann's theorem and the normal form
-
-Prove Neumann's theorem [Neu81]: closed plumbed manifolds `M(Γ)`, `M(Γ')` are orientation-
-preservingly homeomorphic exactly when `Γ` and `Γ'` are related by the moves R0–R8; every plumbing
-graph reduces to a normal form, unique up to isomorphism except for the explicitly listed
-exceptions of [Neu81] (lens spaces and the other manifolds with several normal forms). The proof
-consumes Layer 6's Waldhausen classification.
-
-*Needs:* §§5.5, 5.6, 6.2–6.3.
-
 ## Layer 6: Waldhausen's classification and the JSJ decomposition
 
 ### 6.1 Graph manifolds and JSJ pieces
@@ -665,6 +656,16 @@ determined by their fundamental groups.
 
 *Needs:* §§2.6, 4.3, 4.5, 6.2; GeometricTopology 8.3.
 
+### 6.4 Neumann's theorem and the normal form
+
+Prove Neumann's theorem [Neu81]: closed plumbed manifolds `M(Γ)`, `M(Γ')` are orientation-
+preservingly homeomorphic exactly when `Γ` and `Γ'` are related by the moves R0–R8; every plumbing
+graph reduces to a normal form, unique up to isomorphism except for the explicitly listed
+exceptions of [Neu81] (lens spaces and the other manifolds with several normal forms). The proof
+consumes Waldhausen's classification (§6.3) through §5.5.
+
+*Needs:* §§5.5, 5.6, 6.2, 6.3.
+
 ## Scope and ownership
 
 This roadmap owns: intersection numbers on oriented tori and the topological gluing of
@@ -675,9 +676,8 @@ boundary sections and the dictionary with GeometricTopology 8.4's invariants, `�
 Seifert pieces, and the horizontal-surface criterion (Layer 2); the Seifert structures of products,
 cable spaces, torus-knot exteriors and mapping tori of periodic maps, and Moser's fillings (Layer 3);
 graph-manifold decompositions, gluing data, gluing matrices, `H₁` and the graph-of-groups `π₁`
-(Layer 4); Neumann plumbing graphs, plumbed 3-manifolds, their homology, the moves and Neumann's
-theorem (Layer 5); the characterization by JSJ pieces and Waldhausen's uniqueness and classification
-(Layer 6).
+(Layer 4); Neumann plumbing graphs, plumbed 3-manifolds, their homology and the moves (Layer 5); the characterization by JSJ pieces, Waldhausen's uniqueness and classification and
+Neumann's theorem (Layer 6).
 
 It does not own: the base orbifold, closed classification and uniqueness of fibrations
 (GeometricTopology 8.4); torus knots, satellites and the exterior (GeometricTopology 4.11, 5.1);
