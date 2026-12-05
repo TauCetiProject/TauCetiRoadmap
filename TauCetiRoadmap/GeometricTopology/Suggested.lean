@@ -28,6 +28,7 @@ public import TauCeti.LowDimTopology.DehnSurgery.Slope
 public import TauCeti.LowDimTopology.DehnSurgery.Cosmetic
 public import TauCeti.LowDimTopology.PrimeDecomposition
 public import TauCeti.LowDimTopology.Heegaard.RankGenus
+public import TauCeti.LowDimTopology.Handlebody.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.Weeks
 public import TauCeti.AlgebraicTopology.EilenbergMacLane.Basic
 
@@ -61,7 +62,9 @@ theorems the roadmap is built to state; their proofs are owned by the roadmaps n
 README's *Scope and ownership*. Property P, Property R, the theorem of Gabai, Meyerhoff and Milley
 on the Weeks manifold and Li's rank-versus-genus theorem are stated, not proved, by this roadmap
 (Layers 5.3, 7.4 and 9.2). Beside the headlines, the `GL₂(ℤ)`-equivariance of slope values of
-Layer 5.1 is stated as a target of this roadmap.
+Layer 5.1 is stated as a target of this roadmap, and so are the existence of Heegaard
+splittings of every genus at least the Heegaard genus (Layer 9.1) and of meridional pants
+decompositions of the boundary of the standard handlebody (Layer 9.4).
 
 Not stated here although statable: the smooth Poincaré theorem, for closed simply connected smooth
 `3`-manifolds and on Mathlib's `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 3`, which
@@ -422,6 +425,38 @@ with finitely generated fundamental group, has Heegaard genus exceeding the rank
 fundamental group by more than `n`; the case `n = 0` refutes Waldhausen's rank-versus-genus
 conjecture. -/
 theorem li_rank_genus_theorem : TauCeti.LiRankGenusTheorem.{u} := by
+  sorry
+
+/-- Stabilization (Layer 9.1; Scharlemann, *Heegaard splittings of compact 3-manifolds*, §3.1):
+a closed connected smooth `3`-manifold with a Heegaard splitting has Heegaard splittings of every
+genus at least its Heegaard genus. Each stabilization raises the genus by one. -/
+theorem exists_heegaardSplitting_genus_eq (M : Type u) [TopologicalSpace M] [T2Space M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [CompactSpace M]
+    [ConnectedSpace M] [Nonempty (TauCeti.HeegaardSplitting M)] (n : ℕ)
+    (hn : TauCeti.heegaardGenus M ≤ n) :
+    ∃ s : TauCeti.HeegaardSplitting M, s.genus = n := by
+  sorry
+
+/-- Meridional pants decompositions (Layer 9.4): for `g ≥ 2` the boundary surface of the standard
+handlebody `TauCeti.handlebody g` carries `3g − 3` pairwise disjoint embedded circles, each
+bounding an embedded disc in the handlebody whose interior lies in the interior of the
+handlebody, these discs pairwise disjoint, such that the complement of the circles in the
+boundary surface has exactly `2g − 2` connected components, each homeomorphic to the interior of
+the pair of pants `TauCeti.planarSurface 2`. -/
+theorem exists_meridional_pantsDecomposition_frontier_handlebody (g : ℕ) (hg : 2 ≤ g) :
+    ∃ (c : Fin (3 * g - 3) → C(Circle, ℂ × ℝ))
+      (e : Fin (3 * g - 3) → C(closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1, ℂ × ℝ)),
+      (∀ i, Topology.IsEmbedding (c i) ∧ range (c i) ⊆ frontier (TauCeti.handlebody g)) ∧
+      Pairwise (fun i j => Disjoint (range (c i)) (range (c j))) ∧
+      (∀ i, Topology.IsEmbedding (e i) ∧ range (e i) ⊆ TauCeti.handlebody g ∧
+        e i '' {p | ‖(p : EuclideanSpace ℝ (Fin 2))‖ = 1} = range (c i) ∧
+        e i '' {p | ‖(p : EuclideanSpace ℝ (Fin 2))‖ < 1} ⊆
+          interior (TauCeti.handlebody g)) ∧
+      Pairwise (fun i j => Disjoint (range (e i)) (range (e j))) ∧
+      Nat.card (ConnectedComponents
+        ↥(frontier (TauCeti.handlebody g) \ ⋃ i, range (c i))) = 2 * g - 2 ∧
+      ∀ x : ↥(frontier (TauCeti.handlebody g) \ ⋃ i, range (c i)),
+        Nonempty (connectedComponent x ≃ₜ interior (TauCeti.planarSurface 2)) := by
   sorry
 
 /-! ## Layer 10: foliations of 3-manifolds -/
