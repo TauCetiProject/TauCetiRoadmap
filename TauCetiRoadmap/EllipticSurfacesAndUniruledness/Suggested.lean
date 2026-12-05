@@ -18,7 +18,10 @@ Stated here:
 * the surface hypotheses `IsSmoothProjectiveSurface` and the invariants of README §0.1: the
   canonical sheaf `canonicalSheaf = det Ω¹`, its tensor powers, the plurigenera `P_n`, the
   geometric genus `p_g = P_1`, the irregularity `q = h¹(O)`, `h^(1,0) = h⁰(Ω¹)` and `χ(O)`;
-* birational invariance of the plurigenera, of `h^(1,0)` and of `q` (README §§1.2–1.4);
+* the inequalities `P_n(S) ≤ P_n(X)` and `h^(1,0)(S) ≤ h^(1,0)(X)` along a dominant separable
+  rational map `X ⇢ S`, which say that pluricanonical forms and one-forms pull back injectively
+  (README §1.2);
+* birational invariance of the plurigenera, of `h^(1,0)`, of `q` and of `χ(O)` (README §§1.2–1.4);
 * uniruled and separably uniruled schemes (README §2.1), their agreement in characteristic
   zero for integral schemes locally of finite type (README §2.2), and non-uniruledness from a
   positive plurigenus (README §2.3);
@@ -26,15 +29,18 @@ Stated here:
   `ℙ¹_K` to a surface with `p_g > 0` sending a `K`-point to a point over the generic point is
   constant;
 * the weight bound for Weierstrass equations over `k[t]` and the degree bound
-  `deg j ≤ 12 d` for the functional `j`-invariant (README §§3.2, 3.6).
+  `deg j ≤ 12 d` for the functional `j`-invariant (README §§3.2, 3.6);
+* the second headline theorem (README §4.1) for surfaces birational to a Jacobian elliptic
+  surface over `ℙ¹`: if the function field of `S` is the function field over `k` of an elliptic
+  Weierstrass curve over `k(t)` whose `j`-invariant has map degree greater than `12m`, then
+  `χ(O_S) ≥ m + 1` and `p_g(S) ≥ m`. Since `χ(O)` and `p_g` are birational invariants, no
+  relative minimality hypothesis is needed.
 
-Not statable at the pins: the statements of README §§3.1, 3.3–3.5 and 3.7 and of Layer 4,
-including the second headline theorem of README §4.1 (a relatively minimal elliptic fibration
-over `ℙ¹` whose functional `j`-invariant has degree greater than `24` has `χ(O) ≥ 3` and
-`p_g ≥ 2`, and so is not uniruled in characteristic zero). They need the genus-one fibration
-carrier of NeronModelsAndSemistableAbelianVarietiesPartII §2.1 with its relative minimality,
-which needs intersection numbers on a surface, and the functional `j`-invariant of a
-fibration, which needs the Jacobian of its generic fibre; neither is in the pinned libraries.
+The statements of README §§3.1, 3.3–3.5 and 3.7 and the fibrations without a section in
+README §4.1 are specified in the README only: they need the genus-one fibration carrier of
+NeronModelsAndSemistableAbelianVarietiesPartII §2.1, with its relative minimality (which needs
+intersection numbers on a surface), and the functional `j`-invariant of a fibration without a
+section, which needs the Jacobian of its generic fibre. Neither is in the pinned libraries.
 -/
 
 universe u
@@ -126,6 +132,28 @@ theorem irregularity_eq_of_partialIso [IsAlgClosed k] {S' : Scheme.{u}}
     irregularity k S = irregularity k S' := by
   sorry
 
+variable {k S} in
+/-- Along a dominant separable rational map `X ⇢ S` of smooth projective surfaces over `k`,
+represented by a partial map whose underlying morphism is smooth (README, Conventions),
+pluricanonical forms and one-forms pull back injectively, so `P_n(S) ≤ P_n(X)` and
+`h^(1,0)(S) ≤ h^(1,0)(X)` (README §1.2). -/
+theorem plurigenus_le_and_hodgeOneZero_le_of_isDominant [IsAlgClosed k] {X : Scheme.{u}}
+    [X.Over (Spec (.of k))] [IsSmoothProjectiveSurface k S] [IsSmoothProjectiveSurface k X]
+    [Smooth (S ↘ Spec (.of k))] [Smooth (X ↘ Spec (.of k))]
+    (f : X.PartialMap S) (hdom : IsDominant f.hom) (hsm : Smooth f.hom)
+    (hf : f.hom ≫ (S ↘ Spec (.of k)) = f.domain.ι ≫ (X ↘ Spec (.of k))) (n : ℕ) :
+    plurigenus k S n ≤ plurigenus k X n ∧ hodgeOneZero k S ≤ hodgeOneZero k X := by
+  sorry
+
+variable {k S} in
+/-- The Euler characteristic `χ(O)` is a birational invariant, in every characteristic
+(README §1.4). -/
+theorem eulerCharStructureSheaf_eq_of_partialIso [IsAlgClosed k] {S' : Scheme.{u}}
+    [S'.Over (Spec (.of k))] [IsSmoothProjectiveSurface k S] [IsSmoothProjectiveSurface k S']
+    (e : S.PartialIso S') (he : e.IsOver (S ↘ Spec (.of k)) (S' ↘ Spec (.of k))) :
+    eulerCharStructureSheaf k S = eulerCharStructureSheaf k S' := by
+  sorry
+
 /-! ## Layer 2: uniruledness -/
 
 /-- `X` is **uniruled** over `k`: there are an integral scheme `Y` of finite type over `k` with
@@ -212,6 +240,30 @@ theorem ratFuncMapDegree_j_le {W : WeierstrassCurve k[X]} {d : ℕ}
     (hW : HasWeightAtMost k W d) :
     ratFuncMapDegree k (algebraMap k[X] (RatFunc k) W.c₄ ^ 3 /
       algebraMap k[X] (RatFunc k) W.Δ) ≤ 12 * d := by
+  sorry
+
+/-! ## Layer 4: the degree of the `j`-map and the geometric genus -/
+
+/-- The structure map `k → k(S)` of the function field of an integral scheme over `k`. -/
+def functionFieldAlgebraMap [IsIntegral S] : k →+* S.functionField :=
+  (S.germToFunctionField ⊤).hom.comp
+    ((S ↘ Spec (.of k)).appTop.hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom)
+
+/-- **The second headline theorem, Jacobian case** (README §4.1). Let `k` be algebraically
+closed of characteristic not `2` or `3`, and `S` a smooth projective surface over `k` whose
+function field is, over `k`, the function field of an elliptic Weierstrass curve `W` over
+`k(t)`, so that `S` is birational to the Jacobian elliptic surface over `ℙ¹` defined by `W`. If
+the functional `j`-invariant `W.j` has map degree greater than `12m`, then `χ(O_S) ≥ m + 1`
+and `p_g(S) ≥ m`. For `m = 2` this is `χ(O_S) ≥ 3` and `p_g(S) ≥ 2`. -/
+theorem le_eulerCharStructureSheaf_and_le_geometricGenus_of_j [IsAlgClosed k]
+    (h2 : ringChar k ≠ 2) (h3 : ringChar k ≠ 3) [IsSmoothProjectiveSurface k S]
+    [Smooth (S ↘ Spec (.of k))] [IsIntegral S]
+    (W : WeierstrassCurve (RatFunc k)) [W.IsElliptic]
+    (e : S.functionField ≃+* W.toAffine.FunctionField)
+    (he : ∀ c : k, e (functionFieldAlgebraMap k S c) =
+      algebraMap (RatFunc k) W.toAffine.FunctionField (algebraMap k (RatFunc k) c))
+    (m : ℕ) (hj : 12 * m < ratFuncMapDegree k W.j) :
+    (m : ℤ) + 1 ≤ eulerCharStructureSheaf k S ∧ m ≤ geometricGenus k S := by
   sorry
 
 end

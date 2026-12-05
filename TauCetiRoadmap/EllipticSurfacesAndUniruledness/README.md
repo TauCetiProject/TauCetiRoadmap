@@ -61,11 +61,13 @@ Layer 4 combines these into the second headline.
 | 3 | Jacobian elliptic surfaces, fundamental line bundle, Weierstrass data and models, invariants, discriminant and Ogg's count, functional j-invariant, genus-one fibrations without section | char k ∉ {2, 3} |
 | 4 | Degree of j against χ, p_g and uniruledness; rational and K3 cases over P¹ | char k ∉ {2, 3} |
 
-`Suggested.lean` states the invariants, the uniruledness predicates, the birational invariance
-theorems, the non-uniruledness and generic-point rigidity theorems, and the Weierstrass weight and
-j-degree bounds over k[t]. The elliptic-surface statements of §§3.1, 3.3–3.5, 3.7 and Layer 4 use
-the genus-one fibration carrier of NeronModelsAndSemistableAbelianVarietiesPartII §2.1 and are
-specified in this README.
+`Suggested.lean` states the invariants, the uniruledness predicates, the injectivity and
+birational invariance theorems, the non-uniruledness and generic-point rigidity theorems, the
+Weierstrass weight and j-degree bounds over k[t], and the second headline for surfaces birational
+to a Jacobian elliptic surface over P¹ (stated through function fields). The elliptic-surface
+statements of §§3.1, 3.3–3.5, 3.7, §4.2 and the case of §4.1 without a section use the genus-one
+fibration carrier of NeronModelsAndSemistableAbelianVarietiesPartII §2.1 and are specified in this
+README.
 
 ## Conventions
 
@@ -217,7 +219,10 @@ K6.1, K6.0, K7.2.
 Prove the coherent Künneth formula for schemes over a field: for quasi-compact schemes X, Y over
 k with affine diagonal and quasi-coherent F on X, G on Y,
 H^n(X ×_k Y, pr₁*F ⊗ pr₂*G) ≅ ⊕_(p+q=n) H^p(X, F) ⊗_k H^q(Y, G), naturally in F and G (Stacks,
-Lemma 33.29.1, tag 0BED). SchemeAndStackFoundations does not state it, so it is built here.
+Lemma 33.29.1, tag 0BED). SchemeAndStackFoundations does not state it, so it is built here. This is
+the statement that CrystallineCohomologyPartII (§6.8, and `gap:quasi-coherent-kunneth` in its
+supplier contract "From TauCetiRoadmap.SchemeAndStackFoundations") asks SchemeAndStackFoundations to
+provide; this section supplies it.
 
 For curves C, D of genera g, h prove Ω¹_(C×D) ≅ pr₁*Ω¹_C ⊕ pr₂*Ω¹_D, hence
 ω_(C×D) ≅ pr₁*ω_C ⊗ pr₂*ω_D and ω^(⊗n) ≅ pr₁*ω_C^(⊗n) ⊗ pr₂*ω_D^(⊗n), and deduce
@@ -288,7 +293,8 @@ Let φ : X ⇢ S be a dominant separable rational map of smooth projective surfa
 and deduce that φ* is injective on H⁰(Ω¹), on H⁰(Ω²) and on every H⁰(ω^(⊗n)). Conclude
 `plurigenus_eq_of_partialIso` and `hodgeOneZero_eq_of_partialIso`: P_n, p_g and h^(1,0) are
 invariant under birational maps over k (Hartshorne, Theorem II.8.19 and its proof). More generally
-P_n(S) ≤ P_n(X) and h^(1,0)(S) ≤ h^(1,0)(X) for such φ.
+P_n(S) ≤ P_n(X) and h^(1,0)(S) ≤ h^(1,0)(X) for such φ
+(`plurigenus_le_and_hodgeOneZero_le_of_isDominant`).
 
 For the étale locus use that a dominant generically finite separable morphism of smooth surfaces
 is unramified at the generic point, so the cokernel of dφ is a torsion sheaf. A nonzero section of
@@ -330,12 +336,13 @@ invariance by pulling forms back along rational maps and extending them across c
 
 ### 1.4 Birational invariance of q, h²(O) and χ in every characteristic
 
-Prove `irregularity_eq_of_partialIso`: h^i(S, O_S) for i = 0, 1, 2, and hence q, p_g = h²(O) and
-χ(O_S), are invariant under birational maps over k between smooth projective surfaces, in every
-characteristic. Record K²_(S′) = K²_S − 1 for a point blowup S′ → S.
+Prove `irregularity_eq_of_partialIso` and `eulerCharStructureSheaf_eq_of_partialIso`:
+h^i(S, O_S) for i = 0, 1, 2, and hence q, p_g = h²(O) and χ(O_S), are invariant under birational
+maps over k between smooth projective surfaces, in every characteristic. Record K²_(S′) = K²_S − 1 for a point blowup S′ → S.
 
 Use NeronModelsAndSemistableAbelianVarietiesPartII §4.0: a birational map of smooth projective
-surfaces over algebraically closed k has a common resolution by point blowups, and for a point
+surfaces over algebraically closed k has a common resolution by point blowups (Stacks, Lemmas
+54.17.1–54.17.2, tags 0C5R and 0C5S), and for a point
 blowup π : S′ → S one has π_*O_(S′) = O_S and R^iπ_*O_(S′) = 0 for i > 0, together with
 K_(S′) = π*K_S + E and E² = −1. Leray (SchemeAndStackFoundations §2.2) then gives
 H^i(S′, O) ≅ H^i(S, O).
@@ -353,8 +360,9 @@ cohomology, canonical class of a blowup); SchemeAndStackFoundations §§2.2, 5.1
 ### 1.5 Rational surfaces and Castelnuovo's criterion
 
 Prove that a rational surface has q = P_2 = 0 (§§1.3–1.4). The converse, Castelnuovo's rationality
-criterion in the characteristic-free form of Zariski (a smooth projective surface over an
-algebraically closed field with q = P_2 = 0 is rational), is consumed from
+criterion (Beauville, Theorem V.1, over ℂ) in the characteristic-free form of Zariski (Zariski
+1958: a smooth projective surface over an algebraically closed field with q = P_2 = 0 is
+rational), is consumed from
 NeronModelsAndSemistableAbelianVarietiesPartII §6.1, which owns it; HilbertModularSurfaces consumes
 it from the same place. Deduce:
 
@@ -366,7 +374,8 @@ it from the same place. Deduce:
 
 **Checks.**
 
-- The Fermat quartic in characteristic three is unirational (K3Surfaces, Layer 0 summary) with
+- The Fermat quartic in characteristic three is unirational (K3Surfaces, Layer 0 summary; Shioda
+  1974 for Fermat surfaces of degree p^ν + 1 in characteristic p) with
   p_g = 1, so it is not rational; the inseparable dominant map P² ⇢ S kills its two-form. The
   characteristic-zero hypothesis in the unirationality theorem is necessary.
 - An Enriques surface has q = p_g = 0 but P_2 = 1 (EnriquesSurfaces, Conventions), so q = p_g = 0
@@ -669,9 +678,9 @@ geometric fibre type. Summing over p gives deg Δ = 12 deg 𝕃.
 Prove: the functional j-invariant of a Jacobian elliptic surface is j = c₄³/Δ ∈ k(C) for its minimal
 Weierstrass data. Its pole order at p is n if F_p has type Iₙ or Iₙ* (n ≥ 1) and 0 otherwise. Hence
 deg j, the sum of n over the fibres F_p of type Iₙ or Iₙ*, is at most Σ_p e(F_p) = 12d, with
-equality iff every singular fibre has type Iₙ. j is constant (the fibration is isotrivial) iff no
-fibre has type Iₙ or Iₙ* with n ≥ 1. For C = P¹ this is `ratFuncMapDegree_j_le` together with the
-equality deg j = degree of j : P¹ → P¹ (Convention 10).
+equality iff every singular fibre has type Iₙ (Miranda, Lecture IV). j is constant (the
+fibration is isotrivial) iff no fibre has type Iₙ or Iₙ* with n ≥ 1. For C = P¹ this is
+`ratFuncMapDegree_j_le` together with the equality deg j = degree of j : P¹ → P¹ (Convention 10).
 
 From the table of §3.5: at Iₙ, v(c₄) = 0 and v(Δ) = n; at Iₙ*, v(c₄) = 2 and v(Δ) = n + 6; at the
 additive potentially good types 3v(c₄) ≥ v(Δ). For the polynomial form over k[t], c₄³ and Δ have
@@ -701,7 +710,8 @@ j : J → C its regular minimal Jacobian fibration with zero section
   §4.1, with deg L⁻¹ = χ(O_X) + length T ≥ χ(O_X). For C = P¹ and χ(O_X) ≥ 1 this gives
   p_g(X) ≥ χ(O_X) − 1.
 
-The canonical bundle formula ω_X ≅ f*(ω_C ⊗ L⁻¹) ⊗ O_X(Σ aᵢFᵢ) with effective Σ aᵢFᵢ gives an
+The canonical bundle formula ω_X ≅ f*(ω_C ⊗ L⁻¹) ⊗ O_X(Σ aᵢFᵢ) with effective Σ aᵢFᵢ
+(NeronModelsAndSemistableAbelianVarietiesPartII §4.1; Bombieri–Mumford, §1, Theorem 2) gives an
 injection f*(ω_C ⊗ L⁻¹) → ω_X, and the projection formula with f_*O_X = O_C gives the bound.
 
 **Checks.**
@@ -743,7 +753,10 @@ Consequently, when deg j > 12: X and every smooth projective surface birational 
 separably uniruled (§§2.1, 2.3); in characteristic zero they are not uniruled, and the
 generic-point rigidity of §2.4 applies to them.
 
-Combine §3.7 (deg j ≤ 12 χ(O_X) and p_g(X) ≥ χ(O_X) − 1) with Layers 1–2.
+Combine §3.7 (deg j ≤ 12 χ(O_X) and p_g(X) ≥ χ(O_X) − 1) with Layers 1–2. For X birational to
+a Jacobian elliptic surface over P¹, given by its function field and the Weierstrass curve over
+k(t) of the generic fibre, this is `le_eulerCharStructureSheaf_and_le_geometricGenus_of_j`; by
+§1.4 no relative minimality hypothesis is needed there.
 
 The main application takes X to be the smooth relatively minimal model of a genus-one curve
 z² = g(x) over k(t), with g a binary quartic over k(t). The GenusOneCurvesAndJacobians roadmap, a
@@ -803,6 +816,11 @@ Layers 1–3; K3Surfaces §0.1; NeronModelsAndSemistableAbelianVarietiesPartII �
   minimality, `ratFuncMapDegree` and the functional j-invariant), §3.2 (`HasWeightAtMost`, reduction
   to short form), §3.3 (the Weierstrass model), §3.4 (χ(O_S) = d) and §3.7 (fibrations without a
   section). Applications of its quartic j-maps use §4.1 here to conclude non-uniruledness.
+- CrystallineCohomologyPartII §6.8 asks SchemeAndStackFoundations for the quasi-coherent Künneth
+  formula (`gap:quasi-coherent-kunneth`); §0.4 proves it.
+- K3SurfacesAndSymplecticBoundedness, Part II §birational-surface-forms, asks
+  SchemeAndStackFoundations for the birational invariance of two-forms and their vanishing on ruled
+  surfaces (`gap:ruled-surface-two-forms`); §§1.2–1.3 prove them.
 
 ## Scope and ownership
 
@@ -933,31 +951,29 @@ field of characteristic zero is smooth on a dense open subset of the source.
 ## References
 
 - Arnaud Beauville, *Complex Algebraic Surfaces*, 2nd edition, LMS Student Texts 34, Cambridge
-  University Press, 1996. Chapters III (ruled surfaces), V (Castelnuovo's criterion, Theorem V.1)
-  and IX (elliptic surfaces).
+  University Press, 1996. Theorem V.1 (Castelnuovo's rationality criterion over ℂ; §1.5).
 - Enrico Bombieri and David Mumford, *Enriques' classification of surfaces in char. p, II*, in
   Complex Analysis and Algebraic Geometry, Cambridge University Press, 1977, 23–42. §1, Theorem 2
-  (canonical bundle formula).
+  (canonical bundle formula; §3.7).
 - Robin Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977. Theorem II.8.19 (birational
-  invariance of p_g), §III.10 (generic smoothness), Lemma V.5.1 (rational maps from
-  surfaces), Chapter V §1 (q, p_g, χ) and §3 (blowups).
+  invariance of p_g; §1.2), §III.10 (generic smoothness; §2.2), Lemma V.5.1 (rational maps from
+  surfaces; §1.1), Chapter V §1 (q, p_g, χ; Convention 4).
 - János Kollár, *Rational Curves on Algebraic Varieties*, Ergebnisse der Mathematik 3. Folge 32,
   Springer, 1996. Definition IV.1.1 and §IV.1 (uniruled and separably uniruled varieties, rational
-  curves through general points).
+  curves through general points; Convention 6, §2.1).
 - Rick Miranda, *The Basic Theory of Elliptic Surfaces*, Dottorato di Ricerca in Matematica, ETS
   Editrice, Pisa, 1989. Lectures II–IV (Weierstrass fibrations and data, the fundamental line
-  bundle, the canonical bundle formula, singular fibres and the j-map).
-- Matthias Schütt and Tetsuji Shioda, *Mordell–Weil Lattices*, Ergebnisse der Mathematik 3. Folge
-  70, Springer, 2019. Chapter 5 (elliptic surfaces, Weierstrass models, invariants).
+  bundle, the canonical bundle formula, singular fibres and the j-map; Conventions 8 and 10,
+  §§3.1, 3.3, 3.6).
 - Joseph H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, Springer,
-  1994. §IV.9, Tate's algorithm and Table 4.1 (v(Δ) by Kodaira type).
+  1994. §IV.9, Tate's algorithm and Table 4.1 (v(Δ) by Kodaira type; §3.5).
 - Tetsuji Shioda, *An example of unirational surfaces in characteristic p*, Mathematische Annalen
-  211 (1974), 233–236 (unirational Fermat surfaces).
+  211 (1974), 233–236 (unirational Fermat surfaces; §1.5).
 - Oscar Zariski, *On Castelnuovo's criterion of rationality p_a = P_2 = 0 of an algebraic surface*,
-  Illinois Journal of Mathematics 2 (1958), 303–315.
+  Illinois Journal of Mathematics 2 (1958), 303–315 (the characteristic-free criterion; §1.5).
 - The Stacks Project: Lemma 33.29.1 ([tag 0BED](https://stacks.math.columbia.edu/tag/0BED), Künneth
-  formula); Lemma 37.27.5 ([tag 0559](https://stacks.math.columbia.edu/tag/0559), geometrically
-  irreducible generic fibre spreads to an open set of the base); Lemmas 54.17.1–54.17.2 ([tag
+  formula; §0.4); Lemma 37.27.5 ([tag 0559](https://stacks.math.columbia.edu/tag/0559), geometrically
+  irreducible generic fibre spreads to an open set of the base; §2.4); Lemmas 54.17.1–54.17.2 ([tag
   0C5R](https://stacks.math.columbia.edu/tag/0C5R), [tag
   0C5S](https://stacks.math.columbia.edu/tag/0C5S), factorization of birational maps of regular
-  surfaces into point blowups).
+  surfaces into point blowups; §1.4).
