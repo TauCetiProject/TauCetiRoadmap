@@ -20,8 +20,10 @@ infinite adeles (`TauCeti.GlobalNumberFields.finiteAdeleGaloisAction`,
 `TauCeti.GlobalNumberFields.infiniteAdeleGaloisAction`). Neither has the spaces with an adelic
 frame, the groups `G(s)` with their measures and levels, or the objects built on them below.
 
-* Landherr's theorem for spaces with adelic frames (3.3 (a)): it needs the spaces with an adelic
-  frame of given signs, with the infinite adeles read as copies of `ℂ` through a CM type.
+* Landherr's theorem for spaces with adelic frames (3.3 (a)), which the README derives from
+  Landherr's theorem for hermitian spaces (HermitianFormsAndLattices §3.1): its statement needs the
+  spaces with an adelic frame of given signs, with the infinite adeles read as copies of `ℂ`
+  through a CM type.
 * Mahler's criterion and the integral over a definite quotient as a class sum (4.4): they need
   `G(s)` with its rational points and its height (4.2), the quotient integral by a cutoff (1.1)
   and the weighted class sums (1.4).
