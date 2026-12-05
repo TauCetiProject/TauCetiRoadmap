@@ -1,7 +1,6 @@
 import Mathlib
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Points
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
-import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.SimplyConnectedModule.Lattice
 import TauCeti.RingTheory.MvPolynomial.ZariskiClosure
 
@@ -18,8 +17,9 @@ full-weight module `V_sc(t)`, whose points over a ring are `scPoints`, with the 
 the simple roots and their negatives. These generate the elementary subgroup over every ring
 (README 0.1). The toral closure takes the nilpotency of the numbered generators as the argument
 `hnil` (ChevalleyGroups §1.1). The general headlines stated are: `G_sc(A, I) ⊆ E(A, I)` for `I` in
-the Jacobson radical (1.1), `G_sc(R) = E(R)` for semilocal `R` (2.1), normality of `E(R)` in rank at
-least two (6.1) and the sandwich classification under Vaserstein's conditions (6.2).
+the Jacobson radical (1.1), `G_sc(R) = E(R)` for semilocal `R` (2.1), perfectness of `E(R)` in rank
+at least two (2.4), normality of `E(R)` and of every `E(R, I)` in rank at least two (6.1) and the
+sandwich classification under Vaserstein's conditions (6.2).
 
 The type-A forms are stated on `Matrix.SpecialLinearGroup`. The elementary subgroup `Eₙ(R) ⊆ SLₙ(R)`
 is defined in the shape of the open Mathlib proposal for `Matrix.SpecialLinearGroup.elementary`;
@@ -107,10 +107,23 @@ theorem scElementary_eq_top_of_finite_maximalSpectrum (A : Type) [CommRing A]
     [Finite (MaximalSpectrum A)] : scElementary t ht hnil A = ⊤ := by
   sorry
 
+/-- README 2.4 (Vaserstein 1986, Theorem 3 at `J = A`). In rank at least two, if `A` has no
+quotient with two elements when `t` is `B₂ = C₂` or `G₂`, the elementary subgroup is perfect. -/
+theorem commutator_scElementary_self (hrank : 2 ≤ t.rank) (A : Type) [CommRing A]
+    (h2 : t = .B 2 ∨ t = .C 2 ∨ t = .G2 → ∀ J : Ideal A, Nat.card (A ⧸ J) ≠ 2) :
+    ⁅scElementary t ht hnil A, scElementary t ht hnil A⁆ = scElementary t ht hnil A := by
+  sorry
+
 /-- README 6.1 (Taddei; Vaserstein 1986, Theorem 1). In rank at least two the elementary subgroup is
 normal in `G_sc(t)(A)` for every commutative ring `A`. -/
 theorem scElementary_normal (hrank : 2 ≤ t.rank) (A : Type) [CommRing A] :
     (scElementary t ht hnil A).Normal := by
+  sorry
+
+/-- README 6.1 (Vaserstein 1986, Theorem 1). In rank at least two every relative elementary
+subgroup `E(A, I)` is normal in `G_sc(t)(A)`. -/
+theorem scRelativeElementary_normal (hrank : 2 ≤ t.rank) {A : Type} [CommRing A] (I : Ideal A) :
+    (scRelativeElementary t ht hnil I).Normal := by
   sorry
 
 /-- README 6.2 (Vaserstein 1986, Theorems 3 and 4). In rank at least two, if `A` has no quotient
