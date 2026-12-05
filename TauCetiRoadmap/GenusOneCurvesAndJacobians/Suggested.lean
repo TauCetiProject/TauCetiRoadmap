@@ -19,7 +19,8 @@ this file imports only individual library modules. The Jacobian `Pic⁰` of a cu
 rational point (SchemeAndStackFoundations §3.6), the curve `C_g` as a scheme (HyperellipticCurves
 Layer 0) and the Weierstrass surface over `ℙ¹` are not in the pinned libraries, so Weil's theorem
 appears here only through its explicit content: the covering map lands on `E_{I,J}` and is the
-doubling map on the linear-factor form.
+doubling map on the linear-factor form. `ratFuncMapDegree` and `HasWeightAtMost` mirror the
+declarations of the sibling EllipticSurfacesAndUniruledness roadmap.
 -/
 
 noncomputable section
@@ -149,13 +150,14 @@ theorem coveringX_linearFactorForm_eq_double {K : Type*} [Field K] (h2 : (2 : K)
 
 /-! ## Layer 5: degrees of j-maps -/
 
-/-- The degree of a rational function as a map `ℙ¹ → ℙ¹` (README convention 11). -/
-def ratFuncDegree {k : Type*} [Field k] (f : RatFunc k) : ℕ :=
+/-- The degree of a rational function as a map `ℙ¹ → ℙ¹` (README convention 11). This mirrors
+EllipticSurfacesAndUniruledness' `ratFuncMapDegree` (its Convention 10). -/
+def ratFuncMapDegree {k : Type*} [Field k] (f : RatFunc k) : ℕ :=
   max f.num.natDegree f.denom.natDegree
 
-/-- `ratFuncDegree` is the field degree `[k(t) : k(f)]` for nonconstant `f`. -/
-theorem ratFuncDegree_eq_finrank {k : Type*} [Field k] (f : RatFunc k) (hf : ¬∃ c, f = RatFunc.C c) :
-    ratFuncDegree f = Module.finrank (IntermediateField.adjoin k {f}) (RatFunc k) := by
+/-- `ratFuncMapDegree` is the field degree `[k(t) : k(f)]` for nonconstant `f`. -/
+theorem ratFuncMapDegree_eq_finrank {k : Type*} [Field k] (f : RatFunc k) (hf : ¬∃ c, f = RatFunc.C c) :
+    ratFuncMapDegree f = Module.finrank (IntermediateField.adjoin k {f}) (RatFunc k) := by
   sorry
 
 /-- The j-map `256 I³/Δ` of a quartic family over `k[t]`. -/
@@ -170,88 +172,71 @@ theorem natDegree_invariants_le {k : Type*} [Field k] (g : BinaryQuartic k[X]) (
   sorry
 
 /-- **The j-map degree formula** (README §5.4). -/
-theorem ratFuncDegree_jMap {k : Type*} [Field k] (h2 : (2 : k) ≠ 0) (h3 : (3 : k) ≠ 0)
+theorem ratFuncMapDegree_jMap {k : Type*} [Field k] (h2 : (2 : k) ≠ 0) (h3 : (3 : k) ≠ 0)
     (g : BinaryQuartic k[X]) (hΔ : disc g ≠ 0) :
-    ratFuncDegree (jMap g) = max (3 * (invI g).natDegree) (disc g).natDegree -
+    ratFuncMapDegree (jMap g) = max (3 * (invI g).natDegree) (disc g).natDegree -
       (EuclideanDomain.gcd (invI g ^ 3) (disc g)).natDegree := by
   sorry
 
 /-- **Bézout certificate for the degree of a rational function** (README §5.5). -/
-theorem ratFuncDegree_div_of_certificate {k : Type*} [Field k] {N D G N₁ D₁ A B : k[X]}
+theorem ratFuncMapDegree_div_of_certificate {k : Type*} [Field k] {N D G N₁ D₁ A B : k[X]}
     (hD : D ≠ 0) (hN : N = G * N₁) (hD' : D = G * D₁) (hAB : A * N₁ + B * D₁ = 1) :
-    ratFuncDegree (algebraMap k[X] (RatFunc k) N / algebraMap k[X] (RatFunc k) D) =
+    ratFuncMapDegree (algebraMap k[X] (RatFunc k) N / algebraMap k[X] (RatFunc k) D) =
       max N₁.natDegree D₁.natDegree := by
   sorry
 
 /-- **Degrees can only drop under specialization** (README §5.6). -/
-theorem ratFuncDegree_map_le {R k : Type*} [CommRing R] [IsDomain R] [Field k]
+theorem ratFuncMapDegree_map_le {R k : Type*} [CommRing R] [IsDomain R] [Field k]
     (φ : R →+* k) {N D N₀ D₀ : R[X]} (hrep : N * D₀ = N₀ * D)
     (hD : D.map φ ≠ 0) (hD₀ : D₀.map φ ≠ 0) :
-    ratFuncDegree (algebraMap k[X] (RatFunc k) (N.map φ) /
+    ratFuncMapDegree (algebraMap k[X] (RatFunc k) (N.map φ) /
         algebraMap k[X] (RatFunc k) (D.map φ)) ≤ max N₀.natDegree D₀.natDegree := by
   sorry
 
-/-! ## Layer 6: Weierstrass data of index `N` -/
+/-! ## Layer 6: the Jacobian fibration of a quartic family -/
 
-/-- Short Weierstrass data of index `N` over `ℙ¹_k`: sections of `O(4N)` and `O(6N)` (README
-convention 12). -/
-structure WeierstrassData (k : Type*) [Field k] (N : ℕ) where
-  /-- The coefficient `A`, a section of `O(4N)`. -/
-  A : k[X]
-  /-- The coefficient `B`, a section of `O(6N)`. -/
-  B : k[X]
-  natDegree_A_le : A.natDegree ≤ 4 * N
-  natDegree_B_le : B.natDegree ≤ 6 * N
+/-- A Weierstrass equation over `k[t]` has weight at most `d` when `deg aᵢ ≤ i·d`. This mirrors
+EllipticSurfacesAndUniruledness' `HasWeightAtMost` (its §3.2). -/
+def HasWeightAtMost {k : Type*} [Field k] (W : WeierstrassCurve k[X]) (d : ℕ) : Prop :=
+  W.a₁.natDegree ≤ d ∧ W.a₂.natDegree ≤ 2 * d ∧ W.a₃.natDegree ≤ 3 * d ∧
+    W.a₄.natDegree ≤ 4 * d ∧ W.a₆.natDegree ≤ 6 * d
 
-namespace WeierstrassData
+/-- Minimality of short Weierstrass data `(A, B)` of weight `d` on `ℙ¹` (EllipticSurfacesAndUniruledness
+Convention 9): nonzero discriminant, not both `p⁴ ∣ A` and `p⁶ ∣ B` at any monic irreducible `p`, and
+the same for the chart at infinity `(s^{4d}A(1/s), s^{6d}B(1/s))` at `s`. -/
+structure IsMinimalShortData {k : Type*} [Field k] (A B : k[X]) (d : ℕ) : Prop where
+  natDegree_A_le : A.natDegree ≤ 4 * d
+  natDegree_B_le : B.natDegree ≤ 6 * d
+  disc_ne_zero : 4 * A ^ 3 + 27 * B ^ 2 ≠ 0
+  minimal_finite : ∀ p : k[X], p.Monic → Irreducible p → ¬(p ^ 4 ∣ A ∧ p ^ 6 ∣ B)
+  minimal_infinity : ¬(X ^ 4 ∣ A.reflect (4 * d) ∧ X ^ 6 ∣ B.reflect (6 * d))
 
-variable {k : Type*} [Field k] {N : ℕ}
-
-/-- The discriminant `−16(4A³ + 27B²)`, a section of `O(12N)`. -/
-def disc (W : WeierstrassData k N) : k[X] := -16 * (4 * W.A ^ 3 + 27 * W.B ^ 2)
-
-/-- The chart at infinity `(s^{4N} A(1/s), s^{6N} B(1/s))`. -/
-def chartInfinity (W : WeierstrassData k N) : WeierstrassData k N where
-  A := W.A.reflect (4 * N)
-  B := W.B.reflect (6 * N)
-  natDegree_A_le := sorry
-  natDegree_B_le := sorry
-
-/-- Minimality at the monic irreducible `p`: not both `p⁴ ∣ A` and `p⁶ ∣ B`. -/
-def IsMinimalAt (W : WeierstrassData k N) (p : k[X]) : Prop :=
-  ¬(p ^ 4 ∣ W.A ∧ p ^ 6 ∣ W.B)
-
-/-- Minimality at infinity: minimality of the chart at infinity at `s`, that is, not both
-`deg A ≤ 4N − 4` and `deg B ≤ 6N − 6`. -/
-def IsMinimalAtInfinity (W : WeierstrassData k N) : Prop :=
-  W.chartInfinity.IsMinimalAt X
-
-/-- Global minimality. -/
-structure IsMinimal (W : WeierstrassData k N) : Prop where
-  disc_ne_zero : W.disc ≠ 0
-  isMinimalAt : ∀ p : k[X], p.Monic → Irreducible p → W.IsMinimalAt p
-  isMinimalAtInfinity : W.IsMinimalAtInfinity
-
-/-- **Discriminant degree** (README §6.3): with `v_∞(D) = 12N − deg D`, the orders of the
-discriminant over `k̄` add up to `12N`. -/
-theorem card_roots_disc_add (h2 : (2 : k) ≠ 0) (h3 : (3 : k) ≠ 0) [IsAlgClosed k]
-    (W : WeierstrassData k N) (hW : W.IsMinimal) :
-    Multiset.card W.disc.roots + (12 * N - W.disc.natDegree) = 12 * N := by
+/-- **Weight bound for the Jacobian of a quartic family** (README §6.2). -/
+theorem hasWeightAtMost_curveIJ {k : Type*} [Field k] (g : BinaryQuartic k[X]) (α β : ℕ)
+    (hg : ∀ i : Fin 5, (g i).natDegree ≤ α + β * i) :
+    HasWeightAtMost (curveIJ (invI g) (invJ g)) ((α + 2 * β + 1) / 2) := by
   sorry
 
-end WeierstrassData
-
-/-- **Minimal data for the Jacobian of a quartic family** (README §§6.2, 6.4): the generic
-Jacobian `E_{I(t),J(t)}` over `k(t)` is represented by minimal Weierstrass data of some index,
-unique up to `(A, B) ↦ (λ⁴A, λ⁶B)`, and of index at most `⌈(α + 2β)/2⌉` under the bounds of
-§5.1. -/
-theorem exists_minimal_weierstrassData {k : Type*} [Field k] (h2 : (2 : k) ≠ 0) (h3 : (3 : k) ≠ 0)
+/-- **Minimal data for the Jacobian of a quartic family** (README §§6.1–6.2): the generic Jacobian
+`E_{I(t),J(t)}` over `k(t)` is represented by minimal short Weierstrass data of some weight `d`,
+at most `⌈(α + 2β)/2⌉` under the bounds of §5.1. -/
+theorem exists_isMinimalShortData {k : Type*} [Field k] (h2 : (2 : k) ≠ 0) (h3 : (3 : k) ≠ 0)
     (g : BinaryQuartic k[X]) (hΔ : disc g ≠ 0) (α β : ℕ)
     (hg : ∀ i : Fin 5, (g i).natDegree ≤ α + β * i) :
-    ∃ N : ℕ, ∃ W : WeierstrassData k N, W.IsMinimal ∧ N ≤ (α + 2 * β + 1) / 2 ∧
+    ∃ (d : ℕ) (A B : k[X]), IsMinimalShortData A B d ∧ d ≤ (α + 2 * β + 1) / 2 ∧
       ∃ u : RatFunc k, u ≠ 0 ∧
-        algebraMap k[X] (RatFunc k) W.A = u ^ 4 * algebraMap k[X] (RatFunc k) (-27 * invI g) ∧
-        algebraMap k[X] (RatFunc k) W.B = u ^ 6 * algebraMap k[X] (RatFunc k) (-27 * invJ g) := by
+        algebraMap k[X] (RatFunc k) A = u ^ 4 * algebraMap k[X] (RatFunc k) (-27 * invI g) ∧
+        algebraMap k[X] (RatFunc k) B = u ^ 6 * algebraMap k[X] (RatFunc k) (-27 * invJ g) := by
+  sorry
+
+/-- **Uniqueness of minimal data** (README §6.1): two minimal short data representing isomorphic
+curves over `k(t)` have the same weight and differ by `(λ⁴, λ⁶)` with `λ ∈ kˣ`. -/
+theorem isMinimalShortData_unique {k : Type*} [Field k] (h2 : (2 : k) ≠ 0) (h3 : (3 : k) ≠ 0)
+    {A B A' B' : k[X]} {d d' : ℕ} (h : IsMinimalShortData A B d) (h' : IsMinimalShortData A' B' d')
+    {u : RatFunc k} (hu : u ≠ 0)
+    (hA : algebraMap k[X] (RatFunc k) A' = u ^ 4 * algebraMap k[X] (RatFunc k) A)
+    (hB : algebraMap k[X] (RatFunc k) B' = u ^ 6 * algebraMap k[X] (RatFunc k) B) :
+    d = d' ∧ ∃ c : k, c ≠ 0 ∧ A' = Polynomial.C (c ^ 4) * A ∧ B' = Polynomial.C (c ^ 6) * B := by
   sorry
 
 end TauCetiRoadmap.GenusOneCurvesAndJacobians

@@ -29,9 +29,10 @@ invariants, is proved for plane cubics and for intersections of two quadrics in 
 The third headline concerns families. A binary quartic with coefficients in `k[t]` and nonzero
 discriminant defines a genus-one fibration over `ℙ¹_k`. Its j-map is the rational function
 `j(t) = 256 I(t)³/Δ(t)`, and its degree as a map `ℙ¹ → ℙ¹` is
-`max(3 deg I, deg Δ) − deg gcd(I³, Δ)`. The Jacobian fibration is the minimal Weierstrass model of
-`Y² = X³ − 27 I(t) X − 27 J(t)` over `ℙ¹`, of some index N, and its discriminant has total degree
-`12N = 12χ`. The roadmap makes these degrees computable: isobaric degree bounds for I, J and Δ, Bézout
+`max(3 deg I, deg Δ) − deg gcd(I³, Δ)`. The Jacobian fibration is the Jacobian elliptic surface of the
+minimal Weierstrass data of `Y² = X³ − 27 I(t) X − 27 J(t)` over `ℙ¹`; the roadmap computes their
+weight d, which is `χ` of the fibration, and bounds it by the degrees of the coefficients of g. The
+roadmap makes these degrees computable: isobaric degree bounds for I, J and Δ, Bézout
 certificates for the degree of a given j-map, and a specialization inequality that turns a
 computation over a finite field into a lower bound for the degree over a function field.
 
@@ -41,14 +42,15 @@ invariants and the orbit parametrization of `E(K)/2E(K)`. HyperellipticCurves La
 double-cover model in `ℙ(1, 2, 1)` (its `Model K 1`). SchemeAndStackFoundations §3.6 supplies the
 Jacobian `Pic⁰` of a curve without a rational point, into which the headline isomorphism maps.
 NeronModelsAndSemistableAbelianVarietiesPartII Layers 2 and 4 supply genus-one fibrations and their
-minimal regular Jacobian models, and the sibling EllipticSurfaceClassification roadmap supplies
-`χ(O_S)` of the resulting surfaces and consumes the j-map and index computed here.
+minimal regular Jacobian models. The sibling EllipticSurfacesAndUniruledness roadmap (open PR
+https://github.com/TauCetiProject/TauCetiRoadmap/pull/3789) supplies Weierstrass data on `ℙ¹`, Jacobian
+elliptic surfaces and their invariants, and consumes the j-map of a quartic family and its degree.
 
 Guide to the layers. Layer 0 fixes the elliptic curve `E_{I,J}` and its invariants. Layer 1 builds
 the curve `C_g`, its isomorphisms and its invariant differential. Layer 2 proves Weil's theorem by
 Fisher's twisting argument. Layer 3 builds the 2-covering map. Layer 4 treats plane cubics and
 quadric intersections. Layer 5 studies quartic families over `k[t]` and the degrees of their j-maps.
-Layer 6 builds the Jacobian fibration as minimal Weierstrass data over `ℙ¹`.
+Layer 6 computes the minimal Weierstrass data of the Jacobian fibration of a quartic family.
 
 ## Conventions
 
@@ -73,7 +75,8 @@ Layer 6 builds the Jacobian fibration as minimal Weierstrass data over `ℙ¹`.
 5. **The Jacobian curve.** `E_{I,J}` is Mathlib's `WeierstrassCurve` with
    `(a₁, a₂, a₃, a₄, a₆) = (0, 0, 0, −27I, −27J)`, which is Tau Ceti's `WeierstrassCurve.shortCurve
    (−27 * I) (−27 * J)` and ArithmeticStatisticsPartII's `BinaryQuartic.curveIJ I J`. It is not
-   Bhargava–Shankar's `y² = x³ − (I/3)x − J/27`, which is isomorphic to it by `(x, y) ↦ (x/9, y/27)`.
+   Bhargava–Shankar's `y² = x³ − (I/3)x − J/27` ([BS], Theorem 3.2, p. 23), which is isomorphic to it by
+   `(x, y) ↦ (x/9, y/27)`.
    Its invariant differential is `ω_E = dX/(2Y)` (Tau Ceti `WeierstrassCurve.Affine.invariantDifferential`).
 6. **The curve of a quartic.** `C_g` is the closed subscheme `z² = g(x, y)` of `ℙ(1, 1, 2)_K`, with x, y
    of weight 1 and z of weight 2. It is HyperellipticCurves' weighted-projective model of
@@ -82,7 +85,7 @@ Layer 6 builds the Jacobian fibration as minimal Weierstrass data over `ℙ¹`.
    up to `(x, y, z) ~ (λx, λy, λ²z)`.
 7. **Invariant differential of `C_g`.** `ω_g = (y dx − x dy)/z`; on the chart `y = 1` it is `dX/z` with
    `X = x/y`. This is twice Fisher's degree-two differential `z² d(x/z)/(2y)` in his letters
-   ([1], §5.4).
+   ([Fi], §5.4).
 8. **The covering map.** `π_g(x : y : z) = (3 g₄(x, y)/(4z²), 27 g₆(x, y)/(8z³))` on `z ≠ 0`, extended
    by `π_g = O` on `z = 0`.
 9. **Isomorphism of short curves.** For `u ∈ K^×`, `β_u : E_{u⁴I, u⁶J} → E_{I,J}` is
@@ -93,17 +96,18 @@ Layer 6 builds the Jacobian fibration as minimal Weierstrass data over `ℙ¹`.
     `c₄ = −48A`, `c₆ = −864B` on the Weierstrass cubic `y²z − x³ − Axz² − Bz³`). A quadric
     intersection is an ordered pair `(Q₁, Q₂)` of quaternary quadratic forms; its pencil quartic is
     `F_Q(λ, μ) = det(λ A₁ + μ A₂)`, where `A_i` is the matrix of second partial derivatives of `Q_i`
-    (Cremona–Fisher–Stoll, [2], Definition 2.4). The Jacobian of a degree-n model with invariants
-    `c₄`, `c₆` is `E_Φ : Y² = X³ − 27c₄X − 54c₆` ([2], Theorem 2.8(iii)); for binary quartics
-    `c₄ = 2⁴ I`, `c₆ = 2⁵ J` in [2] and `E_Φ ≅ E_{I,J}` by `β_2`.
+    (Cremona–Fisher–Stoll, [CFS], Definition 2.4). The Jacobian of a degree-n model with invariants
+    `c₄`, `c₆` is `E_Φ : Y² = X³ − 27c₄X − 54c₆` ([CFS], Theorem 2.8(iii)); for binary quartics
+    `c₄ = 2⁴ I`, `c₆ = 2⁵ J` in [CFS] and `E_Φ ≅ E_{I,J}` by `β_2`.
 11. **Degree of a rational function.** For `f ∈ k(t)` (Mathlib's `RatFunc k`), `deg f` is
-    `max (f.num.natDegree) (f.denom.natDegree)`, which equals `[k(t) : k(f)]` for nonconstant f
-    (Mathlib's `RatFunc.finrank_eq_max_natDegree`) and is the degree of the induced morphism
-    `ℙ¹ → ℙ¹`. A constant has degree 0.
-12. **Weierstrass data of index N.** For `N ≥ 0`, Weierstrass data of index N over `ℙ¹_k` is a pair
-    `(A, B)` of polynomials in `k[t]` with `deg A ≤ 4N` and `deg B ≤ 6N`, read as sections of
-    `O(4N)` and `O(6N)`. Its discriminant `D = −16(4A³ + 27B²)` is a section of `O(12N)`. Order at
-    infinity is `v_∞(P) = w − deg P` for a section P of weight w (and `v_∞(0) = ∞`).
+    EllipticSurfacesAndUniruledness' `ratFuncMapDegree f = max (f.num.natDegree) (f.denom.natDegree)`
+    (its Convention 10), which equals `[k(t) : k(f)]` for nonconstant f (Mathlib's
+    `RatFunc.finrank_eq_max_natDegree`) and is the degree of the induced morphism `ℙ¹ → ℙ¹`. A
+    constant has degree 0.
+12. **Weierstrass data on `ℙ¹`.** Weierstrass data of weight d on `ℙ¹_k` (fundamental line bundle
+    `O(d)`), their chart at `s = 1/t` and their minimality are those of EllipticSurfacesAndUniruledness
+    Convention 9 and §3.2 (`HasWeightAtMost`); in characteristic not 2 or 3 they are short,
+    `(A, B)` with `deg A ≤ 4d`, `deg B ≤ 6d`. For a section P of `O(w)`, `v_∞(P) = w − deg P`.
 
 ## Layer 0: the Jacobian curve and its invariants
 
@@ -132,7 +136,7 @@ use `27Δ(g) = 4I³ − J²` from ArithmeticStatisticsPartI §0.3.
 `WeierstrassCurve.j`, `WeierstrassCurve.IsShortNF`; Tau Ceti `WeierstrassCurve.shortCurve`;
 ArithmeticStatisticsPartI, binary quartic invariants (§0.3).
 
-([6], III.1, pp. 42–45.)
+([Si], III.1, pp. 42–45.)
 
 **Checks.**
 
@@ -165,7 +169,7 @@ remark in `ShortWeierstrass.lean`).
 *Needs:* §0.1; Mathlib `WeierstrassCurve.VariableChange`, `WeierstrassCurve.variableChange_j`;
 Tau Ceti `WeierstrassCurve.smul_shortCurve`; EllipticCurves Layer 5 (twists).
 
-([6], III.1, Proposition 1.3 and Table 3.1, pp. 45–47; X.5, pp. 342–345.)
+([Si], III.1, Proposition 1.3 and Table 3.1, pp. 45–47; X.5, pp. 342–345.)
 
 **Checks.**
 
@@ -199,7 +203,7 @@ morphism `x : C_g → ℙ¹_K`, `(x : y : z) ↦ (x : y)`. Prove:
 invariants (§0.3) and quartic discriminant is the polynomial discriminant (§0.3); Tau Ceti
 `TauCeti.genus_eq_of_sq_eq`, `TauCeti.genus`.
 
-([1], §3 and §5.4; [2], Definition 2.2 and Theorem 2.8(ii), pp. 4–6.)
+([Fi], §3 and §5.4; [CFS], Definition 2.2 and Theorem 2.8(ii), pp. 4–6.)
 
 **Checks.**
 
@@ -231,7 +235,7 @@ unchanged.
 *Needs:* §1.1; ArithmeticStatisticsPartII, pgl2 orbits and stabilizers of binary quartic forms
 (§1.5) and covariants of a binary quartic (§1.5); §0.2.
 
-([1], Proposition 5.19, p. 22; [4], Lemma 5, p. 4.)
+([Fi], Proposition 5.19, p. 22; [CF], Lemma 5, p. 4.)
 
 **Checks.**
 
@@ -259,7 +263,7 @@ zeros spans.
 *Needs:* §1.1; Mathlib `KaehlerDifferential`; AlgebraicCurves §§9.1–9.3 (Kähler differentials of a
 function field and divisors of differentials); JacobianChallenge Layer B (genus as `h⁰(Ω¹)`).
 
-([1], Lemma 5.21, p. 24.)
+([Fi], Lemma 5.21, p. 24.)
 
 **Checks.**
 
@@ -284,7 +288,7 @@ model, which scale `ω_E` by `u⁻¹`, so `u = 1`.
 `WeierstrassCurve.toEllipticCurveGeom`; EllipticCurves Layer 0.5 (translations) and Layer 5
 (automorphism groups of `(E, O)`).
 
-([1], Lemma 2.4, p. 4.)
+([Fi], Lemma 2.4, p. 4.)
 
 **Checks.**
 
@@ -325,7 +329,7 @@ isomorphism. A K-point Q gives `P_σ = σ(ψ(Q)) − ψ(Q)`, a coboundary.
 `WeierstrassCurve.pointAddEquivPicZero`, `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.degreeOneEquivPicZero`;
 EllipticCurves Layer 7 (`WC(E/K)`).
 
-([1], Lemma 2.5, pp. 4–5; [6], X.3, Theorem 3.6, pp. 321–323.)
+([Fi], Lemma 2.5, pp. 4–5; [Si], X.3, Theorem 3.6, pp. 321–323.)
 
 **Checks.**
 
@@ -355,7 +359,7 @@ equation (a polynomial identity over `ℤ[1/6][I, J, u, v]`).
 point (§1.6); Mathlib `WeierstrassCurve.Affine.slope`, `WeierstrassCurve.Affine.addX`,
 `WeierstrassCurve.Affine.addY`.
 
-([1], Proposition 2.3 and §6, pp. 4, 25; [3]; [9], §8.)
+([Fi], Proposition 2.3 and §6, pp. 4, 25; [AKM]; [Ca], §8.)
 
 **Checks.**
 
@@ -386,7 +390,7 @@ them to O, and `ψ_r` maps them into `E[2]`, injectively.
 *Needs:* §§1.2, 2.1, 2.3; ArithmeticStatisticsPartII, linear factor forms (§1.5); Tau Ceti
 `TauCeti.Isogeny.pullbackDifferential_mulByIntIsogeny_invariantDifferential`.
 
-([1], Proposition 2.3, p. 4; [3].)
+([Fi], Proposition 2.3, p. 4; [AKM].)
 
 **Checks.**
 
@@ -410,7 +414,7 @@ satisfies `π_g = [2]σ(ψ_r)`). K-solubility of g is `C_g(K) ≠ ∅` by §1.1.
 
 *Needs:* §§1.1–1.3, 2.2, 2.4; ArithmeticStatisticsPartII, soluble binary quartic forms (§1.5).
 
-([5]; [1], Proposition 2.3, p. 4; [2], Theorem 2.8(iii), p. 6; [3].)
+([We]; [Fi], Proposition 2.3, p. 4; [CFS], Theorem 2.8(iii), p. 6; [AKM].)
 
 **Checks.**
 
@@ -449,7 +453,7 @@ since `g₆ ≠ 0` at the zeros of g. The degree and the differential follow fro
 syzygy of binary quartic covariants (§1.5); Tau Ceti `WeierstrassCurve.projModel`,
 `WeierstrassCurve.projModelPoint`.
 
-([3]; [1], §1, p. 2; [8], Section 1, p. 2.)
+([AKM]; [CF], Section 1, p. 2.)
 
 **Checks.**
 
@@ -478,7 +482,7 @@ soluble g is `PGL₂(K)`-equivalent to some `q(P)`, ArithmeticStatisticsPartII �
 (§1.6), cubic invariant of the quartic of a point (§1.6); Tau Ceti `WeierstrassCurve.Affine.μ` and
 `ker_μ_eq` (in `TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil`).
 
-([4], Theorem 13, p. 10; [3].)
+([CF], Theorem 13, p. 10; [AKM].)
 
 **Checks.**
 
@@ -499,15 +503,15 @@ one (Tau Ceti `TauCeti.genus_eq_of_isHomogeneous`), `ω_U` spans `H⁰(C_U, Ω¹
 isomorphism `C_{U∘M} → C_U`, `p ↦ Mp`, pulls `ω_U` back to `det(M) ω_{U∘M}`, where
 `(U∘M)(v) = U(Mv)` on column vectors.
 
-For the proof, the smoothness criterion is [2], Theorem 2.8(ii). The transformation law is the
+For the proof, the smoothness criterion is [CFS], Theorem 2.8(ii). The transformation law is the
 residue description of `ω_U`: it holds for diagonal matrices and transvections by direct computation,
-which generate `GL₃(K)` ([1], Proposition 5.19). The relation with ArithmeticStatisticsPartII's
+which generate `GL₃(K)` ([Fi], Proposition 5.19). The relation with ArithmeticStatisticsPartII's
 `U(Mᵀ(x, y, z))` substitution is `M ↦ Mᵀ`, with the same determinant.
 
 *Needs:* ArithmeticStatisticsPartII, ternary cubic forms and their invariants (§1.7) and invariance
 of ternary cubic invariants (§1.7); AlgebraicCurves §10.5; Tau Ceti `TauCeti.genus_eq_of_isHomogeneous`.
 
-([2], Definition 2.3 and Theorem 2.8, pp. 5–6; [1], §5.4, pp. 22–24.)
+([CFS], Definition 2.3 and Theorem 2.8, pp. 5–6; [Fi], §5.4, pp. 22–24.)
 
 **Checks.**
 
@@ -534,7 +538,7 @@ so §2.2 applies with `ω_C = ω_U/6`.
 *Needs:* §§2.2, 2.4, 4.1; ArithmeticStatisticsPartII, projection of a plane cubic from a rational
 point (§1.7).
 
-([2], Theorem 2.8(iii), p. 6; [1], Proposition 2.3, p. 4, Proposition 5.23, p. 24; [3].)
+([CFS], Theorem 2.8(iii), p. 6; [Fi], Proposition 2.3, p. 4, Proposition 5.23, p. 24; [AKM].)
 
 **Checks.**
 
@@ -547,7 +551,7 @@ point (§1.7).
 
 For a quadric intersection `Q = (Q₁, Q₂)` over K (convention 10), `C_Q ⊂ ℙ³_K` is the common zero
 scheme. Cremona–Fisher–Stoll's discriminant of Q is `2⁻⁸ Δ(F_Q)` in the present normalization, an
-integral polynomial in the coefficients ([2], Definition 2.4). Define, for an even permutation `(i, j, k, l)` of `(1, 2, 3, 4)`,
+integral polynomial in the coefficients ([CFS], Definition 2.4). Define, for an even permutation `(i, j, k, l)` of `(1, 2, 3, 4)`,
 
 `ω_Q = (x_j dx_i − x_i dx_j) / det(∂(Q₁, Q₂)/∂(x_k, x_l))`,
 
@@ -556,14 +560,14 @@ the group `GL₂(K) × GL₄(K)` acts by `(Q₁, Q₂) ↦ (m₁₁Q₁ + m₁�
 it `F_Q` changes by `det(N)²` and the substitution of m, so `I(F_Q)`, `J(F_Q)` have weights 4 and 6
 in `det(m) det(N)`; and the induced isomorphism of curves pulls `ω_Q` back to `det(m) det(N) ω_{Q'}`.
 
-For the proof, the smoothness criterion is [2], Theorem 2.8(ii). The pencil transformation multiplies
-the Jacobian minor by `det m`. The `GL₄` law is the identity `N^* ω_Q = det(N) ω_{Q∘N}` ([1],
+For the proof, the smoothness criterion is [CFS], Theorem 2.8(ii). The pencil transformation multiplies
+the Jacobian minor by `det m`. The `GL₄` law is the identity `N^* ω_Q = det(N) ω_{Q∘N}` ([Fi],
 Proposition 5.19), checked on generators.
 
 *Needs:* §1.1; Mathlib `Matrix.det`, `QuadraticForm`; SchemeAndStackFoundations §3.2 (genus one
 curves).
 
-([2], Definition 2.4, pp. 5–6; [1], §5.4, pp. 22–24.)
+([CFS], Definition 2.4, pp. 5–6; [Fi], §5.4, pp. 22–24.)
 
 **Checks.**
 
@@ -594,7 +598,7 @@ laws of §4.3 and §0.2 (with `u = det(m) det(N)`) preserve the constant `1/6`. 
 
 *Needs:* §§0.2, 2.2, 2.4, 4.3; Mathlib `QuadraticForm.Anisotropic`, `QuadraticMap.not_anisotropic_iff_exists`.
 
-([2], Definition 2.4 and Theorem 2.8(iii), pp. 5–6; [1], Proposition 2.3, p. 4; [3].)
+([CFS], Definition 2.4 and Theorem 2.8(iii), pp. 5–6; [Fi], Proposition 2.3, p. 4; [AKM].)
 
 **Checks.**
 
@@ -606,16 +610,16 @@ laws of §4.3 and §0.2 (with `u = det(m) det(N)`) preserve the constant `1/6`. 
 
 ### 4.5 Comparisons between the models
 
-The Weierstrass curve of `y² = x³ + Ax + B` gives a model in each degree ([1], §6): the binary
+The Weierstrass curve of `y² = x³ + Ax + B` gives a model in each degree ([Fi], §6): the binary
 quartic `4(x³z + Axz³ + Bz⁴)` (the projection of §4.2), the Weierstrass cubic
 `y²z − x³ − Axz² − Bz³`, and the pair `(x₁x₄ − x₂², x₃² − x₂x₄ − Ax₁x₂ − Bx₁²)`. The Jacobians computed in §§2.5, 4.2, 4.4 agree with `E_{A,B}` under
 the scalings of §0.2. The projection of §4.2 and the embedding of §4.4 commute with the Jacobian
 isomorphisms: for U with `b = 0`, `jacobian C_U ≅ jacobian C_{F_U}` is induced by the projection, and
 for a quartic h, `jacobian C_h ≅ jacobian C_{Q^h}` is induced by the embedding.
 
-*Needs:* §§2.5, 4.2, 4.4; [1], §6.
+*Needs:* §§2.5, 4.2, 4.4; [Fi], §6.
 
-([1], §6, pp. 25–26; [2], Lemma 3.11, pp. 13–14.)
+([Fi], §6, pp. 25–26; [CFS], Lemma 3.11, pp. 13–14.)
 
 **Checks.**
 
@@ -701,7 +705,7 @@ degree is that degree minus the degree of their gcd.
 
 *Needs:* §§5.1–5.3.
 
-([7], Lecture III; [6], III.1.)
+([Mi], Lecture III; [Si], III.1.)
 
 **Checks.**
 
@@ -750,127 +754,110 @@ For the proof, `N D₀ = N₀ D` in `R[t]`; applying φ gives `φ(N)/φ(D) = φ(
   `j_g = 256s⁶/(t(4s³ − 27t))` has degree 2 over `ℚ(s)`; under `s ↦ 0` it becomes `0`, of degree 0. Degrees
   drop under specialization, never rise.
 
-## Layer 6: Jacobian fibrations over `ℙ¹`
+## Layer 6: the Jacobian fibration of a quartic family
 
-### 6.1 Weierstrass data of index N
+Weierstrass data on `ℙ¹` with fundamental line bundle `O(d)`, the Weierstrass model, the
+correspondence with Jacobian elliptic surfaces, `χ(O_S) = d`, the discriminant count and the bound
+`deg j ≤ 12d` are EllipticSurfacesAndUniruledness §§3.1–3.6. This layer computes those data for the
+Jacobian of a quartic family and identifies the resulting surface with the Jacobian fibration of the
+genus-one fibration of g.
 
-Define `WeierstrassData k N` (convention 12) with its discriminant, its j-invariant
-`1728·4A³/(4A³ + 27B²) ∈ k(t)`, its generic curve `Y² = X³ + AX + B` over `k(t)` (Tau Ceti
-`WeierstrassCurve.shortCurve`), and its chart at infinity `(A', B') = (s^{4N}A(1/s), s^{6N}B(1/s))`
-(Mathlib `Polynomial.reflect`), which is again Weierstrass data of index N, with discriminant the
-weight-12N reflection of D. Define the Weierstrass surface `W(A, B) → ℙ¹_k` by gluing
-`Y² = X³ + A(t)X + B(t)` in `ℙ²_{k[t]}` and `Y'² = X'³ + A'(s)X' + B'(s)` in `ℙ²_{k[s]}` along
-`s = 1/t`, `X' = s^{2N}X`, `Y' = s^{3N}Y`, with the zero section `O`.
+### 6.1 Minimal Weierstrass data of a short curve over `k(t)`
 
-This extends NeronModelsAndSemistableAbelianVarietiesPartII §§4.10 and 4.14, which treat `N = 1`
-with long Weierstrass data, to every index in short form (characteristic not 2 or 3).
+Let `char k ≠ 2, 3` and E an elliptic curve `Y² = X³ + AX + B` over `k(t)`. There are polynomials
+`A₀, B₀ ∈ k[t]` and `u ∈ k(t)^×` with `(A₀, B₀) = (u⁴A, u⁶B)` such that `(A₀, B₀)`, read with weight
+`d(E) := max(⌈deg A₀/4⌉, ⌈deg B₀/6⌉)`, are minimal Weierstrass data on `ℙ¹` in the sense of
+EllipticSurfacesAndUniruledness Convention 9: for every monic irreducible p, not (`p⁴ ∣ A₀` and
+`p⁶ ∣ B₀`), and at `s = 1/t`, not (`s⁴ ∣ s^{4d}A₀(1/s)` and `s⁶ ∣ s^{6d}B₀(1/s)`). The pair is unique up
+to `(A₀, B₀) ↦ (λ⁴A₀, λ⁶B₀)` with `λ ∈ k^×`, and `d(E)` depends only on the `k(t)`-isomorphism class of
+E. Minimality at p agrees with Mathlib's `WeierstrassCurve.IsMinimal` over the localization of `k[t]`
+at p, and minimality at infinity with `IsMinimal` over the localization of `k[s]` at `(s)` applied to
+the reflected chart.
 
-The required API is:
+The procedure is explicit: clear denominators by `u = c` with `c ∈ k[t]` (`(c⁴A, c⁶B)` integral), then
+for each monic irreducible p with `p⁴ ∣ A₀` and `p⁶ ∣ B₀` replace `(A₀, B₀)` by `(A₀/p⁴, B₀/p⁶)`; this
+terminates because `deg(4A₀³ + 27B₀²)` drops by 12 deg p. Then d is the least weight containing
+`(A₀, B₀)`, and minimality at infinity holds because a non-minimal chart at infinity would allow the
+weight `d − 1`.
 
-- The reflection chart and its involutivity under the degree bounds; discriminant reflection.
-- The scaling action of `(λ, u) ∈ k^× × k^×` and of `PGL₂(k)` on the base (a Möbius change
-  `t ↦ (pt + q)/(rt + s)` acts on data of index N by `A ↦ (rt + s)^{4N}A(·)`, `B ↦ (rt + s)^{6N}B(·)`).
-- `W(A, B)` as a k-scheme, projective and flat over `ℙ¹_k`, with fibres the plane cubics of the two
-  charts.
+*Needs:* EllipticSurfacesAndUniruledness §3.2 (Weierstrass data on `ℙ¹`, short form, `HasWeightAtMost`)
+and Convention 9 (minimality); Mathlib `WeierstrassCurve.IsMinimal`, `Localization.AtPrime`,
+`Polynomial.reflect`; Tau Ceti `WeierstrassCurve.exists_smul_eq_minimal`; §0.2.
 
-*Needs:* NeronModelsAndSemistableAbelianVarietiesPartII §4.10 (`BoundedWeierstrass`, reversal
-charts) and §4.14; Tau Ceti `WeierstrassCurve.shortCurve`, `WeierstrassCurve.projModel`; Mathlib
-`Polynomial.reflect`; AlgebraicModuliForArithmeticGeometry §1.1 (relative Proj).
-
-([7], Lecture II; [10], §6.)
-
-**Checks.**
-
-- Index 0: `A, B` constants and `W = E × ℙ¹`.
-- `(A, B) = (t, 0)` of index 1 has chart `(s³, 0)` at infinity; `(t⁵, 0)` is not of index 1.
-- The wrong twist `X' = s^{−2N}X` makes the chart coefficients non-polynomial.
-
-### 6.2 Minimality
-
-Weierstrass data `(A, B)` of index N is minimal at a monic irreducible `p ∈ k[t]` if not
-(`p⁴ ∣ A` and `p⁶ ∣ B`), and minimal at infinity if not (`deg A ≤ 4N − 4` and `deg B ≤ 6N − 6`); it is
-minimal if it is minimal everywhere and `D ≠ 0`. Prove: minimality at p is Mathlib's
-`WeierstrassCurve.IsMinimal` for the localization of `k[t]` at p, and at infinity for the localization
-of `k[s]` at `(s)` applied to the reflected chart. Every elliptic curve `E/k(t)` in short form has
-minimal Weierstrass data of some index `N(E) ≥ 0` representing it, unique up to `(A, B) ↦ (λ⁴A, λ⁶B)`
-with `λ ∈ k^×`; `N(E)` depends only on the `k(t)`-isomorphism class of E.
-
-For the proof, `k[t]` is a principal ideal domain, so a global minimal short model over `k[t]` exists
-by clearing `p⁴, p⁶` (characteristic not 2, 3), unique up to units `λ ∈ k^×`; then N is the least
-integer with `deg A ≤ 4N`, `deg B ≤ 6N`, and minimality at infinity holds for that N by minimality of
-N. Mathlib's `IsMinimal` is the valuation of Δ being minimal among integral models; in residue
-characteristic not 2, 3 this is the `(4, 6)` criterion.
-
-*Needs:* §6.1; Mathlib `WeierstrassCurve.IsMinimal`, `Localization.AtPrime`; Tau Ceti
-`WeierstrassCurve.exists_smul_eq_minimal` (in `TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Basic`);
-EllipticCurves Layer 4 (minimal models over a DVR).
-
-([7], Lecture III; [6], VII.1, Remark 1.1, p. 186.)
+([Mi], Lecture III; [Si], VII.1, Remark 1.1, p. 186.)
 
 **Checks.**
 
-- `(A, B) = (t⁴, t⁶)` of index 2 is not minimal at `t`; minimalizing gives `(1, 1)`, index 0, constant
-  j.
-- `(A, B) = (1, 1)` read with index 1 is not minimal at infinity (`deg A = 0 ≤ 0`, `deg B = 0 ≤ 0`);
-  with index 0 it is minimal.
-- `(A, B) = (−81t, −729t)` (from `x³y − txy³ − ty⁴`) is minimal of index 1.
+- `(A, B) = (t⁴, t⁶)` minimalizes to `(1, 1)` with `d = 0`; read with weight 2 it would be minimal
+  neither at 0 nor at infinity (EllipticSurfacesAndUniruledness §3.3 Checks).
+- `(A, B) = (1, 1)` read with weight 1 is not minimal at infinity: `s⁴ ∣ s⁴` and `s⁶ ∣ s⁶`.
+- `(A, B) = (−81t, −729t)` has `d = 1` and is minimal at 0 (`v(A) = 1`) and at infinity
+  (`v_∞(A) = 3 < 4`).
 
-### 6.3 The discriminant degree
+### 6.2 The index of a quartic family
 
-For minimal data of index N, `Σ_p deg(p) v_p(D) + v_∞(D) = 12N`, where `v_∞(D) = 12N − deg D`. The
-fibre over a point is singular exactly where `v(D) > 0`, and the j-map of the data has
-`deg j ≤ 12N` with the pole order of j at each point at most `v(D)`. With the minimal regular model S
-of E over `ℙ¹_k` (NeronModelsAndSemistableAbelianVarietiesPartII §4.17) and the EllipticSurfaceClassification
-contract `χ(O_S) = N`, this is `Σ v(D) = 12 χ(O_S)`.
+For g over `k[t]` with `Δ(g) ≠ 0`, `char k ≠ 2, 3`, define the index `d(g) := d(E_{I(t),J(t)})` (§6.1,
+with `(A, B) = (−27I, −27J)`). Prove:
 
-For the proof, the first identity is the definition of `v_∞` for a section of `O(12N)` once
-`deg D ≤ 12N` is known (§6.1). Singular fibres are those of vanishing discriminant (Mathlib
-`WeierstrassCurve.IsElliptic` on each fibre). The pole bound follows from `j = c₄³/D` with `c₄`
-integral at every place.
+- If `deg a_i ≤ α + βi` (§5.1), then `(−27I, −27J)` has weight at most `⌈(α + 2β)/2⌉` in the sense of
+  `HasWeightAtMost`, so `d(g) ≤ ⌈(α + 2β)/2⌉`.
+- `d(g)` and `deg j_g` are invariant under `PGL₂(k(t))`-equivalence and scaling `g ↦ λ²g`,
+  `λ ∈ k(t)^×` (§§0.2, 1.2), and under Möbius changes of the parameter t.
+- With `D₀ = −16(4A₀³ + 27B₀²)` for the minimal data, `Σ_p deg(p) v_p(D₀) + (12d(g) − deg D₀) = 12d(g)`,
+  and the zeros of `D₀` on `ℙ¹` are the points where the minimal Weierstrass fibre is singular.
 
-*Needs:* §§6.1–6.2; NeronModelsAndSemistableAbelianVarietiesPartII §4.17; EllipticSurfaceClassification
-(`χ(O_S) = N` for the minimal regular model of minimal Weierstrass data of index N).
+For the proof, §5.1 gives `deg(−27I) ≤ 2α + 4β ≤ 4⌈(α+2β)/2⌉` and `deg(−27J) ≤ 3α + 6β ≤ 6⌈(α+2β)/2⌉`;
+minimalization only lowers the weight. Invariance follows from §0.2 (isomorphic curves over `k(t)`
+have the same minimal data up to `λ ∈ k^×`). The last item is the definition of the order at infinity
+for a section of `O(12d)`.
 
-([7], Lecture II, Lecture III; [10], §6.)
-
-**Checks.**
-
-- `x⁴ + t x²y² + y⁴`: data `(−27(t² + 12), −27(−2t³ + 72t))` of index 1, `D = c·(t − 2)²(t + 2)²`,
-  `v_∞(D) = 8`; `2 + 2 + 8 = 12`; fibres `I₂, I₂, I₂*`.
-- `x³y − t xy³ − t y⁴`: `D = c·t²(4t − 27)`, `v_∞ = 9`; `2 + 1 + 9 = 12`; fibre types `II, I₁, III*`;
-  `j(∞) = 1728`.
-- `x³y + t x²y² − y⁴`: `D = c(4t³ − 27)`, `v_∞ = 9` with a pole of j of order 3 at ∞ (`I₃*`).
-
-### 6.4 The Jacobian fibration of a quartic family
-
-For g over `k[t]` with `Δ(g) ≠ 0`, `char k ≠ 2, 3`, define the index `N(g) := N(E_{I(t),J(t)})` (§6.2).
-If `deg a_i ≤ α + βi`, then `(−27I, −27J)` is Weierstrass data of index `⌈(α + 2β)/2⌉`, so
-`N(g) ≤ ⌈(α + 2β)/2⌉`. The genus-one fibration `X_g → ℙ¹_k` of g is the relatively minimal regular
-proper model of `C_η` (NeronModelsAndSemistableAbelianVarietiesPartII §§2.1, 4.17); its Jacobian
-fibration is the minimal regular model of `jacobian C_η ≅ E_{I(t),J(t)}` (§5.2), whose Weierstrass
-model is `W` of the minimal data of index `N(g)`. The j-map of the fibration `X_g → ℙ¹` is the
-morphism `ℙ¹ → ℙ¹` of `j_g` (§5.2), and its degree is computed by §5.4.
-
-For the proof, the degree bound for the data is §5.1 with `deg(−27I) ≤ 2α + 4β ≤ 4N` and
-`deg(−27J) ≤ 3α + 6β ≤ 6N`. The identification of the Jacobian fibration uses that the minimal
-regular model of an elliptic curve over `k(t)` is unique (NeronModelsAndSemistableAbelianVarietiesPartII
-§4.17) and is the minimal resolution of `W` of its minimal Weierstrass data.
-
-*Needs:* §§5.1, 5.2, 5.4, 6.1–6.3; NeronModelsAndSemistableAbelianVarietiesPartII §§2.1, 4.17.
-
-([7], Lectures II–III; [3].)
+*Needs:* §§0.2, 1.2, 5.1, 5.2, 6.1; EllipticSurfacesAndUniruledness §3.2.
 
 **Checks.**
 
-- `x⁴ + t y⁴`: with `(α, β) = (1, 0)` the bound gives index 1; the minimal data `(−324t, 0)` has index 1, `D = c t³`, `v_∞ = 9`, fibres `III` at 0 and `III*` at ∞,
-  j constant 1728.
-- A quartic with constant coefficients has `N = 0` and `X_g ≅ C_g × ℙ¹`.
+- `x⁴ + t x²y² + y⁴`: `(α, β) = (1, 0)`, data `(−27(t² + 12), −27(−2t³ + 72t))` of weight 1, minimal;
+  `D₀ = c(t − 2)²(t + 2)²` with `v_∞ = 8`, and `2 + 2 + 8 = 12`.
+- `x³y − t xy³ − t y⁴`: data `(−81t, −729t)`, `d = 1`, `D₀ = c t²(4t − 27)`, `v_∞ = 9`; `2 + 1 + 9 = 12`.
+- `x⁴ + t⁴ y⁴`: `(A, B) = (−324t⁴, 0)` minimalizes at `t` to `(−324, 0)`, so `d = 0` and the family is
+  isotrivial with constant Jacobian `E_{12,0}`, although its fibres over `t ≠ 0` are the curves
+  `z² = x⁴ + t⁴y⁴ ≅ z² = x⁴ + y⁴` (rescale `y`).
+
+### 6.3 The Jacobian fibration and its j-map
+
+For g over `k[t]` with `Δ(g) ≠ 0`, `k` algebraically closed of characteristic not 2 or 3, let
+`f : X_g → ℙ¹_k` be the relatively minimal regular proper model of the generic fibre `C_η` (a
+genus-one fibration, NeronModelsAndSemistableAbelianVarietiesPartII §§2.1, 4.17). Then:
+
+- The Jacobian fibration of `X_g` (NeronModelsAndSemistableAbelianVarietiesPartII §4.17) is the
+  Jacobian elliptic surface attached by EllipticSurfacesAndUniruledness §3.3 to the minimal data of
+  §6.2, because its generic fibre is `jacobian C_η ≅ E_{I(t),J(t)}` (§5.2).
+- Its fundamental line bundle has degree `d(g)`, so `χ(O_{X_g}) = d(g)`
+  (EllipticSurfacesAndUniruledness §§3.4, 3.7).
+- The functional j-invariant of `X_g` (EllipticSurfacesAndUniruledness Convention 10) is `j_g` of
+  §5.2, and its degree `ratFuncMapDegree j_g` is computed by §5.4 and certified by §§5.5–5.6.
+
+For the proof, the functional j-invariant is by definition that of the Jacobian of the generic fibre;
+§2.5 over `k(t)` identifies it with `E_{I(t),J(t)}`, and §0.1 computes its j. The minimal data of
+§6.1 represent the same curve over `k(t)`, so EllipticSurfacesAndUniruledness §3.3 applies.
+
+*Needs:* §§2.5, 5.2, 5.4–5.6, 6.1, 6.2; NeronModelsAndSemistableAbelianVarietiesPartII §§2.1, 4.17;
+EllipticSurfacesAndUniruledness Convention 10 and §§3.3, 3.4, 3.7.
+
+([Mi], Lectures II–III; [AKM].)
+
+**Checks.**
+
+- `x⁴ + t y⁴`: data `(−324t, 0)` of weight 1, `D₀ = c t³` with `v_∞ = 9`, fibres of types `III` and
+  `III*`, `χ(O_{X_g}) = 1`, and `j_g = 1728` constant.
+- A quartic with constant coefficients has `d(g) = 0` and `X_g ≅ C_g × ℙ¹`.
+- `x³y + t x²y² − y⁴`: `d = 1`, three `I₁` fibres and an `I₃*` fibre at infinity, and
+  `deg j_g = 3 + 3 = 6 ≤ 12d`.
 
 ## Worked examples
 
 The following families are acceptance tests; each item is computed by the stated layers.
 
-| g over `k[t]` | `I` | `J` | `Δ` | `j_g` | `deg j_g` | N | fibres |
+| g over `k[t]` | `I` | `J` | `Δ` | `j_g` | `deg j_g` | d | fibres |
 |---|---|---|---|---|---|---|---|
 | `x⁴ + t x²y² + y⁴` | `t² + 12` | `−2t³ + 72t` | `16(t² − 4)²` | `16(t² + 12)³/(t² − 4)²` | 6 | 1 | `I₂, I₂, I₂*` |
 | `x³y + t x²y² − y⁴` | `t²` | `27 − 2t³` | `4t³ − 27` | `256t⁶/(4t³ − 27)` | 6 | 1 | `3I₁, I₃*` |
@@ -886,8 +873,10 @@ Owned here: the curve `C_g` of a binary quartic as a genus-one curve (as opposed
 general model), its isomorphisms under `PGL₂` and scaling, its invariant differential; the twisting
 lemma and Weil's theorem for binary quartics, plane cubics and quadric intersections, with the
 geometric reading of their classes in `WC(E/K)`; the covering map `π_g` and its relation to `[2]` and
-to the cubic invariant; degrees of j-maps of quartic families with certificates and specialization;
-Weierstrass data of index N over `ℙ¹` in short form, its minimality, and the discriminant degree.
+to the cubic invariant; the API of `ratFuncMapDegree` (pole count, gcd formula, composition), degrees
+of j-maps of quartic families with certificates and specialization; the minimalization of a short
+curve over `k(t)` to Weierstrass data on `ℙ¹`, the index of a quartic family, and the identification
+of the Jacobian fibration of a quartic family.
 
 Not owned here, with owners:
 
@@ -902,10 +891,12 @@ Not owned here, with owners:
 - Elliptic curves, isogenies, twists, `WC(E/K)` as cohomology, minimal models over a DVR, Tate's
   algorithm: EllipticCurves Layers 0.5–7 and Mathlib.
 - Genus-one fibrations, minimal regular models, Kodaira fibres, canonical bundle formula and the
-  rational case `N = 1`: NeronModelsAndSemistableAbelianVarietiesPartII Layers 2 and 4.
-- `p_g`, `q`, `χ(O_S)`, uniruledness and the classification of elliptic surfaces:
-  EllipticSurfaceClassification. That roadmap supplies `χ(O_S) = N` and consumes the j-map degree and
-  the index computed here.
+  rational case: NeronModelsAndSemistableAbelianVarietiesPartII Layers 2 and 4.
+- Weierstrass data on curves of every weight, the Weierstrass model, Jacobian elliptic surfaces,
+  `p_g`, `q`, `χ(O_S) = d`, the discriminant count `Σ e(F_p) = 12d`, the functional j-invariant with
+  `deg j ≤ 12χ`, and uniruledness: EllipticSurfacesAndUniruledness (open PR
+  https://github.com/TauCetiProject/TauCetiRoadmap/pull/3789). That roadmap consumes `j_g` and
+  `ratFuncMapDegree j_g` from §§5.2–5.6 and §6.3 here.
 - Genus-one models of degree 5 and higher and their invariants are outside this roadmap.
 
 ## Exact supplier contracts
@@ -973,52 +964,51 @@ over a DVR), Layer 5 (twists and `Aut(E, O)`), Layer 7 (the Weil–Châtelet gro
 
 ### From NeronModelsAndSemistableAbelianVarietiesPartII
 
-§2.1 (genus-one fibration), §4.10 (degree-bounded Weierstrass equations), §4.14 (global equation and
-inverse chart), §4.17 (global regular minimal Jacobian fibration).
+§2.1 (genus-one fibration) and §4.17 (global regular minimal Jacobian fibration).
 
-### From EllipticSurfaceClassification
+### From EllipticSurfacesAndUniruledness
 
-For minimal Weierstrass data of index N over `ℙ¹_k` (§6.2) and the minimal regular model S of its
-generic curve: `χ(O_S) = N`.
+Open PR https://github.com/TauCetiProject/TauCetiRoadmap/pull/3789. Convention 9 (Weierstrass data,
+weights and minimality), Convention 10 (`ratFuncMapDegree` and the functional j-invariant), §3.2
+(Weierstrass data on `ℙ¹` with `HasWeightAtMost`, reduction to short form), §3.3 (the correspondence
+between minimal data and Jacobian elliptic surfaces), §3.4 (`χ(O_S) = d`) and §3.7 (`χ(O_X) = χ(O_J)` and
+equality of functional j-invariants for a fibration without a section).
 
-### From AlgebraicCurves and AlgebraicModuliForArithmeticGeometry
+### From AlgebraicCurves
 
-AlgebraicCurves §§9.1–9.3 (differentials and their divisors) and §10.5 (smooth plane curves);
-AlgebraicModuliForArithmeticGeometry §1.1 (relative Proj).
+AlgebraicCurves §§9.1–9.3 (differentials and their divisors) and §10.5 (smooth plane curves).
 
 ## References
 
-[1] Tom Fisher. [The invariants of a genus one curve](https://arxiv.org/abs/math/0610318).
+[Fi] Tom Fisher. [The invariants of a genus one curve](https://arxiv.org/abs/math/0610318).
 arXiv:math/0610318v1 (10 October 2006); Proceedings of the London Mathematical Society (3) 97 (2008),
 753–782. Locators use the arXiv v1 pagination: §2 (Definition 2.1, Lemma 2.2, Proposition 2.3,
 Lemmas 2.4–2.5), pp. 3–5; §5.4 (Proposition 5.19, Lemmas 5.20–5.21, Proposition 5.23), pp. 21–24;
 §6, pp. 25–26.
 
-[2] J. E. Cremona, T. A. Fisher and M. Stoll. [Minimisation and reduction of 2-, 3- and 4-coverings
+[CFS] J. E. Cremona, T. A. Fisher and M. Stoll. [Minimisation and reduction of 2-, 3- and 4-coverings
 of elliptic curves](https://arxiv.org/abs/0908.1741). arXiv:0908.1741v1 (12 August 2009); Algebra &
 Number Theory 4 (2010), 763–820. Definitions 2.2–2.4, pp. 4–6; Theorem 2.8, p. 6; Lemma 3.11.
 
-[3] Sang Yook An, Seog Young Kim, David C. Marshall, Susan H. Marshall, William G. McCallum and
+[AKM] Sang Yook An, Seog Young Kim, David C. Marshall, Susan H. Marshall, William G. McCallum and
 Alexander R. Perlis. [Jacobians of genus one curves](https://www.sciencedirect.com/science/article/pii/S0022314X00926325).
 Journal of Number Theory 90 (2001), 304–315.
 
-[4] J. E. Cremona and T. A. Fisher. [On the equivalence of binary quartics](https://johncremona.github.io/papers/quartequiv.pdf).
+[CF] J. E. Cremona and T. A. Fisher. [On the equivalence of binary quartics](https://johncremona.github.io/papers/quartequiv.pdf).
 Journal of Symbolic Computation 44 (2009), 673–682.
 
-[5] André Weil. Remarques sur un mémoire d'Hermite. Archiv der Mathematik 5 (1954), 197–202.
+[We] André Weil. Remarques sur un mémoire d'Hermite. Archiv der Mathematik 5 (1954), 197–202.
 
-[6] Joseph H. Silverman. *The Arithmetic of Elliptic Curves*, second edition, Graduate Texts in
+[Si] Joseph H. Silverman. *The Arithmetic of Elliptic Curves*, second edition, Graduate Texts in
 Mathematics 106, Springer, 2009.
 
-[7] Rick Miranda. *The Basic Theory of Elliptic Surfaces*. Dottorato di Ricerca in Matematica, ETS
+[Mi] Rick Miranda. *The Basic Theory of Elliptic Surfaces*. Dottorato di Ricerca in Matematica, ETS
 Editrice, Pisa, 1989.
 
-[8] Manjul Bhargava and Arul Shankar. [Binary quartic forms having bounded invariants, and the
+[BS] Manjul Bhargava and Arul Shankar. [Binary quartic forms having bounded invariants, and the
 boundedness of the average rank of elliptic curves](https://arxiv.org/abs/1006.1002v3). Annals of
 Mathematics 181 (2015), 191–242.
 
-[9] J. W. S. Cassels. *Lectures on Elliptic Curves*. London Mathematical Society Student Texts 24,
+[Ca] J. W. S. Cassels. *Lectures on Elliptic Curves*. London Mathematical Society Student Texts 24,
 Cambridge University Press, 1991.
 
-[10] Stefan Schröer. [There is no Enriques surface over the integers](https://arxiv.org/pdf/2004.07025v3).
-arXiv:2004.07025v3; Annals of Mathematics 197 (2023), 1–63.
