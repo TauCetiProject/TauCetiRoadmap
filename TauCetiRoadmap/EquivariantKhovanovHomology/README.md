@@ -52,7 +52,7 @@ torus knots receive the four-dimensional applications.
 This roadmap is the rank-two layer of the EquivariantGlNLinkHomology roadmap, which builds colored
 gl(N) link homology for every `N` over `Λ_N = ℤ[e₁, …, e_N]` and obtains every theory by
 specializing along a monic polynomial; under `Λ₂ ≅ ℤ[h, t]`, `e₁ ↦ h`, `e₂ ↦ −t`, its universal
-theory at `N = 2` is the one here, compared with Khovanov's cube through the Gl2LinkHomologyFunctoriality
+theory at `N = 2` is the one here, compared with Khovanov's cube through the GlNLinkHomologyFunctoriality
 roadmap's equivalence of Bar-Natan's category with the gl(2) foam category. Lee's theorem here is
 the case `N = 2` of its generalized Lee theorem, the Lee spectral sequence the case `N = 2` of its
 Lee–Gornik spectral sequence, and `s^ℚ` its invariant `s₂`. What is particular to rank two stays
@@ -613,7 +613,7 @@ of genus `g` (a birth, `g` splits each followed by a merge, and a death) acts by
 degree `2 − 2g`, which is `0` for even `g` and `±2(h² + 4t)^((g−1)/2)` for odd `g` (§1.7): the
 standard torus acts by `±2`, and the genus-three surface by `±2(h² + 4t)`, nonzero in degree `−4`.
 
-The removal of the sign ambiguity is the Gl2LinkHomologyFunctoriality roadmap's, through the `gl₂`
+The removal of the sign ambiguity is the GlNLinkHomologyFunctoriality roadmap's, through the `gl₂`
 foams of Foams; nothing in this roadmap uses it.
 
 *Needs:* §4.1; KhovanovHomology §§7.1, 7.5, 7.7, 7.8, 7.9; Mathlib `HomotopyCategory`,
@@ -658,14 +658,14 @@ of `T`: the oriented smoothing of that orientation, coloured so that the two arc
 receive different colours by the checkerboard rule of §5.3, placed in the cochain degree of the
 oriented smoothing (Bar-Natan–Morrison, §4, Theorem 1.2). Obtain it as the case `N = 2` of
 EquivariantGlNLinkHomology §5.2, base changed along `ℤ[h, t] → R`, through the equivalence of
-Bar-Natan's category with the gl(2) foam category over `Λ₂` (Gl2LinkHomologyFunctoriality §7.1),
+Bar-Natan's category with the gl(2) foam category over `Λ₂` (GlNLinkHomologyFunctoriality §7.1),
 which extends to Karoubi envelopes and carries the idempotents `e_α`, `e_β` of §1.6 to the
 idempotent colourings of EquivariantGlNLinkHomology §5.1 and the coloured smoothings of §5.1 to its
 coloured webs. At `N = 2` the proof there is Bar-Natan and Morrison's crossing-by-crossing Gaussian
 elimination. Prove compatibility of the homotopy equivalences with planar insertion.
 
 *Needs:* §5.1; KhovanovHomology §3.6; EquivariantGlNLinkHomology §§5.1–5.2;
-Gl2LinkHomologyFunctoriality §7.1; Mathlib `HomotopyEquiv`, `CochainComplex.mappingCone`.
+GlNLinkHomologyFunctoriality §7.1; Mathlib `HomotopyEquiv`, `CochainComplex.mappingCone`.
 
 **Checks.**
 - The closed positive Hopf link has four orientations; the complex is homotopy equivalent to four
@@ -732,7 +732,7 @@ circles from §1.6.
 ### Dependencies
 
 Layers 1, 3 and 4. KhovanovHomology §§3.6, 5.5, 8.2–8.3. Foams §§2.12, 4.2.
-EquivariantGlNLinkHomology §§5.1–5.3. Gl2LinkHomologyFunctoriality §7.1. Mathlib: Karoubi
+EquivariantGlNLinkHomology §§5.1–5.3. GlNLinkHomologyFunctoriality §7.1. Mathlib: Karoubi
 envelopes, additive envelopes, homotopy equivalences and mapping cones.
 
 ## Layer 6: filtrations and the Lee spectral sequence
@@ -1038,7 +1038,7 @@ knot cobordisms with the cobordism distance, concordance and the slice genus.
   `N = 2`), the Lee–Gornik spectral sequences and the `sl(N)` concordance invariants `s_N`, with
   the comparison `s₂ = s^ℚ` (its §7.3). Rasmussen's invariant over fields of positive
   characteristic, Lee's thinness theorem and everything on Khovanov's cube are owned here.
-- The Gl2LinkHomologyFunctoriality roadmap owns sign-fixed `gl₂` functoriality,
+- The GlNLinkHomologyFunctoriality roadmap owns sign-fixed `gl₂` functoriality,
   the `gl₂` theory with its `T`-family over `R[T]`, and the equivalence of Bar-Natan's category with
   the gl(2) foam category (its §7.1) through which §5.2 here is transported; Layer 4 here is the
   projective functor only.
@@ -1149,7 +1149,7 @@ Conventions 2 (the gl(N) grading convention); §1.1 (specializations of `Λ_N`, 
 the generalized Lee theorem, for §§5.2–5.3); §6.2 (the Lee–Gornik spectral sequence); §§7.1–7.3
 (the filtration degrees `j_r`, the invariants `s_N` and the comparison `s₂ = s^ℚ`, for §7.1).
 
-### From Gl2LinkHomologyFunctoriality
+### From GlNLinkHomologyFunctoriality
 
 §7.1 (the equivalence of Bar-Natan's category over `ℤ[h, t]` with the gl(2) foam category over
 `Λ₂`, `h = e₁`, `t = −e₂`, for §5.2).
