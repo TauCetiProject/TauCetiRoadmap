@@ -245,7 +245,7 @@ which is homotopy equivalent to `Diff(Sⁿ, 𝓝{e})` (§1.2, linearization) and
 - **Dimension four.** `not_isHomotopyEquiv_orthogonalToDiffSphere_four`: Tau Ceti's
   `TauCeti.WatanabeTheorem` implies that `O(5) → Diff(S⁴)` is not a homotopy equivalence, through
   the pinned `TauCeti.WatanabeTheorem.not_contractibleSpace_discDiff_four` and the equivalence
-  above (Kirby's Problem 4.34 in its sphere form).
+  above.
 
 **Checks.**
 - *Components.* For `n = 3` the splitting gives `π₀ Diff(S³) = π₀ O(4) × π₀ Diff(D³, ∂)`, so
@@ -628,8 +628,6 @@ the rotation circle, or to `T³` for `M = T³`, in the coherently orientable Sei
   `Diff(M)` has contractible components with `π₀ Diff(M) = Out(π₁M) = Isom(M)` (Mostow and
   GeometricTopologyPartII §8.3), which is the generalized Smale conjecture of Layer 7 in this case,
   proved here without Ricci flow.
-- *Solid torus.* `S¹ × D²` is not Haken (its boundary compresses), and `Diff(S¹ × D², ∂) ≃ ∗` is
-  among the equivalent forms of the Smale conjecture rather than a case of this theorem.
 
 *Needs:* §§4.1–4.2; Layer 3; §1.1; GeometricTopology §§8.3, 8.4; GeometricTopologyPartII §8.3
 (path components, for the Checks); Tau Ceti `TauCeti.IsPossiblyNonorientableHakenThreeManifold`,
