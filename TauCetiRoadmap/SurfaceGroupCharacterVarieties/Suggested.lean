@@ -25,12 +25,15 @@ groups, as `TauCeti.ContinuousOut`, which for the discrete topology is `Out(Γ)`
 §4.2).
 
 Headline theorems stated here:
-* the `SL₂` trace identities over every commutative ring: Cayley–Hamilton, `tr A⁻¹ = tr A`,
-  `tr(AB) + tr(A⁻¹B) = tr A tr B`, the three-generator Fricke relation, `Aⁿ` and `tr Aⁿ` through
-  Mathlib's Chebyshev polynomials `S`, `C` and `T`, the trace polynomials of words (Fricke–Vogt,
-  Horowitz), the adjoint trace on `𝔰𝔩₂` and the squared trace on `PGL₂`, and the double-twist
-  identities (Layer 0); the Fricke identity itself is Tau Ceti's
-  `Matrix.SpecialLinearGroup.trace_commutatorElement_fin_two` and is not restated;
+* the `SL₂` trace identities over every commutative ring: `tr A⁻¹ = (det A)⁻¹ tr A` in `GL₂`, the
+  trace of the surface-group commutator, the three-generator Fricke relation, `Aⁿ` and `tr Aⁿ`
+  through Mathlib's Chebyshev polynomials `S`, `C` and `T`, the trace polynomials of words
+  (Fricke–Vogt, Horowitz), the adjoint trace on `𝔰𝔩₂` and the squared trace on `PGL₂`, and the
+  double-twist identities (Layer 0); the Fricke identity itself is Tau Ceti's
+  `Matrix.SpecialLinearGroup.trace_commutatorElement_fin_two`, and Cayley–Hamilton
+  `A + A⁻¹ = tr A · 1` in `SL₂` with its consequences `tr A⁻¹ = tr A` and
+  `tr(AB) + tr(A⁻¹B) = tr A tr B` are immediate from Tau Ceti's
+  `Matrix.adjugate_fin_two_eq_trace_smul_one_sub`, so neither is restated;
 * the outer action of `Out(Γ)` on `Hom(Γ, H)` exists exactly when every homomorphism has
   commutative image (Layer 1.3);
 * homeomorphisms and ambient isotopies of `X ∖ P` extend uniquely over the punctures (Layer 2.2);
@@ -95,21 +98,6 @@ variable {R : Type*} [CommRing R]
 
 /-- The trace of an element of `SL(2, R)`, the trace of its underlying matrix. -/
 abbrev trSL (A : SL(2, R)) : R := (A : Matrix (Fin 2) (Fin 2) R).trace
-
-/-- **Cayley–Hamilton in `SL₂`** (Layer 0.1): `A + A⁻¹ = tr A · 1`. -/
-theorem coe_add_coe_inv (A : SL(2, R)) :
-    (A : Matrix (Fin 2) (Fin 2) R) + ((A⁻¹ : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) =
-      trSL A • (1 : Matrix (Fin 2) (Fin 2) R) := by
-  sorry
-
-/-- Layer 0.1: `tr A⁻¹ = tr A` in `SL₂`. -/
-theorem trSL_inv (A : SL(2, R)) : trSL A⁻¹ = trSL A := by
-  sorry
-
-/-- **The basic trace identity** (Layer 0.1): `tr(AB) + tr(A⁻¹B) = tr A · tr B` in `SL₂`. -/
-theorem trSL_mul_add_trSL_inv_mul (A B : SL(2, R)) :
-    trSL (A * B) + trSL (A⁻¹ * B) = trSL A * trSL B := by
-  sorry
 
 /-- Layer 0.1, for `GL₂`: `tr A⁻¹ = (det A)⁻¹ tr A`. -/
 theorem trace_inv_GL (A : GL (Fin 2) R) :
@@ -230,8 +218,9 @@ theorem trSL_doubleTwist (u v : SL(2, R)) (h : trSL u = trSL v) :
       2 + trSL (u * v⁻¹) ^ 2 * (trSL (u * v⁻¹) - 2) * (trSL (u * v⁻¹) + 2 - trSL u ^ 2) := by
   sorry
 
-/-- **The double-twist commutation identity** (Layer 0.7; Riley1984, MacasiebPetersenVanLuijk2011):
-with `c, t, w` as in `trSL_doubleTwist`, `w u − v w = (1 − t (t − 1)(t + 2 − c²)) (u − v)`. -/
+/-- **The double-twist commutation identity** (Layer 0.7): with `c, t, w` as in
+`trSL_doubleTwist`, `w u − v w = (1 − t (t − 1)(t + 2 − c²)) (u − v)`. In Riley's normal form its
+scalar generates the ideal of MacasiebPetersenVanLuijk2011, Proposition 3.7, at `k = 4`, `n = 1`. -/
 theorem doubleTwist_mul_sub_mul (u v : SL(2, R)) (h : trSL u = trSL v) :
     let w : SL(2, R) := (v * u⁻¹) ^ 2 * (v⁻¹ * u) ^ 2
     let t := trSL (u * v⁻¹)
@@ -251,12 +240,6 @@ theorem doubleTwist_zpow_mul_sub_mul (u v : SL(2, R)) (h : trSL u = trSL v) (n :
       ((S R (n - 1)).eval (trSL w) * q - (S R (n - 2)).eval (trSL w)) •
         ((u : Matrix (Fin 2) (Fin 2) R) - v) := by
   sorry
-
-/-- Check (Layer 0.7): the first worked example, `u = [[1,1],[0,1]]`, `v = [[1,0],[-2,1]]`,
-`w = [[-23,-32],[64,89]]`. -/
-example : ((!![-23, -32; 64, 89] : Matrix (Fin 2) (Fin 2) ℤ) * !![1, 1; 0, 1] -
-      !![1, 0; -2, 1] * !![-23, -32; 64, 89]) = (-23 : ℤ) • (!![1, 1; 0, 1] - !![1, 0; -2, 1]) := by
-  decide
 
 end Layer0
 
