@@ -1,27 +1,35 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula
-import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
-import Mathlib.FieldTheory.RatFunc.IntermediateField
-import Mathlib.RingTheory.Localization.AtPrime.Basic
+import Mathlib
 import TauCeti.AlgebraicGeometry.EllipticCurve.ShortWeierstrass
+import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT
 
 /-!
 # Genus-one curves and their Jacobians: target signatures
 
-**This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`.
-These statements are suggested forms of some of the roadmap's targets against the pinned Mathlib
-and Tau Ceti; proving them does not finish the definitions, basic theory and comparisons specified
-there.
+**This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
+headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
+few definitions they need.
 
 Binary quartics are coefficient vectors `Fin 5 → R` in descending `x`-degree, as in
-ArithmeticStatisticsPartI §0.3; the invariants, covariants and the curve `E_{I,J}` are restated
-here in the normalizations of ArithmeticStatisticsPartI and ArithmeticStatisticsPartII, so that
-this file imports only individual library modules. The Jacobian `Pic⁰` of a curve without a
-rational point (SchemeAndStackFoundations §3.6), the curve `C_g` as a scheme (HyperellipticCurves
-Layer 0) and the Weierstrass surface over `ℙ¹` are not in the pinned libraries, so Weil's theorem
-appears here only through its explicit content: the covering map lands on `E_{I,J}` and is the
-doubling map on the linear-factor form. `ratFuncMapDegree`, `HasWeightAtMost` and
-`IsMinimalShortData` are local copies of definitions owned by the EllipticSurfacesAndUniruledness
-roadmap (open PR 3789).
+ArithmeticStatisticsPartI §0.3; the invariants, the covariants `g₄`, `g₆`, the irrational covariant
+and the curve `E_{I,J}` are restated here in the normalizations of ArithmeticStatisticsPartI §0.3
+and ArithmeticStatisticsPartII §1.5. `ratFuncMapDegree` and `HasWeightAtMost` are local copies of
+the definitions of the EllipticSurfacesAndUniruledness roadmap (Convention 10 and §3.2), and
+`IsMinimalShortData` states the minimality of its Convention 9 for short data.
+
+The following headline theorems are not statable at the pins, and nothing is stated in their
+place here:
+
+* Weil's theorem `jacobian C_g ≅ E_{I(g),J(g)}` (README §2.5), and the same Jacobian formula for
+  plane cubics and quadric intersections (README §§4.2, 4.4): the Jacobian of a curve without a
+  rational point (SchemeAndStackFoundations §3.6) and the curve `C_g` as a scheme
+  (HyperellipticCurves Layer 0) are not in the pinned libraries. Their explicit content on points
+  is stated below: the covering map lands on `E_{I,J}`, is the doubling map on the linear-factor
+  form, and maps the rational points of `C_g` onto the coset of `2E(K)` cut out by the cubic
+  invariant.
+* The identification of the Jacobian fibration of a quartic family with the Jacobian elliptic
+  surface of its minimal Weierstrass data (README §6.3): Jacobian elliptic surfaces over `ℙ¹` and
+  regular minimal models of genus-one fibrations are not in the pinned libraries. The minimal
+  data themselves are stated below.
 -/
 
 noncomputable section
@@ -31,7 +39,7 @@ open scoped Classical
 
 namespace TauCetiRoadmap.GenusOneCurvesAndJacobians
 
-/-! ## Conventions: binary quartics, invariants and covariants -/
+/-! ## Conventions: binary quartics, invariants, covariants and the covering map -/
 
 /-- A binary quartic `a x⁴ + b x³y + c x²y² + d xy³ + e y⁴`, coefficients in descending `x`-degree
 (ArithmeticStatisticsPartI §0.3). -/
@@ -83,16 +91,19 @@ def g₆ (g : BinaryQuartic R) (x y : R) : R :=
     2 * (16 * a * e ^ 2 + 2 * b * d * e - 4 * c ^ 2 * e + c * d ^ 2) * x * y ^ 5 -
     (d ^ 3 + 8 * b * e ^ 2 - 4 * c * d * e) * y ^ 6
 
-/-- `27 Δ = 4 I³ − J²` over every commutative ring (ArithmeticStatisticsPartI §0.3). -/
-theorem disc_mul_twentySeven (g : BinaryQuartic R) :
-    27 * disc g = 4 * invI g ^ 3 - invJ g ^ 2 := by
-  sorry
+/-- The sixteen-term `disc` is the discriminant of the invariants: `27 Δ = 4 I³ − J²` over every
+commutative ring (ArithmeticStatisticsPartI §0.3). -/
+example (g : BinaryQuartic R) : 27 * disc g = 4 * invI g ^ 3 - invJ g ^ 2 := by
+  simp only [disc, invI, invJ]
+  ring
 
-/-- The syzygy `27 g₆² = g₄³ − 48 I g² g₄ − 64 J g³` (ArithmeticStatisticsPartII §1.5). -/
-theorem syzygy (g : BinaryQuartic R) (x y : R) :
+/-- The covariants satisfy the syzygy `27 g₆² = g₄³ − 48 I g² g₄ − 64 J g³`
+(ArithmeticStatisticsPartII §1.5). -/
+example (g : BinaryQuartic R) (x y : R) :
     27 * g₆ g x y ^ 2 = g₄ g x y ^ 3 - 48 * invI g * eval g x y ^ 2 * g₄ g x y -
       64 * invJ g * eval g x y ^ 3 := by
-  sorry
+  simp only [g₆, g₄, eval, invI, invJ]
+  ring
 
 /-- The linear-factor normal form `q_O = x³y − (I/3)xy³ − (J/27)y⁴`. -/
 def linearFactorForm {K : Type*} [Field K] (I J : K) : BinaryQuartic K :=
@@ -100,28 +111,11 @@ def linearFactorForm {K : Type*} [Field K] (I J : K) : BinaryQuartic K :=
 
 end BinaryQuartic
 
-/-! ## Layer 0: the Jacobian curve -/
-
 open BinaryQuartic
 
 /-- `E_{I,J} : Y² = X³ − 27 I X − 27 J`, Tau Ceti's short curve with `A = −27I`, `B = −27J`. -/
 abbrev curveIJ {R : Type*} [CommRing R] (I J : R) : WeierstrassCurve R :=
   WeierstrassCurve.shortCurve (-27 * I) (-27 * J)
-
-/-- **The discriminant of `E_{I,J}`.** `Δ(E_{I(g),J(g)}) = 2⁴ 3¹² Δ(g)`. -/
-theorem Δ_curveIJ {R : Type*} [CommRing R] (g : BinaryQuartic R) :
-    (curveIJ (invI g) (invJ g)).Δ = 2 ^ 4 * 3 ^ 12 * disc g := by
-  sorry
-
-/-- **The j-invariant of `E_{I,J}`.** `j = 6912 I³/(4I³ − J²) = 256 I³/Δ(g)`; ellipticity of
-`E_{I(g),J(g)}` is equivalent to `Δ(g) ≠ 0` when 2 and 3 are invertible. -/
-theorem j_curveIJ {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
-    (g : BinaryQuartic K) [(curveIJ (invI g) (invJ g)).IsElliptic] :
-    (curveIJ (invI g) (invJ g)).j = 6912 * invI g ^ 3 / (4 * invI g ^ 3 - invJ g ^ 2) ∧
-      (curveIJ (invI g) (invJ g)).j = 256 * invI g ^ 3 / disc g := by
-  sorry
-
-/-! ## Layer 3: the covering map -/
 
 /-- The `X`-coordinate `3 g₄(x, y)/(4z²)` of the covering map `π_g`. -/
 def coveringX {K : Type*} [Field K] (g : BinaryQuartic K) (x y z : K) : K :=
@@ -131,6 +125,39 @@ def coveringX {K : Type*} [Field K] (g : BinaryQuartic K) (x y z : K) : K :=
 def coveringY {K : Type*} [Field K] (g : BinaryQuartic K) (x y z : K) : K :=
   27 * g₆ g x y / (8 * z ^ 3)
 
+/-! ## Layer 0: the Jacobian curve and its invariants -/
+
+/-- The discriminant of `E_{I(g),J(g)}` is `2⁴ 3¹² Δ(g)`, over every commutative ring. -/
+example {R : Type*} [CommRing R] (g : BinaryQuartic R) :
+    (curveIJ (invI g) (invJ g)).Δ = 2 ^ 4 * 3 ^ 12 * disc g := by
+  simp only [curveIJ, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
+    WeierstrassCurve.b₆, WeierstrassCurve.b₈, WeierstrassCurve.shortCurve, disc, invI, invJ]
+  ring
+
+/-- **The j-invariant of `E_{I,J}`.** When `E_{I(g),J(g)}` is elliptic,
+`j = 6912 I³/(4I³ − J²) = 256 I³/Δ(g)`. -/
+theorem j_curveIJ {K : Type*} [Field K] (g : BinaryQuartic K)
+    [(curveIJ (invI g) (invJ g)).IsElliptic] :
+    (curveIJ (invI g) (invJ g)).j = 6912 * invI g ^ 3 / (4 * invI g ^ 3 - invJ g ^ 2) ∧
+      (curveIJ (invI g) (invJ g)).j = 256 * invI g ^ 3 / disc g := by
+  sorry
+
+/-! ## Layer 2: Weil's theorem -/
+
+/-- **The covering map is the doubling map on the linear-factor form** (README §2.3): at the point
+`(X : 1 : z)` of `C_{q_O}` with `z ≠ 0`, whose image under `φ_O` is the point `(9X, 27z)` of
+`E_{I,J}`, the covering map `π_{q_O}` is the point `2·(9X, 27z)`. On points this fixes the sign
+that the `X`-coordinate alone leaves open (`[−2] ∘ φ_O` has the same `X`-coordinate). -/
+theorem covering_linearFactorForm_eq_two_smul {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
+    (h3 : (3 : K) ≠ 0) (I J : K) {X z : K} (hz : z ≠ 0)
+    (hC : z ^ 2 = eval (linearFactorForm I J) X 1) :
+    ∃ h h', WeierstrassCurve.Affine.Point.some (W' := (curveIJ I J).toAffine)
+        (coveringX (linearFactorForm I J) X 1 z) (coveringY (linearFactorForm I J) X 1 z) h =
+      2 • WeierstrassCurve.Affine.Point.some (W' := (curveIJ I J).toAffine) (9 * X) (27 * z) h' := by
+  sorry
+
+/-! ## Layer 3: the 2-covering -/
+
 /-- **The covering map lands on `E_{I,J}`** (README §3.1): an affine point of `C_g` with `z ≠ 0`
 maps to an affine point of `E_{I(g),J(g)}`. -/
 theorem covering_equation {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (g : BinaryQuartic K)
@@ -138,29 +165,49 @@ theorem covering_equation {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (g : Binary
     (curveIJ (invI g) (invJ g)).toAffine.Equation (coveringX g x y z) (coveringY g x y z) := by
   sorry
 
-/-- **The covering map is the doubling map on the linear-factor form** (README §2.3): at the point
-`(X : 1 : z)` of `C_{q_O}`, whose image under `φ_O` is `(u, v) = (9X, 27z)`, the covering map equals
-the `X`-coordinate of `2·(u, v)`, computed with Mathlib's tangent slope. -/
-theorem coveringX_linearFactorForm_eq_double {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
-    (h3 : (3 : K) ≠ 0) (I J : K) {X z : K} (hz : z ≠ 0)
-    (hC : z ^ 2 = eval (linearFactorForm I J) X 1) :
-    coveringX (linearFactorForm I J) X 1 z =
-      (curveIJ I J).toAffine.addX (9 * X) (9 * X)
-        ((curveIJ I J).toAffine.slope (9 * X) (9 * X) (27 * z) (27 * z)) := by
+/-- **The image of the rational points is a coset of `2E(K)`** (README §3.2): for a `K`-soluble
+binary quartic g with `Δ(g) ≠ 0`, the points `π_g(x : y : z)` for `(x : y : z) ∈ C_g(K)` (the
+points with `z = 0` mapping to `O`) form a single coset `P₀ + 2E(K)` in `E_{I(g),J(g)}(K)`. -/
+theorem covering_image_eq_coset {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
+    (g : BinaryQuartic K) (hΔ : disc g ≠ 0)
+    (hsol : ∃ x y z : K, (x, y) ≠ (0, 0) ∧ z ^ 2 = eval g x y) :
+    ∃ P₀ : (curveIJ (invI g) (invJ g)).toAffine.Point,
+      {P | ∃ x y z : K, (x, y) ≠ (0, 0) ∧ z ^ 2 = eval g x y ∧
+        ((z = 0 ∧ P = 0) ∨ (z ≠ 0 ∧ ∃ h, P = .some (coveringX g x y z) (coveringY g x y z) h))} =
+      {P | ∃ Q, P = P₀ + 2 • Q} := by
   sorry
 
-/-! ## Layer 5: degrees of j-maps -/
+/-- The irrational covariant `G_g(x, y) = g₄(x, y)/3 − (4 g(x, y)/9)·T` of a binary quartic g in
+the cubic algebra `K[T]/(T³ − 27 I T − 27 J)` of `E_{I(g),J(g)}` (Tau Ceti's
+`WeierstrassCurve.Affine.A`); this is Cremona–Fisher's `(4φg + g₄)/3` with `φ = −T/3`
+(ArithmeticStatisticsPartII §1.5). Its square class at a point where it is a unit is the cubic
+invariant `z(g)`. -/
+def irrationalCovariant {K : Type*} [Field K] (g : BinaryQuartic K) (x y : K) :
+    (curveIJ (invI g) (invJ g)).toAffine.A :=
+  algebraMap K _ (g₄ g x y / 3) -
+    algebraMap K _ (4 * eval g x y / 9) * AdjoinRoot.root (curveIJ (invI g) (invJ g)).toAffine.f
+
+/-- **The coset is cut out by the cubic invariant** (README §3.2): for a `K`-soluble binary
+quartic g with `E_{I(g),J(g)}` elliptic and a point `(x₀, y₀)` at which the irrational covariant
+is a unit, the image `π_g(C_g(K))` is the fibre of Tau Ceti's descent map
+`WeierstrassCurve.Affine.μ` over the square class `z(g)` of `G_g(x₀, y₀)`. -/
+theorem covering_image_eq_μ_fibre {K : Type*} [Field K] (g : BinaryQuartic K)
+    [(curveIJ (invI g) (invJ g)).IsElliptic]
+    (hsol : ∃ x y z : K, (x, y) ≠ (0, 0) ∧ z ^ 2 = eval g x y)
+    {x₀ y₀ : K} (hu : IsUnit (irrationalCovariant g x₀ y₀)) :
+    {P : (curveIJ (invI g) (invJ g)).toAffine.Point | ∃ x y z : K, (x, y) ≠ (0, 0) ∧
+        z ^ 2 = eval g x y ∧ ((z = 0 ∧ P = 0) ∨
+          (z ≠ 0 ∧ ∃ h, P = .some (coveringX g x y z) (coveringY g x y z) h))} =
+      {P | WeierstrassCurve.Affine.μ (W := (curveIJ (invI g) (invJ g)).toAffine)
+          (Multiplicative.ofAdd P) = QuotientGroup.mk hu.unit} := by
+  sorry
+
+/-! ## Layer 5: quartic families and their j-maps -/
 
 /-- The degree of a rational function as a map `ℙ¹ → ℙ¹` (README convention 11). Local copy of
-`ratFuncMapDegree`, owned by the EllipticSurfacesAndUniruledness roadmap (open PR 3789, its
-Convention 10). -/
+`ratFuncMapDegree` of the EllipticSurfacesAndUniruledness roadmap (its Convention 10). -/
 def ratFuncMapDegree {k : Type*} [Field k] (f : RatFunc k) : ℕ :=
   max f.num.natDegree f.denom.natDegree
-
-/-- `ratFuncMapDegree` is the field degree `[k(t) : k(f)]` for nonconstant `f`. -/
-theorem ratFuncMapDegree_eq_finrank {k : Type*} [Field k] (f : RatFunc k) (hf : ¬∃ c, f = RatFunc.C c) :
-    ratFuncMapDegree f = Module.finrank (IntermediateField.adjoin k {f}) (RatFunc k) := by
-  sorry
 
 /-- The j-map `256 I³/Δ` of a quartic family over `k[t]`. -/
 def jMap {k : Type*} [Field k] (g : BinaryQuartic k[X]) : RatFunc k :=
@@ -198,15 +245,15 @@ theorem ratFuncMapDegree_map_le {R k : Type*} [CommRing R] [IsDomain R] [Field k
 /-! ## Layer 6: the Jacobian fibration of a quartic family -/
 
 /-- A Weierstrass equation over `k[t]` has weight at most `d` when `deg aᵢ ≤ i·d`. Local copy of
-`HasWeightAtMost`, owned by the EllipticSurfacesAndUniruledness roadmap (open PR 3789, its §3.2). -/
+`HasWeightAtMost` of the EllipticSurfacesAndUniruledness roadmap (its §3.2). -/
 def HasWeightAtMost {k : Type*} [Field k] (W : WeierstrassCurve k[X]) (d : ℕ) : Prop :=
   W.a₁.natDegree ≤ d ∧ W.a₂.natDegree ≤ 2 * d ∧ W.a₃.natDegree ≤ 3 * d ∧
     W.a₄.natDegree ≤ 4 * d ∧ W.a₆.natDegree ≤ 6 * d
 
-/-- Minimality of short Weierstrass data `(A, B)` of weight `d` on `ℙ¹` (local copy of the
-definition owned by the EllipticSurfacesAndUniruledness roadmap, open PR 3789, Convention 9):
-nonzero discriminant, not both `p⁴ ∣ A` and `p⁶ ∣ B` at any monic irreducible `p`, and the same
-for the chart at infinity `(s^{4d}A(1/s), s^{6d}B(1/s))` at `s`. -/
+/-- Minimality of short Weierstrass data `(A, B)` of weight `d` on `ℙ¹` in the sense of the
+EllipticSurfacesAndUniruledness roadmap, Convention 9: nonzero discriminant, not both `p⁴ ∣ A` and
+`p⁶ ∣ B` at any monic irreducible `p`, and the same for the chart at infinity
+`(s^{4d}A(1/s), s^{6d}B(1/s))` at `s`. -/
 structure IsMinimalShortData {k : Type*} [Field k] (A B : k[X]) (d : ℕ) : Prop where
   natDegree_A_le : A.natDegree ≤ 4 * d
   natDegree_B_le : B.natDegree ≤ 6 * d
