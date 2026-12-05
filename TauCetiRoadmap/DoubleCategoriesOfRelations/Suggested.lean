@@ -29,7 +29,15 @@ declares `IsDoubleCategoryOfRelations` (README 0.1) and states:
   scheme;
 * README 4.2 and 4.3: division and right adjoints to pullback of subobjects,
   under a subobject comprehension scheme; powers give division and a subobject
-  classifier.
+  classifier, and correspond to power objects of the tight category.
+
+The companion, the conjoint and the product of loose arrows used below
+(`companion`, `conjoint`, `prodLoose`) are chosen with `Nonempty.some`, where
+the file of CartesianDoubleCategories takes `Companion` and `Conjoint`
+structures as explicit arguments. The choice affects no statement: companions,
+conjoints and products of loose arrows are unique up to invertible globular
+cells, loose composition preserves `LooseIso`, and every statement here is made
+up to `LooseIso` or `LooseLE`.
 
 Headline theorems that are not stated here, each with the carrier it lacks at
 the pinned Mathlib and Tau Ceti:
@@ -46,8 +54,6 @@ the pinned Mathlib and Tau Ceti:
 * README 3.4 and 3.5, the comparison adjunction and the characterization
   theorem: lax and oplax double functors, adjunctions and equivalences of
   double categories (Equipments 1.1, 1.4) and `Rel(E)`.
-* README 4.3, powers correspond to power objects of the tight category: power
-  objects in a category.
 * README Layer 5, double ologs: strict double functors and `RelDbl`
   (Equipments 1.1, 4.1).
 -/
@@ -519,6 +525,20 @@ every `R : x ⇸ a` is `(χ_R)_! ⊙ ∈_a` for a unique tight arrow `χ_R : x �
 class HasPowers [IsEquipment D] : Prop where
   exists_power : ∀ a : D, ∃ (P : D) (mem : Loose P a), ∀ {x : D} (R : Loose x a),
     ∃! χ : x ⟶ P, LooseIso R (looseComp (companion χ) mem)
+
+variable (D) in
+/-- README 4.3: the category `D` has power objects: for every `a` an object `P` and a
+subobject `mem` of `P ⨯ a` such that every subobject of `x ⨯ a` is the pullback of
+`mem` along `χ × 𝟙` for a unique `χ : x ⟶ P`. -/
+def HasPowerObjects [HasPullbacks D] : Prop :=
+  ∀ a : D, ∃ (P : D) (mem : Subobject (P ⨯ a)), ∀ {x : D} (R : Subobject (x ⨯ a)),
+    ∃! χ : x ⟶ P, (Subobject.pullback (prod.map χ (𝟙 a))).obj mem = R
+
+/-- README 4.3: under a subobject comprehension scheme, `D` has powers if and only
+if its tight category has power objects. -/
+theorem hasPowers_iff_hasPowerObjects [IsDoubleCategoryOfRelations D]
+    [HasSubobjectComprehension D] [HasPullbacks D] : HasPowers D ↔ HasPowerObjects D :=
+  sorry
 
 /-- README 4.3: powers and a subobject comprehension scheme give division. -/
 theorem hasDivision_of_hasPowers [IsDoubleCategoryOfRelations D] [HasSubobjectComprehension D]

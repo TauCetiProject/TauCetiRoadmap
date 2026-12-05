@@ -244,7 +244,7 @@ construction is compatible with identities and composition of cartesian double f
 *Needs:* 0.1, 0.2; Equipments 0.3, 1.5, 2.2–2.4; CartesianDoubleCategories 1.2, 4.1, 4.2;
 [BicategoriesOfRelations](../BicategoriesOfRelations/README.md) 0.1, 0.4, 1.1, 1.2, 2.1, 2.2.
 *Reference:* [La22, Proposition 3.1 and the paragraph after Definition 3.2];
-[CW, Definition 1.2, Theorem 1.6, Definition 2.1].
+[CW, §1, Theorem 1.6, Definition 2.1].
 
 ### 1.2 The reverse
 
@@ -418,12 +418,15 @@ the subobject comprehension scheme (2.3).
 
 ### 1.6 Companions are maps and comonoid homomorphisms
 
-For a tight arrow `f : a ⟶ b` prove that `f_!` is a map in `LooseBicat D` with right adjoint
-`f^* ≅ (f_!)°`, and that it is a comonoid homomorphism:
-`f_! ⊙ (Δ_b)_! ≅ (Δ_a)_! ⊙ (f_! × f_!)` in `D(a, b × b)` and `f_! ⊙ (!_b)_! ≅ (!_a)_!` in
-`D(a, 1)`. Prove the converse supplied by
-BicategoriesOfRelations 3.1: a loose arrow of `D` is a map if and only if it is a comonoid
-homomorphism. Define the functor from the tight category of `D` to the category
+For a tight arrow `f : a ⟶ b`, `f_!` is a map in `LooseBicat D` with right adjoint `f^*`
+(Equipments 2.3), and `f^* ≅ (f_!)°` by 1.2. CartesianDoubleCategories 4.3 proves that in
+every cartesian equipment `f_!` is a comonoid homomorphism: the canonical globular cells
+`f_! ⊙ (Δ_b)_! ⟶ (Δ_a)_! ⊙ (f_! × f_!)` in `D(a, b × b)` and `f_! ⊙ (!_b)_! ⟶ (!_a)_! ⊙ I` in
+`D(a, 1)` are invertible. This section uses that theorem and does not prove it again. The
+targets here are the statements specific to a double category of relations. Prove the converse
+supplied by BicategoriesOfRelations 3.1 through 1.1: a loose arrow of `D` is a map if and only
+if it is a comonoid homomorphism in the sense of CartesianDoubleCategories 4.3. Define the
+functor from the tight category of `D` to the category
 `Map(LooseBicat D)` of BicategoriesOfRelations 0.3, whose morphisms are isomorphism classes of
 maps, `f ↦ f_!`; it is faithful if and only if `D` is unit-pure, by 1.5.
 
@@ -433,7 +436,7 @@ maps, `f ↦ f_!`; it is faithful if and only if `D` is unit-pure, by 1.5.
   `f ↦ f_!` is an equivalence onto the category of maps.
 - In the setoid example the functor is full and is not faithful.
 
-*Needs:* 1.1, 1.2, 1.5; Equipments 2.2, 2.3;
+*Needs:* 1.1, 1.2, 1.5; Equipments 2.2, 2.3; CartesianDoubleCategories 4.3;
 [BicategoriesOfRelations](../BicategoriesOfRelations/README.md) 0.3, 1.3, 3.1.
 *Reference:* [La22, Corollary 3.5, Remark 3.6]; [CW, Lemma 2.5].
 
@@ -446,7 +449,7 @@ maps, `f ↦ f_!`; it is faithful if and only if `D` is unit-pure, by 1.5.
 
 ### Dependencies
 
-Layer 0; Equipments Layers 0–3; CartesianDoubleCategories Layers 1 and 2;
+Layer 0; Equipments Layers 0–3; CartesianDoubleCategories Layers 1 and 2 and 4.1–4.3;
 BicategoriesOfRelations Layers 0–3.
 
 ## Layer 2: tabulators and comprehension
@@ -484,7 +487,7 @@ inclusion; when `D` is unit-pure with strong tabulators this last clause follows
 monicity of `⟨l, r⟩`, by 2.2. CartesianDoubleCategories 2.4 uses the name for strong tabulators
 with jointly monic legs, which `D` has as soon as its tabulators are strong. This is not the
 functional completeness of Carboni and Walters
-[CW, Definition 3.1], which is a condition on a bicategory of relations stated with maps in
+[CW, §3], which is a condition on a bicategory of relations stated with maps in
 place of tight arrows and is defined in BicategoriesOfRelations 5.1; the two are compared in
 [HN, Remark 4.3.2]. Prove that if `D` is unit-pure and has strong
 tabulators, then `LooseBicat D` is functionally complete in the sense of
@@ -574,7 +577,7 @@ restriction corresponds to pullback of subobjects, extension along `(f, g)` corr
   of `a × a` and the subobject of equivalent pairs are distinct and both have `U_a` as
   extension.
 
-*Needs:* 2.1, 2.2; Equipments 3.1, 3.4. *Reference:* [La22, equation (8.1), Lemma 8.1,
+*Needs:* 1.5, 2.1, 2.2; Equipments 3.1, 3.4. *Reference:* [La22, equation (8.1), Lemma 8.1,
 Definition 8.2, Lemma 7.4].
 
 ### 2.4 Pullbacks and the Beck–Chevalley condition
@@ -842,9 +845,11 @@ BicategoriesOfRelations Layer 4; Mathlib
 
 ### 4.1 Division
 
-A double category of relations `D` has *division* (`HasDivision D`) when for every `p : a ⇸ b` and every object
-`c` the monotone map `p ⊙ − : D(b, c) → D(a, c)` has a right adjoint `(−) / p`:
-`p ⊙ n ≤ q` if and only if `n ≤ q / p`, for `n : b ⇸ c` and `q : a ⇸ c`. Prove:
+A double category of relations `D` has *division* (`HasDivision D`) when for every
+`p : a ⇸ b` and every object `c` the monotone map `p ⊙ − : D(b, c) → D(a, c)` has a right adjoint `(−) / p`:
+`p ⊙ n ≤ q` if and only if `n ≤ q / p`, for `n : b ⇸ c` and `q : a ⇸ c`. The definition uses
+only loose composition and the order, and `HasDivision` is stated for every pseudo double
+category. Prove:
 
 - right division: with `q ∖ p := (q° / p°)°`, `− ⊙ p ⊣ (−) ∖ p`, so that `LooseBicat D` is a
   closed bicategory;
@@ -891,18 +896,24 @@ each `D(a, b)` has finite joins.
 
 ### 4.3 Powers
 
-A double category of relations `D` has *powers* (`HasPowers D`) when for every object `a` there are an object
-`P a` and a loose arrow `∈_a : P a ⇸ a` such that for every `R : x ⇸ a` there is a unique tight
-arrow `χ_R : x ⟶ P a` with `R ≅ (χ_R, 𝟙)^* (∈_a) = (χ_R)_! ⊙ ∈_a`. Prove:
+A double category of relations `D` has *powers* (`HasPowers D`) when for every object `a`
+there are an object `P a` and a loose arrow `∈_a : P a ⇸ a` such that for every `R : x ⇸ a`
+there is a unique tight arrow `χ_R : x ⟶ P a` with `R ≅ (χ_R, 𝟙)^* (∈_a) = (χ_R)_! ⊙ ∈_a`.
+The definition uses only companions, loose composition and the order, and `HasPowers` is
+stated for every equipment. Prove:
 
-- `a ↦ P a` with `f ↦ χ_{∈_a ⊙ f_!}` for `f : a ⟶ b` is a functor on the tight category, right
-  adjoint to the functor `f ↦ f_!` from `D₀` to the category of objects and loose arrows modulo
-  isomorphism; `f ↦ χ_{∈_b ⊙ f^*} : P b ⟶ P a` is a contravariant functor;
+- `a ↦ P a` with `R ↦ χ_{∈_a ⊙ R} : P a ⟶ P b` for `R : a ⇸ b` is a functor from the category
+  of objects and loose arrows modulo isomorphism to `D₀`, right adjoint to the functor
+  `f ↦ f_!` from `D₀` to that category: the bijection is `D₀(x, P a) ≅ D(x, a)/≅`,
+  `χ ↦ χ_! ⊙ ∈_a`, natural in `x`. Composed with `f ↦ f_!` it gives the covariant functor
+  `f ↦ χ_{∈_a ⊙ f_!}` on `D₀`, and its value on conjoints gives the contravariant functor
+  `f ↦ χ_{∈_b ⊙ f^*} : P b ⟶ P a`;
 - a double category of relations with powers and a subobject comprehension scheme has
   division;
 - for `D` a double category of relations with a subobject comprehension scheme, `D` has powers
-  if and only if `D₀` has power objects: for each `a` an object `P a` and a subobject of
-  `P a × a` that is universal among subobjects of `x × a`. A category with finite limits and
+  if and only if `D₀` has power objects (`HasPowerObjects D₀`): for each `a` an object `P a`
+  and a subobject `∈_a` of `P a × a` such that every subobject of `x × a` is the pullback of
+  `∈_a` along `χ × 𝟙` for a unique `χ : x ⟶ P a`. A category with finite limits and
   power objects is an elementary topos; conclude that such `D` are, up to equivalence, the
   double categories `Rel(E)` for `E` an elementary topos, and construct from the power object
   of `1` a subobject classifier, an instance of Mathlib's `HasSubobjectClassifier`.
@@ -912,7 +923,8 @@ here.
 
 **Checks.**
 
-- In `RelDbl`, `P X = Set X`, `∈_X` is `fun S x => x ∈ S`, and `χ_R x = {a | R x a}`.
+- In `RelDbl`, `P X = Set X`, `∈_X` is `fun S x => x ∈ S`, and `χ_R x = {a | R x a}`; the
+  right adjoint sends `R : X ⇸ Y` to `fun S => {y | ∃ x ∈ S, R x y}`.
 - Under a subobject comprehension scheme, with `a = 1`, `P 1` classifies subobjects:
   `D(x, 1) ≃ Sub(x)` and `χ` is the classifying arrow; in `RelDbl`, `P 1 ≅ Prop`.
 
@@ -1059,8 +1071,8 @@ and powers; double ologs, instances and the query formulas.
 
 It does not own: pseudo double categories, companions, restriction and extension (Equipments);
 cartesian equipments, local products, tabulators and their general properties, unit-purity,
-the comparison of inclusions with monomorphisms and the Beck–Chevalley conditions in general
-(CartesianDoubleCategories); the definition and internal calculus of bicategories of
+the comparison of inclusions with monomorphisms, the Beck–Chevalley conditions in general and
+comonoid homomorphisms (CartesianDoubleCategories); the definition and internal calculus of bicategories of
 relations and the theorem that the maps of a functionally complete bicategory of relations
 form a regular category (BicategoriesOfRelations); right adjoints to restriction, the regular
 and first-order fibrations of loose arrows and every result of [La26] other than Lemma 10.1,
@@ -1092,7 +1104,8 @@ derivation of the full structure of an elementary topos from power objects.
   `Subobject/Types.lean` supplies `Types.subobjectEquivSet`.
 - `Mathlib/CategoryTheory/Subobject/Classifier/Defs.lean` supplies `Subobject.Classifier`,
   `HasSubobjectClassifier` and `SubobjectRepresentableBy`, used in 4.3. Mathlib has no power
-  objects and no definition of elementary topos at the pin; 4.3 defines power objects.
+  objects and no definition of elementary topos at the pin; 4.3 defines power objects
+  (`HasPowerObjects`).
 - `Mathlib/Logic/Relation.lean` supplies `Relation.Comp`, used for `RelDbl`;
   `Mathlib/CategoryTheory/Category/RelCat.lean` supplies `RelCat`.
 - `Mathlib/CategoryTheory/Limits/Shapes/BinaryProducts.lean` supplies `prod.lift`, `prod.map`,
@@ -1132,7 +1145,8 @@ biequivalences; 3.5 states its last theorem without them.
 - Layer 3 supplies the internal Beck–Chevalley condition (3.1) and its derivation from strong
   tabulators together with the construction of pullbacks (3.2).
 - Layer 4 supplies the passage from invertible cells and tight natural isomorphisms to
-  isomorphisms of loose arrows (4.1, 4.2), consumed in 1.1.
+  isomorphisms of loose arrows (4.1, 4.2), consumed in 1.1, and comonoid homomorphisms with the
+  theorem that every companion is one (4.3), consumed in 1.6.
 
 ### From BicategoriesOfRelations
 
@@ -1172,7 +1186,8 @@ biequivalences; 3.5 states its last theorem without them.
 - [La26] M. Lambert, *Quantification in double-categorical database schemas*,
   [arXiv:2608.00913v2](https://arxiv.org/abs/2608.00913v2).
 - [CW] A. Carboni and R. F. C. Walters, *Cartesian bicategories I*, Journal of Pure and Applied
-  Algebra 49 (1987), no. 1–2, 11–32. Item numbers are those cited by [La22] and [La26].
+  Algebra 49 (1987), no. 1–2, 11–32. Item numbers are those cited by [La22] and [La26];
+  other locators are by section.
 - [Al] E. Aleiferi, *Cartesian double categories with an emphasis on characterizing spans*,
   PhD thesis, Dalhousie University, 2018.
   [arXiv:1809.06940v1](https://arxiv.org/abs/1809.06940v1).
