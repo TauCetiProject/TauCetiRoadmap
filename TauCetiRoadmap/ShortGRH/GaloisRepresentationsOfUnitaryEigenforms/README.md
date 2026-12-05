@@ -127,7 +127,7 @@ CrystallineRepresentationsAndKisinModules §3.1; places of
 | Frobenius datum | a triple `(w, A, s)`: `q_w` prime, `A` over `w`, `s` a geometric Frobenius at `A` of norm `q_w` |
 | `ℓ`, `ℚ̄_ℓ`, `ℂ_ℓ`, `ι` | a prime, an algebraic closure of `ℚ_ℓ`, its completion, a fixed field isomorphism `ι : ℂ ≃ ℚ̄_ℓ` |
 | `ℓ`-adic representation | a homomorphism `r : G_E → GL_n(ℚ̄_ℓ)`; continuity is stated separately |
-| semisimple | over a field `k`, `r : G → GL_n(k)` is semisimple if every `x` in the `k`-span of `r(G)` with `tr(x·r(g)) = 0` for all `g` is `0` (non-degeneracy of the trace form); in characteristic `0` this is the usual notion, `kⁿ` a direct sum of irreducible representations (10.1) |
+| semisimple | over a field `k`, `r : G → GL_n(k)` is semisimple if `kⁿ` is a semisimple representation of `G`: every subrepresentation has a complement (Mathlib `Representation.IsSemisimpleRepresentation`), so that `kⁿ` is a direct sum of irreducible subrepresentations; in characteristic `0` this holds exactly when the trace form is non-degenerate on the `k`-span of `r(G)`, every `x` in that span with `tr(x·r(g)) = 0` for all `g` being `0` (2.1 (f), (g)), the form in which [ShortProof] states semisimplicity |
 | `𝔸_f`, `Ô` | the finite adeles and the completed integers of `E` |
 | `G_f(n)`, `K₀`, `U(n)(E)` | as in AdelicUnitaryGroupsAndAlgebraicModularForms §3.1: the finite adelic points `{g ∈ GL_n(𝔸_f) : ḡᵀg = 1}` of the unitary group of the standard definite hermitian form `x₁x̄₁ + ⋯ + xₙx̄ₙ`; `K₀ = G_f(n) ∩ GL_n(Ô)`; the rational points |
 | `ι_w`, `K_w` | for split `w`, the embedding `GL_n(E_w) → G_f(n)` of AdelicUnitaryGroupsAndAlgebraicModularForms §3.1 (component `g` at `w`, the component forced by unitarity at `w̄`, `1` elsewhere); for any finite `w`, split or not, `K_w` the elements of `K₀` supported at `w` and `w̄`, and `f` is *spherical at `w`* if `K_w` fixes it, as in WeilRepresentationsOnBanachSpacesOfData §9.2 |
@@ -203,7 +203,10 @@ most Frobenii at `g` is a proper filter.
 
 **In standard terms.** By (b), a property of all but finitely many places holds for most Frobenius data; the converse
 fails (10.2 (c)). 10.2 compares attachment along this filter with the usual attachment at all but finitely many
-places.
+places. The cofinite filter of places does not take the place of this one: in 4.1 a monic polynomial of degree `n` that
+kills `r(s)` is the characteristic polynomial of `r(s)` only where `r(s)` is non-derogatory, an open condition on `s`
+that need not hold at all but finitely many places, and the representations glued in 6.4 (c) are compared with `P_w`
+at sets of places that depend on `T`.
 
 *Needs:* `ArithmeticGaloisRepresentations §5.1` (Chebotarev's density theorem); Tau Ceti
 `NumberField.Chebotarev.infinite_frobeniusPrimeSet_inter_setOf_inertiaDeg_eq_one` (existence form);
@@ -309,6 +312,10 @@ Let `P = (P_w)` be a system of complex polynomials indexed by the finite places 
   attached to `P` is compatible with `f` in rank `N` at every place of `Ω` over `w`. When `N = n` it is written
   `SphCompat(E, n, w)`.
 
+Attachment at almost all places (10.2) does not take the place of this notion: the limit of 6.3 (a) bounds the
+coefficients of `det(X − R(s)) − ι(P_w)` by `η` on a member of the filter that depends on `η`, and 6.4 (a), (c)
+compare representations of open subgroups `N ⊆ G_E`, through `j`, with the polynomials `P_w` of `E`.
+
 **In standard terms.** A representation attached to `P` in the usual sense, at almost all places (10.2: trivial on
 inertia, with characteristic polynomial `ι(P_w)` at geometric Frobenius, at all but finitely many places of prime
 norm), is attached to `P` in the sense above, and when one exists the representations attached to `P` in the sense
@@ -354,21 +361,31 @@ avatars).
 
 ## Layer 2: Semisimple representations, lattices, pseudocharacters and limits of traces
 
-Semisimplicity is non-degeneracy of the trace form on the span of the image, over an algebraically closed field of
-characteristic `0`. This layer gives the conjugacy, continuity and cancellation statements, lattices, a weak form of the
-pseudocharacter theorem, and the passage of traces to the limit that the weight congruences of Layer 3 require.
+Over a field of characteristic `0`, semisimplicity is non-degeneracy of the trace form on the span of the image
+(2.1 (f), (g)), the form in which [ShortProof] states and uses it. This layer gives the conjugacy, continuity and
+cancellation statements, lattices, a weak form of the pseudocharacter theorem, and the passage of traces to the limit
+that the weight congruences of Layer 3 require.
 
 ### 2.1 Semisimple representations: conjugacy, continuity, twists and cancellation
 
 *Origin:* adapted from the published theory of semisimple representations in characteristic zero (Wedderburn–Artin,
-Clifford, Brauer–Nesbitt): here semisimplicity is non-degeneracy of the trace form, and the cancellation of two
-families of characters with no common member is added.
+Clifford, Brauer–Nesbitt): here semisimplicity is read through the non-degeneracy of the trace form ((f), (g)), and
+the cancellation of two families of characters with no common member is added.
 
 *Method of the formal proof:* the Wedderburn–Artin theorem for maps whose span is semiprime writes the representation
 through a product of matrix algebras; Clifford's theorem handles a normal subgroup; an intertwiner is built from the
 matrix units; continuity follows because the entries of `r(g)` are linear functionals of the traces of `r(gh)`; for
 cancellation, the virtual character takes natural values on the primitive idempotents of a common Wedderburn
 decomposition, so it is a character.
+
+*Proof route* of (f), (g), not part of the formal proof, which defines semisimplicity by the trace form:
+(f) an element `x` of the Jacobson radical of `A` makes every `xa`, `a ∈ A`, nilpotent, so `tr(xa) = 0` and `x = 0`;
+a finite-dimensional algebra with zero radical is semisimple, and so is every module over it, `kⁿ` among them. (g) the
+radical of `A` acts by zero on every simple module, so a faithful semisimple module makes `A` semisimple; in
+characteristic `0` it stays semisimple after extension of scalars to an algebraic closure `k̄`, where
+`A ⊗ k̄ ≅ Π_i M_{d_i}(k̄)` acts on `k̄ⁿ ≅ ⊕_i (k̄^{d_i})^{m_i}` with every `m_i ≥ 1`, so that
+`tr(xy) = Σ_i m_i·tr(x_iy_i)`; this form is non-degenerate, because the trace form of a matrix algebra is and every
+`m_i` is invertible in `k̄`, and non-degeneracy over `k̄` gives it over `k` (the Gram determinant on a basis of `A`).
 
 Let `k` be an algebraically closed field of characteristic `0`, `G` a group, and `r : G → GL_n(k)` semisimple.
 (a) For a homomorphism `f : H → G` with normal image, `r ∘ f` is semisimple.
@@ -381,10 +398,17 @@ representations with equal traces are conjugate.
 (e) Let `r_0, r_1 : G → GL_{n+t}(k)` be semisimple and `ψ_{i,1}, …, ψ_{i,t} : G → k^×` characters (`i = 0, 1`) with
 `ψ_{0,l} ≠ ψ_{1,l′}` for all `l, l′`. If `tr r_i − Σ_l ψ_{i,l}` is the same function `T` for `i = 0, 1`, then `T = tr s`
 for a semisimple `s : G → GL_n(k)`.
+(f) Let `k` be any field, `r : G → GL_n(k)` a homomorphism and `A` the `k`-span of `r(G)`. If the trace form
+`(x, y) ↦ tr(xy)` is non-degenerate on `A`, then `A` is a semisimple algebra and `r` is semisimple.
+(g) In (f), if `k` has characteristic `0`, `r` is semisimple exactly when the trace form is non-degenerate on `A`.
 
-The library has the uniqueness half of (b) for semisimple representations in Mathlib's sense, over any field of
-characteristic `0`: `Representation.nonempty_equiv_of_character_eq_of_isSemisimpleRepresentation`; using it needs the
-equivalence of semisimplicity with the non-degeneracy of the trace form.
+The library has the uniqueness half of (b) over every field of characteristic `0`, for finite-dimensional semisimple
+representations of a monoid with the same character:
+`Representation.nonempty_equiv_of_character_eq_of_isSemisimpleRepresentation`. It has the analogue of (f), (g) for the
+regular trace form of a finite-dimensional algebra, `TauCeti.isSemisimpleRing_of_nondegenerate_regularTraceForm` and, in
+characteristic `0`, `TauCeti.isSemisimpleRing_iff_nondegenerate_regularTraceForm`; Mathlib's
+`Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule` relates the semisimplicity of the
+Conventions to that of `kⁿ` as a module over the group algebra.
 
 *Needs:* none.
 
@@ -441,9 +465,18 @@ Let `k` be an algebraically closed field of characteristic `0`, `G` a group and 
 every polynomial `B` in variables indexed by `G` that vanishes at `(tr x(g))_{g∈G}` for every homomorphism
 `x : G → GL_n(k)` also vanishes at `(T(g))_{g∈G}`. Then `T = tr r` for a semisimple `r : G → GL_n(k)`.
 
-The hypothesis implies the pseudocharacter identities of dimension `n`, so the semisimple reconstruction of
-`IntegralHeckeAndGaloisDeterminants §1.2`, with the identification of determinants and pseudocharacters over
-`ℚ`-algebras of its §0.5, also gives the statement.
+**In standard terms.** The statement is also a consequence of the semisimple reconstruction of field determinants,
+IntegralHeckeAndGaloisDeterminants §1.2, with its §§0.2, 0.5: for `n = 0` the polynomial `X_g` vanishes at the traces of
+the representations of rank `0`, so `T = 0`, the trace of the representation of rank `0`. Let `n ≥ 1` and extend `T`
+linearly to `k[G]`. The polynomials `X_1 − n`, `X_{gh} − X_{hg}` and, for `g_1, …, g_{n+1} ∈ G`,
+`Σ_{σ∈S_{n+1}} sgn(σ) Π X_{g_{j_1}⋯g_{j_s}}`, the product over the cycles `(j_1 … j_s)` of `σ`, vanish at the traces of
+every homomorphism `x : G → GL_n(k)`, whose linear extension to `k[G]` is an algebra map to `M_n(k)` and has an
+`n`-dimensional pseudocharacter as trace (IntegralHeckeAndGaloisDeterminants §0.2, *Pseudocharacters*). So they vanish
+at `T`, and, the identities being multilinear, `T` is an `n`-dimensional `k`-valued pseudocharacter on `k[G]`. As `k` is
+a `ℚ`-algebra, `T` is the trace of an `n`-dimensional determinant `D` on `k[G]` (§0.5 there, *Over ℚ-algebras
+determinants are pseudocharacters*); as `k` is algebraically closed, `D = det ∘ ρ` for an algebra map
+`ρ : k[G] → M_n(k)` that makes `kⁿ` a semisimple `k[G]`-module (§1.2 there, *Semisimple reconstruction of field
+determinants*). Then `r = ρ|_G` takes values in `GL_n(k)`, is semisimple, and has trace `T`, the trace of `D = det ∘ ρ`.
 
 *Needs:* 2.1.
 
@@ -758,7 +791,10 @@ identity of twisted and stable orbital integrals (`EndoscopicTransferAndUnitaryT
 **In standard terms.** Let `f` have a nonzero component in an automorphic representation whose weak base change to
 `GL_n` is an isobaric sum of cuspidal representations. An automorphic representation over `E′` whose weak base change
 to `GL_n` is the cyclic base change of that one, and which is spherical at the places not split over `E′⁺` above the
-step-unramified places where `f` is spherical, contains a weak base change of `f` in the sense above (10.6).
+step-unramified places where `f` is spherical, contains a weak base change of `f` in the sense above (10.6). For a
+cuspidal cyclic base change, 10.6 (b) gives this descent, with a weak base change off a finite set of places that it
+does not control; 6.4 (d) applies 5.9 off `∅` to every form of odd rank, among them the theta lifts of 7.3, whose base
+change to the general linear group is not cuspidal, and 5.10 (c), 5.11 (b) prescribe the data at a given place.
 
 *Needs:* AdelicUnitaryGroupsAndAlgebraicModularForms §§1.4, 3.1 (operators of functions; `G_f(n)`, levels).
 
@@ -1163,7 +1199,8 @@ all `g`, then `ρ` is compatible with `f` in rank `a` at every place over `u`.
 place such that `u` and every place above `ℓ` lie over places of `ℚ(√−D)` split prime to the discriminant. Then
 `SphCompat(E, a, u)` holds.
 
-*Needs:* 1.5, 1.6, 2.4, 3.3, 4.3, 6.1, 6.2; CrystallineRepresentationsAndKisinModules §6.4 (local clauses at trace limits).
+*Needs:* 1.5, 1.6, 2.1, 2.4, 3.3, 4.3, 6.1, 6.2; CrystallineRepresentationsAndKisinModules §6.4 (local clauses at trace
+limits).
 
 [ShortProof], `Lib/GaloisRep/Main/SplitCase` (`New.GaloisRep.IsPlaceApart`, `New.GaloisRep.exists_place_apart`, `New.HasHeckePolyAt.coeff_pred_mem`, `New.GaloisRep.exists_attached_of_isApproximatingMonoid`, `New.GaloisRep.exists_isLevel_of_localCongruence_hom`, `New.GaloisRep.isCompatibleAt_of_isApproximatingMonoid`, `New.GaloisRep.sphericalCompat_of_split`)
 
@@ -1221,9 +1258,11 @@ restriction of `θ` to `E_w^×`), with labelled Hodge–Tate weight `−n_σ` at
 complex embedding `σ` (cyclotomic character of weight `−1`). This is the standard local behaviour of the `ℓ`-adic
 character of an algebraic Hecke character: `AutomorphicGaloisRepresentationsPartII` AG2.0 (The `l`-adic character
 `r_{l,ι}(χ)` of an algebraic Hecke character, its Hodge–Tate numbers and its weight) away from `ℓ` and for the
-weights, and above `ℓ` the rank-one case of AG2.6 (Full polarized local–global compatibility at `ℓ`), which local
-class field theory supplies; `r_θ` is the character of AG2.0 of the Hecke character with finite part `θ`, as both take
-the value `ι(θ(ϖ_w))` at the geometric Frobenius elements of the places away from `ℓ` where `θ` is unramified
+weights, and above `ℓ` the case `n = 1` of AG2.6 (Nonselfdual de Rham comparison at `ℓ`): for an algebraic Hecke
+character `χ` of a CM field and a place `w ∣ ℓ`, the restriction of `r_{ℓ,ι⁻¹}(χ)` to `G_{E_w}` is de Rham with `N = 0`
+and Weil–Deligne representation `ι∘χ_w∘Art_{E_w}^{−1}` (the `ι` of AG2.0 is the inverse of the `ι` here). Taking for `χ`
+the Hecke character with finite part `θ`, of weight `a_τ = −n_τ` in the sense of AG2.0, `r_θ` is `r_{ℓ,ι⁻¹}(χ)`, as both
+take the value `ι(θ(ϖ_w))` at the geometric Frobenius elements of the places away from `ℓ` where `θ` is unramified
 (IdelicReciprocityCountsAndCyclotomicClassGroups §9.1 (a)), which are dense (`ArithmeticGaloisRepresentations §5.1`).
 
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1` states the Galois
@@ -1342,42 +1381,8 @@ characteristic polynomial `P_w(BC(Π)_w; X)` of Frobenius at every `w ∤ ℓ` a
 de Rham with labelled weights `{i − 1 − λ_{τ,i}}` at every `w ∣ ℓ`, and crystalline at each `w ∣ ℓ` at which `BC(Π)_w` is
 unramified. (Its `ι` is an isomorphism `ℚ̄_ℓ ≅ ℂ`, the inverse of the `ι` of this roadmap.) Here `[E⁺:ℚ] ≥ 2` holds, since
 `E` contains `ℚ(ζ_5040)`. The route does not use §16.1, and the statement above is the target of the route; it is also
-a consequence of §16.1, as follows, through the comparisons of 10.3 named in (iv); 10.4 states the result.
-
-(i) *From `f` to `Π`.* By `AutomorphicFormsOnReductiveGroups §7.5` (automorphic realisation of the forms with
-`F(γg) = ρ(γ)F(g)`; `π_∞ ≅ V_ℂ^∨` for irreducible coefficients), an eigenform `f` has a nonzero component in an automorphic
-representation `Π` of the unitary group, and the projection commutes with right translation, so `Π` has a vector fixed by
-`K_w` wherever `f` is spherical at `w`, with the eigenvalues of `f` under the `T_{w,j}` at split such `w`. The coefficient
-representation `ρ_κ` lets a component act through its entrywise conjugate (AdelicUnitaryGroupsAndAlgebraicModularForms
-§6.1), so it is the dual of the representation of highest weight `λ_v` read through `Φ_v`, and `Π_v` has highest weight
-`λ_v` at `τ = Φ_v` and `−w₀λ_v` at the other embedding over `v`.
-(ii) *Existence.* `BC(Π)_w` is unramified wherever `Π` is, and at a split `w` it is the component of `Π` read on `GL_n(E_w)`
-(§16.1, with the local matching at unramified and split finite places of
-`EndoscopicTransferAndUnitaryTraceComparison §6.29`). At a split `w ∤ ℓ` where `f` has Hecke polynomial `Q`, the Satake
-parameters `α_i` of `Π_w` have `q_w^{j(n−j)/2}e_j(α)` as eigenvalue of `T_{w,j}`, so
-`P_w(BC(Π)_w; X) = Π_i (X − q_w^{(n−1)/2}α_i) = H_{q_w,n}(t) = Q`. Hence the characteristic polynomial of `r_{ℓ,ι}(Π)` at
-every geometric Frobenius over `w` is `ι(P_w)`, for all but finitely many `w` of prime norm, and `r_{ℓ,ι}(Π)` is attached
-to `P` in the sense of 1.5, with `O = V` in 1.2 and equality in place of the bound by `η`.
-(iii) *Every attached representation.* Two representations attached to `P` have the same traces (1.6 (b)), so they are
-conjugate (2.1 (b)), and the local conditions of 1.3 are unchanged by conjugation. So it is enough to treat
-`r_{ℓ,ι}(Π)`.
-(iv) *Local conditions at a place where `f` is spherical.* For `w ∤ ℓ`: `r_{ℓ,ι}(Π)` is unramified over `w` by §16.1, and
-at a split `w` the polynomial `ι(Q)` is the characteristic polynomial of geometric Frobenius, so it kills it. For `w ∣ ℓ`:
-§16.1 gives a crystalline representation with labelled weights `{i − 1 − λ_{v,i}}` at `Φ_v` and, since
-`λ_{τ∘c} = −w₀λ_τ`, `{λ_{v,i} + n − i}` at the other embedding, which are the jumps `J_κ` in rank `n`. Reading this in the
-terms of 1.3 is 10.3 (b): it rests on the comparison of the auxiliary `B_max` criteria and Hodge–Tate jumps of
-CrystallineRepresentationsAndKisinModules §3.1 with the imported crystalline predicate and the notions of
-PadicHodgeTheory §§3.3–3.5,
-which is CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory). The signs agree as
-they stand: in §16.1 and in 3.1 of
-that roadmap the cyclotomic character has weight, respectively jump, `−1` (in PadicHodgeTheory it has weight `+1`, so
-a jump `u` is a weight `−u` there). The last clause at a split `w ∣ ℓ` (that `ι(Q)` kills the
-linearised Frobenius on the periods) is not in §16.1: it follows from §15.1 of that roadmap applied to each block
-`π_i ⊗ |det|^{s_{ij}}`, whose parameter at `w` is a sum of unramified characters with `N = 0`, which gives
-`WD(D_pst)^{F-ss} ≅ ι⁻¹rec^T` on all of `W_{E_w}`; reading it in the terms of 1.3 is again 10.3 (b), through the
-comparison of the linearised
-Frobenius of CrystallineRepresentationsAndKisinModules §3.1 with the Frobenius of `WD(D_pst)` in
-CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory).
+a consequence of §16.1, through the comparisons of 10.2 and 10.3: the route of 10.4 gives the derivation, and 10.4 (d)
+states the result.
 
 *Needs:* 6.4, 7.1, 7.2; 1.6; IdelicReciprocityCountsAndCyclotomicClassGroups §§8.5, 9.1 (unramified `θ_{k,j}(μ)`;
 `ℓ`-adic avatars).
@@ -1511,6 +1516,11 @@ zero on `y`, such that `Π_i (X − ι(θ_i(ϖ)d_i^b))` kills `F·T^b` for every
 `diag(ϖ, 1, …, 1)`, then
 `tr((T − 1)M)·G(U)y = tr(G(F)(T − 1)M)·y` (through `ι`) for every complex polynomial `G` and every matrix `M`.
 
+In the literature the compatibility at a Taylor–Wiles place is a splitting `r|_{G_{E_w}} ≅ s ⊕ ψ` of a lift, which
+Hensel's lemma gives from a decomposition `s̄ ⊕ ψ̄` of the residual representation in which the eigenvalue of Frobenius
+on `ψ̄` is not one of `s̄` (PotentialAutomorphyInfrastructurePartII §4.1). (b) is an identity in characteristic `0` for
+the representation `r_x` and uses no decomposition of a residual representation.
+
 *Needs:* 7.4, 8.2; IdelicReciprocityCountsAndCyclotomicClassGroups §2.1 (local Artin map at a place);
 IntegralRepresentationsOfGeneralLinearGroups §§6.1, 6.7 (parahoric subgroups, exponents, eigenspaces).
 
@@ -1531,11 +1541,25 @@ is a product of linear factors. Then the form is an Iwahori eigenvector whose ch
 applied to units of `E_w`, yields the killing polynomial; the passage from local Artin symbols of units to tame
 exponents (IdelicReciprocityCountsAndCyclotomicClassGroups §§1.4, 2.1) puts it in the stated form.
 
-For a place `A` of `Ω` over `w`, `h ≥ 1` and a faithful character `T` of the multiplicative group of an algebraically closed
-extension of `k_w` (as in 8.1), `s ∈ G_E` has *tame exponent* `a` at level `h` if `s ∈ I_A` and, for a uniformiser `π ∈ E` at
-`w` and `z ∈ Ω` with `z^{q_w^h − 1} = π`, the unit `s(z)/z` reduces to an element on which `T` takes the value
-`exp(2πi/(q_w^h − 1))^a`, the reduction being by a homomorphism from the integers of `Ω` that kills the maximal ideal of `A` and
-extends `𝒪_E → k_w`. At every level `h!`, every element of `I_A` has a tame exponent, and some element has tame exponent `1`.
+For a place `A` of `Ω` over `w`, `h ≥ 1` and a faithful character `T` of the multiplicative group of an algebraically
+closed extension of `k_w` (as in 8.1), let `p` be the characteristic of `k_w`, `m = q_w^h − 1`, which is prime to `p`,
+`e : Ω → ℚ̄_p` an embedding inducing `A` and `j : D_A → Gal(ℚ̄_p/E_w)` the isomorphism it gives
+(IdelicReciprocityCountsAndCyclotomicClassGroups §1.3 (a), (b)); `j` carries `I_A` onto the inertia group of `E_w`, both
+being the elements that act trivially on the residue field, which `e` identifies. For `s ∈ I_A` let `κ_A(s)` be the
+`m`-th root of unity of `Ω` such that `e(κ_A(s))` is the value at `j(s)` of the Kummer character at level `m` of a
+uniformiser of `E_w` on the inertia group of `E_w` (`TauCeti.inertiaKummerCharacter`, for the local field `E_w` with
+algebraic closure `ℚ̄_p`). Then `s ∈ G_E` has *tame exponent* `a` at level `h` if `s ∈ I_A` and
+`T(φ(κ_A(s))) = exp(2πi/m)^a` for some homomorphism `φ` from the integers of `Ω` to the field of `T` that kills the
+maximal ideal of `A` and extends `𝒪_E → k_w`. `κ_A` does not depend on the uniformiser
+(`TauCeti.inertiaKummerCharacter_eq_of_isUniformizer`), nor on `e`, being `s ↦ s(z)/z` by the presentation below.
+Prove the presentation: for every uniformiser `π ∈ E` at `w` and every `z ∈ Ω` with `z^m = π`, `κ_A(s) = s(z)/z` for
+every `s ∈ I_A` (`e(π)` is a uniformiser of `E_w` and `e(z)` an `m`-th root of it, so
+`TauCeti.coe_inertiaKummerCharacter_apply` gives the value `j(s)(e(z))/e(z) = e(s(z)/z)`). So `s` has tame exponent
+`a` at level `h` exactly when `s ∈ I_A` and, for a uniformiser `π ∈ E` at `w` and `z ∈ Ω` with `z^m = π`, the unit
+`s(z)/z` reduces to an element on which `T` takes the value `exp(2πi/m)^a`, the reduction being by a homomorphism from
+the integers of `Ω` that kills the maximal ideal of `A` and extends `𝒪_E → k_w`: the form in which the formal proof
+defines it. This presentation is a theorem, not a second definition. At every level `h!`, every element of `I_A` has a
+tame exponent, and some element has tame exponent `1`.
 Let `E` be a CM field with Weil data, `f` a form of weight `κ` on `U(n)` (`n ≥ 1`) that is an eigenform for `P`, `r` attached to `P`,
 `w` split, and suppose `f` has the product label `(d, c, χ, t)` at `w`. Let `A` lie over `w`. Then (a) `r` is of finite type at
 `A`, (b) `r` has the jumps `J_κ` at `A`, and (c) for every `s` of tame exponent `a` at level `d!`, the polynomial
@@ -1551,14 +1575,21 @@ the Weil groups of unramified extensions of `E_w`, and its characteristic polyno
 at level `d!` is `Π_x (X − T^a(x))`. When `c` is a product of linear factors over `k_w`, this description follows from
 the form of `Π_w` at Iwahori level, and (a)–(c) are consequences of the standard comparison (10.5 (c), (d)); for
 general `c` the route proves (a)–(c) through the base changes of 5.11, which make the polynomial of the label split.
+The reduction at `A` of `κ_A` is the fundamental character of niveau `h·[k_w : 𝔽_p]` of PadicLocalLanglandsForGL2Qp
+§0.3, the reduction of the Kummer character of a root of a uniformiser, read on `I_A` through `j`. As `φ` ranges over
+the embeddings over `k_w`, the tame exponents of `s` at level `h` are determined up to multiplication by a power of
+`q_w` modulo `m`.
 
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §14.2` is the depth-zero
 comparison away from `ℓ` for regular algebraic polarized cuspidal representations of `GL_n` over a CM field, at a place
 of depth zero up to twist where the supercuspidal support is pairwise unlinked, with `N = 0` and the isomorphism class
 on inertia; the case above `ℓ` is its §15.1.
 
-*Needs:* 5.11, 8.1, 8.2; 5.1; IdelicReciprocityCountsAndCyclotomicClassGroups §§1.4, 2.1 (tame inertia; local Artin map);
-IntegralRepresentationsOfGeneralLinearGroups §§4.4, 5.3, 5.4 (names of characters, labels, Shintani lifts).
+*Needs:* 5.11, 8.1, 8.2; 5.1; IdelicReciprocityCountsAndCyclotomicClassGroups §§1.3, 1.4, 2.1 (decomposition groups as
+Galois groups of completions; tame inertia; local Artin map); Tau Ceti `TauCeti.inertiaKummerCharacter`,
+`TauCeti.coe_inertiaKummerCharacter_apply`, `TauCeti.inertiaKummerCharacter_eq_of_isUniformizer` (the Kummer character
+of inertia); IntegralRepresentationsOfGeneralLinearGroups §§4.4, 5.3, 5.4 (names of characters, labels, Shintani
+lifts).
 
 [ShortProof], `Lib/GaloisRep/LocalGlobal/LabelCompatibility` (`New.GaloisRep.IsTameExponent`, `New.GaloisRep.IsLabelledAt`, `New.GaloisRep.IsTameExponent.pow_apply_charName`, `New.GaloisRep.exists_isTameExponent`, `New.GaloisRep.Attached.isLabelledAt_one`, `New.GaloisRep.exists_isStepOfLocalChar_inert`, `New.GaloisRep.Attached.isLabelledAt`)
 
@@ -1613,7 +1644,11 @@ algebra consists of the functions on eigensystems whose action keeps the integra
 condition, and (b) holds with no hypothesis on the stabilisers. If the integral forms were free over the group ring of
 `Δ` (as §3.4 there gives in its setting, for abelian `ℓ`-groups, when no stabiliser has an element of order `ℓ`), the
 projection onto the coefficient of `1` for a basis would have conjugates under `Δ` adding up to the identity, which is
-(b) with `1` in place of `c`; (b) is the form of this that holds for every `Δ`.
+(b) with `1` in place of `c`; (b) is the form of this that holds for every `Δ`. At the level `K₀`, for `E` containing a
+primitive `5040`-th root of unity, the hypothesis of §3.4 fails for `ℓ ∈ {2, 3, 5, 7}`: the scalar matrix `ζ_ℓ` lies in
+`U(n)(E) ∩ gK₀g⁻¹` for every `g`, an element of order `ℓ` in every stabiliser. The Taylor–Wiles data of §4.1 there are
+defined for an absolutely irreducible residual representation, while the places here serve Ribet's method (Layer 9),
+for representations that are residually reducible.
 
 *Needs:* 1.2, 7.4, 8.1; AdelicUnitaryGroupsAndAlgebraicModularForms §§1.4, 3.9 (class sums, stabilisers; congruence
 levels); IntegralRepresentationsOfGeneralLinearGroups §6.1 (pro-`p` Iwahori operators `U_t`).
@@ -1700,27 +1735,21 @@ layer.
 
 ### 10.1 Semisimplicity and the non-degenerate trace form
 
-*Origin:* comparison of the definition of semisimplicity in the Conventions with the usual one; not part of the formal
-proof.
+*Origin:* comparison of the semisimplicity of the Conventions with the non-degeneracy of the trace form, the form in
+which the formal proof states semisimplicity; not part of the formal proof.
 
-*Route:* (a) an element `x` of the Jacobson radical of `A` makes every `xa`, `a ∈ A`, nilpotent, so `tr(xa) = 0` and
-`x = 0`; a finite-dimensional algebra with zero radical is semisimple, and so is every module over it. (b) the radical
-of `A` acts by zero on every simple module, so a faithful semisimple module makes `A` semisimple; in characteristic
-`0` it stays semisimple after extension of scalars to an algebraic closure `k̄`, where `A ⊗ k̄ ≅ Π_i M_{d_i}(k̄)` acts
-on `k̄ⁿ ≅ ⊕_i (k̄^{d_i})^{m_i}` with every `m_i ≥ 1`, so that `tr(xy) = Σ_i m_i·tr(x_iy_i)`; this form is
-non-degenerate, because the trace form of a matrix algebra is and every `m_i` is invertible in `k̄`, and
-non-degeneracy over `k̄` gives it over `k` (the Gram determinant on a basis of `A`). (c) is a computation.
+*Route:* (a) is 2.1 (f). (b) is 2.1 (g). (c) is a computation.
 
 Let `k` be a field, `G` a group, `r : G → GL_n(k)` a homomorphism and `A ⊆ M_n(k)` the `k`-span of `r(G)`, a subalgebra.
-(a) If `r` is semisimple in the sense of the Conventions (the trace form `(x, y) ↦ tr(xy)` is non-degenerate on `A`),
-then `A` is a semisimple algebra and `kⁿ` is a semisimple representation of `G`, a direct sum of irreducible
-subrepresentations (Mathlib's `IsSemisimpleModule` over the group algebra), in every characteristic.
-(b) If `k` has characteristic `0`, the converse holds: `r` is semisimple in the sense of the Conventions exactly when
-`kⁿ` is a semisimple representation of `G`.
+(a) If the trace form `(x, y) ↦ tr(xy)` is non-degenerate on `A`, then `A` is a semisimple algebra and `kⁿ` is a
+semisimple representation of `G`, a direct sum of irreducible subrepresentations (Mathlib's `IsSemisimpleModule` over
+the group algebra), in every characteristic.
+(b) If `k` has characteristic `0`, the converse holds: `kⁿ` is a semisimple representation of `G` exactly when the trace
+form is non-degenerate on `A`.
 (c) In characteristic `p > 0` the converse fails: the trivial representation of rank `p` is semisimple, while `A = k`
 and `tr(1) = p = 0`.
 
-*Needs:* none.
+*Needs:* 2.1.
 
 ### 10.2 Attached representations and attachment at almost all places
 
@@ -1730,8 +1759,8 @@ functoriality under twist, dual, conjugation and base change); not part of the f
 
 *Route:* (a) for `w` outside the exceptional set, every Frobenius datum `(w, A, s)` satisfies the bound of 1.5 for
 every `η`, so the condition of 1.2 holds with `O = V`. (b) a representation attached to `P` in the sense of 1.5 has
-the traces of `r₀` (1.6 (b), with (a)); both are semisimple in the sense of the Conventions (10.1 (b) for `r₀`), so
-they are conjugate (2.1 (b)); conversely the conditions of (a) and of 1.5 are unchanged by conjugation. (c) every
+the traces of `r₀` (1.6 (b), with (a)); both are semisimple, so they are conjugate (2.1 (b)); conversely the
+conditions of (a) and of 1.5 are unchanged by conjugation. (c) every
 Frobenius datum at `w_k` has `s ∈ H_k = Gal(Ω/E(μ_{ℓ^k}))`; the `H_k` decrease to a closed subgroup of infinite index,
 which has empty interior, so a nonempty open `V` is contained in no `H_K` for `K` large, and then `O = V ∖ H_K` is a
 nonempty open set that meets no Frobenius datum at `w_k` for `k ≥ K`, which is the condition of 1.2 for the stated
@@ -1739,7 +1768,7 @@ sets. With 1.2 (a), the sets of data at which the bound of 1.5 holds for `P` and
 contain most Frobenii together.
 
 Let `E ⊂ Ω` be a number field, `P = (P_w)` a system of complex polynomials indexed by the finite places, and `ℓ`, `ι`
-as in the Conventions. A continuous `r₀ : G_E → GL_n(ℚ̄_ℓ)`, semisimple in the usual sense, is *attached to `P` at
+as in the Conventions. A continuous semisimple `r₀ : G_E → GL_n(ℚ̄_ℓ)` is *attached to `P` at
 almost all places* if, for all but finitely many finite places `w` of prime norm, `r₀` is trivial on `I_A` and
 `det(X − r₀(s)) = ι(P_w)` for every place `A` over `w` and every geometric Frobenius `s` at `A` of norm `q_w`. When
 `P_w` is, for all but finitely many `w`, the polynomial `P_w(π_w; X)` of a regular algebraic cuspidal representation
@@ -1757,7 +1786,7 @@ the existence form of Chebotarev's theorem cited in 1.2 applied to the trivial c
 Frobenius data that contains all data at the places other than the `w_k` contains most Frobenii, so a system `P′` that
 differs from `P` only at the `w_k` has the same attached representations, in the sense of 1.5, as `P`.
 
-*Needs:* 1.2, 1.5, 1.6, 2.1, 10.1; `AutomorphicGaloisRepresentationsPartII` AG2.0 (A Galois representation attached to
+*Needs:* 1.2, 1.5, 1.6, 2.1; `AutomorphicGaloisRepresentationsPartII` AG2.0 (A Galois representation attached to
 `π` at the good places, and its functoriality under twist, dual, conjugation and base change).
 
 ### 10.3 The local conditions of 1.3 and the standard local conditions
@@ -1840,33 +1869,49 @@ Weil–Deligne adapter); `PadicHodgeTheory §5.3` (Potentially semistable period
 *Origin:* the standard theorem from which 7.3 is adapted (7.3, *Origin*), in its form for definite unitary groups
 through weak base change to `GL_n`; not part of the formal proof.
 
-*Route:* (a) is 7.3 (i). (b) `BC(Π)` and its blocks are given by `EndoscopicTransferAndUnitaryTraceComparison §6.29`
-(`[E⁺:ℚ] ≥ 2`, as `E` contains `ℚ(ζ_5040)`), and `r_{ℓ,ι}(Π)` by
+*Route:* (a) By `AutomorphicFormsOnReductiveGroups §7.5` (automorphic realisation of the forms with `F(γg) = ρ(γ)F(g)`;
+`π_∞ ≅ V_ℂ^∨` for irreducible coefficients), an eigenform `f` has a nonzero component in an automorphic representation
+`Π` of the unitary group, and the projection commutes with right translation, so `Π` has a vector fixed by `K_w`
+wherever `f` is spherical at `w`, with the eigenvalues of `f` under the `T_{w,j}` at split such `w`. The coefficient
+representation `ρ_κ` lets a component act through its entrywise conjugate (AdelicUnitaryGroupsAndAlgebraicModularForms
+§6.1), so it is the dual of the representation of highest weight `λ_v` read through `Φ_v`, and `Π_v` has highest weight
+`λ_v` at `τ = Φ_v` and `−w₀λ_v` at the other embedding over `v`. (b) `BC(Π)` and its blocks are given by
+`EndoscopicTransferAndUnitaryTraceComparison §6.29` (`[E⁺:ℚ] ≥ 2`, as `E` contains `ℚ(ζ_5040)`), and `r_{ℓ,ι}(Π)` by
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1`, from
-`AutomorphicGaloisRepresentationsPartII` AG2.3 (Arbitrary regular conjugate-self-dual existence) and AG2.2 (Twisting
-an essentially self-dual form into unitary type) for each block; for `ℓ` odd with every place above `ℓ` split in `E`
-it is also the representation of `PotentialAutomorphyInfrastructurePartII §3.6`, as §16.1 notes. At all but finitely
-many places `w` of prime norm, `w` is split and `f` has Hecke polynomial `P_w` at `w`, and the Satake computation of
-7.3 (ii) gives `P_w(BC(Π)_w; X) = P_w`; so §16.1 gives attachment at almost all places, and 10.2 (b) the rest. (c)
-Away from `ℓ`: §16.1, with `BC(Π)_w` unramified wherever `Π` has a vector fixed by `K_w` (the local matching at split
-and at unramified places of §6.29; `K_w` is hyperspecial at the places not split, `E/E⁺` being unramified), and 7.3
-(ii) at a split `w`. Above `ℓ`: §16.1 gives crystallinity and the labelled weights, which are `J_κ` by the computation
-of 7.3 (iv) (`AutomorphicGaloisRepresentationsPartII` AG2.0 (The Hodge–Tate multiset attached to a weight:
-`HT_τ = {a_{ιτ,1} + n − 1, …, a_{ιτ,n}}`) for the weight `a_σ = −w₀λ_σ` of `BC(Π)`), read through 10.3 (b). At a split
-`w ∣ ℓ`, `BC(Π)_w`, which is `Π_w` read through `ι_w`, is unramified, so its parameter is unramified with `N = 0`
-(`AutomorphicGaloisRepresentationsPartII` AG2.5 (Comparison of the early polynomial with normalized local Langlands)).
-The `π_{i,w}` are tempered (AG2.5 (Temperedness of regular unitary-type cuspidal forms), applied to the conjugate
-self-dual twist of AG2.2, which differs from `π_i` by a unitary character), so `BC(Π)_w` is the Langlands quotient of
-the `π_{i,w} ⊗ |det|^{(d_i−1)/2−j}` (`AutomorphicSpectralTheory §4.14a`, `AutomorphicSpectralTheory §7.0b`,
-`AutomorphicLFunctionsAndLocalFactors §AL.R.4`) and its parameter is the sum of theirs
-(`EndoscopicTransferAndUnitaryTraceComparison §10.26`, `EndoscopicTransferAndUnitaryTraceComparison §10.30`). Hence
-each `rec(π_{i,w})` is unramified with `N = 0`, and `π_{i,w}`, having the parameter of the spherical representation
-with the same Frobenius eigenvalues, is that representation (`rec` is injective on isomorphism classes, §10.26). So
-every block `π_i ⊗ |det|^{s_{ij}}` of §16.1 is regular algebraic, polarized, cuspidal and unramified at `w`, and
-`AutomorphicGaloisRepresentationsPartII` AG2.6 (Polarized admissibility at the coefficient prime), in its Iwahori
+`AutomorphicGaloisRepresentationsPartII` AG2.3 (Arbitrary regular conjugate-self-dual existence) and AG2.2 (Twisting an
+essentially self-dual form into unitary type) for each block; for `ℓ` odd with every place above `ℓ` split in `E` it is
+also the representation of `PotentialAutomorphyInfrastructurePartII §3.6`, as §16.1 notes. At a split `w`, `BC(Π)_w` is
+the component of `Π` read on `GL_n(E_w)` through `ι_w` (§16.1, with the local matching at unramified and split finite
+places of §6.29); where `f` has Hecke polynomial `Q` at `w`, the Satake parameters `α_i` of `Π_w` have
+`q_w^{j(n−j)/2}e_j(α)` as eigenvalue of `T_{w,j}`, so `P_w(BC(Π)_w; X) = Π_i (X − q_w^{(n−1)/2}α_i) = H_{q_w,n}(t) = Q`
+(`AutomorphicGaloisRepresentationsPartII` AG2.0 (Automorphic specialization of the integral Hecke polynomial)). At all
+but finitely many places `w` of prime norm, `w` is split, `w ∤ ℓ` and `f` has Hecke polynomial `P_w` at `w`, so
+`P_w(BC(Π)_w; X) = P_w` there; so §16.1 gives attachment at almost all places, and 10.2 (b) the rest. (c) The properties
+below are unchanged by conjugation, so by (b) it is enough to treat `r_{ℓ,ι}(Π)`. Away from `ℓ`: §16.1, with `BC(Π)_w`
+unramified wherever `Π` has a vector fixed by `K_w` (the local matching at split and at unramified places of §6.29;
+`K_w` is hyperspecial at the places not split, `E/E⁺` being unramified), and the Satake computation of (b) at a split
+`w`. Above `ℓ`: §16.1 gives crystallinity and the labelled weights `{i − 1 − λ_{v,i}}` at `Φ_v` and, since
+`λ_{τ∘c} = −w₀λ_τ`, `{λ_{v,i} + n − i}` at the other embedding over `v` (`AutomorphicGaloisRepresentationsPartII` AG2.0
+(The Hodge–Tate multiset attached to a weight: `HT_τ = {a_{ιτ,1} + n − 1, …, a_{ιτ,n}}`) for the weight `a_σ = −w₀λ_σ`
+of `BC(Π)`, with the highest weights of (a)), which are the jumps `J_κ` in rank `n`, read through 10.3 (b), that is,
+through the comparison of the jumps of CrystallineRepresentationsAndKisinModules §3.1 with the labelled Hodge–Tate
+weights of PadicHodgeTheory §§3.3–3.5 in CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard
+theory). The signs agree as they stand: in §16.1 the cyclotomic character has weight `−1`, and in
+CrystallineRepresentationsAndKisinModules §3.1 jump `−1` (in PadicHodgeTheory it has weight `+1`, so a jump `u` is a
+weight `−u` there). At a split `w ∣ ℓ`, `BC(Π)_w`, which is `Π_w` read through `ι_w`, is unramified, so its parameter is
+unramified with `N = 0` (`AutomorphicGaloisRepresentationsPartII` AG2.5 (Comparison of the early polynomial with
+normalized local Langlands)). The `π_{i,w}` are tempered (AG2.5 (Temperedness of regular unitary-type cuspidal forms),
+applied to the conjugate self-dual twist of AG2.2, which differs from `π_i` by a unitary character), so `BC(Π)_w` is the
+Langlands quotient of the `π_{i,w} ⊗ |det|^{(d_i−1)/2−j}` (`AutomorphicSpectralTheory §4.14a`,
+`AutomorphicSpectralTheory §7.0b`, `AutomorphicLFunctionsAndLocalFactors §AL.R.4`) and its parameter is the sum of
+theirs (`EndoscopicTransferAndUnitaryTraceComparison §10.26`, `EndoscopicTransferAndUnitaryTraceComparison §10.30`).
+Hence each `rec(π_{i,w})` is unramified with `N = 0`, and `π_{i,w}`, having the parameter of the spherical
+representation with the same Frobenius eigenvalues, is that representation (`rec` is injective on isomorphism classes,
+§10.26). So every block `π_i ⊗ |det|^{s_{ij}}` of §16.1 is regular algebraic, polarized, cuspidal and unramified at `w`,
+and `AutomorphicGaloisRepresentationsPartII` AG2.6 (Polarized admissibility at the coefficient prime), in its Iwahori
 case, and AG2.5 (Comparison of the early polynomial with normalized local Langlands) make its Weil–Deligne
-representation at `w` unramified, with Frobenius polynomial the factor of `P_w(BC(Π)_w; X)` contributed by the block
-(as computed in §16.1); the product of these factors is `ι(Q)`. (d) 10.3 (c), with (b) and (c).
+representation at `w` unramified, with Frobenius polynomial the factor of `P_w(BC(Π)_w; X)` contributed by the block (as
+computed in §16.1); the product of these factors is `ι(Q)`. (d) 10.3 (c), with (b) and (c).
 
 Let `E` be a CM field containing a primitive `5040`-th root of unity, `n ≥ 1`, `κ = (λ_v)` a weight and `f` an
 eigenform of weight `κ` on `U(n)` for a system `P`.
@@ -1894,12 +1939,14 @@ geometric Frobenius `s` at `A` of norm `q_w`.
 Weil data is the statement of 7.3. `SphCompat` alone does not give (c): a polynomial that kills an operator need not
 be its characteristic polynomial, and (c) comes from (b).
 
-*Needs:* 1.1, 1.5, 7.3, 10.2, 10.3; `AutomorphicFormsOnReductiveGroups §7.5` (Finite stabilizers, base change and
-automorphic realization); `EndoscopicTransferAndUnitaryTraceComparison §6.29` (Public cohomological unitary weak base
-change and descent);
+*Needs:* 1.1, 1.5, 7.3, 10.2, 10.3; AdelicUnitaryGroupsAndAlgebraicModularForms §6.1 (the coefficient
+representation); `AutomorphicFormsOnReductiveGroups §7.5` (Finite stabilizers, base change and automorphic
+realization); `EndoscopicTransferAndUnitaryTraceComparison §6.29` (Public cohomological unitary weak base change and
+descent);
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1` (Galois
-representations of definite unitary groups); `AutomorphicGaloisRepresentationsPartII` AG2.0 (The Hodge–Tate multiset
-attached to a weight: `HT_τ = {a_{ιτ,1} + n − 1, …, a_{ιτ,n}}`), AG2.2 (Twisting an essentially self-dual form into
+representations of definite unitary groups); `AutomorphicGaloisRepresentationsPartII` AG2.0 (Automorphic
+specialization of the integral Hecke polynomial), AG2.0 (The Hodge–Tate multiset attached to a weight:
+`HT_τ = {a_{ιτ,1} + n − 1, …, a_{ιτ,n}}`), AG2.2 (Twisting an essentially self-dual form into
 unitary type), AG2.3 (Arbitrary regular conjugate-self-dual existence), AG2.5 (Comparison of the early polynomial with
 normalized local Langlands), AG2.5 (Temperedness of regular unitary-type cuspidal forms), AG2.6 (Polarized
 admissibility at the coefficient prime); `AutomorphicSpectralTheory §4.14a` (Number-field `GLₙ` residual blocks);
@@ -2117,6 +2164,10 @@ rings `R/MR`. In the literature a profinite ring is any inverse limit of finite 
 
 ## What the library already provides
 
+- The Kummer character of an element on the inertia group of a nonarchimedean local field, at every level prime to
+  the residue characteristic, with its value `σ(α)/α` at every root `α` and its independence of the uniformiser
+  (8.4): `TauCeti.inertiaKummerCharacter`, `TauCeti.coe_inertiaKummerCharacter_apply`,
+  `TauCeti.inertiaKummerCharacter_eq_of_isUniformizer`.
 - Chebotarev's density theorem, `NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet`, and its consequence that
   every conjugacy class of a finite Galois extension of number fields is the Frobenius class of infinitely many
   unramified primes, `NumberField.Chebotarev.infinite_frobeniusPrimeSet`. The existence form used in 1.2 asks in
@@ -2131,7 +2182,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
 
 ## Results taken from other roadmaps
 
-- The crystalline comparison-map predicate (Conventions, 1.3, 7.3 (iv), 10.3): PadicPeriodRings §4.3,
+- The crystalline comparison-map predicate (Conventions, 1.3, 10.3, 10.4): PadicPeriodRings §4.3,
   imported through CrystallineRepresentationsAndKisinModules §3.1; its equivalence with the auxiliary `B_max`
   criteria is CrystallineRepresentationsAndKisinModules §7.2(g).
 - Chebotarev's density theorem (1.2): `ArithmeticGaloisRepresentations §5.1`.
@@ -2147,7 +2198,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
   Hodge–Tate numbers and its weight), AG2.2 (Twisting an essentially self-dual form into unitary type), AG2.3
   (Arbitrary regular conjugate-self-dual existence), AG2.5 (Comparison of the early polynomial with normalized local
   Langlands; Caraiani’s full away-prime compatibility; Temperedness of regular unitary-type cuspidal forms), AG2.6
-  (Polarized admissibility at the coefficient prime; Full polarized local–global compatibility at `ℓ`); for definite
+  (Polarized admissibility at the coefficient prime; Nonselfdual de Rham comparison at `ℓ`, in rank one); for definite
   unitary groups, `PotentialAutomorphyInfrastructurePartII §3.6` and
   `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §§14.1, 15.1, 16.1`.
 - Base change between unitary groups and `GL_n`, cyclic base change, the local Langlands correspondence and
