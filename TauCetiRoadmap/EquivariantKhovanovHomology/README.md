@@ -674,7 +674,7 @@ envelopes, additive envelopes, homotopy equivalences and mapping cones.
 Let `k` be a commutative ring and `h, t ∈ k` constants in degree zero. Through the enhanced-state
 basis, the cochain modules of `C(D; A_{h,t})` are those of the ordinary complex `C(D; k)`. Prove
 that the differential maps an enhanced state of quantum degree `q` to a combination of enhanced
-states of quantum degrees `q`, `q + 2` (coefficients `h`) and `q + 4` (coefficients `t`, `h²`), so
+states of quantum degrees `q`, `q + 2` (coefficients `h`) and `q + 4` (coefficients `t`), so
 the quantum filtration `Fᵖ` (Conventions 7) is a filtration by subcomplexes, finite in each
 cochain degree, whose associated graded complex is the ordinary Khovanov complex
 `TauCeti.OrientedPDCode.khovanovComplex D hD k`. When `h = 0` only the jumps `0` and `4` occur.
@@ -730,7 +730,9 @@ torsion cyclic summands. Prove the Rees comparison: the free summands of the hom
 correspond to the classes of the homology of the filtered theory at `h = 1`, the degree of a free
 generator being the filtration degree of its class, and the torsion summands `F[h]/(h^m)` to the
 pairs cancelled by `d_{2m}` in §6.2; likewise over `F[t]` with `d_{4m}`. For a `c`-component link,
-the free part has rank `2^c`.
+the free part over `F[h]` has rank `2^c`, and so has the free part over `F[t]` when `2` is a unit
+of `F` (in characteristic two `X² − t` is a square after inverting `t`, and Lee's theorem does not
+apply).
 
 *Needs:* §§6.1–6.3; Tau Ceti `TauCeti.InternalGrading.exists_isInternal_span_singleton`,
 `TauCeti.InternalGrading.nonTorsionDegrees`.
@@ -756,7 +758,8 @@ For a field `F` and a planar diagram `D` of a knot, let `H = H⁰(C(D; A_{1,0}))
 the filtration induced by §6.1; by Lee's theorem (§5.3 with `α = 1`, `β = 0`) it has dimension
 two. Let `s_min` and `s_max` be the least and greatest filtration degrees of nonzero elements of
 `H`. Prove `s_max = s_min + 2`, that `[s_o]` and `[s_ō]` have filtration degree `s_min`, and that
-`[s_o] − [s_ō]` has filtration degree `s_max` (Rasmussen, §3, Proposition 3.3 and Lemma 3.5, in
+one of `[s_o] + [s_ō]`, `[s_o] − [s_ō]` has filtration degree `s_max` (for the crossing-free unknot
+it is the sum `X + (1 − X) = 1`) (Rasmussen, §3, Proposition 3.3 and Lemma 3.5, in
 Bar-Natan's theory). Define `diagramRasmussenInvariant F D hD hK = s_min + 1`. Prove:
 
 - `s^F(D) + 1` is the greatest degree of a free generator of the homology over `F[h]` (§6.4),
