@@ -3,7 +3,7 @@
 **Summary.** A graph of spaces is a recipe for building a space from pieces. Over a graph Γ it
 assigns a space X_v to each vertex, a space X_e to each edge, and for each end of an edge a map
 from X_e into the space of the vertex at that end. The total space is obtained from the vertex
-spaces by attaching, for each edge, the cylinder X_e × [0, 1) along its two ends. A manifold cut
+spaces by attaching, for each edge, the cylinder X_e × [0, 1] along its two ends. A manifold cut
 open along a family of disjoint two-sided codimension-one submanifolds is the total space of a
 graph of spaces up to homotopy: the vertex spaces are the complementary pieces and the edge spaces
 are the cutting submanifolds. Amalgamated gluings, self-gluings and mapping tori are the one-edge
