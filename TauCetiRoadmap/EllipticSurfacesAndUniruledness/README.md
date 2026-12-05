@@ -1,108 +1,129 @@
 # Roadmap: elliptic surfaces, birational invariants and uniruledness
 
-**Summary.** Let S be a smooth projective surface over an algebraically closed field k. Its basic
-numerical invariants are the plurigenera P_n(S) = h⁰(S, ω_S^(⊗n)), the geometric genus
-p_g = P_1, the irregularity q = h¹(S, O_S), the Hodge number h^(1,0) = h⁰(S, Ω¹_S) and the Euler
-characteristic χ(O_S) = 1 − q + p_g. This roadmap builds these invariants with their basic theory,
-proves that the plurigenera, h^(1,0), q and χ(O_S) are birational invariants, and proves that a
-nonzero regular two-form on S pulls back to a nonzero regular two-form along every dominant
-separable rational map. Since P¹ × C carries no nonzero pluricanonical form, a surface with some
-P_n > 0 is not dominated separably by a ruled surface.
+**Summary.** Let X be a smooth projective variety of dimension n over an algebraically closed
+field k. Its plurigenera are P_m(X) = h⁰(X, ω_X^(⊗m)) and its Hodge numbers of type (p, 0) are
+h^(p,0)(X) = h⁰(X, Ω^p_X). This roadmap proves, in every dimension and every characteristic, that
+nonzero regular p-forms and pluricanonical forms pull back to nonzero forms along every dominant
+separable rational map between smooth projective varieties of the same dimension, so that P_m and
+h^(p,0) are birational invariants (Hartshorne, Theorem II.8.19 and Exercise II.8.8). It defines
+uniruled and separably uniruled varieties (Kollár, Definition IV.1.1) and proves the first headline
+theorem: **a separably uniruled smooth projective variety has P_m = 0 for every m ≥ 1** (Kollár,
+Corollary IV.1.11). In characteristic zero uniruled and separably uniruled agree, so a smooth
+projective variety with some P_m > 0 (m ≥ 1) is not uniruled, and it satisfies generic-point
+rigidity: if K ⊇ k is a field and φ : P¹_K → X is a morphism over k sending some K-point of P¹_K
+to a point lying over the generic point of X, then φ is constant. In positive characteristic the
+separability hypothesis cannot be dropped: the Fermat quartic surface in characteristic three is
+unirational and has p_g = 1.
 
-A variety X is uniruled when a dominant rational map P¹ × Y ⇢ X exists with dim Y = dim X − 1, and
-separably uniruled when the map can be chosen separable. The first headline theorem: a smooth
-projective surface with some P_n > 0 (n ≥ 1) is not separably uniruled; in characteristic zero the
-two notions agree, so p_g > 0 implies that S is not uniruled. In the form used by applications:
-in characteristic zero, if p_g(S) > 0, K ⊇ k is a field and φ : P¹_K → S is a morphism over k
-sending some K-point of P¹_K to a point lying over the generic point of S, then φ is constant. In
-positive characteristic the separability hypothesis cannot be dropped: the Fermat quartic in
-characteristic three is unirational and has p_g = 1.
+For a smooth projective surface S the roadmap also uses p_g = P_1, the irregularity
+q = h¹(S, O_S), h^(1,0) = h⁰(S, Ω¹_S) and χ(O_S) = 1 − q + p_g; it proves that q and χ(O_S) are
+birational invariants in every characteristic, and that the surface statements (P_n and h^(1,0)
+are birational invariants, ruled surfaces have P_n = 0, a surface with some P_n > 0 is not
+separably uniruled) are the case n = 2 of the general ones. With the Castelnuovo–Zariski
+criterion it proves Zariski's form of Castelnuovo's theorem: **a separably unirational smooth
+projective surface is rational, in every characteristic** (Zariski 1958); in characteristic zero
+every unirational surface is rational.
 
-The second part treats elliptic surfaces f : S → C over a smooth projective curve C of genus g,
-in characteristic different from 2 and 3. For a relatively minimal elliptic fibration with a
-section (a Jacobian elliptic surface), the fundamental line bundle 𝕃 = (R¹f_*O_S)^∨ has degree
-d = χ(O_S) ≥ 0, the surface is the minimal resolution of a Weierstrass model
-y² + a₁xy + a₃y = x³ + a₂x² + a₄x + a₆ with aᵢ ∈ H⁰(C, 𝕃^(⊗i)), the discriminant Δ is a nonzero
-section of 𝕃^(⊗12), and the functional j-invariant j = c₄³/Δ has degree at most 12d. When d > 0,
-q = g, p_g = g − 1 + d and P_n = n(2g − 2 + d) + 1 − g for n ≥ 1 when 2g − 2 + d > 0; over
-C = P¹ this reads q = 0 and p_g = d − 1. The second headline theorem: if f : X → P¹ is a relatively
-minimal elliptic fibration, with or without a section, whose functional j-invariant has degree
-greater than 24, then χ(O_X) ≥ 3 and p_g(X) ≥ 2. Hence X, and every smooth projective surface
-birational to it, is not uniruled in characteristic zero and not separably uniruled in
-characteristic at least five. Degree greater than 12 already gives p_g ≥ 1 and the same
-conclusion.
+The second part treats elliptic surfaces f : S → C over a smooth projective curve C of genus g, in
+every characteristic. Here elliptic means that the generic fibre is smooth; the quasi-elliptic
+fibrations of characteristics 2 and 3 have no j-invariant and are excluded. For a relatively
+minimal elliptic fibration with a section (a Jacobian elliptic surface), the fundamental line
+bundle 𝕃 = (R¹f_*O_S)^∨ has degree d = χ(O_S) ≥ 0, the surface is the minimal resolution of its
+Weierstrass model, given by local Weierstrass equations y² + a₁xy + a₃y = x³ + a₂x² + a₄x + a₆
+with aᵢ a local section of 𝕃^(⊗i), glued by changes of coordinates (globally, with
+aᵢ ∈ H⁰(C, 𝕃^(⊗i)), when C = P¹ or char k ∉ {2, 3}); the discriminant Δ is a nonzero section of
+𝕃^(⊗12), so deg Δ = 12χ(O_S), and Ogg's formula ord_p Δ = e(F_p) + δ_p identifies its local
+orders with the fibre Euler numbers corrected by the Swan conductor δ_p, which vanishes unless
+char k ∈ {2, 3} (Ogg 1967; T. Saito 1988). The functional j-invariant j = c₄³/Δ has degree at
+most 12d. When d > 0, q = g, p_g = g − 1 + d and P_n = n(2g − 2 + d) + 1 − g for n ≥ 1 when
+2g − 2 + d > 0; over C = P¹ this reads q = 0 and p_g = d − 1. The second headline theorem, in
+every characteristic: if f : X → P¹ is a relatively minimal elliptic fibration, with or without a
+section, whose functional j-invariant has degree greater than 24, then χ(O_X) ≥ 3 and
+p_g(X) ≥ 2. Hence X, and every smooth projective surface birational to it, is not separably
+uniruled, and in characteristic zero not uniruled. Degree greater than 12 already gives p_g ≥ 1
+and the same conclusion.
 
 The roadmap consumes the genus-one fibration theory of NeronModelsAndSemistableAbelianVarietiesPartII:
 the fibration carrier, the Kodaira fibre types, the canonical bundle formula, the degree of the
 Hodge line and the regular minimal Jacobian fibration; its Castelnuovo–Zariski rationality
-criterion is used in Layer 1. K3SurfacesAndSymplecticBoundedness supplies the comparison of a
-genus-one fibration with its Jacobian, including χ(O_X) = χ(O_J). SchemeAndStackFoundations
-supplies coherent cohomology, Serre duality, Riemann–Roch on curves and surfaces, Noether's
-formula and the reflexive extension theorem. In the other direction, the GenusOneCurvesAndJacobians
-roadmap consumes the Weierstrass data, Weierstrass models and invariants of Layer 3, and computes
-the functional j-invariant of the genus-one fibration given by a binary quartic, to which the
-second headline applies. Layer 1 also proves the birational invariance of two-forms and their
-vanishing on ruled surfaces, which K3SurfacesAndSymplecticBoundedness asks SchemeAndStackFoundations
-to supply.
+criterion is used in Layer 1. NeronModelsAndSemistableAbelianVarieties supplies the elliptic
+conductor, its Swan part and Ogg's formula in every residue characteristic.
+K3SurfacesAndSymplecticBoundedness supplies the comparison of a genus-one fibration with its
+Jacobian, including χ(O_X) = χ(O_J). SchemeAndStackFoundations supplies coherent cohomology, Serre
+duality, Riemann–Roch on curves and surfaces, Noether's formula and the reflexive extension
+theorem. In the other direction, the GenusOneCurvesAndJacobians roadmap consumes the Weierstrass
+data, Weierstrass models and invariants of Layer 3, and computes the functional j-invariant of the
+genus-one fibration given by a binary quartic, to which the second headline applies. Layer 1 also
+proves the birational invariance of two-forms and their vanishing on ruled surfaces, which
+K3SurfacesAndSymplecticBoundedness asks SchemeAndStackFoundations to supply.
 
-Layer 0 defines the invariants and computes them on products of curves. Layer 1 pulls forms back
-along rational maps and proves birational invariance. Layer 2 defines uniruledness and proves the
-non-uniruledness and generic-point rigidity theorems. Layer 3 develops Jacobian elliptic surfaces,
-their Weierstrass data, their invariants, the discriminant and the functional j-invariant.
+Layer 0 defines the invariants of smooth projective varieties and surfaces and computes them on
+products. Layer 1 pulls forms back along rational maps, proves birational invariance and the
+vanishing of plurigenera along P¹-families, and proves the surface rationality theorems. Layer 2
+defines uniruledness and proves the non-uniruledness and generic-point rigidity theorems in every
+dimension. Layer 3 develops Jacobian elliptic surfaces in every characteristic: Weierstrass data
+and models, invariants, the discriminant with Ogg's formula, and the functional j-invariant.
 Layer 4 combines these into the second headline.
 
 ## How to read the build
 
 | Layer | Content | Characteristic |
 | --- | --- | --- |
-| 0 | Canonical sheaf, plurigenera, p_g, q, h^(1,0), χ; Serre duality identities; Hodge symmetry; Künneth and products of curves | all; Hodge symmetry in characteristic zero |
-| 1 | Pullback of forms along rational maps; birational invariance of P_n, h^(1,0), q, χ; vanishing on ruled surfaces; rational surfaces | all; Castelnuovo's unirationality theorem in characteristic zero |
-| 2 | Uniruled and separably uniruled; non-uniruledness from P_n > 0; generic-point rigidity | all; agreement and rigidity in characteristic zero |
-| 3 | Jacobian elliptic surfaces, fundamental line bundle, Weierstrass data and models, invariants, discriminant and Ogg's count, functional j-invariant, genus-one fibrations without section | char k ∉ {2, 3} |
-| 4 | Degree of j against χ, p_g and uniruledness; rational and K3 cases over P¹ | char k ∉ {2, 3} |
+| 0 | Smooth projective varieties: Ω^p, ω, P_m, h^(p,0); surfaces: p_g, q, h^(1,0), χ and Serre duality identities; Hodge symmetry; Künneth and products | all; Hodge symmetry in characteristic zero |
+| 1 | Pullback of forms along rational maps; birational invariance of P_m and h^(p,0) in every dimension; vanishing of P_m along P¹-families; birational invariance of q and χ for surfaces; separably unirational surfaces are rational | all |
+| 2 | Uniruled and separably uniruled; P_m = 0 on separably uniruled varieties; generic-point rigidity, in every dimension | all; agreement and rigidity in characteristic zero |
+| 3 | Jacobian elliptic surfaces, fundamental line bundle, Weierstrass data and models, invariants, discriminant and Ogg's formula, functional j-invariant, elliptic fibrations without section | all, for elliptic (not quasi-elliptic) fibrations; short Weierstrass form for char k ∉ {2, 3} |
+| 4 | Degree of j against χ, p_g and uniruledness; rational and K3 cases over P¹ | all, for elliptic fibrations |
 
-`Suggested.lean` states the invariants, the uniruledness predicates, the injectivity and
-birational invariance theorems, the non-uniruledness and generic-point rigidity theorems, the
-Weierstrass weight and j-degree bounds over k[t], and the second headline for surfaces birational
-to a Jacobian elliptic surface over P¹ (stated through function fields). The elliptic-surface
-statements of §§3.1, 3.3–3.5, 3.7, §4.2 and the case of §4.1 without a section use the genus-one
-fibration carrier of NeronModelsAndSemistableAbelianVarietiesPartII §2.1 and are specified in this
-README.
+`Suggested.lean` states the invariants of smooth projective varieties and surfaces, the
+uniruledness predicates, the injectivity and birational invariance theorems in every dimension,
+the vanishing of plurigenera on separably uniruled varieties, generic-point rigidity, the surface
+statements q = P_2 = 0 for separably unirational surfaces, the Weierstrass weight and j-degree
+bounds over k[t], and the second headline for surfaces birational to a Jacobian elliptic surface
+over P¹ (stated through function fields). The elliptic-surface statements of §§3.1, 3.3–3.5,
+3.7, §4.2 and the case of §4.1 without a section use the genus-one fibration carrier of
+NeronModelsAndSemistableAbelianVarietiesPartII §2.1 and are specified in this README.
 
 ## Conventions
 
-1. **Base field.** k is an algebraically closed field. Layers 0–2 hold in every characteristic
+1. **Base field.** k is an algebraically closed field. Every layer holds in every characteristic
    unless a statement says otherwise; statements marked "characteristic zero" assume `CharZero k`.
-   Layers 3 and 4 assume char k ∉ {2, 3}. In that range every genus-one fibration with regular
-   generic fibre is elliptic (NeronModelsAndSemistableAbelianVarietiesPartII §4.16), and the local
-   fibre computations are tame.
-2. **Surfaces.** A smooth projective surface over k is a scheme `S` with `[S.Over (Spec (.of k))]`
-   satisfying `IsSmoothProjectiveSurface k S`: Mathlib's `SmoothOfRelativeDimension 2` and
-   `GeometricallyIntegral` for `S ↘ Spec (.of k)`, and Tau Ceti's `Scheme.IsProjectiveOver k`.
-   Over algebraically closed k geometric integrality is integrality. A curve is a smooth projective
-   integral scheme of dimension one over k, with genus `Scheme.genus k C = h¹(C, O_C)` (Tau Ceti
-   `AlgebraicGeometry/Cohomology/Genus.lean`).
-3. **Differentials and the canonical sheaf.** Ω¹_S is Tau Ceti's `Scheme.relativeDifferentials k S`,
-   finite locally free of rank two by `FiniteLocallyFreeSheaf.relativeDifferentials`. The canonical
-   sheaf is `canonicalSheaf k S := FiniteLocallyFreeSheaf.det (FiniteLocallyFreeSheaf.relativeDifferentials k S)`,
-   that is Ω²_S = ⋀²Ω¹_S. It is identified with SchemeAndStackFoundations §2.20's
+   In Layers 3 and 4 the fibrations are elliptic (Convention 7). When char k ∉ {2, 3} every
+   genus-one fibration with regular generic fibre is elliptic
+   (NeronModelsAndSemistableAbelianVarietiesPartII §4.16), the fibres are tame (δ_p = 0 in
+   Convention 11) and Weierstrass data have a short form (§3.2).
+2. **Varieties and surfaces.** A smooth projective variety of dimension n over k is a scheme `X`
+   with `[X.Over (Spec (.of k))]` satisfying `IsSmoothProjectiveVariety k X n`: Mathlib's
+   `SmoothOfRelativeDimension n` and `GeometricallyIntegral` for `X ↘ Spec (.of k)`, and Tau Ceti's
+   `Scheme.IsProjectiveOver k`. A smooth projective surface is the case n = 2
+   (`IsSmoothProjectiveSurface`). Over algebraically closed k geometric integrality is integrality.
+   A curve is a smooth projective integral scheme of dimension one over k, with genus
+   `Scheme.genus k C = h¹(C, O_C)` (Tau Ceti `AlgebraicGeometry/Cohomology/Genus.lean`).
+3. **Differentials and the canonical sheaf.** Ω¹_X is Tau Ceti's `Scheme.relativeDifferentials k X`,
+   finite locally free of rank n by `FiniteLocallyFreeSheaf.relativeDifferentials`, and
+   Ω^p_X = ⋀^p Ω¹_X is Tau Ceti's `SheafOfModules.exteriorPower X.sheaf p` applied to it. The
+   canonical sheaf is
+   `canonicalSheaf k X := FiniteLocallyFreeSheaf.det (FiniteLocallyFreeSheaf.relativeDifferentials k X)`,
+   that is ω_X = Ω^n_X. It is identified with SchemeAndStackFoundations §2.20's
    `relativeDualizingModule` by `relativeDualizingModule_smooth`, and Serre duality is used only
-   through that identification. ω_S^(⊗0) = O_S and ω_S^(⊗(n+1)) = ω_S^(⊗n) ⊗ ω_S, with Tau Ceti's
+   through that identification. ω_X^(⊗0) = O_X and ω_X^(⊗(m+1)) = ω_X^(⊗m) ⊗ ω_X, with Tau Ceti's
    `InvertibleSheaf.tensorProduct`. Negative powers use `InvertibleSheaf.dual`.
 4. **Invariants.** All dimensions are over k of Tau Ceti's `Scheme.Modules.Cohomology`:
-   P_n = h⁰(ω^(⊗n)) for n ≥ 0 (so P_0 = 1), p_g = P_1, q = h¹(O_S), h^(1,0) = h⁰(Ω¹_S), and
-   χ(O_S) = h⁰(O) − h¹(O) + h²(O), Tau Ceti's `Scheme.Modules.eulerCharBelow k S O_S 3`. The
-   letter q always means h¹(O_S), as in Hartshorne V.1 and Bombieri–Mumford. The dimension of the
-   Picard variety is not used. In positive characteristic h^(1,0) and q are distinct invariants and
+   P_m = h⁰(ω^(⊗m)) for m ≥ 0 (so P_0 = 1) and h^(p,0) = h⁰(Ω^p). For a surface S, p_g = P_1,
+   q = h¹(O_S), h^(1,0) = h⁰(Ω¹_S), and χ(O_S) = h⁰(O) − h¹(O) + h²(O), Tau Ceti's
+   `Scheme.Modules.eulerCharBelow k S O_S 3`. The letter q always means h¹(O_S), as in Hartshorne
+   V.1 and Bombieri–Mumford. In positive characteristic h^(1,0) and q are distinct invariants and
    no relation between them is asserted; in characteristic zero they agree (§0.3).
 5. **Birational maps.** Rational and partial maps are Mathlib's `Scheme.RationalMap` and
    `Scheme.PartialMap`; dominance is `RationalMap.IsDominant`. A birational map over k between
    surfaces is a `Scheme.PartialIso` satisfying `PartialIso.IsOver` for the two structure
-   morphisms. A dominant rational map φ : X ⇢ S of integral schemes of finite type over k is
-   separable when k(X) is a separable extension of k(S) along φ; this is equivalent to the
-   existence of a representative whose underlying morphism is smooth on a dense open, and
-   `Suggested.lean` uses the second form. A surface is rational when it is birational over k to
-   P²_k and ruled over a curve C when it is birational over k to P¹ × C; P¹_k is Tau Ceti's
+   morphisms; the same applies to varieties of any dimension. A dominant rational map φ : X ⇢ Z of
+   integral schemes of finite type over k is separable when k(X) is a separable extension of k(Z)
+   along φ; this is equivalent to the existence of a representative whose underlying morphism is
+   smooth on a dense open, and `Suggested.lean` uses the second form. A variety of dimension n is
+   unirational (separably unirational) when it admits a dominant (separable) rational map from
+   P^n_k, equivalently from (P¹_k)^n. A surface is rational when it is birational over k to P²_k
+   and ruled over a curve C when it is birational over k to P¹ × C; P¹_k is Tau Ceti's
    `projectiveLine k`.
 6. **Uniruledness.** X integral of finite type over k is uniruled when there are an integral
    scheme Y of finite type over k with dim Y + 1 = dim X and a dominant rational map
@@ -111,16 +132,23 @@ README.
 7. **Elliptic fibrations.** A genus-one fibration is NeronModelsAndSemistableAbelianVarietiesPartII
    §2.1's carrier: a proper flat f : S → C from a smooth projective surface onto a curve whose
    generic fibre is regular, geometrically integral, with H⁰ = k(C) and arithmetic genus one. It
-   is elliptic when the generic fibre is smooth and relatively minimal when no fibre contains a
-   (−1)-curve. A Jacobian elliptic surface is a relatively minimal elliptic fibration together
+   is elliptic when the generic fibre is smooth, quasi-elliptic otherwise (possible only in
+   characteristics 2 and 3, NeronModelsAndSemistableAbelianVarietiesPartII §4.16), and relatively
+   minimal when no fibre contains a (−1)-curve. A Jacobian elliptic surface is a relatively minimal elliptic fibration together
    with a section O : C → S. Fibres F_p = f⁻¹(p) are scheme-theoretic.
 8. **Fundamental line bundle.** For a Jacobian elliptic surface, 𝕃 := (R¹f_*O_S)^∨ (Miranda's
    fundamental line bundle). NeronModelsAndSemistableAbelianVarietiesPartII §4.1 writes
    R¹f_*O = L ⊕ T; for a Jacobian surface T = 0 and 𝕃 = L⁻¹, so deg 𝕃 = χ(O_S). Write d = deg 𝕃.
-9. **Weierstrass data.** The coefficient aᵢ has weight i, so aᵢ ∈ H⁰(C, 𝕃^(⊗i)) for
-   i ∈ {1, 2, 3, 4, 6}. The quantities b₂, b₄, b₆, b₈, c₄, c₆, Δ are Mathlib's `WeierstrassCurve`
-   polynomials, read in the graded ring ⊕_n H⁰(C, 𝕃^(⊗n)); they have weights 2, 4, 6, 8, 4, 6 and
-   12. Over P¹ with 𝕃 = O(d), in the chart with coordinate t the data are polynomials with
+9. **Weierstrass data.** The coefficient aᵢ has weight i: Weierstrass data with line bundle 𝕃
+   consist of an open affine cover (Uₐ) of C and on each Uₐ a Weierstrass equation whose
+   coefficient aᵢ is a section of 𝕃^(⊗i) over Uₐ, i ∈ {1, 2, 3, 4, 6}, such that on Uₐ ∩ U_b the two
+   equations differ by a change of coordinates x ↦ x + r, y ↦ y + sx + t with r, s, t sections of
+   𝕃², 𝕃, 𝕃³ (Mathlib's `WeierstrassCurve.VariableChange` with u = 1, in graded form;
+   Cossec–Dolgachev–Liedtke, §4.4, (4.4.8)). The data are split when one equation on U = C
+   suffices, so that aᵢ ∈ H⁰(C, 𝕃^(⊗i)); every datum is split when C = P¹ or char k ∉ {2, 3}
+   (§3.2), but not in general. The quantities b₂, b₄, b₆, b₈, c₄, c₆, Δ are Mathlib's
+   `WeierstrassCurve` polynomials; c₄, c₆ and Δ are invariant under the gluing changes and so are
+   global sections of 𝕃⁴, 𝕃⁶ and 𝕃¹², read in the graded ring ⊕_n H⁰(C, 𝕃^(⊗n)). Over P¹ with 𝕃 = O(d), in the chart with coordinate t the data are polynomials with
    deg aᵢ ≤ i·d; at s = 1/t the coefficients are aᵢ′(s) = s^(i·d) aᵢ(1/s), and Δ′(s) = s^(12d) Δ(1/s).
    For d = 1 this is NeronModelsAndSemistableAbelianVarietiesPartII §4.10's weight convention.
    Weierstrass data are minimal at a closed point p when no admissible change of coordinates makes
@@ -134,42 +162,57 @@ README.
     nonconstant and 0 when j is constant. The fibration is isotrivial when j is constant.
 11. **Fibre Euler numbers.** For a Kodaira symbol (EllipticCurves Layer 4's `ReductionSymbol`), set
     e(I₀) = 0, e(Iₙ) = n (n ≥ 1), e(II) = 2, e(III) = 3, e(IV) = 4, e(Iₙ*) = n + 6 (n ≥ 0),
-    e(IV*) = 8, e(III*) = 9, e(II*) = 10. These are the topological Euler numbers of the fibres
-    over ℂ, but here they are combinatorial labels; no étale or topological Euler characteristic
-    is used.
+    e(IV*) = 8, e(III*) = 9, e(II*) = 10. Equivalently e = m − 1 + ε, where m is the number of
+    geometric components of the symbol and ε = 0, 1, 2 for good, multiplicative and additive
+    reduction. These are the topological Euler numbers of the fibres over ℂ and the ℓ-adic Euler
+    characteristics of the fibres in every characteristic
+    (NeronModelsAndSemistableAbelianVarieties §5.3c), but here they are combinatorial labels. For a
+    closed point p of C, δ_p is the Swan conductor δ(E) of NeronModelsAndSemistableAbelianVarieties
+    §5.3a for the generic fibre over the completed local field k((t_p)); δ_p = 0 when
+    char k ∉ {2, 3}, at good or multiplicative reduction, and when char k = 0.
 
-## Layer 0: surfaces and their numerical invariants
+## Layer 0: varieties, surfaces and their numerical invariants
 
 ### 0.1 The canonical sheaf and the invariants
 
-Define `IsSmoothProjectiveSurface`, `canonicalSheaf`, `canonicalPower`, `plurigenus`,
-`geometricGenus`, `irregularity`, `hodgeOneZero` and `eulerCharStructureSheaf` as in the
-Conventions and `Suggested.lean`. Prove the basic API:
+Define `IsSmoothProjectiveVariety`, `IsSmoothProjectiveSurface`, `differentialForms` (Ω^p),
+`canonicalSheaf`, `canonicalPower`, `plurigenus`, `hodgeNumberZero` (h^(p,0)), and for surfaces
+`geometricGenus`, `irregularity`, `hodgeOneZero` and `eulerCharStructureSheaf`, as in the
+Conventions and `Suggested.lean`. Prove the basic API for a smooth projective variety X of
+dimension n:
 
-- Finiteness: every coherent cohomology group of a smooth projective surface is finite
-  dimensional and vanishes in degrees above two (SchemeAndStackFoundations §2.6), so the
-  `finrank` in each definition is the honest dimension.
-- h⁰(S, O_S) = 1, since S is proper and integral over algebraically closed k (Tau Ceti
+- Ω^p_X is finite locally free of rank C(n, p), Ω^0 = O_X, Ω^1 = Ω¹_X (Tau Ceti
+  `SheafOfModules.exteriorPowerZeroIso`, `exteriorPowerOneIso`), Ω^p = 0 for p > n, and
+  Ω^n_X ≅ ω_X; hence h^(0,0) = 1, h^(n,0) = P_1 and `hodgeOneZero = hodgeNumberZero 1` for
+  surfaces.
+- Finiteness: every coherent cohomology group of X is finite dimensional and vanishes in degrees
+  above n (SchemeAndStackFoundations §2.6), so the `finrank` in each definition is the honest
+  dimension.
+- h⁰(X, O_X) = 1, since X is proper and integral over algebraically closed k (Tau Ceti
   `finrank_cohomology_zero_trivial_eq_one_of_surjective`); hence P_0 = 1.
-- Invariance under isomorphisms over k: an isomorphism S ≅ S′ over k induces isomorphisms
-  Ω¹_(S′) → Ω¹_S, ω_(S′)^(⊗n) → ω_S^(⊗n) and equalities of all invariants.
-- Invariance under extension of algebraically closed fields k ⊆ K: S_K is a smooth projective
-  surface over K, Ω¹ and ω commute with base change, and every invariant is unchanged, by flat base
+- Invariance under isomorphisms over k: an isomorphism X ≅ X′ over k induces isomorphisms
+  Ω^p_(X′) → Ω^p_X, ω_(X′)^(⊗m) → ω_X^(⊗m) and equalities of all invariants.
+- Invariance under extension of algebraically closed fields k ⊆ K: X_K is a smooth projective
+  variety over K, Ω^p and ω commute with base change (Tau Ceti
+  `isIso_pullbackExteriorPowerComparison_app`), and every invariant is unchanged, by flat base
   change of coherent cohomology (Tau Ceti `cohomologyBaseChangeLinearEquiv`).
-- `canonicalSheaf` agrees with ⋀²Ω¹ and with `relativeDualizingModule` (Convention 3).
+- `canonicalSheaf` agrees with Ω^n and with `relativeDualizingModule` (Convention 3).
 
 **Checks.**
 
-- P²: ω = O(−3), P_n = 0 for n ≥ 1, q = 0, χ = 1. P¹ × P¹: ω = O(−2, −2), the same values.
+- Pⁿ: ω = O(−n − 1), so P_m = 0 for m ≥ 1, and h^(p,0) = 0 for 1 ≤ p ≤ n. For surfaces: P²
+  has q = 0, χ = 1, and P¹ × P¹ (ω = O(−2, −2)) the same values.
 - A smooth surface of degree m in P³ has ω = O(m − 4), q = 0 and
   p_g = h⁰(P³, O(m − 4)) = (m − 1)(m − 2)(m − 3)/6: the quartic has p_g = 1 and χ = 2, the quintic
   p_g = 4 and χ = 5. The cubic has p_g = 0 and is rational.
-- An abelian surface has ω ≅ O, so P_n = 1 for every n, p_g = 1, q = 2, h^(1,0) = 2 and χ = 0.
-- P_0 = 1 for every surface, so the hypothesis n ≥ 1 in §2.3 is necessary.
+- An abelian variety A of dimension g has Ω¹_A ≅ O_A^g, so h^(p,0) = C(g, p) and P_m = 1 for every
+  m. An abelian surface has p_g = 1, q = 2, h^(1,0) = 2 and χ = 0.
+- A smooth hypersurface of degree n + 2 in P^(n+1) has ω ≅ O and P_m = 1 for every m.
+- P_0 = 1 for every variety, so the hypothesis m ≥ 1 in §§1.3 and 2.3 is necessary.
 
 *Needs:* SchemeAndStackFoundations §§2.6, 2.20; Tau Ceti `Scheme.relativeDifferentials`,
-`FiniteLocallyFreeSheaf.det`, `InvertibleSheaf.tensorProduct`, `Scheme.Modules.Cohomology`,
-`Scheme.Modules.eulerCharBelow`, `cohomologyBaseChangeLinearEquiv`.
+`SheafOfModules.exteriorPower`, `FiniteLocallyFreeSheaf.det`, `InvertibleSheaf.tensorProduct`,
+`Scheme.Modules.Cohomology`, `Scheme.Modules.eulerCharBelow`, `cohomologyBaseChangeLinearEquiv`.
 
 ### 0.2 Serre duality identities
 
@@ -194,27 +237,30 @@ h²(Ω¹) = h⁰((Ω¹)^∨ ⊗ ω) = h^(1,0).
 
 ### 0.3 Hodge symmetry in characteristic zero
 
-In characteristic zero prove `hodgeOneZero_eq_irregularity`: h^(1,0)(S) = q(S), and also
-h⁰(Ω¹) = h¹(O) and h⁰(ω) = h²(O) as instances of h^(p,0) = h^(0,p).
+In characteristic zero prove `hodgeNumberZero_eq_finrank_cohomology`: for a smooth projective
+variety X and every p, h⁰(X, Ω^p_X) = h^p(X, O_X), the instance h^(p,0) = h^(0,p) of Hodge
+symmetry. For surfaces this gives `hodgeOneZero_eq_irregularity`, h^(1,0)(S) = q(S), and
+h⁰(ω) = h²(O).
 
-Reduce to k = ℂ: S is defined over a finitely generated subfield k₀ ⊆ k, which embeds in ℂ, and
+Reduce to k = ℂ: X is defined over a finitely generated subfield k₀ ⊆ k, which embeds in ℂ, and
 by §0.1 the invariants are unchanged under the extensions k₀ ⊆ k and k₀ ⊆ ℂ (descent of the
 dimensions along k₀ → k uses flat base change from the model over k₀, constructed by
 SchemeAndStackFoundations §0.9). Over ℂ compare algebraic and analytic coherent cohomology by
 projective GAGA (ComplexComparisonPartII §C1.9) and apply Hodge symmetry on the compact Kähler
-manifold S^an (ComplexKahlerGeometry K6.1, with the Fubini–Study Kähler structure on a complex
+manifold X^an (ComplexKahlerGeometry K6.1, with the Fubini–Study Kähler structure on a complex
 submanifold of ℂPⁿ, K7.2 and K6.0).
 
 **Checks.**
 
 - For C × D with curves of genera g, h, both sides equal g + h (§0.4).
+- For an abelian variety of dimension g both sides equal C(g, p).
 - No positive-characteristic statement is made: the proof uses an embedding of a field of
   definition into ℂ.
 
 *Needs:* §0.1; SchemeAndStackFoundations §0.9; ComplexComparisonPartII §C1.9; ComplexKahlerGeometry
 K6.1, K6.0, K7.2.
 
-### 0.4 Künneth and products of curves
+### 0.4 Künneth and products
 
 Prove the coherent Künneth formula for schemes over a field: for quasi-compact schemes X, Y over
 k with affine diagonal and quasi-coherent F on X, G on Y,
@@ -224,11 +270,16 @@ the statement that CrystallineCohomologyPartII (§6.8, and `gap:quasi-coherent-k
 supplier contract "From TauCetiRoadmap.SchemeAndStackFoundations") asks SchemeAndStackFoundations to
 provide; this section supplies it.
 
-For curves C, D of genera g, h prove Ω¹_(C×D) ≅ pr₁*Ω¹_C ⊕ pr₂*Ω¹_D, hence
-ω_(C×D) ≅ pr₁*ω_C ⊗ pr₂*ω_D and ω^(⊗n) ≅ pr₁*ω_C^(⊗n) ⊗ pr₂*ω_D^(⊗n), and deduce
-P_n(C × D) = h⁰(C, ω_C^(⊗n)) · h⁰(D, ω_D^(⊗n)), p_g = gh, q = h^(1,0) = g + h and
-χ = (1 − g)(1 − h). In particular P_n(P¹ × C) = 0 for every n ≥ 1 and every curve C, and
-q(P¹ × C) = h^(1,0)(P¹ × C) = g(C).
+For schemes X, Y smooth over k prove Ω¹_(X×Y) ≅ pr₁*Ω¹_X ⊕ pr₂*Ω¹_Y, hence
+Ω^p_(X×Y) ≅ ⊕_(i+j=p) pr₁*Ω^i_X ⊗ pr₂*Ω^j_Y, ω_(X×Y) ≅ pr₁*ω_X ⊗ pr₂*ω_Y and
+ω^(⊗m) ≅ pr₁*ω_X^(⊗m) ⊗ pr₂*ω_Y^(⊗m). For smooth projective X, Y deduce
+P_m(X × Y) = P_m(X) · P_m(Y) and h^(p,0)(X × Y) = Σ_(i+j=p) h^(i,0)(X) h^(j,0)(Y). The case used in
+§1.3: for every Y smooth over k with Y affine and every m ≥ 1,
+H⁰(P¹ × Y, ω_(P¹×Y)^(⊗m)) ≅ H⁰(P¹, O(−2m)) ⊗_k H⁰(Y, ω_Y^(⊗m)) = 0.
+
+For curves C, D of genera g, h this gives P_n(C × D) = h⁰(C, ω_C^(⊗n)) · h⁰(D, ω_D^(⊗n)),
+p_g = gh, q = h^(1,0) = g + h and χ = (1 − g)(1 − h). In particular P_n(P¹ × C) = 0 for every
+n ≥ 1 and every curve C, and q(P¹ × C) = h^(1,0)(P¹ × C) = g(C).
 
 **Checks.**
 
@@ -236,7 +287,8 @@ q(P¹ × C) = h^(1,0)(P¹ × C) = g(C).
 - E × E′ for elliptic curves: p_g = 1, q = 2, χ = 0, an abelian surface as in §0.1.
 - C × D with g = h = 2: p_g = 4, q = 4, χ = 1, and P_2 = 3 · 3 = 9.
 - P¹ × C has P_2 = h⁰(P¹, O(−4)) · h⁰(C, ω_C^(⊗2)) = 0 even when g(C) ≥ 2: the vanishing comes
-  from the P¹ factor.
+  from the P¹ factor. Likewise P_m(P¹ × Y) = 0 for every smooth projective Y and m ≥ 1, while
+  h^(p,0)(P¹ × Y) = h^(p,0)(Y) need not vanish.
 
 *Needs:* §0.1; SchemeAndStackFoundations §2.6; Mathlib `Limits.pullback` and the base-change
 comparison `KaehlerDifferential.tensorKaehlerEquiv`, applied to both factors; Tau Ceti
@@ -255,84 +307,108 @@ K6.0, K6.1, K7.2; Tau Ceti cohomology, line-bundle and differential APIs.
 
 ## Layer 1: pullback of forms and birational invariance
 
-### 1.1 Rational maps from smooth surfaces and pullback of forms
+### 1.1 Rational maps from smooth varieties and pullback of forms
 
-Let X be a smooth integral scheme of finite type over k, S proper over k, and φ : X ⇢ S a
+Let X be a smooth integral scheme of finite type over k, Z proper over k, and φ : X ⇢ Z a
 rational map over k. Prove that φ is defined on an open U ⊆ X whose complement has codimension at
-least two: the local ring of X at each codimension-one point is a discrete valuation ring and S is
-proper (Mathlib's valuative criterion `UniversallyClosed.eq_valuativeCriterion`; Hartshorne, Lemma V.5.1
-for surfaces). Prove that restriction H⁰(X, F) → H⁰(U, F) is an isomorphism for every locally free
-F on X (SchemeAndStackFoundations §0.6 `reflexive_extension_of_depth`, since a regular local ring of
+least two: the local ring of X at each codimension-one point is a discrete valuation ring and Z is
+proper (Mathlib's valuative criterion `UniversallyClosed.eq_valuativeCriterion`; Hartshorne,
+Lemma V.5.1 for surfaces, and the proof of Theorem II.8.19 in every dimension). Prove that
+restriction H⁰(X, F) → H⁰(U, F) is an isomorphism for every locally free F on X
+(SchemeAndStackFoundations §0.6 `reflexive_extension_of_depth`, since a regular local ring of
 dimension at least two has depth at least two).
 
-Define the pullback of forms φ* : H⁰(S, Ω^i_S) → H⁰(X, Ω^i_X) for i ∈ {1, 2} as the composite of
-pullback of sections along φ|_U, the map φ|_U* Ω^i_S → Ω^i_U induced by ⋀^i of the canonical map on
-differentials, and the inverse of restriction. When dim X = dim S = 2, define
-φ* : H⁰(S, ω_S^(⊗n)) → H⁰(X, ω_X^(⊗n)) in the same way from det(dφ) : φ*ω_S → ω_X. Prove:
+For Z smooth, define the pullback of forms φ* : H⁰(Z, Ω^p_Z) → H⁰(X, Ω^p_X) for every p as the
+composite of pullback of sections along φ|_U, the map φ|_U* Ω^p_Z → Ω^p_U induced by ⋀^p of the
+canonical map on differentials, and the inverse of restriction. When dim X = dim Z = n, define
+φ* : H⁰(Z, ω_Z^(⊗m)) → H⁰(X, ω_X^(⊗m)) in the same way from det(dφ) : φ*ω_Z → ω_X. Prove:
 
-- Agreement on morphisms: for a morphism X → S these are the ordinary pullbacks.
+- Agreement on morphisms: for a morphism X → Z these are the ordinary pullbacks.
 - Independence of the representative: equivalent partial maps give the same φ*.
 - Functoriality: (ψ ∘ φ)* = φ* ∘ ψ* when φ is dominant, so that ψ ∘ φ is defined (Mathlib
   `RationalMap.comp`).
-- Compatibility with products of forms: φ*(αβ) = φ*α · φ*β for pluricanonical forms.
+- Compatibility with products: φ*(α ∧ β) = φ*α ∧ φ*β, and φ*(αβ) = φ*α · φ*β for pluricanonical
+  forms.
 
 **Checks.**
 
 - The identity rational map induces the identity on forms.
 - For the projection P¹ × C → C and a one-form α on C, the pullback is pr₂*α, nonzero when α is.
-- A constant map P¹ → S pulls back every form of positive degree to zero.
+- A constant map P¹ → Z pulls back every form of positive degree to zero.
 
 *Needs:* §0.1; SchemeAndStackFoundations §0.6; Mathlib `Scheme.RationalMap`,
 `RationalMap.comp`, `UniversallyClosed.eq_valuativeCriterion`; Tau Ceti
-`Scheme.relativeDifferentials` functoriality and `FiniteLocallyFreeSheaf.det`.
+`Scheme.relativeDifferentials` functoriality, `SheafOfModules.exteriorPower` and
+`FiniteLocallyFreeSheaf.det`.
 
-### 1.2 Injectivity along separable dominant maps; birational invariance of P_n and h^(1,0)
+### 1.2 Injectivity along separable dominant maps; birational invariance of P_m and h^(p,0)
 
-Let φ : X ⇢ S be a dominant separable rational map of smooth projective surfaces over k. Prove that
-φ is étale on a dense open subset of its domain, so dφ : φ*Ω¹_S → Ω¹_X is an isomorphism there,
-and deduce that φ* is injective on H⁰(Ω¹), on H⁰(Ω²) and on every H⁰(ω^(⊗n)). Conclude
-`plurigenus_eq_of_partialIso` and `hodgeOneZero_eq_of_partialIso`: P_n, p_g and h^(1,0) are
-invariant under birational maps over k (Hartshorne, Theorem II.8.19 and its proof). More generally
-P_n(S) ≤ P_n(X) and h^(1,0)(S) ≤ h^(1,0)(X) for such φ
-(`plurigenus_le_and_hodgeOneZero_le_of_isDominant`).
+Let φ : X ⇢ Z be a dominant separable rational map of smooth projective varieties over k. Prove
+that φ is smooth on a dense open subset of its domain, so dφ : φ*Ω¹_Z → Ω¹_X is injective with
+locally free cokernel there, and deduce that φ* is injective on every H⁰(Ω^p). When
+dim X = dim Z, φ is étale on a dense open, dφ is an isomorphism there, and φ* is also injective on
+every H⁰(ω^(⊗m)). Conclude `plurigenus_le_and_hodgeNumberZero_le_of_isDominant`: P_m(Z) ≤ P_m(X)
+when dim X = dim Z, and h^(p,0)(Z) ≤ h^(p,0)(X) always; and `plurigenus_eq_of_partialIso` and
+`hodgeNumberZero_eq_of_partialIso`: P_m and h^(p,0) are invariant under birational maps over k
+between smooth projective varieties of every dimension (Hartshorne, Theorem II.8.19 and
+Exercise II.8.8).
 
-For the étale locus use that a dominant generically finite separable morphism of smooth surfaces
-is unramified at the generic point, so the cokernel of dφ is a torsion sheaf. A nonzero section of
-a locally free sheaf on an integral scheme does not vanish on a dense open set.
+For the étale locus use that a dominant generically finite separable morphism of smooth varieties
+of the same dimension is unramified at the generic point, so the cokernel of dφ is a torsion
+sheaf; in general, a dominant separable morphism of integral schemes of finite type over k is
+smooth at the generic point of the source. A nonzero section of a locally free sheaf on an
+integral scheme does not vanish on a dense open set.
+
+The surface statements are the case n = 2: P_n, p_g and h^(1,0) are birational invariants of
+smooth projective surfaces (`plurigenus_eq_of_partialIso`, `hodgeOneZero_eq_of_partialIso`), and
+P_n(S) ≤ P_n(X), h^(1,0)(S) ≤ h^(1,0)(X) along a dominant separable rational map X ⇢ S of surfaces.
 
 **Checks.**
 
-- In characteristic p > 0 the relative Frobenius F : A → A^(p) of an abelian surface is dominant
+- In characteristic p > 0 the relative Frobenius F : A → A^(p) of an abelian variety is dominant
   and purely inseparable; it pulls every one-form back to zero because d(x^p) = 0, although
-  h^(1,0)(A^(p)) = 2. The separability hypothesis is therefore necessary.
+  h^(1,0)(A^(p)) = dim A. The separability hypothesis is therefore necessary.
 - A birational map is separable, so the inequality becomes equality in both directions.
 - For a double cover of P² branched along a smooth sextic (characteristic not 2), the cover is a K3
   surface with p_g = 1 while P² has p_g = 0: the inequality goes in the stated direction only.
+- The projection P¹ × C → C shows that h^(p,0) can be compared across dimensions, while P_m cannot:
+  P_1(C) = g(C) but P_1(P¹ × C) = 0.
 
 *Needs:* §1.1; Mathlib `Etale`, `Smooth`; Tau Ceti `Scheme.Hom.functionFieldMap`.
 
-### 1.3 Vanishing on ruled surfaces
+### 1.3 Vanishing of plurigenera along P¹-families
 
-Prove: if S admits a dominant separable rational map from P¹ × C for some curve C, then
-P_n(S) = 0 for every n ≥ 1 and h^(1,0)(S) ≤ g(C). If S is ruled over C, then P_n(S) = 0 for every
-n ≥ 1, h^(1,0)(S) = g(C) and, with §1.4, q(S) = g(C). If S is rational, P_n(S) = 0 for n ≥ 1 and
-q(S) = h^(1,0)(S) = 0.
+Prove `plurigenus_eq_zero_of_isSeparablyUniruled`: let X be a smooth projective variety of
+dimension n, Y an integral scheme of finite type over k of dimension n − 1, and Φ : P¹ × Y ⇢ X a
+dominant separable rational map over k. Then P_m(X) = 0 for every m ≥ 1 (Kollár, Corollary
+IV.1.11).
 
-Combine §1.2 with §0.4. For smooth projective surfaces, §§1.2–1.3 prove the statements that
-K3SurfacesAndSymplecticBoundedness's `gap:ruled-surface-two-forms` (Part II
+Y is generically smooth over the perfect field k, so replace Y by a smooth affine dense open Y°;
+Φ stays dominant and separable. By §1.1 applied to the smooth source P¹ × Y° and proper X, Φ is
+defined off a closed subset of codimension at least two, and every pluricanonical form on X pulls
+back to a regular section of ω_(P¹×Y°)^(⊗m). This pullback is injective by the argument of §1.2
+(Φ is étale on a dense open, since both sides have dimension n), and its target is zero by §0.4.
+No smooth projective model of Y is needed.
+
+Surface corollaries. If S admits a dominant separable rational map from P¹ × C for some curve C,
+then P_n(S) = 0 for every n ≥ 1 and h^(1,0)(S) ≤ g(C) (§1.2). If S is ruled over C, then
+P_n(S) = 0 for every n ≥ 1, h^(1,0)(S) = g(C) and, with §1.4, q(S) = g(C). If S is rational,
+P_n(S) = 0 for n ≥ 1 and q(S) = h^(1,0)(S) = 0. For smooth projective surfaces, §§1.2–1.3 prove the
+statements that K3SurfacesAndSymplecticBoundedness's `gap:ruled-surface-two-forms` (Part II
 §birational-surface-forms) asks SchemeAndStackFoundations to provide, by a different route:
 invariance by pulling forms back along rational maps and extending them across codimension two
 (§1.1) rather than by factorization into point blowups, and vanishing by §0.4's Künneth formula.
 
 **Checks.**
 
+- Pⁿ and every smooth projective variety birational to P¹ × Y have P_m = 0 for m ≥ 1.
 - The Hirzebruch surfaces F_e are rational: P_n = 0 and q = 0.
-- An abelian surface, a K3 surface and a smooth quintic surface have p_g > 0, so none of them is
-  ruled.
+- An abelian variety, a K3 surface and a smooth quintic surface have P_1 > 0, so none of them is
+  dominated separably by P¹ × Y with dim Y = dim X − 1.
 - P¹ × E for an elliptic curve E is ruled over E with q = 1 and P_n = 0; it is not rational,
   because q ≠ 0.
 
-*Needs:* §§0.4, 1.2, 1.4.
+*Needs:* §§0.4, 1.1, 1.2, 1.4; Mathlib `Smooth` (generic smoothness over a perfect field).
 
 ### 1.4 Birational invariance of q, h²(O) and χ in every characteristic
 
@@ -362,26 +438,49 @@ cohomology, canonical class of a blowup); SchemeAndStackFoundations §§2.2, 5.1
 Prove that a rational surface has q = P_2 = 0 (§§1.3–1.4). The converse, Castelnuovo's rationality
 criterion (Beauville, Theorem V.1, over ℂ) in the characteristic-free form of Zariski (Zariski
 1958: a smooth projective surface over an algebraically closed field with q = P_2 = 0 is
-rational), is consumed from
-NeronModelsAndSemistableAbelianVarietiesPartII §6.1, which owns it; HilbertModularSurfaces consumes
-it from the same place. Deduce:
+rational), is consumed from NeronModelsAndSemistableAbelianVarietiesPartII §6.1, which owns it;
+HilbertModularSurfaces consumes it from the same place.
 
-- Castelnuovo's theorem on unirational surfaces, in characteristic zero: a smooth projective
-  surface S admitting a dominant rational map P² ⇢ S is rational. In characteristic zero the map is
-  separable, so §1.2 gives P_2(S) ≤ P_2(P²) = 0 and h^(1,0)(S) ≤ 0, and §0.3 gives q = h^(1,0) = 0.
-- Rationality is a birational invariant characterized by the two numbers q and P_2, and a
-  surface birational to a rational surface has the same (q, P_2) = (0, 0).
+**Theorem (Castelnuovo; Zariski in positive characteristic).** A separably unirational smooth
+projective surface S over k is rational, in every characteristic (Zariski 1958; Liedtke,
+Theorem 9.2). In characteristic zero every dominant rational map is separable, so every
+unirational surface is rational.
+
+Prove `irregularity_eq_zero_and_plurigenus_two_eq_zero_of_separablyUnirational`: q(S) = 0 and
+P_2(S) = 0, and conclude by the criterion. Let P¹ × P¹ ⇢ S be dominant and separable.
+
+- P_2(S) ≤ P_2(P¹ × P¹) = 0 by §1.2, so p_g(S) = h²(S, O_S) = 0 (§0.2).
+- The Picard scheme Pic_S of S exists (ComplexComparisonPartII §C3.2d.2); prove here that its
+  tangent space at the identity is H¹(S, O_S) and that it is smooth when H²(S, O_S) = 0 (Kleiman,
+  *The Picard scheme*, Theorem 5.11 and Proposition 5.19). Hence q(S) = dim Pic⁰_S, and Pic⁰_S is
+  an abelian variety (Kleiman, Theorem 5.4, for normal S).
+- Resolve the map by a morphism π : X → S from a smooth projective surface X obtained from
+  P¹ × P¹ by point blowups (§1.1 and NeronModelsAndSemistableAbelianVarietiesPartII §4.0). Over
+  the dense open S° ⊆ S over which π is finite, π is finite flat of some degree e, and the norm
+  of line bundles satisfies Nm_π ∘ π* = (·)^e on Pic(S°) = Pic(S) (complement of finitely many
+  points of a smooth surface). Pic(X) is discrete (generated by the two rulings and the
+  exceptional curves), so π* kills Pic⁰_S and Pic⁰_S(k) is killed by e; an abelian variety with
+  this property is a point. So q(S) = 0.
+
+This is the route of Liedtke, proof of Theorem 9.2 (Albanese triviality plus Castelnuovo–Zariski),
+with the Albanese replaced by Pic⁰. The separability enters only through §1.2: without it P_2 can
+be positive.
 
 **Checks.**
 
 - The Fermat quartic in characteristic three is unirational (K3Surfaces, Layer 0 summary; Shioda
-  1974 for Fermat surfaces of degree p^ν + 1 in characteristic p) with
-  p_g = 1, so it is not rational; the inseparable dominant map P² ⇢ S kills its two-form. The
-  characteristic-zero hypothesis in the unirationality theorem is necessary.
+  1974 for Fermat surfaces of degree p^ν + 1 in characteristic p) with p_g = 1, so it is not
+  rational; the dominant map P² ⇢ S is inseparable and kills its two-form. The separability
+  hypothesis is necessary in positive characteristic, and Zariski's surfaces z^p = f(x, y) give
+  further unirational nonrational examples in every characteristic p (Zariski 1958).
 - An Enriques surface has q = p_g = 0 but P_2 = 1 (EnriquesSurfaces, Conventions), so q = p_g = 0
   alone does not imply rationality; the criterion needs P_2.
+- P² is separably unirational and rational; P¹ × E is separably uniruled but not unirational, and
+  q(P¹ × E) = 1 ≠ 0.
 
-*Needs:* §§0.3, 1.2–1.4; NeronModelsAndSemistableAbelianVarietiesPartII §6.1 (Castelnuovo–Zariski).
+*Needs:* §§0.2, 1.1–1.4; NeronModelsAndSemistableAbelianVarietiesPartII §§4.0, 6.1
+(Castelnuovo–Zariski); ComplexComparisonPartII §C3.2d.2 (representability of the Picard functor);
+SchemeAndStackFoundations §§2.2, 2.6.
 
 ### Examples
 
@@ -390,8 +489,9 @@ C = P¹) q = 0 and P_2 = 0, consistent with §1.5.
 
 ### Dependencies
 
-Layer 0; NeronModelsAndSemistableAbelianVarietiesPartII §§4.0, 6.1; SchemeAndStackFoundations
-§§0.6, 2.2, 5.10; Mathlib rational maps and valuative criterion.
+Layer 0; NeronModelsAndSemistableAbelianVarietiesPartII §§4.0, 6.1; ComplexComparisonPartII
+§C3.2d.2; SchemeAndStackFoundations §§0.6, 2.2, 2.6, 5.10; Mathlib rational maps, valuative
+criterion and generic smoothness.
 
 ## Layer 2: uniruledness
 
@@ -400,10 +500,18 @@ Layer 0; NeronModelsAndSemistableAbelianVarietiesPartII §§4.0, 6.1; SchemeAndS
 Define `IsUniruled k X` and `IsSeparablyUniruled k X` as in Convention 6 and `Suggested.lean`.
 Prove the API:
 
-- Separably uniruled implies uniruled.
+- Separably uniruled implies uniruled; separably unirational implies separably uniruled.
 - Birational invariance: if X and X′ are birational over k, X is (separably) uniruled iff X′ is.
 - Domination: if X is (separably) uniruled and X ⇢ Z is a dominant (separable) rational map with
   dim Z = dim X, then Z is (separably) uniruled.
+- Family criterion: let X be integral, proper over k, of dimension n, T an integral scheme of
+  finite type over k and Φ : P¹ × T → X a dominant morphism over k such that Φ is nonconstant on
+  P¹ × {t} for t in a dense open subset of T. Then X is uniruled (Kollár, §IV.1). Proof: if
+  dim T > n − 1, a general fibre of Φ has positive dimension and is not contained in a slice
+  P¹ × {t}, so its image in T has positive dimension; a general hyperplane section T₁ of T
+  (irreducible when dim T ≥ 2 by Bertini's irreducibility theorem, LefschetzPencilsAndVanishingCycles
+  §5.1, spread to a dense open set of hyperplanes by Stacks, Lemma 37.27.5, tag 0559) meets it,
+  so P¹ × T₁ → X is still dominant. Induct down to dim T = n − 1.
 - Normal form for surfaces: S is (separably) uniruled iff there are a curve C and a dominant
   (separable) rational map P¹ × C ⇢ S. Replace Y by the smooth projective model of the normalization
   of its reduced one-dimensional function field (AlgebraicCurves Layer 12, the scheme and
@@ -415,9 +523,11 @@ Prove the API:
 - P² is separably uniruled: it is birational to P¹ × P¹, which is P¹ × Y with Y = P¹.
 - The Fermat quartic in characteristic three is uniruled (it is unirational) and, by §2.3, not
   separably uniruled: the two notions differ in positive characteristic.
+- In the family criterion the nonconstancy hypothesis is necessary: the constant family
+  P¹ × X → X, (s, x) ↦ x, is dominant for every X.
 
-*Needs:* Layer 1 for birational maps; AlgebraicCurves Layer 12; Mathlib `Scheme.PartialMap`,
-`IsDominant`, `Smooth`, `topologicalKrullDim`.
+*Needs:* Layer 1 for birational maps; AlgebraicCurves Layer 12; LefschetzPencilsAndVanishingCycles
+§5.1; Mathlib `Scheme.PartialMap`, `IsDominant`, `Smooth`, `topologicalKrullDim`.
 
 ### 2.2 Agreement in characteristic zero
 
@@ -435,56 +545,51 @@ characteristic zero is smooth on a dense open subset of the source (generic smoo
 *Needs:* §2.1; Mathlib `Smooth`; GenericDoublePointInterpolation §2.0 (relative generic
 smoothness).
 
-### 2.3 A positive plurigenus excludes separable uniruledness
+### 2.3 Plurigenera of separably uniruled varieties
 
-Prove `not_isSeparablyUniruled_of_plurigenus_pos`: if P_n(S) > 0 for some n ≥ 1, then S is not
-separably uniruled. In characteristic zero, `not_isUniruled_of_geometricGenus_pos`: p_g(S) > 0
-implies S is not uniruled, and likewise for any P_n > 0 with n ≥ 1.
+Prove `plurigenus_eq_zero_of_isSeparablyUniruled` and its contrapositive
+`not_isSeparablyUniruled_of_plurigenus_pos`: a separably uniruled smooth projective variety X has
+P_m(X) = 0 for every m ≥ 1 (Kollár, Corollary IV.1.11); so if P_m(X) > 0 for some m ≥ 1, X is not
+separably uniruled. In characteristic zero, `not_isUniruled_of_plurigenus_pos`: if P_m(X) > 0 for
+some m ≥ 1, X is not uniruled.
 
-By §2.1 a separably uniruled surface is dominated separably by P¹ × C for a curve C, and §1.3 gives
-P_n(S) = 0 for all n ≥ 1. In characteristic zero apply §2.2.
+The first statement is §1.3 applied to the map in the definition of separable uniruledness. In
+characteristic zero apply §2.2. For surfaces: `not_isUniruled_of_geometricGenus_pos`, p_g(S) > 0
+implies S is not uniruled in characteristic zero.
 
 **Checks.**
 
-- K3 and abelian surfaces in characteristic zero are not uniruled (p_g = 1).
-- An Enriques surface has p_g = 0 and P_2 = 1; the theorem applies with n = 2 and shows it is not
+- K3 and abelian surfaces in characteristic zero are not uniruled (p_g = 1); nor is any smooth
+  hypersurface of degree at least n + 2 in P^(n+1) (P_1 > 0).
+- An Enriques surface has p_g = 0 and P_2 = 1; the theorem applies with m = 2 and shows it is not
   separably uniruled, although p_g = 0.
 - A rational surface has every P_n = 0 for n ≥ 1, consistent with being uniruled; the converse
-  (P_n = 0 for all n ≥ 1 implies uniruled) is Enriques' theorem and is not asserted here.
+  (P_m = 0 for all m ≥ 1 implies uniruled) is Enriques' theorem for surfaces, conjectural in
+  higher dimension (Kollár, Conjecture IV.1.12), and is not asserted here.
 
 *Needs:* §§1.3, 2.1, 2.2.
 
 ### 2.4 Generic-point rigidity
 
-Prove `eq_const_of_geometricGenus_pos`, in characteristic zero: let S be a smooth projective
-surface with p_g(S) > 0 (or some P_n(S) > 0, n ≥ 1), K ⊇ k a field, x : Spec K → S a morphism over
-k whose image is the generic point of S, and φ : P¹_K → S a morphism over k with φ(t₀) = x for some
-section t₀ of P¹_K → Spec K. Then φ is the constant map P¹_K → Spec K → S through x.
+Prove `eq_const_of_plurigenus_pos`, in characteristic zero: let X be a smooth projective variety
+of dimension n ≥ 1 with P_m(X) > 0 for some m ≥ 1, K ⊇ k a field, x : Spec K → X a morphism over k
+whose image is the generic point of X, and φ : P¹_K → X a morphism over k with φ(t₀) = x for some
+section t₀ of P¹_K → Spec K. Then φ is the constant map P¹_K → Spec K → X through x. The surface
+case with p_g(S) > 0 is n = 2, m = 1.
 
 Spread out: φ, t₀ and x are defined over a finitely generated k-subalgebra A ⊆ K
-(SchemeAndStackFoundations §0.9), giving Φ : P¹ × T → S over an integral affine T = Spec A of
-dimension r, a section τ of P¹ × T → T and ξ = Φ ∘ τ : T → S dominant, so r ≥ 2. If φ is
-nonconstant, then Φ is nonconstant on P¹ × {t} for t in a dense open T° ⊆ T, and the image of P¹ ×
-{t} is an integral curve C_t containing ξ(t). Embed T in affine space. Linear sections of T of
-codimension at most r − 1 are irreducible for linear subspaces in a dense open set: Bertini's
-irreducibility theorem (LefschetzPencilsAndVanishingCycles §5.1) gives it for the generic linear
-subspace, and it spreads to a dense open set of subspaces (Stacks, Lemma 37.27.5, tag 0559). A
-general linear section of codimension r − 2 meets the generic fibre of ξ, which has dimension r − 2,
-so ξ stays dominant on it; replacing T by it with its reduced structure, assume r = 2. For a general
-affine hyperplane L the curve T_L = T ∩ L is irreducible and meets T°. If for one such L the curves
-C_t, t ∈ T_L ∩ T°, are not all equal, the closure of the image of P¹ × T_L is irreducible and
-contains two distinct integral curves, so it is S; then P¹ × (T_L)_red ⇢ S is dominant and S is
-uniruled, contradicting §§2.2–2.3. Otherwise, for every general L, all C_t with t ∈ T_L ∩ T° equal
-one curve C_L, which contains ξ(T_L ∩ T°). Two general sections T_L and T_L′ meet in a point of T°,
-so C_L = C_L′ is one curve C; the sections T_L ∩ T° for general L have dense union in T
-(SchemeAndStackFoundations §0.9b), so ξ(T) ⊆ C, contradicting the dominance of ξ.
+(SchemeAndStackFoundations §0.9), giving Φ : P¹ × T → X over an integral affine T = Spec A, a
+section τ of P¹ × T → T and ξ = Φ ∘ τ : T → X dominant, so Φ is dominant. If φ is nonconstant, then
+Φ is nonconstant on P¹ × {t} for t in a dense open subset of T, and §2.1's family criterion makes X
+uniruled, contradicting §§2.2–2.3.
 
 The characteristic-zero hypothesis enters only through §2.2.
 
 **Checks.**
 
-- For S = P², which has p_g = 0, the line through x and a second K-point is a nonconstant
-  φ through x; the hypothesis p_g > 0 cannot be dropped.
+- For X = P², which has P_m = 0, the line through x and a second K-point is a nonconstant
+  φ through x; the hypothesis P_m > 0 cannot be dropped.
+- For n = 1 the theorem says that P¹_K maps constantly to a curve of genus at least one.
 - For the Fermat quartic S in characteristic three, choose a dominant rational map P² ⇢ S, a lift of
   the generic point of S to P² over an algebraic closure K of k(S), and a line through it not
   contracted by the map: this gives a nonconstant φ through the generic point although p_g(S) = 1.
@@ -492,9 +597,8 @@ The characteristic-zero hypothesis enters only through §2.2.
 - If x lies over a closed point instead of the generic point, the conclusion fails on surfaces
   with p_g > 0 containing a rational curve, for instance a quartic K3 surface containing a line.
 
-*Needs:* §§2.1–2.3; SchemeAndStackFoundations §0.9 (limits and spreading out), §0.9b (density of
-images of a family of curves, `dense_iUnion_image_fiber`); LefschetzPencilsAndVanishingCycles §5.1
-(Bertini's irreducibility theorem); Tau Ceti `projectiveLine`.
+*Needs:* §§2.1–2.3; SchemeAndStackFoundations §0.9 (limits and spreading out); Tau Ceti
+`projectiveLine`.
 
 ### Examples
 
@@ -504,10 +608,10 @@ point is constant.
 
 ### Dependencies
 
-Layers 0–1; SchemeAndStackFoundations §§0.9, 0.9b; LefschetzPencilsAndVanishingCycles §5.1;
+Layers 0–1; SchemeAndStackFoundations §0.9; LefschetzPencilsAndVanishingCycles §5.1;
 GenericDoublePointInterpolation §2.0; AlgebraicCurves Layer 12.
 
-## Layer 3: Jacobian elliptic surfaces (char k ∉ {2, 3})
+## Layer 3: Jacobian elliptic surfaces in every characteristic
 
 ### 3.1 Jacobian elliptic surfaces and the fundamental line bundle
 
@@ -540,22 +644,36 @@ section O : C → S of f. Do not introduce a second fibration carrier. Prove:
 
 ### 3.2 Weierstrass data on a curve
 
-Define Weierstrass data on C as a line bundle 𝕃 with sections aᵢ ∈ H⁰(C, 𝕃^(⊗i)),
-i ∈ {1, 2, 3, 4, 6}, with b₂, …, c₄, c₆, Δ the sections of Convention 9. Define nondegenerate
-(Δ ≠ 0), minimal at p and minimal (at every closed point), and isomorphism of Weierstrass data:
-an isomorphism of line bundles together with sections r ∈ H⁰(𝕃²), s ∈ H⁰(𝕃), t ∈ H⁰(𝕃³) acting by
-Mathlib's `WeierstrassCurve.VariableChange` formulas in graded form. Prove that c₄, c₆ and Δ
-transform by u⁴, u⁶ and u¹², so that j = c₄³/Δ ∈ k(C) is an invariant of the isomorphism class.
+Define Weierstrass data on C as in Convention 9: a line bundle 𝕃 and local Weierstrass equations
+with coefficients aᵢ local sections of 𝕃^(⊗i), glued by changes of coordinates, with b₂, …, c₄,
+c₆, Δ as there; split data are those given by one equation with aᵢ ∈ H⁰(C, 𝕃^(⊗i)). Define
+nondegenerate (Δ ≠ 0), minimal at p and minimal (at every closed point), and isomorphism of
+Weierstrass data: an isomorphism of line bundles together with local sections r, s, t of 𝕃², 𝕃,
+𝕃³ acting by Mathlib's `WeierstrassCurve.VariableChange` formulas in graded form, compatibly with
+the gluing. Prove that c₄, c₆ and Δ are global sections, transforming by u⁴, u⁶ and u¹², so that
+j = c₄³/Δ ∈ k(C) is an invariant of the isomorphism class (Cossec–Dolgachev–Liedtke, §4.4,
+Proposition 4.4.5 for Δ).
+
+Prove that Weierstrass data are split in the following cases, in every characteristic unless
+stated:
+
+- C = P¹ and 𝕃 = O(d), d ≥ 0. The obstructions to splitting lie in H¹(P¹, O(jd)) for j ≥ 1,
+  which vanish.
+- char k ∉ {2, 3}: every Weierstrass datum is isomorphic to one with a₁ = a₂ = a₃ = 0, that is
+  y² = x³ + Ax + B with A ∈ H⁰(𝕃⁴), B ∈ H⁰(𝕃⁶), unique up to (A, B) ↦ (u⁴A, u⁶B) with u ∈ k^×,
+  and then Δ = −16(4A³ + 27B²) and c₄ = −48A. Locally, requiring a₁ = a₂ = a₃ = 0 fixes s, r and t
+  (completing the square uses 2 invertible, removing a₂ uses 3 invertible), so the normalized
+  local equations glue with r = s = t = 0.
+
+Over a curve of positive genus in characteristic 2 or 3 split data need not exist
+(Cossec–Dolgachev–Liedtke, §4.4, pp. 397–403, where the global forms in characteristics 2 and 3
+require only partial splittings).
 
 Over C = P¹ with 𝕃 = O(d), identify Weierstrass data with Weierstrass equations over k[t] of
 weight at most d (`HasWeightAtMost`), glued to the chart at s = 1/t by Convention 9, and prove
 `natDegree_c₄_Δ_le`: deg c₄ ≤ 4d and deg Δ ≤ 12d. For d = 1 this is
 NeronModelsAndSemistableAbelianVarietiesPartII §4.10's `BoundedWeierstrass`, whose reversal
 identities are reused at weight i·d.
-
-In characteristic not 2 or 3 prove that every Weierstrass datum is isomorphic to one with
-a₁ = a₂ = a₃ = 0, that is y² = x³ + Ax + B with A ∈ H⁰(𝕃⁴), B ∈ H⁰(𝕃⁶), unique up to
-(A, B) ↦ (u⁴A, u⁶B) with u ∈ k^×, and that then Δ = −16(4A³ + 27B²) and c₄ = −48A.
 
 **Checks.**
 
@@ -567,9 +685,13 @@ a₁ = a₂ = a₃ = 0, that is y² = x³ + Ax + B with A ∈ H⁰(𝕃⁴), B �
 - The reversal at weight 6d of the constant 1 is s^(6d); for d = 1 this is
   NeronModelsAndSemistableAbelianVarietiesPartII §4.10's check that weight-six reversal sends 1 to
   t⁶.
+- In characteristic 2, y² + txy = x³ + t over P¹ (d = 1) has a₁ = t, so it has no short form.
+  Mathlib's general formulas give b₂ = t², b₄ = b₆ = 0, b₈ = t³, c₄ = t⁴ and Δ = t⁷, so
+  j = t⁵; at s = 1/t, Δ′ = s⁵ and c₄′ = 1, so the fibre at ∞ is multiplicative.
 
 *Needs:* Mathlib `WeierstrassCurve`, `WeierstrassCurve.VariableChange`, `Polynomial.reflect`;
-NeronModelsAndSemistableAbelianVarietiesPartII §4.10; Tau Ceti `InvertibleSheaf.tensorProduct`.
+NeronModelsAndSemistableAbelianVarietiesPartII §4.10; Tau Ceti `InvertibleSheaf.tensorProduct`;
+SchemeAndStackFoundations §3.3.
 
 ### 3.3 The Weierstrass model
 
@@ -577,12 +699,18 @@ Prove the correspondence between Jacobian elliptic surfaces over C and minimal n
 Weierstrass data on C:
 
 - (Surface to data.) For a Jacobian elliptic surface (f, O) with fundamental line bundle 𝕃,
-  f_*O_S(nO) ≅ O_C ⊕ 𝕃^(⊗−2) ⊕ ⋯ ⊕ 𝕃^(⊗−n) for n ≥ 2, and sections x, y of
-  f_*O_S(2O) ⊗ 𝕃² and f_*O_S(3O) ⊗ 𝕃³ satisfy a Weierstrass equation with coefficients
-  aᵢ ∈ H⁰(𝕃^(⊗i)), unique up to isomorphism of data. The induced morphism S → W into the
-  Weierstrass model W ⊂ P(O ⊕ 𝕃^(⊗−2) ⊕ 𝕃^(⊗−3)) (projective bundle in the quotient convention of
-  AlgebraicModuliForArithmeticGeometry §1.1) contracts exactly the fibre components disjoint from
-  O, and the data are minimal (Miranda, Lectures II–III).
+  Eₙ := f_*O_S(nO) is locally free of rank n for n ≥ 1, E₁ = O_C, and Eₙ₊₁/Eₙ ≅ 𝕃^(⊗−(n+1))
+  (Cossec–Dolgachev–Liedtke, Lemma 4.4.1, whose L is our 𝕃⁻¹). Locally on C, sections x, y of
+  E₂ ⊗ 𝕃² and E₃ ⊗ 𝕃³ lifting the unit sections of the quotients satisfy a Weierstrass equation
+  with coefficients local sections of 𝕃^(⊗i), the lifts are unique up to x ↦ x + r and
+  y ↦ y + sx + t, and the local equations form Weierstrass data in the sense of Convention 9,
+  unique up to isomorphism (Cossec–Dolgachev–Liedtke, §4.4, (4.4.8)). The morphism S → P(E₃)
+  given by f*E₃ → O_S(3O) (projective bundle in the quotient convention of
+  AlgebraicModuliForArithmeticGeometry §1.1) has image the Weierstrass model W
+  (Cossec–Dolgachev–Liedtke, Definition 4.4.2), contracts exactly the fibre components disjoint
+  from O, and the data are minimal (Miranda, Lectures II–III, in characteristic zero). When the
+  data are split (§3.2), E₃ ≅ O_C ⊕ 𝕃^(⊗−2) ⊕ 𝕃^(⊗−3) and W ⊂ P(O ⊕ 𝕃^(⊗−2) ⊕ 𝕃^(⊗−3)) is cut out by
+  one global equation.
 - (Data to surface.) Minimal nondegenerate data define an elliptic curve E over k(C); its regular
   minimal Jacobian model J → C with zero section
   (NeronModelsAndSemistableAbelianVarietiesPartII §4.17) is a Jacobian elliptic surface whose
@@ -594,14 +722,12 @@ Weierstrass data on C:
 The argument for C = P¹ and d = 1 is NeronModelsAndSemistableAbelianVarietiesPartII §§4.11–4.14
 (positive section twist cohomology, rank-three splitting, relative cubic contraction and the global
 equation). Generalize the first, third and fourth steps to arbitrary C and 𝕃, replacing O(−1) by
-𝕃⁻¹. The rank-three splitting does not generalize as it stands: §4.12 there splits the section
-filtration of f_*O_S(3O) because H¹ of positive twists on P¹ vanishes, and over a base of genus g ≥
-1 the corresponding groups need not vanish (for E × C with 𝕃 = O_C, the extension group
-Ext¹(𝕃^(⊗−2), O_C) = H¹(C, O_C) has dimension g). Split it instead by the short form of §3.2:
-locally on C, the sections x of f_*O_S(2O) ⊗ 𝕃² and y of f_*O_S(3O) ⊗ 𝕃³ lifting the unit sections
-of the quotients O_C are unique up to x ↦ x + r and y ↦ y + sx + t with r, s, t local sections of
-𝕃², 𝕃, 𝕃³, and requiring a₁ = a₂ = a₃ = 0 fixes s, r and t (completing the square uses 2 invertible,
-removing a₂ uses 3 invertible), so the normalized local lifts glue to a global splitting.
+𝕃⁻¹, and replace the global equation by the glued local equations above. The rank-three
+splitting does not generalize as it stands: §4.12 there splits the section filtration of
+f_*O_S(3O) because H¹ of positive twists on P¹ vanishes, and over a base of genus g ≥ 1 the
+corresponding groups need not vanish (for E × C with 𝕃 = O_C, the extension group
+Ext¹(𝕃^(⊗−2), O_C) = H¹(C, O_C) has dimension g). The construction above needs no splitting; when
+char k ∉ {2, 3} the short form of §3.2 supplies one.
 
 **Checks.**
 
@@ -649,51 +775,71 @@ h⁰(C, (ω_C ⊗ 𝕃)^(⊗n)) = n(2g − 2 + d) + 1 − g when n(2g − 2 + d)
 
 *Needs:* §§3.1, 3.3; SchemeAndStackFoundations §§2.2, 3.3, 5.10.
 
-### 3.5 The discriminant and Ogg's count
+### 3.5 The discriminant and Ogg's formula
 
-For minimal Weierstrass data of a Jacobian elliptic surface and a closed point p of C prove
-ord_p(Δ) = e(F_p), where F_p has Kodaira symbol given by NeronModelsAndSemistableAbelianVarietiesPartII
-§2.3's geometric realization and e is Convention 11. Deduce Σ_p e(F_p) = 12d, and that the set of
-singular fibres is the zero set of Δ.
+For minimal Weierstrass data of a Jacobian elliptic surface and a closed point p of C prove Ogg's
+formula ord_p(Δ) = e(F_p) + δ_p, where F_p has Kodaira symbol given by
+NeronModelsAndSemistableAbelianVarietiesPartII §2.3's geometric realization and e, δ_p are as in
+Convention 11; δ_p = 0, so ord_p(Δ) = e(F_p), when char k ∉ {2, 3}. Deduce
+Σ_p (e(F_p) + δ_p) = deg Δ = 12d, that Σ_p e(F_p) = 12d when char k ∉ {2, 3}, and that the set of
+singular fibres is the zero set of Δ (Cossec–Dolgachev–Liedtke, (4.4.32) and Corollary 4.4.10).
 
-Over the completed local ring Ô_(C,p) ≅ k[[t]], whose residue field k is perfect of characteristic
-not 2 or 3, the minimal data restrict to a minimal Weierstrass equation; EllipticCurves Layer 4's
-Tate algorithm assigns its `ReductionSymbol` and v(Δ), and in residue characteristic at least five
-v(Δ) = e(symbol) for every symbol (Silverman, Advanced Topics, IV.9, Table 4.1).
-NeronModelsAndSemistableAbelianVarietiesPartII §2.3 identifies the algorithm's symbol with the
-geometric fibre type. Summing over p gives deg Δ = 12 deg 𝕃.
+The equality deg Δ = 12d holds because Δ is a nonzero section of 𝕃^(⊗12) (§3.2). For the local
+orders: over the completed local ring Ô_(C,p) ≅ k[[t]], with perfect residue field k, the minimal
+data restrict to a minimal Weierstrass equation over the complete discrete valuation ring k[[t]],
+and ord_p(Δ) is the valuation of its minimal discriminant. EllipticCurves Layer 4's Tate algorithm
+assigns its `ReductionSymbol`, and NeronModelsAndSemistableAbelianVarietiesPartII §2.3 identifies
+the algorithm's symbol with the geometric fibre type, in every residue characteristic. When
+char k > 0, NeronModelsAndSemistableAbelianVarieties §5.3e gives v(Δ_min) = f(E) + m − 1 with
+f(E) = ε(E) + δ(E) (§5.3a there) and m the number of geometric components (§5.3b there), so
+v(Δ_min) = (m − 1 + ε) + δ = e(F_p) + δ_p by Convention 11 (Ogg 1967; T. Saito 1988, Theorem 1).
+When char k = 0, or more generally when char k ≥ 5, v(Δ) = e(symbol) for every symbol by Silverman,
+*Advanced Topics*, IV.9, Table 4.1.
 
 **Checks.**
 
 - y² = x³ + tx + 1 (d = 1): three I₁ fibres at the roots of 4t³ + 27 and a III* fibre at ∞
   (ord A′ = 3, ord B′ = 6, ord Δ′ = 9), with 1 + 1 + 1 + 9 = 12.
-- y² = x³ + (t¹² − 1) (d = 2): twelve fibres of type II, with 12 · 2 = 24.
+- y² = x³ + (t¹² − 1) (d = 2, char k ∉ {2, 3}): twelve fibres of type II, with 12 · 2 = 24.
 - A Jacobian elliptic K3 surface whose singular fibres are all of type I₁ has exactly 24 of them.
+- In characteristic 2 the curve y² + txy = x³ + t of §3.2 has ord_0(Δ) = 7 and an I₅ fibre at ∞,
+  with 7 + 5 = 12 = 12d; at t = 0 the reduction is additive, and Ogg's formula reads
+  7 = e(F_0) + δ_0.
+- The correction is needed: for y² = x³ − x over ℚ₂, NeronModelsAndSemistableAbelianVarieties
+  §5.3e records v(Δ_min) = 6, m = 2 and f = 5, so δ = 3 and e = m − 1 + ε = 3 < 6; the same
+  phenomenon occurs over F̄₂((t)).
 
 *Needs:* §§3.2–3.4; EllipticCurves Layer 4 (Tate's algorithm, `ReductionSymbol`,
-`localMinimalDiscriminant`); NeronModelsAndSemistableAbelianVarietiesPartII §§2.3, 2.5.
+`localMinimalDiscriminant`); NeronModelsAndSemistableAbelianVarietiesPartII §§2.3, 2.5;
+NeronModelsAndSemistableAbelianVarieties §§5.3a, 5.3b, 5.3e.
 
 ### 3.6 The functional j-invariant and its degree
 
-Prove: the functional j-invariant of a Jacobian elliptic surface is j = c₄³/Δ ∈ k(C) for its minimal
-Weierstrass data. Its pole order at p is n if F_p has type Iₙ or Iₙ* (n ≥ 1) and 0 otherwise. Hence
-deg j, the sum of n over the fibres F_p of type Iₙ or Iₙ*, is at most Σ_p e(F_p) = 12d, with
-equality iff every singular fibre has type Iₙ (Miranda, Lecture IV). j is constant (the
-fibration is isotrivial) iff no fibre has type Iₙ or Iₙ* with n ≥ 1. For C = P¹ this is
-`ratFuncMapDegree_j_le` together with the equality deg j = degree of j : P¹ → P¹ (Convention 10).
+Prove, in every characteristic: the functional j-invariant of a Jacobian elliptic surface is
+j = c₄³/Δ ∈ k(C) for its minimal Weierstrass data. Its pole order at p is
+max(0, −ord_p j) ≤ ord_p(Δ), since c₄ is regular; it is positive iff F_p is potentially
+multiplicative (Silverman, *The Arithmetic of Elliptic Curves*, Proposition VII.5.5). Hence
+deg j ≤ deg Δ = 12d, with equality iff every singular fibre has type Iₙ, that is, iff ord_p c₄ = 0
+wherever ord_p Δ > 0 (multiplicative reduction). j is constant (the fibration is isotrivial) iff
+every fibre has potentially good reduction. For C = P¹ this is `ratFuncMapDegree_j_le` together
+with the equality deg j = degree of j : P¹ → P¹ (Convention 10).
 
-From the table of §3.5: at Iₙ, v(c₄) = 0 and v(Δ) = n; at Iₙ*, v(c₄) = 2 and v(Δ) = n + 6; at the
-additive potentially good types 3v(c₄) ≥ v(Δ). For the polynomial form over k[t], c₄³ and Δ have
-degree at most 12d, and reducing the fraction does not increase degrees.
+When char k ∉ {2, 3}, the table of §3.5 makes this explicit: the pole order is n if F_p has type
+Iₙ or Iₙ* (n ≥ 1) and 0 otherwise (Miranda, Lecture IV); at Iₙ, v(c₄) = 0 and v(Δ) = n; at Iₙ*,
+v(c₄) = 2 and v(Δ) = n + 6; at the additive potentially good types 3v(c₄) ≥ v(Δ). For the
+polynomial form over k[t], c₄³ and Δ have degree at most 12d, and reducing the fraction does not
+increase degrees.
 
 **Checks.**
 
 - y² = x³ + tx + 1: j = 6912t³/(4t³ + 27) has degree 3, the number of I₁ fibres; at ∞ the III*
   fibre has j = 1728, finite.
 - y² = x³ + (t¹² − 1) is isotrivial with j = 0 although d = 2: isotrivial does not mean d = 0.
-- A non-isotrivial Jacobian elliptic surface has a fibre of type Iₙ or Iₙ* with n ≥ 1, hence d ≥ 1.
+- A non-isotrivial Jacobian elliptic surface has a potentially multiplicative fibre, hence d ≥ 1.
 - A Jacobian elliptic K3 surface with only I₁ fibres has deg j = 24 = 12d; this is the extreme
   case, and deg j ≤ 24 for every Jacobian elliptic K3 surface over P¹.
+- In characteristic 2, y² + txy = x³ + t has j = t⁵, of degree 5 ≤ 12: the pole at ∞ comes from
+  the I₅ fibre, and the additive fibre at 0 contributes ord_0 Δ = 7 to deg Δ but nothing to deg j.
 
 *Needs:* §§3.2, 3.5; Mathlib `WeierstrassCurve.j`, `RatFunc.num`, `RatFunc.denom`.
 
@@ -735,14 +881,15 @@ and only I₁ fibres (36 of them, deg j = 36, p_g = 2) run through every target 
 ### Dependencies
 
 Layers 0–2; NeronModelsAndSemistableAbelianVarietiesPartII §§2.1, 2.3, 2.5, 4.0–4.2, 4.10–4.14, 4.17;
-K3SurfacesAndSymplecticBoundedness §6.0b; EllipticCurves Layer 4; SchemeAndStackFoundations §§2.2,
-2.6, 2.20, 3.3, 5.10; AlgebraicModuliForArithmeticGeometry §1.1.
+NeronModelsAndSemistableAbelianVarieties §§5.3a–5.3e; K3SurfacesAndSymplecticBoundedness §6.0b;
+EllipticCurves Layer 4; SchemeAndStackFoundations §§2.2, 2.6, 2.20, 3.3, 5.10;
+AlgebraicModuliForArithmeticGeometry §1.1.
 
 ## Layer 4: the degree of the j-map, the geometric genus and uniruledness
 
 ### 4.1 Large j-degree forces positive geometric genus
 
-**Theorem.** Let k be algebraically closed of characteristic not 2 or 3, and f : X → P¹ a relatively
+**Theorem.** Let k be algebraically closed of any characteristic, and f : X → P¹ a relatively
 minimal elliptic fibration, with or without a section, whose functional j-invariant has degree
 deg j. For every integer m ≥ 0, deg j > 12m implies χ(O_X) ≥ m + 1 and p_g(X) ≥ m. In particular:
 
@@ -753,7 +900,9 @@ Consequently, when deg j > 12: X and every smooth projective surface birational 
 separably uniruled (§§2.1, 2.3); in characteristic zero they are not uniruled, and the
 generic-point rigidity of §2.4 applies to them.
 
-Combine §3.7 (deg j ≤ 12 χ(O_X) and p_g(X) ≥ χ(O_X) − 1) with Layers 1–2. For X birational to
+Combine §3.7 (deg j ≤ 12 χ(O_X) and p_g(X) ≥ χ(O_X) − 1) with Layers 1–2. Neither step uses the
+characteristic: §3.6's bound needs only that c₄ is regular, and §3.7's canonical bundle formula
+includes the wild fibres of characteristics 2 and 3 through the torsion T. For X birational to
 a Jacobian elliptic surface over P¹, given by its function field and the Weierstrass curve over
 k(t) of the generic fibre, this is `le_eulerCharStructureSheaf_and_le_geometricGenus_of_j`; by
 §1.4 no relative minimality hypothesis is needed there.
@@ -824,42 +973,54 @@ Layers 1–3; K3Surfaces §0.1; NeronModelsAndSemistableAbelianVarietiesPartII �
 
 ## Scope and ownership
 
-**Owned here.** The surface invariant carriers P_n, p_g, q, h^(1,0), χ(O_S) with their Serre-duality
-identities, characteristic-zero Hodge symmetry h^(1,0) = q, coherent Künneth over a field and the
-invariants of products of curves (Layer 0); pullback of forms along rational maps, injectivity along
-separable dominant maps, birational invariance of P_n, h^(1,0), q, h²(O) and χ, vanishing on ruled
-surfaces, and Castelnuovo's theorem that unirational surfaces are rational in characteristic zero
-(Layer 1); uniruled and separably uniruled varieties, their agreement in characteristic zero, the
-exclusion of separable uniruledness by a positive plurigenus, and generic-point rigidity (Layer 2);
-Jacobian elliptic surfaces over an arbitrary curve, Weierstrass data and models for every degree of
-the fundamental line bundle, the invariants of Jacobian elliptic surfaces, the global discriminant
-count, the functional j-invariant and the bound deg j ≤ 12χ, and the bounds for genus-one
-fibrations without a section (Layer 3); the j-degree theorem and the rational/K3/properly elliptic
-trichotomy over P¹ (Layer 4).
+**Owned here.** The invariant carriers Ω^p, P_m and h^(p,0) of smooth projective varieties of
+every dimension, and for surfaces p_g, q, h^(1,0), χ(O_S) with their Serre-duality identities;
+characteristic-zero Hodge symmetry h^(p,0) = h^(0,p); coherent Künneth over a field and the
+invariants of products (Layer 0); pullback of forms along rational maps, injectivity along
+separable dominant maps, birational invariance of P_m and h^(p,0) in every dimension, the
+vanishing of plurigenera along dominant separable P¹-families, birational invariance of q, h²(O)
+and χ for surfaces, the tangent space and smoothness of the Picard scheme of a surface with
+h²(O) = 0, and Zariski's theorem that separably unirational surfaces are rational (Layer 1);
+uniruled and separably uniruled varieties, the family criterion, their agreement in characteristic
+zero, the vanishing of plurigenera on separably uniruled varieties, and generic-point rigidity, in
+every dimension (Layer 2); Jacobian elliptic surfaces over an arbitrary curve in every
+characteristic, Weierstrass data (glued and split) and models for every degree of the fundamental
+line bundle, the invariants of Jacobian elliptic surfaces, the global discriminant count with
+Ogg's local formula, the functional j-invariant and the bound deg j ≤ 12χ, and the bounds for
+elliptic fibrations without a section (Layer 3); the j-degree theorem and the rational/K3/properly
+elliptic trichotomy over P¹ in every characteristic (Layer 4).
 
 **Consumed, not restated.** The genus-one fibration carrier, the Kodaira fibre classification and
 geometric realization, the canonical bundle formula, the degree of the Hodge line, the
 rational-surface blowup prerequisites, the d = 1 Weierstrass construction over P¹, the regular
 minimal Jacobian fibration and the Castelnuovo–Zariski criterion are
-NeronModelsAndSemistableAbelianVarietiesPartII's (§§2.1, 2.3, 2.5, 4.0–4.2, 4.10–4.14, 4.17, 6.1). The
-comparison of a genus-one fibration with its Jacobian is K3SurfacesAndSymplecticBoundedness §6.0b.
-Intersection theory, adjunction, surface Riemann–Roch and Noether's formula are
-SchemeAndStackFoundations §§5.9–5.10. Tate's algorithm and the reduction symbols are EllipticCurves
-Layer 4. Bertini's irreducibility theorem is LefschetzPencilsAndVanishingCycles §5.1, and relative
-generic smoothness in characteristic zero is GenericDoublePointInterpolation §2.0.
-HilbertModularSurfaces §5.1 states the complex case of the birational invariance of the plurigenera
-for its minimal-model API; §1.2 is the characteristic-free form.
+NeronModelsAndSemistableAbelianVarietiesPartII's (§§2.1, 2.3, 2.5, 4.0–4.2, 4.10–4.14, 4.17, 6.1).
+The elliptic conductor, its Swan part, the special-fibre component count and Ogg's formula
+v(Δ_min) = f + m − 1 in every residue characteristic are NeronModelsAndSemistableAbelianVarieties
+§§5.3a–5.3e. The comparison of a genus-one fibration with its Jacobian is
+K3SurfacesAndSymplecticBoundedness §6.0b. Representability of the Picard functor is
+ComplexComparisonPartII §C3.2d.2. Intersection theory, adjunction, surface Riemann–Roch and
+Noether's formula are SchemeAndStackFoundations §§5.9–5.10. Tate's algorithm and the reduction
+symbols are EllipticCurves Layer 4. Bertini's irreducibility theorem is
+LefschetzPencilsAndVanishingCycles §5.1, and relative generic smoothness in characteristic zero is
+GenericDoublePointInterpolation §2.0.
+
+**Corollaries elsewhere.** HilbertModularSurfaces §5.1 states the complex surface case of the
+birational invariance of the plurigenera for its minimal-model API; it is the case n = 2,
+k = ℂ of §1.2. NeronModelsAndSemistableAbelianVarietiesPartII §6.1 records the rationality of
+Hodge-degree-one Jacobian elliptic surfaces over P¹, the case d = 1 of §4.2.
 
 **Not owned here.** The Enriques–Kodaira classification, the Kodaira dimension, minimal models and
 Castelnuovo's contractibility criterion (over ℂ these are HilbertModularSurfaces §§5.1–5.2);
 Enriques' theorem that P_12 = 0 implies ruled, and the converse of §2.3 in any form; the
-classification of rational surfaces; Mordell–Weil lattices and Shioda–Tate
-(NeronModelsAndSemistableAbelianVarietiesPartII §§4.7–4.8); quasi-elliptic fibrations and
-characteristic 2 and 3 elliptic surfaces (NeronModelsAndSemistableAbelianVarietiesPartII §4.16,
+classification of rational surfaces; free rational curves and rational connectedness; birational
+invariance of h^i(O) for i ≥ 1 in dimension at least three; Mordell–Weil lattices and Shioda–Tate
+(NeronModelsAndSemistableAbelianVarietiesPartII §§4.7–4.8); quasi-elliptic fibrations, which
+have no j-invariant (NeronModelsAndSemistableAbelianVarietiesPartII §4.16,
 K3SurfacesAndSymplecticBoundedness §6.0b); étale or topological Euler characteristics of fibres
-(Convention 11 uses labels only); uniruledness in dimension at least three beyond the definitions
-and §§2.1–2.2; the binary-quartic Jacobian, Weil's theorem, the j-invariant of E_(I,J) and the
-degree of the j-map of a quartic family (GenusOneCurvesAndJacobians, which consumes Layer 3).
+(Convention 11 uses labels only); the binary-quartic Jacobian, Weil's theorem, the j-invariant of
+E_(I,J) and the degree of the j-map of a quartic family (GenusOneCurvesAndJacobians, which consumes
+Layer 3).
 
 ## Exact supplier contracts
 
@@ -877,7 +1038,11 @@ degree of the j-map of a quartic family (GenusOneCurvesAndJacobians, which consu
 ### From Tau Ceti
 
 `Scheme.relativeDifferentials` and `FiniteLocallyFreeSheaf.relativeDifferentials`
-(`AlgebraicGeometry/Modules/Differentials/`); `FiniteLocallyFreeSheaf.det`
+(`AlgebraicGeometry/Modules/Differentials/`); `SheafOfModules.exteriorPower`,
+`SheafOfModules.exteriorPowerZeroIso`, `SheafOfModules.exteriorPowerOneIso`
+(`Algebra/Category/ModuleCat/Sheaf/ExteriorPower/Basic.lean`) and
+`isIso_pullbackExteriorPowerComparison_app`
+(`AlgebraicGeometry/Modules/ExteriorPower/Pullback/Quasicoherent.lean`); `FiniteLocallyFreeSheaf.det`
 (`AlgebraicGeometry/VectorBundle/Determinant/LocallyConstantRank.lean`); `InvertibleSheaf`,
 `InvertibleSheaf.trivial`, `InvertibleSheaf.tensorProduct`, `InvertibleSheaf.dual`
 (`AlgebraicGeometry/LineBundle/`); `Scheme.Modules.Cohomology`, `Scheme.Modules.eulerCharBelow`,
@@ -897,9 +1062,19 @@ projective surfaces by point blowups, Pic and K of a point blowup, and π_*O = O
 point blowup. §4.1, the splitting R¹f_*O = L ⊕ T and the canonical bundle formula
 ω ≅ f*(ω_C ⊗ L⁻¹) ⊗ O(Σ aᵢFᵢ) with 0 ≤ aᵢ < mᵢ. §4.2, deg L⁻¹ = χ(O_S) + length T. §4.10,
 `BoundedWeierstrass` and weight reversal at d = 1; §§4.11–4.14, the d = 1 global Weierstrass
-construction over P¹, generalized in §3.3. §4.17, the regular minimal Jacobian fibration with its zero
+construction over P¹, generalized in §3.3. §4.16, quasi-elliptic fibrations occur only in
+characteristics 2 and 3. §4.17, the regular minimal Jacobian fibration with its zero
 section. §6.1, the Castelnuovo–Zariski criterion: a smooth projective surface over an algebraically
 closed field is rational iff H¹(O) = H⁰(ω^(⊗2)) = 0.
+
+### From NeronModelsAndSemistableAbelianVarieties
+
+§5.3a, the elliptic conductor exponent f(E) = ε(E) + δ(E) over a complete discrete valuation field
+with perfect residue field of characteristic p > 0, with ε = 0, 1, 2 for good, multiplicative and
+additive reduction and δ the Swan conductor, zero for p ≥ 5. §5.3b, the number m of geometric
+components of the special fibre of the minimal regular model, matching the Kodaira symbol. §5.3c,
+χ(X_k̄) = m − 1 + ε. §5.3e, Ogg's formula v(Δ_min) = f(E) + m − 1 in every residue
+characteristic (Saito's conductor–discriminant theorem).
 
 ### From K3SurfacesAndSymplecticBoundedness
 
@@ -910,8 +1085,7 @@ its Jacobian, in every characteristic; the section–fibre Gram matrix [[−χ, 
 ### From SchemeAndStackFoundations
 
 §0.6, `reflexive_extension_of_depth` (sections of a locally free sheaf extend across a closed subset
-of depth at least two). §0.9, limits and spreading out. §0.9b, `dense_iUnion_image_fiber` (the
-images of the fibres over a dense set of a dominant family have dense union). §2.2, the Leray
+of depth at least two). §0.9, limits and spreading out. §2.2, the Leray
 spectral sequence. §2.6, finiteness and vanishing of quasi-coherent cohomology on proper schemes.
 §2.20, `relativeDualizingModule`, `relativeDualizingModule_smooth` and `cm_serre_duality`. §3.3,
 degrees and Riemann–Roch on curves. §§5.9–5.10, the surface pairing, adjunction, surface
@@ -930,7 +1104,9 @@ Conventions: p_g = 0, h¹(O) = 0 and K^(⊗2) ≅ O with K nontrivial, so P_2 = 
 
 ### From ComplexComparisonPartII and ComplexKahlerGeometry
 
-ComplexComparisonPartII §C1.9, projective coherent GAGA. ComplexKahlerGeometry K6.1, Hodge
+ComplexComparisonPartII §C1.9, projective coherent GAGA. ComplexComparisonPartII §C3.2d.2,
+representability of the relative Picard sheaf (used for the Picard scheme of a smooth projective
+surface in §1.5). ComplexKahlerGeometry K6.1, Hodge
 decomposition and symmetry h^(p,q) = h^(q,p) on compact Kähler manifolds, with K6.0 and K7.2 for the
 Kähler structure of a projective manifold.
 
@@ -955,25 +1131,50 @@ field of characteristic zero is smooth on a dense open subset of the source.
 - Enrico Bombieri and David Mumford, *Enriques' classification of surfaces in char. p, II*, in
   Complex Analysis and Algebraic Geometry, Cambridge University Press, 1977, 23–42. §1, Theorem 2
   (canonical bundle formula; §3.7).
-- Robin Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977. Theorem II.8.19 (birational
-  invariance of p_g; §1.2), §III.10 (generic smoothness; §2.2), Lemma V.5.1 (rational maps from
-  surfaces; §1.1), Chapter V §1 (q, p_g, χ; Convention 4).
+- François Cossec, Igor Dolgachev and Christian Liedtke, *Enriques Surfaces I*, 2024 author
+  edition ([PDF](https://sites.lsa.umich.edu/idolga/wp-content/uploads/sites/1334/2024/08/EnriquesOne.pdf)).
+  §4.4, Lemma 4.4.1, Definition 4.4.2, the gluing (4.4.8) and Proposition 4.4.5, pp. 393–403
+  (Weierstrass models and glued Weierstrass data in every characteristic; Convention 9,
+  §§3.2–3.3); (4.4.32) and Corollary 4.4.10, pp. 411–412 (Ogg's formula and deg Δ = e(J); §3.5).
+- Robin Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977. Theorem II.8.19 and
+  Exercise II.8.8 (birational invariance of p_g, of the plurigenera and of h^(p,0); §§1.1–1.2),
+  §III.10 (generic smoothness; §2.2), Lemma V.5.1 (rational maps from surfaces; §1.1), Chapter V
+  §1 (q, p_g, χ; Convention 4).
+- Steven L. Kleiman, *The Picard scheme*, in Fundamental Algebraic Geometry, Mathematical Surveys
+  and Monographs 123, AMS, 2005; [arXiv:math/0504020v1](https://arxiv.org/abs/math/0504020v1).
+  Theorem 5.4, p. 37 (Pic⁰ projective for normal X), Theorem 5.11, p. 42 (T₀Pic = H¹(O)),
+  Proposition 5.19, p. 47 (smoothness when H²(O) = 0); §1.5.
 - János Kollár, *Rational Curves on Algebraic Varieties*, Ergebnisse der Mathematik 3. Folge 32,
   Springer, 1996. Definition IV.1.1 and §IV.1 (uniruled and separably uniruled varieties, rational
-  curves through general points; Convention 6, §2.1).
+  curves through general points; Convention 6, §2.1), Corollary IV.1.11 (a separably uniruled
+  smooth proper variety has no nonzero pluricanonical forms; §§1.3, 2.3), Conjecture IV.1.12 (the
+  converse; §2.3).
+- Christian Liedtke, *Algebraic surfaces in positive characteristic*, in Birational Geometry,
+  Rational Curves, and Arithmetic, Simons Symposia, Springer, 2013, 229–292;
+  [arXiv:0912.4291v4](https://arxiv.org/abs/0912.4291v4). Theorem 4.6, p. 22
+  (Castelnuovo–Zariski), Theorem 9.2 and its proof, p. 38 (separably unirational surfaces are
+  rational); §1.5.
 - Rick Miranda, *The Basic Theory of Elliptic Surfaces*, Dottorato di Ricerca in Matematica, ETS
   Editrice, Pisa, 1989. Lectures II–IV (Weierstrass fibrations and data, the fundamental line
-  bundle, the canonical bundle formula, singular fibres and the j-map; Conventions 8 and 10,
-  §§3.1, 3.3, 3.6).
+  bundle, the canonical bundle formula, singular fibres and the j-map, in characteristic zero;
+  Conventions 8 and 10, §§3.1, 3.3, 3.6).
+- Andrew P. Ogg, *Elliptic curves and wild ramification*, American Journal of Mathematics 89
+  (1967), 1–21 (v(Δ) = f + m − 1; §3.5).
+- Takeshi Saito, *Conductor, discriminant, and the Noether formula of arithmetic surfaces*, Duke
+  Mathematical Journal 57 (1988), 151–173. Theorem 1 (Ogg's formula in every residue
+  characteristic; §3.5).
+- Joseph H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd edition, GTM 106, Springer, 2009.
+  Proposition VII.5.5 (potential good reduction iff j is integral; §3.6).
 - Joseph H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, Springer,
   1994. §IV.9, Tate's algorithm and Table 4.1 (v(Δ) by Kodaira type; §3.5).
 - Tetsuji Shioda, *An example of unirational surfaces in characteristic p*, Mathematische Annalen
   211 (1974), 233–236 (unirational Fermat surfaces; §1.5).
 - Oscar Zariski, *On Castelnuovo's criterion of rationality p_a = P_2 = 0 of an algebraic surface*,
-  Illinois Journal of Mathematics 2 (1958), 303–315 (the characteristic-free criterion; §1.5).
+  Illinois Journal of Mathematics 2 (1958), 303–315 (the characteristic-free criterion, separably
+  unirational surfaces are rational, and unirational nonrational surfaces z^p = f(x, y); §1.5).
 - The Stacks Project: Lemma 33.29.1 ([tag 0BED](https://stacks.math.columbia.edu/tag/0BED), Künneth
   formula; §0.4); Lemma 37.27.5 ([tag 0559](https://stacks.math.columbia.edu/tag/0559), geometrically
-  irreducible generic fibre spreads to an open set of the base; §2.4); Lemmas 54.17.1–54.17.2 ([tag
+  irreducible generic fibre spreads to an open set of the base; §2.1); Lemmas 54.17.1–54.17.2 ([tag
   0C5R](https://stacks.math.columbia.edu/tag/0C5R), [tag
   0C5S](https://stacks.math.columbia.edu/tag/0C5S), factorization of birational maps of regular
   surfaces into point blowups; §1.4).
