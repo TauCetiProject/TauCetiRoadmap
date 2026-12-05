@@ -36,7 +36,7 @@ noncomputable section
 /-! ## Layer 0: tori, caps and linear maps -/
 
 /-- The two-torus `T² = (ℝ/ℤ)²`, in the convention of the SurfaceBundlesAndMappingClassGroupsOfSpheres
-roadmap. -/
+roadmap (open PR 3775). -/
 abbrev Torus2 : Type := UnitAddCircle × UnitAddCircle
 
 /-- The three-torus `T³ = S¹ × T²`; the first factor is the meridian circle of the cap. -/
