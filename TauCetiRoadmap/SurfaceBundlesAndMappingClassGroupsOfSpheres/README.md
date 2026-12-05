@@ -19,9 +19,10 @@ The headline theorems are as follows.
   the point-pushing (Birman) sequence `1 → π₁(S_{0,n}) → PMod(S_{0,n+1}) → PMod(S_{0,n}) → 1` is
   exact; and `Mod(S_{0,4}) ≅ PSL₂(ℤ) ⋉ (ℤ/2)²`, with pure subgroup free of rank two, essential
   curves in `S_{0,4}` classified by their slopes in `ℚ ∪ {∞}`.
-- *The torus.* Every self-homeomorphism, and every self-diffeomorphism, of `T² = ℝ²/ℤ²` is
-  isotopic to the linear map with the same matrix in `GL₂(ℤ)`; consequently gluing manifolds along
-  torus boundary components depends only on the matrix of the gluing map. The torus bundle `M_A`
+- *The torus.* Every self-diffeomorphism of `T² = ℝ²/ℤ²` is smoothly isotopic to the linear map
+  with the same matrix in `GL₂(ℤ)`, also through maps fixing a marked point when it fixes one (the
+  topological statement is GeometricTopology's); consequently gluing manifolds along torus boundary
+  components depends only on the matrix of the gluing map. The torus bundle `M_A`
   over the circle with monodromy `A ∈ GL₂(ℤ)` has `π₁(M_A) ≅ ℤ² ⋊_A ℤ`, every torus bundle over
   the circle is some `M_A`, and `M_A ≅ M_B` exactly when `A` is conjugate in `GL₂(ℤ)` to `B` or
   `B⁻¹`.
@@ -40,9 +41,9 @@ MappingClassGroupsAndCanonicalRepresentations Layer 0. It takes the algebraic Ar
 `TauCeti.BraidGroup`, `TauCeti.MappingTorus`, `TauCeti.SmoothMappingTorus` and
 `TauCeti.ContMDiffFiberBundle`. The fibration homotopy sequence and the Wang sequence come from
 AlgebraicTopology §§5.2 and 5.5. Bundles over graphs live over the realization of a graph built
-in the GraphsOfSpaces roadmap (open PR 3773). Downstream, the GraphManifolds roadmap (open PR 3772)
+in the GraphsOfSpaces roadmap roadmap. Downstream, the GraphManifolds roadmap
 takes its torus bundles and torus mapping classes from Layer 4, and the FourDimensionalTorusSurgery
-roadmap (open PR 3780) its torus conventions, linear representatives, gluings along tori and torus
+roadmap its torus conventions, linear representatives, gluings along tori and torus
 bundles.
 
 Layer 1 sets up marked and holed discs and spheres, half twists and the capping maps. Layer 2
@@ -95,7 +96,7 @@ to 6 except that §6.3 uses §1.2.
   `τ_γ : E_b → E_{b'}` is the transport of §5.2. `τ_{γ.trans δ} = τ_δ ∘ τ_γ`, so with Mathlib's
   product the monodromy `ρ(γ) = [e⁻¹ ∘ τ_γ ∘ e]`, for a fibre identification `e : F ≃ E_{b₀}`, is a
   homomorphism `π₁(B, b₀) →* Mod(F)`, not an anti-homomorphism. Tau Ceti's topological mapping
-  torus `TauCeti.MappingTorus φ` identifies `(φ x, t + 1)` with `(x, t)` (Hatcher's convention),
+  torus `TauCeti.MappingTorus φ` identifies `(φ x, t + 1)` with `(x, t)` (Hatcher's convention, *Algebraic Topology*, Example 2.48),
   so its monodromy along the positive loop of `UnitAddCircle` is `[φ⁻¹]`; Tau Ceti's smooth mapping
   torus `TauCeti.SmoothMappingTorus φ` satisfies `[t + 1, x] = [t, φ x]`, so its monodromy is
   `[φ]`, and `TauCeti.SmoothMappingTorus.homeomorphMappingTorus` identifies it with
@@ -241,7 +242,8 @@ Prove:
 
 ### 2.1 The Artin homomorphism
 
-Define `artin : TauCeti.BraidGroup n →* Mod(D_n)` by `TauCeti.BraidGroup.lift` from
+Define `artin : TauCeti.BraidGroup n →* Mod(D_n)` (a proposed name, as are `act` in §2.2 and
+`cap` in §3.2) by `TauCeti.BraidGroup.lift` from
 `i ↦ H_i`, the relations being §1.3's (the segments `[z_i, z_{i+1}]` and `[z_j, z_{j+1}]` are
 disjoint for `|i − j| ≥ 2` and share one endpoint for `|i − j| = 1`). Prove that `artin` composed
 with the permutation homomorphism of §1.1 is `TauCeti.BraidGroup.permHom`, so `artin` maps
@@ -260,7 +262,8 @@ ReductiveGroups 11A; MordellLawrenceVenkatesh §5.17 (isotopy extension for movi
 The marking of *Conventions* identifies `π₁(D_n, p)ᵐᵒᵖ` with `F_n = FreeGroup (Fin n)`
 (GeometricTopology §4.2.8, Artin.G, specialized to this base point and these meridians). Since
 mapping classes fix `p ∈ ∂D`, functoriality gives a homomorphism `act : Mod(D_n) →* MulAut F_n`.
-Prove the calibration: `act (H_i)` is the automorphism `halfTwistAut i` with
+Prove the calibration: `act (H_i)` is the automorphism `halfTwistAut i` (a proposed name; its
+underlying endomorphism is `halfTwistHom i` of `Suggested.lean`) with
 
 `x_i ↦ x_{i+1}`, `x_{i+1} ↦ x_{i+1} x_i x_{i+1}⁻¹`, `x_j ↦ x_j` for `j ≠ i, i+1`,
 
@@ -465,21 +468,31 @@ quotient map preserves orientation away from the `e_k`, with marked points `P = 
 ### 4.1 Linear representatives
 
 GeometricTopology §1.7.2 owns `Mod^±(T²) ≅ GL₂(ℤ)` (smooth, by the action on `H₁`), and
-SurfaceTopology Layer 9 (open roadmap PR 271) states the topological and PL versions with the same
-matrix convention. Define `L_A` for `A ∈ GL₂(ℤ)` (*Conventions*), prove it is an analytic
-diffeomorphism, that `A ↦ L_A` is a homomorphism `GL₂(ℤ) →* Diffeomorph`, and that `L_A` acts on
-`H₁(T²; ℤ)` and on `π₁(T², 0)` (Tau Ceti `AddCircle.prodFundamentalGroupMulEquiv` identifying it
-with `ℤ²`) by `A`. Prove:
+GeometricTopology §5.2 states the topological isotopy classification (every self-homeomorphism of
+`S¹ × S¹` is isotopic to the homeomorphism of its matrix, from §1.7.2 with §11.2.1); SurfaceTopology
+Layer 9 states the topological and PL versions with the same matrix convention. On the topological
+side Tau Ceti already has the linear homeomorphism
+`Matrix.GeneralLinearGroup.torusHomeomorph A` of `Circle × Circle`, with
+`(a, b) ↦ (a^{a₁₁} b^{a₁₂}, a^{a₂₁} b^{a₂₂})`, and the homotopy classification
+`Homeomorph.existsUnique_homotopic_torusHomeomorph` (every self-homeomorphism is homotopic to the
+`torusHomeomorph` of exactly one `A`). Under `AddCircle.homeomorphCircle` (with period `1`) on each
+factor, `L_A` of *Conventions* is `torusHomeomorph A`; the README writes `L_A` for both. Define the
+smooth `L_A` for `A ∈ GL₂(ℤ)`, prove it is an analytic diffeomorphism, that `A ↦ L_A` is a
+homomorphism `GL₂(ℤ) →* Diffeomorph`, and that `L_A` acts on `H₁(T²; ℤ)` and on `π₁(T², 0)` (Tau
+Ceti `AddCircle.prodFundamentalGroupMulEquiv` identifying it with `ℤ²`) by `A`. Prove:
 
 - every self-diffeomorphism `f` of `T²` is smoothly isotopic (`TauCeti.Diffeotopy`) to `L_A` for
   the unique `A` with `f_* = A` on `H₁`, and `f` preserves orientation iff `det A = 1`;
-- every self-homeomorphism of `T²` is isotopic (`TauCeti.Isotopic`) to a unique `L_A`, from the
-  first item and GeometricTopology §11.2.1 items 2 and 5;
+- (restatement, in the notation here, of GeometricTopology §5.2's classification, which this
+  roadmap consumes and does not build again) every self-homeomorphism of `T²` is isotopic
+  (`TauCeti.Isotopic`) to a unique `L_A`, the uniqueness being
+  `Homeomorph.existsUnique_homotopic_torusHomeomorph`;
 - a homeomorphism of `T²` fixing `0` is isotopic to `L_A` through homeomorphisms fixing `0`
   (Birman sequence for the torus: `Push` is trivial since `π₁` is abelian and translations give
   the isotopies; Farb–Margalit, §4.2), so `Mod^±(T², {0}) ≅ GL₂(ℤ)` as well.
 
-*Needs:* GeometricTopology §§1.7.2, 11.2.1; Tau Ceti `AddCircle.prodFundamentalGroupMulEquiv`,
+*Needs:* GeometricTopology §§1.7.2, 5.2, 11.2.1; Tau Ceti `Matrix.GeneralLinearGroup.torusHomeomorph`,
+`Homeomorph.existsUnique_homotopic_torusHomeomorph`, `AddCircle.prodFundamentalGroupMulEquiv`,
 `TauCeti.Diffeotopy`, `TauCeti.Isotopic`, `AddCircle.instChartedSpace`; Mathlib
 `Matrix.GeneralLinearGroup`, `Diffeomorph`.
 
@@ -519,7 +532,8 @@ fibring over `UnitAddCircle`; it is homeomorphic to `TauCeti.MappingTorus L_{A�
   `L_A` acting by `t g t⁻¹ = A g` in Mathlib's product; route: the covering
   `ℝ × T² → M_A` with deck group `ℤ` (Tau Ceti `TauCeti.MappingTorus.isAddQuotientCoveringMap_coverMap`
   through `homeomorphMappingTorus`), together with the section `t ↦ [t, 0]`;
-- `H₁(M_A; ℤ) ≅ ℤ ⊕ coker(A − I)` and `H₂`, `H₃` from the Wang sequence (AlgebraicTopology §5.2,
+- `H₁(M_A; ℤ) ≅ ℤ ⊕ coker(A − I)` and `H₂`, `H₃` from the Wang sequence (Hatcher, *Algebraic
+  Topology*, Example 2.48; AlgebraicTopology §5.2,
   Tau Ceti `TauCeti.MappingTorus.wang_exact₁` and the cokernel description `TauCeti.MappingTorus.wangCokernelEquiv`);
 - `M_A` is orientable iff `det A = 1`;
 - `M_A` is diffeomorphic over `UnitAddCircle` to `M_B` when `B = P A P⁻¹`, by `L_P` fibrewise, and
@@ -548,7 +562,8 @@ classification:
 1. `M_A` and `M_B` are homeomorphic (equivalently diffeomorphic) by a fibre-preserving map
    covering an orientation-preserving homeomorphism of the circle iff `A` and `B` are conjugate in
    `GL₂(ℤ)`; covering an orientation-reversing one iff `A` is conjugate to `B⁻¹` (§5.3).
-2. `M_A ≅ M_B` iff `A` is conjugate in `GL₂(ℤ)` to `B` or to `B⁻¹`. Route: if `1` is not an
+2. `M_A ≅ M_B` iff `A` is conjugate in `GL₂(ℤ)` to `B` or to `B⁻¹` (Hatcher, *Notes on Basic
+   3-Manifold Topology*, Theorem 2.6, for `A, B ∈ SL₂(ℤ)`). Route: if `1` is not an
    eigenvalue of `A`, then `H¹(M_A; ℤ) ≅ ℤ` and the fibre subgroup `ℤ²` is the kernel of the unique
    (up to sign) surjection `π₁(M_A) → ℤ`, so an isomorphism `π₁(M_A) ≅ π₁(M_B)` carries `ℤ²` to
    `ℤ²` and `t` to `t^{±1}` times an element of `ℤ²`, conjugating `A` to `B^{±1}`. If `1` is an
@@ -637,8 +652,8 @@ Prove: if `F` is connected and `π₂(B, b₀) = 0`, then for `x₀ ∈ E_{b₀}
 `1 → π₁(E_{b₀}, x₀) → π₁(E, x₀) → π₁(B, b₀) → 1` is exact, from the fibration homotopy sequence
 (AlgebraicTopology §5.5, with Tau Ceti `TauCeti.TopCat.mem_serreFibrations_of_exists_trivialization`);
 and for every `γ` with a lift `γ̃`, conjugation `g ↦ γ̃ * g * γ̃⁻¹` on `π₁(E_{b₀}, x₀)` represents the
-outer class of `ρ(γ)_*` (the action of `Mod^±free(F)` on `Out(π₁ F)`, Mathlib PR 44611's
-construction for absolute mapping class groups). If `E` has a section through `x₀`, the sequence
+outer class of `ρ(γ)_*` (the action of `Mod^±free(F)` on `Out(π₁ F)`, the construction for absolute
+mapping class groups in the Mathlib pull request cited under *From Mathlib*). If `E` has a section through `x₀`, the sequence
 splits. For a mapping torus of `φ` with `φ(x₀) = x₀`, `π₁ ≅ π₁(F, x₀) ⋊ ℤ` with the generator
 acting by `φ_*` (`TauCeti.SmoothMappingTorus`) or `φ⁻¹_*` (`TauCeti.MappingTorus`), equivalently
 Mathlib's `HNNExtension` with `A = B = π₁(F)`. Surfaces other than `S²` and `ℝP²` have `π₂ = 0`
@@ -662,7 +677,7 @@ For a finite connected `TauCeti.SerreGraph` `Γ` and an edge labelling `φ : Γ.
 dart `e`, glued to one copy `F × {v}` per vertex by `(x, 0)_e ∼ (x, Γ.src e)` and
 `(x, 1)_e ∼ (φ e x, Γ.tgt e)`, and with the copy of `Γ.rev e` identified with that of `e` by
 `(x, s)_e ∼ (φ e x, 1 − s)_{Γ.rev e}`. It lies over the realization `|Γ|`, the total space of the
-graph of points `GraphOfSpaces.points Γ` of the GraphsOfSpaces roadmap (open PR 3773, §2.2), and transport along `e` from `Γ.src e` to `Γ.tgt e` is `φ e`. Prove that `E(Γ, φ) → |Γ|` is a fibre bundle with fibre `F`, that its
+graph of points `GraphOfSpaces.points Γ` of the GraphsOfSpaces roadmap (§2.2), and transport along `e` from `Γ.src e` to `Γ.tgt e` is `φ e`. Prove that `E(Γ, φ) → |Γ|` is a fibre bundle with fibre `F`, that its
 monodromy along an edge path `e_1 ⋯ e_k` (traversed in that order) is `[φ e_k] ⋯ [φ e_1]` in the
 convention of §5.2, that relabelling by isotopic homeomorphisms or changing `φ` by a vertex
 cochain gives isomorphic bundles, and the classification: every bundle over `|Γ|` with fibre `F`
@@ -673,7 +688,7 @@ the edges off the tree (FreeGroupsAndLimitGroups §2.2). If every `φ e` fixes `
 `v ↦ (x₀, v)` is a section and `π₁(E(Γ, φ)) ≅ π₁(F, x₀) ⋊ π₁(Γ, v₀)`, the edge `e` off the tree
 acting by `(φ e)_*` (§5.4, `|Γ|` being aspherical). The smooth version uses diffeomorphism labels.
 
-*Needs:* §§5.1, 5.2, 5.4; GraphsOfSpaces (open PR 3773) §§2.2, 3.3, 5.4 (realization of a Serre
+*Needs:* §§5.1, 5.2, 5.4; GraphsOfSpaces §§2.2, 3.3, 5.4 (realization of a Serre
 graph, its fundamental group and its asphericity); FreeGroupsAndLimitGroups §2.2; Tau Ceti `TauCeti.SerreGraph`.
 
 **Checks.**
@@ -766,18 +781,20 @@ Not in scope, with owners:
 
 - Mapping class groups in general, Dehn twists, change of coordinates, the Birman exact sequence,
   capping, Lickorish generation: MordellLawrenceVenkatesh Layer LV.5, GeometricTopology §1.7.2,
-  MappingClassGroupsAndCanonicalRepresentations Layer 0, SurfaceTopology Layer 9 (PR 271). This
+  MappingClassGroupsAndCanonicalRepresentations Layer 0, SurfaceTopology Layer 9. This
   roadmap specializes them to genus zero and one.
-- `Mod^±(T²) ≅ GL₂(ℤ)` itself: GeometricTopology §1.7.2. This roadmap adds the linear
-  representatives, the marked-point version and the consequences.
+- `Mod^±(T²) ≅ GL₂(ℤ)` itself: GeometricTopology §1.7.2; the topological isotopy classification
+  of torus homeomorphisms: GeometricTopology §5.2; the linear homeomorphisms and their homotopy
+  classification: Tau Ceti. This roadmap adds the smooth linear representatives, the marked-point
+  version and the consequences.
 - Braid groups as groups (Garside structure, centre, normal forms): GeometricTopology §4.12, Tau
   Ceti `TauCeti.BraidGroup`. The algebraic Artin action and its faithfulness: GeometricTopology
   §4.2.8. Configuration spaces: ReductiveGroups 11A.
 - Seifert fibrations of mapping tori and graph manifolds: GeometricTopology §8.4 and the
-  GraphManifolds roadmap (open PR 3772).
+  GraphManifolds roadmap.
 - Surgery on tori in four-manifolds and gluings along `T² × S¹`: the FourDimensionalTorusSurgery
-  roadmap (open PR 3780).
-- Fundamental groups of graphs of spaces in general: the GraphsOfSpaces roadmap (open PR 3773).
+  roadmap.
+- Fundamental groups of graphs of spaces in general: the GraphsOfSpaces roadmap.
   Here only bundles over graphs.
 - The Wang sequence and the fibration homotopy sequence: AlgebraicTopology §§5.2, 5.5.
 - Classification of surface bundles over closed bases (Earle–Eells), the Birman–Hilden theory
@@ -786,9 +803,9 @@ Not in scope, with owners:
 
 Downstream consumers:
 
-- The GraphManifolds roadmap (open PR 3772) consumes §4.1 (linear representatives of torus mapping
+- The GraphManifolds roadmap consumes §4.1 (linear representatives of torus mapping
   classes) and §4.4 (classification of torus bundles) in its §3.4.
-- The FourDimensionalTorusSurgery roadmap (open PR 3780) consumes the torus and fundamental-group
+- The FourDimensionalTorusSurgery roadmap consumes the torus and fundamental-group
   conventions, §4.1, §4.2 (gluing along tori), §4.3 (torus bundles and their homology), §4.4, and
   §§5.3, 6.2 for the fibred case of knot surgery.
 
@@ -799,9 +816,9 @@ Downstream consumers:
 `FundamentalGroup` and `FundamentalGroup.mul_def`; `FreeGroup`; `PresentedGroup`; `MulAut`;
 `MulOpposite`; `SemidirectProduct`; `HNNExtension`; `Matrix.GeneralLinearGroup`,
 `Matrix.SpecialLinearGroup`, `Matrix.ProjectiveSpecialLinearGroup`, `CongruenceSubgroup.Gamma`;
-`IsConj`; `FiberBundle`, `Bundle.Trivialization`; `UnitAddCircle`; `Homeomorph`, `Diffeomorph`;
+`IsConj`; `FiberBundle`, `Bundle.Trivialization`; `UnitAddCircle`, `AddCircle.homeomorphCircle`; `Homeomorph`, `Diffeomorph`;
 `ModelWithCorners.boundary_prod`; `lebesgue_number_lemma`. Open Mathlib PRs 44028
-(`MappingClassGroup` as homeomorphisms modulo `Homeomorph.Isotopic`) and 44611 (its action on
+(`MappingClassGroup`, the name proposed there, as homeomorphisms modulo `Homeomorph.Isotopic`) and 44611 (its action on
 outer automorphisms of `π₁`) fix the shape of the absolute mapping class group used in §§5.2 and
 5.4; this roadmap follows them and replaces its own carrier by theirs if they land.
 
@@ -816,7 +833,8 @@ outer automorphisms of `π₁`) fix the shape of the absolute mapping class grou
 `TauCeti.MappingTorus.wangCokernelEquiv`; `TauCeti.ContMDiffFiberBundle`, `TauCeti.ManifoldTotalSpace`,
 `TauCeti.ManifoldTotalSpace.contMDiff_proj`; `TauCeti.TopCat.mem_serreFibrations_of_exists_trivialization`;
 `TauCeti.Isotopic`, `TauCeti.Diffeotopy`, `Homeomorph.alexanderIsotopyClosedBall`;
-`AddCircle.prodFundamentalGroupMulEquiv`; `AddCircle.instChartedSpace`; `TauCeti.SerreGraph`.
+`AddCircle.prodFundamentalGroupMulEquiv`; `AddCircle.instChartedSpace`; `TauCeti.SerreGraph`;
+`Matrix.GeneralLinearGroup.torusHomeomorph`, `Homeomorph.existsUnique_homotopic_torusHomeomorph`.
 
 ### From MordellLawrenceVenkatesh
 
@@ -836,7 +854,8 @@ sequence), §0.4 (capping boundary circles).
 §1.3 (gluing, invariance under diffeotopy), §1.7 (classification, disc with bands), §1.7.2
 (`Mod(F)`, twists, `Mod(D²) = 1`, `Mod⁺(S²) = 1`, annulus, `Mod(T²) ≅ GL₂(ℤ)` and the twist
 matrices), §4.2.8 (Artin.A, Artin.G, Artin.F: the representation `ρ_n`, the free-group marking of
-the punctured disc, faithfulness and the image), §4.12 (centre of `B_n`), §11.2.1 items 2 and 5
+the punctured disc, faithfulness and the image), §4.12 (centre of `B_n`), §5.2 (the isotopy
+classification of torus homeomorphisms, restated in §4.1), §11.2.1 items 2 and 5
 (isotopy of homeomorphisms to diffeomorphisms; smooth versus topological isotopy).
 
 ### From AlgebraicTopology
@@ -852,16 +871,17 @@ configuration-space description of `TauCeti.BraidGroup n` with counterclockwise 
 
 §2.2 (maximal trees; the fundamental group of a Serre graph is free on the edges off a tree).
 
-### From GraphsOfSpaces (open PR 3773)
+### From GraphsOfSpaces
 
 §2.2 (the realization `|Γ|` of a finite `TauCeti.SerreGraph` as the total space of
 `GraphOfSpaces.points Γ`), §3.3 (with §1.3, the identification of `π₁(|Γ|, v₀)` with the
 combinatorial fundamental group, free on the edges off a spanning tree) and §5.4 (its
 asphericity); used in §6.1.
 
-### From SurfaceTopology (open roadmap PR 271)
+### From SurfaceTopology
 
-Layer 9: the topological and PL torus mapping class groups `mcg_torus_plus`, `mcg_torus_full`, in
+Layer 9: the topological and PL torus mapping class groups (`mcg_torus_plus`, `mcg_torus_full`, the
+names proposed there), in
 the same matrix convention as GeometricTopology §1.7.2; cited for comparison only.
 
 ### From DifferentialGeometry
@@ -873,9 +893,10 @@ the same matrix convention as GeometricTopology §1.7.2; cited for comparison on
 - E. Artin, *Theory of braids*, Ann. of Math. 48 (1947), 101–126.
 - J. S. Birman, *Braids, links, and mapping class groups*, Ann. of Math. Stud. 82, Princeton, 1974.
 - B. Farb, D. Margalit, *A Primer on Mapping Class Groups*, Princeton, 2012, Chapters 1, 2, 4, 8, 9.
-- E. Fadell, J. Van Buskirk, *The braid groups of E² and S²*, Duke Math. J. 29 (1962), 243–257.
-- A. Hatcher, *Algebraic Topology*, Cambridge, 2002, §§1.3, 2.2 (Example 2.48).
-- A. Hatcher, *Notes on Basic 3-Manifold Topology*, §2.1 (torus bundles).
+- A. Hatcher, *Algebraic Topology*, Cambridge, 2002, §2.2, Example 2.48 (mapping tori and their exact
+  sequence).
+- A. Hatcher, *Notes on Basic 3-Manifold Topology*, §2.2, Theorem 2.6 (classification of orientable
+  torus bundles).
 - W. Magnus, *Über Automorphismen von Fundamentalgruppen berandeter Flächen*, Math. Ann. 109
   (1934), 617–646.
 - N. Steenrod, *The Topology of Fibre Bundles*, Princeton, 1951, §11.
