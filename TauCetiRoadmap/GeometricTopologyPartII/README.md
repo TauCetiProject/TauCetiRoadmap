@@ -393,8 +393,9 @@ generation) and bijective on `k`-points for every algebraically closed `k` of ch
 
 *Needs:* SurfaceGroupCharacterVarieties §§4.1, 7.2, 7.3; the SurfaceGroupCharacterVarieties
 extension §§0.1, 0.3, 0.4 (basic trace identities, the three-generator Fricke
-relation, Chebyshev powers); the SchurWeyl extension Layer 10, §§10.6–10.7 (traces
-of words generate the invariants of matrix tuples; the Fricke presentation in rank two);
+relation, Chebyshev powers); the SchurWeyl extension Layer 10, §10.6 (traces
+of words generate the invariants of matrix tuples), with its rank-two form, the Fricke presentation
+of the invariants of triples, in the SurfaceGroupCharacterVarieties extension §0.3;
 IntegralHeckeAndGaloisDeterminants Layer 0.2 (two-dimensional determinants on a group,
 pseudocharacters), Layer 0.5 (determinants and pseudocharacters when `(2d)!` is invertible) and
 Layer 1.2 (semisimple reconstruction of field determinants); Mathlib `Matrix.trace`,
@@ -1505,8 +1506,7 @@ Seifert manifolds); §5.6 (the moves); §3.2 (cable spaces, for Layers 8.2 and 9
 ### From the SchurWeyl extension, Layer 10
 
 §10.6 (traces of words generate the invariants of matrix tuples under simultaneous conjugation,
-and the character varieties of free groups); §10.7 (rank two, the Fricke presentation), for
-Layer 2.1.
+and the character varieties of free groups), for Layer 2.1.
 
 ### From the CerfTheory roadmap
 
@@ -1523,7 +1523,8 @@ recursion), for §§7.1–7.2.
 
 ### From the SurfaceGroupCharacterVarieties extension, Layer 0
 
-§0.1 (Cayley–Hamilton and the basic trace identities), §0.3 (the three-generator Fricke relation)
+§0.1 (Cayley–Hamilton and the basic trace identities), §0.3 (the three-generator Fricke relation
+and the Fricke presentation of the invariants of triples)
 and §0.4 (powers and Chebyshev polynomials), for §2.1; §0.7 (the double-twist identities), for the
 coordinate-free curve of `J(4, 2n)` in §7.2.
 
