@@ -25,13 +25,17 @@ K has characteristic not 2 or 3 and `Δ(Φ) ≠ 0`, then
 `jacobian C_Φ ≅ E_Φ : Y² = X³ − 27 c₄(Φ) X − 54 c₆(Φ)`.
 
 In every characteristic the Jacobian is the Weierstrass curve of integral `a`-invariants
-`a₁, …, a₆ ∈ ℤ[X_n]` with `c₄`, `c₆` given by Tate's formulas. The third headline is the
-arithmetic of models with fixed invariants: for `n = 2, …, 5`, the covering map `C_Φ → E_Φ`,
-`P ↦ [nP − H]`, is an n-covering, given explicitly by covariants; and over a perfect field of
-characteristic prime to 6n the models with invariants `(c₄, c₆)` up to proper equivalence are in
-bijection with the kernel of the obstruction map `Ob_n : H¹(K, E[n]) → Br(K)`, compatibly with
-the map to the Weil–Châtelet group `WC(E/K)[n]`. The fourth headline is local and integral: over
-a discretely valued field with perfect residue field, a non-singular model is equivalent to an
+`a₁, …, a₆ ∈ ℤ[X_n]` with `c₄`, `c₆` given by Tate's formulas. In characteristic 0 the theorem
+holds in every degree `n ≥ 3` (Fisher 2018): a genus-one normal curve `C ⊂ ℙ^{n−1}` has a
+canonical alternating matrix Ω of quadratic forms, read off from a minimal free resolution of its
+highest secant variety of positive codimension, and `jacobian C ≅ E⟨c₄(Ω), c₆(Ω)⟩` for explicit
+invariants of degrees 4 and 6 in Ω; for `n ≤ 5` these are the invariants of models. The third
+headline is the arithmetic of models with fixed invariants: for `n = 2, …, 5`, the covering map
+`C_Φ → E_Φ`, `P ↦ [nP − H]`, is an n-covering, given explicitly by covariants; and over a perfect field
+of characteristic prime to 6n the models with invariants `(c₄, c₆)` up to proper equivalence are in
+bijection with the kernel of the obstruction map `Ob_n : H¹(K, E[n]) → Br(K)`, compatibly with the
+map to the Weil–Châtelet group `WC(E/K)[n]`. The fourth headline is local and integral: over a
+discretely valued field with perfect residue field, a non-singular model is equivalent to an
 integral model whose discriminant has the valuation of the minimal discriminant of its Jacobian
 exactly when it is soluble over the strict henselization; over a number field of class number one,
 every n-covering (n = 2, 3, 4) that is locally soluble at the finite places has a global model with
@@ -61,8 +65,9 @@ Guide to the layers. Layer 0 fixes the Weierstrass side: the curve `E⟨c₄, c�
 invariants of a genus-one curve with a differential. Layer 1 builds the models, their groups,
 curves, invariants, Weierstrass models and invariant differentials. Layer 2 proves the Jacobian
 theorem, in characteristic not 2 or 3 by Fisher's twisting argument and in all characteristics by
-the `a`-invariants, with the degree-two, three and four forms as corollaries. Layer 3 builds
-covariants and the n-covering map, with the explicit 2-covering of a binary quartic. Layer 4
+the `a`-invariants, with the degree-two, three and four forms as corollaries, and in
+characteristic 0 for genus-one normal curves of every degree through Fisher's matrix Ω. Layer 3
+builds covariants and the n-covering map, with the explicit 2-covering of a binary quartic. Layer 4
 identifies models, n-coverings and `H¹(K, E[n])` through the obstruction map and the Weil–Châtelet
 group. Layer 5 studies families over `k[t]` and the degrees of their j-maps, and Layer 6 the
 minimal Weierstrass data of their Jacobian fibrations. Layer 7 treats minimisation over discrete
@@ -615,6 +620,72 @@ The following are the specializations of §§2.4–2.5 used elsewhere; each is a
   of `Ш(E_{−816,0}/ℚ)[2]` (ArithmeticStatisticsPartII §1.6 Checks).
 - The quartic `x³z + Axz³ + Bz⁴` has Jacobian `E_{−3A,−27B} : Y² = X³ + 81AX + 729B`, the curve
   `y² = x³ + Ax + B` scaled by `u = 3`.
+
+### 2.7 The Jacobian of a genus-one normal curve of any degree
+
+Models of the shapes of Convention 2 exist only for `n ≤ 5`; for every `n ≥ 3` the Jacobian of a
+genus-one normal curve of degree n is computed from an alternating matrix of quadratic forms
+attached to the curve ([FiJ]). Let K have characteristic 0, `n ≥ 3`, and `C ⊂ ℙ^{n−1}` a genus-one
+normal curve of degree n (smooth, geometrically integral, genus one, degree n, spanning), with
+`R = K[x₁, …, x_n]`.
+
+- **Secant varieties.** For `r ≥ 1` the higher secant variety `Sec^r C` (the Zariski closure of the
+  union of the `(r − 1)`-planes spanned by r points of `C_{K̄}`) is irreducible of codimension
+  `max(n − 2r, 0)`; for `n = 2r + 1` it is a hypersurface `{F = 0}` of degree n, and for
+  `n = 2r + 2` it is a complete intersection `{F₁ = F₂ = 0}` of two forms of degree `r + 1`
+  ([FiJ], Theorem 9.1, p. 21). Equations for it are computed from equations for C by linear
+  algebra ([FiJ], Propositions 9.2–9.3, p. 22).
+- **The matrix Ω** ([FiJ], Theorem 1.1, p. 3). With `∇ = ∇(F)` the row of partial derivatives of F
+  (n odd), or `∇ = ∇(F₁, F₂)` the `2 × n` Jacobian matrix (n even), there is an n × n alternating
+  matrix Ω of quadratic forms with minimal free resolutions
+  `0 → R(−2n) → R(−n−1)ⁿ → R(−n+1)ⁿ → R` (maps `∇ᵀ`, Ω, ∇) for `n = 2r + 1`, and
+  `0 → R(−n)² → R(−(n+2)/2)ⁿ → R(−(n−2)/2)ⁿ → R²` for `n = 2r + 2`. Ω is unique up to `K^×`, and
+  may be taken with coefficients in K; it is computed from ∇ by linear algebra.
+- **The invariant differential** ([FiJ], Theorem 1.2(i), p. 4). `ω_Ω := x_j²d(x_i/x_j)/Ω_ij` is
+  independent of `i ≠ j` and is a nowhere-vanishing regular differential on C.
+- **The invariants.** With `M_ij = Σ_{r,s} (∂Ω_ir/∂x_s)(∂Ω_js/∂x_r)` and
+  `N_ijk = Σ_r (∂M_ij/∂x_r)Ω_rk`, put
+  `c₄(Ω) = 3(n − 2)²/(2⁴ n C(n+3, 5)) · Σ_{i,j,r,s} (∂²M_ij/∂x_r∂x_s)(∂²M_rs/∂x_i∂x_j)` and
+  `c₆(Ω) = −(n − 2)³/(2⁶ n C(n+5, 7)) · Σ_{i,j,k,r,s,t} (∂³N_ijk/∂x_r∂x_s∂x_t)(∂³N_rst/∂x_i∂x_j∂x_k)`
+  ([FiJ], §1, p. 4), homogeneous of degrees 4 and 6 in the coefficients of Ω. They are invariant
+  under `g ⋆ Ω = g^{−T} Ω(xg) g^{−1}`, `g ∈ GL_n(K)` ([FiJ], Lemma 2.2, p. 5), and an isomorphism
+  `γ : C₁ → C₂` with `γ^*ω₂ = λω₁` gives `c_k(Ω₁) = λ^k c_k(Ω₂)` ([FiJ], Lemma 2.1, p. 5, and
+  Corollary 2.3, p. 6).
+- **The Jacobian theorem in degree n** ([FiJ], Theorem 1.2(ii), p. 4, and Corollary 1.3, p. 4).
+  The geometric invariants (§0.2) of `(C, ω_Ω)` are `c₄(Ω)`, `c₆(Ω)`; hence by §2.3
+  `jacobian C ≅ E⟨c₄(Ω), c₆(Ω)⟩`, C is a torsor under it with the class of §2.2, and replacing Ω by
+  `λΩ` changes the curve by `β_λ`.
+- **Comparison with models** ([FiJ], §3, pp. 6–7). For a non-singular model Φ of degree 3 (resp. 4)
+  the matrix `Ω_Φ` with entries `ε_{ijk} ∂f/∂x_k` (resp. the `2 × 2` minors `∂q₁/∂x_k ∂q₂/∂x_l −
+  ∂q₁/∂x_l ∂q₂/∂x_k` for `(i, j, k, l)` an even permutation of `(1, 2, 3, 4)`) satisfies the first
+  two items, and for degree 5 so does Fisher's covariant `Ω₅` of degree five ([Fi5I], §7,
+  Proposition 7.2, p. 23); in each case `ω_{Ω_Φ} = ±ω_Φ` (Convention 8), and `c₄(Ω_Φ) = c₄(Φ)`,
+  `c₆(Ω_Φ) = c₆(Φ)` (§1.3), the sign being invisible in even weight. So in characteristic 0 and
+  degrees 3 to 5 the theorem of this subsection agrees with §2.4. The explicit integral invariants
+  of models (§§1.3, 2.5), valid over every ring and in every characteristic, remain the form used in
+  degrees `n ≤ 5`.
+
+For the proof, Corollary 2.3 of [FiJ] reduces each statement to one curve in each `PGL_n`-orbit, and
+then to `E ⊂ ℙ^{n−1}` embedded by `|n·0_E|` for a Weierstrass curve E: Ω is first built as a linear
+map `∧²L(n·0_E) → S²L(n·0_E)` ([FiJ], §5, Corollary 5.4, p. 13), the resolutions follow from
+Theorem 4.1 and Propositions 4.2–4.3 of [FiJ] (pp. 7–8), and `c₄(Ω)`, `c₆(Ω)` are computed in an
+explicit basis ([FiJ], Theorem 7.1, p. 16, and §8, pp. 18–21), where the content is the scaling for
+all n. The source proves the theorem in characteristic 0 and notes that characteristic large
+compared with n suffices ([FiJ], Introduction, p. 3); this roadmap states it in characteristic 0.
+
+*Needs:* §§0.2, 1.2, 1.3, 1.5, 2.2–2.4; SchemeAndStackFoundations §3.2 (genus-one curves) and §3.3
+(Riemann–Roch on curves), for projective normality and the Riemann–Roch spaces `L(n·0_E)`; Mathlib
+`MvPolynomial.pderiv`, `Matrix`, `Nat.choose`.
+
+**Checks.**
+
+- n = 3, `f = y²z − x³ − Axz² − Bz³` in `(x₁, x₂, x₃) = (x, y, z)`: `Ω_13 = −∂f/∂y = −2yz`, so
+  `ω_{Ω_f} = z²d(x/z)/Ω_13 = −dx/(2y)` on `z = 1`, the negative of the invariant differential of
+  the Weierstrass curve, while `c₄(Ω_f) = −48A` and `c₆(Ω_f) = −864B` are those of Convention 4.
+- Scaling: `c₄(λΩ) = λ⁴c₄(Ω)` and `c₆(λΩ) = λ⁶c₆(Ω)`, matching `ω_{λΩ} = λ⁻¹ω_Ω` and the weights of
+  §0.2; the j-invariant `1728c₄³/(c₄³ − c₆²)` does not depend on the choice of Ω.
+- n = 6: `Sec² C` is the complete intersection of two cubics, `∇` is `2 × 6`, and C has no model of
+  the shapes of Convention 2.
 
 ## Layer 3: covariants and the n-covering map
 
@@ -1244,8 +1315,10 @@ Owned here:
   invariants in all characteristics, the `a`-invariants, Weierstrass models and the invariant
   differential with its transformation law.
 - Geometric invariants of a curve with a differential, the twisting lemma, and the Jacobian theorem
-  in all degrees and characteristics, with Weil's formula for binary quartics and the plane-cubic and
-  quadric-intersection forms as corollaries.
+  for models in all characteristics, with Weil's formula for binary quartics and the plane-cubic and
+  quadric-intersection forms as corollaries; the Jacobian of a genus-one normal curve of every
+  degree `n ≥ 3` in characteristic 0 by Fisher's alternating matrix Ω and its invariants, with the
+  comparison to models in degrees 3 to 5 (§2.7).
 - Covariants, contravariants and Hesse pencils of genus-one models; the n-covering map of a model
   and its covariant formula; the explicit 2-covering of a binary quartic and its relation to the
   cubic invariant.
@@ -1283,8 +1356,7 @@ Not owned here, with owners:
 - Weierstrass data on curves of every weight, Jacobian elliptic surfaces, `p_g`, `q`, `χ(O_S) = d`,
   the discriminant count, the functional j-invariant with `deg j ≤ 12χ`, and uniruledness:
   EllipticSurfacesAndUniruledness Layers 0 and 2–4.
-- Genus-one normal curves of degree `n ≥ 6`, which have no model of the shapes above, and the
-  Jacobian formula of [FiJ] for them, are outside this roadmap.
+
 
 ## Exact supplier contracts
 
@@ -1408,7 +1480,7 @@ Definition 6.4, p. 41; Proposition 6.7, p. 43; Lemma 6.8, p. 46.
 
 [Fi5I] Tom Fisher. [Invariant theory for the elliptic normal quintic, I. Twists of X(5)](https://arxiv.org/abs/1110.3520).
 arXiv:1110.3520v1 (16 October 2011); Mathematische Annalen 356 (2013), 589–616. Locators use the
-arXiv v1 pagination: Theorem 1.2, p. 2; Theorem 6.1, p. 16.
+arXiv v1 pagination: Theorem 1.2, p. 2; Theorem 6.1, p. 16; Proposition 7.2, p. 23.
 
 [Fi5c] Tom Fisher. [Invariant theory for the elliptic normal quintic, II. The covering map](https://arxiv.org/abs/1303.2550).
 arXiv:1303.2550v1 (11 March 2013); Proceedings of the London Mathematical Society (3) 107 (2013),
@@ -1427,7 +1499,11 @@ arXiv:math/0610403v2 (30 November 2010); Proceedings of the London Mathematical 
 Definition 6.6, p. 13; Theorem 8.2, p. 18; Theorem 8.5, p. 20.
 
 [FiJ] Tom Fisher. [A formula for the Jacobian of a genus one curve of arbitrary degree](https://arxiv.org/abs/1510.04327).
-arXiv:1510.04327v1 (14 October 2015); Algebra & Number Theory 12 (2018), 2123–2150.
+arXiv:1510.04327v1 (14 October 2015); Algebra & Number Theory 12 (2018), 2123–2150. Locators use the
+arXiv v1 pagination: Introduction, p. 3 (characteristic); Theorem 1.1, p. 3; Theorem 1.2,
+Corollary 1.3 and the definitions of `c₄`, `c₆`, p. 4; Lemmas 2.1–2.2, p. 5; Corollary 2.3, p. 6;
+§3, pp. 6–7; Theorem 4.1 and Propositions 4.2–4.3, pp. 7–8; Corollary 5.4, p. 13; Theorem 7.1,
+p. 16; §8, pp. 18–21; Theorem 9.1, p. 21; Propositions 9.2–9.3, p. 22.
 
 [CFONSS1] J. E. Cremona, T. A. Fisher, C. O'Neil, D. Simon and M. Stoll. [Explicit n-descent on
 elliptic curves, I. Algebra](https://arxiv.org/abs/math/0606580). arXiv:math/0606580v1 (23 June 2006);

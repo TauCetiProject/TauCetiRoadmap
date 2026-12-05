@@ -38,6 +38,10 @@ place here:
   (README §4.3), and the minimisation theorems (README Layer 7): Pfaffians, the Brauer group of a
   field with its obstruction map, and minimal models of genus-one curves are not in the pinned
   libraries.
+* The Jacobian theorem in arbitrary degree (README §2.7): higher secant varieties, minimal free
+  resolutions and the existence of Fisher's matrix Ω are not in the pinned libraries. The invariants
+  `c₄(Ω)`, `c₆(Ω)` of an alternating matrix of quadratic forms are defined below, with their
+  invariance and weights.
 * The identification of the Jacobian fibration of a family with the Jacobian elliptic surface of
   its minimal Weierstrass data (README §6.3): Jacobian elliptic surfaces over `ℙ¹` and regular
   minimal models of genus-one fibrations are not in the pinned libraries. The minimal data
@@ -368,5 +372,62 @@ theorem isMinimalShortData_unique {k : Type*} [Field k] (h2 : (2 : k) ≠ 0) (h3
     (hB : algebraMap k[X] (RatFunc k) B' = u ^ 6 * algebraMap k[X] (RatFunc k) B) :
     d = d' ∧ ∃ c : k, c ≠ 0 ∧ A' = Polynomial.C (c ^ 4) * A ∧ B' = Polynomial.C (c ^ 6) * B := by
   sorry
+
+/-! ## §2.7: Fisher's invariants of an alternating matrix of quadratic forms -/
+
+section FisherInvariants
+
+variable {K : Type*} [Field K] {n : ℕ}
+
+/-- `M_{ij} = Σ_{r,s} ∂Ω_{ir}/∂x_s · ∂Ω_{js}/∂x_r` (README §2.7, [FiJ] (3)). -/
+def fisherM (Ω : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) K)) :
+    Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) K) :=
+  Matrix.of fun i j => ∑ r, ∑ s, MvPolynomial.pderiv s (Ω i r) * MvPolynomial.pderiv r (Ω j s)
+
+/-- `N_{ijk} = Σ_r ∂M_{ij}/∂x_r · Ω_{rk}` (README §2.7, [FiJ] (3)). -/
+def fisherN (Ω : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) K)) (i j k : Fin n) :
+    MvPolynomial (Fin n) K :=
+  ∑ r, MvPolynomial.pderiv r (fisherM Ω i j) * Ω r k
+
+/-- Fisher's invariant `c₄(Ω)` of degree 4 (README §2.7, [FiJ] (4)); for Ω with quadratic entries
+the sum is a constant polynomial. -/
+def fisherC4 (Ω : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) K)) : K :=
+  3 * ((n : K) - 2) ^ 2 / (2 ^ 4 * n * (n + 3).choose 5) *
+    MvPolynomial.constantCoeff (∑ i, ∑ j, ∑ r, ∑ s,
+      MvPolynomial.pderiv r (MvPolynomial.pderiv s (fisherM Ω i j)) *
+        MvPolynomial.pderiv i (MvPolynomial.pderiv j (fisherM Ω r s)))
+
+/-- Fisher's invariant `c₆(Ω)` of degree 6 (README §2.7, [FiJ] (5)). -/
+def fisherC6 (Ω : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) K)) : K :=
+  -((n : K) - 2) ^ 3 / (2 ^ 6 * n * (n + 5).choose 7) *
+    MvPolynomial.constantCoeff (∑ i, ∑ j, ∑ k, ∑ r, ∑ s, ∑ t,
+      MvPolynomial.pderiv r (MvPolynomial.pderiv s (MvPolynomial.pderiv t (fisherN Ω i j k))) *
+        MvPolynomial.pderiv i (MvPolynomial.pderiv j (MvPolynomial.pderiv k (fisherN Ω r s t))))
+
+/-- The action `g ⋆ Ω = g^{−T} Ω(xg) g^{−1}` of `GL_n(K)` (README §2.7, [FiJ] §2). -/
+def fisherAct (g : GL (Fin n) K) (Ω : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) K)) :
+    Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) K) :=
+  let gi : Matrix (Fin n) (Fin n) K := ((g⁻¹ : GL (Fin n) K) : Matrix (Fin n) (Fin n) K)
+  let gm : Matrix (Fin n) (Fin n) K := ((g : GL (Fin n) K) : Matrix (Fin n) (Fin n) K)
+  (Matrix.transpose gi).map MvPolynomial.C *
+    Ω.map (MvPolynomial.aeval fun j => ∑ i, MvPolynomial.C (gm i j) * MvPolynomial.X i) *
+    gi.map MvPolynomial.C
+
+/-- **Invariance** ([FiJ], Lemma 2.2): for Ω with homogeneous quadratic entries, `c₄` and `c₆` are
+invariant under the action of `GL_n(K)`. -/
+theorem fisherC4_fisherAct_fisherC6_fisherAct
+    (Ω : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) K))
+    (hΩ : ∀ i j, (Ω i j).IsHomogeneous 2) (g : GL (Fin n) K) :
+    fisherC4 (fisherAct g Ω) = fisherC4 Ω ∧ fisherC6 (fisherAct g Ω) = fisherC6 Ω := by
+  sorry
+
+/-- **Weights**: `c₄(λΩ) = λ⁴c₄(Ω)` and `c₆(λΩ) = λ⁶c₆(Ω)` (README §2.7, Checks). -/
+theorem fisherC4_smul_fisherC6_smul (Ω : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) K))
+    (c : K) :
+    fisherC4 ((MvPolynomial.C c : MvPolynomial (Fin n) K) • Ω) = c ^ 4 * fisherC4 Ω ∧
+      fisherC6 ((MvPolynomial.C c : MvPolynomial (Fin n) K) • Ω) = c ^ 6 * fisherC6 Ω := by
+  sorry
+
+end FisherInvariants
 
 end TauCetiRoadmap.GenusOneCurvesAndJacobians
