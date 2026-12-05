@@ -300,6 +300,8 @@ structure Hom {D : Type u} [Category.{v} D] [PseudoDoubleCategoryStruct.{u, v, w
 
 variable {D : Type u} [Category.{v} D]
 
+/-- Morphisms of loose arrows are equal when their tight components are equal and their cells
+are heterogeneously equal. -/
 theorem Hom.ext' [PseudoDoubleCategoryStruct.{u, v, w, x} D] {X Y : LooseArrow.{u, v, w, x} D}
     {φ ψ : Hom X Y} (hl : φ.left = ψ.left) (hr : φ.right = ψ.right) (hc : HEq φ.cell ψ.cell) :
     φ = ψ := by

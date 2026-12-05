@@ -88,8 +88,8 @@ parameters `u`, `v`, `w`, `x`.
 
 **Names.** Names in code font that are not Mathlib or Tau Ceti declarations are proposed names.
 Those declared in `Suggested.lean` are `PseudoDoubleCategoryStruct`, `PseudoDoubleCategory`
-with its operations and laws, `Globular`, `LooseArrow`, `srcTgt`, `Companion`, `Conjoint`,
-`Restriction`, `Extension` and `IsEquipment`; in that file the two frame equalities of `vcomp`
+with its operations and laws, `Globular`, `LooseArrow` with its morphisms `LooseArrow.Hom`,
+`srcTgt`, `Companion`, `Conjoint`, `Restriction`, `Extension` and `IsEquipment`; in that file the two frame equalities of `vcomp`
 are explicit arguments.
 
 **Notation for an equipment.** For a tight arrow `f : a ⟶ b` the companion is
@@ -519,7 +519,7 @@ identities it is the bijection between globular cells `m ⇒ n` and `n' ⇒ m'`.
 
 - Under the first bijection, `unitCell f` corresponds to the unitor isomorphism
   `U_a ⊙ f_! ≅ f_! ⊙ U_c`.
-- For `m = n` a loose identity and `f = g`, the second bijection sends `unitCell f` to the unit
+- For `m = U_a`, `n = U_c` and `g = f`, the second bijection sends `unitCell f` to the unit
   of `f_! ⊣ f^*` up to unitors.
 
 *Needs:* 2.1–2.3. *Reference:* [Sh, Proposition 5.5 and Appendix C].
@@ -695,9 +695,18 @@ CartesianDoubleCategories Layer 3.
 A lax double functor between equipments preserves cartesian cells, and an oplax one preserves
 opcartesian cells; a pseudo double functor preserves both, and therefore commutes with
 restriction and extension up to canonical isomorphism. Give the proof for oplax functors in
-full; the source treats it by duality. A normal lax functor has comparison cells
-`F (restrict f n g) ≅ restrict (F f) (F n) (F g)`, and these are natural and compatible with
-3.3. An equivalence of double categories transports the equipment property. A pseudo double
+full; the source treats it by duality. A lax functor has comparison cells
+`F (restrict f n g) ≅ restrict (F f) (F n) (F g)`, by uniqueness of restrictions (3.1), and
+these are natural and compatible with 3.3; normality is used only for the compatibility with
+2.5.
+
+If `D` and `E` are equivalent in `DblCat` (1.4), `E` is an equipment and every tight
+isomorphism of `D` has a companion, then `D` is an equipment. Proof: with `F : D ⥤ E`,
+`G : E ⥤ D` and the tight transformation `η : 𝟭 ≅ F ⋙ G` of the equivalence, a tight arrow
+`f : a ⟶ b` of `D` is `η_a ≫ G (F f) ≫ η_b⁻¹`; `G` sends a companion of `F f` to a companion of
+`G (F f)` (2.5), the two isomorphisms have companions by hypothesis, and companions compose
+(2.2). Conjoints follow in the same way, since a companion of an isomorphism `e` is a conjoint
+of `e⁻¹` (2.2). The hypothesis on tight isomorphisms is needed (first Check). A pseudo double
 functor `F : D ⥤ E` between equipments is part of an equivalence (1.4) iff its tight functor is
 an equivalence of categories and each `D(a, b) ⥤ E(F a, F b)` is an equivalence
 [Sh, Corollary 7.9, with Propositions 7.5 and 7.7]; both implications use restriction along
@@ -707,6 +716,12 @@ Define the sub-2-categories of `DblCat`, `DblCatLax` and `DblCatOplax` on the eq
 
 **Checks.**
 
+- The equipment property is not invariant under equivalence. Let `D` have two objects `a`, `a'`,
+  exactly one tight arrow between any two objects, the loose arrows `U_a` and `U_{a'}` only, and
+  exactly one cell `Cell U_x U_y f f` for each tight arrow `f : x ⟶ y`. Then `D` is a strict
+  double category equivalent in `DblCat` to the terminal double category, which is an
+  equipment, and `D` is not an equipment: the tight isomorphism `a ⟶ a'` has no companion,
+  since there is no loose arrow from `a` to `a'`.
 - A pseudo double functor between equipments is a morphism of fibrations and of opfibrations
   from `srcTgt` to `srcTgt`.
 
@@ -716,7 +731,8 @@ version Proposition 6.8 is numbered 6.4.
 
 ### 3.6 Proarrow equipments
 
-A *proarrow equipment* in the sense of Wood is a pseudofunctor `K ⥤ M` of bicategories that is
+A *proarrow equipment* in the sense of [Sh, Definition C.1] (Axioms 2–4 of [Wo]; [Wo] also asks
+that `M` be biclosed) is a pseudofunctor `K ⥤ M` of bicategories that is
 the identity on objects, locally fully faithful, and sends every 1-cell to a 1-cell with a
 right adjoint. From an equipment `D` construct the strict bicategory `K` with the objects and
 tight arrows of `D` and with 2-cells `f ⟶ g` the globular cells `f_! ⇒ g_!`, and show that
@@ -827,14 +843,13 @@ of the legs.
 - In `CospanDbl (Type u)`, the loose composite of the cospans `X → X ⊔ Y ← Y` and
   `Y → Y ⊔ Z ← Z` given by coproduct inclusions has apex isomorphic to `X ⊔ Y ⊔ Z`.
 
-*Needs:* 4.2, 0.4; Mathlib `HasPushouts`. *Reference:* Niefield, [Ni, §§3–5].
+*Needs:* 4.2, 0.4; Mathlib `HasPushouts`. *Reference:* Niefield, [Ni, Example 2.7 and §3].
 
 ### 4.4 Profunctors
 
 `ProfDbl.{u}`: the tight category is `Cat.{u, u}`; loose arrows are Mathlib profunctors with
 values in `Type u`; globular cells are natural transformations; a cell with frames `(F, G)`
-from `P` to `Q` is a natural transformation from `P` to `Q` whiskered by `F` and `G`
-(`Profunctor.whiskerLeft₂` and its companion on the other variable); loose composition is
+from `P` to `Q` is a natural transformation `P ⟶ Q.whiskerLeft₂ F G`; loose composition is
 `Profunctor.comp`, and the coherence isomorphisms are `Profunctor.associator`,
 `Profunctor.leftUnitor`, `Profunctor.rightUnitor`. Its loose bicategory is Mathlib's
 `ProfCat.{u, u}`. Fix the orientation of loose arrows so that `Loose C D` is
