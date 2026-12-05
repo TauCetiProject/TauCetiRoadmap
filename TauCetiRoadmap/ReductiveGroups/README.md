@@ -6785,7 +6785,7 @@ for IntegralHeckeAndGaloisDeterminants §0.7.
 The integration equivalence of §10A.2, in its type-1 `U_1` form (item 4), is consumed by
 QuantumGroupsAtRootsOfUnity, which identifies its category of type-1 modules at `q = 1` (and, by
 the sign comparison of QuantumEnvelopingAlgebras 5.3, at `q = −1`) with rational modules of the
-simply connected group (its Layers 1 and 10), and by TemperleyLieb Layer 8, which derives the
+split reductive group of the same root datum (its Layers 1 and 10), and by TemperleyLieb Layer 8, which derives the
 equivalences of Temperley–Lieb envelopes with `Rep(SL₂)`, `Rep(GL₂)` and `Rep(PGL₂)` from that
 comparison.
 
