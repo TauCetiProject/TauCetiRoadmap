@@ -677,6 +677,8 @@ point of `Spec P` with `df₁, …, df_r` linearly independent in `Ω_{P/R} ⊗ 
 maximal ideal of a Cohen–Macaulay local ring is regular iff it lowers the dimension by its length);
 Mathlib `RingTheory.Sequence.IsRegular`,
 `IsRegularLocalRing`, `KaehlerDifferential`.
+*Lean:* `jetList_isRegular_localization_of_det_pderiv_notMem` (`Suggested.lean`; for a polynomial
+ring, with independence of the differentials expressed by a Jacobian minor outside the prime).
 
 **Checks.**
 
@@ -1096,18 +1098,7 @@ Not owned here:
 - J. Denef, F. Loeser, *Germs of arcs on singular algebraic varieties and motivic integration*,
   Invent. Math. 135 (1999), 201–232; arXiv:math/9803039, numbered as in its version 1. Lemma 3.4,
   the fibre lemma (7.3).
-- S. Ishii, *Jet schemes, arc spaces and the Nash problem*, C. R. Math. Rep. Acad. Sci. Canada 29
-  (2007), 1–21; arXiv:0704.3327. Jet schemes and arc spaces of schemes of finite type over an
-  algebraically closed field, Theorem 2.2 (Layer 4).
 - J. Kollár, S. Mori, *Birational Geometry of Algebraic Varieties*, Cambridge Tracts in Math. 134
-  (1998), §2.3, §5.1 (Theorem 5.10, Corollary 5.24): discrepancies, rational singularities, and
-  rational iff canonical for Gorenstein varieties (7.4).
-- R. Elkik, *Singularités rationnelles et déformations*, Invent. Math. 47 (1978), 139–147 (7.4).
-- H. Grauert, O. Riemenschneider, *Verschwindungssätze für analytische Kohomologiegruppen auf
-  komplexen Räumen*, Invent. Math. 11 (1970), 263–292 (7.4).
-- S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Springer (1990), §7.6: Weil restriction
-  (1.2).
-- A. Grothendieck, *Éléments de géométrie algébrique IV*, Publ. Math. IHÉS 32 (1967), §16.5: the
-  tangent bundle as `Spec Sym Ω` and infinitesimal neighbourhoods (2.1).
-- [Stacks], Section 05Y8 (restriction of scalars), Lemma 09CC (Koszul regularity in local rings),
-  Section 00SW (smooth ring maps) (1.2, 6.2, 3.3).
+  (1998). Corollary 5.24: a normal Gorenstein variety has rational singularities iff it has canonical
+  singularities (7.4).
+- [Stacks], Lemma 09CC: Koszul regularity in local rings (6.2).

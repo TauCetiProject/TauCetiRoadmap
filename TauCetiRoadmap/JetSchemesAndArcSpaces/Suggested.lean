@@ -4,9 +4,10 @@ import TauCeti.RingTheory.WeilRestriction.Basic
 /-!
 # Jet schemes and arc spaces: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems that are statable against the pinned Mathlib and Tau Ceti, with the few definitions they
-need, each with a real body.
+**This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`.
+These statements give suggested Lean forms for headline results; proving them does not discharge
+all the library development specified by the roadmap. They are stated against the pinned Mathlib
+and Tau Ceti, with the few definitions they need, each with a real body.
 
 Conventions (README, Conventions): `R` is the base ring, `A` an `R`-algebra, `T` a test algebra
 and `m` the jet order; jets of order `m` take values in `T[u]/(u ^ (m + 1))`, written
@@ -18,7 +19,8 @@ Stated below: the universal properties of the jet and arc algebras (1.1, 1.5); t
 the jet algebra of a finitely presented algebra with Tau Ceti's Weil restriction (1.1); first-order
 jets as the symmetric algebra of Kähler differentials (2.1); jets of a polynomial ring and the
 triangular form of jet coordinates (2.2, 3.1); standard smoothness of the jet algebras of a
-standard smooth algebra and the triviality of their truncations (3.3); and the
+standard smooth algebra and the triviality of their truncations (3.3); the
+regular-sequence property of the jets of functions with independent differentials (6.1); and the
 complete-intersection criterion for the jets of a family of polynomials (6.2).
 
 Not statable at the pins:
@@ -27,7 +29,10 @@ Not statable at the pins:
   Tau Ceti has a jet scheme of a non-affine scheme, and its construction (by gluing, 4.1) is the
   roadmap's work;
 * the group-scheme statements of Layer 5 (the jet group scheme `J_m G` and its truncation
-  kernels): they need the same missing jet scheme of a non-affine group scheme;
+  kernels) for an arbitrary group scheme `G`: they need the same missing jet scheme of a non-affine
+  group scheme. For affine `G = Spec H` with `H` finitely presented they are statements about Tau
+  Ceti's Hopf algebra `WeilRestriction.instHopfAlgebra` and its points, which Tau Ceti already
+  provides, transported along `jetAlgebra.exists_algEquiv_weilRestriction`;
 * Mustaţă's theorem (7.5) and the jet formula for minimal log discrepancies: they need
   canonical singularities and minimal log discrepancies, which have no carrier at the pins, and
   the jet scheme of a non-affine variety.
@@ -238,6 +243,21 @@ theorem jetList_isRegular_localization_iff (f : Fin r → MvPolynomial σ K)
           ((jetList K f m).map (algebraMap _ (Localization.AtPrime p)))) ↔
       ringKrullDim (MvPolynomial (σ × Fin (m + 1)) K ⧸ Ideal.ofList (jetList K f m)) =
         (((m + 1) * (Fintype.card σ - r) : ℕ) : WithBot ℕ∞) :=
+  sorry
+
+/-- **Jets of independent functions form a regular sequence** (README 6.1, Summary (4)): if some
+`r × r` minor of the Jacobian matrix of `f` does not lie in the prime `p` (the differentials
+`df_j` are independent at the point `p` of `𝔸^σ`), then at every point `q` of `J_m(V(f))` lying over
+`p` the jets of order `≤ m` of the `f_j` form a regular sequence in the local ring of `J_m(𝔸^σ)`. -/
+theorem jetList_isRegular_localization_of_det_pderiv_notMem (f : Fin r → MvPolynomial σ K)
+    (p : Ideal (MvPolynomial σ K)) [p.IsPrime]
+    (hp : ∃ e : Fin r ↪ σ,
+      (Matrix.of fun j i : Fin r ↦ MvPolynomial.pderiv (e i) (f j)).det ∉ p)
+    (m : ℕ) (q : Ideal (MvPolynomial (σ × Fin (m + 1)) K)) [q.IsPrime]
+    (hq : Ideal.ofList (jetList K f m) ≤ q)
+    (hqp : q.comap (MvPolynomial.rename fun i : σ ↦ (i, (0 : Fin (m + 1)))) = p) :
+    RingTheory.Sequence.IsRegular (Localization.AtPrime q)
+      ((jetList K f m).map (algebraMap _ (Localization.AtPrime q))) :=
   sorry
 
 end CompleteIntersection
