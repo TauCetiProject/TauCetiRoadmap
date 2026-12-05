@@ -156,9 +156,13 @@ domain. Unimodularity compares the quotient integral of a right translate of the
 library has the unfolding identity in Mathlib's model with a fundamental domain and a measure on `G ⧸ Γ`
 (`QuotientGroup.integral_eq_integral_automorphize`); the bridge to the model here is not small.
 
-*Proof route:* (f) `B` is taken Hausdorff, as AnalyticNumberTheoryPartII §5.3k requires. It is abelian, so `μ` is a
-left and right Haar measure, and the closed subgroup `B₀` with counting measure has the trivial modular character, as
-`B` does. §5.3k gives the `B`-invariant Radon measure `μ̄` on `B/B₀` with
+*Proof route:* (f) `B` may be taken Hausdorff, as AnalyticNumberTheoryPartII §5.3k requires. The open sets of `B`,
+hence its Borel sets, are unions of cosets of the closure `N` of `0`, and `B₀`, being discrete, meets `N` only in `0`
+and maps isomorphically onto a discrete cocompact subgroup of `B/N`. So `μ` and `G` come from `B/N`, and so does `F`
+after a change on a null set (which keeps `G(x) = ∑_{γ∈B₀} F(γ + x)` for almost every `x`, all that is used below);
+and `vol(B₀\B)`, `∫_B F dμ` and the mean of `G` are the same computed on `B/N`. Let `B` be Hausdorff. It is abelian,
+so `μ` is a left and right Haar measure, and the closed subgroup `B₀` with counting measure has the trivial modular
+character, as `B` does. §5.3k gives the `B`-invariant Radon measure `μ̄` on `B/B₀` with
 `∫_B f dμ = ∫_{B/B₀} ∑_{γ∈B₀} f(γ + x) dμ̄` for Borel `f ≥ 0` and for integrable `f`. For a cutoff `β` (which exists
 by (c)) this gives `vol(B₀\B) = ∫_B β dμ = μ̄(B/B₀)`, finite because `B/B₀` is compact and nonzero because `μ` is.
 For `f = F` it gives `∫_{B/B₀} G dμ̄ = ∫_B F dμ`, the series `∑_{γ∈B₀} F(γ + x)` converging absolutely, with sum
@@ -522,7 +526,11 @@ Let `E` be a CM field with a CM type `Φ` (2.1) and `n ≥ 1`.
   finite place. So `(E^n, h_J)` has signature `(p, n − p)` at every infinite place and is isometric to the standard
   form `⟨1, …, 1⟩` at every finite place. Here a *space* is the hermitian space `(E^n, h_J)` of the literature
   together with the frame `x`, and `G(s)` is, through `g ↦ xgx⁻¹`, the group of adelic points of the unitary group of
-  `(E^n, h_J)` over `E⁺` (8.2).
+  `(E^n, h_J)` over `E⁺` (8.2). The structure `FramedSpace` is such a pair with its two conditions, the frame condition
+  written as one identity in `M_n(𝔸)` whose right side is the sign form `signForm` (`diag(s)` at the infinite places,
+  `1_n` at the finite places), conjugation acting on `𝔸` (2.1) by Tau Ceti
+  `TauCeti.GlobalNumberFields.adeleGaloisAction`. At an infinite place `w`, `Φ_w` carries the conjugation of `E_w` to
+  complex conjugation and fixes the entries `±1`, so this is the condition above, and it does not depend on `Φ`.
 - Its *rational points*: `γ ↦ x⁻¹γx` embeds `U(J)(E⁺) = {γ ∈ GL_n(E) : γ*Jγ = J}` in `G(s)`; the image is `Γ_V`, and
   `Γ_{V,f}` is its image in `G_f`. Its *lattice* is `Λ_V = {y ∈ E^n : (x⁻¹y)_f ∈ Ô^n}`, and the *length* `‖y‖_V` is the
   Euclidean norm of the vector `((x⁻¹y)_{w,i})_{w,i} ∈ ℂ^{Φ×n}`.
@@ -626,7 +634,8 @@ Let `E` be a CM field with the 5040 condition.
 
 (a) If `V = (J, x)` and `V′ = (J′, x′)` are spaces with adelic frames of the same signs `s`, there is `a ∈ GL_n(E)` with
 `a*Ja = J′`. Moreover `a` and `g ∈ G(s)` can be chosen with `x′ = a⁻¹xg` and `x⁻¹(aγa⁻¹)x = g·(x′⁻¹γx′)·g⁻¹` for all
-`γ ∈ U(J′)(E⁺)`; so the rational points of `V` and `V′` are conjugate in `G(s)`.
+`γ ∈ U(J′)(E⁺)`; so the rational points of `V` and `V′` are conjugate in `G(s)`. This is `FramedSpace.landherr`,
+where `g ∈ G(s)` is written as the preservation of the sign form, by 3.2 (c).
 
 (b) A hermitian `K ∈ M_n(E)`, not necessarily invertible, that represents `1` over `𝔸` (`z*Kz = 1` for some
 `z ∈ 𝔸^n`) represents `1` over `E`.
@@ -938,9 +947,11 @@ the case `2t < n` of Weil's convergence criterion for unitary pairs, ThetaKernel
 pair `(U(V), U(W))` with `W` a split skew-hermitian space of dimension `2t` and `Y ⊂ W` a maximal isotropic subspace,
 at `h = 1` in the model adapted to `Y` (where `V ⊗_E Y = M_{n×t}(E)` and `𝕏₀ = 0`), applied to a Schwartz–Bruhat
 function `φ ≥ 1_Ω` (for instance `exp(1 − ‖ξ‖²/ϱ²)` at the infinite places, `ϱ > 0` the radius of a ball containing
-the archimedean projection of `Ω`, times the indicator of `q⁻¹M_{n×t}(Ô)` for an integer `q ≥ 1`). Its hypothesis
-holds: the Witt index `r` of `(E^n, h_J)` satisfies `2r ≤ n`, so `n − r ≥ n/2 > t`. The proof of (b) here is the
-direct count of the method above.
+the archimedean projection of `Ω`, times the indicator of `q⁻¹M_{n×t}(Ô)` for an integer `q ≥ 1` such that
+`q⁻¹M_{n×t}(Ô)` contains the finite projection of `Ω`; such a `q` exists, as that projection is compact and the open
+sets `q⁻¹M_{n×t}(Ô)` cover `M_{n×t}(𝔸_f)` and grow under divisibility of `q`). Its hypothesis holds: the Witt index
+`r` of `(E^n, h_J)` satisfies `2r ≤ n`, so `n − r ≥ n/2 > t`. The proof of (b) here is the direct count of the method
+above.
 
 *Needs:* 1.1, 2.1, 2.2, 2.4, 3.1, 3.2, 4.1; AnalyticNumberTheoryPartII §5.3k (quotient measures, for (c));
 AdelicAlgebraicGroups §1.1 (adelic points and their topology), §1.4 (restriction of scalars), §1.5 (adelic groups of
@@ -1014,7 +1025,7 @@ formula over `U(J)(E⁺)\U(J)(𝔸_{E⁺})` for the quotient measure with `vol(x
 `U(J)(E⁺ ⊗_ℚ ℝ) = θ_V(U(n)^Φ)`, and `mass(n)` is the mass of the definite unitary group `U(1_n)` at the level `K₀`.
 
 *Needs:* 1.1, 1.4, 1.5, 3.1, 3.2, 4.2, 4.3; AdelicAlgebraicGroups §3.4 (anisotropic groups have compact quotients,
-for (b)).
+for (b)); HermitianFormsAndLattices §5.1, §5.5 and its Conventions (*Genus, class, mass*), for `mass(n)`.
 
 [ShortProof], `Lib/Adelic/Reduction/DefiniteClassSums.lean` (`New.Space.mahler_criterion`,
 `New.Space.isCocompact_of_definite`, `New.Space.isCocompact_finitePart`, `New.Space.hasFiniteType_of_isLevel`,
