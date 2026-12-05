@@ -249,7 +249,9 @@ specialize to `TauCeti.Khovanov.fiberwiseSplit_comp` and
 `TauCeti.Khovanov.fiberwiseSplit_fiberwiseMul_mul`.
 
 The main instances are `R[ε]` and the rank-two Frobenius extensions `A_{h,t} = R[X]/(X² − hX − t)`,
-`h, t ∈ R`, with `ε(1) = 0`, `ε(X) = 1` (Khovanov, *Link homology and Frobenius extensions*).
+`h, t ∈ R`, with `ε(1) = 0`, `ε(X) = 1` (Khovanov, *Link homology and Frobenius extensions*, the
+system `F₅` over `ℤ[h, t]` and Proposition 5: every rank-two Frobenius system is a base change and
+twist of it).
 EquivariantKhovanovHomology §1.1 supplies them as `FrobeniusExt R h t` with their
 coalgebra and handle formulas, §1.2 their base change and the universal pair over `ℤ[h, t]`, §1.3
 the changes of variable and the comparison `A_{0,0} ≅ R[ε]`, and §1.4 the twists. Arbitrary finite
@@ -634,9 +636,11 @@ Over a field, prove (Brundan–Stroppel II, Theorem 6.2 and Corollaries 6.3–6.
 
 ### 4.3 Koszulity
 
-Koszulity is the notion of GrothendieckEulerForms §3.7: the degree-zero part is semisimple and the
-degree-zero quotient has a linear graded projective resolution
-(`TauCeti.GradedProjectiveResolution.IsLinear`). That notion is for nonnegatively graded
+Koszulity is the notion of DGAInfinity §11.2, stated in the vocabulary of GrothendieckEulerForms
+§3.7: the degree-zero part is semisimple and the degree-zero quotient has a linear graded
+projective resolution (`TauCeti.GradedProjectiveResolution.IsLinear`). DGAInfinity §11.2 also
+supplies that a Koszul algebra is quadratic and that its quadratic dual is Koszul and is its Yoneda
+`Ext` algebra. That notion is for nonnegatively graded
 algebras, so throughout this subsection `K_Λ` and its modules carry the **reversed grading**
 `rev(M)_j = M_{−j}` (Foams §1.4), which is Brundan–Stroppel's; in it `D_Λ` becomes `D_Λ(q⁻¹)`,
 written `D^rev_Λ(q)`, and similarly `C^rev_Λ(q) = C_Λ(q⁻¹)`. Over a field, for a finite block `Λ`,
@@ -647,15 +651,17 @@ prove (Brundan–Stroppel II, Theorems 5.3 and 5.6, Corollaries 5.4, 5.5, 5.7 an
   Kazhdan–Lusztig polynomial `p_{λμ}(q)`;
 - `P_Λ(−q)` is the inverse of `D^rev_Λ(q)`, and
   `p_{λμ}(q) = ∑_i q^i dim Ext^i(V(λ), L(μ))`;
-- `rev(K_Λ)` is Koszul and quadratic, and its Koszul dual has graded Cartan matrix
+- `rev(K_Λ)` is Koszul, hence quadratic (DGAInfinity §11.2), and its Koszul dual has graded
+  Cartan matrix
   `C^rev_Λ(−q)⁻¹ = P_Λ(q)ᵀ P_Λ(q)`.
 
 Route: a quasi-hereditary algebra whose left and right standard modules have linear projective
 resolutions is Koszul (Ágoston–Dlab–Lukács, Theorem 1), with the right standard modules obtained
 through `*`.
 
-*Needs:* §§3.5, 4.1; Foams §1.4 (degree reversal); GrothendieckEulerForms §3.7 (`TauCeti.GradedProjectiveResolution`,
-`TauCeti.GradedProjectiveResolution.IsLinear`); StratifiedAlgebras.
+*Needs:* §§3.5, 4.1; Foams §1.4 (degree reversal); GrothendieckEulerForms §3.7
+(`TauCeti.GradedProjectiveResolution`, `TauCeti.GradedProjectiveResolution.IsLinear`); DGAInfinity
+§11.2 (Koszulity, quadraticity and the Koszul dual); StratifiedAlgebras.
 
 **Checks.**
 
@@ -864,8 +870,8 @@ Apply §6.2 to `Hⁿ` (`I = Bⁿ`, `d = 1`) over any commutative `R`. Prove:
   changed by the flip.
 - for `n = 2`: `HH_{0,−2}(H²) ≅ R³`, `HH_{1,−2}(H²) ≅ R³` and `HH_{2,−2}(H²) = 0`, over every `R`.
 
-The interpretation of `HH_•(Hⁿ)` through Khovanov homology of links in `S² × S¹` (Rozansky; Willis)
-is not a target here; it is AnnularKhovanovHomology Layer 7.
+The interpretation of `HH_•(Hⁿ)` through Khovanov homology of links in `S² × S¹` is not a target
+here; it is AnnularKhovanovHomology Layer 7.
 
 *Needs:* §§1.2, 2.3–2.4, 6.1–6.2.
 
@@ -892,9 +898,8 @@ Source: Keller, *Invariance and localization for cyclic homology of DG algebras*
 Proposition. For a finite-dimensional algebra `A` of finite global dimension with
 `A/r ≅ k × ⋯ × k`, `r` the Jacobson radical, and a subalgebra `E` with `A = E ⊕ r`, the inclusion
 `E → A` is an isomorphism of mixed complexes in the mixed derived category, hence on Hochschild and
-cyclic homology. Special cases are due to Cibils (path algebras of quivers without oriented
-cycles), to Igusa (*Notes on the no loops conjecture*, Corollary 5.7, characteristic `0`, from
-Goodwillie's theorem) and, for `HH_0`, to Lenzing. Route:
+cyclic homology. In characteristic `0` the vanishing is also Igusa, *Notes on the no loops
+conjecture*, Corollary 5.7, from Goodwillie's theorem. Route:
 
 - **reduction to Keller's hypotheses**: `A_{<0}` is a nilpotent ideal with semisimple quotient
   `A₀`, so it is the radical and `E = A₀` is a complement. Extend scalars to an algebraic closure
@@ -902,15 +907,18 @@ Goodwillie's theorem) and, for `HH_0`, to Lenzing. Route:
   semisimple because `A₀` is separable, and the global dimension stays finite (it is the projective
   dimension of `A/r`, computed by a minimal projective resolution, which extends). Then replace
   `A ⊗ k̄` by its basic algebra `fAf`, for a full idempotent `f` of degree `0` taking one primitive
-  idempotent of `A₀ ⊗ k̄` from each isotypic block: Hochschild homology is Morita invariant (Loday,
-  §1.2), and the Morita equivalence given by the degree-zero idempotent `f` preserves the internal
-  degree;
+  idempotent of `A₀ ⊗ k̄` from each isotypic block: Hochschild homology is Morita invariant
+  (DGAInfinity Layers 6 and 8, compared with the ungraded complexes by HochschildHomologyAndHKR
+  §6.3; Loday, §1.2), and the Morita equivalence given by the degree-zero idempotent `f` preserves
+  the internal degree;
 - **Keller's argument**: let `X = ⨁ S_i` be the sum of the simple modules and `Y = ⨁ P_i^*` the sum
   of the duals of their projective covers. Finite global dimension makes `X` perfect,
   `X ⊗^L_A Y ≅ E`, and in `K₀` of perfect `A`-bimodules, which is `Hom(K₀(A), K₀(A))` because
   `A^{op} ⊗ A` again has finite global dimension, the classes of `A` and `Y ⊗_E X` agree, both
-  acting as the identity. A perfect bimodule induces a map on Hochschild homology depending only
-  on its class, so `HH_•(A) → HH_•(E) → HH_•(A)` is the identity;
+  acting as the identity. A bimodule that is perfect over the right-hand algebra induces a map
+  on Hochschild homology depending only on its class and additive on triangles
+  (RefinedTraceMethods §1.6, Keller's `rep(A, B)`), so `HH_•(A) → HH_•(E) → HH_•(A)` is the
+  identity;
 - **bigrading**: the isomorphism is induced by a homomorphism of graded algebras, hence is
   homogeneous of internal degree `0`, and `HH_•(A₀)` is `A₀/[A₀, A₀]` in bidegree `(0, 0)`
   because `A₀` is separable.
@@ -958,8 +966,10 @@ computations of §§6.3–6.4 are consistent with this and show that it is so:
 
 The cohomology `HH^{•,•}(Hⁿ)` is not addressed: the inclusion of chains gives no map of cochains.
 
-*Needs:* §§2.4–2.5, 3.1, 3.5, 6.1–6.2; HochschildHomologyAndHKR §§1.3, 4.5 (functoriality and
-`HH_• = Tor^{Aᵉ}_•(A, A)`); StratifiedAlgebras Layer 2 (the global dimension bound); Tau Ceti
+*Needs:* §§2.4–2.5, 3.1, 3.5, 6.1–6.2; HochschildHomologyAndHKR §§1.3, 4.5, 6.3 (functoriality,
+`HH_• = Tor^{Aᵉ}_•(A, A)` and the comparison with DGAInfinity's chains); DGAInfinity Layers 6 and 8
+(Morita invariance of Hochschild homology); RefinedTraceMethods §1.6 (maps induced by bimodules in
+`rep(A, B)`); StratifiedAlgebras Layer 2 (the global dimension bound); Tau Ceti
 `TauCeti.globalDimension`.
 
 **Checks.**
@@ -1100,14 +1110,17 @@ and gl(2) foam categories on vertex-free webs (Layer 7).
   complexes and planar insertion (§3.6), closed evaluation and the Frobenius normal form for the
   dual numbers (§3.7), and local Reidemeister homotopies (Layer 4).
 - HochschildHomologyAndHKR: the ungraded Hochschild complexes, normalization, cup product and
-  their theory; DGAInfinity: Hochschild theory of DG algebras and categories.
+  their theory; DGAInfinity: Hochschild theory of DG algebras and categories, derived Morita
+  invariance (Layers 6 and 8), Koszulity, quadratic duals and the Koszul dual (§11.2);
+  RefinedTraceMethods: cyclic, negative cyclic and periodic homology, their Morita invariance and
+  the maps induced by bimodules in Keller's `rep(A, B)` (§1.6).
 - ZigzagPreprojective: zigzag algebras, Khovanov–Seidel braid actions and bigraded Hochschild
   cohomology of zigzag and Ginzburg algebras. The bigraded conventions of Layer 6 here are those of
   internally graded ordinary algebras; ZigzagPreprojective's Adams-graded DG conventions are
   separate.
 - StratifiedAlgebras: quasi-hereditary algebras, standard modules and their
-  homological theory. GrothendieckEulerForms: linear resolutions, Koszulity and graded Cartan
-  matrices.
+  homological theory. GrothendieckEulerForms: linear resolutions, the diagonal criterion and
+  graded Cartan matrices.
 - Gl2LinkHomologyFunctoriality: sign-fixed functoriality of tangle complexes under
   tangle cobordisms, for the gl(2) tangle complexes over foams (its Layers 5–6); the tangle
   invariant of Layer 5 here is not made functorial under tangle cobordisms.
@@ -1126,8 +1139,7 @@ and gl(2) foam categories on vertex-free webs (Layer 7).
 Grassmannians, the equivalences of `K_Λ`-modules with parabolic category `O` and with blocks of
 `GL(m|n)` (Brundan–Stroppel III and IV), the infinite and locally unital limits `K^∞_m`, blocks with
 `◦` and `×` labels, the Blanchet–Khovanov algebras, and Hochschild theory of algebras of finite
-global dimension beyond §6.5: cyclic homology, Keller's invariance of cyclic homology under derived
-equivalence, Han's conjecture, and the Hochschild cohomology of `Hⁿ`.
+global dimension beyond §6.5: Han's conjecture and the Hochschild cohomology of `Hⁿ`.
 
 Suggested homes: `TauCeti/Combinatorics/PlanarMatching/` for Layer 1,
 `TauCeti/RepresentationTheory/ArcAlgebra/` for Layers 2–4, `TauCeti/KnotTheory/Khovanov/Tangle/`
@@ -1178,8 +1190,11 @@ for Layer 5, `TauCeti/RingTheory/HochschildHomology/Graded/` for Layer 6 and
 | KhovanovHomology, §§1.8, 2.2, 2.5–2.8 | Planar calculus with boundary, the quantum grading (`X` in degree `−2` on `A`), formal surface category modulo `S`, `T`, `4Tu`, grading, additive envelope | Conventions, §§5.1, 5.3 |
 | KhovanovHomology, §§3.6–3.7, 4.1, 4.4 | Formal complexes of open diagrams with planar insertion; closed evaluation and Frobenius normal form; local Reidemeister homotopies and cancellations | §§2.2, 5.3–5.4 |
 | HochschildHomologyAndHKR, §§1.1–1.2, 2.1–2.2, Layer 5 | Hochschild chains and cochains with bimodule coefficients, normalization, cup product | §6.1 |
-| HochschildHomologyAndHKR, §§1.3, 4.5 | Functoriality of Hochschild chains in the algebra; `HH_•(A) ≅ Tor^{Aᵉ}_•(A, A)` | §6.5 |
-| GrothendieckEulerForms, §§2.6, 3.7, 4.5 | Linear resolutions, Koszulity, graded Grothendieck groups and Cartan matrices | §§3.4, 4.3, 5.5 |
+| HochschildHomologyAndHKR, §§1.3, 4.5, 6.3 | Functoriality of Hochschild chains in the algebra; `HH_•(A) ≅ Tor^{Aᵉ}_•(A, A)`; comparison of the ungraded chains with DGAInfinity's | §6.5 |
+| DGAInfinity, Layers 6 and 8 | Derived Morita equivalences and Morita invariance of Hochschild homology | §6.5 |
+| DGAInfinity, §11.2 | Koszulity on GrothendieckEulerForms' linear resolutions; Koszul algebras are quadratic, with Koszul quadratic dual equal to the Yoneda algebra | §4.3 |
+| RefinedTraceMethods, §1.6 | The map on Hochschild homology induced by a bimodule in `rep(A, B)`, depending only on its class and additive on triangles | §6.5 |
+| GrothendieckEulerForms, §§2.6, 3.7, 4.5 | Linear resolutions and the diagonal criterion, graded Grothendieck groups and Cartan matrices | §§3.4, 4.3, 5.5 |
 | StratifiedAlgebras, Layer 2 | `IsQuasihereditary`, standard filtrations, `globalDimension_le_of_isQuasihereditary`, BGG reciprocity | §§3.5, 4.2–4.3, 6.5 |
 
 ## References
@@ -1190,46 +1205,20 @@ for Layer 5, `TauCeti/RingTheory/HochschildHomology/Graded/` for Layer 6 and
 - M. Khovanov, *Crossingless matchings and the cohomology of (n,n) Springer varieties*, Commun.
   Contemp. Math. 6 (2004), 561–577, arXiv:math/0202110. Theorems 1–4, Corollary 1, §3.
 - M. Khovanov, *Link homology and Frobenius extensions*, Fund. Math. 190 (2006), 179–190,
-  arXiv:math/0411447. The rank-two Frobenius algebras `A_{h,t}`.
+  arXiv:math/0411447. The system `F₅` and Proposition 5.
 - J. Brundan and C. Stroppel, *Highest weight categories arising from Khovanov's diagram algebra I:
   cellularity*, Mosc. Math. J. 11 (2011), 685–722, arXiv:0806.1532. §§2–6; Lemmas 2.1–2.4,
   4.1–4.2; Theorems 3.1, 4.4, 5.1–5.3, 6.1–6.3; Corollaries 3.2, 3.3, 4.5, 4.6, 5.4; Remark 3.5.
 - J. Brundan and C. Stroppel, *Highest weight categories arising from Khovanov's diagram algebra
   II: Koszulity*, Transform. Groups 15 (2010), 1–45, arXiv:0806.3472. Theorems 3.1–3.6, 4.2, 4.7,
   5.3, 5.6, 6.2; Corollaries 4.3, 4.4, 4.8, 4.9, 5.4, 5.5, 5.7, 5.9, 6.3, 6.4.
-- Y. Chen and M. Khovanov, *An invariant of tangle cobordisms via subquotients of arc rings*, Fund.
-  Math. 225 (2014), 23–44, arXiv:math/0610054.
-- C. Stroppel, *Parabolic category O, perverse sheaves on Grassmannians, Springer fibres and
-  Khovanov homology*, Compos. Math. 145 (2009), 954–992, arXiv:math/0608234.
-- M. Ehrig, C. Stroppel and D. Tubbenhauer, *The Blanchet–Khovanov algebras*, in Categorification
-  and higher representation theory, Contemp. Math. 683 (2017), 183–226, arXiv:1510.04884.
-  Theorem 4.18.
 - M. Ehrig, C. Stroppel and D. Tubbenhauer, *Generic gl2-foams, web and arc algebras*,
-  arXiv:1601.08010. Theorems 3.1, 3.2, 3.7; Proposition 3.15.
-- A. Beliakova, M. Hogancamp, K. Putyra and S. Wehrli, *On the functoriality of sl(2) tangle
-  homology*, arXiv:1903.12194.
-- C. Blanchet, *An oriented model for Khovanov homology*, J. Knot Theory Ramifications 19 (2010),
-  291–312, arXiv:1405.7246.
-- D. Bar-Natan, *Khovanov's homology for tangles and cobordisms*, Geom. Topol. 9 (2005),
-  1443–1499.
-- J. J. Graham and G. I. Lehrer, *Cellular algebras*, Invent. Math. 123 (1996), 1–34.
-- E. Cline, B. Parshall and L. Scott, *Finite dimensional algebras and highest weight categories*,
-  J. Reine Angew. Math. 391 (1988), 85–99.
-- A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
-  J. Amer. Math. Soc. 9 (1996), 473–527.
+  arXiv:1601.08010. Theorem 3.7; Proposition 3.15.
 - I. Ágoston, V. Dlab and E. Lukács, *Quasi-hereditary extension algebras*, Algebr. Represent.
   Theory 6 (2003), 97–117. Theorem 1.
-- J.-L. Loday, *Cyclic homology*, 2nd ed., Grundlehren 301, Springer, 1998. §1.1–1.2.
+- J.-L. Loday, *Cyclic homology*, 2nd ed., Grundlehren 301, Springer, 1998. §§1.1–1.2.
 - B. Keller, *Invariance and localization for cyclic homology of DG algebras*, J. Pure Appl.
   Algebra 123 (1998), 223–273. §2.5, Proposition (finite-dimensional algebras of finite global
   dimension).
-- C. Cibils, *Hochschild homology of a quiver whose algebra has no oriented cycles*, in
-  Representation theory I (Ottawa 1984), Lecture Notes in Math. 1177, Springer, 1986, 55–59.
 - K. Igusa, *Notes on the no loops conjecture*, J. Pure Appl. Algebra 69 (1990), 161–176.
   Corollary 5.7.
-- H. Lenzing, *Nilpotente Elemente in Ringen von endlicher globaler Dimension*, Math. Z. 108
-  (1969), 313–324.
-- L. Rozansky, *A categorification of the stable SU(2) Witten–Reshetikhin–Turaev invariant of links
-  in S² × S¹*, arXiv:1011.1958.
-- M. Willis, *Khovanov homology for links in #^r(S² × S¹)*, Michigan Math. J. 70 (2021), 675–748,
-  arXiv:1812.04898.
