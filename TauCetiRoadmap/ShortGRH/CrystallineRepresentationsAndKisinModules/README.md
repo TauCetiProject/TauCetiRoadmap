@@ -2231,11 +2231,13 @@ On Tau Ceti's main branch, later than the revision pinned here:
 
 ### Owned here
 
-- the construction over `ℂ_p` of `A_max`, `B⁺`, `B_max`, `B_dR⁺` and `B_dR` from `A_inf`, the structure of `A_inf` and of
-  these rings, the period `t`, the fundamental exact sequence for `B_max`, Tate's vanishing of `H⁰(U, ℂ_p(i))`,
-  Hodge–Tate elimination and the invariants of `B_dR` (Layer 1); the rings themselves are the Witt vectors `W(O♭)` of
-  Mathlib's `PreTilt` (1.1), Mathlib's `BDeRhamPlus` and `BDeRham` of `O_C`, and the rings `A_max`, `B_max⁺`, `B_max`
-  supplied by PadicPeriodRings §4.1 (7.1);
+- the presentations over `ℂ_p` that the route uses of the supplied rings (`A_max` as the `p`-adic completion of
+  `A_inf[X]/(pX − ξ)` and `B_max = B⁺[1/μ]` in 1.3, `B_dR⁺` as a completion of `B⁺` in 1.4 (d), `B_dR` as its
+  fraction field in 1.5 (b)), the structure of `A_inf` and of these rings, the period `t`, the fundamental exact
+  sequence for `B_max`, Tate's vanishing of `H⁰(U, ℂ_p(i))`, Hodge–Tate elimination and the invariants of `B_dR`
+  (Layer 1). These rings are not constructed here: they are the Witt vectors `W(O♭)` of Mathlib's `PreTilt` (1.1),
+  Mathlib's `BDeRhamPlus` and `BDeRham` of `O_C`, and the rings `A_max`, `B_max⁺`, `B_max` of PadicPeriodRings §4.1
+  (1.3, 7.1);
 - the presentation of Kummer frames as charts in `A_inf`, Kummer charts of a group over `G_p`, the ring `S_B`,
   and ratios of periods (Layer 2);
 - `B_max`-admissibility, crystalline and potentially crystalline representations, Hodge–Tate jumps, the linear Frobenius,
@@ -2260,6 +2262,9 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - the comparison of the route's cohomology with `B_max`-crystalline representations: PadicComparisonForFunctorCohomology
   §§5.5, 7.6;
 - Ax–Sen–Tate (PadicPeriodRings §1.2);
+- Colmez's rings `A_max`, `B_max⁺` and `B_max`, with their Frobenius, Galois action, `θ`, topology and the maps from
+  `A_cris` and into `B_dR` (PadicPeriodRings §4.1), which 1.3 uses from Layer 1 on and Layer 7 compares with
+  Fontaine's rings;
 - Fontaine's rings and functors, `D_pst` and its Weil–Deligne representation, the Bloch–Kato conditions, labelled
   Hodge–Tate weights and the Breuil–Kisin embedding, which Layer 7 takes from the general roadmaps listed in "Results
   taken from other roadmaps";

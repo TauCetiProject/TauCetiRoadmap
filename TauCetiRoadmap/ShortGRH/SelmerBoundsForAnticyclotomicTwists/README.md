@@ -667,7 +667,8 @@ pairing (6.2). The class `𝒞(⊤, ⊥, U)` contains the lattices in crystallin
 representation `r` has `Q(r(j(s))) = 0` whenever `K(s, Q)` holds and `j(s)` is inertial (6.3).
 
 *Needs:* CrystallineRepresentationsAndKisinModules §§1.3, 3.1, 3.7 (Colmez's period ring `B_max = B^+[1/μ]`, where `B^+ = A_max[1/p]`, `A_max` is the
-`p`-adic completion of `A_inf[X]/(pX − ξ)` and `μ = [ε] − 1`, with its actions of `G_{ℚ_p}` and of the Frobenius `φ`;
+ring supplied there, presented as the `p`-adic completion of `A_inf[X]/(pX − ξ)`, and `μ = [ε] − 1`, with its
+actions of `G_{ℚ_p}` and of the Frobenius `φ`;
 it is used in place of Fontaine's `B_cris`. Over it, the definitions of this section: admissibility along a filter,
 potentially crystalline lattices, `Z_f(L)` and the jump multiplicities `j_γ(L, u)`. For a potentially crystalline
 `L`, `s ∈ Γ` and `m ≥ 0` such that `j(s)^{−1}` is a Frobenius element for `p^m` (for `m = 0`: `j(s)` is inertial),

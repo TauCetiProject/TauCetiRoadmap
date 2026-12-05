@@ -52,8 +52,9 @@ from `U(1)` and its squared norm. Layer 3 sets up gluing and the first factors. 
 that products span. Layer 5 proves that periods of false lifts vanish. Layer 6 bounds the heights of ratios of Hecke
 values. Layer 7 builds the comparison operator and proves the cost of one lift. Layer 8 compares these objects with
 the standard theory, which is the reference: the denominator of a projection with the congruence module, and the
-algebraic part with the partial Hecke L-value; the sections that other roadmaps use state these readings in paragraphs
-headed *In standard terms*, and the proofs of Layers 1 to 7 are stated on the objects of the route.
+algebraic part with the partial Hecke L-value and with the algebraic part formed with CM periods; the sections that
+other roadmaps use state these readings in paragraphs headed *In standard terms*, and the proofs of Layers 1 to 7 are
+stated on the objects of the route.
 
 ## Conventions and notation
 
@@ -150,6 +151,7 @@ indexed by the `ι` are those of OneSidedPrimeSumBoundsAndAdmissibleData §1.2.
 | `𝔬_ι, 𝒜(O)_ι, len_ι, 𝒴_ι(Z, e)` | valuation ring of `ι`, forms integral at `ι`, normalised length, integral forms orthogonal to the false lifts | 8.1 |
 | `Cong_ι(Z), Den_ι(Z, e), n_O` | congruence module of `Z`, its part from the forms of `𝒴_ι(Z, e)`, common multiple of the stabiliser orders | 8.1 |
 | `A_p` | the constant of 2.5 (b) for the pair `p` | 8.2 |
+| `χ_p, P_p` | the Hecke character `ν̃⁻¹·N^{−z}` of `E` and its Katz–Shimura period | 8.2 |
 
 ## Layer 1: Tested forms, Hecke adjoints, false lifts and denominators
 
@@ -556,7 +558,8 @@ and the character `νϑ`; write `O_{p,ϑ}` for its descent pair. The lift of the
 is a normalised squared norm, which (b) and 8.2 identify with the partial L-value `L^{𝒞∪Q(ϑ)}(z, (νϑ)⁻¹)` times a
 positive constant independent of `ϑ`; in the literature the algebraic part of a critical Hecke L-value is its quotient
 by a power of `2πi` and a product of CM periods (AutomorphicPadicLFunctionsPartII §5.8 (Katz–Shimura algebraicity for
-totally imaginary extensions)), and that constant is not compared with such a period.
+totally imaginary extensions)), and 8.2 (c) shows that `L^alg(p, ϑ)` is that quotient times a nonzero algebraic number
+independent of `ϑ`.
 
 (b) Prove: `φ_{p,ϑ} ≠ 0`; `L^alg(p, ϑ) > 0`; there is `A ≠ 0`, independent of `ϑ`, with
 `n_L·L^alg(p, ϑ) = A·L^{𝒞∪Q(ϑ)}(z, (νϑ)⁻¹)` for every tame character `ϑ`; and
@@ -574,9 +577,10 @@ forms are the test forms of `O_{p,ϑ}` (1.3 (c)), and the line of the lift is `�
 `ϑ`, with `A_p` the positive constant of 8.2, given there in closed form and independent of `ϑ`; and by 8.2 (b) the
 numbers `A_p·L^{𝒞∪Q(ϑ)}(z, (νϑ)⁻¹)` are nonzero algebraic numbers. So the partial L-values `L^{𝒞∪Q(ϑ)}(z, (νϑ)⁻¹)`,
 `ϑ` tame, are algebraic multiples of the one number `A_p⁻¹`: the form that Shimura's algebraicity of critical values
-takes along finite-order twists, with `A_p⁻¹` in the place of a period. `A_p` is not compared with the period of
-AutomorphicPadicLFunctionsPartII §5.8 (Katz–Shimura algebraicity for totally imaginary extensions), and the ratios
-`ratio(p, ϑ, s)` do not involve it.
+takes along finite-order twists, with `A_p⁻¹` in the place of a period. By 8.2 (c), `A_p⁻¹` is the period `P_p` of
+AutomorphicPadicLFunctionsPartII §5.8 (Katz–Shimura algebraicity for totally imaginary extensions) times a nonzero
+algebraic number, so `L^alg(p, ϑ)` is the algebraic part of the literature times a nonzero algebraic number
+independent of `ϑ`; the ratios `ratio(p, ϑ, s)` involve neither.
 
 *Needs:* 1.3, 2.1, 2.2, 2.3; DeterminantsOfThetaLiftChains §1.1; DivisibilityOfThetaDerivatives §1.6, §4.2, §4.6;
 ThetaLiftChainsAndTheSeesawIdentity §2.10; OneSidedPrimeSumBoundsAndAdmissibleData §3.4.
@@ -1849,7 +1853,8 @@ states how they are related. The denominator of a projection (1.4) is compared i
 subspace in the lattice of the forms integral at a prime, which, for the eigenspace of an augmentation of a
 commutative algebra of integral endomorphisms whose complex span is stable under adjoints, is the congruence module of
 that augmentation, PadicFamilies §1.7 (The congruence module of an augmentation). The algebraic part of a pair (2.5)
-is compared in 8.2 with the partial Hecke L-value of the twisted character. Two further comparisons are stated in
+is compared in 8.2 with the partial Hecke L-value of the twisted character, and with the algebraic part that the
+literature forms with CM periods. Two further comparisons are stated in
 other places: the norm identity 2.3 (b) is a rank-one case of the Rallis inner product formula, and the formula for
 sharp data on which it rests is compared with that formula in SiegelWeilAndRallisFormulasOnUnitaryGroups §7.2 (d), (e)
 (paragraph *In standard terms* of 2.3); the class-sum inner product of algebraic forms is a positive multiple of the
@@ -1966,8 +1971,8 @@ AdelicUnitaryGroupsAndAlgebraicModularForms §3.9 (c), §4.4 (b), §6.3 (a), §6
 *Origin:* this roadmap's own formulation: the algebraic part of 2.5 as the partial Hecke L-value of the twisted
 character times a constant independent of the twist, in closed form, and the algebraicity of the products of these
 L-values with that constant, the form that Shimura's algebraicity of critical values of Hecke L-functions of CM
-fields, named in the origin of 2.5, takes along finite-order twists. [ShortProof] proves 2.3, 2.5 and 6.1 and states
-no such comparison.
+fields, named in the origin of 2.5, takes along finite-order twists; and the comparison of that constant with the
+period of the Katz–Shimura algebraicity theorem. [ShortProof] proves 2.3, 2.5 and 6.1 and states no such comparison.
 
 *Proof route:* (a) The lift data `X` of `(p, ϑ)` (2.5 (a)) have `#n = 2z`, the chosen places `𝒞`, the twist places
 `Q(ϑ)`, the row lengths `c(τ) − z` and the character `νϑ`, so 2.3 (b) with `k = z` gives
@@ -1984,7 +1989,11 @@ transcendence degree as `ℂ`. So every `c_a` is algebraic. A tame character has
 `Q(ϑ)`, so it is trivial on an open subgroup of the compact group `[U(1)]`, which has finite index, and its values are
 roots of unity. Hence `n_L·L^alg(p, ϑ)` is algebraic, and it is positive by 2.5 (b). At `ϑ = 1` it is integral at
 every `ι` (6.1 (c)); every embedding of a number field into `ℚ̄_ℓ` extends to an isomorphism `ℂ ≃ ℚ̄_ℓ`, so it is an
-algebraic integer. By 2.5 (b) the ratio is the quotient of the values at `ϑ` and at `1`.
+algebraic integer. By 2.5 (b) the ratio is the quotient of the values at `ϑ` and at `1`. (c) At `ϑ = 1`, (b) gives
+`A_p·L^{𝒞}(z, ν⁻¹) ∈ ℚ̄^×`. The value `L^{𝒞}(z, ν⁻¹)` is `L_𝔣(χ_p, 0)`, `𝔣` the conductor of `χ_p`, times the factors
+`1 − χ_p(w)` at the places `w ∤ 𝔣` of `𝒞` and their conjugates, which are algebraic, and it is not `0` (2.5 (b)); so
+AutomorphicPadicLFunctionsPartII §5.8 makes `L^{𝒞}(z, ν⁻¹)/P_p` a nonzero algebraic number, and `A_p·P_p` is the
+quotient of the two. The identity is (a) divided by `P_p`.
 
 Let `D` be the data and `p = (ν, z)` a critical pair with `z ≥ 2`, `ν` of weight `−c`, with the notation of 2.5
 (`j = Σ_τ (c(τ) − z)`, `v₀`, `t₀`, `n_L`). The weight representation `ρ_{O_{p,ϑ}}` has the single row `c(τ) − z` at
@@ -1997,13 +2006,24 @@ number. Prove:
 (b) For every tame character `ϑ`, `A_p·L^{𝒞∪Q(ϑ)}(z, (νϑ)⁻¹)` is a nonzero algebraic number, and an algebraic integer
 for `ϑ = 1`; hence `ratio(p, ϑ, +1)` (DeterminantsOfThetaLiftChains §1.1) is a nonzero algebraic number.
 
-The constant `A_p` is not compared here with the period by which the literature forms the algebraic part of a critical
-Hecke L-value, a power of `2πi` times a product of CM periods (AutomorphicPadicLFunctionsPartII §5.8 (Katz–Shimura
-algebraicity for totally imaginary extensions)): whether `A_p` times such a period is algebraic is not stated. The
-ratios `ratio(p, ϑ, s)` do not involve `A_p`.
+(c) Let `χ_p = ν̃⁻¹·N^{−z}`, `N` the absolute norm, the algebraic Hecke character of `E` whose L-function at `s = 0` is
+that of `ν̃⁻¹` at `z`. Its ideal exponent in the sense of AutomorphicPadicLFunctionsPartII §0.1 (`χ_p((λ)) = λ^{β−α}`
+for `λ ≡ 1` modulo the conductor `𝔣`) is `−(c(τ) + z)` and `c(τ) − z` at the two embeddings above each `τ`; as
+`2 ≤ z ≤ c(τ)`, it is a critical type there, with `α = c + z` on the CM type `Σ` of the embeddings that carry
+`−(c(τ) + z)` and `β = c − z` on the complement, so that §5.8 there applies with `E` in the place of both its fields
+`L` and `K`. Let `P_p = Ω₀^{α+β̄}/(2πi)^{|β|}` be the period of §5.8 for `Σ`, for any choice of its period data, so
+that `L_𝔣(χ_p, 0)/P_p` is algebraic. Prove: `A_p·P_p` is a nonzero algebraic number, and
+`n_L·L^alg(p, ϑ) = (A_p·P_p)·L^{𝒞∪Q(ϑ)}(z, (νϑ)⁻¹)/P_p` for every tame character `ϑ`.
 
-*Needs:* 2.3, 2.5, 6.1; DeterminantsOfThetaLiftChains, Conventions (tame characters, `Nm Q(ϑ)`), §1.1 (the ratio of a
-pair).
+So the route's algebraic part and the algebraic part that the literature forms with CM periods differ by the nonzero
+algebraic number `A_p·P_p/n_L`, which does not depend on `ϑ`. They give the same ratios `ratio(p, ϑ, s)`, which involve
+neither `A_p` nor `P_p`, and the same algebraicity statements. They are not interchangeable for integrality: the
+valuations of `A_p·P_p` are not determined, so the integrality at every prime of `n_L·L^alg(p, 1)` in (b), which comes
+from 6.1 (c), is a property of the route's normalisation and is not asserted for `L^{𝒞}(z, ν⁻¹)/P_p`.
+
+*Needs:* 2.3, 2.5, 6.1; DeterminantsOfThetaLiftChains, Conventions (tame characters, `Nm Q(ϑ)`), §1.1 (critical pairs,
+the ratio of a pair); AutomorphicPadicLFunctionsPartII §0.1 (Lifted CM types and critical coefficient indices), §5.8
+(Katz–Shimura algebraicity for totally imaginary extensions).
 
 ## Downstream consumers
 
@@ -2029,7 +2049,7 @@ pair).
 - The vanishing of the periods of false lifts (Layer 5).
 - The comparison operator and the cost of one lift (Layer 7).
 - The comparison of the denominator of a projection with the congruence module, and of the algebraic part with the
-  partial Hecke L-value (Layer 8).
+  partial Hecke L-value and with the algebraic part formed with CM periods (Layer 8).
 
 ### Not owned here
 
@@ -2093,9 +2113,11 @@ forms with `p`-adic coefficients and their lattice).
 
 PadicFamilies §1.7 (The congruence module of an augmentation), for 8.1 (d) and the reading of 1.4; PadicFamilies §1.8
 (The congruence ideal of an augmentation), named in 1.4 for what a congruence ideal is.
-AutomorphicPadicLFunctionsPartII §5.8 (Katz–Shimura algebraicity for totally imaginary extensions) and §8.5 (Critical
-Hecke-value interpolation over totally imaginary fields), named in 2.5, 6.1 and 8.2 for what the algebraic part of a
-critical Hecke L-value and a `p`-adic measure are in the literature; no statement of this roadmap rests on them.
+AutomorphicPadicLFunctionsPartII §0.1 (Lifted CM types and critical coefficient indices) and §5.8 (Katz–Shimura
+algebraicity for totally imaginary extensions), for 8.2 (c), the comparison of the algebraic part of 2.5 with the
+algebraic part of a critical Hecke L-value in the literature; and §8.5 (Critical Hecke-value interpolation over
+totally imaginary fields), named in 6.1 for what a `p`-adic measure is in the literature. No statement of Layers 1 to 7
+rests on them.
 
 ## References
 
