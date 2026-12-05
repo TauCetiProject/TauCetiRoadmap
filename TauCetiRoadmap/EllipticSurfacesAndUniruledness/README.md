@@ -38,11 +38,11 @@ Hodge line and the regular minimal Jacobian fibration; its Castelnuovo–Zariski
 criterion is used in Layer 1. K3SurfacesAndSymplecticBoundedness supplies the comparison of a
 genus-one fibration with its Jacobian, including χ(O_X) = χ(O_J). SchemeAndStackFoundations
 supplies coherent cohomology, Serre duality, Riemann–Roch on curves and surfaces, Noether's
-formula and the reflexive extension theorem. The GenusOneCurvesAndJacobians roadmap computes the
-j-invariant of a genus-one fibration given by a binary quartic, which is the input to the second
-headline in its main application. In the other direction, Layer 1 supplies the birational
-invariance of two-forms and their vanishing on ruled surfaces that
-K3SurfacesAndSymplecticBoundedness names as an input.
+formula and the reflexive extension theorem. The GenusOneCurvesAndJacobians roadmap (open PR
+https://github.com/TauCetiProject/TauCetiRoadmap/pull/3790) computes the j-invariant of a genus-one
+fibration given by a binary quartic, which is the input to the second headline in its main
+application. In the other direction, Layer 1 supplies the birational invariance of two-forms and
+their vanishing on ruled surfaces that K3SurfacesAndSymplecticBoundedness names as an input.
 
 Layer 0 defines the invariants and computes them on products of curves. Layer 1 pulls forms back
 along rational maps and proves birational invariance. Layer 2 defines uniruledness and proves the
@@ -474,8 +474,9 @@ shows: if moreover the spread-out map Φ can be chosen separable, φ is constant
 - If x lies over a closed point instead of the generic point, the conclusion fails on surfaces
   with p_g > 0 containing a rational curve, for instance a quartic K3 surface containing a line.
 
-*Needs:* §§2.1–2.3; SchemeAndStackFoundations §0.9 (limits and spreading out), §4.13 (Bertini for
-the choice of T′); Tau Ceti `projectiveLine`.
+*Needs:* §§2.1–2.3; SchemeAndStackFoundations §0.9 (limits and spreading out), §0.9b (extension in
+open PR 3798: density of images of a family of curves, `dense_iUnion_image_fiber`), §4.13 (Bertini
+for the choice of T′); Tau Ceti `projectiveLine`.
 
 ### Examples
 
@@ -485,7 +486,7 @@ point is constant.
 
 ### Dependencies
 
-Layers 0–1; SchemeAndStackFoundations §§0.9, 4.13; AlgebraicCurves Layer 12.
+Layers 0–1; SchemeAndStackFoundations §§0.9, 0.9b (open PR 3798), 4.13; AlgebraicCurves Layer 12.
 
 ## Layer 3: Jacobian elliptic surfaces (char k ∉ {2, 3})
 
@@ -728,10 +729,10 @@ Combine §3.7 (deg j ≤ 12 χ(O_X) and p_g(X) ≥ χ(O_X) − 1) with Layers 1�
 
 The main application takes X to be the smooth relatively minimal model of a genus-one curve
 z² = g(x) over k(t), with g a binary quartic over k(t); the GenusOneCurvesAndJacobians roadmap
-supplies its Jacobian as an explicit Weierstrass curve in terms of the invariants I and J of g and
-computes the functional j-invariant and its degree, and this theorem converts a degree above 24
-into p_g ≥ 2 and non-uniruledness. The interface is the element j ∈ k(t) and
-`ratFuncMapDegree k j`; no other data of the sibling construction are used here.
+(open PR 3790, §§2.5, 5.2–5.6, 6.3) supplies its Jacobian as an explicit Weierstrass curve in terms
+of the invariants I and J of g and computes the functional j-invariant and its degree, and this
+theorem converts a degree above 24 into p_g ≥ 2 and non-uniruledness. The interface is the element
+j ∈ k(t) and `ratFuncMapDegree k j`; no other data of that construction are used here.
 
 **Checks.**
 
@@ -743,8 +744,8 @@ into p_g ≥ 2 and non-uniruledness. The interface is the element j ∈ k(t) and
 - An isotrivial fibration (deg j = 0) gives no information: E × P¹ (p_g = 0) and
   y² = x³ + (t¹² − 1) (p_g = 1) are both isotrivial.
 
-*Needs:* §§1.2, 2.3, 2.4, 3.6, 3.7; GenusOneCurvesAndJacobians (j-invariant of a binary-quartic
-genus-one fibration and its degree).
+*Needs:* §§1.2, 2.3, 2.4, 3.6, 3.7; GenusOneCurvesAndJacobians (open PR 3790) §§5.2–5.6 and 6.3
+(j-invariant of a binary-quartic genus-one fibration and its degree).
 
 ### 4.2 Rational, K3 and properly elliptic Jacobian surfaces over P¹
 
@@ -777,7 +778,7 @@ zero, a morphism P¹_K → X sending a K-point to a point over the generic point
 ### Dependencies
 
 Layers 1–3; K3Surfaces §0.1; NeronModelsAndSemistableAbelianVarietiesPartII §6.1;
-GenusOneCurvesAndJacobians.
+GenusOneCurvesAndJacobians (open PR 3790) §§5.2–5.6, 6.3.
 
 ## Downstream consumers
 
@@ -786,8 +787,15 @@ GenusOneCurvesAndJacobians.
   ruled surfaces, supplied by §§1.2–1.3.
 - HilbertModularSurfaces §5.1 uses birational invariance of the plurigenera over ℂ; §1.2 supplies it
   over every algebraically closed field.
-- GenusOneCurvesAndJacobians consumers of the binary-quartic j-map use §4.1 to conclude
+- The GenusOneCurvesAndJacobians roadmap (open PR
+  https://github.com/TauCetiProject/TauCetiRoadmap/pull/3790), Layer 6, consumes Conventions 9 and
+  10 (Weierstrass data, minimality, `ratFuncMapDegree` and the functional j-invariant), §3.2
+  (`HasWeightAtMost`, reduction to short form), §3.3 (the Weierstrass model), §3.4 (χ(O_S) = d) and
+  §3.7 (fibrations without a section). Applications of its quartic j-maps use §4.1 here to conclude
   non-uniruledness.
+- SchemeAndStackFoundations §0.9b (extension in open PR
+  https://github.com/TauCetiProject/TauCetiRoadmap/pull/3798) states the density step of the
+  spread-out family of rational curves of §2.4 here.
 
 ## Scope and ownership
 
@@ -812,7 +820,9 @@ NeronModelsAndSemistableAbelianVarietiesPartII's (§§2.1, 2.3, 2.5, 4.0–4.2, 
 comparison of a genus-one fibration with its Jacobian is K3SurfacesAndSymplecticBoundedness §6.0b.
 Intersection theory, adjunction, surface Riemann–Roch and Noether's formula are
 SchemeAndStackFoundations §§5.9–5.10. Tate's algorithm and the reduction symbols are EllipticCurves
-Layer 4. The binary-quartic Jacobian and its j-map are GenusOneCurvesAndJacobians'.
+Layer 4. The binary-quartic Jacobian, Weil's theorem, the j-invariant of E_{I,J} and the degree of
+the j-map of a quartic family are the GenusOneCurvesAndJacobians roadmap's (open PR 3790), which in
+turn consumes the Weierstrass data on P¹, minimality, χ = d and the discriminant count owned here.
 
 **Not owned here.** The Enriques–Kodaira classification, the Kodaira dimension, minimal models and
 Castelnuovo's contractibility criterion (over ℂ these are HilbertModularSurfaces §§5.1–5.2);
@@ -873,11 +883,13 @@ its Jacobian, in every characteristic; the section–fibre Gram matrix [[−χ, 
 ### From SchemeAndStackFoundations
 
 §0.6, `reflexive_extension_of_depth` (sections of a locally free sheaf extend across a closed
-subset of depth at least two). §0.9, limits and spreading out. §2.2, the Leray spectral sequence.
-§2.6, finiteness and vanishing of quasi-coherent cohomology on proper schemes. §2.20,
-`relativeDualizingModule`, `relativeDualizingModule_smooth` and `cm_serre_duality`. §3.3, degrees and
-Riemann–Roch on curves. §4.13, Bertini. §§5.9–5.10, the surface pairing, adjunction, surface
-Riemann–Roch and Noether's formula 12χ(O_S) = K² + deg c₂(T_S).
+subset of depth at least two). §0.9, limits and spreading out. §0.9b (extension in open PR
+https://github.com/TauCetiProject/TauCetiRoadmap/pull/3798), `dense_iUnion_image_fiber` and
+`dense_iUnion_curves`. §2.2, the Leray spectral sequence. §2.6, finiteness and vanishing of
+quasi-coherent cohomology on proper schemes. §2.20, `relativeDualizingModule`,
+`relativeDualizingModule_smooth` and `cm_serre_duality`. §3.3, degrees and Riemann–Roch on curves.
+§4.13, Bertini. §§5.9–5.10, the surface pairing, adjunction, surface Riemann–Roch and Noether's
+formula 12χ(O_S) = K² + deg c₂(T_S).
 
 ### From EllipticCurves
 
@@ -904,10 +916,12 @@ projective bundles in the quotient convention.
 
 ### From GenusOneCurvesAndJacobians
 
-The functional j-invariant j ∈ k(t) of the genus-one fibration attached to a binary quartic over
-k(t), computed from its invariants I and J through the Jacobian of the generic fibre, and its degree.
-That roadmap is written in parallel with this one; §4.1 uses only the element j and its
-`ratFuncMapDegree`.
+Open PR https://github.com/TauCetiProject/TauCetiRoadmap/pull/3790. §0.1 (the j-invariant 256I³/Δ of
+E_{I,J}), §2.5 (Weil's theorem: E_{I,J} is the Jacobian of z² = g), §§5.2–5.6 (the j-map j_g ∈ k(t)
+of a quartic family over k[t], the degree formula for `ratFuncMapDegree j_g`, its certificates and
+specialization) and §6.3 (the Jacobian fibration of the genus-one fibration of g is the Jacobian
+elliptic surface of §3.3 here, with functional j-invariant j_g). §4.1 uses only the element j_g and
+its `ratFuncMapDegree`.
 
 ## References
 
