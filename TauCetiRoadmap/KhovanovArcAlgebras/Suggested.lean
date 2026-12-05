@@ -1,38 +1,38 @@
-module
-
-public import Mathlib.Algebra.Category.ModuleCat.Abelian
-public import Mathlib.Algebra.Algebra.Basic
-public import Mathlib.Algebra.DualNumber
-public import Mathlib.Combinatorics.Enumerative.Catalan.Basic
-public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-public import Mathlib.Data.ZMod.Defs
-public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import TauCeti.Combinatorics.PlanarMatching.DyckWord
-public import TauCeti.RingTheory.CyclicCohomology.Normalized.Chains
+import Mathlib
+import TauCeti.Combinatorics.PlanarMatching.Basic
+import TauCeti.RingTheory.CyclicCohomology.Normalized.Chains
 
 /-!
-# Khovanov's arc algebras: suggested statements
+# Khovanov's arc algebras: target signatures
 
-**This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`.
-The statements here suggest Lean forms for particular milestones, so that contributors and
-reviewers converge on names and signatures; discharging all of them finishes neither a layer nor
-the roadmap.
+The roadmap is `README.md`; this file is not the roadmap. It states, against the pinned Mathlib and
+Tau Ceti, the headline theorems of the roadmap that are statable there, each with `sorry`, with the
+definitions they need:
 
-Stated below:
+* the circle-count calculus of crossingless matchings (README §§1.1–1.2): `c(a,a) = n`, the bound
+  `c(a,b) ≤ n` with equality exactly for `a = b`, the triangle inequality, the parity rule and a
+  parity function, for the circle graph and circle count defined here;
+* the homology of Tau Ceti's normalized Hochschild complex of the dual numbers over a field
+  (README §6.3), in characteristic other than `2` and in characteristic `2`.
 
-* the circle graph and circle count `c(a,b)` of two crossingless matchings (README §1.1), with
-  the circle-count calculus of §1.2 (symmetry, `c(a,a) = n`, the characterization of equality,
-  the triangle inequality, the parity rule and the parity function);
-* the rank `∑_{a,b} 2^{c(a,b)}` of Khovanov's arc algebra over any commutative ring, with its
-  values for `n ≤ 4` (README §2.3, Checks);
-* the Hochschild homology ranks of the dual numbers (README §6.3), stated for Tau Ceti's
-  normalized Hochschild complex, in characteristic other than `2` and in characteristic `2`.
+Not statable at the pins:
 
-The arc algebra itself, the Brundan–Stroppel algebras, the tangle bimodules and the foam
-comparisons need the carriers that Layers 2–7 construct, and are not stated here.
+* the theorems on Khovanov's arc algebra `Hⁿ(A)` (README Layer 2: grading, symmetric form, graded
+  projectives, infinite global dimension, the presentation of the centre): the pins have circle
+  tensors but no algebra structure on `⨁_{a,b} 1_b Hⁿ 1_a`, whose multiplication is constructed in
+  Layer 2;
+* the theorems on the Brundan–Stroppel algebras `K_Λ` and `H_Λ` (Layers 3–4: cellular bases,
+  quasi-heredity, `C = D Dᵀ`, the double centralizer property, Koszulity): the pins have no carrier
+  for `K_Λ` and no notion of quasi-hereditary algebra;
+* Khovanov's tangle bimodules and tangle invariant (Layer 5): they are bimodules over the arc
+  algebras;
+* the bigraded Hochschild homology and cohomology of `k[X]/(X²)` over an arbitrary commutative
+  ring, and the arc-algebra computations in low internal degree (Layer 6): Tau Ceti's
+  `normalizedHochschildChains` carries no internal grading, so `HH_{n,q}` has no carrier, and the
+  arc algebras are missing as above;
+* the comparisons with foams (Layer 7): the pins have neither the Bar-Natan and gl(2) foam
+  categories nor the arc algebra.
 -/
-
-@[expose] public section
 
 namespace TauCetiRoadmap.KhovanovArcAlgebras
 
@@ -48,18 +48,15 @@ def circleGraph {n : ℕ} (a b : PlanarMatching (2 * n)) : SimpleGraph (Fin (2 *
 noncomputable def circleCount {n : ℕ} (a b : PlanarMatching (2 * n)) : ℕ :=
   Nat.card (circleGraph a b).ConnectedComponent
 
-theorem circleCount_comm {n : ℕ} (a b : PlanarMatching (2 * n)) :
-    circleCount a b = circleCount b a := by
-  sorry
-
 /-- `W(a)a` has `n` circles, one for each arc of `a` (README §1.1). -/
 theorem circleCount_self {n : ℕ} (a : PlanarMatching (2 * n)) : circleCount a a = n := by
   sorry
 
-/-- `c(a,b) ≤ n`, with equality exactly when `a = b` (README §1.1). -/
+/-- `c(a,b) ≤ n`: every circle passes through at least two of the `2n` points (README §1.1). -/
 theorem circleCount_le {n : ℕ} (a b : PlanarMatching (2 * n)) : circleCount a b ≤ n := by
   sorry
 
+/-- `c(a,b) = n` exactly when `a = b` (README §1.1). -/
 theorem circleCount_eq_iff {n : ℕ} (a b : PlanarMatching (2 * n)) :
     circleCount a b = n ↔ a = b := by
   sorry
@@ -83,22 +80,6 @@ theorem exists_parity (n : ℕ) :
       ((n : ZMod 2) - (circleCount a b : ZMod 2)) = p a + p b := by
   sorry
 
-/-- The rank over any commutative ring of Khovanov's arc algebra `Hⁿ`, which is free on the
-labellings by `1` and `X` of the circles of the diagrams `W(b)a` (README §2.3). -/
-noncomputable def arcAlgebraRank (n : ℕ) : ℕ :=
-  ∑ᶠ (a : PlanarMatching (2 * n)) (b : PlanarMatching (2 * n)), 2 ^ circleCount a b
-
-/-- The Checks of README §2.3. -/
-theorem arcAlgebraRank_values :
-    arcAlgebraRank 0 = 1 ∧ arcAlgebraRank 1 = 2 ∧ arcAlgebraRank 2 = 12 ∧
-      arcAlgebraRank 3 = 104 ∧ arcAlgebraRank 4 = 1092 := by
-  sorry
-
-/-- The degree-zero part of `Hⁿ` is spanned by the idempotents `1_a`, so its rank is the number
-of crossingless matchings (README §2.4). This is Tau Ceti's Catalan count. -/
-theorem card_planarMatching (n : ℕ) : Nat.card (PlanarMatching (2 * n)) = catalan n :=
-  PlanarMatching.card_planarMatching n
-
 /-- At the pinned Mathlib, the `K`-module structure of `DualNumber K` found by instance search is
 `TrivSqZeroExt`'s componentwise one, which is not reducibly equal to `Algebra.toModule`, so the
 scalar-tower instances needed by `TauCeti.normalizedHochschildChains.chainComplex` are not found
@@ -106,6 +87,8 @@ automatically. They are supplied here from the algebra structure. -/
 instance (K : Type*) [Field K] : IsScalarTower K (DualNumber K) (DualNumber K) :=
   @IsScalarTower.right K (DualNumber K) _ _ _
 
+/-- The commuting-scalars instance of `DualNumber K` over `K`, from its algebra structure, for the
+same reason as the scalar-tower instance above. -/
 instance (K : Type*) [Field K] : SMulCommClass K (DualNumber K) (DualNumber K) :=
   @Algebra.to_smulCommClass K (DualNumber K) _ _ _
 
@@ -129,5 +112,3 @@ theorem finrank_homology_normalizedHochschildChains_dualNumber_of_ringChar_eq_tw
   sorry
 
 end TauCetiRoadmap.KhovanovArcAlgebras
-
-end
