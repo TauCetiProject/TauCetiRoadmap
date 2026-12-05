@@ -156,8 +156,8 @@ Define `PreGraphOfGroups.π₁Tree 𝔸 T` for every set `T` of darts as the quo
 `Monoid.Coprod (Monoid.CoprodI 𝔸.vertexGroup) (FreeGroup Γ.E)` by the normal closure of the
 relators of `TauCeti.GraphOfGroups.π₁TreeRels`, with `π₁Tree.of T v : A_v →* π₁Tree 𝔸 T` and
 `π₁Tree.edge T e`. Prove the API that Tau Ceti proves for `TauCeti.GraphOfGroups.π₁Tree`, with the
-same names and statements: `mk_surjective`, `edge_mul_of_ω_mul_edge_inv`, `edge_rev`,
-`edge_eq_one_of_mem`, `hom_ext`, `lift` with `lift_of` and `lift_edge`, and `homEquiv`
+same names and statements: `mk_surjective`, `mk_eq_one_of_mem`, `edge_mul_of_ω_mul_edge_inv`, `edge_rev`,
+`edge_eq_one`, `hom_ext`, `lift` with `lift_of` and `lift_edge`, and `homEquiv`
 (homomorphisms `π₁Tree 𝔸 T →* H` are the families `(φ_v, h_e)` with `h_e = 1` on `T`,
 `h_{rev e} = h_e⁻¹` and `h_e φ(ω_e c) h_e⁻¹ = φ(α_e c)`). Add functoriality
 `π₁Tree.map (F : 𝔸.Hom 𝔹) T`, with `map_id`, `map_comp`, `map_of`, `map_edge`, and the
