@@ -917,8 +917,6 @@ Paths are under `TauCeti/`.
 
 ### From TauCetiRoadmap.QuantumGroupsAtRootsOfUnity
 
-This roadmap is not yet merged; the locators refer to its README.
-
 - 1.1 `Rep_q(G)` for every field, every `q ∈ kˣ` and every root datum, pivotal for `g = K_(−2ρ)`;
   1.3–1.5 Weyl and dual Weyl modules, `Hom(Δ(λ), ∇(μ))` and `Ext¹` vanishing; 1.7 change of root
   datum.
