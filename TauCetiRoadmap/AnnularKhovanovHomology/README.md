@@ -1,4 +1,4 @@
-# Roadmap: annular Khovanov homology and links in thickened surfaces and in `S¹ × S²`
+# Roadmap: annular Khovanov and gl(N) homology, and links in thickened surfaces and in `S¹ × S²`
 
 **Summary.** A link in the thickened annulus `A × I` is a link in `S³` together with an unknotted
 axis disjoint from it; its diagrams are link diagrams in the plane with a puncture. Smoothing the
@@ -9,10 +9,12 @@ annular degree `0`. Every merge and split map of the Khovanov complex keeps or l
 annular degree, never raises it. Keeping only the part of the differential that preserves the
 annular degree gives the *annular (sutured) Khovanov complex* of Asaeda–Przytycki–Sikora and
 Roberts, and its homology `AKh^{h,q,k}(L)` is triply graded. This roadmap constructs this theory
-with coefficients in every commutative ring, and three of its relatives: the theory of links in
-thickened surfaces of Asaeda–Przytycki–Sikora, the categorical traces through which the annular
-theory is a trace of Bar-Natan's tangle theory, and Rozansky's and Willis's Khovanov homology of
-links in `S¹ × S²` and `#^r(S¹ × S²)`.
+with coefficients in every commutative ring, and four of its relatives: the annular gl(N) homology
+of Queffelec–Rose for every `N`, with its `sl_N` action, of which the annular Khovanov theory is
+the case `N = 2`; the theory of links in thickened surfaces of Asaeda–Przytycki–Sikora; the
+categorical traces through which every annular theory here is a horizontal trace of a foam
+2-category; and Rozansky's and Willis's Khovanov homology of links in `S¹ × S²` and
+`#^r(S¹ × S²)`.
 
 The headline theorems are these.
 
@@ -32,10 +34,20 @@ The headline theorems are these.
   preserves the cochain degree and `q − k`. Rotating Temperley–Lieb diagrams around the core
   gives annular cobordisms between concentric circles, and their maps on `V^{⊗n}` are the
   Temperley–Lieb evaluation representation at loop value `2`; over a field of characteristic zero
-  their image is exactly the commutant of `sl₂`.
+  their image is exactly the commutant of `sl₂`. Over a field of characteristic zero this action
+  is the case `N = 2` of the `sl_N` action below.
+- *Annular gl(N) homology* (Queffelec–Rose, Queffelec–Rose–Sartori). For every `N ≥ 1`, the annular
+  foam category is the horizontal trace `hTr(NFoam, id)` of the gl(N) foam 2-category, and the
+  annular closure of a colored tangle complex is its trace class, invariant under annular moves.
+  Over a field of characteristic zero every complex over it is homotopy equivalent to one of
+  concentric labelled circles, the vertical trace; sending an `a`-labelled circle to `Λᵃ𝕜ᴺ` gives
+  annular gl(N) homology `AKhR_N`, an invariant of colored annular links carrying an action of
+  `sl_N`, whose Euler characteristic is the class in the `sl_N` skein module of the annulus and
+  which has a spectral sequence to colored gl(N) homology. At `N = 2` and label `1` it is
+  `AKh`, `sl₂`-equivariantly.
 - *Traces.* The annular Bar-Natan category is the horizontal trace of Bar-Natan's 2-category of
-  flat tangles and cobordisms; the annular closure of a tangle complex is its trace class, and
-  annular homology is the evaluation of that class. The `q`-twisted trace of
+  flat tangles and cobordisms, the rank-two case of the annular foam category; the annular closure
+  of a tangle complex is its trace class, and annular homology is the evaluation of that class. The `q`-twisted trace of
   Beliakova–Putyra–Wehrli gives a quantum annular invariant specializing to it at `q = 1`. Over
   `𝔽₂`, the Hochschild homology of the Khovanov–Seidel complex of a braid `σ ∈ B_(m+1)`, over the
   Khovanov–Seidel algebra on `m + 1` vertices, is the next-to-top annular summand
@@ -68,15 +80,21 @@ The headline theorems are these.
 [KhovanovHomology](../KhovanovHomology/README.md) supplies the Khovanov complex, the local planar
 calculus and open models, the formal surface category, Reidemeister invariance and the plane
 geometry; this roadmap is its annular refinement, and every annular statement specializes to it
-by forgetting the puncture. [Foams](../Foams/README.md) supplies the Bar-Natan monoidal
-2-categories and their planar operations, whose horizontal trace is the annular Bar-Natan category.
+by forgetting the puncture. [Foams](../Foams/README.md) supplies the gl(N) foam and Bar-Natan
+monoidal 2-categories and their planar operations, whose horizontal traces are the annular foam
+categories and the annular Bar-Natan category.
 [TemperleyLieb](../TemperleyLieb/README.md) and the affine layer of
 [TemperleyLiebOperatorAlgebras](../TemperleyLiebOperatorAlgebras/README.md) supply the
 Temperley–Lieb evaluation representation and the affine diagrams that the essential-circle
 calculus realizes. The KhovanovArcAlgebras roadmap supplies the arc algebras `Hⁿ`, the tangle
 bimodules and their Hochschild homology, consumed in the `S¹ × S²` layer and in the derived trace.
 The GlNLinkHomologyFunctoriality roadmap supplies the tangle diagrams with labelled components on
-which the annular closure is defined, and the KnottedSurfaceMovies roadmap diagrams on surfaces,
+which the annular closure is defined, complexes over the foam disk categories, the comparison of
+Bar-Natan and gl(2) foams and the view from behind; the EquivariantGlNLinkHomology roadmap supplies
+the colored tangle complexes and their Reidemeister equivalences at every rank; the
+TwoKacMoodyAlgebras roadmap supplies the foamation 2-functor of categorified skew Howe duality and
+the identification of vertical traces of categorified quantum groups with current algebras; and
+the KnottedSurfaceMovies roadmap diagrams on surfaces,
 the Reidemeister theorem in `F × I` and the movie theorem for cobordisms in `(F × I) × I`. The LocalizationOfDGCategories roadmap supplies the two-sided
 bar constructions from which the derived traces are built.
 
@@ -85,8 +103,9 @@ circles, nesting and moves. Layer 2 relates them to smooth links in a solid toru
 the annular filtration, the annular complex and its homology, and proves invariance, the spectral
 sequence, the Euler characteristic and the braid computations. Layer 4 constructs the `sl₂` action
 and the Schur–Weyl comparison. Layer 5 develops horizontal traces and their derived versions, the
-annular Bar-Natan category, the quantum annular invariant and the Hochschild comparison for
-Khovanov–Seidel complexes. Layer 6 treats links in thickened surfaces and records the movie
+annular Bar-Natan category, the quantum annular invariant, the Hochschild comparison for
+Khovanov–Seidel complexes, and, for every `N`, the annular foam category, annular gl(N) homology
+and its `sl_N` action, with the rank-two theory of Layers 3–4 and §5.3 as the case `N = 2`. Layer 6 treats links in thickened surfaces and records the movie
 presentation of cobordisms between them, and Layer 7 links in `S¹ × S²` and `#^r(S¹ × S²)`.
 
 ## How to read the build
@@ -96,7 +115,8 @@ KhovanovHomology §1.6. Layer 2 is the geometric comparison; Layer 3 needs it on
 statement about smooth links in §3.6. Layer 4 needs Layer 3 and TemperleyLieb. Layer 5 needs
 Layer 3, Foams Layers 3–4 and 7, and for its last section ZigzagPreprojective Layer 8; its §5.2
 needs only §5.1 for the general theory, LocalizationOfDGCategories Layer 6, and, for the
-comparison with arc algebras, Foams Layer 5 and KhovanovArcAlgebras Layers 6–7. Layer 6
+comparison with arc algebras, Foams Layer 5 and KhovanovArcAlgebras Layers 6–7; its §§5.7–5.8 need
+§§5.1 and 5.3, Foams §§4.1–4.2, EquivariantGlNLinkHomology Layers 2–3 and TwoKacMoodyAlgebras. Layer 6
 generalizes Layers 1–3 from the annulus to an arbitrary compact oriented surface; it is placed
 after them because its proofs reuse theirs. Its diagrams, Reidemeister theorem and movie theorem (§§6.1, 6.3,
 6.4) are those of the KnottedSurfaceMovies roadmap. Layer 7 needs Layers 1–3 and, for its Hochschild
@@ -139,8 +159,10 @@ description, the KhovanovArcAlgebras roadmap. Each subsection's *Needs:* line li
    commutative ring `R`, with the universe conventions of KhovanovHomology, Convention 5. Layer 4's
    Schur–Weyl comparison is over a field of characteristic zero; §5.5 is over a field; §5.6 is over
    `𝔽₂`, the coefficients of Auroux–Grigsby–Wehrli; the Hochschild description of §7.3 is over `ℚ`,
-   the coefficients of Rozansky; every other statement is over every commutative ring unless it
-   names a field.
+   the coefficients of Rozansky; the annular evaluation of §5.7 and all of §5.8 are over a field of
+   characteristic zero with every `eᵢ` sent to `0`, the coefficients of Queffelec–Rose and
+   Queffelec–Rose–Sartori; every other statement is over every commutative ring unless it names a
+   field.
 6. **Torus braids.** `Δ²_m` is the positive full twist on `m` strands, the braid word
    `(σ₁σ₂⋯σ_(m−1))^m` in Tau Ceti's `TauCeti.BraidWord m` (`fullTwist m`).
 7. **Names.** A backticked name without a library prefix is declared in `Suggested.lean`, in the
@@ -164,6 +186,13 @@ that `toPDCode T̂` is planar (`TauCeti.PDCode.IsPlanar`). Composition of balanc
 (stacking `T₂` on top of `T₁`) is the planar operation of Foams §7.2 with two inputs; tangles with a
 different number of endpoints on bottom and top are composed in the same way, and annular closure
 is only applied to balanced composites.
+
+A *colored* balanced tangle diagram of rank `N` is the same with labels in `{1, …, N}` (a colored
+tangle diagram of GlNLinkHomologyFunctoriality §2.1) whose top and bottom words of signed labels
+agree, so that the return arcs carry labels and orientations; its annular closure is built in the
+same way and carries the labels. The annular moves of §1.4 apply verbatim to colored closures, with
+the colored local moves of GlNLinkHomologyFunctoriality §3.1 in the square. Only §§5.7–5.8 use
+labels other than `1`.
 
 Construct, for every braid word `β : TauCeti.BraidWord m`, its tangle diagram (strands upward,
 crossing of the letter `(i, ε)` between positions `i` and `i + 1`, as in the module docstring of
@@ -560,6 +589,11 @@ dimensions are symmetric under `k ↦ −k` and unimodal in `k`. Prove that if a
 the diagram in `m` points (for an annular closure, `m` seam positions), the action factors through
 the image of `U(sl₂)` in `End(V^{⊗m})` (Grigsby–Licata–Wehrli, Proposition 2).
 
+Over a field of characteristic zero this action is the case `N = 2` of the `sl_N` action on annular
+gl(N) homology of §5.8, transported along the `sl₂`-equivariant isomorphism `AKhR₂ ≅ AKh` proved
+there. The construction here is integral, which the route of §5.8 is not, and §5.8 uses its edge
+computations for the comparison.
+
 *Needs:* §§3.4–3.5, 4.1; Mathlib `IsSl2Triple`, `IsSl2Triple.HasPrimitiveVectorWith`,
 `LieModule`.
 
@@ -876,8 +910,10 @@ closure of the flat tangle `X` with the assignment of Convention 4, and a morphi
 lower-triangular map of the annular cobordism it represents, as in §3.4. Prove that the relations of
 `hTr` are respected and that the composite of the diagonal functor with this evaluation, applied to
 `[⟦T⟧]`, is the annular complex of §3.3, compatibly with the equivalences of §3.5 and the `sl₂`
-action of §4.2 (Queffelec–Rose–Sartori, §§4–5, for the annular evaluation; Grigsby–Licata–Wehrli,
-Proposition 1).
+action of §4.2 (Queffelec–Rose, Lemma 4.1 and Proposition 4.4, for the annular evaluation of
+annular Khovanov homology through traces; Grigsby–Licata–Wehrli, Proposition 1). This is the case
+`N = 2`, label `1`, of the annular foam category and evaluation of §§5.7–5.8, by the comparison of
+§5.8.
 
 *Needs:* §§3.3–3.5, 4.2, 5.1; Foams §§4.2, 7.2–7.4; KhovanovHomology §§2.5–2.8, 3.6–3.7, 4.1–4.5.
 
@@ -944,13 +980,126 @@ Khovanov–Seidel action.
   commutators span the two arrows and the loop `(1|0|1)`, so `HH₀(A₁, A₁)` is spanned by the two
   idempotents, of rank `2`.
 
+### 5.7 Annular foam categories as horizontal traces
+
+Fix `N ≥ 1` and let `NFoam` be the gl(N) foam monoidal 2-category of Foams §4.1, over `Λ_N` and over
+every specialization `φ : Λ_N → R` (GlNLinkHomologyFunctoriality §0.3), regarded through its
+shifted additive envelopes (GlNLinkHomologyFunctoriality §1.1) as an `R`-linear bicategory whose
+objects are the boundary words of signed labels in `{1, …, N}`. Define the *annular gl(N) foam
+category* `AFoam_N := hTr(NFoam, id)` of §5.1. Its object `(b, W)` is drawn as the annular closure of
+the web `W : b → b`, and a morphism `(Z, φ)` as the annular foam that is `φ` in front and slides `Z`
+around the back of `A × [0, 1]` (Queffelec–Rose–Sartori, Proposition 4.2, for the limiting
+2-category with labels in `ℕ` and no relation `•ᴺ = 0`; Queffelec–Rose, §5, for `NFoam`). This
+picture is how morphisms are drawn, not a second category to be compared.
+
+*Trace classes.* A colored balanced tangle diagram `T` (§1.1) with bottom and top word `b` has the
+tangle complex `⟦T⟧` of EquivariantGlNLinkHomology §2.3, a bounded complex over the disk category of
+the profile `b b^#`; through the comparison of Foams §7.3 between disk categories and the monoidal
+2-category it is a bounded complex in `NFoam(b, b)`. Construct its trace class `[⟦T⟧]` in
+`CochainComplex AFoam_N` by §5.1, compatible with scalar change. Prove that annularly equivalent
+colored diagrams (§1.4, with the colored local moves of GlNLinkHomologyFunctoriality §3.1) have
+homotopy equivalent trace classes: moves in the square by the local equivalences of
+EquivariantGlNLinkHomology §3.1 and functoriality of `[−]`, conjugation by cyclicity
+(Queffelec–Rose–Sartori, Theorem 3.5, for closures of colored braids). At `N = 1` every crossing
+complex is the oriented smoothing (EquivariantGlNLinkHomology §2.2, Checks), so `[⟦T⟧]` is the closure
+of the crossingless web.
+
+*Annular evaluation.* Let `AFoam_N^∘` be the full subcategory of `AFoam_N` on the objects
+`(b, 1_b)`: concentric essential circles, labelled and oriented by the letters of `b`, a positive
+letter `+a` giving a counterclockwise `a`-labelled circle (§1.1, Checks). Prove that a downward
+`a`-labelled strand is isomorphic in `NFoam` to an upward `(N − a)`-labelled strand beside a downward
+`N`-labelled one, by the merge and split webs through them, so that every object of `AFoam_N^∘` is isomorphic to one whose negative
+letters are all `−N`. Over a field
+`𝕜` of characteristic zero with `φ(eᵢ) = 0` for all `i`, prove that every bounded complex over
+`AFoam_N` is homotopy equivalent to a bounded complex over `AFoam_N^∘`, so that the inclusion
+induces an equivalence of bounded homotopy categories (Queffelec–Rose, Proposition 5.1, with the
+decategorified algorithm of their Lemma 5.2; Queffelec–Rose–Sartori, Theorem 3.2, for a streamlined
+proof in the limiting category). Prove that `AFoam_N^∘` is the vertical trace of `NFoam`, embedded in the horizontal trace as the
+full subcategory on identity 1-morphisms (Queffelec–Rose–Sartori, §4.4), and that between words of
+positive letters its morphisms are generated under the tensor product of nested circles by the
+annular foams `Fᵣ`, `Eᵣ`, which move a `1`-labelled sheet with `r` dots from one circle to the
+adjacent one (Queffelec–Rose–Sartori, Theorems 3.2 and 3.6, proved in their §4.4 from the foamation 2-functor of
+their Theorem 4.1 and the Beliakova–Habiro–Lauda–Webster identification of the vertical trace of the
+categorified quantum group with the current algebra, their Theorem 4.3, both supplied by the
+TwoKacMoodyAlgebras roadmap); extend this to words whose negative letters are `−N` by tensoring
+with the downward `N`-labelled circles. Write `⟦T̂⟧_∘` for a complex over `AFoam_N^∘` homotopy equivalent
+to `[⟦T⟧]`; it is unique up to homotopy equivalence.
+
+*Needs:* §§1.1, 1.4, 5.1; Foams §§4.1, 7.3; GlNLinkHomologyFunctoriality §§0.3, 1.1–1.3, 3.1;
+EquivariantGlNLinkHomology §§2.2–2.3, 3.1; TwoKacMoodyAlgebras (foamation and the vertical trace).
+
+**Checks.**
+- At `N = 2` every annular web is isomorphic to a direct sum of shifted concentric circles, so
+  `AFoam_2^∘ → AFoam_2` is already an equivalence of additive categories (Queffelec–Rose,
+  Proposition 4.2). For `N ≥ 3` this is a conjecture (their Conjecture 5.4), and the annular
+  evaluation is only an equivalence of homotopy categories.
+- The closure of the identity web on the word `(+1)`, one essential `1`-labelled circle, has
+  endomorphisms in `AFoam_N^∘` the dotted annuli `1, x, …, x^(N−1)` at `φ(eᵢ) = 0`, of rank `N`: by
+  the vertical-trace description, the zeroth Hochschild homology of the commutative algebra
+  `End(1_(+1)) = 𝕜[x]/(xᴺ)`, which is the algebra itself.
+
+### 5.8 Annular gl(N) homology and its `sl_N` action
+
+Over a field `𝕜` of characteristic zero, construct the monoidal functor
+`Υ_N` from the full subcategory of `AFoam_N^∘` on words whose negative letters are all `−N`, which
+is equivalent to `AFoam_N^∘` by §5.7, to `grRep(sl_N)`, sending the circle of a letter `+a` to
+`Λᵃ𝕜ᴺ`, the circle of `−N` to the dual of `Λᴺ𝕜ᴺ` (the trivial module), the nesting to the tensor product, `F₀` and `E₀` to the split
+`Λᵏ ⊗ Λˡ → Λᵏ⁻¹ ⊗ 𝕜ᴺ ⊗ Λˡ → Λᵏ⁻¹ ⊗ Λˡ⁺¹` and its mirror, and `Fᵣ`, `Eᵣ` with `r ≥ 1` to `0`: the
+skew-symmetric functor `Υ^∧_(𝕜ᴺ, 0)` with `T = 0` (Queffelec–Rose–Sartori, Proposition 3.7 and
+Remark 3.8; Queffelec–Rose, Lemma 4.1 at `N = 2` and §5 in general, where it is skew Howe duality
+at the current-algebra parameter `t = 0`). Prove that it is well defined by the route of
+Queffelec–Rose–Sartori §4.4: `𝕜ᵐ ⊗ 𝒱` is a representation of the nonnegative current algebra for
+every `(𝒱, T)` (their Lemma 4.4). Define *annular gl(N) homology* `AKhR_N(T̂; 𝕜)` as the homology of
+`Υ_N(⟦T̂⟧_∘)` with the normalization shifts of EquivariantGlNLinkHomology §2.3, graded by cochain
+degree, quantum degree and `sl_N`-weight (Queffelec–Rose, Definition 5.5; Queffelec–Rose–Sartori,
+Theorem 3.9, third item, and §5.4). Prove:
+
+- it is an invariant of colored annular links, and carries an action of `sl_N` by maps preserving
+  cochain and quantum degree, for which the third grading is the weight grading (Queffelec–Rose,
+  Corollary 5.7, generalizing Grigsby–Licata–Wehrli): the chain modules are `sl_N`-modules and the
+  differentials are intertwiners;
+- its graded Euler characteristic, in `ℤ[q^±1] ⊗ K₀(Rep(sl_N))`, is the class of the link in the
+  `sl_N` skein module of the annulus, computed by the annular web evaluation (Queffelec–Rose,
+  Lemma 5.2 and Proposition 5.9);
+- for a colored balanced tangle `T`, there is a spectral sequence from `AKhR_N(T̂; 𝕜)` to the colored
+  homology `KhR_N` of the closure of `T` in `S³` at `φ(eᵢ) = 0`, from a filtration of the complex
+  computing the latter by current-algebra degree (Queffelec–Rose, Theorem 6.2 and Corollary 6.3).
+
+*The rank-two case.* Let `T` be a balanced tangle diagram with all labels `1`. Its trace class in
+`hTr(BN^→, id)`, for the oriented Bar-Natan 2-category of Foams §4.2 at the dual numbers, maps under
+the orientation-forgetting 2-functor of Foams §4.2 to the trace class of §5.3, and under the
+2-functor of GlNLinkHomologyFunctoriality §7.1 (Beliakova–Hogancamp–Putyra–Wehrli, Theorem A) at
+`e₁ = e₂ = 0`, by the functoriality of §5.1, to a complex differing from the class `[⟦T⟧]` of §5.7
+at `N = 2` only by the signs on cube vertices of GlNLinkHomologyFunctoriality §7.2. Prove that the
+annular evaluation of §5.3 and `Υ₂` agree on the images: a `1`-labelled essential circle goes to
+`V ≅ 𝕜²` in both, a `2`-labelled one to the trivial module, and the edge maps agree up to sign
+(Queffelec–Rose, Proposition 4.4, by the standard comparison of cubes whose edge maps agree up to
+sign). Deduce `AKhR₂(T̂; 𝕜) ≅ AKh(T̂; 𝕜)`, `sl₂`-equivariantly, with the quantum grading of `AKhR₂`
+equal to `j′ = q − k` and the weight equal to `k`. So the `sl₂` action of §4.2 and the annular
+Bar-Natan category of §5.3 are the case `N = 2`; §§4.2 and 5.3 keep their integral constructions,
+which the characteristic-zero route does not supply.
+
+*Needs:* §§3.6, 4.2, 5.1, 5.3, 5.7; Foams §4.2; GlNLinkHomologyFunctoriality §§7.1–7.2;
+EquivariantGlNLinkHomology §§2.3, 3.2; TwoKacMoodyAlgebras (the current algebra); Mathlib
+`LieAlgebra.SpecialLinear.sl`, `ExteriorAlgebra`, `LieModule`.
+
+**Checks.**
+- The closure of the trivial braid on one strand with label `a`: `AKhR_N = Λᵃ𝕜ᴺ` in cochain and
+  quantum degree `0`, of dimension `binom(N, a)`, while `KhR_N` of the `a`-labelled unknot has graded
+  rank the quantum binomial `[N choose a]`; at `q = 1` both are `binom(N, a)`. At `N = 2`, `a = 1`,
+  this is `V`, with `v₊` in `(q, k) = (1, 1)` and `v₋` in `(−1, −1)`, both with `j′ = 0`.
+- At `N = 1`, `Λ⁰` and `Λ¹` of `𝕜¹` are trivial `sl₁ = 0` modules, and `AKhR₁` of a `1`-labelled
+  closure with `c` components is `𝕜` in degree `0`, matching gl(1) homology.
+
 ### Dependencies
 
 Layers 3–4. Foams Layers 3–5 and 7; KhovanovHomology Layers 2–4; LocalizationOfDGCategories §6.1;
 DGAInfinity §5.4; KhovanovArcAlgebras §§2.4, 5.1, 5.4, 6.1–6.4, 7.1; HochschildHomologyAndHKR
-§§1.1, 4.5; ZigzagPreprojective §8.1. Tau Ceti: dg categories, their tensor products and twisted
-complexes, the zigzag algebras and their braid complexes. Mathlib: bicategories and strict
-bicategories, preadditive categories, total complexes.
+§§1.1, 4.5; ZigzagPreprojective §8.1; GlNLinkHomologyFunctoriality §§0.3, 1.1–1.3, 3.1, 7.1–7.2;
+EquivariantGlNLinkHomology Layers 2–3; TwoKacMoodyAlgebras. Tau Ceti: dg categories, their tensor
+products and twisted complexes, the zigzag algebras and their braid complexes. Mathlib:
+bicategories and strict bicategories, preadditive categories, total complexes, special linear Lie
+algebras and exterior powers.
 
 ## Layer 6: links in thickened surfaces
 
@@ -1177,8 +1326,11 @@ coefficients, derived and twisted derived horizontal traces and derived relative
 with their independence of the model, Fubini for disjoint cuts, the comparison with the underived
 trace and the arc-algebra and solid-torus comparisons for the Bar-Natan 2-category; the annular
 Bar-Natan category, the annular evaluation, the quantum annular trace class, Hochschild homology of complexes of
-bimodules, the Khovanov–Seidel algebras `A_m` with their braid complexes, and the
-Auroux–Grigsby–Wehrli comparison (Layer 5); the Asaeda–Przytycki–Sikora theory of
+bimodules, the Khovanov–Seidel algebras `A_m` with their braid complexes, the
+Auroux–Grigsby–Wehrli comparison, the annular gl(N) foam categories as horizontal traces of the
+foam 2-categories, their annular evaluation, annular gl(N) homology with its `sl_N` action, Euler
+characteristic and spectral sequence, and its comparison with annular Khovanov homology at `N = 2`
+(Layer 5); the Asaeda–Przytycki–Sikora theory of
 links in thickened oriented surfaces, its invariance and Euler characteristic (Layer 6), whose
 diagrams, Reidemeister theorem and movie theorem are KnottedSurfaceMovies'; and the Rozansky–Willis
 homology of links in `S¹ × S²` and `#^r(S¹ × S²)`, with its presentation by annular closures and sphere
@@ -1187,8 +1339,14 @@ moves, stabilization and Hochschild description (Layer 7).
 **Outside this roadmap.** The action of the exterior current algebra `sl₂ ⊗ Λ[ξ]` and the symmetric
 group actions on cables of Grigsby–Licata–Wehrli (Theorems 1–2 beyond the `sl₂` part); the
 `U_q(sl₂)` action on evaluated quantum annular homology through Chen–Khovanov bimodules
-(Beliakova–Putyra–Wehrli, Theorem B, §6.3); the `sl_N` and HOMFLYPT annular theories of
-Queffelec–Rose and Queffelec–Rose–Sartori; I-bundles over non-orientable surfaces; links in
+(Beliakova–Putyra–Wehrli, Theorem B, §6.3); the other annular theories of
+Queffelec–Rose–Sartori (their §5.4): annular HOMFLYPT homology, annular `sl(−N)` homology from
+symmetric powers, the `gl(m|n)` theories and the functors `Υ_(𝒱,T)` with `T ≠ 0`; the annular
+evaluation of §5.7 and the `sl_N` action of §5.8 over `ℤ` or over `Λ_N`; Queffelec–Rose's
+conjecture that every annular gl(N) web is a direct sum of concentric circles (their
+Conjecture 5.4); the `sl_N` analogue of the Schur–Weyl comparison of §4.4 (skew Howe duality for
+the circle category); the view from behind (§5.2) on gl(N) foams for `N ≥ 3`; I-bundles over
+non-orientable surfaces; links in
 `S¹ × S²` meeting a sphere an odd number of times; functoriality of these theories under cobordisms,
 for which §6.4 supplies the movie presentation; the identification of the derived trace with a
 universal homotopy trace-like functor (conjectured by Gorsky–Hogancamp–Wedrich) and the action of
@@ -1202,10 +1360,19 @@ Each of these is a natural roadmap of its own, built on the material here.
   Reidemeister invariance (Layer 4), mirror duality (§5.4), the `T(2, m)` computations (§6.4), link
   cobordisms and the movie theorem in `ℝ³ × [0, 1]` (Layer 7) and the plane geometry (Layer 8). Every annular statement here specializes to it.
 - [GlNLinkHomologyFunctoriality](../GlNLinkHomologyFunctoriality/README.md)
-  owns labelled tangle diagrams (§2.1), their Reidemeister moves (§3.1), bounded complexes over disk
-  categories and Gaussian elimination (§§1.2–1.3). The sign-fixed functoriality of link homology is
-  its; annular functoriality is outside this roadmap.
-- [Foams](../Foams/README.md) owns the Bar-Natan monoidal 2-categories (§4.2), semistrict
+  owns labelled tangle diagrams (§2.1), their Reidemeister moves (§3.1), the gl(N) foam input and
+  the dg canopolis of complexes over the foam disk categories with Gaussian elimination (§§0.3,
+  1.1–1.3), the comparison of Bar-Natan and gl(2) foams (§§7.1–7.2) and the view from behind
+  (§§7.6–7.7). The sign-fixed functoriality of link homology is its; annular functoriality is
+  outside this roadmap.
+- The EquivariantGlNLinkHomology roadmap owns the colored crossing and tangle complexes over `Λ_N`
+  (§§2.2–2.3) and their Reidemeister equivalences (§§3.1–3.2), whose annular closures §5.7 takes.
+- The TwoKacMoodyAlgebras roadmap owns the categorified quantum groups `𝒰(gl_m)`, the foamation
+  2-functor `𝒰(gl_m) → NFoam` of categorified skew Howe duality and the identification of the
+  vertical trace of `𝒰(gl_m)` with the current algebra (Beliakova–Habiro–Lauda–Webster); §5.7
+  consumes them to describe the vertical trace of `NFoam`.
+- [Foams](../Foams/README.md) owns the gl(N) foam monoidal 2-category (§4.1), the Bar-Natan
+  monoidal 2-categories with the orientation-forgetting 2-functor (§4.2), semistrict
   2-categorical structure with strict underlying 2-category (Layer 3), spatial duality (§5.1) and
   the canopolis and planar operations (Layer 7).
 - [LocalizationOfDGCategories](../LocalizationOfDGCategories/README.md) owns
@@ -1241,7 +1408,7 @@ Each of these is a natural roadmap of its own, built on the material here.
 
 ### From Mathlib
 
-- *Algebra.* `TensorProduct`, `Module.Dual`, `LieAlgebra.SpecialLinear.sl`, `IsSl2Triple`,
+- *Algebra.* `TensorProduct`, `Module.Dual`, `LieAlgebra.SpecialLinear.sl`, `ExteriorAlgebra`, `IsSl2Triple`,
   `IsSl2Triple.HasPrimitiveVectorWith`, `LieModule`, `LaurentPolynomial`, `ConjClasses`.
 - *Categories and complexes.* `CategoryTheory.GradedObject`, `CategoryTheory.Bicategory`,
   `CategoryTheory.Bicategory.Strict`, `CategoryTheory.EnrichedFunctor.IsQuasiFullyFaithful`,
@@ -1286,12 +1453,32 @@ theorem, braid closures), consumed in Layers 1–3, 6 and 7.
 
 ### From TauCetiRoadmap.GlNLinkHomologyFunctoriality
 
-§2.1 (labelled oriented tangle diagrams), §3.1 (local Reidemeister moves) and §§1.2–1.3 (bounded
-complexes over disk categories, Gaussian elimination), consumed in §§1.1, 1.4 and 7.2; §7.6 (the
+§2.1 (colored oriented tangle diagrams), §3.1 (local Reidemeister moves) and §§1.2–1.3 (the dg
+canopolis of complexes over the foam disk categories, Gaussian elimination), consumed in §§1.1,
+1.4 and 7.2; §0.3 (the gl(N) foam categories over `Λ_N` and its specializations, delooping) and
+§1.1 (shifted additive envelopes), consumed in §5.7; §7.1 (the 2-functor from the oriented
+Bar-Natan 2-category to gl(2) foams, Beliakova–Hogancamp–Putyra–Wehrli, Theorem A) and §7.2 (the
+chain-level comparison up to vertex signs), consumed in §5.8; §7.6 (the
 view from behind `r(x, y) = (−x, y)` and the twisted mirror `m`, whose sign is trivial on
 `1`-labelled foams) and §7.7 (the view from behind on tangle diagrams and the isomorphisms `θ_D`),
 consumed in §5.2 to identify the reflection `ρ` of `BN` and to record where the two sign
-conventions differ.
+conventions differ. Its §7.8 (the view from behind on movies) is not consumed: this roadmap does
+not treat annular cobordism maps.
+
+### From the EquivariantGlNLinkHomology roadmap
+
+§2.2 (crossing complexes over `Λ_N`, the `N = 1` Check), §2.3 (tangle complexes, their gluing and
+normalization shifts, colored gl(N) homology) and §§3.1–3.2 (colored local Reidemeister
+equivalences over `Λ_N` and invariance), consumed in §§5.7–5.8.
+
+### From the TwoKacMoodyAlgebras roadmap
+
+The 2-categories `𝒰(gl_m)` and their nonnegative quotients, the foamation 2-functors to `NFoam`
+for every `m` and their eventual fullness (Queffelec–Rose–Sartori, Theorem 4.1, after
+Lauda–Queffelec–Rose and Queffelec–Rose), and the isomorphism between the idempotented current algebra
+and the vertical trace of `𝒰(gl_m)` (Queffelec–Rose–Sartori, Theorem 4.3, after
+Beliakova–Habiro–Lauda–Webster), consumed in §5.7; the action of the nonnegative current algebra
+on `𝕜ᵐ ⊗ 𝒱` (Queffelec–Rose–Sartori, Lemma 4.4), consumed in §5.8.
 
 ### From TauCetiRoadmap.KnottedSurfaceMovies
 
@@ -1304,9 +1491,11 @@ movie relations, the relative movie theorem and its Roseman form), §4.4 (gluing
 ### From TauCetiRoadmap.Foams
 
 Layer 3 (semistrict monoidal 2-categories and their linear and graded instances, with strict
-underlying 2-category), §4.2 (the Bar-Natan monoidal 2-categories), §5.1 (object duals, consumed in
-§5.2 for bending), §§7.2–7.4 (planar operations, disk categories and the comparison with the formal
-surface calculus), consumed in §§1.1, 5.1–5.4.
+underlying 2-category), §4.1 (the gl(N) foam monoidal 2-category `NFoam`, consumed in §5.7), §4.2
+(the oriented and unoriented Bar-Natan monoidal 2-categories and the orientation-forgetting
+2-functor, consumed in §§5.2–5.4 and 5.8), §5.1 (object duals, consumed in §5.2 for bending),
+§§7.2–7.4 (planar operations, disk categories and their comparison with the monoidal 2-category and
+with the formal surface calculus), consumed in §§1.1, 5.1–5.4 and 5.7.
 
 ### From TauCetiRoadmap.TemperleyLieb and TauCetiRoadmap.TemperleyLiebOperatorAlgebras
 
@@ -1359,9 +1548,18 @@ Locators of works with an arXiv link follow the numbering of the arXiv version.
   [Quantum link homology via trace functor I](https://arxiv.org/abs/1605.03523), Invent. Math. 215
   (2019): §§3–4 (horizontal traces of endobicategories), §3.7, equation (3.30) (the twist `Σ_q`),
   Theorem B and §6.3 (quantum annular homology).
+- H. Queffelec, D. E. V. Rose,
+  [Sutured annular Khovanov–Rozansky homology](https://arxiv.org/abs/1506.08188), Trans. Amer.
+  Math. Soc. 370 (2018): §3.2 (horizontal traces), Lemma 4.1, Propositions 4.2 and 4.4 and
+  Corollary 4.5 (the annular `sl₂` theory through traces), §5 with Proposition 5.1, Lemma 5.2,
+  Conjecture 5.4, Definition 5.5, Corollary 5.7 and Proposition 5.9 (annular `sl_N` homology, its
+  `sl_N` action and Euler characteristic), Theorem 6.2 and Corollary 6.3 (the spectral sequence).
 - H. Queffelec, D. E. V. Rose, A. Sartori,
-  [Annular evaluation and link homology](https://arxiv.org/abs/1802.04131): §4.3 (horizontal traces),
-  §§4–5 (the annular evaluation functor).
+  [Annular evaluation and link homology](https://arxiv.org/abs/1802.04131): Theorem 3.2 (annular
+  evaluation), Theorems 3.5–3.6, Proposition 3.7, Remark 3.8 and Theorem 3.9 (annular invariants and
+  the functors `Υ_(𝒱,T)`), §4.3 (horizontal and vertical traces), §4.4 with Proposition 4.2,
+  Theorem 4.3 and Lemma 4.4 (traces of foam categories), Theorem 4.1 (foamation), §5.4 (the other
+  annular theories).
 - L. Rozansky,
   [A categorification of the stable SU(2) Witten–Reshetikhin–Turaev invariant of links in S²×S¹](https://arxiv.org/abs/1011.1958):
   Theorems 2.2 and 2.4 (links in `S² × S¹` as closures of tangles), Theorems 6.3 and 6.8 (the stable
