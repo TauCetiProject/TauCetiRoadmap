@@ -34,8 +34,9 @@ The other headlines need carriers that the roadmap constructs:
   `k[X]/(X²)`, the arc-algebra computations in low internal degree, the bigraded form of the
   weight-vanishing theorem and the diagonal vanishing for corners (README §§6.3–6.5), need the
   internal grading on Hochschild chains constructed in §6.1, and the arc algebras as above;
-* the comparisons with foams (Layer 7) need the Bar-Natan and gl(2) foam categories of the Foams
-  roadmap and the arc algebra.
+* the gl(N) web algebras and the comparisons with foams (Layer 7) need the Bar-Natan and gl(N)
+  foam disk categories of the Foams roadmap and the arc algebra, and the representable functor of
+  §7.5 also needs the gl(2) tangle complexes of the EquivariantGlNLinkHomology roadmap.
 -/
 namespace TauCetiRoadmap.KhovanovArcAlgebras
 

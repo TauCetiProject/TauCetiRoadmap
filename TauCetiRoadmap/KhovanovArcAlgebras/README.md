@@ -41,19 +41,27 @@ since the relative normalized chains of the corner `Hⁿ = eK_Λe` form a subcom
 Hochschild degree is zero, although `Hⁿ` has infinite global dimension and homology off the
 diagonal.
 
-Finally, it compares the arc algebra with foams. In the gl(2) foam disk category of the Foams
-roadmap, consider the vertex-free webs `z_a` drawn by the crossingless matchings `a` on an
-alternating boundary of `2m` points of label `1`. Then, after the degree reversal of Foams §1.4,
+Finally, it places the arc algebra among the gl(N) web algebras. For every `N`, the gl(N) web
+algebra of a finite family of webs in a disk category of the Foams roadmap is the graded
+endomorphism algebra of their sum. Over the equivariant ring `Λ_N` it is finite free and graded
+symmetric Frobenius, with a trace whose degree is computed from the boundary labels, and it is
+Morita invariant under change of generating webs (Mackaay; Mackaay–Pan–Tubbenhauer). For `N = 2`,
+consider the vertex-free webs `z_a` drawn by the crossingless matchings `a` on an alternating
+boundary of `2m` points of label `1`. After the degree reversal of Foams §1.4,
 `Hom(z_a, z_b) ≅ A^{⊗c(a,b)}{c(a,b) − m}` for the circle algebra `A = Λ₂[x]/(x² − e₁x + e₂)` with
-`x`, `e₁`, `e₂` in degrees `−2`, `−2`, `−4`, and the graded endomorphism algebra of `⊕_a z_a` is
-the arc algebra `H^m` built from that Frobenius algebra. The same holds in the Bar-Natan
-2-category of any finite free commutative Frobenius algebra.
+`x`, `e₁`, `e₂` in degrees `−2`, `−2`, `−4`, and the web algebra of the `z_a` is the arc algebra
+`H^m` built from that Frobenius algebra. The same holds in the Bar-Natan 2-category of any finite
+free commutative Frobenius algebra. Khovanov's tangle bimodules are the values of the functor
+represented by matching webs, and applying it to the gl(2) tangle complexes of the
+EquivariantGlNLinkHomology roadmap extends his tangle invariant to the universal rank-two
+Frobenius algebra. Khovanov's and Brundan–Stroppel's algebras are still built directly in Layers
+2–6, since their cellularity, Koszulity and Hochschild computations are specific to `N = 2`.
 
 The roadmap rests on Tau Ceti's planar matchings, Khovanov circle tensors, cellular bases, graded
 module categories and Hochschild complexes. It builds most directly on five neighbours.
 **TemperleyLieb** (Layer 1) supplies the planar matchings and their Catalan count. **Foams**
-supplies the Frobenius-algebra foundations of its §0.8 and, in Layer 7, the Bar-Natan and gl(2) foam
-categories that are compared with the arc algebra. **EquivariantKhovanovHomology** supplies the
+supplies the Frobenius-algebra foundations of its §0.8 and, in Layer 7, the Bar-Natan and gl(N) foam
+disk categories in which the web algebras live. **EquivariantKhovanovHomology** supplies the
 rank-two Frobenius extensions `A_{h,t}` and the circle tensors, fiberwise multiplication and
 comultiplication over an arbitrary commutative Frobenius algebra, from which Layer 2 builds
 `Hⁿ(A)`. **KhovanovHomology** supplies the formal surface category and the local
@@ -67,7 +75,9 @@ Layer 3 builds the Brundan–Stroppel algebras, their cellular bases and their q
 structure. Layer 4 adds the geometric bimodules of Brundan–Stroppel, the double centralizer
 property and Koszulity. Layer 5 is Khovanov's tangle bimodules and tangle invariant. Layer 6 is
 bigraded Hochschild homology with the computations above, the weight-vanishing theorem and its
-consequence for corners. Layer 7 is the comparison with foams.
+consequence for corners. Layer 7 defines the gl(N) web algebras, identifies the case `N = 2` on
+matching webs with the arc algebras, and obtains the tangle bimodules of Layer 5 from gl(2) tangle
+complexes.
 
 ## Conventions
 
@@ -985,7 +995,7 @@ The cohomology `HH^{•,•}(Hⁿ)` is not addressed: the inclusion of chains gi
   `b(e₂ ⊗ v ⊗ u − e₁ ⊗ u ⊗ v)` of a chain outside the corner: off the diagonal the corner's
   homology does not inject.
 
-## Layer 7: comparison with foams
+## Layer 7: gl(N) web algebras and the comparison with foams
 
 ### 7.1 The Bar-Natan 2-category
 
@@ -1009,17 +1019,69 @@ include the cup words `cup_a`, `a ∈ Bⁿ`. Prove:
 - For `n = 1`, `End^•(cup)` is the state space `A{1}` of one circle shifted by `{−1}`: `A` itself,
   with identity `1` in degree `0`.
 
-### 7.2 Matching webs in the gl(2) foam disk category
+### 7.2 gl(N) web algebras
+
+Fix `N ≥ 1`, the normalization `σ = 1` or a unit `σ` (Foams §1.2), a boundary profile `b` of the
+disk categories `Can(b)` of Foams §7.2, and a finite family `𝐖 = (W_i)_{i ∈ I}` of webs with
+profile `b`. The **gl(N) web algebra** of `𝐖` is the graded `Λ_N`-algebra
+
+`K_N(𝐖) = End^•(⨁_i W_i) = ⨁_{i,j} Hom^•(W_i, W_j)`,
+
+in Foams' grading, with composition written in Khovanov's order:
+`Hom^•(W_j, W_k) · Hom^•(W_i, W_j) ⊆ Hom^•(W_i, W_k)`. Here `Hom^•(W_i, W_j)` is the state space of
+the closure `Cl(W_i, W_j)` with the closure shift `δ` (Foams §§2.10, 4.1, 7.2). This is the foam
+form of the web algebras of Mackaay–Pan–Tubbenhauer (Definition 3.1, for `N = 3` and Kuperberg's
+basis webs, over `ℂ`) and of Mackaay (Definition 5.3, for every `N` and the ladder webs `A^T`
+indexed by standard tableaux, defined there through matrix factorizations over `ℂ`); comparing
+matrix factorizations with foams is not part of this roadmap. For the boundary points `p` of `b`,
+with labels `a_p`, put `g(b) = Σ_p a_p(N − a_p)`; it equals `2 w_N(W)` for every web `W` with
+profile `b`, with `w_N` as in Foams §4.1. Prove:
+
+- `K_N(𝐖)` is finite graded free over `Λ_N`, which acts centrally, and its formation commutes with
+  every coefficient map `Λ_N → S` and every change of unit `σ`, through the decompositions into
+  shifted empty webs and their transport (Foams §§2.8–2.10);
+- the **trace** `tr : K_N(𝐖) → Λ_N`, which closes an element of `End^•(W_i)` by the identity foam
+  of `W_i` and evaluates the closed foam (Foams §§1.1–1.2), and vanishes on `Hom^•(W_i, W_j)` for
+  `i ≠ j`, is homogeneous of degree `−g(b)` and symmetric, `tr(fg) = tr(gf)` by isotopy of closed
+  foams. Its pairing `Hom^•(W_i, W_j) ⊗ Hom^•(W_j, W_i) → Λ_N` is perfect, since the decomposition
+  of the closed web `Cl(W_i, W_j)` into shifted empty webs (Foams §2.8) supplies dual bases. So
+  `K_N(𝐖)` is a graded symmetric Frobenius `Λ_N`-algebra, and stays one after every coefficient
+  change. Over `ℂ` this is Mackaay, Proposition 5.4, with Gorenstein parameter
+  `2d(k) = N(N − 1)ℓ − Σ_i k_i(k_i − 1)`, and Mackaay–Pan–Tubbenhauer, Theorem 3.9, with
+  Gorenstein parameter `2ℓ(S)`; both are `g(b)` for their profiles;
+- **Morita invariance**: if every member of `𝐖'` is a summand of a finite sum of shifted members
+  of `𝐖` in the shifted additive envelope of `Can(b)`, and conversely, then
+  `⨁_{i,j} Hom^•(W_i, W'_j)` is a graded Morita bimodule between `K_N(𝐖)` and `K_N(𝐖')`.
+
+The centre of Mackaay's algebra is the cohomology of a Spaltenstein variety (Mackaay, Corollary
+7.10) and his algebras are Morita equivalent to cyclotomic KLR algebras (Mackaay, Theorem 7.7);
+neither statement is a target here. For `N = 2` the theory of §7.3 identifies the web algebra of
+matching webs with Khovanov's arc algebra.
+
+*Needs:* Foams §§1.1–1.2, 2.8–2.10, 4.1, 7.2; Mathlib `Module.Free`, `Module.Finite`.
+
+**Checks.**
+
+- For a single arc of label `a`, `K_N` is `End^•` of the arc: the circle algebra `A_(a,N)` of Foams
+  §2.11, the circle shift `{−a(N − a)}` cancelling the closure shift `δ = a(N − a)`, with trace
+  `ε_σ` of degree `−2a(N − a) = −g(b)`. For `a = 1` it is `Λ_N[x]/(x^N − e₁x^{N−1} + ⋯ + (−1)^N e_N)`.
+- Mackaay's profile has bottom labels `k₁, …, k_m` with `Σ k_i = Nℓ` and top labels `N`, so
+  `g(b) = Σ_i k_i(N − k_i) = N²ℓ − Σ_i k_i² = 2d(k)`. Mackaay–Pan–Tubbenhauer's sign strings have
+  `ℓ(S)` points of label `1` or `2` at `N = 3`, so `g(b) = 2ℓ(S)`.
+- For a single web `W`, `K_N((W))` is `End^•(W)`; for `𝐖 = (W, W{s})` it is `M₂(End^•(W))` with
+  off-diagonal entries shifted by `±s`, Morita equivalent to `End^•(W)`.
+
+### 7.3 The case `N = 2`: matching webs and Khovanov's arc algebra
 
 Fix `N = 2`, the default normalization `σ = 1` or a unit `σ`, and the boundary profile
 `b_m = (+1, −1, +1, −1, …)` of length `2m` in the disk categories `Can(b)` of Foams §7.2. For
 `a ∈ B^m`, the **matching web** `z_a` is the vertex-free web with one arc of label `1` from `i` to
 `a i` for each arc of `a`, oriented by the profile; the alternation is compatible because every arc
-of a noncrossing matching joins points of opposite parity. Let `A_σ = A_{(1,2)}` with trace `ε_σ`,
-the circle algebra `Λ₂[x]/(x² − e₁x + e₂)` of Foams §2.11. Foams grades gl(2) foams with `x`,
-`e₁`, `e₂` in degrees `2`, `2`, `4`; write `rev` for the degree reversal `rev(M)_j = M_{−j}` of
-Foams §1.4, under which `rev(Λ₂)` and `rev(A_σ)` have `x`, `e₁`, `e₂` in degrees `−2`, `−2`, `−4`,
-the grading of the Conventions (`h = e₁`, `t = −e₂`). Prove:
+of a noncrossing matching joins points of opposite parity. Write `𝐙_m = (z_a)_{a ∈ B^m}`. Let
+`A_σ = A_{(1,2)}` with trace `ε_σ`, the circle algebra `Λ₂[x]/(x² − e₁x + e₂)` of Foams §2.11.
+Foams grades gl(2) foams with `x`, `e₁`, `e₂` in degrees `2`, `2`, `4`; write `rev` for the degree
+reversal `rev(M)_j = M_{−j}` of Foams §1.4, under which `rev(Λ₂)` and `rev(A_σ)` have `x`, `e₁`,
+`e₂` in degrees `−2`, `−2`, `−4`, the grading of the Conventions (`h = e₁`, `t = −e₂`). Prove:
 
 - `Hom^•(z_a, z_b) ≅ A_σ^{⊗c(a,b)}{m − c(a,b)}` as graded `Λ₂`-modules in Foams' grading, the
   closure `Cl(z_a, z_b)` being `c(a,b)` circles of label `1` with circle shift `{−1}` each and
@@ -1028,19 +1090,26 @@ the grading of the Conventions (`h = e₁`, `t = −e₂`). Prove:
 - composition corresponds to the multiplication of `H^m(A_σ)` in Khovanov's order, with **no sign
   twist**: the composition foams between matching webs are seamless surfaces of label `1`, whose
   gl(2) evaluation (Foams §§1.1–1.2) has no seam signs and does not depend on facet orientations, and
-  is therefore the Frobenius TQFT of `(A_σ, ε_σ)` by the neck-cutting of Foams §2.11; hence
-  `rev End^•(⊕_a z_a) ≅ H^m(rev A_σ)` as graded `rev Λ₂`-algebras;
+  is therefore the Frobenius TQFT of `(A_σ, ε_σ)` by the neck-cutting of Foams §2.11; hence the
+  gl(2) web algebra of §7.2 is `rev K_2(𝐙_m) ≅ H^m(rev A_σ)` as graded `rev Λ₂`-algebras. The
+  trace of §7.2, of Foams degree `−g(b_m) = −2m`, is `ε_σ^{⊗m}` on each `End^•(z_a) ≅ A_σ^{⊗m}`,
+  and at `e₁ = e₂ = 0`, `σ = 1` it is the form `τ` of §2.5;
 - every vertex-free web with profile `b_m` (label-`1` arcs and circles) is isomorphic in the
-  additive envelope with shifts to a finite direct sum of shifted matching webs;
+  additive envelope with shifts to a finite direct sum of shifted matching webs. Through the
+  equivalence of GlNLinkHomologyFunctoriality §7.1 between the oriented Bar-Natan disk category and
+  `Can(b_m)`, the same holds for every web with profile `b_m`, including webs with `2`-labelled
+  edges and trivalent vertices. So by the Morita invariance of §7.2, the gl(2) web algebra of every
+  finite family of webs with profile `b_m` that contains `𝐙_m` is graded Morita equivalent to
+  `H^m(rev A_σ)`;
 - under a coefficient map `Λ₂ → S` and unit `σ`, the comparison specializes, compatibly with
   Foams §2.9.
 
 For upward-oriented webs with 2-labelled edges, the gl(2) web algebras of Ehrig–Stroppel–Tubbenhauer
 are isomorphic to arc algebras only after the explicit sign twist of their Theorem 3.7 and
-Proposition 3.15; that comparison, and split generation of `Can(b_m)` by matching webs when webs
-have trivalent vertices, are not part of this roadmap.
+Proposition 3.15; that comparison is not part of this roadmap.
 
-*Needs:* §§2.3–2.4, 7.1; Foams §§1.1–1.2, 1.4, 2.9–2.11, 4.1, 7.2.
+*Needs:* §§2.3–2.5, 7.1–7.2; Foams §§1.1–1.2, 1.4, 2.9–2.11, 4.1, 7.2; GlNLinkHomologyFunctoriality
+§7.1.
 
 **Checks.**
 
@@ -1053,7 +1122,7 @@ have trivalent vertices, are not part of this roadmap.
   `[[−σ⁻¹e₁, σ⁻¹], [σ⁻¹, 0]]` of the trace pairing; at `e₁ = 0`, `σ = 1` it is the `X₁ + X₂` of
   §2.3.
 
-### 7.3 The specialization `x² = T`
+### 7.4 The specialization `x² = T`
 
 Let `S = R[T]` with `deg T = −4` (Foams degree `4`), and specialize `Λ₂ → S` by `e₁ ↦ 0`,
 `e₂ ↦ −T`, with `σ = 1`. Then `A_σ ⊗ S = S[x]/(x² − T)`, the graded Lee theory `A_{0,T}` of
@@ -1067,12 +1136,60 @@ reversal), prove:
 - `T = 0` recovers `H^m` over `R` and `T = 1` (ungraded) gives the arc algebra of Lee's Frobenius
   algebra `R[x]/(x² − 1)`, the extension `A_{0,1}` of EquivariantKhovanovHomology §1.3.
 
-*Needs:* §7.2; EquivariantKhovanovHomology §1.3 and Conventions 5.
+*Needs:* §7.3; EquivariantKhovanovHomology §1.3 and Conventions 5.
 
 **Checks.**
 
 - At `T = 0`, `m = 2`: `rev End^•(⊕ z_a) ≅ H²`, of graded rank `2 + 2q⁻¹ + 4q⁻² + 2q⁻³ + 2q⁻⁴`
   over `R`.
+
+### 7.5 Tangle bimodules as representable functors on gl(2) tangle complexes
+
+Keep `N = 2` and the unit `σ` of §7.3, write `H^k` for `H^k(rev A_σ)`, and fix `n, m ≥ 0`. Let
+`∂_{m,n}` be the profile of `2n` bottom and `2m` top points of label `1`, read around the disk from
+the bottom left, with alternating signs. For `b ∈ Bⁿ` and `c ∈ B^m` let `z_{c,b}` be the matching
+web of `∂_{m,n}` whose closure with a flat `(m,n)`-tangle `t` is `W(c) t b` (§5.1), and write
+`𝐙_{m,n} = (z_{c,b})_{b,c}`. On the shifted additive envelope `Mat(∂_{m,n})` of
+GlNLinkHomologyFunctoriality §1.1 define the representable functor
+
+`Y(X) = ⨁_{b ∈ Bⁿ, c ∈ B^m} rev Hom^•(z_{c,b}, X){m}`,
+
+a right module over `rev K_2(𝐙_{m,n})` by precomposition. Prove:
+
+- `rev K_2(𝐙_{m,n}) ≅ (H^m)ᵒᵖ ⊗ Hⁿ` as graded algebras: the closure `Cl(z_{c,b}, z_{c',b'})` is the
+  disjoint union of `W(b')b` and `W(c)c'`, and §7.3 applies to each. So `Y(X)` is a graded
+  `(H^m, Hⁿ)`-bimodule, and `Y` is an additive functor of degree zero to graded bimodules;
+- for a flat `(m,n)`-tangle `t`, `Y(t) ≅ F(t)`, the bimodule of §5.1 for the Frobenius algebra
+  `rev A_σ`, and on surface foams between flat tangles `Y` is the functor `𝓕` of §5.3; the shift
+  `{m}` is the one for which this holds;
+- for planar stacking, `Y(s ∘ t) ≅ Y(s) ⊗_{H^m} Y(t)`, naturally, extending §5.2 from flat tangles
+  to all objects of `Mat` through the decompositions of §7.3;
+- for a `1`-labelled oriented tangle diagram `T` whose boundary signs alternate as in `∂_{m,n}`,
+  let `⟦T⟧` be its tangle complex over `Λ₂` (EquivariantGlNLinkHomology §2.3). Then `Y⟦T⟧`,
+  applied termwise, is a bounded complex of graded `(H^m, Hⁿ)`-bimodules, projective on each side.
+  Reidemeister moves give homotopy equivalent complexes, since `Y` carries the homotopy
+  equivalences of EquivariantGlNLinkHomology §3.2 to homotopy equivalences, and stacking of
+  diagrams gives `Y⟦T₁ T₂⟧ ≅ Tot(Y⟦T₁⟧ ⊗_{H^m} Y⟦T₂⟧)`;
+- at `e₁ = e₂ = 0`, `σ = 1`, where `rev A_σ ⊗ R = R[X]/(X²)` with the coalgebra of the
+  Conventions, `Y⟦T⟧ ⊗ R ≅ 𝓕(T)`, the complex of §5.4, by an isomorphism that is the termwise
+  identification of the previous items up to signs on cube vertices (GlNLinkHomologyFunctoriality
+  §7.2).
+
+So `Y⟦T⟧` extends Khovanov's tangle invariant to the arc algebras of the universal rank-two
+Frobenius algebra over `Λ₂`. Tangle diagrams whose boundary signs do not alternate need webs with
+`2`-labelled ends, and are not treated here.
+
+*Needs:* §§5.1–5.4, 7.2–7.3; Foams §§4.1, 7.2; EquivariantGlNLinkHomology §§2.3, 3.2;
+GlNLinkHomologyFunctoriality §§1.1–1.2, 7.1–7.2.
+
+**Checks.**
+
+- For `n = m = 1` and `t = id₂`, the closure `Cl(z_{c,b}, id₂)` is one circle. The circle shift
+  `{−1}` and the closure shift `δ = 2` put `Hom^•(z_{c,b}, id₂)` in Foams degrees `1` and `3`,
+  reversal gives `−1` and `−3`, and `{m} = {1}` gives `0` and `−2`: `Y(id₂) ≅ rev A_σ = H¹`, as
+  §5.1 requires.
+- For `m = 0`, `n = 1` and `t` the cap, `Y(t) = rev Hom^•(z, t) = rev A_σ`, which is
+  `F(t) = V{−1} = rev A_σ`.
 
 ## Scope and ownership
 
@@ -1089,8 +1206,10 @@ bracket on Grothendieck groups (Layer 5); internal gradings on Hochschild comple
 normalized complexes over separable degree-zero parts, the computations for `k[X]/(X²)` and for arc
 algebras in low internal degree, the weight-vanishing theorem for graded algebras of finite global
 dimension, its application to `K_Λ` and the diagonal vanishing for corners such as `Hⁿ`
-(Layer 6); and the comparison of arc algebras with the Bar-Natan
-and gl(2) foam categories on vertex-free webs (Layer 7).
+(Layer 6); and the gl(N) web algebras of finite families of webs, their freeness, symmetric
+Frobenius structure and Morita invariance, their identification with arc algebras for `N = 2` on
+matching webs, the comparison with the Bar-Natan 2-category, and the representable functor that
+turns gl(2) tangle complexes into complexes of tangle bimodules (Layer 7).
 
 **Owned elsewhere.**
 
@@ -1099,8 +1218,8 @@ and gl(2) foam categories on vertex-free webs (Layer 7).
   modules and forms (§5.1).
 - Foams: Frobenius algebras from perfect traces (§0.8), graded coefficient tensors (§0.10), gl(N)
   evaluation (Layer 1), circle state spaces (§§2.10–2.12), the foam and Bar-Natan 2-categories
-  (Layer 4) and disk categories (§7.2). This roadmap only proves the identification of the
-  matching-web endomorphism algebras.
+  (Layer 4) and disk categories (§7.2). This roadmap defines the web algebras as endomorphism
+  algebras in those disk categories and proves their algebraic properties.
 - EquivariantKhovanovHomology: the rank-two Frobenius extensions `A_{h,t}`, their base change,
   changes of variable, twists and gradings (Layer 1), circle tensors with fiberwise multiplication
   and comultiplication over an arbitrary Frobenius algebra (§2.1), closed evaluation by the
@@ -1121,9 +1240,13 @@ and gl(2) foam categories on vertex-free webs (Layer 7).
 - StratifiedAlgebras: quasi-hereditary algebras, standard modules and their
   homological theory. GrothendieckEulerForms: linear resolutions, the diagonal criterion and
   graded Cartan matrices.
-- GlNLinkHomologyFunctoriality: sign-fixed functoriality of tangle complexes under
-  tangle cobordisms, for the gl(N) tangle complexes over foams (its Layers 5–6); the tangle
+- GlNLinkHomologyFunctoriality: the shifted additive envelopes and complexes over the foam disk
+  categories (its §§1.1–1.2), the equivalence of the gl(2) disk categories with the oriented
+  Bar-Natan disk categories and the chain-level comparison of tangle complexes (its §§7.1–7.2), and
+  sign-fixed functoriality of tangle complexes under tangle cobordisms (its Layers 5–6); the tangle
   invariant of Layer 5 here is not made functorial under tangle cobordisms.
+- EquivariantGlNLinkHomology: the gl(N) tangle complexes over `Λ_N` and their Reidemeister
+  invariance (its §§2.3, 3.2), to which §7.5 applies the representable functor.
 - AnnularKhovanovHomology: the link homology of `S¹ × S²` and `#^r(S¹ × S²)`, and
   Rozansky's identification of it with Hochschild homology of tangle bimodule complexes (its
   Layer 7), together with the Hochschild homology of complexes of bimodules (its §5.4).
@@ -1138,7 +1261,9 @@ and gl(2) foam categories on vertex-free webs (Layer 7).
 **Not part of this roadmap:** the geometry of Springer fibres and of perverse sheaves on
 Grassmannians, the equivalences of `K_Λ`-modules with parabolic category `O` and with blocks of
 `GL(m|n)` (Brundan–Stroppel III and IV), the infinite and locally unital limits `K^∞_m`, blocks with
-`◦` and `×` labels, the Blanchet–Khovanov algebras, and Hochschild theory of algebras of finite
+`◦` and `×` labels, the Blanchet–Khovanov algebras, the matrix-factorization definition of web
+algebras and its comparison with foams, the Morita equivalence of web algebras with cyclotomic KLR
+algebras and the centres of web algebras for `N ≥ 3`, and Hochschild theory of algebras of finite
 global dimension beyond §6.5: Han's conjecture and the Hochschild cohomology of `Hⁿ`.
 
 Suggested homes: `TauCeti/Combinatorics/PlanarMatching/` for Layer 1,
@@ -1181,12 +1306,14 @@ for Layer 5, `TauCeti/RingTheory/HochschildHomology/Graded/` for Layer 6 and
 | Supplier and section | Contract consumed | Used in |
 | --- | --- | --- |
 | TemperleyLieb, Layer 1, §2.1, Layer 3, §5.1 | Planar matchings and counts; the diagram category and circle counts of composites; the linear category; cell modules, forms, simples over a field | §§1.1, 1.3, 3.3–3.4, 5.5 |
-| EquivariantKhovanovHomology, Conventions 4–5, §§1.1–1.5 | `FrobeniusExt R h t` with its coalgebra, base change, universal pair, changes of variable, `A_{0,0} ≅ R[ε]`, twists, graded parameter rings with `X`, `h`, `t` in degrees `−2`, `−2`, `−4` | §§2.1, 2.3–2.4, 7.3 |
+| EquivariantKhovanovHomology, Conventions 4–5, §§1.1–1.5 | `FrobeniusExt R h t` with its coalgebra, base change, universal pair, changes of variable, `A_{0,0} ≅ R[ε]`, twists, graded parameter rings with `X`, `h`, `t` in degrees `−2`, `−2`, `−4` | §§2.1, 2.3–2.4, 7.4 |
 | EquivariantKhovanovHomology, §§2.1, 3.1 | Circle tensors, `PiTensorProduct.fiberwiseMul` and the fiberwise comultiplication over any Frobenius algebra; closed evaluation by the Frobenius algebras satisfying the conditions of its §1.7, with the spanning-tree normal form as independent of the algebra | §§2.1–2.2 |
-| Foams, §§0.8, 1.3–1.4 | Coalgebra of a finite free commutative algebra with perfect trace; graded version with `c = −1`; the degree reversal `rev` | §§2.1, 2.4, 4.3, 7.1–7.3 |
+| Foams, §§0.8, 1.3–1.4 | Coalgebra of a finite free commutative algebra with perfect trace; graded version with `c = −1`; the degree reversal `rev` | §§2.1, 2.4, 4.3, 7.1–7.4 |
 | Foams, §0.10 | Graded balanced tensors over a graded base ring | §2.4 |
-| Foams, §§1.1–1.2, 2.9–2.12 | gl(N) evaluation, scalar change, circle algebras `A_{(a,N)}` with trace `ε_σ`, nilvalent circle decompositions | §§7.1–7.2 |
-| Foams, §§4.1–4.2, 7.2 | gl(N) and Bar-Natan 2-categories with closure-state 2-homs and shifts; disk categories `Can(b)` | §§7.1–7.3 |
+| Foams, §§1.1–1.2, 2.8–2.12 | gl(N) evaluation, decompositions of closed webs into shifted empty webs and their transport, scalar change, circle algebras `A_{(a,N)}` with trace `ε_σ`, nilvalent circle decompositions | §§7.1–7.3 |
+| Foams, §§4.1–4.2, 7.2 | gl(N) and Bar-Natan 2-categories with closure-state 2-homs, shifts and `w_N`; disk categories `Can(b)` and planar insertion | §§7.1–7.5 |
+| GlNLinkHomologyFunctoriality, §§1.1–1.2, 7.1–7.2 | Shifted additive envelopes `Mat(b)` and complexes over the disk categories; the equivalence of the oriented Bar-Natan disk category with the gl(2) disk category; the comparison of gl(2) tangle complexes with Bar-Natan complexes up to signs on cube vertices | §§7.3, 7.5 |
+| EquivariantGlNLinkHomology, §§2.3, 3.2 | gl(N) tangle complexes over `Λ_N` and their invariance up to homotopy equivalence | §7.5 |
 | KhovanovHomology, §§1.8, 2.2, 2.5–2.8 | Planar calculus with boundary, the quantum grading (`X` in degree `−2` on `A`), formal surface category modulo `S`, `T`, `4Tu`, grading, additive envelope | Conventions, §§5.1, 5.3 |
 | KhovanovHomology, §§3.6–3.7, 4.1, 4.4 | Formal complexes of open diagrams with planar insertion; closed evaluation and Frobenius normal form; local Reidemeister homotopies and cancellations | §§2.2, 5.3–5.4 |
 | HochschildHomologyAndHKR, §§1.1–1.2, 2.1–2.2, Layer 5 | Hochschild chains and cochains with bimodule coefficients, normalization, cup product | §6.1 |
@@ -1214,6 +1341,10 @@ for Layer 5, `TauCeti/RingTheory/HochschildHomology/Graded/` for Layer 6 and
   5.3, 5.6, 6.2; Corollaries 4.3, 4.4, 4.8, 4.9, 5.4, 5.5, 5.7, 5.9, 6.3, 6.4.
 - M. Ehrig, C. Stroppel and D. Tubbenhauer, *Generic gl2-foams, web and arc algebras*,
   arXiv:1601.08010. Theorem 3.7; Proposition 3.15.
+- M. Mackaay, *The sl_N-web algebras and dual canonical bases*, J. Algebra 409 (2014), 54–100,
+  arXiv:1308.0566. Definition 5.3; Proposition 5.4; Theorem 7.7; Corollary 7.10.
+- M. Mackaay, W. Pan and D. Tubbenhauer, *The sl3-web algebra*, Math. Z. 277 (2014), 401–479,
+  arXiv:1206.2118. Definitions 3.1, 3.8; Theorem 3.9.
 - I. Ágoston, V. Dlab and E. Lukács, *Quasi-hereditary extension algebras*, Algebr. Represent.
   Theory 6 (2003), 97–117. Theorem 1.
 - J.-L. Loday, *Cyclic homology*, 2nd ed., Grundlehren 301, Springer, 1998. §§1.1–1.2.
