@@ -1,5 +1,6 @@
 import Mathlib
 import TauCeti.Algebra.Homology.DerivedCategory.Bounded.Basic
+import TauCeti.CategoryTheory.Exact.ExtensionClosed
 
 /-!
 # Realization functors and simple-minded collections: target signatures
@@ -18,10 +19,15 @@ heart `t.heart = t.le 0 ⊓ t.ge 0`; a t-structure is bounded when every object 
 containing it and the zero objects that is closed under extensions in distinguished triangles; a
 family generates when every object is zero or lies in Mathlib's `triangEnvelope` of its members
 (the envelope of the empty family is empty, so the zero objects are added); filtered triangulated
-categories follow Beilinson: decreasing filtrations, `s` raises the filtration index,
-`DF(≥ 1) = s(DF(≥ 0))`, and `α : 𝟭 ⟶ s`.
+categories follow Beilinson and Schnürer: decreasing filtrations, `s` raises the filtration index,
+`DF(≥ 1) = s(DF(≥ 0))`, `α : 𝟭 ⟶ s` compatible with the shifts, and the axiom (fcat7) of
+Schnürer's *Homotopy categories and idempotent completeness, weight structures and weight complex
+functors*, §7.2, which the proof of triangulatedness of the realization functor uses.
 
 Stated here:
+
+* Dyer's exact structure on an extension-closed subcategory without negative self-extensions
+  (Layer 0);
 
 * simple-minded collections, and the theorem that a simple-minded collection is the set of simple
   objects of the finite-length heart of a bounded t-structure, the only t-structure whose heart
@@ -117,6 +123,17 @@ theorem le_zero_iff_of_hasLengthHeart (t : TStructure C) (ht : ∀ X, t.bounded 
       ∀ f : X ⟶ L.obj⟦m⟧, f = 0 := by
   sorry
 
+/-- Layer 0, §0.6 (Dyer, *Exact subcategories of triangulated categories*, Theorem 2.1(a)): a full
+additive extension-closed subcategory with no maps `X → Y[-1]` between its objects carries an
+exact structure whose conflations are the sequences that extend to distinguished triangles. -/
+theorem exists_exactStructure_of_extensionClosed (P : ObjectProperty C) [P.ContainsZero]
+    [P.IsClosedUnderIsomorphisms] [P.IsClosedUnderBinaryProducts] [P.IsTriangulatedClosed₂]
+    (hP : ∀ ⦃X Y : C⦄, P X → P Y → ∀ f : X ⟶ Y⟦(-1 : ℤ)⟧, f = 0) :
+    ∃ E : TauCeti.ExactStructure P.FullSubcategory, ∀ S : ShortComplex P.FullSubcategory,
+      E.Conflation S ↔ ∃ h : S.X₃.obj ⟶ S.X₁.obj⟦(1 : ℤ)⟧,
+        Triangle.mk S.f.hom S.g.hom h ∈ distTriang C := by
+  sorry
+
 end Triangulated
 
 section FiniteDimensionalAlgebra
@@ -140,10 +157,30 @@ section Filtered
 variable {DF : Type u₁} [Category.{v₁} DF] [Preadditive DF] [HasZeroObject DF] [HasShift DF ℤ]
   [∀ n : ℤ, (shiftFunctor DF n).Additive] [Pretriangulated DF] [IsTriangulated DF]
 
-/-- Layer 4, §4.1 (Beilinson, Appendix, the definition of an f-category, in the form of the
-README's Convention 7): `(DF, DF(≥ 0), DF(≤ 0), s, α)` is a filtered triangulated category. -/
+/-- Layer 4, §4.1 (Neeman, *Some new axioms for triangulated categories*, Definition 2.4; BBD,
+1.1.11; Psaroudakis–Vitória, Remark 3.10): a morphism of triangles `φ : T₁ ⟶ T₂` is *middling
+good* when it is the top half of a `3 × 3` diagram whose rows `T₁`, `T₂`, `T₃` and whose three
+columns are distinguished, whose squares commute, and whose bottom right square anticommutes. -/
+def IsMiddlingGood {T₁ T₂ : Triangle DF} (φ : T₁ ⟶ T₂) : Prop :=
+  ∃ (T₃ : Triangle DF) (ψ : T₂ ⟶ T₃) (δ₁ : T₃.obj₁ ⟶ T₁.obj₁⟦(1 : ℤ)⟧)
+    (δ₂ : T₃.obj₂ ⟶ T₁.obj₂⟦(1 : ℤ)⟧) (δ₃ : T₃.obj₃ ⟶ T₁.obj₃⟦(1 : ℤ)⟧),
+    T₃ ∈ distTriang DF ∧
+    Triangle.mk φ.hom₁ ψ.hom₁ δ₁ ∈ distTriang DF ∧
+    Triangle.mk φ.hom₂ ψ.hom₂ δ₂ ∈ distTriang DF ∧
+    Triangle.mk φ.hom₃ ψ.hom₃ δ₃ ∈ distTriang DF ∧
+    T₃.mor₁ ≫ δ₂ = δ₁ ≫ T₁.mor₁⟦(1 : ℤ)⟧' ∧
+    T₃.mor₂ ≫ δ₃ = δ₂ ≫ T₁.mor₂⟦(1 : ℤ)⟧' ∧
+    T₃.mor₃ ≫ δ₁⟦(1 : ℤ)⟧' = -(δ₃ ≫ T₁.mor₃⟦(1 : ℤ)⟧')
+
+/-- Layer 4, §4.1 (Beilinson, Appendix, the definition of an f-category; Schnürer, *Homotopy
+categories and idempotent completeness, weight structures and weight complex functors*,
+Definition 6.1 and axiom (fcat7) of §7.2; Psaroudakis–Vitória, Definition 3.1 and Remark 3.10):
+`(DF, DF(≥ 0), DF(≤ 0), s, α)` is a filtered triangulated category in the form of the README's
+Convention 7. The last field is (fcat7): for a morphism `f : X ⟶ Y`, the morphism from the
+truncation triangle `σ_{≥ 1} X → X → σ_{≤ 0} X` of `X` to `s` of that of `Y`, given by `α ∘ f` and
+`α` composed with the induced maps of truncations, is middling good. -/
 structure IsFilteredTriangulated (ge0 le0 : ObjectProperty DF) (s : DF ⥤ DF) [s.CommShift ℤ]
-    [s.IsTriangulated] [s.IsEquivalence] (α : 𝟭 DF ⟶ s) : Prop where
+    [s.IsTriangulated] [s.IsEquivalence] (α : 𝟭 DF ⟶ s) [NatTrans.CommShift α ℤ] : Prop where
   ge0_isTriangulated : ge0.IsTriangulated
   le0_isTriangulated : le0.IsTriangulated
   /-- `DF(≥ 1) ⊆ DF(≥ 0)`, where `DF(≥ 1)` is the essential image of `DF(≥ 0)` under `s`. -/
@@ -159,9 +196,16 @@ structure IsFilteredTriangulated (ge0 le0 : ObjectProperty DF) (s : DF ⥤ DF) [
   exists_triangle : ∀ X : DF, ∃ (A B : DF) (f : A ⟶ X) (g : X ⟶ B) (h : B ⟶ A⟦(1 : ℤ)⟧),
     Triangle.mk f g h ∈ distTriang DF ∧ ge0.map s A ∧ le0 B
   α_app_obj : ∀ X : DF, α.app (s.obj X) = s.map (α.app X)
-  /-- For `X ∈ DF(≤ 0)` and `Y ∈ DF(≥ 1)`, composition with `α_Y` is bijective. -/
-  bijective_comp_α : ∀ ⦃X Y : DF⦄, le0 X → ge0.map s Y →
+  /-- For `X ∈ DF(≤ 0)` and `Y ∈ DF(≥ 0)`, composition with `α_Y` is a bijection
+  `Hom(X, Y) → Hom(X, sY)` (Schnürer's (fcat6), with `Y` in place of `s⁻¹ Y`). -/
+  bijective_comp_α : ∀ ⦃X Y : DF⦄, le0 X → ge0 Y →
     Function.Bijective (fun f : X ⟶ Y ↦ f ≫ α.app Y)
+  /-- (fcat7): the morphism of truncation triangles induced by `α ∘ f` is middling good. -/
+  isMiddlingGood : ∀ (T₁ T₂ : Triangle DF), T₁ ∈ distTriang DF → T₂ ∈ distTriang DF →
+    ge0.map s T₁.obj₁ → le0 T₁.obj₃ → ge0.map s T₂.obj₁ → le0 T₂.obj₃ →
+    ∀ (φ : T₁ ⟶ T₂) (ψ : T₁ ⟶ s.mapTriangle.obj T₂),
+      ψ.hom₁ = φ.hom₁ ≫ α.app T₂.obj₁ → ψ.hom₂ = φ.hom₂ ≫ α.app T₂.obj₂ →
+      ψ.hom₃ = φ.hom₃ ≫ α.app T₂.obj₃ → IsMiddlingGood ψ
 
 variable {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [IsTriangulated D]
@@ -169,23 +213,26 @@ variable {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D] [HasS
 /-- Layer 4, §4.1: a filtered enhancement of `D`: a filtered triangulated category with a fully
 faithful triangulated functor from `D` onto `DF(≥ 0) ∩ DF(≤ 0)`. -/
 structure IsFilteredEnhancement (ge0 le0 : ObjectProperty DF) (s : DF ⥤ DF) [s.CommShift ℤ]
-    [s.IsTriangulated] [s.IsEquivalence] (α : 𝟭 DF ⟶ s) (i : D ⥤ DF) [i.CommShift ℤ]
+    [s.IsTriangulated] [s.IsEquivalence] (α : 𝟭 DF ⟶ s) [NatTrans.CommShift α ℤ]
+    (i : D ⥤ DF) [i.CommShift ℤ]
     [i.IsTriangulated] : Prop where
   isFilteredTriangulated : IsFilteredTriangulated ge0 le0 s α
   full : i.Full
   faithful : i.Faithful
   essImage_eq : i.essImage = ge0 ⊓ le0
 
-/-- Layer 4, §4.4 (BBD, §3.1 and Remark 3.1.17; Beilinson, Appendix): a bounded t-structure on
-`D` with a filtered enhancement has a t-exact triangulated realization functor from the bounded
-derived category of its heart, extending the inclusion of the heart, and inducing bijections
-`Extⁱ_A(X, Y) → Hom_D(X, Y[i])` for `i ≤ 1` and injections for `i = 2`. -/
+/-- Layer 4, §4.4 (BBD, §3.1 and Remark 3.1.17; Beilinson, Appendix; Psaroudakis–Vitória,
+Theorem 3.11, with Theorem A.3 of its appendix by Cabezuelo Fernández and Schnürer for
+triangulatedness, which uses (fcat7)): a bounded t-structure on `D` with a filtered enhancement
+has a t-exact triangulated realization functor from the bounded derived category of its heart,
+extending the inclusion of the heart, and inducing bijections `Extⁱ_A(X, Y) → Hom_D(X, Y[i])` for
+`i ≤ 1` and injections for `i = 2`. -/
 theorem exists_realization (A : Type u) [Category.{v} A] [Abelian A]
     [HasDerivedCategory.{w} A] (t : TStructure D) (ht : ∀ X, t.bounded X)
     (e : A ≌ t.heart.FullSubcategory)
     (ge0 le0 : ObjectProperty DF) (s : DF ⥤ DF) [s.CommShift ℤ] [s.IsTriangulated]
-    [s.IsEquivalence] (α : 𝟭 DF ⟶ s) (i : D ⥤ DF) [i.CommShift ℤ] [i.IsTriangulated]
-    (hDF : IsFilteredEnhancement ge0 le0 s α i) :
+    [s.IsEquivalence] (α : 𝟭 DF ⟶ s) [NatTrans.CommShift α ℤ] (i : D ⥤ DF) [i.CommShift ℤ]
+    [i.IsTriangulated] (hDF : IsFilteredEnhancement ge0 le0 s α i) :
     ∃ (F : DerivedCategory.Bounded A ⥤ D) (_ : F.CommShift ℤ) (_ : F.IsTriangulated),
       Nonempty (TauCeti.DerivedCategory.Bounded.singleFunctor A 0 ⋙ F ≅ e.functor ⋙ t.heart.ι) ∧
       F.TExact (DerivedCategory.TStructure.t : TStructure (DerivedCategory A)).onBounded t ∧
