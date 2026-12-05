@@ -58,10 +58,9 @@ by forgetting the puncture. [Foams](../Foams/README.md) supplies the Bar-Natan m
 [TemperleyLieb](../TemperleyLieb/README.md) and the affine layer of
 [TemperleyLiebOperatorAlgebras](../TemperleyLiebOperatorAlgebras/README.md) supply the
 Temperley–Lieb evaluation representation and the affine diagrams that the essential-circle
-calculus realizes. The sibling KhovanovArcAlgebras roadmap supplies the arc algebras `Hⁿ`, the
-tangle bimodules and their Hochschild homology, consumed in the `S¹ × S²` layer, and the sibling
-roadmap [Gl2LinkHomologyFunctoriality](https://github.com/TauCetiProject/TauCetiRoadmap/pull/3771)
-supplies the tangle diagrams with labelled components on which the annular closure is defined.
+calculus realizes. The KhovanovArcAlgebras roadmap (open PR 3776) supplies the arc algebras `Hⁿ`,
+the tangle bimodules and their Hochschild homology, consumed in the `S¹ × S²` layer, and the
+Gl2LinkHomologyFunctoriality roadmap (open PR 3771) supplies the tangle diagrams with labelled components on which the annular closure is defined.
 
 Layer 1 defines annular diagrams as annular closures of tangle diagrams, with their essential
 circles, nesting and moves. Layer 2 relates them to smooth links in a solid torus. Layer 3 builds
@@ -79,7 +78,7 @@ statement about smooth links in §3.6. Layer 4 needs Layer 3 and TemperleyLieb. 
 Layer 3, Foams Layers 3–4 and 7, and for its last section ZigzagPreprojective Layer 8. Layer 6
 generalizes Layers 1–3 from the annulus to an arbitrary compact oriented surface; it is placed
 after them because its proofs reuse theirs. Layer 7 needs Layers 1–3 and, for its Hochschild
-description, the sibling KhovanovArcAlgebras roadmap. Each subsection's *Needs:* line lists its
+description, the KhovanovArcAlgebras roadmap (open PR 3776). Each subsection's *Needs:* line lists its
 inputs.
 
 ## Conventions
@@ -131,7 +130,7 @@ inputs.
 
 ### 1.1 Annular closures of tangle diagrams
 
-A *balanced tangle diagram* on `m` strands is a tangle diagram of Gl2LinkHomologyFunctoriality §2.1,
+A *balanced tangle diagram* on `m` strands is a tangle diagram of Gl2LinkHomologyFunctoriality (PR 3771) §2.1,
 all labels `1`, that is an open model of KhovanovHomology §1.6 in the square, with `m` boundary ports
 on the bottom edge and `m` on the top edge in the positions of Convention 2 and no ports on the
 vertical edges. Construct the annular closure `T̂` as a closed open model in `ℝ² ∖ {0}` by gluing the
@@ -150,7 +149,7 @@ crossing of the letter `(i, ε)` between positions `i` and `i + 1`, as in the mo
 `TauCeti.PDCode.SmoothingEquiv`; in particular `TauCeti.BraidWord.closure β` is planar, which Tau
 Ceti does not yet state.
 
-*Needs:* KhovanovHomology §§1.6, 1.8, 8.7; Gl2LinkHomologyFunctoriality §2.1; Foams §7.2; Tau Ceti
+*Needs:* KhovanovHomology §§1.6, 1.8, 8.7; Gl2LinkHomologyFunctoriality (PR 3771) §2.1; Foams §7.2; Tau Ceti
 `TauCeti.BraidWord`, `TauCeti.BraidWord.closure`, `TauCeti.BraidWord.closure_nil`,
 `TauCeti.PDCode.IsPlanar`, `TauCeti.PDCode.SmoothingEquiv`.
 
@@ -232,7 +231,7 @@ Define the *annular moves* on balanced tangle diagrams, with explicit data in th
 KhovanovHomology §1.3 move words:
 
 - planar equivalence of tangle diagrams fixing the boundary, and the Reidemeister moves of
-  Gl2LinkHomologyFunctoriality §3.1 inside the square;
+  Gl2LinkHomologyFunctoriality (PR 3771) §3.1 inside the square;
 - *conjugation*: for tangle diagrams `T₁` from `m` to `m′` endpoints and `T₂` from `m′` to `m`, the
   closures of `T₂ ∘ T₁` and `T₁ ∘ T₂` are related.
 
@@ -248,7 +247,7 @@ that the Markov stabilization `β ↦ β σ_m` on `m + 1` strands is not an annu
 closure of the trivial word on one strand and of `σ₁` on two strands have annular homology of
 different ranks (§3.8).
 
-*Needs:* §§1.1–1.3; KhovanovHomology §1.3; Gl2LinkHomologyFunctoriality §3.1; Tau Ceti
+*Needs:* §§1.1–1.3; KhovanovHomology §1.3; Gl2LinkHomologyFunctoriality (PR 3771) §3.1; Tau Ceti
 `TauCeti.OrientedPDCode.ReidemeisterEquiv`.
 
 ### Examples
@@ -259,7 +258,7 @@ different ranks (§3.8).
 
 ### Dependencies
 
-KhovanovHomology Layer 1 and §8.7; Gl2LinkHomologyFunctoriality §§2.1, 3.1; Foams §7.2. Tau Ceti:
+KhovanovHomology Layer 1 and §8.7; Gl2LinkHomologyFunctoriality (PR 3771) §§2.1, 3.1; Foams §7.2. Tau Ceti:
 PD-codes, planarity, resolution circles and their transports, braid words and their closures.
 
 ## Layer 2: links in the solid torus
@@ -595,6 +594,10 @@ Layer 8 of [RepresentationTheory](../RepresentationTheory/SchurWeyl/README.md); 
   dimension `2`. `n = 3`: `C_3 = 5 = 1² + 2²`, from `V^{⊗3} ≅ V_(3) ⊕ V_(1)^{⊕2}`.
 - `τ^n` acts by the identity on `AKh(Cₙ)` although `τ^n ≠ 1` in `ATL_n(2)`
   (TemperleyLiebOperatorAlgebras §4.1, Checks): the representation is not faithful on the winding.
+- Consistency with the TemperleyLieb extension (open PR 3796), §8.9: the images of planar matchings
+  under the evaluation at `q = 1` of §4.3 are `± J_m Φ(D) J_n`, with `Φ` the `SL₂`-equivariant
+  evaluation and `J_n` the sign `diag(1, −1)` on the tensor factors in odd positions; so the
+  planar matchings act linearly independently, as the dimension count of this section requires.
 
 ### Examples
 
@@ -815,13 +818,13 @@ complex because the differential only adds `B`-smoothings. Prove Rozansky's stab
 for every cochain degree `i` there is `K` such that `π_k` induces isomorphisms on the cohomology in
 degree `i`, in every quantum degree, for all `k ≥ K`. The route: the kernel of `π_k` is filtered by
 the cubes in which some crossing of the last twist is `B`-smoothed, and Rozansky's estimate (or the
-Gaussian elimination of Gl2LinkHomologyFunctoriality §1.3 applied to the torus braid, as in Rozansky,
+Gaussian elimination of Gl2LinkHomologyFunctoriality (PR 3771) §1.3 applied to the torus braid, as in Rozansky,
 §§3–4) shows that its cohomology vanishes in degrees below a bound growing linearly in `k`. Define
 `khR(T; R)` in each bidegree as the stable value, with the normalization by the crossings of `T`
 only: cochain shift `n₋(T)` and quantum shift `n₊(T) − 2n₋(T)`, the crossings of the twists entering
 unoriented (`A`-smoothing first, as the bracket does).
 
-*Needs:* §1.2; Gl2LinkHomologyFunctoriality §§1.2–1.3; KhovanovHomology §§3.1–3.2, 6.4; Tau Ceti
+*Needs:* §1.2; Gl2LinkHomologyFunctoriality (PR 3771) §§1.2–1.3; KhovanovHomology §§3.1–3.2, 6.4; Tau Ceti
 `TauCeti.PDCode.khovanovBracket`, `TauCeti.BraidWord`.
 
 **Checks.**
@@ -834,7 +837,8 @@ unoriented (`A`-smoothing first, as the bracket does).
 ### 7.3 The Hochschild description and invariance
 
 Prove Rozansky's theorem: `khR(T; R)` is isomorphic, with explicit shifts, to the Hochschild homology
-`HH(Hⁿ, 𝒦(T))` of Khovanov's complex of `Hⁿ`-bimodules of `T` (KhovanovArcAlgebras), viewing `T` as a
+`HH(Hⁿ, 𝒦(T))` of Khovanov's complex of `Hⁿ`-bimodules of `T` (KhovanovArcAlgebras, PR 3776,
+§5.4), viewing `T` as a
 tangle from `2n` to `2n` points. The route: the stable complex is the closure of `T` with Rozansky's
 infinite twist inserted, the infinite twist is a projective resolution of the identity bimodule
 (the categorified Jones–Wenzl projector), and closing up a bimodule complex against a projective
@@ -845,8 +849,9 @@ invariant `Kh(L; R)` of links in `S¹ × S²` meeting a sphere in `2n` points. P
 Khovanov homology of a link in a ball, and that its graded Euler characteristic is the stable
 evaluation of Rozansky, a power series in `q` (Rozansky, §§1, 6).
 
-*Needs:* §§5.4, 7.1–7.2; KhovanovArcAlgebras (the algebras `Hⁿ`, tangle bimodule complexes and their
-invariance); KhovanovHomology §4.5.
+*Needs:* §§5.4, 7.1–7.2; KhovanovArcAlgebras (PR 3776, §2.3 the algebras `Hⁿ`, §§5.1–5.4 tangle
+bimodules, their composition and the invariance of tangle complexes, §6.1 bigraded Hochschild
+homology with bimodule coefficients); KhovanovHomology §4.5.
 
 ### 7.4 Links in `#^r(S¹ × S²)`
 
@@ -864,13 +869,18 @@ homology for links in #^r(S²×S¹)*, Michigan Math. J. 70 (2021), main theorem)
 
 ### Dependencies
 
-Layers 1–3 and §5.4. Gl2LinkHomologyFunctoriality Layer 1; KhovanovArcAlgebras; GeometricTopology
+Layers 1–3 and §5.4. Gl2LinkHomologyFunctoriality (PR 3771) Layer 1; KhovanovArcAlgebras (PR 3776)
+§§2.3, 5.1–5.4, 6.1; GeometricTopology
 §§1.3–1.5, 3.3. Tau Ceti: the unnormalized Khovanov complex and braid words.
 
 ## Downstream consumers
 
-- The sibling SkeinLasagnaModules roadmap uses the `S¹ × S²` and `#^r(S¹ × S²)` homology of
-  §§7.3–7.4 as the input link homology of skein lasagna modules with one-dimensional inputs.
+- The TemperleyLieb extension (open PR 3796) records, in its §8.9, how the evaluation at `q = 1`
+  used in §4.3 here relates to the `SL₂`-equivariant evaluation functor; nothing there depends on
+  this roadmap.
+- The SkeinLasagnaModules roadmap (open PR 3777) treats one-handles through its own coinvariants
+  (its §5.4) and does not consume Layer 7; a comparison of skein lasagna modules of `S¹ × B³` with
+  the `S¹ × S²` homology of §§7.3–7.4 is not a target of either roadmap.
 
 ## Scope and ownership
 
@@ -901,7 +911,8 @@ roadmap of its own, built on the material here.
   planar calculus (§§1.6, 1.8), the formal surface category and its evaluation (§§2.5–2.8, 3.6–3.7),
   Reidemeister invariance (Layer 4), mirror duality (§5.4), the `T(2, m)` computations (§6.4) and the
   plane geometry (Layer 8). Every annular statement here specializes to it.
-- [Gl2LinkHomologyFunctoriality](https://github.com/TauCetiProject/TauCetiRoadmap/pull/3771) owns
+- [Gl2LinkHomologyFunctoriality](https://github.com/TauCetiProject/TauCetiRoadmap/pull/3771) (open
+  PR 3771) owns
   labelled tangle diagrams (§2.1), their Reidemeister moves (§3.1), bounded complexes over disk
   categories and Gaussian elimination (§§1.2–1.3). The sign-fixed functoriality of link homology is
   its; annular functoriality is outside this roadmap.
@@ -916,8 +927,9 @@ roadmap of its own, built on the material here.
   algebras with bimodule coefficients (§1.1) and the Tor comparison (§4.5).
 - [ZigzagPreprojective](../ZigzagPreprojective/README.md) owns zigzag algebras and the
   Khovanov–Seidel braid complexes (§8.1).
-- The sibling KhovanovArcAlgebras roadmap owns the arc algebras `Hⁿ`, Khovanov's tangle bimodules and
-  their invariance.
+- The KhovanovArcAlgebras roadmap (open PR 3776) owns the arc algebras `Hⁿ` (§2.3), Khovanov's tangle
+  bimodules and the invariance of tangle complexes (§§5.1–5.4), and bigraded Hochschild homology of
+  graded algebras with bimodule coefficients (§6.1).
 - [GeometricTopology](../GeometricTopology/README.md) owns collars, gluing, connected sum, tubular
   neighbourhoods, compact surfaces and isotopy extension (§§1.3–1.5, 1.7, 3.3) and braid closures
   (§4.2); [DiagrammaticCoherence](../DiagrammaticCoherence/README.md) owns Morse words of tangles
@@ -993,8 +1005,9 @@ representation and its faithfulness); TemperleyLiebOperatorAlgebras §2.1 (the s
 - DiagrammaticCoherence §1.5, consumed in §2.2.
 - GeometricTopology §§1.3–1.5, 1.7, 3.3, 4.2, consumed in Layers 2, 6 and 7.
 - AlgebraicTopology Layer 1, consumed in §6.1.
-- The sibling KhovanovArcAlgebras roadmap (the arc algebras `Hⁿ`, Khovanov's tangle bimodule complexes
-  and their invariance), consumed in §7.3.
+- KhovanovArcAlgebras (open PR 3776) §2.3 (the arc algebras `Hⁿ`), §§5.1–5.4 (Khovanov's tangle
+  bimodules, composition, tangle complexes and their invariance) and §6.1 (bigraded Hochschild
+  homology with bimodule coefficients), consumed in §7.3.
 
 ## References
 
