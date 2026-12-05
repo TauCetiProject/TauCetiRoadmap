@@ -24,10 +24,10 @@ the mixed case alike; in the mixed case the argument follows Andersen's sketch. 
 simple factor the alcove is cut out by the highest root or by the highest short root, according to
 whether the lacing number divides `ℓ`; the central directions of `X` are unconstrained, so for
 `GL_n` the alcove is `{λ₁ ≥ ⋯ ≥ λ_n, λ₁ − λ_n ≤ ℓ − n}`. Their quantum dimensions are the values of
-the quantum Weyl dimension formula, and the fusion rules are given by the Kac–Walton formula, an
-alternating sum of classical tensor multiplicities over the affine Weyl group. Along the way the
-roadmap builds the generic-`q` theory it needs (simplicity of Weyl modules and complete
-reducibility, from KacMoody, Part II). It proves that the integral form
+the quantum Weyl dimension formula. In characteristic zero, and at `q = ±1` in characteristic `p`,
+the fusion rules are given by the Kac–Walton formula, an alternating sum of classical tensor
+multiplicities over the affine Weyl group. Along the way the roadmap builds the generic-`q` theory
+it needs (simplicity of Weyl modules and complete reducibility, from KacMoody, Part II). It proves that the integral form
 `V_A(λ₁) ⊗_A ⋯ ⊗_A V_A(λ_r)` over `A = ℤ[v, v⁻¹]` has a filtration by `A`-direct summands with
 Weyl-lattice subquotients, by Lusztig's canonical bases and based modules, so that by base change
 tensor products of Weyl modules have Weyl filtrations over every field and at every `q`. It proves
@@ -1081,8 +1081,8 @@ objects are the `T(λ)` with `quantumDim T(λ) ≠ 0`, for every `ℓ` and every
   (their Corollary 2.2). The proof is the same at `q = ±1` in characteristic `p`.
 - **The mixed case** (`char k = p > 0`, `q² ≠ 1` a root of unity, so that `ℓ = ord(q²)` is prime to
   `p`; Sawin's bound in its `q² ≠ 1` form). The same holds: `T(λ)` is non-negligible if and only if
-  `λ ∈ C_ℓ`, with `quantumDim T(λ) = d_λ(q)`, and the alternating-sum formula and fusion rule of
-  the previous item hold with this `ℓ`. The argument follows Andersen's sketch: Andersen,
+  `λ ∈ C_ℓ`, with `quantumDim T(λ) = d_λ(q)`, and the quotient is semisimple with simple objects
+  the `T(λ)`, `λ ∈ C_ℓ`. The argument follows Andersen's sketch: Andersen,
   arXiv:1802.08706v3, §6 (where `k` is an arbitrary field and `q` a root of unity) and §6.1,
   Theorem 6.1, whose proof is "the exact same arguments as in the modular case", namely the proof
   of its Theorem 3.3. This roadmap makes that sketch a target, in these steps:
@@ -1306,6 +1306,9 @@ Layers 0–4 and 7–9, with 1.7; TemperleyLieb Layers 3 and 7; ReductiveGroups 
   - A characteristic-zero hypothesis appears only on the targets that use it, and is stated there.
   - Below Sawin's bound, Layer 9 constructs the semisimplification and characterizes its simple
     objects (9.2) but does not list them.
+  - In the mixed case the fusion rules are not established: Andersen's §6 gives the alcove
+    description and the semisimple quotient but no multiplicity formula, and the alternating-sum
+    formula of 9.3 is proved only in characteristic `0` and at `q = ±1`.
 - **Owned here:** for every root datum `G` of finite type, the category `Rep_q(G)` of type-1
   modules at every `q ∈ kˣ` with its braiding and twist, the change of root datum (1.7), Weyl, dual
   Weyl and tilting modules of `Rep_q(G)` at every `q`, the translation of generic-`q` simplicity and

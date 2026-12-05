@@ -298,8 +298,10 @@ characteristic `0`, or of characteristic `p` with `q² ≠ 1` (the mixed case, R
 Andersen's sketch), for `q` satisfying Sawin's bound and `s` with `s^L = q`, there is a braided
 spherical fusion category whose simple classes are indexed by `C_ℓ ∩ X`, with
 `quantumDim T(λ) = d_λ(q)`, twist `q^((λ, λ+2ρ))` on `T(λ)` for the twist
-`TauCeti.balancedOfBraidedPivotal` of its braiding and pivotal structure, and fusion coefficients
-given by the Kac–Walton formula. The README's `C(G, q, s)` is the intended witness. -/
+`TauCeti.balancedOfBraidedPivotal` of its braiding and pivotal structure, and, in characteristic
+`0`, fusion coefficients given by the Kac–Walton formula (README 9.5; the mixed-case fusion rules
+are not established, see Scope and ownership). The README's `C(G, q, s)` is the intended
+witness. -/
 theorem exists_fusionCategory_alcove [Fintype P.weylGroup] (X : Submodule ℤ M)
     (hroot : ∀ i, P.root i ∈ X) (hX : ∀ x ∈ X, IsIntegralWeight b x)
     (k : Type) [Field k] [IsAlgClosed k]
@@ -313,7 +315,8 @@ theorem exists_fusionCategory_alcove [Fintype P.weylGroup] (X : Submodule ℤ M)
         (∀ S, quantumDim S.repr = qWeylDim b q (e S : M) • 𝟙 (𝟙_ C)) ∧
         (∀ S, (balancedOfBraidedPivotal C).twist.hom.app S.repr =
           ((qForm b X s (e S : M) ((e S : M) + 2 • weylVector P b) : kˣ) : k) • 𝟙 S.repr) ∧
-        ∀ S T U, (fusionCoeff k S T U : ℤ) = kacWalton b (level q) (e S) (e T) (e U) := sorry
+        (CharZero k → ∀ S T U, (fusionCoeff k S T U : ℤ) = kacWalton b (level q) (e S) (e T) (e U)) :=
+    sorry
 
 /-! ## Layer 10.1: rank one -/
 
