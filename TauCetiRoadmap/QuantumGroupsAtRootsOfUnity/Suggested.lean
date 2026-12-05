@@ -48,7 +48,8 @@ irreducible, crystallographic and a root system, together with a weight lattice 
 
 Stated with `sorry`: the alcove facts of 0.3 (finiteness, stability under `−w₀`, `0 ∈ C_ℓ` iff
 Sawin's bound, the integer-level description, and the fundamental-domain property for the dot
-action of `W_ℓ`); the divisibility behind `d_λ`, its character formula, and its alternation and
+action of `W_ℓ`); the strong linkage relation `↑` of 7.2 and the fact that it stays in one
+`W_ℓ`-dot orbit; the divisibility behind `d_λ`, its character formula, and its alternation and
 zeros under Sawin's bound (0.4); the general semisimplification theorem (9.1) for an
 abstract category satisfying the README's named hypotheses; the rank-one fusion rules for `SL₂`
 (10.1); and the alcove description, fusion hypotheses, twists and Kac–Walton formula (2.3,
@@ -69,7 +70,8 @@ which QuantumEnvelopingAlgebras' `Suggested.lean` reports as not statable there.
 Not stated here, because they are statements about `Rep_q(G)` or `Tilt_q(G)` at a root of unity:
 the category of type-1 modules and its structure (Layer 1), the braiding, ribbon structure and the
 twist on all Weyl modules (Layer 2), the double-braiding scalars (3.4), Weyl filtrations of tensor
-products (Layers 4 and 6), canonical bases (Layer 5, which needs `U_A`), linkage (Layer 7), the
+products and based modules (Layers 4 and 6), canonical bases (Layer 5, which needs `U_A`), quantum
+induction and linkage (Layer 7, whose strong linkage relation is defined below), the
 tilting classification and tensor closure (Layer 8), the definition 9.2 itself, the sign
 comparison (1.6), the change of root datum (1.7), the comparison of `Tilt_q(SL₂)` with
 Temperley–Lieb at every `q ∈ kˣ` (10.2), and its consequences for `PGL₂` and `GL₂` (10.3).
@@ -118,7 +120,7 @@ def coxeterNumber : ℤ := b.flip.height (highestShortRoot b) + 1
 
 /-- `ℓ = ord(q²)`: QuantumEnvelopingAlgebras' `L`, Sawin's `l'` and Rowell's `ℓ`. It is `0` when
 `q²` has infinite order. This is the README's `ℓ` for `q² ≠ 1`; at `q² = 1` the README uses
-`ℓ = char k` with every `ℓ_β = ℓ` (Conventions), and the `q = ±1` statements (0.4, 7.3, 9.3,
+`ℓ = char k` with every `ℓ_β = ℓ` (Conventions), and the `q = ±1` statements (0.4, 7.2–7.3, 9.3,
 10.1) are not stated in this file. At `q = ±1` this definition gives `1`, so Sawin's bound fails
 and the statements below that assume it are vacuous there. -/
 def level {k : Type*} [Field k] (q : kˣ) : ℕ := orderOf (q ^ 2)
@@ -189,6 +191,23 @@ theorem existsUnique_mem_alcove_affineDotOrbit {ℓ : ℕ} (hℓ : 0 < ℓ) {x :
     (hx : IsIntegralWeight b x) (hreg : ¬ OnAlcoveWall b ℓ (x + weylVector P b)) :
     ∃! y, y ∈ alcove b ℓ ∧
       ∃ w : P.weylGroup, ∃ γ ∈ affineTranslations b ℓ, y = dotAction P b w x + γ := sorry
+
+/-- **One step of strong linkage** (README 7.2): `y = s_(β,n)·x` for a positive root `β` and an
+integer `n`, with `y ≤ x`, that is `⟨x+ρ, β^∨⟩ − nℓ_β ≥ 0`. -/
+def LinkageStep (ℓ : ℕ) (x y : M) : Prop :=
+  ∃ β : ι, b.IsPos β ∧ ∃ n : ℤ,
+    0 ≤ P.coroot' β (x + weylVector P b) - n * rootLevel b ℓ β ∧
+      y = x - (P.coroot' β (x + weylVector P b) - n * rootLevel b ℓ β) • P.root β
+
+/-- **Strong linkage** `y ↑ x` (README 7.2): a chain of linkage steps from `x` down to `y`. The
+strong linkage principle says that every composition factor `L(μ)` of `∇(λ)` has `μ ↑ λ`, for
+every field and every root of unity; it is a statement about `Rep_q(G)` and is not stated here. -/
+def StronglyLinked (ℓ : ℕ) (y x : M) : Prop := Relation.ReflTransGen (LinkageStep b ℓ) x y
+
+/-- **Strongly linked weights lie in one `W_ℓ`-dot orbit** (README 7.2): `y ↑ x` gives
+`y = w·x + γ` with `w ∈ W` and `γ ∈ M_ℓ`. -/
+theorem StronglyLinked.exists_affineDotOrbit {ℓ : ℕ} {x y : M} (h : StronglyLinked b ℓ y x) :
+    ∃ w : P.weylGroup, ∃ γ ∈ affineTranslations b ℓ, y = dotAction P b w x + γ := sorry
 
 /-! ## Layer 0.4: the quantum Weyl dimension -/
 
