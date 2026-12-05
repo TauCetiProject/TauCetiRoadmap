@@ -1056,10 +1056,11 @@ Outside this roadmap, with the reason:
 - The EquivariantGlNLinkHomology roadmap consumes Layer 1 at every rank, the colored tangle
   diagrams of §2.1, the movie maps and functors of §§5.3–5.4 and 6.2 as its cobordism maps, the
   functor in `S³` of Layer 8, and the comparison with Khovanov homology of §§7.1–7.2.
-- The SkeinLasagnaModules roadmap consumes, at `N = 2`, the simple resolutions of §4.3, the functor
-  and monoidality of §6.2, the circle algebra, `T`-family and closed-surface values of §§7.4–7.5, the
-  comparison with Khovanov homology of §§7.1–7.3, and the functor on links in abstract 3-balls and
-  3-spheres with the sweep-around move and the monoidality of §§8.1–8.3.
+- The SkeinLasagnaModules roadmap consumes, at every `N`, the functor on links in abstract 3-balls
+  and 3-spheres with the sweep-around move and the monoidality of §§8.1–8.3 (its instance of an
+  abstract functorial link homology), the simple resolutions of §4.3 and the functor and
+  monoidality of §6.2; at `N = 2` it also consumes the circle algebra, `T`-family and closed-surface
+  values of §§7.4–7.5 and the comparison with Khovanov homology of §§7.1–7.3.
 - The AnnularKhovanovHomology roadmap consumes the complexes, homotopy canopolis and Gaussian
   elimination of §§1.2–1.3, the tangle diagrams of §2.1 and the local Reidemeister equivalences of
   §3.1. Its reflection of the Bar-Natan 2-category (its §5.2) is the view from behind of §7.6 on
