@@ -36,7 +36,12 @@ Headlines not statable at the pins, and the carrier each lacks:
   quotient (README Layer 4): no model structure on DG categories, no `Hqe`, no Drinfeld quotient;
 * the fraction description of Hom cohomology of `C_S` and of left Kan extensions of modules
   (README §§5.2–5.5), and the base-change theorems for derived tensor products and two-sided bar
-  constructions (README Layer 6): no derived tensor product over a DG category.
+  constructions (README Layer 6): no derived tensor product over a DG category;
+* derived ends, transformation complexes and their Morita invariance, and the rigidity of
+  transformation complexes and quasi-functors out of a category with Hom cohomology in one
+  δ-degree (README §§6.5, 6.6, 6.8): no derived category of bimodules over a DG category, and no
+  `Hqe` or quasi-functors. The truncation formality of README §6.7 is statable over Tau Ceti's DG
+  categories, but this file imports only Mathlib, which has no DG categories.
 -/
 
 namespace TauCetiRoadmap.LocalizationOfDGCategories
