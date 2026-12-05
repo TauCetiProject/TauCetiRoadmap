@@ -1,0 +1,37 @@
+name: Goals
+
+# The items files in goals/ are generated from the goal files and the roadmaps' READMEs by
+# .github/scripts/gen_goals.py. This checks a pull request that touches them or their generator: the
+# generator's tests pass, every goal resolves, and the committed items files equal what the generator
+# makes of the roadmaps. Pull requests that only change roadmaps are not checked here: sync-main brings
+# the items files on main up to date within a day.
+
+on:
+  pull_request:
+    paths:
+      - "goals/**"
+      - ".github/scripts/gen_goals.py"
+      - ".github/scripts/test_gen_goals.py"
+      - ".github/scripts/gen_umbrella.py"
+      - ".github/scripts/roadmap_ids.py"
+      - ".github/workflows/sync-main.yml"
+      - ".github/workflows/goals.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      # The pull request's head commit, as in umbrellas.yml: the items files are compared with what the
+      # generator makes of the roadmaps of the same commit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Test the generator
+        run: python3 .github/scripts/test_gen_goals.py
+
+      - name: Check the goals against the roadmaps
+        run: python3 .github/scripts/gen_goals.py

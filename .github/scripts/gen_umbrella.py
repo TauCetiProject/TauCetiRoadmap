@@ -2439,6 +2439,13 @@ class Goal:
         """The innermost layer outside the goal (`exclude_layers`) whose text holds the line."""
         return max((s for s in self.excluded_spans[rm] if s[0] <= line <= s[1]), key=lambda s: s[0])
 
+    def start(self, work) -> list[Unit]:
+        """The units the closure starts from: every item of the root's roadmaps outside the excluded
+        layers, `work` giving the items a unit stands for."""
+        return list(dict.fromkeys(w for name in self.family
+                                  for u in sorted(self.tree.roadmaps[name].units().values(), key=lambda u: u.line)
+                                  for w in work(u) if not self.excluded(w)))
+
     def order(self, u: Unit) -> tuple:
         """The fixed total order that breaks cycles: area (the root's last), roadmap, end of the
         unit's text, a nested unit before the one it is nested in."""
@@ -2585,9 +2592,7 @@ class Goal:
         self.set_aside: dict[tuple[str, int], tuple] = {}       # clauses whose references create no need
         self.excluded_needs: list[tuple[Unit, Ref]] = []         # the goal's needs of a unit of an excluded layer
         edge_rank: dict[tuple[Unit, Unit], int] = {}
-        roots = list(dict.fromkeys(w for name in self.family
-                                   for u in sorted(tree.roadmaps[name].units().values(), key=lambda u: u.line)
-                                   for w in work(u) if not self.excluded(w)))
+        roots = self.start(work)
         # the items the layers outside the goal would have been
         excluded_items = {w for rm in self.excluded_spans for u in rm.units().values() if self.excluded(u)
                           for w in work(u)}

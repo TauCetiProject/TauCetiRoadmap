@@ -100,6 +100,26 @@ ambiguous. `gen_goals.py` resolves the roots of goal files with it.
 It runs in the `build` job of [`ci.yml`](../workflows/ci.yml), after
 `test_roadmap_ids.py`.
 
+## `gen_goals.py`
+
+A goal `goals/NAME.toml` names root sections, or whole roadmaps, and layers to
+leave out; [`goals/README.md`](../../goals/README.md) gives the format. The
+script writes `goals/NAME-items.md`, every unit the roots need, read from the
+READMEs as `gen_umbrella.py` reads them (it imports that module), in the item
+format of a target list but without its marker, so the worker does not take
+work from it. Roots resolve through `roadmap_ids.py`; a root in `Completed/`
+gives items marked done. Its module docstring is the specification.
+
+- `python3 .github/scripts/gen_goals.py` exits non-zero if a goal does not
+  resolve or an items file is stale; `--fix` writes them; `--stats` prints
+  counts; `--items FILE` prints the items file of a goal file kept anywhere,
+  such as the example in `goals/README.md`, and writes nothing.
+
+[`goals.yml`](../workflows/goals.yml) runs `test_gen_goals.py` and the check on
+pull requests that touch them, and `sync-main.yml` regenerates the items files
+on `main` with the umbrellas. A goal of two sections takes about two seconds;
+`stated_graph`, the dependencies of every unit of the checkout, about forty.
+
 ## `gen_umbrella.py`
 
 An umbrella `umbrellas/NAME.toml` names the roadmap areas that one goal needs; the
