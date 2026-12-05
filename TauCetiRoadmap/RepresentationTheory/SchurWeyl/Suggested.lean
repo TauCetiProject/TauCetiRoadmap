@@ -636,7 +636,9 @@ noncomputable def frickeRelation (R : Type*) [CommRing R] : MvPolynomial (Fin 7)
     x 0 * x 2 * x 4 - x 1 * x 2 * x 5 + x 3 * x 4 * x 5 - 4
   x 6 ^ 2 - P * x 6 + Q
 
-/-- **The Fricke relation** holds on `SL_2^3` over every commutative ring. -/
+/-- **The Fricke relation** holds on `SL_2^3` over every commutative ring: the root identities
+`trSL_mul_mul_add_trSL_mul_mul` and `trSL_mul_mul_mul_trSL_mul_mul` of SurfaceGroupCharacterVarieties
+§0.3 (extension in open PR 3797, which owns them) evaluated at the generic triple. -/
 theorem aeval_frickeRelation_mem_detOneIdeal (R : Type*) [CommRing R] :
     MvPolynomial.aeval (frickeTripleCoordinates R) (frickeRelation R) ∈ detOneIdeal R 3 2 := sorry
 
