@@ -89,8 +89,9 @@ henselian `A`: restriction `Hⁿ(X_ét, ℤ/ℓ) → Hⁿ((X ×_A Spec κ_A)_ét
 the class `η` corresponding to a unit multiple of the Kummer first Chern class of `O(1)` (8.8). For `Y` quasi-compact,
 separated and smooth of relative dimension `d` over a Noetherian `R`, which is charted (8.6), (3) is a consequence of
 smooth base change along `Spec Ω → Spec A` (EtaleCohomologyFoundations §F.2.2; 8.2), as in 5.6. 8.5 (d) derives (1)
-for proper `A`-schemes, 8.8 (e) derives (2) for every functor `S` on tests over `A`, and 8.6 (c) derives (3) for `Y`
-smooth, quasi-compact and quasi-separated over `R`, from those theorems through 8.1 and 8.2. For `X` separated and
+for proper `A`-schemes and 8.6 (c) derives (3) for `Y` smooth, quasi-compact and quasi-separated over `R`, from those
+theorems through 8.1 and 8.2; 8.8 (e) derives (2), for every functor `S` on tests over `A`, from the projective bundle
+formula and the non-vanishing of `η`, which it takes from the tilted theory of 5.4. For `X` separated and
 smooth of finite type over the field (8.6), (4) is an identity in `⊕_p H^d(−, Ω^p)` (8.4); and for a single self-map
 of a smooth projective variety over `ℚ̄` all of whose fixed points `y` have `det(1 − du_y) ≠ 0`, the conclusion of (5)
 is the vanishing of a holomorphic Lefschetz number, the number that the holomorphic Lefschetz formula computes
@@ -108,8 +109,9 @@ projective line formula and deduces smooth base change. Layer 6 is Hodge cohomol
 Hole formula. Layer 8 compares the theories with the standard ones: the étale cohomology of test rings, the
 identification with étale and with `ℓ`-adic étale cohomology, the Hodge cohomology of smooth separated schemes, and the
 standard forms of properness, atlases, Galois coverings, the projective line with its class `η`, and the local terms of
-Layer 7; it also derives proper base change for proper schemes, smooth base change for smooth schemes and the projective
-line formula for `ℤ/ℓ` from the standard theorems.
+Layer 7; it also derives proper base change for proper schemes and smooth base change for smooth schemes from the
+standard theorems, and the projective line formula for `ℤ/ℓ` from the projective bundle formula and the tilted theory
+of 5.4.
 
 ## Conventions and notation
 
@@ -294,12 +296,13 @@ structure map sends `D` into `O`, some ring map `T → O` carries `a` to `z` (re
 *proper over `D`* is a condition on functors, with no finiteness condition; in the literature properness is a property
 of morphisms of schemes (separated, of finite type and universally closed), and for the functor of points of a
 `D`-scheme of finite type the two agree (8.5). The condition is stated for functors because the proof of 4.3 (a) needs
-it for a functor that is not given as a scheme. By Čech descent that proof passes from `Y` to the spaces of places
-`W_z` of 4.1 and applies the density criterion 3.3 (d) to `W_z → Y`. `W_z` is the quotient of `h_T` by the relation of
-4.1, `T` being the product of the valuation rings at all places of `P`, and a point of `W_z` with values in a field `K`
-comes from a place `(q, O′)` of `P` and a map from the residue field of `O′` to `K` (4.1 (b)), as for a Riemann–Zariski
-space. `W_z` is proper over `D` in the present sense (4.1 (a)), while properness of a morphism of schemes, which
-includes finite type, is a property of a scheme and is not defined for this quotient.
+it for a functor that is not given as a scheme. By Čech descent that proof passes from the proper functor of 4.3 (a) to
+the spaces of places `W_z` of 4.1 and applies the density criterion 3.3 (d) to the maps from them. In the notation of
+4.1, `W_z` is the quotient of `h_T` by the relation given there, `T` being the product of the valuation rings at all
+places of the algebra `P`, and a point of `W_z` with values in a field `K` comes from a place `(q, O′)` of `P` and a map
+from the residue field of `O′` to `K` (4.1 (b)), as for a Riemann–Zariski space. `W_z` is proper over `D` in the present
+sense (4.1 (a)), while properness of morphisms of schemes, which includes finite type, is defined for schemes, and this
+quotient is not given as one.
 (b) *Separated functors and open subfunctors.* Let `X` be a functor on `k`-algebras. `X` is *separated* if for all
 `x, y ∈ X(A)` there is an ideal `J` of `A` such that `φ : A → B` makes `X(φ)(x) = X(φ)(y)` exactly when `φ(J) = 0`. A
 subfunctor `V ⊆ X` is *open* if every `x ∈ X(A)` has an ideal `I` of `A` such that `X(φ)(x) ∈ V(B)` exactly when
@@ -600,8 +603,8 @@ ring in which `ℓ` is invertible, with closed loci cut out by families of ideal
 *Method of the formal proof:* in (a), restriction to `Z_I` is restriction to the quotient modulo the radical of `I`,
 again a test ring (1.2 (b)), and the locally constant functions on its spectrum all come from the test; Zariski
 descent is 2.4 (g), and the last condition is the local constancy of a section near a maximal ideal. (b) is 2.5 (a):
-kernel and cokernel of the map have locally zero sections, by the same local constancy at each maximal ideal. (c) is
-(b) for the zero family of ideals, whose unit locus is empty.
+kernel and cokernel of the map have locally zero sections, by the same local constancy at each maximal ideal. (c)
+is (b) for the zero family of ideals, whose unit locus is empty.
 
 Let `A` be an aic local domain in which the prime `ℓ` is invertible, `C` a category and `g : C → Test_A` a functor; write
 `LC(c)` for the locally constant functions `Spec g(c) → ℤ/ℓ`.
@@ -752,8 +755,8 @@ algebraically closed field `k` and every `z ∈ Y(k)`, `U` contains every point 
 
 **In standard terms.** An affine morphism `p : X → Y` of quasi-compact quasi-separated schemes that is onto on points
 with values in valuation rings of algebraically closed fields is a v-cover (PrismaticCohomology §2.0), and through
-8.2, (b) for its functors of points and torsion `Λ` makes its Čech complex compute the étale cohomology of `Y` (1.1
-(b), 2.3 (a)): the v-descent of torsion étale cohomology of PrismaticCohomology §2.0, for such covers.
+8.2, (b) for its functors of points and torsion `Λ` makes its Čech complex compute the étale cohomology of `Y`
+(1.1 (b), 2.3 (a)): the v-descent of torsion étale cohomology of PrismaticCohomology §2.0, for such covers.
 
 *Needs:* 1.2, 1.3, 1.4, 2.3, 2.4, 3.1, 3.2.
 
@@ -1180,8 +1183,9 @@ functor `S` on `Test_A`, every class of `H*(S∘π, LC∘π)` is `π*(a) + π*(b
 formula for the trivial bundle of rank two on `X` (EtaleCohomologyFoundations §0.9): through 8.8 (a), 2.6 (c) and 8.2,
 `H*(S∘π, LC∘π)` is `H*((X ×_ℤ ℙ¹_ℤ)_ét, ℤ/ℓ)`, and `b ↦ π*(b)·η` is `b ↦ pr₁*(b) ∪ u·pr₂*c₁(O(1))` for a unit `u` of
 `ℤ/ℓ`, `c₁(O(1))` the Kummer first Chern class (8.8 (c), (d)). The proof here needs only `ℙ¹` and does not use §0.9.
-8.8 (e) derives (c), for every functor `S` on tests over `A`, from that formula on the spectra of the tests over `A`,
-independently of the proof here.
+8.8 (e) derives (c), for every functor `S` on tests over `A`, from that formula on the spectra of the tests over `A`
+and from the non-vanishing of `π*(1)·η`, which 8.8 (c) takes from 5.4 (c) as the proof here does; it uses
+neither (a), (b) nor 5.2.
 
 *Needs:* 2.1, 2.3, 2.6, 2.7, 5.1, 5.2, 5.4; PadicComparisonForFunctorCohomology §2.1 (acyclicity of perfect algebras).
 
@@ -1212,7 +1216,7 @@ bijective on `Hⁿ_{ℤ/ℓ}` for every `n`.
 
 **In standard terms.** Let `Y` be a quasi-compact separated scheme over a Noetherian ring `R`, smooth of relative
 dimension `d`; it is charted over `R` (8.6 (b)). Through (a) and 8.2, (b) says that pull-back
-`Hⁿ((Y ×_R Spec A)_ét, ℤ/ℓ) → Hⁿ((Y ×_R Spec Ω)_ét, ℤ/ℓ)` is bijective. This is a case of smooth base change
+`Hⁿ((Y ×_R Spec A)_ét, ℤ/ℓ) → Hⁿ((Y ×_R Spec Ω)_ét, ℤ/ℓ)` is bijective. This is a consequence of smooth base change
 (EtaleCohomologyFoundations §F.2.2), from which 8.6 (c) derives it for every `Y` smooth, quasi-compact and
 quasi-separated over `R`. The proof here avoids the general theorem; for charted schemes
 that are not known to be smooth, (b) has no counterpart stated in the general roadmaps, as "charted" is not shown to
@@ -1260,8 +1264,8 @@ separated scheme of finite type and smooth over a field the two agree, with `s_t
 the functor `(A, M) ↦ Hom_k(R, A ⊕ M)` on Hodge pairs.
 
 **In standard terms.** For `X` a separated `k`-scheme of finite type, smooth over a field `k`,
-`H^q_Hdg(h_X) = ⊕_p H^q(X, Ω^p_{X/k})`, naturally in `X`, with `s_t` acting by `t^p` on the `p`-th summand (8.4). In
-(b) the second component of `u` is the universal derivation for `Ω¹_{R/k} = R^d`, `dx_i ↦ e_i`, so the representing
+`H^q_Hdg(h_X) = ⊕_p H^q(X, Ω^p_{X/k})`, naturally in `X`, with `s_t` acting by `t^p` on the `p`-th summand (8.4).
+In (b) the second component of `u` is the universal derivation for `Ω¹_{R/k} = R^d`, `dx_i ↦ e_i`, so the representing
 pair is `(R, Ω¹_{R/k})` and the Hodge cohomology of `Spec R` is `⋀_R Ω¹_{R/k} = ⊕_p Ω^p_{R/k}` in degree `0`.
 
 *Needs:* 1.1, 1.4, 2.2.
@@ -1523,9 +1527,9 @@ Grothendieck's symbol.
 
 *Method of the formal proof:* in (a), `T = S[1/p]` and `B = W(S^♭)[1/p]/(ker θ)²` as in
 PadicComparisonForFunctorCohomology §6.1, and the first map is `t ↦ 1 − μt` with `μ = [ε] − 1`. The formula for
-`λ_1[dT/T]` is the definition of `λ_1` (§6.3), read on `𝔸¹ ∖ 0` after the boundary map of the pair `(𝔸¹, 𝔸¹ ∖ 0)`.
-(b) is the cancellation 5.4 (a) for the gluing of the perfect discs of 5.3 into the two charts of `ℙ¹`, with the
-extension of (a) as one of its two sequences. (c) is an induction on `d` along the map `ℙ^d × ℙ¹ → ℙ^{d+1}` of
+`λ_1[dT/T]` is the definition of `λ_1` (§6.3), read on `𝔸¹ ∖ 0` after the boundary map of the pair
+`(𝔸¹, 𝔸¹ ∖ 0)`. (b) is the cancellation 5.4 (a) for the gluing of the perfect discs of 5.3 into the two charts of `ℙ¹`,
+with the extension of (a) as one of its two sequences. (c) is an induction on `d` along the map `ℙ^d × ℙ¹ → ℙ^{d+1}` of
 7.2 (a): the class of a point pulls back to a positive multiple of a product of point classes (a sum over the points
 of 7.2 (a), each term a product by 6.6 (d)), the product rule of §6.3 (b) leaves a single term, a non-zero multiple
 of the product of `λ_d(cl(z))` with `λ_1(cl([1 : 0]))`, and (b) shows that this term vanishes only if `λ_d(cl(z))`
@@ -1626,9 +1630,12 @@ separated smooth schemes of finite type over a field. 8.5–8.9 relate proper fu
 Galois coverings, the projective line with its class `η`, and the local terms of the Woods Hole formula to proper and
 smooth morphisms, finite étale Galois coverings, the projective bundle formula and the holomorphic Lefschetz formula.
 8.5 (d), (e) derive 4.3 for the functors of points of proper schemes and 4.4 for products of projective lines from
-proper base change, 8.6 (c) derives 5.6 (b) for smooth quasi-compact quasi-separated schemes from smooth base change,
-and 8.8 (e) derives 5.5 (c) from the projective bundle formula, all in étale cohomology through 8.1 and 8.2 and
-independently of the proofs of Layers 4 and 5. For a scheme `X`, `h_X` is its functor of points on rings,
+proper base change, and 8.6 (c) derives 5.6 (b) for smooth quasi-compact quasi-separated schemes from smooth base
+change, in étale cohomology through 8.1 and 8.2. 8.8 (e) derives 5.5 (c) from the projective bundle formula and from
+the non-vanishing of `η`, which 8.8 (c) takes from the tilted theory (5.4 (c)). Of Layers 4 and 5 these derivations
+use the definitions of 4.4 and 5.1 and the statements 5.1 (b), 5.4 (c) and 5.6 (a), the last a consequence of 2.3 (d)
+alone; they do not use 4.3, the criterion of 4.4, 5.2, 5.5 or 5.6 (b). For a scheme `X`, `h_X` is its functor of
+points on rings,
 `B ↦ Hom(Spec B, X)`, which for a scheme over a ring `R` is the functor of points on rings of the Conventions; for a
 `k`-scheme, `h_X` also denotes its functor of points on `k`-algebras.
 
@@ -1676,8 +1683,8 @@ cohomology, for quasi-compact quasi-separated schemes and torsion coefficients.
 
 *Proof route:* `Φ_X` is exact because inverse images of étale sheaves are exact and `Γ(Spec B, −)` is exact for a test
 ring `B` (8.1 (b)), and it sends the constant sheaf `Λ` to `LC_Λ∘π` by 8.1 (c). Put `F_ét(Z) := RΓ(Z_ét, Λ)` and
-`F_T(Z) := RHom(ℤ[h_Z|_Test], LC_Λ)`, which is the derived limit of `LC_Λ` over the points of `Z` in test rings (2.6
-(b)): two functors from quasi-compact quasi-separated schemes to the derived category of abelian groups, with the
+`F_T(Z) := RHom(ℤ[h_Z|_Test], LC_Λ)`, which is the derived limit of `LC_Λ` over the points of `Z` in test rings
+(2.6 (b)): two functors from quasi-compact quasi-separated schemes to the derived category of abelian groups, with the
 coherent pull-backs of EtaleCohomologyFoundations §F.1, concentrated in degrees `≥ 0`. The functors `Φ_Z` are exact
 and commute with pull-back along every morphism `g : Z′ → Z`, which is exact on both sides (the inverse image `g*` of
 sheaves, and restriction along `∫h_{Z′} → ∫h_Z`): `Φ_{Z′}(g*F)` is `Φ_Z(F)` restricted along `∫h_{Z′} → ∫h_Z`. Exact
@@ -1689,10 +1696,10 @@ the family of all points `Spec B → Z` of `Z` in test rings. For `F_T`: the map
 functors `h_B` is onto at every test ring, so its Čech complex resolves `ℤ[h_Z]` (2.3 (a), (b)), and its fibre powers
 are disjoint unions of the functors of points of the fibre products `Spec B_0 ×_Z ⋯ ×_Z Spec B_m` (1.1 (g)). For
 `F_ét`: write `U_i → Z` for the members of the family and `U_{i_0…i_m}` for their fibre products over `Z`, which are
-quasi-compact and quasi-separated because `Z` is quasi-separated. One member `U_0 = Spec B_0 → Z` is a v-cover (8.1
-(d)), and so is its base change `U_0 ×_Z W → W` along every morphism `W → Z` of quasi-compact quasi-separated schemes
-(PrismaticCohomology §2.0); along each of these morphisms `F_ét` has Čech descent, torsion étale cohomology having
-arc-descent, hence v-descent (PrismaticCohomology §2.0, which states descent for one cover of quasi-compact
+quasi-compact and quasi-separated because `Z` is quasi-separated. One member `U_0 = Spec B_0 → Z` is a v-cover
+(8.1 (d)), and so is its base change `U_0 ×_Z W → W` along every morphism `W → Z` of quasi-compact quasi-separated
+schemes (PrismaticCohomology §2.0); along each of these morphisms `F_ét` has Čech descent, torsion étale cohomology
+having arc-descent, hence v-descent (PrismaticCohomology §2.0, which states descent for one cover of quasi-compact
 quasi-separated schemes at a time). Descent along the whole family follows formally. Let `P_n` be the `(n + 1)`-fold
 fibre power of `U_0` over `Z`, and `C^{m,n} := ∏_{i_0, …, i_m} F_ét(U_{i_0…i_m} ×_Z P_n)`, a bicosimplicial object.
 For fixed `m`, its limit over `n` is `∏_{i_0, …, i_m} F_ét(U_{i_0…i_m})`, by descent along the base changes of
@@ -1705,7 +1712,8 @@ indexed by sets one universe above that of `Z` (Conventions, *Sizes*) and are fo
 below `m` at every quasi-compact quasi-separated scheme, then by (ii) `H^m(K(Z))` injects into the product of the
 groups `H^m(K(Spec B))`, which vanish by (i); by induction on `m`, `K = 0`, which is (a). For (b): `Φ` commutes with
 inverse images, and an exact functor preserves Yoneda products with extension classes. (c) describes the functors of
-points of base changes and fibres, with 5.6 (a) for tests over `A`.
+points of base changes and fibres; for tests over `A`, a point of `h_{X ×_R Spec A}` with values in a test ring
+carries a map from `A`, which makes the ring a test over `A` (2.3 (d)).
 
 Let `X` be a quasi-compact quasi-separated scheme. Let `∫h_X` be the category of pairs `(B, x)` of a test ring `B` and
 `x ∈ h_X(B)`, with its projection `π` to test rings (2.6 (b)), and `Φ_X` the functor from abelian sheaves on the small
@@ -1724,9 +1732,9 @@ of 1.3 is `h_{X ×_R Spec Ω′}`, so for torsion `Λ`, `c` identifies `Hⁿ_Λ(
 compatibly with the automorphisms of `X ×_R Spec Ω′` induced by the `R`-algebra automorphisms of `Ω′`. For `Y = h_X`,
 the base change `Y_B` and the locus `Y_{I=0}` of 1.3 are the functors of points of `X ×_R Spec B` and
 `X ×_R Spec(R/(I))`, and the cohomology on tests over an `R`-algebra `A` of the functor of points of `X` on
-`A`-algebras is that of `h_{X ×_R Spec A}` (5.6 (a)).
+`A`-algebras is that of `h_{X ×_R Spec A}` (2.3 (d); this is 5.6 (a)).
 
-*Needs:* 1.1, 1.3, 2.3, 2.6, 5.6, 8.1; PrismaticCohomology §2.0 (Arc descent for the comparisons);
+*Needs:* 1.1, 1.3, 2.3, 2.6, 8.1; PrismaticCohomology §2.0 (Arc descent for the comparisons);
 EtaleCohomologyFoundations §F.1 (Derived sheaves and coherent diagrams).
 
 ### 8.3 `ℓ`-adic cohomology and `ℓ`-adic étale cohomology
@@ -1741,8 +1749,8 @@ By 8.2 and the hypothesis, `Hⁿ(N, LC_{𝔽_ℓ})` is finite, so `M_n` is a fin
 `lim_k M_n/ℓ^k = M_n`. An element of `lim_k M_{n+1}[ℓ^k]` is a sequence `(x_k)` in `M_{n+1}` with `x_k = ℓ·x_{k+1}`
 for all `k`; it is `0`, because `M_{n+1}` is derived `ℓ`-complete (3.4 (b)) and the map `(x_k) ↦ (x_k − ℓ·x_{k+1})` is
 then injective (PadicComparisonForFunctorCohomology §3.1). So `lim_k M_{n+1}[ℓ^k] = 0`; the limit over `k`, with 8.2
-for `Λ = ℤ/ℓ^k` and its naturality in `Λ`, gives (a), and the naturality of 8.2 in `X` gives the compatibilities. For
-(b), the finiteness of every `Hⁱ((X ×_R Spec Ω′)_ét, ℤ/ℓ^k)` is EtaleCohomologyFoundations §F.3
+for `Λ = ℤ/ℓ^k` and its naturality in `Λ`, gives (a), and the naturality of 8.2 in `X` gives the compatibilities.
+For (b), the finiteness of every `Hⁱ((X ×_R Spec Ω′)_ét, ℤ/ℓ^k)` is EtaleCohomologyFoundations §F.3
 (`VanishingCycles.finite_H_constantSheaf`). With finite levels the Milnor term vanishes, so
 `lim_k Hⁿ((X ×_R Spec Ω′)_ét, ℤ/ℓ^k)` is the `n`-th cohomology of the classical realization
 `Rlim_k RΓ(X ×_R Spec Ω′, ℤ/ℓ^k)` of §F.4.2; §F.4.5 identifies the rational realization with its tensor product with
@@ -1791,8 +1799,8 @@ of the cover with values in `⊕_p Ω^p_{X/k}`. (v) Quasi-coherent cohomology va
 cohomology, this Čech complex computes `⊕_p H^q(X, Ω^p_{X/k})`. Two such covers have a common refinement of the same
 kind, which gives independence of the cover and naturality. The scaling `s_t` is pull-back along the endomorphism
 `(id, t·)` of `(R, R^d)`, which acts on `⋀^p_R R^d` by `t^p`. For the functor `ℙ^d` of 7.2: a point of `ℙ^d_k` with
-values in `B` is, near a given maximal ideal, a unimodular vector with a unit entry, up to a unit; so the image of `ℙ^d`
-is Zariski-locally everything for the rings `A ⊕ M`, hence dense for `⋀` (6.2 (d)), and 2.4 (b) applies.
+values in `B` is, near a given maximal ideal, a unimodular vector with a unit entry, up to a unit; so `ℙ^d` is
+Zariski-locally everything for the rings `A ⊕ M`, hence dense for `⋀` (6.2 (d)), and 2.4 (b) applies.
 
 Let `k` be a field and `X` a separated `k`-scheme of finite type, smooth over `k`, with its functor of points `h_X` on
 `k`-algebras. For every `q ≥ 0` there is an isomorphism of `k`-vector spaces
@@ -1801,8 +1809,8 @@ forms on the right), which carries the scaling `s_t`, `t ∈ k`, to multiplicati
 `X = Spec R` with étale coordinates `x_1, …, x_d`, it is in degree `0` the identification `⋀_R R^d = ⊕_p Ω^p_{R/k}`,
 `e_i ↦ dx_i`, of 6.1 (b), and both sides vanish in positive degrees.
 
-The functor `ℙ^d` of 7.2 is a subfunctor of the functor of points of `ℙ^d_k` on `k`-algebras whose image is
-Zariski-locally everything (1.1 (e), for the rings `A ⊕ M`); so the inclusion is an equivalence for Hodge cohomology,
+The functor `ℙ^d` of 7.2 is a subfunctor of the functor of points of `ℙ^d_k` on `k`-algebras, Zariski-locally
+everything (1.1 (e), for the rings `A ⊕ M`); so the inclusion is an equivalence for Hodge cohomology,
 and the Hodge cohomology of `ℙ^d` is `⊕_p H^q(ℙ^d_k, Ω^p)`.
 
 *Needs:* 1.1, 2.4, 6.1, 6.2, 7.2; SchemeAndStackFoundations §0.8 (Flatness over Dedekind bases, spreading out, étale
@@ -1914,9 +1922,13 @@ quasi-compact and quasi-separated, and `Y_A`, `Y_Ω` are their functors of point
 claims of (c) are the same: pull-back along `h : Y″ → Y′` is bijective on `Hⁿ(−_ét, ℤ/ℓ)`. Let `g : Spec Ω → Spec A`,
 an affine morphism, `Ω` being the fraction field of `A`. For an affine étale `U → Spec A`, the scheme `U ×_A Spec Ω` is
 étale over the algebraically closed field `Ω`, hence a finite disjoint union of copies of `Spec Ω`, the spectrum of a
-test ring (1.2 (b)), and it has no étale cohomology in positive degrees (8.1 (b)); so `R^q g_*ℤ/ℓ`, the sheaf
+test ring (1.2 (a), (b)), and it has no étale cohomology in positive degrees (8.1 (b)); so `R^q g_*ℤ/ℓ`, the sheaf
 associated with `U ↦ H^q((U ×_A Spec Ω)_ét, ℤ/ℓ)`, is `0` for `q > 0`. A point of `U` over a prime `𝔭` of `A` lies on
-a section of `U` over a basic open `D(f) ∋ 𝔭` (as in the route of 8.1 (a); `A` is a test ring by 1.2 (a)), and
+a section of `U` over a basic open `D(f) ∋ 𝔭`, by the step of the route of 8.1 (a) for the test ring `A` (1.2 (a)):
+its residue field is the algebraically closed `κ(𝔭)` (1.2 (c)); `A_𝔭`, a valuation ring over which every monic
+polynomial splits into linear factors, is henselian, so the map to `κ(𝔭)` from the étale `A_𝔭`-algebra of an affine
+open of `U` containing the point lifts to `A_𝔭` (SchemeAndStackFoundations §0.14), and as that open is of finite
+presentation over `A` the lift comes from a section over some `D(f) ∋ 𝔭` (SchemeAndStackFoundations §0.9). And
 `D(f) ×_A Spec Ω` is `Spec Ω`, `f` being non-zero in the domain `A`. So the stalk of `g_*ℤ/ℓ` at a geometric point over
 `𝔭` is the group `ℤ/ℓ` of locally constant functions on `Spec Ω`, and `ℤ/ℓ → g_*ℤ/ℓ` is an isomorphism:
 `Rg_*ℤ/ℓ = ℤ/ℓ`. Smooth base change for the smooth `Y′ → Spec A` and `g` (EtaleCohomologyFoundations §F.2.2; the
@@ -1937,7 +1949,9 @@ bijective for every `n`; through 8.2, pull-back along `Y_Ω → Y_A` is bijectiv
 5.6 (b) for this `Y`.
 
 *Needs:* 1.2, 1.3, 1.4, 1.5, 8.1, 8.2; SchemeAndStackFoundations §0.8 (Flatness over Dedekind bases, spreading out,
-étale coordinates and quasi-sections); EtaleCohomologyFoundations §F.2.2 (Smooth base change in the rotated square).
+étale coordinates and quasi-sections), §0.9 (Limits of schemes, Noetherian approximation and spreading out), §0.14
+(Henselian pairs: characterisations, permanence, finite étale algebras, Elkik); EtaleCohomologyFoundations §F.2.2
+(Smooth base change in the rotated square).
 
 ### 8.7 Galois coverings and finite étale Galois coverings
 
@@ -1975,17 +1989,18 @@ covering in the sense of 3.5 (for `R = ℤ`) and is ramified at `2`.
 *Origin:* adapted from the published theory of the projective bundle formula with the Kummer first Chern class (the
 sources named in 5.5): here, the comparison of the functor `ℙ¹` of 5.1 with the scheme `ℙ¹_ℤ`, of `𝕋` with Tate
 modules, and of `η` with the Kummer first Chern class of `O(1)`; and the projective line formula of 5.5 (c) as a
-consequence of the projective bundle formula as EtaleCohomologyFoundations §0.9 states it, read through 8.1 and 8.2.
+consequence of the projective bundle formula as EtaleCohomologyFoundations §0.9 states it, read through 8.1 and 8.2,
+and of the non-vanishing of `η` (5.4).
 
 *Proof route:* (a) The rows `(1 + uv, v)` are unimodular (`(1 + uv) − u·v = 1`), and two unimodular rows give the same
 point of `ℙ¹_ℤ` exactly when they are proportional by a unit, which for these rows is the relation of 5.1. A point of
 `ℙ¹_ℤ` with values in `B` is, on a neighbourhood `D(a)` of a given maximal ideal, a unimodular row `(s, t)` with `s`
 or `t` a unit; it is proportional to `(1 + 0·(t/s), t/s)` in the first case and to `(1 + (s/t − 1)·1, 1)` in the
-second. So the image is Zariski-locally everything, and `LC_Λ` has Zariski descent on test rings (2.4 (g)).
-(b) `ℚ/ℤ` is the union of the `(1/n)ℤ/ℤ`, a homomorphism `ℚ → g(c)^×` with `χ(1) = 1` kills `ℤ`, and `ℚ/ℤ` is the
-direct sum of its `ℓ`-primary parts `ℚ_ℓ/ℤ_ℓ`, so that `Hom(ℚ/ℤ, −)` is the product of the groups `Hom(ℚ_ℓ/ℤ_ℓ, −)`;
+second. So the image is Zariski-locally everything, and `LC_Λ` has Zariski descent on test rings
+(2.4 (g)). (b) `ℚ/ℤ` is the union of the `(1/n)ℤ/ℤ`, a homomorphism `ℚ → g(c)^×` with `χ(1) = 1` kills `ℤ`, and `ℚ/ℤ` is
+the direct sum of its `ℓ`-primary parts `ℚ_ℓ/ℤ_ℓ`, so that `Hom(ℚ/ℤ, −)` is the product of the groups `Hom(ℚ_ℓ/ℤ_ℓ, −)`;
 `χ(1/ℓ)^ℓ = χ(1)`. (c) The constant functor `ℤ` on tests over `A` is `ℤ[h_A]`, `A` being initial, so
-`H⁰(ℤ, LC) = LC(A) = ℤ/ℓ` (1.1 (f); `A` is a domain), and through 2.6 (c), (a), 5.6 (a) and 8.2 the group `H²(ℙ¹, LC)`
+`H⁰(ℤ, LC) = LC(A) = ℤ/ℓ` (1.1 (f); `A` is a domain), and through (a), 2.6 (c), 5.6 (a) and 8.2 the group `H²(ℙ¹, LC)`
 on tests over `A`, which contains `π*(1)·η`, is `H²((ℙ¹_A)_ét, ℤ/ℓ)`. By the projective bundle formula over `Spec A`
 (EtaleCohomologyFoundations §0.9), whose étale cohomology is `ℤ/ℓ` in degree `0` (8.1 (c)), this group is cyclic of
 order `ℓ`, generated by `c₁(O(1))`; so `π*(1)·η = u·c₁(O(1))` for some `u ∈ ℤ/ℓ`, a unit as soon as `π*(1)·η ≠ 0`.
@@ -1995,10 +2010,13 @@ of PadicComparisonForFunctorCohomology (Conventions) for the prime `ℓ`. Every 
 `b ↦ b ⊗ N` (PadicComparisonForFunctorCohomology §2.1 (c)), so `M` satisfies the projective line formula (5.4 (c)).
 Its group `H⁰(ℤ, M)` is `N ≠ 0`, `O_C` being initial among `ℓ`-adic tests, and for `y ≠ 0` in it the uniqueness in
 5.1 (d) gives `π*(y)·η_M ≠ 0`. By 2.7 (c), `y` is the pull-back along `1 : ℤ → LC∘γ` of a class
-`y′ ∈ H⁰(LC∘γ, M)`, and `y′` commutes with the classes `η` (2.6 (a), 5.1 (b)), so `π*(y)·η_M` is `π*(1)·η_{LC∘γ}`
-followed by `π*(y′)`. And `η_{LC∘γ}` is the restriction of `η_{LC}` along `γ`: `ℙ¹`, `G_m` and `𝕋` along `γ` are those
-along the identity composed with `γ`, so `o`, `k` and `η` restrict; the classes of 2.6 (a) restrict by (iii); `ε` is
-the same, and `μ` restricts by its uniqueness in 5.1 (b). So `π*(1)·η ≠ 0`. (d) Cup product with the class `c₁(O(1))` of
+`y′ ∈ H⁰(LC∘γ, M)`. Let `η′` be the restriction of `η_{LC}` along `γ`, a class in `Ext²(LC∘γ∘π, LC∘γ∘π)` on the points
+of `ℙ¹_γ`. Then `η′·π*(y′) = π*(y′)·η_M`. Indeed `ℙ¹`, `G_m`, `𝕋` and `ε` along `γ` are those along the identity
+composed with `γ`, so `o`, `k` and `η` restrict; the classes of 2.6 (a) restrict by (iii) and commute with `y′` by (i);
+and the two classes from `LC∘γ ⊗ 𝕋` to `M`, the restriction of `μ_{LC}` followed by `y′` and `y′ ⊗ 𝕋` followed by
+`μ_M`, have the same pull-back `y′` along `x ↦ x ⊗ ε`, so they are equal: that pull-back is bijective on `Ext(−, M)`,
+`M` having Zariski descent for the rings `S[1/ℓ]` (5.1 (b)). Hence `π*(y)·η_M = π*(1)·η′·π*(y′)`, so `π*(1)·η′ ≠ 0`;
+it is the restriction of `π*(1)·η` along `γ`, and so `π*(1)·η ≠ 0`. (d) Cup product with the class `c₁(O(1))` of
 even degree is Yoneda composition with it as a class in `Ext²(ℤ/ℓ, ℤ/ℓ)` (EtaleCohomologyFoundations §0.9: classes are
 shifted morphisms), and the exact functor `Φ` of 8.2 preserves Yoneda composition; so it suffices to compare the images
 of `c₁(O(1))` and of `η_{LC}` in `Ext²(LC∘π, LC∘π)` on the points of `ℙ¹` in tests over `A`. The sequence
@@ -2008,13 +2026,14 @@ of `c₁(O(1))` and of `η_{LC}` in `Ext²(LC∘π, LC∘π)` on the points of `
 quasi-separated `A`-scheme with `h_X = h_c` on tests over `A`. At `S = ℤ[h_c]` the Leray–Hirsch map of the classes `1`
 and `η` (5.1 (d)) is `(a, b) ↦ π*(a) + π*(b)·η`. Through the identifications of (a), 2.6 (c), 5.6 (a) and 8.2, its
 source is `H*(X_ét, ℤ/ℓ)²`, which is `LC(c)²` in degree `0` (8.1 (c)), its target is `H*((X ×_ℤ ℙ¹_ℤ)_ét, ℤ/ℓ)`, the map
-`a ↦ π*(a)` is pull-back along `pr₁ : X ×_ℤ ℙ¹_ℤ → X` (8.2 (b)), and `b ↦ π*(b)·η` is `b ↦ pr₁*(b) ∪ u·pr₂*c₁(O(1))` by
-(d). By the projective bundle formula for the trivial bundle of rank two on `X` (EtaleCohomologyFoundations §0.9: `ℓ` is
-invertible on the quasi-compact quasi-separated `X`, and `μ_ℓ ≅ ℤ/ℓ` as in (c)), `H*((X ×_ℤ ℙ¹_ℤ)_ét, ℤ/ℓ)` is free over
-`H*(X_ét, ℤ/ℓ)` on `1` and `c₁(O(1))`, so this map is bijective, `u` being a unit. Thus `(1, η)` is a Leray–Hirsch basis
-at `ℤ[h_c]` for every object `c` of `Test_A`, and 2.1 (b), with two classes, makes it one at every `S`. The routes of
-(c), (d) and (e) do not use 5.5 (c), and 5.5 (c), proved in Layer 5 through the tilted theory and detection at points,
-does not use them: the two derivations are independent.
+`a ↦ π*(a)` is pull-back along `pr₁ : X ×_ℤ ℙ¹_ℤ → X` (8.2 (b)), and `b ↦ π*(b)·η` is `b ↦ pr₁*(b) ∪ u·pr₂*c₁(O(1))`
+by (d). By the projective bundle formula for the trivial bundle of rank two on `X` (EtaleCohomologyFoundations §0.9: `ℓ`
+is invertible on the quasi-compact quasi-separated `X`, and `μ_ℓ ≅ ℤ/ℓ` as in (c)), `H*((X ×_ℤ ℙ¹_ℤ)_ét, ℤ/ℓ)` is free
+over `H*(X_ét, ℤ/ℓ)` on `1` and `c₁(O(1))`, so this map is bijective, `u` being a unit. Thus `(1, η)` is a Leray–Hirsch
+basis at `ℤ[h_c]` for every object `c` of `Test_A`, and 2.1 (b), with two classes, makes it one at every `S`. The routes
+of (c), (d) and (e) use 5.1, 5.4 (c) and 5.6 (a) and do not use 5.2 or 5.5; and 5.5 (c), proved in Layer 5 from 5.4 (c)
+through detection at points (5.2, 5.5 (b)), does not use them. The two derivations share the non-vanishing of `η`,
+which comes from the tilted theory, and differ after it.
 
 (a) The map from the functor `ℙ¹` of 5.1 to the functor of points of the scheme `ℙ¹_ℤ` sending `(u, v)` to the point
 `[1 + uv : v]` is injective, and its image is Zariski-locally everything (1.1 (e), for the rings themselves); the same
@@ -2024,18 +2043,20 @@ is `Hⁿ((X ×_ℤ ℙ¹_ℤ)_ét, Λ)` (8.2). The functor `ℙ^d` of 7.2 is com
 (b) `𝕋(c) = Hom(ℚ/ℤ, g(c)^×)` is the limit of the groups `μ_n(g(c))` over all `n ≥ 1` and the product over all primes
 `ℓ` of the Tate modules `T_ℓ(g(c)^×) = lim_k μ_{ℓ^k}(g(c))`. The maps `χ ↦ χ(1/ℓ)` send the Kummer sequence of 5.1 (a)
 to the sequence `0 → μ_ℓ → G_m → G_m → 0` of the `ℓ`-th power, by the identity on the last term.
-(c) Let `A` be as in 5.5 (c) and `LC` the locally constant `ℤ/ℓ`-valued functions. Through (a), 5.6 (a) and 8.2, the
-class `π*(1)·η` of 5.5 (c), `1 ∈ H⁰(ℤ, LC)` the constant function, is `u·c₁(O(1))` in `H²((ℙ¹_A)_ét, ℤ/ℓ)` for a unit
-`u` of `ℤ/ℓ`, where `c₁(O(1))` is the Kummer first Chern class (EtaleCohomologyFoundations §0.9) read in `ℤ/ℓ` through
-`μ_ℓ ≅ ℤ/ℓ`, `ε(1/ℓ) ↦ 1`.
+(c) Let `A` be an aic local domain in which of any two elements one divides the other, with `ℓ ∈ A^×` and an injective
+ring map `A → ℂ_ℓ`, and `LC` the locally constant `ℤ/ℓ`-valued functions. Through (a), 5.6 (a) and 8.2, the class
+`π*(1)·η` (5.1 (d), for `M = LC` and `g` the identity of the tests over `A`), `1 ∈ H⁰(ℤ, LC)` the constant function, is
+`u·c₁(O(1))` in `H²((ℙ¹_A)_ét, ℤ/ℓ)` for a unit `u` of `ℤ/ℓ`, where `c₁(O(1))` is the Kummer first Chern class
+(EtaleCohomologyFoundations §0.9) read in `ℤ/ℓ` through `μ_ℓ ≅ ℤ/ℓ`, `ε(1/ℓ) ↦ 1`.
 (d) With `A` and `u` as in (c), for every quasi-compact quasi-separated `A`-scheme `X` and `S = ℤ[h_X]` on tests over
-`A`, the identifications of (a), 2.6 (c), 5.6 (a) and 8.2 carry the map `b ↦ π*(b)·η` of 5.5 (c) to
+`A`, the identifications of (a), 2.6 (c), 5.6 (a) and 8.2 carry the map `b ↦ π*(b)·η` of 5.1 (d) to
 `b ↦ pr₁*(b) ∪ u·pr₂*c₁(O(1))` on `X ×_ℤ ℙ¹_ℤ`. So 5.5 (c) for `S = ℤ[h_X]` is the projective bundle formula of
 EtaleCohomologyFoundations §0.9 for the trivial bundle of rank two on `X`.
 (e) *The projective line formula from the projective bundle formula.* With `A` as in (c), for every functor `S` on tests
-over `A` the classes `1` and `η` form a Leray–Hirsch basis at `S`, which is the conclusion of 5.5 (c), as a consequence
-of the projective bundle formula of EtaleCohomologyFoundations §0.9 for the trivial bundle of rank two on the spectra of
-the tests over `A`, through (d) and the dévissage 2.1 (b).
+over `A` the classes `1` and `η` form a Leray–Hirsch basis at `S`, which is the conclusion of 5.5 (c). It follows from
+the projective bundle formula of EtaleCohomologyFoundations §0.9 for the trivial bundle of rank two on the spectra of
+the tests over `A`, through (d) and the dévissage 2.1 (b), and from the fact that `u` is a unit, which (c) takes from
+the tilted theory (5.4 (c)).
 
 *Needs:* 1.1, 2.1, 2.4, 2.5, 2.6, 2.7, 5.1, 5.4, 5.6, 8.1, 8.2; EtaleCohomologyFoundations §0.9 (Algebraic cycle
 classes and the projective bundle formula); PadicComparisonForFunctorCohomology §2.1 (acyclicity of perfect algebras).
