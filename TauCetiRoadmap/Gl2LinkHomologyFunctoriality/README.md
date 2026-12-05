@@ -53,10 +53,10 @@ algebras, its disk categories (canopolis) and its Bar-Natan categories; this roa
 link-homology component of the four-roadmap programme for type A functoriality described there,
 for rank `N = 2`. The
 [KhovanovHomology](../KhovanovHomology/README.md) roadmap supplies the tangle diagram carriers,
-the ordinary Khovanov complexes it is compared with, the category of collared link cobordisms and
-its movie presentation theorem. [DiagrammaticCoherence](../DiagrammaticCoherence/README.md)
-supplies geometric tangles, their generic one-parameter families and the pinned crossing
-convention, and [GeometricTopology](../GeometricTopology/README.md) collars, tubular
+the ordinary Khovanov complexes it is compared with and the category of collared link cobordisms,
+and the KnottedSurfaceMovies roadmap the movie presentation and completeness theorems for tangle
+cobordisms in a ball and their canopolis structure. [DiagrammaticCoherence](../DiagrammaticCoherence/README.md)
+supplies geometric tangles and the pinned crossing convention, and [GeometricTopology](../GeometricTopology/README.md) collars, tubular
 neighbourhoods and isotopy extension. The functor built here is the input of the
 SkeinLasagnaModules roadmap, and its complexes and Gaussian elimination are used by the
 AnnularKhovanovHomology roadmap. Its `T`-family is the sign-fixed gl(2) form of the graded Lee
@@ -676,16 +676,19 @@ normalization of §3.1.
 ### 5.1 Diagram movies and movie moves
 
 Define the canopolis `TD*` whose objects are tangle diagrams and whose morphisms are finite movies:
-words in the elementary generators (birth, death and saddle of `1`-labelled components, the
-Reidemeister moves of §3.1 and their inverses, planar isotopies and crossing renumberings), with
-planar insertion by gluing and concatenating crossing orders (Ehrig–Tubbenhauer–Wedrich,
-Definitions 4.1–4.2). Define `TD` as the quotient of `TD*` by the movie moves MM1–MM15 in Bar-Natan's
-numbering, with every orientation, label and strand-height variant (their Figures 10–12 and
-Proposition 4.3), by the interchange of distant events, and by the planar-isotopy relations of
-KhovanovHomology §7.5 transported to tangle diagrams. Construct the dictionary with the numbering of
-Jacobsson and of Carter–Saito supplied by KhovanovHomology §7.5.
+the diagram movies of KnottedSurfaceMovies §4.1 for `F` the disc, with labels, whose Morse events
+(birth, death and saddle) involve only `1`-labelled components and whose Reidemeister events are
+the moves of §3.1 and their inverses, together with crossing renumberings, with planar insertion by
+the gluing of KnottedSurfaceMovies §4.4 and concatenation of crossing orders
+(Ehrig–Tubbenhauer–Wedrich, Definitions 4.1–4.2). Define `TD` as the quotient of `TD*` by the movie
+relations of KnottedSurfaceMovies §4.1 for the disc, read in Bar-Natan's numbering MM1–MM15 through
+the dictionary of KhovanovHomology §7.5, with every orientation, label and strand-height variant
+(their Figures 10–12 and Proposition 4.3), and by the relations making renumberings act through
+the canonical reorderings. This roadmap adds only the labels and the renumberings; the movies,
+the relations and their gluing are KnottedSurfaceMovies'.
 
-*Needs:* §§2.1, 3.1; KhovanovHomology §§7.4–7.5 (movies, movie moves and their dictionary).
+*Needs:* §§2.1, 3.1; KnottedSurfaceMovies §§4.1, 4.4 (diagram movies, movie relations, planar
+insertion); KhovanovHomology §7.5 (numbering dictionary).
 
 ### 5.2 The functor on generating movies
 
@@ -795,17 +798,18 @@ link cobordism, `⟦ρM⟧ = θ_D' ∘ m⟦M⟧ ∘ θ_D⁻¹` with no sign; on 
 
 ### 6.1 Geometric tangle cobordisms and their movie presentation
 
-Define tangle cobordisms: compact oriented surfaces in `D² × [0, 1] × [0, 1]`, product near
-`∂D² × [0, 1] × [0, 1]` and collared at the two ends, between geometric tangles of DiagrammaticCoherence
-§1.1, with labels `1` (and product `2`-labelled sheets), up to isotopy rel boundary. Prove the
-relative movie presentation theorem: generic tangle cobordisms are represented by movies of tangle
-diagrams, and isotopic cobordisms by movies related in `TD`. Build it from DiagrammaticCoherence
-§§1.1–1.3 (geometric tangles and their one-parameter genericity) and the two-parameter relative
-genericity, collar and ambient-extension floor of KhovanovHomology §§7.2, 7.5 and 8.4–8.6, keeping the
-vertical boundary fixed. The case of empty boundary profile is KhovanovHomology §7.5 itself.
+Tangle cobordisms are those of KnottedSurfaceMovies Layer 1 for `M = D² × [0, 1]` with boundary
+data on `∂D² × (0, 1)`: compact oriented surfaces in `D² × [0, 1] × [0, 1]`, product near
+`∂D² × [0, 1] × [0, 1]` and at the two ends, up to isotopy rel boundary, here with component labels
+`1` and `2` whose `2`-labelled components are products. These form a subcategory, closed under
+stacking and gluing, since equivalence preserves labels and the product condition is a condition on
+components. The relative movie presentation theorem for tangles in a ball, KnottedSurfaceMovies
+§4.2 with §4.5 (tangles in a ball), restricted to this subcategory, gives: every such cobordism is
+the realization of a movie of `TD*`, and two movies realize equivalent cobordisms exactly when they
+are equal in `TD`. The geometric tangles of DiagrammaticCoherence §1.1 are compared with these
+through KnottedSurfaceMovies §3.1.
 
-*Needs:* §5.1; DiagrammaticCoherence §§1.1–1.3; KhovanovHomology §§7.1–7.5, 8.4–8.6;
-GeometricTopology Layer 1.
+*Needs:* §5.1; KnottedSurfaceMovies §§1.2, 3.1, 4.2, 4.4–4.5; DiagrammaticCoherence §1.1.
 
 ### 6.2 The functor on tangles, links and cobordisms
 
@@ -903,7 +907,9 @@ Whitney topology of GeometricTopology §3.1, and `M(B, L)` those for which `L` h
 Prove `exists_diffeotopy_final_eq` and deduce that `M(B)` is path connected. Prove the two parts of
 Morrison–Walker–Wedrich, Lemma 4.1, in the form needed here: a path in `M(B)` between points of
 `M(B, L)` has a trace link cobordism in `ℝ³ × [0, 1]`, and homotopic paths rel endpoints give traces
-isotopic rel boundary; this replaces their citation of Carter–Rieger–Saito by the functor of §6.2,
+isotopic rel boundary. Both parts are the trace statements of KnottedSurfaceMovies §1.2 applied to
+the path of links `ϕ_t(L)` (made stationary near its ends, inside a large ball containing it), so
+the citation of Carter–Rieger–Saito is replaced by those statements and the functor of §6.2,
 which already respects every isotopy. Prove their Lemma 4.7: a diffeomorphism of `ℝ³ × [0, 1]` that is the
 identity near `ℝ³ × {0, 1}` sends every link cobordism to one isotopic to it rel boundary. Follow
 their proof (straighten an arc `p × [0, 1]` disjoint from `Σ` by general position of arcs in a
@@ -916,7 +922,7 @@ Define `Kh_gl2(B, L; R)` as the module of flat sections of the bundle over `M(B,
 map of a cobordism in an abstract `W ≅ ℝ³ × [0, 1]` (their Definition 4.5), and prove its independence of
 choices (their Lemma 4.6). Do the same at the chain level, with values in the homotopy category.
 
-*Needs:* §6.2; GeometricTopology §§1.5, 3.1, 3.3; KhovanovHomology §8.4; DifferentialGeometry Layer 2
+*Needs:* §6.2; KnottedSurfaceMovies §1.2 (traces); GeometricTopology §§1.5, 3.1, 3.3; KhovanovHomology §8.4; DifferentialGeometry Layer 2
 (orientations); Tau Ceti `TauCeti.Diffeotopy`, `TauCeti.Diffeotopy.final`.
 
 **Checks.**
@@ -978,8 +984,8 @@ labelled tangle diagrams and their gl(2) complexes (Layer 2); the Reidemeister e
 their normalization (Layers 3–4); the strictness statements of the DG canopolis (§1.2) and the view
 from behind on webs, foams, complexes, tangle complexes and movies, with the mirror identity for
 gl(2) foam evaluation (§§1.5, 2.4, 5.5, 6.2); the Lee Karoubi category and simple resolutions as
-tools for the scalars (Layer 4); the movie functor (Layer 5); the relative movie presentation for
-tangle cobordisms and the geometric functors in `ℝ³` (Layer 6); the Bar-Natan–foam equivalence and
+tools for the scalars (Layer 4); the movie functor (Layer 5); the geometric functors on labelled
+tangle cobordisms and links in `ℝ³` (Layer 6); the Bar-Natan–foam equivalence and
 the comparison with Khovanov homology (Layer 7); and the functor on links in abstract 3-balls and
 3-spheres with the sweep-around move (Layer 8).
 
@@ -1013,7 +1019,10 @@ duality, the compiler and the canopolis, the Bar-Natan categories and KH4. Khova
 tangle diagram carriers (§1.6), the ordinary Khovanov complexes and homology, planar insertion of
 formal complexes (§3.6), the planar move relation and dictionary (§§4.2–4.3), smooth-link invariance
 (§4.6), the collared cobordism category, affine chart, movies and movie presentation theorem
-(§§7.1–7.5), the Euler count (§7.6) and the projective functor (§7.8). DGAInfinity owns DG
+(§§7.1–7.5), the Euler count (§7.6) and the projective functor (§7.8). KnottedSurfaceMovies owns
+tangle cobordisms in products, diagram movies on surfaces, the movie relations and their gluing,
+and the relative movie presentation and completeness theorems, including the case of tangles in a
+ball (its Layers 1–4). DGAInfinity owns DG
 categories, their tensor products, shift and additive closures and twisted objects.
 DiagrammaticCoherence owns geometric tangles, their generic one-parameter families and the crossing
 convention (§§1.1–1.4). GeometricTopology owns collars, tubular neighbourhoods, the topology of
@@ -1064,7 +1073,8 @@ diffeomorphism groups, isotopy extension, braid closures and the Wirtinger prese
 | [KhovanovHomology, §§1.6, 1.8, 3.6–3.7](../KhovanovHomology/README.md) | Open models of tangle diagrams, local planar calculus, formal complexes and closed evaluation | Layers 2, 7 |
 | [KhovanovHomology, §§4.2–4.3, 4.6](../KhovanovHomology/README.md) | Planar move relation, move dictionary, smooth-link invariance pattern | §3.2 |
 | [KhovanovHomology, §§7.1–7.6, 7.8, 8.4–8.6](../KhovanovHomology/README.md) | Collared link cobordisms, affine chart, movies and movie moves, movie presentation, Euler count, projective functor, general position and ambient extension | Layers 5, 6, 7, 8 |
-| [DiagrammaticCoherence, §§1.1–1.4](../DiagrammaticCoherence/README.md) | Geometric tangles, smooth/PL comparison, one-parameter genericity, the positive crossing | §§2.1, 6.1 |
+| KnottedSurfaceMovies (TauCetiRoadmap PR 3921), §§1.2, 3.1, 4.1–4.2, 4.4–4.5 | Tangle cobordisms in `D² × I × [0, 1]`, diagram movies and movie relations, planar insertion, the relative movie theorem for tangles in a ball, traces of paths | §§5.1, 6.1, 8.1 |
+| [DiagrammaticCoherence, §§1.1, 1.4](../DiagrammaticCoherence/README.md) | Geometric tangles, the positive crossing | §§2.1, 6.1 |
 | [GeometricTopology, §§1.5, 3.1, 3.3, 4.2, 4.4](../GeometricTopology/README.md) | Tubular neighbourhoods, topology of `Diff`, isotopy extension, braid closures, Wirtinger presentation | Layer 8 |
 | [DifferentialGeometry, Layer 2](../DifferentialGeometry/README.md) | Orientations of manifolds | Layer 8 |
 

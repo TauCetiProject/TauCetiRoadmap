@@ -27,7 +27,8 @@ stated in their place.
   complexes of diagrams with boundary of KhovanovHomology §3.6 and the equivalence of Bar-Natan
   and gl(2) foam disk categories constructed in Layer 7.
 * Functoriality in `S³` and the sweep-around move (Layer 8) need the category of collared link
-  cobordisms of KhovanovHomology §7.1 and its movie presentation (§7.5).
+  cobordisms of KhovanovHomology §7.1, its movie presentation (§7.5) and the traces and relative
+  movie theorem of the KnottedSurfaceMovies roadmap (its §§1.2, 4.2).
 -/
 
 namespace TauCetiRoadmap.Gl2LinkHomologyFunctoriality
