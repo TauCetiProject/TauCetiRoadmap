@@ -19,8 +19,9 @@ this file imports only individual library modules. The Jacobian `Pic⁰` of a cu
 rational point (SchemeAndStackFoundations §3.6), the curve `C_g` as a scheme (HyperellipticCurves
 Layer 0) and the Weierstrass surface over `ℙ¹` are not in the pinned libraries, so Weil's theorem
 appears here only through its explicit content: the covering map lands on `E_{I,J}` and is the
-doubling map on the linear-factor form. `ratFuncMapDegree`, `HasWeightAtMost` and `IsMinimalShortData` are local copies of
-definitions owned by the EllipticSurfacesAndUniruledness roadmap (open PR 3789).
+doubling map on the linear-factor form. `ratFuncMapDegree`, `HasWeightAtMost` and
+`IsMinimalShortData` are local copies of definitions owned by the EllipticSurfacesAndUniruledness
+roadmap (open PR 3789).
 -/
 
 noncomputable section

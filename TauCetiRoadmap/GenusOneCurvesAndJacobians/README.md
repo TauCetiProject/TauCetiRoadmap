@@ -899,7 +899,8 @@ Not owned here, with owners:
 - Weierstrass data on curves of every weight, the Weierstrass model, Jacobian elliptic surfaces,
   `p_g`, `q`, `χ(O_S) = d`, the discriminant count `Σ e(F_p) = 12d`, the functional j-invariant with
   `deg j ≤ 12χ`, and uniruledness: EllipticSurfacesAndUniruledness (open PR
-  https://github.com/TauCetiProject/TauCetiRoadmap/pull/3789). - Genus-one models of degree 5 and higher and their invariants are outside this roadmap.
+  https://github.com/TauCetiProject/TauCetiRoadmap/pull/3789).
+- Genus-one models of degree 5 and higher and their invariants are outside this roadmap.
 
 Downstream consumers: the EllipticSurfacesAndUniruledness roadmap (open PR 3789), §4.1 and its
 supplier contract, consumes §0.1 (the j-invariant of `E_{I,J}`), §2.5 (Weil's theorem), §§5.2–5.6
