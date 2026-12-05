@@ -68,7 +68,7 @@ characteristic `p`. Layer 5 treats first-order deformations.
   `MonoidalLinear k C`, `SymmetricCategory C`, `RigidCategory C`, and bijectivity of
   `c ↦ c • 𝟙 (𝟙_ C)`, exactly the hypotheses of MotivesAndAlgebraicCycles'
   `neutralTannakian_recognition`. The tensor product is then exact in each variable (Deligne 1990,
-  1.2 and 2.1, pp.112 and 119; Deligne–Milne, Proposition 1.16).
+  2.5, p.122; Deligne–Milne, Proposition 1.16).
 - For a `k`-algebra `R`, `Proj_R` is the category of finite projective `R`-modules. A **fiber functor
   on `C` over `R`** is a `k`-linear exact faithful symmetric monoidal functor `ω : C → Mod_R`
   (Mathlib `Functor.Braided`) with values in `Proj_R`. Over a nonempty `k`-scheme `S`, a fiber
@@ -287,7 +287,7 @@ comodules form an abelian category with exact forgetful functor, that every como
 its subcomodules of finite type over `B` when `B` is Noetherian, and that `Rep(S : G)` is a tensor
 category over `k` when `G` is faithfully flat over `S × S` and `S ≠ ∅`. Prove that a commutative
 Hopf algebroid in this sense is the same as a commutative Hopf algebroid over `B` in the sense of
-NonsymmetricTannakaReconstruction (Conventions; Hai 2008, §§1.5 and 1.7): a commutative
+NonsymmetricTannakaReconstruction (Conventions; Hai 2008, §§1.6–1.8): a commutative
 `B`-bialgebroid whose Galois map is bijective, the inverse of the groupoid supplying the inverse
 Galois map; and that representations of `G` are the comodules of the underlying `B`-coring.
 
@@ -569,8 +569,9 @@ super `k`-algebra (Deligne 2002, Proposition 2.1), and, for `k` algebraically cl
 functor over `k`, so that `C ≃ Rep(G, ε)` for an affine super group scheme `G` and `ε ∈ G(k)` of
 order dividing two acting by parity (Deligne 2002, Théorème 0.6 and 4.6, stated there for
 `⊗`-finitely generated `C`; the general case follows by passing to the filtered union of
-`⊗`-finitely generated subcategories, the reduction indicated after Théorème 0.6). Deligne states
-these for `k` algebraically closed; for an arbitrary `k` of characteristic zero apply them to the
+`⊗`-finitely generated subcategories, a reduction that Deligne mentions after Théorème 0.6 but
+does not write out). Deligne states these for `k` algebraically closed; for an arbitrary `k` of
+characteristic zero apply them to the
 tensor category over an algebraic closure `k̄` obtained as the filtered 2-colimit of the scalar
 extensions `C_(k')` of §4.1 over finite subextensions `k'`, which inherits annihilation by Schur
 functors (`i : C → C_(k')` is a tensor functor and every object of `C_(k')` is a quotient of an
@@ -598,14 +599,14 @@ Etingof–Ostrik, Introduction), constructed in QuantumGroupsAtRootsOfUnity §9.
 semisimplification of tilting modules for `SL₂` at `q = 1`; `Ver_2 = Vect_k` and `Ver_3` is super
 vector spaces. A tensor category is **Frobenius exact** when its Frobenius functor
 `Fr : C → C ⊠ Ver_p` (Coulembier–Etingof–Ostrik, §3, with the tensor product of abelian categories
-of §2.2) is exact. State as targets the theorems of Coulembier–Etingof–Ostrik: for `k` algebraically
+of §2.4) is exact. State as targets the theorems of Coulembier–Etingof–Ostrik: for `k` algebraically
 closed and `C` pre-Tannakian, the following are equivalent, and the functor in (1) is then unique
 up to isomorphism: (1) `C` admits a symmetric tensor functor to `Ver_p`; (2) `C` is Frobenius exact
 and of moderate growth; (3) `C` is Frobenius exact and every object is annihilated by some `Λⁿ`
 (Theorem 1.1, proved as Corollary 4.11 and Theorem 7.13); for an arbitrary `k` of characteristic
 `p`, a Frobenius exact pre-Tannakian category of moderate growth has a fiber functor to `Ver_p` over
 some field extension (Theorem 7.12); and, for arbitrary `k`, `C` is Tannakian exactly when it is
-Frobenius exact, of moderate growth and the lax monoidal functor `Fr₊` is monoidal (Theorem 5.5).
+Frobenius exact, of moderate growth and the lax monoidal functor `Fr₊` is monoidal (Theorem 1.2, proved as Theorem 5.3).
 The last statement is the characteristic-`p` replacement for the dimension criterion, which has no
 direct analogue there: `dim X` lies in `k` and cannot be asked to be a nonnegative integer.
 
@@ -803,7 +804,7 @@ for §4.4.
 ### From NonsymmetricTannakaReconstruction
 
 - Conventions: corings, coalgebroids, bialgebroids and Hopf algebroids over a base algebra (Hai
-  2008, §§1.2, 1.5, 1.7); used in §2.1.
+  2008, §§1.1–1.2 and 1.6–1.8); used in §2.1.
 - §1.0: coring reconstruction over a base algebra `R` (Hai 2008, Theorem 2.1.2) and the universal
   property of `Coend_R(ω)`; §2.0: the bialgebroid and Hopf algebroid structure and the monoidal
   equivalence (Hai 2008, Theorem 2.2.4, Corollary 2.2.5, Theorem 2.2.6), and over a commutative
@@ -825,8 +826,8 @@ is the Verlinde category `Ver_p`; used in §4.4.
 
 - P. Deligne, *Catégories tannakiennes*, in The Grothendieck Festschrift, Vol. II, Progr. Math. 87,
   Birkhäuser, 1990, pp.111–195. [Author scan](https://publications.ias.edu/sites/default/files/60_categoriestanna.pdf).
-  §1 (1.2, 1.6, 1.9–1.16, pp.112–118), 2.13 (p.125), §§4–6, Théorème 7.1 (p.165), §8 (8.11–8.13,
-  p.181).
+  §1 (1.6, 1.9–1.16, pp.113–118), 2.5 (p.122), 2.13 (p.125), 3.11, §§4–6, Théorème 7.1 (p.165), §8
+  (8.11–8.13, p.181).
 - P. Deligne and J. S. Milne, [*Tannakian categories*](https://www.jmilne.org/math/xnotes/tc2018.pdf),
   revised version of LNM 900 (1982), dated November 4, 2018. Propositions 1.9, 1.13, 1.16;
   Theorem 3.2 and Remark 3.3, pp.30–31; Example 3.6, p.32; Definition 3.7, Example 3.8, Theorem 3.9,
@@ -843,8 +844,8 @@ is the Verlinde category `Ver_p`; used in §4.4.
 - P. Deligne, [*Catégories tensorielles*](https://publications.ias.edu/sites/default/files/Tensorielles.pdf),
   Moscow Math. J. 2 (2002), no. 2, 227–248. 0.5–0.6, 0.9, 1.4, Proposition 2.1, 4.5–4.6.
 - K. Coulembier, P. Etingof and V. Ostrik, *On Frobenius exact symmetric tensor categories*, Ann. of
-  Math. 197 (2023), no. 3, 1235–1279, arXiv:2107.02372. Theorem 1.1, Remark 1.3, §3, Corollary 4.11,
-  Theorem 5.5, Theorems 7.12–7.13 (numbering of the arXiv version).
+  Math. 197 (2023), no. 3, 1235–1279, arXiv:2107.02372. Theorem 1.1, Remark 1.3, §§2.4 and 3, Corollary 4.11,
+  Theorems 1.2 and 5.3, Theorems 7.12–7.13 (numbering of arXiv version 2).
 - A. Bruguières, *Théorie tannakienne non commutative*, Comm. Algebra 22 (1994), 5817–5860.
 - Phùng Hồ Hải, *Tannaka–Krein duality for Hopf algebroids*, Israel J. Math. 167 (2008), 193–225,
-  arXiv:math/0206113. §§1.5, 1.7.
+  arXiv:math/0206113. §§1.1–1.2, 1.6–1.8; Theorems 2.1.2, 2.2.4, 2.2.6 and Corollary 2.2.5.
