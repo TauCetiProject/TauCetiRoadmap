@@ -1393,7 +1393,7 @@ QuantumGroupsAtRootsOfUnity 10.2: for every field `K` and every `q ∈ Kˣ`, inc
 `q = ±1`, `Karoubi (Mat_ TL(K, −[2]_q)) ≌ Tilt_q(SL₂)`, the tilting modules for Lusztig's
 divided-power `U_q(sl₂)`. At `q = 1` (`δ = −2`) the type-1 modules over the specialization of
 Lusztig's integral form are the representations of the algebraic group `SL₂` (ReductiveGroups
-§10A.2, item 4 of ReductiveGroups), so the Karoubi envelope at `δ = −2` is
+§10A.2, item 4), so the Karoubi envelope at `δ = −2` is
 the category of tilting `SL₂`-modules over every field, and in characteristic zero, where every
 module is tilting (QuantumGroupsAtRootsOfUnity 3.2), it is all of `Rep(SL₂)`. QuantumGroupsAtRootsOfUnity
 works with an arbitrary root datum, and its 10.3 describes `Tilt_q(PGL₂)` as the even part of
