@@ -817,9 +817,9 @@ CohomologyOfGroupSchemesAndCurrentAlgebras (open roadmap PR
 [3783](https://github.com/TauCetiProject/TauCetiRoadmap/pull/3783)), Layer 5 (jet groups and arc
 groups of SL₂ and PGL₂), treats the same jet groups as affine group schemes; 4.1, 4.2 and 5.3 here
 are the generation and surjectivity statements for their abstract groups of points, available to
-it although its scheme-theoretic arguments do not cite them. AlgebraicKTheory may cite 2.4 for K₁ of semilocal rings
-beyond its fields, division rings and ℤ. HomologicalStabilityOfGeneralLinearGroups may cite 2.1 and
-2.4 for local rings, where Eₙ = SLₙ.
+it although its scheme-theoretic arguments do not cite them. AlgebraicKTheory may cite 2.4 for K₁
+of semilocal rings beyond its fields, division rings and ℤ. HomologicalStabilityOfGeneralLinearGroups
+may cite 2.1 and 2.4 for local rings, where Eₙ = SLₙ.
 
 ## Scope and ownership
 
