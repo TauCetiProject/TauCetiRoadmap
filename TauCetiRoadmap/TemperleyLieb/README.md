@@ -1652,7 +1652,7 @@ even parts are untwisted: the full subcategories on even objects of `TL(K, 2)` a
 isomorphic monoidal categories (the twisted associator is `1` there), which §8.11 uses.
 
 For the evaluation of §3.6 at `q = 1` (cap and cup matrix `B = [[0, 1], [1, 0]]`, circle `2`), which
-is the functor AnnularKhovanovHomology uses: let `J = diag(1, −1)` and let `J_n` be `J` on the
+is the functor the AnnularKhovanovHomology roadmap (open PR 3778) uses in its §4.3: let `J = diag(1, −1)` and let `J_n` be `J` on the
 tensor factors of `V^⊗n` in odd positions (counting from `0`). Prove that the B-form image of each
 planar matching `D : n → m` is `± J_m ∘ Φ(D) ∘ J_n` (every arc of a planar matching joins positions
 of opposite parity in the cyclic numbering, so exactly one end of each cap or cup, and both or
