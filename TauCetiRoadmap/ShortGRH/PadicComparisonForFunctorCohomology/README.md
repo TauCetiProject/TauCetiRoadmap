@@ -134,7 +134,7 @@ results of Layers 5–7 on étale cohomology, the Hodge–Tate decomposition, `D
   period action. No finite `ℚ_p`-dimension, continuity or chosen coefficient field is needed to define it;
   in particular it applies directly to `ℚ̄_p`-representations. On finite-dimensional continuous `ℚ_p`-representations
   it is equivalent to the usual dimension criterion. The route's auxiliary condition through `B_max` is
-  `MaxAdmissible` of CrystallineRepresentationsAndKisinModules §3.1, equivalent to this predicate by §7.2(g) there.
+  `MaxAdmissible` of CrystallineRepresentationsAndKisinModules §3.1, equivalent to this predicate by §3.1 (a) there.
   Conditions along general filters use `MaxAdmissibleAlong`; the near-`1` specialization is
   `PotentiallyMaxAdmissible` (CrystallineRepresentationsAndKisinModules §3.1). Section 8.3 adds the standard
   geometric comparison; it does not supply a second definition of crystallinity.
@@ -1255,7 +1255,7 @@ and `(c, u_2)`, `c` the structure map of `W_𝔭`, coincide, while `u_1^* − u_
 
 **In standard terms.** Part (a) states the auxiliary `MaxAdmissible` condition of
 CrystallineRepresentationsAndKisinModules §3.1. For continuous representations of the Galois group of a finite
-extension of `ℚ_p`, hence of `D_A` through `j`, its §7.2 (b), (d) identifies this condition with the crystalline
+extension of `ℚ_p`, hence of `D_A` through `j`, its §3.5 (d), (f) identifies this condition with the crystalline
 predicate imported from PadicPeriodRings §4.3. Through 8.1 (d) and 8.3, (a) says that `Hⁿ_ét(Y_Ω, ℚ_p)`,
 on which `D_A` acts through `j` as `G_F` (`F` the field fixed by `j(D_A)`), is crystalline in Fontaine's sense, and
 (b) that `Σ_i m_i (φ^{a_i} ⊗ u_i^*) = 0` on `D_cris(Hⁿ_ét(Y_Ω, ℚ_p))`, `φ` the Frobenius of `B_cris`. When `Y` is
@@ -1286,8 +1286,8 @@ crystalline representations in Fontaine's sense with `D_cris` and its Frobenius,
 envelopes. It rests on CohomologyOfFunctorsOnTestRings Layer 8 (Comparison with the standard theory), which identifies
 the cohomology on test rings of a quasi-compact quasi-separated scheme with its étale cohomology for torsion
 coefficients, and `Vⁿ` of a proper scheme with its `p`-adic étale cohomology, on
-CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory), which compares the
-auxiliary condition `MaxAdmissible` with crystallinity, and on the general roadmaps named in each section. Layers 1–7
+CrystallineRepresentationsAndKisinModules §§3.1, 3.5, which identify the auxiliary condition `MaxAdmissible` with
+crystallinity, and on the general roadmaps named in each section. Layers 1–7
 do not use it. In the other direction, 8.1 (e) derives 5.2 (b) and 5.3 for every proper scheme from the finiteness
 theorem and the continuity of the Galois action in étale cohomology, and 8.3 (d) derives 7.6 (a) for smooth `Y` from
 the crystalline comparison theorem. As in the Conventions, `Ω` is the fixed algebraic closure of `ℚ`.
@@ -1306,7 +1306,7 @@ is composed with `J_Y`, and 5.5 (b) passes through it by equivariance; in (c), `
 `h` to vectors of weight `h`, and naturality for `u : W → Y` gives `Θ(u^* v) = Θ_ét(u^* v_ét)`. In (d),
 `1 ⊗ ι_Y : B_max ⊗ Vⁿ(Y) → B_max ⊗ Hⁿ_ét(Y_Ω, ℚ_p)` is a `B_max`-linear isomorphism, equivariant for `D_A`, so it maps
 the fixed elements of the source onto those of the target, which gives `MaxAdmissible`, hence crystallinity
-by CrystallineRepresentationsAndKisinModules §7.2(g); it intertwines the linear
+by CrystallineRepresentationsAndKisinModules §3.1 (a); it intertwines the linear
 Frobenius operators (CrystallineRepresentationsAndKisinModules §3.7 (c)), and with naturality for the `u_i` it carries
 the relation of 7.6 (b). For (e), a proper `R`-scheme is quasi-compact and separated, so CohomologyOfFunctorsOnTestRings
 §8.2 (a), (c), for the torsion group `𝔽_p` and the `R`-algebra `Ω′`, identifies `Hⁿ(Y_{Ω′}, 𝔽_p)` with
@@ -1351,8 +1351,8 @@ every field `L` with `R → L → Ω`, every `x ∈ Vⁿ(Y)`, every `N` and ever
 hypothesis that `Y` is charted over `Ω`.
 
 *Needs:* 5.3, 5.5, 6.5, 7.6; CohomologyOfFunctorsOnTestRings §8.3 (`Vⁿ` as `ℓ`-adic étale cohomology, naturally and
-equivariantly); CrystallineRepresentationsAndKisinModules §§3.1, 3.7, 7.2(g) (crystalline, weight of a vector, linear
-Frobenius and the auxiliary `B_max` criterion); CohomologyOfFunctorsOnTestRings §3.4 (finite generation over `ℤ_ℓ`);
+equivariantly); CrystallineRepresentationsAndKisinModules §§3.1, 3.7 (crystalline and its auxiliary `B_max`
+criterion, weight of a vector, linear Frobenius); CohomologyOfFunctorsOnTestRings §3.4 (finite generation over `ℤ_ℓ`);
 CohomologyOfFunctorsOnTestRings §8.2 (torsion cohomology on test rings as étale cohomology);
 EtaleCohomologyFoundations §F.3 (Finiteness, Artin vanishing and generic acyclicity);
 EtaleCohomologyFoundations §F.4.6 (Continuous actions and finite-level operation comparison).
@@ -1402,18 +1402,18 @@ the Tate–Sen invariants); EtaleCohomologyFoundations §F.2.2 (Smooth base chan
 ### 8.3 Crystallinity in Fontaine's sense and the crystalline Frobenius
 
 *Origin:* comparison with the standard theory: crystalline representations in Fontaine's sense, defined with `B_cris`,
-and the Frobenius of `D_cris`, compared with 7.6 through CrystallineRepresentationsAndKisinModules Layer 7 (Comparison
-with the standard theory); for smooth models, the crystalline comparison of PadicHodgeTheory §8.1, from which (d)
-derives 7.6 (a).
+and the Frobenius of `D_cris`, compared with 7.6 through CrystallineRepresentationsAndKisinModules
+§§1.4, 1.5, 3.1, 3.5; for smooth models, the crystalline comparison of PadicHodgeTheory §8.1, from which (d) derives
+7.6 (a).
 
 *Proof route:* (a) `j` is an open embedding with image `G_F` and `D_A` is closed in `Gal(Ω/K)`, so 5.3 (b) makes `ρ`
-continuous; 7.6 (a) gives the auxiliary `MaxAdmissible` condition, which CrystallineRepresentationsAndKisinModules §7.2
-(g), applied to `ρ∘j^{−1}` on `G_F` with `T = Vⁿ(Y)`, finite-dimensional by 5.3 (a), gives the crystalline
+continuous; 7.6 (a) gives the auxiliary `MaxAdmissible` condition, which CrystallineRepresentationsAndKisinModules
+§3.1 (a), applied to `ρ∘j^{−1}` on `G_F` with `T = Vⁿ(Y)`, finite-dimensional by 5.3 (a), gives the crystalline
 comparison-map predicate. PadicPeriodRings §4.3 identifies this with the dimension equality in (a). (b) The map `ι_max : B_cris → B_max` induced by `A_cris → A_max` supplied by PadicPeriodRings §4.1
 is injective and compatible with `φ` and `G_p`, `B_max` being that of CrystallineRepresentationsAndKisinModules §1.3
-(CrystallineRepresentationsAndKisinModules §7.1 (c), (d)). As `Vⁿ(Y)` and `Vⁿ(W)` are free over `ℚ_p`, `ι_max ⊗ 1` is
-injective on `B_cris ⊗ Vⁿ(Y)` and on `B_cris ⊗ Vⁿ(W)`, and it maps `D_cris(Vⁿ(Y))` onto the elements of
-`B_max ⊗ Vⁿ(Y)` fixed by `D_A` (CrystallineRepresentationsAndKisinModules §7.2 (a), (d)). On these elements `β_i`,
+(CrystallineRepresentationsAndKisinModules §1.4 (f), §1.5 (e)). As `Vⁿ(Y)` and `Vⁿ(W)` are free over `ℚ_p`,
+`ι_max ⊗ 1` is injective on `B_cris ⊗ Vⁿ(Y)` and on `B_cris ⊗ Vⁿ(W)`, and it maps `D_cris(Vⁿ(Y))` onto the elements of
+`B_max ⊗ Vⁿ(Y)` fixed by `D_A` (CrystallineRepresentationsAndKisinModules §3.5 (c), (f)). On these elements `β_i`,
 which agrees there with `φ^{a_i} j(γ_i) ⊗ ρ(γ_i)` (CrystallineRepresentationsAndKisinModules §3.7 (a)), acts as
 `φ^{a_i} ⊗ 1`; so, `1 ⊗ u_i^*` commuting with `φ^{a_i} ⊗ 1`, the operator `Σ_i m_i (1 ⊗ u_i^*) ∘ β_i` of 7.6 (b),
 composed with `ι_max ⊗ 1` on `D_cris(Vⁿ(Y))`, is `ι_max ⊗ 1` composed with `Σ_i m_i (φ^{a_i} ⊗ u_i^*)`. If the operator of 7.6
@@ -1428,7 +1428,7 @@ EtaleCohomologyFoundations §F.2.2, as in 8.2, identifies `Hⁿ_ét(Y_Ω, ℚ_p)
 §8.1 and the identification of (c), `Hⁿ_ét(Y_Ω, ℚ_p)` with `D_A` acting through `j` is crystalline in Fontaine's sense;
 it is finite-dimensional with a continuous action, as in 8.1 (e), so its crystalline comparison map of
 PadicPeriodRings §4.3 is an isomorphism. The isomorphism `ι_Y` of 8.1 is `ℚ_p`-linear and equivariant for `D_A`, so
-the comparison map of `ρ` on `Vⁿ(Y)` is an isomorphism too, and CrystallineRepresentationsAndKisinModules §7.2 (g),
+the comparison map of `ρ` on `Vⁿ(Y)` is an isomorphism too, and CrystallineRepresentationsAndKisinModules §3.1 (a),
 for the group `D_A` over `G_p` through `j`, gives `MaxAdmissible ρ`. This derivation uses neither that `Y` is charted
 nor that `R` is Noetherian.
 
@@ -1452,11 +1452,11 @@ cohomology of `𝔛 ×_{O_F} ℂ_p`, transported along `e`; that section moreove
 (d) Suppose that `Y` is smooth over `R`. Then PadicHodgeTheory §8.1, applied to the model `𝔛` of (c), gives the
 conclusion of 7.6 (a): `MaxAdmissible ρ` holds.
 
-*Needs:* 5.3, 7.6, 8.1; CrystallineRepresentationsAndKisinModules §§7.1, 7.2 (`B_cris` inside `B_max`; crystalline
-representations and their invariants); CrystallineRepresentationsAndKisinModules §§1.3, 3.1, 3.7 (`B_max`,
-crystalline, linear Frobenius); PadicPeriodRings §4.1 (Period carriers and their structure maps),
-§4.3 (Fixed fields, regularity and the fundamental period identity); PadicHodgeTheory §8.1 (Proper smooth, crystalline and
-semistable realizations); EtaleCohomologyFoundations §F.2.2 (Smooth base change in the rotated square).
+*Needs:* 5.3, 7.6, 8.1; CrystallineRepresentationsAndKisinModules §§1.3, 1.4, 1.5, 3.1, 3.5, 3.7 (`B_max` and `B_cris`
+inside it; crystalline, its comparison criterion and its invariants; linear Frobenius); PadicPeriodRings §4.1 (Period
+carriers and their structure maps), §4.3 (Fixed fields, regularity and the fundamental period identity);
+PadicHodgeTheory §8.1 (Proper smooth, crystalline and semistable realizations); EtaleCohomologyFoundations
+§F.2.2 (Smooth base change in the rotated square).
 
 ### 8.4 The ideal `𝔡` and the envelope `Env` through divided powers
 
@@ -1554,7 +1554,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
   CohomologyOfFunctorsOnTestRings Layer 8 (Comparison with the standard theory) (Layer 8 and the paragraphs *In
   standard terms*).
 - The equivalence of `MaxAdmissible` with the crystalline comparison-map predicate:
-  CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory) (8.3).
+  CrystallineRepresentationsAndKisinModules §§3.1, 3.5 (8.3).
 - Étale cohomology, its finiteness, `p`-adic étale cohomology as a limit, the continuity of the Galois action and its
   invariance under extension of separably closed fields: EtaleCohomologyFoundations §§F.2.2, F.3, F.4.2, F.4.4, F.4.5,
   F.4.6 (Smooth base change in the rotated square; Finiteness, Artin vanishing and generic acyclicity; Classical

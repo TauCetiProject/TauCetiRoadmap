@@ -1877,7 +1877,7 @@ the family state and that are not restated here: those of semisimplicity, of att
 conditions and of Selmer modules of cocycles (GaloisRepresentationsOfUnitaryEigenforms §§10.1, 10.2, 10.3, 10.4,
 10.7), of crystalline relations with the Bloch–Kato conditions (SelmerBoundsForAnticyclotomicTwists §6.1), of
 crystalline and potentially crystalline lattices with Fontaine's notions (CrystallineRepresentationsAndKisinModules
-§7.2), and of odd cocycles and relations with class groups, Selmer groups of classes and dual Selmer groups
+§§3.1, 3.5), and of odd cocycles and relations with class groups, Selmer groups of classes and dual Selmer groups
 (IdelicReciprocityCountsAndCyclotomicClassGroups §§11.1, 11.3). The route does not use this layer.
 
 ### 8.1 Conjugate self-duality, polarisations and the representations of eigenforms
@@ -2007,7 +2007,8 @@ together with all the crystalline relations of `ρ`: those of 1.1 are those of S
 §4.1, and continuous and locally constant maps into a discrete module are the same. `S_Q` is finite and contains the
 places above `ℓ`, so SelmerBoundsForAnticyclotomicTwists §6.1 (b) applies; a lattice is potentially crystalline at a
 decomposition group exactly when the representation it spans over `ℚ̄_ℓ` is (CrystallineRepresentationsAndKisinModules
-§7.2 (c), (f), read at the decomposition group through its (d)). (b) An injective map does not decrease lengths, and a
+§3.5 (e) and §3.1 (b), read at the decomposition group through §3.5 (f)). (b) An injective map does not decrease
+lengths, and a
 bijective one keeps them. (c) For a twisted lattice `(u, ψ′)`, `ψ′u` is conjugate over `ℚ̄_ℓ` to `ψR`, so it is
 trivial on the same inertia groups and potentially crystalline at the same places; its reductions are locally
 constant, `u` and `ψ′` being continuous (2.2 (e)); and `ψ′u(γ) = ζ·1` with `ζ − 1` a unit. So (b) applies to `ρ = ψ′u`
@@ -2046,8 +2047,9 @@ exactly for lattices that are potentially crystalline there.
 *Needs:* 1.1, 1.2, 1.3, 1.5, 2.2, 4.1; SelmerBoundsForAnticyclotomicTwists §6.1 (Selmer groups of cocycles and
 Bloch–Kato Selmer groups), (b), with §1.1 (Selmer data, tied primes and tied Selmer groups: the modules
 `Sel(ρ, S, L; B)`), §4.1 (Main summand weights, the crystalline loss and the defect bound: the crystalline relations)
-and its Conventions (characters for a modulus); CrystallineRepresentationsAndKisinModules §7.2 (Crystalline
-representations), (c), (d), (f).
+and its Conventions (characters for a modulus); CrystallineRepresentationsAndKisinModules §3.1 (Admissible
+representations, Hodge–Tate jumps and the linear Frobenius), (b), and §3.5 (Regularity of `B_max`, bases of fixed
+periods and Fontaine's crystalline representations), (e), (f).
 
 ### 8.5 Ribet cocycles, cohomology classes and extensions
 
@@ -2334,7 +2336,7 @@ Hecke operators `T_{w,j}` at a split place, acting through `ι_w`), §6.3 (Finit
 - The comparisons with the standard theory of attached representations, of the local conditions and of Selmer modules
   of cocycles (GaloisRepresentationsOfUnitaryEigenforms Layer 10), of crystalline relations with the Bloch–Kato
   conditions (SelmerBoundsForAnticyclotomicTwists Layer 6), of crystalline lattices with Fontaine's notions
-  (CrystallineRepresentationsAndKisinModules Layer 7), and of odd cocycles and relations with class groups, Selmer
+  (CrystallineRepresentationsAndKisinModules §§3.1, 3.5), and of odd cocycles and relations with class groups, Selmer
   groups of classes and dual Selmer groups (IdelicReciprocityCountsAndCyclotomicClassGroups Layer 11).
 
 ## Exact supplier contracts
@@ -2377,7 +2379,7 @@ cancellation), (a), (b), (d), (f), (g). For the tame exponent of 1.2 (3): Galois
 
 For Layer 8 and the paragraphs that cite it: GaloisRepresentationsOfUnitaryEigenforms §§1.2, 1.3, 1.6, 2.1, 7.4, 9.1,
 10.1, 10.2, 10.3, 10.4, 10.7; IdelicReciprocityCountsAndCyclotomicClassGroups §§1.3, 1.4, 4.5, 11.1, 11.3;
-CrystallineRepresentationsAndKisinModules §7.2; AdelicUnitaryGroupsAndAlgebraicModularForms §§3.1, 6.3;
+CrystallineRepresentationsAndKisinModules §§3.1, 3.5; AdelicUnitaryGroupsAndAlgebraicModularForms §§3.1, 6.3;
 ArithmeticGaloisRepresentations §7.4 (Polarised representations, `𝒢_n` and oddness);
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.26 (Tame inertia and its fundamental characters);
 PotentialAutomorphyInfrastructurePartII §3.3 (Hecke algebras of definite unitary groups), §4.1 (Taylor–Wiles data with

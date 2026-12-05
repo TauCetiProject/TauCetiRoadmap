@@ -669,8 +669,8 @@ Colmez's period ring, and `Γ` acts on `B_max ⊗_{ℤ_p} L` diagonally, through
 **In standard terms.** Let `j` be an open embedding, so that `Γ` is the absolute Galois group of the field `K_Γ` fixed
 by `j(Γ)`. Admissibility, crystalline cocycles, jumps and killing polynomials are compared with crystalline and
 potentially crystalline representations, with the Bloch–Kato condition `H¹_f`, with Hodge–Tate weights and with the
-Weil–Deligne representation of Fontaine's recipe in CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with
-the standard theory). For potentially crystalline lattices, a pairing modulo `p^m` is an `O`-linear form whose
+Weil–Deligne representation of Fontaine's recipe in CrystallineRepresentationsAndKisinModules
+§§3.5, 4.1, 3.4 and 3.7. For potentially crystalline lattices, a pairing modulo `p^m` is an `O`-linear form whose
 reduction modulo `p^m` is equivariant; the cup product of two crystalline cocycles under it is a coboundary exactly
 when the cup product of their classes modulo `p^m` vanishes in `H²(K_Γ, ℤ/p^m(1))`; and `δ_𝒬(L)` is the length of
 `H¹_f(K_Γ, L)` modulo the classes that are orthogonal in this sense to `H¹_f(K_Γ, Y)` for every `Y ∈ 𝒬` and every
@@ -1352,11 +1352,12 @@ Prove:
    every member of `𝓡`, restricted to the decomposition group at `w`.
 
 **In standard terms.** (a) is the step by which 6.3 (c) passes from a tame inertial type to a tame type. In (b),
-through CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory), `K_w(s, Q)` says that
-`w | p₀p₁` and that `Q(r(s)) = 0` for the Weil–Deligne representation `r` (PadicHodgeTheory §5.3 (Potentially
-semistable periods and Fontaine's recipe)) of every member of `𝓡` restricted to the decomposition group at `w`; the
-membership in a class asserted in (b) is then the case of 6.3 (a) for the lattice `u` of `R ∈ 𝓡`, which is crystalline
-at the places `w ∤ p₀p₁` above `ℓ` and potentially crystalline at the others.
+through CrystallineRepresentationsAndKisinModules §3.7 (g), (h), and through the paragraph *In standard terms* of its
+§3.7 for the coefficients `ℚ̄_ℓ`, `K_w(s, Q)` says that `w | p₀p₁` and that `Q(r(s)) = 0` for the Weil–Deligne
+representation `r` (PadicHodgeTheory §5.3 (Potentially semistable periods and Fontaine's recipe)) of every member of
+`𝓡` restricted to the decomposition group at `w`; the membership in a class asserted in (b) is then the case of
+6.3 (a) for the lattice `u` of `R ∈ 𝓡`, which is crystalline at the places `w ∤ p₀p₁` above `ℓ` and potentially
+crystalline at the others.
 
 *Needs:* 3.1, 4.1; CongruencesOfTwistedThetaLifts §1.1 (the local conditions: finite type, jumps and killing polynomials
 at a place), §1.2 (conjugate self-dual representations of given level); CrystallineRepresentationsAndKisinModules §2.4 (the
@@ -1521,7 +1522,7 @@ conditions and Selmer groups (6.1), the local Tate pairing and the orthogonality
 and the Weil–Deligne representations and inertial types of potentially crystalline representations (6.3). It rests on
 two comparisons that other roadmaps state and that are not restated here: that of crystalline and potentially
 crystalline lattices, crystalline cocycles, Hodge–Tate jumps and the linear Frobenius with Fontaine's theory, in
-CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory), and that of Selmer modules of
+CrystallineRepresentationsAndKisinModules §§3.1, 3.4, 3.5, 3.7 and 4.1, and that of Selmer modules of
 cocycles with Selmer groups of classes, in GaloisRepresentationsOfUnitaryEigenforms Layer 10 (Comparison with the
 standard theory).
 
@@ -1529,7 +1530,7 @@ Throughout, `(Γ, j)` is a group with an open embedding `j` into `G_{ℚ_p}`, `K
 carries the topology of `j(Γ) = G_{K_Γ}`, whose continuous cohomology is written `H^i(K_Γ, ·)`. The local statements
 6.1 (a) and 6.2 hold, with the same proofs, when `O` is the ring of integers of any finite extension of `ℚ_p`, as in
 3.1; 4.7 uses them for such a ring. A potentially crystalline lattice (3.1) has continuous action
-(CrystallineRepresentationsAndKisinModules §7.2 (e)), and its Tate dual is potentially crystalline
+(CrystallineRepresentationsAndKisinModules §3.5 (g)), and its Tate dual is potentially crystalline
 (CrystallineRepresentationsAndKisinModules §3.6 (c)). For a lattice `X` over `O` with continuous action,
 `H¹_f(K_Γ, X)` is the preimage in `H¹(K_Γ, X)` of the Bloch–Kato condition `H¹_f(K_Γ, X[1/p])`
 (SelmerIwasawaCohomology §4.9 (The Bloch–Kato local condition on `T` and `W`)). For `B = O/a` with `a ≠ 0`, or
@@ -1548,7 +1549,7 @@ states no such comparison.
 
 *Method:* (a) For `B = O/a`, a class of `H¹_f(K_Γ, X_B)` is the image of the class of a continuous cocycle `c : Γ → X`
 whose class in `H¹(K_Γ, X[1/ℓ])` lies in `H¹_f`; such a `c` is a crystalline cocycle, since `B_cris ⊆ B_max`
-compatibly with the actions (CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory)).
+compatibly with the actions (CrystallineRepresentationsAndKisinModules §1.5 (e), §4.1 (e)).
 Two cocycles of one class differ by the reduction of a coboundary of `X`, which is crystalline
 (CrystallineRepresentationsAndKisinModules §4.1 (a)); so every cocycle of the class is the reduction of a crystalline
 cocycle, and a relation that holds on `Z_f(X)` holds on the reductions. For `B = Frac(O)/O` the same argument applies
@@ -1561,8 +1562,8 @@ supported on `F` that hold on `Z_f(X)` are the `O`-linear maps `X^F → X` that 
 `z : Γ → X/a` that obeys them agrees on `F` with the reduction of a crystalline cocycle `c`, unique modulo `a·Z_f(X)`.
 The same holds on `F ∪ {g}` for every `g ∈ Γ`, with the same `c`, so `z` is the reduction of `c`: a continuous cocycle
 (§4.1 (d)) whose class is the image of that of `c`, which lies in `H¹_f(K_Γ, X)` because every crystalline cocycle is
-a continuous cocycle with class in `H¹_f` (CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the
-standard theory), through `φ(B_max) ⊆ B_cris`). A locally constant map into `X_{Frac(O)/O}` takes values in
+a continuous cocycle with class in `H¹_f` (CrystallineRepresentationsAndKisinModules §4.1 (e), through
+`φ(B_max) ⊆ B_cris`). A locally constant map into `X_{Frac(O)/O}` takes values in
 `ℓ^{−k}X/X ≅ X/ℓ^k` for some `k`, which reduces it to the case `B = O/ℓ^k`. (b) A coboundary `g ↦ ρ(g)x − x` that
 vanishes at `γ` has `(ζ − 1)x = 0`, so `x = 0`; hence `z ↦ [z]` is injective, and every class has exactly one cocycle
 vanishing at `γ`, obtained by subtracting the coboundary of `(ζ − 1)^{−1}z(γ)`. Outside `S` the inertia groups act
@@ -1624,11 +1625,12 @@ crystalline above `ℓ`, as for the Selmer data of 5.1, whose lattices lie in re
 (CongruencesOfTwistedThetaLifts §§1.2, 1.3); when they are only some of the crystalline relations they give a
 condition that contains the Bloch–Kato condition.
 
-*Needs:* 1.1, 3.1, 4.1; CrystallineRepresentationsAndKisinModules §4.1 (Crystalline cocycles: coboundaries, extensions
-and reduction modulo `p^m`), §4.2 (The rank of the crystalline cocycles), for the coboundaries, the saturation, the
-continuity of reductions and the finite generation of `Z_f(X)`; CrystallineRepresentationsAndKisinModules §7.5 (The
-crystalline cocycles `Z_f(T)` and the Bloch–Kato condition), (a) and (b), with §7.2 (Crystalline representations),
-(d), for `Z_f(X)` as the module of the continuous cocycles whose class lies in `H¹_f(K_Γ, X[1/ℓ])`;
+*Needs:* 1.1, 3.1, 4.1; CrystallineRepresentationsAndKisinModules §4.1 (Crystalline cocycles: coboundaries, extensions,
+reduction modulo `p^m` and the Bloch–Kato condition), §4.2 (The rank of the crystalline cocycles), for the
+coboundaries, the saturation, the continuity of reductions and the finite generation of `Z_f(X)`;
+CrystallineRepresentationsAndKisinModules §4.1, (e) and (f), with §3.5 (Regularity of `B_max`, bases of fixed
+periods and Fontaine's crystalline representations), (f), for `Z_f(X)` as the module of the continuous cocycles whose
+class lies in `H¹_f(K_Γ, X[1/ℓ])`;
 GaloisRepresentationsOfUnitaryEigenforms §10.7 (Selmer modules of cocycles and Selmer groups of classes), (a) and (b),
 for the classes of Selmer modules of cocycles; IdelicReciprocityCountsAndCyclotomicClassGroups §1.3 (Decomposition
 groups as absolute Galois groups of completions); CongruencesOfTwistedThetaLifts §§1.2, 1.3 (representations of a
@@ -1645,21 +1647,21 @@ comparison.
 
 *Method:* (a) If `gψ − ψ = p^m c(g)` with `c(g)` in the Tate dual of `Y ⊗ L`, then `1 ⊗ c(g) = g·y − y` for
 `y = p^{−m} ⊗ ψ` in `B_max ⊗ (Y ⊗ L)^∨(1)`, so `c` is a crystalline cocycle, and it is determined by `ψ`. (b) `a` and
-`c` are continuous cocycles (CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory))
-whose reductions modulo `p^m` are continuous cocycles (CrystallineRepresentationsAndKisinModules §4.1 (d)) with
-classes `[a]‾` and `[c]‾`. The 2-cochain of 3.1 is `ε_m` of their cup product through `b_P`, a continuous 2-cocycle
-with values in `μ_{p^m} ⊂ ℚ̄_p^×`. If its class in `H²(K_Γ, μ_{p^m})` vanishes, it is the coboundary of a continuous
+`c` are continuous cocycles (CrystallineRepresentationsAndKisinModules §4.1 (e)) whose reductions modulo `p^m` are
+continuous cocycles (CrystallineRepresentationsAndKisinModules §4.1 (d)) with classes `[a]‾` and `[c]‾`. The
+2-cochain of 3.1 is `ε_m` of their cup product through `b_P`, a continuous 2-cocycle with values in
+`μ_{p^m} ⊂ ℚ̄_p^×`. If its class in `H²(K_Γ, μ_{p^m})` vanishes, it is the coboundary of a continuous
 cochain with values in `μ_{p^m}`. Conversely, if it is the coboundary of a continuous cochain with values in `ℚ̄_p^×`,
 its class dies in `H²(K_Γ, ℚ̄_p^×)`, and `H²(K_Γ, μ_{p^m}) → H²(K_Γ, ℚ̄_p^×)` is injective by Hilbert 90 and the
 Kummer sequence (ProfiniteCohomology §9.6 (The Kummer sequence and isomorphism)); the identification
 `H²(K_Γ, μ_{p^m}) ≅ ℤ/p^m` is that of ClassFieldTheory §5.1 (Mathematical interface). (c) `Z_f(X)` is the module of
 the continuous cocycles whose class lies in `H¹_f(K_Γ, X)`, for `X = Y` and `X = L`
-(CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory)); by (b), whether a
-crystalline cocycle lies in `L^{⊥𝒬}` depends only on its class, the coboundaries lie in it, and `Z_f(L)` modulo the
-coboundaries is `H¹_f(K_Γ, L)`. (d) `f∘ψ` is an equivariant pairing `Y × L → ℤ_p(1)`, so it gives an equivariant map
+(CrystallineRepresentationsAndKisinModules §4.1 (e), (f)); by (b), whether a crystalline cocycle lies in `L^{⊥𝒬}`
+depends only on its class, the coboundaries lie in it, and `Z_f(L)` modulo the coboundaries is
+`H¹_f(K_Γ, L)`. (d) `f∘ψ` is an equivariant pairing `Y × L → ℤ_p(1)`, so it gives an equivariant map
 `L[1/p] → Y[1/p]^*(1)` that carries `H¹_f` into `H¹_f` (PadicHodgeRegulators §1.1 (The Bloch–Kato local conditions
-H¹_e, H¹_f, H¹_g)). `Y[1/p]` is de Rham, being potentially crystalline (CrystallineRepresentationsAndKisinModules §7.3
-(d), through PadicHodgeTheory §5.3 (Potentially semistable periods and Fontaine's recipe)), so `H¹_f(K_Γ, Y[1/p])` and
+H¹_e, H¹_f, H¹_g)). `Y[1/p]` is de Rham, being potentially crystalline (CrystallineRepresentationsAndKisinModules
+§3.4 (j), through PadicHodgeTheory §3.3 (Fontaine's functors and Hodge–Tate descent)), so `H¹_f(K_Γ, Y[1/p])` and
 `H¹_f(K_Γ, Y[1/p]^*(1))` are orthogonal in `H²(K_Γ, ℚ_p(1))` (PadicHodgeRegulators §1.6). The cup product of `y` and
 `x` through `f∘ψ` in `H²(K_Γ, ℤ_p(1))` therefore maps to `0` in `H²(K_Γ, ℚ_p(1))`; as
 `H²(K_Γ, ℤ_p(1)) = lim_m H²(K_Γ, μ_{p^m}) ≅ ℤ_p` is torsion-free (ArithmeticGaloisDuality §R02.1.2 (Continuous
@@ -1687,14 +1689,14 @@ cocycle `c`. Prove:
    `x ∈ H¹_f(K_Γ, L)`; so only pairings whose form is equivariant modulo `p^m` without being equivariant can keep a
    class out of `H¹_f(K_Γ, L)^{⊥𝒬}`.
 
-*Needs:* 3.1; CrystallineRepresentationsAndKisinModules §4.1 (Crystalline cocycles: coboundaries, extensions and
-reduction modulo `p^m`); CrystallineRepresentationsAndKisinModules §7.5 (The crystalline cocycles `Z_f(T)` and the
-Bloch–Kato condition), (a) and (b), §7.2 (Crystalline representations), (c) and (d), and §7.3 (Hodge–Tate jumps), (d),
-for `Z_f` against `H¹_f` and for potentially crystalline lattices, which are de Rham; ProfiniteCohomology §9.6 (The
-Kummer sequence and isomorphism); ClassFieldTheory §5.1 (Mathematical interface), for `H²(K, μ_n) ≅ ℤ/n`;
-ArithmeticGaloisDuality §R02.1.2 (Continuous cochains into inverse limits), §R02.1.3 (Lattices, rational and torsion
-coefficients); PadicHodgeRegulators §1.1 (The Bloch–Kato local conditions H¹_e, H¹_f, H¹_g), §1.6 (Local duality of
-the Bloch–Kato conditions); PadicHodgeTheory §5.3 (Potentially semistable periods and Fontaine's recipe);
+*Needs:* 3.1; CrystallineRepresentationsAndKisinModules §4.1 (Crystalline cocycles: coboundaries, extensions,
+reduction modulo `p^m` and the Bloch–Kato condition), with its (e) and (f), §3.5 (Regularity of `B_max`, bases of
+fixed periods and Fontaine's crystalline representations), (e) and (f), and §3.4 (Hodge–Tate jumps under operations
+and as labelled Hodge–Tate weights), (j), for `Z_f` against `H¹_f` and for potentially crystalline lattices, which are
+de Rham; ProfiniteCohomology §9.6 (The Kummer sequence and isomorphism); ClassFieldTheory §5.1 (Mathematical interface),
+for `H²(K, μ_n) ≅ ℤ/n`; ArithmeticGaloisDuality §R02.1.2 (Continuous cochains into inverse limits), §R02.1.3 (Lattices,
+rational and torsion coefficients); PadicHodgeRegulators §1.1 (The Bloch–Kato local conditions H¹_e, H¹_f, H¹_g), §1.6
+(Local duality of the Bloch–Kato conditions); PadicHodgeTheory §3.3 (Fontaine's functors and Hodge–Tate descent);
 SelmerIwasawaCohomology §4.9 (The Bloch–Kato local condition on `T` and `W`).
 
 ### 6.3 Classes of lattices and inertial types
@@ -1704,10 +1706,11 @@ type (PadicHodgeTheory §5.3 (Potentially semistable periods and Fontaine's reci
 lattices in the classes `𝒞(F, K, U)` of 3.1, and the tame types that tame inertial types give. [ShortProof] states no
 such comparison.
 
-*Method:* (a) By CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory), `T` is
-admissible along "near `1`", and along every filter when `V` is crystalline; its jumps are its Hodge–Tate weights in
-the sign of 3.1; and for `j(s)` inertial the operator `β_s` of 3.1 is `1 ⊗ r_V(j(s))` under the identification of
-`B_max ⊗ V` with `B_max` tensor the periods, so that `Q` kills `s` on `T` exactly when `Q(r_V(j(s))) = 0`. For
+*Method:* (a) By CrystallineRepresentationsAndKisinModules §3.5 (d)–(f), `T` is admissible along "near `1`", and
+along every filter when `V` is crystalline; by its §3.4 (h), (j) its jumps are its Hodge–Tate weights in the sign of
+3.1; and by its §3.5 (h) and §3.7 (g), (h), for `j(s)` inertial the operator `β_s` of 3.1 is `1 ⊗ r_V(j(s))` under
+the identification of `B_max ⊗ V` with `B_max` tensor the periods, so that `Q` kills `s` on `T` exactly when
+`Q(r_V(j(s))) = 0`. For
 crystalline `V`, inertia acts trivially on `D_pst(V)` (PadicHodgeTheory §5.3). (b) With `L`, `L₀`, `O′` and `V′` as in
 the statement, inertia acts on `D_st,L(V′)` linearly over `L₀ ⊗_{ℚ_p} Frac(O′)`, so it preserves each coefficient
 component, and `D_pst(V′)` is the scalar extension of `D_st,L(V′)` (PadicHodgeTheory §5.3), on which inertia acts
@@ -1745,10 +1748,11 @@ component, and enlarging `O′` extends its scalars. For an inertial type `τ`, 
 Membership in a class records, of the inertial type, only which polynomials kill each `τ(s)`, and, of the Hodge–Tate
 weights, only that the jumps, which are the weights in the sign of 3.1, lie in `U`.
 
-*Needs:* 3.1, 4.8; CrystallineRepresentationsAndKisinModules §7.2 (Crystalline representations), (b)–(d), §7.3
-(Hodge–Tate jumps) and §7.4 (The linear Frobenius and the Weil–Deligne representation), (a)–(c), for admissibility,
-jumps and the linear Frobenius against Fontaine's theory; PadicHodgeTheory §5.3 (Potentially semistable periods and
-Fontaine's recipe); ArithmeticGaloisRepresentations §2.3 (Characters of inertia).
+*Needs:* 3.1, 4.8; CrystallineRepresentationsAndKisinModules §3.5 (Regularity of `B_max`, bases of fixed periods and
+Fontaine's crystalline representations), (d)–(f) and (h), §3.4 (Hodge–Tate jumps under operations and as labelled
+Hodge–Tate weights), (g)–(j), and §3.7 (The linear Frobenius and Fontaine's operators on `D_pst`), (g) and (h), for
+admissibility, jumps and the linear Frobenius against Fontaine's theory; PadicHodgeTheory §5.3 (Potentially
+semistable periods and Fontaine's recipe); ArithmeticGaloisRepresentations §2.3 (Characters of inertia).
 
 ## Downstream consumers
 
@@ -1794,8 +1798,8 @@ Fontaine's recipe); ArithmeticGaloisRepresentations §2.3 (Characters of inertia
   (CrystallineRepresentationsAndKisinModules); Chebotarev's theorem (ArithmeticGaloisRepresentations §5.1, with the
   density of the places of prime norm from Tau Ceti).
 - The comparisons on which Layer 6 rests: crystalline and potentially crystalline lattices, crystalline cocycles,
-  Hodge–Tate jumps and the linear Frobenius against Fontaine's theory (CrystallineRepresentationsAndKisinModules Layer
-  7 (Comparison with the standard theory)), and Selmer modules of cocycles against Selmer groups of classes
+  Hodge–Tate jumps and the linear Frobenius against Fontaine's theory (CrystallineRepresentationsAndKisinModules
+  §§3.1, 3.4, 3.5, 3.7 and 4.1), and Selmer modules of cocycles against Selmer groups of classes
   (GaloisRepresentationsOfUnitaryEigenforms Layer 10 (Comparison with the standard theory)); and the standard objects
   themselves: Bloch–Kato conditions and Selmer groups (SelmerIwasawaCohomology), their local duality
   (PadicHodgeRegulators), Fontaine's Weil–Deligne representation (PadicHodgeTheory), the Kummer sequence and the
@@ -1853,11 +1857,12 @@ generators, the Artin map), §1.3 (decomposition groups as absolute Galois group
 theorem), §4.5 (global duality with relations at split primes), §5.2 (local Tate duality for crystalline cocycles),
 §7.4 (characters coming from `U(1)`), §9.1 (the `ℓ`-adic avatar); GaloisRepresentationsOfUnitaryEigenforms §5.3
 (Hilbert's Theorem 90 for finite ideles), §9.2 (Selmer modules, characters coming from `U(1)`), Layer 10 (Comparison
-with the standard theory); CrystallineRepresentationsAndKisinModules §1.3 (the period rings), §§2.3, 2.4 (the ring
-`S_B` as a commutant, Kummer charts, the Witt vectors of a finite field in `ℚ̄_ℓ`), §§3.1, 3.4, 3.7 (admissibility,
-jumps, the linear Frobenius), §3.6 (admissibility of twisted duals), §4.1 (crystalline cocycles: coboundaries,
-saturation, reduction modulo `p^m`), §4.2 (the rank of crystalline cocycles), §4.3 (the Artin–Schreier sequence
-over the tilt), §§5.6, 5.7, 5.8, 5.9 (Breuil–Kisin modules), Layer 7 (Comparison with the standard theory);
+with the standard theory); CrystallineRepresentationsAndKisinModules §§1.3, 1.5 (the period rings, `B_cris` inside
+`B_max`), §§2.3, 2.4 (the ring `S_B` as a commutant, Kummer charts, the Witt vectors of a finite field in `ℚ̄_ℓ`),
+§§3.1, 3.4, 3.5, 3.7 (admissibility, jumps, crystalline representations and the linear Frobenius, with their
+identifications with Fontaine's theory), §3.6 (admissibility of twisted duals), §4.1 (crystalline cocycles:
+coboundaries, saturation, reduction modulo `p^m`, the Bloch–Kato condition), §4.2 (the rank of crystalline
+cocycles), §4.3 (the Artin–Schreier sequence over the tilt), §§5.6, 5.7, 5.8, 5.9 (Breuil–Kisin modules);
 ArithmeticGaloisRepresentations
 §5.1 (Chebotarev's density theorem), §2.3 (characters of inertia: arithmetic Frobenius acts on the tame inertia group
 by `u ↦ u^q`); SelmerIwasawaCohomology §2.1 (Selmer data), §2.5 (propagating local conditions), §2.9 (Galois Selmer

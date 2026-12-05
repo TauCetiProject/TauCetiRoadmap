@@ -108,7 +108,7 @@ PadicPeriodRings §4.3, pulled back along each local datum as in CrystallineRepr
 potentially crystalline means this holds over one finite extension of the local base. These predicates apply
 directly to `ℚ̄_ℓ`-representations without finite `ℚ_ℓ`-dimension, continuity or a chosen coefficient-field model
 as definitional hypotheses. Their equivalence with the route's `B_max` conditions is
-CrystallineRepresentationsAndKisinModules §7.2(g), including the potential criterion for finite-dimensional
+CrystallineRepresentationsAndKisinModules §3.1 (a), including the potential criterion for finite-dimensional
 `ℚ̄_ℓ`-representations. Hodge–Tate jumps, Weil pairs and the linearised Frobenius on periods are those of
 CrystallineRepresentationsAndKisinModules §3.1; places of
 `Ω`, decomposition and inertia groups, local Artin maps at places of `Ω`, algebraic Hecke characters, characters of
@@ -1729,9 +1729,8 @@ identification or by the implication that holds, and states the results of Layer
 The standard theorems are those of AutomorphicGaloisRepresentationsPartII, EndoscopicTransferAndUnitaryTraceComparison
 and PotentialAutomorphyInfrastructurePartII, assembled for definite unitary groups in
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §§14.1, 15.1, 16.1`; the
-`p`-adic notions of CrystallineRepresentationsAndKisinModules are compared with Fontaine's in
-CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory). The route does not use this
-layer.
+`p`-adic notions of CrystallineRepresentationsAndKisinModules are identified with Fontaine's in its
+§§3.1, 3.4, 3.5, 3.7. The route does not use this layer.
 
 ### 10.1 Semisimplicity and the non-degenerate trace form
 
@@ -1803,15 +1802,15 @@ both (Cayley–Hamilton). (b) `r_A` is continuous on a compact group, so it has 
 `ℚ̄_ℓ`, each a direct sum of copies of `V_C` as a representation over `ℚ_ℓ`. A period of `ℚ̄_ℓⁿ` fixed by a subgroup
 lies in some `B_max ⊗ V_{C′}`, and finitely many fixed periods spanning the image of a basis of `V_C` lie in one of
 them; so the `B_max`-spanning and near-`1` conditions on `ℚ̄_ℓⁿ` hold exactly when they do on `V_C`;
-by CrystallineRepresentationsAndKisinModules §7.2(g), these are exactly the imported crystalline and potentially
+by CrystallineRepresentationsAndKisinModules §3.1 (a), these are exactly the imported crystalline and potentially
 crystalline predicates on `ℚ̄_ℓⁿ`. Thus `ℚ̄_ℓⁿ` is crystalline, or potentially crystalline, exactly when `V_C` is,
 its periods fixed near `1` are the union of those of the `V_{C′}`, and its linearised
-Frobenius restricts to theirs. To the `V_{C′}`, read through `j` (§7.2 (d) there),
-CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory) applies: by its §7.2 (b), (c)
+Frobenius restricts to theirs. To the `V_{C′}`, read through `j` (§3.5 (f) there),
+CrystallineRepresentationsAndKisinModules §§3.4, 3.5, 3.7 apply: by its §3.5 (d), (e)
 the auxiliary `B_max` criteria are equivalent to the canonical comparison-map predicates (and the dimension
-criteria on these finite-dimensional `ℚ_ℓ`-models), by its §7.4 (b), (c) its
+criteria on these finite-dimensional `ℚ_ℓ`-models), by its §3.7 (g), (h) its
 linearised Frobenius of `(s, k)` is the operator of `s` of Fontaine's recipe extended linearly to the periods, and by
-its §7.3 (b), (c) its jumps at a coefficient embedding are labelled Hodge–Tate weights. A de Rham representation is
+its §3.4 (h), (i) its jumps at a coefficient embedding are labelled Hodge–Tate weights. A de Rham representation is
 potentially semistable, and it is potentially crystalline exactly when `N = 0` (`PadicHodgeTheory §5.3`). For the
 labels: a `g`-semilinear map as in 1.3, composed with `g⁻¹`, is linear for the coefficients, and the coefficients in
 `K` act on its target through `g⁻¹|_K`. Two local data at `A` differ by conjugation by an element of `Gal(ℚ̄_ℓ/ℚ_ℓ)`:
@@ -1859,10 +1858,11 @@ compatibility of `r` with `f` at `A` in rank `N` (1.5).
 polynomials that annihilate its operators, and of finite type asks `N = 0` without recording `N`; a polynomial that
 kills an element need not be the characteristic polynomial of its operator.
 
-*Needs:* 1.3, 2.2; CrystallineRepresentationsAndKisinModules §§7.2, 7.3, 7.4 (crystalline representations; Hodge–Tate
-jumps; the linear Frobenius and the Weil–Deligne representation) of its Layer 7 (Comparison with the standard theory);
-`ArithmeticGaloisRepresentations §2.1` (Decomposition groups); `ArithmeticGaloisRepresentations §2.4` (Arithmetic
-Weil–Deligne adapter); `PadicHodgeTheory §5.3` (Potentially semistable periods and Fontaine's recipe).
+*Needs:* 1.3, 2.2; CrystallineRepresentationsAndKisinModules §§3.1, 3.4, 3.5, 3.7 (the comparison criterion;
+Hodge–Tate jumps and labelled weights; crystalline representations and groups acting through `j`; the linear
+Frobenius and Fontaine's operators); `ArithmeticGaloisRepresentations §2.1` (Decomposition groups);
+`ArithmeticGaloisRepresentations §2.4` (Arithmetic Weil–Deligne adapter); `PadicHodgeTheory §5.3` (Potentially
+semistable periods and Fontaine's recipe).
 
 ### 10.4 The representation attached to an eigenform is the one attached to its base change to `GL_n`
 
@@ -1894,9 +1894,9 @@ unramified wherever `Π` has a vector fixed by `K_w` (the local matching at spli
 `λ_{τ∘c} = −w₀λ_τ`, `{λ_{v,i} + n − i}` at the other embedding over `v` (`AutomorphicGaloisRepresentationsPartII` AG2.0
 (The Hodge–Tate multiset attached to a weight: `HT_τ = {a_{ιτ,1} + n − 1, …, a_{ιτ,n}}`) for the weight `a_σ = −w₀λ_σ`
 of `BC(Π)`, with the highest weights of (a)), which are the jumps `J_κ` in rank `n`, read through 10.3 (b), that is,
-through the comparison of the jumps of CrystallineRepresentationsAndKisinModules §3.1 with the labelled Hodge–Tate
-weights of PadicHodgeTheory §§3.3–3.5 in CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard
-theory). The signs agree as they stand: in §16.1 the cyclotomic character has weight `−1`, and in
+through the identification of the jumps of CrystallineRepresentationsAndKisinModules §3.1 with the labelled
+Hodge–Tate weights of PadicHodgeTheory §§3.3–3.5 in CrystallineRepresentationsAndKisinModules §3.4 (h), (i). The
+signs agree as they stand: in §16.1 the cyclotomic character has weight `−1`, and in
 CrystallineRepresentationsAndKisinModules §3.1 jump `−1` (in PadicHodgeTheory it has weight `+1`, so a jump `u` is a
 weight `−u` there). At a split `w ∣ ℓ`, `BC(Π)_w`, which is `Π_w` read through `ι_w`, is unramified, so its parameter is
 unramified with `N = 0` (`AutomorphicGaloisRepresentationsPartII` AG2.5 (Comparison of the early polynomial with
@@ -2184,7 +2184,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
 
 - The crystalline comparison-map predicate (Conventions, 1.3, 10.3, 10.4): PadicPeriodRings §4.3,
   imported through CrystallineRepresentationsAndKisinModules §3.1; its equivalence with the auxiliary `B_max`
-  criteria is CrystallineRepresentationsAndKisinModules §7.2(g).
+  criteria is CrystallineRepresentationsAndKisinModules §3.1 (a).
 - Chebotarev's density theorem (1.2): `ArithmeticGaloisRepresentations §5.1`.
 - Local class field theory at a finite place, with the Artin map normalised by Frobenius, its compatibility with norms
   and the image of the units in inertia (6.4, 8.2, 8.3, 8.4): `ClassFieldTheory §6.1`, `ClassFieldTheory §7.1`, read at
@@ -2211,9 +2211,9 @@ On Tau Ceti's main branch, later than the revision pinned here:
   `AutomorphicLFunctionsAndLocalFactors §AL.R.4`.
 - Weil–Deligne representations, Fontaine's recipe, Jacquet modules and the Langlands classification (10.3, 10.5):
   `ArithmeticGaloisRepresentations §2.1`, `ArithmeticGaloisRepresentations §2.4`, `PadicHodgeTheory §5.3`,
-  `SmoothRepresentationsOfLocalGroups §SR.2.2`, `SmoothRepresentationsOfLocalGroups §SR.3.3`; the comparison of the
-  `p`-adic notions of CrystallineRepresentationsAndKisinModules with Fontaine's is
-  CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory).
+  `SmoothRepresentationsOfLocalGroups §SR.2.2`, `SmoothRepresentationsOfLocalGroups §SR.3.3`; the identification of
+  the `p`-adic notions of CrystallineRepresentationsAndKisinModules with Fontaine's is
+  CrystallineRepresentationsAndKisinModules §§3.1, 3.4, 3.5, 3.7.
 - Selmer groups of cohomology classes and Taylor–Wiles data (10.7, and 9.1 in standard terms):
   `SelmerIwasawaCohomology §2.9`; `PotentialAutomorphyInfrastructurePartII §3.4`,
   `PotentialAutomorphyInfrastructurePartII §4.1`.

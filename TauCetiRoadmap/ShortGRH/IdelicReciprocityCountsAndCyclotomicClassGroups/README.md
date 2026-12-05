@@ -988,14 +988,14 @@ The Selmer bounds use local Tate duality only as one divisibility, for groups of
 perfect duality modulo `ℓ^m`. Crystalline representations, their cocycles, Hodge–Tate jumps and the linear Frobenius
 are those of CrystallineRepresentationsAndKisinModules §3.1, with the crystalline predicate imported from
 PadicPeriodRings §4.3 and the auxiliary `B_max` criterion proved equivalent by
-CrystallineRepresentationsAndKisinModules §7.2(g). The predicate uses the comparison map and needs neither
+CrystallineRepresentationsAndKisinModules §3.1 (a). The predicate uses the comparison map and needs neither
 finite `ℚ_p`-dimension nor a chosen coefficient field. The hypothesis along a filter in 5.1 (2) uses
 `MaxAdmissibleAlong` of CrystallineRepresentationsAndKisinModules §3.1; its specializations to all elements
-and to elements near `1` are compared with crystalline and potentially crystalline representations in §7.2. 5.2
-proves (b) and (d) from local Tate duality and the local Euler characteristic for finite modules, (a) from the rank of
-the crystalline cocycles and (c) from (a) and (b); 11.2 derives these statements again from the dimensions and the
-orthogonality of the Bloch–Kato conditions, which also make the crystalline cocycles modulo `ℓ^m` exact annihilators
-of each other.
+and to elements near `1` are compared with crystalline and potentially crystalline representations in §§3.1 and 3.5 of
+that roadmap. 5.2 proves (b) and (d) from local Tate duality and the local Euler characteristic for finite modules, (a)
+from the rank of the crystalline cocycles and (c) from (a) and (b); 11.2 derives these statements again from the
+dimensions and the orthogonality of the Bloch–Kato conditions, which also make the crystalline cocycles modulo `ℓ^m`
+exact annihilators of each other.
 
 ### 5.1 Classes of Galois lattices, cup-orthogonality and the dual defect
 
@@ -1021,7 +1021,7 @@ character.
    class is potentially crystalline: the finite `O`-basis needs only finitely many periods fixed near `1` to express
    its vectors, all fixed by the inverse image of one `G_L`. Their `O`-multiples are fixed by the same subgroup and
    span, since the `O`-action commutes with the group action. Apply the comparison criterion of
-   CrystallineRepresentationsAndKisinModules §7.2 (g) over `L`; this uses finite generation over `O`, without
+   CrystallineRepresentationsAndKisinModules §3.1 (a) over `L`; this uses finite generation over `O`, without
    requiring `O[1/p]` to be a field.
 3. A *pairing* of `Y` and `L` modulo `p^m` is an `O`-linear `ψ : Y ⊗ L → O(1)` with `gψ − ψ = p^m c(g)` for a crystalline
    cocycle `c` of the Tate dual of `Y ⊗ L`, together with a `ℤ_p`-linear `f : O → ℤ_p`; it gives `Y × L → ℤ/p^m`. The
@@ -1041,9 +1041,9 @@ are cup-orthogonal.
 
 **In standard terms.** Let `Γ` be a topological group with an open embedding into `G_{ℚ_p}`, and `K` the fixed field
 of its image. For a potentially crystalline lattice `Y`, such as a lattice in a class, the action of `Γ` is
-continuous, and CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory; its 7.2 (d),
-(e) and 7.5) identifies the crystalline cocycles of `Y` with the continuous cocycles whose classes lie in the
-Bloch–Kato group `H¹_f(K, Y)` (11.2). The reduction modulo `p^m` of a pairing of (3) is an equivariant pairing
+continuous, and CrystallineRepresentationsAndKisinModules §3.5 (f), (g) with §4.1 (e), (f) identifies the
+crystalline cocycles of `Y` with the continuous cocycles whose classes lie in the Bloch–Kato group
+`H¹_f(K, Y)` (11.2). The reduction modulo `p^m` of a pairing of (3) is an equivariant pairing
 `Y/p^m × L/p^m → μ_{p^m}`, and by 11.2 (a) the cup product under it of two continuous cocycles is a 2-coboundary
 exactly when the cup product of their classes in `H²(K, μ_{p^m}) ≅ ℤ/p^m` vanishes. So, for `L` potentially
 crystalline, a crystalline cocycle of `L` lies in `L^{⊥𝒬}` exactly when, for every `m`, every `Y ∈ 𝒬` and every
@@ -2035,7 +2035,7 @@ Bloch–Kato conditions (Layer 5), and modules of odd cocycles where it has clas
 Tate–Shafarevich groups (Layer 10). The standard theory is the reference. This layer states, for each statement of the
 route that records less, the standard theorem that implies it (11.1, 11.2), and the identification where the objects
 agree (11.1 (a), (f), 11.3). For "crystalline" and the crystalline cocycles `Z_f(T)` it uses
-CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory). The comparison of Selmer
+CrystallineRepresentationsAndKisinModules §§3.1, 3.5 and 4.1. The comparison of Selmer
 modules of cocycles in general with Selmer groups of classes is GaloisRepresentationsOfUnitaryEigenforms Layer 10
 (Comparison with the standard theory), its 10.7; 11.3 treats the odd modules and the components directly, oddness not
 being a local condition.
@@ -2194,11 +2194,11 @@ Let `ℓ`, `Γ`, `n`, `O`, `L`, `L′`, `b`, `m` and `q` be as in 5.2, `V̄ = L/
 `H¹_f(K, V) = ker(H¹(K, V) → H¹(K, B_cris ⊗ V))` be the Bloch–Kato group, `H¹_f(K, L)` its preimage in `H¹(K, L)`, and
 `A ⊂ H¹(K, V̄)` the image of `H¹_f(K, L)`; define `H¹_f(K, L′)` and `A′ ⊂ H¹(K, V̄′)` in the same way. The actions of
 `Γ` on `L` and on `L′` are continuous, as every potentially crystalline action on a finite free `ℤ_ℓ`-module is
-(CrystallineRepresentationsAndKisinModules §7.2 (e)). So `V` and `V′` are continuous representations of `G_K`, and
-CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory) applies to them through its
-7.2 (d): `V` and `V′` are potentially crystalline in Fontaine's sense (7.2 (c) there), hence de Rham (7.3 (d) there),
-and `Z_f(L)` is the group of continuous cocycles `Γ → L` whose class lies in `H¹_f(K, L)`, the map `c ↦ [c]` carrying
-it onto `H¹_f(K, L)` with kernel the coboundaries (7.5 (a), (b) there), and likewise for `L′`. Prove:
+(CrystallineRepresentationsAndKisinModules §3.5 (g)). So `V` and `V′` are continuous representations of `G_K`, and
+CrystallineRepresentationsAndKisinModules §§3.4, 3.5 and 4.1 apply to them through its 3.5 (f): `V` and `V′` are
+potentially crystalline in Fontaine's sense (3.5 (e) there), hence de Rham (3.4 (j) there), and `Z_f(L)` is the
+group of continuous cocycles `Γ → L` whose class lies in `H¹_f(K, L)`, the map `c ↦ [c]` carrying it onto
+`H¹_f(K, L)` with kernel the coboundaries (4.1 (e), (f) there), and likewise for `L′`. Prove:
 
 (a) *Cup products and the local pairing.* Let `X`, `Y` be finite discrete `Γ`-modules killed by `ℓ^m` and
 `β : X × Y → μ_{ℓ^m}` a bilinear map with `β(gx, gy) = g·β(x, y)`. For continuous cocycles `x : Γ → X` and
@@ -2225,9 +2225,10 @@ infinite index being read as `0`, which every integer divides.
 5.2 records less than (b): its (c) is one divisibility between indices, and it does not say that the reductions modulo
 `ℓ^m` of `Z_f(L)` and `Z_f(L′)` are exact annihilators of each other.
 
-*Needs:* 1.3, 2.4, 5.1, 5.2; CrystallineRepresentationsAndKisinModules §§4.1, 4.2 (reduction modulo `p^m`; finite
-generation of `Z_f`) and Layer 7 (Comparison with the standard theory), its 7.2, 7.3 and 7.5; PadicHodgeRegulators
-§1.5 (Dimensions of the Bloch–Kato subspaces), §1.6 (Local duality of the Bloch–Kato conditions);
+*Needs:* 1.3, 2.4, 5.1, 5.2; CrystallineRepresentationsAndKisinModules §§3.4, 3.5, 4.1, 4.2 (de Rham representations
+and jumps; crystalline representations and groups acting through `j`; `Z_f` against `H¹_f` and reduction modulo
+`p^m`; finite generation of `Z_f`); PadicHodgeRegulators §1.5 (Dimensions of the Bloch–Kato subspaces),
+§1.6 (Local duality of the Bloch–Kato conditions);
 ArithmeticGaloisDuality §R02.1.2 (Continuous cochains into inverse limits), §R02.1.3 (Lattices, rational and torsion
 coefficients), §R02.4.2 (The local terms: the local Tate pairing), §D7.7.2 (Compatibility of the local pairings for
 `T`, `V`, `W` and `W_M`); ClassFieldTheory §5.1 (local duality, the local Euler characteristic, `H²(K, μ_n) ≅ ℤ/n`);
