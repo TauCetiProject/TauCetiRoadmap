@@ -1315,7 +1315,8 @@ This subsection turns §0.8's fibre loci and §0.9's limit descent into the stat
 number fields: a variety over the fraction field of an arithmetic ring has a model over a principal
 localization, the model's fibres keep the variety's properties at all but finitely many primes, and
 the same holds for morphisms, finitely many subschemes and finitely many open conditions. It ends
-with hypersurfaces, where an explicit certificate names the bad primes. It owns no new carrier:
+with complete intersections in projective space, hypersurfaces among them, where an explicit
+certificate built from the maximal minors of the Jacobian names the bad primes. It owns no new carrier:
 models are schemes over `Spec R_f`, fibres are Mathlib's `Scheme.Hom.fiber`, and the reduction
 properties are Mathlib's morphism properties of `Scheme.Hom.fiberToSpecResidueField`.
 
@@ -1441,67 +1442,97 @@ finite set of maximal ideals or contains the generic point and is cofinite; so t
 primes for any such property is finite or cofinite, and cofinite exactly when the generic fibre
 is good.
 
-Hypersurfaces with an explicit certificate. For `F ∈ R[X₀, …, Xₙ]` homogeneous of degree `d`,
-the *projective hypersurface* `projectiveHypersurface hF` is `Proj (R[X₀, …, Xₙ] ⧸ (F))`,
-graded by total degree; it is proper over `Spec R` (Tau Ceti's instance
+Complete intersections with an explicit certificate. Fix `c ≤ n` and homogeneous
+`F = (F_1, …, F_c)` in `R[X₀, …, Xₙ]` of degrees `d_1, …, d_c`. The *projective complete
+intersection* `projectiveCompleteIntersection hF` is `Proj (R[X₀, …, Xₙ] ⧸ (F_1, …, F_c))`, graded by
+total degree; it is proper over `Spec R` (Tau Ceti's instance
 `IsProper (Proj I.quotientGrading ↘ Spec (.of R))`,
-`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/PolynomialQuotient.lean:57`), for `n = 2` it is by
-definition Tau Ceti's `TauCeti.AlgebraicGeometry.projectivePlaneCurve hG`
-(`TauCeti/AlgebraicGeometry/Curves/PlaneCurve/Basic.lean:101`), and its base change along
-`R → k` is the hypersurface of `F` mapped to `k` (Tau Ceti's `Proj.isPullback_baseChange`, §0.3,
-with `R[X] ⧸ (F) ⊗_R k ≅ k[X] ⧸ (F_k)`). A *smoothness certificate* `SmoothnessCertificate F`
-is an element `N ∈ R`, an exponent `m` and explicit polynomials `a_i, b_{ij} ∈ R[X]` with
-`N · X_i^m = a_i F + Σ_j b_{ij} ∂F/∂X_j` for every `i`; it is checked by expanding polynomials,
-with no field arithmetic. Prove:
+`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/PolynomialQuotient.lean:57`), and its base change
+along `R → k` is the scheme of the `F_a` mapped to `k` (Tau Ceti's `Proj.isPullback_baseChange`,
+§0.3, with `R[X] ⧸ (F) ⊗_R k ≅ k[X] ⧸ (F_k)`). The name records the intended case; no regularity
+is assumed in the definition. Write `Jac(F)` for the `c × (n + 1)` Jacobian matrix
+`(∂F_a/∂X_j)` and `Δ_e(F) = det (Jac(F) restricted to the columns e)` for an injection
+`e : Fin c ↪ Fin (n + 1)`, its maximal minors. A *smoothness certificate* `SmoothnessCertificate F`
+is an element `N ∈ R`, an exponent `m` and explicit polynomials `a_{ia}, b_{ie} ∈ R[X]` with
+`N · X_i^m = Σ_a a_{ia} F_a + Σ_e b_{ie} Δ_e(F)` for every `i`; it is checked by expanding
+polynomials, with no field arithmetic. The *hypersurface* case is `c = 1`: `Δ_e(F)` is then the
+partial derivative `∂F/∂X_{e 0}`, `projectiveHypersurface hF` (`Proj (R[X] ⧸ (F))`) agrees with
+`projectiveCompleteIntersection` of `![F]`, and for `n = 2` it is by definition Tau Ceti's
+`TauCeti.AlgebraicGeometry.projectivePlaneCurve hG`
+(`TauCeti/AlgebraicGeometry/Curves/PlaneCurve/Basic.lean:101`). Prove:
 
 - `SmoothnessCertificate.nonsingular`: for a ring map `φ : R → k` to a field with `φ(N) ≠ 0`,
-  every nonzero zero of `F_k` in `K^{n+1}`, for any extension `K/k`, has a nonzero partial
-  derivative of `F_k` (evaluate the identity at the point).
-- `smoothOfRelativeDimension_projectiveHypersurface`: if `N` is a unit of `R`, the hypersurface is
-  smooth of relative dimension `n − 1` over `Spec R`. On the chart `D₊(X_i)`, setting `X_i = 1` in
-  the certificate puts `N` in the ideal of `g = F|_{X_i = 1}` and the restrictions of the
-  `∂F/∂X_j`; for `j ≠ i` these are the partials `∂g/∂x_j`, and Euler's identity
-  `d · F = Σ_j X_j ∂F/∂X_j` gives `(∂F/∂X_i)|_{X_i = 1} = d · g − Σ_{j ≠ i} x_j ∂g/∂x_j`. So `g` and
-  its partials generate the unit ideal, and Tau Ceti's
-  `MvPolynomial.locally_isStandardSmoothOfRelativeDimension_quotient`
-  (`TauCeti/RingTheory/Smooth/Hypersurface.lean:71`) applies, as in the proof of
-  `TauCeti.AlgebraicGeometry.projectivePlaneCurve.smoothOfRelativeDimension`
-  (`Curves/PlaneCurve/Smooth.lean:92`). The characteristic may divide `d`.
-- `geometricallyIntegral_projectiveHypersurface_map`: for `n ≥ 2`, `d ≥ 1` and `φ(N) ≠ 0`, the
-  hypersurface of `F_k` is geometrically integral over `k`: over every algebraically closed
-  extension `F` stays irreducible by Tau Ceti's `TauCeti.irreducible_of_isHomogeneous`
-  (`TauCeti/RingTheory/MvPolynomial/CommonZero.lean:183`, two hypersurfaces of `ℙⁿ`, `n ≥ 2`,
-  meet, and at a common point of two factors the product is singular), and `Proj` of a domain
-  quotient is integral (Tau Ceti's `projectivePlaneCurve.isIntegral` for `n = 2`, the same argument
-  in general).
-- `exists_smoothnessCertificate`: if `F_K` is nonsingular over an algebraically closed extension of
-  `K`, a certificate with `N ≠ 0` exists. The ideal `J = (F, ∂F/∂X_j)` of `K[X]` has no zero
-  outside the origin, so its radical contains every `X_i` (Mathlib
-  `MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`); clear the denominators of the coefficients.
+  every nonzero common zero of the `F_{a,k}` in `K^{n+1}`, for any extension `K/k`, has a nonzero
+  maximal minor `Δ_e(F_k)`, so `Jac(F_k)` has rank `c` there (evaluate the identity at the point).
+- `smoothOfRelativeDimension_projectiveCompleteIntersection`: if `N` is a unit of `R`, the scheme
+  is smooth of relative dimension `n − c` over `Spec R`. On the chart `D₊(X_i)`, setting `X_i = 1`
+  in the certificate puts `N` in the ideal generated by `g_a = F_a|_{X_i = 1}` and the restricted
+  minors. Euler's identity `d_a · F_a = Σ_j X_j ∂F_a/∂X_j` gives, on the chart,
+  `(∂F_a/∂X_i)|_{X_i = 1} = d_a · g_a − Σ_{j ≠ i} x_j ∂g_a/∂x_j`, so modulo `(g_1, …, g_c)` the
+  `i`-th column of `Jac(F)` is a combination of the others, and every restricted `Δ_e(F)` lies in
+  the ideal generated by the `g_a` and the maximal minors of the affine Jacobian `(∂g_a/∂x_j)_{j ≠ i}`.
+  These therefore generate the unit ideal. On the open where one affine minor, with columns
+  `S ⊆ {j ≠ i}`, is invertible, the presentation with relations `g_a` and relation variables `S`
+  is submersive of dimension `n − c`, and Tau Ceti's
+  `Algebra.PreSubmersivePresentation.isStandardSmoothOfRelativeDimension_localizationAway`
+  (`TauCeti/RingTheory/Smooth/Jacobian.lean:42`) applies. This is the `c`-equation form of Tau
+  Ceti's `MvPolynomial.locally_isStandardSmoothOfRelativeDimension_quotient`
+  (`TauCeti/RingTheory/Smooth/Hypersurface.lean:71`), which is the case `c = 1` and is used for
+  plane curves in `TauCeti.AlgebraicGeometry.projectivePlaneCurve.smoothOfRelativeDimension`
+  (`Curves/PlaneCurve/Smooth.lean:92`). The characteristic may divide the `d_a`.
+- `geometricallyIntegral_projectiveCompleteIntersection_map`: for `c < n`, every `d_a ≥ 1` and
+  `φ(N) ≠ 0`, the scheme of `F_k` is geometrically integral over `k`. Over an algebraically closed
+  extension `Ω` it is nonempty (Tau Ceti's dimension theorem
+  `MvPolynomial.exists_ne_zero_forall_aeval_eq_zero`,
+  `TauCeti/RingTheory/MvPolynomial/CommonZero.lean:70`, as `c < n + 1`), every irreducible
+  component has dimension at least `n − c` (Krull's height theorem), and by the previous items it
+  is smooth of dimension `n − c` at every point; so it is equidimensional of dimension
+  `n − c ≥ 1`, `F_{1,Ω}, …, F_{c,Ω}` is a regular sequence in `Ω[X]` (Cohen–Macaulayness of the
+  polynomial ring), and the scheme is a complete intersection in `ℙⁿ_Ω`. A complete intersection of
+  positive dimension in `ℙⁿ` is connected (Hartshorne 1977, III, Exercise 5.5(b), from the Koszul
+  resolution and §2.6's `projectiveSpace_cohomology`: `H⁰(ℙⁿ, 𝒪) → H⁰(Y, 𝒪_Y)` is onto). A
+  connected smooth scheme over a field is integral, its local rings being regular, hence normal
+  domains, so that connected components are irreducible components. Since this holds for every
+  `Ω`, the scheme over `k` is geometrically integral.
+- `exists_smoothnessCertificate`: if over an algebraically closed extension of `K` every nonzero
+  common zero of the `F_{a,K}` has a nonzero maximal minor, a certificate with `N ≠ 0` exists. The
+  ideal `J = (F_a, Δ_e(F))` of `K[X]` has no zero outside the origin, so its radical contains every
+  `X_i` (Mathlib `MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`); clear the denominators of the
+  coefficients.
 - `smoothReduction_iff_certificate`: let `𝔡_F ⊆ R` be the ideal of those `N` admitting a
   certificate for some `m` (it is an ideal: raise exponents to a common `m` by multiplying by
-  powers of `X_i`). For a prime `𝔭` of `R`, the reduction `V(F_{κ(𝔭)})` is smooth of dimension
-  `n − 1` over `κ(𝔭)` iff `𝔡_F ⊄ 𝔭`. The direction `⇐` is the first two items over `R_N`. For `⇒`,
-  nonsingularity over `κ(𝔭)` gives, as in the previous item, `X_i^m ∈ J ⊗ κ(𝔭)` for some `m`, and
-  so every monomial of degree `e = (n + 1)(m − 1) + 1` lies in `J ⊗ κ(𝔭)`; Nakayama over the local
-  ring `R_𝔭`, applied to the finite `R_𝔭`-module `(R_𝔭[X] ⧸ J)_e`, whose reduction is `0`, gives
-  `X_i^e ∈ J R_𝔭[X]`, and clearing denominators gives a certificate with `N ∉ 𝔭`. Over `R = ℤ` or `O_K`, `𝔡_F` is a nonzero ideal exactly when
-  the hypersurface over `K` is smooth, and its prime factors are exactly the primes of bad
-  reduction of this model.
+  powers of `X_i`). For a prime `𝔭` of `R`, the reduction `V(F_{κ(𝔭)})` is smooth of relative
+  dimension `n − c` over `κ(𝔭)` iff `𝔡_F ⊄ 𝔭`. The direction `⇐` is the first two items over `R_N`.
+  For `⇒`, smoothness of dimension `n − c` makes the Jacobian of the chart equations have rank `c`
+  at every point (the fibre of `Ω¹` has dimension `n − rank`), hence `Jac(F_{κ(𝔭)})` too, and as in
+  the previous item `X_i^m ∈ J ⊗ κ(𝔭)` for some `m`; so every monomial of degree
+  `e = (n + 1)(m − 1) + 1` lies in `J ⊗ κ(𝔭)`, and Nakayama over the local ring `R_𝔭`, applied to
+  the finite `R_𝔭`-module `(R_𝔭[X] ⧸ J)_e`, whose reduction is `0`, gives `X_i^e ∈ J R_𝔭[X]`;
+  clearing denominators gives a certificate with `N ∉ 𝔭`. Over `R = ℤ` or `O_K`, `𝔡_F` is a nonzero
+  ideal exactly when the scheme over `K` is smooth of dimension `n − c`, and its prime factors are
+  exactly the primes of bad reduction of this model.
 
-For `n = 2` and `d ≥ 1` a certificate therefore makes the reduction of the plane curve at every
-`𝔭 ∌ N` a smooth, proper, geometrically integral curve, of genus `(d − 1)(d − 2)/2` by Tau Ceti's
+Hypersurfaces are the instance `c = 1`: the certificate is `N · X_i^m = a_i F + Σ_j b_{ij} ∂F/∂X_j`,
+the reduction at `𝔭 ∌ N` is smooth of relative dimension `n − 1`, and for `n ≥ 2`, `d ≥ 1`
+geometrically integral (`smoothOfRelativeDimension_projectiveHypersurface`,
+`geometricallyIntegral_projectiveHypersurface_map`; for `c = 1` irreducibility also follows from
+Tau Ceti's `TauCeti.irreducible_of_isHomogeneous`, `CommonZero.lean:183`). For `n = 2` and
+`d ≥ 1` a certificate therefore makes the reduction of the plane curve at every `𝔭 ∌ N` a smooth,
+proper, geometrically integral curve, of genus `(d − 1)(d − 2)/2` by Tau Ceti's
 `TauCeti.AlgebraicGeometry.projectivePlaneCurve.genus_eq` (`Curves/PlaneCurve/Genus.lean:135`),
 whose hypotheses are the nonsingularity of the first item and the irreducibility of the third.
 The certificate takes the place of the classical discriminant of a form: the roadmap does not
-define the discriminant polynomial and does not need it. *Needs:* §§0.3, 0.7–0.9; Tau
+define the discriminant polynomial and does not need it. *Needs:* §§0.3, 0.7–0.9, 2.6; Tau
 Ceti `projectivePlaneCurve`, `projectivePlaneCurve.smoothOfRelativeDimension`,
 `projectivePlaneCurve.genus_eq`, `irreducible_of_isHomogeneous`,
-`MvPolynomial.locally_isStandardSmoothOfRelativeDimension_quotient`, `Proj.isPullback_baseChange`;
-Mathlib `Scheme.Hom.fiber`, `Scheme.Hom.fiberToSpecResidueField`, `Scheme.Hom.isConstructible_image`,
-`Topology.IsConstructible`, `SmoothOfRelativeDimension`, `GeometricallyIntegral`, `IsProper`,
-`Localization.Away`, `IsDedekindDomain`, `IsJacobsonRing`, `finite_of_finite_type_of_isJacobsonRing`,
-`MvPolynomial.pderiv`, `MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`,
+`MvPolynomial.exists_ne_zero_forall_aeval_eq_zero`,
+`MvPolynomial.locally_isStandardSmoothOfRelativeDimension_quotient`,
+`Algebra.PreSubmersivePresentation.isStandardSmoothOfRelativeDimension_localizationAway`,
+`Proj.isPullback_baseChange`; Mathlib `Scheme.Hom.fiber`, `Scheme.Hom.fiberToSpecResidueField`,
+`Scheme.Hom.isConstructible_image`, `Topology.IsConstructible`, `SmoothOfRelativeDimension`,
+`GeometricallyIntegral`, `IsProper`, `Localization.Away`, `IsDedekindDomain`, `IsJacobsonRing`,
+`finite_of_finite_type_of_isJacobsonRing`, `MvPolynomial.pderiv`, `Matrix.det`,
+`Matrix.submatrix`, `MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`,
 `WeierstrassCurve.HasGoodReduction`.
 
 **Checks.**
@@ -1514,13 +1545,21 @@ Mathlib `Scheme.Hom.fiber`, `Scheme.Hom.fiberToSpecResidueField`, `Scheme.Hom.is
   and is singular at `(1 : 2 : 4)` modulo `7` (Tau Ceti's
   `TauCeti.forall_exists_aeval_pderiv_kleinQuartic_ne_zero_iff` and
   `projectivePlaneCurve.genus_kleinQuartic`); so `√𝔡_F = (7)`.
+- The intersection of the diagonal quadrics `X₀² + X₁² + X₂² + X₃²` and
+  `X₀² + 2X₁² + 3X₂² + 4X₃²` in `ℙ³` (`c = 2`, a genus-one curve) is smooth over `κ(𝔭)` exactly
+  when the characteristic is not `2` and the four points `(1 : i)`, `i = 1, …, 4`, of `ℙ¹` stay
+  distinct; so `√𝔡_F = (6)`: modulo `2` every partial derivative vanishes, and modulo `3` the
+  points `(1 : 1)` and `(1 : 4)` coincide.
+- The conic `X₀X₁ − X₂²` and the line `X₂` in `ℙ²` (`c = n = 2`) have the certificate `N = 1`
+  and meet in the two points `(1 : 0 : 0)`, `(0 : 1 : 0)`: smooth of dimension `0` and not
+  connected. The hypothesis `c < n` of the third item cannot be dropped.
 - The binary form `X₀X₁` (`n = 1`) has the certificate `N = 1` and defines two points of `ℙ¹`:
-  smooth everywhere and never geometrically integral. The hypothesis `n ≥ 2` of the third item
-  cannot be dropped.
+  smooth everywhere and never geometrically integral, the hypersurface case of the previous
+  check.
 - The affine conic `x² − x = 0` satisfies `4(x² − x) − (2x − 1)² = −1`, so it is smooth over `ℤ`,
   and it is two points in every characteristic: an affine smoothness certificate gives no
   geometric integrality, which is why the integrality clause is stated for projective
-  hypersurfaces with `n ≥ 2`.
+  complete intersections of positive dimension.
 - The elliptic curve `y² + y = x³ − x` has discriminant `37`; its Weierstrass model over `ℤ[1/37]`
   is smooth and proper, and Mathlib's `WeierstrassCurve.HasGoodReduction` holds at every
   `p ≠ 37`, as `hasGoodReduction_of_model` predicts.
@@ -1533,11 +1572,14 @@ Mathlib `Scheme.Hom.fiber`, `Scheme.Hom.fiberToSpecResidueField`, `Scheme.Hom.is
 
 *Lean:* `GoodReduction.finite_compl_of_isOpen`, `exists_nonempty_open_fiber_nonempty_iff`,
 `finite_setOf_not_good`, `good_primes_of_finiteType`, `goodLocus_constructible` (the smooth,
-geometrically integral case), the structure `SmoothnessCertificate` with `nonsingular` and
-`exists_smoothnessCertificate`, and the definitions `hypersurfaceIdeal` and `projectiveHypersurface`
-with `smoothOfRelativeDimension_projectiveHypersurface`,
-`geometricallyIntegral_projectiveHypersurface_map` and `smoothReduction_iff_certificate` (stated
-with "some certificate has `N ∉ 𝔭`" for `𝔡_F ⊄ 𝔭`). The names `exists_model`, `model_inherits`,
+geometrically integral case), `jacobianMinor`, the structure `SmoothnessCertificate` with
+`nonsingular` and `exists_smoothnessCertificate`, the definitions `completeIntersectionIdeal` and
+`projectiveCompleteIntersection` with `smoothOfRelativeDimension_projectiveCompleteIntersection`,
+`geometricallyIntegral_projectiveCompleteIntersection_map` and `smoothReduction_iff_certificate`
+(stated with "some certificate has `N ∉ 𝔭`" for `𝔡_F ⊄ 𝔭`), and the hypersurface instances
+`hypersurfaceIdeal`, `projectiveHypersurface`, `projectiveHypersurface_eq_projectiveCompleteIntersection`,
+`smoothOfRelativeDimension_projectiveHypersurface` and
+`geometricallyIntegral_projectiveHypersurface_map`. The names `exists_model`, `model_inherits`,
 `exists_good_model`, `goodReduction_almost_all`, `hasGoodReduction_of_model`,
 `goodReduction_morphism` and `goodReduction_configuration` are proposed names for theorems
 specified here only: their statements need a carrier for models with an identified generic fibre,
