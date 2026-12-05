@@ -211,30 +211,48 @@ theorem exists_squaredTrace_PGL :
         (A : Matrix (Fin 2) (Fin 2) R).trace ^ 2 * ((Matrix.GeneralLinearGroup.det A)⁻¹ : Rˣ) := by
   sorry
 
+/-- The double-twist element `W_k`: with `m = ⌊k/2⌋` (Lean's `k / 2`), `(v u⁻¹)ᵐ (v⁻¹ u)ᵐ` for even
+`k` and `(v u⁻¹)ᵐ v u (v⁻¹ u)ᵐ` for odd `k`, the image of the word `w_k` of
+MacasiebPetersenVanLuijk2011, equation (5), under `a ↦ v`, `b ↦ u`. -/
+def doubleTwistElem (u v : SL(2, R)) (k : ℤ) : SL(2, R) :=
+  if k % 2 = 0 then (v * u⁻¹) ^ (k / 2) * (v⁻¹ * u) ^ (k / 2)
+  else (v * u⁻¹) ^ (k / 2) * (v * u) * (v⁻¹ * u) ^ (k / 2)
+
+/-- The polynomials `Φ_k` of MacasiebPetersenVanLuijk2011, Definition 3.2, in Mathlib's
+normalization: `Φ_{2j} = S_{j−1}` and `Φ_{2j−1} = S_{j−1} − S_{j−2}`. -/
+noncomputable def doubleTwistPhi (R : Type*) [CommRing R] (k : ℤ) : R[X] :=
+  if k % 2 = 0 then S R (k / 2 - 1) else S R (k / 2) - S R (k / 2 - 1)
+
 /-- **The double-twist trace identity** (Layer 0.7): for `u, v ∈ SL₂` with `tr u = tr v = c`,
-`t = tr(u v⁻¹)` and `w = (v u⁻¹)² (v⁻¹ u)²`, `tr w = 2 + t² (t − 2)(t + 2 − c²)`. -/
-theorem trSL_doubleTwist (u v : SL(2, R)) (h : trSL u = trSL v) :
-    trSL ((v * u⁻¹) ^ 2 * (v⁻¹ * u) ^ 2) =
-      2 + trSL (u * v⁻¹) ^ 2 * (trSL (u * v⁻¹) - 2) * (trSL (u * v⁻¹) + 2 - trSL u ^ 2) := by
+`t = tr(u v⁻¹)` and every `k : ℤ`, `tr W_k = 2 + Φ_{−k}(t) Ψ_k(t) (c² − 2 − t)` with
+`Ψ_k = Φ_{k+1} − Φ_{k−1}` (MacasiebPetersenVanLuijk2011, Lemma 3.6); at `k = 4` this is
+`tr W_4 = 2 + t² (t − 2)(t + 2 − c²)`. -/
+theorem trSL_doubleTwist (u v : SL(2, R)) (h : trSL u = trSL v) (k : ℤ) :
+    let t := trSL (u * v⁻¹)
+    trSL (doubleTwistElem u v k) = 2 + (doubleTwistPhi R (-k)).eval t *
+      ((doubleTwistPhi R (k + 1)).eval t - (doubleTwistPhi R (k - 1)).eval t) *
+        (trSL u ^ 2 - 2 - t) := by
   sorry
 
-/-- **The double-twist commutation identity** (Layer 0.7): with `c, t, w` as in
-`trSL_doubleTwist`, `w u − v w = (1 − t (t − 1)(t + 2 − c²)) (u − v)`. In Riley's normal form its
-scalar generates the ideal of MacasiebPetersenVanLuijk2011, Proposition 3.7, at `k = 4`, `n = 1`. -/
-theorem doubleTwist_mul_sub_mul (u v : SL(2, R)) (h : trSL u = trSL v) :
-    let w : SL(2, R) := (v * u⁻¹) ^ 2 * (v⁻¹ * u) ^ 2
+/-- **The double-twist commutation identity** (Layer 0.7): with `c, t, W_k` as in
+`trSL_doubleTwist`, `W_k u − v W_k = q_k (u − v)` with `q_k = 1 − Φ_{−k}(t) Φ_{k−1}(t) (c² − 2 − t)`.
+In Riley's normal form `q_k` is the generator `F_{k,1}` of the ideal of
+MacasiebPetersenVanLuijk2011, Proposition 3.7, at `n = 1`. -/
+theorem doubleTwist_mul_sub_mul (u v : SL(2, R)) (h : trSL u = trSL v) (k : ℤ) :
+    let w := doubleTwistElem u v k
     let t := trSL (u * v⁻¹)
     (w : Matrix (Fin 2) (Fin 2) R) * u - v * w =
-      (1 - t * (t - 1) * (t + 2 - trSL u ^ 2)) •
-        ((u : Matrix (Fin 2) (Fin 2) R) - v) := by
+      (1 - (doubleTwistPhi R (-k)).eval t * (doubleTwistPhi R (k - 1)).eval t *
+          (trSL u ^ 2 - 2 - t)) • ((u : Matrix (Fin 2) (Fin 2) R) - v) := by
   sorry
 
-/-- Layer 0.7, powers: with `s = tr w` and `q = 1 − t (t − 1)(t + 2 − c²)`,
-`wⁿ u − v wⁿ = (S_{n−1}(s) q − S_{n−2}(s)) (u − v)` for every `n : ℤ`. -/
-theorem doubleTwist_zpow_mul_sub_mul (u v : SL(2, R)) (h : trSL u = trSL v) (n : ℤ) :
-    let w : SL(2, R) := (v * u⁻¹) ^ 2 * (v⁻¹ * u) ^ 2
+/-- Layer 0.7, powers: with `s_k = tr W_k` and `q_k` as in `doubleTwist_mul_sub_mul`,
+`W_kⁿ u − v W_kⁿ = (S_{n−1}(s_k) q_k − S_{n−2}(s_k)) (u − v)` for every `n : ℤ`. -/
+theorem doubleTwist_zpow_mul_sub_mul (u v : SL(2, R)) (h : trSL u = trSL v) (k n : ℤ) :
+    let w := doubleTwistElem u v k
     let t := trSL (u * v⁻¹)
-    let q := 1 - t * (t - 1) * (t + 2 - trSL u ^ 2)
+    let q := 1 - (doubleTwistPhi R (-k)).eval t * (doubleTwistPhi R (k - 1)).eval t *
+      (trSL u ^ 2 - 2 - t)
     ((w ^ n : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) * (u : Matrix (Fin 2) (Fin 2) R) -
         (v : Matrix (Fin 2) (Fin 2) R) * ((w ^ n : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) =
       ((S R (n - 1)).eval (trSL w) * q - (S R (n - 2)).eval (trSL w)) •

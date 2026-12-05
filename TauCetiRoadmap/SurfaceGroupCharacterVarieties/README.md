@@ -55,8 +55,8 @@ traces of the products of distinct generators in increasing order, of which the 
 three generate once `2` is inverted (Fricke–Vogt, Horowitz). The trace of `X ↦ A X A⁻¹` on `𝔰𝔩₂` is
 `tr A · tr A⁻¹ − 1 = tr(A)²/det A − 1`, a function of the class of `A` in `PGL₂(R)`. Finally, for
 `u, v ∈ SL₂(R)` with `tr u = tr v = c`, `t = tr(u v⁻¹)` and `w = (v u⁻¹)² (v⁻¹ u)²`,
-`tr w = 2 + t² (t − 2)(t + 2 − c²)` and `w u − v w = (1 − t (t − 1)(t + 2 − c²)) (u − v)`, the
-coordinate-free form of Riley's equation for the double twist knots `J(4, 2n)` that
+`tr w = 2 + t² (t − 2)(t + 2 − c²)` and `w u − v w = (1 − t (t − 1)(t + 2 − c²)) (u − v)`, the case
+`k = 4` of the coordinate-free form of Riley's equation for the double twist knots `J(k, 2n)` that
 TanglesLongKnotsAndSatellites and GeometricTopologyPartII consume.
 
 The roadmap builds on TeichmullerGeometry for the outer automorphism group and the classification
@@ -395,6 +395,9 @@ Let `F_n` be free on `γ_1, …, γ_n` (Mathlib `FreeGroup (Fin n)`) and, for a 
    For `n ≤ 3`, items 2 and 3 coincide and `k = 0`. `Suggested.lean`:
    `exists_two_pow_mul_tracePolynomial_three`.
 
+The places cited state items 1–3 over `ℂ`; their integral form over every commutative ring is what
+the reduction of the proof sketch gives, each of its steps being an identity with integer
+coefficients (§§0.1, 0.3, 0.4 and, for item 3, the four-matrix identity).
 The uniqueness in item 1 is the injectivity of NonabelianLevelStructures §5.1's
 `integralTraceMap`, used at the universal pair. Existence is proved here by the reduction below; it
 also follows from §5.1, since the trace of a word at the universal pair is an invariant function and
@@ -467,21 +470,26 @@ basis `e, f, h, E₁₁` its matrix is block upper triangular and the trace on `
 
 ### 0.7 Double-twist identities
 
-For `u, v ∈ SL₂(R)` with `tr u = tr v = c`, put `t = tr(u v⁻¹)`, `w = (v u⁻¹)² (v⁻¹ u)²`, `s = tr w`
-and `q = 1 − t (t − 1)(t + 2 − c²)`. Prove
+For `u, v ∈ SL₂(R)` with `tr u = tr v = c` put `t = tr(u v⁻¹)`. For `k ∈ ℤ` and `m = ⌊k/2⌋` let
+`W_k = (v u⁻¹)ᵐ (v⁻¹ u)ᵐ` for even `k` and `W_k = (v u⁻¹)ᵐ v u (v⁻¹ u)ᵐ` for odd `k`
+(`doubleTwistElem`). Let `Φ_k` be the polynomials of MacasiebPetersenVanLuijk2011, Definition 3.2,
+in Mathlib's normalization: `Φ_{2j} = S_{j−1}` and `Φ_{2j−1} = S_{j−1} − S_{j−2}` (`doubleTwistPhi`).
+Put `Ψ_k = Φ_{k+1} − Φ_{k−1}`, `s_k = tr W_k` and `q_k = 1 − Φ_{−k}(t) Φ_{k−1}(t) (c² − 2 − t)`. Prove
 
-- `s = 2 + t² (t − 2)(t + 2 − c²)`;
-- `w u − v w = q (u − v)`;
-- for every `n ∈ ℤ`, `wⁿ u − v wⁿ = (S_{n−1}(s) q − S_{n−2}(s)) (u − v)`.
+- `s_k = 2 + Φ_{−k}(t) Ψ_k(t) (c² − 2 − t)`;
+- `W_k u − v W_k = q_k (u − v)`;
+- for every `n ∈ ℤ`, `W_kⁿ u − v W_kⁿ = (S_{n−1}(s_k) q_k − S_{n−2}(s_k)) (u − v)`.
 
-Over `ℂ` the first item is MacasiebPetersenVanLuijk2011, Lemma 3.6, at `k = 4`, and in Riley's
-normal form the scalars of the other two generate the ideals of its Proposition 3.7 at `k = 4`.
-With `v = ρ(a)`, `u = ρ(b)` for a representation `ρ` of the free group `F(a, b)`, `w = ρ(w₄)` for
-the word `w₄ = (a b⁻¹)² (a⁻¹ b)²`, which is the word TanglesLongKnotsAndSatellites §6.2 calls `w₄`;
-so the third item says
-`ρ(a) ρ(w₄)ⁿ − ρ(w₄)ⁿ ρ(b) = (S_{n−1}(s) q − S_{n−2}(s)) (ρ(a) − ρ(b))`. This is the coordinate-free
-form, for `k = 4`, of the Chebyshev recursion that TanglesLongKnotsAndSatellites §6.4 (item 5)
-writes in Riley's normal form, and so of the Riley polynomial of `J(4, 2n)`, whose zero set
+At `k = 4`, where `Φ_{−4} = −X`, `Ψ_4 = X (X − 2)` and `Φ_3 = X − 1`, write `w = W_4 = (v u⁻¹)² (v⁻¹ u)²`,
+`s = s_4` and `q = q_4`: then `s = 2 + t² (t − 2)(t + 2 − c²)` and `q = 1 − t (t − 1)(t + 2 − c²)`.
+Over `ℂ` the first item is MacasiebPetersenVanLuijk2011, Lemma 3.6, and in Riley's normal form the
+scalars of the other two are the generators `F_{k,1}` and `F_{k,n}` of the ideals of its
+Proposition 3.7. With `v = ρ(a)`, `u = ρ(b)` for a representation `ρ` of the free group `F(a, b)`,
+`W_k = ρ(w_k)` for the word `w_k` obtained from `W_k` by putting `a`, `b` for `v`, `u`, which is the
+word TanglesLongKnotsAndSatellites §6.2 calls `wₖ`; so the third item says
+`ρ(a) ρ(w_k)ⁿ − ρ(w_k)ⁿ ρ(b) = (S_{n−1}(s_k) q_k − S_{n−2}(s_k)) (ρ(a) − ρ(b))`. This is the
+coordinate-free form of the Chebyshev recursion that TanglesLongKnotsAndSatellites §6.4 (item 5)
+writes in Riley's normal form, and so of the Riley polynomial of `J(k, 2n)`, whose zero set
 GeometricTopologyPartII §7.2 reads as the character curve in the coordinates
 `(c, t) = (I_a, I_{ab⁻¹})`. TanglesLongKnotsAndSatellites owns the knot groups, the normal form, the
 criterion and the Riley polynomial, and GeometricTopologyPartII owns the character curves
@@ -489,11 +497,16 @@ criterion and the Riley polynomial, and GeometricTopologyPartII owns the charact
 Proposition 3.8). `Suggested.lean` states the three items as `trSL_doubleTwist`,
 `doubleTwist_mul_sub_mul` and `doubleTwist_zpow_mul_sub_mul`.
 
-*Proof sketch.* The first two items are polynomial identities in the eight entries modulo the two
-determinant relations and `tr u = tr v`; reduce `v⁻¹`, `u⁻¹` to adjugates and certify by
-`linear_combination` as for Tau Ceti's Fricke identity, or derive them from §§0.1–0.2 by expressing
-`w` through `u v⁻¹` and Cayley–Hamilton. The third item follows from the second and §0.4:
-`wⁿ = S_{n−1}(s) w − S_{n−2}(s) · 1`.
+*Proof sketch.* The first item is the induction on `k` in the proof of
+MacasiebPetersenVanLuijk2011, Lemma 3.6, whose steps are §0.1's `tr(MN) = tr M · tr N − tr(M⁻¹N)`
+and the recursions of its Lemma 3.5, so it holds over every `R`. For the second, put `X = v u⁻¹` and
+`Y = v⁻¹ u`, both of trace `t`: by §0.4, `W_k = (S_{m−1}(t) X − S_{m−2}(t))(S_{m−1}(t) Y − S_{m−2}(t))`
+for even `k`, with `v u` between the two factors for odd `k`, as in the proof of its Proposition 3.7.
+The linear map `M ↦ M u − v M` sends `1`, `X + Y`, `X Y`, `v u`, `X v u + v u Y` and `X v u Y` to
+multiples of `u − v`, by identities in the eight entries modulo the two determinant relations and
+`tr u = tr v`, certified by `linear_combination` as for Tau Ceti's Fricke identity; the multiples
+combine to `q_k` by `S_{m−1}² − S_m S_{m−2} = 1`. The third item follows from the second and §0.4:
+`W_kⁿ = S_{n−1}(s_k) W_k − S_{n−2}(s_k) · 1`.
 
 **Checks.**
 
@@ -507,6 +520,9 @@ determinant relations and `tr u = tr v`; reduce `v⁻¹`, `u⁻¹` to adjugates 
 - The third item at small `n`: at `n = 0` the scalar is `S_{−1}(s) q − S_{−2}(s) = 1`; at `n = 1` it
   is `S_0(s) q − S_{−1}(s) = q`; at `n = −1` it is `S_{−2}(s) q − S_{−3}(s) = s − q`, which is `89`
   for the first pair above, where `w⁻¹ = [[89,32],[−64,−23]]`.
+- Odd `k`, first pair: `W_3 = v u⁻¹ · v u · v⁻¹ u = [[7,9],[−18,−23]]`, `Φ_{−3}(4) = Ψ_3(4) = 3`,
+  `Φ_2 = 1`, so `s_3 = −16 = 2 + 3 · 3 · (−2)` and `W_3 u − v W_3 = [[0,7],[14,0]] = 7 (u − v)` with
+  `7 = 1 − 3 · 1 · (−2)`; with `u v` in place of `v u` the product is `W_1 = v u`, of trace `0`.
 
 *Needs:* §§0.1, 0.4; Mathlib `Matrix.SpecialLinearGroup`, `Polynomial.Chebyshev.S`.
 
