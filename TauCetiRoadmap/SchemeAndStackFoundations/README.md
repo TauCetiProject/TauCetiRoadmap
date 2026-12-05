@@ -1253,7 +1253,7 @@ and for `f` smooth at `x`, with `x` closed in its fibre and
 over `f(x)`, with `κ(s') ≅ κ(x)` over `κ(f(x))`, and a section whose value
 at `s'` maps to `x` (Stacks, Lemmas 37.38.5 (057G), 37.38.6 (055U)). *Needs:* §0.7; Tau Ceti
 `Smooth.exists_etale_affineSpace`; Mathlib `Flat`, `Smooth`, `SmoothOfRelativeDimension`, `Etale`,
-`AffineSpace`, `IsProper`, `Geometrically.Integral`.
+`AffineSpace`, `IsProper`, `GeometricallyIntegral`.
 
 **Checks.**
 - Over `S = Spec k[t]`, the morphism
@@ -1334,7 +1334,8 @@ valuation ring, the existence of a smooth proper model, is Mathlib's
 `WeierstrassCurve.HasGoodReduction` for Weierstrass equations and HyperellipticCurves §3.5's
 HasGoodReduction for hyperelliptic equations; `hasGoodReduction_of_model` below compares the two.
 SieveMethodsAndPrimePatterns §5.4 says "bad-reduction primes" for the bad maximal ideals of a fixed
-integral model, as here.
+integral model, as here, and its uniform point counts over the fibres of a model over `O[1/m]`
+consume `exists_good_model` and `goodLocus_constructible` with `finite_compl_of_isOpen`.
 
 Prove `exists_model` (spreading out): every `K`-scheme `X` of finite type has a model over some
 `R_f`; any two models become isomorphic over some `R_{ff'}`, compatibly with the identifications
@@ -1577,10 +1578,17 @@ which meets `S`. Taking `T` a curve, `π` a family of curves and `S` a countable
 points (any infinite set of closed points of an irreducible curve) gives countably many curves
 `Φ(C_t)` with dense union; for `X` a surface and `Φ(C_t)` of dimension one they are infinitely
 many distinct curves unless `Φ` contracts the family, and `dense_iUnion_curves` applies directly.
+This is the density step of a spread-out family of rational curves `Φ : ℙ¹ × T → S` on a surface,
+as in EllipticSurfacesAndUniruledness §2.4 (https://github.com/TauCetiProject/TauCetiRoadmap/pull/3789).
 
 Specialization. A nonempty Zariski open condition on a parameter space is met by some member of
 any Zariski-dense family of points: this is `Dense.inter_open_nonempty` in Mathlib and is not
-restated. Prove `infinite_setOf_inter_nonempty`: if `S_i ⊆ X` is a family of sets, indexed for
+restated. Any infinite set of closed points of an irreducible curve is dense, since the proper
+closed subsets of a curve are finite; for instance an infinite set of characters on the canonical
+curve of a one-cusped hyperbolic knot complement (GeometricTopologyPartII Layer 3,
+https://github.com/TauCetiProject/TauCetiRoadmap/pull/3784) meets every nonempty open condition,
+such as the nonvanishing of a nonconstant peripheral trace function (its §7.5). Prove
+`infinite_setOf_inter_nonempty`: if `S_i ⊆ X` is a family of sets, indexed for
 example by primes, such that for every finite set `F` of indices `⋃_{i ∉ F} S_i` is dense, then
 every nonempty open `U` meets `S_i` for infinitely many `i` (otherwise the union over the
 complement of the finitely many `i` with `S_i ∩ U ≠ ∅` misses `U`). Combined with
