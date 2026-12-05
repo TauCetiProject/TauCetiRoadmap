@@ -35,7 +35,7 @@ isotopies relative to the boundary, and pairs (four-manifold, surface) glued alo
 - *Isotopy extension relative to the boundary.* In every dimension and codimension, an isotopy
   of a compact neat submanifold through neat submanifolds, fixed near the boundary, is the trace
   of a diffeotopy of the ambient manifold fixed near the boundary (Hirsch, *Differential
-  Topology*, Chapter 8); for compact submanifolds isotopy and ambient isotopy rel boundary agree.
+  Topology*, isotopy extension); for compact submanifolds isotopy and ambient isotopy rel boundary agree.
 - *Gluing and cutting.* In every dimension, neat pairs glue along a common boundary pair, with
   `χ(S) = χ(S₁) + χ(S₂) − χ(S₁ ∩ S₂)`, relative Euler classes of codimension-two normal bundles
   restricting, and relative homology classes restricting; for surfaces glued along links the
@@ -232,7 +232,7 @@ strong condition: it forces transversality. Prove:
 - **Comparison with injective derivatives.** Conversely, a smooth topological embedding with
   injective `mfderiv` at every point, satisfying the boundary condition and transverse to `∂W`
   in this sense, is a neat embedding: transversality gives normal-form charts in the maximal
-  atlases (Hirsch, *Differential Topology*, Chapter 1, Section 4, neat submanifolds).
+  atlases (Hirsch, *Differential Topology*, neat submanifolds).
 
 - **Restriction to the boundary.** A neat embedding restricts to a smooth embedding
   `∂f : ∂S → ∂W` of boundary manifolds (through `TauCeti.isSmoothEmbedding_subtypeVal_boundary`
@@ -298,7 +298,7 @@ and `c_S` of `S` (GeometricTopology 1.1) and `0 < ε ≤ 1` with
 - **Existence.** For compact `S`, a neat embedding `f` and a smooth collar `c_W` of `W`, there
   is a smooth isotopy of `f` through neat embeddings, fixed on `∂S` and supported in a
   neighbourhood of `∂S`, to an embedding `f'` that is collared for `c_W` and some collar of `S`
-  (Hirsch, *Differential Topology*, Chapter 4, Section 6, for neat submanifolds and their
+  (Hirsch, *Differential Topology*, for neat submanifolds and their
   collars). Route: transversality to `∂W` makes the collar coordinate `t ∘ c_W⁻¹ ∘ f` a
   defining function of `∂S` with nonvanishing normal derivative, so its gradient flow for a
   metric on `S` gives a collar `c_S` in which `f` reads `(x, t) ↦ c_W(γ(x, t), t)` with `γ`
@@ -379,7 +379,7 @@ equal to the product of a tube of `∂f` in `∂W` with the collar coordinate.
   tubes of an embedding between boundaryless manifolds that agree on a neighbourhood of a
   closed set `C` are isotopic through tubes by an isotopy fixed near `C`, realized by a
   diffeotopy fixing `f(S)` and the identity near the image of `C` (the linearization of the
-  fibre derivative and the radial shrinking of Hirsch, Chapter 4, Theorem 5.3, are the
+  fibre derivative and the radial shrinking in Hirsch's uniqueness of tubular neighbourhoods are the
   identity where the tubes agree).
 - **Uniqueness.** Two neat tubes of `f` are isotopic through neat tubes by an isotopy fixed on
   the zero section, realized by a diffeotopy of `W` fixing `f(S)`, preserving `∂W` and equal
@@ -637,7 +637,7 @@ mod-`2` fundamental class.
   compact neighbourhoods).
 - **Linking numbers as intersections.** For oriented neat surfaces `F`, `G` in `D⁴` with
   disjoint boundaries, transverse to each other, `F · G = lk(∂F, ∂G)` (Rolfsen, *Knots and
-  Links*, Chapter 5, Section D). Route: `F · G` depends only on `∂F` and `∂G`, since replacing
+  Links*, linking numbers). Route: `F · G` depends only on `∂F` and `∂G`, since replacing
   `F` by `F'` with the same boundary changes it by the intersection of `G` with the closed
   surface `F ∪ −F'` (after a collar adjustment), which is null-homologous because
   `H₂(D⁴) = 0`; then compute with staggered pushed-in Seifert surfaces (GeometricTopology 4.3):
@@ -845,8 +845,8 @@ neat isotopy rel boundary (`TauCeti.Diffeotopy.smoothIsotopy`).
 - **Rel boundary.** A neat isotopy rel boundary of a compact neat submanifold, in any dimension
   and codimension, is the restriction of an ambient isotopy rel boundary
   (`NeatIsotopy.exists_diffeotopy`): for compact `S`, neat isotopy rel boundary and ambient
-  isotopy rel boundary are the same relation (the relative form of Hirsch, *Differential
-  Topology*, Chapter 8, Section 1, extending isotopies, Theorem 1.3). Route: the
+  isotopy rel boundary are the same relation (the relative form of the isotopy extension theorem, Hirsch,
+  *Differential Topology*). Route: the
   moving part of the isotopy is a compact subset of the interior of `S` mapped into the
   interior of `W`; apply Tau Ceti's `TauCeti.SmoothIsotopy.exists_diffeotopy_apply_eq` on the
   boundaryless interiors (AlgebraicTopology 6.3's recharted interior) with GeometricTopology
@@ -996,7 +996,7 @@ dimension `n + 1` with collared compact neat submanifolds of dimension `k + 1`, 
 diffeomorphism (boundary orientations, Convention 5) with `ψ(S₁ ∩ Y₁) = S₂ ∩ Y₂` as sets,
 carrying the boundary orientation of `S₁ ∩ Y₁` to the reverse of that of `S₂ ∩ Y₂` when the
 `S_i` are oriented. The **glued pair** is `W = W₁ ∪_ψ W₂` (GeometricTopology 1.3, with the
-collars carried by the submanifolds; Hirsch, *Differential Topology*, Chapter 8, Section 2) with
+collars carried by the submanifolds; Hirsch, *Differential Topology*, gluing manifolds together) with
 `S = S₁ ∪ S₂` glued along the closed submanifold `L = S₁ ∩ Y₁` by `ψ`.
 
 - `S` is a smooth compact manifold (GeometricTopology 1.3 for the source, with the collars of
@@ -1101,7 +1101,7 @@ compact neat submanifold of dimension `k + 1`, collared for the product collar, 
 
 - **Morse position.** `f` is isotopic rel boundary to an embedding on which `h ∘ f` is a Morse
   function on the triad `(S; ∂₀S, ∂₁S)` in the sense of GeometricTopology 1.3.1 with pairwise
-  distinct critical values (Hirsch, *Differential Topology*, Chapter 6, Section 1, density of
+  distinct critical values (Hirsch, *Differential Topology*, density of
   Morse functions). Route: GeometricTopology 1.3.1 gives a Morse function `μ` on the triad
   agreeing with `h ∘ f` near `∂S`, `C¹`-close to it; the maps
   `f_t = (pr_Y ∘ f, (1 − t)(h ∘ f) + tμ)` are embeddings for `μ` close enough (openness of
@@ -1352,14 +1352,13 @@ face structures, for the pieces with corners of 6.4).
 
 ## References
 
-- M. W. Hirsch, *Differential Topology*, GTM 33, Springer (1976): Chapter 1, Section 4 (neat
-  submanifolds, cited in 1.2), Chapter 4, Theorem 5.3 (uniqueness of tubular neighbourhoods,
-  2.2) and Section 6 (collars of neat submanifolds, 1.3), Chapter 6, Section 1 (Morse
-  functions and their density, 7.1), Chapter 8, Section 1, Theorem 1.3 (extending isotopies,
-  5.2) and Section 2 (gluing manifolds together, 6.3).
+- M. W. Hirsch, *Differential Topology*, GTM 33, Springer (1976): neat submanifolds (cited
+  in 1.2), uniqueness of tubular neighbourhoods (2.2), collars of neat submanifolds (1.3),
+  Morse functions and their density (7.1), extending isotopies (5.2) and gluing manifolds
+  together (6.3).
 - R. E. Gompf and A. I. Stipsicz, *4-Manifolds and Kirby Calculus*, GSM 20, AMS (1999):
   Proposition 1.2.3 (classes of `H₂` represented by embedded surfaces, 6.1).
-- D. Rolfsen, *Knots and Links*, Publish or Perish (1976): Chapter 5, Section D (linking
-  numbers, including as intersection numbers in `D⁴`, 3.3).
+- D. Rolfsen, *Knots and Links*, Publish or Perish (1976): linking numbers, including as
+  intersection numbers in `D⁴` (3.3).
 - W. S. Massey, *Proof of a conjecture of Whitney*, Pacific J. Math. 31 (1969), 143–156: §2,
   Theorem (normal Euler numbers of non-orientable surfaces in `S⁴`, the Check of 3.1).
