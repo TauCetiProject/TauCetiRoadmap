@@ -1581,9 +1581,9 @@ the `GL₂` statement used in §8.10. *Needs:* §8.2; Tau Ceti
 **Checks.**
 
 - The binary forms of degree `d` (`TauCeti.SpecialLinear.binaryForms K d`) are a summand of `V^⊗d`
-  (§8.8); in characteristic `p` the quadratic forms are not simple
-  (`TauCeti.SpecialLinear.isAtom_binaryForms_iff_of_charP`) and complete reducibility fails, which
-  is why this section is stated in characteristic zero.
+  (§8.8). In characteristic `2` the quadratic forms are not simple and `xy` generates them
+  (`TauCeti.SpecialLinear.isAtom_binaryForms_iff_of_charP`), so they are not a direct sum of simples:
+  complete reducibility fails, which is why this section is stated in characteristic zero.
 
 ### 8.7 The monoidal equivalence at `δ = −2`
 
