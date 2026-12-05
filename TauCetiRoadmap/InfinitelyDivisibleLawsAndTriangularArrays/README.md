@@ -18,15 +18,23 @@ described, and when a given array or i.i.d. sequence converges to a given limit.
 - Regular variation (the uniform convergence theorem and Karamata's theorem), Feller's weak laws,
   stable laws and their indices, stable laws as the limits of normalized i.i.d. sums, and domains
   of attraction.
+- Karamata's Tauberian theorem: for a measure on `[0, ∞)` with finite Laplace transform at every
+  `s > 0`, `ρ ≥ 0` and `L` slowly varying, the transform behaves like `s^{-ρ} L(1/s)` as `s ↓ 0`
+  exactly when the mass of `[0, x]` behaves like `x^ρ L(x) / Γ(1 + ρ)` as `x → ∞`; with the
+  continuity theorem for Laplace transforms and the Hardy–Littlewood–Karamata theorem for power
+  series with nonnegative coefficients and measurable `L`.
 - Self-decomposable laws and infinite divisibility on the nonnegative integers.
 
 The nearest roadmaps are MathematicalStatisticsAsymptotic, which supplies the sufficiency half of
 the Lindeberg–Feller theorem that this roadmap complements with Feller's converse;
 StandardDistributions, whose stable laws in a fixed parametrisation serve here as the examples
 that the classification of Layer 7 identifies; and FreeProbability, whose free infinite
-divisibility is the free analogue of Layers 2–5 and shares no target with them. The roadmap is a
-multi-source synthesis of Kallenberg, Klenke, Petrov, Durrett, Billingsley, Loève, Resnick and
-Applebaum; the layers follow the proof dependencies of the subject, not the order of any one book.
+divisibility is the free analogue of Layers 2–5 and shares no target with them. Tau Ceti's Laplace
+transforms of measures on `[0, ∞)` and its Hausdorff–Bernstein–Widder theorem supply the
+existence and uniqueness of limit measures behind the Tauberian theorem of §6.4. The roadmap is a
+multi-source synthesis of Kallenberg, Klenke, Petrov, Durrett, Billingsley, Loève, Resnick,
+Applebaum and Korevaar; the layers follow the proof dependencies of the subject, not the order of
+any one book.
 
 [Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
 `sorry`, the headlines below that carry a Lean name, each with every conclusion this README
@@ -49,7 +57,8 @@ turns weak convergence of infinitely divisible laws into convergence of triplets
 use its theorem to identify the Lévy measure from the roots (§4.1 needs only §§2.2 and 3.2, so
 there is no cycle). Layer 5 applies Layer 4 to infinitesimal triangular arrays through the compound
 Poisson approximation. Layer 6 is
-independent real analysis (regular variation) and is used only by Layer 7, which treats i.i.d.
+independent real analysis (regular variation, and in §6.4 Karamata's Tauberian theorem for
+Laplace transforms); its §§6.1–6.3 are used by Layer 7, which treats i.i.d.
 sums: weak laws, stable laws and domains of attraction. Layer 8 is two independent applications:
 self-decomposability, of Layers 3 and 5, and the lattice `ℕ`, of Layer 2.
 
@@ -81,6 +90,13 @@ proof route, and a *Needs:* line. Each layer ends with **Checks.**, *Examples* a
 - An i.i.d. sequence is `X : ℕ → Ω → ℝ` with `iIndepFun X P` and `IdentDistrib (X i) (X 0) P P`.
   Convergence in probability is Mathlib's `TendstoInMeasure`. Domains of attraction are stated on
   the product space `Fin n → ℝ` under `Measure.pi`.
+- In §6.4 a measure on `[0, ∞)` is a `Measure ℝ≥0`, its Laplace–Stieltjes transform is Tau Ceti's
+  `TauCeti.laplaceTransform μ s = ∫ e^{-sp} dμ`, and its mass function is `U x = μ [0, x]`. The
+  hypothesis that the transform is finite at every `s > 0` is integrability of `p ↦ e^{-sp}`, so
+  that no junk value of the Bochner integral enters. An asymptotic `f ~ c g` is stated as
+  `f / g → c`, which includes `c = 0`. Slow variation is the pointwise condition of §6.1;
+  measurability of `L` is assumed only in the power-series theorem and the form at the origin,
+  whose routes use the uniform convergence theorem.
 - Moments and masses that can be infinite are stated with `∫⁻` in `ℝ≥0∞`. Real suprema over the
   finite rows of an array are suprema of bounded families, and the empty supremum is `0`.
 - The implementation namespace is TauCeti; the prototypes in `Suggested.lean` live in
@@ -652,6 +668,114 @@ and large `x`.
 
 *Needs:* §6.1.
 
+### 6.4 Karamata's Tauberian theorem
+
+- **The mass function** (`massFunction`): for a measure `μ` on `ℝ≥0`, `U x = μ [0, x]`, a real
+  number, `0` for `x < 0` (Korevaar, §IV.7, pp. 191–192, the mass function `S` of a measure
+  `dS` on `[0, ∞)`).
+- **Integration by parts** (`laplaceTransform_eq_mul_integral_massFunction`): if `t > 0` and
+  `p ↦ e^{-tp}` is `μ`-integrable, then `v ↦ U v e^{-tv}` is integrable on
+  `(0, ∞)` and `∫ e^{-tp} dμ = t ∫_0^∞ U v e^{-tv} dv` (Korevaar, (7.2), p. 192).
+- **Continuity theorem** (`tendsto_massFunction_of_tendsto_laplaceTransform`): let `μ k` be
+  measures on `ℝ≥0` with `e^{-tp}` integrable for every `t > 0`, whose transforms converge to
+  `F t` at every `t > 0`. Then `F` is the transform of a measure `ν` on `ℝ≥0`
+  (`TauCeti.RepresentsLaplaceOnIoi ν F`), and the mass functions of `μ k` converge to that of
+  `ν` at every `v` with `ν {v} = 0` (Korevaar, Theorem IV.7.1, p. 192).
+- **Karamata's Tauberian theorem** (`tendsto_laplaceTransform_div_iff`): let `μ` be a measure on
+  `ℝ≥0` with `e^{-tp}` integrable for every `t > 0`, let `ρ ≥ 0`, and let `L` be slowly varying.
+  Then for every real `c`,
+  `∫ e^{-sp} dμ / (s^{-ρ} L(1/s)) → c` as `s ↓ 0` iff `U x / (x^ρ L x) → c / Γ(1 + ρ)` as
+  `x → ∞` (Korevaar, Theorem IV.8.1, p. 193, with `x = 1/s` and `A = c / Γ(1 + ρ)`, where `L` is
+  measurable by Definition IV.2.1, p. 179; the route below does not use measurability;
+  Theorem I.15.3, p. 30, for the Tauberian half with constant `L` and `ρ > 0`; Resnick, (7.56),
+  p. 245, for the Abelian half with `ρ > 0`).
+- **The Hardy–Littlewood–Karamata theorem** (`tendsto_tsum_mul_pow_div_iff`): let `a n ≥ 0` with
+  `∑ a n x^n` convergent for `0 ≤ x < 1`, let `ρ ≥ 0`, and let `L` be measurable and slowly
+  varying (measurability is used to compare `L` at the integers with `L` at all large reals).
+  Then for every real `c`, `∑ a n x^n / ((1 - x)^{-ρ} L(1/(1 - x))) → c` as `x ↑ 1` iff
+  `(a 0 + ⋯ + a n) / (n^ρ L n) → c / Γ(1 + ρ)` as `n → ∞` (Flajolet–Sedgewick, Theorem VI.13,
+  p. 435, for the Tauberian half; Korevaar, Theorem I.7.4, p. 16, for the Tauberian half with
+  constant `L`).
+- Target in prose: the basic API of the mass function: it is nondecreasing, right-continuous,
+  `0` on `(-∞, 0)`, and finite with `U x ≤ e · ∫ e^{-p/x} dμ` for `x > 0` when the kernel is
+  integrable at `1/x` (on `[0, x]` the kernel is at least `e^{-1}`).
+- Target in prose: when `c > 0`, `∫ e^{-p/x} dμ / U x → Γ(1 + ρ)` as `x → ∞` (Korevaar,
+  (8.3), p. 193); the quotient of the two limits of the headline.
+- Target in prose: the form at the origin: for `μ` and `ρ` as in the headline and `L` measurable
+  and slowly varying,
+  `∫ e^{-sp} dμ / (s^{-ρ} L s) → c` as `s → ∞` iff `U x / (x^ρ L(1/x)) → c / Γ(1 + ρ)` as
+  `x ↓ 0` (Korevaar, Theorem I.15.3, p. 30, in its bracketed form, for the Tauberian half with
+  constant `L` and `ρ > 0`, and Remarks I.15.4, p. 32, for slowly varying `L`).
+- Target in prose: monotone coefficients: if in the Hardy–Littlewood–Karamata theorem `ρ > 0` and
+  `a n` is eventually monotone, then `a n / (n^{ρ-1} L n) → c / Γ(ρ)` (Flajolet–Sedgewick, p. 435,
+  the paragraph after (75)).
+
+*Proof route.* Integration by parts is Tonelli applied to `e^{-tp} = t ∫_p^∞ e^{-tv} dv`; it
+carries a Lean name as the API lemma that transfers the transform from `ℝ≥0` to an integral over
+`(0, ∞)` with the integrability conjunct that the later routes use.
+
+Continuity theorem: `F` is a pointwise limit of completely monotone functions, hence completely
+monotone (each transform is, by `TauCeti.RepresentsLaplaceOnIoi.isCompletelyMonotoneOnIoi`
+applied to `RepresentsLaplaceOnIoi (μ k) (laplaceTransform (μ k))`, and the limit is, by Tau Ceti's
+`TauCeti.isCompletelyMonotoneOnIoi_of_tendsto`) and represented by a measure
+`ν` (`TauCeti.exists_representsLaplaceOnIoi_of_isCompletelyMonotoneOnIoi`), unique by
+`TauCeti.RepresentsLaplaceOnIoi.unique`. For `a > 0` the tilted measures `e^{-ap} μ k` are
+finite, with transforms `t ↦ ∫ e^{-(t + a) p} d(μ k)` on `[0, ∞)`. If `F a = 0`, then `ν = 0`
+and `μ k [0, v] ≤ e^{av} ∫ e^{-ap} d(μ k) → 0`. Otherwise the normalised tilted measures are
+probability measures, tight by `TauCeti.measure_compl_closedBall_le_sub_laplaceTransform_div`
+and the continuity of `F` at `a`; Mathlib's `isCompact_closure_of_isTightMeasureSet` and
+`TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq` make them converge weakly to the
+normalised `e^{-ap} ν`. Mathlib's `ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto`
+gives convergence of the tilted masses of `[0, v]`, and
+`e^{-av} μ [0, v] ≤ (e^{-ap} μ) [0, v] ≤ μ [0, v]` with `a ↓ 0` gives the masses themselves.
+
+Karamata's theorem, after Korevaar's proof (p. 193), with `φ x = x^ρ L x`; only the pointwise
+slow variation of `L` is used. Abelian half: `∫ e^{-p/x} dμ = ∫_0^∞ e^{-v} U(x v) dv` by
+integration by parts. If `c > 0`, then `U(x v) / U x → v^ρ`, and monotonicity of `U` with
+`U(2x) ≤ 2^{ρ+1} U x` for large `x` gives `U(x v) ≤ max(1, (2v)^{ρ+1}) U x`, which dominates the
+integrand, so the integral is asymptotic to `Γ(1 + ρ) U x`. If `c = 0`, slow variation at the
+single ratio `2` gives `φ(2y) ≤ 2^{ρ+1} φ y` for `y ≥ y₀`; with `U ≤ ε φ` beyond `x_ε` and
+`x ≥ max(y₀, x_ε)`, monotonicity gives `U(x v) ≤ U x ≤ ε φ x` for `v ≤ 1` and
+`U(x v) ≤ U(2^j x) ≤ ε (2v)^{ρ+1} φ x` for `2^{j-1} < v ≤ 2^j`, so
+`∫ e^{-p/x} dμ ≤ ε (1 + 2^{ρ+1} Γ(ρ + 2)) φ x`. Tauberian half: if `c = 0`, use
+`U x ≤ e ∫ e^{-p/x} dμ`. If `c > 0`, the measures `μ(x ·) / φ x` have transforms
+`∫ e^{-tp/x} dμ / φ x → c t^{-ρ}`, which is the transform of `c / Γ(1 + ρ) · d(v^ρ)` (of
+`c δ₀` if `ρ = 0`) by Mathlib's `Real.integral_rpow_mul_exp_neg_mul_Ioi`. The continuity
+theorem, applied along every sequence `x_k → ∞`, gives `U(x v) / φ x → c v^ρ / Γ(1 + ρ)` for
+`v > 0`; take `v = 1`.
+
+Power series: apply the headline to `μ = ∑ a n δ_n` at `s = -log x`. With `h y = ∑ a n e^{-n/y}`
+nondecreasing and `g y = 1/(1 - e^{-1/y}) = y + 1/2 + o(1)`, the hypothesis at `x ↑ 1` concerns
+`h` at `g⁻¹(w)`, and `g⁻¹(w) ≤ w ≤ g⁻¹(λw)` for every `λ > 1` and large `w`; with
+`φ(λw) / φ w → λ^ρ` and `λ ↓ 1` the two normalisations are interchangeable in both directions.
+The mass function is the partial sum `a 0 + ⋯ + a n` on `[n, n + 1)`; passing from the integers
+to all large reals uses `(n + θ)^ρ L(n + θ) / (n^ρ L n) → 1` uniformly in `θ ∈ [0, 1]`, by the
+uniform convergence theorem of §6.1, which is where measurability of `L` enters.
+
+The form at the origin is the same argument at `x ↓ 0` with `φ x = x^ρ L(1/x)`, using slow
+variation of `L` at `∞` through `L(1/(x v)) / L(1/x) → 1`. In the Abelian half the doubling
+bounds `U(2y) ≤ 2^{ρ+1} U y` (if `c > 0`) and `φ(2y) ≤ 2^{ρ+1} φ y` (if `c = 0`) hold for
+`y ≤ x₀` with `x₀` small, and the part of `∫_0^∞ e^{-v} U(x v) dv` with `x v > x₀` is
+`O(e^{-x₀/(2x)})`, since `U y ≤ e^{y} ∫ e^{-p} dμ`. This is `o(φ x)`: if `c > 0` because the
+doubling bound gives `U x ≥ C x^{ρ+1}`; if `c = 0` because measurability gives `L y ≥ y^{-1}`
+for large `y` (the uniform convergence theorem of §6.1 on `[1, 2]` gives `L(λy) ≥ L(y) / 2` for
+`λ ∈ [1, 2]` and `y ≥ y₀`, and iterating over dyadic intervals gives a power lower bound). Without
+measurability the form at the origin fails (see the Checks). In the Tauberian half the limit
+measure is `c / Γ(1 + ρ) · d(v^ρ)`, or `c δ₀` if `ρ = 0`.
+
+Monotone coefficients, say nondecreasing: for `λ > 1` the power-series headline gives
+`(S_{⌊λn⌋} - S_n) / (n^ρ L n) → c (λ^ρ - 1) / Γ(1 + ρ)` for the partial sums `S_n`, using
+`φ(⌊λn⌋) / φ n → λ^ρ` from the uniform convergence theorem of §6.1 (`L` is measurable there), and
+similarly for `S_n - S_{⌊n/λ⌋}`; since `S_{⌊λn⌋} - S_n ≥ (⌊λn⌋ - n) a_n` and
+`S_n - S_{⌊n/λ⌋} ≤ (n - ⌊n/λ⌋) a_n`, the limit points of `n a_n / (n^ρ L n)` lie between
+`c (1 - λ^{-ρ}) / ((1 - 1/λ) Γ(1 + ρ))` and `c (λ^ρ - 1) / ((λ - 1) Γ(1 + ρ))`; let `λ ↓ 1`
+(nonincreasing `a` likewise).
+
+*Needs:* §6.1 (the definition, and the uniform convergence theorem for the power-series theorem,
+monotone coefficients and the form at the origin);
+Tau Ceti's Laplace transform of measures on `ℝ≥0` and its open-half-line representation
+theorem.
+
 **Checks.**
 
 - `U x = x^ρ log x`, `ρ = 1/2`: `x U x / ∫_1^x U` is `1.660, 1.576, 1.550` at `x = 10³, 10⁶, 10⁹`,
@@ -660,14 +784,61 @@ and large `x`.
   variance, and `x² P(|ξ| > x) / L₀ x = 1 / (2 log x) → 0`, in accordance with §6.3 at `p = 0`.
 - Negative control for `ρ ≥ -1` in Karamata's theorem: `U x = x⁻²` on `[1, ∞)` gives
   `x U x / ∫_1^x U → 0`, not `ρ + 1 = -1`.
+- `massFunction` of `δ₀`: `U(-1) = 0` and `U 0 = 1`.
+- Negative control for the convention on `(-∞, 0)`: the variant `μ [0, max x 0]` would give
+  `U(-1) = 1` for `δ₀`.
+- Negative control for right-continuity: the counting measure `∑ δ_n` on `ℕ` has `U 1 = 2`; the
+  variant `μ [0, x)` would give `1`.
+- Integration by parts for the counting measure on `ℕ` at `t = 0.7`: both sides equal
+  `1 / (1 - e^{-0.7}) = 1.98643…`, the right side being
+  `∑_n (n + 1) (e^{-0.7 n} - e^{-0.7 (n + 1)})`.
+- Integration by parts for `δ₁` at `t = 2`: `e^{-2} = 2 ∫_1^∞ e^{-2v} dv = 0.135335…`.
+- Negative control for the continuity points in the continuity theorem: `μ k = δ_{1 + 1/k}` has
+  transforms `e^{-t(1 + 1/k)} → e^{-t}`, the transform of `δ₁`, but `μ k [0, 1] = 0` while
+  `δ₁ [0, 1] = 1`.
+- The same sequence at the uncharged point `v = 2`: both masses are `1`.
+- Karamata with `dμ = p dp`: the transform is `s^{-2}`, so `ρ = 2`, `L = 1`, `c = 1`, and
+  `U x = x² / 2 = x² / Γ(3)`.
+- Negative control for the factor `Γ(1 + ρ)`: for `dμ = p dp` the variant `Γ(ρ) = Γ(2) = 1` would
+  predict `U x ~ x²`, not `x² / 2`.
+- Karamata with a slowly varying factor: `dμ = (1 + log p) dp` on `[1, ∞)` has `U x = x log x`
+  and transform `(e^{-s} + E₁(s)) / s`; its quotient by `s⁻¹ log(1/s)` is `1.0612`, `1.0306`,
+  `1.0204` at `s = 10⁻³, 10⁻⁶, 10⁻⁹`, tending to `c = 1 = c / Γ(2)`.
+- Negative control for the integrability hypothesis: for `dμ = e^p dp` the kernel is not
+  integrable for `s ≤ 1`, the transform takes the junk value `0` there, and the left side holds
+  with `ρ = 0`, `L = 1`, `c = 0`, while `U x = e^x - 1` and `U x / 1 → ∞`.
+- Negative control for dropping the bound on `ρ`: at `ρ = -1`, with `μ = 0`, `L = 1` and `c = 1`,
+  the right side holds because Mathlib's `Γ(0)` is `0`, while the left side, identically `0`, does
+  not tend to `1`.
+- The bound `ρ ≥ 0` is the source's and is not sharp: for `-1 < ρ < 0` both sides hold exactly
+  when `μ = 0` and `c = 0`.
+- Negative control for measurability in the form at the origin: with `n(x)` the number of terms of
+  `x` in a Hamel basis and `L u = 1 / (log u + n(log u))`, `L` is slowly varying (Korevaar,
+  Proposition IV.4.1, p. 185) but `L(u_k) ≤ e^{-2 u_k}` for some `u_k ∈ [k, k + 1]`; for
+  `μ = δ₁`, `ρ = 0`, `c = 0`, the mass side holds (`U x = 0` for `x < 1`) while
+  `e^{-s} / L s ≥ e^{u_k}` at `s = u_k`.
+- Hardy–Littlewood–Karamata with `a n = n`: `∑ n x^n = x / (1 - x)²`, so `ρ = 2`, `c = 1`, and
+  `(0 + 1 + ⋯ + n) / n² = 0.5000005` at `n = 10⁶`, tending to `1 / Γ(3) = 1/2`.
+- Hardy–Littlewood–Karamata with `a n = 1 / (n + 1)`, `ρ = 0`, `L = log`:
+  `∑ x^n / (n + 1) = -log(1 - x) / x`, so `c = 1`, and the harmonic sums satisfy
+  `H_{n+1} / log n = 1.0418`, `1.0279` at `n = 10⁶, 10⁹`, tending to `1`.
+- Negative control for `a n ≥ 0`: `a n = (-1)^n` has `∑ a n x^n = 1 / (1 + x) → 1/2`
+  (`ρ = 0`, `L = 1`, `c = 1/2`), while the partial sums alternate between `1` and `0`.
 
 ### Examples
 
 - `log x`, `log log x` and `exp ((log x)^{1/2})` are slowly varying; `2 + sin x` is not.
+- Renewal functions: if `F` is a law on `[0, ∞)` with `1 - F(x) = x^{-α} L x`, `0 < α < 1`, then
+  the renewal function `U = ∑_n F^{∗n}` satisfies `U x ~ 1 / (Γ(1 - α) Γ(1 + α) (1 - F x))`
+  (Resnick, (7.65), p. 246): Karamata's theorem of §6.2 and the Abelian half of §6.4 give
+  `1 - ∫ e^{-sp} dF ~ Γ(1 - α) (1 - F(1/s))`, and the Tauberian half of §6.4 applies to
+  `∫ e^{-sp} dU = 1 / (1 - ∫ e^{-sp} dF)`.
 
 ### Dependencies
 
-Mathlib's measure theory on `ℝ`.
+Mathlib's measure theory on `ℝ`; for §6.4, Mathlib's Prokhorov theorem, portmanteau theorem and
+Gamma integral, and Tau Ceti's Laplace transform of measures on `ℝ≥0` and its open-half-line
+representation theorem.
 
 ## Layer 7: sums of independent identically distributed variables
 
@@ -866,7 +1037,9 @@ Completion means:
 5. Khintchine's theorem, the Doeblin–Gnedenko criterion, Gaussian and Poisson convergence of
    infinitesimal arrays, and Feller's converse to Lindeberg's theorem (Layer 5).
 6. Regular variation: the power form of the limit, the uniform convergence theorem, Karamata's
-   theorem and the truncated-moment lemma (Layer 6).
+   theorem and the truncated-moment lemma; the mass function of a measure on `[0, ∞)`, the
+   continuity theorem for Laplace transforms, Karamata's Tauberian theorem and the
+   Hardy–Littlewood–Karamata theorem for power series (Layer 6).
 7. Feller's weak laws, stable laws and their indices, stable laws as the limits of normalised
    i.i.d. sums, domains of attraction and their moments (Layer 7).
 8. Self-decomposable laws and infinite divisibility on `ℕ` (Layer 8).
@@ -897,6 +1070,27 @@ Completion means:
   compound Poisson law, convolution powers, the inversion of integrable characteristic functions,
   stable laws in Nolan's parametrisation and the Bernstein-function Lévy–Khintchine formula are in
   Tau Ceti at the pin and are reused in the proofs but are not imported by `Suggested.lean`.
+- The Laplace transform of measures on `ℝ≥0`, the open-half-line Hausdorff–Bernstein–Widder
+  theorem with its uniqueness statement, and the closure of complete monotonicity under pointwise
+  limits are in Tau Ceti at the pin and are consumed by §6.4.
+- [NoncommutativeGeometry](../NoncommutativeGeometry/README.md), N4, proves the logarithmic
+  Hardy–Littlewood/Karamata bridge for positive operators in `L^(1,∞)` (the residue of the zeta
+  function of the singular values against their logarithmic means), and
+  [AnalyticNumberTheoryPartII](../AnalyticNumberTheoryPartII/README.md), §6.12e, proves Weyl
+  counting from the heat trace by its own moment argument. The second is the case `ρ = 1`,
+  constant `L`, of §6.4 for the measure `∑_j δ_{λ_j}`; the first rests on that case for the level
+  sums `∑_{μ_j ≥ e^{-x}} μ_j`, together with a comparison of level sums and partial sums that uses
+  the monotonicity of the singular values. Their statements stay there, and this roadmap owns the
+  general theorem for measures on `[0, ∞)`.
+- Complex and Cesàro Tauberian theorems belong elsewhere: Wiener–Ikehara to
+  [ArithmeticDirichletSeries](../../Completed/ArithmeticDirichletSeries/README.md), Delange's
+  theorem for poles of higher order at an abscissa `a > 0` to
+  [ArithmeticDirichletSeriesPartII](../ArithmeticDirichletSeriesPartII/README.md), Newman's theorem
+  to [TauberianBoundaryConvergence](../TauberianBoundaryConvergence/README.md), and the
+  Hardy–Landau theorem for Cesàro means to
+  [AnalyticNumberTheoryPartIII](../AnalyticNumberTheoryPartIII/README.md), §12.1. §6.4 is the real
+  theorem at the abscissa `0`, with positivity as the only Tauberian condition and regularly
+  varying comparison functions, which none of them states.
 
 ## Exact supplier contracts
 
@@ -918,8 +1112,14 @@ Completion means:
 - The covering-map lifting `IsCoveringMap.existsUnique_continuousMap_lifts`
   (`Mathlib/Topology/Homotopy/Lifting.lean`) and `Complex.isCoveringMap_exp`
   (`Mathlib/Analysis/Complex/CoveringMap.lean`), for the distinguished logarithm.
+- Prokhorov's theorem `isCompact_closure_of_isTightMeasureSet`
+  (`Mathlib/MeasureTheory/Measure/Prokhorov.lean`), the portmanteau statement
+  `ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto`
+  (`Mathlib/MeasureTheory/Measure/Portmanteau.lean`) and the Gamma integral
+  `Real.integral_rpow_mul_exp_neg_mul_Ioi`, for §6.4.
 - Mathlib has no interval inversion, convergence of types, infinite divisibility, Lévy–Khintchine
-  formula, triangular-array limit theory, regular variation or domain of attraction.
+  formula, triangular-array limit theory, regular variation, domain of attraction or Tauberian
+  theorem for Laplace transforms or power series.
 
 ### From Tau Ceti
 
@@ -935,6 +1135,19 @@ Completion means:
   parametrisation and their exponents), and
   `TauCeti/Analysis/CompletelyMonotone/Bernstein/LevyKhintchine/` (the Lévy–Khintchine formula for
   Bernstein functions, the Laplace form on the half-line).
+- For §6.4, imported: `TauCeti.laplaceTransform` (`∫ e^{-tp} dμ` for a measure on `ℝ≥0`), the
+  predicate `TauCeti.RepresentsLaplaceOnIoi` (integrability of the kernel at every `t > 0` and
+  agreement with a function there) with
+  `TauCeti.RepresentsLaplaceOnIoi.isCompletelyMonotoneOnIoi`, the Markov tail bound
+  `TauCeti.measure_compl_closedBall_le_sub_laplaceTransform_div` and the uniqueness
+  `TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq` for finite measures
+  (`TauCeti/Analysis/CompletelyMonotone/Laplace/Representation.lean`); the open-half-line
+  Hausdorff–Bernstein–Widder theorem,
+  `TauCeti.exists_representsLaplaceOnIoi_of_isCompletelyMonotoneOnIoi` and
+  `TauCeti.RepresentsLaplaceOnIoi.unique`
+  (`TauCeti/Analysis/CompletelyMonotone/Bernstein/OpenHalfLine.lean`); and the closure of complete
+  monotonicity on `(0, ∞)` under pointwise limits, `TauCeti.isCompletelyMonotoneOnIoi_of_tendsto`
+  (`TauCeti/Analysis/CompletelyMonotone/Limits.lean`).
 
 ### From other roadmaps
 
@@ -946,7 +1159,7 @@ Completion means:
   laws, used as examples for §7.2 and §8.1.
 - No other roadmap is consumed.
 
-## Beyond this roadmap (a roadmap for a roadmap; do not implement)
+## Beyond this roadmap
 
 - **Multivariate infinite divisibility**: the Lévy–Khintchine formula on `ℝ^d` and operator-stable
   laws.
@@ -956,8 +1169,12 @@ Completion means:
 - **Local limit theorems in domains of attraction** and **rates of convergence** to stable laws.
 - **Partial attraction and the class of all limits of normalised sums of independent
   non-identically distributed variables** beyond self-decomposability (semistable laws).
-- **Bingham–Goldie–Teugels-level regular variation**: de Haan theory, Abelian and Tauberian
-  theorems.
+- **Regular variation beyond Karamata's theorems**: de Haan theory, and Tauberian theorems beyond
+  §6.4: the form for nonincreasing functions (Korevaar, Theorem IV.8.2, p. 194), Stieltjes
+  transforms (Korevaar, Theorem IV.9.1, p. 194), general Mellin-convolution kernels, the ratio
+  and Mercerian theorems (Korevaar, §§IV.10 and IV.13), one-sided Tauberian conditions in place
+  of positivity (`n a_n ≥ -C n^ρ` in Korevaar, Theorem I.7.4, p. 16, and `n a_n ≥ -C φ(n)` in
+  Theorem IV.1.1, p. 178), and Tauberian remainder estimates.
 
 ## Prior formalization
 
@@ -971,6 +1188,11 @@ Completion means:
   and is the starting point for §5.5.
 - CKMA coverage of this roadmap: 06.29 (§1.1), 06.34 necessity (§5.5), 06.35 and 06.38
   (Layers 5 and 7), 06.51 (Layer 3), 06.52 (§7.2).
+- At the later CKMA commit f2c08ab, `CKMA/Analysis/Asymptotics/Expansions/RegularVariation.lean`
+  proves Karamata's Tauberian theorem with no `sorry` for measures on `ℝ` carried by `[0, ∞)`,
+  in the case `c = 1` and without measurability of `L`. Its proof takes a different route from
+  §6.4, Karamata's polynomial method, and needs a one-sided polynomial approximation of an
+  indicator function that the pinned libraries do not state; it is prior art for the headline.
 
 ## References
 
@@ -986,6 +1208,10 @@ Completion means:
 - M. Loève, *Probability Theory I*, 4th ed., Graduate Texts in Mathematics 45, Springer, 1977.
   Section 14 and Chapter VI.
 - S. I. Resnick, *Heavy-Tail Phenomena: Probabilistic and Statistical Modeling*, Springer, 2007.
-  Chapter 2.
+  Chapter 2 and Section 7.3.
 - D. Applebaum, *Lévy Processes and Stochastic Calculus*, 2nd ed., Cambridge Studies in Advanced
   Mathematics 116, Cambridge University Press, 2009. Section 2.5.
+- J. Korevaar, *Tauberian Theory: A Century of Developments*, Grundlehren der mathematischen
+  Wissenschaften 329, Springer, 2004. Sections I.7, I.15, IV.1–IV.2, IV.7–IV.10 and IV.13.
+- P. Flajolet and R. Sedgewick, *Analytic Combinatorics*, Cambridge University Press, 2009.
+  Section VI.11.
