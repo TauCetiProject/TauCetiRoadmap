@@ -42,7 +42,7 @@ invariants and the orbit parametrization of `E(K)/2E(K)`. HyperellipticCurves La
 double-cover model in `ℙ(1, 2, 1)` (its `Model K 1`). SchemeAndStackFoundations §3.6 supplies the
 Jacobian `Pic⁰` of a curve without a rational point, into which the headline isomorphism maps.
 NeronModelsAndSemistableAbelianVarietiesPartII Layers 2 and 4 supply genus-one fibrations and their
-minimal regular Jacobian models. The sibling EllipticSurfacesAndUniruledness roadmap (open PR
+minimal regular Jacobian models. The EllipticSurfacesAndUniruledness roadmap (open PR
 https://github.com/TauCetiProject/TauCetiRoadmap/pull/3789) supplies Weierstrass data on `ℙ¹`, Jacobian
 elliptic surfaces and their invariants, and consumes the j-map of a quartic family and its degree.
 
@@ -100,14 +100,15 @@ Layer 6 computes the minimal Weierstrass data of the Jacobian fibration of a qua
     `c₄`, `c₆` is `E_Φ : Y² = X³ − 27c₄X − 54c₆` ([CFS], Theorem 2.8(iii)); for binary quartics
     `c₄ = 2⁴ I`, `c₆ = 2⁵ J` in [CFS] and `E_Φ ≅ E_{I,J}` by `β_2`.
 11. **Degree of a rational function.** For `f ∈ k(t)` (Mathlib's `RatFunc k`), `deg f` is
-    EllipticSurfacesAndUniruledness' `ratFuncMapDegree f = max (f.num.natDegree) (f.denom.natDegree)`
-    (its Convention 10), which equals `[k(t) : k(f)]` for nonconstant f (Mathlib's
-    `RatFunc.finrank_eq_max_natDegree`) and is the degree of the induced morphism `ℙ¹ → ℙ¹`. A
-    constant has degree 0.
+    `ratFuncMapDegree f = max (f.num.natDegree) (f.denom.natDegree)`, defined by the
+    EllipticSurfacesAndUniruledness roadmap (open PR 3789, its Convention 10), which equals
+    `[k(t) : k(f)]` for nonconstant f (Mathlib's `RatFunc.finrank_eq_max_natDegree`) and is the
+    degree of the induced morphism `ℙ¹ → ℙ¹`. A constant has degree 0.
 12. **Weierstrass data on `ℙ¹`.** Weierstrass data of weight d on `ℙ¹_k` (fundamental line bundle
     `O(d)`), their chart at `s = 1/t` and their minimality are those of EllipticSurfacesAndUniruledness
-    Convention 9 and §3.2 (`HasWeightAtMost`); in characteristic not 2 or 3 they are short,
-    `(A, B)` with `deg A ≤ 4d`, `deg B ≤ 6d`. For a section P of `O(w)`, `v_∞(P) = w − deg P`.
+    (open PR 3789) Convention 9 and §3.2 (`HasWeightAtMost`); in characteristic not 2 or 3 they are
+    short, `(A, B)` with `deg A ≤ 4d`, `deg B ≤ 6d`. For a section P of `O(w)`,
+    `v_∞(P) = w − deg P`.
 
 ## Layer 0: the Jacobian curve and its invariants
 
@@ -758,21 +759,21 @@ For the proof, `N D₀ = N₀ D` in `R[t]`; applying φ gives `φ(N)/φ(D) = φ(
 
 Weierstrass data on `ℙ¹` with fundamental line bundle `O(d)`, the Weierstrass model, the
 correspondence with Jacobian elliptic surfaces, `χ(O_S) = d`, the discriminant count and the bound
-`deg j ≤ 12d` are EllipticSurfacesAndUniruledness §§3.1–3.6. This layer computes those data for the
-Jacobian of a quartic family and identifies the resulting surface with the Jacobian fibration of the
-genus-one fibration of g.
+`deg j ≤ 12d` are EllipticSurfacesAndUniruledness (open PR 3789) §§3.1–3.6. This layer computes
+those data for the Jacobian of a quartic family and identifies the resulting surface with the
+Jacobian fibration of the genus-one fibration of g.
 
 ### 6.1 Minimal Weierstrass data of a short curve over `k(t)`
 
 Let `char k ≠ 2, 3` and E an elliptic curve `Y² = X³ + AX + B` over `k(t)`. There are polynomials
 `A₀, B₀ ∈ k[t]` and `u ∈ k(t)^×` with `(A₀, B₀) = (u⁴A, u⁶B)` such that `(A₀, B₀)`, read with weight
 `d(E) := max(⌈deg A₀/4⌉, ⌈deg B₀/6⌉)`, are minimal Weierstrass data on `ℙ¹` in the sense of
-EllipticSurfacesAndUniruledness Convention 9: for every monic irreducible p, not (`p⁴ ∣ A₀` and
-`p⁶ ∣ B₀`), and at `s = 1/t`, not (`s⁴ ∣ s^{4d}A₀(1/s)` and `s⁶ ∣ s^{6d}B₀(1/s)`). The pair is unique up
-to `(A₀, B₀) ↦ (λ⁴A₀, λ⁶B₀)` with `λ ∈ k^×`, and `d(E)` depends only on the `k(t)`-isomorphism class of
-E. Minimality at p agrees with Mathlib's `WeierstrassCurve.IsMinimal` over the localization of `k[t]`
-at p, and minimality at infinity with `IsMinimal` over the localization of `k[s]` at `(s)` applied to
-the reflected chart.
+EllipticSurfacesAndUniruledness (open PR 3789) Convention 9: for every monic irreducible p, not
+(`p⁴ ∣ A₀` and `p⁶ ∣ B₀`), and at `s = 1/t`, not (`s⁴ ∣ s^{4d}A₀(1/s)` and `s⁶ ∣ s^{6d}B₀(1/s)`).
+The pair is unique up to `(A₀, B₀) ↦ (λ⁴A₀, λ⁶B₀)` with `λ ∈ k^×`, and `d(E)` depends only on the
+`k(t)`-isomorphism class of E. Minimality at p agrees with Mathlib's `WeierstrassCurve.IsMinimal`
+over the localization of `k[t]` at p, and minimality at infinity with `IsMinimal` over the
+localization of `k[s]` at `(s)` applied to the reflected chart.
 
 The procedure is explicit: clear denominators by `u = c` with `c ∈ k[t]` (`(c⁴A, c⁶B)` integral), then
 for each monic irreducible p with `p⁴ ∣ A₀` and `p⁶ ∣ B₀` replace `(A₀, B₀)` by `(A₀/p⁴, B₀/p⁶)`; this
@@ -780,16 +781,17 @@ terminates because `deg(4A₀³ + 27B₀²)` drops by 12 deg p. Then d is the le
 `(A₀, B₀)`, and minimality at infinity holds because a non-minimal chart at infinity would allow the
 weight `d − 1`.
 
-*Needs:* EllipticSurfacesAndUniruledness §3.2 (Weierstrass data on `ℙ¹`, short form, `HasWeightAtMost`)
-and Convention 9 (minimality); Mathlib `WeierstrassCurve.IsMinimal`, `Localization.AtPrime`,
-`Polynomial.reflect`; Tau Ceti `WeierstrassCurve.exists_smul_eq_minimal`; §0.2.
+*Needs:* EllipticSurfacesAndUniruledness (open PR 3789) §3.2 (Weierstrass data on `ℙ¹`, short
+form, `HasWeightAtMost`) and Convention 9 (minimality); Mathlib `WeierstrassCurve.IsMinimal`,
+`Localization.AtPrime`, `Polynomial.reflect`; Tau Ceti `WeierstrassCurve.exists_smul_eq_minimal`;
+§0.2.
 
 ([Mi], Lecture III; [Si], VII.1, Remark 1.1, p. 186.)
 
 **Checks.**
 
 - `(A, B) = (t⁴, t⁶)` minimalizes to `(1, 1)` with `d = 0`; read with weight 2 it would be minimal
-  neither at 0 nor at infinity (EllipticSurfacesAndUniruledness §3.3 Checks).
+  neither at 0 nor at infinity (EllipticSurfacesAndUniruledness, open PR 3789, §3.3 Checks).
 - `(A, B) = (1, 1)` read with weight 1 is not minimal at infinity: `s⁴ ∣ s⁴` and `s⁶ ∣ s⁶`.
 - `(A, B) = (−81t, −729t)` has `d = 1` and is minimal at 0 (`v(A) = 1`) and at infinity
   (`v_∞(A) = 3 < 4`).
@@ -811,7 +813,7 @@ minimalization only lowers the weight. Invariance follows from §0.2 (isomorphic
 have the same minimal data up to `λ ∈ k^×`). The last item is the definition of the order at infinity
 for a section of `O(12d)`.
 
-*Needs:* §§0.2, 1.2, 5.1, 5.2, 6.1; EllipticSurfacesAndUniruledness §3.2.
+*Needs:* §§0.2, 1.2, 5.1, 5.2, 6.1; EllipticSurfacesAndUniruledness (open PR 3789) §3.2.
 
 **Checks.**
 
@@ -829,19 +831,21 @@ For g over `k[t]` with `Δ(g) ≠ 0`, `k` algebraically closed of characteristic
 genus-one fibration, NeronModelsAndSemistableAbelianVarietiesPartII §§2.1, 4.17). Then:
 
 - The Jacobian fibration of `X_g` (NeronModelsAndSemistableAbelianVarietiesPartII §4.17) is the
-  Jacobian elliptic surface attached by EllipticSurfacesAndUniruledness §3.3 to the minimal data of
-  §6.2, because its generic fibre is `jacobian C_η ≅ E_{I(t),J(t)}` (§5.2).
+  Jacobian elliptic surface attached by EllipticSurfacesAndUniruledness (open PR 3789) §3.3 to the
+  minimal data of §6.2, because its generic fibre is `jacobian C_η ≅ E_{I(t),J(t)}` (§5.2).
 - Its fundamental line bundle has degree `d(g)`, so `χ(O_{X_g}) = d(g)`
-  (EllipticSurfacesAndUniruledness §§3.4, 3.7).
-- The functional j-invariant of `X_g` (EllipticSurfacesAndUniruledness Convention 10) is `j_g` of
+  (EllipticSurfacesAndUniruledness, open PR 3789, §§3.4, 3.7).
+- The functional j-invariant of `X_g` (EllipticSurfacesAndUniruledness, open PR 3789,
+  Convention 10) is `j_g` of
   §5.2, and its degree `ratFuncMapDegree j_g` is computed by §5.4 and certified by §§5.5–5.6.
 
 For the proof, the functional j-invariant is by definition that of the Jacobian of the generic fibre;
 §2.5 over `k(t)` identifies it with `E_{I(t),J(t)}`, and §0.1 computes its j. The minimal data of
-§6.1 represent the same curve over `k(t)`, so EllipticSurfacesAndUniruledness §3.3 applies.
+§6.1 represent the same curve over `k(t)`, so EllipticSurfacesAndUniruledness (open PR 3789)
+§3.3 applies.
 
 *Needs:* §§2.5, 5.2, 5.4–5.6, 6.1, 6.2; NeronModelsAndSemistableAbelianVarietiesPartII §§2.1, 4.17;
-EllipticSurfacesAndUniruledness Convention 10 and §§3.3, 3.4, 3.7.
+EllipticSurfacesAndUniruledness (open PR 3789) Convention 10 and §§3.3, 3.4, 3.7.
 
 ([Mi], Lectures II–III; [AKM].)
 
@@ -895,9 +899,11 @@ Not owned here, with owners:
 - Weierstrass data on curves of every weight, the Weierstrass model, Jacobian elliptic surfaces,
   `p_g`, `q`, `χ(O_S) = d`, the discriminant count `Σ e(F_p) = 12d`, the functional j-invariant with
   `deg j ≤ 12χ`, and uniruledness: EllipticSurfacesAndUniruledness (open PR
-  https://github.com/TauCetiProject/TauCetiRoadmap/pull/3789). That roadmap consumes `j_g` and
-  `ratFuncMapDegree j_g` from §§5.2–5.6 and §6.3 here.
-- Genus-one models of degree 5 and higher and their invariants are outside this roadmap.
+  https://github.com/TauCetiProject/TauCetiRoadmap/pull/3789). - Genus-one models of degree 5 and higher and their invariants are outside this roadmap.
+
+Downstream consumers: the EllipticSurfacesAndUniruledness roadmap (open PR 3789), §4.1 and its
+supplier contract, consumes §0.1 (the j-invariant of `E_{I,J}`), §2.5 (Weil's theorem), §§5.2–5.6
+(`j_g` and `ratFuncMapDegree j_g`) and §6.3 (the Jacobian fibration of a quartic family).
 
 ## Exact supplier contracts
 

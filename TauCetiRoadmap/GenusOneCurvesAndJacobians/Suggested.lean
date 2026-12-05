@@ -19,8 +19,8 @@ this file imports only individual library modules. The Jacobian `Pic⁰` of a cu
 rational point (SchemeAndStackFoundations §3.6), the curve `C_g` as a scheme (HyperellipticCurves
 Layer 0) and the Weierstrass surface over `ℙ¹` are not in the pinned libraries, so Weil's theorem
 appears here only through its explicit content: the covering map lands on `E_{I,J}` and is the
-doubling map on the linear-factor form. `ratFuncMapDegree` and `HasWeightAtMost` mirror the
-declarations of the sibling EllipticSurfacesAndUniruledness roadmap.
+doubling map on the linear-factor form. `ratFuncMapDegree`, `HasWeightAtMost` and `IsMinimalShortData` are local copies of
+definitions owned by the EllipticSurfacesAndUniruledness roadmap (open PR 3789).
 -/
 
 noncomputable section
@@ -150,8 +150,9 @@ theorem coveringX_linearFactorForm_eq_double {K : Type*} [Field K] (h2 : (2 : K)
 
 /-! ## Layer 5: degrees of j-maps -/
 
-/-- The degree of a rational function as a map `ℙ¹ → ℙ¹` (README convention 11). This mirrors
-EllipticSurfacesAndUniruledness' `ratFuncMapDegree` (its Convention 10). -/
+/-- The degree of a rational function as a map `ℙ¹ → ℙ¹` (README convention 11). Local copy of
+`ratFuncMapDegree`, owned by the EllipticSurfacesAndUniruledness roadmap (open PR 3789, its
+Convention 10). -/
 def ratFuncMapDegree {k : Type*} [Field k] (f : RatFunc k) : ℕ :=
   max f.num.natDegree f.denom.natDegree
 
@@ -195,15 +196,16 @@ theorem ratFuncMapDegree_map_le {R k : Type*} [CommRing R] [IsDomain R] [Field k
 
 /-! ## Layer 6: the Jacobian fibration of a quartic family -/
 
-/-- A Weierstrass equation over `k[t]` has weight at most `d` when `deg aᵢ ≤ i·d`. This mirrors
-EllipticSurfacesAndUniruledness' `HasWeightAtMost` (its §3.2). -/
+/-- A Weierstrass equation over `k[t]` has weight at most `d` when `deg aᵢ ≤ i·d`. Local copy of
+`HasWeightAtMost`, owned by the EllipticSurfacesAndUniruledness roadmap (open PR 3789, its §3.2). -/
 def HasWeightAtMost {k : Type*} [Field k] (W : WeierstrassCurve k[X]) (d : ℕ) : Prop :=
   W.a₁.natDegree ≤ d ∧ W.a₂.natDegree ≤ 2 * d ∧ W.a₃.natDegree ≤ 3 * d ∧
     W.a₄.natDegree ≤ 4 * d ∧ W.a₆.natDegree ≤ 6 * d
 
-/-- Minimality of short Weierstrass data `(A, B)` of weight `d` on `ℙ¹` (EllipticSurfacesAndUniruledness
-Convention 9): nonzero discriminant, not both `p⁴ ∣ A` and `p⁶ ∣ B` at any monic irreducible `p`, and
-the same for the chart at infinity `(s^{4d}A(1/s), s^{6d}B(1/s))` at `s`. -/
+/-- Minimality of short Weierstrass data `(A, B)` of weight `d` on `ℙ¹` (local copy of the
+definition owned by the EllipticSurfacesAndUniruledness roadmap, open PR 3789, Convention 9):
+nonzero discriminant, not both `p⁴ ∣ A` and `p⁶ ∣ B` at any monic irreducible `p`, and the same
+for the chart at infinity `(s^{4d}A(1/s), s^{6d}B(1/s))` at `s`. -/
 structure IsMinimalShortData {k : Type*} [Field k] (A B : k[X]) (d : ℕ) : Prop where
   natDegree_A_le : A.natDegree ≤ 4 * d
   natDegree_B_le : B.natDegree ≤ 6 * d
