@@ -8937,7 +8937,7 @@ is diffeomorphic, by a diffeomorphism that is the identity on `∂₋C`, to `∂
 finitely many `1`-handles attached along `∂₋C × {1}` (Layer 1.3), or to `D³` with finitely many
 `1`-handles attached when `∂₋C` is empty, and such that `C` is connected. Its **positive boundary**
 `∂₊C = ∂C ∖ ∂₋C` is then a connected closed surface (Casson–Gordon, *Reducing Heegaard
-splittings*, Section 1; Scharlemann, §2.2). A **handlebody** is a compression body with
+splittings*; Scharlemann, §2.2). A **handlebody** is a compression body with
 `∂₋C = ∅`; the **trivial** compression body is `F × [0, 1]` with `∂₋ = F × {0}` for a connected
 closed `F`. The genus of `C` is the genus of `∂₊C` (Layer 1.7). Prove:
 
@@ -8977,8 +8977,8 @@ splitting of 9.1. Prove:
 7. **Stabilization** (Scharlemann, §3.1): for an arc `α ⊂ C₂` meeting `S` in its endpoints and
    cobounding with an arc of `S` an embedded disc `D` (`D ∩ S` that arc), moving a closed tube of
    `α` from `C₂` to `C₁` gives a Heegaard surface `S'` of genus `g(S) + 1` for the same partition;
-   the result does not depend on `α` up to isotopy (Scharlemann, §3.1: any two such arcs are
-   isotopic through such arcs, by isotopy extension, Layer 3.3), so the **stabilization** of `S`
+   the result does not depend on `α` up to isotopy (stated in Scharlemann, §3.1; route: any two such
+   arcs are isotopic through such arcs, by isotopy extension, Layer 3.3), so the **stabilization** of `S`
    is defined up to isotopy. The cocore `D₁` of
    the new `1`-handle of `C₁` and the disc `D₂ = D ∩ C₂'` are meridian discs with
    `|∂D₁ ∩ ∂D₂| = 1`, transverse, and conversely a Heegaard surface with such a pair is a
@@ -11609,7 +11609,8 @@ unit disc, where the gauge is the norm.
   Scharlemann also, for Layers 9.1.1–9.1.3: §2.2 (compression bodies and splittings with
   boundary), §3.1 and Lemma 3.1 (stabilization), Propositions 3.3 and 3.6, Theorem 7.1 with its
   proof (Lei's argument). A. Casson, C. McA. Gordon, *Reducing Heegaard splittings*, Topology Appl.
-  27 (1987), 275–283: Section 1 and Lemma 1.1. F. Lei, *On stability of Heegaard splittings*, Math.
+  27 (1987), 275–283: Lemma 1.1 (cited by that number in T. Kobayashi, *Heegaard splittings of
+  exteriors of two bridge knots*, Geom. Topol. 5 (2001), 609–650, proof of Lemma 4.6). F. Lei, *On stability of Heegaard splittings*, Math.
   Proc. Cambridge Philos. Soc. 129 (2000), 55–57: its theorem, that any two Heegaard splittings
   of a compact `3`-manifold have a common stabilization (Scharlemann's Theorem 7.1), and its
   proof. M. Scharlemann, A. Thompson, *Heegaard
