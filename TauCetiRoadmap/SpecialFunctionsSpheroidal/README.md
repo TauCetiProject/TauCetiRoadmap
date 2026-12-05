@@ -227,8 +227,8 @@ concentration n c                     : ℕ → ℝ → ℝ                    �
   symmetric in `(ξ, η)` and invariant under `(ξ, η) ↦ (−ξ, −η)`, hence an entire function of
   `ξη = z/c` and `ξ² + η² = 1 + (x² + y² + z²)/c²`, and `ρ^m cos mφ = Re (x + iy)^m`. In the oblate
   case the regular radial factor is `(ξ² + 1)^{m/2} g(iξ)` (real for `n − m` even, `i` times real
-  for `n − m` odd), and the product is real analytic on `ℝ³` by the same argument with
-  `ξ² − η² ↦ −ξ² − η²`.
+  for `n − m` odd), and the product is real analytic on `ℝ³` by the same argument with the
+  invariants `iξ · η = iz/c` and `η² − ξ² = 1 − (x² + y² + z²)/c²`.
 
 **Checks.**
 - At `(c, κ, m, n) = (2, 0.8, 1, 2)` (so `γ² = 2.56`),
@@ -317,8 +317,9 @@ is no cycle.
 
 ### 2.3 Other forms and special cases
 
-- **Liouville and `ζ = γz` forms** (DLMF 30.2.2–30.2.4): the substitutions `w = (1 − z²)^{−1/2} u`
-  and `ζ = γz` turn 30.2.1 into 30.2.2–30.2.3 and 30.2.4, by direct computation.
+- **Liouville and `ζ = γz` forms** (DLMF 30.2.2–30.2.4): the substitutions `z = cos t`,
+  `w = (1 − z²)^{−1/4} u` and `ζ = γz` turn 30.2.1 into 30.2.2–30.2.3 and 30.2.4, by direct
+  computation.
 - **Legendre's equation** (DLMF §30.2(iii), first case; Falloon–Abbott–Wang (2), p. 5479): at
   `γ = 0`, 30.2.1 is the associated Legendre equation of SpecialFunctionsLegendre 1.3.
 - **Mathieu's equation** (DLMF §30.2(iii), second case; Kristensson §8.6.3, p. 161, with
@@ -740,7 +741,7 @@ implicit root theorem.
 - Negative control: without the factor `(−1)^m`, the formula gives `A^{−1}_2 < 0` at
   `(m, n, γ²) = (1, 2, 5)`, against the positive sum.
 
-*Needs:* SpecialFunctionsLegendre 4.5.
+*Needs:* SpecialFunctionsLegendre 4.5; 2.1, 3.3 and 4.4.
 
 ### Dependencies
 
@@ -824,10 +825,11 @@ Weierstrass approximation theorem.
   off `[−1, 1]` (for `j = 1`) and for `|z| > 1` (every `j`) they solve 30.2.1 with `μ = m` and
   `λ = λ^m_n(γ²)` (`radialS_spec`). Route: `a^{−m}_{n,k}` decays like `(γ²/16)^k/(k!)²` up to
   powers of `k` (4.4 with 30.8.6), `ψ^{(1)}_N(γz) = O((γ|z|/2)^N/N!)·e^{|Im γz|}` and
-  `ψ^{(j)}_N(γz) = O((2N)!/(N! (γ|z|)^{N+1}))`-type for `j = 2, 3, 4` (SpecialFunctionsBessel 3.2,
-  10.49 finite sums), which gives the regions; the equation follows termwise from the recurrence
-  30.8.4 and the recurrences and derivative formulas of the spherical Bessel functions
-  (SpecialFunctionsBessel 3.2, 10.51), as in the derivation of 30.8.4 from the Ferrers recurrences.
+  `ψ^{(j)}_N(γz) = O((2N)!/(2^N N! (γ|z|)^{N+1}))`-type for `j = 2, 3, 4`
+  (SpecialFunctionsBessel 3.2, 10.49 finite sums), which gives the regions; the equation follows
+  termwise from the recurrence 30.8.4 and the recurrences and derivative formulas of the spherical
+  Bessel functions (SpecialFunctionsBessel 3.2, 10.51), as in the derivation of 30.8.4 from the
+  Ferrers recurrences.
 - **Connection formulas** (DLMF 30.11.5): `S^{m(3)} = S^{m(1)} + i S^{m(2)}` and
   `S^{m(4)} = S^{m(1)} − i S^{m(2)}`, termwise from 10.47.10.
 
@@ -867,7 +869,7 @@ Weierstrass approximation theorem.
   at `(1, 2, 4, 2)` and `0.13211 97126 53438` at `(1, 1, 9, 2)`, against `S = 0.30316…`,
   `−0.13211…`.
 
-*Needs:* SpecialFunctionsBessel 3.2; AsymptoticExpansions §10.3.
+*Needs:* SpecialFunctionsBessel 3.2; AsymptoticExpansions §10.3; 2.1, 4.4 and 6.3.
 
 ### 6.3 The Wronskian
 
@@ -955,7 +957,7 @@ A^{−m}_n(γ²) S^{m(1)}_n(z, γ) = ½ i^{m+n} γ^m ((n − m)!/(n + m)!) z^m (
 - Negative control: at `γ = 0` the formula has `γ^{−m}`, junk for `m ≥ 1`, while `κ^m_n(0) = 0`
   for `n > m`; the headline assumes `γ > 0`.
 
-*Needs:* AsymptoticExpansions §10.3.
+*Needs:* AsymptoticExpansions §10.3; 5.2, 6.2 and 6.5.
 
 ### Dependencies
 
@@ -1009,7 +1011,7 @@ Layers 3–5; SpecialFunctionsBessel 3.1, 3.2, 5.4; AsymptoticExpansions §10.3.
 - Negative control: `μ_n(c) = c|κ⁰_n|²/(2π)` uses the modulus; `c (κ⁰_1)²/(2π)` is negative,
   since `κ⁰_1` is purely imaginary.
 
-*Needs:* no supplier section; Mathlib's Fourier transform.
+*Needs:* 3.3, 4.2 and 5.2; no supplier section; Mathlib's Fourier transform.
 
 ### 7.2 Trace and Hilbert–Schmidt norm
 
@@ -1028,7 +1030,8 @@ Layers 3–5; SpecialFunctionsBessel 3.1, 3.2, 5.4; AsymptoticExpansions §10.3.
 - Negative control: `∑ μ_n` is the trace `∫₋₁¹ (c/π) dx = 2c/π`, not the area `c/π` of a single
   band `[0, c]`.
 
-*Needs:* no supplier section; Mathlib's `HilbertBasis.hasSum_inner_mul_inner` (Parseval).
+*Needs:* 4.3 and 5.2; no supplier section; Mathlib's `HilbertBasis.hasSum_inner_mul_inner`
+(Parseval).
 
 ### 7.3 Double orthogonality and the band-limited extension
 
