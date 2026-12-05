@@ -517,7 +517,10 @@ Prove also:
   `q ∈ Q(R)`, after base change to `R`. In particular `Φ` respects weights when `Q = 𝔾_m`.
 - a smooth unipotent `U` with `Lie U` abelian of dimension `d` has `H^*(U, k) ≅ Λ^*(k^d)`.
 
-This item depends only on 3.1 and 3.2 and the suppliers below, not on Layer 2.
+This item depends only on 3.1 and 3.2 and the suppliers below, not on Layer 2. `Suggested.lean`
+states the isomorphism as `nonempty_rationalCohomology_addEquiv_of_smoothUnipotent` (its target
+only), with `Hⁿ(U, M)` modelled as `Ext` from the trivial comodule in `TauCeti.ComoduleCat` and
+`Hⁿ(Lie U, M)` as `Ext` over the enveloping algebra.
 
 *Needs:* 3.1, 3.2; ReductiveGroups Layer 5P (`exp`, `log`) and Layer 5; RationalHomotopyModels
 4.2; Tau Ceti `TauCeti.SmoothUnipotentCommHopfAlgCat`.
@@ -832,7 +835,10 @@ From FormalConnectionsOpers F3.1 consume the congruence subgroups `K_N`, their n
 
 - `Lie(J_N G) ≅ 𝔤[t]/t^N` as Lie algebras, naturally in `G`, and compatibly with truncation; more
   generally `Lie(Res_{B/k} G_B) ≅ B ⊗ 𝔤` for a finite free `k`-algebra `B`, computed on
-  dual-number points through `WeilRestriction.pointsMulEquiv`.
+  dual-number points through `WeilRestriction.pointsMulEquiv`. This is the finite-level analogue
+  of FormalConnectionsOpers F3.1's `Lie(LG) = 𝔤((t))`, computed by the same dual-number method;
+  `jetHopfAlgebra k O(G) N` is identified with the Weil restriction along `k → k[t]/(t^N)` of the
+  base change of `O(G)`, the model `Suggested.lean` uses.
 - constant loops split evaluation at `0` (`constantPositiveLoop`, `positiveLoopEvalZero`), so
   `J_N G = G ⋉ (K₁/K_N)` and `L⁺G = G ⋉ K₁` as group schemes. `K₁/K_N` has Lie algebra
   `t𝔤[t]/t^N`; it is smooth and connected, being isomorphic as a scheme to the affine space
@@ -868,12 +874,20 @@ with `𝔩 = Lie L` for a Levi complement `L` of `G` (3.4 with 5.1); for `G` red
 For `M` pulled back from `G` along evaluation at `0` and `G` reductive, combine with 2.6:
 `Hⁿ(J_N G, M) ≅ (Hⁿ(K₁/K_N, k) ⊗ M)^G`.
 
+Prove that for `G ≠ 1` connected semisimple and `N ≥ 2` the jet group has nonzero higher
+cohomology: `H^d(J_N G, k) ≅ k` in the top degree `d = (N − 1) dim 𝔤`. Route: by the above,
+`H^d(J_N G, k) ≅ H^d(𝔫, k)^G` with `𝔫 = t𝔤[t]/t^N`. The Lie algebra `𝔫` is nilpotent, so
+`tr(ad x) = 0` for every `x ∈ 𝔫`, and therefore the differential `C^{d−1}(𝔫, k) → C^d(𝔫, k)`
+vanishes; hence `H^d(𝔫, k) = (Λ^d 𝔫)^*` is one-dimensional. The constant `𝔤` acts on it by
+`−tr(ad z|_𝔫)`, which is `0` because `𝔤` is perfect, so `G` (connected) acts trivially (3.2).
+`Suggested.lean` states the case `G = SL₂` as `exists_nontrivial_rationalCohomology_jetSL₂`.
+
 **Checks.**
 
 - `N = 1`: `J₁G = G` and the statement is 3.4.
 - `N = 2`, `G` reductive: `𝔤[t]/t² = 𝔤 ⋉ t𝔤` with `t𝔤` abelian, so `H^*(J₂G, k) = (Λ^*𝔤^*)^𝔤`,
   which for `G = SL₂` is `k ⊕ k[−3]`, the degree-three class `ω(tx, ty, tz) = κ([x, y], z)` of
-  weight `3`.
+  weight `3`; this is the top-degree class, `d = 3`.
 
 ### 5.3 Cohomology of the arc group
 
@@ -1023,8 +1037,9 @@ not addressed: Hochschild's comparison and the linear reductivity of `G` are una
 Not in scope: cohomology of group schemes over a general base ring beyond Layer 1's colimit and
 functoriality statements; positive-characteristic computations (Frobenius kernels, Kempf
 vanishing, `H^*(G_r, k)`); comparison with continuous or abstract group cohomology of `G(k)`;
-the truncated-current computations of Fishel–Grojnowski–Teleman (cited as a reference for the
-structure of `H^*(𝔤[t]/t^N)`, not a target).
+the computation of `H^*(𝔤[t]/t^N, k)` as an exterior algebra, the strong Macdonald theorem of
+Fishel, Grojnowski and Teleman (2008, Theorem A); Layer 5 uses only the top degree (5.2) and the
+colimit over `N` (5.3).
 
 ## Exact supplier contracts
 
@@ -1040,7 +1055,11 @@ structure of `H^*(𝔤[t]/t^N)`, not a target).
   (`Mathlib/Algebra/Homology/DerivedCategory/Ext/Basic.lean`), with its `HasExt` instance on
   `ModuleCat` (`Mathlib/Algebra/Category/ModuleCat/Ext/HasExt.lean`) and its `k`-module structure
   through `ModuleCat.linearOverField`: the trivial-coefficient Lie algebra cohomology of
-  `Suggested.lean`.
+  `Suggested.lean`; `CategoryTheory.HasExt.standard`, through which `Suggested.lean` takes `Ext` in
+  the category of comodules for rational cohomology.
+- `AdjoinRoot.powerBasis'`, `PowerBasis.finite`, `Algebra.FinitePresentation.of_finiteType` and the
+  base-change instance `Algebra.FinitePresentation.baseChange`: the truncated polynomial ring
+  `k[t]/(t^N)` and the jet group `J_N SL₂` of `Suggested.lean`.
 - `LieModule.Cohomology.d₁₂`, `twoCocycle` (`Mathlib/Algebra/Lie/Cochain.lean`): low-degree
   cochains, agreeing with Tau Ceti's complex in degrees `≤ 2`.
 - `AlternatingMap.curryLeft` (`Mathlib/LinearAlgebra/Alternating/Curry.lean`): the interior
@@ -1053,7 +1072,9 @@ structure of `H^*(𝔤[t]/t^N)`, not a target).
 - `TauCeti.Comodule`, `TauCeti.ComoduleCat` and its `Abelian` instance
   (`Algebra/Coalgebra/Comodule/Basic`, `Cat`, `Abelian`); `TauCeti.Comodule.fixedSubcomodule`,
   `Hom.fixedMap` (`Fixed`); `Comodule.cofree`, `cofreeEquiv` (`Cofree`); `Comodule.induced`,
-  `inducedEquiv`, `inducedMap` (`Induced`); `Corestrict`; `iUnion_finiteSubcomodules_eq_univ`.
+  `inducedEquiv`, `inducedMap` (`Induced`); `Corestrict`, `TauCeti.ComoduleCat.corestrict`
+  (`Corestrict`); `iUnion_finiteSubcomodules_eq_univ`; `TauCeti.Comodule.trivial` (`Trivial`) and
+  `TauCeti.ComoduleCat.of`: the trivial comodule `k`.
 - `TauCeti.Comodule.differential` (`Algebra/AlgebraicGroup/Representation/Differential`), with
   `differential_eq_zero_of_coact_eq_tmul_one` and `Hom.map_differential`; the tangent Lie algebra
   `Derivation k H (TauCeti.Bialgebra.CounitAlgebra k H k)` with
@@ -1062,7 +1083,7 @@ structure of `H^*(𝔤[t]/t^N)`, not a target).
   `TauCeti.smoothUnipotentCommHopfAlgProperty`, `TauCeti.SmoothUnipotentCommHopfAlgCat`.
 - `CommHopfAlgCat.exists_finiteType_injective_range_contains`
   (`Algebra/AlgebraicGroup/CommHopfAlgCat/FiniteType`).
-- `TauCeti.SpecialLinear.coordinateHopfAlgebra`,
+- `TauCeti.SpecialLinear.coordinateHopfAlgebra`, `TauCeti.SpecialLinear.finiteTypeCoordinateHopfAlgebra`,
   `TauCeti.ProjectiveGeneralLinear.coordinateHopfAlgebra`.
 - `TauCeti.GrpObj.Action.coordinateHopfAlgebra`, `coordinateAlgEquiv`, `coordinateInl`,
   `coordinateInr`, `pointMulEquiv_mapDomain_coordinateInl`, `pointMulEquiv_mapDomain_coordinateInr`
@@ -1074,7 +1095,7 @@ structure of `H^*(𝔤[t]/t^N)`, not a target).
   `LieModule.Cohomology.exists_d₁₂_eq`, `LieDerivation.IsKilling.exists_eq_inner`
   (`Algebra/Lie/Whitehead`); `TauCeti.CurrentAlgebra` (`Algebra/Lie/Current/Basic`).
 
-### From Tau Ceti `main` (past the pinned revision)
+### From Tau Ceti (later than the pinned revision)
 
 - `TauCeti.Comodule.Cohomology.cochainComplex`, `cohomology`, `cohomologyZeroIso`,
   `cochainsMap`, `cochainComplexFunctor`, `cohomologyFunctor`, `δ`, `δ_zero_apply`
@@ -1147,17 +1168,15 @@ transition maps, coordinate algebra the union of finitely generated Hopf subalge
 
 - E. Cline, B. Parshall and L. Scott, *Induced modules and affine quotients*, Math. Ann. 230
   (1977), 1–14.
-- B. Feigin, *On the cohomology of the Lie algebra of vector fields and of the current algebra*,
-  Selecta Math. Soviet. 7 (1988), 49–62.
 - J. Fishel, I. Grojnowski and C. Teleman, *The strong Macdonald conjecture and Hodge theory on
-  the loop Grassmannian*, Ann. of Math. 168 (2008), 175–220.
+  the loop Grassmannian*, Ann. of Math. 168 (2008), 175–220 (arXiv:math/0411355); Theorem A
+  (§1): the cohomology of `𝔤[z]/z^n`.
 - H. Garland and J. Lepowsky, *Lie algebra homology and the Macdonald–Kac formulas*, Invent. Math.
   34 (1976), 37–76.
 - G. Hochschild, *Cohomology of algebraic linear groups*, Illinois J. Math. 5 (1961), 492–519.
 - G. Hochschild and J.-P. Serre, *Cohomology of Lie algebras*, Ann. of Math. 57 (1953), 591–603.
 - J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., AMS (2003), Part I, Chapters
   4–6.
-- V. Kac, *Infinite-Dimensional Lie Algebras*, 3rd ed., Cambridge (1990).
 - B. Kostant, *Lie algebra cohomology and the generalized Borel–Weil theorem*, Ann. of Math. 74
   (1961), 329–387.
 - S. Kumar, *Kac–Moody Groups, their Flag Varieties and Representation Theory*, Birkhäuser
