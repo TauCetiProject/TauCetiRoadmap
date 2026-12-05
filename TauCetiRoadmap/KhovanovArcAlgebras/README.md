@@ -33,6 +33,13 @@ characteristic other than `2` the homology classes sit at `(n, q) = (0,0), (0,�
 For the arc algebras it proves that Hochschild homology in internal degree `0` is `R^{catalan n}`
 in Hochschild degree `0`, that it vanishes in every odd internal degree, and that the
 internal-degree `−2` complex has Euler characteristic zero, with an explicit computation for `H²`.
+It proves Keller's weight-vanishing theorem: a finite-dimensional nonpositively graded algebra over
+a field, with separable degree-zero part and finite global dimension, has Hochschild homology only
+in bidegree `(0, 0)`. So `HH_•(K_Λ) = R^Λ` in bidegree `(0, 0)` over every commutative ring, and,
+since the relative normalized chains of the corner `Hⁿ = eK_Λe` form a subcomplex of those of
+`K_Λ`, `HH_{m,−m}(Hⁿ) = 0` for every `m ≥ 1`: on the diagonal `δ = 0`, every cycle of positive
+Hochschild degree is zero, although `Hⁿ` has infinite global dimension and homology off the
+diagonal.
 
 Finally, it compares the arc algebra with foams. In the gl(2) foam disk category of the Foams
 roadmap, consider the vertex-free webs `z_a` drawn by the crossingless matchings `a` on an
@@ -59,7 +66,8 @@ from an arbitrary commutative Frobenius algebra and proves its basic structure a
 Layer 3 builds the Brundan–Stroppel algebras, their cellular bases and their quasi-hereditary
 structure. Layer 4 adds the geometric bimodules of Brundan–Stroppel, the double centralizer
 property and Koszulity. Layer 5 is Khovanov's tangle bimodules and tangle invariant. Layer 6 is
-bigraded Hochschild homology with the computations above. Layer 7 is the comparison with foams.
+bigraded Hochschild homology with the computations above, the weight-vanishing theorem and its
+consequence for corners. Layer 7 is the comparison with foams.
 
 ## Conventions
 
@@ -868,6 +876,105 @@ is not a target here; it is AnnularKhovanovHomology Layer 7.
   `x_{ab} ⊗ x_{ba} + x_{ba} ⊗ x_{ab}` is homologous to `e_a ⊗ (X^a_1 + X^a_2)`, since
   `b(e_a ⊗ x_{ab} ⊗ x_{ba}) = x_{ab} ⊗ x_{ba} + x_{ba} ⊗ x_{ab} − e_a ⊗ (X^a_1 + X^a_2)`.
 
+### 6.5 Finite global dimension, the weight-vanishing theorem and corners
+
+**Weight vanishing.** Let `k` be a field and `A` a finite-dimensional nonpositively graded
+`k`-algebra whose degree-zero part `A₀` is separable over `k`, with
+`TauCeti.globalDimension A < ⊤`. Prove that the inclusion `A₀ → A` induces an isomorphism
+`HH_•(A₀) → HH_•(A)` of bigraded vector spaces (§6.1). Consequently `HH_{n,q}(A) = 0` for
+`(n, q) ≠ (0, 0)`, and `HH_{0,0}(A) = HH_0(A₀) = A₀/[A₀, A₀]`. In the setting of §6.2,
+`A₀ = ⨁_{i ∈ I} k e_i`, this reads `HH_{•,•}(A) = k^I` in bidegree `(0, 0)`, and the relative
+normalized complex `C̄` is acyclic in every internal degree `q < 0`. The ungraded form over an
+algebraically closed field, on Tau Ceti's `TauCeti.normalizedHochschildChains.chainComplex`, is
+`subsingleton_homology_normalizedHochschildChains_of_globalDimension_lt_top`.
+
+Source: Keller, *Invariance and localization for cyclic homology of DG algebras*, §2.5,
+Proposition. For a finite-dimensional algebra `A` of finite global dimension with
+`A/r ≅ k × ⋯ × k`, `r` the Jacobson radical, and a subalgebra `E` with `A = E ⊕ r`, the inclusion
+`E → A` is an isomorphism of mixed complexes in the mixed derived category, hence on Hochschild and
+cyclic homology. Special cases are due to Cibils (path algebras of quivers without oriented
+cycles), to Igusa (*Notes on the no loops conjecture*, Corollary 5.7, characteristic `0`, from
+Goodwillie's theorem) and, for `HH_0`, to Lenzing. Route:
+
+- **reduction to Keller's hypotheses**: `A_{<0}` is a nilpotent ideal with semisimple quotient
+  `A₀`, so it is the radical and `E = A₀` is a complement. Extend scalars to an algebraic closure
+  `k̄`: the Hochschild complex and its internal grading commute with field extension, `A₀ ⊗ k̄` is
+  semisimple because `A₀` is separable, and the global dimension stays finite (it is the projective
+  dimension of `A/r`, computed by a minimal projective resolution, which extends). Then replace
+  `A ⊗ k̄` by its basic algebra `fAf`, for a full idempotent `f` of degree `0` taking one primitive
+  idempotent of `A₀ ⊗ k̄` from each isotypic block: Hochschild homology is Morita invariant (Loday,
+  §1.2), and the Morita equivalence given by the degree-zero idempotent `f` preserves the internal
+  degree;
+- **Keller's argument**: let `X = ⨁ S_i` be the sum of the simple modules and `Y = ⨁ P_i^*` the sum
+  of the duals of their projective covers. Finite global dimension makes `X` perfect,
+  `X ⊗^L_A Y ≅ E`, and in `K₀` of perfect `A`-bimodules, which is `Hom(K₀(A), K₀(A))` because
+  `A^{op} ⊗ A` again has finite global dimension, the classes of `A` and `Y ⊗_E X` agree, both
+  acting as the identity. A perfect bimodule induces a map on Hochschild homology depending only
+  on its class, so `HH_•(A) → HH_•(E) → HH_•(A)` is the identity;
+- **bigrading**: the isomorphism is induced by a homomorphism of graded algebras, hence is
+  homogeneous of internal degree `0`, and `HH_•(A₀)` is `A₀/[A₀, A₀]` in bidegree `(0, 0)`
+  because `A₀` is separable.
+
+Over a commutative ring: if `A` is finite free over `ℤ`, nonpositively graded with
+`A₀ = ⨁_{i ∈ I} ℤ e_i`, and `A ⊗ 𝔽_p` and `A ⊗ ℚ` have finite global dimension for every prime
+`p`, then `C̄(A)` is a bounded complex of finite free `ℤ`-modules in each internal degree, acyclic
+after every base change to a prime field, hence contractible in each internal degree `q < 0`, and
+`HH_{n,q}(A ⊗ R) = 0` for `(n, q) ≠ (0, 0)` over every commutative ring `R`.
+
+**Brundan–Stroppel algebras.** For a finite block `Λ` and a field `k`, `K_Λ` is finite-dimensional,
+nonpositively graded, with `(K_Λ)₀ = ⨁_{λ ∈ Λ} k e_λ` (§3.1) and finite global dimension (§3.5,
+from quasi-heredity). Hence, over every field, and by the integral form above over every
+commutative ring `R` (the structure constants of §3.1 are integers, and §3.5 applies over every
+prime field):
+`HH_{•,•}(K_Λ) = R^Λ`, in bidegree `(0, 0)`, spanned by the classes of the `e_λ`; and `C̄(K_Λ)` is
+acyclic in every internal degree `q < 0`.
+
+**Corners.** Let `A` be as in §6.2, with `Ā` in degrees `≤ −1`, and let `B = eAe` for
+`e = ∑_{i ∈ J} e_i`, `J ⊆ I`; then `B₀ = ⨁_{i ∈ J} k e_i` and `B̄ = eĀe`. Prove:
+
+- `C̄(B)` is the subcomplex of `C̄(A)` spanned by the cyclic words all of whose indices
+  `i₀, …, iₙ` lie in `J`, and it is a direct summand of `C̄(A)` in each degree as a module (not as a
+  complex);
+- **diagonal vanishing**: by the weight bound of §6.2 (`d = 1`), `C̄_{n+1}(A)` and `C̄_{n+1}(B)`
+  vanish in internal degree `−n`. Hence `HH_{n,−n}(B)` is the module of cycles of `C̄_n(B)` of
+  internal degree `−n`, which embeds in the corresponding module of cycles of `C̄(A)`, which is
+  `HH_{n,−n}(A)`. So if `HH_{n,−n}(A) = 0` for some `n ≥ 1`, then the boundary
+  `C̄_n(B) → C̄_{n−1}(B)` is injective in internal degree `−n`: every cycle of `C̄_n(B)` of internal
+  degree `−n` is zero, and `HH_{n,−n}(B) = 0`.
+
+Apply this to `H_Λ = e K_Λ e` (§3.1) and, through the dictionary of §3.1 and the isomorphism `ω` of
+§2.4, to Khovanov's `Hⁿ ≅ H_{Λ(n,n)}`: over every commutative ring `R` and for every `n ≥ 1`, the
+boundary of `C̄_m(Hⁿ)` is injective in internal degree `−m` for every `m ≥ 1`, and
+`HH_{m,−m}(Hⁿ) = 0`. The corner `Hⁿ` itself does not satisfy the weight-vanishing hypothesis
+(§2.5: infinite global dimension for `n ≥ 1`), and nothing follows from `K_Λ` about `HH_{m,q}(H_Λ)`
+for `q < −m`: the map `HH_•(H_Λ) → HH_•(K_Λ)` kills all of it, and it is nonzero in general. The
+computations of §§6.3–6.4 are consistent with this and show that it is so:
+
+- for `H¹ = R[ε]`, the classes of §6.3 lie at `q = −2m` and `q = −2m − 2`, never on the diagonal
+  `q = −m` for `m ≥ 1`, while `HH_{0,−2}(H¹) = HH_{1,−2}(H¹) = R`;
+- for `Hⁿ`, odd internal degrees vanish (§6.4), which covers `HH_{1,−1}`, and for `n = 2`,
+  `HH_{2,−2}(H²) = 0` is the diagonal vanishing, while `HH_{0,−2}(H²) ≅ HH_{1,−2}(H²) ≅ R³` lie
+  off the diagonal.
+
+The cohomology `HH^{•,•}(Hⁿ)` is not addressed: the inclusion of chains gives no map of cochains.
+
+*Needs:* §§2.4–2.5, 3.1, 3.5, 6.1–6.2; HochschildHomologyAndHKR §§1.3, 4.5 (functoriality and
+`HH_• = Tor^{Aᵉ}_•(A, A)`); StratifiedAlgebras Layer 2 (the global dimension bound); Tau Ceti
+`TauCeti.globalDimension`.
+
+**Checks.**
+
+- `K_{Λ(1,1)}`, internal degree `−2`. Write `e₁ = e_{∨∧}`, `e₂ = e_{∧∨}`, `u ∈ e₁ K e₂` and
+  `v ∈ e₂ K e₁` for the degree-`−1` basis vectors, and `x = uv`, which spans the degree-`−2` part of
+  `e₁ K e₁`, while `vu = 0` (§3.1). `C̄` has bases `{x}`, `{e₁ ⊗ x, u ⊗ v, v ⊗ u}`,
+  `{e₁ ⊗ u ⊗ v, e₂ ⊗ v ⊗ u}`, Euler characteristic `1 − 3 + 2 = 0`, and
+  `b(u ⊗ v) = x`, `b(v ⊗ u) = −x`, `b(e₁ ⊗ x) = 0`, `b(e₁ ⊗ u ⊗ v) = u ⊗ v + v ⊗ u − e₁ ⊗ x`,
+  `b(e₂ ⊗ v ⊗ u) = u ⊗ v + v ⊗ u`; it is exact, as weight vanishing requires.
+- In the same example the corner `e₁ K e₁ = span(e₁, x) ≅ R[ε]` has the cycle `e₁ ⊗ x`, which is
+  the class of `1 ⊗ X` generating `HH_{1,−2}(R[ε]) = R` (§6.3), and in `C̄(K)` it is the boundary
+  `b(e₂ ⊗ v ⊗ u − e₁ ⊗ u ⊗ v)` of a chain outside the corner: off the diagonal the corner's
+  homology does not inject.
+
 ## Layer 7: comparison with foams
 
 ### 7.1 The Bar-Natan 2-category
@@ -970,7 +1077,9 @@ Koszulity (Layer 4); Khovanov's flat-tangle bimodules, the functor from the form
 the tangle complexes and their invariance, composition and closure properties, and the Kauffman
 bracket on Grothendieck groups (Layer 5); internal gradings on Hochschild complexes, relative
 normalized complexes over separable degree-zero parts, the computations for `k[X]/(X²)` and for arc
-algebras in low internal degree (Layer 6); and the comparison of arc algebras with the Bar-Natan
+algebras in low internal degree, the weight-vanishing theorem for graded algebras of finite global
+dimension, its application to `K_Λ` and the diagonal vanishing for corners such as `Hⁿ`
+(Layer 6); and the comparison of arc algebras with the Bar-Natan
 and gl(2) foam categories on vertex-free webs (Layer 7).
 
 **Owned elsewhere.**
@@ -1016,8 +1125,9 @@ and gl(2) foam categories on vertex-free webs (Layer 7).
 **Not part of this roadmap:** the geometry of Springer fibres and of perverse sheaves on
 Grassmannians, the equivalences of `K_Λ`-modules with parabolic category `O` and with blocks of
 `GL(m|n)` (Brundan–Stroppel III and IV), the infinite and locally unital limits `K^∞_m`, blocks with
-`◦` and `×` labels, the Blanchet–Khovanov algebras, and Hochschild homology of algebras of finite
-global dimension in general.
+`◦` and `×` labels, the Blanchet–Khovanov algebras, and Hochschild theory of algebras of finite
+global dimension beyond §6.5: cyclic homology, Keller's invariance of cyclic homology under derived
+equivalence, Han's conjecture, and the Hochschild cohomology of `Hⁿ`.
 
 Suggested homes: `TauCeti/Combinatorics/PlanarMatching/` for Layer 1,
 `TauCeti/RepresentationTheory/ArcAlgebra/` for Layers 2–4, `TauCeti/KnotTheory/Khovanov/Tangle/`
@@ -1068,8 +1178,9 @@ for Layer 5, `TauCeti/RingTheory/HochschildHomology/Graded/` for Layer 6 and
 | KhovanovHomology, §§1.8, 2.2, 2.5–2.8 | Planar calculus with boundary, the quantum grading (`X` in degree `−2` on `A`), formal surface category modulo `S`, `T`, `4Tu`, grading, additive envelope | Conventions, §§5.1, 5.3 |
 | KhovanovHomology, §§3.6–3.7, 4.1, 4.4 | Formal complexes of open diagrams with planar insertion; closed evaluation and Frobenius normal form; local Reidemeister homotopies and cancellations | §§2.2, 5.3–5.4 |
 | HochschildHomologyAndHKR, §§1.1–1.2, 2.1–2.2, Layer 5 | Hochschild chains and cochains with bimodule coefficients, normalization, cup product | §6.1 |
+| HochschildHomologyAndHKR, §§1.3, 4.5 | Functoriality of Hochschild chains in the algebra; `HH_•(A) ≅ Tor^{Aᵉ}_•(A, A)` | §6.5 |
 | GrothendieckEulerForms, §§2.6, 3.7, 4.5 | Linear resolutions, Koszulity, graded Grothendieck groups and Cartan matrices | §§3.4, 4.3, 5.5 |
-| StratifiedAlgebras, Layer 2 | `IsQuasihereditary`, standard filtrations, `globalDimension_le_of_isQuasihereditary`, BGG reciprocity | §§3.5, 4.2–4.3 |
+| StratifiedAlgebras, Layer 2 | `IsQuasihereditary`, standard filtrations, `globalDimension_le_of_isQuasihereditary`, BGG reciprocity | §§3.5, 4.2–4.3, 6.5 |
 
 ## References
 
@@ -1109,6 +1220,15 @@ for Layer 5, `TauCeti/RingTheory/HochschildHomology/Graded/` for Layer 6 and
 - I. Ágoston, V. Dlab and E. Lukács, *Quasi-hereditary extension algebras*, Algebr. Represent.
   Theory 6 (2003), 97–117. Theorem 1.
 - J.-L. Loday, *Cyclic homology*, 2nd ed., Grundlehren 301, Springer, 1998. §1.1–1.2.
+- B. Keller, *Invariance and localization for cyclic homology of DG algebras*, J. Pure Appl.
+  Algebra 123 (1998), 223–273. §2.5, Proposition (finite-dimensional algebras of finite global
+  dimension).
+- C. Cibils, *Hochschild homology of a quiver whose algebra has no oriented cycles*, in
+  Representation theory I (Ottawa 1984), Lecture Notes in Math. 1177, Springer, 1986, 55–59.
+- K. Igusa, *Notes on the no loops conjecture*, J. Pure Appl. Algebra 69 (1990), 161–176.
+  Corollary 5.7.
+- H. Lenzing, *Nilpotente Elemente in Ringen von endlicher globaler Dimension*, Math. Z. 108
+  (1969), 313–324.
 - L. Rozansky, *A categorification of the stable SU(2) Witten–Reshetikhin–Turaev invariant of links
   in S² × S¹*, arXiv:1011.1958.
 - M. Willis, *Khovanov homology for links in #^r(S² × S¹)*, Michigan Math. J. 70 (2021), 675–748,

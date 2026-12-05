@@ -1,6 +1,7 @@
 import Mathlib
 import TauCeti.Combinatorics.PlanarMatching.Basic
 import TauCeti.RingTheory.CyclicCohomology.Normalized.Chains
+import TauCeti.RingTheory.GlobalDimension
 
 /-!
 # Khovanov's arc algebras: target signatures
@@ -13,7 +14,10 @@ definitions they need:
   `c(a,b) ≤ n` with equality exactly for `a = b`, the triangle inequality, the parity rule and a
   parity function, for the circle graph and circle count defined here;
 * the homology of Tau Ceti's normalized Hochschild complex of the dual numbers over a field
-  (README §6.3), in characteristic other than `2` and in characteristic `2`.
+  (README §6.3), in characteristic other than `2` and in characteristic `2`;
+* the ungraded form of the weight-vanishing theorem (README §6.5): a finite-dimensional algebra of
+  finite global dimension over an algebraically closed field has no Hochschild homology in positive
+  degrees.
 
 Not statable at the pins:
 
@@ -29,12 +33,15 @@ Not statable at the pins:
 * the bigraded Hochschild homology and cohomology of `k[X]/(X²)` over an arbitrary commutative
   ring, and the arc-algebra computations in low internal degree (Layer 6): Tau Ceti's
   `normalizedHochschildChains` carries no internal grading, so `HH_{n,q}` has no carrier, and the
-  arc algebras are missing as above;
+  arc algebras are missing as above; for the same reason the bigraded form of the weight-vanishing
+  theorem and the diagonal vanishing for corners (README §6.5) are not statable;
 * the comparisons with foams (Layer 7): the pins have neither the Bar-Natan and gl(2) foam
   categories nor the arc algebra.
 -/
 
 namespace TauCetiRoadmap.KhovanovArcAlgebras
+
+universe u
 
 open TauCeti
 
@@ -109,6 +116,17 @@ theorem finrank_homology_normalizedHochschildChains_dualNumber_of_ringChar_eq_tw
     (K : Type*) [Field K] (hK : ringChar K = 2) (n : ℕ) :
     Module.finrank K
         ((normalizedHochschildChains.chainComplex K (DualNumber K)).homology n) = 2 := by
+  sorry
+
+/-- **Weight vanishing**, ungraded form (README §6.5; Keller, *Invariance and localization for
+cyclic homology of DG algebras*, §2.5): over an algebraically closed field, a finite-dimensional
+algebra of finite global dimension has normalized Hochschild homology `0` in every positive
+degree, since the inclusion of a complement of the radical induces an isomorphism on Hochschild
+homology. -/
+theorem subsingleton_homology_normalizedHochschildChains_of_globalDimension_lt_top
+    (K : Type*) [Field K] [IsAlgClosed K] {A : Type u} [Ring A] [Algebra K A]
+    [FiniteDimensional K A] (hA : globalDimension.{u} A < ⊤) (n : ℕ) (hn : 0 < n) :
+    Subsingleton ((normalizedHochschildChains.chainComplex K A).homology n) := by
   sorry
 
 end TauCetiRoadmap.KhovanovArcAlgebras
