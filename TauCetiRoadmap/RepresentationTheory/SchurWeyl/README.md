@@ -1593,7 +1593,7 @@ invariants is exact on the quotient by the invariant ideal `(det X_i − 1)`
 traces of words in the `X_i` (and their inverses, which are polynomials in `X_i` with trace
 coefficients by Cayley–Hamilton). This is `exists_wordTrace_of_isSLTupleConjInvariant`: a function
 on `SL_n^g` invariant under `GL_n`-conjugation agrees modulo `detOneIdeal K g n` with a polynomial
-in the traces of words (Procesi 1976; Culler–Shalen, Proposition 1.4.1). Its rank-two
+in the traces of words (Procesi 1976). Its rank-two
 refinements, products of distinct generators and the Fricke presentation for `g = 3`, are
 SurfaceGroupCharacterVarieties §§0.3 and 0.5, which consume this section. *Needs:* §§7.8, 10.3–10.4; Tau Ceti
 `TauCeti.GeneralLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`,
@@ -1827,8 +1827,8 @@ The route.
    `(−b)^d c ≠ 0`, with no field or flatness hypothesis.
 3. *`SL_2 × SL_2`.* §10.8 item 4 at `n = m = 2`; with the good filtration in the sense of
    IntegralHeckeAndGaloisDeterminants §6.4 the vanishing of `Hⁱ(GL_2, R[M_2²])` is also that
-   roadmap's acyclicity theorem (Chen 2024, Appendix 6.2, Theorem 6.2.2 and Lemma 6.2.3, gives
-   another route).
+   roadmap's acyclicity theorem (Chen 2024, Theorem 5.2.1, proves the resulting isomorphism
+   `O(SL_2 × SL_2)^(GL_2) ≅ R[x, y, z]` over every ring by another route).
 
 *Needs:* §§10.8, 10.9; IntegralHeckeAndGaloisDeterminants §6.4; ReductiveGroups §1.1 (rational
 cohomology); Tau Ceti `Matrix.sq_eq_trace_smul_sub_det_smul_one_fin_two`,
@@ -2451,7 +2451,7 @@ for the residue-field step of §10.11.
 - Yu. P. Razmyslov, *Trace identities of full matrix algebras over a field of characteristic
   zero*, Izv. Akad. Nauk SSSR Ser. Mat. 38 (1974), 723–756.
 - C. Procesi, *Lie Groups: An Approach through Invariants and Representations*, Universitext,
-  Springer (2007), Chapter 11 (invariants of matrices and trace identities).
+  Springer (2007), Chapter 11, *Invariants*.
 - E. Formanek, *The Polynomial Identities and Invariants of `n × n` Matrices*, CBMS Regional
   Conference Series in Mathematics 78, AMS (1991).
 - C. Procesi, *Computing with `2 × 2` matrices*, J. Algebra 87 (1984), 342–359.
@@ -2513,9 +2513,9 @@ for the residue-field step of §10.11.
   *Handbook of Teichmüller Theory*, Vol. II, EMS (2009), 611–684, §5.1, equations (5.1.1)–(5.1.2)
   (numbering of arXiv:0901.1404v1).
 - M. Culler, P. B. Shalen, *Varieties of group representations and splittings of 3-manifolds*,
-  Ann. of Math. 117 (1983), 109–146, Proposition 1.4.1.
+  Ann. of Math. 117 (1983), 109–146.
 - W. Y. Chen, *Nonabelian level structures, Nielsen equivalence, and Markoff triples*, Ann. of
-  Math. 199 (2024), 301–443, Appendix 6.2, Theorem 6.2.2 and Lemma 6.2.3.
+  Math. 199 (2024), 301–443, Theorem 5.2.1 (numbering of arXiv:2011.12940v2).
 - S. Dasgupta, M. Kakde, J. Silliman, J. Wang, *The residually indistinguishable case of Ribet's
   method for `GL₂`*, arXiv:2310.16396v2, Theorem 4.10, p. 24, and Theorem 4.16 (as consumed
   through IntegralHeckeAndGaloisDeterminants §6.4).

@@ -595,8 +595,8 @@ def IsSLTupleConjInvariant {R : Type u} [CommRing R] {m n : ℕ} (f : TupleCoord
 noncomputable def detOneIdeal (R : Type*) [CommRing R] (m n : ℕ) : Ideal (TupleCoord R m n) :=
   Ideal.span (Set.range fun i => (genericTuple R m n i).det - 1)
 
-/-- **Invariants of `SL_n^m` in characteristic zero** (Procesi 1976; Culler–Shalen,
-Proposition 1.4.1): every function on `SL_n^m` invariant under simultaneous conjugation by `GL_n`
+/-- **Invariants of `SL_n^m` in characteristic zero** (Procesi 1976): every
+function on `SL_n^m` invariant under simultaneous conjugation by `GL_n`
 agrees on `SL_n^m` with a polynomial in the traces of words in the generic matrices. -/
 theorem exists_wordTrace_of_isSLTupleConjInvariant (K : Type u) [Field K] [CharZero K] (m n : ℕ)
     (f : TupleCoord K m n) (hf : IsSLTupleConjInvariant f) :
