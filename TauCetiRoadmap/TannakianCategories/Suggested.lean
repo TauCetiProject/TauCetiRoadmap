@@ -32,7 +32,12 @@ The other headlines are not statable at the pins:
   ind-objects of an abelian tensor category, and the gerbe of fiber functors. Mathlib has the fpqc
   topology (`AlgebraicGeometry.Scheme.fpqcTopology`) and pseudofunctor stacks, but no groupoid
   schemes, no representation category of a groupoid, and no gerbe predicate (the latter is owned
-  by AlgebraicModuliForArithmeticGeometry §4.1).
+  by AlgebraicModuliForArithmeticGeometry §4.1). Deligne's theorem (§2.2) is derived from the
+  coring and Hopf algebroid reconstruction over a base of NonsymmetricTannakaReconstruction
+  §§1.0 and 2.0, whose vocabulary (corings and bialgebroids) is also absent from the pins.
+* The internal characterizations of §4.4 need super modules over commutative super algebras,
+  Schur functors in a symmetric monoidal category, the Verlinde category `Ver_p` and the
+  Frobenius functor, none of which is at the pins.
 * The neutral reconstruction over a field with an abstract category is stated in
   MotivesAndAlgebraicCycles' `Suggested.lean` (`neutralTannakian_recognition`) and is not
   restated here.

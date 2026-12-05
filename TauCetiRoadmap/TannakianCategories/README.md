@@ -16,36 +16,45 @@ functor to finite projective `R`-modules. Then the groupoid `Aut^⊗_k(ω)` of t
 between the two pullbacks of `ω` to `S × S` is an affine groupoid scheme, faithfully flat over
 `S × S`, and `ω` induces an equivalence of `C` with the representations of this groupoid (Deligne's
 reconstruction theorem); conversely every affine faithfully flat groupoid acting on `S` is recovered
-from its forgetful fiber functor. Consequently any two fiber functors are locally isomorphic for the
-fpqc topology, the fiber functors form an affine gerbe `FIB(C)` over `k`, and `C` is the category of
-representations of this gerbe. In characteristic zero a tensor category is Tannakian exactly when
-every object has a nonnegative integer dimension. The category `C` descends along finite field
-extensions and fpqc covers: for a Tannakian category the assignment `R ↦ C_R` is an fpqc stack of
-tensor categories, Galois descent for `k'/k` is the classical form, and `Rep(G)` descends along any
-faithfully flat base change. Over a dual-number algebra `R[ε]`, tensor automorphisms of `ω ⊗ R[ε]`
-reducing to the identity are the tensor derivations of `ω`, which form the Lie algebra of
-`Aut^⊗_R(ω)`; this is the tangent space at the identity of the fundamental group(oid), and lifts of
-`ω` to `R[ε]` are classified by pointed torsors, giving the first-order deformations of the group.
-For a known flat affine group scheme over a Noetherian ring, its points are the tensor
-automorphisms of scalar extension on finitely generated comodules.
+from its forgetful fiber functor. The equivalence and the representability are the symmetric case of
+the reconstruction theorem for nonsymmetric fiber functors over a base algebra
+(**NonsymmetricTannakaReconstruction** §§1.0 and 2.0, after Bruguières and Phùng Hồ Hải): symmetry
+makes the coend Hopf algebroid commutative, that is, a groupoid; faithful flatness over an arbitrary
+field and the converse are proved here. Consequently any two fiber functors are locally isomorphic
+for the fpqc topology, the fiber functors form an affine gerbe `FIB(C)` over `k`, and `C` is the
+category of representations of this gerbe. In characteristic zero a tensor category whose objects
+are annihilated by Schur functors (equivalently, have moderate growth) has a super fiber functor
+(Deligne's *Catégories tensorielles*), and Deligne's criterion, that `C` is Tannakian exactly when
+every object has a nonnegative integer dimension, is a corollary; in characteristic `p` the
+Coulembier–Etingof–Ostrik theorem, a fiber functor to the Verlinde category `Ver_p` for Frobenius
+exact categories of moderate growth, is stated as the analogue. The category `C` descends along
+finite field extensions and fpqc covers: for a Tannakian category the assignment `R ↦ C_R` is an
+fpqc stack of tensor categories, Galois descent for `k'/k` is the classical form, and `Rep(G)`
+descends along any faithfully flat base change. Over a dual-number algebra `R[ε]`, tensor
+automorphisms of `ω ⊗ R[ε]` reducing to the identity are the tensor derivations of `ω`, which form
+the Lie algebra of `Aut^⊗_R(ω)`; this is the tangent space at the identity of the fundamental
+group(oid), and lifts of `ω` to `R[ε]` are classified by pointed torsors, giving the first-order
+deformations of the group. For a known flat affine group scheme over a Noetherian ring, its points
+are the tensor automorphisms of scalar extension on finitely generated comodules.
 
 The roadmap builds on **MotivesAndAlgebraicCycles**, Layer 6, which owns neutral reconstruction over
 a field (§§6.1–6.3) and the torsor of tensor isomorphisms between fiber functors on a neutral
-category (§6.8); the general theorems here specialize to those. **AlgebraicModuliForArithmeticGeometry**,
-Layer 4, supplies gerbes, bands and their classification on an arbitrary site.
+category (§6.8); the general theorems here specialize to those.
+**NonsymmetricTannakaReconstruction** supplies the reconstruction theorem over a base algebra, of
+which Deligne's theorem is the symmetric case. **AlgebraicModuliForArithmeticGeometry**, Layer 4,
+supplies gerbes, bands and their classification on an arbitrary site.
 **SchemeAndStackFoundations**, Layer 1, supplies fpqc descent of quasi-coherent modules, groupoids
 and torsors. Tau Ceti's comodule and tangent-space libraries supply the known-group dictionary over
-a ring and the tangent kernel at the identity. **NonsymmetricTannakaReconstruction** treats fiber
-functors without symmetry; this roadmap is symmetric throughout.
+a ring and the tangent kernel at the identity. Every category and fiber functor here is symmetric.
 
 Layer 0 sets up fiber functors over commutative `k`-algebras, the `Isom` functors and the stack of
 fiber functors. Layer 1 treats a known flat group over a base ring: reconstruction of its points,
 torsors as exact tensor functors, and tensor derivations. Layer 2 constructs groupoids acting on an
 affine scheme and their representations, proves Deligne's reconstruction theorem and constructs the
-fundamental group of a tensor category. Layer 3 defines Tannakian categories and proves that they are
-the representation categories of affine gerbes, with the characteristic-zero internal
-characterization. Layer 4 treats scalar extension and descent. Layer 5 treats first-order
-deformations.
+fundamental group of a tensor category. Layer 3 defines Tannakian categories and proves that they
+are the representation categories of affine gerbes. Layer 4 treats scalar extension and descent, and
+the internal characterizations by super fiber functors in characteristic zero and by `Ver_p` in
+characteristic `p`. Layer 5 treats first-order deformations.
 
 ## Conventions
 
@@ -276,10 +285,15 @@ finite projective `B`-modules, with tensor product over `B`, duals and the forge
 `ω_G : Rep(S : G) → Proj_B`. When `L` is flat over `B` (for either structure), prove that all
 comodules form an abelian category with exact forgetful functor, that every comodule is the union of
 its subcomodules of finite type over `B` when `B` is Noetherian, and that `Rep(S : G)` is a tensor
-category over `k` when `G` is faithfully flat over `S × S` and `S ≠ ∅`.
+category over `k` when `G` is faithfully flat over `S × S` and `S ≠ ∅`. Prove that a commutative
+Hopf algebroid in this sense is the same as a commutative Hopf algebroid over `B` in the sense of
+NonsymmetricTannakaReconstruction (Conventions; Hai 2008, §§1.5 and 1.7): a commutative
+`B`-bialgebroid whose Galois map is bijective, the inverse of the groupoid supplying the inverse
+Galois map; and that representations of `G` are the comodules of the underlying `B`-coring.
 
 *Needs:* SchemeAndStackFoundations §1.14 (groupoids, here in affine schemes); §1.1 and Tau Ceti's
-comodule library for the case `S = Spec k`, where `Rep(S : G) = Rep_k(G)`.
+comodule library for the case `S = Spec k`, where `Rep(S : G) = Rep_k(G)`;
+NonsymmetricTannakaReconstruction, Conventions (corings, bialgebroids, Hopf algebroids).
 
 **Checks.**
 
@@ -300,19 +314,28 @@ scheme faithfully flat over `S × S`; (ii) `ω` induces a tensor equivalence
 forgetful fiber functor on `Rep(S : G)`, prove (iii) `G → Aut^⊗_k(ω_G)` is an isomorphism.
 (Deligne 1990, Théorème 1.12, p.116.)
 
-*Proof route.* Following Deligne 1990, 1.16 (p.118) and §§4–6: forgetting the tensor structure,
-construct the coalgebroid `L` over `B` by Barr–Beck: the functor `ω` from `Ind(C)` to `B`-modules
-is comonadic (Mathlib `Comonad.comonadicOfHasPreservesFSplitEqualizersOfReflectsIsomorphisms`,
-applied to the exact faithful extension to ind-objects) and the comonad is `− ⊗_B L`. Construct the
-tensor product `C ⊗ C` of abelian categories (Deligne 1990, §5) with its fiber functor `ω ⊠ ω` over
+*Derivation from the nonsymmetric theory.* A tensor category with a fiber functor over a nonempty
+`S` is locally finite (Deligne 1990, 2.13(i), p.125). So NonsymmetricTannakaReconstruction §§1.0
+and 2.0, with `R = B`, apply with no symmetry hypothesis: `L = Coend_B(ω)` is a Hopf algebroid over
+`B` and `ω` induces a monoidal equivalence of `C` with the comodules over `L` finitely generated over
+`B`. Since `ω` is symmetric, `L` is commutative (the commutative-base part of §2.0 there), hence by
+§2.1 the coordinate ring of an affine `k`-groupoid acting on `S`, and the same part of §2.0 shows
+that `Spec L` represents `Aut^⊗_k(ω)` (every tensor morphism being invertible, §0.2). This proves
+(ii) and the representability in (i), and identifies the comonad `− ⊗_B L` of Deligne's proof
+(Deligne 1990, 1.16, p.118) with the coend. For `k` perfect, faithful flatness in (i) is the
+statement of NonsymmetricTannakaReconstruction §2.0 from Bruguières 1994; it is proved here for an
+arbitrary `k`, and (iii) is proved here, by Deligne's symmetric argument.
+
+*Proof route for faithful flatness and (iii).* Following Deligne 1990, §§4–6: construct the tensor
+product `C ⊗ C` of abelian categories (Deligne 1990, §5) with its fiber functor `ω ⊠ ω` over
 `S × S`; the algebra `L` is the image under `ω ⊠ ω` of an ind-object of `C ⊗ C` containing `𝟙`,
 whence faithful flatness. For the existence of `C ⊗ C` use a fiber functor over a finite extension
 of `k` on the finitely ⊗-generated pieces, obtained by the generic-quotient argument of Deligne
-1990, 3.11.
+1990, 3.11. For (iii), the universal property of `Coend_B(ω_G)` gives a map of Hopf algebroids
+`Coend_B(ω_G) → O(G)`; prove it is an isomorphism using faithful flatness of `G` over `S × S`.
 
-*Needs:* §§0.2, 2.1; Mathlib `Comonad.comonadicOfHasPreservesFSplitEqualizersOfReflectsIsomorphisms`
-and Ind-objects; MotivesAndAlgebraicCycles §§6.1–6.2 (neutral reconstruction, which gives the case
-`S = Spec k`).
+*Needs:* §§0.2, 2.1; NonsymmetricTannakaReconstruction §§1.0 and 2.0; Mathlib Ind-objects;
+MotivesAndAlgebraicCycles §§6.1–6.2 (neutral reconstruction, which gives the case `S = Spec k`).
 
 **Checks.**
 
@@ -360,8 +383,8 @@ object of `C`, functorially and compatibly with tensor products. Prove that for 
 
 ### Dependencies
 
-Layers 0–1; SchemeAndStackFoundations §§1.1, 1.14–1.15; MotivesAndAlgebraicCycles §§6.1–6.2 and
-6.8; Mathlib (comonadicity, Ind-objects).
+Layers 0–1; NonsymmetricTannakaReconstruction §§1.0 and 2.0; SchemeAndStackFoundations §§1.1,
+1.14–1.15; MotivesAndAlgebraicCycles §§6.1–6.2 and 6.8; Mathlib (Ind-objects).
 
 ## Layer 3: Tannakian categories and gerbes
 
@@ -381,7 +404,7 @@ Milne, Definition 3.7 and Example 3.8, p.33.)
 - `Vect_fd(k')` for a finite extension `k' ≠ k`, viewed over `k`, is not a tensor category over `k`,
   since `End(𝟙) = k'`. Over `k'` it is neutral.
 - `Rep_k(G)` is neutral. Super vector spaces in characteristic zero are a tensor category over `k`
-  that is not Tannakian: an odd line has dimension `−1` (§3.5).
+  that is not Tannakian: an odd line has dimension `−1` (§4.4).
 
 ### 3.2 The gerbe of fiber functors
 
@@ -444,27 +467,9 @@ case).
 - `Rep_k(𝔾_m)` is algebraic with tensor generator the weight-one character.
 - `Rep_k` of the profinite constant group `ℤ̂` is not algebraic, but each `Rep_k(ℤ/n)` inside it is.
 
-### 3.5 The internal characterization in characteristic zero
-
-For `k` of characteristic zero and `C` a tensor category over `k`, prove the equivalence of: (i)
-`C` is Tannakian; (ii) for every object `X`, `dim X` is a nonnegative integer; (iii) for every `X`
-there is `n ≥ 0` with `Λⁿ X = 0`. Here `Λⁿ X` is the image of the antisymmetrizer
-`Σ_σ (−1)^σ σ` on `X^{⊗n}`, and `dim Λⁿ X = (dim X choose n)`. (Deligne 1990, Théorème 7.1 and
-(7.1.1)–(7.1.2), p.165.)
-
-*Needs:* §§3.1–3.2; the trace and dimension of PivotalSpherical (symmetric case), as used in
-MotivesAndAlgebraicCycles §3.5.
-
-**Checks.**
-
-- Super vector spaces with an odd line `L` have `dim L = −1`, so (ii) fails, consistently with §3.1.
-- For the same odd line, `Λⁿ L` is a line for every `n` (the antisymmetrizer acts on `L^{⊗n}` as the
-  symmetrizer does on an even line), so (iii) fails as well.
-- For `C = Rep_k(G)` and `V` of dimension `d`, `Λ^{d+1} V = 0`, and `dim V = d`.
-
 ### Dependencies
 
-Layers 0 and 2; AlgebraicModuliForArithmeticGeometry Layer 4; MotivesAndAlgebraicCycles §§3.5–3.6,
+Layers 0 and 2; AlgebraicModuliForArithmeticGeometry Layer 4; MotivesAndAlgebraicCycles §§3.6,
 6.1–6.3.
 
 ## Layer 4: scalar extension and descent
@@ -544,10 +549,94 @@ which are the algebraic Tannakian categories neutralized over a Galois extension
   are the modules over a central simple algebra of class `±[c]`, and it is neutral exactly when
   `[c] = 0` in `Br(k'/k)`.
 
+### 4.4 Super fiber functors and the internal characterizations
+
+A **super fiber functor** on a tensor category `C` over `k` over a nonzero commutative super
+`k`-algebra `R` is a `k`-linear exact symmetric monoidal functor from `C` to super `R`-modules,
+symmetric for the Koszul sign rule; it is automatically faithful (Deligne 2002, 0.9), and its values
+are dualizable, hence finite projective. Call `C` **super-Tannakian** if it admits one. For a
+partition `λ`, the Schur functor `S_λ X` is the image of the Young symmetrizer of `λ` on `X^{⊗n}`
+(Deligne 2002, 1.4); `Λⁿ X` is the case `λ = (1ⁿ)`, the image of the antisymmetrizer `Σ_σ (−1)^σ σ`,
+and `dim Λⁿ X = (dim X choose n)`. An object `X` has **moderate growth** if every `X^{⊗n}` has
+finite length and there is `N` with `length(X^{⊗n}) ≤ Nⁿ` for all `n`.
+
+**Characteristic zero.** Let `k` have characteristic zero. Prove Deligne's theorem on tensor
+categories: for an object `X` of `C`, being annihilated by some Schur functor is equivalent to
+moderate growth, and the objects with these properties are stable under direct sums, tensor
+products, duals, extensions and subquotients (Deligne 2002, Proposition 0.5); if every object of
+`C` is annihilated by a Schur functor, `C` admits a super fiber functor over a nonzero commutative
+super `k`-algebra (Deligne 2002, Proposition 2.1), and, for `k` algebraically closed, a super fiber
+functor over `k`, so that `C ≃ Rep(G, ε)` for an affine super group scheme `G` and `ε ∈ G(k)` of
+order dividing two acting by parity (Deligne 2002, Théorème 0.6 and 4.6, stated there for
+`⊗`-finitely generated `C`; the general case follows by passing to the filtered union of
+`⊗`-finitely generated subcategories, the reduction indicated after Théorème 0.6). Deligne states
+these for `k` algebraically closed; for an arbitrary `k` of characteristic zero apply them to the
+tensor category over an algebraic closure `k̄` obtained as the filtered 2-colimit of the scalar
+extensions `C_(k')` of §4.1 over finite subextensions `k'`, which inherits annihilation by Schur
+functors (`i : C → C_(k')` is a tensor functor and every object of `C_(k')` is a quotient of an
+object `i(Y)`), and restrict the super fiber functor along `C → C_(k̄)`.
+
+Deduce Deligne's dimension criterion as a corollary: for `C` a tensor category over `k` of
+characteristic zero, the following are equivalent: (i) `C` is Tannakian; (ii) for every object `X`,
+`dim X` is a nonnegative integer; (iii) for every `X` there is `n ≥ 0` with `Λⁿ X = 0`. (Deligne
+1990, Théorème 7.1 and (7.1.1)–(7.1.2), p.165.) *Route.* (i) ⇒ (ii): `dim X` is the rank of `ω(X)`
+(§0.1). (ii) ⇒ (iii): for `d = dim X`, `Y = Λ^{d+1} X` has dimension `0`; if `Y ≠ 0`, the evaluation
+`Y^∨ ⊗ Y → 𝟙` is an epimorphism, and additivity of `dim` on short exact sequences together with (ii)
+for its kernel gives `dim(Y^∨ ⊗ Y) ≥ 1`, contradicting `dim(Y^∨ ⊗ Y) = 0`. (iii) ⇒ (i): `Λⁿ` is a
+Schur functor, so `C` has a super fiber functor `ω` over some `R ≠ 0`. The ideal generated by the
+odd part of `R` consists of nilpotent elements, so it is proper (Deligne 2002, proof of 4.5);
+reducing modulo it, `R` is purely even. Then `ω(Λⁿ X) = Λⁿ ω(X) = 0` forces the odd part of `ω(X)`
+to vanish, since `Λⁿ` of a super module has the `n`-th symmetric power of its odd part as a direct
+summand, which is nonzero for a nonzero finite projective module. So `ω` takes values in purely even
+modules, where the Koszul symmetry is the flip: it is a fiber functor over `R`, and `C` is Tannakian
+(§3.1).
+
+**Characteristic `p`.** Let `k` have characteristic `p > 0`, and call a tensor category over `k`
+*pre-Tannakian* when its objects have finite length. Let `Ver_p` be the Verlinde category, the
+semisimplification of the finite-dimensional representations of `ℤ/p` over `k` (Coulembier–
+Etingof–Ostrik, Introduction), constructed in QuantumGroupsAtRootsOfUnity §9.2 as the
+semisimplification of tilting modules for `SL₂` at `q = 1`; `Ver_2 = Vect_k` and `Ver_3` is super
+vector spaces. A tensor category is **Frobenius exact** when its Frobenius functor
+`Fr : C → C ⊠ Ver_p` (Coulembier–Etingof–Ostrik, §3, with the tensor product of abelian categories
+of §2.2) is exact. State as targets the theorems of Coulembier–Etingof–Ostrik: for `k` algebraically
+closed and `C` pre-Tannakian, the following are equivalent, and the functor in (1) is then unique
+up to isomorphism: (1) `C` admits a symmetric tensor functor to `Ver_p`; (2) `C` is Frobenius exact
+and of moderate growth; (3) `C` is Frobenius exact and every object is annihilated by some `Λⁿ`
+(Theorem 1.1, proved as Corollary 4.11 and Theorem 7.13); for an arbitrary `k` of characteristic
+`p`, a Frobenius exact pre-Tannakian category of moderate growth has a fiber functor to `Ver_p` over
+some field extension (Theorem 7.12); and, for arbitrary `k`, `C` is Tannakian exactly when it is
+Frobenius exact, of moderate growth and the lax monoidal functor `Fr₊` is monoidal (Theorem 5.5).
+The last statement is the characteristic-`p` replacement for the dimension criterion, which has no
+direct analogue there: `dim X` lies in `k` and cannot be asked to be a nonnegative integer.
+
+*Needs:* §§0.1, 2.2, 3.1–3.2, 4.1; the trace and dimension of PivotalSpherical (symmetric case), as
+used in MotivesAndAlgebraicCycles §3.5; super vector spaces with the Koszul symmetry as the case
+`G = ℤ/2`, `χ(i, j) = (−1)^{ij}` of HopfologicalAlgebra §7.3, extended here to super modules over
+commutative super `k`-algebras with their symmetric monoidal structure; QuantumGroupsAtRootsOfUnity
+§9.2 for `Ver_p`. Deligne 2002;
+Coulembier–Etingof–Ostrik 2023.
+
+**Checks.**
+
+- Super vector spaces with an odd line `L` have `dim L = −1`, so (ii) fails, consistently with §3.1.
+  For the same odd line, `Λⁿ L` is a line for every `n` (the antisymmetrizer acts on `L^{⊗n}` as the
+  symmetrizer does on an even line), so (iii) fails as well; but `Sym² L = 0`, so `L` is annihilated
+  by a Schur functor, has moderate growth (`length(L^{⊗n}) = 1`), and super vector spaces are
+  super-Tannakian with the identity super fiber functor.
+- For `C = Rep_k(G)` and `V` of dimension `d`, `Λ^{d+1} V = 0`, and `dim V = d`.
+- In characteristic two and three, `Ver_2 = Vect_k` and `Ver_3` is super vector spaces, so over an
+  algebraically closed field a pre-Tannakian category of moderate growth that is Frobenius exact is
+  Tannakian, respectively super-Tannakian: Deligne's characteristic-zero theorem holds verbatim for
+  these categories (Coulembier–Etingof–Ostrik, Introduction).
+- Neither hypothesis of (2) can be dropped: the categories `Ver_{pⁿ}`, `n ≥ 2`, are pre-Tannakian
+  of moderate growth and not Frobenius exact (Coulembier–Etingof–Ostrik, Remark 1.3(1)).
+
 ### Dependencies
 
 Layers 0–3; Mathlib (comonadicity, faithfully flat descent of modules); SchemeAndStackFoundations
-§§1.1, 1.24–1.25.
+§§1.1, 1.24–1.25; for §4.4, PivotalSpherical and MotivesAndAlgebraicCycles §3.5 (trace and
+dimension), HopfologicalAlgebra §7.3 (super vector spaces) and QuantumGroupsAtRootsOfUnity §9.2
+(`Ver_p`).
 
 ## Layer 5: first-order deformations
 
@@ -619,17 +708,20 @@ MotivesAndAlgebraicCycles §6.8.
 This roadmap owns: fiber functors on tensor categories over commutative `k`-algebras and over
 `k`-schemes, their `Isom` functors and the fpqc stack `FIB(C)` (Layer 0); reconstruction of the
 points of a flat affine group scheme over a Noetherian ring from finitely generated or finite
-projective comodules, the resolution property, the torsor dictionary for such groups over a base, and
-tensor derivations of known groups (Layer 1); groupoids acting on affine schemes as Hopf algebroids,
-their representation categories, Deligne's reconstruction theorem with its converse, disjoint sums,
-fpqc local isomorphism of fiber functors, and the fundamental group `π(C)` (Layer 2); non-neutral
-Tannakian categories, the affine gerbe of fiber functors, representations of gerbes, the
-classification of algebraic Tannakian categories by algebraic affine gerbes, algebraic Tannakian
-categories and their neutralization over finite extensions, and the characteristic-zero internal
-characterization (Layer 3); modules in a tensor category, scalar extension, faithfully flat descent of
-representation categories, the stack `R ↦ C_R`, finite and Galois descent of Tannakian categories
-(Layer 4); tensor derivations and Lie algebras of fundamental groups and groupoids, first-order lifts
-of fiber functors and first-order deformations of the group (Layer 5).
+projective comodules, the resolution property, the torsor dictionary for such groups over a base,
+and tensor derivations of known groups (Layer 1); groupoids acting on affine schemes as Hopf
+algebroids, their representation categories, Deligne's reconstruction theorem (derived from the
+nonsymmetric reconstruction over a base, with faithful flatness over an arbitrary field) with its
+converse, disjoint sums, fpqc local isomorphism of fiber functors, and the fundamental group `π(C)`
+(Layer 2); non-neutral Tannakian categories, the affine gerbe of fiber functors, representations of
+gerbes, the classification of algebraic Tannakian categories by algebraic affine gerbes, algebraic
+Tannakian categories and their neutralization over finite extensions (Layer 3); modules in a tensor
+category, scalar extension, faithfully flat descent of representation categories, the stack
+`R ↦ C_R`, finite and Galois descent of Tannakian categories, super fiber functors and Deligne's
+theorem on tensor categories of moderate growth, Deligne's dimension criterion as its corollary, and
+the Coulembier–Etingof–Ostrik theorems in characteristic `p` (Layer 4); tensor derivations and Lie
+algebras of fundamental groups and groupoids, first-order lifts of fiber functors and first-order
+deformations of the group (Layer 5).
 
 It does not own:
 
@@ -638,9 +730,14 @@ It does not own:
   torsors of tensor isomorphisms between fiber functors on a neutral category and inner twists. This
   roadmap derives its base-ring and non-neutral statements from these and states that they
   specialize to them.
-- **Nonsymmetric reconstruction.** NonsymmetricTannakaReconstruction owns coend
-  bialgebras and Hopf algebras of fiber functors with no symmetry hypothesis, braided and graded
-  versions and bi-Galois objects. Every category and functor here is symmetric.
+- **Nonsymmetric reconstruction and reconstruction over a base.** NonsymmetricTannakaReconstruction
+  owns coend corings, bialgebroids and Hopf algebroids of fiber functors over a base algebra with no
+  symmetry hypothesis (its §§1.0 and 2.0), the representability of tensor isomorphisms over a
+  commutative base, faithful flatness over a perfect field (Bruguières), coend bialgebras and Hopf
+  algebras over `k`, braided and graded versions and bi-Galois objects. §2.2 here specializes its
+  §§1.0 and 2.0 to symmetric fiber functors.
+- **Semisimplification and `Ver_p`.** QuantumGroupsAtRootsOfUnity §9.2 owns the semisimplification
+  of tilting modules and the Verlinde categories; §4.4 uses `Ver_p`.
 - **Gerbes and bands.** AlgebraicModuliForArithmeticGeometry Layer 4 owns gerbes on a site, bands,
   band-preserving equivalences, Isom torsors of objects and the `H²` classification; §3.3 applies it
   to `(Aff_k, fpqc)`.
@@ -701,18 +798,35 @@ banded gerbes of Layer 4.
 ### From PivotalSpherical
 
 The symmetric case of Layer 7 and Layers 1–2 (trace and dimension in a rigid symmetric category),
-for §3.5.
+for §4.4.
 
 ### From NonsymmetricTannakaReconstruction
 
-Boundary only: its Layer 4.1 compares its coend with neutral reconstruction; no statement here
-depends on it.
+- Conventions: corings, coalgebroids, bialgebroids and Hopf algebroids over a base algebra (Hai
+  2008, §§1.2, 1.5, 1.7); used in §2.1.
+- §1.0: coring reconstruction over a base algebra `R` (Hai 2008, Theorem 2.1.2) and the universal
+  property of `Coend_R(ω)`; §2.0: the bialgebroid and Hopf algebroid structure and the monoidal
+  equivalence (Hai 2008, Theorem 2.2.4, Corollary 2.2.5, Theorem 2.2.6), and over a commutative
+  base `B` the representability of monoidal transformations between the two pullbacks of `ω` by
+  `B ⊗_k B`-algebra maps from the coend, the commutativity of the coend of a braided fiber functor,
+  and faithful flatness over `B ⊗_k B` for `k` perfect (Bruguières 1994). Used in §2.2.
+
+### From HopfologicalAlgebra
+
+§7.3: the bicharacter-braided category of graded vector spaces, whose case `G = ℤ/2`,
+`χ(i, j) = (−1)^{ij}` is super vector spaces with the Koszul symmetry; used in §4.4.
+
+### From QuantumGroupsAtRootsOfUnity
+
+§9.2: the semisimplification of tilting modules, which for `SL₂` at `q = 1` in characteristic `p`
+is the Verlinde category `Ver_p`; used in §4.4.
 
 ## References
 
 - P. Deligne, *Catégories tannakiennes*, in The Grothendieck Festschrift, Vol. II, Progr. Math. 87,
   Birkhäuser, 1990, pp.111–195. [Author scan](https://publications.ias.edu/sites/default/files/60_categoriestanna.pdf).
-  §1 (1.2, 1.6, 1.9–1.16, pp.112–118), §§4–6, Théorème 7.1 (p.165), §8 (8.11–8.13, p.181).
+  §1 (1.2, 1.6, 1.9–1.16, pp.112–118), 2.13 (p.125), §§4–6, Théorème 7.1 (p.165), §8 (8.11–8.13,
+  p.181).
 - P. Deligne and J. S. Milne, [*Tannakian categories*](https://www.jmilne.org/math/xnotes/tc2018.pdf),
   revised version of LNM 900 (1982), dated November 4, 2018. Propositions 1.9, 1.13, 1.16;
   Theorem 3.2 and Remark 3.3, pp.30–31; Example 3.6, p.32; Definition 3.7, Example 3.8, Theorem 3.9,
@@ -726,3 +840,11 @@ depends on it.
 - P. Scholze and J. Weinstein, [*Berkeley lectures on p-adic geometry*](https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf),
   Annals of Math. Studies 207, 2020. Theorem 19.5.1 (Appendix to Lecture 19).
 - M. Broshi, *G-torsors over a Dedekind scheme*, J. Pure Appl. Algebra 217 (2013).
+- P. Deligne, [*Catégories tensorielles*](https://publications.ias.edu/sites/default/files/Tensorielles.pdf),
+  Moscow Math. J. 2 (2002), no. 2, 227–248. 0.5–0.6, 0.9, 1.4, Proposition 2.1, 4.5–4.6.
+- K. Coulembier, P. Etingof and V. Ostrik, *On Frobenius exact symmetric tensor categories*, Ann. of
+  Math. 197 (2023), no. 3, 1235–1279, arXiv:2107.02372. Theorem 1.1, Remark 1.3, §3, Corollary 4.11,
+  Theorem 5.5, Theorems 7.12–7.13 (numbering of the arXiv version).
+- A. Bruguières, *Théorie tannakienne non commutative*, Comm. Algebra 22 (1994), 5817–5860.
+- Phùng Hồ Hải, *Tannaka–Krein duality for Hopf algebroids*, Israel J. Math. 167 (2008), 193–225,
+  arXiv:math/0206113. §§1.5, 1.7.
