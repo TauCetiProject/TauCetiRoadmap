@@ -63,8 +63,9 @@ README's *Scope and ownership*. Property P, Property R, the theorem of Gabai, Me
 on the Weeks manifold and Li's rank-versus-genus theorem are stated, not proved, by this roadmap
 (Layers 5.3, 7.4 and 9.2). Beside the headlines, the `GL₂(ℤ)`-equivariance of slope values of
 Layer 5.1 is stated as a target of this roadmap, and so are the existence of Heegaard
-splittings of every genus at least the Heegaard genus (Layer 9.1) and of meridional pants
-decompositions of the boundary of the standard handlebody (Layer 9.4).
+splittings of every genus at least the Heegaard genus (Layer 9.1), the count of curves and pants
+in a pants decomposition of a closed surface (Layer 9.3, on the boundary surface of the standard
+handlebody) and the existence of meridional pants decompositions of that surface (Layer 9.4).
 
 Not stated here although statable: the smooth Poincaré theorem, for closed simply connected smooth
 `3`-manifolds and on Mathlib's `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 3`, which
@@ -99,6 +100,12 @@ Not statable at the pins:
   equivalence with `TauCeti.BraidGroup n` (Layer 4.12) are data; their content at the pin is
   `TauCeti.BraidWord.toBraid_eq_iff_wordEquiv`, `TauCeti.BraidWord.toBraid_append` and
   `TauCeti.BraidWord.toBraid_surjective`;
+* the results of Layers 9.1.1–9.1.3 and 9.4 on compact `3`-manifolds with boundary (the
+  standardness of Heegaard splittings of handlebodies, the Reidemeister–Singer theorem with
+  boundary, the behaviour of pants decompositions under stabilization): the pins have Heegaard
+  splittings only of closed manifolds into two pinned handlebodies, and no compression bodies or
+  stabilization; Hatcher–Thurston's connectivity of the pants graph (Layer 9.3) needs the pants
+  graph, a new definition on isotopy classes of multicurves;
 * Zeeman's conjecture (Layer 11.5) is statable, `TauCeti.ZeemanConjecture`, but open, so it is
   not asserted here; likewise the cosmetic surgery conjecture (Layer 5.3,
   `TauCeti.CosmeticSurgeryConjecture`), and the Akbulut–Kirby conjecture (Layer 5.3,
@@ -435,6 +442,22 @@ theorem exists_heegaardSplitting_genus_eq (M : Type u) [TopologicalSpace M] [T2S
     [ConnectedSpace M] [Nonempty (TauCeti.HeegaardSplitting M)] (n : ℕ)
     (hn : TauCeti.heegaardGenus M ≤ n) :
     ∃ s : TauCeti.HeegaardSplitting M, s.genus = n := by
+  sorry
+
+/-- Counting (Layer 9.3; Hatcher, *Pants decompositions of surfaces*, introduction): a family of
+pairwise disjoint embedded circles in the closed genus-`g` surface bounding
+`TauCeti.handlebody g`, `g ≥ 2`, whose complement has every connected component homeomorphic to
+the interior of the pair of pants `TauCeti.planarSurface 2`, has `3g − 3` circles, and the
+complement has `2g − 2` components. -/
+theorem card_pantsDecomposition_frontier_handlebody (g : ℕ) (hg : 2 ≤ g) (n : ℕ)
+    (c : Fin n → C(Circle, ℂ × ℝ))
+    (hc : ∀ i, Topology.IsEmbedding (c i) ∧ range (c i) ⊆ frontier (TauCeti.handlebody g))
+    (hdisj : Pairwise (fun i j => Disjoint (range (c i)) (range (c j))))
+    (hpants : ∀ x : ↥(frontier (TauCeti.handlebody g) \ ⋃ i, range (c i)),
+      Nonempty (connectedComponent x ≃ₜ interior (TauCeti.planarSurface 2))) :
+    n = 3 * g - 3 ∧
+      Nat.card (ConnectedComponents
+        ↥(frontier (TauCeti.handlebody g) \ ⋃ i, range (c i))) = 2 * g - 2 := by
   sorry
 
 /-- Meridional pants decompositions (Layer 9.4): for `g ≥ 2` the boundary surface of the standard

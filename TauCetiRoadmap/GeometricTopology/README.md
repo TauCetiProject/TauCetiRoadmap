@@ -110,7 +110,7 @@ Akbulut–Kirby statement of Layer 5.3. Layer 9 also needs the bicollars of Laye
 Layer 9, Haken's lemma of Layer 9.2 precedes the ∂-reduction lemma of 9.1.1 and the standardness
 and Reidemeister–Singer theorems of 9.1.3, which the Reidemeister–Singer bullet of 9.1 consumes;
 the pants decompositions of Layer 9.3 need only Layers 1.7, 1.7.2, 5.1 and 11.2.1 and precede
-9.4. Layer 9.1.2 consumes GraphsOfSpaces (open PR 3773) §6.1, which rests on Tau Ceti alone
+9.4. Layer 9.1.2 consumes GraphsOfSpaces §6.1, which rests on Tau Ceti alone
 (GraphsOfSpaces consumes this roadmap only in its §6.2), so the graph of targets stays acyclic.
 Layer 10.3 needs in addition the pinned Euler classes of foliations and Euler class inequalities,
 and the irreducibility of closed hyperbolic `3`-manifolds of Layer 7.3.
@@ -9048,10 +9048,10 @@ of genus `g` is **minimal** when it has `g` discs. Prove:
    system (van Kampen, `TauCeti.isPushout_fundamentalGroup`, across the attached `2`-handles of
    9.1.1 item 3).
 5. **The graph of groups of a disc system.** Each disc of `Δ` is bicollared in `C` by its
-   thickening, reparametrized along `(−1, 1) ≃ ℝ` (`TauCeti.IsBicollar`), so GraphsOfSpaces (open PR
-   3773) §6.1 applies: for any basing, `π₁(C, x)` is isomorphic to the fundamental group `π₁(𝔸, T)`
+   thickening, reparametrized along `(−1, 1) ≃ ℝ` (`TauCeti.IsBicollar`), so GraphsOfSpaces §6.1
+   applies: for any basing, `π₁(C, x)` is isomorphic to the fundamental group `π₁(𝔸, T)`
    of the graph of groups over `Γ_Δ` whose vertex groups are the `π₁(C_v)` and whose edge groups are
-   trivial (`bicollarFundamentalGroupEquiv`), that is to the free product of the `π₁(C_v)` with a
+   trivial (GraphsOfSpaces' proposed `bicollarFundamentalGroupEquiv`), that is to the free product of the `π₁(C_v)` with a
    free group of rank `b₁(Γ_Δ)`. For a handlebody every vertex group is free (9.1, item 2 of
    9.1.1).
 6. **Curves disjoint from the discs lie in one vertex group.** If a closed curve `γ` in `C` is
@@ -9082,7 +9082,7 @@ of genus `g` is **minimal** when it has `g` discs. Prove:
   the solid torus such a disc cuts off a ball, and it does not lower the genus.
 
 *Needs:* Layer 9.1.1, Layer 9.1, Layer 1.1, Layer 1.5, Layer 8.1 (Dehn's lemma); GraphsOfSpaces
-(open PR 3773) §6.1 (and through it §§3.3 and 5.1); FreeGroupsAndLimitGroups §4.7; Tau Ceti
+§6.1 (and through it §§3.3 and 5.1); FreeGroupsAndLimitGroups §4.7; Tau Ceti
 `TauCeti.IsBicollar`, `TauCeti.planarSurface`, `TauCeti.handlebody`, `TauCeti.GraphOfGroups`,
 `TauCeti.isPushout_fundamentalGroup`,
 `TauCeti.nonempty_fundamentalGroup_handlebody_mulEquiv_freeGroup`.
@@ -9234,7 +9234,7 @@ Let `F` be a compact connected oriented smooth surface of genus `g` with `b` bou
 `χ(F) = 2 − 2g − b < 0`, and write `ξ(F) = 3g − 3 + b`. A **curve** is a smooth embedded circle in
 the interior of `F`, the image of a `TauCeti.SmoothCircleEmbedding`; it is **essential** when it
 bounds no embedded disc in `F` and cobounds no embedded annulus with a boundary circle of `F`
-(the essential two-sided curves of SurfaceTopology Layer 9's `IsEssential`, transported along
+(the essential two-sided curves of SurfaceTopology Layer 9's proposed `IsEssential`, transported along
 Layer 11.2.1's comparison of smooth and topological surfaces; on an oriented surface every curve
 is two-sided). A **multicurve** is a finite set of pairwise disjoint essential curves no two of
 which cobound an embedded annulus. A **pair of pants** is a compact connected surface of genus
@@ -9281,10 +9281,9 @@ carries the cuffs of one onto the cuffs of the other. Prove:
    (an S-move, when the component of `F` cut along `P ∖ {β}` containing `β` has type `(1, 1)`) or
    in two points (an A-move, type `(0, 4)`) gives a pants decomposition. The **pants graph**
    `𝒫(F)` (as a `SimpleGraph`) has the isotopy classes of pants decompositions as vertices and
-   the elementary moves as edges. Prove that `𝒫(F)` is connected (Hatcher–Thurston, *A
-   presentation for the mapping class group of a closed orientable surface*; Hatcher,
-   *Pants decompositions of surfaces*, where it is the `1`-skeleton of the pants complex;
-   Hatcher–Lochak–Schneps). Route: induction on `ξ(F)`. For `ξ(F) = 1` the pants graph is the
+   the elementary moves as edges. Prove that `𝒫(F)` is connected (Hatcher–Thurston, as recorded
+   in the introduction of Hatcher, *Pants decompositions of surfaces*, where `𝒫(F)` is the
+   `1`-skeleton of the pants complex, whose simple connectivity is that paper's Theorem). Route: induction on `ξ(F)`. For `ξ(F) = 1` the pants graph is the
    Farey graph of item 5, connected by the Euclidean algorithm. For `ξ(F) ≥ 2`, two pants
    decompositions sharing a cuff `α` are joined inside `F` cut along `α`, a disjoint union of
    surfaces of smaller `ξ` whose pants graphs are connected by induction (moves there are moves
@@ -9296,7 +9295,9 @@ carries the cuffs of one onto the cuffs of the other. Prove:
    curves and edges the pairs with disjoint non-isotopic representatives, is connected when
    `ξ(F) ≥ 2` (Farb–Margalit, Theorem 4.3, by their surgery argument), on the bigon criterion
    (Farb–Margalit, Proposition 1.7: two transverse curves meet minimally in their isotopy classes
-   exactly when they bound no embedded bigon), which is a target here.
+   exactly when they bound no embedded bigon). For closed oriented surfaces of genus at least two
+   the bigon criterion is TeichmullerGeometry §5.5's, consumed here; for `F` with boundary it is a
+   target here, by the same route through the universal cover.
 
 **Checks.**
 - *Genus two.* A closed surface of genus two has pants decompositions with `3` cuffs and `2`
@@ -9316,7 +9317,8 @@ carries the cuffs of one onto the cuffs of the other. Prove:
 
 *Needs:* Layer 1.7 (classification and genus), Layer 1.7.2 (cutting, mapping class groups,
 `Mod⁺(T²)`), Layer 11.2.1 (smooth and topological curves), Layer 5.1 (slopes on a torus);
-SurfaceTopology Layer 9 (essential curves and cutting, in the topological and PL setting); Tau
+SurfaceTopology Layer 9 (essential curves and cutting, in the topological and PL setting);
+TeichmullerGeometry §5.5 (the bigon criterion on closed surfaces); Tau
 Ceti `TauCeti.SmoothCircleEmbedding`, `TauCeti.planarSurface`; Mathlib `SimpleGraph`,
 `SimpleGraph.Connected`.
 
@@ -9387,13 +9389,15 @@ curve of each class of the boundaries of the discs of `Δ` under cobounding an a
   `2h − 2` pants to `3h` and `2h`, as item 3 adds three cuffs and replaces one pants by three.
 
 *Needs:* Layer 9.1.1, Layer 9.1.2, Layer 9.1.3, Layer 9.3, Layer 8.1 (Alexander's theorem and
-Dehn's lemma); GraphsOfSpaces (open PR 3773) §6.1; FreeGroupsAndLimitGroups §4.7; Tau Ceti
+Dehn's lemma); GraphsOfSpaces §6.1; FreeGroupsAndLimitGroups §4.7; Tau Ceti
 `TauCeti.handlebody`, `TauCeti.planarSurface`.
 
 `Suggested.lean` states the stabilization statement of 9.1 for the pinned splittings as
-`exists_heegaardSplitting_genus_eq` and the meridional pants decomposition of item 1 for the
-pinned standard handlebody, in topological form, as
-`exists_meridional_pantsDecomposition_frontier_handlebody`; both proofs are targets of this layer.
+`exists_heegaardSplitting_genus_eq`, the count of 9.3 item 1 for closed surfaces on the boundary
+of the pinned standard handlebody as `card_pantsDecomposition_frontier_handlebody`, and the
+meridional pants decomposition of item 1 for the pinned standard handlebody, in topological form,
+as `exists_meridional_pantsDecomposition_frontier_handlebody`; all three proofs are targets of
+this layer.
 
 ### Examples
 
@@ -9418,7 +9422,7 @@ the native splitting of `S¹ × S²`), Layer 7.2 (hyperbolic manifolds for Li's 
 Tau Ceti's van Kampen theorem; the native handlebodies, splittings, genus, rank inequality
 and rank-versus-genus declarations of the supplier contracts.
 Layers 9.1.1–9.1.3 and 9.4 also need Layer 3.3 (isotopy extension and the disc theorem), Layer 8.1
-(Dehn's lemma and Alexander's theorem), Layer 11.2.1, GraphsOfSpaces (open PR 3773) §6.1 and
+(Dehn's lemma and Alexander's theorem), Layer 11.2.1, GraphsOfSpaces §6.1 and
 FreeGroupsAndLimitGroups §4.7; Layer 9.3 needs only Layers 1.7, 1.7.2, 5.1 and 11.2.1 and
 SurfaceTopology Layer 9.
 
@@ -10403,7 +10407,7 @@ This roadmap owns the following, by layer.
   Scharlemann–Thompson theorem for `F × [0, 1]` and the Reidemeister–Singer theorem with boundary
   (Layer 9.1.3); essential curves, multicurves and pants decompositions of compact orientable
   surfaces, their counts, existence and extension, the slopes of curves on the one-holed torus and
-  the four-holed sphere, the bigon criterion, the connectivity of the curve graph and of the pants
+  the four-holed sphere, the bigon criterion for surfaces with boundary, the connectivity of the curve graph and of the pants
   graph (Layer 9.3); and meridional and adapted pants decompositions of Heegaard surfaces and
   their behaviour under stabilization (Layer 9.4). Heegaard surfaces here are orientable;
   strongly irreducible splittings, untelescoping and the Casson–Gordon theorem on weakly reducible
@@ -10591,7 +10595,7 @@ This roadmap leaves the following to other roadmaps.
   circles of complete disc systems on both sides), their handleslide, isotopy and stabilization
   moves and the connectivity of disc systems under slides are HeegaardFloer's (its §6.1) and
   CombinatorialHeegaardFloer's, which consume Layer 9; the van Kampen theorem for graphs of spaces
-  and bicollared splittings is GraphsOfSpaces' (open PR 3773, its §6.1, consumed by Layer 9.1.2),
+  and bicollared splittings is GraphsOfSpaces' (its §6.1, consumed by Layer 9.1.2),
   and Bass–Serre theory is FreeGroupsAndLimitGroups' (its Layer 4); the PL and topological theory of
   curves, cutting and mapping classes of surfaces is SurfaceTopology's (its Layer 9);
   Fenchel–Nielsen coordinates and the hyperbolic geometry of pants are TeichmullerGeometry's (its
@@ -11254,10 +11258,10 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
 
 ### From TauCetiRoadmap.GraphsOfSpaces
 
-GraphsOfSpaces (draft roadmap pull request 3773), §6.1 (*Splitting along a bicollared
+GraphsOfSpaces §6.1 (*Splitting along a bicollared
 subspace*): for a closed bicollared image of a space `N` in a locally path-connected space `M`,
 the dual graph of spaces, the homotopy equivalence of `M` with its total space, and
-`bicollarFundamentalGroupEquiv`, the isomorphism of `π₁(M)` with the fundamental group of the
+the proposed `bicollarFundamentalGroupEquiv`, the isomorphism of `π₁(M)` with the fundamental group of the
 based dual graph of groups, with no injectivity hypothesis; and, through its §5.1, the
 `π₁`-injectivity of the pieces when the edge maps are injective. Layer 9.1.2 consumes it for a
 compression body cut along a disc system, the thickenings of the discs supplying the bicollars and
@@ -11272,11 +11276,18 @@ uniqueness of the vertex group containing a nontrivial element when the edge gro
 
 ### From TauCetiRoadmap.SurfaceTopology
 
-SurfaceTopology (roadmap pull request 271), Layer 9 (*Curves, cutting, and mapping class
-groups*): simple closed curves and proper arcs in compact topological surfaces, `IsEssential`,
-`IsSeparating` and `IsTwoSided`, and cutting along curves with its Euler characteristic and
-boundary counts. Layer 9.3 identifies its smooth essential curves and cutting with these through
-Layer 11.2.1, and consumes nothing else from that roadmap.
+SurfaceTopology Layer 9 (*Curves, cutting, and mapping class groups*): simple closed curves and
+proper arcs in compact topological surfaces, its proposed `IsEssential`, `IsSeparating` and
+`IsTwoSided`, and cutting along curves with its Euler characteristic and boundary counts. Layer 9.3
+identifies its smooth essential curves and cutting with these through Layer 11.2.1, and consumes
+nothing else from that roadmap.
+
+### From TauCetiRoadmap.TeichmullerGeometry
+
+§5.5 (*Curve systems and the smooth adapters for the Alexander method*): the bigon criterion for
+transverse smooth simple closed curves on a closed oriented surface of genus at least two
+(Farb–Margalit, Proposition 1.7). Layer 9.3 item 7 consumes it for closed surfaces; §5.5 rests on
+Layer 11.2.1 and Layer 3.4 of this roadmap, not on Layer 9, so the graph of targets stays acyclic.
 
 ### From TauCetiRoadmap.DifferentialGeometry
 
@@ -11599,13 +11610,16 @@ unit disc, where the gauge is the norm.
   boundary), §3.1 and Lemma 3.1 (stabilization), Propositions 3.3 and 3.6, Theorem 7.1 with its
   proof (Lei's argument). A. Casson, C. McA. Gordon, *Reducing Heegaard splittings*, Topology Appl.
   27 (1987), 275–283: Section 1 and Lemma 1.1. F. Lei, *On stability of Heegaard splittings*, Math.
-  Proc. Cambridge Philos. Soc. 129 (2000), 55–57. M. Scharlemann, A. Thompson, *Heegaard
+  Proc. Cambridge Philos. Soc. 129 (2000), 55–57: its theorem, that any two Heegaard splittings
+  of a compact `3`-manifold have a common stabilization (Scharlemann's Theorem 7.1), and its
+  proof. M. Scharlemann, A. Thompson, *Heegaard
   splittings of (surface) × I are standard*, Math. Ann. 295 (1993), 549–564.
 - A. Hatcher, W. Thurston, *A presentation for the mapping class group of a closed orientable
-  surface*, Topology 19 (1980), 221–237. A. Hatcher, *Pants decompositions of surfaces*, arXiv
-  math/9906084 (1999): the introduction (counts, S-moves and A-moves, the Example after the
-  Theorem). A. Hatcher, P. Lochak, L. Schneps, *On the Teichmüller tower of mapping class groups*,
-  J. Reine Angew. Math. 521 (2000), 1–24. Farb–Margalit, *A Primer on Mapping Class Groups*, also:
+  surface*, Topology 19 (1980), 221–237: the connectivity of the pants graph, as recorded in the
+  introduction of the next reference (Layer 9.3 item 6). A. Hatcher, *Pants decompositions of
+  surfaces*, arXiv math/9906084 (1999): the introduction (counts, S-moves and A-moves), the
+  Theorem (the pants complex) and the Example after it (slopes on the surfaces of types `(1, 1)`
+  and `(0, 4)`). Farb–Margalit, *A Primer on Mapping Class Groups*, also:
   Proposition 1.7 (the bigon criterion) and Theorem 4.3 (connectivity of the complex of curves),
   for Layer 9.3.
 - D. Calegari, *Foliations and the Geometry of 3-Manifolds*, Oxford (2007),
