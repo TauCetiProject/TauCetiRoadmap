@@ -702,8 +702,7 @@ For every finite set `U` of natural numbers, `Σ_{p∈U} err₀(p)·log p ≤ u_
 
 ### 2.4 Definitions: induced primes, marked sets and integral source forms
 
-*Origin:* definitions and conventions; in (d), the lattice of forms with integral coefficients, with the definition of
-[ShortProof] (gauge at most `1` at the base point `1`) as its criterion.
+*Origin:* definitions and conventions.
 
 *Method of the formal proof:* none: these are definitions.
 
@@ -715,18 +714,16 @@ pull-back of `PadicComplexInt p` along `ι∘σ` (Mathlib `ValuationSubring.coma
 from its set of complex conjugates, and every `𝔩 ∈ Λ` is `w_τ` for some `τ ∈ Φ_a`. It is a *full mark* if
 moreover, for every `τ ∈ Φ_a`, `w_τ ∈ Λ` or `w̄_τ ∈ Λ`.
 (c) `Φ(Λ) := {σ ∈ Φ : w_σ ∈ Λ}`, and `A_𝔩 := a·#{τ ∈ Φ_a : w_τ = 𝔩}`.
-(d) The *integral source forms* `𝓜_ι` are the source forms with integral coefficients at `ι`: the `φ ∈ 𝒮` whose
-form with `p`-adic coefficient action `φ_ι` (AdelicUnitaryGroupsAndAlgebraicModularForms §8.6 (a)) lies in the
-module `S(K₀, 𝒪_{ℂ_p} ⊗ W_ℤ)` of AutomorphicFormsOnReductiveGroups §7.4, for the level `K₀` of the source forms and
-the lattice `𝒪_{ℂ_p} ⊗ W_ℤ`, `W_ℤ` the `ℤ`-span of the integral basis of the source weight. They form an
-`𝒪_ι`-module. By AdelicUnitaryGroupsAndAlgebraicModularForms §8.6 (b), `𝓜_ι` is the module of the source forms of
-gauge at most `1` at the base point `1`: this equivalent criterion is the form in which Layers 3, 4 and 6 use `𝓜_ι`.
+(d) The *integral source forms* `𝓜_ι` are the source forms of gauge at most `1` at the base point `1`; they
+form an `𝒪_ι`-module.
+
+**In standard terms.** `𝓜_ι` is the lattice of source forms with integral coefficients at `ι`: the `φ ∈ 𝒮` whose
+form with `p`-adic coefficient action lies in the module `S(K₀, 𝒪_{ℂ_p} ⊗ W_ℤ)` of AutomorphicFormsOnReductiveGroups
+§7.4, `W_ℤ` the `ℤ`-span of the integral basis of the source weight (AdelicUnitaryGroupsAndAlgebraicModularForms
+§8.6 (a), (b)); this remark is not used by the route.
 
 *Needs:* 2.1; OneSidedPrimeSumBoundsAndAdmissibleData §2.2 (the infinite places as embeddings of `E`), §3.2 (the
-a-places and the scale `a`); ThetaLiftChainsAndTheSeesawIdentity §2.8 (source forms);
-AdelicUnitaryGroupsAndAlgebraicModularForms §8.6 (a), (b) (the form with `p`-adic coefficient action of an algebraic
-form on a standard definite space, and integrality of its values as the gauge bound); AutomorphicFormsOnReductiveGroups
-§7.4 (level forms with a lattice of coefficients).
+a-places and the scale `a`); ThetaLiftChainsAndTheSeesawIdentity §2.8 (source forms).
 
 [ShortProof], `New/UpperBound/Divisibility/MarkedPrimes.lean` (`New.Data.inducedPlace`, `New.Data.IsMarked`,
 `New.Data.IsFullMark`, `New.Data.placesInducing`, `New.Data.heckeScalingExponent`, `New.Data.integralSourceForms`)
@@ -1600,8 +1597,7 @@ The rings `𝒪_ι`, over which 4.8 and 4.9 are stated, are valuation rings that
 Fitting ideal, in (c) and (d). [ShortProof] proves the implication of OneSidedPrimeSumBoundsAndAdmissibleData §1.1 (f),
 on which §7.3 (d) of that roadmap rests, and states no equivalence.
 
-*Method:* (a) is OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (d) for the basis `ε_1, …, ε_n` of `M`. (b) By 2.4 (d),
-`𝓜_ι` is the module of the source forms of gauge at most `1` at the base point `1`. By
+*Method:* (a) is OneSidedPrimeSumBoundsAndAdmissibleData §7.3 (d) for the basis `ε_1, …, ε_n` of `M`. (b) By
 AdelicUnitaryGroupsAndAlgebraicModularForms §6.6 (b), every class of the level `K₀` of the source forms has a
 representative whose components at the places above `p` are integral with integral inverse. By §6.6 (a) of that
 roadmap, the gauge of the value of a source form at a point is the same at all points of a class (it does not change
@@ -1731,10 +1727,10 @@ invertible matrix; [ShortProof] `Lib/General/LinearAlgebra/IntegralLattices.lean
   ThetaLiftChainsAndTheSeesawIdentity.
 - The numbers `I_p`, `v(π_p)`, `γ_p`, the predicted divisibility of a family of Young diagrams and the standard
   data: DivisibilityOfThetaDerivatives.
-- The form with `p`-adic coefficient action of an algebraic form and the integrality of its values, through which
-  `𝓜_ι` is defined (2.4 (d)): AdelicUnitaryGroupsAndAlgebraicModularForms §8.6 and AutomorphicFormsOnReductiveGroups
-  §7.4. The rings `𝒪_ι` and the valuation rings of `E` at the induced primes (Conventions, 2.4 (a)) are pull-backs of
-  the ring of integers of `ℂ_p` (Mathlib `PadicComplexInt`, `ValuationSubring.comap`); Fitting ideals (6.1): Tau Ceti
+- The lattice of algebraic forms with integral coefficients, with which the remark of 2.4 identifies `𝓜_ι`:
+  AdelicUnitaryGroupsAndAlgebraicModularForms §8.6 and AutomorphicFormsOnReductiveGroups §7.4. The rings `𝒪_ι` and
+  the valuation rings of `E` at the induced primes (Conventions, 2.4 (a)) are pull-backs of the ring of integers of
+  `ℂ_p` (Mathlib `PadicComplexInt`, `ValuationSubring.comap`); Fitting ideals (6.1): Tau Ceti
   `TauCeti.fittingIdeal`.
 - ThetaLiftsForDefiniteUnitaryGroups §2.2 states the Hecke equivariance of a theta lift at a split place in Satake
   form, in every residue characteristic and for every conductor, through the type-II models of the metaplectic
@@ -1779,9 +1775,8 @@ data at `p`); §4.11 (d) (divisibility of Schur entries of jets with charges).
 ### From other roadmaps
 
 AdelicUnitaryGroupsAndAlgebraicModularForms §6.6 (a), (b) (the gauge at the points integral above `p`, and
-representatives integral above `p`, for Layer 6), §8.6 (a), (b) (the form with `p`-adic coefficient action and the
-gauge criterion for its integrality, for 2.4 (d)); AutomorphicFormsOnReductiveGroups §7.4, §7.5 (algebraic forms of a
-level, with a lattice of coefficients, Hecke operators of double cosets, levels with trivial stabilisers);
+representatives integral above `p`, for Layer 6); AutomorphicFormsOnReductiveGroups §7.4, §7.5 (algebraic forms of a
+level, Hecke operators of double cosets, levels with trivial stabilisers);
 AuxiliaryAlgebraAndAnalysisForThetaLifts §1.3 (the weighted combinatorial Nullstellensatz with multiplicity);
 HermitianFormsAndLattices §4.12 (a) (short vectors, linearly independent over `E`, in a lattice of the genus of the
 standard lattice), §5.1 (the class set of a genus as a double coset space, for 5.1 (b));
