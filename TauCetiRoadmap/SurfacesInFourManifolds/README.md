@@ -334,17 +334,22 @@ equal to the product of a tube of `∂f` in `∂W` with the collar coordinate.
   the product of a tube of `∂f` with the end coordinate (a product metric makes the normal
   exponential a product there), and restrict to `W`. The resulting data satisfy
   `TauCeti.IsTubularNeighborhood` on the interior.
+- **Relative uniqueness.** Prove the relative form of GeometricTopology 1.5's uniqueness: two
+  tubes of an embedding between boundaryless manifolds that agree on a neighbourhood of a
+  closed set `C` are isotopic through tubes by an isotopy fixed near `C`, realized by a
+  diffeotopy fixing `f(S)` and the identity near the image of `C` (the linearization of the
+  fibre derivative and the radial shrinking of Hirsch, Chapter 4, Theorem 5.3, are the
+  identity where the tubes agree).
 - **Uniqueness.** Two neat tubes of `f` are isotopic through neat tubes by an isotopy fixed on
-  the zero section, and the isotopy is the trace of a diffeotopy of `W` fixing `f(S)`, which
-  is the identity outside a compact neighbourhood of `f(S)` and preserves `∂W`: apply
-  GeometricTopology 1.5's uniqueness by a diffeotopy to the extensions, with the product
-  structure on the ends kept by GeometricTopology 1.5's relative statement on the boundary
-  tube first.
+  the zero section, realized by a diffeotopy of `W` fixing `f(S)`, preserving `∂W` and equal
+  to the identity outside a compact neighbourhood of `f(S)`: first make the boundary tubes in
+  `∂W` agree by GeometricTopology 1.5's diffeotopy of `∂W`, spread as a product over the collar
+  of `W`, then apply the relative form to the cylindrical extensions with `C` the ends.
 - **Disc bundles.** For a metric on `ν_f`, the image of the closed unit disc bundle is a
-  compact codimension-zero submanifold of `W` with corners along `∂S × S¹` when `∂S` is
-  nonempty; its complement's closure is the exterior of `f`. For closed `S` in the interior of
-  `W` the exterior is a compact manifold with boundary the circle bundle, GeometricTopology
-  1.5's sphere-bundle statement.
+  compact codimension-zero submanifold of `W`, with corners along the sphere bundle over `∂S`
+  when `∂S` is nonempty; the closure of its complement is the exterior of `f`. For closed `S`
+  in the interior of a compact `W`, the exterior is a compact manifold with boundary the sphere
+  bundle, GeometricTopology 1.5's sphere-bundle statement.
 
 *Needs:* §§1.3, 2.1; Tau Ceti `TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_subset`,
 `TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_riemannian_subset`,
@@ -515,9 +520,9 @@ their sum.
   as intersection sign (Convention 8); and for oriented neat surfaces `F`, `G` in `D⁴` with
   disjoint boundaries meeting transversally, `F · G = lk(∂F, ∂G)` (3.3).
 - **Seifert framing.** Consequently, for a connected neat oriented surface in `D⁴` bounded by a
-  knot `K`, the boundary framings that extend over the surface are exactly those of the
-  Seifert framing of `K` (GeometricTopology 4.1), and for a link the framings with
-  `Σᵢ nᵢ = −Σ_{i≠j} lk(Lᵢ, Lⱼ)`.
+  knot `K`, the boundary framings that extend over the surface are exactly those in the class
+  of the Seifert framing of `K` (GeometricTopology 4.1), and for a connected surface bounded
+  by a link `L` they are the framings with `Σᵢ nᵢ = −Σ_{i≠j} lk(Lᵢ, Lⱼ)`.
 
 **Checks.**
 - *Flat disc.* The flat disc bounded by the unknot `U` has `e(f; φ₀) = 0` for the Seifert
@@ -570,10 +575,13 @@ mod-`2` fundamental class.
   compact neighbourhoods).
 - **Linking numbers as intersections.** For oriented neat surfaces `F`, `G` in `D⁴` with
   disjoint boundaries, transverse to each other, `F · G = lk(∂F, ∂G)` (Rolfsen, *Knots and
-  Links*, Chapter 5, Section D). Route: both sides are bilinear and change by the same amount
-  under band moves; reduce, by Seifert surfaces pushed into `D⁴` (GeometricTopology 4.3), to
-  `F` a pushed-in Seifert surface of `∂F` and `G` meeting `S³ × [r, 1]` in `∂G × [r, 1]`,
-  where the intersections are those of `∂G` with the Seifert surface, whose signed count is the
+  Links*, Chapter 5, Section D). Route: `F · G` depends only on `∂F` and `∂G`, since replacing
+  `F` by `F'` with the same boundary changes it by the intersection of `G` with the closed
+  surface `F ∪ −F'` (after a collar adjustment), which is null-homologous because
+  `H₂(D⁴) = 0`; then compute with staggered pushed-in Seifert surfaces (GeometricTopology 4.3):
+  `F` the Seifert surface `V` of `∂F` placed at radius `ρ` together with `∂F × [ρ, 1]`, and `G`
+  equal to `∂G × [r, 1]` with `r < ρ` capped by a Seifert surface of `∂G` at radius `r`. The
+  only intersections are those of `V` with `∂G` at radius `ρ`, whose signed count is the
   homological linking number of GeometricTopology 4.1.
 - **Boundary of the relative class.** The connecting map `H₂(W, ∂W) → H₁(∂W)` sends the
   relative class of a neat oriented surface to the class of its boundary link.
@@ -702,12 +710,11 @@ framing (`FramedSurface.ofProd`), and its parallel copies are the slices `Σ × 
 holds in `Σ × D²` (Layer 1.1's disc products), and in particular for the core torus
 `T² × {0}` of `T² × D²`.
 
-- **Framed embeddings.** A smooth embedding `ι : Σ × D² → W` into the interior (or, for `Σ`
-  with boundary, a neat embedding of the manifold with corners `Σ × D²` meeting `∂W` in
-  `∂Σ × D²`) determines a framed surface `ι|_{Σ × {0}}` with framing `dι(e₁), dι(e₂)`, and its
-  parallel copies are `ι(Σ × {p})`. Conversely every framed surface arises this way, and two
+- **Framed embeddings.** For closed `Σ`, a smooth embedding `ι : Σ × D² → W` into the interior
+  determines a framed surface `ι|_{Σ × {0}}` with framing `dι(e₁), dι(e₂)`, and its parallel
+  copies are `ι(Σ × {p})`. Conversely every framed closed surface arises this way, and two
   framed embeddings with the same framed core are isotopic rel the core (2.2's uniqueness for
-  the trivial bundle).
+  the trivial bundle). For neat `Σ` with boundary, framings stay bundle data (2.4).
 - **Framed isotopy classes.** Isotopy classes of framed embeddings of `Σ × D²` correspond
   bijectively to isotopy classes of pairs (surface, homotopy class of framing), under the
   isotopy transport of 2.4.
@@ -762,9 +769,8 @@ Let `f, g : Σ → W` be neat embeddings of compact `Σ`, with `f = g` on a neig
   orientation-preserving diffeomorphism `ψ` of `Σ` that is the identity near `∂Σ`.
 
 Prove that each relation is an equivalence relation (by `TauCeti.SmoothIsotopy` and
-`TauCeti.Diffeotopy` composition and reversal), that ambient isotopy rel boundary implies neat
-isotopy rel boundary (`TauCeti.Diffeotopy.smoothIsotopy`), and that these relations are
-preserved by gluing along the boundary (Layer 6.3).
+`TauCeti.Diffeotopy` composition and reversal), and that ambient isotopy rel boundary implies
+neat isotopy rel boundary (`TauCeti.Diffeotopy.smoothIsotopy`).
 
 *Needs:* Layer 1; Tau Ceti `TauCeti.SmoothIsotopy`, `TauCeti.Diffeotopy`,
 `TauCeti.Diffeotopy.final`, `TauCeti.Diffeotopy.smoothIsotopy`.
@@ -914,8 +920,7 @@ collars carried by the surfaces) with `Σ = Σ₁ ∪ Σ₂` glued along the lin
   (5.1) give equivalent glued surfaces. So gluing induces
   `Surf(W₁; L ⊔ L₁) × Surf(W₂; ψ(L)ʳ ⊔ L₂) → Surf(W; L₁ ⊔ L₂)` (with `ʳ` the reversed link),
   associative and unital up to the canonical diffeomorphisms, the unit being the product
-  cylinder `(Y × [0, 1], L × [0, 1])` (Layer 1.3's exterior collar statement of
-  GeometricTopology 1.3).
+  cylinder `(Y × [0, 1], L × [0, 1])` (GeometricTopology 1.3's exterior collars).
 - **Euler characteristics** add (3.4).
 - **Relative normal Euler numbers** add: for a nowhere-zero normal section `φ` of `L` in `Y₁`
   (transported by `ψ` to `Y₂`) and boundary sections `φ₁`, `φ₂` on the remaining boundary,
@@ -963,8 +968,9 @@ and let `f : Σ → W` be a collared neat surface.
   diffeomorphism of pairs fixed near `Σ`.
 - **Non-separating `Y`.** For closed non-separating two-sided `Y`, the cut manifold has two
   boundary copies of `Y`, and regluing them by the identity recovers `(W, Σ)`.
-- **Invariance.** The class of `(W₋, Σ₋)` and `(W₊, Σ₊)` in `Surf(W±; ±(Σ ∩ Y) ⊔ ·)` is
-  determined by the isotopy class of `Σ` rel boundary through surfaces transverse to `Y`.
+- **Invariance.** An isotopy of `Σ` rel boundary through surfaces transverse to `Y` restricts
+  to an isotopy of the links `Σ ∩ Y` in `Y`, and the classes of `Σ₋` and `Σ₊` (6.1) correspond
+  under the bijections of 6.1 induced by that link isotopy.
 
 **Checks.**
 - *Shell decomposition.* Cutting `D⁴` along the sphere of radius `1/2` is the decomposition of
@@ -1025,9 +1031,10 @@ bands, elementary handle step).
 ### 7.2 Surfaces in the four-ball as capped link cobordisms
 
 - Every surface in `D⁴` bounded by `L` is isotopic rel boundary to one disjoint from the ball of
-  radius `r` for some `r > 0`: if the surface meets `0`, move it off `0` by a small translation
-  supported away from `S³` (a surface has codimension two, so `0` can be avoided by a generic
-  translation, TangentialBordism 2.1); compactness gives `r`. By the shell decomposition (1.1),
+  radius `r` for some `r > 0`: the surface is a null set in `D⁴`, so some point `q` near `0`
+  misses it, and a compactly supported diffeotopy of the interior carrying `q` to `0` (Tau
+  Ceti's homogeneity lemma, consumed in GeometricTopology 3.3) moves the surface off `0`;
+  compactness gives `r`. By the shell decomposition (1.1),
   such a surface is the empty surface in the small ball composed (6.2, capping) with a link
   cobordism in `S³ × [r, 1]` from the empty link to `L`.
 - Consequently every surface in `D⁴` bounded by `L` is isotopic rel boundary to one on which
@@ -1039,21 +1046,23 @@ bands, elementary handle step).
 - *Flat disc.* The flat disc bounded by the unknot, minus the small ball, is the birth of an
   unknot followed by the product, with one minimum and `χ = 1`.
 
-*Needs:* §§1.1, 6.2, 7.1; TangentialBordism 2.1 (transversality).
+*Needs:* §§1.1, 6.2, 7.1; GeometricTopology 3.3 (homogeneity).
 
 ### 7.3 Movies
 
 Movie presentations of link cobordisms are KhovanovHomology's: the movies of plane diagrams and
 local events (KhovanovHomology 7.4), the movie presentation theorem with the Carter–Saito
 movie moves (7.5), and the movie Euler count (7.6), all in `ℝ³ × [0, 1]` through the affine
-chart of KhovanovHomology 7.3. This roadmap does not rebuild them. Prove the comparison: a
-surface in `S³ × [0, 1]` in Morse position (7.1) avoiding the infinity cylinder of
-KhovanovHomology 7.3, whose regular levels have generic projections away from finitely many
-heights, determines a movie of KhovanovHomology 7.4 whose realization is equivalent rel boundary
-to the surface; its movie Euler count is the Morse count of 7.1. Link cobordisms between knots,
-their genus and the signature bounds are GeometricTopology 6.5's.
+chart of KhovanovHomology 7.3. This roadmap does not rebuild them and adds only the
+identification. For links `L₀`, `L₁` avoiding the point at infinity, every surface in
+`S³ × [0, 1]` bounded by `−L₀ ⊔ L₁` is isotopic rel boundary to one avoiding the infinity
+cylinder (an arc meets a generic surface in no point, `1 + 2 < 4`; TangentialBordism 2.1),
+hence through 6.2 is a link cobordism of KhovanovHomology 7.3's affine chart, which
+KhovanovHomology 7.5 presents by a movie; the movie Euler count of KhovanovHomology 7.6 is
+then the Morse count of 7.1, both being `χ(Σ)`. Link cobordisms between knots, their genus and
+the signature bounds are GeometricTopology 6.5's.
 
-*Needs:* §7.1; KhovanovHomology 7.3–7.6; GeometricTopology 6.5.
+*Needs:* §§6.2, 7.1; KhovanovHomology 7.3–7.6; GeometricTopology 6.5; TangentialBordism 2.1.
 
 ### Examples
 
