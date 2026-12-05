@@ -561,8 +561,8 @@ factorization).
 
 - `N = 2, 3` by the cascade algorithm (step `2^{−11}`): `∫ φ = 1`, `‖φ‖ = 1`, translates
   orthogonal to `2 · 10⁻⁶`, `ψ` supported in `[−1, 2]` and `[−2, 3]`, moments `0` for `q < N`.
-- Negative control: the `N`-th moment does not vanish: `0.2165` for `N = 2`, `−0.2965` for
-  `N = 3`.
+- Negative control: the `N`-th moment does not vanish: `−0.2165` for `N = 2` (the mask of §6.1
+  as printed; `0.2165` for its reversal), `−0.2965` for `N = 3`.
 
 ### 6.3 Smoothness
 
@@ -584,7 +584,7 @@ factorization).
 **Checks.**
 
 - `N(1 − ½ log₂ 3)` is `0.2075, 0.4150, 0.6226, 0.8301, 1.0376, 1.2451` for `N = 1, …, 6`; the
-  first Hölder exponent covered is at `N = 6`.
+  first Hölder exponents covered are at `N = 5` (below `0.0376`).
 - `N = 1` (Haar): `φ̂` decays like `|ω|^{−1}` and `φ` is discontinuous; the bound `s < 0.2075` is
   consistent with this, and `μ + 1 < 0.2075` excludes every Hölder exponent.
 - Negative control: the flatness order `N` is not a decay exponent. At `N = 2`, decay of order
@@ -834,8 +834,8 @@ NASC/SplinesAndKernels.lean, whose B-spline recurrence is the one of §2.1:
   `completeSpline_error_le_two`, for `f` of class `C⁴` on `ℝ` and a cubic spline of class `C²` on
   `ℝ`.
 
-The same module states the Schoenberg–Whitney criterion with the source hypothesis
-`t_r < t_{r+k+1}` and `sorry`.
+The same module states the same Schoenberg–Whitney criterion, without the source hypothesis
+`t_r < t_{r+k+1}`, with `sorry`.
 
 ## References
 
