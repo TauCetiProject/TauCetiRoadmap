@@ -45,8 +45,9 @@ functions on triads (§1.3.1), isotopy extension (§3.3) and the statement `TauC
 ordered handle decomposition of a Morse function and the effect of each single handle move, and
 [HeegaardFloer](../HeegaardFloer/README.md) §1.5 (M.5) the jet transversality and the
 parametrized birth–death normal form on closed manifolds. The handle-move theorem feeds
-[FourManifolds](../FourManifolds/README.md) §1.4's Kirby moves, the SkeinLasagnaModules roadmap
-(open PR 3777) and every invariant defined from handle decompositions.
+[FourManifolds](../FourManifolds/README.md) §1.4's Kirby moves and every invariant defined from
+handle decompositions, and Cerf's theorem feeds the GeometricTopologyPartII roadmap (open PR 3784)
+§8.3.
 
 Layer 1 sets up triads, their function spaces, paths of functions and the relative and cornered
 versions. Layer 2 treats the codimension-one singularities, proves Cerf's one-parameter theorem
@@ -835,9 +836,9 @@ boundary connected sum, with `∂H_k = M_k`. Prove:
 
 FourManifolds §1.4 realizes handle slides and blow-ups on framed links; the handle-move theorem
 (§3.5) and Layer 6 are the facts that make its Kirby moves complete for 2-handlebodies built from
-handle decompositions. The SkeinLasagnaModules roadmap (open PR 3777) defines invariants through
-two-handle attachments and needs their independence of the handle decomposition, which §3.5
-supplies. GaugeQuiltFieldTheory §3.1 states the one-parameter theorem on triads and the
+handle decompositions. The GeometricTopologyPartII roadmap (open PR 3784) consumes Cerf's theorem
+`π₀ Diff⁺(S³) = 0` and `Γ₄ = 0` (§5.3) in its §8.3, to pass from isotopy classes of homeomorphisms
+of Haken manifolds to diffeotopy classes. GaugeQuiltFieldTheory §3.1 states the one-parameter theorem on triads and the
 indefinite theorem for its connected decorated bordisms; they are §2.5 and §3.5's indefinite form
 here, specialized. CombinatorialHeegaardFloer §5.5 proves the Reidemeister–Singer theorem with
 basepoints from Morse and Cerf moves on three-manifolds, which §§2.5 and 3.5 supply.
@@ -863,10 +864,11 @@ Cerf's theorem, `Γ₄ = 0` and the Smale conjecture (GeometricTopology); the or
 decomposition and the effect of a single reordering, cancellation or slide (HomotopySpheres §1.2);
 jet transversality, isolated birth–death degeneracies and the parametrized normal form on closed
 manifolds, stable and unstable manifolds, Morse homology and continuation maps (HeegaardFloer
-Lane M, §§1.0a and 1.5); the framed-link Kirby moves (FourManifolds §1.4). The proof of the Smale
-conjecture is GeometricTopology, Part II's, by Hatcher's route; GeometricTopology §3.4 names that
-roadmap for Cerf's theorem as well, and the proof here, by Cerf's route, discharges it without
-the Smale conjecture. Morse words of planar diagrams are DiagrammaticCoherence §1.5's.
+Lane M, §§1.0a and 1.5); the framed-link Kirby moves (FourManifolds §1.4). GeometricTopology §3.4
+assigns the proof of the Smale conjecture, by Hatcher's route, to "GeometricTopology, Part II";
+the GeometricTopologyPartII roadmap (open PR 3784) lists Hatcher's proof as outside its scope, and
+it is not a target here either. GeometricTopology §3.4 names Part II for Cerf's theorem as well,
+and the proof here, by Cerf's route, discharges it without the Smale conjecture. Morse words of planar diagrams are DiagrammaticCoherence §1.5's.
 
 Two-parameter Cerf theory (swallowtails, the pseudo-isotopy theorem in dimension at least six,
 Hatcher–Wagoner's obstruction) and the completeness of Kirby calculus for surgery presentations of
