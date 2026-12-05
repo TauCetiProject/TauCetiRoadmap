@@ -17,7 +17,7 @@ group, the homology, the Euler characteristic and the signature. The headline th
   the boundary of the tube in the class `A e₀`; abelianizing, `H₁(X_A) ≅ H₁(X ∖ T)/⟨[γ_A]⟩`.
 - **Euler characteristic and signature.** For closed `X`, `χ(X_A) = χ(X)`; for closed oriented
   `X` and `det A = 1`, `X_A` is oriented compatibly and `σ(X_A) = σ(X)`, by Novikov additivity
-  along `T³`, which is proved here in dimension four.
+  along `T³`, which is proved here in every dimension `4k`.
 - **Caps and corners.** If a compact four-manifold `W` has boundary components identified with
   `T³`, capping them with copies of `D² × T²` by linear maps gives a closed manifold depending
   only on the meridian images; a boundary component assembled from a cyclic chain of faces
@@ -117,8 +117,8 @@ standard families and examples.
 - **Euler characteristic and signature.** `χ` is Tau Ceti's `TauCeti.eulerChar` of a space of
   finite CW type (`TauCeti.FiniteCWType`); compact smooth manifolds have finite CW type by
   AlgebraicTopology 8.7. The signature of a closed oriented four-manifold is FourManifolds 1.1's
-  signed signature of the intersection form; the signature of a compact oriented four-manifold
-  with boundary is defined in Layer 4.4.
+  signed signature of the intersection form; the signature of a compact oriented `4k`-manifold,
+  possibly with boundary, is defined in §4.4.
 
 ## Layer 0: tori, caps and linear maps
 
@@ -682,24 +682,36 @@ AlgebraicTopology 7.2, 7.3, 8.7.
 
 ### 4.4 Signature and Novikov additivity
 
-For a compact oriented four-manifold `W` with boundary, define its signature `σ(W)` as the
-signature of the symmetric bilinear form `H₂(W; ℚ) × H₂(W; ℚ) → ℚ`, `(a, b) ↦ ⟨PD⁻¹(j a) ∪ PD⁻¹(j b), [W, ∂W]⟩`
-with `j : H₂(W) → H₂(W, ∂W)` and Lefschetz duality (AlgebraicTopology 6.4), as Mathlib's
-`QuadraticForm` signature data through IntegralLattices' rational form; for closed `W` it agrees
-with FourManifolds 1.1's signed signature. Prove:
+Novikov additivity is stated here once, in every dimension `4k`; the four-dimensional statement
+used for torus surgery is its instance `k = 1`. For a compact oriented `4k`-manifold `W` with
+boundary, define its signature `σ(W)` as the signature of the symmetric bilinear form
+`H_{2k}(W; ℚ) × H_{2k}(W; ℚ) → ℚ`, `(a, b) ↦ ⟨PD⁻¹(j a) ∪ PD⁻¹(j b), [W, ∂W]⟩`, with
+`j : H_{2k}(W) → H_{2k}(W, ∂W)` and Lefschetz duality (AlgebraicTopology 6.4), as Mathlib's
+`QuadraticForm` signature data through IntegralLattices' rational form. Equivalently it is the
+signature of the cup-product form on the image of `H^{2k}(W, ∂W; ℚ) → H^{2k}(W; ℚ)`, which is
+nondegenerate there. For closed `W` it agrees with TangentialBordism §6.5's signature genus, and
+for closed four-manifolds with FourManifolds 1.1's signed signature. Prove:
 
-- **Novikov additivity in dimension four.** If a closed oriented four-manifold `X` is the union of
-  compact oriented `W₁`, `W₂` glued along a union of boundary components `Y = ∂W₁ = −∂W₂`
-  (GeometricTopology 1.3), then `σ(X) = σ(W₁) + σ(W₂)` (Atiyah–Singer III, Proposition 7.1). Route: the image of `H₂(W₁) ⊕ H₂(W₂)` in
-  `H₂(X; ℚ)` and its orthogonal complement, the latter carrying a form with a half-rank
-  isotropic subspace coming from `H₂(Y) → H₂(X)` and `H₃(X, Y)`.
+- **Novikov additivity.** If a closed oriented `4k`-manifold `X` is the union of compact oriented
+  `4k`-manifolds `W₁`, `W₂` glued along a union of boundary components `Y = ∂W₁ = −∂W₂`
+  (GeometricTopology 1.3), then `σ(X) = σ(W₁) + σ(W₂)` (Atiyah–Singer III, §7, Proposition 7.1).
+  Route: the image of `H_{2k}(W₁) ⊕ H_{2k}(W₂)` in `H_{2k}(X; ℚ)` and its orthogonal complement,
+  the latter carrying a form with a half-rank isotropic subspace coming from `H_{2k}(Y) → H_{2k}(X)`
+  and `H_{2k+1}(X, Y)`; a symmetric form with a half-rank isotropic subspace has signature zero.
+- **Dimension four.** The case `k = 1` (`σ(X) = σ(W₁) + σ(W₂)` for closed oriented four-manifolds
+  split along closed three-manifolds) is the instance used below; no separate proof is given.
 - `σ(D² × T²) = 0` and `σ(S¹ × N) = 0` for every compact oriented three-manifold `N`, the form
-  vanishing identically.
+  vanishing identically (more generally `σ(S¹ × N) = 0` for every compact oriented
+  `(4k − 1)`-manifold `N`, by the same Künneth argument).
 - **Torus surgery.** For closed oriented `X`, an oriented framing and `det A = 1`,
   `σ(X_A) = σ(X₀) = σ(X)`; for generalized surgery `σ(X₀ ∪_g Z) = σ(X) + σ(Z)`.
 
-*Needs:* §§2.2, 3.2, 3.3; AlgebraicTopology 6.3, 6.4; FourManifolds 1.1; IntegralLattices
-(rational forms and signature); GeometricTopology 1.3.
+Every gluing in this roadmap is along whole closed boundary components, so Wall's non-additivity
+formula for gluing along part of the boundary, with its Maslov-index correction, is not needed
+and is not stated here.
+
+*Needs:* §§2.2, 3.2, 3.3; AlgebraicTopology 6.3, 6.4; TangentialBordism §6.5; FourManifolds 1.1;
+IntegralLattices (rational forms and signature); GeometricTopology 1.3.
 
 **Checks.**
 - For `X = ℂP²` split along the boundary of a tubular neighbourhood of `ℂP¹`, the two pieces
@@ -797,8 +809,8 @@ This roadmap owns: the regluing along a framed codimension-two submanifold with 
 dependence on the slope, inverse surgery, reframing and Luttinger and logarithmic coefficients
 (Layer 2); exteriors of framed tori, generalized torus surgery, caps on three-torus boundary
 components, rounding of torus corners, strip gluings and circuits (Layer 3); the effect of these
-operations on `π₁`, homology, `χ` and `σ`, including Novikov additivity in dimension four
-(Layer 4); and the families of Layer 5.
+operations on `π₁`, homology, `χ` and `σ`, including Novikov additivity of the signature in every
+dimension `4k` (Layer 4); and the families of Layer 5.
 
 Not owned here, and supplied as stated in the contracts: collars, complements of balls, gluing
 along boundaries and faces, tubular neighbourhoods, isotopy extension, smooth knot exteriors
@@ -912,7 +924,9 @@ manifolds, with and without boundary), §8.8 (maps into `K(π, 1)` spaces).
 
 DifferentialGeometry 5.1 (outward-first boundary orientation) and 5.5b (smooth face structure on
 manifolds with corners); TangentialBordism §2.1 (corner rounding for products and partial
-gluings), with which §3.4's rounding of torus corners is compared.
+gluings), with which §3.4's rounding of torus corners is compared; TangentialBordism §6.5 (the
+signature of closed oriented `4k`-manifolds), with which §4.4's signature agrees on closed
+manifolds.
 
 ### From IntegralLattices
 
@@ -934,4 +948,5 @@ Rational symmetric forms and their signature (§4.4).
   CP² # 3(−CP²)*, Geom. Topol. 12 (2008), 919–940, Section 2, Lemma 4 (the fundamental group
   after `1/k` Luttinger surgery), cited in §4.1.
 - M. F. Atiyah and I. M. Singer, *The index of elliptic operators: III*, Ann. of Math. 87 (1968),
-  546–604, Proposition 7.1 (Novikov additivity), cited in §4.4.
+  546–604, §7, Proposition 7.1 (Novikov additivity of the signature for `4k`-manifolds glued
+  along closed boundary components), cited in §4.4.
