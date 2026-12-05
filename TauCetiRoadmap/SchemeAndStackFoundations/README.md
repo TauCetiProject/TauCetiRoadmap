@@ -25,7 +25,7 @@ hypotheses.
 
 | Layer | Title | What it delivers |
 |---|---|---|
-| [0](#layer-0-schemes-and-morphisms) | Schemes and morphisms | direct-image algebras and the comparisons of the relative Proj, coherent extension and Hartogs, dimension theory and limits, henselian pairs, unibranch criteria, the Hartogs characterisation of `(S_2)`, CM- and `(S_n)`-quasi-excellence, Nagata, J-2 and excellent rings, the perfection of schemes, étale topological invariance (§0.23a), ideal-sheaf comparisons; over Tau Ceti's catenary, Cohen–Macaulay, Japanese and Nagata, universal-homeomorphism, perfect-scheme, Frobenius (§0.29) and normal-scheme (§0.30) packages |
+| [0](#layer-0-schemes-and-morphisms) | Schemes and morphisms | direct-image algebras and the comparisons of the relative Proj, coherent extension and Hartogs, dimension theory and limits, good reduction at almost all primes and Zariski density of infinite families of divisors (§§0.9a–0.9b), henselian pairs, unibranch criteria, the Hartogs characterisation of `(S_2)`, CM- and `(S_n)`-quasi-excellence, Nagata, J-2 and excellent rings, the perfection of schemes, étale topological invariance (§0.23a), ideal-sheaf comparisons; over Tau Ceti's catenary, Cohen–Macaulay, Japanese and Nagata, universal-homeomorphism, perfect-scheme, Frobenius (§0.29) and normal-scheme (§0.30) packages |
 | [1](#layer-1-descent-algebraic-spaces-and-stacks) | Descent, algebraic spaces and stacks | fpqc/fppf descent, algebraic spaces, group spaces, groupoids, torsors and quotients, algebraic and Deligne–Mumford stacks, moduli spaces, Galois gerbs |
 | [2](#layer-2-sites-and-scheme-cohomology) | Sites and scheme cohomology | site cohomology and torsors, quasi-coherent cohomology and supports, topology comparisons, the Nisnevich site, pro-étale site foundations, coherent duality, Brauer groups, equivariant cohomology |
 | [3](#layer-3-curves-divisors-and-picard-objects) | Curves, divisors and Picard objects | genus checks, degrees and duality for vector bundles on curves, Picard groups, groupoids, norms and torsors, Picard stacks and Abel maps |
@@ -1253,7 +1253,7 @@ and for `f` smooth at `x`, with `x` closed in its fibre and
 over `f(x)`, with `κ(s') ≅ κ(x)` over `κ(f(x))`, and a section whose value
 at `s'` maps to `x` (Stacks, Lemmas 37.38.5 (057G), 37.38.6 (055U)). *Needs:* §0.7; Tau Ceti
 `Smooth.exists_etale_affineSpace`; Mathlib `Flat`, `Smooth`, `SmoothOfRelativeDimension`, `Etale`,
-`AffineSpace`, `IsProper`, `Geometrically.Integral`.
+`AffineSpace`, `IsProper`, `GeometricallyIntegral`.
 
 **Checks.**
 - Over `S = Spec k[t]`, the morphism
@@ -1308,6 +1308,326 @@ number field `E` and a Galois extension of `E`. Prove
 through `S` (Stacks, Lemma 30.8.1 (01XT), case `q = 0, d = 0`: `Γ(ℙ^1_S, O) = Γ(S, O)`). *Needs:*
 §0.4; Mathlib `Limits`, `LocallyOfFinitePresentation`, `Scheme.Hom.normalization`,
 `UniversallyClosed.of_comp_surjective`, `IsFinite.of_isProper_of_locallyQuasiFinite`.
+
+### 0.9a Good reduction at almost all primes
+
+This subsection turns §0.8's fibre loci and §0.9's limit descent into the statements used over
+number fields: a variety over the fraction field of an arithmetic ring has a model over a principal
+localization, the model's fibres keep the variety's properties at all but finitely many primes, and
+the same holds for morphisms, finitely many subschemes and finitely many open conditions. It ends
+with hypersurfaces, where an explicit certificate names the bad primes. It owns no new carrier:
+models are schemes over `Spec R_f`, fibres are Mathlib's `Scheme.Hom.fiber`, and the reduction
+properties are Mathlib's morphism properties of `Scheme.Hom.fiberToSpecResidueField`.
+
+**Conventions of this subsection.** `R` is a Noetherian domain with fraction field `K`
+(`IsFractionRing R K`); the cases of interest are a Dedekind domain (the ring of integers
+`NumberField.RingOfIntegers K` of a number field, or its localization `O_{K,S}`) and a domain of
+finite type over `ℤ`. For `0 ≠ f ∈ R`, `R_f` is `Localization.Away f`, and `Spec R_f` is the open
+`D(f)` of `Spec R`. A *model* of a `K`-scheme `X` of finite type over `R_f` is a scheme
+`q : 𝒳 → Spec R_f` of finite presentation with an isomorphism `𝒳 ×_{R_f} K ≅ X` over `K`. For a
+point `s` of the base, the *reduction* of the model at `s` is the fibre `𝒳_s = q.fiber s` over
+`κ(s)`, through `q.fiberToSpecResidueField s`; the model has *good reduction at `s` for a property
+`P`* when `P (q.fiberToSpecResidueField s)`, and `s` is then a *good point*; the others are *bad*.
+At a maximal ideal `𝔭` of `O_K` above `p` this is reduction modulo `𝔭`. These words are relative
+to a chosen model. Absolute good reduction of a curve over the fraction field of a discrete
+valuation ring, the existence of a smooth proper model, is Mathlib's
+`WeierstrassCurve.HasGoodReduction` for Weierstrass equations and HyperellipticCurves §3.5's
+HasGoodReduction for hyperelliptic equations; `hasGoodReduction_of_model` below compares the two.
+SieveMethodsAndPrimePatterns §5.4 says "bad-reduction primes" for the bad maximal ideals of a fixed
+integral model, as here; its Lang–Weil estimate for a fixed model over `O[1/m]` rests on §0.8's
+`generic_fibre_spreading`, of which `exists_good_model` below is the form for models.
+
+Prove `exists_model` (spreading out): every `K`-scheme `X` of finite type has a model over some
+`R_f`; any two models become isomorphic over some `R_{ff'}`, compatibly with the identifications
+of their generic fibres; and every `K`-morphism `φ : X → Y` extends to a morphism of models over
+some `R_{ff'}`, uniquely after further shrinking. `Spec K` is the limit of the affine schemes
+`Spec R_f`, `0 ≠ f ∈ R`, along the localization maps, which are affine (Stacks, Lemma 32.2.1
+(01YW)), so this is §0.9's `finite_presentation_limits` (Stacks, Lemma 32.10.1 (01ZM)); it is
+§0.9's `spreading_out_models` with `U = D(f)` principal. Prove `model_inherits`: if `φ` (or the
+structure morphism `X → Spec K`) is affine, finite, unramified, a closed immersion, separated,
+flat, finite locally free, smooth, étale, an isomorphism, an open immersion, an immersion, a
+monomorphism, surjective, syntomic, proper, quasi-finite, or of relative dimension `d`, then so is
+its extension over some `R_{ff'}` (Stacks, Lemmas 32.8.2 (01ZN), 32.8.3 (01ZO), 32.8.4 (0C4W),
+32.8.5 (01ZP), 32.8.6 (01ZQ), 32.8.7 (04AI), 32.8.8 (06AC), 32.8.9 (0C0C), 32.8.10 (07RP),
+32.8.11 (081E), 32.8.12 (0EUU), 32.8.13 (0GTB), 32.8.14 (07RQ), 32.8.15 (07RR), 32.8.16 (0C3L),
+32.13.1 (081F), 32.18.2 (094M), 32.18.4 (0EY2), respectively). Smooth of relative dimension `d`
+is smooth together with relative dimension `d`. Each of these properties is stable under base
+change, so the extension's reduction at every point of `Spec R_{ff'}` has it.
+
+Geometric properties of the fibres are not limit properties of the morphism; they come from
+§0.8. Prove `exists_good_model`: for `X` of finite type over `K` that is geometrically reduced,
+geometrically irreducible, geometrically connected, geometrically integral, geometrically normal,
+smooth, of dimension `n`, smooth of relative dimension `d`, or proper (any finite conjunction),
+there is a model over some `R_f` all of whose reductions have the same properties. The first six
+are §0.8's `generic_fibre_spreading`, applied to a model: on an integral base the locus where the
+fibre has the property is constructible and contains the generic point, hence contains a dense
+open (Stacks, Topology, Lemma 5.15.15 (005K)), which contains a principal open `D(f)` of the
+affine base. Dimension is Stacks, Lemma 37.30.1 (05F7). Properness and smoothness of relative
+dimension `d` are `model_inherits`.
+
+On a Dedekind base the dense opens are the cofinite ones. Prove `finite_compl_of_isOpen`: for
+`R` a Dedekind domain, a nonempty open subset of `Spec R` contains the generic point and all but
+finitely many maximal ideals. Its complement is `V(I)` with `I ≠ 0`, since the nilradical of a
+domain is `0` and `Spec R` is irreducible, and a nonzero ideal of a Dedekind domain lies in only
+finitely many primes (Mathlib `Ideal.finite_factors`, or Krull dimension at most one with the
+Noetherian finiteness of minimal primes over `I`). Consequently (`goodReduction_almost_all`): for a
+number field `K`, a variety `X` over `K` with one of the properties of `exists_good_model` has a
+model over `O_K[1/f]`, and for all but finitely many rational primes `p` and every prime `𝔭 ∣ p` of
+`O_K` the reduction `X_𝔭` over the finite field `O_K/𝔭` has that property. In particular a smooth,
+proper, geometrically integral `K`-variety of dimension `n` has, for all but finitely many `𝔭`, a
+smooth, proper, geometrically integral reduction of dimension `n`. On the Lean side,
+`finite_setOf_not_good` states the smooth geometrically integral case for a scheme of finite
+presentation over a Dedekind domain. Prove `hasGoodReduction_of_model`: if `X` has a smooth proper
+model over `R_f`, `R` Dedekind, then for every maximal `𝔭 ∌ f` the base change of the model to the
+discrete valuation ring `R_𝔭` is a smooth proper model of `X`, so `X` has good reduction at `𝔭` in
+the sense of HyperellipticCurves §3.5; for a Weierstrass equation `W` over `R` whose
+discriminant `Δ(W)` is a unit of `R_f`, `W` is minimal at every `𝔭 ∌ f` (its discriminant has
+valuation `0`) and satisfies Mathlib's `WeierstrassCurve.HasGoodReduction` there.
+
+Over a domain of finite type over `ℤ` the dense opens are not cofinite, but every large prime
+still appears in them. Prove `good_primes_of_finiteType`: for `R` a domain of finite type over
+`ℤ` with `ℤ → R` injective and a nonempty open `U ⊆ Spec R`, for all but finitely many primes `p`
+there is a maximal ideal `𝔪 ∈ U` with `p ∈ 𝔪` and `R/𝔪` a finite field of characteristic `p`. Route:
+`U` is quasi-compact (`R` is Noetherian), so its image in `Spec ℤ` is constructible (Chevalley,
+Stacks, Theorem 29.23.3 (054K); Mathlib `Scheme.Hom.isConstructible_image`) and contains the generic
+point, hence is cofinite by `finite_compl_of_isOpen`; for `p` in the image the fibre `U_p` is
+nonempty of finite type over `𝔽_p`, a closed point of `U_p` is closed in `Spec R` because `Spec R`
+is Jacobson and `U_p` is locally closed (Stacks, Topology, Lemma 5.18.5 (005X); Mathlib
+`IsJacobsonRing`), and its residue field is finite over `𝔽_p` (Mathlib
+`finite_of_finite_type_of_isJacobsonRing`). The pairs `(p, 𝔪)` are the "good reduction at a common
+prime `p`" of a finite collection of models over `R`.
+
+Morphisms of varieties. Prove `goodReduction_morphism`: for models `𝒳, 𝒴` of `K`-varieties `X, Y` and
+`φ : X → Y` over `K`, the extension `φ_f : 𝒳 → 𝒴` over some `R_f` has, at every point `s` of
+`Spec R_f`, a reduction `φ_s : 𝒳_s → 𝒴_s` with every property of `model_inherits` that `φ` has; if
+`X` and `Y` are geometrically integral and `φ` is dominant, then after shrinking every `φ_s` is
+dominant; and if the generic fibre of `φ` has dimension `e` at its generic point (`e = dim X − dim
+Y` by §0.7's `fibre_dimension_formula`), so does that of `φ_s`. Dominance: the image of `φ_f` is
+constructible and contains the generic point of `𝒴`, so contains an open `V` meeting the generic
+fibre of `𝒴`; the image of `V` in `Spec R_f` is constructible and contains the generic point, so
+for `s` in a dense open `V_s` is a nonempty open of the irreducible `𝒴_s`, contained in the image
+of `φ_s`. The fibre dimension is Stacks, Lemma 37.30.1 (05F7), applied to `φ_f` over `𝒴`.
+
+Finitely many subschemes and open conditions. Prove `goodReduction_configuration`: let `Z_1, …,
+Z_r ⊆ X` be closed subschemes, `U_1, …, U_t ⊆ X` opens and `x_1, …, x_u ∈ X(K)`. After shrinking
+there are a closed subscheme `𝒵_j ⊆ 𝒳` and an open `𝒰_l ⊆ 𝒳` with generic fibres `Z_j` and `U_l`
+(Lemmas 32.8.5 (01ZP) and 32.8.12 (0EUU) applied to the inclusions), each `𝒵_j` with the
+properties of `exists_good_model` that `Z_j` has, and sections `σ_i : Spec R_f → 𝒳` extending the
+`x_i`; and every relation among them of the following kinds that holds over `K` holds in every
+reduction: `Z_j ⊆ Z_k`, `Z_j ∩ Z_k = ∅`, `Z_j ∩ U_l ≠ ∅`, `x_i ∈ U_l`, `x_i ∉ Z_j`, `x_i ≠ x_{i'}`,
+and more generally emptiness or nonemptiness of any finite Boolean combination of the `Z_j` and
+`U_l`. The general statement is `exists_nonempty_open_fiber_nonempty_iff`: for `q : 𝒳 → S` quasi-compact and locally of
+finite presentation over an irreducible quasi-compact quasi-separated `S` and a constructible
+`E ⊆ 𝒳`, there is a nonempty open `U ⊆ S` with `E_s ≠ ∅ ⟺ E_η ≠ ∅` for every `s ∈ U`. Route: the
+image `q(E)` is constructible (Chevalley, Lemma 29.23.2 (054J)); if it contains `η` it contains a
+dense open (Lemma 5.15.15 (005K)), and otherwise its complement does. A Boolean combination of
+closed and open subschemes of finite presentation is constructible, as is the preimage `σ_i^{-1}`
+of one (Lemma 29.23.1 (054I)). Over a Dedekind base the relations therefore hold at all but finitely
+many primes.
+
+Constructibility of the good locus. Prove `goodLocus_constructible`: for `q : 𝒳 → S` of finite
+presentation, the set of `s ∈ S` at which `𝒳_s` is geometrically reduced, geometrically
+irreducible, geometrically connected, geometrically integral, geometrically normal, or smooth is
+locally constructible (§0.8's `fibre_locus_constructible`; EGA IV₃, Théorème 9.7.7, p. 79, and
+Proposition 9.9.4, p. 93), as are the level sets of `s ↦ dim 𝒳_s` (Stacks, Lemma 37.30.3 (05F9)),
+of the number of geometrically irreducible components (Lemma 37.27.7 (055B)) and of the number of
+geometrically connected components (Lemma 37.28.6 (055I)), and the set where `𝒳_s` is smooth of
+relative dimension `d`. For the last, on the open smooth locus `W ⊆ 𝒳` of `q` the relative
+dimension is locally constant, so `W` is a disjoint union of opens `W_e` on which `q` is smooth of
+relative dimension `e`; the set is the smooth-fibre locus minus the images of the `W_e`, `e ≠ d`,
+which are constructible by Chevalley. A finite intersection of these sets is locally
+constructible. For `S = Spec R` with `R` Dedekind, a constructible subset of `S` is either a
+finite set of maximal ideals or contains the generic point and is cofinite; so the set of good
+primes for any such property is finite or cofinite, and cofinite exactly when the generic fibre
+is good.
+
+Hypersurfaces with an explicit certificate. For `F ∈ R[X₀, …, Xₙ]` homogeneous of degree `d`,
+the *projective hypersurface* `projectiveHypersurface hF` is `Proj (R[X₀, …, Xₙ] ⧸ (F))`,
+graded by total degree; it is proper over `Spec R` (Tau Ceti's instance
+`IsProper (Proj I.quotientGrading ↘ Spec (.of R))`,
+`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/PolynomialQuotient.lean:57`), for `n = 2` it is by
+definition Tau Ceti's `TauCeti.AlgebraicGeometry.projectivePlaneCurve hG`
+(`TauCeti/AlgebraicGeometry/Curves/PlaneCurve/Basic.lean:101`), and its base change along
+`R → k` is the hypersurface of `F` mapped to `k` (Tau Ceti's `Proj.isPullback_baseChange`, §0.3,
+with `R[X] ⧸ (F) ⊗_R k ≅ k[X] ⧸ (F_k)`). A *smoothness certificate* `SmoothnessCertificate F`
+is an element `N ∈ R`, an exponent `m` and explicit polynomials `a_i, b_{ij} ∈ R[X]` with
+`N · X_i^m = a_i F + Σ_j b_{ij} ∂F/∂X_j` for every `i`; it is checked by expanding polynomials,
+with no field arithmetic. Prove:
+
+- `SmoothnessCertificate.nonsingular`: for a ring map `φ : R → k` to a field with `φ(N) ≠ 0`,
+  every nonzero zero of `F_k` in `K^{n+1}`, for any extension `K/k`, has a nonzero partial
+  derivative of `F_k` (evaluate the identity at the point).
+- `smoothOfRelativeDimension_projectiveHypersurface`: if `N` is a unit of `R`, the hypersurface is
+  smooth of relative dimension `n − 1` over `Spec R`. On the chart `D₊(X_i)`, setting `X_i = 1` in
+  the certificate puts `N` in the ideal of `g = F|_{X_i = 1}` and the restrictions of the
+  `∂F/∂X_j`; for `j ≠ i` these are the partials `∂g/∂x_j`, and Euler's identity
+  `d · F = Σ_j X_j ∂F/∂X_j` gives `(∂F/∂X_i)|_{X_i = 1} = d · g − Σ_{j ≠ i} x_j ∂g/∂x_j`. So `g` and
+  its partials generate the unit ideal, and Tau Ceti's
+  `MvPolynomial.locally_isStandardSmoothOfRelativeDimension_quotient`
+  (`TauCeti/RingTheory/Smooth/Hypersurface.lean:71`) applies, as in the proof of
+  `TauCeti.AlgebraicGeometry.projectivePlaneCurve.smoothOfRelativeDimension`
+  (`Curves/PlaneCurve/Smooth.lean:92`). The characteristic may divide `d`.
+- `geometricallyIntegral_projectiveHypersurface_map`: for `n ≥ 2`, `d ≥ 1` and `φ(N) ≠ 0`, the
+  hypersurface of `F_k` is geometrically integral over `k`: over every algebraically closed
+  extension `F` stays irreducible by Tau Ceti's `TauCeti.irreducible_of_isHomogeneous`
+  (`TauCeti/RingTheory/MvPolynomial/CommonZero.lean:183`, two hypersurfaces of `ℙⁿ`, `n ≥ 2`,
+  meet, and at a common point of two factors the product is singular), and `Proj` of a domain
+  quotient is integral (Tau Ceti's `projectivePlaneCurve.isIntegral` for `n = 2`, the same argument
+  in general).
+- `exists_smoothnessCertificate`: if `F_K` is nonsingular over an algebraically closed extension of
+  `K`, a certificate with `N ≠ 0` exists. The ideal `J = (F, ∂F/∂X_j)` of `K[X]` has no zero
+  outside the origin, so its radical contains every `X_i` (Mathlib
+  `MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`); clear the denominators of the coefficients.
+- `smoothReduction_iff_certificate`: let `𝔡_F ⊆ R` be the ideal of those `N` admitting a
+  certificate for some `m` (it is an ideal: raise exponents to a common `m` by multiplying by
+  powers of `X_i`). For a prime `𝔭` of `R`, the reduction `V(F_{κ(𝔭)})` is smooth of dimension
+  `n − 1` over `κ(𝔭)` iff `𝔡_F ⊄ 𝔭`. The direction `⇐` is the first two items over `R_N`. For `⇒`,
+  nonsingularity over `κ(𝔭)` gives, as in the previous item, `X_i^m ∈ J ⊗ κ(𝔭)` for some `m`, and
+  so every monomial of degree `e = (n + 1)(m − 1) + 1` lies in `J ⊗ κ(𝔭)`; Nakayama over the local
+  ring `R_𝔭`, applied to the finite `R_𝔭`-module `(R_𝔭[X] ⧸ J)_e`, whose reduction is `0`, gives
+  `X_i^e ∈ J R_𝔭[X]`, and clearing denominators gives a certificate with `N ∉ 𝔭`. Over `R = ℤ` or `O_K`, `𝔡_F` is a nonzero ideal exactly when
+  the hypersurface over `K` is smooth, and its prime factors are exactly the primes of bad
+  reduction of this model.
+
+For `n = 2` and `d ≥ 1` a certificate therefore makes the reduction of the plane curve at every
+`𝔭 ∌ N` a smooth, proper, geometrically integral curve, of genus `(d − 1)(d − 2)/2` by Tau Ceti's
+`TauCeti.AlgebraicGeometry.projectivePlaneCurve.genus_eq` (`Curves/PlaneCurve/Genus.lean:135`),
+whose hypotheses are the nonsingularity of the first item and the irreducibility of the third.
+The certificate takes the place of the classical discriminant of a form: the roadmap does not
+define the discriminant polynomial and does not need it. *Needs:* §§0.3, 0.7–0.9; Tau
+Ceti `projectivePlaneCurve`, `projectivePlaneCurve.smoothOfRelativeDimension`,
+`projectivePlaneCurve.genus_eq`, `irreducible_of_isHomogeneous`,
+`MvPolynomial.locally_isStandardSmoothOfRelativeDimension_quotient`, `Proj.isPullback_baseChange`;
+Mathlib `Scheme.Hom.fiber`, `Scheme.Hom.fiberToSpecResidueField`, `Scheme.Hom.isConstructible_image`,
+`Topology.IsConstructible`, `SmoothOfRelativeDimension`, `GeometricallyIntegral`, `IsProper`,
+`Localization.Away`, `IsDedekindDomain`, `IsJacobsonRing`, `finite_of_finite_type_of_isJacobsonRing`,
+`MvPolynomial.pderiv`, `MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`,
+`WeierstrassCurve.HasGoodReduction`.
+
+**Checks.**
+- The Fermat curve `X₀^d + X₁^d + X₂^d` over `ℤ` has the certificate `N = d`, `m = d − 1`,
+  `d · X_i^{d−1} = ∂F/∂X_i`. For `p ∣ d` it is bad: modulo `p` every partial derivative vanishes
+  identically and the curve is nonempty, so every point is singular (for `d = p` the reduction is
+  the `p`-fold line `(X₀ + X₁ + X₂)^p`). So `√𝔡_F = √(d)`, and for `p ∤ d` the reduction is smooth
+  of genus `(d − 1)(d − 2)/2`. The same holds for Fermat hypersurfaces in `ℙⁿ`.
+- The Klein quartic `X₀³X₁ + X₁³X₂ + X₂³X₀` reduces to a smooth genus-three curve at every `p ≠ 7`
+  and is singular at `(1 : 2 : 4)` modulo `7` (Tau Ceti's
+  `TauCeti.forall_exists_aeval_pderiv_kleinQuartic_ne_zero_iff` and
+  `projectivePlaneCurve.genus_kleinQuartic`); so `√𝔡_F = (7)`.
+- The binary form `X₀X₁` (`n = 1`) has the certificate `N = 1` and defines two points of `ℙ¹`:
+  smooth everywhere and never geometrically integral. The hypothesis `n ≥ 2` of the third item
+  cannot be dropped.
+- The affine conic `x² − x = 0` satisfies `4(x² − x) − (2x − 1)² = −1`, so it is smooth over `ℤ`,
+  and it is two points in every characteristic: an affine smoothness certificate gives no
+  geometric integrality, which is why the integrality clause is stated for projective
+  hypersurfaces with `n ≥ 2`.
+- The elliptic curve `y² + y = x³ − x` has discriminant `37`; its Weierstrass model over `ℤ[1/37]`
+  is smooth and proper, and Mathlib's `WeierstrassCurve.HasGoodReduction` holds at every
+  `p ≠ 37`, as `hasGoodReduction_of_model` predicts.
+- `R = ℤ[t]`, `U = D(t)`: the complement of `U` contains a closed point over every prime, so
+  "cofinite" fails off Dedekind bases, while `good_primes_of_finiteType` still finds the point
+  `(p, t − 1) ∈ U` above every `p`.
+- `ℤ → ℤ[1/2]`: the scheme `Spec ℤ[1/2] → Spec ℤ` is of finite presentation with generic fibre a
+  point; the fibre over `(2)` is empty. Nonemptiness of the reduction is a property that needs
+  `exists_nonempty_open_fiber_nonempty_iff`, and it fails at exactly one prime.
+
+*Lean:* `GoodReduction.finite_compl_of_isOpen`, `exists_nonempty_open_fiber_nonempty_iff`,
+`finite_setOf_not_good`, `good_primes_of_finiteType`, `goodLocus_constructible` (the smooth,
+geometrically integral case), the structure `SmoothnessCertificate` with `nonsingular` and
+`exists_smoothnessCertificate`, and the definitions `hypersurfaceIdeal` and `projectiveHypersurface`
+with `smoothOfRelativeDimension_projectiveHypersurface`,
+`geometricallyIntegral_projectiveHypersurface_map` and `smoothReduction_iff_certificate` (stated
+with "some certificate has `N ∉ 𝔭`" for `𝔡_F ⊄ 𝔭`). The names `exists_model`, `model_inherits`,
+`exists_good_model`, `goodReduction_almost_all`, `hasGoodReduction_of_model`,
+`goodReduction_morphism` and `goodReduction_configuration` are proposed names for theorems
+specified here only: their statements need a carrier for models with an identified generic fibre,
+which this subsection does not introduce.
+
+### 0.9b Zariski density of infinite families of divisors, and specialization
+
+The density statements are topological and rest on the finiteness of irreducible components of a
+Noetherian space (Stacks, Topology, Lemma 5.9.2 (0052); Mathlib
+`TopologicalSpace.NoetherianSpace.finite_irreducibleComponents`). Call an irreducible closed
+`Z ⊊ X` *maximal* if the only irreducible closed subsets containing `Z` are `Z` and `X`. In an
+irreducible scheme of finite type over a field these are the irreducible closed subsets of
+codimension one, the prime divisors.
+
+Prove `finite_setOf_disjoint`: in a Noetherian space `X`, given pairwise distinct maximal
+irreducible closed subsets `Z_i` and a nonempty open `U`, only finitely many `Z_i` miss `U`. Route:
+`X ∖ U` is a proper closed subset with finitely many irreducible components; a `Z_i` contained in
+`X ∖ U` lies in one of them (Mathlib
+`exists_mem_irreducibleComponents_subset_of_isIrreducible`), which is closed
+(`isClosed_of_mem_irreducibleComponents`) and irreducible and not `X`, so by maximality equals
+`Z_i`. Prove `dense_iUnion_maximal`: the union of infinitely many pairwise distinct maximal
+irreducible closed subsets of a Noetherian space is dense (by the previous statement every
+nonempty open meets all but finitely many of them). Prove `dense_iUnion_of_topologicalKrullDim`:
+if `X` is Noetherian and irreducible of finite Krull dimension `n` and each `Z_i` is irreducible
+closed of dimension `n − 1`, the `Z_i` are maximal, so infinitely many distinct ones have dense
+union. Route: a chain in a closed `W ⊊ X` extends by `X`, so `dim W < dim X`; if `Z_i ⊊ W ⊊ X`
+with `W` irreducible closed then `dim Z_i < dim W < n`, contradicting `dim Z_i = n − 1`. Prove
+`dense_iUnion_curves`: on an integral surface `X` of finite type over a field (`dim X = 2`,
+Noetherian because it is quasi-compact and locally of finite type over a field), infinitely many
+pairwise distinct irreducible closed curves (`dim C_i = 1`) have dense union. More generally, an
+infinite family of pairwise distinct prime divisors of an irreducible variety has dense union, and
+any nonempty open meets all but finitely many of them. Distinctness is needed: one curve repeated
+infinitely often is a single closed curve.
+
+Images of countably many curves. Prove `dense_iUnion_image_fiber`: let `π : C → T` be dominant,
+quasi-compact and locally of finite presentation with `C` irreducible and `T` quasi-compact and
+quasi-separated, and let `Φ : C → X` be dominant. For every dense `S ⊆ T`, the union of the images
+`Φ(π^{-1}(t))`, `t ∈ S`, is dense in `X`. Route: for a nonempty open `U ⊆ X`, `Φ^{-1}(U)` is a
+nonempty open of `C` (`Φ` dominant); choose a nonempty affine open `V ⊆ Φ^{-1}(U)`; `π(V)` is
+constructible by Chevalley and contains `π` of the generic point of `C`, which is the generic point
+of `T` (`π` dominant, Tau Ceti's `Scheme.Hom.genericPoint_eq_of_isDominant`,
+`TauCeti/AlgebraicGeometry/Morphisms/Dominant.lean:90`), so it contains a nonempty open of `T`,
+which meets `S`. Taking `T` a curve, `π` a family of curves and `S` a countable dense set of closed
+points (any infinite set of closed points of an irreducible curve) gives countably many curves
+`Φ(C_t)` with dense union; for `X` a surface and `Φ(C_t)` of dimension one they are infinitely
+many distinct curves unless `Φ` contracts the family, and `dense_iUnion_curves` applies directly.
+This is the density step of a spread-out family of rational curves `Φ : ℙ¹ × T → S` on a surface,
+as in the EllipticSurfacesAndUniruledness roadmap, §2.4, which cites
+`dense_iUnion_image_fiber` and `dense_iUnion_curves` here.
+
+Specialization. A nonempty Zariski open condition on a parameter space is met by some member of
+any Zariski-dense family of points: this is `Dense.inter_open_nonempty` in Mathlib and is not
+restated. Any infinite set of closed points of an irreducible curve is dense, since the proper
+closed subsets of a curve are finite; for instance an infinite set of characters on the canonical
+curve of a one-cusped hyperbolic knot complement (the GeometricTopologyPartII roadmap, Layer 3) meets every nonempty open
+condition, such as the nonvanishing of a nonconstant peripheral trace function (its §§4.6, 7.5). Prove
+`infinite_setOf_inter_nonempty`: if `S_i ⊆ X` is a family of sets, indexed for
+example by primes, such that for every finite set `F` of indices `⋃_{i ∉ F} S_i` is dense, then
+every nonempty open `U` meets `S_i` for infinitely many `i` (otherwise the union over the
+complement of the finitely many `i` with `S_i ∩ U ≠ ∅` misses `U`). Combined with
+`dense_iUnion_maximal` this gives the form used with §0.9a: if for each `i` the set `S_i` contains a
+prime divisor `Z_i` and the `Z_i` are pairwise distinct, every nonempty open condition is met by
+members of `S_i` for all but finitely many `i`. Combined with `good_primes_of_finiteType` and
+`goodReduction_configuration`, a parameter of a nonempty open condition over `K`, together with a
+model, has reductions meeting the reduced open condition at infinitely many primes. Over an
+infinite field `k` the `k`-points of `𝔸ⁿ_k` are dense (a polynomial vanishing on `kⁿ` is zero,
+Mathlib `MvPolynomial.funext`), so every nonempty open of `𝔸ⁿ_k` has a `k`-point. *Needs:* §0.7
+(dimension of closed subsets), §0.9a (`exists_nonempty_open_fiber_nonempty_iff`); Mathlib
+`TopologicalSpace.NoetherianSpace`, `irreducibleComponents`,
+`exists_mem_irreducibleComponents_subset_of_isIrreducible`, `isClosed_of_mem_irreducibleComponents`,
+`IsIrreducible`, `IsDominant`, `genericPoint`, `topologicalKrullDim`, `Dense.inter_open_nonempty`,
+`Scheme.Hom.isConstructible_image`, `MvPolynomial.funext`; Tau Ceti
+`Scheme.Hom.genericPoint_eq_of_isDominant`.
+
+**Checks.**
+- In `𝔸²_k`, `k` infinite, the lines `x = c`, `c ∈ k`, are pairwise distinct prime divisors with
+  dense union; the open `x ≠ 0` misses exactly one of them.
+- The lines `x = c` for `c` in a finite set are not dense: their union is closed. The theorem needs
+  infinitely many distinct members.
+- In `𝔸³_k`, infinitely many distinct lines `x = y = c` are not dense: they lie in the plane
+  `x = y`. Curves on a threefold are not divisors, and `dense_iUnion_maximal` does not apply.
+- In `X = 𝔸²_k ⊔ 𝔸²_k` (reducible), infinitely many lines in the first copy are not dense. The
+  maximality hypothesis fails there: a line is contained in the first copy, a proper irreducible
+  closed subset other than the line.
+- For `π = Φ = id : 𝔸¹ → 𝔸¹` and `S = ℤ ⊆ ℚ = k`, the fibres are the integer points, which are
+  dense in `𝔸¹_ℚ` (an infinite set of closed points of an irreducible curve).
+
+*Lean:* `ZariskiDensity.finite_setOf_disjoint`, `dense_iUnion_maximal`,
+`dense_iUnion_of_topologicalKrullDim`,
+`dense_iUnion_curves`, `dense_iUnion_image_fiber`, `infinite_setOf_inter_nonempty`.
 
 ### 0.10 Geometrically unibranch local rings and schemes
 
