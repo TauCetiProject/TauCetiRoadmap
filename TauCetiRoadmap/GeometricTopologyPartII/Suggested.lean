@@ -14,6 +14,10 @@ public import TauCeti.Geometry.Manifold.Instances.AddCircle
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 public import Mathlib.RepresentationTheory.Semisimple
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.IsLocalHomeomorph
+public import TauCeti.Geometry.Manifold.SMulGroupoid
+public import TauCeti.Geometry.Manifold.Instances.LensSpace
 
 /-!
 # GeometricTopology, Part II: target signatures
@@ -22,6 +26,10 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 and these declarations are suggested forms, not a checklist. They state, against the pinned
 Mathlib and Tau Ceti, the parts of the roadmap's headline theorems that the pins can express:
 
+* the development theorem for `(G, X)`-structures on any space, in Tau Ceti's vocabulary
+  `[ChartedSpace X M] [HasGroupoid M (TauCeti.smulGroupoid G X)]`: a simply connected
+  `(G, X)`-manifold has a developing map, unique up to `G` (README, Layer 1.1;
+  `exists_developingMap`, `exists_smul_of_isDevelopingMap`);
 * the points of the `SL₂` character variety over an algebraically closed field as semisimple
   classes and as determinant-one trace functions, the bijection `3 ↔ 4` of README Layer 2.1
   (`exists_semisimple_of_traceFunction`, `exists_conj_of_trace_eq`);
@@ -31,20 +39,24 @@ Mathlib and Tau Ceti, the parts of the roadmap's headline theorems that the pins
 * Waldhausen's isotopy theorem for closed orientable Haken manifolds in its smooth form, and
   `π₀ Diff(T³) = GL₃(ℤ)` (README, Layer 8.3; `exists_diffeotopy_of_homotopic`,
   `existsUnique_diffeotopic_torusLinear`);
-* the necessity half of the classification of lens spaces (README, Layer 10;
-  `lensSpace_classification`).
+* the classification of lens spaces `L(m; q₁, …, q_n)` in every odd dimension, up to
+  diffeomorphism and up to homeomorphism (README, Layer 10; `nonempty_lensSpace_diffeomorph_iff`,
+  `nonempty_lensSpace_homeomorph_iff`), whose case `n = 2` contains the classical
+  three-dimensional classification `q' ≡ ±q^{±1}`.
 
 Not statable at the pins, because their carriers are not in Tau Ceti or Mathlib: the
 representation and character schemes of a finitely generated group (SurfaceGroupCharacterVarieties
 Layers 4 and 7), hence the canonical component, Thurston's dimension theorem, the nonconstancy of
 peripheral trace functions, the A-polynomial and the theorems of Macasieb, Petersen and van Luijk
-(README, Layers 2, 3, 6 and 7); the deformation space, the holonomy parameters `u`, `v` and the
+(README, Layers 2, 3, 6 and 7); the holonomy representation on the universal cover and the
+Ehresmann–Thurston principle (Layer 1), which need the pulled-back structure on a universal cover
+and the topology of deformation spaces; the deformation space, the holonomy parameters `u`, `v` and the
 Neumann–Zagier lemma (Layer 4), which need the holonomy of a hyperbolic structure; essential
 surfaces dual to actions on trees and the Culler–Shalen seminorm (Layer 5); the relative JSJ
 theorem (Layer 8.2), which needs manifolds with boundary; the Thurston norm on `H₂(M, ∂M; ℝ)`
 (Layer 11), which needs relative real homology classes of properly embedded, possibly
-disconnected surfaces; and four-dimensional plumbings (Layer 12), which need disc bundles over
-surfaces. The cyclic surgery theorem, the Gordon–Luecke theorem, the closed JSJ theorem and
+disconnected surfaces; and plumbings (Layer 12), which need disc bundles of vector bundles over
+manifolds. The cyclic surgery theorem, the Gordon–Luecke theorem, the closed JSJ theorem and
 Thurston's Euler class inequality, whose proofs are targets here, are stated in
 GeometricTopology's `Suggested.lean` (`cyclic_surgery_theorem`, `gordon_luecke_theorem`,
 `gordon_luecke`, `jsj_theorem`, `thurston_euler_class_inequality_of_isSphereBoundsBall`) and are
@@ -57,12 +69,44 @@ consumes, are owned by the TanglesLongKnotsAndSatellites roadmap and stated in i
 
 namespace TauCetiRoadmap.GeometricTopologyPartII
 
-open Metric Set Bundle
+open Metric Set Bundle Filter Topology
 open scoped Manifold ContDiff
 
 universe u
 
 noncomputable section
+
+/-! ## Layer 1: developing maps of `(G, X)`-structures -/
+
+/-- A map `D : M → X` from a `(G, X)`-manifold is a **developing map** if near every point it is
+the preferred chart followed by the action of an element of `G` (README, Layer 1.1). -/
+def IsDevelopingMap {G X M : Type*} [Group G] [TopologicalSpace X] [MulAction G X]
+    [TopologicalSpace M] [ChartedSpace X M] (D : M → X) : Prop :=
+  ∀ y : M, ∃ g : G, D =ᶠ[𝓝 y] fun z ↦ g • chartAt X y z
+
+/-- **The development theorem** (Goldman, *Geometric Structures on Manifolds*, Proposition 5.2.1;
+README, Layer 1.1, item 1): if `G` acts on a locally path connected space `X` with the unique
+extension property (an element fixing a nonempty open set pointwise is the identity), then every
+simply connected `(G, X)`-manifold has a developing map, which is a local homeomorphism. -/
+theorem exists_developingMap {G X : Type*} [Group G] [TopologicalSpace X] [MulAction G X]
+    [ContinuousConstSMul G X] [LocallyPathConnectedSpace X]
+    (hG : ∀ (g : G) (U : Set X), IsOpen U → U.Nonempty → (∀ x ∈ U, g • x = x) → g = 1)
+    (M : Type*) [TopologicalSpace M] [ChartedSpace X M]
+    [HasGroupoid M (TauCeti.smulGroupoid G X)] [SimplyConnectedSpace M] :
+    ∃ D : M → X, IsLocalHomeomorph D ∧ IsDevelopingMap (G := G) D := by
+  sorry
+
+/-- **Uniqueness of developing maps** (Goldman, Proposition 5.2.1 and Theorem 5.2.2; README,
+Layer 1.1, item 1): on a connected `(G, X)`-manifold, two developing maps differ by a unique
+element of `G`, under the unique extension property. -/
+theorem exists_smul_of_isDevelopingMap {G X : Type*} [Group G] [TopologicalSpace X]
+    [MulAction G X] [ContinuousConstSMul G X] [LocallyPathConnectedSpace X]
+    (hG : ∀ (g : G) (U : Set X), IsOpen U → U.Nonempty → (∀ x ∈ U, g • x = x) → g = 1)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace X M]
+    [HasGroupoid M (TauCeti.smulGroupoid G X)] [ConnectedSpace M] {D D' : M → X}
+    (hD : IsDevelopingMap (G := G) D) (hD' : IsDevelopingMap (G := G) D') :
+    ∃! g : G, ∀ z, D' z = g • D z := by
+  sorry
 
 /-! ## Layer 2: points of the `SL₂` character variety -/
 
@@ -193,12 +237,26 @@ theorem existsUnique_diffeotopic_torusLinear (f : Torus3 ≃ₘ^∞⟮torus3Mode
 
 /-! ## Layer 10: lens spaces -/
 
-/-- The classification of lens spaces, necessity (Reidemeister, *Homotopieringe und
-Linsenräume*; Brody; README, Layer 10): if `L(p, q)` and `L(p, q')` are homeomorphic then
-`q' ≡ ±q^{±1} (mod p)`. The lens space `L(p, q)` is Tau Ceti's `LensSpace p ![1, q]`. -/
-theorem lensSpace_classification (p : ℕ) [NeZero p] (q q' : (ZMod p)ˣ)
-    (e : TauCeti.LensSpace p ![1, q] ≃ₜ TauCeti.LensSpace p ![1, q']) :
-    q' = q ∨ q' = -q ∨ q' = q⁻¹ ∨ q' = -q⁻¹ := by
+/-- The classification of lens spaces up to diffeomorphism in every odd dimension `2k + 1`
+(Franz, de Rham; Milnor, *Whitehead torsion*, Classification Theorem 12.7; README, Layer 10):
+`L(m; q₀, …, q_k)` and `L(m; q′₀, …, q′_k)` (Tau Ceti's `LensSpace m q`, an analytic manifold)
+are analytically diffeomorphic exactly when `q′_j = ±a q_{σ j}` for a unit `a` and a permutation `σ`. -/
+theorem nonempty_lensSpace_diffeomorph_iff (m : ℕ) [NeZero m] {k : ℕ}
+    (q q' : Fin (k + 1) → (ZMod m)ˣ) :
+    Nonempty (TauCeti.LensSpace m q ≃ₘ^ω⟮𝓡 (2 * k + 1), 𝓡 (2 * k + 1)⟯ TauCeti.LensSpace m q') ↔
+      ∃ (a : (ZMod m)ˣ) (σ : Equiv.Perm (Fin (k + 1))),
+        ∀ j, q' j = a * q (σ j) ∨ q' j = -(a * q (σ j)) := by
+  sorry
+
+/-- The classification of lens spaces up to homeomorphism in every odd dimension (README,
+Layer 10): the condition of `nonempty_lensSpace_diffeomorph_iff`, through Chapman's topological
+invariance of Whitehead torsion. For `k = 1` and `q = ![1, q₁]` it gives the classical
+`L(p, q₁) ≅ L(p, q₁')` only if `q₁' = ±q₁^{±1}`. -/
+theorem nonempty_lensSpace_homeomorph_iff (m : ℕ) [NeZero m] {k : ℕ}
+    (q q' : Fin (k + 1) → (ZMod m)ˣ) :
+    Nonempty (TauCeti.LensSpace m q ≃ₜ TauCeti.LensSpace m q') ↔
+      ∃ (a : (ZMod m)ˣ) (σ : Equiv.Perm (Fin (k + 1))),
+        ∀ j, q' j = a * q (σ j) ∨ q' j = -(a * q (σ j)) := by
   sorry
 
 end
