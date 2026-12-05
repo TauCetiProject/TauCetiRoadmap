@@ -7,7 +7,8 @@ spaces by attaching, for each edge, the cylinder X_e × [0, 1] along its two end
 open along a family of disjoint two-sided codimension-one submanifolds is the total space of a
 graph of spaces up to homotopy: the vertex spaces are the complementary pieces and the edge spaces
 are the cutting submanifolds. Amalgamated gluings, self-gluings and mapping tori are the one-edge
-cases. This is the topological side of Bass–Serre theory (Scott–Wall; Hatcher, Section 1.B).
+cases. This is the topological side of Bass–Serre theory (Scott–Wall; Hatcher, Section 1.B,
+"Graphs of Groups").
 
 The first main theorem is the van Kampen theorem for graphs of spaces. Let Γ be connected, let
 every vertex space and every edge space be path connected, and choose base points and connecting
@@ -44,9 +45,8 @@ gluing of functors out of fundamental groupoids, drives the main theorem; its Ma
 sequence and Hurewicz theorem drive asphericity. [ClassifyingSpaces](../ClassifyingSpaces/README.md)
 and Tau Ceti's Milnor model supply the realization. The manifold applications consume the gluing
 constructions of [GeometricTopology](../GeometricTopology/README.md) (§1.3) and are consumed by
-the GraphManifolds roadmap (open PR 3772), the TanglesLongKnotsAndSatellites roadmap (open PR 3779),
-the SurfaceBundlesAndMappingClassGroupsOfSpheres roadmap (open PR 3775) and the others named under
-*Downstream consumers*.
+the GraphManifolds, TanglesLongKnotsAndSatellites and SurfaceBundlesAndMappingClassGroupsOfSpheres
+roadmaps and the others named under *Downstream consumers*.
 
 Layer 1 extends Tau Ceti's presentation π₁(𝔸, T) to graphs of groups with arbitrary edge
 homomorphisms. Layer 2 defines graphs of spaces and their total spaces with the point-set and
@@ -58,6 +58,11 @@ bicollared splittings, gluing along collared boundary pieces, mapping tori and p
 ## Conventions
 
 These choices are part of the specification.
+
+- **Names.** A name in code font introduced by a *Define* or *Prove* item of this roadmap, or
+  declared in [Suggested.lean](Suggested.lean), is a proposed name. Names attributed to another
+  roadmap (FreeGroupsAndLimitGroups, AlgebraicTopology) are that roadmap's proposed names. Every
+  other name in code font exists in Mathlib or Tau Ceti at the pinned commits.
 
 - **Graphs.** Graphs are Tau Ceti's Serre graphs `TauCeti.SerreGraph`: a vertex type `V`, a dart
   type `E`, a source map and a fixed-point-free involution `rev`, with `tgt e = src (rev e)`. Loops
@@ -210,12 +215,15 @@ Prove, for every pre-graph of groups over a connected `Γ` and spanning tree `T`
    `segmentEquivPushoutI : (segment f g).π₁Tree T ≃* Monoid.PushoutI (segmentMaps f g)`, the
    identity on `A` and `B` and killing both darts. `Monoid.PushoutI` needs no injectivity, so
    this extends `TauCeti.GraphOfGroups.π₁Tree.equivPushoutI`, with which it agrees through §1.2.
+   The injective case is FreeGroupsAndLimitGroups §4.5 (1), and is not restated here.
 2. **HNN extensions.** For injective `f g : C →* G`, `(loop f g).π₁Tree ∅` is isomorphic to
    `HNNExtension G f.range g.range (TauCeti.GraphOfGroups.loopEquiv f g hf hg)` by the composite of
    §1.2 and `TauCeti.GraphOfGroups.π₁Tree.equivHNNExtension`; the dart `((), true)` goes to `t⁻¹`.
+   This is FreeGroupsAndLimitGroups §4.5 (2) transported along §1.2; only the transport is a
+   target here.
    For non-injective `f` or `g` the group `(loop f g).π₁Tree ∅` is the generalized HNN group
    `⟨G, e | e g(c) e⁻¹ = f(c)⟩` and stays in this form.
-3. **Semidirect products.** For an automorphism `ψ` of `G`, the loop with `C = G`, `α = id`,
+3. **Semidirect products** (Hatcher, Example 1B.13). For an automorphism `ψ` of `G`, the loop with `C = G`, `α = id`,
    `ω = ψ` has `π₁Tree ∅ ≃* G ⋊[zpowersHom (MulAut G) ψ] Multiplicative ℤ`, sending `of () g` to
    `inl g` and the dart `((), true)` to `inr (ofAdd (-1))`: its relation `e ψ(c) e⁻¹ = c` says
    `e⁻¹ c e = ψ(c)`, and in the semidirect product `inr h * inl c * inr h⁻¹ = inl (ψ_h c)`.
@@ -435,7 +443,8 @@ verify the three families of relations from these homotopies.
 `TauCeti.FundamentalGroupoid.map_subtypeVal_comp_glue`, `TauCeti.FundamentalGroupoid.eq_glue`,
 `CategoryTheory.SingleObj`.
 
-**Theorem** (`vanKampenEquiv`). Let `Γ` be connected, let every vertex space and every edge space
+**Theorem** (`vanKampenEquiv`; for injective edge maps, Hatcher, Theorem 1B.11 and its proof,
+and Scott–Wall). Let `Γ` be connected, let every vertex space and every edge space
 be path connected, let `b` be a basing, `T` a spanning tree and `v₀` a vertex. Then `vanKampenHom`
 is bijective, giving
 `vanKampenEquiv b hΓ T v₀ : b.π₁Graph.π₁Tree T.darts ≃* π₁(TotalSpace 𝕏, vertexIncl v₀ x_{v₀})`,
@@ -466,7 +475,7 @@ generators of `π₁Tree` by computation, and on the fundamental groupoid by `eq
   homomorphism from `π₁Tree`, by §1.4's check.
 - The torus and Klein bottle of §2.2 have fundamental groups `ℤ²` and
   `⟨a, t | t a t⁻¹ = a⁻¹⟩`, by §1.4.
-- `S¹ ∨ S¹` as `points (rose 2)` gives `F₂`; as the segment with vertex spaces `S¹`, `S¹` and a
+- `S¹ ∨ S¹` as `points (rose 2)` gives `F₂` (Hatcher, Example 1B.10 for the star-shaped case); as the segment with vertex spaces `S¹`, `S¹` and a
   point edge it gives `ℤ ∗ ℤ`, by §1.4 (1).
 
 ### 3.4 Naturality and independence of choices
@@ -481,7 +490,9 @@ Prove:
   isomorphism with the inverse of the other is an isomorphism `π₁Tree T.darts ≃* π₁Tree T'.darts`
   carrying the image of each vertex group onto a conjugate of the image of the same vertex group;
   hence the groups `π₁Tree` of a pre-graph of groups for different spanning trees are
-  isomorphic whenever the pre-graph is realized, which §4.2 makes always;
+  isomorphic whenever the pre-graph is realized, which §4.2 makes always. For injective edge
+  maps this independence is FreeGroupsAndLimitGroups §4.4, which this item does not restate; the
+  target is the compatibility with the van Kampen isomorphisms and the non-injective case;
 - `vanKampenEquiv_changeBase`: change of base vertex is conjugation by the tree path.
 
 ### 3.5 Splitting disconnected pieces
@@ -550,13 +561,14 @@ does not depend on the spanning tree up to isomorphism (§3.4).
 `TauCeti.GraphOfGroups.π₁Tree.of_injective_segment`, `TauCeti.GraphOfGroups.π₁Tree.of_injective_loop`,
 `TauCeti.IsIncompressible`.
 
-Let the hypotheses of §3.3 hold and let every edge map be injective on fundamental groups. Then
+Let the hypotheses of §3.3 hold and let every edge map be injective on fundamental groups
+(Hatcher, Theorem 1B.11, second assertion). Then
 `b.π₁Graph` is the image of a `TauCeti.GraphOfGroups` (§1.1; the base-point changes are
 isomorphisms). Prove:
 
 - `injective_π₁Tree_of`: for a `TauCeti.GraphOfGroups` over a connected graph, every `π₁Tree.of T v`
   is injective, by FreeGroupsAndLimitGroups §4.3 transported along its §4.2 comparison
-  `GraphOfGroups.π₁Equiv`; for one-edge graphs this is Tau Ceti's `of_injective_segment` and
+  (its proposed `GraphOfGroups.π₁Equiv`); for one-edge graphs this is Tau Ceti's `of_injective_segment` and
   `of_injective_loop`;
 - `injective_map_vertexIncl`: every `FundamentalGroup.map (vertexIncl v) x_v` is injective;
 - `injective_map_cylinder`: the inclusion of every edge space (as the middle section of its
@@ -600,7 +612,8 @@ connected; by §2.4 the total space then has a universal cover `X̃`. Prove:
   they are universal covers (§5.1);
 - `universalCover_graph_iso_bassSerreTree`: when the edge maps are π₁-injective, `Γ̃` is isomorphic,
   equivariantly for the deck action and the action of `π₁` on its Bass–Serre tree, to
-  `GraphOfGroups.bassSerreTree` of `b.π₁Graph` (FreeGroupsAndLimitGroups §4.7), through
+  FreeGroupsAndLimitGroups's proposed `GraphOfGroups.bassSerreTree` of `b.π₁Graph` (its §4.7;
+  Serre, Chapter I, §5.3, Theorem 12), through
   `vanKampenEquiv`; the vertex over `p A_v` is the component containing the lift of `τ_v` along
   `p`. Tau Ceti's deck group is the opposite of the fundamental group
   (`TauCeti.UniversalCover.smul_mk`: `g` acts by prepending `g⁻¹`), and the isomorphism is stated
@@ -620,12 +633,13 @@ connected; by §2.4 the total space then has a universal cover `X̃`. Prove:
 `TopCat.mayerVietoris_exact₁`–`₃`, `TauCeti.isColimitMapCoconeSingularHomology`,
 `HomotopyGroup.bijective_hurewicz`; AlgebraicTopology §8.3 for all universes.
 
-**Theorem** (`isAspherical_totalSpace`; Hatcher, Theorem 1B.11). Let `Γ` be connected, all pieces
+**Theorem** (`isAspherical_totalSpace`; Hatcher, Theorem 1B.11, first assertion, p. 92). Let `Γ` be connected, all pieces
 `T₁`, locally path connected and semilocally simply connected, every vertex space and every edge
 space aspherical, and every edge map injective on fundamental groups. Then the total space is
 aspherical at every point; with §3.3 it is a `K(π₁(b.π₁Graph, T), 1)`.
 
-Route: by §5.3 the universal cover `X̃` is the total space of a graph of spaces over a tree whose
+Route (Hatcher's proof of Theorem 1B.11 runs through the same tree of spaces): by §5.3 the
+universal cover `X̃` is the total space of a graph of spaces over a tree whose
 pieces are simply connected coverings of aspherical spaces, hence have all homotopy groups trivial
 (`subsingleton_homotopyGroup_of_isAspherical`) and the integral homology of a point (weak
 equivalence to a point). For a finite subtree, the total space is acyclic by induction on edges,
@@ -706,9 +720,13 @@ seam `B → glueAlong i j` is bicollared, with the closedness hypothesis of §6.
 with disjoint collared maps `i₀ : B → W`, `i₁ : B → W`, define the self-gluing `selfGlue i₀ i₁` as
 the quotient by `i₀ x ∼ i₁ x`, with the same conclusion. Prove, for path-connected `B` and pieces:
 
-- `π₁(glueAlong i j) ≃* Monoid.PushoutI` of the maps induced by `i` and `j` (no injectivity);
+- `π₁(glueAlong i j) ≃* Monoid.PushoutI` of the maps induced by `i` and `j` (no injectivity;
+  Hatcher, Example 1B.12, for injective maps). This is also the two-open van Kampen theorem of
+  AlgebraicTopology §1.4 (Tau Ceti's `TauCeti.vanKampenQuotientEquiv`) applied to the two open
+  thickenings of `M` and `P` meeting in the open collar of the seam; the target here is only the
+  statement for `glueAlong`, with either proof;
 - `π₁(selfGlue i₀ i₁)` is the generalized HNN group of `i₀`, `i₁`, and `HNNExtension` when both
-  are π₁-injective, with the stable letter oriented by §1.4 (2);
+  are π₁-injective, with the stable letter oriented by §1.4 (2) (Hatcher, Example 1B.13);
 - for the smooth gluing `M ∪_f N` of GeometricTopology §1.3, whose underlying space is the same
   quotient and whose seam is bicollared there, the same amalgam formula, with `B` the glued
   boundary component.
@@ -719,7 +737,7 @@ the quotient by `i₀ x ∼ i₁ x`, with the same conclusion. Prove, for path-c
   (GeometricTopology §1.3's check) have `π₁ = ℤ` and `1`, by §1.2's check.
 - Two once-punctured tori glued along their boundary circles give the closed surface of genus two
   with `π₁ = F(a, b) ∗_ℤ F(c, d) = ⟨a, b, c, d | [a, b][c, d]⟩`, the boundary circle mapping to the
-  commutators.
+  commutators (Hatcher, Example 1B.14).
 - The self-gluing of `S¹ × [0, 1]` along its two ends by the identity gives the torus and
   `π₁ = ℤ²`.
 
@@ -742,7 +760,8 @@ and a path `η` from `φ x₀` to `x₀`, define `monodromyAut φ x₀ η`, the 
 sending `FundamentalGroup.map (incl φ) x₀ g` to `inl g`, and `inr (ofAdd 1)` to the class of the
 loop `ℓ_η` that runs `t ↦ mk φ x₀ (−t)` from `incl φ x₀` to `incl φ (φ x₀)` and returns along
 `incl φ ∘ η`. Route: §3.3 for the loop with the basing `x₀`, `y = x₀`, connecting path `η.symm`
-at the `ω`-end and the constant path at the `α`-end, then §1.4 (3). Prove naturality for maps of
+at the `ω`-end and the constant path at the `α`-end, then §1.4 (3) (Hatcher, Example 1B.13, the
+case `ϕ = 1`; Section 1.2, Exercise 11, for presentations of `π₁` of mapping tori). Prove naturality for maps of
 mapping tori `TauCeti.MappingTorus.map` along semiconjugacies.
 
 **Checks.**
@@ -770,20 +789,20 @@ crossing loop of the Conventions.
 
 ## Downstream consumers
 
-- The GraphManifolds roadmap (open PR 3772) computes the fundamental group of a graph manifold
+- The GraphManifolds roadmap computes the fundamental group of a graph manifold
   as the fundamental group of a graph of groups (its §4.5) by §3.3, with the injectivity of the
   pieces' groups from §5.1.
-- The TanglesLongKnotsAndSatellites roadmap (open PR 3779) computes tangle-exterior, torus-knot,
+- The TanglesLongKnotsAndSatellites roadmap computes tangle-exterior, torus-knot,
   cable-space and satellite groups as amalgams and generalized HNN groups by §6.2, splits iterated
   satellites by §6.1, and takes injectivity of the factors from §5.1.
-- The SurfaceBundlesAndMappingClassGroupsOfSpheres roadmap (open PR 3775) builds bundles over a
+- The SurfaceBundlesAndMappingClassGroupsOfSpheres roadmap builds bundles over a
   finite Serre graph (its §6.1) over the realization `|Γ|` of `points Γ` (§2.2), using its
   fundamental group (§3.3) and its asphericity (§5.4).
-- The FourDimensionalTorusSurgery roadmap (open PR 3780) computes the effect of torus surgery on
+- The FourDimensionalTorusSurgery roadmap computes the effect of torus surgery on
   `π₁` by §§6.1–6.2.
-- The FourManifolds extension (open PR 3793) cites §6.2 for the union form of van Kampen in its
+- The FourManifolds extension cites §6.2 for the union form of van Kampen in its
   homotopy four-sphere recognition (FourManifolds §3.10).
-- The GeometricTopology extension (open PR 3799) consumes §6.1 for the fundamental group of a
+- The GeometricTopology extension consumes §6.1 for the fundamental group of a
   handlebody cut along a disc system (GeometricTopology §9.1.2).
 - GeometricTopology's Haken and JSJ sections can cite §§6.1 and 5.1 for splittings along
   incompressible surfaces.
@@ -801,8 +820,10 @@ splittings, topological gluing along collared pieces, fundamental groups of mapp
 presentations (Layer 6).
 
 It does not own: graphs of groups with injective edge maps, their path model, normal forms,
-change of tree for `TauCeti.GraphOfGroups`, Bass–Serre trees and the structure theorem
-(FreeGroupsAndLimitGroups Layer 4); the groupoid van Kampen theorem for open covers, Mayer–Vietoris,
+change of tree for `TauCeti.GraphOfGroups` (FreeGroupsAndLimitGroups §4.4), the identification of
+injective one-edge graphs of groups with `Monoid.PushoutI` and `HNNExtension`
+(FreeGroupsAndLimitGroups §4.5), Bass–Serre trees and the structure theorem
+(FreeGroupsAndLimitGroups Layer 4); the two-open van Kampen pushout (AlgebraicTopology §1.4); the groupoid van Kampen theorem for open covers, Mayer–Vietoris,
 the Hurewicz theorem and the gluing comparison for pushouts along cofibrations (AlgebraicTopology
 Layers 1, 3, 4, 8, and their Tau Ceti implementations); classifying spaces and maps into aspherical
 spaces (ClassifyingSpaces and Tau Ceti's Milnor model); smooth structures on glued manifolds,
@@ -883,23 +904,31 @@ At the commit pinned by this repository's manifest.
 
 ### From FreeGroupsAndLimitGroups
 
+Names in this subsection are FreeGroupsAndLimitGroups's proposed names.
+
 - §4.2 (*The fundamental group of a graph of groups, via paths and via a maximal tree*):
   `GraphOfGroups.π₁`, `GraphOfGroups.π₁Equiv` and `GraphOfGroups.vertexHom`, the path model and its
   isomorphism with `π₁(𝔸, T)`; used in §5.1 to transport injectivity.
 - §4.3 (*Normal form theorem and injectivity of vertex groups*): every `vertexHom` is injective;
   used in §5.1.
+- §4.4 (*Independence of the maximal tree and the base vertex*): cited in §3.4 for the injective
+  case.
+- §4.5 (*One-edge graphs of groups are Mathlib's amalgams and HNN extensions*): the injective
+  cases of §1.4 (1) and (2).
 - §4.6–§4.7 (*Group actions on trees*; *The Bass–Serre tree of a graph of groups*): `GTree` and
   `GraphOfGroups.bassSerreTree` with its stabilizers; used in §5.3.
 
 ### From AlgebraicTopology
 
 - Layer 1 (*van Kampen through the fundamental groupoid*), as implemented by Tau Ceti's gluing
-  theorem above: the groupoid form with no connectedness hypotheses, §3.3.
+  theorem above: the groupoid form with no connectedness hypotheses, §3.3; §1.4 (*Two-open
+  pushouts*), Tau Ceti's `TauCeti.vanKampenQuotientEquiv`, as an alternative proof of §6.2's
+  amalgam formula.
 - §3.4 (*Local Mayer–Vietoris*), as implemented by Tau Ceti's `TopCat.mayerVietoris_exact₁`–`₃`,
   §5.4.
 - §4.5 (*Cofibrations and CW transport*): the homotopy-pushout gluing comparison for pushouts along
   closed cofibrations and for homotopic attaching maps, §2.6.
-- §8.3 (*Absolute Hurewicz*): `hurewicz_bijective` in every universe, §5.4.
+- §8.3 (*Absolute Hurewicz*): its proposed `hurewicz_bijective` in every universe, §5.4.
 
 ### From ClassifyingSpaces
 
@@ -915,14 +944,10 @@ At the commit pinned by this repository's manifest.
 
 - G. P. Scott and C. T. C. Wall, *Topological methods in group theory*, in Homological Group
   Theory (Durham, 1977), London Math. Soc. Lecture Note Ser. 36, Cambridge University Press, 1979,
-  137–203: graphs of spaces, the van Kampen theorem and asphericity.
-- A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.B ("Graphs of
-  Groups"), Theorem 1B.11; Section 1.2 (van Kampen's theorem, mapping tori in the exercises);
-  Chapter 0 (mapping cylinders).
-- J.-P. Serre, *Trees*, Springer, 1980, Chapter I, §§4–5: graphs of groups, `π₁(G, Y, T)` and the
-  universal covering tree.
-- R. Brown, *Topology and Groupoids*, 3rd ed., 2006, Section 6.7: the groupoid van Kampen theorem.
-- I. Kapovich, R. Weidmann and A. Myasnikov, *Foldings, graphs of groups and the membership
-  problem*, Internat. J. Algebra Comput. 15 (2005), §2: conventions for graphs of groups.
-- M. Brown, *Locally flat imbeddings of topological manifolds*, Ann. of Math. 75 (1962), 331–341:
-  bicollars.
+  137–203: graphs of spaces and their fundamental groups (Summary, §3.3).
+- A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002: Section 1.B, "Graphs of
+  Groups", pp. 91–94, with Example 1B.10 (§3.3 Checks), Theorem 1B.11 and its proof (§§3.3, 5.1,
+  5.4), Example 1B.12 (§6.2), Example 1B.13 (§§1.4, 6.2, 6.3) and Example 1B.14 (§6.2 Checks);
+  Section 1.2, Exercise 11 (§6.3).
+- J.-P. Serre, *Trees*, Springer, 1980, Chapter I, §5.3, Theorem 12: the universal covering tree
+  of a graph of groups (§5.3).

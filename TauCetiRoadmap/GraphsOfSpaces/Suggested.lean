@@ -12,6 +12,7 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import Mathlib.GroupTheory.SemidirectProduct
 public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Topology.UnitInterval
+public import TauCeti.Geometry.Manifold.Boundary.Collar.Global
 
 /-!
 # Graphs of spaces: suggested signatures
@@ -30,6 +31,10 @@ Conventions (README, "Conventions"): the product of `FundamentalGroup X x` is Ma
 of a dart `e` runs from the `α_e`-end at `0` to the `ω_e`-end at `1`; under the van Kampen
 isomorphism the generator `e` is the class of the loop that runs along the tree to the terminal
 vertex of `e`, crosses the cylinder of `e` backwards and returns along the tree.
+
+The identification of the universal cover's graph with the Bass–Serre tree (README §5.3) is not
+stated: the Bass–Serre tree is FreeGroupsAndLimitGroups's proposed `GraphOfGroups.bassSerreTree`,
+which is not in Tau Ceti at the pin.
 -/
 
 @[expose] public section
@@ -160,14 +165,23 @@ attribute [instance] instTopVertexSpace instTopEdgeSpace
 
 variable {Γ : SerreGraph.{u, v}} (𝕏 : GraphOfSpaces.{u, v, w, x} Γ)
 
-/-- The edge map `α_e := ω_{rev e} : X_e → X_{src e}`, read through `X_{[rev e]} = X_{[e]}` and
-`tgt (rev e) = src e`. -/
-def α (e : Γ.E) : C(𝕏.edgeSpace (Γ.toGeomEdge e), 𝕏.vertexSpace (Γ.src e)) :=
-  sorry
-
 /-- The identification `X_{[e]} = X_{[rev e]}` of edge spaces. -/
 def edgeCast (e : Γ.E) : 𝕏.edgeSpace (Γ.toGeomEdge e) → 𝕏.edgeSpace (Γ.toGeomEdge (Γ.rev e)) :=
   _root_.cast (congrArg 𝕏.edgeSpace (Γ.toGeomEdge_rev e).symm)
+
+omit 𝕏 in
+theorem continuous_cast_congrArg {ι : Type*} (X : ι → Type*) [∀ i, TopologicalSpace (X i)]
+    {i j : ι} (h : i = j) : Continuous (_root_.cast (congrArg X h)) := by
+  subst h
+  exact continuous_id
+
+/-- The edge map `α_e := ω_{rev e} : X_e → X_{src e}`, read through `X_{[rev e]} = X_{[e]}` and
+`tgt (rev e) = src e`. -/
+def α (e : Γ.E) : C(𝕏.edgeSpace (Γ.toGeomEdge e), 𝕏.vertexSpace (Γ.src e)) :=
+  ⟨fun p => _root_.cast (congrArg 𝕏.vertexSpace (Γ.tgt_rev e)) (𝕏.ω (Γ.rev e) (𝕏.edgeCast e p)),
+    (continuous_cast_congrArg _ (Γ.tgt_rev e)).comp
+      ((𝕏.ω (Γ.rev e)).continuous.comp
+        (continuous_cast_congrArg _ (Γ.toGeomEdge_rev e).symm))⟩
 
 /-- The disjoint union of the vertex spaces and of one cylinder `X_e × I` for every dart. -/
 abbrev TotalPre : Type (max u v w x) :=
@@ -301,6 +315,18 @@ theorem injective_map_vertexIncl (b : 𝕏.Basing) (hΓ : Γ.Connected)
     Function.Injective (FundamentalGroup.map (𝕏.vertexIncl a) (b.vertexPoint a)) :=
   sorry
 
+/-- README §5.1: when every edge map is injective on fundamental groups, so is the inclusion of
+every edge space as a section `t` of its cylinder. -/
+theorem injective_map_cylinder (b : 𝕏.Basing) (hΓ : Γ.Connected)
+    [∀ a, PathConnectedSpace (𝕏.vertexSpace a)] [∀ y, PathConnectedSpace (𝕏.edgeSpace y)]
+    (hω : ∀ e : Γ.E, Function.Injective
+      (FundamentalGroup.map (𝕏.ω e) (b.edgePoint (Γ.toGeomEdge e))))
+    (e : Γ.E) (t : I) :
+    Function.Injective (FundamentalGroup.map
+      ((𝕏.cylinder e).comp ((ContinuousMap.id _).prodMk (ContinuousMap.const _ t)))
+      (b.edgePoint (Γ.toGeomEdge e))) :=
+  sorry
+
 /-- **Asphericity of graphs of aspherical spaces** (README §5.4; Hatcher, Theorem 1B.11). -/
 theorem isAspherical_totalSpace (b : 𝕏.Basing) (hΓ : Γ.Connected)
     [∀ a, T1Space (𝕏.vertexSpace a)] [∀ y, T1Space (𝕏.edgeSpace y)]
@@ -377,6 +403,93 @@ def bicollarHomotopyEquiv [LocallyPathConnectedSpace M] [LocallyPathConnectedSpa
     ContinuousMap.HomotopyEquiv M (bicollarGraphOfSpaces hb).TotalSpace :=
   sorry
 
+/-- README §6.1: the fundamental group of a space split along a bicollared subspace is the
+fundamental group of the graph of groups of any basing of its graph of spaces. -/
+def bicollarFundamentalGroupEquiv [LocallyPathConnectedSpace M] [LocallyPathConnectedSpace N]
+    (hb : IsBicollar f b) (hcl : IsClosed (b '' (univ ×ˢ Icc (-1 : ℝ) 1)))
+    [PathConnectedSpace M] (B : (bicollarGraphOfSpaces hb).Basing)
+    (hΓ : (bicollarDualGraph hb).Connected) (T : (bicollarDualGraph hb).SpanningTree)
+    (x : M) :
+    FundamentalGroup M x ≃* B.π₁Graph.π₁Tree T.darts :=
+  sorry
+
 end Bicollar
+
+section Gluing
+
+variable {B : Type u} {M : Type v} {P : Type w} [TopologicalSpace B] [TopologicalSpace M]
+  [TopologicalSpace P]
+
+/-- The relation identifying `i z` with `j z`. -/
+def GlueRel (i : B → M) (j : B → P) (p q : M ⊕ P) : Prop :=
+  ∃ z, p = .inl (i z) ∧ q = .inr (j z)
+
+/-- The space glued from `M` and `P` along `i : B → M` and `j : B → P` (README §6.2). -/
+def glueAlong (i : B → M) (j : B → P) : Type (max v w) := Quot (GlueRel i j)
+
+instance (i : B → M) (j : B → P) : TopologicalSpace (glueAlong i j) :=
+  inferInstanceAs (TopologicalSpace (Quot (GlueRel i j)))
+
+/-- The inclusion of `M` into `glueAlong i j`. -/
+def glueInl (i : B → M) (j : B → P) : C(M, glueAlong i j) :=
+  ⟨fun p => Quot.mk _ (.inl p), continuous_quot_mk.comp continuous_inl⟩
+
+/-- The fundamental groups of the two pieces, indexed by `Bool` (`false` is `M`). -/
+abbrev glueGroups (i : C(B, M)) (j : C(B, P)) (z₀ : B) (s : Bool) : Type (max v w) :=
+  cond s (ULift.{v} (FundamentalGroup P (j z₀))) (ULift.{w} (FundamentalGroup M (i z₀)))
+
+instance (i : C(B, M)) (j : C(B, P)) (z₀ : B) (s : Bool) : Group (glueGroups i j z₀ s) := by
+  cases s <;> exact inferInstanceAs (Group (ULift _))
+
+/-- The maps induced by `i` and `j`, amalgamated by `Monoid.PushoutI`. -/
+def glueMaps (i : C(B, M)) (j : C(B, P)) (z₀ : B) :
+    ∀ s : Bool, FundamentalGroup B z₀ →* glueGroups i j z₀ s
+  | false => MulEquiv.ulift.symm.toMonoidHom.comp (FundamentalGroup.map i z₀)
+  | true => MulEquiv.ulift.symm.toMonoidHom.comp (FundamentalGroup.map j z₀)
+
+/-- README §6.2: gluing two path-connected spaces along collared copies of a path-connected
+space amalgamates their fundamental groups, with no injectivity hypothesis. -/
+def fundamentalGroupGlueAlongEquiv [PathConnectedSpace B] [PathConnectedSpace M]
+    [PathConnectedSpace P] (i : C(B, M)) (j : C(B, P)) {cM : B × Ico (0 : ℝ) 1 → M}
+    {cP : B × Ico (0 : ℝ) 1 → P} (hM : IsCollar i cM) (hP : IsCollar j cP)
+    (hcM : IsClosed (cM '' (univ ×ˢ {t : Ico (0 : ℝ) 1 | (t : ℝ) ≤ 1 / 2})))
+    (hcP : IsClosed (cP '' (univ ×ˢ {t : Ico (0 : ℝ) 1 | (t : ℝ) ≤ 1 / 2}))) (z₀ : B) :
+    FundamentalGroup (glueAlong i j) (glueInl i j (i z₀)) ≃* Monoid.PushoutI (glueMaps i j z₀) :=
+  sorry
+
+/-- The relation identifying `i₀ z` with `i₁ z`. -/
+def SelfGlueRel (i₀ i₁ : B → M) (p q : M) : Prop :=
+  ∃ z, p = i₀ z ∧ q = i₁ z
+
+/-- The self-gluing of `M` along `i₀, i₁ : B → M` (README §6.2). -/
+def selfGlue (i₀ i₁ : B → M) : Type v := Quot (SelfGlueRel i₀ i₁)
+
+instance (i₀ i₁ : B → M) : TopologicalSpace (selfGlue i₀ i₁) :=
+  inferInstanceAs (TopologicalSpace (Quot (SelfGlueRel i₀ i₁)))
+
+/-- The quotient map `M → selfGlue i₀ i₁`. -/
+def selfGlueMk (i₀ i₁ : B → M) : C(M, selfGlue i₀ i₁) :=
+  ⟨Quot.mk _, continuous_quot_mk⟩
+
+/-- README §6.2: the self-gluing of a path-connected space along disjoint collared copies of a
+path-connected space, both π₁-injective, has the HNN extension as fundamental group. The map
+induced by `i₁` is moved to the base point `i₀ z₀` along a path `η`. -/
+def fundamentalGroupSelfGlueEquiv [PathConnectedSpace B] [PathConnectedSpace M]
+    (i₀ i₁ : C(B, M)) {c₀ c₁ : B × Ico (0 : ℝ) 1 → M} (h₀ : IsCollar i₀ c₀)
+    (h₁ : IsCollar i₁ c₁) (hdisj : Disjoint (range c₀) (range c₁))
+    (hc₀ : IsClosed (c₀ '' (univ ×ˢ {t : Ico (0 : ℝ) 1 | (t : ℝ) ≤ 1 / 2})))
+    (hc₁ : IsClosed (c₁ '' (univ ×ˢ {t : Ico (0 : ℝ) 1 | (t : ℝ) ≤ 1 / 2}))) (z₀ : B)
+    (η : Path (i₁ z₀) (i₀ z₀))
+    (hinj₀ : Function.Injective (FundamentalGroup.map i₀ z₀))
+    (hinj₁ : Function.Injective ((FundamentalGroup.fundamentalGroupMulEquivOfPath η).toMonoidHom.comp
+      (FundamentalGroup.map i₁ z₀))) :
+    FundamentalGroup (selfGlue i₀ i₁) (selfGlueMk i₀ i₁ (i₀ z₀)) ≃*
+      HNNExtension (FundamentalGroup M (i₀ z₀)) (FundamentalGroup.map i₀ z₀).range
+        ((FundamentalGroup.fundamentalGroupMulEquivOfPath η).toMonoidHom.comp
+          (FundamentalGroup.map i₁ z₀)).range
+        (GraphOfGroups.loopEquiv _ _ hinj₀ hinj₁) :=
+  sorry
+
+end Gluing
 
 end TauCetiRoadmap.GraphsOfSpaces
