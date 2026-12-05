@@ -25,6 +25,12 @@ groups, as `TauCeti.ContinuousOut`, which for the discrete topology is `Out(Γ)`
 §4.2).
 
 Headline theorems stated here:
+* the `SL₂` trace identities over every commutative ring: Cayley–Hamilton, `tr A⁻¹ = tr A`,
+  `tr(AB) + tr(A⁻¹B) = tr A tr B`, the three-generator Fricke relation, `Aⁿ` and `tr Aⁿ` through
+  Mathlib's Chebyshev polynomials `S`, `C` and `T`, the trace polynomials of words (Fricke–Vogt,
+  Horowitz), the adjoint trace on `𝔰𝔩₂` and the squared trace on `PGL₂`, and the double-twist
+  identities (Layer 0); the Fricke identity itself is Tau Ceti's
+  `Matrix.SpecialLinearGroup.trace_commutatorElement_fin_two` and is not restated;
 * the outer action of `Out(Γ)` on `Hom(Γ, H)` exists exactly when every homomorphism has
   commutative image (Layer 1.3);
 * homeomorphisms and ambient isotopies of `X ∖ P` extend uniquely over the punctures (Layer 2.2);
@@ -77,6 +83,182 @@ Headline theorems not statable at the pins:
 namespace TauCetiRoadmap.SurfaceGroupCharacterVarieties
 
 open Topology Filter TauCeti
+
+/-! ## Layer 0: SL₂ trace identities -/
+
+section Layer0
+
+open Matrix Polynomial Polynomial.Chebyshev
+open scoped MatrixGroups commutatorElement
+
+variable {R : Type*} [CommRing R]
+
+/-- The trace of an element of `SL(2, R)`, the trace of its underlying matrix. -/
+abbrev trSL (A : SL(2, R)) : R := (A : Matrix (Fin 2) (Fin 2) R).trace
+
+/-- **Cayley–Hamilton in `SL₂`** (Layer 0.1): `A + A⁻¹ = tr A · 1`. -/
+theorem coe_add_coe_inv (A : SL(2, R)) :
+    (A : Matrix (Fin 2) (Fin 2) R) + ((A⁻¹ : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) =
+      trSL A • (1 : Matrix (Fin 2) (Fin 2) R) := by
+  sorry
+
+/-- Layer 0.1: `tr A⁻¹ = tr A` in `SL₂`. -/
+theorem trSL_inv (A : SL(2, R)) : trSL A⁻¹ = trSL A := by
+  sorry
+
+/-- **The basic trace identity** (Layer 0.1): `tr(AB) + tr(A⁻¹B) = tr A · tr B` in `SL₂`. -/
+theorem trSL_mul_add_trSL_inv_mul (A B : SL(2, R)) :
+    trSL (A * B) + trSL (A⁻¹ * B) = trSL A * trSL B := by
+  sorry
+
+/-- Layer 0.1, for `GL₂`: `tr A⁻¹ = (det A)⁻¹ tr A`. -/
+theorem trace_inv_GL (A : GL (Fin 2) R) :
+    ((A⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).trace =
+      ((Matrix.GeneralLinearGroup.det A)⁻¹ : Rˣ) * (A : Matrix (Fin 2) (Fin 2) R).trace := by
+  sorry
+
+/-- Layer 0.2: the commutator `A⁻¹ B⁻¹ A B` of the surface-group relator has the Fricke trace
+`κ(tr A, tr B, tr AB)`. The commutator `A B A⁻¹ B⁻¹` is Tau Ceti's
+`Matrix.SpecialLinearGroup.trace_commutatorElement_fin_two`. -/
+theorem trSL_inv_mul_inv_mul_mul (A B : SL(2, R)) :
+    trSL (A⁻¹ * B⁻¹ * A * B) =
+      trSL A ^ 2 + trSL B ^ 2 + trSL (A * B) ^ 2 - trSL A * trSL B * trSL (A * B) - 2 := by
+  sorry
+
+/-- **The three-generator Fricke relation, sum** (Layer 0.3):
+`tr ABC + tr ACB = tr A tr BC + tr B tr AC + tr C tr AB − tr A tr B tr C`. -/
+theorem trSL_mul_mul_add_trSL_mul_mul (A B C : SL(2, R)) :
+    trSL (A * B * C) + trSL (A * C * B) =
+      trSL A * trSL (B * C) + trSL B * trSL (A * C) + trSL C * trSL (A * B) -
+        trSL A * trSL B * trSL C := by
+  sorry
+
+/-- **The three-generator Fricke relation, product** (Layer 0.3). With `x, y, z` the traces of
+`A, B, C` and `u, v, w` those of `AB, BC, AC`,
+`tr ABC · tr ACB = x² + y² + z² + u² + v² + w² − xyu − yzv − xzw + uvw − 4`. -/
+theorem trSL_mul_mul_mul_trSL_mul_mul (A B C : SL(2, R)) :
+    trSL (A * B * C) * trSL (A * C * B) =
+      trSL A ^ 2 + trSL B ^ 2 + trSL C ^ 2 + trSL (A * B) ^ 2 + trSL (B * C) ^ 2 +
+          trSL (A * C) ^ 2 - trSL A * trSL B * trSL (A * B) -
+          trSL B * trSL C * trSL (B * C) - trSL A * trSL C * trSL (A * C) +
+          trSL (A * B) * trSL (B * C) * trSL (A * C) - 4 := by
+  sorry
+
+/-- **Powers through Chebyshev polynomials** (Layer 0.4): for every `n : ℤ`,
+`Aⁿ = S_{n-1}(tr A) A − S_{n-2}(tr A) 1`, with Mathlib's rescaled Chebyshev polynomials `S`
+(`S_n(2 cos θ) sin θ = sin (n + 1)θ`). -/
+theorem coe_zpow_eq_chebyshevS (A : SL(2, R)) (n : ℤ) :
+    ((A ^ n : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) =
+      (S R (n - 1)).eval (trSL A) • (A : Matrix (Fin 2) (Fin 2) R) -
+        (S R (n - 2)).eval (trSL A) • (1 : Matrix (Fin 2) (Fin 2) R) := by
+  sorry
+
+/-- Layer 0.4: `tr Aⁿ = C_n(tr A)` for every `n : ℤ`, with Mathlib's `C`
+(`C_n(2 cos θ) = 2 cos nθ`). -/
+theorem trSL_zpow_eq_chebyshevC (A : SL(2, R)) (n : ℤ) :
+    trSL (A ^ n) = (C R n).eval (trSL A) := by
+  sorry
+
+/-- Layer 0.4: when `2` is invertible, `tr Aⁿ = 2 T_n(tr A / 2)`. -/
+theorem trSL_zpow_eq_two_mul_chebyshevT [Invertible (2 : R)] (A : SL(2, R)) (n : ℤ) :
+    trSL (A ^ n) = 2 * (T R n).eval (⅟2 * trSL A) := by
+  sorry
+
+/-- **Fricke–Vogt for two generators** (Layer 0.5): the trace of every word in two elements of
+`SL₂` is a unique integer polynomial in `tr A`, `tr B`, `tr AB`, uniformly in the ring. -/
+theorem existsUnique_tracePolynomial_two (w : FreeGroup (Fin 2)) :
+    ∃! P : MvPolynomial (Fin 3) ℤ, ∀ (S : Type) [CommRing S] (A B : SL(2, S)),
+      trSL (FreeGroup.lift ![A, B] w) = MvPolynomial.aeval ![trSL A, trSL B, trSL (A * B)] P := by
+  sorry
+
+/-- The product `γ_{i₁} ⋯ γ_{i_k}`, `i₁ < ⋯ < i_k`, of the elements of `SL₂` indexed by a finite
+set of indices. -/
+def orderedProd {n : ℕ} (A : Fin n → SL(2, R)) (I : Finset (Fin n)) : SL(2, R) :=
+  ((I.sort (· ≤ ·)).map A).prod
+
+/-- **Horowitz's theorem** (Layer 0.5): the trace of every word in `n` elements of `SL₂` is an
+integer polynomial in the traces of the products of distinct elements in increasing order. -/
+theorem exists_tracePolynomial (n : ℕ) (w : FreeGroup (Fin n)) :
+    ∃ P : MvPolynomial (Finset (Fin n)) ℤ, ∀ (S : Type) [CommRing S] (A : Fin n → SL(2, S)),
+      trSL (FreeGroup.lift A w) = MvPolynomial.aeval (fun I => trSL (orderedProd A I)) P := by
+  sorry
+
+/-- **Vogt's theorem** (Layer 0.5): up to a power of `2`, the trace of every word in `n` elements of
+`SL₂` is an integer polynomial in the traces of the ordered products of at most three of them. -/
+theorem exists_two_pow_mul_tracePolynomial_three (n : ℕ) (w : FreeGroup (Fin n)) :
+    ∃ (k : ℕ) (Q : MvPolynomial {I : Finset (Fin n) // I.card ≤ 3} ℤ),
+      ∀ (S : Type) [CommRing S] (A : Fin n → SL(2, S)),
+        2 ^ k * trSL (FreeGroup.lift A w) =
+          MvPolynomial.aeval (fun I => trSL (orderedProd A I.1)) Q := by
+  sorry
+
+/-- Conjugation `X ↦ A X A⁻¹` by `A ∈ GL₂(R)` as an `R`-linear endomorphism of `M₂(R)`. -/
+def conjLinear (A : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R →ₗ[R] Matrix (Fin 2) (Fin 2) R :=
+  LinearMap.mulLeft R (A : Matrix (Fin 2) (Fin 2) R) ∘ₗ
+    LinearMap.mulRight R ((A⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R)
+
+/-- Layer 0.6: the trace of conjugation by `A` on `M₂(R)` is `tr A · tr A⁻¹`. -/
+theorem trace_conjLinear (A : GL (Fin 2) R) :
+    LinearMap.trace R _ (conjLinear A) =
+      (A : Matrix (Fin 2) (Fin 2) R).trace *
+        ((A⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).trace := by
+  sorry
+
+/-- **The adjoint trace** (Layer 0.6): conjugation by `A ∈ GL₂(R)` preserves
+`𝔰𝔩₂(R) = ker tr`, and its trace there is `tr(A)² (det A)⁻¹ − 1`. -/
+theorem exists_trace_conjLinear_sl (A : GL (Fin 2) R) :
+    ∃ f : LinearMap.ker (Matrix.traceLinearMap (Fin 2) R R) →ₗ[R]
+        LinearMap.ker (Matrix.traceLinearMap (Fin 2) R R),
+      (∀ X, (f X : Matrix (Fin 2) (Fin 2) R) = conjLinear A X) ∧
+        LinearMap.trace R _ f =
+          (A : Matrix (Fin 2) (Fin 2) R).trace ^ 2 *
+            ((Matrix.GeneralLinearGroup.det A)⁻¹ : Rˣ) - 1 := by
+  sorry
+
+/-- **The squared trace on `PGL₂`** (Layer 0.6): `tr(A)² (det A)⁻¹` is invariant under scalars and
+so is a function on `PGL₂(R)`. -/
+theorem exists_squaredTrace_PGL :
+    ∃ τ : PGL(2, R) → R, ∀ A : GL (Fin 2) R,
+      τ (Matrix.ProjGenLinGroup.mk A) =
+        (A : Matrix (Fin 2) (Fin 2) R).trace ^ 2 * ((Matrix.GeneralLinearGroup.det A)⁻¹ : Rˣ) := by
+  sorry
+
+/-- **The double-twist trace identity** (Layer 0.7): for `u, v ∈ SL₂` with `tr u = tr v = c`,
+`t = tr(u v⁻¹)` and `w = (v u⁻¹)² (v⁻¹ u)²`, `tr w = 2 + t² (t − 2)(t + 2 − c²)`. -/
+theorem trSL_doubleTwist (u v : SL(2, R)) (h : trSL u = trSL v) :
+    trSL ((v * u⁻¹) ^ 2 * (v⁻¹ * u) ^ 2) =
+      2 + trSL (u * v⁻¹) ^ 2 * (trSL (u * v⁻¹) - 2) * (trSL (u * v⁻¹) + 2 - trSL u ^ 2) := by
+  sorry
+
+/-- **The double-twist commutation identity** (Layer 0.7; Riley1984, MacasiebPetersenVanLuijk2011):
+with `c, t, w` as in `trSL_doubleTwist`, `w u − v w = (1 − t (t − 1)(t + 2 − c²)) (u − v)`. -/
+theorem doubleTwist_mul_sub_mul (u v : SL(2, R)) (h : trSL u = trSL v) :
+    let w : SL(2, R) := (v * u⁻¹) ^ 2 * (v⁻¹ * u) ^ 2
+    let t := trSL (u * v⁻¹)
+    (w : Matrix (Fin 2) (Fin 2) R) * u - v * w =
+      (1 - t * (t - 1) * (t + 2 - trSL u ^ 2)) •
+        ((u : Matrix (Fin 2) (Fin 2) R) - v) := by
+  sorry
+
+/-- Layer 0.7, powers: with `s = tr w` and `q = 1 − t (t − 1)(t + 2 − c²)`,
+`wⁿ u − v wⁿ = (S_{n−1}(s) q − S_{n−2}(s)) (u − v)` for every `n : ℤ`. -/
+theorem doubleTwist_zpow_mul_sub_mul (u v : SL(2, R)) (h : trSL u = trSL v) (n : ℤ) :
+    let w : SL(2, R) := (v * u⁻¹) ^ 2 * (v⁻¹ * u) ^ 2
+    let t := trSL (u * v⁻¹)
+    let q := 1 - t * (t - 1) * (t + 2 - trSL u ^ 2)
+    ((w ^ n : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) * (u : Matrix (Fin 2) (Fin 2) R) -
+        (v : Matrix (Fin 2) (Fin 2) R) * ((w ^ n : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) =
+      ((S R (n - 1)).eval (trSL w) * q - (S R (n - 2)).eval (trSL w)) •
+        ((u : Matrix (Fin 2) (Fin 2) R) - v) := by
+  sorry
+
+/-- Check (Layer 0.7): the first worked example, `u = [[1,1],[0,1]]`, `v = [[1,0],[-2,1]]`,
+`w = [[-23,-32],[64,89]]`. -/
+example : ((!![-23, -32; 64, 89] : Matrix (Fin 2) (Fin 2) ℤ) * !![1, 1; 0, 1] -
+      !![1, 0; -2, 1] * !![-23, -32; 64, 89]) = (-23 : ℤ) • (!![1, 1; 0, 1] - !![1, 0; -2, 1]) := by
+  decide
+
+end Layer0
 
 /-! ## Layer 1: Outer automorphisms and conjugacy classes of homomorphisms -/
 
