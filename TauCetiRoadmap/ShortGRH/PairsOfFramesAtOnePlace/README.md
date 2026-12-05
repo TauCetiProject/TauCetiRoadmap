@@ -25,11 +25,12 @@ all losses). The gains come from Plancherel's formula on quadrics: a frequency, 
 vector, one that is long from both points, each save a power. Positions are cut into shells by their height, and the
 gain of a deep vector pays for the loss on the high shells.
 
-In standard terms (Conventions, 2.1, 2.2, 3.2), over a field the frame and the floor groups are the Bessel datum of a
-relevant pair and subgroups of the parabolic subgroups of its isotropic flag, the spaces `V_l` of the floors belong to
-one Witt tower, the measure of the group is written in the Bruhat coordinates of the floors, and a Bessel function is a
-function in the space induced from the character of the Bessel unipotent group, attached to no representation. Sizes,
-gauges, place data, depth and shells are notions particular to this proof.
+In standard terms, over a quadratic étale algebra over a field of characteristic different from `2`, the spaces `V_l`
+of the floors `l ≤ ϱ` belong to one Witt tower; when moreover `⟨z, z⟩` is a unit, the frame and the floor groups are
+the Bessel datum of a relevant pair and subgroups of the parabolic subgroups of its isotropic flag; the measure of the
+group is written in the Bruhat coordinates of the floors, and a Bessel function is a function in the space induced from
+the character of the Bessel unipotent group, attached to no representation. Sizes, gauges, place data, depth and shells
+are notions particular to this proof.
 
 The roadmap covers the folder `New/Spanning/Frames` of `[ShortProof]` (22 files) in Layers 1 to 7, and in Layer 8, a
 supplement independent of the others, the folder `New/Appendix/DiscreteSeries` (9 files): steep parameters and
@@ -403,13 +404,13 @@ number `B`, "the mass of `c` on floor `j` is at most `B`" means that for every `
 over the
 `σ` with `σg` near at `j + 1`, is at most `B`.
 
-**In standard terms.** For `l < ϱ`, `η_l∗θ_l` is carried by the sets `N_l w_l(c)⁻¹N_l`, `c` a unit, which together
-with `G^(l+1)` make up the big cell of the Bruhat decomposition of `G^(l)` for the stabiliser of the isotropic line
-`⟨e_l⟩` (over a field, as in the Conventions): its Levi subgroup is the product of the diagonal torus of the plane
-`⟨e_l, e*_l⟩` and of `G^(l+1)`, and the `w_l(c)` are one Weyl element times that torus. So `𝖬` is a measure on `G`
-written in the Bruhat coordinates of the floors, and 4.1 (c) and 5.1 (d) prove that it is a multiple of Haar measure at
-`ℂ` and a Haar measure for large lattice data. For large lattice data, `l < ϱ` and an integral unit `g` with `ḡ = g`,
-the floor modulus `|g|^{r_l+1/2}` is the volume of `N_l ∩ K(g)` for `η_l` (5.1 (d)). At the finite places the depth is
+**In standard terms.** For `l < ϱ`, `η_l∗θ_l` is carried by the sets `N_l w_l(c)⁻¹N_l`, `c` a unit, whose products
+`N_l w_l(c)⁻¹G^(l+1)N_l` with `G^(l+1)` make up the big cell of the Bruhat decomposition of `G^(l)` for the stabiliser
+of the isotropic line `⟨e_l⟩` (over a quadratic étale algebra over a field, as in the Conventions): its Levi subgroup
+is the product of the diagonal torus of the plane `⟨e_l, e*_l⟩` and of `G^(l+1)`, and the `w_l(c)` are one Weyl
+element times that torus. So `𝖬` is a measure on `G` written in the Bruhat coordinates of the floors, and 4.1 (c) and
+5.1 (d) prove that it is a multiple of Haar measure at `ℂ` and a Haar measure for large lattice data. For large
+lattice data, `l < ϱ` and an integral unit `g` with `ḡ = g`, the floor modulus `|g|^{r_l+1/2}` is the volume of `N_l ∩ K(g)` for `η_l` (5.1 (d)). At the finite places the depth is
 not an invariant of the relative position of the lattices `xO^r` and `xyO^r` by elementary divisors, in the sense of
 HermitianFormsAndLattices §4.7: it depends on `x` and not only on `y`, it is read on the quotient `Y^(a)` of the flag,
 one number for each `e_a`, and it sees the congruence modulo `M` of close pairs; 3.1 (d) and 5.3 (c) use that
