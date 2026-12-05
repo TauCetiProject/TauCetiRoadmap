@@ -33,8 +33,14 @@ root in a roadmap under `Completed/` resolves; its units are items marked done (
 an active one needs nothing, as for an umbrella.
 
 The file carries no target-list marker, so the worker refuses it as a target list: it is published
-to be read and checked, not yet to be worked from. An item's mark and the clauses the generator
-does not write are kept by slug when the file is regenerated, as for an umbrella's target list.
+to be read and checked, not to be worked from. A goal file that sets `assignable = true` makes it a
+work list: the file then carries the `<!-- tauceti-targets:v1 -->` marker, and `tauceti work --goal
+NAME` takes items from it. The check refuses that, and writes the file without the marker, while the
+goal has a cycle nothing sets aside, an edge of `cycle-exceptions.toml` it does not state, a worker
+key that names two sections across the lists, conflicting recorded state, or an exclusion the reader
+does not read; a goal that no longer resolves loses the marker its items file had. An item's mark
+and the clauses the generator does not write are kept by slug when the file is regenerated, as for
+an umbrella's target list.
 
 Each item carries `fp:`, the first 12 hex digits of its fingerprint under the rule a file-level
 `<!-- fingerprint-rule: 1 -->` line names (`Fingerprints`): a hash of the section's own text, its
@@ -90,13 +96,14 @@ ROOT = gu.ROOT
 GOAL_DIR = "goals"
 SCRIPT = ".github/scripts/gen_goals.py"
 ITEMS_SUFFIX = "-items.md"
-GOAL_KEYS = {"description", "owner", "exclude", "root"}
+GOAL_KEYS = {"description", "owner", "exclude", "root", "assignable"}
 ROOT_KEYS = {"roadmap", "sections"}
 EXCLUDE_KEYS = {"roadmap", "layer"}
 OWN_CLAUSES = ("archived", "fp")    # written by this generator besides `serves`, `held` and `needs`
 EXCEPTIONS = "cycle-exceptions.toml"
 DIAGNOSTICS = "DIAGNOSTICS.md"
 EXCEPTION_KEYS = {"unit", "needs"}
+CLAUSE_BREAK = re.compile(r"[();]")
 
 
 class GoalError(Exception):
@@ -268,18 +275,29 @@ class Closure(gu.Goal):
 
     def item(self, u: Unit) -> str:
         """The item line of `gen_umbrella.Goal.item` with the unit's fingerprint (`Fingerprints`) as an
-        `fp:` clause just before `needs:`, which is always the last clause."""
+        `fp:` clause just before `needs:`, which is always the last clause. A worker reads the line's last
+        parenthesis as its clauses, split at `;`, so no clause may hold a parenthesis or a `;`."""
         fp = f"fp: {self.tree.fingerprint(u)[:FP_SHOWN]}; "
+        values = list(self.holds.get(u, ())) + self.state.get(self.slug[u], (" ", []))[1]
         if u.roadmap.completed:
+            values.append(u.roadmap.rel)
             kind, ident = self.name[u]
             label = gu.label_of(kind, ident)
             if self.aliases[u]:
                 label += " [" + ", ".join(self.aliases[u]) + "]"
             desc = gu.description(label, self.title(u), ": " if kind == "layer" else " ")
-            return f"- [x] `{self.slug[u]}` — {desc} (archived: {u.roadmap.rel}; {fp}needs: none)"
-        line = super().item(u)
-        at = line.rindex("needs: ")
-        return line[:at] + fp + line[at:]
+            line = f"- [x] `{self.slug[u]}` — {desc} (archived: {u.roadmap.rel}; {fp}needs: none)"
+        else:
+            line = super().item(u)
+            at = line.rindex("needs: ")
+            line = line[:at] + fp + line[at:]
+        bad = [v for v in values if CLAUSE_BREAK.search(v)]
+        group = gu.ITEM_CLAUSES.search(line)
+        clauses = group.group(1).split("; ") if group else [""]
+        if bad or not clauses[-1].startswith("needs: ") or fp[:-2] not in clauses:
+            raise GoalError(f"{u.roadmap.rel}/README.md:{u.line}: the item's clauses would not read back"
+                            + (f": {bad[0]!r} holds a parenthesis or `;`" if bad else "") + f": {line}")
+        return line
 
 
 def cycle_in(start: Unit, comp: set, edges: dict) -> list[Unit]:
@@ -682,6 +700,8 @@ def load_goal(path: pathlib.Path) -> dict:
     for key in ("description", "owner"):
         if not isinstance(config.get(key), str) or not config[key].strip():
             raise GoalError(f"{where}: `{key}` must be a non-empty string")
+    if not isinstance(config.get("assignable", False), bool):
+        raise GoalError(f"{where}: `assignable` must be `true` or `false`")
     roots = config.get("root")
     if not isinstance(roots, list) or not roots or not all(isinstance(r, dict) for r in roots):
         raise GoalError(f"{where}: at least one `[[root]]` table is needed")
@@ -720,13 +740,21 @@ class GoalFile:
             self.closure = Closure(tree, roots, exclude, path, read_state(self.items_path), exceptions)
         except GoalError as e:
             raise GoalError(f"{where}: {e}") from None
+        self.refused: list[str] = []      # what keeps the goal from being a work list (`main`)
+
+    @property
+    def assignable(self) -> bool:
+        """Whether the items file is a work list: the goal file asks for it and nothing refuses it."""
+        return self.config.get("assignable", False) and not self.refused
 
     def text(self) -> str:
-        return items_text(self.closure, self.stem, self.config)
+        return items_text(self.closure, self.stem, self.config, self.assignable)
 
 
-def items_text(closure: Closure, name: str, config: dict) -> str:
-    """The items file of a goal: a header, then the units by area, each in the item format of a target list."""
+def items_text(closure: Closure, name: str, config: dict, assignable: bool = False) -> str:
+    """The items file of a goal: a header, then the units by area, each in the item format of a target list.
+    An `assignable` list carries the target-list marker, so a worker takes work from it; it is checked
+    against the worker's format first (`worker_problems`)."""
     tree = closure.tree
     roots = []
     for rm, sections in closure.roots:
@@ -739,6 +767,9 @@ def items_text(closure: Closure, name: str, config: dict) -> str:
         + (" Outside the goal unless it needs them: " + "; ".join(
             f"{tree.id_of[rm]} Layer {i}" for rm in sorted(closure.excluded_spans, key=lambda r: r.rel)
             for _n, _e, i, _t in closure.excluded_spans[rm]) + "." if closure.excluded_spans else ""),
+        f"This list is a work list: `tauceti work --goal {name}` takes its open items whose needs are done. "
+        "An item of a roadmap under Completed/ is listed under its own heading, which a worker skips."
+        if assignable else
         "This list is not yet a work list: it carries no target-list marker, so a worker refuses it. It "
         "publishes what the goal contains and in what order its items depend on each other.",
         "Each item is a section of a roadmap that the roots need, directly or through other items, or a layer "
@@ -765,7 +796,7 @@ def items_text(closure: Closure, name: str, config: dict) -> str:
         f"aside to order the work; the item it names stays in the goal. `{GOAL_DIR}/{DIAGNOSTICS}` lists "
         "what the reader could not settle.",
     ]
-    out = [f"# {name}: items", FP_RULE_LINE]
+    out = [f"# {name}: items"] + ([gu.MARKER] if assignable else []) + [FP_RULE_LINE]
     for p in paragraphs:
         out += [""] + textwrap.wrap(p, gu.WRAP, break_long_words=False, break_on_hyphens=False)
     by_area: dict[str, list[Unit]] = collections.defaultdict(list)
@@ -860,17 +891,24 @@ def goal_paths(root: pathlib.Path) -> list[pathlib.Path]:
     return sorted(p for p in (root / GOAL_DIR).glob("*.toml") if p.name != EXCEPTIONS)
 
 
-def exception_problems(goals: list[GoalFile], exceptions: frozenset) -> list[str]:
-    """Each exception whose unit is an item of a goal that does not state the dependency."""
+def exception_problems(goals: list[GoalFile], exceptions: frozenset,
+                       concerns: dict[str, list[str]] | None = None) -> list[str]:
+    """Each exception whose unit is an item of a goal that does not state the dependency, named once; each
+    goal for which it is so gets the problem in `concerns`, by goal name."""
     out = []
     for a, b in sorted(exceptions):
+        named = False
         for g in goals:
             c = g.closure
             by_slug = {s: u for u, s in c.slug.items()}
             if a in by_slug and (b not in by_slug or by_slug[b] not in c.stated_edges[by_slug[a]]):
-                out.append(f"{GOAL_DIR}/{EXCEPTIONS}: `{a}` needs `{b}` is not a stated dependency of the goal "
+                problem = (f"{GOAL_DIR}/{EXCEPTIONS}: `{a}` needs `{b}` is not a stated dependency of the goal "
                            f"{g.stem}; remove the edge")
-                break
+                if concerns is not None:
+                    concerns.setdefault(g.stem, []).append(problem)
+                if not named:
+                    out.append(problem)
+                    named = True
     return out
 
 
@@ -878,19 +916,23 @@ def clause_key(clause: str) -> str:
     return clause.partition(":")[0].strip().lower()
 
 
-def shared_state(lists: list[tuple[str, gu.Goal, object]]) -> list[str]:
+def shared_state(lists: list[tuple[str, gu.Goal, object]], concerns: dict[str, list[str]] | None = None) -> list[str]:
     """One state and one key per section across every published list: `lists` holds (file, its goal, the
     area heading of a unit). A worker key, an item's area heading and slug, must name one section in all
     of them. What a list records for a section (a mark other than `[ ]`, a clause the generator does not
     write) is projected into every list that contains it, into each goal's `state`, a list keeping what it
     records itself; two lists that record different marks (`[x]`, `[~]`) or different values of one
     clause (`partial: #17`, `partial: #18`) for a section conflict, and nothing is projected for it. The
-    problems, keys and conflicts, are returned."""
+    problems, keys and conflicts, are returned; `concerns` gets each under every list it concerns: the lists
+    a key names a section in, every list that contains a section with conflicting records."""
     keys: dict[tuple[str, str], dict] = collections.defaultdict(dict)
     recorded: dict[tuple[str, int], list] = collections.defaultdict(list)
+    holders: dict[tuple[str, int], list] = collections.defaultdict(list)
+    concerns = {} if concerns is None else concerns
     for rel, g, area in lists:
         for u in g.units:
             section, slug = (u.roadmap.rel, u.line), g.slug[u]
+            holders[section].append(rel)
             keys[(area(u), slug)].setdefault(section, []).append(rel)
             mark, kept = g.state.get(slug, (" ", []))
             if mark != " " or kept:
@@ -902,6 +944,8 @@ def shared_state(lists: list[tuple[str, gu.Goal, object]]) -> list[str]:
                             + " and ".join(f"{rel}/README.md:{line} (in {', '.join(files)})"
                                            for (rel, line), files in sorted(sections.items()))
                             + "; a key must name one section in every list")
+            for f in dict.fromkeys(f for files in sections.values() for f in files):
+                concerns.setdefault(f, []).append(problems[-1])
     union = {}
     for section, recs in sorted(recorded.items()):
         marks = {m.lower() for _f, m, _k in recs if m != " "}
@@ -914,6 +958,8 @@ def shared_state(lists: list[tuple[str, gu.Goal, object]]) -> list[str]:
         if len(marks) > 1 or any(len(v) > 1 for v in values.values()):
             problems.append(f"{section[0]}/README.md:{section[1]}: the lists record different state for it: "
                             + ", ".join(f"{f} [{m}]" + (" " + "; ".join(k) if k else "") for f, m, k in recs))
+            for f in dict.fromkeys(holders[section]):
+                concerns.setdefault(f, []).append(problems[-1])
             continue
         union[section] = (marks.pop() if marks else " ", clauses)
     for _rel, g, _area in lists:
@@ -970,17 +1016,27 @@ def main(argv: list[str]) -> int:
               f"{len(data['set_aside'])} set aside, {len(data['cycles'])} cycles not set aside, "
               f"{len(data['unresolved'])} references that do not resolve")
         return 0
+    withdrawn: list[tuple[pathlib.Path, str]] = []
     paths = goal_paths(ROOT)
     for path in paths + ([extra] if extra and extra not in paths else []):
         try:
             goals.append(GoalFile(tree, path, exceptions))
         except GoalError as e:
             problems.append(str(e))
-    problems += [p for g in goals for p in g.closure.unread]
-    problems += [f"{GOAL_DIR}/{g.path.name}: a cycle among its items that {GOAL_DIR}/{EXCEPTIONS} does not "
-                 f"break: {' -> '.join(g.closure.slug[u] for u in cyc)}; set one of its edges aside there"
-                 for g in goals for cyc in g.closure.uncovered]
-    problems += exception_problems(goals, exceptions)
+            items = path.with_name(path.stem + ITEMS_SUFFIX)
+            old = items.read_text(encoding="utf-8") if items.is_file() else ""
+            if gu.MARKER in old.splitlines():
+                problems.append(f"{GOAL_DIR}/{path.name}: `assignable = true` is refused while the goal does not "
+                                f"resolve; {GOAL_DIR}/{items.name} loses its target-list marker")
+                withdrawn.append((items, "".join(line for line in old.splitlines(keepends=True)
+                                                 if line.rstrip("\n") != gu.MARKER)))
+    for g in goals:
+        problems += g.closure.unread
+        problems += [f"{GOAL_DIR}/{g.path.name}: a cycle among its items that {GOAL_DIR}/{EXCEPTIONS} does not "
+                     f"break: {' -> '.join(g.closure.slug[u] for u in cyc)}; set one of its edges aside there"
+                     for cyc in g.closure.uncovered]
+    stale: dict[str, list[str]] = {}
+    problems += exception_problems(goals, exceptions, stale)
     umbrellas = []
     for path in sorted((ROOT / gu.UMBRELLA_DIR).glob("*.toml")):
         try:
@@ -992,7 +1048,19 @@ def main(argv: list[str]) -> int:
     own_targets = [(g, g.targets_text()) for g in umbrellas]
     lists = [(f"{gu.UMBRELLA_DIR}/{g.targets_name}", g, lambda u: u.roadmap.area) for g in umbrellas]
     lists += [(f"{GOAL_DIR}/{g.items_path.name}", g.closure, g.closure.area_of) for g in goals]
-    problems += shared_state(lists)
+    by_file: dict[str, list[str]] = {}
+    problems += shared_state(lists, by_file)
+    for g in goals:
+        shared = by_file.get(f"{GOAL_DIR}/{g.items_path.name}", [])
+        g.refused = [why for why, found in (
+            ("a cycle nothing sets aside", g.closure.uncovered),
+            (f"an edge of {GOAL_DIR}/{EXCEPTIONS} it does not state", stale.get(g.stem)),
+            ("a worker key that names two sections", [p for p in shared if p.startswith("the worker key")]),
+            ("conflicting recorded state", [p for p in shared if not p.startswith("the worker key")]),
+            ("an exclusion the reader does not read", g.closure.unread)) if found]
+        if g.config.get("assignable") and g.refused:
+            problems.append(f"{GOAL_DIR}/{g.path.name}: `assignable = true` is refused while the goal has "
+                            + ", ".join(g.refused) + "; its items file carries no target-list marker until then")
     if mode == "--items":
         for p in problems:
             print(f"error: {p}", file=sys.stderr)
@@ -1001,7 +1069,12 @@ def main(argv: list[str]) -> int:
     gone = [f"{GOAL_DIR}/{g.items_path.name}: {slug} [{mark}]" + (f" ({'; '.join(kept)})" if kept else "")
             + " is no longer an item; what the file recorded for it is dropped"
             for g in goals for slug, mark, kept in g.closure.vanished]
-    outputs = [(g.items_path, g.text()) for g in goals]
+    outputs = withdrawn
+    for g in goals:
+        try:
+            outputs.append((g.items_path, g.text()))
+        except GoalError as e:
+            problems.append(f"{GOAL_DIR}/{g.path.name}: {e}")
     outputs.append((ROOT / GOAL_DIR / DIAGNOSTICS, diagnostics_text(tree, goals)))
     # an umbrella's target list is written here only for the state the goals project into it
     outputs += [(g.path.with_name(g.targets_name), text) for g, own in own_targets

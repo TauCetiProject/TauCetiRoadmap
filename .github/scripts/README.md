@@ -107,8 +107,10 @@ leave out; [`goals/README.md`](../../goals/README.md) gives the format. The
 script writes `goals/NAME-items.md`, every unit the roots need, read from the
 READMEs as `gen_umbrella.py` reads them (it imports that module), in the item
 format of a target list but without its marker, so the worker does not take
-work from it. Roots resolve through `roadmap_ids.py`; a root in `Completed/`
-gives items marked done. Its module docstring is the specification.
+work from it, unless the goal sets `assignable = true` and nothing refuses it
+(the goal resolves, its cycles are set aside, its exceptions are stated, and its
+keys and recorded state agree with every other list). Roots resolve through
+`roadmap_ids.py`; a root in `Completed/` gives items marked done. Its module docstring is the specification.
 
 Goals read two things the umbrellas do not: a list joined by `or` on a
 `*Needs:*` line is a choice of route, which holds the section and creates no
@@ -131,8 +133,8 @@ conventions changes all of that roadmap's.
 - `python3 .github/scripts/gen_goals.py` exits non-zero if a goal does not
   resolve, a cycle among a goal's items is not set aside, an exception is not
   a stated dependency, two lists record different state for a section, a
-  worker key names two sections, or an items file, `goals/DIAGNOSTICS.md` or
-  the state an umbrella's target list carries from the goals is stale;
+  worker key names two sections, an assignable goal is refused, or an items
+  file, `goals/DIAGNOSTICS.md` or the state an umbrella's target list carries from the goals is stale;
   `--fix` writes them; `--stats` prints counts; `--graph FILE` writes the
   stated graph of every roadmap as JSON (units, edges with their places,
   holds, edges set aside, the cycles left, unresolved references);

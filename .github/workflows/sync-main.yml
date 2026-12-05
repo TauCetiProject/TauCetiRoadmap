@@ -101,7 +101,8 @@ jobs:
 
       # The goals' items files land with the umbrellas, on the same schedule. A problem the check reports
       # (a cycle nothing sets aside, a root a README no longer defines) is a warning here: the files are
-      # written all the same, and goals.yml fails the next pull request that touches the goals.
+      # written all the same, an assignable goal's without its target-list marker, and goals.yml fails the
+      # next pull request that touches the goals.
       - name: Regenerate the goals
         id: goals
         if: ${{ !cancelled() }}

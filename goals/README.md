@@ -34,6 +34,9 @@ roadmap = "AInfCohomology"        # no sections: the whole roadmap
   goal needs it, and then with what it needs. A root section inside an excluded layer is in the
   goal.
 
+- **`assignable`**, optional, `false` unless set: `true` makes the items file a work list (see
+  "Working from a goal").
+
 A root, a section or an excluded layer that does not resolve fails the check.
 
 A root in a roadmap under `Completed/` resolves. Its sections are items marked done, with an
@@ -84,8 +87,8 @@ items, references that do not resolve, the edges set aside and the cycles left.
 `python3 .github/scripts/gen_goals.py --graph FILE` writes the stated graph of every roadmap, with
 the place of each dependency, as JSON; the goals workflow uploads it as an artifact.
 
-The items file carries no target-list marker, so a worker does not take work from it yet. An
-item's mark and any clause the generator does not write (`partial: #17`) are kept by slug when the
+Unless the goal is assignable, the items file carries no target-list marker, so a worker does not
+take work from it. An item's mark and any clause the generator does not write (`partial: #17`) are kept by slug when the
 file is regenerated, and are one state per section: what any list records for a section, a goal's
 items file or an umbrella's target list, is carried into every list that contains it. Two lists
 that record different state for one section fail the check, as does a slug that names two
@@ -99,6 +102,7 @@ This directory holds no goal yet. A goal of two sections of one roadmap, as it w
 ```toml
 description = "Analytic substitution and the identity and maximum principles for restricted power series, with everything they rest on."
 owner = "github-login"
+assignable = true
 
 [[root]]
 roadmap = "RestrictedPowerSeries"
@@ -110,6 +114,7 @@ follows the roadmap's README, so today's may differ):
 
 ```markdown
 # RestrictedPowerSeriesPrinciples: items
+<!-- tauceti-targets:v1 -->
 <!-- fingerprint-rule: 1 -->
 
 Goal: Analytic substitution and the identity and maximum principles for restricted power series,
@@ -117,8 +122,9 @@ with everything they rest on.
 
 Owner: github-login. Roots: RestrictedPowerSeries (2.2, 2.4).
 
-This list is not yet a work list: it carries no target-list marker, so a worker refuses it. It
-publishes what the goal contains and in what order its items depend on each other.
+This list is a work list: `tauceti work --goal RestrictedPowerSeriesPrinciples` takes its open items
+whose needs are done. An item of a roadmap under Completed/ is listed under its own heading, which a
+worker skips.
 …
 
 ## RestrictedPowerSeries
@@ -159,4 +165,37 @@ which prints the items file to standard output and writes nothing.
 3. Open a pull request with both files.
 
 `python3 .github/scripts/gen_goals.py` (the check) fails when a goal does not resolve, a cycle among
-its items is not set aside, or a generated file differs from what the READMEs give. The items files are regenerated on `main` once a day.
+its items is not set aside, an exception is not a stated dependency, two lists record different
+state for a section, a worker key names two sections, an assignable goal is refused (below), or a
+generated file differs from what the READMEs give. The items files are regenerated on `main` once a
+day.
+
+## Working from a goal
+
+A goal becomes a list that workers take items from when its file sets `assignable = true`. Its items
+file then carries the `<!-- tauceti-targets:v1 -->` marker, says in its header that it is a work list,
+and is read by the worker as a target list:
+
+```
+tauceti work --goal NAME
+```
+
+reads `goals/NAME-items.md` from the roadmap checkout of each round and assigns an open item whose
+`needs:` are done; `[~]` items, `held:` ones among them, are not assigned. When no item is eligible
+the worker falls back to ordinary roadmap rounds in the goal's areas unless told to keep to the goal;
+see the worker's documentation for the options. Items of an archived roadmap sit under a
+`## Completed/...` heading, which the worker skips: they are done and nothing in the list needs them.
+
+The check refuses `assignable = true`, names why, and writes the items file without the marker,
+while the goal has any of:
+
+- a cycle among its items that `cycle-exceptions.toml` does not break;
+- an edge in `cycle-exceptions.toml` whose unit is one of its items and which it does not state;
+- a worker key, area heading and slug, that names two sections across the published lists;
+- a section whose state two lists record differently;
+- an excluded layer named where the reader does not read it.
+
+A goal whose root no longer resolves fails the check, and its items file loses the marker it had.
+Because the files on `main` are regenerated even when the check reports a problem, a list never
+carries the marker while one of these holds. Set `assignable` only on a goal whose check passes; the
+list is then something anyone running workers can point them at.

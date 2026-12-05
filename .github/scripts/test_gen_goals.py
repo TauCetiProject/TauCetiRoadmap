@@ -114,8 +114,59 @@ end Fp
 """
 
 
-def goal(*roots: tuple[str, list[str] | None], exclude=(), description="A goal.", owner="someone") -> str:
+def worker_read(text: str) -> tuple[dict[str, tuple[str, list[str], list[str]]], list[str]]:
+    """A target list read by the worker's rules: slug -> (area, needs, other clauses) of the items it loads, and
+    what makes it refuse the file. Areas are `## <name>` headings with a name of `[A-Za-z0-9_-]`; the items under
+    any other heading are not loaded. An item is `- [ ] `slug` — text (clause; ...)`, the clauses being the last
+    parenthesis of the line, with exactly one `needs:` clause, `none` or slugs of the file."""
+    problems, items, area, started = [], {}, None, False
+    if "<!-- tauceti-targets:v1 -->" not in text.splitlines():
+        problems.append("no target-list marker")
+    for n, line in enumerate(text.splitlines(), 1):
+        heading = re.match(r"^##\s+(.*?)\s*$", line)
+        if heading:
+            started = True
+            area = heading.group(1) if re.fullmatch(r"[A-Za-z0-9_-]+", heading.group(1)) else None
+            continue
+        if not started or area is None or not re.match(r"\s*-\s*\[", line):
+            continue
+        m = re.match(r"^\s*-\s*\[([ xX~])\]\s*`([^`]+)`\s*[—–-]\s+(.*?)\s*$", line)
+        group = re.search(r"\(([^()]*)\)\s*$", m.group(3)) if m else None
+        if group is None:
+            problems.append(f"line {n}: not an item with clauses")
+            continue
+        slug = m.group(2)
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", slug) or ".." in slug or slug.endswith((".", ".lock")):
+            problems.append(f"line {n}: invalid slug {slug}")
+        clauses = [c.strip() for c in group.group(1).split(";") if c.strip()]
+        needs = [c.partition(":")[2].strip() for c in clauses if c.partition(":")[0].strip().lower() == "needs"]
+        if len(needs) != 1 or not needs[0]:
+            problems.append(f"line {n}: needs one `needs:` clause")
+            continue
+        listed = [] if needs[0].lower() == "none" else [x.strip().strip("`") for x in needs[0].split(",")]
+        if slug in items:
+            problems.append(f"line {n}: duplicate slug {slug}")
+        items[slug] = (area, listed, [c for c in clauses if c.partition(":")[0].strip().lower() != "needs"])
+    for slug, (_a, needs, _c) in items.items():
+        problems += [f"{slug} needs {x}, which the file does not load" for x in needs if x not in items]
+    left = {s: set(i[1]) & set(items) for s, i in items.items()}
+    while left:
+        ready = [s for s, n in left.items() if not n]
+        if not ready:
+            problems.append("a dependency cycle: " + ", ".join(sorted(left)))
+            break
+        for s in ready:
+            del left[s]
+        for n in left.values():
+            n.difference_update(ready)
+    return items, problems
+
+
+def goal(*roots: tuple[str, list[str] | None], exclude=(), description="A goal.", owner="someone",
+         assignable: bool | None = None) -> str:
     out = [f'description = "{description}"', f'owner = "{owner}"']
+    if assignable is not None:
+        out.append(f"assignable = {str(assignable).lower()}")
     if exclude:
         out.append("exclude = [" + ", ".join(f'{{ roadmap = "{r}", layer = "{lay}" }}' for r, lay in exclude) + "]")
     for roadmap, sections in roots:
@@ -652,6 +703,116 @@ substitution; Alpha §1.2 for the topology.
         code, output = run("--changed", "no-such-commit")
         self.assertEqual(code, 1, output)
 
+    def test_assignable(self) -> None:
+        # an assignable goal with a held route choice, a cycle set aside, an archived root and a recorded clause
+        route = "# Roadmap: route\n\n### 1.1 A\n\n*Needs:* 1.2 or 1.3; Alpha §1.2.\n\n### 1.2 B\n\n" \
+                "*Needs:* 1.1.\n\n### 1.3 C\n"
+        alpha = SUPPLIERS["Alpha"].replace("### 1.1 First\n", "### 1.1 First\n\n*Needs:* 1.2.\n")
+        work = goal(("Route", ["1.1", "1.2"]), ("LatticesWithForms", None), assignable=True)
+        root = self.tree("assignable", {**SUPPLIERS, "Alpha": alpha, "Route": route}, {"Lattices": LATTICES_OLD},
+                         {"Work": work}, {"Completed/Lattices": 'topic = "math.NT"\nid = "LatticesWithForms"\n'})
+        exceptions = root / "goals" / gg.EXCEPTIONS
+        exceptions.write_text(gg.exceptions_text([("Alpha.1.1", "Alpha.1.2")]), encoding="utf-8")
+        run = self.command(root)
+        items_path = root / "goals" / "Work-items.md"
+        code, output = run("--fix")
+        self.assertEqual(code, 0, output)
+        items_path.write_text(items_path.read_text(encoding="utf-8").replace("§1.2 Base (", "§1.2 Base (partial: #3; "),
+                              encoding="utf-8")
+        code, output = run("--fix")
+        self.assertEqual(code, 0, output)
+        text = items_path.read_text(encoding="utf-8")
+        self.assertEqual(text.splitlines()[1:3], ["<!-- tauceti-targets:v1 -->", "<!-- fingerprint-rule: 1 -->"])
+        self.assertIn("This list is a work list: `tauceti work --goal Work`", text)
+        self.assertNotIn("not yet a work list", text)
+        loaded, problems = worker_read(text)
+        self.assertEqual(problems, [])
+        self.assertEqual(loaded["Route.1.1"][1:], (["Alpha.1.2"], ["held: route choice Route §1.2 or Route §1.3",
+                                                                   loaded["Route.1.1"][2][1]]))
+        self.assertIn("partial: #3", loaded["Alpha.1.2"][2])
+        self.assertEqual(loaded["Alpha.1.1"][1], [])                  # the edge set aside is not a need
+        self.assertNotIn("LatticesWithForms.1.1", loaded)             # under `## Completed/...`, skipped
+        self.assertIn("\n## Completed/Lattices\n- [x] `LatticesWithForms.1.1`", text)
+        self.assertEqual(sorted(loaded), ["Alpha.1.1", "Alpha.1.2", "Route.1.1", "Route.1.2"])
+
+        def refused(why: str) -> None:
+            code, output = run()
+            self.assertEqual(code, 1, output)
+            self.assertIn(f"goals/Work.toml: `assignable = true` is refused while the goal has {why}; its items file "
+                          "carries no target-list marker until then", output)
+            self.assertIn("goals/Work-items.md: differs from the generated file", output)
+            code, output = run("--fix")
+            self.assertEqual(code, 1, output)
+            self.assertEqual(worker_read(items_path.read_text(encoding="utf-8"))[1][:1], ["no target-list marker"])
+            self.assertIn("not yet a work list", items_path.read_text(encoding="utf-8"))
+
+        def passes() -> None:
+            code, output = run("--fix")
+            self.assertEqual(code, 0, output)
+            self.assertEqual(worker_read(items_path.read_text(encoding="utf-8"))[1], [])
+
+        # a cycle nothing sets aside
+        exceptions.write_text(gg.exceptions_text([]), encoding="utf-8")
+        refused("a cycle nothing sets aside")
+        exceptions.write_text(gg.exceptions_text([("Alpha.1.1", "Alpha.1.2")]), encoding="utf-8")
+        passes()
+        # an exception the goal does not state
+        exceptions.write_text(gg.exceptions_text([("Alpha.1.1", "Alpha.1.2"), ("Alpha.1.2", "Route.1.1")]),
+                              encoding="utf-8")
+        refused("an edge of goals/cycle-exceptions.toml it does not state")
+        exceptions.write_text(gg.exceptions_text([("Alpha.1.1", "Alpha.1.2")]), encoding="utf-8")
+        passes()
+        # another list records other state for one of its sections
+        (root / "goals" / "Other.toml").write_text(goal(("Alpha", ["1.2"])), encoding="utf-8")
+        passes()
+        other = root / "goals" / "Other-items.md"
+        other.write_text(other.read_text(encoding="utf-8").replace("partial: #3", "partial: #4"), encoding="utf-8")
+        refused("conflicting recorded state")
+        other.unlink()
+        (root / "goals" / "Other.toml").unlink()
+        passes()
+        # a root that no longer resolves: the list loses its marker
+        (root / "goals" / "Work.toml").write_text(work.replace('"Route"', '"Omega"'), encoding="utf-8")
+        code, output = run("--fix")
+        self.assertEqual(code, 1, output)
+        self.assertIn("goals/Work.toml: `assignable = true` is refused while the goal does not resolve; "
+                      "goals/Work-items.md loses its target-list marker", output)
+        self.assertEqual(worker_read(items_path.read_text(encoding="utf-8"))[1][:1], ["no target-list marker"])
+        # without `assignable`, nothing changes
+        (root / "goals" / "Work.toml").write_text(work.replace("assignable = true\n", ""), encoding="utf-8")
+        code, output = run("--fix")
+        self.assertEqual(code, 0, output)
+        self.assertIn("not yet a work list", items_path.read_text(encoding="utf-8"))
+        (root / "goals" / "Work.toml").write_text(work.replace("assignable = true", 'assignable = "yes"'),
+                                                  encoding="utf-8")
+        code, output = run()
+        self.assertIn("goals/Work.toml: `assignable` must be `true` or `false`", output)
+
+    def test_assignable_keys(self) -> None:
+        # `Fam.A1` names two sections across the lists: the assignable goal is refused, the other is not
+        root = self.tree("keys-work", {"Fam": "# Roadmap: clash\n\n### A1 First\n### Aα1 Second\n"}, goals={
+            "One": goal(("Fam", ["A1"]), assignable=True), "Two": goal(("Fam", ["Aα1"]))})
+        code, output = self.command(root)("--fix")
+        self.assertEqual(code, 1, output)
+        self.assertIn("goals/One.toml: `assignable = true` is refused while the goal has a worker key that names "
+                      "two sections;", output)
+        self.assertNotIn("Two.toml: `assignable", output)
+        self.assertNotIn("tauceti-targets", (root / "goals" / "One-items.md").read_text(encoding="utf-8"))
+
+    def test_clauses_read_back(self) -> None:
+        # the worker reads an item's last parenthesis as its clauses: a clause holding one is refused
+        root = self.tree("clauses", SUPPLIERS, goals={"Small": goal(("Alpha", ["1.2"]))})
+        g = gg.GoalFile(gg.GoalTree(root), root / "goals" / "Small.toml")
+        u = next(u for u, s in g.closure.slug.items() if s == "Alpha.1.2")
+        g.closure.holds[u] = ["route choice (one of two)"]
+        with self.assertRaises(gg.GoalError) as cm:
+            g.text()
+        self.assertIn("'route choice (one of two)' holds a parenthesis or `;`", str(cm.exception))
+        g.closure.holds[u] = []
+        g.closure.state["Alpha.1.2"] = (" ", ["note: a; b"])
+        with self.assertRaises(gg.GoalError):
+            g.text()
+
     def checkout(self, root: pathlib.Path) -> pathlib.Path:
         out = self.base / "at-head"
         gg.checkout_at(root, "HEAD", out)
@@ -661,7 +822,7 @@ substitution; Alpha §1.2 for the topology.
         tree = gg.GoalTree(gg.ROOT)
         for path in gg.goal_paths(gg.ROOT):
             g = gg.GoalFile(tree, path)
-            self.assertNotIn("tauceti-targets", g.text(), path.name)
+            self.assertEqual("tauceti-targets" in g.text(), bool(g.config.get("assignable")), path.name)
 
 
 if __name__ == "__main__":
