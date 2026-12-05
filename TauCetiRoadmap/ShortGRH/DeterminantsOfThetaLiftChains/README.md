@@ -39,7 +39,10 @@ L-functions whose route the family states (References); the pointer line of a se
 directory `src/` and the declaration that proves the statement. The labels are those of the
 [index of the family](../README.md): `*Origin:*` says where a statement comes from (published, adapted, particular to
 this proof, this roadmap's own formulation, or definitions and conventions), and `*Method of the formal proof:*` says
-how [ShortProof] proves it.
+how [ShortProof] proves it. In 3.12 a `*Proof route:*` paragraph after the method line derives the statement from 3.9
+and from sections of other roadmaps; that derivation is the proof this roadmap asks for, and the method line records
+how [ShortProof] proves the statement. A paragraph **In standard terms.** after a statement names the standard result
+that a step is a case of, without making it a prerequisite.
 
 **The data.** Throughout, `D` denotes admissible data in the sense of OneSidedPrimeSumBoundsAndAdmissibleData §3.2,
 which, with §2.1 and §2.2 (the parameters and the field), §4.1 (the amounts `h_dir`, `h_main` and the error unit) and
@@ -133,8 +136,15 @@ families indexed by the `ι`). The target forms with the maps `Θ_ξ`, `ξ` an `
 OneSidedPrimeSumBoundsAndAdmissibleData §5.1 (the target lattice), with its notions of index at most `δ` and covolume
 at most `c` (OneSidedPrimeSumBoundsAndAdmissibleData §1.3 (twisted lattices, index and covolume)).
 
-**Determinants.** For a linear map `u` between finite-dimensional Hilbert spaces, `vol(u) = det(u*u)`. For an `m`-fold
-twist `ϑ`, `Z(ϑ) = vol(Θ_ϑ|𝒯)` and, for `1 ≤ j ≤ m`, `Z_j(ϑ) = vol(Θ_{j,ϑ^j}|𝒢(W_j))`.
+**Determinants.** For a linear map `u` between finite-dimensional Hilbert spaces, `vol(u) = det(u*u)` is the Gram
+determinant of `u`: the determinant of the Gram matrix of the images under `u` of an orthonormal basis of the source
+(in Mathlib, `LinearMap.det (LinearMap.adjoint u ∘ₗ u)`, which is `LinearMap.normDet u ^ 2` by `LinearMap.normDet_sq`
+and the determinant of the `Matrix.gram` of those images by `LinearMap.normDet_sq_eq_det_gram`). Prove the presentation
+by bases: for every basis `y` of the source, the Gram determinant of the family `u(y)` is `vol(u)` times that of `y`, so
+that `vol(u)` is the factor by which `u` multiplies the Gram determinant of every basis of the source. For an `m`-fold
+twist `ϑ`, `Z(ϑ) = vol(Θ_ϑ|𝒯)` and, for `1 ≤ j ≤ m`,
+`Z_j(ϑ) = vol(Θ_{j,ϑ^j}|𝒢(W_j))`: the Gram determinants of the chain on the target forms and of the single lift `j` on
+the good forms.
 
 ### Table of symbols
 
@@ -151,7 +161,7 @@ twist `ϑ`, `Z(ϑ) = vol(Θ_ϑ|𝒯)` and, for `1 ≤ j ≤ m`, `Z_j(ϑ) = vol(�
 | `ϑ, ξ, Q(ϑ), Nm Q(ϑ)` | tame character or twist, a twist of a family, its places, their norm | OneSidedPrimeSumBoundsAndAdmissibleData §3.4 |
 | `μ_j⁰, ω` | character of lift `j`, residue characters at the chosen places | OneSidedPrimeSumBoundsAndAdmissibleData §3.4; DivisibilityOfThetaDerivatives §1.5 |
 | `Θ_{j,ϑ}, Θ_ϑ` | single lift `W_j → V_j`, chain `Y₀ → Y_m` | ThetaLiftChainsAndTheSeesawIdentity §2.18, §2.15; 2.1 |
-| `Z(ϑ), Z_j(ϑ)` | the two determinants | Conventions; 4.4 |
+| `vol(u), Z(ϑ), Z_j(ϑ)` | Gram determinant `det(u*u)`; those of the chain and of the single lifts | Conventions; 4.4 |
 | `c_Q(ϑ), Ral_{j,ϑ}` | twist factor, Rallis series operator | 2.2 |
 | `Λ(ν, s; ϑ), R^quo_{ij}, R^turn_{ij}` | ratio products of Hecke values | 1.1 |
 | `𝔟, 𝔪₀(ϑ), 𝔪(ϑ)` | `π_M^b`, `π_M Q(ϑ)`, `π_M^b Q(ϑ)` | 5.3 |
@@ -436,7 +446,8 @@ are normal and commute, so Hecke eigenforms span the forms of level `J_M`); Thet
 The exchange identity compares, on a hermitian space `W`, the theta integral over `[U(V)]` with the theta integral over
 `[U(V′)]`, where `rank V + rank V′ = rank W` and the negative signs add up, for matched finite data at the places of a
 tame character. 3.1 fixes the data; 3.2–3.8 are the steps of the proof; 3.9 is the identity; 3.10 and 3.12 are the two
-forms in which the rest of the argument uses it.
+forms in which the rest of the argument uses it; the proof route of 3.12 derives it from 3.9 by an exchange of
+integrals and a comparison of real data.
 
 ### 3.1 Theta integrals with finite data at a modulus
 
@@ -786,7 +797,14 @@ Qiu and Takeda (2014), Theorem 7.3). In the library, ThetaLiftsForDefiniteUnitar
 the same kind, `I_V(Φ) = c·I_{V′}(Φ′)` with `c ≠ 0` for a complementary triple. The statement here is a variant and is
 not deduced from it: the matching is by explicit functions modulo a modulus for a tame character at split places,
 the ranks may be equal (`e = 0`) and `V′` may be `0` (`b = 0`), where §6.11 asks for `a′ < a` and `2(p + q) + 1 < a′`,
-and the size `|c|² = C·L_*` of the constant is part of the conclusion.
+and the size `|c|² = C·L_*` of the constant is part of the conclusion. The uses take that size and the case `b = 0`:
+4.3 (a) and 5.8 (a) read the modulus of the constant of a square as a function of the twist (through 3.12 and
+1.2 (c)), and NormsOfThetaLiftsAndExchangeIdentities §§4.2, 4.3 read it as a function of the character, with `b = 0` in
+its §4.2 (a) (through 3.10). The identity of ThetaLiftsForDefiniteUnitaryGroups §6.11 characterises `c` as the unique
+constant of the triple, which is nonzero; the recursion of its §6.12 expresses `c` through a constant, values of the
+character on ideals, partial Hecke values, local constants at the ramified places and the constant of a definite
+triple with `a′ ≥ 2` (its §6.10), which is again characterised as the unique constant, nonzero. These identities leave
+the modulus of `c` as a function of the character undetermined.
 
 *Method of the formal proof:* 3.8 (a) at a vector `z` for which the equal-rank ratio is a nonzero constant (3.8 (b));
 the constant then has the size `L_*` times that constant, and `C > 0` because the size is positive as soon as one tame
@@ -821,7 +839,10 @@ condition on the splitting characters into `α·α′ = ν⁻¹·υ₁^{n/2}`).
 *Origin:* particular to this proof: the exchange identity with `V` positive definite and explicit real data, products of
 determinants on both sides, at the cost of a fixed factor that may vanish; nearest published result: Kudla and Rallis
 (1994), the first term identity (with its extensions to other dual pairs, for a split `W`: Gan, Qiu and Takeda (2014),
-Theorem 7.3).
+Theorem 7.3). The identity of ThetaLiftsForDefiniteUnitaryGroups §§6.10, 6.11 is for a complementary space of rank
+`a′ ≥ 2` and characterises its constant as the unique one, nonzero, leaving its modulus as a function of the character
+undetermined. NormsOfThetaLiftsAndExchangeIdentities §4.2 (a) applies 3.10 with `V′ = 0`, and its §§4.2, 4.3 use the
+modulus `|c|²` as a function of the character.
 
 *Method of the formal proof:* 3.9 for one polynomial and its translates; an archimedean step moves an identity between
 functionals on the two Fock spaces, which holds for one polynomial and its translates, to the explicit products of
@@ -898,30 +919,117 @@ the indicator of the column `(1, 0)ᵀ`. The matrices `1` and `diag(2, 1)` have 
 
 ### 3.12 One square: up then down against down then up
 
-*Origin:* adapted from the seesaw identity (Kudla (1984)) and the regularised Siegel–Weil formula with the complementary
-space (Kudla and Rallis (1994); Ichino (2004)): here the two routes around a square of four spaces agree on matched data
-up to a factor `κ/c_i`, where `|c_i|²` is a fixed number times `L_*` and `κ`, independent of the character, is not shown
-to be nonzero.
+*Origin:* adapted from the seesaw identity (Kudla (1984)) joined with the regularised Siegel–Weil formula with the
+complementary space (Kudla and Rallis (1994); Ichino (2004)): here the exchange identity 3.9 for `W = U₁ ⊕ U₂` takes
+the place of that formula, and the two routes around a square of four spaces agree on matched data up to a factor
+`κ/c_i`, where `|c_i|²` is a fixed number times `L_*` and `κ`, independent of the character, may be `0`.
 
 *Method of the formal proof:* apply 3.9 to `W = U₁ ⊕ U₂`. A theta kernel of `W` is a product of a kernel of `U₁` and one of
 `U₂`, so pairing both sides with a form on `U₁` and changing the order of the integrals gives, on each side, a lift
 followed by a transposed lift, summed over matched point data. The archimedean data of the two sides are polynomial
 vectors of the four edges; comparing them costs the factor `κ`, which may be `0`.
 
+*Proof route:* from 3.9, by Fubini's theorem. Write `n = rank W` and `γ = ν_i⁻¹υ₁^{n/2}`; let `f₁` be a form of type
+`e₁` on `U₁` and `f₂` one of type `ē₂` on `U₂`, both rapidly decreasing (WeilRepresentationsOnBanachSpacesOfData
+§7.3 (a): the edges make the lifts arrows). `L_{Q,z}` is the lift (WeilRepresentationsOnBanachSpacesOfData §6.4) along
+a pair, for the two characters that the pair carries in the statement, with real datum the Fock vector `v_Q` of a
+polynomial `Q` and point datum the indicator `δ_z` of a matrix `z` modulo `𝔪_i` (the matrices `x` of the statement,
+with rows indexed by `A`, are written `z` here), and `L^t_{Q,z}` the transposed lift; `θ[Ψ, Q]` is the theta kernel
+of the datum `(v_Q, Ψ)`; `M_N` are the moments of WeilRepresentationsOnBanachSpacesOfData §2.3, `ht` the height of
+AdelicUnitaryGroupsAndAlgebraicModularForms §4.2 and `R(β)` the right convolution of its §5.1.
+
+1. *Characters.* Each of the four conditions on splitting characters concerns two spaces whose ranks add up to `n`,
+   and, as in 3.9 (base change is injective, IdelicReciprocityCountsAndCyclotomicClassGroups §7.1), such a condition on
+   characters `α`, `α′` says `αα′ = γ`. So `a₁a₂ = a′₁a′₂ = b₁b′₁ = b₂b′₂ = γ`. Put `ν₀ = b₁/b₂ = b′₂/b′₁`.
+2. *3.9.* Let `v` be the Fock vector of `P′₁·P′₂`, the polynomials read in the variables of the row blocks `U₁`, `U₂`
+   of `Hom(A′, W)`; it has finite moments (WeilRepresentationsOnBanachSpacesOfData §2.3 (a)). 3.9 for
+   `(W, V, V′) = (W, A, A′)`, with the `e` of 3.9 equal to `t`, with `σ` and this `v`, gives `C > 0` and a real vector
+   `x_∞` of finite moments for `(W, A)`, both free of `i`, and for each `i` a number `c_i` with
+   `|c_i|² = C·L_*(places of 𝔪_i, ν_i, t) ≠ 0` such that, with `α = b₁` and `α′ = b′₁` (the condition of 3.9 on `α`,
+   `α′` is the one at `U₁`), for all matched `Ψ`, `Ψ′` modulo `𝔪_i` and all `g ∈ U(W)(𝔸)`:
+   `∫_{[U(A)]} θ^{W,A}_{γ,b₁}((x_∞, Ψ))(g, h) dh = c_i·∫_{[U(A′)]} θ^{A′,W}_{b′₁,γ}((v, Ψ′))(h, g) dh`. Both sides are
+   linear in the finite datum; `Ψ` vanishes off the matrices `z` with `zᵀ` left invertible, and `Ψ′` off the left
+   invertible matrices `y` (blocks of invertible matrices).
+3. *Bounds.* For such `z`, as `𝔪_i ≠ (1)`, WeilRepresentationsOnBanachSpacesOfData §6.6 (c) gives `N`, `B`, `D₁`,
+   depending on `i` and `z` only, with `|θ^{W,A}_{γ,b₁}((w, δ_z))(g, h)| ≤ D₁·M_N(w)·ht(g)^B` for every real vector `w`
+   of finite moments for `(W, A)` and all `g`, `h`; likewise for `θ^{A′,W}_{b′₁,γ}((v, δ_y))(h, g)` with `y` left
+   invertible. As `ht(g₁ ⊕ g₂) ≤ ht(g₁)·ht(g₂)` (background below) and `f₁`, `f₂` decay rapidly, these kernels at
+   `g = g₁ ⊕ g₂`, times `f₁(g₁)f₂(g₂)`, are bounded by a constant times `M_N(w)` (resp. `M_N(v)`). They are continuous
+   in `(g₁, g₂, h)`: a theta kernel is continuous (WeilRepresentationsOnBanachSpacesOfData §6.4), and so are forms
+   (AdelicUnitaryGroupsAndAlgebraicModularForms §5.1). Hence they are integrable on `[U₁] × [U₂] × [U(A)]` (resp.
+   `× [U(A′)]`), which has finite volume (AdelicUnitaryGroupsAndAlgebraicModularForms §4.3 (c)).
+4. *Kernels of the sum.* For polynomials `Q₁`, `Q₂` in the variables of the column blocks `U₁`, `U₂` of `Hom(W, A)`,
+   WeilRepresentationsOnBanachSpacesOfData §6.7 (c) (columns split) and (a), with `b₁ = b₂ν₀`, give that
+   `ν₀(det g₂)·θ^{W,A}_{γ,b₁}[δ_z, Q₁Q₂](g₁ ⊕ g₂, h)` equals
+   `θ^{U₁,A}_{a₁,b₁}[δ_{z₁}, Q₁](g₁, h)·θ^{U₂,A}_{a₂,b₂}[δ_{z₂}, Q₂](g₂, h)` for the column blocks `z₁`, `z₂` of `z`;
+   §6.7 (c) (rows split) and (a), with `b′₂ = b′₁ν₀`, give that `ν₀(det g₂)·θ^{A′,W}_{b′₁,γ}[δ_y, P′₁P′₂](h, g₁ ⊕ g₂)`
+   equals `θ^{A′,U₁}_{b′₁,a′₁}[δ_{y₁}, P′₁](h, g₁)·θ^{A′,U₂}_{b′₂,a′₂}[δ_{y₂}, P′₂](h, g₂)` for the row blocks `y₁`,
+   `y₂` of `y`.
+5. *Exchange of integrals.* Each kernel of 4, at `g = g₁ ⊕ g₂` and times `f₁(g₁)f₂(g₂)`, is integrable on the product
+   of `[U₁] × [U₂]` with the quotient of the unitary group of `A` (resp. `A′`) by 3, the quotient measures being finite;
+   so by Fubini's theorem its two iterated integrals, first over that quotient or first over `[U₁] × [U₂]`, are equal.
+   Integrating first over `[U₁] × [U₂]` and using 4 produces lifts. For left invertible `y` this gives
+   `∫_{[U₁]×[U₂]} f₁f₂·ν₀(det g₂)·∫_{[U(A′)]} θ^{A′,W}_{b′₁,γ}((v, δ_y)) = ∫_{[U(A′)]} L^t_{P′₁,y₁}f₁·L^t_{P′₂,y₂}f₂`,
+   which is `∫_{[U₂]} f₂·Θ′_i(y)f₁` by WeilRepresentationsOnBanachSpacesOfData §7.3 (c) for the edge `(A′, U₂)`.
+6. *Side of `A`.* For `z` with `zᵀ` left invertible and `w` of finite moments put
+   `J(w) = ∫_{[U₁]×[U₂]×[U(A)]} f₁(g₁)f₂(g₂)·ν₀(det g₂)·θ^{W,A}_{γ,b₁}((w, δ_z))(g₁ ⊕ g₂, h)`. By 3, `J` is linear and
+   `|J(w) − J(w′)| ≤ D₂·M_N(w − w′)`, with `D₂`, `N` depending on `i`, `z`, `f₁`, `f₂`. For `w = v_{Q₁Q₂}`, 4 and 5
+   give `J = ∫_{[U(A)]} L_{Q₁,z₁}f₁·L_{Q₂,z₂}f₂`. By WeilRepresentationsOnBanachSpacesOfData §7.2 (4) for the edges
+   `(U₁, A)` and `(U₂, A)`, `L_{Q₁,z₁}f₁ = R(β₁)F` and `L_{Q₂,z₂}f₂ = R(β₂)G`, with `F = L_{P₁,z₁}f₁` of type `e`,
+   `G = L_{P₂,z₂}f₂` of type `ē` (§7.3 (a)), and `β₁`, `β₂` continuous of compact support on the real points of `U(A)`,
+   given by `Q₁`, `Q₂` and the edges and the same for every `i`, `z`, `f₁`, `f₂`. The conjugate of `R(β₁)F` is
+   `R(conj β₁)(conj F)`, with `conj F` of type `ē`, a cusp kernel (the edge `(U₁, A)` read with the groups exchanged);
+   so AdelicUnitaryGroupsAndAlgebraicModularForms §5.2 (d) gives `J = r(Q₁, Q₂)·ρ`, with
+   `r(Q₁, Q₂) = ∫∫ β₁(u₁)·β₂(u₂)·conj ē(u₁⁻¹u₂)/ē(1) du₁ du₂` free of `i`, `z`, `f₁`, `f₂` and
+   `ρ = ∫_{[U(A)]} F·G`, which is `∫_{[U₂]} f₂·Θ_i(z)f₁` by §7.3 (c) for the edge `(U₂, A)`. Every polynomial in the
+   variables of `Hom(W, A)` is a finite sum of products `Q₁Q₂`; so for every polynomial `Q` there is `r(Q)` with
+   `J(v_Q) = r(Q)·ρ` for all `(i, z, f₁, f₂)` at once.
+7. *The factor `κ`.* WeilRepresentationsOnBanachSpacesOfData §2.3 (b) gives polynomials `Q_k` with
+   `M_N(x_∞ − v_{Q_k}) → 0` for every `N`, so by 6 `J(v_{Q_k}) → J(x_∞)` for each `(i, z, f₁, f₂)`. The families
+   `(J(v_{Q_k}))`, indexed by the `(i, z, f₁, f₂)`, lie on the line spanned by the family `(ρ)`, which is closed for
+   pointwise convergence; hence there is one `κ ∈ ℂ`, given by `x_∞` and the edges to `A`, with `J(x_∞) = κ·ρ` for all
+   `(i, z, f₁, f₂)`. `κ` may be `0`: no step needs it nonzero, while step 8 divides by `c_i`, which is nonzero by 2.
+8. *Conclusion.* Multiplying the identity of 2 at `g = g₁ ⊕ g₂` by `f₁(g₁)f₂(g₂)ν₀(det g₂)`, integrating over
+   `[U₁] × [U₂]` and expanding `Ψ`, `Ψ′` in indicators, 5 and 7 give
+   `κ·∑_z Ψ(z)·∫_{[U₂]} f₂·Θ_i(z)f₁ = c_i·∑_y Ψ′(y)·∫_{[U₂]} f₂·Θ′_i(y)f₁`. The forms `Θ_i(z)f₁`, `Θ′_i(y)f₁` are of
+   type `e₂`, and conjugates of forms of type `e₂` are forms of type `ē₂`; taking for `f₂` the conjugate of
+   `∑_y Ψ′(y)·Θ′_i(y)f₁ − (κ/c_i)·∑_z Ψ(z)·Θ_i(z)f₁` shows that this form vanishes, which is the identity asked for.
+9. *Equivariance and the square law.* Let `k` be invertible modulo `𝔪_i`, indexed by `A`, and `k̃` a point of the
+   stabiliser of the standard lattice of `U(A)(𝔸_f)` that reduces to `k` modulo `𝔪_i`; one exists, as reduction maps
+   the stabiliser onto the invertible matrices modulo `𝔪_i` (IdelicReciprocityCountsAndCyclotomicClassGroups §7.6).
+   By WeilRepresentationsOnBanachSpacesOfData §6.7 (b), for `j = 1, 2`,
+   `θ^{U_j,A}_{a_j,b_j}[δ_{kz_j}, P_j](g, h) = a_j(det k̃)⁻¹·θ^{U_j,A}_{a_j,b_j}[δ_{z_j}, P_j](g, hk̃)`, and the
+   substitution `h ↦ hk̃⁻¹` in the integral over `[U(A)]`, which is invariant under right translation
+   (AdelicUnitaryGroupsAndAlgebraicModularForms §5.2 (c)), gives `Θ_i(kz) = γ(det k̃)⁻¹·Θ_i(z)`. Here
+   `γ(det k̃)⁻¹ = ν_i(det k̃) = χ_i(det k)`, as `υ₁(det k̃) = 1` and `ν_i` is tame for `(𝔪_i, χ_i)`
+   (IdelicReciprocityCountsAndCyclotomicClassGroups §7.6 (d)). In the same way, with the law of §6.7 (b) for the first
+   space, `Θ′_i(yk′) = γ(det k̃′)⁻¹·Θ′_i(y) = χ_i(det k′)·Θ′_i(y)`. With 8 applied to `l(· f)` this is the square law of
+   3.11 for `χ_i` and `σ` with constant `κ/c_i`.
+
 Let `U₁`, `U₂`, `A`, `A′` be hermitian spaces with `W = U₁ ⊕ U₂`, `rank A = rank A′ + 2t`, `neg(W) = neg(A) + neg(A′) = q`,
 `2q + 2 ≤ rank W ≤ 2μ(τ) + 2q` for all `τ`, and `σ : A′ ⊔ A ≃ U₁ ⊔ U₂` (index sets). Let `I` be a set and, for `i ∈ I`,
 `ν_i` tame of weight `μ` for `(𝔪_i, χ_i)`; let the four pairs `(U₁, A)`, `(U₂, A)`, `(A′, U₁)`, `(A′, U₂)` be edges
 `e₁ → e`, `ē₂ → ē`, `ē′ → ē₁`, `e′ → e₂` for families of characters of `[U(1)]` of fixed weights, with polynomial real
-data, such that on each side of the square the two splitting characters multiply to `ν̃_i⁻¹`. For a matrix `x` modulo
-`𝔪_i` with rows indexed by `A`, let `Θ_i(x)` be the lift from `U₁` to `A` followed by the transposed lift to `U₂`, with
-the point data of the two blocks of `x`; for `y` with columns indexed by `A′`, let `Θ′_i(y)` be the transposed lift from
-`U₁` to `A′` followed by the lift to `U₂`. Then there are `C > 0` and `κ ∈ ℂ` (possibly `0`) such that for each `i` some
+data `P₁`, `P₂`, `P′₁`, `P′₂`: `(U₁, A)` carries `a₁` on `U₁` and `b₁` on `A`, `(U₂, A)` carries `a₂` on `U₂` and `b₂`
+on `A`, `(A′, U₁)` carries `b′₁` on `A′` and `a′₁` on `U₁`, and `(A′, U₂)` carries `b′₂` on `A′` and `a′₂` on `U₂`; the
+eight characters depend on `i`, the polynomials do not. Assume that, for each of the four spaces, the splitting
+characters (Conventions) of the two other spaces in the two pairs through it multiply to `ν̃_i⁻¹`: those of `a₁` and
+`a₂` (the pairs through `A`), of `a′₁` and `a′₂` (the pairs through `A′`), of `b₁` and `b′₁` (the pairs through `U₁`)
+and of `b₂` and `b′₂` (the pairs through `U₂`). For a matrix `x` modulo `𝔪_i` with rows indexed by `A`, let `Θ_i(x)`
+be the lift from `U₁` to `A` followed by the transposed lift to `U₂`, with the point data of the two blocks of `x`;
+for `y` with columns indexed by `A′`, let `Θ′_i(y)` be the transposed lift from `U₁` to `A′` followed by the lift to
+`U₂`. Then there are `C > 0` and `κ ∈ ℂ` (possibly `0`) such that for each `i` some
 `c_i` has `|c_i|² = C·L_*(places of 𝔪_i, ν_i, t) ≠ 0` and
 `∑_y Ψ′(y)·Θ′_i(y) = (κ/c_i)·∑_x Ψ(x)·Θ_i(x)` as maps from forms of type `e₁` on `U₁` to forms of type `e₂` on `U₂`, for all
 matched `Ψ`, `Ψ′` modulo `𝔪_i`. Moreover, for every form `f` of type `e₁` on `U₁` and every linear functional `l` on the
 forms of type `e₂` on `U₂`, the functions `L(x) = l(Θ_i(x)f)` and `L′(y) = l(Θ′_i(y)f)` satisfy the square law of 3.11
 for `χ_i` and `σ` with constant `κ/c_i`; in particular `Θ_i(kx) = χ_i(det k)·Θ_i(x)` and `Θ′_i(yk′) = χ_i(det k′)·Θ′_i(y)`
 for invertible matrices `k`, `k′` modulo `𝔪_i` indexed by `A`, resp. `A′`.
+
+**In standard terms.** Step 5 of the proof route, the exchange of integrals for the kernel of `(W, A)` (resp. `(A′, W)`)
+restricted to `U(U₁) × U(U₂)`, together with its factorisation in step 4, is the seesaw identity for the seesaw pairs
+`(U(U₁) × U(U₂) ⊂ U(W), U(A) ⊂ U(A) × U(A))` and `(U(U₁) × U(U₂) ⊂ U(W), U(A′) ⊂ U(A′) × U(A′))`; its general form is
+MetaplecticAutomorphicForms §6.15. In the case used here it is Fubini's theorem under the bound of step 3.
 
 *Needs:* 3.9, 3.11; WeilRepresentationsOnBanachSpacesOfData §§6.4, 7.4 (a family of characters over a real edge is a family of pairs of characters of
 `[U(1)]`, all of one pair of weights and, in each pair, of one tame part, together with two pairs of conjugate cuspidal
@@ -932,7 +1040,23 @@ function `x` on matrices modulo `𝔪` and all forms `y` on `S` and `z` on `T` o
 Petersson product of `z` with the conjugate of the lift of `ȳ`, formed with the datum of `(x, Q)`, is `κ` times the
 inner product of the transposed lift of `z`, formed with the datum of `(x, P)`, with `y`. The number `κ` may be `0`, and
 this is adjointness up to the factor `κ`, not adjointness. For automorphic functions `y` on `S` and `y′` on `T` of rapid
-decay and any theta kernel and datum, `∫_{[T]} y′·(lift of y) = ∫_{[S]} y·(transposed lift of y′)`).
+decay and any theta kernel and datum, `∫_{[T]} y′·(lift of y) = ∫_{[S]} y·(transposed lift of y′)`);
+WeilRepresentationsOnBanachSpacesOfData §2.3 (a) (polynomial vectors have finite moments), §2.3 (b) (a vector of
+finite moments is a limit of polynomial vectors in every moment), §6.6 (c) (the kernel modulo a modulus of a datum
+supported on matrices with a one-sided inverse is bounded by a moment of the real datum times a power of the height),
+§6.7 (a) (twisting the characters), §6.7 (b) (translation by the stabiliser of the standard lattice), §6.7 (c) (the
+kernel of an orthogonal sum on a product datum), §7.2 (the source kernel of a half-edge is a cusp kernel; by the
+fourth condition of a half-edge, lifts by other polynomials are real convolutions of the lift along an edge),
+§7.3 (a) (arrows and the rapid decay of the forms of their types), §7.3 (c) (transposition); Mathlib
+(`MeasureTheory.integral_integral_swap`, Fubini's theorem for an integrable function on a product of s-finite measure
+spaces); AdelicUnitaryGroupsAndAlgebraicModularForms §4.2 (heights and rapid decay), §4.3 (c) (finite volume),
+§5.1 (continuity of forms; right convolution), §5.2 (c) (invariance under right translation), §5.2 (d) (the Petersson
+product of two convolutions of forms of a cusp kernel); IdelicReciprocityCountsAndCyclotomicClassGroups §7.1 (base
+change is injective), §7.6 (lifts of invertible matrices modulo a modulus to the stabiliser of the standard lattice;
+the values of tame characters on determinants); ShortGRH background (for points `g`, `h` of two
+spaces, `ht(g ⊕ h) ≤ ht(g)·ht(h)`, from `min(λ(g), λ(h)) ≤ λ(g ⊕ h)` for the first minima;
+[ShortProof] `Lib/Weil/DualPair/KernelDecay.lean` (`New.Space.height_sum_le`),
+`Lib/Adelic/Reduction/FirstMinimumShortBases.lean` (`New.Rows.inf_le_firstMinimum_sum`)).
 
 [ShortProof], `New/Determinant/Exchange/OneSquare.lean`
 (`New.Exchange.exists_sum_pairLift_comp_pairTransposedLift_eq_smul`, `New.Exchange.IsSquare`,
@@ -1258,7 +1382,12 @@ two spaces `V`, `W`, `min(λ_V(g), λ_W(h)) ≤ λ_{V⊕W}(g ⊕ h)`; [ShortProo
 
 *Origin:* particular to this proof: every nonzero form on `U(Y₀)` of level `J_M` has a nonzero period against a form of
 deep level on the unitary group of `Y₀ ⊕ ⟨1⟩`, after one real translation, by a Poincaré series whose main term
-dominates.
+dominates. A statement that the period is nonzero for some `φ` of every sufficiently deep level, with a threshold
+depending in an unspecified way on the parameters and on the level of `y`, does not imply (b): there the depth of
+`𝔟 = π_M^b` and the parameters of `Y₀` and `Ỹ^0_0` are fixed together by the data, so (b) rests on the threshold of
+(a), the lower bound `ρ^{3n+2}` for the depth `|𝔟|_τ`, where `ρ ≥ β^{20A(f+1)}` and `β` is at least `M·C_cusp²`,
+`2000(n + L + 1)⁶` and `f` (`L` the bound of the parameter, `J_M` the level of `y`) and controls the real point `ω` and
+the pairing of the two coefficients.
 
 *Method of the formal proof:* it suffices to halve every bound `S` of `|y|`. Where the lattice at the point has a short
 vector, cuspidality and slow variation give the halving; elsewhere orthogonality to the restricted Poincaré series and
