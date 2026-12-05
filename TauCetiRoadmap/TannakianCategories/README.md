@@ -638,7 +638,7 @@ It does not own:
   torsors of tensor isomorphisms between fiber functors on a neutral category and inner twists. This
   roadmap derives its base-ring and non-neutral statements from these and states that they
   specialize to them.
-- **Nonsymmetric reconstruction.** NonsymmetricTannakaReconstruction (open PR 3786) owns coend
+- **Nonsymmetric reconstruction.** NonsymmetricTannakaReconstruction owns coend
   bialgebras and Hopf algebras of fiber functors with no symmetry hypothesis, braided and graded
   versions and bi-Galois objects. Every category and functor here is symmetric.
 - **Gerbes and bands.** AlgebraicModuliForArithmeticGeometry Layer 4 owns gerbes on a site, bands,
@@ -703,7 +703,7 @@ banded gerbes of Layer 4.
 The symmetric case of Layer 7 and Layers 1–2 (trace and dimension in a rigid symmetric category),
 for §3.5.
 
-### From NonsymmetricTannakaReconstruction (open PR 3786)
+### From NonsymmetricTannakaReconstruction
 
 Boundary only: its Layer 4.1 compares its coend with neutral reconstruction; no statement here
 depends on it.
