@@ -613,7 +613,7 @@ connected; by §2.4 the total space then has a universal cover `X̃`. Prove:
 - `universalCover_graph_iso_bassSerreTree`: when the edge maps are π₁-injective, `Γ̃` is isomorphic,
   equivariantly for the deck action and the action of `π₁` on its Bass–Serre tree, to
   FreeGroupsAndLimitGroups's proposed `GraphOfGroups.bassSerreTree` of `b.π₁Graph` (its §4.7;
-  Serre, Chapter I, §5.3, Theorem 12), through
+  Serre, Chapter I, §5.3, Theorem 12, restated as Kwon, Theorem 2.4), through
   `vanKampenEquiv`; the vertex over `p A_v` is the component containing the lift of `τ_v` along
   `p`. Tau Ceti's deck group is the opposite of the fundamental group
   (`TauCeti.UniversalCover.smul_mk`: `g` acts by prepending `g⁻¹`), and the isomorphism is stated
@@ -948,8 +948,11 @@ Names in this subsection are FreeGroupsAndLimitGroups's proposed names.
   Theory (Durham, 1977), London Math. Soc. Lecture Note Ser. 36, Cambridge University Press, 1979,
   137–203: graphs of spaces and their fundamental groups (Summary, §3.3).
 - A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002: Section 1.B, "Graphs of
-  Groups", pp. 91–94, with Example 1B.10 (§3.3 Checks), Theorem 1B.11 and its proof (§§3.3, 5.1,
+  Groups", pp. 91–95, with Example 1B.10 (§3.3 Checks), Theorem 1B.11 and its proof (§§3.3, 5.1,
   5.4), Example 1B.12 (§6.2), Example 1B.13 (§§1.4, 6.2, 6.3) and Example 1B.14 (§6.2 Checks);
   Section 1.2, Exercise 11 (§6.3).
 - J.-P. Serre, *Trees*, Springer, 1980, Chapter I, §5.3, Theorem 12: the universal covering tree
-  of a graph of groups (§5.3).
+  of a graph of groups (§5.3); historical attribution, numbering as cited in Kwon below.
+- S. Kwon, *On the set of critical exponents of discrete groups acting on regular trees*,
+  arXiv:1807.01572: §2, Theorem 2.4 (the universal covering of a graph of groups is a tree,
+  citing Serre, *Trees*, §5.3 and Theorem 12) (§5.3).
