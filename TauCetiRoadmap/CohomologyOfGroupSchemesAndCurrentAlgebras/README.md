@@ -1,0 +1,902 @@
+# Roadmap: cohomology of affine group schemes, pro-algebraic groups and current algebras
+
+**Summary.** Let `k` be a field and `G` an affine group scheme over `k`, possibly of infinite
+type, with coordinate Hopf algebra `O(G)`. Its rational (Hochschild) cohomology `Hⁿ(G, M)`, for a
+rational `G`-module `M`, is the cohomology of the complex `M ⊗ O(G)^{⊗n}`, equivalently the right
+derived functors of `M ↦ M^G`. This roadmap develops the parts of that theory which go beyond its
+construction: functoriality in the group, cohomology of pro-algebraic groups as a colimit over
+algebraic quotients, the Hochschild–Serre spectral sequence of a normal closed subgroup scheme,
+and, in characteristic zero, the comparison with Lie algebra cohomology. It then computes the
+cohomology of current algebras and of arc groups.
+
+The headline theorems are these.
+
+- *Cohomology of limits.* If `G = lim G_i` is a filtered limit of affine group schemes and `M` is
+  a rational `G_{i₀}`-module, then `Hⁿ(G, M) = colim_i Hⁿ(G_i, M)`.
+- *Hochschild–Serre.* For a normal closed subgroup scheme `N ⊆ G` over a field there is a natural
+  spectral sequence `E₂^{p,q} = Hᵖ(G/N, H^q(N, M)) ⇒ H^{p+q}(G, M)`, with its five-term exact
+  sequence; no finiteness hypothesis on `G` is made.
+- *Hochschild's comparison.* Over a field of characteristic zero, for a smooth unipotent group
+  `U`, `Hⁿ(U, M) ≅ Hⁿ(Lie U, M)`; for a smooth connected group `G` of finite type with Levi
+  decomposition `G = U ⋊ L`, `Hⁿ(G, M) ≅ Hⁿ(Lie G, Lie L; M)`, relative Lie algebra cohomology.
+- *Garland–Lepowsky.* For a split simple Lie algebra `𝔤` over a field of characteristic zero,
+  `Hⁿ(t𝔤[t], k) ≅ ⊕_{w ∈ W^aff_0, ℓ(w) = n} L(w·0)^*` as graded `𝔤`-modules, `W^aff_0` the
+  minimal coset representatives of the finite Weyl group in the affine Weyl group. Consequently,
+  for every finite-dimensional semisimple `𝔤`, `H^*(𝔤[t], 𝔤; k) = k` and restriction gives
+  `H^*(𝔤[t], k) ≅ H^*(𝔤, k)`. For `𝔤 = 𝔰𝔩₂` this reads `Hⁿ(t𝔰𝔩₂[t], k) ≅ L(2n)^*` in
+  `t`-degree `n(n+1)/2`.
+- *Arc groups.* For a connected semisimple group `G` over a field of characteristic zero,
+  `H^*(G(k⟦t⟧), k) = k`; in particular `H^*(SL₂(k⟦t⟧), k) = k = H^*(PGL₂(k⟦t⟧), k)`. Each jet
+  group `G(k[t]/t^N)` with `N ≥ 2` has nonzero higher cohomology: the vanishing is a property of
+  the limit. In low loop-rotation weight, `H¹` and `H²` of `G(k⟦t⟧)` with coefficients in a
+  `G`-module `M` are computed explicitly; for instance `H¹(G(k⟦t⟧), 𝔤) = k` in weight one for
+  simple `𝔤`, and `H²(SL₂(k⟦t⟧), M) = Hom_{SL₂}(L(4), M)` sits in weight three.
+
+The construction of rational cohomology, the cofree resolution, enough injectives, the long exact
+sequence and algebraic induction are ReductiveGroups Layer 1.1; the vanishing of positive-degree
+cohomology for linearly reductive groups is ReductiveGroups Layer 6A, already implemented in Tau
+Ceti. The composite-functor spectral sequence is SpectralSequencesAndConvergencePartII Layer 3.
+The Chevalley–Eilenberg complex is ArithmeticLocallySymmetricSpaces ALS.F.5, implemented in Tau
+Ceti with its relative subcomplex. Jet groups, the positive loop group and its congruence
+subgroups come from Tau Ceti's loop-group files and FormalConnectionsOpers F3.1. AffineLieAlgebras
+A1 owns the continuous degree-two cohomology of `𝔤((t))`, and this roadmap supplies it the
+all-degree cohomology of the positive part `𝔤⟦t⟧`.
+
+Layer 1 adds functoriality in the group and the colimit theorem for pro-algebraic groups. Layer 2
+builds quotients by normal subgroups for Hopf algebras of arbitrary type, the injectivity of
+`O(G)` as an `O(N)`-comodule, Shapiro's lemma and the Hochschild–Serre spectral sequence. Layer 3
+supplies the Lie algebra side (long exact sequences and the Hochschild–Serre reduction for
+Lie algebras) and proves Hochschild's comparison theorems in characteristic zero. Layer 4 develops
+current algebras, their weight gradings and continuous cohomology, the low-weight computations and
+the Garland–Lepowsky theorem. Layer 5 assembles the jet groups and arc groups.
+
+## Conventions
+
+1. **Groups and modules.** `k` is a field throughout, except where Layer 1 allows a commutative
+   ring. An affine group scheme `G` over `k` is a commutative Hopf algebra `O(G)`, Tau Ceti's
+   `CommHopfAlgCat k`; "algebraic" means `Algebra.FiniteType k O(G)`, Tau Ceti's
+   `TauCeti.FiniteTypeCommHopfAlgCat k`. A *pro-algebraic group* is an affine group scheme over a
+   field; no separate notion is introduced, and every one is a filtered limit of algebraic groups
+   (1.1). A rational `G`-module is a right `O(G)`-comodule, `TauCeti.Comodule k O(G) M`, of any
+   dimension. Invariants are `M^G = TauCeti.Comodule.fixedSubcomodule`, `{m | ρ(m) = m ⊗ 1}`.
+2. **Rational cohomology.** `Hⁿ(G, M)` is the cohomology of ReductiveGroups Layer 1.1's
+   Hochschild complex `Cⁿ(G, M) = M ⊗ O(G)^{⊗n}`, coefficient first, Hopf factors bracketed to
+   the left, cofaces in the order `ρ_M, Δ₁, …, Δₙ, (− ⊗ 1)`, differential the alternating sum in
+   that order. In Tau Ceti this is `TauCeti.Comodule.Cohomology.cochainComplex k O(G) M` and
+   `TauCeti.Comodule.Cohomology.cohomology`. Layer 1.1 identifies it with the right derived
+   functors of `M ↦ M^G` on `ComoduleCat k O(G)`; every statement here may use either model, and
+   identifications are always through that comparison.
+3. **Lie algebra cohomology.** `Hⁿ(𝔤, M)` is the cohomology of the Chevalley–Eilenberg complex
+   with cochains all alternating maps `𝔤 [⋀^Fin n]→ₗ[k] M` and Tau Ceti's differential
+   (`TauCeti.LieModule.Cohomology.d`,
+   `(dω)(x₀, …, xₙ) = Σᵢ (−1)ⁱ xᵢ·ω(…, x̂ᵢ, …) + Σ_{i<j} (−1)^{i+j} ω([xᵢ, xⱼ], …, x̂ᵢ, …, x̂ⱼ, …)`).
+   For a Lie subalgebra `𝔰 ⊆ 𝔤`, relative cochains are those vanishing when one argument lies in
+   `𝔰` and annihilated by the Lie derivative of every element of `𝔰`
+   (`TauCeti.LieModule.Cohomology.relativeCochains`); `Hⁿ(𝔤, 𝔰; M)` is their cohomology
+   (`relativeCohomology`). The Lie algebra of `G` is the counit-derivation Lie algebra
+   `Derivation k O(G) (TauCeti.Bialgebra.CounitAlgebra k O(G) k)`, acting on a rational module by
+   `TauCeti.Comodule.differential`; its bracket convention is ReductiveGroups Layer 2's
+   (`XY − YX` in `𝔤𝔩ₙ`).
+4. **Currents.** The variable is `t` for both Lie algebras and groups. For a Lie algebra `𝔤`:
+   `𝔤[t] = k[t] ⊗ 𝔤`, `t𝔤[t]` the kernel of evaluation at `0`, `𝔤[t]/t^N = k[t]/(t^N) ⊗ 𝔤`, and
+   `𝔤⟦t⟧ = k⟦t⟧ ⊗ 𝔤`, all with Mathlib's `LieAlgebra.ExtendScalars` bracket; `𝔤` sits in each as
+   the constant currents `1 ⊗ 𝔤`. For finite-dimensional `𝔤`, `𝔤⟦t⟧` is the inverse limit of the
+   `𝔤[t]/t^N`.
+5. **Weights.** The *weight* (or `t`-degree) is the grading with `t^m ⊗ x` of weight `m`. A
+   cochain on `t𝔤[t]` has weight `w` when it vanishes on all tuples of total weight `≠ w`; so the
+   functional dual to `t^m ⊗ x` has weight `+m`, not `−m`. On the group side, `𝔾_m` acts on
+   `G(k⟦t⟧)` and on each jet group by loop rotation `t ↦ λt`; for a module of the semidirect
+   product with `𝔾_m`, the weight-`w` part of `Hⁿ` is the `λ^w`-eigenspace, and the comparisons of
+   Layer 5 match it with the weight of Convention 5 (shifted by the coefficient weight).
+6. **Characteristic.** Layers 1 and 2 hold over every field (Layer 1 over every commutative ring
+   where stated). Layers 3–5 assume characteristic zero, stated in each item.
+7. **𝔰𝔩₂.** The basis is `e, h, f` with `[h, e] = 2e`, `[h, f] = −2f`, `[e, f] = h`; `L(m)` is the
+   simple `𝔰𝔩₂`-module of highest weight `m`, of dimension `m + 1`; `L(2) = 𝔰𝔩₂`.
+8. **Affine Weyl group.** For a split simple `𝔤` with pinning, the untwisted affine root data,
+   real and imaginary roots, `δ`, the affine Weyl group `W^aff`, its length function and the dot
+   action `w·λ = w(λ + ρ̂) − ρ̂` are KacMoody Layers 0–2 for the untwisted affine Cartan matrix of
+   `𝔤` (KacMoody 1.5). `W^aff_0 ⊆ W^aff` is the set of minimal-length representatives of the cosets
+   `W w`, `W` the finite Weyl group (KacMoody 2.3, for the parabolic subgroup `W`). The finite part
+   of `w·0` is its restriction to the Cartan of `𝔤`, and its weight in the sense of Convention 5
+   is `−⟨w·0, d⟩`.
+9. **Spectral sequences.** Indexing is classical: `E₂^{p,q} = Hᵖ(G/N, H^q(N, M))`, `d_r` of
+   bidegree `(r, 1 − r)`, as in SpectralSequencesAndConvergencePartII.
+
+## Layer 1: functoriality and pro-algebraic groups
+
+### 1.1 Pro-algebraic presentation and comodules over directed unions
+
+For a commutative Hopf algebra `A` over a field, the finitely generated Hopf subalgebras form a
+directed family whose union is `A`; this is Tau Ceti's
+`CommHopfAlgCat.exists_finiteType_injective_range_contains` (every finite subset lies in the image
+of an injective map from a finite-type commutative Hopf algebra). Package it as a filtered diagram
+in `CommHopfAlgCat k` with colimit `A`, so `G = Spec A` is the filtered limit of the algebraic
+groups `Spec Aᵢ` along faithfully flat transition maps (2.1). For a Tannakian group the same
+presentation is MotivesAndAlgebraicCycles 6.3; the two agree as diagrams of Hopf subalgebras.
+
+More generally let `(Aᵢ, φᵢⱼ)` be a directed system of commutative Hopf algebras over a
+commutative ring `R`, with colimit `A = colim Aᵢ`, the Hopf algebra `DirectLimit.instHopfAlgebra`
+of Tau Ceti (transition maps not required injective). Prove:
+
+- every finite-dimensional `A`-comodule over a field is, up to isomorphism, the corestriction of
+  an `Aᵢ`-comodule for some `i`, and two such descents become isomorphic at a later stage; a
+  comodule morphism between corestrictions descends to a later stage. Route: the coefficient
+  coalgebra of a finite-dimensional comodule is finite-dimensional and so lies in the image of
+  some `Aᵢ`.
+- every `A`-comodule over a field is the directed union of its finite-dimensional subcomodules,
+  each defined over some stage (Tau Ceti `iUnion_finiteSubcomodules_eq_univ`).
+
+*Needs:* Tau Ceti `CommHopfAlgCat.exists_finiteType_injective_range_contains`,
+`DirectLimit.instHopfAlgebra`, the finite-subcomodule theorems; MotivesAndAlgebraicCycles 6.3 for
+the Tannakian comparison.
+
+### 1.2 Functoriality in the group
+
+For a Hopf algebra map `φ : B → A` (a homomorphism `G → G'` with `O(G') = B`) and a `B`-comodule
+`M`, let `φ^*M` be `M` with coaction `(id ⊗ φ)ρ` (Tau Ceti `Corestrict`). Define the pullback
+cochain map `M ⊗ B^{⊗n} → M ⊗ A^{⊗n}`, `m ⊗ b₁ ⊗ ⋯ ⊗ bₙ ↦ m ⊗ φ(b₁) ⊗ ⋯ ⊗ φ(bₙ)`, and the
+induced `φ^* : Hⁿ(G', M) → Hⁿ(G, φ^*M)`. Prove: it commutes with the differentials; `id^* = id`
+and `(ψ ∘ φ)^* = φ^* ∘ ψ^*`; it is natural in coefficient maps and commutes with the connecting
+maps of ReductiveGroups Layer 1.1's long exact sequence (for flat `A` and `B`); in degree zero it
+is the inclusion `M^{G'} ⊆ M^G`. Under the derived-functor model, `φ^*` is the morphism of
+δ-functors extending this inclusion. Name the two special cases: *restriction* to a closed
+subgroup (`φ` surjective) and *inflation* from a quotient (`φ` injective).
+
+**Checks.**
+
+- `H¹(G, k)` for trivial coefficients is the space of primitive elements
+  `{a ∈ O(G) | Δa = a ⊗ 1 + 1 ⊗ a}`, that is `Hom(G, 𝔾_a)`: the cocycle condition on
+  `a ∈ k ⊗ O(G)` is `1 ⊗ a − Δa + a ⊗ 1 = 0` and `d⁰ = 0` on trivial coefficients. Pullback along
+  `φ` sends a primitive element `a` to `φ(a)`.
+- For the inclusion `k[x] → k[x, y]` of `O(𝔾_a)` into `O(𝔾_a²)` (projection `𝔾_a² → 𝔾_a`),
+  inflation on `H¹(−, k)` is the inclusion `kx ⊆ kx ⊕ ky`.
+
+*Needs:* ReductiveGroups Layer 1.1 (complex, long exact sequence, derived-functor comparison);
+Tau Ceti `TauCeti.Comodule.Cohomology.cochainsMap`, `Corestrict`.
+
+### 1.3 Cohomology commutes with filtered colimits of Hopf algebras
+
+With `(Aᵢ)` as in 1.1 over a commutative ring `R`, `A = colim Aᵢ`, and `M` an `A_{i₀}`-comodule:
+
+    colim_{i ≥ i₀} Hⁿ(Aᵢ, M) ≅ Hⁿ(A, M),
+
+the map induced by the pullbacks of 1.2. Route: `M ⊗ (−)^{⊗n}` commutes with filtered colimits,
+so the Hochschild complex of `A` is the filtered colimit of those of the `Aᵢ`, and filtered
+colimits of modules are exact (Mathlib's exactness of filtered colimits in `ModuleCat`). For
+arbitrary coefficients over a field: `Hⁿ(A, M)` is the colimit of `Hⁿ(Aᵢ, M_α)` over pairs of a
+stage `i` and a finite-dimensional subcomodule `M_α ⊆ M` defined over `Aᵢ` (1.1), ordered by
+inclusion. Cohomology also commutes with filtered colimits of coefficients for a fixed `A`, by the
+same exactness.
+
+**Checks.**
+
+- For `A = k[x₁, x₂, …]` with all `xᵢ` primitive (an infinite-dimensional vector group) and
+  `Aᵢ = k[x₁, …, xᵢ]`, `H¹(A, k) = ⊕ᵢ kxᵢ`, the colimit of the `kx₁ ⊕ ⋯ ⊕ kxᵢ`: the
+  colimit, not the limit `∏ᵢ kxᵢ`, is the right answer, since a cocycle is a single element of `A`.
+- Transition maps need not be injective: for the constant system `Aᵢ = A` with all `φᵢⱼ = id`
+  the colimit is `Hⁿ(A, M)` itself.
+- Layer 5.3's Check exhibits a class in `H³` of a jet group that dies at a later stage, so the
+  colimit can vanish although no term does.
+
+*Needs:* 1.1, 1.2; Mathlib filtered colimits in `ModuleCat` and their exactness.
+
+### 1.4 Pro-unipotent groups detected by additive characters
+
+Call `G` *unipotent* if every nonzero rational `G`-module has a nonzero invariant vector, and
+*pro-unipotent* if `O(G)` is the directed union of Hopf subalgebras `Aᵢ` with each `Spec Aᵢ`
+unipotent. Prove over every field: if `G` is pro-unipotent and `H¹(G, k) = Hom(G, 𝔾_a) = 0` then
+`O(G) = k`. Route: by 1.3, `H¹(G, k)` contains each `H¹(Aᵢ, k)`, which are primitive elements of
+`Aᵢ` (1.2, Checks); a unipotent algebraic group `Spec Aᵢ ≠ 1` has a nontrivial homomorphism to
+`𝔾_a` (Milne 2017, Chapter 14: a unipotent group has a central series whose quotients embed in
+`𝔾_a`), so each `Aᵢ = k`. For smooth algebraic groups in characteristic zero, compare this
+definition with Tau Ceti's `TauCeti.smoothUnipotentCommHopfAlgProperty` (geometric points act
+unipotently in every finite-dimensional representation): for smooth algebraic groups over a
+field the two notions agree.
+
+**Checks.**
+
+- `𝔾_a` is unipotent and `H¹(𝔾_a, k) = kx ≠ 0`. The trivial group is the only pro-unipotent group
+  with `H¹ = 0`.
+- Unipotence cannot be dropped: `𝔾_m` has `H¹(𝔾_m, k) = 0` (the only primitive element of
+  `k[t, t⁻¹]` is `0`) and `O(𝔾_m) ≠ k`.
+
+*Needs:* 1.2, 1.3; ReductiveGroups Layer 5 (unipotent groups and their central series); Tau Ceti
+`TauCeti.smoothUnipotentCommHopfAlgProperty`.
+
+### Examples
+
+For `G = 𝔾_a` over `ℚ`, the class of `x ∈ k ⊗ k[x]` generates `H¹(𝔾_a, ℚ)`; Layer 3 shows
+`Hⁿ(𝔾_a, ℚ) = 0` for `n ≥ 2`. Over `𝔽_p` the same group has `H²(𝔾_a, 𝔽_p) ≠ 0` (Jantzen I.4.27),
+so nothing in Layer 1 sees the characteristic.
+
+### Dependencies
+
+ReductiveGroups Layers 1.1 and 5; MotivesAndAlgebraicCycles 6.3; Tau Ceti comodule, Hopf direct
+limit and finite-type approximation files; Mathlib filtered colimits.
+
+## Layer 2: normal subgroup schemes and the Hochschild–Serre spectral sequence
+
+Throughout this layer `A = O(G)` is a commutative Hopf algebra over a field `k`, of arbitrary
+type, and `N ⊆ G` is a normal closed subgroup scheme, given by a normal Hopf ideal `I`
+(`TauCeti.HopfIdeal.IsNormal`), so `O(N) = A/I`.
+
+### 2.1 Quotients by normal subgroups in arbitrary type
+
+Let `B = A^{co A/I}` (`TauCeti.HopfIdeal.coinvariants`), a Hopf subalgebra by
+`IsNormal.isHopfSubalgebra_coinvariants`, and set `G/N = Spec B`. Prove, for `A` of arbitrary
+type:
+
+- `A` is faithfully flat over every Hopf subalgebra (Takeuchi 1972, Theorem 3.1). In characteristic
+  zero this is Tau Ceti's `TauCeti.CommHopfAlgCat.faithfullyFlat_of_injective_of_charZero`. In
+  general, combine Tau Ceti's reduction to finite type,
+  `TauCeti.CommHopfAlgCat.faithfullyFlat_of_forall_finiteType`, with the finite-type theorem of
+  ReductiveGroups Layer 3 (Milne, Theorem 3.31, which its monomorphism item proves for nonreduced
+  sources as well).
+- the Takeuchi correspondence `I ↦ A^{co A/I}`, `B ↦ A·B⁺` between normal Hopf ideals and Hopf
+  subalgebras is an order isomorphism for `A` of arbitrary type (Takeuchi 1972, Theorem 4.3).
+  ReductiveGroups Layer 3 proves it for finite type; extend it by writing `A` as the directed union
+  of finitely generated Hopf subalgebras `Aᵢ` (1.1), noting that `I ∩ Aᵢ` is a normal Hopf ideal of
+  `Aᵢ` (the conjugation coaction preserves Hopf subalgebras) and that coinvariants and the ideals
+  `A·B⁺` are compatible with the directed union, and passing to the union.
+- the Galois map `A ⊗_B A → A ⊗ A/I`, `a ⊗ a′ ↦ (a ⊗ 1)·(id ⊗ π)Δ(a′)`, is bijective (`G → G/N`
+  is an `N`-torsor). Route: faithful flatness and Takeuchi 1972, Theorem 4.3, or descent through
+  the finite-type case.
+- `G → G/N` has kernel `N` and every homomorphism `G → K` trivial on `N` factors uniquely
+  through it.
+
+*Needs:* Tau Ceti `faithfullyFlat_of_forall_finiteType`,
+`faithfullyFlat_of_injective_of_charZero`, `HopfIdeal.coinvariants`, `kernelHopfIdeal`;
+ReductiveGroups Layer 3 (Takeuchi correspondence and faithful flatness in finite type, quotients);
+1.1.
+
+**Checks.**
+
+- `N = G` gives `B = k`; `N = 1` gives `B = A`.
+- For `μ_p ⊆ μ_{p²}` in characteristic `p`, `B = k[t^p]` and `A = k[t]/(t^{p²} − 1)` is free of
+  rank `p` over it (ReductiveGroups Layer 3's Check).
+- Infinite type: for `A = k[x₁, x₂, …]` with all `xᵢ` primitive and `I = (x₂, x₃, …)`, so that
+  `N = Spec A/I` is the first coordinate copy of `𝔾_a`, `B = k[x₂, x₃, …]` and `A = B[x₁]` is free
+  over `B`.
+- For the positive loop group `L⁺G` (Layer 5) and `N = K₁`, the kernel of evaluation at `t = 0`,
+  `B` is `O(G)` embedded by constant loops: an infinite-type instance.
+
+### 2.2 Injectivity of the coordinate ring over a normal subgroup
+
+Prove that `A` is injective as a right `A/I`-comodule. Route: over a field a comodule `J` is
+injective when `Hom^{A/I}(−, J)` is exact on finite-dimensional comodules (every comodule is the
+directed union of finite-dimensional ones, and Zorn's lemma extends maps). For finite-dimensional
+`V`, `A ⊗_B Hom^{A/I}(V, A) ≅ Hom^{A/I}(V, A ⊗_B A)` by flatness of `A` over `B`, and
+`A ⊗_B A ≅ A ⊗ A/I` (2.1) is cofree, hence injective; exactness of `Hom^{A/I}(−, A)` then follows
+by faithful flatness. This is Cline–Parshall–Scott's criterion in the normal case (Cline, Parshall
+and Scott 1977; Takeuchi 1979). Consequences:
+
+- restriction `Comod(A) → Comod(A/I)` preserves injectives: an injective `A`-comodule is a summand
+  of some `V ⊗ A` (ReductiveGroups Layer 1.1) and `V ⊗ A` with trivial `V` is injective over `A/I`.
+- `Hⁿ(N, −) ∘ res` is the `n`-th right derived functor of `M ↦ M^N` on `Comod(A)`.
+
+*Needs:* 2.1; ReductiveGroups Layer 1.1 (enough injectives, cofree comodules are injective for
+injective coefficient modules); Tau Ceti `Comodule.cofree`, `Comodule.Hom.cofreeEquiv`.
+
+### 2.3 Shapiro's lemma
+
+For a Hopf algebra map `q : A → C` of commutative Hopf algebras over a field such that `A` is an
+injective `C`-comodule through `q` (by 2.2, every surjection onto `A/I` with `I` normal), and a
+`C`-comodule `M`, prove `Hⁿ(G, Ind M) ≅ Hⁿ(Spec C, M)`, where `Ind M = TauCeti.Comodule.induced q M`
+is ReductiveGroups Layer 1.1's cotensor induction. Route: induction is right adjoint to the exact
+corestriction (`TauCeti.Comodule.inducedEquiv`), hence preserves injectives; it is exact because
+`M □_C A` is exact in `M` when `A` is an injective (equivalently coflat) `C`-comodule; and
+`(Ind M)^G = M^{Spec C}` by reciprocity with the trivial module. The isomorphism is the composite of
+restriction (1.2) with evaluation `Ind M → M`, and it is natural in `M` and compatible with
+connecting maps. *Needs:* 2.2; ReductiveGroups Layer 1.1 (induction, reciprocity); 1.2.
+
+**Checks.**
+
+- `C = k` (the trivial subgroup): `Ind M = M ⊗ A` cofree and `Hⁿ(G, M ⊗ A) = 0` for `n > 0`,
+  ReductiveGroups Layer 1.1's cofree acyclicity.
+- `q = id`: `Ind M = M` and the isomorphism is the identity.
+
+### 2.4 The invariants functor to the quotient
+
+For an `A`-comodule `M`, `M^N = {m | (id ⊗ π)ρ(m) = m ⊗ 1}` is a `B`-comodule: `ρ(M^N) ⊆ M^N ⊗ B`.
+Prove: `(−)^N : Comod(A) → Comod(B)` is right adjoint to inflation (corestriction along `B ⊆ A`),
+which is exact, so `(−)^N` preserves injectives; `((−)^N)^{G/N} = (−)^G`; and the `B`-comodule
+structure on `R^q((−)^N)(M)` has underlying vector space `H^q(N, M)` (2.2), with
+`G/N` acting through the conjugation action of `G` on the Hochschild complex of `N`. Prove that `N`
+acts trivially on `H^q(N, M)`, so this is an action of `G/N`. *Needs:* 2.1, 2.2.
+
+### 2.5 The Hochschild–Serre spectral sequence
+
+Apply SpectralSequencesAndConvergencePartII 3.2 to `F = (−)^N` and `G = (−)^{G/N}` (3.1's condition
+holds because `F` has the exact left adjoint of 2.4):
+
+    E₂^{p,q} = Hᵖ(G/N, H^q(N, M)) ⇒ H^{p+q}(G, M),
+
+natural in `M`, strongly convergent, first quadrant (Jantzen I.6.6; Hochschild 1961 for the
+algebraic-group case). From SpectralSequencesAndConvergencePartII 3.3 obtain the five-term
+sequence
+
+    0 → H¹(G/N, M^N) → H¹(G, M) → H¹(N, M)^{G/N} → H²(G/N, M^N) → H²(G, M)
+
+and the extended sequence when `H^q(N, M) = 0` for `0 < q < m`. Identify the edge maps with
+inflation and restriction of 1.2. Consequences:
+
+- if `G/N` is linearly reductive, `Hⁿ(G, M) ≅ Hⁿ(N, M)^{G/N}` by restriction; consume Tau Ceti's
+  vanishing `TauCeti.Coalgebra.IsLinearlyReductive.isZero_cohomology_succ` (ReductiveGroups 6A).
+- if `N` is linearly reductive, `Hⁿ(G, M) ≅ Hⁿ(G/N, M^N)` by inflation.
+- for a semidirect product `G = N ⋊ Q` (`O(G) = O(N) ⊗ O(Q)` as algebras, Tau Ceti
+  `CommHopfAlgCat/SemidirectProduct`), `G/N = Q` and restriction to `Q` splits inflation.
+
+The construction from the abstract group case, CohomologyOfGroups 6.2, is a different instance
+(discrete groups, explicit filtration); the two are not compared here.
+
+**Checks.**
+
+- For `G = 𝔾_m × 𝔾_a` and `N = 𝔾_a` in characteristic zero, `H¹(G, k) = H¹(𝔾_a, k)^{𝔾_m} = kx`,
+  since `𝔾_m` acts trivially. For `G = 𝔾_m ⋉ 𝔾_a` with `𝔾_m` acting on `𝔾_a` by a nontrivial
+  character, `H¹(G, k) = 0`: `𝔾_m` acts on `kx` by that character.
+- In characteristic `p`, for the Frobenius extension `1 → α_p → 𝔾_a → 𝔾_a → 1` (`O(G) = k[x]`,
+  `B = k[y]` with `y ↦ x^p`), the start of the five-term sequence is
+  `0 → span{y^{p^i}} → span{x^{p^i}} → kx`: inflation sends `y^{p^i}` to `x^{p^{i+1}}`, so it is
+  injective but misses `x`, and restriction to `α_p` (`O(α_p) = k[x]/(x^p)`) sends `x` to the
+  generator of `H¹(α_p, k) = kx` and kills `x^{p^i}` for `i ≥ 1`, so it is surjective and the
+  transgression to `H²` vanishes on it.
+
+*Needs:* 2.1–2.4, 1.2; SpectralSequencesAndConvergencePartII 3.1–3.3; ReductiveGroups 6A and Tau
+Ceti's linearly reductive vanishing.
+
+### Examples
+
+The Borel subgroup `B = T ⋉ U` of `SL₂` in characteristic zero: `H^*(U, k) = k ⊕ kx` (Layer 3),
+`T` acts on `kx` by a root, so `Hⁿ(B, k) = 0` for `n > 0` by 2.5.
+
+### Dependencies
+
+Layer 1; ReductiveGroups Layers 1.1, 3 and 6A; SpectralSequencesAndConvergencePartII Layer 3; Tau
+Ceti Hopf-ideal, coinvariant, faithful-flatness, induction and semidirect-product files.
+
+## Layer 3: Lie algebra cohomology and Hochschild's comparison in characteristic zero
+
+### 3.1 Supplements to Chevalley–Eilenberg cohomology
+
+On Tau Ceti's Chevalley–Eilenberg complex (ArithmeticLocallySymmetricSpaces ALS.F.5), for a Lie
+algebra `𝔤` over a field:
+
+- *Long exact sequence.* A short exact sequence of `𝔤`-modules gives a short exact sequence of
+  Chevalley–Eilenberg complexes (the cochain functor `Hom(Λⁿ𝔤, −)` is exact over a field) and so
+  a long exact sequence, with connecting maps described on cocycles, natural in the sequence;
+  follow the layout of Tau Ceti's comodule version (`TauCeti.Comodule.Cohomology.δ`).
+- *Colimits.* For finite-dimensional `𝔤`, `Hⁿ(𝔤, −)` commutes with filtered colimits of modules.
+- *Relative complex of a semidirect product.* If `𝔤 = 𝔯 ⋉ 𝔫` with `𝔫` an ideal, restriction to
+  `𝔫` identifies `C^•(𝔤, 𝔯; M)` with the `𝔯`-invariant subcomplex `C^•(𝔫, M)^𝔯`.
+- *Hochschild–Serre reduction.* If moreover `𝔯` is finite-dimensional semisimple, `𝔫` is a
+  weight-graded or finite-dimensional `𝔯`-module whose graded pieces are finite-dimensional, `M`
+  is a locally finite `𝔯`-module, and cochains are taken in the graded (restricted) sense of 4.2
+  when `𝔫` is infinite-dimensional, then `Hⁿ(𝔤, 𝔯; M) ≅ Hⁿ(𝔫, M)^𝔯`, because `𝔯`-invariants are
+  exact on locally finite `𝔯`-modules (Weyl's theorem, Tau Ceti `TauCeti.exists_isCompl_of_isKilling`),
+  so `𝔯`-invariants commute with taking cohomology of `C^•(𝔫, M)`. With the same hypotheses on
+  `𝔯` and `𝔫` and trivial coefficients, prove the Hochschild–Serre product theorem
+  `Hⁿ(𝔤, k) ≅ ⊕_{p+q=n} Hᵖ(𝔯, k) ⊗ H^q(𝔤, 𝔯; k)` (Hochschild and Serre 1953,
+  Part II), the map being induced by restriction to `𝔯`, the projection `𝔤 → 𝔤/𝔯` and the product
+  of cochains.
+
+*Needs:* ALS.F.5 and Tau Ceti `TauCeti.LieModule.Cohomology.cochainComplex`, `relativeCochains`,
+`relativeCohomology`, `cochainMap`; Tau Ceti complete reducibility.
+
+**Checks.**
+
+- For the one-dimensional abelian `𝔤 = k`, `H⁰ = H¹ = k`, `H^{≥2} = 0` (ALS.F.5's Check).
+- `H^*(𝔰𝔩₂, k) = k ⊕ k[−3]`, the degree-three class being the Cartan form
+  `κ([x, y], z)`; the product theorem with `𝔯 = 𝔤` reads `H^*(𝔤, 𝔤; k) = k`.
+- For the Borel `𝔟 = kh ⋉ ke ⊆ 𝔰𝔩₂` and `𝔯 = kh`: `H^*(𝔟, kh; k) = (Λ^*(ke)^*)^h = k`, since `h`
+  acts on `e^*` by `−2`; the product theorem gives `H^*(𝔟, k) = Λ^*(kh^*)`, so `H¹(𝔟, k) = k` and
+  `H²(𝔟, k) = 0`, as the direct computation `d(e^*)(h, e) = −e^*([h, e]) = −2` confirms.
+
+### 3.2 Differentiation and the comparison map
+
+For an affine group `G` over a field of characteristic zero with Lie algebra `𝔤`, a rational
+`G`-module is a `𝔤`-module by `TauCeti.Comodule.differential`, functorially and exactly, and
+`M^G ⊆ M^𝔤` (Tau Ceti `differential_eq_zero_of_coact_eq_tmul_one`). Prove `M^G = M^𝔤` for `G`
+connected and `M` arbitrary, by FormalConnectionsOpers F4.3 on finite-dimensional subcomodules.
+
+Construct the comparison `Φ : Hⁿ(G, M) → Hⁿ(𝔤, M)` as the unique morphism of δ-functors on
+`Comod(O(G))` extending `M^G ⊆ M^𝔤` (rational cohomology is universal, being effaceable by the
+injective comodules of ReductiveGroups Layer 1.1; `Hⁿ(𝔤, −)` restricted along differentiation is
+a δ-functor by 3.1). In degree one, `Φ` sends the class of a cocycle `c ∈ M ⊗ O(G)` to the class of
+`x ↦ (id ⊗ x)(c)`. Prove naturality in `G` (pullback of 1.2 against the differential of `φ`) and in
+`M`. For a Lie subalgebra `𝔩 = Lie L` of a closed subgroup `L`, `Φ` factors on `L`-invariant
+classes through relative cohomology, as made precise in 3.4.
+
+*Needs:* 3.1, 1.2; ReductiveGroups Layers 1.1 and 2; FormalConnectionsOpers F4.3; Tau Ceti
+`TauCeti.Comodule.differential`.
+
+**Checks.**
+
+- For `𝔾_a` with `O = k[x]` and tangent generator `∂` (`∂(x) = 1`), `Φ` sends the class of the
+  one-cocycle `1 ⊗ x` to the linear form `∂ ↦ 1` on `Lie 𝔾_a`.
+- For `𝔾_m`, `Φ` on `H¹(𝔾_m, k) = 0 → H¹(Lie 𝔾_m, k) = k` is not surjective: `Φ` is not an
+  isomorphism for reductive groups, which is why 3.4 uses relative cohomology.
+
+### 3.3 Unipotent groups
+
+For a smooth unipotent group `U` of finite type over a field of characteristic zero and every
+rational `U`-module `M`, prove that `Φ : Hⁿ(U, M) → Hⁿ(Lie U, M)` is an isomorphism (Hochschild
+1961). Route:
+
+1. *The Poincaré lemma for `U`.* `exp : Lie U → U` is an isomorphism of varieties (ReductiveGroups
+   Layer 5P), so `O(U) ≅ Sym((Lie U)^*)`. The left-invariant vector fields trivialize the tangent
+   bundle and identify the Chevalley–Eilenberg complex `C^•(Lie U, O(U))` (with `𝔤` acting on
+   `O(U)` by the differentiated regular representation) with the algebraic de Rham complex of the
+   polynomial ring, which is a resolution of `k` in characteristic zero (RationalHomotopyModels
+   4.2, through the isomorphism of `A_PL(Δⁿ)` with the de Rham complex of `k[t₁, …, tₙ]`). Hence
+   `H^{>0}(Lie U, V ⊗ O(U)) = 0` for every vector space `V`, and `H⁰ = V`.
+2. *Universality.* Every rational `U`-module embeds in some `V ⊗ O(U)`, so `Hⁿ(Lie U, −)` is
+   effaceable on `Comod(O(U))` and is a universal δ-functor; `Φ` is a morphism of universal
+   δ-functors which is an isomorphism in degree zero (`M^U = M^{Lie U}`, 3.2), hence an
+   isomorphism.
+
+Prove also that a smooth unipotent `U` with `Lie U` abelian of dimension `d` has
+`H^*(U, k) ≅ Λ^*(k^d)`.
+
+*Needs:* 3.1, 3.2; ReductiveGroups Layer 5P (`exp`, `log`) and Layer 5; RationalHomotopyModels
+4.2; Tau Ceti `TauCeti.SmoothUnipotentCommHopfAlgCat`.
+
+**Checks.**
+
+- `𝔾_a`: `H⁰ = H¹ = k`, `H^{≥2} = 0`. In characteristic `p` this fails (`H²(𝔾_a, 𝔽_p) ≠ 0`,
+  Jantzen I.4.27), so the hypothesis is used, in step 1 (`H¹` of the de Rham complex of `𝔽_p[t]`
+  contains `t^{p−1}dt`).
+- For the Heisenberg group `U₃` of upper unitriangular `3 × 3` matrices, `H¹(U₃, k) = k²` (the
+  two off-diagonal coordinates `x₁₂, x₂₃` are the primitive elements) and `H²(U₃, k) = k²`,
+  matching the Heisenberg Lie algebra.
+
+### 3.4 Connected groups: Hochschild's theorem
+
+Let `G` be a smooth connected affine group of finite type over a field of characteristic zero,
+`U = R_u(G)`, and `L` a Levi complement (ReductiveGroups 6A, `G = U ⋊ L`), with Lie algebras
+`𝔤 = 𝔲 ⋊ 𝔩`. For every rational `G`-module `M` prove
+
+    Hⁿ(G, M) ≅ Hⁿ(U, M)^L ≅ Hⁿ(𝔲, M)^𝔩 ≅ Hⁿ(𝔤, 𝔩; M),
+
+by 2.5 (`G/U ≅ L` linearly reductive), 3.3 (`L`-equivariantly), 3.2 (`L` connected) and 3.1 (`𝔩`
+reductive, acting semisimply on `𝔲` and locally finitely on `M`). Prove that the composite with
+`Hⁿ(𝔤, 𝔩; M) → Hⁿ(𝔤, M)` is `Φ`, so the isomorphism depends on `L` only through this
+factorization (Hochschild 1961).
+
+*Needs:* 2.5, 3.1–3.3; ReductiveGroups 6A (Levi decomposition) and Layer 3 (quotients); Tau
+Ceti linearly reductive vanishing.
+
+**Checks.**
+
+- `G` reductive (`U = 1`, `L = G`): `Hⁿ(G, M) = Hⁿ(𝔤, 𝔤; M) = 0` for `n > 0`, agreeing with Tau
+  Ceti's `TauCeti.reductiveCommHopfAlgProperty.isZero_cohomology_succ`.
+- `G = B ⊆ SL₂`: `Hⁿ(B, k) = Hⁿ(𝔟, 𝔥; k) = (Λⁿ(ke)^*)^𝔥 = 0` for `n > 0`, since `h` acts on
+  `e^*` by `−2 ≠ 0`.
+- Connectedness is needed for `Hⁿ(U, M)^L = Hⁿ(𝔲, M)^𝔩`: for `G = μ₂ ⋉ 𝔾_a` (sign action) over
+  `ℚ`, `H¹(G, k) = (kx)^{μ₂} = 0`, while `H¹(𝔲, k)^𝔩 = kx` with `𝔩 = 0`.
+
+### Examples
+
+Over `ℚ`, `H^*(𝔾_a ⋊ 𝔾_m, k_χ)` for the weight-`m` character `χ`: `H⁰ = 0` unless `m = 0`;
+`H¹(𝔾_a ⋊ 𝔾_m, k_χ) = (kx ⊗ k_χ)^{𝔾_m}` is `k` for exactly one `m ≠ 0` (the weight opposite to
+that of `x`) and `0` otherwise.
+
+### Dependencies
+
+Layers 1–2; ArithmeticLocallySymmetricSpaces ALS.F.5; ReductiveGroups Layers 1.1, 2, 5, 5P, 6A;
+FormalConnectionsOpers F4.3; RationalHomotopyModels 4.2.
+
+## Layer 4: current algebras
+
+Throughout, `𝔤` is a finite-dimensional Lie algebra over a field `k` of characteristic zero.
+
+### 4.1 Currents, truncations and gradings
+
+Define `𝔤[t]`, `t𝔤[t]`, `𝔤[t]/t^N` and `𝔤⟦t⟧` as in Convention 4, the Lie algebra maps between
+them (inclusion of constants, evaluation at `0`, truncation `𝔤[t]/t^{N+1} → 𝔤[t]/t^N`,
+`𝔤[t] → 𝔤⟦t⟧`), and the weight grading (Convention 5) as the eigenspace decomposition of the
+derivation `t∂_t`. Prove: `𝔤[t] = 𝔤 ⋉ t𝔤[t]` and `𝔤[t]/t^N = 𝔤 ⋉ (t𝔤[t]/t^N)`; each weight space
+of `Λⁿ(t𝔤[t])` is finite-dimensional; `𝔤⟦t⟧ = lim_N 𝔤[t]/t^N` with the `t`-adic topology, and for
+perfect `𝔤`, `[t𝔤[t], t𝔤[t]] = t²𝔤[t]` (Tau Ceti `TauCeti.CurrentAlgebra`'s perfectness lemma
+for Laurent currents, restricted). For finite-dimensional `𝔤` this `𝔤⟦t⟧` agrees, as a
+topological Lie algebra, with the positive part of AffineLieAlgebras A1.1's completed currents.
+*Needs:* Mathlib `LieAlgebra.ExtendScalars`, `Polynomial`, `PowerSeries`; Tau Ceti
+`Algebra/Lie/Current/Basic`; AffineLieAlgebras A1.1.
+
+### 4.2 Graded, continuous and truncated cochains
+
+For a module `M` with a compatible weight grading (bounded below, finite-dimensional pieces):
+
+- the *graded* Chevalley–Eilenberg complex `C^•_gr(𝔤[t], 𝔤; M) = ⊕_w C^•(𝔤[t], 𝔤; M)_w`; its
+  cohomology is `⊕_w Hⁿ(𝔤[t], 𝔤; M)_w`, while the full complex has cohomology `∏_w Hⁿ(…)_w`
+  (cohomology commutes with the product of the weight subcomplexes);
+- *continuous* cochains on `𝔤⟦t⟧` with discrete coefficients: a cochain is continuous for the
+  `t`-adic topology exactly when it factors through `(𝔤[t]/t^N)^n` for some `N`; prove this, and
+  that these are Tau Ceti's continuous cochains (`TauCeti.LieModule.Cohomology.continuousCochain`)
+  for the `t`-adic topology. Define `Hⁿ_cont(𝔤⟦t⟧, 𝔤; M)` by the relative continuous complex.
+- `Hⁿ_cont(𝔤⟦t⟧, 𝔤; M) ≅ colim_N Hⁿ(𝔤[t]/t^N, 𝔤; M) ≅ Hⁿ_gr(𝔤[t], 𝔤; M)` for `M` pulled back from
+  some `𝔤[t]/t^{N₀}`, by exactness of filtered colimits and restriction along `𝔤[t] → 𝔤⟦t⟧`.
+
+With trivial coefficients the continuous `H²` agrees with AffineLieAlgebras A1.2 restricted to
+`𝔤⟦t⟧`. *Needs:* 4.1, 3.1; Tau Ceti continuous cochains; AffineLieAlgebras A1.2.
+
+**Checks.**
+
+- For `𝔤 = k` (abelian), `H¹_cont(k⟦t⟧, k) = ⊕_{m ≥ 0} k·(t^m)^*`, while `H¹(k[t], k)` with all
+  cochains is `∏_{m ≥ 0} k`: the two models differ, and only the first matches groups (5.4,
+  Checks).
+- The one-cochain `Σ_{m ≥ 0} (t^m)^*` on `k[t]` (the sum of all coefficients) is a cocycle of the
+  full complex for `𝔤 = k` that lies in no truncation: it is not in the graded complex and does
+  not extend to a continuous cochain on `k⟦t⟧`.
+
+### 4.3 Hochschild–Serre for currents and low weights
+
+From 3.1 with `𝔯 = 𝔤` semisimple: `Hⁿ_gr(𝔤[t], 𝔤; M) ≅ Hⁿ_gr(t𝔤[t], M)^𝔤` and
+`Hⁿ(𝔤[t]/t^N, 𝔤; M) ≅ Hⁿ(t𝔤[t]/t^N, M)^𝔤`, for locally finite `M` on which `t𝔤[t]` acts through
+a quotient. Compute directly, for semisimple `𝔤` and trivial coefficients:
+
+- `H¹(t𝔤[t], k)` is `𝔤^*` in weight `1` and `0` in other weights (by perfectness, 4.1);
+- `H²(t𝔤[t], k)_w = 0` for `w ≤ 1`, and `H²(t𝔤[t], k)_2 = K^*` with `K = ker([−,−] : Λ²𝔤 → 𝔤)`
+  (weight-two cochains are `(t²𝔤)^*` in degree one and `Λ²(t𝔤)^*` in degree two, and no
+  degree-three cochain has weight two);
+- for coefficients `M` with trivial `t𝔤[t]`-action (pulled back along evaluation at `0`):
+  `H¹(𝔤[t], 𝔤; M) = Hom_𝔤(𝔤, M)` in weight `1`, and `H²(𝔤[t], 𝔤; M)_2 = Hom_𝔤(K, M)`,
+  `H²(𝔤[t], 𝔤; M)_{≤1} = 0`.
+
+**Checks.**
+
+- `𝔤 = 𝔰𝔩₂`: `[−,−] : Λ²𝔰𝔩₂ → 𝔰𝔩₂` is an isomorphism, so `K = 0` and `H²(t𝔰𝔩₂[t], k)_2 = 0`.
+  In weight `3` the cochains have dimensions `3` (degree one), `9` (degree two) and `1` (degree
+  three); with `H¹_3 = 0` and `H³_3 = 0` (4.4), the Euler characteristic gives
+  `dim H²_3 = 9 − 3 − 1 = 5 = dim L(4)`.
+- `𝔤 = 𝔰𝔩₃`: `Λ²𝔰𝔩₃ = 𝔰𝔩₃ ⊕ V ⊕ V^*` with `dim V = 10`, so `dim H²(t𝔰𝔩₃[t], k)_2 = 20`.
+- For `M = 𝔤` simple, `H¹(𝔤[t], 𝔤; 𝔤)_1 = End_𝔤(𝔤) = k`.
+
+*Needs:* 3.1, 4.1, 4.2.
+
+### 4.4 The Garland–Lepowsky theorem
+
+Let `𝔤` be split simple over `k` with a pinning, and `W^aff_0` as in Convention 8. Prove the
+isomorphism of graded `𝔤`-modules
+
+    Hⁿ(t𝔤[t], k) ≅ ⊕_{w ∈ W^aff_0, ℓ(w) = n} L(w·0)^*,
+
+the summand of `w` having the weight `−⟨w·0, d⟩` of Convention 8 and `𝔤`-highest weight the finite
+part of `w·0` (Garland and Lepowsky 1976; Kumar 2002, §3.2, for the homology of nilradicals of
+parabolic subalgebras of Kac–Moody algebras, dualized here). Route,
+following Kumar: work in the untwisted affine algebra `ĝ = 𝔤[t, t⁻¹] ⊕ kK ⊕ kd` (KacMoody 1.5) with
+its parabolic `𝔭 = 𝔤[t] ⊕ kK ⊕ kd` and nilradical `t𝔤[t]`; apply Kostant's Laplacian argument with
+the generalized Casimir operator `Ω` of KacMoody 3.2 on the weight-graded complex
+`Λ(t𝔤[t])^*`, whose harmonic part in each weight is finite-dimensional, and identify the
+`𝔥`-weights of harmonic cochains with the `w·0` by the inversion-set description of KacMoody 2.2.
+Over a non-closed `k`, reduce to the split case by base change weightwise (ALS.F.5's base-change
+isomorphism, on finite-dimensional weight pieces).
+
+Corollaries, for every finite-dimensional semisimple `𝔤` over a field of characteristic zero:
+
+- `Hⁿ(t𝔤[t], k)^𝔤 = 0` for `n > 0`: a summand with zero finite part would have `w·0 = −mδ`,
+  `m > 0`, and then `|w·0 + ρ̂|² − |ρ̂|² = −2m h^∨ ≠ 0`, contradicting the Casimir eigenvalue `0`
+  of `L(w·0)`. This direct route needs only the Casimir step, not the full identification.
+- `H^*(𝔤[t], 𝔤; k) = k`, `H^*_cont(𝔤⟦t⟧, 𝔤; k) = k` (4.2, 4.3), and restriction to constants is an
+  isomorphism `H^*(𝔤[t], k) ≅ H^*(𝔤, k)` (3.1's product theorem); also in the graded and continuous
+  models.
+- for `𝔤 = 𝔰𝔩₂`: `Hⁿ(t𝔰𝔩₂[t], k) ≅ L(2n)^*`, in weight `n(n+1)/2`. Here `W^aff_0` has one element
+  of each length, `s₀`, `s₀s₁`, `s₀s₁s₀`, … (no reduced word begins with `s₁`); for `n = 2`,
+  `s₀s₁·0 = 2α − 3δ`.
+
+**Checks.**
+
+- `n = 1`: `W^aff_0 ∋ s₀` and `s₀·0 = −α₀ = α − δ`, giving `L(2)^* = 𝔤^*` in weight one,
+  matching 4.3.
+- `n = 2`, `𝔤 = 𝔰𝔩₂`: `L(4)^*` in weight `3`, matching 4.3's Euler characteristic count.
+- Semisimplicity is needed: for `𝔤 = k`, `H¹(tk[t], k)` is nonzero in every weight `m ≥ 1`, and
+  `H^*(k[t], k; k)` is an exterior algebra on infinitely many generators.
+
+*Needs:* 4.1–4.3, 3.1; KacMoody Layers 0–3 (affine realization 1.5, invariant form 1.3, Weyl group
+and minimal coset representatives 2.1–2.3, Casimir 3.2); ALS.F.5 base change.
+
+### Examples
+
+For `𝔤 = 𝔰𝔩₂`, the first three groups are `L(2)^*` (weight 1), `L(4)^*` (weight 3) and `L(6)^*`
+(weight 6); their `𝔤`-invariants vanish, so `H^*(𝔰𝔩₂[t], 𝔰𝔩₂; k) = k` and
+`H^*(𝔰𝔩₂[t], k) = k ⊕ k[−3]`.
+
+### Dependencies
+
+Layer 3; Mathlib Lie algebras and scalar extension; Tau Ceti currents and continuous cochains;
+AffineLieAlgebras A1.1–A1.2; KacMoody Layers 0–3; ALS.F.5.
+
+## Layer 5: jet groups and arc groups in characteristic zero
+
+Throughout, `k` has characteristic zero and `G` is a smooth connected affine group of finite type
+with Lie algebra `𝔤`.
+
+### 5.1 Jet groups and the positive loop group
+
+Consume Tau Ceti's jet groups `J_N G` (`TauCeti.HopfAlgebra.jetHopfAlgebra k O(G) N`, points
+`G(R[t]/t^N)` by `jetPointsMulEquiv`), truncations `jetTruncation`, and the positive loop group
+`L⁺G = G(k⟦t⟧)` with coordinate Hopf algebra `positiveLoopHopfAlgebra k O(G)`, the directed
+colimit of the jet Hopf algebras (`positiveLoopPointsMulEquiv`, `positiveLoopJetLimitMulEquiv`).
+From FormalConnectionsOpers F3.1 consume the congruence subgroups `K_N`, their normality, and the
+BCH isomorphisms `exp_N`. Prove:
+
+- `Lie(J_N G) ≅ 𝔤[t]/t^N` as Lie algebras, naturally in `G`, and compatibly with truncation; more
+  generally `Lie(Res_{B/k} G_B) ≅ B ⊗ 𝔤` for a finite free `k`-algebra `B`, computed on
+  dual-number points through `WeilRestriction.pointsMulEquiv`.
+- constant loops split evaluation at `0` (`constantPositiveLoop`, `positiveLoopEvalZero`), so
+  `J_N G = G ⋉ (K₁/K_N)` and `L⁺G = G ⋉ K₁` as group schemes; `K₁/K_N` is smooth connected
+  unipotent with Lie algebra `t𝔤[t]/t^N`, and `K₁` is pro-unipotent (1.4).
+- if `L` is a Levi complement of `G` with unipotent radical `U`, then constant `L` is a Levi
+  complement of `J_N G`, whose unipotent radical is the preimage `U ⋉ (K₁/K_N)` of `U` under
+  evaluation at `0`.
+- loop rotation `t ↦ λt` is an action of `𝔾_m` on `J_N G` and `L⁺G` by group automorphisms, and
+  its differential is the weight grading of Convention 5.
+
+*Needs:* Tau Ceti `LoopGroup/Jet`, `LoopGroup/Basic`, `WeilRestriction`; FormalConnectionsOpers
+F3.1; ReductiveGroups 6A; 1.4.
+
+### 5.2 Cohomology of jet groups
+
+For every rational `J_N G`-module `M`, prove
+
+    Hⁿ(J_N G, M) ≅ Hⁿ(𝔤[t]/t^N, 𝔩; M),
+
+with `𝔩 = Lie L` for a Levi complement `L` of `G` (3.4 with 5.1); for `G` reductive, `𝔩 = 𝔤`.
+For `M` pulled back from `G` along evaluation at `0` and `G` reductive, combine with 2.5:
+`Hⁿ(J_N G, M) ≅ (Hⁿ(K₁/K_N, k) ⊗ M)^G`.
+
+**Checks.**
+
+- `N = 1`: `J₁G = G` and the statement is 3.4.
+- `N = 2`, `G` reductive: `𝔤[t]/t² = 𝔤 ⋉ t𝔤` with `t𝔤` abelian, so `H^*(J₂G, k) = (Λ^*𝔤^*)^𝔤`,
+  which for `G = SL₂` is `k ⊕ k[−3]`, the degree-three class `ω(tx, ty, tz) = κ([x, y], z)` of
+  weight `3`.
+
+### 5.3 Cohomology of the arc group
+
+For a rational `J_{N₀}G`-module `M`, viewed as an `L⁺G`-module,
+
+    Hⁿ(L⁺G, M) ≅ colim_N Hⁿ(J_N G, M) ≅ Hⁿ_cont(𝔤⟦t⟧, 𝔩; M) ≅ Hⁿ_gr(𝔤[t], 𝔩; M)
+
+by 1.3, 5.2 and 4.2, compatibly with the maps from `J_N G` and with loop rotation weights. Every
+rational `L⁺G`-module is a filtered union of such `M` (1.1), and 1.3 extends the statement.
+
+**Checks.**
+
+- *The vanishing is a limit phenomenon.* The class `ω` of 5.2's Check in `H³(J₂SL₂, k)` pulls back
+  to zero in `H³(J₃SL₂, k)`: the relative 2-cochain `c(tx, t²y) = κ(x, y)` (extended by
+  alternation and by zero) has `dc = 3ω` on `(t𝔤)³`, as
+  `dc(tx, ty, tz) = κ(z, [x, y]) − κ(y, [x, z]) + κ(x, [y, z]) = 3κ([x, y], z)`. In `J₂` no
+  weight-three 2-cochain exists, so `ω ≠ 0` there.
+- For `G = 𝔾_m`, `L⁺𝔾_m = 𝔾_m × K₁` with `K₁(R) = 1 + tR⟦t⟧`, and
+  `H¹(L⁺𝔾_m, k) = H¹_cont(tk⟦t⟧, k) = ⊕_{m ≥ 1} k`: infinitely many independent additive
+  characters, the coefficients of `log`. The connected-semisimple hypothesis of 5.4 is needed.
+
+### 5.4 The arc-group theorem
+
+For `G` connected semisimple over a field of characteristic zero, prove `Hⁿ(L⁺G, k) = 0` for
+`n > 0`, that is `H^*(G(k⟦t⟧), k) = k`, by 5.3 and 4.4. In particular
+`H^*(SL₂(k⟦t⟧), k) = k = H^*(PGL₂(k⟦t⟧), k)`, with `O(SL₂)` and `O(PGL₂)` Tau Ceti's
+`TauCeti.SpecialLinear.coordinateHopfAlgebra k 2` and
+`TauCeti.ProjectiveGeneralLinear.coordinateHopfAlgebra k 2`. Prove also that the central isogeny
+`SL₂ → PGL₂` induces an isomorphism on `K₁` (both have Lie algebra `t𝔰𝔩₂⟦t⟧` and are
+pro-unipotent; use `exp_N` of FormalConnectionsOpers F3.1), so the two computations agree through
+`H^*(K₁, k)^{𝔰𝔩₂}`.
+
+*Kernels of quotients of the arc group.* Let `K ⊆ K₁` be a closed subgroup scheme normal in
+`L⁺G` and `Q = L⁺G/K` the quotient of 2.1. Prove: `K` is pro-unipotent (unipotence passes to
+closed subgroups); the five-term sequence of 2.5 together with `H¹(L⁺G, k) = H²(L⁺G, k) = 0`
+gives `H¹(K, k)^Q ≅ H²(Q, k)` through the transgression; hence if `Q` acts trivially on
+`H¹(K, k)` and `H²(Q, k) = 0`, then `H¹(K, k) = 0` and `K = 1` by 1.4.
+
+*Needs:* 5.1–5.3, 4.4, 2.5, 1.4; Tau Ceti `SpecialLinear.coordinateHopfAlgebra`,
+`ProjectiveGeneralLinear.coordinateHopfAlgebra`.
+
+**Checks.**
+
+- `H¹(SL₂(k⟦t⟧), k) = 0` although `H¹(K₁, k) = 𝔰𝔩₂^*` in weight one: the invariants
+  `(𝔰𝔩₂^*)^{SL₂}` vanish.
+- For `G = SL₂` and `K = K₂` (so `Q = J₂SL₂`), `H²(J₂SL₂, k) = 0` and `J₂SL₂` acts on
+  `H¹(K₂, k) = (t²𝔰𝔩₂ ⊕ t³𝔰𝔩₂)^*` through the nontrivial adjoint action, so the criterion correctly does not
+  apply: `K₂ ≠ 1`.
+
+### 5.5 Low weights with coefficients
+
+For `G` connected semisimple and a rational `G`-module `M` pulled back along evaluation at `0`,
+with loop-rotation weights as in Convention 5, prove from 5.3 and 4.3:
+
+- `H¹(L⁺G, M)` is `Hom_G(𝔤, M)` in weight one and zero in other weights; for `𝔤` simple,
+  `H¹(L⁺G, 𝔤) = k` in weight one.
+- `H²(L⁺G, M)_w = 0` for `w ≤ 1`, and `H²(L⁺G, M)_2 = Hom_G(K, M)` with
+  `K = ker([−,−] : Λ²𝔤 → 𝔤)`.
+- for `G = SL₂` or `PGL₂`: `H²(L⁺G, M) = Hom_G(L(4), M)`, concentrated in weight three (4.4); so
+  `H²(L⁺G, 𝔰𝔩₂) = 0` and `H²(L⁺G, L(4)) = k`.
+
+
+**Checks.**
+
+- `H¹(L⁺SL₂, L(4)) = 0`: `Hom(𝔰𝔩₂, L(4)) = 0`.
+- Weight two of `H²(L⁺SL₂, M)` vanishes for every `M`, as `K = 0` for `𝔰𝔩₂`; for `SL₃` it does
+  not (4.3, Checks).
+
+*Needs:* 5.3, 4.3, 4.4.
+
+### Examples
+
+For `G = SL₂`: `H⁰(J₂G, k) = k`, `H³(J₂G, k) = k` (weight 3), and the colimit
+`H^*(L⁺SL₂, k) = k`; `H¹(L⁺SL₂, 𝔰𝔩₂) = k` in weight 1, `H²(L⁺SL₂, L(4)) = k` in weight 3.
+
+### Dependencies
+
+Layers 1–4; Tau Ceti loop-group and Weil-restriction files; FormalConnectionsOpers F3.1;
+ReductiveGroups 6A.
+
+## Scope and ownership
+
+This roadmap owns:
+
+- pullback of rational cohomology along Hopf algebra maps, the filtered-colimit theorem for
+  pro-algebraic groups and the additive-character criterion for pro-unipotent groups (Layer 1);
+- quotients by normal subgroups and the Takeuchi correspondence for commutative Hopf algebras of
+  arbitrary type over a field, injectivity of `O(G)` over a normal subgroup, Shapiro's lemma, the
+  invariants functor to the quotient and the Hochschild–Serre spectral sequence for affine group
+  schemes with its five-term sequence (Layer 2);
+- the long exact sequence, colimit and Hochschild–Serre statements for Chevalley–Eilenberg
+  cohomology used here, the comparison map from rational to Lie algebra cohomology, Hochschild's
+  theorems for unipotent and connected groups in characteristic zero (Layer 3);
+- truncated, graded and continuous cohomology of current algebras, low-weight computations and
+  the Garland–Lepowsky theorem with its corollaries (Layer 4);
+- Lie algebras of Weil restrictions and jet groups, the semidirect structure of jet groups, and
+  the cohomology of jet groups and arc groups (Layer 5).
+
+It leaves to their owners:
+
+- the construction of rational cohomology, its derived-functor comparison, enough injectives,
+  cofree acyclicity, the long exact sequence and algebraic induction: ReductiveGroups 1.1;
+- vanishing for linearly reductive groups and the Levi decomposition in characteristic zero:
+  ReductiveGroups 6A; quotients, faithful flatness and the Takeuchi correspondence in finite type:
+  ReductiveGroups Layer 3; unipotent groups and the exponential: ReductiveGroups 5 and 5P;
+- composite-functor spectral sequences: SpectralSequencesAndConvergencePartII Layer 3; the
+  Hochschild–Serre spectral sequence of abstract groups: CohomologyOfGroups 6.2;
+- the Chevalley–Eilenberg complex, its relative version for `(𝔤, K)` and its base change:
+  ArithmeticLocallySymmetricSpaces ALS.F.5; Whitehead's lemmas and the continuous `H²` of
+  `𝔤((t))`: AffineLieAlgebras A1;
+- formal loop groups, congruence subgroups and the BCH exponential: FormalConnectionsOpers F3.1;
+  group versus Lie algebra invariants: FormalConnectionsOpers F4.3;
+- Kac–Moody algebras, Weyl groups, minimal coset representatives and the Casimir operator:
+  KacMoody; Tannakian presentations of pro-algebraic groups: MotivesAndAlgebraicCycles 6.3; the
+  polynomial Poincaré lemma: RationalHomotopyModels 4.2.
+
+Not in scope: cohomology of group schemes over a general base ring beyond Layer 1's colimit and
+functoriality statements; positive-characteristic computations (Frobenius kernels, Kempf
+vanishing, `H^*(G_r, k)`); comparison with continuous or abstract group cohomology of `G(k)`;
+the truncated-current computations of Fishel–Grojnowski–Teleman (cited as a reference for the
+structure of `H^*(𝔤[t]/t^N)`, not a target).
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- `LieAlgebra.ExtendScalars` with `instLieAlgebra`, `instBaseLieAlgebra` and
+  `LieAlgebra.ExtendScalars.map` (`Mathlib/Algebra/Lie/BaseChange.lean`): current algebras and
+  the maps between them.
+- `TrivialLieModule` (`Mathlib/Algebra/Lie/Abelian.lean`); `LieAlgebra.SpecialLinear.sl`
+  (`Mathlib/Algebra/Lie/Classical.lean`); `LieAlgebra.IsSemisimple`; `killingForm`.
+- `LieModule.Cohomology.d₁₂`, `twoCocycle` (`Mathlib/Algebra/Lie/Cochain.lean`): low-degree
+  cochains, agreeing with Tau Ceti's complex in degrees `≤ 2`.
+- `Polynomial`, `PowerSeries`, `Ideal.Quotient`; filtered colimits in `ModuleCat` and their
+  exactness; `CategoryTheory.Functor.rightDerived`, `InjectiveResolution`.
+
+### From Tau Ceti (pinned revision)
+
+- `TauCeti.Comodule`, `TauCeti.ComoduleCat` and its `Abelian` instance
+  (`Algebra/Coalgebra/Comodule/Basic`, `Cat`, `Abelian`); `TauCeti.Comodule.fixedSubcomodule`,
+  `Hom.fixedMap` (`Fixed`); `Comodule.cofree`, `cofreeEquiv` (`Cofree`); `Comodule.induced`,
+  `inducedEquiv`, `inducedMap` (`Induced`); `Corestrict`; `iUnion_finiteSubcomodules_eq_univ`.
+- `TauCeti.Comodule.differential` (`Algebra/AlgebraicGroup/Representation/Differential`), with
+  `differential_eq_zero_of_coact_eq_tmul_one` and `Hom.map_differential`; the tangent Lie algebra
+  `Derivation k H (TauCeti.Bialgebra.CounitAlgebra k H k)` with
+  `Derivation.instLieAlgebraCounitAlgebra` (`Tangent/Lie/Basic`).
+- `TauCeti.reductiveCommHopfAlgProperty`, `TauCeti.FiniteTypeCommHopfAlgCat`,
+  `TauCeti.smoothUnipotentCommHopfAlgProperty`, `TauCeti.SmoothUnipotentCommHopfAlgCat`.
+- `CommHopfAlgCat.exists_finiteType_injective_range_contains`
+  (`Algebra/AlgebraicGroup/CommHopfAlgCat/FiniteType`).
+- `TauCeti.SpecialLinear.coordinateHopfAlgebra`,
+  `TauCeti.ProjectiveGeneralLinear.coordinateHopfAlgebra`.
+- `TauCeti.Algebra.WeilRestriction` with `instHopfAlgebra`, `pointsMulEquiv`, `mapBialgHom`
+  (`Algebra/HopfAlgebra/WeilRestriction`).
+- `TauCeti.exists_isCompl_of_isKilling`; Whitehead's lemmas
+  `LieModule.Cohomology.exists_d₁₂_eq`, `LieDerivation.IsKilling.exists_eq_inner`
+  (`Algebra/Lie/Whitehead`); `TauCeti.CurrentAlgebra` (`Algebra/Lie/Current/Basic`).
+
+### From Tau Ceti `main` (past the pinned revision)
+
+- `TauCeti.Comodule.Cohomology.cochainComplex`, `cohomology`, `cohomologyZeroIso`,
+  `cochainsMap`, `cochainComplexFunctor`, `cohomologyFunctor`, `δ`, `δ_zero_apply`
+  (`Algebra/Coalgebra/Comodule/Cohomology/Basic`, `LongExactSequence`); `signedContractLast`,
+  `homotopyEquivFixed`, `TauCeti.Coalgebra.IsLinearlyReductive.isZero_cohomology_succ`
+  (`Cohomology/Averaging`); `TauCeti.reductiveCommHopfAlgProperty.isZero_cohomology_succ`
+  (`Algebra/AlgebraicGroup/Reductive/Cohomology`); `TauCeti.Comodule.exactAt_hochschildComplex_cofree`,
+  `hochschildComplexCofreeHomotopyEquiv` (`Comodule/Hochschild/Cofree`).
+- `TauCeti.LieModule.Cohomology.d`, `cochainComplex`, `cohomology`, `cochainMap`,
+  `cohomologyMap` (`Algebra/Lie/Cohomology/ChevalleyEilenberg`, `Map`); `relativeCochains`,
+  `relativeCochainComplex`, `relativeCohomology`, `relativeCohomologyZeroEquiv`
+  (`Relative/Basic`); `cochainComplexBaseChangeIso` (`BaseChange`); `continuousCochain`,
+  `continuousCochainComplex` (`Continuous/Cochain`, `Continuous/Complex`).
+- `TauCeti.HopfAlgebra.jetHopfAlgebra`, `jetPointsMulEquiv`, `jetTruncation`, `jetProjection`,
+  `positiveLoopHopfAlgebra`, `positiveLoopPointsMulEquiv`, `positiveLoopJetLimitMulEquiv`,
+  `positiveLoopEvalZero`, `constantPositiveLoop`, `ker_positiveLoopEvalZero`
+  (`Algebra/AlgebraicGroup/LoopGroup/Jet`); `DirectLimit.instHopfAlgebra`
+  (`Algebra/HopfAlgebra/DirectLimit`).
+- `TauCeti.CommHopfAlgCat.faithfullyFlat_of_forall_finiteType`,
+  `faithfullyFlat_of_injective_of_charZero` (`Algebra/AlgebraicGroup/CommHopfAlgCat/Injective`).
+
+### From ReductiveGroups
+
+Layer 1.1 (the Hochschild complex, its derived-functor comparison, enough injectives for flat
+coordinate Hopf algebras, cofree acyclicity, long exact sequence, induction and reciprocity);
+Layer 2 (Lie algebra and adjoint representation); Layer 3 (Hopf ideals, normality, quotients,
+faithful flatness and the Takeuchi correspondence in finite type, monomorphisms); Layers 5 and 5P
+(unipotent groups, polynomial exponential and logarithm); Layer 6A (linearly reductive vanishing
+through averaging, Levi complements in characteristic zero).
+
+### From SpectralSequencesAndConvergencePartII
+
+Layer 3: §3.1 (composition of derived functors, the injective-preservation criterion), §3.2 (the
+composite-functor spectral sequence of an object), §3.3 (five-term and extended sequences,
+naturality in the functors).
+
+### From ArithmeticLocallySymmetricSpaces
+
+§ALS.F.5: the Chevalley–Eilenberg complex over a field of characteristic zero, agreeing with
+Mathlib in degrees `≤ 2`, its relative version and extension of scalars.
+
+### From AffineLieAlgebras
+
+§A1.1 (completed currents and their topology), §A1.2 (continuous cochains with discrete trivial
+coefficients; the Whitehead lemmas). This roadmap supplies AffineLieAlgebras with the continuous
+cohomology of `𝔤⟦t⟧` in all degrees (4.2, 4.4).
+
+### From FormalConnectionsOpers
+
+§F3.1 (`L⁺G`, `K_N`, normality, `exp_N` and the finite-jet BCH equivalences); §F4.3 (group versus
+Lie algebra invariants for connected groups).
+
+### From KacMoody
+
+Layer 0 (realizations), §1.3 (invariant form), §1.5 (the untwisted affine algebra as loops plus a
+degree derivation), §§2.1–2.3 (Weyl group, inversion sets, minimal coset representatives), §3.2
+(generalized Casimir operator).
+
+### From MotivesAndAlgebraicCycles
+
+§6.3: affine group schemes as inverse limits of finite-type quotients with faithfully flat
+transition maps, coordinate algebra the union of finitely generated Hopf subalgebras.
+
+### From RationalHomotopyModels
+
+§4.2: the polynomial Poincaré lemma `H(A_PL(Δⁿ)) = K` in characteristic zero.
+
+## References
+
+- E. Cline, B. Parshall and L. Scott, *Induced modules and affine quotients*, Math. Ann. 230
+  (1977), 1–14.
+- B. Feigin, *On the cohomology of the Lie algebra of vector fields and of the current algebra*,
+  Selecta Math. Soviet. 7 (1988), 49–62.
+- J. Fishel, I. Grojnowski and C. Teleman, *The strong Macdonald conjecture and Hodge theory on
+  the loop Grassmannian*, Ann. of Math. 168 (2008), 175–220.
+- H. Garland and J. Lepowsky, *Lie algebra homology and the Macdonald–Kac formulas*, Invent. Math.
+  34 (1976), 37–76.
+- G. Hochschild, *Cohomology of algebraic linear groups*, Illinois J. Math. 5 (1961), 492–519.
+- G. Hochschild and J.-P. Serre, *Cohomology of Lie algebras*, Ann. of Math. 57 (1953), 591–603.
+- J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., AMS (2003), Part I, Chapters
+  4–6.
+- V. Kac, *Infinite-Dimensional Lie Algebras*, 3rd ed., Cambridge (1990).
+- B. Kostant, *Lie algebra cohomology and the generalized Borel–Weil theorem*, Ann. of Math. 74
+  (1961), 329–387.
+- S. Kumar, *Kac–Moody Groups, their Flag Varieties and Representation Theory*, Birkhäuser
+  (2002), Chapter III.
+- J. S. Milne, *Algebraic Groups*, Cambridge (2017).
+- M. Takeuchi, *A correspondence between Hopf ideals and sub-Hopf algebras*, Manuscripta Math. 7
+  (1972), 251–270.
+- M. Takeuchi, *Relative Hopf modules: equivalences and freeness criteria*, J. Algebra 60 (1979),
+  452–471.
