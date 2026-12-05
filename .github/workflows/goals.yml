@@ -2,8 +2,10 @@ name: Goals
 
 # The items files in goals/ are generated from the goal files and the roadmaps' READMEs by
 # .github/scripts/gen_goals.py. This checks a pull request that touches them or their generator: the
-# generator's tests pass, every goal resolves, and the committed items files equal what the generator
-# makes of the roadmaps. Pull requests that only change roadmaps are not checked here: sync-main brings
+# generator's tests pass, every goal resolves, no cycle among a goal's items is left that
+# goals/cycle-exceptions.toml does not break, and the committed items files and goals/DIAGNOSTICS.md
+# equal what the generator makes of the roadmaps. The stated graph of every roadmap is uploaded as an
+# artifact, `goals-graph`. Pull requests that only change roadmaps are not checked here: sync-main brings
 # the items files on main up to date within a day.
 
 on:
@@ -35,3 +37,14 @@ jobs:
 
       - name: Check the goals against the roadmaps
         run: python3 .github/scripts/gen_goals.py
+
+      - name: Write the stated graph
+        if: ${{ !cancelled() }}
+        run: python3 .github/scripts/gen_goals.py --graph goals-graph.json
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: goals-graph
+          path: goals-graph.json
+          retention-days: 30

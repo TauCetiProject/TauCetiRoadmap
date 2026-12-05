@@ -2573,9 +2573,10 @@ Gamma §1.1; {ref}.
 
     def test_a_followed_sections_own_layer_fails_nothing(self) -> None:
         # §2.1, followed, has no *Needs:* line: it takes Beta §1.1 from its layer's Dependencies subsection, which
-        # lies inside the excluded layer: what the net finds unread there (the layer, §2.1 itself, its sibling §2.2,
-        # and §3.1 of another excluded layer) is a warning, listed by `--stats` in the order of the `followed:`
-        # lines, and nothing fails; with Layer 2 a layer of the goal, §3.1 there is an error, as before
+        # lies inside the excluded layer, and is held by the clause that names §2.2 and §2.1 apart; that clause
+        # gives it §3.1 of another excluded layer, followed. The reader reads every name there (the layer, the
+        # sections the clause is about, §3.1), so the net finds nothing, and nothing fails; nor with Layer 2 a
+        # layer of the goal
         route = f"""# Roadmap: route
 
 ## Layer 1: the route
@@ -2606,15 +2607,16 @@ The comparison map.
             code, output, items, _stats = self.minimal(f"own-layer{len(umbrella)}", route, umbrella)
             assert code == 0 and "error" not in output, (umbrella, output)
             assert items["FamRoute.2.1"]["needs"] == ["Beta.1.1"], items
+            assert items["FamRoute.2.1"]["mark"] == "~" and "held: Dependencies line 13 names sections of the layer " \
+                "in more than one place" in items["FamRoute.2.1"]["clauses"], items["FamRoute.2.1"]
         other = route.replace("builds on §2.1.", "builds on §2.1 and §3.1.")
         code, output, items, stats = self.minimal("own-layer-other", other)
-        assert code == 0 and "error" not in output and "warning: 4 name(s)" in output, output
-        warned = [line.split(": names ", 1)[1].split(",", 1)[0] for line in stats.splitlines()
-                  if line.startswith("    warning: ")]
-        assert warned == ["FamRoute Layer 2", "FamRoute §2.1", "FamRoute §2.2", "FamRoute §3.1"], stats
+        assert code == 0 and "error" not in output and "warning" not in output, output
+        assert items["FamRoute.2.1"]["needs"] == ["Beta.1.1", "FamRoute.3.1"], items["FamRoute.2.1"]
+        assert "followed: TauCetiRoadmap/Fam/FamRoute/README.md:11: FamRoute.2.1 needs FamRoute §3.1 (Dependencies)" in stats, stats
         code, output, _items, _stats = self.minimal("own-layer-goal", other.replace(f"## Layer 2: {COMPARISON}",
                                                                                      "## Layer 2: the route, again"))
-        assert code == 1 and "README.md:13: names FamRoute §3.1, a unit of a layer" in output, output
+        assert code == 0 and "error" not in output, output
 
     def test_the_stats_line_counts_its_items_alike(self) -> None:
         # 2.1.1 and 2.1.2, paragraphs labelled by their ids, are units because they are cited: followed, they count

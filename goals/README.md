@@ -43,9 +43,25 @@ A root in a roadmap under `Completed/` resolves. Its sections are items marked d
 
 `goals/NAME-items.md`, by `.github/scripts/gen_goals.py`: every section the roots need, directly
 or through other sections, each with its `needs:` list, in the item format of a target list.
-Dependencies are read exactly as for the umbrellas (`.github/scripts/README.md`, `gen_umbrella.py`).
-Membership is computed on the stated dependencies; an edge set aside to order a cycle is listed
-with `>` and never removes a section from the goal.
+Dependencies are read as for the umbrellas (`.github/scripts/README.md`, `gen_umbrella.py`), with
+two additions: a list joined by `or` on a *Needs:* line (`§2.1 or §2.4`) is a choice of route, none
+of which is a need, and a layer whose own text, outside its sections, states needs is an item for
+that text beside its sections. An item the README does not settle is marked `[~]` with a `held:`
+clause naming why (a choice of route, or a Dependencies sentence that names its layer's sections in
+more than one place); a recorded `[x]` outranks it. Membership is computed on the stated
+dependencies.
+
+`goals/cycle-exceptions.toml`, written by hand and reviewed, lists the dependencies set aside to
+order the work, each an `[[edge]]` with the `unit` and the unit it `needs`, by slug. The same edge is
+set aside in every goal that contains it; the item it names stays in the goal, and the items file
+lists it with `>`. A cycle among a goal's items that the file does not break fails the check, naming
+its edges. The file is added with the first goal whose items hold a cycle; without it nothing is set
+aside.
+
+`goals/DIAGNOSTICS.md`, generated, lists for the goals' items what the reader could not settle: held
+items, references that do not resolve, the edges set aside and the cycles left.
+`python3 .github/scripts/gen_goals.py --graph FILE` writes the stated graph of every roadmap, with
+the place of each dependency, as JSON; the goals workflow uploads it as an artifact.
 
 The items file carries no target-list marker, so a worker does not take work from it yet. An
 item's mark and any clause the generator does not write (`partial: #17`) are kept by slug when the
@@ -83,9 +99,22 @@ publishes what the goal contains and in what order its items depend on each othe
 - [ ] `RestrictedPowerSeries.0.1` — §0.1 Native restricted-series algebra (needs: none)
 - [ ] `RestrictedPowerSeries.0.2` — §0.2 Maps of coefficients (needs: RestrictedPowerSeries.0.1)
 …
-- [ ] `RestrictedPowerSeries.2.2` — §2.2 Analytic substitution and translation (needs: none)
+- [ ] `RestrictedPowerSeries.2.2` — §2.2 Analytic substitution and translation (needs: RestrictedPowerSeries.0.1, RestrictedPowerSeries.0.2, RestrictedPowerSeries.0.3, RestrictedPowerSeries.1.1, RestrictedPowerSeries.1.2, RestrictedPowerSeries.1.3)
 - [ ] `RestrictedPowerSeries.2.4` — §2.4 Identity and maximum principles (needs: RestrictedPowerSeries.2.1, RestrictedPowerSeries.3.3)
 - [ ] `RestrictedPowerSeries.3.3` — §3.3 Integral structure at unit radii (needs: RestrictedPowerSeries.0.2, RestrictedPowerSeries.2.1)
+```
+
+An item the README does not settle is held. In a goal that contains §3.2 of `ModularCurves`, whose
+*Needs:* line offers a choice of route, it reads
+
+```markdown
+- [~] `ModularCurves.3.2` — §3.2 Naive level structures (held: route choice ModularCurves §0.8 or ModularCurves Layer 4; needs: ModularCurves.0.3, ModularCurves.0.4, ModularCurves.0.7, ModularCurves.2.1)
+```
+
+and `goals/DIAGNOSTICS.md` lists it under "Held items", where the README states the choice:
+
+```markdown
+- `ModularCurves.3.2` (TauCetiRoadmap/ModularCurves/README.md:1902): route choice ModularCurves §0.8 or ModularCurves Layer 4. Goals: NAME.
 ```
 
 To see the whole list, save the goal as `RestrictedPowerSeriesPrinciples.toml` anywhere outside
@@ -103,5 +132,5 @@ which prints the items file to standard output and writes nothing.
 2. Run `python3 .github/scripts/gen_goals.py --fix` and read the `goals/NAME-items.md` it writes.
 3. Open a pull request with both files.
 
-`python3 .github/scripts/gen_goals.py` (the check) fails when a goal does not resolve or an items
-file differs from what the READMEs give. The items files are regenerated on `main` once a day.
+`python3 .github/scripts/gen_goals.py` (the check) fails when a goal does not resolve, a cycle among
+its items is not set aside, or a generated file differs from what the READMEs give. The items files are regenerated on `main` once a day.

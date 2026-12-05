@@ -110,15 +110,26 @@ format of a target list but without its marker, so the worker does not take
 work from it. Roots resolve through `roadmap_ids.py`; a root in `Completed/`
 gives items marked done. Its module docstring is the specification.
 
+Goals read two things the umbrellas do not: a list joined by `or` on a
+`*Needs:*` line is a choice of route, which holds the section and creates no
+need; and a layer with sections whose own text states needs is an item for
+that text. Their work is ordered on the stated graph less the edges
+`goals/cycle-exceptions.toml` sets aside, one reviewed list for every goal.
+
 - `python3 .github/scripts/gen_goals.py` exits non-zero if a goal does not
-  resolve or an items file is stale; `--fix` writes them; `--stats` prints
-  counts; `--items FILE` prints the items file of a goal file kept anywhere,
-  such as the example in `goals/README.md`, and writes nothing.
+  resolve, a cycle among a goal's items is not set aside, an exception is not
+  a stated dependency, or an items file or `goals/DIAGNOSTICS.md` is stale;
+  `--fix` writes them; `--stats` prints counts; `--graph FILE` writes the
+  stated graph of every roadmap as JSON (units, edges with their places,
+  holds, edges set aside, the cycles left, unresolved references);
+  `--items FILE` prints the items file of a goal file kept anywhere, such as
+  the example in `goals/README.md`, and writes nothing.
 
 [`goals.yml`](../workflows/goals.yml) runs `test_gen_goals.py` and the check on
-pull requests that touch them, and `sync-main.yml` regenerates the items files
-on `main` with the umbrellas. A goal of two sections takes about two seconds;
-`stated_graph`, the dependencies of every unit of the checkout, about forty.
+pull requests that touch them and uploads the graph as an artifact, and
+`sync-main.yml` regenerates the goals' files on `main` with the umbrellas. A
+goal of two sections takes about two seconds; `stated_graph`, the dependencies
+of every unit of the checkout, about forty-five.
 
 ## `gen_umbrella.py`
 
@@ -167,7 +178,13 @@ roadmaps' READMEs:
   layer headings of one level from one end to the other, in README order. No unit carries a lettered
   id, so a reference to one needs nothing, unless the layer is excluded
   (`exclude_layers`, below). A section without such a line needs
-  what the `### Dependencies` subsection of its layer cites. Nothing else in a
+  what the `### Dependencies` subsection of its layer names in the clauses
+  about it: a clause that names sections of the layer by `§` or `Section` is
+  about those (`§§2.1–2.3 use Layers 0–1`), one that names none about those of
+  the clause before it in its sentence, or else about every section; a clause
+  that names the layer's sections in more than one list (`§2.4 uses §2.1`)
+  holds them, written `[~]` with a `held:` clause unless the list records
+  `[x]`. Nothing else in a
   README (statements, checks, examples, remarks) creates a dependency, nor does
   a fenced code block inside such a line or subsection. Within
   those statements a reference creates no need when a negation governs it
@@ -344,8 +361,8 @@ excluded layer it is a warning, as above.
 Known limits of the warnings inside an excluded layer:
 
 - a statement there that no unit of the goal reads is not looked at at all: a
-  layer's own `*Needs:*` line or `Dependencies` subsection when its sections in
-  the goal have lines of their own, the statements of an outer excluded layer
+  layer's own `*Needs:*` line when its sections in the goal have lines of
+  their own, the statements of an outer excluded layer
   when only a unit of a layer nested in it is in the goal, the lines of a layer
   nested in it none of whose sections is in the goal;
 - a warning does not know what the reader ignores: an unread name of the
