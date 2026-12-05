@@ -1,4 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 import TauCeti.Geometry.Manifold.SmoothIsotopy.Basic
 import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 import TauCeti.Geometry.Manifold.Orientation.Basic
@@ -15,18 +17,29 @@ finishes neither a layer nor the roadmap.
 
 Conventions follow the README. A neat embedding is a smooth embedding of a manifold over
 `𝓡∂ (k + 1)` into a manifold over `𝓡∂ (n + 1)` that meets the ambient boundary exactly in its
-own boundary and transversally there; transversality is phrased through the first coordinate
-of a half-space chart, the boundary-defining coordinate of `EuclideanHalfSpace`. Surfaces are
-the case `k = 1`, four-manifolds the case `n = 3`. Closed surfaces in boundaryless
-four-manifolds are stated over arbitrary boundaryless models. Framings are data: a framed
-closed surface is an embedding of `S × ℝ²` whose restriction to `S × {0}` is the surface.
+own boundary. Mathlib's immersions are defined by normal forms in charts of the maximal atlas, so
+transversality to the boundary is a consequence (`IsNeatEmbedding.mfderiv_boundaryCoord_ne_zero`),
+phrased through the first coordinate of a half-space chart, the boundary-defining coordinate of
+`EuclideanHalfSpace`. Surfaces are the case `k = 1`, four-manifolds the case `n = 3`. Closed
+surfaces in boundaryless four-manifolds are stated over arbitrary boundaryless models. Framings
+are data: a framed closed surface is an embedding of `S × ℝ²` whose restriction to `S × {0}` is
+the surface.
 
-Not stated here, for want of carriers at the pins: the neat tubular neighbourhood (the pinned
-normal bundle `TauCeti.SmoothEmbedding.normalSpaceFiberBundle` is used through the boundaryless
-interior, README Layer 2), the relative normal Euler number of a neat surface with a framed
-boundary link, the cutting of a pair along a separating three-manifold, and the Morse position
-of surfaces in `S³ × [0, 1]`, whose ambient smooth structure over `𝓡∂ 4` is a README target
-(Layer 1.1).
+Headline results of the README not stated here, and why:
+- the neat tube and the framings of a neat surface relative to a boundary framing, with their
+  `H¹`-torsor classification: they need the normal bundle of a neat embedding (README §2.1) and
+  homotopy classes of bundle framings (§2.4), neither of which has a carrier at the pins (Tau
+  Ceti's `TauCeti.SmoothEmbedding.normalSpaceFiberBundle` is for boundaryless models);
+- the relative normal Euler number and its linking-number formula (§3.2), which need the same
+  normal bundle over the boundary;
+- the identifications `e(Σ) = ⟨e(ν), [Σ]⟩` and `e(Σ) = Q_W([Σ], [Σ])` (§§3.1, 3.3): they compare
+  the smooth orientation used by `normalEulerNumber` with homological orientations and Thom
+  classes, and Tau Ceti has no comparison between `TauCeti.Manifold.Orientation` and
+  `TauCeti.HomologicalOrientation` at the pins;
+- gluing and cutting of pairs (§§6.3–6.4), which need GeometricTopology 1.3's smooth structure on
+  a manifold glued along boundary components;
+- Morse position in `S³ × [0, 1]` and in `D⁴` (§§7.1–7.2), whose ambient smooth structure over
+  `𝓡∂ 4` is itself a README target (§1.1).
 -/
 
 namespace TauCetiRoadmap.SurfacesInFourManifolds
@@ -46,27 +59,32 @@ variable {k n : ℕ} {S W : Type*}
 
 variable (k n) in
 /-- A **neat embedding** (README §1.2): a smooth embedding which meets the boundary of the
-target exactly in the boundary of the source, and transversally: at each boundary point the
-boundary-defining coordinate of a half-space chart of the target, pulled back along `f`, has
-nonzero derivative. Without the last field `t ↦ (t², t)` from `[0, ∞)` into the half-plane
-would qualify, tangent to the boundary line at `0`. -/
+target exactly in the boundary of the source. This is the condition of Tau Ceti's
+`TauCeti.IsSmoothSliceDisc` and `TauCeti.SmoothSliceSurface`. -/
 structure IsNeatEmbedding (f : S → W) : Prop where
   /-- The map is a smooth embedding of manifolds with boundary. -/
   isSmoothEmbedding : IsSmoothEmbedding (𝓡∂ (k + 1)) (𝓡∂ (n + 1)) ∞ f
   /-- The map meets the boundary of the target exactly in the boundary of the source. -/
   preimage_boundary : f ⁻¹' (𝓡∂ (n + 1)).boundary W = (𝓡∂ (k + 1)).boundary S
-  /-- The map is transverse to the boundary of the target. -/
-  transverse_boundary : ∀ x ∈ (𝓡∂ (k + 1)).boundary S,
-    mfderiv (𝓡∂ (k + 1)) 𝓘(ℝ, ℝ)
-      (fun y ↦ (extChartAt (𝓡∂ (n + 1)) (f x) (f y) : EuclideanSpace ℝ (Fin (n + 1))) 0) x ≠ 0
 
-/-- **Neatening** (README §1.2): a smooth embedding of a compact manifold meeting the boundary of
-the target exactly in its own boundary is smoothly isotopic, through such embeddings and by an
-isotopy fixing the boundary pointwise, to a neat embedding. -/
+/-- **Transversality to the boundary** (README §1.2): at each boundary point of the source, the
+boundary-defining coordinate of a half-space chart of the target, pulled back along a neat
+embedding, has nonzero derivative. -/
+theorem IsNeatEmbedding.mfderiv_boundaryCoord_ne_zero {f : S → W} (hf : IsNeatEmbedding k n f)
+    {x : S} (hx : x ∈ (𝓡∂ (k + 1)).boundary S) :
+    mfderiv (𝓡∂ (k + 1)) 𝓘(ℝ, ℝ)
+      (fun y ↦ (extChartAt (𝓡∂ (n + 1)) (f x) (f y) : EuclideanSpace ℝ (Fin (n + 1))) 0) x ≠ 0 := by
+  sorry
+
+/-- **Neatening** (README §1.2): a smooth topological embedding of a compact manifold with
+injective derivative, meeting the boundary of the target exactly in its own boundary, is smoothly
+isotopic, by an isotopy fixing the boundary pointwise, to a neat embedding. The map
+`t ↦ (t², t)` from `[0, ∞)` into the half-plane satisfies the hypotheses and is not a neat
+embedding. -/
 theorem exists_isNeatEmbedding_of_preimage_boundary [CompactSpace S] [T2Space W]
     [IsManifold (𝓡∂ (k + 1)) ∞ S] [IsManifold (𝓡∂ (n + 1)) ∞ W]
-    (f : C^∞⟮𝓡∂ (k + 1), S; 𝓡∂ (n + 1), W⟯)
-    (hf : IsSmoothEmbedding (𝓡∂ (k + 1)) (𝓡∂ (n + 1)) ∞ f)
+    (f : C^∞⟮𝓡∂ (k + 1), S; 𝓡∂ (n + 1), W⟯) (hf : Topology.IsEmbedding f)
+    (hdf : ∀ x, Function.Injective (mfderiv (𝓡∂ (k + 1)) (𝓡∂ (n + 1)) f x))
     (hb : f ⁻¹' (𝓡∂ (n + 1)).boundary W = (𝓡∂ (k + 1)).boundary S) :
     ∃ g : C^∞⟮𝓡∂ (k + 1), S; 𝓡∂ (n + 1), W⟯, IsNeatEmbedding k n g ∧
       (∀ x ∈ (𝓡∂ (k + 1)).boundary S, g x = f x) ∧ Nonempty (TauCeti.SmoothIsotopy f g) := by
@@ -113,8 +131,13 @@ def toSmoothSliceSurface {K : TauCeti.SmoothCircleEmbedding (𝓡 3) (Metric.sph
     [TauCeti.Orientable (𝓡∂ 2) S] (f : S → Metric.closedBall (0 : E) 1)
     (hf : IsNeatEmbedding 1 3 f)
     (hK : (Subtype.val ∘ f) '' (𝓡∂ 2).boundary S = Subtype.val '' range K) :
-    TauCeti.SmoothSliceSurface K :=
-  sorry
+    TauCeti.SmoothSliceSurface K where
+  carrier := S
+  toFun := f
+  isEmbedding := hf.isSmoothEmbedding.isEmbedding
+  preimage_boundary := hf.preimage_boundary
+  image_boundary := hK
+  isSmoothEmbedding := hf.isSmoothEmbedding
 
 end Ball
 
@@ -149,9 +172,10 @@ def parallelCopy (F : FramedSurface I J S W) (p : EuclideanSpace ℝ (Fin 2)) : 
 def core (F : FramedSurface I J S W) : S → W :=
   F.parallelCopy 0
 
-/-- The core of a framed surface as a smooth embedding. -/
-def coreEmbedding (F : FramedSurface I J S W) : TauCeti.SmoothEmbedding I J ∞ S W :=
-  TauCeti.SmoothEmbedding.ofIsSmoothEmbedding F.core sorry
+/-- Parallel copies are continuous. -/
+theorem continuous_parallelCopy (F : FramedSurface I J S W) (p : EuclideanSpace ℝ (Fin 2)) :
+    Continuous (F.parallelCopy p) :=
+  F.tube.contMDiff.continuous.comp (continuous_id.prodMk continuous_const)
 
 /-- Parallel copies at distinct points are disjoint. -/
 theorem disjoint_range_parallelCopy (F : FramedSurface I J S W)
@@ -159,11 +183,15 @@ theorem disjoint_range_parallelCopy (F : FramedSurface I J S W)
     Disjoint (range (F.parallelCopy p)) (range (F.parallelCopy q)) := by
   sorry
 
+/-- The reflection `(a, b) ↦ (a, -b)` of `ℝ²`, fixing the first framing direction. -/
+def reflectSecond : EuclideanSpace ℝ (Fin 2) ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
+  (ℝ ∙ EuclideanSpace.single (0 : Fin 2) (1 : ℝ)).reflection.toContinuousLinearEquiv
+
 /-- The framing of the reversed surface (README, Conventions): the first normal vector is kept
 and the second is negated, so that the orientation of the reversed surface followed by the new
 framing is again the ambient orientation. -/
-def reverse (F : FramedSurface I J S W) : FramedSurface I J S W :=
-  sorry
+def reverse [IsManifold I ∞ S] (F : FramedSurface I J S W) : FramedSurface I J S W where
+  tube := F.tube.compDiffeomorph ((Diffeomorph.refl I S ∞).prodCongr reflectSecond.toDiffeomorph)
 
 /-- The **product framing** (README §4.3): `S × {0}` in `S × ℝ²`, framed by the coordinate
 directions of `ℝ²`. For `S = T²` this is the core torus `T² × {0}` with its product framing. -/
@@ -197,15 +225,16 @@ theorem normalEulerNumber_eq_of_smoothIsotopic (oW : TauCeti.Manifold.Orientatio
     normalEulerNumber oW f = normalEulerNumber oW g := by
   sorry
 
-/-- A framed surface has normal Euler number zero. -/
-theorem normalEulerNumber_coreEmbedding (oW : TauCeti.Manifold.Orientation J W (Fin 4))
-    (F : FramedSurface I J S W) :
-    normalEulerNumber oW F.coreEmbedding = 0 := by
+/-- A framed surface has normal Euler number zero: the core of a framed tube, bundled as a smooth
+embedding `f`, has `e(f) = 0`. -/
+theorem normalEulerNumber_eq_zero_of_coe_eq_core (oW : TauCeti.Manifold.Orientation J W (Fin 4))
+    (F : FramedSurface I J S W) (f : TauCeti.SmoothEmbedding I J ∞ S W) (hf : ⇑f = F.core) :
+    normalEulerNumber oW f = 0 := by
   sorry
 
 end Closed
 
-/-! ## Layer 3: null-homologous surfaces -/
+/-! ## Layers 3, 4 and 6: homology classes of closed surfaces -/
 
 section NullHomologous
 
@@ -223,6 +252,29 @@ theorem normalEulerNumber_eq_zero_of_mapFundamentalClass_eq_zero
     (f : TauCeti.SmoothEmbedding (𝓡 2) (𝓡 4) ∞ S W)
     (h : oS.mapFundamentalClass (finrank_euclideanSpace_fin) ⟨f, f.contMDiff.continuous⟩ = 0) :
     normalEulerNumber oW f = 0 := by
+  sorry
+
+/-- **Homology class of a parallel copy** (README §4.2): every parallel copy of a framed closed
+oriented surface carries the same class in `H₂(W; ℤ)` as its core, so `j` pairs of oppositely
+oriented parallel copies are null-homologous. -/
+theorem mapFundamentalClass_parallelCopy
+    (oS : TauCeti.HomologicalOrientation S (EuclideanSpace ℝ (Fin 2)) 2)
+    (F : FramedSurface (𝓡 2) (𝓡 4) S W) (p : EuclideanSpace ℝ (Fin 2)) :
+    oS.mapFundamentalClass finrank_euclideanSpace_fin ⟨F.parallelCopy p, F.continuous_parallelCopy p⟩ =
+      oS.mapFundamentalClass finrank_euclideanSpace_fin ⟨F.core, F.continuous_parallelCopy 0⟩ := by
+  sorry
+
+/-- **Representability** (README §6.1, case of empty boundary): every class of `H₂(W; ℤ)` of a
+closed four-manifold is the image of the fundamental class of a closed oriented surface smoothly
+embedded in `W`. -/
+theorem exists_smoothEmbedding_mapFundamentalClass_eq [CompactSpace W]
+    (a : ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj
+      (ModuleCat.of ℤ (ULift.{0} ℤ))).obj (TopCat.of W)) :
+    ∃ (Sig : Type) (_ : TopologicalSpace Sig) (_ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) Sig)
+      (_ : IsManifold (𝓡 2) ∞ Sig) (_ : CompactSpace Sig) (_ : T2Space Sig)
+      (oSig : TauCeti.HomologicalOrientation Sig (EuclideanSpace ℝ (Fin 2)) 2)
+      (f : TauCeti.SmoothEmbedding (𝓡 2) (𝓡 4) ∞ Sig W),
+      oSig.mapFundamentalClass finrank_euclideanSpace_fin ⟨f, f.contMDiff.continuous⟩ = a := by
   sorry
 
 end NullHomologous
