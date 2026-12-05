@@ -731,7 +731,7 @@ correspond to the classes of the homology of the filtered theory at `h = 1`, the
 generator being the filtration degree of its class, and the torsion summands `F[h]/(h^m)` to the
 pairs cancelled by `d_{2m}` in §6.2; likewise over `F[t]` with `d_{4m}`. For a `c`-component link,
 the free part over `F[h]` has rank `2^c`, and so has the free part over `F[t]` when `2` is a unit
-of `F` (in characteristic two `X² − t` is a square after inverting `t`, and Lee's theorem does not
+of `F` (in characteristic two `X² − t` stays inseparable after inverting `t`, and Lee's theorem does not
 apply).
 
 *Needs:* §§6.1–6.3; Tau Ceti `TauCeti.InternalGrading.exists_isInternal_span_singleton`,
