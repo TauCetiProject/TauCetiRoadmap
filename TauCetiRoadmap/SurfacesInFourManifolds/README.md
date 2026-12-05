@@ -52,9 +52,9 @@ the movie presentation theorem; this roadmap identifies its carrier with the nea
 `S³ × [0, 1]` and does not rebuild movies. CharacteristicClasses supplies Euler classes, the
 embedding Gysin map and the self-intersection formula. FourManifolds owns immersed surfaces,
 their intersection invariants and the intersection form of closed four-manifolds; this roadmap
-owns the embedded case. The SkeinLasagnaModules roadmap and the FourDimensionalTorusSurgery
-roadmap consume the surfaces with link boundary, the isotopy relation and the product framings
-of tori built here.
+owns the embedded case. The SkeinLasagnaModules roadmap (open PR 3777) and the
+FourDimensionalTorusSurgery roadmap (open PR 3780) consume the surfaces with link boundary, the
+isotopy relation and the product framings of tori built here.
 
 Layer 1 sets up neat embeddings and their collars, including the smooth structures on
 `Y × [0, 1]` used as ambient manifolds. Layer 2 builds normal bundles, neat tubes and framings.
@@ -722,9 +722,9 @@ holds in `Σ × D²` (Layer 1.1's disc products), and in particular for the core
   `g : Σ → Circle` fixes `Σ × {0}` and carries the product framing to the framing of class
   `[g] ∈ H¹(Σ; ℤ)` relative to it; every homotopy class of framings of `Σ × {0}` arises so.
 - **Torus caps.** For `T² × D²` and an embedding `ι : T² × D² → W` (the caps of
-  four-dimensional torus surgery, FourDimensionalTorusSurgery), the core torus `ι(T² × {0})`
-  with the framing of `ι` is a framed torus with `e = 0`, its `j` pairs of oppositely oriented
-  parallel copies are `ι(T² × {pᵢ}) ⊔ −ι(T² × {qᵢ})`, null-homologous in `W` with `χ = 0`.
+  four-dimensional torus surgery, FourDimensionalTorusSurgery (open PR 3780)), the core torus
+  `ι(T² × {0})` with the framing of `ι` is a framed torus with `e = 0`, its `j` pairs of oppositely
+  oriented parallel copies are `ι(T² × {pᵢ}) ⊔ −ι(T² × {qᵢ})`, null-homologous in `W` with `χ = 0`.
   Changing `ι` by the diffeomorphism above with `g` of class `(a, b)` changes the framing by
   `(a, b)`.
 
@@ -855,9 +855,27 @@ intertwines `∂f` with the components of `L` (Convention 10). Its **class** in 
   `Surf(W; L) ≅ Surf(−W; −L)` (reverse the surface).
 - For a closed `W` (empty boundary) and the empty link, `Surf(W; ∅)` is the set of isotopy
   classes of closed oriented surfaces in `W`.
+- **Representability.** Every class `α ∈ H₂(W, L; ℤ)` whose image under the connecting map is the
+  fundamental class `[L] ∈ H₁(L; ℤ)` is the relative class of a surface bounded by `L`; for closed
+  `W` and `L = ∅`, every class of `H₂(W; ℤ)` is the class of a closed oriented embedded surface
+  (Gompf–Stipsicz, *4-Manifolds and Kirby Calculus*, Proposition 1.2.3). Route: let `N` be a
+  closed tubular neighbourhood of `L` in `∂W` and `W' = W` with the corners of `N` rounded into the
+  boundary; Lefschetz duality (AlgebraicTopology 6.4) identifies `H₂(W, N)` with
+  `H²(W, ∂W ∖ int N)`, a class there is a map to `ℂP^∞ = K(ℤ, 2)` (AlgebraicTopology 8.10)
+  sending `∂W ∖ int N` to the base point, which factors up to homotopy through `ℂP²` by cellular
+  approximation, and the preimage of a hyperplane `ℂP¹` under a smooth approximation transverse to
+  it (TangentialBordism 2.1) is a neat oriented surface representing the dual class, meeting
+  `∂N` in curves homologous in `∂N` to parallel copies of the components of `L`; tubing these
+  curves to the longitudes along annuli in `∂N` and extending by the collar of `L` gives a
+  surface bounded by `L`.
 
-*Needs:* Layers 1, 5; Tau Ceti `TauCeti.SmoothLinkEmbedding`,
-`TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic`.
+**Checks.**
+- *Unknot in the four-ball.* `H₂(D⁴, U; ℤ) ≅ H₁(U; ℤ) = ℤ`, and the class with boundary `[U]` is
+  the relative class of the flat disc.
+
+*Needs:* Layers 1, 3.3, 5; Tau Ceti `TauCeti.SmoothLinkEmbedding`,
+`TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic`; AlgebraicTopology 6.4, 8.10;
+TangentialBordism 2.1.
 
 ### 6.2 Link cobordisms and surfaces in the four-ball
 
@@ -1076,12 +1094,16 @@ Layers 1, 5–6; GeometricTopology 1.3.1 and 6.5; KhovanovHomology 7.3–7.6; Ta
 
 ## Downstream consumers
 
-- **SkeinLasagnaModules** (the roadmap of that name): surfaces in `W` bounded by links in `∂W`
-  and their equivalence rel boundary (6.1, 5.1), gluing along `(Y, L)` (6.3), the capping action
-  on `D⁴` (6.2, 7.2), framings and Euler characteristic bookkeeping (2.4, 3.4).
-- **FourDimensionalTorusSurgery** (the roadmap of that name): the product framing of
+- **The SkeinLasagnaModules roadmap** (open PR 3777): surfaces in `W` bounded by links in `∂W`
+  and their equivalence rel boundary (6.1, 5.1), the representability of relative classes by
+  surfaces bounded by a link (6.1), gluing along `(Y, L)` (6.3), the capping action on `D⁴` (6.2,
+  7.2), push-offs along framings (4.1), framings, relative normal Euler numbers and Euler
+  characteristic bookkeeping (2.4, 3.2, 3.4).
+- **The FourDimensionalTorusSurgery roadmap** (open PR 3780): the product framing of
   `T² × {0}` in `T² × D²`, framed embeddings and the change of framing by maps to the circle
-  (4.3), normal Euler numbers (3.1).
+  (4.3), framings of a trivial normal bundle as an `H¹(T²; ℤ)`-torsor and their existence exactly
+  when the normal Euler number vanishes (2.4), normal Euler numbers (3.1) and their equality with
+  the self-intersection (3.3).
 - **KhovanovHomology** Layer 7: the identification of its link cobordisms with neat surfaces in
   `S³ × [0, 1]` (6.2) and the Morse position of 7.1 as an input to movies of surfaces given
   geometrically.
@@ -1119,8 +1141,9 @@ Not owned here, with owners:
   AlgebraicTopology (Layers 6, 8).
 - Transversality on manifolds with boundary, corner rounding, compact neighbourhoods:
   TangentialBordism 2.1.
-- Skein lasagna modules and their gluing formulas: SkeinLasagnaModules. Torus surgery and
-  logarithmic transforms: FourDimensionalTorusSurgery.
+- Skein lasagna modules and their gluing formulas: the SkeinLasagnaModules roadmap (open PR 3777).
+  Torus surgery and logarithmic transforms: the FourDimensionalTorusSurgery roadmap (open PR
+  3780).
 
 Not treated in any form here: surfaces meeting the corner of a cut (surfaces with tangle
 boundary in pieces with corners), surface diagrams and Roseman moves for knotted surfaces in
