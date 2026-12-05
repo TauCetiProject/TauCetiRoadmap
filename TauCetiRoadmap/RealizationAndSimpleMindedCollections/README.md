@@ -21,7 +21,7 @@ triangulated category, for collections of any cardinality. For a finite-dimensio
 every simple-minded collection in `Dᵇ(mod Λ)` has as many members as `Λ` has simple modules. When
 `D` has a dg enhancement, a finite simple-minded collection `S` makes `D` the perfect derived
 category of the dg algebra `E = REnd(⊕ Sᵢ)`, which has no cohomology in negative degrees and
-semisimple `H⁰`, and every such dg algebra arises this way.
+`H⁰` a finite product of division algebras, and every such dg algebra arises this way.
 
 The second half is about realization. Beilinson defined filtered triangulated categories and
 showed that a bounded t-structure on a triangulated category `D` with a filtered enhancement has a
@@ -39,16 +39,16 @@ or `E_∞`-monoidal structure on `Dᵇ(A)` exact in each variable, and the reali
 monoidal t-structure is monoidal.
 
 The roadmap rests on Mathlib's triangulated categories, t-structures, hearts and bounded derived
-categories, and on Tau Ceti's abelian structure on the heart. BridgelandStability supplies bounded
-hearts, the Grothendieck group of a heart and Jordan–Hölder multiplicities in finite-length
-abelian categories; EtaleDualityAndPerverseSheaves supplies the cohomology functors of a
-t-structure. The InfinityCategoryTheory family (open PR 2270) supplies stable ∞-categories, their
-t-structures, filtered objects, Verdier quotients and the derived ∞-categories `D⁻(A)`, with Lurie's
-universal property of `D⁻(A)`, which Layer 5 extends to the bounded case without projectives.
-DGAInfinity supplies dg categories, perfect modules and derived Morita theory for Layer 3, and
-GeneralizedCohomology supplies the ∞-operads of Layer 6. StratifiedAlgebras and TiltingTheory
-consume the realization functor and the transport of simple-minded collections along derived
-equivalences.
+categories. BridgelandStability supplies bounded hearts, the Grothendieck group of a heart and
+Jordan–Hölder multiplicities in finite-length abelian categories; EtaleDualityAndPerverseSheaves
+supplies the abelian structure on the heart and the cohomology functors of a t-structure. The
+InfinityCategoryTheory family supplies stable ∞-categories, their t-structures, filtered objects,
+Verdier quotients and the derived ∞-categories `D⁻(A)`, with Lurie's universal property of
+`D⁻(A)`, which Layer 5 extends to the bounded case without projectives.
+DGAInfinity supplies dg categories, perfect modules and derived Morita theory for Layer 3,
+GeneralizedCohomology supplies the ∞-operads of Layer 6, and TiltingTheory supplies the derived
+equivalence of a classical tilting module, along which Layer 2 transports simple-minded
+collections.
 
 Layer 0 treats extension closures, length hearts, perverse composition series and degree
 estimates. Layer 1 proves the bijection between simple-minded collections and bounded length
@@ -66,7 +66,7 @@ Each section names the objects it fixes and the facts later sections use, then l
 another route is not blocked behind an unrelated section. Layers 0–2 and 4 are 1-categorical and
 rest on Mathlib and Tau Ceti; Layer 3 rests on DGAInfinity; Layers 5–6 rest on the
 InfinityCategoryTheory family. Layers 0–2 do not depend on Layers 3–6, and Layer 4 does not depend
-on Layers 0–3.
+on Layers 0–3 (one Check of §4.5 uses examples from §§3.2 and 5.5).
 
 `Suggested.lean` prototypes extension closures, length hearts and simple-minded collections
 (Layers 0–1), states the bijection of Layer 1 and the count of Layer 2, and prototypes filtered
@@ -89,20 +89,21 @@ These choices are part of the specification.
    and the zero objects, is closed under isomorphisms, and is closed under extensions in
    distinguished triangles (Mathlib's `ObjectProperty.IsTriangulatedClosed₂`). For a family
    `S : ι → C` and a set `I ⊆ ℤ`, `shifts S I` is the property "isomorphic to `Sᵢ[n]` for some `i`
-   and some `n ∈ I`". The *thick closure* of `P` is Mathlib's `ObjectProperty.triangEnvelope`
-   (closed under shifts, finite sums, retracts and extensions), and `P` *generates* `C` when it is
+   and some `n ∈ I`". The *thick closure* of `P`, the least triangulated subcategory containing `P`
+   and closed under retracts, consists of the zero objects and the objects of Mathlib's
+   `ObjectProperty.triangEnvelope P` (closed under shifts, finite sums, retracts and extensions);
+   the zero objects are added because `triangEnvelope` closes under binary products only, so the
+   envelope of the empty property is empty. `P` *generates* `C` when its thick closure is all of
+   `C`: every object is zero or lies in `P.triangEnvelope`, which for nonempty `P` is Mathlib's
    `ObjectProperty.IsClassicalTriangulatedGenerator`. `extensionClosure` does not include retracts;
    §1.3 proves that for a simple-minded collection the two closures of all shifts agree.
 3. **t-structures.** t-structures are Mathlib's `CategoryTheory.Triangulated.TStructure`, with
    cohomological indexing: `t.le n` is `D^{≤ n}`, `t.ge n` is `D^{≥ n}`, `t.le n ⊆ t.le (n + 1)`, and
    the heart is `t.heart = t.le 0 ⊓ t.ge 0`. A t-structure is *bounded* when `∀ X, t.bounded X`.
-   The abelian structure on the heart is Tau Ceti's
-   `CategoryTheory.Triangulated.TStructure.instAbelianHeartFullSubcategory` (from
-   `heartAbelian`), whose short exact sequences are the distinguished triangles with vertices in the
-   heart (`shortExact_iff_exists_distTriang`); the cohomology functors `Hⁿ_t(X) = H⁰_t(X[n])` are
-   those of EtaleDualityAndPerverseSheaves §2.1, implemented for `n = 0` as Tau Ceti's
-   `TStructure.homologyZero`. The *t-amplitude* of a nonzero bounded `X` is the least interval
-   `[m, n]` with `X ∈ t.ge m ⊓ t.le n`.
+   The abelian structure on the heart, whose short exact sequences are the distinguished triangles
+   with vertices in the heart, and the cohomology functors `Hⁿ_t(X) = H⁰_t(X[n])` are those of
+   EtaleDualityAndPerverseSheaves §2.1. The *t-amplitude* of a nonzero bounded `X` is the least
+   interval `[m, n]` with `X ∈ t.ge m ⊓ t.le n`.
 4. **Length categories.** An abelian category is a *length category* when every object is
    Artinian and Noetherian (Mathlib's `IsArtinianObject` and `IsNoetherianObject`). A t-structure
    has *length heart* when its heart is a length category (`HasLengthHeart` in `Suggested.lean`).
@@ -116,7 +117,8 @@ These choices are part of the specification.
    objects; it exists when the heart is essentially small, which holds whenever `C` is.
 6. **Bounded derived categories.** For an abelian category `A`, `Dᵇ(A)` in Layers 0–4 is Mathlib's
    `DerivedCategory.Bounded A`, with the t-structure `(DerivedCategory.TStructure.t).onBounded`, and
-   `A` sits in its heart through `DerivedCategory.singleFunctor A 0`. The homotopy category of
+   `A` sits in its heart through Tau Ceti's `TauCeti.DerivedCategory.Bounded.singleFunctor A 0`,
+   the lift of Mathlib's `DerivedCategory.singleFunctor A 0`. The homotopy category of
    bounded complexes is Tau Ceti's `TauCeti.HomotopyCategory.Bounded`, with localization functor
    `TauCeti.DerivedCategory.Bounded.Qh`. In Layers 5–6 `Dᵇ(A)` means the stable ∞-category of §5.1,
    whose homotopy category is identified with Mathlib's there.
@@ -130,7 +132,7 @@ These choices are part of the specification.
    §1.14 for `DF(A)`. Lurie's filtered objects (InfinityCategoryTheory, Part StableInfinityCategories
    §4.1.3) are increasing, functors `N(ℤ) → C`; §5.5 converts by `n ↦ −n`.
 8. **∞-categories.** ∞-categories, stability, exact functors, t-structures on stable ∞-categories
-   and hearts are those of InfinityCategoryTheory (open PR 2270), Parts InfinityCategoryFoundations
+   and hearts are those of InfinityCategoryTheory, Parts InfinityCategoryFoundations
    and StableInfinityCategories: quasicategories `C : SSet.{u}`, `IsStable C`, exact functors of
    Part StableInfinityCategories §2.3, and a t-structure on a stable `C` is a t-structure on its
    homotopy category (§3.1.2 there). Part StableInfinityCategories indexes t-structures
@@ -177,12 +179,12 @@ Define `extensionClosure P` (Convention 2) and prove:
 `ObjectProperty.IsTriangulated`, `ObjectProperty.map`.
 
 **Checks.**
-- In `Dᵇ(Vect_k)`, `extensionClosure (shifts {k} {0})` is the heart (complexes with cohomology in
+- In `Dᵇ(Vect_k^{fd})`, `extensionClosure (shifts {k} {0})` is the heart (complexes with cohomology in
   degree 0), while `extensionClosure (shifts {k} {0, 1})` contains `k ⊕ k[1]` and is not closed
   under the cone of the zero map `k[1] → k`, whose cone `k[2] ⊕ k` has a factor in degree `−2`;
   it is extension-closed but not triangulated, so the shift-closure hypothesis above cannot be
   dropped.
-- The extension closure does not add retracts in general: in `Dᵇ(Vect_k)` the closure of
+- The extension closure does not add retracts in general: in `Dᵇ(Vect_k^{fd})` the closure of
   `{k ⊕ k}` consists of the even-dimensional vector spaces in degree 0, which do not contain the
   summand `k`.
 
@@ -201,9 +203,9 @@ objects of `A`. Prove:
   `Hom(L, L'[m]) = 0` for `m < 0`.
 
 *Needs:* §0.1; BridgelandStability §1.1 (bounded hearts, the filtration of a bounded object by its
-cohomology) and §3.3 (composition series); EtaleDualityAndPerverseSheaves §2.1; Tau Ceti
-`heartAbelian`, `shortExact_iff_exists_distTriang`; Mathlib `CategoryTheory.Simple`,
-`IsArtinianObject`, `IsNoetherianObject`.
+cohomology) and §3.3 (composition series); EtaleDualityAndPerverseSheaves §2.1 (the abelian heart
+and its short exact sequences); Mathlib `CategoryTheory.Simple`, `IsArtinianObject`,
+`IsNoetherianObject`.
 
 ### 0.3 Detection by simple objects
 
@@ -229,8 +231,8 @@ triangle maps `X` onto it.
 
 ### 0.4 Perverse composition series and multiplicities
 
-Let `t` be bounded with length heart. A *perverse composition series* of `X` is an
-`S`-filtration (§0.1) whose factors are `L_k[−n_k]` with `L_k` simple and `n₁ ≤ n₂ ≤ ⋯ ≤ n_r`
+Let `t` be bounded with length heart. A *perverse composition series* of `X` is a
+filtration as in §0.1 whose factors are `L_k[−n_k]` with `L_k` simple and `n₁ ≤ n₂ ≤ ⋯ ≤ n_r`
 (the first factor has the least cohomological degree, as in the truncation tower `τ_{≤ n−1} X → X`
 read from the sub to the quotient). Define `perverseMultiplicity X L n := [Hⁿ_t(X) : L]`. Prove:
 
@@ -265,7 +267,7 @@ Let `t` on `C` be bounded with length heart and `t'` any t-structure on `C'`. Pr
 - *Hom estimate.* If `C` is `k`-linear over a field with finite-dimensional Hom spaces, then for all
   `X, Y` and `n`,
   `dim_k Hom(X, Y[n]) ≤ Σ perverseMultiplicity X L p · perverseMultiplicity Y L' q · dim_k Hom(L, L'[n + p − q])`,
-  the sum over simple `L, L'` and integers `p, q`.
+  the sum over isomorphism classes of simple objects `L, L'` and integers `p, q`.
 - *Vanishing.* If `X ∈ t.le a` and `Y ∈ t.ge b`, then `Hom(X, Y[n]) = 0` for `n < b − a`.
 
 The route for the first three is induction on the length of a perverse composition series, with
@@ -276,7 +278,7 @@ the long exact Hom sequences of its triangles.
 
 **Checks.**
 - The Hom estimate is sharp for `X = Y = L` and `n = 0`: both sides are `dim_k End(L)`.
-- For `F = [1]` on `Dᵇ(Vect_k)`, simple objects go to `t.ge (−1) ⊓ t.le (−1)`, so `a = b = −1`,
+- For `F = [1]` on `Dᵇ(Vect_k^{fd})`, simple objects go to `t.ge (−1) ⊓ t.le (−1)`, so `a = b = −1`,
   and `F` sends amplitude `[m, n]` to `[m − 1, n − 1]`; a sign error in the convention would give
   `[m + 1, n + 1]`.
 
@@ -284,8 +286,8 @@ the long exact Hom sequences of its triangles.
 
 ### 1.1 Simple-minded collections
 
-Define `IsSimpleMinded S` for `S : ι → C` (Koenig–Yang, the definition of a simple-minded
-collection, there for finite collections in `Dᵇ(mod Λ)`; `Suggested.lean`): every `Sᵢ` is nonzero;
+Define `IsSimpleMinded S` for `S : ι → C` (Koenig–Yang, Definition 3.2, there for finite
+collections; `Suggested.lean`): every `Sᵢ` is nonzero;
 `Hom(Sᵢ, Sⱼ[m]) = 0` for all `i, j` and `m < 0`; `Hom(Sᵢ, Sⱼ) = 0` for `i ≠ j`; every nonzero
 endomorphism of `Sᵢ` is invertible; and `S` generates `C` as a thick subcategory (Convention 2).
 Prove:
@@ -295,14 +297,18 @@ Prove:
 - `S[n] = (Sᵢ[n])ᵢ` is simple-minded for every `n`.
 - The members are pairwise non-isomorphic, and `End(Sᵢ)` is a division ring.
 
-*Needs:* Mathlib `ObjectProperty.ofObj`, `ObjectProperty.IsClassicalTriangulatedGenerator`.
+*Needs:* Mathlib `ObjectProperty.ofObj`, `ObjectProperty.triangEnvelope`, `Limits.IsZero`.
 
 **Checks.**
-- In `Dᵇ(Vect_k)`, `{k[n]}` is simple-minded for every `n`, and `{k, k[1]}` is not: with
+- In `Dᵇ(Vect_k^{fd})`, `{k[n]}` is simple-minded for every `n`, and `{k, k[1]}` is not: with
   `Sᵢ = k`, `Sⱼ = k[1]` and `m = −1`, `Hom(Sᵢ, Sⱼ[m]) = Hom(k, k) ≠ 0`. Both objects are simple in
   some heart, but in different ones.
-- `{k ⊕ k}` in `Dᵇ(Vect_k)` satisfies every condition but the division-ring one, since
+- `{k ⊕ k}` in `Dᵇ(Vect_k^{fd})` satisfies every condition but the division-ring one, since
   `End(k ⊕ k) = M₂(k)`.
+- In the zero triangulated category the empty family is simple-minded: it is the set of simple
+  objects of the heart of the only t-structure there, as §1.5 requires. Reading generation as
+  Mathlib's `IsClassicalTriangulatedGenerator` alone would reject it, since the `triangEnvelope`
+  of the empty property is empty and so does not contain the zero object.
 
 ### 1.2 Reordering filtrations
 
@@ -332,23 +338,26 @@ idempotent of an object of `E` splits in `E` and its image in `C` is unique up t
 
 ### 1.4 From a simple-minded collection to a t-structure
 
-Prove (Koenig–Yang; Al-Nofayee, *Simple objects in the heart of a t-structure*; the statement for
-arbitrary index types and arbitrary triangulated categories):
+Prove (Koenig–Yang, Proposition 5.4, there for finite collections in `Dᵇ(mod Λ)` and in Hom-finite
+Krull–Schmidt triangulated categories; Al-Nofayee, *Simple objects in the heart of a t-structure*;
+the statement here is for arbitrary index types and arbitrary triangulated categories):
 `exists_tStructure_of_isSimpleMinded` and `tStructure_eq_of_isSimpleMinded` of `Suggested.lean`.
 For `S` simple-minded, `t.le 0 = extensionClosure (shifts S (Set.Ici 0))` and
 `t.ge 0 = extensionClosure (shifts S (Set.Iic 0))` define a bounded t-structure; its heart is
 `extensionClosure (shifts S {0})`, a length category whose simple objects are exactly the `Sᵢ` up to
-isomorphism; and it is the unique bounded t-structure whose heart contains every `Sᵢ`.
+isomorphism; and it is the only t-structure, bounded or not, whose heart contains every `Sᵢ`.
 
 The route: let `E = extensionClosure (shifts S Set.univ)`, a triangulated subcategory (§0.1).
 Orthogonality `Hom(t.le 0, (t.ge 0)[−1]) = 0` follows from the first condition of §1.1; truncation
 triangles come from cutting an ordered filtration (§1.2) at the first factor of negative shift; so
 the two properties form a bounded t-structure on `E`. By §1.3 `E` is closed under retracts, so it
 contains the thick closure of `S`, which is `C`; in the heart, a nonzero subobject of `Sᵢ` has a first factor
-`Sⱼ` mapping nonzero to `Sᵢ`, so `j = i` and it is all of `Sᵢ`; uniqueness from BridgelandStability
-§1.1 (a bounded t-structure is determined by its heart) and §0.2.
+`Sⱼ` mapping nonzero to `Sᵢ`, so `j = i` and it is all of `Sᵢ`. Uniqueness: a t-structure `t'` whose
+heart contains every `Sᵢ` has `t.le 0 ⊆ t'.le 0` and `t.ge 0 ⊆ t'.ge 0`, since aisles and coaisles
+are closed under extensions; as `t'.le 0` is the left orthogonal of `t'.ge 1 ⊇ t.ge 1`, also
+`t'.le 0 ⊆ t.le 0`, and dually `t'.ge 0 ⊆ t.ge 0`.
 
-*Needs:* §§0.1–0.2, 1.1–1.3; BridgelandStability §1.1.
+*Needs:* §§0.1, 1.1–1.3.
 
 ### 1.5 The bijection
 
@@ -420,9 +429,9 @@ Let `𝒜` be a pretriangulated dg category over a field `k` (its `H⁰` is clos
 shifts of DGAInfinity §5.4 up to homotopy equivalence) with `H⁰(𝒜)` idempotent complete, and `G`
 an object generating `H⁰(𝒜)` as a thick subcategory. Prove that the dg Yoneda functor
 `Hom_𝒜(G, −) : 𝒜 → Mod(End_𝒜(G))` induces a triangle equivalence `H⁰(𝒜) ≃ Perf(End_𝒜(G))`
-sending `G` to the free module (Keller, *Deriving DG categories*, §4.3, and *On differential graded
-categories*, §3.6). This is the classical-generator form of the compact-generator theorem of
-DGAInfinity §6.4.
+sending `G` to the free module (Keller, *On differential graded categories*, Theorem 3.8(b)). This
+is the classical-generator form of the compact-generator theorem of DGAInfinity §6.4 (Keller,
+*Deriving DG categories*, §4.3, for stable categories of Frobenius categories).
 
 *Needs:* DGAInfinity §§5.4–5.5 (the Yoneda embedding of the pretriangulated envelope, `Perf` as
 thick closure of the representables), §6.1; Mathlib `IsIdempotentComplete`.
@@ -433,7 +442,8 @@ For a positive dg algebra `E` with primitive summands `P₁, …, P_r` (Conventi
 `(P₁, …, P_r)` is a simple-minded collection in `Perf(E)`: `Hom(Pᵢ, Pⱼ[m]) = eⱼ Hᵐ(E) eᵢ`, which
 vanishes for `m < 0`, and for `m = 0` is `δᵢⱼ Dᵢ`; generation because `E = ⊕ Pᵢ`. The heart of
 §1.4 is `extensionClosure {Pᵢ}`, and `⊕_{m} Hom(⊕Pᵢ, ⊕Pᵢ[m]) = H^*(E)` (Keller–Nicolás, *Weight
-structures and simple dg modules for positive dg algebras*).
+structures and simple dg modules for positive dg algebras*, Theorem 8.1, there for semisimple
+`H⁰(E)` with each `Hᵖ(E)` finitely generated over `H⁰(E)`; §1.4 makes the finiteness unnecessary).
 
 *Needs:* §§1.1, 1.4; DGAInfinity §§5.1, 5.5.
 
@@ -455,7 +465,8 @@ Layer 2.
   dual, DGAInfinity Layer 11), so `Dᵇ(mod Λ) ≃ Perf(k[y])`; `Hom(k, k[m]) = k` for every `m ≥ 0`,
   which the nonnegativity of `E` reflects.
 - `E = k[y]` with `|y| = 2` is positive, so `{E}` is simple-minded in `Perf(E)`, with heart
-  equivalent to `Vect_k`; here `Hom(E, E[2]) = k` while `Ext²` in the heart vanishes (§5.4 Checks).
+  equivalent to `Vect_k^{fd}`; here `Hom(E, E[2]) = k` while `Ext²` in the heart vanishes (§5.4
+  Checks).
 
 ## Layer 4: filtered triangulated categories and Beilinson's realization functor
 
@@ -487,7 +498,7 @@ Construct, following Beilinson's Appendix:
 **Checks.**
 - In the model of §4.2, `ω` is the underlying complex `F^{−∞} X` and `gr⁰` of the filtration with
   `F^n X = X` for `n ≤ 0` and `0` for `n > 0` is `X`.
-- In the model over `Vect_k`, take `X = i(k) ∈ DF(≤ 0)` and `Y = s(i(k)) ∈ DF(≥ 1)`. Then
+- In the model over `Vect_k^{fd}`, take `X = i(k) ∈ DF(≤ 0)` and `Y = s(i(k)) ∈ DF(≥ 1)`. Then
   `Hom(X, Y) = k`, `Hom(X, sY) = k` and composition with `α_Y` is the identity of `k`, while
   `Hom(Y, X) = 0`. An axiom system with the roles of `DF(≥ 1)` and `DF(≤ 0)` exchanged in the
   vanishing axiom would force `Hom(X, Y) = 0` and exclude the model.
@@ -516,8 +527,8 @@ cochain complexes in `A` (Beilinson, Appendix; BBD, §3.1).
 **Checks.**
 - In `DFᵇ(A)` with the standard `t`, the heart consists of the filtered complexes isomorphic to
   complexes with their stupid filtration `Fⁿ K = σ^{≥ n} K`, and the equivalence sends `K` to `K`;
-  using `t.le (−n)` in place of `t.le n` would put the stupid filtration of `K[1]` in the heart
-  instead.
+  using `t.le (−n)` in place of `t.le n` would exclude the stupid filtration of a complex `K`
+  concentrated in degree 1 with `K¹ ≠ 0`, whose `gr¹ = K¹[−1]` lies in degree 1 rather than −1.
 
 ### 4.4 The realization functor
 
@@ -525,8 +536,8 @@ Let `t` be bounded on `D` with heart `A` (identified through `e : A ≌ t.heart.
 let `D` have a filtered enhancement. Define `real` as the composite of the equivalence of §4.3 with
 the inclusion of the heart and `ω`, on bounded complexes; prove that it factors through
 `TauCeti.HomotopyCategory.Bounded A` and then through `Qh` to a functor `real : Dᵇ(A) → D`. Prove
-(`exists_realization` in `Suggested.lean`; BBD, §3.1, the construction of `real` and its
-exactness):
+(BBD, §3.1, the construction of `real` and its exactness; the first two items are
+`exists_realization` in `Suggested.lean`):
 
 - `real` is triangulated, t-exact for `(DerivedCategory.TStructure.t).onBounded` and `t`, and
   `real ∘ singleFunctor A 0 ≅ e.functor ⋙ t.heart.ι`;
@@ -534,7 +545,8 @@ exactness):
   `i ≤ 1` and injective for `i = 2` (BBD, Remark 3.1.17);
 - for the enhancement `DFᵇ(A)` of §4.2 and `D = Dᵇ(A)`, `real ≅ 𝟭`.
 
-*Needs:* §§4.1–4.3; Tau Ceti `TauCeti.HomotopyCategory.Bounded`, `TauCeti.DerivedCategory.Bounded.Qh`;
+*Needs:* §§4.1–4.3; Tau Ceti `TauCeti.HomotopyCategory.Bounded`, `TauCeti.DerivedCategory.Bounded.Qh`,
+`TauCeti.DerivedCategory.Bounded.singleFunctor`;
 Mathlib `DerivedCategory.Bounded`, `DerivedCategory.singleFunctor`, `Functor.TExact`,
 `TStructure.onBounded`, `Abelian.Ext`.
 
@@ -552,11 +564,13 @@ induction on `n`, and essential surjectivity because `t` is bounded and `F` is t
 *Needs:* §4.4; BridgelandStability §1.1; EtaleDualityAndPerverseSheaves §2.1.
 
 **Checks.**
-- For `D = Dᵇ(A)` every `f : X → Y[n]` with `n > 0` is effaced by an embedding of `Y` into the middle
-  term of the extension it represents (Yoneda), so `F = 𝟭` passes.
-- For `D = Perf(k[y])`, `|y| = 2`, with the t-structure of §3.2 (heart `≃ Vect_k`) and the filtered
-  enhancement of §5.5, the class `y : E → E[2]` is not effaceable, since every monomorphism in
-  `Vect_k` splits; so realization is not an equivalence.
+- For `D = Dᵇ(A)` every `f : X → Y[n]` with `n > 0` is effaced by the embedding of `Y` into the first
+  middle term `E₁` of a Yoneda extension `0 → Y → E₁ → ⋯ → E_n → X → 0` representing it, so
+  `F = 𝟭` passes.
+- For `D = Perf(k[y])`, `|y| = 2`, with the t-structure of §3.2 (heart `≃ Vect_k^{fd}`) and the
+  filtered enhancement of §5.5, the class `y : E → E[2]` is not effaceable, since every
+  monomorphism in `Vect_k^{fd}` splits; so realization is not an equivalence. This Check uses
+  §§3.2 and 5.5 as examples; they are not inputs of §4.5.
 
 ## Layer 5: the bounded derived ∞-category as a stable hull
 
@@ -599,19 +613,25 @@ with `ι_A : N(A) → Dᵇ(A)` the composite of the inclusion in degree 0 with t
 
 For a small additive `𝒜` and a stable `C`, prove that restriction along the inclusion in degree 0
 is an equivalence from exact functors `N_dg(Chᵇ(𝒜)) → C` to functors `N(𝒜) → C` preserving finite
-coproducts (Bunke–Cisinski–Kasprowski–Winges, the universal property of bounded complexes in an
-additive category; Sosnilo, the weight-complex form). The route: every bounded complex is an iterated
-cofiber of its stupid truncations, whose graded pieces are shifted objects of `𝒜`; extend by left
-Kan extension along `N(𝒜) ⊆ N_dg(Chᵇ(𝒜))` and check exactness on the cofiber sequences of stupid
-truncations, which are degreewise split (DerivedInfinityCategories §2.3.2).
+coproducts (Bunke–Cisinski–Kasprowski–Winges, Theorem 7.4.9; Sosnilo, Proposition 3.3(2), the
+weight-complex form). The route is that of Bunke–Cisinski–Kasprowski–Winges. The Yoneda functor
+identifies `N_dg(Chᵇ(𝒜))` with the smallest stable subcategory `K` of the stable `P_Σ(N(𝒜); Sp)`
+containing the representables (their Proposition 7.4.5 and its proof, through additive presheaves
+of abelian groups on `𝒜`). For small `C`, to which the general case reduces because the image of a
+functor out of a small category lies in a small stable subcategory, `Ind(C)` is presentable and
+stable, and since `P_Σ(N(𝒜); Sp)` is compactly generated by the shifts of the representables,
+exact functors `K → C` are the colimit-preserving functors `P_Σ(N(𝒜); Sp) → Ind(C)` that send the
+representables into `C`. By the universal property of the stable `P_Σ` (Part
+StableInfinityCategories §10.4; Sosnilo, Lemma 3.2) these are the functors `N(𝒜) → C` preserving
+finite coproducts.
 
-*Needs:* §5.1; DerivedInfinityCategories §§2.3.2, 2.4.1; Part StableInfinityCategories §§1.1, 2.1,
-2.3; Part LimitsAndKanExtensions §7 (left Kan extensions).
+*Needs:* §5.1; DerivedInfinityCategories §2.4.1; Part StableInfinityCategories §§1.1, 2.1, 2.3, 6.1,
+10.2–10.4; Part PresentableInfinityCategories §1.6.1; Part PresheavesAndCompletions §6.5.3.
 
 ### 5.3 The universal property of `Dᵇ(A)`
 
-Prove (Klemenc, *The stable hull of an exact ∞-category*, the identification of the stable hull of
-an ordinary exact category with its bounded derived ∞-category; Bunke–Cisinski–Kasprowski–Winges):
+Prove (Klemenc, *The stable hull of an exact ∞-category*, Theorem 1 and Corollary 3.29;
+Bunke–Cisinski–Kasprowski–Winges, Corollary 7.4.12):
 for a small abelian `A` and a small stable `C`, restriction along `ι_A` is an equivalence
 `stableHull : Fun^{ex}(Dᵇ(A), C) ≃ Fun^{sex}(N(A), C)` onto the full subcategory of short-exact
 functors (Convention 9). The route: the universal property of the Verdier quotient (Part
@@ -642,7 +662,8 @@ short-exact (Part StableInfinityCategories §3.3.1), and define `real_C : Dᵇ(A
 under `stableHull⁻¹`. Prove:
 
 - `real_C` is t-exact, restricts to the inclusion of the heart, and is unique up to a contractible
-  space of choices among exact functors with this restriction.
+  space of choices among exact functors with this restriction (Bunke–Cisinski–Kasprowski–Winges,
+  Remark 7.4.13).
 - On homotopy categories it induces bijections on `Extⁱ` for `i ≤ 1` and injections for `i = 2`;
   it is an equivalence iff it is fully faithful iff positive-degree maps between heart objects are
   effaceable (the conditions of §4.5).
@@ -658,7 +679,7 @@ DerivedInfinityCategories §5.6.1.
 - For `C = Dᵇ(A)`, `real_C ≃ 𝟭`.
 - For `C` the stable ∞-category of perfect modules over the formal dg algebra `k[y]`, `|y| = 2`
   (the dg nerve of DGAInfinity's perfect dg modules, with the t-structure of §3.2), `real_C` is
-  not full: `Ext²_{Vect_k}(k, k) = 0 → Hom(k, k[2]) = k`, injective and not surjective, as
+  not full: `Ext²_{Vect_k^{fd}}(k, k) = 0 → Hom(k, k[2]) = k`, injective and not surjective, as
   the second item allows.
 
 ### 5.5 Filtered objects as a filtered enhancement
@@ -687,10 +708,10 @@ stable (Part StableInfinityCategories §2.1) and §5.3 is natural in `C`, so
 `ihom`.
 
 **Checks.**
-- A functor exact in each variable need not be exact on the product: `⊗ : Dᵇ(Vect_k) ×
-  Dᵇ(Vect_k) → Dᵇ(Vect_k)` sends `(X, 0)` and `(0, Y)` to `0` but their sum `(X, Y)` to `X ⊗ Y`, so
-  it is not additive on the product; a universal property stated for exact functors out of the
-  product would not see the tensor product.
+- A functor exact in each variable need not be exact on the product:
+  `⊗ : Dᵇ(Vect_k^{fd}) × Dᵇ(Vect_k^{fd}) → Dᵇ(Vect_k^{fd})` sends `(X, 0)` and `(0, Y)` to `0` but
+  their sum `(X, Y)` to `X ⊗ Y`, so it is not additive on the product; a universal property stated
+  for exact functors out of the product would not see the tensor product.
 
 ### 6.2 The ∞-operads of exact categories
 
@@ -718,8 +739,9 @@ Part StableInfinityCategories §§1.1, 2.3.
 Prove that `Cat^{Ex,⊗} ⊆ Exc^⊗` is reflective at the level of multimorphisms: for every abelian
 colour `A` the map `ι_A` exhibits `Dᵇ(A)` as a localization, and for colours `X₁, …, Xₙ` and a stable
 colour `C`, precomposition with the units is an equivalence on multimorphism spaces (§6.1, together
-with the identity for stable colours). Deduce, by the argument of HA, Proposition 2.2.1.9 (there for
-symmetric monoidal localizations, here for a localization of ∞-operads with this property), that for
+with the identity for stable colours). Deduce, by the argument of HA, Proposition 2.2.1.9 (stated
+there for a coCartesian fibration of ∞-operads, which the proof of its part (1) uses only to
+recognise the localizing maps; here the multimorphism condition above recognises them), that for
 every ∞-operad `O` the inclusion `Alg_O(Cat^{Ex,⊗}) ⊆ Alg_O(Exc^⊗)` has a left adjoint whose
 underlying functor on colours is `Dᵇ`, and whose unit on an `O`-algebra `A` in `Ab^{ex,⊗}` is an
 `O`-algebra map `N(A) → Dᵇ(A)`.
@@ -776,14 +798,9 @@ inclusion of the heart.
 
 ## Downstream consumers
 
-- StratifiedAlgebras (open PR 3393) S7.4: the recognition of strictly full exceptional sequences
-  produces a highest weight heart inside `Dᵇ(𝒞)` and compares bounded derived categories of hearts;
-  §§4.4–4.5 and 5.4 supply the realization functor and its equivalence criterion.
-- BridgelandStability §8.2 treats stability conditions with a fixed finite-length heart; §1.5
-  identifies these hearts with simple-minded collections, and §2.1 counts them for
-  finite-dimensional algebras.
-- TiltingTheory T3.3: §2.2 transports the standard simple-minded collection along its derived
-  equivalence.
+- StratifiedAlgebras S7.4 compares the bounded derived category of an abelian category with that of
+  a finite highest weight category; §§4.4–4.5 and 5.4 give a realization functor and an equivalence
+  criterion that such a comparison can use.
 
 ## Scope and ownership
 
@@ -803,14 +820,14 @@ hull, the little cubes operads `E_k^⊗`, monoidal bounded derived ∞-categorie
 realization (Layer 6).
 
 Not owned here: t-structures, hearts, truncations and t-exact functors (Mathlib); the abelian
-structure on the heart (Tau Ceti) and the cohomology functors of a t-structure
-(EtaleDualityAndPerverseSheaves §2.1); bounded hearts, `K₀` of a heart, Jordan–Hölder multiplicities
-in finite-length abelian categories and stability conditions (BridgelandStability); stable
-∞-categories, their t-structures, filtered objects, Verdier quotients, `D⁻(A)`, `D(A)` and their
-universal properties (InfinityCategoryTheory, open PR 2270); dg categories, perfect modules, dg
-quotients, Morita theory and Koszul duality (DGAInfinity); ∞-operads, `Assoc^⊗` and operadic
-algebras (GeneralizedCohomology G2.11, EnhancedDerivedSheaves E5:abstract); classical tilting
-modules and their derived equivalences (TiltingTheory); filtered derived categories of rings
+structure on the heart and the cohomology functors of a t-structure (EtaleDualityAndPerverseSheaves
+§2.1); bounded hearts, `K₀` of a heart, Jordan–Hölder multiplicities in finite-length abelian
+categories and stability conditions (BridgelandStability); stable ∞-categories, their t-structures,
+filtered objects, Verdier quotients, `D⁻(A)`, `D(A)` and their universal properties
+(InfinityCategoryTheory); dg categories, perfect modules, dg quotients, Morita theory and Koszul
+duality (DGAInfinity); ∞-operads, `Assoc^⊗` and operadic algebras (GeneralizedCohomology G2.11,
+EnhancedDerivedSheaves E5:abstract); classical tilting modules and their derived equivalences
+(TiltingTheory); filtered derived categories of rings
 (DerivedDeRhamCohomology §1.14); exact ∞-categories in Barwick's sense and their stable hulls in
 general (only abelian sources are treated here); silting objects, co-t-structures, mutation, and the
 remaining Koenig–Yang correspondences between silting objects, simple-minded collections and
@@ -835,11 +852,11 @@ declarations listed under "From Tau Ceti" and "From Mathlib".
   `ObjectProperty.IsTriangulated`, `ObjectProperty.extensionProduct`,
   `ObjectProperty.extensionProductIter`, `ObjectProperty.triangEnvelope`,
   `ObjectProperty.IsClassicalTriangulatedGenerator`, `ObjectProperty.IsStableUnderRetracts`,
-  `Functor.essImage`.
+  `Functor.essImage`, `CategoryTheory.Limits.IsZero`.
 - `CategoryTheory.Triangulated.TStructure` with `le`, `ge`, `heart`, `bounded`, `truncLE`,
   `truncGE`, `TStructure.onBounded`; `Functor.TExact`, `Functor.LeftTExact`,
   `Functor.RightTExact`.
-- `HasDerivedCategory`, `DerivedCategory`, `DerivedCategory.Bounded`, `DerivedCategory.Bounded.ι`,
+- `HasDerivedCategory`, `DerivedCategory`, `DerivedCategory.Bounded`,
   `DerivedCategory.TStructure.t`, `DerivedCategory.singleFunctor`, `Abelian.Ext`.
 - `CategoryTheory.Abelian`, `CategoryTheory.Simple`, `IsArtinianObject`, `IsNoetherianObject`,
   `CategoryTheory.Linear`, `IsIdempotentComplete`, `FGModuleCat` with its `Abelian` instance for
@@ -859,8 +876,9 @@ declarations listed under "From Tau Ceti" and "From Mathlib".
 
 ### From EtaleDualityAndPerverseSheaves
 
-- §2.1 (*The abstract heart and its cohomology*): `H⁰_t` and `Hⁿ_t`, homological, valued in the
-  heart, detecting bounded objects and their aisles.
+- §2.1 (*The abstract heart and its cohomology*): the abelian structure on the heart, whose short
+  exact sequences are the distinguished triangles with vertices in the heart; `H⁰_t` and `Hⁿ_t`,
+  homological, valued in the heart, detecting bounded objects and their aisles.
 - §2.2 (*Exact functors and recollement*): left, right and t-exact functors.
 
 ### From DerivedDeRhamCohomology
@@ -884,22 +902,24 @@ declarations listed under "From Tau Ceti" and "From Mathlib".
 - Layer 11 (*relative quadratic and derived Koszul duality*): the Koszul dual of `k[x]/(x²)`, used in
   a Check.
 
-### From InfinityCategoryTheory (open PR 2270)
+### From InfinityCategoryTheory
 
 Part StableInfinityCategories:
 - §1.1 (stable ∞-categories), §1.7 (the triangulated homotopy category), §2.1 (stable subcategories
   and functor ∞-categories), §2.3 (exact functors), §3.1.2 (t-structures on stable ∞-categories),
   §3.3.1 and §3.3.3 (the abelian heart, short exact sequences as fiber sequences, the heart as a
-  nerve), §3.5.1 (t-exact functors), §§4.1.1–4.1.3 (complexes and filtered objects), §§6.3.1–6.3.3
-  (Verdier quotients, their homotopy categories and universal property), §8.1.1 (bounded
-  t-structures).
+  nerve), §3.5.1 (t-exact functors), §§4.1.1–4.1.3 (complexes and filtered objects), §6.1 (`Ind` of
+  a small stable ∞-category is stable), §§6.3.1–6.3.3 (Verdier quotients, their homotopy categories
+  and universal property), §8.1.1 (bounded t-structures), §§10.2–10.4 (the stable `P_Σ`, its compact
+  generators and its universal property).
 
 Part DerivedInfinityCategories:
-- §2.3.2 (homotopy pushouts along degreewise split maps), §2.4.1 and §2.4.3 (stability of
-  `N_dg(Ch(A))` and the comparison with Mathlib's homotopy category), §4.2.1 and §4.5.1 (`D⁻(A)`,
-  its t-structure and heart), §5.6.1 (the recognition criterion for `D⁻`, HA Proposition 1.3.3.7).
+- §2.4.1 and §2.4.3 (stability of `N_dg(Ch(A))` and the comparison with Mathlib's homotopy
+  category), §4.2.1 and §4.5.1 (`D⁻(A)`, its t-structure and heart), §5.6.1 (the recognition
+  criterion for `D⁻`, HA Proposition 1.3.3.7).
 
-Part LimitsAndKanExtensions §7 (left Kan extensions).
+Part PresentableInfinityCategories §1.6.1 (`Ind` of a small ∞-category with finite colimits is
+presentable). Part PresheavesAndCompletions §6.5.3 (the universal property of `Ind`).
 
 ### From GeneralizedCohomology
 
@@ -913,21 +933,15 @@ Part LimitsAndKanExtensions §7 (left Kan extensions).
 
 ### From Tau Ceti
 
-Paths are under `TauCeti/` on `main`. At this repository's pin the abelian-heart and homology files
-under `CategoryTheory/Triangulated/TStructure/` do not exist; they are on `main`.
+Paths are under `TauCeti/`.
 
-- *Abelian heart* (`CategoryTheory/Triangulated/TStructure/Heart.lean`):
-  `CategoryTheory.Triangulated.TStructure.heartAbelian`,
-  `CategoryTheory.Triangulated.TStructure.instAbelianHeartFullSubcategory`,
-  `CategoryTheory.Triangulated.TStructure.shortExact_iff_exists_distTriang`.
-- *Homology of a t-structure* (`CategoryTheory/Triangulated/TStructure/Homology.lean`):
-  `CategoryTheory.Triangulated.TStructure.homologyZero`.
 - *Grothendieck groups*: `TauCeti.TriangulatedK0`, `TauCeti.AbelianK0`, `TauCeti.simpleClassBasis`,
   `TauCeti.finiteModulesExactStructure_eq_abelian`.
 - *Bounded homotopy and derived categories*
   (`Algebra/Homology/HomotopyCategory/Bounded/Basic.lean`,
   `Algebra/Homology/DerivedCategory/Bounded/`): `TauCeti.HomotopyCategory.Bounded`,
-  `TauCeti.DerivedCategory.Bounded.Qh`, `CategoryTheory.Functor.mapBoundedDerivedCategory`.
+  `TauCeti.DerivedCategory.Bounded.Qh`, `TauCeti.DerivedCategory.Bounded.singleFunctor`,
+  `CategoryTheory.Functor.mapBoundedDerivedCategory`.
 - *DG categories and the dg nerve*: `TauCeti.linearHomComplexEnrichedCategory`,
   `TauCeti.DGFullSubcategory`, `TauCeti.dgNerve`, `TauCeti.dgNerve.quasicategory`,
   `TauCeti.dgNerve.homotopyCategoryEquiv`.
@@ -943,23 +957,25 @@ under `CategoryTheory/Triangulated/TStructure/` do not exist; they are on `main`
   Geometry, Lecture Notes in Math. 1289 (1987), Appendix (f-categories, the forgetful functor, the
   filtered t-structure and the realization functor).
 - **[BCKW]** U. Bunke, D.-C. Cisinski, D. Kasprowski, C. Winges, *Controlled objects in left-exact
-  ∞-categories and the Novikov conjecture*, the universal properties of bounded complexes and of
-  bounded derived ∞-categories.
+  ∞-categories and the Novikov conjecture*, arXiv:1911.02338v3 (whose numbering is cited), §7.4: the
+  universal properties of bounded complexes and of bounded derived ∞-categories.
 - **[HA]** J. Lurie, *Higher Algebra*, version of 18 September 2017: §1.3.3 (universal property of
   `D⁻(A)`, Proposition 1.3.3.7), §2.1.1 (operadic nerve), §2.2.1 (localizations of ∞-operads,
   Proposition 2.2.1.9), §2.4.1 (cartesian structures), §4.8.1 (tensor products of ∞-categories),
   §5.1 (little cubes, Definition 5.1.0.2, Example 5.1.0.7, Example 5.1.2.4).
 - **[JS]** A. Joyal, R. Street, *Braided tensor categories*, Adv. Math. 102 (1993).
 - **[K94]** B. Keller, *Deriving DG categories*, Ann. Sci. ÉNS 27 (1994).
-- **[K06]** B. Keller, *On differential graded categories*, Proc. ICM 2006.
+- **[K06]** B. Keller, *On differential graded categories*, Proc. ICM 2006; cited by the numbering
+  of arXiv:math/0601185v5.
 - **[KN]** B. Keller, P. Nicolás, *Weight structures and simple dg modules for positive dg
-  algebras*, Int. Math. Res. Not. (2013).
+  algebras*, Int. Math. Res. Not. (2013); cited by the numbering of arXiv:1009.5904v3.
 - **[Kl]** J. Klemenc, *The stable hull of an exact ∞-category*, Homology Homotopy Appl. 24(2)
-  (2022), 195–220.
+  (2022), 195–220; cited by the numbering of arXiv:2010.04957v2.
 - **[KY]** S. Koenig, D. Yang, *Silting objects, simple-minded collections, t-structures and
-  co-t-structures for finite-dimensional algebras*, Doc. Math. 19 (2014).
+  co-t-structures for finite-dimensional algebras*, Doc. Math. 19 (2014); cited by the numbering of
+  arXiv:1203.5657v4.
 - **[LC]** J. Le, X.-W. Chen, *Karoubianness of a triangulated category*, J. Algebra 310 (2007).
 - **[R]** J. Rickard, *Equivalences of derived categories for symmetric algebras*, J. Algebra 257
   (2002).
 - **[So]** V. Sosnilo, *Theorem of the heart in negative K-theory for weight structures*, Doc. Math.
-  24 (2019).
+  24 (2019); cited by the numbering of arXiv:1705.07995v2.

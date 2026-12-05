@@ -1,13 +1,5 @@
-import Mathlib.CategoryTheory.Triangulated.TStructure.Heart
-import Mathlib.CategoryTheory.Triangulated.TStructure.TExact
-import Mathlib.CategoryTheory.Triangulated.TStructure.Induced
-import Mathlib.CategoryTheory.Triangulated.Generators
-import Mathlib.CategoryTheory.Triangulated.Subcategory
-import Mathlib.CategoryTheory.Simple
-import Mathlib.CategoryTheory.Subobject.ArtinianObject
-import Mathlib.CategoryTheory.Subobject.NoetherianObject
-import Mathlib.Algebra.Homology.DerivedCategory.TStructure
-import Mathlib.Algebra.Category.FGModuleCat.Abelian
+import Mathlib
+import TauCeti.Algebra.Homology.DerivedCategory.Bounded.Basic
 
 /-!
 # Realization functors and simple-minded collections: target signatures
@@ -23,30 +15,41 @@ Conventions (README, "Conventions"): `C` and `D` are pretriangulated categories 
 with the octahedral axiom; t-structures are Mathlib's `TStructure`, cohomologically indexed, with
 heart `t.heart = t.le 0 ⊓ t.ge 0`; a t-structure is bounded when every object satisfies
 `t.bounded`; the extension closure of an object property is the least isomorphism-closed property
-containing it and the zero objects that is closed under extensions in distinguished triangles;
-filtered triangulated categories follow Beilinson: decreasing filtrations, `s` raises the
-filtration index, `DF(≥ 1) = s(DF(≥ 0))`, and `α : 𝟭 ⟶ s`.
+containing it and the zero objects that is closed under extensions in distinguished triangles; a
+family generates when every object is zero or lies in Mathlib's `triangEnvelope` of its members
+(the envelope of the empty family is empty, so the zero objects are added); filtered triangulated
+categories follow Beilinson: decreasing filtrations, `s` raises the filtration index,
+`DF(≥ 1) = s(DF(≥ 0))`, and `α : 𝟭 ⟶ s`.
 
 Stated here:
 
 * simple-minded collections, and the theorem that a simple-minded collection is the set of simple
-  objects of the finite-length heart of a unique bounded t-structure (Layer 1), with its converse;
+  objects of the finite-length heart of a bounded t-structure, the only t-structure whose heart
+  contains it (Layer 1), with its converse;
 * the count of a simple-minded collection in the bounded derived category of finitely generated
   modules over a finite-dimensional algebra (Layer 2);
 * filtered triangulated categories in Beilinson's sense, the realization functor of a bounded
-  t-structure with a filtered enhancement, and the effaceability criterion for it to be an
-  equivalence (Layer 4).
+  t-structure with a filtered enhancement with its comparison of `Ext` groups in degrees at most
+  two, and the effaceability criterion for it to be an equivalence (Layer 4).
 
-The ∞-categorical layers (5 and 6) and the dg layer (3) are not prototyped here: their vocabulary
-is that of the InfinityCategoryTheory family and of DGAInfinity, which are roadmap targets and not
-yet Lean declarations at this repository's pin.
+Not statable at the pins, and not stated here:
+
+* the dg description of Layer 3 (§3.3, with §§3.1–3.2): it needs the perfect derived category
+  `Perf(E)` of a dg algebra as a triangulated category. Tau Ceti has dg categories, dg modules over
+  a dg algebra and their quasi-isomorphisms, but neither the derived category of a dg algebra as a
+  triangulated category nor its perfect part;
+* the stable-hull universal property of `Dᵇ(A)`, the realization functor of a bounded t-structure
+  on a stable ∞-category, and their multi-variable and monoidal forms (Layers 5 and 6): they need
+  stable ∞-categories, exact functors between them, Verdier quotients and t-structures of stable
+  ∞-categories, and ∞-operads. Tau Ceti has the dg nerve of a dg category and its quasicategory
+  structure, and none of these.
 -/
 
 namespace TauCetiRoadmap.RealizationAndSimpleMindedCollections
 
 open CategoryTheory Limits Pretriangulated Triangulated
 
-universe w v u v' u'
+universe w v u v' u' v₁ u₁
 
 section Triangulated
 
@@ -66,17 +69,18 @@ def shifts {ι : Type w} (S : ι → C) (I : Set ℤ) : ObjectProperty C :=
 def HasLengthHeart (t : TStructure C) : Prop :=
   ∀ X : t.heart.FullSubcategory, IsArtinianObject X ∧ IsNoetherianObject X
 
-/-- Layer 1 (Koenig–Yang, Definition of a simple-minded collection, for an arbitrary index type):
-no maps to negative shifts, Schur orthogonality in degree zero, and generation of `C` as a thick
-subcategory. -/
+/-- Layer 1 (Koenig–Yang, Definition 3.2, there for finite collections; here for an arbitrary
+index type): no maps to negative shifts, Schur orthogonality in degree zero, and generation of `C`
+as a thick subcategory, which contains the zero objects, so that the empty family generates the
+zero category. -/
 structure IsSimpleMinded {ι : Type w} (S : ι → C) : Prop where
   not_isZero : ∀ i, ¬ IsZero (S i)
   hom_shift_neg_eq_zero : ∀ (i j : ι) (m : ℤ), m < 0 → ∀ f : S i ⟶ (S j)⟦m⟧, f = 0
   hom_eq_zero_of_ne : ∀ i j : ι, i ≠ j → ∀ f : S i ⟶ S j, f = 0
   isIso_of_ne_zero : ∀ (i : ι) (f : S i ⟶ S i), f ≠ 0 → IsIso f
-  isClassicalTriangulatedGenerator : (ObjectProperty.ofObj S).IsClassicalTriangulatedGenerator
+  generates : ∀ X : C, IsZero X ∨ (ObjectProperty.ofObj S).triangEnvelope X
 
-/-- Layer 1, §1.3: a simple-minded collection is the set of simple objects of the length heart of
+/-- Layer 1, §1.4: a simple-minded collection is the set of simple objects of the length heart of
 a bounded t-structure, whose aisle, coaisle and heart are extension closures of shifts. -/
 theorem exists_tStructure_of_isSimpleMinded {ι : Type w} (S : ι → C) (hS : IsSimpleMinded S) :
     ∃ t : TStructure C, (∀ X, t.bounded X) ∧ HasLengthHeart t ∧
@@ -88,14 +92,14 @@ theorem exists_tStructure_of_isSimpleMinded {ι : Type w} (S : ι → C) (hS : I
         ∀ X : t.heart.FullSubcategory, Simple X → ∃ i, Nonempty (X.obj ≅ S i) := by
   sorry
 
-/-- Layer 1, §1.3: the bounded t-structure of a simple-minded collection is unique. -/
+/-- Layer 1, §1.4: there is at most one t-structure whose heart contains every member of a
+simple-minded collection; no boundedness is assumed. -/
 theorem tStructure_eq_of_isSimpleMinded {ι : Type w} (S : ι → C) (t₁ t₂ : TStructure C)
-    (h₁ : ∀ X, t₁.bounded X) (h₂ : ∀ X, t₂.bounded X)
     (hS₁ : ∀ i, t₁.heart (S i)) (hS₂ : ∀ i, t₂.heart (S i)) (hS : IsSimpleMinded S) :
     t₁ = t₂ := by
   sorry
 
-/-- Layer 1, §1.4: the simple objects of a bounded length heart, one in each isomorphism class,
+/-- Layer 1, §1.5: the simple objects of a bounded length heart, one in each isomorphism class,
 form a simple-minded collection. -/
 theorem isSimpleMinded_of_hasLengthHeart (t : TStructure C) (ht : ∀ X, t.bounded X)
     (hlen : HasLengthHeart t) {ι : Type w} (S : ι → t.heart.FullSubcategory)
@@ -133,7 +137,7 @@ end FiniteDimensionalAlgebra
 
 section Filtered
 
-variable {DF : Type u} [Category.{v} DF] [Preadditive DF] [HasZeroObject DF] [HasShift DF ℤ]
+variable {DF : Type u₁} [Category.{v₁} DF] [Preadditive DF] [HasZeroObject DF] [HasShift DF ℤ]
   [∀ n : ℤ, (shiftFunctor DF n).Additive] [Pretriangulated DF] [IsTriangulated DF]
 
 /-- Layer 4, §4.1 (Beilinson, Appendix, the definition of an f-category, in the form of the
@@ -172,20 +176,28 @@ structure IsFilteredEnhancement (ge0 le0 : ObjectProperty DF) (s : DF ⥤ DF) [s
   faithful : i.Faithful
   essImage_eq : i.essImage = ge0 ⊓ le0
 
-/-- Layer 4, §4.4 (BBD, §3.1; Beilinson, Appendix): a bounded t-structure on `D` with a filtered
-enhancement has a t-exact triangulated realization functor from the bounded derived category of
-its heart, extending the inclusion of the heart. -/
+/-- Layer 4, §4.4 (BBD, §3.1 and Remark 3.1.17; Beilinson, Appendix): a bounded t-structure on
+`D` with a filtered enhancement has a t-exact triangulated realization functor from the bounded
+derived category of its heart, extending the inclusion of the heart, and inducing bijections
+`Extⁱ_A(X, Y) → Hom_D(X, Y[i])` for `i ≤ 1` and injections for `i = 2`. -/
 theorem exists_realization (A : Type u) [Category.{v} A] [Abelian A]
     [HasDerivedCategory.{w} A] (t : TStructure D) (ht : ∀ X, t.bounded X)
     (e : A ≌ t.heart.FullSubcategory)
     (ge0 le0 : ObjectProperty DF) (s : DF ⥤ DF) [s.CommShift ℤ] [s.IsTriangulated]
     [s.IsEquivalence] (α : 𝟭 DF ⟶ s) (i : D ⥤ DF) [i.CommShift ℤ] [i.IsTriangulated]
     (hDF : IsFilteredEnhancement ge0 le0 s α i) :
-    ∃ (F : DerivedCategory.Bounded A ⥤ D) (_ : F.CommShift ℤ) (_ : F.IsTriangulated)
-      (G : A ⥤ DerivedCategory.Bounded A),
-      Nonempty (G ⋙ DerivedCategory.Bounded.ι ≅ DerivedCategory.singleFunctor A 0) ∧
-      Nonempty (G ⋙ F ≅ e.functor ⋙ t.heart.ι) ∧
-      F.TExact (DerivedCategory.TStructure.t : TStructure (DerivedCategory A)).onBounded t := by
+    ∃ (F : DerivedCategory.Bounded A ⥤ D) (_ : F.CommShift ℤ) (_ : F.IsTriangulated),
+      Nonempty (TauCeti.DerivedCategory.Bounded.singleFunctor A 0 ⋙ F ≅ e.functor ⋙ t.heart.ι) ∧
+      F.TExact (DerivedCategory.TStructure.t : TStructure (DerivedCategory A)).onBounded t ∧
+      ∀ (X Y : A) (n : ℤ),
+        (n ≤ 1 → Function.Bijective
+          (fun f : (TauCeti.DerivedCategory.Bounded.singleFunctor A 0).obj X ⟶
+              ((TauCeti.DerivedCategory.Bounded.singleFunctor A 0).obj Y)⟦n⟧ ↦
+            F.map f ≫ (F.commShiftIso n).hom.app _)) ∧
+        (n = 2 → Function.Injective
+          (fun f : (TauCeti.DerivedCategory.Bounded.singleFunctor A 0).obj X ⟶
+              ((TauCeti.DerivedCategory.Bounded.singleFunctor A 0).obj Y)⟦n⟧ ↦
+            F.map f ≫ (F.commShiftIso n).hom.app _)) := by
   sorry
 
 /-- Layer 4, §4.5 (BBD, Proposition 3.1.16): a triangulated functor out of the bounded derived
@@ -194,9 +206,9 @@ positive-degree maps between heart objects are effaceable. -/
 theorem isEquivalence_iff_effaceable (A : Type u) [Category.{v} A] [Abelian A]
     [HasDerivedCategory.{w} A] (t : TStructure D) (ht : ∀ X, t.bounded X)
     (e : A ≌ t.heart.FullSubcategory) (F : DerivedCategory.Bounded A ⥤ D) [F.CommShift ℤ]
-    [F.IsTriangulated] (G : A ⥤ DerivedCategory.Bounded A)
-    (hG : Nonempty (G ⋙ DerivedCategory.Bounded.ι ≅ DerivedCategory.singleFunctor A 0))
-    (hF : Nonempty (G ⋙ F ≅ e.functor ⋙ t.heart.ι)) :
+    [F.IsTriangulated]
+    (hF : Nonempty (TauCeti.DerivedCategory.Bounded.singleFunctor A 0 ⋙ F ≅
+      e.functor ⋙ t.heart.ι)) :
     F.IsEquivalence ↔ ∀ (X Y : t.heart.FullSubcategory) (n : ℤ), 0 < n →
       ∀ f : X.obj ⟶ Y.obj⟦n⟧, ∃ (Y' : t.heart.FullSubcategory) (j : Y ⟶ Y'),
         Mono j ∧ f ≫ (shiftFunctor D n).map j.hom = 0 := by
