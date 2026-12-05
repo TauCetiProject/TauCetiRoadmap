@@ -682,7 +682,8 @@ first two items are `exists_realization` in `Suggested.lean`):
 - `real` is triangulated, t-exact for `(DerivedCategory.TStructure.t).onBounded` and `t`, and
   `real ∘ singleFunctor A 0 ≅ e.functor ⋙ t.heart.ι`;
 - for `X, Y ∈ A` the maps `Extⁱ_A(X, Y) = Hom_{Dᵇ(A)}(X, Y[i]) → Hom_D(X, Y[i])` are bijective for
-  `i ≤ 1` and injective for `i = 2` (BBD, Remark 3.1.17); for `i = 1` the composite with the
+  `i ≤ 1` and injective for `i = 2` (BBD, Remark 3.1.17; the case `i ≤ 1` is restated in
+  Psaroudakis–Vitória, Theorem 3.11(ii)); for `i = 1` the composite with the
   identification of Yoneda `Ext¹_A` with `Hom_{Dᵇ(A)}(X, Y[1])` is Dyer's bijection of §0.6 for the
   heart of `t`;
 - for the enhancement `DFᵇ(A)` of §4.2 and `D = Dᵇ(A)`, `real ≅ 𝟭`.
@@ -706,7 +707,8 @@ Mathlib `DerivedCategory.Bounded`, `DerivedCategory.singleFunctor`, `Functor.TEx
 ### 4.5 When realization is an equivalence
 
 For `real` as in §4.4, and more generally for any triangulated `F : Dᵇ(A) → D` extending the
-inclusion of the heart, prove (BBD, Proposition 3.1.16; `isEquivalence_iff_effaceable` in
+inclusion of the heart, prove (BBD, Proposition 3.1.16, restated with the effaceability conditions as Psaroudakis–Vitória,
+Theorem 3.11(iii)–(iv); `isEquivalence_iff_effaceable` in
 `Suggested.lean`) that the following are equivalent: `F` is an equivalence; `F` is fully faithful;
 the maps `Extⁱ_A(X, Y) → Hom_D(X, Y[i])` are bijective for all `i`; for all `X, Y ∈ A`, `n > 0` and
 `f : X → Y[n]` there is a monomorphism `j : Y ↪ Y'` in `A` with `j[n] ∘ f = 0`; and the dual
@@ -1215,8 +1217,9 @@ Paths are under `TauCeti/`.
   (2015), 2160–2186; cited by the numbering of arXiv:1212.5232v4: Definition 2.2 (additive
   ∞-categories), Definition 3.1 (exact ∞-categories), Example 3.5, Definition 4.1 (exact functors).
 - **[BBD]** A. Beilinson, J. Bernstein, P. Deligne, *Faisceaux pervers*, Astérisque 100 (1982),
-  §1.3 (t-structures and hearts) and §3.1 (filtered derived categories, the realization functor,
-  Proposition 3.1.16 and Remark 3.1.17).
+  1.1.11 (the `3 × 3` diagram), §1.3 (t-structures and hearts) and §3.1 (filtered derived
+  categories, the realization functor, Proposition 3.1.16 and Remark 3.1.17); these numbers are
+  cited as quoted in [PV], Remark 3.10, Theorem 3.11 and its proof.
 - **[Be]** A. Beilinson, *On the derived category of perverse sheaves*, in K-theory, Arithmetic and
   Geometry, Lecture Notes in Math. 1289 (1987), Appendix (f-categories, the forgetful functor, the
   filtered t-structure and the realization functor).
@@ -1228,8 +1231,8 @@ Paths are under `TauCeti/`.
   21 October 2005, https://academicweb.nd.edu/~dyer/papers/extri.pdf: Lemma 1.4(f), Theorem 2.1
   and its proof (§§2.2–2.4), and the Remarks after the statement in the introduction.
 - **[HA]** J. Lurie, *Higher Algebra*, version of 18 September 2017: §1.3.3 (universal property of
-  `D⁻(A)`, Proposition 1.3.3.7), §2.1.1 (operadic nerve), §2.2.1 (localizations of ∞-operads,
-  Proposition 2.2.1.9), §2.4.1 (cartesian structures), §4.8.1 (tensor products of ∞-categories),
+  `D⁻(A)`, Proposition 1.3.3.7), §2.1.1 (operadic nerve), §2.2.1 (subcategories and localizations of
+  O-monoidal ∞-categories, Proposition 2.2.1.9), §2.4.1 (cartesian structures), §4.8.1 (tensor products of ∞-categories),
   §5.1 (little cubes, Definition 5.1.0.2, Example 5.1.0.7, Example 5.1.2.4).
 - **[JS]** A. Joyal, R. Street, *Braided tensor categories*, Adv. Math. 102 (1993).
 - **[K94]** B. Keller, *Deriving DG categories*, Ann. Sci. ÉNS 27 (1994).
@@ -1244,7 +1247,7 @@ Paths are under `TauCeti/`.
   arXiv:1203.5657v4.
 - **[LC]** J. Le, X.-W. Chen, *Karoubianness of a triangulated category*, J. Algebra 310 (2007).
 - **[Ne]** A. Neeman, *Some new axioms for triangulated categories*, J. Algebra 139 (1991), 221–255,
-  Definition 2.4 (middling good morphisms of triangles).
+  Definition 2.4 (middling good morphisms of triangles), as quoted in [PV], Remark 3.10.
 - **[PV]** C. Psaroudakis, J. Vitória, *Realisation functors in tilting theory*, Math. Z. (2018),
   doi:10.1007/s00209-017-1923-y, with Appendix A by E. Cabezuelo Fernández and O. M. Schnürer; cited by the numbering of
   arXiv:1511.02677v3: Definition 3.1, Remarks 3.10 and 3.12, Theorem 3.11, Appendix A (axiom (fcat7),

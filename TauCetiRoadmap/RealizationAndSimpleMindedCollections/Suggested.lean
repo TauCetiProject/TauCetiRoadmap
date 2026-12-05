@@ -247,9 +247,10 @@ theorem exists_realization (A : Type u) [Category.{v} A] [Abelian A]
             F.map f ≫ (F.commShiftIso n).hom.app _)) := by
   sorry
 
-/-- Layer 4, §4.5 (BBD, Proposition 3.1.16): a triangulated functor out of the bounded derived
-category of the heart, extending the inclusion of the heart, is an equivalence exactly when the
-positive-degree maps between heart objects are effaceable. -/
+/-- Layer 4, §4.5 (BBD, Proposition 3.1.16; Psaroudakis–Vitória, Theorem 3.11(iii)–(iv)): a
+triangulated functor out of the bounded derived category of the heart, extending the inclusion of
+the heart, is an equivalence exactly when the positive-degree maps between heart objects are
+effaceable. -/
 theorem isEquivalence_iff_effaceable (A : Type u) [Category.{v} A] [Abelian A]
     [HasDerivedCategory.{w} A] (t : TStructure D) (ht : ∀ X, t.bounded X)
     (e : A ≌ t.heart.FullSubcategory) (F : DerivedCategory.Bounded A ⥤ D) [F.CommShift ℤ]
