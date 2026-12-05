@@ -75,7 +75,7 @@ by forgetting the puncture. [Foams](../Foams/README.md) supplies the Bar-Natan m
 Temperley–Lieb evaluation representation and the affine diagrams that the essential-circle
 calculus realizes. The KhovanovArcAlgebras roadmap supplies the arc algebras `Hⁿ`, the tangle
 bimodules and their Hochschild homology, consumed in the `S¹ × S²` layer and in the derived trace.
-The Gl2LinkHomologyFunctoriality roadmap supplies the tangle diagrams with labelled components on
+The GlNLinkHomologyFunctoriality roadmap supplies the tangle diagrams with labelled components on
 which the annular closure is defined, and the KnottedSurfaceMovies roadmap diagrams on surfaces,
 the Reidemeister theorem in `F × I` and the movie theorem for cobordisms in `(F × I) × I`. The LocalizationOfDGCategories roadmap supplies the two-sided
 bar constructions from which the derived traces are built.
@@ -153,7 +153,7 @@ description, the KhovanovArcAlgebras roadmap. Each subsection's *Needs:* line li
 
 ### 1.1 Annular closures of tangle diagrams
 
-A *balanced tangle diagram* on `m` strands is a tangle diagram of Gl2LinkHomologyFunctoriality §2.1,
+A *balanced tangle diagram* on `m` strands is a tangle diagram of GlNLinkHomologyFunctoriality §2.1,
 all labels `1`, that is an open model of KhovanovHomology §1.6 in the square, with `m` boundary ports
 on the bottom edge and `m` on the top edge in the positions of Convention 2 and no ports on the
 vertical edges. Construct the annular closure `T̂` as a closed open model in `ℝ² ∖ {0}` by gluing the
@@ -172,7 +172,7 @@ crossing of the letter `(i, ε)` between positions `i` and `i + 1`, as in the mo
 `TauCeti.PDCode.SmoothingEquiv`; in particular `TauCeti.BraidWord.closure β` is planar
 (`isPlanar_closure`).
 
-*Needs:* KhovanovHomology §§1.6, 1.8, 8.7; Gl2LinkHomologyFunctoriality §2.1; Foams §7.2; Tau Ceti
+*Needs:* KhovanovHomology §§1.6, 1.8, 8.7; GlNLinkHomologyFunctoriality §2.1; Foams §7.2; Tau Ceti
 `TauCeti.BraidWord`, `TauCeti.BraidWord.closure`, `TauCeti.BraidWord.closure_nil`,
 `TauCeti.PDCode.IsPlanar`, `TauCeti.PDCode.SmoothingEquiv`.
 
@@ -254,7 +254,7 @@ Define the *annular moves* on balanced tangle diagrams, with explicit data in th
 KhovanovHomology §1.3 move words:
 
 - planar equivalence of tangle diagrams fixing the boundary, and the Reidemeister moves of
-  Gl2LinkHomologyFunctoriality §3.1 inside the square;
+  GlNLinkHomologyFunctoriality §3.1 inside the square;
 - *conjugation*: for tangle diagrams `T₁` from `m` to `m′` endpoints and `T₂` from `m′` to `m`, the
   closures of `T₂ ∘ T₁` and `T₁ ∘ T₂` are related.
 
@@ -270,7 +270,7 @@ that the Markov stabilization `β ↦ β σ_m` on `m + 1` strands is not an annu
 closure of the trivial word on one strand and of `σ₁` on two strands have annular homology of
 different ranks (§3.8).
 
-*Needs:* §§1.1–1.3; KhovanovHomology §1.3; Gl2LinkHomologyFunctoriality §3.1; Tau Ceti
+*Needs:* §§1.1–1.3; KhovanovHomology §1.3; GlNLinkHomologyFunctoriality §3.1; Tau Ceti
 `TauCeti.OrientedPDCode.ReidemeisterEquiv`.
 
 ### Examples
@@ -281,7 +281,7 @@ different ranks (§3.8).
 
 ### Dependencies
 
-KhovanovHomology Layer 1 and §8.7; Gl2LinkHomologyFunctoriality §§2.1, 3.1; Foams §7.2. Tau Ceti:
+KhovanovHomology Layer 1 and §8.7; GlNLinkHomologyFunctoriality §§2.1, 3.1; Foams §7.2. Tau Ceti:
 PD-codes, planarity, resolution circles and their transports, braid words and their closures.
 
 ## Layer 2: links in the solid torus
@@ -712,26 +712,26 @@ cohomological degree `0`. The basic instance is `BN`, the unoriented graded Bar-
 of Foams §4.2 at the dual numbers, whose underlying 2-category is strict by Foams §3.1, with its
 internal grading. Every graded strict linear 2-category also carries the strict automorphism `Σ_q`
 of §5.1. `BN` also has the *reflection* `ρ`, which reflects the strip of a flat tangle or of a dotted
-cobordism in its vertical axis. This is the view from behind of Gl2LinkHomologyFunctoriality §1.5
+cobordism in its vertical axis. This is the view from behind of GlNLinkHomologyFunctoriality §7.6
 (the reflection `r(x, y) = (−x, y)` on the plane and `r × id` on cobordisms), applied to foams all of
 whose facets are `1`-labelled, with orientations forgotten. On such foams the sign
-`(−1)^(χ(F₂) − χ(W₂))` of the twisted mirror `m` of §1.5 there is `1`, since they have no
+`(−1)^(χ(F₂) − χ(W₂))` of the twisted mirror `m` of §7.6 there is `1`, since they have no
 `2`-labelled facets or edges, so `ρ` carries no sign and agrees with `m` on them. Prove that `ρ` is a
 strict involution of the underlying 2-category, preserving the internal grading and reversing the
 monoidal product. Prove that the closure of a reflected pair of flat tangles is the reflected
 closure, so that `ρ` acts on 2-morphism modules through the induced isomorphism of circle tensors,
 without signs. For a tangle diagram `T`, let `ρ̃T` be the diagram reflected in the vertical axis with
-over- and under-strands exchanged: the `ρ` of Gl2LinkHomologyFunctoriality §2.4 on diagrams with all
+over- and under-strands exchanged: the `ρ` of GlNLinkHomologyFunctoriality §7.7 on diagrams with all
 labels `1`. This is the image of `T` under the rotation `(x, y, z) ↦ (−x, y, −z)` by `π` of `ℝ³`
 about that axis, so it keeps crossing signs and `A`-smoothings. Prove that `ρ⟦T⟧ = ⟦ρ̃T⟧` term by
 term, with the same shifts, the crossing numbering transported, and no sign. Here the two theories
-differ. In Gl2LinkHomologyFunctoriality the differential of a crossing of two `1`-labelled strands
+differ. In GlNLinkHomologyFunctoriality the differential of a crossing of two `1`-labelled strands
 is a zip or unzip foam, whose `2`-labelled facet gives `m(zip) = −zip^m` and `m(unzip) = unzip^m`
-(§1.5 there, Checks), so its §2.4 needs the comparison isomorphisms `θ_D : m⟦D⟧ → ⟦ρD⟧`, equal on
+(§7.6 there, Checks), so its §7.7 needs the comparison isomorphisms `θ_D : m⟦D⟧ → ⟦ρD⟧`, equal on
 the term of a cube vertex to `(−1)` to the number of positive crossings resolved by the merge–split
 web. In `BN` the differentials are saddles between `1`-labelled flat tangles, and `ρ⟦T⟧ = ⟦ρ̃T⟧`
 needs no such isomorphism. This roadmap uses only `ρ` on `BN`; it does not compare `ρ` with `m`
-through the Bar-Natan–foam equivalence of Gl2LinkHomologyFunctoriality §7.1.
+through the Bar-Natan–foam equivalence of GlNLinkHomologyFunctoriality §7.1.
 
 *The derived self-gluing.* For a strict bimodule family `P`, define the dg category `Trᴸ_𝒜(P)` as
 follows. Its objects are the pairs `(a, p)` with `p` an object of `P(a, a)`. The Hom complex from
@@ -841,7 +841,7 @@ on `C(𝒜(a, a))` being induced by composition (Gorsky–Hogancamp–Wedrich, P
   homology is the `HH(Hⁿ, 𝒦(T))` of §5.5 over a field and of §7.3.
 
 *Needs:* §5.1; LocalizationOfDGCategories Conventions 1, 7–8 and §6.1; DGAInfinity §5.4; Foams
-§§3.1, 4.2, 5.1; Gl2LinkHomologyFunctoriality §§1.5, 2.4; KhovanovArcAlgebras §§2.4, 5.1, 5.4,
+§§3.1, 4.2, 5.1; GlNLinkHomologyFunctoriality §§7.6–7.7; KhovanovArcAlgebras §§2.4, 5.1, 5.4,
 6.1–6.4, 7.1; Tau Ceti `TauCeti.DGCategory`,
 `TauCeti.tensorEnrichedCategory`, `TauCeti.dgTensorHom`, `TauCeti.DGTwistedObject`,
 `TauCeti.DGTwistedObject.IsOneSided`; Mathlib `CategoryTheory.Bicategory.Strict`,
@@ -1084,7 +1084,7 @@ last full twist, and it is a quotient complex because the differential only adds
 Prove Rozansky's stabilization theorem: for every cochain degree `i` there is `K` such that `π_k`
 induces isomorphisms on the cohomology in degree `i`, in every quantum degree, for all `k ≥ K`. The
 route: the kernel of `π_k` is filtered by the cubes in which some crossing of the last twist is
-`B`-smoothed, and Rozansky's estimate (or the Gaussian elimination of Gl2LinkHomologyFunctoriality
+`B`-smoothed, and Rozansky's estimate (or the Gaussian elimination of GlNLinkHomologyFunctoriality
 §1.3 applied to the torus braid, as in Rozansky, *An infinite torus braid yields a categorified
 Jones–Wenzl projector*, §§3–4) shows that its cohomology vanishes in degrees below a bound growing
 linearly in `k`. The same holds for braid words on any number `m` of strands, with `Δ²_m` in place
@@ -1095,7 +1095,7 @@ the stable value, with the normalization by the crossings of `T` only: cochain s
 quantum shift `n₊(T) − 2n₋(T)`, the crossings of the twists entering unoriented (`A`-smoothing
 first, as the bracket does).
 
-*Needs:* §1.2; Gl2LinkHomologyFunctoriality §§1.2–1.3; KhovanovHomology §§3.1–3.2, 6.4; Tau Ceti
+*Needs:* §1.2; GlNLinkHomologyFunctoriality §§1.2–1.3; KhovanovHomology §§3.1–3.2, 6.4; Tau Ceti
 `TauCeti.PDCode.khovanovBracket`, `TauCeti.BraidWord`.
 
 **Checks.**
@@ -1154,7 +1154,7 @@ ring; for `r = 1` it gives the invariance of §7.3 over every commutative ring.
 
 ### Dependencies
 
-Layers 1–3 and §§5.2, 5.5. Gl2LinkHomologyFunctoriality Layer 1; KhovanovArcAlgebras §§2.3, 5.1–5.4, 6.1;
+Layers 1–3 and §§5.2, 5.5. GlNLinkHomologyFunctoriality Layer 1; KhovanovArcAlgebras §§2.3, 5.1–5.4, 6.1;
 GeometricTopology §§1.3–1.5, 3.3. Tau Ceti: the unnormalized Khovanov complex and braid words.
 
 ## Downstream consumers
@@ -1201,7 +1201,7 @@ Each of these is a natural roadmap of its own, built on the material here.
   planar calculus (§§1.6, 1.8), the formal surface category and its evaluation (§§2.5–2.8, 3.6–3.7),
   Reidemeister invariance (Layer 4), mirror duality (§5.4), the `T(2, m)` computations (§6.4), link
   cobordisms and the movie theorem in `ℝ³ × [0, 1]` (Layer 7) and the plane geometry (Layer 8). Every annular statement here specializes to it.
-- [Gl2LinkHomologyFunctoriality](../Gl2LinkHomologyFunctoriality/README.md)
+- [GlNLinkHomologyFunctoriality](../GlNLinkHomologyFunctoriality/README.md)
   owns labelled tangle diagrams (§2.1), their Reidemeister moves (§3.1), bounded complexes over disk
   categories and Gaussian elimination (§§1.2–1.3). The sign-fixed functoriality of link homology is
   its; annular functoriality is outside this roadmap.
@@ -1284,12 +1284,12 @@ closed evaluation), §§4.1–4.5 (Reidemeister invariance), §5.4 (mirror), §6
 §§8.1–8.2, 8.4–8.7 (plane realizations, nesting, general position, ambient extension, the Reidemeister
 theorem, braid closures), consumed in Layers 1–3, 6 and 7.
 
-### From TauCetiRoadmap.Gl2LinkHomologyFunctoriality
+### From TauCetiRoadmap.GlNLinkHomologyFunctoriality
 
 §2.1 (labelled oriented tangle diagrams), §3.1 (local Reidemeister moves) and §§1.2–1.3 (bounded
-complexes over disk categories, Gaussian elimination), consumed in §§1.1, 1.4 and 7.2; §1.5 (the
+complexes over disk categories, Gaussian elimination), consumed in §§1.1, 1.4 and 7.2; §7.6 (the
 view from behind `r(x, y) = (−x, y)` and the twisted mirror `m`, whose sign is trivial on
-`1`-labelled foams) and §2.4 (the view from behind on tangle diagrams and the isomorphisms `θ_D`),
+`1`-labelled foams) and §7.7 (the view from behind on tangle diagrams and the isomorphisms `θ_D`),
 consumed in §5.2 to identify the reflection `ρ` of `BN` and to record where the two sign
 conventions differ.
 
