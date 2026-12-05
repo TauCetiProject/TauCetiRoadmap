@@ -1137,9 +1137,9 @@ them.
   external tensor products and the formula holds factor by factor; for every `G` it then follows
   from `G_sc` by 1.7.
 - Corollary: `C(G, q)` and `C(G, q')` have the same fusion rules whenever `q² = q'²`.
-- In the mixed case and at `q = ±1` in characteristic `p`, the fusion rules are the alternating
-  sums of 9.3 with the same `W_ℓ`, so they coincide with those of characteristic `0` for any `q'`
-  with `ord(q'²) = ord(q²)`.
+- At `q = ±1` in characteristic `p` the fusion rules are the same alternating sums with `ℓ = p`
+  (Georgiev–Mathieu; see 9.3). In the mixed case no published statement of the fusion rules is
+  known; they are not a target here.
 
 *Needs:* 9.4, 3.3, 3.4, 1.7; QuantumEnvelopingAlgebras 5.3; Tau Ceti `TauCeti.fusionCoeff`.
 
