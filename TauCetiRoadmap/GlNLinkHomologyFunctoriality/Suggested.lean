@@ -2,7 +2,7 @@ import Mathlib
 import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 
 /-!
-# gl(2) link homology and its functoriality: target signatures
+# Functoriality of colored gl(N) link homology: target signatures
 
 **This file is not the roadmap and is not exhaustive.** The definitive document is README.md.
 This file states, against the pinned Mathlib and Tau Ceti, the statement of the roadmap that is
@@ -12,26 +12,27 @@ using its actual constructions and also meet the README targets.
 * Section 8.1: every orientation-preserving diffeomorphism of `ℝ³` is the time-one map of a
   smooth diffeotopy.
 
-Layer 0 takes its circle algebras and their Frobenius structure from Foams §2.11 and states
-nothing of its own here. The headline theorems are not statable at the pins, and nothing is
-stated in their place.
+Layer 0 takes the equivariant ring, its specializations and the circle algebras from Foams §2.11
+and the EquivariantGlNLinkHomology roadmap, whose `Suggested.lean` states the specialization
+attached to a monic polynomial and the split separable condition; nothing is restated here. The
+headline theorems are not statable at the pins, and nothing is stated in their place.
 
-* The DG canopolis of complexes (Section 1.2) and the view from behind (Sections 1.5, 2.4, 5.5)
-  are DG multifunctors and a DG involution on twisted objects over the gl(2) foam disk categories;
-  the DG vocabulary exists in Tau Ceti, but the disk categories (Foams, Layer 7) do not.
-* The tangle complexes, Reidemeister equivalences and the movie functor (Layers 2–6) need the
-  gl(N) foam disk categories and monoidal 2-category of the Foams roadmap (its Layers 4 and 7),
-  which are not in Tau Ceti at the pin, together with the bounded homotopy categories of their additive
-  envelopes constructed in Layer 1.
-* The comparison with ordinary Khovanov homology (Layer 7) additionally needs the formal
+* The DG canopolis of complexes (Section 1.2) and the view from behind (Sections 7.6–7.8) are DG
+  multifunctors and a DG involution on twisted objects over the gl(N) foam disk categories; the DG
+  vocabulary exists in Tau Ceti, but the disk categories (Foams, Layer 7) do not.
+* The normalized Reidemeister equivalences and the movie functor (Layers 3–6) need the colored
+  tangle complexes of the EquivariantGlNLinkHomology roadmap, built on the gl(N) foam disk
+  categories and monoidal 2-category of the Foams roadmap (its Layers 4 and 7), which are not in
+  Tau Ceti at the pin.
+* The comparison with ordinary Khovanov homology (Section 7.2) additionally needs the formal
   complexes of diagrams with boundary of KhovanovHomology §3.6 and the equivalence of Bar-Natan
-  and gl(2) foam disk categories constructed in Layer 7.
+  and gl(2) foam disk categories constructed in Section 7.1.
 * Functoriality in `S³` and the sweep-around move (Layer 8) need the category of collared link
   cobordisms of KhovanovHomology §7.1, its movie presentation (§7.5) and the traces and relative
   movie theorem of the KnottedSurfaceMovies roadmap (its §§1.2, 4.2).
 -/
 
-namespace TauCetiRoadmap.Gl2LinkHomologyFunctoriality
+namespace TauCetiRoadmap.GlNLinkHomologyFunctoriality
 
 /-! ## Layer 8: links in abstract balls and spheres -/
 
@@ -49,4 +50,4 @@ theorem exists_diffeotopy_final_eq
       Φ.final = f := by
   sorry
 
-end TauCetiRoadmap.Gl2LinkHomologyFunctoriality
+end TauCetiRoadmap.GlNLinkHomologyFunctoriality
