@@ -797,7 +797,9 @@ crossing loop of the Conventions.
   satellites by §6.1, and takes injectivity of the factors from §5.1.
 - The SurfaceBundlesAndMappingClassGroupsOfSpheres roadmap builds bundles over a
   finite Serre graph (its §6.1) over the realization `|Γ|` of `points Γ` (§2.2), using its
-  fundamental group (§3.3) and its asphericity (§5.4).
+  fundamental group (§3.3) and its asphericity (§5.4); it builds bundles over graphs as total
+  spaces of graphs of spaces (§2.1) and takes the fundamental groups of mapping tori and torus
+  bundles from §6.3.
 - The FourDimensionalTorusSurgery roadmap computes the effect of torus surgery on
   `π₁` by §§6.1–6.2.
 - The FourManifolds extension cites §6.2 for the union form of van Kampen in its
