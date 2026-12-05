@@ -32,7 +32,7 @@ fibred, two slopes with cyclic fillings have distance at most one), and the **A-
 Cooper, Culler, Gillet, Long and Shalen, whose Newton polygon has boundary slopes as the slopes of
 its sides. Two-bridge knots, and the double twist knots `J(k, l)` in particular, are the worked
 examples: from Riley's normal form and Riley polynomial (owned, with the groups of `J(k, l)`, by the
-TanglesLongKnotsAndSatellites roadmap, open PR 3779) this roadmap derives the character curves, the
+TanglesLongKnotsAndSatellites roadmap) this roadmap derives the character curves, the
 explicit curves for the trefoil, the figure-eight knot and `J(4, ±2)`, and the theorems of
 Macasieb, Petersen and van Luijk on the irreducibility and genus of the character varieties of
 `J(k, l)`.
@@ -54,16 +54,16 @@ hyperbolic manifolds, Mostow–Prasad rigidity, cusp lattices, incompressible su
 hierarchies, and which consumes every proof made here as stated; on
 [SurfaceGroupCharacterVarieties](../SurfaceGroupCharacterVarieties/README.md), whose
 representation schemes and affine quotients are the carriers of the character variety and whose
-Layer 0, added by the SurfaceGroupCharacterVarieties extension (open PR 3797), supplies the `SL₂`
-trace identities; on the SchurWeyl extension (open PR 3794) Layer 10 for the generation of
+Layer 0, added by the SurfaceGroupCharacterVarieties extension, supplies the `SL₂`
+trace identities; on the SchurWeyl extension Layer 10 for the generation of
 invariants of matrix tuples by traces; on
 [IntegralHeckeAndGaloisDeterminants](../IntegralHeckeAndGaloisDeterminants/README.md) for the
-realization of determinants and pseudocharacters by semisimple representations; on the TanglesLongKnotsAndSatellites roadmap (open PR 3779)
+realization of determinants and pseudocharacters by semisimple representations; on the TanglesLongKnotsAndSatellites roadmap
 for the double twist knots, their groups and Riley's normal form and polynomial; on
 [KleinianGroups](../KleinianGroups/README.md) for the action of `PSL₂(ℂ)` on hyperbolic space; on
 [AlgebraicCurves](../AlgebraicCurves/README.md) for places, degrees and genera of function fields;
-and on the GraphManifolds roadmap (open PR 3772) for plumbed three-manifolds. The
-FourDimensionalTorusSurgery roadmap (open PR 3780) consumes Layer 8's theorem on the mapping
+and on the GraphManifolds roadmap for plumbed three-manifolds. The
+FourDimensionalTorusSurgery roadmap consumes Layer 8's theorem on the mapping
 classes of `T³`, and the GraphManifolds roadmap consumes Layer 8's JSJ theorems.
 
 Layer 1 sets up hyperbolic structures on compact cores, their holonomy, the Ehresmann–Thurston
@@ -79,9 +79,7 @@ order. Layer 8 (the JSJ theorems and Waldhausen's isotopy theorem) needs only Ge
 Layers 8 and 11. Layer 9 (the cyclic surgery theorem and the Gordon–Luecke theorem) needs Layers 5
 and 8. Layer 10 (lens spaces) needs GeometricTopology 5.4.2 and MorseNovikov's torsion. Layer 11
 (Thurston norm and foliations) needs GeometricTopology 5.4.1 and Layer 10 there, and
-CharacteristicClasses C2. Layer 12 (plumbing and traces) needs the GraphManifolds roadmap (open PR
-3772), FourManifolds 1.4 and, for its trace application, the EquivariantKhovanovHomology roadmap
-(open PR 3774).
+CharacteristicClasses C2. Layer 12 (plumbing and traces) needs the GraphManifolds roadmap, FourManifolds 1.4 and, for its trace application, the EquivariantKhovanovHomology roadmap.
 
 ## Conventions
 
@@ -138,15 +136,13 @@ quotient over that field). For `γ ∈ Γ`,
   irreducible components of the reduced scheme (Mathlib `ringKrullDim` of the coordinate ring of
   an affine irreducible component). The **classical topology** on `X(Γ)(ℂ)` is
   SurfaceGroupCharacterVarieties §7.2's.
-- **Riley normal form.** Riley's matrices are the TanglesLongKnotsAndSatellites roadmap's (open PR
-  3779, §6.4): `A(λ) = [[λ, 1], [0, λ⁻¹]]` and `B(λ, u) = [[λ, 0], [−u, λ⁻¹]]` with
+- **Riley normal form.** Riley's matrices are the TanglesLongKnotsAndSatellites roadmap's (§6.4): `A(λ) = [[λ, 1], [0, λ⁻¹]]` and `B(λ, u) = [[λ, 0], [−u, λ⁻¹]]` with
   `tr(A B⁻¹) = 2 + u`. Following Macasieb–Petersen–van Luijk, §2.2.2, this roadmap writes `m = λ`
   and `r = u + 2 = tr(A B⁻¹)`, so `B = [[m, 0], [2 − r, m⁻¹]]`; the Riley polynomial `F` of that
   roadmap is read in the variables `(r, y)`, `y = m² + m⁻²`, by `u = r − 2`. Witness: at `r = 2`
   the matrix `B(m, 2) = diag(m, m⁻¹)` shares the eigenvector `e₁` with `A(m)`, and
   `A B⁻¹ = [[1, m], [0, 1]]` is parabolic.
-- **Double twist knots.** `J(k, l)` is the TanglesLongKnotsAndSatellites roadmap's (open PR 3779,
-  Conventions and §§6.1–6.2), the knot of Macasieb–Petersen–van Luijk, Figure 1, with `k`
+- **Double twist knots.** `J(k, l)` is the TanglesLongKnotsAndSatellites roadmap's (Conventions and §§6.1–6.2), the knot of Macasieb–Petersen–van Luijk, Figure 1, with `k`
   and `l` half twists, right-handed for positive values; it is a knot exactly when `kl` is even,
   `J(k, l) = J(l, k)`, `J(−k, −l)` is the mirror of `J(k, l)`, `J(2, 2)` is the trefoil and
   `J(2, −2)` the figure-eight knot. Its group, for `l = 2n`, is `⟨a, b | a w_k^n = w_k^n b⟩` with
@@ -154,7 +150,7 @@ quotient over that field). For `γ ∈ Γ`,
   (Macasieb–Petersen–van Luijk, (4)–(5); Hoste–Shanahan, *A formula for the A-polynomial of twist
   knots*, Proposition 1); `a` and `b` are meridians.
 - **Plumbing graphs.** Plumbing graphs, their signs, genera, Euler numbers, intersection matrices
-  and plumbed `3`-manifolds `M(Γ)` are the GraphManifolds roadmap's (open PR 3772, §§5.1–5.3, with its
+  and plumbed `3`-manifolds `M(Γ)` are the GraphManifolds roadmap's (§§5.1–5.3, with its
   Convention 9 for the edge gluing); Tau Ceti's `TauCeti.PlumbingGraph` is the case of genus `0`,
   all signs `+`, no arrows.
 
@@ -303,11 +299,11 @@ finite generating family `γ₁, …, γ_n` already by the `I_{γ_{i₁} ⋯ γ_
 `i₁ < ⋯ < i_r` (Culler–Shalen, *Varieties of group representations and splittings of
 3-manifolds*, Ann. of Math. 117 (1983), Proposition 1.4.1; Procesi, *The invariant theory of
 `n × n` matrices*, Adv. Math. 19 (1976), for the generation of the invariants of tuples of
-`2 × 2` matrices by traces of words). Route: the SchurWeyl extension's (open PR 3794) Layer 10, §10.6, gives generation of the
+`2 × 2` matrices by traces of words). Route: the SchurWeyl extension's Layer 10, §10.6, gives generation of the
 `SL₂`-invariants of `SL₂^n` by traces of words in characteristic zero, which transfers to `ℚ[X(Γ)]`
 along the surjection `ℚ[X(F_n)] → ℚ[X(Γ)]` of a presentation (SurfaceGroupCharacterVarieties §7.3,
 linear reductivity of `SL₂`), and the Fricke identity `tr(AB) + tr(AB⁻¹) = tr A tr B` with
-Cayley–Hamilton (the SurfaceGroupCharacterVarieties extension, open PR 3797, §0.1) reduces words to
+Cayley–Hamilton (the SurfaceGroupCharacterVarieties extension §0.1) reduces words to
 products of distinct increasing generators.
 
 **Points as semisimple classes and trace functions.** Let `Γ` be a finitely generated group (in
@@ -342,17 +338,18 @@ square roots), and the `GL_n(k)`-orbit of a finite-dimensional representation is
 when the representation is semisimple (Artin 1969, §12: the orbit closure contains the
 semisimplification, the associated graded of a composition series, and nothing else closed). For
 `3 ↔ 4`, IntegralHeckeAndGaloisDeterminants Layer 1.2 (*Semisimple reconstruction of field
-determinants*, `Determinant.exists_semisimple_realization`) realizes every `2`-dimensional
+determinants*, proposed name `Determinant.exists_semisimple_realization`) realizes every `2`-dimensional
 determinant on `k[Γ]` as `det ∘ ρ` for a semisimple `ρ`, unique up to conjugacy, in every
 characteristic; `det ρ(γ) = D(γ) = 1` puts `ρ` in `SL₂(k)`, and `D` is recovered from `t` by Layer
-0.2 there. So the theorem holds in every characteristic, including `2`.
+0.2 there. So the theorem holds in every characteristic, including `2`. `Suggested.lean` states
+`3 ↔ 4` as `exists_semisimple_of_traceFunction` and `exists_conj_of_trace_eq`.
 
 When `2 ∈ k^×`, IntegralHeckeAndGaloisDeterminants Layer 0.5 (*Determinants and pseudocharacters
-when (2d)! is invertible*, case `d = 2`, `Determinant.exists_unique_trace_eq_of_isUnit`)
+when (2d)! is invertible*, case `d = 2`, proposed name `Determinant.exists_unique_trace_eq_of_isUnit`)
 identifies `2`-dimensional determinants on `k[Γ]` with `2`-dimensional pseudocharacters, so set 4
 is also the set of `2`-dimensional `k`-valued pseudocharacters `T` on `k[Γ]` with
 `T(γ)² − T(γ²) = 2` for `γ ∈ Γ`; in characteristic zero this is Procesi's theorem that
-pseudocharacters are traces of representations (Procesi 1987; Taylor 1991). In characteristic `2`
+pseudocharacters are traces of representations (Procesi 1987; Taylor 1991, Theorem 1). In characteristic `2`
 that condition is vacuous and the determinant must be carried separately, as in set 4.
 
 Universal form. Let `T(Γ)` be the universal determinant-one trace algebra,
@@ -368,7 +365,7 @@ generation) and bijective on `k`-points for every algebraically closed `k` of ch
 
 - The trace identities `I_{γδ} + I_{γδ⁻¹} = I_γ I_δ`, `I_{γ⁻¹} = I_γ`, `I_1 = 2` and
   `I_{γ^n} = C_n(I_γ)` (`= 2 T_n(I_γ / 2)` over `ℚ`) on `X(Γ)`, as the images of the matrix
-  identities of the SurfaceGroupCharacterVarieties extension (open PR 3797) §§0.1 and 0.4 under
+  identities of the SurfaceGroupCharacterVarieties extension §§0.1 and 0.4 under
   `ρ`; the identities themselves are that roadmap's.
 - Functoriality: a homomorphism `Γ → Γ'` induces `X(Γ') → X(Γ)`, a closed immersion when it is
   surjective (SurfaceGroupCharacterVarieties §7.3 for the topology, §4.1 for the scheme).
@@ -395,8 +392,8 @@ generation) and bijective on `k`-points for every algebraically closed `k` of ch
   (`λ² = 1` forces `λ = 1`), as the bijection `3 ↔ 4` requires.
 
 *Needs:* SurfaceGroupCharacterVarieties §§4.1, 7.2, 7.3; the SurfaceGroupCharacterVarieties
-extension (open PR 3797) §§0.1, 0.3, 0.4 (basic trace identities, the three-generator Fricke
-relation, Chebyshev powers); the SchurWeyl extension (open PR 3794) Layer 10, §§10.6–10.7 (traces
+extension §§0.1, 0.3, 0.4 (basic trace identities, the three-generator Fricke
+relation, Chebyshev powers); the SchurWeyl extension Layer 10, §§10.6–10.7 (traces
 of words generate the invariants of matrix tuples; the Fricke presentation in rank two);
 IntegralHeckeAndGaloisDeterminants Layer 0.2 (two-dimensional determinants on a group,
 pseudocharacters), Layer 0.5 (determinants and pseudocharacters when `(2d)!` is invertible) and
@@ -470,8 +467,8 @@ kills `α`; in particular it lies in `{I_α = 2}`.
 
 **Examples.** `X(F₂) = 𝔸³`; the trefoil and figure-eight knot groups (Layer 7.2); `X(ℤ²)`.
 
-**Dependencies.** SurfaceGroupCharacterVarieties §§4.1, 7.2, 7.3 and Layer 0 (open PR 3797);
-SchurWeyl Layer 10 (open PR 3794); IntegralHeckeAndGaloisDeterminants Layers 0.2, 0.5 and 1.2;
+**Dependencies.** SurfaceGroupCharacterVarieties §§4.1, 7.2, 7.3 and Layer 0;
+SchurWeyl Layer 10; IntegralHeckeAndGaloisDeterminants Layers 0.2, 0.5 and 1.2;
 GeometricTopology 4.4, 5.1, 5.2; Tau Ceti's van Kampen theorem. Layer 2 supplies Layers 3, 5, 6 and 7.
 
 ## Layer 3: the canonical component
@@ -680,7 +677,8 @@ of the structure on the compact core, continuous in `χ` by §1.3, plus the volu
 end, the quotient of a tube about the core geodesic by the peripheral holonomy, an explicit
 function of `(u_i, v_i)` and of the boundary torus that tends to the volume of the cusp region as
 `u_i → 0` (Thurston, §5.11, and Hodgson's computation of the volume of a hyperbolic solid torus,
-as in Neumann–Zagier, §4).
+as in Neumann–Zagier, §4). `Suggested.lean` states both for a knot complement in `S³` as
+`hyperbolic_dehn_surgery_volume`.
 
 - Neumann–Zagier's asymptotic formula `vol(M̄(s)) = vol(M) − π² Σ_i Q_i(p_i, q_i)⁻¹ + O(Σ Q_i⁻²)`
   (Neumann–Zagier, Theorem 1A) refines the convergence; it is a target here, by the same route
@@ -853,7 +851,7 @@ units of `ℤ[L^{±1}, M^{±1}]`, from the symmetry `(m, ℓ) ↦ (m⁻¹, ℓ�
 
 ### 7.1 Riley's normal form and the Riley polynomial
 
-The TanglesLongKnotsAndSatellites roadmap (open PR 3779) §6.4 owns Riley's normal form (every
+The TanglesLongKnotsAndSatellites roadmap §6.4 owns Riley's normal form (every
 nonabelian representation into `SL(2, ℂ)` of a group generated by two conjugate elements `a, b` is
 conjugate to `a ↦ A(m)`, `b ↦ B(m, r)`, irreducible exactly when `r ≠ 2`), Riley's criterion (for
 a two-bridge relation, GeometricTopology 4.4.8's `G(p, q)` and the double twist presentations of
@@ -866,11 +864,11 @@ and records the character-variety reading: a nonabelian representation in normal
 **Checks.**
 - *Normal form at `r = 2`.* For `r = 2`, `A(m)` and `B(m, 2) = diag(m, m⁻¹)` share the eigenvector
   `e₁`, so the representation is reducible, and it is nonabelian since `A(m) ≠ B(m, 2)`.
-- *Dictionary.* The trefoil value `F = y − 1 − u` of TanglesLongKnotsAndSatellites (open PR 3779)
+- *Dictionary.* The trefoil value `F = y − 1 − u` of TanglesLongKnotsAndSatellites
   §6.4 becomes `y − r + 1`, and its figure-eight value `u² + (3 − y) u + 3 − y` becomes
   `(1 − r) y + r² − r + 1` (by evaluation at `u = r − 2`).
 
-*Needs:* Layer 2; TanglesLongKnotsAndSatellites (open PR 3779) §6.4; GeometricTopology 4.4.8.
+*Needs:* Layer 2; TanglesLongKnotsAndSatellites §6.4; GeometricTopology 4.4.8.
 
 ### 7.2 The nonabelian character curve
 
@@ -879,7 +877,7 @@ plane curve `F(r, x² − 2) = 0` in `(r, x) = (I_{ab⁻¹}, I_a)`, and its `PSL
 `F(r, y) = 0` (§2.3), from §7.1 and §2.1 (characters of nonabelian representations, which are
 conjugate to normal forms, are determined by `(I_a, I_{ab⁻¹})` because `X(F₂) ≅ 𝔸³` through
 `(I_a, I_b, I_{ab})` and `I_b = I_a`). For `k = 4`, give the coordinate-free form of the same curve
-from the double-twist identities of the SurfaceGroupCharacterVarieties extension (open PR 3797)
+from the double-twist identities of the SurfaceGroupCharacterVarieties extension
 §0.7: with `x = I_a`, `t = I_{ab⁻¹}`, `s = 2 + t² (t − 2)(t + 2 − x²)` and
 `q = 1 − t (t − 1)(t + 2 − x²)`, a nonabelian representation of `F(a, b)` with `I_a = I_b` factors
 through the group of `J(4, 2n)` exactly when `S_{n−1}(s) q − S_{n−2}(s) = 0`, since then
@@ -900,11 +898,11 @@ through the group of `J(4, 2n)` exactly when `S_{n−1}(s) q − S_{n−2}(s) = 
 - *Coincidences of the family.* `J(3, 2)` has the same Riley polynomial as `J(2, −2)`: they are the
   same knot, `J(2, l) = J(−2, l − 1)` read with `J(k, l) = J(l, k)`.
 
-*Needs:* §§2.1, 2.3, 7.1; the SurfaceGroupCharacterVarieties extension (open PR 3797) §§0.4, 0.7.
+*Needs:* §§2.1, 2.3, 7.1; the SurfaceGroupCharacterVarieties extension §§0.4, 0.7.
 
 ### 7.3 The knots `J(k, l)` and their groups
 
-From the TanglesLongKnotsAndSatellites roadmap (open PR 3779) take the knots `J(k, l)` for `kl` even
+From the TanglesLongKnotsAndSatellites roadmap take the knots `J(k, l)` for `kl` even
 (§6.1), their two-bridge form `K(p, q)` with `p = |kl − 1|` and the torus knots `J(±1, l)` (§6.1),
 the identification of their groups with `⟨a, b | a w_k^n = w_k^n b⟩` for `l = 2n` and
 `⟨a, b | a w_k^n b = w_k^{n+1}⟩` for `l = 2n + 1` (§6.2; Macasieb–Petersen–van Luijk, (4)–(6)), and
@@ -917,10 +915,10 @@ as the hypothesis `TauCeti.IsFiniteVolumeHyperbolic` on the complement.
 
 **Checks.**
 - *The hyperbolicity hypothesis excludes the trefoil.* `J(2, 2)` is the torus knot `T(2, 3)`, whose
-  exterior is Seifert fibred (the GraphManifolds roadmap, open PR 3772, §3.3), so it carries no
+  exterior is Seifert fibred (the GraphManifolds roadmap §3.3), so it carries no
   hyperbolic structure and §7.5 does not apply to it, although §7.2 describes its curve.
 
-*Needs:* the TanglesLongKnotsAndSatellites roadmap (open PR 3779) §§6.1–6.3; GeometricTopology
+*Needs:* the TanglesLongKnotsAndSatellites roadmap §§6.1–6.3; GeometricTopology
 4.4.8, 4.10.
 
 ### 7.4 The theorems of Macasieb, Petersen and van Luijk
@@ -972,8 +970,8 @@ Hoste–Shanahan presentation is Hoste–Shanahan's, Proposition 1). For `J(4, 2
 
 **Examples.** The trefoil, the figure-eight knot, `J(4, ±2)`, `J(4, 4)`.
 
-**Dependencies.** Layers 2–5; TanglesLongKnotsAndSatellites (open PR 3779) §§6.1–6.4; the
-SurfaceGroupCharacterVarieties extension (open PR 3797) §§0.4, 0.7; GeometricTopology 4.4.8, 4.10;
+**Dependencies.** Layers 2–5; TanglesLongKnotsAndSatellites §§6.1–6.4; the
+SurfaceGroupCharacterVarieties extension §§0.4, 0.7; GeometricTopology 4.4.8, 4.10;
 AlgebraicCurves.
 
 ## Layer 8: the JSJ theorem and isotopy of homeomorphisms
@@ -1013,7 +1011,7 @@ collars.
 
 **Checks.**
 - *Cable spaces.* A cable space is Seifert fibred with two boundary tori, so its characteristic
-  family is empty; the GraphManifolds roadmap (open PR 3772) §3.2's cable spaces test this.
+  family is empty; the GraphManifolds roadmap §3.2's cable spaces test this.
 
 *Needs:* §8.1; GeometricTopology 8.5.1; Tau Ceti `TauCeti.IsPeripheralTorus`.
 
@@ -1029,14 +1027,16 @@ case of the ball (Alexander's trick, GeometricTopology 8.1). Combined with Geome
 `waldhausen_theorem` (homotopy equivalences are homotopic to homeomorphisms), deduce for a closed
 orientable aspherical Haken manifold `N` that `π₀ Homeo(N) → Out(π₁ N)` is an isomorphism. Through
 GeometricTopology 11.2's comparison of homeomorphisms and diffeomorphisms of `3`-manifolds and Cerf's
-theorem (the CerfTheory roadmap, TauCetiRoadmap PR 3782), deduce the same for `π₀` of the diffeomorphism group
+theorem (the CerfTheory roadmap), deduce the same for `π₀` of the diffeomorphism group
 (`TauCeti.Diffeotopy` classes).
 
 Prove for the `3`-torus `T³ = ℝ³/ℤ³`: every diffeomorphism of `T³` is diffeotopic to a unique linear
 diffeomorphism `x ↦ A x`, `A ∈ GL₃(ℤ)`, namely for `A` its action on `H₁(T³; ℤ) = ℤ³`, so
 `π₀ Diff(T³) ≅ GL₃(ℤ)` and `π₀ Diff⁺(T³) ≅ SL₃(ℤ)`. Route: `T³` is Haken (a coordinate torus is
 incompressible) and aspherical with `π₁ = ℤ³`, so `Out(π₁) = GL₃(ℤ)`, realized by the linear maps.
-This is the input that the FourDimensionalTorusSurgery roadmap (TauCetiRoadmap PR 3780) names for
+`Suggested.lean` states the closed orientable case of the isotopy theorem as
+`exists_diffeotopy_of_homotopic` and the `T³` theorem as `existsUnique_diffeotopic_torusLinear`.
+This is the input that the FourDimensionalTorusSurgery roadmap names for
 gluings of `D² × T²` by diffeomorphisms of `T³` that are not given in linear form.
 
 **Checks.**
@@ -1048,7 +1048,7 @@ gluings of `D² × T²` by diffeomorphisms of `T³` that are not given in linear
 - *Orientation.* The linear map of `diag(−1, 1, 1)` reverses orientation, so
   `π₀ Diff⁺(T³) = SL₃(ℤ)` has index two.
 
-*Needs:* GeometricTopology 1.7.2, 8.1, 8.3, 11.2; the CerfTheory roadmap (TauCetiRoadmap PR 3782; Cerf's theorem); Tau Ceti
+*Needs:* GeometricTopology 1.7.2, 8.1, 8.3, 11.2; the CerfTheory roadmap (Cerf's theorem); Tau Ceti
 `TauCeti.Diffeotopy`, `TauCeti.IsAspherical`; Mathlib `Matrix.GeneralLinearGroup`.
 
 ## Layer 9: cyclic surgery and the Gordon–Luecke theorem
@@ -1076,7 +1076,7 @@ a knot exterior that is not Seifert fibred is along the meridian or an integral 
   distance `1` from the meridian.
 
 *Needs:* §§5.3–5.4; Layer 8 (JSJ); GeometricTopology 5.2, 5.4, 8.4 (Seifert fibred spaces, Moser's
-fillings of torus knots, GeometricTopology 8.4 and the GraphManifolds roadmap (open PR 3772) §3.3).
+fillings of torus knots, GeometricTopology 8.4 and the GraphManifolds roadmap §3.3).
 
 ### 9.2 The Gordon–Luecke theorem
 
@@ -1221,7 +1221,7 @@ oriented `D²`-bundle `D(Σ, e)` with Euler number `e` by clutching: `Σ ∖ D` 
 1.3), and prove it is the disc bundle of the oriented plane bundle of Euler number `e`
 (CharacteristicClasses C2; SmoothBundlesConnections B2.1 for associated bundles), that it is a
 compact smooth oriented `4`-manifold with boundary the circle bundle of Euler number `e` over `Σ`
-(the GraphManifolds roadmap (open PR 3772) §5.2's one-vertex plumbed manifold, with orientation
+(the GraphManifolds roadmap §5.2's one-vertex plumbed manifold, with orientation
 through its Convention 9), and that its intersection form on `H₂ = ℤ [Σ]` is `(e)`. The clutching
 construction for nonorientable `Σ` and for `D^k`-bundles is the same with `O(k)`-valued clutching
 functions; it is built for `k = 2` over every closed surface.
@@ -1231,11 +1231,11 @@ functions; it is built for `k = 2` over every closed surface.
 - *Euler number zero.* `D(S², 0) = S² × D²`, boundary `S² × S¹`, intersection form `(0)`.
 
 *Needs:* GeometricTopology 1.3, 1.7; CharacteristicClasses C2; SmoothBundlesConnections B2.1; the
-GraphManifolds roadmap (open PR 3772) §5.2.
+GraphManifolds roadmap §5.2.
 
 ### 12.2 Plumbing along a graph
 
-For a plumbing graph `Γ` in the GraphManifolds roadmap's (open PR 3772) sense without arrows
+For a plumbing graph `Γ` in the GraphManifolds roadmap's sense without arrows
 (vertices with genus `g_v ≥ 0` and Euler number `e_v`, edges with signs `ε`), construct the
 **plumbing** `P(Γ)`: the disc bundles `D(Σ_{g_v}, e_v)`, and for each edge a pair of disjoint discs
 `D_v ⊂ Σ_v`, `D_w ⊂ Σ_w` over which the bundles are trivialized as `D_v × D²` and `D_w × D²`,
@@ -1255,20 +1255,20 @@ plumbing is FourManifolds §1.6's `E₈` plumbing.
 - For a tree of spheres, `P(Γ)` is the `2`-handlebody of the framed link of unknots, one per vertex
   with framing `e_v`, two of them forming a Hopf link with linking sign `ε` exactly when the vertices
   are adjacent (Gompf–Stipsicz, §6.1), as a framed-link handlebody of FourManifolds §1.4.
-- Neumann's moves R0–R8 on `Γ` (the GraphManifolds roadmap (open PR 3772) §5.6) are realized by
+- Neumann's moves R0–R8 on `Γ` (the GraphManifolds roadmap §5.6) are realized by
   blow-ups and blow-downs of `P(Γ)` and diffeomorphisms of the boundary; the blow-up move is Tau
   Ceti's `TauCeti.PlumbingGraph.blowUpVertex`, realized by `P(Γ') ≅ P(Γ) # \overline{ℂP²}`.
 
 **Checks.**
 - *`E₈`.* `P(e8Plumbing)` has unimodular negative definite form of rank `8` and boundary the
-  Poincaré sphere `Σ(2, 3, 5)` (the GraphManifolds roadmap (open PR 3772) §5.4's Check).
+  Poincaré sphere `Σ(2, 3, 5)` (the GraphManifolds roadmap §5.4's Check).
 - *Chains.* The linear chain `(−2, −2, …, −2)` of length `n` gives the `A_n` Milnor fibre with
   boundary `L(n + 1, n)`, `|H₁| = |det| = n + 1`.
 - *Sign convention.* On a triangle with all weights `1`, all signs `+` gives `det A_Γ = 0`, while
-  flipping one sign gives `−4` (the GraphManifolds roadmap (open PR 3772) §5.3's Check), so the sign
+  flipping one sign gives `−4` (the GraphManifolds roadmap §5.3's Check), so the sign
   of the plumbing identification is part of the construction.
 
-*Needs:* §12.1; the GraphManifolds roadmap (open PR 3772) §§5.1–5.6; FourManifolds §§1.4, 1.6; Tau
+*Needs:* §12.1; the GraphManifolds roadmap §§5.1–5.6; FourManifolds §§1.4, 1.6; Tau
 Ceti `TauCeti.PlumbingGraph`, `TauCeti.PlumbingGraph.intersectionForm`, `TauCeti.e8Plumbing`,
 `TauCeti.PlumbingGraph.blowUpVertex`.
 
@@ -1281,10 +1281,11 @@ trace embedding lemma: `K` is smoothly slice exactly when `X_0(K)` embeds smooth
 pattern construction of knots with diffeomorphic `0`-traces (Piccirillo, §2). Prove Piccirillo's
 theorem: the Conway knot is not smoothly slice, through a knot `K'` with `X_0(K') ≅ X_0(Conway)`
 (by the explicit handle moves there) and `s(K') = 2` (Piccirillo's computation) for the
-Rasmussen invariant of the EquivariantKhovanovHomology roadmap (open PR 3774), whose slice-genus
+Rasmussen invariant of the EquivariantKhovanovHomology roadmap, whose slice-genus
 bound gives `g₄(K') ≥ 1`. This is the input GeometricTopology 6.3 consumes for the statement that
 mutation does not preserve smooth concordance. Prove Piccirillo's theorem that the `0`-shake genus
-and the slice genus differ (Piccirillo, *Shake genus and slice genus*, Geom. Topol. 23 (2019);
+and the slice genus differ (Piccirillo, *Shake genus and slice genus*, Geom. Topol. 23 (2019), Theorem 1.1 and
+Corollary 1.2;
 Kirby's Problem 1.41) by the same pattern: a pair of knots with diffeomorphic `0`-traces, the shake
 genus of one bounded by the slice genus of the other, and slice genera separated by Rasmussen's
 invariant.
@@ -1293,17 +1294,16 @@ invariant.
 - *Unknot.* `X_0(unknot) = S² × D²` embeds in `S⁴` (as a neighbourhood of an unknotted sphere),
   and the unknot is slice.
 - *Trefoil.* `X_0(trefoil)` does not embed in `S⁴`, consistent with `g₄ = 1` (`s = 2` by the
-  EquivariantKhovanovHomology roadmap's (open PR 3774) positive-knot formula).
+  EquivariantKhovanovHomology roadmap's positive-knot formula).
 
-*Needs:* §12.2; FourManifolds §1.4; the EquivariantKhovanovHomology roadmap (TauCetiRoadmap PR
-3774), its §§7.4–7.5 (slice-genus bound, positive knots); GeometricTopology 6.1, 6.3.
+*Needs:* §12.2; FourManifolds §1.4; the EquivariantKhovanovHomology roadmap, its §§7.4–7.5 (slice-genus bound, positive knots); GeometricTopology 6.1, 6.3.
 
 **Examples.** `D(S², ±1)`, the `E₈` and `A_n` plumbings, the traces of the unknot, the trefoil and the Conway
 knot.
 
 **Dependencies.** GeometricTopology 1.3, 1.7, 6.1, 6.3; CharacteristicClasses C2; SmoothBundlesConnections B2.1;
-the GraphManifolds roadmap (open PR 3772); FourManifolds §§1.4, 1.6; the EquivariantKhovanovHomology
-roadmap (open PR 3774).
+the GraphManifolds roadmap; FourManifolds §§1.4, 1.6; the EquivariantKhovanovHomology
+roadmap.
 
 ## Scope and ownership
 
@@ -1325,16 +1325,15 @@ theorems, Waldhausen's isotopy theorem and `π₀ Diff(T³)` (Layer 8); the lens
 
 It does not own: representation schemes and affine quotients (SurfaceGroupCharacterVarieties);
 the `SL₂` trace identities, Chebyshev powers and double-twist identities (the
-SurfaceGroupCharacterVarieties extension, open PR 3797, Layer 0);
+SurfaceGroupCharacterVarieties extension, Layer 0);
 the action of `PSL₂(ℂ)` on `ℍ³` and Kleinian groups (KleinianGroups); hyperbolic manifolds, Mostow
 rigidity, Dehn filling, the statements of the theorems proved here (GeometricTopology); places,
 divisors and genera (AlgebraicCurves); graphs of groups and actions on trees (FreeGroupsAndLimitGroups);
-Lee homology and Rasmussen's invariant (the EquivariantKhovanovHomology roadmap, open PR 3774);
-plumbed three-manifolds and Neumann's calculus (the GraphManifolds roadmap, open PR 3772); Cerf's
-theorem, `π₀ Diff⁺(S³) = 0` and `Γ₄ = 0` (the CerfTheory roadmap, open PR 3782); double twist knots
+Lee homology and Rasmussen's invariant (the EquivariantKhovanovHomology roadmap);
+plumbed three-manifolds and Neumann's calculus (the GraphManifolds roadmap); Cerf's
+theorem, `π₀ Diff⁺(S³) = 0` and `Γ₄ = 0` (the CerfTheory roadmap); double twist knots
 as knots, their two-bridge form, presentations and even Alexander polynomials, Riley's normal form,
-criterion and polynomial with its Chebyshev recursion (the TanglesLongKnotsAndSatellites roadmap,
-open PR 3779, §§6.1–6.4); invariants of matrix tuples (the SchurWeyl extension, open PR 3794,
+criterion and polynomial with its Chebyshev recursion (the TanglesLongKnotsAndSatellites roadmap §§6.1–6.4); invariants of matrix tuples (the SchurWeyl extension,
 Layer 10); lattice homology of plumbings (CombinatorialHeegaardFloer).
 
 **Downstream consumers.**
@@ -1345,12 +1344,12 @@ Layer 10); lattice homology of plumbings (CombinatorialHeegaardFloer).
   from Layer 8), the lens space classification (5.4.2, from Layer 10), the Thurston norm and
   Thurston's inequality (5.4.1, 10.2, 10.3, from Layer 11), and the Conway knot input of 6.3 (from
   Layer 12.3).
-- **The GraphManifolds roadmap** (open PR 3772) consumes Layer 8's JSJ theorems (§§8.1–8.2, in its
+- **The GraphManifolds roadmap** consumes Layer 8's JSJ theorems (§§8.1–8.2, in its
   §§6.1–6.2) and names this roadmap as the owner of four-dimensional plumbings and of the
   identification of `M(Γ)` as their boundary (Layer 12.2).
-- **The FourDimensionalTorusSurgery roadmap** (open PR 3780) consumes Layer 8.3's
+- **The FourDimensionalTorusSurgery roadmap** consumes Layer 8.3's
   `π₀ Diff(T³) = GL₃(ℤ)` (in its §2.1).
-- **The SchemeAndStackFoundations extension** (open PR 3798) cites the canonical curve of Layer 3
+- **The SchemeAndStackFoundations extension** cites the canonical curve of Layer 3
   and the nonconstant peripheral trace functions of §7.5 as an example in its §0.9b.
 - **CombinatorialHeegaardFloer** and **HeegaardFloer** use the Thurston norm of Layer 11.1 for their
   detection theorems.
@@ -1369,9 +1368,9 @@ names the owner of the others.
 | 5.4.1, 10.2, 10.3, Scope | Thurston norm beyond the integral minimum, its dual norm and polyhedrality; Euler class of a foliation; parity of Euler classes of plane fields; Thurston's inequality on irreducible manifolds and its equality case | here, Layer 11 |
 | Scope | disc bundles, clutching, plumbing and intersection forms | here, Layer 12 |
 | 6.3, Scope | the Conway knot and zero-shake-genus applications of Rasmussen's invariant | here, Layer 12.3 |
-| 6.3, Scope | Lee deformation of Khovanov homology, Rasmussen's invariant | the EquivariantKhovanovHomology roadmap (PR 3774) |
-| 4.8.3, Scope | Kawamura's `u(10₁₃₉) = 4` | GeometricTopology 4.8.3 with the EquivariantKhovanovHomology roadmap (open PR 3774) §7.5: `10₁₃₉` is the closure of a positive braid with `10` crossings and `3` Seifert circles, so `s = 8`, `g₄ = 4 ≤ u` |
-| 3.4, Scope | Cerf's theorem and `Γ₄ = 0` | the CerfTheory roadmap (PR 3782) |
+| 6.3, Scope | Lee deformation of Khovanov homology, Rasmussen's invariant | the EquivariantKhovanovHomology roadmap |
+| 4.8.3, Scope | Kawamura's `u(10₁₃₉) = 4` | GeometricTopology 4.8.3 with the EquivariantKhovanovHomology roadmap §7.5: `10₁₃₉` is the closure of a positive braid with `10` crossings and `3` Seifert circles, so `s = 8`, `g₄ = 4 ≤ u` |
+| 3.4, Scope | Cerf's theorem and `Γ₄ = 0` | the CerfTheory roadmap |
 | Scope | sphere-target transversality and the Pontryagin–Thom construction | TangentialBordism (B1 transversality, B5 Pontryagin–Thom) |
 | 3.4, Summary | Hatcher's proof of the Smale conjecture | not here |
 | 1.6, 2.3, 6.4, 11.2–11.4, Scope | the torus trick, topological microbundles, the Kirby–Siebenmann obstruction and TOP/PL comparison, smoothing of PL discs in smooth `4`-manifolds, Galewski–Stern–Matumoto | not here |
@@ -1493,28 +1492,28 @@ DifferentialGeometry Layer 5 (flat bundles, transversality); SmoothBundlesConnec
 
 §1.4 (framed-link handlebodies and Kirby moves); §1.6 (the `E₈` plumbing).
 
-### From the GraphManifolds roadmap (open PR 3772)
+### From the GraphManifolds roadmap
 
 §5.1 (Neumann plumbing graphs and the embedding of `TauCeti.PlumbingGraph`); §5.2 (the plumbed
 manifold `M(Γ)`, Convention 9); §5.3 (the intersection matrix); §5.4 (star-shaped plumbings and
 Seifert manifolds); §5.6 (the moves); §3.2 (cable spaces, for Layers 8.2 and 9.1).
 
-### From the EquivariantKhovanovHomology roadmap (open PR 3774)
+### From the EquivariantKhovanovHomology roadmap
 
 §7.4 (Rasmussen's invariant and its slice-genus bound); §7.5 (positive knots).
 
-### From the SchurWeyl extension, Layer 10 (open PR 3794)
+### From the SchurWeyl extension, Layer 10
 
 §10.6 (traces of words generate the invariants of matrix tuples under simultaneous conjugation,
 and the character varieties of free groups); §10.7 (rank two, the Fricke presentation), for
 Layer 2.1.
 
-### From the CerfTheory roadmap (open PR 3782)
+### From the CerfTheory roadmap
 
 Cerf's theorem `π₀ Diff⁺(S³) = 0` and `Γ₄ = 0` (Tau Ceti `TauCeti.CerfTheorem`), for the comparison of
 isotopy classes of homeomorphisms and diffeomorphisms in Layer 8.3.
 
-### From the TanglesLongKnotsAndSatellites roadmap (open PR 3779)
+### From the TanglesLongKnotsAndSatellites roadmap
 
 §6.1 (the double twist knots `J(k, l)` as knots in `S³`, their two-bridge form with `p = |kl − 1|`
 and the torus knots `J(±1, l)`), §6.2 (the identification of their groups with the Hoste–Shanahan
@@ -1522,7 +1521,7 @@ presentations), §6.3 (the Alexander polynomial of `J(2m, 2n)` and fibredness), 
 (Riley's normal form, Riley's criterion, the integrality of the Riley polynomial and its Chebyshev
 recursion), for §§7.1–7.2.
 
-### From the SurfaceGroupCharacterVarieties extension, Layer 0 (open PR 3797)
+### From the SurfaceGroupCharacterVarieties extension, Layer 0
 
 §0.1 (Cayley–Hamilton and the basic trace identities), §0.3 (the three-generator Fricke relation)
 and §0.4 (powers and Chebyshev polynomials), for §2.1; §0.7 (the double-twist identities), for the
@@ -1547,9 +1546,6 @@ nothing of it is consumed here.
   varieties of 3-manifolds*, Invent. Math. 118 (1994), 47–84.
 - M. Artin, *On Azumaya algebras and finite dimensional representations of rings*, J. Algebra 11
   (1969), 532–563, §12.
-- G. Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
-  pseudorepresentations over arbitrary rings*, in *Automorphic Forms and Galois Representations*,
-  Vol. 1, LMS Lecture Note Ser. 414 (2014), 221–285; arXiv:0809.0415.
 - M. Culler, *Lifting representations to covering groups*, Adv. Math. 59 (1986), 64–70.
 - M. Culler, C. McA. Gordon, J. Luecke, P. B. Shalen, *Dehn surgery on knots*, Ann. of Math. 125
   (1987), 237–300.
@@ -1594,10 +1590,6 @@ nothing of it is consumed here.
 - J. S. Purcell, *Hyperbolic Knot Theory*, Graduate Studies in Math. 209, AMS (2020).
 - K. Reidemeister, *Homotopieringe und Linsenräume*, Abh. Math. Sem. Univ. Hamburg 11 (1935),
   102–109.
-- R. Riley, *Nonabelian representations of 2-bridge knot groups*, Quart. J. Math. Oxford (2) 35
-  (1984), 191–208.
-- R. Riley, *Holomorphically parameterized families of subgroups of SL(2, C)*, Mathematika 32
-  (1985), 248–264.
 - J.-P. Serre, *Trees*, Springer (1980), Chapter II.1.
 - P. B. Shalen, *Representations of 3-manifold groups*, in *Handbook of Geometric Topology*,
   North-Holland (2002), 955–1044.
