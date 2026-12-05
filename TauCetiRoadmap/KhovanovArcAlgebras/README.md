@@ -1122,7 +1122,7 @@ and gl(2) foam categories on vertex-free webs (Layer 7).
   homological theory. GrothendieckEulerForms: linear resolutions, the diagonal criterion and
   graded Cartan matrices.
 - GlNLinkHomologyFunctoriality: sign-fixed functoriality of tangle complexes under
-  tangle cobordisms, for the gl(2) tangle complexes over foams (its Layers 5–6); the tangle
+  tangle cobordisms, for the gl(N) tangle complexes over foams (its Layers 5–6); the tangle
   invariant of Layer 5 here is not made functorial under tangle cobordisms.
 - AnnularKhovanovHomology: the link homology of `S¹ × S²` and `#^r(S¹ × S²)`, and
   Rozansky's identification of it with Hochschild homology of tangle bimodule complexes (its
