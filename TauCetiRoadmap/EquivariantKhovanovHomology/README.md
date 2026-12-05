@@ -26,8 +26,10 @@ The headline theorems are these.
   degree `2·lk(E, L ∖ E)`.
 - *The Lee spectral sequence.* Over a field `F` and for constants `h, t ∈ F`, the quantum grading
   becomes a filtration, and the associated spectral sequence starts at `Kh(L; F)` and converges to
-  the associated graded of the homology of the deformed complex. Consequently `Kh(L; F)` has
-  dimension at least `2^c` when `X² − hX − t` has distinct roots in `F`.
+  the associated graded of the homology of the deformed complex. Consequently, over every field
+  `F` (Bar-Natan's `X² = X` has the roots `0` and `1`), `⊕ⱼ Kh^{i,j}(L; F)` has dimension at least
+  the number of orientations whose Lee generator lies in cochain degree `i`; in particular
+  `⊕ⱼ Kh^{0,j}(L; F)` has dimension at least two for every nonempty link.
 - *Rasmussen's invariant.* For every field `F` there is an even integer `s^F(K)` for knots in
   `S³`, Rasmussen's `s` being `s^ℚ`, such that `|s^F(K₀) − s^F(K₁)| ≤ 2g` whenever `K₀` and `K₁`
   cobound a connected genus-`g` surface in `S³ × [0, 1]`. Hence `s^F` is a concordance
@@ -40,16 +42,18 @@ The headline theorems are these.
 The roadmap builds on [KhovanovHomology](../KhovanovHomology/README.md), whose formal surface
 category, closed evaluation, Reidemeister homotopies, skein sequence and movies it evaluates with
 a general Frobenius algebra instead of the dual numbers; on [Foams](../Foams/README.md), whose
-Frobenius-algebra foundations and decorated Bar-Natan categories supply the local theory over
-`A_{h,t}`; on [SpectralSequencesAndConvergence](../SpectralSequencesAndConvergence/README.md),
-which supplies the spectral sequence of a filtered complex and its convergence; and on
+Frobenius-algebra foundations, equivariant rank-two circle algebra and decorated Bar-Natan
+categories supply the Frobenius structure of `A_{h,t}` and the local theory over it; on
+[SpectralSequencesAndConvergence](../SpectralSequencesAndConvergence/README.md), which supplies
+the spectral sequence of a filtered complex and its convergence; and on
 [GeometricTopology](../GeometricTopology/README.md), whose concordance group, slice genus and
 torus knots receive the four-dimensional applications. The slice genus bound for `τ` and a
 second proof of the Milnor conjecture are
 [CombinatorialHeegaardFloer](../CombinatorialHeegaardFloer/README.md)'s.
 
-Layer 1 is the algebra of rank-two Frobenius extensions: the universal pair, base change,
-specializations, changes of variable, scalar twisting, gradings and the split separable case.
+Layer 1 is the algebra of rank-two Frobenius extensions: their identification with Foams'
+equivariant circle algebra, the universal pair, base change, specializations, changes of variable,
+twisting, gradings and the split separable case.
 Layer 2 builds circle tensors, cubes and complexes over a general commutative Frobenius algebra.
 Layer 3 evaluates KhovanovHomology's formal complexes with `A_{h,t}`, which gives invariance, and
 transports the skein, duality and connected-sum theory. Layer 4 gives the maps of movies and the
@@ -68,10 +72,11 @@ its applications.
    The number of components of `D` is `D.toPDCode.componentCount`, and the components themselves
    are `TauCeti.OrientedPDCode.Component D`.
 2. **The Frobenius extension.** For a commutative ring `R` and `h, t ∈ R`,
-   `A_{h,t} = R[X]/(X² − hX − t)` is the type synonym `FrobeniusExt R h t` of Mathlib's
+   `A_{h,t} = R[X]/(X² − hX − t)` is a type synonym of Mathlib's
    `AdjoinRoot (X ^ 2 - C h * X - C t)`, with basis `1, X` and trace
-   `ε = AdjoinRoot.lastCoeff`, so `ε(1) = 0` and `ε(X) = 1`. The Frobenius coalgebra structure is an
-   instance on the synonym only. Its comultiplication is
+   `ε = AdjoinRoot.lastCoeff`, so `ε(1) = 0` and `ε(X) = 1`. The Frobenius coalgebra structure,
+   the one Foams §0.8 reconstructs from `ε` (§1.1), is an instance on the synonym only. Its
+   comultiplication is
 
    ```
    Δ(1) = 1⊗X + X⊗1 − h·1⊗1,     Δ(X) = X⊗X + t·1⊗1.
@@ -79,8 +84,9 @@ its applications.
 
    The handle element is `θ = mΔ(1) = 2X − h`, with `θ² = h² + 4t`.
 3. **The universal pair.** `ℤ[h, t]` is `MvPolynomial (Fin 2) ℤ` with `h = X 0` and `t = X 1`, and
-   the universal extension is `A_U = FrobeniusExt ℤ[h, t] h t`. A theory "over `(R, h, t)`" is the
-   base change along the ring map `ℤ[h, t] → R` sending the variables to `h` and `t`.
+   the universal extension is `A_U`, the extension `A_{h,t}` over `ℤ[h, t]`. A theory
+   "over `(R, h, t)`" is the base change along the ring map `ℤ[h, t] → R` sending the variables to
+   `h` and `t`.
 4. **Quantum degrees of the parameters.** In the graded theory `1 ∈ A` has degree `0`, `X` has
    degree `−2`, `h` has degree `−2` and `t` has degree `−4`, so that `X² − hX − t` is homogeneous;
    the circle carries `A⟨1⟩`, in which `1` has degree `+1` and `X` degree `−1`, the degrees of
@@ -122,34 +128,37 @@ its applications.
 
 ### 1.1 The algebra `A_{h,t}` and its Frobenius structure
 
-Construct `FrobeniusExt R h t` (Conventions 2) with its `CommRing` and `Algebra R` structures, the
-generator `FrobeniusExt.gen`, the relation `X² = hX + t` (`FrobeniusExt.gen_sq`), and the basis
-`FrobeniusExt.basis` with `basis 0 = 1` and `basis 1 = X`, from the power basis of Mathlib's
-`AdjoinRoot.powerBasis'` for the monic polynomial `frobeniusPoly h t`
-(`frobeniusPoly_monic`). The trace `FrobeniusExt.trace` is Tau Ceti's `AdjoinRoot.lastCoeff`,
-with `ε(1) = 0` and `ε(X) = 1` over every nontrivial ring.
+Construct `A_{h,t}` (Conventions 2) with its `CommRing` and `Algebra R` structures, the generator
+`X` (the image of `AdjoinRoot.root`), the relation `X² = hX + t`, and the basis `1, X`, from the
+power basis of Mathlib's `AdjoinRoot.powerBasis'` for the monic polynomial `X² − hX − t`. The trace
+is Tau Ceti's `AdjoinRoot.lastCoeff`, with `ε(1) = 0` and `ε(X) = 1` over every commutative ring.
 
-- Prove that the trace pairing is perfect, `FrobeniusExt.isPerfPair_trace`: its Gram matrix in the
-  basis `1, X` is `[[0, 1], [1, h]]`, of determinant `−1`. This strengthens Tau Ceti's
-  nondegeneracy statement `AdjoinRoot.isSymmetricFrobeniusFunctional_lastCoeff`; prove the
-  perfectness for every monic polynomial, the Gram matrix of the power basis being triangular
-  with unit antidiagonal.
-- Construct the coalgebra instance `FrobeniusExt.coalgebra` with counit the trace
-  (`FrobeniusExt.counit_eq`) and the comultiplication of Conventions 2 (`FrobeniusExt.comul_one`,
-  `FrobeniusExt.comul_gen`), and prove coassociativity, counitality, cocommutativity and the
-  Frobenius equations (`FrobeniusExt.isFrobenius`, Mathlib's `Coalgebra.IsFrobenius`). Prove that
-  this is the coalgebra which Foams §0.8 reconstructs from the trace (Foams'
-  `existsUnique_frobeniusCoalgebra`): the trace-dual basis of `1, X` is `X − h, 1`.
-- Prove the neck-cutting identity `a = ε(a(X − h))·1 + ε(a)·X` for all `a`, the
-  `A`-bilinearity `Δ(ab) = (a ⊗ 1)Δ(b) = (1 ⊗ b)Δ(a)`, and the handle formulas
-  `mΔ(1) = 2X − h`, `mΔ(X) = hX + 2t`, `(2X − h)² = h² + 4t`.
+- Prove that the trace pairing is perfect: its Gram matrix in the basis `1, X` is
+  `[[0, 1], [1, h]]`, of determinant `−1`. This strengthens Tau Ceti's nondegeneracy statement
+  `AdjoinRoot.isSymmetricFrobeniusFunctional_lastCoeff`; prove the perfectness for every monic
+  polynomial, the Gram matrix of the power basis being triangular with unit antidiagonal.
+- Equip `A_{h,t}` with the Frobenius coalgebra that Foams §0.8 reconstructs from a trace with
+  perfect pairing, applied to `ε`: Foams §0.8 supplies its counit `ε`, coassociativity,
+  counitality, cocommutativity and the Frobenius equations (Mathlib's `Coalgebra.IsFrobenius`), and
+  characterizes it by its counit and the Frobenius law (Foams' `existsUnique_frobeniusCoalgebra`).
+  Its comultiplication is that of Conventions 2, the trace-dual basis of `1, X` being `X − h, 1`.
+- Prove that `A_{h,t}` is the coefficient change of Foams' equivariant circle algebra
+  `A_(1,2) = Λ₂[x]/(x² − e₁x + e₂)` at the normalization `σ = 1` (Foams §2.11, `N = 2`, `a = 1`)
+  along the ring map `Λ₂ → R` with `e₁ ↦ h` and `e₂ ↦ −t`: the algebra isomorphism
+  `R ⊗_{Λ₂} A_(1,2) ≅ A_{h,t}` sending `1 ⊗ x` to `X` carries Foams' trace `ε_1` (`ε_1(1) = 0`,
+  `ε_1(x) = 1`) to `ε`, hence Foams' comultiplication, whose dual basis is `(x − e₁, 1)`, to that of
+  Conventions 2.
+- Specialize Foams §0.8's dual-basis and handle identities: the neck-cutting identity
+  `a = ε(a(X − h))·1 + ε(a)·X` for all `a`, the `A`-bilinearity
+  `Δ(ab) = (a ⊗ 1)Δ(b) = (1 ⊗ b)Δ(a)`, and the handle formulas `mΔ(1) = 2X − h`,
+  `mΔ(X) = hX + 2t`, `(2X − h)² = h² + 4t`.
 
 The rank-two Frobenius systems are Khovanov's (Khovanov, *Link homology and Frobenius
-extensions*, §§2–3).
+extensions*, formula (5) and Proposition 5).
 
 *Needs:* Mathlib `AdjoinRoot`, `AdjoinRoot.powerBasis'`, `LinearMap.IsPerfPair`, `Coalgebra`,
 `Coalgebra.IsFrobenius`; Tau Ceti `AdjoinRoot.lastCoeff`,
-`AdjoinRoot.isSymmetricFrobeniusFunctional_lastCoeff`; Foams §0.8.
+`AdjoinRoot.isSymmetricFrobeniusFunctional_lastCoeff`; Foams §§0.8, 2.11.
 
 **Checks.**
 - The trace-dual basis: `ε(1·(X − h)) = 1`, `ε(X(X − h)) = ε(t) = 0`, `ε(1·1) = 0`, `ε(X·1) = 1`.
@@ -161,21 +170,26 @@ extensions*, §§2–3).
 
 ### 1.2 Base change and the universal pair
 
-For a commutative `R`-algebra `S`, construct the coalgebra isomorphism
-`FrobeniusExt.baseChangeCoalgEquiv : S ⊗[R] A_{h,t} ≃ₗc[S] A_{h_S, t_S}`, with `h_S`, `t_S` the
-images of `h`, `t`, compatible with the bases, the algebra structures and the traces, and with
-composition of base changes. Define the universal pair `UniversalBase`, `UniversalExt`
-(Conventions 3) and prove that every `A_{h,t}` is the base change of `UniversalExt` along
-`MvPolynomial.aeval ![h, t]`, uniquely compatible with the generators.
+For a commutative `R`-algebra `S`, construct the isomorphism of `S`-algebras
+`S ⊗[R] A_{h,t} ≅ A_{h_S, t_S}` sending `1 ⊗ X` to `X`, with `h_S`, `t_S` the images of `h`, `t`,
+compatible with the bases and the traces, and with composition of base changes; by the scalar
+extension and transport of Foams §0.8 it is an isomorphism of `S`-coalgebras (`≃ₗc[S]`) for
+Mathlib's base-change coalgebra on `S ⊗[R] A_{h,t}`. For the universal pair `ℤ[h, t]`, `A_U`
+(Conventions 3), prove that every `A_{h,t}` is the base change of `A_U` along
+`MvPolynomial.aeval ![h, t]`, uniquely compatible with the generators, and that under the ring
+isomorphism `Λ₂ ≅ ℤ[h, t]`, `e₁ ↦ h`, `e₂ ↦ −t`, the identification of §1.1 makes `A_U` Foams'
+`A_(1,2)` with its trace and comultiplication.
 
 Prove the classification of rank-two Frobenius systems with a unit and a free basis: if `A` is a
 commutative `R`-algebra, free with basis `1, x`, there are unique `h, t ∈ R` with `x² = hx + t`,
 and `A ≅ A_{h,t}` sending `x` to `X`; if `ε` is a linear form on `A` with `ε(1) = 0`, the trace
 pairing of `ε` is perfect if and only if `u = ε(x)` is a unit, and then `ε = u·ε_{h,t}` (a scalar
-twist, §1.4) (Khovanov, *Link homology and Frobenius extensions*, §3).
+twist, §1.4) (Khovanov, *Link homology and Frobenius extensions*, Propositions 4 and 5 and the twist
+before formula (5)).
 
-*Needs:* §1.1; Mathlib `Algebra.TensorProduct`, `CoalgEquiv`, `MvPolynomial.aeval`, Mathlib's
-base-change coalgebra structure on `S ⊗[R] A` (`Mathlib.RingTheory.Coalgebra.TensorProduct`).
+*Needs:* §1.1; Foams §§0.8, 2.11; Mathlib `Algebra.TensorProduct`, `CoalgEquiv`,
+`MvPolynomial.aeval`, Mathlib's base-change coalgebra structure on `S ⊗[R] A`
+(`Mathlib.RingTheory.Coalgebra.TensorProduct`).
 
 **Checks.**
 - With `ε(1) = 0` and `ε(x) = u` the Gram matrix is `[[0, u], [u, uh]]`, of determinant `−u²`,
@@ -183,20 +197,24 @@ base-change coalgebra structure on `S ⊗[R] A` (`Mathlib.RingTheory.Coalgebra.T
 
 ### 1.3 Specializations and changes of variable
 
-- *The ordinary theory.* Construct `FrobeniusExt.dualNumberCoalgEquiv : A_{0,0} ≃ₗc[R] DualNumber R`
-  sending `X` to `ε`, a coalgebra isomorphism onto Tau Ceti's scoped
-  `TauCeti.Khovanov.coalgebra`, compatible with base change
-  (`TauCeti.Khovanov.baseChangeCoalgEquiv`).
+- *The ordinary theory.* Construct the trace-preserving algebra isomorphism
+  `A_{0,0} ≅ DualNumber R` sending `X` to `ε`; by transport (Foams §0.8) and Foams' comparison of
+  the coalgebra reconstructed on `DualNumber R` with Tau Ceti's, it is a coalgebra isomorphism
+  `A_{0,0} ≃ₗc[R] DualNumber R` onto Tau Ceti's scoped `TauCeti.Khovanov.coalgebra`, compatible
+  with base change (`TauCeti.Khovanov.baseChangeCoalgEquiv`).
 - *Change of variable.* For `a ∈ R`, the element `Y = X − a` of `A_{h,t}` satisfies
-  `Y² = (h − 2a)Y + (t + ha − a²)`. Construct the trace-preserving algebra isomorphism
-  `FrobeniusExt.shiftAlgEquiv : A_{h,t} ≃ₐ[R] A_{h − 2a, t + ha − a²}` sending `X` to `X + a`
-  (`FrobeniusExt.trace_shiftAlgEquiv`), hence a coalgebra isomorphism. The discriminant `h² + 4t`
-  is invariant. When `2` is a unit, every `A_{h,t}` is isomorphic in this way to
-  `A_{0, t + h²/4}`.
+  `Y² = (h − 2a)Y + (t + ha − a²)`. Construct the algebra isomorphism
+  `A_{h,t} ≃ₐ[R] A_{h − 2a, t + ha − a²}` sending `X` to `X + a`; it preserves the traces, hence is
+  a coalgebra isomorphism by transport (Foams §0.8). The discriminant `h² + 4t` is invariant. When
+  `2` is a unit, every `A_{h,t}` is isomorphic in this way to `A_{0, t + h²/4}`.
 - *Lee and Bar-Natan.* Lee's theory is `(h, t) = (0, 1)` (Lee, *An endomorphism of the Khovanov
-  invariant*, §2) and Bar-Natan's is `(h, t) = (1, 0)` (Bar-Natan, *Khovanov's homology for tangles
-  and cobordisms*, §9.3). Over a ring in which `2` is a unit, `A_{1,0} ≅ A_{0,1/4}` by the change
-  of variable, and `A_{0,1/4} ≅ A_{0,1}` up to the scalar twist by `2` of §1.4.
+  invariant*, §4, the differential `Φ + d` of Definition 4.1). Bar-Natan's theory is
+  `(h, t) = (1, 0)` over every ring, the specialization `H = 1` of the graded theory over `F₂[H]`
+  with `X² = HX` that Bar-Natan introduced in characteristic two (Bar-Natan, *Khovanov's homology
+  for tangles and cobordisms*, §9.3) and that Khovanov identifies with the base change `h ↦ H`,
+  `t ↦ 0` of the universal pair (Khovanov, *Link homology and Frobenius extensions*, Example 3 after
+  Proposition 6). Over a ring in which `2` is a unit, `A_{1,0} ≅ A_{0,1/4}` by the change of
+  variable, and `A_{0,1/4} ≅ A_{0,1}` up to the scalar twist by `2` of §1.4.
 - *The `U(1) × U(1)` theory.* Over `ℤ[α, β]`, `A_{α+β, −αβ} = ℤ[α, β][X]/((X − α)(X − β))`; the
   ring map `ℤ[h, t] → ℤ[α, β]`, `h ↦ α + β`, `t ↦ −αβ`, is injective and makes `ℤ[α, β]` free of
   rank two (basis `1, α`). After inverting `α − β` the parameters are split separable.
@@ -205,8 +223,8 @@ base-change coalgebra structure on `S ⊗[R] A` (`Mathlib.RingTheory.Coalgebra.T
   When `2` is a unit of `F`, the change of variable `X ↦ X − h/2` identifies the `F[h]` theory with
   the base change of the `F[t]` theory along the graded map `t ↦ h²/4`.
 
-*Needs:* §§1.1–1.2; Mathlib `DualNumber`, `AlgEquiv`; Tau Ceti `TauCeti.Khovanov.coalgebra`,
-`TauCeti.Khovanov.baseChangeCoalgEquiv`.
+*Needs:* §§1.1–1.2; Foams §0.8; Mathlib `DualNumber`, `AlgEquiv`; Tau Ceti
+`TauCeti.Khovanov.coalgebra`, `TauCeti.Khovanov.baseChangeCoalgEquiv`.
 
 **Checks.**
 - Discriminant: `(h − 2a)² + 4(t + ha − a²) = h² + 4t`. For Bar-Natan's `X² = X` it is `1`; for
@@ -220,7 +238,8 @@ base-change coalgebra structure on `S ⊗[R] A` (`Mathlib.RingTheory.Coalgebra.T
 
 For an invertible `y ∈ A`, the *twist* has trace `ε_y(a) = ε(ya)` and comultiplication
 `Δ_y(a) = Δ(y⁻¹a)`; prove that it is again a Frobenius coalgebra structure on the same algebra
-(Khovanov, *Link homology and Frobenius extensions*, §2). For a scalar unit `u ∈ Rˣ`,
+(Khovanov, *Link homology and Frobenius extensions*, the paragraph on twisting before
+Proposition 3). For a scalar unit `u ∈ Rˣ`,
 `ε_u = u·ε` and `Δ_u = u⁻¹·Δ`.
 
 *Needs:* §1.1.
@@ -229,14 +248,16 @@ For an invertible `y ∈ A`, the *twist* has trace `ε_y(a) = ε(ya)` and comult
 - Over `ℤ[c]`, the twist of `A_{0,0}` by `y = 1 − cX` (invertible, `(1 − cX)(1 + cX) = 1`) has
   `ε_y(1) = −c`, `ε_y(X) = 1`, `Δ_y(1) = 1⊗X + X⊗1 + cX⊗X` and `Δ_y(X) = X⊗X`: the trace-dual
   basis of `1, X` for `ε_y` is `X, cX + 1`. This is the coefficient ring `ℤ[c]` of Khovanov's
-  original paper (Khovanov, *A categorification of the Jones polynomial*, §7), of which the
-  ordinary theory is `c = 0` (KhovanovHomology, Conventions 3).
+  original paper (Khovanov, *A categorification of the Jones polynomial*, §2.2, formulas
+  (13)–(15)), of which the ordinary theory is `c = 0` (ibid., §7; KhovanovHomology,
+  Conventions 3).
 
 ### 1.5 Gradings
 
 For a graded parameter ring (Conventions 5), grade `A_{h,t}` with `1` in degree `0` and `X` in
 degree `−2`, and prove that multiplication has degree `0`, comultiplication degree `−2`, the unit
-degree `0` and the trace degree `+2`; on the circle `A⟨1⟩` these become `−1, −1, +1, +1`. Prove
+degree `0` and the trace degree `+2` (the comultiplication by Foams §0.8's graded reconstruction
+with `c = −1`); on the circle `A⟨1⟩` these become `−1, −1, +1, +1`. Prove
 that the base change maps of §1.2 between graded parameter rings, the change of variable of §1.3
 when `a` is homogeneous of degree `−2`, and the dictionary with Foams' `A_(1,2)` (Conventions 4)
 are homogeneous of degree zero. At `h = t = 0` over a ring in degree zero, identify the circle with
@@ -293,7 +314,7 @@ factors `i`, `j` and `1` elsewhere. Prove that `A_{h,t}` satisfies all three:
 Mathlib: `AdjoinRoot`, power bases, perfect pairings, coalgebras and the Frobenius class, base
 change of coalgebras, graded rings, the Chinese remainder theorem. Tau Ceti: the last-coefficient
 trace on `AdjoinRoot`, the Khovanov coalgebra on the dual numbers with its base change and quantum
-grading, internal gradings. Foams §§0.8, 1.3, 1.4; KhovanovHomology §2.7.
+grading, internal gradings. Foams §§0.8, 1.3, 1.4, 2.11; KhovanovHomology §2.7.
 
 ## Layer 2: circle tensors, cubes and complexes over a Frobenius algebra
 
@@ -347,10 +368,11 @@ Define the cube of resolutions over `A` as a functor `Finset (Fin n) ⥤ ModuleC
 the circle tensor of the circles of `TauCeti.PDCode.cubeState S`; edges: §2.2), its totalization by
 Tau Ceti's `CategoryTheory.Functor.cubeComplex`, and the normalized complex by the native cochain
 shift by `n₋` with the sign correction of `TauCeti.OrientedPDCode.khovanovComplexShiftIso`.
-For `A = A_{h,t}` this is `frobeniusKhovanovComplex D hD h t`, an object of
-`CochainComplex (ModuleCat R) ℤ`, bounded in `[−n₋, n₊]`, with finite free terms; its homology is
-`frobeniusKhovanovHomology D hD h t i`. Prove the explicit differential on the enhanced-state
-basis, the vertex description `C^i = ⊕[|S| − n₋ = i] A^⊗Circle(S)`, and functoriality of the whole
+For `A = A_{h,t}` this is the equivariant complex `C(D; A_{h,t})`, built from a planar oriented
+code `D`, its planarity and `h, t ∈ R` as an object of `CochainComplex (ModuleCat R) ℤ`, bounded in
+`[−n₋, n₊]`, with finite free terms; its homology in cochain degree `i` is `Hⁱ(D; A_{h,t})`.
+Prove the explicit differential on the enhanced-state basis, the vertex description
+`C^i = ⊕[|S| − n₋ = i] A^⊗Circle(S)`, and functoriality of the whole
 construction in Frobenius algebra isomorphisms.
 
 *Needs:* §2.2; Tau Ceti `CategoryTheory.Functor.cubeComplex`, `TauCeti.PDCode.cubeState`,
@@ -385,11 +407,11 @@ graded Euler characteristic of the universal homology, as a Laurent series in `q
 
 ### 2.5 The ordinary theory
 
-At `h = t = 0`, identify `frobeniusKhovanovComplex D hD 0 0` through
-`FrobeniusExt.dualNumberCoalgEquiv` with the total complex of Tau Ceti's
+At `h = t = 0`, identify `C(D; A_{0,0})` through the coalgebra isomorphism
+`A_{0,0} ≃ₗc[R] DualNumber R` of §1.3 with the total complex of Tau Ceti's
 `TauCeti.OrientedPDCode.khovanovComplex` (KhovanovHomology §3.3), compatibly with the quantum
-gradings, and deduce `nonempty_frobeniusKhovanovHomology_zero_iso`: the homology in cochain degree
-`i` is the direct sum over `j` of `TauCeti.OrientedPDCode.khovanovHomology D hD R i j`.
+gradings, and deduce that `Hⁱ(D; A_{0,0})` is the direct sum over `j` of
+`TauCeti.OrientedPDCode.khovanovHomology D hD R i j`.
 
 *Needs:* §§1.3, 2.3–2.4; KhovanovHomology §3.3; Tau Ceti `TauCeti.OrientedPDCode.khovanovComplex`,
 `TauCeti.OrientedPDCode.khovanovHomology`.
@@ -399,7 +421,7 @@ gradings, and deduce `nonempty_frobeniusKhovanovHomology_zero_iso`: the homology
 - *Base change.* For a ring map `R → S`, construct the chain isomorphism
   `S ⊗_R C(D; A_{h,t}) ≅ C(D; A_{h_S,t_S})`, natural and compatible with gradings for graded maps.
   In particular every complex is the base change of the universal one.
-- *Change of variable.* The isomorphism `FrobeniusExt.shiftAlgEquiv` induces a chain isomorphism
+- *Change of variable.* The change of variable `X ↦ X + a` of §1.3 induces a chain isomorphism
   `C(D; A_{h,t}) ≅ C(D; A_{h−2a, t+ha−a²})`.
 - *Scalar twist.* For a unit `u`, the complex of the twist (§1.4) is isomorphic to the original by
   the map multiplying the vertex `S` by `u^{s(S)}`, where `s(S) = (|S| + c(S) − c(∅))/2` is the
@@ -437,7 +459,7 @@ gluing and closure, and descent through `S`, `T` and `4Tu`. The genus and incide
 the spanning-tree normal form of KhovanovHomology §3.7 are independent of the algebra and are
 reused. Extend by `CategoryTheory.Mat_.lift` and cochain totalization to the formal complexes of
 KhovanovHomology §3.6, and identify the evaluation of the formal complex of a closed diagram with
-`frobeniusKhovanovComplex` (with its quantum grading in the graded case). For a graded
+the complex of §2.3 (with its quantum grading in the graded case). For a graded
 algebra, prove that a formal surface of quantum degree `δ` (KhovanovHomology §2.7) evaluates to a
 homogeneous map of degree `δ`.
 
@@ -467,13 +489,12 @@ evaluation of §3.1.
 ### 3.3 Reidemeister invariance
 
 Apply the evaluation of §3.1 to KhovanovHomology's formal Reidemeister chain maps, inverses and
-homotopies (§4.1) and formal cancellations (§4.4), and prove
-`nonempty_homotopyEquiv_frobeniusKhovanovComplex_of_reidemeisterEquiv`: if `D` and `D'` are planar
-oriented PD-codes with `TauCeti.OrientedPDCode.ReidemeisterEquiv D D'`, then for every commutative
-ring `R` and every `h, t ∈ R` the complexes `frobeniusKhovanovComplex D hD h t` and
-`frobeniusKhovanovComplex D' hD' h t` are chain homotopy equivalent; for a graded parameter ring
-the equivalences and homotopies are homogeneous of degree zero (Khovanov, *Link homology and
-Frobenius extensions*, §3; Bar-Natan, *Khovanov's homology for tangles and cobordisms*, §§4, 9).
+homotopies (§4.1) and formal cancellations (§4.4), and prove Reidemeister invariance: if `D` and
+`D'` are planar oriented PD-codes with `TauCeti.OrientedPDCode.ReidemeisterEquiv D D'`, then for
+every commutative ring `R` and every `h, t ∈ R` the complexes `C(D; A_{h,t})` and
+`C(D'; A_{h,t})` are chain homotopy equivalent; for a graded parameter ring the equivalences and
+homotopies are homogeneous of degree zero (Khovanov, *Link homology and Frobenius extensions*,
+Proposition 6; Bar-Natan, *Khovanov's homology for tangles and cobordisms*, §4).
 Keep the move words of KhovanovHomology §1.3 in the maps, with the identity and concatenation laws
 in the homotopy category, and prove compatibility with the base change of §2.6.
 
@@ -550,13 +571,14 @@ KhovanovHomology §7.7 for every movie relation, and obtain, exactly as in Khova
 a functor from boundary-fixed isotopy classes of link cobordisms (KhovanovHomology §7.1) to the
 homotopy category of complexes over `R` modulo the identification of a morphism with its negative,
 homogeneous of degree `χ` in the graded case, compatible with base change; in characteristic two
-the sign disappears. Closed surfaces with `χ ≠ 0` act by maps of nonzero degree on the empty link's
-`R` and so vanish in the graded universal theory; the standard torus acts by `±2`, and the closed
-genus-three surface movie by `±2(h² + 4t)`.
+the sign disappears. Closed surfaces act on the empty link's `R`. Those with `χ > 0` act by zero in
+the graded universal theory, `ℤ[h, t]` being zero in positive degrees. The standard closed surface
+of genus `g` (a birth, `g` splits each followed by a merge, and a death) acts by `±ε(θ^g)`, of
+degree `2 − 2g`, which is `0` for even `g` and `±2(h² + 4t)^((g−1)/2)` for odd `g` (§1.7): the
+standard torus acts by `±2`, and the genus-three surface by `±2(h² + 4t)`, nonzero in degree `−4`.
 
-The removal of the sign ambiguity is the
-Gl2LinkHomologyFunctoriality roadmap's (open PR 3771), through the `gl₂` foams of Foams; nothing in this
-roadmap uses it.
+The removal of the sign ambiguity is the Gl2LinkHomologyFunctoriality roadmap's, through the `gl₂`
+foams of Foams; nothing in this roadmap uses it.
 
 *Needs:* §4.1; KhovanovHomology §§7.1, 7.5, 7.7, 7.8, 7.9; Mathlib `HomotopyCategory`,
 `CategoryTheory.Quotient`.
@@ -582,7 +604,7 @@ followed by `e_α`, and `ε(e_α ·)` scaled by `α − β`), so that the closed
 free of rank one over `R`. Prove that the saddle between two arcs carrying different colours is
 zero, and that the saddle between two arcs of the same colour, followed by the reverse saddle, is
 `±(α − β)` times the identity (Bar-Natan–Morrison, *The Karoubi envelope and Lee's degeneration
-of Khovanov homology*, §3).
+of Khovanov homology*, §4, Lemma 4.1 and the computation for a single crossing).
 
 *Needs:* §§1.6, 3.2; Mathlib `CategoryTheory.Idempotents.Karoubi`, `CategoryTheory.Mat_`.
 
@@ -599,7 +621,8 @@ equivalent to a complex with zero differential having one coloured smoothing for
 of `T`: the oriented smoothing of that orientation, coloured so that the two arcs at every crossing
 receive different colours by the checkerboard rule of §5.3, placed in the cochain degree of the
 oriented smoothing; this is proved crossing by crossing by Gaussian elimination of the
-isomorphisms of §5.1 and planar insertion (Bar-Natan–Morrison, §4). Prove compatibility of the
+isomorphisms of §5.1 and planar insertion (Bar-Natan–Morrison, §4, Theorem 1.2). Prove
+compatibility of the
 homotopy equivalences with planar insertion.
 
 *Needs:* §5.1; KhovanovHomology §3.6; Mathlib `HomotopyEquiv`, `CochainComplex.mappingCone`.
@@ -623,15 +646,16 @@ otherwise, both from KhovanovHomology §§8.2–8.3 (Rasmussen, *Khovanov homolo
 genus*, §2.4). The Lee generator `s_o` is the tensor product of `e_α`, `e_β` over the circles of
 `S_o` by the canonical colouring.
 
-Prove *Lee's theorem*, `nonempty_frobeniusKhovanovHomology_linearEquiv_orientations`: the total
-homology of `frobeniusKhovanovComplex D hD h t` is free over `R` with basis the classes `[s_o]`,
-`o` ranging over the `2^c` orientations; the class `[s_o]` lies in cochain degree `2·lk(E, L ∖ E)`,
-`E` being the set of components reversed by `o`. Deduce it from §5.2 by closing up. State also the
-combinatorial form, which needs no plane geometry: the classes of the tensor products over all
+Prove *Lee's theorem*: the total homology of `C(D; A_{h,t})` is free over `R` with basis the
+classes `[s_o]`, `o` ranging over the `2^c` orientations; the class `[s_o]` lies in cochain degree
+`2·lk(E, L ∖ E)`, `E` being the set of components reversed by `o`. Deduce it from §5.2 by closing
+up. State also the combinatorial form, which needs no plane geometry: the classes of the tensor
+products over all
 pairs `(S, λ)`, `S` an oriented smoothing of some orientation and `λ` a Lee colouring of `S`, form
 a basis, and these pairs are equinumerous with the orientations (Lee, *An endomorphism of the
-Khovanov invariant*, Proposition 4.3; Rasmussen, §2.4, Theorem 2.3; Mackaay–Turner–Vaz, *A remark
-on Rasmussen's invariant of knots*, for general split separable parameters). Prove `s_ō` is
+Khovanov invariant*, §4.4.3, Theorem 4.2 and Proposition 4.3; Rasmussen, §2.4, Theorem 2.2;
+Mackaay–Turner–Vaz, *A remark on Rasmussen's invariant of knots*, Proposition 2.3, for split
+separable parameters over `ℚ` and `F_p`). Prove `s_ō` is
 `s_o` with the colours exchanged.
 
 *Needs:* §§5.2, 3.4; KhovanovHomology §§5.5, 8.2–8.3; Tau Ceti
@@ -696,8 +720,8 @@ each degree, so the spectral sequence converges strongly to the homology of `C(D
 the induced filtration (SpectralSequencesAndConvergence §§3.4, 5.3) and degenerates at a finite
 page. The spectral sequence from the second page on is a link invariant (filtered homotopy
 equivalences induce isomorphisms from `E₁`, SpectralSequencesAndConvergence §5.1). This is Lee's
-spectral sequence (Lee, §4; Rasmussen, §3; Turner, *Calculating Bar-Natan's characteristic two
-Khovanov homology*, for `(h, t) = (1, 0)`).
+spectral sequence (implicit in Lee, §4, and stated as Rasmussen, Theorem 2.1; Turner, *Calculating
+Bar-Natan's characteristic two Khovanov homology*, Theorem 3.2, for `(h, t) = (1, 0)` over `F₂`).
 
 *Needs:* §6.1; SpectralSequencesAndConvergence §§3.4, 5.1, 5.3; Tau Ceti
 `CochainComplex.filtrationFunctor`, `CochainComplex.spectralSequence`.
@@ -716,9 +740,16 @@ Khovanov homology*, for `(h, t) = (1, 0)`).
 For split separable constants over a field `F`, deduce: `dim_F Kh(L; F) ≥ 2^c`; the
 dimension of `⊕ⱼ Kh^{i,j}(L; F)` is at least the number of orientations whose generator lies in
 cochain degree `i` (§5.3); and for a knot, `Kh^{0,*}(K; F) ≠ 0`. Prove that the linking numbers
-`lk(E, L ∖ E)` are determined by Lee homology.
+`lk(E, L ∖ E)` are determined by Lee homology. Bar-Natan's constants `(1, 0)` being split separable
+over every field, and the orientation of `D` and its reverse both having their generator in cochain
+degree `0`, this gives `two_le_rank_khovanovHomology_zero`: for every field `F` and every planar
+oriented code `D` with at least one component (`D.toPDCode.componentCount ≠ 0`, crossing-free
+circles included), the direct sum over `j` of `TauCeti.OrientedPDCode.khovanovHomology D hD F 0 j`
+has dimension at least two. The first bound alone also follows from the value `2^c` of the Euler
+characteristic at `q = 1` (KhovanovHomology §5.6); the degree-wise bounds do not.
 
-*Needs:* §§5.3, 6.2.
+*Needs:* §§5.3, 6.2; Tau Ceti `TauCeti.OrientedPDCode.khovanovHomology`,
+`TauCeti.PDCode.componentCount`.
 
 ### 6.4 The graded structure of the universal theory
 
@@ -760,7 +791,9 @@ two. Let `s_min` and `s_max` be the least and greatest filtration degrees of non
 `H`. Prove `s_max = s_min + 2`, that `[s_o]` and `[s_ō]` have filtration degree `s_min`, and that
 one of `[s_o] + [s_ō]`, `[s_o] − [s_ō]` has filtration degree `s_max` (for the crossing-free unknot
 it is the sum `X + (1 − X) = 1`) (Rasmussen, §3, Proposition 3.3 and Lemma 3.5, in
-Bar-Natan's theory). Define `diagramRasmussenInvariant F D hD hK = s_min + 1`. Prove:
+Bar-Natan's theory). Define Rasmussen's invariant of the diagram, the integer
+`s^F(D) = s_min + 1`, for every field `F` and every planar oriented code `D` with one component.
+Prove:
 
 - `s^F(D) + 1` is the greatest degree of a free generator of the homology over `F[h]` (§6.4),
   that is `TauCeti.InternalGrading.supNonTorsionDegree` of `H⁰` over `F[h]`;
@@ -768,8 +801,12 @@ Bar-Natan's theory). Define `diagramRasmussenInvariant F D hD hK = s_min + 1`. P
   same construction with `A_{h,t}` gives the same integer, by the filtered change of variable
   `X ↦ X − β` onto `A_{α−β, 0}`, the filtered rescaling `X ↦ X/(α − β)` and the scalar twist
   (§§1.3, 1.4, 2.6); in particular for `char F ≠ 2` it is Rasmussen's definition through Lee's
-  theory (Mackaay–Turner–Vaz);
+  theory (Mackaay–Turner–Vaz, Proposition 3.1);
 - `s^F(D)` is even.
+
+Every comparison here is within one field: the roadmap claims no relation between `s^F` for fields
+of different characteristics (the proof in Mackaay–Turner–Vaz, Theorem 4.2, that the invariants
+over `ℚ` and over `F_p` agree is withdrawn in their erratum).
 
 *Needs:* §§5.3, 6.1, 6.4; Tau Ceti `TauCeti.InternalGrading.supNonTorsionDegree`.
 
@@ -781,18 +818,19 @@ Bar-Natan's theory). Define `diagramRasmussenInvariant F D hD hK = s_min + 1`. P
 
 ### 7.2 Invariance
 
-Prove `diagramRasmussenInvariant_eq_of_reidemeisterEquiv` from the filtered homotopy
-equivalences of §6.1, and define `rasmussenInvariant F K` for knots in `S³` through §3.3, with
-independence of the choices. Rasmussen's invariant is `rasmussenInvariant ℚ`.
-`even_rasmussenInvariant` and `rasmussenInvariant_unknot` follow from §7.1.
+Prove that `s^F(D) = s^F(D')` whenever `TauCeti.OrientedPDCode.ReidemeisterEquiv D D'`, from the
+filtered homotopy equivalences of §6.1, and define the integer `s^F(K)` for knots `K` in `S³`
+(Conventions 9) through §3.3, with independence of the choices. Rasmussen's invariant is `s^ℚ`.
+That `s^F(K)` is even and that `s^F` vanishes on `TauCeti.unknot` follow from §7.1.
 
 *Needs:* §§3.3, 6.1, 7.1.
 
 ### 7.3 Symmetries and additivity
 
-Prove `rasmussenInvariant_mirror` (`s^F(m(K)) = −s^F(K)`) from the filtered duality of §3.4
-(Rasmussen, Proposition 3.10), `rasmussenInvariant_reverse` from orientation reversal, and
-`rasmussenInvariant_connectedSum` (`s^F(K₁ # K₂) = s^F(K₁) + s^F(K₂)`) from the connected-sum
+Prove `s^F(m(K)) = −s^F(K)` for the mirror `m(K)` from the filtered duality of §3.4 (Rasmussen,
+Proposition 3.9, through Lemma 3.10), the invariance of `s^F` under reversal from orientation
+reversal, and `s^F(K₁ # K₂) = s^F(K₁) + s^F(K₂)` for knots in connected-sum position
+(`TauCeti.SmoothCircleEmbedding.IsConnectedSumPosition`) from the connected-sum
 isomorphism of §3.4 over `A_{1,0}` and its compatibility with the filtration and the Lee
 generators (Rasmussen, Proposition 3.11), together with the comparison of Tau Ceti's
 `TauCeti.SmoothCircleEmbedding.connectedSum` with the based connected sum of codes of
@@ -803,17 +841,18 @@ KhovanovHomology §5.10.
 
 ### 7.4 The cobordism inequality and the slice genus
 
-Prove `natAbs_sub_rasmussenInvariant_le`: for knots `K₀`, `K₁`,
-`|s^F(K₀) − s^F(K₁)| ≤ 2·TauCeti.cobordismDistance K₀ K₁` (Rasmussen, Theorem 1). For a
+Prove the cobordism inequality: for knots `K₀`, `K₁`,
+`|s^F(K₀) − s^F(K₁)| ≤ 2·TauCeti.cobordismDistance K₀ K₁` (Rasmussen, Proposition 4.1 and the
+argument proving Theorem 1 in §4.4). For a
 `TauCeti.KnotCobordism` of genus `g`, pass through KhovanovHomology §7.1's comparison with
 collared link cobordisms and §7.5's movie presentation; the movie map (§4.1) is filtered of degree
 `χ = −2g` and by §5.4 sends `[s_o]` and `[s_ō]` to nonzero multiples of `[s_{o₁}]` and
 `[s_{ō₁}]`, so `s^F(K₁) ≥ s^F(K₀) − 2g`; the reversed cobordism (`TauCeti.KnotCobordism.symm`) gives
 the other inequality. Deduce:
 
-- `rasmussenInvariant_eq_of_concordant`, from
+- concordant knots (`TauCeti.SmoothEmbedding.Concordant`) have equal `s^F`, from
   `TauCeti.SmoothEmbedding.Concordant.cobordismDistance_eq_zero`;
-- `natAbs_rasmussenInvariant_le_sliceGenus`, `|s^F(K)| ≤ 2 g_s(K)`, by comparing a slice surface
+- the slice-genus bound `|s^F(K)| ≤ 2 g_s(K)` (Rasmussen, Theorem 1), by comparing a slice surface
   of genus `g` with a knot cobordism of genus `g` to the unknot (removing a small disc around an
   interior point; GeometricTopology Layer 6.1 and Tau Ceti `TauCeti.SmoothSliceSurface`);
 - `s^F` induces a homomorphism from GeometricTopology's smooth concordance group `C` (Layer 6.1) to
@@ -830,16 +869,17 @@ the other inequality. Deduce:
 
 ### 7.5 Positive knots and the Milnor conjecture
 
-Prove `diagramRasmussenInvariant_of_positive`: for a planar knot diagram with `n` crossings, all
-positive, and `O` Seifert circles (`Nat.card` of the circles of
-`TauCeti.OrientedPDCode.seifertState`), `s^F = n − O + 1` (Rasmussen, Theorem 4): the oriented
+Prove the positive-diagram formula: for a planar knot diagram with `n` crossings, all positive
+(`TauCeti.OrientedPDCode.crossingSign` equal to `1`), and `O` Seifert circles (`Nat.card` of the
+circles of `TauCeti.OrientedPDCode.seifertState`), `s^F = n − O + 1` (Rasmussen, §5.2, in the proof
+of Theorem 4): the oriented
 smoothing is the all-`0` state in cochain degree `0`, which has no incoming differential, and the
 filtration degree of `[s_o]` is computed directly. With GeometricTopology §4.3's Seifert-algorithm
 surface, of genus `(n − O + 1)/2`, and GeometricTopology §6.1's `g_s ≤ g`, deduce
 `g_s(K) = g(K) = (n − O + 1)/2` for knots with positive diagrams. With GeometricTopology §4.11's
 presentation of `T(p, q)`, `p, q ≥ 2` coprime, as the closure of `(σ₁ ⋯ σ_{p−1})^q` (Tau Ceti's
-`TauCeti.BraidWord.closure`), prove `rasmussenInvariant_torusKnot`,
-`s^F(T(p, q)) = (p − 1)(q − 1)`, and the Milnor conjecture `sliceGenus_torusKnot`,
+`TauCeti.BraidWord.closure`), prove `s^F(T(p, q)) = (p − 1)(q − 1)` and the Milnor conjecture
+`sliceGenus_torusKnot`,
 `g_s(T(p, q)) = (p − 1)(q − 1)/2` (Rasmussen, Corollary 1).
 
 *Needs:* §§7.1–7.4; GeometricTopology §§4.3, 4.11, 6.1; Tau Ceti `TauCeti.torusKnot`,
@@ -856,9 +896,12 @@ For a connected reduced alternating planar diagram `D` of a link, with `s_A(D)` 
 all-`A` state, put `δ(D) = n₊(D) − s_A(D) + 1`. Prove Lee's thinness theorem:
 `Kh^{i,j}(D; R)` vanishes unless `j − 2i ∈ {δ(D) − 1, δ(D) + 1}`, for every commutative ring `R`,
 by induction on crossings through the skein sequence (KhovanovHomology §5.1), the resolutions of
-a reduced alternating diagram at a crossing being alternating and connected (Lee, Theorem 1.2 and
-§5). Deduce `s^F(K) = δ(D)` for a knot with such a diagram (Rasmussen, Theorem 3, in this
-diagrammatic form), from §§6.2 and 7.1.
+a reduced alternating diagram at a crossing being alternating and connected. Lee proves this over
+`ℚ` (Lee, Theorem 1.2, proved in §3.4 as Theorems 3.12–3.13). Her induction runs over every `R`:
+the two extreme corners of the cube are free of rank one over `R` (her Lemma 3.6), and the case
+that she reduces to the mirror diagram through duality over a field (her Corollary 2.7) is the
+same argument at the opposite corner of the cube. Deduce `s^F(K) = δ(D)` for a knot with such a
+diagram (Rasmussen, Theorem 3, in this diagrammatic form), from §§6.2 and 7.1.
 
 *Needs:* §§6.2, 7.1; KhovanovHomology §5.1.
 
@@ -882,9 +925,10 @@ degrees.
 ## Scope and ownership
 
 **This roadmap owns** Khovanov homology with coefficients in the rank-two Frobenius extensions
-`A_{h,t}`: their algebra, the universal pair, base change, specializations, changes of variable,
-scalar twisting, gradings and the split separable case (Layer 1); circle tensors, edge maps, cubes
-and complexes over a general commutative Frobenius algebra (Layer 2); the evaluation of
+`A_{h,t}`: their realization on `AdjoinRoot` over every `(R, h, t)` and its identification with
+Foams' equivariant circle algebra, the universal pair, base change, specializations, changes of
+variable, twisting, gradings and the split separable case (Layer 1); circle tensors, edge maps,
+cubes and complexes over a general commutative Frobenius algebra (Layer 2); the evaluation of
 KhovanovHomology's formal complexes by such an algebra, the decorated local category, equivariant
 Reidemeister invariance and the equivariant skein, duality, orientation, disjoint-union and
 connected-sum theorems (Layer 3); equivariant movie maps and the projective cobordism functor
@@ -898,8 +942,8 @@ GeometricTopology assigns "the Lee deformation of Khovanov homology and Rasmusse
 "GeometricTopology, Part II" (GeometricTopology, Scope and ownership, the bullet on
 GeometricTopology, Part II; and §6.3, "its proof consumes the Rasmussen invariant, which is
 GeometricTopology, Part II's, built on KhovanovHomology"). The GeometricTopologyPartII roadmap
-(open PR 3784) leaves that material here; this roadmap owns Lee homology and Rasmussen's invariant, and supplies
-GeometricTopology §6.3 the invariant `rasmussenInvariant ℚ` with its slice-genus bound. The
+leaves that material here; this roadmap owns Lee homology and Rasmussen's invariant, and supplies
+GeometricTopology §6.3 the invariant `s^ℚ` with its slice-genus bound. The
 applications named in the same passage, the Conway knot (Piccirillo, *The Conway knot is not
 slice*, Proposition 1.4 and Theorem 1.5) and the zero-shake-genus examples, combine `s` with the
 trace-embedding theory of four-manifold traces and with the computation of `s` on Piccirillo's
@@ -922,11 +966,16 @@ knot cobordisms with the cobordism distance, concordance and the slice genus.
   movie-relation homotopies, the movie presentation, the projective functor of the ordinary
   theory and the plane geometry; this roadmap evaluates those formal objects with `A_{h,t}` and
   proves nothing about them at the formal level.
-- [Foams](../Foams/README.md) owns the general Frobenius reconstruction (§0.8), the Bar-Natan
-  closed evaluation (§1.3), the nilvalent state spaces (§2.12) and the Bar-Natan monoidal
-  2-categories `BN_A` (§4.2); §3.2 here takes hom-categories of `BN_A` and builds the functor from
-  KhovanovHomology's formal category into them.
-- The Gl2LinkHomologyFunctoriality roadmap (open PR 3771) owns sign-fixed `gl₂` functoriality and
+- [Foams](../Foams/README.md) owns the general Frobenius reconstruction from a trace with its
+  transport, scalar extension and gradings (§0.8), the Bar-Natan closed evaluation (§1.3), the
+  equivariant circle algebras, among them `A_(1,2) = Λ₂[x]/(x² − e₁x + e₂)` with its trace, dual
+  basis, Frobenius maps and coefficient changes (§2.11), the nilvalent state spaces (§2.12) and the
+  Bar-Natan monoidal 2-categories `BN_A` (§4.2). Layer 1 here takes the Frobenius structure of
+  `A_{h,t}` from §§0.8 and 2.11 and adds what Foams does not plan: the `AdjoinRoot` carrier over an
+  arbitrary `(R, h, t)`, the classification of rank-two systems, the changes of variable, twists by
+  units of `A`, the split separable case and the local-relations criterion; §3.2 here takes hom-categories of `BN_A` and builds the functor
+  from KhovanovHomology's formal category into them.
+- The Gl2LinkHomologyFunctoriality roadmap owns sign-fixed `gl₂` functoriality and
   the `gl₂` theory with its `T`-family over `R[T]`; Layer 4 here is the projective functor only.
 - [SpectralSequencesAndConvergence](../SpectralSequencesAndConvergence/README.md) owns the spectral
   sequence of a filtered complex and its convergence (Layers 3 and 5).
@@ -942,14 +991,14 @@ knot cobordisms with the cobordism distance, concordance and the slice genus.
 
 **Downstream consumers.**
 
-- The KhovanovArcAlgebras roadmap (open PR 3776) builds its arc algebras over the Frobenius
+- The KhovanovArcAlgebras roadmap builds its arc algebras over the Frobenius
   extensions of Layer 1 (§1.1, the changes of variable and scalar twists of §§1.3–1.4, the gradings
   of §1.5) and the circle tensors of §2.1, and cites the closed evaluation of §3.1 for the
   Frobenius normal form of saddle sequences.
-- The SkeinLasagnaModules roadmap (open PR 3777) uses Lee's theorem and the generators `[s_o]`
+- The SkeinLasagnaModules roadmap uses Lee's theorem and the generators `[s_o]`
   (§5.3), their behaviour under cobordisms (§5.4) and Rasmussen's invariant (Layer 7) for its Lee
   lasagna invariants.
-- The GeometricTopologyPartII roadmap (open PR 3784) uses the slice-genus bound (§7.4) and the
+- The GeometricTopologyPartII roadmap uses the slice-genus bound (§7.4) and the
   positive-knot formula (§7.5) in its Layer 12.3, the trace-embedding applications.
 
 ## Exact supplier contracts
@@ -958,13 +1007,11 @@ knot cobordisms with the cobordism distance, concordance and the slice genus.
 
 - *Algebra.* `AdjoinRoot`, `AdjoinRoot.powerBasis'`, `AdjoinRoot.root`, `MvPolynomial`,
   `MvPolynomial.aeval`, `Polynomial`, `DualNumber`, `Algebra.TensorProduct`, `AlgEquiv`,
-  `Ideal.quotientInfRingEquivPiQuotient`, `GradedRing`, `SetLike.GradedSMul`.
+  `Ideal.quotientInfRingEquivPiQuotient`, `GradedRing`, `SetLike.GradedSMul`, `DirectSum`,
+  `Module.rank`.
 - *Coalgebras and pairings.* `Coalgebra`, `Coalgebra.IsFrobenius`, `CoalgEquiv` (`≃ₗc`), the
   base-change coalgebra on `S ⊗[R] A` (`Mathlib.RingTheory.Coalgebra.TensorProduct`),
-  `LinearMap.IsPerfPair`, `LinearMap.mul`, `LinearMap.compr₂`. Mathlib PR 42067 (`FrobeniusAlgebra`,
-  an algebra with a functional whose trace pairing is bijective) is the direction Mathlib is taking
-  for this structure; §1.1's statements are phrased so that its interface can replace the perfect
-  pairing hypothesis.
+  `LinearMap.IsPerfPair`.
 - *Tensor products.* `PiTensorProduct`, `PiTensorProduct.tmulEquiv`.
 - *Homological algebra.* `CochainComplex`, `HomologicalComplex.homology`, `HomotopyEquiv`,
   `CochainComplex.mappingCone`, `HomotopyCategory`, `CategoryTheory.Quotient`,
@@ -982,7 +1029,8 @@ knot cobordisms with the cobordism distance, concordance and the slice genus.
   `TauCeti.PDCode.resolutionEdgeMap`, `TauCeti.PDCode.resolutionEdgeMap_comp_resolutionEdgeMap_comm`,
   `TauCeti.PDCode.resolveCrossing`, `TauCeti.PDCode.ResolvedCircle`,
   `TauCeti.OrientedPDCode.seifertState`, `TauCeti.OrientedPDCode.crossingSign`,
-  `TauCeti.OrientedPDCode.Component`, `TauCeti.OrientedPDCode.ReidemeisterEquiv`,
+  `TauCeti.OrientedPDCode.Component`, `TauCeti.PDCode.componentCount`,
+  `TauCeti.OrientedPDCode.ReidemeisterEquiv`,
   `CategoryTheory.Functor.cubeComplex`, `CategoryTheory.Functor.dualCube`,
   `TauCeti.OrientedPDCode.khovanovComplex`, `TauCeti.OrientedPDCode.khovanovComplexShiftIso`,
   `TauCeti.OrientedPDCode.khovanovHomology`,
@@ -1014,9 +1062,13 @@ of circles).
 
 ### From Foams
 
-§0.8 (Frobenius reconstruction, `existsUnique_frobeniusCoalgebra`), §1.3 (Bar-Natan evaluation and
-Frobenius grading), §1.4 (KH1, the ordinary specialization and degree reversal), §2.12 (Bar-Natan
-state spaces), §4.2 (the Bar-Natan monoidal 2-categories `BN_A`).
+§0.8 (Frobenius reconstruction from a trace with perfect pairing, `existsUnique_frobeniusCoalgebra`,
+transport by trace-preserving algebra isomorphisms, scalar extension, the dual-basis and handle
+identities and their gradings), §1.3 (Bar-Natan evaluation and Frobenius grading), §1.4 (KH1, the
+ordinary specialization and degree reversal), §2.11 (the circle algebra `A_(1,2)` at `N = 2`,
+`a = 1`, `σ = 1`, with its trace `ε_1(1) = 0`, `ε_1(x) = 1`, dual basis `(x − e₁, 1)`, Frobenius
+maps and coefficient changes), §2.12 (Bar-Natan state spaces), §4.2 (the Bar-Natan monoidal
+2-categories `BN_A`).
 
 ### From SpectralSequencesAndConvergence
 
@@ -1028,27 +1080,28 @@ functoriality), §5.3 (convergence under cohomological boundedness).
 Layer 6.1 (the concordance group, slice genus, `g_s ≤ g`), §4.3 (Seifert's algorithm and the genus
 of its surface), §4.11 (the braid presentation of `T(p, q)`).
 
-### From Gl2LinkHomologyFunctoriality (open PR 3771)
-
-Sign-fixed functoriality (its Layers 5, 6 and 8) is cited for the boundary of Layer 4 only; no target here
-consumes it.
-
 ## References
 
 - D. Bar-Natan, *Khovanov's homology for tangles and cobordisms*, Geom. Topol. 9 (2005),
-  1443–1499: §§4, 7, 8, 9.3.
+  1443–1499: §§4, 9.3.
 - D. Bar-Natan, S. Morrison, *The Karoubi envelope and Lee's degeneration of Khovanov homology*,
-  Algebr. Geom. Topol. 6 (2006), 1459–1469: §§3–4.
-- M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), 359–426: §7.
-- M. Khovanov, *Link homology and Frobenius extensions*, Fund. Math. 190 (2006), 179–190: §§2–3.
+  Algebr. Geom. Topol. 6 (2006), 1459–1469: §4, Lemma 4.1, Theorem 1.2.
+- M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), 359–426:
+  §§2.2, 7.
+- M. Khovanov, *Link homology and Frobenius extensions*, Fund. Math. 190 (2006), 179–190: the paper
+  has no numbered sections; Propositions 3–6, formula (5), Example 3 after Proposition 6, in the
+  numbering of arXiv:math/0411447v2.
 - P. B. Kronheimer, T. S. Mrowka, *Gauge theory for embedded surfaces I*, Topology 32 (1993),
   773–826.
-- E. S. Lee, *An endomorphism of the Khovanov invariant*, Adv. Math. 197 (2005), 554–586:
-  Theorem 1.2, Proposition 4.3, §§4–5.
+- E. S. Lee, *An endomorphism of the Khovanov invariant*, Adv. Math. 197 (2005), 554–586: cited in
+  the numbering of arXiv:math/0210213v3: §§3.4, 4, 4.4.3, Theorems 1.2, 3.12, 3.13, 4.2,
+  Proposition 4.3, Definition 4.1, Lemma 3.6, Corollary 2.7.
 - M. Mackaay, P. Turner, P. Vaz, *A remark on Rasmussen's invariant of knots*, J. Knot Theory
-  Ramifications 16 (2007), 333–344.
+  Ramifications 16 (2007), 333–344: Propositions 2.3, 3.1, Theorem 4.2 and the erratum of
+  arXiv:math/0509692v2.
 - L. Piccirillo, *The Conway knot is not slice*, Ann. of Math. 191 (2020), 581–591.
-- J. Rasmussen, *Khovanov homology and the slice genus*, Invent. Math. 182 (2010), 419–447:
-  §§2–5, Theorems 1–4, Propositions 2.3, 3.3, 3.10, 3.11, 4.1, Lemma 3.5, Corollary 1.
+- J. Rasmussen, *Khovanov homology and the slice genus*, Invent. Math. 182 (2010), 419–447: cited
+  in the numbering of arXiv:math/0402131v1: §§2.4, 4.4, 5.2, Theorems 1, 3, 4, 2.1, 2.2,
+  Propositions 2.3, 3.3, 3.9, 3.11, 4.1, Lemmas 3.5, 3.10, Corollary 1.
 - P. Turner, *Calculating Bar-Natan's characteristic two Khovanov homology*, J. Knot Theory
-  Ramifications 15 (2006), 1335–1356.
+  Ramifications 15 (2006), 1335–1356: Theorem 3.2.
