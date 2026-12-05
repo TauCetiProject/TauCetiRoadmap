@@ -44,8 +44,8 @@ and proves the following headline theorems.
 - *Blob homology.* The blob complex `B_*(W; L)` built from lasagna fillings has `H₀ = S₀²(W; L)`;
   for the ball it is quasi-isomorphic, over a field, to `KhR₂(L)` in degree zero.
 
-The Gl2LinkHomologyFunctoriality roadmap supplies the
-honest gl(2) link homology of oriented links in abstract three-spheres, functorial under surfaces
+The GlNLinkHomologyFunctoriality roadmap supplies the
+honest gl(N) link homology (used here at `N = 2`) of oriented links in abstract three-spheres, functorial under surfaces
 in abstract `S³ × [0, 1]` thanks to the sweep-around move; Layer 1 here adds the framed
 normalization of Morrison–Walker–Wedrich. The SurfacesInFourManifolds roadmap supplies embedded
 framed surfaces in four-manifolds, their isotopies, push-offs and normal Euler numbers.
@@ -75,7 +75,7 @@ is the Lee module and the lasagna `s`-invariants, and Layer 8 the blob complex.
    admitting an orientation-preserving diffeomorphism to the round `S³`, the diffeomorphism not
    chosen; an *abstract 4-ball* is an oriented four-manifold with boundary admitting an
    orientation-preserving diffeomorphism to `D⁴`; an *abstract `S³ × [0, 1]`* likewise
-   (Gl2LinkHomologyFunctoriality §§8.1, 8.3). The boundary of an abstract 4-ball is an abstract
+   (GlNLinkHomologyFunctoriality §§8.1, 8.3). The boundary of an abstract 4-ball is an abstract
    3-sphere.
 3. **Framed links.** A framed oriented link with `n` labelled components in an oriented
    three-manifold `Y` is a Tau Ceti `TauCeti.SmoothLinkEmbedding` together with, for each component
@@ -102,7 +102,7 @@ is the Lee module and the lasagna `s`-invariants, and Layer 8 the blob complex.
    normalization of Morrison–Walker–Wedrich: the `0`-framed unknot has `KhR₂(U) = R[X]/(X²){−1}`,
    with `1` in bidegree `(0, −1)` and `X` in `(0, 1)`, counit `ε(1) = 0`, `ε(X) = 1`; a framed
    cobordism `Σ` induces a map of bidegree `(0, −χ(Σ))`, and each dot adds `2`. Relative to the
-   quantum degree `j` of KhovanovHomology and Gl2LinkHomologyFunctoriality (in which `1` has
+   quantum degree `j` of KhovanovHomology and GlNLinkHomologyFunctoriality (in which `1` has
    degree `+1` and cobordism maps have degree `χ`), `q = −j − w` (§1.2). In `j`, `X` and `T` have
    degrees `−2` and `−4`, as in KhovanovHomology and EquivariantKhovanovHomology; `q` is
    the published lasagna normalization, kept because the handle formulas and `s`-invariants of
@@ -155,7 +155,7 @@ intersection count); DeRhamCohomologyAndDuality Layer 5 (transversality).
 
 Let `Kh_gl2(S, L; R)` be the gl(2) homology of an oriented link in an abstract 3-sphere and
 `Kh_gl2(Y, Σ; R)` the map of a cobordism in an abstract `S³ × [0, 1]`, for every coefficient ring
-with a map `Λ₂ → R` (Gl2LinkHomologyFunctoriality §8.3), with its bigrading `(i, j)`. Define
+with a map `Λ₂ → R` (GlNLinkHomologyFunctoriality §8.3), with its bigrading `(i, j)`. Define
 
   `KhR₂^{h,q}(S, L; R) := Kh_gl2^{h, −q − w_S(L)}(−S, L; R)`
 
@@ -168,22 +168,22 @@ map from `KhR₂(S₀, L₀)` to `KhR₂(S₁, L₁)` (`−Y` is a cobordism fro
   on the unframed surface, and has bidegree `(0, −χ(Σ))` (by §1.1, `w` is constant). For an
   unframed surface the same formula defines a map of bidegree `(0, −χ(Σ) − e(Σ))`.
 - Naturality under orientation-preserving diffeomorphisms of pairs, and monoidality: for links in
-  disjoint balls of a sphere, the monoidality maps of Gl2LinkHomologyFunctoriality §§6.2, 8.3
+  disjoint balls of a sphere, the monoidality maps of GlNLinkHomologyFunctoriality §§6.2, 8.3
   preserve the framed bidegree, and are isomorphisms over a field.
 - *Framing change.* If `L'` is `L` with another framing, the identity of `Kh_gl2(−S, L)` is an
   isomorphism `KhR₂(S, L') ≅ KhR₂(S, L){−w(L', L)}`, natural in cobordisms.
 - *Unknot.* `KhR₂(U, n) ≅ R[X]/(X²){−1−n}` for the `n`-framed unknot, with the Frobenius structure
   of Conventions 6: birth `1 ↦ 1`, death `ε`, merge the multiplication, split
-  `Δ(1) = 1 ⊗ X + X ⊗ 1`, `Δ(X) = X ⊗ X` (Gl2LinkHomologyFunctoriality §0.2 at `T = 0`). Closed
-  surfaces in a ball act by the scalars of Gl2LinkHomologyFunctoriality §6.3: a sphere `0`, a sphere
+  `Δ(1) = 1 ⊗ X + X ⊗ 1`, `Δ(X) = X ⊗ X` (GlNLinkHomologyFunctoriality §7.4 at `T = 0`). Closed
+  surfaces in a ball act by the scalars of GlNLinkHomologyFunctoriality §§6.3, 7.5: a sphere `0`, a sphere
   with one dot `1`, the unknotted torus `2`.
 - *Comparison with Khovanov homology.* For a framed link `L ⊂ S³`,
   `KhR₂^{h,q}(S³, L; R) ≅ Kh^{h, −q−w(L)}(mL; R)`, `mL` the mirror (the image of `L` under a
   reflection of `S³`), compatibly with cobordism maps up to sign: compose the reflection
-  `−S³ ≅ S³` with Gl2LinkHomologyFunctoriality §§7.2–7.3 (Beliakova–Hogancamp–Putyra–Wehrli,
+  `−S³ ≅ S³` with GlNLinkHomologyFunctoriality §§7.2–7.3 (Beliakova–Hogancamp–Putyra–Wehrli,
   Theorem 4.6; Ren–Willis, (9)).
 
-*Needs:* §1.1; Gl2LinkHomologyFunctoriality §§0.2, 6.2–6.3, 7.2–7.3, 8.3; KhovanovHomology §5.4
+*Needs:* §1.1; GlNLinkHomologyFunctoriality §§6.2–6.3, 7.2–7.5, 8.3; KhovanovHomology §5.4
 (mirror image).
 
 **Checks.**
@@ -198,7 +198,7 @@ map from `KhR₂(S₀, L₀)` to `KhR₂(S₁, L₁)` (`−Y` is a cobordism fro
 
 ### 1.3 The equivariant and Lee versions
 
-Apply the same regrading to the `T`-family `Kh_gl2(−; R[T])` of Gl2LinkHomologyFunctoriality §6.2,
+Apply the same regrading to the `T`-family `Kh_gl2(−; R[T])` of GlNLinkHomologyFunctoriality §7.4,
 with `T` of quantum degree `+4` in the `q` convention (degree `−4` in the quantum degree `j`, the
 degree of `t` in EquivariantKhovanovHomology Conventions 4), giving `KhR₂(S, L; R[T])` with cobordism maps
 of bidegree `(0, −χ(Σ))` over `R[T]`. Define the *Lee theory* `KhR_Lee(S, L) := Kh_gl2(−S, L; ℚ)`
@@ -209,7 +209,7 @@ at `T = 1`, with circle algebra `ℚ[X]/(X² − 1)`, and its quantum filtration
 shifts the filtration by `−w(L', L)`. Prove the quantum `ℤ/4` grading of Ren–Willis, §2.3: the
 `T`-family grading reduced modulo `4` survives at `T = 1`.
 
-*Needs:* §1.2; Gl2LinkHomologyFunctoriality §§0.1–0.2, 6.2, 8.3.
+*Needs:* §1.2; GlNLinkHomologyFunctoriality §§6.2, 7.4, 8.3.
 
 **Checks.**
 - On the `0`-framed unknot, `1` and `X` have filtration degrees `−1` and `1`; the idempotents
@@ -226,7 +226,7 @@ corresponding cap, so that `KhR₂(K̄; k)` is the dual of `KhR₂(K; k)` with b
 write `c_K = Σᵢ uᵢ ⊗ wᵢ` for a homogeneous basis `{uᵢ}` and its dual basis `{wᵢ}`; the sum does not
 depend on the basis (Manolescu–Neithalath, §7).
 
-*Needs:* §1.2; Gl2LinkHomologyFunctoriality §§6.2, 8.3 (monoidality).
+*Needs:* §1.2; GlNLinkHomologyFunctoriality §§6.2, 8.3 (monoidality).
 
 ## Layer 2: the lasagna algebra
 
@@ -263,12 +263,12 @@ and surfaces in a four-manifold).
 
 Define `KhR₂(D) : ⊗ᵢ KhR₂(∂Bᵢ, Lᵢ) → KhR₂(∂B, L)` as the composite of evaluation at the points `qᵢ`,
 the monoidality map along `T`, the map of the cobordism of §2.2 in abstract 3-balls
-(Gl2LinkHomologyFunctoriality §8.1), and the inverse of evaluation at `q`. Prove (Morrison–Walker–
+(GlNLinkHomologyFunctoriality §8.1), and the inverse of evaluation at `q`. Prove (Morrison–Walker–
 Wedrich, Theorem 5.2):
 
 - independence of the points and of the tree: moving points and isotoping trees by the flatness of
-  Gl2LinkHomologyFunctoriality §8.3, passing an edge through `Σ` by the sweep-around move
-  (Gl2LinkHomologyFunctoriality §8.2);
+  GlNLinkHomologyFunctoriality §8.3, passing an edge through `Σ` by the sweep-around move
+  (GlNLinkHomologyFunctoriality §8.2);
 - invariance under isotopy of `Σ` rel boundary and naturality under diffeomorphisms of diagrams;
 - the radial diagram `L × [0, 1] ⊂ S × [0, 1]` induces the identity, and the mapping cylinder of a
   diffeomorphism induces its functoriality map;
@@ -278,7 +278,7 @@ Wedrich, Theorem 5.2):
 The bidegree of `KhR₂(D)` is `(0, −χ(Σ))`. Every statement holds for the equivariant theory over
 `R[T]` and, with filtrations, for the Lee theory.
 
-*Needs:* §§1.2–1.3, 2.1–2.2; Gl2LinkHomologyFunctoriality §§8.1–8.3.
+*Needs:* §§1.2–1.3, 2.1–2.2; GlNLinkHomologyFunctoriality §§8.1–8.3.
 
 **Checks.**
 - A diagram with no input balls and `Σ` a sphere in `B` gives the map `R → KhR₂(∂B, ∅) = R` of
@@ -290,10 +290,10 @@ The bidegree of `KhR₂(D)` is `(0, −χ(Σ))`. Every statement holds for the e
 Prove that every diffeomorphism of an abstract 4-ball which is the identity near the boundary is
 isotopic rel boundary to one supported in a small ball disjoint from any given lasagna diagram's
 surface and input balls (Morrison–Walker–Wedrich, §5.3, by the argument of their Lemma 4.7 as
-supplied in Gl2LinkHomologyFunctoriality §8.1). Deduce that such diffeomorphisms act trivially on
+supplied in GlNLinkHomologyFunctoriality §8.1). Deduce that such diffeomorphisms act trivially on
 `KhR₂(D)`.
 
-*Needs:* §2.3; Gl2LinkHomologyFunctoriality §8.1; GeometricTopology §3.3.
+*Needs:* §2.3; GlNLinkHomologyFunctoriality §8.1; GeometricTopology §3.3.
 
 ## Layer 3: lasagna fillings and the skein lasagna module
 
@@ -597,18 +597,18 @@ braid action on unlinks factors through the permutation of tensor factors).
 For a framed oriented link `L` and an orientation `o` of its underlying unoriented link, define the
 canonical Lee generator `x_o ∈ KhR_Lee(L)` from Lee's generator `[s_o]` of
 EquivariantKhovanovHomology §5.3, transported through the identification of the Lee specialization
-of Gl2LinkHomologyFunctoriality §§7.1–7.2 and the mirror of §1.2, with the normalization of
+of GlNLinkHomologyFunctoriality §§7.1–7.2 and the mirror of §1.2, with the normalization of
 Ren–Willis, Appendix B. Prove Ren–Willis, Proposition 2.8: `x_∅ = 1`; for the `n`-framed unknot
 `x_o = a`, `x_ō = b` (with `a = (1 + X)/2`, `b = (1 − X)/2`) shifted by `{−n − 1}`; `x_o` has
 homological degree `−2 lk(L₊(o), L₋(o))`; the `ℤ/4` degrees of `x_o ± x_ō`; and the exact cobordism
 formula `KhR_Lee(S)(x_o) = 2^{n(S)} Σ_{O|_L = o} (−1)^{n(S₋(O))} x_{O|_{L'}}`, with
 `n(Σ) = (−χ(Σ) + #∂₊Σ − #∂₋Σ)/2`. The exact scalars come from the honest functoriality and the
-simple resolutions of Gl2LinkHomologyFunctoriality §4.3, refining the unit multiples of
+simple resolutions of GlNLinkHomologyFunctoriality §4.3, refining the unit multiples of
 EquivariantKhovanovHomology §5.4. Define `s_gl2(L) := q(x_{o_L}) − 1` and prove
 `s_gl2(L) = −s(mL) − w(L)` for Rasmussen's `s` of EquivariantKhovanovHomology Layer 7
 (Ren–Willis, (13)).
 
-*Needs:* §§1.2–1.3; Gl2LinkHomologyFunctoriality §§4.3, 7.1–7.2; EquivariantKhovanovHomology §§5.3–5.4,
+*Needs:* §§1.2–1.3; GlNLinkHomologyFunctoriality §§4.3, 7.1–7.2; EquivariantKhovanovHomology §§5.3–5.4,
 Layer 7.
 
 ### 7.2 The Lee skein lasagna module
@@ -721,7 +721,7 @@ zeroth homology and the ball computation (Layer 8).
 
 **Owned elsewhere and consumed.**
 
-- Gl2LinkHomologyFunctoriality owns the gl(2) theory of oriented links, its honest functoriality,
+- GlNLinkHomologyFunctoriality owns the gl(N) theory of oriented links (used here at `N = 2`), its honest functoriality,
   the `T`-family and its Lee specialization, the comparison with Khovanov homology, the
   sweep-around move, the functor on abstract 3-balls and 3-spheres (including Morrison–Walker–Wedrich,
   Lemma 4.7, and Theorem 4.9) and monoidality. It uses no framings; their normalization is §1.2
@@ -767,12 +767,16 @@ Manolescu–Walker–Wedrich, Theorem 1.5(b)–(c) and Theorem 4.23 (infinite di
   `TauCeti.OrientedConnectedSum.nonempty_diffeomorph_sphere`: connected sums and their
   orientations (§4.4).
 
-### From Gl2LinkHomologyFunctoriality
+### From GlNLinkHomologyFunctoriality
 
-- §0.2: the circle algebra, `ε(1) = 0`, `ε(X) = 1`, `Δ`, at `T = 0` and in the `T`-family.
+All at rank `N = 2`.
+
 - §4.3: simple resolutions at the Lee specialization (for the exact scalars of §7.1).
-- §§6.2–6.3: the functor on links in `ℝ³`, the `T`-family over every coefficient ring, monoidality
-  for split links, closed-surface values (sphere `0`, dotted sphere `1`, torus `2`).
+- §§6.2–6.3: the functor on links in `ℝ³` over every coefficient ring, monoidality for split links,
+  closed-surface values.
+- §§7.4–7.5: the circle algebra, `ε(1) = 0`, `ε(X) = 1`, `Δ`, at `T = 0` and in the `T`-family, the
+  `T`-family functor, and the rank-two closed-surface values (sphere `0`, dotted sphere `1`, torus
+  `2`).
 - §§7.1–7.3: the comparison with Khovanov homology and the Bar-Natan complexes over `Λ₂`.
 - §§8.1–8.3: links in abstract 3-balls and 3-spheres, cobordisms in abstract `ℝ³ × [0, 1]` and
   `S³ × [0, 1]`, the sweep-around move, and the monoidality of their Proposition 4.15, for every

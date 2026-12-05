@@ -33,7 +33,7 @@ closed four-manifolds (§4.4), the basis of the Lee skein lasagna module (§7.2)
 complex with `H₀ ≅ S₀²` (§§8.2, 8.3).
 
 Not statable at the pins, and nothing is stated in their place: the framed gl(2) homology `KhR₂`
-(Layer 1, from Gl2LinkHomologyFunctoriality §8.3) and hence the ball isomorphism
+(Layer 1, from GlNLinkHomologyFunctoriality §8.3) and hence the ball isomorphism
 `S₀²(B⁴; L) ≅ KhR₂(L)` (§4.1) and the handle formulas (Layer 5); embedded surfaces (from
 SurfacesInFourManifolds), and hence gluing along surfaces in three-manifolds (§3.4) and the genus
 bounds (§7.4); the complement of an open ball as a manifold with boundary (GeometricTopology §1.2),
