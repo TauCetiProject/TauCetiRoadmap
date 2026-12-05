@@ -1334,8 +1334,8 @@ valuation ring, the existence of a smooth proper model, is Mathlib's
 `WeierstrassCurve.HasGoodReduction` for Weierstrass equations and HyperellipticCurves §3.5's
 HasGoodReduction for hyperelliptic equations; `hasGoodReduction_of_model` below compares the two.
 SieveMethodsAndPrimePatterns §5.4 says "bad-reduction primes" for the bad maximal ideals of a fixed
-integral model, as here, and its uniform point counts over the fibres of a model over `O[1/m]`
-consume `exists_good_model` and `goodLocus_constructible` with `finite_compl_of_isOpen`.
+integral model, as here; its Lang–Weil estimate for a fixed model over `O[1/m]` rests on §0.8's
+`generic_fibre_spreading`, of which `exists_good_model` below is the form for models.
 
 Prove `exists_model` (spreading out): every `K`-scheme `X` of finite type has a model over some
 `R_f`; any two models become isomorphic over some `R_{ff'}`, compatibly with the identifications
@@ -1532,10 +1532,16 @@ Mathlib `Scheme.Hom.fiber`, `Scheme.Hom.fiberToSpecResidueField`, `Scheme.Hom.is
   `exists_nonempty_open_fiber_nonempty_iff`, and it fails at exactly one prime.
 
 *Lean:* `GoodReduction.finite_compl_of_isOpen`, `exists_nonempty_open_fiber_nonempty_iff`,
-`finite_setOf_not_good`, the structure `SmoothnessCertificate` with `nonsingular` and
+`finite_setOf_not_good`, `good_primes_of_finiteType`, `goodLocus_constructible` (the smooth,
+geometrically integral case), the structure `SmoothnessCertificate` with `nonsingular` and
 `exists_smoothnessCertificate`, and the definitions `hypersurfaceIdeal` and `projectiveHypersurface`
-with `smoothOfRelativeDimension_projectiveHypersurface` and
-`geometricallyIntegral_projectiveHypersurface_map`. The other theorems are specified here only.
+with `smoothOfRelativeDimension_projectiveHypersurface`,
+`geometricallyIntegral_projectiveHypersurface_map` and `smoothReduction_iff_certificate` (stated
+with "some certificate has `N ∉ 𝔭`" for `𝔡_F ⊄ 𝔭`). The names `exists_model`, `model_inherits`,
+`exists_good_model`, `goodReduction_almost_all`, `hasGoodReduction_of_model`,
+`goodReduction_morphism` and `goodReduction_configuration` are proposed names for theorems
+specified here only: their statements need a carrier for models with an identified generic fibre,
+which this subsection does not introduce.
 
 ### 0.9b Zariski density of infinite families of divisors, and specialization
 
@@ -1579,16 +1585,14 @@ points (any infinite set of closed points of an irreducible curve) gives countab
 `Φ(C_t)` with dense union; for `X` a surface and `Φ(C_t)` of dimension one they are infinitely
 many distinct curves unless `Φ` contracts the family, and `dense_iUnion_curves` applies directly.
 This is the density step of a spread-out family of rational curves `Φ : ℙ¹ × T → S` on a surface,
-as in the EllipticSurfacesAndUniruledness roadmap (open PR
-https://github.com/TauCetiProject/TauCetiRoadmap/pull/3789), §2.4, which cites
+as in the EllipticSurfacesAndUniruledness roadmap, §2.4, which cites
 `dense_iUnion_image_fiber` and `dense_iUnion_curves` here.
 
 Specialization. A nonempty Zariski open condition on a parameter space is met by some member of
 any Zariski-dense family of points: this is `Dense.inter_open_nonempty` in Mathlib and is not
 restated. Any infinite set of closed points of an irreducible curve is dense, since the proper
 closed subsets of a curve are finite; for instance an infinite set of characters on the canonical
-curve of a one-cusped hyperbolic knot complement (the GeometricTopologyPartII roadmap, open PR
-https://github.com/TauCetiProject/TauCetiRoadmap/pull/3784, Layer 3) meets every nonempty open
+curve of a one-cusped hyperbolic knot complement (the GeometricTopologyPartII roadmap, Layer 3) meets every nonempty open
 condition, such as the nonvanishing of a nonconstant peripheral trace function (its §§4.6, 7.5). Prove
 `infinite_setOf_inter_nonempty`: if `S_i ⊆ X` is a family of sets, indexed for
 example by primes, such that for every finite set `F` of indices `⋃_{i ∉ F} S_i` is dense, then
