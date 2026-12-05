@@ -671,7 +671,11 @@ and relations `E⁻¹ aᵗ E a = I = a E⁻¹ aᵗ E` for the matrix `a = (a_ij)
 2003, §1 and Proposition 2.1). Its standard comodule is `V = kⁿ` with `e_j ↦ Σ_i e_i ⊗ a_ij`, and
 `β : V ⊗ V → k`, `β(e_i ⊗ e_j) = E_ij`, is a comodule map (Bichon 2003, Proposition 2.2(i)). With
 the coevaluation `1 ↦ Σ_ij (E⁻¹)_ij e_i ⊗ e_j` it is an `ExactPairing V V` in
-`FGComoduleCat k B(E)`, with circle value `δ_E := Σ_ij E_ij (E⁻¹)_ij = tr(Eᵗ E⁻¹)`. TemperleyLieb
+`FGComoduleCat k B(E)`, with circle value `δ_E := Σ_ij E_ij (E⁻¹)_ij = tr(Eᵗ E⁻¹)`. The relations
+say `aᵗ E a = E` and `a E⁻¹ aᵗ = E⁻¹`, so `B(E)` is the Hopf algebra `H(b)` of the nondegenerate
+bilinear form `b = E`, the case `m = 2` of the universal Hopf algebra `H(w)` preserving a
+preregular `m`-linear form `w` (a preregular bilinear form is a nondegenerate one, and `H(b) ≅
+H(w)` for `w = b` by the remark after Theorem 5 of Bichon–Dubois-Violette 2013). TemperleyLieb
 §3.1a (TLCat.lift) gives a `k`-linear strong monoidal functor
 `ω̃_E : TL(k, δ_E) ⥤ FGComoduleCat k B(E)`, `of 1 ↦ V`, cup and cap to this pairing; write
 `ω_E` for its composite with the forgetful functor.
@@ -1471,5 +1475,8 @@ Mathlib at the pin of this repository's Lake manifest.
 - [Bic] J. Bichon, *The representation category of the quantum group of a non-degenerate bilinear
   form*, Communications in Algebra 31 (2003), 4831–4851, arXiv:math/0111114. §§1–2 (Theorem 1.1,
   Propositions 2.1–2.3, the matrix `E_q`), Definition 3.1, Propositions 3.3–3.4, the Remark ending §3.
+- [BDV] J. Bichon, M. Dubois-Violette, *The quantum group of a preregular multilinear form*,
+  Letters in Mathematical Physics 103 (2013), doi:10.1007/s11005-012-0603-4, arXiv:1210.5337. §§2–3,
+  Theorems 1 and 5 and the remark after Theorem 5.
 - [BB] F. Bien, A. Borel, *Sous-groupes épimorphiques de groupes linéaires algébriques I*, Comptes
   Rendus de l'Académie des Sciences Paris 315 (1992), 649–653.
