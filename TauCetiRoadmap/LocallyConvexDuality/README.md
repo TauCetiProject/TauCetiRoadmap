@@ -80,9 +80,8 @@ factorization theorem with the closed graph and open mapping theorems. Layer 5 i
 tensor product and its agreement with the projective one on nuclear spaces. Layer 6 is regularity:
 Schwartz spaces, lifting of bounded sets, acyclic sequences and limit subspaces.
 
-Layers 0 to 4 are built in order, except that §3.1 needs no earlier layer and §1.6 uses it. Layer 5
-needs Layers 0 and 2 only. Layer 6 needs Layers 0 to 4 and not Layer 5. The hardest targets are
-§0.5, §2.5, §4.2, §6.4 and §6.5.
+Layers 0 to 4 are built in order. Layer 5 needs Layers 0 and 2 only. Layer 6 needs Layers 0 to 4
+and not Layer 5. The hardest targets are §0.5, §2.5, §4.2, §6.4 and §6.5.
 
 ## Conventions
 
@@ -497,11 +496,13 @@ functional that is bounded on bounded sets is continuous.
 
 ### 1.6 Permanence
 
-Let `F` carry the final locally convex topology of a family of linear maps `f i : E i → F`
-(§3.1). Prove: if every `E i` is barrelled, or quasi-barrelled, or bornological, or
-ultrabornological, then so is `F`. A quotient is the case of
-one surjective map; §§3.2 and 3.3 apply the statement to direct sums and inductive limits. Prove
-also:
+Let `F` be a locally convex space and `f i : E i →ₗ[𝕜] F` linear maps from topological vector
+spaces such that every `f i` is continuous and a seminorm `p` on `F` is continuous as soon as every
+`p ∘ f i` is; that is, `F` carries the final locally convex topology of the `f i`. Prove: if every
+`E i` is barrelled, or quasi-barrelled, or bornological, or ultrabornological, then so is `F`. A
+quotient by a subspace is the case of one surjective map, for which the condition on seminorms is
+the universal property of the quotient topology; §§3.2 and 3.3 apply the statement to direct sums
+and inductive limits. Prove also:
 
 - an arbitrary product of barrelled locally convex spaces is barrelled; a countable product of
   bornological locally convex spaces is bornological;
@@ -521,7 +522,7 @@ have the property.
   statement has no converse and subspaces do not inherit barrelledness.
 - The quotient of `ℓ¹` by a closed subspace is a Banach space, consistently.
 
-*Needs:* §§1.1–1.4, 3.1; Mathlib `Pi.topologicalSpace`, `UniformSpace.Completion`.
+*Needs:* §§1.1–1.4; Mathlib `Pi.topologicalSpace`, `UniformSpace.Completion`.
 
 ## Layer 2: spaces of linear maps and the strong dual
 
@@ -768,7 +769,8 @@ equicontinuous. Prove, for locally convex spaces:
   (`DFSpace.firstCountableTopology_strongDual`); more generally `E →L[𝕜] G` is
   complete for a Hausdorff (DF)-space `E` and a complete Hausdorff locally convex `G`;
 - Hausdorff quotients and completions of (DF)-spaces are (DF)-spaces;
-- a (DF)-space that is separable, or whose bounded sets are metrizable, is quasi-barrelled;
+- a (DF)-space that is separable, or whose bounded sets are metrizable, is quasi-barrelled
+  (Grothendieck 1954, § 1, Corollaire 2 of Théorème 4 and Théorème 5);
 - for a Fréchet space `E`, the strong dual is barrelled if and only if it is bornological, if
   and only if it is quasi-barrelled (`E` is then called distinguished); a reflexive Fréchet space
   is distinguished.
@@ -796,10 +798,10 @@ For a family of `𝕜`-linear maps `f i : E i →ₗ[𝕜] F` from topological v
 space `F`, define the *final locally convex topology* on `F` as a definition, not an instance: the
 topology given (`WithSeminorms`) by the seminorms `p` on `F` for which every `p ∘ f i` is
 continuous. Define the predicate `IsFinalLocallyConvex f` on a topological space `F`: every `f i`
-is continuous, and a seminorm `p` on `F` is continuous as soon as every `p ∘ f i` is. For a
-locally convex space `F` it says that the topology of `F` is the final locally convex topology of
-the `f i`, and theorems about inductive limits are stated with it on locally convex spaces, so that
-they apply to spaces that already carry a topology. Prove:
+is continuous, and a seminorm `p` on `F` is continuous as soon as every `p ∘ f i` is (the
+hypothesis of §1.6). For a locally convex space `F` it says that the topology of `F` is the final
+locally convex topology of the `f i`, and theorems about inductive limits are stated with it on
+locally convex spaces, so that they apply to spaces that already carry a topology. Prove:
 
 - the final locally convex topology is a locally convex vector topology (`IsTopologicalAddGroup`,
   `ContinuousSMul 𝕜`, `PolynormableSpace 𝕜`), and it is the finest one making every `f i`
@@ -1052,7 +1054,11 @@ surjective and open, and `Y` is an F-space. The open mapping theorem of Spectral
 the case of a surjection onto an F-space. *Route:* the Baire step of Tau Ceti's
 `TauCeti.closure_image_mem_nhds_zero_of_tendsto_zero`, run with a non-meagre range in place of
 surjectivity onto a Baire space, shows that the closure of the image of a neighbourhood of zero is
-a neighbourhood of zero; `TauCeti.isOpenMap_of_closure_image_mem_nhds` concludes.
+a neighbourhood of zero; successive small lifts in the complete source remove the closure, the step
+that the route of SpectralManifolds §3.2 also takes. Tau Ceti's
+`TauCeti.isOpenMap_of_closure_image_mem_nhds` removes the closure only for a source with a basis of
+open subgroups at zero, which a real or complex topological vector space has only when it is
+indiscrete.
 
 (Rudin, *Functional Analysis*, Theorem 2.11; Bourbaki, EVT I §3.)
 
@@ -1063,8 +1069,8 @@ a neighbourhood of zero; `TauCeti.isOpenMap_of_closure_image_mem_nhds` concludes
 - A continuous linear functional on an F-space is zero or open.
 
 *Needs:* SpectralManifolds §3.2; LocallyAnalyticDistributions §0.2; Tau Ceti
-`TauCeti.closure_image_mem_nhds_zero_of_tendsto_zero`,
-`TauCeti.isOpenMap_of_closure_image_mem_nhds`; Mathlib `IsMeagre`, `BaireSpace`.
+`TauCeti.closure_image_mem_nhds_zero_of_tendsto_zero`; Mathlib `IsMeagre`, `BaireSpace`,
+`CompleteSpace`.
 
 ### 4.2 Grothendieck's factorization theorem
 
@@ -1560,8 +1566,9 @@ nothing in this roadmap is defined by reference to it.
   (`TauCeti/Analysis/LocallyConvex/Polar.lean`).
 - `TauCeti.NormedSpace.isBounded_iff_forall_dual_isBounded`
   (`TauCeti/Analysis/Normed/Module/WeakSpace/Bounded.lean`).
-- `TauCeti.closure_image_mem_nhds_zero_of_tendsto_zero`,
-  `TauCeti.isOpenMap_of_closure_image_mem_nhds` (`TauCeti/Topology/Algebra/OpenMapping/`).
+- `TauCeti.closure_image_mem_nhds_zero_of_tendsto_zero`
+  (`TauCeti/Topology/Algebra/OpenMapping/Basic.lean`): for an additive equivariant surjection onto
+  a Baire space, the closure of the image of a neighbourhood of zero is a neighbourhood of zero.
 - `TauCeti.CompletedProjectiveTensorProduct`, `TauCeti.InjectiveTensor`,
   `TauCeti.CompletedInjectiveTensor`, `TauCeti.NuclearOperator`.
 
@@ -1626,7 +1633,8 @@ reproves the theorems of that section.
   Analysis: Surveys and Recent Results II*, North-Holland Math. Studies 38, 1980, 205–237.
 - A. Grothendieck, « Sur la complétion du dual d'un espace vectoriel localement convexe »,
   *C. R. Acad. Sci. Paris* 230 (1950), 605–606.
-- A. Grothendieck, « Sur les espaces (F) et (DF) », *Summa Brasil. Math.* 3 (1954), 57–123.
+- A. Grothendieck, « Sur les espaces (F) et (DF) », *Summa Brasil. Math.* 3 (1954), 57–123;
+  Russian translation by D. A. Raikov, *Matematika* 2:3 (1958), 81–128.
 - A. Grothendieck, *Produits tensoriels topologiques et espaces nucléaires*, Mem. Amer. Math.
   Soc. 16 (1955).
 - H. Jarchow, *Locally Convex Spaces*, Teubner, 1981.
