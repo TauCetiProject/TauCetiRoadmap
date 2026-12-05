@@ -19,61 +19,60 @@ is a torsor under the pullback of the tangent bundle. (2) `J_1(X/S)` is the tang
 coordinates of order below `k`. (3) For a group scheme `G` over `S`, `J_m G` is a group scheme with
 `(J_m G)(T) = G(T[u]/(u^{m+1}))`, the constant jets split `J_m G → G`, and the kernel of
 `J_{m+1} G → J_m G` is the vector group of the cotangent space of `G` at the identity, for every
-`G` and every base. (4) If `f₁, …, f_r` have independent differentials at a point `x`, then their
-`r(m+1)` jets have independent differentials at every jet over `x` and form a regular sequence
-there. For `X = V(f₁, …, f_r) ⊂ 𝔸^N` of dimension `N − r` over a field, the jets of order `≤ m`
-form a regular sequence in the polynomial ring of `J_m(𝔸^N)`, equivalently have vanishing first
-Koszul homology, exactly when `J_m(X)` has the expected dimension `(m+1)(N − r)`. (5) (Mustaţă) For a
-local complete intersection variety `X` over a field of characteristic zero, `J_m(X)` is
-irreducible for every `m ≥ 1` if and only if `X` has canonical singularities, if and only if `X` has
-rational singularities.
+`G` and every base. (4) If `f₁, …, f_r` are functions on a smooth variety over a field with
+independent differentials at a point `x`, then their `r(m+1)` jets have independent differentials
+at every jet over `x`, and they form a regular sequence in the local ring at every such jet that
+lies on `J_m(V(f))`. For `X = V(f₁, …, f_r) ⊂ 𝔸^N` of dimension `N − r` over a field, the jets of
+order `≤ m` form a regular sequence in the local ring of `J_m(𝔸^N)` at every point of `J_m(X)`,
+equivalently have vanishing first Koszul homology, exactly when `J_m(X)` has the expected dimension
+`(m+1)(N − r)`. (5) (Mustaţă) For a local complete intersection variety `X` over an algebraically
+closed field of characteristic zero, `J_m(X)` is irreducible for every `m ≥ 1` if and only if `X`
+has canonical singularities, if and only if `X` has rational singularities.
 
 The roadmap builds on Tau Ceti's algebraic Weil restriction (`TauCeti.Algebra.WeilRestriction`,
-its smoothness and étaleness instances, and its Hopf structure), of which the affine jet algebra
-is the special case along `R[u]/(u^{m+1})`, and on Tau Ceti's jet groups
-(`Algebra/AlgebraicGroup/LoopGroup/Jet.lean`), which it extends from affine group schemes to all
-group schemes. ReductiveGroupsPartII RG2.3.7 builds finite-level Greenberg realizations over a
-local field; this roadmap supplies the characteristic-free jet schemes of constant models that
-RG2.3.7 uses in equal characteristic. SchemeAndStackFoundations supplies limits of schemes,
-étale coordinates, Cohen–Macaulay rings and duality; ResolutionOfSingularitiesCharacteristicZero
-supplies the log resolutions of Layer 7. CohomologyOfGroupSchemesAndCurrentAlgebras (open PR 3783)
-computes the cohomology of the affine jet groups of Tau Ceti that Layer 5 extends to all group
-schemes.
+its smoothness instances and its Hopf structure): the jet algebra of a finitely presented algebra
+is its Weil restriction along `R[u]/(u^{m+1})`, and inherits these structures from it.
+FunctorOfPoints supplies the Weil restriction of functors and the tangent-bundle functor.
+SchemeAndStackFoundations supplies limits of schemes, Cohen–Macaulay rings and duality;
+ResolutionOfSingularitiesCharacteristicZero supplies the log resolutions of Layer 7, and
+MultiplierIdealsOfPairsAndPointSeparation the discrepancies of divisors over a normal variety, on
+which Layer 7 defines canonical singularities and minimal log discrepancies.
 
 Layer 0 sets up the truncated polynomial rings and Hasse–Schmidt derivations. Layer 1 constructs
-the jet algebras of an arbitrary algebra as Weil restrictions, their Hasse–Schmidt presentations,
-the arc algebras, base change, localization, étale base change, truncations and the weight grading. Layer 2
+the jet algebras of an arbitrary algebra by their Hasse–Schmidt presentation, identifies them with
+Tau Ceti's Weil restrictions for finitely presented algebras, and treats the arc algebras, base
+change, localization, étale base change, truncations and the weight grading. Layer 2
 treats differentials: first-order jets, jet coordinates and their triangular form, the fibres of
 truncation, and the canonical Hasse–Schmidt derivation of the arc algebra. Layer 3 proves the
 smoothness theorems for algebras. Layer 4 globalizes to schemes: the jet scheme by gluing, the arc
 space as a limit, functoriality and smoothness. Layer 5 treats jets of group schemes. Layer 6
 treats regular sequences, complete intersections and Koszul criteria for jet rings. Layer 7
-proves Mustaţă's theorem in characteristic zero.
+proves Mustaţă's theorem over an algebraically closed field of characteristic zero.
 
 ## Conventions
 
 1. **Order, not level.** The jet order `m ≥ 0` is the literature's (Mustaţă, Ein–Mustaţă,
    Denef–Loeser): `J_m(X)(T) = X(T[u]/(u^{m+1}))`, `J_0(X) = X`, `J_1(X)` the tangent bundle, and
-   `dim J_m(X) = (m+1) dim X` for smooth `X`. Tau Ceti's `LoopGroup/Jet.lean` indexes by the level
-   `N = m + 1` (`jetHopfAlgebra k H N` has points `G(R[X]/(X^N))`). The identification is
-   definitional: `jetAlgebra R H m` and `TauCeti.HopfAlgebra.jetHopfAlgebra R H (m + 1)` are both
-   the Weil restriction along `AdjoinRoot (X ^ (m + 1))` of the base change of `H` (1.1), and
-   Layer 5 states its results in both indexings where they meet that file.
-2. **Truncated polynomial rings.** `T[u]/(u^{m+1})` is `AdjoinRoot (Polynomial.X ^ (m + 1) : T[X])`,
-   as in Tau Ceti's `PowerSeries.jet` and `AdjoinRoot.tensorXPowAlgEquiv`; `u` is `AdjoinRoot.root`.
+   `dim J_m(X) = (m+1) dim X` for smooth `X`. The level `N = m + 1`, the length of `T[u]/(u^N)`,
+   is not used as an index.
+2. **Truncated polynomial rings.** `T[u]/(u^{m+1})` is `AdjoinRoot (Polynomial.X ^ (m + 1) : T[X])`;
+   `u` is `AdjoinRoot.root`.
    The variable of power series is also written `u`, `T⟦u⟧ = PowerSeries T`.
 3. **Rings and test objects.** `R` is a commutative base ring, `A` a commutative `R`-algebra (the
    coordinate ring of an affine `X`), `T` a commutative `R`-algebra of test points. No finiteness,
-   Noetherian or characteristic hypothesis is imposed unless stated; Layer 7 alone assumes
-   characteristic zero.
-4. **Jet coordinates.** `a⁽ᵏ⁾` denotes the class of the generator `X (a, k)` in the jet algebra.
-   The universal jet is `a ↦ ∑_{k ≤ m} a⁽ᵏ⁾ uᵏ`. For a polynomial ring with variables `xᵢ`,
-   `xᵢ⁽ᵏ⁾` are the coordinates of `J_m(𝔸^N) = 𝔸^{N(m+1)}`, indexed by `σ × Fin (m + 1)`.
-5. **Directions of maps.** Algebra maps are named after the scheme maps they induce:
-   `jetAlgebra.truncation R A m : jetAlgebra R A m →ₐ[R] jetAlgebra R A (m + 1)` induces
-   `π_{m+1,m} : J_{m+1}(X) → J_m(X)`; `jetAlgebra.ofBase R A m : A →ₐ[R] jetAlgebra R A m` induces
-   `π_{m,0} : J_m(X) → X`; `jetAlgebra.constant R A m : jetAlgebra R A m →ₐ[R] A` induces the
-   constant-jet section `X → J_m(X)`. For `m' ≥ m`, `π_{m',m}` is the composite of truncations.
+   Noetherian or characteristic hypothesis is imposed unless stated; Layer 7 alone works over an
+   algebraically closed field of characteristic zero.
+4. **Jet coordinates.** `a⁽ᵏ⁾ = jetCoord R m a k` denotes the class of the generator `X (a, k)` in
+   the jet algebra of order `m`; it is zero for `k > m`. The universal jet is
+   `a ↦ ∑_{k ≤ m} a⁽ᵏ⁾ uᵏ`. For a polynomial ring with variables `xᵢ`, `xᵢ⁽ᵏ⁾` are the coordinates of
+   `J_m(𝔸^N) = 𝔸^{N(m+1)}`, indexed by `σ × Fin (m + 1)`, and the jet of a polynomial `f` there is
+   `polyJet f m k` (1.3, 3.1).
+5. **Directions of maps.** Algebra maps are named after the scheme maps they induce: the
+   truncation `jetAlgebra R A m → jetAlgebra R A (m + 1)`, `a⁽ᵏ⁾ ↦ a⁽ᵏ⁾`, induces
+   `π_{m+1,m} : J_{m+1}(X) → J_m(X)`; the projection `A → jetAlgebra R A m`, `a ↦ a⁽⁰⁾`, induces
+   `π_{m,0} : J_m(X) → X`; the constant-jet map `jetAlgebra R A m → A`, `a⁽⁰⁾ ↦ a` and `a⁽ᵏ⁾ ↦ 0`
+   for `k > 0`, induces the constant-jet section `X → J_m(X)`. For `m' ≥ m`, `π_{m',m}` is the
+   composite of truncations.
 6. **Schemes.** Schemes are Mathlib's `AlgebraicGeometry.Scheme`. For a scheme `T`, the thickening
    `T_m := T ×_{Spec ℤ} Spec ℤ[u]/(u^{m+1})` has the same underlying space as `T`. `J_m(X/S)` is
    written `J_m(X)` when `S` is fixed. Smoothness of relative dimension is Mathlib's
@@ -90,20 +89,23 @@ proves Mustaţă's theorem in characteristic zero.
 
 For every commutative ring `T` and `m ≥ 0`, prove the basic structure of `T[u]/(u^{m+1})`:
 
-- it is free of rank `m + 1` over `T` with basis `1, u, …, uᵐ` (`truncatedBasis`), so
-  `Module.Finite` and `Module.Free` (hence `Module.Projective`) instances hold over every `T`;
+- it is free of rank `m + 1` over `T` with basis `1, u, …, uᵐ`, so the `Module.Finite` and
+  `Module.Projective` instances `finite_X_pow` and `projective_X_pow` hold over every `T` (from Mathlib
+  `Polynomial.Monic.finite_adjoinRoot` and `Polynomial.Monic.free_adjoinRoot`);
 - the truncation `T[u]/(u^{m'+1}) → T[u]/(u^{m+1})` for `m ≤ m'` (Mathlib
   `AdjoinRoot.algHomOfDvd` with `X^{m+1} ∣ X^{m'+1}`) is surjective with kernel `(u^{m+1})`, which
   is free over `T` with basis `u^{m+1}, …, u^{m'}`; for `m' = m + 1` the kernel is a square-zero
   ideal free of rank one;
 - the kernel of `T[u]/(u^{m+1}) → T`, `u ↦ 0`, is nilpotent, so `T[u]/(u^{m+1}) → T` is a nilpotent
-  thickening: an element is a unit iff its constant coefficient is (`isUnit_iff_constantCoeff`);
-- base change: `T ⊗_R R[u]/(u^{m+1}) ≅ T[u]/(u^{m+1})` (Tau Ceti `AdjoinRoot.tensorXPowAlgEquiv`);
-- `T⟦u⟧` is the inverse limit of the `T[u]/(u^{m+1})` (Tau Ceti `PowerSeries.jet`,
-  `PowerSeries.eq_of_forall_jet_eq`, `PowerSeries.exists_forall_jet_eq`, in level indexing).
+  thickening: an element is a unit iff its constant coefficient is;
+- base change: `T ⊗_R R[u]/(u^{m+1}) ≅ T[u]/(u^{m+1})` (Tau Ceti `AdjoinRoot.algebraTensorAlgEquiv`);
+- `T⟦u⟧` is the inverse limit of the `T[u]/(u^{m+1})`: a power series is determined by its
+  truncations (Mathlib `PowerSeries.trunc`), and every compatible family of truncated polynomials is
+  the family of truncations of a power series.
 
-*Needs:* Mathlib `AdjoinRoot`, `AdjoinRoot.powerBasis'`; Tau Ceti `RingTheory/AdjoinRoot/Basic`,
-`RingTheory/PowerSeries/Jet`.
+*Needs:* Mathlib `AdjoinRoot`, `AdjoinRoot.powerBasis'`, `PowerSeries.trunc`; Tau Ceti
+`RingTheory/AdjoinRoot/Basic`.
+*Lean:* `finite_X_pow`, `projective_X_pow` (`Suggested.lean`).
 
 **Checks.**
 
@@ -114,24 +116,25 @@ For every commutative ring `T` and `m ≥ 0`, prove the basic structure of `T[u]
 
 ### 0.2 Hasse–Schmidt derivations
 
-Define `HasseSchmidtDerivation R A B m` for `R`-algebras `A`, `B`: a family of `R`-linear maps
-`D k : A → B`, `k ∈ ℕ`, with `D k = 0` for `k > m`, `D 0 1 = 1`, `D k (algebraMap R A r) = 0` for
-`k > 0`, and the Leibniz rule `D k (ab) = ∑_{i+j=k} D i a · D j b` for `k ≤ m`. Its infinite-order
-version `HasseSchmidtDerivation.infinite R A B` drops the vanishing for `k > m`. Prove:
+Define the Hasse–Schmidt derivations of order `m` from `A` to `B` over `R`, for `R`-algebras `A`, `B`
+(Vojta, Definition 1.1): families of `R`-linear maps `D k : A → B`, `k ∈ ℕ`, with `D k = 0` for
+`k > m`, `D 0 1 = 1`, `D k (algebraMap R A r) = 0` for `k > 0`, and the Leibniz rule
+`D k (ab) = ∑_{i+j=k} D i a · D j b` for `k ≤ m`. Their infinite-order version drops the vanishing
+for `k > m`. Prove:
 
-- `equivAlgHom`: Hasse–Schmidt derivations of order `m` are the `R`-algebra maps
-  `A → B[u]/(u^{m+1})`, `a ↦ ∑ D k a • uᵏ`; infinite-order ones are the maps `A → B⟦u⟧`;
+- Hasse–Schmidt derivations of order `m` are the `R`-algebra maps `A → B[u]/(u^{m+1})`,
+  `a ↦ ∑ D k a • uᵏ`, and infinite-order ones are the maps `A → B⟦u⟧` (Vojta, Lemma 1.7);
 - `D 0` is an `R`-algebra map, and `D 1` is an `R`-derivation `A → B` for the `A`-module structure on
-  `B` through `D 0` (`toDerivation`, Mathlib `Derivation`); conversely every derivation `δ` gives
-  the order-one Hasse–Schmidt derivation `(D 0, δ)` (`ofDerivation`), and these are inverse;
-- truncation: restricting to `k ≤ m` maps order `m + 1` to order `m`, compatibly with `equivAlgHom`
-  and the truncation of 0.1;
+  `B` through `D 0` (Mathlib `Derivation`); conversely every derivation `δ` gives the order-one
+  Hasse–Schmidt derivation `(D 0, δ)`, and these are inverse;
+- truncation: restricting to `k ≤ m` maps order `m + 1` to order `m`, compatibly with the first
+  bijection and the truncation of 0.1;
 - composition: post-composing with an `R`-algebra map `B → B'` and pre-composing with `A' → A` give
   Hasse–Schmidt derivations;
 - for `A = MvPolynomial σ R` and `v : σ → B⟦u⟧` with zero constant terms and `x : σ → B`, the map
   `P ↦ P(x + v)` is an infinite-order Hasse–Schmidt derivation whose `k`-th component is
   `∑_d (∂^d P)(x) · [uᵏ] v^d`, with `∂^d` Tau Ceti's Hasse derivative `MvPolynomial.hasseDeriv`
-  (`taylor_hasseSchmidt`, from Tau Ceti `MvPolynomial.eval_add_eq_finsum_hasseDeriv`).
+  (the Taylor expansion, from Tau Ceti `MvPolynomial.eval_add_eq_finsum_hasseDeriv`).
 
 *Needs:* 0.1; Mathlib `Derivation`, `Polynomial.hasseDeriv`; Tau Ceti
 `Algebra/MvPolynomial/HasseDeriv/Basic`, `RingTheory/MvPolynomial/HasseDeriv/Taylor`.
@@ -151,37 +154,42 @@ version `HasseSchmidtDerivation.infinite R A B` drops the vanishing for `k > m`.
 
 ### 1.1 The jet algebra and its universal property
 
-Define `jetAlgebra R A m` as Tau Ceti's Weil restriction
-`TauCeti.Algebra.WeilRestriction R (R[u]/(u^{m+1})) (R[u]/(u^{m+1}) ⊗[R] A)`, an `abbrev`, for every
-`R`-algebra `A` (Tau Ceti's Weil restriction takes an arbitrary algebra over the finite projective
-`R[u]/(u^{m+1})`, whose `Module.Free` and `Module.Finite` instances are Tau Ceti's
-`AdjoinRoot.free_X_pow` and `AdjoinRoot.finite_X_pow`). Prove:
+For `n ∈ ℕ ∪ {∞}`, define `hasseSchmidtRelations R A n` in `MvPolynomial (A × ℕ) R`: additivity of
+`X (·, k)`, `X (r, 0) = r` and `X (r, k) = 0` for `k > 0` and `r` from `R`, and the Leibniz rule
+`X (ab, k) = ∑_{i+j=k} X (a, i) X (b, j)` for `k ≤ n` only. For every `R`-algebra `A`, define
+`jetAlgebra R A m` as the quotient of `MvPolynomial (A × ℕ) R` by `hasseSchmidtRelations R A m` and
+by `X (a, k) = 0` for `k > m`: Vojta's algebra of Hasse–Schmidt derivations of order `m` (Vojta,
+Definition 1.3), whose `T`-points are the Hasse–Schmidt derivations of order `m` from `A` to `T`
+(0.2; Vojta, Proposition 1.6). Define `jetCoord R m a k = a⁽ᵏ⁾` as the class of `X (a, k)`. Prove:
 
-- `jetAlgebra.homEquiv R A m T : (jetAlgebra R A m →ₐ[R] T) ≃ (A →ₐ[R] T[u]/(u^{m+1}))`, from Tau
-  Ceti's `WeilRestriction.tensorHomEquiv` and `AdjoinRoot.tensorXPowAlgEquiv`, natural in `T`
-  (`homEquiv_comp`) and in `A` (`homEquiv_map`), with `hom_ext`;
-- **the Hasse–Schmidt presentation.** Define `hasseSchmidtRelations R A` in
-  `MvPolynomial (A × ℕ) R` (additivity of `X (·, k)`, `X (r, 0) = r` and `X (r, k) = 0` for `k > 0`
-  and `r` from `R`, and the Leibniz rule) and `hasseSchmidtAlgebra R A m`, the quotient by these
-  relations and by `X (a, k) = 0` for `k > m`: Vojta's algebra of Hasse–Schmidt derivations of order
-  `m`, whose `T`-points are `HasseSchmidtDerivation R A T m` (0.2). Construct
-  `jetAlgebra.hasseSchmidtAlgEquiv : hasseSchmidtAlgebra R A m ≃ₐ[R] jetAlgebra R A m`, the
-  isomorphism of representing algebras, sending `X (a, k)` to the `k`-th coefficient of the
-  universal point at `a`. Define `jetCoord m f k = f⁽ᵏ⁾` as the image of `X (f, k)`;
-- `jetAlgebra.map R m φ` for `φ : A →ₐ[R] A'` (Tau Ceti `WeilRestriction.map` of
-  `id ⊗ φ`), with `map_id`, `map_comp`, and `map_surjective` (Tau Ceti
-  `WeilRestriction.map_surjective`: closed immersions go to closed immersions);
+- **universal property** (`jetAlgebra.exists_homEquiv`): a bijection
+  `(jetAlgebra R A m →ₐ[R] T) ≃ (A →ₐ[R] T[u]/(u^{m+1}))` sending `g` to the point
+  `a ↦ ∑_{k ≤ m} g(a⁽ᵏ⁾) uᵏ` (Vojta, Corollary 1.8), natural in `T` and in `A`; maps out of the jet
+  algebra are determined by the points they give;
+- **the Weil restriction** (`jetAlgebra.exists_algEquiv_weilRestriction`): for `A` of finite
+  presentation over `R`, `jetAlgebra R A m` is isomorphic to Tau Ceti's Weil restriction
+  `TauCeti.Algebra.WeilRestriction R (R[u]/(u^{m+1})) (R[u]/(u^{m+1}) ⊗[R] A)`, with `a⁽ᵏ⁾` going to
+  the coefficient of `uᵏ` of the universal point at `1 ⊗ a` (Tau Ceti
+  `WeilRestriction.universalCoefficient` for the coefficient functional of `R[u]/(u^{m+1})`). Both
+  represent `T ↦ Hom_R(A, T[u]/(u^{m+1}))`, the Weil restriction through Tau Ceti's
+  `WeilRestriction.tensorHomEquiv` and `AdjoinRoot.algebraTensorAlgEquiv`. Tau Ceti's
+  `WeilRestriction` takes a finitely presented algebra, hence the hypothesis; through this
+  isomorphism the jet algebra of a finitely presented algebra inherits Tau Ceti's instances;
+- functoriality: `φ : A →ₐ[R] A'` induces the map of jet algebras `X (a, k) ↦ X (φ a, k)`,
+  compatibly with identities, composition and the universal property; it is surjective when `φ` is
+  (closed immersions go to closed immersions); for finitely presented algebras this is Tau Ceti's
+  `WeilRestriction.map` and `WeilRestriction.map_surjective` through the isomorphism above;
 - finiteness: `jetAlgebra R A m` is of finite type (resp. finite presentation) over `R` when `A`
-  is (Tau Ceti `WeilRestriction.instFiniteType`, `instFinitePresentation`), with explicit
-  generators `xᵢ⁽ᵏ⁾` for generators `xᵢ` of `A`;
+  is, with generators `xᵢ⁽ᵏ⁾`, `k ≤ m`, for generators `xᵢ` of `A` and relations the jets of the
+  relations of `A` (Vojta, Corollary 5.3);
 - `J_0`: `jetAlgebra R A 0 ≃ₐ[R] A`, `a⁽⁰⁾ ↦ a`.
 
 *Needs:* 0.1, 0.2; Tau Ceti `RingTheory/WeilRestriction/Basic` (`WeilRestriction`, `homEquiv`,
-`tensorHomEquiv`, `hom_ext`, `map`, `map_surjective`, `instFiniteType`, `instFinitePresentation`),
-`RingTheory/AdjoinRoot/Basic` (`AdjoinRoot.tensorXPowAlgEquiv`, `AdjoinRoot.free_X_pow`,
-`AdjoinRoot.finite_X_pow`); Mathlib `MvPolynomial`, `Ideal.Quotient.liftₐ`.
-*Lean:* `jetAlgebra`, `hasseSchmidtAlgebra`, `jetAlgebra.hasseSchmidtAlgEquiv`, `jetCoord`,
-`jetAlgebra.homEquiv` (`Suggested.lean`).
+`tensorHomEquiv`, `universalCoefficient`, `hom_ext`, `map`, `map_surjective`,
+`instFinitePresentation`), `RingTheory/AdjoinRoot/Basic` (`AdjoinRoot.algebraTensorAlgEquiv`);
+Mathlib `MvPolynomial`, `Ideal.Quotient.liftₐ`, `AdjoinRoot.modByMonicHom`.
+*Lean:* `hasseSchmidtRelations`, `jetAlgebra`, `jetCoord`, `jetAlgebra.exists_homEquiv`,
+`jetAlgebra.exists_algEquiv_weilRestriction` (`Suggested.lean`).
 
 **Checks.**
 
@@ -190,30 +198,33 @@ Define `jetAlgebra R A m` as Tau Ceti's Weil restriction
   `T[u]/(u^{m+1})` and `T` have the same idempotents.
 - For `A = R[x]/(x²)` and `m = 1`: `jetAlgebra R A 1 = R[x⁽⁰⁾, x⁽¹⁾]/((x⁽⁰⁾)², 2x⁽⁰⁾x⁽¹⁾)`; over
   `𝔽₂` it is `𝔽₂[x⁽⁰⁾, x⁽¹⁾]/((x⁽⁰⁾)²)`, of Krull dimension `1`.
-- Non-example: in `hasseSchmidtAlgebra`, omitting the relations `X (r, k) = 0` for `k > 0`
+- Non-example: in the definition of `jetAlgebra`, omitting the relations `X (r, k) = 0` for `k > 0`
   computes jets relative to `ℤ` instead of `R`. For `R = A = ℚ[t]` and `m = 1` the resulting algebra is `ℚ[t][s]`, with
   `s = X (t, 1)` the free value of a `ℚ`-derivation of `ℚ[t]`, whereas `jetAlgebra R R 1 = R`.
+- Non-example: imposing the Leibniz rule also in the degrees `m < k ≤ 2m`, together with
+  `X (a, k) = 0` for `k > m`, does not give the jet algebra. For `A = R[x]` and `m = 1`, the
+  degree-`2` relation for `x · x` forces `X (x, 1)² = 0`, whereas in
+  `jetAlgebra R R[x] 1 = R[x⁽⁰⁾, x⁽¹⁾]` (3.1) the square of `x⁽¹⁾` is not zero when `R ≠ 0`.
 
 ### 1.2 Base change and products
 
-Base change: for every `R`-algebra `R'`, construct
-`jetAlgebra.baseChangeAlgEquiv : R' ⊗[R] jetAlgebra R A m ≃ₐ[R'] jetAlgebra R' (R' ⊗[R] A) m` from
-Tau Ceti's `WeilRestriction.baseChangeAlgEquiv` and `AdjoinRoot.tensorXPowAlgEquiv`, compatible
-with the universal jets and with `hasseSchmidtAlgEquiv` (the Hasse–Schmidt presentation is stable
-under base change).
+Base change: for every `R`-algebra `R'`, construct an isomorphism
+`R' ⊗[R] jetAlgebra R A m ≃ₐ[R'] jetAlgebra R' (R' ⊗[R] A) m` with `1 ⊗ a⁽ᵏ⁾ ↦ (1 ⊗ a)⁽ᵏ⁾`: both
+sides represent `T ↦ Hom_R(A, T[u]/(u^{m+1}))` on `R'`-algebras `T` (Vojta, Lemma 5.5). For finitely
+presented `A` it agrees, through 1.1, with Tau Ceti's `WeilRestriction.baseChangeAlgEquiv` and
+`AdjoinRoot.algebraTensorAlgEquiv`.
 
 Products: `jetAlgebra R (A ⊗[R] B) m ≃ₐ[R] jetAlgebra R A m ⊗[R] jetAlgebra R B m`, so
-`J_m(X ×_S Y) = J_m X ×_S J_m Y`, from Tau Ceti's `WeilRestriction.tensorAlgEquiv` and the
-base-change identification `R[u]/(u^{m+1}) ⊗[R] (A ⊗[R] B) ≅ (R[u]/(u^{m+1}) ⊗[R] A) ⊗ (R[u]/(u^{m+1}) ⊗[R] B)`.
+`J_m(X ×_S Y) = J_m X ×_S J_m Y`, from the universal property: an `R`-algebra map from `A ⊗[R] B` to
+`T[u]/(u^{m+1})` is a pair of maps from `A` and from `B` (Vojta, Lemma 5.7).
 
-*Needs:* 1.1; Tau Ceti `RingTheory/WeilRestriction/Basic` (`baseChangeAlgEquiv`),
-`RingTheory/WeilRestriction/TensorProduct.lean` (`tensorAlgEquiv`).
+*Needs:* 1.1; Tau Ceti `RingTheory/WeilRestriction/Basic` (`baseChangeAlgEquiv`).
 
 **Checks.**
 
-- For `A = R[x]` and `m = 1`, `hasseSchmidtAlgEquiv` sends `X (x, 0), X (x, 1)` to the coordinates
-  of the affine plane `Res_{R[u]/(u²)/R} 𝔸¹` of Tau Ceti's
-  `TauCeti.FunctorOfPoints.weilRestrictionDualNumberAffineLineIso`.
+- For `A = R[x]` and `m = 1`, the isomorphism of 1.1 sends `x⁽⁰⁾` and `x⁽¹⁾` to the coefficients of
+  `1` and `u` of the universal point at `x`, the two coordinates of the affine plane
+  `Res_{R[u]/(u²)/R} 𝔸¹`, whose points are the `x₀ + x₁u`.
 - Base change along `ℤ → 𝔽_p` of `jetAlgebra ℤ ℤ[x] m` is `jetAlgebra 𝔽_p 𝔽_p[x] m`, a polynomial
   ring in `m + 1` variables over `𝔽_p`.
 
@@ -221,24 +232,26 @@ base-change identification `R[u]/(u^{m+1}) ⊗[R] (A ⊗[R] B) ≅ (R[u]/(u^{m+1
 
 Prove:
 
-- **Presentations.** For `A = MvPolynomial σ R ⧸ I` with `I` generated by a family `(f_j)`,
-  `jetAlgebra R A m ≅ MvPolynomial (σ × Fin (m+1)) R ⧸ (f_j⁽ᵏ⁾ : j, k ≤ m)`
-  (`jetAlgebraQuotientEquiv`), where `f_j⁽ᵏ⁾` is the coefficient of `uᵏ` in
-  `f_j(∑ₖ xᵢ⁽ᵏ⁾ uᵏ)`. For `I = 0` this is `jetAlgebraMvPolynomialEquiv`, `J_m(𝔸^σ) = 𝔸^{σ×(m+1)}`.
+- **Presentations.** For a polynomial `f ∈ MvPolynomial σ R`, define `polyJet f m k`, the
+  coefficient of `uᵏ` in `f(∑_{j ≤ m} xᵢ⁽ʲ⁾ uʲ)`, an element of `MvPolynomial (σ × Fin (m+1)) R`. For
+  `A = MvPolynomial σ R ⧸ I` with `I` generated by a family `(f_j)`,
+  `jetAlgebra R A m ≅ MvPolynomial (σ × Fin (m+1)) R ⧸ (polyJet f_j m k : j, k ≤ m)` (Vojta,
+  Corollary 5.3). For `I = 0` this is `J_m(𝔸^σ) = 𝔸^{σ×(m+1)}` (3.1).
 - **Localization.** For `f ∈ A`, `jetAlgebra R (Localization.Away f) m` is the localization of
-  `jetAlgebra R A m` away from `f⁽⁰⁾` (`jetAlgebra.isLocalization_away`): a jet extends to `A_f`
-  exactly when its constant term inverts `f` (0.1). Geometrically `J_m(D(f)) = π_{m,0}^{-1}(D(f))`.
-- **Étale base change.** For `A → A'` étale (Mathlib `Algebra.Etale`), the square
-  `A → jetAlgebra R A m`, `A' → jetAlgebra R A' m` is a pushout: `jetAlgebra R A' m ≅
-  A' ⊗[A] jetAlgebra R A m` (`jetAlgebra.isPushout_of_etale`). The proof uses formal étaleness to
-  lift uniquely along the nilpotent thickening `T[u]/(u^{m+1}) → T`. For `A → A'` formally étale
-  only, the same holds on points (`homEquiv` bijection with compatible pairs).
+  `jetAlgebra R A m` away from `f⁽⁰⁾` (Vojta, Lemma 4.2): a jet extends to `A_f` exactly when its
+  constant term inverts `f` (0.1). Geometrically `J_m(D(f)) = π_{m,0}^{-1}(D(f))`.
+- **Étale base change.** For `A → A'` formally étale, in particular étale (Mathlib
+  `Algebra.Etale`), the square `A → jetAlgebra R A m`, `A' → jetAlgebra R A' m` is a pushout:
+  `jetAlgebra R A' m ≅ A' ⊗[A] jetAlgebra R A m` (Vojta, Theorem 3.6). The proof uses formal
+  étaleness to lift uniquely along the nilpotent thickening `T[u]/(u^{m+1}) → T`.
 - **Unramified.** For `A → A'` formally unramified, the map
-  `J_m(Spec A') → Spec A' ×_{Spec A} J_m(Spec A)` is a monomorphism: on `T`-points, a jet of `A'`
-  is determined by its base point and its image jet of `A`.
+  `J_m(Spec A') → Spec A' ×_{Spec A} J_m(Spec A)` is a closed immersion, in particular a
+  monomorphism: on `T`-points, a jet of `A'` is determined by its base point and its image jet of
+  `A` (Vojta, Lemmas 3.3 and 3.4).
 
 *Needs:* 1.1, 1.2; Mathlib `IsLocalization.Away`, `Algebra.FormallyEtale`, `Algebra.IsPushout`,
 `Algebra.FormallyUnramified`.
+*Lean:* `polyJet` (`Suggested.lean`).
 
 **Checks.**
 
@@ -252,21 +265,21 @@ Prove:
 
 ### 1.4 Truncations, constant jets and the weight grading
 
-Construct `jetAlgebra.truncation R A m` (`a⁽ᵏ⁾ ↦ a⁽ᵏ⁾`), `jetAlgebra.ofBase R A m` (`a ↦ a⁽⁰⁾`)
-and `jetAlgebra.constant R A m` (`a⁽⁰⁾ ↦ a`, `a⁽ᵏ⁾ ↦ 0` for `k > 0`), and prove:
+Construct the truncation `jetAlgebra R A m → jetAlgebra R A (m + 1)` (`a⁽ᵏ⁾ ↦ a⁽ᵏ⁾`), the
+projection `A → jetAlgebra R A m` (`a ↦ a⁽⁰⁾`) and the constant-jet map `jetAlgebra R A m → A`
+(`a⁽⁰⁾ ↦ a`, `a⁽ᵏ⁾ ↦ 0` for `k > 0`) (Vojta, Remark 1.5), and prove:
 
-- on points, `truncation` is reduction modulo `u^{m+1}`, `ofBase` is evaluation at `u = 0`, and
-  `constant` is the inclusion `T → T[u]/(u^{m+1})` (`homEquiv_truncation`, `homEquiv_ofBase`,
-  `homEquiv_constant`);
-- `constant ∘ ofBase = id`: constant jets are a section of `π_{m,0}`; `truncation` commutes with
-  `ofBase` and `constant`; `truncation` is injective (each `J_{m+1} → J_m` is schematically
-  dominant) when `A` is smooth, since `π_{m+1,m}` is then faithfully flat (Layer 3), and not in
-  general;
-- **weight grading:** `jetAlgebra R A m` is `ℕ`-graded with `a⁽ᵏ⁾` homogeneous of weight `k`
-  (`jetAlgebra.gradedAlgebra`), the relations being homogeneous; its degree-zero part is the image
-  of `ofBase`, which is an isomorphism onto it, and `constant` is the projection to degree zero.
-  This grading is the coaction of `𝔾_m` by `u ↦ λu` (Convention 7), and `truncation` is a graded
-  map.
+- on points, the truncation is reduction modulo `u^{m+1}`, the projection is evaluation at `u = 0`,
+  and the constant-jet map is the inclusion `T → T[u]/(u^{m+1})`;
+- the constant-jet map is a left inverse of the projection: constant jets are a section of
+  `π_{m,0}`; the truncation commutes with the projection and the constant-jet map; the truncation
+  is injective (each `J_{m+1} → J_m` is schematically dominant) when `A` is smooth, since
+  `π_{m+1,m}` is then faithfully flat (Layer 3; Vojta, Corollary 5.11), and not in general;
+- **weight grading:** `jetAlgebra R A m` is `ℕ`-graded with `a⁽ᵏ⁾` homogeneous of weight `k`, the
+  relations being homogeneous (Vojta, Definition 1.3); its degree-zero part is the image of the
+  projection, which is an isomorphism onto it, and the constant-jet map is the projection to degree
+  zero. This grading is the coaction of `𝔾_m` by `u ↦ λu` (Convention 7), and the truncation is a
+  graded map.
 
 *Needs:* 1.1, 1.3; Mathlib `GradedAlgebra`, `DirectSum.Decomposition`.
 
@@ -280,25 +293,21 @@ and `jetAlgebra.constant R A m` (`a⁽⁰⁾ ↦ a`, `a⁽ᵏ⁾ ↦ 0` for `k >
 
 ### 1.5 The arc algebra
 
-Define `arcAlgebra R A`, the directed colimit (Mathlib `DirectLimit`, as in Tau Ceti's
-`positiveLoopHopfAlgebra`) of the jet algebras along the truncations, with structure maps
-`jetAlgebra.toArc R A m`, and prove:
+Define `arcAlgebra R A`, the quotient of `MvPolynomial (A × ℕ) R` by `hasseSchmidtRelations R A ⊤`,
+the Hasse–Schmidt relations in every degree (Vojta, Definition 1.3 with `m = ∞`), and prove:
 
-- `arcAlgebra.homEquiv : (arcAlgebra R A →ₐ[R] T) ≃ (A →ₐ[R] T⟦u⟧)`, natural in `T` and `A`; on
-  points the colimit property is Tau Ceti's `PowerSeries.exists_forall_jet_eq` and
-  `PowerSeries.eq_of_forall_jet_eq`;
-- **the Hasse–Schmidt presentation**: `arcAlgebra R A` is the quotient of `MvPolynomial (A × ℕ) R`
-  by `hasseSchmidtRelations R A` alone (`arcAlgebra.hasseSchmidtAlgEquiv`), whose points are the
-  infinite-order Hasse–Schmidt derivations;
+- **universal property** (`arcAlgebra.exists_homEquiv`): a bijection
+  `(arcAlgebra R A →ₐ[R] T) ≃ (A →ₐ[R] T⟦u⟧)` under which the `k`-th coefficient of the point at `a`
+  is the value of the class of `X (a, k)` (Vojta, Corollary 1.8), natural in `T` and `A`: its points
+  are the infinite-order Hasse–Schmidt derivations;
+- `arcAlgebra R A` is the directed colimit (Mathlib `DirectLimit`) of the jet algebras along the
+  truncations, through the maps `X (a, k) ↦ X (a, k)` (Vojta, (1.5.1)); on points this is the
+  description of `T⟦u⟧` as the inverse limit of the `T[u]/(u^{m+1})` (0.1);
 - presentations (as in 1.3, with all `k ∈ ℕ`), base change, products, localization at `f⁽⁰⁾` and
-  étale base change, and the weight grading;
-- for a commutative Hopf algebra `H`, `arcAlgebra R H` is isomorphic to Tau Ceti's
-  `positiveLoopHopfAlgebra R H` (the same colimit, indexed by order instead of level), compatibly
-  with `positiveLoopPointsMulEquiv`.
+  étale base change, and the weight grading.
 
-*Needs:* 1.1–1.4; Tau Ceti `RingTheory/PowerSeries/Jet`; Tau Ceti `LoopGroup/Jet`
-(`positiveLoopHopfAlgebra`, `positiveLoopPointsMulEquiv`).
-*Lean:* `hasseSchmidtArcAlgebra`, `hasseSchmidtArcAlgebra.homEquiv` (`Suggested.lean`).
+*Needs:* 0.1, 1.1–1.4; Mathlib `DirectLimit`, `PowerSeries`.
+*Lean:* `arcAlgebra`, `arcAlgebra.exists_homEquiv` (`Suggested.lean`).
 
 **Checks.**
 
@@ -313,14 +322,18 @@ Define `arcAlgebra R A`, the directed colimit (Mathlib `DirectLimit`, as in Tau 
 
 Prove `jetAlgebra_one_equiv_symmetricAlgebra`: there is an isomorphism
 `jetAlgebra R A 1 ≃ₐ[R] SymmetricAlgebra A Ω[A⁄R]` sending `f⁽⁰⁾ ↦ f` and `f⁽¹⁾ ↦ D f`
-(Mathlib `KaehlerDifferential.D`), so `J_1(X) = 𝕍(Ω_{X/S})` is the tangent bundle. On points: a
-`T[u]/(u²)`-point of `A` is a pair (a point `x : A → T` and an `R`-derivation `A → T` over `x`),
-which is a `T`-point of `Sym_A Ω`. Prove compatibility with `ofBase` (the `A`-algebra structure),
-`constant` (the zero section), `map` (the differential of a morphism), base change and
-localization.
+(Mathlib `KaehlerDifferential.D`; Vojta, (1.4)), so `J_1(X) = 𝕍(Ω_{X/S})` is the tangent bundle. On
+points: a `T[u]/(u²)`-point of `A` is a pair (a point `x : A → T` and an `R`-derivation `A → T` over
+`x`), which is a `T`-point of `Sym_A Ω`. Prove compatibility with the projection (the `A`-algebra
+structure), the constant jets (the zero section), functoriality (the differential of a morphism),
+base change and localization. For a scheme `X` over an affine base `Spec R`, the identification of
+`J_1(X)` (4.1) with the tangent bundle `Spec_X Sym Ω_{X/R}` is FunctorOfPoints §5.2
+(`tangentBundleIso`), whose tangent-bundle functor `T ↦ X(T[ε])` is the functor of points of
+`J_1(X)`.
 
-*Needs:* 1.1–1.4, 0.2 (`toDerivation`); Mathlib `KaehlerDifferential`, `Derivation.liftKaehlerDifferential`,
-`SymmetricAlgebra`.
+*Needs:* 1.1–1.4, 0.2 (derivations as order-one Hasse–Schmidt derivations); Mathlib
+`KaehlerDifferential`, `Derivation.liftKaehlerDifferential`, `SymmetricAlgebra`; FunctorOfPoints
+§5.2.
 *Lean:* `jetAlgebra_one_equiv_symmetricAlgebra` (`Suggested.lean`).
 
 **Checks.**
@@ -333,22 +346,23 @@ localization.
 
 ### 2.2 Jet coordinates of functions
 
-For `f ∈ A` and `k ≤ m`, `f⁽ᵏ⁾ = jetCoord m f k`. Prove:
+For `f ∈ A` and `k ≤ m`, `f⁽ᵏ⁾ = jetCoord R m f k`. Prove:
 
-- `f⁽⁰⁾ = ofBase f`; `(f + g)⁽ᵏ⁾ = f⁽ᵏ⁾ + g⁽ᵏ⁾`; `(fg)⁽ᵏ⁾ = ∑_{i+j=k} f⁽ⁱ⁾ g⁽ʲ⁾`;
-  `truncation (f⁽ᵏ⁾) = f⁽ᵏ⁾`; `map φ (f⁽ᵏ⁾) = (φ f)⁽ᵏ⁾`;
+- `f⁽⁰⁾` is the image of `f` under the projection `A → jetAlgebra R A m`;
+  `(f + g)⁽ᵏ⁾ = f⁽ᵏ⁾ + g⁽ᵏ⁾`; `(fg)⁽ᵏ⁾ = ∑_{i+j=k} f⁽ⁱ⁾ g⁽ʲ⁾`; the truncation sends `f⁽ᵏ⁾` to `f⁽ᵏ⁾`,
+  and the map induced by `φ` sends `f⁽ᵏ⁾` to `(φ f)⁽ᵏ⁾`;
 - under 2.1, `f⁽¹⁾` is `df`, and the evaluation of `f⁽¹⁾` at a tangent vector `v` (a `T`-point of
   `J_1`) is `df(v)`;
-- **triangular form** (`jetCoord_sub_jacobian_mem_adjoin`): for `A = MvPolynomial σ R`, `σ` finite,
-  and `1 ≤ k ≤ m`,
+- **triangular form** (`polyJet_sub_jacobian_mem_adjoin`): for `A = MvPolynomial σ R`, `σ` finite,
+  and `1 ≤ k ≤ m`, the jet `f⁽ᵏ⁾ = polyJet f m k` of 1.3 satisfies
   `f⁽ᵏ⁾ − ∑ᵢ (∂f/∂xᵢ)(x⁽⁰⁾) · xᵢ⁽ᵏ⁾ ∈ R[xᵢ⁽ʲ⁾ : j < k]`, where `(∂f/∂xᵢ)(x⁽⁰⁾)` is
   `MvPolynomial.pderiv i f` with `xᵢ` renamed to `xᵢ⁽⁰⁾`;
-- **explicit formula**: `f⁽ᵏ⁾ = ∑_d (∂^d f)(x⁽⁰⁾) · [uᵏ] (∑_{j≥1} x⁽ʲ⁾ uʲ)^d`, from 0.2's
-  `taylor_hasseSchmidt`; in particular `f⁽ᵏ⁾` is weighted homogeneous of weight `k`;
+- **explicit formula**: `f⁽ᵏ⁾ = ∑_d (∂^d f)(x⁽⁰⁾) · [uᵏ] (∑_{j≥1} x⁽ʲ⁾ uʲ)^d`, from the Taylor
+  expansion of 0.2; in particular `f⁽ᵏ⁾` is weighted homogeneous of weight `k`;
 - for a quotient `A = P/I`, `f⁽ᵏ⁾` of the class of `p ∈ P` is the class of `p⁽ᵏ⁾`.
 
 *Needs:* 1.1–1.4, 0.2; Mathlib `MvPolynomial.pderiv`; Tau Ceti `MvPolynomial.hasseDeriv`.
-*Lean:* `jetCoord_sub_jacobian_mem_adjoin` (`Suggested.lean`).
+*Lean:* `polyJet_sub_jacobian_mem_adjoin` (`Suggested.lean`).
 
 **Checks.**
 
@@ -364,14 +378,13 @@ For `f ∈ A` and `k ≤ m`, `f⁽ᵏ⁾ = jetCoord m f k`. Prove:
 For every `R`-algebra `A` (no smoothness), every `T` and `m ≥ 0`, define the action of
 `Derivation`s on lifts: the set of `T[u]/(u^{m+2})`-points of `A` lifting a given
 `T[u]/(u^{m+1})`-point `γ` is either empty or a torsor under `Derivation R A T` (the `A`-module
-structure on `T` through `γ mod u`), by `(δ, γ̃) ↦ γ̃ + u^{m+1} δ` (`truncationFiber.addTorsor`).
+structure on `T` through `γ mod u`), by `(δ, γ̃) ↦ γ̃ + u^{m+1} δ` (Mustaţă 2001, Lemma 1.2).
 Geometrically, `π_{m+1,m} : J_{m+1}(X) → J_m(X)` is a pseudo-torsor under
-`π_{m,0}^* J_1(X) = J_m(X) ×_X TX`. When `A` is formally smooth, every fibre is nonempty
-(`jetAlgebra.homEquiv_truncation_surjective`, via Mathlib `Algebra.FormallySmooth.liftOfSurjective`
-along the square-zero extension of 0.1).
+`π_{m,0}^* J_1(X) = J_m(X) ×_X TX`. When `A` is formally smooth, every fibre is nonempty: every
+`T[u]/(u^{m+1})`-point of `A` lifts to a `T[u]/(u^{m+2})`-point, by Mathlib
+`Algebra.FormallySmooth.liftOfSurjective` along the square-zero extension of 0.1.
 
 *Needs:* 0.1, 1.1, 1.4, 2.1; Mathlib `Derivation`, `Algebra.FormallySmooth`.
-*Lean:* `jetAlgebra.homEquiv_truncation_surjective` (`Suggested.lean`).
 
 **Checks.**
 
@@ -387,7 +400,7 @@ Reparametrization `γ(u) ↦ γ(u + ε)` defines an infinite-order Hasse–Schmi
 `arcAlgebra R A` into itself with `Δⱼ(a⁽ᵏ⁾) = C(k+j, j) · a⁽ᵏ⁺ʲ⁾`. Prove: it is iterative
 (`Δᵢ ∘ Δⱼ = C(i+j, i) Δ_{i+j}`), natural in `A`, and `a⁽ᵏ⁾ = Δₖ(a⁽⁰⁾)` for all `a`, `k`. Over a
 `ℚ`-algebra `R`, `Δⱼ = Δ₁ʲ / j!`, so `arcAlgebra R A` is the differential `R`-algebra generated by
-`A` (`arcAlgebra.isDifferentialAlgebra`): for `A = R[x]/(f)`, `arcAlgebra R A` is
+`A`: for `A = R[x]/(f)`, `arcAlgebra R A` is
 `R[x, x', x'', …]/(f, f', f'', …)` with `k! f⁽ᵏ⁾ = Δ₁ᵏ f`.
 
 *Needs:* 0.2, 1.5.
@@ -402,27 +415,34 @@ Reparametrization `γ(u) ↦ γ(u + ε)` defines an infinite-order Hasse–Schmi
 
 ### 3.1 Affine space
 
-`jetAlgebraMvPolynomialEquiv R σ m : jetAlgebra R (MvPolynomial σ R) m ≃ₐ[R]
-MvPolynomial (σ × Fin (m+1)) R`, with `truncation` the inclusion of the polynomial ring in the
-variables of order `≤ m`; so `J_m(𝔸^N) = 𝔸^{N(m+1)}` and every truncation is a coordinate
-projection.
+`jetAlgebra.exists_algEquiv_mvPolynomial`: for every index type `σ`, an isomorphism
+`jetAlgebra R (MvPolynomial σ R) m ≃ₐ[R] MvPolynomial (σ × Fin (m+1)) R` sending the jet `f⁽ᵏ⁾` of a
+polynomial `f` to `polyJet f m k` (1.3), in particular `xᵢ⁽ᵏ⁾` to the variable `X (i, k)` (Vojta,
+Proposition 5.1), with the truncation the inclusion of the polynomial ring in the variables of
+order `≤ m`; so `J_m(𝔸^N) = 𝔸^{N(m+1)}` and every truncation is a coordinate projection.
 
 *Needs:* 1.3.
-*Lean:* `jetAlgebraMvPolynomialEquiv` (`Suggested.lean`).
+*Lean:* `jetAlgebra.exists_algEquiv_mvPolynomial` (`Suggested.lean`).
 
 ### 3.2 Formally smooth and étale algebras
 
-Prove: if `A` is formally smooth (resp. formally étale, formally unramified, étale, smooth) over
-`R`, so is `jetAlgebra R A m`, and the truncations `jetAlgebra R A m → jetAlgebra R A (m+1)` are
-formally smooth. The statements for `jetAlgebra` are Tau Ceti's
-`WeilRestriction.instFormallySmooth`, `instSmooth`, `instFormallyUnramified`, `instFormallyEtale`
-and `instEtale`; the relative statement for the truncations is proved from `homEquiv` and the
-square-zero lifting of 0.1. For `A` formally étale over `R`, `ofBase` is an isomorphism
-(`jetAlgebra.ofBase_bijective_of_formallyEtale`): jets of an étale scheme are constant, and
-`J_m(X) = X`.
+Prove: if `A` is formally smooth (resp. formally unramified, formally étale) over `R`, so is
+`jetAlgebra R A m`: through the universal property, a lifting problem for the jet algebra along a
+square-zero surjection `C → C/I` is a lifting problem for `A` along the square-zero surjection
+`C[u]/(u^{m+1}) → (C/I)[u]/(u^{m+1})`. If `A` is smooth (resp. étale) over `R`, so is
+`jetAlgebra R A m`, being moreover of finite presentation (1.1); for smooth `A` this is also Tau
+Ceti's `WeilRestriction.instSmooth` (and `WeilRestriction.instFormallySmooth`) through the
+isomorphism of 1.1. The truncations `jetAlgebra R A m → jetAlgebra R A (m+1)` are formally smooth
+when `A` is: through the universal property, a lifting problem for the truncation along `C → C/I`
+is a lifting problem for `A` along
+`C[u]/(u^{m+2}) → (C/I)[u]/(u^{m+2}) ×_{(C/I)[u]/(u^{m+1})} C[u]/(u^{m+1})`, a surjection whose
+kernel `I·u^{m+1}` has square zero. For `A` formally unramified over `R`, the projection
+`A → jetAlgebra R A m` is an isomorphism (Vojta, Lemma 3.3): jets of an unramified scheme, in
+particular of an étale one, are constant, and `J_m(X) = X`.
 
-*Needs:* 1.1–1.4, 2.3; Tau Ceti `RingTheory/WeilRestriction/Smooth`, `RingTheory/WeilRestriction/Etale`.
-*Lean:* `jetAlgebra.smooth` (`Suggested.lean`).
+*Needs:* 1.1–1.4; Mathlib `Algebra.FormallySmooth`, `Algebra.FormallyUnramified`,
+`Algebra.FormallyEtale`, `Algebra.Smooth`, `Algebra.Etale`; Tau Ceti
+`RingTheory/WeilRestriction/Smooth`.
 
 **Checks.**
 
@@ -436,25 +456,26 @@ square-zero lifting of 0.1. For `A` formally étale over `R`, `ofBase` is an iso
 Let `A` be standard smooth of relative dimension `d` over `R`, with a Mathlib
 `Algebra.SubmersivePresentation P` (variables `ι`, relations `σ`, `P.dimension = d`). Prove:
 
-- **jets of a submersive presentation** (`SubmersivePresentation.jet P m`): the presentation of
-  1.3 with variables `ι × Fin (m+1)` and relations `σ × Fin (m+1)` is submersive, its Jacobian
-  being block lower triangular in the order `k` with each diagonal block the Jacobian of `P`
-  transported along `ofBase` (2.2, triangular form); hence
+- **jets of a submersive presentation**: the presentation of 1.3 with variables `ι × Fin (m+1)`
+  and relations `σ × Fin (m+1)` is submersive, its Jacobian being block lower triangular in the
+  order `k` with each diagonal block the Jacobian of `P` transported along the projection
+  `A → jetAlgebra R A m` (2.2, triangular form); hence
   `jetAlgebra.isStandardSmoothOfRelativeDimension`: `jetAlgebra R A m` is standard smooth of
   relative dimension `d(m+1)`;
 - the same presentation, read over `jetAlgebra R A m` with the variables of order `m + 1`, shows
   the truncation `jetAlgebra R A m → jetAlgebra R A (m+1)` standard smooth of relative dimension
   `d`; solving the linear equations `f⁽ᵐ⁺¹⁾ = 0` for the variables in the image of the submersive
   index map yields `jetAlgebra.truncation_trivial`: an isomorphism
-  `MvPolynomial (Fin d) (jetAlgebra R A m) ≃ₐ[R] jetAlgebra R A (m+1)` under
-  `jetAlgebra R A m`. So `J_{m+1}(X) ≅ J_m(X) × 𝔸^d` over `J_m(X)` for every standard smooth `X`;
+  `MvPolynomial (Fin d) (jetAlgebra R A m) ≃ₐ[R] jetAlgebra R A (m+1)` whose restriction to the
+  constants is the truncation. So `J_{m+1}(X) ≅ J_m(X) × 𝔸^d` over `J_m(X)` for every standard
+  smooth `X`;
 - for `A` smooth of relative dimension `d` (locally standard smooth, Mathlib
   `Algebra.Smooth` with Kähler rank `d`), the triviality holds on the localizations at a cover of
-  `Spec A` by principal opens on which `A` is standard smooth (`jetAlgebra.truncation_locallyTrivial`);
+  `Spec A` by principal opens on which `A` is standard smooth;
 - intrinsically, `π_{m+1,m}` is a torsor under `π_{m,0}^* TX` (2.3 plus surjectivity), and the
   isomorphism above is a trivialization of this torsor;
 - iterating: `π_{m,0} : J_m(X) → X` is Zariski-locally `X × 𝔸^{dm}`, and `π_{m',m}` is Zariski-locally
-  `J_m(X) × 𝔸^{d(m'−m)}`.
+  `J_m(X) × 𝔸^{d(m'−m)}` (Vojta, Proposition 5.10 and Corollary 5.11).
 
 *Needs:* 1.3, 1.4, 2.2, 2.3, 3.1, 3.2; Mathlib `Algebra.SubmersivePresentation`,
 `Algebra.IsStandardSmoothOfRelativeDimension`, `Algebra.Smooth`,
@@ -480,45 +501,46 @@ For a morphism `f : X ⟶ S` and `m ≥ 0`, define the functor on schemes
 Mathlib's big Zariski site. Its subfunctors attached to affine opens `U = Spec A ⊂ X` mapping into
 affine opens `V = Spec R ⊂ S` are represented by `Spec (jetAlgebra R A m)` and are open subfunctors
 because `T_m` and `T` have the same underlying space: a map `T_m → X` lands in `U` exactly when its
-restriction `T → X` does (1.3, localization). Apply Mathlib's
-`AlgebraicGeometry.Scheme.LocalRepresentability.isRepresentable` to define `jetScheme f m`, with
-`jetScheme.toBase f m : jetScheme f m ⟶ S`, `jetScheme.proj f m : jetScheme f m ⟶ X`,
-`jetScheme.truncation f m`, `jetScheme.constant f m : X ⟶ jetScheme f m`, and the universal
-property `jetScheme.homEquiv` (maps `T ⟶ J_m(X/S)` over `S` are maps `T_m ⟶ X` over `S`). Prove:
+restriction `T → X` does (1.3, localization). On affine test schemes over `Spec R` the functor is
+the Weil restriction along `R[u]/(u^{m+1})` of the functor of points of `X ×_S Spec R[u]/(u^{m+1})`,
+and these two steps, the sheaf property and the openness of the subfunctors, are FunctorOfPoints
+§7.4. Apply Mathlib's `AlgebraicGeometry.Scheme.LocalRepresentability.isRepresentable` to define the
+jet scheme `J_m(X/S)`, with its structure map to `S`, the projection `π_{m,0}` to `X`, the
+truncations, the constant-jet section `X ⟶ J_m(X/S)`, and the universal property: maps
+`T ⟶ J_m(X/S)` over `S` are maps `T_m ⟶ X` over `S` (Vojta, Theorems 4.3 and 4.5, which glue the
+algebras of 1.1 along the localizations of 1.3). Prove:
 
-- `jetScheme.isAffineHom_proj`: `π_{m,0}` is affine, and over an affine open `U = Spec A` of `X`
-  above `Spec R ⊂ S`, `π_{m,0}^{-1}(U) ≅ Spec (jetAlgebra R A m)` compatibly with all structure maps
-  (`jetScheme.affineIso`);
-- `J_0(X/S) = X`; the truncations compose; `constant` is a section of `π_{m,0}`;
-- `jetScheme` is locally of finite type (resp. finite presentation) over `S` when `X` is;
+- `π_{m,0}` is affine, and over an affine open `U = Spec A` of `X` above `Spec R ⊂ S`,
+  `π_{m,0}^{-1}(U) ≅ Spec (jetAlgebra R A m)` compatibly with all structure maps (Vojta,
+  Proposition 4.6);
+- `J_0(X/S) = X`; the truncations compose; the constant-jet section is a section of `π_{m,0}`;
+- the jet scheme is locally of finite type (resp. finite presentation) over `S` when `X` is;
 - for `X = Spec A`, `S = Spec R`, `J_m(X/S) ≅ Spec (jetAlgebra R A m)`, the Weil restriction of
   `X ×_S S_m` along `S_m → S`.
 
-*Needs:* 1.1–1.4; Mathlib `AlgebraicGeometry.Scheme.LocalRepresentability`,
+*Needs:* 1.1–1.4; FunctorOfPoints §7.4; Mathlib `AlgebraicGeometry.Scheme.LocalRepresentability`,
 `AlgebraicGeometry.IsAffineHom`, `AlgebraicGeometry.Scheme.Hom.appLE`.
-*Lean:* `jetScheme`, `jetScheme.toBase`, `jetScheme.proj`, `jetScheme.truncation`,
-`jetScheme.isAffineHom_proj` (`Suggested.lean`).
 
 **Checks.**
 
 - `J_m(𝔸^N_S/S) = 𝔸^{N(m+1)}_S` (Mathlib `AlgebraicGeometry.AffineSpace`).
-- `J_m(ℙ¹_k/k)` is covered by two copies of `𝔸^{2(m+1)}`, glued along the loci where `x⁽⁰⁾` is
+- `J_m(ℙ¹_k/k)` is covered by two copies of `𝔸^{m+1}`, glued along the loci where `x⁽⁰⁾` is
   invertible; for `m = 1` it is the total space of `𝒪(2)`, the tangent bundle.
 
 ### 4.2 Functoriality, base change and immersions
 
 Prove:
 
-- **Jets of a morphism.** `jetScheme.map` sends `φ : X ⟶ Y` over `S` to `J_m(φ) : J_m(X/S) ⟶
-  J_m(Y/S)` (on points, composition with `φ`), functorially and compatibly with truncations,
-  `proj` and `constant`; `J_1(φ)` is the differential `TX → TY`.
-- **Base change.** For `S' → S`, `J_m(X ×_S S'/S') ≅ J_m(X/S) ×_S S'`.
-- **Products.** `J_m(X ×_S Y/S) ≅ J_m(X/S) ×_S J_m(Y/S)`: `J_m` preserves finite limits over `S`;
-  more precisely it is right adjoint to `T ↦ T_m` on `S`-schemes (`jetScheme.adjunction`).
+- **Jets of a morphism.** A morphism `φ : X ⟶ Y` over `S` induces `J_m(φ) : J_m(X/S) ⟶
+  J_m(Y/S)` (on points, composition with `φ`), functorially and compatibly with the truncations,
+  the projections and the constant jets; `J_1(φ)` is the differential `TX → TY`.
+- **Base change.** For `S' → S`, `J_m(X ×_S S'/S') ≅ J_m(X/S) ×_S S'` (Vojta, Proposition 5.6).
+- **Products.** `J_m(X ×_S Y/S) ≅ J_m(X/S) ×_S J_m(Y/S)` (Vojta, Proposition 5.8): `J_m` preserves
+  finite limits over `S`; more precisely it is right adjoint to `T ↦ T_m` on `S`-schemes.
 - **Immersions.** `J_m` of an open immersion `U → X` is the open immersion
   `π_{m,0}^{-1}(U) → J_m(X)`; `J_m` of a closed immersion is a closed immersion.
 - **Étale morphisms.** For `φ : U → X` étale, the square `J_m(U) → J_m(X)` over `U → X` is
-  cartesian (1.3).
+  cartesian (1.3; Vojta, Proposition 5.9).
 
 *Needs:* 4.1, 1.2, 1.3; Mathlib `AlgebraicGeometry.IsOpenImmersion`,
 `AlgebraicGeometry.IsClosedImmersion`, `AlgebraicGeometry.Etale`, `CategoryTheory.Limits.pullback`.
@@ -533,18 +555,16 @@ Prove:
 Prove, for `f : X ⟶ S` smooth of relative dimension `d` (Mathlib
 `SmoothOfRelativeDimension d f`):
 
-- `jetScheme.smoothOfRelativeDimension_toBase`: `J_m(X/S) → S` is smooth of relative dimension
-  `d(m+1)`;
-- `jetScheme.truncation_smooth_surjective`: `π_{m+1,m}` is smooth of relative dimension `d`,
-  surjective and affine; there is an open cover of `X` by affines `U` over which
-  `π_{m+1,m}^{-1}(π_{m,0}^{-1} U) ≅ π_{m,0}^{-1}(U) × 𝔸^d` (Zariski-local triviality, from 3.3);
+- `J_m(X/S) → S` is smooth of relative dimension `d(m+1)`;
+- `π_{m+1,m}` is smooth of relative dimension `d`, surjective and affine; there is an open cover of
+  `X` by affines `U` over which `π_{m+1,m}^{-1}(π_{m,0}^{-1} U) ≅ π_{m,0}^{-1}(U) × 𝔸^d` (Zariski-local
+  triviality, from 3.3; Vojta, Proposition 5.10 and Corollary 5.11; for smooth varieties over an
+  algebraically closed field, Ein–Mustaţă 2009, Corollary 2.11);
 - for `φ : X → Y` smooth of relative dimension `e` between `S`-schemes, `J_m(φ)` is smooth of
   relative dimension `e(m+1)`; for `φ` étale it is étale.
 
 *Needs:* 3.3, 4.1, 4.2; Mathlib `AlgebraicGeometry.SmoothOfRelativeDimension`,
 `AlgebraicGeometry.Smooth.exists_isStandardSmooth`, `AlgebraicGeometry.Surjective`.
-*Lean:* `jetScheme.smoothOfRelativeDimension_toBase`, `jetScheme.truncation_smooth_surjective`
-(`Suggested.lean`).
 
 **Checks.**
 
@@ -554,29 +574,30 @@ Prove, for `f : X ⟶ S` smooth of relative dimension `d` (Mathlib
 
 ### 4.4 The arc space
 
-Define `arcSpace f`, the limit of the jet schemes along the truncations, which exists because the
-transition maps are affine (SchemeAndStackFoundations §0.9 `affine_transition_limits`), with
-projections `arcSpace.proj f m : arcSpace f ⟶ jetScheme f m`. Prove:
+Define the arc space `J_∞(X/S)`, the limit of the jet schemes along the truncations, which exists
+because the transition maps are affine (SchemeAndStackFoundations §0.9 `affine_transition_limits`),
+with projections `π_m : J_∞(X/S) ⟶ J_m(X/S)`. Prove:
 
 - over an affine open `Spec A ⊂ X` above `Spec R ⊂ S`, the arc space is `Spec (arcAlgebra R A)`
-  (1.5), and `arcSpace f → X` is affine;
-- **points.** For `X` affine over `S`, `T`-points of `arcSpace f` are `T⟦u⟧`-points of `X`, for every
-  `T`. For arbitrary `X` and a local ring `T`, `T`-points of `arcSpace f` over `S` are the
-  `Spec T⟦u⟧ ⟶ X` over `S` (`arcSpace.homEquiv_of_isLocalRing`): `T⟦u⟧` is local, and a map from a
-  local scheme lands in every affine open containing the image of the closed point; in
-  particular the `K`-points over a field `K` are the arcs `Spec K⟦u⟧ → X`;
+  (1.5), and `J_∞(X/S) → X` is affine;
+- **points.** For `X` affine over `S`, `T`-points of `J_∞(X/S)` are `T⟦u⟧`-points of `X`, for every
+  `T`. For arbitrary `X` and a local ring `T`, `T`-points of `J_∞(X/S)` over `S` are the
+  `Spec T⟦u⟧ ⟶ X` over `S`: `T⟦u⟧` is local, and a map from a local scheme lands in every affine
+  open containing the image of the closed point; in particular the `K`-points over a field `K` are
+  the arcs `Spec K⟦u⟧ → X` (for schemes of finite type over an algebraically closed field,
+  Ein–Mustaţă 2009, (3.1));
 - base change, products, open and closed immersions, étale base change, as in 4.2;
-- for `X → S` smooth, every `arcSpace.proj f m` is surjective (a point of `J_m(X/S)` with
+- for `X → S` smooth, every projection `π_m` is surjective (a point of `J_m(X/S)` with
   residue field `K` lifts order by order, the fibres of the truncations over `K`-points being
   `𝔸^d_K` by 3.3), and over affine opens of `X` the arc algebra is formally smooth over the base.
 
 *Needs:* 1.5, 4.1–4.3; SchemeAndStackFoundations §0.9; Mathlib
-`AlgebraicGeometry.AffineTransitionLimit`, `IsLocalRing`, `PowerSeries`.
+`AlgebraicGeometry/AffineTransitionLimit`, `IsLocalRing`, `PowerSeries`.
 
 **Checks.**
 
-- `arcSpace (𝔸¹_k → Spec k) = Spec k[x⁽⁰⁾, x⁽¹⁾, …]`, not of finite type.
-- For the double point `X = Spec k[x]/(x²)`, `arcSpace` has a single `K`-point for every field
+- `J_∞(𝔸¹_k/k) = Spec k[x⁽⁰⁾, x⁽¹⁾, …]`, not of finite type.
+- For the double point `X = Spec k[x]/(x²)`, the arc space has a single `K`-point for every field
   `K` (the constant arc at the origin), although `J_1(X)` has a line of `K`-points.
 
 ## Layer 5: jets of group schemes
@@ -585,21 +606,19 @@ projections `arcSpace.proj f m : arcSpace f ⟶ jetScheme f m`. Prove:
 
 For a group object `G` of `Over S` (Mathlib `CategoryTheory.GrpObj`), `J_m(G/S)` is a group
 object, because `J_m` preserves finite products (4.2): it is `Functor.mapGrp` of the jet functor on
-`Over S` (`jetScheme.grpObj`). On points, `(J_m G)(T) ≅ G(T_m)` as groups (`jetScheme.pointsMulEquiv`);
-the truncations, `proj` and `constant` are homomorphisms, and `J_m` of a homomorphism is a
-homomorphism. For affine `G = Spec H` over `S = Spec R`, the Hopf algebra of `J_m G` is Tau Ceti's
-`jetHopfAlgebra R H (m + 1)`, with `jetPointsMulEquiv` the group isomorphism on points and
-`jetTruncation` the truncation (Convention 1); prove that the gluing of 4.1 recovers it. The arc
-group `J_∞ G` is a group object of `Over S` (limit of group objects), and for affine `G` its Hopf
-algebra is `positiveLoopHopfAlgebra R H`.
+`Over S`. On points, `(J_m G)(T) ≅ G(T_m)` as groups; the truncations, the projections and the
+constant jets are homomorphisms, and `J_m` of a homomorphism is a homomorphism. For affine
+`G = Spec H` over `S = Spec R` with `H` of finite presentation, the Hopf algebra of `J_m G` is the
+Weil restriction of `R[u]/(u^{m+1}) ⊗[R] H` along `R[u]/(u^{m+1})` with Tau Ceti's Hopf structure
+(`WeilRestriction.instHopfAlgebra`), through the isomorphism of 1.1, and Tau Ceti's
+`WeilRestriction.pointsMulEquiv` is the group isomorphism on points; prove that the gluing of 4.1
+recovers it. The arc group `J_∞ G` is a group object of `Over S` (limit of group objects).
 
-Constant jets split `π_{m,0}`: `J_m G ≅ G ⋉ K_m` with `K_m = ker(π_{m,0})` (`jetScheme.semidirect`),
-over every base.
+Constant jets split `π_{m,0}`: `J_m G ≅ G ⋉ K_m` with `K_m = ker(π_{m,0})`, over every base.
 
-*Needs:* 4.1, 4.2, 1.5; Mathlib `CategoryTheory.GrpObj`, `CategoryTheory.Functor.mapGrp`; Tau Ceti
-`Algebra/AlgebraicGroup/LoopGroup/Jet.lean` (`jetHopfAlgebra`, `jetPointsMulEquiv`,
-`jetTruncation`, `positiveLoopHopfAlgebra`), `Algebra/HopfAlgebra/WeilRestriction.lean`
-(`WeilRestriction.pointsMulEquiv`).
+*Needs:* 4.1, 4.2, 4.4, 1.1; Mathlib `CategoryTheory.GrpObj`, `CategoryTheory.Functor.mapGrp`; Tau
+Ceti `Algebra/HopfAlgebra/WeilRestriction.lean` (`WeilRestriction.instHopfAlgebra`,
+`WeilRestriction.pointsMulEquiv`).
 
 **Checks.**
 
@@ -608,11 +627,10 @@ over every base.
 
 ### 5.2 Kernels of truncation
 
-For every group scheme `G` over `S` and `m ≥ 0`, the kernel `V_{m+1} = ker(π_{m+1,m} : J_{m+1} G →
-J_m G)` is commutative and isomorphic to the vector group `𝕍(ω_G)`, where `ω_G = e^* Ω_{G/S}` is the
-cotangent sheaf along the unit section: on points, `V_{m+1}(T) = Hom(e^*Ω_G ⊗ 𝒪_T, u^{m+1}𝒪_T)`
-(`jetScheme.truncationKernelIso`). For affine `G` this is Tau Ceti's `congruenceQuotientEquiv`
-applied to `I = (u^{m+1})` and `J = 0` in `T[u]/(u^{m+2})` (square-zero by 0.1) and Tau Ceti's
+For every group scheme `G` over `S` and `m ≥ 0`, the kernel
+`V_{m+1} = ker(π_{m+1,m} : J_{m+1} G → J_m G)` is commutative and isomorphic to the vector group
+`𝕍(ω_G)`, where `ω_G = e^* Ω_{G/S}` is the cotangent sheaf along the unit section: on points, `V_{m+1}(T) = Hom(e^*Ω_G ⊗ 𝒪_T, u^{m+1}𝒪_T)`.
+For affine `G` this is Tau Ceti's `congruenceQuotientEquiv` applied to `I = (u^{m+1})` and `J = 0` in `T[u]/(u^{m+2})` (square-zero by 0.1) and Tau Ceti's
 `AdditiveGroup.pointsMulEquiv` for `Spec Sym ω_G`. The conjugation action of `J_{m+1} G` on
 `V_{m+1}` factors through `J_{m+1} G → G` and is the adjoint action on `Lie(G) = 𝕍(ω_G)`. For `G`
 smooth, the sequence `1 → V_{m+1} → J_{m+1} G → J_m G → 1` is exact (4.3 surjectivity), so `K_m` is an iterated extension of `m` copies of `𝕍(ω_G)`; for `G` smooth
@@ -620,7 +638,12 @@ over a field, `K_m` is smooth, connected and unipotent.
 
 *Needs:* 5.1, 0.1, 4.3; Tau Ceti `Algebra/AlgebraicGroup/CongruenceSubgroup/Quotient.lean`
 (`congruenceQuotientEquiv`), `Algebra/AlgebraicGroup/AdditiveGroup/Basic.lean`
-(`AdditiveGroup.pointsMulEquiv`); ReductiveGroups Layer 5 (unipotent groups).
+(`AdditiveGroup.pointsMulEquiv`), `AlgebraicGeometry/RelativeSpec/SymmetricAlgebra`
+(`TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraHomEquiv` and
+`TauCeti.AlgebraicGeometry.addGrpObjRelativeSpecSymmetricAlgebra`: the vector group
+`𝕍(F) = Spec_X Sym F` of a quasi-coherent sheaf as a commutative group scheme over `X`),
+`AlgebraicGeometry/Modules/Differentials` (`AlgebraicGeometry.Scheme.relativeDifferentials`, the
+sheaf `Ω_{G/R}` over an affine open `Spec R` of `S`); ReductiveGroups Layer 5 (unipotent groups).
 
 **Checks.**
 
@@ -638,8 +661,8 @@ over a field, `K_m` is smooth, connected and unipotent.
 Let `P` be a smooth `R`-algebra (in particular a polynomial ring), `f₁, …, f_r ∈ P`, and `x` a
 point of `Spec P` with `df₁, …, df_r` linearly independent in `Ω_{P/R} ⊗ κ(x)`. Prove:
 
-- **independence of jet differentials** (`jetCoord_linearIndependent_differentials`): for every `m`
-  and every point `γ` of `J_m(Spec P)` with `π_{m,0}(γ) = x`, the `r(m+1)` differentials
+- **independence of jet differentials**: for every `m` and every point `γ` of `J_m(Spec P)` with
+  `π_{m,0}(γ) = x`, the `r(m+1)` differentials
   `d f_j⁽ᵏ⁾` are linearly independent in `Ω_{J_m P/R} ⊗ κ(γ)`, by the triangular form 2.2;
 - consequently, if `γ ∈ J_m(V(f))` and `R` is a field, the
   `f_j⁽ᵏ⁾` form a regular sequence in the local ring `𝒪_{J_m(Spec P), γ}`, part of a regular system
@@ -665,23 +688,34 @@ Mathlib `RingTheory.Sequence.IsRegular`,
 ### 6.2 The complete-intersection criterion
 
 Let `k` be a field, `σ` finite with `N = |σ|`, `f : Fin r → MvPolynomial σ k` with `r ≤ N`, and
-`X = V(f) ⊂ 𝔸^N` nonempty of dimension `N − r` (a complete intersection). Let `jetList k f m` list
-the jets `f_j⁽ᵏ⁾`, `k ≤ m`, `j < r`, in `J_m(𝔸^N) = k[xᵢ⁽ᵏ⁾]` (3.1). Prove:
+`X = V(f) ⊂ 𝔸^N` of dimension `N − r` (a complete intersection; it is nonempty). Let `jetList k f m`
+list the jets `f_j⁽ᵏ⁾ = polyJet (f j) m k`, `k ≤ m`, `j < r`, in `P_m = k[xᵢ⁽ᵏ⁾]`, the coordinate
+ring of `J_m(𝔸^N)` (3.1); they generate the ideal `I_m` of `J_m(X)` (1.3). Prove:
 
-- **dimension bound**: every irreducible component of `J_m(X)` has dimension `≥ (m+1)(N − r)`
-  (Krull's height theorem for the `r(m+1)` jets);
-- `jetList_isWeaklyRegular_iff`: `jetList k f m` is a weakly regular sequence (Mathlib
-  `RingTheory.Sequence.IsWeaklyRegular`) in `k[xᵢ⁽ᵏ⁾]`, in the listed order and in every order, if
-  and only if `dim J_m(X) = (m+1)(N − r)`, if and only if `J_m(X)` is a complete intersection in
-  `𝔸^{N(m+1)}` of that dimension (the polynomial ring is Cohen–Macaulay and catenary, so the
-  ideal of a sequence is unmixed of height equal to its length exactly when the sequence is
-  regular);
-- **Koszul criterion** (`jetList_isWeaklyRegular_iff_koszul`): equivalently, the Koszul complex of
-  `jetList k f m` on `k[xᵢ⁽ᵏ⁾]` is acyclic in positive degrees, equivalently its first homology
-  vanishes; then it is a free resolution of the coordinate ring of `J_m(X)`. The forward direction
-  is Tau Ceti's `koszulComplex.exactAt_of_isWeaklyRegular` with `koszulComplex.homologyZeroEquivSpan`;
-  the converse localizes at the maximal ideals containing the jets and applies the local Koszul
-  criterion of DeformationAndDerivedPatchingAlgebra §3.2, then globalizes by the unmixedness above;
+- **dimension bound**: `J_m(X)` is nonempty (it contains the constant jets) and every irreducible
+  component of `J_m(X)` has dimension `≥ (m+1)(N − r)` (Krull's height theorem for the `r(m+1)`
+  jets);
+- `jetList_isRegular_localization_iff`: the jets form a regular sequence (Mathlib
+  `RingTheory.Sequence.IsRegular`) in the localization of `P_m` at every prime containing `I_m`,
+  that is in the local ring of `J_m(𝔸^N)` at every point of `J_m(X)`, if and only if
+  `dim J_m(X) = (m+1)(N − r)`, if and only if `J_m(X)` is a complete intersection in `𝔸^{N(m+1)}` of
+  that dimension. Route: `P_m` is Cohen–Macaulay and catenary, with `ht 𝔭 + dim P_m/𝔭 = N(m+1)` for
+  every prime `𝔭`. If `J_m(X)` has the expected dimension, every minimal prime of `I_m` has height
+  `r(m+1)`, so at a prime containing `I_m` the jets lower the dimension of the Cohen–Macaulay local
+  ring by their number and are a regular sequence there (SchemeAndStackFoundations §0.17);
+  conversely, regularity at a minimal prime of `I_m` gives it height `r(m+1)`;
+- **weak regularity in a fixed order** is sufficient and not necessary: if `jetList k f m` is a
+  weakly regular sequence (Mathlib `RingTheory.Sequence.IsWeaklyRegular`) in `P_m` in the listed
+  order, it stays so in every localization, so `J_m(X)` has the expected dimension; the converse
+  fails (Checks);
+- **Koszul criterion**: equivalently, the first homology of the Koszul complex of `jetList k f m` on
+  `P_m` vanishes, equivalently the complex is acyclic in positive degrees, and then it is a free
+  resolution of the coordinate ring of `J_m(X)`. Koszul homology is killed by `I_m` and commutes
+  with localization, so it vanishes exactly when it vanishes at every prime containing `I_m`, where
+  the local Koszul criterion of DeformationAndDerivedPatchingAlgebra §3.2 (Stacks, Lemma 09CC)
+  identifies the vanishing of the first homology with regularity. For a weakly regular list the
+  acyclicity is Tau Ceti's `koszulComplex.exactAt_of_isWeaklyRegular` with
+  `koszulComplex.homologyZeroEquivSpan`;
 - **monotonicity**: if `jetList k f (m+1)` is weakly regular in `k[xᵢ⁽ᵏ⁾ : k ≤ m+1]`, then
   `jetList k f m` is weakly regular in `k[xᵢ⁽ᵏ⁾ : k ≤ m]`: it is an initial segment of the former
   list, and `k[xᵢ⁽ᵏ⁾ : k ≤ m+1]` is free over `k[xᵢ⁽ᵏ⁾ : k ≤ m]`, so weak regularity descends.
@@ -689,36 +723,42 @@ the jets `f_j⁽ᵏ⁾`, `k ≤ m`, `j < r`, in `J_m(𝔸^N) = k[xᵢ⁽ᵏ⁾]`
 *Needs:* 1.3, 3.1, 6.1; SchemeAndStackFoundations §0.16 (catenary rings), §0.17 (Cohen–Macaulay
 rings, unmixedness, `MvPolynomial.isCohenMacaulay_localization_atPrime`); Tau Ceti `RingTheory/KoszulComplex/Regular.lean`,
 `RingTheory/KoszulComplex/Basic.lean`; DeformationAndDerivedPatchingAlgebra §3.2 (local Koszul
-criterion for regular sequences); Mathlib `RingTheory.Sequence.IsWeaklyRegular`, `ringKrullDim`.
-*Lean:* `jetList`, `jetList_isWeaklyRegular_iff` (`Suggested.lean`).
+criterion for regular sequences); Mathlib `RingTheory.Sequence.IsRegular`,
+`RingTheory.Sequence.IsWeaklyRegular`, `Localization.AtPrime`, `Ideal.ofList`, `ringKrullDim`.
+*Lean:* `jetList`, `jetList_isRegular_localization_iff` (`Suggested.lean`).
 
 **Checks.**
 
-- Smooth `X` (independent differentials along `X`): the jets are regular for every `m` (6.1).
+- Smooth `X` (independent differentials along `X`): the jets form a regular sequence in the local
+  ring at every point of `J_m(X)`, for every `m` (6.1).
+- Non-example (weak regularity in the polynomial ring is not the criterion): for `N = r = 3` and
+  `f = (xz, yz, z − 1)`, `X = V(x, y, z − 1)` is a reduced point, so `J_m(X)` is a point, of the
+  expected dimension `0`, for every `m`. The listed jets begin `x⁽⁰⁾z⁽⁰⁾, y⁽⁰⁾z⁽⁰⁾`, and `y⁽⁰⁾z⁽⁰⁾`
+  is a zero divisor modulo `x⁽⁰⁾z⁽⁰⁾` (it multiplies `x⁽⁰⁾ ∉ (x⁽⁰⁾z⁽⁰⁾)` into that ideal), so the
+  list is not weakly regular in `P_m`; at the point of `J_m(X)`, where `z⁽⁰⁾` is a unit, it is a
+  regular sequence.
 - The node `xy = 0` in `𝔸²`: `J_1(X) = V(x⁽⁰⁾y⁽⁰⁾, x⁽⁰⁾y⁽¹⁾ + x⁽¹⁾y⁽⁰⁾)` has the three components
   `{x⁽⁰⁾ = x⁽¹⁾ = 0}`, `{y⁽⁰⁾ = y⁽¹⁾ = 0}`, `{x⁽⁰⁾ = y⁽⁰⁾ = 0}`, each of dimension `2`; the jets are a
   regular sequence although `J_1(X)` is reducible.
 - The cusp `y² = x³` (any field): the `5`-jets with `x⁽⁰⁾ = x⁽¹⁾ = 0` and `y⁽⁰⁾ = y⁽¹⁾ = y⁽²⁾ = 0` all
   lie on `J_5(X)` (both `y²` and `x³` then vanish to order `6`) and form an affine space of
-  dimension `12 − 5 = 7 > 6`; so the jets of `y² − x³` of order `≤ 5` are not a regular sequence,
-  and their Koszul complex has nonzero first homology.
+  dimension `12 − 5 = 7 > 6`; so the jets of `y² − x³` of order `≤ 5` are not a regular sequence in
+  the local ring at some point of `J_5(X)`, and their Koszul complex has nonzero first homology.
 
 ### 6.3 Jet schemes of local complete intersections
 
-Let `X` be a local complete intersection of pure dimension `n` over a field `k` (Zariski-locally a
-complete intersection in an affine space, equivalently its local rings are complete
-intersection local rings in the sense of Mathlib PR 46236's `IsCompleteIntersectionLocalRing`).
-Prove:
+Let `X` be a local complete intersection of pure dimension `n` over a perfect field `k`
+(Zariski-locally a complete intersection in an affine space). Prove:
 
 - every irreducible component of `J_m(X)` has dimension `≥ (m+1)n` (6.2 locally);
 - `π_{m,0}^{-1}(X_sm) = J_m(X_sm)` is smooth of dimension `(m+1)n` (4.3), irreducible if `X` is;
 - **Mustaţă's dimension criteria**: `J_m(X)` is of pure dimension `(m+1)n`, equivalently a local
   complete intersection, iff `dim π_{m,0}^{-1}(X_sing) ≤ (m+1)n`; for `X` irreducible, `J_m(X)` is
-  irreducible iff `dim π_{m,0}^{-1}(X_sing) < (m+1)n`, and then `J_m(X)` is reduced
-  (`jetScheme_irreducible_iff`);
+  irreducible iff `dim π_{m,0}^{-1}(X_sing) < (m+1)n`, and then `J_m(X)` is reduced (Mustaţă 2001,
+  Propositions 1.4 and 1.5);
 - if `J_1(X)` is irreducible then `codim(X_sing, X) ≥ 2`, so `X` is normal by Serre's criterion
   (a local complete intersection is Cohen–Macaulay): the fibre of `J_1(X) → X` over a singular point
-  has dimension `≥ n + 1`.
+  has dimension `≥ n + 1` (Mustaţă 2001, Propositions 1.6 and 1.7).
 
 *Needs:* 4.1, 4.3, 6.2; SchemeAndStackFoundations §0.7 (dimension theory of schemes of finite type
 over a field), §0.17–0.18 (Cohen–Macaulay schemes, Serre's criterion); Mathlib
@@ -731,28 +771,37 @@ over a field), §0.17–0.18 (Cohen–Macaulay schemes, Serre's criterion); Math
 - The cone `x³ + y³ + z³ = 0` (characteristic `≠ 3`): the fibre of `J_2` over the origin is `𝔸⁶`
   (every jet with `x⁽⁰⁾ = y⁽⁰⁾ = z⁽⁰⁾ = 0` satisfies the equations to order `2`), of dimension
   `6 = 3 · 2`; so `J_2` of the cone is reducible.
+- Non-example (the field must be perfect): over `k = 𝔽_p(t)`, `X = Spec k[x]/(x^p − t)` is an
+  integral local complete intersection of dimension `0` with no smooth point; `J_1(X) = X × 𝔸¹` is
+  irreducible although `dim π_{1,0}^{-1}(X_sing) = 1` is not `< 0`.
 
 ## Layer 7: contact loci and Mustaţă's theorem in characteristic zero
 
-Throughout, `k` is a field of characteristic zero.
+Throughout, `k` is an algebraically closed field of characteristic zero.
 
 ### 7.1 Cylinders in arc spaces of smooth varieties
 
 For `Y` smooth of dimension `n` over `k`, a cylinder is `C = π_m^{-1}(B)` with
-`π_m = arcSpace.proj _ m` and `B ⊂ J_m(Y)` constructible. Define `codim C = (m+1)n − dim B`, and
-prove it is independent of `m` (the truncations are `𝔸^n`-bundles, 4.3), that cylinders form a
-Boolean algebra, and that `codim` of a finite union is the minimum.
+`π_m : J_∞(Y) → J_m(Y)` the projection of 4.4 and `B ⊂ J_m(Y)` constructible. Define
+`codim C = (m+1)n − dim B`, and prove it is independent of `m` (the truncations are `𝔸^n`-bundles,
+4.3), that cylinders form a Boolean algebra, and that `codim` of a finite union is the minimum
+(Ein–Lazarsfeld–Mustaţă 2004, §1).
 
 *Needs:* 4.3, 4.4; Mathlib `IsConstructible` (constructible sets), SchemeAndStackFoundations §0.7.
 
 ### 7.2 Contact loci of divisors with simple normal crossings
 
 For an ideal sheaf `𝔞` on `Y` and `ν ≥ 0`, `Cont^{≥ν}(𝔞)` is the cylinder of arcs `γ` with
-`ord_γ(𝔞) ≥ ν` (`γ^*𝔞 ⊆ (u^ν)`), and `Cont^ν(𝔞) = Cont^{≥ν} ∖ Cont^{≥ν+1}`. For a simple normal
-crossings divisor `E = ∑ᵢ Eᵢ` (SchemeAndStackFoundations §4.17) and `ν ∈ ℕ^I`, the locus
-`Cont^ν(E) = ⋂ᵢ Cont^{νᵢ}(Eᵢ)` is empty unless `⋂_{νᵢ>0} Eᵢ ≠ ∅`, and otherwise is an irreducible
-cylinder of codimension `∑ᵢ νᵢ` (`codim_contactLocus_snc`), computed in local coordinates where
-the `Eᵢ` are coordinate hyperplanes.
+`ord_γ(𝔞) ≥ ν` (`γ^*𝔞 ⊆ (u^ν)`), and `Cont^ν(𝔞) = Cont^{≥ν} ∖ Cont^{≥ν+1}`. Let `E = ∑ᵢ Eᵢ` be a
+simple normal crossings divisor (SchemeAndStackFoundations §4.17), `ν ∈ ℕ^I`, `J = {i : νᵢ > 0}`,
+`E_J = ⋂_{i ∈ J} Eᵢ` (with `E_∅ = Y`) and `E_J° = E_J ∖ ⋃_{i ∉ J} Eᵢ`. Prove that the locus
+`Cont^ν(E) = ⋂ᵢ Cont^{νᵢ}(Eᵢ)` is empty if `E_J = ∅`, and otherwise is a cylinder of codimension
+`∑ᵢ νᵢ` that the projection to `Y` maps onto `E_J°`, Zariski-locally trivially with irreducible
+fibres, computed in local coordinates where the `Eᵢ` are coordinate hyperplanes
+(Ein–Lazarsfeld–Mustaţă 2004, §2, before Theorem 2.1). Its irreducible components lie over the
+connected components of the smooth `E_J`, so it is irreducible exactly when `E_J` is connected; the
+source arranges this by further blowing up (Ein–Lazarsfeld–Mustaţă 2004, Introduction, before
+Theorem A).
 
 *Needs:* 7.1; SchemeAndStackFoundations §4.17 (SNC divisors).
 
@@ -760,56 +809,75 @@ the `Eᵢ` are coordinate hyperplanes.
 
 - `Y = 𝔸²`, `E = {x = 0} + {y = 0}`, `ν = (1, 2)`: arcs with `x⁽⁰⁾ = 0 ≠ x⁽¹⁾`,
   `y⁽⁰⁾ = y⁽¹⁾ = 0 ≠ y⁽²⁾`, of codimension `3`.
+- Non-example (irreducibility needs `E_J` connected): on `Y = 𝔸²`, `E₁ = {y = 0}` and
+  `E₂ = {y = x² − 1}` meet transversally at `(±1, 0)`; `Cont^{(1,1)}(E)` lies over these two points
+  and is the disjoint union of two cylinders of codimension `2`.
 
 ### 7.3 The Denef–Loeser fibre lemma
 
 For a proper birational morphism `g : Y → X` of `n`-dimensional varieties with `Y` smooth, let
-`Jac_g = Fitt_0(Ω_{Y/X})`. For `e ≥ 0` and `m ≥ 2e`, prove that on `Cont^e(Jac_g)` the map
-`J_∞(g)` is injective on `K`-points (fields `K`) not contained in the exceptional locus, an arc of
-`X` in its image is determined by its `m`-jet up to arcs in the image, and
-`π_m(Cont^e(Jac_g)) → π_m(J_∞(g)(Cont^e(Jac_g)))` is a piecewise trivial fibration with fibre `𝔸^e`
-(`denefLoeser_fibre`). The proof is by the triangular form of jets (2.2) applied to `g` written in
-local coordinates, as a statement about the cokernel of the Jacobian matrix over `K⟦u⟧`.
+`Jac_g = Fitt_0(Ω_{Y/X})` and let `Jac_X = Fitt_n(Ω_X)` be the Jacobian ideal of `X`, whose zero
+locus is `X_sing`. For `e, e′ ≥ 0` let `C_{e,e′} = Cont^e(Jac_g) ∩ J_∞(g)^{-1}(Cont^{e′}(Jac_X))`, the
+arcs of `Y` of order `e` along `Jac_g` whose images have order `e′` along `Jac_X`. For
+`m ≥ max(2e, e + e′)`, prove that `π_m(C_{e,e′})` is a union of fibres of `J_m(g)`, and that
+`π_m(C_{e,e′}) → J_m(g)(π_m(C_{e,e′}))` is a piecewise trivial fibration with fibre `𝔸^e`
+(Ein–Mustaţă 2009, Theorem 6.2; the original form, with another measure of the contact with
+`X_sing` and the bound `m ≥ e + c·e′` for a constant `c`, is Denef–Loeser, Lemma 3.4). On `K`-points, `K` a field, `J_∞(g)` is injective on the arcs not contained in
+`V(Jac_g)` whose images are not contained in `X_sing` (Ein–Mustaţă 2009, Lemma 6.1). The proof is
+by the triangular form of jets (2.2) applied to `g` written in local coordinates, as a statement
+about the cokernel of the Jacobian matrix over `K⟦u⟧`.
 
-*Needs:* 2.2, 4.4, 7.1; Tau Ceti `TauCeti.fittingIdeal` (`RingTheory/FittingIdeal/Basic.lean`,
-`RingTheory/FittingIdeal/KaehlerDifferential.lean`); Mathlib `PowerSeries`.
+*Needs:* 2.2, 4.4, 7.1; Tau Ceti `TauCeti.fittingIdeal` (`RingTheory/FittingIdeal/Basic.lean`);
+Mathlib `PowerSeries`.
 
 **Checks.**
 
-- The blowup `g : Bl₀ 𝔸² → 𝔸²` has `Jac_g = 𝒪(−E)`; for arcs meeting `E` with order `1`, the fibre
-  dimension is `1`.
+- The blowup `g : Bl₀ 𝔸² → 𝔸²` has `Jac_g = 𝒪(−E)` and `e′ = 0` (`𝔸²` is smooth); for arcs meeting
+  `E` with order `1`, the fibre dimension is `1`.
+- Non-example (the condition on `e′` is needed): for the normalization `g : 𝔸¹ → X`,
+  `t ↦ (t² − 1, t(t² − 1))`, of the nodal cubic `y² = x²(x + 1)`, `g` is unramified, so
+  `Jac_g = 𝒪` and `e = 0` for every arc, and the constant `m`-jets at `t = 1` and `t = −1` both map
+  to the constant jet at the node: a fibre of two points, not `𝔸⁰`. An arc of `𝔸¹` with either of
+  these `m`-jets maps to an arc of order `e′ ≥ m + 1` along `Jac_X`, which is `(x, y)` near the node,
+  so `m ≥ e + e′` fails.
 
 ### 7.4 Discrepancies, canonical and rational singularities
 
 For a normal variety `X` whose canonical sheaf `ω_X` is invertible (normal Gorenstein; in
-particular normal local complete intersections), and a resolution `g : Y → X` (Y smooth, `g`
-proper birational, from ResolutionOfSingularitiesCharacteristicZero §5.2), define the relative
-canonical divisor `K_{Y/X}`, the unique divisor supported on the exceptional locus with
+particular normal local complete intersections, `ω_X` being invertible for a local complete
+intersection by SchemeAndStackFoundations §2.19, `upperShriek_lci`), the canonical divisor `K_X` is
+Cartier, and the discrepancy `a(E; X)` of a prime divisor `E` over `X` is
+MultiplierIdealsOfPairsAndPointSeparation §9.10a's `a(E; X, 0)`, which does not depend on the model
+on which `E` appears. For a resolution `g : Y → X` (`Y` smooth, `g` proper birational, from
+ResolutionOfSingularitiesCharacteristicZero §5.2), the relative canonical divisor
+`K_{Y/X} = ∑_E a(E; X) E` is the unique divisor supported on the exceptional locus with
 `ω_Y ≅ g^*ω_X ⊗ 𝒪_Y(K_{Y/X})` extending the identity off the exceptional locus. Define:
 
-- `a(E; X)`, the coefficient of a prime divisor `E` over `X` in `K_{Y/X}`, independent of `Y`;
 - `X` has **canonical singularities** if `K_{Y/X} ≥ 0` for one resolution, equivalently every
-  resolution (`canonical_iff_forall`);
-- the **minimal log discrepancy** `mld(W; X) = inf {a(E; X) + 1 : c_X(E) ⊆ W}` for closed `W ⊂ X`;
+  resolution;
+- the **minimal log discrepancy** `mld(W; X) = inf {a(E; X) + 1 : c_X(E) ⊆ W}` for closed `W ⊂ X`
+  (Ein–Mustaţă 2009, §7, there for pairs);
 - `X` has **rational singularities** if `X` is normal and `R^i g_* 𝒪_Y = 0` for `i > 0` for one
-  resolution, equivalently every resolution (`rational_iff_forall`, through a common resolution
-  and the vanishing `R^i h_*𝒪 = 0` for proper birational `h` between smooth varieties).
+  resolution, equivalently every resolution (through a common resolution and the vanishing
+  `R^i h_*𝒪 = 0` for proper birational `h` between smooth varieties).
 
 Prove, for `X` normal local complete intersection and a log resolution `g` on which `Jac_X 𝒪_Y`
-is invertible: `Jac_g = Jac_X 𝒪_Y · 𝒪_Y(−K_{Y/X})` (`jacobian_eq_relativeCanonical`), from the
-identification of the image of `Ω^n_X → ω_X` with `Jac_X ω_X` for complete intersections.
+is invertible: `Jac_g = Jac_X 𝒪_Y · 𝒪_Y(−K_{Y/X})`, from the identification of the image of
+`Ω^n_X → ω_X` with `Jac_X ω_X` for local complete intersections (Ein–Mustaţă 2009, Corollary 9.3 and
+Remark 9.6).
 
 Prove **Grauert–Riemenschneider vanishing**: `R^i g_* ω_Y = 0` for `i > 0` and `g` a projective
 resolution, by compactifying and applying AlgebraicModuliForArithmeticGeometry §9.10
 `algebraicAdjointVanishing` to a relatively ample divisor, with Serre vanishing and the Leray
 spectral sequence. Prove **Elkik's theorem** in the form: a normal Gorenstein variety has rational
-singularities iff it has canonical singularities (`rational_iff_canonical_of_gorenstein`). For
+singularities iff it has canonical singularities (Kollár–Mori, Corollary 5.24). For
 `⇒`, rational singularities give `g_*ω_Y = ω_X` by duality, so `K_{Y/X} ≥ 0`; for `⇐`,
 `K_{Y/X} ≥ 0` gives `g_*ω_Y = ω_X`, Grauert–Riemenschneider gives `Rg_*ω_Y = ω_X`, and Grothendieck
 duality on the Cohen–Macaulay `X` gives `Rg_*𝒪_Y = 𝒪_X`. Under Grauert–Riemenschneider vanishing,
 this definition agrees with the one stated in CrystallineCohomologyPartII §5.9.
 
-*Needs:* ResolutionOfSingularitiesCharacteristicZero §5.1–5.2 (principalization and embedded
+*Needs:* MultiplierIdealsOfPairsAndPointSeparation §9.10a (discrepancies);
+ResolutionOfSingularitiesCharacteristicZero §5.1–5.2 (principalization and embedded
 resolution); SchemeAndStackFoundations §2.6 (coherent cohomology, higher direct images), §2.19
 (`upperShriek_lci`), §2.20 (relative dualising sheaves, Serre and Grothendieck duality), §4.11
 (modifications), §4.17 (SNC divisors), §0.17–0.18; AlgebraicModuliForArithmeticGeometry §9.10
@@ -825,21 +893,24 @@ resolution); SchemeAndStackFoundations §2.6 (coherent cohomology, higher direct
 
 ### 7.5 Mustaţă's theorem
 
-Prove the jet formula for minimal log discrepancies of local complete intersections
-(Ein–Mustaţă 2004): for `X` a normal local complete intersection variety of dimension `n` and
-`W ⊊ X` closed, `mld(W; X) = inf_m ((m+1)n − dim π_{m,0}^{-1}(W))` (`mld_eq_inf_jet_codim`). The
+Prove the jet formula for minimal log discrepancies of local complete intersections: for `X` a
+normal local complete intersection variety of dimension `n` and `W ⊊ X` closed,
+`mld(W; X) = inf_m ((m+1)n − dim π_{m,0}^{-1}(W))` (Ein–Mustaţă 2004, Corollary 3.2, which reduces it
+to a smooth ambient variety, with the smooth case in Ein–Mustaţă 2009, Theorem 7.4; Ein–Mustaţă
+2009, Theorem 7.9, gives it on `X` directly; both are stated for uncountable `k`, and both sides of
+the formula are unchanged by an extension of the algebraically closed base field). The
 proof applies 7.2 and 7.3 to a log resolution on which `Jac_X` and the ideal of `W` become
 invertible, 7.4's Jacobian identity to convert the fibre dimension `ord(Jac_g)` into the
 discrepancy plus the order of `Jac_X`, and the lci dimension bound of 6.3 for the fibres of
 `π_{m',m}` to compare `π_{m,0}^{-1}(W)` with the images of arcs. Then prove:
 
-**Mustaţă's theorem** (`jetScheme_irreducible_iff_canonical`). For a local complete intersection
-variety `X` over `k`, `J_m(X)` is irreducible for every `m ≥ 1` if and only if `X` is normal with
-canonical singularities. With 7.4, equivalently, iff `X` has rational singularities
-(`jetScheme_irreducible_iff_rational`).
+**Mustaţă's theorem.** For a local complete intersection variety `X` over `k`, `J_m(X)` is
+irreducible for every `m ≥ 1` if and only if `X` is normal with canonical singularities (Mustaţă
+2001, Theorem 3.3; Ein–Mustaţă 2004, Theorem 1.3 with Remark 3.3). With 7.4, equivalently, iff `X`
+has rational singularities (Mustaţă 2001, Theorem 0.1).
 
 The route: by 6.3, irreducibility for all `m` is `dim π_{m,0}^{-1}(X_sing) < (m+1)n` for all `m`,
-and forces normality. By `mld_eq_inf_jet_codim` this is `mld(X_sing; X) > 0`, that is
+and forces normality. By the jet formula this is `mld(X_sing; X) > 0`, that is
 `mld(X_sing; X) ≥ 1`, discrepancies of a Gorenstein variety being integers. A divisor over `X` with
 centre meeting `X_sm` has `a(E; X) ≥ 0` (it is exceptional over a smooth variety or a divisor of
 `X`), and since `X` is normal no divisor of `X` lies in `X_sing`; so `mld(X_sing; X) ≥ 1` says
@@ -851,29 +922,21 @@ centre meeting `X_sm` has `a(E; X) ≥ 0` (it is exceptional over a smooth varie
 
 - The `A_1` surface singularity: `J_m` irreducible for every `m`.
 - The cone over a smooth plane cubic: `J_2` reducible (6.3 Check), consistent with `a(E; X) = −1`.
-- The node `xy = 0` (not normal): `J_1` reducible (6.2 Check).
+- The nodal cubic `y² = x²(x + 1)` (not normal): the fibre of `J_1` over the node is the Zariski
+  tangent space `𝔸²`, of dimension `2 = (1 + 1) · 1`, so `J_1` is reducible (6.3).
 
 ## Worked examples
 
 - **Smooth conic.** `X = V(x² + y² − 1) ⊂ 𝔸²` over a field of characteristic `≠ 2`: `J_m(X)` is
   smooth of dimension `m + 1`, `J_{m+1} → J_m` is trivialized over `y ≠ 0` by `x⁽ᵐ⁺¹⁾` and over
-  `x ≠ 0` by `y⁽ᵐ⁺¹⁾`, and the jets of `x² + y² − 1` form a regular sequence.
+  `x ≠ 0` by `y⁽ᵐ⁺¹⁾`, and the jets of `x² + y² − 1` form a regular sequence in the local ring at
+  every point of `J_m(X)` (6.1, 6.2).
 - **Group of units.** `J_m 𝔾_m(T) = (T[u]/(u^{m+1}))^×`; over `ℚ`, `J_m 𝔾_m ≅ 𝔾_m × 𝔾_a^m` by the
   truncated logarithm; over `𝔽₂` the kernel of `J_2 𝔾_m → 𝔾_m` is not a vector group (5.2).
 - **Cusp.** `y² = x³`: `J_1` has a `2`-dimensional fibre over the origin, so `J_1` is reducible
   (6.3), and the cusp, not being normal, is not canonical; `J_5` has dimension `≥ 7`, so the jets of
-  `y² − x³` of order `≤ 5` are not a regular sequence (6.2).
-
-## Downstream consumers
-
-- **CohomologyOfGroupSchemesAndCurrentAlgebras** (open PR 3783), Layer 5, works with Tau Ceti's
-  affine jet groups `jetHopfAlgebra k O(G) N` in characteristic zero; 5.1 identifies them with
-  `J_{N−1} G` for affine `G`, and 5.1–5.2 give the semidirect structure and the unipotence of the
-  truncation kernels over every base, of which its 5.1 states the affine characteristic-zero case.
-- **ReductiveGroupsPartII** RG2.3.7 uses, in equal characteristic, the jet schemes of constant
-  models: for `𝒳 = X ×_κ κ⟦π⟧`, its `i`-th Greenberg realization is `J_{i−1}(X/κ)`.
-- The **ElementaryGenerationOverLocalRings** roadmap (open PR 3795), Layer E4, works with the
-  points `SL_n(k[u]/(u^N)) = (J_{N−1} SL_n)(k)` as matrix groups and cites Layer 5 for the boundary.
+  `y² − x³` of order `≤ 5` are not a regular sequence in the local ring at some point of `J_5(X)`
+  (6.2).
 
 ## Scope and ownership
 
@@ -882,41 +945,52 @@ arbitrary algebras over arbitrary rings; the jet schemes and arc spaces of arbit
 arbitrary bases; their functoriality, base change, smoothness, fibres and local triviality; jets
 of group schemes over arbitrary bases (group structure, truncation kernels, constant-jet
 splitting); the regular-sequence, complete-intersection and Koszul criteria for jet rings;
-cylinders and contact loci in arc spaces of smooth varieties; the Denef–Loeser fibre lemma; the
-Gorenstein-case discrepancy vocabulary (canonical singularities, minimal log discrepancies,
-rational singularities), Grauert–Riemenschneider vanishing and Elkik's theorem as needed for
-Mustaţă's theorem; and Mustaţă's theorem.
+cylinders and contact loci in arc spaces of smooth varieties; the Denef–Loeser fibre lemma;
+canonical singularities and minimal log discrepancies of normal Gorenstein varieties, rational
+singularities, Grauert–Riemenschneider vanishing and Elkik's theorem as needed for Mustaţă's
+theorem; and Mustaţă's theorem.
 
 Not owned here:
 
 - Weil restriction of affine schemes along finite projective algebras (Tau Ceti code and
   ReductiveGroupsPartII RG2.0a); Weil restriction of non-affine schemes along general finite
   locally free maps beyond the jet case.
-- Greenberg realizations of non-constant models over local fields, Witt-vector jets and
-  perfections (ReductiveGroupsPartII RG2.3.7).
+- Finite-level jet and Greenberg realizations of affine models over local fields, Witt-vector jets
+  and perfections (ReductiveGroupsPartII RG2.3.7, *finite-level-jet-realizations*, which derives its
+  equal-characteristic jets from RG2.0a directly). For a constant model `X ×_κ κ⟦π⟧`, its `i`-th
+  equal-characteristic realization represents on perfect `κ`-algebras the same functor as
+  `J_{i−1}(X/κ)` of 4.1.
 - Lie algebras of jet groups as Lie algebras, current algebras, Levi decompositions and the
-  cohomology of jet and arc groups (CohomologyOfGroupSchemesAndCurrentAlgebras, open PR 3783).
-- Discrepancies of non-Gorenstein varieties and of pairs, log canonical and klt singularities,
-  multiplier ideals, inversion of adjunction, motivic integration with values in a Grothendieck
-  ring of varieties, and Greenberg's and Denef–Loeser's rationality theorems: these lie outside
-  this roadmap.
+  cohomology of jet and arc groups (CohomologyOfGroupSchemesAndCurrentAlgebras, Layer 5). Its 5.1
+  states the semidirect decomposition `J_N G = G ⋉ (K₁/K_N)` and the unipotence of `K₁/K_N` for
+  affine `G` over a field of characteristic zero; 5.1–5.2 here prove these for all group schemes
+  over every base.
+- Elementary generation of the groups of points `SL_n(k[u]/(u^N)) = (J_{N−1} SL_n)(k)` as matrix
+  groups (ElementaryGenerationOverLocalRings, Layer 4).
+- Discrepancies of divisors over a normal variety, of pairs, klt and lc pairs, and multiplier ideals
+  of pairs (MultiplierIdealsOfPairsAndPointSeparation §§9.10a–9.10b); 7.4 builds its Gorenstein
+  vocabulary on §9.10a.
+- Inversion of adjunction, motivic integration with values in a Grothendieck ring of varieties, and
+  Greenberg's and Denef–Loeser's rationality theorems: these lie outside this roadmap.
 - Resolution of singularities (ResolutionOfSingularitiesCharacteristicZero), duality and coherent
   cohomology (SchemeAndStackFoundations), Kawamata–Viehweg vanishing
   (AlgebraicModuliForArithmeticGeometry §9.10), Cohen–Macaulay and complete intersection local
-  rings (SchemeAndStackFoundations §0.17; Mathlib).
+  rings (SchemeAndStackFoundations §0.17).
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
-- `AdjoinRoot`, `AdjoinRoot.powerBasis'`, `PowerSeries`, `MvPolynomial`, `MvPolynomial.pderiv`,
+- `AdjoinRoot`, `AdjoinRoot.powerBasis'`, `AdjoinRoot.modByMonicHom`,
+  `Polynomial.Monic.finite_adjoinRoot`, `Polynomial.Monic.free_adjoinRoot`, `Polynomial.lcoeff`,
+  `PowerSeries`, `PowerSeries.trunc`, `MvPolynomial`, `MvPolynomial.pderiv`,
   `Polynomial.hasseDeriv`, `Derivation`, `KaehlerDifferential` (`Ω[A⁄R]`, `KaehlerDifferential.D`),
-  `SymmetricAlgebra`, `GradedAlgebra`.
+  `SymmetricAlgebra`, `GradedAlgebra`, `DirectLimit`.
 - `Algebra.FormallySmooth`, `Algebra.Smooth`, `Algebra.FormallyEtale`, `Algebra.Etale`,
   `Algebra.FormallyUnramified`, `Algebra.SubmersivePresentation`,
   `Algebra.IsStandardSmoothOfRelativeDimension`, `Algebra.FinitePresentation`, `Algebra.IsPushout`.
-- `RingTheory.Sequence.IsWeaklyRegular`, `RingTheory.Sequence.IsRegular`, `IsRegularLocalRing`,
-  `ringKrullDim`, `IsLocalRing`.
+- `RingTheory.Sequence.IsWeaklyRegular`, `RingTheory.Sequence.IsRegular`, `Ideal.ofList`,
+  `Localization.AtPrime`, `IsRegularLocalRing`, `ringKrullDim`, `IsLocalRing`.
 - `AlgebraicGeometry.Scheme`, `AlgebraicGeometry.Scheme.LocalRepresentability.isRepresentable`,
   `AlgebraicGeometry.IsAffineHom`, `AlgebraicGeometry.IsOpenImmersion`,
   `AlgebraicGeometry.IsClosedImmersion`, `AlgebraicGeometry.Smooth`,
@@ -925,45 +999,50 @@ Not owned here:
   `Scheme.Hom.fiber`, `AlgebraicGeometry/AffineTransitionLimit`.
 - `CategoryTheory.GrpObj`, `CategoryTheory.Functor.mapGrp`, `IrreducibleSpace`,
   `irreducibleComponents`.
-- Mathlib PR 46236 (open): `IsCompleteIntersectionLocalRing` and
-  `IsCompleteIntersectionLocalRing.isGorensteinLocalRing`; 6.3 and 7.4 follow its definitions.
 
 ### From Tau Ceti
 
-- `RingTheory/WeilRestriction/Basic.lean` (Tau Ceti `main`, arbitrary target algebra):
-  `TauCeti.Algebra.WeilRestriction`, `homEquiv`, `tensorHomEquiv`, `baseChangeAlgEquiv`, `hom_ext`,
-  `map`, `map_surjective`, `instFiniteType`, `instFinitePresentation`;
-  `RingTheory/WeilRestriction/TensorProduct.lean`: `WeilRestriction.tensorAlgEquiv`.
+- `RingTheory/WeilRestriction/Basic.lean`: `TauCeti.Algebra.WeilRestriction` (the Weil restriction
+  of a finitely presented algebra along a finite projective algebra), `homEquiv`, `tensorHomEquiv`,
+  `universalCoefficient`, `baseChangeAlgEquiv`, `hom_ext`, `map`, `map_surjective`,
+  `instFinitePresentation`.
 - `RingTheory/WeilRestriction/Smooth.lean`: `WeilRestriction.instFormallySmooth`,
-  `WeilRestriction.instSmooth`; `RingTheory/WeilRestriction/Etale.lean`: `instFormallyEtale`,
-  `instEtale`, `instFormallyUnramified`.
-- `AlgebraicGeometry/FunctorOfPoints/Moduli/WeilRestriction.lean`:
-  `TauCeti.FunctorOfPoints.weilRestrictionCorepresentableIso`,
-  `weilRestrictionDualNumberAffineLineIso`.
-- `RingTheory/AdjoinRoot/Basic.lean`: `AdjoinRoot.tensorXPowAlgEquiv`, `AdjoinRoot.free_X_pow`,
-  `AdjoinRoot.finite_X_pow`;
-  `RingTheory/PowerSeries/Jet.lean`: `PowerSeries.jet`, `PowerSeries.eq_of_forall_jet_eq`,
-  `PowerSeries.exists_forall_jet_eq`.
-- `Algebra/AlgebraicGroup/LoopGroup/Jet.lean` (Tau Ceti `main`): `TauCeti.HopfAlgebra.jetHopfAlgebra`,
-  `jetPointsMulEquiv`, `jetTruncation`, `jetProjection`, `positiveLoopHopfAlgebra`,
-  `positiveLoopPointsMulEquiv`, `positiveLoopEvalZero`, `constantPositiveLoop`.
+  `WeilRestriction.instSmooth`.
+- `RingTheory/AdjoinRoot/Basic.lean`: `AdjoinRoot.algebraTensorAlgEquiv`.
 - `Algebra/HopfAlgebra/WeilRestriction.lean`: `WeilRestriction.instHopfAlgebra`,
   `WeilRestriction.pointsMulEquiv`.
 - `Algebra/AlgebraicGroup/CongruenceSubgroup/Quotient.lean`: `TauCeti.HopfAlgebra.congruenceQuotientEquiv`;
   `Algebra/AlgebraicGroup/AdditiveGroup/Basic.lean`: `TauCeti.AdditiveGroup.pointsMulEquiv`.
+- `AlgebraicGeometry/RelativeSpec/SymmetricAlgebra/Basic.lean`:
+  `TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraHomEquiv`;
+  `AlgebraicGeometry/RelativeSpec/SymmetricAlgebra/Group.lean`:
+  `TauCeti.AlgebraicGeometry.addGrpObjRelativeSpecSymmetricAlgebra`;
+  `AlgebraicGeometry/Modules/Differentials/Basic.lean`: `AlgebraicGeometry.Scheme.relativeDifferentials`.
 - `Algebra/MvPolynomial/HasseDeriv/Basic.lean`: `MvPolynomial.hasseDeriv`;
   `RingTheory/MvPolynomial/HasseDeriv/Taylor.lean`: `MvPolynomial.eval_add_eq_finsum_hasseDeriv`.
 - `RingTheory/KoszulComplex/Basic.lean`: `TauCeti.koszulComplex`,
   `koszulComplex.homologyZeroEquivSpan`; `RingTheory/KoszulComplex/Regular.lean`:
   `TauCeti.koszulComplex.exactAt_of_isWeaklyRegular`.
+- `RingTheory/FittingIdeal/Basic.lean`: `TauCeti.fittingIdeal`.
 
 ### From ReductiveGroupsPartII
 
 - RG2.0a.1 (*weil-restriction-representing-algebra*, *weil-restriction-base-change*): the
   representing algebra of the Weil restriction of an arbitrary affine scheme along a finite locally
   free map, of which 1.1 is the jet case, implemented by Tau Ceti's `WeilRestriction`.
-- RG2.3.7 (*finite-level-jet-realizations*): consumer of Layer 4 for constant models (Downstream
-  consumers); this roadmap does not build Greenberg realizations of non-constant models.
+
+### From FunctorOfPoints
+
+- §5.2: for a scheme `X` over an affine base `Spec R`, the tangent-bundle functor `T ↦ X(T[ε])` is
+  the functor of points of `Spec_X Sym Ω_{X/R}` (`tangentBundleIso`) (2.1).
+- §7.4: the Weil restriction of a presheaf on the affine site along a finite projective algebra
+  preserves Zariski sheaves and sends open subfunctors to open subfunctors (4.1).
+
+### From MultiplierIdealsOfPairsAndPointSeparation
+
+- §9.10a: the discrepancy `a(E; X, Δ)` of a prime divisor over a normal variety over a field of
+  characteristic zero with `K_X + Δ` `ℚ`-Cartier, its independence of the model, and its computation
+  on a log resolution; 7.4 uses `a(E; X) = a(E; X, 0)` for normal `X` with `K_X` Cartier.
 
 ### From SchemeAndStackFoundations
 
@@ -991,34 +1070,35 @@ Not owned here:
   list in the maximal ideal, regularity is equivalent to vanishing of the first Koszul homology
   (6.2).
 
-### From CohomologyOfGroupSchemesAndCurrentAlgebras (open PR 3783)
-
-- Nothing is taken from it. Its Layer 5 owns the Lie algebras and cohomology of jet groups. Its 5.1
-  also states the semidirect decomposition `J_N G = G ⋉ (K₁/K_N)` and the unipotence of `K₁/K_N`
-  for affine `G` in characteristic zero, from Tau Ceti's jet Hopf algebras; 5.1–5.2 here prove these
-  for all group schemes over every base, and the two agree through the identification of 5.1.
-
 ## References
 
 - P. Vojta, *Jets via Hasse–Schmidt derivations*, in Diophantine Geometry, CRM Series 4, Edizioni
-  della Normale, Pisa (2007), 335–361; arXiv:math/0407113. Definition of `HS^m_{A/R}`, its universal
-  property, localization and étale base change (1.1, 1.3).
+  della Normale, Pisa (2007), 335–361; arXiv:math/0407113, numbered as in its version 3.
+  Definition 1.1, Lemma 1.7 (0.2); Definition 1.3, Proposition 1.6, Corollary 1.8, (1.4), (1.5.1)
+  (1.1, 1.5, 2.1); Lemmas 3.3, 3.4, 4.2, Theorem 3.6, Corollary 5.3 (1.3, 3.2); Lemmas 5.5, 5.7 (1.2);
+  Proposition 5.1 (3.1); Theorems 4.3, 4.5 and Proposition 4.6, jet schemes of an arbitrary morphism
+  of schemes (4.1); Propositions 5.6, 5.8–5.10 and Corollary 5.11 (3.3, 4.2, 4.3).
 - M. Mustaţă, *Jet schemes of locally complete intersection canonical singularities*, with an
-  appendix by D. Eisenbud and E. Frenkel, Invent. Math. 145 (2001), 397–424. Dimension criteria for
-  jet schemes of lci varieties and Theorem 0.1 (6.3, 7.5).
+  appendix by D. Eisenbud and E. Frenkel, Invent. Math. 145 (2001), 397–424; arXiv:math/0008002,
+  numbered as in its version 5. Lemma 1.2 (2.3); Propositions 1.4–1.7, dimension criteria for jet
+  schemes of lci varieties (6.3); Theorems 0.1 and 3.3 (7.5).
 - L. Ein, M. Mustaţă, *Inversion of adjunction for local complete intersection varieties*, Amer. J.
-  Math. 126 (2004), 1355–1365. The arc formula for minimal log discrepancies of lci varieties and
-  the Jacobian identity (7.4, 7.5).
+  Math. 126 (2004), 1355–1365; arXiv:math/0301164, numbered as in its version 2. Corollary 3.2,
+  reducing minimal log discrepancies of lci varieties to a smooth ambient variety; Theorem 1.3 and
+  Remark 3.3 (7.5).
 - L. Ein, M. Mustaţă, *Jet schemes and singularities*, in Algebraic Geometry Seattle 2005, Proc.
-  Sympos. Pure Math. 80.2, AMS (2009), 505–546. Survey: jet schemes over a field, smoothness and
-  fibres of truncation for smooth varieties, contact loci, codimension of cylinders (Layers 3, 4,
-  7).
+  Sympos. Pure Math. 80.2, AMS (2009), 505–546; arXiv:math/0612862, numbered as in its version 2.
+  Survey over an algebraically closed field: Corollary 2.11 (4.3), (3.1) (4.4), Lemma 6.1 and
+  Theorem 6.2 (7.3), §7 with Theorems 7.4 and 7.9 (7.4, 7.5), Corollary 9.3 and Remark 9.6 (7.4).
 - L. Ein, R. Lazarsfeld, M. Mustaţă, *Contact loci in arc spaces*, Compos. Math. 140 (2004),
-  1229–1244. Codimension of contact loci of SNC divisors (7.2).
+  1229–1244; arXiv:math/0303268, numbered as in its version 4. §1, cylinders (7.1); Introduction
+  and §2, contact loci of SNC divisors (7.2).
 - J. Denef, F. Loeser, *Germs of arcs on singular algebraic varieties and motivic integration*,
-  Invent. Math. 135 (1999), 201–232. Lemma 3.4, the fibre lemma (7.3).
+  Invent. Math. 135 (1999), 201–232; arXiv:math/9803039, numbered as in its version 1. Lemma 3.4,
+  the fibre lemma (7.3).
 - S. Ishii, *Jet schemes, arc spaces and the Nash problem*, C. R. Math. Rep. Acad. Sci. Canada 29
-  (2007), 1–21. Jet schemes over an arbitrary base and their functor of points (Layer 4).
+  (2007), 1–21; arXiv:0704.3327. Jet schemes and arc spaces of schemes of finite type over an
+  algebraically closed field, Theorem 2.2 (Layer 4).
 - J. Kollár, S. Mori, *Birational Geometry of Algebraic Varieties*, Cambridge Tracts in Math. 134
   (1998), §2.3, §5.1 (Theorem 5.10, Corollary 5.24): discrepancies, rational singularities, and
   rational iff canonical for Gorenstein varieties (7.4).
