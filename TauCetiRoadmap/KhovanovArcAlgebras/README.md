@@ -1121,7 +1121,7 @@ and gl(2) foam categories on vertex-free webs (Layer 7).
 - StratifiedAlgebras: quasi-hereditary algebras, standard modules and their
   homological theory. GrothendieckEulerForms: linear resolutions, the diagonal criterion and
   graded Cartan matrices.
-- Gl2LinkHomologyFunctoriality: sign-fixed functoriality of tangle complexes under
+- GlNLinkHomologyFunctoriality: sign-fixed functoriality of tangle complexes under
   tangle cobordisms, for the gl(2) tangle complexes over foams (its Layers 5–6); the tangle
   invariant of Layer 5 here is not made functorial under tangle cobordisms.
 - AnnularKhovanovHomology: the link homology of `S¹ × S²` and `#^r(S¹ × S²)`, and
