@@ -23,18 +23,24 @@ Not statable at the pins, with the carrier each lacks:
 - the `sl₂` action and the Schur–Weyl and affine Temperley–Lieb comparisons (Layer 4): the
   annular complex, and the identification of its chain modules with tensor products of `V`, `V*`
   and `W` (§4.1);
+- the derived horizontal traces and derived relative tensor products, their independence of the
+  model, Fubini for disjoint cuts and the arc-algebra comparison (§5.2): strict dg 2-categories
+  (categories enriched in small `TauCeti.DGCategory`s) and their strict module families, the
+  cyclic and two-sided bar constructions of dg categories, and the Bar-Natan 2-category;
 - the annular Bar-Natan category, the trace class of a tangle complex and the quantum annular
-  invariant (§§5.2–5.3): horizontal traces of linear bicategories (§5.1) and the Bar-Natan
+  invariant (§§5.3–5.4): horizontal traces of linear bicategories (§5.1) and the Bar-Natan
   monoidal 2-categories of Foams;
-- the Auroux–Grigsby–Wehrli comparison (§5.5): the Khovanov–Seidel algebra `A_m` and its
-  complexes of bimodules, Hochschild homology of complexes of bimodules (§5.4), and the annular
+- the Auroux–Grigsby–Wehrli comparison (§5.6): the Khovanov–Seidel algebra `A_m` and its
+  complexes of bimodules, Hochschild homology of complexes of bimodules (§5.5), and the annular
   complex;
 - the homology of links in thickened surfaces, its invariance and its Euler characteristic
-  (Layer 6): diagrams on surfaces and their resolution circles (§6.1);
+  (Layer 6): diagrams on surfaces and their resolution circles (§6.1); the movie theorem for
+  cobordisms in `(F × I) × I` (§6.4): in addition, smooth tangles and surfaces in thickened
+  surfaces and movies of diagrams on surfaces;
 - Morton's theorem for annular braid closures (§2.2): smooth realizations of annular closures
   (§2.1);
 - Rozansky's Hochschild description of the stable limit (§7.3): Khovanov's arc algebras `Hⁿ`
-  and tangle bimodule complexes, and §5.4; the invariance of the stable limit for links in
+  and tangle bimodule complexes, and §5.5; the invariance of the stable limit for links in
   `S¹ × S²` and `#^r(S¹ × S²)` (§§7.3–7.4): the presentation of these links by annular closures of
   balanced tangle diagrams and sphere moves (§7.1).
 -/
