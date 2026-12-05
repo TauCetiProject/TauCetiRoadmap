@@ -71,9 +71,9 @@ themselves wait for the integral form `U_A`.
 - **Datum.** Cartan matrix in QuantumEnvelopingAlgebras' row convention `aᵢⱼ = ⟨αⱼ, hᵢ⟩`.
   - The symmetrizer is normalized, `dᵢ = 1` on short simple roots (QuantumEnvelopingAlgebras
     5.1's `d_norm`).
-  - The lacing number is `m = max dᵢ ∈ {1, 2, 3}` (`TauCeti.DynkinType.lacingNumber`).
-  - `X = P` has basis the `ωᵢ`, and `Y` has basis the `hᵢ`. This is a
-    `TauCeti.CartanDatum`.
+  - The lacing number is `m = max dᵢ ∈ {1, 2, 3}`.
+  - `X = P` has basis the `ωᵢ`, and `Y` has basis the `hᵢ`. This is a Cartan datum in the sense
+    of QuantumEnvelopingAlgebras 0.1.
 - **Form.** `(−,−)` is the `W`-invariant form on `X_ℚ` with `(αᵢ, αⱼ) = dᵢaᵢⱼ`, so short roots
   have `(α, α) = 2` and long roots `2m`.
   - `β^∨ = 2β/(β, β) ∈ X_ℚ`, and `hᵢ ↦ αᵢ^∨` identifies `Y` with `Q^∨ ⊂ X_ℚ`.
@@ -104,8 +104,10 @@ themselves wait for the integral form `U_A`.
   `(uφ)(m) = φ(S(u)m)`.
 - **Pivotal element.** `g = K_(−2ρ)`, where `K_(2ρ) = K_y` for `y = Σ_(β>0) d_β β^∨`.
   - It is group-like, and `S²(u) = g u g⁻¹`.
-  - The pivotal structure is `TauCeti.FiniteHopfModuleCat.pivotalCategory` for this `g`; for
-    `sl₂`, `g = K⁻¹`.
+  - The pivotal structure is that of QuantumGroups 8.5 for this `g`: the double-dual isomorphism
+    `TauCeti.FiniteHopfModuleCat.unitEvalNatIso`, monoidal because `g` is group-like
+    (`TauCeti.FiniteHopfModuleCat.unitEvalNatIso_isMonoidal`), with the rigid structure
+    `TauCeti.FiniteHopfModuleCat.rigidCategory`. For `sl₂`, `g = K⁻¹`.
 - **Braiding.** `c_(M,N) = τ ∘ D ∘ Θ`.
   - `Θ = Σ_(ν ∈ Q⁺) Θ_ν`, with `Θ_ν ∈ U_A^-_(−ν) ⊗ U_A^+_ν`, is applied first.
   - `D` multiplies `M_μ ⊗ N_ν` by `q^((μ, ν))`, and `τ` is the flip.
@@ -201,7 +203,8 @@ QuantumEnvelopingAlgebras 7.1 (stated there for odd nondivisible order; imposed 
 - `Rep_q(g)` is abelian, Hom-finite, `MonoidalLinear k`, rigid, and pivotal for `g`.
 - With `char k = 0`, every `U_k`-linear map is graded.
 
-*Needs:* QuantumEnvelopingAlgebras 3.2, 5.3, 7.1; Tau Ceti `TauCeti.FiniteHopfModuleCat`.
+*Needs:* QuantumEnvelopingAlgebras 3.2, 5.3, 7.1; QuantumGroups 8.5; Tau Ceti
+`TauCeti.FiniteHopfModuleCat`.
 
 ### 1.2 Characters
 
@@ -240,21 +243,25 @@ QuantumEnvelopingAlgebras 7.1 (stated there for odd nondivisible order; imposed 
 - A surjection onto `Δ(λ)` from a module with no weight above `λ` splits (Sawin, Lemma 5).
 - Every `0 → ∇(μ) → E → Δ(λ) → 0` splits.
 - Hence `Ext¹(M, N) = 0` for `M` Weyl-filtered and `N` dual-Weyl-filtered (Sawin, Lemma 6).
-- `(M : Δ(λ)) = dim Hom(M, ∇(λ))`, as stated in Andersen–Stroppel–Tubbenhauer.
-- `M` has a Weyl filtration if and only if `Ext¹(M, ∇(μ)) = 0` for all `μ`.
+- `(M : Δ(λ)) = dim Hom(M, ∇(λ))` (Andersen–Stroppel–Tubbenhauer, Corollary 2.3).
+- `M` has a Weyl filtration if and only if `Ext¹(M, ∇(μ)) = 0` for all `μ` (Donkin's criterion:
+  Andersen–Stroppel–Tubbenhauer, Proposition 2.4, which is Proposition 3.5 of their supplementary
+  notes).
 - The kernel of a surjection between Weyl-filtered modules is Weyl-filtered, and dually the
-  cokernel of an injection between dual-Weyl-filtered modules is dual-Weyl-filtered
-  (Andersen–Stroppel–Tubbenhauer, Proposition 3.5).
-- The last three are not in Sawin. Route: the standard highest-weight argument from the `Ext¹`
-  vanishing, by induction on the weights of `M`; kernel closure also uses
-  `Ext²(M, ∇(μ)) = 0` for Weyl-filtered `M`, proved the same way.
+  cokernel of an injection between dual-Weyl-filtered modules is dual-Weyl-filtered: the long
+  exact `Ext` sequence and Donkin's criterion, as in the proof of Claim 3.10.2 of the
+  supplementary notes.
+- The last three are not in Sawin, and Andersen–Stroppel–Tubbenhauer state them under their
+  Assumption 2.1 (a root of unity `q` has odd order, prime to 3 in type `G₂`). Route: the
+  standard highest-weight argument from the `Ext¹` vanishing, by induction on the weights of `M`;
+  kernel closure also uses `Ext²(M, ∇(μ)) = 0` for Weyl-filtered `M`, proved the same way.
 
 *Needs:* 1.4; Mathlib `CategoryTheory.Abelian.Ext`.
 
 ### Dependencies
 
-Layer 0 for weights; QuantumEnvelopingAlgebras 2.1, 2.3, 3.2, 4.1, 5.3, 7.1; Tau Ceti
-`TauCeti.FiniteHopfModuleCat`; Mathlib `CategoryTheory.Abelian.Ext`.
+Layer 0 for weights; QuantumEnvelopingAlgebras 2.1, 2.3, 3.2, 4.1, 5.3, 7.1; QuantumGroups 8.5; Tau
+Ceti `TauCeti.FiniteHopfModuleCat`; Mathlib `CategoryTheory.Abelian.Ext`.
 
 ## Layer 2: quasi-R-matrix, braiding and twist (any field containing `s`)
 
@@ -288,8 +295,9 @@ Layer 0 for weights; QuantumEnvelopingAlgebras 2.1, 2.3, 3.2, 4.1, 5.3, 7.1; Tau
   evaluate `S(u)` on `v_λ`.
 - `quantumDim Δ(λ) = d_λ(q)`.
 
-*Needs:* 2.2, 1.3, 0.4; Tau Ceti `TauCeti.SphericalCategory`, `TauCeti.pivotalBalancedEquiv`,
-`TauCeti.balancedOfBraidedPivotal`, `TauCeti.RibbonCategory`, `TauCeti.quantumDim`.
+*Needs:* 2.2, 1.3, 0.4; QuantumGroups 8.5 (the traces); Tau Ceti `TauCeti.SphericalCategory`,
+`TauCeti.pivotalBalancedEquiv`, `TauCeti.balancedOfBraidedPivotal`, `TauCeti.RibbonCategory`,
+`TauCeti.quantumDim`.
 
 **Checks.**
 
@@ -297,8 +305,8 @@ Layer 0 for weights; QuantumEnvelopingAlgebras 2.1, 2.3, 3.2, 4.1, 5.3, 7.1; Tau
 
 ### Dependencies
 
-Layer 1; QuantumEnvelopingAlgebras 1.2, 1.4, 3.1, 5.3; Tau Ceti's pivotal, spherical and balanced
-categories (supplier contracts).
+Layer 1; QuantumEnvelopingAlgebras 1.2, 1.4, 3.1, 5.3; QuantumGroups 8.5; Tau Ceti's pivotal,
+spherical and balanced categories (supplier contracts).
 
 ## Layer 3: generic `q` (any field, `q` not a root of unity)
 
@@ -427,10 +435,11 @@ products is built from Layer 2's `Θ`.
 
 In the sources, Saito's PBW theorem for non-simply-laced types (5.3) uses Kashiwara's crystal
 lattice `L(∞)`, and Lusztig 1993 proves the compatibility of the canonical basis with Weyl
-lattices (5.5) geometrically (Part II; the alternative cited there is Lusztig 1991, Lemma 6.4 and
-Theorem 11.7). KacMoody, Part II supplies both in finite type, through Kashiwara's global bases
-together with the unitriangularity of the bar involution on PBW bases (its 6.3): this layer
-consumes its contracts (P), (G1), (G2) and (W), listed under Exact supplier contracts.
+lattices (5.5) geometrically (in its Part II, the geometric realization of `f`; the alternative
+cited there is Lusztig 1991, Lemma 6.4 and Theorem 11.7). KacMoody, Part II supplies both in
+finite type, through Kashiwara's global bases together with the unitriangularity of the bar
+involution on PBW bases (its 6.3): this layer consumes its contracts (P), (G1), (G2) and (W),
+listed under Exact supplier contracts.
 
 ### 5.1 The bar involution and `Θ`
 
@@ -610,9 +619,9 @@ uniqueness.)
   multiplicity one.
 - Every tilting module is uniquely a finite sum of `T(λ)`'s.
 - `End T(λ)` is local with residue field `k`.
-- `Tilt_q(g)` is `TauCeti.IsKrullSchmidt`.
+- `Tilt_q(g)` is a Krull–Schmidt category in the sense of ArtinAlgebras §0.2.
 
-*Needs:* 1.5; Tau Ceti `TauCeti.IsKrullSchmidt`.
+*Needs:* 1.5; ArtinAlgebras §0.2.
 
 ### 8.2 Closure
 
@@ -629,14 +638,14 @@ uniqueness.)
 
 ### Dependencies
 
-Layers 1, 2, 4, 6 and 7; Tau Ceti `TauCeti.IsKrullSchmidt`.
+Layers 1, 2, 4, 6 and 7; ArtinAlgebras §0.2.
 
 ## Layer 9: semisimplification and the fusion category
 
 ### 9.1 The general theorem
 
 (Barrett–Westbury; Etingof–Ostrik, §§2.2–2.3; any field `k`.) Let `C` be `k`-linear, Hom-finite,
-`IsKrullSchmidt` and rigid, with a `TauCeti.PivotalCategory` structure. Assume:
+Krull–Schmidt (ArtinAlgebras §0.2) and rigid, with a `TauCeti.PivotalCategory` structure. Assume:
 
 - indecomposables have local endomorphism rings with residue field `k`;
 - `leftTrace` vanishes on nilpotent endomorphisms;
@@ -651,8 +660,8 @@ Then:
 - its simple classes are the indecomposables of nonzero dimension;
 - braided, spherical and ribbon structures descend.
 
-*Needs:* TemperleyLieb Layer 7; Tau Ceti `TauCeti.MonoidalIdeal`, `TauCeti.MonoidalQuotient`,
-`TauCeti.PivotalCategory`, `TauCeti.IsKrullSchmidt`.
+*Needs:* TemperleyLieb Layer 7; ArtinAlgebras §0.2; Tau Ceti `TauCeti.MonoidalIdeal`,
+`TauCeti.MonoidalQuotient`, `TauCeti.PivotalCategory`.
 
 ### 9.2 Definition
 
@@ -701,7 +710,7 @@ Layer 4):
 
 ### Dependencies
 
-Layers 2, 3, 7 and 8; TemperleyLieb Layer 7; PivotalSpherical Layers 3 and 4.
+Layers 2, 3, 7 and 8; TemperleyLieb Layer 7; PivotalSpherical Layers 3 and 4; ArtinAlgebras §0.2.
 
 ## Layer 10: rank one and Temperley–Lieb
 
@@ -784,7 +793,9 @@ Layers 0–4 and 7–9; TemperleyLieb Layers 3 and 7.
     hypotheses: PivotalSpherical;
   - morphism ideals, monoidal ideals and monoidal quotients, and the Temperley–Lieb category:
     TemperleyLieb;
-  - the complex rank-one `U_q(sl₂)` and `FiniteHopfModuleCat`: QuantumGroups Layer 8.
+  - the complex rank-one `U_q(sl₂)`, `FiniteHopfModuleCat` and its pivotal structure for a
+    group-like pivot: QuantumGroups Layer 8;
+  - Krull–Schmidt categories: ArtinAlgebras.
 - **Excluded:**
   - modular data: the `S`-matrix, transparency, the Müger and Bruguières criterion, balancing,
     the Kac–Peterson formula, the modularity criterion across all `ℓ`, intermediate-lattice
@@ -810,33 +821,26 @@ Layers 0–4 and 7–9; TemperleyLieb Layers 3 and 7.
 
 ### From Tau Ceti
 
-Some of these are newer than this repository's Tau Ceti pin, against which `Suggested.lean` is
-written. The Krull–Schmidt class is the one ArtinAlgebras §0.2 plans.
-
 - Root systems (`TauCeti/LinearAlgebra/RootSystem/`): `RootPairing.affineWeylGroup`,
   `RootPairing.fundamentalAlcove`, `RootPairing.closedFundamentalAlcove`,
   `RootPairing.existsUnique_mem_affineWeylGroup_preimage_fundamentalAlcove_eq`,
-  `RootPairing.Base.highestRoot`, `RootPairing.Base.dualCoxeterNumber`, `TauCeti.longestElement`,
-  `TauCeti.DynkinType.lacingNumber` (`LinearAlgebra/RootSystem/LacingNumber.lean`),
-  `TauCeti.CartanDatum` (`LinearAlgebra/Matrix/Cartan/Datum/Basic.lean`).
+  `RootPairing.Base.highestRoot`, `RootPairing.Base.dualCoxeterNumber`, `TauCeti.longestElement`.
 - Characters (`TauCeti/Algebra/Lie/HighestWeight/`):
   `TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator`,
   `TauCeti.finrank_eq_prod_coweightPairing_div`,
   `TauCeti.tensorMultiplicity_eq_sum_weylSign_mul_formalCharacter_coeff` (Racah–Speiser).
 - Quantum integers (`TauCeti/QuantumGroups/QuantumInteger/`): `TauCeti.quantumInteger`,
-  `TauCeti.signedLaurentQuantumBinomial`, `TauCeti.quantumOrder`.
+  `TauCeti.quantumOrder`.
 - Hopf modules (`TauCeti/Algebra/Category/FiniteHopfModuleCat/`): `TauCeti.FiniteHopfModuleCat k H`,
-  with `FiniteHopfModuleCat.rigidCategory`, `pivotalCategory`, `leftTrace_eq_smul` and
-  `rightTrace_eq_smul`.
+  with `FiniteHopfModuleCat.rigidCategory`, the double-dual isomorphism
+  `FiniteHopfModuleCat.unitEvalNatIso` and its monoidality for a group-like `g`,
+  `FiniteHopfModuleCat.unitEvalNatIso_isMonoidal`.
 - Pivotal and spherical categories: `TauCeti.PivotalCategory`, `TauCeti.SphericalCategory`,
   `TauCeti.quantumDim`, `leftTrace`, `leftDim`, `rightDim`; `TauCeti.BalancedCategory`,
   `TauCeti.RibbonCategory`, `TauCeti.pivotalBalancedEquiv`, `TauCeti.balancedOfBraidedPivotal`;
   `TauCeti.IsFiniteSemisimpleCategory`, `TauCeti.SimpleClasses`, `TauCeti.fusionCoeff`.
-- Krull–Schmidt categories: `TauCeti.IsKrullSchmidt`
-  (`TauCeti/CategoryTheory/Preadditive/KrullSchmidt/Basic.lean`).
 - Ideals and quotients: `TauCeti.MorphismIdeal`, `TauCeti.MonoidalIdeal`,
-  `TauCeti.MonoidalQuotient`, `TauCeti.toMonoidalQuotient`, and the braided, rigid
-  and pivotal quotient instances (`TauCeti/CategoryTheory/Quotient/`).
+  `TauCeti.MonoidalQuotient`, `TauCeti.toMonoidalQuotient`.
 
 ### From TauCetiRoadmap.QuantumEnvelopingAlgebras
 
@@ -887,7 +891,14 @@ In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
 
 ### From TauCetiRoadmap.QuantumGroups
 
-- Layer 8: the complex `U_q(sl₂)` (8.1) and `FiniteHopfModuleCat` (8.5).
+- Layer 8: the complex `U_q(sl₂)` (8.1) and `FiniteHopfModuleCat` (8.5), with the pivotal
+  structure of a group-like `g` implementing `S²` and its traces, `rightTrace f = tr(g f)` and
+  `leftTrace f = tr(g⁻¹ f)` (8.5), used in the Conventions, 1.1 and 2.3.
+
+### From TauCetiRoadmap.ArtinAlgebras
+
+- §0.2: Krull–Schmidt categories, those in which every object is a finite biproduct of objects
+  with local endomorphism rings, used in 8.1 and 9.1.
 
 ### From TauCetiRoadmap.ReflectionInvariantTheory
 

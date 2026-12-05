@@ -102,7 +102,7 @@ def halfRootLength (β : ι) : ℤ :=
   (P.posRootForm ℤ).rootLength β / (P.posRootForm ℤ).rootLength (highestShortRoot b)
 
 /-- The **lacing number** `m = max dᵢ ∈ {1, 2, 3}`, the half square length of the highest root,
-which is long. It is `TauCeti.DynkinType.lacingNumber` of the Cartan type of `P`. -/
+which is long. -/
 def lacingNumber : ℤ := halfRootLength b b.highestRoot
 
 /-- The **Coxeter number** `h`, normalized by `h − 1 = ⟨ρ, θ_s^∨⟩` (README, Conventions), the
@@ -318,9 +318,9 @@ variable (k : Type w) [Field k] (C : Type u) [Category.{v} C] [Preadditive C] [L
 /-- A **negligible** morphism: `leftTrace (f ≫ g) = 0` for every `g` in the other direction. -/
 def IsNegligible {X Y : C} (f : X ⟶ Y) : Prop := ∀ g : Y ⟶ X, leftTrace (f ≫ g) = 0
 
-/-- The hypotheses of README 9.1 on `C`, beyond the instances: `C` is Krull–Schmidt (every object
-is a finite biproduct of objects with local endomorphism rings; the field is Tau Ceti's
-`TauCeti.IsKrullSchmidt`, which is not at the pin), endomorphism rings of indecomposables are local
+/-- The hypotheses of README 9.1 on `C`, beyond the instances: `C` is Krull–Schmidt in the sense of
+ArtinAlgebras §0.2 (every object is a finite biproduct of objects with local endomorphism rings,
+spelled out in the first field), endomorphism rings of indecomposables are local
 with residue field `k` (every endomorphism is a scalar plus a nilpotent), `leftTrace` vanishes on
 nilpotent endomorphisms, and `leftDim X = 0 ↔ rightDim X = 0` for indecomposable `X`. -/
 structure SemisimplificationHypotheses (k : Type w) [Field k] (C : Type u) [Category.{v} C]
