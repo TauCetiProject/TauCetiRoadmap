@@ -71,4 +71,10 @@ theorem morseEulerCount_torus_sphere :
       morseEulerCount [.birth, .death] = 2 := by
   sorry
 
+/-- The projective plane movie (birth, saddle along a half-twisted band, death) has count
+`1 = χ(ℝP²)`: in the unoriented setting the count also computes the Euler characteristic of
+non-orientable surfaces (README §2.1, Checks). -/
+theorem morseEulerCount_projectivePlane : morseEulerCount [.birth, .saddle, .death] = 1 := by
+  sorry
+
 end TauCetiRoadmap.KnottedSurfaceMovies

@@ -14,26 +14,30 @@ moves.
 Throughout, `M` is a compact oriented 3-manifold, possibly with boundary, tangles in `M` end on a
 fixed finite set `E ⊂ ∂M` with a fixed collar germ, and surfaces in `M × [0, 1]` are compared by
 isotopy fixing a neighbourhood of the whole boundary, so that boundary germs, and hence boundary
-framings, are fixed. The headline theorems are these.
+framings, are fixed. Tangles and surfaces are unoriented by default, and surfaces may be
+non-orientable; every theorem also holds for oriented tangles and oriented surfaces, as the
+restriction of the unoriented statement to coherent data. The headline theorems are these.
 
 - *Morse movies in `M × [0, 1]`.* Every tangle cobordism in `M × [0, 1]` rel boundary is isotopic
   rel boundary to the trace of a *Morse movie*: a finite word in paths of tangles in `M` (isotopies
-  fixing the collar of `∂M`) and the elementary events birth, saddle along a band, and death. Two
-  Morse movies have isotopic traces if and only if they are related by homotopy of paths relative
-  to their endpoints, transport of an event along a path, interchange of events with disjoint
-  supports, and cancellation of a birth or death against a saddle. The number
-  `#births − #saddles + #deaths` is `χ(Σ) − |E|/2`.
+  fixing the collar of `∂M`) and the elementary events birth, saddle along a band, and death (for
+  non-orientable `Σ` some bands are attached incoherently). Two Morse movies have isotopic traces if
+  and only if they are related by homotopy of paths relative to their endpoints, transport of an
+  event along a path, interchange of events with disjoint supports, and cancellation of a birth or
+  death against a saddle. The number `#births − #saddles + #deaths` is `χ(Σ) − |E|/2`.
 - *Diagrams in thickened surfaces.* For a compact oriented surface `F` and endpoints
   `E ⊂ ∂F × (0, 1)`, two diagrams on `F` present tangles isotopic rel boundary in `F × I` if and
   only if they are related by isotopies of `F` fixing a collar of `∂F` and Reidemeister moves in
   discs of the interior of `F`.
 - *The relative movie theorem.* Every tangle cobordism in `(F × I) × [0, 1]` rel boundary is
   presented by a movie of diagrams on `F` rel `E`, and two movies present isotopic cobordisms if and
-  only if they are related by the fifteen Carter–Saito movie moves, each supported in a disc of the
-  interior of `F`, interchanges of distant events, and the planar-isotopy relations, in which a
-  path of diffeomorphisms of `F` fixing the collar counts only up to homotopy relative to its
-  endpoints. Equivalently, broken surface diagrams in `F × [0, 1]` of isotopic generic cobordisms
-  are related by Roseman's moves in balls and isotopies fixing the boundary.
+  only if they are related by the fifteen Carter–Saito movie moves (on unoriented diagrams for
+  unoriented, possibly non-orientable, cobordisms, and with all orientations for oriented ones),
+  each supported in a disc of the interior of `F`, interchanges of distant events, and the
+  planar-isotopy relations, in which a path of diffeomorphisms of `F` fixing the collar counts only
+  up to homotopy relative to its endpoints. Equivalently, broken surface diagrams in `F × [0, 1]` of
+  isotopic generic cobordisms are related by Roseman's moves in balls and isotopies fixing the
+  boundary.
 - *Gluing.* Cobordisms and movies glue along boundary arcs and circles of `F`, compatibly with all
   the relations; for discs this is Bar-Natan's canopolis of tangle cobordisms.
 - *Specializations.* `F` a disc and `E = ∅` recovers the movie theorem for link cobordisms in
@@ -60,27 +64,30 @@ in its movie and Roseman forms, with gluing and the specializations.
 
 1. **Three-manifolds and boundary data.** `M` is a compact oriented smooth 3-manifold, possibly
    with boundary and not necessarily connected, with a fixed collar `c_M : ∂M × [0, 1) → M`
-   (GeometricTopology §1.1). *Boundary data* is a finite set `E ⊂ ∂M` with a sign `±` at each
-   point (outgoing or incoming); `E` may be empty.
-2. **Tangles.** A *tangle in `M` rel `E`* is a compact oriented 1-manifold `T` neatly embedded in
-   `M` (SurfacesInFourManifolds §1.2, in dimension three), with `∂T = E` as signed sets, equal on
+   (GeometricTopology §1.1). *Boundary data* is a finite set `E ⊂ ∂M`, in the oriented setting
+   with a sign `±` at each point (outgoing or incoming); `E` may be empty.
+2. **Tangles.** A *tangle in `M` rel `E`* is a compact 1-manifold `T` neatly embedded in
+   `M` (SurfacesInFourManifolds §1.2, in dimension three), with `∂T = E`, equal on
    the image of `c_M` to the radial product `c_M(E × [0, 1))`. Tangles are compared by *isotopy
    rel boundary*: a `TauCeti.Diffeotopy` of `M` fixing a neighbourhood of `∂M` (equivalently, by
    isotopy extension, a smooth isotopy of tangles fixed on the collar). Components carry finite
-   labels when a consumer needs them; every construction here transports labels.
+   labels when a consumer needs them; every construction here transports labels. An *oriented
+   tangle* is a tangle with an orientation of `T` whose signed boundary is `E`.
 3. **Products.** `W = M × [0, 1]` has the time coordinate `t`, horizontal faces `M × {0}` and
    `M × {1}` and vertical face `∂M × [0, 1]`, and is the cornered triad of CerfTheory §1.3 with
    `∂₀W = M × {0}`, `∂₁W = M × {1}`, `∂_vW = ∂M × [0, 1]`. Its orientation is the product of that
    of `M` with `[0, 1]`, in the order `(M, t)`.
 4. **Tangle cobordisms.** For tangles `T₀`, `T₁` rel `E`, a *tangle cobordism* `Σ : T₀ → T₁` is
-   a compact oriented surface with corners neatly embedded in `W`, with boundary
+   a compact surface with corners, orientable or not, neatly embedded in `W`, with boundary
    `−T₀ × {0} ∪ E × [0, 1] ∪ T₁ × {1}`, equal to `c_M(E × [0, 1)) × [0, 1]` on the collar of the
    vertical face and to the products `T₀ × [0, ε)` and `T₁ × (1 − ε, 1]` near the horizontal
-   faces. The boundary orientation is outward-normal-first, as in KhovanovHomology's Conventions:
-   at a regular slice, `(u, v)` is a positive basis of `T Σ` when `v` is a positive tangent vector
-   of the slice and `dt(u) > 0`. Two tangle cobordisms are *equivalent* when a diffeotopy of `W`
-   fixing a neighbourhood of `∂W` carries one onto the other preserving orientations
-   (SurfacesInFourManifolds §5.1, equivalence rel boundary). Since the germ along `∂W` is fixed,
+   faces. For oriented tangles `T₀`, `T₁`, an *oriented tangle cobordism* is one with an
+   orientation inducing the given ones on the boundary, outward-normal-first, as in
+   KhovanovHomology's Conventions: at a regular slice, `(u, v)` is a positive basis of `T Σ` when
+   `v` is a positive tangent vector of the slice and `dt(u) > 0`. Two tangle cobordisms are
+   *equivalent* when a diffeotopy of `W` fixing a neighbourhood of `∂W` carries one onto the
+   other, preserving orientations in the oriented setting (SurfacesInFourManifolds §5.1,
+   equivalence rel boundary). Since the germ along `∂W` is fixed,
    so are the boundary tangles, their normal framings in `Σ` and the framing of `∂Σ` induced by
    the product structure.
 5. **Thickened surfaces.** `F` is a compact oriented smooth surface (GeometricTopology §1.7),
@@ -93,7 +100,14 @@ in its movie and Roseman forms, with gluing and the specializations.
 6. **Movies and time.** Movies are read in increasing `t`. A *local event* happens in a closed
    disc of the interior of `F` (diagrammatic events) or in a closed ball of the interior of `M`
    (Morse events), and is the identity outside it.
-7. **Names.** A backticked name without a library prefix is declared in `Suggested.lean`, in the
+7. **The two settings.** Every construction and theorem below is stated for unoriented tangles
+   and cobordisms, the cobordisms possibly non-orientable, and holds verbatim for oriented ones,
+   where boundary data carry signs, bands are coherent and the relations carry orientations.
+   The oriented statements are the unoriented ones restricted to oriented data: an equivalence
+   of oriented cobordisms is in particular an unoriented one, and conversely the orientation of
+   `Σ` is transported along every diffeotopy, path, event and two-parameter family the proofs
+   use, so each intermediate movie and each relation applied is oriented.
+8. **Names.** A backticked name without a library prefix is declared in `Suggested.lean`, in the
    namespace `TauCetiRoadmap.KnottedSurfaceMovies`; every other target is described in prose.
 
 ## Layer 1: tangles in 3-manifolds and cobordisms in products
@@ -101,12 +115,13 @@ in its movie and Roseman forms, with gluing and the specializations.
 ### 1.1 Tangles rel boundary and their paths
 
 Construct the carrier of Convention 2: tangles in `M` rel `E`, with parametrizations of their
-components up to orientation-preserving reparametrization, component labels and the induced
-signed boundary. Define the space `𝒯(M, E)` of tangles rel `E` as the quotient of the space of
-neat embeddings with the prescribed collar germ, in the weak Whitney `C^∞` topology
-(GeometricTopology §3.1), by reparametrization. A *path of tangles* is a smooth isotopy of neat
-embeddings, constant on the collar; a *homotopy of paths rel endpoints* is a smooth two-parameter
-family with the same property, constant in the second parameter at the two ends. Prove:
+components up to reparametrization (orientation-preserving reparametrization, and the induced signed
+boundary, for oriented tangles), and component labels. Define the space `𝒯(M, E)` of tangles rel `E`
+as the quotient of the space of neat embeddings with the prescribed collar germ, in the weak Whitney
+`C^∞` topology (GeometricTopology §3.1), by reparametrization. A *path of tangles* is a smooth
+isotopy of neat embeddings, constant on the collar; a *homotopy of paths rel endpoints* is a smooth
+two-parameter family with the same property, constant in the second parameter at the two ends.
+Prove:
 
 - **Isotopy extension.** Every path of tangles is the restriction of a diffeotopy of `M` fixing a
   neighbourhood of `∂M`, and the diffeotopy is unique up to a homotopy of diffeotopies through
@@ -126,18 +141,19 @@ in the three-dimensional case); Tau Ceti `TauCeti.SmoothIsotopy`,
 `TauCeti.SmoothIsotopic.smoothAmbientIsotopic`, `TauCeti.Diffeotopy`; Mathlib `Diffeomorph`.
 
 **Checks.**
-- In `M = D² × I` with `E` two points of `∂D² × {1/2}` and opposite signs, the straight arc
-  joining them and the same arc with a trefoil tied in it are both tangles rel `E` and are not
-  isotopic rel boundary: closing each with an arc in `∂(D² × I)` gives the unknot and the trefoil.
+- In `M = D² × I` with `E` two points of `∂D² × {1/2}` (of opposite signs, when oriented), the
+  straight arc joining them and the same arc with a trefoil tied in it are both tangles rel `E` and
+  are not isotopic rel boundary: closing each with an arc in `∂(D² × I)` gives the unknot and the
+  trefoil.
 
 ### 1.2 The cornered product and tangle cobordisms
 
 Build `W = M × [0, 1]` as a manifold with corners over `M`'s model times `[0, 1]`, with the face
 structure of Convention 3; for `∂M = ∅` it is SurfacesInFourManifolds §1.1's product with an
 interval, and for `∂M ≠ ∅` it is the cornered triad of CerfTheory §1.3 with the product collar of
-the vertical face. Construct the carrier of Convention 4: tangle cobordisms, with their
-orientations, boundary identifications with `T₀`, `E × [0, 1]` and `T₁`, and product germs.
-Prove:
+the vertical face. Construct the carrier of Convention 4: tangle cobordisms, with their orientations
+in the oriented setting, boundary identifications with `T₀`, `E × [0, 1]` and `T₁`, and product
+germs. Prove:
 
 - **Category.** Stacking in the `[0, 1]` factor (rescale to `[0, 1/2]` and `[1/2, 1]` and glue
   along the common slice, CerfTheory §1.3, stacking) is well defined on equivalence classes,
@@ -166,13 +182,14 @@ Prove:
 ### 1.3 Gluing and embeddings
 
 Let `M = M₁ ∪_S M₂` be glued along compact subsurfaces `S₁ ⊂ ∂M₁`, `S₂ ⊂ ∂M₂` by an
-orientation-reversing diffeomorphism `φ : S₁ → S₂` that matches `E₁ ∩ S₁` with `E₂ ∩ S₂`, reversing
-signs, with collars glued by GeometricTopology §1.3, and with `E` the remaining boundary points.
-Construct the gluing of tangles and of tangle cobordisms (along the vertical faces `S_i × [0, 1]`,
-by CerfTheory §1.3, side by side), prove that it is well defined on equivalence classes and
-compatible with stacking (the interchange law), and that it sends traces to traces. Construct, for
-an embedding `ι : M ↪ M'` of a codimension-zero submanifold whose complement carries a tangle
-`T'` rel `E' ⊔ E`, the *insertion functor* `Cob(M, E) → Cob(M', E')` gluing in `T' × [0, 1]`.
+orientation-reversing diffeomorphism `φ : S₁ → S₂` that matches `E₁ ∩ S₁` with `E₂ ∩ S₂` (reversing
+signs, in the oriented setting), with collars glued by GeometricTopology §1.3, and with `E` the
+remaining boundary points. Construct the gluing of tangles and of tangle cobordisms (along the
+vertical faces `S_i × [0, 1]`, by CerfTheory §1.3, side by side), prove that it is well defined on
+equivalence classes and compatible with stacking (the interchange law), and that it sends traces to
+traces. Construct, for an embedding `ι : M ↪ M'` of a codimension-zero submanifold whose complement
+carries a tangle `T'` rel `E' ⊔ E`, the *insertion functor* `Cob(M, E) → Cob(M', E')` gluing in
+`T' × [0, 1]`.
 
 *Needs:* §§1.1–1.2; GeometricTopology §1.3 (gluing along the boundary, face gluing); CerfTheory
 §1.3.
@@ -184,14 +201,16 @@ an embedding `ι : M ↪ M'` of a codimension-zero submanifold whose complement 
 Define the three *Morse events* on a tangle `T` rel `E`, each with its *support*, a closed ball
 `B ⊂ int M` meeting `T` in a standard way:
 
-- a *birth* in a ball `B` disjoint from `T`: add the boundary of a flat disc in `B`, with either
-  orientation;
+- a *birth* in a ball `B` disjoint from `T`: add the boundary of a flat disc in `B` (with either
+  orientation, in the oriented setting);
 - a *death* of a component `C` of `T` bounding an embedded disc `D` with `D ∩ T = C`, supported in
   a ball `B ⊃ D` with `B ∩ T = C`: remove `C`;
 - a *saddle* along a *band* `b : [−1, 1] × [−1, 1] → int M`, an embedding with
-  `b⁻¹(T) = {−1, 1} × [−1, 1]`, attached coherently (the band's orientation induces on
-  `b({±1} × [−1, 1])` the opposite of `T`'s orientation): replace `T` by
-  `(T ∖ b({±1} × [−1, 1])) ∪ b([−1, 1] × {±1})`, with support a ball containing the band.
+  `b⁻¹(T) = {−1, 1} × [−1, 1]`: replace `T` by
+  `(T ∖ b({±1} × [−1, 1])) ∪ b([−1, 1] × {±1})`, with support a ball containing the band. For an
+  oriented tangle the band is *coherent* when the band's orientation induces on
+  `b({±1} × [−1, 1])` the opposite of `T`'s orientation; the oriented setting uses coherent
+  bands only, and the result is then oriented compatibly.
 
 Construct the *event cobordism* of each, as the standard model in `B × [t₀ − ε, t₀ + ε]` (the
 graph of `±(x² + y²)` for births and deaths, and of `x² − y²` over the band for saddles) glued to
@@ -207,9 +226,11 @@ neighbourhoods).
 
 **Checks.**
 - A saddle along a band joining two different components of `T` merges them; along a band with
-  both ends on one component it splits it or, in a non-orientable fashion, would produce a
-  Möbius band; coherence of the attaching orientations excludes the latter, so every Morse event
-  cobordism is orientable.
+  both ends on one component it splits it or leaves it connected, and in the second case the
+  event cobordism contains a Möbius band: the saddle of a half-twisted band on an unknot, followed
+  by a death, is a Möbius band, and preceded by a birth it is `ℝP²`, with Euler count
+  `1 − 1 + 1 = 1 = χ(ℝP²)`. Coherence excludes the second case, so every oriented Morse event
+  cobordism is oriented.
 
 ### 2.2 Morse movies and their realization
 
@@ -228,8 +249,12 @@ Prove: every tangle cobordism `Σ : T₀ → T₁` in `M × [0, 1]` is equivalen
 Morse movie. Route: by CerfTheory §1.3 `t|_Σ` is a function on the cornered triad
 `(Σ; T₀, T₁; E × [0, 1])`, and by CerfTheory §1.1 it is approximated, fixed near `∂Σ`, by an
 excellent function `μ`. The maps `(pr_M ∘ Σ, (1 − s) t|_Σ + s μ)` are neat embeddings for `μ`
-close enough in `C¹`, and form an isotopy rel boundary to a surface on which `t` is excellent (the
-route of SurfacesInFourManifolds §7.1, which treats `M = S³` with empty boundary data). Between
+close enough in `C¹`, and form an isotopy rel boundary to a surface on which `t` is excellent.
+This is SurfacesInFourManifolds §7.1's Morse-position statement, which is dimension-free and holds
+for every compact neat submanifold of `Y × [0, 1]`, orientable or not; for `∂M = ∅` it applies
+with `Y = M` and `k = 1`, and for `∂M ≠ ∅` its route applies unchanged with the perturbation
+fixed on the collar of the vertical face, where `Σ` is the product `c_M(E × [0, 1)) × [0, 1]` and
+`t` has no critical point. Between
 critical values the surface is a trace (§1.2); near each critical point it is an event cobordism
 (§2.1), by the Morse lemma and the elementary handle step of GeometricTopology §1.3.1.
 
@@ -237,8 +262,8 @@ Prove the Euler count: the Morse Euler count of a movie presenting `Σ` is `χ(�
 the triad `(Σ; T₀)` is built from a collar of `T₀` by one handle per critical point; `χ(T₀)` is the
 number `|E|/2` of arc components of `T₀`, since circles contribute `0`.
 
-*Needs:* §§1.2, 2.1–2.2; CerfTheory §§1.1, 1.3; SurfacesInFourManifolds §7.1; GeometricTopology
-§1.3.1.
+*Needs:* §§1.2, 2.1–2.2; CerfTheory §§1.1, 1.3; SurfacesInFourManifolds §7.1 (Morse position);
+GeometricTopology §1.3.1.
 
 **Checks.**
 - *Birth then death* of a circle in `D² × I` with `E = ∅` is a sphere: `1 − 0 + 1 = 2 = χ(S²)`.
@@ -266,22 +291,22 @@ concatenation, generated by:
    disc); and its mirror in time, a saddle splitting off a component `C` bounding a disc meeting
    `T ∪ band` only in `C`, followed by the death of `C`, equals a path.
 
-Prove: two Morse movies have equivalent realizations if and only if they are Morse movie
-equivalent. The "if" direction is §§1.2 and 2.1 (homotopic paths have equivalent traces,
-naturality of events, distant events commute up to isotopy, and the cancellation pairs are
-isotopic rel boundary to traces by the standard cancellation of a `0`- and `1`-handle or a `1`-
-and `2`-handle). For "only if", take an isotopy rel boundary `Σ_s`, `s ∈ [0, 1]`, between the
-realizations, and the path of triad functions `t|_{Σ_s}` on the cornered triad. Perturb it, fixed
-near `s = 0, 1` and near `∂Σ`, to a generic path in the sense of CerfTheory §2.4 (CerfTheory §2.5,
-generic approximation), realizing the perturbation by vertical motion of the surfaces as in §2.3.
-Away from the finitely many exceptional `s`, the movies read off `Σ_s` are related by the path
-relations and transport. At a crossing of two critical values the two events have disjoint
-supports (the surface is embedded at the crossing time), giving distant interchange. At a
-birth–death point of a cancelling pair of indices `0, 1` or `1, 2`, the family normal form of
-CerfTheory §2.2 gives the cancellation relation. This is the method of Hughes–Kim–Miller
-(*Isotopies of surfaces in 4-manifolds via banded unlink diagrams*, §4, for closed surfaces in
-closed 4-manifolds, with Theorem 4.1 the case of `S⁴` due to Swenton and Kearton–Kurlin), carried
-out here relative to the boundary and without normalizing the events into levels.
+Prove: two Morse movies have equivalent realizations if and only if they are Morse movie equivalent.
+The "if" direction is §§1.2 and 2.1 (homotopic paths have equivalent traces, naturality of events,
+distant events commute up to isotopy, and the cancellation pairs are isotopic rel boundary to traces
+by the standard cancellation of a `0`- and `1`-handle or a `1`- and `2`-handle). For "only if", take
+an isotopy rel boundary `Σ_s`, `s ∈ [0, 1]`, between the realizations, and the path of triad
+functions `t|_{Σ_s}` on the cornered triad. Perturb it, fixed near `s = 0, 1` and near `∂Σ`, to a
+generic path in the sense of CerfTheory §2.4 (CerfTheory §2.5, generic approximation), realizing the
+perturbation by vertical motion of the surfaces as in §2.3. Away from the finitely many exceptional
+`s`, the movies read off `Σ_s` are related by the path relations and transport. At a crossing of two
+critical values the two events have disjoint supports (the surface is embedded at the crossing
+time), giving distant interchange. At a birth–death point of a cancelling pair of indices `0, 1` or
+`1, 2`, the family normal form of CerfTheory §2.2 gives the cancellation relation. This is the
+method of Hughes–Kim–Miller (*Isotopies of surfaces in 4-manifolds via banded unlink diagrams*, §4,
+for closed surfaces, orientable or not, in closed 4-manifolds, with Theorem 4.1 the case of `S⁴` due
+to Swenton and Kearton–Kurlin), carried out here relative to the boundary and without normalizing
+the events into levels.
 
 *Needs:* §§1.1–1.3, 2.1–2.3; CerfTheory §§2.2, 2.4–2.5; GeometricTopology §§1.3.1, 3.3.
 
@@ -295,12 +320,12 @@ out here relative to the boundary and without normalizing the events into levels
 
 ### 3.1 Diagrams on `F` rel `E`
 
-Let `M = F × I` (Convention 5). A *diagram on `F` rel `E`* is a generic smooth immersion into `F`
-of a compact oriented 1-manifold, given as finitely many circles and arcs, with transverse double
-points carrying over/under data, whose arcs end at the points `p(E)`, are radial and free of
-crossings on the collar of `∂F`, and carry at each endpoint the depth of the corresponding point of
-`E`; realize it by finite polygonal models in charts, as KhovanovHomology §§1.6 and 8.1 do for
-plane diagrams. Construct:
+Let `M = F × I` (Convention 5). A *diagram on `F` rel `E`* is a generic smooth immersion into `F` of
+a compact 1-manifold (oriented, in the oriented setting), given as finitely many circles and arcs,
+with transverse double points carrying over/under data, whose arcs end at the points `p(E)`, are
+radial and free of crossings on the collar of `∂F`, and carry at each endpoint the depth of the
+corresponding point of `E`; realize it by finite polygonal models in charts, as KhovanovHomology
+§§1.6 and 8.1 do for plane diagrams. Construct:
 
 - its *lift*, a tangle in `F × I` rel `E` determined up to isotopy rel boundary through tangles
   projecting to the same diagram;
@@ -311,7 +336,8 @@ plane diagrams. Construct:
   to a regular neighbourhood of the diagram in `F`;
 - *planar isotopies*: the action of paths of diffeomorphisms of `F` fixing the collar of `∂F`;
 - *Reidemeister events*: first, second and third moves in a closed disc of the interior of `F`,
-  with all orientations and over/under choices, in the normal forms of KhovanovHomology §8.6.
+  with all over/under choices (and all orientations, in the oriented setting), in the normal
+  forms of KhovanovHomology §8.6.
 
 *Needs:* §1.1; KhovanovHomology §§1.6, 8.1–8.2; GeometricTopology §§1.1, 1.7; Tau Ceti
 `TauCeti.OrientedPDCode`, `TauCeti.PDCode.toPermutationTriple`.
@@ -364,8 +390,9 @@ balls over their discs.
 Define the *movie relations* by transporting the relations of KhovanovHomology §7.5 to `F`:
 
 - the fifteen Carter–Saito movie moves in Jacobsson's numbering, with their time reversals,
-  mirror and crossing variants, strand-position variants of moves 6 and 15, the reductions for
-  move 7 and every orientation, each a local schema in a disc of the interior of `F`, transported
+  mirror and crossing variants, strand-position variants of moves 6 and 15 and the reductions for
+  move 7, on unoriented diagrams (with every orientation, in the oriented setting), each a local
+  schema in a disc of the interior of `F`, transported
   there by an orientation-preserving coordinate chart, over every exterior diagram that has no
   further components in that disc;
 - interchanges of distant events;
@@ -413,6 +440,12 @@ family of planar isotopies over the complement of the singular points.
 The movie Euler count of KhovanovHomology §7.6, `#births − #saddles + #deaths`, of any diagram
 movie presenting `Σ` is `χ(Σ) − |E|/2`, by §2.3.
 
+The unoriented form is not a separate theorem: the local schemata and the two-parameter analysis
+never use an orientation of `Σ`, and the published movie theorem is stated for every closed
+surface, with no orientability hypothesis and with unoriented diagrams (Carter–Rieger–Saito,
+§3.1.1 and Theorem 3.3.3, citing Carter–Saito), as is Roseman's theorem (Roseman, §1 and §2, Theorem 1). The
+oriented form follows by Convention 7.
+
 *Needs:* §§2.3–2.4, 3.2, 4.1; KhovanovHomology §§7.5, 8.4–8.5; GeometricTopology §§1.7, 3.1, 3.3.
 
 **Checks.**
@@ -449,9 +482,9 @@ broken along each double curve (Carter–Saito, *Knotted surfaces and their diag
 - the two forms agree: slicing a movie-generic cobordism by `t` sends each Roseman move, with each
   generic position of the time function, to a composite of movie relations of §4.1.
 
-Roseman's Theorem 1 treats closed surfaces in `ℝ⁴` with no boundary conditions; the relative form
-here follows from the same localization as §4.2, since each move is defined by finitely many jets
-over a ball, and Carter–Saito obtain the movie moves by slicing Roseman's moves
+Roseman's Theorem 1 treats closed surfaces in `ℝ⁴`, orientable or not, with no boundary conditions;
+the relative form here follows from the same localization as §4.2, since each move is defined by
+finitely many jets over a ball, and Carter–Saito obtain the movie moves by slicing Roseman's moves
 (*Reidemeister moves for surface isotopies and their interpretation as moves to movies*).
 
 *Needs:* §§4.1–4.2; KhovanovHomology §§7.5, 8.4–8.5.
@@ -514,12 +547,19 @@ relations.
 - The AnnularKhovanovHomology roadmap consumes §§3.1–3.2 and 4.1–4.4 for arbitrary `F`: diagrams
   on surfaces, the Reidemeister theorem in `F × I`, and the movie theorem in `(F × I) × [0, 1]`
   relative to `∂F`, with the annular closure of §4.4.
-- KhovanovHomology §7.5 is the case of §4.5's first bullet, and SurfacesInFourManifolds §7.1 the
-  presentation half of §2.3 for `M = S³` and `E = ∅`.
+- KhovanovHomology §7.5 is the case of §4.5's first bullet. SurfacesInFourManifolds §7.1's
+  corollary on movies of link cobordisms in `S³` is the presentation half of §2.3 for `M = S³`
+  and `E = ∅`; this roadmap consumes from that section only its Morse-position statement.
+- Unoriented Bar-Natan theory, whose algebraic side is the Foams roadmap's unoriented Bar-Natan
+  monoidal 2-category (its §4.2), is functorial for unoriented and non-orientable tangle
+  cobordisms through the unoriented form of §§4.1–4.2: a functor from the geometric category
+  `Cob(F × I, E)` of this roadmap is defined on diagram movies and checked on the unoriented movie
+  relations.
 
 ## Scope and ownership
 
-This roadmap owns: tangles in compact oriented 3-manifolds rel boundary points, their spaces and
+This roadmap owns, in both the unoriented setting (with non-orientable surfaces) and the oriented
+one: tangles in compact oriented 3-manifolds rel boundary points, their spaces and
 paths (§1.1); tangle cobordisms in cornered products `M × [0, 1]`, their category, traces, gluing
 and insertion (§§1.2–1.3); Morse events, Morse movies, their presentation and completeness
 theorems and the Euler count relative to the boundary (Layer 2); diagrams on compact oriented
@@ -531,7 +571,8 @@ Owned elsewhere and consumed: the local two-parameter analysis of movies in `ℝ
 numbered list of movie moves with its dictionaries, the relative general-position floor and the
 relative ambient extension (KhovanovHomology §§7.4–7.6, 8.4–8.6); Cerf's one-parameter theory on
 cornered triads (CerfTheory Layers 1–2); neat surfaces, isotopy rel boundary and Morse position in
-`S³ × [0, 1]` (SurfacesInFourManifolds Layers 1, 5 and 7); generic one-parameter families of
+products `Y × [0, 1]` (SurfacesInFourManifolds Layers 1 and 5 and the Morse-position statement
+of §7.1); generic one-parameter families of
 diagrams with coupons (DiagrammaticCoherence §1.3); collars, gluing, compact surfaces,
 diffeomorphism groups and isotopy extension (GeometricTopology Layers 1 and 3).
 
@@ -539,7 +580,7 @@ Outside this roadmap: link homology and its functoriality (KhovanovHomology,
 GlNLinkHomologyFunctoriality, AnnularKhovanovHomology); surfaces in 4-manifolds that are not
 products with an interval, banded unlink diagrams in Kirby diagrams and the classification of
 knotted surfaces; framed, decorated or foam-valued surfaces (knotted foams and their movie moves);
-non-orientable surfaces; immersed surfaces; and diagrammatic presentations of tangles in
+immersed surfaces; and diagrammatic presentations of tangles in
 3-manifolds that are not thickened surfaces, which Layer 2 treats without diagrams.
 
 ## Exact supplier contracts
@@ -576,7 +617,8 @@ Used in §§1.2, 2.3, 2.4.
 
 The SurfacesInFourManifolds roadmap (open as TauCetiRoadmap PR 3781): §1.1 (products with an
 interval), §1.2 (neat embeddings), §1.3 (compatible collars), §5.1 (isotopy and ambient isotopy rel
-boundary), §5.2 (isotopy extension) and §7.1 (Morse position in `S³ × [0, 1]`). Used in Layers 1–2.
+boundary), §5.2 (isotopy extension) and §7.1 (the dimension-free Morse-position statement for
+compact neat submanifolds of `Y × [0, 1]`, not its movie corollary). Used in Layers 1–2.
 
 ### From TauCetiRoadmap.GeometricTopology
 
@@ -599,18 +641,22 @@ families relative to fixed germs). Used in §3.2.
 - J. S. Carter, M. Saito,
   [Reidemeister moves for surface isotopies and their interpretation as moves to movies](https://doi.org/10.1142/S0218216593000167),
   J. Knot Theory Ramifications 2 (1993), 251–284: the movie moves, obtained by slicing Roseman's
-  moves.
+  moves (restated as Theorem 3.3.3 of Carter–Rieger–Saito below, for embeddings in `ℝ⁴` of an
+  arbitrary closed 2-manifold).
 - J. S. Carter, M. Saito, *Knotted surfaces and their diagrams*, Math. Surveys Monogr. 55, Amer.
   Math. Soc. (1998): broken surface diagrams, Roseman moves and movie moves.
 - J. S. Carter, J. H. Rieger, M. Saito,
   [A combinatorial description of knotted surfaces and their isotopies](https://doi.org/10.1006/aima.1997.1618),
-  Adv. Math. 127 (1997), 1–51: the word presentation of knotted surfaces and their isotopies
-  (Theorems 3.5.4 and 3.5.5, as cited in Baez–Langford, *Higher-dimensional algebra IV:
-  2-tangles*, Adv. Math. 180 (2003), §3.3).
+  Adv. Math. 127 (1997), 1–51: §3.1.1 (knotted surfaces are embeddings of an arbitrary closed
+  2-manifold `F` in `ℝ⁴`), Theorem 3.3.3 (the movie move theorem of Carter–Saito, for such
+  surfaces), and the word presentation of knotted surfaces and their isotopies (Theorems 3.5.4
+  and 3.5.5, as cited in Baez–Langford, *Higher-dimensional algebra IV: 2-tangles*, Adv. Math.
+  180 (2003), §3.3).
 - D. Roseman,
   [Reidemeister-type moves for surfaces in four-dimensional space](https://doi.org/10.4064/-42-1-347-380),
-  in Knot theory (Warsaw, 1995), Banach Center Publ. 42 (1998), 347–380: §2, Theorem 1 (the seven
-  moves (a)–(g) for closed surfaces in `ℝ⁴`).
+  in Knot theory (Warsaw, 1995), Banach Center Publ. 42 (1998), 347–380: §1 (closed manifolds,
+  orientable or not), §2, Theorem 1 (the seven moves (a)–(g) for isotopies of a closed
+  2-manifold in `ℝ⁴`).
 - M. Jacobsson, [An invariant of link cobordisms from Khovanov homology](https://arxiv.org/abs/math/0206303),
   Algebr. Geom. Topol. 4 (2004), 1211–1251: §3.2 (the numbered movie moves; move 9 is the
   cancellation of a birth against a saddle).
