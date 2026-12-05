@@ -184,7 +184,7 @@ and use `27Δ(g) = 4I³ − J²` from ArithmeticStatisticsPartI §0.3.
 `WeierstrassCurve.j`, `WeierstrassCurve.IsShortNF`; Tau Ceti `WeierstrassCurve.shortCurve`,
 `WeierstrassCurve.ofCInvariants`; ArithmeticStatisticsPartI, binary quartic invariants (§0.3).
 
-([Si], III.1, pp. 42–45.)
+([Si], III.1.)
 
 **Checks.**
 
@@ -239,7 +239,7 @@ variable change has `r = s = t = 0` when 2 and 3 are invertible (Tau Ceti
 *Needs:* §0.1; Mathlib `WeierstrassCurve.VariableChange`, `WeierstrassCurve.variableChange_j`; Tau
 Ceti `WeierstrassCurve.smul_shortCurve`, `WeierstrassCurve.quadraticTwistOf`; EllipticCurves Layer 5.
 
-([Si], III.1, Proposition 1.3 and Table 3.1, pp. 45–47; X.5, pp. 342–345.)
+([Si], III.1 (change of variables in Weierstrass equations); X.5 (twists).)
 
 **Checks.**
 
@@ -260,8 +260,8 @@ the action of `𝒢_n(R)` on `X_n(R)` and the character `det : 𝒢_n → G_m`. 
 - Weights and degrees: let `G_n = ker det` restricted to the commutator subgroup (`G₃ = SL₃`,
   `G₄ = SL₂ × SL₄`, `G₅ = SL₅ × SL₅`). A polynomial `F ∈ K[X_n]` is an invariant of weight k if
   `F ∘ g = (det g)^k F` for all `g ∈ 𝒢_n(K̄)`. For n = 3, 4, 5 an invariant homogeneous of degree d
-  in the coefficients has weight `k = (6 − n)d/n`. For n = 1, 2 the same holds for the grading
-  `deg a_i = i`, `deg(l, m, n) = 1`, `deg(a, …, e) = 2` ([Fi], Lemma 4.3, p. 8).
+  in the coefficients has weight `k = (6 − n)d/n`. For n = 1, 2 an invariant of degree d has weight
+  `k = d` for the grading `deg a_i = i`, `deg(l, m, n) = 1`, `deg(a, …, e) = 2` ([Fi], Lemma 4.3, p. 8).
 - Comparison with ArithmeticStatisticsPartII's carriers: the twisted `PGL₂` action on binary
   quartics is proper equivalence on models `(0, g)` (convention 3); its degree-four group
   `{(g₂, g₄) : det g₂ det g₄ = 1}/G_m` and degree-five group `{(h, g) : det h (det g)² = 1}/G_m`
@@ -355,7 +355,7 @@ ArithmeticStatisticsPartII, ternary cubic forms and their invariants and invaria
 invariants (§1.7); Mathlib `MvPolynomial`, `WeierstrassCurve.c₄`, `WeierstrassCurve.c₆`,
 `WeierstrassCurve.Δ`.
 
-([Fi], Theorem 4.4, p. 9, Lemma 4.15 and Remark 4.16, p. 13, §7, pp. 26–27, Lemma 10.1, p. 34,
+([Fi], Theorem 4.4, p. 9, Lemma 4.15 and Remark 4.16, p. 13, §7, pp. 26–28, Lemma 10.1, p. 34,
 Theorem 10.2, p. 35; [CFS], Definitions 2.2–2.4, pp. 4–5, Theorem 2.8, p. 6; [Fi5I], Theorem 1.2,
 p. 2.)
 
@@ -395,7 +395,7 @@ preserving the discriminant.
 *Needs:* §§1.1–1.3; ArithmeticStatisticsPartII, projection of a plane cubic from a rational point
 (§1.7); Mathlib `WeierstrassCurve.VariableChange`.
 
-([Fi], Proposition 4.7, p. 10, Proposition 4.13, p. 12, §6, p. 25; [CFS], Lemmas 3.11–3.12,
+([Fi], Proposition 4.7, p. 10, Proposition 4.13, p. 12, §6, pp. 25–26; [CFS], Lemmas 3.11–3.12,
 pp. 13–14, Lemmas 3.14–3.15, pp. 15–16; [Fi5m], Lemma 2.3, p. 4.)
 
 **Checks.**
@@ -496,7 +496,7 @@ resulting equivariant isomorphism; the comparison with §3.17 is [Si], X.3, Theo
 `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.degreeOneEquivPicZero`; EllipticCurves Layer 7
 (`WC(E/K)`); HeightsRationalPointsAndObstructions §3.17.
 
-([Fi], Lemma 2.5, pp. 4–5; [Si], X.3, Theorem 3.6, pp. 321–323.)
+([Fi], Lemma 2.5, pp. 4–5; [Si], X.3, Theorem 3.6, as cited in [FiJ], proof of Corollary 1.3, p. 4.)
 
 **Checks.**
 
@@ -573,7 +573,7 @@ by §1.3; its relative Jacobian `Pic⁰_{C/S}` (JacobianChallengePartII §§0.3,
 curve over S, and since `ℤ[X_n][Δ⁻¹]` is a unique factorization domain, `Pic(S) = 0` and it has a
 global Weierstrass equation `W'`. Over `ℚ(X_n)`, `W'` and `W_a` are related by a variable change
 `[u; r, s, t]` by §2.4; both are non-singular over every point of S, so `u ∈ ℤ[X_n][Δ⁻¹]^×`, and
-`r, s, t` are integral over, hence in, the normal ring `ℤ[X_n][Δ⁻¹]` ([Si], VII.1, Proposition 1.3).
+`r, s, t` are integral over, hence in, the normal ring `ℤ[X_n][Δ⁻¹]` ([Si], VII.1, change of coordinates between minimal equations).
 
 *Needs:* §§1.3, 2.4; JacobianChallengePartII Layer 0 (§0.3, relative curve Picard scheme) and Layer 1
 (§1.2, relative Jacobian, §1.3 base change); EllipticCurves Layer 4.5b (global Weierstrass equations);
@@ -817,7 +817,7 @@ of binary quartic covariants (§1.5), linear factor forms (§1.5), quartic of a 
 `WeierstrassCurve.Affine.slope`, `WeierstrassCurve.Affine.addX`, `WeierstrassCurve.Affine.addY`; Tau
 Ceti `WeierstrassCurve.projModel`, `WeierstrassCurve.projModelPoint`.
 
-([CF], Section 1, p. 2, Lemma 5, p. 5; [Fi], Proposition 2.3, p. 4, §6, p. 25; [Ca], §8.)
+([CF], Section 1, p. 2, Lemma 5, p. 5; [Fi], Proposition 2.3, p. 4, §6, pp. 25–26; [Ca].)
 
 **Checks.**
 
@@ -1122,7 +1122,7 @@ minimality at infinity holds because a non-minimal chart at infinity would allow
 `Localization.AtPrime`, `Polynomial.reflect`; Tau Ceti `WeierstrassCurve.exists_smul_eq_minimal`;
 §0.3.
 
-([Mi], Lecture III; [Si], VII.1, Remark 1.1, p. 186.)
+([Mi], Lecture III; [Si], VII.1.)
 
 **Checks.**
 
@@ -1465,7 +1465,7 @@ arXiv:math/0610318v1 (10 October 2006); Proceedings of the London Mathematical S
 Lemmas 2.4–2.5), pp. 3–5; §3, pp. 6–7; §4 (Lemma 4.3, p. 8; Theorem 4.4 and Proposition 4.6, p. 9;
 Proposition 4.7, p. 10; Definition 4.12 and Proposition 4.13, p. 12; Lemma 4.15 and Remark 4.16,
 p. 13); §5 (Proposition 5.10, p. 18; Definition 5.15 and Lemmas 5.16, 5.18, pp. 20–21; §5.4 with
-Proposition 5.19, pp. 21–22; Lemmas 5.20–5.21 and Proposition 5.23, p. 24); §6, p. 25; §7, pp. 26–27;
+Proposition 5.19, pp. 21–22; Lemmas 5.20–5.21 and Proposition 5.23, p. 24); §6, pp. 25–26; §7, pp. 26–28;
 Algorithm 8.5, p. 30; §10 (Lemma 10.1, p. 34; Theorem 10.2, p. 35; Remark 10.3, p. 36).
 
 [CFS] J. E. Cremona, T. A. Fisher and M. Stoll. [Minimisation and reduction of 2-, 3- and 4-coverings
@@ -1508,7 +1508,7 @@ p. 16; §8, pp. 18–21; Theorem 9.1, p. 21; Propositions 9.2–9.3, p. 22.
 [CFONSS1] J. E. Cremona, T. A. Fisher, C. O'Neil, D. Simon and M. Stoll. [Explicit n-descent on
 elliptic curves, I. Algebra](https://arxiv.org/abs/math/0606580). arXiv:math/0606580v1 (23 June 2006);
 Journal für die reine und angewandte Mathematik 615 (2008), 121–155. Locators use the arXiv v1
-pagination: Introduction, p. 4; §1, pp. 5–9 (Propositions 1.9 and 1.14 and Remarks 1.10 and 1.15,
+pagination: Introduction, p. 4; §1, pp. 5–14 (Propositions 1.9 and 1.14 and Remarks 1.10 and 1.15,
 p. 8; Proposition 1.19, p. 9); §2 (Lemma 2.1, p. 14; Corollary 2.5 and Remark 2.6, p. 16).
 
 [CFONSS2] J. E. Cremona, T. A. Fisher, C. O'Neil, D. Simon and M. Stoll. [Explicit n-descent on
@@ -1535,8 +1535,8 @@ Mathematics 106, Springer, 2009.
 Editrice, Pisa, 1989.
 
 [BS] Manjul Bhargava and Arul Shankar. [Binary quartic forms having bounded invariants, and the
-boundedness of the average rank of elliptic curves](https://arxiv.org/abs/1006.1002v3). Annals of
-Mathematics 181 (2015), 191–242.
+boundedness of the average rank of elliptic curves](https://arxiv.org/abs/1006.1002v3).
+arXiv:1006.1002v3; Annals of Mathematics 181 (2015), 191–242. Locators use the arXiv v3 pagination.
 
 [Ca] J. W. S. Cassels. *Lectures on Elliptic Curves*. London Mathematical Society Student Texts 24,
 Cambridge University Press, 1991.
