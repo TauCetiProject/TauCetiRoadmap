@@ -13,6 +13,11 @@ The headline theorems are these.
 
 - *Cohomology of limits.* If `G = lim G_i` is a filtered limit of affine group schemes and `M` is
   a rational `G_{i₀}`-module, then `Hⁿ(G, M) = colim_i Hⁿ(G_i, M)`.
+- *Hypercohomology.* For an affine group scheme `G` over a commutative ring with flat coordinate
+  ring and a bounded-below complex `D` of rational `G`-modules, rational hypercohomology
+  `Hⁿ(G, D)` has a convergent spectral sequence `E₂^{a,b} = Hᵃ(G, H^b(D)) ⇒ H^{a+b}(G, D)`,
+  compatible with any auxiliary grading coming from an action of a diagonalizable group, such as
+  the loop-rotation weight.
 - *Hochschild–Serre.* For a normal closed subgroup scheme `N ⊆ G` over a field there is a natural
   spectral sequence `E₂^{p,q} = Hᵖ(G/N, H^q(N, M)) ⇒ H^{p+q}(G, M)`, with its five-term exact
   sequence; no finiteness hypothesis on `G` is made. For a semidirect product `Q ⋉ K` with `Q`
@@ -45,7 +50,8 @@ The headline theorems are these.
 The construction of rational cohomology, the cofree resolution, enough injectives, the long exact
 sequence and algebraic induction are ReductiveGroups Layer 1.1; the vanishing of positive-degree
 cohomology for linearly reductive groups is ReductiveGroups Layer 6A, already implemented in Tau
-Ceti. The composite-functor spectral sequence is SpectralSequencesAndConvergencePartII Layer 3.
+Ceti. The hypercohomology and composite-functor spectral sequences are SpectralSequencesAndConvergencePartII
+Layers 2 and 3.
 The Chevalley–Eilenberg complex is ArithmeticLocallySymmetricSpaces ALS.F.5, implemented in Tau
 Ceti with its relative subcomplex. Jet groups, the positive loop group and its congruence
 subgroups come from Tau Ceti's loop-group files and FormalConnectionsOpers F3.1. AffineLieAlgebras
@@ -53,7 +59,8 @@ A1 owns the continuous cochains of currents and the continuous
 degree-two cohomology of `𝔤((t))`; Layer 4 here computes the continuous cohomology of the positive
 part `𝔤⟦t⟧` in all degrees.
 
-Layer 1 adds functoriality in the group and the colimit theorem for pro-algebraic groups. Layer 2
+Layer 1 adds functoriality in the group, the colimit theorem for pro-algebraic groups, and
+rational hypercohomology of bounded-below complexes with its spectral sequence. Layer 2
 builds quotients by normal subgroups for Hopf algebras of arbitrary type, the injectivity of
 `O(G)` as an `O(N)`-comodule, Shapiro's lemma and the Hochschild–Serre spectral sequence. Layer 3
 supplies the Lie algebra side (long exact sequences and the Hochschild–Serre reduction for
@@ -188,7 +195,7 @@ colimits of modules are exact (Mathlib's exactness of filtered colimits in `Modu
 arbitrary coefficients over a field: `Hⁿ(A, M)` is the colimit of `Hⁿ(Aᵢ, M_α)` over pairs of a
 stage `i` and a finite-dimensional subcomodule `M_α ⊆ M` defined over `Aᵢ` (1.1), ordered by
 inclusion. Cohomology also commutes with filtered colimits of coefficients for a fixed `A`, by the
-same exactness.
+same exactness (Jantzen I.4.17).
 
 **Checks.**
 
@@ -227,6 +234,71 @@ field the two notions agree.
 *Needs:* 1.2, 1.3; ReductiveGroups Layer 5 (unipotent groups and their central series); Tau Ceti
 `TauCeti.smoothUnipotentCommHopfAlgProperty`.
 
+### 1.5 Rational hypercohomology of bounded-below complexes
+
+Let `R` be a commutative ring and `G` an affine group scheme over `R` with flat coordinate Hopf
+algebra `H = O(G)`. The category `Comod(H)` of all right `H`-comodules is abelian (Tau Ceti's
+`Abelian` instance on `TauCeti.ComoduleCat R H`) and has enough injectives (ReductiveGroups Layer
+1.1; Jantzen I.3.9), and the invariants functor `F = (−)^G : Comod(H) → Mod(R)`
+(`TauCeti.Comodule.fixedSubcomodule`, functorial through `Hom.fixedMap`) is left exact. For a
+bounded-below cochain complex `D` of `H`-comodules define the *rational hypercohomology*
+`Hⁿ(G, D) = RⁿF(D)`, `n ∈ ℤ`, the hyper-derived functor of SpectralSequencesAndConvergencePartII
+§2.2 on `DerivedCategory.Plus (Comod H)`. Prove:
+
+- *Normalization.* `Hⁿ(G, M[0]) ≅ Hⁿ(G, M)` for a comodule `M`, naturally in `M`, the right side
+  being ReductiveGroups Layer 1.1's rational cohomology (SpectralSequencesAndConvergencePartII
+  §2.2(i) with Layer 1.1's derived-functor comparison); and `Hⁿ(G, D) ≅ Hom(R, D[n])` in the
+  derived category of `Comod(H)`, with `R` the trivial comodule, since `Hom_G(R, −) ≅ (−)^G`
+  (Jantzen I.4.2(1) for complexes concentrated in degree zero). `Hⁿ(G, D) = 0` for `n` below the
+  degrees of `D`, and a short exact sequence of bounded-below complexes gives a long exact
+  sequence, natural in the sequence (§2.2(iii), (iv)).
+- *Computation by the Hochschild double complex.* `Hⁿ(G, D)` is the `n`-th cohomology of the total
+  complex of the first-quadrant-in-`q` double complex `C^q(G, D^p) = D^p ⊗ H^{⊗q}`, with the
+  differential of `D` horizontally and the Hochschild differential of Convention 2 vertically.
+  Route: the cofree resolutions `D^p ⊗ H^{⊗(q+1)}` of the `D^p` form a double complex of
+  `F`-acyclic comodules (cofree acyclicity, ReductiveGroups Layer 1.1) whose total complex is
+  quasi-isomorphic to `D` (§1.5, the acyclic assembly lemma), so Leray's acyclicity lemma
+  (§2.2(v)) applies; for `D = M[0]` this is Jantzen I.4.16.
+- *The hypercohomology spectral sequence.* For every bounded-below `D` there is a spectral
+  sequence
+
+      E₂^{a,b} = Hᵃ(G, H^b(D)) ⇒ H^{a+b}(G, D),
+
+  the second hypercohomology spectral sequence of SpectralSequencesAndConvergencePartII §2.5 for
+  `F` (built from a Cartan–Eilenberg resolution, §2.3), with `d_r` of bidegree `(r, 1 − r)`,
+  converging strongly with finite filtrations, natural in `D` from page `2` on and invariant under
+  quasi-isomorphisms. The first hypercohomology spectral sequence `′E₁^{p,q} = H^q(G, D^p)`
+  (§2.4) converges to the same abutment. If `H^b(D) = 0` for `b ≠ b₀`, the spectral sequence
+  degenerates to `H^{b₀ + m}(G, D) ≅ H^m(G, H^{b₀}(D))`; `Suggested.lean` states this as
+  `nonempty_rationalHypercohomology_addEquiv_of_isZero_homology`, with `Hⁿ(G, D)` modelled as
+  `Hom(R, D[n])` in the derived category.
+- *Auxiliary gradings.* Let `Λ` be an abelian group and `T = Diag(Λ)`, with `O(T) = R[Λ]`, act on
+  `G` by group automorphisms, and let `D` be a bounded-below complex of `G ⋊ T`-modules
+  (`TauCeti.GrpObj.Action.coordinateHopfAlgebra`, flat because `O(G ⋊ T) ≅ H ⊗ R[Λ]`). Then each
+  `Hⁿ(G, D)` is a `T`-module, that is a `Λ`-graded `R`-module (Jantzen I.2.11), and the spectral
+  sequence above is a spectral sequence of `Λ`-graded modules:
+  `E₂^{a,b}_λ = Hᵃ(G, H^b(D))_λ ⇒ H^{a+b}(G, D)_λ` for every `λ ∈ Λ`, and likewise for the first
+  spectral sequence. Route: restriction from `G ⋊ T` to `G` sends injective comodules to
+  `(−)^G`-acyclic ones (Jantzen I.4.9), so the derived functors of
+  `(−)^G : Comod(O(G ⋊ T)) → Comod(R[Λ])` are the `Hⁿ(G, −)` with their `T`-action; apply
+  §§2.2–2.5 to this functor, and compose with the exact weight-`λ` functor `Comod(R[Λ]) → Mod(R)`,
+  `M ↦ M_λ`, which commutes with the hyper-derived functors and the spectral sequences. The
+  loop-rotation weight of Convention 5 is the case `T = 𝔾_m`, `Λ = ℤ`.
+
+*Needs:* ReductiveGroups Layer 1.1 (enough injectives for flat `H`, the Hochschild complex,
+cofree acyclicity, derived-functor comparison); SpectralSequencesAndConvergencePartII §§1.5,
+2.2–2.5; Tau Ceti `ComoduleCat` and its `Abelian` instance, `Comodule.fixedSubcomodule`,
+`Hom.fixedMap`, `GrpObj.Action.coordinateHopfAlgebra`; Mathlib `DerivedCategory.Plus`,
+`CochainComplex.IsStrictlyGE`.
+
+**Checks.**
+
+- *Indexing.* For the trivial group (`H = R`), `(−)^G` is the identity, `Hᵃ(1, M) = 0` for `a > 0`
+  (cofree acyclicity), so `E₂^{a,b} = 0` for `a ≠ 0`, `E₂^{0,b} = H^b(D)` and `Hⁿ(1, D) = Hⁿ(D)`.
+- *Weights.* For `G = 𝔾_a` over `ℚ` with `𝔾_m` acting by `λ · a = λa`, and `D = ℚ[0]`, the
+  spectral sequence is concentrated in row `0` and `H¹(𝔾_a, ℚ) = ℚx` sits in weight `1`
+  (Convention 5; 5.1, Checks), while `H⁰ = ℚ` sits in weight `0`.
+
 ### Examples
 
 For `G = 𝔾_a` over `ℚ`, the class of `x ∈ k ⊗ k[x]` generates `H¹(𝔾_a, ℚ)`; Layer 3 shows
@@ -235,8 +307,9 @@ so nothing in Layer 1 sees the characteristic.
 
 ### Dependencies
 
-ReductiveGroups Layers 1.1 and 5; MotivesAndAlgebraicCycles 6.3; Tau Ceti comodule, Hopf direct
-limit and finite-type approximation files; Mathlib filtered colimits.
+ReductiveGroups Layers 1.1 and 5; MotivesAndAlgebraicCycles 6.3; SpectralSequencesAndConvergencePartII
+Layer 2 (for 1.5); Tau Ceti comodule, Hopf direct limit and finite-type approximation files;
+Mathlib filtered colimits and bounded-below derived categories.
 
 ## Layer 2: normal subgroup schemes and the Hochschild–Serre spectral sequence
 
@@ -385,7 +458,8 @@ rational `G`-module `M`:
 
 - `Q` acts on `Hⁿ(K, M)`: on the Hochschild complex `M ⊗ O(K)^{⊗n}` of `K`, `q ∈ Q(R)` acts by
   `q` on `M` and by `f ↦ f ∘ q⁻¹` on each factor `O(K)` (`q(κ) = qκq⁻¹` in `G`), a coaction of
-  `O(Q)` commuting with the differential.
+  `O(Q)` commuting with the differential (Jantzen I.4.9 constructs this `Q`-module structure for a
+  flat `Q` over any ring).
 - restriction `Hⁿ(G, M) → Hⁿ(K, M)` (1.2) lands in the `Q`-invariants, and is an isomorphism
   `Hⁿ(G, M) ≅ Hⁿ(K, M)^Q` for every `n`, natural in `M` and compatible with connecting maps.
 
@@ -985,7 +1059,10 @@ ReductiveGroups Layers 5 and 6A.
 This roadmap owns:
 
 - pullback of rational cohomology along Hopf algebra maps, the filtered-colimit theorem for
-  pro-algebraic groups and the additive-character criterion for pro-unipotent groups (Layer 1);
+  pro-algebraic groups, the additive-character criterion for pro-unipotent groups, and rational
+  hypercohomology of bounded-below complexes of comodules over a flat Hopf algebra over a
+  commutative ring, with its computation by the Hochschild double complex and its spectral
+  sequence `Hᵃ(G, H^b(D)) ⇒ H^{a+b}(G, D)`, graded by diagonalizable actions (Layer 1);
 - quotients by normal subgroups and the Takeuchi correspondence for commutative Hopf algebras of
   arbitrary type over a field, injectivity of `O(G)` over a normal subgroup, Shapiro's lemma, the
   invariants functor to the quotient and the Hochschild–Serre spectral sequence for affine group
@@ -1010,7 +1087,9 @@ It leaves to their owners:
 - vanishing for linearly reductive groups and the Levi decomposition in characteristic zero:
   ReductiveGroups 6A; quotients, faithful flatness and the Takeuchi correspondence in finite type:
   ReductiveGroups Layer 3; unipotent groups and the exponential: ReductiveGroups 5 and 5P;
-- composite-functor spectral sequences: SpectralSequencesAndConvergencePartII Layer 3; the
+- hyper-derived functors, Cartan–Eilenberg resolutions and the two hypercohomology spectral
+  sequences of a left exact functor: SpectralSequencesAndConvergencePartII Layer 2;
+  composite-functor spectral sequences: SpectralSequencesAndConvergencePartII Layer 3; the
   Hochschild–Serre spectral sequence of abstract groups: CohomologyOfGroups 6.2;
 - the Chevalley–Eilenberg complex, its relative version for `(𝔤, K)` and its base change:
   ArithmeticLocallySymmetricSpaces ALS.F.5; Whitehead's lemmas and the continuous `H²` of
@@ -1057,6 +1136,9 @@ colimit over `N` (5.3).
   through `ModuleCat.linearOverField`: the trivial-coefficient Lie algebra cohomology of
   `Suggested.lean`; `CategoryTheory.HasExt.standard`, through which `Suggested.lean` takes `Ext` in
   the category of comodules for rational cohomology.
+- `DerivedCategory.Plus`, `CochainComplex.IsStrictlyGE`, `HasDerivedCategory.standard`,
+  `DerivedCategory.singleFunctor`, `DerivedCategory.Q`, `CategoryTheory.ShiftedHom`,
+  `HomologicalComplex.homology`: rational hypercohomology (1.5).
 - `AdjoinRoot.powerBasis'`, `PowerBasis.finite`, `Algebra.FinitePresentation.of_finiteType` and the
   base-change instance `Algebra.FinitePresentation.baseChange`: the truncated polynomial ring
   `k[t]/(t^N)` and the jet group `J_N SL₂` of `Suggested.lean`.
@@ -1128,7 +1210,10 @@ through averaging, Levi complements in characteristic zero).
 
 ### From SpectralSequencesAndConvergencePartII
 
-Layer 3: §3.1 (composition of derived functors, the injective-preservation criterion), §3.2 (the
+Layer 2: §1.5 (the acyclic assembly lemma), §2.2 (right derived functors of bounded-below
+complexes: comparison with the classical functors, vanishing, long exact sequences, Leray's
+acyclicity lemma), §2.3 (Cartan–Eilenberg resolutions), §2.4 and §2.5 (the first and second
+hypercohomology spectral sequences, convergence, naturality): 1.5. Layer 3: §3.1 (composition of derived functors, the injective-preservation criterion), §3.2 (the
 composite-functor spectral sequence of an object), §3.3 (five-term and extended sequences,
 naturality in the functors).
 
@@ -1175,8 +1260,11 @@ transition maps, coordinate algebra the union of finitely generated Hopf subalge
   34 (1976), 37–76.
 - G. Hochschild, *Cohomology of algebraic linear groups*, Illinois J. Math. 5 (1961), 492–519.
 - G. Hochschild and J.-P. Serre, *Cohomology of Lie algebras*, Ann. of Math. 57 (1953), 591–603.
-- J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., AMS (2003), Part I, Chapters
-  4–6.
+- J. C. Jantzen, *Representations of Algebraic Groups*, Academic Press (1987), Part I: §2.11
+  (comodules of diagonalizable groups are graded modules), §3.9 (enough injectives), §4.2(1)
+  (`Ext_G(k, −) ≅ Hⁿ(G, −)`), §4.9 (semidirect products), §4.16 (the Hochschild complex computes
+  rational cohomology), §4.17 (directed colimits of coefficients), §4.27 (`H^•(𝔾_a, k)` in
+  characteristic `p`), §6.6(3) (the Lyndon–Hochschild–Serre spectral sequence).
 - B. Kostant, *Lie algebra cohomology and the generalized Borel–Weil theorem*, Ann. of Math. 74
   (1961), 329–387.
 - S. Kumar, *Kac–Moody Groups, their Flag Varieties and Representation Theory*, Birkhäuser
