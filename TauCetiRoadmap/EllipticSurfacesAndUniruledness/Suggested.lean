@@ -1,48 +1,41 @@
-module
-
-public import Mathlib.AlgebraicGeometry.Birational.Birational
-public import Mathlib.AlgebraicGeometry.Birational.Dominant
-public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-public import Mathlib.AlgebraicGeometry.Geometrically.Integral
-public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
-public import Mathlib.FieldTheory.RatFunc.Basic
-public import Mathlib.Topology.KrullDimension
-public import TauCeti.AlgebraicGeometry.Cohomology.Genus
-public import TauCeti.AlgebraicGeometry.LineBundle.TensorProduct
-public import TauCeti.AlgebraicGeometry.Modules.Differentials.LocallyFree
-public import TauCeti.AlgebraicGeometry.VectorBundle.Determinant.LocallyConstantRank
-public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine
-public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver
+import Mathlib
+import TauCeti.AlgebraicGeometry.Cohomology.Genus
+import TauCeti.AlgebraicGeometry.LineBundle.TensorProduct
+import TauCeti.AlgebraicGeometry.Modules.Differentials.LocallyFree
+import TauCeti.AlgebraicGeometry.VectorBundle.Determinant.LocallyConstantRank
+import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine
+import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver
 
 /-!
-# Elliptic surfaces and uniruledness: suggested forms
+# Elliptic surfaces and uniruledness: target signatures
 
 **This file is not the roadmap and is not exhaustive.** The definitive document is
-`README.md`. The statements here suggest Lean forms for particular milestones, so that
-contributors and reviewers converge on names and signatures; discharging all of them
-finishes neither a layer nor the roadmap.
+`README.md`. The statements here are the roadmap's headline theorems, stated against the pinned
+Mathlib and Tau Ceti; discharging them finishes neither a layer nor the roadmap.
 
-Stated here, against the pinned Mathlib and Tau Ceti:
+Stated here:
 
 * the surface hypotheses `IsSmoothProjectiveSurface` and the invariants of README §0.1: the
   canonical sheaf `canonicalSheaf = det Ω¹`, its tensor powers, the plurigenera `P_n`, the
-  geometric genus `p_g = P_1`, the irregularity `q = h¹(O)`, `h^{1,0} = h⁰(Ω¹)` and `χ(O)`;
-* birational invariance of the plurigenera, of `h^{1,0}` and of `q` (README §§1.2–1.4);
-* uniruled and separably uniruled varieties (README §2.1), their agreement in characteristic
-  zero (README §2.2), and non-uniruledness from a positive plurigenus (README §2.3);
+  geometric genus `p_g = P_1`, the irregularity `q = h¹(O)`, `h^(1,0) = h⁰(Ω¹)` and `χ(O)`;
+* birational invariance of the plurigenera, of `h^(1,0)` and of `q` (README §§1.2–1.4);
+* uniruled and separably uniruled schemes (README §2.1), their agreement in characteristic
+  zero for integral schemes locally of finite type (README §2.2), and non-uniruledness from a
+  positive plurigenus (README §2.3);
 * the generic-point rigidity theorem (README §2.4): in characteristic zero, a morphism from
   `ℙ¹_K` to a surface with `p_g > 0` sending a `K`-point to a point over the generic point is
   constant;
 * the weight bound for Weierstrass equations over `k[t]` and the degree bound
   `deg j ≤ 12 d` for the functional `j`-invariant (README §§3.2, 3.6).
 
-The genus-one fibration carrier is NeronModelsAndSemistableAbelianVarietiesPartII §2.1, which
-is not yet in the pinned libraries, so the elliptic-surface invariants of README §§3.3–3.5 and
-the headline theorem of README §4.1 (an elliptic surface over `ℙ¹` whose `j`-map has degree
-greater than `24` has `p_g ≥ 2` and is not uniruled) are specified in the README only.
+Not statable at the pins: the statements of README §§3.1, 3.3–3.5 and 3.7 and of Layer 4,
+including the second headline theorem of README §4.1 (a relatively minimal elliptic fibration
+over `ℙ¹` whose functional `j`-invariant has degree greater than `24` has `χ(O) ≥ 3` and
+`p_g ≥ 2`, and so is not uniruled in characteristic zero). They need the genus-one fibration
+carrier of NeronModelsAndSemistableAbelianVarietiesPartII §2.1 with its relative minimality,
+which needs intersection numbers on a surface, and the functional `j`-invariant of a
+fibration, which needs the Jacobian of its generic fibre; neither is in the pinned libraries.
 -/
-
-@[expose] public section
 
 universe u
 
@@ -67,7 +60,7 @@ class IsSmoothProjectiveSurface : Prop where
 def canonicalSheaf [Smooth (S ↘ Spec (.of k))] : InvertibleSheaf S :=
   FiniteLocallyFreeSheaf.det (FiniteLocallyFreeSheaf.relativeDifferentials k S)
 
-/-- The tensor power `ω_S^{⊗n}`, with `ω_S^{⊗0} = O_S` (README §0.1). -/
+/-- The tensor power `ω_S^(⊗n)`, with `ω_S^(⊗0) = O_S` (README §0.1). -/
 def canonicalPower [Smooth (S ↘ Spec (.of k))] : ℕ → InvertibleSheaf S
   | 0 => InvertibleSheaf.trivial S
   | n + 1 => (canonicalPower n).tensorProduct (canonicalSheaf k S)
@@ -84,7 +77,7 @@ def geometricGenus [Smooth (S ↘ Spec (.of k))] : ℕ :=
 def irregularity : ℕ :=
   Module.finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial S).obj 1)
 
-/-- The Hodge number `h^{1,0}(S) = h⁰(S, Ω¹_{S/k})`, kept distinct from `q` (README §0.1). -/
+/-- The Hodge number `h^(1,0)(S) = h⁰(S, Ω¹_(S/k))`, kept distinct from `q` (README §0.1). -/
 def hodgeOneZero : ℕ :=
   Module.finrank k (Scheme.Modules.Cohomology (S.relativeDifferentials k) 0)
 
@@ -99,7 +92,7 @@ theorem eulerCharStructureSheaf_eq [IsAlgClosed k] [IsSmoothProjectiveSurface k 
     eulerCharStructureSheaf k S = 1 - irregularity k S + geometricGenus k S := by
   sorry
 
-/-- Hodge symmetry in characteristic zero: `h^{1,0} = q` (README §0.3). -/
+/-- Hodge symmetry in characteristic zero: `h^(1,0) = q` (README §0.3). -/
 theorem hodgeOneZero_eq_irregularity [IsAlgClosed k] [CharZero k]
     [IsSmoothProjectiveSurface k S] : hodgeOneZero k S = irregularity k S := by
   sorry
@@ -117,7 +110,7 @@ theorem plurigenus_eq_of_partialIso [IsAlgClosed k] {S' : Scheme.{u}} [S'.Over (
   sorry
 
 variable {k S} in
-/-- The Hodge number `h^{1,0}` is a birational invariant (README §1.2). -/
+/-- The Hodge number `h^(1,0)` is a birational invariant (README §1.2). -/
 theorem hodgeOneZero_eq_of_partialIso [IsAlgClosed k] {S' : Scheme.{u}}
     [S'.Over (Spec (.of k))] [IsSmoothProjectiveSurface k S] [IsSmoothProjectiveSurface k S']
     (e : S.PartialIso S') (he : e.IsOver (S ↘ Spec (.of k)) (S' ↘ Spec (.of k))) :
@@ -157,9 +150,11 @@ def IsSeparablyUniruled (X : Scheme.{u}) [X.Over (Spec (.of k))] : Prop :=
       IsDominant f.hom ∧ Smooth f.hom ∧
       f.hom ≫ (X ↘ Spec (.of k)) = f.domain.ι ≫ Limits.pullback.snd _ _ ≫ (Y ↘ Spec (.of k))
 
-/-- In characteristic zero, uniruled and separably uniruled agree (README §2.2). -/
-theorem isUniruled_iff_isSeparablyUniruled [IsAlgClosed k] [CharZero k]
-    [IsSmoothProjectiveSurface k S] : IsUniruled k S ↔ IsSeparablyUniruled k S := by
+/-- In characteristic zero, uniruled and separably uniruled agree for an integral scheme
+locally of finite type over `k`, by generic smoothness (README §2.2). -/
+theorem isUniruled_iff_isSeparablyUniruled [IsAlgClosed k] [CharZero k] (X : Scheme.{u})
+    [X.Over (Spec (.of k))] [IsIntegral X] [LocallyOfFiniteType (X ↘ Spec (.of k))] :
+    IsUniruled k X ↔ IsSeparablyUniruled k X := by
   sorry
 
 /-- A smooth projective surface with a positive plurigenus is not separably uniruled
@@ -222,5 +217,3 @@ theorem ratFuncMapDegree_j_le {W : WeierstrassCurve k[X]} {d : ℕ}
 end
 
 end TauCetiRoadmap.EllipticSurfacesAndUniruledness
-
-end
