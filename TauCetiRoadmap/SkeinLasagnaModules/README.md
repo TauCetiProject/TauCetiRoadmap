@@ -33,7 +33,8 @@ and proves the following headline theorems.
   the module is the *cabled Khovanov homology* of the attaching link: the direct sum of the
   Khovanov homologies of its cables, modulo the braid group actions and the annular cobordism
   maps (Manolescu–Neithalath). One-handles are cut along their cocores and give coinvariants of
-  tangle categories. For instance `S₀²(S² × D²)` is `R` in each bidegree `(0, −2k)`, `k ≥ 0`, and
+  tangle categories. For instance, over `ℤ`, each homology class part of `S₀²(S² × D²)` is `ℤ`
+  in each bidegree `(0, −2k)`, `k ≥ 0`, and zero elsewhere, and
   `S₀²(S¹ × S³; k) = k`.
 - *Lee theory and genus bounds.* Over `ℚ` the Lee skein lasagna module of a closed `X` has a basis
   of canonical generators indexed by pairs of classes in `H₂(X; ℤ)`. Their quantum filtration
