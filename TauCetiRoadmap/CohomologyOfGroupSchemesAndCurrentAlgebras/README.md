@@ -513,8 +513,9 @@ For a module `M` with a compatible weight grading (bounded below, finite-dimensi
   `t`-adic topology exactly when it factors through `(𝔤[t]/t^N)^n` for some `N`; prove this, and
   that these are Tau Ceti's continuous cochains (`TauCeti.LieModule.Cohomology.continuousCochain`)
   for the `t`-adic topology. Define `Hⁿ_cont(𝔤⟦t⟧, 𝔤; M)` by the relative continuous complex.
-- `Hⁿ_cont(𝔤⟦t⟧, 𝔤; M) ≅ colim_N Hⁿ(𝔤[t]/t^N, 𝔤; M) ≅ Hⁿ_gr(𝔤[t], 𝔤; M)` for `M` pulled back from
-  some `𝔤[t]/t^{N₀}`, by exactness of filtered colimits and restriction along `𝔤[t] → 𝔤⟦t⟧`.
+- `Hⁿ_cont(𝔤⟦t⟧, 𝔤; M) ≅ colim_N Hⁿ(𝔤[t]/t^N, 𝔤; M)` for `M` a `𝔤[t]/t^{N₀}`-module, by exactness
+  of filtered colimits; and, when `M` is finite-dimensional with a compatible weight grading,
+  both are `Hⁿ_gr(𝔤[t], 𝔤; M)`, through restriction along `𝔤[t] → 𝔤⟦t⟧`.
 
 With trivial coefficients the continuous `H²` agrees with AffineLieAlgebras A1.2 restricted to
 `𝔤⟦t⟧`. *Needs:* 4.1, 3.1; Tau Ceti continuous cochains; AffineLieAlgebras A1.2.
@@ -565,7 +566,7 @@ part of `w·0` (Garland and Lepowsky 1976; Kumar 2002, §3.2, for the homology o
 parabolic subalgebras of Kac–Moody algebras, dualized here). Route,
 following Kumar: work in the untwisted affine algebra `ĝ = 𝔤[t, t⁻¹] ⊕ kK ⊕ kd` (KacMoody 1.5) with
 its parabolic `𝔭 = 𝔤[t] ⊕ kK ⊕ kd` and nilradical `t𝔤[t]`; apply Kostant's Laplacian argument with
-the generalized Casimir operator `Ω` of KacMoody 3.2 on the weight-graded complex
+the generalized Casimir operator `Ω` of KacMoody 3.3 on the weight-graded complex
 `Λ(t𝔤[t])^*`, whose harmonic part in each weight is finite-dimensional, and identify the
 `𝔥`-weights of harmonic cochains with the `w·0` by the inversion-set description of KacMoody 2.2.
 Over a non-closed `k`, reduce to the split case by base change weightwise (ALS.F.5's base-change
@@ -592,7 +593,7 @@ Corollaries, for every finite-dimensional semisimple `𝔤` over a field of char
   `H^*(k[t], k; k)` is an exterior algebra on infinitely many generators.
 
 *Needs:* 4.1–4.3, 3.1; KacMoody Layers 0–3 (affine realization 1.5, invariant form 1.3, Weyl group
-and minimal coset representatives 2.1–2.3, Casimir 3.2); ALS.F.5 base change.
+and minimal coset representatives 2.1–2.3, Casimir 3.3); ALS.F.5 base change.
 
 ### Examples
 
@@ -657,7 +658,9 @@ For a rational `J_{N₀}G`-module `M`, viewed as an `L⁺G`-module,
 
     Hⁿ(L⁺G, M) ≅ colim_N Hⁿ(J_N G, M) ≅ Hⁿ_cont(𝔤⟦t⟧, 𝔩; M) ≅ Hⁿ_gr(𝔤[t], 𝔩; M)
 
-by 1.3, 5.2 and 4.2, compatibly with the maps from `J_N G` and with loop rotation weights. Every
+by 1.3, 5.2 and 4.2 (the last isomorphism for finite-dimensional `M` with a compatible
+weight grading, for instance `M` pulled back from `G`), compatibly with the maps from `J_N G` and
+with loop rotation weights. Every
 rational `L⁺G`-module is a filtered union of such `M` (1.1), and 1.3 extends the statement.
 
 **Checks.**
@@ -864,7 +867,7 @@ Lie algebra invariants for connected groups).
 ### From KacMoody
 
 Layer 0 (realizations), §1.3 (invariant form), §1.5 (the untwisted affine algebra as loops plus a
-degree derivation), §§2.1–2.3 (Weyl group, inversion sets, minimal coset representatives), §3.2
+degree derivation), §§2.1–2.3 (Weyl group, inversion sets, minimal coset representatives), §3.3
 (generalized Casimir operator).
 
 ### From MotivesAndAlgebraicCycles
