@@ -44,7 +44,8 @@ gluing of functors out of fundamental groupoids, drives the main theorem; its Ma
 sequence and Hurewicz theorem drive asphericity. [ClassifyingSpaces](../ClassifyingSpaces/README.md)
 and Tau Ceti's Milnor model supply the realization. The manifold applications consume the gluing
 constructions of [GeometricTopology](../GeometricTopology/README.md) (§1.3) and are consumed by
-the roadmaps on graph manifolds, satellite knots and surface bundles named under
+the GraphManifolds roadmap (open PR 3772), the TanglesLongKnotsAndSatellites roadmap (open PR 3779),
+the SurfaceBundlesAndMappingClassGroupsOfSpheres roadmap (open PR 3775) and the others named under
 *Downstream consumers*.
 
 Layer 1 extends Tau Ceti's presentation π₁(𝔸, T) to graphs of groups with arbitrary edge
@@ -769,13 +770,21 @@ crossing loop of the Conventions.
 
 ## Downstream consumers
 
-- The roadmap on graph manifolds (Seifert pieces glued along boundary tori) computes their
-  fundamental groups as graphs of groups by §§6.1–6.2 and §5.1.
-- The roadmap on tangles, long knots and satellites computes satellite knot groups as amalgams
-  over the companion torus by §6.2.
-- The roadmap on surface bundles and mapping class groups of spheres uses §6.3 for fundamental
-  groups of surface bundles over the circle and §6.1 for bundles over graphs.
-- The roadmap on four-dimensional torus surgery computes the effect of surgery on `π₁` by §6.2.
+- The GraphManifolds roadmap (open PR 3772) computes the fundamental group of a graph manifold
+  as the fundamental group of a graph of groups (its §4.5) by §3.3, with the injectivity of the
+  pieces' groups from §5.1.
+- The TanglesLongKnotsAndSatellites roadmap (open PR 3779) computes tangle-exterior, torus-knot,
+  cable-space and satellite groups as amalgams and generalized HNN groups by §6.2, splits iterated
+  satellites by §6.1, and takes injectivity of the factors from §5.1.
+- The SurfaceBundlesAndMappingClassGroupsOfSpheres roadmap (open PR 3775) builds bundles over a
+  finite Serre graph (its §6.1) over the realization `|Γ|` of `points Γ` (§2.2), using its
+  fundamental group (§3.3) and its asphericity (§5.4).
+- The FourDimensionalTorusSurgery roadmap (open PR 3780) computes the effect of torus surgery on
+  `π₁` by §§6.1–6.2.
+- The FourManifolds extension (open PR 3793) cites §6.2 for the union form of van Kampen in its
+  homotopy four-sphere recognition (FourManifolds §3.10).
+- The GeometricTopology extension (open PR 3799) consumes §6.1 for the fundamental group of a
+  handlebody cut along a disc system (GeometricTopology §9.1.2).
 - GeometricTopology's Haken and JSJ sections can cite §§6.1 and 5.1 for splittings along
   incompressible surfaces.
 
