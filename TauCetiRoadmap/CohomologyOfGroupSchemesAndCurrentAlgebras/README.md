@@ -1101,7 +1101,7 @@ It leaves to their owners:
   statements of 5.1 here are the case of an affine group over a field of characteristic zero,
   made on Tau Ceti's jet Hopf algebras;
 - elementary generation of the groups of points `SLₙ(k[t]/t^N)` and `SLₙ(k⟦t⟧)` as matrix groups:
-  the ElementaryGenerationOverLocalRings roadmap; the arguments here are
+  the ElementarySubgroupsOfChevalleyGroups roadmap (Layer 4, for every Chevalley group); the arguments here are
   scheme-theoretic and do not use it;
 - Kac–Moody algebras, Weyl groups, minimal coset representatives and the Casimir operator:
   KacMoody; Tannakian presentations of pro-algebraic groups: MotivesAndAlgebraicCycles 6.3; the
