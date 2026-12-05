@@ -2,18 +2,32 @@
 
 **Summary.** Tannaka reconstruction recovers an algebraic object from its category of
 representations together with the functor forgetting the action. This roadmap develops the
-reconstruction theorems for linear abelian categories over a field `k` with a fiber functor to
-finite-dimensional vector spaces, *without* any symmetry hypothesis: the monoidal structure may be
-neither symmetric nor braided, the fiber functor need not respect a symmetry when one exists, and
-the reconstructed Hopf algebra need not be commutative.
+reconstruction theorems for linear abelian categories over a field `k`, *without* any symmetry
+hypothesis: the monoidal structure may be neither symmetric nor braided, the fiber functor need not
+respect a symmetry when one exists, and the reconstructed Hopf algebra (or Hopf algebroid) need not
+be commutative.
 
-The first theorem is coalgebra reconstruction in its functorial form. Let `C` be an essentially
-small `k`-linear abelian category and `ω : C → Vect_fd(k)` an exact faithful `k`-linear functor.
-Then `C` is equivalent, compatibly with `ω`, to the finite-dimensional right comodules over the
-coend coalgebra `Coend(ω) = colim End(ω X)^∨`; the coalgebra is unique up to unique isomorphism;
-exact functors compatible with fiber functors correspond to coalgebra maps; the ind-completion of
-`C` is the category of all `Coend(ω)`-comodules; and `End(ω) = Coend(ω)^∨`, a pro-finite-dimensional
-algebra, has `C` as its category of continuous finite-dimensional modules.
+The general theorem is reconstruction over a base algebra (Deligne; Bruguières; Phùng Hồ Hải). Let
+`R` be a `k`-algebra, `C` a locally finite `k`-linear abelian category and `ω` an exact faithful
+functor from `C` to finitely generated projective right `R`-modules. Then the coend `Coend_R(ω)` is
+an `R`-coring and `ω` induces an equivalence of `C` with its comodules finitely generated over `R`.
+If `C` is monoidal and `ω` is monoidal into `R`-bimodules, the coend is an `R`-bialgebroid and the
+equivalence is monoidal; if every object has a right dual, it is a Hopf algebroid. Over a
+commutative base `B`, monoidal natural transformations between the two pullbacks of `ω` to a
+commutative `B ⊗_k B`-algebra `A` are the `B ⊗_k B`-algebra maps `Coend_B(ω) → A`, and a symmetric
+`ω` on a symmetric `C` has commutative coend: an affine groupoid acting on `Spec B`. This
+is the form in which the TannakianCategories roadmap obtains Deligne's reconstruction theorem for
+groupoids. Every theorem below with fiber functors to finite-dimensional vector spaces is, as far as
+reconstruction goes, the case `R = k`, where a coring is a coalgebra, a bialgebroid a bialgebra and a
+Hopf algebroid a Hopf algebra.
+
+Over the base field, the first theorem is coalgebra reconstruction in its functorial form. Let `C`
+be an essentially small `k`-linear abelian category and `ω : C → Vect_fd(k)` an exact faithful
+`k`-linear functor. Then `C` is equivalent, compatibly with `ω`, to the finite-dimensional right
+comodules over the coend coalgebra `Coend(ω) = colim End(ω X)^∨`; the coalgebra is unique up to
+unique isomorphism; exact functors compatible with fiber functors correspond to coalgebra maps; the
+ind-completion of `C` is the category of all `Coend(ω)`-comodules; and `End(ω) = Coend(ω)^∨`, a
+pro-finite-dimensional algebra, has `C` as its category of continuous finite-dimensional modules.
 
 The second theorem is the monoidal one (EGNO, Theorem 5.4.1). If `C` is monoidal and `ω` is
 strong monoidal, then `Coend(ω)` is a bialgebra and `C` is monoidally equivalent to its
@@ -44,7 +58,8 @@ parity-forgetting fiber; a representation category of a finite group with a twis
 whose Hopf algebra is noncommutative), and its comparison with the symmetric Deligne–Milne case;
 fiber functors with values in `Γ`-graded vector spaces, for an abelian group `Γ` such as `ℤ` or
 `ℤ²`, which correspond to bialgebra maps `Coend(ω) → k[Γ]`, together with Radford's projection
-theorem for the split case; and the dictionary between subcategories and quotient categories on one
+theorem, for an arbitrary Hopf algebra through Yetter–Drinfeld modules, with the split graded case as
+a corollary; and the dictionary between subcategories and quotient categories on one
 side and sub- and quotient Hopf algebras on the other, including the criteria of Deligne–Milne,
 Proposition 2.21, for injective and surjective Hopf algebra maps, now without commutativity. A
 consequence used in practice: a monoidal category with a fiber functor that is generated, under
@@ -70,9 +85,11 @@ the example of §§2.6 and 7.3, and **QuantumGroupsAtRootsOfUnity** §10.2 its c
 
 Layer 0 completes the comodule API that the reconstruction lands in (the monoidal forgetful functor
 and monoidal corestriction, taken from the TemperleyLieb roadmap; left duals from a bijective
-antipode; coefficient subcoalgebras of subcategories). Layer 1 is the abelian theory: the coend, its uniqueness and functoriality, the pro-finite dual and the
-ind-completion. Layer 2 is the monoidal theory: bialgebras, antipodes, both duals, tensor
-automorphisms, and the example `B(E)`. Layer 3 adds braidings. Layer 4 studies symmetric categories with nonsymmetric fiber
+antipode; coefficient subcoalgebras of subcategories). Layer 1 is the abelian theory: coring
+reconstruction over a base algebra, then over `k` the coend, its uniqueness and functoriality, the
+pro-finite dual and the ind-completion. Layer 2 is the monoidal theory: bialgebroids and Hopf
+algebroids over a base, then bialgebras, antipodes, both duals, tensor automorphisms, and the
+example `B(E)`. Layer 3 adds braidings. Layer 4 studies symmetric categories with nonsymmetric fiber
 functors, twisting, and the comparisons with MotivesAndAlgebraicCycles and QuantumGroups. Layer 5
 treats gradings. Layer 6 is the subcategory and quotient dictionary, finite generation and the
 pro-finite structure. Layer 7 treats change of fiber functor, with Bichon's theorem as its example.
@@ -105,6 +122,27 @@ pro-finite structure. Layer 7 treats change of fiber functor, with Bichon's theo
   counit is `ε[λ | v] = λ(v)`. Each `ω(X)` is a right comodule by `v ↦ Σᵢ eᵢ ⊗ [eᵢ^∨ | v]`, so that
   `c(λ, v) = [λ | v]`. Over an essentially small `C` this is Mathlib's `CategoryTheory.Limits.coend`
   of `(X, Y) ↦ ω(X)^∨ ⊗ ω(Y)` on a small model, computed in `ModuleCat k`.
+- **Corings, bialgebroids and Hopf algebroids over a base.** In §§1.0 and 2.0 only, `R` is a
+  `k`-algebra, not necessarily commutative, and `ω` takes values in finitely generated projective
+  right `R`-modules (in §2.0, `R`-bimodules that are finitely generated projective as right
+  modules), with `ω(X)^* = Hom_R(ω(X), R)` a left `R`-module. `Coend_R(ω)` is the quotient of
+  `⊕_X ω(X)^* ⊗_k ω(X)` by the relations `E` above, an `R`-bimodule; it is characterized by
+  `Nat(ω, ω ⊗_R M) ≅ Hom_{R-R}(Coend_R(ω), M)` for `R`-bimodules `M` (Hai 2008, (2.1.1)). An
+  *`R`-coring* is a comonoid in `R`-bimodules for `⊗_R`; a right comodule over it is a right
+  `R`-module `M` with a coassociative counital `R`-linear coaction `M → M ⊗_R L`. An
+  *`R`-coalgebroid*, *`R`-bialgebroid* (Takeuchi's `×_R`-bialgebra) and *Hopf algebroid* are as in
+  Hai 2008, §§1.2, 1.5 and 1.7: a bialgebroid carries two commuting `R`-bimodule structures, a
+  product and a unit `R ⊗_k R → L` (source and target maps `s, t : R → L`); it is a Hopf algebroid
+  when its Galois map `β(h ⊗ g) = h g₁ ⊗ g₂` is bijective, equivalently when it has an antipode in
+  Hai's sense, a map `∇(g) = g⁻ ⊗ g⁺` with `β⁻¹(h ⊗ g) = h g⁻ ⊗ g⁺` (Hai 2008, §1.7 and (1.7.3);
+  Schauenburg's `×_R`-Hopf algebras, Schauenburg 2000). For `R = k` these are a coalgebra, a
+  bialgebra and a Hopf algebra, the Galois map being bijective exactly when an antipode exists, with
+  `S(h) = (id ⊗ ε) β⁻¹(1 ⊗ h)`. For a commutative `B` and `ω` valued in `B`-modules (bimodules with
+  equal actions, tensor `⊗_B`), the two bimodule structures make `Coend_B(ω)` a `B ⊗_k B`-module,
+  and a bialgebroid is a `B ⊗_k B`-ring whose source and target images commute. A commutative Hopf
+  algebroid over a commutative `B` is the coordinate ring of an affine groupoid acting on `Spec B`
+  (Deligne 1990, 1.14–1.15, pp.116–117). `C` is *locally finite* if its Hom spaces are
+  finite-dimensional and its objects have finite length (EGNO, Definition 1.8.1).
 - **Multiplication, unit and antipode on the coend.** For a monoidal fiber functor with structure
   isomorphisms `J_{X,Y} : ω(X) ⊗ ω(Y) ≅ ω(X ⊗ Y)`, the product is
   `[λ | v] · [μ | w] = [(λ ⊗ μ) ∘ J_{X,Y}⁻¹ | J_{X,Y}(v ⊗ w)]` (a coefficient of `X ⊗ Y`, factors in
@@ -256,13 +294,54 @@ of copies of `M` is the category of finite comodules over the finite-dimensional
 
 Tau Ceti's comodule library as listed; Mathlib's monoidal and rigid category API.
 
-## Layer 1: coalgebra reconstruction and its functoriality
+## Layer 1: coring and coalgebra reconstruction and their functoriality
 
-The existence statement (an essentially small abelian `k`-linear category with an exact faithful
-finite-dimensional fiber is finite comodules over a coalgebra, compatibly with the fiber) is
-MotivesAndAlgebraicCycles §5.2, `coalgebra_reconstruction`. This layer identifies that coalgebra
-with the coend of the Conventions, and develops uniqueness, functoriality, the pro-finite dual, the
-finite case and the ind-completion. None of it uses a monoidal structure.
+§1.0 proves the reconstruction theorem over an arbitrary base algebra `R`. Over `k` the existence
+statement (an essentially small abelian `k`-linear category with an exact faithful
+finite-dimensional fiber is finite comodules over a coalgebra, compatibly with the fiber) is its
+case `R = k`, and is also MotivesAndAlgebraicCycles §5.2, `coalgebra_reconstruction`. The rest of the
+layer works over `k`: it identifies that coalgebra with the coend of the Conventions, and develops
+uniqueness, functoriality, the pro-finite dual, the finite case and the ind-completion. None of it
+uses a monoidal structure.
+
+### 1.0 Coring reconstruction over a base algebra
+
+Let `R` be a `k`-algebra, `C` an essentially small locally finite `k`-linear abelian category and
+`ω` an exact faithful `k`-linear functor from `C` to finitely generated projective right
+`R`-modules. Construct `L = Coend_R(ω)` with its `R`-bimodule structure, its universal property, its
+`R`-coring structure (`Δ` and `ε` defined through the universal property by the iterated and the
+identity coaction), and the lift `ω̃` of `ω` to right `L`-comodules finitely generated over `R`.
+Call an `R`-coring *semi-transitive* (Hai 2008, §2.1) when its right comodules are projective over
+`R`, every comodule is the filtered union of its subcomodules finitely generated over `R`, and the
+category of comodules finitely generated over `R` is locally finite. Prove the reconstruction
+theorem: `L` is semi-transitive and `ω̃` is an equivalence of abelian categories; conversely, for a
+semi-transitive `R`-coring `L` the forgetful functor of its comodules finitely generated over `R` is
+exact and faithful with projective values, and the comparison map `Coend_R(forget) → L` is an
+isomorphism of corings (Hai 2008, Theorem 2.1.2, after Deligne 1990 and Bruguières 1994, Théorème
+5.2). Coalgebroid maps out of `Coend_R(ω)` correspond to coactions on `ω` (Hai 2008, Lemmas 2.1.1
+and 2.2.2). *Route.* On a finite hull `⟨X⟩` (subquotients of finite sums of `X`), a finite abelian
+category since `C` is locally finite (EGNO, §1.8), choose a projective generator `P` and put
+`A = End(P)`, so that `Hom(P, −)` identifies `⟨X⟩` with finite-dimensional right `A`-modules; then
+`ω|⟨X⟩` is `Hom(P, −) ⊗_A M` for the `A`-`R`-bimodule `M = ω(P)`, and `Coend_R(ω|⟨X⟩) = M^* ⊗_A M`
+is the comatrix coring of `M`. Exactness and faithfulness of `ω` make `M` faithfully flat as a left
+`A`-module, and faithfully flat descent identifies comodules over `M^* ⊗_A M` with right
+`A`-modules. Pass to the filtered colimit over `X`.
+
+*Needs:* Mathlib `Abelian`, `Linear`, `Module.Projective`, `Module.FaithfullyFlat`,
+`CategoryTheory.Limits.coend`. Hai 2008, §2.1; Bruguières 1994; Deligne 1990; EGNO, §1.8.
+
+**Checks.**
+
+- `R = k`: an `R`-coring is a coalgebra, every comodule over a field is projective and is the union
+  of its finite-dimensional subcomodules (Tau Ceti `TauCeti.Subcomodule.iUnion_finiteSubcomodules_eq_univ`),
+  so every coalgebra is semi-transitive and the theorem is the equivalence of §1.1.
+- For `R = M_n(k)` and `C = Vect_fd(k)` with `ω(V) = V ⊗_k kⁿ` (row vectors, a right
+  `M_n(k)`-module), `Coend_R(ω) = (kⁿ)^* ⊗_k kⁿ` is `R` itself as an `R`-bimodule, with the trivial
+  coring structure `R ≅ R ⊗_R R`. Its comodules are all right `R`-modules, and the theorem is the
+  Morita equivalence of `Vect_fd(k)` with finitely generated right `M_n(k)`-modules. The coend is
+  not `k`, the coend of the identity fiber: the base is part of the data.
+- The trivial base change: for a commutative `B` and `ω = − ⊗_k B` on `Vect_fd(k)`,
+  `Coend_B(ω) = B ⊗_k B`, the trivial groupoid of `Spec B` (TannakianCategories §2.1).
 
 ### 1.1 The coend coalgebra and its universal coaction
 
@@ -271,20 +350,19 @@ structures on every `ω(X)`, and the resulting lift `ω̃ : C ⥤ FGComoduleCat 
 `ω̃ ⋙ forget = ω`. Prove that `Coend(ω)` is the filtered colimit of the duals `End(ω|⟨X⟩)^∨` of the
 finite-dimensional algebras of natural endomorphisms of `ω` restricted to the finite hulls `⟨X⟩`
 (subquotients of finite sums of `X`), and identify `Coend(ω)` with Mathlib's
-`CategoryTheory.Limits.coend` of `(X, Y) ↦ ω(X)^∨ ⊗ ω(Y)`. Prove that `ω̃` is an equivalence by
-identifying it with the equivalence of MotivesAndAlgebraicCycles §5.2 applied to the full underlying
-diagram of `C`, so that `Coend(ω)` is canonically isomorphic to the coalgebra constructed there.
-The isomorphism of the presentation `Coend(ω)` with that coalgebra is MotivesAndAlgebraicCycles
-§6.6 (the formal coefficient presentation is the coefficient module over a field) for
-`T₁ = T₂ = ω` on the full underlying diagram, and is imported, not reproved. Prove that `C` is
-locally finite (finite-dimensional Hom spaces and finite length, EGNO, Definition 1.8.1), with the
-length of `X` bounded by `dim ω(X)`. For `C = FGComoduleCat k B` with its forgetful functor,
-construct the coalgebra isomorphism `Coend(forget) ≅ B`, `[φ | m] ↦ c(φ, m)`, for an arbitrary
-coalgebra `B` (generalizing EGNO, Example 5.4.4(i), where `B = O(G)` for an affine group scheme
-`G`).
+`CategoryTheory.Limits.coend` of `(X, Y) ↦ ω(X)^∨ ⊗ ω(Y)`. Prove that `C` is locally finite, with
+the length of `X` bounded by `dim ω(X)`. Then `ω̃` is an equivalence: this is §1.0 for `R = k`
+(first Check there). Identify it with the equivalence of MotivesAndAlgebraicCycles §5.2 applied to
+the full underlying diagram of `C`, so that `Coend(ω)` is canonically isomorphic to the coalgebra
+constructed there; the isomorphism of the presentation `Coend(ω)` with that coalgebra is
+MotivesAndAlgebraicCycles §6.6 (the formal coefficient presentation is the coefficient module over a
+field) for `T₁ = T₂ = ω` on the full underlying diagram, and is imported, not reproved. For
+`C = FGComoduleCat k B` with its forgetful functor, construct the coalgebra isomorphism
+`Coend(forget) ≅ B`, `[φ | m] ↦ c(φ, m)`, for an arbitrary coalgebra `B` (generalizing EGNO, Example
+5.4.4(i), where `B = O(G)` for an affine group scheme `G`).
 
-*Needs:* §0.3; MotivesAndAlgebraicCycles §5.2 (`coalgebra_reconstruction` and the finite-hull
-equivalence) and §6.6 (the coefficient presentation over a field); Mathlib
+*Needs:* §§0.3, 1.0; MotivesAndAlgebraicCycles §5.2 (`coalgebra_reconstruction` and the finite-hull
+equivalence, for the comparison) and §6.6 (the coefficient presentation over a field); Mathlib
 `CategoryTheory.Limits.coend`. EGNO, §1.10 and Theorem 1.10.1.
 
 **Checks.**
@@ -380,7 +458,57 @@ abelian category (`IsGrothendieckAbelian`) with the finite comodules as a genera
 
 Layer 0; MotivesAndAlgebraicCycles §5.2; Mathlib `Ind`, `coend`, Grothendieck categories.
 
-## Layer 2: monoidal fiber functors, bialgebras and Hopf algebras
+## Layer 2: monoidal fiber functors, bialgebroids, bialgebras and Hopf algebras
+
+§2.0 is the monoidal reconstruction theorem over a base algebra; §§2.1–2.4 are its case `R = k`,
+developed with the explicit formulas of the Conventions, the converse constructions and the
+functoriality over `k`.
+
+### 2.0 Bialgebroids and Hopf algebroids over a base
+
+Let `R` be a `k`-algebra, `C` a `k`-linear monoidal category and `ω` a `k`-linear strong monoidal
+functor to `R`-bimodules (tensor product `⊗_R`, unit `R`) whose values are finitely generated
+projective as right `R`-modules. Prove that `L = Coend_R(ω)` is an `R`-coalgebroid (Hai 2008,
+Lemma 2.2.1), that `Coend_R` of a tensor product of two such functors is the `×_R`-product of their
+coends (Proposition 2.2.3), and that the monoidal structure `J` and `ω(𝟙) ≅ R` make `L` an
+`R`-bialgebroid; that if every object of `C` has a Mathlib right dual, `L` is a Hopf algebroid; and
+that if every object also has a left dual, `L` has an opposite antipode as well (Theorem 2.2.4).
+For `C` essentially small, locally finite and abelian and `ω` exact and faithful, prove that `ω̃` is
+a monoidal equivalence of `C` with the right `L`-comodules finitely generated over `R`, and the
+converse for bialgebroids semi-transitive as corings (Corollary 2.2.5); for `C` rigid, the
+Hopf algebroid form with its converse (Theorem 2.2.6). These are the base-algebra versions of
+EGNO, Theorem 5.4.1(1)–(3).
+
+**Commutative base.** Let `B` be commutative and `ω` take values in `B`-modules. For a commutative
+`k`-algebra `A` with `k`-algebra maps `p₁, p₂ : B → A` (a commutative `B ⊗_k B`-algebra), prove
+that monoidal natural transformations `ω ⊗_{B, p₁} A → ω ⊗_{B, p₂} A` correspond bijectively to
+`B ⊗_k B`-algebra maps `L → A`, naturally in `A`, with composition corresponding to convolution
+through `Δ`, and that when every object of `C` has a right dual all of them are invertible (the
+inverse at `X` is the transpose of the component at the dual, Deligne–Milne, Proposition 1.13).
+Deduce that this groupoid-valued functor on commutative `B ⊗_k B`-algebras is represented by
+`L_ab = L / I_ab`, with `I_ab` the two-sided ideal generated by all commutators: `Spec L_ab` is an
+affine `k`-groupoid acting on `Spec B`, the groupoid of tensor isomorphisms of `ω`. Prove that if
+`C` is braided and `ω` is braided for the flip of `B`-modules, then `L` is commutative and
+`L = L_ab` (the argument of §3.3, over `B`), so that `ω̃` is an equivalence of `C` with the
+representations of the affine groupoid `Spec L` acting on `Spec B`. For `k` perfect, `C` rigid,
+locally finite and abelian with `End(𝟙) = k`, `ω` exact and faithful and `B ≠ 0`, prove that `L` is
+projective and faithfully flat over `B ⊗_k B` (Bruguières 1994: the coend of such a fiber functor is
+a transitive quantum groupoid, and over a perfect field transitivity is projectivity and faithful
+flatness over `B ⊗_k B`).
+
+*Needs:* §1.0; Mathlib `MonoidalCategory`, `Functor.Monoidal`, `Functor.Braided`,
+`NatTrans.IsMonoidal`, `HasRightDual`, `HasLeftDual`, `Module.FaithfullyFlat`. Hai 2008, §§1.2–1.7
+and 2.2; Bruguières 1994; Schauenburg 2000; Deligne–Milne, Proposition 1.13.
+
+**Checks.**
+
+- `R = k`: `L` is the bialgebra of §2.1, a Hopf algebroid over `k` is a Hopf algebra (Hai 2008,
+  §1.7, Remark: `∇(h) = S(h₁) ⊗ h₂`), and `L_ab` is the abelianization of §2.5.
+- Scalar extension: if `ω = ω₀ ⊗_k B` for a monoidal fiber functor `ω₀` to `FGModuleCat k`, then
+  `Coend_B(ω) = Coend(ω₀) ⊗_k B ⊗_k B`, and the groupoid of tensor isomorphisms is the constant one
+  `Spec(Coend(ω₀)_ab) × Spec B × Spec B`. For `C = Vec_G = FGComoduleCat k k[G]`, `G` a finite
+  nonabelian group, `L = k[G] ⊗_k B ⊗_k B` is not commutative, and `L_ab = k[G_ab] ⊗_k B ⊗_k B`.
+- `C = Vect_fd(k)` with `ω = − ⊗_k B`: `L = B ⊗_k B`, the trivial groupoid `Spec B × Spec B`.
 
 ### 2.1 The bialgebra structure on the coend
 
@@ -409,7 +537,8 @@ of §0.1. Prove that `⊗` on `C` is biexact.
 
 State and prove `bialgebra_reconstruction`: `C` is monoidally equivalent to `FGComoduleCat k
 Coend(ω)` by `ω̃`, compatibly with the fiber functors by a monoidal natural isomorphism (stated
-between the composites with the forgetful functors to `SemimoduleCat k` of §0.1). Prove the
+between the composites with the forgetful functors to `SemimoduleCat k` of §0.1). This is the case
+`R = k` of §2.0 (Hai 2008, Corollary 2.2.5), transported to Tau Ceti's comodule categories. Prove the
 converse direction: for a bialgebra `H`, the bialgebra `Coend(forget)` is isomorphic to `H` by the
 isomorphism of §1.1, which is a bialgebra isomorphism. Upgrade the equivalence of §1.2 to an
 equivalence between monoidal fibered categories (monoidal `C`, monoidal fiber functor; morphisms
@@ -421,7 +550,7 @@ equivalence of
 comodule categories that is monoidal over the forgetful functors is corestriction along a bialgebra
 isomorphism.
 
-*Needs:* §§1.2, 2.1.
+*Needs:* §§1.2, 2.0, 2.1.
 
 **Checks.**
 
@@ -444,14 +573,16 @@ Conventions is well defined and satisfies both convolution identities
 Hopf algebra (Mathlib `HopfAlgebra`) and the monoidal equivalence `ω̃` carries the chosen right
 duals of `C` to Tau Ceti's antipode-twisted duals (`TauCeti.FGComoduleCat.instRightRigidCategory`).
 Prove the abstract form `exists_antipode_of_rightRigid`: a bialgebra over a field whose finite
-comodules form a right-rigid monoidal category has an antipode. No commutativity is assumed; the
+comodules form a right-rigid monoidal category has an antipode. It is the case `R = k` of §2.0:
+the coend of the forgetful functor is a Hopf algebroid over `k`, and `S(h) = (id ⊗ ε) β⁻¹(1 ⊗ h)`
+(Conventions). No commutativity is assumed; the
 commutative case is MotivesAndAlgebraicCycles §6.2, `exists_antipode_of_rigid_finite_comodules`,
 which follows from this one. Prove uniqueness of the antipode from uniqueness of duals (EGNO,
 Remark 5.4.2), compatibly with Mathlib's convolution uniqueness statements in
 `Mathlib.RingTheory.HopfAlgebra.Convolution`, and EGNO, Theorem 5.4.1(2): monoidal fibered
 categories with right duals correspond to Hopf algebras.
 
-*Needs:* §2.2; Tau Ceti `Finite/RightRigid`. EGNO, §5.3, Proposition 5.3.1, Theorem 5.4.1.
+*Needs:* §§2.0, 2.2; Tau Ceti `Finite/RightRigid`. EGNO, §5.3, Proposition 5.3.1, Theorem 5.4.1.
 
 **Checks.**
 
@@ -835,37 +966,63 @@ correspond to bialgebra maps `ι : MonoidAlgebra k Γ → Coend(ω)`. Call the p
 - In `Rep(𝔾_m × G)` the shift `L_n = (weight n character) ⊠ k` gives `ι(single n 1) = t^n ⊗ 1`, and
   `π ∘ ι = id` for the grading of §5.1's first Check.
 
-### 5.4 Radford's projection theorem for group algebras
+### 5.4 Radford's projection theorem
 
-Let `Γ` be abelian, `K = MonoidAlgebra k Γ`, and `H` a Hopf algebra with Hopf algebra maps
-`ι : K → H` and `π : H → K` with `π ∘ ι = id`. Construct the category of Yetter–Drinfeld modules
-over `K`: `Γ`-graded vector spaces with a `Γ`-action preserving the grading, braided by
-`c(v ⊗ w) = |v| · w ⊗ v` for homogeneous `v`. Prove that the right coinvariants
-`R = H^{co π} = {h | h₁ ⊗ π(h₂) = h ⊗ 1}` form a Hopf algebra in this braided category, with
-`Γ`-action `γ · h = ι(γ) h ι(γ)⁻¹` and coproduct `Δ_R(h) = h₁ ι(S π(h₂)) ⊗ h₃`, and that
-multiplication `R ⊗ K → H` is a Hopf algebra isomorphism from the biproduct (bosonization)
-`R # K` (Radford 1985, Theorem 3). Prove that when the `Γ`-action on `R` is diagonal by a
-bicharacter this biproduct is HopfologicalAlgebra §7.3's bosonization. For commutative `H`, prove
-that `R` is an ordinary commutative Hopf algebra `O(Π)` with `Π = ker(Spec ι)`, and that
-`H ≅ O(Π ⋊ D(Γ))` agrees with Tau Ceti's semidirect-product coordinate Hopf algebra
-(`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SemidirectProduct`). Apply this to a split pair
-`(ι, π)` of §5.3: the group of the fiber functor is a semidirect product of the grading torus and
-the kernel of its action on the invertible objects.
+Let `K` and `H` be Hopf algebras over `k`, neither assumed commutative or cocommutative, with Hopf
+algebra maps `ι : K → H` and `π : H → K` such that `π ∘ ι = id`. Construct the braided monoidal
+category `YD(K)` of left-left Yetter–Drinfeld modules over `K`: left `K`-modules `V` with a left
+`K`-coaction `v ↦ v₋₁ ⊗ v₀` satisfying `δ(h · v) = h₁ v₋₁ S(h₃) ⊗ h₂ · v₀`, with the tensor product
+of modules and comodules and the braiding `c(v ⊗ w) = v₋₁ · w ⊗ v₀` (Andruskiewitsch–Schneider,
+§1.2), and Hopf algebras in it (Mathlib `CategoryTheory.HopfObj`). Prove that the right coinvariants
+`R = H^{co π} = {h | h₁ ⊗ π(h₂) = h ⊗ 1}` form a Hopf algebra in `YD(K)`, a subalgebra of `H`, with
+the adjoint action `x · r = ι(x₁) r ι(S x₂)`, the coaction `r ↦ π(r₁) ⊗ r₂` and the coproduct
+`Δ_R(r) = r₁ ι(S π(r₂)) ⊗ r₃`; that the biproduct (bosonization) `R # K`, with multiplication
+`(r # x)(s # y) = r (x₁ · s) # x₂ y` and comultiplication
+`Δ(r # x) = r⁽¹⁾ # (r⁽²⁾)₋₁ x₁ ⊗ (r⁽²⁾)₀ # x₂`, is a Hopf algebra; and that `r # x ↦ r ι(x)` is a
+Hopf algebra isomorphism `R # K ≅ H`, with inverse `h ↦ ϑ(h₁) # π(h₂)` for
+`ϑ(h) = h₁ ι(S π(h₂))` (Radford 1985, Theorem 3; Andruskiewitsch–Schneider, §1.5). Conversely, for
+every Hopf algebra `R` in `YD(K)`, `π(r # x) = ε(r) x` and `ι(x) = 1 # x` are Hopf algebra maps with
+`π ∘ ι = id` and `(R # K)^{co π} = R`. Package this as an equivalence between the category of
+split Hopf algebra projections onto `K` and the category of Hopf algebras in `YD(K)`. Under §§1.2
+and 2.2, `ι` corresponds to a monoidal functor `FGComoduleCat k K ⥤ C` and `π` to a lift of the
+fiber functor to `FGComoduleCat k K`, compatible with fiber functors and composing to the identity,
+so the theorem decomposes `Coend(ω)` for every such split pair.
 
-*Needs:* §§5.1, 5.3; HopfologicalAlgebra §7.3; Tau Ceti `CommHopfAlgCat/SemidirectProduct`.
-Radford 1985.
+Corollaries:
+
+- **Abelian group algebras.** For `K = MonoidAlgebra k Γ` with `Γ` abelian, `YD(K)` is the category
+  of `Γ`-graded vector spaces with a `Γ`-action preserving the grading, braided by
+  `c(v ⊗ w) = |v| · w ⊗ v` for homogeneous `v`; the action on `R` is
+  `γ · h = ι(γ) h ι(γ)⁻¹`. When the action is diagonal by a bicharacter, the biproduct is
+  HopfologicalAlgebra §7.3's bosonization. Applied to a split pair `(ι, π)` of §5.3, the group of
+  the fiber functor is a semidirect product of the grading torus and the kernel of its action on
+  the invertible objects.
+- **Commutative `H`.** If `H` is commutative, so are `K` and `R`; then `R` is an ordinary
+  commutative Hopf algebra `O(Π)` with `Π = ker(Spec ι)`, and `H ≅ O(Π ⋊ Spec K)` agrees with Tau
+  Ceti's semidirect-product coordinate Hopf algebra
+  (`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SemidirectProduct`).
+
+*Needs:* §§1.2, 2.2, 5.1, 5.3; Mathlib `CategoryTheory.HopfObj`, `BraidedCategory`,
+`HopfAlgebra`; HopfologicalAlgebra §7.3; Tau Ceti `CommHopfAlgCat/SemidirectProduct`. Radford 1985,
+Theorem 3; Andruskiewitsch–Schneider, §§1.2 and 1.5.
 
 **Checks.**
 
 - Sweedler's four-dimensional Hopf algebra `H₄` (`g² = 1`, `x² = 0`, `gx = −xg`, `Δg = g ⊗ g`,
-  `Δx = x ⊗ 1 + g ⊗ x`, characteristic not two) with `Γ = ℤ/2`, `ι` the inclusion of `k[g]` and
+  `Δx = x ⊗ 1 + g ⊗ x`, characteristic not two) with `K = k[ℤ/2]`, `ι` the inclusion of `k[g]` and
   `π(x) = 0`: `R = k[x]/(x²)` with `x` primitive in the super braiding, the exterior superalgebra;
   `x ∈ H^{co π}` because `x₁ ⊗ π(x₂) = x ⊗ 1 + g ⊗ π(x)`.
-- `H = K` with `ι = π = id` gives `R = k`.
+- `H = K` with `ι = π = id` gives `R = k`; `H = R₀ ⊗ K` for an ordinary Hopf algebra `R₀`, with
+  `ι` and `π` the inclusion and projection of the second factor, gives `R = R₀` with trivial action
+  and coaction, where the braiding is the flip.
+- A nonabelian case: for a finite group `G = N ⋊ Q`, `H = k[G]`, `K = k[Q]`, `R = k[N]` with `Q`
+  acting by conjugation and the coaction `n ↦ 1 ⊗ n`; the braiding of `YD(K)` on `R` is again the
+  flip, and `R # K = k[N ⋊ Q]`.
 
 ### Dependencies
 
-Layers 0–2; HopfologicalAlgebra §7.3; Tau Ceti weight decomposition and semidirect products.
+Layers 0–2; Mathlib `CategoryTheory.HopfObj`; HopfologicalAlgebra §7.3; Tau Ceti weight
+decomposition and semidirect products.
 
 ## Layer 6: subcategories, quotients and the pro-finite structure
 
@@ -1087,28 +1244,32 @@ Layers 2 and 4; MotivesAndAlgebraicCycles §§6.5, 6.6, 6.8; for §7.3, §2.6 an
 
 ## Scope and ownership
 
-This roadmap owns: the coend coalgebra of a fiber functor and the identification of its lift `ω̃`
-with the equivalence of MotivesAndAlgebraicCycles §5.2 (the underlying isomorphism of the
-presentation with that coalgebra is its §6.6), its uniqueness, functoriality, pro-finite dual,
-finite case and ind-completion; the bialgebra, antipode and bijective-antipode reconstruction for
-monoidal fiber functors with no symmetry hypothesis, with the corresponding categorical
-equivalences; tensor endomorphisms of nonsymmetric fiber functors and the abelianization;
-coquasitriangular and cotriangular structures and braided reconstruction; cocycle twists of fiber
-functors and the analysis of nonsymmetric fiber functors on symmetric categories; graded fiber
-functors, gradings of monoidal categories, invertible objects and Radford's projection theorem for
-group algebras of abelian groups; the dictionary between subcategories, quotient categories,
-sub-bialgebras, Hopf subalgebras and quotient Hopf algebras for arbitrary Hopf algebras over a
-field, finite generation and the pro-finite structure; bi-Galois objects of pairs of fiber
-functors, Ulbrich's theorem and Schauenburg's monoidal Morita theory; the coend for monoidal
-functors from non-abelian rigid categories, the Hopf algebras `B(E)` and `B(E, F)` as coends of
-Temperley–Lieb fiber functors, the identification of the Hopf algebra reconstructed from tilting
-modules for `U_q(sl₂)` with `O(SL_q(2))`, and Bichon's monoidal equivalences. It also owns the comodule API
-of Layer 0 not yet in Tau Ceti, except what TemperleyLieb §8.2 owns (below).
+This roadmap owns: coring, bialgebroid and Hopf algebroid reconstruction for fiber functors with
+values in modules over a `k`-algebra, with the groupoid of tensor isomorphisms over a commutative
+base and the commutativity of the coend of a symmetric fiber functor; the coend coalgebra of a fiber
+functor and the identification of its lift `ω̃` with the equivalence of MotivesAndAlgebraicCycles
+§5.2 (the underlying isomorphism of the presentation with that coalgebra is its §6.6), its
+uniqueness, functoriality, pro-finite dual, finite case and ind-completion; the bialgebra, antipode
+and bijective-antipode reconstruction for monoidal fiber functors with no symmetry hypothesis, with
+the corresponding categorical equivalences; tensor endomorphisms of nonsymmetric fiber functors and
+the abelianization; coquasitriangular and cotriangular structures and braided reconstruction;
+cocycle twists of fiber functors and the analysis of nonsymmetric fiber functors on symmetric
+categories; graded fiber functors, gradings of monoidal categories, invertible objects,
+Yetter–Drinfeld modules over an arbitrary Hopf algebra and Radford's projection theorem; the
+dictionary between subcategories, quotient categories, sub-bialgebras, Hopf subalgebras and quotient
+Hopf algebras for arbitrary Hopf algebras over a field, finite generation and the pro-finite
+structure; bi-Galois objects of pairs of fiber functors, Ulbrich's theorem and Schauenburg's
+monoidal Morita theory; the coend for monoidal functors from non-abelian rigid categories, the Hopf
+algebras `B(E)` and `B(E, F)` as coends of Temperley–Lieb fiber functors, the identification of the
+Hopf algebra reconstructed from tilting modules for `U_q(sl₂)` with `O(SL_q(2))`, and Bichon's
+monoidal equivalences. It also owns the comodule API of Layer 0 not yet in Tau Ceti, except what
+TemperleyLieb §8.2 owns (below).
 
 It does not own:
 
-- **Coalgebra reconstruction itself and the symmetric theory.** MotivesAndAlgebraicCycles §5.2
-  owns `coalgebra_reconstruction`; its §§6.1–6.3 own neutral fiber data, the commutative
+- **Coalgebra reconstruction over a field and the symmetric theory.** MotivesAndAlgebraicCycles
+  §5.2 owns `coalgebra_reconstruction` over a field, the case `R = k` of §1.0 here, with which §1.1
+  identifies it; its §§6.1–6.3 own neutral fiber data, the commutative
   reconstruction, finite-type and connectedness criteria and Proposition 2.21 for affine group
   schemes; §6.6 owns the coefficient module of two representations of one diagram, its formal
   presentation with commuting left and right coactions, and their identification over a field,
@@ -1123,8 +1284,13 @@ It does not own:
   only identifies underlying Hopf algebras.
 - **Braided graded ambients and Nichols algebras.** HopfologicalAlgebra §7.3 owns the
   bicharacter-braided category of graded vector spaces, Nichols algebras and the Radford–Majid
-  bosonization in that ambient; §5.4 here owns the projection theorem and Yetter–Drinfeld modules
-  over group algebras of abelian groups with arbitrary grading-preserving action.
+  bosonization in that ambient; §5.4 here owns Yetter–Drinfeld modules over an arbitrary Hopf
+  algebra, the biproduct and the projection theorem, of which the diagonal case of §7.3 is an
+  instance.
+- **Symmetric fiber functors over a base.** The TannakianCategories roadmap owns tensor categories
+  with symmetric fiber functors over commutative `k`-algebras and `k`-schemes, faithful flatness of
+  their groupoids over an arbitrary field, gerbes, descent and deformations; it obtains Deligne's
+  reconstruction theorem for groupoids from §§1.0 and 2.0 here.
 - **Monoidal forgetful functor and monoidal corestriction.** TemperleyLieb §8.2 owns the strong
   monoidal structure on `forget₂ (FGComoduleCat R H) (ModuleCat R)` and on
   `TauCeti.FGComoduleCat.corestrict` along bialgebra maps, for every bialgebra; §0.1 here uses them.
@@ -1136,8 +1302,8 @@ It does not own:
   F-symbols.
 
 Out of scope: quasi-fiber functors and quasi-Hopf algebras (EGNO, §§5.12–5.13); weak Hopf algebras
-and multi-fusion reconstruction (EGNO, §7.23); fiber functors with values in modules over a ring
-other than a field, and fiber functors into a general tensor category (the relative reconstruction
+and multi-fusion reconstruction (EGNO, §7.23); fiber functors over a base ring `k` that is not a
+field, and fiber functors into a general tensor category (the relative reconstruction
 of MotivesAndAlgebraicCycles §6.4 covers the case it states); existence theorems for fiber
 functors (Deligne's theorem, EGNO, §9.9); exact sequences of tensor categories.
 
@@ -1156,15 +1322,18 @@ Mathlib at the pin of this repository's Lake manifest.
   `Monoidal.fromInducedMonoidal` (the monoidal structure of the inducing functor),
   `BraidedCategory`, `SymmetricCategory`, `ExactPairing`, `HasRightDual`, `HasLeftDual`,
   `RightRigidCategory`, `LeftRigidCategory`, `RigidCategory`,
-  `BraidedCategory.rigidCategoryOfRightRigidCategory`; `FGModuleCat k` with its rigid symmetric
-  monoidal structure; `ModuleCat.equivalenceSemimoduleCat`.
+  `BraidedCategory.rigidCategoryOfRightRigidCategory`, `CategoryTheory.HopfObj` (Hopf algebras in
+  a braided category, §5.4); `FGModuleCat k` with its rigid symmetric monoidal structure;
+  `ModuleCat.equivalenceSemimoduleCat`.
 - Algebra: `Coalgebra`, `Bialgebra`, `HopfAlgebra` (antipode not assumed bijective),
   `HopfAlgebra.antipode`, coalgebra and bialgebra maps and equivalences (`→ₗc`, `→ₐc`, `≃ₗc`,
   `≃ₐc`), `Submodule.IsCoideal`, `Ideal.IsHopfIdeal` with `Ideal.IsTwoSided` and the quotient Hopf
   algebra, `GroupLike`, `IsGroupLikeElem`, `MonoidAlgebra` with its bialgebra structure,
   `WithConv` and the convolution uniqueness of the antipode in
   `Mathlib.RingTheory.HopfAlgebra.Convolution`, `Coalgebra.Repr` (representations of `Δ x`, used to
-  write the axioms of `CoquasitriangularStructure`), `Module.Dual`.
+  write the axioms of `CoquasitriangularStructure`), `Module.Dual`, `Module.Projective` and
+  `Module.FaithfullyFlat` (§§1.0, 2.0). Mathlib has no corings, coalgebroids or bialgebroids over
+  a noncommutative base; §§1.0 and 2.0 build them.
 
 ### From Tau Ceti
 
@@ -1202,7 +1371,8 @@ Mathlib at the pin of this repository's Lake manifest.
 
 - §5.2: `coalgebra_reconstruction` (an essentially small `K`-linear abelian category with exact
   faithful `ω : C ⥤ FGModuleCat K` is equivalent to `FGComoduleCat K B` compatibly with `ω`), and the
-  finite case through the representing projective object; used in §1.1.
+  finite case through the representing projective object; used in §1.1 for the comparison with the
+  case `R = k` of §1.0.
 - §§6.1–6.3: neutral fiber data, the coefficient Hopf algebra `B` and `G_ω`,
   `neutralTannakian_recognition`, `exists_antipode_of_rigid_finite_comodules` (commutative case),
   finite and finite-type criteria and Deligne–Milne Proposition 2.21 for affine group schemes; used
@@ -1264,8 +1434,21 @@ Mathlib at the pin of this repository's Lake manifest.
   and Monographs 205, American Mathematical Society (2015). §§1.8–1.10, 5.1–5.4, 5.14, 6.3, 7.12,
   8.3.
 - [DM] P. Deligne, J. S. Milne, *Tannakian categories*, in *Hodge Cycles, Motives, and Shimura
-  Varieties*, Lecture Notes in Mathematics 900, Springer (1982), 101–228. Proposition 2.14,
-  Theorem 2.11, Proposition 2.21.
+  Varieties*, Lecture Notes in Mathematics 900, Springer (1982), 101–228. Proposition 1.13,
+  Proposition 2.14, Theorem 2.11, Proposition 2.21.
+- [Del90] P. Deligne, *Catégories tannakiennes*, in *The Grothendieck Festschrift*, Vol. II,
+  Progress in Mathematics 87, Birkhäuser (1990), 111–195. 1.12 and 1.14–1.15, pp.116–117.
+- [Bru] A. Bruguières, *Théorie tannakienne non commutative*, Communications in Algebra 22 (1994),
+  5817–5860. Théorème 5.2 (as cited by [Hai], Theorem 2.1.2); the correspondence between
+  nonsymmetric Tannakian categories and transitive quantum groupoids, and the characterization of
+  transitivity over a perfect field (as summarized in Zbl 0808.18005).
+- [Hai] Phùng Hồ Hải, *Tannaka–Krein duality for Hopf algebroids*, Israel Journal of Mathematics
+  167 (2008), 193–225, arXiv:math/0206113. §§1.2, 1.5, 1.7; Lemma 2.1.1, Theorem 2.1.2; Lemmas
+  2.2.1–2.2.2, Proposition 2.2.3, Theorem 2.2.4, Corollary 2.2.5, Theorem 2.2.6 (numbering of the
+  arXiv version).
+- [Sch00] P. Schauenburg, *Duals and doubles of quantum groupoids (`×_R`-Hopf algebras)*, in *New
+  Trends in Hopf Algebra Theory*, Contemporary Mathematics 267, American Mathematical Society
+  (2000), 273–299.
 - [JS] A. Joyal, R. Street, *An introduction to Tannaka duality and quantum groups*, in *Category
   Theory (Como, 1990)*, Lecture Notes in Mathematics 1488, Springer (1991), 413–492. §8,
   Proposition 3; §10, Proposition 3.
@@ -1274,7 +1457,10 @@ Mathlib at the pin of this repository's Lake manifest.
 - [Ulb] K.-H. Ulbrich, *Fiber functors of finite dimensional comodules*, Manuscripta Mathematica 65
   (1989), 39–46.
 - [Rad] D. E. Radford, *The structure of Hopf algebras with a projection*, Journal of Algebra 92
-  (1985), 322–347.
+  (1985), 322–347. Theorem 3.
+- [AS] N. Andruskiewitsch, H.-J. Schneider, *Pointed Hopf algebras*, in *New Directions in Hopf
+  Algebras*, MSRI Publications 43, Cambridge University Press (2002), 1–68, arXiv:math/0110136.
+  §1.2 (Yetter–Drinfeld modules), §1.5 (biproducts).
 - [Tak71] M. Takeuchi, *Free Hopf algebras generated by coalgebras*, Journal of the Mathematical
   Society of Japan 23 (1971), 561–582. Theorem 11.
 - [Kas] C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Springer (1995). §VIII.5.

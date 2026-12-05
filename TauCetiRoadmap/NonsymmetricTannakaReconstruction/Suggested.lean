@@ -26,8 +26,13 @@ with identity structure maps, by Mathlib's `Monoidal.fromInducedMonoidal`, since
 induces the tensor product of comodules along it.
 
 Headline theorems of the README that are not statable at the pins:
-* Radford's projection theorem (README §5.4): the pins have no Yetter–Drinfeld modules, no Hopf
-  algebras in a braided monoidal category and no biproduct (bosonization) `R # K`.
+* Coring, bialgebroid and Hopf algebroid reconstruction over a base algebra `R` (README §§1.0
+  and 2.0), whose case `R = k` is `bialgebra_reconstruction` below: the pins have no corings,
+  coalgebroids, bialgebroids or Hopf algebroids over a noncommutative base and no comodules over
+  them.
+* Radford's projection theorem (README §5.4): the pins have Hopf monoids in a braided category
+  (`CategoryTheory.HopfObj`) but no Yetter–Drinfeld modules and no biproduct (bosonization)
+  `R # K`.
 * Ulbrich's theorem, the bi-Galois property of `Coend(ω₁, ω₂)` and Schauenburg's description of
   monoidal equivalences of comodule categories by bi-Galois objects (README §§7.1–7.2): the pins
   have no cotensor product `M □_H A` of a right and a left comodule (Tau Ceti has only the
@@ -89,8 +94,8 @@ variable (k : Type u) [Field k]
 /-- **Bialgebra reconstruction.** An essentially small `k`-linear abelian monoidal category
 with a monoidal fiber functor is monoidally equivalent to finite right comodules over a
 bialgebra, compatibly with the fiber functor by a monoidal natural isomorphism. No symmetry,
-braiding or rigidity is assumed, and the bialgebra need not be commutative. README §2.2; EGNO,
-Theorem 5.4.1(1). -/
+braiding or rigidity is assumed, and the bialgebra need not be commutative. README §2.2, the case
+`R = k` of the bialgebroid reconstruction of §2.0; EGNO, Theorem 5.4.1(1). -/
 theorem bialgebra_reconstruction (C : Type v) [Category.{u} C] [EssentiallySmall.{u} C]
     [Abelian C] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C]
     [MonoidalLinear k C]
