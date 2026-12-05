@@ -148,7 +148,7 @@ theorem antipode_bijective_iff_hasLeftDual (H : Type u) [Ring H] [HopfAlgebra k 
 
 /-- **Tensor automorphisms of a nonsymmetric fiber.** For a Hopf algebra over a field, not
 necessarily commutative, algebra-valued points act bijectively on tensor automorphisms of
-scalar extension of finite comodules. README §2.5; Saavedra Rivano, Ch. II, §2. -/
+scalar extension of finite comodules. README §2.5; Saavedra Rivano 1972. -/
 theorem fgPointTensorIsoHom_bijective (H : Type u) [Ring H] [HopfAlgebra k H]
     (A : Type u) [CommRing A] [Algebra k A] :
     Function.Bijective (TauCeti.Tannaka.fgPointTensorIsoHom k H A) := by
