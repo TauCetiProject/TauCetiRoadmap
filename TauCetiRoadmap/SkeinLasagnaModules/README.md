@@ -44,15 +44,15 @@ and proves the following headline theorems.
 - *Blob homology.* The blob complex `B_*(W; L)` built from lasagna fillings has `H₀ = S₀²(W; L)`;
   for the ball it is quasi-isomorphic, over a field, to `KhR₂(L)` in degree zero.
 
-The Gl2LinkHomologyFunctoriality roadmap (open PR 3771) supplies the
+The Gl2LinkHomologyFunctoriality roadmap supplies the
 honest gl(2) link homology of oriented links in abstract three-spheres, functorial under surfaces
 in abstract `S³ × [0, 1]` thanks to the sweep-around move; Layer 1 here adds the framed
-normalization of Morrison–Walker–Wedrich. The SurfacesInFourManifolds roadmap (open PR 3781) supplies embedded
+normalization of Morrison–Walker–Wedrich. The SurfacesInFourManifolds roadmap supplies embedded
 framed surfaces in four-manifolds, their isotopies, push-offs and normal Euler numbers.
 [FourManifolds](../FourManifolds/README.md) supplies framed-link two-handlebodies and
 [GeometricTopology](../GeometricTopology/README.md) collars, gluing, handle attachment and
 connected sum. The EquivariantKhovanovHomology
-roadmap (open PR 3774) supplies Lee's theorem and Rasmussen's invariant for the last layers.
+roadmap supplies Lee's theorem and Rasmussen's invariant for the last layers.
 
 Layer 1 defines the framed gl(2) theory `KhR₂` and its Lee and equivariant versions. Layer 2 makes
 it a lasagna algebra: an algebra over the operad of four-balls with holes and surfaces. Layer 3
@@ -75,7 +75,7 @@ is the Lee module and the lasagna `s`-invariants, and Layer 8 the blob complex.
    admitting an orientation-preserving diffeomorphism to the round `S³`, the diffeomorphism not
    chosen; an *abstract 4-ball* is an oriented four-manifold with boundary admitting an
    orientation-preserving diffeomorphism to `D⁴`; an *abstract `S³ × [0, 1]`* likewise
-   (Gl2LinkHomologyFunctoriality (PR 3771) §§8.1, 8.3). The boundary of an abstract 4-ball is an abstract
+   (Gl2LinkHomologyFunctoriality §§8.1, 8.3). The boundary of an abstract 4-ball is an abstract
    3-sphere.
 3. **Framed links.** A framed oriented link with `n` labelled components in an oriented
    three-manifold `Y` is a Tau Ceti `TauCeti.SmoothLinkEmbedding` together with, for each component
@@ -85,7 +85,7 @@ is the Lee module and the lasagna `s`-invariants, and Layer 8 the blob complex.
    A link in the boundary of `W` is a framed link in `∂W` (`BoundaryFramedLink`). Links may be
    empty.
 4. **Linking and the framing number.** For a framed link `L` in an abstract 3-sphere `S`, `lk_S`
-   is the linking number of GeometricTopology §4.3 transported along any orientation-preserving
+   is the linking number of GeometricTopology §§4.1, 4.3 transported along any orientation-preserving
    diffeomorphism `S ≅ S³` (it does not depend on the choice). The *framing number* is
    `w_S(L) := lk_S(L, L^f) = Σᵢ frᵢ + 2 Σ_{i<j} lk_S(Kᵢ, Kⱼ)`, where `L^f` is the push-off and
    `frᵢ = lk_S(Kᵢ, Kᵢ^f)` is the framing coefficient of `Kᵢ`. It satisfies `w_{−S}(L) = −w_S(L)`.
@@ -93,7 +93,7 @@ is the Lee module and the lasagna `s`-invariants, and Layer 8 the blob complex.
 5. **Surfaces.** Surfaces are compact oriented smooth surfaces, possibly disconnected, possibly
    with closed components, possibly empty, properly and neatly embedded, with a normal framing
    (a trivialization of the normal bundle) restricting on each boundary link to its framing. They
-   are the framed surfaces of the SurfacesInFourManifolds roadmap (open PR 3781). A surface in an abstract
+   are the framed surfaces of the SurfacesInFourManifolds roadmap. A surface in an abstract
    `S³ × [0, 1]` whose boundary is `−L₀ ⊔ L₁` (outward normal first) is a cobordism from `L₀` to
    `L₁`. In a filling, `Σ ⊂ W ∖ ⋃ int Bᵢ` is a cobordism from `⊔ Lᵢ ⊂ ⊔ ∂Bᵢ` to `L ⊂ ∂W`; each
    `∂Bᵢ` carries the boundary orientation of `Bᵢ`.
@@ -102,9 +102,9 @@ is the Lee module and the lasagna `s`-invariants, and Layer 8 the blob complex.
    normalization of Morrison–Walker–Wedrich: the `0`-framed unknot has `KhR₂(U) = R[X]/(X²){−1}`,
    with `1` in bidegree `(0, −1)` and `X` in `(0, 1)`, counit `ε(1) = 0`, `ε(X) = 1`; a framed
    cobordism `Σ` induces a map of bidegree `(0, −χ(Σ))`, and each dot adds `2`. Relative to the
-   quantum degree `j` of KhovanovHomology and Gl2LinkHomologyFunctoriality (PR 3771, in which `1` has
+   quantum degree `j` of KhovanovHomology and Gl2LinkHomologyFunctoriality (in which `1` has
    degree `+1` and cobordism maps have degree `χ`), `q = −j − w` (§1.2). In `j`, `X` and `T` have
-   degrees `−2` and `−4`, as in KhovanovHomology and EquivariantKhovanovHomology (PR 3774); `q` is
+   degrees `−2` and `−4`, as in KhovanovHomology and EquivariantKhovanovHomology; `q` is
    the published lasagna normalization, kept because the handle formulas and `s`-invariants of
    Manolescu–Neithalath and Ren–Willis are stated in it.
 7. **Bidegree of a filling.** `deg F := Σᵢ deg vᵢ + (0, −χ(Σ))` for homogeneous labels
@@ -117,7 +117,7 @@ is the Lee module and the lasagna `s`-invariants, and Layer 8 the blob complex.
    when `[L] ≠ 0` in `H₁(W; ℤ)`, and otherwise a torsor under `H₂(W; ℤ)`, which injects into
    `H₂(W, L; ℤ)` because `H₂(L) = 0`. For `α, β ∈ H₂^L(W)`, the product `α · β ∈ ℤ` counts
    intersections of transverse representatives, one pushed off the other along the framing of `L`
-   (Ren–Willis, §4.1); on `H₂(W)` it is the intersection form.
+   (Ren–Willis, §2.4, after Proposition 2.10); on `H₂(W)` it is the intersection form.
 10. **Names.** Backticked names without a library prefix are declared in `Suggested.lean`, in the
     namespace `TauCetiRoadmap.SkeinLasagnaModules`; all other targets are described in prose.
     Suggested home: `TauCeti/LowDimTopology/Lasagna/`.
@@ -133,12 +133,12 @@ orientation of a component `Kᵢ`, which changes `w` by `−4 lk(Kᵢ, L ∖ K�
 
 For an (unframed) surface `Σ` in an abstract `S³ × [0, 1]` from `L₀` to `L₁`, define the relative
 self-intersection `e(Σ) := Σ · Σ^f`, where `Σ^f` is a push-off of `Σ` transverse to it whose
-boundary is the framing push-off of `L₀ ⊔ L₁` (SurfacesInFourManifolds, PR 3781: push-offs and normal Euler
+boundary is the framing push-off of `L₀ ⊔ L₁` (SurfacesInFourManifolds: push-offs and normal Euler
 numbers relative to boundary framings). Prove `e(Σ) = w(L₁) − w(L₀)`, additivity under composition,
 and `e(Σ) = 0` when the boundary framings extend to a normal framing of `Σ`. In particular framed
 cobordisms preserve `w`.
 
-*Needs:* GeometricTopology §4.3 (linking numbers); SurfacesInFourManifolds (PR 3781, normal framings,
+*Needs:* GeometricTopology §4.3 (linking numbers); SurfacesInFourManifolds (normal framings,
 push-offs, relative normal Euler number); AlgebraicTopology §6.3 (fundamental classes, for the
 intersection count); DeRhamCohomologyAndDuality Layer 5 (transversality).
 
@@ -155,7 +155,7 @@ intersection count); DeRhamCohomologyAndDuality Layer 5 (transversality).
 
 Let `Kh_gl2(S, L; R)` be the gl(2) homology of an oriented link in an abstract 3-sphere and
 `Kh_gl2(Y, Σ; R)` the map of a cobordism in an abstract `S³ × [0, 1]`, for every coefficient ring
-with a map `Λ₂ → R` (Gl2LinkHomologyFunctoriality (PR 3771) §8.3), with its bigrading `(i, j)`. Define
+with a map `Λ₂ → R` (Gl2LinkHomologyFunctoriality §8.3), with its bigrading `(i, j)`. Define
 
   `KhR₂^{h,q}(S, L; R) := Kh_gl2^{h, −q − w_S(L)}(−S, L; R)`
 
@@ -168,22 +168,22 @@ map from `KhR₂(S₀, L₀)` to `KhR₂(S₁, L₁)` (`−Y` is a cobordism fro
   on the unframed surface, and has bidegree `(0, −χ(Σ))` (by §1.1, `w` is constant). For an
   unframed surface the same formula defines a map of bidegree `(0, −χ(Σ) − e(Σ))`.
 - Naturality under orientation-preserving diffeomorphisms of pairs, and monoidality: for links in
-  disjoint balls of a sphere, the monoidality maps of Gl2LinkHomologyFunctoriality (PR 3771) §§6.2, 8.3
+  disjoint balls of a sphere, the monoidality maps of Gl2LinkHomologyFunctoriality §§6.2, 8.3
   preserve the framed bidegree, and are isomorphisms over a field.
 - *Framing change.* If `L'` is `L` with another framing, the identity of `Kh_gl2(−S, L)` is an
   isomorphism `KhR₂(S, L') ≅ KhR₂(S, L){−w(L', L)}`, natural in cobordisms.
 - *Unknot.* `KhR₂(U, n) ≅ R[X]/(X²){−1−n}` for the `n`-framed unknot, with the Frobenius structure
   of Conventions 6: birth `1 ↦ 1`, death `ε`, merge the multiplication, split
-  `Δ(1) = 1 ⊗ X + X ⊗ 1`, `Δ(X) = X ⊗ X` (Gl2LinkHomologyFunctoriality (PR 3771) §0.2 at `T = 0`). Closed
+  `Δ(1) = 1 ⊗ X + X ⊗ 1`, `Δ(X) = X ⊗ X` (Gl2LinkHomologyFunctoriality §0.2 at `T = 0`). Closed
   surfaces in a ball act by the scalars of Gl2LinkHomologyFunctoriality §6.3: a sphere `0`, a sphere
   with one dot `1`, the unknotted torus `2`.
 - *Comparison with Khovanov homology.* For a framed link `L ⊂ S³`,
   `KhR₂^{h,q}(S³, L; R) ≅ Kh^{h, −q−w(L)}(mL; R)`, `mL` the mirror (the image of `L` under a
   reflection of `S³`), compatibly with cobordism maps up to sign: compose the reflection
-  `−S³ ≅ S³` with Gl2LinkHomologyFunctoriality (PR 3771) §§7.2–7.3 (Beliakova–Hogancamp–Putyra–Wehrli;
-  Ren–Willis, (9)).
+  `−S³ ≅ S³` with Gl2LinkHomologyFunctoriality §§7.2–7.3 (Beliakova–Hogancamp–Putyra–Wehrli,
+  Theorem 4.6; Ren–Willis, (9)).
 
-*Needs:* §1.1; Gl2LinkHomologyFunctoriality (PR 3771) §§0.2, 6.2–6.3, 7.2–7.3, 8.3; KhovanovHomology §5.4
+*Needs:* §1.1; Gl2LinkHomologyFunctoriality §§0.2, 6.2–6.3, 7.2–7.3, 8.3; KhovanovHomology §5.4
 (mirror image).
 
 **Checks.**
@@ -198,9 +198,9 @@ map from `KhR₂(S₀, L₀)` to `KhR₂(S₁, L₁)` (`−Y` is a cobordism fro
 
 ### 1.3 The equivariant and Lee versions
 
-Apply the same regrading to the `T`-family `Kh_gl2(−; R[T])` of Gl2LinkHomologyFunctoriality (PR 3771) §6.2,
+Apply the same regrading to the `T`-family `Kh_gl2(−; R[T])` of Gl2LinkHomologyFunctoriality §6.2,
 with `T` of quantum degree `+4` in the `q` convention (degree `−4` in the quantum degree `j`, the
-degree of `t` in EquivariantKhovanovHomology (PR 3774) Conventions 4), giving `KhR₂(S, L; R[T])` with cobordism maps
+degree of `t` in EquivariantKhovanovHomology Conventions 4), giving `KhR₂(S, L; R[T])` with cobordism maps
 of bidegree `(0, −χ(Σ))` over `R[T]`. Define the *Lee theory* `KhR_Lee(S, L) := Kh_gl2(−S, L; ℚ)`
 at `T = 1`, with circle algebra `ℚ[X]/(X² − 1)`, and its quantum filtration: at chain level,
 `F_p` is the image under `T ↦ 1` of the elements of `q`-degree `≤ p` of the graded `ℚ[T]`-complex
@@ -209,7 +209,7 @@ at `T = 1`, with circle algebra `ℚ[X]/(X² − 1)`, and its quantum filtration
 shifts the filtration by `−w(L', L)`. Prove the quantum `ℤ/4` grading of Ren–Willis, §2.3: the
 `T`-family grading reduced modulo `4` survives at `T = 1`.
 
-*Needs:* §1.2; Gl2LinkHomologyFunctoriality (PR 3771) §§0.1–0.2, 6.2, 8.3.
+*Needs:* §1.2; Gl2LinkHomologyFunctoriality §§0.1–0.2, 6.2, 8.3.
 
 **Checks.**
 - On the `0`-framed unknot, `1` and `X` have filtration degrees `−1` and `1`; the idempotents
@@ -226,7 +226,7 @@ corresponding cap, so that `KhR₂(K̄; k)` is the dual of `KhR₂(K; k)` with b
 write `c_K = Σᵢ uᵢ ⊗ wᵢ` for a homogeneous basis `{uᵢ}` and its dual basis `{wᵢ}`; the sum does not
 depend on the basis (Manolescu–Neithalath, §7).
 
-*Needs:* §1.2; Gl2LinkHomologyFunctoriality (PR 3771) §§6.2, 8.3 (monoidality).
+*Needs:* §1.2; Gl2LinkHomologyFunctoriality §§6.2, 8.3 (monoidality).
 
 ## Layer 2: the lasagna algebra
 
@@ -240,7 +240,7 @@ input ball of another, gluing the surfaces along the common link. Prove associat
 equivariance under reordering of inputs, and that composition is compatible with isotopy and
 diffeomorphism. These are the lasagna operad (Morrison–Walker–Wedrich, §5.1).
 
-*Needs:* GeometricTopology §§1.1, 1.3 (collars and gluing); SurfacesInFourManifolds (PR 3781, framed surfaces,
+*Needs:* GeometricTopology §§1.1, 1.3 (collars and gluing); SurfacesInFourManifolds (framed surfaces,
 gluing along boundary links, isotopy rel boundary).
 
 ### 2.2 Tree complements
@@ -263,11 +263,11 @@ and surfaces in a four-manifold).
 
 Define `KhR₂(D) : ⊗ᵢ KhR₂(∂Bᵢ, Lᵢ) → KhR₂(∂B, L)` as the composite of evaluation at the points `qᵢ`,
 the monoidality map along `T`, the map of the cobordism of §2.2 in abstract 3-balls
-(Gl2LinkHomologyFunctoriality (PR 3771) §8.1), and the inverse of evaluation at `q`. Prove (Morrison–Walker–
+(Gl2LinkHomologyFunctoriality §8.1), and the inverse of evaluation at `q`. Prove (Morrison–Walker–
 Wedrich, Theorem 5.2):
 
 - independence of the points and of the tree: moving points and isotoping trees by the flatness of
-  Gl2LinkHomologyFunctoriality (PR 3771) §8.3, passing an edge through `Σ` by the sweep-around move
+  Gl2LinkHomologyFunctoriality §8.3, passing an edge through `Σ` by the sweep-around move
   (Gl2LinkHomologyFunctoriality §8.2);
 - invariance under isotopy of `Σ` rel boundary and naturality under diffeomorphisms of diagrams;
 - the radial diagram `L × [0, 1] ⊂ S × [0, 1]` induces the identity, and the mapping cylinder of a
@@ -278,7 +278,7 @@ Wedrich, Theorem 5.2):
 The bidegree of `KhR₂(D)` is `(0, −χ(Σ))`. Every statement holds for the equivariant theory over
 `R[T]` and, with filtrations, for the Lee theory.
 
-*Needs:* §§1.2–1.3, 2.1–2.2; Gl2LinkHomologyFunctoriality (PR 3771) §§8.1–8.3.
+*Needs:* §§1.2–1.3, 2.1–2.2; Gl2LinkHomologyFunctoriality §§8.1–8.3.
 
 **Checks.**
 - A diagram with no input balls and `Σ` a sphere in `B` gives the map `R → KhR₂(∂B, ∅) = R` of
@@ -290,10 +290,10 @@ The bidegree of `KhR₂(D)` is `(0, −χ(Σ))`. Every statement holds for the e
 Prove that every diffeomorphism of an abstract 4-ball which is the identity near the boundary is
 isotopic rel boundary to one supported in a small ball disjoint from any given lasagna diagram's
 surface and input balls (Morrison–Walker–Wedrich, §5.3, by the argument of their Lemma 4.7 as
-supplied in Gl2LinkHomologyFunctoriality (PR 3771) §8.1). Deduce that such diffeomorphisms act trivially on
+supplied in Gl2LinkHomologyFunctoriality §8.1). Deduce that such diffeomorphisms act trivially on
 `KhR₂(D)`.
 
-*Needs:* §2.3; Gl2LinkHomologyFunctoriality (PR 3771) §8.1; GeometricTopology §3.3.
+*Needs:* §2.3; Gl2LinkHomologyFunctoriality §8.1; GeometricTopology §3.3.
 
 ## Layer 3: lasagna fillings and the skein lasagna module
 
@@ -308,7 +308,7 @@ extending to an open neighbourhood, a framed surface `Σ ⊂ W ∖ ⋃ int Bᵢ`
 free module on fillings with given balls and surface as `⊗ᵢ KhR₂(∂Bᵢ, Lᵢ; R)`, so that fillings are
 multilinear in labels.
 
-*Needs:* §1.2; SurfacesInFourManifolds (PR 3781); AlgebraicTopology Layer 2 and §6.3 (relative homology,
+*Needs:* §1.2; SurfacesInFourManifolds; AlgebraicTopology Layers 2–3 and §6.3 (relative homology,
 excision, fundamental classes).
 
 ### 3.2 The module
@@ -355,17 +355,18 @@ Prove:
   framed links induces an isomorphism `f_* : S₀²(W; L) → S₀²(W'; L')`, acting on labels by the
   naturality of §1.2, functorial in `f`, preserving the bigrading and sending `α` to `f_* α`;
   diffeomorphisms isotopic rel boundary induce equal maps
-  (`exists_iso_skeinLasagnaModule_of_diffeomorph` for `L = ∅`).
+  (`exists_iso_skeinLasagnaModule_of_diffeomorph_of_link`; `exists_iso_skeinLasagnaModule_of_diffeomorph`
+  for `L = ∅`, with the empty filling).
 - *Boundary isotopies.* An isotopy of `L` in `∂W` induces an isomorphism by gluing the trace in a
   collar (GeometricTopology §1.3, exterior collars); isotopic isotopies induce equal maps.
 - *Gluing.* For `∂W = Y ⊔ Y₀`, `∂Z = −Y ⊔ Y₁` and links `L ⊂ Y`, `Lⱼ ⊂ Yⱼ`, the gluing map
   `Ψ : S₀²(W; L ∪ L₀) ⊗ S₀²(Z; L̄ ∪ L₁) → S₀²(W ∪_Y Z; L₀ ∪ L₁)` is well defined, associative and
   natural; for a fixed filling `G` of `Z` the cobordism maps `Ψ_{Z;G}` compose
   (Manolescu–Walker–Wedrich, (3)–(6)). For a surface `S ⊂ Z` with `n` dots, `Ψ_{Z;S(n•)}` is the
-  map of the filling with `n` extra input balls meeting `S` in unknots labelled `X`.
+  map of the filling with `n` extra input balls meeting `S` in unknots labelled `X` (their (7)).
 - *Tangle gluing.* Let `W = W₁ ∪_P W₂` be cut along a compact three-manifold `P ⊂ W` with
   `∂P ⊂ ∂W` transverse to `L`, so that `W₁`, `W₂` have corners along `∂P` and `L` meets `P` in a
-  finite set of points. Build here what this needs, as SurfacesInFourManifolds (PR 3781) excludes
+  finite set of points. Build here what this needs, as SurfacesInFourManifolds excludes
   it: surfaces in `Wᵢ` whose boundary is a framed tangle in `∂Wᵢ`, meeting the corner `∂P`
   transversally in those points, with collars compatible with the corner; their isotopy rel
   boundary; and gluing along `P` with corners rounded by GeometricTopology §1.3, extending the
@@ -377,21 +378,21 @@ Prove:
 - *Disjoint union.* For every `R`,
   `S₀²(W₁ ⊔ W₂; L₁ ⊔ L₂) ≅ S₀²(W₁; L₁) ⊗_R S₀²(W₂; L₂)`, since every ball lies in one component.
 
-*Needs:* §§3.2–3.3; GeometricTopology §§1.1, 1.3, 3.3; SurfacesInFourManifolds (PR 3781, §§1.3, 6.3 collars and gluing along links).
+*Needs:* §§3.2–3.3; GeometricTopology §§1.1, 1.3, 3.3; SurfacesInFourManifolds (§§1.3, 6.3 collars and gluing along links).
 
 ### 3.5 The space of skeins
 
 Define `Ω(W; L)`, the set of skeins rel `L` modulo isotopy rel boundary and enclosing balls (the
 connected components of the skein category of §3.2), and prove Ren–Willis, Theorem 2.13: taking
 the homology class is a bijection `Ω(W; L) ≅ H₂^L(W)`. Surjectivity: represent a class by a
-surface bounded by `L` (SurfacesInFourManifolds, PR 3781, §6.1, representability), and remove small
+surface bounded by `L` (SurfacesInFourManifolds §6.1, representability), and remove small
 balls to kill the framing obstruction in `H²(Σ, L)`.
 Injectivity: framed cobordism of skeins (their Lemma 2.14, by the elementary moves (i)–(v)), and
 an immersed three-manifold in `W° × [0, 1]` cobounding the two skeins, made embedded and framed by
 removing neighbourhoods of one-complexes. Deduce that `S₀²(W; L; α)` is a quotient of
 `⊗ᵢ KhR₂(∂Bᵢ, Lᵢ)` for any single skein in class `α`, summed over its own replacements.
 
-*Needs:* §§3.2–3.3; SurfacesInFourManifolds (PR 3781, §6.1 representability of relative classes,
+*Needs:* §§3.2–3.3; SurfacesInFourManifolds (§6.1 representability of relative classes,
 §3.3 relative classes of surfaces, §2.4 framings); DeRhamCohomologyAndDuality Layer 5.
 
 ### 3.6 Neck cutting
@@ -457,13 +458,15 @@ prove Manolescu–Neithalath, Theorem 1.4: gluing fillings is an isomorphism
 the cocore ball with §3.6, well defined by tracking one-parameter families (input balls crossing,
 and the link cobordism traced on the cocore). Deduce Manolescu–Neithalath, Corollaries 1.5 and 7.3:
 for `L` in a ball of `∂W`, `S₀²(W; L; k) ≅ S₀²(W; ∅; k) ⊗ KhR₂(L; k)`; and for the oriented connected
-sum `TauCeti.OrientedConnectedSum`, with its orientation, of closed or bounded oriented `W₁`, `W₂`,
-`S₀²(W₁ # W₂; L₁ ∪ L₂; k) ≅ S₀²(W₁; L₁; k) ⊗ S₀²(W₂; L₂; k)`, by removing and refilling balls
+sum `TauCeti.ConnectedSum` of closed or bounded oriented `W₁`, `W₂` along balls inducing opposite
+orientations, with its orientation `TauCeti.ConnectedSum.orientation`,
+`S₀²(W₁ # W₂; L₁ ∪ L₂; k) ≅ S₀²(W₁; L₁; k) ⊗ S₀²(W₂; L₂; k)`
+(`nonempty_iso_skeinLasagnaModule_connectedSum` for closed summands), by removing and refilling balls
 (§4.2) and the cut-and-glue description of GeometricTopology §1.4. All isomorphisms preserve
 bidegrees and add homology classes.
 
-*Needs:* §§3.4, 3.6, 4.2; GeometricTopology §§1.3–1.4; Tau Ceti `TauCeti.OrientedConnectedSum`,
-`TauCeti.ConnectedSum`.
+*Needs:* §§3.4, 3.6, 4.2; GeometricTopology §§1.3–1.4; Tau Ceti `TauCeti.ConnectedSum`,
+`TauCeti.ConnectedSum.orientation`, `TauCeti.OrientedConnectedSum`.
 
 **Checks.**
 - `S₀²(X # S⁴; k) ≅ S₀²(X; k) ⊗ k`, consistent with `TauCeti.OrientedConnectedSum.nonempty_diffeomorph_sphere`.
@@ -555,9 +558,11 @@ Prove Ren–Willis, Proposition 2.12: if `L'` is `L` with another framing,
 `S₀²(W; L') ≅ S₀²(W; L){−w(L', L)}`, by adding input balls near `L` meeting the surface in disks
 and pushing the framing change into them. Prove the orientation change formula: for `L` with the
 orientation of a sublink reversed, `KhR₂(L, o) ≅ KhR₂(L)[·]{·}` with the shifts of Ren–Willis,
-(10), and its lasagna form (16) on two-handlebodies.
+(10), by transporting the regrading of KhovanovHomology §5.5 (which owns the unframed statement)
+through the comparison of §1.2 and the change of `w` of §1.1; and its lasagna form (Ren–Willis,
+(16)) on two-handlebodies.
 
-*Needs:* §§1.2, 3.4, 5.2.
+*Needs:* §§1.1–1.2, 3.4, 5.2; KhovanovHomology §5.5.
 
 ### 6.2 Symmetric group actions on cables
 
@@ -591,8 +596,8 @@ braid action on unlinks factors through the permutation of tensor factors).
 
 For a framed oriented link `L` and an orientation `o` of its underlying unoriented link, define the
 canonical Lee generator `x_o ∈ KhR_Lee(L)` from Lee's generator `[s_o]` of
-EquivariantKhovanovHomology (PR 3774) §5.3, transported through the identification of the Lee specialization
-of Gl2LinkHomologyFunctoriality (PR 3771) §§7.1–7.2 and the mirror of §1.2, with the normalization of
+EquivariantKhovanovHomology §5.3, transported through the identification of the Lee specialization
+of Gl2LinkHomologyFunctoriality §§7.1–7.2 and the mirror of §1.2, with the normalization of
 Ren–Willis, Appendix B. Prove Ren–Willis, Proposition 2.8: `x_∅ = 1`; for the `n`-framed unknot
 `x_o = a`, `x_ō = b` (with `a = (1 + X)/2`, `b = (1 − X)/2`) shifted by `{−n − 1}`; `x_o` has
 homological degree `−2 lk(L₊(o), L₋(o))`; the `ℤ/4` degrees of `x_o ± x_ō`; and the exact cobordism
@@ -603,14 +608,15 @@ EquivariantKhovanovHomology §5.4. Define `s_gl2(L) := q(x_{o_L}) − 1` and pro
 `s_gl2(L) = −s(mL) − w(L)` for Rasmussen's `s` of EquivariantKhovanovHomology Layer 7
 (Ren–Willis, (13)).
 
-*Needs:* §§1.2–1.3; Gl2LinkHomologyFunctoriality (PR 3771) §§4.3, 7.1–7.2; EquivariantKhovanovHomology (PR 3774) §§5.3–5.4,
+*Needs:* §§1.2–1.3; Gl2LinkHomologyFunctoriality §§4.3, 7.1–7.2; EquivariantKhovanovHomology §§5.3–5.4,
 Layer 7.
 
 ### 7.2 The Lee skein lasagna module
 
 Define double classes `H₂^{L,×2}(X)` (pairs `(α₊, α₋)` with `∂α± = Σ ε_{i,±}[Lᵢ]`,
 `ε_{i,+} + ε_{i,−} = 1`), double skeins and canonical Lee lasagna fillings (Ren–Willis,
-Definitions 4.2, 4.7). Prove their Theorem 4.1: `S₀^{Lee}(X; L)` has basis the canonical generators
+Definitions 4.2, 4.7; `leeSkeinLasagnaModule`, `leeCanonicalGenerator` for `L = ∅`). Prove their
+Theorem 4.1 (`exists_basis_leeSkeinLasagnaModule` for `L = ∅`): `S₀^{Lee}(X; L)` has basis the canonical generators
 `x_{α₊,α₋}`, one for each double class, with homological degree `−2α₊ · α₋`, homology class
 `α₊ + α₋`, the `ℤ/4` degrees of `x_{α₊,α₋} ± x_{α₋,α₊}` and the relation between their filtration
 degrees. Prove their Theorem 4.9 on cobordism maps of canonical generators.
@@ -620,11 +626,13 @@ degrees. Prove their Theorem 4.9 on cobordism maps of canonical generators.
 ### 7.3 Lasagna `s`-invariants
 
 Define `s(X; L; α) := q(x_{α,0}) ∈ ℤ ∪ {−∞}` for `α ∈ H₂^L(X)` (`lasagnaSInvariant` for `L = ∅`;
-Ren–Willis, Definition 4.10). Prove their Theorem 4.11, items (0) to (6): the value on the empty
-manifold; (1) `s(B⁴; L) = s_gl2(L) + 1 = −s(mL) − w(L) + 1`; the symmetries under orientation
-reversal of `L` and of classes; the parity of `s`; additivity under disjoint union, boundary
-connected sum and connected sum; and the gluing inequality along a framed cobordism, with the
-quantum degree `−χ(S) + χ(T₀) − [S]²` of an unframed gluing (their (17)).
+Ren–Willis, Definition 4.10). Prove their Theorem 4.11, items (0) to (6): (0) the value on the
+empty manifold; (1) `s(B⁴; L) = s_gl2(L) + 1 = −s(mL) − w(L) + 1`; (2) the symmetries under
+exchanging the two classes of a double class and under orientation reversal of `L`; (3) the
+parity of `s`; (4) additivity under disjoint union, boundary connected sum and connected sum;
+(5) the formula for the reduced boundary sum along framed intervals of components; and (6) the
+genus bound for an unframed surface across a gluing, with the quantum degree
+`−χ(S) + χ(T₀) − [S]²` of an unframed gluing (their (17)).
 
 *Needs:* §§4.4, 7.2.
 
@@ -633,10 +641,10 @@ quantum degree `−χ(S) + χ(T₀) − [S]²` of an unframed gluing (their (17)
 Prove Ren–Willis, Corollaries 4.15–4.19: for a properly embedded `S ⊂ X` with `∂S = L`,
 `2g(S) ≥ s(X; L; [S]) + [S]² − #L`; for closed embedded `S`, `2g(S) ≥ s(X; [S]) + [S]²`, hence the
 genus function satisfies `g(X; α) ≥ (s(X; α) + α²)/2`; for an inclusion `i : X → X'`,
-`s(X'; i_*α) ≤ s(X; α)`; and `s(X; 0) ≤ 0` (`lasagnaSInvariant_zero_le`). Recover Rasmussen's slice
-genus bound for `X = B⁴`.
+`s(X'; i_*α) ≤ s(X; α)` (`lasagnaSInvariant_map_le`); and `s(X; 0) ≤ 0` (`lasagnaSInvariant_zero_le`). Recover Rasmussen's slice
+genus bound for `X = B⁴` (Rasmussen, Theorem 1).
 
-*Needs:* §7.3; SurfacesInFourManifolds (PR 3781, genus and homology class of embedded surfaces).
+*Needs:* §7.3; SurfacesInFourManifolds (genus and homology class of embedded surfaces).
 
 **Checks.**
 - `s(S⁴; 0) = 0`: the empty filling `x_{0,0} = [∅]` has filtration degree `0` and spans
@@ -665,17 +673,17 @@ closed unit ball, either in `int W` or equal to `W` when `W` is itself an abstra
 balls are disjoint from blob boundaries. Define `B_k(W; L)` as the sum over configurations of the
 tensor product of the local relations on twig blobs (blobs containing no other blob) and the
 fields of the complementary regions, modulo reordering by the sign of the permutation, with
-differential `∂ = Σᵢ (−1)^{i+1}` (forget the `i`-th blob) (Morrison–Walker, Definitions 3.1.4–3.1.6,
+differential `∂ = Σᵢ (−1)^{i+1}` (forget the `i`-th blob) (`blobComplex`; Morrison–Walker, Definitions 3.1.4–3.1.6,
 with smooth balls in place of their gluing decompositions). Prove `∂² = 0`, functoriality under
 diffeomorphisms of pairs, the disjoint union isomorphism `B_*(W₁ ⊔ W₂) ≅ B_*(W₁) ⊗ B_*(W₂)` with the
 Koszul convention, and the gluing chain map `B_*(W) → B_*(W_gl)` (their Properties 1.3.1–1.3.3,
-Proposition 3.2.3). Write `S_i²(W; L) := H_i(B_*(W; L))`.
+Proposition 3.2.4). Write `S_i²(W; L) := H_i(B_*(W; L))`.
 
 *Needs:* §8.1; Mathlib `ChainComplex`, `HomologicalComplex.homology`.
 
 ### 8.3 Zeroth homology and the ball
 
-Prove `H₀(B_*(W; L)) ≅ S₀²(W; L)` (Morrison–Walker, Proposition 3.1.1), comparing the image of
+Prove `H₀(B_*(W; L)) ≅ S₀²(W; L)` (`blobComplexHomologyZeroIso`; Morrison–Walker, Proposition 3.1.1), comparing the image of
 `B₁` with the relation of §3.2 by fragmenting every isotopy of `W` rel `∂W` into isotopies supported
 in balls (GeometricTopology §3.3). Over a field, prove the contractibility of the ball
 (Morrison–Walker, Proposition 3.2.1): for an abstract 4-ball `B`, the projection
@@ -713,21 +721,21 @@ zeroth homology and the ball computation (Layer 8).
 
 **Owned elsewhere and consumed.**
 
-- Gl2LinkHomologyFunctoriality (PR 3771) owns the gl(2) theory of oriented links, its honest functoriality,
+- Gl2LinkHomologyFunctoriality owns the gl(2) theory of oriented links, its honest functoriality,
   the `T`-family and its Lee specialization, the comparison with Khovanov homology, the
   sweep-around move, the functor on abstract 3-balls and 3-spheres (including Morrison–Walker–Wedrich,
   Lemma 4.7, and Theorem 4.9) and monoidality. It uses no framings; their normalization is §1.2
   here.
-- EquivariantKhovanovHomology (PR 3774) owns Lee's theorem, the Lee generators up to units and Rasmussen's
+- EquivariantKhovanovHomology owns Lee's theorem, the Lee generators up to units and Rasmussen's
   invariant.
-- SurfacesInFourManifolds (PR 3781) owns framed embedded surfaces in four-manifolds, their isotopy,
+- SurfacesInFourManifolds owns framed embedded surfaces in four-manifolds, their isotopy,
   push-offs, normal Euler numbers and gluing.
 - FourManifolds owns framed-link two-handlebodies, their homology bases and Kirby moves (§1.4).
   The skein lasagna module is defined without a handle decomposition, so the handle formulas of
-  Layer 5 hold for every decomposition and need no Cerf theory; the CerfTheory roadmap (open PR
-  3782) is not a supplier.
-- Links in `S¹ × S²` and their homology are the AnnularKhovanovHomology roadmap's (open PR 3778,
-  §§7.3–7.4); one-handles are treated here through the coinvariants of §5.4, which do not use it.
+  Layer 5 hold for every decomposition and need no Cerf theory; the CerfTheory roadmap is not a
+  supplier.
+- Links in `S¹ × S²` and their homology are the AnnularKhovanovHomology roadmap's (§§7.3–7.4);
+  one-handles are treated here through the coinvariants of §5.4, which do not use it.
 - GeometricTopology owns collars, gluing, handle attachment, connected sum, tubular neighbourhoods
   and isotopy extension (Layers 1 and 3), and linking numbers (§4.3).
 
@@ -747,7 +755,7 @@ Manolescu–Walker–Wedrich, Theorem 1.5(b)–(c) and Theorem 4.23 (infinite di
 - `ChainComplex`, `HomologicalComplex.homology`, `Homotopy`, `HomotopyEquiv`.
 - `AlgebraicTopology.singularHomologyFunctor`, `TopCat.of`.
 - `Diffeomorph`, `IsManifold`, `ChartedSpace`, `ModelWithCorners.boundary`, `Metric.sphere`,
-  `EuclideanSpace`, `Circle`.
+  `EuclideanSpace`, `Circle`, `Topology.IsOpenEmbedding`, `IsLocalDiffeomorph`.
 
 ### From Tau Ceti
 
@@ -755,10 +763,11 @@ Manolescu–Walker–Wedrich, Theorem 1.5(b)–(c) and Theorem 4.23 (infinite di
 - `TauCeti.Manifold.Orientation`, `TauCeti.Manifold.Orientation.IsOrientationPreservingAt`:
   orientations and orientation-preserving maps.
 - `TauCeti.boundaryChartedSpace`, `TauCeti.isManifold_boundary`: the boundary as a manifold.
-- `TauCeti.ConnectedSum`, `TauCeti.OrientedConnectedSum`,
-  `TauCeti.OrientedConnectedSum.nonempty_diffeomorph_sphere`: connected sums (§4.4).
+- `TauCeti.ConnectedSum`, `TauCeti.ConnectedSum.orientation`, `TauCeti.OrientedConnectedSum`,
+  `TauCeti.OrientedConnectedSum.nonempty_diffeomorph_sphere`: connected sums and their
+  orientations (§4.4).
 
-### From Gl2LinkHomologyFunctoriality (open PR 3771)
+### From Gl2LinkHomologyFunctoriality
 
 - §0.2: the circle algebra, `ε(1) = 0`, `ε(X) = 1`, `Δ`, at `T = 0` and in the `T`-family.
 - §4.3: simple resolutions at the Lee specialization (for the exact scalars of §7.1).
@@ -770,12 +779,12 @@ Manolescu–Walker–Wedrich, Theorem 1.5(b)–(c) and Theorem 4.23 (infinite di
   coefficient ring with a map from `Λ₂` (in particular `ℤ`, `R`, `R[T]` and the Lee specialization
   over `ℚ`).
 
-### From EquivariantKhovanovHomology (open PR 3774)
+### From EquivariantKhovanovHomology
 
 - §5.3 (Lee's theorem and the generators `[s_o]`), §5.4 (their behaviour under cobordisms up to
   units), Layer 7 (Rasmussen's invariant and the slice genus bound).
 
-### From SurfacesInFourManifolds (open PR 3781)
+### From SurfacesInFourManifolds
 
 - §§1.2–1.3 (neat embeddings of compact oriented surfaces in compact oriented four-manifolds,
   compatible collars), §2.4 (normal framings as data), §3.2 (the normal Euler number relative to
@@ -802,11 +811,11 @@ Manolescu–Walker–Wedrich, Theorem 1.5(b)–(c) and Theorem 4.23 (infinite di
 
 ### From other roadmaps
 
-- AlgebraicTopology Layer 2 (relative singular homology, excision), §6.3 (fundamental classes of
+- AlgebraicTopology Layer 2 (relative singular homology), Layer 3 (excision), §6.3 (fundamental classes of
   compact manifolds with boundary), §6.4 (Poincaré–Lefschetz duality).
 - DeRhamCohomologyAndDuality Layer 5 (finite-parameter relative transversality).
 - DifferentialGeometry Layer 5 (boundary orientation).
-- KhovanovHomology §5.4 (the mirror image).
+- KhovanovHomology §5.4 (the mirror image), §5.5 (the regrading under reversal of a component).
 
 ## References
 
@@ -817,9 +826,7 @@ Manolescu–Walker–Wedrich, Theorem 1.5(b)–(c) and Theorem 4.23 (infinite di
 - [Morrison–Walker, *Blob homology*, Geom. Topol. 16 (2012), arXiv:1009.5025][mw].
 - [Grigsby–Licata–Wehrli, *Annular Khovanov homology and knotted Schur–Weyl representations*, Compos. Math. 154 (2018), arXiv:1505.04386][glw].
 - [Beliakova–Hogancamp–Putyra–Wehrli, *On the functoriality of sl(2) tangle homology*, Algebr. Geom. Topol. 23 (2023), arXiv:1903.12194][bhpw].
-- [Ehrig–Tubbenhauer–Wedrich, *Functoriality of colored link homologies*, Proc. Lond. Math. Soc. 117 (2018), arXiv:1703.06691][etw].
 - [Rasmussen, *Khovanov homology and the slice genus*, Invent. Math. 182 (2010), arXiv:math/0402131][ras].
-- [Gompf–Stipsicz, *4-Manifolds and Kirby Calculus*, Grad. Stud. Math. 20, AMS (1999)][gs].
 
 [mww]: https://arxiv.org/abs/1907.12194
 [mn]: https://arxiv.org/abs/2009.08520
@@ -828,6 +835,4 @@ Manolescu–Walker–Wedrich, Theorem 1.5(b)–(c) and Theorem 4.23 (infinite di
 [mw]: https://arxiv.org/abs/1009.5025
 [glw]: https://arxiv.org/abs/1505.04386
 [bhpw]: https://arxiv.org/abs/1903.12194
-[etw]: https://arxiv.org/abs/1703.06691
 [ras]: https://arxiv.org/abs/math/0402131
-[gs]: https://bookstore.ams.org/gsm-20

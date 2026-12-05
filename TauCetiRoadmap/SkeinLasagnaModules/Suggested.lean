@@ -6,7 +6,10 @@ import Mathlib.Algebra.Category.ModuleCat.Abelian
 import Mathlib.Algebra.DirectSum.Module
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Order.WithBot
+import TauCeti.Geometry.Manifold.ConnectedSum.Orientation
+import TauCeti.Geometry.Manifold.ConnectedSum.Topology
 import TauCeti.Geometry.Manifold.Instances.ClosedBall.Basic
+import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Manifold.Orientation.Preserving
 import TauCeti.KnotTheory.SmoothLink.Basic
 
@@ -23,14 +26,20 @@ Links in the boundary are framed smooth links `TauCeti.SmoothLinkEmbedding` with
 for each component, lying in `I.boundary W`.
 
 Stated here: the skein lasagna module and its bigrading (README §§3.2, 3.3), the class of the
-empty filling, invariance under orientation-preserving diffeomorphisms (§3.4), the computation of
-the module of the four-sphere (§4.3), and the lasagna `s`-invariant with `s(X; 0) ≤ 0` (§§7.3,
-7.4).
+empty filling, invariance under orientation-preserving diffeomorphisms of pairs (§3.4), the
+computation of the module of the four-sphere (§4.3), the connected-sum formula over a field for
+closed four-manifolds (§4.4), the basis of the Lee skein lasagna module (§7.2), the lasagna
+`s`-invariant with `s(X; 0) ≤ 0` and its monotonicity under embeddings (§§7.3, 7.4), and the blob
+complex with `H₀ ≅ S₀²` (§§8.2, 8.3).
 
 Not statable at the pins, and nothing is stated in their place: the framed gl(2) homology `KhR₂`
 (Layer 1, from Gl2LinkHomologyFunctoriality §8.3) and hence the ball isomorphism
-`S₀²(B⁴; L) ≅ KhR₂(L)` (§4.1), embedded surfaces and two-handle attachment (Layer 5), and the blob
-complex (Layer 8).
+`S₀²(B⁴; L) ≅ KhR₂(L)` (§4.1) and the handle formulas (Layer 5); embedded surfaces (from
+SurfacesInFourManifolds), and hence gluing along surfaces in three-manifolds (§3.4) and the genus
+bounds (§7.4); the complement of an open ball as a manifold with boundary (GeometricTopology §1.2),
+needed for `S₀²(X) ≅ S₀²(X ∖ int B⁴)` (§4.2); an orientation on a disjoint union, needed for the
+disjoint-union formula (§3.4); and the products `S¹ × S³` and `S² × D²` as manifolds modelled on
+`EuclideanSpace ℝ (Fin 4)` (§§4.5, 6.3).
 -/
 
 noncomputable section
@@ -126,7 +135,72 @@ theorem exists_iso_skeinLasagnaModule_of_diffeomorph
       e.hom (emptyFillingClass R I W o) = emptyFillingClass R I W' o' := by
   sorry
 
+/-- An orientation-preserving diffeomorphism of pairs `(W, L) → (W', L')`, carrying each component
+and each framing tube of `L` to the corresponding one of `L'`, induces an isomorphism of skein
+lasagna modules preserving the bigrading (README §3.4). -/
+theorem exists_iso_skeinLasagnaModule_of_diffeomorph_of_link
+    (W' : Type) [TopologicalSpace W'] [ChartedSpace H W'] [IsManifold I ∞ W'] [CompactSpace W']
+    [T2Space W'] (o : TauCeti.Manifold.Orientation I W (Fin 4))
+    (o' : TauCeti.Manifold.Orientation I W' (Fin 4)) (f : W ≃ₘ⟮I, I⟯ W')
+    (hf : ∀ x, o.IsOrientationPreservingAt o' f x) {n : ℕ} (L : BoundaryFramedLink I W n)
+    (L' : BoundaryFramedLink I W' n) (hlink : ∀ i z, f (L.link i z) = L'.link i z)
+    (htube : ∀ i p, f (L.tube i p) = L'.tube i p) :
+    ∃ e : skeinLasagnaModule R I W o L ≅ skeinLasagnaModule R I W' o' L',
+      ∀ h q, (skeinLasagnaModuleBidegree R I W o L h q).map e.hom.hom =
+        skeinLasagnaModuleBidegree R I W' o' L' h q := by
+  sorry
+
+/-- The blob complex `B_*(W; L)` of lasagna fields (Morrison–Walker, Definition 3.1.6; README
+§8.2). -/
+def blobComplex (o : TauCeti.Manifold.Orientation I W (Fin 4)) {n : ℕ}
+    (L : BoundaryFramedLink I W n) : ChainComplex (ModuleCat.{u} R) ℕ :=
+  sorry
+
+/-- The zeroth homology of the blob complex is the skein lasagna module (Morrison–Walker,
+Proposition 3.1.1; README §8.3). -/
+def blobComplexHomologyZeroIso (o : TauCeti.Manifold.Orientation I W (Fin 4)) {n : ℕ}
+    (L : BoundaryFramedLink I W n) :
+    (blobComplex R I W o L).homology 0 ≅ skeinLasagnaModule R I W o L :=
+  sorry
+
 end Module
+
+section ConnectedSum
+
+open TauCeti Topology
+open scoped TensorProduct
+
+/-- Over a field `k`, the skein lasagna module of the connected sum of closed oriented
+four-manifolds, along balls inducing opposite orientations and with the orientation
+`TauCeti.ConnectedSum.orientation`, is the tensor product of those of the summands
+(Manolescu–Neithalath, Corollary 7.3; README §4.4). The balls are asked to be local
+diffeomorphisms of class `C^∞`, for the smooth structure, and of class `C¹`, for the
+orientation. -/
+theorem nonempty_iso_skeinLasagnaModule_connectedSum (k : Type u) [Field k]
+    {X Y : Type} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) X]
+    [IsManifold (𝓡 4) ∞ X] [CompactSpace X] [T2Space X]
+    [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) Y]
+    [IsManifold (𝓡 4) ∞ Y] [CompactSpace Y] [T2Space Y]
+    {e₁ : EuclideanSpace ℝ (Fin 4) → X} {e₂ : EuclideanSpace ℝ (Fin 4) → Y}
+    (h₁ : IsOpenEmbedding e₁) (h₂ : IsOpenEmbedding e₂)
+    (d₁ : IsLocalDiffeomorph (𝓡 4) (𝓡 4) ∞ e₁) (d₂ : IsLocalDiffeomorph (𝓡 4) (𝓡 4) ∞ e₂)
+    (d₁' : IsLocalDiffeomorph (𝓡 4) (𝓡 4) 1 e₁) (d₂' : IsLocalDiffeomorph (𝓡 4) (𝓡 4) 1 e₂)
+    (oX : Manifold.Orientation (𝓡 4) X (Fin 4)) (oY : Manifold.Orientation (𝓡 4) Y (Fin 4))
+    (oE : Manifold.Orientation (𝓡 4) (EuclideanSpace ℝ (Fin 4)) (Fin 4))
+    (he₁ : ∀ v ≠ 0, oE.IsOrientationPreservingAt oX e₁ v)
+    (he₂ : ∀ v ≠ 0, oE.IsOrientationReversingAt oY e₂ v) :
+    letI := ConnectedSum.chartedSpace (H := EuclideanSpace ℝ (Fin 4)) h₁ h₂
+    haveI := ConnectedSum.isManifold (I := 𝓡 4) h₁ h₂ d₁ d₂
+    haveI := ConnectedSum.compactSpace h₁ h₂
+    haveI := ConnectedSum.t2Space h₁ h₂
+    Nonempty (skeinLasagnaModule k (𝓡 4) (ConnectedSum e₁ e₂)
+        (ConnectedSum.orientation h₁ h₂ d₁' d₂' oX oY oE he₁ he₂)
+        (BoundaryFramedLink.empty _ _) ≅
+      ModuleCat.of k (skeinLasagnaModule k (𝓡 4) X oX (BoundaryFramedLink.empty _ _) ⊗[k]
+        skeinLasagnaModule k (𝓡 4) Y oY (BoundaryFramedLink.empty _ _))) := by
+  sorry
+
+end ConnectedSum
 
 /-- `S₀²(S⁴; R)` is free of rank one on the class of the empty filling, for either orientation
 (Manolescu–Neithalath, Proposition 1.6; Manolescu–Walker–Wedrich, Corollary 3.5; README §4.3). -/
@@ -149,15 +223,46 @@ abbrev H₂ : ModuleCat.{0} ℤ :=
   ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj
     (ModuleCat.of ℤ ℤ)).obj (TopCat.of X)
 
-/-- The lasagna `s`-invariant `s(X; α)` of a closed oriented four-manifold: the quantum filtration
-degree of the canonical Lee lasagna generator `x_{α,0}`, `⊥` when it vanishes (Ren–Willis,
-Definition 4.10; README §7.3). -/
+/-- The Lee skein lasagna module `S₀^{Lee}(X; ∅)` over `ℚ` (README §§3.2, 7.2). -/
+def leeSkeinLasagnaModule (o : TauCeti.Manifold.Orientation I X (Fin 4)) : ModuleCat.{0} ℚ :=
+  sorry
+
+/-- The canonical Lee lasagna generator `x_{α₊,α₋}` of a double class (Ren–Willis,
+Definition 4.7; README §7.2). -/
+def leeCanonicalGenerator (o : TauCeti.Manifold.Orientation I X (Fin 4)) (αp αm : H₂ X) :
+    leeSkeinLasagnaModule I X o :=
+  sorry
+
+/-- The canonical generators form a basis of the Lee skein lasagna module (Ren–Willis,
+Theorem 4.1; README §7.2). -/
+theorem exists_basis_leeSkeinLasagnaModule (o : TauCeti.Manifold.Orientation I X (Fin 4)) :
+    ∃ b : Module.Basis (H₂ X × H₂ X) ℚ (leeSkeinLasagnaModule I X o),
+      ∀ α : H₂ X × H₂ X, b α = leeCanonicalGenerator I X o α.1 α.2 := by
+  sorry
+
+/-- The lasagna `s`-invariant `s(X; α)` of a compact oriented four-manifold: the quantum
+filtration degree of the canonical Lee lasagna generator `x_{α,0}`, `⊥` when it vanishes
+(Ren–Willis, Definition 4.10; README §7.3). -/
 def lasagnaSInvariant (o : TauCeti.Manifold.Orientation I X (Fin 4)) (α : H₂ X) : WithBot ℤ :=
   sorry
 
 /-- `s(X; 0) ≤ 0` (Ren–Willis, Corollary 4.19; README §7.4). -/
 theorem lasagnaSInvariant_zero_le (o : TauCeti.Manifold.Orientation I X (Fin 4)) :
     lasagnaSInvariant I X o 0 ≤ 0 := by
+  sorry
+
+/-- For an orientation-preserving smooth embedding `i : X → X'` of compact oriented
+four-manifolds, `s(X'; i_*α) ≤ s(X; α)` (Ren–Willis, Corollary 4.18; README §7.4). -/
+theorem lasagnaSInvariant_map_le {H' : Type} [TopologicalSpace H']
+    (I' : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 4)) H')
+    (X' : Type) [TopologicalSpace X'] [ChartedSpace H' X'] [IsManifold I' ∞ X'] [CompactSpace X']
+    [T2Space X'] (o : TauCeti.Manifold.Orientation I X (Fin 4))
+    (o' : TauCeti.Manifold.Orientation I' X' (Fin 4)) (i : TauCeti.SmoothEmbedding I I' ∞ X X')
+    (hi : ∀ x, o.IsOrientationPreservingAt o' i x) (α : H₂ X) :
+    lasagnaSInvariant I' X' o'
+        ((((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj
+          (ModuleCat.of ℤ ℤ)).map (TopCat.ofHom i.toContinuousMap)).hom α) ≤
+      lasagnaSInvariant I X o α := by
   sorry
 
 end LasagnaS
