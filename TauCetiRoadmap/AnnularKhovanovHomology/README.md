@@ -459,8 +459,8 @@ the state-sum formula: up to the normalization `(−1)^(n₋) q^(n₊ − 2n₋)
 `(−q)^|S| (q + q⁻¹)^(trivial circles) (q s + q⁻¹ s⁻¹)^(essential circles)`. Writing `q = −A^(−2)`,
 this sum is `A^(−n)` times the image of the diagram, with `n` crossings, in the Kauffman bracket
 skein module of the annulus, a polynomial ring over `ℤ[A^±]` on the core, under the map sending the
-core to `q s + q⁻¹ s⁻¹` (Roberts, §2; Asaeda–Przytycki–Sikora, Theorem 8.1; Przytycki for the
-skein module).
+core to `q s + q⁻¹ s⁻¹` (Roberts, §2; Asaeda–Przytycki–Sikora, Theorem 8.1; Przytycki, Theorem 2.3(b),
+for the skein module).
 
 *Needs:* §§3.3, 3.5; SpectralSequencesAndConvergence §§5.1, 5.3; Tau Ceti
 `TauCeti.OrientedPDCode.enhancedStateSum`, `TauCeti.OrientedPDCode.khovanovEulerChar_eq_enhancedStateSum`;
@@ -683,7 +683,7 @@ The trace of §5.1 imposes the sliding relation on the nose. Its derived version
 Gorsky–Hogancamp–Wedrich, adjoins the sliding relation together with all its higher homotopies.
 On endomorphisms of the identity this gives Hochschild chains instead of `HH₀`. Throughout, `k` is a
 commutative ring and the dg conventions are those of LocalizationOfDGCategories, Conventions 1, 7
-and 8 (open roadmap PR 3788).
+and 8.
 
 *Strict dg 2-categories and strict families.* A *strict dg 2-category* `𝒜` over `k` has a set of
 objects; for objects `a`, `b`, a small dg category `𝒜(a, b)` (`TauCeti.DGCategory`), whose objects
@@ -710,14 +710,26 @@ cohomological degree `0`. The basic instance is `BN`, the unoriented graded Bar-
 of Foams §4.2 at the dual numbers, whose underlying 2-category is strict by Foams §3.1, with its
 internal grading. Every graded strict linear 2-category also carries the strict automorphism `Σ_q`
 of §5.1. `BN` also has the *reflection* `ρ`, which reflects the strip of a flat tangle or of a dotted
-cobordism in its vertical axis. Prove that `ρ` is a strict involution of the underlying 2-category,
-preserving the internal grading and reversing the monoidal product. Prove that the closure of a
-reflected pair of flat tangles is the reflected closure, so that `ρ` acts on 2-morphism modules
-through the induced isomorphism of circle tensors, without signs. For a tangle diagram `T`, let
-`ρ̃T` be the diagram reflected in the vertical axis with over- and under-strands exchanged. This is
-the image of `T` under the rotation by `π` of `ℝ³` about that axis, so it keeps crossing signs and
-`A`-smoothings. Prove that `ρ⟦T⟧ = ⟦ρ̃T⟧` term by term, with the same shifts and the crossing
-numbering transported.
+cobordism in its vertical axis. This is the view from behind of Gl2LinkHomologyFunctoriality §1.5
+(the reflection `r(x, y) = (−x, y)` on the plane and `r × id` on cobordisms), applied to foams all of
+whose facets are `1`-labelled, with orientations forgotten. On such foams the sign
+`(−1)^(χ(F₂) − χ(W₂))` of the twisted mirror `m` of §1.5 there is `1`, since they have no
+`2`-labelled facets or edges, so `ρ` carries no sign and agrees with `m` on them. Prove that `ρ` is a
+strict involution of the underlying 2-category, preserving the internal grading and reversing the
+monoidal product. Prove that the closure of a reflected pair of flat tangles is the reflected
+closure, so that `ρ` acts on 2-morphism modules through the induced isomorphism of circle tensors,
+without signs. For a tangle diagram `T`, let `ρ̃T` be the diagram reflected in the vertical axis with
+over- and under-strands exchanged: the `ρ` of Gl2LinkHomologyFunctoriality §2.4 on diagrams with all
+labels `1`. This is the image of `T` under the rotation `(x, y, z) ↦ (−x, y, −z)` by `π` of `ℝ³`
+about that axis, so it keeps crossing signs and `A`-smoothings. Prove that `ρ⟦T⟧ = ⟦ρ̃T⟧` term by
+term, with the same shifts, the crossing numbering transported, and no sign. Here the two theories
+differ. In Gl2LinkHomologyFunctoriality the differential of a crossing of two `1`-labelled strands
+is a zip or unzip foam, whose `2`-labelled facet gives `m(zip) = −zip^m` and `m(unzip) = unzip^m`
+(§1.5 there, Checks), so its §2.4 needs the comparison isomorphisms `θ_D : m⟦D⟧ → ⟦ρD⟧`, equal on
+the term of a cube vertex to `(−1)` to the number of positive crossings resolved by the merge–split
+web. In `BN` the differentials are saddles between `1`-labelled flat tangles, and `ρ⟦T⟧ = ⟦ρ̃T⟧`
+needs no such isomorphism. This roadmap uses only `ρ` on `BN`; it does not compare `ρ` with `m`
+through the Bar-Natan–foam equivalence of Gl2LinkHomologyFunctoriality §7.1.
 
 *The derived self-gluing.* For a strict bimodule family `P`, define the dg category `Trᴸ_𝒜(P)` as
 follows. Its objects are the pairs `(a, p)` with `p` an object of `P(a, a)`. The Hom complex from
@@ -808,7 +820,7 @@ on `C(𝒜(a, a))` being induced by composition (Gorsky–Hogancamp–Wedrich, P
   closure shifts `δ` of Foams §4.2 agree. `BN(0, m + m′)` has no objects when `m + m′` is odd;
 - *(the solid torus)* for `m + m′ = 2n`, the full subcategory of `BN(0, 2n)` on the cup diagrams
   `cup_a`, `a ∈ Bⁿ`, generates in the sense above. This holds by the decomposition
-  `w ≅ ⨁ cup_a{s}` of KhovanovArcAlgebras §7.1 (open roadmap PR 3776), allowing internal shifts.
+  `w ≅ ⨁ cup_a{s}` of KhovanovArcAlgebras §7.1, allowing internal shifts.
   Its Hochschild complex is the relative normalized complex `C̄` of `Hⁿ` of KhovanovArcAlgebras
   §6.2, through `End(⨁ cup_a) ≅ Hⁿ` (§7.1 there). Hence
   `Hom_(hTrᴸ(BN, id))((m, 1_m), (m′, 1_(m′)))` is homotopy equivalent to the Hochschild chains
@@ -827,7 +839,8 @@ on `C(𝒜(a, a))` being induced by composition (Gorsky–Hogancamp–Wedrich, P
   homology is the `HH(Hⁿ, 𝒦(T))` of §5.5 over a field and of §7.3.
 
 *Needs:* §5.1; LocalizationOfDGCategories Conventions 1, 7–8 and §6.1; DGAInfinity §5.4; Foams
-§§3.1, 4.2, 5.1; KhovanovArcAlgebras §§2.4, 5.1, 5.4, 6.1–6.4, 7.1; Tau Ceti `TauCeti.DGCategory`,
+§§3.1, 4.2, 5.1; Gl2LinkHomologyFunctoriality §§1.5, 2.4; KhovanovArcAlgebras §§2.4, 5.1, 5.4,
+6.1–6.4, 7.1; Tau Ceti `TauCeti.DGCategory`,
 `TauCeti.tensorEnrichedCategory`, `TauCeti.dgTensorHom`, `TauCeti.DGTwistedObject`,
 `TauCeti.DGTwistedObject.IsOneSided`; Mathlib `CategoryTheory.Bicategory.Strict`,
 `CategoryTheory.EnrichedFunctor.IsQuasiFullyFaithful`,
@@ -996,7 +1009,7 @@ supported in discs, where all circles created and destroyed are trivial), and de
 graded by `(h, q, s)` (Asaeda–Przytycki–Sikora, Theorem 6.2). Prove that its graded Euler
 characteristic, an element of `ℤ[q^±][G(F)]` with `G(F)` written multiplicatively, is, up to the
 normalization of §3.7, the image `φ([L])` of the class of `L` in Przytycki's Kauffman bracket skein
-module of `F × I`. That module is free over `ℤ[A^±]` on the multicurves of `F`, the crossingless
+module of `F × I` (Przytycki, Theorem 2.3(b) and Theorem 3.1). That module is free over `ℤ[A^±]` on the multicurves of `F`, the crossingless
 diagrams with no trivial component, and not on all multisets of essential classes; `φ` sets
 `q = −A^(−2)` and sends an essential curve of class `γ` to `q γ + q⁻¹ γ⁻¹`, and it is injective
 because `F` is orientable (Asaeda–Przytycki–Sikora, Theorems 2.1 and 8.1, Corollary 8.2). Prove
@@ -1022,11 +1035,11 @@ surface `Σ` neatly embedded in `(F × I) × [0, 1]`, whose boundary is `−T₀
 T₁ × {1}` (the outward-normal-first convention of KhovanovHomology §7.1). It is the product with
 `[0, 1]` over the collar of `∂F × I`, and product-collared at the two ends. Two such cobordisms are
 equivalent when they are isotopic rel boundary through such surfaces. This is the relation of
-KhovanovHomology §7.1 and of SurfacesInFourManifolds §5.1 (open roadmap PR 3781), with the collar
+KhovanovHomology §7.1 and of SurfacesInFourManifolds §5.1, with the collar
 of `∂F × I × [0, 1]` fixed as well. Construct the category of these cobordisms under stacking in
 the `[0, 1]` factor, by SurfacesInFourManifolds §1.1's stacking for the product with an interval.
 For `F` a disc it is the category of tangle cobordisms in `D² × [0, 1] × [0, 1]` of
-Gl2LinkHomologyFunctoriality §6.1 (open roadmap PR 3771). For `E = ∅` and `F` a disc in the plane
+Gl2LinkHomologyFunctoriality §6.1. For `E = ∅` and `F` a disc in the plane
 it is the category of link cobordisms of KhovanovHomology §7.3, restricted to links in the
 thickened disc.
 
@@ -1255,7 +1268,7 @@ Each of these is a natural roadmap of its own, built on the material here.
   planar calculus (§§1.6, 1.8), the formal surface category and its evaluation (§§2.5–2.8, 3.6–3.7),
   Reidemeister invariance (Layer 4), mirror duality (§5.4), the `T(2, m)` computations (§6.4), link
   cobordisms and the movie theorem in `ℝ³ × [0, 1]` (Layer 7) and the plane geometry (Layer 8). Every annular statement here specializes to it.
-- [Gl2LinkHomologyFunctoriality](../Gl2LinkHomologyFunctoriality/README.md) (open roadmap PR 3771)
+- [Gl2LinkHomologyFunctoriality](../Gl2LinkHomologyFunctoriality/README.md)
   owns labelled tangle diagrams (§2.1), the movie theorem for tangle cobordisms in
   `D² × [0, 1] × [0, 1]` (§6.1), their Reidemeister moves (§3.1), bounded complexes over disk
   categories and Gaussian elimination (§§1.2–1.3). The sign-fixed functoriality of link homology is
@@ -1263,7 +1276,7 @@ Each of these is a natural roadmap of its own, built on the material here.
 - [Foams](../Foams/README.md) owns the Bar-Natan monoidal 2-categories (§4.2), semistrict
   2-categorical structure with strict underlying 2-category (Layer 3), spatial duality (§5.1) and
   the canopolis and planar operations (Layer 7).
-- [LocalizationOfDGCategories](../LocalizationOfDGCategories/README.md) (open roadmap PR 3788) owns
+- [LocalizationOfDGCategories](../LocalizationOfDGCategories/README.md) owns
   the two-sided bar constructions of dg categories and their comparison with derived tensor
   products (§6.1); [DGAInfinity](../DGAInfinity/README.md) owns twisted complexes and the
   pretriangulated envelope (§5.4). The cyclic bar construction, the derived traces built from it and
@@ -1278,12 +1291,12 @@ Each of these is a natural roadmap of its own, built on the material here.
 - [ZigzagPreprojective](../ZigzagPreprojective/README.md) owns zigzag algebras and their braid
   complexes (§8.1). The Khovanov–Seidel algebra `A_m`, the quotient of the zigzag algebra of a path
   by the loop at an end vertex, and its braid complexes are owned here (§5.6).
-- [KhovanovArcAlgebras](../KhovanovArcAlgebras/README.md) (open roadmap PR 3776) owns the arc
+- [KhovanovArcAlgebras](../KhovanovArcAlgebras/README.md) owns the arc
   algebras `Hⁿ` and their opposites (§§2.3–2.4), Khovanov's tangle bimodules and the invariance of
   tangle complexes (§§5.1–5.4), bigraded Hochschild homology of graded algebras with bimodule
   coefficients, its relative normalization and its low-degree computations (§§6.1–6.4), and the
   comparison of `Hⁿ` with the Bar-Natan 2-category (§7.1).
-- [SurfacesInFourManifolds](../SurfacesInFourManifolds/README.md) (open roadmap PR 3781) owns
+- [SurfacesInFourManifolds](../SurfacesInFourManifolds/README.md) owns
   products with an interval and stacking (§1.1), isotopy rel boundary (§5.1) and Morse position and
   movies in `S³ × [0, 1]` (Layer 7). Together with KhovanovHomology Layer 7 and
   Gl2LinkHomologyFunctoriality §6.1 (the movie theorem in `D² × [0, 1] × [0, 1]`), it supplies the
@@ -1342,10 +1355,14 @@ theorem, braid closures), consumed in Layers 1–3, 6 and 7; §§7.1, 7.4–7.6 
 events and movies, the movie presentation theorem with the Carter–Saito movie moves, the movie Euler
 count), consumed in §6.4.
 
-### From TauCetiRoadmap.Gl2LinkHomologyFunctoriality (open roadmap PR 3771)
+### From TauCetiRoadmap.Gl2LinkHomologyFunctoriality
 
 §2.1 (labelled oriented tangle diagrams), §3.1 (local Reidemeister moves) and §§1.2–1.3 (bounded
-complexes over disk categories, Gaussian elimination), consumed in §§1.1, 1.4 and 7.2; §6.1 (tangle
+complexes over disk categories, Gaussian elimination), consumed in §§1.1, 1.4 and 7.2; §1.5 (the
+view from behind `r(x, y) = (−x, y)` and the twisted mirror `m`, whose sign is trivial on
+`1`-labelled foams) and §2.4 (the view from behind on tangle diagrams and the isomorphisms `θ_D`),
+consumed in §5.2 to identify the reflection `ρ` of `BN` and to record where the two sign
+conventions differ; §6.1 (tangle
 cobordisms in `D² × [0, 1] × [0, 1]` and their relative movie presentation), consumed in §6.4 as the
 case of a disc.
 
@@ -1371,19 +1388,19 @@ representation and its faithfulness); TemperleyLiebOperatorAlgebras §2.1 (the s
 - DiagrammaticCoherence §1.5, consumed in §2.2.
 - GeometricTopology §§1.3–1.5, 1.7, 3.3, 4.2, consumed in Layers 2, 6 and 7, including §6.4.
 - AlgebraicTopology Layer 1, consumed in §6.1.
-- KhovanovArcAlgebras (open roadmap PR 3776) §2.3 (the arc algebras `Hⁿ`), §§5.1–5.4 (Khovanov's
+- KhovanovArcAlgebras §2.3 (the arc algebras `Hⁿ`), §§5.1–5.4 (Khovanov's
   tangle bimodules, composition, tangle complexes and their invariance) and §6.1 (bigraded
   Hochschild homology with bimodule coefficients), consumed in §7.3; §2.4 (the opposite algebra),
   §§6.1–6.4 (bigraded Hochschild homology, the relative normalized complex `C̄` and its quotient
   quasi-isomorphism, the dual numbers, arc algebras in low internal degree) and §7.1
   (`End(⨁ cup_a) ≅ Hⁿ` and the decomposition of crossingless 1-morphisms into shifted cups),
   consumed in §5.2.
-- LocalizationOfDGCategories (open roadmap PR 3788) Conventions 1, 7–8 (dg conventions, internal
+- LocalizationOfDGCategories Conventions 1, 7–8 (dg conventions, internal
   gradings, homotopical flatness) and §6.1 (the two-sided bar construction `B(M, C, N)`, the bar
   resolution, the comparison with the derived tensor product for homotopically flat categories),
   consumed in §5.2.
 - DGAInfinity §5.4 (the pretriangulated envelope), consumed in §5.2.
-- SurfacesInFourManifolds (open roadmap PR 3781) §1.1 (products with an interval and stacking),
+- SurfacesInFourManifolds §1.1 (products with an interval and stacking),
   §5.1 (isotopy and ambient isotopy rel boundary) and §7.1 (Morse position of the time function),
   consumed in §6.4.
 
@@ -1423,16 +1440,13 @@ Locators of works with an arXiv link follow the numbering of the arXiv version.
   §§3–4 (the infinite twist).
 - M. Willis, [Khovanov homology for links in #^r(S²×S¹)](https://arxiv.org/abs/1812.06584), Michigan
   Math. J. 70 (2021): Theorems 1.1 and 3.9 (invariance up to overall grading shifts).
-- M. Willis, [Stabilization of the Khovanov homotopy type of torus links](https://arxiv.org/abs/1511.02742),
-  Int. Math. Res. Not. (2017); M. Stošić,
-  [Homological thickness and stability of torus knots](https://arxiv.org/abs/math/0511532), Algebr.
-  Geom. Topol. 7 (2007): stabilization of torus link homology.
 - J. E. Grigsby, Y. Ni, [Sutured Khovanov homology distinguishes braids from other tangles](https://arxiv.org/abs/1305.2183),
   Math. Res. Lett. 21 (2014): Propositions 2.4–2.5 (the top annular grading).
 - H. R. Morton, *Threading knot diagrams*, Math. Proc. Cambridge Philos. Soc. 99 (1986): closed braids
   in the solid torus.
-- J. H. Przytycki, *Fundamentals of Kauffman bracket skein modules*, Kobe J. Math. 16 (1999): the skein
-  module of `F × I`.
+- J. H. Przytycki, [Fundamentals of Kauffman bracket skein modules](https://arxiv.org/abs/math/9809113),
+  Kobe J. Math. 16 (1999): Theorem 2.3(b) and Theorem 3.1 (the skein module of `F × I` is free on
+  the multicurves of `F`).
 - M. Khovanov, P. Seidel, [Quivers, Floer cohomology, and braid group actions](https://arxiv.org/abs/math/0006056),
   J. Amer. Math. Soc. 15 (2002): §1b (the algebras `A_m`), §2d (the braid complexes).
 - E. Gorsky, M. Hogancamp, P. Wedrich,
@@ -1448,9 +1462,5 @@ Locators of works with an arXiv link follow the numbering of the arXiv version.
   `S × [0, 1]²` and their movie moves supported over discs).
 - J. S. Carter, M. Saito, *Knotted surfaces and their diagrams*, Math. Surveys Monogr. 55, Amer.
   Math. Soc. (1998): broken surface diagrams, Roseman moves and movie moves.
-- J. S. Carter, M. Saito, *Reidemeister moves for surface isotopies and their interpretation as
-  moves to movies*, J. Knot Theory Ramifications 2 (1993), 251–284; J. S. Carter, J. H. Rieger,
-  M. Saito, *A combinatorial description of knotted surfaces and their isotopies*, Adv. Math. 127
-  (1997), 1–51: the movie move theorem.
 - D. Roseman, *Reidemeister-type moves for surfaces in four-dimensional space*, in Knot theory
   (Warsaw, 1995), Banach Center Publ. 42 (1998), 347–380: the moves of broken surface diagrams.

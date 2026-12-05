@@ -5,9 +5,9 @@ import TauCeti.KnotTheory.Khovanov.Resolution.Cube
 /-!
 # Annular Khovanov homology: target signatures
 
-This file is not the roadmap: the roadmap is `README.md`. This file states the roadmap's headline
-theorems that are statable against the pinned Mathlib and Tau Ceti, each with `sorry`, together
-with the definitions those statements need.
+**This file is not the roadmap and is not exhaustive.** The definitive document is README.md.
+This file states the roadmap's headline theorems that are statable against the pinned Mathlib and
+Tau Ceti, each with `sorry`, together with the definitions those statements need.
 
 Stated here: Rozansky's stabilization of the unnormalized Khovanov complex along full twists, for
 closures of braid words (README §7.2), with an abstract isomorphism of the stable cohomology groups
@@ -17,9 +17,10 @@ closures (README §1.1), without which the unnormalized complex of a closure is 
 Not statable at the pins, with the carrier each lacks:
 - the invariance of annular Khovanov homology (README §§3.5–3.6), the spectral sequence to
   Khovanov homology and its rank inequality, the annular Euler characteristic and state-sum
-  formula (§3.7), and the braid-closure computations (§3.8): the annular complex of §3.3. It is
-  built from the part `d₀` of the Khovanov differential that preserves the annular degree, and
-  that `d₀` squares to zero is the theorem of §3.2, so the complex cannot be given a body here;
+  formula (§3.7), and the braid-closure computations (§3.8): annular PD-codes with their seam
+  points (§1.2) and the annular degree of enhanced states (§3.2), from which the annular complex
+  of §3.3 is built. Neither exists at the pins, and the annular complex needs the theorem of §3.2
+  that the degree-preserving part `d₀` of the Khovanov differential squares to zero;
 - the `sl₂` action and the Schur–Weyl and affine Temperley–Lieb comparisons (Layer 4): the
   annular complex, and the identification of its chain modules with tensor products of `V`, `V*`
   and `W` (§4.1);
