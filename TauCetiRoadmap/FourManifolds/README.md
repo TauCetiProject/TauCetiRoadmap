@@ -1670,7 +1670,7 @@ argument so that χ(M) can be written; item 1 discharges it.
    lifted to the universe of M). The proof uses only Poincaré duality,
    universal coefficients and Hurewicz, in this order.
    - Hₖ(M;ℤ)=0 for k>4 by AlgebraicTopology 6.3's vanishing above the
-     dimension (Hatcher, Proposition 3.29, p.239), H₀(M;ℤ)≅ℤ by path
+     dimension (Hatcher, Theorem 3.26(c), p.236), H₀(M;ℤ)≅ℤ by path
      connectedness, and H₄(M;ℤ)≅ℤ by `fundamentalClassEquiv`.
    - H₁(M;ℤ)≅π₁(M)ᵃᵇ=0 by Tau Ceti's
      `TauCeti.HurewiczOne.hurewiczHomologyAddEquiv` (AlgebraicTopology 8.3).
@@ -3125,7 +3125,8 @@ standard reformulations without deciding it.
   connectivity in the smooth recognition form excludes it.
 - In dimension seven the analogous definition has examples (Milnor's
   spheres, the `proof_wanted` `exists_homeomorph_isEmpty_diffeomorph_sphere_seven`
-  of the same Mathlib file); the definition here is the dimension-four
+  of Mathlib's `Wanted/Geometry/Manifold/PoincareConjecture.lean`, constructed
+  in the HomotopySpheres roadmap, §9A.4); the definition here is the dimension-four
   instance of the same pattern.
 
 *Needs:* §3.10's topological Poincaré conjecture and recognition;
@@ -3166,7 +3167,7 @@ of two pieces and wants to identify it with S⁴ consumes §3.10's
 `nonempty_homeomorph_sphere_four_of_eulerChar_eq_two` (and, for smooth
 pieces, §8.4's smooth recognition form). It supplies π₁=1 by the van
 Kampen theorem for gluing along collared boundary pieces, the
-GraphsOfSpaces roadmap §6.2 (TauCetiRoadmap PR 3773), and χ=2 by
+GraphsOfSpaces roadmap §6.2, and χ=2 by
 inclusion–exclusion, Tau Ceti's `TauCeti.eulerChar_union_add_eulerChar_inter`
 for two open sets of finite CW type. This roadmap does not build that
 union form.
@@ -3255,7 +3256,7 @@ four-sphere and its relation to Mathlib's smooth statement
 `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere` are §8.4's; neither
 the smooth four-dimensional Poincaré conjecture nor its negation is a
 target. The van Kampen theorem for unions is the GraphsOfSpaces
-roadmap's (open PR 3773, §6.2).
+roadmap's (§6.2), and nothing in this roadmap depends on it.
 
 ## Exact supplier contracts
 
@@ -3351,7 +3352,6 @@ isomorphism π₁(X,x)ᵃᵇ≅H₁(X;ℤ) for path-connected X;
 | CC C1.1b/C1.2a/C1.6/C2/C3; TB B4.1 and B4.3 | C1.2a S0–S5's independent supported cochains and collared-pair sequence precede the proper cobordism; C1.1b's oriented classification with its finite-rank and stable inclusions, C1.6's complex-line classification and C3.6's realification BU(1)→BSO(2) for §4.3; single ordinary characteristic/Thom, cup-i/Sq and Wu-class APIs. F4 owns the oriented 4/Spinᶜ/torsion consequences and Z/4 Pontryagin square. |
 | Spin G6.7; Index I7.2/I7.5; TB B1.7/B2.1–B2.4/B3.2(b)–(c)/B3.3/B3.4/B5.2 | Untwisted quaternionic kernels, signature and analytic Rokhlin formulas; the concrete K3 and marked E(1) complement with their Spin data; Spin bordism of spaces and pairs as a homology theory, with its transverse intersection; the Spin-surface quadratic refinement, Ω₂^Spin ≅ F₂ by Arf and Ω₃^Spin = 0; the K3 KO genus; the finite embedded Pontryagin–Thom comparison that §2.3's coloured-link collapse specializes. §3.6 derives Ω₃^Spin(S¹) ≅ ℤ/2 from these. |
 | StringOrientation S1 | Actual stable/finite-rank BString lift and H³ torsor; F4 owns the dimension≤4 consequences on its specified real vector-bundle Spin reduction. |
-| GraphsOfSpaces §6.2 (TauCetiRoadmap PR 3773) | Van Kampen for gluing along collared boundary pieces, cited only for the union form of §3.10 named under Downstream consumers; nothing here depends on it. |
 | GeometryOfNumbersAndQuadraticArithmetic §6.8 | Wall's form and formation groups of ℤ: L₄(ℤ)≅ℤ by signature over eight, the positive E₈ form going to 1, and L₅(ℤ)=0. F1 owns the four-dimensional E₈ plumbing; F3 owns degree-one TOP normal maps, normal bordism, surgery kernels and every dimension-four surgery statement. |
 | AlgebraicKTheory A2; GeneralAlgebraicKTheory §10.3, §10.5, §10.12a and §10.13 | K₁(ℤ)={±1}; Bass's negative K-groups K_(−n)=LⁿK₀, the fundamental theorem in every degree, polynomial and Laurent invariance of K₀ for a left noetherian ring of finite global dimension and the vanishing of its negative K-groups. §3.4 consumes only Wh(1)=0, K̃₀(ℤ)=K̃₀(ℤ[ℤ])=0 and K_(−i)(ℤ)=K_(−i)(ℤ[ℤ])=0 for i ≥ 1. |
 | SBC B1–B5, CKG K5, PDO P5–7, Index I4/I7 and HF F0 | Shared principal bundles, clutching cocycles, associated and frame bundles, connections, curvature, the Bianchi identity, parallel transport and Sobolev carriers, estimates/Fredholm theory, and HF F0's Sard–Smale theorem on Banach manifolds with its Fredholm-section package; the parameter-projection algebra and the open-set Sard–Smale theorem are the pinned declarations named above. F5 constructs the four-dimensional Yang–Mills variational calculus, the nonlinear gauge slices, transversality, bubbling and gluing. |
@@ -3563,7 +3563,7 @@ theorems on absolute neighborhood retracts*, Ark. Mat. 1 (1951); and Gompf,
 
 Additional locators above use George Torres, *Four Manifold Topology*,
 notes on Bob Gompf's course, 2018 (revised 2019), §1.1 and §3.6;
-Allen Hatcher, *Algebraic Topology*, 2002, Theorem 3.2, Proposition 3.29,
+Allen Hatcher, *Algebraic Topology*, 2002, Theorem 3.2, Theorem 3.26(c), Proposition 3.29,
 Theorem 3.30, Theorem 3.43, Theorem 4.32, Corollary 4.33, Theorem 4.37, Example 4.52,
 §4.B and Proposition 4C.3; Dietmar Salamon, *Spin Geometry and
 Seiberg–Witten Invariants*, August 1999, §5.2, Theorem 5.8;
