@@ -61,7 +61,8 @@ theorem existsUnique_isotopic_linearTorusMap (f : Torus ≃ₜ Torus) :
 
 /-- The torus bundle over the circle with monodromy matrix `A`, as Tau Ceti's mapping torus
 (which identifies `(φ x, t + 1)` with `(x, t)`) of `linearTorusMap A`. In the transport convention
-of README *Conventions* its monodromy along the positive loop is `A⁻¹`. -/
+of README *Conventions* its monodromy along the positive loop is `A⁻¹`, and it is
+homeomorphic to the README's `M_{A⁻¹} = TauCeti.SmoothMappingTorus L_{A⁻¹}`. -/
 abbrev torusBundle (A : GL (Fin 2) ℤ) : Type := TauCeti.MappingTorus (linearTorusMap A)
 
 /-- The action of `GL₂(ℤ)` on `ℤ²`, written multiplicatively. -/
