@@ -614,7 +614,14 @@ with `ι_A : N(A) → Dᵇ(A)` the composite of the inclusion in degree 0 with t
 For a small additive `𝒜` and a stable `C`, prove that restriction along the inclusion in degree 0
 is an equivalence from exact functors `N_dg(Chᵇ(𝒜)) → C` to functors `N(𝒜) → C` preserving finite
 coproducts (Bunke–Cisinski–Kasprowski–Winges, Theorem 7.4.9; Sosnilo, Proposition 3.3(2), the
-weight-complex form). The route is that of Bunke–Cisinski–Kasprowski–Winges. The Yoneda functor
+weight-complex form). GeneralAlgebraicKTheoryPartII §3.2 owns, for a small idempotent-complete
+additive ∞-category, the idempotent-complete stable envelope `Stab`, the thick closure of the
+additive spectral Yoneda objects, with its universal property for idempotent-complete stable
+targets. Write `𝒜^♮` for the idempotent completion of `𝒜` (Mathlib's `Karoubi`). This subsection
+owns the refinement without idempotent completion: `N_dg(Chᵇ(𝒜))` is the smallest stable
+subcategory of `Stab(N(𝒜^♮))` containing the representables of objects of `𝒜`, its idempotent
+completion is `Stab(N(𝒜^♮))`, and the universal property above holds for every stable `C`.
+The route is that of Bunke–Cisinski–Kasprowski–Winges. The Yoneda functor
 identifies `N_dg(Chᵇ(𝒜))` with the smallest stable subcategory `K` of the stable `P_Σ(N(𝒜); Sp)`
 containing the representables (their Proposition 7.4.5 and its proof, through additive presheaves
 of abelian groups on `𝒜`). For small `C`, to which the general case reduces because the image of a
@@ -625,8 +632,8 @@ representables into `C`. By the universal property of the stable `P_Σ` (Part
 StableInfinityCategories §10.4; Sosnilo, Lemma 3.2) these are the functors `N(𝒜) → C` preserving
 finite coproducts.
 
-*Needs:* §5.1; DerivedInfinityCategories §2.4.1; Part StableInfinityCategories §§1.1, 2.1, 2.3, 6.1,
-10.2–10.4; Part PresentableInfinityCategories §1.6.1; Part PresheavesAndCompletions §6.5.3.
+*Needs:* §5.1; GeneralAlgebraicKTheoryPartII §3.2; DerivedInfinityCategories §2.4.1; Part
+StableInfinityCategories §§1.1, 2.1, 2.3, 6.1, 10.2–10.4; Part PresentableInfinityCategories §1.6.1; Part PresheavesAndCompletions §6.5.3.
 
 ### 5.3 The universal property of `Dᵇ(A)`
 
@@ -812,7 +819,8 @@ and the transport along tilting equivalences (Layer 2); the classical-generator 
 theorem, positive dg algebras and the dg endomorphism algebra description (Layer 3); filtered
 triangulated categories, filtered enhancements, the filtered derived category `DFᵇ(A)`, the filtered
 t-structure, the realization functor and its equivalence criterion (Layer 4); the bounded derived
-∞-category `Dᵇ(A)` of a small abelian category, the stable envelope of bounded complexes, the
+∞-category `Dᵇ(A)` of a small abelian category, bounded complexes as the stable (not idempotent
+completed) envelope of an additive category, the
 stable-hull universal property, the realization functor of a bounded t-structure on a stable
 ∞-category and filtered objects as a filtered enhancement (Layer 5); and the multi-variable
 universal property, the ∞-operads `Cat_∞^×`, `Exc^⊗`, `Ab^{ex,⊗}`, `Cat^{Ex,⊗}`, the operadic stable
@@ -827,7 +835,8 @@ filtered objects, Verdier quotients, `D⁻(A)`, `D(A)` and their universal prope
 (InfinityCategoryTheory); dg categories, perfect modules, dg quotients, Morita theory and Koszul
 duality (DGAInfinity); ∞-operads, `Assoc^⊗` and operadic algebras (GeneralizedCohomology G2.11,
 EnhancedDerivedSheaves E5:abstract); classical tilting modules and their derived equivalences
-(TiltingTheory); filtered derived categories of rings
+(TiltingTheory); the idempotent-complete stable envelope `Stab(C)` of an additive ∞-category and its
+universal property (GeneralAlgebraicKTheoryPartII §3.2); filtered derived categories of rings
 (DerivedDeRhamCohomology §1.14); exact ∞-categories in Barwick's sense and their stable hulls in
 general (only abelian sources are treated here); silting objects, co-t-structures, mutation, and the
 remaining Koenig–Yang correspondences between silting objects, simple-minded collections and
@@ -920,6 +929,14 @@ Part DerivedInfinityCategories:
 
 Part PresentableInfinityCategories §1.6.1 (`Ind` of a small ∞-category with finite colimits is
 presentable). Part PresheavesAndCompletions §6.5.3 (the universal property of `Ind`).
+
+### From GeneralAlgebraicKTheoryPartII
+
+- §3.2 (*Stable envelopes and additive nonconnective K-theory*): for a small idempotent-complete
+  additive ∞-category `C`, `Stab(C) = Fun^{add}(C^op, Sp)^ω` with its fully faithful additive
+  Yoneda functor and the equivalence, by restriction, between exact functors `Stab(C) → D` and
+  additive functors `C → D` for stable idempotent-complete `D`; used in §5.2 (for a small additive
+  `𝒜`, applied to `N(𝒜^♮)`).
 
 ### From GeneralizedCohomology
 
