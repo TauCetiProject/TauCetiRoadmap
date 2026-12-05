@@ -30,15 +30,18 @@ Stated here:
   every torus bundle over the circle is one of them (`exists_homeomorph_torusBundle`, README §4.4)
   and their classification up to homeomorphism by conjugacy of `A` or `A⁻¹` in `GL₂(ℤ)`
   (`nonempty_homeomorph_torusBundle_iff`, README §4.4);
+* the triviality of every fibre bundle over `[0, 1]`, for an arbitrary fibre
+  (`exists_homeomorph_prod_unitInterval`, README §5.1);
 * the short exact sequence of fundamental groups of a fibre bundle with path-connected fibre over a
   base with `π₂ = 0` (`fundamentalGroup_fiberBundle_exact`, README §5.4);
 * the action of the half twists on the free group in the convention of README §2.2
   (`halfTwistHom`), the braid relations, faithfulness and the image (README §2.3).
 
-The mapping class groups of marked discs and spheres (README Layers 1 to 3) and the monodromy of
-surface bundles with values in a mapping class group (README Layers 5 and 6) need a mapping class
-group of surfaces with boundary and marked points, which has no Lean carrier at the pins; the
-theorems about them are stated in the README only.
+The mapping class groups of marked discs and spheres (README Layers 1 to 3) need a mapping class
+group of surfaces with boundary and marked points, and the monodromy of README Layers 5 and 6
+takes values in the isotopy classes `π₀G` of a structure group, built from `Homeomorph.Isotopy` of
+an open Mathlib pull request; neither has a Lean carrier at the pins, and the theorems about them
+are stated in the README only.
 -/
 
 namespace TauCetiRoadmap.SurfaceBundlesAndMappingClassGroupsOfSpheres
@@ -94,6 +97,14 @@ theorem exists_homeomorph_torusBundle (E : UnitAddCircle → Type*)
 `GL₂(ℤ)` up to inversion (README §4.4). -/
 theorem nonempty_homeomorph_torusBundle_iff (A B : GL (Fin 2) ℤ) :
     Nonempty (torusBundle A ≃ₜ torusBundle B) ↔ IsConj A B ∨ IsConj A B⁻¹ :=
+  sorry
+
+/-- Every fibre bundle over `[0, 1]`, with an arbitrary fibre `F`, is trivial: its total space is
+homeomorphic to `[0, 1] × F` over `[0, 1]` (README §5.1). -/
+theorem exists_homeomorph_prod_unitInterval {F : Type*} [TopologicalSpace F]
+    (E : unitInterval → Type*) [TopologicalSpace (Bundle.TotalSpace F E)]
+    [∀ b, TopologicalSpace (E b)] [FiberBundle F E] :
+    ∃ h : Bundle.TotalSpace F E ≃ₜ unitInterval × F, ∀ x, (h x).1 = x.proj :=
   sorry
 
 /-- For a fibre bundle with path-connected fibre over a base whose second homotopy group vanishes,

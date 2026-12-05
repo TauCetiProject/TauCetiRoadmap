@@ -2,9 +2,10 @@
 
 **Summary.** This roadmap builds the mapping class groups of the low-complexity surfaces that
 appear as fibres and gluing pieces in three- and four-dimensional topology, and the theory of
-surface bundles that uses them. Its objects are the sphere and the disc with `n` marked points or
-`n` holes, the torus, and fibre bundles whose fibre is a compact surface, over the circle, over
-graphs and over compact surfaces with boundary.
+fibre bundles over one-dimensional bases that uses them. Its objects are the sphere and the disc
+with `n` marked points or `n` holes, the torus, and fibre bundles with an arbitrary fibre over the
+circle, over graphs and over compact surfaces with boundary, compact surface fibres being the
+instance used throughout.
 
 The headline theorems are as follows.
 
@@ -26,12 +27,16 @@ The headline theorems are as follows.
   over the circle with monodromy `A ∈ GL₂(ℤ)` has `π₁(M_A) ≅ ℤ² ⋊_A ℤ`, every torus bundle over
   the circle is some `M_A`, and `M_A ≅ M_B` exactly when `A` is conjugate in `GL₂(ℤ)` to `B` or
   `B⁻¹`.
-- *Surface bundles.* A fibre bundle `E → B` with compact surface fibre `F` and path-connected
-  base has a monodromy homomorphism `π₁(B, b₀) → Mod(F)`; when `π₂(B) = 0` there is an exact
-  sequence `1 → π₁(F) → π₁(E) → π₁(B) → 1` whose outer action is the monodromy; over a graph and
-  over a compact surface with nonempty boundary, bundles are classified by their monodromy up to
-  conjugacy, every homomorphism occurs, and the total space over a graph has fundamental group
-  `π₁(F) ⋊ π₁(B)` when the monodromy has representatives with a common fixed point.
+- *Bundles over one-dimensional bases.* For an arbitrary topological space `F` and a structure
+  group `G ≤ Homeo(F)` (or `Diff(F)` for a smooth manifold `F`), a `G`-bundle `E → B` over a
+  path-connected base has a monodromy homomorphism `π₁(B, b₀) → π₀G` to the group of isotopy
+  classes; over the circle, over a finite graph and over a compact surface with nonempty boundary,
+  `G`-bundles are classified by `Hom(π₁(B, b₀), π₀G)` modulo conjugation, every homomorphism
+  occurring (Steenrod, *The Topology of Fibre Bundles*, §§11, 13, 18). For path-connected `F` and
+  `π₂(B) = 0` there is an exact sequence `1 → π₁(F) → π₁(E) → π₁(B) → 1` whose outer action is the
+  monodromy, and the total space over a graph has fundamental group `π₁(F) ⋊ π₁(B)` when the
+  monodromy has representatives with a common fixed point. For a compact surface `F`, `π₀G` is
+  `Mod^free(F)`, `Mod^±free(F)` or `Mod^∂(F)` according to `G`.
 
 In Tau Ceti, the roadmap rests on the mapping class groups, Dehn twists, point-pushing and
 Birman exact sequence of MordellLawrenceVenkatesh Layer LV.5 (topological, with punctures) and
@@ -40,8 +45,9 @@ MappingClassGroupsAndCanonicalRepresentations Layer 0. It takes the algebraic Ar
 `B_n` on `F_n` and its faithfulness from GeometricTopology §4.2.8, and builds on Tau Ceti's
 `TauCeti.BraidGroup`, `TauCeti.MappingTorus`, `TauCeti.SmoothMappingTorus` and
 `TauCeti.ContMDiffFiberBundle`. The fibration homotopy sequence and the Wang sequence come from
-AlgebraicTopology §§5.2 and 5.5. Bundles over graphs live over the realization of a graph built
-in the GraphsOfSpaces roadmap roadmap. Downstream, the GraphManifolds roadmap
+AlgebraicTopology §§5.2 and 5.5. Bundles over graphs are total spaces of graphs of spaces in the
+sense of the GraphsOfSpaces roadmap, whose van Kampen theorem and mapping-torus computation
+(its §§3.3, 6.3) give their fundamental groups. Downstream, the GraphManifolds roadmap
 takes its torus bundles and torus mapping classes from Layer 4, and the FourDimensionalTorusSurgery
 roadmap its torus conventions, linear representatives, gluings along tori and torus
 bundles.
@@ -49,9 +55,10 @@ bundles.
 Layer 1 sets up marked and holed discs and spheres, half twists and the capping maps. Layer 2
 proves Artin's theorem and the free-group action, and the framed version for holed discs. Layer 3
 treats spheres: point-pushing, the presentation of `Mod(S_{0,n})` and the four-punctured sphere.
-Layer 4 treats the torus and torus bundles over the circle. Layer 5 develops transport, monodromy
-and the fundamental group of an arbitrary surface bundle, and Layer 6 constructs and classifies
-bundles over graphs and over surfaces with boundary. Layers 1 to 3 are independent of Layers 4
+Layer 4 treats the torus and torus bundles over the circle. Layer 5 develops transport, monodromy,
+the classification over the circle and the fundamental group of a fibre bundle with arbitrary
+fibre and structure group, and Layer 6 constructs and classifies such bundles over graphs and over
+surfaces with boundary, ending with surface fibres with parametrized holes. Layers 1 to 3 are independent of Layers 4
 to 6 except that §6.3 uses §1.2.
 
 ## Conventions
@@ -92,10 +99,10 @@ to 6 except that §6.3 uses §1.2.
   (Artin.G). The meridian `x_k` runs straight up from `p` to just below `z_k`, once around `z_k`
   counterclockwise, and back. With this marking the counterclockwise loop along `∂D` is the word
   `x_{n−1} ⋯ x_1 x_0`.
-- **Transport and monodromy.** For a fibre bundle `E → B` and a path `γ` from `b` to `b'`,
-  `τ_γ : E_b → E_{b'}` is the transport of §5.2. `τ_{γ.trans δ} = τ_δ ∘ τ_γ`, so with Mathlib's
+- **Transport and monodromy.** For a fibre bundle `E → B` with structure group `G` (Layer 5) and a
+  path `γ` from `b` to `b'`, `τ_γ : E_b → E_{b'}` is the transport of §5.2. `τ_{γ.trans δ} = τ_δ ∘ τ_γ`, so with Mathlib's
   product the monodromy `ρ(γ) = [e⁻¹ ∘ τ_γ ∘ e]`, for a fibre identification `e : F ≃ E_{b₀}`, is a
-  homomorphism `π₁(B, b₀) →* Mod(F)`, not an anti-homomorphism. Tau Ceti's topological mapping
+  homomorphism `π₁(B, b₀) →* π₀G`, not an anti-homomorphism. Tau Ceti's topological mapping
   torus `TauCeti.MappingTorus φ` identifies `(φ x, t + 1)` with `(x, t)` (Hatcher's convention, *Algebraic Topology*, Example 2.48),
   so its monodromy along the positive loop of `UnitAddCircle` is `[φ⁻¹]`; Tau Ceti's smooth mapping
   torus `TauCeti.SmoothMappingTorus φ` satisfies `[t + 1, x] = [t, φ x]`, so its monodromy is
@@ -529,9 +536,9 @@ fibring over `UnitAddCircle`; it is homeomorphic to `TauCeti.MappingTorus L_{A�
 `A` (*Conventions*). Prove:
 
 - `π₁(M_A, [0, 0]) ≅ ℤ² ⋊_A ℤ`, the lift `t` of the positive loop through the fixed point `0` of
-  `L_A` acting by `t g t⁻¹ = A g` in Mathlib's product; route: the covering
-  `ℝ × T² → M_A` with deck group `ℤ` (Tau Ceti `TauCeti.MappingTorus.isAddQuotientCoveringMap_coverMap`
-  through `homeomorphMappingTorus`), together with the section `t ↦ [t, 0]`;
+  `L_A` acting by `t g t⁻¹ = A g` in Mathlib's product: the mapping-torus corollary of §5.4 (the
+  GraphsOfSpaces roadmap's §6.3) with `F = T²`, `x₀ = 0` and `π₁(T², 0) ≅ ℤ²`
+  (`AddCircle.prodFundamentalGroupMulEquiv`);
 - `H₁(M_A; ℤ) ≅ ℤ ⊕ coker(A − I)` and `H₂`, `H₃` from the Wang sequence (Hatcher, *Algebraic
   Topology*, Example 2.48; AlgebraicTopology §5.2,
   Tau Ceti `TauCeti.MappingTorus.wang_exact₁` and the cokernel description `TauCeti.MappingTorus.wangCokernelEquiv`);
@@ -539,8 +546,8 @@ fibring over `UnitAddCircle`; it is homeomorphic to `TauCeti.MappingTorus L_{A�
 - `M_A` is diffeomorphic over `UnitAddCircle` to `M_B` when `B = P A P⁻¹`, by `L_P` fibrewise, and
   `M_A ≅ M_{A⁻¹}` by a diffeomorphism covering `t ↦ −t`; `M_I = T² × S¹ = T³`.
 
-*Needs:* §4.1; AlgebraicTopology §§1.3, 5.2; Tau Ceti `TauCeti.SmoothMappingTorus`,
-`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`, `TauCeti.MappingTorus.isAddQuotientCoveringMap_coverMap`;
+*Needs:* §§4.1, 5.4; GraphsOfSpaces §6.3; AlgebraicTopology §5.2; Tau Ceti `TauCeti.SmoothMappingTorus`,
+`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`, `AddCircle.prodFundamentalGroupMulEquiv`;
 Mathlib `SemidirectProduct`.
 
 **Checks.**
@@ -584,21 +591,50 @@ classification:
   (by evaluation), so `M_{T(1)}`, `M_{T(0)}` and `M_{T(2)T(1)}` are finitely covered by `M_I`
   (the monodromy has finite order).
 
-## Layer 5: transport and monodromy of surface bundles
+## Layer 5: transport, monodromy and bundles over the circle, for any fibre
 
-Throughout, `F` is a compact connected surface, `E → B` a fibre bundle (Mathlib `FiberBundle F E`)
-over a path-connected space `B`, smooth when stated (`TauCeti.ContMDiffFiberBundle`, total space
-`TauCeti.ManifoldTotalSpace`).
+Layers 5 and 6 are the theory of fibre bundles over one-dimensional bases (the interval, the
+circle, graphs) and over bases that deformation retract onto them (compact surfaces with
+boundary), for an arbitrary fibre: such bundles are classified by homomorphisms from `π₁` of the
+base to the group of isotopy classes of the structure group, up to conjugacy (Steenrod, *The
+Topology of Fibre Bundles*, §11 for bundles over cubes, §13 for the description by homomorphisms
+of `π₁` when the structure group is discrete, and §18 for bundles over spheres, the circle being
+the case `n = 1`). Compact surface fibres, with the mapping class groups of Layers 1 to 4, are the
+instance used in the rest of this roadmap.
+
+Throughout, `F` is an arbitrary topological space and `E → B` a fibre bundle with fibre `F`
+(Mathlib `FiberBundle F E`) over a path-connected space `B`.
+
+- **Structure groups.** A *structure group* is a subgroup `G` of `F ≃ₜ F`. A *`G`-atlas* is a set
+  of trivializations covering `B` whose coordinate changes `b ↦ (e'.coordChange e b)` take values
+  in `G`; a *`G`-bundle* is a bundle with a maximal `G`-atlas, and an isomorphism of `G`-bundles
+  is a homeomorphism over the base acting by elements of `G` in `G`-charts. A *`G`-isotopy* is an
+  isotopy of homeomorphisms in the sense of the open Mathlib pull request 44028
+  (`Homeomorph.Isotopy`: a homotopy through homeomorphisms whose inverses are also jointly
+  continuous) through elements of `G`, and `π₀G` is the group of `G`-isotopy classes. For
+  `G = (F ≃ₜ F)` every bundle is a `G`-bundle and `π₀G` is the absolute mapping class group
+  (`MappingClassGroup F` of the same pull request).
+- **Smooth case.** For `F` a smooth manifold, possibly with boundary, a smooth bundle is a
+  `TauCeti.ContMDiffFiberBundle` over a smooth base (total space `TauCeti.ManifoldTotalSpace`),
+  transports are diffeomorphisms, isotopies are smooth (Tau Ceti `TauCeti.Diffeotopy`), and
+  `π₀Diff(F)` replaces `π₀G`; every statement below has this smooth version, proved by the same
+  route with smooth partitions and collars.
+- **Surface instances.** For `F` a compact connected oriented surface: `G` the
+  orientation-preserving homeomorphisms gives `π₀G = Mod^free(F)` (an *oriented* bundle); all
+  homeomorphisms give `Mod^±free(F)`; the homeomorphisms preserving a boundary parametrization up
+  to permutation (§1.2 item 2) give `Mod^∂(F)` (a *∂-parametrized* bundle). By §1.2 items 1 and 2
+  the smooth and topological groups agree in these cases.
 
 ### 5.1 Bundles over cubes are trivial
 
-Prove that every fibre bundle over `[0, 1]` and over `[0, 1]²` is trivial, by a homeomorphism over
-the base restricting to a prescribed identification over `0` (respectively over `[0, 1] × {0}`),
-and the smooth version with diffeomorphisms (Steenrod, *The Topology of Fibre Bundles*, §11.4).
-Route: subdivide so that each small rectangle lies in a trivializing set (Lebesgue number), and
-glue row by row, extending the transition function from a common edge over the next rectangle by
-composition with the retraction of the rectangle onto that edge; joint continuity of transition
-maps is preserved by the retraction.
+Prove that every `G`-bundle over `[0, 1]` and over `[0, 1]²` is trivial as a `G`-bundle, by a
+homeomorphism over the base restricting to a prescribed `G`-identification over `0` (respectively
+over `[0, 1] × {0}`), and the smooth version with diffeomorphisms (Steenrod, §11). Route:
+subdivide so that each small rectangle lies in a trivializing set (Lebesgue number), and glue row
+by row, extending the transition function from a common edge over the next rectangle by
+composition with the retraction of the rectangle onto that edge; joint continuity of the
+coordinate changes and of their inverses is preserved by the retraction, and their values stay
+in `G`. No hypothesis on `F` is needed.
 
 *Needs:* Mathlib `FiberBundle`, `Bundle.Trivialization`, `lebesgue_number_lemma`; Tau Ceti
 `TauCeti.ContMDiffFiberBundle`.
@@ -609,35 +645,43 @@ maps is preserved by the retraction.
 
 ### 5.2 Transport and the monodromy homomorphism
 
-For a path `γ` in `B`, define `τ_γ : E_{γ 0} ≃ E_{γ 1}` from a trivialization of `γ*E` (§5.1).
-Prove: `τ_γ` is well defined up to isotopy; homotopic paths rel endpoints give isotopic transports
-(§5.1 over the square); `τ_{γ.trans δ}` is isotopic to `τ_δ ∘ τ_γ`. For `e : F ≃ E_{b₀}` define
-`ρ_{E,e} : π₁(B, b₀) →* Mod^±free(F)` (the free-boundary group of §1.2 with orientation-reversing
-classes) by `ρ(γ) = [e⁻¹ ∘ τ_γ ∘ e]`. Prove: changing `e` conjugates `ρ`; an isomorphism of bundles
-over `B` preserves `ρ` up to conjugacy; `ρ_{f*E} = ρ_E ∘ f_*` for continuous `f`; for smooth bundles
-transport may be taken smooth and the smooth monodromy agrees with the topological one (§1.2
-item 1). An *oriented* bundle (transition maps orientation-preserving) has monodromy in
-`Mod^free(F)`. A bundle whose transition maps lie in the parametrized-boundary group of §1.2
-item 2 (a *∂-parametrized bundle*) has monodromy in `Mod^∂(F)`.
+For a path `γ` in `B`, define `τ_γ : E_{γ 0} ≃ E_{γ 1}` from a `G`-trivialization of `γ*E`
+(§5.1). Prove: two `G`-trivializations of a `G`-bundle over `[0, 1]` differ by a `G`-isotopy, so
+`τ_γ` is well defined up to `G`-isotopy; homotopic paths rel endpoints give `G`-isotopic
+transports (§5.1 over the square); `τ_{γ.trans δ}` is `G`-isotopic to `τ_δ ∘ τ_γ`. For a
+`G`-identification `e : F ≃ E_{b₀}` define `ρ_{E,e} : π₁(B, b₀) →* π₀G` by
+`ρ(γ) = [e⁻¹ ∘ τ_γ ∘ e]`. Prove: changing `e` conjugates `ρ`; an isomorphism of `G`-bundles over
+`B` preserves `ρ` up to conjugacy; `ρ_{f*E} = ρ_E ∘ f_*` for continuous `f`; for `G ≤ G'`, the
+monodromy of the underlying `G'`-bundle is the image of `ρ` under `π₀G → π₀G'`; for smooth bundles
+transport may be taken smooth, and the smooth monodromy maps to the topological one under
+`π₀Diff(F) → π₀Homeo(F)`. For path-connected `F`, composing `ρ` with the action of the absolute
+mapping class group on `Out(π₁ F)` (the open Mathlib pull request 44611) gives the outer action
+of §5.4. Instances: an oriented surface bundle has monodromy in `Mod^free(F)`, a ∂-parametrized
+one in `Mod^∂(F)`, an arbitrary surface bundle in `Mod^±free(F)`.
 
-*Needs:* §§1.2, 5.1; Mathlib `FundamentalGroup`, `Path.Homotopic`; Tau Ceti `TauCeti.Isotopic`.
+*Needs:* §5.1; Mathlib `FundamentalGroup`, `Path.Homotopic`; Tau Ceti `TauCeti.Isotopic`,
+`TauCeti.Diffeotopy`; §1.2 for the surface instances.
 
 **Checks.**
 - For the trivial bundle `B × F`, `ρ` is trivial for every `e`.
+- For `F` discrete, `G = Equiv.Perm F` (every bijection is a homeomorphism and isotopies are
+  constant), `π₀G = Equiv.Perm F`, `E → B` is a covering and `ρ` is its permutation monodromy.
 - With the opposite convention `ρ(γ) = [e⁻¹ ∘ τ_γ⁻¹ ∘ e]` the map would still be a homomorphism for
   Mathlib's product but would give the mapping torus of §5.3 the monodromy `[φ⁻¹]`; the convention
   is pinned by the mapping-torus Check of §5.3.
 
 ### 5.3 Bundles over the circle
 
-Prove: the monodromy of `TauCeti.SmoothMappingTorus φ` along the positive loop at `0`, with
-`e = mk φ 0`, is `[φ]`, and that of `TauCeti.MappingTorus φ` is `[φ⁻¹]`; every fibre bundle over
-`UnitAddCircle` with fibre `F` is isomorphic over `UnitAddCircle` to the mapping torus of a
-representative of its monodromy; mapping tori of isotopic homeomorphisms are homeomorphic over the
-circle; and bundles over the circle are classified, up to isomorphism covering the identity (or an
-orientation-preserving homeomorphism) of the circle, by the conjugacy class of the monodromy in
-`Mod^±free(F)`, and up to isomorphism covering an orientation-reversing homeomorphism by the
-conjugacy class of its inverse.
+Prove, for every `F` and `G`: the monodromy of `TauCeti.SmoothMappingTorus φ` along the positive
+loop at `0`, with `e = mk φ 0`, is `[φ]`, and that of `TauCeti.MappingTorus φ` is `[φ⁻¹]`, for
+`φ ∈ G`; every `G`-bundle over `UnitAddCircle` with fibre `F` is isomorphic over `UnitAddCircle`
+to the mapping torus of a representative of its monodromy; mapping tori of `G`-isotopic
+homeomorphisms are isomorphic over the circle; and `G`-bundles over the circle are classified, up
+to isomorphism covering the identity (or an orientation-preserving homeomorphism) of the circle,
+by the conjugacy class of the monodromy in `π₀G`, and up to isomorphism covering an
+orientation-reversing homeomorphism by the conjugacy class of its inverse (Steenrod, §18, the case
+`n = 1`: bundles over `S¹` correspond to `π₀G` modulo conjugation). The torus bundles of §4.4 and
+the boundary restrictions of §6.2 are instances.
 
 *Needs:* §§5.1, 5.2; Tau Ceti `TauCeti.MappingTorus`, `TauCeti.MappingTorus.localProduct`,
 `TauCeti.SmoothMappingTorus`, `TauCeti.SmoothMappingTorus.flow_one_mk`.
@@ -645,51 +689,73 @@ conjugacy class of its inverse.
 **Checks.**
 - `TauCeti.SmoothMappingTorus.flow_one_mk` gives `flow φ 1 (mk φ t x) = mk φ t (φ x)`, so
   transporting the fibre at `t` once around is `φ`, the pinned monodromy.
+- `F = Fin k` discrete: `k`-sheeted coverings of the circle up to isomorphism over it correspond to
+  conjugacy classes in `Equiv.Perm (Fin k)`, that is to partitions of `k`.
+- `F = ℝ`: the orientation-preserving homeomorphisms of `ℝ` form one isotopy class (straight-line
+  isotopy to the identity), so `π₀Homeo(ℝ) = ℤ/2` and there are exactly two bundles, the cylinder
+  and the open Möbius band.
 
 ### 5.4 The fundamental group of the total space
 
-Prove: if `F` is connected and `π₂(B, b₀) = 0`, then for `x₀ ∈ E_{b₀}` the sequence
+Prove: if `F` is path-connected and `π₂(B, b₀) = 0`, then for `x₀ ∈ E_{b₀}` the sequence
 `1 → π₁(E_{b₀}, x₀) → π₁(E, x₀) → π₁(B, b₀) → 1` is exact, from the fibration homotopy sequence
 (AlgebraicTopology §5.5, with Tau Ceti `TauCeti.TopCat.mem_serreFibrations_of_exists_trivialization`);
 and for every `γ` with a lift `γ̃`, conjugation `g ↦ γ̃ * g * γ̃⁻¹` on `π₁(E_{b₀}, x₀)` represents the
-outer class of `ρ(γ)_*` (the action of `Mod^±free(F)` on `Out(π₁ F)`, the construction for absolute
-mapping class groups in the Mathlib pull request cited under *From Mathlib*). If `E` has a section through `x₀`, the sequence
-splits. For a mapping torus of `φ` with `φ(x₀) = x₀`, `π₁ ≅ π₁(F, x₀) ⋊ ℤ` with the generator
-acting by `φ_*` (`TauCeti.SmoothMappingTorus`) or `φ⁻¹_*` (`TauCeti.MappingTorus`), equivalently
-Mathlib's `HNNExtension` with `A = B = π₁(F)`. Surfaces other than `S²` and `ℝP²` have `π₂ = 0`
-(MordellLawrenceVenkatesh §5.15 in the oriented case).
+outer class of `ρ(γ)_*` (§5.2). If `E` has a section through `x₀`, the sequence splits.
 
-*Needs:* §§5.2, 5.3; AlgebraicTopology §5.5; MordellLawrenceVenkatesh §5.15; Tau Ceti
-`TauCeti.TopCat.mem_serreFibrations_of_exists_trivialization`, `TauCeti.MappingTorus.isAddQuotientCoveringMap_coverMap`;
-Mathlib `SemidirectProduct`, `HNNExtension`, `FundamentalGroup`.
+*Corollary (mapping tori).* For `φ : F ≃ₜ F` fixing `x₀`, the GraphsOfSpaces roadmap's
+`mappingTorusFundamentalGroupEquiv` (its §6.3, with `η` constant) gives
+`π₁(TauCeti.MappingTorus φ) ≅ π₁(F, x₀) ⋊ ℤ`, the generator, the loop running against the
+circle's orientation, acting by `φ_*`; so the lift of the positive loop acts by `φ⁻¹_*`, the
+monodromy of §5.3. Through `TauCeti.SmoothMappingTorus.homeomorphMappingTorus`,
+`π₁(TauCeti.SmoothMappingTorus φ) ≅ π₁(F, x₀) ⋊ ℤ` with the lift of the positive loop acting by
+`φ_*`. This roadmap proves no other form of it.
+
+For surface bases: compact surfaces other than `S²` and `ℝP²` have `π₂ = 0` (MordellLawrenceVenkatesh
+§5.15 in the oriented case), and graphs are aspherical (GraphsOfSpaces §5.4).
+
+*Needs:* §§5.2, 5.3; AlgebraicTopology §5.5; GraphsOfSpaces §6.3; MordellLawrenceVenkatesh §5.15;
+Tau Ceti `TauCeti.TopCat.mem_serreFibrations_of_exists_trivialization`,
+`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`; Mathlib `SemidirectProduct`, `FundamentalGroup`.
 
 **Checks.**
-- `S¹ × S² → S²` with fibre `S¹` is not a surface bundle, but the Hopf fibration `S³ → S²` shows the
-  hypothesis `π₂(B) = 0` is needed for injectivity: `π₁(S¹) = ℤ → π₁(S³) = 1`.
+- The Hopf fibration `S³ → S²` with fibre `S¹` shows the hypothesis `π₂(B) = 0` is needed for
+  injectivity: `π₁(S¹) = ℤ → π₁(S³) = 1`.
 - The torus bundle case recovers §4.3: `π₁(M_A) ≅ ℤ² ⋊_A ℤ`.
 
 ## Layer 6: bundles over graphs and over surfaces with boundary
 
+As in Layer 5, `F` is an arbitrary topological space and `G ≤ (F ≃ₜ F)` a structure group; §6.3
+specializes to surface fibres.
+
 ### 6.1 Bundles over graphs
 
-For a finite connected `TauCeti.SerreGraph` `Γ` and an edge labelling `φ : Γ.E → (F ≃ₜ F)` with
+For a finite connected `TauCeti.SerreGraph` `Γ` and an edge labelling `φ : Γ.E → G` with
 `φ (Γ.rev e) = (φ e)⁻¹`, define the total space `E(Γ, φ)`: one copy of `F × [0, 1]` per geometric
 dart `e`, glued to one copy `F × {v}` per vertex by `(x, 0)_e ∼ (x, Γ.src e)` and
 `(x, 1)_e ∼ (φ e x, Γ.tgt e)`, and with the copy of `Γ.rev e` identified with that of `e` by
-`(x, s)_e ∼ (φ e x, 1 − s)_{Γ.rev e}`. It lies over the realization `|Γ|`, the total space of the
-graph of points `GraphOfSpaces.points Γ` of the GraphsOfSpaces roadmap (§2.2), and transport along `e` from `Γ.src e` to `Γ.tgt e` is `φ e`. Prove that `E(Γ, φ) → |Γ|` is a fibre bundle with fibre `F`, that its
-monodromy along an edge path `e_1 ⋯ e_k` (traversed in that order) is `[φ e_k] ⋯ [φ e_1]` in the
-convention of §5.2, that relabelling by isotopic homeomorphisms or changing `φ` by a vertex
-cochain gives isomorphic bundles, and the classification: every bundle over `|Γ|` with fibre `F`
+`(x, s)_e ∼ (φ e x, 1 − s)_{Γ.rev e}`. It is the total space of the graph of spaces of the
+GraphsOfSpaces roadmap (§§2.1, 2.2) with every vertex and edge space `F`, `α = id` and
+`ω = φ e`, and it lies over the realization `|Γ|`, the total space of the graph of points
+`GraphOfSpaces.points Γ` (§2.2 there); transport along `e` from `Γ.src e` to `Γ.tgt e` is `φ e`.
+Prove that `E(Γ, φ) → |Γ|` is a `G`-bundle with fibre `F`, that its monodromy along an edge path
+`e_1 ⋯ e_k` (traversed in that order) is `[φ e_k] ⋯ [φ e_1]` in the convention of §5.2, that
+relabelling by `G`-isotopic homeomorphisms or changing `φ` by a vertex cochain with values in `G`
+gives isomorphic `G`-bundles, and the classification: every `G`-bundle over `|Γ|` with fibre `F`
 is isomorphic over `|Γ|` to some `E(Γ, φ)` with `φ` the identity on a chosen maximal tree, and
-`E(Γ, φ) ≅ E(Γ, φ')` over `|Γ|` iff the monodromy homomorphisms
-`π₁(Γ, v₀) → Mod^±free(F)` are conjugate; every homomorphism occurs, since `π₁(Γ, v₀)` is free on
-the edges off the tree (FreeGroupsAndLimitGroups §2.2). If every `φ e` fixes `x₀ ∈ F`, then
-`v ↦ (x₀, v)` is a section and `π₁(E(Γ, φ)) ≅ π₁(F, x₀) ⋊ π₁(Γ, v₀)`, the edge `e` off the tree
-acting by `(φ e)_*` (§5.4, `|Γ|` being aspherical). The smooth version uses diffeomorphism labels.
+`E(Γ, φ) ≅ E(Γ, φ')` over `|Γ|` iff the monodromy homomorphisms `π₁(Γ, v₀) → π₀G` are conjugate;
+every homomorphism occurs, since `π₁(Γ, v₀)` is free on the edges off the tree
+(FreeGroupsAndLimitGroups §2.2). So `G`-bundles over `|Γ|` correspond to
+`Hom(π₁(Γ, v₀), π₀G)` modulo conjugation (Steenrod, §13, for the corresponding description of
+bundles with a discrete structure group). If `F` is path-connected and every `φ e` fixes
+`x₀ ∈ F`, then `v ↦ (x₀, v)` is a section, and GraphsOfSpaces §3.3 for this graph of spaces, with
+every vertex and edge group `π₁(F, x₀)`, gives `π₁(E(Γ, φ)) ≅ π₁(F, x₀) ⋊ π₁(Γ, v₀)`, the edge `e`
+off the tree acting by `(φ e)_*`. The smooth version uses diffeomorphism labels and gives smooth
+bundles classified by `Hom(π₁(Γ, v₀), π₀Diff(F))` modulo conjugation.
 
-*Needs:* §§5.1, 5.2, 5.4; GraphsOfSpaces §§2.2, 3.3, 5.4 (realization of a Serre
-graph, its fundamental group and its asphericity); FreeGroupsAndLimitGroups §2.2; Tau Ceti `TauCeti.SerreGraph`.
+*Needs:* §§5.1, 5.2; GraphsOfSpaces §§2.1, 2.2, 3.3, 5.4 (graphs of spaces and their total
+spaces, the realization of a Serre graph, van Kampen and asphericity); FreeGroupsAndLimitGroups
+§2.2; Tau Ceti `TauCeti.SerreGraph`.
 
 **Checks.**
 - The rose with one loop recovers the mapping torus of §5.3, with monodromy `[φ e]` along the
@@ -698,35 +764,40 @@ graph, its fundamental group and its asphericity); FreeGroupsAndLimitGroups §2.
 - For the theta graph with darts `e_0, e_1, e_2` from `u` to `v`, labelled `id, φ, ψ`, the loops
   `e_1` followed by `rev e_0` and `e_2` followed by `rev e_0`, based at `u`, have monodromies `[φ]`
   and `[ψ]`, and the bundle is trivial iff both classes are trivial.
+- `F = Fin k` discrete: the classification is that of `k`-sheeted coverings of a graph by
+  homomorphisms `π₁(Γ, v₀) → Equiv.Perm (Fin k)` up to conjugacy.
 
 ### 6.2 Bundles over compact surfaces with boundary
 
 Let `B` be a compact connected smooth surface with nonempty boundary, presented as a disc with
 `r = 2g + b − 1` bands attached (GeometricTopology §1.7), with base point `b₀` in the disc.
-Prove:
+Prove, for every `F` and `G`:
 
-1. **Construction.** For every homomorphism `ρ : π₁(B, b₀) → Mod^±free(F)` (free on the core
-   loops of the bands), choosing representatives `φ_k` for the band loops, the bundle
+1. **Construction.** For every homomorphism `ρ : π₁(B, b₀) → π₀G` (free on the core loops of the
+   bands), choosing representatives `φ_k ∈ G` for the band loops, the bundle
    `E(B, φ) = (D × F) ∪ ⋃_k (band_k × F)`, glued by the identity at one end of each band and by
-   `φ_k` at the other, is a smooth fibre bundle over `B` with monodromy `ρ`. Its total space is a
-   compact smooth manifold with corners (`TauCeti.ManifoldTotalSpace`, model `IB.prod IF`), with
-   boundary `π⁻¹(∂B) ∪ ∂_v E`, `∂_v E` the union of the fibrewise boundaries, meeting in the corner
-   `π⁻¹(∂B) ∩ ∂_v E`.
-2. **Classification.** Every smooth fibre bundle over `B` with fibre `F` is isomorphic over `B` to
-   some `E(B, φ)`, and two bundles are isomorphic over `B` iff their monodromies are conjugate.
-   Route: restriction to the disc and to each band is trivial (§5.1), and the bundle is assembled
-   from these trivial pieces by transition maps along the attaching arcs whose isotopy classes
-   are the monodromy; isotopic transition maps give isomorphic bundles (as in GeometricTopology
-   §1.3).
+   `φ_k` at the other, is a `G`-bundle over `B` with monodromy `ρ`. When `F` is a compact smooth
+   manifold with boundary and the `φ_k` are diffeomorphisms, it is a smooth fibre bundle whose
+   total space is a compact smooth manifold with corners (`TauCeti.ManifoldTotalSpace`, model
+   `IB.prod IF`), with boundary `π⁻¹(∂B) ∪ ∂_v E`, `∂_v E` the union of the fibrewise boundaries,
+   meeting in the corner `π⁻¹(∂B) ∩ ∂_v E`.
+2. **Classification.** Every `G`-bundle over `B` with fibre `F` is isomorphic over `B` to some
+   `E(B, φ)`, and two `G`-bundles are isomorphic over `B` iff their monodromies are conjugate; the
+   same holds for smooth bundles with `π₀Diff(F)`. Route: restriction to the disc and to each
+   band is trivial (§5.1), and the bundle is assembled from these trivial pieces by transition
+   maps along the attaching arcs, which are `G`-isotopies whose classes are the monodromy;
+   `G`-isotopic transition maps give isomorphic bundles (in the smooth case as in
+   GeometricTopology §1.3).
 3. **Boundary.** For a boundary circle `C` of `B`, with a path from `b₀` to `C`, `E|_C` is
    isomorphic over `C` to the mapping torus of a representative of `ρ` of the corresponding
    peripheral loop (§5.3).
-4. **Fundamental group.** `π₁(E) ≅ π₁(F) ⋊ π₁(B)` when the `φ_k` fix a common point, as in §6.1,
-   `B` deformation retracting onto a graph.
+4. **Fundamental group.** For path-connected `F`, `π₁(E) ≅ π₁(F) ⋊ π₁(B)` when the `φ_k` fix a
+   common point, as in §6.1, `B` deformation retracting onto a graph.
 
-Bundles over closed bases are not classified here: over a closed surface the classification by
-monodromy needs the contractibility of the identity component of `Diff(F)` (Earle–Eells), which
-this roadmap does not build; §5.4 still applies to them.
+Bundles over closed bases are not classified here: over a closed surface the classification
+depends on `π₁` of the structure group as well as on `π₀`, and for surface fibres it needs the
+contractibility of the identity component of `Diff(F)` (Earle–Eells), which this roadmap does not
+build; §5.4 still applies to them.
 
 *Needs:* §§5.1–5.4, 6.1; GeometricTopology §§1.3, 1.7; DifferentialGeometry 5.5 (corners); Tau
 Ceti `TauCeti.ContMDiffFiberBundle`, `TauCeti.ManifoldTotalSpace`, `TauCeti.ManifoldTotalSpace.contMDiff_proj`;
@@ -774,8 +845,10 @@ In scope: mapping class groups of marked and holed discs and spheres, half twist
 isomorphism and the free-group action of `Mod(D_n)`, framed braids for holed discs, point-pushing
 in genus zero, the presentation of `Mod(S_{0,n})`, the four-punctured sphere; linear
 representatives of torus mapping classes, gluing along tori, torus bundles over the circle and
-their classification; transport, monodromy and fundamental groups of surface bundles; construction
-and classification of bundles over graphs and over compact surfaces with boundary.
+their classification; for an arbitrary fibre and structure group, transport, monodromy and the
+fundamental group of the total space, and the construction and classification of bundles over the
+circle, over graphs and over compact surfaces with boundary by `Hom(π₁, π₀G)` modulo conjugation;
+surface bundles with parametrized holes.
 
 Not in scope, with owners:
 
@@ -794,10 +867,16 @@ Not in scope, with owners:
   GraphManifolds roadmap.
 - Surgery on tori in four-manifolds and gluings along `T² × S¹`: the FourDimensionalTorusSurgery
   roadmap.
-- Fundamental groups of graphs of spaces in general: the GraphsOfSpaces roadmap.
-  Here only bundles over graphs.
+- Fundamental groups of graphs of spaces in general, and the fundamental group of a mapping torus
+  `π₁(F) ⋊ ℤ`: the GraphsOfSpaces roadmap (§§3.3, 6.3). Here bundles over graphs are built as its
+  total spaces and their fundamental groups are corollaries.
+- Principal bundles for a topological structure group, cocycles and homotopy invariance over
+  general bases: TopologicalKTheory T6.4 and Tau Ceti `TauCeti.fiberBundleCoreOfGroupCocycle`.
+  Layers 5 and 6 work with a structure group `G ≤ Homeo(F)` given by an atlas, need no topology on
+  `G`, and own only the one-dimensional classification by `π₀G`.
 - The Wang sequence and the fibration homotopy sequence: AlgebraicTopology §§5.2, 5.5.
-- Classification of surface bundles over closed bases (Earle–Eells), the Birman–Hilden theory
+- Classification of bundles over closed surfaces and higher-dimensional bases (for surface fibres,
+  Earle–Eells), the Birman–Hilden theory
   beyond the four-punctured sphere, curve complexes, Nielsen–Thurston classification and
   pseudo-Anosov theory are not in this roadmap.
 
@@ -819,15 +898,16 @@ Downstream consumers:
 `IsConj`; `FiberBundle`, `Bundle.Trivialization`; `UnitAddCircle`, `AddCircle.homeomorphCircle`; `Homeomorph`, `Diffeomorph`;
 `ModelWithCorners.boundary_prod`; `lebesgue_number_lemma`. Open Mathlib PRs 44028
 (`MappingClassGroup`, the name proposed there, as homeomorphisms modulo `Homeomorph.Isotopic`) and 44611 (its action on
-outer automorphisms of `π₁`) fix the shape of the absolute mapping class group used in §§5.2 and
-5.4; this roadmap follows them and replaces its own carrier by theirs if they land.
+outer automorphisms of `π₁`) fix the shape of the absolute mapping class group and of
+`Homeomorph.Isotopy`, used for `π₀G` in Layers 5 and 6 and in §5.4; this roadmap follows them and
+replaces its own carrier by theirs if they land.
 
 ### From Tau Ceti
 
 `TauCeti.BraidGroup`, `TauCeti.BraidGroup.sigma`, `TauCeti.BraidGroup.lift`,
 `TauCeti.BraidGroup.permHom`, `TauCeti.BraidGroup.permHom_surjective`,
 `TauCeti.BraidGroup.pureSubgroup`, `TauCeti.BraidGroup.strandIncl`; `TauCeti.MappingTorus`,
-`TauCeti.MappingTorus.localProduct`, `TauCeti.MappingTorus.isAddQuotientCoveringMap_coverMap`;
+`TauCeti.MappingTorus.localProduct`;
 `TauCeti.SmoothMappingTorus`, `TauCeti.SmoothMappingTorus.flow_one_mk`,
 `TauCeti.SmoothMappingTorus.homeomorphMappingTorus`; `TauCeti.MappingTorus.wang_exact₁`,
 `TauCeti.MappingTorus.wangCokernelEquiv`; `TauCeti.ContMDiffFiberBundle`, `TauCeti.ManifoldTotalSpace`,
@@ -873,10 +953,12 @@ configuration-space description of `TauCeti.BraidGroup n` with counterclockwise 
 
 ### From GraphsOfSpaces
 
-§2.2 (the realization `|Γ|` of a finite `TauCeti.SerreGraph` as the total space of
-`GraphOfSpaces.points Γ`), §3.3 (with §1.3, the identification of `π₁(|Γ|, v₀)` with the
-combinatorial fundamental group, free on the edges off a spanning tree) and §5.4 (its
-asphericity); used in §6.1.
+§2.1 and §2.2 (graphs of spaces, their total spaces, and the realization `|Γ|` of a finite
+`TauCeti.SerreGraph` as the total space of `GraphOfSpaces.points Γ`), §3.3 (with §1.3, the van
+Kampen theorem, giving `π₁(|Γ|, v₀)` free on the edges off a spanning tree and `π₁` of the bundles
+of §6.1), §5.4 (asphericity of `|Γ|`), used in §§5.4 and 6.1; §6.3
+(`mappingTorusFundamentalGroupEquiv`, `π₁` of `TauCeti.MappingTorus φ` as `π₁(F, x₀) ⋊ ℤ`), used in
+§§4.3 and 5.4.
 
 ### From SurfaceTopology
 
@@ -899,6 +981,8 @@ the same matrix convention as GeometricTopology §1.7.2; cited for comparison on
   torus bundles).
 - W. Magnus, *Über Automorphismen von Fundamentalgruppen berandeter Flächen*, Math. Ann. 109
   (1934), 617–646.
-- N. Steenrod, *The Topology of Fibre Bundles*, Princeton, 1951, §11.
+- N. Steenrod, *The Topology of Fibre Bundles*, Princeton, 1951, §11 (homotopies of maps of
+  bundles; bundles over cubes), §13 (bundles having a totally disconnected group), §18 (the
+  classification of bundles over the `n`-sphere).
 - C. J. Earle, J. Eells, *A fibre bundle description of Teichmüller theory*, J. Differential
   Geom. 3 (1969), 19–43.
