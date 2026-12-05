@@ -19,12 +19,27 @@ of Weyl modules and complete reducibility, from KacMoody, Part II), proves that 
 filtrations in every type, by Lusztig's canonical bases and based modules, and compares the rank-one
 case with Temperley–Lieb.
 
+The construction is uniform in the parameter: Layers 1, 2, 4–6 and 8, the general theorem 9.1
+and the Temperley–Lieb comparison 10.2 hold for every field `k` and every `q ∈ kˣ`, including
+`q = ±1`, because everything is built from Lusztig's integral form `U_A` and its specializations.
+At `q = 1`, `U_k` modulo the `K_μ − 1` is the hyperalgebra `Dist(G)` of the split simply connected
+group `G` of type `g` (QuantumEnvelopingAlgebras 3.3, ReductiveGroups §9C), and its type-1
+modules are the representations of `G` (ReductiveGroups §10A.2). So `Tilt_1(g)` is the category of
+tilting modules for the algebraic group `G`, all of `Rep(G)` in characteristic zero, and its
+semisimplification in characteristic `p ≥ h` is the Verlinde category of `G`. At `q = −1` the sign
+comparison of QuantumEnvelopingAlgebras 5.3 identifies `Rep_(−1)(g)` with `Rep_1(g)` as a
+`k`-linear category, though not as a monoidal one. In rank one, 10.2 gives
+`Karoubi (Mat_ TL(k, −[2]_q)) ≌ Tilt_q(sl₂)` for every `q ∈ kˣ`; TemperleyLieb Layer 8 derives the
+classical consequences at `δ = ±2` from it.
+
 The algebra comes from QuantumEnvelopingAlgebras: the generic quantum group, its Hopf structure,
 its integral form `U_A`, PBW bases, braid automorphisms and Weyl lattices. The categorical
 vocabulary, pivotal and spherical structures, traces and the fusion-category hypotheses, comes from
 PivotalSpherical, and the quotient machinery, tensor ideals and monoidal quotients, from
 TemperleyLieb Layer 7. The crystal and global bases behind the canonical bases of Layer 5, with
-Saito's PBW theorem, come from KacMoody, Part II. Tau Ceti's root-system library supplies the affine Weyl group and its
+Saito's PBW theorem, come from KacMoody, Part II. ReductiveGroups supplies the hyperalgebra, the
+identification of its modules with representations of `G`, and the classical highest-weight
+theory used at `q = ±1`. Tau Ceti's root-system library supplies the affine Weyl group and its
 alcoves, and its Lie-theory library the Weyl character and dimension formulas. Specific examples
 of the fusion categories are not computed here.
 
@@ -33,7 +48,7 @@ twist over any field. Layer 3 treats generic `q`. Layers 4 to 6 prove that tenso
 modules are Weyl-filtered: elementarily in type `A` (Layer 4), and in general through canonical
 bases (Layer 5) and based modules (Layer 6). Layer 7 is the linkage principle, Layer 8 the tilting
 modules, and Layer 9 the semisimplification, the alcove description and the Kac–Walton formula.
-Layer 10 instantiates everything in rank one and compares it with Temperley–Lieb.
+Layer 10 instantiates everything in rank one and compares it with Temperley–Lieb, at every `q`.
 
 Suggested home: `TauCeti/QuantumGroups/RootOfUnity/`.
 
@@ -45,7 +60,9 @@ followed by Checks where they earn their place, and the layer's Dependencies.
 The work is sequenced in three milestones.
 
 - **Milestone A (rank one, no canonical bases):** Layers 0–4, then Layers 7–10, all for `sl₂`.
-  This needs QuantumEnvelopingAlgebras Layers 0, 1, 3 and 4 in rank one only.
+  This needs QuantumEnvelopingAlgebras Layers 0, 1, 3 and 4 in rank one only, with 5.3's sign
+  comparison and ReductiveGroups §10A.2 for `q = ±1`. 10.2 at every `q` is what TemperleyLieb
+  Layer 8 consumes.
 - **Milestone B (type `A`, no canonical bases):** the same route in type `A`, with 4.1's
   reduction to fundamental weights.
 - **Milestone C (all types):** Layers 5 and 6, then Layers 7–9 in general. Layer 5 takes the PBW lattices,
@@ -87,14 +104,26 @@ themselves wait for the integral form `U_A`.
     Coxeter number `h` is ReflectionInvariantTheory 4.4's).
 - **Parameter.** `q` is the image of Lusztig's `v`, and `qᵢ = q^dᵢ`. `K_y` acts on weight `μ` by
   `q^⟨μ,y⟩`, so `Kᵢ = K_(dᵢhᵢ)` acts by `q^(μ,αᵢ)`.
-  - `ℓ = ord(q²)` is QuantumEnvelopingAlgebras' `L`, Sawin's `l'` and Rowell's `ℓ`. Sawin's `l`
-    is `ord(q)`.
-  - For a root `β`, `d_β = (β, β)/2` and `ℓ_β = ℓ/gcd(ℓ, d_β)`.
-  - The alcove, dimensions and fusion rules depend only on `q²`. The braiding and twist also
-    depend on `q` and `s`.
+  - `q ∈ kˣ` is arbitrary unless a layer says otherwise; in particular `q = ±1` is allowed.
+  - For `q² ≠ 1`, `ℓ = ord(q²)` (`∞` if `q` is not a root of unity) is QuantumEnvelopingAlgebras'
+    `L`, Sawin's `l'` and Rowell's `ℓ`. Sawin's `l` is `ord(q)`. For a root `β`,
+    `d_β = (β, β)/2` and `ℓ_β = ℓ/gcd(ℓ, d_β)`.
+  - For `q² = 1`, the order of `q²` carries no information: `[n]_(±1) = (±1)^(n−1) n` vanishes in
+    `k` exactly when `char k` divides `n`. Put `ℓ = char k` (`∞` in characteristic zero) and
+    `ℓ_β = ℓ` for every root `β`; then `ℓ` plays the role that `ord(q²)` plays at `q² ≠ 1`
+    (Andersen 2017, §4, opening paragraph, for `sl₂`). With all `ℓ_β` equal, the formulas of
+    0.1–0.3 for the case `m ∤ ℓ` apply for every `p`: `W_ℓ` is Jantzen's `W_p = W ⋉ pQ` acting by
+    the dot action, `C_ℓ = {λ : ⟨λ+ρ, θ_s^∨⟩ < p}` is the lowest `p`-alcove, and `0 ∈ C_ℓ` exactly
+    when `p ≥ h` (Jantzen 1987, Part II, 5.5 and 6.1–6.2).
+  - In rank one `ℓ = TauCeti.quantumOrder (q + q⁻¹)` in every case, the least `n ≥ 1` with
+    `[n]_q = 0` (`TauCeti.quantumOrder_add_inv_eq_orderOf_sq` for `q² ≠ 1`,
+    `TauCeti.qInt_two_left` and `TauCeti.qInt_neg_two_left` for `q = ±1`).
+  - The alcove, dimensions and fusion rules depend only on `q²` (and, when `q² = 1`, on
+    `char k`). The braiding and twist also depend on `q` and `s`.
   - Integer level `k` means `m ∣ ℓ` and `ord(q) = 2ℓ`, with `ℓ = m(k + h^∨)`. For example,
     `C(F₄, 4)` and `C(so(13), 2)` both have `ℓ = 26`.
-- **Sawin's bound.** `ℓ ≥ mh^∨` when `m ∣ ℓ`, and `ℓ > h` when `m ∤ ℓ` (Sawin, Theorem 2). Since
+- **Sawin's bound.** For `q² ≠ 1`: `ℓ ≥ mh^∨` when `m ∣ ℓ`, and `ℓ > h` when `m ∤ ℓ` (Sawin,
+  Theorem 2); for `q² = 1`: `p ≥ h`. Since
   `m ∣ h` in every type with `m > 1`, this is exactly the condition `0 ∈ C_ℓ` of 0.3, which is how
   it is used below.
 - **Root for the braiding.** `s ∈ kˣ` with `s^L = q`. Write `q^((x, y)) := s^(L(x, y))` for
@@ -173,6 +202,9 @@ and `ch_λ` is the Weyl character (signed for non-dominant `λ`). Write `d_λ(q)
 - Under Sawin's bound (`0 ∈ C_ℓ`): `d_(w·λ)(q) = ε(w) d_λ(q)` for `w ∈ W_ℓ`, and `d_λ(q) = 0` if
   and only if `λ + ρ` lies on a wall of `W_ℓ` (Sawin, Lemma 9, whose proof divides by the
   `q`-Weyl denominator at `q`). Both fail below the bound, even when every `ℓ_β ≥ 2`.
+- At `q = ±1`, `d_λ(±1) = ±dim Δ(λ)` with sign `(±1)^((λ, 2ρ))`, and under `p ≥ h` the same two
+  statements hold with `ℓ = p`: the denominators `⟨ρ, β^∨⟩ ≤ h − 1` are units in `k`, and a
+  numerator `⟨λ+ρ, β^∨⟩` vanishes in `k` exactly when `λ + ρ` lies on a wall of `W_p`.
 
 *Needs:* 0.3; Tau Ceti `TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator`,
 `TauCeti.finrank_eq_prod_coweightPairing_div`, `TauCeti.quantumInteger`.
@@ -187,7 +219,7 @@ and `ch_λ` is the Weyl character (signed for non-dominant `λ`). Write `d_λ(q)
 Mathlib `RootPairing`; Tau Ceti's root-system and Lie-theory library (supplier contracts);
 QuantumEnvelopingAlgebras 5.1 for `d_norm`.
 
-## Layer 1: type-1 modules and Weyl modules (any field, any `q` with `q² ≠ 1`)
+## Layer 1: type-1 modules and Weyl modules (any field, any `q ∈ kˣ`)
 
 ### 1.1 The category `Rep_q(g)`
 
@@ -202,9 +234,16 @@ QuantumEnvelopingAlgebras 7.1 (stated there for odd nondivisible order; imposed 
   preserves duals.
 - `Rep_q(g)` is abelian, Hom-finite, `MonoidalLinear k`, rigid, and pivotal for `g`.
 - With `char k = 0`, every `U_k`-linear map is graded.
+- At `q = 1` every `K_μ` acts as `1`, so a type-1 module is a module over
+  `U_k/(K_μ − 1) ≅ k ⊗ U_ℤ ≅ Dist(G)` (QuantumEnvelopingAlgebras 3.3, ReductiveGroups §9C), for
+  `G` the split simply connected group over `k` with root datum `(P, Q^∨)`, with an `X`-grading on
+  which the toral binomials act by `binom(⟨μ, y⟩, m)`. ReductiveGroups §10A.2, item 4, makes
+  `Rep_1(g) ≌ TauCeti.FGComoduleCat k O(G)` a `k`-linear monoidal equivalence compatible with the
+  forgetful functors and duals. So at `q = 1` every target of this roadmap is a statement about
+  the algebraic group `G`.
 
-*Needs:* QuantumEnvelopingAlgebras 3.2, 5.3, 7.1; QuantumGroups 8.5; Tau Ceti
-`TauCeti.FiniteHopfModuleCat`.
+*Needs:* QuantumEnvelopingAlgebras 3.2, 3.3, 5.3, 7.1; QuantumGroups 8.5; ReductiveGroups §9C and
+§10A.2; Tau Ceti `TauCeti.FiniteHopfModuleCat`.
 
 ### 1.2 Characters
 
@@ -222,7 +261,9 @@ QuantumEnvelopingAlgebras 7.1 (stated there for odd nondivisible order; imposed 
 
 - `ch Δ(λ)` is the Weyl character (QuantumEnvelopingAlgebras 4.1 and 2.3).
 - Universal property: `Hom(Δ(λ), M)` is the space of primitive vectors in `M_λ`. Route:
-  Andersen–Polo–Wen 1991, §1.20 and Proposition 1.22, with `W`-invariance.
+  Andersen–Polo–Wen 1991, §1.20 and Proposition 1.22, with `W`-invariance. At `q = 1` this is
+  Jantzen 1987, Part II, Lemma 2.13 (through 1.1); its proof uses only the integral form, and the
+  same argument works at every `q`.
 - `End Δ(λ) = k`.
 
 *Needs:* 1.2; QuantumEnvelopingAlgebras 4.1.
@@ -255,15 +296,39 @@ QuantumEnvelopingAlgebras 7.1 (stated there for odd nondivisible order; imposed 
   Assumption 2.1 (a root of unity `q` has odd order, prime to 3 in type `G₂`). Route: the
   standard highest-weight argument from the `Ext¹` vanishing, by induction on the weights of `M`;
   kernel closure also uses `Ext²(M, ∇(μ)) = 0` for Weyl-filtered `M`, proved the same way.
+  At `q = 1` these are Jantzen 1987, Part II, 4.13 (`Extⁱ(Δ(λ), ∇(μ))` is `k` for `i = 0`,
+  `λ = μ` and `0` otherwise), 4.16 (the multiplicity formula and Donkin's criterion) and 4.17
+  (closure under cokernels), stated there for good filtrations, the dual Weyl filtrations.
 
 *Needs:* 1.4; Mathlib `CategoryTheory.Abelian.Ext`.
 
+### 1.6 The sign comparison
+
+For every `q ∈ kˣ`, QuantumEnvelopingAlgebras 5.3's isomorphism
+`Ψ : k ⊗_(v↦−q) U̇_A → k ⊗_(v↦q) U̇_A` (finite type has no odd cycles) induces, by pullback, a
+`k`-linear equivalence `Ψ^* : Rep_q(g) ≌ Rep_(−q)(g)`.
+
+- `Ψ^*` is the identity on underlying `X`-graded vector spaces (`Ψ` fixes every `1_λ`), so it
+  preserves characters.
+- It preserves primitive vectors (`Ψ(Eᵢ^(n)1_λ) = ±Eᵢ^(n)1_λ`), hence, by the universal property of
+  1.3, sends `Δ(λ)` to `Δ(λ)`; by duality and 1.4 it sends `∇(λ)` to `∇(λ)` and `L(λ)` to `L(λ)`,
+  and it preserves Weyl filtrations, dual Weyl filtrations and the `T(λ)` of 8.1.
+- It is not monoidal: in rank one at `q = 1` the two sides are TemperleyLieb's `δ = −2` and
+  `δ = +2` categories (10.2), which differ by the sign 3-cocycle of TemperleyLieb §8.3.
+
+Every statement of this roadmap about the abelian category `Rep_q(g)` (characters, filtrations,
+linkage, multiplicities, the classification of tilting modules) therefore holds at `−q` as soon as
+it holds at `q`; this is how `q = −1` is reduced to `q = 1` below.
+
+*Needs:* 1.1, 1.3, 1.4; QuantumEnvelopingAlgebras 5.3 (the sign comparison).
+
 ### Dependencies
 
-Layer 0 for weights; QuantumEnvelopingAlgebras 2.1, 2.3, 3.2, 4.1, 5.3, 7.1; QuantumGroups 8.5; Tau
-Ceti `TauCeti.FiniteHopfModuleCat`; Mathlib `CategoryTheory.Abelian.Ext`.
+Layer 0 for weights; QuantumEnvelopingAlgebras 2.1, 2.3, 3.2, 3.3, 4.1, 5.3, 7.1; QuantumGroups 8.5;
+ReductiveGroups §§9C, 10A.2; Tau Ceti `TauCeti.FiniteHopfModuleCat`; Mathlib
+`CategoryTheory.Abelian.Ext`.
 
-## Layer 2: quasi-R-matrix, braiding and twist (any field containing `s`)
+## Layer 2: quasi-R-matrix, braiding and twist (any field containing `s`, any `q`)
 
 ### 2.1 The quasi-R-matrix `Θ`
 
@@ -302,17 +367,25 @@ Ceti `TauCeti.FiniteHopfModuleCat`; Mathlib `CategoryTheory.Abelian.Ext`.
 **Checks.**
 
 - For `sl₂`, `θ` acts on `Δ(ω)` by `s³`.
+- At `q = ±1` every factor `(q_β − q_β⁻¹)ⁿ [n]_(q_β)!` with `n ≥ 1` vanishes, so `Θ = 1 ⊗ 1` and
+  `c = τ ∘ D`. At `q = 1` and `s = 1`, `c` is the flip, the symmetric braiding of `Rep(G)` under
+  1.1. For `sl₂` (`L = 2`, `(ω, ω) = 1/2`), `D` multiplies `Δ(a)_μ ⊗ Δ(b)_ν` by `s^(2(μ, ν))`,
+  and `2(μ, ν) ≡ ab (mod 2)`: at `q = 1`, `s = −1` gives the Koszul sign `(−1)^(ab)`, which is
+  TemperleyLieb §8.3's super braiding `β^s`. At `q = −1`, `s = ±i`, the factor `s^(2(μ, ν))`
+  depends on the weights; it is not the scalar braiding `β^i` of TemperleyLieb §8.3 on the nose,
+  and the two are matched only through 10.2.
 
 ### Dependencies
 
 Layer 1; QuantumEnvelopingAlgebras 1.2, 1.4, 3.1, 5.3; QuantumGroups 8.5; Tau Ceti's pivotal,
 spherical and balanced categories (supplier contracts).
 
-## Layer 3: generic `q` (any field, `q` not a root of unity)
+## Layer 3: the semisimple case `ℓ = ∞` (`q` not a root of unity, or `q = ±1` in characteristic `0`)
 
-Simplicity and complete reducibility at generic `q` are owned by KacMoody, Part II (its 1.2, 1.3
-and, for the signed modules, 1.5). This layer translates them to `Rep_q(g)` and adds the
-statements that need the braiding.
+Here every quantum integer `[n]_(qᵢ)` is nonzero. Simplicity and complete reducibility at generic
+`q` are owned by KacMoody, Part II (its 1.2, 1.3 and, for the signed modules, 1.5); at `q = ±1` in
+characteristic `0` they are the classical theorems for `G`, owned by ReductiveGroups. This layer
+translates them to `Rep_q(g)` and adds the statements that need the braiding.
 
 ### 3.1 Simplicity
 
@@ -323,21 +396,28 @@ statements that need the braiding.
   weight `λ`, hence the module `V(λ)` of KacMoody, Part II 1.2, which states that `V(λ)` is the
   unique such module and is simple.
 - `∇(λ) = Δ(−w₀λ)*` is then simple too, so `L(λ) = Δ(λ) = ∇(λ)`.
+- At `q = 1` in characteristic `0`: through 1.1, `Δ(λ)` and `∇(λ)` are the Weyl and induced
+  modules of `G`, equal to `L(λ)` by characteristic-zero complete reducibility (ReductiveGroups
+  §10B, with its Layer 6). At `q = −1` apply 1.6.
 
-*Needs:* 1.3, 1.4; KacMoody, Part II 1.2; QuantumEnvelopingAlgebras 3.2.
+*Needs:* 1.3, 1.4, 1.6; KacMoody, Part II 1.2; QuantumEnvelopingAlgebras 3.2; ReductiveGroups
+§10B.
 
 **Checks.**
 
-- The twist gives an independent argument: if `L(μ)` were a factor of `Δ(λ)` with `μ < λ`, then
-  `q^((μ, μ+2ρ)) = q^((λ, λ+2ρ))` (2.3), but `(λ+ρ, λ+ρ) − (μ+ρ, μ+ρ) = (λ+μ+2ρ, λ−μ) > 0` and
-  `s` is not a root of unity.
+- For `q` not a root of unity the twist gives an independent argument: if `L(μ)` were a factor of
+  `Δ(λ)` with `μ < λ`, then `q^((μ, μ+2ρ)) = q^((λ, λ+2ρ))` (2.3), but
+  `(λ+ρ, λ+ρ) − (μ+ρ, μ+ρ) = (λ+μ+2ρ, λ−μ) > 0` and `s` is not a root of unity. At `q = ±1` the
+  twist is a root of unity and this argument fails.
 
 ### 3.2 Complete reducibility
 
 Every object of `Rep_q(g)` is a finite direct sum of `Δ(λ)`'s, and `Rep_q(g)` is
 `IsFiniteSemisimpleCategory` with `SimpleClasses ≃ X⁺`: KacMoody, Part II 1.3 (and 1.5 for the
-signed modules), through 3.1. *Needs:* 3.1; KacMoody, Part II 1.3, 1.5; Tau Ceti
-`TauCeti.IsFiniteSemisimpleCategory`.
+signed modules), through 3.1; at `q = ±1` in characteristic `0`, the linear reductivity of `G`
+(ReductiveGroups Layer 6) through 1.1 and 1.6. In particular every object is tilting, so
+`Tilt_q(g) = Rep_q(g)`. *Needs:* 3.1, 1.6; KacMoody, Part II 1.3, 1.5; ReductiveGroups Layer 6;
+Tau Ceti `TauCeti.IsFiniteSemisimpleCategory`.
 
 ### 3.3 Tensor multiplicities
 
@@ -358,8 +438,8 @@ functor.
 
 ### Dependencies
 
-Layers 1 and 2; KacMoody, Part II 1.2, 1.3, 1.5; QuantumEnvelopingAlgebras 3.2; Tau Ceti
-`TauCeti.IsFiniteSemisimpleCategory`, the Racah–Speiser formula.
+Layers 1 and 2; KacMoody, Part II 1.2, 1.3, 1.5; QuantumEnvelopingAlgebras 3.2; ReductiveGroups
+Layer 6 and §10B; Tau Ceti `TauCeti.IsFiniteSemisimpleCategory`, the Racah–Speiser formula.
 
 ## Layer 4: Weyl filtrations of tensor products, elementary part (any field, any `q`)
 
@@ -601,9 +681,27 @@ In characteristic `0`:
 
 *Needs:* 7.1, 0.4, 2.3.
 
+### 7.3 `q = ±1` in characteristic `p`
+
+With `ℓ = p` (Conventions), for `λ, μ ∈ X⁺`:
+
+- Strong linkage: if `L(μ)` is a composition factor of `∇(λ)` (equivalently of `Δ(λ)`), then
+  `μ ∈ W_p · λ` and `μ ≤ λ` (Jantzen 1987, Part II, 6.13, for `G`).
+- Linkage: if `Ext¹(L(λ), L(μ)) ≠ 0` then `λ ∈ W_p · μ` (Jantzen 1987, Part II, 6.17), so
+  `Rep_(±1)(g)` is the direct sum of its blocks over the `W_p`-dot orbits.
+- `Δ(λ) = L(λ) = ∇(λ)` for `λ` in the closure `{λ : 0 ≤ ⟨λ+ρ, β^∨⟩ ≤ p for all β > 0}` of the
+  lowest alcove (Jantzen 1987, Part II, 5.5–5.6).
+- At `q = 1` these are statements about `G` through 1.1; at `q = −1` they follow by 1.6. Sawin's
+  route through `z_V` (7.1) does not apply here; the proofs are Jantzen's, through Kempf
+  vanishing and translation functors, which ReductiveGroups' induced modules support.
+
+The mixed case (`q² ≠ 1` a root of unity, `char k = p > 0`) is not treated.
+
+*Needs:* 1.1, 1.4, 1.6; ReductiveGroups §§10A.2, 10B; 0.2 (with `ℓ = p`).
+
 ### Dependencies
 
-Layers 0–3.
+Layers 0–3; ReductiveGroups §§10A.2, 10B for 7.3.
 
 ## Layer 8: tilting modules (any field)
 
@@ -630,11 +728,24 @@ uniqueness.)
 - Hence `Tilt_q(g)` is a Krull–Schmidt rigid, spherical monoidal category, braided and ribbon when
   `s ∈ k`.
 
-*Needs:* 8.1, 6.3, 2.3.
+- At `q = 1`, through 1.1, `Tilt_1(g)` is the category of finite-dimensional tilting modules for
+  the algebraic group `G` (good and Weyl filtrations, Jantzen 1987, Part II, 4.16), and closure
+  under `⊗` is the theorem of Wang and Donkin (Jantzen 1987, Part II, 4.19, which excludes
+  characteristic `2` in types `E₇` and `E₈`; the based-module proof of 6.3, which is Kaneda's at
+  `v = 1`, has no exception). At `q = −1` apply 1.6.
+
+*Needs:* 8.1, 6.3, 2.3, 1.1, 1.6.
 
 ### 8.3 Characteristic `0`
 
-`(T(λ) : Δ(μ)) ≠ 0` implies `μ ∈ W_ℓ · λ`, and `T(λ) = Δ(λ)` for `λ ∈ C_ℓ`. *Needs:* 8.1, 7.1.
+For `ℓ` finite, `(T(λ) : Δ(μ)) ≠ 0` implies `μ ∈ W_ℓ · λ`, and `T(λ) = Δ(λ)` for `λ ∈ C_ℓ`. For
+`ℓ = ∞`, including `q = ±1`, `T(λ) = Δ(λ) = L(λ)` and `Tilt_q(g) = Rep_q(g)` (3.2).
+*Needs:* 8.1, 7.1, 3.2.
+
+### 8.4 `q = ±1` in characteristic `p`
+
+`(T(λ) : Δ(μ)) ≠ 0` implies `μ ∈ W_p · λ` and `μ ≤ λ`, and `T(λ) = Δ(λ) = L(λ)` for `λ` in the
+closure of the lowest `p`-alcove. *Needs:* 8.1, 7.3.
 
 ### Dependencies
 
@@ -666,7 +777,16 @@ Then:
 ### 9.2 Definition
 
 `C(g, q, s) := Semisimplification (Tilt_q(g))`, and `C(g, q)` without the braiding. Its simple
-objects are the `T(λ)` with `quantumDim T(λ) ≠ 0`, for every `ℓ`. *Needs:* 9.1, 8.2.
+objects are the `T(λ)` with `quantumDim T(λ) ≠ 0`, for every `ℓ` and every `q ∈ kˣ`.
+
+- For `ℓ = ∞` (Layer 3), including `q = ±1` in characteristic `0`, nothing is negligible except
+  `0` and `C(g, q) = Rep_q(g)`.
+- At `q = 1` in characteristic `p`, through 1.1, `C(g, 1)` is the semisimplification of the
+  tilting modules of `G`, which for `p ≥ h` is the Verlinde category `Ver_p(G)` of Etingof–Ostrik
+  (§6, opening paragraph, with `Ver_p(SL(2)) = Ver_p`); with `s = 1` its braiding is symmetric.
+  At `q = −1` the underlying `k`-linear category is the same (1.6).
+
+*Needs:* 9.1, 8.2, 1.1, 1.6.
 
 ### 9.3 The alcove description
 
@@ -678,8 +798,11 @@ objects are the `T(λ)` with `quantumDim T(λ) ≠ 0`, for every `ℓ`. *Needs:*
 - Sawin's proofs of Theorem 2 and Lemma 10 use his Corollary 3 for the closure of tilting modules
   under `⊗`. That corollary rests on his Proposition 3, which is false as stated (Layer 4), so here
   tensor closure is taken from 8.2.
+- At `q = ±1` in characteristic `p ≥ h` the same holds with `ℓ = p`: `T(λ)` is non-negligible if
+  and only if `λ ∈ C_p`, and the fusion rules of `C(g, ±1)` are the Kac–Walton numbers of 9.5 with
+  `ℓ = p` (Georgiev–Mathieu 1994). Weights on walls have dimension `0` by 0.4 and 7.3.
 
-*Needs:* 9.2, 7.2, 8.3.
+*Needs:* 9.2, 7.2, 7.3, 8.3, 8.4.
 
 ### 9.4 The fusion hypotheses
 
@@ -716,13 +839,22 @@ Layers 2, 3, 7 and 8; TemperleyLieb Layer 7; PivotalSpherical Layers 3 and 4; Ar
 
 ### 10.1 `sl₂`
 
-Layers 0–4 and 7–9 are instantiated in rank one; 4.2 replaces Layers 5–6.
+Layers 0–4 and 7–9 are instantiated in rank one; 4.2 replaces Layers 5–6. Here
+`ℓ = TauCeti.quantumOrder (q + q⁻¹)` for every `q ∈ kˣ` (Conventions).
 
-- The simple objects are `T(n)` for `0 ≤ n ≤ ℓ − 2`, with `d_n = [n+1]_q`.
+- For `ℓ` finite, the simple objects of `C(sl₂, q)` are `T(n)` for `0 ≤ n ≤ ℓ − 2`, with
+  `d_n = [n+1]_q`.
 - The fusion rules are the `A_(ℓ−1)` rules: `|a−b| ≤ c ≤ min(a+b, 2ℓ−4−a−b)`, with
-  `c ≡ a+b (mod 2)`.
+  `c ≡ a+b (mod 2)`. In characteristic `0` this is 9.5. At `q = ±1` in characteristic `p` (so
+  `ℓ = p`, `d_n = (±1)ⁿ(n+1)`) this is the Verlinde category `Ver_p`, by the rule
+  `T(m) ⊗ Δ(1) = T(m−1) ⊕ T(m+1)` for `m < p − 2` and `T(p−3)` for `m = p − 2` modulo negligibles
+  (Andersen 2017, §4.8, Proposition on `T(m) ⊗ V`, and its Corollary comparing with the quantum
+  case).
+- For `ℓ = ∞`, including `q = ±1` in characteristic `0`, `Rep_q(sl₂)` is semisimple with simple
+  objects `Δ(n)`, `n ≥ 0`, and the Clebsch–Gordan rule
+  `Δ(a) ⊗ Δ(b) ≅ ⊕_(c = |a−b|, |a−b|+2, …, a+b) Δ(c)` (3.3).
 
-*Needs:* 9.5, 4.3.
+*Needs:* 9.5, 4.3, 3.3, 7.3.
 
 ### 10.2 Comparison with Temperley–Lieb
 
@@ -732,9 +864,10 @@ With `δ = −[2]_q`:
   `v₀`, `v₁ = Fv₀`). It sends the cup to `1 ↦ v₀ ⊗ v₁ − q v₁ ⊗ v₀`, and the cap to the functional
   with `v₀ ⊗ v₁ ↦ −q⁻¹`, `v₁ ⊗ v₀ ↦ 1` and `0` on the other basis vectors.
 - It induces a monoidal equivalence `Karoubi (Mat_ TL(k, δ)) ≌ Tilt_q(sl₂)`, for every field
-  `k` and every `q`. Route: the functor is full and faithful because
+  `k` and every `q ∈ kˣ`, including `q = ±1`. Route: the functor is full and faithful because
   `TL_n(q + q⁻¹) ≅ End(Δ(1)^⊗n)` for every field and every `q ∈ kˣ` (stated as well known in
-  Andersen 2017, §1), together with the cup and cap isomorphisms
+  Andersen 2017, §1 and §6.1, for Lusztig's divided-power form at an arbitrary `q`, §2),
+  together with the cup and cap isomorphisms
   `Hom(Δ(1)^⊗m, Δ(1)^⊗n) ≅ End(Δ(1)^⊗((m+n)/2))` on both sides (`TL(k, δ)` and
   `TL(k, −δ)` are isomorphic by `eᵢ ↦ −eᵢ`); it is essentially surjective on the Karoubi
   envelope because every `T(m)` is a summand of `Δ(1)^⊗m` (Layer 8 and 4.2).
@@ -742,20 +875,30 @@ With `δ = −[2]_q`:
 - It matches TL's planar pivotal structure with `g` twisted by `λ ↦ (−1)^⟨λ,h⟩`.
 - After semisimplification it is an equivalence with TemperleyLieb Layer 7's root-of-unity
   quotient. This is the comparison with tilting modules for `U_q(sl₂)` that TemperleyLieb's Scope
-  excludes.
+  leaves to this roadmap.
+- At `q = 1` (`δ = −2`), composed with 1.1, it is a `k`-linear monoidal equivalence
+  `Karoubi (Mat_ TL(k, −2)) ≌ Tilt(SL₂)` onto the tilting modules of the algebraic group `SL₂`, for
+  every field `k`; in characteristic `0`, `Tilt(SL₂)` is all of
+  `TauCeti.FGComoduleCat k O(SL₂)` (3.2). At `q = −1` (`δ = 2`) it identifies
+  `Karoubi (Mat_ TL(k, 2))` with `Tilt_(−1)(sl₂)`, which has the same underlying `k`-linear
+  category (1.6). TemperleyLieb Layer 8 derives the classical consequences (the Rumer–Teller–Weyl
+  basis, Clebsch–Gordan, the twisted case `δ = 2`, `GL₂` and `PGL₂`) from these two cases.
 
-*Needs:* 10.1, 8.2; TemperleyLieb Layers 3 and 7; Mathlib `Karoubi`, `Mat_`.
+*Needs:* 10.1, 8.2, 1.1, 1.6; TemperleyLieb Layers 3 and 7; Mathlib `Karoubi`, `Mat_`.
 
 **Checks.**
 
 - Both maps are `U_k`-linear, the zigzags hold, and the loop is `−[2]_q`.
+- At `q = 1`, with `v₀ = e₀` and `v₁ = Fv₀ = e₁` in the standard representation of `SL₂`, the cup
+  is `e₀ ⊗ e₁ − e₁ ⊗ e₀` and the cap is minus the determinant form: TemperleyLieb §8.4's pair
+  `(η, ω)` up to the sign `(cup, cap) ↦ (−cup, −cap)`, an automorphism of `TL(k, δ)`.
 - Twist: with the untwisted pivotal structure `θ_ω = s³` (2.3). Twisting the pivotal structure
   by `λ ↦ (−1)^⟨λ,h⟩` multiplies the twist on `Δ(1)` by `−1`, giving `−s³`, which equals TL's
   twist `−A³` at `A = s`.
 
 ### Dependencies
 
-Layers 0–4 and 7–9; TemperleyLieb Layers 3 and 7.
+Layers 0–4 and 7–9; TemperleyLieb Layers 3 and 7; ReductiveGroups §10A.2 through 1.1.
 
 ## Scope and ownership
 
@@ -768,20 +911,28 @@ Layers 0–4 and 7–9; TemperleyLieb Layers 3 and 7.
   5.1, 5.3 and the weight laws of 7.1 are consumed. The braiding is
   defined on weight modules, so no completed Hopf algebra is built.
 - **Parameters.**
-  - `k` is a field and `q ∈ kˣ` with `q² ≠ 1`, an `A`-algebra by `v ↦ q`.
-  - `ℓ = ord(q²)` is finite, except in Layers 1–3, where `q` may be generic.
-  - All `ℓ` are covered: `q` of order `ℓ` or `2ℓ`, with the lacing number dividing `ℓ` or not.
+  - `k` is a field and `q ∈ kˣ` is arbitrary, including `q = ±1`, an `A`-algebra by `v ↦ q`.
+  - `ℓ` is as in the Conventions: `ord(q²)` for `q² ≠ 1`, `char k` for `q² = 1`. Layers 7–9 use
+    `ℓ` finite; Layers 1, 2, 4–6 and 8 hold for every `q`.
+  - All `ℓ` are covered: `q` of order `ℓ` or `2ℓ`, with the lacing number dividing `ℓ` or not,
+    and `q = ±1` in every characteristic. In characteristic `0` linkage and the alcove
+    description are proved for every root of unity (Layers 7 and 9); in characteristic `p` they
+    are proved at `q = ±1` (7.3, 9.3). The mixed case, `q² ≠ 1` a root of unity in
+    characteristic `p`, has its own linkage theory, which is not treated; Layers 1, 2, 4–6, 8,
+    9.1–9.2 and 10.2 cover it.
   - A characteristic-zero hypothesis appears only on the targets that use it, and is stated there.
   - Below Sawin's bound, Layer 9 constructs the semisimplification and characterizes its simple
     objects (9.2) but does not list them.
-- **Owned here:** the category `Rep_q(g)` of type-1 modules at every `q` with its braiding and
+- **Owned here:** the category `Rep_q(g)` of type-1 modules at every `q ∈ kˣ` with its braiding and
   twist, Weyl, dual Weyl and tilting modules, the translation of generic-`q` simplicity and
   complete reducibility to `Rep_q(g)` (Layer 3), the bar involution on the integral and
   modified forms, the relation of `Θ` with `ψ`, the comparison of Lusztig's form with `p`, the
   transport of `𝐁` to `U⁺`, the tensor-product involution and the based-module filtration of
   `V(λ) ⊗ V(μ)` (Layers 5–6), linkage, the general
-  semisimplification theorem, `C(g, q, s)`, the alcove description and the Kac–Walton formula, and
-  the comparison of `Tilt_q(sl₂)` with Temperley–Lieb.
+  semisimplification theorem, `C(g, q, s)`, the alcove description and the Kac–Walton formula, the
+  sign comparison of `Rep_q(g)` with `Rep_(−q)(g)` as `k`-linear categories (1.6), and the
+  comparison of `Tilt_q(sl₂)` with Temperley–Lieb for every `q ∈ kˣ`, which is the one place where
+  Temperley–Lieb is compared with representations of `SL₂`.
 - **Owned elsewhere:**
   - the generic algebra, `U_A`, PBW bases, braid automorphisms, Weyl lattices `V_A(λ)` and the
     root-of-unity modules `Δ_ζ(λ)`, `L_ζ(λ)` over subfields of `ℂ`: QuantumEnvelopingAlgebras;
@@ -795,7 +946,15 @@ Layers 0–4 and 7–9; TemperleyLieb Layers 3 and 7.
     TemperleyLieb;
   - the complex rank-one `U_q(sl₂)`, `FiniteHopfModuleCat` and its pivotal structure for a
     group-like pivot: QuantumGroups Layer 8;
-  - Krull–Schmidt categories: ArtinAlgebras.
+  - Krull–Schmidt categories: ArtinAlgebras;
+  - the hyperalgebra `Dist(G)`, its identification with `k ⊗ U_ℤ`, the identification of
+    representations of `G` with locally finite `Dist(G)`-`T`-modules and with type-1
+    `U_1`-modules, and the classical highest-weight theory of `G` (induced and Weyl modules,
+    linear reductivity in characteristic zero): ReductiveGroups (§§9C, 10A.2, 10B, Layer 6);
+  - the comparison of the modified forms at `ζ` and `−ζ`: QuantumEnvelopingAlgebras 5.3;
+  - the classical consequences of 10.2 at `q = ±1` (the Rumer–Teller–Weyl basis,
+    Clebsch–Gordan, `Rep(SL₂)`, the twisted case `δ = 2`, `Rep(GL₂)`, `Rep(PGL₂)`): TemperleyLieb
+    Layer 8.
 - **Excluded:**
   - modular data: the `S`-matrix, transparency, the Müger and Bruguières criterion, balancing,
     the Kac–Peterson formula, the modularity criterion across all `ℓ`, intermediate-lattice
@@ -849,7 +1008,11 @@ Layers 0–4 and 7–9; TemperleyLieb Layers 3 and 7.
   (1.2), the identification of `f` with `U^-` (1.3), the pairing `p` (1.4), `U_A` with its PBW
   basis and base change (3.1–3.2), and `V_A(λ)` with its comparison at `v = 1` (4.1–4.2).
 - 2.1–2.3: the braid automorphisms `Tᵢ`, the root vectors, and the character formula.
-- 5.1: the normalized symmetrizer `d_norm`; 5.3: the modified form `U̇_A` and its presentation.
+- 3.3: the isomorphism `U_1/(K_μ − 1) ≅ U_ℤ` with the full-`Y` Kostant form, compatible with the
+  Hopf structures and with base change (used in 1.1 at `q = 1`).
+- 5.1: the normalized symmetrizer `d_norm`; 5.3: the modified form `U̇_A` and its presentation, and
+  the sign comparison `Ψ : R ⊗_(v↦−ζ) U̇_A ≅ R ⊗_(v↦ζ) U̇_A` fixing every `1_λ` and multiplying each
+  `Eᵢ^(n)1_λ`, `Fᵢ^(n)1_λ` by a sign (used in 1.6).
 - 6.1: `Δ_ζ(λ)` and `L_ζ(λ)`; 7.1: the weight laws of a type-1 module.
 
 ### From TauCetiRoadmap.KacMoodyPartII
@@ -874,6 +1037,18 @@ In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
 - (G2), 6.3: `G(b_𝐢(c))⁻` is the unique `ψ`-invariant element of `F̄_𝐢^(c) + v⁻¹𝓛⁻`.
 - (W), 6.3 and 6.4: `{bv_λ : b ∈ 𝐁, bv_λ ≠ 0}` is an `A`-basis of `V_A(λ)`, the kernel of
   `U⁻_A → V_A(λ)` is spanned by the other elements of `𝐁`, and each `bv_λ` is `ψ_λ`-invariant.
+
+### From TauCetiRoadmap.ReductiveGroups
+
+- §9C: the distribution algebra `Dist(G)` of the split group and `A ⊗_ℤ U_ℤ ≃ Dist_A(G_A)`.
+- §10A.2 (ReductiveGroups extension, PR 3917), item 4: for split simply connected `G` over a field
+  `k`, the finite-dimensional type-1 modules over `k ⊗_(A, v↦1) U_A` form a category equivalent,
+  as a `k`-linear monoidal category compatible with forgetful functors and duals, to
+  `TauCeti.FGComoduleCat k O(G)` (Jantzen 1987, Part II, 1.20). Used in 1.1 and, through it, at
+  `q = 1` everywhere.
+- §10B: induced modules `∇(λ)`, Weyl modules `Δ(λ)`, their simple heads and socles, and
+  `Δ = ∇ = L` in characteristic zero; Layer 6: linear reductivity in characteristic zero. Used in
+  3.1–3.2 and 7.3.
 
 ### From TauCetiRoadmap.PivotalSpherical
 
@@ -936,6 +1111,11 @@ In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
   Lecture Series 21, AMS, 2001.
 - S. F. Sawin, *Quantum groups at roots of unity and modularity*, J. Knot Theory Ramifications 15
   (2006), 1245–1277, arXiv:math/0308281. Numbering as in the arXiv source.
+- J. C. Jantzen, *Representations of Algebraic Groups*, Pure and Applied Mathematics 131,
+  Academic Press, 1987. Numbering as in this first edition.
+- G. Georgiev, O. Mathieu, *Fusion rings for modular representations of Chevalley groups*, in
+  *Mathematical aspects of conformal and topological field theories and quantum groups*, Contemp.
+  Math. 175, AMS, 1994, 89–100.
 - E. C. Rowell, *From quantum groups to unitary modular tensor categories*, Contemp. Math. 413,
   AMS, 2006, 215–230, arXiv:math/0503226.
 - P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*, Mathematical Surveys and

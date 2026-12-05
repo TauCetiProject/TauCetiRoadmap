@@ -65,8 +65,9 @@ Not stated here, because they are statements about `Rep_q(g)` or `Tilt_q(g)` at 
 the category of type-1 modules and its structure (Layer 1), the braiding, ribbon structure and the
 twist on all Weyl modules (Layer 2), the double-braiding scalars (3.4), Weyl filtrations of tensor
 products (Layers 4 and 6), canonical bases (Layer 5, which needs `U_A`), linkage (Layer 7), the
-tilting classification and tensor closure (Layer 8), the definition 9.2 itself, and the comparison
-of `Tilt_q(sl₂)` with Temperley–Lieb (10.2).
+tilting classification and tensor closure (Layer 8), the definition 9.2 itself, the sign
+comparison (1.6), and the comparison of `Tilt_q(sl₂)` with Temperley–Lieb at every `q ∈ kˣ`
+(10.2).
 -/
 
 noncomputable section
@@ -111,7 +112,10 @@ is `h^∨ = 1 + ⟨ρ, θ^∨⟩` in the same way. -/
 def coxeterNumber : ℤ := b.flip.height (highestShortRoot b) + 1
 
 /-- `ℓ = ord(q²)`: QuantumEnvelopingAlgebras' `L`, Sawin's `l'` and Rowell's `ℓ`. It is `0` when
-`q²` has infinite order. -/
+`q²` has infinite order. This is the README's `ℓ` for `q² ≠ 1`; at `q² = 1` the README uses
+`ℓ = char k` with every `ℓ_β = ℓ` (Conventions), and the `q = ±1` statements (0.4, 7.3, 9.3,
+10.1) are not stated in this file. At `q = ±1` this definition gives `1`, so Sawin's bound fails
+and the statements below that assume it are vacuous there. -/
 def level {k : Type*} [Field k] (q : kˣ) : ℕ := orderOf (q ^ 2)
 
 /-- The level of a root, `ℓ_β = ℓ / gcd(ℓ, d_β)`. -/
