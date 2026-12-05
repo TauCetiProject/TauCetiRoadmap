@@ -287,9 +287,10 @@ finite generating family `γ₁, …, γ_n` already by the `I_{γ_{i₁} ⋯ γ_
 `i₁ < ⋯ < i_r` (Culler–Shalen, *Varieties of group representations and splittings of
 3-manifolds*, Ann. of Math. 117 (1983), Proposition 1.4.1; Procesi, *The invariant theory of
 `n × n` matrices*, Adv. Math. 19 (1976), for the generation of the invariants of tuples of
-`2 × 2` matrices by traces of words). Route: the first fundamental theorem for `SL₂` acting on
-`SL₂^n` by simultaneous conjugation in characteristic zero gives generation by traces of words,
-and the Fricke identity `tr(AB) + tr(AB⁻¹) = tr A tr B` with Cayley–Hamilton reduces words to
+`2 × 2` matrices by traces of words). Route: the SchurWeyl roadmap's Layer 10 (TauCetiRoadmap PR 3794), §10.6, gives generation of the
+`SL₂`-invariants of `SL₂^n` by traces of words in characteristic zero, which transfers to `ℚ[X(Γ)]`
+along the surjection `ℚ[X(F_n)] → ℚ[X(Γ)]` of a presentation (SurfaceGroupCharacterVarieties §7.3,
+linear reductivity of `SL₂`), and the Fricke identity `tr(AB) + tr(AB⁻¹) = tr A tr B` with Cayley–Hamilton reduces words to
 products of distinct increasing generators. Prove that two representations with closed orbits
 have the same image in `X(Γ)(ℂ)` exactly when they have the same character `γ ↦ tr ρ(γ)`, so that
 `X(Γ)(ℂ)` is the set of characters of representations (Culler–Shalen, Corollary 1.4.5).
@@ -308,9 +309,9 @@ have the same image in `X(Γ)(ℂ)` exactly when they have the same character `�
 - *Characters do not separate reducible representations.* `ρ(γ) = [[1, 1], [0, 1]]` and the trivial
   representation of `ℤ` have the same character `γ^n ↦ 2`.
 
-*Needs:* SurfaceGroupCharacterVarieties §§4.1, 7.2, 7.3; the first fundamental theorem for
-simultaneous `SL₂`-conjugation of tuples of `2 × 2` matrices in characteristic zero (Procesi), a
-target here since no roadmap in the repository carries it; Mathlib `Matrix.trace`, `Matrix.charpoly`,
+*Needs:* SurfaceGroupCharacterVarieties §§4.1, 7.2, 7.3; the SchurWeyl roadmap's Layer 10
+(TauCetiRoadmap PR 3794), §§10.6–10.7 (traces of words generate the invariants of matrix tuples;
+the Fricke presentation in rank two); Mathlib `Matrix.trace`, `Matrix.charpoly`,
 `Polynomial.Chebyshev.T`.
 
 ### 2.2 Irreducible, reducible and abelian characters
@@ -380,7 +381,7 @@ kills `α`; in particular it lies in `{I_α = 2}`.
 
 **Examples.** `X(F₂) = 𝔸³`; the trefoil and figure-eight knot groups (Layer 7.2); `X(ℤ²)`.
 
-**Dependencies.** SurfaceGroupCharacterVarieties §§4.1, 7.2, 7.3; GeometricTopology 4.4, 5.1, 5.2; Tau Ceti's van
+**Dependencies.** SurfaceGroupCharacterVarieties §§4.1, 7.2, 7.3; SchurWeyl Layer 10 (PR 3794); GeometricTopology 4.4, 5.1, 5.2; Tau Ceti's van
 Kampen theorem. Layer 2 supplies Layers 3, 5, 6 and 7.
 
 ## Layer 3: the canonical component
@@ -805,7 +806,7 @@ double twist knot is the plane curve `F(r, x² − 2) = 0` in `(r, x) = (I_{ab�
 
 ### 7.3 The knots `J(k, l)` and their groups
 
-From the TanglesLongKnotsAndSatellites roadmap (double twist knots and their presentations) and
+From the TanglesLongKnotsAndSatellites roadmap (TauCetiRoadmap PR 3779; double twist knots and their presentations) and
 GeometricTopology 4.10 (rational tangles, two-bridge knots), take the knots `J(k, l)` for `kl`
 even and the identification of their groups with `⟨a, b | a w_k^n = w_k^n b⟩` for `l = 2n` and
 `⟨a, b | a w_k^n b = w_k^{n+1}⟩` for `l = 2n + 1` (Macasieb–Petersen–van Luijk, (4)–(6)). Prove that
@@ -821,7 +822,7 @@ as the hypothesis `TauCeti.IsFiniteVolumeHyperbolic` on the complement.
   `n = −1`) and `3` for `J(2, 2)`.
 - *Fibredness.* `J(2m, 2n)` with `|nm| ≥ 2` has nonmonic Alexander polynomial, so is not fibred.
 
-*Needs:* TanglesLongKnotsAndSatellites; GeometricTopology 4.4.8, 4.10.
+*Needs:* the TanglesLongKnotsAndSatellites roadmap (TauCetiRoadmap PR 3779); GeometricTopology 4.4.8, 4.10.
 
 ### 7.4 The theorems of Macasieb, Petersen and van Luijk
 
@@ -872,7 +873,7 @@ Hoste–Shanahan presentation is Hoste–Shanahan's, Proposition 1). For `J(4, 2
 
 **Examples.** The trefoil, the figure-eight knot, `J(4, ±2)`, `J(4, 4)`.
 
-**Dependencies.** Layers 2–5; TanglesLongKnotsAndSatellites; GeometricTopology 4.4.8, 4.10; AlgebraicCurves.
+**Dependencies.** Layers 2–5; TanglesLongKnotsAndSatellites (PR 3779); GeometricTopology 4.4.8, 4.10; AlgebraicCurves.
 
 ## Layer 8: the JSJ theorem and isotopy of homeomorphisms
 
@@ -927,7 +928,7 @@ case of the ball (Alexander's trick, GeometricTopology 8.1). Combined with Geome
 `waldhausen_theorem` (homotopy equivalences are homotopic to homeomorphisms), deduce for a closed
 orientable aspherical Haken manifold `N` that `π₀ Homeo(N) → Out(π₁ N)` is an isomorphism. Through
 GeometricTopology 11.2's comparison of homeomorphisms and diffeomorphisms of `3`-manifolds and Cerf's
-theorem (the CerfTheory roadmap), deduce the same for `π₀` of the diffeomorphism group
+theorem (the CerfTheory roadmap, TauCetiRoadmap PR 3782), deduce the same for `π₀` of the diffeomorphism group
 (`TauCeti.Diffeotopy` classes).
 
 Prove for the `3`-torus `T³ = ℝ³/ℤ³`: every diffeomorphism of `T³` is diffeotopic to a unique linear
@@ -946,7 +947,7 @@ gluings of `D² × T²` by diffeomorphisms of `T³` that are not given in linear
 - *Orientation.* The linear map of `diag(−1, 1, 1)` reverses orientation, so
   `π₀ Diff⁺(T³) = SL₃(ℤ)` has index two.
 
-*Needs:* GeometricTopology 1.7.2, 8.1, 8.3, 11.2; the CerfTheory roadmap (Cerf's theorem); Tau Ceti
+*Needs:* GeometricTopology 1.7.2, 8.1, 8.3, 11.2; the CerfTheory roadmap (TauCetiRoadmap PR 3782; Cerf's theorem); Tau Ceti
 `TauCeti.Diffeotopy`, `TauCeti.IsAspherical`; Mathlib `Matrix.GeneralLinearGroup`.
 
 ## Layer 9: cyclic surgery and the Gordon–Luecke theorem
@@ -1222,8 +1223,9 @@ rigidity, Dehn filling, the statements of the theorems proved here (GeometricTop
 divisors and genera (AlgebraicCurves); graphs of groups and actions on trees (FreeGroupsAndLimitGroups);
 Lee homology and Rasmussen's invariant (the EquivariantKhovanovHomology roadmap, PR 3774); plumbed
 three-manifolds and Neumann's calculus (the GraphManifolds roadmap, PR 3772); Cerf's theorem,
-`π₀ Diff⁺(S³) = 0` and `Γ₄ = 0` (the CerfTheory roadmap); double twist knots as knots (the
-TanglesLongKnotsAndSatellites roadmap); lattice homology of plumbings (CombinatorialHeegaardFloer).
+`π₀ Diff⁺(S³) = 0` and `Γ₄ = 0` (the CerfTheory roadmap, PR 3782); double twist knots as knots (the
+TanglesLongKnotsAndSatellites roadmap, PR 3779); invariants of matrix tuples (the SchurWeyl
+roadmap, PR 3794); lattice homology of plumbings (CombinatorialHeegaardFloer).
 
 **Downstream consumers.**
 
@@ -1257,7 +1259,7 @@ names the owner of the others.
 | 6.3, Scope | the Conway knot and zero-shake-genus applications of Rasmussen's invariant | here, Layer 12.3 |
 | 6.3, Scope | Lee deformation of Khovanov homology, Rasmussen's invariant | the EquivariantKhovanovHomology roadmap (PR 3774) |
 | 4.8.3, Scope | Kawamura's `u(10₁₃₉) = 4` | GeometricTopology 4.8.3 with the EquivariantKhovanovHomology roadmap §7.5: `10₁₃₉` is the closure of a positive braid with `10` crossings and `3` Seifert circles, so `s = 8`, `g₄ = 4 ≤ u` |
-| 3.4, Scope | Cerf's theorem and `Γ₄ = 0` | the CerfTheory roadmap |
+| 3.4, Scope | Cerf's theorem and `Γ₄ = 0` | the CerfTheory roadmap (PR 3782) |
 | Scope | sphere-target transversality and the Pontryagin–Thom construction | TangentialBordism (B1 transversality, B5 Pontryagin–Thom) |
 | 3.4, Summary | Hatcher's proof of the Smale conjecture | not here |
 | 1.6, 2.3, 6.4, 11.2–11.4, Scope | the torus trick, topological microbundles, the Kirby–Siebenmann obstruction and TOP/PL comparison, smoothing of PL discs in smooth `4`-manifolds, Galewski–Stern–Matumoto | not here |
@@ -1379,12 +1381,18 @@ Seifert manifolds); §5.6 (the moves); §3.2 (cable spaces, for Layers 8.2 and 9
 
 §7.4 (Rasmussen's invariant and its slice-genus bound); §7.5 (positive knots).
 
-### From the CerfTheory roadmap
+### From the SchurWeyl roadmap, Layer 10 (TauCetiRoadmap PR 3794)
+
+§10.6 (traces of words generate the invariants of matrix tuples under simultaneous conjugation,
+and the character varieties of free groups); §10.7 (rank two, the Fricke presentation), for
+Layer 2.1.
+
+### From the CerfTheory roadmap (TauCetiRoadmap PR 3782)
 
 Cerf's theorem `π₀ Diff⁺(S³) = 0` and `Γ₄ = 0` (Tau Ceti `TauCeti.CerfTheorem`), for the comparison of
 isotopy classes of homeomorphisms and diffeomorphisms in Layer 8.3.
 
-### From the TanglesLongKnotsAndSatellites roadmap
+### From the TanglesLongKnotsAndSatellites roadmap (TauCetiRoadmap PR 3779)
 
 The double twist knots `J(k, l)` as knots in `S³` and the identification of their groups with the
 Hoste–Shanahan presentations (Layer 7.3).
