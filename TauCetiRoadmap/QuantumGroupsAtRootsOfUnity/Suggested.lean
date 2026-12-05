@@ -50,10 +50,9 @@ Stated with `sorry`: the alcove facts of 0.3 (finiteness, stability under `−w�
 Sawin's bound, the integer-level description, and the fundamental-domain property for the dot
 action of `W_ℓ`); the divisibility behind `d_λ`, its character formula, and its alternation and
 zeros under Sawin's bound (0.4); the general semisimplification theorem (9.1) for an
-abstract category satisfying the README's named hypotheses; the rank-one alcove, dimensions and
-fusion rules for `SL₂` and the `PGL₂` alcove (10.1); and the alcove description, fusion
-hypotheses, twists and Kac–Walton formula (2.3, 9.3–9.5) for every weight lattice `X`, in the
-existential form described next.
+abstract category satisfying the README's named hypotheses; the rank-one fusion rules for `SL₂`
+(10.1); and the alcove description, fusion hypotheses, twists and Kac–Walton formula (2.3,
+9.3–9.5) for every weight lattice `X`, in the existential form described next.
 
 `Rep_q(G)`, `Tilt_q(G)` and `C(G, q, s)` are constructions, not signatures, and none of them can be
 built at the pins: they need the integral form `U_A` and its specializations `U_k = k ⊗_A U_A`,
@@ -301,21 +300,6 @@ section RankOne
 
 variable [Fintype P.weylGroup] (hrank : Fintype.card ι = 2) {i : ι} (hi : i ∈ b.support)
 include hrank hi
-
-/-- **The `SL₂` alcove** (README 0.3, Checks; 10.1): with fundamental weight `ω = α/2`,
-`C_ℓ = {nω : 0 ≤ n ≤ ℓ − 2}`. -/
-theorem alcove_rankOne (ℓ : ℕ) :
-    alcove b ℓ = {x | ∃ n : ℕ, n + 2 ≤ ℓ ∧ x = (n / 2 : ℚ) • P.root i} := sorry
-
-/-- **The `SL₂` quantum dimensions** (10.1): `d_(nω)(v) = [n+1]_v`. -/
-theorem qWeylDimension_rankOne (n : ℕ) :
-    qWeylDimension b ((n / 2 : ℚ) • P.root i) = laurentQuantumInteger (n + 1) := sorry
-
-/-- **The `PGL₂` alcove** (README 0.3, Checks; 10.1): for the adjoint lattice `X = ℤα`,
-`C_ℓ ∩ X = {nω : n even, 0 ≤ n ≤ ℓ − 2}`, the even part of the `SL₂` alcove. -/
-theorem alcoveIn_rankOne_adjoint (ℓ : ℕ) :
-    alcoveIn b (Submodule.span ℤ (Set.range P.root)) ℓ =
-      {x | ∃ n : ℕ, Even n ∧ n + 2 ≤ ℓ ∧ x = (n / 2 : ℚ) • P.root i} := sorry
 
 /-- **The `A_(ℓ−1)` fusion rules** (10.1): for `a, b, c ≤ ℓ − 2`, the Kac–Walton number of
 `aω, bω, cω` is `1` if `|a − b| ≤ c ≤ min(a + b, 2ℓ − 4 − a − b)` and `c ≡ a + b (mod 2)`, and
