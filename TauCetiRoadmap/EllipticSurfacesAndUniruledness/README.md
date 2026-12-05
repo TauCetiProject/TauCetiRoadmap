@@ -454,10 +454,10 @@ section t₀ of P¹_K → Spec K. Then φ is the constant map P¹_K → Spec K �
 Spread out: φ, t₀ and x are defined over a finitely generated k-subalgebra A ⊆ K
 (SchemeAndStackFoundations §0.9), giving Φ : P¹ × T → S over an integral T = Spec A, a section
 τ of P¹ × T → T and ξ = Φ ∘ τ : T → S dominant. If φ is nonconstant, then Φ is nonconstant on the
-general fibre P¹ × {t}, its image curves pass through the points ξ(t), which are dense, and Φ is
-dominant. Choose an integral curve T′ ⊆ T through a general point such that ξ(T′) is not contained
-in the image curve of the fibre over that point; then P¹ × T′ → S is dominant, so S is uniruled,
-contradicting §2.3 (Kollár, §IV.1, the equivalence of uniruledness with rational curves through
+general fibre P¹ × {t}, whose image is an integral curve C_t containing ξ(t). The curves C_t are
+not all equal, since ξ is dominant. Choose general points t₁, t₂ of T with C_{t₁} ≠ C_{t₂} and an
+integral curve T′ ⊆ T through both; the closure of the image of P¹ × T′ is irreducible and
+contains two distinct integral curves, so it is S, and S is uniruled, contradicting §2.3 (Kollár, §IV.1, the equivalence of uniruledness with rational curves through
 a general point).
 
 The characteristic-zero hypothesis enters only through §2.2. In characteristic p the same proof
@@ -721,7 +721,7 @@ deg j. For every integer m ≥ 0, deg j > 12m implies χ(O_X) ≥ m + 1 and p_g(
 - deg j > 24 implies χ(O_X) ≥ 3 and p_g(X) ≥ 2.
 
 Consequently, when deg j > 12: X and every smooth projective surface birational to X are not
-separably uniruled (§2.3 and §1.2); in characteristic zero they are not uniruled, and the
+separably uniruled (§§2.1, 2.3); in characteristic zero they are not uniruled, and the
 generic-point rigidity of §2.4 applies to them.
 
 Combine §3.7 (deg j ≤ 12 χ(O_X) and p_g(X) ≥ χ(O_X) − 1) with Layers 1–2.
