@@ -14,6 +14,15 @@ complex of gl(2) webs and foams, by gluing crossing complexes into planar disks.
 the web in which the two strands merge into a `2`-labelled edge and split again; the differential
 is the zip or unzip foam. The headline theorems are these.
 
+- *Strict planar structure.* Complexes over the foam disk categories form a DG canopolis: each
+  planar diagram acts by a DG multifunctor, a multilinear map of Hom complexes, with units,
+  substitution of diagrams and the Koszul interchange law holding as equalities; only relabelling of
+  inputs is a specified isomorphism. Reidemeister and movie relations hold up to homotopy.
+- *View from behind.* Reflecting the projection plane and exchanging over and under at every
+  crossing acts on webs, on foams (with a sign `(−1)^(χ(F₂) − χ(W₂))` read off from the `2`-labelled
+  facets and edges) and on complexes as a strict DG involution of the planar structure. It matches
+  the tangle complexes up to explicit sign isomorphisms and the movie functor up to these
+  isomorphisms, with no further sign for `1`-labelled movies.
 - *Invariance.* Tangle diagrams related by Reidemeister moves have chain homotopy equivalent
   complexes, by specified equivalences, over `Λ₂` and hence over every commutative ring `R` with a
   ring map `Λ₂ → R`.
@@ -54,26 +63,28 @@ AnnularKhovanovHomology roadmap. Its `T`-family is the sign-fixed gl(2) form of 
 theory `F[t]`, `h = 0`, of the EquivariantKhovanovHomology roadmap, which owns Lee's theorem and
 Rasmussen's invariant.
 
-Layer 0 fixes the coefficients and the gl(2) foam input; Layer 1 builds complexes over the foam
-disk categories. Layer 2 defines the tangle complexes and Layer 3 proves Reidemeister invariance.
-Layer 4 develops the Lee specialization and simple resolutions, Layer 5 the movie functor and the
-computation of its scalars, and Layer 6 its geometric form for tangles and links in `ℝ³`. Layer 7
-compares with ordinary Khovanov homology, and Layer 8 passes from `ℝ³` to `S³`.
+Layer 0 fixes the coefficients and the gl(2) foam input; Layer 1 builds the DG canopolis of
+complexes over the foam disk categories and the view from behind. Layer 2 defines the tangle
+complexes and Layer 3 proves Reidemeister invariance. Layer 4 develops the Lee specialization and
+simple resolutions, Layer 5 the movie functor and the computation of its scalars, and Layer 6 its
+geometric form for tangles and links in `ℝ³`. Layer 7 compares with ordinary Khovanov homology, and
+Layer 8 passes from `ℝ³` to `S³`.
 
 ## How to read the build
 
-Layers 0 and 1 are algebraic and depend only on Foams, Mathlib and Tau Ceti. Layer 2 adds the
-combinatorial tangle diagrams of KhovanovHomology §1.6 and the planar operations of Foams §7.2.
-Layers 3–5 are the core: Reidemeister equivalences with a specified normalization, the Lee simple
-resolutions that fix that normalization, and the movie functor following Bar-Natan's strategy
+Layers 0 and 1 are algebraic and depend only on Foams, DGAInfinity's DG vocabulary, Mathlib and Tau
+Ceti; §1.2 fixes exactly which equalities are strict, and every later layer uses only those. Layer 2
+adds the combinatorial tangle diagrams of KhovanovHomology §1.6 and the planar operations of Foams
+§7.2. Layers 3–5 are the core: Reidemeister equivalences with a specified normalization, the Lee
+simple resolutions that fix that normalization, and the movie functor following Bar-Natan's strategy
 (functoriality up to a scalar, by a rank-one argument) and Blanchet's (computing the scalar in the
 Lee specialization). Layer 5 is entirely combinatorial: its source is a category of diagram movies
 modulo the movie moves. Layer 6 is the only place where geometric surfaces enter Layers 0–7: it
-applies the movie presentation theorems to obtain functors on tangle cobordisms in
-`D² × [0, 1] × [0, 1]` and link cobordisms in `ℝ³ × [0, 1]`. Layer 7 can be built as soon as
-Layer 2 exists for its chain-level comparison, and needs Layer 6 for cobordism maps. Layer 8 proves
-the sweep-around move by a chain-level argument on almost braid closures and then extends the
-functor to abstract 3-balls and 3-spheres. Each subsection's *Needs:* line lists its inputs.
+applies the movie presentation theorems to obtain functors on tangle cobordisms in `D² × [0, 1] ×
+[0, 1]` and link cobordisms in `ℝ³ × [0, 1]`. Layer 7 can be built as soon as Layer 2 exists for its
+chain-level comparison, and needs Layer 6 for cobordism maps. Layer 8 proves the sweep-around move
+by a chain-level argument on almost braid closures and then extends the functor to abstract 3-balls
+and 3-spheres. Each subsection's *Needs:* line lists its inputs.
 
 ## Conventions
 
@@ -92,6 +103,7 @@ functor to abstract 3-balls and 3-spheres. Each subsection's *Needs:* line lists
 | Reordering | The isomorphism `A ⊗ B ≅ B ⊗ A` is `(−1)^(ab)` times the swap on `Aᵃ ⊗ Bᵇ`; the swap of foam objects is unsigned |
 | Crossings | The positive crossing is the one of DiagrammaticCoherence §1.4, with sign `TauCeti.OrientedPDCode.crossingSign` `+1` on PD-codes. At a positive crossing of two `1`-labelled strands the oriented smoothing sits in cochain degree `0` and the merge–split web in degree `1`; at a negative one the merge–split web sits in degree `−1` and the oriented smoothing in degree `0` |
 | Crossing shifts | Each differential of a crossing complex is a degree-zero morphism, and the overall shift of the `1`-labelled crossing complexes is the unique one for which the positive and the negative first Reidemeister curls are equivalent to the strand with no shift. The shifts of the other crossing complexes are those of Ehrig–Tubbenhauer–Wedrich (3-2), translated by the dictionary between their `q^m` and Foams' shifts which the `(1,1)` case fixes |
+| View from behind | `r(x, y) = (−x, y)` on the disk, fixing the marked point `(0, −1)`; `ρ` on profiles, webs, operations and diagrams (with over and under exchanged); `m` the twisted mirror on foams and complexes (§1.5); `θ` the comparison isomorphisms of §2.4 |
 | Composition | `f ≫ g` is first `f`, then `g`, for morphisms, chain maps and movies; in prose `g ∘ f := f ≫ g` |
 | Cobordisms | Smooth oriented compact surfaces, collared at the ends; boundary orientation outward normal first, `∂Σ = −L₀ ⊔ L₁`; slices are read as `(time, link)` (KhovanovHomology, Conventions) |
 | Bidegrees | Over `Λ₂`, and over `R` when `R` is graded and `φ` homogeneous (§1.4): homology `Khⁱʲ` in cochain degree `i` and quantum degree `j`, and a cobordism map has bidegree `(0, χ(Σ))`, equivalently foam degree `−χ(Σ)` |
@@ -212,30 +224,110 @@ specialization, also form the idempotent completion `CategoryTheory.Idempotents.
 `CategoryTheory.Idempotents.Karoubi`; Tau Ceti `CategoryTheory.Mat_.instMonoidalCategory`,
 `CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`.
 
-### 1.2 Bounded complexes and the homotopy canopolis
+### 1.2 The dg canopolis of complexes
 
-Let `Kom(b)` be the bounded cochain complexes in `Mat(b)` and `K(b)` Mathlib's
-`HomotopyCategory` of them. For a planar operation `𝒟` with `k` ordered inputs define
-`𝒟_*` on complexes as the total complex of the `k`-fold multicomplex obtained by inserting the
-terms, with the Koszul sign of the conventions on the differential of each factor. Prove that
-`𝒟_*` is a multi-functor on `Kom`, preserves homotopies in each variable, sends nullhomotopic maps
-to nullhomotopic maps, and descends to `K`. Construct the substitution isomorphisms (reindexing of
-iterated totalizations) and the relabelling isomorphisms (the reordering signs of the
-conventions), and prove that they satisfy the canopolis coherence laws; the resulting structures
-are the canopolis of complexes and the homotopy canopolis. Prove compatibility with scalar change
-and with the Karoubi envelope.
+This section makes planar composition of complexes strict at the level of Hom complexes. Let
+`𝒜(b)` be `Can(b)⁰` (§1.1) regarded as a DG category (Tau Ceti `TauCeti.DGCategory`) whose Hom
+complexes are concentrated in cochain degree `0` with zero differential. Let `Kom(b)` be the full DG
+subcategory of twisted objects (in the sense of Bondal–Kapranov) of the additive closure of the
+shift closure,
+`TauCeti.DGTwistedObject` over `TauCeti.DGAdditiveClosure (TauCeti.DGShiftClosure 𝒜(b))`, on the
+objects whose index type is `Fin n` for some `n`. Concretely, an object is a finite ordered list of
+shifted webs `W₁{s₁}[r₁], …, W_n{s_n}[r_n]` (each `Wᵢ{sᵢ}` an object of `Can(b)⁰`, placed in
+cochain degree `−rᵢ`) with a twisting matrix `δ` of degree one; since `𝒜(b)` has no morphisms of
+nonzero degree, `δ` only has entries from cochain degree `p` to `p + 1`, every twisted object is
+one-sided (`TauCeti.DGTwistedObject.IsOneSided`), and `Kom(b)` is a model of the bounded cochain
+complexes in `Mat(b)` with summands listed in a chosen order. Its Hom complex `Hom(C, D)` is the
+complex of matrices with the twisted differential `D f = d f + δ_D ∘ f − (−1)^|f| f ∘ δ_C` (Keller's
+order), and `K(b)` is its homotopy category `TauCeti.DGHomotopyCategory`. Construct the DG functor
+from `Kom(b)` to bounded cochain complexes in `Mat(b)` that sums the entries of each cochain degree,
+prove that it is an isomorphism on Hom complexes and essentially surjective, and deduce that `K(b)`
+is equivalent to Mathlib's `HomotopyCategory` of bounded complexes in `Mat(b)` (DGAInfinity §§1.2,
+5.2, 5.4 for the vocabulary).
+
+For a planar operation `𝒟` with inputs `b₁, …, b_k` and output `b` (Foams §7.2), define the DG
+multifunctor `𝒟_* : Kom(b₁) × ⋯ × Kom(b_k) → Kom(b)`:
+
+- on objects, `𝒟_*(C₁, …, C_k)` is the list of insertions `𝒟(W_(1,j₁), …, W_(k,j_k))`, with
+  quantum shifts and cochain shifts added, indexed by `(j₁, …, j_k)` in lexicographic order, and
+  twisting matrix `Σᵢ 𝒟_*(1, …, δ_Cᵢ, …, 1)`;
+- on morphisms, for each tuple of objects, a multilinear map of complexes
+  `Hom(C₁, D₁) ⊗ ⋯ ⊗ Hom(C_k, D_k) → Hom(𝒟_*(C), 𝒟_*(D))`, `f₁ ⊗ ⋯ ⊗ f_k ↦ 𝒟_*(f₁, …, f_k)`, of
+  degree `|f₁| + ⋯ + |f_k|`, defined on entries by the insertion of Foams §7.2 and the Koszul rule of
+  the conventions: `𝒟_*(f₁, …, f_k)` acts on the entry `x₁ ⊗ ⋯ ⊗ x_k` with the sign
+  `(−1)^(Σ_(p<q) |f_q| |x_p|)`.
+
+Equivalently `𝒟_*` is a DG functor out of the tensor product of DG categories
+`TauCeti.tensorEnrichedCategory`. Prove the following as equalities, not merely up to homotopy or
+isomorphism.
+
+1. *Chain maps.* `d(𝒟_*(f₁, …, f_k)) = Σᵢ (−1)^(|f₁| + ⋯ + |f_(i−1)|) 𝒟_*(f₁, …, d fᵢ, …, f_k)`, so
+   the map on Hom complexes is a chain map for the Koszul-signed tensor product; in particular the
+   twisting matrix of `𝒟_*(C)` satisfies the Maurer–Cartan equation.
+2. *Units.* `𝒟_*(1, …, 1) = 1`.
+3. *Interchange.* In Keller's order,
+   `𝒟_*(f₁, …, f_k) ∘ 𝒟_*(g₁, …, g_k) = (−1)^(Σ_(p<q) |f_q| |g_p|) 𝒟_*(f₁ ∘ g₁, …, f_k ∘ g_k)`; for
+   `k = 2` this is `(f ⊗ f') ∘ (g ⊗ g') = (−1)^(|f'||g|) (f ∘ g) ⊗ (f' ∘ g')`, the sign of
+   `TauCeti.dgComp_dgTensorHom`.
+4. *Substitution and identity operations.* For the identity operation `1_b`, `(1_b)_* = id`. For
+   `ℰ` substituted into the `i`-th input of `𝒟`, `(𝒟 ∘ᵢ ℰ)_* = 𝒟_* ∘ᵢ ℰ_*` on objects and on Hom
+   complexes. This holds on the nose because Foams §7.2 proves the substitution and unit laws as
+   equalities of operations and of insertion functors, shifts add associatively, lexicographic order
+   on `(j₁, …, j_(i−1), (m₁, …, m_l), j_(i+1), …)` is lexicographic order on the flattened tuple,
+   and the Koszul exponent of the substituted operation is the sum of those of the two stages. In
+   Lean the index types agree only after the cast along `n₁(n₂n₃) = (n₁n₂)n₃`; the statement is the
+   equality after that cast.
+5. *Boundary transport and scalar change.* Insertion commutes on the nose with Foams' boundary
+   transport (moving the marked points) and with the scalar-change functors of §1.1.
+
+Relabelling the inputs of `𝒟` by a permutation `σ` is not an equality: the lexicographic order
+changes. Construct the relabelling isomorphism
+`𝒟_*(C₁, …, C_k) ≅ (𝒟σ)_*(C_σ(1), …, C_σ(k))`, the permutation matrix of summands with the sign
+`(−1)^(Σ |x_p||x_q|)` over the pairs `p < q` that `σ` inverts (the reordering sign of the
+conventions), and prove that it is a closed degree-zero isomorphism, that it is a DG natural
+transformation in the graded sense (it commutes with `𝒟_*(f₁, …, f_k)` up to the sign
+`(−1)^(Σ |f_p||f_q|)` over the same pairs), and that it satisfies the cocycle and substitution laws
+strictly. These are the only comparison isomorphisms in the structure.
+
+Consequences, all strict: a closed degree-zero morphism in one input gives a closed degree-zero
+morphism of the output; inserting a homotopy `h` in input `i` together with closed morphisms in the
+other inputs gives a homotopy, with the sign `(−1)^(|f₁| + ⋯ + |f_(i−1)|)`; a closed degree-zero
+morphism `f : ⟦E⟧ → ⟦E'⟧` between complexes of exterior diagrams gives a DG natural transformation
+`𝒟_*(f, −) : 𝒟_*(⟦E⟧, −) → 𝒟_*(⟦E'⟧, −)` (`TauCeti.DGNatTrans`). Passing to `H⁰`
+(`CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory`) gives the homotopy canopolis on `K(b)`,
+with the same equalities. Prove compatibility with the Karoubi envelope of §1.1 by the same
+construction over its additive closure.
+
+The following hold only up to homotopy, and nothing in this roadmap requires more:
+
+- the Reidemeister equivalences of Layer 3 are homotopy equivalences, with homotopies specified
+  in §3.1; the relations among their composites hold up to homotopies that are not specified;
+- the movie functor of Layer 5 is defined on `K(b)`, and the movie moves hold in `K(b)` by the
+  rank-one argument of §5.3, which supplies no homotopy;
+- moving an exterior strand across an input disk of a tangle diagram with inputs is not a planar
+  equivalence; for a fixed tangle in the input the comparison is a composite of Reidemeister maps
+  through that tangle, natural in the input only in `K(b)` (§5.2), not a DG natural transformation.
 
 Construct the comparison with Ehrig–Tubbenhauer–Wedrich's sign convention by the isomorphism of
-the conventions, and with the planar insertion of formal complexes of KhovanovHomology §3.6, whose
-totalization sign is the same.
+the conventions, with the iterated total complexes of Mathlib (`HomologicalComplex₂.total`) through
+the reindexing isomorphisms, and with the planar insertion of formal complexes of
+KhovanovHomology §3.6, whose totalization sign is the same.
 
-*Needs:* §1.1; Mathlib `CochainComplex`, `HomotopyCategory`, `Homotopy`,
-`HomologicalComplex₂.total`, `CategoryTheory.Quotient`.
+*Needs:* §1.1; Foams §7.2; DGAInfinity §§1.2, 5.2, 5.4; Tau Ceti `TauCeti.DGCategory`,
+`TauCeti.DGShiftClosure`, `TauCeti.DGAdditiveClosure`, `TauCeti.DGTwistedObject`,
+`TauCeti.DGTwistedObject.IsOneSided`, `TauCeti.tensorEnrichedCategory`,
+`TauCeti.dgComp_dgTensorHom`, `TauCeti.DGNatTrans`, `TauCeti.DGHomotopyCategory`,
+`CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory`; Mathlib `CochainComplex`,
+`HomotopyCategory`, `HomologicalComplex₂.total`.
 
 **Checks.**
 - Inserting two complexes concentrated in degrees `1` and `1` side by side and swapping the inputs
   multiplies the inserted object by `(−1)^(1·1) = −1`; with both in degree `0` the swap is the
   identity.
+- For degree-one endomorphisms `δ₁`, `δ₂` of two inputs, interchange gives
+  `(δ₁ ⊗ 1) ∘ (1 ⊗ δ₂) = δ₁ ⊗ δ₂` and `(1 ⊗ δ₂) ∘ (δ₁ ⊗ 1) = −δ₁ ⊗ δ₂`, so
+  `(δ₁ ⊗ 1 + 1 ⊗ δ₂)² = δ₁² ⊗ 1 + 1 ⊗ δ₂²` and the total twisting matrix squares to zero. Without
+  the Koszul sign the cross terms would add to `2 δ₁ ⊗ δ₂`.
 
 ### 1.3 Gaussian elimination and simplification
 
@@ -273,6 +365,89 @@ the scalar change carries no grading; define `Kh_gl2ⁱ(C; R)` as the cohomology
 
 *Needs:* §§1.1–1.2; Foams §§2.1, 2.8, 2.10, 4.1; Mathlib `ModuleCat`, `ModuleCat.extendScalars`,
 `HomologicalComplex.homology`.
+
+### 1.5 The view from behind on webs, foams and complexes
+
+Let `r(x, y) = (−x, y)` be the reflection of the unit disk, fixing the marked point `(0, −1)`. Viewing
+the projection plane from behind is `r` on the plane, `r × id` on `D² × [0, 1]`, and on diagrams
+with crossings (§2.4) also the exchange of over and under. Define its action on each structure:
+
+- *Profiles:* `ρb` is the word `b` read backwards, with the same signs and labels: `r` reverses the
+  boundary circle and fixes the marked point.
+- *Webs:* `ρW := r(W)`, with edge orientations and labels pushed forward; on Foams' abstract webs
+  this is the mirror reversal `W^m` of cyclic orders of Foams §0.1. It is a planar web with
+  profile `ρb`.
+- *Planar operations:* `ρ𝒟 := r(𝒟)`, with the numbering of inputs kept; its `i`-th input has profile
+  `ρbᵢ`.
+- *Foams:* for a foam `F : W → W'` in `D² × [0, 1]`, `F^m := (r × id)(F) : ρW → ρW'`, with facet
+  orientations, labels and decorations pushed forward; on Foams' abstract prefoams this reverses
+  the cyclic order of the facets around every seam. Extend Foams' mirror reversal from webs to
+  prefoams accordingly.
+
+Prove the *mirror identity* for closed gl(2) foams: `ev(F^m) = (−1)^(c(F)) ev(F)`, where `c(F)` is
+the number of seam circles of `F`, for the Robert–Wagner evaluation of Foams §1.1 and for the
+unit-normalized evaluation of Foams §1.2. In Robert–Wagner's formula (their Definition 2.12) the
+monochrome and bichrome surfaces, the denominators, the decorations and `χ_lin` do not depend on
+cyclic orders; each binding circle of a bichrome surface changes from positive to negative or back.
+At `N = 2` with labels in `{1, 2}` every seam is of type `(1, 1, 2)`, there are no singular
+vertices, and for every coloring each seam circle is a binding circle of the unique bichrome surface
+`F₁₂(c)`; so `θ⁺₁₂` changes to `c(F) − θ⁺₁₂` for every coloring.
+
+Let `F₂` be the union of the closures of the `2`-labelled facets of `F` (a compact oriented surface,
+since each seam bounds exactly one `2`-labelled facet) and `W₂` the union of the closed `2`-labelled
+edges of a web `W`, so that `χ(W₂)` is the number of `2`-labelled interval edges. Define the
+*twisted mirror*
+
+`m(F) := (−1)^(χ(F₂) − χ(W₂)) F^m`  for `F : W → W'`.
+
+Prove: `χ(F₂) ≡ c(F) (mod 2)` for closed `F` (a compact orientable surface has Euler characteristic
+congruent to its number of boundary circles), so `ev(m(F)) = ev(F)`; the exponent is additive under
+vertical composition (`χ((G ∘ F)₂) = χ(F₂) + χ(G₂) − χ(W'₂)`) and under planar insertion, and vanishes
+on identity foams; and it is invariant under `F ↦ F^m`. Deduce that `m` preserves negligible foams
+(a closing test of `m(F)` is the twisted mirror of a closing test of `F`), hence defines a linear,
+degree-preserving functor `m : Can(b) → Can(ρb)` on Foams' closure state spaces, over `Λ₂` and after
+every scalar change, with:
+
+1. `m ∘ m = id` (equality of functors, `ρρb = b`);
+2. `m ∘ 𝒟_* = (ρ𝒟)_* ∘ (m × ⋯ × m)` for every planar operation, an equality of multifunctors;
+3. `m` fixes decorations, hence `End(id_∅) = Λ₂` pointwise, and commutes with Foams' formal shifts.
+
+Extend `m` termwise to `Mat(b)`, to the Karoubi envelope, and to `Kom(b)` (it preserves cochain
+degrees, so it commutes with Koszul signs), obtaining a strict DG involution `m : Kom(b) → Kom(ρb)`:
+an isomorphism of Hom complexes for every pair of objects, with `m ∘ m = id`,
+`m ∘ 𝒟_* = (ρ𝒟)_* ∘ (m, …, m)` as DG multifunctors, `m` carrying relabelling isomorphisms of `𝒟` to
+those of `ρ𝒟`, and `m` commuting with scalar change. It descends to `K(b) → K(ρb)`. For closed
+complexes, `m` acts on state modules `Hom(∅{k}, W) → Hom(∅{k}, ρW)`, giving natural isomorphisms
+`Kh_gl2ⁱʲ(C; R) ≅ Kh_gl2ⁱʲ(m C; R)` (§1.4).
+
+The sign rule uses the source web; using the target web instead, `(−1)^(χ(F₂) − χ(W'₂))`, gives the
+functor conjugate to `m` by the natural isomorphism `(−1)^(χ(W₂))`, and nothing below depends on the
+choice. The view from behind is a covariant involution: it reverses neither composition nor
+cochain degree. It differs from the mirror image of a link (reflection of `ℝ³`, which changes crossing
+signs) and from Foams' spatial duality §5.1 (reflection of the time direction, which reverses
+composition).
+
+*Needs:* §§0.3, 1.1–1.2, 1.4; Foams §§0.1, 1.1–1.2, 2.1, 7.2.
+
+**Checks.**
+- The theta foam (two `1`-labelled disks and one `2`-labelled disk glued along one seam circle) with
+  one dot on a `1`-labelled disk evaluates to a unit `u ∈ {±1}`: in Robert–Wagner's formula the two
+  colorings contribute `(−1)^(3 + θ⁺(c)) X₁ / (X₁ − X₂)` and `(−1)^(3 + θ⁺(c')) X₂ / (X₁ − X₂)`,
+  where `3 = Σᵢ i χ(Fᵢ(c))/2` for both colorings (both monochrome surfaces are spheres), and exactly
+  one of `θ⁺(c)`, `θ⁺(c')` is `1`. Its mirror exchanges them and evaluates to `−u`. The twisted
+  mirror has exponent `χ(disk) = 1` and evaluates to `u`. Without a dot both contributions cancel
+  and the value is `0`.
+- *Saddles.* A saddle, cup or cap foam on `1`-labelled facets, placed beside identity sheets on any
+  web, has `F₂ = W₂ × [0, 1]`, so `m(F) = F^m` with no sign. The zip foam from the oriented
+  smoothing to the merge–split web has `F₂` a disk and source with no `2`-labelled edge: `m(zip) =
+  −zip^m`. The unzip foam has `F₂` a disk and source with one `2`-labelled interval: `m(unzip) =
+  unzip^m`. Their composite `unzip ∘ zip` has `F₂` a disk and source without `2`-labelled edges,
+  exponent `1`, matching `(−1)·(+1)`.
+- *Unknot.* The counterclockwise crossingless `1`-labelled circle goes to the clockwise one. `m`
+  carries the cup and the cup with a dot to the cup and the cup with a dot, identifying both state
+  modules with `A{−1}` by the identity in the basis `1, x`; the trace `ε(x) = 1` is preserved
+  because a dotted sphere has no seams. The undecorated `2`-labelled sphere also has no seams and
+  keeps its value `−1`.
 
 ## Layer 2: tangle diagrams and the gl(2) complex
 
@@ -322,8 +497,10 @@ case fixes.
 ### 2.3 The tangle complex
 
 For a tangle diagram `D = 𝒟(X₁, …, X_k)` define `⟦D⟧ := 𝒟_*(⟦X₁⟧, …, ⟦X_k⟧)` in `Kom(b)`. Prove
-independence of the presentation up to the canonical isomorphisms, that renumbering crossings acts
-by the reordering isomorphisms of §1.2, and that gluing diagrams gives insertion of complexes.
+that it does not depend on the presentation (an equality, since the presentation is unique up to
+planar equivalence and operations are taken up to planar equivalence), that renumbering crossings
+acts by the relabelling isomorphisms of §1.2, and that gluing diagrams gives insertion of complexes,
+as an equality by the substitution law of §1.2.
 Define `⟦D⟧_R` by scalar change, and for a closed diagram the homology `Kh_gl2(D; R)` of §1.4.
 Prove that for a planar oriented PD-code `D`, read as a closed diagram with all labels `1` (§2.1),
 the graded Euler characteristic of `Kh_gl2(D; ℤ)` at `e = 0` equals that of ordinary Khovanov
@@ -339,6 +516,53 @@ independent of Layer 7.
 - At `e = 0` the crossingless unknot has `Kh_gl2(−; R) = R` in bidegrees `(0, 1)` and `(0, −1)`;
   over `R[T]` it is the free `R[T]`-module `R[T]{1} ⊕ R[T]{−1}` in quantum degrees, with `T` acting
   by degree `−4`.
+
+### 2.4 The view from behind on tangle diagrams
+
+For a tangle diagram `D` define `ρD` as `r(D)` (§1.5) with orientations, labels and the crossing
+numbering kept and over and under exchanged at every crossing. Prove: `ρρD = D`;
+`ρ(𝒟(X₁, …, X_k)) = (ρ𝒟)(ρX₁, …, ρX_k)`; `ρ` preserves the sign of every crossing (`r` reverses it
+and the exchange reverses it again) and turns a crossing with labels `(a, b)`, `a` on the overstrand,
+into one with labels `(b, a)`; and `ρD` is a diagram of the image of the tangle under the rotation
+`(x, y, z) ↦ (−x, y, −z)` by `π` about an axis in the projection plane, which preserves orientation.
+Hence `ρ` carries each Reidemeister move of §3.1 to a move of the same type and the same crossing
+signs, with strand heights reversed, and each first move to a first move of the same writhe.
+
+Compare `m⟦X⟧` and `⟦ρX⟧` for each one-crossing diagram `X` (§2.2). They have the same terms: for
+`(1, 1)` the oriented smoothing and the merge–split web of `ρX`; for `(2, 1)` and `(1, 2)` the
+ladder web of `ρX`, because Ehrig–Tubbenhauer–Wedrich define the ladder for `a < b` as the mirror
+image of the ladder for `a ≥ b`; for `(2, 2)` the oriented smoothing. Prove that the crossing shifts
+of the conventions assign the same shift to `(a, b)` and `(b, a)` crossings of the same sign. The
+differentials agree up to the signs of §1.5: `m(zip) = −zip`, `m(unzip) = unzip`. Define the
+isomorphism `θ_X : m⟦X⟧ → ⟦ρX⟧` as `+1` on the oriented smoothing and `−1` on the merge–split web
+for a positive `(1, 1)` crossing, and the identity for every other crossing complex; in all cases
+`θ_X` is `+1` in cochain degree `0`. For `D = 𝒟(X₁, …, X_k)` define
+
+`θ_D := (ρ𝒟)_*(θ_X₁, …, θ_X_k) : m⟦D⟧ = (ρ𝒟)_*(m⟦X₁⟧, …, m⟦X_k⟧) → ⟦ρD⟧`,
+
+using §1.5(2) for the equality. On the term of a cube vertex it is `(−1)` to the number of positive
+`(1, 1)` crossings resolved by the merge–split web. Prove that `θ_D` is a closed degree-zero
+isomorphism in `Kom(ρb)`, that `θ` of a glued diagram is the insertion of the `θ`'s and commutes with
+the relabelling isomorphisms (both equalities), that `θ_(ρD) ∘ m(θ_D) = 1_⟦D⟧`, and that `θ_D` and
+`m` commute with scalar change. So the view from behind is a strict involution of the tangle complexes
+up to the explicit isomorphisms `θ`. For closed diagrams it gives
+`Kh_gl2ⁱʲ(D; R) ≅ Kh_gl2ⁱʲ(ρD; R)`.
+
+*Needs:* §§1.5, 2.1–2.3.
+
+**Checks.**
+- *A single crossing.* For a positive `(1, 1)` crossing `X`, `m⟦X⟧` is the oriented smoothing of `ρX`
+  followed by `−zip`, while `⟦ρX⟧` uses `+zip`; `θ_X = diag(1, −1)` intertwines them. For a negative
+  crossing `m⟦X⟧ = ⟦ρX⟧` on the nose. The target-web sign rule of §1.5 would fix the positive crossing
+  and break the negative one, so some sign isomorphism is needed for diagrams with crossings of both
+  signs.
+- `ρ` keeps the positive crossing positive and moves the `1`-labelled strand from under to over; a
+  reflection of the plane without the exchange would give the negative crossing, a diagram of the
+  mirror image.
+- *The unknot with one crossing.* For the positive curl `U₊`, a `(1, 1)`-tangle, `ρU₊` is again a
+  positive curl, with the loop on the other side of the strand. Its complex has the strand with a
+  circle in degree `0` and the merge–split web closed into a digon in degree `1`; `θ` is `+1` and `−1`
+  on them, and both `m⟦U₊⟧` and `⟦ρU₊⟧` reduce by §3.1 to the strand with no shift.
 
 ## Layer 3: Reidemeister invariance
 
@@ -517,6 +741,56 @@ Blanchet, Theorem 5.1, for links), and hence over every `R`.
   exactly here: the two sides of some movie moves differ by `−1` there (Jacobsson, §4), which no
   rank-one argument can rule out.
 
+### 5.5 The view from behind and the movie functor
+
+Extend `ρ` (§2.4) to movies framewise: births, deaths and saddles go to their reflections,
+Reidemeister moves to the moves of §2.4, planar isotopies to their conjugates by `r`, renumberings
+to themselves. Prove that the movie moves of §5.1, with all their orientation, label and height
+variants, the interchange of distant events and the planar-isotopy relations are carried to relations
+of the same lists, so that `ρ` is an involutive canopolis automorphism of `TD*` and of `TD`,
+compatible with `ρ` on planar operations.
+
+Prove: for every movie `M : D → D'`,
+
+`⟦ρM⟧ = ε(M) · θ_D' ∘ m⟦M⟧ ∘ θ_D⁻¹`  in `K(ρb)`,
+
+where `ε(M) ∈ {±1}` is multiplicative along words, `ε = 1` on births, deaths, saddles, planar
+isotopies, renumberings and Reidemeister moves among `1`-labelled strands, and for a Reidemeister move
+`M` with a `2`-labelled strand `ε(M)` is the sign `(−1)^(χ(φ₂) − χ(W₂))` of the twisted mirror on the
+normalizing colored foam `φ = φ_M : W → W'` of §4.4 between the simple resolutions. Compute `ε(M)`
+for every labelled variant of the moves of §3.1 and record the table.
+
+Prove it on generators. Births, deaths and saddles act termwise by `1`-labelled foams beside
+identity sheets, so `m` carries them to the reflected foams with no sign (§1.5), and `θ` is built at
+crossings away from the event; the identity holds in `Kom(ρb)` on the nose. Planar isotopies and
+renumberings follow from §1.5(2) and §2.4. For a Reidemeister move, both sides are homotopy
+equivalences `⟦ρD⟧ → ⟦ρD'⟧` between complexes of tangles isotopic to pairings, so by §5.3 they
+differ by a unit of `ℤ`. Find it in the Lee Karoubi category (Layer 4): `m` fixes decorations, so it
+preserves idempotent colorings and carries the simple resolution of `D` to that of `ρD`; `θ` is `+1`
+there, since simple resolutions lie in cochain degree `0` of every crossing complex; the scalars of
+Ehrig–Tubbenhauer–Wedrich, Lemmas 3.18–3.19, depend on the move type, the labels as an unordered
+pair (the sign `(−1)^(min(a,b)(a−b))` is symmetric) and the writhe change, all preserved by `ρ`; and
+`ρ` carries `φ_M` to `φ_(ρM)` as foams, so `m(φ_M) = ε(M) φ_(ρM)`. For moves among `1`-labelled
+strands the simple resolutions are vertex-free `1`-labelled webs colored `{λ₁}` and `φ_M` has no
+`2`-labelled facet, so `ε(M) = 1`.
+
+Consequently, for movies all of whose strands are `1`-labelled, in particular every movie presenting a
+link cobordism, `⟦ρM⟧ = θ_D' ∘ m⟦M⟧ ∘ θ_D⁻¹` with no sign; on homology the map of `ρM` is the map of
+`M` conjugated by the isomorphisms `Kh_gl2(D; R) ≅ Kh_gl2(ρD; R)` of §2.4; and for closed movies
+(`D = D' = ∅`) `⟦ρM⟧ = ⟦M⟧` in `Λ₂`, since `m` fixes `End(id_∅)`.
+
+*Needs:* §§2.4, 4.3–4.4, 5.1–5.4.
+
+**Checks.**
+- *A saddle.* The saddle movie from the crossingless unknot to the crossingless two-component unlink
+  has no crossings, so `θ = 1`, `ε = 1`, and `⟦ρM⟧ = m⟦M⟧` holds in `Kom(∅)` on the nose: in the bases
+  `1, x` of §1.5 both act by `Δ(1) = 1 ⊗ x + x ⊗ 1 − e₁(1 ⊗ 1)`, of foam degree `1 = −χ`.
+- The torus movie (birth, split, merge, death) gives `2` for `M` and for `ρM`; the zip and unzip signs
+  of §1.5 never enter, since no crossings occur.
+- *A crossing.* The first move creating a positive curl `U₊` from a strand (§2.4) has `ε = 1`. Here
+  `θ` is `−1` on the degree-one term of `⟦ρU₊⟧`, but the normalized map lands, on simple resolutions,
+  in the degree-zero term (strand and circle colored `{λ₁}`), where `θ = +1`; so no sign appears.
+
 ## Layer 6: geometric functoriality in `ℝ³`
 
 ### 6.1 Geometric tangle cobordisms and their movie presentation
@@ -546,10 +820,16 @@ Prove naturality in the coefficients: for `Λ₂ → R → S` the scalar change 
 maps; in particular the `T`-family `Kh_gl2(−; R[T])` is a functor to graded `R[T]`-modules and its
 specializations at `T = 0` and `T = 1` are the Khovanov and Lee theories.
 
+For a link cobordism `Σ ⊂ ℝ³ × [0, 1]` let `ρΣ` be its image under `τ × id`, where
+`τ(x, y, z) = (−x, y, −z)` and diagrams are projections along `z`. Deduce from §5.5 that
+`Kh_gl2(ρΣ; R) = (θ ∘ m) ∘ Kh_gl2(Σ; R) ∘ (θ ∘ m)⁻¹` for the isomorphisms
+`θ_D ∘ m : Kh_gl2(D; R) → Kh_gl2(ρD; R)` on generic slices, and that a closed surface and its image
+under `τ × id` have the same value in `Λ₂`.
+
 Prove monoidality: for split links, `⟦L₁ ⊔ L₂⟧ ≅ ⟦L₁⟧ ⊗_Λ₂ ⟦L₂⟧` with the Koszul convention,
 naturally in cobordisms of each factor; over a field the homology is the tensor product.
 
-*Needs:* §6.1; KhovanovHomology §§4.6, 7.1, 7.3, 7.6.
+*Needs:* §§5.5, 6.1; KhovanovHomology §§4.6, 7.1, 7.3, 7.6.
 
 ### 6.3 Closed surfaces
 
@@ -694,13 +974,16 @@ named in Foams' scope section, at rank `N = 2` with labels `1` and `2`. It owns:
 of Layer 0 and the gl(2) consequences of Foams' relations listed in §0.3; complexes and the homotopy
 canopolis over the foam disk categories, Gaussian elimination and the homology functors (Layer 1);
 labelled tangle diagrams and their gl(2) complexes (Layer 2); the Reidemeister equivalences and
-their normalization (Layers 3–4); the Lee Karoubi category and simple resolutions as tools for the
-scalars (Layer 4); the movie functor (Layer 5); the relative movie presentation for tangle
-cobordisms and the geometric functors in `ℝ³` (Layer 6); the Bar-Natan–foam equivalence and the
-comparison with Khovanov homology (Layer 7); and the functor on links in abstract 3-balls and
+their normalization (Layers 3–4); the strictness statements of the DG canopolis (§1.2) and the view
+from behind on webs, foams, complexes, tangle complexes and movies, with the mirror identity for
+gl(2) foam evaluation (§§1.5, 2.4, 5.5, 6.2); the Lee Karoubi category and simple resolutions as
+tools for the scalars (Layer 4); the movie functor (Layer 5); the relative movie presentation for
+tangle cobordisms and the geometric functors in `ℝ³` (Layer 6); the Bar-Natan–foam equivalence and
+the comparison with Khovanov homology (Layer 7); and the functor on links in abstract 3-balls and
 3-spheres with the sweep-around move (Layer 8).
 
-Outside this roadmap: gl(N) for `N ≥ 3`, colored theories with labels above `2`, and knotted webs and
+Outside this roadmap: the reflection of the time direction (Foams' spatial duality), which reverses
+composition; gl(N) for `N ≥ 3`, colored theories with labels above `2`, and knotted webs and
 foams embedded in four-space; homotopy-coherent refinements of the functor; Lee homology of links,
 its spectral sequence, the Rasmussen invariant and the rank-two Frobenius extensions `A_{h,t}` in
 general, with their split separable case (the EquivariantKhovanovHomology roadmap, built on
@@ -722,11 +1005,12 @@ roadmap).
 
 **Owned elsewhere and consumed.** Foams owns the gl(N) foam evaluation, state modules, the circle
 algebras with their Frobenius structure and coefficient change, the monoidal 2-categories and their
-duality, the compiler and the canopolis, the Bar-Natan categories and KH4.
-KhovanovHomology owns tangle diagram carriers (§1.6), the ordinary Khovanov complexes and homology,
-planar insertion of formal complexes (§3.6), the planar move relation and dictionary (§§4.2–4.3),
-smooth-link invariance (§4.6), the collared cobordism category, affine chart, movies and movie
-presentation theorem (§§7.1–7.5), the Euler count (§7.6) and the projective functor (§7.8).
+duality, the compiler and the canopolis, the Bar-Natan categories and KH4. KhovanovHomology owns
+tangle diagram carriers (§1.6), the ordinary Khovanov complexes and homology, planar insertion of
+formal complexes (§3.6), the planar move relation and dictionary (§§4.2–4.3), smooth-link invariance
+(§4.6), the collared cobordism category, affine chart, movies and movie presentation theorem
+(§§7.1–7.5), the Euler count (§7.6) and the projective functor (§7.8). DGAInfinity owns DG
+categories, their tensor products, shift and additive closures and twisted objects.
 DiagrammaticCoherence owns geometric tangles, their generic one-parameter families and the crossing
 convention (§§1.1–1.4). GeometricTopology owns collars, tubular neighbourhoods, the topology of
 diffeomorphism groups, isotopy extension, braid closures and the Wirtinger presentation.
@@ -760,13 +1044,19 @@ diffeomorphism groups, isotopy extension, braid closures and the Wirtinger prese
 - `CategoryTheory.Mat_.instMonoidalCategory` and
   `CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`, for additive and idempotent completions.
 - `TauCeti.Diffeotopy`, `TauCeti.Diffeotopy.final` and `TauCeti.SmoothLinkEmbedding`, for Layer 8.
+- `TauCeti.DGCategory`, `TauCeti.DGShiftClosure`, `TauCeti.DGAdditiveClosure`,
+  `TauCeti.DGTwistedObject`, `TauCeti.DGTwistedObject.IsOneSided`, `TauCeti.tensorEnrichedCategory`,
+  `TauCeti.dgComp_dgTensorHom`, `TauCeti.DGNatTrans`, `TauCeti.DGHomotopyCategory` and
+  `CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory`, for the DG canopolis of §1.2.
 
 ### From other roadmaps
 
 | Supplier and section | Contract consumed | Used in |
 | --- | --- | --- |
-| [Foams, §§0.8, 1.1–1.4, 2.1, 2.6–2.8, 2.10–2.11](../Foams/README.md) | Frobenius reconstruction, gl(N) evaluation, Bar-Natan evaluation, ordinary Khovanov specialization, state modules, local relations, planar reduction, freeness, specialization, circle algebras | Layer 0, §1.4 |
+| [Foams, §0.1](../Foams/README.md) | Mirror reversal of cyclic orders on webs, extended in §1.5 to prefoams | §1.5 |
+| [Foams, §§0.8, 1.1–1.4, 2.1, 2.6–2.8, 2.10–2.11](../Foams/README.md) | Frobenius reconstruction, gl(N) evaluation, Bar-Natan evaluation, ordinary Khovanov specialization, state modules, local relations, planar reduction, freeness, specialization, circle algebras | Layer 0, §§1.4–1.5 |
 | [Foams, Layers 3–5, §§6.1, 7.1–7.4](../Foams/README.md) | `NFoam`, formal shifts, Bar-Natan categories, duality, zip and unzip, canopolis, cut equivalences, KH4 | Layers 1, 2, 7 |
+| [DGAInfinity, §§1.2, 5.2, 5.4](../DGAInfinity/README.md) | DG categories, functors and natural transformations, tensor products of DG categories, shift and additive closures, one-sided twisted objects, `H⁰` | §1.2 |
 | [KhovanovHomology, §§1.6, 1.8, 3.6–3.7](../KhovanovHomology/README.md) | Open models of tangle diagrams, local planar calculus, formal complexes and closed evaluation | Layers 2, 7 |
 | [KhovanovHomology, §§4.2–4.3, 4.6](../KhovanovHomology/README.md) | Planar move relation, move dictionary, smooth-link invariance pattern | §3.2 |
 | [KhovanovHomology, §§7.1–7.6, 7.8, 8.4–8.6](../KhovanovHomology/README.md) | Collared link cobordisms, affine chart, movies and movie moves, movie presentation, Euler count, projective functor, general position and ambient extension | Layers 5, 6, 7, 8 |
@@ -792,6 +1082,8 @@ diffeomorphism groups, isotopy extension, braid closures and the Wirtinger prese
 - [Lee, *An endomorphism of the Khovanov invariant*, Adv. Math. 197 (2005), arXiv:math/0210213][lee].
 - [Carter–Saito, *Knotted surfaces and their diagrams*, AMS Math. Surveys and Monographs 55 (1998)][cs].
 - [Robert–Wagner, *A closed formula for the evaluation of foams*, Quantum Topol. 11 (2020), arXiv:1702.04140v3][rw].
+- Bondal–Kapranov, *Enhanced triangulated categories*, Math. USSR Sb. 70 (1991), 93–107.
+- [Keller, *Deriving DG categories*, Ann. Sci. ÉNS 27 (1994), 63–102][kel].
 
 [etw]: https://arxiv.org/abs/1703.06691v2
 [mww]: https://arxiv.org/abs/1907.12194v3
@@ -809,3 +1101,4 @@ diffeomorphism groups, isotopy extension, braid closures and the Wirtinger prese
 [lee]: https://arxiv.org/abs/math/0210213
 [cs]: https://bookstore.ams.org/surv-55
 [rw]: https://arxiv.org/abs/1702.04140v3
+[kel]: http://www.numdam.org/item/ASENS_1994_4_27_1_63_0/

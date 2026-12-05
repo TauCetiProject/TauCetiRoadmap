@@ -16,6 +16,9 @@ Layer 0 takes its circle algebras and their Frobenius structure from Foams §2.1
 nothing of its own here. The headline theorems are not statable at the pins, and nothing is
 stated in their place.
 
+* The DG canopolis of complexes (Section 1.2) and the view from behind (Sections 1.5, 2.4, 5.5)
+  are DG multifunctors and a DG involution on twisted objects over the gl(2) foam disk categories;
+  the DG vocabulary exists in Tau Ceti, but the disk categories (Foams, Layer 7) do not.
 * The tangle complexes, Reidemeister equivalences and the movie functor (Layers 2–6) need the
   gl(N) foam disk categories and monoidal 2-category of the Foams roadmap (its Layers 4 and 7),
   which are not yet in Tau Ceti, together with the bounded homotopy categories of their additive
