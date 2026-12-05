@@ -1389,11 +1389,11 @@ fusion results; Mathlib's abelian, linear and idempotent-complete categories.
 ## Layer 8: the classical case `δ = ±2` and representations of `SL₂`
 
 The comparison of Temperley–Lieb with representations of `SL₂` is made once, uniformly in `q`, by
-QuantumGroupsAtRootsOfUnity (PR 3300) 10.2: for every field `K` and every `q ∈ Kˣ`, including
+QuantumGroupsAtRootsOfUnity 10.2: for every field `K` and every `q ∈ Kˣ`, including
 `q = ±1`, `Karoubi (Mat_ TL(K, −[2]_q)) ≌ Tilt_q(SL₂)`, the tilting modules for Lusztig's
 divided-power `U_q(sl₂)`. At `q = 1` (`δ = −2`) the type-1 modules over the specialization of
 Lusztig's integral form are the representations of the algebraic group `SL₂` (ReductiveGroups
-§10A.2, item 4, the ReductiveGroups extension of PR 3917), so the Karoubi envelope at `δ = −2` is
+§10A.2, item 4 of ReductiveGroups), so the Karoubi envelope at `δ = −2` is
 the category of tilting `SL₂`-modules over every field, and in characteristic zero, where every
 module is tilting (QuantumGroupsAtRootsOfUnity 3.2), it is all of `Rep(SL₂)`. QuantumGroupsAtRootsOfUnity
 works with an arbitrary root datum, and its 10.3 describes `Tilt_q(PGL₂)` as the even part of
@@ -1843,8 +1843,8 @@ Mathlib `ObjectProperty.FullSubcategory`.
 ### Dependencies
 
 Layers 3–7 (§§3.1a, 3.4–3.6, 4.2, 7.1, 7.4 in particular); TemperleyLiebOperatorAlgebras §2.1;
-QuantumGroupsAtRootsOfUnity (PR 3300) 3.2, 8.2 and 10.2 at `q = ±1`, with its 1.6, and 10.3 at
-every `q` for the root data of `GL₂` and `PGL₂`; ReductiveGroups §10A.2 (PR 3917) for the root data
+QuantumGroupsAtRootsOfUnity 3.2, 8.2 and 10.2 at `q = ±1`, with its 1.6, and 10.3 at
+every `q` for the root data of `GL₂` and `PGL₂`; ReductiveGroups §10A.2 for the root data
 of `SL₂`, `GL₂` and `PGL₂`; Tau Ceti's comodule categories, the coordinate Hopf algebras of `SL₂`,
 `GL₂` and `PGL₂` with their standard comodules, linear reductivity in characteristic zero, binary
 forms, `GL_n` point separation and the spin model; Mathlib's `Mat_`, `Karoubi` and special linear
@@ -2164,7 +2164,7 @@ All of the following are proved at the pin. Paths are under `TauCeti/`.
 
 §9.3: the symplectic first fundamental theorem for `Sp₂ = SL₂`, which §8.5's Checks compare with.
 
-### From QuantumGroupsAtRootsOfUnity (PR 3300)
+### From QuantumGroupsAtRootsOfUnity
 
 That roadmap works with an arbitrary root datum of finite type; `Rep_q(G)` and `Tilt_q(G)` below
 are its categories for the root data of `G = SL₂, GL₂, PGL₂`.
@@ -2185,7 +2185,7 @@ are its categories for the root data of `G = SL₂, GL₂, PGL₂`.
   are the tilting modules of the algebraic group (§8.5).
 - 1.6: the sign comparison `Rep_(−q)(G) ≌ Rep_q(G)` as `k`-linear categories (§8.9).
 
-### From ReductiveGroups extension (PR 3917)
+### From ReductiveGroups
 
 - §10A.2, item 4: for the split connected reductive group `G` of any root datum over a field `k`,
   the finite-dimensional type-1 modules over `k ⊗_(A, v↦1) U_A` form a category equivalent, as a
