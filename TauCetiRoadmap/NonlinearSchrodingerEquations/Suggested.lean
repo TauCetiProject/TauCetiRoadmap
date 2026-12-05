@@ -41,15 +41,27 @@ Stated here:
 - the virial identity and Glassey's blow-up theorem (§9.1–§9.2);
 - small-data global existence and scattering in `H¹` (§10.1);
 - scattering in `Σ` for the defocusing equation above the Strauss exponent (§10.3);
-- uniqueness and global existence in a plane domain for `α ≤ 2`, and the Brezis–Gallouët
-  inequality on the plane (§11.4–§11.5);
-- local well-posedness in `H¹` with a potential and a Hartree term (§12.2);
+- local weak solutions in a domain for `(d - 2)α < 4`, uniqueness and global existence in a
+  domain in dimension one and in a plane domain for `α ≤ 2`, and the Brezis–Gallouët inequality
+  on the plane (§11.3–§11.5);
+- local well-posedness in `H¹` with a potential and a Hartree term, and global existence
+  (§12.2–§12.3);
 - the logarithmic equation and global weak solutions for every defocusing power (§13.2–§13.3).
 
-Every headline theorem of Layers 1–10 is stated. Of Layers 11–13, the energy method for general
-nonlinearities (§11.3), the one-dimensional theory (§11.4), the Brezis–Gallouët existence theorem
-(§11.5), the `L²` theory, global existence and blow-up with a potential (§12.2–§12.3) and the
-magnetic and harmonic-potential theorems (§12.5–§12.6) are planned in the README only.
+Every headline theorem of Layers 1–10 is stated. Of Layers 11–13, these are planned in the README
+only, each because its statement needs an object that Mathlib does not have at the pin and this
+file does not define:
+- the energy method for general nonlinearities (§11.3): its hypothesis `g = G′` asks for a `C¹`
+  functional `G` on the normed space `H¹₀(Ω)`, which this file has only as the predicate `MemH10`;
+- the Brezis–Gallouët existence theorem (§11.5): its solutions lie in `H²(Ω) ∩ H¹₀(Ω)` of a
+  bounded `C²` domain;
+- the `L²` theory with a potential (§12.2): `IsNLSSolution` is the power equation alone, with only
+  the Strichartz space of `L^{α+2}`, while the solutions with `V` and `W` are unique in the
+  Strichartz spaces of those terms; and `IsDomainSolution` asks for values in `H¹`;
+- blow-up with a potential (§12.3): its hypotheses put the distributional derivatives `x · ∇V`
+  and `x · ∇W` in sums of Lebesgue spaces;
+- the harmonic-potential and magnetic theorems (§12.5–§12.6): their solutions take values in the
+  form domains of `Δ − U` and `(∇ + ia)²`.
 -/
 
 @[expose] public section
@@ -383,6 +395,39 @@ def logEnergy (f : Lp ℂ 2 (volume : Measure E)) : ℝ :=
   (kineticEnergy f).toReal / 2 -
     (∫ x, ‖(f : E → ℂ) x‖ ^ 2 * Real.log (‖(f : E → ℂ) x‖ ^ 2)) / 2
 
+/-- **Local weak solutions in a domain** (§11.3, Theorem 3.3.5 of Cazenave for the power). In an
+open `Ω`, for `(d - 2)α < 4`, every `u₀ ∈ H¹₀(Ω)` has a weak solution on some `[0, T)`, `T > 0`,
+that conserves mass and does not increase the energy. -/
+theorem exists_isDomainSolution_of_memH10 {Ω : Set E} (hΩ : IsOpen Ω) {μ α : ℝ} (hα : 0 < α)
+    (hαd : ((finrank ℝ E : ℝ) - 2) * α < 4) {u₀ : Lp ℂ 2 (volume : Measure E)}
+    (hu₀ : MemH10 Ω u₀) :
+    ∃ T > 0, ∃ u : ℝ → Lp ℂ 2 (volume : Measure E), u 0 = u₀ ∧
+      IsDomainSolution Ω (fun w x ↦ -powerNonlinearity μ α (w x)) T u ∧
+      ∀ t ∈ Ico 0 T, mass (u t) = mass u₀ ∧ energy μ α (u t) ≤ energy μ α u₀ := by
+  sorry
+
+/-- **Uniqueness in dimension one** (§11.4). In dimension one, for every `α > 0`, two weak
+solutions of `i ∂ₜu + Δu = μ |u|^α u` in an open `Ω` on `[0, T)` with the same initial value
+coincide. -/
+theorem eqOn_of_isDomainSolution_of_finrank_eq_one (hE : finrank ℝ E = 1) {Ω : Set E}
+    (hΩ : IsOpen Ω) {μ α T : ℝ} (hα : 0 < α) {u v : ℝ → Lp ℂ 2 (volume : Measure E)}
+    (hu : IsDomainSolution Ω (fun w x ↦ -powerNonlinearity μ α (w x)) T u)
+    (hv : IsDomainSolution Ω (fun w x ↦ -powerNonlinearity μ α (w x)) T v) (h0 : u 0 = v 0) :
+    EqOn u v (Ico 0 T) := by
+  sorry
+
+/-- **Global solutions in dimension one** (§11.4). In dimension one, for `α > 0` with `μ ≥ 0` or
+`α < 4`, every `u₀ ∈ H¹₀(Ω)` gives a global weak solution in the open set `Ω` that is bounded in
+`H¹` and conserves mass and energy. -/
+theorem exists_global_isDomainSolution_of_finrank_eq_one (hE : finrank ℝ E = 1) {Ω : Set E}
+    (hΩ : IsOpen Ω) {μ α : ℝ} (hα : 0 < α) (hμα : 0 ≤ μ ∨ α < 4)
+    {u₀ : Lp ℂ 2 (volume : Measure E)} (hu₀ : MemH10 Ω u₀) :
+    ∃ u : ℝ → Lp ℂ 2 (volume : Measure E), u 0 = u₀ ∧
+      (∀ T, IsDomainSolution Ω (fun w x ↦ -powerNonlinearity μ α (w x)) T u) ∧
+      ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ t, 0 ≤ t → kineticEnergy (u t) ≤ C ∧
+        mass (u t) = mass u₀ ∧ energy μ α (u t) = energy μ α u₀ := by
+  sorry
+
 /-- **Uniqueness in a plane domain** (§11.4, Vladimirov's theorem). In dimension two, for
 `0 < α ≤ 2`, two weak solutions of `i ∂ₜu + Δu = μ |u|^α u` in an open `Ω` on `[0, T)` with the same
 initial value coincide. -/
@@ -438,6 +483,27 @@ theorem exists_maximal_isDomainSolution_univ_of_potential [Nontrivial E] {V W : 
       ∀ (T : ℝ) (v : ℝ → Lp ℂ 2 (volume : Measure E)),
         IsDomainSolution univ (potentialNonlinearity V W μ α) T v → v 0 = u₀ →
         ENNReal.ofReal T ≤ Tmax ∧ EqOn u v (Ico 0 T) := by
+  sorry
+
+/-- **Global existence with a potential and a Hartree term** (§12.3). Under the hypotheses of
+`exists_maximal_isDomainSolution_univ_of_potential`, if `μ ≥ 0` or `dα < 4`, and the positive part
+`W⁺` lies in `L^σ + L^∞` with `σ ≥ 1`, `σ ≥ d/2` (`σ > 1` if `d = 2`), every `u₀ ∈ H¹` has a
+global solution that is bounded in `H¹` and conserves mass and energy. -/
+theorem exists_global_isDomainSolution_univ_of_potential [Nontrivial E] {V W : E → ℝ}
+    {p q σ μ α : ℝ} (hp : 1 ≤ p) (hpd : (finrank ℝ E : ℝ) / 2 < p)
+    (hV : ∃ V₁ V₂ : E → ℝ, V = V₁ + V₂ ∧ MemLp V₁ (ENNReal.ofReal p) ∧ MemLp V₂ ⊤)
+    (hq : 1 ≤ q) (hqd : (finrank ℝ E : ℝ) / 4 < q)
+    (hW : ∃ W₁ W₂ : E → ℝ, W = W₁ + W₂ ∧ MemLp W₁ (ENNReal.ofReal q) ∧ MemLp W₂ ⊤)
+    (hWeven : ∀ x, W (-x) = W x) (hα : 0 < α) (hαd : ((finrank ℝ E : ℝ) - 2) * α < 4)
+    (hμα : 0 ≤ μ ∨ finrank ℝ E * α < 4) (hσ : 1 ≤ σ) (hσd : (finrank ℝ E : ℝ) / 2 ≤ σ)
+    (hσ₂ : finrank ℝ E = 2 → 1 < σ)
+    (hWpos : ∃ W₁ W₂ : E → ℝ, (fun x ↦ max (W x) 0) = W₁ + W₂ ∧
+      MemLp W₁ (ENNReal.ofReal σ) ∧ MemLp W₂ ⊤)
+    {u₀ : Lp ℂ 2 (volume : Measure E)} (hu₀ : kineticEnergy u₀ ≠ ⊤) :
+    ∃ u : ℝ → Lp ℂ 2 (volume : Measure E), u 0 = u₀ ∧
+      (∀ T, IsDomainSolution univ (potentialNonlinearity V W μ α) T u) ∧
+      ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ t, 0 ≤ t → kineticEnergy (u t) ≤ C ∧ mass (u t) = mass u₀ ∧
+        potentialNLSEnergy V W μ α (u t) = potentialNLSEnergy V W μ α u₀ := by
   sorry
 
 /-- **The logarithmic Schrödinger equation** (§13.2, the Cazenave–Haraux theorem, here with

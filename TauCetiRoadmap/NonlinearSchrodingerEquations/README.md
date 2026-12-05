@@ -35,11 +35,12 @@ The headline theorems are these.
 - **Potentials and nonlocal terms.** For `i∂ₜu + Δu + Vu + f(x, u) + (W ⋆ |u|²)u = 0` with
   `V ∈ Lᵖ + L^∞`, `p ≥ 1`, `p > d/2`, an even `W ∈ L^q + L^∞`, `q ≥ 1`, `q > d/4`, and an
   `H¹`-subcritical `f`, the equation is well-posed in `H¹` with conservation of mass and energy;
-  solutions are global under mass-subcritical bounds on `F` and `W⁺`, and negative energy forces
-  blow-up under sign conditions on `V + ½x · ∇V` and `W + ½x · ∇W`. The well-posedness and
-  global existence theory holds with `Δ` replaced by `Δ − U` for a harmonic potential `U`, or in
-  `ℝ³` by the magnetic Laplacian `(∇ + ia)²` of a constant field; Mehler's formula gives their
-  local dispersive estimates.
+  solutions are global under mass-subcritical bounds on `F` and `W⁺`. If `f = f(u)` satisfies
+  `2(d + 2)F(s) ≤ dsf(s)`, and `x · ∇V` and `x · ∇W` lie in the classes of `V` and `W` with
+  `V + ½x · ∇V ≤ 0` and `W + ½x · ∇W ≤ 0`, then every `u₀ ∈ H¹` with `|x|u₀ ∈ L²` and negative
+  energy blows up in finite time. The well-posedness and global existence theory holds with `Δ`
+  replaced by `Δ − U` for a harmonic potential `U`, or in `ℝ³` by the magnetic Laplacian
+  `(∇ + ia)²` of a constant field; Mehler's formula gives their local dispersive estimates.
 - **The logarithmic equation and large powers.** `i∂ₜu + Δu + Vu + u log|u|² = 0` is globally
   well-posed on every open set in `H¹₀ ∩ {|u|² log|u|² ∈ L¹}`. For `μ = 1` and every `α > 0`,
   every `u₀ ∈ H¹₀ ∩ L^{α+2}` has a global weak solution that conserves the mass and does not
@@ -1133,8 +1134,9 @@ Prove:
   difference quotients `(u(t + h) − u(t))/h`.
 - **Local weak solutions** (Theorem 3.3.5, p. 66): for every `M` there is `T(M) > 0` such that
   every `u₀ ∈ H¹₀(Ω)` with `‖u₀‖_{H¹} ≤ M` has a weak solution on `(−T(M), T(M))` with
-  `‖u‖_{L^∞H¹} ≤ 2M`, `‖u(t)‖₂ = ‖u₀‖₂` and `E(u(t)) ≤ E(u₀)`. Route (pp. 67–71): solve with
-  `g_m = J_m g(J_m ·)` by Segal's theorem; bound the solutions in
+  `‖u‖_{L^∞H¹} ≤ 2M`, `‖u(t)‖₂ = ‖u₀‖₂` and `E(u(t)) ≤ E(u₀)` (for the power nonlinearity,
+  `exists_isDomainSolution_of_memH10`). Route (pp. 67–71): solve with `g_m = J_m g(J_m ·)` by
+  Segal's theorem; bound the solutions in
   `L^∞(H¹₀) ∩ W^{1,∞}(H⁻¹)` by mass and energy uniformly in `m` (Lemmas 3.3.6–3.3.7, p. 67); pass
   to the limit by weak compactness and the convergence in `C([−T, T], L²)` of Cazenave's
   Proposition 1.3.14 (p. 12), the limit conserving mass by Lemma 3.3.8 (p. 70).
@@ -1166,16 +1168,20 @@ Prove:
 Prove:
 - **Dimension one** (Cazenave, Theorem 3.5.1 and Corollaries 3.5.2–3.5.3, pp. 77–78): for every
   open `Ω ⊆ E` with `d = 1` and `f` as in §11.2, `H¹₀(Ω) ⊆ L^∞` makes `g` Lipschitz on
-  `H¹₀`-bounded sets of `L²`, so Corollary 3.3.11 gives local well-posedness in `H¹₀(Ω)` with
-  conservation of mass and energy. If `F(x, s) ≤ C(1 + s^ν)s²` with `ν < 4`, all solutions are
-  global and bounded in `H¹`; for `ν = 4` this holds when `‖u₀‖₂` is small; small data in `H¹`
-  are always global.
+  `H¹₀`-bounded sets of `L²`, so weak solutions are unique (for the power nonlinearity with any
+  `α > 0`, `eqOn_of_isDomainSolution_of_finrank_eq_one`) and Corollary 3.3.11 gives local
+  well-posedness in `H¹₀(Ω)` with conservation of mass and energy. If `F(x, s) ≤ C(1 + s^ν)s²` with
+  `ν < 4`, all solutions are global and bounded in `H¹`; for `ν = 4` this holds when `‖u₀‖₂` is
+  small; small data in `H¹` are always global. For the power nonlinearity all solutions are global
+  when `μ ≥ 0` or `α < 4` (Remark 3.5.4, p. 78;
+  `exists_global_isDomainSolution_of_finrank_eq_one`).
 - **Dimension two** (Theorem 3.6.1, pp. 78–79, which Cazenave attributes to Vladimirov, citing also
   Ogawa and Ogawa–Ozawa): for every open `Ω ⊆ E` with `d = 2` and `f` with `L(K) ≤ C(1 + K^α)`,
-  `α ≤ 2`, weak solutions are unique, so the problem is locally well-posed in `H¹₀(Ω)` with
-  conservation of mass and energy (`eqOn_of_isDomainSolution_of_finrank_eq_two`). Solutions with
-  small `‖u₀‖₂` are global, and all are global when `F(x, s) ≤ C(1 + s^ν)s²` with `ν < 2` (Corollary
-  3.6.2, p. 80); for the power nonlinearity, when `μ ≥ 0` or `α < 2` (Remark 3.6.4, p. 80;
+  `α ≤ 2`, weak solutions are unique (for the power nonlinearity with `0 < α ≤ 2`,
+  `eqOn_of_isDomainSolution_of_finrank_eq_two`), so the problem is locally well-posed in `H¹₀(Ω)`
+  with conservation of mass and energy. Solutions with small `‖u₀‖₂` are global, and all are global
+  when `F(x, s) ≤ C(1 + s^ν)s²` with `ν < 2` (Corollary 3.6.2, p. 80); for the power nonlinearity,
+  when `μ ≥ 0` or `α < 2` (Remark 3.6.4, p. 80;
   `exists_global_isDomainSolution_of_finrank_eq_two`).
 
 The uniqueness proof estimates `w = v − u` by `½ d/dt‖w‖₂² ≤ C∫(1 + h²)|w|²` with `h = |u| + |v|` in
@@ -1317,7 +1323,8 @@ Prove:
 Prove:
 - **Global existence** (Cazenave, Theorem 6.1.1 and Corollary 6.1.2, pp. 163–164): if
   `F(x, s) ≤ As²(1 + s^ν)` with `0 ≤ ν < 4/d` and `W⁺ ∈ L^σ + L^∞` with `σ ≥ 1`, `σ ≥ d/2`
-  (`σ > 1` if `d = 2`), every `H¹` solution of §12.2 is global and bounded in `H¹`.
+  (`σ > 1` if `d = 2`), every `H¹` solution of §12.2 is global and bounded in `H¹` (for a power
+  `f`, `exists_global_isDomainSolution_univ_of_potential`).
 - **The virial identity** (Proposition 6.5.1, p. 179): if moreover `x · ∇V ∈ L^σ + L^∞` with
   `σ ≥ 1`, `σ > d/2`, `f` does not depend on `x`, and `x · ∇W ∈ L^δ + L^∞` with `δ ≥ 1`,
   `δ > d/4`, then for `|x|u₀ ∈ L²` the variance `v(t) = ∫|x|²|u|²` is `C²` with
@@ -1332,7 +1339,7 @@ Prove:
 
 - `V = W = 0`, `f = −μ|u|^α u`: `∫(8(d + 2)F − 4d Re(fū)) = 4μ(dα − 4)/(α + 2) · ‖u‖_{α+2}^{α+2}`,
   the identity of §9.1, and `2(d + 2)F ≤ dsf` is `μ(dα − 4) ≤ 0`; with `E(u₀) < 0` it is `μ = −1`,
-`dα ≥ 4`, Glassey's case of §9.2.
+  `dα ≥ 4`, Glassey's case of §9.2.
 - `V = c|x|^{−a}` with `0 < a < 2`: `V + ½x · ∇V = c(1 − a/2)|x|^{−a} ≤ 0` exactly when `c ≤ 0`.
   In this sign convention `E` contains `−½∫V|u|²`, so `c ≤ 0` is a repulsive potential.
 - The Hartree term with `W = c|x|^{−2}` gives `W + ½x · ∇W = 0`: the inverse-square interaction
@@ -1349,8 +1356,9 @@ Let `A ≤ 0` be self-adjoint on `L²(Ω)`, `X_A` its form domain normed by `‖
   the Strichartz estimates on every bounded interval, at admissible pairs with `q > 2`, with
   constants depending on `K` and `1 + T/t₀`.
 - **The abstract theorem** (Theorems 3.7.1 and 4.12.1, pp. 80–81 and 143–144): if `X_A ⊆ Lᵖ(Ω)` for
-  `2 ≤ p < 2*`, the resolvents `(I − λA)⁻¹`, `λ > 0`, are uniformly bounded on `Lᵖ` for
-  `2d/(d + 2) ≤ p ≤ 2d/(d − 2)`, `T` has the local dispersive estimate above, and `g = g₁ + … + g_k`
+  `2 ≤ p < 2*`, the resolvents satisfy `‖(I − λA)⁻¹f‖_p ≤ C‖f‖_p` for `f ∈ L² ∩ Lᵖ`, with `C`
+  independent of `λ > 0`, for `(2*)′ ≤ p ≤ 2*` (`2d/(d + 2) ≤ p ≤ 2d/(d − 2)` when `d ≥ 3`,
+  `1 ≤ p ≤ ∞` when `d ≤ 2`), `T` has the local dispersive estimate above, and `g = g₁ + … + g_k`
   satisfies (3.7.3)–(3.7.6), the hypotheses of §11.3 with `H¹₀` replaced by `X_A`, then the equation
   `i∂ₜu + Au + g(u) = 0` is locally well-posed in `X_A` and conserves the mass and
   `E(u) = ½(‖u‖²_{X_A} − ‖u‖₂²) − G(u)`. If for every `M > 0` there are `K(M)` and `ε(M) > 0` with
@@ -1383,8 +1391,8 @@ Let `U(x) = ¼ Σ_j ω_j² ⟪x, e_j⟫²` for an orthonormal basis `(e_j)` of `
 `A_U = Δ − U` with `D(A_U) = {u ∈ H¹ : U|u|² ∈ L¹, Δu − Uu ∈ L²}`. Prove (Cazenave, §9.2,
 pp. 287–291):
 - `A_U` is self-adjoint and `≤ 0` with form domain `X = {u ∈ H¹ : U|u|² ∈ L¹}`
-  (Lemmas 9.2.1–9.2.2, pp. 288–289), and `(I − λA_U)⁻¹` is a contraction of `Lᵖ`
-  (Lemma 9.2.3, p. 289);
+  (Lemmas 9.2.1–9.2.2, pp. 288–289), and `‖(I − λA_U)⁻¹f‖_p ≤ ‖f‖_p` for `f ∈ L² ∩ Lᵖ`, `λ > 0`
+  and `1 ≤ p < ∞` (Lemma 9.2.3, p. 289), hence also for `p = ∞`, letting `p → ∞`;
 - **Mehler's formula**: in one dimension, for `0 < |t| < π/ω`, `e^{it(∂² − ω²x²/4)}` has the kernel
   `(ω/(4πi sin(ωt)))^{1/2} exp(iω((x² + y²) cos(ωt) − 2xy)/(4 sin(ωt)))`, and `e^{itA_U}` is the
   tensor product of these over the coordinates `⟪x, e_j⟫` (Remark 9.2.5, p. 289). Route: for
@@ -1403,10 +1411,12 @@ solutions for small data in `X` (Remark 9.2.7) and for every datum when `W⁺ �
 solutions when `α < 4/d` and `W ∈ L^q + L^∞`, `q > d/2` (Theorem 9.2.9, pp. 290–291).
 
 Cazenave states Lemma 9.2.4 for every `U ∈ C^∞` with `U ≥ 0` and `∂^βU ∈ L^∞` for `|β| ≥ 2`, and
-cites "Oh, proposition 2.2" for it. Oh's paper (*Comm. Partial Differential Equations* 13 (1988))
-has no such proposition and no dispersive estimate: its Definition 2.1 (p. 1501) defines the class
-`(V)_a`, Remark 2.2 comments on it, and its Cauchy problem is referred to another paper of Oh (p.
-1518). This roadmap therefore proves the estimate for the harmonic potentials above only.
+cites "Oh [277], proposition 2.2" for it. The book's reference [277] is Oh's paper in *Comm.
+Partial Differential Equations* 13 (1988), which has no such proposition and no dispersive
+estimate: its Definition 2.1 (p. 1501) defines the class `(V)_a`, Remark 2.2 comments on it, and
+its Cauchy problem is referred to another paper of Oh (p. 1518), which the book does not list.
+This roadmap proves the estimate only for the harmonic potentials above, where Mehler's formula
+gives it.
 
 **Checks.**
 
@@ -1519,8 +1529,8 @@ energy and depends continuously on `u₀` in `W`, uniformly on bounded time inte
 Route (pp. 294–298):
 - **Uniqueness** by Lemma 9.3.5 (p. 294): `|Im((v log|v|² − u log|u|²)(v̄ − ū))| ≤ 4|v − u|²`
   (Cazenave and Haraux's Lemme 1.1.1, p. 24, states it for `z Log|z|` with the constant `1`, that is
-`2` here; the identity in the book's proof is off by the factor `−2`, and `4` remains a valid
-constant).
+  `2` here; the identity in the book's proof is off by the factor `−2`, and `4` remains a valid
+  constant).
   The real `V` drops out of `d/dt‖v − u‖₂²`, so `d/dt‖v − u‖₂² ≤ 8‖v − u‖₂²` along two solutions
   (p. 298), and Grönwall's inequality applies, although `z ↦ z log|z|²` is not Lipschitz at `0`.
 - **Existence** by compactness: truncate `V` at height `m`, replace `a` by its linearization on
