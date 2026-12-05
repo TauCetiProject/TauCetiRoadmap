@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"AlgebraicModularFormsAndSerreWeights","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"geometric section and cusp spaces, coefficient maps, small-level descent, analytic comparison and logarithmic Kodaira–Spencer","state":"untouched"},{"id":"Layer 2","remaining":"q-expansion principle, base change, integral Hecke operators, integral cusp lattice, diamonds, Fricke maps and boundary eigensystems","state":"partial"},{"id":"Layer 3","remaining":"Hasse invariant, theta and filtration, U and V, supersingular theory, theta cycles and weight reduction","state":"untouched"},{"id":"Layer 4","remaining":"data from actual local representations, finite-flat comparisons §§4.6–4.9, Fontaine–Laffaille, elliptic and dihedral applications","state":"partial"},{"id":"Layer 5","remaining":"the nonfaithful counterexample §5.13 and the modular-form applications §§5.14–5.15","state":"partial"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"1a1c4b5eaff48fffe6b44b4a29bb4af4fdad7f1efd1a23b8849ad7b368c9b61d","roadmap":"AlgebraicModularFormsAndSerreWeights","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+# Status: AlgebraicModularFormsAndSerreWeights
+
+This file documents the status of the AlgebraicModularFormsAndSerreWeights roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Two of the four main theorems now hold: the abstract Deligne–Serre lifting lemma, and bounded denominators for forms on groups containing Γ(N). The local Serre weight exists only as an arithmetic table on classified data. Nothing has landed for the geometric layers (geometric forms, Hasse and theta operators) or for the Galois-attachment and modularity layers.
+
+### Named results
+
+- **Deligne–Serre eigenvalue lifting**: a residual common eigenvector of commuting endomorphisms of a finite free module over a discrete valuation ring yields a common eigenvector over a valuation ring dominating it in a finite extension of the fraction field, which may be inseparable, with eigenvalues reducing to the residual ones ([`exists_valuationSubring_forall_baseChange_apply_eq_smul`](https://taucetiproject.org/docs/TauCeti/RingTheory/DiscreteValuationRing/EigenvalueLifting.html#TauCeti.exists_valuationSubring_forall_baseChange_apply_eq_smul)).
+- **Bounded denominators**: for a modular form on a group containing Γ(N) with rational width-`N` coefficients, one positive integer clears every denominator, including denominators at primes dividing the level ([`ModularForm.exists_nsmul_qExpansion_coeff_eq_intCast_of_Gamma_le`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Integral/BoundedDenominators.html#ModularForm.exists_nsmul_qExpansion_coeff_eq_intCast_of_Gamma_le)).
+- **Occurrence of characters on faithful modules**: every character of a commutative Artinian algebra has a nonzero eigenvector in every faithful module, with no semisimplicity assumption ([`AlgHom.exists_ne_zero_forall_smul_eq_smul`](https://taucetiproject.org/docs/TauCeti/RingTheory/Artinian/Socle.html#AlgHom.exists_ne_zero_forall_smul_eq_smul)).
+- **Twist normalisation of the Serre weight**: for odd `p`, some cyclotomic twist of any normalised datum has Serre weight between 2 and `p + 1` ([`exists_weight_twist_iterate_mem_Icc`](https://taucetiproject.org/docs/TauCeti/NumberTheory/SerreWeight.html#TauCeti.SerreWeightData.exists_weight_twist_iterate_mem_Icc)).
+- **Edixhoven's weight against Serre's**: the two tables agree except on unramified data and dyadic très ramifiée data, where Edixhoven's weight is 1 and 3 respectively ([`edixhovenWeight_eq_weight`](https://taucetiproject.org/docs/TauCeti/NumberTheory/SerreWeight.html#TauCeti.SerreWeightData.edixhovenWeight_eq_weight)).
+
+### Notable definitions and infrastructure
+
+- **Serre's inertial data**: [`SerreWeightData`](https://taucetiproject.org/docs/TauCeti/NumberTheory/SerreWeight.html#TauCeti.SerreWeightData) records tame data of niveau one or two, or ordered wild exponents with a très ramifiée flag. On these data the weight, the determinant exponent and renormalised twists are defined. This is the interface that a future classification of actual local representations has to feed.
+- **Lifting a residual character**: [`AlgHom.exists_valuationSubring_lift`](https://taucetiproject.org/docs/TauCeti/RingTheory/DiscreteValuationRing/ResidualCharacter.html#AlgHom.exists_valuationSubring_lift) lifts a character of an integral algebra with residue-field values to a dominating discrete valuation ring, using going down. This step can be reused wherever a Hecke algebra's residual eigensystem needs a characteristic-zero lift.
+- **Level-raising on q-expansions**: [`ModularForm.exists_qExpansion_one_eq_qExpansion_of_Gamma_le`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Degeneracy.html#ModularForm.exists_qExpansion_one_eq_qExpansion_of_Gamma_le) identifies the width-`N` expansion of a form on a group containing Γ(N) with the ordinary expansion of `f(Nτ)` on Γ₁(N²). This reduces statements about forms on groups containing Γ(N) to Γ₁.
+
+### Roadmap coverage
+
+Layer 5 is done through §5.12. The invariant-line character, the horizontal prime, the dominating valuation ring, the socle and occurrence results, generic faithfulness, integral representatives, the lifting lemma, and the two sharpness examples (§§5.11–5.12) have all landed. The nonfaithful counterexample (§5.13) and the modular-form applications (§§5.14–5.15) have not. Layer 4 is partial. The arithmetic recipe on classified data covers the tame and wild tables, the determinant congruence, twist normalisation, the dyadic values 2 and 4, and the Edixhoven comparison. Extracting these data from an actual local representation, the global parity statement, and every finite-flat and applied section (§§4.6–4.9, 4.12–4.14) remain. Layer 2 is partial: only the bounded-denominator statement of §2.9 has landed, without the integral form lattice the README describes. Layers 1, 3, 6 and 7 are untouched.
+
+## The frontier
+
+- **The nonfaithful counterexample (§5.13)**: the action of `k × k` through the first projection, showing that the second character does not occur. This is small and self-contained, and it closes the abstract part of Layer 5.
+- **Serre weight of an actual local representation (§§4.1, 4.3, 4.5)**: obtaining the tame exponents and the peu/très test from a continuous `ρ_p` through its Kummer class, and proving invariance. This needs ArithmeticGaloisRepresentations §§2.1–2.3 and FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.5.
+- **Finite-flat comparisons (§§4.6–4.9)**: Raynaud's maximal-model criterion, the peu ramifiée equivalence including `p = 2`, dyadic niveau-two descent and the weight-two criterion. These are blocked on the same finite-flat supplier.
+- **Controlled eigenform lifting (§§5.14–5.15)**: applying the landed lemma to integral cusp lattices. This needs Layer 2's integral cusp lattice and its reduction image (§2.8) and the integral Hecke operators (§2.5).
+- **Geometric modular forms (Layer 1)**: the section spaces `H⁰(X, ω^k ⊗ K)`, cusp spaces and the analytic comparison. These wait on the compactified modular curves and Hodge line from ModularCurvesPartII. Every geometric layer, and the Galois attachments of Layers 6–7, sit behind this one.
