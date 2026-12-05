@@ -1,0 +1,12 @@
+# Progress log: CompletedCohomologyAndLocalGlobalCompatibility
+
+An append-only record of what landed on the CompletedCohomologyAndLocalGlobalCompatibility roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"1f1e39392bed50069c78f3a4f6e3d2add011a527","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#3380"],"roadmap":"CompletedCohomologyAndLocalGlobalCompatibility","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+## CompletedCohomologyAndLocalGlobalCompatibility: 2026-11-24 to 2026-12-04 (`1f1e393` to `cf3aa02`)
+
+The first work on this roadmap is the commutative-algebra core of the integral-isomorphism criterion in §0.1, Emerton's Lemma 3.1.6 in the roadmap's corrected form (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/3380). For an element r regular on both modules and a map f that becomes bijective once r is inverted, [f is bijective exactly when its reduction modulo r is injective](https://taucetiproject.org/docs/TauCeti/Algebra/Module/Torsion/IsomorphismCriterion.html#TauCeti.bijective_iff_injective_quotSMulTop_map). The new [socle form](https://taucetiproject.org/docs/TauCeti/Algebra/Module/Torsion/IsomorphismCriterion.html#TauCeti.surjective_iff_disjoint_torsionBySet_ker_quotSMulTop_map) only needs injectivity of that reduction on the I-torsion, with I standing in for the maximal ideal m. Its key input is that [the I-torsion of an I-power-torsion module is essential](https://taucetiproject.org/docs/TauCeti/Algebra/Module/Torsion/Essential.html#TauCeti.isEssential_torsionBySet_of_primaryComponent_eq_top): every nonzero submodule contains a nonzero element killed by I. This is the step "C[m] = 0 forces C = 0" in the roadmap's proof sketch. Supporting lemmas connect regularity on the cokernel with injectivity modulo r, and pass from the localised map back to the original one: [injectivity descends](https://taucetiproject.org/docs/TauCeti/Algebra/Module/LocalizedModule/Map.html#IsLocalizedModule.injective_of_map_injective) when the denominators are regular, and a surjective localisation leaves a torsion cokernel.
+
+All of this is about plain modules over a commutative ring. The ϖ-adically admissible category and its A[G]-linear maps are not yet built, so the §0.1 milestone has not yet been stated in the roadmap's own terms. Nothing has landed for the rest of the roadmap.
