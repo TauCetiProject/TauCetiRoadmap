@@ -24,10 +24,14 @@ and Tau Ceti, so that contributors and
 reviewers converge on names and signatures; discharging all of them finishes neither a layer nor
 the roadmap. `sorry` is allowed in this human-owned roadmap library: these are goals, not proofs.
 
-The root datum is a Mathlib `RootPairing` over `ℚ` with a base `b`, which is reduced, irreducible,
-crystallographic and a root system. Weights are the points `λ` of the weight space `M` at which
-every simple coroot takes an integer value, so the weight lattice is `X = P`, as the Conventions
-of the README require. The data of Layer 0 have real bodies:
+The README works with an arbitrary root datum of finite type (QuantumEnvelopingAlgebras 0.1's
+`CartanDatum` on full lattices `(X, Y)`), which is not available at the pins. Layer 0 decomposes
+over the simple factors and ignores the central directions (README 0.1–0.3), so this file models
+one simple factor: a Mathlib `RootPairing` over `ℚ` with a base `b`, which is reduced,
+irreducible, crystallographic and a root system, together with a weight lattice `X`, a
+`Submodule ℤ M` containing the roots on which every simple coroot is integral, so
+`ℤΦ ⊆ X ⊆ P`. `X = P` is the simply connected datum and `X = ℤΦ` the adjoint one (for rank one,
+`SL₂` and `PGL₂`). `IsIntegralWeight` describes `P`. The data of Layer 0 have real bodies:
 
 * the highest short root `θ_s`, the half square lengths `d_β = (β, β)/2` normalized by `d = 1` on
   short roots, the lacing number `m = d_θ`, the Coxeter number `h` and (from Tau Ceti) the dual
@@ -37,7 +41,8 @@ of the README require. The data of Layer 0 have real bodies:
   lattice `M_ℓ` of `W_ℓ = W ⋉ M_ℓ` (README 0.2);
 * the quantum Weyl dimension `d_λ(v) ∈ ℤ[v, v⁻¹]` (README 0.4) and its value `d_λ(q)`, by
   evaluation at `v = q`;
-* the normalized form `(−,−)`, its denominator `L` and the scalars `q^((x, y)) = s^(L(x, y))`;
+* the alcove `C_ℓ ∩ X` of the weight lattice `X`;
+* the normalized form `(−,−)`, its denominator `L` on `X` and the scalars `q^((x, y)) = s^(L(x, y))`;
 * the Kac–Walton number `Σ_(w ∈ W_ℓ) ε(w) dim Δ(λ)_(w·ν − μ)` (README 9.5), with weight
   multiplicities from Tau Ceti's `RootPairing.kostantMultiplicity`.
 
@@ -46,10 +51,11 @@ Sawin's bound, the integer-level description, and the fundamental-domain propert
 action of `W_ℓ`); the divisibility behind `d_λ`, its character formula, and its alternation and
 zeros under Sawin's bound (0.4); the general semisimplification theorem (9.1) for an
 abstract category satisfying the README's named hypotheses; the rank-one alcove, dimensions and
-fusion rules (10.1); and the alcove description, fusion hypotheses, twists and Kac–Walton formula
-(2.3, 9.3–9.5) in the existential form described next.
+fusion rules for `SL₂` and the `PGL₂` alcove (10.1); and the alcove description, fusion
+hypotheses, twists and Kac–Walton formula (2.3, 9.3–9.5) for every weight lattice `X`, in the
+existential form described next.
 
-`Rep_q(g)`, `Tilt_q(g)` and `C(g, q, s)` are constructions, not signatures, and none of them can be
+`Rep_q(G)`, `Tilt_q(G)` and `C(G, q, s)` are constructions, not signatures, and none of them can be
 built at the pins: they need the integral form `U_A` and its specializations `U_k = k ⊗_A U_A`,
 which QuantumEnvelopingAlgebras' `Suggested.lean` reports as not statable there. So:
 
@@ -58,16 +64,16 @@ which QuantumEnvelopingAlgebras' `Suggested.lean` reports as not statable there.
 * the headline of 9.3–9.5 together with the twist of 2.3 is stated as the existence of a braided
   spherical fusion category over `k` whose simple classes are indexed by `C_ℓ`, with quantum
   dimensions `d_λ(q)`, twists `q^((λ, λ+2ρ))` and Kac–Walton fusion rules. The README's
-  `C(g, q, s)` is the intended witness; the README's statement is about that witness, and this
+  `C(G, q, s)` is the intended witness; the README's statement is about that witness, and this
   form is what survives without the construction.
 
-Not stated here, because they are statements about `Rep_q(g)` or `Tilt_q(g)` at a root of unity:
+Not stated here, because they are statements about `Rep_q(G)` or `Tilt_q(G)` at a root of unity:
 the category of type-1 modules and its structure (Layer 1), the braiding, ribbon structure and the
 twist on all Weyl modules (Layer 2), the double-braiding scalars (3.4), Weyl filtrations of tensor
 products (Layers 4 and 6), canonical bases (Layer 5, which needs `U_A`), linkage (Layer 7), the
 tilting classification and tensor closure (Layer 8), the definition 9.2 itself, the sign
-comparison (1.6), and the comparison of `Tilt_q(sl₂)` with Temperley–Lieb at every `q ∈ kˣ`
-(10.2).
+comparison (1.6), the change of root datum (1.7), the comparison of `Tilt_q(SL₂)` with
+Temperley–Lieb at every `q ∈ kˣ` (10.2), and its consequences for `PGL₂` and `GL₂` (10.3).
 -/
 
 noncomputable section
@@ -155,6 +161,10 @@ def affineTranslations (ℓ : ℕ) : Submodule ℤ M :=
   open Classical in
   Submodule.span ℤ (Set.range fun β : ι =>
     ((ℓ : ℚ) / (if lacingNumber b ∣ (ℓ : ℤ) then (halfRootLength b β : ℚ) else 1)) • P.root β)
+
+/-- **The alcove of a weight lattice** `X`: `C_ℓ ∩ X`, the README's `C_ℓ` for the root datum with
+weight lattice `X` (README 0.3). -/
+def alcoveIn (X : Submodule ℤ M) (ℓ : ℕ) : Set M := {x | x ∈ X ∧ x ∈ alcove b ℓ}
 
 /-- **`C_ℓ` is finite** (README 0.3). -/
 theorem alcove_finite (ℓ : ℕ) : (alcove b ℓ).Finite := sorry
@@ -245,14 +255,14 @@ theorem qWeylDim_eq_zero_iff {k : Type*} [Field k] (q : kˣ) (hq : SawinBound b 
 def normalizedForm (x y : M) : ℚ :=
   2 * P.RootForm x y / P.RootForm (P.root (highestShortRoot b)) (P.root (highestShortRoot b))
 
-/-- `L`, the least positive integer with `L·(X, X) ⊆ ℤ` (README, Conventions). -/
-def formDenominator : ℕ :=
-  sInf {L : ℕ | 0 < L ∧ ∀ x y : M, IsIntegralWeight b x → IsIntegralWeight b y →
-    ∃ n : ℤ, (L : ℚ) * normalizedForm b x y = n}
+/-- `L`, the least positive integer with `L·(X, X) ⊆ ℤ` for the weight lattice `X` (README,
+Conventions). For `X = P` this is the table of the Conventions; for `PGL₂` (`X = ℤα`) it is `1`. -/
+def formDenominator (X : Submodule ℤ M) : ℕ :=
+  sInf {L : ℕ | 0 < L ∧ ∀ x ∈ X, ∀ y ∈ X, ∃ n : ℤ, (L : ℚ) * normalizedForm b x y = n}
 
-/-- `q^((x, y)) := s^(L(x, y))` for integral `x, y`, where `s^L = q` (README, Conventions). -/
-def qForm {k : Type*} [Field k] (s : kˣ) (x y : M) : kˣ :=
-  s ^ ⌊(formDenominator b : ℚ) * normalizedForm b x y⌋
+/-- `q^((x, y)) := s^(L(x, y))` for `x, y ∈ X`, where `s^L = q` (README, Conventions). -/
+def qForm (X : Submodule ℤ M) {k : Type*} [Field k] (s : kˣ) (x y : M) : kˣ :=
+  s ^ ⌊(formDenominator b X : ℚ) * normalizedForm b x y⌋
 
 /-- **The Kac–Walton number** `Σ_(w ∈ W_ℓ) ε(w) dim Δ(λ)_(w·ν − μ)` (README 9.5), with
 `W_ℓ = W ⋉ M_ℓ` acting by `(w, γ)·ν = w·ν + γ`, `ε(w, γ) = ε(w)`, and `dim Δ(λ)_ξ` the Kostant
@@ -264,22 +274,25 @@ def kacWalton [Fintype P.weylGroup] (ℓ : ℕ) (x y z : M) : ℤ :=
 
 /-! ## Layers 2.3 and 9.3–9.5: the fusion category, in existential form -/
 
-/-- **The fusion category of `g` at `q`** (README 9.3–9.5, with the twist of 2.3), in existential
-form. Over an algebraically closed field of characteristic `0`, for `q` satisfying Sawin's bound
-and `s` with `s^L = q`, there is a braided spherical fusion category whose simple classes are
-indexed by `C_ℓ`, with `quantumDim T(λ) = d_λ(q)`, twist `q^((λ, λ+2ρ))` on `T(λ)` for the twist
+/-- **The fusion category of `G` at `q`** (README 9.3–9.5, with the twist of 2.3), in existential
+form, for the simple datum with weight lattice `X`. Over an algebraically closed field of
+characteristic `0`, for `q` satisfying Sawin's bound and `s` with `s^L = q`, there is a braided
+spherical fusion category whose simple classes are indexed by `C_ℓ ∩ X`, with
+`quantumDim T(λ) = d_λ(q)`, twist `q^((λ, λ+2ρ))` on `T(λ)` for the twist
 `TauCeti.balancedOfBraidedPivotal` of its braiding and pivotal structure, and fusion coefficients
-given by the Kac–Walton formula. The README's `C(g, q, s)` is the intended witness. -/
-theorem exists_fusionCategory_alcove [Fintype P.weylGroup] (k : Type) [Field k] [IsAlgClosed k]
-    [CharZero k] (q s : kˣ) (hs : s ^ formDenominator b = q) (hq : SawinBound b (level q)) :
+given by the Kac–Walton formula. The README's `C(G, q, s)` is the intended witness. -/
+theorem exists_fusionCategory_alcove [Fintype P.weylGroup] (X : Submodule ℤ M)
+    (hroot : ∀ i, P.root i ∈ X) (hX : ∀ x ∈ X, IsIntegralWeight b x)
+    (k : Type) [Field k] [IsAlgClosed k]
+    [CharZero k] (q s : kˣ) (hs : s ^ formDenominator b X = q) (hq : SawinBound b (level q)) :
     ∃ (C : Type) (_ : Category.{0} C) (_ : Abelian C) (_ : Linear k C) (_ : MonoidalCategory C)
       (_ : MonoidalPreadditive C) (_ : MonoidalLinear k C) (_ : BraidedCategory C)
       (_ : RigidCategory C) (_ : PivotalCategory C) (_ : SphericalCategory C),
       IsFiniteSemisimpleCategory C ∧ Simple (𝟙_ C) ∧ (∀ X Y : C, FiniteDimensional k (X ⟶ Y)) ∧
-      ∃ e : SimpleClasses C ≃ alcove b (level q),
+      ∃ e : SimpleClasses C ≃ alcoveIn b X (level q),
         (∀ S, quantumDim S.repr = qWeylDim b q (e S : M) • 𝟙 (𝟙_ C)) ∧
         (∀ S, (balancedOfBraidedPivotal C).twist.hom.app S.repr =
-          ((qForm b s (e S : M) ((e S : M) + 2 • weylVector P b) : kˣ) : k) • 𝟙 S.repr) ∧
+          ((qForm b X s (e S : M) ((e S : M) + 2 • weylVector P b) : kˣ) : k) • 𝟙 S.repr) ∧
         ∀ S T U, (fusionCoeff k S T U : ℤ) = kacWalton b (level q) (e S) (e T) (e U) := sorry
 
 /-! ## Layer 10.1: rank one -/
@@ -289,14 +302,20 @@ section RankOne
 variable [Fintype P.weylGroup] (hrank : Fintype.card ι = 2) {i : ι} (hi : i ∈ b.support)
 include hrank hi
 
-/-- **The `sl₂` alcove** (README 0.3, Checks; 10.1): with fundamental weight `ω = α/2`,
+/-- **The `SL₂` alcove** (README 0.3, Checks; 10.1): with fundamental weight `ω = α/2`,
 `C_ℓ = {nω : 0 ≤ n ≤ ℓ − 2}`. -/
 theorem alcove_rankOne (ℓ : ℕ) :
     alcove b ℓ = {x | ∃ n : ℕ, n + 2 ≤ ℓ ∧ x = (n / 2 : ℚ) • P.root i} := sorry
 
-/-- **The `sl₂` quantum dimensions** (10.1): `d_(nω)(v) = [n+1]_v`. -/
+/-- **The `SL₂` quantum dimensions** (10.1): `d_(nω)(v) = [n+1]_v`. -/
 theorem qWeylDimension_rankOne (n : ℕ) :
     qWeylDimension b ((n / 2 : ℚ) • P.root i) = laurentQuantumInteger (n + 1) := sorry
+
+/-- **The `PGL₂` alcove** (README 0.3, Checks; 10.1): for the adjoint lattice `X = ℤα`,
+`C_ℓ ∩ X = {nω : n even, 0 ≤ n ≤ ℓ − 2}`, the even part of the `SL₂` alcove. -/
+theorem alcoveIn_rankOne_adjoint (ℓ : ℕ) :
+    alcoveIn b (Submodule.span ℤ (Set.range P.root)) ℓ =
+      {x | ∃ n : ℕ, Even n ∧ n + 2 ≤ ℓ ∧ x = (n / 2 : ℚ) • P.root i} := sorry
 
 /-- **The `A_(ℓ−1)` fusion rules** (10.1): for `a, b, c ≤ ℓ − 2`, the Kac–Walton number of
 `aω, bω, cω` is `1` if `|a − b| ≤ c ≤ min(a + b, 2ℓ − 4 − a − b)` and `c ≡ a + b (mod 2)`, and
