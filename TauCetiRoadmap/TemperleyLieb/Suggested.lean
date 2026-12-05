@@ -49,14 +49,11 @@ Headline theorems of the README that are not statable at the pins, with the miss
 * the generic classification of the Karoubi envelope, Clebsch–Gordan, and the root-of-unity
   fusion quotients (Layer 7): no linear Temperley–Lieb category, hence no envelope of it, and no
   rigid structure on Tau Ceti's quotient `TauCeti.MonoidalQuotient`;
-* the monoidal equivalences of the Karoubi envelope at `δ = −2` with tilting `SL₂`-modules (and,
-  in characteristic zero, with `Rep(SL₂)`), at `δ = +2` with the twisted `Rep(SL₂)`, and, at every
-  `q`, of the determinant-graded category with tilting `U_q(GL₂)`-modules and of the even part with
-  tilting `U_q(PGL₂)`-modules, with their `q = 1` forms for the algebraic groups `GL₂` and `PGL₂`
-  (Layer 8): no linear Temperley–Lieb category, no `Linear` instance on Tau Ceti's comodule
-  categories `TauCeti.FGComoduleCat`, no monoidal extension of functors along `Mat_` and
-  `Karoubi`, and no divided-power quantum group of a root datum for the comparisons of
-  QuantumGroupsAtRootsOfUnity 10.2–10.3 from which they are derived.
+* the monoidal equivalences of the Karoubi envelope at `δ = −2` with `Rep(SL₂)`, at `δ = +2` with
+  the twisted `Rep(SL₂)`, of the determinant-graded category with `Rep(GL₂)` and of the even part
+  with `Rep(PGL₂)` (Layer 8): no linear Temperley–Lieb category, no `Linear` instance on Tau
+  Ceti's comodule categories `TauCeti.FGComoduleCat`, and no monoidal extension of functors along
+  `Mat_` and `Karoubi`.
 
 The Layer 8 statements below are stated on Tau Ceti's spin model
 `TauCeti.TemperleyLieb.spinRep` at `q = 1`, which is the evaluation representation at `δ = −2` on
@@ -137,23 +134,20 @@ theorem isSemisimpleRing_iff_of_charZero (K : Type*) [Field K] [CharZero K] (δ 
 
 /-! ## Layer 8: the classical case `δ = ±2` and representations of `SL₂` -/
 
-/-- **Faithfulness at `δ = −2`.** Over every field, the spin model at `q = 1`, the representation
-of the algebra on `n` strands at `δ = −2` on `(K²)^⊗n`, is injective. README §8.5: a corollary of
-QuantumGroupsAtRootsOfUnity 10.2 at `q = 1`, which identifies the algebra with
-`End_SL₂((K²)^⊗n)` in every characteristic. -/
-theorem injective_spinRep_one (K : Type*) [Field K] {δ : K}
+/-- **Faithfulness at `δ = −2`.** Over a field of characteristic zero, the spin model at `q = 1`,
+the representation of the algebra on `n` strands at `δ = −2` on `(K²)^⊗n`, is injective. This is
+§5.6 of the README at `A = 1`, where `[k] = (−1)^(k+1) k` is nonzero for every `k ≥ 1`. -/
+theorem injective_spinRep_one (K : Type*) [Field K] [CharZero K] {δ : K}
     (hδ : δ = -(((1 : Kˣ) : K) + (((1 : Kˣ)⁻¹ : Kˣ) : K))) (n : ℕ) :
     Function.Injective (TauCeti.TemperleyLieb.spinRep (n := n) (1 : Kˣ) hδ) :=
   sorry
 
-/-- **The Rumer–Teller–Weyl theorem, on endomorphisms.** Over every infinite field, the image of
-the algebra on `n` strands at `δ = −2` in `End((K²)^⊗n)` is exactly the commutant of the diagonal
-action of `SL₂(K)`, the matrix of `g` on `(K²)^⊗n` having entries `∏ₗ g (s l) (t l)` at the spin
-configurations `s`, `t`. With `injective_spinRep_one`, the planar matchings on `2n` points are a
-basis of the `SL₂`-equivariant endomorphisms. README §8.5, a corollary of
-QuantumGroupsAtRootsOfUnity 10.2 at `q = 1`; infiniteness is needed for the points of `SL₂` to
-detect comodule maps. -/
-theorem range_spinRep_one_eq_centralizer (K : Type*) [Field K] [Infinite K] {δ : K}
+/-- **The Rumer–Teller–Weyl theorem, on endomorphisms.** Over a field of characteristic zero, the
+image of the algebra on `n` strands at `δ = −2` in `End((K²)^⊗n)` is exactly the commutant of the
+diagonal action of `SL₂(K)`, the matrix of `g` on `(K²)^⊗n` having entries `∏ₗ g (s l) (t l)` at
+the spin configurations `s`, `t`. With `injective_spinRep_one`, the planar matchings on `2n` points
+are a basis of the `SL₂`-equivariant endomorphisms. -/
+theorem range_spinRep_one_eq_centralizer (K : Type*) [Field K] [CharZero K] {δ : K}
     (hδ : δ = -(((1 : Kˣ) : K) + (((1 : Kˣ)⁻¹ : Kˣ) : K))) (n : ℕ) :
     (TauCeti.TemperleyLieb.spinRep (n := n) (1 : Kˣ) hδ).range =
       Subalgebra.centralizer K
