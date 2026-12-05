@@ -262,7 +262,7 @@ diagram because planarity joins the defects in order. Summing over `k`,
 particular `∑_k (TauCeti.halfCount n k)² = catalan n`. The vanishing of
 `TauCeti.halfCount n k` off the parity `n ≡ k (mod 2)` and for `k > n`
 (`TauCeti.halfCount_eq_zero_iff`) is used by name here and in every count and Gram statement below
-(Westbury; for half-diagrams, the link states of Ridout–Saint-Aubin, §2, counted in their
+(for half-diagrams, the link states of Ridout–Saint-Aubin, §2, counted in their
 equation (2.9), p. 8). *Needs:* Tau Ceti `TauCeti.TLDiagram`,
 `TauCeti.HalfDiagram`, `TauCeti.halfCount`, `TauCeti.halfCount_eq_zero_iff`,
 `TauCeti.PlanarMatching.card_planarMatching`; Mathlib `catalan`.
@@ -904,8 +904,7 @@ reversed multiplication on `End`, plain precomposition `u ↦ a ≫ u` is a righ
 `a • u = (star a) ≫ u`, with the terms of fewer through-strands discarded, which is what the cell
 representation `TauCeti.CellularBasis.cellRep` computes. Prove the `IsScalarTower` instance for
 `R`, `TL_n` and CellModule R δ n k: without it the two actions are formally
-unrelated and the `R`-bilinearity of the cell form says less than intended (Westbury;
-Graham–Lehrer; over `ℂ`, the cell modules are the standard modules of Ridout–Saint-Aubin, §3,
+unrelated and the `R`-bilinearity of the cell form says less than intended (Graham–Lehrer; over `ℂ`, the cell modules are the standard modules of Ridout–Saint-Aubin, §3,
 pp. 11–13, with the invariance of their form in Lemma 3.1). *Needs:* §§1.2, 2.7, 4.1, 4.2, 5.1;
 Tau Ceti `TauCeti.CellularBasis`, `TauCeti.HalfDiagram`, `TauCeti.halfCount`.
 
@@ -924,8 +923,8 @@ With `G_(n,k)` the Gram matrix of cellForm in the half-diagram basis, `det G_(n,
 at `δ` of an explicit polynomial `P_(n,k) ∈ ℤ[X]`, which we call gramPoly n k, characterized in
 `ℤ[X]` (a domain, where every quantum integer `S_(j−1)(X)` with `j ≥ 1` is nonzero) by
 `P_(n,k) · ∏_(j=1)^((n−k)/2) [j]^(m_j) = ∏_(j=1)^((n−k)/2) [k+j+1]^(m_j)` with
-`m_j = TauCeti.halfCount n (k + 2j)`, and transported to every `R` by base change (Westbury;
-Ridout–Saint-Aubin, Theorem 4.7). **The universal form is the target, not the specialized one.**
+`m_j = TauCeti.halfCount n (k + 2j)`, and transported to every `R` by base change (Ridout–Saint-Aubin, Theorem 4.7, p. 20; first
+computed by Westbury, as Ridout–Saint-Aubin report in §1, p. 2). **The universal form is the target, not the specialized one.**
 Cross-multiplied and then evaluated at a particular `δ`, the identity says nothing when some `[j]`
 with `j ≤ (n − k)/2` vanishes, since then both sides are `0` and every `m_j` in range is positive;
 that is not a corner case, it is where the classification below lives. It already bites at
@@ -1044,7 +1043,8 @@ over a field with `[k] ≠ 0` for `1 ≤ k ≤ n`, `f_n` is the unique **nonzero
 both sides by every `e_i`; and its coefficient on the identity diagram is `1` (Tau Ceti's
 `TauCeti.TemperleyLieb.aug_jonesWenzl` with §4.2). Over any commutative ring the characterization
 uses the coefficient instead of nonvanishing, which is Tau Ceti's
-`TauCeti.TemperleyLieb.existsUnique_jonesWenzl` (Wenzl; over `ℂ(q)`, Chen, Theorem 2.3.2, p. 12,
+`TauCeti.TemperleyLieb.existsUnique_jonesWenzl` (Morrison, Lemmas 2.1 and 2.2, p. 3, the coefficient
+argument used here; over `ℂ(q)`, Chen, Theorem 2.3.2, p. 12,
 and Remarks 2.3.4–2.3.5, p. 15). *Needs:* §4.2; Tau Ceti
 `TauCeti.TemperleyLieb.jonesWenzl`, `TauCeti.TemperleyLieb.existsUnique_jonesWenzl`,
 `TauCeti.TemperleyLieb.jonesWenzl_mul`, `TauCeti.TemperleyLieb.mul_jonesWenzl`,
@@ -1061,7 +1061,8 @@ and Remarks 2.3.4–2.3.5, p. 15). *Needs:* §4.2; Tau Ceti
 ### 6.2 The single-clasp recursion
 
 Wenzl's quadratic recursion `f_(n+1) = f_n − ([n]/[n+1]) f_n e_n f_n` (with `f_n` included on the
-first `n` strands) is Tau Ceti's definition, `TauCeti.TemperleyLieb.jonesWenzl_add_two`. Prove the
+first `n` strands) is Tau Ceti's definition, `TauCeti.TemperleyLieb.jonesWenzl_add_two` (Wenzl;
+Morrison, Proposition 2.3, p. 3, in the sign convention discussed in §6.3). Prove the
 **single-clasp (linear) recursion**: when `[1], …, [n + 1]` are units,
 `f_(n+1) = f_n + ∑_(i=1)^n (−1)^(n−i+1) ([i]/[n+1]) · f_n · e_n e_(n−1) ⋯ e_i`, with `f_n` included
 on the first `n` strands by `TauCeti.TemperleyLieb.strandIncl`, the product that of the algebra,
@@ -1114,7 +1115,7 @@ the absorption `f_(n+1) · ι(f_n) = f_(n+1) = ι(f_n) · f_(n+1)`
 (`TauCeti.TemperleyLieb.jonesWenzl_mul_strandIncl_jonesWenzl`,
 `TauCeti.TemperleyLieb.strandIncl_jonesWenzl_mul_jonesWenzl`); prove its tensor variants
 `f_n · (𝟙_a ⊗ f_k ⊗ 𝟙_b) = f_n = (𝟙_a ⊗ f_k ⊗ 𝟙_b) · f_n` for `a + k + b = n`, in TLAlg through
-presentedTLEquiv and the monoidal structure of §3.1 (Wenzl; over `ℂ(q)`, Chen, Remark 2.3.3,
+presentedTLEquiv and the monoidal structure of §3.1 (over `ℂ(q)`, Chen, Remark 2.3.3,
 p. 15, for the absorption, and the relation before Proposition 2.3.6, p. 16, for the partial
 trace). *Needs:* §§3.1, 4.2,
 4.5, 4.6; Tau Ceti `TauCeti.TemperleyLieb.IsMarkovTrace.map_jonesWenzl`,
@@ -2091,7 +2092,8 @@ and listed above.
 ## References
 
 - J. Chen, [*The Temperley–Lieb categories and skein modules*
-  (arXiv:1502.06845)](https://arxiv.org/abs/1502.06845): a self-contained diagrammatic development,
+  (arXiv:1502.06845)](https://arxiv.org/abs/1502.06845), Bachelor of Science (Honours) thesis,
+  Australian National University, 2014, whose page numbers are used here: a self-contained diagrammatic development,
   over `ℂ(q)` and at `q = e^(πi/n)`, of the linear category with its trace and strict pivotal
   structure, the Jones–Wenzl projections, the negligible ideal, the Karoubi envelope and the
   semisimple quotient at a root of unity (parts of Layers 3, 4, 6 and 7).
@@ -2104,11 +2106,13 @@ and listed above.
   (Proposition 3.3) and the coefficient formula (Proposition 5.1, with its precursor
   Proposition 4.1).
 - H. Wenzl, *On sequences of projections*, C. R. Math. Rep. Acad. Sci. Canada 9 (1987), 5–9: the
-  quadratic recursion.
+  quadratic recursion (§6.2), located through its restatement as Morrison, Proposition 2.3.
 - J. J. Graham and G. I. Lehrer, *Cellular algebras*, Invent. Math. 123 (1996), 1–34: the cellular
   infrastructure (§3 over a field).
 - B. W. Westbury, *The representation theory of the Temperley–Lieb algebras*, Math. Z. 219 (1995),
-  539–565: Gram determinants and semisimplicity.
+  539–565: the first computation of the Gram determinants (§5.3), with a recursion that
+  Ridout–Saint-Aubin correct (§1, p. 2); the statements used here are located in
+  Ridout–Saint-Aubin.
 - F. M. Goodman and H. Wenzl, *Ideals in the Temperley–Lieb category*, appendix to M. H. Freedman,
   *A magnetic model with a possible Chern–Simons phase*, Comm. Math. Phys. 234 (2003), 129–183,
   and [arXiv:math/0206301](https://arxiv.org/abs/math/0206301), whose page numbers are used here:
