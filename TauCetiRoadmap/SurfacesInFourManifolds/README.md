@@ -98,8 +98,8 @@ ends with its examples and dependencies.
    GeometricTopology 1.7's.
 3. **Neat embeddings and the dimension parameters.** Neatness (1.2) is defined for an embedding
    of a manifold over `𝓡∂ (k + 1)` into one over `𝓡∂ (n + 1)`, matching Tau Ceti's boundary API;
-   surfaces in four-manifolds are `k = 1`, `n = 3`. Layers 1 and 2 hold in this generality;
-   from Layer 3 on, `k = 1` and `n = 3`.
+   surfaces in four-manifolds are `k = 1`, `n = 3`. Layer 1 and Sections 2.1–2.2 hold in this
+   generality; from Section 2.3 on, `k = 1` and `n = 3`.
 4. **Collars.** Smooth collars are GeometricTopology 1.1's: data, a smooth embedding
    `c : ∂M × [0, 1) → M` with open image restricting to the inclusion on `∂M × {0}`. A collared
    neat surface (1.3) carries a collar of `W` and a collar of `Σ` intertwined by `f`.
