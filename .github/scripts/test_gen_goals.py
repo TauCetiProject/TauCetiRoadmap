@@ -327,8 +327,9 @@ substitution; Alpha §1.2 for the topology.
         items = self.items(self.generate(root, "Keep"))
         self.assertEqual((items["Alpha.1.1"]["mark"], items["Alpha.1.1"]["clauses"].get("partial")), ("x", "#17"))
 
-    def test_command(self) -> None:
-        root = self.tree("command", SUPPLIERS, goals={"Small": goal(("Alpha", ["1.2"]))})
+    @staticmethod
+    def command(root: pathlib.Path):
+        """`gen_goals.py` copied into `root`, as a function of its arguments giving (exit status, output)."""
         scripts = root / ".github" / "scripts"
         scripts.mkdir(parents=True)
         for name in ("gen_goals.py", "gen_umbrella.py", "roadmap_ids.py"):
@@ -338,6 +339,72 @@ substitution; Alpha §1.2 for the topology.
             r = subprocess.run([sys.executable, "-B", str(scripts / "gen_goals.py"), *args],
                                capture_output=True, text=True)
             return r.returncode, r.stdout + r.stderr
+        return run
+
+    def test_a_worker_key_names_one_section_in_every_list(self) -> None:
+        # `A1` and `Aα1` both serialize to `Fam.A1`: one goal holding both stops at its own check; two goals
+        # holding one each pass their own, and the check across the lists fails
+        root = self.tree("keys", {"Fam": "# Roadmap: clash\n\n### A1 First\n### Aα1 Second\n"}, goals={
+            "One": goal(("Fam", ["A1"])), "Two": goal(("Fam", ["Aα1"]))})
+        tree = gg.GoalTree(root)
+        goals = [gg.GoalFile(tree, root / "goals" / f"{stem}.toml") for stem in ("One", "Two")]
+        self.assertEqual([sorted(g.closure.slug.values()) for g in goals], [["Fam.A1"], ["Fam.A1"]])
+        problems = gg.shared_state([(f"goals/{g.items_path.name}", g.closure, g.closure.area_of) for g in goals])
+        self.assertEqual(problems, ["the worker key `Fam.A1` under `## Fam` names TauCetiRoadmap/Fam/README.md:3 "
+                                    "(in goals/One-items.md) and TauCetiRoadmap/Fam/README.md:4 (in "
+                                    "goals/Two-items.md); a key must name one section in every list"])
+        (root / "goals" / "Both.toml").write_text(goal(("Fam", ["A1", "Aα1"])), encoding="utf-8")
+        self.assertIn("two items would be named Fam.A1", self.error(root, "Both"))
+
+    def test_one_state_per_section_across_lists(self) -> None:
+        # goals A and B both contain Alpha.1.1 and an umbrella does too: `partial: #17`, recorded in A, is
+        # carried into B and into the umbrella's target list; a list's own record stays; B recording
+        # `partial: #18` conflicts, and the check names both records
+        fam = "# Roadmap: fam\n\n### 1.1 Uses\n\n*Needs:* Alpha §1.2.\n"
+        root = self.tree("shared", {**SUPPLIERS, "Fam": fam},
+                         goals={"A": goal(("Alpha", ["1.2"])), "B": goal(("Alpha", ["1.1"]))})
+        (root / "umbrellas").mkdir()
+        (root / "umbrellas" / "U.toml").write_text('root = "Fam"\n', encoding="utf-8")
+        run = self.command(root)
+        subprocess.run([sys.executable, "-B", str(root / ".github" / "scripts" / "gen_umbrella.py"), "--fix"],
+                       capture_output=True, check=True)
+        code, output = run("--fix")
+        self.assertEqual(code, 0, output)
+        a = root / "goals" / "A-items.md"
+        a.write_text(a.read_text(encoding="utf-8").replace("- [ ] `Alpha.1.1` — §1.1 First (",
+                                                           "- [ ] `Alpha.1.1` — §1.1 First (partial: #17; "),
+                     encoding="utf-8")
+        code, output = run()
+        self.assertEqual(code, 1, output)
+        self.assertIn("goals/B-items.md: differs from the generated file", output)
+        self.assertIn("umbrellas/U-targets.md: differs from the generated file", output)
+        code, output = run("--fix")
+        self.assertEqual(code, 0, output)
+        for path in ("goals/B-items.md", "umbrellas/U-targets.md"):
+            item = next(line for line in (root / path).read_text(encoding="utf-8").splitlines()
+                        if line.startswith("- [ ] `Alpha.1.1`"))
+            self.assertIn("(partial: #17; needs: none)", item, path)
+        code, output = run()
+        self.assertEqual(code, 0, output)
+        b = root / "goals" / "B-items.md"
+        b.write_text(b.read_text(encoding="utf-8").replace("partial: #17", "partial: #18"), encoding="utf-8")
+        code, output = run()
+        self.assertEqual(code, 1, output)
+        self.assertIn("TauCetiRoadmap/Alpha/README.md:5: the lists record different state for it: "
+                      "umbrellas/U-targets.md [ ] partial: #17, goals/A-items.md [ ] partial: #17, "
+                      "goals/B-items.md [ ] partial: #18", output)
+        # a mark another list records is carried too: `[x]` in the umbrella's list, `[ ]` in the goals'
+        b.write_text(b.read_text(encoding="utf-8").replace("partial: #18", "partial: #17"), encoding="utf-8")
+        u = root / "umbrellas" / "U-targets.md"
+        u.write_text(u.read_text(encoding="utf-8").replace("- [ ] `Alpha.1.1`", "- [x] `Alpha.1.1`"), encoding="utf-8")
+        code, output = run("--fix")
+        self.assertEqual(code, 0, output)
+        self.assertIn("- [x] `Alpha.1.1` — §1.1 First (partial: #17; needs: none)",
+                      b.read_text(encoding="utf-8"))
+
+    def test_command(self) -> None:
+        root = self.tree("command", SUPPLIERS, goals={"Small": goal(("Alpha", ["1.2"]))})
+        run = self.command(root)
 
         code, output = run()
         self.assertEqual(code, 1, output)

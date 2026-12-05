@@ -116,9 +116,16 @@ need; and a layer with sections whose own text states needs is an item for
 that text. Their work is ordered on the stated graph less the edges
 `goals/cycle-exceptions.toml` sets aside, one reviewed list for every goal.
 
+A section has one state and one key across the umbrellas' target lists and
+the goals' items files: what one list records for it (`[x]`, `partial: #17`)
+is carried into the others, and an item's area heading and slug name one
+section in all of them.
+
 - `python3 .github/scripts/gen_goals.py` exits non-zero if a goal does not
   resolve, a cycle among a goal's items is not set aside, an exception is not
-  a stated dependency, or an items file or `goals/DIAGNOSTICS.md` is stale;
+  a stated dependency, two lists record different state for a section, a
+  worker key names two sections, or an items file, `goals/DIAGNOSTICS.md` or
+  the state an umbrella's target list carries from the goals is stale;
   `--fix` writes them; `--stats` prints counts; `--graph FILE` writes the
   stated graph of every roadmap as JSON (units, edges with their places,
   holds, edges set aside, the cycles left, unresolved references);
@@ -127,8 +134,8 @@ that text. Their work is ordered on the stated graph less the edges
 
 [`goals.yml`](../workflows/goals.yml) runs `test_gen_goals.py` and the check on
 pull requests that touch them and uploads the graph as an artifact, and
-`sync-main.yml` regenerates the goals' files on `main` with the umbrellas. A
-goal of two sections takes about two seconds; `stated_graph`, the dependencies
+`sync-main.yml` regenerates the goals' files on `main` with the umbrellas. The
+check reads the umbrellas too, about twenty seconds with `GRH`; `stated_graph`, the dependencies
 of every unit of the checkout, about forty-five.
 
 ## `gen_umbrella.py`

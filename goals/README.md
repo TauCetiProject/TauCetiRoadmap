@@ -65,7 +65,11 @@ the place of each dependency, as JSON; the goals workflow uploads it as an artif
 
 The items file carries no target-list marker, so a worker does not take work from it yet. An
 item's mark and any clause the generator does not write (`partial: #17`) are kept by slug when the
-file is regenerated.
+file is regenerated, and are one state per section: what any list records for a section, a goal's
+items file or an umbrella's target list, is carried into every list that contains it. Two lists
+that record different state for one section fail the check, as does a slug that names two
+different sections under one area heading in two lists; change such a record in every list that
+has it.
 
 ## An example
 
