@@ -279,11 +279,11 @@ Prove that every object is fibrant, that there is a cofibrant replacement which 
 objects, and that cofibrant DG categories have cofibrant, hence homotopically flat, Hom complexes
 (Toën, Proposition 2.3). Deduce homotopically flat replacements with the same objects (Drinfeld,
 Lemma 13.5, and 3.5). Construct the derived tensor product `C ⊗^L D = Q(C) ⊗ D` with Tau Ceti's
-tensor product of DG categories (`CategoryTheory.tensorEnrichedCategory`), and identify `Hqe` and
+tensor product of DG categories (`TauCeti.tensorEnrichedCategory`), and identify `Hqe` and
 `Hmo` of Convention 9 with homotopy categories of this structure and of its Morita localization.
 *Needs:* §1.1; ModelCategoryTheory Part ModelCategories §§1.4, 6.1–6.4; Tau Ceti
 `TauCeti.DGCategory`, `CategoryTheory.EnrichedFunctor.IsQuasiEquivalence`,
-`CategoryTheory.tensorEnrichedCategory`; DGAInfinity §§1.2, 6.3.
+`TauCeti.tensorEnrichedCategory`; DGAInfinity §§1.2, 6.3.
 
 **Checks.**
 - The DG functor from the one-object category of `k` to the DG category with two objects joined by
@@ -550,8 +550,8 @@ compact generator. For `S` containing classes of nonzero degree, the comparison 
 
 For the `k`-linear category `C` of the quiver `1 → 2` (degree zero) and `S` its arrow `a`,
 `L_S C` is quasi-equivalent to the linear category of two isomorphic objects, Morita equivalent
-to `k`. In `pretr C ≃ Dᵇ(kQ)`, the cone of `a` is the simple module at vertex `1` (up to shift),
-the Verdier quotient by it is `Dᵇ(k)`, and the comparison of §4.3 holds on the two objects.
+to `k`. In `pretr C ≃ Dᵇ(kQ)`, the cone of `a`, a nonzero map between the two indecomposable
+projectives, is the simple module at the source of that map, the Verdier quotient by it is `Dᵇ(k)`, and the comparison of §4.3 holds on the two objects.
 
 ### Dependencies
 
@@ -762,7 +762,8 @@ quotients and localizations with tensor products of DG categories: for `K` homot
    has `H^{0,0} = k` and `H^{−2j,2j} = k·tʲ` (§5.4), and a module `M` with `H^*M(X) = k[t]/(t)`
    has zero left Kan extension (§5.3).
 5. **A quiver.** For the quiver `1 → 2` and its arrow, Toën's localization, Drinfeld's quotient by
-   the cone and the Verdier quotient `Dᵇ(kQ)/⟨S_1⟩ ≃ Dᵇ(k)` agree (§§4.3–4.4).
+   the cone and the Verdier quotient of `Dᵇ(kQ)` by the simple module that is the cone of the arrow,
+equivalent to `Dᵇ(k)`, agree (§§4.3–4.4).
 
 ## Scope and ownership
 
@@ -805,8 +806,8 @@ Verdier quotient by a thick subcategory), localizing closures, and the graded lo
   AdjunctionsAndLocalizations (§2.4) and StableInfinityCategories (§6.3), with the dg nerve of
   Part DerivedInfinityCategories. This roadmap stays at the DG level and makes no comparison with
   those localizations.
-- *Hochschild cohomology* and its map to the graded centre, a source of central elements:
-  DGAInfinity Layer 8. Layer 5 takes central elements as given, from any source.
+- *Hochschild cohomology*: DGAInfinity Layer 8. Layer 5 takes elements of the graded centre of
+  `H*(C)` as given, whatever their source, and constructs no map from Hochschild cohomology.
 - *Topological applications of derived localization* (group completion, the plus construction):
   not claimed here.
 
@@ -844,7 +845,7 @@ Paths are under `TauCeti/`.
   `TauCeti.dgRepresentable`, `TauCeti.DGShiftClosure`, `TauCeti.DGTwistedObject`,
   `TauCeti.DGTwistedObject.oneSided`; `CategoryTheory.EnrichedFunctor.IsQuasiFullyFaithful`,
   `CategoryTheory.EnrichedFunctor.IsQuasiEquivalence` (`CategoryTheory/DG/QuasiEquivalence.lean`);
-  `CategoryTheory.tensorEnrichedCategory` (`CategoryTheory/Enriched/TensorProduct.lean`).
+  `TauCeti.tensorEnrichedCategory` (`CategoryTheory/Enriched/TensorProduct.lean`).
 - Verdier localization (`CategoryTheory/Triangulated/`): `CategoryTheory.ObjectProperty.trW_isInvertedBy_iff`,
   `CategoryTheory.ObjectProperty.TrWLocalization.isZero_obj_iff`,
   `CategoryTheory.ObjectProperty.TrWLocalization.exists_map_comp_eq_map`,
