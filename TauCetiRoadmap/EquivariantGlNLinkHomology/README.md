@@ -49,10 +49,10 @@ The headline theorems are these.
 
 The roadmap builds on [Foams](../Foams/README.md), which supplies the Robert–Wagner evaluation over
 `Λ_N`, the circle algebras with their Frobenius structure and coefficient changes, the gl(N) foam
-monoidal 2-category and its disk categories; on the Gl2LinkHomologyFunctoriality roadmap, whose
+monoidal 2-category and its disk categories; on the GlNLinkHomologyFunctoriality roadmap, whose
 complexes over the foam disk categories, Gaussian elimination and homology functors (its Layer 1)
-are stated at every rank and used here, and which is the sign-fixed functorial form of the case
-`N = 2`; on [KhovanovHomology](../KhovanovHomology/README.md) for diagram carriers, smooth links and
+are used here, and which makes the theory of this roadmap functorial, without sign ambiguity,
+under colored link cobordisms in `ℝ³ × [0, 1]` and, for `1`-labelled links, in `S³ × [0, 1]`; on [KhovanovHomology](../KhovanovHomology/README.md) for diagram carriers, smooth links and
 the movie presentation of link cobordisms; on
 [SpectralSequencesAndConvergence](../SpectralSequencesAndConvergence/README.md) for spectral
 sequences of filtered complexes; and on [GeometricTopology](../GeometricTopology/README.md) for
@@ -62,8 +62,8 @@ field.
 
 Layer 1 is the algebra of coefficients: the universal ring, its specializations, changes of
 variable and the circle algebras with their split decompositions. Layer 2 builds the colored
-tangle complexes and their homology, Layer 3 proves invariance. Layer 4 defines the maps of link
-cobordisms up to units. Layer 5 is the Karoubi-envelope analysis of split specializations: the
+tangle complexes and their homology, Layer 3 proves invariance. Layer 4 records the maps of link
+cobordisms, which GlNLinkHomologyFunctoriality constructs. Layer 5 is the Karoubi-envelope analysis of split specializations: the
 split deformation theorem and the generalized Lee theorem. Layer 6 is filtrations and spectral
 sequences, and Layer 7 the concordance invariants and their applications.
 
@@ -97,7 +97,7 @@ sequences, and Layer 7 the concordance invariants and their applications.
    unit gaps and every multiplicity is `1` (`IsSplitSeparable`). Over `ℂ`, "simple roots" means split separable, and
    `P = ∂w` for the potential `w` of the matrix factorization literature.
 6. **Complexes and crossings.** Complexes are cochain complexes, shape `ComplexShape.up ℤ`, with
-   the Koszul sign and reordering conventions of Gl2LinkHomologyFunctoriality, Conventions. The
+   the Koszul sign and reordering conventions of GlNLinkHomologyFunctoriality, Conventions. The
    positive crossing is that of DiagrammaticCoherence §1.4, with
    `TauCeti.OrientedPDCode.crossingSign` equal to `1`; at a positive crossing of two `1`-labelled
    strands the oriented smoothing sits in cochain degree `0`.
@@ -232,16 +232,15 @@ Lagrange interpolation. Foams Conventions, §§0.7–0.8, 2.11. EquivariantKhova
 
 ### 2.1 Colored tangle diagrams
 
-A *colored tangle diagram* of rank `N` is a labelled oriented tangle diagram in the sense of
-Gl2LinkHomologyFunctoriality §2.1 (an open model of KhovanovHomology §1.6 with orientations,
-labels and a numbering of crossings), with labels in `{1, …, N}` instead of `{1, 2}`. Its boundary
-profile, its presentation `𝒟(X₁, …, X_k)` by a planar operation of Foams §7.2 and one-crossing
-diagrams, and the comparison of closed `1`-labelled diagrams with planar oriented PD-codes are
-those of Gl2LinkHomologyFunctoriality §2.1, whose proofs do not use the bound on labels. A colored
-PD-code is a planar oriented PD-code with a label function on
+A *colored tangle diagram* of rank `N` is a colored oriented tangle diagram in the sense of
+GlNLinkHomologyFunctoriality §2.1 (an open model of KhovanovHomology §1.6 with orientations,
+labels in `{1, …, N}` and a numbering of crossings). Its boundary profile, its presentation
+`𝒟(X₁, …, X_k)` by a planar operation of Foams §7.2 and one-crossing diagrams, and the comparison
+of closed diagrams with planar oriented PD-codes are those of GlNLinkHomologyFunctoriality §2.1. A
+colored PD-code is a planar oriented PD-code with a label function on
 `TauCeti.OrientedPDCode.Component`.
 
-*Needs:* Gl2LinkHomologyFunctoriality §2.1; KhovanovHomology §1.6; Foams §7.2; Tau Ceti
+*Needs:* GlNLinkHomologyFunctoriality §2.1; KhovanovHomology §1.6; Foams §7.2; Tau Ceti
 `TauCeti.OrientedPDCode`, `TauCeti.OrientedPDCode.Component`, `TauCeti.PDCode.IsPlanar`.
 
 ### 2.2 Crossing complexes
@@ -263,12 +262,12 @@ with the zip or unzip foam (Foams §6.1) as differential.
 - `(1, 1)` at `N = 1`: the merge–split web has a `2`-labelled edge and vanishes, so the crossing
   complex is the oriented smoothing alone, and gl(1) homology does not see crossings.
 - `(2, 2)` at `N = 3`: the terms `k = 0, 1` survive and `k = 2` (a rung labelled `4`) vanishes; at
-  `N = 2` only `k = 0` survives, Gl2LinkHomologyFunctoriality §2.2.
+  `N = 2` only `k = 0` survives.
 
 ### 2.3 Tangle complexes and colored link homology
 
-Work in the DG canopolis of complexes over Foams' rank-`N` disk categories, Gl2LinkHomologyFunctoriality
-§§1.1–1.2 at rank `N`, with its Gaussian elimination (§1.3) and homology functors (§1.4). For a
+Work in the DG canopolis of complexes over Foams' rank-`N` disk categories, GlNLinkHomologyFunctoriality
+§§1.1–1.2, with its Gaussian elimination (§1.3) and homology functors (§1.4). For a
 colored tangle diagram `D = 𝒟(X₁, …, X_k)` define `⟦D⟧ = 𝒟_*(⟦X₁⟧, …, ⟦X_k⟧)`; prove that it is
 independent of the presentation, that renumbering crossings acts by the relabelling isomorphisms,
 and that gluing diagrams is insertion of complexes. For a coefficient system `(R, φ)` define
@@ -277,10 +276,10 @@ and that gluing diagrams is insertion of complexes. For a coefficient system `(R
 equivariant theory is `φ = id_{Λ_N}`: `KhR_N(D; Λ_N)` is a finitely generated bigraded
 `Λ_N`-module, the equivariant colored Khovanov–Rozansky homology of Ehrig–Tubbenhauer–Wedrich,
 Definition 3.7. Prove that for every closed diagram the complex `⟦D⟧_{Λ_N}` is a bounded complex of
-finite free graded `Λ_N`-modules (Foams §2.10 and Gl2LinkHomologyFunctoriality §1.4), and that
+finite free graded `Λ_N`-modules (Foams §2.10 and GlNLinkHomologyFunctoriality §1.4), and that
 specialization commutes with the homology functor at the chain level.
 
-*Needs:* §§2.1–2.2; Gl2LinkHomologyFunctoriality §§1.1–1.4 (at rank `N`); Foams §§2.10, 7.1–7.3.
+*Needs:* §§2.1–2.2; GlNLinkHomologyFunctoriality §§1.1–1.4; Foams §§2.10, 7.1–7.3.
 
 **Checks.**
 - The crossingless `a`-labelled unknot has `KhR_N = A_(a,P){−a(N − a)}` in cochain degree `0`; for
@@ -319,7 +318,7 @@ a comparison this roadmap does not use.
 
 ### Dependencies
 
-Layer 1. Gl2LinkHomologyFunctoriality §§1.1–1.4, 2.1. Foams §§2.3, 2.10, 4.1, 6.1–6.2, 7.1–7.3.
+Layer 1. GlNLinkHomologyFunctoriality §§1.1–1.4, 2.1. Foams §§2.3, 2.10, 4.1, 6.1–6.2, 7.1–7.3.
 KhovanovHomology §1.6. Tau Ceti: oriented PD-codes and their components, braid closures, the
 HOMFLY polynomial of braid closures and its `sl(N)` specializations.
 
@@ -337,10 +336,10 @@ Ehrig–Tubbenhauer–Wedrich's proof of Theorem 3.5, through the colored third 
 fork twists of Queffelec–Rose (proof of Theorem 4.8, and Proposition 4.11 for integral
 coefficients, whose proof reduces every move to the second Reidemeister move and the fork move). Prove
 compatibility with specialization. Only the homotopy classes of the equivalences enter this
-roadmap; the normalization of their scalars is the sign-fixed functoriality of the
-Gl2LinkHomologyFunctoriality roadmap at `N = 2`.
+roadmap; GlNLinkHomologyFunctoriality (its §§3.1, 4.4) fixes the representative of each class by
+its action on simple resolutions.
 
-*Needs:* §§2.2–2.3; Foams §§2.6–2.8; Gl2LinkHomologyFunctoriality §1.3.
+*Needs:* §§2.2–2.3; Foams §§2.6–2.8; GlNLinkHomologyFunctoriality §1.3.
 
 **Checks.**
 - The positive `1`-labelled curl: the oriented smoothing is the strand with a `1`-labelled circle,
@@ -386,42 +385,32 @@ prove that it is an invariant of links with a marked component.
 
 ### Dependencies
 
-Layer 2. KhovanovHomology §§4.2–4.3, 4.6, 7.3. Foams §§2.6–2.8, 5.1. Gl2LinkHomologyFunctoriality
+Layer 2. KhovanovHomology §§4.2–4.3, 4.6, 7.3. Foams §§2.6–2.8, 5.1. GlNLinkHomologyFunctoriality
 §1.3. Tau Ceti: Reidemeister equivalence of codes. Mathlib: homotopy equivalences.
 
-## Layer 4: cobordism maps up to units
+## Layer 4: cobordism maps
 
-### 4.1 Maps of movies
+### 4.1 Maps of movies and of cobordisms
 
-On the movies of KhovanovHomology §7.4 between `1`-labelled diagrams, define the map of a movie:
-births and deaths by the cup and cap foams, saddles by the saddle foams of Foams §6.1, Reidemeister
-events by the equivalences of §3.1 and planar isotopies by their correspondences. Prove that these
-are chain maps over `Λ_N`, natural under specialization, and that the map of a movie of a cobordism
-`Σ` is homogeneous of quantum degree `(N − 1)χ(Σ)`, by Foams' foam degree, in which a facet of label
-`1` contributes `−(N − 1)χ`. Prove that the movie moves hold up to multiplication by a unit of
-`Λ_N` (Ehrig–Tubbenhauer–Wedrich, Proposition 4.7 and Remark 4.8, over `ℤ`), so that a link
-cobordism up to boundary-fixed isotopy induces a map of homology well defined up to a unit
-(through the movie presentation of KhovanovHomology §7.5).
+The maps of link cobordisms are those of GlNLinkHomologyFunctoriality: its movie functor (§§5.3–5.4
+there) assigns to a movie of colored diagrams, with births, deaths and saddles by cup, cap and
+saddle foams and Reidemeister events by the normalized equivalences of §3.1, a chain map over
+`Λ_N`, natural under specialization, and its §6.2 makes this a functor on colored link cobordisms in
+`ℝ³ × [0, 1]` up to boundary-fixed isotopy (Ehrig–Tubbenhauer–Wedrich, Theorem 4.5), of quantum
+degree `(N − 1)χ(Σ)` on `1`-labelled cobordisms. This roadmap writes `KhR_N(Σ; φ)` for the map of
+`Σ`. Layers 5–7 use only that these maps are chain maps of that degree, natural under specialization
+and functorial up to units, and the behaviour of the generators of §5.4 under Morse moves.
 
-*Needs:* §§3.1–3.2; Foams §6.1; KhovanovHomology §§7.1, 7.4–7.6.
+### 4.2 Functoriality in `S³`
 
-**Checks.**
-- The saddle splitting the `1`-labelled unknot (`χ = −1`) at `P = xᴺ` sends `1`, of quantum
-  degree `N − 1`, to `Σ_{i+j=N−1} xⁱ ⊗ xʲ`, of quantum degree
-  `(N − 1 − 2i) + (N − 1 − 2j) = 0`: degree `−(N − 1)`.
-- The standard torus (`χ = 0`): `mΔ(1) = Σ_{i+j=N−1} xⁱxʲ = N·xᴺ⁻¹` and `ε(N·xᴺ⁻¹) = N`, a scalar
-  of degree `0`. At `N = 2` this is the value `2` of the torus in Khovanov homology.
-
-### 4.2 Sign-fixed functoriality
-
-Sign-fixed functoriality, in `ℝ³` for every `N` (Ehrig–Tubbenhauer–Wedrich, Theorem 4.5) and in
-`S³` through the sweep-around move (Morrison–Walker–Wedrich, *Invariants of 4-manifolds from
-Khovanov–Rozansky link homology*, Theorem 1.1), is not a target of this roadmap: the maps of §4.1
-up to units are all that Layers 5–7 use. Gl2LinkHomologyFunctoriality builds it at `N = 2`.
+For `1`-labelled links GlNLinkHomologyFunctoriality (its Layer 8) extends the functor to links in
+abstract 3-spheres and cobordisms in abstract `S³ × [0, 1]` through the sweep-around move
+(Morrison–Walker–Wedrich, *Invariants of 4-manifolds from Khovanov–Rozansky link homology*,
+Theorem 1.1); the concordance invariants of Layer 7 are invariants of knots in `S³` through it.
 
 ### Dependencies
 
-Layer 3. KhovanovHomology Layer 7. Foams §6.1.
+Layer 3. GlNLinkHomologyFunctoriality Layers 5, 6 and 8.
 
 ## Layer 5: split specializations
 
@@ -431,7 +420,7 @@ Throughout this layer `(R, φ)` is a coefficient system whose polynomial `P` spl
 ### 5.1 Idempotent colorings of webs
 
 In the idempotent completion `CategoryTheory.Idempotents.Karoubi` of the additive envelope of
-Foams' disk categories over `R` (Gl2LinkHomologyFunctoriality §1.1 at rank `N`), decorate each
+Foams' disk categories over `R` (GlNLinkHomologyFunctoriality §1.1), decorate each
 `a`-labelled facet by the idempotents of §1.3. An *idempotent coloring* of a web assigns to each
 `a`-labelled edge an `a`-element sub-multiset of `Σ`, so that at every vertex the colorings of the
 two thin edges are disjoint as sub-multisets and add up to that of the thick edge. Prove that the
@@ -440,7 +429,7 @@ give zero (Rose–Wedrich, §3.4, non-admissible colorings by multisubsets; Ehri
 Lemma 3.10), and that the colored webs and their shifts form a full subcategory. For split
 separable `P` the endomorphism algebra of each colored web is `R`.
 
-*Needs:* §1.3; Gl2LinkHomologyFunctoriality §1.1; Mathlib `CategoryTheory.Idempotents.Karoubi`,
+*Needs:* §1.3; GlNLinkHomologyFunctoriality §1.1; Mathlib `CategoryTheory.Idempotents.Karoubi`,
 `CategoryTheory.Mat_`.
 
 ### 5.2 The splitting of complexes
@@ -453,13 +442,13 @@ Rose–Wedrich, §5.1, the decomposition of crossing complexes). Deduce that the
 diagram splits as a direct sum over the colorings of its components (Rose–Wedrich, §5.1, the
 decomposition of tangle complexes), compatibly with planar insertion, and that the Reidemeister equivalences of
 §3.1 are diagonal with invertible entries in these decompositions (Ehrig–Tubbenhauer–Wedrich,
-Lemmas 3.18 and 3.19). For general split `P`, prove Rose–Wedrich's tensor product decomposition of each
+Lemmas 3.14 and 3.15). For general split `P`, prove Rose–Wedrich's tensor product decomposition of each
 summand (their §5.2, the splitting of the differential of an idempotent colored summand, and §5.3,
 the isomorphism of the `λ`-colored part of the deformed foam 2-category with the rank-`N_λ` one): the summand of a coloring is isomorphic to the tensor product over the roots `λ` of
 complexes in the undeformed rank-`N_λ` theory, via the identification of the `λ`-colored part of
 the deformed foam category with the rank-`N_λ` foam category.
 
-*Needs:* §§3.1, 5.1; Gl2LinkHomologyFunctoriality §1.3.
+*Needs:* §§3.1, 5.1; GlNLinkHomologyFunctoriality §1.3.
 
 **Checks.**
 - A `1`-labelled positive crossing with both strands colored `λ` gives the colored oriented
@@ -520,7 +509,7 @@ cohomology*, Proposition 4.9, for connected cobordisms between knots).
 
 ### Dependencies
 
-Layers 1–4. Gl2LinkHomologyFunctoriality §§1.1, 1.3. Mathlib: Karoubi envelopes and additive
+Layers 1–4. GlNLinkHomologyFunctoriality §§1.1, 1.3. Mathlib: Karoubi envelopes and additive
 envelopes. Tau Ceti: crossing signs and components of codes.
 
 ## Layer 6: filtrations and spectral sequences
@@ -637,12 +626,12 @@ invariant, determined by the signature (Lewark, Corollary 5.9).
 Prove that `s_2 = s^ℚ`, Rasmussen's invariant (EquivariantKhovanovHomology §7.2), and more
 generally that for every separable quadratic `P` the filtration degrees are `s − 1` and `s + 1`
 (Lewark–Lobb, *New quantum obstructions*, Theorem 1.2; Mackaay–Turner–Vaz), through the comparison
-of the gl(2) foam complex with Khovanov's Bar-Natan complex (Gl2LinkHomologyFunctoriality §§7.1–7.2,
+of the gl(2) foam complex with Khovanov's Bar-Natan complex (GlNLinkHomologyFunctoriality §§7.1–7.2,
 filtered because it preserves both degrees) and EquivariantKhovanovHomology §7.1. Rasmussen's
 invariant over fields of positive characteristic is EquivariantKhovanovHomology's (§7.1) and has no
 counterpart in this layer, whose sources work over `ℂ`.
 
-*Needs:* §7.2; Gl2LinkHomologyFunctoriality §§7.1–7.2; EquivariantKhovanovHomology §§7.1–7.2.
+*Needs:* §7.2; GlNLinkHomologyFunctoriality §§7.1–7.2; EquivariantKhovanovHomology §§7.1–7.2.
 
 ### 7.4 Invariants of general simple-root polynomials and of colored knots
 
@@ -686,7 +675,7 @@ counterpart in this layer, whose sources work over `ℂ`.
 ### Dependencies
 
 Layers 3–6. KhovanovHomology §§7.1, 7.5. GeometricTopology §§4.3, 4.11, Layer 6.1.
-Gl2LinkHomologyFunctoriality §§7.1–7.2. EquivariantKhovanovHomology §§7.1–7.2. Tau Ceti: knot
+GlNLinkHomologyFunctoriality §§7.1–7.2. EquivariantKhovanovHomology §§7.1–7.2. Tau Ceti: knot
 cobordisms, cobordism distance, slice genus, torus knots, braid closures, Seifert states.
 
 ## Scope and ownership
@@ -695,8 +684,7 @@ cobordisms, cobordism distance, slice genus, torus knots, braid closures, Seifer
 universal ring, its specializations and changes of variable, and the split decompositions of the
 circle algebras over every ring with unit gaps (Layer 1); colored tangle complexes and their
 homology over `Λ_N` and every specialization, with their Euler characteristic (Layer 2); their
-invariance, symmetries, connected sums and reduced theories (Layer 3); movie maps up to units
-(Layer 4); idempotent colorings, the splitting of complexes, the split deformation theorem and the
+invariance, symmetries, connected sums and reduced theories (Layer 3); idempotent colorings, the splitting of complexes, the split deformation theorem and the
 generalized Lee theorem with the behaviour of its generators (Layer 5); the quantum filtration, the
 Lee–Gornik spectral sequence, reduced theories and generic deformations (Layer 6); and the
 filtration invariants `j_r`, Lobb's `s_N` with the slice-genus and positive-knot theorems, the
@@ -714,12 +702,12 @@ polynomial of braid closures with its `sl(N)` specializations; filtered spectral
 - [Foams](../Foams/README.md) owns the gl(N) foam evaluation over `Λ_N`, state spaces,
   reconstruction and coefficient transport, the circle algebras `A_(a,N)`, the foam 2-category, its
   duality, the compiler and the disk categories. This roadmap evaluates nothing at the foam level.
-- The Gl2LinkHomologyFunctoriality roadmap owns the DG canopolis of complexes over the foam disk
-  categories with Gaussian elimination and homology functors (its Layer 1, stated at every rank and
-  used here at rank `N`), the labelled tangle diagram carrier (its §2.1), sign-fixed functoriality
-  at `N = 2` in `ℝ³` and `S³`, and the comparison of the gl(2) theory with Khovanov's Bar-Natan
-  theory (its Layer 7). Its crossing complexes, local Reidemeister equivalences and Lee splitting
-  are the cases `N = 2` of §§2.2, 3.1 and 5.1–5.2 here.
+- The GlNLinkHomologyFunctoriality roadmap owns the DG canopolis of complexes over the foam disk
+  categories with Gaussian elimination and homology functors (its Layer 1), the colored tangle
+  diagram carrier (its §2.1), the normalization of the Reidemeister equivalences, the movie maps,
+  functoriality up to scalars and the computation of the scalars, hence sign-fixed functoriality for
+  every `N` in `ℝ³` and, for `1`-labelled links, in `S³` (its Layers 4–6 and 8), and the comparison
+  of the gl(2) theory with Khovanov's Bar-Natan theory (its Layer 7).
 - The EquivariantKhovanovHomology roadmap owns the rank-two theory on Khovanov's Bar-Natan
   complexes: the classification of rank-two Frobenius extensions and their twists, the complexes
   over a general commutative Frobenius algebra, Rasmussen's invariant over every field with its
@@ -735,9 +723,6 @@ polynomial of braid closures with its `sl(N)` specializations; filtered spectral
 
 **Outside this roadmap, with the reason.**
 
-- *Sign-fixed functoriality for `N ≥ 3`* (Ehrig–Tubbenhauer–Wedrich, Theorem 4.5;
-  Morrison–Walker–Wedrich, Theorem 1.1): Layers 5–7 use maps up to units only, and the
-  Gl2LinkHomologyFunctoriality roadmap develops the sign-fixed theory at `N = 2`.
 - *Matrix factorization constructions* (Khovanov–Rozansky, *Matrix factorizations and link
   homology*; Krasner; Wu's colored and equivariant colored theories, *A colored sl(N)-homology for
   links in S³* and *Equivariant colored sl(N)-homology for links*) and their comparison with foams
@@ -777,8 +762,10 @@ polynomial of braid closures with its `sl(N)` specializations; filtered spectral
 
 - The EquivariantKhovanovHomology roadmap derives Lee's theorem from §5.3 at `N = 2` and cites
   §§6.2, 6.3 and 7.3 for the spectral sequence and the parameter independence of `s`.
-- The Gl2LinkHomologyFunctoriality roadmap takes its crossing complexes, Reidemeister equivalences
-  and Lee splitting as the cases `N = 2` of §§2.2, 3.1, 5.1–5.2.
+- The GlNLinkHomologyFunctoriality roadmap consumes §§2.2–2.3 and 3.1–3.2 (crossing complexes,
+  tangle complexes, Reidemeister equivalences and invariance) and §§5.1–5.2 (idempotent colorings
+  and the splitting of complexes), with Conventions 2–5 and §§1.1, 1.3, for its normalization of
+  the Reidemeister equivalences and its computation of the scalars of movie moves.
 
 ## Exact supplier contracts
 
@@ -812,11 +799,13 @@ Schur bases, traces, Frobenius maps and coefficient change); §4.1 (the gl(N) fo
 2-category); §5.1 (spatial duality); §§6.1–6.2 (elementary foams, zip and unzip, merge–split
 adjunctions); §§7.1–7.3 (canopolis, planar operations and disk categories).
 
-### From Gl2LinkHomologyFunctoriality
+### From GlNLinkHomologyFunctoriality
 
-§§1.1–1.4 at rank `N` (shifted additive envelopes, their Karoubi completion and canopolis, the DG
-canopolis of complexes, Gaussian elimination, homology functors and scalar change); §2.1 (labelled
-oriented tangle diagrams and their planar presentations); §§7.1–7.2 (the Bar-Natan–foam equivalence
+§§1.1–1.4 (shifted additive envelopes, their Karoubi completion and canopolis, the DG canopolis of
+complexes, Gaussian elimination, homology functors and scalar change); §2.1 (colored oriented
+tangle diagrams and their planar presentations); §§5.3–5.4, 6.2 (the movie functor and the
+functor on colored link cobordisms in `ℝ³`, for §4.1); Layer 8 (functoriality in `S³`, for §4.2);
+§§7.1–7.2 (the Bar-Natan–foam equivalence
 and the chain-level comparison with Khovanov homology, for §7.3); Conventions (Koszul signs,
 crossings).
 
@@ -828,8 +817,8 @@ crossings).
 ### From KhovanovHomology
 
 §1.6 (open models of tangle diagrams); §§4.2–4.3, 4.6 (planar move relation and dictionary,
-smooth-link invariance); §§7.1, 7.3–7.6 (collared cobordisms, the affine chart, movies, the movie
-presentation, the movie Euler count).
+smooth-link invariance); §§7.1, 7.3, 7.5 (collared cobordisms, the affine chart, the movie
+presentation).
 
 ### From SpectralSequencesAndConvergence
 
@@ -854,8 +843,7 @@ presentation of `T(p, q)`).
   case*, Invent. Math. 174 (2008), 165–232.
 - M. Ehrig, D. Tubbenhauer, P. Wedrich, *Functoriality of colored link homologies*, Proc. Lond.
   Math. Soc. 117 (2018), 996–1040, cited in the numbering of arXiv:1703.06691: Definitions 3.3,
-  3.7, Lemmas 2.28, 3.10, 3.13, 3.18, 3.19, Theorems 3.5, 4.5, Remarks 3.6, 3.8, 4.8,
-  Proposition 4.7, Figure 6.
+  3.7, Lemmas 2.28, 3.10, 3.13, 3.14, 3.15, Theorems 3.5, 4.5, Remarks 3.6, 3.8, Figure 6.
 - B. Gornik, *Note on Khovanov link cohomology*, arXiv:math/0402266: Theorems 1 and 2.
 - M. Khovanov, L. Rozansky, *Matrix factorizations and link homology*, Fund. Math. 199 (2008),
   1–91.
