@@ -459,7 +459,7 @@ in `SL₃(ℤ)` sending `e₀ ↦ e₀ + k(q e₁ + r e₂)` and fixing `e₁`, 
 
 In Luttinger's setting `T` is a Lagrangian torus in a symplectic four-manifold and `Φ` is the
 Lagrangian framing (Auroux–Donaldson–Katzarkov, §2.1, the definition of `X(T, γ, k)` and the
-paragraph after it, which describe the surgery as the gluing sending `[μ]` to `[μ] + k[γ]` and
+paragraphs following it, which describe the surgery as the gluing sending `[μ]` to `[μ] + k[γ]` and
 acting trivially on `H₁(T)`); that the result carries a symplectic form is Luttinger's theorem
 (the proposition of Auroux–Donaldson–Katzarkov, §2.1) and is not
 part of this roadmap (no roadmap here owns Weinstein's Lagrangian neighbourhood theorem). The
@@ -694,7 +694,8 @@ for closed four-manifolds with FourManifolds 1.1's signed signature. Prove:
 
 - **Novikov additivity.** If a closed oriented `4k`-manifold `X` is the union of compact oriented
   `4k`-manifolds `W₁`, `W₂` glued along a union of boundary components `Y = ∂W₁ = −∂W₂`
-  (GeometricTopology 1.3), then `σ(X) = σ(W₁) + σ(W₂)` (Atiyah–Singer III, §7, Proposition 7.1).
+  (GeometricTopology 1.3), then `σ(X) = σ(W₁) + σ(W₂)` (Atiyah–Singer III, §7, Proposition (7.1),
+  the case of the trivial group).
   Route: the image of `H_{2k}(W₁) ⊕ H_{2k}(W₂)` in `H_{2k}(X; ℚ)` and its orthogonal complement,
   the latter carrying a form with a half-rank isotropic subspace coming from `H_{2k}(Y) → H_{2k}(X)`
   and `H_{2k+1}(X, Y)`; a symmetric form with a half-rank isotropic subspace has signature zero.
@@ -935,18 +936,21 @@ Rational symmetric forms and their signature (§4.4).
 ## References
 
 - R. E. Gompf and A. I. Stipsicz, *4-Manifolds and Kirby Calculus*, Graduate Studies in
-  Mathematics 20, AMS, 1999, Section 8.3 (logarithmic transforms; dependence on the image of the
+  Mathematics 20, AMS, 1999, Section 8.3, pp. 310–311 (logarithmic transforms; dependence on the image of the
   meridian), cited in §2.1.
 - R. Fintushel and R. J. Stern, *Knots, links, and 4-manifolds*, Invent. Math. 134 (1998),
   363–400, Section 1 (the definition of knot surgery `X_K` and the paragraph after it: homology,
   intersection pairing and simple connectivity), cited in §5.2.
 - D. Auroux, S. K. Donaldson and L. Katzarkov, *Luttinger surgery along Lagrangian tori and
   non-isotopy for singular symplectic plane curves*, Math. Ann. 326 (2003), 185–203, §2.1 (the
-  definition of `X(T, γ, k)`, its topological description as the gluing `[μ] ↦ [μ] + k[γ]`, and
-  the proposition on the symplectic form), cited in §2.4.
+  definition of `X(T, γ, k)`, its topological description as the gluing `[μ] ↦ [μ] + k[γ]` two
+  paragraphs later, and the proposition on the symplectic form; Definition 2.1 and Proposition 2.2
+  in the arXiv version math/0206005), cited in §2.4.
 - S. Baldridge and P. Kirk, *A symplectic manifold homeomorphic but not diffeomorphic to
   CP² # 3(−CP²)*, Geom. Topol. 12 (2008), 919–940, Section 2, Lemma 4 (the fundamental group
   after `1/k` Luttinger surgery), cited in §4.1.
 - M. F. Atiyah and I. M. Singer, *The index of elliptic operators: III*, Ann. of Math. 87 (1968),
-  546–604, §7, Proposition 7.1 (Novikov additivity of the signature for `4k`-manifolds glued
-  along closed boundary components), cited in §4.4.
+  546–604, §7 (Invariants for free actions), Proposition (7.1), p. 588 (additivity of the
+  `G`-signature, `Sign(G, Y ∪_X Y') = Sign(G, Y) + Sign(G, Y')`, for compact oriented
+  `2n`-dimensional `G`-manifolds `Y`, `Y'` with `∂Y = X = −∂Y'`, attributed there to
+  S. P. Novikov; Novikov additivity is the case of the trivial group with `2n = 4k`), cited in §4.4.
