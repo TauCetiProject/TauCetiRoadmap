@@ -283,10 +283,10 @@ invariance is `(xy − z)² − xy(xy − z) = z² − xyz`. The last item is th
 
 - For `A, B` as in §0.1, `AB − BA = [[1,0],[0,−1]]` has determinant `−1`, and
   `tr⁅A, B⁆ = κ(2, 2, 3) = 4 + 4 + 9 − 12 − 2 = 3 = 2 − (−1)`.
-- `A = B = [[1,1],[0,1]]` commute, `AB − BA = 0`, and `κ(2, 2, 2) = 2`; so do all pairs with a
-  common eigenvector up to the value `2` (the upper triangular pair `[[a, b],[0, a⁻¹]]`,
-  `[[c, d],[0, c⁻¹]]` has `κ = 2`), the reducibility test that GeometricTopology, Part II, §2.2
-  owns.
+- `A = B = [[1,1],[0,1]]` commute, `AB − BA = 0`, and `κ(2, 2, 2) = 2`. More generally an upper
+  triangular pair `[[a, b],[0, a⁻¹]]`, `[[c, d],[0, c⁻¹]]` has unipotent commutator, so
+  `tr⁅A, B⁆ = 2` although the pair need not commute; the converse over a field, the reducibility
+  test, is GeometricTopology, Part II, §2.2's.
 
 *Needs:* §0.1; Tau Ceti `Matrix.SpecialLinearGroup.trace_commutatorElement_fin_two`,
 `Matrix.SpecialLinearGroup.trace_commutatorElement_sub_two_fin_two`; Mathlib `commutatorElement`.
@@ -396,8 +396,8 @@ a nonzero polynomial in the seven traces of `F₃` vanishing identically.
 *Proof sketch.* Item 1: induction on the length of a reduced word, cyclically reduced up to
 conjugation (which preserves traces); `tr(XY) = tr X tr Y − tr(X⁻¹Y)` (§0.1) lowers the number of
 syllables, and §0.4 reduces `γᵐ` to `γ` and `1` with integer coefficients. Item 2: the same
-reduction with `tr(UγVγ) = tr(Uγ) tr(Vγ) − tr(UγV⁻¹γ⁻¹)` rearranges any word into products of
-distinct generators, and §0.3's sum formula, applied repeatedly, sorts them into increasing order.
+reduction with `tr(UγVγ) = tr(Uγ) tr(Vγ) − tr(UV⁻¹)` (§0.1 with `X = Uγ`, `Y = Vγ`) rearranges any
+word into products of distinct generators, and §0.3's sum formula, applied repeatedly, sorts them into increasing order.
 Item 3: for four matrices, `2 tr(ABCD)` is an explicit integer polynomial in traces of products of
 at most three of them (Vogt1889; Magnus1980); induct on the number of distinct generators in a
 product.
@@ -432,8 +432,8 @@ with basis `e = [[0,1],[0,0]]`, `f = [[0,0],[1,0]]`, `h = [[1,0],[0,−1]]` over
   well-defined function on `PGL₂(R) = Matrix.ProjGenLinGroup (Fin 2) R`, whose kernel of
   `GL₂(R) → PGL₂(R)` is the scalars (Mathlib
   `Matrix.GeneralLinearGroup.center_eq_range_scalar`), and `tr c_A|_{𝔰𝔩₂} = τ(A) − 1` descends with
-  it; on `PSL₂`, where only `± tr A` is defined, `τ = tr(A)²` is the invariant
-  GeometricTopology, Part II, §2.3 uses.
+  it; on `PSL₂`, where only `± tr A` is defined, `τ = tr(A)²` is one of the even trace
+  functions of GeometricTopology, Part II, §2.3.
 
 `Suggested.lean` states these as `trace_conjLinear`, `exists_trace_conjLinear_sl` and
 `exists_squaredTrace_PGL`.
