@@ -38,7 +38,14 @@ Canonical automorphic degree `n` means a tensor power of top differentials with 
 
 The connected datum for a semisimple group is a `Gᵃᵈ(ℝ)⁺`-class of `S→Gᵃᵈ_ℝ` satisfying the connected Shimura conditions `(C1)`–`(C3)` (Milne 1983, Appendix, pp.262–263); this is the standing connected adjoint `S`-map convention of Layers 6–7. It need not lift to the simply connected group. For `SL₂` the fundamental `PGL₂` cocharacter is not an integral `SL₂` cocharacter. Connected canonical objects retain their congruence completion and adelic/Galois extension, not just their complex pro-variety. Identity conjugation is trivial; complex conjugation reverses the upper-half-plane marking even when the group twist remains split.
 
-Full elliptic level uses a row `(P,Q)`. Right multiplication by `[[a,b],[c,d]]` gives `(aP+cQ,bP+dQ)`, with pairing raised to `det`. Thus `[[1,1],[0,1]]` sends `(P,Q)` to `(P,P+Q)`, and `[[0,1],[−1,0]]` sends it to `(−Q,P)`. Full fine level requires `N≥3`, fine `Γ₁` requires `N≥4`, and `Γ₀` is coarse at every positive `N`. Use the conventional `K₁(N)` for matrices with `c≡0,d≡1`, fixing the second row covector modulo `N`, in agreement with AdelicAlgebraicGroups §5.2 and Casselman newvector theory. Write `K₁^{pt}(N)` for the point stabilizer `a≡1,c≡0`, fixing the first column `e₁` modulo `N`. Define both in §P.4. Their `SL₂` intersections agree, but the full compact opens are distinct in general and are not related by basis-swap conjugation. Under the specified moduli and complex comparisons, the classical point-marked curve `Y₁(N)` corresponds to `K₁^{pt}(N)`, not to conventional `K₁(N)`; the latter corresponds to `Y_μ(N)`. Section 8.14 states both identifications.
+Full elliptic level uses a column `F=(P,Q)ᵗ`, standardly `(τ/N,1/N)ᵗ` with pairing `ζ_N`.
+Classical left multiplication gives `(aP+bQ,cP+dQ)ᵗ`; finite-adelic right translation
+acts by `F·g=adj(g)F=det(g)g⁻¹F=(dP−bQ,−cP+aQ)ᵗ`. Adjugation reverses products
+and has determinant `det(g)`, so this is a right action with the required pairing law.
+On SL₂ it is inversion; on GL₂ the determinant factor is essential.
+The point projection retains Q and the multiplicative projection inverts
+`⟨Q⟩→μ_N`, `R↦e_N(P,R)`, with `α(e_N(P,Q))=Q`.
+Full fine level requires `N≥3`, fine `Γ₁` requires `N≥4`, and `Γ₀` is coarse at every positive `N`. Use the conventional `K₁(N)` for matrices with `c≡0,d≡1`, fixing the second row covector modulo `N`, in agreement with AdelicAlgebraicGroups §5.2 and Casselman newvector theory. Write `K₁^{pt}(N)` for the point stabilizer `a≡1,c≡0`, fixing the first column `e₁` modulo `N`. Define both in §P.4. Their `SL₂` intersections agree, but the full compact opens are distinct in general and are not related by basis-swap conjugation. Under the specified moduli and complex comparisons, the classical point-marked curve `Y₁(N)` retaining Q corresponds to `K₁^{pt}(N)`, not to conventional `K₁(N)`; the latter corresponds to `Y_μ(N)`. Section 8.14 states both identifications.
 
 For `GL₂` the determinant component datum uses `Y=ℝˣ/ℝ_{>0}={±1}`. At principal `N`-level it has `φ(N)` geometric points and model `μ_N^prim`. Replacing `Y` by one point gives the strict torus datum, with `(ℤ/N)ˣ/{±1}` and the maximal-real cyclotomic model. At `N=3` these sets have two and one points respectively; at `N=1,2` the sign quotient has one point and the formula `φ(N)/2` is inapplicable. All isomorphisms and uniqueness statements retain the specified complex comparison. A normal compactification with the same open is not thereby the specified minimal compactification.
 
@@ -106,6 +113,14 @@ This uses [Local datum foundations, §P.3](#p3-hodge-filtrations-and-reflex-fiel
 ### P.4 Levels and basic examples
 
 **Target.** `TauCeti.Shimura.level_foundations`. Construct the compact-open level interface on the actual finite adelic group supplied by AA.1, with intersections, conjugation and rational component stabilizers. Adopt AdelicAlgebraicGroups §4.3's `Neat.IsNeatLevel` and `Neat.exists_isNeatLevel_le`, including their faithful algebraic representation hypothesis. For the effective domain image of a rationally neat arithmetic subgroup, prove trivial point stabilizers using compactness and neatness; retain the ineffective kernel separately. Construct the `GL₂`, genus-`g` Siegel `(g≥1)`, strict singleton torus and terminal genus-zero examples, with their `S`-maps, domain and reflex-field comparisons. Construct the CM torus from the types of §5.1 when that layer is used; no CM theorem is an input to Layers 0–3. ([Milne, SVI](https://jmilne.org/math/xnotes/svi.pdf), Proposition 3.5, §§5–6 and Example 12.4(b), pp.34,57–70,112.)
+
+**Elliptic datum and level representation.** At i use
+`h_i(a+bi)=[[a,b],[-b,a]]`, and the usual GL₂ action on H±. Its genus-one
+symplectic realization is `ρ(A)=det(A)A⁻ᵗ`, with period map `ℓ_τ(x,y)=xτ+y`.
+Thus `ℓ_i(ρ(h_i(z))v)=zℓ_i(v)`. Fix this representation, Hodge map and
+ordered period basis when constructing the datum; §§5.0 and 8.13 construct the
+corresponding moduli and adelic lattice comparisons. The standard full frame is
+`(τ/N,1/N)ᵗ`, with classical left multiplication and adelic right adjugation.
 
 **Elliptic subgroups.** For every positive integer `N`, define the following subgroups of
 `GL₂(𝔸_f)` using the integral inclusion `GL₂(ℤ̂) ↪ GL₂(𝔸_f)` and reduction modulo `N`:
@@ -1355,7 +1370,12 @@ Earlier constructions used here are 0.5 Finite analytic component decomposition;
 - At full level 2 the automorphism `−1` survives; only coarse moduli is asserted.
 - Changing the integral lattice within the rational symplectic space retains the quasi-isogeny equivalence and its actual level orbit.
 
-**Target.** `TauCeti.Shimura.siegel_moduli_uniformization`. Construct the complex analytic uniformization and universal-family comparison of these charts with the Siegel double quotient of Layers 1–3. Use the Riemann bilinear relations and AbelianSchemesAndArithmeticModuli `A5`, comparing homology, integral lattices, polarizations and finite-adelic levels. Give pullback, morphism and level-change laws. For `g=1` identify this rational Siegel moduli functor with the full ordered-basis elliptic functor of ModularCurves §5B; compare AA.5.2’s adelic/analytic components with the independently supplied ModularCurvesPartII §§1.2–1.5 and §3.14 algebraic-curve uniformization, preserving the ordered basis and pairing value. This identification is constructed here; §§5.11–5.13 and 8.9 verify canonical reciprocity, and §§8.11–8.13 verify the determinant and row-action laws. ([Milne, SVI](https://jmilne.org/math/xnotes/svi.pdf), §6, especially Proposition 6.3, pp.70–71, and Theorem 6.11, p.74; [ModularCurvesPartII](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md), §§1.2–1.5,3.14.)
+**Target.** `TauCeti.Shimura.siegel_moduli_uniformization`. Construct the complex analytic uniformization and universal-family comparison of these charts with the Siegel double quotient of Layers 1–3. Use the Riemann bilinear relations and AbelianSchemesAndArithmeticModuli `A5`, comparing homology, integral lattices, polarizations and finite-adelic levels. Give pullback, morphism and level-change laws. For `g=1`, use the representation `ρ(A)=det(A)A⁻ᵗ` to identify the GL₂ datum
+with its genus-one symplectic realization, and the ordered period map
+`ℓ_τ(x,y)=xτ+y`. This specifies the level representation at its construction,
+including its Hodge map and polarization. In an integral principal-level chart,
+right precomposition by `ρ(u)` on the level is exactly `F↦adj(u)F` on its column
+of torsion sections. Identify this rational Siegel moduli functor with the full ordered-basis elliptic functor of ModularCurves §5B; compare AA.5.2’s adelic/analytic components with the independently supplied ModularCurvesPartII §§1.2–1.5 and §3.14 algebraic-curve uniformization, preserving the ordered basis and pairing value. This identification is constructed here; §§5.11–5.13 and 8.9 verify canonical reciprocity, and §§8.11–8.13 verify the determinant and adjugate right-action laws. ([Milne, SVI](https://jmilne.org/math/xnotes/svi.pdf), §6, especially Proposition 6.3, pp.70–71, and Theorem 6.11, p.74; [ModularCurvesPartII](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md), §§1.2–1.5,3.14.)
 
 *Needs:* §§P.4, 1.1–1.4, 2.7, 3.3 and 3.4a (the Siegel datum and its double quotient, level maps and
 translations, its algebraization at neat level and its coarse finite quotients);
@@ -1369,7 +1389,7 @@ and fixed pairing); AdelicAlgebraicGroups §5.2 (`GL₂` over `ℚ` and principa
 **Checks.**
 
 - At genus one all elliptic curves carry the canonical principal polarization, including the universal full-level family.
-- The determinant of a row-basis change raises the Weil pairing to that determinant; a basis swap inverts it.
+- Both classical left multiplication and adelic right adjugation raise the Weil pairing to the matrix determinant; exchanging P and Q inverts it.
 - The genus-zero terminal datum and `Spec ℚ` are constructed directly, without a nonempty full-CM algebra.
 
 ### 5.1 CM types, reflex fields and reflex norms
@@ -2667,7 +2687,7 @@ Prove `GL2Modular.full_level_is_canonical` as follows. For `N≥3`, the `ℚ`-sc
 
 Throughout this result, `N≥3`; `GL₂` datum is the standard homology-weight minus one datum of §P.4. The fine generic-fibre full-level moduli scheme and analytic comparison are the suppliers' actual constructions.
 
-Identify `GL₂=GSp2` and an elliptic curve with its canonical principal polarization. Prove the genus-one comparison of §5.0 Siegel moduli with ModularCurves's `Y_full(N)`, retaining the determinant/Weil-pairing convention. Section 5.0 and ModularCurvesPartII §§1.2–1.5 compare homology, Tate modules and the ordered level basis with the Layer 3 complex variety.
+Use §5.0’s genus-one symplectic realization `ρ(A)=det(A)A⁻ᵗ` and identify an elliptic curve with its canonical principal polarization. Prove the genus-one comparison of §5.0 Siegel moduli with ModularCurves's `Y_full(N)`, retaining the determinant/Weil-pairing convention. Section 5.0 and ModularCurvesPartII §§1.2–1.5 compare homology, Tate modules and the ordered level basis with the Layer 3 complex variety.
 
 Apply §§5.11–5.13 to verify the normalized CM action on the represented elliptic special pairs and their Tate levels.
 
@@ -2690,7 +2710,7 @@ Throughout this result, `N≥3`; full `H±` datum and principal adelic level; no
 
 Use §§8.9 and 4.12 to descend the complex moduli identification to a `ℚ`-isomorphism.
 
-Use the existing AA.5 principal-level component calculation and ModularCurvesPartII §3.14 comparison to identify its complex effect with the double-quotient formula. Choose the standard full-level marking `(P,Q)=(1/N,−τ/N)`, of pairing `ζ_N`, so its projections give the standard point and multiplicative markings on `E_τ` without changing `τ` or the differential.
+Use the existing AA.5 principal-level component calculation and ModularCurvesPartII §3.14 comparison to identify its complex effect with the double-quotient formula. Choose the standard full-level marking `(P,Q)ᵗ=(τ/N,1/N)ᵗ`, of pairing `ζ_N`, so its projections give the standard point and multiplicative markings on `E_τ` without changing `τ` or the differential.
 
 Verify compatibility with the universal elliptic family/level interpretation through §5.0.
 
@@ -2735,7 +2755,7 @@ Throughout this result, the fibre is formed after cyclotomic base change; its sc
 
 Use §8.11 and the functoriality of fibre products to restrict `GL2Modular.full_level_iso`.
 
-Apply ModularCurvesPartII §§1.2–1.5 and ModularCurvesPartII §3.14 fixed-pairing uniformization with the calibrated basis: if `ζ=ζ_ref^u`, replace the first standard torsion generator by `u` times it.
+Apply ModularCurvesPartII §§1.2–1.5 and ModularCurvesPartII §3.14 fixed-pairing uniformization with the calibrated basis: if `ζ=ζ_ref^u`, use right `diag(u,1)`, which multiplies Q by u and leaves P fixed.
 
 Import ModularCurvesPartII §4.10 open connectedness and smooth-curve irreducibility. This has no compactification prerequisite.
 
@@ -2748,25 +2768,52 @@ Import ModularCurvesPartII §4.10 open connectedness and smooth-curve irreducibi
 
 This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.11 Determinant is the Weil-pairing morphism](#811-determinant-is-the-weil-pairing-morphism); [ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurvesPartII, §4.10, geometric connectedness of a fixed-pairing curve](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#410-geometric-connectedness-of-a-fixed-pairing-curve); [ComplexComparisonPartII, §C−1.1, analytic spaces and analytification](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#c-11-analytic-local-models-and-scheme-analytification) and [ComplexComparisonPartII, Layer C0, coherent analytic modules](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c0-coherent-analytic-modules-and-coherent-analytification); [ModularCurves, 5b full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5b-full-ordered-bases-and-fixed-pairing); `CategoryTheory.Over.pullback`, with the exact supplier contracts above.
 
-### 8.13 Row-basis and adelic right actions
+### 8.13 Column frames and adelic right actions
 
-Prove `GL2Modular.row_basis_right_translation` as follows. For `N≥3` and `u` in `GL₂(ℤ̂)` with reduction `[[a,b],[c,d]]`, right translation `[x,A]→[x,A u]` corresponds under `GL2Modular.full_level_iso` to `(P,Q)→(aP+cQ,bP+dQ)`. The Weil pairing changes by exponent `det(u mod N)`, so this map sends `Y(N,ζ)` to `Y(N,ζ^{det u})`. General finite-adelic `g` is compared through the two isogeny legs at the intersection level, not by pretending `g` has an integral reduction.
+Prove `GL2Modular.frame_right_translation`. For `N≥3` and `u∈GL₂(ℤ̂)` reducing to
+`[[a,b],[c,d]]`, right translation `[τ,A]↦[τ,Au]` corresponds under
+`GL2Modular.full_level_iso` to
 
-Throughout this result, the source `K(N)` is normalized by `GL₂(ℤ̂)`; full-level bases use the ModularCurves row convention.
+```text
+(P,Q)ᵗ·u = adj(u)(P,Q)ᵗ = (dP−bQ,−cP+aQ)ᵗ.
+```
 
-Write the level as `η:V(𝔸_f)→V_f(E)`. Milne 6.3 identifies it with `[ah,a η]`. Replacing `η` by `η` composed with `u` changes `a η` to `(a η)u`.
+The pairing changes by `det(u mod N)`, taking `Y(N,ζ)` to `Y(N,ζ^{det u})`.
+Prove composition with `adj(uv)=adj(v)adj(u)`. This is the actual tower right
+translation, not ordinary left multiplication and not inverse-only GL₂ action.
 
-Evaluate precomposition on the two standard column generators: columns of `u` give `aP+cQ` and `bP+dQ`. Thus the ordered basis is a row with right multiplication. In the standard complex frame `(1/N,−τ/N)`, an integral determinant-one row label `γ` acts by `τ↦γ⁻¹τ=(dτ−b)/(a−cτ)`, with fibre multiplier `(a−cτ)⁻¹`. Thus a usual left-action label is the inverse row label; forgetful maps retain the original parameter and differential.
+Use the level representation of §5.0 from the outset. Explicitly, for rational `γ∈GL₂(ℚ)` between the corresponding components of H±, `ℓ_(γτ)(ρ(γ)v)=det(γ)ℓ_τ(v)/(cτ+d)`.
+For a finite adelic A put `L_A=ℚ²∩ρ(A)ℤ̂²` and use the elliptic curve
+`ℂ/ℓ_τ(L_A)`. The level is the completion identification supplied by `ρ(A)`;
+its level-N sections are the images of its two standard generators in `L_A/NL_A`, interpreted in `(1/N)L_A/L_A`.
+Prove invariance under `[τ,A]∼[γτ,γA]` with the displayed fibre scalar.
+At A=1 this is exactly `F_τ=(τ/N,1/N)ᵗ`. Right integral u preserves the lattice
+and changes its generator column by `ρ(u)ᵗ=adj(u)`, proving the required action
+on every integral chart. For all A the same representation and lattice formula
+supply the comparison; no supplementary change of frame is inserted.
+This is the genus-one specialization of the Siegel moduli construction and its
+precomposition law (Milne, Proposition 6.3), with the representation specified in §5.0.
 
-Use ModularCurves Weil-pairing bilinearity for the determinant exponent. For nonintegral `g` use ModularCurvesPartII §§7.1a, 7.3–7.4 and 9.1–9.3 isogeny/Hecke comparison and the actual intersection-level span.
+For classical left `γ∈SL₂(ℤ)`, multiplication `γF_τ` is carried to `F_(γτ)` by
+`z↦z/(cτ+d)`. For adelic right γ, the period is `γ⁻¹τ` and the fibre multiplier
+is `(a−cτ)⁻¹`. The point, multiplicative and cyclic forgetful maps retain the
+original elliptic family, parameter and differential.
+
+For nonintegral g compare the two genuine isogeny legs at the intersection level,
+using ModularCurvesPartII §§7.1a, 7.3–7.4 and 9.1–9.3. A nonintegral matrix has
+no reduction modulo N; no direct finite-frame action is asserted for it.
 
 **Checks.**
 
-- For `u=[[1,1],[0,1]]` the basis goes to `(P,P+Q)`, not `(P+Q,Q)`.
-- For `u=[[0,1],[-1,0]]` the basis goes to `(-Q,P)`; determinant is one and pairing stays fixed.
-- For `diag(v,1)`, pairing is raised to `v` and the component changes unless `v=1 mod N`.
+- Right T gives `(P−Q,Q)ᵗ`, period `τ−1`; classical left T gives `(P+Q,Q)ᵗ`, period `τ+1`.
+- Right `[[0,1],[-1,0]]` gives `(-Q,P)ᵗ` and preserves the pairing.
+- Right `diag(v,1)` gives `(P,vQ)ᵗ`, pairing `ζ^v`, and leaves the multiplicative marking fixed.
+- Right `[[1,b],[0,d]]` fixes Q; right `[[a,b],[0,1]]` fixes the multiplicative marking.
+- At A=1 the standard cusp has `q=exp(2πiτ)`, canonical `μ_N⊂Tate(q)` and
+  `dt/t=2πi dz`; the forgetful differential multiplier is one.
 
-([J. S. Milne, Introduction to Shimura varieties](https://jmilne.org/math/xnotes/svi.pdf), 6.3, pp.70–71; [Tau Ceti contributors, Tau Ceti roadmap: Modular curves](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md), Conventions, item 5: Full level and actions.)
+([Milne, Introduction to Shimura varieties](https://jmilne.org/math/xnotes/svi.pdf),
+Proposition 6.3, pp.70–71; ModularCurves Convention 5 and ModularCurvesPartII §§3.13–3.14.)
 
 This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.11 Determinant is the Weil-pairing morphism](#811-determinant-is-the-weil-pairing-morphism); [8.2 Right translation laws on the algebraic tower](#82-right-translation-laws-on-the-algebraic-tower); [8.4 Algebraic Hecke correspondence](#84-algebraic-hecke-correspondence); [ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125); [ModularCurves, 5b full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5b-full-ordered-bases-and-fixed-pairing), with the exact supplier contracts above.
 
@@ -2799,7 +2846,7 @@ The diagram from this analytic quotient to the analytification of the canonical 
 and then through `mu_iso` agrees with this `μ_N`-marked uniformization, including the
 local families, rather than merely identifying the underlying complex curves. Use the
 complex comparison of ModularForms §10D and the standard full frame
-`(1/N,−τ/N)` of ModularCurvesPartII §3.14. Its point and multiplicative projections
+`(τ/N,1/N)ᵗ` of ModularCurvesPartII §3.14. Its point and multiplicative projections
 retain the same elliptic curve, parameter `τ` and differential. No extra S change
 is inserted on passing from full level. Neither choosing a root of unity
 to identify markings on the same curve nor composing `gamma1_iso` with Atkin–Lehner
@@ -2812,9 +2859,9 @@ supplied by ModularCurves §§5.1–5.1a, not reconstructed here.
 
 Choose a full principal level `M` divisible by `N` with `M≥3` and pass to the finite
 quotient of its level problem by the appropriate stabilizer. For the point quotient
-retain `P`. For the multiplicative quotient let `C=⟨P⟩` and define `α : μ_N ≅ C ↪ E[N]`
-as the inverse of the Weil-pairing character `C ⟶ μ_N`, `P′ ↦ e_N(P′,Q)`. Thus
-`α(e_N(P,Q))=P`, without choosing a primitive root. Prove that this construction descends
+retain `Q`. For the multiplicative quotient let `C=⟨Q⟩` and define `α : μ_N ≅ C ↪ E[N]`
+as the inverse of the Weil-pairing character `C ⟶ μ_N`, `R ↦ e_N(P,R)`. Thus
+`α(e_N(P,Q))=Q`, without choosing a primitive root. Prove that this construction descends
 precisely through the subgroup `c=0,d=1` and agrees with ModularCurves §5.1a's representing
 property. Quotients at a multiple `M` first reduce the frame to level `N`.
 
@@ -2829,16 +2876,16 @@ Use ModularCurvesPartII §§7.1a, 7.3–7.4 and 9.1–9.3 and ModularCurvesPartI
 - AdelicAlgebraicGroups §5.2's `K₁(N)` is exactly our `K₁(N)`, with `c≡0,d≡1`.
   It is not `K₁^{pt}(N)`. Both have discrete subgroup `Γ₁(N)`, but their universal markings
   and corresponding algebraic moduli problems are different.
-- For a full frame with `e_N(P,Q)=ζ`, the multiplicative quotient has `α(ζ)=P`.
-  Replacing `(P,Q)` by `(aP,bP+Q)` replaces the pairing by `ζ^a` and `P` by `aP`, hence
-  leaves `α` unchanged. Fixing `P` instead gives the other stabilizer.
+- For a full frame with `e_N(P,Q)=ζ`, the multiplicative quotient has `α(ζ)=Q`.
+  Right `[[a,b],[0,1]]` gives `(P−bQ,aQ)ᵗ`, pairing `ζ^a`, and the same α.
+  Right `[[1,b],[0,d]]` instead fixes Q and gives the point stabilizer.
 - At the standard complex cusp, `α_τ` is the canonical `μ_N` inside `Tate(q)` under
   `t=exp(2πiu)`. Inserting Atkin–Lehner changes `τ` to `−1/(Nτ)` and fails the required
   uniformization diagram.
 
 ([Tau Ceti contributors, Tau Ceti roadmap: Modular curves](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md), Layer 5A: Tate normal form and `Y₁(N)` for `N≥4`; [J. S. Milne, Introduction to Shimura varieties](https://jmilne.org/math/xnotes/svi.pdf), 5.29 and 13.7, pp.65,119.)
 
-This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.3 Finite level maps and effective deck groups](#83-finite-level-maps-and-effective-deck-groups); [8.13 Row-basis and adelic right actions](#813-row-basis-and-adelic-right-actions); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125); [ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent); [ModularCurves, 5a tate normal form and y₁n for n4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5a-tate-normal-form-and-y₁n-for-n4); [AlgebraicModuliForArithmeticGeometry, §5.4, closures and normalization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#54-closures-and-normalization), with the exact supplier contracts above.
+This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.3 Finite level maps and effective deck groups](#83-finite-level-maps-and-effective-deck-groups); [8.13 Column frames and adelic right actions](#813-column-frames-and-adelic-right-actions); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125); [ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent); [ModularCurves, 5a tate normal form and y₁n for n4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5a-tate-normal-form-and-y₁n-for-n4); [AlgebraicModuliForArithmeticGeometry, §5.4, closures and normalization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#54-closures-and-normalization), with the exact supplier contracts above.
 
 The multiplicative comparison additionally uses [§P.4](#p4-levels-and-basic-examples)
 for the two actual compact open subgroups; [ModularCurves §5.1a](../ModularCurves/README.md#51a-multiplicative-level-and-y_μn)
@@ -2865,7 +2912,7 @@ Use ModularCurves `9E` and ModularCurvesPartII §3.14 and ModularCurvesPartII §
 
 ([J. S. Milne, Modular Functions and Modular Forms](https://www.jmilne.org/math/CourseNotes/MF.pdf), 8.6, p.100; [Tau Ceti contributors, Tau Ceti roadmap: Modular curves](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md), Layer 9E: the coarse `j`-line and `Y₀(N)`.)
 
-This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.3 Finite level maps and effective deck groups](#83-finite-level-maps-and-effective-deck-groups); [8.13 Row-basis and adelic right actions](#813-row-basis-and-adelic-right-actions); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent); [ModularCurves, 9e the coarse j line and y₀n](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9e-the-coarse-j-line-and-y₀n); [AlgebraicModuliForArithmeticGeometry, §5.4, closures and normalization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#54-closures-and-normalization); [ModularCurves, 9d coarse moduli schemes and finite quotients](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9d-coarse-moduli-schemes-and-finite-quotients), with the exact supplier contracts above.
+This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.3 Finite level maps and effective deck groups](#83-finite-level-maps-and-effective-deck-groups); [8.13 Column frames and adelic right actions](#813-column-frames-and-adelic-right-actions); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent); [ModularCurves, 9e the coarse j line and y₀n](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9e-the-coarse-j-line-and-y₀n); [AlgebraicModuliForArithmeticGeometry, §5.4, closures and normalization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#54-closures-and-normalization); [ModularCurves, 9d coarse moduli schemes and finite quotients](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9d-coarse-moduli-schemes-and-finite-quotients), with the exact supplier contracts above.
 
 ### 8.16 Minimal compactification of the full modular curve
 
@@ -3000,13 +3047,13 @@ Identify cusp formal maps using §8.20 and ModularCurvesPartII §§4.1–4.8, 5.
 
 **Checks.**
 
-- For an integral unipotent at principal level the first generator stays `P` and the second becomes `P+Q`.
+- For an integral unipotent at principal level right T gives `(P−Q,Q)ᵗ`, while classical left T gives `(P+Q,Q)ᵗ`.
 - For a nonintegral adelic prime isogeny, compare both legs rather than a putative automorphism of `Y_full(N)`.
 - For prime `N≥5` diamonds with `H ≤ (ℤ/N)^×/{±1}`, verify the ModularCurves Layer 10 quotient range; use ModularCurvesPartII §§5.2, 5.15–5.16 and 5.19 for full/composite compact levels.
 
 ([J. S. Milne, Introduction to Shimura varieties](https://jmilne.org/math/xnotes/svi.pdf), 5.29, pp.65–66; 6.3, pp.70–71; 13.6–13.8, pp.118–119; [Richard Pink, Arithmetical Compactification of Mixed Shimura Varieties](https://people.math.ethz.ch/~pink/ftp/phd/PinkDissertation.pdf), 12.3(b), p.197.)
 
-This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.11 Determinant is the Weil-pairing morphism](#811-determinant-is-the-weil-pairing-morphism); [8.12 Fixed-pairing fibre over a primitive root](#812-fixed-pairing-fibre-over-a-primitive-root); [8.13 Row-basis and adelic right actions](#813-row-basis-and-adelic-right-actions); [8.14 Gamma-one modular curve comparison](#814-gamma-one-modular-curve-comparison); [8.15 Gamma-zero coarse modular curve comparison](#815-gamma-zero-coarse-modular-curve-comparison); [8.4 Algebraic Hecke correspondence](#84-algebraic-hecke-correspondence); [8.19 Functoriality on minimal compactifications](#819-functoriality-on-minimal-compactifications); [8.20 Modular cusp loci and Tate parameters](#820-modular-cusp-loci-and-tate-parameters); [ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125); [ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent); [ModularCurvesPartII, §§4.1–4.8, 5.11 and 6.3, formal cusps and cusp fields](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#63-cusp-fields-and-pairing-components); [AlgebraicModuliForArithmeticGeometry, §3.5, polarized descent, with local §4.9b field descent](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#35-geometric-comparisons-and-polarized-descent), with the exact supplier contracts above.
+This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.11 Determinant is the Weil-pairing morphism](#811-determinant-is-the-weil-pairing-morphism); [8.12 Fixed-pairing fibre over a primitive root](#812-fixed-pairing-fibre-over-a-primitive-root); [8.13 Column frames and adelic right actions](#813-column-frames-and-adelic-right-actions); [8.14 Gamma-one modular curve comparison](#814-gamma-one-modular-curve-comparison); [8.15 Gamma-zero coarse modular curve comparison](#815-gamma-zero-coarse-modular-curve-comparison); [8.4 Algebraic Hecke correspondence](#84-algebraic-hecke-correspondence); [8.19 Functoriality on minimal compactifications](#819-functoriality-on-minimal-compactifications); [8.20 Modular cusp loci and Tate parameters](#820-modular-cusp-loci-and-tate-parameters); [ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125); [ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent); [ModularCurvesPartII, §§4.1–4.8, 5.11 and 6.3, formal cusps and cusp fields](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#63-cusp-fields-and-pairing-components); [AlgebraicModuliForArithmeticGeometry, §3.5, polarized descent, with local §4.9b field descent](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#35-geometric-comparisons-and-polarized-descent), with the exact supplier contracts above.
 
 ### 8.22 General-data canonical tower
 
@@ -3161,7 +3208,7 @@ The following contracts specify mathematical inputs, within the scope of their n
 
 **[InverseGaloisAndArithmeticFundamentalGroups, §§IG.2.4 and IG.2.7, Hilbert specialization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/InverseGaloisAndArithmeticFundamentalGroups/README.md#ig27-weak-approximation-local-conditions-and-norm-pullbacks).** Use Hilbert subsets defined by integral finite étale covers and Hilbert specialization with local conditions over `ℚ`. For the incidence `W → V` retain the constant field `E(D)`: its geometric irreducibility is over `E(D)`, so `W×_{E(D)}L` remains integral for each finite `L/E(D)`. Connected specialization of that cover at `v∈V(Q)` in the prescribed real open gives linear disjointness over `E(D)`. No geometric irreducibility of `W/Q` is required.
 
-**[ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison).** Uniformisation `E(ℂ) ≅ ℂ/Λ` with `H₁(E,ℤ) = Λ`, compatible with Tate modules and full level-`N` bases, and the analytic formula for the scheme-theoretic Weil pairing; in particular the reference root `ζ_ref = e_N(1/N, −τ/N)` of the standard full frame on `ℂ/(ℤ τ + ℤ), Im τ > 0`, is independent of `τ` (this calibration fixes the root convention of Layer 8).
+**[ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison).** Uniformisation `E(ℂ) ≅ ℂ/Λ` with `H₁(E,ℤ) = Λ`, compatible with Tate modules and full level-`N` bases, and the analytic formula for the scheme-theoretic Weil pairing; in particular the reference root `ζ_ref = e_N(τ/N, 1/N)` of the standard full frame on `ℂ/(ℤ τ + ℤ), Im τ > 0`, is independent of `τ` (this calibration fixes the root convention of Layer 8).
 
 **[ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level).** Analytic uniformization of the full ordered level `N ≥ 3`, fixed-pairing, `Γ₁ (N ≥ 4)` and coarse `Γ₀` (every `N > 0`) curves as isomorphisms, with the ordered-basis determinant identified with the chosen root of unity. Import [AdelicAlgebraicGroups §5.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#52-gl₂-over-ℚ-and-principal-levels) separately for its adelic/analytic component calculation. Their comparison is constructed here in §§5.0 and 8.9–8.13, including the genus-one moduli identification, full-level components and determinant/Weil-pairing laws.
 
@@ -3169,7 +3216,7 @@ The following contracts specify mathematical inputs, within the scope of their n
 
 **[ModularCurvesPartII, §4.10, geometric connectedness of a fixed-pairing curve](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#410-geometric-connectedness-of-a-fixed-pairing-curve).** Open fixed-pairing fibre geometrically connected and irreducible, deduced from `Γ(N)` quotient without importing arithmetic compactification.
 
-**[ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125).** The basic isogeny correspondences on the modular curves (both legs as moduli maps), their description on the upper half-plane, and the pullback and trace normalization of the Hecke action on differentials. Layer 8 supplies the adelic dictionary for nonintegral `g` through its row-basis comparison; ModularCurvesPartII supplies the geometric isogeny legs and their action on differentials.
+**[ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125).** The basic isogeny correspondences on the modular curves (both legs as moduli maps), their description on the upper half-plane, and the pullback and trace normalization of the Hecke action on differentials. Layer 8 supplies the adelic dictionary for nonintegral `g` through its column-frame and adjugate-action comparison; ModularCurvesPartII supplies the geometric isogeny legs and their action on differentials.
 
 **[ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent).** Compatibility of the analytic–algebraic comparison with level changes, diamond operators and complex conjugation; fields of definition of the components and of the canonical cusp. Residue fields of all cusps come from ModularCurvesPartII §§4.1–4.8, 5.11 and 6.3.
 
@@ -3177,9 +3224,9 @@ The following contracts specify mathematical inputs, within the scope of their n
 
 **[ModularCurvesPartII, §§4.1–4.8, 5.11 and 6.3, formal cusps and cusp fields](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#63-cusp-fields-and-pairing-components).** Normal proper generalized-elliptic compactification, boundary subscheme and formal Tate charts over actual cusp residue fields, compatible with the full/coarse open and all finite legs.
 
-**[ModularCurves, 5b full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5b-full-ordered-bases-and-fixed-pairing).** Existing full ordered-basis scheme for `N ≥ 3` and its row-action/Weil-pairing convention; fixed-pairing model after cyclotomic base change. ModularCurvesPartII §§1.2–1.5 and ModularCurvesPartII §3.14 supply the analytic comparison.
+**[ModularCurves, 5b full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5b-full-ordered-bases-and-fixed-pairing).** Existing full ordered-basis scheme for `N ≥ 3` and its classical left and adjugate right actions and Weil-pairing convention; fixed-pairing model after cyclotomic base change. ModularCurvesPartII §§1.2–1.5 and ModularCurvesPartII §3.14 supply the analytic comparison.
 
-**[ModularCurves, 5a tate normal form and y₁n for n4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5a-tate-normal-form-and-y₁n-for-n4).** Existing fine `Γ₁` moduli scheme for `N ≥ 4` with a point of exact order; the `K₁^{pt}` stabilizer dictionary uses the first row-basis generator; conventional
+**[ModularCurves, 5a tate normal form and y₁n for n4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5a-tate-normal-form-and-y₁n-for-n4).** Existing fine `Γ₁` moduli scheme for `N ≥ 4` with a point of exact order; the `K₁^{pt}` stabilizer dictionary retains the second column-frame generator Q; conventional
 `K₁` instead gives `Y_μ(N)` under the specified comparison.
 
 **[ModularCurves, §5.1a, multiplicative level and Y_μ(N)](../ModularCurves/README.md#51a-multiplicative-level-and-y_μn).**
