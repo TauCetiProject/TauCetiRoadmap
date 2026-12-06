@@ -105,7 +105,9 @@ the canonical bases.
    rightmost strand acts last, as in KLRAlgebras §6.2: `[R^Λ(ν)e(𝐢)] = F_{iₙ} ⋯ F_{i₁}[R^Λ(0)]`.
 9. **The bilinear form on weights (Layers 6–9).** For finite type, `(−, −)` is the symmetric form
    on the weight lattice with `(αᵢ, αⱼ) = dᵢaᵢⱼ` and `(αᵢ, μ) = dᵢ⟨hᵢ, μ⟩`, so
-   `(ϖᵢ, ϖⱼ) = dⱼ(a⁻¹)ᵢⱼ`, valued in `(1/D)ℤ` for `D = det a`. Webster writes it `⟨−, −⟩`. `ρ` and
+   `(ϖᵢ, ϖⱼ) = dᵢ(a⁻¹)ᵢⱼ = dⱼ(a⁻¹)ⱼᵢ`, valued in `(1/D)ℤ` for `D = det a`. Webster writes it
+   `⟨−, −⟩` and normalizes it so that the shortest root has `(α, α) = 2`, that is, `dᵢ = 1` for the
+   short simple roots of each component; Layers 6–9 use this symmetrizer. `ρ` and
    `ρ^∨` are the half sums of positive roots and coroots, `λ* = −w₀λ`. A dominant `λ` is
    *minuscule* if every weight of `V(λ)` lies in the Weyl group orbit of `λ` (Webster §8.1). Categories in Layers 6–8
    are graded by `(1/D)ℤ` (Webster §7), and their Grothendieck groups are modules over
@@ -155,7 +157,7 @@ in boldface omitted), with `p(1, i, 2) = Fv ⊗ v` and `p(1, 2, i) = F(v ⊗ v) 
 
 Let `τ` be the `q ↦ q⁻¹` semilinear anti-automorphism of `U` with `τ(Eᵢ) = vᵢKᵢFᵢ`,
 `τ(Fᵢ) = vᵢKᵢ⁻¹Eᵢ`, `τ(K_y) = K_{−y}` (`Kᵢ = K_{dᵢhᵢ}`): Webster's anti-automorphism (Webster,
-(4.4): `τ(Eᵢ) = qᵢ⁻¹K̃_{−i}Fᵢ`, `τ(Fᵢ) = qᵢ⁻¹K̃ᵢEᵢ`, `τ(K_μ) = K_{−μ}`) conjugated by the bar
+(3.30): `τ(Eᵢ) = qᵢ⁻¹K̃_{−i}Fᵢ`, `τ(Fᵢ) = qᵢ⁻¹K̃ᵢEᵢ`, `τ(K_μ) = K_{−μ}`) conjugated by the bar
 involution of `U`, as forced by the Euler form of Layer 3. Define `⟨−, −⟩_λ` on `V(λ)`,
 conjugate-linear (`q ↦ q⁻¹`) in the first argument and linear in the second, as the unique family of
 forms, for all sequences `λ`, such that (a) distinct weight spaces are orthogonal and
@@ -181,7 +183,7 @@ Shapovalov forms (Webster, the paragraph before Prop. 4.33; Θ from QuantumGroup
 Define the bar involution `ψ_λ` on `V_𝒜(λ)`: the unique `q ↦ q⁻¹` semilinear map with
 `ψ(u x) = ū ψ(x)` for `u` in the divided-power form and `ψ(x ⊗ v_{λ_ℓ}) = ψ(x) ⊗ v_{λ_ℓ}`, starting
 from `ψ(1) = 1` on `V_𝒜(∅)` (Lusztig's `Ψ`; Webster, *Canonical bases and higher representation
-theory*, proof of Prop. 7.5(3), which proves uniqueness from these two properties). Order the
+theory*, proof of Prop. 7.3(3), which proves uniqueness from these two properties). Order the
 standard basis `{s(w)}` of 0.1 by the dominance order of Layer 4.1. Following Webster (*Canonical
 bases*, Def. 1.7) a basis `{b_c}` of `V_𝒜(λ)` indexed by the standard basis `{a_c}` is *canonical*
 if each `b_c` is `ψ`-invariant, `b_c ∈ a_c + Σ_{c′ > c} 𝒜 a_{c′}` (the direction in which classes of
@@ -344,7 +346,7 @@ crossing (Webster writes the shift as `(−μ^i)`); prove the sign of the shift 
 Prove that the 2-category `𝒰(𝔤)` of the TwoKacMoodyAlgebras roadmap acts on `⊕_ν T^λ(ν)-gmod`,
 sending the weight `|λ| − ν` to `T^λ(ν)`-gmod, `Fᵢ` and `Eᵢ` to `𝔉ᵢ` and `𝔈ᵢ`, and the dot and
 crossing 2-morphisms on `Fᵢ`, `FᵢFⱼ` to right multiplication by the dot and crossing on the new
-black strands (Webster, Thm. 4.31), with `y` locally nilpotent on `𝔉ᵢ`. Route (Webster §4.5):
+black strands (Webster, Thm. 4.31), with `y` locally nilpotent on `𝔉ᵢ`. Route (Webster §§4.5–4.6):
 the double tensor product algebra `DT^λ` of diagrams with black strands of both orientations and the
 red strands `λ` (Webster, Def. 4.26), the action of `𝒰` on `DT^λ`-modules (Thm. 4.28), the
 isomorphism `T^λ ≅ e₋DT^λe₋` and the Morita equivalence `DT^λ ∼ T^λ` (Lemma 4.29, Thm. 4.30). For
@@ -413,7 +415,7 @@ categorifies the tensor product, and its projective-injectives (4.3) the summand
   simple `T^λ`-modules, up to shift. Every simple module is absolutely irreducible and isomorphic
   to its dual `L^★` (Webster, Prop. 5.11), the dual defined with `★` and `𝕜`-linear duality.
 - Standard filtrations of projectives (Webster, Prop. 5.21): `P(w)` has a filtration indexed by the
-  set `Φ` of Webster §5.5 with subquotients standard modules.
+  set `Φ` of Webster §5.4 with subquotients standard modules.
 - Finite-dimensionality of `T^λ(ν)` over `𝕜` (1.4), from Lemma 5.25 (`P(w) → P(w₀)` is injective)
   and Prop. 5.31 (`End(P⁰) ≅ R^{|λ|}`).
 - `T^λ(ν)` and `T̃^λ(ν)` are standardly stratified, with standard modules the standard quotients of
@@ -710,10 +712,10 @@ subcategory `O^𝔭_λ` (Webster, Prop. 9.11); the equivalence has a graded lift
 functors and cups and caps match Enright–Shelton functors (Webster, Prop. 9.18, Prop. 9.20), and the
 invariants agree with those of Sussan and Mazorchuk–Stroppel for labels `ω₁`, `ω_{n−1}` (Webster,
 Prop. 9.21). Independently, parabolic category `O` for `gl_N` is a tensor product categorification of
-`⋀^{m₁}ℂ^m ⊗ ⋯ ⊗ ⋀^{m_ℓ}ℂ^m` (Losev–Webster, Def. 3.12), so the equivalence also follows from 5.2.
+`⋀^{m₁}ℂ^m ⊗ ⋯ ⊗ ⋀^{m_ℓ}ℂ^m` (Losev–Webster, Def. 3.12 and the paragraph after it), so the equivalence also follows from 5.2.
 For `gl_{n|m}`, Brundan–Losev–Webster prove existence and uniqueness of `sl_I`-tensor product
 categorifications of tensor products of exterior powers of the natural module and its dual, with
-unique graded lifts (Brundan–Losev–Webster, Thm. 2.14, Thm. 5.12; Thm. B of the introduction), over
+unique graded lifts (Brundan–Losev–Webster, Thm. 2.12, Thm. 5.12; Thm. B of the introduction), over
 an algebraically closed field of characteristic `0`; for finite intervals `I` the categorification
 is `T^λ`-mod by 5.2 and the comparison of their axioms (TP1)–(TP3) with (TPC1)–(TPC3), which this item
 proves.
@@ -727,28 +729,34 @@ category `O`, named under Exact supplier contracts.
 
 ## Layer 10: canonical bases
 
-- The pre-canonical structure on `K₀(T^λ)` (Webster, *Canonical bases*, Def. 1.4–1.5): the bar
+- The pre-canonical structure on `K₀(T^λ)` (Webster, *Canonical bases*, Def. 1.1 and Lemma 1.6, with the
+  structures of the discussion after Def. 1.4): the bar
   involution induced by `★` and duality, the standard basis `[S(w)]` with the order of 4.1, and the
   Euler form. Prove that `η` of Layer 3 matches it with the structure `(ψ_λ, {s(w)}, ⟨−, −⟩_λ)` of
-  0.3 (*Canonical bases*, Prop. 7.5(3)).
+  0.3 (*Canonical bases*, Prop. 7.3(3)).
 - If the classes of indecomposable projectives (the *orthodox basis*) form a canonical basis, then
   the classes of simple modules form the dual canonical basis (*Canonical bases*, Cor. 2.4, with the
   simple classes from 4.4).
-- Lusztig's canonical basis of `V(λ₁) ⊗ ⋯ ⊗ V(λ_ℓ)` (Lusztig, *Introduction to quantum groups*,
-  Thm. 27.3.2) is canonical in the sense of 0.3 (*Canonical bases*, Thm. 7.4), for every symmetrizable
-  datum; in finite type it is the basis of QuantumGroupsAtRootsOfUnity §6.2, and for `ℓ = 1` the
-  global basis of KacMoodyPartII Layer 5.
+- For finite-dimensional `𝔤`, Lusztig's canonical basis of `V(λ₁) ⊗ ⋯ ⊗ V(λ_ℓ)` (Lusztig,
+  *Introduction to quantum groups*, Thm. 27.3.2, as restated by Bao–Wang, the paragraph before
+  Thm. 4.26), the basis of QuantumGroupsAtRootsOfUnity §6.2, is canonical in the sense of 0.3
+  (*Canonical bases*, Thm. 7.4, case (3) of the list before Prop. 7.3, which assumes `𝔤`
+  finite-dimensional). For `ℓ = 1` and every symmetrizable datum the same holds for the global basis
+  of KacMoodyPartII Layer 5 (case (2) of that list with the first weight `0`).
 - For a symmetric Cartan matrix, a field of characteristic `0` and the parameters `Qᵢⱼ` of
-  *Canonical bases* (eq. (Q)), the orthodox basis of `V_𝒜(λ)` is canonical (*Canonical bases*,
-  Thm. 8.7), hence equals Lusztig's basis by uniqueness; for finite simply-laced `𝔤` and arbitrary
+  *Canonical bases* (eq. (8.21)), the orthodox basis of `V_𝒜(λ)` is canonical (*Canonical bases*,
+  Thm. 8.7), hence, for finite-dimensional `𝔤` or `ℓ = 1`, equals Lusztig's basis by uniqueness; for finite simply-laced `𝔤` and arbitrary
   parameters in characteristic `0` as well (*Canonical bases*, Cor. 8.10, through the rescalings of
   KLRAlgebras §1.3 and field extension, Thm. 7.8). The proof rests on the geometric realization of
   weighted KLR algebras and the decomposition theorem (*Canonical bases*, Prop. 8.6, from Webster,
-  *Weighted Khovanov–Lauda–Rouquier algebras*, Prop. 4.9), supplied by the geometric KLR roadmap named
+  *Weighted Khovanov–Lauda–Rouquier algebras*, Cor. 4.12 with Thm. 4.5 in arXiv v4, cited in
+  *Canonical bases* as 4.9 of an earlier version), supplied by the geometric KLR roadmap named
   under Exact supplier contracts.
 - Consequently, under these hypotheses, indecomposable projectives map to Lusztig's canonical basis
-  and simple modules to the dual canonical basis. Without the symmetric hypothesis the orthodox basis
-  need not be canonical (*Canonical bases*, Example 5.6), and this roadmap claims nothing there.
+  and simple modules to the dual canonical basis. For other parameters or in positive
+  characteristic the orthodox basis need not be canonical: for `𝔤 = ŝl₂` and `Q₀₁(u, v) = u² + v²`
+  the categorification of `U̇` is not mixed (*Canonical bases*, Example 7.9 and the discussion after
+  Prop. 8.4). For non-symmetric Cartan matrices this roadmap claims nothing.
 
 *Needs:* Layers 0, 3, 4; KacMoodyPartII Layer 5; QuantumGroupsAtRootsOfUnity §§6.1–6.2; the geometric
 KLR roadmap of Exact supplier contracts.
@@ -793,7 +801,7 @@ on them is welcome, and a roadmap specifying one of them cites this one for the 
   invariants (Conj. 8.5).
 - The strong braid group action (Webster, Cor. 6.18), which rests on Elias–Williamson's coherence
   theorem for braid group actions (*Diagrammatics for Coxeter groups and their braid groups*,
-  Cor. 1.12, cited by Webster as 1.18); Layer 6 proves the braid relations up to isomorphism.
+  Cor. 1.18); Layer 6 proves the braid relations up to isomorphism.
 - The comparison with Cooper–Krushkal's categorified Jones–Wenzl projectors (Webster, *Tensor
   product algebras, Grassmannians and Khovanov homology*, Thm. 1.2, Thm. 4.16, Cor. 4.19).
 - The comparison with foam homology over fields other than `ℂ`, and the comparison with Cautis's
@@ -939,7 +947,7 @@ in KLRAlgebras, Provenance. Integration of that work follows the README's "Porti
 - B. Webster, *Knot invariants and higher representation theory*, Mem. Amer. Math. Soc. 250 (2017),
   no. 1191; arXiv:1309.3796v3. Numbering of the arXiv version.
 - I. Losev, B. Webster, *On uniqueness of tensor products of irreducible categorifications*, Selecta
-  Math. 21 (2015), 345–377; arXiv:1303.1336v3.
+  Math. 21 (2015), 345–377; arXiv:1303.1336v3. Numbering of arXiv v3.
 - B. Webster, *Tensor product algebras, Grassmannians and Khovanov homology*, in Physics and
   Mathematics of Link Homology, Contemp. Math. 680 (2016); arXiv:1312.7357v2.
 - B. Webster, *Canonical bases and higher representation theory*, Compos. Math. 151 (2015), 121–166;
@@ -954,7 +962,7 @@ in KLRAlgebras, Provenance. Integration of that work follows the README's "Porti
   8 (2017), 413–457; arXiv:1405.4928v2.
 - J. Brundan, C. Stroppel, *Highest weight categories arising from Khovanov's diagram algebra I:
   cellularity*, Mosc. Math. J. 11 (2011), 685–722; arXiv:0806.1532.
-- C. Stroppel, B. Webster, *Quiver Schur algebras and q-Fock space*, arXiv:1110.1115.
+- C. Stroppel, B. Webster, *Quiver Schur algebras and q-Fock space*, arXiv:1110.1115v2.
 - G. Lusztig, *Introduction to quantum groups*, Birkhäuser, 1993.
 - R. Rouquier, *2-Kac–Moody algebras*, arXiv:0812.5023.
 - S.-J. Kang, M. Kashiwara, *Categorification of highest weight modules via Khovanov–Lauda–Rouquier
@@ -962,5 +970,7 @@ in KLRAlgebras, Provenance. Integration of that work follows the README's "Porti
 - H. Queffelec, D. E. V. Rose, *The sl_n foam 2-category: a combinatorial formulation of
   Khovanov–Rozansky homology via categorical skew Howe duality*, Adv. Math. 302 (2016), 1251–1339;
   arXiv:1405.5920.
+- H. Bao, W. Wang, *A new approach to Kazhdan–Lusztig theory of type B via quantum symmetric
+  pairs*, Astérisque 402 (2018); arXiv:1310.0103v3.
 - C. Snyder, P. Tingley, *The half-twist for U_q(𝔤) representations*, Algebra Number Theory 3 (2009),
   809–834; arXiv:0810.0084.
