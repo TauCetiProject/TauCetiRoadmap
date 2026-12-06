@@ -3225,6 +3225,32 @@ On the generic fibre define upper `T_p^J=π₁*π₂^*` and lower `(T_p^J)_*=π�
 
 Establish this as follows. Compose the actual Picard and norm maps, then apply polarization duality to reverse the legs. Pull back invariant differentials along JacobianChallenge Layer F’s Abel–Jacobi morphism. Prove its cotangent identification with `H⁰(X,Ω¹)` using Layer E’s tangent identification `T₀Pic⁰≅H¹(X,O)` and Layer B’s Serre duality. Naturality compares the cotangent action with the regular-differential pullback–trace calculation of §§7.2–7.4; faithfulness in characteristic zero then transports the classical relations. Extend over the normal good-level base using the imported relative Hom theorem; use Néron extension separately at bad-level DVRs.
 
+**Multiplicative operator at a level prime.** For M=Np with p∤N,
+construct the correspondence over ℚ on X_μ(M) with objects (E,α,C),
+C⊂E[p] of rank p and C∩α(μ_p)=0, and legs (E,α) and
+(E/C,φ∘α), where φ:E→E/C. Compactify it using the supplied level
+models. Define its lower Albanese operator (U_p^μ)_*=π₂*π₁^* on J_μ(M).
+For this section’s upper point operator U_p^(1,*)=π₁*π₂^*, prove
+
+```text
+(U_p^μ)_* = W_M U_p^(1,*) W_M⁻¹.
+```
+
+Use duality of degree-p isogenies and compatibility of their Weil pairings
+to identify the transposed point correspondence with this μ correspondence.
+For an upper point branch ψ:E₀→E with ψ(P₀)=P and disjoint kernel,
+the dual isogeny has kernel ⟨(M/p)P⟩ and induces a quotient map
+E/⟨P⟩→E₀/⟨P₀⟩. Its kernel is one of the p subgroups disjoint from
+α(μ_p), and Weil-pairing functoriality identifies its marking with φ∘α.
+The resulting quotient isogeny thus carries the target marking to φ∘α,
+with no diamond-p factor. Extend the endomorphism over ℤ[1/M] by the
+normal-base Hom theorem, or equivalently by transporting the extended
+point operator through W_M. At the multiplicative Tate cusp, the p kernels
+are C_i=⟨ζ_p^i q^(1/p)⟩. The quotient families have parameters
+ζ_p^i q^(1/p) and unchanged multiplicative marking; pullback of dq/q
+supplies 1/p. Thus the weight-two cotangent operator sends
+Σa_nq^n to Σa_(np)q^n.
+
 The public interface should expose:
 
 - `heckeUpper`: `π₁*π₂^*` on the generic Jacobian and its unique good-base extension.
@@ -3233,8 +3259,13 @@ The public interface should expose:
 - `heckeJacobian_cotangent`: Lower is classical and upper is its adjoint on weight-two cotangent forms.
 - `heckeJacobian_extend`: Unique extension across the normal good-base dense open.
 - `heckeJacobian_relations`: The full-subgroup Hecke/diamond and bad U relations hold in `End(J)`.
+- `muHecke_atLevelPrime`: The lower μ operator equals W_M U_p^(1,*) W_M⁻¹ and has the specified coefficient-selection action.
 
 **Checks.**
+
+- For M=15, p=3, the formal cotangent coefficient rule sends q³ to q
+  and q to 0. Its defining correspondence excludes α(μ₃), and no
+  diamond at 3 is used because 3 is not a unit modulo M.
 
 - `N=11,p=2`: each same-leg norm–pull is [3], without a factor `1/3`.
 - At `p∣N` do not define diamond p, and do not apply good-prime adjoint formulas using its inverse.
@@ -3243,7 +3274,7 @@ The public interface should expose:
 - For `p∣N` the geometric operator is `U_p`; there is no `⟨p⟩` unit to insert.
 - For `Γ₀(N)` good p the diamond is trivial and upper/lower agree, but this equality is not imposed on general `Γ₁` level.
 
-*Needs:* [§7.2](#72-weight-two-cusp-forms-and-regular-differentials); [§7.3](#73-characteristic-zero-pullback-and-trace-actions); [§7.4](#74-the-pullbacktrace-hecke-normalization); JacobianChallenge Layers B, E and F; [§9.1](#91-compactified-hecke-degeneracy-maps); [§9.2](#92-diamond-operators); [§9.10](#910-hecke-composition-relations); [§9.12](#912-finite-coefficient-étale-correspondence-traces); [§10.2](#102-classical-and-geometric-hecke-actions); [§13.1](#131-modular-jacobians-and-norms); `AbelianSchemesAndArithmeticModuli` A6.25 (`relativeHom`).
+*Needs:* ModularCurves §5.1a; §5.17; ModularForms §§8.0, 10D; [§7.2](#72-weight-two-cusp-forms-and-regular-differentials); [§7.3](#73-characteristic-zero-pullback-and-trace-actions); [§7.4](#74-the-pullbacktrace-hecke-normalization); JacobianChallenge Layers B, E and F; [§9.1](#91-compactified-hecke-degeneracy-maps); [§9.2](#92-diamond-operators); [§9.10](#910-hecke-composition-relations); [§9.12](#912-finite-coefficient-étale-correspondence-traces); [§10.2](#102-classical-and-geometric-hecke-actions); [§13.1](#131-modular-jacobians-and-norms); `AbelianSchemesAndArithmeticModuli` A6.25 (`relativeHom`).
 
 ([Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), Chapter 5 Definitions 5.5–5.6, p.68; §5.2, pp.71–72.)
 

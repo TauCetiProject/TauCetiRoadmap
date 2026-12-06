@@ -1304,8 +1304,10 @@ Sections 2.1–2.2 provide represented algebra images, annihilator quotients and
 
 ### From TauCetiRoadmap.ModularCurvesPartII
 
-Sections 5.17, 9.1–9.2 and 17.2 supply X_μ and its lower Albanese
-arithmetic Hecke operators for §§0.2, 8.4–8.5.
+Sections 5.17, 9.1–9.2, 13.2 and 17.2 supply X_μ and its lower Albanese
+arithmetic Hecke operators for §§0.2, 8.4–8.5. At M=Np, §13.2 supplies
+(U_p^μ)_*=W_M U_p^(1,*) W_M⁻¹, with the upper point operator. This is
+the lower μ operator for C∩α(μ_p)=0 and has q-expansion a_n↦a_(np).
 
 Section 17.2 supplies the multiplicative-model relation D_μF²−(T_ℓ^μ)_*F+[ℓ]=0 on J_μ and its prime-to-ℓ torsion, where D_μ=⟨ℓ⟩_(μ,*) and F is the ℓ-power Frobenius. This is Gross’s Albanese normalization. The point-model lower relation F²−(T_ℓ^1)_*F+[ℓ]⟨ℓ⟩_(1,*)=0 is a separate statement. Section 8.4 uses this geometric relation with the separately requested full-ideal Cayley–Hamilton annihilation.
 
@@ -1349,7 +1351,7 @@ Sections 3.4 and 3.13 supply field-valued Katz weight-one unramifiedness for p >
 
 Section 3.14 supplies injectivity of each individual ordinary projection of Hasse multiplication on fine tame level L ≥ 5 with p∤L and distinct nonzero residual roots α,β. On the whole localized weight-one module, Tₚ−(α+β) and ⟨p⟩−αβ are nilpotent. For O/πᵐ, choose a Hasse power of weight h with all-cusp expansion 1, pʰ = 0 and the stated cyclotomic-power congruences; the target has weight h+1. Apply this theorem to the fine proof model of §0.1, then use §1.3 for its conductor descent. No injection of the entire doubled source into one ordinary factor is asserted (CG20, Lemma 8.14, pp. 865–866; cg20 line 2540).
 
-What SerreWeightAndLevelOptimisation must provide (gap:jacobian-residual-isotypy): Provide annihilation of J₁(N*)[p^∞]_m by the Cayley–Hamilton ideal of the Hecke-valued determinant whose arithmetic-Frobenius polynomial is X²−D_μ⁻¹(T_ℓ^μ)_*X+ℓD_μ⁻¹, at the full conductor-minimal non-Eisenstein ideal m. Its residual representation is ρ̄_μ=ρ̄^∨(1). Compatibility with ModularCurvesPartII §17.2 uses precisely that multiplicative-model polynomial (Gross, before Proposition 12.8, p.490).
+What SerreWeightAndLevelOptimisation must provide (gap:jacobian-residual-isotypy): Provide annihilation of J₁(N*)[p^∞]_m by the Cayley–Hamilton ideal of the Hecke-valued determinant whose arithmetic-Frobenius polynomial for ℓ∤N*p is X²−D_μ⁻¹(T_ℓ^μ)_*X+ℓD_μ⁻¹, where D_μ=⟨ℓ⟩_(μ,*), at the full conductor-minimal non-Eisenstein ideal m. Its residual representation is ρ̄_μ=ρ̄^∨(1). Compatibility with ModularCurvesPartII §17.2 uses precisely that multiplicative-model polynomial (Gross, before Proposition 12.8, p.490).
 
 What SerreWeightAndLevelOptimisation must provide (gap:carayol-diamond-quotient): Provide the Carayol diamond-quotient comparison with p≠3 and the Q(√−3)-induction exclusion.
 

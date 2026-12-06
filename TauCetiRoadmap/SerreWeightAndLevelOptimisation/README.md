@@ -787,10 +787,14 @@ Two implications are inclusions by level raising. Strip `ℓ-powers` and optimis
 
 In §§3.10–3.13, the source notation J1(N*) denotes
 J_μ(N*)=Pic⁰(X_μ(N*)), the multiplicative model used by Gross §2 and
-CG18 §3.2.1. Use the lower Albanese operators (T_ℓ^μ)_* and
+CG18 §3.2.1. At ℓ∤N*, use the lower Albanese operators (T_ℓ^μ)_* and
 ⟨a⟩_(μ,*), and the rational multiplicative Tate cusp. These are the
 arithmetic q-expansion operators defined in ModularCurvesPartII §17.2
 from its §9.1 correspondence.
+For N*=Np, the operator at p is (U_p^μ)_*=W_(N*) U_p^(1,*) W_(N*)⁻¹,
+with the upper point operator and multiplicative correspondence of
+ModularCurvesPartII §13.2: C∩α(μ_p)=0, target marking φ∘α, and
+cotangent q-expansion a_n↦a_(np) at the multiplicative Tate cusp.
 The ℚ-isomorphism W_(N*) identifies this object with the point-model
 Jacobian carrying the upper Picard operators: W T_ℓ^(1,*) W⁻¹=(T_ℓ^μ)_*
 and W ⟨a⟩₁^* W⁻¹=⟨a⟩_(μ,*). The same-τ root-dependent map v_ζ
@@ -804,7 +808,7 @@ Take the ordinary connected–étale decomposition from the supplied p-divisible
 
 Ordinarity is a hypothesis of this sequence, including when the source first reduces its argument to the scalar unramified ordinary branch. The dual `Hom_Zp(T_pG⁰,Z_p)` need not be free of rank one over `T_m`. A rank-two free `T_m-module` conclusion would impose a self-duality/Gorenstein input absent here. The ramified nonordinary multiplicity-one branch uses the imported geometric multiplicity result instead of this ordinary sequence.
 
-*Needs:* ModularCurvesPartII §13.4;  ModularCurvesPartII §§9.1–9.2, 13.2, 17.2; `FiniteFlatGroupsAndIntegralPadicHodgeTheory:§§R07.1.7–R07.1.9`, `ModularCurvesPartII:§§13.5, 14.13–14.15`, §3.1.
+*Needs:* ModularCurvesPartII §§13.2, 13.4;  ModularCurvesPartII §§9.1–9.2, 13.2, 17.2; `FiniteFlatGroupsAndIntegralPadicHodgeTheory:§§R07.1.7–R07.1.9`, `ModularCurvesPartII:§§13.5, 14.13–14.15`, §3.1.
 
 **Checks.**
 
@@ -819,9 +823,10 @@ Ordinarity is a hypothesis of this sequence, including when the source first red
 Write ρ̄=ρ for the residual representation denoted ρ below. On J_μ(N*)[m],
 the constituent is ρ̄_μ:=ρ̄⊗η̄_m⁻¹=ρ̄^∨(1), where
 η̄_m is the residual weight-two diamond character and
-η̄_m=det(ρ̄)ε̄_cyc⁻¹. Its Hecke-valued determinant has arithmetic-Frobenius
-polynomial X²−D_μ⁻¹(T_ℓ^μ)_*X+ℓD_μ⁻¹, with the operators of
-ModularCurvesPartII §17.2. The hypotheses below refer to ρ̄; the Jacobian
+η̄_m=det(ρ̄)ε̄_cyc⁻¹. The T_m-valued determinant on
+J_μ(N*)[p^∞]_m, whose residual representation is ρ̄_μ, has for ℓ∤N*p
+the arithmetic-Frobenius polynomial X²−D_μ⁻¹(T_ℓ^μ)_*X+ℓD_μ⁻¹,
+where D_μ=⟨ℓ⟩_(μ,*), using ModularCurvesPartII §17.2’s good-prime operators. The hypotheses below refer to ρ̄; the Jacobian
 multiplicities refer to ρ̄_μ.
 
 Under CG18 §4.1’s `p≥3` minimal-among-twists setup and full Hecke algebra on J1(N*), if `ρ` is ramified at p, or is unramified with nonscalar arithmetic Frobenius, the constituent ρ̄_μ occurs with multiplicity one in J1(N*)[m]. Equal polynomial roots with a nontrivial Jordan block count as nonscalar. This is the known nonexceptional branch; CG18’s scalar upper bound is not built here and is left to a defect-one modularity-lifting roadmap. ([Frank Calegari and David Geraghty](https://math.uchicago.edu/~fcale/papers/CG.pdf), Theorem 4.8 and Remark 4.9, author p. 65. The known nonexceptional branch separated from the new scalar upper bound.) ([Gabor Wiese](https://msp.org/ant/2007/1-1/ant-v1-n1-p04-p.pdf), Lemma 4.3, p. 77; Theorem 4.4, pp. 77–78; Corollary 4.5, pp. 78–79. Nonscalar Frobenius and multiplicity in the full Hecke factor.)
