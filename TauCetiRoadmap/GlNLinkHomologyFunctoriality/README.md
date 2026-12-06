@@ -499,10 +499,11 @@ treatment of type (R3−) at the end of their §3.3). Fix the scalars as in thos
 which strand is pushed over, for second moves with parallel and with opposite orientations. Prove
 their Lemma 3.22: the rescaled equivalences `f`, `g` are defined over `Λ_N`, being `±` the integral
 equivalences `f′ = z₁f`, `g′ = z₂g` of EquivariantGlNLinkHomology §3.1, since `z₁z₂ = 1` on a
-non-contractible complex. Their proof (p. 27) takes `z₁, z₂ ∈ ℤ` without argument; a priori they are
-nonzero scalars over the split specialization, and for writhe-increasing first moves, where the
-rescaled map acts on simple resolutions by `r(A)F₁` with `r(A)` not a unit of `ℤ`, integrality of
-`z₁` and `z₂` does not follow from the integrality of the foams. Prove `z₁, z₂ ∈ ℤ` for every move;
+non-contractible complex. Their proof (p. 27) infers `z₁, z₂ ∈ ℤ` from the integrality of the foams
+of `f` and `g` on simple resolutions; a priori they are nonzero scalars over the split
+specialization, and for writhe-increasing first moves, where the rescaled map acts on simple
+resolutions by `r(A)F₁` with `r(A)` not a unit of `ℤ`, integrality of `z₁` and `z₂` does not
+follow from the integrality of the foams. Prove `z₁, z₂ ∈ ℤ` for every move;
 this step is part of the target, and §5.4 depends on it. This completes the normalization of
 §3.1.
 
@@ -1088,9 +1089,12 @@ genus lower bound*, §5.4). The normalization is Lewark's, `s_N = s'_N/(1 − N)
 shift in the matrix factorization convention (Lewark, Proposition 2.6). Deduce, with
 GeometricTopology §4.11's braid presentation of `T(p, q)`, `s_N(T(p, q)) = (p − 1)(q − 1)` and,
 with the upper bound from the Seifert surface of the positive braid closure (GeometricTopology
-§4.3), the Milnor conjecture `g_s(T(p, q)) = (p − 1)(q − 1)/2`, a proof for every `N ≥ 2` from any
-invariant with the slice-torus bounds (`IsSliceTorusBound`,
-`sliceGenus_torusKnot_of_isSliceTorusBound`); the proof through `τ` (CombinatorialHeegaardFloer
+§4.3), the Milnor conjecture `g_s(T(p, q)) = (p − 1)(q − 1)/2` for coprime `p, q ≥ 2`. The
+deduction uses only the *slice-torus bounds* of a real-valued knot invariant `ν`: `ν` vanishes on
+the unknot, `|ν(K₀) − ν(K₁)| ≤ 2g` whenever `K₀` and `K₁` cobound a connected genus-`g` surface in
+`S³ × [0, 1]`, and `ν(T(p, q)) = (p − 1)(q − 1)` for coprime `p, q ≥ 1` (`IsSliceTorusBound`).
+Prove it for every `ν` with these bounds (`sliceGenus_torusKnot_of_isSliceTorusBound`) and apply
+it to `s_N`, a proof for every `N ≥ 2`; the proof through `τ` (CombinatorialHeegaardFloer
 §§3.7, 3.10) is another route in the library. Deduce from Lewark's slice-torus theory: for
 quasi-positive knots `s_N = 2g_s` (Lewark, Proposition 5.6), the sharper slice-Bennequin
 inequality (Lewark, Theorem 5), and for alternating knots `s_N` equals Rasmussen's invariant,
@@ -1130,9 +1134,10 @@ positive characteristic is not a target here.
 - *Reduced invariants.* For `P` with simple roots and a root `α`, prove that the reduced invariant
   `s̃_{P,α}` of EquivariantGlNLinkHomology §7.2 is a slice-torus invariant (Lewark–Lobb, *New
   quantum obstructions*, Theorem 2.8), equal to `s_N` on quasi-positive, quasi-negative and
-  homogeneous knots (their Theorem 2.18), and that `s̃_{xᴺ − x, 0}` takes integer values (their
-  Theorem 2.22). Prove that the averaged invariant `(j_1 + ⋯ + j_N)/(2N(N − 1))` is a
-  quasi-homomorphism (their Proposition 2.15).
+  homogeneous knots (their Theorem 2.18), and that `s̃_{xᴺ − x, 0}` takes even integer values
+  (their Theorem 2.22: integer values in their normalization, which is `−1/2` times this one).
+  Prove that the averaged invariant `(j_1 + ⋯ + j_N)/(2N(N − 1))` is a quasi-homomorphism (their
+  Proposition 2.15).
 - *Colored invariants.* For Wu's invariant `s_P^{(m)}` of EquivariantGlNLinkHomology §7.2, prove
   `|s_P^{(m)}(K)| ≤ 2m(N − m)g_s(K)` (Wu, *Generic deformations of the colored sl(N)-homology for
   links*, Theorem 1.17), the symmetries `s_P^{(m)} = s_P^{(N−m)}`, invariance under reversal and
@@ -1217,11 +1222,12 @@ Outside this roadmap, with the reason:
 - The EquivariantKhovanovHomology roadmap consumes the equivalence of Bar-Natan's category with
   the gl(2) foam category of §7.1, for its splitting of complexes, and the invariants `s_N` and the
   comparison `s_2 = s` over `ℚ` of §§9.3–9.4, for its comparison of `s^ℚ` with `s_2`.
-- The SkeinLasagnaModules roadmap consumes, at every `N`, the functor on links in abstract 3-balls
-  and 3-spheres with the sweep-around move and the monoidality of §§8.1–8.3 (its instance of an
-  abstract functorial link homology), the simple resolutions of §4.3 and the functor and
-  monoidality of §6.2; at `N = 2` it also consumes the circle algebra, `T`-family and closed-surface
-  values of §§7.4–7.5 and the comparison with Khovanov homology of §§7.1–7.3.
+- The SkeinLasagnaModules roadmap consumes, at every `N`, the circle algebra and closed-surface
+  values of §§0.2 and 6.3, the functor and monoidality of §6.2, and the functor on links in
+  abstract 3-balls and 3-spheres with the sweep-around move and the monoidality of §§8.1–8.3 (its
+  instance of an abstract functorial link homology); at `N = 2` it also consumes the simple
+  resolutions of §4.3, the comparison with Khovanov homology of §§7.1–7.3, and the circle algebra,
+  `T`-family and closed-surface values of §§7.4–7.5.
 - The AnnularKhovanovHomology roadmap consumes the relations of §0.3, the envelopes, complexes,
   homotopy canopolis and Gaussian elimination of §§1.1–1.3, the tangle diagrams of §2.1, the local
   Reidemeister equivalences of §3.1, and the Bar-Natan–foam equivalence and chain-level comparison
@@ -1275,12 +1281,8 @@ owns `τ` and its proof of the Milnor conjecture, a second route beside §9.3.
   `TauCeti.OrientedPDCode.khovanovEulerChar_eq_mul_eval₂_jonesPolynomial`, for diagrams and the ordinary
   theory.
 - `TauCeti.Khovanov.coalgebra`, for the dual-number Frobenius algebra at `T = 0`.
-- `TauCeti.Contraction`, `TauCeti.Contraction.homotopyEquiv`,
-  `TauCeti.Contraction.ThreeTermCancellationData.toContraction` and
-  `TauCeti.Contraction.FourTermCancellationData.toContraction`, the contraction carrier and the
-  special cancellations beside which the general Gaussian elimination of §1.3 is stated.
-- `CategoryTheory.Mat_.instMonoidalCategory` and
-  `CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`, for additive and idempotent completions.
+- `TauCeti.Contraction` and `TauCeti.Contraction.homotopyEquiv`, the contraction carrier in which
+  §1.3 transports the Gaussian elimination of EquivariantGlNLinkHomology §1.5 to `Kom(b)`.
 - `TauCeti.Diffeotopy`, `TauCeti.Diffeotopy.final` and `TauCeti.SmoothLinkEmbedding`, for Layer 8.
 - `TauCeti.SmoothCircleEmbedding`, `TauCeti.finrank_euclideanSpace_fin_succ_fact`,
   `TauCeti.KnotCobordism`, `TauCeti.cobordismDistance`, `TauCeti.sliceGenus`, `TauCeti.torusKnot`,
