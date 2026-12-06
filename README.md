@@ -1087,16 +1087,44 @@ reviewers, can act on it without guessing.
   form it knows: the roadmap's own section ids (`§2.1`, `§§2.1–2.3`) and layers (`Layer 1`), and
   for another roadmap its name and an id or layer (`AdicSpaces §0.5`, `SeibergWittenTheory SW3.4`,
   `StableReduction Layer 2`). `Mathlib …` and `Tau Ceti …` name library material and create no
-  dependency; end such a run with `;` before the next reference. A reference that is negated or
-  names a consumer (`no Layer 6 input`, `used by §4.5`) is not a need. An alternative ("§2.1 or
+  dependency; end such a run with `;` before the next reference. An alternative ("§2.1 or
   §2.2") is not a list of needs, and tooling cannot tell which route a contributor will take:
   choose the route, or name it in the line and keep the other as a remark outside it.
+
+- **Keep the `*Needs:*` paragraph to needs.** Every sentence of the paragraph is read as a need,
+  not only the first. A pointer forward (`used by §4.5`), a note about a consumer (`KleinianGroups
+  states the Bianchi case`), a negation (`no Layer 6 input`) and any other remark go in the
+  section's prose, before the paragraph or after a blank line. Left inside it, such a sentence
+  makes the section wait for work that in fact waits for the section.
 
 - **Scope a layer's `Dependencies` block, and keep section numbers.** A section without its own
   line takes its needs from its layer's `Dependencies` block, so a sentence there about some of
   the layer's sections names them (`§§2.1–2.3 use Layers 0–1`). A section number, once published,
   is not reused for different mathematics: other roadmaps' citations and work already done point
   at it.
+
+- **Divide a layer into sections.** A section is the unit that is cited, scheduled and marked
+  done, so a layer of more than a page or two is divided into numbered sections (`### 2.3 Title`),
+  each with its own targets and `*Needs:*` paragraph. A layer left as one block can only be needed
+  whole: a consumer of its first definition then waits for its last theorem.
+
+- **Cite a section by the id its heading carries.** `§2.4` means the heading `### 2.4`; another
+  roadmap's section is its name and that id. A label no heading has (an abbreviation of the
+  roadmap's name before the number, a letter for a group of sections, a former numbering) resolves
+  to nothing, and the citing section cannot be ordered until it is corrected. When a roadmap is
+  renumbered, the citations of it change in the same pull request. Cite the sections used: `Layer
+  3` asks for every section of the layer, including ones added later. Before a bare `Layer N` that
+  belongs to this roadmap, after another roadmap has been named in the same sentence, name this
+  roadmap again or use `§`.
+
+- **No cycle among stated needs.** The needs of all roadmaps together must admit an order of work:
+  no section may need, directly or through others, a section that needs it. A cycle is usually one
+  of two things. A remark inside a `*Needs:*` paragraph: move it out. Or two sections that each
+  use part of the other: keep in the earlier section the part that stands on its own, and state
+  the part that uses the later section as a new section at the end of the layer where it can
+  first be done, with its own `*Needs:*` paragraph, updating the citations of what moved. The
+  same holds between roadmaps, where the new section goes in the roadmap that is later in the
+  order of suppliers.
 
 ### Prototyping
 
