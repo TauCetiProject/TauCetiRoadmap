@@ -2993,8 +2993,10 @@ periodic versions on `𝕋^d = ℝ^d/ℤ^d` by Fourier series.
   and `P_k f = ψ(2^{1−k}ξ₀) f` for `k ≥ 1` with `|2^{1−k}ξ₀| = 2^{j+1−k}`, and
   `ψ(η) = χ(η/2) − χ(η)` equals `1` at `|η| = 2` and `0` at `|η| ≤ 1` and `|η| ≥ 4`; so
   `P_j f = f` and `P_k f = 0` for every `k ≠ j`: the block carrying a frequency of size `2^j` is
-  `P_j`. `|∇f| = 2π 2^j |f|`, so Bernstein's constant for `|α| = 1`, `p = q = ∞` is at least
-  `2π`, and the reverse inequality is an equality up to `2π`.
+  `P_j` (for the homogeneous blocks the same frequency is carried by `Ṗ_{j−1}`, since
+  `Ṗ_k = ψ(2^{−k}D)`, so `P_j = Ṗ_{j−1}` for `j ≥ 1`). `|∇f| = 2π 2^j |f|`, so Bernstein's
+  constant for `|α| = 1`, `p = q = ∞` is at least `2π`, and the reverse inequality is an equality
+  up to `2π`.
 - The constant `1`: `𝓕1 = δ₀`, `P_0 1 = 1` and `P_j 1 = 0` for `j ≥ 1`; in the homogeneous
   decomposition `Ṗ_j 1 = 0` for every `j`, which is why homogeneous spaces are taken modulo
   polynomials.
@@ -3048,8 +3050,9 @@ targets, not this section's.
 - Dilation: for `λ = 2^m` the homogeneous blocks shift, `Ṗ_j(f(λ·)) = (Ṗ_{j−m}f)(λ·)`, and
   `‖g(λ·)‖_p = λ^{−d/p}‖g‖_p`, so `‖f(λ·)‖_{Ḃ^s_{p,q}} = λ^{s − d/p}‖f‖_{Ḃ^s_{p,q}}` exactly, while
   the inhomogeneous norm is not homogeneous, since `P_0` does not shift: for `f` with `𝓕f`
-  carried by `|ξ| = 1/2`, `‖f‖_{B^s_{∞,q}} = ‖P_0 f‖_∞ = ‖f‖_∞` for every `s`, whereas
-  `‖f(2·)‖_{B^s_{∞,q}}` involves `P_1 f(2·)` with the factor `2^s`.
+  carried by `|ξ| = 1/2`, `‖f‖_{B^s_{∞,q}} = ‖P_0 f‖_∞ = ‖f‖_∞` for every `s`, and `f(2·)`,
+  carried by `|ξ| = 1` where `χ = 1` and `ψ = 0`, again has
+  `‖f(2·)‖_{B^s_{∞,q}} = ‖P_0 f(2·)‖_∞ = ‖f‖_∞`, not `2^s‖f‖_∞`.
 - Polynomials: the constant `1` has `Ṗ_j 1 = 0` for every `j` (§7.1), so its homogeneous norm is
   `0` for every `s, p, q`, which is why `Ḃ^s_{p,q}` is a space of distributions modulo
   polynomials; in the inhomogeneous space `‖1‖_{B^s_{∞,q}} = ‖P_0 1‖_∞ = 1` for every `s`.
