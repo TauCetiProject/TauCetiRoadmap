@@ -210,8 +210,8 @@ move). This roadmap uses only the data above.
 
 **Checks.**
 - The *trivial theory* `𝓗(S, L) = R` in degree `0`, with every cobordism map the identity and `μ`
-  the multiplication, satisfies all four conditions; it is graded with `γ_𝓗 = 0`. It is gl(1)
-  homology (Ren–Willis, Appendix B).
+  the multiplication, satisfies all four conditions; it is graded with `γ_𝓗 = 0`. Compare the
+  gl(1) homologies `KhR₁` in the decomposition (60) of Ren–Willis, Appendix B.
 - A theory in which the sweep-around cobordism acted by `−1` on some `𝓗(D, L)` could not satisfy
   condition 3: transporting `ev_p` once around a meridian of `L` would give `−1` on `𝓗(S, L)`.
 
@@ -234,10 +234,10 @@ likewise on abstract 3-balls. Prove:
   evaluation isomorphisms of GlNLinkHomologyFunctoriality §8.3 and the monoidality of its §§6.2,
   8.3 (Morrison–Walker–Wedrich, Proposition 4.15); it is graded with `Γ = ℤ` and
   `γ = 1 − N` when `φ` is homogeneous (by §1.1, `w` is constant along framed cobordisms), and
-  strictly monoidal over every field. The map of `Σ` depends only on the unframed surface; for an
-  unframed surface the same formula defines a map of bidegree `(0, (1 − N)(χ(Σ) + e(Σ)))`. This is
-  Morrison–Walker–Wedrich, *Invariants of surfaces*, Theorem 2.2, for the ordinary, equivariant and
-  deformed theories.
+  strictly monoidal over every field (for the ordinary, equivariant and deformed theories this is
+  Morrison–Walker–Wedrich, *Invariants of surfaces*, Theorem 2.2). The map of `Σ` depends only on
+  the unframed surface; for an unframed surface the same formula defines a map of bidegree
+  `(0, (1 − N)(χ(Σ) + e(Σ)))`.
 - *Framing change.* If `L'` is `L` with another framing, the identity of `KhR_N(−S, L)` is an
   isomorphism `KhR_N(S, L') ≅ KhR_N(S, L){(1 − N) w(L', L)}`, natural in cobordisms
   (Morrison–Walker–Wedrich, *Invariants of surfaces*, Remark 2.3: a framing change of `±1` is a
@@ -438,7 +438,7 @@ internal direct sum of its degree parts. For gl(N) this is the decomposition
   `S₀^N(W; L) = ⨁_{(h, q) ∈ ℤ²} ⨁_{α ∈ H₂^L(W)} S₀^{N}_{h,q}(W; L; α)`
 
 (`skeinLasagnaModuleBidegree`, `isInternal_skeinLasagnaModuleBidegree`; Morrison–Walker–Wedrich,
-Remark 5.5; Manolescu–Walker–Wedrich, (1)–(2)). For filtered `𝓗`, prove the filtered analogue, and
+the paragraph after Definition 5.4 and Remark 5.5; Manolescu–Walker–Wedrich, (1)–(2)). For filtered `𝓗`, prove the filtered analogue, and
 for the Lee module the `ℤ/4`-graded one (Ren–Willis, §2.3, and the paragraph after their
 Proposition 2.6).
 
@@ -814,7 +814,7 @@ differential `∂ = Σᵢ (−1)^{i+1}` (forget the `i`-th blob) (`blobComplex` 
 Morrison–Walker, Definitions 3.1.4–3.1.6, with smooth balls in place of their gluing
 decompositions). Prove `∂² = 0`, functoriality under diffeomorphisms of pairs, the disjoint union
 isomorphism `B_*(W₁ ⊔ W₂) ≅ B_*(W₁) ⊗ B_*(W₂)` with the Koszul convention, and the gluing chain map
-`B_*(W) → B_*(W_gl)` (their Properties 1.3.1–1.3.3, Proposition 3.2.4). Write
+`B_*(W) → B_*(W_gl)` (their Properties 1.3.1–1.3.3, Proposition 3.2.3). Write
 `S_i^𝓗(W; L) := H_i(B_*(W; L))`.
 
 *Needs:* §8.1; Mathlib `ChainComplex`, `HomologicalComplex.homology`.
@@ -894,7 +894,8 @@ Layer 7. The extension of a functor on links in `ℝ³` to the data of §1.2 for
 GlNLinkHomologyFunctoriality Layer 8. Computations needing Rozansky's categorified projectors or
 Khovanov's center theorem: Manolescu–Neithalath, Theorem 1.3 (disk bundles `D(p)`, `p ≠ 0`, and
 `ℂP²`, at `N = 2`), the knot-trace computations of Ren–Willis, and Manolescu–Walker–Wedrich,
-Theorem 1.5(b)–(c) and Theorem 4.23 (infinite dimensionality for `S¹ × B³` at `N = 2`). The
+Theorem 1.5(b)–(c) and Theorem 4.23 (the module of `S¹ × B³` with `2p` parallel circles at `N = 2`:
+four-dimensional for `p = 1`, infinite dimensional for `p ≥ 2`). The
 material of §8.4.
 
 ## Exact supplier contracts
@@ -984,22 +985,22 @@ At rank `N = 2`:
 
 ## References
 
-- [Morrison–Walker–Wedrich, *Invariants of 4-manifolds from Khovanov–Rozansky link homology*, Geom. Topol. 26 (2022), arXiv:1907.12194v3][mww]; cited in the numbering of v3.
+- [Morrison–Walker–Wedrich, *Invariants of 4-manifolds from Khovanov–Rozansky link homology*, Geom. Topol. 26 (2022), arXiv:1907.12194v3][mww]; cited in the numbering of v3 (Sections 1, 4 and 5, the only parts cited here, are numbered identically in v5; Sections 2 and 3 are not).
 - [Morrison–Walker–Wedrich, *Invariants of surfaces in smooth 4-manifolds from link homology*, arXiv:2401.06600v3][mww3], cited as *Invariants of surfaces*.
-- [Manolescu–Neithalath, *Skein lasagna modules for 2-handlebodies*, J. Reine Angew. Math. 788 (2022), arXiv:2009.08520][mn].
-- [Manolescu–Walker–Wedrich, *Skein lasagna modules and handle decompositions*, Adv. Math. 425 (2023), arXiv:2206.04616][mww2].
-- [Ren–Willis, *Khovanov homology and exotic 4-manifolds*, arXiv:2402.10452][rw].
-- [Morrison–Walker, *Blob homology*, Geom. Topol. 16 (2012), arXiv:1009.5025][mw].
+- [Manolescu–Neithalath, *Skein lasagna modules for 2-handlebodies*, J. Reine Angew. Math. 788 (2022), arXiv:2009.08520v2][mn]; cited in the numbering of v2 (v1 lacks Propositions 3.6–3.8 and Lemma 5.1).
+- [Manolescu–Walker–Wedrich, *Skein lasagna modules and handle decompositions*, Adv. Math. 425 (2023), arXiv:2206.04616v2][mww2]; cited in the numbering of v2 (in v1 the introduction has no Remark 1.4, and Theorem 1.5 is Theorem 1.4).
+- [Ren–Willis, *Khovanov homology and exotic 4-manifolds*, arXiv:2402.10452v3][rw]; cited in the numbering of v3.
+- [Morrison–Walker, *Blob homology*, Geom. Topol. 16 (2012), arXiv:1009.5025v3][mw]; cited in the numbering of v3.
 - [Grigsby–Licata–Wehrli, *Annular Khovanov homology and knotted Schur–Weyl representations*, Compos. Math. 154 (2018), arXiv:1505.04386][glw].
-- [Beliakova–Hogancamp–Putyra–Wehrli, *On the functoriality of sl(2) tangle homology*, Algebr. Geom. Topol. 23 (2023), arXiv:1903.12194][bhpw].
+- [Beliakova–Hogancamp–Putyra–Wehrli, *On the functoriality of sl(2) tangle homology*, Algebr. Geom. Topol. 23 (2023), arXiv:1903.12194v2][bhpw]; cited in the numbering of v2.
 - [Rasmussen, *Khovanov homology and the slice genus*, Invent. Math. 182 (2010), arXiv:math/0402131][ras].
 
 [mww]: https://arxiv.org/abs/1907.12194v3
 [mww3]: https://arxiv.org/abs/2401.06600v3
-[mn]: https://arxiv.org/abs/2009.08520
-[mww2]: https://arxiv.org/abs/2206.04616
-[rw]: https://arxiv.org/abs/2402.10452
-[mw]: https://arxiv.org/abs/1009.5025
+[mn]: https://arxiv.org/abs/2009.08520v2
+[mww2]: https://arxiv.org/abs/2206.04616v2
+[rw]: https://arxiv.org/abs/2402.10452v3
+[mw]: https://arxiv.org/abs/1009.5025v3
 [glw]: https://arxiv.org/abs/1505.04386
-[bhpw]: https://arxiv.org/abs/1903.12194
+[bhpw]: https://arxiv.org/abs/1903.12194v2
 [ras]: https://arxiv.org/abs/math/0402131
