@@ -687,7 +687,7 @@ Ceti's Fricke identity.
 
 Mathlib's matrices, special and general linear groups, free groups and Chebyshev polynomials; Tau
 Ceti's `2 × 2` trace identities (`TauCeti/LinearAlgebra/Matrix/Trace/FinTwo.lean`);
-SchurWeyl §10.8 items 2 and 4 and §10.10 (§0.3), §10.9 item 3 (§0.5) and §10.11 (§§0.6, 0.8), each at `n = 2`;
+SchurWeyl §10.8 items 2 and 4 and §10.10 (§0.3), §10.9 item 3 (§0.5), §10.7 and §10.9 item 4 (the commentary of §0.5 and the characteristic-zero `GL₂` step of §0.3) and §10.11 (§§0.6, 0.8), each at `n = 2`;
 NonabelianLevelStructures §5.1 for the uniqueness in §0.5. Layer 0 supplies §7.5; its consumers
 outside this roadmap are listed under *Downstream consumers*.
 
