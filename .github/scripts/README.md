@@ -500,7 +500,10 @@ reports land all the same. With nothing else to land, the umbrellas go alone
 while the merge queue is empty, or once they were last written a day ago. They
 do not land after every roadmap merge: a move of `main` outside the merge queue
 makes the queue rebuild every candidate, and roadmaps merge many times a day,
-so the umbrellas may lag the roadmaps by up to a day. The
+so the umbrellas on `main` may lag the roadmaps by a day or more. The
+[`publish-lists`](../workflows/publish-lists.yml) workflow keeps them current on the branch `lists`:
+after every push to `main` it commits there `main`'s tree with the umbrellas and the goals' items
+files regenerated (`publish_lists.sh`), and a file `.lists-source` naming the commit of `main`. The
 [`umbrellas`](../workflows/umbrellas.yml) workflow checks pull requests that touch
 `umbrellas/` or the generator, at the pull request's head commit: it runs
 `test_gen_umbrella.py`, which runs the generator on throwaway trees, and then the
