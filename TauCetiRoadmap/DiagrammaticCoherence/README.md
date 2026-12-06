@@ -637,6 +637,20 @@ map identifies exactly move-equivalent words, rather than defining geometric
 equivalence by that condition (Reshetikhin–Turaev Lemmas 5.2–5.3, p.13;
 Roseman Proposition 8.1, p.309, for the closed curve input).
 
+**Geometric completeness caution.** This step can become an open-ended
+formalization effort unless the geometric lemmas and supplier contracts are
+made explicit. Turaev, [*Quantum Invariants*](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/turaev5.pdf)
+(2010), Chapter I, Theorem 2.5, Lemma 3.4 and §§4.6–4.9, already gives a ribbon-graph
+presentation with arbitrary coupons. Its brief geometric reductions still
+need formal counterparts for finite event decomposition, framing, coupon
+motion and relative attachment data. Use an explicit PL isotopy/elementary-move
+argument or a suitable smooth general-position argument; categorical
+relations alone do not establish this comparison. Lim's
+[*All once-extended 3D TQFTs are Reshetikhin–Turaev theories*](https://arxiv.org/abs/2608.26068)
+(2026), p.6, takes the existing RT ribbon-graph invariants as input. Its bypass
+of the Cerf-theoretic faithfulness step for the bordism presentation does not
+independently prove the graph-isotopy invariance required here.
+
 **Checks.**
 
 - The identity strand cut at 1/3 and 2/3 gives three identity slabs whose
