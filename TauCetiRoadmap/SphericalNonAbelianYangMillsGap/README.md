@@ -1,63 +1,44 @@
-# Roadmap: Spherical non-abelian Yang–Mills mass gap on continuous Euclidean ℝ⁴
+# Roadmap: Dimensionless mass constant and tight-binding velocity threshold
 
-**Summary.** This roadmap develops a constructive spectral-gap proof for non-abelian Yang–Mills fields on pure continuous Euclidean $\mathbb{R}^4$, formulated on a closed sphere of radius $N$ ($N \to \infty$ without attaining $\infty$, geodesic curvature $2/N \to 0$) carrying $N_P$ admissible positions (finite or infinite) in a spherical Hilbert space. Rather than restricting to a discrete cubical lattice, the formulation captures the elementary relation between arbitrary non-abelian gauge groups (`SU(2)`, `SU(3)`, `SU(N)`) in any spherical Hilbert carrier.
+**Summary.** This roadmap plans the formalization of the dimensionless mass-gap constant `C_M(d)` arising from the finite-chain tight-binding dispersion, its Szegő asymptotic limit `π² / 3 - 3`, the Lieb–Robinson / Mandelstam–Tamm group-velocity threshold on a `d`-site open chain, and the cancellation of the lattice spacing `a` in the elementary quantum step time `τ_step`.
 
-The key step preventing collapse in the infinite-volume / continuum limit is the **decompactification of the temporal fibre**: in the canonical $\mathbb{R}^3 \times S^1$ setting, the compact temporal fibre $T$ protects the spectral floor; passing to the infinite continuous space $\mathbb{L}^1 \times \mathbb{R}^3 = \mathbb{R}^4$ by decompactifying $t$ into $L$ with $a = L \to \infty$, the Szegő asymptotic floor from $4$ to $\infty$ ensures that the Gaussian term never collapses and the shell defect satisfies $\sigma_R = 0$ on the boundary shell, preserving a strictly positive mass gap.
+Layer 1 defines the open-chain dispersion angle `θ(d) = π / (d + 1)`, the coherence constant squared `CoherenceConstantSq d`, the dimensionless mass constant `C_M(d) = CoherenceConstantSq d - 1`, and the Szegő asymptotic bound `szegoBound = π² / 3 - 3`, proving strict positivity `0 < C_M(4)` at `d = 4` (`C_M(4) = (94 - 42√5) / 5`) and `C_M(4) < szegoBound`.
 
-It builds on `QuantumFoundations` (Hilbert-space operators, spectral gap, and tensor products), `RelativisticQuantumFieldTheory` (Euclidean-to-Wightman positivity/axiomatic interface), and `YangMillsConnectionsAndCaloricGauge` (compact non-abelian Lie groups `G` with `Ad(G)`-invariant inner products).
+Layer 2 defines the maximal group-velocity bound `maxCurrent t a N = 2 |a * t| cos(π / (N + 1))` and elementary quantum step time `tau_step t N = 1 / (2 |t| cos(π / (N + 1)))`, proving lattice-spacing cancellation `a / maxCurrent t a N = tau_step t N` for `t ≠ 0`, `a > 0`, strict positivity `0 < tau_step t N` for `N ≥ 2`, and the golden-ratio identity `maxCurrent t a 4 = φ * |a * t|` at `N = 4` (the upper endpoint of the tight-binding velocity band `(threshold, maxCurrent]` established in PhyslibAlpha).
 
-Layer 1 develops the closed spherical geometry of radius $N \to \infty$ ($2/N \to 0$) and the spherical Hilbert carrier with $N_P$ admissible positions. Layer 2 establishes the elementary non-abelian relation and transfer/surgery estimates across `SU(2)`, `SU(3)`, and `SU(N)`. Layer 3 proves the decompactification step $\mathbb{R}^3 \times S^1 \to \mathbb{L}^1 \times \mathbb{R}^3 = \mathbb{R}^4$ with $a = L \to \infty$, the Szegő asymptotic lower bound from $4$ to $\infty$ without Gaussian collapse, and $\sigma_R = 0$ on the shell. Layer 4 establishes the unified positive mass gap and Wightman-interface bridge.
+Layer 3 connects `tau_step` to the Mandelstam–Tamm energy-time cost `MandelstamTammEnergyCost ħ τ = ħ / (2 * τ)` and the hopping energy gap `hoppingEnergyGap ħ t N = ħ |t| cos(π / (N + 1))`, proving `MandelstamTammEnergyCost ħ (tau_step t N) = hoppingEnergyGap ħ t N` for `t ≠ 0` and `N ≥ 2`.
 
 ## Conventions
 
-- **Euclidean carrier.** $\mathbb{R}^4$ is `EuclideanSpace ℝ (Fin 4)` equipped with its standard Euclidean norm, decomposed as $\mathbb{L}^1 \times \mathbb{R}^3$ under temporal decompactification $a = L$.
-- **Closed spherical limit.** A closed sphere of radius $N \in \mathbb{N}$ ($N \ge 1$) has geodesic curvature $2 / N \to 0$ as $N \to \infty$ (`Filter.atTop`) and $N_P$ admissible positions (finite or countable/infinite), so chords converge to straight steps without boundary-opening artifacts.
-- **Non-abelian gauge groups.** `G` is a compact non-abelian Lie group (in particular `SU(N)` for $N \ge 2$) acting on a spherical Hilbert space, with an `Ad(G)`-invariant inner product.
+- **Chain size and angle.** For `d : ℕ`, `Nreal d = (d : ℝ) + 1` and `theta d = Real.pi / Nreal d`.
+- **Coherence constant.** `CoherenceConstantSq d` is the normalized coherence ratio on the `d`-site open tight-binding chain, and `C_M d = CoherenceConstantSq d - 1` is the dimensionless mass constant; `szegoBound = Real.pi ^ 2 / 3 - 3`.
+- **Tight-binding kinematics.** For hopping `t : ℝ`, lattice spacing `a : ℝ`, and `N : ℕ` sites, `maxCurrent t a N = 2 * |a * t| * Real.cos (Real.pi / (N + 1))` and `tau_step t N = 1 / (2 * |t| * Real.cos (Real.pi / (N + 1)))`.
 
-## Layer 1: Closed spherical geometry and spherical Hilbert carrier
+## Layer 1: Coherence constant and Szegő asymptotic bound
 
-1. **Closed sphere of radius $N \to \infty$.** Define the closed spherical carrier of radius $N$ with $N_P$ admissible positions (finite or infinite) in $\mathbb{R}^4$, proving geodesic curvature $2 / N \to 0$ and chord-step convergence to the flat Euclidean step as $N \to \infty$.
-2. **Spherical Hilbert space.** Construct the spherical Hilbert carrier over the admissible positions and its tensor-product / surgery decomposition across shells.
+1. **Closed form at `d = 4` (`C_M_four_eq`).** Define `C_M d` and `C_M_four = (94 - 42 * Real.sqrt 5) / 5` and prove `C_M 4 = C_M_four`.
+2. **Strict positivity (`C_M_four_pos`).** Prove `0 < C_M_four` (strictly positive dimensionless mass constant at `d = 4`).
+3. **Szegő upper bound (`C_M_four_lt_szego`).** Prove `C_M_four < Real.pi ^ 2 / 3 - 3`.
 
-## Layer 2: Elementary non-abelian relation across `SU(N)`
+## Layer 2: Tight-binding velocity bound and lattice-spacing cancellation
 
-1. **Elementary non-abelian bound.** Prove the elementary spectral-gap and area-law relation holding uniformly across non-abelian groups (`SU(2)`, `SU(3)`, and general `SU(N)` bridge) in any spherical Hilbert carrier.
-2. **Transfer and surgery closure.** Establish the transfer-operator and shell-surgery lower bounds relating interior couplings to the boundary shell defect.
+1. **Lattice-spacing cancellation (`tau_step_cancels_lattice_spacing`).** Prove `a / maxCurrent t a N = tau_step t N` for `t ≠ 0` and `0 < a`.
+2. **Positivity of the step time (`tau_step_pos`).** Prove `0 < tau_step t N` for `t ≠ 0` and `2 ≤ N`.
+3. **Golden-ratio endpoint at `N = 4` (`maxCurrent_four_eq`).** Prove `maxCurrent t a 4 = ((1 + Real.sqrt 5) / 2) * |a * t|`, matching the upper endpoint of the tight-binding velocity band `(threshold, maxCurrent]`.
 
-## Layer 3: Temporal decompactification and Szegő asymptotic non-collapse
+## Layer 3: Mandelstam–Tamm energy-time identity
 
-1. **From $\mathbb{R}^3 \times S^1$ to $\mathbb{L}^1 \times \mathbb{R}^3 = \mathbb{R}^4$.** Formalize the decompactification of the compact temporal fibre $T$ into $L$ with $a = L \to \infty$, passing from the canonical $\mathbb{R}^3 \times S^1$ regime to infinite continuous $\mathbb{R}^4$.
-2. **Szegő asymptotic floor ($4 \to \infty$).** Prove that the Szegő asymptotic bound from $4$ to $\infty$ prevents the Gaussian term from collapsing in the $a = L \to \infty$ limit.
-3. **Vanishing shell defect.** Prove $\sigma_R = 0$ on the outer spherical shell, ensuring no boundary leakage erodes the interior spectral floor.
-
-## Layer 4: Unified mass gap and Wightman bridge
-
-1. **Master spectral gap (`total_unified_gap_master_bridge`).** Combine the non-abelian transfer/surgery floor, the Szegő non-collapse bound, and $\sigma_R = 0$ on the shell to prove a strictly positive unified mass gap $\Delta > 0$.
-2. **Wightman interface (`YM_mass_gap_wightman`).** Package the strictly positive mass gap against the Euclidean/Wightman spectral-condition interface.
-3. **Check.** Verify that in the abelian `U(1)` limit the non-abelian commutator floor vanishes as expected, whereas for `SU(N)` ($N \ge 2$) the unified gap remains strictly positive as $N \to \infty$ and $a = L \to \infty$.
+1. **Hopping energy gap (`hopping_energy_gap_eq_mandelstam_tamm`).** Prove `MandelstamTammEnergyCost ħ (tau_step t N) = hoppingEnergyGap ħ t N` for `t ≠ 0` and `2 ≤ N`.
+2. **Check.** Verify that at `N = 2`, `cos(π / 3) = 1 / 2`, so `maxCurrent t a 2 = |a * t|` and `tau_step t 2 = 1 / |t|`.
 
 ## Scope and ownership
 
-- This roadmap owns the spherical-Hilbert non-abelian mass-gap construction on continuous $\mathbb{R}^4$, the temporal decompactification $a = L$, and the Szegő asymptotic non-collapse proof.
-- Caloric-gauge PDE theory belongs to `YangMillsConnectionsAndCaloricGauge`; general Wightman/Osterwalder–Schrader reconstruction belongs to `RelativisticQuantumFieldTheory`; general Hilbert-space spectral theory belongs to `QuantumFoundations`.
-
-## Exact supplier contracts
-
-### From `QuantumFoundations`
-- Self-adjoint operator spectral-gap definitions, quadratic-form lower bounds, and tensor-product Hilbert-space infrastructure.
-
-### From `RelativisticQuantumFieldTheory`
-- Euclidean-to-Wightman spectral-condition interface for the mass-gap statement.
-
-### From `YangMillsConnectionsAndCaloricGauge`
-- Compact non-abelian Lie group structure (`SU(N)`) and `Ad(G)`-invariant inner-product conventions.
-
-## Provenance
-
-A Mathlib-based Lean 4 formalization (`0 sorry`, standard axioms) of the unified gap, `SU(2)`/`SU(3)`/`SU(N)` bridges, surgery gap closure, Szegő bound, and Wightman mass-gap bridge exists as cited reference material at `https://github.com/naype888-cloud/YM-By-Perelmans-surgery-method` (`src/TotalUnifiedGap.lean`, `src/SurgeryGapClosure.lean`, `src/SUNBridge.lean`, `src/SU2-SU3.lean`, `src/TransferBridge.lean`), together with the spherical diameter limit in `https://github.com/naype888-cloud/nrs3-tightbinding`.
+- This roadmap owns the dimensionless coherence/mass constant `C_M`, its Szegő bound, and the elementary tight-binding group-velocity / step-time identities on `Mathlib`.
+- Full tight-binding chain Hamiltonians, current expectation values, and the Mandelstam–Tamm operator inequality `|⟨J⟩| ≤ 2 ΔH ΔX` are formalized in `Physlib.CondensedMatter.TightBindingChain` (PhyslibAlpha PRs #1711, #1745, #1746, #2122).
 
 ## References
 
-- A. Jaffe and E. Witten, *Quantum Yang–Mills Theory*, Clay Mathematics Institute Millennium Problem Description (2000).
-- G. Szegő, *Orthogonal Polynomials*, AMS Colloquium Publications 23 (1939).
-- G. Perelman, *The entropy formula for the Ricci flow and its geometric applications* (2002) and *Ricci flow with surgery on three-manifolds* (2003).
+- N. W. Ashcroft and N. D. Mermin, *Solid State Physics*, Holt, Rinehart and Winston (1976), Ch. 10 (Tight-binding method and band group velocity).
+- E. H. Lieb and D. W. Robinson, *The finite group velocity of quantum spin systems*, Commun. Math. Phys. 28 (1972), 251–257.
+- L. Mandelstam and I. Tamm, *The uncertainty relation between energy and time in nonrelativistic quantum mechanics*, J. Phys. (USSR) 9 (1945), 249–254.
+- G. Szegő, *Orthogonal Polynomials*, AMS Colloquium Publications 23 (1939), Ch. XII (Asymptotic behavior of Toeplitz and Chebyshev sums).
