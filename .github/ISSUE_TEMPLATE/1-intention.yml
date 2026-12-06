@@ -108,6 +108,7 @@ body:
         - BallQuotientsAndComplexHyperbolicLattices
         - BanachAlgebras
         - BanachSpaceTheory
+        - BanachValuedMartingales
         - BayesianInverseProblemsAndGaussianPriors
         - BelyiMaps
         - BernoulliPercolation
@@ -190,6 +191,7 @@ body:
         - ContinuousTimeMarkovChains
         - ConvexAnalysisAndDuality
         - ConvexLifting
+        - ConvolutionLayersAdjointsAndSpectra
         - CooperativeGames
         - CountableModelCounting
         - CountableStructureSpaces
@@ -696,6 +698,7 @@ body:
         - ProfiniteCohomology
         - ProfiniteCohomologyPartII
         - ProjectionsSlicesAndKakeya
+        - ProjectiveConfigurationTheorems
         - PropositionalSatisfiability
         - PseudodifferentialOperators
         - PseudoholomorphicCurveAnalysis
