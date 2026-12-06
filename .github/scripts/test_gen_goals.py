@@ -287,6 +287,31 @@ class GenGoalsTest(unittest.TestCase):
         self.assertEqual({s: i["mark"] for s, i in self.items(self.generate(moved, "Old")).items()},
                          {"Lattices.1.2": "x"})
 
+    def test_archived_dependency(self) -> None:
+        # Alpha's §1.1 needs Beta's §1.1; once Beta is archived, Beta.1.1 stays in the goal, done, and is in
+        # the stated graph, but no `needs:` names it; an umbrella's reading is unchanged
+        alpha = "# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §1.1.\n"
+        beta = "# Roadmap: beta\n\n### 1.1 Base\n\n### 1.2 Other\n"
+        goals = {"G": goal(("Alpha", ["1.1"]))}
+        before = self.tree("before", {"Alpha": alpha, "Beta": beta}, goals=goals)
+        self.assertEqual({s: (i["mark"], i["needs"]) for s, i in self.items(self.generate(before, "G")).items()},
+                         {"Beta.1.1": (" ", []), "Alpha.1.1": (" ", ["Beta.1.1"])})
+        after = self.tree("after", {"Alpha": alpha}, {"Beta": beta}, goals)
+        items = self.items(self.generate(after, "G"))
+        self.assertEqual({s: (i["area"], i["mark"], i["needs"]) for s, i in items.items()},
+                         {"Beta.1.1": ("Completed/Beta", "x", []), "Alpha.1.1": ("Alpha", " ", [])})
+        self.assertEqual(items["Beta.1.1"]["clauses"]["archived"], "Completed/Beta")
+        tree = gg.GoalTree(after)
+        graph = gg.stated_graph(tree)
+        by_slug = {s: u for u, s in graph.slug.items()}
+        self.assertEqual(graph.stated_edges[by_slug["Alpha.1.1"]], [by_slug["Beta.1.1"]])
+        self.assertEqual(graph.edges[by_slug["Alpha.1.1"]], [])
+        (after / "umbrellas").mkdir()
+        (after / "umbrellas" / "U.toml").write_text('root = "Alpha"\n', encoding="utf-8")
+        for t in (tree, gg.gu.Tree(after)):
+            umbrella = gg.gu.Goal(t, after / "umbrellas" / "U.toml", {"root": "Alpha"})
+            self.assertEqual(sorted(umbrella.slug.values()), ["Alpha.1.1"])
+
     def test_exclusion_through_two_goals(self) -> None:
         # FamClient.1.1 needs FamRoute Layer 1, whose only child, Layer 2, is a comparison layer. In both goals
         # the child is outside and the layer's own construction is the layer's item, which needs Alpha §1.2. The
@@ -417,6 +442,34 @@ substitution; Alpha §1.2 for the topology.
         self.assertEqual((chosen["mark"], "held" in chosen["clauses"], chosen["needs"]),
                          (" ", False, ["Alpha.1.1", "Route.1.3"]))
 
+    def test_unresolved_reference_holds(self) -> None:
+        # Alpha's §1.1 needs Beta §9.9, which Beta does not define: the item is held, with the reference and
+        # where it is written; a citation of an archived roadmap and library material are no such reference,
+        # and a recorded `[x]` outranks the hold
+        alpha = ("# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §9.9.\n\n### 1.2 Second\n\n"
+                 "*Needs:* Mathlib `Finset.sum_comm`; Old §1.1.\n\n## Layer 2: more\n\n### 2.1 Third\n\n"
+                 "### Dependencies\n\n§2.1 uses Beta §7.7.\n")
+        beta = "# Roadmap: beta\n\n### 1.1 Base\n"
+        old = "# Roadmap: old\n\n### 1.1 Done\n"
+        root = self.tree("unresolved", {"Alpha": alpha, "Beta": beta}, {"Old": old},
+                         goals={"G": goal(("Alpha", None))})
+        g = gg.GoalFile(gg.GoalTree(root), root / "goals" / "G.toml")
+        text = g.text()
+        items = self.items(text)
+        self.assertEqual({s: (i["mark"], i["clauses"].get("held"), i["needs"]) for s, i in items.items()}, {
+            "Old.1.1": ("x", None, []),
+            "Alpha.1.1": ("~", "unresolved reference Beta §9.9", []),
+            "Alpha.1.2": (" ", None, []),
+            "Alpha.2.1": ("~", "unresolved reference Beta §7.7", [])})
+        diagnostics = gg.diagnostics_text(g.tree, [g])
+        self.assertIn("- `Alpha.1.1` (TauCetiRoadmap/Alpha/README.md:3): unresolved reference Beta §9.9. Goals: G.",
+                      diagnostics)
+        self.assertIn("- TauCetiRoadmap/Alpha/README.md:5: Beta §9.9: ", diagnostics)
+        items_path = root / "goals" / "G-items.md"
+        items_path.write_text(text.replace("- [~] `Alpha.1.1`", "- [x] `Alpha.1.1`"), encoding="utf-8")
+        done = self.items(self.generate(root, "G"))["Alpha.1.1"]
+        self.assertEqual((done["mark"], "held" in done["clauses"]), ("x", False))
+
     def test_members_cut_from_the_stated_graph(self) -> None:
         client = "# Roadmap: client\n\n### 1.1 Needs the route\n\n*Needs:* FamRoute Layer 1.\n"
         root = self.tree("graph", {**SUPPLIERS, "Fam/FamRoute": ROUTE, "Fam/FamClient": client,
@@ -446,7 +499,7 @@ substitution; Alpha §1.2 for the topology.
         """`gen_goals.py` copied into `root`, as a function of its arguments giving (exit status, output)."""
         scripts = root / ".github" / "scripts"
         scripts.mkdir(parents=True)
-        for name in ("gen_goals.py", "gen_umbrella.py", "roadmap_ids.py"):
+        for name in ("gen_goals.py", "gen_umbrella.py", "roadmap_ids.py", "section_fingerprints.py"):
             shutil.copy(HERE / name, scripts)
 
         def run(*args):
@@ -469,6 +522,29 @@ substitution; Alpha §1.2 for the topology.
                                     "goals/Two-items.md); a key must name one section in every list"])
         (root / "goals" / "Both.toml").write_text(goal(("Fam", ["A1", "Aα1"])), encoding="utf-8")
         self.assertIn("two items would be named Fam.A1", self.error(root, "Both"))
+
+    def test_a_section_has_one_key_in_every_list(self) -> None:
+        # the active roadmap Alpha has the id StableAlpha: an umbrella rooted at its area and a goal rooted at
+        # StableAlpha give its sections the same key, `Alpha.1.1` under `## Alpha`; a list that names a section
+        # under another key fails the check
+        alpha = "# Roadmap: alpha\n\n### 1.1 First\n"
+        root = self.tree("stable", {"Alpha": alpha}, goals={"G": goal(("StableAlpha", None))},
+                         metadata={"TauCetiRoadmap/Alpha": 'topic = "math.NT"\nid = "StableAlpha"\n'})
+        (root / "umbrellas").mkdir()
+        (root / "umbrellas" / "U.toml").write_text('root = "Alpha"\n', encoding="utf-8")
+        tree = gg.GoalTree(root)
+        g = gg.GoalFile(tree, root / "goals" / "G.toml")
+        umbrella = gg.gu.Goal(tree, root / "umbrellas" / "U.toml", {"root": "Alpha"})
+        self.assertEqual(list(g.closure.slug.values()), ["Alpha.1.1"])
+        self.assertEqual(list(umbrella.slug.values()), ["Alpha.1.1"])
+        lists = [("umbrellas/U-targets.md", umbrella, lambda u: u.roadmap.area),
+                 ("goals/G-items.md", g.closure, g.closure.area_of)]
+        self.assertEqual(gg.shared_state(lists), [])
+        lists[1] = ("goals/G-items.md", g.closure, lambda u: "Elsewhere")
+        self.assertEqual(gg.shared_state(lists), [
+            "the worker keys of TauCetiRoadmap/Alpha/README.md:3 differ: `Alpha.1.1` under `## Alpha` (in "
+            "umbrellas/U-targets.md) and `Alpha.1.1` under `## Elsewhere` (in goals/G-items.md); a section must "
+            "have one key in every list"])
 
     def test_one_state_per_section_across_lists(self) -> None:
         # goals A and B both contain Alpha.1.1 and an umbrella does too: `partial: #17`, recorded in A, is
@@ -569,7 +645,7 @@ substitution; Alpha §1.2 for the topology.
         root = self.tree("anywhere", SUPPLIERS)
         scripts = root / ".github" / "scripts"
         scripts.mkdir(parents=True)
-        for name in ("gen_goals.py", "gen_umbrella.py", "roadmap_ids.py"):
+        for name in ("gen_goals.py", "gen_umbrella.py", "roadmap_ids.py", "section_fingerprints.py"):
             shutil.copy(HERE / name, scripts)
         elsewhere = self.base / "elsewhere"
         elsewhere.mkdir()
@@ -650,11 +726,11 @@ substitution; Alpha §1.2 for the topology.
         sigs = gg.lean_signatures(SUGGESTED)
         self.assertEqual(sorted(sigs), ["Fp.Unit.self_eq", "Fp.Wrapped", "Fp.norm", "Fp.unit_eq",
                                         "TopLevel.tail"])
-        self.assertEqual(sigs["Fp.unit_eq"], ("theorem unit_eq {R : Type} [CommRing R] (u : R) : u = u", 1))
-        self.assertEqual(sigs["Fp.norm"][0], "def norm (x : ℕ) (k : ℕ := 2) : ℕ")
-        self.assertEqual(sigs["Fp.Wrapped"][0], "structure Wrapped (R : Type)")
-        self.assertEqual(sigs["Fp.Unit.self_eq"][0], "lemma Unit.self_eq : True")
-        self.assertEqual(sigs["TopLevel.tail"][0], "theorem _root_.TopLevel.tail : True")
+        self.assertEqual(sigs["Fp.unit_eq"], ("namespace Fp\ntheorem unit_eq {R : Type} [CommRing R] (u : R) : u = u", 1))
+        self.assertEqual(sigs["Fp.norm"][0], "namespace Fp\ndef norm (x : ℕ) (k : ℕ := 2) : ℕ")
+        self.assertEqual(sigs["Fp.Wrapped"][0], "namespace Fp\nstructure Wrapped (R : Type) where\n  val : R")
+        self.assertEqual(sigs["Fp.Unit.self_eq"][0], "namespace Fp\nlemma Unit.self_eq : True")
+        self.assertEqual(sigs["TopLevel.tail"][0], "namespace Fp\ntheorem _root_.TopLevel.tail : True")
         # a name in code font names a declaration by a tail at least as long as the name it declares
         (self.base / "Fp").mkdir()
         (self.base / "Fp" / "Suggested.lean").write_text(SUGGESTED, encoding="utf-8")
@@ -666,6 +742,65 @@ substitution; Alpha §1.2 for the topology.
         self.assertEqual(tails["Fp.unit_eq"], tails["unit_eq"])
         self.assertNotIn("self_eq", tails)
         self.assertNotIn("tail", tails)
+
+    def test_lean_obligation_in_fingerprint(self) -> None:
+        # §1.1 names a theorem whose statement binds a `variable`, §1.2 a structure: a changed variable, an
+        # added field or a new `open` changes the fingerprint of the section that names the declaration; a
+        # proof, or a context command in a section already closed, does not
+        readme = "# Roadmap: lean\n\n## Layer 1: pins\n\n### 1.1 Same\n\n`same` holds.\n\n### 1.2 Wrapped\n\n" \
+                 "The structure `Same`.\n"
+        lean = """import Mathlib
+
+structure Same where
+  val : Nat
+
+section
+variable {m : Nat}
+end
+
+variable {n : Nat}
+theorem same : n = n := rfl
+
+theorem other : True := by
+  open Nat in
+  trivial
+"""
+        root = self.tree("lean", {"Lean": readme}, goals={"All": goal(("Lean", None))})
+        path = root / "TauCetiRoadmap" / "Lean" / "Suggested.lean"
+        path.write_text(lean, encoding="utf-8")
+        first = self.fingerprints(root, "All")
+
+        def changed(old: str, new: str) -> list[str]:
+            self.assertIn(old, lean)
+            path.write_text(lean.replace(old, new), encoding="utf-8")
+            try:
+                fps = self.fingerprints(root, "All")
+            finally:
+                path.write_text(lean, encoding="utf-8")
+            return sorted(s for s in first if fps[s] != first[s])
+
+        self.assertEqual(changed("variable {n : Nat}", "variable {n : Int}"), ["Lean.1.1"])
+        self.assertEqual(changed("  val : Nat\n", "  val : Nat\n  positive : val > 0\n"), ["Lean.1.2"])
+        self.assertEqual(changed("  val : Nat\n", "  val : Int\n"), ["Lean.1.2"])
+        self.assertEqual(changed("variable {n : Nat}\n", "variable {n : Nat}\nopen Real\n"), ["Lean.1.1"])
+        self.assertEqual(changed("n = n := rfl", "n = n := by rfl"), [])
+        self.assertEqual(changed("  open Nat in\n  trivial", "  exact trivial"), [])
+        self.assertEqual(changed("variable {m : Nat}", "variable {m : Int}"), [])
+
+    def test_umbrella_and_goal_share_fingerprints(self) -> None:
+        # an umbrella's target list and a goal's items file give one section one fingerprint, under one rule
+        root = self.tree("shared-fp", {"Fp": FINGERPRINTED}, goals={"All": goal(("Fp", None))})
+        (root / "TauCetiRoadmap" / "Fp" / "Suggested.lean").write_text(SUGGESTED, encoding="utf-8")
+        (root / "umbrellas").mkdir()
+        (root / "umbrellas" / "U.toml").write_text('root = "Fp"\n', encoding="utf-8")
+        umbrella = gg.gu.Goal(gg.gu.Tree(root), root / "umbrellas" / "U.toml", {"root": "Fp"}).targets_text()
+        self.assertIn(gg.FP_RULE_LINE, umbrella.splitlines())
+        from_umbrella = {slug: i["fp"] for slug, i in self.items(umbrella).items()}
+        self.assertEqual(sorted(from_umbrella), ["Fp.1.1", "Fp.1.2", "Fp.2.1", "Fp.2.2"])
+        self.assertEqual(from_umbrella, self.fingerprints(root, "All"))
+        # read back, the umbrella's `fp:` is the generator's clause, not a recorded one
+        (root / "umbrellas" / "U-targets.md").write_text(umbrella, encoding="utf-8")
+        self.assertEqual(gg.gu.read_state(root / "umbrellas" / "U-targets.md")["Fp.1.1"], (" ", []))
 
     def test_changed(self) -> None:
         root = self.tree("changed", {"Fp": FINGERPRINTED, "Alpha": SUPPLIERS["Alpha"]}, goals={})

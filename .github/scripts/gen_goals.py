@@ -27,16 +27,18 @@ units, read from the READMEs exactly as `gen_umbrella.py` reads them for an umbr
 format of a target list. The members are computed on the stated dependencies, before any is set
 aside to order the work: an edge dropped to break a cycle never removes a unit from the goal. A
 root in a roadmap under `Completed/` resolves; its units are items marked done (`[x]`, with an
-`archived:` clause), need nothing, and are never assignable. A citation of an archived roadmap from
-an active one needs nothing, as for an umbrella.
+`archived:` clause), need nothing, and are never assignable. A section of an archived roadmap that
+an active one cites is in the goal in the same way: the citation is a stated dependency, so it counts
+for membership, and it is satisfied, so `needs:` does not name it (an umbrella follows no such
+citation).
 
 The file carries no target-list marker, so the worker refuses it as a target list: it is published
 to be read and checked, not to be worked from. A goal file that sets `assignable = true` makes it a
 work list: the file then carries the `<!-- tauceti-targets:v1 -->` marker, and `tauceti work --goal
 NAME` takes items from it. The check refuses that, and writes the file without the marker, while the
 goal has a cycle nothing sets aside, an edge of `cycle-exceptions.toml` it does not state, a worker
-key that names two sections across the lists, conflicting recorded state, or an exclusion the reader
-does not read; a goal that no longer resolves loses the marker its items file had. An item's mark
+key that names two sections across the lists or a section the lists key differently, conflicting
+recorded state, or an exclusion the reader does not read; a goal that no longer resolves loses the marker its items file had. An item's mark
 and the clauses the generator does not write are kept by slug when the file is regenerated, as for
 an umbrella's target list.
 
@@ -52,7 +54,8 @@ goals' items files (`shared_state`). What one list records for a section (`[x]`,
 `partial: #17`) is carried into every other list that contains it, the umbrellas' included; two
 lists that record different marks, or different values of one clause, fail the check. A worker key,
 an item's area heading and slug, must name one section in all the lists: `Fam.A1` cannot be `A1` in
-one goal and `Aα1` in another.
+one goal and `Aα1` in another; and a section must have one key in all of them, so an active roadmap's
+slugs start with its directory's name, as an umbrella's do, even when its `metadata.toml` sets an id.
 
     python3 .github/scripts/gen_goals.py           # check: exit 1 on a problem (`main`) or a stale
                                                    # generated file
@@ -76,7 +79,6 @@ from __future__ import annotations
 
 import collections
 import difflib
-import hashlib
 import json
 import pathlib
 import re
@@ -89,6 +91,8 @@ import tomllib
 import gen_umbrella as gu
 from gen_umbrella import Roadmap, Tree, Unit
 from roadmap_ids import Ids, Unresolved
+from section_fingerprints import (  # noqa: F401  (re-exported for the tests and other tools)
+    CODE_SPAN, FP_RULE, FP_RULE_LINE, FP_SEP, FP_SHOWN, Fingerprints, lean_blanked, lean_signatures, normalized)
 
 ROOT = gu.ROOT
 GOAL_DIR = "goals"
@@ -121,7 +125,6 @@ class GoalTree(Tree):
         every = list(self.roadmaps.values()) + list(self.shadowed.values())
         self.by_rel: dict[str, Roadmap] = {rm.rel: rm for rm in every}
         self.id_of: dict[Roadmap, str] = {rm: self.ids.by_rel[rm.rel].id for rm in every}
-        self.fingerprint = Fingerprints(root)
 
     def refs(self, rm: Roadmap):
         if not rm.completed:
@@ -162,14 +165,17 @@ class Closure(gu.Goal):
     (roadmap, layer id), `exceptions` the (slug, slug) edges set aside to order the work
     (`load_exceptions`). After construction `root_units` are the units the roots stand for, `units`
     the members, `stated_edges` what each states it needs, `edges` the stated needs less those set
-    aside, `dropped` the edges set aside, `uncovered` a cycle of `edges` in each strongly connected
-    component that remains, and `holds` why an item waits (`gen_umbrella.Goal.build`). A layer
-    with sections that states needs in its own text is an item for that text beside its sections,
-    and a list joined by `or` on a *Needs:* line is a choice of route, which holds the unit and
-    creates no need; umbrellas read neither so."""
+    aside and those on a unit of an archived roadmap, which are satisfied, `dropped` the edges set
+    aside, `uncovered` a cycle of `edges` in each strongly connected component that remains, and
+    `holds` why an item waits (`gen_umbrella.Goal.build`). A citation of an archived roadmap is
+    followed to the unit it names (`archived_target`). A layer with sections that states needs in its
+    own text is an item for that text beside its sections, and a list joined by `or` on a *Needs:*
+    line is a choice of route, which holds the unit and creates no need; a reference read as a need
+    that resolves to nothing holds the unit; umbrellas read none of these so."""
 
     own_text = True
     route_choice = True
+    hold_unresolved = True
 
     def __init__(self, tree: GoalTree, roots: list[tuple[Roadmap, list[str] | None]],
                  exclude: list[tuple[Roadmap, str]] = (), path: pathlib.Path | None = None,
@@ -203,7 +209,8 @@ class Closure(gu.Goal):
         self.dropped = [(u, v) for u in self.units for v in self.stated_edges[u]
                         if (self.slug[u], self.slug[v]) in aside]
         gone = set(self.dropped)
-        self.edges = {u: [v for v in self.stated_edges[u] if (u, v) not in gone] for u in self.units}
+        self.edges = {u: [v for v in self.stated_edges[u] if (u, v) not in gone and not v.roadmap.completed]
+                      for u in self.units}
         self.comps = [c for c in gu.strongly_connected(self.units, self.edges) if len(c) > 1]
         self.uncovered = [cycle_in(min(c, key=self.order), set(c), self.edges) for c in self.comps]
 
@@ -222,6 +229,13 @@ class Closure(gu.Goal):
                 out += work(self.section(rm, ident))
         self.root_units = list(dict.fromkeys(out))
         return self.root_units
+
+    def archived_target(self, r) -> tuple[Unit | None, tuple | None]:
+        if r.archived is None:
+            return None, None
+        rm, kind, ident, bare = r.archived
+        found = self.tree.resolve(rm, kind, ident, bare=bare)
+        return (None, None) if found is None else (found[0], (found[1], ident))
 
     def section(self, rm: Roadmap, ident: str) -> Unit:
         """The unit of `rm` that a root's section id names: `Layer k` (or `Layerk`) a layer, else a section
@@ -245,8 +259,9 @@ class Closure(gu.Goal):
         return (rm.completed, rm.area in self.root_areas, rm.area, rm.name, u.line)
 
     def name_units(self, all_keys) -> None:
-        """As `gen_umbrella.Goal.name_units`, with the roadmap's id in front of the slug, so that an
-        archived roadmap and an active one of the same directory name never share a slug."""
+        """As `gen_umbrella.Goal.name_units`. An active roadmap's slugs start with its directory's name,
+        as an umbrella's do, so that a section has one key in both; an archived roadmap's with its id, so
+        that it never shares a slug with an active roadmap of the same directory name."""
         self.name, self.aliases = {}, {}
         self.naming = collections.Counter({"alias": 0, "ordinal": 0, "cited": 0})
         slugs = {}
@@ -257,7 +272,7 @@ class Closure(gu.Goal):
                 key, how = max(pool, key=lambda k: (len(pool[k]), k)), "cited"
             self.naming[how] += 1
             self.name[u], self.aliases[u] = key, aliases
-            slug = gu.make_slug(self.tree.id_of[u.roadmap], *key)
+            slug = gu.make_slug(self.tree.id_of[u.roadmap] if u.roadmap.completed else u.roadmap.name, *key)
             if not gu.valid_slug(slug):
                 raise GoalError(f"{u.roadmap.rel}/README.md:{u.line}: the item's name {slug!r} is not a valid slug")
             if slug in slugs:
@@ -272,9 +287,10 @@ class Closure(gu.Goal):
         return f"{gu.COMPLETED_DIR}/{rm.area}" if rm.completed else rm.area
 
     def item(self, u: Unit) -> str:
-        """The item line of `gen_umbrella.Goal.item` with the unit's fingerprint (`Fingerprints`) as an
-        `fp:` clause just before `needs:`, which is always the last clause. A worker reads the line's last
-        parenthesis as its clauses, split at `;`, so no clause may hold a parenthesis or a `;`."""
+        """The item line of `gen_umbrella.Goal.item`, which writes the unit's fingerprint (`Fingerprints`)
+        as an `fp:` clause just before `needs:`, always the last clause; an archived unit's is written here.
+        A worker reads the line's last parenthesis as its clauses, split at `;`, so no clause may hold a
+        parenthesis or a `;`."""
         fp = f"fp: {self.tree.fingerprint(u)[:FP_SHOWN]}; "
         values = list(self.holds.get(u, ())) + self.state.get(self.slug[u], (" ", []))[1]
         if u.roadmap.completed:
@@ -287,8 +303,6 @@ class Closure(gu.Goal):
             line = f"- [x] `{self.slug[u]}` — {desc} (archived: {u.roadmap.rel}; {fp}needs: none)"
         else:
             line = super().item(u)
-            at = line.rindex("needs: ")
-            line = line[:at] + fp + line[at:]
         bad = [v for v in values if CLAUSE_BREAK.search(v)]
         group = gu.ITEM_CLAUSES.search(line)
         clauses = group.group(1).split("; ") if group else [""]
@@ -315,194 +329,6 @@ def cycle_in(start: Unit, comp: set, edges: dict) -> list[Unit]:
                     nxt.append(v)
         frontier = nxt
     return []
-
-
-# --- section fingerprints -------------------------------------------------------------------------
-
-FP_RULE = 1
-FP_RULE_LINE = f"<!-- fingerprint-rule: {FP_RULE} -->"
-FP_SHOWN = 12          # hex digits of the `fp:` clause
-FP_SEP = "\n\x1e\n"    # between the parts hashed; it occurs in no README
-LEAN_DECL = re.compile(
-    r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*\n?[ \t]*)*(?:(?:private|protected|noncomputable|partial|unsafe|nonrec)[ \t]+)*"
-    r"(?P<kw>theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom)\b"
-    r"(?:[ \t]+(?P<name>[^\s(\[{⦃:]+))?", re.M)
-LEAN_SCOPE = re.compile(r"^[ \t]*(?P<kw>namespace|section|end)\b[ \t]*(?P<name>[^\s-]*)", re.M)
-LEAN_OPEN = "([{⦃"
-LEAN_CLOSE = ")]}⦄"
-CODE_SPAN = re.compile(r"`([^`\n]+)`")
-
-
-def normalized(text: str) -> str:
-    """Line endings as `\\n`, no white space at the end of a line, no blank line at either end."""
-    lines = [line.rstrip() for line in text.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
-    return "\n".join(lines).strip("\n")
-
-
-def lean_blanked(src: str) -> str:
-    """`src` with comments, docstrings included, and string literals replaced by spaces, offsets
-    kept, so that a declaration's keyword and its `:=` are found only in code."""
-    out, i, depth, n = list(src), 0, 0, len(src)
-    while i < n:
-        if src.startswith("/-", i):
-            depth += 1
-            out[i] = out[i + 1] = " "
-            i += 2
-        elif depth and src.startswith("-/", i):
-            depth -= 1
-            out[i] = out[i + 1] = " "
-            i += 2
-        elif depth:
-            out[i] = out[i] if src[i] == "\n" else " "
-            i += 1
-        elif src.startswith("--", i):
-            while i < n and src[i] != "\n":
-                out[i] = " "
-                i += 1
-        elif src[i] == '"':
-            out[i] = " "
-            i += 1
-            while i < n and src[i] != '"' and src[i] != "\n":
-                if src[i] == "\\":
-                    out[i] = " "
-                    i += 1
-                if i < n:
-                    out[i] = " "
-                    i += 1
-            if i < n and src[i] == '"':
-                out[i] = " "
-                i += 1
-        else:
-            i += 1
-    return "".join(out)
-
-
-def lean_signatures(src: str) -> dict[str, tuple[str, int]]:
-    """Full name -> (source text of its signature, how many components of the full name its declaration
-    writes) of each named declaration of a Lean file. The signature runs from its keyword to its `:=`,
-    `where` or first `|` outside brackets, normalized (`normalized`)."""
-    code = lean_blanked(src)
-    scopes: list[tuple[int, list[str]]] = []
-    for m in LEAN_SCOPE.finditer(code):
-        scopes.append((m.start(), [m.group("kw"), m.group("name")]))
-    decls = list(LEAN_DECL.finditer(code))
-    starts = sorted([m.start() for m in decls] + [p for p, _s in scopes])
-    out: dict[str, str] = {}
-    ns: list[tuple[str, list[str]]] = []
-    si = 0
-    for m in decls:
-        while si < len(scopes) and scopes[si][0] < m.start():
-            kw, name = scopes[si][1]
-            if kw == "namespace":
-                ns.append(("namespace", name.split(".")))
-            elif kw == "section":
-                ns.append(("section", []))
-            elif ns:
-                ns.pop()
-            si += 1
-        name = (m.group("name") or "").rstrip(".")
-        if not name:
-            continue
-        nxt = next((s for s in starts if s > m.start()), len(code))
-        depth, i, stop = 0, m.end(), nxt
-        while i < nxt:
-            c = code[i]
-            if c in LEAN_OPEN:
-                depth += 1
-            elif c in LEAN_CLOSE:
-                depth = max(0, depth - 1)
-            elif depth == 0 and (code.startswith(":=", i) or (c == "|" and not code[code.rfind("\n", 0, i) + 1:i].strip())
-                                 or (code.startswith("where", i) and not (code[i - 1:i].isalnum() or
-                                                                           code[i + 5:i + 6].isalnum()))):
-                stop = i
-                break
-            i += 1
-        full = name[len("_root_."):] if name.startswith("_root_.") else \
-            ".".join([p for _k, parts in ns for p in parts] + [name])
-        out.setdefault(full, (normalized(src[m.start():stop]), len(name.split("."))))
-    return out
-
-
-class Fingerprints:
-    """Section fingerprints under rule 1: SHA-256 of, in order and joined by `FP_SEP`, the rule number; the
-    roadmap's opening material (its README before the first layer heading, or before its first unit when
-    it has no layer); the introduction of the unit's layer (the layer's text before its first section or
-    nested layer) and that layer's `Dependencies` subsections; the unit's own text (its lines that no unit
-    nested in it owns; a layer that is an item is such a unit); and the signature (`lean_signatures`) of
-    each declaration of the roadmap's `Suggested.lean` that the unit's own text names in code font, by
-    its full name or a dot-separated tail of it, in the file's order. Each part is `normalized` first, so
-    only line endings and white space at the end of lines or parts are ignored."""
-
-    def __init__(self, root: pathlib.Path):
-        self.root = root
-        self._opening: dict[Roadmap, str] = {}
-        self._lean: dict[Roadmap, tuple[dict[str, str], dict[str, list[str]]]] = {}
-
-    def opening(self, rm: Roadmap) -> str:
-        if rm not in self._opening:
-            units = sorted(rm.units().values(), key=lambda u: u.line)
-            first = next((u.line for u in units if u.kind == "layer"), units[0].line if units else None)
-            lines = rm.readme.lines if first is None else rm.readme.lines[:first - 1]
-            self._opening[rm] = normalized("\n".join(lines))
-        return self._opening[rm]
-
-    def lean(self, rm: Roadmap) -> tuple[dict[str, str], dict[str, list[str]]]:
-        """The roadmap's `Suggested.lean` signatures by full name, and the full names each name in code
-        font can mean: a dot-separated tail of the full name that holds at least the name as declared,
-        so `X` does not name `tateSeries.X`."""
-        if rm not in self._lean:
-            path = self.root / rm.rel / "Suggested.lean"
-            try:
-                sigs = lean_signatures(path.read_text(encoding="utf-8")) if path.is_file() else {}
-            except UnicodeDecodeError:
-                sigs = {}
-            tails: dict[str, list[str]] = collections.defaultdict(list)
-            for full, (_sig, written) in sigs.items():
-                parts = full.split(".")
-                for k in range(len(parts) - written + 1):
-                    tails[".".join(parts[k:])].append(full)
-            self._lean[rm] = ({full: sig for full, (sig, _w) in sigs.items()}, tails)
-        return self._lean[rm]
-
-    @staticmethod
-    def own_text(u: Unit) -> str:
-        rm, lines = u.roadmap, u.roadmap.readme.lines
-        rm.units()
-        rows = range(u.line, u.end + 1)
-        if u.structural:
-            rows = [no for no in rows if rm.owner[no] is u]
-        return normalized("\n".join(lines[no - 1] for no in rows))
-
-    @staticmethod
-    def layer_text(u: Unit) -> str:
-        rm = u.roadmap
-        layer = rm.layer_of(u)
-        if layer is None:
-            return ""
-        lines = rm.readme.lines
-        first = min((c.line for c in layer.children), default=layer.end + 1)
-        parts = [normalized("\n".join(lines[layer.line - 1:first - 1]))]
-        for no, _lvl, a, b in rm.dependency_subsections():
-            if rm.owner[no] is layer:
-                parts.append(normalized(rm.readme.text[rm.readme.starts[no - 1]:b]))
-        return "\n\n".join(parts)
-
-    def signatures(self, u: Unit) -> list[str]:
-        """The full names of the `Suggested.lean` declarations the unit's own text names, in the file's order."""
-        sigs, tails = self.lean(u.roadmap)
-        named = {full for m in CODE_SPAN.finditer(self.own_text(u)) for full in tails.get(m.group(1).strip(), ())}
-        return [full for full in sigs if full in named]
-
-    def parts(self, u: Unit) -> tuple[str, str, str, str]:
-        """(opening material, layer text, own text, signatures), the parts hashed after the rule number."""
-        sigs = self.lean(u.roadmap)[0]
-        return (self.opening(u.roadmap), self.layer_text(u), self.own_text(u),
-                FP_SEP.join(sigs[f] for f in self.signatures(u)))
-
-    def __call__(self, u: Unit) -> str:
-        *text, lean = self.parts(u)
-        text = FP_SEP.join([str(FP_RULE), *text] + ([lean] if lean else []))
-        return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 TITLE_WORD = re.compile(r"\w+")
@@ -776,12 +602,13 @@ def items_text(closure: Closure, name: str, config: dict, assignable: bool = Fal
         "the sentences about it in the Dependencies subsection of its layer name (a sentence that names none "
         "of the layer's sections is about every one); for a layer without sections, also what its own "
         "Dependencies subsection names. `serves:` names the root roadmaps whose units need the item directly. Its slug is "
-        "the roadmap's id and the id its heading starts with. An item of a roadmap under Completed/ is done "
-        "by archival and needs nothing. Items are grouped by area, the areas of the roots last.",
+        "the roadmap's directory name, or the id of an archived roadmap, and the id its heading starts with. An item of a roadmap under Completed/ is done "
+        "by archival and needs nothing; an item that cites it is in the goal with it, and its `needs:` leaves "
+        "it out, since it is satisfied. Items are grouped by area, the areas of the roots last.",
         "An item marked `[~]` with a `held:` clause waits until its README says what it needs: its *Needs:* "
-        "line offers a choice of route (`A or B`, none of which is a need until the README chooses), or a "
-        "sentence of its layer's Dependencies subsection names the layer's sections in more than one place. "
-        "A recorded `[x]` outranks a hold.",
+        "line offers a choice of route (`A or B`, none of which is a need until the README chooses), a "
+        "sentence of its layer's Dependencies subsection names the layer's sections in more than one place, or "
+        "a reference read as one of its needs resolves to nothing. A recorded `[x]` outranks a hold.",
         "`fp:` is the start of the item's fingerprint under the rule the `fingerprint-rule` line names: a "
         "SHA-256 of the item's own text, its roadmap's opening material, its layer's introduction and "
         "Dependencies subsection, and the signatures of the `Suggested.lean` declarations its text names. It "
@@ -849,8 +676,8 @@ def diagnostics_text(tree: GoalTree, goals: list[GoalFile]) -> str:
             [f"- `{slug}` ({u.roadmap.rel}/README.md:{u.line}): {reason}. Goals: {', '.join(gs)}."
              for (_o, slug), (u, reason, gs) in sorted(held.items())])
     section("References that do not resolve", "On a *Needs:* or *Prerequisites:* line or in a Dependencies "
-            "subsection read for an item: the id names no unit of that roadmap, so the item does not wait for "
-            "it.",
+            "subsection read for an item: the id names no unit of that roadmap, so the item is held until the "
+            "README is corrected.",
             [f"- {located(tree, r.where)}: {r.what.replace(' (*Needs:*)', '').replace(' (Dependencies)', '')}: "
              f"{tree.why(r)}. Goals: {', '.join(gs)}."
              for _k, (r, gs) in sorted(unresolved.items())])
@@ -919,10 +746,12 @@ def shared_state(lists: list[tuple[str, gu.Goal, object]], concerns: dict[str, l
     of them. What a list records for a section (a mark other than `[ ]`, a clause the generator does not
     write) is projected into every list that contains it, into each goal's `state`, a list keeping what it
     records itself; two lists that record different marks (`[x]`, `[~]`) or different values of one
-    clause (`partial: #17`, `partial: #18`) for a section conflict, and nothing is projected for it. The
-    problems, keys and conflicts, are returned; `concerns` gets each under every list it concerns: the lists
-    a key names a section in, every list that contains a section with conflicting records."""
+    clause (`partial: #17`, `partial: #18`) for a section conflict, and nothing is projected for it. A
+    section must also have one key in all of them. The problems, keys and conflicts, are returned;
+    `concerns` gets each under every list it concerns: the lists a key names a section in, the lists that
+    give a section different keys, every list that contains a section with conflicting records."""
     keys: dict[tuple[str, str], dict] = collections.defaultdict(dict)
+    keyed: dict[tuple[str, int], dict] = collections.defaultdict(dict)
     recorded: dict[tuple[str, int], list] = collections.defaultdict(list)
     holders: dict[tuple[str, int], list] = collections.defaultdict(list)
     concerns = {} if concerns is None else concerns
@@ -931,6 +760,7 @@ def shared_state(lists: list[tuple[str, gu.Goal, object]], concerns: dict[str, l
             section, slug = (u.roadmap.rel, u.line), g.slug[u]
             holders[section].append(rel)
             keys[(area(u), slug)].setdefault(section, []).append(rel)
+            keyed[section].setdefault((area(u), slug), []).append(rel)
             mark, kept = g.state.get(slug, (" ", []))
             if mark != " " or kept:
                 recorded[section].append((rel, mark, kept))
@@ -942,6 +772,14 @@ def shared_state(lists: list[tuple[str, gu.Goal, object]], concerns: dict[str, l
                                            for (rel, line), files in sorted(sections.items()))
                             + "; a key must name one section in every list")
             for f in dict.fromkeys(f for files in sections.values() for f in files):
+                concerns.setdefault(f, []).append(problems[-1])
+    for (rel, line), named in sorted(keyed.items()):
+        if len(named) > 1:
+            problems.append(f"the worker keys of {rel}/README.md:{line} differ: "
+                            + " and ".join(f"`{slug}` under `## {area}` (in {', '.join(files)})"
+                                           for (area, slug), files in sorted(named.items()))
+                            + "; a section must have one key in every list")
+            for f in dict.fromkeys(f for files in named.values() for f in files):
                 concerns.setdefault(f, []).append(problems[-1])
     union = {}
     for section, recs in sorted(recorded.items()):
@@ -1052,7 +890,8 @@ def main(argv: list[str]) -> int:
         g.refused = [why for why, found in (
             ("a cycle nothing sets aside", g.closure.uncovered),
             (f"an edge of {GOAL_DIR}/{EXCEPTIONS} it does not state", stale.get(g.stem)),
-            ("a worker key that names two sections", [p for p in shared if p.startswith("the worker key")]),
+            ("a worker key that names two sections", [p for p in shared if p.startswith("the worker key `")]),
+            ("a section under two worker keys", [p for p in shared if p.startswith("the worker keys of")]),
             ("conflicting recorded state", [p for p in shared if not p.startswith("the worker key")]),
             ("an exclusion the reader does not read", g.closure.unread)) if found]
         if g.config.get("assignable") and g.refused:
