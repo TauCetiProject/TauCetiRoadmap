@@ -542,10 +542,16 @@ times, and:
 - at a crossing time there is no trajectory between the two critical points of equal value.
 
 Prove that generic paths of Morse data with Morse–Smale ends are dense among paths of Morse data
-with those ends (Hatcher and Wagoner,
-*Pseudo-isotopies of compact manifolds*, Part I, Chapter I, §4, where the statement for one- and
-two-parameter families is Probable Theorem 4.1 and the transversality method is sketched; Cerf,
-*La stratification naturelle*, Chapter II, treats crossing paths through descending discs). Route: parametric transversality of the
+with those ends. This is a one-parameter statement and a theorem: for the functions, Cerf, *La
+stratification naturelle*, Chapter I, §3.1, properties 1° and 2°, p. 24 (proved in Cerf, *Γ₄ = 0*,
+pp. 29–35, as cited there), with a direct proof from Thom's jet transversality in Laudenbach, *A
+proof of Reidemeister–Singer's theorem by Cerf's methods*, §1.2 and §2; for the spheres in a
+level, Cerf, *La stratification naturelle*, Chapter I, §4.1, pp. 27–28 (embeddings of an
+`(i − 1)`-manifold missing a codimension-`i` submanifold are open and dense, those meeting it once
+transversally form a codimension-one submanifold, and good paths are dense), with Chapter II,
+§2, relating crossing paths to descending discs; for the pairs `(f_t, ξ_t)`, Laudenbach, *op.
+cit.*, §1.5 (Genericity II). No layer of this roadmap uses two-parameter families of Morse data
+(see Scope and ownership). Route: parametric transversality of the
 families of spheres in levels (Hirsch, Chapter 3); for spheres in an `(m − 1)`-dimensional level,
 `dim S⁺(p) + dim S⁻(q) = m − 2 − (ind p − ind q)`, so in a one-parameter family intersections
 occur at isolated times when `ind p = ind q`, at all times transversally when
@@ -976,8 +982,13 @@ Layer 3 (flows of time-dependent compactly supported vector fields on boundaryle
 
 - J. Cerf, [*La stratification naturelle des espaces de fonctions différentiables réelles et le
   théorème de la pseudo-isotopie*](http://www.numdam.org/item/PMIHES_1970__39__5_0/), Publ. Math.
-  IHÉS 39 (1970) 5–173: Chapter I, §3.1, properties 1° and 2°, p. 24, for §§2.3 and 2.5; Chapter II
-  (crossing paths and descending discs) for §3.3.
+  IHÉS 39 (1970) 5–173: Chapter I, §3.1, properties 1° and 2°, p. 24, for §§2.3, 2.5 and 3.3;
+  Chapter I, §4.1, pp. 27–28 (stratification of embeddings by a codimension-`i` submanifold), and
+  Chapter II, §2 (crossing paths and descending discs), for §3.3.
+- F. Laudenbach, [*A proof of Reidemeister–Singer's theorem by Cerf's
+  methods*](https://arxiv.org/abs/1202.1130), Ann. Fac. Sci. Toulouse Math. (6) 23 (2014) 197–221:
+  §1.2 and §2 (genericity of one-parameter paths of functions, via Thom transversality) and §1.5
+  (Genericity II, paths of functions with pseudo-gradients: isolated handle slides), for §3.3.
 - J. Cerf, *Sur les difféomorphismes de la sphère de dimension trois (Γ₄ = 0)*, Lecture Notes in
   Math. 53, Springer (1968): the main theorem and `Γ₄ = 0` (§5.3), as restated by Laudenbach;
   Appendice (fibration theorems, §5.1), as cited by Laudenbach.
@@ -998,8 +1009,8 @@ Layer 3 (flows of time-dependent compactly supported vector fields on boundaryle
   Definitions 2.11 and 2.12 and Theorem 4.5, for §3.5's indefinite form.
 - R. Gompf and A. Stipsicz, *4-Manifolds and Kirby Calculus*, Graduate Studies in Math. 20, AMS
   (1999): §4.2 (Theorem 4.2.12) for §3.5, and the uniqueness of 3- and 4-handles for §6.2.
-- A. Hatcher and J. Wagoner, *Pseudo-isotopies of compact manifolds*, Astérisque 6 (1973), Part I,
-  Chapter I, §§3–4 (gradient-like vector fields; general position, Probable Theorem 4.1), for §3.3.
+- A. Hatcher and J. Wagoner, *Pseudo-isotopies of compact manifolds*, Astérisque 6 (1973): the
+  two-parameter theory named under Scope and ownership, not used by any layer.
 - M. Hirsch, *Differential Topology*, Springer (1976): Chapter 2 (openness of diffeomorphisms of
   a compact manifold, for §4.2), Chapter 3 (transversality, for §§3.2–3.3).
 - H. Gluck, *The embedding of two-spheres in the four-sphere*, Trans. Amer. Math. Soc. 104 (1962)
