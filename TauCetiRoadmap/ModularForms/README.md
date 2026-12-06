@@ -601,6 +601,24 @@ parameter. The cusp subspace additionally has constant term zero in every such
 expansion. Denote these spaces by M_k^arith(N,K) and S_k^arith(N,K)
 (Deligne–Serre §2.1, p.510, including its Laurent-expansion formulation).
 
+**Fine-moduli section contract.** For N ≥ 4 use the multiplicatively marked fine curve
+Y_μ(N) of ModularCurves §5.1a, with its universal elliptic curve π_μ and differential line
+ω_μ = e_μ*Ω¹_(E_μ/Y_μ(N)). Evaluation on the universal family and pullback to classified
+families give inverse K-linear maps between the rules above before imposing cusp conditions
+and H⁰(Y_μ(N)_K, ω_μ^⊗k), compatible with every extension of characteristic-zero fields.
+Under these maps, M_k^arith(N,K) is the subspace whose Tate expansions at every cusp have
+no negative powers, and S_k^arith(N,K) additionally has zero constant term at every cusp.
+Unrestricted sections on the open curve need not be holomorphic at the cusps. For N ≤ 3
+use the auxiliary-level descent below, retaining stabilizers, rather than asserting that
+a differential line descends to the coarse curve.
+
+This is an algebraic identification by the fine representing property and descent; it does
+not require complex uniformisation. Its supplier is ModularCurves §5.1a. The analytic
+comparison then uses §10D on this same μ-marked curve and its universal differential line.
+The Atkin–Lehner isomorphism Y₁(N) ≅ Y_μ(N) changes the universal elliptic curve by a
+quotient isogeny and acts on the standard complex parameters by z ↦ −1/(Nz); substituting
+the point-marked universal family without this transport changes the comparison.
+
 Take the Tate curve over ℤ[1/N₀]((q)) with its subgroup schemes from ModularCurves Layer 10,
 for the prime level N₀ ≥ 5 of that layer, and base-change it from ℤ[1/N₀]((q)) to K((q)),
 which contains 1/N₀ because K has characteristic zero; the coefficient series of the curve
@@ -624,12 +642,12 @@ operators in the arithmetic normalization (Deligne–Serre §§2.2–2.5, pp.510
 especially equations (2.4.1)–(2.4.2) and (2.5.1); deligne-serre lines 168–194).
 
 The map is evaluation on the family E_z. For N ≥ 4 a rule is the pullback of its value on
-the universal family over the fine curve Y₁(N), so its avatar is holomorphic along the
+the universal family over the fine curve Y_μ(N), so its avatar is holomorphic along the
 uniformisation of §10D and modular because the isomorphism (E_z, α_z) ≅ (E_(γz), α_(γz)) of
 §10D rescales du by (cz+d)⁻¹; holomorphy at every cusp is the all-cusp Laurent criterion
 read through the complex Tate curve of §10D. Injectivity is Tate expansion. Surjectivity is
 the algebraicity theorem of §10D: an analytic form is the avatar of a rational section of
-ω^k over Y₁(N) that is regular at every point and holomorphic in every Tate expansion, hence
+ω^k over Y_μ(N) that is regular at every point and holomorphic in every Tate expansion, hence
 of a rule holomorphic at the cusps. For N ≤ 3 choose an auxiliary level M ≥ 4 coprime to N
 (M = 4 for N = 1 or 3, M = 5 for N = 2). Then Γ₁(N) ∩ Γ₁(M) = Γ₁(NM), a rule on Γ₁(N) is a
 rule on Γ₁(NM) whose two pullbacks to the moduli of (E, α_N, α_M, α′_M) agree (the
@@ -681,7 +699,8 @@ The arithmetic-form API includes:
 - At N = 2 the auxiliary level is 5, not 4: Γ₁(2) ∩ Γ₁(4) = Γ₁(4) is not Γ₁(2M) for a
   level M coprime to 2, and the descent condition would not be a condition on a μ₁₀-structure.
 
-*Needs:* ModularCurves Layers 1–5 and §§9A–9B for elliptic families, level moduli,
+*Needs:* ModularCurves Layers 1–5, especially §5.1a for Y_μ(N), its universal family and
+differential line, and §§9A–9B for elliptic families, level moduli,
 isogenies and descent, §4C and §0E for the auxiliary-level descent, and Layer 10 for the
 Tate curve over ℤ[1/N₀]((q)); §10D for the uniformisation, the complex Tate curve and the
 algebraicity of holomorphic sections; Mathlib differential, tensor and power-series carriers;
@@ -1140,27 +1159,36 @@ milne-mf lines 1946–1975 and 2165–2175).
 
 Prove the moduli bijection: for N ≥ 1, z ↦ (E_z, α_z) with α_z(exp(2πi/N)) = 1/N induces a
 bijection from Γ₁(N)\ℍ to the isomorphism classes of pairs (E, α) over ℂ, E an elliptic
-curve and α: μ_N ↪ E[N], the μ_N-marked structure of ModularCurves Layer 3 over ℂ, which the
+curve and α: μ_N ↪ E[N], the multiplicative level problem of ModularCurves §5.1a over ℂ, which the
 choice exp(2πi/N) identifies with a point of exact order N. Indeed an isomorphism
 (E_z, α_z) ≅ (E_(z′), α_(z′)) is u ↦ αu with αΛ_z = Λ_(z′), which forces z′ = γz for some
 γ = (a, b; c, d) ∈ SL₂(ℤ) and α = (cz+d)⁻¹, and then α·(1/N) ≡ 1/N modulo Λ_(z′) exactly when
 c ≡ 0 and d ≡ 1 modulo N (Milne, Lemma 8.7, for the full-level pattern; milne-mf lines
 5157–5162; Diamond–Shurman, Theorem 1.5.1).
 
-Prove the Riemann-surface structure of the fine curve for N ≥ 4: give the ℂ-points of the
-smooth affine plane model of Y₁(N) of ModularCurves §5A the complex structure whose chart at
-each point is supplied by the implicit function theorem (smoothness supplies a nonvanishing
-partial derivative), so that regular functions are holomorphic and an algebraic uniformizer
+Prove the Riemann-surface structure of Y_μ(N)(ℂ) for N ≥ 4. Use the smooth affine plane
+presentation transported from the Tate-normal-form curve Y₁(N) by W_N of ModularCurves
+§5.1a. The implicit function theorem supplies a chart at each point, since smoothness gives
+a nonvanishing partial derivative. Prove that regular functions are holomorphic and an algebraic uniformizer
 at a ℂ-point is an analytic coordinate there. Prove that the division values
 z ↦ ℘(x+yz; Λ_z) and z ↦ ℘′(x+yz; Λ_z) are holomorphic on ℍ for fixed rational (x,y) ∉ ℤ²,
 by the locally uniform convergence of the lattice sums in z (as for the Eisenstein series:
-Milne, Proposition 3.10). The Tate normal form of (E_z, 1/N) has coefficients that are
+Milne, Proposition 3.10). Over ℂ, the same-curve map
+v_ζ : Y_μ(N) ≅ Y₁(N), (E,α) ↦ (E,α(ζ)), for ζ = exp(2πi/N), is algebraic by the
+representing properties. The Tate normal form of (E_z, 1/N) has coefficients that are
 rational functions of g₂(Λ_z), g₃(Λ_z) and the division values at 1/N, hence holomorphic,
-and z ↦ that point is a holomorphic map ℍ → Y₁(N)(ℂ) which factors through Γ₁(N)\ℍ and is bijective there
-by the moduli bijection and the universal property of §5A. A bijective holomorphic map of
+so the point-marked map ℍ → Y₁(N)(ℂ) is holomorphic. Composing with v_ζ⁻¹ gives the
+μ-marked map ℍ → Y_μ(N)(ℂ), which factors through Γ₁(N)\ℍ and is bijective there
+by the moduli bijection and the universal property of ModularCurves §5.1a. A bijective holomorphic map of
 Riemann surfaces is biholomorphic (the open mapping theorem, and the nonvanishing derivative
-of an injective holomorphic function), so Γ₁(N)\ℍ ≅ Y₁(N)(ℂ) as Riemann surfaces, and the
+of an injective holomorphic function), so Γ₁(N)\ℍ ≅ Y_μ(N)(ℂ) as Riemann surfaces, and the
 analytic order of a regular function at a point equals its algebraic order.
+
+Prove the normalization contract for the algebraic quotient-isogeny isomorphism of
+ModularCurves §5.1a: W_N ∘ u₁ = u_μ ∘ w_N, where w_Nz = −1/(Nz), u₁ uses the point
+1/N and u_μ uses α_z. Compute the quotient lattice and use the specified Weil-pairing
+identity for its marking. The same-curve identification v_ζ instead satisfies
+v_ζ ∘ u_μ = u₁. In particular W_N is not the identity in these uniformizing coordinates.
 
 Prove the complex Tate curve: for z ∈ ℍ, u ↦ t = exp(2πiu) induces E_z ≅ ℂˣ/q^ℤ, and the
 Tate curve of ModularCurves Layer 10, base-changed to ℂ((q)) and evaluated at q, whose
@@ -1169,26 +1197,26 @@ dt/t = 2πi du and the canonical μ_N ⊂ ℂˣ corresponding to α_z (Silverman
 Theorem V.1.1; deligne-serre lines 168–194). Consequently the Tate expansion of a rule of
 §8.0 at the standard cusp is the q-expansion of its analytic avatar, coefficient by
 coefficient, and the expansion at the level structure ζ ↦ ζ^d q^(c/N), for γ = (a, b; c, d) in
-SL₂(ℤ), is the expansion of f|_kγ at the cusp γ(∞). In particular regular functions on Y₁(N)
+SL₂(ℤ), is the expansion of f|_kγ at the cusp γ(∞). In particular regular functions on Y_μ(N)
 are meromorphic at every cusp of the compact Riemann surface X₁(N)^an = Γ₁(N)\ℍ* of
 FuchsianOrbifolds Layer 4, whose cusp coordinates are the parameters q^(1/w).
 
-Prove algebraicity for N ≥ 4: the field of meromorphic functions on X₁(N)^an is ℂ(Y₁(N)),
+Prove algebraicity for N ≥ 4: the field of meromorphic functions on X₁(N)^an is ℂ(Y_μ(N)),
 inside the Γ₁(N)-invariant meromorphic functions on ℍ. Regular functions are meromorphic on
 X₁(N)^an by the previous paragraphs. Conversely j has analytic degree d = [PSL₂(ℤ):Γ̄₁(N)] on
 X₁(N)^an (§10A); a meromorphic function on a compact Riemann surface carrying a degree-d map
 to ℙ¹ is algebraic of degree at most d over the pulled-back field, by the elementary
-symmetric functions of its values on fibres (Forster, §8); and ℂ(Y₁(N)) has degree at least
+symmetric functions of its values on fibres (Forster, §8); and ℂ(Y_μ(N)) has degree at least
 d over ℂ(j), because the regular functions of an affine scheme of finite type separate the d
 points of a fibre over which j is unramified, and continue to separate the nearby fibres. So
 the degree of the meromorphic function field over ℂ(j) is at most d and at least the degree of
-ℂ(Y₁(N)), which forces equality. Then, for every integer k, let s be a nonzero rational section
-of ω over Y₁(N); its avatar s^an is a meromorphic function on ℍ with s^an(γz) = (cz+d)s^an(z),
+ℂ(Y_μ(N)), which forces equality. Then, for every integer k, let s be a nonzero rational section
+of ω over Y_μ(N); its avatar s^an is a meromorphic function on ℍ with s^an(γz) = (cz+d)s^an(z),
 because ω restricted to E_z is spanned by du and the isomorphism E_z → E_(γz), u ↦ u/(cz+d),
 pulls du back to (cz+d)⁻¹du. For f in the native M_k(Γ₁(N)), the quotient f/(s^an)^k is a
 Γ₁(N)-invariant meromorphic function, meromorphic at every cusp, hence a rational function
 φ, and f = φ·(s^an)^k is the avatar of the rational section φs^k of ω^k, regular at each
-ℂ-point of Y₁(N) by the order comparison and holomorphic in every Tate expansion by the cusp
+ℂ-point of Y_μ(N) by the order comparison and holomorphic in every Tate expansion by the cusp
 comparison. This is the surjectivity input of §8.0, which extends it to N ≤ 3 through the
 auxiliary level.
 
@@ -1205,7 +1233,7 @@ The comparison API includes:
 - Naturality of the moduli bijection for the inclusions Γ₁(NM) ⊂ Γ₁(N), which forget the
   auxiliary marking, and for the diamond action: ⟨d⟩ acts on pairs by precomposing α with
   multiplication by d on μ_N.
-- Under the biholomorphism the pullback of ω along ℍ → Y₁(N)(ℂ) is trivialized by du, and the
+- Under the biholomorphism the pullback of ω along ℍ → Y_μ(N)(ℂ) is trivialized by du, and the
   transition (cz+d)⁻¹ identifies ω^an with the weight-one automorphy line bundle of §10C.
 - Equality of algebraic and analytic orders of rational sections at ℂ-points, and of the
   Tate order in q^(1/w) with the analytic order at each cusp.
@@ -1222,7 +1250,7 @@ The comparison API includes:
   matching −I ∈ Γ₁(N) exactly for N ≤ 2. At N = 3 and z₀ = 1/2 + i√3/6, the fixed point of
   (1, −1; 3, −2) ∈ Γ₁(3), multiplication by ρ = exp(2πi/3) fixes 1/3 because
   (ρ − 1)/3 = z₀ − 1 ∈ Λ_(z₀); so (E_(z₀), 1/3) has an automorphism of order 3, and the fine
-  threshold N ≥ 4 of §5A is sharp.
+  threshold N ≥ 4 of ModularCurves §§5.1–5.1a is sharp.
 - For γ ∈ Γ₀(N) with lower-right entry d, the point (cz+d)/N is congruent to d/N modulo Λ_z,
   so the diamond ⟨d⟩ is α ↦ α∘[d]; for γ = S the point is z/N, the Tate point q^(1/N), and the
   expansion of f|S at the cusp 0 is a series in q^(1/N), the width of that cusp for Γ₁(N).
@@ -1236,7 +1264,7 @@ The comparison API includes:
   orders is what excludes a spurious pole there.
 
 *Needs:* §10A for the degree of j and X(1) ≃ ℙ¹; FuchsianOrbifolds Layers 3–4 for cusp
-coordinates and X₁(N)^an; ModularCurves §§1C, 3N, 5A, 4C, 0E and 9E and Layer 10 for variable
+coordinates and X₁(N)^an; ModularCurves §§1C, 3N, 5.1–5.1a, 4C, 0E and 9E and Layer 10 for variable
 changes, level structures, the fine curve, descent, the coarse j-line and the Tate curve;
 Mathlib ℘, the lattice sums, the j-invariant isomorphism theorem, the Eisenstein series, and
 the implicit-function, open-mapping and removable-singularity theorems. The lattice–modular
@@ -1430,7 +1458,7 @@ elliptic families, level moduli, descent formalism and the Tate curve; §8.0 con
 arithmetic modular-form laws, their all-cusp Laurent criterion and their analytic comparison.
 The scheme–analytic comparison on which that analytic comparison rests is owned here, in
 §10D: the uniformisation of the complex level moduli by Γ₁(N)\ℍ, the Riemann-surface
-structure of the ℂ-points of the fine curve Y₁(N), the complex Tate curve at the cusps and
+structure of the ℂ-points of the fine curve Y_μ(N), the complex Tate curve at the cusps and
 the algebraicity of holomorphic sections of the powers of ω. It is stated for these affine
 level curves and this line bundle only, with no analytification functor and no coherent
 GAGA for arbitrary complex schemes. ModularCurves lists the uniformisation of its twisted
@@ -1639,15 +1667,22 @@ stated geometric contracts.
 Layers 1–2 supply elliptic curves over schemes, Weierstrass models and their variable changes
 (§1C), invariant differentials and isogenies; Layers 3–5 supply level structures, the
 Weierstrass presentation, rigidifying descent (§4C, with the effective descent of sections of
-§0E) and, for N ≥ 4, the fine affine curve Y₁(N) of §5A in Tate normal form, relatively finite
-étale over elliptic curves; §§9A–9B supply the quotient-level moduli and their actions, and
+§0E) and, for N ≥ 4, the point-marked fine curve Y₁(N) of §5.1 in Tate normal form,
+and the multiplicatively marked fine curve Y_μ(N) of §5.1a, its universal elliptic curve,
+differential line and quotient-isogeny comparison with Y₁(N); §§9A–9B supply the
+quotient-level moduli and their actions, and
 §9E the coarse j-line. Layer 10 supplies the Tate curve over ℤ[1/N₀]((q)) with its subgroup
 schemes, for the prime level N₀ ≥ 5 of that layer; its coefficient series lie in ℤ[[q]] and do
 not depend on N₀, and §8.0 base-changes the curve from ℤ[1/N₀]((q)) to K((q)), which contains
 1/N₀ because K has characteristic zero, and adds the canonical μ_N-embedding for every N. Over
-characteristic-zero fields, the μ_N-marked moduli used in §8.0 are obtained from these level
-problems by finite étale descent. The ordinary point marking and the μ_N marking are identified
-after choosing a primitive N-th root of unity, not over ℚ without that choice.
+characteristic-zero fields, §8.0 identifies arithmetic forms with sections on Y_μ(N)
+satisfying its cusp conditions for N ≥ 4, and uses auxiliary-level finite étale descent
+for smaller N. The ordinary point
+marking and the μ_N marking on the same elliptic curve are identified after choosing a
+primitive N-th root of unity. The quotient-isogeny isomorphism between the two moduli curves
+is defined over ℚ without that choice, but changes the elliptic curve and acts by Atkin–Lehner
+on the standard complex uniformizations. No result of ModularCurvesPartII is a prerequisite
+for this section contract or the analytic comparison in §10D.
 
 ### From PolynomialGaloisGroups
 
