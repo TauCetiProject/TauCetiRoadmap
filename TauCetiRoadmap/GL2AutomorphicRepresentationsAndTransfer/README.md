@@ -969,15 +969,20 @@ Fix the standard character `ψ : ℚ\𝔸_ℚ → ℂ×`, with `ψ_∞(x)=exp(2�
 component of conductor `ℤ_p`. In the finite Whittaker model of `π_alg`, form
 `W_alg° = ⊗_p W_alg,p°` from the normalized Casselman vectors of
 AutomorphicLFunctionsAndLocalFactors AL.2.2.4–AL.2.2.5, with `W_alg,p°(1)=1`.
-The level is the last-row subgroup
+The level fixes the bottom row to `(0,1)` modulo `N`:
 
 ```text
-K_μ(N) = { [[a,b],[c,d]] ∈ GL₂(ℤ̂) : c ≡ 0, d ≡ 1 (mod N) }.
+K₁(N) = { [[a,b],[c,d]] ∈ GL₂(ℤ̂) : c ≡ 0, d ≡ 1 (mod N) }.
 ```
 
-This is AdelicAlgebraicGroups AA.5.2's `K₁(N)` and the implemented finite-adelic `level1`;
-use its local-product comparison and the local conductor exponents of R16.6.1. No new
+This is the conventional `K₁(N)` of AdelicAlgebraicGroups AA.5.2 and the implemented
+finite-adelic `level1`; use its local-product comparison and the local conductor exponents of R16.6.1. No new
 subgroup or Whittaker-model carrier is introduced here.
+
+Distinguish this from the point stabilizer `K₁^{pt}(N)`, defined by `a≡1,c≡0`. In the
+specified moduli and complex conventions, point-marked `Y₁(N)` corresponds to
+`K₁^{pt}(N)`, whereas the conventional newvector level `K₁(N)` corresponds to `Y_μ(N)`.
+The q-expansion contract below uses the latter multiplicative moduli problem.
 
 Prove the following comparison contract.
 
@@ -1005,9 +1010,9 @@ Prove the following comparison contract.
 
    Prove that it intertwines right translation, lands in the `ψ_f`-Whittaker model of
    `σπ_alg`, and carries `W_alg°` to the normalized newvector of that conjugate model.
-   The correction matrix belongs to `K_μ(N)`, which proves preservation of value one;
+   The correction matrix belongs to `K₁(N)`, which proves preservation of value one;
    uniqueness of the Casselman line identifies the vector. On diagonal arguments it
-   commutes with `diag(n_f,1)`, so right `K_μ(N)`-invariance gives
+   commutes with `diag(n_f,1)`, so right `K₁(N)`-invariance gives
    `T_σ W_alg°(diag(n_f,1)) = σ(W_alg°(diag(n_f,1)))`.
    For `σ` fixing `E`, the normalized vector is fixed in this semilinear sense. Identify
    the resulting `E`-line with the newvector line in R16.4.5's finite-part rational model,
