@@ -1175,7 +1175,30 @@ Use the **Roadmap issue** template to report a problem with a roadmap's content,
 
 ## Building
 
+Mathlib's cache covers only Mathlib. The Tau Ceti modules that `Suggested.lean` files import come
+from Tau Ceti's own public cache, which Lake needs to be told about once per machine. Add this to
+`~/.lake/config.toml`:
+
+```toml
+[[cache.service]]
+name = "tauceti-public"
+kind = "s3"
+artifactEndpoint = "https://cache.taucetiproject.org/artifacts"
+revisionEndpoint = "https://cache.taucetiproject.org/revisions"
+```
+
+Then, in a checkout:
+
 ```bash
 lake exe cache get
-lake build
+lake cache get --package=TauCeti --service=tauceti-public --repo=TauCetiProject/TauCeti \
+  --mappings-only --max-revs=20
+lake build TauCetiRoadmap.BorelEquivalenceRelations.Suggested
 ```
+
+The second command fetches only Tau Ceti's cache index, about 1 MB; the build then downloads the
+outputs of just the Tau Ceti modules it imports. `--max-revs` lets the lookup fall back to the
+nearest earlier Tau Ceti commit with published outputs, since the pinned commit may have none.
+Rerun it whenever the Tau Ceti pin moves. A bare `lake build` builds every roadmap. Skipping the
+second command still gives a correct build, but one that compiles every imported Tau Ceti module
+from source, which can take hours. CI's `build` check fetches the cache the same way.
