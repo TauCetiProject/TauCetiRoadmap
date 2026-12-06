@@ -1,7 +1,6 @@
 module
 
-public import Mathlib.Algebra.DualNumber
-public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.GroupFunctor
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
 
