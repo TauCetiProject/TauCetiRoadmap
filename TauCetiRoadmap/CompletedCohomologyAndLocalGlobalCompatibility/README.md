@@ -853,8 +853,7 @@ formula. Emerton’s source level is {c≡0,d≡1} (EM11 p.98); its image is
 {b≡0,d≡1}. Conjugation by
 J=[[0,1],[-1,0]] identifies it with K₁^{pt}, not conventional K₁. The finite-level point identification is the displayed J conjugation. Conventional canonical K₁ still gives Y_μ; its multiplicity statement
 uses the invariants of π^can at that subgroup and does not assume they are the
-same labelled source newvector line. The abstract canonical tower and frame
-are unchanged. All-level local–global compatibility has no such label ambiguity.
+same labelled source newvector line. The canonical tower uses the frame of §1.0. All-level local–global compatibility has no such label ambiguity.
 
 ### 2.6 Completed homology with coefficients recovers classical cohomology
 
@@ -1630,7 +1629,7 @@ SERRE87, §3.4, question (2), p. 198: Serre asks whether his conjecture admits a
 ### 4.7 Dual local–global compatibility for completed homology
 
 
-Assume (a) `ρ̄_p` ≇ `χ ⊗` (1 ∗; 0 ε), (b) `p ≥ 3`, (c) `End_k(ρ̄_p) = k`, ρ̄ odd absolutely irreducible unramified outside `Σ ∪ {∞}`. Let `H̃^{BM}_{1,ρ̄,Σ}` be the ρ̄-part of completed Borel–Moore homology at levels `K_{Σ_0}` (the Pontryagin–Schikhof dual of `Ĥ^1_{c,ρ̄,Σ} ≅ Ĥ^1_{ρ̄,Σ}`). Then: (1) there is `a T_{ρ̄,Σ}[G_ℚ × G_Σ]`-linear topological isomorphism `H̃^{BM}_{1,ρ̄,Σ} ≅ (π^{m,can}_p)^* ⊗_{T} (ρ^m)^* ⊗_T π^{m,can}_{Σ_0}`; (2) for A complete local noetherian, deformations ρ of ρ̄_p and canonical π=κ*π^Em of κ*π̄_p over A and a co-Whittaker `A[G_{Σ_0}]`-module `V` in the sense of the product co-Whittaker comparison, `End^cont_{A[G_{ℚ_p}×G_Σ]}(π^* ⊗_A ρ^* ⊗_A V) = A`; hence `End^cont_{T[G_ℚ×G_Σ]}(H̃^{BM}_{1,ρ̄,Σ}) = End^cont_{T[G_{ℚ_p}×G_Σ]}(H̃^{BM}_{1,ρ̄,Σ}) = T_{ρ̄,Σ}` and the isomorphism of (1) is unique up to `T_{ρ̄,Σ}^×`; (3) under the stronger (a)′ `ρ̄_p` ≇ `χ ⊗` (1 ∗; `0 ε^{±1}`), (b)′ `p ≥ 5` and (c), with `R_p` the universal deformation ring of `ρ̄_p` and P̃^can the projective envelope of the dual of the socle of `κ*π̄_p` (`R_p ≅ End(P̃^can)`)), `H̃^{BM}_{1,ρ̄,Σ} ≅` (P̃^can `⊗̂_{R_p} (ρ^m)^*) ⊗_T π^{m,can}_{Σ_0}`.
+Assume (a) `ρ̄_p` ≇ `χ ⊗` (1 ∗; 0 ε), (b) `p ≥ 3`, (c) `End_k(ρ̄_p) = k`, ρ̄ odd absolutely irreducible unramified outside `Σ ∪ {∞}`. Let `H̃^{BM}_{1,ρ̄,Σ}` be the ρ̄-part of completed Borel–Moore homology at levels `K_{Σ_0}` (the Pontryagin–Schikhof dual of `Ĥ^1_{c,ρ̄,Σ} ≅ Ĥ^1_{ρ̄,Σ}`). Then: (1) there is `a T_{ρ̄,Σ}[G_ℚ × G_Σ]`-linear topological isomorphism `H̃^{BM}_{1,ρ̄,Σ} ≅ (π^{m,can}_p)^* ⊗_{T} (ρ^m)^* ⊗_T π^{m,can}_{Σ_0}`; (2) for A complete local noetherian, deformations ρ of ρ̄_p and canonical π=κ*π^Em of κ*π̄_p over A and a co-Whittaker `A[G_{Σ_0}]`-module `V` in the sense of the product co-Whittaker comparison, `End^cont_{A[G_{ℚ_p}×G_Σ]}(π^* ⊗_A ρ^* ⊗_A V) = A`; hence `End^cont_{T[G_ℚ×G_Σ]}(H̃^{BM}_{1,ρ̄,Σ}) = End^cont_{T[G_{ℚ_p}×G_Σ]}(H̃^{BM}_{1,ρ̄,Σ}) = T_{ρ̄,Σ}` and the isomorphism of (1) is unique up to `T_{ρ̄,Σ}^×`; (3) under the stronger (a)′ `ρ̄_p` ≇ `χ ⊗` (1 ∗; `0 ε^{±1}`), (b)′ `p ≥ 5` and (c), with `R_p` the universal deformation ring of `ρ̄_p` and P̃^can the projective envelope of the dual of the socle of `κ*π̄_p` (`R_p ≅ End(P̃^can)`), `H̃^{BM}_{1,ρ̄,Σ} ≅` (P̃^can `⊗̂_{R_p} (ρ^m)^*) ⊗_T π^{m,can}_{Σ_0}`.
 
 Also export the source form, on the source carrier retained by §2.6:
 

@@ -1815,7 +1815,8 @@ Prove, in order:
    equation-level pairing, whose alternation and nondegeneracy are in the library.
    Explicitly, for N-torsion P,Q, set D_Q=[Q]−[0], choose g with
    div(g)=[N]^*D_Q and use j_E(Q)=𝒪(D_Q). The Cartier–Nishi value is
-   τ_P^*g/g; compare with A3.5’s inverse fibre evaluation through λ_E^can.
+   τ_P^*g/g. AbelianSchemesAndArithmeticModuli A3.5 compares its inverse
+   fibre evaluation through λ_E^can with this value.
 
 Items 5 and 6 are separate principal milestones. The last item fixes the normalisation and is not
 used to construct the pairing.
@@ -2375,8 +2376,7 @@ For the Drinfeld full-level problem construct the matrix-labelled right
 action by precomposition with ρ, using isDrinfeldBasis_comp_mulEquiv_iff,
 with the coordinate, base-change and composition laws of Convention 5.
 The full-to-point and full-to-balanced maps are constructed after inverting N
-in §6.2, and integrally in §9.5 using §§8.8 and 9.4; they are not prerequisites
-of this Layer 4 action.
+in §6.2, and integrally in §9.5 using §§8.8 and 9.4.
 The relative representability of `[Γ(N)]`
 and `[Γ₁(N)]` is Tau Ceti's and that of the balanced problem is §4.4. The cyclicity
 theorem needed to represent `[Γ₀(N)]` is Layer 9.3, which needs the

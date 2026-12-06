@@ -1036,7 +1036,7 @@ with the period lines of `ModularSymbolsPadicLFunctions` §1.1 (made explicit in
   `(1,1)`, and for the trivial character with `c = 5, d = 7` the factors are `25 − 5 = 20` and
   `49 − 7 = 42`; the exponents of 0.1, which would give 24 and 48, do not apply here.
 
-*Needs:* ModularForms §8.0; ModularCurves §5.1a;  3.2; `PadicFamilies` §4.0.1; `ModularForms` Layers 7 and 9;
+*Needs:* ModularForms §§8.0, 10D; ModularCurvesPartII §9.2; ModularCurves §5.1a; 3.2; `PadicFamilies` §4.0.1; `ModularForms` Layers 7 and 9;
 `ModularSymbolsPadicLFunctions` §§0.7, 1.1; `AutomorphicGaloisRepresentations`
 §§1.2, 1.5.
 
@@ -3047,6 +3047,10 @@ normalization only; they say nothing about the open modular curve.
 
 ### From ModularCurves and ModularCurvesPartII
 
+ModularCurves §5.1a supplies Y_μ(N). ModularCurvesPartII §9.2 supplies
+the diamond law for v_ζ after adjoining ζ, used with ModularForms §10D
+in §3.3’s descent calculation.
+
 From `ModularCurves`: relative effective Cartier divisors (§0A), multiplication
 maps as finite locally free isogenies with their degree (§2A), Picard duality
 (§2D), the integral Weil pairing with Cartier–Nishi duality (§2E), and the fine
@@ -3079,9 +3083,9 @@ sign comparison of §8.1.
 
 ### From ModularForms
 
-Section 8.0 supplies the coefficient-rational multiplicative Hodge line.
-ModularCurves §5.1a supplies v_ζ and its cyclotomic descent comparison
-with the point-rational line S(f), used in §3.3.
+Section 8.0 supplies the coefficient-rational multiplicative Hodge line,
+and §10D supplies v_ζ and v_ζ∘u_μ=u₁. Section 3.3 here proves the
+cyclotomic descent comparison with its point-rational line S(f).
 
 
 Layer 0: Eisenstein series with character and the level-`Γ(N)` translation to

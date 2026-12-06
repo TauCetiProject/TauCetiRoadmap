@@ -35,7 +35,8 @@ multiplicative projection inverts `⟨Q⟩→μ_N`, `R↦e_N(P,R)`, giving
 `α(e_N(P,Q))=Q`. Their right stabilizers are respectively `a=1,c=0`, `c=0`
 and `c=0,d=1`, defining `K₁^{pt}`, `K₀` and conventional `K₁`.
 ModularCurves Convention 5 fixes these actions and projections: §§3.2 and
-4.2 supply the frame action, and §§6.2 and 9.5 supply the point projection.
+4.2 supply the frame action, §3.2 supplies the naive point projection,
+and §§6.2 and 9.5 supply its quotient identifications.
 
 
 **Point and multiplicative levels.** In compact-level notation use
@@ -50,7 +51,7 @@ ModularCurves §5.1a's `Y_μ(N)` after inverting `N`.
 Write X_μ(N) for the normal proper compactification X_H of §5.17 at H=K₁(N),
 restricted to ℤ[1/N] when using its multiplicative moduli interpretation. Its open
 is Y_μ(N). X₁(N) denotes the point-marked compactification. The discrete `Γ₁(N)⊂SL₂(ℤ)` is the
-common inverse image of the two finite subgroups, and its notation is unchanged.
+common inverse image of the two finite subgroups, with that notation.
 
 **Weil pairing.** The pairing is Tau Ceti's `e_N(S,T)=τ_S^*g_T/g_T` (Silverman III.8). On `ℂ/(ℤ+ℤτ)` with `τ∈ℍ`, `e_N(τ/N,1/N)=ζ_N=e^{2πi/N}` and `e_N(1/N,τ/N)=ζ_N⁻¹`. The open uniformization of a fixed-pairing curve is `Γ(N) \ ℍ → Y(N,ζ_N)`, `τ↦(ℂ/Λ_τ,(τ/N,1/N)ᵗ)`. Complex conjugation inverts pairing values.
 
@@ -2481,8 +2482,8 @@ W_N ∘ T_p^1 = I_(p⁻¹)^μ ∘ T_p^μ ∘ W_N.
 ```
 
 The point correspondence thus has scaled target marking f_N∘α∘[p⁻¹].
-Section 13.2 constructs the induced Jacobian operators; §17.2 states their
-transport and Frobenius relations.
+Section 13.2 constructs the point Jacobian operators; §17.2 constructs
+the multiplicative ones and proves their transport and Frobenius relations.
 
 *Needs:* [§3.1](#31-integral-full-point-and-cyclic-level-structures); [§3.2](#32-proper-flat-integral-level-stacks); [§3.5](#35-fine-loci-and-bad-level-inertia); [§3.7](#37-power-isogenies-at-the-boundary); [§3.15](#315-compactified-level-maps-and-their-degrees); [§4.1](#41-formal-level-structures-at-cusps); [§5.2](#52-integral-coarse-modular-curves); [ModularCurves Layer 2B](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularCurves#2b-isogenies-and-quotients); `AlgebraicModuliForArithmeticGeometry §5.3/ArithmeticModuli.FiniteCorrespondence`; `AlgebraicModuliForArithmeticGeometry §5.3/ArithmeticModuli.FiniteCorrespondence.coarse_finite`. ModularCurves §§2.5, 5.1a; §§3.14, 5.17 here;
 ModularForms §§8.0, 10D for Tate coefficient normalization.
@@ -4217,8 +4218,12 @@ Establish this as follows. On the ordinary dense locus, the good-prime isogeny c
 
 **Multiplicative model and arithmetic normalization.** For N≥5 and p∤N,
 define the lower Jacobian operators from §9.1’s correspondence by
-(T_p^μ)_*:=π₂*π₁^* on Pic⁰(X_μ(N)), with π₂* the norm map, and define
-⟨a⟩_(μ,*):=(I_a^μ)_* for I_a^μ(E,α)=(E,α∘[a]). After reduction,
+(T_p^μ)_*:=π₂*π₁^* on Pic⁰(X_μ(N)) over ℤ[1/Np], with π₂* the norm map,
+and define ⟨a⟩_(μ,*):=(I_a^μ)_* for I_a^μ(E,α)=(E,α∘[a]).
+The diamond extends over ℤ[1/N]. Extend the Hecke operator uniquely over
+ℤ[1/N] by D_μ W_N(T_p^1)_*W_N⁻¹, where D_μ=(I_p^μ)_*: §13.2
+extends the point operator and §9.1 identifies this extension on the generic
+fibre, while W_N and I_p^μ are defined over ℤ[1/N]. After reduction,
 put J_(μ,p)=Pic⁰(X_μ(N)_Fp), let F_μ be its p-power Frobenius and V_μ
 its Verschiebung, and let D_μ=⟨p⟩_(μ,*) be the lower diamond. Prove
 

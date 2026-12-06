@@ -789,7 +789,8 @@ In §§3.10–3.13, the source notation J1(N*) denotes
 J_μ(N*)=Pic⁰(X_μ(N*)), the multiplicative model used by Gross §2 and
 CG18 §3.2.1. Use the lower Albanese operators (T_ℓ^μ)_* and
 ⟨a⟩_(μ,*), and the rational multiplicative Tate cusp. These are the
-arithmetic q-expansion operators of ModularCurvesPartII §§9.1 and 13.2.
+arithmetic q-expansion operators defined in ModularCurvesPartII §17.2
+from its §9.1 correspondence.
 The ℚ-isomorphism W_(N*) identifies this object with the point-model
 Jacobian carrying the upper Picard operators: W T_ℓ^(1,*) W⁻¹=(T_ℓ^μ)_*
 and W ⟨a⟩₁^* W⁻¹=⟨a⟩_(μ,*). The same-τ root-dependent map v_ζ
@@ -815,7 +816,15 @@ Ordinarity is a hypothesis of this sequence, including when the source first red
 
 ### 3.11 Known nonexceptional multiplicity one
 
-Under CG18 §4.1’s `p≥3` minimal-among-twists setup and full Hecke algebra on J1(N*), if `ρ` is ramified at p, or is unramified with nonscalar arithmetic Frobenius, the residual representation occurs with multiplicity one in J1(N*)[m]. Equal polynomial roots with a nontrivial Jordan block count as nonscalar. This is the known nonexceptional branch; CG18’s scalar upper bound is not built here and is left to a defect-one modularity-lifting roadmap. ([Frank Calegari and David Geraghty](https://math.uchicago.edu/~fcale/papers/CG.pdf), Theorem 4.8 and Remark 4.9, author p. 65. The known nonexceptional branch separated from the new scalar upper bound.) ([Gabor Wiese](https://msp.org/ant/2007/1-1/ant-v1-n1-p04-p.pdf), Lemma 4.3, p. 77; Theorem 4.4, pp. 77–78; Corollary 4.5, pp. 78–79. Nonscalar Frobenius and multiplicity in the full Hecke factor.)
+Write ρ̄=ρ for the residual representation denoted ρ below. On J_μ(N*)[m],
+the constituent is ρ̄_μ:=ρ̄⊗η̄_m⁻¹=ρ̄^∨(1), where
+η̄_m is the residual weight-two diamond character and
+η̄_m=det(ρ̄)ε̄_cyc⁻¹. Its Hecke-valued determinant has arithmetic-Frobenius
+polynomial X²−D_μ⁻¹(T_ℓ^μ)_*X+ℓD_μ⁻¹, with the operators of
+ModularCurvesPartII §17.2. The hypotheses below refer to ρ̄; the Jacobian
+multiplicities refer to ρ̄_μ.
+
+Under CG18 §4.1’s `p≥3` minimal-among-twists setup and full Hecke algebra on J1(N*), if `ρ` is ramified at p, or is unramified with nonscalar arithmetic Frobenius, the constituent ρ̄_μ occurs with multiplicity one in J1(N*)[m]. Equal polynomial roots with a nontrivial Jordan block count as nonscalar. This is the known nonexceptional branch; CG18’s scalar upper bound is not built here and is left to a defect-one modularity-lifting roadmap. ([Frank Calegari and David Geraghty](https://math.uchicago.edu/~fcale/papers/CG.pdf), Theorem 4.8 and Remark 4.9, author p. 65. The known nonexceptional branch separated from the new scalar upper bound.) ([Gabor Wiese](https://msp.org/ant/2007/1-1/ant-v1-n1-p04-p.pdf), Lemma 4.3, p. 77; Theorem 4.4, pp. 77–78; Corollary 4.5, pp. 78–79. Nonscalar Frobenius and multiplicity in the full Hecke factor.)
 
 `p≥3`, `2≤k(ρ)≤p+1`, absolute irreducibility and minimality of conductor among twists. `N*=N` when `k=2`, Np otherwise; T contains all Hecke operators including p.
 
