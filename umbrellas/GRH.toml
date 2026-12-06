@@ -12,13 +12,13 @@
 # A member is an area, a top-level directory of TauCetiRoadmap/, that contains a unit the goal
 # needs. The goal needs every section of the roadmaps under TauCetiRoadmap/ShortGRH/ and,
 # transitively, what a needed section needs: what its *Needs:* or *Prerequisites:* lines name or,
-# when it has none, what the Dependencies subsection of its layer cites. A need of a layer that
-# has sections is a need of each of its sections; a layer counts as a unit only when it has none,
-# and then needs what the *Needs:* lines in it and its own Dependencies subsection name. Roadmaps
-# under Completed/ are never members. A layer under TauCetiRoadmap/ShortGRH/ whose heading's title
-# is one of `exclude_layers` is outside the goal with every unit in it that the goal does not
-# need, and what those need is not followed; a unit of such a layer that a unit of the goal needs
-# is in the goal, with what it needs.
+# when it has none, what the sentences about it in the Dependencies subsection of its layer name.
+# A need of a layer that has sections is a need of each of its sections; a layer counts as a unit
+# only when it has none, and then needs what the *Needs:* lines in it and its own Dependencies
+# subsection name. Roadmaps under Completed/ are never members. A layer under
+# TauCetiRoadmap/ShortGRH/ whose heading's title is one of `exclude_layers` is outside the goal
+# with every unit in it that the goal does not need, and what those need is not followed; a unit
+# of such a layer that a unit of the goal needs is in the goal, with what it needs.
 #
 # `sections` lists the units of a member that the goal needs, in README order, with the roadmap's
 # name in front in an area of several roadmaps. The root's area has no `sections`: with
@@ -354,7 +354,10 @@ sections = [
   "§1.4",
   "§1.5",
   "§1.6",
+  "§2.1",
+  "§2.2",
   "§2.3",
+  "§2.4",
   "§2.5",
   "§7.1",
   "§7.2",
@@ -517,6 +520,13 @@ sections = [
   "§2.2",
   "§3.1",
   "§3.2",
+  "§4.1",
+  "§4.2",
+  "§A4.DoubleCentralizers",
+  "§4.3",
+  "§4.4",
+  "§6.1",
+  "§6.2",
   "§7.2",
   "§A7.RegularL2",
   "§A7.CharactersAndUniqueness",
@@ -527,6 +537,7 @@ name = "BanachSpaceTheory"
 sections = [
   "§B1",
   "§B2",
+  "§B4",
   "§B5",
 ]
 
@@ -566,10 +577,14 @@ sections = [
 [[area]]
 name = "CharacteristicClasses"
 sections = [
+  "§C1",
   "§1.1b",
   "§1.2",
   "§2.1",
+  "§3.2",
+  "§3.5",
   "§C7",
+  "§7.3",
 ]
 
 [[area]]
@@ -630,7 +645,42 @@ sections = [
   "§1.2",
   "§1.3",
   "§1.4",
+  "§2.1",
+  "§2.2",
+  "§2.3",
+  "§2.4",
+  "§2.5",
   "§3.1",
+  "§3.2",
+  "§3.3",
+  "§3.4",
+  "§3.5",
+  "§4.1",
+  "§4.2",
+  "§4.3",
+  "§4.4",
+  "§4.5",
+  "§5.1",
+  "§5.2",
+  "§5.3",
+  "§5.4",
+  "§5.5",
+  "§5.6",
+  "§5.7",
+  "§5.8",
+  "§5.9",
+  "§5.10",
+  "§6.1",
+  "§6.3",
+  "§7.1",
+  "§7.2",
+  "§7.3",
+  "§7.4",
+  "§7.5",
+  "§7.6",
+  "§7.7",
+  "§7.8",
+  "§7.9",
 ]
 
 [[area]]
@@ -650,6 +700,7 @@ sections = [
   "§2.4",
   "§4.1",
   "§4.2",
+  "§4.3",
   "§4.4",
   "§5.1",
   "§5.2",
@@ -672,6 +723,22 @@ sections = [
 [[area]]
 name = "DeformationAndDerivedPatchingAlgebra"
 sections = [
+  "§1.1",
+  "§1.2",
+  "§1.3",
+  "§1.4",
+  "§1.5",
+  "§1.6",
+  "§1.7",
+  "§1.8",
+  "§1.9",
+  "§1.10",
+  "§1.11",
+  "§1.12",
+  "§1.13",
+  "§1.14",
+  "§1.15",
+  "§1.16",
   "§3.3",
 ]
 
@@ -760,6 +827,7 @@ sections = [
   "§5.3",
   "§5.4",
   "§5.5a",
+  "§5.5b",
   "§5.6.2",
   "§6.1",
   "§6.2",
@@ -767,8 +835,11 @@ sections = [
   "§6.4",
   "§7.1",
   "§7.4",
+  "§8.1",
   "§8.2",
   "§8.3",
+  "§8.4",
+  "§8.5",
   "§9.2",
   "§10.1",
   "§10.2",
@@ -779,6 +850,8 @@ sections = [
   "§12.2",
   "§12.3",
   "§12.4",
+  "§12.5",
+  "§12.6",
 ]
 
 [[area]]
@@ -789,6 +862,8 @@ sections = [
   "§0.2",
   "§0.3",
   "§0.4",
+  "§0.5",
+  "§0.6",
   "§1.2",
   "§1.3",
   "§1.7",
@@ -801,6 +876,7 @@ sections = [
 [[area]]
 name = "EigenvalueAndSingularValueInequalities"
 sections = [
+  "§2.2",
   "§4.2",
 ]
 
@@ -819,9 +895,11 @@ sections = [
 [[area]]
 name = "EnhancedDerivedSheaves"
 sections = [
+  "§E0.1",
   "§E0.2",
   "§E0.3",
   "§E0.4",
+  "§E0.5",
   "§E0.6",
   "§E0.7",
   "§E0.8",
@@ -1030,6 +1108,7 @@ sections = [
   "§3.8",
   "§3.9",
   "§3.10",
+  "§G4.0b",
   "§4.1",
   "§4.2",
   "§4.3",
@@ -1055,6 +1134,7 @@ sections = [
   "§3.2",
   "§3.3",
   "§3.4",
+  "§7.1",
   "§11.1",
   "§11.2",
   "§11.2.1",
@@ -1115,6 +1195,21 @@ sections = [
 ]
 
 [[area]]
+name = "GlobalHolomorphicFunctions"
+sections = [
+  "§0.1",
+  "§0.3",
+  "§0.4",
+  "§2.1",
+  "§2.2",
+  "§2.3",
+  "§2.4",
+  "§2.5",
+  "§7.1",
+  "§7.2",
+]
+
+[[area]]
 name = "GlobalQuadraticForms"
 sections = [
   "§4.1",
@@ -1165,7 +1260,15 @@ sections = [
 [[area]]
 name = "IntegralHeckeAndGaloisDeterminants"
 sections = [
+  "§0.1",
+  "§0.2",
+  "§0.3",
+  "§0.4",
   "§0.5",
+  "§1.1",
+  "§1.2",
+  "§1.3",
+  "§1.5",
 ]
 
 [[area]]
@@ -1199,6 +1302,7 @@ sections = [
   "§4F",
   "§4G",
   "§7E",
+  "§1G",
   "§3A",
   "§3E",
   "§4A",
@@ -1215,6 +1319,13 @@ sections = [
 [[area]]
 name = "KleinianGroups"
 sections = [
+  "§0.1",
+  "§0.2",
+  "§0.3",
+  "§0.4",
+  "§1.1",
+  "§1.2",
+  "§1.3",
   "§3.1",
   "§3.2",
   "§3.3",
@@ -1411,7 +1522,10 @@ sections = [
 [[area]]
 name = "PDE"
 sections = [
+  "§1.3",
   "§1.7",
+  "§2.2",
+  "§2.3",
 ]
 
 [[area]]
@@ -1423,13 +1537,21 @@ sections = [
 [[area]]
 name = "PadicFunctionalAnalysis"
 sections = [
+  "§0.1",
+  "§0.2",
+  "§0.3",
   "§0.4",
   "§1.1",
   "§1.2",
   "§1.3",
   "§1.4",
+  "§2.1",
   "§2.2",
+  "§2.3",
   "§2.4",
+  "§2.5",
+  "§2.6",
+  "§2.7",
   "§3.4",
   "§5.3",
 ]
@@ -1444,6 +1566,7 @@ sections = [
 name = "PadicLocalLanglandsForGL2Qp"
 sections = [
   "§0.5",
+  "§5.4",
 ]
 
 [[area]]
@@ -1590,6 +1713,12 @@ sections = [
 ]
 
 [[area]]
+name = "Polylogarithms"
+sections = [
+  "§2.4",
+]
+
+[[area]]
 name = "ProfiniteCohomology"
 sections = [
   "§0.1",
@@ -1663,6 +1792,12 @@ sections = [
   "§13.1",
   "§13.2",
   "§13.3",
+]
+
+[[area]]
+name = "PseudodifferentialOperators"
+sections = [
+  "§P1.0",
 ]
 
 [[area]]
@@ -1751,6 +1886,10 @@ sections = [
   "§8.1",
   "§8.2",
   "§9A",
+  "§9A.1",
+  "§9A.1a",
+  "§9A.1a-L",
+  "§9A.1b",
   "§9A.1c",
   "§9A.5",
   "§9B",
@@ -1759,7 +1898,10 @@ sections = [
   "§9B.2",
   "§9B.3",
   "§9B.4",
+  "§9B.5",
   "§9B.6",
+  "§9B.7",
+  "§9B.8",
   "§9C",
   "Layer 9D",
   "Layer 9E",
@@ -2016,14 +2158,20 @@ sections = [
   "SchurWeyl §8.1",
   "SchurWeyl §8.2",
   "SchurWeyl §8.3",
+  "SemisimpleAlgebras Layer 0",
   "SemisimpleAlgebras Layer 1",
+  "SemisimpleAlgebras Layer 2",
   "SemisimpleAlgebras Layer 4",
   "SemisimpleAlgebras Layer 6",
   "SpinRepresentations §1.1",
   "SpinRepresentations §2.1",
   "SpinRepresentations §2.2",
   "SpinRepresentations §2.3",
+  "SpinRepresentations §3.1",
   "SpinRepresentations §3.2",
+  "SpinRepresentations §7.1",
+  "SpinRepresentations §7.2",
+  "SpinRepresentations §7.3",
 ]
 
 [[area]]
@@ -2044,6 +2192,7 @@ sections = [
   "§2.1",
   "§2.2",
   "§2.4",
+  "§3.1",
   "§3.3",
   "§4.1",
   "§4.2",
@@ -2183,7 +2332,12 @@ sections = [
 [[area]]
 name = "RiemannianGeometry"
 sections = [
+  "RiemannianGeometry §R1",
+  "RiemannianGeometry §R2",
+  "RiemannianGeometry §R3",
   "RiemannianGeometry §R4.5",
+  "RiemannianGeometry §R5a",
+  "RiemannianGeometry §R6",
 ]
 
 [[area]]
@@ -2360,12 +2514,18 @@ sections = [
   "§B1.5",
   "§B2.1",
   "§B2.2",
+  "§B2.3",
+  "§B2.4",
   "§B2.5",
   "§B3.1",
   "§B3.3",
   "§B4.1",
   "§B5.0",
   "§B5.2",
+  "§B6.0",
+  "§B6.1",
+  "§B6.2",
+  "§B6.3",
 ]
 
 [[area]]
@@ -2391,6 +2551,15 @@ sections = [
   "§SR.4.1",
   "§SR.4.3",
   "§SR.5.2",
+  "§SR.6.1",
+  "§SR.6.3",
+]
+
+[[area]]
+name = "SpinGeometry"
+sections = [
+  "§1.1",
+  "§4.1",
 ]
 
 [[area]]
@@ -2612,8 +2781,11 @@ sections = [
   "§T1.2",
   "§T1.4",
   "§T1.5",
+  "§T1.5a",
   "§T1.6a",
   "§T2.5",
+  "§T6.4",
+  "§T6.6",
   "§T7.1",
 ]
 

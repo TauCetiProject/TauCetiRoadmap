@@ -44,8 +44,13 @@ everything that this needs, read from the READMEs:
   it governs, never on the rest of the sentence (`ASIDE_CUES`); a list (references joined by `,`,
   `and`, `or`) is governed whole, and so is a range, its ends and the ids between them
   (`no Layers 3–6 input`, `§§2.1–2.4 consume it`, `used by Name Layers A–C`). A section without
-  such a line needs what the `Dependencies` subsection of its layer cites of other roadmaps. The
-  rest of the text (statements, routes, checks, examples, remarks) needs nothing.
+  such a line needs what the `Dependencies` subsection of its layer names, its own roadmap's ids
+  and citations, in the clauses about it: a clause that names sections of the layer by `§` or
+  `Section` is about those (`§§2.1–2.3 use Layers 0–1`), one that names none about those of the
+  clause before it in its sentence, or else about every section of the layer; a clause that names
+  the layer's sections in more than one list (`§2.4 uses §2.1`) holds them. A held item is written
+  `[~]` with a `held:` clause, unless the file records it `[x]`. The rest of the text (statements,
+  routes, checks, examples, remarks) needs nothing.
 - A layer that has sections is not an item: no pull request completes it as such, it is
   done when its sections are. A need of it is a need of each of its sections (and of the
   sections of the layers nested in it); a unit's need of the layer it is in creates
@@ -1096,15 +1101,17 @@ class Ref:
     README. `target` is None when the id does not resolve (`why` then holds what the report
     needs to say why) or names a completed roadmap (`why` is "completed"). A reference to a
     lettered layer (`Layer A`), which no unit carries, has no target: `heading` holds the roadmap
-    and the line that defines the layer."""
+    and the line that defines the layer. A citation of a completed roadmap keeps in `archived` that
+    roadmap, the kind and id cited and whether it was bare, for a reader that follows it."""
 
-    __slots__ = ("pos", "target", "key", "citation", "where", "what", "why", "heading", "span")
+    __slots__ = ("pos", "target", "key", "citation", "where", "what", "why", "heading", "span", "archived")
 
     def __init__(self, pos, target, key, citation, where, what, why=None, heading=None):
         self.pos, self.target, self.key, self.citation = pos, target, key, citation
         self.where, self.what, self.why = where, what, why     # `Citer:line` and the id as cited
         self.heading = heading
         self.span = (pos, pos)          # the text of the occurrence: its id, or the range it is inside
+        self.archived = None
 
 
 class Roadmap:
@@ -1563,6 +1570,38 @@ def _blank(m: re.Match) -> str:
     return " " * len(m.group(0))
 
 
+# what joins two references of one list: commas, a joining word, another roadmap's name, a sign
+REF_JOIN = re.compile(r"[\s,*]*(?:(?P<word>and|or|&)\s+)?(?:[A-Z][\w-]*\s+)?(?:§§?\s?|Sections?\s+|[Ll]ayers?\s+)?")
+GAP_ASIDE = re.compile(r"\([^()]*\)|[()]")
+SECTION_ID = r"(?=[0-9A-Za-z.]*\d)[0-9A-Za-z](?:[0-9A-Za-z.]*[0-9A-Za-z])?"
+SECTION_RUN = re.compile(r"(?:§§?|\bSections?\b)\s?" + SECTION_ID + r"(?:\s*(?:,|\band\b|\bor\b|&|–|-)\s*(?:§\s?)?"
+                         + SECTION_ID + ")*")
+
+
+def ref_lists(text: str, refs: list) -> list[tuple[list, bool]]:
+    """The lists that `refs` (by position) form in `text`: references joined by `REF_JOIN`, an aside
+    between them passed over, the members of a range one list; with whether `or` joins two of them."""
+    out: list[list] = []
+    end = 0
+    for r in sorted(refs, key=lambda r: r.span):
+        a, b = r.span
+        if out:
+            m = None if a < end else REF_JOIN.fullmatch(GAP_ASIDE.sub(" ", text[end:a]))
+            if a < end or m is not None:
+                out[-1][0].append(r)
+                out[-1][1] = out[-1][1] or (m is not None and m.group("word") == "or")
+                end = max(end, b)
+                continue
+        out.append([[r], False])
+        end = b
+    return [(rs, alt) for rs, alt in out]
+
+
+def held_reason(text: str) -> str:
+    """A `held:` clause's text: the worker reads the last parenthesis of an item as its clauses."""
+    return " ".join(re.sub(r"[();]", " ", text).split())
+
+
 # a title in italics (`*Dagger spaces*`), whose capitalised words are not a stop; a star against a word
 # character (`MU_*MU`, `P_*`) opens or closes none
 TITLE = re.compile(r"(?<![\w*])\*(?=[^\s*])(?:[^*\n]|\n(?![ \t]*\n))+?(?<=[^\s*])\*(?![\w*])")
@@ -1866,6 +1905,8 @@ class Tree:
             if target.completed or (r is None and namesake is not None
                                     and self.resolve(namesake, c.kind, c.id) is not None):
                 out.append(Ref(c.pos, None, None, True, where, what, "completed"))
+                out[-1].archived = (target if target.completed else namesake, c.kind, c.id,
+                                    c.form.split("+")[0] == "bare")
             elif r is None:
                 out.append(Ref(c.pos, None, None, True, where, what, (target, c.id, c.kind == "layer")))
             else:
@@ -1979,7 +2020,7 @@ def strongly_connected(nodes: list, edges: dict) -> list[list]:
 ITEM_LINE = re.compile(r"^\s*-\s*\[([ xX~])\]\s*(.*?)\s*$")
 ITEM_SLUG = re.compile(r"`([^`]+)`")
 ITEM_CLAUSES = re.compile(r"\(([^()]*)\)\s*$")
-OWN_CLAUSES = ("serves", "needs")        # the clauses the generator writes
+OWN_CLAUSES = ("serves", "held", "needs")        # the clauses the generator writes
 # what separates a layer's title from its id: spaces around at most one colon, full stop or dash
 LAYER_TITLE_SEP = re.compile(r"[ \t]*(?:(?:--|[:.—–-])[ \t]*)?")
 
@@ -1987,7 +2028,8 @@ LAYER_TITLE_SEP = re.compile(r"[ \t]*(?:(?:--|[:.—–-])[ \t]*)?")
 def read_state(path: pathlib.Path) -> dict[str, tuple[str, list[str]]]:
     """slug -> (mark, clauses) of each item of an existing target list: its mark (` `, `x`, `X` or
     `~`) and the clauses of its trailing group that the generator does not write, in their order.
-    They record what an operator knows (`[x]`, `[~]`, `partial: #N`) and survive regeneration."""
+    They record what an operator knows (`[x]`, `[~]`, `partial: #N`) and survive regeneration. The
+    `[~]` of an item with a `held:` clause is the generator's, not recorded: it is read as `[ ]`."""
     state: dict[str, tuple[str, list[str]]] = {}
     if not path.is_file():
         return state
@@ -2003,7 +2045,8 @@ def read_state(path: pathlib.Path) -> dict[str, tuple[str, list[str]]]:
         group = ITEM_CLAUSES.search(m.group(2)[slug.end():])
         clauses = [c.strip() for c in group.group(1).split(";")] if group else []
         kept = [c for c in clauses if c and c.partition(":")[0].strip().lower() not in OWN_CLAUSES]
-        state.setdefault(slug.group(1).strip(), (m.group(1), kept))
+        held = any(c.partition(":")[0].strip().lower() == "held" for c in clauses)
+        state.setdefault(slug.group(1).strip(), (" " if held and m.group(1) == "~" else m.group(1), kept))
     return state
 
 
@@ -2360,6 +2403,10 @@ def net_list_only(t: str) -> bool:
 class Goal:
     """The closure of an umbrella's root, its items and the two generated files."""
 
+    own_text = False      # a layer with sections and a *Needs:* line of its own is also an item (`work`)
+    route_choice = False  # a list joined by `or` on a *Needs:* line is no need and holds the unit (`clause_refs`)
+    hold_unresolved = False   # a reference read as a need that names no unit holds the unit (`build`)
+
     def __init__(self, tree: Tree, path: pathlib.Path, config: dict):
         self.tree, self.path, self.config = tree, path, config
         self.stem = path.stem
@@ -2439,6 +2486,18 @@ class Goal:
         """The innermost layer outside the goal (`exclude_layers`) whose text holds the line."""
         return max((s for s in self.excluded_spans[rm] if s[0] <= line <= s[1]), key=lambda s: s[0])
 
+    def start(self, work) -> list[Unit]:
+        """The units the closure starts from: every item of the root's roadmaps outside the excluded
+        layers, `work` giving the items a unit stands for."""
+        return list(dict.fromkeys(w for name in self.family
+                                  for u in sorted(self.tree.roadmaps[name].units().values(), key=lambda u: u.line)
+                                  for w in work(u) if not self.excluded(w)))
+
+    def archived_target(self, r: Ref) -> tuple[Unit | None, tuple | None]:
+        """(unit, key) that a citation of a completed roadmap (`Ref.archived`) is followed to: for an
+        umbrella none, since a completed roadmap is never a member."""
+        return None, None
+
     def order(self, u: Unit) -> tuple:
         """The fixed total order that breaks cycles: area (the root's last), roadmap, end of the
         unit's text, a nested unit before the one it is nested in."""
@@ -2463,7 +2522,7 @@ class Goal:
             return refs[bisect.bisect_left(pos, a):bisect.bisect_left(pos, b)]
 
         def clause_refs(u: Unit, source: str, a: int, first_ranked: bool,
-                        citations_only: bool = False) -> list[tuple[int, Ref]]:
+                        keep=None) -> list[tuple[int, Ref]]:
             """(rank, ref) of the references of one statement of `u` whose clauses are not set aside:
             rank 1 for the first sentence of a `*Needs:*` or `*Prerequisites:*` line, which states
             the needs (`first_ranked`), rank 2 for the rest. Only units of the goal are read, so a
@@ -2471,15 +2530,18 @@ class Goal:
             `Dependencies` subsection of an excluded layer nested in the unit's layer) is theirs, and
             creates no need; a unit of such a layer that the goal needs reads its own (and the net warns
             on what it does not read there, `find_unread`). A reference to a lettered layer counts only when
-            the layer lies outside the goal."""
+            the layer lies outside the goal. `keep(clause, ref)` selects the references read. With
+            `route_choice`, a list on a `*Needs:*` line whose references `or` joins is a choice of route:
+            none of it is a need, and the unit is held (`self.holds`)."""
             rm = u.roadmap
             if self.excluded(u):          # for the net: it reads the lines of the statement in the layers that hold it
                 self.read_inside[(rm.name, a)].add(u)
             out = []
             for clause in rm.statements[(source, a)]:
                 rank = 1 if first_ranked and clause.sentence == 0 else 2
+                got = []
                 for r in refs_in(rm, clause.start, clause.end):
-                    if citations_only and not r.citation:
+                    if keep is not None and not keep(clause, r):
                         continue
                     if self.excluded_line(rm, bisect.bisect_right(rm.readme.starts, r.pos), u):
                         continue
@@ -2493,14 +2555,88 @@ class Goal:
                             if r.what not in entry[3]:
                                 entry[3].append(r.what)
                         continue
-                    out.append((rank, r))
+                    got.append((rank, r))
+                if self.route_choice and source == "*Needs:*" and len(got) > 1:
+                    routes = [rs for rs, alt in ref_lists(rm.plain, [r for _k, r in got]) if alt]
+                    if routes:
+                        if recording:
+                            hold(u, "route choice " + ", ".join(" or ".join(dict.fromkeys(
+                                r.what.replace(" (*Needs:*)", "") for r in rs)) for rs in routes))
+                        dropped_refs = {id(r) for rs in routes for r in rs}
+                        got = [x for x in got if id(x[1]) not in dropped_refs]
+                out += got
             return out
+
+        def hold(u: Unit, reason: str) -> None:
+            reason = held_reason(reason)
+            if reason not in self.holds[u]:
+                self.holds[u].append(reason)
+
+        scopes: dict[tuple, dict] = {}
+
+        def block_scopes(rm: Roadmap, layer: Unit, a: int) -> dict[int, tuple]:
+            """For each clause of the `Dependencies` subsection at `a` read for the sections of `layer`,
+            by identity: the sections it is about (None: every section that has no line of its own),
+            the line where it names them in more than one list (they are then held), and the
+            references to the layer's sections, which are no needs. A clause is about the sections of
+            the layer it names by `§` or `Section` (`layer_sections`); a clause that names none, about
+            those of the clause before it in its sentence."""
+            if (rm, layer.line, a) not in scopes:
+                out, prev = {}, (None, None)
+                ids = {id(r) for c in rm.statements[("Dependencies", a)] for r in refs_in(rm, c.start, c.end)
+                       if r.target is not None and r.target.roadmap is rm and r.target.kind != "layer"
+                       and layer.line < r.target.line <= layer.end}
+                for n, c in enumerate(rm.statements[("Dependencies", a)]):
+                    if n and c.sentence != rm.statements[("Dependencies", a)][n - 1].sentence:
+                        prev = (None, None)
+                    lists = layer_sections(rm, layer, c.start, c.end)
+                    if lists:
+                        line = bisect.bisect_right(rm.readme.starts, c.start) if len(lists) > 1 else None
+                        prev = (frozenset(u for us in lists for u in us), line)
+                    out[id(c)] = (*prev, ids)
+                scopes[(rm, layer.line, a)] = out
+            return scopes[(rm, layer.line, a)]
+
+        def layer_sections(rm: Roadmap, layer: Unit, a: int, b: int) -> list[list[Unit]]:
+            """The sections of `layer` that `rm.plain[a:b]` names by `§`, `§§` or `Section` and the ids
+            listed after it, as lists (`REF_JOIN`); not after another roadmap's name, nor before `of`
+            and one."""
+            text, found = rm.plain, []
+            for m in SECTION_RUN.finditer(text, a, b):
+                before = re.search(r"([A-Za-z]\w*)[\s,]*$", text[max(a, m.start() - 80):m.start()])
+                after = re.match(r"\s+of\s+([A-Za-z]\w*)", text[m.end():b])
+                if any(x and x.group(1) in tree.names and x.group(1) != rm.name for x in (before, after)):
+                    continue
+                toks = list(re.finditer(r"(" + SECTION_ID + r")(\s*[–-]\s*)?", m.group(0)))
+                idents, i = [], 0
+                while i < len(toks):
+                    t = toks[i].group(1).rstrip(".")
+                    if toks[i].group(2) and i + 1 < len(toks):
+                        e = toks[i + 1].group(1).rstrip(".")
+                        idents += rm.readme.expand_range(t, e, False) or [t, e]
+                        i += 2
+                        continue
+                    idents.append(t)
+                    i += 1
+                units = []
+                for t in idents:
+                    r = tree.resolve(rm, "section", t)
+                    if r is not None and r[0].kind != "layer" and layer.line < r[0].line <= layer.end:
+                        units.append(r[0])
+                if not units:
+                    continue
+                if found and REF_JOIN.fullmatch(GAP_ASIDE.sub(" ", text[found[-1][1]:m.start()])):
+                    found[-1] = (found[-1][0] + units, m.end())
+                else:
+                    found.append((units, m.end()))
+            return [list(dict.fromkeys(us)) for us, _e in found]
 
         def stated(u: Unit) -> list[tuple[int, Ref]]:
             """What a section needs: the references on its own `*Needs:*` and `*Prerequisites:*`
-            lines; without one, the citations in the `Dependencies` subsections of its layer, but
-            not in the text of a layer nested in it that is outside the goal (one that does not hold
-            the section, `clause_refs`)."""
+            lines; without one, the references in the `Dependencies` subsections of its layer of
+            the sentences about it (`block_scopes`), but not in the text of a layer nested in it that
+            is outside the goal (one that does not hold the section, `clause_refs`). A sentence that
+            names the layer's sections in more than one list holds them."""
             rm = u.roadmap
             tree.refs(rm)
             own = [a for no, a, b in rm.needs if (rm.owner[no] is u if u.structural else u.line <= no <= u.end)
@@ -2511,8 +2647,19 @@ class Goal:
             layer = rm.layer_of(u)
             if layer is None:
                 return []
-            return [x for a, b in rm.dependency_spans(layer)
-                    for x in clause_refs(u, "Dependencies", a, False, citations_only=True)]
+            out = []
+            for a, b in rm.dependency_spans(layer):
+                about = block_scopes(rm, layer, a)
+
+                def keep(clause, r, about=about):
+                    scope, _line, ids = about[id(clause)]
+                    return id(r) not in ids and (scope is None or u in scope)
+                out += clause_refs(u, "Dependencies", a, False, keep)
+                for scope, line, ids in about.values():
+                    self.consumed |= ids                  # read: they say whom the sentence is about
+                    if line is not None and u in scope and recording:
+                        hold(u, f"Dependencies line {line} names sections of the layer in more than one place")
+            return out
 
         def layer_stated(u: Unit) -> list[tuple[int, Ref]]:
             """What a layer item (a layer without sections of the goal, `work`) needs: the
@@ -2521,6 +2668,9 @@ class Goal:
             in the text of a layer nested in it that is outside the goal (`clause_refs`)."""
             rm = u.roadmap
             tree.refs(rm)
+            if work(u) != [u]:                    # an item for its own text beside its sections (`own_text`)
+                return [x for no, a, b in rm.needs if rm.owner[no] is u and not self.excluded_line(rm, no, u)
+                        for x in clause_refs(u, "*Needs:*", a, True)]
             rs = [x for no, a, b in rm.needs if u.line <= no <= u.end for x in clause_refs(u, "*Needs:*", a, True)]
             rs += [x for a, b in rm.dependency_spans(u) for x in clause_refs(u, "Dependencies", a, False)]
             best: dict[int, tuple[int, Ref]] = {}
@@ -2550,7 +2700,16 @@ class Goal:
                 if not self.excluded(v):
                     parts = [p for p in parts if not self.excluded(p)]
                 expanded[v] = list(dict.fromkeys(w for p in parts for w in work(p))) if parts else [v]
+                if parts and self.own_text and own_text(v):
+                    expanded[v].insert(0, v)
             return expanded[v]
+
+        def own_text(v: Unit) -> bool:
+            """Whether a `*Needs:*` or `*Prerequisites:*` line lies in the layer's own text, outside its
+            sections and nested layers (and outside the layers nested in it that the goal excludes)."""
+            rm = v.roadmap
+            tree.refs(rm)
+            return any(rm.owner[no] is v and not self.excluded_line(rm, no, v) for no, _a, _b in rm.needs)
 
         lettered_layers: dict[tuple[Roadmap, int], tuple[Unit, list[Unit]]] = {}
 
@@ -2584,10 +2743,10 @@ class Goal:
         self.own_layer = 0
         self.set_aside: dict[tuple[str, int], tuple] = {}       # clauses whose references create no need
         self.excluded_needs: list[tuple[Unit, Ref]] = []         # the goal's needs of a unit of an excluded layer
+        self.holds: dict[Unit, list[str]] = collections.defaultdict(list)   # why an item waits for a reader
+        self.edge_where: dict[tuple[Unit, Unit], list[str]] = collections.defaultdict(list)   # `Citer:line`
         edge_rank: dict[tuple[Unit, Unit], int] = {}
-        roots = list(dict.fromkeys(w for name in self.family
-                                   for u in sorted(tree.roadmaps[name].units().values(), key=lambda u: u.line)
-                                   for w in work(u) if not self.excluded(w)))
+        roots = self.start(work)
         # the items the layers outside the goal would have been
         excluded_items = {w for rm in self.excluded_spans for u in rm.units().values() if self.excluded(u)
                           for w in work(u)}
@@ -2607,22 +2766,28 @@ class Goal:
                         continue
                     self.excluded_needs.append((u, r))
                 else:
-                    if r.target is None:
+                    target, key = (r.target, r.key) if r.target is not None else self.archived_target(r)
+                    if target is None:
                         met[id(r)] = r
+                        if self.hold_unresolved and r.why != "completed":
+                            hold(u, "unresolved reference " + r.what.replace(" (*Needs:*)", "")
+                                 .replace(" (Dependencies)", ""))
                         continue
-                    if r.target is u:                     # a self-dependency, dropped
+                    if target is u:                       # a self-dependency, dropped
                         continue
-                    if r.target in mine:
+                    if target in mine:
                         self.own_layer += 1               # a unit never needs the layer it is in
                         continue
-                    if self.excluded(r.target):           # followed, as any need
+                    if self.excluded(target):             # followed, as any need
                         self.excluded_needs.append((u, r))
-                    needed = work(r.target)
-                    if needed == [r.target]:
-                        all_keys[r.target][r.key].add(rm.name)
+                    needed = work(target)
+                    if needed == [target]:
+                        all_keys[target][key].add(rm.name)
                 for v in needed:
                     out.append(v)
                     edge_rank[(u, v)] = min(edge_rank.get((u, v), rank), rank)
+                    if r.where not in self.edge_where[(u, v)]:
+                        self.edge_where[(u, v)].append(r.where)
                     if rm.name in family and v.roadmap is not rm:
                         self.serves[v].add(rm.name)
             deps[u] = list(dict.fromkeys(v for v in out if v is not u))     # self-dependencies dropped
@@ -2979,6 +3144,9 @@ class Goal:
             clauses.append(f"serves: {shown}" + (f" and {more} more" if more > 0 else ""))
         mark, kept = self.state.get(self.slug[u], (" ", []))
         clauses += kept                       # recorded in the file, kept by slug, before `needs:`
+        if self.holds.get(u) and mark not in "xX":
+            mark = "~"
+            clauses.append("held: " + ", ".join(self.holds[u]))
         needs = sorted(self.edges[u], key=self.file_order)
         clauses.append("needs: " + (", ".join(self.slug[v] for v in needs) if needs else "none"))
         return f"- [{mark}] `{self.slug[u]}` — {desc} ({'; '.join(clauses)})"
@@ -2998,9 +3166,12 @@ class Goal:
             f"Each item is a section of a roadmap that the goal needs, directly or through other items, or a "
             f"layer that has no sections; a need of a layer that has sections is a need of each of its "
             f"sections. `needs:` names every item it depends on: what its *Needs:* or *Prerequisites:* lines "
-            f"name or, for a section that has none, what the Dependencies subsection of its layer cites; for "
+            f"name or, for a section that has none, what the sentences about it in the Dependencies subsection "
+            f"of its layer name (a sentence that names none of the layer's sections is about every one); for "
             f"a layer, also what its own Dependencies subsection names; a reference that a negation governs, "
-            f"or that is named as a consumer, creates no need. `serves:` names the roadmaps under "
+            f"or that is named as a consumer, creates no need. An item marked `[~]` with a `held:` clause waits "
+            f"until its README says what it needs: a Dependencies sentence names its layer's sections in more "
+            f"than one place. `serves:` names the roadmaps under "
             f"{ROADMAP_DIR}/{root}/ whose units need the item directly. An item is done when its targets are "
             f"in the library. Its slug is the roadmap's name and the id its heading starts with; other ids of "
             f"the heading follow the id in brackets. The area {root} comes last.",
@@ -3041,7 +3212,8 @@ class Goal:
             f"A member is an area, a top-level directory of {ROADMAP_DIR}/, that contains a unit the goal "
             f"needs. The goal needs every section of the roadmaps under {ROADMAP_DIR}/{root}/ and, "
             f"transitively, what a needed section needs: what its *Needs:* or *Prerequisites:* lines name or, "
-            f"when it has none, what the Dependencies subsection of its layer cites. A need of a layer that "
+            f"when it has none, what the sentences about it in the Dependencies subsection of its layer name. "
+            f"A need of a layer that "
             f"has sections is a need of each of its sections; a layer counts as a unit only when it has none, "
             f"and then needs what the *Needs:* lines in it and its own Dependencies subsection name. "
             f"Roadmaps under {COMPLETED_DIR}/ are never members."
