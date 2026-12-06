@@ -3350,7 +3350,7 @@ the pointwise ergodic theorem to each cylinder indicator and transport to native
 countable union of null sets over lengths, words and bases. A mean/L1 theorem does not establish the needed
 pointwise frequencies.
 
-*Needs:* §2.8 (canonical normal digits); §4.1 (pointwise averages, truncated limsups and first hits); Mathlib
+*Needs:* §2.8 (canonical normal digits); §4.1 (pointwise ergodic convergence); Mathlib
 `AddCircle.ergodic_nsmul`.
 
 Prove `borel_normal_all_bases`. For volume-almost every x∈[0,1), for every natural b≥2, the canonical native
@@ -4620,7 +4620,7 @@ Hausdorff estimates alone do not supply their full generality.
 
 ## Layer 4: Pointwise ergodic theory and continued fractions
 
-### 4.1 Pointwise averages, truncated limsups and first hits
+### 4.1 Pointwise ergodic convergence
 
 The aim is native invariant conditional expectation for every L1 real observable. The proof starts from the finite real truncations of a possibly infinite limsup and the least positive threshold-crossing lengths of §4.11.
 
@@ -4635,9 +4635,9 @@ invariant measurable set equal those of f, identifying native conditional expect
 positive/negative parts. The coloring and identification nodes below are direct prerequisites; no existing
 mean-ergodic result is claimed as the pointwise proof.
 
-*Needs:* Mathlib `birkhoffAverage`; Mathlib `MeasurableSpace.invariants`; §4.1 (pointwise averages, truncated
-limsups and first hits); §4.2 (finite coloring and signed convergence); §4.3 (the canonical limit and
-conditional expectation).
+*Needs:* Mathlib `birkhoffAverage`; Mathlib `MeasurableSpace.invariants`; §4.11 (truncated limsups and
+first hits); §4.2 (finite coloring and signed convergence); §4.3 (the canonical limit and conditional
+expectation).
 
 **Coloring estimate for Birkhoff limsup**. For a nonnegative integrable real observable on a
 probability-preserving system, for M≥0 the integrable real truncation g_M of the nonnegative extended-real
@@ -4663,7 +4663,7 @@ zero-mass sets are immediate. Use the signed coloring argument to identify the r
 native uniqueness criterion for conditional expectation. Prove equality with native conditional expectation by
 its invariant-set integral characterization, including the restriction and completion comparisons.
 
-*Needs:* §4.1 (pointwise averages, truncated limsups and first hits); Mathlib `MeasurableSpace.invariants`; §4.3
+*Needs:* §4.1 (pointwise ergodic convergence); Mathlib `MeasurableSpace.invariants`; §4.3
 (the canonical limit and conditional expectation).
 
 Prove `birkhoff_pointwise_ergodic`. For native Ergodic T μ on a probability space and integrable real f, A_N
@@ -4673,7 +4673,7 @@ pp.45–47.)
 Identify the pointwise limit as conditional expectation on the invariant sigma-algebra. Ergodicity makes this
 invariant function almost surely constant; its integral is the integral of f.
 
-*Needs:* §4.1 (pointwise averages, truncated limsups and first hits); Mathlib `Ergodic`.
+*Needs:* §4.1 (pointwise ergodic convergence); Mathlib `Ergodic`.
 
 ### 4.2 Finite coloring and signed convergence
 
@@ -5679,7 +5679,7 @@ set over digits. Transport almost-everywhere statements through the positive den
 measure.
 
 *Needs:* §4.4 (the gauss map, measure, digits and invariance); §4.6 (cylinder filtrations, exactness and mixing);
-§4.1 (pointwise averages, truncated limsups and first hits).
+§4.1 (pointwise ergodic convergence).
 
 Prove `gauss_word_frequency`. For each positive-digit word w:Fin k→ℕ with k≥1, let
 C_w={y∈(0,1):∀i<k,gaussDigit(y,i)=w_i}. For Lebesgue-almost every x∈(0,1), simultaneously for every such w,
@@ -5690,7 +5690,7 @@ Apply pointwise ergodicity to the measurable finite intersection defining C_w an
 Take the countable common null set over finite words and transport via Gauss/Lebesgue equivalence.
 
 *Needs:* §4.4 (the gauss map, measure, digits and invariance); §4.6 (cylinder filtrations, exactness and mixing);
-§4.1 (pointwise averages, truncated limsups and first hits).
+§4.1 (pointwise ergodic convergence).
 
 Define `khinchinConstant`. Define `K=exp(Σ_{a≥1}log(a)·log(1+1/(a(a+2)))/log` 2). The positive series converges
 by comparison with log(a)/a². This is the exponential of the Gauss integral of log of the first digit; it is
@@ -5756,9 +5756,8 @@ Apply the pointwise ergodic theorem to the integrable logarithmic first-digit ob
 identity and positivity to turn the log average into the logarithm of the geometric mean; exponentiate and
 transport measure.
 
-*Needs:* §4.7 (metric digit laws and logarithmic constants); §4.1 (pointwise averages, truncated limsups and first
-hits); §4.6 (cylinder filtrations, exactness and mixing); §4.4 (the gauss map, measure, digits and
-invariance).
+*Needs:* §4.7 (metric digit laws and logarithmic constants); §4.1 (pointwise ergodic convergence); §4.6
+(cylinder filtrations, exactness and mixing); §4.4 (the gauss map, measure, digits and invariance).
 
 Prove `levy_denominator`. For Lebesgue-almost every x∈(0,1), log((GenContFract.of x).dens N)/N tends to π²/(12
 log 2). The native denominator index is fixed by q_0=1, not shifted to the first fractional digit.
@@ -5768,8 +5767,8 @@ Apply the pointwise ergodic theorem to −log x and use the explicit integral. D
 log-denominator error by N; it tends to zero.
 
 *Needs:* §4.5 (words, matrices and native convergents); §4.7 (metric digit laws and logarithmic constants); §4.1
-(pointwise averages, truncated limsups and first hits); §4.6 (cylinder filtrations, exactness and mixing);
-§4.4 (the gauss map, measure, digits and invariance).
+(pointwise ergodic convergence); §4.6 (cylinder filtrations, exactness and mixing); §4.4 (the gauss map,
+measure, digits and invariance).
 
 **Integrability of logarithmic first digits**. The real function x↦log(gaussDigit(x,0)) is μ_G-integrable,
 with integral equal to the Khinchin logarithmic series. ([Smyth2020](#references) Lesson 9, physical
@@ -6410,7 +6409,7 @@ implies ergodicity (§4.6). Apply `birkhoff_pointwise_ergodic` to S and f.
 - This is Haar-almost-everywhere on X. It makes no assertion about every point u_xΓ or Lebesgue-almost-everywhere on a single horocycle.
 
 *Needs:* §4.9b (`modularQuotient_existsUnique_invariant`, `modular_timeOne_mixing`); §4.6 (mixing implies ergodicity);
-§4.1 (pointwise averages, truncated limsups and first hits); Mathlib `Matrix.SpecialLinearGroup`; Mathlib
+§4.1 (pointwise ergodic convergence); Mathlib `Matrix.SpecialLinearGroup`; Mathlib
 `Matrix.SpecialLinearGroup.map`; Mathlib `QuotientGroup.mk`; Mathlib `QuotientGroup.instTopologicalSpace`;
 Mathlib `borel`.
 

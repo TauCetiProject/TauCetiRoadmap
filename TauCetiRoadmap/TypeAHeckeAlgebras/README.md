@@ -1176,7 +1176,7 @@ the whole algebraic tower (Neretin, §§1.6–1.7, §3.1, Theorem 1.1, equations
 - At Q = 1 the identity divided by Q − 1 gives `tr(ζₘ) = p_m`, the value of a Thoma character on
   an m-cycle.
 
-### 3.14 Atomic models for every positive-real Markov trace
+### 3.14 Construction of positive-real Markov trace models
 
 For the whole closed interval at Q ≠ 1 put `s = Q − (Q + 1)η_W` and `c = Q − 1 − s`. For Q > 1 the
 positive Thoma list is `α_i = s/Q^i` and the negative list `β_i = c/Q^i`, i ≥ 1, realized in the
