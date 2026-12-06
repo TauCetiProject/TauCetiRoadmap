@@ -61,10 +61,11 @@ bicollared splittings, gluing along collared boundary pieces, mapping tori and p
 
 These choices are part of the specification.
 
-- **Names.** A name in code font introduced by a *Define* or *Prove* item of this roadmap, or
-  declared in [Suggested.lean](Suggested.lean), is a proposed name. Names attributed to another
-  roadmap (FreeGroupsAndLimitGroups, AlgebraicTopology) are that roadmap's proposed names. Every
-  other name in code font exists in Mathlib or Tau Ceti at the pinned commits.
+- **Names.** A Lean name of this roadmap's own in code font is declared in
+  [Suggested.lean](Suggested.lean); every other object this roadmap proposes is named in prose.
+  Names attributed to another roadmap (FreeGroupsAndLimitGroups, AlgebraicTopology) are that
+  roadmap's proposed names. Every other name in code font exists in Mathlib or Tau Ceti at the
+  pinned commits.
 
 - **Graphs.** Graphs are Tau Ceti's Serre graphs `TauCeti.SerreGraph`: a vertex type `V`, a dart
   type `E`, a source map and a fixed-point-free involution `rev`, with `tgt e = src (rev e)`. Loops
@@ -133,29 +134,30 @@ injectivity holds.
 
 Define `PreGraphOfGroups Γ`: the fields `vertexGroup`, `edgeGroup` (indexed by
 `Γ.GeomEdge`), their group instances and `ω e : edgeGroup (Γ.toGeomEdge e) →* vertexGroup (Γ.tgt e)`,
-with no injectivity field. Define `α e` exactly as `TauCeti.GraphOfGroups.α`, and prove
-`α_rev_apply` and `ω_rev_apply` as for `TauCeti.GraphOfGroups`. Define:
+with no injectivity field. Define `α e` exactly as `TauCeti.GraphOfGroups.α`, and prove the
+reversal identities of `TauCeti.GraphOfGroups.α_rev_apply` and `TauCeti.GraphOfGroups.ω_rev_apply`
+for pre-graphs of groups. Define:
 
-- `ofGraphOfGroups : GraphOfGroups Γ → PreGraphOfGroups Γ`, forgetting injectivity, and
-  `PreGraphOfGroups.toGraphOfGroups` from a proof that every `ω e` is injective, with
-  `ofGraphOfGroups (𝔸.toGraphOfGroups h) = 𝔸` and `(ofGraphOfGroups 𝔸).toGraphOfGroups _ = 𝔸`.
-- `PreGraphOfGroups.Hom 𝔸 𝔹` over the identity of `Γ`: homomorphisms `φ_v : A_v →* B_v` and
-  `φ_e : A_e →* B_e` with `φ_{tgt e} ∘ ω_e = ω'_e ∘ φ_e` for every dart (hence the same for `α`),
-  with identity and composition; isomorphisms `PreGraphOfGroups.Iso` with componentwise
-  `MulEquiv`s.
-- `PreGraphOfGroups.TwistedHom 𝔸 𝔹` over the identity of `Γ`, the morphisms with twisting elements
-  of FreeGroupsAndLimitGroups §4.1 (`GraphOfGroups.Hom`) over the identity graph map and without
+- `ofGraphOfGroups : GraphOfGroups Γ → PreGraphOfGroups Γ`, forgetting injectivity, and its
+  inverse on the pre-graphs of groups all of whose `ω e` are injective, which builds a
+  `TauCeti.GraphOfGroups` from a proof of injectivity; the two composites are the identity.
+- Morphisms `𝔸 → 𝔹` of pre-graphs of groups over the identity of `Γ`: homomorphisms
+  `φ_v : A_v →* B_v` and `φ_e : A_e →* B_e` with `φ_{tgt e} ∘ ω_e = ω'_e ∘ φ_e` for every dart
+  (hence the same for `α`), with identity and composition; isomorphisms are the morphisms with
+  componentwise `MulEquiv`s.
+- Twisted morphisms `𝔸 → 𝔹` over the identity of `Γ`, the morphisms with twisting elements of
+  FreeGroupsAndLimitGroups §4.1 (`GraphOfGroups.Hom`) over the identity graph map and without
   injectivity: homomorphisms `φ_v : A_v →* B_v`, `φ_[e] : A_[e] →* B_[e]` and, for every dart `e`,
   an element `γ_e ∈ B_{tgt e}` with `φ_{tgt e}(ω_e c) = γ_e * ω'_e(φ_[e] c) * γ_e⁻¹`; hence
   `φ_{src e}(α_e c) = γ_{rev e} * α'_e(φ_[e] c) * γ_{rev e}⁻¹`. The composite of `(φ, γ)` and
-  `(ψ, γ')` has twisting elements `ψ_{tgt e}(γ_e) * γ'_e`; every `Hom` is a `TwistedHom` with all
-  `γ_e = 1`; a twisted isomorphism `PreGraphOfGroups.TwistedIso` has `MulEquiv` components, its
-  inverse having twisting elements `φ_{tgt e}⁻¹(γ_e)⁻¹`.
-- `PreGraphOfGroups.segment f g` for arbitrary `f : C →* A`, `g : C →* B` and
-  `PreGraphOfGroups.loop f g` for arbitrary `f g : C →* G`, indexed as Tau Ceti's
-  `GraphOfGroups.segment` and `GraphOfGroups.loop` (vertex `false` carries `A`, the dart `false`
-  of the segment and the dart `((), true)` of the loop have `α = f` and `ω = g`), with
-  `ofGraphOfGroups (GraphOfGroups.segment f g hf hg) = segment f g` and likewise for the loop.
+  `(ψ, γ')` has twisting elements `ψ_{tgt e}(γ_e) * γ'_e`; every morphism is a twisted morphism
+  with all `γ_e = 1`; a twisted isomorphism has `MulEquiv` components, its inverse having twisting
+  elements `φ_{tgt e}⁻¹(γ_e)⁻¹`.
+- The segment `segment f g` for arbitrary `f : C →* A`, `g : C →* B`, and the loop `L(f, g)` for
+  arbitrary `f g : C →* G`, indexed as Tau Ceti's `GraphOfGroups.segment` and `GraphOfGroups.loop`
+  (vertex `false` carries `A`, the dart `false` of the segment and the dart `((), true)` of the loop
+  have `α = f` and `ω = g`), with `ofGraphOfGroups (GraphOfGroups.segment f g hf hg) = segment f g`
+  and likewise for the loop.
 
 **Checks.**
 
@@ -172,27 +174,31 @@ Define `PreGraphOfGroups.π₁Tree 𝔸 T` for every set `T` of darts as the quo
 `Monoid.Coprod (Monoid.CoprodI 𝔸.vertexGroup) (FreeGroup Γ.E)` by the normal closure of the
 relators of `TauCeti.GraphOfGroups.π₁TreeRels`, with `π₁Tree.of T v : A_v →* π₁Tree 𝔸 T` and
 `π₁Tree.edge T e`. Prove the API that Tau Ceti proves for `TauCeti.GraphOfGroups.π₁Tree`, with the
-same names and statements: `mk_surjective`, `mk_eq_one_of_mem`, `edge_mul_of_ω_mul_edge_inv`, `edge_rev`,
-`edge_eq_one`, `hom_ext`, `lift` with `lift_of` and `lift_edge`, and `homEquiv`
-(homomorphisms `π₁Tree 𝔸 T →* H` are the families `(φ_v, h_e)` with `h_e = 1` on `T`,
-`h_{rev e} = h_e⁻¹` and `h_e φ(ω_e c) h_e⁻¹ = φ(α_e c)`). Add functoriality
-`π₁Tree.map (F : 𝔸.Hom 𝔹) T`, with `map_id`, `map_comp`, `map_of`, `map_edge`, and the
-`MulEquiv` `π₁Tree.congr` of an isomorphism.
+same statements (Tau Ceti's `TauCeti.GraphOfGroups.π₁Tree.mk_surjective` through
+`TauCeti.GraphOfGroups.π₁Tree.homEquiv`): the quotient map is surjective and kills the relators,
+`edge e * of (tgt e) (ω_e c) * (edge e)⁻¹ = of (src e) (α_e c)`, `edge (rev e) = (edge e)⁻¹`,
+`edge e = 1` for `e ∈ T`, homomorphisms out of `π₁Tree 𝔸 T` agreeing on every `of v` and every
+`edge e` are equal, and homomorphisms `π₁Tree 𝔸 T →* H` correspond to the families `(φ_v, h_e)`
+with `h_e = 1` on `T`, `h_{rev e} = h_e⁻¹` and `h_e φ(ω_e c) h_e⁻¹ = φ(α_e c)`, the homomorphism
+of a family (its lift) sending `of v a` to `φ_v a` and `edge e` to `h_e`. Add functoriality: a
+morphism `F = (φ_v, φ_e) : 𝔸 → 𝔹` induces `𝔸.π₁Tree T →* 𝔹.π₁Tree T`, sending `of v a` to
+`of v (φ_v a)` and `edge e` to `edge e`, compatibly with identities and composition, so that an
+isomorphism induces a `MulEquiv`.
 
-For a twisted morphism `F = (φ, γ)`, a spanning tree `T` and a vertex `v₀`, define
-`π₁Tree.twistedMap F T v₀ : 𝔸.π₁Tree T.darts →* 𝔹.π₁Tree T.darts` by `π₁Tree.lift`, sending `of v a`
-to `k_v * of v (φ_v a) * k_v⁻¹` and `edge e` to
+For a twisted morphism `F = (φ, γ)`, a spanning tree `T` and a vertex `v₀`, define the twisted map
+`𝔸.π₁Tree T.darts →* 𝔹.π₁Tree T.darts` of `F` at `T` and `v₀` as the lift sending `of v a` to
+`k_v * of v (φ_v a) * k_v⁻¹` and `edge e` to
 `k_{src e} * of (src e) γ_{rev e} * edge e * of (tgt e) γ_e⁻¹ * k_{tgt e}⁻¹`, where `k_{v₀} = 1` and
 `k_{tgt e} = k_{src e} * of (src e) γ_{rev e} * of (tgt e) γ_e⁻¹` along the darts of
-`T.path v₀ v`; these choices send the tree darts to `1`. Prove that `twistedMap` of an untwisted
-morphism is `π₁Tree.map`, that `twistedMap` is compatible with composition, and that it sends a
-twisted isomorphism to a `MulEquiv` (`π₁Tree.twistedCongr`).
+`T.path v₀ v`; these choices send the tree darts to `1`. Prove that the twisted map of an
+untwisted morphism is its induced map, that twisted maps are compatible with composition, and
+that the twisted map of a twisted isomorphism is a `MulEquiv`.
 
-Prove the comparison `π₁TreeEquivOfGraphOfGroups 𝔸 T : 𝔸.π₁Tree T ≃* (ofGraphOfGroups 𝔸).π₁Tree T`
-for `𝔸 : TauCeti.GraphOfGroups Γ`, sending `of v a` to `of v a` and `edge e` to `edge e`
-(stated as `exists_π₁TreeEquivOfGraphOfGroups` in Suggested.lean). It is the
-identity on the common presentation, so every result about `TauCeti.GraphOfGroups.π₁Tree`
-(FreeGroupsAndLimitGroups Layer 4, Tau Ceti's one-edge comparisons) transfers along it.
+For `𝔸 : TauCeti.GraphOfGroups Γ`, prove that there is an isomorphism
+`𝔸.π₁Tree T ≃* (ofGraphOfGroups 𝔸).π₁Tree T` sending `of v a` to `of v a` and `edge e` to
+`edge e`. It is the identity on the common presentation, so every result about
+`TauCeti.GraphOfGroups.π₁Tree` (FreeGroupsAndLimitGroups Layer 4, Tau Ceti's one-edge
+comparisons) transfers along it.
 
 **Checks.**
 
@@ -232,17 +238,17 @@ Prove, for every pre-graph of groups over a connected `Γ` and spanning tree `T`
 `SemidirectProduct`, `zpowersHom`.
 
 1. **Amalgams without injectivity.** For arbitrary `f : C →* A`, `g : C →* B` and nonempty `T`,
-   `segmentEquivPushoutI : (segment f g).π₁Tree T ≃* Monoid.PushoutI (segmentMaps f g)`, the
-   identity on `A` and `B` and killing both darts (stated as `exists_segmentEquivPushoutI` in
-   Suggested.lean). `Monoid.PushoutI` needs no injectivity, so
+   there is an isomorphism `(segment f g).π₁Tree T ≃* Monoid.PushoutI (segmentMaps f g)`, the
+   identity on `A` and `B` and killing both darts (`exists_segmentEquivPushoutI`).
+   `Monoid.PushoutI` needs no injectivity, so
    this extends `TauCeti.GraphOfGroups.π₁Tree.equivPushoutI`, with which it agrees through §1.2.
    The injective case is FreeGroupsAndLimitGroups §4.5 (1), and is not restated here.
-2. **HNN extensions.** For injective `f g : C →* G`, `(loop f g).π₁Tree ∅` is isomorphic to
+2. **HNN extensions.** For injective `f g : C →* G`, `L(f, g).π₁Tree ∅` is isomorphic to
    `HNNExtension G f.range g.range (TauCeti.GraphOfGroups.loopEquiv f g hf hg)` by the composite of
    §1.2 and `TauCeti.GraphOfGroups.π₁Tree.equivHNNExtension`; the dart `((), true)` goes to `t⁻¹`.
    This is FreeGroupsAndLimitGroups §4.5 (2) transported along §1.2; only the transport is a
    target here.
-   For non-injective `f` or `g` the group `(loop f g).π₁Tree ∅` is the generalized HNN group
+   For non-injective `f` or `g` the group `L(f, g).π₁Tree ∅` is the generalized HNN group
    `⟨G, e | e g(c) e⁻¹ = f(c)⟩` and stays in this form.
 3. **Semidirect products** (Hatcher, Example 1B.13). For an automorphism `ψ` of `G`, the loop with `C = G`, `α = id`,
    `ω = ψ` has `π₁Tree ∅ ≃* G ⋊[zpowersHom (MulAut G) ψ] Multiplicative ℤ`, sending `of () g` to
@@ -264,7 +270,7 @@ Prove, for every pre-graph of groups over a connected `Γ` and spanning tree `T`
 Let `𝔸` be a pre-graph of groups with presentations `A_v ≅ PresentedGroup R_v` on generators
 `S_v`, a generating set `C_e ⊆ A_{[e]}` of every edge group, and for every dart `e` and `c ∈ C_e`
 words `w_e(c)` and `w'_e(c)` in `S_{tgt e}` and `S_{src e}` representing `ω_e(c)` and `α_e(c)`.
-Prove `π₁TreePresentation`: `π₁Tree 𝔸 T` is isomorphic to the presented group on generators
+Prove that `π₁Tree 𝔸 T` is isomorphic to the presented group on generators
 `(Σ v, S_v) ⊕ Γ.E` with relators the relators of every `R_v`, `rev e · e` for every dart,
 `e w_e(c) e⁻¹ w'_e(c)⁻¹` for every dart `e` and every `c ∈ C_e`, and `e` for `e ∈ T`; the
 isomorphism sends a generator `s ∈ S_v` to `of v s` and `e` to `edge e`. Only generators of the
@@ -284,16 +290,17 @@ edge groups are needed, because the relation `e ω(c) e⁻¹ = α(c)` is multipl
 Define `GraphOfSpaces Γ`: `vertexSpace : Γ.V → Type w`, `edgeSpace : Γ.GeomEdge → Type x`, their
 topologies, and `ω e : C(edgeSpace (Γ.toGeomEdge e), vertexSpace (Γ.tgt e))` for every dart.
 Define `α e := ω (rev e)` read through the equalities `Γ.toGeomEdge_rev` and `Γ.tgt_rev`, the edge
-identification `edgeCast e`, and prove `α_rev` and `ω_rev`. Define:
+identification `edgeCast e`, and prove the reversal identities: `α (rev e)` is `ω e` and
+`ω (rev e)` is `α e`, read through these casts. Define:
 
-- morphisms `GraphOfSpaces.Hom 𝕏 𝕐` over the identity of `Γ`: continuous maps `f_v`, `f_e` with
-  `f_{tgt e} ∘ ω_e = ω'_e ∘ f_e` for every dart, with identity and composition;
-- restriction `GraphOfSpaces.restrict 𝕏 S hS` to the subgraph `Γ.restrict S hS` on a
-  reversal-closed set of darts;
-- the graph of points `GraphOfSpaces.points Γ`, all spaces `PUnit`, whose total space is the
-  geometric realization `|Γ|` of `Γ`, and the collapse morphism `𝕏 ⟶ points Γ`;
-- the one-edge examples: `GraphOfSpaces.segment f g` (the double mapping cylinder of
-  `A ← C → B`) and `GraphOfSpaces.loop f g` (the self-gluing of `G` along `f, g : C → G`).
+- morphisms `𝕏 → 𝕐` of graphs of spaces over the identity of `Γ`: continuous maps `f_v`, `f_e`
+  with `f_{tgt e} ∘ ω_e = ω'_e ∘ f_e` for every dart, with identity and composition;
+- the restriction of `𝕏` to the subgraph `Γ.restrict S hS` on a reversal-closed set of darts;
+- the graph of points over `Γ`, all spaces `PUnit`, whose total space is the geometric
+  realization `|Γ|` of `Γ`, and the collapse morphism from `𝕏` to it;
+- the one-edge examples: the segment of `f : C → A` and `g : C → B` (whose total space is the
+  double mapping cylinder of `A ← C → B`) and the loop of `f, g : C → G` (the self-gluing of `G`
+  along `f` and `g`).
 
 ### 2.2 The total space
 
@@ -303,28 +310,29 @@ for comparison.
 Define `TotalSpace 𝕏` as the quotient of `(Σ v, X_v) ⊕ (Σ e : Γ.E, X_{[e]} × I)` by the relation
 generated by `(p, 0)_e ∼ α_e(p)`, `(p, 1)_e ∼ ω_e(p)` and `(p, t)_e ∼ (edgeCast e p, σ t)_{rev e}`,
 with the quotient topology. Define the continuous maps `vertexIncl v : C(X_v, TotalSpace 𝕏)` and
-`cylinder e : C(X_{[e]} × I, TotalSpace 𝕏)` and prove the gluing identities `cylinder_zero`,
-`cylinder_one`, `cylinder_rev`. Prove:
+`cylinder e : C(X_{[e]} × I, TotalSpace 𝕏)` and prove the gluing identities
+`cylinder e (p, 0) = vertexIncl (src e) (α e p)`, `cylinder e (p, 1) = vertexIncl (tgt e) (ω e p)`
+and `cylinder (rev e) (edgeCast e p, σ t) = cylinder e (p, t)`. Prove:
 
-- `isQuotientMap_totalSpace`: the map from the disjoint union is a quotient map, and two points of
-  the disjoint union are identified exactly in the listed ways together with the equivalences they
-  generate (`TotalSpace.mk_eq_mk_iff`, by a normal form as in `TauCeti.MappingCylinder`);
-- `TotalSpace.lift`: a continuous map out of the total space is given by maps `g_v : C(X_v, Z)`
-  and `h_e : C(X_{[e]} × I, Z)` with `h_e(p, 0) = g_{src e}(α_e p)`, `h_e(p, 1) = g_{tgt e}(ω_e p)`
-  and `h_{rev e}(edgeCast e p, σ t) = h_e(p, t)`, with `lift_vertexIncl`, `lift_cylinder` and
-  `TotalSpace.hom_ext`;
-- `TotalSpace.continuous_prod_iff`: a map `TotalSpace 𝕏 × I → Z` is continuous when its composites
-  with `vertexIncl v × id` and `cylinder e × id` are, by
-  `Topology.IsQuotientMap.continuous_lift_prod_right`;
-- `TotalSpace.map`: the map of a morphism of graphs of spaces, with `map_id` and `map_comp`;
-- `segmentTotalSpace`: for the segment, the total space is the double mapping cylinder of
-  `A ← C → B`, homeomorphic to the quotient of `TauCeti.MappingCylinder g` obtained by gluing the
-  free end of the cylinder of `f` along its base.
+- the map from the disjoint union is a quotient map, and two points of the disjoint union are
+  identified exactly in the listed ways together with the equivalences they generate (by a normal
+  form as in `TauCeti.MappingCylinder`);
+- the universal property: maps `g_v : C(X_v, Z)` and `h_e : C(X_{[e]} × I, Z)` with
+  `h_e(p, 0) = g_{src e}(α_e p)`, `h_e(p, 1) = g_{tgt e}(ω_e p)` and
+  `h_{rev e}(edgeCast e p, σ t) = h_e(p, t)` are the restrictions along `vertexIncl` and
+  `cylinder` of a unique continuous map out of the total space;
+- a map `TotalSpace 𝕏 × I → Z` is continuous when its composites with `vertexIncl v × id` and
+  `cylinder e × id` are, by `Topology.IsQuotientMap.continuous_lift_prod_right`;
+- a morphism of graphs of spaces induces a continuous map of total spaces, compatibly with
+  identities and composition;
+- for the segment, the total space is the double mapping cylinder of `A ← C → B`, homeomorphic to
+  the quotient of `TauCeti.MappingCylinder g` obtained by gluing the free end of the cylinder of
+  `f` along its base.
 
 **Checks.**
 
-- The total space of `points (rose n)` is the wedge of `n` circles, and that of `points segment`
-  is homeomorphic to `I`.
+- The total space of the graph of points over the rose with `n` petals is the wedge of `n`
+  circles, and that over `SerreGraph.segment` is homeomorphic to `I`.
 - For the loop with `G = C = S¹`, `f = g = id`, the total space is the torus; with `g` complex
   conjugation it is the Klein bottle.
 
@@ -335,27 +343,25 @@ with the quotient topology. Define the continuous maps `vertexIncl v : C(X_v, To
 Prove:
 
 - `isClosedEmbedding_vertexIncl`: every vertex space is a closed subspace;
-- `isOpenEmbedding_cylinder_Ioo`: the cylinder of `e` restricted to `X_{[e]} × (0, 1)` is an open
-  embedding, with image disjoint from every vertex space and from the open cylinders of darts other
-  than `e` and `rev e`;
-- `t1Space_totalSpace` and `t2Space_totalSpace`: the total space of `T₁` (respectively Hausdorff)
-  pieces is `T₁` (respectively Hausdorff). For `T₂`, separate two vertex points by open sets
-  `A`, `B` of the vertex spaces and thicken them into the cylinders by `α_e⁻¹(A) × [0, 1/3)`;
-  points of open cylinders are separated using the interval coordinate;
-- `isClosedEmbedding_restrict`: the total space over a subgraph is a closed subspace of the total
-  space;
-- `exists_finite_of_isCompact`: if all pieces are `T₁`, every compact subset of the total space
-  lies in the image of the total space over a finite subgraph. Choosing one point in each of
-  infinitely many open cylinders or vertex spaces met by a compact set gives an infinite closed
-  discrete subset, because points of `T₁` pieces are closed and the edge maps are continuous;
-- `compactSpace_totalSpace`: over a finite graph, compact pieces give a compact total space.
+- the cylinder of `e` restricted to `X_{[e]} × (0, 1)` is an open embedding, with image disjoint
+  from every vertex space and from the open cylinders of darts other than `e` and `rev e`;
+- the total space of `T₁` pieces is `T₁`, and the total space of Hausdorff pieces is Hausdorff
+  (`t2Space_totalSpace`). For `T₂`, separate two vertex points by open sets `A`, `B` of the vertex
+  spaces and thicken them into the cylinders by `α_e⁻¹(A) × [0, 1/3)`; points of open cylinders
+  are separated using the interval coordinate;
+- the total space over a subgraph is a closed subspace of the total space;
+- if all pieces are `T₁`, every compact subset of the total space lies in the image of the total
+  space over a finite subgraph. Choosing one point in each of infinitely many open cylinders or
+  vertex spaces met by a compact set gives an infinite closed discrete subset, because points of
+  `T₁` pieces are closed and the edge maps are continuous;
+- over a finite graph, compact pieces give a compact total space.
 
 **Checks.**
 
-- In the total space of `points (rose ℕ)` the midpoints of the petals form an infinite closed
-  discrete set, so this wedge of countably many circles is not compact. The Hawaiian earring, a
-  compact space with the same underlying set, has a different topology and is not a total space of
-  this kind.
+- In the total space of the graph of points over `SerreGraph.rose ℕ` the midpoints of the petals
+  form an infinite closed discrete set, so this wedge of countably many circles is not compact.
+  The Hawaiian earring, a compact space with the same underlying set, has a different topology and
+  is not a total space of this kind.
 
 ### 2.4 Connectivity and local properties
 
@@ -366,11 +372,10 @@ Prove:
 
 - `pathConnectedSpace_totalSpace`: if `Γ` is connected, every vertex space is path connected and
   every edge space is nonempty, the total space is path connected;
-- `locallyPathConnectedSpace_totalSpace`: locally path-connected pieces give a locally
-  path-connected total space (the thickenings of path-connected open sets are path connected);
-- `semilocallySimplyConnectedSpace_totalSpace`: locally path-connected and semilocally simply
-  connected pieces give a semilocally simply connected total space (a loop in a thickening of an
-  open set `A` of `X_v` deforms into `A`);
+- locally path-connected pieces give a locally path-connected total space (the thickenings of
+  path-connected open sets are path connected);
+- locally path-connected and semilocally simply connected pieces give a semilocally simply
+  connected total space (a loop in a thickening of an open set `A` of `X_v` deforms into `A`);
 - the total space is the union of the open sets of §2.5, and the collapse map to `|Γ|` is
   surjective with path-connected fibres over the vertices when the vertex spaces are path
   connected.
@@ -387,7 +392,7 @@ the open set `C_[e]`, the image of the open cylinder. Prove:
   and the family covers the total space;
 - `N_v ∩ C_[e]` is the disjoint union of the collars of the darts of `[e]` starting at `v`, two of
   them when `e` is a loop at `v`;
-- `deformationRetractNeighborhood`: `N_v` strong deformation retracts onto `X_v` and `C_[e]` onto
+- `N_v` strong deformation retracts onto `X_v` and `C_[e]` onto
   the middle section `cylinder e (X_{[e]} × {1/2})`, each collar onto its end;
 - every triple intersection of distinct members of the family is empty.
 
@@ -411,9 +416,9 @@ one geometric edge `[e]` by the pushout along the closed cofibration `X_{[e]} ×
 `TauCeti.HasHomotopyExtensionProperty.zero_one_prod_univ_union_univ_prod`). Prove by induction on
 the number of geometric edges:
 
-- `homotopyEquivOfHom`: a morphism of graphs of spaces over a finite graph whose components are all
-  homotopy equivalences induces a homotopy equivalence of total spaces;
-- `homotopyEquivOfHomotopic`: replacing the edge maps `ω_e` by homotopic maps, compatibly with
+- a morphism of graphs of spaces over a finite graph whose components are all homotopy
+  equivalences induces a homotopy equivalence of total spaces;
+- replacing the edge maps `ω_e` by homotopic maps, compatibly with
   reversal, gives a homotopy equivalent total space, by an equivalence that is the identity on
   the vertex spaces.
 
@@ -436,24 +441,22 @@ edges) and `connecting e : Path (vertexPoint (tgt e)) (ω e (edgePoint [e]))`. D
 `ω e = (fundamentalGroupMulEquivOfPath (b.connecting e).symm).toMonoidHom.comp (mapOfEq (ω e) rfl)`.
 Prove:
 
-- `Basing.exists`: a basing exists when every piece is nonempty and every vertex space is path
-  connected;
-- `Basing.π₁Graph_α`: the boundary map `α e` of `π₁Graph` is `c ↦ β_{rev e} · α_e(c) · β_{rev e}⁻¹`;
-- `Basing.twistedIso`: when every vertex space and every edge space is path connected, two
-  basings `b`, `b'` with paths `δ_v` in `X_v` from `x_v` to `x'_v` and `λ_[e]` in `X_[e]` from
-  `y_[e]` to `y'_[e]` give a twisted isomorphism `b.π₁Graph ≅ b'.π₁Graph` (§1.1): `φ_v` and
-  `φ_[e]` are `fundamentalGroupMulEquivOfPath δ_v` and `fundamentalGroupMulEquivOfPath λ_[e]`,
-  and the twisting element of a dart `e` is the class of the loop
+- a basing exists when every piece is nonempty and every vertex space is path connected;
+- the boundary map `α e` of `b.π₁Graph` is `c ↦ β_{rev e} · α_e(c) · β_{rev e}⁻¹`;
+- when every vertex space and every edge space is path connected, two basings `b`, `b'` with paths
+  `δ_v` in `X_v` from `x_v` to `x'_v` and `λ_[e]` in `X_[e]` from `y_[e]` to `y'_[e]` give a
+  twisted isomorphism from `b.π₁Graph` to `b'.π₁Graph` (§1.1): `φ_v` and `φ_[e]` are
+  `fundamentalGroupMulEquivOfPath δ_v` and `fundamentalGroupMulEquivOfPath λ_[e]`, and the
+  twisting element of a dart `e` is the class of the loop
   `β'_e · ω_e(λ_[e])⁻¹ · β_e⁻¹ · δ_{tgt e}` at `x'_{tgt e}`. When these loops are null-homotopic,
   for instance when `β'_e = δ_{tgt e}⁻¹ · β_e · ω_e(λ_[e])` for every dart, the twisting elements
-  are trivial and the twisted isomorphism is an isomorphism of pre-graphs of groups
-  (`PreGraphOfGroups.Iso`), `Basing.π₁GraphIso`. In general no strict isomorphism exists
-  (Checks);
-- `Basing.vanKampenEquiv_twistedIso`: under the hypotheses of §3.3, for every spanning tree `T`
-  and vertex `v₀`, `vanKampenEquiv b'` composed with `π₁Tree.twistedCongr` of `Basing.twistedIso`
-  (§1.2, at `T` and `v₀`) equals `vanKampenEquiv b` followed by the base-point change along
+  are trivial and the twisted isomorphism is an isomorphism of pre-graphs of groups (§1.1). In
+  general no isomorphism of pre-graphs of groups exists (Checks);
+- under the hypotheses of §3.3, for every spanning tree `T` and vertex `v₀`, the twisted map of
+  this twisted isomorphism at `T` and `v₀` (§1.2) followed by the van Kampen isomorphism of `b'`
+  (§3.3) equals the van Kampen isomorphism of `b` followed by the base-point change along
   `vertexIncl v₀ ∘ δ_{v₀}`;
-- `Basing.map`: a morphism of graphs of spaces carrying one basing to another (points to points,
+- a morphism of graphs of spaces carrying one basing to another (points to points,
   connecting paths to connecting paths) induces a morphism of the pre-graphs of groups.
 
 **Checks.**
@@ -468,16 +471,16 @@ Prove:
 
 ### 3.2 Crossing paths and the van Kampen homomorphism
 
-*Needs:* §§3.1, 2.2; Tau Ceti `TauCeti.SerreGraph.SpanningTree.path`, `PreGraphOfGroups.π₁Tree.lift`
-(§1.2).
+*Needs:* §§3.1, 2.2; Tau Ceti `TauCeti.SerreGraph.SpanningTree.path`; the lift of §1.2.
 
 Define the edge path `ẽ`, the crossing path `P_e` and the tree paths `τ_v` of the Conventions.
 Prove that `P_{rev e}` is homotopic to `P_e.symm` and that `τ_{tgt e}` is homotopic to
 `τ_{src e} · P_e` for `e ∈ T.darts`. Prove the cylinder relation: for `c ∈ π₁(X_[e], y_[e])`,
 `P_e⁻¹ · α#(c) · P_e` is homotopic to `ω#(c)` in the total space, by the homotopy `c × I` in the
-cylinder. Define `vanKampenHom b T v₀ : b.π₁Graph.π₁Tree T.darts →* π₁(TotalSpace 𝕏, x_{v₀})` by
-`π₁Tree.lift` with `φ_v(g) = [τ_v · g · τ_v⁻¹]` and `h_e = [τ_{tgt e} · P_e⁻¹ · τ_{src e}⁻¹]`, and
-verify the three families of relations from these homotopies.
+cylinder. Define the van Kampen homomorphism
+`b.π₁Graph.π₁Tree T.darts →* π₁(TotalSpace 𝕏, x_{v₀})` as the lift (§1.2) with
+`φ_v(g) = [τ_v · g · τ_v⁻¹]` and `h_e = [τ_{tgt e} · P_e⁻¹ · τ_{src e}⁻¹]`, and verify the three
+families of relations from these homotopies.
 
 ### 3.3 The van Kampen theorem
 
@@ -485,17 +488,17 @@ verify the three families of relations from these homotopies.
 `TauCeti.FundamentalGroupoid.map_subtypeVal_comp_glue`, `TauCeti.FundamentalGroupoid.eq_glue`,
 `CategoryTheory.SingleObj`.
 
-**Theorem** (`vanKampenEquiv`; Geoghegan, Proposition 6.2.2, for graphs of pointed CW complexes
+**Theorem** (`exists_vanKampenEquiv`; Geoghegan, Proposition 6.2.2, for graphs of pointed CW complexes
 with π₁-injective edge maps, and the Appendix to Section 6.2, which states its analogue for
 arbitrary edge maps; Hatcher, Examples 1B.12 and 1B.13, for one edge). Let `Γ` be connected, let every vertex space and every edge space
-be path connected, let `b` be a basing, `T` a spanning tree and `v₀` a vertex. Then `vanKampenHom`
-is bijective, giving
-`vanKampenEquiv b hΓ T v₀ : b.π₁Graph.π₁Tree T.darts ≃* π₁(TotalSpace 𝕏, vertexIncl v₀ x_{v₀})`,
-with `vanKampenEquiv_of` (on `of v₀ g` it is `FundamentalGroup.map (vertexIncl v₀) x_{v₀} g`),
-`vanKampenEquiv_of_apply` for other vertices (conjugation by `τ_v`) and `vanKampenEquiv_edge`.
-Suggested.lean states the isomorphism together with `vanKampenEquiv_of` as `exists_vanKampenEquiv`.
-No injectivity, finiteness or separation hypothesis is made. Path-connectedness of the edge spaces
-is needed: an edge space with two path components contributes two generators (§3.5).
+be path connected, let `b` be a basing, `T` a spanning tree and `v₀` a vertex. Then the van Kampen
+homomorphism is bijective, giving the van Kampen isomorphism
+`b.π₁Graph.π₁Tree T.darts ≃* π₁(TotalSpace 𝕏, vertexIncl v₀ x_{v₀})`. On `of v₀ g` it is
+`FundamentalGroup.map (vertexIncl v₀) x_{v₀} g`, on `of v g` for another vertex `v` it is the
+class of `τ_v · g · τ_v⁻¹`, and on `edge e` it is the class of `τ_{tgt e} · P_e⁻¹ · τ_{src e}⁻¹`
+(Conventions); `exists_vanKampenEquiv` states the isomorphism with its value on the base vertex
+group. No injectivity, finiteness or separation hypothesis is made. Path-connectedness of the edge
+spaces is needed: an edge space with two path components contributes two generators (§3.5).
 
 Route: construct the inverse as a functor from the fundamental groupoid of the total space to
 `SingleObj (π₁Tree)` with `TauCeti.FundamentalGroupoid.glue` on the cover of §2.5, which needs no
@@ -507,20 +510,22 @@ where `λ_q` is a chosen path in `X_[e]` from `y_[e]` to `q`. On `C_[e]`, use
 `g_a = edge e` on the half `t ≤ 1/2`; conjugating a functor into a one-object groupoid by an
 arbitrary function to the group is again a functor, and the relation `e ω(c) e⁻¹ = α(c)` makes it
 agree with the functor of `N_{src e}` on the `α`-collar. The two composites are the identity: on
-generators of `π₁Tree` by computation, and on the fundamental groupoid by `eq_glue`.
+generators of `π₁Tree` by computation, and on the fundamental groupoid by
+`TauCeti.FundamentalGroupoid.eq_glue`.
 
 **Checks.**
 
-- The circle as `points (rose 1)` has `π₁ = π₁Tree ∅ = ℤ` (§1.3), the generator `((), true)` going
-  to the loop crossing the petal backwards.
+- The circle as the graph of points over the rose with one petal has `π₁ = π₁Tree ∅ = ℤ` (§1.3),
+  the generator `((), true)` going to the loop crossing the petal backwards.
 - `BS(1, 2)`: the loop with `X_v = X_e = S¹`, `α = id`, `ω = z ↦ z²` and constant connecting
   paths has `π₁` of the total space `≅ ⟨a, e | e a² e⁻¹ = a⟩`, under which `e` is the class of
   the backwards crossing loop. Sending `e` to the forward crossing loop does not define a
   homomorphism from `π₁Tree`, by §1.4's check.
 - The torus and Klein bottle of §2.2 have fundamental groups `ℤ²` and
   `⟨a, t | t a t⁻¹ = a⁻¹⟩`, by §1.4.
-- `S¹ ∨ S¹` as `points (rose 2)` gives `F₂` (Hatcher, Example 1B.10 for the star-shaped case); as the segment with vertex spaces `S¹`, `S¹` and a
-  point edge it gives `ℤ ∗ ℤ`, by §1.4 (1).
+- `S¹ ∨ S¹` as the graph of points over the rose with two petals gives `F₂` (Hatcher, Example
+  1B.10 for the star-shaped case); as the segment with vertex spaces `S¹`, `S¹` and a point edge
+  it gives `ℤ ∗ ℤ`, by §1.4 (1).
 
 ### 3.4 Naturality and independence of choices
 
@@ -528,16 +533,17 @@ generators of `π₁Tree` by computation, and on the fundamental groupoid by `eq
 
 Prove:
 
-- `vanKampenEquiv_naturality`: for a morphism of based graphs of spaces (§3.1), the square formed
-  by `π₁Tree.map` and `FundamentalGroup.map` of `TotalSpace.map` commutes;
-- `vanKampenEquiv_changeTree`: for spanning trees `T`, `T'` the composite of one van Kampen
-  isomorphism with the inverse of the other is an isomorphism `π₁Tree T.darts ≃* π₁Tree T'.darts`
-  carrying the image of each vertex group onto a conjugate of the image of the same vertex group;
-  hence the groups `π₁Tree` of a pre-graph of groups for different spanning trees are
-  isomorphic whenever the pre-graph is realized, which §4.2 makes always. For injective edge
+- for a morphism of based graphs of spaces (§3.1), the square formed by the van Kampen
+  isomorphisms, the induced map on `π₁Tree` (§1.2) and `FundamentalGroup.map` of the induced map of
+  total spaces (§2.2) commutes;
+- for spanning trees `T`, `T'` the composite of one van Kampen isomorphism with the inverse of the
+  other is an isomorphism `π₁Tree T.darts ≃* π₁Tree T'.darts` carrying the image of each vertex
+  group onto a conjugate of the image of the same vertex group; hence the groups `π₁Tree` of a
+  pre-graph of groups for different spanning trees are isomorphic whenever the pre-graph is
+  realized, which §4.2 makes always. For injective edge
   maps this independence is FreeGroupsAndLimitGroups §4.4, which this item does not restate; the
   target is the compatibility with the van Kampen isomorphisms and the non-injective case;
-- `vanKampenEquiv_changeBase`: change of base vertex is conjugation by the tree path.
+- change of base vertex is conjugation by the tree path.
 
 ### 3.5 Splitting disconnected pieces
 
@@ -545,15 +551,15 @@ Prove:
 
 Prove:
 
-- `splitEdges`: when every edge space is locally path connected, the graph of spaces over the
-  graph whose geometric edges are the pairs of a geometric edge and a path component of its edge
-  space, with those components as edge spaces, has homeomorphic total space (path components of
-  a locally path-connected space are clopen, so the edge space is their topological disjoint
+- splitting the edges: when every edge space is locally path connected, the graph of spaces over
+  the graph whose geometric edges are the pairs of a geometric edge and a path component of its
+  edge space, with those components as edge spaces, has homeomorphic total space (path components
+  of a locally path-connected space are clopen, so the edge space is their topological disjoint
   union);
-- `splitVertices`: when every vertex space is locally path connected and every edge space is path
-  connected (for instance after `splitEdges`), the graph of spaces whose vertices are the pairs of
-  a vertex and a path component of its space has homeomorphic total space; path connectedness of
-  the edge spaces gives every dart a single terminal component.
+- splitting the vertices: when every vertex space is locally path connected and every edge space
+  is path connected (for instance after splitting the edges), the graph of spaces whose vertices
+  are the pairs of a vertex and a path component of its space has homeomorphic total space; path
+  connectedness of the edge spaces gives every dart a single terminal component.
 
 With these, §3.3 computes the fundamental group of every total space of locally path-connected
 pieces over any graph, one component at a time.
@@ -561,9 +567,9 @@ pieces over any graph, one component at a time.
 **Checks.**
 
 - The segment with point vertex spaces and the two-point edge space `S⁰` has total space `S¹`; after
-  `splitEdges` it is the graph with two vertices and two parallel geometric edges, with `π₁ = ℤ`.
-  The unsplit segment has trivial `π₁Tree`, so path-connectedness of the edge spaces cannot be
-  dropped from §3.3.
+  splitting the edges it is the graph with two vertices and two parallel geometric edges, with
+  `π₁ = ℤ`. The unsplit segment has trivial `π₁Tree`, so path-connectedness of the edge spaces
+  cannot be dropped from §3.3.
 
 ## Layer 4: realization by graphs of classifying spaces
 
@@ -585,15 +591,14 @@ groups induces a morphism of classifying graphs, functorially, by `classifyingSp
 `MonoidHom.classifyingSpaceFundamentalGroupMulEquiv_mapOfEq`,
 `TauCeti.isEilenbergMacLaneSpaceOne_classifyingSpace`.
 
-Prove `classifyingBasing_π₁GraphIso : (classifyingBasing 𝔸).π₁Graph ≅ 𝔸` as pre-graphs of groups,
+Prove that `(classifyingBasing 𝔸).π₁Graph` is isomorphic to `𝔸` as a pre-graph of groups (§1.1),
 by `classifyingSpaceFundamentalGroupMulEquiv` on every vertex and edge group; compatibility with
 the edge maps is `classifyingSpaceFundamentalGroupMulEquiv_mapOfEq`, the connecting paths being
-constant. With §3.3 this gives
-`classifyingRealizationEquiv 𝔸 hΓ T v₀ : 𝔸.π₁Tree T.darts ≃* π₁(TotalSpace (classifyingGraph 𝔸), ·)`
-for every connected `Γ`, with no injectivity hypothesis (stated with its value on the base vertex
-group as `exists_classifyingRealizationEquiv` in Suggested.lean). Corollary
-`π₁Tree_equiv_of_spanningTree`: for every pre-graph of groups over a connected graph, `π₁Tree`
-does not depend on the spanning tree up to isomorphism (§3.4).
+constant. With §3.3 this gives an isomorphism
+`𝔸.π₁Tree T.darts ≃* π₁(TotalSpace (classifyingGraph 𝔸), ·)` for every connected `Γ`, with no
+injectivity hypothesis (`exists_classifyingRealizationEquiv`, with its value on the base vertex
+group). Corollary: for every pre-graph of groups over a connected graph, `π₁Tree` does not depend
+on the spanning tree up to isomorphism (§3.4).
 
 **Checks.**
 
@@ -610,21 +615,19 @@ does not depend on the spanning tree up to isomorphism (§3.4).
 `TauCeti.IsIncompressible`.
 
 Let the hypotheses of §3.3 hold and let every edge map be injective on fundamental groups
-(Hatcher, Theorem 1B.11, second assertion, proves the case of CW `K(G, 1)` pieces; for
-classifying-space pieces, Scott–Wall, Proposition 3.2 (i), as cited by Leary–Stancu, Remark 27).
-Then
-`b.π₁Graph` is the image of a `TauCeti.GraphOfGroups` (§1.1; the base-point changes are
-isomorphisms). Prove:
+(Hatcher, Theorem 1B.11, second assertion, proves the case of CW `K(G, 1)` pieces; Leary–Stancu,
+Corollary 24, the case of classifying-space pieces). Then `b.π₁Graph` is the image of a
+`TauCeti.GraphOfGroups` (§1.1; the base-point changes are isomorphisms). Prove:
 
-- `injective_π₁Tree_of`: for a `TauCeti.GraphOfGroups` over a connected graph, every `π₁Tree.of T v`
-  is injective, by FreeGroupsAndLimitGroups §4.3 transported along its §4.2 comparison
-  (its proposed `GraphOfGroups.π₁Equiv`); for one-edge graphs this is Tau Ceti's `of_injective_segment` and
-  `of_injective_loop`;
+- for a `TauCeti.GraphOfGroups` over a connected graph, every `TauCeti.GraphOfGroups.π₁Tree.of T v`
+  is injective, by FreeGroupsAndLimitGroups §4.3 transported along its §4.2 comparison (its
+  proposed `GraphOfGroups.π₁Equiv`); for one-edge graphs this is Tau Ceti's `of_injective_segment`
+  and `of_injective_loop`;
 - `injective_map_vertexIncl`: every `FundamentalGroup.map (vertexIncl v) x_v` is injective;
-- `injective_map_cylinder`: the inclusion of every edge space (as the middle section of its
-  cylinder) is injective on fundamental groups;
-- `isIncompressible_vertexIncl`: every vertex inclusion is `TauCeti.IsIncompressible` (it is a
-  closed embedding by §2.3, and injectivity at every base point follows by base-point change).
+- `injective_map_cylinder`: the inclusion of every edge space as any section `X_[e] × {t}` of its
+  cylinder is injective on fundamental groups;
+- every vertex inclusion is `TauCeti.IsIncompressible` (it is a closed embedding by §2.3, and
+  injectivity at every base point follows by base-point change).
 
 **Checks.**
 
@@ -642,7 +645,7 @@ pulled-back graph `Γ_p`, whose vertices are the pairs of a vertex `v` and a pat
 preimage of the middle section of the cylinder of `e`, with source given by sliding to the
 `α`-end; and the graph of spaces `𝕏_p` over `Γ_p`, whose pieces are those components, each a
 covering of the corresponding piece of `𝕏`, with edge maps the lifts of the cylinder flow. Prove
-`pullbackHomeomorph : E ≃ₜ TotalSpace 𝕏_p` over `TotalSpace 𝕏`. Route: the preimage of an open
+that `E` is homeomorphic to `TotalSpace 𝕏_p` over `TotalSpace 𝕏`. Route: the preimage of an open
 cylinder is a covering of `X_[e] × (0, 1)`, hence the product of a covering of `X_[e]` with
 `(0, 1)`, by homotopy lifting along the interval coordinate.
 
@@ -654,28 +657,29 @@ and its deck action; FreeGroupsAndLimitGroups §§4.6–4.7.
 Let the hypotheses of §3.3 hold and all pieces be locally path connected and semilocally simply
 connected; by §2.4 the total space then has a universal cover `X̃`. Prove:
 
-- `universalCover_graph_isTree`: the pulled-back graph `Γ̃` of `X̃` is a tree: it is connected
-  because `X̃` is path connected, and acyclic because the collapse to `|Γ̃|` is surjective on
-  fundamental groups (§§1.3, 3.3) and `X̃` is simply connected;
+- the pulled-back graph `Γ̃` of `X̃` (§5.2) is a tree: it is connected because `X̃` is path
+  connected, and acyclic because the collapse to `|Γ̃|` is surjective on fundamental groups
+  (§§1.3, 3.3) and `X̃` is simply connected;
 - the vertex pieces of `X̃` over `v` are the coverings of `X_v` belonging to the kernel of
   `π₁(X_v) → π₁(TotalSpace 𝕏)`, and likewise for edge pieces; when the edge maps are π₁-injective
   they are universal covers (§5.1);
-- `universalCover_graph_iso_bassSerreTree`: when the edge maps are π₁-injective, `Γ̃` is isomorphic,
-  equivariantly for the deck action and the action of `π₁` on its Bass–Serre tree, to
+- when the edge maps are π₁-injective, `Γ̃` is isomorphic, equivariantly for the deck action and
+  the action of `π₁` on its Bass–Serre tree, to
   FreeGroupsAndLimitGroups's proposed `GraphOfGroups.bassSerreTree` of `b.π₁Graph` (its §4.7;
   Serre, Chapter I, §5.3, Theorem 12, restated as Kwon, Theorem 2.4; for CW pieces, Hatcher,
   Section 1.B, the paragraph after the proof of Theorem 1B.11, p. 95, and Geoghegan, Section 6.2,
-  the discussion before Example 6.2.10, p. 156), through
-  `vanKampenEquiv`; the vertex over `p A_v` is the component containing the lift of `τ_v` along
-  `p`. Tau Ceti's deck group is the opposite of the fundamental group
+  the discussion before Example 6.2.10, p. 156), through the van Kampen isomorphism of §3.3; the
+  vertex over `p A_v` is the component containing the lift of `τ_v` along `p`. Tau Ceti's deck
+  group is the opposite of the fundamental group
   (`TauCeti.UniversalCover.smul_mk`: `g` acts by prepending `g⁻¹`), and the isomorphism is stated
   with that action.
 
 **Checks.**
 
-- For the torus as the loop `(S¹, id, id)`, `Γ̃` is the line, with vertex pieces the lines over the
-  vertex circle; for `S¹ ∨ S¹` as the segment with point edge, `Γ̃` is the bipartite tree of
-  §4.7's free-product check, every vertex of infinite degree.
+- For the torus as the loop graph of spaces `(S¹, id, id)`, `Γ̃` is the line, with vertex pieces
+  the lines over the vertex circle; for `S¹ ∨ S¹` as the segment with point edge, `Γ̃` is the
+  bipartite tree of FreeGroupsAndLimitGroups §4.7's free-product check, every vertex of infinite
+  degree.
 
 ### 5.4 Asphericity
 
@@ -686,13 +690,13 @@ connected; by §2.4 the total space then has a universal cover `X̃`. Prove:
 `HomotopyGroup.bijective_hurewicz`; AlgebraicTopology §8.3 for all universes.
 
 **Theorem** (`isAspherical_totalSpace`; Hatcher, Theorem 1B.11, first assertion, p. 92, proves
-the case of CW `K(G, 1)` pieces; Scott–Wall, Proposition 3.2 (ii), and Leary–Stancu, Theorem 24,
-the case of classifying-space pieces). Let `Γ` be connected, all pieces
-`T₁`, locally path connected and semilocally simply connected, every vertex space and every edge
-space aspherical, and every edge map injective on fundamental groups. Then the total space is
-aspherical at every point; with §3.3 it is a `K(π₁(b.π₁Graph, T), 1)`.
+the case of CW `K(G, 1)` pieces; Leary–Stancu, Theorem 22, the case of classifying-space pieces).
+Let `Γ` be connected, all pieces `T₁`, locally path connected and semilocally simply connected,
+every vertex space and every edge space aspherical, and every edge map injective on fundamental
+groups. Then the total space is aspherical at every point; with §3.3 it is a
+`K(π₁(b.π₁Graph, T), 1)`.
 
-Route (Hatcher's proof of Theorem 1B.11 and Leary–Stancu's proof of their Theorem 24 run
+Route (Hatcher's proof of Theorem 1B.11 and Leary–Stancu's proof of their Theorem 22 run
 through the same tree of spaces; the Mayer–Vietoris argument below, which needs no CW structure,
 is this roadmap's route to the statement in this generality): by §5.3 the
 universal cover `X̃` is the total space of a graph of spaces over a tree whose
@@ -729,23 +733,24 @@ Mathlib `ZerothHomotopy`, `ContinuousMap.HomotopyEquiv`.
 
 Let `f : N → M` have a bicollar `b : N × ℝ → M` (`TauCeti.IsBicollar f b`), with `M` and `N`
 locally path connected and `b '' (univ ×ˢ Icc (-1) 1)` closed in `M` (automatic when `N` is compact
-and `M` Hausdorff; prove `isClosed_image_Icc_of_compactSpace`). Define:
+and `M` Hausdorff; prove this as well). Define:
 
-- `bicollarDualGraph hb`: vertices the path components of `M \ range f`; darts the pairs `(c, s)`
+- the dual graph of `b`: vertices the path components of `M \ range f`; darts the pairs `(c, s)`
   of a path component `c` of `N` and `s : Bool`, `rev` flipping `s`; the dart `(c, true)` runs from
   the component containing `b (x, -1)` to the component containing `b (x, 1)` for any `x ∈ c`
   (well defined because `c` is path connected and `b` misses `range f` off the zero slice);
-- `bicollarGraphOfSpaces hb`: vertex spaces those components, edge spaces the components of `N`,
-  edge maps the push-offs `x ↦ b (x, 1)` for `(c, true)` and `x ↦ b (x, -1)` for `(c, false)`;
-- `bicollarHomotopyEquiv hb hcl : M ≃ₕ TotalSpace (bicollarGraphOfSpaces hb)`. The map from the
-  total space is the inclusion on vertex spaces and `(x, t) ↦ b (x, 2t − 1)` on the cylinder of
-  `(c, true)`; the inverse sends `b (x, s)`, `|s| ≤ 1`, to `(x, (s + 1)/2)` and is the identity
-  elsewhere, continuous by the closedness hypothesis and local path connectedness. One composite
-  is the identity of `M`; the other is homotopic to the identity by sliding along the collar
-  coordinate.
+- the dual graph of spaces of `b`, over the dual graph: vertex spaces those components, edge
+  spaces the components of `N`, edge maps the push-offs `x ↦ b (x, 1)` for `(c, true)` and
+  `x ↦ b (x, -1)` for `(c, false)`;
+- a homotopy equivalence (`ContinuousMap.HomotopyEquiv`) between `M` and the total space of the
+  dual graph of spaces. The map from the total space is the inclusion on vertex spaces and
+  `(x, t) ↦ b (x, 2t − 1)` on the cylinder of `(c, true)`; the inverse sends `b (x, s)`,
+  `|s| ≤ 1`, to `(x, (s + 1)/2)` and is the identity elsewhere, continuous by the closedness
+  hypothesis and local path connectedness. One composite is the identity of `M`; the other is
+  homotopic to the identity by sliding along the collar coordinate.
 
-Corollaries, with any basing: `bicollarFundamentalGroupEquiv : π₁(M) ≃* π₁Tree` of the based dual
-graph of groups (§3.3); when every component of `N` is π₁-injective in its adjacent complementary
+Corollaries, with any basing: `π₁(M)` is isomorphic to `π₁Tree` of the based dual graph of groups
+(§3.3); when every component of `N` is π₁-injective in its adjacent complementary
 components, every complementary component and every component of `N` is π₁-injective in `M`
 (§5.1); when `N` is path connected:
 
@@ -803,23 +808,23 @@ the quotient by `i₀ x ∼ i₁ x`, with the same conclusion. Prove, for path-c
 `TauCeti.MappingTorus.mk_apply_add_one`, `TauCeti.MappingTorus.incl`,
 `FundamentalGroup.homeomorphMulEquiv`.
 
-For `φ : F ≃ₜ F` prove `mappingTorusHomeomorph : MappingTorus φ ≃ₜ TotalSpace (loop id φ)`, the
-loop graph of spaces with vertex space `F`, edge space `F`, `α = id`, `ω = φ`, sending
+For `φ : F ≃ₜ F` prove that `MappingTorus φ` is homeomorphic to the total space of the loop graph
+of spaces with vertex space `F`, edge space `F`, `α = id`, `ω = φ`, by a homeomorphism sending
 `incl φ x` to `vertexIncl () x` and the cylinder point `(x, t)` to `mk φ x (−t)` (so that
 `(x, 1) ↦ mk φ x (−1) = incl φ (φ x)` by `mk_apply_add_one`). For path-connected `F`, a point `x₀`
 and a path `η` from `φ x₀` to `x₀`, define `monodromyAut φ x₀ η`, the composite of
-`FundamentalGroup.homeomorphMulEquiv φ x₀` with `fundamentalGroupMulEquivOfPath η`, and prove
+`FundamentalGroup.homeomorphMulEquiv φ x₀` with `fundamentalGroupMulEquivOfPath η`, and prove that
+there is an isomorphism
 
-`mappingTorusFundamentalGroupEquiv φ x₀ η :`
-`π₁(MappingTorus φ, incl φ x₀) ≃* π₁(F, x₀) ⋊[zpowersHom _ (monodromyAut φ x₀ η)] Multiplicative ℤ`,
+`π₁(MappingTorus φ, incl φ x₀) ≃* π₁(F, x₀) ⋊[zpowersHom _ (monodromyAut φ x₀ η)] Multiplicative ℤ`
 
 sending `FundamentalGroup.map (incl φ) x₀ g` to `inl g`, and `inr (ofAdd 1)` to the class of the
 loop `ℓ_η` that runs `t ↦ mk φ x₀ (−t)` from `incl φ x₀` to `incl φ (φ x₀)` and returns along
-`incl φ ∘ η` (stated with the first property as `exists_mappingTorusFundamentalGroupEquiv` in
-Suggested.lean). Route: §3.3 for the loop with the basing `x₀`, `y = x₀`, connecting path `η.symm`
-at the `ω`-end and the constant path at the `α`-end, then §1.4 (3) (Hatcher, Example 1B.13, the
-case `ϕ = 1`; Section 1.2, Exercise 11, for presentations of `π₁` of mapping tori). Prove naturality for maps of
-mapping tori `TauCeti.MappingTorus.map` along semiconjugacies.
+`incl φ ∘ η` (`exists_mappingTorusFundamentalGroupEquiv`, with the first property). Route: §3.3
+for the loop with the basing `x₀`, `y = x₀`, connecting path `η.symm` at the `ω`-end and the
+constant path at the `α`-end, then §1.4 (3) (Hatcher, Example 1B.13, the case `ϕ = 1`; Section
+1.2, Exercise 11, for presentations of `π₁` of mapping tori). Prove naturality for maps of mapping
+tori `TauCeti.MappingTorus.map` along semiconjugacies.
 
 **Checks.**
 
@@ -833,7 +838,7 @@ mapping tori `TauCeti.MappingTorus.map` along semiconjugacies.
 
 *Needs:* §§1.5, 3.3.
 
-Prove `vanKampenPresentation`: under the hypotheses of §3.3, given presentations of the vertex
+Prove that, under the hypotheses of §3.3, given presentations of the vertex
 groups `π₁(X_v, x_v)`, generating sets of the edge groups and words for their images, `π₁` of the
 total space is isomorphic to the presented group of §1.5, the generator `e` going to the backward
 crossing loop of the Conventions.
@@ -853,8 +858,9 @@ crossing loop of the Conventions.
   cable-space and satellite groups as amalgams and generalized HNN groups by §6.2, splits iterated
   satellites by §6.1, and takes injectivity of the factors from §5.1.
 - The SurfaceBundlesAndMappingClassGroupsOfSpheres roadmap builds bundles over a
-  finite Serre graph (its §6.1) over the realization `|Γ|` of `points Γ` (§2.2), using its
-  fundamental group (§3.3) and its asphericity (§5.4); it builds bundles over graphs as total
+  finite Serre graph (its §6.1) over the realization `|Γ|`, the total space of the graph of points
+  over `Γ` (§§2.1–2.2), using its fundamental group (§3.3) and its asphericity (§5.4); it builds
+  bundles over graphs as total
   spaces of graphs of spaces (§2.1) and takes the fundamental groups of mapping tori and torus
   bundles from §6.3.
 - The FourDimensionalTorusSurgery roadmap computes the effect of torus surgery on
@@ -894,11 +900,11 @@ complexes (Haefliger), and homotopy colimits over general diagrams are outside t
 
 Suggested home: `TauCeti/AlgebraicTopology/GraphOfSpaces/` for Layers 2–6 and
 `TauCeti/GroupTheory/GraphOfGroups/Pre.lean` for Layer 1. [Suggested.lean](Suggested.lean) states
-the main definitions and the headline theorems. It states each isomorphism `fooEquiv` of this
-roadmap as an existence theorem `exists_fooEquiv` carrying the isomorphism's characterizing values
-(the gluing isomorphisms of §6.2 as `exists_fundamentalGroupGlueAlongEquiv` and
-`exists_fundamentalGroupSelfGlueEquiv`), and it omits §6.1, whose carrier `bicollarDualGraph` has
-no construction short enough to state there.
+the headline theorems and the definitions they need. It states each isomorphism of this roadmap
+as an existence theorem carrying the isomorphism's characterizing values (the gluing isomorphisms
+of §6.2 as `exists_fundamentalGroupGlueAlongEquiv` and `exists_fundamentalGroupSelfGlueEquiv`), and
+it omits §6.1, whose carrier, the dual graph of a bicollared map, has no construction short enough
+to state there.
 
 ## Exact supplier contracts
 
@@ -1004,8 +1010,7 @@ Names in this subsection are FreeGroupsAndLimitGroups's proposed names.
 
 - G. P. Scott and C. T. C. Wall, *Topological methods in group theory*, in Homological Group
   Theory (Durham, 1977), London Math. Soc. Lecture Note Ser. 36, Cambridge University Press, 1979,
-  137–203: graphs of spaces and their fundamental groups; Proposition 3.2 (i) and (ii) (§§5.1,
-5.4), with section and proposition numbers as cited by Leary–Stancu below (Summary).
+  137–203: graphs of spaces and their fundamental groups (Summary).
 - A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002: Section 1.B, "K(G,1) Spaces
   and Graphs of Groups", pp. 91–95, whose graphs of groups carry one homomorphism per edge and no
   edge groups, with Example 1B.10 (§3.3 Checks), Theorem 1B.11 and its proof for CW `K(G, 1)`
@@ -1019,11 +1024,11 @@ Names in this subsection are FreeGroupsAndLimitGroups's proposed names.
   analogue for generalized graphs of groups, whose edge homomorphisms need not be injective, and
   Theorem 6.2.11, the generalized van Kampen theorem) (§3.3); the discussion before Example 6.2.10
   (p. 156: the universal cover of the total complex and the Bass–Serre tree) (§5.3).
-- I. J. Leary and R. Stancu, *Realising fusion systems*, Algebra Number Theory 1 (2007), no. 1,
-  Section 6: the total space of a graph of spaces (§6.1, as in §2.2 here), Theorem 24 (the total
-  space of a graph of classifying spaces over injective edge maps is aspherical) with Remark 25
-  (citing Scott–Wall, Proposition 3.2 (ii)), and Remark 27 (citing Scott–Wall, Proposition
-  3.2 (i), for injectivity of vertex groups) (§§5.1, 5.4).
+- I. J. Leary and R. Stancu, *Realising fusion systems*, Algebra Number Theory 1 (2007), no. 1;
+  cited by the numbering of arXiv:math/0701892v1, Section 6: the total space of a graph of spaces
+  (§6.1, as in §2.2 here), Theorem 22 (the universal cover of the total space of a graph of
+  classifying spaces over injective edge maps is contractible) with Remark 23 (the proof needs the
+  injectivity), and Corollary 24 (the vertex groups embed) (§§5.1, 5.4).
 - J.-P. Serre, *Trees*, Springer, 1980, Chapter I, §5.3, Theorem 12: the universal covering tree
   of a graph of groups (§5.3); historical attribution, numbering as cited in Kwon below.
 - S. Kwon, *On the set of critical exponents of discrete groups acting on regular trees*,
