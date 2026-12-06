@@ -1505,9 +1505,17 @@ The exact local prerequisites and supplier sections are the *Needs:* clauses abo
 
 For `(GL_2, ℍ^±)`, a tame level `K^p` prime to `p` that is the adelic form of one of Heuer's rigidifying tame levels `Γ(N) ⊆ Γ^p ⊆ GL_2(ℤ/N)`, namely `K^p = K(N)^p` with `N ≥ 3` or `K^p = K₁(N)^p` with `N ≥ 4` (`Γ₁(3)` is not rigidifying: `(−2 1; −3 1) ∈ Γ₁(3)` has order 3), and `K_p = K(pᵐ)`. For `K^p = K(N)^p` the Layer 0 tower over `C` is identified with the analytified full-level modular curves of ShimuraVarieties §8.10 (moduli of `(E, P, Q)` with an ordered full `Npᵐ`-basis), compatibly with level maps and Hecke correspondences (ShimuraVarieties §8.21); for `K₁(N)^p` it is the quotient of the `K(N)^p`-tower by the finite group `K₁(N)^p/K(N)^p` (HodgeTateAndCanonicalSubgroups §2.2). The infinite-level diamond `S^{*◇}_{K^p,∞}` is represented by `𝒳*_{Γ(p^∞)} ×_{Spa ℚ_p} Spa C`, where `𝒳*_{Γ(p^∞)}` is Scholze's perfectoid modular curve over `ℚ_p^cycl` (Layer 1 with `g = 1`), on which the Weil-pairing root is the fixed compatible system (§1.2); after fixing `ℚ_p^cycl → C` this is `ℤ_p^× × (𝒳*_{Γ(p^∞)} ⊗̂_{ℚ_p^cycl} C)`, which is also the `GL_2`-space of Heuer and BHW (moduli of `(E, μ, α)` with `α` unrestricted) taken over `C`, and `𝒳*_{Γ(p^∞)} ⊗̂_{ℚ_p^cycl} C` alone is the part over one compatible system `ζ` of p-power roots of unity. The `(R, R⁺)`-points of `S^◇_{K^p,∞}` for perfectoid `(R, R⁺)` over `(C, O_C)` are triples (`E`, tame level, `α: ℤ_p² ≅ T_pE`), with no condition on the Weil pairing of `α`. Under this identification the right translation by `u ∈ GL_2(ℤ_p)` is `α ↦ α ∘ u`, and BHW's left action `γ·α = α ∘ γ^∨` is the right translation by `γ^∨ = det(γ)γ⁻¹`. Components: for `K^p = K(N)^p, π₀` of the infinite-level tower is `lim_m (ℤ/Npᵐ)^× = (ℤ/N)^× × ℤ_p^×`, identified through the Weil pairing with compatible systems of primitive `Npᵐ-th` roots of unity (ShimuraVarieties §8.11) (for `K₁(N)^p` it is `ℤ_p^×`); the fibre over a fixed compatible system `ζ` is the fixed-pairing tower of ShimuraVarieties §8.12 (connected at each level), its deck group over level `K(p)` is the image of `SL_2`-type congruence subgroups, and `GL_2(ℤ_p)` acts on `π₀` through `det`. For `K^p = K(N)^p` the tower is a `GL_2(ℤ_p)`-torsor over the level-`K^pGL_2(ℤ_p)` curve, because `K^pGL_2(ℤ_p)` is neat and `Z(ℚ) ∩ K^pGL_2(ℤ_p) = {1}` (Layer 0 §0.3).
 
-Modular curve; `K^p = K(N)^p` with `N ≥ 3` or `K₁(N)^p` with `N ≥ 4, N` prime to `p` (BHW §2.1 includes `N = 3` for `Γ₁(N)`, but `Γ₁(3)` is not representable); the elliptic Tate module `T_pE` is identified with `T_pE^∨` by the principal polarization with a sign fixed by the Weil pairing convention of V8, matched with the Hilbert convention `α: 𝒪_p² ≅ T_pA^∨` for `F = ℚ`.
+Modular curve; `K^p = K(N)^p` with `N ≥ 3` or `K₁(N)^p` with `N ≥ 4, N` prime to `p` (BHW §2.1 includes `N = 3` for `Γ₁(N)`, but `Γ₁(3)` is not representable); the elliptic Tate module is identified with its Tate-twisted dual through the canonical
+positive principal polarization, whose pairing is exactly the existing elliptic Weil pairing
+by AbelianSchemesAndArithmeticModuli A3.5–A3.7 and A4.1, matched with the Hilbert convention `α: 𝒪_p² ≅ T_pA^∨` for `F = ℚ`.
 
-Finite levels: ShimuraVarieties §8.10 and ShimuraVarieties §8.13 (right translation by `u` acts on bases by `(P, Q) ↦ (aP + cQ, bP + dQ)`). Infinite level: HodgeTateAndCanonicalSubgroups §2.3 with the Layer 0 perfectoid representative `𝒳*_{Γ(p^∞)} ×_{Spa ℚ_p} Spa C` given by Layer 1 `(g = 1)` through §1.2; points by HodgeTateAndCanonicalSubgroups §2.3 (`ShimuraTower.infiniteLevel_points`) and the moduli description at finite level. Components by Layer 0 §0.4 and §0.5 with ShimuraVarieties §8.11; kernel by Layer 0 §0.3.
+At tame conventional K₁(N), the finite curve is the multiplicatively marked Y_μ(N)
+of ModularCurves §5.1a. The point-marked version uses K₁^{pt}(N); both have the
+same discrete Γ₁(N), but the markings and rational cusp data are kept distinct.
+The exact family and q-expansion comparisons use these respective markings.
+
+Finite levels: ShimuraVarieties §8.10 and ShimuraVarieties §8.13 (right translation by `u=[[a,b],[c,d]]` acts on column frames by
+`(P,Q)ᵗ↦(dP−bQ,−cP+aQ)ᵗ`, with standard frame `(τ/N,1/N)ᵗ`). Infinite level: HodgeTateAndCanonicalSubgroups §2.3 with the Layer 0 perfectoid representative `𝒳*_{Γ(p^∞)} ×_{Spa ℚ_p} Spa C` given by Layer 1 `(g = 1)` through §1.2; points by HodgeTateAndCanonicalSubgroups §2.3 (`ShimuraTower.infiniteLevel_points`) and the moduli description at finite level. Components by Layer 0 §0.4 and §0.5 with ShimuraVarieties §8.11; kernel by Layer 0 §0.3.
 
 ([BHW], §2.1, p. 7.)
 
@@ -1725,11 +1733,18 @@ For `F = ℚ`, (1)–(3) reduce to §5.3.
 
 ### 5.11 The Hilbert towers for `F = ℚ` are the modular tower
 
-For `F = ℚ: G* = G = GL_2, Γ* = Γ, Δ(N) = Δ(p^∞N) = Δ_∞(N) = 1, Z_∞ = 1 (N ≥ 3), Res_{ℤ|ℤ}ℙ¹ = ℙ¹, e_β` is the Weil pairing, and every statement of §5.4 through §5.10 specialises to §5.1, §5.2 and §5.3 after matching tame levels (BHW's `μ_N`-structures `𝔡⁻¹ ⊗ μ_N ↪ A[N]` versus `Γ₁(N)`-structures on `E`, through the principal polarization `E ≅ E^∨` with the sign fixed by the Weil pairing).
+For `F = ℚ: G* = G = GL_2, Γ* = Γ, Δ(N) = Δ(p^∞N) = Δ_∞(N) = 1, Z_∞ = 1 (N ≥ 3), Res_{ℤ|ℤ}ℙ¹ = ℙ¹, e_β` is the Weil pairing, and every statement of §5.4 through §5.10 specialises to §5.1, §5.2 and §5.3 after matching tame levels (BHW's `μ_N`-structures `𝔡⁻¹ ⊗ μ_N ↪ A[N]` versus `Γ₁(N)`-structures on `E`, using the multiplicative modular moduli problem at conventional K₁, with the
+canonical-polarization pairing fixed by AbelianSchemesAndArithmeticModuli A3.7).
 
 `F = ℚ; N ≥ 4` for BHW's `μ_N`-convention.
 
-Specialise each construction (HilbertModularVarietiesAndShimuraCurves H5 identifies the groups and moduli problems with the modular ones). Compare tame levels: `μ_N ↪ E[N]` is a `Γ₁(N)`-type structure on `E^∨ ≅ E`.
+Specialise each construction (HilbertModularVarietiesAndShimuraCurves H5 identifies the groups and moduli problems with the modular ones). Compare tame levels directly with ModularCurves §5.1a's Y_μ(N) at conventional
+`K₁(N)={c=0,d=1}`. The point-marked Y₁(N) is instead at `K₁^{pt}(N)={a=1,c=0}`.
+Cartier dualizing a μ_N embedding gives a quotient of the dual torsion group, not
+an order-N point on the same curve. The separate quotient-isogeny W_N between
+point and multiplicative moduli is not part of this Hilbert-to-modular specialization.
+Use the same frame and the direct multiplicative projection, with unchanged τ and
+Tate differential, as in the finite-level supplier.
 
 ([BHW], §5.1.1, Remark 5.5, p. 19.)
 
@@ -2297,7 +2312,8 @@ The baseline is Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e` and Tau Ceti 
 
 ShimuraVarieties §§P.1–P.5 supplies pure and connected data, components, Hodge cocharacters, reflex fields, levels and basic moduli. ShimuraData §§3.7–3.10, 3.14–3.18 supplies filtration parabolics, reflex-field compact duals, Kostant representatives and integral Bruhat/Schubert loci; §§4.1–4.2 supplies pre-abelian type and the Hodge/abelian/pre-abelian implications; §4.6 supplies connected-to-full lifts. Its §§4.8–4.9 supplies Lovering's reflex-torus datum, centre and Levi identities. Hilbert data are §§5.3–5.4, with the trace embedding in HilbertModularVarietiesAndShimuraCurves §H0.0.
 
-ShimuraVarieties §§0.1–0.6, 1.1, 1.4 supplies arithmetic stabilizers, effective actions, neat sublevels, component formulas, analytic points and translations; §§2.5–2.9 supplies Baily–Borel models and finite level maps. Canonical models are §§6.1–6.7 (Hodge inheritance, connected/full reconstruction, abelian existence) and §7.14 (general existence). Its §§8.1–8.8 supplies algebraic towers, translations, finite maps, datum functoriality and reciprocity on components; §§8.10–8.13, 8.16, 8.18–8.23 supplies full modular levels, determinant pairings and their fixed fibres, row-basis conventions, compact models, minimal descent, finite minimal extensions, Tate cusps, compatibility of correspondences and general-data towers. Model uniqueness is §4.12. All finite-level embedding claims are consumed through these suppliers; the targets here concern their perfectoid limits.
+ShimuraVarieties §§0.1–0.6, 1.1, 1.4 supplies arithmetic stabilizers, effective actions, neat sublevels, component formulas, analytic points and translations; §§2.5–2.9 supplies Baily–Borel models and finite level maps. Canonical models are §§6.1–6.7 (Hodge inheritance, connected/full reconstruction, abelian existence) and §7.14 (general existence). Its §§8.1–8.8 supplies algebraic towers, translations, finite maps, datum functoriality and reciprocity on components; §§8.10–8.13, 8.16, 8.18–8.23 supplies full modular levels, determinant pairings and their fixed fibres, column-frame
+conventions with classical left multiplication and adelic right adjugation, compact models, minimal descent, finite minimal extensions, Tate cusps, compatibility of correspondences and general-data towers. Model uniqueness is §4.12. All finite-level embedding claims are consumed through these suppliers; the targets here concern their perfectoid limits.
 
 ### From ShimuraCompactifications
 

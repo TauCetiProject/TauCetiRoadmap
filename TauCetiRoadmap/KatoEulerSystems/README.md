@@ -3028,7 +3028,8 @@ maps as finite locally free isogenies with their degree (§2A), Picard duality
 (§2D), the integral Weil pairing with Cartier–Nishi duality (§2E), and the fine
 full-level moduli `Y_full(N)` over `ℤ[1/N]` for `N ≥ 3` with its determinant map
 (§5B). From `ModularCurvesPartII`: analytic uniformization of full and
-congruence levels and its compatibility with level maps and row actions
+congruence levels and its compatibility with level maps, classical left multiplication and adjugate right
+actions on the column frame `(τ/N,1/N)ᵗ`
 (§§3.13–3.14, 4.5); finite locally free level maps, the normalizer action and
 quotients by finite level groups (§§3.15, 5.15–5.16); compactification, cusp
 ramification indices, cusp fields and the Tate cusp parameter (§§4.8, 6.1–6.3);

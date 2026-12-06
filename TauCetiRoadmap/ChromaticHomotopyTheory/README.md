@@ -380,13 +380,14 @@ This notion of faithful spectral Galois extension is used with the actual base a
 
 - N=1 gives the identity TMF→TMF and the trivial group of order 1. N=2 gives GL₂(𝔽₂)≃S₃, of order (4−1)(4−2)=6; the automorphism −1 of a generic elliptic curve fixes its 2-torsion basis, so this level object remains a stack. N=3 gives order (9−1)(9−3)=48, and N=5 gives (25−1)(25−5)=480. At N=2 the base is ℤ[1/2] and ℤ[1/2]⊗ℤ_(2)=ℚ, so 2-localizing the level-two extension rationalizes it; at N=3 the base is ℤ[1/3] and ℤ[1/3]⊗ℤ_(2)=ℤ_(2), so the level-three extension survives 2-localization integrally. (mm, Example 7.5, p.37; mm line 1776).
 
-- At N=3 let g and h be the upper and lower unipotent matrices with off-diagonal entry 1. Then ((P,Q)g)h=(2P+Q,P+Q), whereas ((P,Q)h)g=(P+Q,P+2Q); pullback reverses map composition and gives the left action on sections used in b₁g(b₂). The matrix diag(−1,1) changes the Weil pairing ζ to ζ⁻¹, so fixing ζ would discard determinant components.
+- At N=3 let g and h be the upper and lower unipotent matrices with off-diagonal entry 1. With the column frame F=(P,Q)ᵗ and right action F·g=adj(g)F,
+  (F·g)·h=(P−Q,−P+2Q)ᵗ, whereas (F·h)·g=(2P−Q,−P+Q)ᵗ; pullback reverses map composition and gives the left action on sections used in b₁g(b₂). The matrix diag(−1,1) changes the Weil pairing ζ to ζ⁻¹, so fixing ζ would discard determinant components.
 
 - For G=C₂ and B=A×A, B⊗_A B=A⁴=∏_G B and B^hG=A. For B=0,A=Hℤ, the map M↦B⊗_AM kills Hℤ≠0, so it is not conservative. |GL₂(𝔽₃)|=(9−1)(9−3)=48.
 
 - For the trivial S₃-torsor, B=∏_(S₃)A has 6 factors, B⊗_A B has 36 factors and ∏_(S₃)B has 36 factors. Homotopy fixed points recover A and projection to one factor makes base change conservative.
 
-*Needs:* EllipticCohomology E1/E3/E6 (smooth level stacks, Γ(N) sheaves, sections and deck-group descent for all N≥1); ModularCurves §3D (naive level comparison with N inverted), §4C (level-three torsor) and §5B (ordered-basis schemes and their right action for N≥3); EllipticCohomology gap:elliptic-spectral-affineness and EnhancedDerivedSheaves gap:spectral-ringed-sites.
+*Needs:* EllipticCohomology E1/E3/E6 (smooth level stacks, Γ(N) sheaves, sections and deck-group descent for all N≥1); ModularCurves §3D (naive level comparison with N inverted), §4C (level-three torsor) and §5B (ordered-basis schemes and their adjugate right action on column frames for N≥3); EllipticCohomology gap:elliptic-spectral-affineness and EnhancedDerivedSheaves gap:spectral-ringed-sites.
 
 ### Examples
 

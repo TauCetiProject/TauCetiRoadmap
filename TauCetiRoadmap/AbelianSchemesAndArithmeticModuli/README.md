@@ -100,11 +100,14 @@ targets of FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2.23.
   base. On an elliptic curve with `L = O(0)` this sends `a` to `O([−a] − [0])`; under the
   identification of the dual by `a ↦ O([−a] − [0])` (positive self-duality) `φ_{O(d·0)} = [d]`.
   The graph bundle `(id, λ)^*P` has Mumford map `2λ`, not `λ`.
-  ModularCurves 2D instead uses `λ_E(a) = O([a] − [0])`. Our identification is
-  `ι_E = λ_E ∘ [−1]`. Thus the Poincaré bundle on `E × E` pulled back through `ι_E`
-  is the pullback through `λ_E` followed by `id × [−1]`. For a fixed intrinsic torsion
-  pairing, inversion in its dual argument inverts its value; A3.5–A3.7 retain this sign
-  when comparing with ModularCurves 2E's equation-normalized Weil pairing.
+  Write `λ_E^can = φ_{O(0)}` for this positive principal polarization, also denoted `ι_E`. ModularCurves 2D's
+  Picard identification `j_E(a)=O([a]−[0])` is its negative: `λ_E^can=j_E∘[−1]`.
+  Keep that identity of Picard maps, without changing either the polarization or the
+  implemented elliptic pairing. Normalize the single intrinsic duality pairing of A3.5
+  so that `e_n^A(P,λ_E^can(Q))=e_n^E(P,Q)` exactly, where `e_n^E` is ModularCurves 2E's
+  scheme pairing, compared with the existing `TauCeti.Isogeny.weilPairing` over fields.
+  This is the standing normalization for all dimensions, Tate realizations and PEL levels;
+  no inverse elliptic pairing or comparison-only sign is introduced.
 - **Degrees and torsion.** The degree of an isogeny is the rank of the finite locally free
   morphism (Mathlib `Scheme.Hom.finrank`), which counts inseparable degree; a non-isogeny between
   varieties of equal dimension has degree `0`. `A[n]` is the scheme-theoretic kernel of `[n]`; a
@@ -656,7 +659,7 @@ bundle gives a group isomorphism `κ_A : A ≅ A^∨∨`, natural in `A`, with `
 duality of products (`(A ×_S B)^∨ ≅ A^∨ ×_S B^∨`, with Poincaré bundle the tensor product of the
 two pullbacks); the field comparison (over `Spec K` this is the dual abelian variety of
 JacobianChallenge Layer E, with its Poincaré bundle rigidified along both zero sections); the elliptic comparison (for an elliptic curve it
-is ModularCurves 2D's Picard dual, with self-duality compared by `ι_E = λ_E ∘ [−1]`
+is ModularCurves 2D's Picard dual, with self-duality compared by `λ_E^can = j_E ∘ [−1]`
 and Poincaré pullback transported by `id × [−1]`).
 
 Prove the comparison normalizedPoincare: two pairs `(B, Q)` of an abelian scheme and a doubly
@@ -1087,12 +1090,26 @@ pairings of finite étale group schemes with target `μ_n`; for `n = p` in chara
 finite-flat pairing is kept although geometric points do not detect it. *Needs:* A2.2, A3.3;
 ModularCurves 0B; Tau Ceti `cartierDualBaseChangeIso` over affine bases.
 
-For elliptic curves compare the Cartier–Nishi construction and its evaluation convention with
-ModularCurves 2D–2E through dual_elliptic. For the same intrinsic pairing `e_n`, the two
-self-duality pullbacks satisfy `e_n(x, ι_E y) = e_n(x, λ_E y)^{-1}`. Carry this identity through
-the theta commutator comparison in A3.6 and the polarized pairing in A3.7, and through
-ModularCurves 2E's weilPairing_eq_equationLevel over fields with `n` invertible. The comparison
-retains the order of the Poincaré trivializations as well as the inversion of the dual argument.
+**Exact elliptic normalization.** Write `e_n^A` for the same intrinsic pairing `e_n`
+when distinguishing its abelian and elliptic inputs. Choose the order of the two Poincaré trivializations
+in the definition of the single pairing `e_n^A` so that for every elliptic scheme E,
+
+```text
+e_n^A(P, λ_E^can(Q)) = e_n^E(P,Q),      λ_E^can = φ_{O(0)}.
+```
+
+Prove this as an equality of group-scheme pairings, compatible with arbitrary base
+change, and prove agreement with the already implemented equation pairing over fields
+where n is invertible. State the evaluation formula explicitly in that proof, rather
+than inferring a normalization from the abstract Cartier-duality universal property.
+With ModularCurves 2D's `j_E(Q)=O([Q]−[0])`, bilinearity then gives
+`e_n^A(P,j_E(Q))=e_n^E(P,Q)⁻¹`. This identity records the two actual Picard maps;
+it is not an inversion in the comparison through the canonical polarization.
+Keep the usual evaluation Cartier biduality and the Picard bidual map fixed, and
+verify the inverse-under-factor-exchange law with this same pairing definition.
+The elliptic normalization is a target of this subsection, using ModularCurves §§2.4–2.5;
+it uses their existing pairing, not a full-level frame convention or an analytic
+uniformization target. Thus no PEL, modular-form or Shimura comparison is an input.
 *Needs:* ModularCurves 2D–2E in addition to the inputs above.
 
 ### A3.6 Theta groups and polarized descent
@@ -1137,7 +1154,10 @@ bimultiplicative morphism of `S`-group functors. The extension `G(L)` itself wit
 that `e_L` is strongly alternating; its diagonal identity follows because a lift commutes with
 itself, over every test scheme, nonreduced characteristic-two bases included.
 For `n ≥ 1`, `A[n] ⊆ K(L^n)` and the commutator of `G(L^n)`
-restricted to `A[n]` is `(x, y) ↦ e_n(x, φ_L(y))` with `e_n` of A3.5. (3) If `L` is relatively
+restricted to `A[n]` is `(x,y)↦e_n^A(x,φ_L(y))⁻¹` with A3.5's elliptically normalized
+pairing. Keep the stated theta-group multiplication, scalar inclusion and commutator
+order: compute this inverse from the two trivializations, rather than changing the
+meaning of commutator in the comparison. (3) If `L` is relatively
 ample, `K(L)` is finite locally free of rank `χ(L_s)²` over `s ∈ S` and `e_L` identifies `K(L)` with
 its Cartier dual. (4) The formation of `G(L)`, of `e_L` and of the descent in
 (5) commutes with arbitrary base change `T → S`. (5) For a finite locally free subgroup `H ⊆ K(L)`,
@@ -1183,8 +1203,9 @@ SchemeAndStackFoundations §§1.1 and 1.15 (sheaves and torsors); EquivariantInt
   calculation after any fpqc base extension rules out a witness for the nontrivial `1 + xy`.
 - For `E` over an algebraically closed field of characteristic
   prime to `3`, let `L = O(0)`, `λ = φ_L`, and choose `P, Q ∈ E[3]` with
-  `e_3(P, λQ) = ζ₃` a primitive cube root. With the stated multiplication and scalar inclusion,
-  the commutator of lifts in `G(L³)` is `ζ₃`, whereas reversing the commutator gives `ζ₃^{-1} ≠ ζ₃`.
+  `e_3^E(P,Q)=e_3^A(P,λQ)=ζ₃` a primitive cube root. With the stated multiplication and scalar inclusion,
+  the commutator of lifts in `G(L³)` is `ζ₃⁻¹`; the reversed commutator is `ζ₃`.
+  This tests the theta convention independently of the canonical-polarization comparison.
   Evaluation at zero gives inverse frames, with scalar action `c`, compatibly with base change.
 - Over `S = Spec k[ε]/(ε²)` with `k` of characteristic `2`, the
   constant elliptic scheme `E_S` and `L = O(2·0)` rigidified along zero have `K(L) = E_S[2]`, finite
@@ -1200,17 +1221,21 @@ Prove polarizedWeilPairing. For a polarization `λ` and `n ≥ 1` put `e_{λ,n}(
 it is perfect iff `λ` restricts to an isomorphism on
 `A[n]`, equivalently iff `ker λ` has no `n`-primary part on any fibre, in particular when
 `gcd(n, deg λ) = 1`. For an isogeny `f`, `e_{f^∨μf, n}(x, y) = e_{μ,n}(fx, fy)`. The proof works fppf
-locally on `S` with a representative `L` of `λ` (A2.6), for which the extension `G(L^n)` restricted
-to `A[n]` has commutator `e_{λ,n}`. This local extension is retained as the fpqc-local witness
-of strong alternation; its diagonal identity and the pairing descend to `S`, without requiring a
+locally on `S` with a representative `L` of `λ` (A2.6). By A3.6 the restriction
+of `G(L^n)` to `A[n]` has commutator `e_{λ,n}⁻¹`. Push out its central `𝔾_m`
+along `z↦z⁻¹`; the resulting central extension has commutator `e_{λ,n}` and is
+the fpqc-local witness of strong alternation. Prove that inversion pushout inverts
+commutators and commutes with restriction and base change. This is a construction
+on central extensions, not a second Weil-pairing definition; its diagonal identity and the pairing descend to `S`, without requiring a
 global representative or a global extension. Export polarizedWeilPairing.stronglyAlternating
 with restriction and arbitrary-base-change compatibility. The proof reads perfection off
 Cartier duality composed with `λ[n]` prime by prime; pullback is naturality
 of the Poincaré bundle (Faltings–Chai I.1.6–1.8, pp. 4–5; Boxer–Calegari–Gee–Pilloni,
 Remark 10.3.2, p. 215). *Needs:* A2.5, A2.6, A3.5, A3.6.
-For elliptic curves the comparison with ModularCurves' equation-normalized pairing uses
-A3.5's inversion adapter, including its evaluation convention; the two self-duality
-pullbacks of a fixed intrinsic pairing are inverses.
+For elliptic curves require `e_{λ_E^can,n}=e_n^E` exactly, as group-scheme pairings,
+using A3.5's normalization. The API `polarizedWeilPairing` is the general pairing
+attached to λ; its elliptic specialization is the existing Weil pairing, with no
+extra sign, swapped arguments or inverse in that comparison.
 
 **Checks.**
 
@@ -1220,8 +1245,10 @@ pullbacks of a fixed intrinsic pairing are inverses.
 - For a principal polarization of a supersingular elliptic curve in characteristic `2`,
   `E[2]` is connected of rank `4`; a local representative supplies the central extension witness,
   and a check on geometric points alone cannot supply it.
-- On `E/ℂ`, choose `x,y ∈ E[3]` with `e_3(x, λ_E y) = ζ₃`. Then
-  `e_3(x, ι_E y) = ζ₃^{-1} ≠ ζ₃`, detecting omission of the inversion adapter.
+- On `E_τ=ℂ/(ℤ+τℤ)`, `Im τ>0`, require
+  `e_{λ_E^can,3}(τ/3,1/3)=e_3^E(τ/3,1/3)=exp(2πi/3)`.
+  The same two arguments must be used on both sides; replacing λ by its negative
+  or interchanging the arguments is not this compatibility theorem.
 
 ### A3.8 Full level structures
 
@@ -1401,7 +1428,10 @@ varieties*, §1.2, pp. 3–4, for the complex case). The API is AbelianTate.mk; 
 AbelianTate.modPow (`T_ℓ A / ℓ^r ≅ A[ℓ^r]`, compatibly with transitions); AbelianTate.map
 (homomorphisms induce continuous `ℤ_ℓ`-linear maps, additively and compatibly with composition);
 AbelianTate.baseChange; AbelianTate.dualPairing (`T_ℓ(A^∨) ≅ Hom_{ℤ_ℓ}(T_ℓ A, ℤ_ℓ(1))` through the
-pairings `e_{ℓ^r}` of A3.5, with `ℤ_ℓ(1) = lim μ_{ℓ^r}`); AbelianTate.divisible_iff (a homomorphism
+pairings `e_{ℓ^r}^A` of A3.5, with `ℤ_ℓ(1) = lim μ_{ℓ^r}`);
+AbelianTate.polarizedPairing (compose with `T_ℓ λ`), with finite-level reductions
+exactly A3.7 and, for `λ_E^can`, exactly the implemented elliptic Tate-module pairing,
+including its argument order and transition maps; AbelianTate.divisible_iff (a homomorphism
 `f` is divisible by `ℓ^r` in `Hom(A, B)` iff `T_ℓ f` is divisible by `ℓ^r`, the realization form of A3.4).
 `Suggested.lean` states the field-level rank theorem as `OverField.tateModule_rank`, on
 `OverField.tateModule` of the geometric point group `OverField.geometricPoints`.
@@ -2284,6 +2314,22 @@ C3.3, C5.1 (`properDeRhamBetti`), C5.2 (`relativeBettiLocalSystem`, `GaussManin`
 - Constant periods on a manifold give the product family `T × (V/Λ)` with its zero section.
 - Integral changes of lattice basis give the same quotient family and satisfy the gluing cocycle;
   a period matrix with deficient real rank gives no compact fibre.
+
+**Torsion-pairing comparison.** For the polarization λ represented by this Riemann
+form E on `V/Λ`, prove, for `x,y∈Λ` and `n≥1`,
+
+```text
+e_{λ,n}(x/n,y/n) = exp(2πi E(x,y)/n).
+```
+
+This uses the existing pairing of A3.5–A3.7 and the polarized analytic–algebraic
+comparison of A5; it is a comparison target, not an alternative definition of e.
+On `ℤ+τℤ`, E has `E(τ,1)=1`, so the standard frame `(τ/n,1/n)` has value ζ_n.
+In PEL notation `φ=2πi ψ` and `E=−ψ`, the formula is `exp(−φ(x,y)/n)`.
+Export this sign and its integral and rational Tate-module versions for PELModuli;
+its level-reference pairing must use the same sign. This target also uses A3.7
+and the polarization comparison in A5's equivalence theorem; none of A3.5–A3.7
+depends on this analytic comparison.
 
 ### A5.7 Degree-one realization conventions
 
@@ -3848,7 +3894,8 @@ Here `AlgebraicModuli` abbreviates the roadmap AlgebraicModuliForArithmeticGeome
   property (Layer F). For a singular curve one first normalizes
   and chooses a point of the normalization.
 - *ModularCurves 0B, 0E, 1C, 1D, 2A–2F, 7E, 7F*: as listed above; the elliptic Picard dual is compared
-  through the inversion adapter `ι_E = λ_E ∘ [−1]` of the Conventions.
+  through the Picard-map identity `λ_E^can=j_E∘[−1]` of the Conventions,
+  while the Weil-pairing comparison through `λ_E^can` is literal equality.
 - *AlgebraicVectorBundles L0B, L0C, L2A, L2B*: finite locally free sheaves with their operations and
   the vector group `V(F)`.
 - *StableReduction, Layer 2*: relative Gorenstein-curve duality supplies the relatively ample
