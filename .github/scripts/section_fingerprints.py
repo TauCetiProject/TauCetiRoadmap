@@ -30,10 +30,11 @@ LEAN_DECL = re.compile(
     r"|axiom)\b(?:[ \t]+(?P<name>[^\s(\[{⦃:]+))?", re.M)
 LEAN_SCOPE = re.compile(r"^[ \t]*(?:(?:noncomputable|public)[ \t]+)?(?P<kw>namespace|section|end)\b[ \t]*(?P<name>[^\s-]*)",
                         re.M)
-# commands that change what a later declaration's statement means; at the start of a line, as a tactic
-# block's `open ... in` is not
-LEAN_CONTEXT = re.compile(r"^(?:(?:local|scoped)[ \t]+)?(?:variable|universe|open|export|set_option|include|omit"
-                          r"|notation|infixl|infixr|infix|prefix|postfix|attribute)\b", re.M)
+# commands that change what a later declaration's statement means; one indented deeper than the command
+# before it is inside that command's body, as a tactic block's `open ... in` is (`command_marks`)
+LEAN_CONTEXT = re.compile(r"^[ \t]*(?:(?:local|scoped)[ \t]+)?(?:variable|universe|open|export|set_option|include"
+                          r"|omit|notation|infixl|infixr|infix|prefix|postfix|attribute)\b", re.M)
+LEAN_INDENT = re.compile(r"[ \t]*")
 LEAN_WHOLE = ("structure", "class", "inductive")    # kinds whose fields or constructors are their statement
 LEAN_OPEN = "([{⦃"
 LEAN_CLOSE = ")]}⦄"
@@ -84,6 +85,19 @@ def lean_blanked(src: str) -> str:
     return "".join(out)
 
 
+def command_marks(code: str, marks: list) -> list:
+    """The marks that stand at command scope: every scope and declaration, and each context command
+    indented no deeper than the command before it (a proof's lines are indented past its declaration)."""
+    out, column = [], 0
+    for pos, kind, m in marks:
+        indent = LEAN_INDENT.match(code, pos).end() - pos
+        if kind == "context" and indent > column:
+            continue
+        column = indent
+        out.append((pos, kind, m))
+    return out
+
+
 def lean_signatures(src: str) -> dict[str, tuple[str, int]]:
     """Full name -> (source text of its signature, how many components of the full name its declaration
     writes) of each named declaration of a Lean file. The signature is the declaration's text, to its `:=`,
@@ -96,6 +110,7 @@ def lean_signatures(src: str) -> dict[str, tuple[str, int]]:
     marks += [(m.start(), "context", m) for m in LEAN_CONTEXT.finditer(code)]
     marks += [(m.start(), "decl", m) for m in LEAN_DECL.finditer(code)]
     marks.sort(key=lambda x: x[0])
+    marks = command_marks(code, marks)
     starts = [p for p, _k, _m in marks]
 
     def text(a: int, b: int) -> str:
