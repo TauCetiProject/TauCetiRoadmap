@@ -359,7 +359,8 @@ the modulus of continuity of `g` (`continuous_codedTreeProj`), so `T_g` is compa
 (`compactSpace_codedTree`, proved in `Suggested.lean` from it); `mass` is a probability measure
 whose support is all of `T_g`. By definition `dist (p_g s) (p_g t) = d_g(s, t)`
 (`dist_codedTreeProj`, a check). (LG, §2.2, p. 272, for `d_g`, the triangle
-inequality and compactness; LGM, §3.2, pp. 16–17, on `[0, 1]`; ADH, p. 6, for the mass measure.)
+inequality and compactness; LGM, §3.2, pp. 16–17, on `[0, 1]`; ADH, p. 6, for the pushforward
+of Lebesgue measure on the coding interval, taken here to be `[0, 1]`.)
 
 **Checks.**
 
@@ -418,7 +419,10 @@ For all `g, h ∈ C(I, ℝ)` prove:
 - `GromovHausdorff.ghDist (CodedTree g) (CodedTree h) ≤ 2 ‖g − h‖∞` (`ghDist_codedTree_le`)
   (LG, Lemma 2.4, p. 276; LGM, Corollary 3.7, p. 20, for the pointed distance);
 - `dist (codedTreeClass g) (codedTreeClass h) ≤ 6 ‖g − h‖∞` in `RootedGHPSpace`
-  (`dist_codedTreeClass_le`) (ADH, Proposition 3.3, (8), p. 6, with `σ_f = σ_g = 1`).
+  (`dist_codedTreeClass_le`). For nonnegative excursions of duration one, this is ADH,
+  Proposition 3.3, (8), p. 6. ADH pushes forward Lebesgue measure on `[0, σ_f]`, where
+  `σ_f = sup {t | f(t) > 0}`. Here both measures use the full unit interval, and the common
+  parametrization below gives the bound for all continuous `g, h`.
 
 Route: the parametrizations `p_g` and `p_h` of the two trees by `([0, 1], Lebesgue)` have dense
 (indeed full) ranges and `|d_g(s, t) − d_h(s, t)| ≤ 4 ‖g − h‖∞`, since each of `g(s)`, `g(t)`,
@@ -433,8 +437,9 @@ so the Prokhorov term costs nothing beyond the distortion.
 - `g` the tent and `h = 0`: `[0, 1]` and a point are at Gromov–Hausdorff distance `½`, below `2`.
 - For `ε ≥ 0`, `g ≥ 0` with `g(0) = g(1) = 0` and `h = (1 + ε) g`, `T_h` is `T_g` with distances
   multiplied by `1 + ε`; the bounds are `2ε‖g‖` and `6ε‖g‖`, while the identity correspondence
-  gives Gromov–Hausdorff distance at most `ε diam(T_g)/2 ≤ ε‖g‖`. For `ε < 0` the displayed
-  bounds would be negative; the theorem's bounds are `2|ε|‖g‖` and `6|ε|‖g‖`.
+  gives Gromov–Hausdorff distance at most `ε diam(T_g)/2 ≤ ε‖g‖`. To test the absolute value
+  for negative `ε`, take the unit tent and `ε = −½`. Then `h = g/2` and `‖g − h‖∞ = ½`,
+  giving bounds `1` and `3`. Using `ε` in place of `|ε|` gives `−1` and `−3`.
 
 *Needs:* 2.1; TopologicalDataAnalysis 5.4 (`IsCorrespondence`, `distortion`,
 `ghDist_eq_iInf_distortion`); GromovHausdorffProkhorov 5.3, 5.4.
@@ -940,16 +945,18 @@ with the forest and survival-conditioned estimates made explicit):
      portmanteau theorem, `ω(·, η)` being continuous on `C([0, A])`.
    - *Height.* `lim_{η→0} limsup_n P(ω(H/√n, η) > ε) = 0`. This is property (ii) in DLG, proof of
      Theorem 2.3.1, pp. 53–57, with time scale `n` and height scale `√n` (DLG's `pγ_p` and `γ_p`
-     at `γ_p = p`); the argument there concerns the discrete paths only. Its ingredients: the
-     fixed-time item and Donsker's theorem, for the increments at the grid times (DLG's `A_1`);
-     the times `τ_k` at which `H` exceeds by `ε/5` its minimum since `τ_{k−1}`, whose gaps are
-     independent and identically distributed (DLG, Lemma 2.3.4, p. 55). The height process does
-     not itself restart at a stopping time `τ` of the walk; what restarts is
-     `(H_{τ+j} − min_{τ ≤ k ≤ τ+j} H_k)_{j ≥ 0}`, which is independent of the walk up to `τ` and
-     has the law of `(H_j)_{j ≥ 0}` (DLG, Lemma 2.3.5, p. 55: after `τ`, this difference counts the
-     weak records of the shifted walk `S_{τ+·} − S_τ`). Each gap `τ_k − τ_{k−1}` is the first time
-     this process at `τ = τ_{k−1}` exceeds `ε/5`, which gives the i.i.d. gaps; DLG, Lemma 2.3.3, p. 54, which bounds
-     the probability of a short gap before time `A`; and `P(τ_1 ≤ x)`, bounded by the probability
+     at `γ_p = p`). The discrete argument uses the fixed-time estimate and Donsker's theorem
+     to control increments at the grid times (DLG's `A_1`). Between grid times it uses the times
+     `τ_k` at which `H` exceeds by `ε/5` its minimum since `τ_{k−1}`. Their successive gaps are
+     independent and identically distributed (DLG, Lemma 2.3.4, p. 55). At a stopping time `τ` of
+     the walk, write `X_i = S_{τ+i} − S_τ`. DLG, Lemma 2.3.5, p. 55, identifies
+     `H_{τ+j} − min_{τ ≤ k ≤ τ+j} H_k` with the number of indices `0 ≤ i < j` such that
+     `X_i = min_{i ≤ l ≤ j} X_l`. Equivalently, `j − i` is a weak upper record time of the reversed
+     walk `k ↦ X_j − X_{j−k}`. This is the height formula for `X`, so the process of differences
+     is independent of the walk up to `τ` and has the law of `(H_j)_{j ≥ 0}`. Each gap
+     `τ_k − τ_{k−1}` is the first time this process at `τ = τ_{k−1}` exceeds `ε/5`.
+     DLG, Lemma 2.3.3, p. 54, bounds the probability of a short gap before time `A` using the
+     distribution of the first gap. Bound `P(τ_1 ≤ x)` by the probability
      that `H` exceeds `ε√n/5` before the first passage `T` of `S` at `−⌊η√n⌋`, plus `P(T ≤ xn)`,
      which Donsker's theorem controls. Before `T` the walk codes `⌊η√n⌋` independent trees, and
      their maximal height is the extinction time minus `1` of a BGW process started from
@@ -1065,6 +1072,9 @@ with the forest and survival-conditioned estimates made explicit):
 
 **Checks.**
 
+- For the offspring word `[2, 2, 0, 0]`, the walk is `0, 1, 2, 1, 0`. Among the indices
+  `i < 4`, only `i = 0` attains the minimum on `[i, 4]`, so `walkHeight` gives `1`. Counting
+  weak upper records of the forward walk at positive times gives `2`, at times `1` and `2`.
 - Geometric offspring with `p = ½`, `σ² = 2`: the contour of the uniform tree is a Dyck path of length
   `2(n − 1)`, and `C/√n → √2 V(b)`; with LGM's scaling `(2(n − 1))^(−1/2)` (LGM counts edges) the
   limit is `V(b)`, as in LGM, Theorem 2.10, p. 12.

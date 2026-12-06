@@ -265,7 +265,8 @@ theorem ghDist_codedTree_le (g h : C(I, ℝ)) :
     GromovHausdorff.ghDist (CodedTree g) (CodedTree h) ≤ 2 * ‖g - h‖ :=
   sorry
 
-/-- 2.3: **the rooted Gromov–Hausdorff–Prokhorov bound** (Abraham–Delmas–Hoscheit, (8)). -/
+/-- 2.3: **the rooted Gromov–Hausdorff–Prokhorov bound** from the common parametrization by
+`[0, 1]` with Lebesgue measure. For excursions of duration one this is Abraham–Delmas–Hoscheit, (8). -/
 theorem dist_codedTreeClass_le (g h : C(I, ℝ)) :
     dist (codedTreeClass g) (codedTreeClass h) ≤ 6 * ‖g - h‖ :=
   sorry
