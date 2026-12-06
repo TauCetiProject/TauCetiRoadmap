@@ -61,8 +61,12 @@ says what it asks for. Rule 1 is a SHA-256 over, in order and separated, the rul
 roadmap's opening material (its README before the first layer heading); the introduction of the
 section's layer (its text before its first section or nested layer) and the layer's Dependencies
 subsection; the section's own text, heading included, without the units nested in it; and the
-signatures, up to `:=`, of the declarations of the roadmap's `Suggested.lean` that the section names in
-code font, by full name or a tail of it at least as long as the name the declaration writes. For a
+signatures of the declarations of the roadmap's `Suggested.lean` that the section names in code font,
+by full name or a tail of it at least as long as the name the declaration writes. A declaration's
+signature is its text up to `:=` (or `where`, or its first `|`), all of it for a structure, class or
+inductive type, so that its fields and constructors count, after the commands in scope before it that
+open a namespace or section or change what a statement means (`variable`, `universe`, `open`,
+notation and the like); a proof is outside it. For a
 layer that is itself an item, its own text takes the section's place and the layer around it gives
 the introduction. Only line endings and white space at the end of a line or a part are ignored, so
 editing one section changes its fingerprint alone and editing a roadmap's conventions changes all of

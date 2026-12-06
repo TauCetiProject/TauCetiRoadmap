@@ -125,7 +125,10 @@ section in all of them, which has that one key in every list.
 Each item of an items file carries `fp:`, its section's fingerprint under
 `fingerprint-rule: 1`: a SHA-256 of the section's own text, its roadmap's
 opening material, its layer's introduction and Dependencies subsection, and the
-signatures of the `Suggested.lean` declarations the section names in code font.
+signatures of the `Suggested.lean` declarations the section names in code font
+(with the `variable`, `open` and other context commands in scope before them,
+and the fields and constructors of a structure, class or inductive type; not
+proofs).
 Editing one section changes its fingerprint only; editing a roadmap's
 conventions changes all of that roadmap's.
 
@@ -225,7 +228,9 @@ roadmaps' READMEs:
   layer, with the slug
   `<Roadmap>.<id>` or `<Roadmap>.Layer<k>` (an id may go on with `:word` parts,
   `AI.0:integral.1`, whose colon the slug writes `-`), its `needs:`, and the roadmaps of
-  the goal that need it directly (`serves:`). `needs:` lists every stated
+  the goal that need it directly (`serves:`), and its section fingerprint
+  (`fp:`, under the rule the file's `fingerprint-rule` line names, the same as
+  in a goal's items file). `needs:` lists every stated
   dependency that survives cycle breaking. The slug comes from the item's own
   README alone: the id its heading starts with (other ids of the heading, such
   as `(A1.1)`, are aliases that citations resolve through, shown in brackets in

@@ -448,7 +448,7 @@ substitution; Alpha §1.2 for the topology.
         """`gen_goals.py` copied into `root`, as a function of its arguments giving (exit status, output)."""
         scripts = root / ".github" / "scripts"
         scripts.mkdir(parents=True)
-        for name in ("gen_goals.py", "gen_umbrella.py", "roadmap_ids.py"):
+        for name in ("gen_goals.py", "gen_umbrella.py", "roadmap_ids.py", "section_fingerprints.py"):
             shutil.copy(HERE / name, scripts)
 
         def run(*args):
@@ -594,7 +594,7 @@ substitution; Alpha §1.2 for the topology.
         root = self.tree("anywhere", SUPPLIERS)
         scripts = root / ".github" / "scripts"
         scripts.mkdir(parents=True)
-        for name in ("gen_goals.py", "gen_umbrella.py", "roadmap_ids.py"):
+        for name in ("gen_goals.py", "gen_umbrella.py", "roadmap_ids.py", "section_fingerprints.py"):
             shutil.copy(HERE / name, scripts)
         elsewhere = self.base / "elsewhere"
         elsewhere.mkdir()
@@ -675,11 +675,11 @@ substitution; Alpha §1.2 for the topology.
         sigs = gg.lean_signatures(SUGGESTED)
         self.assertEqual(sorted(sigs), ["Fp.Unit.self_eq", "Fp.Wrapped", "Fp.norm", "Fp.unit_eq",
                                         "TopLevel.tail"])
-        self.assertEqual(sigs["Fp.unit_eq"], ("theorem unit_eq {R : Type} [CommRing R] (u : R) : u = u", 1))
-        self.assertEqual(sigs["Fp.norm"][0], "def norm (x : ℕ) (k : ℕ := 2) : ℕ")
-        self.assertEqual(sigs["Fp.Wrapped"][0], "structure Wrapped (R : Type)")
-        self.assertEqual(sigs["Fp.Unit.self_eq"][0], "lemma Unit.self_eq : True")
-        self.assertEqual(sigs["TopLevel.tail"][0], "theorem _root_.TopLevel.tail : True")
+        self.assertEqual(sigs["Fp.unit_eq"], ("namespace Fp\ntheorem unit_eq {R : Type} [CommRing R] (u : R) : u = u", 1))
+        self.assertEqual(sigs["Fp.norm"][0], "namespace Fp\ndef norm (x : ℕ) (k : ℕ := 2) : ℕ")
+        self.assertEqual(sigs["Fp.Wrapped"][0], "namespace Fp\nstructure Wrapped (R : Type) where\n  val : R")
+        self.assertEqual(sigs["Fp.Unit.self_eq"][0], "namespace Fp\nlemma Unit.self_eq : True")
+        self.assertEqual(sigs["TopLevel.tail"][0], "namespace Fp\ntheorem _root_.TopLevel.tail : True")
         # a name in code font names a declaration by a tail at least as long as the name it declares
         (self.base / "Fp").mkdir()
         (self.base / "Fp" / "Suggested.lean").write_text(SUGGESTED, encoding="utf-8")
@@ -691,6 +691,65 @@ substitution; Alpha §1.2 for the topology.
         self.assertEqual(tails["Fp.unit_eq"], tails["unit_eq"])
         self.assertNotIn("self_eq", tails)
         self.assertNotIn("tail", tails)
+
+    def test_lean_obligation_in_fingerprint(self) -> None:
+        # §1.1 names a theorem whose statement binds a `variable`, §1.2 a structure: a changed variable, an
+        # added field or a new `open` changes the fingerprint of the section that names the declaration; a
+        # proof, or a context command in a section already closed, does not
+        readme = "# Roadmap: lean\n\n## Layer 1: pins\n\n### 1.1 Same\n\n`same` holds.\n\n### 1.2 Wrapped\n\n" \
+                 "The structure `Same`.\n"
+        lean = """import Mathlib
+
+structure Same where
+  val : Nat
+
+section
+variable {m : Nat}
+end
+
+variable {n : Nat}
+theorem same : n = n := rfl
+
+theorem other : True := by
+  open Nat in
+  trivial
+"""
+        root = self.tree("lean", {"Lean": readme}, goals={"All": goal(("Lean", None))})
+        path = root / "TauCetiRoadmap" / "Lean" / "Suggested.lean"
+        path.write_text(lean, encoding="utf-8")
+        first = self.fingerprints(root, "All")
+
+        def changed(old: str, new: str) -> list[str]:
+            self.assertIn(old, lean)
+            path.write_text(lean.replace(old, new), encoding="utf-8")
+            try:
+                fps = self.fingerprints(root, "All")
+            finally:
+                path.write_text(lean, encoding="utf-8")
+            return sorted(s for s in first if fps[s] != first[s])
+
+        self.assertEqual(changed("variable {n : Nat}", "variable {n : Int}"), ["Lean.1.1"])
+        self.assertEqual(changed("  val : Nat\n", "  val : Nat\n  positive : val > 0\n"), ["Lean.1.2"])
+        self.assertEqual(changed("  val : Nat\n", "  val : Int\n"), ["Lean.1.2"])
+        self.assertEqual(changed("variable {n : Nat}\n", "variable {n : Nat}\nopen Real\n"), ["Lean.1.1"])
+        self.assertEqual(changed("n = n := rfl", "n = n := by rfl"), [])
+        self.assertEqual(changed("  open Nat in\n  trivial", "  exact trivial"), [])
+        self.assertEqual(changed("variable {m : Nat}", "variable {m : Int}"), [])
+
+    def test_umbrella_and_goal_share_fingerprints(self) -> None:
+        # an umbrella's target list and a goal's items file give one section one fingerprint, under one rule
+        root = self.tree("shared-fp", {"Fp": FINGERPRINTED}, goals={"All": goal(("Fp", None))})
+        (root / "TauCetiRoadmap" / "Fp" / "Suggested.lean").write_text(SUGGESTED, encoding="utf-8")
+        (root / "umbrellas").mkdir()
+        (root / "umbrellas" / "U.toml").write_text('root = "Fp"\n', encoding="utf-8")
+        umbrella = gg.gu.Goal(gg.gu.Tree(root), root / "umbrellas" / "U.toml", {"root": "Fp"}).targets_text()
+        self.assertIn(gg.FP_RULE_LINE, umbrella.splitlines())
+        from_umbrella = {slug: i["fp"] for slug, i in self.items(umbrella).items()}
+        self.assertEqual(sorted(from_umbrella), ["Fp.1.1", "Fp.1.2", "Fp.2.1", "Fp.2.2"])
+        self.assertEqual(from_umbrella, self.fingerprints(root, "All"))
+        # read back, the umbrella's `fp:` is the generator's clause, not a recorded one
+        (root / "umbrellas" / "U-targets.md").write_text(umbrella, encoding="utf-8")
+        self.assertEqual(gg.gu.read_state(root / "umbrellas" / "U-targets.md")["Fp.1.1"], (" ", []))
 
     def test_changed(self) -> None:
         root = self.tree("changed", {"Fp": FINGERPRINTED, "Alpha": SUPPLIERS["Alpha"]}, goals={})
