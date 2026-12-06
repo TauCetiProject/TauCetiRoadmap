@@ -135,7 +135,8 @@ specialization* is `sp_Σ : Λ_N → ℤ[1/Δ_Σ]`, `eᵢ ↦ eᵢ(λ₁, …, �
 `P_Σ = ∏ᵢ (x − λᵢ)`, which is split separable over `ℤ[1/Δ_Σ]` in the sense of
 EquivariantGlNLinkHomology, Conventions 5. The specialization is not homogeneous and its targets
 are ungraded. Ehrig–Tubbenhauer–Wedrich use distinct complex numbers and note that `ℚ` suffices
-for rational roots (proof of their Lemma 2.28); every computation below needs only that the
+for rational roots (the remark following the statement of their Lemma 2.28); every computation
+below needs only that the
 differences of roots are units, and `ℤ[1/Δ_Σ] → ℚ` is injective. Layers 4 and 5 use this
 specialization and the order of `Σ`.
 
@@ -485,8 +486,9 @@ Prove Ehrig–Tubbenhauer–Wedrich, Lemmas 3.18 and 3.19: on simple resolutions
 equivalence of §3.1 acts by a unit multiple of an explicit invertible colored foam (their Figure 7
 foams for the first and second moves, the foams `F₃^±`, `G₃^±` for third moves, with the
 treatment of type (R3−) at the end of their §3.3). Fix the scalars as in those lemmas: the factor
-`r(A)` for first moves increasing the writhe, and the sign `(−1)^(min(a,b)(a−b))` for second moves
-with parallel orientations. Prove their Lemma 3.22: the rescaled equivalences are defined over
+`r(A)` for first moves increasing the writhe, and the sign `(−1)^(min(a,b)(a−b))`, depending on
+which strand is pushed over, for second moves with parallel and with opposite orientations. Prove
+their Lemma 3.22: the rescaled equivalences are defined over
 `Λ_N`, being `±` the integral equivalences of EquivariantGlNLinkHomology §3.1, since the composite
 `z₁z₂` of the comparison scalars is `1` on a non-contractible complex. This completes the
 normalization of §3.1.
@@ -583,7 +585,7 @@ are equal (their Remark 4.21, which uses the integrality of Lemma 3.22, §4.4 he
 - For MM6 to MM15 the computation on simple resolutions must give equal nonzero maps; a computation
   in which one side vanishes on the simple resolution would only show `b·0 = a·0`. Ordinary
   Khovanov homology fails exactly here: the two sides of some movie moves differ by `−1` there
-  (Jacobsson, §4), which no rank-one argument can rule out.
+  (Jacobsson, Lemma 5.2 and Table 1), which no rank-one argument can rule out.
 
 ## Layer 6: geometric functoriality in `ℝ³`
 
@@ -1141,15 +1143,15 @@ diffeomorphism groups, isotopy extension, braid closures and the Wirtinger prese
 ## References
 
 - [Ehrig–Tubbenhauer–Wedrich, *Functoriality of colored link homologies*, Proc. Lond. Math. Soc. 117 (2018), arXiv:1703.06691v2][etw].
-- [Morrison–Walker–Wedrich, *Invariants of 4-manifolds from Khovanov–Rozansky link homology*, Geom. Topol. 26 (2022), arXiv:1907.12194v3][mww].
+- [Morrison–Walker–Wedrich, *Invariants of 4-manifolds from Khovanov–Rozansky link homology*, Geom. Topol. 26 (2022), arXiv:1907.12194v3][mww]; cited in the numbering of arXiv v3, which differs from v5 and the journal version (for example v3 Remark 2.4 and Corollary 3.16 are v5 Remark 2.2 and Corollary 3.14).
 - [Blanchet, *An oriented model for Khovanov homology*, J. Knot Theory Ramifications 19 (2010), arXiv:1405.7246v1][bla]; cited in the arXiv numbering.
-- [Beliakova–Hogancamp–Putyra–Wehrli, *On the functoriality of sl(2) tangle homology*, arXiv:1903.12194v2][bhpw].
+- [Beliakova–Hogancamp–Putyra–Wehrli, *On the functoriality of sl(2) tangle homology*, Algebr. Geom. Topol. 23 (2023), arXiv:1903.12194v2][bhpw]; cited in the arXiv v2 numbering.
 - [Bar-Natan, *Khovanov's homology for tangles and cobordisms*, Geom. Topol. 9 (2005), arXiv:math/0410495v2][bn].
-- [Bar-Natan, *Fast Khovanov homology computations*, J. Knot Theory Ramifications 16 (2007), arXiv:math/0606318][bn-fast].
-- [Clark–Morrison–Walker, *Fixing the functoriality of Khovanov homology*, Geom. Topol. 13 (2009), arXiv:math/0701339][cmw].
-- [Caprau, *sl(2) tangle homology with a parameter and singular cobordisms*, Algebr. Geom. Topol. 8 (2008), arXiv:0707.3051][cap].
-- [Vogel, *Functoriality of Khovanov homology*, J. Knot Theory Ramifications 29 (2020), arXiv:1505.04545][vog].
-- [Jacobsson, *An invariant of link cobordisms from Khovanov homology*, Algebr. Geom. Topol. 4 (2004), arXiv:math/0206303][jac].
+- [Bar-Natan, *Fast Khovanov homology computations*, J. Knot Theory Ramifications 16 (2007), arXiv:math/0606318v1][bn-fast].
+- [Clark–Morrison–Walker, *Fixing the functoriality of Khovanov homology*, Geom. Topol. 13 (2009), arXiv:math/0701339v2][cmw].
+- [Caprau, *sl(2) tangle homology with a parameter and singular cobordisms*, Algebr. Geom. Topol. 8 (2008), arXiv:0707.3051v2][cap].
+- [Vogel, *Functoriality of Khovanov homology*, J. Knot Theory Ramifications 29 (2020), arXiv:1505.04545v3][vog].
+- [Jacobsson, *An invariant of link cobordisms from Khovanov homology*, Algebr. Geom. Topol. 4 (2004), arXiv:math/0206303v2][jac].
 - [Robert–Wagner, *A closed formula for the evaluation of foams*, Quantum Topol. 11 (2020), arXiv:1702.04140v3][rw].
 - Bondal–Kapranov, *Enhanced triangulated categories*, Math. USSR Sb. 70 (1991), 93–107.
 - [Keller, *Deriving DG categories*, Ann. Sci. ÉNS 27 (1994), 63–102][kel].
@@ -1159,10 +1161,10 @@ diffeomorphism groups, isotopy extension, braid closures and the Wirtinger prese
 [bla]: https://arxiv.org/abs/1405.7246v1
 [bhpw]: https://arxiv.org/abs/1903.12194v2
 [bn]: https://arxiv.org/abs/math/0410495v2
-[bn-fast]: https://arxiv.org/abs/math/0606318
-[cmw]: https://arxiv.org/abs/math/0701339
-[cap]: https://arxiv.org/abs/0707.3051
-[vog]: https://arxiv.org/abs/1505.04545
-[jac]: https://arxiv.org/abs/math/0206303
+[bn-fast]: https://arxiv.org/abs/math/0606318v1
+[cmw]: https://arxiv.org/abs/math/0701339v2
+[cap]: https://arxiv.org/abs/0707.3051v2
+[vog]: https://arxiv.org/abs/1505.04545v3
+[jac]: https://arxiv.org/abs/math/0206303v2
 [rw]: https://arxiv.org/abs/1702.04140v3
 [kel]: http://www.numdam.org/item/ASENS_1994_4_27_1_63_0/
