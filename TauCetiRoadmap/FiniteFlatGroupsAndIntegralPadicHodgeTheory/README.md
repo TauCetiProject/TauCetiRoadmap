@@ -682,7 +682,7 @@ paragraph after Proposition 4.6.2 and facts (1)–(2), supplies the definition a
 owned by AbelianSchemesAndArithmeticModuli §A4.5a.
 
 *Needs:* AbelianSchemesAndArithmeticModuli §A4.5a (`TruncatedBT` and its basic API);
-TauCetiRoadmap.ModularCurves Layers 0B and 0C (finite locally free groups, quotients and ranks).
+TauCetiRoadmap.ModularCurves Layers 0B, 0C and 0.10 (finite locally free groups, quotients and ranks).
 
 **Checks.**
 
@@ -2631,9 +2631,9 @@ Prove `dyadic_amalgam_connectedEtale`: over `ℤ₂`, `G⁰ = M_{ℤ₂}` and
 its local generic connected subgroup is the restriction of the global subgroup
 `M_ℚ`. No μ-type hypothesis on `M` is required.
 Sources: Mazur 1977, II §17, amalgam definition and Lemma 17.3, pp.130–131;
-ModularCurves Layer 0C supplies the finite-flat quotient used in this construction.
+ModularCurves Layers 0C and 0.10 supply the finite-flat quotient used in this construction.
 
-*Needs:* §§R07.G1, R07.G7; §§R07.1.9, R07.1.20; ModularCurves Layers 0B–0C.
+*Needs:* §§R07.G1, R07.G7; §§R07.1.9, R07.1.20; ModularCurves Layers 0B–0C and 0.10.
 
 **Checks.**
 
@@ -8709,7 +8709,7 @@ Galois and cohomological Frobenius conventions and their bridge to scheme pullba
   supplier contracts*.
 - TauCetiRoadmap.ModularCurves: Layer 0B (the finite locally free carrier over any base, kernels,
   constant and diagonalizable groups, Cartier duality with evaluation, biduality, rank and base
-  change, and the theorem that a group of rank `N` is killed by `N`), Layer 0C (fppf quotients by
+  change, and the theorem that a group of rank `N` is killed by `N`), Layers 0C and 0.10 (fppf quotients by
   finite locally free subgroups), Layer 0D (the field-valued finite étale/Galois-set dictionary
   and transport of group objects), Layer 0E (effective descent for finite locally free schemes,
   groups and morphisms), Layers 2A–2B (multiplication maps of elliptic curves and their degree,

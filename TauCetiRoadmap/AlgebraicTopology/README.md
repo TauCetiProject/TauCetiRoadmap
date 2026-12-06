@@ -1845,8 +1845,10 @@ their naturality and cofinal comparisons, and `TauCeti.ModuleTower.homotopyLimit
 (supplier contracts); Mathlib `CochainComplex.mappingCone`, `Homotopy` and
 `HomologicalComplex.extend`. The topological adapters also need Layers 2–3 relative
 singular chains and §§4.1–4.3 cellular chains, differentials and their comparison with singular chains; the homotopy-square maps need nothing
-topological. The direct local-system version is constructed in §6.1 from its raw
-cochains before its cohomology comparison.
+topological.
+
+The direct local-system version is constructed in §6.1 from its raw cochains before its
+cohomology comparison.
 
 **Homotopy-square maps.** Let R be an associative unital ring and let K and L be towers
 of ℤ-graded cochain complexes of R-modules, with transitions φᴷₙ : Kₙ₊₁ → Kₙ and

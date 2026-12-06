@@ -1210,7 +1210,7 @@ The construction has the following API.
 - The torus is injective with the specified character and coroot lattices, root conjugation equations and big-cell chart.
 - The comparison and inverse preserve every numbered root subgroup and torus parameter, commute with represented points and have the specified differential.
 
-*Needs:* §8.1 numbered generators; ReductiveGroups §9B pinned groups, root generation and isomorphism theorem; native TypeDSpinCarrier and D4Tripled contracts; native faithful even Fock action and complex double cover; native `CliffordAlgebra.pathConnectedSpace_spinGroup_of_two_le_finrank` for the whole complex-point group. Item 3 also uses Items 1–2.
+*Needs:* §8.1 numbered generators; ReductiveGroups §§9B, 9B.1 and 9B.9 pinned groups, root generation and isomorphism theorem; native TypeDSpinCarrier and D4Tripled contracts; native faithful even Fock action and complex double cover; native `CliffordAlgebra.pathConnectedSpace_spinGroup_of_two_le_finrank` for the whole complex-point group. Item 3 also uses Items 1–2.
 
 
 ### 8.3 Three blocks and oriented pullbacks
