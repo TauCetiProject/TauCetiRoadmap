@@ -9,31 +9,30 @@ integral lattices with their genera, masses and theta series, each in the genera
 states. Prove each item in the generality its README states, never by a shortcut that holds only for
 the examples the database stores or for a labelled instance.
 
-Owner: TauCetiProject/roadmap-reviewers. Roots: EllipticCurves (Layer 4, Layer 6, Layer 7);
-ModularForms (Layer 0, Layer 1, Layer 4, Layer 5, Layer 8, Layer 9, Layer 10, Layer 11);
-FuchsianOrbifolds (2.1, 2.3, 2.4, 2.5, 2.6, 4.2, 4.5, 5.1, 5.2, 5.3, 5.5, 5.6, 6.1); BelyiMaps (0.4,
-0.6, 0.7, 1.4, 1.5, 1.6, 3.4, 8.5, 8.6, 14.1, 14.2, 14.3, 14.4, 14.5, 14.6); ModularCurves (0.1,
-0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.1, 1.2, 1.3, 1.4, 1.5, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.4,
-3.5, 3.6, 4.1, 4.2, 4.3, 5.1, 5.2, 6.1, 6.2, 6.3, 6.5, 8.4, 8.5, 8.8, 9.1, 9.2, 9.4, Layer 10);
-JacobianChallenge (B.1, B.4, C.1, C.2, D.1, D.3, D.4, D.6, D.7, E.1, E.2, E.3, E.4, E.5, E.6, E.7,
-F.1); ComplexManifolds (4.1); ComplexTori (1.1, 1.3); ComplexCurveModuli (0.4);
-ComplexKahlerGeometry (1.1, 1.3, 2.4, 5.5, 5.7, 5.9, 5.10, 6.1, 6.3); AlgebraicCurves (10.5, 12C);
-EtaleCohomologyFoundations (F.4.0); StableReduction (Layer 0, Layer 1, Layer 2, Layer 3, Layer 4,
-Layer 5, Layer 6, Layer 7, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7); SchemeAndStackFoundations (0.3, 0.4,
-0.5, 0.6, 0.7, 0.9, 0.11, 0.12, 0.13, 0.17, 0.18, 0.23, 1.1, 2.1, 2.2, 2.3, 2.6, 2.7, 2.9, 2.10,
-2.11, 2.12, 2.18, 2.19, 2.20, 2.21, 3.1, 3.2, 3.3, 3.4, 3.6, 3.7, 4.1, 4.7, 4.8, 4.9, 4.11, 4.12,
-4.13, 4.14, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10); ClassFieldTheory (Layer 5, Layer 10,
-Layer 11, Layer 12, Layer 13); ClassicalArithmeticCompletion (1.11, 1.12, 1.16, 1.19, 1.23, 1.33,
-1.36, 1.38, 1.39, 1.46, 1.47, 1.50, 1.53, 1.55, 1.60, 3.5, 3.25, 3.26, 3.42, 3.48, 5.4, 7.4, 7.6,
-7.7, 7.8, 7.12, 7.20, 7.21, 7.23, 7.24, 7.32, 7.40, 7.42, 7.48, 7.49, 7.54, 7.55, 7.56, 7.68, 7.72,
-7.77); NewtonPolygons (6.2); GlobalNumberFields (Layer 11), archived in
-Completed/GlobalNumberFields; ImaginaryQuadraticClassNumber (1.1, 1.2, 1.3, 1.4, 2.1, 2.2, 3.1, 3.2,
-3.3, 3.4, 3.5, 3.6); AlgebraicTopology (8.7); DifferentialGeometry (6.1); RootSystems (Layer 5);
-DiophantineApproximationAndTranscendence (3.1, 3.6, 3.7, 4.1, 4.3, 4.4, 4.5); ThetaSeries (1.1, 1.6,
-2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4, Layer 5, 6.1,
-6.2, 6.3, 6.4, 6.5, 6.6, Layer 7, 8.1, 8.2, 8.3, 8.4, 8.5); IntegralLattices (Layer 0, Layer 2, 3D,
-3F, N1, 4G, 6C, 6D, 6E, 6G, Layer 7, Layer 9); MassFormula (3.2, 3.4, 3.6, 3.7, 4.1, 4.2, 4.3, 4.5,
-4.6); Rank24LatticeConstructions (Layer 1, Layer 2, Layer 3, Layer 6).
+Roots: EllipticCurves (Layer 4, Layer 6, Layer 7); ModularForms (Layer 0, Layer 1, Layer 4, Layer 5,
+Layer 8, Layer 9, Layer 10, Layer 11); FuchsianOrbifolds (2.1, 2.3, 2.4, 2.5, 2.6, 4.2, 4.5, 5.1,
+5.2, 5.3, 5.5, 5.6, 6.1); BelyiMaps (0.4, 0.6, 0.7, 1.4, 1.5, 1.6, 3.4, 8.5, 8.6, 14.1, 14.2, 14.3,
+14.4, 14.5, 14.6); ModularCurves (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.1, 1.2, 1.3, 1.4, 1.5,
+2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.4, 3.5, 3.6, 4.1, 4.2, 4.3, 5.1, 5.2, 6.1, 6.2, 6.3, 6.5, 8.4,
+8.5, 8.8, 9.1, 9.2, 9.4, Layer 10); JacobianChallenge (B.1, B.4, C.1, C.2, D.1, D.3, D.4, D.6, D.7,
+E.1, E.2, E.3, E.4, E.5, E.6, E.7, F.1); ComplexManifolds (4.1); ComplexTori (1.1, 1.3);
+ComplexCurveModuli (0.4); ComplexKahlerGeometry (1.1, 1.3, 2.4, 5.5, 5.7, 5.9, 5.10, 6.1, 6.3);
+AlgebraicCurves (10.5, 12C); EtaleCohomologyFoundations (F.4.0); StableReduction (Layer 0, Layer 1,
+Layer 2, Layer 3, Layer 4, Layer 5, Layer 6, Layer 7, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7);
+SchemeAndStackFoundations (0.3, 0.4, 0.5, 0.6, 0.7, 0.9, 0.11, 0.12, 0.13, 0.17, 0.18, 0.23, 1.1,
+2.1, 2.2, 2.3, 2.6, 2.7, 2.9, 2.10, 2.11, 2.12, 2.18, 2.19, 2.20, 2.21, 3.1, 3.2, 3.3, 3.4, 3.6,
+3.7, 4.1, 4.7, 4.8, 4.9, 4.11, 4.12, 4.13, 4.14, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10);
+ClassFieldTheory (Layer 5, Layer 10, Layer 11, Layer 12, Layer 13); ClassicalArithmeticCompletion
+(1.11, 1.12, 1.16, 1.19, 1.23, 1.33, 1.36, 1.38, 1.39, 1.46, 1.47, 1.50, 1.53, 1.55, 1.60, 3.5,
+3.25, 3.26, 3.42, 3.48, 5.4, 7.4, 7.6, 7.7, 7.8, 7.12, 7.20, 7.21, 7.23, 7.24, 7.32, 7.40, 7.42,
+7.48, 7.49, 7.54, 7.55, 7.56, 7.68, 7.72, 7.77); NewtonPolygons (6.2); GlobalNumberFields (Layer
+11), archived in Completed/GlobalNumberFields; ImaginaryQuadraticClassNumber (1.1, 1.2, 1.3, 1.4,
+2.1, 2.2, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6); AlgebraicTopology (8.7); DifferentialGeometry (6.1);
+RootSystems (Layer 5); DiophantineApproximationAndTranscendence (3.1, 3.6, 3.7, 4.1, 4.3, 4.4, 4.5);
+ThetaSeries (1.1, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2,
+4.3, 4.4, Layer 5, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, Layer 7, 8.1, 8.2, 8.3, 8.4, 8.5); IntegralLattices
+(Layer 0, Layer 2, 3D, 3F, N1, 4G, 6C, 6D, 6E, 6G, Layer 7, Layer 9); MassFormula (3.2, 3.4, 3.6,
+3.7, 4.1, 4.2, 4.3, 4.5, 4.6); Rank24LatticeConstructions (Layer 1, Layer 2, Layer 3, Layer 6).
 
 This list is not yet a work list: it carries no target-list marker, so a worker refuses it. It
 publishes what the goal contains and in what order its items depend on each other.

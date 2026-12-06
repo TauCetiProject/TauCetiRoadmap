@@ -1,5 +1,4 @@
 description = "The definitions and theorems that the objects displayed and searched in the LMFDB, the L-functions and modular forms database, rest on: elliptic curves and their arithmetic invariants, modular forms and their Hecke theory, modular curves, Fuchsian groups and Belyi maps, curves, Jacobians and their stable reduction, number fields, quadratic orders and class field theory, and integral lattices with their genera, masses and theta series, each in the generality its roadmap states. Prove each item in the generality its README states, never by a shortcut that holds only for the examples the database stores or for a labelled instance."
-owner = "TauCetiProject/roadmap-reviewers"
 
 [[root]]
 roadmap = "EllipticCurves"
