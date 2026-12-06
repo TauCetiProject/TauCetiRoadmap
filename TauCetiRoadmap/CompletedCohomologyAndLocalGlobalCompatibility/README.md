@@ -1353,7 +1353,7 @@ The construction has the following API:
 - `T_ψ(U^p)` is the compatible-sections ring of the faithful degree-zero images of the quaternionic tower. Here the finite complexes are concentrated in degree zero, so the degree-zero image diagram agrees with the derived one; the argument does not apply unchanged to a tower with cohomology in several degrees.
 - `T_ψ(U^p)_m` is not a finite O-algebra in general (its components have dimension at least `1 +` 2[F : `ℚ`], Pan Theorem 3.6.1), while each `T_ψ(U^pU_p, O)_m` is.
 
-PAN, Theorem 3.5.5 and Corollary 3.5.10: `T_ψ(U^p)_m` acts on the block multiplicity module m and is finite over the local pseudo-deformation ring. DLB, Théorème 5.4 and §13: A acts on `C^0(X)_m`, and Π(𝔭) is attached to `r(𝔭)|G_{ℚ_p}` for 𝔭 `∈` MaxSpec A[1/p]. TUNG-2, §§4.2–4.6: at non-Eisenstein `m_α`, the augmented factor `T^{Tung}_ψ(U^p)_{m_α}` receives the compatible global representation deformation ring and is patched. GL2ModularityLifting §§10.1–10.6 (nice prime): Pan’s nice primes are primes of `T_m` (input CC2).
+PAN, Theorem 3.5.5 and Corollary 3.5.10: `T_ψ(U^p)_m` acts on the block multiplicity module m and is finite over the local pseudo-deformation ring. DLB, Théorème 5.4 and §13: A acts on `C^0(X)_m`, and Π(𝔭) is attached to the source’s arithmetic parameter, which in this README is `r(𝔭)(1)|G_{ℚ_p}` by §4.8, for 𝔭 `∈` MaxSpec A[1/p]. TUNG-2, §§4.2–4.6: at non-Eisenstein `m_α`, the augmented factor `T^{Tung}_ψ(U^p)_{m_α}` receives the compatible global representation deformation ring and is patched. GL2ModularityLifting §§10.1–10.6 (nice prime): Pan’s nice primes are primes of `T_m` (input CC2).
 
 A proof proceeds as follows.
 
@@ -1855,12 +1855,15 @@ its globalisation argument; that does not justify dropping ψ in the
 exact fixed-character family here. The source comparison retains every
 Hecke operator of §3.7 and this explicit parameter dictionary.
 
-As a spherical normalization check, suppose r(Frob_ℓ^geom) has eigenvalues
-x,y with x+y=t and xy=ℓs. The standard parameter r(1) has arithmetic
-Frobenius eigenvalues ℓ/x,ℓ/y. PadicLocalLanglandsForGL2Qp §1.7 then
-gives (T_ℓ,S_ℓ)=(t,s), exactly the operators on this tower. Using r^∨
-instead would give (t/s,1/s). This check uses arbitrary
-s, so trivial nebentypus cannot conceal the missing twist.
+As a spherical normalization check, take a classical crystalline point of
+§4.9’s family C with σ_p unramified. If r(𝔭)|G_(ℚ_p) has unramified
+Weil–Deligne eigenvalues x,y labelled by geometric Frobenius, put x+y=t
+and xy=ps. The standard parameter r(𝔭)(1) has arithmetic Frobenius
+Weil–Deligne eigenvalues p/x,p/y. PadicLocalLanglandsForGL2Qp §1.7 then
+gives (T_p,S_p)=(t,s) on the GL₂(ℤ_p)-fixed line of its smooth factor σ_p,
+for the local double cosets diag(p,1) and diag(p,p). Using r(𝔭)^∨ instead
+would give (t/s,1/s). This check is at p on G=GL₂(ℚ_p), and uses arbitrary
+s, so trivial central character cannot conceal the missing twist.
 
 The construction has the following API:
 
@@ -2542,24 +2545,38 @@ VI.6.42 and VI.6.50, through the shared local contracts.
 ### 6.4 Globalising a supercuspidal π on a definite quaternion algebra
 
 
-Let π be an irreducible supercuspidal smooth representation of `GL_2(ℚ_p)` over L (with trivial central character on a fixed uniformiser up to twist), B̄ the definite quaternion algebra over `ℚ` of discriminant ℓ (ℓ `≠ p`, ramified at ℓ and ∞), and Σ, `K^p` as in §1.6. Then there is a quaternionic modular form f of weight 2 for `B̄^*` such that, with π(f) its automorphic representation, `π(f)_p ≅ π ⊗` (ξ∘det) for an unramified character ξ, and `r̄_f`: `G_ℚ → GL_2(F̄_p)` is absolutely irreducible on `G_{ℚ_p}` (Dospinescu–Le Bras Theorem 5.5). The proof uses: (Lemma 5.6) for a minimal `GL_2(ℤ_p)-type σ` of π, `a GL_2(ℤ_p)-stable` lattice `σ_0` and a Serre weight W in the socle of `σ̄_0`, there is a quaternionic form g whose residual `r̄_p` is absolutely irreducible with W in the `GL_2(ℤ_p)-socle` of the standard mod-p local Langlands Π̄(r̄_p(1)), obtained as the Jacquet–Langlands transfer of the weight-two CM form attached to a Hecke character of an imaginary quadratic F in which p and ℓ are inert; and (Hecke) the automorphic induction of a Hecke character χ of F with `χ_∞(z) = z^{-1}`, not factoring through the norm, is a weight-two cusp form whose component at an inert prime is the local automorphic induction and whose standard arithmetic Galois parameter R_g=r_g(1) is the induction of the Galois character of χ. Here r_g is the geometric-Frobenius Hecke representation of §3.7, so R_g differs from r_g by the displayed Tate twist; it is not silently identified with r_g^∨ for nontrivial central character.
+Let π be an irreducible supercuspidal smooth representation of `GL_2(ℚ_p)` over L (with trivial central character on a fixed uniformiser up to twist), B̄ the definite quaternion algebra over `ℚ` of discriminant ℓ (ℓ `≠ p`, ramified at ℓ and ∞), and Σ, `K^p` as in §1.6. Then there is a quaternionic modular form f of weight 2 for `B̄^*` such that, with π(f) its automorphic representation, `π(f)_p ≅ π ⊗` (ξ∘det) for an unramified character ξ, and `r̄_f`: `G_ℚ → GL_2(F̄_p)` is absolutely irreducible on `G_{ℚ_p}` (Dospinescu–Le Bras Theorem 5.5). The proof uses: (Lemma 5.6) for a minimal `GL_2(ℤ_p)-type σ` of π, `a GL_2(ℤ_p)-stable` lattice `σ_0` and a Serre weight W in the socle of `σ̄_0`, there is a quaternionic form g whose residual `r̄_p` is absolutely irreducible with W in the `GL_2(ℤ_p)-socle` of the standard mod-p local Langlands Π̄(r̄_p(1)), obtained as the Jacquet–Langlands transfer of the weight-two CM form attached to a Hecke character of an imaginary quadratic F in which p and ℓ are inert; and (Hecke) the automorphic induction of a Hecke character χ of F with `χ_∞(z) = z^{-1}`, not factoring through the norm, is a weight-two cusp form whose component at an inert prime is the local automorphic induction and whose geometric-Frobenius Hecke representation is r_g=Ind_(G_F)^(G_ℚ)(λ_χ). Here λ_χ is the p-adic avatar with λ_χ(Frob_𝔩^geom)=χ(ϖ_𝔩) away from its ramification and p. Consequently its standard Colmez parameter is R_g=r_g(1)=Ind(λ_χ ε|G_F), not Ind(λ_χ). For nontrivial central character ψ, R_g=r_g^∨⊗ψ, so using the arithmetic-reciprocity avatar λ_χ⁻¹ would instead give r_g^∨.
 
-The CM form is constructed from a Hecke character with prescribed reduction at p and supercuspidal local induction at ℓ; this globalisation uses class field theory and automorphic induction only, not Serre’s conjecture. DLB’s proof of Lemma 5.6 prints `η̄_p` where the condition is on the Galois character attached to χ (the Galois-character convention); this section uses the corrected condition. Require the local–global character-extension theorem of R17.5/prescribed-local-induction with the infinity type, residual inert-p character and regular inert-ℓ character specified here.
+The CM form is constructed from a Hecke character with prescribed reduction at p and supercuspidal local induction at ℓ; this globalisation uses class field theory and automorphic induction only, not Serre’s conjecture. DLB’s proof of Lemma 5.6 prints `η̄_p` where its inducing residual Galois character is intended. In the geometric-Frobenius convention fixed here the condition is on λ̄_χ ε̄, not λ̄_χ. Require GL2AutomorphicRepresentationsAndTransfer R17.5.16 with the actual local multiplicative character ξ_p specified below, the infinity type and a regular inert-ℓ component.
 
 A proof proceeds as follows.
 
 1. Reduce to `W = Sym^r F_p^2` (0 `≤ r ≤ p −` 1); by the explicit standard mod-p Colmez correspondence of §0.2 it suffices that `r̄_p(1) ≅ Ind_{ℚ_{p^2}}^{ℚ_p} ω_2^{r+1}` up to unramified twist (supplied by §0.2).
-2. Choose F imaginary quadratic with p and ℓ inert and a Hecke character χ with `χ_∞(z) = z^{-1}`, Galois character giving R_g=r_g(1) and reducing to `ω_2^{r+1}` at p up to unramified twist, and `χ_ℓ` with supercuspidal local induction; its automorphic induction is a weight-two cusp form (GL2AutomorphicRepresentationsAndTransfer R17.5 (prescribed local induction), applied over `ℚ` with the prescribed place p, `L_p = ℚ_{p^2}`, and with `v = ℓ` where `L/ℚ` is not split and `ξ_ℓ` does not factor through the norm, so the component at ℓ is supercuspidal), discrete series at ℓ, which transfers to `B̄^*` by global Jacquet–Langlands (R17.3/global-jl) (DLB Lemme 5.6).
+2. Choose F imaginary quadratic with p and ℓ inert. Use geometric local reciprocity Art_Fp^geom, sending a uniformizer to geometric Frobenius, and fix the p-adic embedding ι:F_p=ℚ_(p²)→E corresponding to the infinity type χ_∞(z)=z⁻¹. For u∈O_(F_p)^× the p-adic avatar satisfies
+
+   ```text
+   λ_χ(Art_Fp^geom(u))=χ_p(u)ι(u)⁻¹,
+   ε(Art_Fp^geom(u))=Norm_(F_p/ℚ_p)(u).
+   ```
+
+   Fix ω₂ so that ω₂(Art_Fp^geom(u))=ῑ(u); hence ε̄=ω₂^(p+1) on inertia. Prescribe
+
+   ```text
+   (λ̄_χ ε̄)|I_p=ω₂^(r+1), equivalently λ̄_χ|I_p=ω₂^(r−p),
+   ξ_p(u)=[ῑ(u)]^(r+1−p) θ(u),     ξ_p(p)=p,
+   ```
+
+   where [·] is the Teichmüller lift and θ is a finite p-power-order character of F_p^× with θ(p)=1. Take θ=1 when the displayed tame character is not norm-invariant. At r=p−1 it is trivial; choose θ not invariant under the nontrivial automorphism of F_p/ℚ_p (using a sufficiently deep principal-unit quotient) so ξ_p still does not factor through the norm. Such a θ reduces to 1 and leaves the prescribed residual character unchanged. This ξ_p satisfies ξ_p|·|_(F_p)^(1/2) finite-order, since |p|_(F_p)=p⁻². Apply R17.5.16 with k=2,w=1, using the CM embedding that writes its infinity type as z⁻¹, prescribed completion F_p=ℚ_(p²), this full local ξ_p=χ_p, and auxiliary v=ℓ with a non-norm-invariant local component. Its character-extension theorem produces χ. Then R̄_g|G_(ℚ_p)=Ind(λ̄_χ ε̄)=Ind ω₂^(r+1) up to an unramified twist. Automorphic induction is weight two, supercuspidal at ℓ, and transfers to B̄^* by global Jacquet–Langlands (R17.3/global-jl; DLB Lemme 5.6).
 3. From g, use §4.9 (or its weak form Proposition 13.5), exactness of `Hom_{GL_2(ℤ_p)}(−, C^0(X(K^p), O/ϖ^n)_m)` (§1.7(b)) and the multiplicity-one occurrence of PadicLocalLanglandsForGL2Qp §4.4’s supercuspidal type, through §0.3’s cohomological type scalar-extension comparison, to produce f with `π(f)_p ≅ π ⊗` ξ∘det (DLB Théorème 5.5 and its proof, after Emerton and the proof of Théorème 5.1 in Breuil’s Bourbaki exposé 1031).
 4. GL2AutomorphicRepresentationsAndTransfer R17.3 (supercuspidal globalization) concerns a different CDN setting and is not used. The `ℚ` weight-two CM route instead uses /prescribed-local-induction with the specified character-extension hypotheses.
 
 **Checks.**
 
-- For π the supercuspidal of conductor `p^2` attached to a regular character of `ℚ_{p^2}^×`, a tame inert-p character with the chosen residual Serre weight provides the local datum for Lemma 5.6; a global χ still requires the prescribed character-extension hypotheses. The auxiliary CM form need not already have π as its p-component.
+- The local calculation is λ̄_χ ε̄(Art_Fp^geom(u))=ξ̄_p(u)ῑ(u)^p=ῑ(u)^(r+1). Its induction has determinant ε̄^(r+1) on inertia, so ψ̄=det(r̄_g)ε̄=ε̄^r there. Under geometric reciprocity this acts on scalar u as u^r, exactly the central character of Sym^r. At r=p−1 the non-norm-invariant θ keeps the characteristic-zero induction supercuspidal while its reduction preserves this calculation. The auxiliary CM form need not already have the prescribed π as its p-component.
 - For `a∈ℚ_pˣ` transcendental over ℚ, let χ_a be unramified with `χ_a(p)=a`. After a finite coefficient extension, the normalized principal series induced from `χ_a⊗χ_a⁻¹` is irreducible with trivial central character and unordered Satake ratio `{a²,a⁻²}`. This ratio is unchanged by an unramified determinant twist. A classical weight-two quaternionic form has algebraic Hecke eigenvalues, hence algebraic Satake ratio, so it cannot realize this principal series even up to the allowed twist.
 - An unramified determinant twist preserves supercuspidality. The auxiliary CM form supplies the residual Serre weight; its p-component need not already equal the prescribed supercuspidal π.
 
-*Needs:* §4.9; §1.7; §2.7; GL2AutomorphicRepresentationsAndTransfer R17.5 (prescribed local induction); GL2AutomorphicRepresentationsAndTransfer R17.3 (global jl); §0.2 (montreal on irreducibles); §0.3 (henniart types).
+*Needs:* §4.9; §1.7; §2.7; GL2AutomorphicRepresentationsAndTransfer R17.5.16 (full local character prescription with k=2,w=1); GL2AutomorphicRepresentationsAndTransfer R17.3 (global jl); §0.2 (montreal on irreducibles); §0.3 (henniart types).
 
 DLB, Théorème 5.5 and its proof with Lemme 5.6, pp. 26–27: A weight-two quaternionic form with p-component π up to unramified twist and residual representation absolutely irreducible at p, built from a CM form with a prescribed Serre weight and Emerton’s local–global compatibility for B̄.
 
