@@ -1,4 +1,4 @@
-# Roadmap: log Calabi–Yau pairs, their boundaries, and anticanonical pairs of surfaces
+# Roadmap: Log Calabi–Yau pairs
 
 **Summary.** A log Calabi–Yau pair is a smooth projective variety `X` over a field with a reduced
 normal crossing divisor `D` such that `K_X + D` is trivial; the interior `U = X ∖ D` then carries
