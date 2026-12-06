@@ -9,18 +9,186 @@ FILE`.
 
 Marked `[~]` with a `held:` clause in the items files until the README says what the item needs.
 
+- `AbelianSchemesAndArithmeticModuli.A2.2` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:644): unresolved reference ModularCurves §2D. Goals: GRH.
+- `AbelianSchemesAndArithmeticModuli.A3.3` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1032): unresolved reference ModularCurves §0E. Goals: GRH.
+- `AbelianSchemesAndArithmeticModuli.A3.5` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1074): unresolved reference ModularCurves §0B, unresolved reference ModularCurves §2D, unresolved reference ModularCurves §2E. Goals: GRH.
+- `AbelianSchemesAndArithmeticModuli.A4.5` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1564): unresolved reference ModularCurves §0B, unresolved reference ModularCurves §7E. Goals: GRH.
+- `AdelicAlgebraicGroups.0.1` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:168): unresolved reference AdelicAlgebraicGroups §AA.0.1, unresolved reference AdelicAlgebraicGroups §RG2.0. Goals: GRH.
+- `AdelicAlgebraicGroups.0.2` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:241): unresolved reference AdelicAlgebraicGroups §AA.0.1. Goals: GRH.
+- `AdelicAlgebraicGroups.0.3` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:254): unresolved reference AdelicAlgebraicGroups §AA.0.3. Goals: GRH.
+- `AdelicAlgebraicGroups.0.4` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:369): unresolved reference AdelicAlgebraicGroups §AA.0.1, unresolved reference AdelicAlgebraicGroups §AA.0.4. Goals: GRH.
+- `AdelicAlgebraicGroups.1.1` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:527): unresolved reference AdelicAlgebraicGroups §AA.1.1. Goals: GRH.
+- `AdelicAlgebraicGroups.1.2` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:679): unresolved reference AdelicAlgebraicGroups §AA.1.1, unresolved reference AdelicAlgebraicGroups §AA.1.2, unresolved reference AdelicAlgebraicGroups §AA.0.3, unresolved reference AdelicAlgebraicGroups §AA.1.4. Goals: GRH.
+- `AdelicAlgebraicGroups.1.3` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:782): unresolved reference AdelicAlgebraicGroups §AA.1.1, unresolved reference AdelicAlgebraicGroups §AA.1.3, unresolved reference AdelicAlgebraicGroups §AA.1.2. Goals: GRH.
+- `AdelicAlgebraicGroups.1.4` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:845): unresolved reference AdelicAlgebraicGroups §AA.1.4, unresolved reference AdelicAlgebraicGroups §AA.1.1, unresolved reference AdelicAlgebraicGroups §AA.1.2. Goals: GRH.
+- `AdelicAlgebraicGroups.1.5` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:968): unresolved reference AdelicAlgebraicGroups §AA.1.5, unresolved reference AdelicAlgebraicGroups §AA.0.3, unresolved reference AdelicAlgebraicGroups §AA.1.2, unresolved reference AdelicAlgebraicGroups §AA.0.1, unresolved reference AdelicAlgebraicGroups §AA.5.2. Goals: GRH.
+- `AdelicAlgebraicGroups.2.1` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1088): unresolved reference AdelicAlgebraicGroups §AA.2.1, unresolved reference AdelicAlgebraicGroups §AA.1.3, unresolved reference AdelicAlgebraicGroups §AA.1.4. Goals: GRH.
+- `AdelicAlgebraicGroups.2.2` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1297): unresolved reference AdelicAlgebraicGroups §AA.2.1, unresolved reference AdelicAlgebraicGroups §AA.2.2, unresolved reference AdelicAlgebraicGroups §AA.1.5, unresolved reference AdelicAlgebraicGroups §AA.1.3, unresolved reference AdelicAlgebraicGroups §AA.0.3. Goals: GRH.
+- `AdelicAlgebraicGroups.2.3` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1409): unresolved reference AdelicAlgebraicGroups §AA.2.2, unresolved reference AdelicAlgebraicGroups §AA.2.3, unresolved reference AdelicAlgebraicGroups §AA.1.3, unresolved reference AdelicAlgebraicGroups §AA.1.2, unresolved reference AdelicAlgebraicGroups §AA.2.1, unresolved reference AdelicAlgebraicGroups §AA.1.5. Goals: GRH.
+- `AdelicAlgebraicGroups.2.4` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1534): unresolved reference AdelicAlgebraicGroups §AA.2.4, unresolved reference AdelicAlgebraicGroups §AA.1.1, unresolved reference AdelicAlgebraicGroups §AA.2.1, unresolved reference AdelicAlgebraicGroups §AA.0.3, unresolved reference AdelicAlgebraicGroups §AA.0.4, unresolved reference AdelicAlgebraicGroups §AA.2.3. Goals: GRH.
+- `AdelicAlgebraicGroups.2.5` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1782): unresolved reference AdelicAlgebraicGroups §AA.0.1, unresolved reference AdelicAlgebraicGroups §AA.1.4, unresolved reference AdelicAlgebraicGroups §AA.0.4, unresolved reference AdelicAlgebraicGroups §AA.2.4, unresolved reference AdelicAlgebraicGroups §AA.2.5. Goals: GRH.
+- `AdelicAlgebraicGroups.3.1` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1925): unresolved reference AdelicAlgebraicGroups §AA.2.1, unresolved reference AdelicAlgebraicGroups §AA.3.1, unresolved reference AdelicAlgebraicGroups §AA.1.1, unresolved reference AdelicAlgebraicGroups §AA.1.2, unresolved reference AdelicAlgebraicGroups §AA.2.2, unresolved reference AdelicAlgebraicGroups §AA.0.3, unresolved reference AdelicAlgebraicGroups §AA.1.5, unresolved reference AdelicAlgebraicGroups §AA.1.4. Goals: GRH.
+- `AdelicAlgebraicGroups.3.4` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2636): unresolved reference AdelicAlgebraicGroups §AA.3.1, unresolved reference AdelicAlgebraicGroups §AA.3.2, unresolved reference AdelicAlgebraicGroups §AA.1.4, unresolved reference AdelicAlgebraicGroups §AA.3.3, unresolved reference AdelicAlgebraicGroups §AA.1.5, unresolved reference AdelicAlgebraicGroups §AA.1.2, unresolved reference AdelicAlgebraicGroups §AA.1.3, unresolved reference AdelicAlgebraicGroups §AA.1.1, unresolved reference AdelicAlgebraicGroups §AA.2.2, unresolved reference AdelicAlgebraicGroups §AA.2.3, unresolved reference AdelicAlgebraicGroups §AA.2.1, unresolved reference AdelicAlgebraicGroups §AA.2.4. Goals: GRH.
+- `AdelicAlgebraicGroups.3.5` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3063): unresolved reference AdelicAlgebraicGroups §AA.3.5, unresolved reference AdelicAlgebraicGroups §AA.1.1, unresolved reference AdelicAlgebraicGroups §AA.1.5, unresolved reference AdelicAlgebraicGroups §AA.1.2, unresolved reference AdelicAlgebraicGroups §AA.1.3, unresolved reference AdelicAlgebraicGroups §AA.1.4, unresolved reference AdelicAlgebraicGroups §AA.3.1. Goals: GRH.
+- `AdelicAlgebraicGroups.3.6` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3178): unresolved reference AdelicAlgebraicGroups §AA.3.1, unresolved reference AdelicAlgebraicGroups §AA.3.2, unresolved reference AdelicAlgebraicGroups §AA.3.3. Goals: GRH.
+- `AdelicAlgebraicGroups.4.2` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3786): unresolved reference AdelicAlgebraicGroups §AA.4.2, unresolved reference AdelicAlgebraicGroups §AA.1.2, unresolved reference AdelicAlgebraicGroups §AA.0.3, unresolved reference AdelicAlgebraicGroups §AA.1.3, unresolved reference AdelicAlgebraicGroups §AA.1.4, unresolved reference AdelicAlgebraicGroups §AA.1.1, unresolved reference AdelicAlgebraicGroups §AA.2.2, unresolved reference AdelicAlgebraicGroups §AA.1.5, unresolved reference AdelicAlgebraicGroups §AA.4.1. Goals: GRH.
+- `AdelicAlgebraicGroups.4.3` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4133): unresolved reference AdelicAlgebraicGroups §AA.1.3, unresolved reference AdelicAlgebraicGroups §AA.4.3, unresolved reference AdelicAlgebraicGroups §AA.1.5. Goals: GRH.
+- `AdelicAlgebraicGroups.4.4` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4303): unresolved reference AdelicAlgebraicGroups §AA.0.3, unresolved reference AdelicAlgebraicGroups §AA.1.2, unresolved reference AdelicAlgebraicGroups §AA.4.4, unresolved reference AdelicAlgebraicGroups §AA.1.5, unresolved reference AdelicAlgebraicGroups §AA.2.1, unresolved reference AdelicAlgebraicGroups §AA.1.3, unresolved reference AdelicAlgebraicGroups §AA.2.2, unresolved reference AdelicAlgebraicGroups §AA.4.3. Goals: GRH.
+- `AdelicAlgebraicGroups.5.1` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4843): unresolved reference AdelicAlgebraicGroups §AA.1.4, unresolved reference AdelicAlgebraicGroups §AA.2.1, unresolved reference AdelicAlgebraicGroups §AA.5.1, unresolved reference AdelicAlgebraicGroups §AA.4.5. Goals: GRH.
+- `AdelicAlgebraicGroups.AA.3.4` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:5137): unresolved reference AdelicAlgebraicGroups §AA.1.2, unresolved reference AdelicAlgebraicGroups §AA.1.5. Goals: GRH.
+- `AdicSpacesPartII.R1.7` (TauCetiRoadmap/AdicSpacesPartII/README.md:9511): unresolved reference AdicSpacesPartII §6.3. Goals: GRH.
+- `AdicSpacesPartII.R1.8` (TauCetiRoadmap/AdicSpacesPartII/README.md:9834): unresolved reference ModularCurves Layer 2B. Goals: GRH.
+- `AdicSpacesPartIII.F0.6` (TauCetiRoadmap/AdicSpacesPartIII/README.md:1956): unresolved reference DerivedModuleAlgebra §1.T.1. Goals: GRH.
+- `AdicSpacesPartIII.F0.7` (TauCetiRoadmap/AdicSpacesPartIII/README.md:2357): unresolved reference DerivedModuleAlgebra §1.T.1. Goals: GRH, LMFDB.
+- `AdicSpacesPartIII.F0.8` (TauCetiRoadmap/AdicSpacesPartIII/README.md:2592): unresolved reference AlgebraicVectorBundles Layer L0A, unresolved reference AlgebraicVectorBundles Layer L0B. Goals: GRH.
+- `AdicSpacesPartIII.R3.8` (TauCetiRoadmap/AdicSpacesPartIII/README.md:10922): unresolved reference PivotalSpherical Layer 0. Goals: GRH.
+- `AlgebraicModuliForArithmeticGeometry.1.1` (TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:123): unresolved reference ModularCurves §0G. Goals: GRH, LMFDB.
+- `AlgebraicModuliForArithmeticGeometry.1.1a` (TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:183): unresolved reference ModularCurves §0G. Goals: LMFDB.
+- `AlgebraicModuliForArithmeticGeometry.1.3` (TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:419): unresolved reference ModularCurves §0G. Goals: GRH, LMFDB.
+- `AlgebraicModuliForArithmeticGeometry.1.5` (TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:551): unresolved reference GroebnerGeometry §G2, unresolved reference GroebnerGeometry §G4. Goals: LMFDB.
+- `AlgebraicModuliForArithmeticGeometry.1.5a` (TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:667): unresolved reference ModularCurves §0G. Goals: LMFDB.
+- `AlgebraicModuliForArithmeticGeometry.1.7` (TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:786): unresolved reference ModularCurves §0G. Goals: LMFDB.
+- `AlgebraicModuliForArithmeticGeometry.1.7a` (TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:868): unresolved reference ModularCurves §0G. Goals: LMFDB.
+- `AlgebraicModuliForArithmeticGeometry.3.3a` (TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1389): unresolved reference ModularCurves §0C, unresolved reference ModularCurves §0E, unresolved reference ModularCurves §0F. Goals: LMFDB.
+- `AlgebraicModuliForArithmeticGeometry.3.5` (TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1610): unresolved reference ModularCurves §0F, unresolved reference ModularCurves §0C, unresolved reference ModularCurves §0E. Goals: GRH, LMFDB.
+- `AlgebraicTopology.8.8c` (TauCetiRoadmap/AlgebraicTopology/README.md:3532): unresolved reference AlgebraicTopology §8.8a. Goals: GRH.
+- `AlgebraicTopology.8.8d` (TauCetiRoadmap/AlgebraicTopology/README.md:3627): unresolved reference AlgebraicTopology §8.8b. Goals: GRH.
+- `ArithmeticGaloisRepresentations.1.1` (TauCetiRoadmap/ArithmeticGaloisRepresentations/README.md:197): unresolved reference ArithmeticGaloisRepresentations §F.4.0. Goals: GRH.
+- `ArithmeticLocallySymmetricSpaces.ALS.F.7` (TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md:700): unresolved reference LieHighestWeight Layer 4. Goals: GRH.
+- `ArithmeticLocallySymmetricSpaces.ALS.0.1` (TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md:801): unresolved reference AdelicAlgebraicGroups §AA.3.7, unresolved reference ArithmeticLocallySymmetricSpaces §AA.3.7. Goals: GRH.
+- `BordismFormalGroups.1.2` (TauCetiRoadmap/BordismFormalGroups/README.md:232): unresolved reference BordismFormalGroups §F1. Goals: GRH.
 - `BordismFormalGroups.1.5` (TauCetiRoadmap/BordismFormalGroups/README.md:374): route choice BordismFormalGroups §F2 or BordismFormalGroups §F3. Goals: GRH.
+- `BordismFormalGroups.2.2` (TauCetiRoadmap/BordismFormalGroups/README.md:659): unresolved reference GeneralizedCohomology §G2. Goals: GRH.
+- `BordismFormalGroups.2.3` (TauCetiRoadmap/BordismFormalGroups/README.md:787): unresolved reference GeneralizedCohomology §G4. Goals: GRH.
+- `BordismFormalGroups.4.1` (TauCetiRoadmap/BordismFormalGroups/README.md:1243): unresolved reference BordismFormalGroups §G2.5. Goals: GRH.
+- `BordismFormalGroups.5.4` (TauCetiRoadmap/BordismFormalGroups/README.md:1727): unresolved reference BordismFormalGroups §G3.1. Goals: GRH.
+- `BordismFormalGroups.5.5` (TauCetiRoadmap/BordismFormalGroups/README.md:1773): unresolved reference BordismFormalGroups §F1. Goals: GRH.
+- `BordismFormalGroups.6.4` (TauCetiRoadmap/BordismFormalGroups/README.md:2875): unresolved reference GeneralizedCohomology §G4. Goals: GRH.
+- `BordismFormalGroups.6.5` (TauCetiRoadmap/BordismFormalGroups/README.md:3213): unresolved reference GeneralizedCohomology §G2. Goals: GRH.
+- `ComplexKahlerGeometry.1.3` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:219): unresolved reference SmoothBundlesConnections §B2. Goals: GRH.
+- `ComplexKahlerGeometry.2.5` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:496): unresolved reference SmoothBundlesConnections §B6. Goals: GRH.
+- `ComplexKahlerGeometry.4.1` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:871): unresolved reference SmoothBundlesConnections §B2. Goals: GRH.
+- `ComplexKahlerGeometry.4.2` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:927): unresolved reference SmoothBundlesConnections §B3, unresolved reference SmoothBundlesConnections §B4. Goals: GRH.
+- `ComplexKahlerGeometry.4.3` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:951): unresolved reference SmoothBundlesConnections §B5. Goals: GRH.
+- `ComplexKahlerGeometry.4.4` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:978): unresolved reference SmoothBundlesConnections §B3. Goals: GRH.
+- `ComplexKahlerGeometry.5.4` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:1465): unresolved reference SmoothBundlesConnections §B2, unresolved reference SmoothBundlesConnections §B4. Goals: GRH.
+- `DeformationAndDerivedPatchingAlgebra.1.1` (TauCetiRoadmap/DeformationAndDerivedPatchingAlgebra/README.md:53): unresolved reference GroebnerGeometry §G4. Goals: GRH.
+- `DeformationAndDerivedPatchingAlgebra.1.2` (TauCetiRoadmap/DeformationAndDerivedPatchingAlgebra/README.md:67): unresolved reference GroebnerGeometry §G4. Goals: GRH.
+- `DeformationAndDerivedPatchingAlgebra.1.6` (TauCetiRoadmap/DeformationAndDerivedPatchingAlgebra/README.md:131): unresolved reference SchemeAndStackFoundations §SF.4, unresolved reference ModularCurves §7D. Goals: GRH.
+- `DeformationAndDerivedPatchingAlgebra.1.13` (TauCetiRoadmap/DeformationAndDerivedPatchingAlgebra/README.md:252): unresolved reference DerivedModuleAlgebra §1.T. Goals: GRH.
+- `DeformationAndDerivedPatchingAlgebra.3.3` (TauCetiRoadmap/DeformationAndDerivedPatchingAlgebra/README.md:551): unresolved reference ModularCurves §4D. Goals: GRH.
+- `DerivedDeRhamCohomology.1.15` (TauCetiRoadmap/DerivedDeRhamCohomology/README.md:554): unresolved reference DerivedModuleAlgebra §1.T.1. Goals: GRH.
+- `DerivedDeRhamCohomology.1.21` (TauCetiRoadmap/DerivedDeRhamCohomology/README.md:729): unresolved reference DerivedModuleAlgebra §1.T.1. Goals: GRH.
+- `DerivedDeRhamCohomology.1.22` (TauCetiRoadmap/DerivedDeRhamCohomology/README.md:745): unresolved reference DerivedModuleAlgebra §1.T.1. Goals: GRH.
+- `DifferentialGeometry.10.5` (TauCetiRoadmap/DifferentialGeometry/README.md:2773): unresolved reference DifferentialGeometry §10.4. Goals: GRH.
+- `EtaleCohomologyFoundations.F.2.3` (TauCetiRoadmap/EtaleCohomologyFoundations/README.md:891): unresolved reference ModularCurves Layer 4D. Goals: GRH.
+- `EtaleCohomologyFoundations.F.3a` (TauCetiRoadmap/EtaleCohomologyFoundations/README.md:1168): unresolved reference EtaleCohomologyFoundations §F.0, unresolved reference EtaleCohomologyFoundations §F.2, unresolved reference ModularCurves Layer 4D. Goals: GRH.
+- `EtaleCohomologyFoundations.F.4.2` (TauCetiRoadmap/EtaleCohomologyFoundations/README.md:1458): unresolved reference EtaleCohomologyFoundations §F.2. Goals: GRH.
+- `EtaleCohomologyFoundations.F.4.3` (TauCetiRoadmap/EtaleCohomologyFoundations/README.md:1478): unresolved reference EtaleCohomologyFoundations §F.2. Goals: GRH.
+- `EtaleCohomologyFoundations.F.4.5` (TauCetiRoadmap/EtaleCohomologyFoundations/README.md:1617): unresolved reference EtaleCohomologyFoundations §F.2. Goals: GRH.
+- `EtaleCohomologyFoundations.F.4.6` (TauCetiRoadmap/EtaleCohomologyFoundations/README.md:1701): unresolved reference EtaleCohomologyFoundations §F.2. Goals: GRH.
+- `EtaleCohomologyFoundations.F.10.4` (TauCetiRoadmap/EtaleCohomologyFoundations/README.md:2150): unresolved reference EtaleCohomologyFoundations §F.2. Goals: GRH.
+- `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.2` (TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:263): unresolved reference ModularCurves Layer 0D. Goals: GRH.
+- `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.5` (TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:455): unresolved reference ModularCurves Layer 0C. Goals: GRH.
+- `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.6` (TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:479): unresolved reference ModularCurves Layer 0B. Goals: GRH.
+- `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.7` (TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:540): unresolved reference ModularCurves Layer 0B. Goals: GRH.
+- `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.20` (TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:1339): unresolved reference ModularCurves Layer 0C. Goals: GRH.
+- `GeneralizedCohomology.3.3` (TauCetiRoadmap/GeneralizedCohomology/README.md:2036): unresolved reference GeneralizedCohomology §G1. Goals: GRH.
+- `GeneralizedCohomology.3.4` (TauCetiRoadmap/GeneralizedCohomology/README.md:2076): unresolved reference GeneralizedCohomology §G1. Goals: GRH.
+- `GeneralizedCohomology.G4.0b` (TauCetiRoadmap/GeneralizedCohomology/README.md:2655): unresolved reference GeneralizedCohomology §G4.0a, unresolved reference GeneralizedCohomology §G1, unresolved reference GeneralizedCohomology §G3, unresolved reference GeneralizedCohomology §G2. Goals: GRH.
+- `GeneralizedCohomology.4.1` (TauCetiRoadmap/GeneralizedCohomology/README.md:2797): unresolved reference GeneralizedCohomology §G1. Goals: GRH.
+- `GeometryOfNumbersAndQuadraticArithmetic.2.2.3` (TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:341): unresolved reference AdelicAlgebraicGroups §AA.1. Goals: GRH.
+- `GeometryOfNumbersAndQuadraticArithmetic.2.2.4` (TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:351): unresolved reference AdelicAlgebraicGroups §AA.1. Goals: GRH.
+- `GeometryOfNumbersAndQuadraticArithmetic.2.4` (TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:384): unresolved reference AdelicAlgebraicGroups §AA.1. Goals: GRH.
+- `GeometryOfNumbersAndQuadraticArithmetic.2.4.3` (TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:403): unresolved reference AdelicAlgebraicGroups §AA.1. Goals: GRH.
+- `GeometryOfNumbersAndQuadraticArithmetic.3.3` (TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:841): unresolved reference IntegralLattices §2C, unresolved reference AdelicAlgebraicGroups §AA.2, unresolved reference AdelicAlgebraicGroups §AA.3, unresolved reference AdelicAlgebraicGroups §AA.1, unresolved reference GeometryOfNumbersAndQuadraticArithmetic §3.3.7. Goals: GRH.
+- `GeometryOfNumbersAndQuadraticArithmetic.3.3.1` (TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:862): unresolved reference IntegralLattices §2C. Goals: GRH.
+- `GeometryOfNumbersAndQuadraticArithmetic.3.3.4` (TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:893): unresolved reference AdelicAlgebraicGroups §AA.2, unresolved reference AdelicAlgebraicGroups §AA.3. Goals: GRH.
+- `IntegralIwasawaTheory.2.0` (TauCetiRoadmap/IntegralIwasawaTheory/README.md:252): unresolved reference DerivedModuleAlgebra §1.T.1. Goals: GRH.
+- `IntegralLattices.3D` (TauCetiRoadmap/IntegralLattices/README.md:943): unresolved reference IntegralLattices §0D. Goals: GRH.
+- `IntegralLattices.N0` (TauCetiRoadmap/IntegralLattices/README.md:1800): unresolved reference IntegralLattices §0D. Goals: GRH.
+- `InverseGaloisAndArithmeticFundamentalGroups.IG.0.T2` (TauCetiRoadmap/InverseGaloisAndArithmeticFundamentalGroups/README.md:160): unresolved reference EtaleCohomologyFoundations §F.0. Goals: GRH.
+- `KleinianGroups.3.2` (TauCetiRoadmap/KleinianGroups/README.md:330): unresolved reference KleinianGroups §AA.3.4. Goals: GRH.
+- `ModularCurvesPartII.1.1` (TauCetiRoadmap/ModularCurvesPartII/README.md:131): unresolved reference ModularCurves Layer 1A, unresolved reference ModularCurves Layer 1D. Goals: LMFDB.
+- `NoncommutativeAndEquivariantIwasawa.F.2` (TauCetiRoadmap/NoncommutativeAndEquivariantIwasawa/README.md:447): unresolved reference DerivedModuleAlgebra §1.T.1. Goals: GRH.
+- `NoncommutativeAndEquivariantIwasawa.F.3` (TauCetiRoadmap/NoncommutativeAndEquivariantIwasawa/README.md:1743): unresolved reference DerivedModuleAlgebra §1.T.1. Goals: GRH.
 - `PadicLocalLanglandsForGL2Qp.0.5` (TauCetiRoadmap/PadicLocalLanglandsForGL2Qp/README.md:160): Dependencies line 182 names sections of the layer in more than one place. Goals: GRH.
+- `PadicMeasuresIwasawaAlgebras.4.3` (TauCetiRoadmap/PadicMeasuresIwasawaAlgebras/README.md:2263): unresolved reference NewtonPolygons §6.3. Goals: GRH.
+- `PadicPeriodRings.0.1` (TauCetiRoadmap/PadicPeriodRings/README.md:29): unresolved reference DerivedModuleAlgebra §1.T.1. Goals: GRH.
+- `PadicPeriodRings.2` (TauCetiRoadmap/PadicPeriodRings/README.md:258): unresolved reference DerivedModuleAlgebra §1.T.1. Goals: GRH.
+- `PerfectoidSpaces.P0.27` (TauCetiRoadmap/PerfectoidSpaces/README.md:2581): unresolved reference DerivedModuleAlgebra §1.T.1. Goals: GRH.
+- `PerfectoidSpaces.P0.28` (TauCetiRoadmap/PerfectoidSpaces/README.md:2652): unresolved reference DerivedModuleAlgebra §1.T.1. Goals: GRH.
+- `PseudodifferentialOperators.P1.0` (TauCetiRoadmap/PseudodifferentialOperators/README.md:107): unresolved reference SmoothBundlesConnections §B2, unresolved reference PseudodifferentialOperators §B3, unresolved reference SmoothBundlesConnections §B4, unresolved reference SmoothBundlesConnections §B3. Goals: GRH, LMFDB.
+- `QuadraticFormInvariants.7B` (TauCetiRoadmap/QuadraticFormInvariants/README.md:1957): unresolved reference QuadraticFormInvariants §2.8. Goals: GRH.
+- `RealAnalyticGeometry.3.1` (TauCetiRoadmap/RealAnalyticGeometry/README.md:1441): unresolved reference SmoothBundlesConnections §B2. Goals: LMFDB.
+- `ReductiveGroups.Layer0` (TauCetiRoadmap/ReductiveGroups/README.md:1309): unresolved reference ModularCurves §0E. Goals: GRH, LMFDB.
+- `ReductiveGroups.Layer3` (TauCetiRoadmap/ReductiveGroups/README.md:1637): unresolved reference ModularCurves §0E. Goals: GRH.
 - `ReductiveGroups.9A.1` (TauCetiRoadmap/ReductiveGroups/README.md:3916): Dependencies line 5414 names sections of the layer in more than one place. Goals: GRH.
 - `ReductiveGroups.9A.1c` (TauCetiRoadmap/ReductiveGroups/README.md:4385): Dependencies line 5414 names sections of the layer in more than one place. Goals: GRH.
 - `ReductiveGroups.9A.5` (TauCetiRoadmap/ReductiveGroups/README.md:4480): Dependencies line 5414 names sections of the layer in more than one place. Goals: GRH.
+- `ReductiveGroups.Layer9D` (TauCetiRoadmap/ReductiveGroups/README.md:5417): unresolved reference ModularCurves §0E, unresolved reference ReductiveGroups §F.0.2. Goals: GRH.
+- `ReductiveGroups.10C` (TauCetiRoadmap/ReductiveGroups/README.md:5944): unresolved reference LieHighestWeight Layer 4, unresolved reference GroebnerGeometry §G5. Goals: GRH.
+- `ReductiveGroups.10D` (TauCetiRoadmap/ReductiveGroups/README.md:5991): unresolved reference GroebnerGeometry §G5. Goals: GRH.
+- `ReductiveGroupsPartII.RG2.0a.1` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:650): unresolved reference ModularCurves Layer 0F. Goals: GRH, LMFDB.
+- `ReductiveGroupsPartII.RG2.1.2` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:1194): unresolved reference ChevalleyGroups §C3. Goals: GRH.
+- `ReductiveGroupsPartII.RG2.3.1` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:3487): unresolved reference ChevalleyGroups §C3. Goals: GRH.
+- `ReductiveGroupsPartII.RG2.5.1` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:6413): unresolved reference ChevalleyGroups §C2, unresolved reference ChevalleyGroups §C4. Goals: GRH.
+- `LieGroups.7.5` (TauCetiRoadmap/RepresentationTheory/LieGroups/README.md:1472): unresolved reference CotangentLagrangian §C2.0. Goals: GRH.
+- `LieGroups.9.2` (TauCetiRoadmap/RepresentationTheory/LieGroups/README.md:1982): unresolved reference CotangentLagrangian §C2.0, unresolved reference CotangentLagrangian §C2.1. Goals: GRH.
+- `LieHighestWeight.3.1` (TauCetiRoadmap/RepresentationTheory/LieHighestWeight/README.md:420): unresolved reference GroebnerGeometry §G4. Goals: GRH.
+- `IntegralWeylModulesOfGeneralLinearGroups.0.1` (TauCetiRoadmap/RiemannHypothesisForDirichletLFunctions/IntegralWeylModulesOfGeneralLinearGroups/README.md:34): unresolved reference GroebnerGeometry §G5. Goals: GRH.
+- `RiemannHypothesisStatementsAndConsequences.11.1` (TauCetiRoadmap/RiemannHypothesisForDirichletLFunctions/RiemannHypothesisStatementsAndConsequences/README.md:1361): unresolved reference RiemannHypothesisStatementsAndConsequences Layer 4, unresolved reference RiemannHypothesisStatementsAndConsequences Layer 5. Goals: GRH.
+- `RiemannianGeometry.R1` (TauCetiRoadmap/RiemannianGeometry/README.md:105): unresolved reference SmoothBundlesConnections §B2, unresolved reference SmoothBundlesConnections §B5. Goals: GRH.
+- `RiemannianGeometry.R5a` (TauCetiRoadmap/RiemannianGeometry/README.md:2260): unresolved reference SmoothBundlesConnections §B2, unresolved reference SmoothBundlesConnections §B4. Goals: GRH.
+- `SmoothBundlesConnections.B2.4` (TauCetiRoadmap/SmoothBundlesConnections/README.md:973): unresolved reference DifferentialGeometry §5.5. Goals: GRH, LMFDB.
+- `SpinGeometry.4.1` (TauCetiRoadmap/SpinGeometry/README.md:1046): unresolved reference SmoothBundlesConnections §B1, unresolved reference SmoothBundlesConnections §B2. Goals: GRH.
+- `StableHomotopyKTheory.1.17` (TauCetiRoadmap/StableHomotopyKTheory/README.md:231): unresolved reference AlgebraicTopology §2.2. Goals: GRH.
+- `StableHomotopyKTheory.1.27` (TauCetiRoadmap/StableHomotopyKTheory/README.md:352): unresolved reference AlgebraicTopology §1.26. Goals: GRH.
+- `StableHomotopyKTheory.2.11` (TauCetiRoadmap/StableHomotopyKTheory/README.md:598): unresolved reference GeneralizedCohomology §1.10, unresolved reference GeneralizedCohomology §1.8. Goals: GRH.
+- `StableHomotopyKTheory.2.23` (TauCetiRoadmap/StableHomotopyKTheory/README.md:749): unresolved reference AlgebraicTopology §2.22. Goals: GRH.
+- `StableHomotopyKTheory.2.24` (TauCetiRoadmap/StableHomotopyKTheory/README.md:757): unresolved reference GeneralizedCohomology §2.18, unresolved reference GeneralizedCohomology §2.15, unresolved reference GeneralizedCohomology §2.16. Goals: GRH.
+- `StableHomotopyKTheory.2.25` (TauCetiRoadmap/StableHomotopyKTheory/README.md:765): unresolved reference GeneralizedCohomology §2.23, unresolved reference GeneralizedCohomology §2.18. Goals: GRH.
+- `StableHomotopyKTheory.3.20` (TauCetiRoadmap/StableHomotopyKTheory/README.md:1164): unresolved reference AlgebraicTopology §3.17, unresolved reference AlgebraicTopology §3.18. Goals: GRH.
+- `StableHomotopyKTheory.3.22` (TauCetiRoadmap/StableHomotopyKTheory/README.md:1186): unresolved reference AlgebraicTopology §3.18. Goals: GRH.
+- `StableHomotopyKTheory.3.23` (TauCetiRoadmap/StableHomotopyKTheory/README.md:1198): unresolved reference AlgebraicTopology §3.16. Goals: GRH.
+- `StableHomotopyKTheory.4.14` (TauCetiRoadmap/StableHomotopyKTheory/README.md:1573): unresolved reference AlgebraicKTheory §3.25, unresolved reference AlgebraicKTheory §3.28, unresolved reference AlgebraicKTheory §1.31, unresolved reference AlgebraicKTheory §4.6, unresolved reference AlgebraicKTheory §4.13, unresolved reference AlgebraicKTheory §3.12, unresolved reference AlgebraicKTheory §1.17, unresolved reference AlgebraicKTheory §3.15, unresolved reference AlgebraicKTheory §3.27. Goals: GRH.
+- `StableHomotopyKTheory.6.1` (TauCetiRoadmap/StableHomotopyKTheory/README.md:2182): unresolved reference GeneralizedCohomology §2.17, unresolved reference GeneralizedCohomology §2.18. Goals: GRH.
+- `VonNeumannAlgebras.V7.StandardAmplifications` (TauCetiRoadmap/VonNeumannAlgebras/README.md:1941): unresolved reference VonNeumannAlgebras §V6, unresolved reference VonNeumannAlgebras §V2. Goals: GRH.
+- `VonNeumannAlgebras.V7.AmplificationTrace` (TauCetiRoadmap/VonNeumannAlgebras/README.md:1981): unresolved reference VonNeumannAlgebras §V6. Goals: GRH.
+- `VonNeumannAlgebras.V7.Dimension` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2040): unresolved reference VonNeumannAlgebras §V2. Goals: GRH.
+- `VonNeumannAlgebras.V7.SumsAndCorners` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2069): unresolved reference VonNeumannAlgebras §V5, unresolved reference VonNeumannAlgebras §V6, unresolved reference VonNeumannAlgebras §V4. Goals: GRH.
+- `VonNeumannAlgebras.V7.CountableAndTypeI` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2113): unresolved reference VonNeumannAlgebras §V3. Goals: GRH.
+- `VonNeumannAlgebras.V7.Index` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2138): unresolved reference VonNeumannAlgebras §V6, unresolved reference VonNeumannAlgebras §V5. Goals: GRH.
+- `VonNeumannAlgebras.Layer8` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2207): unresolved reference VonNeumannAlgebras §V5, unresolved reference VonNeumannAlgebras §V7. Goals: GRH.
+- `VonNeumannAlgebras.V8.GroupApplications` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2255): unresolved reference VonNeumannAlgebras §V2, unresolved reference VonNeumannAlgebras §V6. Goals: GRH.
+- `VonNeumannAlgebras.V8.BernoulliArbitraryDiscrete` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2410): unresolved reference VonNeumannAlgebras §V5, unresolved reference VonNeumannAlgebras §V6, unresolved reference VonNeumannAlgebras §V2. Goals: GRH.
+- `VonNeumannAlgebras.Layer9` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2483): unresolved reference VonNeumannAlgebras §V8. Goals: GRH.
+- `VonNeumannAlgebras.Layer11` (TauCetiRoadmap/VonNeumannAlgebras/README.md:3300): unresolved reference VonNeumannAlgebras §V6, unresolved reference VonNeumannAlgebras §V2, unresolved reference VonNeumannAlgebras §V1, unresolved reference VonNeumannAlgebras §V8. Goals: GRH.
+- `VonNeumannAlgebras.V11.FourierUniqueness` (TauCetiRoadmap/VonNeumannAlgebras/README.md:3769): unresolved reference VonNeumannAlgebras §V2. Goals: GRH.
+- `ZerosOfLFunctions.8.7` (TauCetiRoadmap/ZerosOfLFunctions/README.md:2164): unresolved reference ZerosOfLFunctions §6.4b. Goals: GRH.
+- `ComplexKahlerGeometry.1.3` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:219): unresolved reference SmoothBundlesConnections §B2. Goals: LMFDB.
+- `ComplexKahlerGeometry.2.5` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:496): unresolved reference SmoothBundlesConnections §B6. Goals: LMFDB.
+- `ComplexKahlerGeometry.4.1` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:871): unresolved reference SmoothBundlesConnections §B2. Goals: LMFDB.
+- `ComplexKahlerGeometry.4.2` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:927): unresolved reference SmoothBundlesConnections §B3, unresolved reference SmoothBundlesConnections §B4. Goals: LMFDB.
+- `ComplexKahlerGeometry.4.3` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:951): unresolved reference SmoothBundlesConnections §B5. Goals: LMFDB.
+- `ComplexKahlerGeometry.4.4` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:978): unresolved reference SmoothBundlesConnections §B3. Goals: LMFDB.
+- `ComplexKahlerGeometry.5.4` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:1465): unresolved reference SmoothBundlesConnections §B2, unresolved reference SmoothBundlesConnections §B4. Goals: LMFDB.
+- `IntegralLattices.Layer0` (TauCetiRoadmap/IntegralLattices/README.md:611): unresolved reference IntegralLattices §0A, unresolved reference IntegralLattices §0G. Goals: LMFDB.
+- `IntegralLattices.3D` (TauCetiRoadmap/IntegralLattices/README.md:943): unresolved reference IntegralLattices §0D. Goals: LMFDB.
+- `IntegralLattices.N0` (TauCetiRoadmap/IntegralLattices/README.md:1800): unresolved reference IntegralLattices §0D. Goals: LMFDB.
+- `IntegralLattices.6C` (TauCetiRoadmap/IntegralLattices/README.md:2504): unresolved reference IntegralLattices §0F, unresolved reference IntegralLattices §0G, unresolved reference IntegralLattices §2B, unresolved reference GlobalQuadraticForms Layer 0. Goals: LMFDB.
+- `IntegralLattices.6D` (TauCetiRoadmap/IntegralLattices/README.md:2523): unresolved reference IntegralLattices §0F, unresolved reference IntegralLattices §0G, unresolved reference IntegralLattices §2B, unresolved reference GlobalQuadraticForms Layer 0. Goals: LMFDB.
+- `IntegralLattices.6E` (TauCetiRoadmap/IntegralLattices/README.md:2558): unresolved reference IntegralLattices §0F, unresolved reference IntegralLattices §0G, unresolved reference IntegralLattices §2B. Goals: LMFDB.
+- `IntegralLattices.6G` (TauCetiRoadmap/IntegralLattices/README.md:2630): unresolved reference IntegralLattices §0F, unresolved reference IntegralLattices §0G, unresolved reference IntegralLattices §2B, unresolved reference GlobalQuadraticForms Layer 0. Goals: LMFDB.
 - `ModularCurves.3.2` (TauCetiRoadmap/ModularCurves/README.md:1902): route choice ModularCurves §0.8 or ModularCurves Layer 4. Goals: LMFDB.
+- `ModularForms.8.0` (TauCetiRoadmap/ModularForms/README.md:592): unresolved reference ModularCurves §9A, unresolved reference ModularCurves §9B. Goals: LMFDB.
+- `ModularForms.10D` (TauCetiRoadmap/ModularForms/README.md:1115): unresolved reference ModularCurves §1C, unresolved reference ModularCurves §3N, unresolved reference ModularCurves §5A, unresolved reference ModularCurves §4C, unresolved reference ModularCurves §0E, unresolved reference ModularCurves §9E. Goals: LMFDB.
 - `Rank24LatticeConstructions.3.1` (TauCetiRoadmap/Rank24LatticeConstructions/README.md:483): route choice Rank24LatticeConstructions §2.1 or Rank24LatticeConstructions §2.2. Goals: LMFDB.
 
 ## References that do not resolve
 
 On a *Needs:* or *Prerequisites:* line or in a Dependencies subsection read for an item: the id
-names no unit of that roadmap, so the item does not wait for it.
+names no unit of that roadmap, so the item is held until the README is corrected.
 
 - TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:670: ModularCurves §2D: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1047: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
@@ -329,8 +497,8 @@ names no unit of that roadmap, so the item does not wait for it.
 - TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1668: ModularCurves §0C: mentioned in the README, never defined. Goals: LMFDB.
 - TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1668: ModularCurves §0E: mentioned in the README, never defined. Goals: LMFDB.
 - TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1668: ModularCurves §0F: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/AlgebraicTopology/README.md:3521: AlgebraicTopology §8.8a: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AlgebraicTopology/README.md:3616: AlgebraicTopology §8.8b: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AlgebraicTopology/README.md:3534: AlgebraicTopology §8.8a: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AlgebraicTopology/README.md:3629: AlgebraicTopology §8.8b: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ArithmeticGaloisRepresentations/README.md:277: ArithmeticGaloisRepresentations §F.4.0: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md:746: LieHighestWeight Layer 4: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md:839: AdelicAlgebraicGroups §AA.3.7: mentioned in the README, never defined. Goals: GRH.
@@ -538,8 +706,7 @@ Listed in `goals/cycle-exceptions.toml`: stated, and set aside only to order the
 - `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.8` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
 - `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.9` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
 - `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P3.17a.3` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
-- `AlgebraicTopology.4.8` needs `AlgebraicTopology.4.4` (TauCetiRoadmap/AlgebraicTopology/README.md:1176). Goals: GRH, LMFDB.
-- `AlgebraicTopology.6.0` needs `AlgebraicTopology.6.1` (TauCetiRoadmap/AlgebraicTopology/README.md:1830). Goals: GRH, LMFDB.
+- `AlgebraicTopology.6.0` needs `AlgebraicTopology.6.1` (TauCetiRoadmap/AlgebraicTopology/README.md:1843). Goals: GRH, LMFDB.
 - `BelyiMaps.10.5` needs `BelyiMaps.11.2` (TauCetiRoadmap/BelyiMaps/README.md:4215). Goals: LMFDB.
 - `BelyiMaps.10.5` needs `BelyiMaps.11.3` (TauCetiRoadmap/BelyiMaps/README.md:4215). Goals: LMFDB.
 - `BelyiMaps.10.5` needs `BelyiMaps.11.4` (TauCetiRoadmap/BelyiMaps/README.md:4215). Goals: LMFDB.
