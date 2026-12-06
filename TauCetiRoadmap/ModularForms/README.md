@@ -1184,14 +1184,19 @@ Riemann surfaces is biholomorphic (the open mapping theorem, and the nonvanishin
 of an injective holomorphic function), so Γ₁(N)\ℍ ≅ Y_μ(N)(ℂ) as Riemann surfaces, and the
 analytic order of a regular function at a point equals its algebraic order.
 
-For comparisons from full level, use `(P,Q)=(1/N,−z/N)`, of pairing
-`exp(2πi/N)`. Retaining `P` gives the point-marked family, while the inverse of
-`⟨P⟩→μ_N`, `R↦e_N(R,Q)`, gives `α_z`. Thus the full-to-point, full-to-multiplicative
-and full-to-cyclic maps all retain `E_z`, the parameter `z` and the differential `du`.
-For a right row label `γ=[[a,b],[c,d]]∈SL₂(ℤ)`, this full frame has period map
-`γ⁻¹z=(dz−b)/(a−cz)` and fibre multiplier `(a−cz)⁻¹`; a usual left-action label is
-its inverse. The scalar coefficient of a form uses the same `2πi du` for all three
-forgetful comparisons. No Atkin–Lehner map is part of these forgetful maps.
+For comparisons from full level, use the column frame `F_z=(P,Q)ᵗ=(z/N,1/N)ᵗ`,
+with `e_N(P,Q)=exp(2πi/N)`. Retaining `Q` gives the point-marked family; inverting
+`⟨Q⟩→μ_N`, `R↦e_N(P,R)`, gives `α_z`, with `α_z(e_N(P,Q))=Q`.
+Classical `γ=[[a,b],[c,d]]∈SL₂(ℤ)` acts on the left: `γF_z` is carried to
+`F_(γz)` by `u↦u/(cz+d)`. Adelic right translation acts on the column frame by
+`F·g=adj(g)F=det(g)g⁻¹F`; for determinant-one γ its period is `γ⁻¹z` and its
+fibre multiplier is `(a−cz)⁻¹`. Inversion alone is not the GL₂ action.
+The full-to-point, full-to-multiplicative and full-to-cyclic maps all retain `E_z`,
+`z` and `du`. Their scalar coefficients use the identical `2πi du` frame.
+For an upper triangular right label with diagonal `(a,d)`, the point changes by a
+and the multiplicative marking by precomposition with `d⁻¹`. Consequently the
+usual classical left label with lower-right entry d gives `α↦α∘[d]`, as below.
+No Atkin–Lehner map is part of these forgetful maps.
 
 Prove the normalization contract for the algebraic quotient-isogeny isomorphism of
 ModularCurves §5.1a: W_N ∘ u₁ = u_μ ∘ w_N, where w_Nz = −1/(Nz), u₁ uses the point
@@ -1205,7 +1210,10 @@ coefficient series converge for |q| < 1, is isomorphic to E_Λ at Λ = Λ_z thro
 dt/t = 2πi du and the canonical μ_N ⊂ ℂˣ corresponding to α_z (Silverman, Advanced Topics,
 Theorem V.1.1; deligne-serre lines 168–194). Consequently the Tate expansion of a rule of
 §8.0 at the standard cusp is the q-expansion of its analytic avatar, coefficient by
-coefficient, and the expansion at the level structure ζ ↦ ζ^d q^(c/N), for γ = (a, b; c, d) in
+coefficient. The full Tate frame is `(q^(1/N),ζ_N)ᵗ`, of pairing `ζ_N`; its
+multiplicative projection is the canonical inclusion of μ_N. Classical left γ
+replaces the retained second generator by `cP+dQ`, hence by `ζ_N^d q^(c/N)`
+on the Tate curve, with the same differential normalization. The expansion at the level structure ζ ↦ ζ^d q^(c/N), for γ = (a, b; c, d) in
 SL₂(ℤ), is the expansion of f|_kγ at the cusp γ(∞). In particular regular functions on Y_μ(N)
 are meromorphic at every cusp of the compact Riemann surface X₁(N)^an = Γ₁(N)\ℍ* of
 FuchsianOrbifolds Layer 4, whose cusp coordinates are the parameters q^(1/w).
