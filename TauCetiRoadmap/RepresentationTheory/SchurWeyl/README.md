@@ -807,7 +807,7 @@ Tau Ceti Layer 7 suppliers; Layers 4–6; InductionRestriction Layer 2 (§7.6 on
 The permutation action `TauCeti.permTensorAction ℂ d n`, its algebra map from `ℂ[Sₙ]`, the diagonal
 `GLₔ`-action `TauCeti.tensorPowerRep ℂ d n`, the two centralizer equalities, the membership
 criterion `TauCeti.mem_range_permTensorActionAlgHom_iff_forall_commute`, faithfulness exactly when
-`n ≤ d`, the Schur functor `TauCeti.schurFunctor d μ` of ClassicalGroups Layer 2 and the
+`n ≤ d`, the Schur functor `TauCeti.schurFunctor d μ` of ClassicalGroups §2.2 and the
 sum-of-dimensions identity are consumed (*From Tau Ceti*, Layer 8). For `d < n` the sign shape
 `(1ⁿ)` already lies in the kernel, and the partner of `GLₔ` is the image of `ℂ[Sₙ]`, a proper
 quotient.
@@ -824,7 +824,7 @@ comparison, and the native `GL`-equivariant comparison
 image. A dimension identity alone does not discharge it (Fulton–Harris, Theorem 6.3; Goodman–Wallach,
 §9.1.1). *Needs:* Tau Ceti `TauCeti.permTensorAction`, `TauCeti.tensorPowerRep`,
 `TauCeti.spechtModuleℂ`, `TauCeti.schurFunctor`, `TauCeti.YoungTableau.intertwiningMapEquivWeylModule`,
-`TauCeti.centralizer_range_tensorPowerRep_eq_range_permTensorActionAlgHom`; ClassicalGroups Layer 2;
+`TauCeti.centralizer_range_tensorPowerRep_eq_range_permTensorActionAlgHom`; ClassicalGroups §2.2;
 Mathlib `DirectSum.lmap`, Maschke's theorem.
 
 - `schurWeylDecomposition`: the equivariant equivalence above, for every `d` and `n`.
@@ -890,7 +890,7 @@ For `λ ⊢ a`, `μ ⊢ b`, compare §4.4's induced multiplicity spaces with the
 `λ, μ, ν` by their transposes preserves these abstract multiplicity spaces; each finite-rank
 Schur summand vanishes when its shape has more than `d` rows. Under the stable character map,
 identify this comparison with `ω(s_λ s_μ) = s_(λᵗ) s_(μᵗ)` (James, Theorem 16.4;
-Macdonald I.7 and I.9). *Needs:* §§4.4, 7.5–7.6, 8.1–8.2; ClassicalGroups Layer 2.
+Macdonald I.7 and I.9). *Needs:* §§4.4, 7.5–7.6, 8.1–8.2; ClassicalGroups §2.2.
 
 **Checks.**
 
@@ -905,7 +905,7 @@ Macdonald I.7 and I.9). *Needs:* §§4.4, 7.5–7.6, 8.1–8.2; ClassicalGroups 
 
 ### Dependencies
 
-Tau Ceti Layer 8 suppliers; Layer 4 (§4.3 for §8.2); ClassicalGroups Layer 2; Mathlib
+Tau Ceti Layer 8 suppliers; Layer 4 (§4.3 for §8.2); ClassicalGroups §2.2; Mathlib
 `DirectSum.lmap`, `TensorProduct`.
 
 ## Layer 9: Schur-Weyl duality for the orthogonal and symplectic groups (the Brauer algebra)

@@ -934,11 +934,11 @@ Source: FS, Lemma III.2.11 p. 94.
 
 ### 1.41 Rational Kottwitz images of centralizers
 
-For the unramified `Q_p` model of Kisin17 Lemma 4.6.4, the invariant map `J_b(Q_p)→π_1(G)^Γ` is surjective for every `b`. In the basic tame setting of vH24, the corresponding statement follows by inner-form compatibility with the rational quotient. The surjectivity `G(E) → (π₁(G)_I)^σ` for `G` itself is ReductiveGroupsPartII §RG2.4.2. Its target is Frobenius invariants in inertia coinvariants, distinct from `π_1(G)_Γ`.
+For the unramified `Q_p` model of Kisin17 Lemma 4.6.4, the invariant map `J_b(Q_p)→π_1(G)^Γ` is surjective for every `b`. In the basic tame setting of vH24, the corresponding statement follows by inner-form compatibility with the rational quotient. The surjectivity `G(E) → (π₁(G)_I)^σ` for `G` itself is ReductiveGroupsPartII §RG2.4.5. Its target is Frobenius invariants in inertia coinvariants, distinct from `π_1(G)_Γ`.
 
 Hypotheses: Use Kisin17’s unramified reductive model over `Z_p` for the every-b statement. The separate basic tame application retains the `p`-adic parahoric hypotheses of vH24. No equal-characteristic rational-point extension is asserted.
 
-*Proof outline.* Use §RG2.4.2 for the rational-point quotient of `G`; the target here is its compatibility with the invariant of the centralizer under the stated local hypotheses. Under Kisin’s unramified hypothesis on `G`, use his local abelianized H⁰ comparison and the surjection of Levi invariants, with the vanishing of H¹ for simply connected groups over local fields from EndoscopicTransferAndUnitaryTraceComparison Layer 1. The statement for `J_b` is not asserted beyond these group hypotheses.
+*Proof outline.* Use §RG2.4.5 for the rational-point quotient of `G`; the target here is its compatibility with the invariant of the centralizer under the stated local hypotheses. Under Kisin’s unramified hypothesis on `G`, use his local abelianized H⁰ comparison and the surjection of Levi invariants, with the vanishing of H¹ for simply connected groups over local fields from EndoscopicTransferAndUnitaryTraceComparison Layer 1. The statement for `J_b` is not asserted beyond these group hypotheses.
 
 *Remark.* A ramified torus can have different invariant and coinvariant groups.
 
@@ -1780,7 +1780,7 @@ Tau Ceti also supplies `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf` in `Ta
 ### From Tau Ceti roadmaps
 
 - **ReductiveGroups**, Layer 1 (rational representations as comodules, tensor-functor torsor reconstruction over a field, faithful representations) and Layer 7 (Borels, maximal tori, parabolics, Levi factors, based root data with Galois action).
-- **ReductiveGroupsPartII**: §RG2.0.4 (`L` and `σ`), §RG2.1.5 (`π₁(G)` with Galois action, inertia coinvariants and Weyl invariance; z-extensions, their existence and the exact sequence of fundamental groups; the representative Kottwitz homomorphism `κ̃`, its surjectivity, naturality and `σ`-equivariance), RG2.3 (smooth affine models and parahoric group schemes, keeping parahorics distinct from `G(O_L)`; Lang's theorem) and RG2.4 (the Iwahori–Weyl group, its lengths and Bruhat order, admissible sets, dominant coinvariant cocharacters, Cartan and Iwasawa decompositions, and the surjectivity `G(E) → (π₁(G)_I)^σ` of §RG2.4.2), with its translation sign as in the Conventions.
+- **ReductiveGroupsPartII**: §RG2.0.4 (`L` and `σ`), §RG2.1.5 (`π₁(G)` with Galois action, inertia coinvariants and Weyl invariance; z-extensions, their existence and the exact sequence of fundamental groups; the representative Kottwitz homomorphism `κ̃`, its surjectivity, naturality and `σ`-equivariance), RG2.3 (smooth affine models and parahoric group schemes, keeping parahorics distinct from `G(O_L)`; Lang's theorem) and RG2.4 (the Iwahori–Weyl group, its lengths and Bruhat order, admissible sets, dominant coinvariant cocharacters, Cartan and Iwasawa decompositions, and the surjectivity `G(E) → (π₁(G)_I)^σ` of §RG2.4.5), with its translation sign as in the Conventions.
 - **AlgebraicVectorBundles**, L0A–L0C: finite locally free sheaves on schemes, their local-basis characterization and pullback. The relative-curve comparisons remain VectorBundlesAndIsocrystals Layers 2–4 (analytic bundles, algebraization and geometric classification).
 
 ### From geometric and arithmetic roadmaps
