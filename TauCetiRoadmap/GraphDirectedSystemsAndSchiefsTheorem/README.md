@@ -596,31 +596,68 @@ Perron–Frobenius theorem for irreducible matrices and the Collatz–Wielandt b
 PeriodicNonnegativeMatrices, RegularSplittingsAndMMatrices and GraphSpectra also consume, and
 invariance of domain.
 
-Prior formalization. google-deepmind/formal-papers (commit `73c76b4ba`), in
-`PaperLib/Dynamics/IteratedFunctionSystem/`, proves without `sorry`: existence and uniqueness of the
-attractor of a metric graph-directed system (`Dynamics.existsUnique_gdAttractor`,
-`MetricGraphDirected.lean`), which is why 3.2 is not a target; for geometric graph-directed
-constructions (a simple graph, one similarity per ordered pair of vertices, compact sets `J_v` with
-nonempty pairwise disjoint interiors, a finite-dimensional real inner product space) the
-monotonicity, continuity and unique root of the Perron root
-(`Dynamics.strictAnti_perronRoot_ggdcWeightMatrix`,
-`Dynamics.existsUnique_perronRoot_ggdcWeightMatrix_eq_one`, `GeometricGraphDirected/Dimension.lean`)
-and the Hausdorff dimension of the union of the attractor sets
-(`Dynamics.dimH_ggdcAttractorUnion_eq`, `GeometricGraphDirected/LowerBound.lean`), with no Hausdorff
-measure bounds; and, on the line only, Schief's theorem in the forms: the open set condition implies
-the strong one (`Dynamics.satisfiesSOSC_of_satisfiesOSC`, `OpenSetCondition/StrongOSC.lean`) and, at
-`Σ rᵢ = 1`, the open set condition holds if and only if the attractor has positive Lebesgue measure
-(`Dynamics.satisfiesOSC_iff_volume_attractor_pos`, `OpenSetCondition/SchiefMeasure.lean`). Target
-4.2 is stated here for every multigraph in which each vertex is the source of an edge, and 5.2 for
-strongly connected multigraphs, with open sets in a normed space and with the measure statements;
-2.1 and 2.2 in every finite dimension. sascha2718/lean-fractal-geometry (commit `2f3f2589c`) proves
-the equivalence of the open and strong open set conditions on the line
-(`BrownianImages.System.openSetCondition_iff_strongOpenSetCondition`, `BrownianImages/Schief.lean`).
-Nero-17/LEAN-Formalisation-Moire-Pattern-Sierpinski-Gasket computes the Hausdorff dimension of one
-finite-state graph-directed family of gasket intersections by a path measure, not the general
-theorem. facebookresearch/atlas-lean (`MathlibExt/Dynamics/MoranDimension.lean`) proves Moran's
-equality, a FractalGeometry target. The definitions here are FractalGeometry's and our own; none is
-copied from these libraries.
+Prior formalization. None of the libraries below is a dependency of Tau Ceti, so every statement
+credited here that a target needs remains a target.
+
+- google-deepmind/formal-papers (commit `73c76b4ba`), in
+  `PaperLib/Dynamics/IteratedFunctionSystem/`, proves without `sorry`: existence and uniqueness of
+  the attractor of a metric graph-directed system (`Dynamics.existsUnique_gdAttractor`,
+  `MetricGraphDirected.lean`), which is why 3.2 is not a target; for contracting similarities of any
+  finite-dimensional real inner product space, that the open set condition implies the strong one
+  (`Dynamics.satisfiesMetricSOSC_of_satisfiesOSC_inner`, `DimensionBounds/Coincidence.lean`) and
+  that it gives `μH[s] K ≠ 0` and `dimH K = s`
+  (`Dynamics.dimensions_eq_similarityDim_of_satisfiesOSC_inner`, same file); on the line, the same
+  implication (`Dynamics.satisfiesSOSC_of_satisfiesOSC`, `OpenSetCondition/StrongOSC.lean`) and, at
+  `Σ rᵢ = 1`, that the open set condition holds if and only if the attractor has positive Lebesgue
+  measure, and that positive measure gives a nonempty interior
+  (`Dynamics.satisfiesOSC_iff_volume_attractor_pos`,
+  `Dynamics.nonempty_interior_attractor_of_volume_pos`, `OpenSetCondition/SchiefMeasure.lean`); for
+  geometric graph-directed constructions (a simple graph, one similarity per ordered pair of
+  vertices, compact sets `J_v` with nonempty pairwise disjoint interiors), the strict monotonicity
+  and continuity of the Perron root in any metric space and its unique root in a finite-dimensional
+  real inner product space (`Dynamics.strictAnti_perronRoot_ggdcWeightMatrix`,
+  `Dynamics.continuous_perronRoot_ggdcWeightMatrix`,
+  `Dynamics.existsUnique_perronRoot_ggdcWeightMatrix_eq_one`,
+  `GeometricGraphDirected/Dimension.lean`), and there the Hausdorff dimension of the union of the
+  attractor sets (`Dynamics.dimH_ggdcAttractorUnion_eq`, `GeometricGraphDirected/LowerBound.lean`),
+  with no Hausdorff measure bounds and no dimension of a single `K_v`; and, in
+  `HomogeneousGraphDirected/MauldinWilliams.lean`, `1 ≤ Φ` for irreducible matrices of natural
+  numbers (`Dynamics.one_le_and_isIntegral_perronRoot_of_isIrreducible`) and the dimension of the
+  image of a Büchi-automaton language under similarities of one common ratio
+  (`Dynamics.dimH_language_eq_of_isIrreducible`).
+- google-deepmind/formal-papers-2026 (commit `061e36e45`) proves the measure form of Schief's
+  theorem, both directions, in doubling spaces: for surjective contracting similitudes of a
+  complete, doubling, normal and strongly regular semimetric `c` and the similarity dimension
+  `α > 0`, the open set condition (with a bounded open set) holds if and only if the attractor has
+  positive `α`-dimensional `c`-Hausdorff measure
+  (`Papers.arxiv_2608_16817.openSetCondition_iff_semimetricHausdorffMeasure_pos`,
+  `arxiv/2608.16817/Papers/arxiv_2608_16817/OpenSetNecessity.lean`); its specialisation to the
+  distance of a normed space and Mathlib's `μH` is not stated there. On the line, at similarity
+  dimension `1`, positive Lebesgue measure gives a nonempty interior and the open set condition
+  (`Papers.arxiv_2603_07575.theoremC_schief`,
+  `arxiv/2603.07575/Papers/arxiv_2603_07575/MainResults.lean`).
+- sascha2718/lean-fractal-geometry (commit `2f3f2589c`) proves the equivalence of the open and
+  strong open set conditions for every system of similarities of `ℝ` mapping `[0, 1]` into itself
+  (`BrownianImages.System.openSetCondition_iff_strongOpenSetCondition`,
+  `BrownianImages/Schief.lean`), and, for similarities of a metric space with `dimH E = s > 0`, that
+  `μH[s]` agrees with the `s`-dimensional Hausdorff content (an infimum over countable open covers)
+  on every subset of the self-similar set `E`
+  (`GeometricMeasureTheory.self_similar_measure_content`,
+  `GeometricMeasureTheory/QuasiSelfSimilar/SelfSimilar.lean`).
+
+What the targets add. 1.2 holds for maps with Lipschitz bounds and needs no dimension hypothesis.
+2.1 is the three-way equivalence for similarities of every finite-dimensional real normed space,
+with Mathlib's `μH` and an open set condition that does not require a bounded set; the outside
+results cover inner product spaces (open to strong) and semimetric spaces with surjective maps
+(measure to open). 2.2 gives `closure (interior K) = K` in every finite dimension, where the outside
+results give a nonempty interior on the line. 4.2 is stated for every multigraph in which each
+vertex is the source of an edge, with `1 ≤ Φ(0)`; 5.2 for strongly connected multigraphs, open sets
+in a normed space, and positive measure and dimension of each `K_v`. No outside statement of 1.3 or
+5.1 was found. Nero-17/LEAN-Formalisation-Moire-Pattern-Sierpinski-Gasket computes the Hausdorff
+dimension of one finite-state graph-directed family of gasket intersections by a path measure, not
+the general theorem. facebookresearch/atlas-lean (`MathlibExt/Dynamics/MoranDimension.lean`) proves
+Moran's equality, a FractalGeometry target. The definitions here are FractalGeometry's and our own;
+none is copied from these libraries.
 
 Hypotheses and generality:
 
