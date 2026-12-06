@@ -695,7 +695,7 @@ pairs `(S, λ)`, `S` an oriented smoothing of some orientation and `λ` a Lee co
 a basis, and these pairs are equinumerous with the orientations (Lee, *An endomorphism of the
 Khovanov invariant*, §4.4.3, Theorem 4.2 and Proposition 4.3; Rasmussen, §2.4, Theorem 2.2;
 Mackaay–Turner–Vaz, *A remark on Rasmussen's invariant of knots*, Proposition 2.3, for split
-separable parameters over `ℚ` and `F_p`). Prove `s_ō` is
+separable parameters over a field). Prove `s_ō` is
 `s_o` with the colours exchanged. Under the comparison of §5.2 this is the case `N = 2` of the
 generalized Lee theorem (EquivariantGlNLinkHomology §5.3), the orientation reversing `E`
 corresponding to the colouring of the components by roots that gives the components of `E` the
@@ -838,7 +838,7 @@ the filtration induced by §6.1; by Lee's theorem (§5.3 with `α = 1`, `β = 0`
 two. Let `s_min` and `s_max` be the least and greatest filtration degrees of nonzero elements of
 `H`. Prove `s_max = s_min + 2`, that `[s_o]` and `[s_ō]` have filtration degree `s_min`, and that
 one of `[s_o] + [s_ō]`, `[s_o] − [s_ō]` has filtration degree `s_max` (for the crossing-free unknot
-it is the sum `X + (1 − X) = 1`) (Rasmussen, §3, Proposition 3.3 and Lemma 3.5, in
+it is the sum `X + (1 − X) = 1`) (Rasmussen, §3, Proposition 3.3, Lemma 3.5 and Corollary 3.6, in
 Bar-Natan's theory). Define Rasmussen's invariant of the diagram, the integer
 `s^F(D) = s_min + 1`, for every field `F` and every planar oriented code `D` with one component.
 Prove:
@@ -886,7 +886,8 @@ Proposition 3.9, through Lemma 3.10), the invariance of `s^F` under reversal fro
 reversal, and `s^F(K₁ # K₂) = s^F(K₁) + s^F(K₂)` for knots in connected-sum position
 (`TauCeti.SmoothCircleEmbedding.IsConnectedSumPosition`) from the connected-sum
 isomorphism of §3.4 over `A_{1,0}` and its compatibility with the filtration and the Lee
-generators (Rasmussen, Proposition 3.11), together with the comparison of Tau Ceti's
+generators (Rasmussen, Proposition 3.11, proved through the short exact sequence of Lemma 3.8),
+together with the comparison of Tau Ceti's
 `TauCeti.SmoothCircleEmbedding.connectedSum` with the based connected sum of codes of
 KhovanovHomology §5.10.
 
@@ -955,7 +956,8 @@ all-`A` state, put `δ(D) = n₊(D) − s_A(D) + 1`. Prove Lee's thinness theore
 by induction on crossings through the skein sequence (KhovanovHomology §5.1), the resolutions of
 a reduced alternating diagram at a crossing being alternating and connected. Lee proves this over
 `ℚ` (Lee, Theorem 1.2, proved in §3.4 as Theorems 3.12–3.13). Her induction runs over every `R`:
-the two extreme corners of the cube are free of rank one over `R` (her Lemma 3.6), and the case
+the two extreme corners of the cube are free of rank one over `R` (her Lemma 3.6, stated over
+`ℚ`), and the case
 that she reduces to the mirror diagram through duality over a field (her Corollary 2.7) is the
 same argument at the opposite corner of the cube. Deduce `s^F(K) = δ(D)` for a knot with such a
 diagram (Rasmussen, Theorem 3, in this diagrammatic form), from §§6.2 and 7.1.
@@ -1162,11 +1164,12 @@ of its surface), §4.11 (the braid presentation of `T(p, q)`).
 ## References
 
 - D. Bar-Natan, *Khovanov's homology for tangles and cobordisms*, Geom. Topol. 9 (2005),
-  1443–1499: §§4, 9.3.
+  1443–1499: §§4, 9.3, in the numbering of arXiv:math/0410495v2.
 - D. Bar-Natan, S. Morrison, *The Karoubi envelope and Lee's degeneration of Khovanov homology*,
-  Algebr. Geom. Topol. 6 (2006), 1459–1469: §4, Lemma 4.1, Theorem 1.2.
+  Algebr. Geom. Topol. 6 (2006), 1459–1469: §4, Lemma 4.1, Theorem 1.2, in the numbering of
+  arXiv:math/0606542v3.
 - M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), 359–426:
-  §§2.2, 7.
+  §2.2 (formulas (13)–(15)), §7, in the numbering of arXiv:math/9908171v2.
 - M. Khovanov, *Link homology and Frobenius extensions*, Fund. Math. 190 (2006), 179–190: the paper
   has no numbered sections; Propositions 3–6, formula (5), Example 3 after Proposition 6, in the
   numbering of arXiv:math/0411447v2.
@@ -1176,15 +1179,18 @@ of its surface), §4.11 (the braid presentation of `T(p, q)`).
   the numbering of arXiv:math/0210213v3: §§3.4, 4, 4.4.3, Theorems 1.2, 3.12, 3.13, 4.2,
   Proposition 4.3, Definition 4.1, Lemma 3.6, Corollary 2.7.
 - L. Lewark, *Rasmussen's spectral sequences and the sl_N-concordance invariants*, Adv. Math. 260
-  (2014), 59–83: Proposition 2.6, in the numbering of arXiv:1310.3100.
+  (2014), 59–83: Proposition 2.6, in the numbering of arXiv:1310.3100v3.
 - L. Lewark, A. Lobb, *New quantum obstructions to sliceness*, Proc. Lond. Math. Soc. 112 (2016),
-  81–114: Theorem 1.2, in the numbering of arXiv:1501.07138.
+  81–114: Theorem 1.2 (the theorem of Mackaay, Turner and Vaz, stated with an `s` that is half of
+  Rasmussen's), in the numbering of arXiv:1501.07138v2.
 - M. Mackaay, P. Turner, P. Vaz, *A remark on Rasmussen's invariant of knots*, J. Knot Theory
-  Ramifications 16 (2007), 333–344: Propositions 2.3, 3.1, Theorem 4.2 and the erratum of
-  arXiv:math/0509692v2.
-- L. Piccirillo, *The Conway knot is not slice*, Ann. of Math. 191 (2020), 581–591.
+  Ramifications 16 (2007), 333–344: Propositions 2.3, 3.1, Theorem 4.2, in the numbering of
+  arXiv:math/0509692v2, whose erratum (added 29 June 2012) withdraws the proofs of Proposition 3.2
+  and Theorem 4.2.
+- L. Piccirillo, *The Conway knot is not slice*, Ann. of Math. 191 (2020), 581–591: Proposition 1.4,
+  Theorem 1.5, in the numbering of arXiv:1808.02923v1.
 - J. Rasmussen, *Khovanov homology and the slice genus*, Invent. Math. 182 (2010), 419–447: cited
   in the numbering of arXiv:math/0402131v1: §§2.4, 4.4, 5.2, Theorems 1, 3, 4, 2.1, 2.2,
-  Propositions 2.3, 3.3, 3.9, 3.11, 4.1, Lemmas 3.5, 3.10, Corollary 1.
+  Propositions 2.3, 3.3, 3.9, 3.11, 4.1, Lemmas 3.5, 3.8, 3.10, Corollaries 1, 3.6.
 - P. Turner, *Calculating Bar-Natan's characteristic two Khovanov homology*, J. Knot Theory
-  Ramifications 15 (2006), 1335–1356: Theorem 3.2.
+  Ramifications 15 (2006), 1335–1356: Theorems 3.1, 3.2, in the numbering of arXiv:math/0411225v3.
