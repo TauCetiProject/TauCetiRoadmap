@@ -5,28 +5,27 @@ another metric space extends to a `1`-Lipschitz map on the whole space, and *hyp
 family of closed balls `B[cᵢ, rᵢ]` with `dist cᵢ cⱼ ≤ rᵢ + rⱼ` for all `i, j` has a common point.
 The real line, nonempty closed intervals and `ℓ^∞(S)` are the basic examples; the Euclidean plane is
 not one. This roadmap builds the theory of these spaces and of Isbell's tight span (the injective
-hull) on Mathlib's metric spaces and `1`-Lipschitz maps. Its basic objects are *admissible*
+hull) on Mathlib's pseudometric spaces and `1`-Lipschitz maps. Its basic objects are *admissible*
 functions (`f x + f y ≥ dist x y`), *Katětov* functions (admissible and `1`-Lipschitz) and
 *extremal* functions (minimal admissible functions).
 
-The directions from hyperconvexity are proved in an outside Lean library, google-deepmind's
-formal-papers (see Scope): a hyperconvex metric space has `1`-Lipschitz extensions and retractions,
-it is isometric to the space of its extremal functions, and that space, Isbell's tight span, is
-hyperconvex and contains the space isometrically. They are cited, not restated. The headline
-theorems here are the rest.
+The headline theorems are these.
 
-- *The converses of Aronszajn–Panitchpakdi.* An injective space is hyperconvex, and a metric
-  space that is an absolute `1`-Lipschitz retract (every isometric embedding of it into a metric
-  space has a `1`-Lipschitz left inverse) is hyperconvex. With the cited directions, a metric
-  space is hyperconvex, injective and an absolute retract together or not at all, the last two
-  tested on spaces of any universe at least its own.
-- *Hyperconvex spaces.* A hyperconvex metric space is complete, geodesic and contractible. A
+- *Aronszajn–Panitchpakdi.* For a pseudometric space `Y` the following are equivalent: `Y` is
+  hyperconvex; `Y` is injective; every extremal function on `Y` is the distance function
+  `x ↦ dist x p` of a point `p`. A metric space is hyperconvex exactly when it is an absolute
+  `1`-Lipschitz retract: every isometric embedding of it into a metric space has a `1`-Lipschitz
+  left inverse. Hyperconvexity needs no universe; injectivity tested on spaces of any universe at
+  least that of `Y` is equivalent to it, and hyperconvexity gives extensions from spaces of every
+  universe.
+- *Hyperconvex spaces.* A hyperconvex pseudometric space is complete, geodesic and contractible. A
   bounded hyperconvex metric space has the fixed-point property: every `1`-Lipschitz self-map has a
   fixed point.
-- *Isbell's tight span as envelope.* For every metric space `X`, a `1`-Lipschitz self-map of the
-  tight span `T(X)` fixing the embedded points is the identity; no smaller hyperconvex subspace
-  contains `X`; and every such minimal hyperconvex extension of `X` is isometric to `T(X)` by
-  exactly one isometry over `X`.
+- *Isbell's tight span.* For every pseudometric space `X`, the extremal functions with the supremum
+  distance form a hyperconvex metric space `T(X)`, and `p ↦ dist · p` maps `X` into it preserving
+  distances. A `1`-Lipschitz self-map of `T(X)` fixing the embedded points is the identity; no
+  smaller hyperconvex subspace contains the image of `X`; and every such minimal hyperconvex
+  extension of `X` is isometric to `T(X)` by exactly one isometry over `X`.
 - *Hyperbolicity (Lang).* For `δ ≥ 0`, if `X` satisfies the four-point condition with constant
   `δ`, so does `T(X)`; if moreover `X` is nonempty and geodesic, every point of `T(X)` lies within
   `δ` of the embedded copy of `X`, up to any `ε > 0`.
@@ -35,19 +34,17 @@ The roadmap uses Tau Ceti's geodesic spaces (the class of CATZeroSpaces) and its
 embedding, and Mathlib's extension of Lipschitz maps into `ℓ^∞`, which is the injectivity of
 `ℓ^∞(S)` in function form.
 
-Layer 1 treats admissible, Katětov and extremal functions. Layer 2 proves that injective spaces
-and absolute retracts are hyperconvex. Layer 3 proves completeness, geodesics, contractibility and
-the fixed-point theorem. Layer 4 builds the tight span and proves that it is the injective
-envelope, unique up to isometry, and inherits hyperbolicity.
+Layer 1 treats admissible, Katětov and extremal functions. Layer 2 proves the equivalences of
+hyperconvexity, injectivity and absolute retracts. Layer 3 proves completeness, geodesics,
+contractibility and the fixed-point theorem. Layer 4 builds the tight span and proves that it is
+the injective envelope, unique up to isometry, and inherits hyperbolicity.
 
 ## Conventions
 
-- Layers 1 and 2 (functions, hyperconvexity, injectivity) are stated on Mathlib's
-  `PseudoMetricSpace`, where their routes work as written; absolute retracts, Layer 3 and Layer 4
-  are stated on `MetricSpace`, the generality of [PMG], [Lang] and the cited outside theorems.
-  A pseudometric space and its metric quotient have the same hyperconvexity and the same extremal
-  functions, so nothing beyond the metric case is lost there. Extended metrics are not treated.
-  Maps are `1`-Lipschitz in Mathlib's sense, `LipschitzWith 1`.
+- Spaces are Mathlib's `PseudoMetricSpace` unless a statement says `MetricSpace`; the metric case
+  is needed where a statement asks for equality of points (an absolute retract, the fixed point,
+  the isometry onto an envelope). Extended metrics are not treated. Maps are `1`-Lipschitz in
+  Mathlib's sense, `LipschitzWith 1`.
 - A real function `f` on `X` is *admissible* when `dist x y ≤ f x + f y` for all `x, y`; taking
   `x = y` gives `f ≥ 0`. It is a *Katětov function* when it is admissible and `1`-Lipschitz, and
   *extremal* when it is admissible and every admissible `g ≤ f` (pointwise) equals `f` (Mathlib's
@@ -67,16 +64,16 @@ envelope, unique up to isometry, and inherits hyperbolicity.
   in universe `u`: every isometry `ι : Y → Z` into a metric space `Z` in universe `v` has a
   `1`-Lipschitz `ρ : Z → Y` with `ρ (ι y) = y` for all `y`.
 - *Universes.* Hyperconvexity quantifies over subsets of `Y × ℝ` and needs no universe. The
-  theorems that injective spaces and absolute retracts are hyperconvex assume injectivity or the
-  retract property for test spaces in universe `max u v`, any `v`: the proofs embed `Y` into a
-  space built from `Y` (a one-point extension, `ℓ^∞(Y)`), lifted to that universe. The cited
-  extension theorem gives extensions from test spaces in every universe, smaller ones included.
-- *Tight span.* `TightSpan X`, for a metric space `X`, the set of extremal functions on `X` with
-  the supremum distance `dist f g = ⨆ x, |f x − g x|`. It is the subtype of Mathlib's `X →ᵤ ℝ`
-  (functions with the uniform extended distance) cut out by the Katětov and extremal conditions;
-  the Katětov condition follows from extremality (1.2) and is recorded so that the extended
-  distance is visibly finite, which makes `TightSpan X` a metric space. For empty `X` the tight
-  span is a single point (the empty function). `embed p` is the distance function `x ↦ dist x p`.
+  equivalences with injectivity and absolute retracts are stated for test spaces in universe
+  `max u v`, any `v`: the proofs embed `Y` into a space built from `Y` (a one-point extension,
+  `ℓ^∞(Y)`), lifted to that universe. Hyperconvexity gives extensions from test spaces in every
+  universe, smaller ones included.
+- *Tight span.* `TightSpan X`, the set of extremal functions on `X` with the supremum distance
+  `dist f g = ⨆ x, |f x − g x|`. It is the subtype of Mathlib's `X →ᵤ ℝ` (functions with the
+  uniform extended distance) cut out by the Katětov and extremal conditions; the Katětov condition
+  follows from extremality (1.2) and is recorded so that the extended distance is visibly finite,
+  which makes `TightSpan X` a metric space. For empty `X` the tight span is a single point (the
+  empty function). `embed p` is the distance function `x ↦ dist x p`.
 - *Hyperbolicity.* `IsFourPointHyperbolic δ X`:
   `dist w x + dist y z ≤ max (dist w y + dist x z) (dist x y + dist w z) + δ` for all points.
   This is the convention of [Lang]. [PMG] writes `+ 2δ` in place of `+ δ`, so its constant is half
@@ -163,55 +160,26 @@ Mathlib `Minimal`, `zorn_le_nonempty₀`, `LipschitzWith`.
 
 ## Layer 2: hyperconvexity and injectivity
 
+### 2.1 Hyperconvex spaces are injective
+
 Define `Hyperconvex`, `IsInjectiveMetric` and `IsAbsoluteLipschitzRetract` as in the Conventions.
+Prove that a hyperconvex pseudometric space is injective for pseudometric test spaces of every
+universe (`Hyperconvex.isInjectiveMetric`).
 
-*Cited, not targets.* For a metric space `Y`, google-deepmind's formal-papers proves in
-`PaperLib/Topology/MetricSpace/IsbellHull.lean` (see Scope): a hyperconvex `Y` has `K`-Lipschitz
-extensions of maps from subsets of pseudometric spaces of every universe
-(`Metric.IsHyperconvex.exists_lipschitzWith_extend`), hence is injective in the sense here, for
-test spaces of every universe; it has a `1`-Lipschitz left inverse for every isometry into a
-pseudometric space (`Metric.IsHyperconvex.exists_lipschitzWith_retraction`), hence is an absolute
-`1`-Lipschitz retract; and it is hyperconvex exactly when every extremal function on it is a
-distance function (`Metric.isHyperconvex_iff_surjective_isbellEmbedding`, with extremality in the
-approximate form of 1.2). Its `Metric.IsHyperconvex` asks the ball condition for families with
-nonnegative radii, which the families of `Hyperconvex` have automatically (the pair
-`((c, r), (c, r))` gives `0 ≤ 2r`), so the two predicates agree on metric spaces. The extension
-theorem takes a map on the whole space, Lipschitz on `s`: a map `f : s → Y` becomes one by sending
-the points outside `s` to a point of `Y`, which exists because the empty family of balls has a
-common point. Below, "the cited extension theorem" and "the cited retraction theorem" mean these
-two declarations, applied in this way.
+*Route.* ([PMG, Thm. 3.14, (c) implies (a), pp. 35–36]; [Lang, p. 7].) Let `X` be a pseudometric
+space, `s ⊆ X` and `f : s → Y` `1`-Lipschitz. Consider pairs `(t, g)` with `s ⊆ t ⊆ X` and
+`g : t → Y` `1`-Lipschitz extending `f`, ordered by extension. A chain has an upper bound on the
+union of its domains (two members agree where both are defined, and any two points of the union
+lie in one member), and `(s, f)` is a member; Zorn's lemma gives a maximal `(t, g)`. If `b ∉ t`,
+take `S = {(g a, dist a b) : a ∈ t}`; it satisfies the hypothesis of hyperconvexity, since
+`dist (g a) (g a') ≤ dist a a' ≤ dist a b + dist a' b`. A common point `y` (any point if `t` is
+empty) has `dist y (g a) ≤ dist a b` for all `a ∈ t`, so `g` extended by `b ↦ y` is
+`1`-Lipschitz on `t ∪ {b}`, against maximality. Hence `t = X`.
 
-### 2.1 Injective spaces are hyperconvex
-
-Prove that a pseudometric space `Y` in universe `u` that is injective for pseudometric test
-spaces in universe `max u v` is hyperconvex (`IsInjectiveMetric.hyperconvex`).
-
-*Route.* ([PMG, Thm. 3.14, pp. 35–36], the steps (a) to (b) to (c), written here for real-valued
-functions.) *Every extremal function is a distance function.* With `X` the lift of a point to
-universe `max u v` and `s = ∅`, injectivity gives a map into `Y`, so `Y` is nonempty. Let `f` be
-extremal. On `Option Y` put the pseudometric that is `dist` on `Y`, `0` on the new point and
-`f y` between the new point and `y`; the triangle inequalities are `f y ≤ f y' + dist y y'` (1.2,
-`f` is `1`-Lipschitz) and `dist y y' ≤ f y + f y'` (admissibility). Lift it to universe `max u v`
-(Mathlib's pseudometric on `ULift`) and extend the identity of the copy of `Y`: the image `p` of
-the new point has `dist y p ≤ f y` for all `y`. Since `dist · p` is admissible and `f` is
-minimal, `f = dist · p`. *Hyperconvexity.* `Y` is nonempty, which settles `S = ∅`. For nonempty
-`S` satisfying the hypothesis of hyperconvexity, every radius is nonnegative, and
-`s y = inf_{(c, r) ∈ S} (r + dist c y)` is finite and admissible:
-`s y + s y' = inf (r + r' + dist c y + dist c' y')`, which is at least
-`inf (dist c c' + dist c y + dist c' y') ≥ dist y y'`. By 1.1 some extremal `f ≤ s`, and the first
-step gives `p` with `f = dist · p`; then `dist c p = f c ≤ s c ≤ r` for every `(c, r) ∈ S`, so
-`p` is a common point.
-
-*Needs:* 1.1, 1.2; Mathlib `ULift` pseudometric, `Minimal`.
+*Needs:* Mathlib `zorn_le_nonempty₀`, `LipschitzWith.of_dist_le'`.
 
 **Checks.**
 
-- The empty space is neither injective (no map from a point into it) nor hyperconvex (the empty
-  family has no common point); a one-point space is both.
-- The two-point space `{v, w}` with `dist v w = 1` is not injective: its extremal function
-  `(½, ½)` is neither `dist · v = (0, 1)` nor `dist · w = (1, 0)`, so the first step fails; and it
-  is not hyperconvex, since the balls `B[v, ½]` and `B[w, ½]` satisfy the hypothesis and are
-  disjoint.
 - `(ℝ², ℓ^∞)` meets the condition for the centres `(0, 0)`, `(2, 0)`, `(1, 2)` with radii `1`, `1`,
   `3/2` (the pairwise `ℓ^∞` distances `2, 2, 2` are at most the radius sums `2, 5/2, 5/2`) at the
   common point `(1, 1/2)`. The Euclidean plane with the same data is not hyperconvex: the
@@ -222,52 +190,84 @@ step gives `p` with `f = dist · p`; then `dist c p = f c ≤ s c ≤ r` for eve
   vacuously, as no function from a nonempty `X` to it exists; with `f : s → Y` and `s = ∅`, the
   extension asks for a map `X → Y`, and the empty `Y` fails, as it fails hyperconvexity.
 
-### 2.2 Absolute `1`-Lipschitz retracts are hyperconvex
+### 2.2 The Aronszajn–Panitchpakdi equivalences
 
-Prove that a metric space `Y` in universe `u` that is an absolute `1`-Lipschitz retract for metric
-spaces of universe `max u v` is hyperconvex (`IsAbsoluteLipschitzRetract.hyperconvex`).
+Prove that for a pseudometric space `Y` in universe `u` and any universe `v` the following are
+equivalent (`tfae_hyperconvex`): (1) `Y` is hyperconvex; (2) `IsInjectiveMetric.{u, max u v} Y`;
+(3) for every extremal `f` on `Y` there is a point `p` with `f = dist · p`.
 
-*Route.* ([Lang, Prop. 2.2, p. 7].) With the empty map into the lift of a point, the retraction
-shows `Y` nonempty; fix `z₀ ∈ Y`. Tau Ceti's `TauCeti.kuratowskiEmbedding z₀` is an isometry into
-`Y →ᵇ ℝ` (`TauCeti.isometry_kuratowskiEmbedding`); forgetting continuity is an isometry of
-`Y →ᵇ ℝ` into `ℓ^∞(Y, ℝ)`, as both norms are the supremum of `|f x|`. Call the composite `k`, and
-let `ρ` be a `1`-Lipschitz left inverse of the lift of `k` to universe `max u v`. Given a
-pseudometric space `X` in universe `max u v`, `s ⊆ X` and a `1`-Lipschitz `f : s → Y`, the
-function on `X` equal to `k ∘ f` on `s` and `0` elsewhere is `1`-Lipschitz on `s`; Mathlib's
+*Route.* ([PMG, Thm. 3.14, pp. 35–36]; the step (3) to (1) is written here for real-valued
+functions.) (1) to (2) is 2.1. *(2) to (3).* With `X` the lift of a point to universe `max u v`
+and `s = ∅`, (2) gives a map into `Y`, so `Y` is nonempty. Let `f` be extremal. On `Option Y`
+put the pseudometric that is `dist` on `Y`, `0` on the new point and `f y` between the new point
+and `y`; the triangle inequalities are `f y ≤ f y' + dist y y'` (1.2, `f` is `1`-Lipschitz) and
+`dist y y' ≤ f y + f y'` (admissibility). Lift it to universe `max u v` (Mathlib's pseudometric on
+`ULift`) and apply (2) to the identity of the copy of `Y`: the image `p` of the new point has
+`dist y p ≤ f y` for all `y`. Since `dist · p` is admissible and `f` is minimal, `f = dist · p`.
+*(3) to (1).* If `Y` is empty, the empty function is extremal and (3) gives a point, which is
+absurd; so `Y` is nonempty, which settles `S = ∅`. For nonempty `S` satisfying the hypothesis of
+hyperconvexity, every radius is nonnegative, and `s y = inf_{(c, r) ∈ S} (r + dist c y)` is
+finite and admissible:
+`s y + s y' = inf (r + r' + dist c y + dist c' y')`, which is at least
+`inf (dist c c' + dist c y + dist c' y') ≥ dist y y'`. By 1.1 some extremal `f ≤ s`, and (3)
+gives `p` with `f = dist · p`; then `dist c p = f c ≤ s c ≤ r` for every `(c, r) ∈ S`, so `p` is
+a common point.
+
+*Needs:* 1.1, 1.2, 2.1; Mathlib `ULift` pseudometric, `Minimal`.
+
+**Checks.**
+
+- The empty space satisfies none of (1), (2), (3), and a one-point space satisfies all three.
+- (3) fails on the two-point space `{v, w}` with `dist v w = 1`: the extremal function `(½, ½)` is
+  neither `dist · v = (0, 1)` nor `dist · w = (1, 0)`; and the space is not hyperconvex, since the
+  balls `B[v, ½]` and `B[w, ½]` satisfy the hypothesis and are disjoint.
+
+### 2.3 Absolute `1`-Lipschitz retracts
+
+Prove that a metric space `Y` in universe `u` is an absolute `1`-Lipschitz retract for metric
+spaces of universe `max u v` if and only if it is hyperconvex
+(`isAbsoluteLipschitzRetract_iff_hyperconvex`).
+
+*Route.* ([Lang, Prop. 2.2, p. 7].) *If.* Let `ι : Y → Z` be an isometry; it is injective because
+`Y` is a metric space. The map `ι y ↦ y` on the subspace `range ι` is `1`-Lipschitz, and 2.1 with
+`X = Z` extends it to `ρ : Z → Y`. *Only if.* With the empty map into the lift of a point, the
+retraction shows `Y` nonempty; fix `z₀ ∈ Y`. Tau Ceti's `TauCeti.kuratowskiEmbedding z₀` is an
+isometry into `Y →ᵇ ℝ` (`TauCeti.isometry_kuratowskiEmbedding`); forgetting continuity is an
+isometry of `Y →ᵇ ℝ` into `ℓ^∞(Y, ℝ)`, as both norms are the supremum of `|f x|`. Call the composite
+`k`, and let `ρ` be a `1`-Lipschitz left inverse of the lift of `k` to universe `max u v`. Given a
+pseudometric space `X`, `s ⊆ X` and a `1`-Lipschitz `f : s → Y`, the function on `X` equal to
+`k ∘ f` on `s` and `0` elsewhere is `1`-Lipschitz on `s`; Mathlib's
 `LipschitzOnWith.extend_lp_infty` extends it to a `1`-Lipschitz `G : X → ℓ^∞(Y, ℝ)`, and `ρ ∘ G`
-(through the lift) extends `f`. So `Y` is injective for test spaces in universe `max u v`, and
-2.1 makes it hyperconvex.
+(through the lift) extends `f`. So `Y` satisfies (2) of 2.2, and 2.2 makes it hyperconvex.
 
-*Needs:* 2.1; Tau Ceti `TauCeti.kuratowskiEmbedding`, `TauCeti.isometry_kuratowskiEmbedding`;
+*Needs:* 2.1, 2.2; Tau Ceti `TauCeti.kuratowskiEmbedding`, `TauCeti.isometry_kuratowskiEmbedding`;
 Mathlib `LipschitzOnWith.extend_lp_infty`, `memℓp_infty`, `lp.norm_eq_ciSup`,
 `BoundedContinuousFunction.norm_eq_iSup_norm`, `Isometry.injective`.
 
 **Checks.**
 
-- Why `MetricSpace`: in the pseudometric space with two points at distance `0`, the
+- Hypothesis `MetricSpace`: in the pseudometric space with two points at distance `0`, the
   isometry onto a single point of a metric space identifies them, so no left inverse exists,
   though the space is hyperconvex (every ball contains both points).
-- The converse is the cited retraction theorem; the two-point space `{v, w}` at distance `1` is
-  not a retract of its isometric copy `{0, 1} ⊆ ℝ` inside `[0, 1]`: a `1`-Lipschitz retraction of
-  `[0, 1]` onto `{0, 1}` would be a continuous surjection of a connected space onto a
-  disconnected one.
+- The two-point space `{v, w}` at distance `1`, not hyperconvex by 2.2's Check, is not a retract
+  of its isometric copy `{0, 1} ⊆ ℝ` inside `[0, 1]`: a `1`-Lipschitz retraction of `[0, 1]` onto
+  `{0, 1}` would be a continuous surjection of a connected space onto a disconnected one.
 
 ### Examples
 
-- `ℓ^∞(S, ℝ)` is hyperconvex for every type `S`: `LipschitzOnWith.extend_lp_infty` gives the
-  injectivity of 2.1 after extending a map on `s` by `0`. In particular `ℝ` and `(ℝⁿ, ℓ^∞)`,
-  isometric to `ℓ^∞(Unit, ℝ)` and `ℓ^∞(Fin n, ℝ)`, are hyperconvex.
+- `ℓ^∞(S, ℝ)` is hyperconvex for every type `S`: `LipschitzOnWith.extend_lp_infty` gives (2) of
+  2.2 after extending a map on `s` by `0`. In particular `ℝ` and `(ℝⁿ, ℓ^∞)`, isometric to
+  `ℓ^∞(Unit, ℝ)` and `ℓ^∞(Fin n, ℝ)`, are hyperconvex.
 
 ### Dependencies
 
-Layer 1; Tau Ceti `TauCeti.kuratowskiEmbedding`; Mathlib `LipschitzOnWith.extend_lp_infty`, `lp`;
-the cited PaperLib theorems.
+Layer 1; Tau Ceti `TauCeti.kuratowskiEmbedding`; Mathlib `LipschitzOnWith.extend_lp_infty`, `lp`.
 
 ## Layer 3: properties of hyperconvex spaces
 
 ### 3.1 Completeness, geodesics, contractibility
 
-Prove that a hyperconvex metric space is complete, geodesic in the sense of Tau Ceti's
+Prove that a hyperconvex pseudometric space is complete, geodesic in the sense of Tau Ceti's
 `TauCeti.IsGeodesicSpace`, and contractible
 (`Hyperconvex.completeSpace_isGeodesicSpace_contractibleSpace`).
 
@@ -275,20 +275,21 @@ Prove that a hyperconvex metric space is complete, geodesic in the sense of Tau 
 `(xₙ)` be Cauchy and `εₙ = sup_{m ≥ n} dist xₙ xₘ`, finite by `cauchySeq_bdd` and tending to `0`.
 For `n ≤ m`, `dist xₙ xₘ ≤ εₙ ≤ εₙ + εₘ`, so the balls `B[xₙ, εₙ]` have a common point `x`, and
 `dist xₙ x ≤ εₙ → 0`; `Metric.complete_of_cauchySeq_tendsto` concludes. *Geodesic* ([Lang,
-pp. 5–6]). Let `ℓ = dist x y`. If `ℓ = 0`, then `x = y` and the constant curve is a geodesic
-segment. If `ℓ > 0`, the map `0 ↦ x`, `ℓ ↦ y` on `{0, ℓ} ⊆ ℝ` is `1`-Lipschitz; the cited
-extension theorem (Layer 2) extends it to a `1`-Lipschitz `g : ℝ → Y`, and `γ t = g (t ℓ)`
+pp. 5–6]). Let `ℓ = dist x y`. If `ℓ = 0`, the curve equal to `x` on `[0, 1)` and to `y` from `1`
+on is a geodesic segment, all distances being `0`. If `ℓ > 0`, the map `0 ↦ x`, `ℓ ↦ y` on
+`{0, ℓ} ⊆ ℝ` is `1`-Lipschitz; 2.1 extends it to a `1`-Lipschitz `g : ℝ → Y`, and `γ t = g (t ℓ)`
 has, for `0 ≤ s ≤ t ≤ 1`, `dist (γ s) (γ t) ≤ (t − s) ℓ` and
 `ℓ ≤ dist x (γ s) + dist (γ s) (γ t) + dist (γ t) y ≤ s ℓ + (t − s) ℓ + (1 − t) ℓ = ℓ`, so every
 inequality is an equality and `γ` is a geodesic segment. *Contractible* ([Lang, p. 7]; [PMG,
 semisolution 3.3(c), p. 78]). `Y` is nonempty; fix `z₀` and the isometry `k : Y → ℓ^∞(Y, ℝ)` of
-2.2's route. The cited retraction theorem (Layer 2) gives a `1`-Lipschitz `ρ : ℓ^∞(Y, ℝ) → Y`
-with `ρ (k y) = y`. Put `H(t, y) = ρ ((1 − t) • k y)` for `t ∈ [0, 1]`. Then
-`dist (H(t, y)) (H(t', y')) ≤ ‖(1 − t) • k y − (1 − t') • k y'‖`, so `H` is continuous on
-`[0, 1] × Y`; it joins the identity to the constant `ρ 0`, and
-`contractible_iff_id_nullhomotopic` concludes.
+2.3. Choosing for each point of `range k` a preimage gives a `1`-Lipschitz map on `range k`, and
+2.1 extends it to `ρ : ℓ^∞(Y, ℝ) → Y` with `dist (ρ (k y)) y = 0`. Put `H(0, y) = y` and
+`H(t, y) = ρ ((1 − t) • k y)` for `t ∈ (0, 1]`. In every case
+`dist (H(t, y)) (H(t', y')) ≤ ‖(1 − t) • k y − (1 − t') • k y'‖` (for `t = 0` through
+`dist y (ρ (k y)) = 0`), so `H` is continuous on `[0, 1] × Y`; it joins the identity to the
+constant `ρ 0`, and `contractible_iff_id_nullhomotopic` concludes.
 
-*Needs:* the cited extension and retraction theorems (PaperLib); Tau Ceti `TauCeti.IsGeodesicSpace`, `TauCeti.IsGeodesicSegment`,
+*Needs:* 2.1; Tau Ceti `TauCeti.IsGeodesicSpace`, `TauCeti.IsGeodesicSegment`,
 `TauCeti.kuratowskiEmbedding`, `TauCeti.isometry_kuratowskiEmbedding`; Mathlib `cauchySeq_bdd`,
 `Metric.complete_of_cauchySeq_tendsto`, `contractible_iff_id_nullhomotopic`,
 `ContinuousMap.Homotopy`.
@@ -346,8 +347,7 @@ in every `Yₙ`. Then `s y ∈ Yₙ` and `dist (s y) y ≤ 2⁻ⁿ D` for all `n
 
 ### Dependencies
 
-Layer 2 and its cited theorems; Tau Ceti `TauCeti.IsGeodesicSpace`; Mathlib `ContractibleSpace`,
-`Metric.diam`.
+Layer 2; Tau Ceti `TauCeti.IsGeodesicSpace`; Mathlib `ContractibleSpace`, `Metric.diam`.
 
 ## Layer 4: the tight span
 
@@ -355,31 +355,24 @@ Layer 2 and its cited theorems; Tau Ceti `TauCeti.IsGeodesicSpace`; Mathlib `Con
 
 Define `TightSpan X`, its metric, its coercion to functions `TightSpan.toFun` and
 `TightSpan.embed` as in the Conventions. Prove that the distance of `TightSpan X` is the supremum
-distance, `dist f g = ⨆ x, |f x − g x|` (`TightSpan.dist_eq_iSup`).
+distance, `dist f g = ⨆ x, |f x − g x|` (`TightSpan.dist_eq_iSup`); that the distance from `f` to
+`embed p` is the value `f p` (`TightSpan.dist_embed`); and that `embed` preserves distances
+(`TightSpan.isometry_embed`).
 
 *Route.* ([Lang, (3.2), p. 10]; [PMG, p. 37, ➊].) The distance is the real part of the uniform
 extended distance `⨆ x, edist (f x) (g x)` (`UniformFun.edist_def`), which is finite: for any
 `p`, 1.2 and admissibility give `|f x − g x| ≤ f p + g p` (`f x ≤ f p + dist x p` and
 `dist x p ≤ g x + g p`, and symmetrically). So the real part equals `⨆ x, |f x − g x|`, a supremum
-bounded above; for empty `X` both sides are `0`.
+bounded above; for empty `X` both sides are `0`. For extremal `f` and a point `p`, 1.2 gives
+`f x − f p ≤ dist x p` and admissibility gives `dist x p ≤ f x + f p`, so
+`|f x − dist x p| ≤ f p` for every `x`, with equality at `x = p`; by the first statement this is
+`dist f (embed p) = f p`. With `f = embed q` it gives `dist (embed q) (embed p) = dist p q`, and
+`Isometry.of_dist_eq` makes `embed` an isometry (in Mathlib's sense, which does not ask for
+injectivity: points at distance `0` in a pseudometric `X` go to one point). An extremal function
+is a Katětov function by 1.2, so every extremal function on `X` is a point of `TightSpan X`.
 
-*Needs:* 1.2; Mathlib `UniformFun.edist_def`, `EMetricSpace.toMetricSpace`, `ENNReal.toReal_iSup`.
-
-*Cited, not targets: the embedding and Isbell's theorem.* PaperLib's `Metric.IsbellHull X`
-(`IsbellHull.lean`, for a metric space `X`) is the type of functions satisfying
-`Metric.IsExtremal` (admissible, and for every `x` and `ε > 0` some `y` has
-`f x − ε < dist x y − f y`) with the distance `⨆ x, |f x − g x|` (`Metric.IsbellHull.dist_def`).
-By 1.2 (and, for the Katětov part, PaperLib's lemma that functions satisfying
-`Metric.IsExtremal` are `1`-Lipschitz) a function is extremal in the sense here exactly when it
-satisfies `Metric.IsExtremal`, so `f ↦ f` is a bijection of
-`TightSpan X` onto `Metric.IsbellHull X`; it is an isometry by 4.1, and it sends `embed p` to
-`Metric.isbellEmbedding p` (the function `y ↦ dist p y`, equal to `dist · p`). Along it, PaperLib
-gives: `dist f (embed p) = f p` (`Metric.dist_isbellEmbedding_eq`); `embed` is an isometry
-(`Metric.isometry_isbellEmbedding`); and `TightSpan X` is hyperconvex (Isbell's theorem,
-`Metric.isHyperconvex_isbellHull`, moved along the isometry by `IsometryEquiv.isHyperconvex_iff`,
-with the agreement of the two hyperconvexity predicates of Layer 2). Every extremal function is a
-point of `TightSpan X`, as it is a Katětov function by 1.2. The routes below cite these as
-"(cited, 4.1)".
+*Needs:* 1.2; Mathlib `UniformFun.edist_def`, `EMetricSpace.toMetricSpace`, `ENNReal.toReal_iSup`,
+`Isometry.of_dist_eq`.
 
 **Checks.**
 
@@ -393,15 +386,37 @@ point of `TightSpan X`, as it is a Katětov function by 1.2. The routes below ci
   `(f p, f q, f x, f y) = (1 + b, 1 − b, 1 + a, 1 − a)` with `|a| + |b| ≤ 1`, and the distance is
   `max (|a − a'|, |b − b'|)`: the rhombus `|a| + |b| ≤ 1` with the `ℓ^∞` distance ([PMG,
   semisolution 3.21(c), pp. 80–81]; exact enumeration on the grid of step `1/4`).
+- The distance is finite although extremal functions are unbounded on unbounded `X`:
+  `|f x − g x| ≤ f p + g p` for any `p`.
+
+### 4.2 Isbell's theorem
+
+Prove that `TightSpan X` is hyperconvex for every pseudometric space `X` (`hyperconvex_tightSpan`).
+
+*Route.* ([PMG, Prop. 3.23 and Lemma 3.24, pp. 38–39].) Write `T = TightSpan X` and `ē = embed`.
+By 2.2, (3) to (1), it suffices that every extremal `σ` on `T` is a distance function.
+*Restriction.* `s₀ = σ ∘ ē` is extremal on `X`. It is admissible, as `ē` is an isometry (4.1).
+Suppose an admissible `s ≤ s₀` has `s p < s₀ p`. Let `σ̄` equal `σ` off the point `ē p` and `s p`
+at it. For `f ≠ ē p`, given `ε > 0` take `q` with `f p + f q < dist p q + ε` (1.2); since `σ` is
+`1`-Lipschitz (1.2) and `dist f (ē q) = f q` (4.1),
+`σ f + s p ≥ σ (ē q) − f q + s p ≥ s q + s p − f q ≥ dist p q − f q > f p − ε`, so
+`σ̄ f + σ̄ (ē p) ≥ f p = dist f (ē p)`; at `f = ē p`, `2 s p ≥ 0`. So `σ̄` is admissible, `σ̄ ≤ σ`
+and `σ̄ ≠ σ`, against minimality. *The point.* By 4.1 some `t ∈ T` has `t = s₀` as a function.
+For `f ∈ T` and `x ∈ X`: `s₀ x − f x = σ (ē x) − dist f (ē x) ≤ σ f`, and admissibility of `σ`
+gives `f x − s₀ x ≤ σ f`; so `dist t f ≤ σ f` by 4.1 (for empty `X`, `dist t f = 0 ≤ σ f`). As
+`dist t ·` is admissible and `σ` minimal, `σ = dist · t`.
+
+*Needs:* 1.2, 2.2, 4.1.
+
+**Checks.**
+
 - The tight span of the four-point space with distances `d(1,2) = 5`, `d(1,3) = 7`, `d(1,4) = 6`,
   `d(2,3) = 6`, `d(2,4) = 9`, `d(3,4) = 5`: the opposite-pair sums are `16, 12, 10`; there are 8
   extremal vertices, the four distance functions and four vertices of a rectangle whose sides,
   `2 = (16 − 12)/2` and `3 = (16 − 10)/2`, carry the `ℓ¹` distance (diagonal `5`), with whiskers of
   lengths `1, 2, 1, 2` to the four points (exact enumeration on the grid of step `1/2`).
-- The distance is finite although extremal functions are unbounded on unbounded `X`:
-  `|f x − g x| ≤ f p + g p` for any `p`.
 
-### 4.2 The injective envelope
+### 4.3 The injective envelope
 
 Define `IsInjectiveEnvelope e` for an isometry `e : X → E` into a metric space: `E` is hyperconvex
 and the only hyperconvex subspace of `E` containing `range e` is `E`. Prove that `embed` is an
@@ -409,16 +424,14 @@ injective envelope and that a `1`-Lipschitz `L : T → T` fixing every `embed x`
 (`isInjectiveEnvelope_embed`).
 
 *Route.* ([Lang, Thm. 3.3(1)(2), pp. 12–13]; [PMG, Thm. 3.27, pp. 39–40].) *Rigidity.* For `f ∈ T`
-and `g = L f`, `g x = dist g (ē x) = dist (L f) (L (ē x)) ≤ dist f (ē x) = f x` (cited, 4.1), so
-`g ≤ f`;
+and `g = L f`, `g x = dist g (ē x) = dist (L f) (L (ē x)) ≤ dist f (ē x) = f x` by 4.1, so `g ≤ f`;
 `g` is admissible and `f` minimal, so `g = f` as functions, hence as points (a point of `T` is its
-function with the two conditions). *Envelope.* `ē` is an isometry and `T` is hyperconvex (cited,
-4.1). If `S ⊇ range ē` is hyperconvex, the cited extension theorem (Layer 2), with the metric
-space `S` as target, extends the identity of `S` to a `1`-Lipschitz `w : T → S`; the map `w`
-followed by the inclusion fixes every `ē x`, so it is the identity and every point of `T` lies in
-`S`.
+function with the two conditions). *Envelope.* `ē` is an isometry (4.1) and `T` is hyperconvex
+(4.2). If `S ⊇ range ē` is hyperconvex, 2.1 extends the identity of `S` to a `1`-Lipschitz
+`w : T → S`; the map `L = w` followed by the inclusion fixes every `ē x`, so it is the identity and
+every point of `T` lies in `S`.
 
-*Needs:* 1.2; the cited extension theorem and the cited facts of 4.1 (PaperLib).
+*Needs:* 2.1, 4.1, 4.2.
 
 **Checks.**
 
@@ -428,24 +441,22 @@ followed by the inclusion fixes every `ē x`, so it is the identity and every po
   tight span is the rhombus `|a| + |b| ≤ 1` of 4.1's Check (the distances agree with the `K₂,₂`
   space), a proper hyperconvex subspace.
 
-### 4.3 Uniqueness of the envelope
+### 4.4 Uniqueness of the envelope
 
 Prove that if `e : X → E` is an injective envelope, with `E` a metric space in any universe, then
 exactly one isometry `ι` of `T` onto `E` has `ι (embed x) = e x` for all `x`
 (`IsInjectiveEnvelope.existsUnique_isometryEquiv`).
 
 *Route.* ([Lang, Thm. 3.3(3), p. 13]; [PMG, Thm. 3.27 and semisolution 3.28, pp. 40, 81].) The
-map `ē x ↦ e x` on `range ē` is well defined (`ē` is injective, an isometry of the metric space
-`X`) and isometric; the cited extension theorem (Layer 2; `E` is hyperconvex) extends it to a
-`1`-Lipschitz `I : T → E`. Likewise `e x ↦ ē x` extends to `J : E → T` (`T` is hyperconvex, cited
-in 4.1). `J ∘ I` fixes every `ē x`, so it is the identity (4.2), and
-`dist f g = dist (J (I f)) (J (I g)) ≤ dist (I f) (I g) ≤ dist f g`: `I` is isometric.
+map `ē x ↦ e x` on `range ē` is well defined (`ē x = ē x'` forces `dist x x' = 0`, hence
+`e x = e x'` in the metric space `E`) and isometric; 2.1 extends it to a `1`-Lipschitz `I : T → E`.
+Likewise `e x ↦ ē x` extends to `J : E → T`. `J ∘ I` fixes every `ē x`, so it is the identity
+(4.3), and `dist f g = dist (J (I f)) (J (I g)) ≤ dist (I f) (I g) ≤ dist f g`: `I` is isometric.
 Its range is isometric to `T`, hence hyperconvex, and contains `range e`, so it is `E`. Thus `I`
 is an isometry of `T` onto `E` over `X`. If `I'` is another, `I⁻¹ ∘ I'` is an isometry of `T`
-fixing every `ē x`, hence the identity (4.2).
+fixing every `ē x`, hence the identity (4.3).
 
-*Needs:* 4.2; the cited extension theorem and the cited facts of 4.1 (PaperLib); Mathlib
-`IsometryEquiv`.
+*Needs:* 2.1, 4.1, 4.3; Mathlib `IsometryEquiv`.
 
 **Checks.**
 
@@ -453,7 +464,7 @@ fixing every `ē x`, hence the identity (4.2).
   isometry over the two points is the identity; the reflection of the segment swaps the
   endpoints and is excluded.
 
-### 4.4 Hyperbolicity of the tight span
+### 4.5 Hyperbolicity of the tight span
 
 Define `IsFourPointHyperbolic δ X` as in the Conventions. Prove that for `δ ≥ 0`, if `X` is
 `δ`-hyperbolic, then `T` is `δ`-hyperbolic, and if moreover `X` is nonempty and geodesic, every
@@ -474,12 +485,11 @@ admissibility of `e` and `f`, `dist w y + dist x z − Σ ≤ e y + f z − g y 
 *Geodesic case.* Given `f ∈ T` and `ε > 0`, pick `x` and, by 1.2, `y` with
 `f x + f y < dist x y + ε`. On a geodesic segment from `x` to `y` take `v` with
 `dist x v ≤ f x` and `dist v y ≤ f y` (possible as `dist x y ≤ f x + f y`; `v = x` if
-`dist x y = 0`). The four-point inequality in `T` for `f, embed v, embed x, embed y` and the
-cited `dist f (embed p) = f p` of 4.1 give
+`dist x y = 0`). The four-point inequality in `T` for `f, embed v, embed x, embed y` and 4.1 give
 `f v + dist x y ≤ max (f x + dist v y, dist v x + f y) + δ ≤ f x + f y + δ < dist x y + ε + δ`, so
 `dist f (embed v) = f v < δ + ε`.
 
-*Needs:* 1.2, 4.1 and its cited facts; Tau Ceti `TauCeti.IsGeodesicSpace`,
+*Needs:* 1.2, 4.1; Tau Ceti `TauCeti.IsGeodesicSpace`,
 `TauCeti.IsGeodesicSegment.dist_source_apply`, `TauCeti.IsGeodesicSegment.dist_apply_target`.
 
 **Checks.**
@@ -488,10 +498,9 @@ cited `dist f (embed p) = f p` of 4.1 give
   one-point tight span fails `0 ≤ 0 + δ`.
 - Hypothesis nonempty in the second part: the empty space is geodesic and `δ`-hyperbolic, its
   tight span has a point, and no `embed x` exists.
-- The four-point space of 4.1's third Check has constant `16 − 12 = 4` (largest minus middle
-  pair sum), and the four-point constant of the 71 extremal functions of its tight span on the
-  grid of step `1/2` is again `4` (exact computation); the rhombus of 4.1 has constant
-  `2 = 4 − 2`.
+- The four-point space of 4.2's Check has constant `16 − 12 = 4` (largest minus middle pair
+  sum), and the four-point constant of the 71 extremal functions of its tight span on the grid of
+  step `1/2` is again `4` (exact computation); the rhombus of 4.1 has constant `2 = 4 − 2`.
 - A tree metric: `d(1,2) = 3`, `d(1,3) = 6`, `d(1,4) = 7`, `d(2,3) = 5`, `d(2,4) = 6`, `d(3,4) = 3`
   has pair sums `12, 12, 6`, constant `0`, and its tight span is a tree: two inner vertices at
   distance `3 = (12 − 6)/2` and no two-dimensional cell (exact computation).
@@ -501,134 +510,115 @@ cited `dist f (embed p) = f p` of 4.1 give
 - Tight spans of finite spaces are compact polyhedral complexes in `(ℝ^X, ℓ^∞)` ([Lang, p. 14];
   [PMG, Remarks after semisolution 3.21, p. 81]). The Checks above show a tripod (three points), a
   rectangle with four whiskers (pair sums `16, 12, 10`) and a tree (pair sums `12, 12, 6`).
-- For a finite metric space with four-point constant `0`, 4.4, 3.1 and the cited hyperconvexity
-  of 4.1 make the tight span a complete geodesic `0`-hyperbolic space containing the points.
+- For a finite space with four-point constant `0`, 4.5, 4.2 and 3.1 make the tight span a
+  complete geodesic `0`-hyperbolic space into which the points map preserving distances.
 
 ### Dependencies
 
-Layers 1–3; the cited PaperLib theorems; Mathlib `UniformFun`, `IsometryEquiv`; Tau Ceti
-`TauCeti.IsGeodesicSpace`.
+Layers 1–3; Mathlib `UniformFun`, `IsometryEquiv`; Tau Ceti `TauCeti.IsGeodesicSpace`.
 
 ## Scope and ownership
 
 - Mathlib owns the extension of real-valued and `ℓ^∞`-valued Lipschitz maps
   (`LipschitzOnWith.extend_real`, `LipschitzOnWith.extend_lp_infty`), which is the injectivity of
-  `ℝ` and `ℓ^∞(S, ℝ)` in function form, used in 2.2 and the Examples of Layer 2, not restated;
+  `ℝ` and `ℓ^∞(S, ℝ)` in function form, used in 2.3 and the Examples of Layer 2, not restated;
   `Metric.gromovProduct`; `ContractibleSpace`. It has no hyperconvex or injective metric spaces and
   no tight span.
 - Tau Ceti owns geodesic spaces and segments (`TauCeti.IsGeodesicSpace`,
-  `TauCeti.IsGeodesicSegment`) and the Fréchet–Kuratowski embedding into `X →ᵇ ℝ`, consumed in 2.2,
-  3.1 and 4.4. CATZeroSpaces uses the same geodesic class; nothing of either roadmap is restated
+  `TauCeti.IsGeodesicSegment`) and the Fréchet–Kuratowski embedding into `X →ᵇ ℝ`, consumed in 2.3,
+  3.1 and 4.5. CATZeroSpaces uses the same geodesic class; nothing of either roadmap is restated
   in the other.
-- Proved outside Tau Ceti, and therefore not targets (see *Prior formalization*): that a
-  hyperconvex metric space is injective (with `K`-Lipschitz extensions from test spaces of every
-  universe) and an absolute `1`-Lipschitz retract; that a metric space is hyperconvex exactly when
-  every extremal function is a distance function; that the tight span of a metric space contains
-  it isometrically, with `dist f (embed p) = f p`, and is hyperconvex (Isbell's theorem). Layer 2
-  and 4.1 say how the routes use them.
-- Not treated here: complete ℝ-trees are hyperconvex ([Lang, Prop. 2.1]) needs an ℝ-tree
-  predicate on Mathlib metric spaces; Tau Ceti's `Λ`-trees use a `Λ`-valued metric of their own.
-  Also not treated: the polyhedral structure of tight spans of finite spaces [Lang, §4];
-  Isbell's Banach-space structure on the hull of a normed space; finite, countable and
-  `n`-hyperconvexity and the Miesch–Pavón theorem [PMG, 3.17–3.19, 3.31]; the injective
-  normed spaces (`ℓ^∞ⁿ` in finite dimension, `C(K)` with `K` extremally disconnected); the
+- Not treated here: complete ℝ-trees are hyperconvex ([Lang, Prop. 2.1]) needs an ℝ-tree predicate
+  on Mathlib metric spaces. Also not treated: the polyhedral structure of tight spans of finite
+  spaces [Lang, §4]; Isbell's Banach-space structure on the hull of a normed space; finite,
+  countable and `n`-hyperconvexity and the Miesch–Pavón theorem [PMG, 3.17–3.19, 3.31]; the
+  injective normed spaces (`ℓ^∞ⁿ` in finite dimension, `C(K)` with `K` extremally disconnected); the
   equivariance of the hull under isometries and bicombings [Lang, Prop. 3.7, 3.8]; discretely
-  geodesic spaces in 4.4.
-- *Generality.* 2.1 and 2.2 assume injectivity or the retract property for test spaces in
-  universe `max u v`; for test spaces of a smaller universe the converse of the cited extension
-  theorem is not claimed. Absolute retracts and the fixed-point theorem (3.2) need a metric space,
-  by the Checks there. Layers 3 and 4 are stated for metric spaces, the generality of the sources
-  and of the cited theorems; for a pseudometric space the statements hold for its metric quotient,
-  which has the same hyperconvexity and extremal functions.
+  geodesic spaces in 4.5.
+- *Generality.* The equivalences of 2.2 and 2.3 are for test spaces in universe `max u v`.
+  Injectivity for test spaces of a smaller universe is implied by hyperconvexity (2.1), and its
+  converse is not claimed. The absolute retract characterisation (2.3) and the fixed-point theorem
+  (3.2) need a metric space, by the Checks there.
 - *Prior formalization, PaperLib.* The repository
   [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) (commit
   `73c76b4ba`, Apache-2.0; the files named here contain no `sorry`) proves in
-  `PaperLib/Topology/MetricSpace/IsbellHull.lean`, for metric spaces:
-  `Metric.IsHyperconvex.exists_lipschitzWith_extend` (Aronszajn–Panitchpakdi: `K`-Lipschitz
-  extensions into a hyperconvex metric space from subsets of pseudometric spaces of any universe);
-  `Metric.IsHyperconvex.exists_lipschitzWith_retraction` (`1`-Lipschitz left inverses of
-  isometries into pseudometric spaces); `Metric.isHyperconvex_iff_surjective_isbellEmbedding`
-  (hyperconvex exactly when every extremal function is a distance function) with
-  `Metric.IsHyperconvex.isometryEquivIsbellHull` (the resulting isometry onto the hull);
-  `Metric.isometry_isbellEmbedding`, `Metric.dist_isbellEmbedding_eq` and
-  `Metric.IsbellHull.dist_def` (the embedding into the hull `Metric.IsbellHull`, with the supremum
-  distance); `Metric.isHyperconvex_isbellHull` (Isbell's theorem); and
-  `Metric.compactSpace_isbellHull`. Its extremal functions (`Metric.IsExtremal`) are defined by the
+  `PaperLib/Topology/MetricSpace/IsbellHull.lean`, for metric spaces, the following targets of this
+  roadmap in other shapes: `K`-Lipschitz extensions into a hyperconvex metric space from subsets of
+  pseudometric spaces of any universe (`Metric.IsHyperconvex.exists_lipschitzWith_extend`; 2.1 for
+  metric `Y`); `1`-Lipschitz left inverses of isometries of a hyperconvex metric space into
+  pseudometric spaces (`Metric.IsHyperconvex.exists_lipschitzWith_retraction`; the "if" half of
+  2.3); hyperconvexity exactly when every extremal function is a distance function
+  (`Metric.isHyperconvex_iff_surjective_isbellEmbedding`, with
+  `Metric.IsHyperconvex.isometryEquivIsbellHull`; (1) ⇔ (3) of 2.2 for metric `Y`); the embedding
+  into the hull `Metric.IsbellHull`, its distance and `dist f (embed p) = f p`
+  (`Metric.isometry_isbellEmbedding`, `Metric.dist_isbellEmbedding_eq`,
+  `Metric.IsbellHull.dist_def`; 4.1 for metric `X`); and Isbell's theorem
+  (`Metric.isHyperconvex_isbellHull`; 4.2 for metric `X`). It also proves
+  `Metric.compactSpace_isbellHull`. That library is not a dependency of Tau Ceti, so these results
+  are stated here as targets, on `TightSpan X` and for pseudometric spaces, with routes from [PMG]
+  and [Lang] that do not use it. Its extremal functions (`Metric.IsExtremal`) are defined by the
   approximate equality of 1.2, not by minimality, and its `Metric.IsHyperconvex`
   (`AdmissibleHull.lean`) asks for nonnegative radii; the same file proves `ℝ`, `(ℝⁿ, ℓ^∞)` and
   `ℓ^∞(ℕ)` hyperconvex (`Metric.isHyperconvex_real`, `Metric.isHyperconvex_piLp_top`,
   `Metric.isHyperconvex_lp_top`). `InjectiveHull.lean` builds a second hull for nonempty metric
-  spaces, proves it complete (so completeness of hyperconvex metric spaces also follows by
-  combining the two files) and extends isometric group actions to it; `GromovHyperbolic.lean`
+  spaces, proves it complete and extends isometric group actions to it; `GromovHyperbolic.lean`
   defines `Metric.IsGromovHyperbolicWith` in the Gromov-product form, whose four-point form
   (`Metric.isGromovHyperbolicWith_iff_four_point`) is `IsFourPointHyperbolic` here with constant
   `2δ`. PaperLib does not prove that injective spaces or absolute retracts are hyperconvex,
   geodesics, contractibility, the fixed-point theorem, minimality or uniqueness of the hull, or
-  hyperbolicity of the hull: those are 2.1, 2.2, 3.1, 3.2, 4.2, 4.3 and 4.4 here. Its
-  `PaperLib/Topology/MetricSpace/QuasiMetric/HyperconvexHull.lean` and the formalisation of
-  Fujii's arXiv:2005.05311 in `google-deepmind/formal-papers-2020` treat `q`-hyperconvexity and
-  injectivity of quasi-metric spaces, a different notion (`ℝ` with `|x − y|` is not injective
-  there).
+  hyperbolicity of the hull ((2) ⇒ (1) and (3) ⇒ (1) of 2.2, the "only if" half of 2.3, 3.1, 3.2,
+  4.3, 4.4 and 4.5 here). Its `PaperLib/Topology/MetricSpace/QuasiMetric/HyperconvexHull.lean` and
+  the formalisation of Fujii's arXiv:2005.05311 in `google-deepmind/formal-papers-2020` treat
+  `q`-hyperconvexity and injectivity of quasi-metric spaces, a different notion (`ℝ` with `|x − y|`
+  is not injective there).
 - *Prior formalization, atlas-lean.* The repository `facebookresearch/atlas-lean` (commit
   `f99a5a5dc`; its licence file restricts use for machine-learning development) defines
   `Metric.IsDeltaHyperbolic` in `MathlibExt/Topology/MetricSpace/GromovHyperbolic.lean`,
   `δ`-hyperbolicity in the Gromov-product form with `0 ≤ δ` built in, which is the four-point
-  condition of 4.4 with constant `2δ`; proves Buneman's four-point theorem
+  condition of 4.5 with constant `2δ`; proves Buneman's four-point theorem
   `isTreeMetric_iff_fourPointCondition` in `MathlibExt/Combinatorics/SimpleGraph/TreeMetric.lean`,
   the combinatorial side of the tree-metric Example of Layer 4; and states, without proof, the
   Bandelt–Dress split decomposition in
   `WantedExt/Biology/ComputationalBiology/SplitDecompositionWanted.lean`, whose coherence
   condition is phrased through injective hulls of finite metrics. It has no hyperconvex spaces or
-  tight spans. The shared clones of cslib-frontier, LeanPool, math-proof/lemma,
-  Math-Formalization, formal-conjectures, physlib, lean-CA, lean-CKMA and lean-NASC contain no
-  hyperconvex spaces, injective metric spaces or tight spans.
+  tight spans.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
 - `Minimal` (`Mathlib/Order/Defs/Unbundled.lean`): the definition of `IsExtremal`.
-- `zorn_le_nonempty₀` (`Mathlib/Order/Zorn.lean`): 1.1, 3.2.
+- `zorn_le_nonempty₀` (`Mathlib/Order/Zorn.lean`): 1.1, 2.1, 3.2.
 - `LipschitzWith`, `LipschitzWith.of_le_add`, `LipschitzWith.of_dist_le'`
   (`Mathlib/Topology/EMetricSpace/Lipschitz.lean`, `Mathlib/Topology/MetricSpace/Lipschitz.lean`):
-  1.2, 2.1, 2.2.
+  1.2, 2.1, 2.3.
 - `LipschitzOnWith.extend_lp_infty` (`Mathlib/Topology/MetricSpace/Kuratowski.lean`;
-  `[PseudoMetricSpace α]`, any index type, any constant): 2.2 and the Examples of Layer 2.
+  `[PseudoMetricSpace α]`, any index type, any constant): 2.3 and the Examples of Layer 2.
 - `UniformFun` with its extended distance, `UniformFun.edist_def`, `UniformFun.edist_le`
   (`Mathlib/Topology/MetricSpace/UniformConvergence.lean`), `EMetricSpace.toMetricSpace`
   (`Mathlib/Topology/MetricSpace/Basic.lean`; finite extended distance), `ENNReal.toReal_iSup`:
   the definition of `TightSpan` and 4.1.
-- `lp`, `memℓp_infty`, `lp.norm_eq_ciSup` (`Mathlib/Analysis/Normed/Lp/lpSpace.lean`): 2.2,
+- `lp`, `memℓp_infty`, `lp.norm_eq_ciSup` (`Mathlib/Analysis/Normed/Lp/lpSpace.lean`): 2.3,
   3.1. `BoundedContinuousFunction.norm_eq_iSup_norm`
-  (`Mathlib/Topology/ContinuousMap/Bounded/Normed.lean`): 2.2.
+  (`Mathlib/Topology/ContinuousMap/Bounded/Normed.lean`): 2.3.
 - The pseudometric and metric on `ULift` (`Mathlib/Topology/MetricSpace/Pseudo/Constructions.lean`,
-  `Mathlib/Topology/MetricSpace/Basic.lean`): 2.1, 2.2.
+  `Mathlib/Topology/MetricSpace/Basic.lean`): 2.2, 2.3.
 - `cauchySeq_bdd` (`Mathlib/Topology/MetricSpace/Cauchy.lean`),
   `Metric.complete_of_cauchySeq_tendsto` (`Mathlib/Topology/MetricSpace/Cauchy.lean`): 3.1.
 - `ContractibleSpace`, `contractible_iff_id_nullhomotopic`
   (`Mathlib/Topology/Homotopy/Contractible.lean`; nonempty space): 3.1.
 - `Metric.diam`, `Metric.isClosed_closedBall`, `Bornology.IsBounded`, `Function.IsFixedPt`: 3.2.
-- `Isometry`, `Isometry.injective`, `IsometryEquiv`: 2.2, 4.1, 4.2, 4.3.
+- `Isometry`, `Isometry.of_dist_eq`, `Isometry.injective`, `IsometryEquiv`: 2.3, 4.1, 4.3, 4.4.
 
 ### From Tau Ceti
 
 - `TauCeti.IsGeodesicSpace`, `TauCeti.IsGeodesicSegment`,
   `TauCeti.IsGeodesicSegment.dist_source_apply`, `TauCeti.IsGeodesicSegment.dist_apply_target`
   (`TauCeti/Topology/MetricSpace/Length.lean`; pseudometric spaces; segments parametrised on
-  `[0, 1]` proportionally to arc length): 3.1, 4.4.
+  `[0, 1]` proportionally to arc length): 3.1, 4.5.
 - `TauCeti.kuratowskiEmbedding`, `TauCeti.isometry_kuratowskiEmbedding`
   (`TauCeti/Topology/MetricSpace/Kuratowski.lean`; pseudometric space, a base point): the
-  isometry `x ↦ (y ↦ dist x y − dist x₀ y)` into `X →ᵇ ℝ`; 2.2, 3.1.
-
-### From outside Lean libraries (cited, not dependencies)
-
-- google-deepmind/formal-papers, commit `73c76b4ba`,
-  `PaperLib/Topology/MetricSpace/IsbellHull.lean`:
-  `Metric.IsHyperconvex.exists_lipschitzWith_extend`,
-  `Metric.IsHyperconvex.exists_lipschitzWith_retraction`, `Metric.IsbellHull.dist_def`,
-  `Metric.dist_isbellEmbedding_eq`, `Metric.isometry_isbellEmbedding`,
-  `Metric.isHyperconvex_isbellHull`, `IsometryEquiv.isHyperconvex_iff`, and the lemma that
-  functions satisfying `Metric.IsExtremal` are `1`-Lipschitz: Layer 2, 3.1, 4.1–4.4.
+  isometry `x ↦ (y ↦ dist x y − dist x₀ y)` into `X →ᵇ ℝ`; 2.3, 3.1.
 
 ## References
 

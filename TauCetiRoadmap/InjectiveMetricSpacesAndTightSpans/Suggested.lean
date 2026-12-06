@@ -7,21 +7,23 @@ import TauCeti.Topology.MetricSpace.Length
 The roadmap is `README.md`; this file is not the roadmap. It gives suggested Lean forms of the
 roadmap's theorems against the pinned Mathlib and Tau Ceti, each with `sorry`.
 
-The headline theorems are the converses of the Aronszajn–Panitchpakdi theorem: injective spaces
-are hyperconvex (`IsInjectiveMetric.hyperconvex`), and so are absolute `1`-Lipschitz retracts
-(`IsAbsoluteLipschitzRetract.hyperconvex`); hyperconvex metric spaces are complete, geodesic and
-contractible (`Hyperconvex.completeSpace_isGeodesicSpace_contractibleSpace`) and, when bounded,
+The headline theorems are the Aronszajn–Panitchpakdi equivalences: a pseudometric space is
+hyperconvex exactly when it is injective for `1`-Lipschitz maps, exactly when every extremal
+function on it is a distance function (`tfae_hyperconvex`), and a metric space is hyperconvex
+exactly when it is an absolute `1`-Lipschitz retract (`isAbsoluteLipschitzRetract_iff_hyperconvex`);
+hyperconvex spaces are complete, geodesic and contractible
+(`Hyperconvex.completeSpace_isGeodesicSpace_contractibleSpace`) and, when bounded and metric,
 have the fixed-point property for `1`-Lipschitz self-maps (`Hyperconvex.exists_isFixedPt`);
-Isbell's tight span is an injective envelope on which every `1`-Lipschitz self-map fixing the
-space is the identity (`isInjectiveEnvelope_embed`), and is the unique injective envelope up to a
-unique isometry (`IsInjectiveEnvelope.existsUnique_isometryEquiv`); and the tight span of a
+Isbell's tight span contains the space isometrically (`TightSpan.isometry_embed`), is hyperconvex
+(`hyperconvex_tightSpan`), is an injective envelope on which every `1`-Lipschitz self-map fixing
+the space is the identity (`isInjectiveEnvelope_embed`), and is the unique injective envelope up
+to a unique isometry (`IsInjectiveEnvelope.existsUnique_isometryEquiv`); and the tight span of a
 `δ`-hyperbolic space is `δ`-hyperbolic, within `δ` of the space when that is geodesic
-(`isFourPointHyperbolic_tightSpan`). The directions from hyperconvexity, and the hyperconvexity
-of the tight span, are cited from an outside library in the README, not stated here.
+(`isFourPointHyperbolic_tightSpan`).
 
 Hyperconvexity is stated with families of balls indexed by subsets of `Y × ℝ`, so it does not
 depend on a universe; injectivity and absolute retracts quantify over spaces of one universe, and
-the theorems say for which universes they imply hyperconvexity.
+the theorems say for which universes they agree with hyperconvexity.
 -/
 
 namespace TauCetiRoadmap.InjectiveMetricSpacesAndTightSpans
@@ -87,23 +89,30 @@ def IsAbsoluteLipschitzRetract (Y : Type u) [MetricSpace Y] : Prop :=
   ∀ (Z : Type v) [MetricSpace Z] (ι : Y → Z), Isometry ι →
     ∃ ρ : Z → Y, LipschitzWith 1 ρ ∧ ∀ y, ρ (ι y) = y
 
-/-- 2.1 A pseudometric space that is injective for pseudometric spaces of universe `max u v` is
-hyperconvex. -/
-theorem IsInjectiveMetric.hyperconvex {Y : Type u} [PseudoMetricSpace Y]
-    (hY : IsInjectiveMetric.{u, max u v} Y) : Hyperconvex Y := by
+/-- 2.1 A hyperconvex space is injective for pseudometric spaces of every universe. -/
+theorem Hyperconvex.isInjectiveMetric {Y : Type u} [PseudoMetricSpace Y] (hY : Hyperconvex Y) :
+    IsInjectiveMetric.{u, v} Y := by
   sorry
 
-/-- 2.2 A metric space that is an absolute `1`-Lipschitz retract for metric spaces of universe
-`max u v` is hyperconvex. -/
-theorem IsAbsoluteLipschitzRetract.hyperconvex {Y : Type u} [MetricSpace Y]
-    (hY : IsAbsoluteLipschitzRetract.{u, max u v} Y) : Hyperconvex Y := by
+/-- 2.2 For a pseudometric space `Y`, the following are equivalent: `Y` is hyperconvex; `Y` is
+injective for pseudometric spaces of universe `max u v`; every extremal function on `Y` is the
+distance function of a point. -/
+theorem tfae_hyperconvex (Y : Type u) [PseudoMetricSpace Y] :
+    List.TFAE [Hyperconvex Y, IsInjectiveMetric.{u, max u v} Y,
+      ∀ f : Y → ℝ, IsExtremal f → ∃ p : Y, f = fun x => dist x p] := by
+  sorry
+
+/-- 2.3 A metric space is an absolute `1`-Lipschitz retract for metric spaces of universe
+`max u v` exactly when it is hyperconvex. -/
+theorem isAbsoluteLipschitzRetract_iff_hyperconvex (Y : Type u) [MetricSpace Y] :
+    IsAbsoluteLipschitzRetract.{u, max u v} Y ↔ Hyperconvex Y := by
   sorry
 
 /-! ## Layer 3: properties of hyperconvex spaces -/
 
-/-- 3.1 A hyperconvex metric space is complete, geodesic and contractible. -/
+/-- 3.1 A hyperconvex pseudometric space is complete, geodesic and contractible. -/
 theorem Hyperconvex.completeSpace_isGeodesicSpace_contractibleSpace {Y : Type*}
-    [MetricSpace Y] (hY : Hyperconvex Y) :
+    [PseudoMetricSpace Y] (hY : Hyperconvex Y) :
     CompleteSpace Y ∧ TauCeti.IsGeodesicSpace Y ∧ ContractibleSpace Y := by
   sorry
 
@@ -117,13 +126,13 @@ theorem Hyperconvex.exists_isFixedPt {Y : Type*} [MetricSpace Y] (hY : Hyperconv
 
 section TightSpan
 
-variable {X : Type u} [MetricSpace X]
+variable {X : Type u} [PseudoMetricSpace X]
 
 /-- 4.1 The *tight span* (Isbell's injective hull) of `X`: the extremal functions on `X`, as
 functions with the uniform extended distance `edist f g = ⨆ x, edist (f x) (g x)` of Mathlib's
 `X →ᵤ ℝ`. The Katětov condition is recorded beside extremality (1.2 shows that it follows); it
 makes the distance finite, so the tight span is a metric space. -/
-def TightSpan (X : Type u) [MetricSpace X] : Type u :=
+def TightSpan (X : Type u) [PseudoMetricSpace X] : Type u :=
   {f : X →ᵤ ℝ // IsKatetov (UniformFun.toFun f) ∧ IsExtremal (UniformFun.toFun f)}
 
 namespace TightSpan
@@ -180,13 +189,26 @@ end TightSpan
 theorem TightSpan.dist_eq_iSup (f g : TightSpan X) : dist f g = ⨆ x, |f x - g x| := by
   sorry
 
-/-- 4.2 An isometric map `e : X → E` into a metric space is an *injective envelope* when `E` is
+/-- 4.1 The distance from a point `f` of the tight span to the embedded point `embed p` is the
+value `f p`. -/
+theorem TightSpan.dist_embed (f : TightSpan X) (p : X) : dist f (TightSpan.embed p) = f p := by
+  sorry
+
+/-- 4.1 The embedding of `X` into its tight span preserves distances. -/
+theorem TightSpan.isometry_embed : Isometry (TightSpan.embed (X := X)) := by
+  sorry
+
+/-- 4.2 Isbell's theorem: the tight span of every pseudometric space is hyperconvex. -/
+theorem hyperconvex_tightSpan : Hyperconvex (TightSpan X) := by
+  sorry
+
+/-- 4.3 An isometric map `e : X → E` into a metric space is an *injective envelope* when `E` is
 hyperconvex and no hyperconvex subspace of `E` containing `e '' X`, other than `E`, exists. -/
-def IsInjectiveEnvelope {X : Type*} {E : Type*} [MetricSpace X] [MetricSpace E]
+def IsInjectiveEnvelope {X : Type*} {E : Type*} [PseudoMetricSpace X] [MetricSpace E]
     (e : X → E) : Prop :=
   Isometry e ∧ Hyperconvex E ∧ ∀ S : Set E, range e ⊆ S → Hyperconvex S → S = univ
 
-/-- 4.2 The embedding of `X` into its tight span is an injective envelope, and a `1`-Lipschitz
+/-- 4.3 The embedding of `X` into its tight span is an injective envelope, and a `1`-Lipschitz
 self-map of the tight span that fixes every point `embed x` is the identity. -/
 theorem isInjectiveEnvelope_embed :
     IsInjectiveEnvelope (TightSpan.embed (X := X)) ∧
@@ -194,19 +216,19 @@ theorem isInjectiveEnvelope_embed :
         (∀ x, L (TightSpan.embed x) = TightSpan.embed x) → L = id := by
   sorry
 
-/-- 4.3 Uniqueness of the injective envelope: for every injective envelope `e : X → E`, in any
+/-- 4.4 Uniqueness of the injective envelope: for every injective envelope `e : X → E`, in any
 universe, exactly one isometry of the tight span onto `E` carries `embed x` to `e x`. -/
 theorem IsInjectiveEnvelope.existsUnique_isometryEquiv {E : Type v} [MetricSpace E] {e : X → E}
     (he : IsInjectiveEnvelope e) :
     ∃! ι : TightSpan X ≃ᵢ E, ∀ x, ι (TightSpan.embed x) = e x := by
   sorry
 
-/-- 4.4 A pseudometric space is `δ`-hyperbolic, in the four-point form, when
+/-- 4.5 A pseudometric space is `δ`-hyperbolic, in the four-point form, when
 `dist w x + dist y z ≤ max (dist w y + dist x z) (dist x y + dist w z) + δ` for all points. -/
 def IsFourPointHyperbolic (δ : ℝ) (Y : Type*) [PseudoMetricSpace Y] : Prop :=
   ∀ w x y z : Y, dist w x + dist y z ≤ max (dist w y + dist x z) (dist x y + dist w z) + δ
 
-/-- 4.4 For `δ ≥ 0`, the tight span of a `δ`-hyperbolic space is `δ`-hyperbolic, and if the space
+/-- 4.5 For `δ ≥ 0`, the tight span of a `δ`-hyperbolic space is `δ`-hyperbolic, and if the space
 is nonempty and geodesic, every point of the tight span is within `δ + ε` of the embedded space,
 for every `ε > 0`. -/
 theorem isFourPointHyperbolic_tightSpan {δ : ℝ} (hδ : 0 ≤ δ) (hX : IsFourPointHyperbolic δ X) :
