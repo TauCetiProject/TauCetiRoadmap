@@ -1,9 +1,6 @@
 module
 
-import Mathlib.Algebra.Category.ModuleCat.Colimits
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.AlgebraicTopology.SingularHomology.Basic
-import Mathlib.Order.WithBot
+public import Mathlib
 import TauCeti.Geometry.Manifold.Instances.ClosedBall.Basic
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Manifold.Orientation.Preserving
