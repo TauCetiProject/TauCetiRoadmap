@@ -64,7 +64,7 @@ Each target's *Lean:* line identifies its statement or auxiliary definitions the
 means that the target is specified in this README. Checks are mathematical examples in prose.
 The RG2.0 analytic chart suppliers precede RG2.4 local integration,
 which is an input to §1.5 and §2.2. The AA layers are built in order, with the
-number-field level definitions of §5.2 accompanying §1.5's local factors; their
+number-field level definitions of §5.2 preceding §5.4's local factors; their
 quotient applications follow Layer 4. Layer 0 is the Borel
 structure of a restricted product, the convergent rescaling of the restricted Haar products of
 AnalyticNumberTheoryPartII §5.3f, and the Haar measures of the adeles and ideles; everything
@@ -734,8 +734,8 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
   *Lean:* none; specified in the README only.
 - **Archimedean points are a Lie group with finitely many components.** Let `𝐇` be an affine
   algebraic group over `ℝ` with finitely generated Hopf algebra, and give `𝐇(ℝ)` the evaluation
-  topology of §1.1; for `G` over a number field `F` this covers `G(F_∞) = (Res_{F/ℚ} G)(ℝ)`
-  through §1.4. Prove that a closed embedding `𝐇 ↪ GL_N` over `ℝ` (one exists for every affine
+  topology of §1.1; §1.6 carries this to `G(F_∞)` for `G` over a number field `F`. Prove that a
+  closed embedding `𝐇 ↪ GL_N` over `ℝ` (one exists for every affine
   algebraic group of finite type, ReductiveGroups, layer 1) identifies `𝐇(ℝ)` with a closed
   subgroup of `GL_N(ℝ)`, the point topology being the subspace topology from the matrix
   entries and the inverse determinant (Tau Ceti
@@ -748,7 +748,7 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
   component `𝐇(ℝ)⁰` is an open subgroup of finite index. The finiteness is Whitney's theorem on
   the components of a real algebraic set, applied to the image of `𝐇(ℝ)` under
   `g ↦ diag(g, det(g)⁻¹)`, a Zariski closed subgroup of `SL_{N+1}(ℝ)` ([Witte Morris], Theorem
-  A4.6, p. 435). *Needs:* §1.1; AA.1.4;
+  A4.6, p. 435). *Needs:* §1.1;
   ReductiveGroups, layer 1 (the embedding theorem); Tau Ceti
   `TauCeti.PointTopology.isClosedEmbedding_comap_of_surjective`,
   `TauCeti.GeneralLinear.pointsContinuousMulEquiv`,
@@ -1033,33 +1033,14 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
   §1.2; §1.5.
   *Lean:* none; specified in the README only.
 
-- **Local factors of number-field congruence levels.** (*local-congruence-levels*)
-  Let `F` be a number field, `N ≠ 0` an ideal of `𝒪_F`, and `v` an explicitly specified
-  finite place. Extend matrices in `GL₂(F_v)` by the identity away from `v`, giving a
-  continuous homomorphism `ι_v : GL₂(F_v) → GL₂(𝔸_{F,f})`. Define the local level-zero,
-  level-one and principal levels as the subgroup comaps of §5.2's number-field levels
-  along `ι_v`. Prove that they are compact open and have the entry descriptions
-  `c ∈ N𝒪_v`, respectively `c ∈ N𝒪_v, d−1 ∈ N𝒪_v`, respectively every entry of `g − I₂`
-  in `N𝒪_v`, in each case inside `GL₂(𝒪_v)`. Prove that the global level-one group is the product of
-  these local subgroups, with full `GL₂(𝒪_v)` at `v ∤ N`, and similarly for the other
-  two levels. This is an entrywise deduction from the restricted-product comparison and
-  §5.2's completed-ideal comparison; no choice of a place above a rational prime occurs
-  ([Milne], §4, p. 42, congruence subgroups; [Borel], §1.7, p. 8, product levels).
-  *Needs:* §1.2; AA.5.2 *number-field-congruence-levels*; GlobalNumberFields, layer 4; Tau Ceti
-  `TauCeti.PointTopology.isOpenEmbedding_mapValue_integer`,
-  `TauCeti.PointTopology.isCompact_range_mapValue_integer` (compact open integral points);
-  Tau Ceti `TauCeti.HopfAlgebra.congruenceSubgroup` and
-  `TauCeti.GeneralLinear.mem_congruenceSubgroup_iff` (congruence kernels and their entrywise
-  form).
-  *Lean:* none; specified in the README only.
+### 1.6 Archimedean points over a number field
 
-  **Checks.**
-  - If `N = 𝒪_F`, all three local subgroups are `GL₂(𝒪_v)`.
-  - If `v ∤ N`, the local factor is full even when the level is proper elsewhere.
-  - If `N𝒪_v = ϖ_vⁿ𝒪_v` with `n > 0`, the upper unipotent with entry `1` belongs
-    to the level-one group but not the principal level; the lower unipotent with entry `1`
-    belongs to neither.
-  - Two distinct places above the same rational prime have independent local factors.
+- **Archimedean points of a group over a number field.** For an affine algebraic group `G` over
+  a number field `F` with finitely generated Hopf algebra, *Archimedean points are a Lie group
+  with finitely many components* (§1.2) covers `G(F_∞) = (Res_{F/ℚ} G)(ℝ)` through §1.4: applied
+  to `Res_{F/ℚ} G`, its conclusions hold for `G(F_∞)`. *Needs:* §1.2 (*Archimedean points are a
+  Lie group with finitely many components*); §1.4 (restriction of scalars).
+  *Lean:* none; specified in the README only.
 
 ### Examples
 
@@ -2768,13 +2749,13 @@ in the standard integral level.
   that for compact open `U′ ≤ U`, `levelArithmetic x U′` has finite
   index in `levelArithmetic x U`;
   for all `x, x′` and compact open `U, U′` the groups `Γ_{x,U}`
-  and `Γ_{x′,U′}` are commensurable ([Milne], Lemma 5.13, p. 57). *Needs:* §1.3; §1.5; §1.2.
+  and `Γ_{x′,U′}` are commensurable ([Milne], Lemma 5.13, p. 57).
   These groups are arithmetic by the preceding compact-open comparison. Discreteness needs
   only compactness of `U`; the finite-index and
   commensurability applications here use compact open levels.
   KleinianGroups, Layer 3, `isDiscrete_bianchi`
   states the imaginary-quadratic Bianchi special case, reconciled with this theorem by the
-  integral-level and finite-centre adapter in **Downstream consumers**.
+  integral-level and finite-centre adapter in **Downstream consumers**. *Needs:* §1.3; §1.5; §1.2.
   *Lean:* `Reduction.levelArithmetic` (the subgroup used to define neat levels).
 
   **Checks.**
@@ -4956,7 +4937,7 @@ preceding layers; each item is a target with its own locator.
   `TauCeti.HopfAlgebra.congruenceSubgroup_le_comap_mapValue`. Prove compactness, openness, the
   inclusions `K(N) ≤ K₁(N) ≤ K₀(N)`, the inclusion of each `M`-level in the
   corresponding `N`-level whenever `M ⊆ N`,
-  and the local comap and product formulas of §1.5. For `K(N)`, openness in `GL₂(Ô_F)` is
+  and the local comap and product formulas of §5.4. For `K(N)`, openness in `GL₂(Ô_F)` is
   `TauCeti.HopfAlgebra.isOpen_congruenceSubgroup`, `NÔ_F` being open in `Ô_F` for `N ≠ 0`
   (it is `∏_v N𝒪_v`, with `N𝒪_v = 𝒪_v` for the cofinitely many `v ∤ N`), and `K(M) ≤ K(N)` for
   `M ⊆ N` is
@@ -5208,6 +5189,36 @@ preceding layers; each item is a target with its own locator.
     stabilizers, and the formula gives `3 = (72/2) · (1/12)`. This detects the central-index
     denominator.
 
+### 5.4 Local factors of congruence levels
+
+- **Local factors of number-field congruence levels.** (*local-congruence-levels*)
+  Let `F` be a number field, `N ≠ 0` an ideal of `𝒪_F`, and `v` an explicitly specified
+  finite place. Extend matrices in `GL₂(F_v)` by the identity away from `v`, giving a
+  continuous homomorphism `ι_v : GL₂(F_v) → GL₂(𝔸_{F,f})`. Define the local level-zero,
+  level-one and principal levels as the subgroup comaps of §5.2's number-field levels
+  along `ι_v`. Prove that they are compact open and have the entry descriptions
+  `c ∈ N𝒪_v`, respectively `c ∈ N𝒪_v, d−1 ∈ N𝒪_v`, respectively every entry of `g − I₂`
+  in `N𝒪_v`, in each case inside `GL₂(𝒪_v)`. Prove that the global level-one group is the product of
+  these local subgroups, with full `GL₂(𝒪_v)` at `v ∤ N`, and similarly for the other
+  two levels. This is an entrywise deduction from the restricted-product comparison and
+  §5.2's completed-ideal comparison; no choice of a place above a rational prime occurs
+  ([Milne], §4, p. 42, congruence subgroups; [Borel], §1.7, p. 8, product levels).
+  *Needs:* §1.2; §5.2 *number-field-congruence-levels*; GlobalNumberFields, layer 4; Tau Ceti
+  `TauCeti.PointTopology.isOpenEmbedding_mapValue_integer`,
+  `TauCeti.PointTopology.isCompact_range_mapValue_integer` (compact open integral points);
+  Tau Ceti `TauCeti.HopfAlgebra.congruenceSubgroup` and
+  `TauCeti.GeneralLinear.mem_congruenceSubgroup_iff` (congruence kernels and their entrywise
+  form).
+  *Lean:* none; specified in the README only.
+
+  **Checks.**
+  - If `N = 𝒪_F`, all three local subgroups are `GL₂(𝒪_v)`.
+  - If `v ∤ N`, the local factor is full even when the level is proper elsewhere.
+  - If `N𝒪_v = ϖ_vⁿ𝒪_v` with `n > 0`, the upper unipotent with entry `1` belongs
+    to the level-one group but not the principal level; the lower unipotent with entry `1`
+    belongs to neither.
+  - Two distinct places above the same rational prime have independent local factors.
+
 ### Examples
 
 The layer is itself the worked-example layer: `F^×\𝔸_F^1` is compact while `F^×\𝔸_F^×` is not;
@@ -5223,7 +5234,8 @@ stabilizers at compact open levels are finite modulo their intersection with the
 Layers 1–4; Mathlib's idele class group, unit lattice, upper half-plane action, arithmetic
 subgroups, congruence subgroups and quaternion algebras; Tau Ceti's `G_m` and `SL_2` comparison
 lemmas; GlobalNumberFields, layers 4 and 6; AlgebraicTopology, stage 6; FuchsianOrbifolds,
-layers 0, 1, 4 and 5; Tau Ceti's quaternion norm form and its base change.
+layers 0, 1, 4 and 5; Tau Ceti's quaternion norm form and its base change. §5.4 uses the
+number-field congruence levels of §5.2.
 
 ## Downstream consumers
 
@@ -5242,8 +5254,8 @@ the neat levels of §4.3.
 
 | Consumer | Supplied target | Consumer bridge |
 |---|---|---|
-| AutomorphicLFunctionsAndLocalFactors, AL.2, *gl2-newvectors* | §0.1 *local-haar-character*; §1.5 *local-congruence-levels*; §5.2 *number-field-congruence-levels* | Its local newvector `K₀` and last-row `K₁` are compared with the single-place comaps; its representation theory uses the same Haar normalization. |
-| GL2AutomorphicRepresentationsAndTransfer, R16.1.3 | §0.4 *adelic-borel-structure*, *idele-haar-character*; §1.5 *local-congruence-levels* | Its local-to-adelic level comparison uses the product factors and native units topology. |
+| AutomorphicLFunctionsAndLocalFactors, AL.2, *gl2-newvectors* | §0.1 *local-haar-character*; §5.2 *number-field-congruence-levels*; §5.4 *local-congruence-levels* | Its local newvector `K₀` and last-row `K₁` are compared with the single-place comaps; its representation theory uses the same Haar normalization. |
+| GL2AutomorphicRepresentationsAndTransfer, R16.1.3 | §0.4 *adelic-borel-structure*, *idele-haar-character*; §5.4 *local-congruence-levels* | Its local-to-adelic level comparison uses the product factors and native units topology. |
 | HilbertModularVarietiesAndShimuraCurves, R18.3 | §4.2 *quaternion-norm-one-strong-approximation*; §4.4 *s-arithmetic-double-cosets* | Quaternionic components use the specified split finite place and the actual away-level stabilizers. |
 | AutomorphicFormsOnReductiveGroups, §0.3 | §0.1 *linear-haar-change-of-variables*; §0.4 *adelic-borel-structure*, *idele-haar-character* and `μ_𝔸` | Integration uses the single product Borel structure and the normalized Haar measure; the additive rational fundamental domain has mass `\|d_F\|^{1/2}`. |
 | ClassicalArithmeticCompletion, §§7.26, 7.44 | §3.4 the norm-one group `SL₁(D)` of a central division algebra; §4.2 the strong approximation predicate with `G(𝔸^S) = G(F)U` for every open `U`, and *strong-approximation-sufficiency* | §7.26 builds the norm-one groups of the simple components on `SL₁(D)`; §7.44 applies strong approximation to the norm-one groups `SL₁(C)` of the components satisfying Eichler's condition, with `S` the archimedean places. Its finite-image Artin functions (§7.30) are AnalyticNumberTheoryPartI §2.18a, which §2.4 consumes. |
@@ -5479,7 +5491,7 @@ point isomorphism `TauCeti.Algebra.WeilRestriction.pointsMulEquiv` and point hom
 `TauCeti.Algebra.WeilRestriction.homHomeomorph` with the adelic base change
 `TauCeti.GlobalNumberFields.adeleBaseChangeEquiv` (§1.4); Tau Ceti's principal congruence
 subgroups `TauCeti.HopfAlgebra.congruenceSubgroup` with their membership, monotonicity, coefficient
-functoriality and openness (§1.5, §5.2); local unimodularity and the local Iwasawa factorization
+functoriality and openness (§5.2, §5.4); local unimodularity and the local Iwasawa factorization
 and integration formula of RG2.4.4 (§1.5, §3.1); the modulus character of a local parabolic,
 RG2.4 `LocalIntegration.modularCharacter_eq_adjointModulus` (§2.2); Mathlib's `QuotientGroup` instances and
 `inducedMeasure` for normal subgroups, and `QuotientGroup.integral_eq_integral_automorphize` for
