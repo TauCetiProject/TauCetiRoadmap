@@ -127,14 +127,14 @@ pro-finite structure. Layer 7 treats change of fiber functor, with Bichon's theo
   right `R`-modules (in §2.0, `R`-bimodules that are finitely generated projective as right
   modules), with `ω(X)^* = Hom_R(ω(X), R)` a left `R`-module. `Coend_R(ω)` is the quotient of
   `⊕_X ω(X)^* ⊗_k ω(X)` by the relations `E` above, an `R`-bimodule; it is characterized by
-  `Nat(ω, ω ⊗_R M) ≅ Hom_{R-R}(Coend_R(ω), M)` for `R`-bimodules `M` (Hai 2008, (2.1.1)). An
+  `Nat(ω, ω ⊗_R M) ≅ Hom_{R-R}(Coend_R(ω), M)` for `R`-bimodules `M` (Hai 2008, (2.1)). An
   *`R`-coring* is a comonoid in `R`-bimodules for `⊗_R`; a right comodule over it is a right
   `R`-module `M` with a coassociative counital `R`-linear coaction `M → M ⊗_R L`. An
   *`R`-coalgebroid*, *`R`-bialgebroid* (Takeuchi's `×_R`-bialgebra) and *Hopf algebroid* are as in
-  Hai 2008, §§1.2, 1.5 and 1.7: a bialgebroid carries two commuting `R`-bimodule structures, a
+  Hai 2008, §§1.2, 1.6 and 1.8: a bialgebroid carries two commuting `R`-bimodule structures, a
   product and a unit `R ⊗_k R → L` (source and target maps `s, t : R → L`); it is a Hopf algebroid
   when its Galois map `β(h ⊗ g) = h g₁ ⊗ g₂` is bijective, equivalently when it has an antipode in
-  Hai's sense, a map `∇(g) = g⁻ ⊗ g⁺` with `β⁻¹(h ⊗ g) = h g⁻ ⊗ g⁺` (Hai 2008, §1.7 and (1.7.3);
+  Hai's sense, a map `∇(g) = g⁻ ⊗ g⁺` with `β⁻¹(h ⊗ g) = h g⁻ ⊗ g⁺` (Hai 2008, §1.8 and (1.28);
   Schauenburg's `×_R`-Hopf algebras, Schauenburg 2000). For `R = k` these are a coalgebra, a
   bialgebra and a Hopf algebra, the Galois map being bijective exactly when an antipode exists, with
   `S(h) = (id ⊗ ε) β⁻¹(1 ⊗ h)`. For a commutative `B` and `ω` valued in `B`-modules (bimodules with
@@ -497,13 +497,13 @@ a transitive quantum groupoid, and over a perfect field transitivity is projecti
 flatness over `B ⊗_k B`).
 
 *Needs:* §1.0; Mathlib `MonoidalCategory`, `Functor.Monoidal`, `Functor.Braided`,
-`NatTrans.IsMonoidal`, `HasRightDual`, `HasLeftDual`, `Module.FaithfullyFlat`. Hai 2008, §§1.2–1.7
+`NatTrans.IsMonoidal`, `HasRightDual`, `HasLeftDual`, `Module.FaithfullyFlat`. Hai 2008, §§1.2–1.8
 and 2.2; Bruguières 1994; Schauenburg 2000; Deligne–Milne, Proposition 1.13.
 
 **Checks.**
 
 - `R = k`: `L` is the bialgebra of §2.1, a Hopf algebroid over `k` is a Hopf algebra (Hai 2008,
-  §1.7, Remark: `∇(h) = S(h₁) ⊗ h₂`), and `L_ab` is the abelianization of §2.5.
+  §1.8, Remark: `∇(h) = S(h₁) ⊗ h₂`), and `L_ab` is the abelianization of §2.5.
 - Scalar extension: if `ω = ω₀ ⊗_k B` for a monoidal fiber functor `ω₀` to `FGModuleCat k`, then
   `Coend_B(ω) = Coend(ω₀) ⊗_k B ⊗_k B`, and the groupoid of tensor isomorphisms is the constant one
   `Spec(Coend(ω₀)_ab) × Spec B × Spec B`. For `C = Vec_G = FGComoduleCat k k[G]`, `G` a finite
@@ -608,7 +608,7 @@ bijective antipode. Prove that the antipode of a finite-dimensional Hopf algebra
 **Checks.**
 
 - Takeuchi's free Hopf algebra on the `n × n` matrix coalgebra, `n ≥ 2`, has a non-bijective
-  antipode (Takeuchi 1971, Theorem 11; EGNO, Remark 5.4.3). Its finite comodules have all Mathlib
+  antipode (Takeuchi 1971; EGNO, Remark 5.4.3). Its finite comodules have all Mathlib
   right duals but not all left duals: a monoidal category with fiber functor and one-sided duals.
 - For `H = (k[G])^∨` with `G` a finite group, `S` is bijective with `S² = id`, and left and right
   duals of a comodule coincide as comodules.
@@ -647,7 +647,7 @@ Joyal–Street, §8, Proposition 3.
 
 - For the quantum function algebra `O_q(SL₂)` with `q² ≠ 1` (generators `a, b, c, d`, relations
   `ab = q ba`, `ac = q ca`, `bd = q db`, `cd = q dc`, `bc = cb`, `ad − da = (q − q⁻¹) bc`,
-  `ad − q bc = 1`, Klimyk–Schmüdgen §4.1), the abelianization is `k[a, a⁻¹]` with `b = c = 0`,
+  `ad − q bc = 1`, Klimyk–Schmüdgen), the abelianization is `k[a, a⁻¹]` with `b = c = 0`,
   `d = a⁻¹`: the tensor automorphism group of the standard fiber functor on its comodules is the
   diagonal torus `𝔾_m`, not `SL₂`.
 - For commutative `H`, `H_ab = H` and the theorem is Tau Ceti's `pointsFunctorIsoTensorAutFunctor`.
@@ -747,8 +747,8 @@ commutative bialgebra prove that
 category is HopfologicalAlgebra §7.3's bicharacter-braided category of `Γ`-graded vector spaces.
 
 *Needs:* Layer 2; Mathlib `BraidedCategory`, `SymmetricCategory`, `WithConv`, `Coalgebra.Repr`,
-`BraidedCategory.rigidCategoryOfRightRigidCategory`; HopfologicalAlgebra §7.3. Kassel 1995,
-§VIII.5 (cobraided bialgebras); Majid 1995, §2.2 (dual quasitriangular structures).
+`BraidedCategory.rigidCategoryOfRightRigidCategory`; HopfologicalAlgebra §7.3. Kassel 1995
+(cobraided bialgebras); Majid 1995 (dual quasitriangular structures).
 
 **Checks.**
 
@@ -984,7 +984,7 @@ the adjoint action `x · r = ι(x₁) r ι(S x₂)`, the coaction `r ↦ π(r₁
 `(r # x)(s # y) = r (x₁ · s) # x₂ y` and comultiplication
 `Δ(r # x) = r⁽¹⁾ # (r⁽²⁾)₋₁ x₁ ⊗ (r⁽²⁾)₀ # x₂`, is a Hopf algebra; and that `r # x ↦ r ι(x)` is a
 Hopf algebra isomorphism `R # K ≅ H`, with inverse `h ↦ ϑ(h₁) # π(h₂)` for
-`ϑ(h) = h₁ ι(S π(h₂))` (Radford 1985, Theorem 3; Andruskiewitsch–Schneider, §1.5). Conversely, for
+`ϑ(h) = h₁ ι(S π(h₂))` (Radford 1985; Andruskiewitsch–Schneider, §1.5). Conversely, for
 every Hopf algebra `R` in `YD(K)`, `π(r # x) = ε(r) x` and `ι(x) = 1 # x` are Hopf algebra maps with
 `π ∘ ι = id` and `(R # K)^{co π} = R`. Package this as an equivalence between the category of
 split Hopf algebra projections onto `K` and the category of Hopf algebras in `YD(K)`. Under §§1.2
@@ -1007,8 +1007,8 @@ Corollaries:
   (`TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SemidirectProduct`).
 
 *Needs:* §§1.2, 2.2, 5.1, 5.3; Mathlib `CategoryTheory.HopfObj`, `BraidedCategory`,
-`HopfAlgebra`; HopfologicalAlgebra §7.3; Tau Ceti `CommHopfAlgCat/SemidirectProduct`. Radford 1985,
-Theorem 3; Andruskiewitsch–Schneider, §§1.2 and 1.5.
+`HopfAlgebra`; HopfologicalAlgebra §7.3; Tau Ceti `CommHopfAlgCat/SemidirectProduct`. Radford 1985;
+Andruskiewitsch–Schneider, §§1.2 and 1.5.
 
 **Checks.**
 
@@ -1168,7 +1168,7 @@ no symmetry hypothesis, and prove that the two coactions are algebra maps. When 
 has a right dual, so that `Coend(ω₁)` and `Coend(ω₂)` are Hopf algebras (§2.3), prove that it is a
 `(Coend(ω₂), Coend(ω₁))`-bi-Galois object: a nonzero algebra with commuting coactions whose two
 Galois maps `A ⊗ A → A ⊗ H₁` and `A ⊗ A → H₂ ⊗ A` are bijective (Ulbrich 1989 for the one-sided
-Galois property; Schauenburg 1996, Theorem 3.5). Without duals this fails (third Check). Prove that
+Galois property; Schauenburg 1996). Without duals this fails (third Check). Prove that
 monoidal natural transformations `ω₁ ⊗ A → ω₂ ⊗ A`, for commutative `A`, correspond to algebra maps
 `Coend(ω₁, ω₂) → A`, and that all of them are invertible when `C` has right duals. Prove Ulbrich's
 theorem: monoidal fiber functors on `FGComoduleCat k H` correspond, up to monoidal isomorphism, to
@@ -1178,8 +1178,7 @@ symmetric fiber functors on a neutral Tannakian category, prove that the identif
 MotivesAndAlgebraicCycles §6.6 is multiplicative for the product above, so that, by its §6.8,
 `Coend(ω₁, ω₂)` is the coordinate algebra of the torsor of tensor isomorphisms.
 
-*Needs:* §§2.3, 2.5, 4.2; MotivesAndAlgebraicCycles §§6.5, 6.6, 6.8. Ulbrich 1989; Schauenburg 1996,
-Theorem 3.5.
+*Needs:* §§2.3, 2.5, 4.2; MotivesAndAlgebraicCycles §§6.5, 6.6, 6.8. Ulbrich 1989; Schauenburg 1996.
 
 **Checks.**
 
@@ -1200,8 +1199,9 @@ Theorem 3.5.
 Prove that an `(H₂, H₁)`-bi-Galois object `A` (left `H₂`-, right `H₁`-coaction) gives a monoidal
 equivalence `FGComoduleCat k H₂ ≌ FGComoduleCat k H₁`, `M ↦ M □_{H₂} A`, and that every
 `k`-linear monoidal equivalence arises this way up to monoidal isomorphism (Schauenburg 1996,
-Corollary 5.7, stated there for all comodules; restrict along §1.4): Hopf algebras are monoidally
-Morita equivalent exactly when there is a bi-Galois object between them. Prove that
+stated there for all comodules; restrict along §1.4): Hopf algebras are monoidally Morita
+equivalent exactly when there is a bi-Galois object between them (Schauenburg 1996, Theorem 5.5,
+as restated in Bichon 2003, §3). Prove that
 `H_σ` and `H` are monoidally Morita equivalent through the bi-Galois object `H` with twisted
 multiplication.
 
@@ -1309,7 +1309,7 @@ Out of scope: quasi-fiber functors and quasi-Hopf algebras (EGNO, §§5.12–5.1
 and multi-fusion reconstruction (EGNO, §7.23); fiber functors over a base ring `k` that is not a
 field, and fiber functors into a general tensor category (the relative reconstruction
 of MotivesAndAlgebraicCycles §6.4 covers the case it states); existence theorems for fiber
-functors (Deligne's theorem, EGNO, §9.9); exact sequences of tensor categories.
+functors (Deligne's theorems, EGNO, §§9.9 and 9.11); exact sequences of tensor categories.
 
 ## Exact supplier contracts
 
@@ -1447,7 +1447,7 @@ Mathlib at the pin of this repository's Lake manifest.
   nonsymmetric Tannakian categories and transitive quantum groupoids, and the characterization of
   transitivity over a perfect field (as summarized in Zbl 0808.18005).
 - [Hai] Phùng Hồ Hải, *Tannaka–Krein duality for Hopf algebroids*, Israel Journal of Mathematics
-  167 (2008), 193–225, arXiv:math/0206113. §§1.2, 1.5, 1.7; Lemma 2.1.1, Theorem 2.1.2; Lemmas
+  167 (2008), 193–225, arXiv:math/0206113. §§1.2, 1.6, 1.8, (1.28), (2.1); Lemma 2.1.1, Theorem 2.1.2; Lemmas
   2.2.1–2.2.2, Proposition 2.2.3, Theorem 2.2.4, Corollary 2.2.5, Theorem 2.2.6 (numbering of the
   arXiv version).
 - [Sch00] P. Schauenburg, *Duals and doubles of quantum groupoids (`×_R`-Hopf algebras)*, in *New
@@ -1456,20 +1456,20 @@ Mathlib at the pin of this repository's Lake manifest.
 - [JS] A. Joyal, R. Street, *An introduction to Tannaka duality and quantum groups*, in *Category
   Theory (Como, 1990)*, Lecture Notes in Mathematics 1488, Springer (1991), 413–492. §8,
   Proposition 3; §10, Proposition 3.
-- [Sch96] P. Schauenburg, *Hopf bi-Galois extensions*, Communications in Algebra 24 (1996),
-  3797–3825. Theorem 3.5, Corollary 5.7.
-- [Ulb] K.-H. Ulbrich, *Fiber functors of finite dimensional comodules*, Manuscripta Mathematica 65
+- [Sch96] P. Schauenburg, *Hopf bigalois extensions*, Communications in Algebra 24 (1996),
+  3797–3825. Theorem 5.5 (as restated in [Bic], §3).
+- [Ulb] K.-H. Ulbrich, *Fibre functors of finite dimensional comodules*, Manuscripta Mathematica 65
   (1989), 39–46.
 - [Rad] D. E. Radford, *The structure of Hopf algebras with a projection*, Journal of Algebra 92
-  (1985), 322–347. Theorem 3.
+  (1985), 322–347.
 - [AS] N. Andruskiewitsch, H.-J. Schneider, *Pointed Hopf algebras*, in *New Directions in Hopf
   Algebras*, MSRI Publications 43, Cambridge University Press (2002), 1–68, arXiv:math/0110136.
   §1.2 (Yetter–Drinfeld modules), §1.5 (biproducts).
 - [Tak71] M. Takeuchi, *Free Hopf algebras generated by coalgebras*, Journal of the Mathematical
-  Society of Japan 23 (1971), 561–582. Theorem 11.
-- [Kas] C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Springer (1995). §VIII.5.
-- [Maj] S. Majid, *Foundations of Quantum Group Theory*, Cambridge University Press (1995). §2.2.
-- [KS] A. Klimyk, K. Schmüdgen, *Quantum Groups and Their Representations*, Springer (1997). §4.1.
+  Society of Japan 23 (1971), 561–582.
+- [Kas] C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Springer (1995).
+- [Maj] S. Majid, *Foundations of Quantum Group Theory*, Cambridge University Press (1995).
+- [KS] A. Klimyk, K. Schmüdgen, *Quantum Groups and Their Representations*, Springer (1997).
 - [DVL] M. Dubois-Violette, G. Launer, *The quantum group of a non-degenerate bilinear form*,
   Physics Letters B 245 (1990), 175–177.
 - [Bic] J. Bichon, *The representation category of the quantum group of a non-degenerate bilinear
