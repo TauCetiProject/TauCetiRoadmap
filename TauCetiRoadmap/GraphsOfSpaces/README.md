@@ -43,8 +43,9 @@ which supplies the normal form theorem and the Bass–Serre tree. The groupoid v
 [AlgebraicTopology](../AlgebraicTopology/README.md) (Layer 1), already proved in Tau Ceti as the
 gluing of functors out of fundamental groupoids, drives the main theorem; its Mayer–Vietoris
 sequence and Hurewicz theorem drive asphericity. [ClassifyingSpaces](../ClassifyingSpaces/README.md)
-and Tau Ceti's Milnor model supply the realization. The manifold applications consume the gluing
-constructions of [GeometricTopology](../GeometricTopology/README.md) (§1.3) and are consumed by
+and Tau Ceti's Milnor model supply the realization. The manifold applications are stated for abstract
+bicollared splittings and topological gluings along collars, and are consumed by
+[GeometricTopology](../GeometricTopology/README.md) (for its smooth gluings and Heegaard splittings),
 the GraphManifolds, TanglesLongKnotsAndSatellites and SurfaceBundlesAndMappingClassGroupsOfSpheres
 roadmaps and the others named under *Downstream consumers*.
 
@@ -714,8 +715,7 @@ components, every complementary component and every component of `N` is π₁-in
 
 ### 6.2 Gluing along collared boundary pieces
 
-*Needs:* §6.1; Tau Ceti `TauCeti.IsCollar`; GeometricTopology §1.3 (gluing along the boundary, and
-the bicollar of the seam).
+*Needs:* §6.1; Tau Ceti `TauCeti.IsCollar`.
 
 For spaces `M`, `P`, a space `B` with maps `i : B → M` and `j : B → P` collared by `c_M`, `c_P`
 (`TauCeti.IsCollar`) with closed images `c_M '' (univ ×ˢ [0, 1/2])` and `c_P '' (univ ×ˢ [0, 1/2])`,
@@ -731,14 +731,15 @@ the quotient by `i₀ x ∼ i₁ x`, with the same conclusion. Prove, for path-c
   statement for `glueAlong`, with either proof;
 - `π₁(selfGlue i₀ i₁)` is the generalized HNN group of `i₀`, `i₁`, and `HNNExtension` when both
   are π₁-injective, with the stable letter oriented by §1.4 (2) (Hatcher, Example 1B.13);
-- for the smooth gluing `M ∪_f N` of GeometricTopology §1.3, whose underlying space is the same
-  quotient and whose seam is bicollared there, the same amalgam formula, with `B` the glued
-  boundary component.
+- for any space `X` with a homeomorphism `glueAlong i j ≃ₜ X` (a manifold glued along boundary
+  components, whose underlying space is this quotient), the same amalgam formula transported along
+  `FundamentalGroup.homeomorphMulEquiv`.
 
 **Checks.**
 
-- Two solid tori glued along their boundary tori by the identity and by the coordinate swap
-  (GeometricTopology §1.3's check) have `π₁ = ℤ` and `1`, by §1.2's check.
+- Two solid tori `D² × S¹`, collared along their boundary tori, glued by the identity of
+  `S¹ × S¹` (giving `S² × S¹`) and by the coordinate swap (giving `S³`) have `π₁ = ℤ` and `1`, by
+  §1.2's check.
 - Two once-punctured tori glued along their boundary circles give the closed surface of genus two
   with `π₁ = F(a, b) ∗_ℤ F(c, d) = ⟨a, b, c, d | [a, b][c, d]⟩`, the boundary circle mapping to the
   commutators (Hatcher, Example 1B.14).
@@ -807,10 +808,12 @@ crossing loop of the Conventions.
   bundles from §6.3.
 - The FourDimensionalTorusSurgery roadmap computes the effect of torus surgery on
   `π₁` by §§6.1–6.2.
-- The FourManifolds extension cites §6.2 for the union form of van Kampen in its
-  homotopy four-sphere recognition (FourManifolds §3.10).
-- The GeometricTopology extension consumes §6.1 for the fundamental group of a
-  handlebody cut along a disc system (GeometricTopology §9.1.2).
+- The FourManifolds roadmap cites §6.2 for the union form of van Kampen in its
+  homotopy four-sphere recognition.
+- The GeometricTopology roadmap consumes §6.1 for the fundamental group of a handlebody cut along
+  a disc system (in its Heegaard splittings layer), and §6.2 for the fundamental groups of its
+  smooth gluings along the boundary (its §1.3), whose underlying spaces are the quotients
+  `glueAlong`.
 - GeometricTopology's Haken and JSJ sections can cite §§6.1 and 5.1 for splittings along
   incompressible surfaces.
 
@@ -834,7 +837,7 @@ injective one-edge graphs of groups with `Monoid.PushoutI` and `HNNExtension`
 the Hurewicz theorem and the gluing comparison for pushouts along cofibrations (AlgebraicTopology
 Layers 1, 3, 4, 8, and their Tau Ceti implementations); classifying spaces and maps into aspherical
 spaces (ClassifyingSpaces and Tau Ceti's Milnor model); smooth structures on glued manifolds,
-collars and handle attachment (GeometricTopology Layer 1); covering-space theory (Tau Ceti's
+collars and handle attachment (GeometricTopology Layer 1, a consumer of §6.2); covering-space theory (Tau Ceti's
 universal cover). CW structures on total spaces, complexes of groups over higher-dimensional
 complexes (Haefliger), and homotopy colimits over general diagrams are outside this roadmap.
 
@@ -945,11 +948,6 @@ Names in this subsection are FreeGroupsAndLimitGroups's proposed names.
 
 - Conventions (the direction of `π₁(BG) ≃* G` and of the deck action on universal covers) and
   Tau Ceti's Milnor model as summarized there; used in §§4.2 and 5.3.
-
-### From GeometricTopology
-
-- §1.3 (*Gluing along the boundary and handle attachment*): the glued manifold `M ∪_f N` as the
-  quotient of `M ⊔ N`, and the bicollar of the seam; consumed in §6.2.
 
 ## References
 
