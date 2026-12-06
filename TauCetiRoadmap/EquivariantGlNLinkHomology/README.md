@@ -56,9 +56,9 @@ under colored link cobordisms in `ℝ³ × [0, 1]` and, for `1`-labelled links, 
 the movie presentation of link cobordisms; on
 [SpectralSequencesAndConvergence](../SpectralSequencesAndConvergence/README.md) for spectral
 sequences of filtered complexes; and on [GeometricTopology](../GeometricTopology/README.md) for
-concordance, slice genus and torus knots. The EquivariantKhovanovHomology roadmap is the case
-`N = 2` built on Khovanov's Bar-Natan complexes, where Rasmussen's invariant is defined over every
-field.
+concordance, slice genus and torus knots. Downstream, the EquivariantKhovanovHomology roadmap
+develops the case `N = 2` on Khovanov's Bar-Natan complexes from the rank-two specializations of
+Layers 1 and 5–7 here, and defines Rasmussen's invariant over every field.
 
 Layer 1 is the algebra of coefficients: the universal ring, its specializations, changes of
 variable and the circle algebras with their split decompositions. Layer 2 builds the colored
@@ -78,9 +78,8 @@ sequences, and Layer 7 the concordance invariants and their applications.
    `ℤ[X₁, …, X_N]^{S_N}` by `e_i ↦ e_i(X₁, …, X_N)`, with Foams' normalization `σ = 1`. Foam degree
    `d` is Foams' (`deg e_i = 2i`, a dot `x` on a `1`-labelled facet of degree `2`), and the quantum
    degree is `j = −d`. Thus **`x` has quantum degree `−2` and `e_i` has quantum degree `−2i`**, and
-   `P_N(x)` is homogeneous of quantum degree `−2N`. At `N = 2` with `h = e₁`, `t = −e₂` this is the
-   convention of EquivariantKhovanovHomology, Conventions 4: `X`, `h`, `t` in quantum degrees `−2`,
-   `−2`, `−4`. Shifts are Foams' `(M{a})_d = M_{d−a}`; the quantum shift raising quantum degrees by
+   `P_N(x)` is homogeneous of quantum degree `−2N`. At `N = 2` with `h = e₁`, `t = −e₂` this puts
+   `x`, `h`, `t` in quantum degrees `−2`, `−2`, `−4`. Shifts are Foams' `(M{a})_d = M_{d−a}`; the quantum shift raising quantum degrees by
    `k` is `{−k}`.
 3. **The circle polynomial and circle algebras.** `P_N(x) = Σ_{i=0}^{N} (−1)ⁱ e_i xᴺ⁻ⁱ` with
    `e₀ = 1`, so `P_N(x) = ∏_j (x − X_j)` in `ℤ[X₁, …, X_N][x]`. For `0 ≤ a ≤ N`, `A_(a,N)` is
@@ -88,8 +87,8 @@ sequences, and Layer 7 the concordance invariants and their applications.
    `A_(a,N){−a(N − a)}`. Eliminating `b₁, …, b_{N−1}` identifies `A_(1,N)` with `Λ_N[x]/(P_N(x))`,
    basis `1, x, …, xᴺ⁻¹`, trace `ε(xᴺ⁻¹) = 1` and `ε(xⁱ) = 0` for `i < N − 1`.
 4. **Coefficients.** A *coefficient system* is a commutative ring `R` with a ring map
-   `φ : Λ_N → R`; it is *graded* when `R` is a graded ring (EquivariantKhovanovHomology,
-   Conventions 5, with quantum degrees) and `φ` is homogeneous, and *constant* when `R` is
+   `φ : Λ_N → R`; it is *graded* when `R` is a `ℤ`-graded commutative ring (Mathlib
+   `GradedRing`, the index being the quantum degree) and `φ` is homogeneous, and *constant* when `R` is
    concentrated in degree `0`. Its polynomial is `P_φ = φ(P_N) ∈ R[x]`, monic of degree `N`.
 5. **Roots.** `P` is *split* with root multiset `Σ` if `P = ∏_{λ∈Σ} (x − λ)` in `R[x]`; it is
    *split with unit gaps* if moreover `λ − μ` is a unit of `R` for distinct elements `λ ≠ μ` of
@@ -103,7 +102,7 @@ sequences, and Layer 7 the concordance invariants and their applications.
    strands the oriented smoothing sits in cochain degree `0`.
 7. **Knots in `S³`.** Knots are Tau Ceti's
    `SmoothCircleEmbedding (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)`, compared with
-   diagrams as in EquivariantKhovanovHomology, Conventions 9. Linking numbers of disjoint sets of
+   diagrams through the affine chart and generic presentations of KhovanovHomology §§7.3, 4.6. Linking numbers of disjoint sets of
    components are half the signed count of the crossings between them.
 8. **Normalization of concordance invariants.** A *slice-torus invariant* is a homomorphism `ν`
    from the smooth concordance group to `ℝ` with `ν(K) ≤ 2g_s(K)` for all `K` and
@@ -151,7 +150,7 @@ Theorem 2, whose unknot invariant is `ℚ[a₀, …, a_{N−2}][x]/(xᴺ + a_{N�
 
 **Checks.**
 - `N = 2`: `P_2 = x² − e₁x + e₂`, and the map to `ℤ[h, t]` with `e₁ ↦ h`, `e₂ ↦ −t` gives
-  `x² − hx − t`, the universal pair of EquivariantKhovanovHomology §1.2. Sending `e₂ ↦ t` instead
+  `x² − hx − t`, the universal rank-two pair of §1.4. Sending `e₂ ↦ t` instead
   gives `x² − hx + t`, whose Lee value at `(h, t) = (0, 1)` is `x² + 1`, with no roots in `ℚ`.
 - `N = 1`: `P_1 = x − e₁`, `A_(1,1) = Λ₁`, and every specialization has circle algebra `R`.
 
@@ -163,8 +162,7 @@ is induced by the ring automorphism of `Λ_N` (over `ℤ[a]`) with `P_N(x + a) =
 degree `−2`, and that it preserves the trace of Conventions 3 (the coefficient of `xᴺ⁻¹`).
 Hence every construction of this roadmap is natural under changes of variable. When `N` is a unit
 of `R`, `a = −p₁/N` makes `P` traceless. For a unit `c ∈ R`, `x ↦ cx` identifies the theory of
-`P(x)` with that of `c⁻ᴺP(cx)` after the scalar twist of the trace by `c^{N−1}` (the
-EquivariantKhovanovHomology §1.4 twist at `N = 2`). Over `ℂ`, polynomials whose root multisets
+`P(x)` with that of `c⁻ᴺP(cx)` after the scalar twist of the trace by `c^{N−1}`. Over `ℂ`, polynomials whose root multisets
 differ by an affine map `λ ↦ aλ + b` give isomorphic homology (Wu, *Generic deformations of the
 colored sl(N)-homology for links*, Proposition 1.4); this is the composite of the two operations
 above.
@@ -173,7 +171,7 @@ above.
 
 **Checks.**
 - At `N = 2`: `e₁' = e₁ − 2a`, `e₂' = e₂ − ae₁ + a²`; with `h = e₁`, `t = −e₂` this is
-  `h' = h − 2a`, `t' = t + ha − a²`, EquivariantKhovanovHomology §1.3.
+  `h' = h − 2a`, `t' = t + ha − a²`, the rank-two change of variable of §1.4.
 
 ### 1.3 Circle algebras over a coefficient system and their split decompositions
 
@@ -206,27 +204,37 @@ for the pairwise comaximal ideals `((x − λ)^{N_λ})`.
 `IsCoprime.pow`, `Lagrange.basis`.
 
 **Checks.**
-- `N = 2`, `Σ = {α, β}`: `e_α = (x − β)/(α − β)` and `ε(e_α) = (α − β)⁻¹`, the formulas of
-  EquivariantKhovanovHomology §1.6.
+- `N = 2`, `Σ = {α, β}`: `e_α = (x − β)/(α − β)` and `ε(e_α) = (α − β)⁻¹`, the rank-two split case of §1.4.
 - `N = 3`, `P = x³ − x`, `Σ = {0, 1, −1}` over `ℤ[1/2]`: `e₀ = 1 − x²`, `e_1 = (x² + x)/2`,
   `e_{−1} = (x² − x)/2`, summing to `1`; over `ℤ` the gap `1 − (−1) = 2` is not a unit and
   `ℤ[x]/(x³ − x)` has only the idempotents `0`, `1`, `x²`, `1 − x²`.
 
 ### 1.4 The rank-two layer
 
-At `N = 2` identify, through `e₁ ↦ h`, `e₂ ↦ −t` and Foams' computation at `N = 2`, `a = 1`
-(Foams §2.11, the mandatory calculation), the universal pair of this roadmap with
-EquivariantKhovanovHomology's `ℤ[h, t] ⊂ A_U`, with traces, dual bases and gradings
-(EquivariantKhovanovHomology §§1.1–1.2, 1.5). The classification of rank-two Frobenius systems,
-twists by units of `A` and the local-relations criterion are rank-two statements and are
-EquivariantKhovanovHomology's (its §§1.2, 1.4, 1.7); nothing in this roadmap reproves them.
+At `N = 2` write `h = e₁` and `t = −e₂`, so that `Λ₂ = ℤ[h, t]` and `P_2 = x² − hx − t`. Record,
+from Foams' computation at `N = 2`, `a = 1` (Foams §2.11), the universal rank-two pair
+`ℤ[h, t] ⊂ A_(1,2) = ℤ[h, t][x]/(x² − hx − t)`: basis `1, x`, trace `ε(1) = 0`, `ε(x) = 1`, dual
+basis `(x − h, 1)` of `(1, x)`, comultiplication `Δ(1) = 1 ⊗ x + x ⊗ 1 − h(1 ⊗ 1)` and
+`Δ(x) = x ⊗ x + t(1 ⊗ 1)`, with `x`, `h`, `t` in quantum degrees `−2`, `−2`, `−4` (Conventions 2).
+Deduce the rank-two cases of §§1.1–1.3 as corollaries: ring maps `ℤ[h, t] → R` are the pairs
+`(h, t) ∈ R²`, and the specialized circle algebra is `R[x]/(x² − hx − t)` with the base-changed
+Frobenius structure (§1.1); the changes of variable `x ↦ x + a` act by `h' = h − 2a`,
+`t' = t + ha − a²`, and the rescaling `x ↦ cx` by `(h, t) ↦ (c⁻¹h, c⁻²t)` with the trace twisted
+by `c` (§1.2); and if `x² − hx − t = (x − α)(x − β)` with `α − β` a unit, the idempotents are
+`e_α = (x − β)/(α − β)`, `e_β = (x − α)/(β − α)`, with `ε(e_α) = (α − β)⁻¹` and
+`ε(e_β) = (β − α)⁻¹` (§1.3). Nothing at `N = 2` is constructed separately from the general rank.
 
-*Needs:* §1.1; Foams §2.11; EquivariantKhovanovHomology §§1.1–1.2, 1.5.
+*Needs:* §§1.1–1.3; Foams §2.11.
+
+**Checks.**
+- `(ε ⊗ id)Δ(x) = ε(x)x + tε(1) = x` and `(ε ⊗ id)Δ(1) = ε(1)x + ε(x)·1 − hε(1) = 1`.
+- The Gram matrix of the trace pairing in the basis `1, x` is `[[0, 1], [1, h]]`, of determinant
+  `−1`, a unit of `ℤ[h, t]`.
 
 ### Dependencies
 
 Mathlib: multivariate and symmetric polynomials, monic polynomials, the Chinese remainder theorem,
-Lagrange interpolation. Foams Conventions, §§0.7–0.8, 2.11. EquivariantKhovanovHomology §§1.1–1.6.
+Lagrange interpolation. Foams Conventions, §§0.7–0.8, 2.11.
 
 ## Layer 2: colored tangle complexes and their homology
 
@@ -358,7 +366,7 @@ local equivalences along the move word. For colored PD-codes `D`, `D'` with
 when `φ` is constant (Layer 6), through the planar move relation and dictionary of KhovanovHomology
 §§4.2–4.3. Define the colored complex of a smooth colored link in `ℝ³` and of a knot in `S³`
 through the generic presentations of KhovanovHomology §§4.6, 7.3, with comparison equivalences
-between choices, as EquivariantKhovanovHomology §3.3 does at `N = 2`.
+between choices.
 
 *Needs:* §3.1; KhovanovHomology §§4.2, 4.3, 4.6, 7.3; Tau Ceti
 `TauCeti.OrientedPDCode.ReidemeisterEquiv`; Mathlib `HomotopyEquiv`.
@@ -482,7 +490,7 @@ all `N` generators lie in cochain degree `0`.
 **Checks.**
 - The positive Hopf link, `N = 3`, simple roots: `9` colorings; the `3` constant ones lie in degree
   `0` and the `6` others in degree `2·lk = 2`. At `N = 2` this is `2 + 2`, Lee's theorem
-  (EquivariantKhovanovHomology §5.3), with `E` the set of components colored by the second root.
+  (Lee, *An endomorphism of the Khovanov invariant*).
 - A knot colored `2` at `N = 4`, simple roots: `binom(4, 2) = 6` generators in degree `0`.
 - `Σ = {λ₁, λ₁, λ₂, λ₂, λ₂}` at `N = 5`, a `2`-labelled knot `K²`: the summands are
   `KhR_2(K²) ⊗ KhR_3(K⁰)`, `KhR_2(K¹) ⊗ KhR_3(K¹)` and `KhR_2(K⁰) ⊗ KhR_3(K²)`, the first and last
@@ -504,8 +512,7 @@ cohomology*, Proposition 4.9, for connected cobordisms between knots).
 
 **Checks.**
 - `mΔ(e_λ) = ∏_{μ≠λ}(λ − μ)·e_λ`: on the circle `R[x]/(P)`, `Δ(e_λ) = c_λ e_λ ⊗ e_λ` with `c_λ` the
-  inverse of `ε(e_λ)`, since `(ε ⊗ id)Δ = id`. At `N = 2` this is `(α − β)`, EquivariantKhovanovHomology
-  §5.4.
+  inverse of `ε(e_λ)`, since `(ε ⊗ id)Δ = id`. At `N = 2` this is `(α − β)`.
 
 ### Dependencies
 
@@ -540,8 +547,8 @@ Khovanov–Rozansky homology of a `1`-labelled knot has dimension at least `N` i
 For every `P` the abutment is the associated graded of the deformed homology (Wu, *On the quantum
 filtration*, Theorem 1.2, for every polynomial), whose underlying vector space §5.3 computes when
 `P` splits.
-At `N = 2` this is EquivariantKhovanovHomology §6.2, which states it on the Bar-Natan complex over
-every commutative ring.
+At `N = 2` and `P = x² − 1` this is Lee's spectral sequence (Rasmussen, *Khovanov homology and the
+slice genus*, §3).
 
 *Needs:* §§5.3, 6.1; SpectralSequencesAndConvergence §§3.4, 5.1, 5.3; Tau Ceti
 `CochainComplex.filtrationFunctor`, `CochainComplex.spectralSequence`.
@@ -559,8 +566,7 @@ that for fixed `L` and `N` the polynomials of degree `N` over `ℂ` fall into fi
 with filtered isomorphic deformed homology, one of them Zariski-generic (their Theorem 3.7), that
 there are at least `N − 1` classes of separable polynomials, and that for `N > 2` the class of the
 Gornik polynomials `(x − γ)ᴺ − βᴺ` is not generic (their Theorem 3.10 and Definition 3.5). At
-`N = 2` every separable quadratic gives the same filtered homology (their Theorem 1.2), which is the
-independence of parameters of EquivariantKhovanovHomology §7.1.
+`N = 2` every separable quadratic gives the same filtered homology (their Theorem 1.2), used in §7.3.
 
 *Needs:* §§3.3, 5.3, 6.1–6.2.
 
@@ -606,8 +612,7 @@ Lewark's, `s_N = s'_N/(1 − N)` with `s'_N` the shift in the matrix factorizati
 braid closure (GeometricTopology §4.3), the Milnor conjecture `g_s(T(p, q)) = (p − 1)(q − 1)/2`, a
 proof for every `N ≥ 2` from any invariant with the slice-torus bounds (`IsSliceTorusBound`,
 `sliceGenus_torusKnot_of_isSliceTorusBound`); the proofs through `τ`
-(CombinatorialHeegaardFloer §§3.7, 3.10) and through Rasmussen's invariant over every field
-(EquivariantKhovanovHomology §7.5) are the other routes in the library. Deduce from Lewark's
+(CombinatorialHeegaardFloer §§3.7, 3.10) is another route in the library. Deduce from Lewark's
 slice-torus theory: for quasi-positive knots `s_N = 2g_s` (Lewark, Proposition 5.6), the sharper
 slice-Bennequin inequality (Lewark, Theorem 5), and for alternating knots `s_N` equals Rasmussen's
 invariant, determined by the signature (Lewark, Corollary 5.9).
@@ -617,23 +622,27 @@ invariant, determined by the signature (Lewark, Corollary 5.9).
 
 **Checks.**
 - The right-handed trefoil, a positive diagram with `n = 3`, `O = 2`: `s_N = 2`, so the filtration
-  degrees are those of the unknot shifted by `2(N − 1)`; at `N = 2` they are `1` and `3`, as in
-  EquivariantKhovanovHomology §7.1. The genus-one cobordism from the trefoil to the unknot moves
+  degrees are those of the unknot shifted by `2(N − 1)`; at `N = 2` they are `1` and `3`, that is
+  `s − 1` and `s + 1` with Rasmussen's `s = 2` (§7.3). The genus-one cobordism from the trefoil to the unknot moves
   every `j_r` by exactly `2(N − 1)`, so the bound of §7.1 is attained.
 
 ### 7.3 The rank-two case
 
-Prove that `s_2 = s^ℚ`, Rasmussen's invariant (EquivariantKhovanovHomology §7.2), and more
-generally that for every separable quadratic `P` the filtration degrees are `s − 1` and `s + 1`
-(Lewark–Lobb, *New quantum obstructions*, Theorem 1.2, which states `j₁ = 2s − 1`, `j₂ = 2s + 1` in its normalization
-and attributes the result to Mackaay–Turner–Vaz; over `ℂ` every separable quadratic is an affine
-change of variable of `x² − 1`, §1.2), through the comparison
-of the gl(2) foam complex with Khovanov's Bar-Natan complex (GlNLinkHomologyFunctoriality §§7.1–7.2,
-filtered because it preserves both degrees) and EquivariantKhovanovHomology §7.1. Rasmussen's
-invariant over fields of positive characteristic is EquivariantKhovanovHomology's (§7.1) and has no
-counterpart in this layer, whose sources work over `ℂ`.
+Let `s(K)` be Rasmussen's invariant over `ℚ`: one more than the least filtration degree of a
+nonzero class in the two-dimensional `H⁰` of Khovanov's cube of resolutions with Lee's Frobenius
+algebra `ℚ[X]/(X² − 1)`, filtered by quantum degree (Rasmussen, *Khovanov homology and the slice
+genus*, §3). Prove `s_2 = s`: the chain-level comparison of the gl(2) foam complex with Khovanov's
+Bar-Natan complex (GlNLinkHomologyFunctoriality §§7.1–7.2), base changed along the Lee
+specialization `e₁ ↦ 0`, `e₂ ↦ −1` (its §7.4), is an isomorphism of complexes preserving both
+degrees, hence a filtered isomorphism between `⟦K⟧` at `P = x² − 1` over `ℚ` and Lee's complex.
+Deduce that for every separable quadratic `P` over `ℂ` the filtration degrees of §7.1 are `s − 1`
+and `s + 1` (Lewark–Lobb, *New quantum obstructions*, Theorem 1.2, which states `j₁ = 2s − 1`,
+`j₂ = 2s + 1` in its normalization and attributes the result to Mackaay–Turner–Vaz), since over `ℂ`
+every separable quadratic is an affine change of variable of `x² − 1` (§§1.2, 1.4, 6.3). The
+sources of this layer work over `ℂ`; Rasmussen's invariant over fields of positive characteristic
+is not a target here.
 
-*Needs:* §7.2; GlNLinkHomologyFunctoriality §§7.1–7.2; EquivariantKhovanovHomology §§7.1–7.2.
+*Needs:* §§1.2, 1.4, 6.3, 7.2; GlNLinkHomologyFunctoriality §§7.1–7.2, 7.4.
 
 ### 7.4 Invariants of general simple-root polynomials and of colored knots
 
@@ -677,7 +686,7 @@ counterpart in this layer, whose sources work over `ℂ`.
 ### Dependencies
 
 Layers 3–6. KhovanovHomology §§7.1, 7.5. GeometricTopology §§4.3, 4.11, Layer 6.1.
-GlNLinkHomologyFunctoriality §§7.1–7.2. EquivariantKhovanovHomology §§7.1–7.2. Tau Ceti: knot
+GlNLinkHomologyFunctoriality §§7.1–7.2, 7.4. Tau Ceti: knot
 cobordisms, cobordism distance, slice genus, torus knots, braid closures, Seifert states.
 
 ## Scope and ownership
@@ -691,8 +700,8 @@ generalized Lee theorem with the behaviour of its generators (Layer 5); the quan
 Lee–Gornik spectral sequence, reduced theories and generic deformations (Layer 6); and the
 filtration invariants `j_r`, Lobb's `s_N` with the slice-genus and positive-knot theorems, the
 comparison `s_2 = s`, the reduced invariants `s̃_{P,α}`, Wu's colored invariants, `ℷ_N` and the
-equivariant summand `S_N` (Layer 7). The case `N = 2` of Layers 5–7 specializes to
-EquivariantKhovanovHomology's Layers 5–7, whose Lee theorem is the case `N = 2` of §5.3 here.
+equivariant summand `S_N` (Layer 7). Every rank-two statement of this roadmap is the case `N = 2`
+of a statement for every rank (§1.4).
 
 **Already in the library and used by name.** Tau Ceti's oriented PD-codes, their components,
 crossing signs, Seifert states and Reidemeister equivalence; braid closures and the HOMFLY
@@ -710,10 +719,6 @@ polynomial of braid closures with its `sl(N)` specializations; filtered spectral
   functoriality up to scalars and the computation of the scalars, hence sign-fixed functoriality for
   every `N` in `ℝ³` and, for `1`-labelled links, in `S³` (its Layers 4–6 and 8), and the comparison
   of the gl(2) theory with Khovanov's Bar-Natan theory (its Layer 7).
-- The EquivariantKhovanovHomology roadmap owns the rank-two theory on Khovanov's Bar-Natan
-  complexes: the classification of rank-two Frobenius extensions and their twists, the complexes
-  over a general commutative Frobenius algebra, Rasmussen's invariant over every field with its
-  four-dimensional applications, and Lee's thinness theorem for alternating links.
 - [KhovanovHomology](../KhovanovHomology/README.md) owns diagram carriers, the planar move relation,
   smooth-link invariance, movies and the movie presentation.
 - [SpectralSequencesAndConvergence](../SpectralSequencesAndConvergence/README.md) owns spectral
@@ -763,8 +768,13 @@ polynomial of braid closures with its `sl(N)` specializations; filtered spectral
 
 **Downstream consumers.**
 
-- The EquivariantKhovanovHomology roadmap derives Lee's theorem from §5.3 at `N = 2` and cites
-  §§6.2, 6.3 and 7.3 for the spectral sequence and the parameter independence of `s`.
+- The EquivariantKhovanovHomology roadmap, which develops the rank-two theory on Khovanov's
+  Bar-Natan complexes (the classification of rank-two Frobenius extensions and their twists, the
+  complexes over a general commutative Frobenius algebra, Rasmussen's invariant over every field
+  with its four-dimensional applications, and Lee's thinness theorem for alternating links),
+  consumes Conventions 2, §§1.1–1.2 (specializations and changes of variable), §§5.1–5.3 (it
+  derives Lee's theorem from §5.3 at `N = 2`), §6.2 (the Lee–Gornik spectral sequence) and
+  §§7.1–7.3 (the filtration degrees, `s_N` and the comparison `s_2 = s`).
 - The GlNLinkHomologyFunctoriality roadmap consumes §§2.2–2.3 and 3.1–3.2 (crossing complexes,
   tangle complexes, Reidemeister equivalences and invariance) and §§5.1–5.2 (idempotent colorings
   and the splitting of complexes), with Conventions 2–5 and §§1.1, 1.3, for its normalization of
@@ -808,14 +818,9 @@ adjunctions); §§7.1–7.3 (canopolis, planar operations and disk categories).
 complexes, Gaussian elimination, homology functors and scalar change); §2.1 (colored oriented
 tangle diagrams and their planar presentations); §§5.3–5.4, 6.2 (the movie functor and the
 functor on colored link cobordisms in `ℝ³`, for §4.1); Layer 8 (functoriality in `S³`, for §4.2);
-§§7.1–7.2 (the Bar-Natan–foam equivalence
-and the chain-level comparison with Khovanov homology, for §7.3); Conventions (Koszul signs,
+§§7.1–7.2, 7.4 (the Bar-Natan–foam equivalence,
+the chain-level comparison with Khovanov homology and the Lee specialization, for §7.3); Conventions (Koszul signs,
 crossings).
-
-### From EquivariantKhovanovHomology
-
-§§1.1–1.6 (the rank-two universal pair, its gradings and split case, for §§1.2–1.4), §§7.1–7.2
-(Rasmussen's invariant and its parameter independence, for §7.3).
 
 ### From KhovanovHomology
 
@@ -892,6 +897,7 @@ presentation of `T(p, q)`).
   cited in the numbering of arXiv:1405.5920v1: Theorems 4.8, 4.12, Proposition 4.11 (the journal
   version numbers these one lower: Ehrig–Tubbenhauer–Wedrich cite them as Theorems 4.7, 4.11 and
   Proposition 4.10).
+- J. Rasmussen, *Khovanov homology and the slice genus*, Invent. Math. 182 (2010), 419–447: §3.
 - L.-H. Robert, E. Wagner, *A closed formula for the evaluation of sl_N-foams*, Quantum Topol. 11
   (2020), 411–487, cited in the numbering of arXiv:1702.04140v3: Theorem 3.30, Corollary 4.3,
   Definition 4.5.
