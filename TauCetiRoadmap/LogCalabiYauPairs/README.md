@@ -1524,7 +1524,8 @@ for `i > l`. Prove:
   `π^*H · π^*H′ = H · H′`, `D_j = π^*D̄_j − ∑_{j(i)=j} E_i` and `−K_Y = D`.
 - `Φ : D^⊥ → ker V`, `κ ↦ (κ · E_i)_i`, is an isomorphism of groups, with inverse
   `x ↦ π^*H_x − ∑ x_i E_i`, where `H_x ∈ Pic(Ȳ)` is the unique class with
-  `H_x · D̄_j = ∑_{j(i)=j} x_i` (it exists by §7.1 because `V(x) = 0`).
+  `H_x · D̄_j = ∑_{j(i)=j} x_i` (it exists by §7.1 because `V(x) = 0`). For the isomorphism over `ℂ`, see
+  Mizuno, Proposition 3.8.
 - Order the indices so that the components appear in clockwise order `u_n, u_{n−1}, …, u_1`
   (cut anywhere, any order inside a block). Then `b(Φκ, Φλ) = −κ · λ` for `κ, λ ∈ D^⊥`. Route:
   `b(x, x) = ∑ x_i² − H_x² = −(π^*H_x − ∑ x_i E_i)²` by the area identity, the sign of the sum
@@ -2267,9 +2268,9 @@ by `a ↦ a · φ(δ)^λ`, `λ ∈ R^*`, have isomorphic interiors.
 ### 8.4 The ten multiplicative affine boundary types
 
 For each of the ten types construct a toric model of the open surface, and a compactification
-whose reduced anticanonical cycle is nef of square zero. Use the fans and multiplicities of
-Mizuno, Appendix A, in coordinates `(x,y) ↦ (y,x)` relative to the drawings. This coordinate
-change keeps the appendix's ray labels and makes their order clockwise, as used in §7.2.
+whose reduced anticanonical cycle is nef of square zero. Use the fans and multiplicities of the
+classified representatives (Mizuno, Theorems 3.31 and 3.32, Appendix A). The coordinate change
+`(x,y) ↦ (y,x)` from the drawings preserves the ray labels and gives the clockwise order of §7.2.
 The labels below describe the boundary type after the corner contractions. Mizuno's
 appendix indexes the same rows by the orthogonal symmetry types, from `E₈⁽¹⁾` to `E₀⁽¹⁾`.
 
@@ -2386,8 +2387,8 @@ possibilities in §§8.1 and 8.3. The index squared divides `n≤9`. For `n=4`
 an index-two even overlattice of negative `A₃` is excluded by the square
 `−1 mod 2ℤ` of the class of order two in its discriminant group. At `n=9`
 the rank-zero complement has determinant one, so the index is three.
-These indices distinguish the two eight-component boundary types in Sakai's
-classification.
+These indices distinguish the two eight-component boundary types in the classification
+of generalized Halphen surfaces (Sakai, §4).
 
 **Periods in the families.** Use the marked centres as variables in each row.
 In the coordinates of §7.4 the period of the null class is
@@ -2400,8 +2401,6 @@ gives a unique anticanonical member in these cases. Values over algebraic extens
 of finite fields are torsion.
 
 *Needs:* §4.3, §5.1, §6.2, §6.5, §7.2–§7.5, §8.1–§8.3; RootSystems §3.1, §3.3.
-[Sakai](https://doi.org/10.1007/s002200100446)
-[Mizuno, Appendix A](https://doi.org/10.1007/s00029-023-00906-2)
 
 ### 8.5 Prescribed periods and the nodal specialisation
 
@@ -3889,8 +3888,9 @@ AlgebraicTopology §6.4 (Poincaré–Lefschetz duality) and DeRhamCohomologyAndD
 - J.-Y. Mérindol, *Les singularités simples elliptiques, leurs déformations, les surfaces de
   del Pezzo et les transformations quadratiques*, Ann. Sci. ÉNS 15 (1982): Proposition 1.7,
   §2.1–§2.3, §4.6.
+- Y. Mizuno, *q-Painlevé equations on cluster Poisson varieties via toric geometry*, Selecta Math.
+  (N.S.) 30 (2024), article 19, arXiv:2008.11219: Proposition 3.8, Theorems 3.31 and 3.32,
+  Appendix A.
+- H. Sakai, *Rational surfaces associated with affine root systems and geometry of the Painlevé
+  equations*, Comm. Math. Phys. 220 (2001), 165–229: §4.
 - The Stacks project, *Resolution of surfaces*, Section 54.16, Lemma 54.16.9 (0C2N).
-- H. Sakai, [*Rational surfaces associated with affine root systems and geometry of the Painlevé equations*](https://doi.org/10.1007/s002200100446),
-  Comm. Math. Phys. 220 (2001), 165–229.
-- Y. Mizuno, [*q-Painlevé equations on cluster Poisson varieties via toric geometry*](https://doi.org/10.1007/s00029-023-00906-2),
-  Selecta Math. (N.S.) 30 (2024), article 19, Proposition 3.8, Theorems 3.31–3.32 and Appendix A.
