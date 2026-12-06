@@ -251,7 +251,8 @@ This layer contains the general algebraic geometry used by the later layers: rel
 Cartier divisors, finite locally free group schemes and Cartier duality, quotients by finite groups
 and finite locally free equivalence relations, finite étale schemes, descent, Hom-schemes, the
 relative Grassmannian, Katz–Mazur's full sets of sections, and henselisation, regularity and
-flatness.
+flatness. §0.10 forms the quotient of a group scheme by a closed finite locally free subgroup, which
+uses both §0.2 and §0.3.
 
 ### 0.1 Relative effective Cartier divisors
 
@@ -388,10 +389,8 @@ homomorphism (supplier contracts). Scheme-theoretic kernels of arbitrary homomor
 group schemes, their description as the fibre over the identity section, and their compatibility with base
 change are Tau Ceti's (`TauCeti.GroupScheme.isPullback_kernel_scheme`,
 `TauCeti.GroupScheme.kernelBaseChangeIso`); do not assert that such a kernel is always finite
-locally free: its rank can jump. For a closed finite locally free subgroup `C ⊆ G`, construct the fppf
-quotient under the representability hypotheses of Layer 0.3 and prove that the resulting sequence
-is exact as a sequence of fppf sheaves. Construct separately the constant finite group scheme and
-the diagonalizable group scheme:
+locally free: its rank can jump. The quotient by a closed finite locally free subgroup is §0.10's.
+Construct separately the constant finite group scheme and the diagonalizable group scheme:
 
 ```text
 G_S = ⨆_{g∈G} S ≅ Spec_S(∏_{g∈G} 𝒪_S),
@@ -431,7 +430,7 @@ it says that `[N]`, the `N`-th power of the identity in the group of endomorphis
 endomorphism. This is the input which turns a Drinfeld point of exact order `N` into an
 `N`-torsion section and which makes the factorisation construction of the dual isogeny possible.
 
-*Needs:* §0.3 for the fppf quotient; Mathlib's affine group schemes and Hopf algebras
+*Needs:* Mathlib's affine group schemes and Hopf algebras
 (`AlgebraicGeometry/Group/Affine.lean`) and `Scheme.Hom.isLocallyConstant_finrank`; Tau Ceti
 `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme`, `TauCeti.GroupScheme.isPullback_kernel_scheme`,
 `TauCeti.GroupScheme.kernelBaseChangeIso`, `FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDuality`
@@ -1116,6 +1115,15 @@ Checks for the strict henselisation:
 `TauCeti.IsRegularLocalRing.isCohenMacaulay`, `TauCeti.AlgebraicGeometry.IsRegular.of_flat_of_surjective`,
 `TauCeti.HenselianLocalRing.comp_bijective` (the étale-retraction ingredient of Stacks 04GG) and the
 strict-henselisation carriers named above. Nothing outside Layer 0 is used.
+
+### 0.10 Quotients by finite locally free subgroups
+
+For a group scheme `G` as in §0.2 and a closed finite locally free subgroup `C ⊆ G`, construct the
+fppf quotient under the representability hypotheses of §0.3 and prove that the resulting sequence
+is exact as a sequence of fppf sheaves.
+
+*Needs:* §0.2 for the group schemes, their closed subgroups and kernels; §0.3 for the fppf
+quotient.
 
 ### Examples
 
@@ -4610,7 +4618,7 @@ position.
   (generalized elliptic curves, integral compactifications and the analytic comparison are built
   there); its §6.5 discharges the connectedness hypothesis of §5.3 for `Y(ρ)`.
 - FiniteFlatGroupsAndIntegralPadicHodgeTheory consumes the finite locally free group schemes,
-  quotients, finite étale schemes and descent of §§0.2–0.5, the elliptic quotients of §2.2 and the
+  quotients, finite étale schemes and descent of §§0.2–0.5 and 0.10, the elliptic quotients of §2.2 and the
   torsion towers of §§7.1 and 7.3, cited by the labels 0B–0E, 2B and 7E.
 - EtaleCohomologyFoundations §F.3a consumes Layer 0.9's strict henselisation of a discrete
   valuation ring (`StrictHenselization.isDiscreteValuationRing_algebra`, strictly henselian by
@@ -4760,7 +4768,8 @@ the moduli theory of Katz and Mazur built on it:
   Shimura covering;
 - the general scheme theory of Layer 0 that these use and that is not in the libraries: the
   geometric-fibre and limit forms of the relative Cartier criterion, difference divisors and the
-  degree of inverse images (§0.1); Cartier duality and quotients over a non-affine base (§0.2);
+  degree of inverse images (§0.1); Cartier duality over a non-affine base (§0.2) and quotients by
+closed finite locally free subgroups (§0.10);
   Hopf–Galois torsors and the gluing of quotients by finite locally free equivalence relations
   (§0.3); sections and descent of finite étale schemes (§0.4); the remaining forms of descent and
   spreading out (§0.5); Hom-schemes over a non-affine base (§0.6); the relative Grassmannian with
