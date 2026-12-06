@@ -409,7 +409,7 @@ the submodule spanned by `F₁ − F₂` whenever `F₂` is obtained from `F₁`
 the other input balls, replacing the part inside `B` by the single input ball `B` labelled with the
 evaluation `𝓗(D)(⊗ vᵢ)` of the enclosed lasagna diagram `D`, followed by an isotopy of `W` rel `∂W`
 (Morrison–Walker–Wedrich, Definition 5.4; Manolescu–Neithalath, §2.2). For gl(N),
-`S₀^N(W; L; R)` (`skeinLasagnaModule`) is this module for `KhR_N(−; R)`. Prove the equivalent
+`S₀^N(W; L; R)` is this module for `KhR_N(−; R)`. Prove the equivalent
 presentations:
 
 - (Manolescu–Walker–Wedrich, Lemma 2.1) for fixed balls `R₁, …, R_c`, one in each component of
@@ -437,7 +437,7 @@ internal direct sum of its degree parts. For gl(N) this is the decomposition
 
   `S₀^N(W; L) = ⨁_{(h, q) ∈ ℤ²} ⨁_{α ∈ H₂^L(W)} S₀^{N}_{h,q}(W; L; α)`
 
-(`skeinLasagnaModuleBidegree`, `isInternal_skeinLasagnaModuleBidegree`; Morrison–Walker–Wedrich,
+(Morrison–Walker–Wedrich,
 the paragraph after Definition 5.4 and Remark 5.5; Manolescu–Walker–Wedrich, (1)–(2)). For filtered `𝓗`, prove the filtered analogue, and
 for the Lee module the `ℤ/4`-graded one (Ren–Willis, §2.3, and the paragraph after their
 Proposition 2.6).
@@ -451,9 +451,8 @@ Prove:
 - *Diffeomorphisms.* An orientation-preserving diffeomorphism `f : W → W'` with `f(L) = L'` as
   framed links induces an isomorphism `f_* : S₀^𝓗(W; L) → S₀^𝓗(W'; L')`, acting on labels by the
   naturality of §1.2, functorial in `f`, preserving the degrees and sending `α` to `f_* α`;
-  diffeomorphisms isotopic rel boundary induce equal maps
-  (`exists_iso_skeinLasagnaModule_of_diffeomorph_of_link`; `exists_iso_skeinLasagnaModule_of_diffeomorph`
-  for `L = ∅`, with the empty filling).
+  diffeomorphisms isotopic rel boundary induce equal maps; for `L = ∅` the isomorphism sends the
+  empty filling to the empty filling.
 - *Boundary isotopies.* An isotopy of `L` in `∂W` induces an isomorphism by gluing the trace in a
   collar (GeometricTopology §1.3, exterior collars); isotopic isotopies induce equal maps.
 - *Gluing.* For `∂W = Y ⊔ Y₀`, `∂Z = −Y ⊔ Y₁` and links `L ⊂ Y`, `Lⱼ ⊂ Yⱼ`, the gluing map
@@ -541,9 +540,9 @@ transversality to the cocore).
 
 ### 4.3 The four-sphere and the empty filling
 
-The *empty filling* `∅` of `W` with `L = ∅` has class `[∅]` (`emptyFillingClass`), of degree `0` and
-homology class `0`. Prove `S₀^𝓗(S⁴)` is free of rank one on `[∅]` (`skeinLasagnaModule_sphere_basis`
-for `KhR_N`; Manolescu–Neithalath, Proposition 1.6; Manolescu–Walker–Wedrich, Corollary 3.5), from
+The *empty filling* `∅` of `W` with `L = ∅` has class `[∅]`, of degree `0` and
+homology class `0`. Prove `S₀^𝓗(S⁴)` is free of rank one on `[∅]`, for either orientation
+(Manolescu–Neithalath, Proposition 1.6; Manolescu–Walker–Wedrich, Corollary 3.5), from
 §§4.1–4.2 and `𝓗(∅) ≅ R`. Prove: a closed surface in a ball inside `W` with no input balls is its
 value under `𝓗` times `[∅]`; for `KhR_N` an unknotted torus in a ball equals `N[∅]` and a sphere `0`.
 
@@ -566,8 +565,7 @@ the link cobordism traced on the cocore). Deduce Manolescu–Neithalath, Corolla
 `L` in a ball of `∂W`, `S₀^𝓗(W; L) ≅ S₀^𝓗(W; ∅) ⊗ 𝓗(L)`; and for the oriented connected sum
 `TauCeti.ConnectedSum` of closed or bounded oriented `W₁`, `W₂` along balls inducing opposite
 orientations, with its orientation `TauCeti.ConnectedSum.orientation`,
-`S₀^𝓗(W₁ # W₂; L₁ ∪ L₂) ≅ S₀^𝓗(W₁; L₁) ⊗ S₀^𝓗(W₂; L₂)`
-(`nonempty_iso_skeinLasagnaModule_connectedSum` for `KhR_N` and closed summands), by removing and
+`S₀^𝓗(W₁ # W₂; L₁ ∪ L₂) ≅ S₀^𝓗(W₁; L₁) ⊗ S₀^𝓗(W₂; L₂)` over a field, by removing and
 refilling balls (§4.2) and the cut-and-glue description of GeometricTopology §1.4. All isomorphisms
 preserve degrees and add homology classes.
 
@@ -752,8 +750,8 @@ Layer 7.
 
 Define double classes `H₂^{L,×2}(X)` (pairs `(α₊, α₋)` with `∂α± = Σ ε_{i,±}[Lᵢ]`,
 `ε_{i,+} + ε_{i,−} = 1`), double skeins and canonical Lee lasagna fillings (Ren–Willis,
-Definitions 4.2, 4.7; `leeSkeinLasagnaModule`, `leeCanonicalGenerator` for `L = ∅`). Prove their
-Theorem 4.1 (`exists_basis_leeSkeinLasagnaModule` for `L = ∅`): `S₀^{Lee}(X; L)` has basis the canonical generators
+Definitions 4.2, 4.7). Prove their
+Theorem 4.1: `S₀^{Lee}(X; L)` has basis the canonical generators
 `x_{α₊,α₋}`, one for each double class, with homological degree `−2α₊ · α₋`, homology class
 `α₊ + α₋`, the `ℤ/4` degrees of `x_{α₊,α₋} ± x_{α₋,α₊}` and the relation between their filtration
 degrees. Prove their Theorem 4.9 on cobordism maps of canonical generators.
@@ -762,8 +760,8 @@ degrees. Prove their Theorem 4.9 on cobordism maps of canonical generators.
 
 ### 7.3 Lasagna `s`-invariants
 
-Define `s(X; L; α) := q(x_{α,0}) ∈ ℤ ∪ {−∞}` for `α ∈ H₂^L(X)` (`lasagnaSInvariant` for `L = ∅`;
-Ren–Willis, Definition 4.10). Prove their Theorem 4.11, items (0) to (6): (0) the value on the
+Define `s(X; L; α) := q(x_{α,0}) ∈ ℤ ∪ {−∞}` for `α ∈ H₂^L(X)` (Ren–Willis,
+Definition 4.10). Prove their Theorem 4.11, items (0) to (6): (0) the value on the
 empty manifold; (1) `s(B⁴; L) = s_gl2(L) + 1 = −s(mL) − w(L) + 1`; (2) the symmetries under
 exchanging the two classes of a double class and under orientation reversal of `L`; (3) the
 parity of `s`; (4) additivity under disjoint union, boundary connected sum and connected sum;
@@ -778,7 +776,10 @@ genus bound for an unframed surface across a gluing, with the quantum degree
 Prove Ren–Willis, Corollaries 4.15–4.19: for a properly embedded `S ⊂ X` with `∂S = L`,
 `2g(S) ≥ s(X; L; [S]) + [S]² − #L`; for closed embedded `S`, `2g(S) ≥ s(X; [S]) + [S]²`, hence the
 genus function satisfies `g(X; α) ≥ (s(X; α) + α²)/2`; for an inclusion `i : X → X'`,
-`s(X'; i_*α) ≤ s(X; α)` (`lasagnaSInvariant_map_le`); and `s(X; 0) ≤ 0` (`lasagnaSInvariant_zero_le`). Recover Rasmussen's slice
+`s(X'; i_*α) ≤ s(X; α)`; and `s(X; 0) ≤ 0` for nonempty `X`. Deduce the last from the
+first and Theorem 4.11 (1) at `L = ∅`, `s(B⁴; 0) = 0`, by embedding a small ball; this deduction
+holds for any invariant with these two properties (`LasagnaSInvariant`,
+`LasagnaSInvariant.toFun_zero_le`). Recover Rasmussen's slice
 genus bound for `X = B⁴` (Rasmussen, Theorem 1).
 
 *Needs:* §7.3; SurfacesInFourManifolds (genus and homology class of embedded surfaces).
@@ -810,8 +811,7 @@ closed unit ball, either in `int W` or equal to `W` when `W` is itself an abstra
 balls are disjoint from blob boundaries. Define `B_k(W; L)` as the sum over configurations of the
 tensor product of the local relations on twig blobs (blobs containing no other blob) and the
 fields of the complementary regions, modulo reordering by the sign of the permutation, with
-differential `∂ = Σᵢ (−1)^{i+1}` (forget the `i`-th blob) (`blobComplex` for `KhR_N`;
-Morrison–Walker, Definitions 3.1.4–3.1.6, with smooth balls in place of their gluing
+differential `∂ = Σᵢ (−1)^{i+1}` (forget the `i`-th blob) (Morrison–Walker, Definitions 3.1.4–3.1.6, with smooth balls in place of their gluing
 decompositions). Prove `∂² = 0`, functoriality under diffeomorphisms of pairs, the disjoint union
 isomorphism `B_*(W₁ ⊔ W₂) ≅ B_*(W₁) ⊗ B_*(W₂)` with the Koszul convention, and the gluing chain map
 `B_*(W) → B_*(W_gl)` (their Properties 1.3.1–1.3.3, Proposition 3.2.3). Write
@@ -821,7 +821,7 @@ isomorphism `B_*(W₁ ⊔ W₂) ≅ B_*(W₁) ⊗ B_*(W₂)` with the Koszul con
 
 ### 8.3 Zeroth homology and the ball
 
-Prove `H₀(B_*(W; L)) ≅ S₀^𝓗(W; L)` (`blobComplexHomologyZeroIso`; Morrison–Walker,
+Prove `H₀(B_*(W; L)) ≅ S₀^𝓗(W; L)` (Morrison–Walker,
 Proposition 3.1.1), comparing the image of `B₁` with the relation of §3.2 by fragmenting every
 isotopy of `W` rel `∂W` into isotopies supported in balls (GeometricTopology §3.3). Over a field,
 prove the contractibility of the ball (Morrison–Walker, Proposition 3.2.1): for an abstract 4-ball
