@@ -419,7 +419,7 @@ The congruence subgroups get no explicit domain: theirs are the finite unions of
 
 ### Dependencies
 
-Layers 0–1; AA.3.4 for §3.2.
+Layers 0–1; AdelicAlgebraicGroups §3.4 for §3.2.
 
 ## Layer 4: covolumes, special values and Humbert's formula
 

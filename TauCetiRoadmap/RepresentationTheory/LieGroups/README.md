@@ -2015,7 +2015,7 @@ those results. The compact semisimple finite-centre branch is a separate applica
 integrated positive Cartan involution and its adjoint model, with its own finite-cover hypotheses. A
 circle with inversion and compact fixed group `{±1}` is not such compatible central data.
 (Knapp, Ch. VI, §3.)
-*Needs:* §9.1; CotangentLagrangian C2.0–C2.1 for the matrix applications; Tau Ceti as named.
+*Needs:* §9.1; CotangentLagrangian §§2.0–2.1 for the matrix applications; Tau Ceti as named.
 
 **Checks** for the Cartan datum (`FiniteCartanMatrixModel`, `CartanInvolution`).
 - `G = H = GL_n(ℝ)`, `π = id`, `θ` the transpose-inverse: `K = O(n)`, `𝔭` the symmetric matrices, and
