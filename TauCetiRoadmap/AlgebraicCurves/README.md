@@ -2297,7 +2297,8 @@ comparison contract instead of a second proof.
   HyperellipticCurves, which consumes §10.4 here.
 - *Modular curves*: the moduli-theoretic theory is no part of this roadmap.
   [ModularForms](../ModularForms/README.md) builds the analytic quotient `Γ\ℍ*`, its genus and an
-  analytic Riemann–Roch inside its own Layer 10 and consumes nothing from here.
+  analytic Riemann–Roch inside its own Layer 10. Its §10D consumes §12C’s
+  function-field/morphism anti-equivalence for the lattice-inclusion isogeny.
 - *The local ramification filtration* (upper numbering, Herbrand functions, Hasse–Arf) for
   completions with finite residue field: [LocalFieldsRamification](../../Completed/LocalFieldsRamification/README.md)
   Layer 3; §8.9 states the boundary.
