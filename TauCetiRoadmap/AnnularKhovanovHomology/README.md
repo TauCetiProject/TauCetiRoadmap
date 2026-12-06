@@ -92,8 +92,8 @@ The GlNLinkHomologyFunctoriality roadmap supplies the tangle diagrams with label
 which the annular closure is defined, complexes over the foam disk categories, the comparison of
 Bar-Natan and gl(2) foams and the view from behind; the EquivariantGlNLinkHomology roadmap supplies
 the colored tangle complexes and their Reidemeister equivalences at every rank; the
-TwoKacMoodyAlgebras roadmap supplies the foamation 2-functor of categorified skew Howe duality and
-the identification of vertical traces of categorified quantum groups with current algebras; and
+TwoKacMoodyAlgebras roadmap supplies horizontal traces of linear bicategories, the foamation
+2-functor of categorified skew Howe duality and the identification of vertical traces of categorified quantum groups with current algebras; and
 the KnottedSurfaceMovies roadmap diagrams on surfaces,
 the Reidemeister theorem in `F × I` and the movie theorem for cobordisms in `(F × I) × I`. The LocalizationOfDGCategories roadmap supplies the two-sided
 bar constructions from which the derived traces are built.
@@ -102,7 +102,7 @@ Layer 1 defines annular diagrams as annular closures of tangle diagrams, with th
 circles, nesting and moves. Layer 2 relates them to smooth links in a solid torus. Layer 3 builds
 the annular filtration, the annular complex and its homology, and proves invariance, the spectral
 sequence, the Euler characteristic and the braid computations. Layer 4 constructs the `sl₂` action
-and the Schur–Weyl comparison. Layer 5 develops horizontal traces and their derived versions, the
+and the Schur–Weyl comparison. Layer 5 develops derived horizontal traces, the
 annular Bar-Natan category, the quantum annular invariant, the Hochschild comparison for
 Khovanov–Seidel complexes, and, for every `N`, the annular foam category, annular gl(N) homology
 and its `sl_N` action, with the rank-two theory of Layers 3–4 and §5.3 as the case `N = 2`. Layer 6 treats links in thickened surfaces and records the movie
@@ -113,7 +113,7 @@ presentation of cobordisms between them, and Layer 7 links in `S¹ × S²` and `
 Layers 1 and 3 are combinatorial and algebraic and need from the geometry only the open models of
 KhovanovHomology §1.6. Layer 2 is the geometric comparison; Layer 3 needs it only for the
 statement about smooth links in §3.6. Layer 4 needs Layer 3 and TemperleyLieb. Layer 5 needs
-Layer 3, Foams Layers 3–4 and 7, and for its last section ZigzagPreprojective Layer 8; its §5.2
+Layer 3, TwoKacMoodyAlgebras §0.7, Foams Layers 3–4 and 7, and for its last section ZigzagPreprojective Layer 8; its §5.2
 needs only §5.1 for the general theory, LocalizationOfDGCategories Layer 6, and, for the
 comparison with arc algebras, Foams Layer 5 and KhovanovArcAlgebras Layers 6–7; its §§5.7–5.8 need
 §§5.1 and 5.3, Foams §§4.1–4.2, EquivariantGlNLinkHomology Layers 2–3 and TwoKacMoodyAlgebras. Layer 6
@@ -168,8 +168,7 @@ description, the KhovanovArcAlgebras roadmap. Each subsection's *Needs:* line li
 7. **Names.** A backticked name without a library prefix is declared in `Suggested.lean`, in the
    namespace `TauCetiRoadmap.AnnularKhovanovHomology`; every other target is described in prose.
    Suggested homes: `TauCeti/KnotTheory/Annular/` for Layers 1, 3 and 4, `TauCeti/KnotTheory/Surface/`
-   for Layer 6, `TauCeti/KnotTheory/SOneSTwo/` for Layer 7, `TauCeti/CategoryTheory/Bicategory/Trace/`
-   for the horizontal traces of §5.1, `TauCeti/CategoryTheory/DG/Trace/` for §5.2 and `TauCeti/Algebra/Homology/LowerTriangular/` for §3.1.
+   for Layer 6, `TauCeti/KnotTheory/SOneSTwo/` for Layer 7, `TauCeti/CategoryTheory/DG/Trace/` for §5.2 and `TauCeti/Algebra/Homology/LowerTriangular/` for §3.1.
 
 ## Layer 1: annular diagrams, essential circles and moves
 
@@ -687,32 +686,20 @@ vectors and Lie modules.
 
 ### 5.1 Horizontal traces of linear bicategories
 
-Define, for an `R`-linear bicategory `𝒞` and an endobifunctor `Σ` of it, the horizontal trace
-`hTr(𝒞, Σ)` (Beliakova–Putyra–Wehrli, §3 and Definition 3.3; Queffelec–Rose–Sartori, §4.3): objects are pairs
-`(a, X)` of an object `a` and a 1-morphism `X : a → Σa`; a morphism `(a, X) → (b, Y)` is a class of
-pairs `(Z : a → b, φ : Σ(Z) ∘ X ⇒ Y ∘ Z)`, modulo the relation sliding a 2-morphism `Z ⇒ Z′` from one
-side of `φ` to the other. Prove that composition is well defined, `R`-linear and associative, and
-construct the *trace class* functor `[−] : End(a) → hTr(𝒞, Σ)` on each endomorphism category, with
-the cyclicity isomorphisms `[Σ(G) ∘ F] ≅ [F ∘ G]` for `F : a → b`, `G : b → Σa`, and their
-coherence. Prove functoriality of `hTr` in structure-preserving 2-functors commuting with `Σ`, and
-extension to additive envelopes and to bounded complexes: a bounded complex in `End(a)` has a trace
-class in `CochainComplex (hTr(𝒞, Σ))`, homotopy equivalences go to homotopy equivalences, and the
-cyclicity isomorphisms are chain isomorphisms with the Koszul signs of the conventions of
-KhovanovHomology §3.6. For a graded linear bicategory and a unit `q ∈ R` define the twist
-`Σ_q`, the identity on objects and 1-morphisms and `q^(−deg α) α` on a 2-morphism `α` of degree
-`deg α` (Beliakova–Putyra–Wehrli, §3.7, equation (3.30)).
+This layer uses the horizontal trace `hTr(𝒞, Σ)` of an `R`-linear bicategory `𝒞` with an
+endobifunctor `Σ` (Beliakova–Putyra–Wehrli, §3 and Definition 3.3), its trace class functors
+`[−] : End(a) → hTr(𝒞, Σ)` with their cyclicity isomorphisms `[Σ(G) ∘ F] ≅ [F ∘ G]`, its
+functoriality in 2-functors commuting with `Σ`, its extension to additive envelopes and to bounded
+complexes, and the twist `Σ_q` of a graded linear bicategory by a unit `q ∈ R`
+(Beliakova–Putyra–Wehrli, §3.7, equation (3.30)), all from TwoKacMoodyAlgebras §0.7; "§5.1" below
+refers to this material. For complexes in the Bar-Natan and foam 2-categories, the Koszul signs of
+the cyclicity chain isomorphisms are those of the conventions of KhovanovHomology §3.6. The
+bicategories to which this layer applies the trace are the Bar-Natan 2-categories of Foams §4.2
+(§§5.2–5.4) and the gl(N) foam 2-category of Foams §4.1 (§§5.7–5.8), each viewed as a linear
+bicategory through Foams Layer 3.
 
-*Needs:* Mathlib `CategoryTheory.Bicategory`, `CategoryTheory.Preadditive`, `CochainComplex`; Foams
-Layer 3 (semistrict monoidal 2-categories and their linear and graded instances).
-
-**Checks.**
-- For a monoidal linear category `M` viewed as a bicategory with one object `⋆`, whose 1-morphisms
-  are the objects of `M`, the trace with `Σ = id` has the pairs `(⋆, x)` as objects, and the
-  endomorphism module of `(⋆, 𝟙)` is the zeroth Hochschild homology `⊕_x End(x) / [f, g]` of `M`:
-  a morphism is a class of pairs `(x, φ : x → x)`, and sliding identifies `(x, g ∘ f)` with
-  `(y, f ∘ g)` for `f : x → y` and `g : y → x`. A bicategory with one object and the identity
-  1-morphism only has a trace with one object, whose endomorphisms are the 2-morphisms of that
-  identity.
+*Needs:* TwoKacMoodyAlgebras §0.7; KhovanovHomology §3.6; Foams Layer 3 (semistrict monoidal
+2-categories and their linear and graded instances).
 
 ### 5.2 Derived horizontal traces and relative tensor products
 
@@ -921,7 +908,7 @@ annular Khovanov homology through traces; Grigsby–Licata–Wehrli, Proposition
 **Checks.**
 - The object `(1, id)`, one strand closed up, is an essential circle; its evaluation is `V`, of
   rank two. The trace of the identity 1-morphism of the endomorphism category of one point under
-  §5.1's Check is `End_BN(1)(id)` modulo commutators, also of rank two (spanned by the undotted and
+  the Check of TwoKacMoodyAlgebras §0.7 is `End_BN(1)(id)` modulo commutators, also of rank two (spanned by the undotted and
   dotted strip), but for `(2, id)` the evaluation is `V ⊗ V*`, of rank four, while the zeroth
   Hochschild homology of the arc algebra `H¹ = R[X]/(X²)` governing two points has rank two: the
   horizontal trace is not the vertical trace of an endomorphism category.
@@ -1321,7 +1308,7 @@ Reidemeister theorem and Morton's conjugacy theorem for annular braid closures (
 lower-triangular formalism, the annular filtration of the Khovanov complex, the annular complex and
 homology, their invariance, the spectral sequence to Khovanov homology, the annular state sum and the
 braid computations (Layer 3); the `sl₂` action, its invariance and the Schur–Weyl and affine
-Temperley–Lieb comparisons (Layer 4); horizontal traces of linear bicategories; strict dg
+Temperley–Lieb comparisons (Layer 4); strict dg
 2-categories and their strict module families, Hochschild complexes of dg categories with bimodule
 coefficients, derived and twisted derived horizontal traces and derived relative tensor products,
 with their independence of the model, Fubini for disjoint cuts, the comparison with the underived
@@ -1368,7 +1355,9 @@ Each of these is a natural roadmap of its own, built on the material here.
   outside this roadmap.
 - The EquivariantGlNLinkHomology roadmap owns the colored crossing and tangle complexes over `Λ_N`
   (§§2.2–2.3) and their Reidemeister equivalences (§§3.1–3.2), whose annular closures §5.7 takes.
-- The TwoKacMoodyAlgebras roadmap owns the categorified quantum groups `𝒰(gl_m)`, the foamation
+- The TwoKacMoodyAlgebras roadmap owns horizontal traces of linear bicategories, with their trace
+  classes, their extension to complexes and the twist `Σ_q` (its §0.7), consumed in §5.1, and the
+  categorified quantum groups `𝒰(gl_m)`, the foamation
   2-functor `𝒰(gl_m) → NFoam` of categorified skew Howe duality and the identification of the
   vertical trace of `𝒰(gl_m)` with the current algebra (Beliakova–Habiro–Lauda–Webster); §5.7
   consumes them to describe the vertical trace of `NFoam`.
@@ -1474,6 +1463,9 @@ equivalences over `Λ_N` and invariance), consumed in §§5.7–5.8.
 
 ### From the TwoKacMoodyAlgebras roadmap
 
+§0.7 (the horizontal trace `hTr(𝒞, Σ)` of a linear bicategory, its trace class functors and
+cyclicity isomorphisms, functoriality, extension to additive envelopes and bounded complexes, the
+twist `Σ_q` and the comparison with vertical traces), consumed in §5.1 and through it in Layer 5.
 The 2-categories `𝒰(gl_m)` and their nonnegative quotients, the foamation 2-functors to `NFoam`
 for every `m` and their eventual fullness (Queffelec–Rose–Sartori, Theorem 4.1, after
 Lauda–Queffelec–Rose and Queffelec–Rose), and the isomorphism between the idempotented current algebra
@@ -1483,7 +1475,7 @@ on `𝕜ᵐ ⊗ 𝒱` (Queffelec–Rose–Sartori, Lemma 4.4), consumed in §5.8
 
 ### From TauCetiRoadmap.KnottedSurfaceMovies
 
-The KnottedSurfaceMovies roadmap (open as TauCetiRoadmap PR 3921): §3.1 (diagrams on surfaces rel
+The KnottedSurfaceMovies roadmap: §3.1 (diagrams on surfaces rel
 boundary points, their PD-codes and lifts), consumed in §6.1; §3.2 (the relative Reidemeister
 theorem in `F × I`), consumed in §6.3; §2.3 (the Morse Euler count), §§4.1–4.3 (diagram movies,
 movie relations, the relative movie theorem and its Roseman form), §4.4 (gluing and closures) and

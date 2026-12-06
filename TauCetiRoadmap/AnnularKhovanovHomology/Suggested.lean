@@ -29,11 +29,12 @@ Not statable at the pins, with the carrier each lacks:
   (categories enriched in small `TauCeti.DGCategory`s) and their strict module families, the
   cyclic and two-sided bar constructions of dg categories, and the Bar-Natan 2-category;
 - the annular Bar-Natan category, the trace class of a tangle complex and the quantum annular
-  invariant (§§5.3–5.4): horizontal traces of linear bicategories (§5.1) and the Bar-Natan
-  monoidal 2-categories of Foams;
+  invariant (§§5.3–5.4): horizontal traces of linear bicategories (TwoKacMoodyAlgebras §0.7) and
+  the Bar-Natan monoidal 2-categories of Foams;
 - the annular gl(N) foam categories, their annular evaluation, annular gl(N) homology with its
   `sl_N` action and its comparison with annular Khovanov homology at `N = 2` (§§5.7–5.8): the gl(N)
-  foam 2-category of Foams, horizontal traces (§5.1) and the colored tangle complexes;
+  foam 2-category of Foams, horizontal traces (TwoKacMoodyAlgebras §0.7) and the colored tangle
+  complexes;
 - the Auroux–Grigsby–Wehrli comparison (§5.6): the Khovanov–Seidel algebra `A_m` and its
   complexes of bimodules, Hochschild homology of complexes of bimodules (§5.5), and the annular
   complex;
