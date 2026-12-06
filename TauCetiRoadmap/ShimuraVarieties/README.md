@@ -38,7 +38,7 @@ Canonical automorphic degree `n` means a tensor power of top differentials with 
 
 The connected datum for a semisimple group is a `Gᵃᵈ(ℝ)⁺`-class of `S→Gᵃᵈ_ℝ` satisfying the connected Shimura conditions `(C1)`–`(C3)` (Milne 1983, Appendix, pp.262–263); this is the standing connected adjoint `S`-map convention of Layers 6–7. It need not lift to the simply connected group. For `SL₂` the fundamental `PGL₂` cocharacter is not an integral `SL₂` cocharacter. Connected canonical objects retain their congruence completion and adelic/Galois extension, not just their complex pro-variety. Identity conjugation is trivial; complex conjugation reverses the upper-half-plane marking even when the group twist remains split.
 
-Full elliptic level uses a row `(P,Q)`. Right multiplication by `[[a,b],[c,d]]` gives `(aP+cQ,bP+dQ)`, with pairing raised to `det`. Thus `[[1,1],[0,1]]` sends `(P,Q)` to `(P,P+Q)`, and `[[0,1],[−1,0]]` sends it to `(−Q,P)`. Full fine level requires `N≥3`, fine `Γ₁` requires `N≥4`, and `Γ₀` is coarse at every positive `N`. Our `K₁(N)` fixes the first column `e₁`; `K_μ(N)` fixes the second row covector. Define both in §P.4. AdelicAlgebraicGroups §5.2 calls the latter subgroup `K₁(N)`: in that supplier’s notation, its `K₁(N)` is our `K_μ(N)`. Their `SL₂` intersections agree, but the full compact opens are distinct in general and are not related by basis-swap conjugation. Section 8.14 compares their canonical curves with the point-marked `Y₁(N)` and multiplicatively marked `Y_μ(N)`, respectively.
+Full elliptic level uses a row `(P,Q)`. Right multiplication by `[[a,b],[c,d]]` gives `(aP+cQ,bP+dQ)`, with pairing raised to `det`. Thus `[[1,1],[0,1]]` sends `(P,Q)` to `(P,P+Q)`, and `[[0,1],[−1,0]]` sends it to `(−Q,P)`. Full fine level requires `N≥3`, fine `Γ₁` requires `N≥4`, and `Γ₀` is coarse at every positive `N`. Use the conventional `K₁(N)` for matrices with `c≡0,d≡1`, fixing the second row covector modulo `N`, in agreement with AdelicAlgebraicGroups §5.2 and Casselman newvector theory. Write `K₁^{pt}(N)` for the point stabilizer `a≡1,c≡0`, fixing the first column `e₁` modulo `N`. Define both in §P.4. Their `SL₂` intersections agree, but the full compact opens are distinct in general and are not related by basis-swap conjugation. Under the specified moduli and complex comparisons, the classical point-marked curve `Y₁(N)` corresponds to `K₁^{pt}(N)`, not to conventional `K₁(N)`; the latter corresponds to `Y_μ(N)`. Section 8.14 states both identifications.
 
 For `GL₂` the determinant component datum uses `Y=ℝˣ/ℝ_{>0}={±1}`. At principal `N`-level it has `φ(N)` geometric points and model `μ_N^prim`. Replacing `Y` by one point gives the strict torus datum, with `(ℤ/N)ˣ/{±1}` and the maximal-real cyclotomic model. At `N=3` these sets have two and one points respectively; at `N=1,2` the sign quotient has one point and the formula `φ(N)/2` is inapplicable. All isomorphisms and uniqueness statements retain the specified complex comparison. A normal compactification with the same open is not thereby the specified minimal compactification.
 
@@ -111,8 +111,8 @@ This uses [Local datum foundations, §P.3](#p3-hodge-filtrations-and-reflex-fiel
 `GL₂(𝔸_f)` using the integral inclusion `GL₂(ℤ̂) ↪ GL₂(𝔸_f)` and reduction modulo `N`:
 
 ```text
-K₁(N) = { [[a,b],[c,d]] ∈ GL₂(ℤ̂) : a ≡ 1, c ≡ 0 (mod N) },
-K_μ(N) = { [[a,b],[c,d]] ∈ GL₂(ℤ̂) : c ≡ 0, d ≡ 1 (mod N) }.
+K₁^{pt}(N) = { [[a,b],[c,d]] ∈ GL₂(ℤ̂) : a ≡ 1, c ≡ 0 (mod N) },
+K₁(N) = { [[a,b],[c,d]] ∈ GL₂(ℤ̂) : c ≡ 0, d ≡ 1 (mod N) }.
 ```
 
 The first is the stabilizer of the column `e₁` modulo `N`; the second is the stabilizer
@@ -120,8 +120,8 @@ of the row covector `e₂ᵗ`. Construct them as inverse images of these finite 
 subgroups, followed by the integral inclusion, and prove the entrywise membership formulas.
 Prove that they are compact open, contain `K(N)`, and lie in `K₀(N)`, with compatibility
 under division of levels. Identify both inverse images in `SL₂(ℤ)` with the usual
-`Γ₁(N)`. The notation `K_μ(N)` denotes AdelicAlgebraicGroups §5.2's existing last-row
-`K₁(N)` over `ℚ`, implemented by `IsDedekindDomain.FiniteAdeleRing.level1` in
+`Γ₁(N)`. The subgroup `K₁(N)` is AdelicAlgebraicGroups §5.2's existing subgroup with bottom row
+congruent to `(0,1)` modulo `N` over `ℚ`, implemented by `IsDedekindDomain.FiniteAdeleRing.level1` in
 `TauCeti/RingTheory/DedekindDomain/FiniteAdeleRing/CongruenceLevel.lean`; reuse that subgroup
 and its API, with an explicit comparison to the finite-stabilizer description, rather than
 constructing a second copy. The point stabilizer uses the first-column condition throughout.
@@ -129,9 +129,9 @@ constructing a second copy. The point stabilizer uses the first-column condition
 **Checks.**
 
 - `GL₂` principal level `N≥3` is rationally neat; `N=2` retains `−I`.
-- At `N=1`, both `K₁(N)` and `K_μ(N)` are `GL₂(ℤ̂)`. In `GL₂(ℤ/5ℤ)`, `diag(1,2)`
-  belongs to the reduction of `K₁(5)` but not that of `K_μ(5)`, while `diag(2,1)` belongs
-  to the reduction of `K_μ(5)` but not that of `K₁(5)`; their equal `SL₂` intersections
+- At `N=1`, both `K₁^{pt}(N)` and `K₁(N)` are `GL₂(ℤ̂)`. In `GL₂(ℤ/5ℤ)`, `diag(1,2)`
+  belongs to the reduction of `K₁^{pt}(5)` but not that of `K₁(5)`, while `diag(2,1)` belongs
+  to the reduction of `K₁(5)` but not that of `K₁^{pt}(5)`; their equal `SL₂` intersections
   do not identify the full compact opens.
 - An infinite ineffective central kernel is removed before the effective freeness assertion.
 - The terminal genus-zero datum has one point and reflex field `ℚ`.
@@ -2772,15 +2772,19 @@ This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modu
 
 ### 8.14 Gamma-one modular curve comparison
 
-Prove `GL2Modular.gamma1_iso` as follows. For `N≥4`, the canonical `ℚ`-scheme at the point stabilizer `K₁(N)` of §P.4 is `ℚ`-isomorphic to the fine curve `Y₁(N)_Q` representing `(E,P)` with `P` of exact order `N`. The comparison is induced by the full-level forgetful map and preserves its specified point and its complex `Γ₁(N)` uniformization.
+Prove `GL2Modular.gamma1_iso` as follows. For `N≥4`, the canonical `ℚ`-scheme at the point stabilizer `K₁^{pt}(N)` of §P.4 is `ℚ`-isomorphic to the fine curve `Y₁(N)_Q` representing `(E,P)` with `P` of exact order `N`. The comparison is induced by the full-level forgetful map and preserves its specified point and its complex `Γ₁(N)` uniformization.
+
+Thus `Y₁(N)` here is the point-marked curve attached to `K₁^{pt}(N)`, not to the
+conventional subgroup `K₁(N)` with `d≡1`. Its standard complex parametrization remains
+`τ ↦ (ℂ/(ℤ+τℤ),1/N)`.
 
 Prove `GL2Modular.mu_iso` as well. For `N≥4`, construct the `ℚ`-isomorphism
 
 ```text
-Sh_{K_μ(N)}(GL₂,H±) ≅ Y_μ(N)_ℚ,
+Sh_{K₁(N)}(GL₂,H±) ≅ Y_μ(N)_ℚ,
 ```
 
-where `K_μ(N)` is the subgroup of §P.4 and the target is the fine moduli scheme of
+where `K₁(N)` is the subgroup of §P.4 and the target is the fine moduli scheme of
 ModularCurves §5.1a, representing embeddings `α : μ_N ↪ E[N]`. The comparison preserves
 the universal elliptic curve and its multiplicative marking. It is induced by the same
 full-level comparison as `gamma1_iso`, using the multiplicative stabilizer quotient.
@@ -2800,7 +2804,7 @@ to identify markings on the same curve nor composing `gamma1_iso` with Atkin–L
 specifies this comparison: the algebraic map `W_N : Y₁(N) ≅ Y_μ(N)` of ModularCurves §5.1a
 satisfies `W_N ∘ u₁ = u_μ ∘ (τ ↦ −1/(Nτ))` in their standard complex parameters.
 
-Throughout these results, `N≥4`; `K₁` fixes `e₁` (first column), while `K_μ` fixes
+Throughout these results, `N≥4`; `K₁^{pt}` fixes `e₁` (first column), while `K₁` fixes
 `e₂ᵗ` (last row). Both targets are fine schemes over `ℚ`; their algebraic moduli data are
 supplied by ModularCurves §§5.1–5.1a, not reconstructed here.
 
@@ -2820,8 +2824,9 @@ Use ModularCurvesPartII §§7.1a, 7.3–7.4 and 9.1–9.3 and ModularCurvesPartI
 
 - At `N=4` a point of exact order four excludes the residual minus-one automorphism.
 - At `N=1,2` the comparison cannot be labelled a fine universal elliptic scheme.
-- AdelicAlgebraicGroups §5.2's `K₁(N)` is exactly our `K_μ(N)`, not our point-level
-  `K₁(N)`. Both have discrete subgroup `Γ₁(N)`, but their universal markings are different.
+- AdelicAlgebraicGroups §5.2's `K₁(N)` is exactly our `K₁(N)`, with `c≡0,d≡1`.
+  It is not `K₁^{pt}(N)`. Both have discrete subgroup `Γ₁(N)`, but their universal markings
+  and corresponding algebraic moduli problems are different.
 - For a full frame with `e_N(P,Q)=ζ`, the multiplicative quotient has `α(ζ)=P`.
   Replacing `(P,Q)` by `(aP,bP+Q)` replaces the pairing by `ζ^a` and `P` by `aP`, hence
   leaves `α` unchanged. Fixing `P` instead gives the other stabilizer.
@@ -3172,7 +3177,8 @@ The following contracts specify mathematical inputs, within the scope of their n
 
 **[ModularCurves, 5b full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5b-full-ordered-bases-and-fixed-pairing).** Existing full ordered-basis scheme for `N ≥ 3` and its row-action/Weil-pairing convention; fixed-pairing model after cyclotomic base change. ModularCurvesPartII §§1.2–1.5 and ModularCurvesPartII §3.14 supply the analytic comparison.
 
-**[ModularCurves, 5a tate normal form and y₁n for n4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5a-tate-normal-form-and-y₁n-for-n4).** Existing fine `Γ₁` moduli scheme for `N ≥ 4` with a point of exact order; the `K₁` stabilizer dictionary uses the first row-basis generator.
+**[ModularCurves, 5a tate normal form and y₁n for n4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5a-tate-normal-form-and-y₁n-for-n4).** Existing fine `Γ₁` moduli scheme for `N ≥ 4` with a point of exact order; the `K₁^{pt}` stabilizer dictionary uses the first row-basis generator; conventional
+`K₁` instead gives `Y_μ(N)` under the specified comparison.
 
 **[ModularCurves, §5.1a, multiplicative level and Y_μ(N)](../ModularCurves/README.md#51a-multiplicative-level-and-y_μn).**
 For `N≥4`, the fine `μ_N`-embedding scheme over `ℤ[1/N]`, its universal elliptic curve
