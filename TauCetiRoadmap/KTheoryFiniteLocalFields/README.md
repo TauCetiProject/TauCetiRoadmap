@@ -897,7 +897,7 @@ by the image of ω ↦ (p^(n−1)ω,−dω). The API includes the two structure 
 - Over ℤₚ in length two, hW₂ω¹ has the expected extension by ω⁰/p, so dropping the first summand loses the orbit contribution.
 - For R = 𝔽p[x,y] with trivial log structure, W₁Ω² contains the nonzero p-torsion class dx∧dy. Unique divisibility would fail; the DVR hypothesis on that conclusion is essential.
 
-### 5.6 A basis for log-Witt forms modulo p
+### 5.6 Spanning relations for log-Witt forms modulo p
 
 For the DVR of §5.2 at odd p, prove Wₙω*/p is concentrated in degrees zero and one. Set r(i) = v_p(i−pe/(p−1)) for 0 ≤ i < e; this argument is nonzero, so its p-adic valuation is finite. Prove that degree one is spanned by Vπ^s(π^i dlog π) when s ≤ r(i), and dVπ^s(π^i) when s > r(i), with 0 ≤ s < n. Prove the complementary vanishing statements and, with r=r(i)<n,
 

@@ -1189,7 +1189,7 @@ Forgetting multiplication recovers the supplier's `Ξ`, the factorization of `GW
 - For `R=𝔽₂×𝔽₂`, `π₀L^s(R)=𝔽₂×𝔽₂` has orthogonal idempotents `(1,0)` and `(0,1)`; `Ξ_R` preserves their products and sum `1`. The additive automorphism `(a,b)↦(a,a+b)` fails to preserve `1=(1,1)`, so an additive equivalence alone does not provide this refinement.
 - For the zero Poincaré category with its unique multiplication, all four spectra in the square vanish and `Ξ` is the unique unital map between zero ring spectra. The fibre sequence is the zero sequence.
 
-*Needs:* GeometryOfNumbersAndQuadraticArithmetic §§6.1a, 6.8a and 6.10b, including the coherent K-duality action, `stableGWFundamentalSquare`, `poincareTensorProduct`, its coefficient tensor, symmetry and form-pullback API, and `genuineLTheoryModule`; EnhancedDerivedSheaves §E5:abstract for coherent algebra and module objects and §E5:presentability for the common spectra.
+*Needs:* GeometryOfNumbersAndQuadraticArithmetic §§6.1a, 6.1b, 6.8a and 6.10b, including §6.1b's coherent K-duality action, `stableGWFundamentalSquare`, `poincareTensorProduct`, its coefficient tensor, symmetry and form-pullback API, and `genuineLTheoryModule`; EnhancedDerivedSheaves §E5:abstract for coherent algebra and module objects and §E5:presentability for the common spectra.
 
 ### 7.11 Modules and base change for the multiplicative comparison
 
