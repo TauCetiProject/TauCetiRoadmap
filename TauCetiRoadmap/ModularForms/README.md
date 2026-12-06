@@ -1184,6 +1184,15 @@ Riemann surfaces is biholomorphic (the open mapping theorem, and the nonvanishin
 of an injective holomorphic function), so Γ₁(N)\ℍ ≅ Y_μ(N)(ℂ) as Riemann surfaces, and the
 analytic order of a regular function at a point equals its algebraic order.
 
+For comparisons from full level, use `(P,Q)=(1/N,−z/N)`, of pairing
+`exp(2πi/N)`. Retaining `P` gives the point-marked family, while the inverse of
+`⟨P⟩→μ_N`, `R↦e_N(R,Q)`, gives `α_z`. Thus the full-to-point, full-to-multiplicative
+and full-to-cyclic maps all retain `E_z`, the parameter `z` and the differential `du`.
+For a right row label `γ=[[a,b],[c,d]]∈SL₂(ℤ)`, this full frame has period map
+`γ⁻¹z=(dz−b)/(a−cz)` and fibre multiplier `(a−cz)⁻¹`; a usual left-action label is
+its inverse. The scalar coefficient of a form uses the same `2πi du` for all three
+forgetful comparisons. No Atkin–Lehner map is part of these forgetful maps.
+
 Prove the normalization contract for the algebraic quotient-isogeny isomorphism of
 ModularCurves §5.1a: W_N ∘ u₁ = u_μ ∘ w_N, where w_Nz = −1/(Nz), u₁ uses the point
 1/N and u_μ uses α_z. Compute the quotient lattice and use the specified Weil-pairing
