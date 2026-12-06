@@ -159,17 +159,13 @@ Define `IsTriadFunction` and `IsExcellent` as in `Suggested.lean` and the triad 
   on `[2/3, ∞)` to make a path.
 - **Existence.** `ℱ(W; V₀, V₁)` contains an excellent function (GeometricTopology §1.3.1,
   existence).
-- Excellent functions are open and dense in `ℱ(W; V₀, V₁)`, openness taken inside
-  `ℱ(W; V₀, V₁)`: this is the first statement of GaugeQuiltFieldTheory §3.1, cited, not proved,
-  here. This roadmap's target is the form with a frozen region, §1.2.
 - **Finiteness.** An excellent triad function has finitely many critical points (Tau Ceti's
   `TauCeti.IsMorse.finite_criticalPoints_inter` on the compact critical set, read in the
   boundaryless interior).
 
 *Needs:* GeometricTopology §1.1 (collars, the boundaryless interior) and §1.3.1 (triads, existence
-of Morse functions); GaugeQuiltFieldTheory §3.1 (one-parameter Cerf theory on absolute triads); MorseTheory §1.1 (model transport) and §1.3 (persistence and continuation);
-Tau Ceti `TauCeti.criticalPoints`, `TauCeti.IsMorse`, `TauCeti.isOpen_setOf_isMorseOn`,
-`ContMDiffMap.exists_isMorseOn_hasCompactSupport_sub_compl`,
+of Morse functions); MorseTheory §1.1 (model transport); Tau Ceti `TauCeti.criticalPoints`,
+`TauCeti.IsMorse`, `TauCeti.IsMorse.finite_criticalPoints_inter`,
 `ContMDiffMap.manifoldWeakWhitneyTopology`.
 
 **Checks.**
@@ -196,7 +192,8 @@ absolute triad is the case `U = ∅`; the region U is frozen.
 
 - `ℱ(W; V₀, V₁; U, f₀)` is convex (as in §1.1) and contains f₀.
 - **Excellent functions are open and dense** in `ℱ(W; V₀, V₁; U, f₀)`, openness taken inside that
-  space (`isOpen_and_dense_excellent_rel`, stated for `I.boundary W = V₀ ∪ V₁`); it cannot be
+  space (`isOpen_and_dense_excellent_rel`, stated over the half-space model `𝓡∂ m` with
+  `I.boundary W = V₀ ∪ V₁`); it cannot be
   taken in all of `C^∞(W)`, since on `([0, 1]; {0}, {1})` the functions `x + ε` converge to the
   excellent `x` and none of them is a triad function. With `U = ∅` this is GaugeQuiltFieldTheory
   §3.1's absolute statement. Route: openness from Tau Ceti's `TauCeti.isOpen_setOf_isMorseOn` on a
@@ -414,7 +411,8 @@ GaugeQuiltFieldTheory §3.1's, and for closed manifolds HeegaardFloer M.5's. Pro
 form, with fixed ends and a frozen region; with `U = ∅` it restates the absolute theorem in the
 weak Whitney topology with fixed ends:
 
-- **Generic approximation** (`exists_isGenericPath_mem_nhds`). Let F be a path of triad functions
+- **Generic approximation** (`exists_isGenericPath_mem_nhds`, stated over the half-space model
+  `𝓡∂ m` with `I.boundary W = V₀ ∪ V₁`). Let F be a path of triad functions
   with excellent ends. Every neighbourhood of F contains a generic path G of triad functions with
   `G = F` for `t ≤ 0` and for `t ≥ 1`, and `G = F` on `ℝ × U` in the relative case. Cerf, *La
   stratification naturelle*, Chapter I, §3.1, property 2°, p. 24, gives the absolute statement:
@@ -569,10 +567,10 @@ choice of the `a_i` and of the tubular neighbourhoods. Prove the three single mo
   `ξ_s` of gradient-like fields for f, constant near the critical points, moves the attaching
   sphere `S⁻(q)` in a level `f⁻¹(a)` between them across `S⁺(p)` once, the intersection at the
   crossing time being a single point at which the family is transverse (as at a slide time of
-  §3.3), then the handle of
-  q at the end is attached along the band sum of its old attaching sphere with a parallel copy of
-  the attaching sphere of p, pushed down along ξ (Milnor, *h-cobordism*, Theorem 7.6, the Basis
-  Theorem, and its construction, pp. 92–97). This band-sum operation is the handle slide of q
+  §3.3), then, carried by the flow of `−ξ_s` to a regular level below `f(p)`, the attaching sphere
+  of q at the end is the band sum of the one at the start with a parallel copy of the attaching
+  sphere of p (Milnor, *h-cobordism*, Theorem 7.6, the Basis Theorem, and its construction,
+  pp. 92–97). This band-sum operation is the handle slide of q
   over p; on the algebraic intersection numbers of the λ-handles with the belt spheres it adds
   `±` the row of p to the row of q.
 
@@ -614,7 +612,7 @@ proof of Reidemeister–Singer's theorem by Cerf's methods*, §1.2 and §2; for 
 level, Cerf, *La stratification naturelle*, Chapter I, §4.1, pp. 27–28 (embeddings of an
 `(i − 1)`-manifold missing a codimension-`i` submanifold are open and dense, those meeting it once
 transversally form a codimension-one submanifold, and good paths are dense), with Chapter II,
-§2, relating crossing paths to descending discs; for the pairs `(f_t, ξ_t)`, Laudenbach, *op.
+§§1–3, relating crossing paths to descending discs; for the pairs `(f_t, ξ_t)`, Laudenbach, *op.
 cit.*, §1.5 (Genericity II). No layer of this roadmap uses two-parameter families of Morse data
 (see Scope and ownership). Route: parametric transversality of the
 families of spheres in levels (Hirsch, Chapter 3); for spheres in an `(m − 1)`-dimensional level,
@@ -1055,7 +1053,7 @@ Layer 3 (flows of time-dependent compactly supported vector fields on boundaryle
   théorème de la pseudo-isotopie*](http://www.numdam.org/item/PMIHES_1970__39__5_0/), Publ. Math.
   IHÉS 39 (1970) 5–173: Chapter I, §3.1, properties 1° and 2°, p. 24, for §§2.3, 2.5 and 3.3;
   Chapter I, §4.1, pp. 27–28 (stratification of embeddings by a codimension-`i` submanifold), and
-  Chapter II, §2 (crossing paths and descending discs), for §3.3.
+  Chapter II, §§1–3 (crossing paths and descending discs), for §3.3.
 - F. Laudenbach, [*A proof of Reidemeister–Singer's theorem by Cerf's
   methods*](https://arxiv.org/abs/1202.1130), Ann. Fac. Sci. Toulouse Math. (6) 23 (2014) 197–221:
   §1.2 and §2 (genericity of one-parameter paths of functions, via Thom transversality) and §1.5

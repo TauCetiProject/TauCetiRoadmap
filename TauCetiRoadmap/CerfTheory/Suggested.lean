@@ -146,7 +146,7 @@ theorem isOpen_and_dense_excellent_rel {V₀ V₁ U : Set W}
     (f₀ : C^∞⟮𝓡∂ m, W; 𝓘(ℝ), ℝ⟯) (hf₀ : IsTriadFunction m V₀ V₁ f₀)
     (hUcrit : closure U ∩ TauCeti.criticalPoints (𝓡∂ m) f₀ = ∅) :
     (∀ f : C^∞⟮𝓡∂ m, W; 𝓘(ℝ), ℝ⟯, IsTriadFunction m V₀ V₁ f → EqOn f f₀ U →
-      IsExcellent (𝓡∂ m) f → ∀ᶠ g in 𝓝 f,
+      IsExcellent (𝓡∂ m) f → ∀ᶠ g : C^∞⟮𝓡∂ m, W; 𝓘(ℝ), ℝ⟯ in 𝓝 f,
         IsTriadFunction m V₀ V₁ g → EqOn g f₀ U → IsExcellent (𝓡∂ m) g) ∧
     {f : C^∞⟮𝓡∂ m, W; 𝓘(ℝ), ℝ⟯ | IsTriadFunction m V₀ V₁ f ∧ EqOn f f₀ U} ⊆
       closure {f : C^∞⟮𝓡∂ m, W; 𝓘(ℝ), ℝ⟯ |
