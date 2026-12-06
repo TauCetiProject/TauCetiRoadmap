@@ -109,48 +109,6 @@ needs = "BordismFormalGroups.3.1"
 unit = "ClassFieldTheory.8.1"
 needs = "FunctionFieldArithmetic.4.2"
 
-# TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:265
-# cycle: SchurWeyl.8.1 -> ClassicalGroups.2.1 -> SchurWeyl.8.1
-[[edge]]
-unit = "ClassicalGroups.2.1"
-needs = "SchurWeyl.8.1"
-
-# TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:265
-# cycle: SchurWeyl.8.2 -> SchurWeyl.8.1 -> ClassicalGroups.2.1 -> SchurWeyl.8.2
-[[edge]]
-unit = "ClassicalGroups.2.1"
-needs = "SchurWeyl.8.2"
-
-# TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:265
-# cycle: SchurWeyl.8.3 -> ClassicalGroups.2.1 -> SchurWeyl.8.3
-[[edge]]
-unit = "ClassicalGroups.2.1"
-needs = "SchurWeyl.8.3"
-
-# TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:284
-# cycle: SchurWeyl.8.1 -> ClassicalGroups.2.3 -> SchurWeyl.8.1
-[[edge]]
-unit = "ClassicalGroups.2.3"
-needs = "SchurWeyl.8.1"
-
-# TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:284
-# cycle: SchurWeyl.8.2 -> SchurWeyl.8.1 -> ClassicalGroups.2.3 -> SchurWeyl.8.2
-[[edge]]
-unit = "ClassicalGroups.2.3"
-needs = "SchurWeyl.8.2"
-
-# TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:284
-# cycle: SchurWeyl.8.3 -> ClassicalGroups.2.3 -> SchurWeyl.8.3
-[[edge]]
-unit = "ClassicalGroups.2.3"
-needs = "SchurWeyl.8.3"
-
-# TauCetiRoadmap/ComplexKahlerGeometry/README.md:1341
-# cycle: PseudodifferentialOperators.P1.0 -> ComplexKahlerGeometry.5.1 -> PseudodifferentialOperators.P1.0
-[[edge]]
-unit = "ComplexKahlerGeometry.5.1"
-needs = "PseudodifferentialOperators.P1.0"
-
 # TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651
 # cycle: CrystallineRepresentationsAndKisinModules.4.1 -> CrystallineRepresentationsAndKisinModules.3.2 -> CrystallineRepresentationsAndKisinModules.3.1 -> CrystallineRepresentationsAndKisinModules.4.1
 [[edge]]
@@ -235,24 +193,6 @@ needs = "CrystallineRepresentationsAndKisinModules.6.4"
 unit = "CrystallineRepresentationsAndKisinModules.3.1"
 needs = "CrystallineRepresentationsAndKisinModules.7.2"
 
-# TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:66
-# cycle: DiophantineApproximationAndTranscendence.0.4 -> DiophantineApproximationAndTranscendence.0.0 -> DiophantineApproximationAndTranscendence.0.4
-[[edge]]
-unit = "DiophantineApproximationAndTranscendence.0.0"
-needs = "DiophantineApproximationAndTranscendence.0.4"
-
-# TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:66
-# cycle: DiophantineApproximationAndTranscendence.2.5 -> DiophantineApproximationAndTranscendence.0.0 -> DiophantineApproximationAndTranscendence.2.5
-[[edge]]
-unit = "DiophantineApproximationAndTranscendence.0.0"
-needs = "DiophantineApproximationAndTranscendence.2.5"
-
-# TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:811, TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:817, TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:821
-# cycle: DiophantineApproximationAndTranscendence.2.8 -> DiophantineApproximationAndTranscendence.2.5 -> DiophantineApproximationAndTranscendence.2.1 -> DiophantineApproximationAndTranscendence.2.8
-[[edge]]
-unit = "DiophantineApproximationAndTranscendence.2.1"
-needs = "DiophantineApproximationAndTranscendence.2.8"
-
 # TauCetiRoadmap/EnhancedDerivedSheaves/README.md:312
 # cycle: EnhancedDerivedSheaves.E1.3 -> EnhancedDerivedSheaves.0.1 -> EnhancedDerivedSheaves.E1.3
 [[edge]]
@@ -264,48 +204,6 @@ needs = "EnhancedDerivedSheaves.E1.3"
 [[edge]]
 unit = "EnhancedDerivedSheaves.0.2"
 needs = "EnhancedDerivedSheaves.0.1"
-
-# TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202
-# cycle: GeneralAlgebraicKTheory.7.2 -> GeneralAlgebraicKTheory.1.8 -> GeneralAlgebraicKTheory.7.2
-[[edge]]
-unit = "GeneralAlgebraicKTheory.1.8"
-needs = "GeneralAlgebraicKTheory.7.2"
-
-# TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202
-# cycle: GeneralAlgebraicKTheory.7.3 -> GeneralAlgebraicKTheory.1.8 -> GeneralAlgebraicKTheory.7.3
-[[edge]]
-unit = "GeneralAlgebraicKTheory.1.8"
-needs = "GeneralAlgebraicKTheory.7.3"
-
-# TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202
-# cycle: GeneralAlgebraicKTheory.7.4 -> GeneralAlgebraicKTheory.1.8 -> GeneralAlgebraicKTheory.7.4
-[[edge]]
-unit = "GeneralAlgebraicKTheory.1.8"
-needs = "GeneralAlgebraicKTheory.7.4"
-
-# TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202
-# cycle: GeneralAlgebraicKTheory.7.5 -> GeneralAlgebraicKTheory.1.8 -> GeneralAlgebraicKTheory.7.5
-[[edge]]
-unit = "GeneralAlgebraicKTheory.1.8"
-needs = "GeneralAlgebraicKTheory.7.5"
-
-# TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202
-# cycle: GeneralAlgebraicKTheory.7.6 -> GeneralAlgebraicKTheory.7.4 -> GeneralAlgebraicKTheory.1.8 -> GeneralAlgebraicKTheory.7.6
-[[edge]]
-unit = "GeneralAlgebraicKTheory.1.8"
-needs = "GeneralAlgebraicKTheory.7.6"
-
-# TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202
-# cycle: GeneralAlgebraicKTheory.7.7 -> GeneralAlgebraicKTheory.2.6 -> GeneralAlgebraicKTheory.1.8 -> GeneralAlgebraicKTheory.7.7
-[[edge]]
-unit = "GeneralAlgebraicKTheory.1.8"
-needs = "GeneralAlgebraicKTheory.7.7"
-
-# TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202
-# cycle: GeneralAlgebraicKTheory.7.8 -> GeneralAlgebraicKTheory.4.3 -> GeneralAlgebraicKTheory.1.8 -> GeneralAlgebraicKTheory.7.8
-[[edge]]
-unit = "GeneralAlgebraicKTheory.1.8"
-needs = "GeneralAlgebraicKTheory.7.8"
 
 # TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:401
 # cycle: GeometryOfNumbersAndQuadraticArithmetic.2.4 -> GeometryOfNumbersAndQuadraticArithmetic.2.4.2 -> GeometryOfNumbersAndQuadraticArithmetic.2.4
@@ -343,30 +241,6 @@ needs = "GeometryOfNumbersAndQuadraticArithmetic.3.3"
 unit = "GeometryOfNumbersAndQuadraticArithmetic.4.4.5"
 needs = "GeometryOfNumbersAndQuadraticArithmetic.4.4"
 
-# TauCetiRoadmap/LFunctions/README.md:438
-# cycle: LFunctions.3.4 -> LFunctions.3.3 -> LFunctions.3.2 -> LFunctions.2.1 -> LFunctions.3.4
-[[edge]]
-unit = "LFunctions.2.1"
-needs = "LFunctions.3.4"
-
-# TauCetiRoadmap/LFunctions/README.md:972
-# cycle: LFunctions.6.10 -> LFunctions.5.4 -> LFunctions.6.10
-[[edge]]
-unit = "LFunctions.5.4"
-needs = "LFunctions.6.10"
-
-# TauCetiRoadmap/LFunctions/README.md:1180
-# cycle: LFunctions.6.9 -> LFunctions.6.8 -> LFunctions.6.6 -> LFunctions.6.5 -> LFunctions.6.9
-[[edge]]
-unit = "LFunctions.6.5"
-needs = "LFunctions.6.9"
-
-# TauCetiRoadmap/LFunctions/README.md:1212
-# cycle: LFunctions.6.9 -> LFunctions.6.8 -> LFunctions.6.6 -> LFunctions.6.9
-[[edge]]
-unit = "LFunctions.6.6"
-needs = "LFunctions.6.9"
-
 # TauCetiRoadmap/RepresentationTheory/LieGroups/README.md:672
 # cycle: LieGroups.5.1 -> LieGroups.4.3 -> LieGroups.4.2 -> LieGroups.5.1
 [[edge]]
@@ -378,12 +252,6 @@ needs = "LieGroups.5.1"
 [[edge]]
 unit = "LieGroups.4.3"
 needs = "LieGroups.5.1"
-
-# TauCetiRoadmap/ModularCurves/README.md:434
-# cycle: ModularCurves.0.3 -> ModularCurves.0.2 -> ModularCurves.0.3
-[[edge]]
-unit = "ModularCurves.0.2"
-needs = "ModularCurves.0.3"
 
 # TauCetiRoadmap/PadicPeriodRings/README.md:124
 # cycle: PadicPeriodRings.2 -> PadicPeriodRings.1.3 -> PadicPeriodRings.2
@@ -397,137 +265,11 @@ needs = "PadicPeriodRings.2"
 unit = "QuadraticFormInvariants.6C"
 needs = "QuadraticFormInvariants.7C"
 
-# TauCetiRoadmap/ReductiveGroups/README.md:3226
-# cycle: ReductiveGroups.Layer7 -> ReductiveGroups.7C.1 -> ReductiveGroups.Layer7
-[[edge]]
-unit = "ReductiveGroups.7C.1"
-needs = "ReductiveGroups.Layer7"
-
-# TauCetiRoadmap/ReductiveGroups/README.md:3226
-# cycle: ReductiveGroups.Layer7 -> ReductiveGroups.7C.2 -> ReductiveGroups.Layer7
-[[edge]]
-unit = "ReductiveGroups.7C.2"
-needs = "ReductiveGroups.Layer7"
-
-# TauCetiRoadmap/ReductiveGroups/README.md:3226
-# cycle: ReductiveGroups.Layer7 -> ReductiveGroups.7C.3 -> ReductiveGroups.Layer7
-[[edge]]
-unit = "ReductiveGroups.7C.3"
-needs = "ReductiveGroups.Layer7"
-
-# TauCetiRoadmap/ReductiveGroups/README.md:3226
-# cycle: ReductiveGroups.Layer7 -> ReductiveGroups.7C.4 -> ReductiveGroups.Layer7
-[[edge]]
-unit = "ReductiveGroups.7C.4"
-needs = "ReductiveGroups.Layer7"
-
-# TauCetiRoadmap/ReductiveGroups/README.md:4625
-# cycle: ReductiveGroups.9B -> ReductiveGroups.9B.1 -> ReductiveGroups.9B
-[[edge]]
-unit = "ReductiveGroups.9B.1"
-needs = "ReductiveGroups.9B"
-
-# TauCetiRoadmap/ReductiveGroups/README.md:4702
-# cycle: ReductiveGroups.9B -> ReductiveGroups.9B.2 -> ReductiveGroups.9B
-[[edge]]
-unit = "ReductiveGroups.9B.2"
-needs = "ReductiveGroups.9B"
-
-# TauCetiRoadmap/ReductiveGroups/README.md:3076, TauCetiRoadmap/ReductiveGroups/README.md:3148
-# cycle: ReductiveGroups.7C.5 -> ReductiveGroups.Layer7 -> ReductiveGroups.7C.5
-[[edge]]
-unit = "ReductiveGroups.Layer7"
-needs = "ReductiveGroups.7C.5"
-
-# TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369
-# cycle: ReductiveGroupsPartII.LayerRG2.3 -> ReductiveGroupsPartII.RG2.1.5 -> ReductiveGroupsPartII.LayerRG2.3
-[[edge]]
-unit = "ReductiveGroupsPartII.RG2.1.5"
-needs = "ReductiveGroupsPartII.LayerRG2.3"
-
-# TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369
-# cycle: ReductiveGroupsPartII.RG2.3.1 -> ReductiveGroupsPartII.RG2.1.5 -> ReductiveGroupsPartII.RG2.3.1
-[[edge]]
-unit = "ReductiveGroupsPartII.RG2.1.5"
-needs = "ReductiveGroupsPartII.RG2.3.1"
-
-# TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369
-# cycle: ReductiveGroupsPartII.RG2.3.3 -> ReductiveGroupsPartII.RG2.1.5 -> ReductiveGroupsPartII.RG2.3.3
-[[edge]]
-unit = "ReductiveGroupsPartII.RG2.1.5"
-needs = "ReductiveGroupsPartII.RG2.3.3"
-
-# TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369
-# cycle: ReductiveGroupsPartII.RG2.3.4 -> ReductiveGroupsPartII.RG2.1.5 -> ReductiveGroupsPartII.RG2.3.4
-[[edge]]
-unit = "ReductiveGroupsPartII.RG2.1.5"
-needs = "ReductiveGroupsPartII.RG2.3.4"
-
-# TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369
-# cycle: ReductiveGroupsPartII.RG2.3.5 -> ReductiveGroupsPartII.RG2.2.1 -> ReductiveGroupsPartII.RG2.1.5 -> ReductiveGroupsPartII.RG2.3.5
-[[edge]]
-unit = "ReductiveGroupsPartII.RG2.1.5"
-needs = "ReductiveGroupsPartII.RG2.3.5"
-
-# TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369
-# cycle: ReductiveGroupsPartII.RG2.3.6 -> ReductiveGroupsPartII.RG2.1.5 -> ReductiveGroupsPartII.RG2.3.6
-[[edge]]
-unit = "ReductiveGroupsPartII.RG2.1.5"
-needs = "ReductiveGroupsPartII.RG2.3.6"
-
-# TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369
-# cycle: ReductiveGroupsPartII.RG2.3.7 -> ReductiveGroupsPartII.RG2.4.3 -> ReductiveGroupsPartII.RG2.1.5 -> ReductiveGroupsPartII.RG2.3.7
-[[edge]]
-unit = "ReductiveGroupsPartII.RG2.1.5"
-needs = "ReductiveGroupsPartII.RG2.3.7"
-
-# TauCetiRoadmap/ReductiveGroupsPartII/README.md:2952
-# cycle: ReductiveGroupsPartII.RG2.3.3 -> ReductiveGroupsPartII.RG2.2.3 -> ReductiveGroupsPartII.RG2.3.3
-[[edge]]
-unit = "ReductiveGroupsPartII.RG2.2.3"
-needs = "ReductiveGroupsPartII.RG2.3.3"
-
-# TauCetiRoadmap/ReductiveGroupsPartII/README.md:5048
-# cycle: ReductiveGroupsPartII.LayerRG2.4 -> ReductiveGroupsPartII.RG2.3.7 -> ReductiveGroupsPartII.LayerRG2.4
-[[edge]]
-unit = "ReductiveGroupsPartII.RG2.3.7"
-needs = "ReductiveGroupsPartII.LayerRG2.4"
-
-# TauCetiRoadmap/ReductiveGroupsPartII/README.md:5048
-# cycle: ReductiveGroupsPartII.RG2.4.1 -> ReductiveGroupsPartII.RG2.3.7 -> ReductiveGroupsPartII.RG2.4.1
-[[edge]]
-unit = "ReductiveGroupsPartII.RG2.3.7"
-needs = "ReductiveGroupsPartII.RG2.4.1"
-
-# TauCetiRoadmap/ReductiveGroupsPartII/README.md:5048
-# cycle: ReductiveGroupsPartII.RG2.4.2 -> ReductiveGroupsPartII.RG2.3.7 -> ReductiveGroupsPartII.RG2.4.2
-[[edge]]
-unit = "ReductiveGroupsPartII.RG2.3.7"
-needs = "ReductiveGroupsPartII.RG2.4.2"
-
-# TauCetiRoadmap/ReductiveGroupsPartII/README.md:5048
-# cycle: ReductiveGroupsPartII.RG2.4.4 -> ReductiveGroupsPartII.RG2.3.7 -> ReductiveGroupsPartII.RG2.4.4
-[[edge]]
-unit = "ReductiveGroupsPartII.RG2.3.7"
-needs = "ReductiveGroupsPartII.RG2.4.4"
-
-# TauCetiRoadmap/RiemannHypothesisForDirichletLFunctions/RiemannHypothesisStatementsAndConsequences/README.md:296
-# cycle: RiemannHypothesisStatementsAndConsequences.11.1 -> RiemannHypothesisStatementsAndConsequences.8.4a -> RiemannHypothesisStatementsAndConsequences.11.1
-[[edge]]
-unit = "RiemannHypothesisStatementsAndConsequences.8.4a"
-needs = "RiemannHypothesisStatementsAndConsequences.11.1"
-
 # TauCetiRoadmap/RepresentationTheory/RootSystems/README.md:155
 # cycle: RootSystems.1.2 -> RootSystems.1.1 -> RootSystems.1.2
 [[edge]]
 unit = "RootSystems.1.1"
 needs = "RootSystems.1.2"
-
-# TauCetiRoadmap/SchemeAndStackFoundations/README.md:1556
-# cycle: SchemeAndStackFoundations.0.14 -> SchemeAndStackFoundations.0.13 -> SchemeAndStackFoundations.0.14
-[[edge]]
-unit = "SchemeAndStackFoundations.0.13"
-needs = "SchemeAndStackFoundations.0.14"
 
 # TauCetiRoadmap/SchemeAndStackFoundations/README.md:3002
 # cycle: SchemeAndStackFoundations.1.20 -> SchemeAndStackFoundations.1.7 -> SchemeAndStackFoundations.1.20
@@ -541,14 +283,3 @@ needs = "SchemeAndStackFoundations.1.20"
 unit = "SchemeAndStackFoundations.2.18"
 needs = "SchemeAndStackFoundations.2.20"
 
-# TauCetiRoadmap/SchemeAndStackFoundations/README.md:8265
-# cycle: SchemeAndStackFoundations.5.4 -> SchemeAndStackFoundations.5.2 -> SchemeAndStackFoundations.5.4
-[[edge]]
-unit = "SchemeAndStackFoundations.5.2"
-needs = "SchemeAndStackFoundations.5.4"
-
-# TauCetiRoadmap/StableHomotopyKTheory/README.md:2213
-# cycle: StableHomotopyKTheory.6.2 -> StableHomotopyKTheory.6.1 -> StableHomotopyKTheory.6.2
-[[edge]]
-unit = "StableHomotopyKTheory.6.1"
-needs = "StableHomotopyKTheory.6.2"
