@@ -7,36 +7,39 @@ maps `(x, y) ↦ ((x + a)/n, (y + b)/m)`, one for each cell `(a, b)` of `D`: the
 are affine but not similarities, and carpets are the standard examples of sets whose Hausdorff and
 box-counting dimensions differ. Write `r(j)` for the number of cells of `D` in row `j`, `R` for the
 number of rows that contain a cell, `#D` for the number of cells, `α = log m / log n`,
-`Z = Σⱼ r(j)^α` and `b = log R / log m + log(#D/R) / log n`; the number `b` is the box-counting
-dimension of `K`.
+`Z = Σⱼ r(j)^α` and `b = log R / log m + log(#D/R) / log n`.
 
 The headline theorems are these.
 
+- *Box-counting dimension.* The upper and lower box-counting dimensions of `K` both equal `b`.
 - *McMullen's theorem.* The Hausdorff dimension of `K` is `log Z / log m`. The lower bound comes
   from the measure that gives each cell of row `j` the weight `r(j)^(α−1)/Z`; among all Bernoulli
   measures on the digit sequences it is the only one whose approximate squares have the largest
   exponential rate of decay.
-- *When the two formulas agree.* If `m < n`, then `log Z / log m = b` exactly when all nonempty rows
-  of `D` contain the same number of cells; otherwise `log Z / log m < b`.
+- *When the two dimensions agree.* If `m < n`, the Hausdorff and box-counting dimensions of `K` are
+  equal exactly when all nonempty rows of `D` contain the same number of cells; otherwise the
+  Hausdorff dimension is the smaller.
 - *Infinite measure in the critical dimension.* If `m < n` and the nonempty rows of `D` do not all
   contain the same number of cells, then the Hausdorff measure of `K` in its dimension is infinite,
   and in every countable cover of `K` some piece has infinite measure.
 
 For the McMullen pattern of three cells `(0, 0), (1, 1), (2, 0)` in a grid of three columns and two
-rows, `b = 1 + log₃(3/2) ≈ 1.36907` and the Hausdorff dimension is `log₂(1 + 2^(log₃ 2)) ≈ 1.34968`.
+rows, the box-counting dimension is `b = 1 + log₃(3/2) ≈ 1.36907` and the Hausdorff dimension is
+`log₂(1 + 2^(log₃ 2)) ≈ 1.34968`.
 
 The roadmap builds on FractalGeometry: the carpet is an attractor of an iterated function system in
-its sense, and its coding map identifies the carpet with the set of digit sums. From Mathlib it uses
-Hausdorff measure and dimension, countable products of probability measures, Hoeffding's inequality
-and the Borel–Cantelli lemma, and from Tau Ceti the strong law of large numbers on countable
-products.
+its sense, its coding map identifies the carpet with the set of digit sums, and its box-counting
+dimensions are the ones computed for the carpet. From Mathlib it uses Hausdorff measure and
+dimension, countable products of probability measures, Hoeffding's inequality and the Borel–Cantelli
+lemma, and from Tau Ceti the strong law of large numbers on countable products.
 
 Layer 1 sets up the carpet and the approximate squares of McMullen, the cells on which all estimates
-are made. Layer 2 proves two mass distribution estimates along approximate squares, an upper and a
-lower bound for Hausdorff measure. Layer 3 computes the exponential rate of decay of the masses of
-approximate squares under Bernoulli measures, proves the variational principle that singles out
-McMullen's measure, and deduces McMullen's theorem and its comparison with `b`. Layer 4 perturbs
-McMullen's measure to prove that the Hausdorff measure in the critical dimension is infinite.
+are made, and counts approximate squares to get the box-counting dimension. Layer 2 proves two mass
+distribution estimates along approximate squares, an upper and a lower bound for Hausdorff measure.
+Layer 3 computes the exponential rate of decay of the masses of approximate squares under Bernoulli
+measures, proves the variational principle that singles out McMullen's measure, and deduces
+McMullen's theorem and its comparison with the box-counting dimension. Layer 4 perturbs McMullen's
+measure to prove that the Hausdorff measure in the critical dimension is infinite.
 
 ## Conventions
 
@@ -97,10 +100,12 @@ McMullen's measure to prove that the Hausdorff measure in the critical dimension
 ### 1.1 Definitions
 
 Copy verbatim from FractalGeometry 1.1 the structure `IFS`, its coercion to a family of maps and the
-predicate `IFS.IsAttractor`. Define `carpetMap`, `carpetIFS`, `rowCount`, `HasUniformFibres`,
-`mcMullenSum` and `boxDimValue` as in the Conventions. The Lipschitz field of `carpetIFS` is proved
-in the definition: the first coordinates of the images differ by `|x − x'|/n ≤ |x − x'|/m` and the
-second by `|y − y'|/m`.
+predicate `IFS.IsAttractor`, and from FractalGeometry 2.1 the definitions `upperBoxDim` and
+`lowerBoxDim` (built on Mathlib's `Metric.coveringNumber`, the least number of closed balls of
+radius `ε` centred in `A` that cover `A`). Define `carpetMap`, `carpetIFS`, `rowCount`,
+`HasUniformFibres`, `mcMullenSum` and `boxDimValue` as in the Conventions. The Lipschitz field of
+`carpetIFS` is proved in the definition: the first coordinates of the images differ by
+`|x − x'|/n ≤ |x − x'|/m` and the second by `|y − y'|/m`.
 
 **Checks.**
 
@@ -110,8 +115,8 @@ second by `|y − y'|/m`.
 - The ratio `1/m` is a bound and not the Lipschitz constant of each coordinate: for `m < n` the
   first coordinate is contracted by `1/n`.
 
-*Needs:* FractalGeometry 1.1 (copied definitions); Mathlib `LipschitzWith.of_dist_le_mul`,
-`Prod.dist_eq`.
+*Needs:* FractalGeometry 1.1 and 2.1 (copied definitions); Mathlib `LipschitzWith.of_dist_le_mul`,
+`Prod.dist_eq`, `Metric.coveringNumber`.
 
 ### 1.2 The carpet is the set of digit sums
 
@@ -160,16 +165,69 @@ pairs that occur.
 
 *Needs:* 1.1; Mathlib `Nat.pow_log_le_self`, `Nat.lt_pow_succ_log_self`.
 
+### 1.4 The box-counting dimension of a carpet
+
+Prove `boxDim_carpet`: for every carpet `K`, `lowerBoxDim K` and `upperBoxDim K` both equal `b`, in
+the sense of FractalGeometry 2.1 (Bishop and Peres, Theorem 4.1.1, state it when every row contains
+a cell, where `b = 1 + log(#D/m) / log n`; the general case is their Exercise 4.1, without
+solution).
+
+Route (proved here). Write `N(ε)` for `coveringNumber ε K`, `ℓ = ℓ(k)` and
+`S_k = #D^ℓ · R^(k−ℓ)`, the number of approximate squares of generation `k`; `D` is nonempty because
+`K` is an attractor, so `R ≥ 1` and `#D ≥ R`. By 1.2, `K = π(ℕ → D)`.
+
+- *Upper count.* The sets `π(Q)` over the `S_k` approximate squares `Q` of generation `k` cover `K`
+  and have diameter less than `n m^(−k)` (Conventions). One point of `K` in each gives a cover in
+  the sense of `coveringNumber` at radius `n m^(−k)`, so `N(n m^(−k)) ≤ S_k`.
+- *Lower count.* Let `C ⊆ K` be a cover at radius `ε = m^(−k−2)`. A closed ball of radius `ε` has
+  diameter at most `2 m^(−k−2) ≤ m^(−k)/2 < m^(−k)`, so by 1.3 its preimage under `π` lies in at
+  most four approximate squares of generation `k`. Every approximate square `Q` contains some `ω`,
+  and `π ω` lies in the ball of some point of `C`, so `Q` is among the four of that point. Hence
+  `S_k ≤ 4 #C`, and `N(m^(−k−2)) ≥ S_k/4`.
+- *Size of `S_k`.* `log S_k = ℓ log #D + (k − ℓ) log R = k b log m + (ℓ − αk)(log #D − log R)`,
+  because `b log m = log R + α (log #D − log R)`. As `−1 < ℓ − αk ≤ 0` and `#D ≥ R`,
+  `(R/#D) m^(kb) ≤ S_k ≤ m^(kb)`.
+- *All radii.* `N` is antitone in the radius (`Metric.coveringNumber_anti`). For `0 < ε < n` take
+  `k ≥ 1` with `n m^(−k) ≤ ε < n m^(−k+1)`; then `N(ε) ≤ S_k ≤ m^(kb) ≤ (nm/ε)^b`. For
+  `0 < ε ≤ m^(−2)` take `k ≥ 0` with `m^(−k−3) < ε ≤ m^(−k−2)`; then
+  `N(ε) ≥ S_k/4 ≥ (R/(4 #D)) m^(kb) ≥ (R/(4 #D)) m^(−3b) ε^(−b)`. So `c ε^(−b) ≤ N(ε) ≤ C ε^(−b)`
+  for all small `ε > 0`, with constants `0 < c ≤ C < ∞`.
+- *Conclusion.* `b ≥ 0`. For every `d > b`, `C ε^(−b) ≤ ε^(−d)` for all small `ε`, so `d` is
+  admissible in the definition of `upperBoxDim`, and `upperBoxDim K ≤ b`. For `0 ≤ d < b`,
+  `c ε^(−b) > ε^(−d)` for all small `ε`, so `d` is not admissible in the definition of
+  `lowerBoxDim`, and `lowerBoxDim K ≥ b`. An exponent admissible for `upperBoxDim` is admissible for
+  `lowerBoxDim` (an eventual property holds frequently, the filter `𝓝[>] 0` on `ℝ≥0` being
+  nontrivial), so `lowerBoxDim K ≤ upperBoxDim K`.
+
+**Checks.**
+
+- McMullen pattern: `b = log 2/log 2 + log(3/2)/log 3 = 1 + log₃(3/2) ≈ 1.369070`.
+- One nonempty row: `D = {(0, 0), (2, 0)}`, `n = 3`, `m = 2`. Then `R = 1` and `b = log 2 / log 3`,
+  the dimension of the middle-thirds Cantor set, of which `K` is a copy. The formula
+  `1 + log(#D/m) / log n`, valid when every row contains a cell, would give `1`.
+- One column `D = {(1, 0), (1, 1)}`, `n = 3`, `m = 2`: `K = {1/2} × [0, 1]` and
+  `b = log 2/log 2 + log 1/log 3 = 1`.
+- `m = n`: `ℓ(k) = k`, `S_k = #D^k` and `b = log #D / log m`, the Hausdorff dimension that
+  FractalGeometry 5.3 gives. All `nm` cells: `b = 1 + log n / log n = 2`. One cell: `S_k = 1`,
+  `b = 0`, and `K` is a point.
+- On the Lean statement: if `D` is empty, no carpet exists, and `boxDimValue` would contain `log 0`;
+  the hypothesis on `K` excludes it.
+
+*Needs:* 1.2, 1.3; FractalGeometry 2.1 (copied definitions); Mathlib `Metric.coveringNumber`,
+`Metric.coveringNumber_anti`.
+
 ### Examples
 
 For the McMullen pattern, `ℓ(1) = 0`, `ℓ(2) = 1`, `ℓ(3) = 1`, `ℓ(4) = 2`, and the approximate
 squares of generation `4` number `3² · 2² = 36`; their images lie in rectangles of width `1/9` and
-height `1/16`. For `n = 4`, `m = 2`, `ℓ(k) = ⌊k/2⌋` exactly.
+height `1/16`. For `n = 4`, `m = 2`, `ℓ(k) = ⌊k/2⌋` exactly; for the pattern
+`D = {(0, 0), (1, 0), (2, 0), (3, 1)}` of that grid, `R = 2`, `#D = 4` and
+`b = 1 + log 2 / log 4 = 3/2`.
 
 ### Dependencies
 
-Layer 1 uses FractalGeometry 1.1 (copied definitions) and 1.4, and Mathlib: Lipschitz maps,
-series and natural logarithms.
+Layer 1 uses FractalGeometry 1.1 and 2.1 (copied definitions) and 1.4, and Mathlib: Lipschitz maps,
+series, natural logarithms and covering numbers.
 
 ## Layer 2: Mass distribution along approximate squares
 
@@ -179,17 +237,17 @@ Prove `hausdorffMeasure_image_le`: let `ν` be a measure on `ℕ → D`, `A ⊆ 
 every `ω ∈ A` satisfies `ν(Q_k(ω)) ≥ m^(−ks)` for infinitely many `k`, then
 `μH[s](π(A)) ≤ n^s · ν(ℕ → D)`.
 
-Route (proved here, on the pattern of Billingsley's lemma; Bishop and Peres, Lemma 1.4.1 for dyadic
-intervals). Fix `k₀`. Let `𝒬` be the countable family of approximate squares `Q_k(ω)` with `ω ∈ A`,
-`k ≥ k₀` and `ν(Q_k(ω)) ≥ m^(−ks)`; by hypothesis their union contains `A`. Two members of `𝒬` are
-nested or disjoint: for `k ≤ k'`, `Q_k'(ω') ⊆ Q_k(ω')`, and `Q_k(ω')`, `Q_k(ω)` are equal or
-disjoint. For `Q ∈ 𝒬` and `ω* ∈ Q`, the members of `𝒬` containing `Q` are among the decreasing sets
-`Q_k(ω*)`, `k ≥ k₀`, so there is a largest one; the largest members are pairwise disjoint and cover
-`A`. For each of them, `M = Q_k(ω)` with `ν(M) ≥ m^(−ks)`, and `diam π(M) < n m^(−k)` (Conventions),
-so `(diam π(M))^s ≤ n^s m^(−ks) ≤ n^s ν(M)` (for `s = 0` both sides are at least `1`). Summing over
-the disjoint measurable sets `M`, the sets `π(M)` cover `π(A)`, have diameter at most `n m^(−k₀)`
-and satisfy `Σ (diam π(M))^s ≤ n^s ν(ℕ → D)`. Letting `k₀ → ∞` in Mathlib's formula
-`MeasureTheory.Measure.hausdorffMeasure_apply` gives the bound.
+Route (proved here, on the pattern of Billingsley's lemma; Bishop and Peres, Lemma 1.4.1, for the
+intervals of an integer base on the line). Fix `k₀`. Let `𝒬` be the countable family of approximate
+squares `Q_k(ω)` with `ω ∈ A`, `k ≥ k₀` and `ν(Q_k(ω)) ≥ m^(−ks)`; by hypothesis their union
+contains `A`. Two members of `𝒬` are nested or disjoint: for `k ≤ k'`, `Q_k'(ω') ⊆ Q_k(ω')`, and
+`Q_k(ω')`, `Q_k(ω)` are equal or disjoint. For `Q ∈ 𝒬` and `ω* ∈ Q`, the members of `𝒬` containing
+`Q` are among the decreasing sets `Q_k(ω*)`, `k ≥ k₀`, so there is a largest one; the largest
+members are pairwise disjoint and cover `A`. For each of them, `M = Q_k(ω)` with `ν(M) ≥ m^(−ks)`,
+and `diam π(M) < n m^(−k)` (Conventions), so `(diam π(M))^s ≤ n^s m^(−ks) ≤ n^s ν(M)` (for `s = 0`
+both sides are at least `1`). Summing over the disjoint measurable sets `M`, the sets `π(M)` cover
+`π(A)`, have diameter at most `n m^(−k₀)` and satisfy `Σ (diam π(M))^s ≤ n^s ν(ℕ → D)`. Letting
+`k₀ → ∞` in Mathlib's formula `MeasureTheory.Measure.hausdorffMeasure_apply` gives the bound.
 
 **Checks.**
 
@@ -350,18 +408,18 @@ Route (Bishop and Peres, proof of Theorem 4.2.1, with the integer parts written 
   full measure, and 2.2 with `c = 1` gives `1 ≤ 4 m^s μH[s](K)`. So `μH[s](K) ≠ 0` and `s ≤ dimH K`.
 - *The telescoping step (integer parts).* Claim: for every `ε > 0`, `α S_k − S_ℓ(k) ≥ −εk` for
   infinitely many `k`. As `n^ℓ ≤ m^k` exactly when `ℓ ≤ αk`, `ℓ(k) = ⌊αk⌋`, and `S` has increments
-  in `[0, log n]`; so the claim is the Kenyon–Peres lemma, which says that
+  in `[0, log n]`; so the claim is the case `f = S` of the Kenyon–Peres lemma,
   `limsup_k (α f(k) − f(⌊αk⌋))/k ≥ 0` for every `f : ℕ → ℝ` with bounded increments and every
-  `α > 0`, and which is proved without `sorry` in google-deepmind/formal-papers as
-  `PaperLib.Dynamics.limsup_scaled_sub_floor_nonneg` (see Scope). It is used here as that cited
-  lemma, not as a result of this roadmap. For the case at hand, `f = S ≥ 0`, its proof is the
-  following chain. If the claim fails, `S_ℓ(k) > α S_k + εk` for all `k ≥ K₀`. Since `ℓ` takes
-  every natural value and `ℓ(k) ≤ k`, choose `k₀ ≥ max(K₀, 1)` and inductively `k_(i+1)` with
-  `ℓ(k_(i+1)) = kᵢ`; then `k_(i+1) ≥ kᵢ ≥ K₀`. At `k = k_(i+1)`: `S_kᵢ > α S_k(i+1) + ε k_(i+1)`. As
-  `kᵢ = ℓ(k_(i+1)) ≤ α k_(i+1)` and `S_kᵢ ≥ 0`, `S_kᵢ / k_(i+1) ≤ α S_kᵢ / kᵢ`; dividing by
-  `α k_(i+1)`, `S_k(i+1) / k_(i+1) < S_kᵢ / kᵢ − ε/α`. Hence `S_kⱼ / kⱼ < S_k₀ / k₀ − jε/α`, which
-  is negative for large `j`, contradicting `S ≥ 0`. (Bishop and Peres write `αk` for `ℓ(k)` and sum
-  a telescoping series; with the exact chain `ℓ(k_(i+1)) = kᵢ` no error term remains.)
+  `α > 0` (proved in google-deepmind/formal-papers as
+  `PaperLib.Dynamics.limsup_scaled_sub_floor_nonneg`; see Scope). The case needed, `f = S ≥ 0`, is
+  proved here by the following chain. If the claim fails, `S_ℓ(k) > α S_k + εk` for all `k ≥ K₀`.
+  Since `ℓ` takes every natural value and `ℓ(k) ≤ k`, choose `k₀ ≥ max(K₀, 1)` and inductively
+  `k_(i+1)` with `ℓ(k_(i+1)) = kᵢ`; then `k_(i+1) ≥ kᵢ ≥ K₀`. At `k = k_(i+1)`:
+  `S_kᵢ > α S_k(i+1) + ε k_(i+1)`. As `kᵢ = ℓ(k_(i+1)) ≤ α k_(i+1)` and `S_kᵢ ≥ 0`,
+  `S_kᵢ / k_(i+1) ≤ α S_kᵢ / kᵢ`; dividing by `α k_(i+1)`, `S_k(i+1) / k_(i+1) < S_kᵢ / kᵢ − ε/α`.
+  Hence `S_kⱼ / kⱼ < S_k₀ / k₀ − jε/α`, which is negative for large `j`, contradicting `S ≥ 0`.
+  (Bishop and Peres write `αk` for `ℓ(k)` and sum a telescoping series; with the exact chain
+  `ℓ(k_(i+1)) = kᵢ` no error term remains.)
 - *Upper bound.* Given `s > γ`, put `ε = (s − γ) log m`. By the claim and the exact mass, every `ω`
   has `μ(Q_k(ω)) ≥ Z^(−k) e^(−εk) = m^(−ks)` for infinitely many `k`. By 2.1 with `A` everything,
   `μH[s](K) ≤ n^s < ∞`, so `dimH K ≤ s` (Mathlib's `dimH_le_of_hausdorffMeasure_ne_top`).
@@ -378,28 +436,23 @@ Route (Bishop and Peres, proof of Theorem 4.2.1, with the integer parts written 
 - On the Lean statement: if `D` is empty, no carpet exists, and `mcMullenSum = 0` would give
   `log 0`; the hypothesis on `K` excludes it.
 
-*Needs:* 1.2, 2.1, 2.2, 3.1, 3.2; the Kenyon–Peres lemma (cited from formal-papers, its proof for
-`f ≥ 0` written out above); Mathlib `le_dimH_of_hausdorffMeasure_ne_zero`,
-`dimH_le_of_hausdorffMeasure_ne_top`.
+*Needs:* 1.2, 2.1, 2.2, 3.1, 3.2; the Conventions on `ℓ` (it takes every natural value, and
+`ℓ(k) ≤ αk`); Mathlib `le_dimH_of_hausdorffMeasure_ne_zero`, `dimH_le_of_hausdorffMeasure_ne_top`.
 
-### 3.4 When the Hausdorff dimension is the box-counting exponent
+### 3.4 When the Hausdorff and box-counting dimensions agree
 
-Prove `dimH_eq_boxDimValue_iff`: if `m < n`, then for every carpet `K`, `dimH K = ofReal b` if and
-only if `D` has uniform horizontal fibres (Bishop and Peres, Exercise 4.2, without solution, state
-it with the box-counting dimension in place of `b`).
+Prove `dimH_eq_upperBoxDim_iff`: if `m < n`, then for every carpet `K`, `dimH K = upperBoxDim K` if
+and only if `D` has uniform horizontal fibres (Bishop and Peres, Exercise 4.2, without solution).
 
-Route (proved here). By 3.3 the left side is `ofReal γ`, and `γ, b ≥ 0`, so the two sides are equal
-exactly when `log Z = b log m = (1 − α) log R + α log #D`. Summing over the `R`
-nonempty rows (the others contribute `0`), Jensen's inequality for the strictly concave function
-`t ↦ t^α` on `[0, ∞)`, `0 < α < 1` (Mathlib `Real.strictConcaveOn_rpow`), with weights `1/R`, gives
+Route (proved here). By 3.3 and 1.4 the two sides are `ofReal γ` and `ofReal b`, with `γ, b ≥ 0`
+(`Z ≥ 1` because some row is nonempty), so they are equal exactly when
+`log Z = b log m = (1 − α) log R + α log #D`. Summing over the `R` nonempty rows (the others
+contribute `0`), Jensen's inequality for the strictly concave function `t ↦ t^α` on `[0, ∞)`,
+`0 < α < 1` (Mathlib `Real.strictConcaveOn_rpow`), with weights `1/R`, gives
 `Z = R · avg r(j)^α ≤ R (#D/R)^α = R^(1−α) #D^α`, with equality exactly when all `r(j)` with
 `r(j) ≥ 1` are equal (`StrictConcaveOn.map_sum_eq_iff_of_pos`).
 
-- The number `b` is the box-counting dimension of `K` (McMullen 1984). In lean-fractal-geometry this
-  is the case of a Bedford–McMullen system of `FractalGeometry.RectangularIFS.fraserROSC_holds`
-  (Fraser's formula under the rectangular open set condition), so it is not a target here; with it,
-  3.4 says that for `m < n` the Hausdorff and box-counting dimensions agree exactly for uniform
-  fibres.
+- Consequently, for `m < n` and non-uniform fibres, `dimH K < lowerBoxDim K = upperBoxDim K`.
 
 **Checks.**
 
@@ -409,7 +462,7 @@ nonempty rows (the others contribute `0`), Jensen's inequality for the strictly 
 - `m < n` is needed: for `m = n = 3` and the non-uniform `D = {(0, 0), (1, 0), (0, 2)}`,
   `γ = log 3 / log 3 = 1 = b`.
 
-*Needs:* 1.1, 3.3; Mathlib `Real.strictConcaveOn_rpow`, `StrictConcaveOn.map_sum_eq_iff_of_pos`.
+*Needs:* 1.4, 3.3; Mathlib `Real.strictConcaveOn_rpow`, `StrictConcaveOn.map_sum_eq_iff_of_pos`.
 
 ### Examples
 
@@ -527,7 +580,7 @@ cover `Eᵢ = K` gives the first claim.
 
 For the pattern `D = {(0, 0), (1, 0), (2, 0), (3, 1)}` of the `4 × 2` grid of Layer 3's Examples,
 `μH[log₂(1 + √3)](K) = ∞`, while `μH[s](K) = 0` for every `s > log₂(1 + √3)`, in particular for
-`s = b = 3/2`.
+`s = 3/2`, the box-counting dimension of `K` (1.4).
 
 ### Dependencies
 
@@ -536,23 +589,24 @@ lemma.
 
 ## Scope and ownership
 
-This roadmap owns the carpet system of a pattern and its approximate squares (Layer 1), the two mass
-distribution estimates along approximate squares in the form of Hausdorff measure bounds (Layer 2),
-the decay of approximate squares under Bernoulli measures, the variational principle, McMullen's
-formula and its comparison with the box-counting exponent (Layer 3), and the infinite Hausdorff
-measure in the critical dimension (Layer 4).
+This roadmap owns the carpet system of a pattern, its approximate squares and its box-counting
+dimension (Layer 1), the two mass distribution estimates along approximate squares in the form of
+Hausdorff measure bounds (Layer 2), the decay of approximate squares under Bernoulli measures, the
+variational principle, McMullen's formula and its comparison with the box-counting dimension (Layer
+3), and the infinite Hausdorff measure in the critical dimension (Layer 4).
 
 Taken from other roadmaps and not restated:
 
 - FractalGeometry owns iterated function systems, attractors (existence and uniqueness, 1.3), the
   coding map (1.4), self-similar measures (1.5), box-counting dimensions (2.1), the mass
   distribution principle for balls (3.1) and the dimension theory of self-similar sets (Layers 4 and
-  5). The structure `IFS` and the predicate `IFS.IsAttractor` are copied verbatim; every carpet is
-  an attractor of a system of that structure. FractalGeometry lists self-affine sets as outside its
-  scope; this roadmap takes them up. Its 5.3 is the case `m = n` of 3.3, used as a Check.
-- DimensionOfMeasuresAndDigitSets states Billingsley's lemma on the line for `b`-adic intervals. The
-  approximate squares of Layer 1 are rectangles of the plane and are not intervals of one base, so
-  2.1 and 2.2 do not follow from it; they are proved here directly.
+  5). The structure `IFS`, the predicate `IFS.IsAttractor` and the definitions `upperBoxDim`,
+  `lowerBoxDim` are copied verbatim; every carpet is an attractor of a system of that structure.
+  FractalGeometry lists self-affine sets as outside its scope; this roadmap takes them up. Its 5.3
+  is the case `m = n` of 3.3, used as a Check.
+- DimensionOfMeasuresAndDigitSets states Billingsley's lemma for the intervals of an integer base on
+  the line. The approximate squares of Layer 1 are rectangles of the plane and are not intervals of
+  one base, so 2.1 and 2.2 do not follow from it; they are proved here directly.
 
 Already in the libraries and consumed: Hausdorff measure and dimension, covering numbers, countable
 products of probability measures and their independence, sub-Gaussian bounds and Hoeffding's
@@ -574,34 +628,35 @@ Not treated:
 - Self-affine sets of finite type, the carpets of Lalley–Gatzouras and Barański, and the projection
   theorems for carpets, described in Bishop and Peres, Section 4.5, without proofs.
 
-Prior formal work. No formalisation of self-affine carpets was found in pinned Mathlib or Tau Ceti,
-in the roadmaps on main, or in the Lean libraries atlas-lean, cslib-frontier, lean-pool, physlib,
-formal-conjectures, PDEAtlas and math-proof/lemma. Two public Lean libraries, both without `sorry`
-in the files named, prove part of the subject, and what they prove is not a target here.
+Prior formal work. Pinned Mathlib and Tau Ceti, the roadmaps on main, and the Lean libraries
+atlas-lean, cslib-frontier, lean-pool, physlib, formal-conjectures, PDEAtlas and math-proof/lemma
+contain no statement on self-affine carpets. Two public Lean libraries, both without `sorry` in the
+files named, prove part of the subject; neither is a dependency of Tau Ceti.
 
 - google-deepmind/formal-papers (commit `73c76b4ba`), file
   `PaperLib/Dynamics/IteratedFunctionSystem/BedfordMcMullen.lean`: the carpet as a coded set
   (`carpetSet`, `carpetSet_eq_biUnion_carpetMap`), symbolic and geometric approximate squares
   (`approxSquareSymbol`, `approxSquare`), the Kenyon–Peres lemma `limsup_scaled_sub_floor_nonneg`,
-  which the telescoping step of 3.3 cites, and the approximate-square Billingsley lemmas
-  `ofReal_le_dimH_of_approxSquare_liminf` and `dimH_le_ofReal_of_approxSquare_liminf` for
-  `2 ≤ m < n`, whose conclusions are bounds for `dimH` only. 2.1 and 2.2 bound Hausdorff measures
-  instead: 4.2 needs the measure bound of 2.2 in the critical dimension itself, which no bound on
-  `dimH` gives. The same file computes `dimH` for the full `2 × 3` grid and for one cell, not
-  McMullen's formula. In `DiagonalSelfAffine.lean` the same library proves the Falconer–Miao upper
-  bound of `dimH` by the affinity dimension for diagonal systems, in `FengHu.lean` the Feng–Hu
-  formula `fengHu_diagonalSelfAffine_measure_dim` for the dimension of a Bernoulli measure on a
-  diagonal system (assuming almost-everywhere injective coding and a given dimension of the
-  vertical projection), and in `DiagonalSliceDim.lean` and `DiagonalAssouadSlices.lean` dimensions
-  of slices and an Assouad bound; none of them states McMullen's formula or a Hausdorff measure of
-  a carpet. 3.1 is the symbolic counterpart, along approximate squares, of the Feng–Hu formula for
-  carpets.
-- sascha2718/lean-fractal-geometry (commit `2f3f2589c`): Fraser's box-counting formula for
-  rectangular systems under the rectangular open set condition,
+  whose case of nonnegative functions is the telescoping step that 3.3 proves directly, and the
+  approximate-square Billingsley lemmas `ofReal_le_dimH_of_approxSquare_liminf` and
+  `dimH_le_ofReal_of_approxSquare_liminf` for `2 ≤ m < n`, whose conclusions are bounds for `dimH`
+  only. 2.1 and 2.2 bound Hausdorff measures instead: 4.2 needs the measure bound of 2.2 in the
+  critical dimension itself, which no bound on `dimH` gives. The same file computes `dimH` for the
+  full `2 × 3` grid and for one cell, not McMullen's formula. In `DiagonalSelfAffine.lean` the same
+  library proves the Falconer–Miao upper bound of `dimH` by the affinity dimension for diagonal
+  systems, in `FengHu.lean` the Feng–Hu formula `fengHu_diagonalSelfAffine_measure_dim` for the
+  dimension of a Bernoulli measure on a diagonal system (assuming almost-everywhere injective coding
+  and a given dimension of the vertical projection), and in `DiagonalSliceDim.lean` and
+  `DiagonalAssouadSlices.lean` dimensions of slices and an Assouad bound; none of them states
+  McMullen's formula or a Hausdorff measure of a carpet. 3.1 is the symbolic counterpart, along
+  approximate squares, of the Feng–Hu formula for carpets.
+- sascha2718/lean-fractal-geometry (commit `2f3f2589c`): Fraser's formula for the box-counting and
+  packing dimensions of rectangular systems under the rectangular open set condition,
   `FractalGeometry.RectangularIFS.fraserROSC_holds` in
-  `FractalGeometry/SelfAffine/Rectangular/Fraser.lean`, whose case of Bedford–McMullen systems is
-  the box-counting dimension `b`, cut from this roadmap for that reason; the Assouad dimension of
-  carpets, `mackay_dimension` in `SelfAffine/BedfordMcMullen.lean` and `carpet_dimA` in
+  `FractalGeometry/SelfAffine/Rectangular/Fraser.lean`, whose case of Bedford–McMullen systems gives
+  the box-counting dimension `b` of 1.4; it is not a dependency of Tau Ceti, so 1.4 is stated here
+  as a target, for the dimensions of FractalGeometry 2.1 and with its own route; the Assouad
+  dimension of carpets, `mackay_dimension` in `SelfAffine/BedfordMcMullen.lean` and `carpet_dimA` in
   `FractalGeometry/Probability/GridPercolation/CarpetLowerBound.lean`; and the box-counting
   dimension of random carpets, `gatzourasLalley_boxDimension` in
   `FractalGeometry/Probability/GridPercolation/GatzourasLalley.lean`. Its Hausdorff dimension
@@ -609,9 +664,9 @@ in the files named, prove part of the subject, and what they prove is not a targ
   (`dim_H = min{2, affinity dimension}` for diagonal systems whose two axis systems are
   exponentially separated, which fails as soon as two cells share a row or a column, in particular
   for every pattern without uniform fibres) and the Ledrappier–Young formula
-  `FractalGeometry.planarFengLedrappierYoung_holds` for measures, do not give McMullen's formula; no
-  Hausdorff dimension formula for Bedford–McMullen carpets and no Hausdorff measure statement for
-  them were found there.
+  `FractalGeometry.planarFengLedrappierYoung_holds` for measures, do not give McMullen's formula;
+  the library states no Hausdorff dimension formula and no Hausdorff measure statement for
+  Bedford–McMullen carpets.
 
 ## Exact supplier contracts
 
@@ -648,6 +703,9 @@ in the files named, prove part of the subject, and what they prove is not a targ
   `strictConcaveOn_log_Ioi`. `Mathlib/Analysis/Convex/SpecificFunctions/Pow.lean`:
   `Real.strictConcaveOn_rpow` (`x ↦ x^p` on `[0, ∞)` for `0 < p < 1`).
   `Mathlib/Analysis/SpecialFunctions/Log/NegMulLog.lean`: `Real.negMulLog`.
+- `Mathlib/Topology/MetricSpace/CoveringNumbers.lean`: `Metric.coveringNumber` (the least
+  cardinality, in `ℕ∞`, of a subset `C ⊆ A` such that every point of `A` is within `ε` of a point of
+  `C`) and `Metric.coveringNumber_anti` (antitone in the radius).
 - Elementary inputs: `Nat.pow_log_le_self`, `Nat.lt_pow_succ_log_self`
   (`Mathlib/Data/Nat/Log.lean`); `continuous_tsum`, `Summable.tsum_eq_zero_add`;
   `LipschitzWith.of_dist_le_mul`, `Prod.dist_eq`.
@@ -666,6 +724,9 @@ in the files named, prove part of the subject, and what they prove is not a targ
   unique (Conventions).
 - 1.4: IFS.range_codingMap (for finite discrete `ι`, an attractor `K` and a continuous `π` with
   `π ω = F (ω 0) (π (σ ω))`, the range of `π` is `K`); used in 1.2.
+- 2.1: `upperBoxDim` and `lowerBoxDim` (infima of the exponents `d ≥ 0` with
+  `coveringNumber ε A ≤ ε^(−d)` for all small, respectively arbitrarily small, `ε > 0`); copied
+  verbatim and used in 1.4 and 3.4.
 - 3.1: measure_le_mul_hausdorffMeasure, whose argument 2.2 repeats with approximate squares in place
   of balls.
 - 4.2: IFS.hausdorffMeasure_le and 4.4: IFS.hausdorffMeasure_pos_of_openSetCondition, used in a
@@ -676,11 +737,12 @@ in the files named, prove part of the subject, and what they prove is not a targ
 - Christopher J. Bishop and Yuval Peres, *Fractals in Probability and Analysis*, draft of
   1 December 2015 on the first author's page,
   [book1Dec15.pdf](https://www.math.stonybrook.edu/~bishop/classes/math324.F15/book1Dec15.pdf),
-  Chapter 4, pp. 119–134. The numbering used above is that of this draft, the version read.
+  Chapter 4, pp. 119–134. The numbering used above is that of this draft; the book was published
+  by Cambridge University Press in 2017.
 - Curt McMullen, *The Hausdorff dimension of general Sierpiński carpets*, Nagoya Mathematical
   Journal 96 (1984), 1–9; and Yuval Peres, *The self-affine carpets of McMullen and Bedford have
   infinite Hausdorff measure*, Mathematical Proceedings of the Cambridge Philosophical Society 116
-  (1994), 513–526. Cited through Bishop and Peres; not read for this roadmap.
+  (1994), 513–526. Cited through Bishop and Peres, who give their proofs in Chapter 4.
 - google-deepmind/formal-papers, commit `73c76b4ba`,
   [BedfordMcMullen.lean](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Dynamics/IteratedFunctionSystem/BedfordMcMullen.lean)
   (Apache-2.0).

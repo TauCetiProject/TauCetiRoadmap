@@ -7,14 +7,15 @@ The roadmap is `README.md`; this file is not the roadmap. It states the roadmap'
 the pinned Mathlib, each with `sorry`, together with the definitions they need. A pattern is a
 finite set `D` of cells of the `n × m` grid, `2 ≤ m ≤ n`; the carpet is an attractor of the
 system of the maps `(x, y) ↦ ((x + a) / n, (y + b) / m)`, `(a, b) ∈ D`, built on the iterated
-function systems of FractalGeometry 1.1 (whose structure and attractor predicate are copied
-verbatim below).
+function systems of FractalGeometry 1.1 (whose structure and attractor predicate, and the two
+box-counting dimensions of FractalGeometry 2.1, are copied verbatim below).
 
-The headlines are `dimH_carpet` (McMullen's formula for the Hausdorff dimension),
-`dimH_eq_boxDimValue_iff` (it equals the box-counting exponent exactly for uniform fibres, when
-`m < n`) and `hausdorffMeasure_carpet_eq_top` (for non-uniform fibres and `m < n`, the Hausdorff
-measure in the dimension is infinite, and every countable cover of the carpet has a piece of
-infinite measure).
+The headlines are `boxDim_carpet` (both box-counting dimensions of a carpet equal
+`log R / log m + log (#D / R) / log n`), `dimH_carpet` (McMullen's formula for the Hausdorff
+dimension), `dimH_eq_upperBoxDim_iff` (for `m < n`, the Hausdorff and box-counting dimensions
+agree exactly for uniform fibres) and `hausdorffMeasure_carpet_eq_top` (for non-uniform fibres
+and `m < n`, the Hausdorff measure in the dimension is infinite, and every countable cover of
+the carpet has a piece of infinite measure).
 -/
 
 noncomputable section
@@ -55,6 +56,20 @@ def IsAttractor (F : IFS ι X) (K : Set X) : Prop :=
   IsCompact K ∧ K.Nonempty ∧ ⋃ i, F i '' K = K
 
 end IFS
+
+/-- 1.1 (copied verbatim from FractalGeometry 2.1): the upper box-counting dimension: the
+infimum of the exponents `d` such that the covering number of `A` at radius `ε` is at most
+`ε ^ (-d)` for all small `ε`. -/
+noncomputable def upperBoxDim {X : Type*} [PseudoEMetricSpace X] (A : Set X) : ℝ≥0∞ :=
+  ⨅ (d : ℝ≥0) (_ : ∀ᶠ ε : ℝ≥0 in 𝓝[>] 0,
+    (coveringNumber ε A : ℝ≥0∞) ≤ (ε : ℝ≥0∞)⁻¹ ^ (d : ℝ)), (d : ℝ≥0∞)
+
+/-- 1.1 (copied verbatim from FractalGeometry 2.1): the lower box-counting dimension: the
+infimum of the exponents `d` such that the covering number of `A` at radius `ε` is at most
+`ε ^ (-d)` for arbitrarily small `ε`. -/
+noncomputable def lowerBoxDim {X : Type*} [PseudoEMetricSpace X] (A : Set X) : ℝ≥0∞ :=
+  ⨅ (d : ℝ≥0) (_ : ∃ᶠ ε : ℝ≥0 in 𝓝[>] 0,
+    (coveringNumber ε A : ℝ≥0∞) ≤ (ε : ℝ≥0∞)⁻¹ ^ (d : ℝ)), (d : ℝ≥0∞)
 
 variable {n m : ℕ}
 
@@ -141,6 +156,14 @@ theorem exists_preimage_subset_approxSquare (hm : 2 ≤ m) (hmn : m ≤ n)
       digitMap n m D ⁻¹' U ⊆ ⋃ ω ∈ S, approxSquare n m D k ω := by
   sorry
 
+/-- 1.4: both box-counting dimensions of a carpet equal
+`log R / log m + log (#D / R) / log n`, where `R` is the number of nonempty rows. -/
+theorem boxDim_carpet (hm : 2 ≤ m) (hmn : m ≤ n) (D : Finset (Fin n × Fin m))
+    {K : Set (ℝ × ℝ)} (hK : (carpetIFS hm hmn D).IsAttractor K) :
+    lowerBoxDim K = ENNReal.ofReal (boxDimValue n m D) ∧
+      upperBoxDim K = ENNReal.ofReal (boxDimValue n m D) := by
+  sorry
+
 /-! ## Layer 2: Mass distribution along approximate squares -/
 
 /-- 2.1: if every point of `A` has, for infinitely many `k`, an approximate square of mass at
@@ -200,11 +223,11 @@ theorem dimH_carpet (hm : 2 ≤ m) (hmn : m ≤ n) (D : Finset (Fin n × Fin m))
     dimH K = ENNReal.ofReal (Real.log (mcMullenSum n m D) / Real.log m) := by
   sorry
 
-/-- 3.4: for `m < n`, the Hausdorff dimension of a carpet equals the box-counting exponent
-`log R / log m + log (#D / R) / log n` exactly when the pattern has uniform horizontal fibres. -/
-theorem dimH_eq_boxDimValue_iff (hm : 2 ≤ m) (hmn : m < n) (D : Finset (Fin n × Fin m))
+/-- 3.4: for `m < n`, the Hausdorff dimension and the upper box-counting dimension of a carpet
+agree exactly when the pattern has uniform horizontal fibres. -/
+theorem dimH_eq_upperBoxDim_iff (hm : 2 ≤ m) (hmn : m < n) (D : Finset (Fin n × Fin m))
     {K : Set (ℝ × ℝ)} (hK : (carpetIFS hm hmn.le D).IsAttractor K) :
-    dimH K = ENNReal.ofReal (boxDimValue n m D) ↔ HasUniformFibres D := by
+    dimH K = upperBoxDim K ↔ HasUniformFibres D := by
   sorry
 
 /-! ## Layer 4: Infinite Hausdorff measure -/
