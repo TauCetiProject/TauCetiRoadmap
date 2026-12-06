@@ -15,8 +15,9 @@ isotopies relative to the boundary, and pairs (four-manifold, surface) glued alo
 - *Tubes and framings.* A compact neat submanifold, of any dimension and codimension, has a
   tubular neighbourhood which is a product along its boundary collar, unique up to isotopy
   relative to the boundary. For every compact oriented codimension-two neat submanifold `S` of
-  an oriented manifold, the homotopy classes of framings of the normal bundle form a torsor under
-  `H¹(S; ℤ)`, and relative to a fixed boundary framing under `H¹(S, ∂S; ℤ)`; framings exist
+  an oriented manifold, the homotopy classes of positive framings of the normal bundle (oriented
+  bases of every fibre) form a torsor under `H¹(S; ℤ)`, and relative to a fixed boundary framing
+  under `H¹(S, ∂S; ℤ)`; positive framings exist
   (extending a given boundary framing) exactly when the (relative) Euler class of the normal
   bundle vanishes in `H²(S; ℤ)` (in `H²(S, ∂S; ℤ)`). For surfaces in four-manifolds these
   classes are the (relative) normal Euler numbers.
@@ -25,7 +26,7 @@ isotopies relative to the boundary, and pairs (four-manifold, surface) glued alo
   normal section, defined without an orientation of `Σ`. When `Σ` is oriented it is
   `⟨e(ν), [Σ]⟩`, and when moreover `W` is compact it is the self-intersection
   `Q_W([Σ], [Σ])`. In particular a null-homologous closed oriented surface has normal Euler
-  number zero and a trivial normal bundle. For a surface in the four-ball bounded by a link `L`
+  number zero and a trivial normal bundle (it is the core of a framed tube). For a surface in the four-ball bounded by a link `L`
   and a framing `φ` of `L`, the relative normal Euler number is the linking number of `L` with
   its `φ`-push-off.
 - *Parallel copies.* A framed surface has disjoint parallel copies, unique up to isotopy; `j`
@@ -34,8 +35,9 @@ isotopies relative to the boundary, and pairs (four-manifold, surface) glued alo
   framed embedding of `Σ × D²`, the parallel copies are the slices `Σ × {p}`.
 - *Isotopy extension relative to the boundary.* In every dimension and codimension, an isotopy
   of a compact neat submanifold through neat submanifolds, fixed near the boundary, is the trace
-  of a diffeotopy of the ambient manifold fixed near the boundary (Hirsch, *Differential
-  Topology*, isotopy extension); for compact submanifolds isotopy and ambient isotopy rel boundary agree.
+  of a diffeotopy of the ambient manifold fixed near the boundary (the relative form of Hirsch,
+  *Differential Topology*, Chapter 8, Theorem 1.3); for compact submanifolds isotopy and ambient
+  isotopy rel boundary agree.
 - *Gluing and cutting.* In every dimension, neat pairs glue along a common boundary pair, with
   `χ(S) = χ(S₁) + χ(S₂) − χ(S₁ ∩ S₂)`, relative Euler classes of codimension-two normal bundles
   restricting, and relative homology classes restricting; for surfaces glued along links the
@@ -45,8 +47,7 @@ isotopies relative to the boundary, and pairs (four-manifold, surface) glued alo
 - *Height functions.* In every dimension, a compact neat submanifold of `Y × [0, 1]` is isotopic
   relative to its boundary to one in Morse position for the height, with
   `χ(S) − χ(∂₀S) = Σ_λ (−1)^λ c_λ`. For surfaces in `S³ × [0, 1]` this is the number of minima
-  minus saddles plus maxima, and the movie of births, saddles and deaths is the case `M = S³` of
-  the KnottedSurfaceMovies roadmap's Morse movie theorem. Every neat surface in `D⁴` is, after an
+  minus saddles plus maxima. Every neat surface in `D⁴` is, after an
   isotopy relative to its boundary, the composite of the empty surface in a small ball with a
   link cobordism.
 
@@ -55,11 +56,12 @@ theories built on surfaces. GeometricTopology supplies collars, gluing along the
 tubular neighbourhoods of boundaryless submanifolds, isotopy extension, framings of knots and
 linking numbers, and the link cobordisms and slice genus of its knot-concordance layer.
 KhovanovHomology owns the collared link cobordisms of `S³ × [0, 1]` with their composition and
-the movie presentation theorem, and the KnottedSurfaceMovies roadmap (open as TauCetiRoadmap PR
-3921) the Morse movie theorem in `M × [0, 1]` relative to the boundary; this roadmap identifies
-KhovanovHomology's carrier with the neat surfaces of `S³ × [0, 1]`, supplies the dimension-free
-Morse position that KnottedSurfaceMovies consumes, and does not rebuild movies. CharacteristicClasses supplies Euler classes, the
-embedding Gysin map and the self-intersection formula. FourManifolds owns immersed surfaces,
+the movie presentation theorem; this roadmap identifies KhovanovHomology's carrier with the neat
+surfaces of `S³ × [0, 1]` and does not rebuild movies. The KnottedSurfaceMovies roadmap is a
+consumer: its Morse movie theorem in `M × [0, 1]` is built on the neat embeddings, isotopy
+extension and dimension-free Morse position of this roadmap. CharacteristicClasses supplies Euler
+classes, the embedding Gysin map, the self-intersection formula and the embedded representatives
+of classes in codimension two. FourManifolds owns immersed surfaces,
 their intersection invariants and the intersection form of closed four-manifolds; this roadmap
 owns the embedded case. The SkeinLasagnaModules roadmap and the
 FourDimensionalTorusSurgery roadmap consume the surfaces with link boundary, the
@@ -74,21 +76,20 @@ framings. Layer 5 treats isotopy relative to the boundary and isotopy extension 
 dimensions. Layer 6 treats surfaces bounded by links, link cobordisms and surfaces in the
 four-ball, and gluing and cutting of pairs in all dimensions. Layer 7 puts neat submanifolds of
 products in Morse position for the height, in all dimensions, and connects surfaces to the
-movies of KnottedSurfaceMovies and KhovanovHomology.
+movies of KhovanovHomology.
 
 ## How to read the build
 
 The layers are in build order. Layer 1 needs only GeometricTopology Layer 1 and Tau Ceti's
-boundary charts. Layer 2 needs Layer 1 and Tau Ceti's normal bundle and tubular neighbourhood
+boundary charts and regular bands. Layer 2 needs Layer 1 and Tau Ceti's normal bundle and tubular neighbourhood
 theorem. Layer 3 needs Layer 2 and the characteristic-class and duality suppliers. Layer 4 needs
 Layers 2 and 3. Layer 5 needs Layers 1 and 2 and GeometricTopology 3.3; Layers 3 and 4 use
 Layer 5 only for their isotopy-invariance statements, which are proved after Layer 5.2. The
 order is target by target: the relative existence criterion of 2.4 uses 3.2, which uses the
 push-offs of 4.1, which use only the definitions of 2.2 and 2.4; the gluing formulas for Euler
 characteristics, normal Euler numbers and relative classes of pairs are stated in 6.3. Layer 6
-needs Layers 1 to 5. Layer 7 needs Layers 1, 5 and 6 and GeometricTopology 1.3.1; the movie
-corollary of 7.1 needs KnottedSurfaceMovies Layer 2, which consumes only the Morse-position
-statement of 7.1. Each layer ends with its examples and dependencies.
+needs Layers 1 to 5. Layer 7 needs Layers 1, 5 and 6 and GeometricTopology 1.3.1. Each layer ends
+with its examples and dependencies.
 
 ## Conventions
 
@@ -120,7 +121,13 @@ statement of 7.1. Each layer ends with its examples and dependencies.
    neat surface (1.3) carries a collar of `W` and a collar of `Σ` intertwined by `f`.
 5. **Orientations.** Orientations are Tau Ceti's `TauCeti.Manifold.Orientation`, data passed
    as arguments. Boundaries are oriented outward normal first (`TauCeti.boundaryOrientation`).
-   `S³` is oriented as the boundary of `D⁴`; `∂(Y × [0, 1]) = −(Y × {0}) ⊔ (Y × {1})`.
+   `S³` is oriented as the boundary of `D⁴`. For an oriented `Y` of dimension `n`, the product
+   `Y × [a, b]` is oriented **interval first**: by `∂_t` followed by an oriented frame of `Y`,
+   which is `(−1)ⁿ` times the product orientation with `Y` first. With this convention
+   `∂(Y × [a, b]) = −(Y × {a}) ⊔ (Y × {b})` in every dimension, the shell `{r ≤ ‖x‖ ≤ 1}` of
+   `D⁴` with `t = ‖x‖` carries the orientation of `D⁴`, and a product cylinder `L × [0, 1]` of an
+   oriented link is bounded by `−L ⊔ L`. This agrees with KhovanovHomology's slice convention
+   (`dt` first).
 6. **Normal orientations.** For an oriented surface `Σ` in an oriented four-manifold `W` the
    normal plane `N_x` at `f(x)` is oriented so that an oriented basis of `T_xΣ` followed by a
    lift of an oriented basis of `N_x` is an oriented basis of `T_{f(x)}W`. A framing is
@@ -160,50 +167,68 @@ statement of 7.1. Each layer ends with its examples and dependencies.
 Two families of ambient four-manifolds with boundary recur: the closed unit ball
 `D⁴ = Metric.closedBall (0 : E) 1` of a four-dimensional real inner product space `E`, which
 carries Tau Ceti's half-space charts (the ambient manifold of `TauCeti.SmoothSliceSurface` and
-`TauCeti.IsSmoothSliceDisc`), and products `Y × [0, 1]` with `Y` a boundaryless manifold over
-`𝓡 n` (a three-manifold over `𝓡 3` in the four-dimensional applications), for which no
-`𝓡∂ (n + 1)` structure exists in Mathlib or Tau Ceti. Construct it, for every `n`.
+`TauCeti.IsSmoothSliceDisc`), and products `Y × [0, 1]` with `Y` a boundaryless manifold over a
+model of dimension `n` (a three-manifold in the four-dimensional applications). The smooth
+structures come from Tau Ceti's regular bands and sublevels
+(`TauCeti/Geometry/Manifold/RegularValue/Scalar/Sublevel.lean`): for a smooth `h : M → ℝ` on a
+boundaryless manifold over a model of dimension `n + 1` and regular values `a < b`, the band
+`h ⁻¹' Set.Icc a b` carries `TauCeti.scalarRegularBandChartedSpace` over `𝓡∂ (n + 1)`, is a
+manifold (`TauCeti.isManifold_scalarRegularBand`) with boundary the two levels
+(`TauCeti.boundary_scalarRegularBand`) and interior `h ⁻¹' Set.Ioo a b`
+(`TauCeti.interior_scalarRegularBand`); its chart at the lower level has inward coordinate
+`h − a` in slot `0`, and at the upper level `b − h`. The sublevel `h ⁻¹' Set.Iic a` is likewise
+`TauCeti.scalarRegularSublevelChartedSpace`, with boundary `h⁻¹(a)`
+(`TauCeti.isManifold_scalarRegularSublevel`, `TauCeti.boundary_scalarRegularSublevel`). These
+are not constructed again here. Prove:
 
-- **The product structure.** For `Y` over `𝓡 n`, give `Y × Set.Icc (0 : ℝ) 1` the charts
-  `(y, t) ↦ (t, φ(y))` near `t = 0` and `(y, t) ↦ (1 − t, φ(y))` near `t = 1`, for charts `φ`
-  of `Y`, and the product charts over the interior, valued in `EuclideanHalfSpace (n + 1)`
-  through the first coordinate. Prove that this is a smooth atlas, that the boundary is
-  `Y × {0, 1}`, that the identity is a diffeomorphism to Mathlib's product structure over
-  `(𝓡 n).prod (𝓡∂ 1)` (both are manifolds with corners in Mathlib's sense; the comparison is a
-  `Diffeomorph` between the two charted-space structures), that `y ↦ (y, 0)` and
-  `y ↦ (y, 1)` are diffeomorphisms of `Y` onto the two boundary components, and that the
-  product orientation of an oriented `Y` with `[0, 1]` induces `−Y` on `Y × {0}` and `Y` on
-  `Y × {1}` (Convention 5). The same construction gives `Y × [a, b]` for `a < b`, and the affine
-  rescaling `[a, b] ≅ [0, 1]` is a diffeomorphism.
+- **The product structure.** For `Y` over a boundaryless model `J` of dimension `n`, every value
+  of `Prod.snd : Y × ℝ → ℝ` is regular (over `J.prod 𝓘(ℝ, ℝ)`), so `Y × [a, b]` is the band
+  `Prod.snd ⁻¹' Set.Icc a b`. Transport this structure along the homeomorphism with the type
+  `Y × Set.Icc a b`, and prove that the identity of `Y × Set.Icc a b` is a `Diffeomorph` to
+  Mathlib's product structure over `J.prod (𝓡∂ 1)` (both are manifolds with corners in Mathlib's
+  sense); that `y ↦ (y, a)` and `y ↦ (y, b)` are diffeomorphisms of `Y` onto the two boundary
+  components; that the affine rescaling `[a, b] ≅ [0, 1]` is a diffeomorphism; and that for an
+  oriented `Y` the interval-first orientation (Convention 5) induces `−Y` on `Y × {a}` and `Y` on
+  `Y × {b}`.
 - **The product collar.** `(y, t) ↦ (y, t/2)` on `Y × {0} × [0, 1)` and `(y, t) ↦ (y, 1 − t/2)`
   on `Y × {1} × [0, 1)` form a smooth collar of `Y × [0, 1]` in the sense of GeometricTopology
   1.1, the *product collar*.
 - **Stacking.** For `a < b < c`, `Y × [a, b]` and `Y × [b, c]` glued along `Y × {b}` with their
   product collars (GeometricTopology 1.3) are diffeomorphic to `Y × [a, c]` by the map that is
   the identity on each piece.
-- **Disc products.** For a closed surface `Σ` over a boundaryless two-dimensional model, give
-  `Σ × D²` the structure over `𝓡∂ 4` whose charts are product charts over `Σ × int D²` and, near
-  `Σ × S¹`, the charts of `(Σ × S¹) × [1/2, 1]` of the product structure above through polar
-  coordinates `(x, r e^{iθ}) ↦ ((x, e^{iθ}), r)` (with `t = 1 − r` the boundary coordinate);
-  prove that the transition maps are smooth, that the boundary is `Σ × S¹`, and that the
-  inclusion of `Σ × int D²` is a diffeomorphism onto the interior.
-- **The ball and the shell.** For `0 < r < 1`, the closed shell `{r ≤ ‖x‖ ≤ 1}` in `D⁴` is
-  diffeomorphic to `S³ × [r, 1]` by `x ↦ (x/‖x‖, ‖x‖)`, and `D⁴` is diffeomorphic to the
-  gluing of the ball of radius `r` and `S³ × [r, 1]` along `S³ × {r}` with the radial collars.
-  The orientation of `D⁴` restricts to the product orientation on the shell.
+- **Disc products.** For a closed surface `Σ` over a boundaryless two-dimensional model,
+  `Σ × D²` is the sublevel `{‖z‖² ≤ 1}` of `(x, z) ↦ ‖z‖²` on `Σ × ℝ²`, at the regular value
+  `1`. Prove that its boundary is `Σ × S¹`, that the inclusion of `Σ × int D²` is a
+  diffeomorphism onto the interior, and that near the boundary polar coordinates
+  `(x, r e^{iθ}) ↦ ((x, e^{iθ}), r)` are a diffeomorphism onto `(Σ × S¹) × [1/2, 1]`.
+- **The ball and the shell.** For `0 < r < 1`, the closed shell `{r ≤ ‖x‖ ≤ 1}` is the band of
+  `‖x‖²` on `E` between the regular values `r²` and `1`, and is diffeomorphic to `S³ × [r, 1]` by
+  `x ↦ (x/‖x‖, ‖x‖)`; the identity of `D⁴` is a diffeomorphism between Tau Ceti's half-space
+  charts on the closed ball and the sublevel structure of `‖x‖²` at `1`; and `D⁴` is
+  diffeomorphic to the gluing of the ball of radius `r` and `S³ × [r, 1]` along `S³ × {r}` with
+  the radial collars. The orientation of `D⁴` restricts to the interval-first orientation of the
+  shell (Convention 5).
 
 **Checks.**
-- *First coordinate.* The chart `(y, t) ↦ (t, φ(y))` lands in `EuclideanHalfSpace (n + 1)`, whose
-  first coordinate is nonnegative; the chart `(y, t) ↦ (φ(y), t)` would land outside it, since
-  Mathlib's half-space constrains the first coordinate, not the last.
-- *Boundary orientation.* For `Y = S³`, `∂(S³ × [0, 1]) = −S³ ⊔ S³`: the outward normal at
-  `t = 0` is `−∂_t`, so the product cylinder over an oriented knot `K` has boundary
-  `−K ⊔ K`, which is a link cobordism from `K` to itself in the convention of Convention 10.
+- *First coordinate.* The band chart at the lower level has inward coordinate `t − a` in slot `0`
+  and lands in `EuclideanHalfSpace (n + 1)`, whose first coordinate is nonnegative; a chart
+  `(y, t) ↦ (φ(y), t)` would land outside it, since Mathlib's half-space constrains the first
+  coordinate, not the last.
+- *Boundary orientation.* For `Y = S³` with the interval-first orientation,
+  `∂(S³ × [0, 1]) = −S³ ⊔ S³`: the outward normal at `t = 0` is `−∂_t`, and `(−∂_t, frame of S³)`
+  is negatively oriented. With `S³` first the product orientation would give `+S³` at `t = 0`,
+  since `(−∂_t, frame)` and `(frame, ∂_t)` differ by `(−1)·(−1)³ = +1`. The product cylinder over
+  an oriented knot `K` has boundary `−K ⊔ K`, a link cobordism from `K` to itself in the
+  convention of Convention 10.
 
 *Needs:* Mathlib `EuclideanHalfSpace`, `modelWithCornersEuclideanHalfSpace`, `Set.Icc` with
 its `𝓡∂ 1` structure, `ModelWithCorners.prod`, `Diffeomorph`; Tau Ceti
-`TauCeti.boundaryChartedSpace`, `TauCeti.isManifold_boundary`, `TauCeti.boundaryOrientation`,
-`TauCeti.chartedSpaceOfIsOpenEmbedding`; GeometricTopology 1.1 (collars), 1.3 (gluing).
+`TauCeti.scalarRegularBandChartedSpace`, `TauCeti.isManifold_scalarRegularBand`,
+`TauCeti.boundary_scalarRegularBand`, `TauCeti.interior_scalarRegularBand`,
+`TauCeti.scalarRegularSublevelChartedSpace`, `TauCeti.isManifold_scalarRegularSublevel`,
+`TauCeti.boundary_scalarRegularSublevel`, `TauCeti.IsRegularValue`,
+`TauCeti.boundaryChartedSpace`, `TauCeti.isManifold_boundary`, `TauCeti.boundaryOrientation`;
+GeometricTopology 1.1 (collars), 1.3 (gluing).
 
 ### 1.2 Neat embeddings
 
@@ -232,7 +257,7 @@ strong condition: it forces transversality. Prove:
 - **Comparison with injective derivatives.** Conversely, a smooth topological embedding with
   injective `mfderiv` at every point, satisfying the boundary condition and transverse to `∂W`
   in this sense, is a neat embedding: transversality gives normal-form charts in the maximal
-  atlases (Hirsch, *Differential Topology*, neat submanifolds).
+  atlases (Hirsch, *Differential Topology*, Chapter 1, §4, neat submanifolds).
 
 - **Restriction to the boundary.** A neat embedding restricts to a smooth embedding
   `∂f : ∂S → ∂W` of boundary manifolds (through `TauCeti.isSmoothEmbedding_subtypeVal_boundary`
@@ -246,9 +271,12 @@ strong condition: it forces transversality. Prove:
   restriction to unions of components of `S`. A smooth embedding of a boundaryless `S` into
   the interior of `W` with closed image is neat.
 - **Neatening.** If `S` is compact and `f` is a smooth topological embedding with injective
-  `mfderiv` at every point and `f ⁻¹' ∂W = ∂S`, there is a smooth isotopy from `f` to a neat
-  embedding, through maps with these properties, fixing `∂S` pointwise and supported in any
-  prescribed neighbourhood of `∂S` (`exists_isNeatEmbedding_of_preimage_boundary`). Route: take an
+  `mfderiv` at every point and `f ⁻¹' ∂W = ∂S`, there is a jointly smooth family
+  `F : [0, 1] × S → W` from `f` to a neat embedding, through maps with these properties, fixing
+  `∂S` pointwise and supported in any prescribed neighbourhood of `∂S`
+  (`exists_isNeatEmbedding_of_preimage_boundary`). It is not a `TauCeti.SmoothIsotopy`, whose
+  slices are all `Manifold.IsSmoothEmbedding`, since `f` itself need not be one (Check
+  *Tangency*). Route: take an
   inward-pointing vector field `X` on `W` (Tau Ceti's `TauCeti.exists_isOutwardPointingField`,
   negated), a collar coordinate `s` of `S` near `∂S` and a bump function `ρ` equal to `1` near
   `0`, and let `f_ε(x)` be the time-`ε · s(x) · ρ(s(x)/δ)` flow of `X` applied to `f(x)`. These
@@ -267,12 +295,13 @@ strong condition: it forces transversality. Prove:
   construct them again.
 
 **Checks.**
-- *Tangency.* `t ↦ (t², t)` from `[0, ∞)` into the half-plane `{x₀ ≥ 0}` is a smooth
-  topological embedding with injective derivative `(2t, 1)`, meeting the boundary line exactly
-  at `t = 0`, and is not neat: the pulled-back boundary coordinate `t²` has derivative `0` at
-  `0`, so by the transversality statement it is not a `Manifold.IsSmoothEmbedding` (no
-  boundary-preserving chart straightens a curve tangent to the boundary line into a ray that
-  leaves it). Neatening replaces it by `t ↦ (t² + εt, t)`.
+- *Tangency.* `t ↦ (t²(1 − t)², t)` from `[0, 1]` into the half-plane `{x₀ ≥ 0}` is a smooth
+  topological embedding with injective derivative, meeting the boundary line exactly at
+  `t ∈ {0, 1}`, and is not neat: the pulled-back boundary coordinate `t²(1 − t)²` has derivative
+  `0` at both ends, so by the transversality statement it is not a `Manifold.IsSmoothEmbedding`
+  (no boundary-preserving chart straightens a curve tangent to the boundary line into a ray that
+  leaves it). Neatening replaces it by `t ↦ (t²(1 − t)² + εt(1 − t), t)`, whose boundary
+  coordinate has derivative `ε` at `0` and `−ε` at `1`.
 - *Interior points of the boundary.* The inclusion of `[0, 1]` into `[0, 2]` is a smooth
   embedding and does not satisfy the boundary condition, since `1` is a boundary point of the source mapped to an
   interior point: neat surfaces cannot end in the interior.
@@ -298,8 +327,8 @@ and `c_S` of `S` (GeometricTopology 1.1) and `0 < ε ≤ 1` with
 - **Existence.** For compact `S`, a neat embedding `f` and a smooth collar `c_W` of `W`, there
   is a smooth isotopy of `f` through neat embeddings, fixed on `∂S` and supported in a
   neighbourhood of `∂S`, to an embedding `f'` that is collared for `c_W` and some collar of `S`
-  (Hirsch, *Differential Topology*, for neat submanifolds and their
-  collars). Route: transversality to `∂W` makes the collar coordinate `t ∘ c_W⁻¹ ∘ f` a
+  (Hirsch, *Differential Topology*, Chapter 4, §6, collars and neat
+  submanifolds). Route: transversality to `∂W` makes the collar coordinate `t ∘ c_W⁻¹ ∘ f` a
   defining function of `∂S` with nonvanishing normal derivative, so its gradient flow for a
   metric on `S` gives a collar `c_S` in which `f` reads `(x, t) ↦ c_W(γ(x, t), t)` with `γ`
   smooth and `γ(x, 0) = ∂f(x)`; replace `γ(x, t)` by `γ(x, λ(t) t)` with `λ` a cutoff vanishing
@@ -333,33 +362,37 @@ than proved again.
 ### Examples
 
 The product structure on `S³ × [0, 1]` and its product collar; the flat slice disc of the
-unknot in `D⁴`; the tangent embedding `t ↦ (t², t)` and its neatening.
+unknot in `D⁴`; the tangent embedding `t ↦ (t²(1 − t)², t)` and its neatening.
 
 ### Dependencies
 
-GeometricTopology Layer 1 (collars, gluing); Tau Ceti's boundary charts, boundary embedding
-and outward fields; DifferentialGeometry Layer 3 (flows).
+GeometricTopology Layer 1 (collars, gluing); Tau Ceti's boundary charts, regular bands and
+sublevels, boundary embedding and outward fields; DifferentialGeometry Layer 3 (flows).
 
 ## Layer 2: normal bundles, tubes and framings
 
 ### 2.1 The normal bundle of a neat embedding
 
-The normal space of a smooth embedding is Tau Ceti's `TauCeti.SmoothEmbedding.NormalSpace f x`,
-the quotient of `T_{f x} W` by the image of `df_x`, defined for every model; its smooth vector
-bundle structure `TauCeti.SmoothEmbedding.normalSpaceFiberBundle` is used for boundaryless
-models. For a collared neat embedding `f` of compact `S`, build the normal bundle `ν_f` as the
-restriction to `S` of the normal bundle of the cylindrical extension `f̂` (1.3) and prove:
+The normal bundle of a neat embedding is Tau Ceti's, with no boundarylessness assumption: a neat
+embedding is a `Manifold.IsSmoothEmbedding`, hence a `TauCeti.SmoothEmbedding` through
+`TauCeti.SmoothEmbedding.ofIsSmoothEmbedding`; its normal space
+`TauCeti.SmoothEmbedding.NormalSpace f x` is the quotient of `T_{f x} W` by the image of `df_x`,
+and these spaces form a vector bundle `ν_f` over `S` (`TauCeti.SmoothEmbedding.normalSpaceFiberBundle`,
+`TauCeti.SmoothEmbedding.normalSpaceVectorBundle`), smooth for every model with corners
+(`TauCeti.SmoothEmbedding.normalSpaceContMDiffVectorBundle`). This section does not construct it
+again. For a collared neat embedding `f` of compact `S`, prove the boundary comparisons:
 
-- the fibre of `ν_f` at `x` is `TauCeti.SmoothEmbedding.NormalSpace f x`, by a natural
-  isomorphism, so the bundle does not depend on the extension;
+- `ν_f` is the restriction to `S` of the normal bundle of the cylindrical extension `f̂` (1.3);
 - at a boundary point `x`, the inclusion `T(∂W) → TW` induces an isomorphism from the normal
   space of `∂f` at `x` (in `∂W`) to the normal space of `f` at `x`; over the collar, `ν_f` is
   the pullback of `ν_{∂f}` along the collar projection;
 - a diffeomorphism of `W` preserving `f(S)`, or an isotopy of collared neat embeddings,
   induces the evident bundle maps, functorially.
 
-*Needs:* §1.3; Tau Ceti `TauCeti.SmoothEmbedding.NormalSpace`,
-`TauCeti.SmoothEmbedding.normalSpaceFiberBundle`; GeometricTopology 1.3.
+*Needs:* §1.3; Tau Ceti `TauCeti.SmoothEmbedding.ofIsSmoothEmbedding`,
+`TauCeti.SmoothEmbedding.NormalSpace`, `TauCeti.SmoothEmbedding.normalSpaceFiberBundle`,
+`TauCeti.SmoothEmbedding.normalSpaceVectorBundle`,
+`TauCeti.SmoothEmbedding.normalSpaceContMDiffVectorBundle`; GeometricTopology 1.3.
 
 ### 2.2 Neat tubular neighbourhoods
 
@@ -373,19 +406,21 @@ equal to the product of a tube of `∂f` in `∂W` with the collar coordinate.
   `TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_riemannian_subset`) to `f̂` in `Ŵ`
   with a metric that is a product on the ends, take the tube of the end `∂f × (−1, 0]` to be
   the product of a tube of `∂f` with the end coordinate (a product metric makes the normal
-  exponential a product there), and restrict to `W`. The resulting data satisfy
+  exponential a product there), and restrict to `W` (Hirsch, *Differential Topology*, Chapter 4,
+  Theorem 6.3, for neat submanifolds). The resulting data satisfy
   `TauCeti.IsTubularNeighborhood` on the interior.
 - **Relative uniqueness.** Prove the relative form of GeometricTopology 1.5's uniqueness: two
   tubes of an embedding between boundaryless manifolds that agree on a neighbourhood of a
   closed set `C` are isotopic through tubes by an isotopy fixed near `C`, realized by a
   diffeotopy fixing `f(S)` and the identity near the image of `C` (the linearization of the
-  fibre derivative and the radial shrinking in Hirsch's uniqueness of tubular neighbourhoods are the
-  identity where the tubes agree).
+  fibre derivative and the radial shrinking in the proof of Hirsch, *Differential Topology*,
+  Chapter 4, Theorem 5.3, are the identity where the tubes agree).
 - **Uniqueness.** Two neat tubes of `f` are isotopic through neat tubes by an isotopy fixed on
   the zero section, realized by a diffeotopy of `W` fixing `f(S)`, preserving `∂W` and equal
   to the identity outside a compact neighbourhood of `f(S)`: first make the boundary tubes in
   `∂W` agree by GeometricTopology 1.5's diffeotopy of `∂W`, spread as a product over the collar
-  of `W`, then apply the relative form to the cylindrical extensions with `C` the ends.
+  of `W`, then apply the relative form to the cylindrical extensions with `C` the ends (Hirsch,
+  *Differential Topology*, Chapter 4, Theorem 6.5).
 - **Disc bundles.** For a metric on `ν_f`, the image of the closed unit disc bundle is a
   compact codimension-zero submanifold of `W`, with corners along the sphere bundle over `∂S`
   when `∂S` is nonempty; the closure of its complement is the exterior of `f`. For closed `S`
@@ -428,7 +463,11 @@ the local orientation of `S` reverses that of `N_x`.
 Let `f : S → W` be as in 2.3: an oriented codimension-two collared neat submanifold of an
 oriented manifold, `S` compact. A **framing** of `f` is an ordered pair `(s₁, s₂)` of smooth
 sections of `ν_f` forming a basis of every fibre, equivalently a smooth bundle isomorphism
-`S × ℝ² ≅ ν_f`. Framings are data; a **framed submanifold** is a submanifold with a framing.
+`S × ℝ² ≅ ν_f`; it is **positive** when the basis is oriented for the normal orientation of 2.3
+(Convention 6). The determinant of the change of frame between two framings is continuous and
+nowhere zero, so a framing and its reflection `(s₁, −s₂)` are never homotopic, and on each
+component the framings fall into the positive ones and their reflections. Every
+statement below about homotopy classes concerns positive framings. Framings are data; a **framed submanifold** is a submanifold with a framing.
 For a closed `S` in a boundaryless `W` the suggested carrier is a **framed tube**
 `FramedSurface`, stated over arbitrary models: a smooth embedding `S × ℝ² → W` whose restriction
 to `S × {0}` is the submanifold; its derivative in the `ℝ²` directions along `S × {0}` is the
@@ -473,17 +512,18 @@ orientation.
   `g : T² → Circle ⊂ ℂ` acting on `ℝ² = ℂ` realize every class of `H¹(T²; ℤ) ≅ ℤ²`: for
   `g(e^{iα}, e^{iβ}) = e^{i(aα + bβ)}` the class is `(a, b)`, and `(a, b) ≠ (0, 0)` is not
   homotopic to the product framing.
-- *Discs.* A disc has a single homotopy class of framings, and extensions of a boundary
+- *Discs.* A disc has a single homotopy class of positive framings, and extensions of a boundary
   framing of `∂D²` form a torsor under `H¹(D², S¹; ℤ) = 0`, so a boundary framing extends in
   at most one way up to homotopy, and extends exactly when its relative Euler number is `0`.
   Rotating a boundary framing of the flat disc in `D⁴` once (`δ = 1 ∈ H¹(S¹; ℤ)`) changes the
   framing coefficient of the unknot by `1` and the relative Euler number by `1` (3.2), the image of
   `δ` under the coboundary `H¹(S¹; ℤ) ≅ H²(D², S¹; ℤ)`.
-- *Sphere.* `S² × {pt} ⊂ S² × S²` has trivial normal bundle and its framings form a single
-  class, `H¹(S²; ℤ) = 0`; the diagonal has normal bundle `TS²` and no framing.
+- *Sphere.* `S² × {pt} ⊂ S² × S²` has trivial normal bundle and its positive framings form a
+  single class, `H¹(S²; ℤ) = 0`; `(e₁, e₂)` and `(e₁, −e₂)` are two non-homotopic framings, only
+  the first positive. The diagonal has normal bundle `TS²` and no framing.
 - *Higher dimension.* `ℂP^{m−1} ⊂ ℂP^m` (`k = 2m − 3`) has normal bundle `O(1)`, with Euler class
   the generator of `H²(ℂP^{m−1}; ℤ)`, so it has no framing; `S^{k+1} × {0} ⊂ S^{k+1} × ℝ²` has
-  framings forming a single class for `k ≥ 1`.
+  positive framings forming a single class for `k ≥ 1`.
 
 *Needs:* §§2.1–2.3; Tau Ceti `TauCeti.SmoothEmbedding`; GeometricTopology 11.3 (smooth
 triangulations); AlgebraicTopology 8.9 (relative obstruction theory) and 8.10 (representability);
@@ -513,8 +553,9 @@ Let `Σ` be a closed surface (not necessarily orientable), `W` an oriented four-
 `ds_x : T_xΣ → N_x` is then an isomorphism. The **sign** of `x` is the sign of the determinant
 of `ds_x` for a local orientation of `T_xΣ` and the induced orientation of `N_x`
 (Convention 6); changing the local orientation changes both and keeps the sign. The **normal
-Euler number** `normalEulerNumber oW f` is the sum of the signs of the zeros of a transverse
-section.
+Euler number** `e(f)`, an integer depending on `f` and the orientation of `W`, is the sum of the
+signs of the zeros of a transverse section. Its definition needs the existence of a transverse
+section, the first statement below.
 
 - **Well defined.** Transverse sections exist (TangentialBordism 2.1's transversality theorem,
   or CharacteristicClasses 2.3); the zero set is finite; for two transverse sections a generic
@@ -527,11 +568,10 @@ section.
   orientation; this is CharacteristicClasses 2.3's identification of the zeros of a transverse
   section with the Euler class.
 - **Naturality.** `e` is invariant under orientation-preserving diffeomorphisms of `W` and
-  changes sign with the orientation of `W` (`normalEulerNumber_neg`); it is invariant under
-  smooth isotopy (`normalEulerNumber_eq_of_smoothIsotopic`, via isotopy extension and
-  naturality), and additive over disjoint unions.
+  changes sign with the orientation of `W`; it is invariant under smooth isotopy (via isotopy
+  extension and naturality), and additive over disjoint unions.
 - **Framed surfaces.** A surface with a framing, in particular the core of a framed tube, has
-  `e = 0` (`normalEulerNumber_eq_zero_of_coe_eq_core`): the first framing vector is a nowhere-zero
+  `e = 0`: the first framing vector is a nowhere-zero
   section (Tau Ceti's `TauCeti.eulerClass_eq_zero_of_forall_ne_zero` in the oriented case).
   Conversely, for oriented `Σ`, `e = 0` implies that the normal bundle is trivial (2.4).
 - **Parity.** `e(f)` is congruent modulo `2` to the mod-`2` self-intersection of the class of
@@ -572,8 +612,9 @@ their sum.
   the homotopy class of `φ` among nowhere-zero sections over `∂Σ`; changing `φ` on one
   boundary circle by a map of degree `d` to `Circle` (rotating it `d` times in the oriented
   normal plane, the boundary circle oriented as the boundary of `Σ`) changes `e` by `d`: on a
-  disc with trivial normal bundle `D² × ℂ`, the boundary section `z ↦ z^d` extends by `z ↦ z^d`,
-  with one zero of sign `d`. `e(f; φ) = 0` on each component exactly when `φ` extends
+  disc with trivial normal bundle `D² × ℂ`, the boundary section `z ↦ z^d` (for `d ≥ 0`) or
+  `z ↦ z̄^{−d}` (for `d < 0`) extends over the disc by the same formula, with one zero of index
+  `d`, which a perturbation splits into `|d|` transverse zeros of sign `sign d`. `e(f; φ) = 0` on each component exactly when `φ` extends
   to a nowhere-zero section over `Σ` (CharacteristicClasses 2.2, relative form).
 - **Linking formula in the four-ball.** For an oriented neat surface `f : Σ → D⁴` bounded by
   the oriented link `L ⊂ S³` and a boundary section `φ` giving the framing `φ` of `L`,
@@ -606,7 +647,10 @@ CharacteristicClasses 2.2; GeometricTopology 4.1 (framings and linking numbers o
 For a closed oriented surface `f : Σ → W`, its **homology class** is
 `[Σ] = f_*[Σ] ∈ H₂(W; ℤ)`, `TauCeti.HomologicalOrientation.mapFundamentalClass`. For a compact
 oriented neat surface its **relative class** is the image of the relative fundamental class
-`[Σ, ∂Σ]` (AlgebraicTopology 6.3) in `H₂(W, ∂W; ℤ)`. A surface is **null-homologous** when its
+`[Σ, ∂Σ]` (AlgebraicTopology 6.3) in `H₂(W, ∂W; ℤ)`. Relative homology is Tau Ceti's native
+relative singular homology of pairs, `TopPair.singularHomology` (functorial as
+`TopPair.singularHomologyFunctor`), with the connecting map `TopPair.singularHomologyδ` to the
+homology of the subspace, as consumed in AlgebraicTopology 2.1 and 2.4. A surface is **null-homologous** when its
 class is zero. The mod-`2` classes are defined for every surface, orientable or not, from the
 mod-`2` fundamental class.
 
@@ -630,9 +674,11 @@ mod-`2` fundamental class.
   CharacteristicClasses 2.4's self-intersection formula `i^* i_!(1) = e(ν)` evaluated on
   `[Σ]`.
 - **Null-homologous surfaces.** If a closed oriented `Σ` is null-homologous in an oriented
-  boundaryless `W`, compact or not, then `e(f) = 0`
-  (`normalEulerNumber_eq_zero_of_mapFundamentalClass_eq_zero`) and the normal bundle is
-  trivial; for non-compact `W` apply the compact case to a compact codimension-zero submanifold
+  boundaryless `W`, compact or not, then `e(f) = 0` on every component and the normal bundle is
+  trivial, so `f` is the core of a framed tube
+  (`exists_framedSurface_core_eq_of_mapFundamentalClass_eq_zero`). For components `Σᵢ` with
+  classes `aᵢ`, `Σ aᵢ = 0` and disjointness give `aᵢ · aᵢ = −Σ_{j≠i} aᵢ · aⱼ = 0`; for
+  non-compact `W` apply the compact case to a compact codimension-zero submanifold
   containing `Σ`, its push-off and a singular chain bounding `[Σ]` (TangentialBordism 2.1's
   compact neighbourhoods).
 - **Linking numbers as intersections.** For oriented neat surfaces `F`, `G` in `D⁴` with
@@ -658,8 +704,9 @@ mod-`2` fundamental class.
 - *`ℂP²`.* The line generates `H₂(ℂP²) = ℤ` with `Q = [1]`, so a surface of degree `d` has
   `e = d²`; the null-homologous surfaces of `ℂP²` are those of degree `0`.
 
-*Needs:* §§3.1–3.2; Tau Ceti `TauCeti.HomologicalOrientation.mapFundamentalClass`;
-AlgebraicTopology 6.3 (relative fundamental classes), 6.4 (Poincaré–Lefschetz duality);
+*Needs:* §§3.1–3.2; Tau Ceti `TauCeti.HomologicalOrientation.mapFundamentalClass`,
+`TopPair.singularHomology`, `TopPair.singularHomologyFunctor`, `TopPair.singularHomologyδ`;
+AlgebraicTopology 2.1, 2.4 (relative singular homology), 6.3 (relative fundamental classes), 6.4 (Poincaré–Lefschetz duality);
 CharacteristicClasses 2.4 (embedding Gysin maps, self-intersection formula); FourManifolds
 (Conventions: the intersection form of closed four-manifolds); GeometricTopology 4.1, 4.3
 (linking numbers, Seifert surfaces); TangentialBordism 2.1 (compact neighbourhoods); Layer 4.1.
@@ -730,14 +777,13 @@ smooth section `s` of `ν_f` with `|s| < 1`, the **push-off** is `f_s = τ ∘ s
 
 Let `F` be a framed surface, presented by a framed tube (closed case) or by a neat tube and a
 framing `(s₁, s₂)` (neat case). For `p = (p₁, p₂)` in the open unit disc, the **parallel copy**
-at `p` is the push-off along `p₁ s₁ + p₂ s₂`, `FramedSurface.parallelCopy F p` in the closed
-case; it carries the framing `(s₁, s₂)` transported along the fibres. For distinct points
+at `p` is the push-off along `p₁ s₁ + p₂ s₂`, `x ↦ F.tube (x, p)` in the closed case; it
+carries the framing `(s₁, s₂)` transported along the fibres. For distinct points
 `p₁, …, p_m` and signs `ε₁, …, ε_m ∈ {±1}`, the **signed parallel copies** are the surface
 `⊔ᵢ εᵢ F_{pᵢ}` with the `i`-th copy oriented as `Σ` when `εᵢ = +1` and reversed, with the
 framing of Convention 7, when `εᵢ = −1`.
 
-- **Disjointness.** Parallel copies at distinct points are disjoint
-  (`FramedSurface.disjoint_range_parallelCopy`).
+- **Disjointness.** Parallel copies at distinct points are disjoint, by injectivity of the tube.
 - **Independence of the points.** The isotopy class of the signed parallel copies, as a
   framed surface, does not depend on the choice of distinct points: the ordered configuration
   space of `m` distinct points in the open disc is path connected, and a path of
@@ -746,7 +792,8 @@ framing of Convention 7, when `εᵢ = −1`.
 - **Dependence on the framing.** Homotopic framings give isotopic signed parallel copies; the
   isotopy class depends on the framing only through its homotopy class.
 - **Homology and Euler numbers.** For closed oriented `Σ`, every parallel copy has the class of
-  the core (`mapFundamentalClass_parallelCopy`), so `[⊔ εᵢ F_{pᵢ}] = (Σᵢ εᵢ) [Σ]`; each
+  the core (`TauCeti.HomologicalOrientation.mapFundamentalClass_eq_of_homotopic` applied to the
+  straight-line homotopy `t ↦ F.tube (·, t p)`), so `[⊔ εᵢ F_{pᵢ}] = (Σᵢ εᵢ) [Σ]`; each
   copy has `e = e(Σ) = 0` (it is framed), and copies at distinct points have intersection number
   `0` with each other; so the union has `e = 0`. For neat `Σ` with boundary, the boundary of
   the signed parallel copies is the corresponding signed cable of parallel push-offs of the
@@ -769,7 +816,7 @@ the number of points for configuration spaces.
 ### 4.3 Product framings and framed tubes
 
 For a closed surface `Σ`, the **product framing** of `Σ × {0}` in `Σ × ℝ²` is the coordinate
-framing (`FramedSurface.ofProd`), and its parallel copies are the slices `Σ × {p}`. The same
+framing (the framed tube `TauCeti.SmoothEmbedding.id` of `Σ × ℝ²`), and its parallel copies are the slices `Σ × {p}`. The same
 holds in `Σ × D²` (Layer 1.1's disc products), and in particular for the core torus
 `T² × {0}` of `T² × D²`.
 
@@ -845,8 +892,10 @@ neat isotopy rel boundary (`TauCeti.Diffeotopy.smoothIsotopy`).
 - **Rel boundary.** A neat isotopy rel boundary of a compact neat submanifold, in any dimension
   and codimension, is the restriction of an ambient isotopy rel boundary
   (`NeatIsotopy.exists_diffeotopy`): for compact `S`, neat isotopy rel boundary and ambient
-  isotopy rel boundary are the same relation (the relative form of the isotopy extension theorem, Hirsch,
-  *Differential Topology*). Route: the
+  isotopy rel boundary are the same relation (the relative form of the isotopy extension theorem,
+  Hirsch, *Differential Topology*, Chapter 8, Theorem 1.3). After the time change
+  `Real.smoothTransition`, the isotopy is the trace `t ↦ Φ(t, f(·))` of the diffeotopy `Φ`, as in
+  Tau Ceti's boundaryless form. Route: the
   moving part of the isotopy is a compact subset of the interior of `S` mapped into the
   interior of `W`; apply Tau Ceti's `TauCeti.SmoothIsotopy.exists_diffeotopy_apply_eq` on the
   boundaryless interiors (AlgebraicTopology 6.3's recharted interior) with GeometricTopology
@@ -923,10 +972,14 @@ intertwines `∂f` with the components of `L` (Convention 10). Its **class** in 
   `Surf(W; L) ≅ Surf(−W; −L)` (reverse the surface).
 - For a closed `W` (empty boundary) and the empty link, `Surf(W; ∅)` is the set of isotopy
   classes of closed oriented surfaces in `W`.
-- **Representability.** Every class `α ∈ H₂(W, L; ℤ)` whose image under the connecting map is the
-  fundamental class `[L] ∈ H₁(L; ℤ)` is the relative class of a surface bounded by `L`; for closed
-  `W` and `L = ∅`, every class of `H₂(W; ℤ)` is the class of a closed oriented embedded surface
-  (`exists_smoothEmbedding_mapFundamentalClass_eq`; Gompf–Stipsicz, *4-Manifolds and Kirby Calculus*, Proposition 1.2.3). Route: let `N` be a
+- **Representability.** Every class `α ∈ H₂(W, L; ℤ)` whose image under the connecting map
+  (`TopPair.singularHomologyδ`) is the fundamental class `[L] ∈ H₁(L; ℤ)` is the relative class
+  of a surface bounded by `L`. For closed oriented `W` and `L = ∅` this is not restated: every
+  class of `H₂(W; ℤ)` is the class of a closed oriented embedded surface by CharacteristicClasses
+  C2.4a with `m = c = 2`
+  (`TauCetiRoadmap.CharacteristicClasses.exists_isSmoothEmbedding_mapFundamentalClass_eq`;
+  Gompf–Stipsicz, *4-Manifolds and Kirby Calculus*, Proposition 1.2.3). Route for the relative
+  statement, which uses the orientation of `W`: let `N` be a
   closed tubular neighbourhood of `L` in `∂W` and `W' = W` with the corners of `N` rounded into the
   boundary; Lefschetz duality (AlgebraicTopology 6.4) identifies `H₂(W, N)` with
   `H²(W, ∂W ∖ int N)`, a class there is a map to `ℂP^∞ = K(ℤ, 2)` (AlgebraicTopology 8.10)
@@ -942,8 +995,9 @@ intertwines `∂f` with the components of `L` (Convention 10). Its **class** in 
   the relative class of the flat disc.
 
 *Needs:* Layers 1, 3.3, 5; Tau Ceti `TauCeti.SmoothLinkEmbedding`,
-`TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic`; AlgebraicTopology 6.4, 8.10;
-TangentialBordism 2.1.
+`TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic`, `TopPair.singularHomology`,
+`TopPair.singularHomologyδ`; AlgebraicTopology 2.1, 2.4 (relative singular homology), 6.4, 8.10;
+CharacteristicClasses C2.4a (the closed case); TangentialBordism 2.1.
 
 ### 6.2 Link cobordisms and surfaces in the four-ball
 
@@ -963,7 +1017,7 @@ the comparisons:
   along its product collars to a `TauCeti.KnotCobordism K₀ K₁` with the same genus
   (`TauCeti.KnotCobordism.genus`), the comparison KhovanovHomology 7.1 states for its carrier.
 - **Slice surfaces.** A compact connected orientable surface in `D⁴` bounded by a knot `K` is a
-  `TauCeti.SmoothSliceSurface K` (`toSmoothSliceSurface`) of the same genus, and a disc bounded
+  `TauCeti.SmoothSliceSurface K` of the same genus (its fields are the two conditions of 1.2), and a disc bounded
   by `K` gives `TauCeti.IsSmoothlySlice K`. Conversely, every `TauCeti.SmoothSliceSurface K` is
   a neat embedding (its two conditions are those of 1.2), and by collaring (1.3) it is isotopic
   rel boundary, through smooth slice surfaces, to a collared neat one; so `TauCeti.sliceGenus K` is the minimal genus of
@@ -996,7 +1050,7 @@ dimension `n + 1` with collared compact neat submanifolds of dimension `k + 1`, 
 diffeomorphism (boundary orientations, Convention 5) with `ψ(S₁ ∩ Y₁) = S₂ ∩ Y₂` as sets,
 carrying the boundary orientation of `S₁ ∩ Y₁` to the reverse of that of `S₂ ∩ Y₂` when the
 `S_i` are oriented. The **glued pair** is `W = W₁ ∪_ψ W₂` (GeometricTopology 1.3, with the
-collars carried by the submanifolds; Hirsch, *Differential Topology*, gluing manifolds together) with
+collars carried by the submanifolds; Hirsch, *Differential Topology*, Chapter 8, §2) with
 `S = S₁ ∪ S₂` glued along the closed submanifold `L = S₁ ∩ Y₁` by `ψ`.
 
 - `S` is a smooth compact manifold (GeometricTopology 1.3 for the source, with the collars of
@@ -1101,8 +1155,10 @@ compact neat submanifold of dimension `k + 1`, collared for the product collar, 
 
 - **Morse position.** `f` is isotopic rel boundary to an embedding on which `h ∘ f` is a Morse
   function on the triad `(S; ∂₀S, ∂₁S)` in the sense of GeometricTopology 1.3.1 with pairwise
-  distinct critical values (Hirsch, *Differential Topology*, density of
-  Morse functions). Route: GeometricTopology 1.3.1 gives a Morse function `μ` on the triad
+  distinct critical values (`exists_neatIsotopy_isMorseOn_height`, with `Y × [0, 1]` the band of
+  1.1; Hirsch, *Differential Topology*, Chapter 6, Theorem 1.2, for the density of Morse
+  functions). At `∂S` the height has no critical point, since `f` is transverse to the two
+  levels. Route: GeometricTopology 1.3.1 gives a Morse function `μ` on the triad
   agreeing with `h ∘ f` near `∂S`, `C¹`-close to it; the maps
   `f_t = (pr_Y ∘ f, (1 − t)(h ∘ f) + tμ)` are embeddings for `μ` close enough (openness of
   embeddings of compact manifolds), neat and collared, and form the isotopy.
@@ -1116,15 +1172,11 @@ compact neat submanifold of dimension `k + 1`, collared for the product collar, 
 - **Euler count.** `χ(S) − χ(∂₀S) = Σ_λ (−1)^λ c_λ`, with `c_λ` the number of critical points of
   index `λ` (GeometricTopology 1.3.1, each index-`λ` handle changing `χ` by `(−1)^λ`, with 3.4).
 
-*Corollary (movies of link cobordisms in `S³`).* For `k = 1`, `Y = S³` and `S = Σ` a surface
-bounded by `−L₀ ⊔ L₁`, the regular levels are links, `χ(∂₀Σ) = 0`, and the KnottedSurfaceMovies
-roadmap (open as TauCetiRoadmap PR 3921), Layer 2 with `M = S³` and `E = ∅`, gives the rest:
-near a critical point of index `0`, `1` or `2` the surface over a small interval is, up to
-isotopy rel boundary, the event cobordism of a birth of an unknotted component, a saddle along
-an embedded band, or a death (its §2.1), composed with the product on the other components;
-`Σ` is the realization of a Morse movie (its §2.3), and
-`χ(Σ) = #minima − #saddles + #maxima`. That roadmap's Layer 2 consumes only the Morse-position
-statement above, so the corollary introduces no cycle. This roadmap proves no other form of it.
+*Corollary (surfaces in `S³ × [0, 1]`).* For `k = 1`, `Y = S³` and `S = Σ` a surface bounded
+by `−L₀ ⊔ L₁`, the regular levels are links, `χ(∂₀Σ) = 0`, and the Euler count reads
+`χ(Σ) = #minima − #saddles + #maxima`. The description of the surface near each critical point
+as a birth, a saddle along a band or a death is not part of this roadmap; it is built downstream
+on 7.1 (Downstream consumers).
 
 **Checks.**
 - *Torus.* The standard torus movie (birth, split saddle, merge saddle, death) has `χ = 1 − 2 + 1
@@ -1133,8 +1185,9 @@ statement above, so the corollary introduces no cycle. This roadmap proves no ot
 - *Higher dimension.* The standard `2`-sphere in `S⁴ × [0, 1]` (`k = 2`, `n = 4`), born as a
   point and dying as a point, has `c₀ = c₂ = 1` and `χ = 2`.
 
-*Needs:* Layer 1.1, Layers 5–6; GeometricTopology 1.3.1 (Morse functions on triads, regular
-bands, elementary handle step); KnottedSurfaceMovies §§2.1–2.3 for the corollary.
+*Needs:* Layer 1.1, Layers 5–6; Tau Ceti `TauCeti.IsMorseOn`, `TauCeti.IsRegularValue`,
+`TauCeti.scalarRegularBandChartedSpace`; GeometricTopology 1.3.1 (Morse functions on triads,
+regular bands, elementary handle step).
 
 ### 7.2 Surfaces in the four-ball as capped link cobordisms
 
@@ -1161,8 +1214,7 @@ bands, elementary handle step); KnottedSurfaceMovies §§2.1–2.3 for the corol
 Movie presentations of link cobordisms are KhovanovHomology's: the movies of plane diagrams and
 local events (KhovanovHomology 7.4), the movie presentation theorem with the Carter–Saito
 movie moves (7.5), and the movie Euler count (7.6), all in `ℝ³ × [0, 1]` through the affine
-chart of KhovanovHomology 7.3. Their relative forms, in `M × [0, 1]` and in thickened surfaces,
-are the KnottedSurfaceMovies roadmap's (Layers 2–4). This roadmap does not rebuild them and adds only the
+chart of KhovanovHomology 7.3. This roadmap does not rebuild them and adds only the
 identification. For links `L₀`, `L₁` avoiding the point at infinity, every surface in
 `S³ × [0, 1]` bounded by `−L₀ ⊔ L₁` is isotopic rel boundary to one avoiding the infinity
 cylinder (an arc meets a generic surface in no point, `1 + 2 < 4`; TangentialBordism 2.1),
@@ -1180,8 +1232,7 @@ trefoil as a birth, two saddles and the trefoil levels.
 
 ### Dependencies
 
-Layers 1, 5–6; GeometricTopology 1.3.1 and 6.5; KhovanovHomology 7.3–7.6; KnottedSurfaceMovies
-Layer 2 (for the movie corollary of 7.1); TangentialBordism 2.1.
+Layers 1, 5–6; GeometricTopology 1.3.1 and 6.5; KhovanovHomology 7.3–7.6; TangentialBordism 2.1.
 
 ## Downstream consumers
 
@@ -1196,10 +1247,10 @@ Layer 2 (for the movie corollary of 7.1); TangentialBordism 2.1.
   when the normal Euler number vanishes (2.4), normal Euler numbers (3.1) and their equality with
   the self-intersection (3.3).
 
-- **The KnottedSurfaceMovies roadmap** (open as TauCetiRoadmap PR 3921): products with an
-  interval (1.1), neat embeddings and collars (1.2–1.3), isotopy and isotopy extension rel
-  boundary (5.1–5.2) and the dimension-free Morse position of 7.1, for its Morse movie theorem;
-  conversely 7.1's movie corollary cites its Layer 2.
+- **The KnottedSurfaceMovies roadmap**: products with an interval (1.1), neat embeddings and
+  collars (1.2–1.3), isotopy and isotopy extension rel boundary (5.1–5.2) and the
+  dimension-free Morse position of 7.1, for its Morse movie theorem in `M × [0, 1]`, whose case
+  `M = S³` describes the surfaces of 7.1's corollary event by event.
 
 KhovanovHomology Layer 7 and GeometricTopology 6.1 and 6.5 are suppliers, not consumers: 6.2
 proves the comparisons of their link cobordisms and slice surfaces with the neat surfaces here.
@@ -1207,8 +1258,11 @@ proves the comparisons of their link cobordisms and slice surfaces with the neat
 ## Scope and ownership
 
 Owned here: the neat-embedding predicate in the half-space category in all dimensions, its
-transversality, closure properties, neatening and collars (Layer 1), the smooth structure over `𝓡∂ (n + 1)` on `Y × [0, 1]`, normal bundles and tubular
-neighbourhoods of neat embeddings of compact manifolds (Layer 2.1–2.2); for codimension-two neat
+transversality, closure properties, neatening and collars (Layer 1); the comparison of Tau
+Ceti's band structure on `Y × [0, 1]` with Mathlib's product structure, its orientation, product
+collar and stacking, and the disc products and shell of 1.1; the boundary comparisons of the
+normal bundle of a neat embedding and neat tubular neighbourhoods of compact neat submanifolds
+(Layer 2.1–2.2); for codimension-two neat
 submanifolds in every dimension, normal orientations, framings, their `H¹`-torsor classification
 and the Euler-class obstruction (2.3–2.4); in every dimension, isotopy and ambient isotopy rel
 boundary and their extension theorem (5.1–5.2), gluing and cutting of pairs (6.3–6.4), and Morse
@@ -1229,10 +1283,6 @@ Not owned here, with owners:
 - The collared link-cobordism category of `S³ × [0, 1]` and `ℝ³ × [0, 1]`, its composition and
   boundary-fixed equivalence, collar straightening and cylindrical ends in `ℝ³ × [0, 1]`, movies of diagrams, the movie presentation theorem and movie
   moves, the movie Euler count and the Khovanov maps of cobordisms: KhovanovHomology (Layer 7).
-- Morse movies of tangle cobordisms in `M × [0, 1]` relative to the boundary (births, saddles,
-  deaths, their presentation and completeness theorems) and the relative movie theorems in
-  thickened surfaces: the KnottedSurfaceMovies roadmap (Layers 2–4). The movie description in
-  7.1 is the case `M = S³`, `E = ∅` of its Layer 2.
 - Immersed discs and spheres, their double points, the invariants `λ` and `μ`, Whitney moves,
   gropes and Casson handles, locally flat surfaces and the intersection form of closed
   topological four-manifolds: FourManifolds (Conventions, Layer 3).
@@ -1248,7 +1298,9 @@ Not owned here, with owners:
 
 Not treated in any form here: surfaces meeting the corner of a cut (surfaces with tangle
 boundary in pieces with corners), surface diagrams and Roseman moves for knotted surfaces in
-`S⁴` beyond KhovanovHomology's and KnottedSurfaceMovies' movie moves, the classification of knotted surfaces, the
+`S⁴` beyond KhovanovHomology's movie moves, Morse movies of tangle cobordisms in `M × [0, 1]`
+(births, saddles and deaths as events, built downstream on 7.1), the classification of knotted
+surfaces, the
 Whitney–Massey theorem on normal Euler numbers of non-orientable surfaces (used only as a cited
 value in a Check), and the adjunction and Thom-conjecture genus bounds.
 
@@ -1262,15 +1314,16 @@ value in a Check), and the adjunction and Thom-conjecture genus bounds.
 is the constrained one, `Set.Icc` with its `𝓡∂ 1` structure (`instIccChartedSpace`),
 `extChartAt`, `mfderiv`, `Diffeomorph`, `ContMDiffMap`, `SmoothBumpFunction`, `Circle`,
 `Metric.sphere`, `Metric.closedBall`, `Bundle.TotalSpace`, `finrank_euclideanSpace_fin`,
-`Set.Countable.isPathConnected_compl_of_one_lt_rank`, `AlgebraicTopology.singularHomologyFunctor`,
-`Topology.IsEmbedding`, `Submodule.reflection`.
+`Set.Countable.isPathConnected_compl_of_one_lt_rank`, `Topology.IsEmbedding`,
+`Real.smoothTransition`, `unitInterval`.
 
 ### From Tau Ceti
 
 - Embeddings and normal bundles: `TauCeti.SmoothEmbedding` with
-  `TauCeti.SmoothEmbedding.ofIsSmoothEmbedding`, `TauCeti.SmoothEmbedding.id` and
-  `TauCeti.SmoothEmbedding.compDiffeomorph`,
+  `TauCeti.SmoothEmbedding.ofIsSmoothEmbedding` and `TauCeti.SmoothEmbedding.id`,
   `TauCeti.SmoothEmbedding.NormalSpace`, `TauCeti.SmoothEmbedding.normalSpaceFiberBundle`,
+  `TauCeti.SmoothEmbedding.normalSpaceVectorBundle`,
+  `TauCeti.SmoothEmbedding.normalSpaceContMDiffVectorBundle`,
   `TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_subset`,
   `TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_riemannian_subset`,
   `TauCeti.IsTubularNeighborhood`.
@@ -1285,16 +1338,23 @@ is the constrained one, `Set.Icc` with its `𝓡∂ 1` structure (`instIccCharte
   `TauCeti.IsLocallyFlat.of_isSmoothEmbedding_of_preimage_boundary`,
   `TauCeti.exists_isOutwardPointingField`, `TauCeti.boundaryOrientation`,
   `TauCeti.Manifold.Orientation` with its negation, `TauCeti.Orientable`,
-  `TauCeti.Manifold.Orientation.toVectorBundleOrientation`, `TauCeti.chartedSpaceOfIsOpenEmbedding`.
+  `TauCeti.Manifold.Orientation.toVectorBundleOrientation`.
+- Regular bands, sublevels and Morse functions: `TauCeti.IsRegularValue`,
+  `TauCeti.scalarRegularBandChartedSpace`, `TauCeti.isManifold_scalarRegularBand`,
+  `TauCeti.boundary_scalarRegularBand`, `TauCeti.interior_scalarRegularBand`,
+  `TauCeti.scalarRegularSublevelChartedSpace`, `TauCeti.isManifold_scalarRegularSublevel`,
+  `TauCeti.boundary_scalarRegularSublevel`, `TauCeti.IsMorseOn`.
 - Homology and characteristic classes: `TauCeti.HomologicalOrientation`,
   `TauCeti.HomologicalOrientation.fundamentalClass`,
   `TauCeti.HomologicalOrientation.mapFundamentalClass`,
-  `TauCeti.HomologicalOrientation.evalFundamentalClass`, `TauCeti.eulerClass`,
+  `TauCeti.HomologicalOrientation.mapFundamentalClass_eq_of_homotopic`,
+  `TauCeti.HomologicalOrientation.evalFundamentalClass`, `TopPair.singularHomology`,
+  `TopPair.singularHomologyFunctor`, `TopPair.singularHomologyδ`, `TauCeti.eulerClass`,
   `TauCeti.IsThomClass`, `TauCeti.eulerClass_eq_zero_of_forall_ne_zero`, `TauCeti.eulerChar`,
   `TauCeti.finsum_finrank_singularHomology_mayerVietoris`.
-- Knots, links and their surfaces: `TauCeti.SmoothCircleEmbedding`, `TauCeti.SmoothLinkEmbedding`,
+- Knots, links and their surfaces: `TauCeti.SmoothLinkEmbedding`,
   `TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic`, `TauCeti.KnotCobordism`,
-  `TauCeti.KnotCobordism.genus`, `TauCeti.SliceSurfaceData`, `TauCeti.SmoothSliceSurface`,
+  `TauCeti.KnotCobordism.genus`, `TauCeti.SmoothSliceSurface`,
   `TauCeti.IsSmoothSliceDisc`, `TauCeti.IsSmoothlySlice`, `TauCeti.sliceGenus`.
 
 ### From TauCetiRoadmap.GeometricTopology
@@ -1314,13 +1374,6 @@ and comparison with `TauCeti.KnotCobordism` (7.1), collar straightening and the 
 and ambient-extension constructions in `ℝ³ × ℝ` (7.2), the affine chart and infinity cylinder (7.3), movies (7.4),
 the movie presentation theorem (7.5) and the movie Euler count (7.6).
 
-### From TauCetiRoadmap.KnottedSurfaceMovies
-
-The KnottedSurfaceMovies roadmap (open as TauCetiRoadmap PR 3921), Layer 2: Morse events (§2.1),
-Morse movies and their realization (§2.2) and the presentation theorem with the Euler count
-`χ(Σ) − |E|/2` (§2.3), with `M = S³` and `E = ∅`; used only in the movie corollary of 7.1. That
-layer consumes 7.1's Morse-position statement, not its corollary.
-
 ### From TauCetiRoadmap.FourManifolds
 
 The intersection form `Q_M` of a closed connected oriented four-manifold (Conventions), with
@@ -1331,11 +1384,16 @@ which 3.3's pairing is compared; the immersed theory of Layer 3.2 is not consume
 C2.1 (Thom classes), C2.2 (Euler classes and the primary-obstruction criterion for a
 nowhere-zero section), C2.3 (transverse sections represent the Euler class), C2.4 (embedding
 Gysin maps, the Thom class of the normal bundle as the dual class, the self-intersection
-formula).
+formula), C2.4a (Thom's representation theorem in codimension two,
+`TauCetiRoadmap.CharacteristicClasses.exists_isSmoothEmbedding_mapFundamentalClass_eq`: every
+class of `H₂(W; ℤ)` of a closed oriented four-manifold is represented by a smoothly embedded
+closed oriented surface; the closed case of 6.1).
 
 ### From TauCetiRoadmap.AlgebraicTopology
 
-6.3 (fundamental classes with boundary, the boundaryless recharted interior), 6.4
+2.1 and 2.4 (relative singular homology of pairs on Tau Ceti's `TopPair`, its long exact
+sequence and connecting map), 6.3 (fundamental classes with boundary, the boundaryless recharted
+interior), 6.4
 (Poincaré–Lefschetz duality), 8.9 (relative obstruction theory), 8.10 (representability of
 `H¹(−; ℤ)` by the circle).
 
@@ -1352,10 +1410,12 @@ face structures, for the pieces with corners of 6.4).
 
 ## References
 
-- M. W. Hirsch, *Differential Topology*, GTM 33, Springer (1976): neat submanifolds (cited
-  in 1.2), uniqueness of tubular neighbourhoods (2.2), collars of neat submanifolds (1.3),
-  Morse functions and their density (7.1), extending isotopies (5.2) and gluing manifolds
-  together (6.3).
+- M. W. Hirsch, *Differential Topology*, GTM 33, Springer (1976): Chapter 1, §4 (neat
+  submanifolds, 1.2); Chapter 4, §6 (collars and neat submanifolds, 1.3), Theorem 5.3
+  (uniqueness of tubular neighbourhoods) and Theorems 6.3 and 6.5 (tubular neighbourhoods of
+  neat submanifolds, existence and uniqueness, 2.2); Chapter 6, Theorem 1.2 (density of Morse
+  functions, 7.1); Chapter 8, Theorem 1.3 (isotopy extension, 5.2) and §2 (gluing manifolds
+  together, 6.3).
 - R. E. Gompf and A. I. Stipsicz, *4-Manifolds and Kirby Calculus*, GSM 20, AMS (1999):
   Proposition 1.2.3 (classes of `H₂` represented by embedded surfaces, 6.1).
 - D. Rolfsen, *Knots and Links*, Publish or Perish (1976): linking numbers, including as
