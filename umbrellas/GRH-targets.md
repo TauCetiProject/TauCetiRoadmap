@@ -71,29 +71,29 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `AbelianSchemesAndArithmeticModuli.A6.11` — §A6.11 The characteristic polynomial on the Tate module (fp: 6e713a3f1700; needs: AbelianSchemesAndArithmeticModuli.A4.1, AbelianSchemesAndArithmeticModuli.A6.10)
 
 ## AdelicAlgebraicGroups
-- [ ] `AdelicAlgebraicGroups.0.1` — §0.1 Borel structure and local normalization (fp: d16856681f97; needs: none)
-- [ ] `AdelicAlgebraicGroups.0.2` — §0.2 Compatible measures on principal pieces (fp: b37f7c42aaf7; needs: AnalyticNumberTheoryPartII.5.3f)
-- [ ] `AdelicAlgebraicGroups.0.3` — §0.3 Products, transport and changes of normalization (fp: 5a4457b7a262; needs: AnalyticNumberTheoryPartII.5.3f)
-- [ ] `AdelicAlgebraicGroups.0.4` — §0.4 Adeles and ideles (fp: da86172a6eb2; needs: AnalyticNumberTheoryPartII.5.3f, AnalyticNumberTheoryPartII.5.3j)
-- [ ] `AdelicAlgebraicGroups.1.1` — §1.1 Affine points and integral models (fp: 371935bdd41c; needs: ReductiveGroups.1.1)
-- [ ] `AdelicAlgebraicGroups.1.2` — §1.2 Restricted-product realization (fp: 33754cec20ed; needs: ReductiveGroups.1.1, LieGroups.2.1, LieGroups.2.2, LieGroups.2.3, LieGroups.2.4)
-- [ ] `AdelicAlgebraicGroups.1.3` — §1.3 Rational points and functoriality (fp: 0cad0cc617c6; needs: none)
-- [ ] `AdelicAlgebraicGroups.1.4` — §1.4 Restriction of scalars and concrete groups (fp: dd314a073478; needs: none)
-- [ ] `AdelicAlgebraicGroups.1.5` — §1.5 Unimodularity and compact open levels (fp: 8808865abdad; needs: ReductiveGroups.7.1, ReductiveGroups.7.2, ReductiveGroupsPartII.RG2.1.1, ReductiveGroupsPartII.RG2.1.2, ReductiveGroupsPartII.RG2.1.3, ReductiveGroupsPartII.RG2.1.4, ReductiveGroupsPartII.RG2.1.5, ReductiveGroupsPartII.RG2.4.1, ReductiveGroupsPartII.RG2.4.2, ReductiveGroupsPartII.RG2.4.3, ReductiveGroupsPartII.RG2.4.4, ReductiveGroupsPartII.RG2.4.5, LieGroups.9.1, LieGroups.9.2, LieGroups.9.3, LieGroups.9.4, LieGroups.9.5)
-- [ ] `AdelicAlgebraicGroups.2.1` — §2.1 Characters, logarithms and the split centre (fp: dc2a5c06f4e8; needs: ReductiveGroups.Layer4, ReductiveGroups.Layer5, ReductiveGroups.7.1, ReductiveGroups.7.2)
-- [ ] `AdelicAlgebraicGroups.2.2` — §2.2 Parabolic modulus and homogeneous integration (fp: 82d74f5cb480; needs: AnalyticNumberTheoryPartII.5.3k, ReductiveGroupsPartII.RG2.4.1, ReductiveGroupsPartII.RG2.4.2, ReductiveGroupsPartII.RG2.4.3, ReductiveGroupsPartII.RG2.4.4, ReductiveGroupsPartII.RG2.4.5)
-- [ ] `AdelicAlgebraicGroups.2.3` — §2.3 Rational quotients (fp: bbf6745bbf28; needs: AnalyticNumberTheoryPartII.5.3k)
-- [ ] `AdelicAlgebraicGroups.2.4` — §2.4 Gauge forms and Tamagawa normalization (fp: b073d97ec193; needs: AnalyticNumberTheoryPartI.2.18a, AnalyticNumberTheoryPartII.5.3f, ReductiveGroups.7.1, ReductiveGroups.7.2, ReductiveGroupsPartII.RG2.0.1, ReductiveGroupsPartII.RG2.0.2, ReductiveGroupsPartII.RG2.0.3, ReductiveGroupsPartII.RG2.0.4)
-- [ ] `AdelicAlgebraicGroups.2.5` — §2.5 Scalar Jacobians and restriction of scalars (fp: e850a8311b83; needs: AnalyticNumberTheoryPartI.2.18a)
-- [ ] `AdelicAlgebraicGroups.3.1` — §3.1 Rational parabolics and Iwasawa integration (fp: 03023d0c0b6a; needs: ReductiveGroups.7.1, ReductiveGroups.7.2, ReductiveGroupsPartII.RG2.1.1, ReductiveGroupsPartII.RG2.1.2, ReductiveGroupsPartII.RG2.1.3, ReductiveGroupsPartII.RG2.1.4, ReductiveGroupsPartII.RG2.1.5, ReductiveGroupsPartII.RG2.3.1, ReductiveGroupsPartII.RG2.3.2, ReductiveGroupsPartII.RG2.3.3, ReductiveGroupsPartII.RG2.3.4, ReductiveGroupsPartII.RG2.3.5, ReductiveGroupsPartII.RG2.3.6, ReductiveGroupsPartII.RG2.3.7, ReductiveGroupsPartII.RG2.3.8, ReductiveGroupsPartII.RG2.3.9, ReductiveGroupsPartII.RG2.4.1, ReductiveGroupsPartII.RG2.4.2, ReductiveGroupsPartII.RG2.4.3, ReductiveGroupsPartII.RG2.4.4, ReductiveGroupsPartII.RG2.4.5, LieGroups.9.1, LieGroups.9.2, LieGroups.9.3, LieGroups.9.4, LieGroups.9.5)
-- [ ] `AdelicAlgebraicGroups.3.4` — §3.4 Adelic reduction and arithmetic quotients (fp: 6216e13601ef; needs: AdelicAlgebraicGroups.AA.3.4, AnalyticNumberTheoryPartII.5.3k, KleinianGroups.3.1, KleinianGroups.3.2, KleinianGroups.3.3, KleinianGroups.3.4, KleinianGroups.3.5, ReductiveGroups.7.1, ReductiveGroups.7.2)
-- [ ] `AdelicAlgebraicGroups.3.5` — §3.5 Algebraic heights (fp: b706aff0a922; needs: AdelicAlgebraicGroups.AA.3.4, DiophantineApproximationAndTranscendence.2.5)
-- [ ] `AdelicAlgebraicGroups.3.6` — §3.6 Cusps for one fixed maximal compact (fp: d52e2863ae5c; needs: AdelicAlgebraicGroups.AA.3.4, ReductiveGroups.7.1, ReductiveGroups.7.2)
-- [ ] `AdelicAlgebraicGroups.4.2` — §4.2 Strong approximation and arithmetic closures (serves: AdelicUnitaryGroupsAndAlgebraicModularForms; fp: e119e57cbc66; needs: AdelicAlgebraicGroups.AA.3.4, ReductiveGroups.Layer6, ReductiveGroups.7.1, ReductiveGroups.7.2, ReductiveGroupsPartII.RG2.3.1, ReductiveGroupsPartII.RG2.3.2, ReductiveGroupsPartII.RG2.3.3, ReductiveGroupsPartII.RG2.3.4, ReductiveGroupsPartII.RG2.3.5, ReductiveGroupsPartII.RG2.3.6, ReductiveGroupsPartII.RG2.3.7, ReductiveGroupsPartII.RG2.3.8, ReductiveGroupsPartII.RG2.3.9, ReductiveGroupsPartII.RG2.4.1, ReductiveGroupsPartII.RG2.4.2, ReductiveGroupsPartII.RG2.4.3, ReductiveGroupsPartII.RG2.4.4, ReductiveGroupsPartII.RG2.4.5)
-- [ ] `AdelicAlgebraicGroups.4.3` — §4.3 Neat elements and levels (fp: bd24b2b4186c; needs: AdelicAlgebraicGroups.AA.3.4, ReductiveGroups.1.1)
-- [ ] `AdelicAlgebraicGroups.4.4` — §4.4 Double cosets and level topology (fp: e88e59cdb3b7; needs: AdelicAlgebraicGroups.AA.3.4)
-- [ ] `AdelicAlgebraicGroups.5.1` — §5.1 GL₁ and logarithmic tori (fp: 95ef81ef967d; needs: AdelicAlgebraicGroups.AA.3.4)
-- [ ] `AdelicAlgebraicGroups.AA.3.4` — §AA.3.4 Needs: AA.1.2 (fp: 3be819b43615; needs: none)
+- [ ] `AdelicAlgebraicGroups.0.1` — §0.1 Borel structure and local normalization (fp: cf57b31d79bb; needs: none)
+- [ ] `AdelicAlgebraicGroups.0.2` — §0.2 Compatible measures on principal pieces (fp: 45de9dc2c39c; needs: AnalyticNumberTheoryPartII.5.3f)
+- [ ] `AdelicAlgebraicGroups.0.3` — §0.3 Products, transport and changes of normalization (fp: 0f85d36ff677; needs: AnalyticNumberTheoryPartII.5.3f)
+- [ ] `AdelicAlgebraicGroups.0.4` — §0.4 Adeles and ideles (fp: a16bef138500; needs: AnalyticNumberTheoryPartII.5.3f, AnalyticNumberTheoryPartII.5.3j)
+- [ ] `AdelicAlgebraicGroups.1.1` — §1.1 Affine points and integral models (fp: 599456fa4ebd; needs: ReductiveGroups.1.1)
+- [ ] `AdelicAlgebraicGroups.1.2` — §1.2 Restricted-product realization (fp: 56fb720f39f8; needs: AdelicAlgebraicGroups.1.1, ReductiveGroups.1.1, LieGroups.2.1, LieGroups.2.2, LieGroups.2.3, LieGroups.2.4)
+- [ ] `AdelicAlgebraicGroups.1.3` — §1.3 Rational points and functoriality (fp: 67b2fe1ad403; needs: none)
+- [ ] `AdelicAlgebraicGroups.1.4` — §1.4 Restriction of scalars and concrete groups (fp: 46768372bee5; needs: none)
+- [ ] `AdelicAlgebraicGroups.1.5` — §1.5 Unimodularity and compact open levels (fp: 3bc1db35ee05; needs: ReductiveGroups.7.1, ReductiveGroups.7.2, ReductiveGroupsPartII.RG2.1.1, ReductiveGroupsPartII.RG2.1.2, ReductiveGroupsPartII.RG2.1.3, ReductiveGroupsPartII.RG2.1.4, ReductiveGroupsPartII.RG2.1.5, ReductiveGroupsPartII.RG2.4.1, ReductiveGroupsPartII.RG2.4.2, ReductiveGroupsPartII.RG2.4.3, ReductiveGroupsPartII.RG2.4.4, ReductiveGroupsPartII.RG2.4.5, LieGroups.9.1, LieGroups.9.2, LieGroups.9.3, LieGroups.9.4, LieGroups.9.5)
+- [ ] `AdelicAlgebraicGroups.2.1` — §2.1 Characters, logarithms and the split centre (fp: e24ded75e628; needs: ReductiveGroups.Layer4, ReductiveGroups.Layer5, ReductiveGroups.7.1, ReductiveGroups.7.2)
+- [ ] `AdelicAlgebraicGroups.2.2` — §2.2 Parabolic modulus and homogeneous integration (fp: f3508756c205; needs: AnalyticNumberTheoryPartII.5.3k, ReductiveGroupsPartII.RG2.4.1, ReductiveGroupsPartII.RG2.4.2, ReductiveGroupsPartII.RG2.4.3, ReductiveGroupsPartII.RG2.4.4, ReductiveGroupsPartII.RG2.4.5)
+- [ ] `AdelicAlgebraicGroups.2.3` — §2.3 Rational quotients (fp: 74b42aa63eff; needs: AnalyticNumberTheoryPartII.5.3k)
+- [ ] `AdelicAlgebraicGroups.2.4` — §2.4 Gauge forms and Tamagawa normalization (fp: a4a507eb983f; needs: AnalyticNumberTheoryPartI.2.18a, AnalyticNumberTheoryPartII.5.3f, ReductiveGroups.7.1, ReductiveGroups.7.2, ReductiveGroupsPartII.RG2.0.1, ReductiveGroupsPartII.RG2.0.2, ReductiveGroupsPartII.RG2.0.3, ReductiveGroupsPartII.RG2.0.4)
+- [ ] `AdelicAlgebraicGroups.2.5` — §2.5 Scalar Jacobians and restriction of scalars (fp: bab081795b3b; needs: AnalyticNumberTheoryPartI.2.18a)
+- [ ] `AdelicAlgebraicGroups.3.1` — §3.1 Rational parabolics and Iwasawa integration (fp: 7359e01335de; needs: ReductiveGroups.7.1, ReductiveGroups.7.2, ReductiveGroupsPartII.RG2.1.1, ReductiveGroupsPartII.RG2.1.2, ReductiveGroupsPartII.RG2.1.3, ReductiveGroupsPartII.RG2.1.4, ReductiveGroupsPartII.RG2.1.5, ReductiveGroupsPartII.RG2.3.1, ReductiveGroupsPartII.RG2.3.2, ReductiveGroupsPartII.RG2.3.3, ReductiveGroupsPartII.RG2.3.4, ReductiveGroupsPartII.RG2.3.5, ReductiveGroupsPartII.RG2.3.6, ReductiveGroupsPartII.RG2.3.7, ReductiveGroupsPartII.RG2.3.8, ReductiveGroupsPartII.RG2.3.9, ReductiveGroupsPartII.RG2.4.1, ReductiveGroupsPartII.RG2.4.2, ReductiveGroupsPartII.RG2.4.3, ReductiveGroupsPartII.RG2.4.4, ReductiveGroupsPartII.RG2.4.5, LieGroups.9.1, LieGroups.9.2, LieGroups.9.3, LieGroups.9.4, LieGroups.9.5)
+- [ ] `AdelicAlgebraicGroups.3.4` — §3.4 Adelic reduction and arithmetic quotients (fp: 19ed51b95145; needs: AdelicAlgebraicGroups.1.2, AdelicAlgebraicGroups.1.3, AdelicAlgebraicGroups.1.5, AdelicAlgebraicGroups.AA.3.4, AnalyticNumberTheoryPartII.5.3k, ReductiveGroups.7.1, ReductiveGroups.7.2)
+- [ ] `AdelicAlgebraicGroups.3.5` — §3.5 Algebraic heights (fp: 6a1b7dea629f; needs: AdelicAlgebraicGroups.AA.3.4, DiophantineApproximationAndTranscendence.2.5)
+- [ ] `AdelicAlgebraicGroups.3.6` — §3.6 Cusps for one fixed maximal compact (fp: 944ef32fcb95; needs: AdelicAlgebraicGroups.AA.3.4, ReductiveGroups.7.1, ReductiveGroups.7.2)
+- [ ] `AdelicAlgebraicGroups.4.2` — §4.2 Strong approximation and arithmetic closures (serves: AdelicUnitaryGroupsAndAlgebraicModularForms; fp: ac8845b37a01; needs: AdelicAlgebraicGroups.AA.3.4, ReductiveGroups.Layer6, ReductiveGroups.7.1, ReductiveGroups.7.2, ReductiveGroupsPartII.RG2.3.1, ReductiveGroupsPartII.RG2.3.2, ReductiveGroupsPartII.RG2.3.3, ReductiveGroupsPartII.RG2.3.4, ReductiveGroupsPartII.RG2.3.5, ReductiveGroupsPartII.RG2.3.6, ReductiveGroupsPartII.RG2.3.7, ReductiveGroupsPartII.RG2.3.8, ReductiveGroupsPartII.RG2.3.9, ReductiveGroupsPartII.RG2.4.1, ReductiveGroupsPartII.RG2.4.2, ReductiveGroupsPartII.RG2.4.3, ReductiveGroupsPartII.RG2.4.4, ReductiveGroupsPartII.RG2.4.5)
+- [ ] `AdelicAlgebraicGroups.4.3` — §4.3 Neat elements and levels (fp: 6cd9caa94ddb; needs: AdelicAlgebraicGroups.AA.3.4, ReductiveGroups.1.1)
+- [ ] `AdelicAlgebraicGroups.4.4` — §4.4 Double cosets and level topology (fp: e60c973df255; needs: AdelicAlgebraicGroups.AA.3.4)
+- [ ] `AdelicAlgebraicGroups.5.1` — §5.1 GL₁ and logarithmic tori (fp: f6f1fe276d71; needs: AdelicAlgebraicGroups.AA.3.4)
+- [ ] `AdelicAlgebraicGroups.AA.3.4` — §AA.3.4 Needs: AA.1.2 (fp: b620b3362d51; needs: none)
 
 ## AdicEtaleGeometry
 - [ ] `AdicEtaleGeometry.A1.0.0` — §A1.0.0 rings without nonsplit finite étale covers (fp: b6c121eff817; needs: none)
@@ -724,8 +724,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `DifferentialGeometry.12.2` — §12.2 Gradient (fp: b3f0c1084917; needs: DifferentialGeometry.12.1)
 - [ ] `DifferentialGeometry.12.3` — §12.3 Divergence, Hessian, Laplacian (fp: 4f7a7048f27a; needs: DifferentialGeometry.12.2)
 - [ ] `DifferentialGeometry.12.4` — §12.4 Volume form, density, measure (fp: 1581e73be7da; needs: DifferentialGeometry.0.4, DifferentialGeometry.1.4, DifferentialGeometry.2.1, DifferentialGeometry.2.2, DifferentialGeometry.5.2, DifferentialGeometry.5.5a, DifferentialGeometry.12.3)
-- [ ] `DifferentialGeometry.12.5` — §12.5 Divergence theorem and Green (fp: b8fd1d025ce7; needs: DifferentialGeometry.5.3, DifferentialGeometry.5.5a, DifferentialGeometry.5.5b, DifferentialGeometry.12.1, DifferentialGeometry.12.3, DifferentialGeometry.12.4)
-- [ ] `DifferentialGeometry.12.6` — §12.6 Planar/manifold compatibility, after both producers (fp: 96562a71ee84; needs: DifferentialGeometry.5.5a, DifferentialGeometry.5.5b, DifferentialGeometry.12.4, DifferentialGeometry.12.5)
 
 ## DiophantineApproximationAndTranscendence
 - [ ] `DiophantineApproximationAndTranscendence.0.0` — §0.0 Geometric estimates on the library lattice carriers (fp: debca902dbb2; needs: none)
@@ -927,7 +925,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `GeometricTopology.3.2` — §3.2 Smooth families and the reference inclusion (fp: 0485f74e1aba; needs: GeometricTopology.3.1)
 - [ ] `GeometricTopology.3.3` — §3.3 Isotopy extension (fp: f1ad7c101855; needs: GeometricTopology.1.5)
 - [ ] `GeometricTopology.3.4` — §3.4 Cerf's theorem and the Smale conjecture (fp: 34e4266e4d88; needs: GeometricTopology.1.1, GeometricTopology.3.1, GeometricTopology.3.2, GeometricTopology.3.3)
-- [ ] `GeometricTopology.7.1` — §7.1 Hyperbolic space and its isometries (fp: 5e8d71190249; needs: DifferentialGeometry.12.1, DifferentialGeometry.12.2, DifferentialGeometry.12.3, DifferentialGeometry.12.4, DifferentialGeometry.12.5, DifferentialGeometry.12.6)
 - [ ] `GeometricTopology.11.1` — §11.1 The realization and its CW structure (fp: e038c71e972d; needs: none)
 - [ ] `GeometricTopology.11.2` — §11.2 Triangulations and PL structures in dimension three (fp: 71a4f9ab7800; needs: GeometricTopology.1.6, GeometricTopology.11.1, GeometricTopology.11.2.1, GeometricTopology.11.3)
 - [ ] `GeometricTopology.11.2.1` — §11.2.1 Surfaces: smoothing, Radó's theorem and the Hauptvermutung in dimension two (fp: e168f29bcf45; needs: GeometricTopology.1.1, GeometricTopology.1.6, GeometricTopology.3.3, GeometricTopology.3.4, GeometricTopology.11.3)
@@ -1086,20 +1083,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `InverseGaloisAndArithmeticFundamentalGroups.IG.0.T1` — §IG.0.T1 Weil's curve trace and graph–diagonal formula (fp: 00898a43bd58; needs: AbelianSchemesAndArithmeticModuli.A3.2, AbelianSchemesAndArithmeticModuli.A4.1, AbelianSchemesAndArithmeticModuli.A6.10, AbelianSchemesAndArithmeticModuli.A6.11, EtaleCohomologyFoundations.F.10.1, EtaleCohomologyFoundations.F.10.2, EtaleCohomologyFoundations.F.10.2b, EtaleCohomologyFoundations.F.10.3, SchemeAndStackFoundations.2.11, SchemeAndStackFoundations.2.16, SchemeAndStackFoundations.5.6, SchemeAndStackFoundations.5.9)
 - [ ] `InverseGaloisAndArithmeticFundamentalGroups.IG.0.T2` — §IG.0.T2 Finite-coefficient Grothendieck–Lefschetz (fp: bf7baaa8ba39; needs: EtaleCohomologyFoundations.G.1, EtaleCohomologyFoundations.G.2, EtaleCohomologyFoundations.G.3, EtaleCohomologyFoundations.0.7, EtaleCohomologyFoundations.0.8, EtaleCohomologyFoundations.F.3, EtaleCohomologyFoundations.F.10.3, EtaleCohomologyFoundations.F.10.4, EtaleCohomologyFoundations.F.10.5, InverseGaloisAndArithmeticFundamentalGroups.IG.0.T1, SchemeAndStackFoundations.0.7)
 - [ ] `InverseGaloisAndArithmeticFundamentalGroups.IG.0.T3` — §IG.0.T3 Rational constructible trace formula for all powers (fp: 929654b64cb6; needs: EtaleCohomologyFoundations.F.10.2b, InverseGaloisAndArithmeticFundamentalGroups.IG.0.T2)
-
-## KleinianGroups
-- [ ] `KleinianGroups.0.1` — §0.1 The Möbius action (fp: 50af55db8c11; needs: GeometricTopology.7.1, Polylogarithms.2.4)
-- [ ] `KleinianGroups.0.2` — §0.2 Isometries (fp: ea31eb8cc732; needs: GeometricTopology.7.1, Polylogarithms.2.4)
-- [ ] `KleinianGroups.0.3` — §0.3 Volume (fp: 96696ee5b210; needs: GeometricTopology.7.1, Polylogarithms.2.4)
-- [ ] `KleinianGroups.0.4` — §0.4 Distance (fp: db726861fa5d; needs: GeometricTopology.7.1, Polylogarithms.2.4)
-- [ ] `KleinianGroups.1.1` — §1.1 Proper discontinuity and torsion-free Kleinian groups (fp: dc3b84da4e4c; needs: KleinianGroups.0.1, KleinianGroups.0.2, KleinianGroups.0.3, KleinianGroups.0.4)
-- [ ] `KleinianGroups.1.2` — §1.2 The non-free locus and fundamental domains (fp: 0b58beba9857; needs: KleinianGroups.0.1, KleinianGroups.0.2, KleinianGroups.0.3, KleinianGroups.0.4)
-- [ ] `KleinianGroups.1.3` — §1.3 Covolume and cofiniteness (fp: 7aae85a6ca9a; needs: KleinianGroups.0.1, KleinianGroups.0.2, KleinianGroups.0.3, KleinianGroups.0.4)
-- [ ] `KleinianGroups.3.1` — §3.1 Definitions and change of embedding (fp: 3e6e1ec2edd2; needs: KleinianGroups.0.1, KleinianGroups.0.2, KleinianGroups.0.3, KleinianGroups.0.4, KleinianGroups.1.1, KleinianGroups.1.2, KleinianGroups.1.3)
-- [ ] `KleinianGroups.3.2` — §3.2 Discreteness (fp: fdc75afe3c5a; needs: KleinianGroups.0.1, KleinianGroups.0.2, KleinianGroups.0.3, KleinianGroups.0.4, KleinianGroups.1.1, KleinianGroups.1.2, KleinianGroups.1.3)
-- [ ] `KleinianGroups.3.3` — §3.3 Torsion in congruence subgroups (fp: 1cb7e0bcf7b7; needs: KleinianGroups.0.1, KleinianGroups.0.2, KleinianGroups.0.3, KleinianGroups.0.4, KleinianGroups.1.1, KleinianGroups.1.2, KleinianGroups.1.3)
-- [ ] `KleinianGroups.3.4` — §3.4 The named fields and groups (fp: 9fabb542634f; needs: KleinianGroups.0.1, KleinianGroups.0.2, KleinianGroups.0.3, KleinianGroups.0.4, KleinianGroups.1.1, KleinianGroups.1.2, KleinianGroups.1.3)
-- [ ] `KleinianGroups.3.5` — §3.5 The Bianchi domains (fp: 570f802ff94a; needs: KleinianGroups.0.1, KleinianGroups.0.2, KleinianGroups.0.3, KleinianGroups.0.4, KleinianGroups.1.1, KleinianGroups.1.2, KleinianGroups.1.3)
 
 ## LFunctions
 - [ ] `LFunctions.0.1` — §0.1 Average coefficient growth (fp: 1eb9c165b55e; needs: none)
@@ -1374,9 +1357,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 ## PivotalSpherical
 - [ ] `PivotalSpherical.2.1` — §2.1 Scalar traces over a commutative ring (fp: 7e3b85af48ab; needs: none)
 - [ ] `PivotalSpherical.10.1` — §10.1 The spherical-to-ribbon converse (fp: c67729cb0551; needs: PivotalSpherical.2.1)
-
-## Polylogarithms
-- [ ] `Polylogarithms.2.4` — §2.4 Ideal tetrahedra and Lobachevsky's function (fp: d6490e8bd793; needs: none)
 
 ## ProfiniteCohomology
 - [ ] `ProfiniteCohomology.0.1` — §0.1 Openness (fp: 5304eec21745; needs: none)
@@ -1739,7 +1719,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `LieGroups.7.11` — §7.11 Representations and holomorphic descent (fp: cdf0609486f0; needs: LieGroups.7.3, LieGroups.7.5, LieGroups.7.6)
 - [ ] `LieGroups.7.12` — §7.12 Compact-real-form pairs and algebraic morphisms (fp: 794fd381a2bd; needs: ReductiveGroups.Layer0, ReductiveGroups.1.1, ReductiveGroups.Layer2, ReductiveGroups.Layer3, LieGroups.7.5, LieGroups.7.6, LieGroups.7.7, LieGroups.7.9, LieGroups.7.10)
 - [ ] `LieGroups.9.1` — §9.1 Global real-reductive inputs (fp: 9cdb1273c52d; needs: LieGroups.2.2, LieGroups.2.3, LieGroups.5.1, LieGroups.5.2, LieGroups.7.1)
-- [ ] `LieGroups.9.2` — §9.2 Cartan decomposition (fp: 2f2e02c2a17b; needs: LieGroups.9.1)
+- [ ] `LieGroups.9.2` — §9.2 Cartan decomposition (fp: 15fe940ffd00; needs: LieGroups.9.1, CotangentLagrangian.2.0, CotangentLagrangian.2.1)
 - [ ] `LieGroups.9.3` — §9.3 Connected subgroups of the positive triangular group (fp: 4292c0e61283; needs: LieGroups.1.4, LieGroups.2.2, LieGroups.4.1)
 - [ ] `LieGroups.9.4` — §9.4 Iwasawa decomposition (fp: 01bb38d2e204; needs: LieGroups.9.2, LieGroups.9.3)
 - [ ] `LieGroups.9.5` — §9.5 Restricted roots and KAK (fp: 7295af2c909a; needs: LieGroups.9.2, LieGroups.9.4)
@@ -2333,6 +2313,10 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `SuccessiveMinima.1.5` — §1.5 Prove exists_successiveMin_witnesses (fp: e75f925aa6bb; needs: none)
 - [ ] `SuccessiveMinima.1.8` — §1.8 Prove successiveMin_smul_body (fp: acb2985aa513; needs: none)
 - [ ] `SuccessiveMinima.1.10` — §1.10 Prove successiveMin_first_le_iff (fp: c101aa77e63c; needs: none)
+
+## SymplecticGeometry
+- [ ] `CotangentLagrangian.2.0` — §2.0 Elementary matrix polar package (fp: 5ab9e21cc09b; needs: none)
+- [ ] `CotangentLagrangian.2.1` — §2.1 Compact intersections and group applications (fp: 75fde206b412; needs: CotangentLagrangian.2.0)
 
 ## TemperleyLieb
 - [ ] `TemperleyLieb.1.2` — §1.2 Through-strands and the refined count (fp: c028da011404; needs: none)
