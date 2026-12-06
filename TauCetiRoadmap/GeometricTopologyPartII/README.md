@@ -126,14 +126,14 @@ four-dimensional instance and, for its trace application, the EquivariantKhovano
 - **Peripheral data.** Each boundary torus `T_i` comes with a basepoint path to the basepoint of
   `M̄`, so `π₁(T_i)` is a subgroup `P_i ≤ π₁(M̄)` (well defined up to conjugacy), and an ordered
   basis `(μ_i, λ_i)` of `H₁(T_i; ℤ) = P_i`, the **meridian** and **longitude**. Tori are oriented
-  as boundaries of `M̄` with the **outward normal first**, and `(μ_i, λ_i)` is a positive basis:
-  `μ_i · λ_i = +1`. For a knot in `S³`, `μ_i` is GeometricTopology 5.1's meridian and `λ_i` is the
-  *reverse* of its preferred longitude `λ_std`: the standard pair has `μ · λ_std = +1` on the
-  boundary of the tubular neighbourhood (at the torus `r = ε` about the oriented `z`-axis,
-  `(∂_r, ∂_φ, ∂_z)` is a positive frame), hence `μ · λ_std = −1` on `∂M̄` oriented outward normal
-  first. Values of slopes in a framing (`slopeEquiv`) remain GeometricTopology's, in the standard
-  basis; a generalized Dehn surgery coefficient `(p, q)` below is the standard coefficient
-  `(p, −q)`.
+  as boundaries of `M̄` with the **outward normal first**. For a general cusped manifold the basis
+  is taken positive: `μ_i · λ_i = +1`. For a knot in `S³`, and wherever a preferred longitude is
+  used, the basis is the standard pair `(μ, λ_std)` of GeometricTopology 5.1's meridian and
+  preferred longitude, and this pair is *negative*: `μ · λ_std = +1` on the boundary of the
+  tubular neighbourhood (at the torus `r = ε` about the oriented `z`-axis, `(∂_r, ∂_φ, ∂_z)` is a
+  positive frame), hence `μ · λ_std = −1` on `∂M̄` oriented outward normal first. Statements below
+  about a basis `(μ_i, λ_i)` hold for either sign unless they say otherwise; the sign is carried by
+  the cusp shape.
 - **Holonomy parameters.** For a representation `ρ : π₁(M̄) → SL(2, ℂ)` whose restriction to `P_i`
   is not `±` a parabolic group, `ρ(μ_i)` and `ρ(λ_i)` commute and have a common eigenvector; their
   eigenvalues on it are `m_i` and `ℓ_i`. The **complex lengths** are `u_i = 2 log m_i` and
@@ -143,14 +143,22 @@ four-dimensional instance and, for its trace application, the EquivariantKhovano
 - **Cusp shape.** At the complete structure, after conjugating so that `P_i` fixes `∞`, `μ_i` and
   `λ_i` act as translations `z ↦ z + a_i` and `z ↦ z + b_i`, and the **cusp shape** is
   `τ_i = b_i / a_i`, longitude over meridian. It is the reciprocal of GeometricTopology 7.3.1's
-  Adams–Hildebrand–Weeks homological shape `a_i / b_i` (meridian over longitude). This basis is
-  Neumann and Zagier's. The standard basis of a link complement in `S³`, and SnapPea's, is
-  `(μ_i, −λ_i)`, in which the shape is `−τ_i`, of negative imaginary part (Hodgson–Masai, Remark
-  2.1, and their footnote 2, which records that Neumann–Zagier's basis is (meridian, −longitude) in
-  the standard convention); this roadmap's statements are in the convention above.
+  Adams–Hildebrand–Weeks homological shape `a_i / b_i` (meridian over longitude). The sign of
+  `Im τ_i` is the sign of `μ_i · λ_i` (§1.4). For a knot, `τ_std = λ_std / μ` has
+  `Im τ_std < 0`: this is Hodgson–Masai's convention (Remark 2.1, for the standard orientation
+  convention of a link complement in `S³` and of SnapPea; their footnote 1 notes that SnapPy's
+  `cusp_info()` reports the conjugate `τ̄_std`).
+- **Translation from a positive basis.** Neumann and Zagier work in a positive basis. For a knot
+  this is `(μ, −λ_std)` (Hodgson–Masai, footnote 2, which records that Neumann–Zagier's basis is
+  meridian and minus the longitude): its longitude parameter is `−v_std`,
+  its cusp shape is `−τ_std`, of positive imaginary part, and its surgery coefficient `(p, q)` is
+  the standard coefficient `(p, −q)`. Every formula quoted below from a positive basis is applied
+  to a knot through this translation; formulas written with `|Im τ_i|` hold in either basis.
 - **Generalized Dehn surgery coefficients.** `(p_i, q_i) ∈ ℝ² ∪ {∞}` is the solution of
   `p_i u_i + q_i v_i = 2πi` for `u_i ≠ 0`, and `∞` when `u_i = 0`. A coefficient with `p_i, q_i`
-  coprime integers corresponds to the slope `p_i μ_i + q_i λ_i`.
+  coprime integers corresponds to the slope `p_i μ_i + q_i λ_i`. For a knot these are the standard
+  coefficients, in `(μ, λ_std)`, as in GeometricTopology's slopes (`slopeEquiv`), SnapPy and
+  Hodgson–Masai.
 - **Character varieties.** For a finitely generated group `Γ`, `R(Γ)` is SurfaceGroupCharacterVarieties
   §4.1's representation scheme `Hom(Γ, SL₂)` over `ℚ` and `X(Γ)` the affine quotient
   `Hom(Γ, SL₂)//SL₂` of its §7.2, both of finite type. "The character variety" means the reduced
@@ -321,10 +329,11 @@ For a cusped hyperbolic `M` with compact core `M̄`, prove that the holonomy `ρ
 structure maps each `P_i` isomorphically onto a rank-two parabolic subgroup fixing a point of
 `ℂ ∪ {∞}`, that conjugating it to fix `∞` makes `μ_i, λ_i` translations by `a_i, b_i` with
 `ℤ a_i + ℤ b_i` the cusp lattice of GeometricTopology 7.3.1, and that `τ_i = b_i / a_i` is
-independent of the conjugation and of the lift, satisfies `Im τ_i > 0` for the pinned orientation
-(the torus `T_i`, oriented with outward normal first, is the horosphere `{t = c}` oriented as
-`ℂ`, and `μ_i · λ_i = +1` makes `(a_i, b_i)` a positive basis of `ℂ`), and transforms under a
-change of positive basis `(μ', λ') = (p μ + q λ, r μ + s λ)` by `τ ↦ (r + s τ)/(p + q τ)`. Prove
+independent of the conjugation and of the lift, satisfies `Im τ_i > 0` when `(μ_i, λ_i)` is a
+positive basis and `Im τ_i < 0` when it is negative, as for a knot's standard pair (the torus
+`T_i`, oriented with outward normal first, is the horosphere `{t = c}` oriented as `ℂ`, so
+`(a_i, b_i)` is an oriented basis of `ℂ` of the sign of `μ_i · λ_i`), and transforms under a
+change of basis `(μ', λ') = (p μ + q λ, r μ + s λ)` by `τ ↦ (r + s τ)/(p + q τ)`. Prove
 that for any lift of `ρ₀` to `SL(2, ℂ)` the image of each peripheral element is `±` a parabolic
 matrix, with the sign `ε_i(γ) ∈ {±1}` a homomorphism `P_i → {±1}`, and that for a knot complement
 in `S³` the sign of the meridian can be made `+1` by the choice of lift (§1.2) while the sign of the
@@ -336,13 +345,16 @@ longitude is `−1` for every lift (Calegari, *Real places and torus bundles*, �
   `(M̄, μ_i, λ_i)` by Mostow–Prasad rigidity (GeometricTopology 7.3).
 
 **Checks.**
-- *Figure-eight knot.* The cusp shape of the figure-eight complement in the preferred basis is
-  `2√−3`, of imaginary part `2√3 > 0` (Neumann–Zagier, p. 331, as restated in Hodgson–Masai,
-  Example 5.1: Neumann–Zagier's linear coefficient is `c₁ = 2√−3`, and Hodgson–Masai's shape in
-  the standard basis is `−2√−3`).
-- *Mirror image.* Reflecting `M` reverses the orientation of `T_i`, so the positive basis becomes
-  `(μ_i, −λ_i)` and `τ_i` becomes `−τ̄_i`; for the figure-eight knot, which is amphichiral,
-  `2√−3 ↦ 2√−3` after the reflection is composed with the amphichirality homeomorphism.
+- *Figure-eight knot.* The cusp shape of the figure-eight complement in the standard basis
+  `(μ, λ_std)` is `τ_std = −2√−3`, of imaginary part `−2√3 < 0`; in Neumann–Zagier's positive
+  basis `(μ, −λ_std)` it is `2√−3` (Neumann–Zagier, p. 331, as restated in Hodgson–Masai,
+  Example 5.1: `c₁ = 2√−3 = −τ`, with `τ` their shape in the standard basis; also their (3.3),
+  `τ = −2√3 i` for `m004`).
+- *Mirror image.* Reflecting `M` reverses the orientation of `T_i`, so the image of `(μ_i, λ_i)`
+  has the opposite sign and shape `τ̄_i`, and the basis `(μ_i, −λ_i)` of the mirror, of the same
+  sign as `(μ_i, λ_i)`, has shape `−τ̄_i`, of the same imaginary part. For a knot the reflection
+  takes the standard pair to `(−μ, λ_std)` of the mirror knot (linking numbers change sign), so
+  `τ_std` becomes `−τ̄_std`; for the amphichiral figure-eight knot, `−2√−3 ↦ −2√−3`.
 - *Longitude sign.* For the figure-eight knot, `I_λ = −2` at the complete structure, the value
   that Layer 7.5's Check uses.
 
@@ -367,7 +379,7 @@ subgroup is conjugate to `ρ₀`.
 
 *Needs:* §§1.1, 1.3, 1.4; GeometricTopology 7.3 (Mostow–Prasad, finite-volume form).
 
-**Examples.** Euclidean tori with holonomy their lattices; the figure-eight complement with its holonomy into `PSL(2, ℤ[ω])` and cusp shape `2√−3`; the
+**Examples.** Euclidean tori with holonomy their lattices; the figure-eight complement with its holonomy into `PSL(2, ℤ[ω])` and cusp shape `−2√−3` in the standard basis; the
 Whitehead link complement with two cusps; incomplete structures on `T² × (0, ∞)`.
 
 **Dependencies.** KleinianGroups Layer 0; GeometricTopology 1.1, 1.5, 7.1, 7.3, 7.3.1; DifferentialGeometry Layer 5;
@@ -729,7 +741,7 @@ volume, its unfilled ends being cusps by §1.5, and it is homeomorphic to the De
 Prove the **Neumann–Zagier lemma**: on a neighbourhood of `0` in `ℂ^k`, each `v_i` is a holomorphic
 function of `u` with `v_i(−u) = −v_i(u)`, of the form `v_i = τ_i u_i + O(|u|³)` where `τ_i` is the
 cusp shape of §1.4; in particular `∂v_i/∂u_i = τ_i` and `∂v_i/∂u_j = 0` for `j ≠ i` at `u = 0`,
-and `Im τ_i > 0` (Neumann–Zagier, *Volumes of hyperbolic three-manifolds*, Topology 24 (1985);
+and `Im τ_i ≠ 0`, of the sign of `μ_i · λ_i` (§1.4) (Neumann–Zagier, *Volumes of hyperbolic three-manifolds*, Topology 24 (1985);
 Garoufalidis–Zagier, *Hyperbolic 3-manifolds, the Bloch group, and the work of Walter
 Neumann*, §2, for the statement in terms of the representation; Hodgson–Masai, §5, (5.1)). Route: oddness from the
 inversion symmetry of §4.1; at a point with `u_i → 0` the commuting matrices `ρ(μ_i)`, `ρ(λ_i)`
@@ -737,23 +749,26 @@ have a common fixed point tending to the parabolic fixed point, and conjugating 
 `ρ(μ_i) ∼ [[m, x], [0, m⁻¹]]`, `ρ(λ_i) ∼ [[ℓ, y], [0, ℓ⁻¹]]` with commutation forcing
 `y (m − m⁻¹) = x (ℓ − ℓ⁻¹)`, so `(ℓ − ℓ⁻¹)/(m − m⁻¹) = y / x → b_i / a_i = τ_i`; independence
 of `v_i` from `u_j` to first order is the Lagrangian condition of §3.3 restricted to the cusps.
-Neumann and Zagier state the lemma in this roadmap's basis `(μ_i, λ_i)`; in the standard
-knot-theoretic basis `(μ_i, −λ_i)` of Hodgson–Masai the linear coefficient is `−τ_i`, of negative
-imaginary part (Conventions).
+Neumann and Zagier state the lemma in a positive basis; for a knot their basis is
+`(μ, −λ_std)`, in which the expansion reads `−v_std = −τ_std u + ⋯` (Hodgson–Masai, (5.1) and
+footnote 2; Conventions).
 
 - The map `u ↦ ((p_i, q_i))_i` of generalized Dehn surgery coefficients is, on a punctured
   neighbourhood of `0` in each coordinate, a homeomorphism onto a neighbourhood of `∞` in
   `ℝ² ∪ {∞}` per cusp (Thurston, §5.8): from `p_i u_i + q_i τ_i u_i (1 + O(|u|²)) = 2πi` and
   `Im τ_i ≠ 0`, `(p_i, q_i)` is the real coordinate vector of `2πi / u_i` in the `ℝ`-basis
   `(1, τ_i)` of `ℂ`, up to `O(|u|)`.
-- The quadratic form `Q_i(p, q) = |p + q τ_i|² / Im τ_i` is the squared normalized length of the
-  slope `p μ_i + q λ_i` on the cusp torus.
+- The quadratic form `Q_i(p, q) = |p + q τ_i|² / |Im τ_i|` is the squared normalized length of the
+  slope `p μ_i + q λ_i` on the cusp torus (Hodgson–Masai, (2.3)); it is unchanged by the
+  translation of the Conventions, since `p + q τ_std = p + (−q)(−τ_std)`.
 
 **Checks.**
-- *Figure-eight knot.* `τ = 2√−3`, so `Q(p, q) = (p² + 12 q²)/(2√3)`; the slopes of small `Q` are
-  `±μ` and `±λ` of `Q(1, 0) = 1/(2√3)` and `Q(0, 1) = 6/√3 = 2√3`.
-- *The sign convention matters.* With the basis `(μ, −λ)` the expansion is `v = −τ u + ⋯`, so a
-  statement `∂v/∂u = τ` in that basis would contradict `Im τ > 0` here.
+- *Figure-eight knot.* `τ_std = −2√−3`, so `Q(p, q) = (p² + 12 q²)/(2√3)` in standard
+  coefficients; the slopes of small `Q` are `±μ` and `±λ_std` of `Q(1, 0) = 1/(2√3)` and
+  `Q(0, 1) = 6/√3 = 2√3`.
+- *The sign convention matters.* Neumann–Zagier's figure-eight coefficient `c₁ = 2√−3` is the
+  linear coefficient of `−v_std` in `u`; read as `∂v_std/∂u` it would give a standard cusp shape of
+  positive imaginary part, contradicting `Im τ_std < 0` (§1.4).
 
 *Needs:* §§1.4, 3.3, 4.1.
 
@@ -1084,7 +1099,7 @@ Hoste–Shanahan presentation is Hoste–Shanahan's). For `J(4, 2n)` with `n ≠
 
 **Checks.**
 - *Figure-eight knot.* At the complete structure `I_μ = ±2`, `I_λ = −2` (§1.4's longitude sign), and
-  near it `h → τ² = −12`, the square of the cusp shape (§4.3: `I_γ ∓ 2 ∼ ± (u_γ)²/4`).
+  near it `h → τ_std² = −12`, the square of the cusp shape (§4.3: `I_γ ∓ 2 ∼ ± (u_γ)²/4`).
 
 *Needs:* §§4.3, 4.6, 7.3–7.4.
 
