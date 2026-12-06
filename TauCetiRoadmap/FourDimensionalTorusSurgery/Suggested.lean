@@ -33,13 +33,14 @@ The headline theorems of the Summary stated below are: the dependence on the slo
 (`TorusSurgery.nonempty_diffeomorph_of_surgerySlope_eq_one`), diffeotopy invariance
 (`Regluing.nonempty_diffeomorph_of_diffeotopy`), orientability
 (`TorusSurgery.orientable`), van Kampen and its abelianization
-(`TorusSurgery.fundamentalGroup_mulEquiv`, `TorusSurgery.abelianization_mulEquiv`), the Euler
+(`TorusSurgery.surjective_fundamentalGroup_map_inl`, `TorusSurgery.ker_fundamentalGroup_map_inl`,
+`TorusSurgery.surjective_abelianization_map_inl`, `TorusSurgery.ker_abelianization_map_inl`), the Euler
 characteristic (`TorusSurgery.eulerChar_eq`), and surgery on `S¹ × K` as `S¹ ×` a regluing of the
 knot (`Regluing.nonempty_homeomorph_prod`, `TorusSurgery.nonempty_homeomorph_circle_prod`).
 
 Not statable at the pins, for want of a carrier: the signature formula and Novikov additivity
-(no signature of a compact oriented four-manifold, closed or with boundary: FourManifolds 1.1 and
-README §4.4); caps on three-torus boundary components, generalized torus surgery and knot surgery
+(no signature of a compact oriented four-manifold, closed or with boundary: FourManifolds
+*Conventions* and README §4.4); caps on three-torus boundary components, generalized torus surgery and knot surgery
 (no gluing of manifolds with boundary along boundary components: GeometricTopology 1.3); circuits
 of torus strips (no face structure on manifolds with corners: DifferentialGeometry 5.5b).
 -/
@@ -189,6 +190,10 @@ def inl (x : puncture Φ) : Regluing Φ g := Quot.mk _ (.inl x)
 /-- The new cap inside the regluing; its core `{0} × F` is the new framed submanifold. -/
 def inr (c : ℂ × F) : Regluing Φ g := Quot.mk _ (.inr c)
 
+/-- `inl` as a continuous map, so that it induces maps of fundamental groups. -/
+def inlCM : C(puncture Φ, Regluing Φ g) :=
+  ⟨inl, continuous_quot_mk.comp continuous_inl⟩
+
 theorem isOpenEmbedding_inl (hΦ : IsOpenEmbedding Φ) (hg : Continuous g) :
     IsOpenEmbedding (inl (Φ := Φ) (g := g)) :=
   sorry
@@ -203,7 +208,8 @@ theorem t2Space [T2Space X] [T2Space F] [CompactSpace F] (hΦ : IsOpenEmbedding 
   sorry
 
 /-- **Universal property**: maps out of the regluing are pairs of maps compatible with the
-gluing relation. -/
+gluing relation. This and the next three declarations are API recording the quotient's universal
+property, sanity checks rather than acceptance targets. -/
 def lift {Z : Type*} [TopologicalSpace Z] (f : C(puncture Φ, Z)) (h : C(ℂ × F, Z))
     (hfh : ∀ a b, Rel Φ g a b → Sum.elim f h a = Sum.elim f h b) : C(Regluing Φ g, Z) where
   toFun := Quot.lift (Sum.elim f h) hfh
@@ -231,7 +237,7 @@ theorem hom_ext {Z : Type*} {f f' : Regluing Φ g → Z} (h₁ : f ∘ inl = f' 
 
 /-- **Trivial regluing**: regluing by the identity gives back `X`, by `inl x ↦ x` and
 `inr c ↦ Φ c`. -/
-theorem exists_homeomorph_of_id [T2Space X] (hΦ : IsOpenEmbedding Φ) :
+theorem exists_homeomorph_of_id [T2Space X] [CompactSpace F] (hΦ : IsOpenEmbedding Φ) :
     ∃ e : Regluing Φ id ≃ₜ X, (∀ x, e (inl x) = x) ∧ ∀ c, e (inr c) = Φ c :=
   sorry
 
@@ -390,9 +396,29 @@ section Invariants
 variable {X : Type*} [TopologicalSpace X] [T2Space X]
 
 /-- **Van Kampen for torus surgery.** With base point `Φ (1, 0)` on the punctured manifold and
-the meridian image `γ_A` of the gluing, `π₁` of the result is `π₁(X ∖ T)` modulo the normal
-closure of `γ_A`. -/
-theorem TorusSurgery.fundamentalGroup_mulEquiv {Φ : ℂ × Torus2 → X} (hΦ : IsOpenEmbedding Φ)
+the meridian image `γ_A` of the gluing, the map `π₁(X ∖ T) → π₁(X_A)` induced by `inl` is
+surjective, with kernel the normal closure of `γ_A`. -/
+theorem TorusSurgery.surjective_fundamentalGroup_map_inl {Φ : ℂ × Torus2 → X} (hΦ : IsOpenEmbedding Φ)
+    (A : GL (Fin 3) ℤ) [ConnectedSpace X] (x₀ : puncture Φ) (hx₀ : (x₀ : X) = Φ (1, 0))
+    (γ : Path x₀ x₀)
+    (hγ : ∀ t : unitInterval, (γ t : X) =
+      Φ ((AddCircle.toCircle (torus3Map A ((t : ℝ), 0)).1 : ℂ), (torus3Map A ((t : ℝ), 0)).2)) :
+    Function.Surjective
+      (FundamentalGroup.map (Regluing.inlCM (g := torus3Homeomorph A)) x₀) :=
+  sorry
+
+theorem TorusSurgery.ker_fundamentalGroup_map_inl {Φ : ℂ × Torus2 → X} (hΦ : IsOpenEmbedding Φ)
+    (A : GL (Fin 3) ℤ) [ConnectedSpace X] (x₀ : puncture Φ) (hx₀ : (x₀ : X) = Φ (1, 0))
+    (γ : Path x₀ x₀)
+    (hγ : ∀ t : unitInterval, (γ t : X) =
+      Φ ((AddCircle.toCircle (torus3Map A ((t : ℝ), 0)).1 : ℂ), (torus3Map A ((t : ℝ), 0)).2)) :
+    (FundamentalGroup.map (Regluing.inlCM (g := torus3Homeomorph A)) x₀).ker =
+      Subgroup.normalClosure {FundamentalGroup.fromPath ⟦γ⟧} :=
+  sorry
+
+/-- The van Kampen isomorphism `π₁(X_A) ≅ π₁(X ∖ T)/⟨⟨γ_A⟩⟩` as an abstract isomorphism, a
+corollary of the two previous statements. -/
+theorem TorusSurgery.nonempty_fundamentalGroup_mulEquiv {Φ : ℂ × Torus2 → X} (hΦ : IsOpenEmbedding Φ)
     (A : GL (Fin 3) ℤ) [ConnectedSpace X] (x₀ : puncture Φ) (hx₀ : (x₀ : X) = Φ (1, 0))
     (γ : Path x₀ x₀)
     (hγ : ∀ t : unitInterval, (γ t : X) =
@@ -402,17 +428,26 @@ theorem TorusSurgery.fundamentalGroup_mulEquiv {Φ : ℂ × Torus2 → X} (hΦ :
         Subgroup.normalClosure {FundamentalGroup.fromPath ⟦γ⟧}) :=
   sorry
 
-/-- **First homology after torus surgery**, in the abelianized form of van Kampen: the
-abelianization of `π₁(X_A)` is that of `π₁(X ∖ T)` modulo the class of `γ_A` (by Hurewicz, the
-statement `H₁(X_A) ≅ H₁(X ∖ T)/⟨[γ_A]⟩` of README §4.2). -/
-theorem TorusSurgery.abelianization_mulEquiv {Φ : ℂ × Torus2 → X} (hΦ : IsOpenEmbedding Φ)
+/-- **First homology after torus surgery**, in the abelianized form of van Kampen: the map of
+abelianizations induced by `inl` is surjective with kernel generated by the class of `γ_A` (by
+Hurewicz, the statement `H₁(X_A) ≅ H₁(X ∖ T)/⟨[γ_A]⟩` of README §4.2). -/
+theorem TorusSurgery.surjective_abelianization_map_inl {Φ : ℂ × Torus2 → X} (hΦ : IsOpenEmbedding Φ)
     (A : GL (Fin 3) ℤ) [ConnectedSpace X] (x₀ : puncture Φ) (hx₀ : (x₀ : X) = Φ (1, 0))
     (γ : Path x₀ x₀)
     (hγ : ∀ t : unitInterval, (γ t : X) =
       Φ ((AddCircle.toCircle (torus3Map A ((t : ℝ), 0)).1 : ℂ), (torus3Map A ((t : ℝ), 0)).2)) :
-    Nonempty (Abelianization (FundamentalGroup (TorusSurgery Φ A) (Regluing.inl x₀)) ≃*
-      Abelianization (FundamentalGroup (puncture Φ) x₀) ⧸
-        Subgroup.zpowers (Abelianization.of (FundamentalGroup.fromPath ⟦γ⟧))) :=
+    Function.Surjective (Abelianization.map
+      (FundamentalGroup.map (Regluing.inlCM (g := torus3Homeomorph A)) x₀)) :=
+  sorry
+
+theorem TorusSurgery.ker_abelianization_map_inl {Φ : ℂ × Torus2 → X} (hΦ : IsOpenEmbedding Φ)
+    (A : GL (Fin 3) ℤ) [ConnectedSpace X] (x₀ : puncture Φ) (hx₀ : (x₀ : X) = Φ (1, 0))
+    (γ : Path x₀ x₀)
+    (hγ : ∀ t : unitInterval, (γ t : X) =
+      Φ ((AddCircle.toCircle (torus3Map A ((t : ℝ), 0)).1 : ℂ), (torus3Map A ((t : ℝ), 0)).2)) :
+    (Abelianization.map
+      (FundamentalGroup.map (Regluing.inlCM (g := torus3Homeomorph A)) x₀)).ker =
+      Subgroup.zpowers (Abelianization.of (FundamentalGroup.fromPath ⟦γ⟧)) :=
   sorry
 
 /-- **Torus surgery does not change the Euler characteristic.** -/

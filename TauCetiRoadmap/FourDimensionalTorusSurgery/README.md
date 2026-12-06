@@ -116,8 +116,8 @@ standard families and examples.
   are taken on the boundary of the unit tube, `Φ(1, 0)`, unless stated.
 - **Euler characteristic and signature.** `χ` is Tau Ceti's `TauCeti.eulerChar` of a space of
   finite CW type (`TauCeti.FiniteCWType`); compact smooth manifolds have finite CW type by
-  AlgebraicTopology 8.7. The signature of a closed oriented four-manifold is FourManifolds 1.1's
-  signed signature of the intersection form; the signature of a compact oriented `4k`-manifold,
+  AlgebraicTopology 8.7. The signature of a closed oriented four-manifold is the
+  signed signature (FourManifolds, *Conventions*) of the intersection form; the signature of a compact oriented `4k`-manifold,
   possibly with boundary, is defined in §4.4.
 
 ## Layer 0: tori, caps and linear maps
@@ -169,11 +169,11 @@ Define `meridianVec = e₀`, the subgroup `meridianStabilizer ≤ GL₃(ℤ)` of
 *Needs:* §0.1; Tau Ceti `TauCeti.Slope`, `TauCeti.Slope.mk_eq_mk_iff`, `TauCeti.IsPrimitive`.
 
 **Checks.**
-- *Columns, not rows.* For `A = [[0, 1, 0], [1, 0, 0], [0, 0, 1]]`, `surgerySlope A = α`. The
-  matrix `A' = A (1 + 5E₀₁)` has the same first column `(0, 1, 0)`, hence the same slope, and
-  `A⁻¹ A' = 1 + 5E₀₁` fixes `e₀`; the matrix `A (1 + 5E₁₀)` has first column `(5, 1, 0)` and a
-  different slope, although it differs from `A` by an elementary matrix of the same shape. A
-  definition reading the slope off the first row would identify the wrong pairs.
+- *Columns, not rows.* For `A = 1`, `surgerySlope A = μ`. The matrix
+  `1 + 5E₀₁ = [[1, 5, 0], [0, 1, 0], [0, 0, 1]]` has first column `e₀`, hence slope `μ`, and lies
+  in `meridianStabilizer`, but its first row is `(1, 5, 0)`; the matrix `1 + 5E₁₀` has first
+  column `(1, 5, 0)`, slope `μ + 5α`, but first row `(1, 0, 0)`. A definition reading the slope
+  off the first row would separate the first pair and identify the second.
 - `(2, 3, 0)` is primitive and is the first column of `[[2, 1, 0], [3, 2, 0], [0, 0, 1]] ∈ SL₃(ℤ)`;
   `(2, 4, 0)` is not primitive and names no slope.
 - `diag(−1, 1, 1) ∈ meridianStabilizer` has determinant `−1`, so `SL₃(ℤ)` already realizes every
@@ -230,8 +230,7 @@ compact; the relation `Rel Φ g` identifying the cap point `(r e(θ), y)`, `r > 
   partners `Φ(r_n e(θ'_n), y'_n)` with `r_n → 0`, which accumulate, by compactness of `F`, only on
   `Φ({0} × F)`, away from `x`.
 - **Universal property.** A continuous map out of the regluing is determined by its composites
-  with `inl` and `inr`, and pairs of continuous maps compatible with `Rel Φ g` descend
-  (`Regluing.lift`, `Regluing.hom_ext`).
+  with `inl` and `inr`, and pairs of continuous maps compatible with `Rel Φ g` descend.
 - **Compactness and connectedness.** The regluing is compact when `X` is: it is the union of the
   images of the compact sets `X ∖ Φ(ball 0 1 × F)` and `closedBall 0 1 × F`. It is connected when
   `X` is a connected manifold (removing a closed submanifold of codimension two does not
@@ -249,8 +248,9 @@ compact; the relation `Rel Φ g` identifying the cap point `(r e(θ), y)`, `r > 
   point `z/|z|²` instead (the inversion of `TauCeti.ConnectedSum`) would give the Riemann
   sphere: the inversion is right for summing along balls and wrong for regluing.
 - *Compactness of the core.* For `F = ℝ`, `X = ℂ × ℝ` and `Φ(z, y) = (z, arctan y)`, the core
-  `{0} × (−π/2, π/2)` is not closed in `X`, `puncture Φ` is not open, and `inl` is not an open
-  embedding; compactness of `F` is a standing hypothesis.
+  `{0} × (−π/2, π/2)` is not closed in `X`, `puncture Φ` is not open, and the regluing by the
+  identity is not `X`: the bijection `inl x ↦ x`, `inr c ↦ Φ c` is continuous but not open at
+  `(0, π/2)`. Compactness of `F` is a standing hypothesis.
 
 ### 1.2 Relation with Dehn filling
 
@@ -295,8 +295,8 @@ diffeomorphism from `ℂ × F` (model `𝓘(ℝ, ℂ).prod I_F`), and `g` a `C^n
   to a `C^n` manifold whose composites with `inl` and `inr` are local diffeomorphisms is a
   diffeomorphism (`IsLocalDiffeomorph.diffeomorphOfBijective`). This is the recognition
   principle used for every diffeomorphism below.
-- The regluing is `T2`, second countable and of the same dimension as `X`; for `X` compact it is
-  closed.
+- The regluing is `T2`, of the same dimension as `X`, and second countable when `X` is; for `X`
+  compact it is closed.
 
 *Needs:* §§1.1, 0.3; Tau Ceti `TauCeti.chartedSpaceOfIsOpenEmbedding`,
 `TauCeti.isManifold_chartedSpaceOfIsOpenEmbedding`,
@@ -617,8 +617,11 @@ Prove:
 
 - **Van Kampen for torus surgery.** For the base point `x₀ = Φ(1, 0)` and the loop
   `γ_A(t) = Φ(e((L_A(t, 0))₀), (L_A(t, 0))₁)` in `puncture Φ`,
-  `π₁(X_A, inl x₀) ≅ π₁(X ∖ T, x₀)/⟨⟨[γ_A]⟩⟩`, the isomorphism induced by `inl`
-  (`TorusSurgery.fundamentalGroup_mulEquiv`; for Luttinger slopes this is Baldridge–Kirk,
+  `π₁(X_A, inl x₀) ≅ π₁(X ∖ T, x₀)/⟨⟨[γ_A]⟩⟩`, the isomorphism induced by `inl`: the map
+  `π₁(X ∖ T, x₀) → π₁(X_A, inl x₀)` induced by `inl` is surjective with kernel the normal closure
+  of `[γ_A]` (`TorusSurgery.surjective_fundamentalGroup_map_inl`,
+  `TorusSurgery.ker_fundamentalGroup_map_inl`, with the abstract isomorphism as the corollary
+  `TorusSurgery.nonempty_fundamentalGroup_mulEquiv`; for Luttinger slopes this is Baldridge–Kirk,
   Section 2, Lemma 4). Route: Tau Ceti's based van Kampen theorem
   `TauCeti.isPushout_fundamentalGroup` for the open cover by `range inl` and `range inr`, whose
   intersection `Φ(ℂˣ × T²) ≃ (0, ∞) × T³` is path connected; `π₁(T³) → π₁(ℂ × T²)` is surjective
@@ -651,7 +654,8 @@ Prove, with integral singular homology (Mathlib/Tau Ceti `singularHomologyFuncto
   `H_*(ℂ × T²) = ⋀^* ℤ²`, the map induced by the cap being `⋀^*` of the projection `ℤ³ → ℤ²`
   forgetting `e₀`.
 - `H₁(X_A) ≅ H₁(X ∖ T)/⟨[γ_A]⟩`, the abelianization of §4.1
-  (`TorusSurgery.abelianization_mulEquiv` on fundamental groups); the class `[γ_A]` is
+  (`TorusSurgery.surjective_abelianization_map_inl` and
+  `TorusSurgery.ker_abelianization_map_inl` on fundamental groups); the class `[γ_A]` is
   `p[μ] + q[α] + r[β]` for the slope `±(p, q, r)`.
 - **Betti numbers.** Over a field `k`, `b₁(X_A) = b₁(X ∖ T) − 1` if `[γ_A] ≠ 0` in
   `H₁(X ∖ T; k)` and `b₁(X ∖ T)` otherwise, and `b₂(X_A)` is determined by `χ(X_A) = χ(X)` (§4.3)
@@ -690,7 +694,7 @@ boundary, define its signature `σ(W)` as the signature of the symmetric bilinea
 `QuadraticForm` signature data through IntegralLattices' rational form. Equivalently it is the
 signature of the cup-product form on the image of `H^{2k}(W, ∂W; ℚ) → H^{2k}(W; ℚ)`, which is
 nondegenerate there. For closed `W` it agrees with TangentialBordism §6.5's signature genus, and
-for closed four-manifolds with FourManifolds 1.1's signed signature. Prove:
+for closed four-manifolds with the signed signature of FourManifolds, *Conventions*. Prove:
 
 - **Novikov additivity.** If a closed oriented `4k`-manifold `X` is the union of compact oriented
   `4k`-manifolds `W₁`, `W₂` glued along a union of boundary components `Y = ∂W₁ = −∂W₂`
@@ -701,17 +705,22 @@ for closed four-manifolds with FourManifolds 1.1's signed signature. Prove:
   and `H_{2k+1}(X, Y)`; a symmetric form with a half-rank isotropic subspace has signature zero.
 - **Dimension four.** The case `k = 1` (`σ(X) = σ(W₁) + σ(W₂)` for closed oriented four-manifolds
   split along closed three-manifolds) is the instance used below; no separate proof is given.
-- `σ(D² × T²) = 0` and `σ(S¹ × N) = 0` for every compact oriented three-manifold `N`, the form
-  vanishing identically (more generally `σ(S¹ × N) = 0` for every compact oriented
-  `(4k − 1)`-manifold `N`, by the same Künneth argument).
+- `σ(D² × T²) = 0`, the form vanishing identically. `σ(S¹ × N) = 0` for every compact oriented
+  `(4k − 1)`-manifold `N`: in the Künneth splitting
+  `H_{2k}(S¹ × N) = H_{2k}(N) ⊕ [S¹] × H_{2k−1}(N)` both summands are isotropic (copies of `N` at
+  different points of `S¹` are disjoint, and two `(2k − 1)`-cycles in `N` can be made disjoint),
+  so the form is off-diagonal and `(x, y) ↦ (x, −y)` is an isometry onto its negative. The form
+  need not vanish: on `S¹ × (S¹ × S²) = T² × S²` it is `[[0, 1], [1, 0]]`.
 - **Torus surgery.** For closed oriented `X`, an oriented framing and `det A = 1`,
-  `σ(X_A) = σ(X₀) = σ(X)`; for generalized surgery `σ(X₀ ∪_g Z) = σ(X) + σ(Z)`.
+  `σ(X_A) = σ(X₀) = σ(X)`; for generalized surgery, for oriented `Z`, `η` orientation-preserving
+  onto `∂Z` and `g` orientation-preserving (so that `X₀ ∪_g Z` has an orientation restricting to
+  those of `X₀` and `Z`), `σ(X₀ ∪_g Z) = σ(X) + σ(Z)`.
 
 Every gluing in this roadmap is along whole closed boundary components, so Wall's non-additivity
 formula for gluing along part of the boundary, with its Maslov-index correction, is not needed
 and is not stated here.
 
-*Needs:* §§2.2, 3.2, 3.3; AlgebraicTopology 6.3, 6.4; TangentialBordism §6.5; FourManifolds 1.1;
+*Needs:* §§2.2, 3.2, 3.3; AlgebraicTopology 6.3, 6.4; TangentialBordism §6.5; FourManifolds *Conventions*;
 IntegralLattices (rational forms and signature); GeometricTopology 1.3.
 
 **Checks.**
@@ -787,8 +796,8 @@ SurfaceBundlesAndMappingClassGroupsOfSpheres §§5.3, 6.2; Tau Ceti
 - On `X = S¹ × S³` with `T = S¹ × U`, `X_K = S¹ × (E(U) ∪ E(K))` with the meridian of `U`
   glued to `l` and the longitude of `U` to `m`; `E(U)` is a solid torus whose meridian disc is
   bounded by the longitude of `U`, so this refills `E(K)` along `m` and `X_K ≃ S¹ × S³`, although
-  `π₁(X ∖ T) = ℤ² ≠ 1`: the hypothesis of the simple-connectivity item is sufficient, not
-  necessary.
+  `π₁(X ∖ T) = ℤ² ≠ 1`: knot surgery can leave `X` unchanged although `K` is knotted; the
+  simple-connectivity item does not apply here (`π₁(X_K) = ℤ`).
 
 ### 5.3 Logarithmic transforms on product tori
 
@@ -829,7 +838,8 @@ holomorphic gauges, are the ComplexTori roadmap's (Milestones 5 and 6); this roa
 smooth operation with integral linear gluings and takes nothing from them.
 
 Outside this roadmap: symplectic structures on Luttinger surgeries; gauge-theoretic invariants of the results (the
-Seiberg–Witten knot surgery formula belongs to SeibergWittenTheory); Kirby-calculus pictures of
+Seiberg–Witten knot surgery formula, which needs a gluing formula for Seiberg–Witten invariants
+along `T³`, is planned by no roadmap); Kirby-calculus pictures of
 torus surgeries (FourManifolds 1.4 owns framed-link handlebodies). No result here needs any of
 them.
 
@@ -919,7 +929,8 @@ manifolds, with and without boundary), §8.8 (maps into `K(π, 1)` spaces).
 
 ### From FourManifolds
 
-§1.1's intersection form and signed signature of closed connected oriented four-manifolds.
+*Conventions*: the intersection form and signed signature of closed connected oriented
+four-manifolds.
 
 ### From DifferentialGeometry and TangentialBordism
 
