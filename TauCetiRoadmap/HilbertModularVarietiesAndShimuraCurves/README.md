@@ -1189,7 +1189,7 @@ Normalize the rational case against the modular-curve moduli conventions. Build 
 **Comparison.** For `F=ℚ` both imported Hilbert groups are `GL₂, d=ℤ`, and a c-polarization becomes the elliptic principal polarization after the positive generator of c is fixed. The μ_N-embedding level is directly Y_μ(N) of ModularCurves §5.1a and
 ShimuraVarieties §8.14 at conventional K₁(N)={c≡0,d≡1}; match its family,
 canonical Tate marking and dt/t with the standard frame (τ/N,1/N)ᵗ.
-The point-model comparison to Y₁(N), at K₁^{pt}(N)={a≡1,c≡0}, is W_N⁻¹
+The point-model comparison to Y₁(N), at `K₁^{pt}(N)={a≡1,c≡0}`, is W_N⁻¹
 of ModularCurves §5.1a, with its kernel-pairing condition, dual-isogeny unit
 and Atkin–Lehner complex parameter.
 Match full and Γ₀ levels through the specified period representation and projections. Then all three full-level spaces and their quotients agree with §§8.1–8.5, 8.22/§§3.1, 3.14, 8.1 modular curves, with compatible level and Hecke maps. A fixed-root full pairing component has its actual cyclotomic field.
@@ -1198,7 +1198,7 @@ Match full and Γ₀ levels through the specified period representation and proj
 only for the separate point-model statement. In full level use ShimuraVarieties §P.4's
 ρ(A)=det(A)A⁻ᵗ. Tame K₀(c,N) retains ⟨Q⟩; last-row K₁(c,N)
 retains the multiplicative marking α with α(e_N(P,Q))=Q. The point Q
-is retained by K₁^{pt}, which is a separate level. The source p-level action of
+is retained by `K₁^{pt}`, which is a separate level. The source p-level action of
 H4.4 is γ·α=α∘adj(γ) on A∨[pⁿ]; for F=(αe₁,αe₂)ᵗ it is canonical
 right γᵗ. Thus H4.13’s upper-triangular source Γ₀(pᵐ,pⁿ) retains ⟨P⟩,
 whereas canonical upper-triangular K₀ retains ⟨Q⟩. Its comparison uses
@@ -1209,7 +1209,7 @@ Compare every p-level forgetful/isogeny map with §§8.1–8.5, 8.22 and §§3.1
 
 (Source: [BHW23](#references) Definitions 5.2–5.7 and Remark 5.8, pp.1741–1744, specialized to `F=ℚ.`)
 
-*Needs:* ModularCurves §5.1a; ShimuraVarieties §P.4;  [H0.2 Independent signs and common signs](#h02-independent-signs-and-common-signs), [H1.6 Hilbert tame level functors](#h16-hilbert-tame-level-functors), [H4.6 Arithmetic full Hilbert level](#h46-arithmetic-full-hilbert-level), [H4.8 Integral Iwahori and higher subgroup levels](#h48-integral-iwahori-and-higher-subgroup-levels); [ModularCurvesPartII](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md) `§§3.1, 3.14, 8.1`; [ShimuraVarieties](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ShimuraVarieties/README.md) `§8.14`, `§8.15`, `§§8.9–8.13`, `§8.21`.
+*Needs:* ModularCurves §5.1a; ShimuraVarieties §P.4;  [H0.2 Independent signs and common signs](#h02-independent-signs-and-common-signs), [H1.6 Hilbert tame level functors](#h16-hilbert-tame-level-functors), [H4.4 Adjugate action on dual levels](#h44-adjugate-action-on-dual-levels), [H4.6 Arithmetic full Hilbert level](#h46-arithmetic-full-hilbert-level), [H4.8 Integral Iwahori and higher subgroup levels](#h48-integral-iwahori-and-higher-subgroup-levels), [H4.13 Effective finite level groups](#h413-effective-finite-level-groups); [ModularCurvesPartII](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md) `§§3.1, 3.14, 8.1`; [ShimuraVarieties](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ShimuraVarieties/README.md) `§8.14`, `§8.15`, `§§8.9–8.13`, `§8.21`.
 
 **Checks.** At the Tate frame (q^(1/pⁿ),ζ_(pⁿ)), canonical K₀ retains
 μ_(pⁿ), while H4.13’s transposed source p-level retains ⟨q^(1/pⁿ)⟩.
@@ -4480,8 +4480,9 @@ The contracts below distinguish general supplied theory from the specializations
 ### Convention comparison inputs
 
 ModularCurves §5.1a supplies Y_μ and W_N⁻¹, and ShimuraVarieties §P.4
-supplies the canonical ρ realization for H5.1, including its distinct tame
-and transposed source p-level projections.
+supplies the canonical ρ realization and tame projections. The comparison with
+the transposed source p-level action and groups of H4.4 and H4.13 is derived
+in H5.1.
 
 ## References
 
