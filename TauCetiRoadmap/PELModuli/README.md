@@ -2799,7 +2799,7 @@ ShimuraVarieties Layers 0–1; SchemeAndStackFoundations §§1.3 and 1.6 (étale
   period-domain family with action, polarization and level.
 - `uniformization_negative_component`: replacing `J` by `−J` makes `ψ(x, Jx)` negative for all
   `x ≠ 0`; negating `ψ` restores positivity, which is why `ε(h′)` is chosen componentwise.
-- In genus one with `ψ(e,f) = 1`, `Je = f` and `ε = q_g = 1`, the Riemann input
+- In the genus-one Siegel coordinates with `ψ(e,f)=−1`, `Je=−f` and `ε=q_g=1`, the Riemann input
   `E = −ψ` has `E(Je,e) = 1`; the positive-sign choice has `ψ(Je,e) = −1`.
 - For a rank-one imaginary-quadratic CM torus, `G(ℝ) = ℂ^×` has multiplier
   `c(z) = z z̄ = |z|² > 0`. Its conjugacy orbit `X` is a point and `ε` is constantly `+1`;
@@ -3921,7 +3921,7 @@ TauCetiRoadmap.ModularCurves §9E; Tau Ceti `WeierstrassCurve.j_quadraticTwist`,
 
 ## Worked examples
 
-- **The modular curves.** The genus-one Siegel datum `(ℤ, id, ℤ², −J, J)` has `G = GL₂`, reflex field
+- **The modular curves.** The genus-one Siegel datum `(ℤ, id, ℤ², J, −J)` has `G = GL₂`, reflex field
   `ℚ`, signature `(1, 1)` and determinant condition `rank Lie = 1`. For `n ≥ 3`, `M_n = A_{1,1,n}` is the
   smooth affine curve `Y_full(n)` over `ℤ[1/n]` (M5.3), its complex points are `φ(n)` copies of
   `Γ(n)\ℍ` (M3.9), its Kodaira–Spencer isomorphism is `ω^{⊗2} ≅ Ω¹` (M2.10), its generic fibre is the
@@ -4194,7 +4194,7 @@ statement has; where the roadmap needs a different generality the target says so
 
 The declarations listed under *Built in Tau Ceti and cited*. Two conventions are imported with them:
 `TauCeti.Symplectic.groupScheme ℤ g` is the isometry group of the form with Gram matrix `Matrix.J`
-over `ℤ` after the standard block-basis reindexing, so the principal PEL Siegel form (Gram matrix `−J`) has the same isometry group, and
+over `ℤ` after the standard block-basis reindexing, so the principal PEL Siegel form (Gram matrix `J`) has the same isometry group, and
 `TauCeti.AlmostComplexStructure.hodgeStructure` is the weight-one structure on the real carrier
 with Weil operator `J`. The homological structure on `V` is supplied by
 AbelianSchemesAndArithmeticModuli A5.2 `RiemannForm.homological` with `E = −ψ`, as in M0.11;
