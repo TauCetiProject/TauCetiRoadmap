@@ -1,6 +1,4 @@
-import Mathlib.Topology.Instances.AddCircle.Real
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+import Mathlib
 import TauCeti.Geometry.Manifold.Instances.AddCircle
 import TauCeti.Geometry.Manifold.Instances.ClosedBall.Basic
 import TauCeti.Geometry.Manifold.Instances.MappingTorus
@@ -11,7 +9,6 @@ import TauCeti.LowDimTopology.DehnSurgery.Slope
 import TauCeti.Topology.Algebra.Module.Matrix
 import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 import TauCeti.Geometry.Manifold.Orientation.Basic
-import Mathlib.GroupTheory.Abelianization.Defs
 
 /-!
 # Torus surgery on smooth four-manifolds: suggested forms
