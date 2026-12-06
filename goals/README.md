@@ -51,9 +51,15 @@ that text beside its sections. An item the README does not settle is marked `[~]
 clause naming why: a choice of route, a Dependencies sentence that names its layer's sections in
 more than one place, or a reference read as one of its needs that names a roadmap or a section in a
 form the reader takes as a reference but that resolves to nothing (`Beta §9.9` where Beta has no
-§9.9). A recorded `[x]` outranks a hold. A citation of an archived roadmap is no such reference: it
-is satisfied. Text that names no roadmap and no section, such as the library material a section
-uses, is not read as a reference at all. Membership is computed on the stated dependencies.
+§9.9, or `Beta §9.9` where `Completed/Beta` has no §9.9). A name no roadmap has is read as a
+roadmap's when it is written in CamelCase right before a section or layer sign and a number in a
+statement of dependency (`MissingRoadmap §1.1`), unless the README uses it as a source (a
+bibliography key `[BrionFlags]`, or before `Theorem`, `p.` and the like), and in any form when it
+was a roadmap's name at a commit the reader is given, so that deleting a supplier holds what cites
+it. A recorded `[x]` outranks a hold. A citation of a section an archived roadmap
+defines is no such reference: it is satisfied. Text that names no roadmap and no section, such as an
+author, a book or the library material a section uses, is not read as a reference at all.
+Membership is computed on the stated dependencies.
 
 Each item carries `fp:`, the first 12 hex digits of its section's fingerprint, and the file names
 the rule in a line `<!-- fingerprint-rule: 1 -->`. A section id says which section; the fingerprint
