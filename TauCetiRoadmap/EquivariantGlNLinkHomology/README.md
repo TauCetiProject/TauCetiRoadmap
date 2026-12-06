@@ -110,7 +110,7 @@ sequences, and Layer 7 the concordance invariants and their applications.
    `ν(T(p, q)) = (p − 1)(q − 1)` for coprime `p, q ≥ 1` (Lewark, *Rasmussen's spectral sequences and
    the sl_N-concordance invariants*, Definition in §1, normalized as there). In this normalization
    Rasmussen's `s` and `2τ` are slice-torus invariants. The matrix factorization literature computes
-   the homology of the mirror (Rose–Wedrich, the comparison theorem of §1.1) and Lewark–Lobb normalize by `g_s` instead
+   the homology of the mirror (Rose–Wedrich, Theorem 2) and Lewark–Lobb normalize by `g_s` instead
    of `2g_s`; every invariant below is stated in this roadmap's convention, and its relation to the
    cited normalization is recorded where it is defined.
 9. **Names.** A backticked name without a library prefix is declared in `Suggested.lean`, in the
@@ -192,12 +192,12 @@ Frobenius structure, Schur basis and coefficient change (Foams §2.11); `A_(1,P)
 - *Split case with unit gaps.* If `P = ∏_λ (x − λ)^{N_λ}` splits with unit gaps, then
   `A_(a,P) ≅ ∏ ⨂_λ A_(b_λ, (x − λ)^{N_λ})`, the product over the `(b_λ)` with `Σ_λ b_λ = a` and
   `0 ≤ b_λ ≤ N_λ` (Rose–Wedrich, *Deformations of colored sl(N) link homologies via foams*,
-  §3.3, the decomposition of the `Σ`-deformed Grassmannian cohomology ring, stated there over `ℂ`), and each factor is isomorphic, by `x ↦ x + λ`, to the undeformed `A_(b_λ, x^{N_λ})`.
+  Theorem 13 in §3.3, the decomposition of the `Σ`-deformed Grassmannian cohomology ring, stated there over `ℂ`), and each factor is isomorphic, by `x ↦ x + λ`, to the undeformed `A_(b_λ, x^{N_λ})`.
 - The idempotents are compatible with Foams' coefficient change and with the multiplication and
   comultiplication of circle algebras.
 
 The sources state these decompositions over `ℂ` (Ehrig–Tubbenhauer–Wedrich note that `ℚ` suffices
-when the roots are rational, in the proof of Lemma 2.28); the idempotents are interpolation
+when the roots are rational, in the text following Lemma 2.28); the idempotents are interpolation
 polynomials in which only differences of distinct roots are inverted, and this roadmap states the
 decompositions over every commutative ring with unit gaps, by Mathlib's Chinese remainder theorem
 for the pairwise comaximal ideals `((x − λ)^{N_λ})`.
@@ -425,7 +425,7 @@ Foams' disk categories over `R` (GlNLinkHomologyFunctoriality §1.1), decorate e
 `a`-labelled edge an `a`-element sub-multiset of `Σ`, so that at every vertex the colorings of the
 two thin edges are disjoint as sub-multisets and add up to that of the thick edge. Prove that the
 identity of every web is the sum of the idempotents of its colorings, that non-admissible colorings
-give zero (Rose–Wedrich, §3.4, non-admissible colorings by multisubsets; Ehrig–Tubbenhauer–Wedrich,
+give zero (Rose–Wedrich, Proposition 20, non-admissible colorings by multisubsets; Ehrig–Tubbenhauer–Wedrich,
 Lemma 3.10), and that the colored webs and their shifts form a full subcategory. For split
 separable `P` the endomorphism algebra of each colored web is `R`.
 
@@ -438,13 +438,13 @@ Prove that in this Karoubi category the complex of every crossing splits as a di
 colorings `(A, B)` of its strands, and for split separable `P` is isomorphic to a complex with zero
 differential: the summand of `(A, B)` is a single colored web in cochain degree
 `±(min(a, b) − |A ∩ B|)`, the sign that of the crossing (Ehrig–Tubbenhauer–Wedrich, Lemma 3.13;
-Rose–Wedrich, §5.1, the decomposition of crossing complexes). Deduce that the complex of a colored tangle
-diagram splits as a direct sum over the colorings of its components (Rose–Wedrich, §5.1, the
+Rose–Wedrich, Lemma 60, the decomposition of crossing complexes). Deduce that the complex of a colored tangle
+diagram splits as a direct sum over the colorings of its components (Rose–Wedrich, Lemma 61, the
 decomposition of tangle complexes), compatibly with planar insertion, and that the Reidemeister equivalences of
 §3.1 are diagonal with invertible entries in these decompositions (Ehrig–Tubbenhauer–Wedrich,
 Lemmas 3.14 and 3.15). For general split `P`, prove Rose–Wedrich's tensor product decomposition of each
-summand (their §5.2, the splitting of the differential of an idempotent colored summand, and §5.3,
-the isomorphism of the `λ`-colored part of the deformed foam 2-category with the rank-`N_λ` one): the summand of a coloring is isomorphic to the tensor product over the roots `λ` of
+summand (their Theorem 65 in §5.2, the splitting of the differential of an idempotent colored summand, and
+Proposition 68 in §5.3, the isomorphism of the `λ`-colored part of the deformed foam 2-category with the rank-`N_λ` one): the summand of a coloring is isomorphic to the tensor product over the roots `λ` of
 complexes in the undeformed rank-`N_λ` theory, via the identification of the `λ`-colored part of
 the deformed foam category with the rank-`N_λ` foam category.
 
@@ -461,7 +461,7 @@ Prove the *split deformation theorem*: for a colored link `L(a₁, …, a_k)`, `
 isomorphic, after a shift of cochain degree on each summand determined by the crossings between
 strands of different colorings (§5.2), to the direct sum over all `(b_{i,λ})` with
 `Σ_λ b_{i,λ} = a_i` and `0 ≤ b_{i,λ} ≤ N_λ` of `⨂_λ KhR_{N_λ}(L(b_{1,λ}, …, b_{k,λ}); R)`, the
-undeformed theories (Rose–Wedrich, the main theorem of §1.1 and the second example after it;
+undeformed theories (Rose–Wedrich, Theorem 1 and the second example after it;
 Lewark–Lobb, *New quantum obstructions*,
 Theorem 3.11, for `1`-labelled links). The sources work over `ℂ`; the statement here is over every
 coefficient system that splits with unit gaps, by §§1.3, 5.1–5.2.
@@ -486,7 +486,7 @@ all `N` generators lie in cochain degree `0`.
 - A knot colored `2` at `N = 4`, simple roots: `binom(4, 2) = 6` generators in degree `0`.
 - `Σ = {λ₁, λ₁, λ₂, λ₂, λ₂}` at `N = 5`, a `2`-labelled knot `K²`: the summands are
   `KhR_2(K²) ⊗ KhR_3(K⁰)`, `KhR_2(K¹) ⊗ KhR_3(K¹)` and `KhR_2(K⁰) ⊗ KhR_3(K²)`, the first and last
-  of rank one (Rose–Wedrich, the second example after the main theorem of §1.1).
+  of rank one (Rose–Wedrich, the second example after Theorem 1).
 
 ### 5.4 Generators under Reidemeister moves and cobordisms
 
@@ -530,11 +530,11 @@ the matrix factorization model).
 
 ### 6.2 The Lee–Gornik spectral sequence
 
-Apply SpectralSequencesAndConvergence §5.1 to the filtration of §6.1: the first page is
+Apply SpectralSequencesAndConvergence §5.1 to the filtration of §6.1 (Gornik, Theorem 1): the first page is
 `KhR_N(D; k)` at `P = xᴺ`, the spectral sequence converges strongly to the associated graded of
 `KhR_N(D; φ)` (SpectralSequencesAndConvergence §§3.4, 5.3), degenerates at a finite page, and from
-the second page on is a link invariant (Gornik, Theorem 1; Wu, *On the quantum filtration*,
-Theorem 1.2; Lewark, Proposition 2.3). For split separable `P` over a field, deduce from §5.3 that
+the second page on is a link invariant (Wu, *On the quantum filtration*, Theorem 1.2; Lewark,
+Propositions 2.3 and 2.4). For split separable `P` over a field, deduce from §5.3 that
 `dim KhR_N^i(L; k) ≥` the number of colorings `c` with `coloringDegree = i`; in particular the
 Khovanov–Rozansky homology of a `1`-labelled knot has dimension at least `N` in cochain degree `0`.
 For every `P` the abutment is the associated graded of the deformed homology (Wu, *On the quantum
@@ -599,7 +599,7 @@ Gornik's perturbation of Khovanov–Rozansky homology*, Theorem 1.3). Prove that
 homomorphism from the smooth concordance group to `(2/(N − 1))ℤ` (Lobb, Theorem 1.7, with the value group of Lewark's normalization), a slice-torus
 invariant (Conventions 8): `|s_N(K)| ≤ 2g_s(K)` (Lobb, Corollary 1.4) and
 `s_N(K) = n − O + 1 = 2g_s(K)` for a knot with a positive diagram of `n` crossings and `O` Seifert
-circles (Lobb, Corollary 1.4; Lobb, *A slice genus lower bound*, §5). The normalization is
+circles (Lobb, Corollary 1.4; Lobb, *A slice genus lower bound*, §5.4). The normalization is
 Lewark's, `s_N = s'_N/(1 − N)` with `s'_N` the shift in the matrix factorization convention
 (Lewark, Proposition 2.6). Deduce, with GeometricTopology §4.11's braid presentation of `T(p, q)`,
 `s_N(T(p, q)) = (p − 1)(q − 1)` and, with the upper bound from the Seifert surface of the positive
@@ -625,7 +625,9 @@ invariant, determined by the signature (Lewark, Corollary 5.9).
 
 Prove that `s_2 = s^ℚ`, Rasmussen's invariant (EquivariantKhovanovHomology §7.2), and more
 generally that for every separable quadratic `P` the filtration degrees are `s − 1` and `s + 1`
-(Lewark–Lobb, *New quantum obstructions*, Theorem 1.2; Mackaay–Turner–Vaz), through the comparison
+(Lewark–Lobb, *New quantum obstructions*, Theorem 1.2, which states `j₁ = 2s − 1`, `j₂ = 2s + 1` in its normalization
+and attributes the result to Mackaay–Turner–Vaz; over `ℂ` every separable quadratic is an affine
+change of variable of `x² − 1`, §1.2), through the comparison
 of the gl(2) foam complex with Khovanov's Bar-Natan complex (GlNLinkHomologyFunctoriality §§7.1–7.2,
 filtered because it preserves both degrees) and EquivariantKhovanovHomology §7.1. Rasmussen's
 invariant over fields of positive characteristic is EquivariantKhovanovHomology's (§7.1) and has no
@@ -726,7 +728,7 @@ polynomial of braid closures with its `sl(N)` specializations; filtered spectral
 - *Matrix factorization constructions* (Khovanov–Rozansky, *Matrix factorizations and link
   homology*; Krasner; Wu's colored and equivariant colored theories, *A colored sl(N)-homology for
   links in S³* and *Equivariant colored sl(N)-homology for links*) and their comparison with foams
-  (Rose–Wedrich, the comparison theorem of §1.1; Mackaay–Vaz for `sl(3)`): this roadmap builds the theories on Foams'
+  (Rose–Wedrich, Theorem 2; Mackaay–Vaz for `sl(3)`): this roadmap builds the theories on Foams'
   foams, which give integral and equivariant complexes directly; the results of the matrix
   factorization literature that it uses are stated and proved for the foam complexes.
 - *Triply graded (HOMFLYPT) homology* (Khovanov–Rozansky, *Matrix factorizations and link homology
@@ -752,8 +754,9 @@ polynomial of braid closures with its `sl(N)` specializations; filtered spectral
   invariant under the first two Reidemeister moves, with invariance under the third stated as a
   conjecture in the source (Khovanov–Rozansky, *Virtual crossings, convolutions and a
   categorification of the SO(2N) Kauffman polynomial*, Theorems 1.1–1.2 and Conjecture 1.3), and
-  the spin-colored `so(2n + 1)` homology of Bodish–Elias–Rose (*Spin link homology*) is established
-  for `n ≤ 3` and conditional on technical conjectures beyond; neither is a target.
+  the involution of Bodish–Elias–Rose (*Spin link homology*) on `Λⁿ`-colored `sl(2n)` homology
+  categorifies the spin-colored `so(2n + 1)` polynomial for `n ≤ 3` and, assuming technical
+  conjectures, for `n ≥ 4`; neither is a target.
 - The identification of `Λ_N` and `A_(a,N)` with the equivariant cohomology of a point and of
   Grassmannians is equivariant topology and is not a target; the roadmap uses Foams' algebraic
   presentation.
@@ -842,58 +845,68 @@ presentation of `T(p, q)`).
 - S. Cautis, J. Kamnitzer, *Knot homology via derived categories of coherent sheaves II, sl(m)
   case*, Invent. Math. 174 (2008), 165–232.
 - M. Ehrig, D. Tubbenhauer, P. Wedrich, *Functoriality of colored link homologies*, Proc. Lond.
-  Math. Soc. 117 (2018), 996–1040, cited in the numbering of arXiv:1703.06691: Definitions 3.3,
+  Math. Soc. 117 (2018), 996–1040, cited in the numbering of arXiv:1703.06691v2: Definitions 3.3,
   3.7, Lemmas 2.28, 3.10, 3.13, 3.14, 3.15, Theorems 3.5, 4.5, Remarks 3.6, 3.8, Figure 6.
-- B. Gornik, *Note on Khovanov link cohomology*, arXiv:math/0402266: Theorems 1 and 2.
+- B. Gornik, *Note on Khovanov link cohomology*, arXiv:math/0402266v2: Theorems 1 and 2.
 - M. Khovanov, L. Rozansky, *Matrix factorizations and link homology*, Fund. Math. 199 (2008),
   1–91.
 - M. Khovanov, L. Rozansky, *Matrix factorizations and link homology II*, Geom. Topol. 12 (2008),
   1387–1425.
 - M. Khovanov, L. Rozansky, *Virtual crossings, convolutions and a categorification of the SO(2N)
   Kauffman polynomial*, J. Gökova Geom. Topol. 1 (2007), 116–214, cited in the numbering of
-  arXiv:math/0701333: Theorems 1.1, 1.2, Conjecture 1.3.
+  arXiv:math/0701333v1: Theorems 1.1, 1.2, Conjecture 1.3.
 - D. Krasner, *Equivariant sl(n)-link homology*, Algebr. Geom. Topol. 10 (2010), 1–32, cited in the
-  numbering of arXiv:0804.3751: Theorem 2.
+  numbering of arXiv:0804.3751v2: Theorem 2.
+- E. S. Lee, *An endomorphism of the Khovanov invariant*, Adv. Math. 197 (2005), 554–586.
 - L. Lewark, *Rasmussen's spectral sequences and the sl_N-concordance invariants*, Adv. Math. 260
-  (2014), 59–83, cited in the numbering of arXiv:1310.3100: Theorems 1, 2, 3, 5, the Definition
-  of slice-torus invariants in §1, Propositions 2.3, 2.6, 5.6, Corollary 5.9, Example 6.5.
+  (2014), 59–83, cited in the numbering of arXiv:1310.3100v3: Theorems 1, 2, 3, 5, the Definition
+  of slice-torus invariants in §1, Propositions 2.3, 2.4, 2.6, 5.6, Corollary 5.9, Example 6.5.
 - L. Lewark, A. Lobb, *New quantum obstructions to sliceness*, Proc. Lond. Math. Soc. 112 (2016),
-  81–114, cited in the numbering of arXiv:1501.07138: Theorems 1.1, 1.2, 2.4, 2.8, 2.18, 2.22, 3.7,
+  81–114, cited in the numbering of arXiv:1501.07138v2: Theorems 1.1, 1.2, 2.4, 2.8, 2.18, 2.22, 3.7,
   3.10, 3.11, Definitions 2.3, 2.6, 3.5, Propositions 2.13, 2.15.
 - L. Lewark, A. Lobb, *Upsilon-like concordance invariants from sl_n knot cohomology*, Geom. Topol.
-  23 (2019), 745–780, cited in the numbering of arXiv:1707.00891: Theorems 1.3, 1.4, 1.5, 1.7,
+  23 (2019), 745–780, cited in the numbering of arXiv:1707.00891v2: Theorems 1.3, 1.4, 1.5, 1.7,
   5.5, Propositions 1.8, 1.9, 1.11, 1.12, 4.9, 5.2, Definitions 2.1–2.3, 5.3.
 - A. Lobb, *A slice genus lower bound from sl(n) Khovanov–Rozansky homology*, Adv. Math. 222
-  (2009), 1220–1276, cited in the numbering of arXiv:math/0702393: Theorem 1.1, Proposition 2.7,
-  §§3, 5.
+  (2009), 1220–1276, cited in the numbering of arXiv:math/0702393v2: Theorem 1.1, Proposition 2.7,
+  §§3, 5.4.
 - A. Lobb, *A note on Gornik's perturbation of Khovanov–Rozansky homology*, Algebr. Geom. Topol. 12
-  (2012), 293–305, cited in the numbering of arXiv:1012.2802: Theorems 1.3, 1.7, Corollary 1.4.
+  (2012), 293–305, cited in the numbering of arXiv:1012.2802v2: Theorems 1.3, 1.7, Corollary 1.4.
 - M. Mackaay, M. Stošić, P. Vaz, *sl(N)-link homology (N ≥ 4) using foams and the Kapustin–Li
-  formula*, Geom. Topol. 13 (2009), 1075–1128: §7.
+  formula*, Geom. Topol. 13 (2009), 1075–1128, cited in the numbering of arXiv:0708.2228v3: §7.
+- M. Mackaay, P. Turner, P. Vaz, *A remark on Rasmussen's invariant of knots*, J. Knot Theory
+  Ramifications 16 (2007), 333–344. The erratum added to arXiv:math/0509692v2 withdraws the proof
+  of its Theorem 4.2 (equality of Rasmussen invariants over `ℚ` and over `𝔽_p`); this roadmap uses
+  only the characteristic-zero statement, through Lewark–Lobb, Theorem 1.2.
 - M. Mackaay, P. Vaz, *The foam and the matrix factorization sl3 link homologies are equivalent*,
   Algebr. Geom. Topol. 8 (2008), 309–342.
 - M. Mackaay, B. Webster, *Categorified skew Howe duality and comparison of knot homologies*, Adv.
-  Math. 330 (2018), 876–945: Theorem A.
+  Math. 330 (2018), 876–945, cited in the numbering of arXiv:1502.06011v1: Theorem A.
 - V. Mazorchuk, C. Stroppel, *A combinatorial approach to functorial quantum sl(k) knot invariants*,
   Amer. J. Math. 131 (2009), 1679–1713.
 - S. Morrison, K. Walker, P. Wedrich, *Invariants of 4-manifolds from Khovanov–Rozansky link
-  homology*, Geom. Topol. 26 (2022), 3367–3420: Theorem 1.1.
+  homology*, Geom. Topol. 26 (2022), 3367–3420, cited in the numbering of arXiv:1907.12194v5:
+  Theorem 1.1.
 - H. Queffelec, D. E. V. Rose, *The sl_n foam 2-category: a combinatorial formulation of
   Khovanov–Rozansky homology via categorical skew Howe duality*, Adv. Math. 302 (2016), 1251–1339,
-  cited in the numbering of arXiv:1405.5920: Theorems 4.8, 4.12, Proposition 4.11.
+  cited in the numbering of arXiv:1405.5920v1: Theorems 4.8, 4.12, Proposition 4.11 (the journal
+  version numbers these one lower: Ehrig–Tubbenhauer–Wedrich cite them as Theorems 4.7, 4.11 and
+  Proposition 4.10).
 - L.-H. Robert, E. Wagner, *A closed formula for the evaluation of sl_N-foams*, Quantum Topol. 11
-  (2020), 411–487, cited in the numbering of arXiv:1702.04140: Theorem 3.30, Corollary 4.3,
+  (2020), 411–487, cited in the numbering of arXiv:1702.04140v3: Theorem 3.30, Corollary 4.3,
   Definition 4.5.
 - D. E. V. Rose, P. Wedrich, *Deformations of colored sl(N) link homologies via foams*, Geom.
-  Topol. 20 (2016), 3431–3517, cited by section of arXiv:1501.02567: the main and comparison theorems
-  of §1.1, §§3.3, 3.4, 5.1–5.3.
+  Topol. 20 (2016), 3431–3517, cited in the numbering of arXiv:1501.02567v1: Theorems 1, 2 (§1.1)
+  and the examples after Theorem 1, Theorem 13 (§3.3), Proposition 20 (§3.4), Lemmas 60, 61 (§5.1),
+  Theorem 65 (§5.2), Proposition 68 (§5.3).
 - J. Sussan, *Category O and sl(k) link invariants*, arXiv:math/0701045.
 - B. Webster, *Knot invariants and higher representation theory*, Mem. Amer. Math. Soc. 250 (2017),
-  no. 1191: Theorems A.1, A.2.
+  no. 1191, cited in the numbering of arXiv:1309.3796v3: Theorems A.1, A.2.
 - H. Wu, *On the quantum filtration of the Khovanov–Rozansky cohomology*, Adv. Math. 221 (2009),
-  54–139, cited in the numbering of arXiv:math/0612406: Theorems 1.1, 1.2.
+  54–139, cited in the numbering of arXiv:math/0612406v2: Theorems 1.1, 1.2.
 - H. Wu, *Generic deformations of the colored sl(N)-homology for links*, Algebr. Geom. Topol. 11
-  (2011), 2037–2106, cited in the numbering of arXiv:1011.2254: Theorems 1.2, 1.17, 1.18,
+  (2011), 2037–2106, cited in the numbering of arXiv:1011.2254v2: Theorems 1.2, 1.17, 1.18,
   Proposition 1.4, Definition 1.13, Corollaries 1.5, 1.15, 1.16.
 - H. Wu, *A colored sl(N)-homology for links in S³*, Dissertationes Math. 499 (2014).
-- H. Wu, *Equivariant colored sl(N)-homology for links*, J. Knot Theory Ramifications 21 (2012).
+- H. Wu, *Equivariant colored sl(N)-homology for links*, J. Knot Theory Ramifications 21 (2012),
+  no. 2, 1250012.
