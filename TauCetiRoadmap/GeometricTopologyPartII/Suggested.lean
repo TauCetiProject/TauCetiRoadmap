@@ -84,7 +84,7 @@ def IsDevelopingMap {G X M : Type*} [Group G] [TopologicalSpace X] [MulAction G 
     [TopologicalSpace M] [ChartedSpace X M] (D : M → X) : Prop :=
   ∀ y : M, ∃ g : G, D =ᶠ[𝓝 y] fun z ↦ g • chartAt X y z
 
-/-- **The development theorem** (Goldman, *Geometric Structures on Manifolds*, Proposition 5.2.1;
+/-- **The development theorem** (Goldman, *Geometric Structures on Manifolds*, §5.2;
 README, Layer 1.1, item 1): if `G` acts on a locally path connected space `X` with the unique
 extension property (an element fixing a nonempty open set pointwise is the identity), then every
 simply connected `(G, X)`-manifold has a developing map, which is a local homeomorphism. -/
@@ -96,7 +96,7 @@ theorem exists_developingMap {G X : Type*} [Group G] [TopologicalSpace X] [MulAc
     ∃ D : M → X, IsLocalHomeomorph D ∧ IsDevelopingMap (G := G) D := by
   sorry
 
-/-- **Uniqueness of developing maps** (Goldman, Proposition 5.2.1 and Theorem 5.2.2; README,
+/-- **Uniqueness of developing maps** (Goldman, §5.2; README,
 Layer 1.1, item 1): on a connected `(G, X)`-manifold, two developing maps differ by a unique
 element of `G`, under the unique extension property. -/
 theorem exists_smul_of_isDevelopingMap {G X : Type*} [Group G] [TopologicalSpace X]
@@ -118,7 +118,7 @@ def slRep {k Γ : Type*} [Field k] [Group Γ] (ρ : Γ →* Matrix.SpecialLinear
 
 /-- Every determinant-one trace function on a group `Γ` with values in an algebraically closed
 field `k`, in any characteristic, is the character of a semisimple representation
-`Γ → SL₂(k)` (README, Layer 2.1, the bijection `3 ↔ 4`; Culler–Shalen, Corollary 1.4.5, over
+`Γ → SL₂(k)` (README, Layer 2.1, the bijection `3 ↔ 4`; Culler–Shalen, §1.4, over
 `ℂ`). -/
 theorem exists_semisimple_of_traceFunction (k : Type*) [Field k] [IsAlgClosed k]
     (Γ : Type*) [Group Γ] (t : Γ → k) (h_one : t 1 = 2) (h_comm : ∀ γ δ, t (γ * δ) = t (δ * γ))
@@ -204,7 +204,7 @@ theorem hyperbolic_dehn_surgery_volume
 /-! ## Layer 8: Waldhausen's isotopy theorem -/
 
 /-- Waldhausen's isotopy theorem, smooth form for closed orientable Haken manifolds (README,
-Layer 8.3; Waldhausen 1968, Theorem 7.1, with Cerf's theorem): a diffeomorphism homotopic to the
+Layer 8.3; Waldhausen 1968, with Cerf's theorem): a diffeomorphism homotopic to the
 identity is diffeotopic to the identity. -/
 theorem exists_diffeotopy_of_homotopic (M : Type u) [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
